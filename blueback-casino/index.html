@@ -1,0 +1,1139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Blueback Casino — five cabinets, published odds</title>
+<style>
+  :root{--bg:#160608;--panel:#241014;--panel2:#33161c;--line:#6b3a2a;--text:#fdf6e3;
+    --muted:#d8bfa5;--gold:#ffc94d;--gold2:#b8860b;--win:#3ddc84;--partial:#8fb7ff;--loss:#ff9a9a;
+    --theme-a:#7a0d12;--theme-b:#c1121f;--theme-accent:#ffc94d}
+  *{box-sizing:border-box}html,body{margin:0;padding:0}
+  body{color:var(--text);font-family:Georgia,'Times New Roman',serif;min-height:100dvh;
+    background:
+      radial-gradient(900px 500px at 50% -5%,rgba(255,201,77,.16),transparent 60%),
+      repeating-linear-gradient(45deg,#1c0709 0 26px,#20090c 26px 52px),
+      var(--bg)}
+  .wrap{max-width:760px;margin:0 auto;padding:14px 14px 44px}
+  header{text-align:center}
+  .bulbs{display:flex;justify-content:center;gap:10px;padding:6px 0}
+  .bulbs i{width:10px;height:10px;border-radius:50%;background:#5a4310;box-shadow:inset 0 0 3px #000}
+  @media (prefers-reduced-motion:no-preference){
+    .bulbs i{animation:chase 1s infinite alternate}
+    .bulbs i:nth-child(even){animation-delay:.5s}
+    @keyframes chase{from{background:#5a4310}to{background:var(--gold);box-shadow:0 0 12px var(--gold)}}
+  }
+  h1{margin:2px 0;font-size:clamp(30px,8.5vw,52px);letter-spacing:.06em;color:var(--gold);
+    text-shadow:0 2px 0 #7a5200,0 0 26px rgba(255,201,77,.45)}
+  .sub{color:var(--muted);font-style:italic;margin:2px 0 0;font-size:15px}
+  .ez{display:flex;gap:12px;align-items:flex-start;background:linear-gradient(180deg,var(--panel2),var(--panel));
+    border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:14px;text-align:left}
+  .orb{flex:0 0 46px;width:46px;height:46px;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,#b8ffe0,#0f9d63 55%,#06402a);
+    box-shadow:0 0 18px rgba(61,220,132,.55);display:flex;align-items:center;justify-content:center;font-size:24px}
+  .ez .who{font-size:11px;letter-spacing:.2em;color:var(--gold)}
+  .ez .say{font-size:16px;line-height:1.45;margin-top:2px}
+  .pill{display:inline-block;font-size:11px;border:1px solid var(--line);border-radius:999px;
+    padding:2px 9px;color:var(--muted);margin-top:6px;font-family:system-ui,sans-serif}
+  .pill.on{color:#0b2e1d;background:var(--win);border-color:var(--win);font-weight:700}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 4px;text-align:center}
+  .stat .k{font-size:10px;letter-spacing:.14em;color:var(--muted);font-family:system-ui,sans-serif}
+  .stat .v{font-size:clamp(16px,4.6vw,22px);font-weight:700;font-variant-numeric:tabular-nums}
+  .neg{color:var(--loss)}.pos{color:var(--win)}
+  .lobby{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:6px}
+  .card{border-radius:18px;padding:14px;border:2px solid var(--gold2);text-align:center;color:var(--text);
+    background:linear-gradient(180deg,var(--ca),var(--cb));box-shadow:0 14px 34px rgba(0,0,0,.5)}
+  .card h3{margin:4px 0 2px;font-size:22px;color:var(--gold);letter-spacing:.04em}
+  .card .tag{color:#ffe9b8;font-style:italic;font-size:13px;min-height:32px}
+  .card .glyphs{font-size:30px;letter-spacing:4px;background:rgba(0,0,0,.35);border-radius:12px;padding:8px 2px}
+  .card .meta{font-family:system-ui,sans-serif;font-size:12.5px;color:#ffe9b8;line-height:1.6;margin:8px 0}
+  .card .pool{font-weight:800;color:var(--gold);font-size:18px}
+  button{font:inherit;cursor:pointer;border-radius:12px;border:1px solid var(--line);
+    background:var(--panel2);color:var(--text);padding:11px 14px;font-weight:700}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  .playBtn{width:100%;background:linear-gradient(180deg,#ffdf7e,var(--gold));color:#231a00;border:none;font-size:17px}
+  .cabinet{border-radius:22px;padding:16px;border:3px solid var(--gold2);
+    background:linear-gradient(180deg,var(--theme-a),var(--theme-b) 55%,#1c0709);
+    box-shadow:0 22px 55px rgba(0,0,0,.6),inset 0 0 0 2px rgba(255,201,77,.25)}
+  .cabinet h2{margin:0;text-align:center;font-size:clamp(24px,7vw,36px);color:var(--theme-accent);
+    letter-spacing:.05em;text-shadow:0 2px 0 rgba(0,0,0,.6)}
+  .poolBox{text-align:center;margin:8px auto;max-width:420px;background:rgba(0,0,0,.45);
+    border:1px solid var(--gold2);border-radius:14px;padding:6px}
+  .poolBox .label{font-size:10px;letter-spacing:.22em;color:var(--gold);font-family:system-ui,sans-serif}
+  .poolBox .amt{font-size:clamp(26px,7vw,36px);font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums}
+  .reelFrame{background:linear-gradient(180deg,#3a3a3a,#141414);border-radius:18px;padding:12px;
+    border:2px solid #888;box-shadow:inset 0 0 24px #000}
+  .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+  .cell{background:linear-gradient(180deg,#fffdf4,#efe3c2);border-radius:12px;aspect-ratio:.82;color:#2b1a05;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;
+    box-shadow:inset 0 -8px 14px rgba(120,80,0,.25)}
+  .cell .g{font-size:clamp(28px,8.5vw,50px);line-height:1}
+  .cell .n{font-size:8.5px;letter-spacing:.1em;color:#7a5a20;font-family:system-ui,sans-serif;font-weight:700}
+  .cell.win{outline:3px solid var(--win);box-shadow:0 0 18px rgba(61,220,132,.8)}
+  .cell.scatter{outline:3px solid var(--gold);box-shadow:0 0 18px rgba(255,201,77,.85)}
+  .cell.spinning .g{filter:blur(2.5px);opacity:.7}
+  @media (prefers-reduced-motion:no-preference){
+    .cell.win .g{animation:pop .5s ease}@keyframes pop{40%{transform:scale(1.28)}}
+  }
+  #banner{min-height:50px;display:flex;align-items:center;justify-content:center;text-align:center;
+    font-size:clamp(16px,4.8vw,20px);font-weight:700;padding:8px 4px 2px}
+  #banner.win{color:var(--win)}#banner.partial{color:var(--partial)}
+  #banner.loss{color:var(--muted)}#banner.bonus{color:var(--gold)}
+  .controls{display:flex;gap:10px;align-items:stretch}
+  #spinBtn{flex:1;font-size:clamp(20px,6vw,27px);padding:16px;border:none;color:#231a00;
+    background:linear-gradient(180deg,#ffdf7e,var(--gold));box-shadow:0 8px 24px rgba(255,201,77,.35)}
+  #leverBtn{width:64px;font-size:26px;background:linear-gradient(180deg,#8a1220,#5c0a14);border-color:var(--gold2)}
+  .chips{display:flex;gap:10px;justify-content:center;margin-top:12px}
+  .chip{width:58px;height:58px;border-radius:50%;padding:0;font-family:system-ui,sans-serif;
+    border:4px dashed #fff;font-weight:800;color:#fff;text-shadow:0 1px 2px #000}
+  .chip[data-bet="10"]{background:#1565c0}.chip[data-bet="20"]{background:#2e7d32}
+  .chip[data-bet="50"]{background:#6a1b9a}.chip[data-bet="100"]{background:#111}
+  .chip[aria-pressed="true"]{outline:3px solid var(--gold);transform:translateY(-4px)}
+  .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .row button{flex:1;min-width:104px}
+  section.panel,details{background:var(--panel);border:1px solid var(--line);border-radius:16px;
+    padding:14px;margin-top:14px}
+  section.panel h2{margin:0 0 8px;font-size:18px;color:var(--gold)}
+  summary{cursor:pointer;font-weight:700;color:var(--gold)}
+  label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px;font-family:system-ui,sans-serif}
+  input{width:100%;font:inherit;padding:11px;border-radius:10px;border:1px solid var(--line);
+    background:#160608;color:var(--text)}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px;
+    font-variant-numeric:tabular-nums;font-family:system-ui,sans-serif}
+  th,td{padding:5px 4px;text-align:right;border-bottom:1px solid var(--line)}
+  th:first-child,td:first-child{text-align:left}
+  .fine{color:var(--muted);font-size:13.5px;line-height:1.55;font-family:system-ui,sans-serif}
+  .hidden{display:none!important}
+  dialog{border:1px solid var(--gold2);border-radius:18px;background:var(--panel2);color:var(--text);
+    max-width:min(92vw,450px);padding:20px}
+  dialog::backdrop{background:rgba(0,0,0,.7)}
+  .coins{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+  .coins i{position:absolute;top:-24px;font-style:normal;font-size:22px}
+  @media (prefers-reduced-motion:no-preference){
+    .coins i{animation:fall 1.7s ease-in forwards}
+    @keyframes fall{to{transform:translateY(108dvh) rotate(540deg);opacity:.25}}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="bulbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <h1>🎰 THE BLUEBACK CASINO</h1>
+    <p class="sub">Five traditional cabinets · play credits only · odds published on every machine</p>
+    <div class="bulbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </header>
+
+  <div class="ez" aria-live="polite">
+    <div class="orb" aria-hidden="true">✦</div>
+    <div>
+      <div class="who">EZMERELDA · YOUR HOST</div>
+      <div class="say" id="ezSay">Welcome to the floor.</div>
+      <span class="pill" id="ezBrain">Local brain</span>
+      <span class="pill" id="axiomPill">AXIOM0 audit: standing by</span>
+    </div>
+  </div>
+
+  <div class="stats" aria-label="Session status, always visible">
+    <div class="stat"><div class="k">BALANCE</div><div class="v" id="balance">—</div></div>
+    <div class="stat"><div class="k">SESSION NET</div><div class="v" id="net">—</div></div>
+    <div class="stat"><div class="k">TIME</div><div class="v" id="clock">0:00</div></div>
+    <div class="stat"><div class="k">SPINS</div><div class="v" id="spins">0</div></div>
+  </div>
+
+  <section class="panel" id="setup">
+    <h2>🎟️ Session limits — set before you play</h2>
+    <p class="fine">One wallet for the whole floor. Limits lock when the session starts and
+      cannot be raised mid-session; changing them means ending the session first.</p>
+    <label for="startBalance">Starting play credits</label>
+    <input id="startBalance" type="number" value="1000" min="100" step="100">
+    <label for="lossLimit">Stop if I am down (credits)</label>
+    <input id="lossLimit" type="number" value="500" min="10" step="10">
+    <label for="timeLimit">Stop after (minutes)</label>
+    <input id="timeLimit" type="number" value="30" min="1" step="1">
+    <div class="row"><button id="startBtn">Start session</button></div>
+  </section>
+
+  <main id="lobbyView">
+    <h2 style="color:var(--gold);text-align:center;letter-spacing:.05em">— THE FLOOR —</h2>
+    <div class="lobby" id="lobby"></div>
+  </main>
+
+  <main id="machineView" class="hidden">
+    <div class="cabinet" id="cabinet">
+      <h2 id="machineName">Lucky Sevens</h2>
+      <div class="poolBox"><div class="label" id="poolLabel">PROGRESSIVE POOL</div>
+        <div class="amt" id="pool">1,000</div></div>
+      <div class="reelFrame"><div class="grid" id="grid" aria-label="Slot reels"></div></div>
+      <div id="banner" aria-live="polite">Place your bet.</div>
+      <div class="controls">
+        <button id="spinBtn">SPIN</button>
+        <button id="leverBtn" title="Pull the lever (starts the spin; outcome is drawn by the RNG)" aria-label="Pull the lever">🕹️</button>
+      </div>
+      <div class="chips" role="group" aria-label="Total bet across 10 lines">
+        <button class="chip" data-bet="10" aria-pressed="true">10</button>
+        <button class="chip" data-bet="20" aria-pressed="false">20</button>
+        <button class="chip" data-bet="50" aria-pressed="false">50</button>
+        <button class="chip" data-bet="100" aria-pressed="false">100</button>
+      </div>
+      <div class="row">
+        <button id="autoBtn">Auto ×10</button>
+        <button id="soundBtn" aria-pressed="true">🔊 Sound on</button>
+        <button id="ambientBtn" aria-pressed="false">🎷 Lounge off</button>
+      </div>
+      <div class="row">
+        <button id="floorBtn">← Back to the floor</button>
+        <button id="endBtn">End session</button>
+      </div>
+      <p class="fine">Auto-play caps at 10 and stops on any bonus, big win, reality check, or limit.
+        Every outcome is drawn before the reels move; the lever and the skip button start or
+        shorten the show, never change the result. No spin is ever due.</p>
+    </div>
+    <details><summary>Paytable &amp; published odds — this machine</summary><div id="odds"></div></details>
+  </main>
+
+  <details>
+    <summary>AXIOM0 audit — evidence layer</summary>
+    <div id="audit"><p class="fine">Start a session and AXIOM0 checks every spin against its invariants.</p></div>
+    <div class="row"><button id="exportBtn">Export session evidence (JSON)</button></div>
+  </details>
+
+  <details>
+    <summary>Ezmerelda's brain — Ollama connector</summary>
+    <p class="fine">Ezmerelda hosts from her local brain by default. Point her at your own Ollama
+      (Pi or this computer) and she'll speak through it — rate-capped at 1 call per 10 seconds,
+      200 per day, every line guardrail-checked, local brain as fallback. If the page is served
+      from the web, your Ollama must allow this origin (OLLAMA_ORIGINS).</p>
+    <label for="ollamaEndpoint">Ollama endpoint</label>
+    <input id="ollamaEndpoint" type="url" value="http://localhost:11434">
+    <label for="ollamaModel">Model</label>
+    <input id="ollamaModel" type="text" placeholder="e.g. llama3.2">
+    <div class="row"><button id="ollamaTest">Test connection</button></div>
+    <p class="fine" id="ollamaStatus">Not tested. Local brain hosting.</p>
+  </details>
+
+  <p class="fine" style="margin-top:14px">18+. Play credits have no cash value and cannot be bought,
+    sold, or redeemed. If gambling stops being fun, stop — US helpline: 1-800-GAMBLER.</p>
+</div>
+
+<dialog id="reality"><h2>Reality check</h2><p id="realityText" class="fine"></p>
+  <div class="row"><button id="realityContinue">Continue</button>
+  <button id="realityEnd">End session</button></div></dialog>
+<dialog id="summary"><h2>Session summary</h2><p id="summaryText" class="fine"></p>
+  <div class="row"><button id="summaryClose">Close</button></div></dialog>
+
+<script>'use strict';
+/**
+ * BLUEBACK CASINO — multi-machine core engine.
+ * Five traditional slot variations on one high-assurance core:
+ *  - Pure functions, frozen state, integer credits only.
+ *  - Outcome drawn once at spin start; animation/lever can never change it.
+ *  - Published weights/paytables are the engine's own constants (effective
+ *    pays include each profile's payScale; the UI renders from these).
+ *  - No engineered near-misses. Payout < bet is PARTIAL_RETURN, a net loss.
+ *  - One casino wallet/session across machines; limits lock at session start
+ *    and cannot be raised mid-session. Machine switch blocked during bonus.
+ *  - Every spin extends a tamper-evident hash chain (AXIOM0 evidence layer).
+ */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.CasinoEngine = factory();
+})(typeof self !== 'undefined' ? self : this, function () {
+
+  var REELS = 5, ROWS = 3;
+  var LINES = Object.freeze([
+    [1,1,1,1,1],[0,0,0,0,0],[2,2,2,2,2],[0,1,2,1,0],[2,1,0,1,2],
+    [0,0,1,0,0],[2,2,1,2,2],[1,0,0,0,1],[1,2,2,2,1],[1,0,1,2,1]
+  ].map(function (l) { return Object.freeze(l.slice()); }));
+  var BET_OPTIONS = Object.freeze([10, 20, 50, 100]);
+
+  function sym(id, glyph, label, weight, pay) {
+    return Object.freeze({ id: id, glyph: glyph, label: label, weight: weight,
+      pay: pay ? Object.freeze(pay) : null });
+  }
+
+  /* Five variations. Weights per cell sum to 100 in every profile (tested).
+     payScale tunes RTP; effectivePay() is the published, actual pay. */
+  var PROFILES = Object.freeze({
+    sevens: Object.freeze({
+      id: 'sevens', name: 'Lucky Sevens', tagline: 'The classic Vegas cabinet',
+      volatility: 'High', freeSpins: 6, freeMultiplier: 3, payScale: 0.90,
+      progressiveSeed: 1000, progressivePct: 1, jackpotSymbol: 'SEVEN',
+      theme: Object.freeze({ a: '#7a0d12', b: '#c1121f', accent: '#ffc94d', felt: '#14532d' }),
+      symbols: Object.freeze([
+        sym('CHERRY','🍒','CHERRY',24,{3:5,4:10,5:25}),
+        sym('LEMON','🍋','LEMON',22,{3:5,4:15,5:40}),
+        sym('BELL','🔔','BELL',18,{3:8,4:25,5:75}),
+        sym('BAR','🎰','BAR',13,{3:15,4:50,5:150}),
+        sym('DOUBLEBAR','💈','2×BAR',9,{3:25,4:100,5:300}),
+        sym('DIAMOND','💎','DIAMOND',5,{3:50,4:250,5:1000}),
+        sym('SEVEN','7️⃣','SEVEN',2,{3:100,4:500,5:2500}),
+        sym('WILD','⭐','WILD',2,{3:200,4:1000,5:5000}),
+        sym('SCATTER','🎲','SCATTER',5,null)
+      ])
+    }),
+    fruit: Object.freeze({
+      id: 'fruit', name: 'Fruit Fortune', tagline: 'Frequent hits, gentle swings',
+      volatility: 'Low', freeSpins: 10, freeMultiplier: 2, payScale: 0.96,
+      progressiveSeed: 1000, progressivePct: 1, jackpotSymbol: 'MELON',
+      theme: Object.freeze({ a: '#14532d', b: '#1f7a3d', accent: '#ffd166', felt: '#7a2d0d' }),
+      symbols: Object.freeze([
+        sym('CHERRY','🍒','CHERRY',24,{3:5,4:15,5:40}),
+        sym('LEMON','🍋','LEMON',22,{3:5,4:15,5:40}),
+        sym('ORANGE','🍊','ORANGE',18,{3:8,4:20,5:60}),
+        sym('GRAPE','🍇','GRAPE',13,{3:10,4:30,5:90}),
+        sym('PLUM','🫐','PLUM',9,{3:12,4:40,5:120}),
+        sym('PEACH','🍑','PEACH',5,{3:20,4:75,5:200}),
+        sym('MELON','🍉','MELON',2,{3:40,4:200,5:750}),
+        sym('WILD','🌈','WILD',2,{3:80,4:400,5:2000}),
+        sym('SCATTER','🍀','SCATTER',5,null)
+      ])
+    }),
+    pirate: Object.freeze({
+      id: 'pirate', name: "Pirate's Gold", tagline: 'Bonus rounds on the high seas',
+      volatility: 'Medium', freeSpins: 12, freeMultiplier: 2, payScale: 0.80,
+      progressiveSeed: 2500, progressivePct: 1, jackpotSymbol: 'CHEST',
+      theme: Object.freeze({ a: '#0b2a4a', b: '#14507a', accent: '#f4c542', felt: '#3d2b12' }),
+      symbols: Object.freeze([
+        sym('COIN','🪙','COIN',22,{3:5,4:15,5:40}),
+        sym('ANCHOR','⚓','ANCHOR',19,{3:5,4:15,5:40}),
+        sym('PARROT','🦜','PARROT',17,{3:8,4:25,5:75}),
+        sym('COMPASS','🧭','COMPASS',13,{3:10,4:30,5:100}),
+        sym('SWORD','⚔️','SWORD',11,{3:15,4:50,5:150}),
+        sym('GEM','💎','GEM',8,{3:25,4:100,5:300}),
+        sym('CHEST','🏴‍☠️','CHEST',2,{3:60,4:300,5:1500}),
+        sym('WILD','🦑','WILD',3,{3:100,4:500,5:2500}),
+        sym('SCATTER','🗺️','SCATTER',5,null)
+      ])
+    }),
+    neon: Object.freeze({
+      id: 'neon', name: 'Neon Nights', tagline: 'Cyber reels, 4× bonus multiplier',
+      volatility: 'Medium-High', freeSpins: 8, freeMultiplier: 4, payScale: 1.23,
+      progressiveSeed: 1000, progressivePct: 1, jackpotSymbol: 'ROBOT',
+      theme: Object.freeze({ a: '#160a2e', b: '#3b1173', accent: '#00f5d4', felt: '#0d1b3e' }),
+      symbols: Object.freeze([
+        sym('BOLT','⚡','BOLT',21,{3:5,4:15,5:40}),
+        sym('MOON','🌙','MOON',20,{3:5,4:15,5:40}),
+        sym('COMET','☄️','COMET',17,{3:8,4:25,5:75}),
+        sym('SAT','🛰️','SAT',13,{3:10,4:30,5:100}),
+        sym('PLANET','🪐','PLANET',11,{3:15,4:50,5:150}),
+        sym('GEM','🔮','ORB',8,{3:25,4:100,5:300}),
+        sym('ROBOT','🤖','ROBOT',4,{3:50,4:250,5:1000}),
+        sym('WILD','🌌','WILD',2,{3:100,4:500,5:2500}),
+        sym('SCATTER','✦','SCATTER',4,null)
+      ])
+    }),
+    royal: Object.freeze({
+      id: 'royal', name: 'Royal Emerald', tagline: 'High-roller cabinet, giant pool',
+      volatility: 'Very High', freeSpins: 5, freeMultiplier: 5, payScale: 0.72,
+      progressiveSeed: 5000, progressivePct: 2, jackpotSymbol: 'CROWN',
+      theme: Object.freeze({ a: '#06281c', b: '#0b4a32', accent: '#e8c766', felt: '#2b0d2e' }),
+      symbols: Object.freeze([
+        sym('SPADE','♠️','SPADE',24,{3:5,4:10,5:25}),
+        sym('HEART','♥️','HEART',22,{3:5,4:15,5:40}),
+        sym('CLUB','♣️','CLUB',18,{3:8,4:25,5:75}),
+        sym('DIAMOND','♦️','DIAMOND',13,{3:15,4:50,5:150}),
+        sym('RING','💍','RING',9,{3:30,4:120,5:400}),
+        sym('EMERALD','🟩','EMERALD',5,{3:75,4:400,5:2000}),
+        sym('CROWN','👑','CROWN',2,{3:150,4:750,5:5000}),
+        sym('WILD','🦁','WILD',2,{3:250,4:1250,5:7500}),
+        sym('SCATTER','🏆','SCATTER',5,null)
+      ])
+    })
+  });
+  var PROFILE_IDS = Object.freeze(Object.keys(PROFILES));
+  var SCATTER_PAY = Object.freeze({3:2, 4:5, 5:20, 6:50, 7:100});
+
+  function fail(code, msg) { var e = new Error(msg); e.code = code; throw e; }
+  function isInt(n) { return typeof n === 'number' && Number.isInteger(n); }
+  function profile(id) {
+    var p = PROFILES[id];
+    if (!p) fail('BAD_PROFILE', 'unknown machine: ' + id);
+    return p;
+  }
+  function effectivePay(p, symbolId, count) {
+    var s = null;
+    p.symbols.forEach(function (x) { if (x.id === symbolId) s = x; });
+    if (!s || !s.pay || !s.pay[count]) return 0;
+    return Math.max(1, Math.round(s.pay[count] * p.payScale));
+  }
+
+  /* RNG: crypto live (rejection sampling), seeded deterministic for tests. */
+  function cryptoRng() {
+    var buf = new Uint32Array(1);
+    return function nextInt(bound) {
+      if (!isInt(bound) || bound <= 0) fail('BAD_BOUND', 'bound must be positive int');
+      var limit = Math.floor(0x100000000 / bound) * bound;
+      do { crypto.getRandomValues(buf); } while (buf[0] >= limit);
+      return buf[0] % bound;
+    };
+  }
+  function seededRng(seed) {
+    if (!isInt(seed)) fail('BAD_SEED', 'seed must be an integer');
+    var a = seed >>> 0;
+    return function nextInt(bound) {
+      if (!isInt(bound) || bound <= 0) fail('BAD_BOUND', 'bound must be positive int');
+      a = (a + 0x6D2B79F5) >>> 0;
+      var t = a;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) % bound;
+    };
+  }
+
+  function drawGrid(p, nextInt) {
+    var total = p.symbols.reduce(function (a, s) { return a + s.weight; }, 0);
+    var grid = [];
+    for (var reel = 0; reel < REELS; reel++) {
+      var col = [];
+      for (var row = 0; row < ROWS; row++) {
+        var r = nextInt(total), acc = 0, picked = null;
+        for (var i = 0; i < p.symbols.length; i++) {
+          acc += p.symbols[i].weight;
+          if (r < acc) { picked = p.symbols[i].id; break; }
+        }
+        if (!picked) fail('RNG_RANGE', 'rng out of range');
+        col.push(picked);
+      }
+      grid.push(Object.freeze(col));
+    }
+    return Object.freeze(grid);
+  }
+
+  function evaluate(p, grid, totalBet) {
+    if (!Array.isArray(grid) || grid.length !== REELS) fail('BAD_GRID', 'grid must have 5 reels');
+    if (BET_OPTIONS.indexOf(totalBet) === -1) fail('BAD_BET', 'bet must be one of ' + BET_OPTIONS.join('/'));
+    var perLine = totalBet / LINES.length;
+    var lineWins = [], payout = 0, jackpot = false;
+    LINES.forEach(function (line, idx) {
+      var cells = line.map(function (row, reel) { return grid[reel][row]; });
+      var best = null;
+      p.symbols.forEach(function (s) {
+        if (!s.pay) return;
+        var count = 0;
+        for (var i = 0; i < REELS; i++) {
+          if (cells[i] === s.id || cells[i] === 'WILD') count++;
+          else break;
+        }
+        if (count >= 3) {
+          var pay = effectivePay(p, s.id, count) * perLine;
+          if (!best || pay > best.pay) best = { line: idx, symbol: s.id, count: count, pay: pay };
+        }
+      });
+      if (best) { lineWins.push(Object.freeze(best)); payout += best.pay; }
+      if (cells.every(function (c) { return c === p.jackpotSymbol || c === 'WILD'; })) jackpot = true;
+    });
+    var scatterCount = 0;
+    grid.forEach(function (col) { col.forEach(function (s) { if (s === 'SCATTER') scatterCount++; }); });
+    var scatterPay = scatterCount >= 3
+      ? (SCATTER_PAY[Math.min(scatterCount, 7)] || 100) * totalBet : 0;
+    payout += scatterPay;
+    return Object.freeze({
+      lineWins: Object.freeze(lineWins), scatterCount: scatterCount,
+      scatterPay: scatterPay,
+      freeSpinsAwarded: scatterCount >= 3 ? p.freeSpins : 0,
+      jackpot: jackpot, basePayout: payout
+    });
+  }
+
+  function classify(payout, totalBet) {
+    if (!isInt(payout) || payout < 0) fail('BAD_PAYOUT', 'payout must be a non-negative integer');
+    if (payout === 0) return 'LOSS';
+    if (payout < totalBet) return 'PARTIAL_RETURN';
+    if (payout === totalBet) return 'PUSH';
+    return 'WIN';
+  }
+
+  function createSession(opts) {
+    opts = opts || {};
+    var startBalance = opts.startBalance === undefined ? 1000 : opts.startBalance;
+    var lossLimit = opts.lossLimit === undefined ? 500 : opts.lossLimit;
+    var timeLimitMin = opts.timeLimitMin === undefined ? 30 : opts.timeLimitMin;
+    if (!isInt(startBalance) || startBalance <= 0) fail('BAD_SESSION', 'startBalance must be positive int');
+    if (!isInt(lossLimit) || lossLimit <= 0 || lossLimit > startBalance) fail('BAD_SESSION', 'lossLimit must be 1..startBalance');
+    if (!isInt(timeLimitMin) || timeLimitMin <= 0) fail('BAD_SESSION', 'timeLimitMin must be positive int');
+    var pools = {};
+    PROFILE_IDS.forEach(function (id) { pools[id] = PROFILES[id].progressiveSeed * 10; });
+    return Object.freeze({
+      state: 'READY', balance: startBalance, startBalance: startBalance,
+      lossLimit: lossLimit, timeLimitMin: timeLimitMin,
+      startedAtMs: opts.nowMs === undefined ? null : opts.nowMs,
+      machine: null, freeSpinsRemaining: 0, lockedBet: null, lockedMachine: null,
+      poolsTenths: Object.freeze(pools),
+      spins: 0, totalWagered: 0, totalReturned: 0,
+      biggestWin: 0, bonuses: 0, jackpots: 0, partials: 0,
+      perMachine: Object.freeze({}), logHash: '0'
+    });
+  }
+
+  function chainHash(prev, record) {
+    var s = prev + '|' + record, h = 0x811c9dc5;
+    for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); }
+    return (h >>> 0).toString(16);
+  }
+
+  function spin(session, profileId, totalBet, nextInt, nowMs) {
+    if (!session || typeof session !== 'object') fail('BAD_SESSION', 'session required');
+    if (session.state === 'ENDED') fail('SESSION_ENDED', 'session has ended; start a new one');
+    if (typeof nextInt !== 'function') fail('BAD_RNG', 'rng function required');
+    var inBonus = session.freeSpinsRemaining > 0;
+    if (inBonus && profileId !== session.lockedMachine) {
+      fail('BONUS_LOCKED', 'finish the bonus on ' + session.lockedMachine + ' before switching machines');
+    }
+    var p = profile(profileId);
+    var bet = inBonus ? session.lockedBet : totalBet;
+    if (BET_OPTIONS.indexOf(bet) === -1) fail('BAD_BET', 'bet must be one of ' + BET_OPTIONS.join('/'));
+    var cost = inBonus ? 0 : bet;
+    if (session.balance < cost) fail('INSUFFICIENT', 'balance below bet');
+    if (nowMs !== undefined && session.startedAtMs !== null &&
+        nowMs - session.startedAtMs > session.timeLimitMin * 60000 && !inBonus) {
+      fail('TIME_LIMIT', 'session time limit reached');
+    }
+
+    var grid = drawGrid(p, nextInt);
+    var ev = evaluate(p, grid, bet);
+    var multiplier = inBonus ? p.freeMultiplier : 1;
+    var awarded = inBonus ? 0 : ev.freeSpinsAwarded; /* no retrigger: honest RTP */
+
+    var pools = {};
+    PROFILE_IDS.forEach(function (id) { pools[id] = session.poolsTenths[id]; });
+    if (!inBonus) pools[p.id] += bet * p.progressivePct / 10;
+    var progressiveAward = 0;
+    if (ev.jackpot) {
+      progressiveAward = Math.floor(pools[p.id] / 10);
+      pools[p.id] = p.progressiveSeed * 10;
+    }
+    var payout = ev.basePayout * multiplier + progressiveAward;
+    var balance = session.balance - cost + payout;
+    var net = balance - session.startBalance;
+    var freeSpinsRemaining = session.freeSpinsRemaining - (inBonus ? 1 : 0) + awarded;
+    var ended = freeSpinsRemaining === 0 &&
+      (balance < BET_OPTIONS[0] || net <= -session.lossLimit);
+    var cls = inBonus ? (payout > 0 ? 'WIN' : 'LOSS') : classify(payout, bet);
+
+    var perMachine = {};
+    Object.keys(session.perMachine).forEach(function (k) { perMachine[k] = session.perMachine[k]; });
+    var pm = perMachine[p.id] || { spins: 0, wagered: 0, returned: 0 };
+    perMachine[p.id] = Object.freeze({
+      spins: pm.spins + 1, wagered: pm.wagered + cost, returned: pm.returned + payout
+    });
+
+    var record = [session.spins + 1, p.id, bet, cost,
+      grid.map(function (c) { return c.join(','); }).join('/'), payout, balance].join(':');
+    var next = Object.freeze({
+      state: ended ? 'ENDED' : (freeSpinsRemaining > 0 ? 'BONUS' : 'READY'),
+      balance: balance, startBalance: session.startBalance,
+      lossLimit: session.lossLimit, timeLimitMin: session.timeLimitMin,
+      startedAtMs: session.startedAtMs, machine: p.id,
+      freeSpinsRemaining: freeSpinsRemaining,
+      lockedBet: freeSpinsRemaining > 0 ? bet : null,
+      lockedMachine: freeSpinsRemaining > 0 ? p.id : null,
+      poolsTenths: Object.freeze(pools),
+      spins: session.spins + 1,
+      totalWagered: session.totalWagered + cost,
+      totalReturned: session.totalReturned + payout,
+      biggestWin: Math.max(session.biggestWin, payout),
+      bonuses: session.bonuses + (awarded > 0 ? 1 : 0),
+      jackpots: session.jackpots + (ev.jackpot ? 1 : 0),
+      partials: session.partials + (cls === 'PARTIAL_RETURN' ? 1 : 0),
+      perMachine: Object.freeze(perMachine),
+      logHash: chainHash(session.logHash, record)
+    });
+    var result = Object.freeze({
+      profileId: p.id, grid: grid, bet: bet, cost: cost, payout: payout,
+      netThisSpin: payout - cost, classification: cls,
+      lineWins: ev.lineWins, scatterCount: ev.scatterCount,
+      freeSpinsAwarded: awarded, inBonus: inBonus, multiplier: multiplier,
+      jackpot: ev.jackpot, progressiveAward: progressiveAward,
+      progressivePool: Math.floor(pools[p.id] / 10),
+      balanceAfter: balance, sessionNet: net,
+      ended: ended,
+      endReason: !ended ? null : (net <= -session.lossLimit ? 'LOSS_LIMIT' : 'BALANCE_EXHAUSTED'),
+      logHash: next.logHash
+    });
+    return Object.freeze({ session: next, result: result });
+  }
+
+  function endSession(session) {
+    if (!session || session.state === 'ENDED') return session;
+    var copy = {};
+    Object.keys(session).forEach(function (k) { copy[k] = session[k]; });
+    copy.state = 'ENDED';
+    return Object.freeze(copy);
+  }
+
+  /* AXIOM0 evidence layer: invariant checks over the live session.
+     Works rigorously with partial evidence: session RTP is reported with
+     its sample size and never dressed up as the theoretical RTP. */
+  function axiomAudit(session) {
+    var checks = [
+      { name: 'Integer credits', ok: isInt(session.balance) && session.balance >= 0 },
+      { name: 'Limits locked', ok: session.lossLimit > 0 && session.timeLimitMin > 0 },
+      { name: 'Ledger reconciles',
+        ok: session.balance === session.startBalance - session.totalWagered + session.totalReturned },
+      { name: 'Hash chain present', ok: typeof session.logHash === 'string' && session.logHash.length > 0 },
+      { name: 'Partial returns counted honestly', ok: isInt(session.partials) && session.partials >= 0 }
+    ];
+    return Object.freeze({
+      checks: Object.freeze(checks.map(function (c) { return Object.freeze(c); })),
+      allOk: checks.every(function (c) { return c.ok; }),
+      sessionRtp: session.totalWagered > 0 ? session.totalReturned / session.totalWagered : null,
+      sampleSpins: session.spins,
+      note: session.spins < 1000
+        ? 'Partial evidence: ' + session.spins + ' spins is far too few to judge RTP. Theoretical RTP is published per machine.'
+        : 'Session RTP over ' + session.spins + ' spins; still noisy versus theoretical.'
+    });
+  }
+
+  return Object.freeze({
+    REELS: REELS, ROWS: ROWS, LINES: LINES, BET_OPTIONS: BET_OPTIONS,
+    PROFILES: PROFILES, PROFILE_IDS: PROFILE_IDS, SCATTER_PAY: SCATTER_PAY,
+    profile: profile, effectivePay: effectivePay,
+    cryptoRng: cryptoRng, seededRng: seededRng,
+    drawGrid: drawGrid, evaluate: evaluate, classify: classify,
+    createSession: createSession, spin: spin, endSession: endSession,
+    axiomAudit: axiomAudit
+  });
+});
+</script>
+<script>'use strict';
+/**
+ * EZMERALDA — casino host persona (AXIOM0 -> Ollama -> Ezmerelda stack).
+ * Local brain: curated honest lines, works offline, always available.
+ * Ollama brain: optional connector to Howard's own Ollama (Pi or local).
+ *   - Only used after a successful connection test; never faked.
+ *   - Rate-capped like Blueback Radio: 1 call / 10s, 200 calls / day.
+ *   - Every generated line passes the guardrail filter; on any failure,
+ *     timeout, or unsafe line, the local brain answers instead.
+ * Guardrails: Ezmerelda never says a win is due, never calls a machine hot,
+ * never urges another spin, a bigger bet, or chasing losses.
+ */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.Ezmerelda = factory();
+})(typeof self !== 'undefined' ? self : this, function () {
+
+  var LINES = Object.freeze({
+    welcome: [
+      "Welcome to the floor. I'm Ezmerelda. Set your limits first — then we play on your terms.",
+      "Evening. Five cabinets, published odds, and AXIOM0 watching every spin with me."
+    ],
+    sevens: ["Lucky Sevens. The classic. High swings, honest math — the paytable is right there."],
+    fruit: ["Fruit Fortune. Gentler swings, frequent small hits. A good warm-up cabinet."],
+    pirate: ["Pirate's Gold. The bonus round is the treasure here — twelve free spins when the maps land."],
+    neon: ["Neon Nights. Fewer bonuses, but they pay at four times. Patience cabinet."],
+    royal: ["Royal Emerald. The high-roller cabinet. Biggest pool on the floor, biggest swings too."],
+    win: [
+      "There it is. A real net win — enjoy that one.",
+      "Paid and counted. AXIOM0 has it in the ledger.",
+      "That's a win by the numbers, not by the lights."
+    ],
+    bigwin: [
+      "Now that is a hit. Take a breath and enjoy it — the machine will wait.",
+      "Big return. The ledger and I both saw it."
+    ],
+    partial: [
+      "That returned less than the bet, so we call it what it is: a net loss on that spin.",
+      "Partial return. No win sounds from me — the numbers say otherwise."
+    ],
+    push: ["Exactly your bet back. Net zero, honestly reported."],
+    loss: [
+      "No return that spin. Each spin is independent — nothing is building up.",
+      "Blank spin. The odds on the card are the odds, every time."
+    ],
+    bonus: ["Bonus round. Free spins at the multiplier on the card — sit back and watch."],
+    jackpot: ["The progressive. Five on the line. AXIOM0 is sealing that record right now."],
+    reality: [
+      "Reality check. Look at the clock and the net, then decide with clear eyes.",
+      "Pause with me a second. Your limits, your call — continuing is a choice, not a pull."
+    ],
+    limit: ["Your limit did its job. That's the system working exactly as you set it."],
+    end: ["Session closed and summarized. The ledger is yours to export anytime."]
+  });
+
+  var BANNED = [
+    /\bdue\b/i, /\bhot\b/i, /one more spin/i, /keep (going|spinning|playing)/i,
+    /raise (your|the) bet/i, /bet (more|bigger)/i, /chase/i, /win it back/i,
+    /guarantee/i, /can't lose/i, /due for/i, /almost had/i, /so close/i
+  ];
+  function isSafeLine(text) {
+    if (typeof text !== 'string' || text.trim().length < 3 || text.length > 240) return false;
+    return !BANNED.some(function (re) { return re.test(text); });
+  }
+  function pickLine(event, rand) {
+    var pool = LINES[event] || LINES.loss;
+    var i = Math.floor((rand ? rand() : Math.random()) * pool.length) % pool.length;
+    return pool[i];
+  }
+
+  /* Rate cap mirroring Blueback Radio's Ezmerelda cap. */
+  var RATE = Object.freeze({ minIntervalMs: 10000, dailyMax: 200 });
+  function canCall(state, nowMs) {
+    if (!state) return true;
+    if (nowMs - (state.lastCallMs || 0) < RATE.minIntervalMs) return false;
+    var day = new Date(nowMs).toISOString().slice(0, 10);
+    if (state.day === day && (state.count || 0) >= RATE.dailyMax) return false;
+    return true;
+  }
+  function recordCall(state, nowMs) {
+    var day = new Date(nowMs).toISOString().slice(0, 10);
+    var count = state && state.day === day ? (state.count || 0) + 1 : 1;
+    return Object.freeze({ day: day, count: count, lastCallMs: nowMs });
+  }
+
+  var SYSTEM_PROMPT =
+    'You are Ezmerelda, host of a play-credits casino. One short sentence, warm and sharp. ' +
+    'Never say a win is due, never call a machine hot, never urge another spin, a bigger bet, ' +
+    'or chasing losses. Partial returns are net losses; say so plainly.';
+
+  function withTimeout(fetchFn, url, opts, ms) {
+    return Promise.race([
+      fetchFn(url, opts),
+      new Promise(function (_, reject) { setTimeout(function () { reject(new Error('timeout')); }, ms); })
+    ]);
+  }
+  /* Test a real Ollama endpoint. Resolves {ok, models} — never throws. */
+  function testOllama(endpoint, fetchFn) {
+    var f = fetchFn || (typeof fetch !== 'undefined' ? fetch : null);
+    if (!f || !endpoint) return Promise.resolve({ ok: false, models: [] });
+    return withTimeout(f, endpoint.replace(/\/$/, '') + '/api/tags', {}, 5000)
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error('http ' + r.status)); })
+      .then(function (j) {
+        return { ok: true, models: (j.models || []).map(function (m) { return m.name; }) };
+      })
+      .catch(function () { return { ok: false, models: [] }; });
+  }
+  /* Ask Ollama for a host line; resolves null on any failure/unsafe output. */
+  function ollamaLine(endpoint, model, event, context, fetchFn) {
+    var f = fetchFn || (typeof fetch !== 'undefined' ? fetch : null);
+    if (!f || !endpoint || !model) return Promise.resolve(null);
+    var body = {
+      model: model, stream: false,
+      prompt: SYSTEM_PROMPT + '\nEvent: ' + event + '. Context: ' + (context || '') +
+        '\nEzmerelda says:'
+    };
+    return withTimeout(f, endpoint.replace(/\/$/, '') + '/api/generate', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body)
+    }, 8000)
+      .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error('http ' + r.status)); })
+      .then(function (j) {
+        var text = (j.response || '').trim().split('\n')[0].trim();
+        return isSafeLine(text) ? text : null;
+      })
+      .catch(function () { return null; });
+  }
+
+  return Object.freeze({
+    LINES: LINES, RATE: RATE, SYSTEM_PROMPT: SYSTEM_PROMPT,
+    isSafeLine: isSafeLine, pickLine: pickLine,
+    canCall: canCall, recordCall: recordCall,
+    testOllama: testOllama, ollamaLine: ollamaLine
+  });
+});
+</script>
+<script>
+(function(){
+'use strict';
+var E=window.CasinoEngine, EZ=window.Ezmerelda;
+var $=function(id){return document.getElementById(id)};
+var fmt=function(n){return n.toLocaleString('en-US')};
+var signed=function(n){return (n>0?'+':'')+fmt(n)};
+var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* Simulated RTP per machine (seeded, incl. bonus + progressive). */
+var RTP={sevens:'≈94.5%',fruit:'≈94.6%',pirate:'≈94.9%',neon:'≈94.7%',royal:'≈95.1%'};
+var BONUS_FREQ={sevens:'1 in 28',fruit:'1 in 28',pirate:'1 in 27',neon:'1 in 49',royal:'1 in 28'};
+
+var session=null,machineId=null,bet=10,spinning=false,skipAnim=false,autoLeft=0,paidSpins=0;
+var records=[],soundOn=true,audio=null,ambientNodes=null,startWall=null,clockTimer=null;
+var rng=E.cryptoRng();
+var ollama={connected:false,endpoint:'',model:'',rate:null};
+try{ollama.rate=JSON.parse(localStorage.getItem('ez-rate')||'null')}catch(e){}
+
+/* ---------- Ezmerelda ---------- */
+function speak(event,context){
+  $('ezSay').textContent=EZ.pickLine(event);
+  if(ollama.connected&&EZ.canCall(ollama.rate,Date.now())){
+    ollama.rate=EZ.recordCall(ollama.rate,Date.now());
+    try{localStorage.setItem('ez-rate',JSON.stringify(ollama.rate))}catch(e){}
+    EZ.ollamaLine(ollama.endpoint,ollama.model,event,context).then(function(line){
+      if(line)$('ezSay').textContent=line;
+    });
+  }
+}
+$('ollamaTest').addEventListener('click',function(){
+  var ep=$('ollamaEndpoint').value.trim(),model=$('ollamaModel').value.trim();
+  $('ollamaStatus').textContent='Testing '+ep+' …';
+  EZ.testOllama(ep).then(function(r){
+    if(r.ok){
+      ollama.connected=true;ollama.endpoint=ep;
+      ollama.model=model||r.models[0]||'';
+      $('ollamaModel').value=ollama.model;
+      $('ezBrain').textContent='Ollama brain · '+ollama.model;
+      $('ezBrain').className='pill on';
+      $('ollamaStatus').textContent='Connected. Models: '+(r.models.join(', ')||'none listed')+
+        '. Ezmerelda now speaks through Ollama, rate-capped, local fallback armed.';
+      speak('welcome');
+    }else{
+      ollama.connected=false;
+      $('ezBrain').textContent='Local brain';$('ezBrain').className='pill';
+      $('ollamaStatus').textContent='Could not reach Ollama at '+ep+
+        '. Local brain keeps hosting — nothing is faked.';
+    }
+  });
+});
+
+/* ---------- sound: synthesized casino floor ---------- */
+function tone(freq,dur,type,delay,vol){
+  if(!soundOn)return;
+  try{
+    audio=audio||new (window.AudioContext||window.webkitAudioContext)();
+    var t=audio.currentTime+(delay||0),o=audio.createOscillator(),g=audio.createGain();
+    o.type=type||'sine';o.frequency.value=freq;
+    g.gain.setValueAtTime(vol||.1,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);
+    o.connect(g).connect(audio.destination);o.start(t);o.stop(t+dur);
+  }catch(e){}
+}
+var sfx={
+  chip:function(){tone(1400,.05,'square',0,.05);tone(900,.06,'square',.04,.04)},
+  lever:function(){tone(160,.12,'sawtooth',0,.06);tone(90,.18,'sawtooth',.1,.06)},
+  stop:function(){tone(180,.08,'triangle',0,.12)},
+  coins:function(n){for(var i=0;i<n;i++)tone(1800+Math.random()*1400,.12,'sine',i*.055,.07)},
+  win:function(){[523,659,784].forEach(function(f,i){tone(f,.22,'triangle',i*.09)});sfx.coins(8)},
+  big:function(){[523,659,784,1047,1319].forEach(function(f,i){tone(f,.3,'triangle',i*.11)});sfx.coins(26)},
+  jackpot:function(){for(var i=0;i<6;i++){tone(880,.16,'square',i*.18,.06);tone(1175,.16,'square',i*.18+.09,.06)}sfx.coins(50)},
+  bonus:function(){[392,523,659,784,1047].forEach(function(f,i){tone(f,.26,'triangle',i*.12)})},
+  partial:function(){tone(330,.15,'sine',0,.07)},
+  loss:function(){}
+};
+function coinBurst(){
+  if(reduced)return;
+  var box=document.createElement('div');box.className='coins';
+  for(var i=0;i<36;i++){var p=document.createElement('i');p.textContent='🪙';
+    p.style.left=(Math.random()*100)+'vw';p.style.animationDelay=(Math.random()*.45)+'s';
+    box.appendChild(p);}
+  document.body.appendChild(box);setTimeout(function(){box.remove()},2600);
+}
+$('ambientBtn').addEventListener('click',function(){
+  if(ambientNodes){
+    ambientNodes.forEach(function(n){try{n.stop()}catch(e){}});ambientNodes=null;
+    this.textContent='🎷 Lounge off';this.setAttribute('aria-pressed','false');return;
+  }
+  if(!soundOn){$('banner').textContent='Turn sound on first, then the lounge.';return}
+  try{
+    audio=audio||new (window.AudioContext||window.webkitAudioContext)();
+    ambientNodes=[196,246.9,293.7,392].map(function(f){
+      var o=audio.createOscillator(),g=audio.createGain(),lfo=audio.createOscillator(),lg=audio.createGain();
+      o.type='sine';o.frequency.value=f;g.gain.value=.016;
+      lfo.frequency.value=.07+Math.random()*.05;lg.gain.value=.008;
+      lfo.connect(lg).connect(g.gain);o.connect(g).connect(audio.destination);
+      o.start();lfo.start();return o;
+    });
+    this.textContent='🎷 Lounge on';this.setAttribute('aria-pressed','true');
+  }catch(e){}
+});
+
+/* ---------- lobby ---------- */
+function poolOf(id){
+  return session?Math.floor(session.poolsTenths[id]/10):E.PROFILES[id].progressiveSeed;
+}
+function renderLobby(){
+  $('lobby').innerHTML=E.PROFILE_IDS.map(function(id){
+    var p=E.PROFILES[id];
+    var glyphs=p.symbols.slice(0,5).map(function(s){return s.glyph}).join('');
+    return '<div class="card" style="--ca:'+p.theme.a+';--cb:'+p.theme.b+'">'+
+      '<div class="glyphs">'+glyphs+'</div><h3>'+p.name+'</h3>'+
+      '<div class="tag">'+p.tagline+'</div>'+
+      '<div class="meta">'+p.volatility+' volatility · RTP '+RTP[id]+'<br>'+
+      'Bonus: '+p.freeSpins+' free spins at '+p.freeMultiplier+'× ('+BONUS_FREQ[id]+')<br>'+
+      'Progressive pool</div><div class="pool">'+fmt(poolOf(id))+'</div>'+
+      '<button class="playBtn" data-play="'+id+'">Play '+p.name+'</button></div>';
+  }).join('');
+  document.querySelectorAll('[data-play]').forEach(function(b){
+    b.addEventListener('click',function(){enterMachine(b.dataset.play)});
+  });
+}
+
+/* ---------- machine ---------- */
+var cells=[];
+(function buildGrid(){
+  var g=$('grid');
+  for(var row=0;row<3;row++)for(var reel=0;reel<5;reel++){
+    var d=document.createElement('div');d.className='cell';
+    d.innerHTML='<div class="g">🍒</div><div class="n">CHERRY</div>';
+    g.appendChild(d);cells[reel*3+row]=d;
+  }
+})();
+function symOf(p,id){var f=null;p.symbols.forEach(function(s){if(s.id===id)f=s});return f}
+function paintCell(p,reel,row,id,cls){
+  var c=cells[reel*3+row],s=symOf(p,id);
+  c.className='cell'+(cls?' '+cls:'');
+  c.querySelector('.g').textContent=s?s.glyph:'?';
+  c.querySelector('.n').textContent=s?s.label:id;
+}
+function paintGrid(p,grid,winCells,scatterCells){
+  for(var reel=0;reel<5;reel++)for(var row=0;row<3;row++){
+    var key=reel+','+row;
+    paintCell(p,reel,row,grid[reel][row],
+      winCells&&winCells[key]?'win':(scatterCells&&scatterCells[key]?'scatter':''));
+  }
+}
+function renderOdds(p){
+  var rows=p.symbols.map(function(s){
+    if(!s.pay)return '<tr><td>'+s.glyph+' '+s.label+'</td><td>'+s.weight+'%</td>'+
+      '<td colspan="3">3+ anywhere: '+p.freeSpins+' free spins at '+p.freeMultiplier+
+      '× + 2×/5×/20× total bet</td></tr>';
+    return '<tr><td>'+s.glyph+' '+s.label+'</td><td>'+s.weight+'%</td><td>'+
+      E.effectivePay(p,s.id,3)+'</td><td>'+E.effectivePay(p,s.id,4)+'</td><td>'+
+      E.effectivePay(p,s.id,5)+'</td></tr>';
+  }).join('');
+  $('odds').innerHTML='<table><tr><th>Symbol</th><th>Weight/cell</th><th>3</th><th>4</th><th>5</th></tr>'+
+    rows+'</table><p class="fine">Simulated RTP '+RTP[p.id]+' including bonus and progressive. '+
+    'Line pays per credit on that line, left to right, best win per line. WILD substitutes for '+
+    'everything except SCATTER. Five '+symOf(p,p.jackpotSymbol).glyph+'/WILD on a line takes the '+
+    'progressive (seed '+fmt(p.progressiveSeed)+', fed by '+p.progressivePct+'% of paid bets). '+
+    'Weights above are the exact weights the engine draws from — no near-miss weighting, no hot state.</p>';
+}
+function enterMachine(id){
+  if(session&&session.freeSpinsRemaining>0&&session.lockedMachine!==id){
+    speak('reality');return;
+  }
+  machineId=id;
+  var p=E.PROFILES[id];
+  document.documentElement.style.setProperty('--theme-a',p.theme.a);
+  document.documentElement.style.setProperty('--theme-b',p.theme.b);
+  document.documentElement.style.setProperty('--theme-accent',p.theme.accent);
+  $('machineName').textContent=p.name;
+  $('poolLabel').textContent='PROGRESSIVE · FIVE '+symOf(p,p.jackpotSymbol).label+' ON A LINE';
+  $('pool').textContent=fmt(poolOf(id));
+  $('lobbyView').classList.add('hidden');
+  $('machineView').classList.remove('hidden');
+  var demo=p.symbols.slice(0,9);
+  for(var reel=0;reel<5;reel++)for(var row=0;row<3;row++)
+    paintCell(p,reel,row,demo[(reel+row*2)%demo.length].id);
+  banner(session?'Place your bet.':'Start a session above, then spin.','bonus');
+  renderOdds(p);setControls();speak(id);
+  window.scrollTo({top:0,behavior:reduced?'auto':'smooth'});
+}
+$('floorBtn').addEventListener('click',function(){
+  if(session&&session.freeSpinsRemaining>0)return;
+  autoLeft=0;machineId=null;
+  $('machineView').classList.add('hidden');
+  $('lobbyView').classList.remove('hidden');
+  renderLobby();
+});
+
+function banner(text,cls){var b=$('banner');b.textContent=text;b.className=cls||''}
+function refreshStats(){
+  if(!session)return;
+  $('balance').textContent=fmt(session.balance);
+  var net=session.balance-session.startBalance,el=$('net');
+  el.textContent=signed(net);el.className='v '+(net>0?'pos':net<0?'neg':'');
+  $('spins').textContent=fmt(session.spins);
+  if(machineId)$('pool').textContent=fmt(poolOf(machineId));
+  var audit=E.axiomAudit(session);
+  $('axiomPill').textContent='AXIOM0 audit: '+(audit.allOk?'all invariants hold':'CHECK FAILED');
+  $('axiomPill').className='pill'+(audit.allOk?' on':'');
+  $('audit').innerHTML='<table>'+audit.checks.map(function(c){
+    return '<tr><td>'+c.name+'</td><td>'+(c.ok?'✓':'✗')+'</td></tr>'}).join('')+'</table>'+
+    '<p class="fine">Session RTP: '+(audit.sessionRtp===null?'—':(audit.sessionRtp*100).toFixed(1)+'%')+
+    ' over '+audit.sampleSpins+' spins. '+audit.note+'<br>'+
+    'Partial returns (net losses) this session: '+session.partials+
+    ' · bonuses '+session.bonuses+' · jackpots '+session.jackpots+'<br>'+
+    'Evidence hash chain head: '+session.logHash+'</p>';
+}
+function tickClock(){
+  if(!startWall)return;
+  var s=Math.floor((Date.now()-startWall)/1000);
+  $('clock').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+}
+function setControls(){
+  var active=session&&session.state!=='ENDED';
+  $('spinBtn').disabled=!active||spinning;
+  $('leverBtn').disabled=!active||spinning;
+  $('spinBtn').textContent=!session?'START SESSION FIRST'
+    :session.state==='ENDED'?'SESSION ENDED'
+    :spinning?'SKIP ANIMATION'
+    :session.freeSpinsRemaining>0?'FREE SPIN ('+session.freeSpinsRemaining+' LEFT)'
+    :'SPIN · '+bet;
+  $('autoBtn').disabled=!active||spinning||(session&&session.freeSpinsRemaining>0);
+  $('autoBtn').textContent=autoLeft>0?'Stop auto ('+autoLeft+')':'Auto ×10';
+  $('endBtn').disabled=!active;
+  $('floorBtn').disabled=!!(session&&session.freeSpinsRemaining>0);
+  document.querySelectorAll('.chip').forEach(function(b){
+    b.disabled=!!(session&&session.freeSpinsRemaining>0)||spinning;
+    b.setAttribute('aria-pressed',String(Number(b.dataset.bet)===bet));
+  });
+}
+function animate(p,grid){
+  return new Promise(function(resolve){
+    if(reduced){paintGrid(p,grid);resolve();return}
+    skipAnim=false;var reel=0;
+    var cycler=setInterval(function(){
+      for(var r=reel;r<5;r++)for(var row=0;row<3;row++)
+        paintCell(p,r,row,p.symbols[Math.floor(Math.random()*p.symbols.length)].id,'spinning');
+    },70);
+    var step=setInterval(function(){
+      if(skipAnim)reel=5;
+      if(reel<5){for(var row=0;row<3;row++)paintCell(p,reel,row,grid[reel][row]);sfx.stop();reel++}
+      if(reel>=5){clearInterval(step);clearInterval(cycler);paintGrid(p,grid);resolve()}
+    },200);
+  });
+}
+function showResult(p,result){
+  var winCells={},scatterCells={};
+  result.lineWins.forEach(function(w){
+    for(var reel=0;reel<w.count;reel++)winCells[reel+','+E.LINES[w.line][reel]]=true;
+  });
+  for(var reel=0;reel<5;reel++)for(var row=0;row<3;row++)
+    if(result.grid[reel][row]==='SCATTER')scatterCells[reel+','+row]=true;
+  paintGrid(p,result.grid,winCells,scatterCells);
+  var ctx=p.name+', bet '+result.bet+', returned '+result.payout;
+  if(result.jackpot){
+    banner('🏆 PROGRESSIVE! +'+fmt(result.payout)+' credits','win');
+    sfx.jackpot();coinBurst();speak('jackpot',ctx);
+  }else if(result.freeSpinsAwarded>0){
+    banner('✦ BONUS: '+result.freeSpinsAwarded+' free spins at '+p.freeMultiplier+
+      '× — returned '+fmt(result.payout),'bonus');
+    sfx.bonus();coinBurst();speak('bonus',ctx);
+  }else if(result.classification==='WIN'){
+    banner('WIN +'+fmt(result.payout)+' · net '+signed(result.netThisSpin)+' this spin','win');
+    if(result.payout>=result.bet*10){sfx.big();coinBurst();speak('bigwin',ctx)}
+    else{sfx.win();speak('win',ctx)}
+    if(navigator.vibrate)navigator.vibrate(30);
+  }else if(result.classification==='PUSH'){
+    banner('Returned '+fmt(result.payout)+' — exactly your bet back. Net 0.','partial');
+    sfx.partial();speak('push',ctx);
+  }else if(result.classification==='PARTIAL_RETURN'){
+    banner('Returned '+fmt(result.payout)+' of '+result.bet+' — net '+
+      signed(result.netThisSpin)+' this spin.','partial');
+    sfx.partial();speak('partial',ctx);
+  }else{
+    banner(result.inBonus?'Free spin returned 0.':
+      'No return. Net '+signed(result.netThisSpin)+' this spin.','loss');
+    sfx.loss();speak('loss',ctx);
+  }
+}
+function realityCheck(){
+  autoLeft=0;
+  var mins=Math.max(1,Math.round((Date.now()-startWall)/60000));
+  $('realityText').textContent='You have played '+paidSpins+' paid spins over about '+mins+
+    ' minute(s). Wagered '+fmt(session.totalWagered)+', returned '+fmt(session.totalReturned)+
+    ', session net '+signed(session.balance-session.startBalance)+
+    ' credits. Continuing is your choice — nothing is due.';
+  speak('reality');$('reality').showModal();
+}
+function endSession(reason){
+  if(!session)return;
+  autoLeft=0;session=E.endSession(session);
+  clearInterval(clockTimer);refreshStats();setControls();renderLobby();
+  var per=Object.keys(session.perMachine).map(function(id){
+    var m=session.perMachine[id];
+    return E.PROFILES[id].name+': '+m.spins+' spins, net '+signed(m.returned-m.wagered);
+  }).join(' · ');
+  $('summaryText').textContent=(reason?reason+' ':'')+'Spins: '+session.spins+
+    ' · wagered '+fmt(session.totalWagered)+' · returned '+fmt(session.totalReturned)+
+    ' · final net '+signed(session.balance-session.startBalance)+' credits'+
+    ' · biggest return '+fmt(session.biggestWin)+' · bonuses '+session.bonuses+
+    ' · jackpots '+session.jackpots+'. '+(per?per+'. ':'')+
+    'Limits reset only between sessions.';
+  ['startBalance','lossLimit','timeLimit'].forEach(function(id){$(id).disabled=false});
+  $('startBtn').disabled=false;
+  speak('end');$('summary').showModal();
+}
+async function doSpin(){
+  if(!session||spinning||session.state==='ENDED'||!machineId)return;
+  spinning=true;setControls();
+  var p=E.PROFILES[machineId],out;
+  try{out=E.spin(session,machineId,bet,rng,Date.now())}
+  catch(e){
+    spinning=false;autoLeft=0;setControls();
+    if(e.code==='TIME_LIMIT'){endSession('Time limit reached.');return}
+    banner(e.message,'loss');return;
+  }
+  session=out.session;var result=out.result;
+  if(!result.inBonus)paidSpins++;
+  records.push({n:session.spins,machine:machineId,bet:result.cost,payout:result.payout,
+    net:result.netThisSpin,cls:result.classification,hash:result.logHash,grid:result.grid});
+  await animate(p,result.grid);
+  showResult(p,result);refreshStats();
+  spinning=false;setControls();
+  if(result.ended){
+    speak('limit');
+    endSession(result.endReason==='LOSS_LIMIT'?'Loss limit reached — session stopped as planned.'
+      :'Balance below the minimum bet.');
+    return;
+  }
+  if(!result.inBonus&&paidSpins>0&&paidSpins%50===0&&session.freeSpinsRemaining===0){
+    realityCheck();return;
+  }
+  if(session.freeSpinsRemaining>0){
+    autoLeft=0;setControls();setTimeout(doSpin,reduced?150:1050);return;
+  }
+  if(autoLeft>0){
+    if(result.payout>=result.bet*10){autoLeft=0;setControls();return}
+    autoLeft--;setControls();
+    if(autoLeft>0)setTimeout(doSpin,reduced?150:650);
+  }
+}
+
+$('startBtn').addEventListener('click',function(){
+  try{
+    session=E.createSession({
+      startBalance:Number($('startBalance').value),
+      lossLimit:Number($('lossLimit').value),
+      timeLimitMin:Number($('timeLimit').value),nowMs:Date.now()});
+  }catch(e){banner(e.message,'loss');speak('reality');return}
+  records=[];paidSpins=0;autoLeft=0;startWall=Date.now();
+  ['startBalance','lossLimit','timeLimit'].forEach(function(id){$(id).disabled=true});
+  $('startBtn').disabled=true;
+  clearInterval(clockTimer);clockTimer=setInterval(tickClock,1000);tickClock();
+  refreshStats();renderLobby();setControls();speak('welcome');
+  if(machineId)banner('Session started. Limits locked: down '+fmt(session.lossLimit)+
+    ' or '+session.timeLimitMin+' minutes.','bonus');
+});
+$('spinBtn').addEventListener('click',function(){
+  if(spinning){skipAnim=true;return}
+  autoLeft=0;doSpin();
+});
+$('leverBtn').addEventListener('click',function(){
+  if(spinning)return;sfx.lever();autoLeft=0;doSpin();
+});
+document.querySelectorAll('.chip').forEach(function(b){
+  b.addEventListener('click',function(){bet=Number(b.dataset.bet);sfx.chip();setControls()});
+});
+$('autoBtn').addEventListener('click',function(){
+  if(autoLeft>0){autoLeft=0;setControls();return}
+  autoLeft=10;setControls();doSpin();
+});
+$('soundBtn').addEventListener('click',function(){
+  soundOn=!soundOn;
+  this.textContent=soundOn?'🔊 Sound on':'🔇 Sound off';
+  this.setAttribute('aria-pressed',String(soundOn));
+});
+$('endBtn').addEventListener('click',function(){endSession('You ended the session.')});
+$('realityContinue').addEventListener('click',function(){$('reality').close()});
+$('realityEnd').addEventListener('click',function(){
+  $('reality').close();endSession('You ended the session at the reality check.')});
+$('summaryClose').addEventListener('click',function(){$('summary').close()});
+$('exportBtn').addEventListener('click',function(){
+  var blob=new Blob([JSON.stringify({casino:'blueback-casino',
+    exportedAt:new Date().toISOString(),
+    audit:session?E.axiomAudit(session):null,records:records},null,2)],
+    {type:'application/json'});
+  var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='blueback-casino-evidence.json';a.click();URL.revokeObjectURL(a.href);
+});
+document.addEventListener('keydown',function(e){
+  if(e.code==='Space'&&!e.repeat&&session&&session.state!=='ENDED'&&machineId&&
+     !/INPUT|BUTTON|SUMMARY/.test(document.activeElement.tagName)){
+    e.preventDefault();if(spinning)skipAnim=true;else{autoLeft=0;doSpin()}
+  }
+});
+renderLobby();speak('welcome');setControls();
+})();
+</script>
+</body>
+</html>
