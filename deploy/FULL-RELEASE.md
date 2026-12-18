@@ -1,4 +1,7 @@
 # Blueback Gaming full premium release
+
+[Sound issues, fixes and verification steps](SOUND-ISSUES.md) · [Live audio check](https://bluebackgaming.com/verify-audio.html)
+
 The Grand Lobby is the entry page. The previous 3D floor lives at
 /casino-floor/ (legacy root hash links redirect). The original premium
 four-panel artwork is reused, not replaced. Ten remote two-seat rooms

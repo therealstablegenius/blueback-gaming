@@ -1,0 +1,67 @@
+# Blueback Gaming sound issues and fixes
+
+> “This is one of the most challenging projects yet and I love it.”
+>
+> — Howard Rice
+
+Reviewed December 18, 2026. The scope is the casino and its embedded ELI Studio. The separate ELI workstation has its own release process.
+
+[Check audio on this device](https://bluebackgaming.com/verify-audio.html) · [Current build manifest](https://bluebackgaming.com/build.json) · [ELI Studio](https://bluebackgaming.com/casino-floor/#/studio)
+
+## What failed and what changed
+
+| ID | Reported or reproduced problem | Change | Verification and limits |
+| --- | --- | --- | --- |
+| S01 | The first tap on “Sound on” muted a fresh session. The control showed the saved preference before audio started. | The button now says “Enable sound” until the audio context is running. The global gesture handler skips the sound button. A failed start offers a retry. | Reproduced zero output before the fix. After the fix, the first tap produced a signal in Chromium. |
+| S02 | The floor could enable sound but could not reliably mute it. Settings differed by room. | One mixer saves master sound and narration separately. Mute disconnects the output and cancels speech. | Verified silence after mute, sound after re-enabling, and voice preference across navigation. Storage restrictions may prevent persistence. |
+| S03 | Ezmerelda could appear as text only on browsers without a local English voice. | Added recorded synthetic speech for introductions, turns and outcomes, independent voice controls, and optional After Hours phrases. | The public check plays the welcome clip. Unrecorded dynamic lines still depend on local speech synthesis. After Hours recombines recorded phrases every 48 hours. |
+| S04 | Classic 777 had minimal spin audio. An occasional animation stall could prevent a result announcement. | Added reel motion and stop cues, clamped negative animation progress, and gated result announcements on receipt verification and operator settings. | Local demo spins completed. A positive return below the wager is a net loss. No win cue should play for it. |
+| S05 | Multiplayer moves lacked distinct feedback. | Added card, tile, dice, wheel and reel cues tied to the table state. | Room greetings produced browser audio in ten rooms. Full two-device listening checks for each move remain open. |
+| S06 | Studio Play and decorative meters could suggest sound without demonstrating output. The menu pushed pads off the first screen. | Play now runs a 92 BPM pattern. The meters sample audio. Test sound plays a tone. The menu overlays the pads and the studio requests a screen wake lock. | All 16 pads produced a signal locally. Menu toggling preserved playback. Mute and Stop silenced it. Screen wake depends on permission and the visible tab. |
+| S07 | Opening video, TV and studio playback had separate sound paths. | The HRM replay respects master mute. Leaving the lounge mutes the YouTube player or unloads the Granicus frame. The studio stops when hidden or exited. | Verified muted HRM replay and return to the lobby. External player audio still requires provider and device checks. |
+| S08 | A session alone could not establish which voice code was served. Mixed versions briefly caused a missing mixer error during deployment. | Added build IDs, versioned script URLs, a SHA-256 manifest, expandable served code excerpts and a public welcome signal check. | A stale test copy of stage.js produced 11/12 matches. The correct release produced 12/12. The hashes check consistency with the served manifest. The manifest has no independent signature. |
+
+## If the player still hears silence
+
+1. Open the [audio check](https://bluebackgaming.com/verify-audio.html) in the affected browser. Record the build ID and any failed file. If versions differ, reload after deployment and check again.
+2. Tap **Enable sound** if shown. Select **Voice off** to turn narration on if needed. Tap **Play welcome**. Record the result.
+3. If the signal is present but inaudible, check tab mute, site audio permissions, media volume, the OS volume mixer, Bluetooth routing and headphones. Compare with another browser on the same device.
+4. If the signal is absent, retry in the foreground after a tap. Compare **Test sound** in ELI Studio with **Play welcome**. A working tone and silent welcome narrow the failure to narration, clip loading or decoding.
+5. For a reproducible failure, record the URL, build ID, device, OS, browser version, output device, button labels, exact steps, observed signal and audible result. Omit credentials, session cookies and account data.
+
+## Evidence and remaining checks
+
+The production check on build [df1aa4810295](https://github.com/therealstablegenius/blueback-gaming/commit/df1aa48102955d094ec5b8dc72d753a33df0b77a) matched 12 files and detected a welcome signal. The 12 checks cover ten code files and two voice samples. They do not play every clip. Use the current manifest for subsequent releases.
+
+- **Open — reported speech dropouts.** [HRM issues 16 and 17](../hrm-issues/ISSUES-2026-12-18.md) reported possible missing MP3 routes, unavailable audio context, persisted mute and speech cancellation on iPhone. Record the exact failing request, HTTP status and clip name. Compare the first gesture with subsequent lines and test the silent switch in both positions. Two successful MP3 checks cannot rule out failures on other paths.
+- **Open — physical playback.** Confirm first tap, voice, mute, resume after interruption, and Bluetooth switching on iPhone Safari, Android Chrome and Windows Chrome. Record actual listening results before closing.
+- **Open — room transitions.** With two demo accounts, verify one cue per move, no duplicates on reconnect, and no carryover from TV or studio after leaving. Test each supported TV provider.
+- **Open — deployment continuity.** With an existing tab open during an update, check both a reload and a fresh tab. Both must load the new build with no missing mixer errors. A version query alone cannot pin an asset to a historical deployment.
+
+## Repeatable local checks
+
+Use Node 24 and installed project dependencies. Run the suites sequentially because release builds share the output directory.
+
+```sh
+npm test
+npm run test:release
+npm run test:saas
+npm run build:casino
+```
+
+For the additional browser check, use Python 3 with Playwright and Chromium installed. Set CHROMIUM_PATH to use an existing Chromium executable.
+
+```sh
+python -m pip install playwright
+python -m playwright install chromium
+python deploy/check-audio.py
+```
+
+The browser check uses a temporary loopback server, an in-memory database and a fresh mobile-sized Chromium context. It blocks external requests and samples the browser's audio output. It checks first-tap activation, each pad, the running beat with the menu open and closed, mute, saved narration preference, served file integrity and welcome playback. It makes no bets and requires no microphone.
+
+## Change history
+
+- [Shared sound and Ezmerelda voice](https://github.com/therealstablegenius/blueback-gaming/commit/9083ac54dd8031d2e2112e0b8534bb3e6a9f74fa)
+- [HRM replay thumbnail](https://github.com/therealstablegenius/blueback-gaming/commit/660e643e5d2bfe88a22011f0faf010880f917541)
+- [First-tap activation and studio controls](https://github.com/therealstablegenius/blueback-gaming/commit/bf54f7d51cee449bdf283562803b97677503a12a)
+- [Build stamp and public voice checks](https://github.com/therealstablegenius/blueback-gaming/commit/df1aa48102955d094ec5b8dc72d753a33df0b77a)

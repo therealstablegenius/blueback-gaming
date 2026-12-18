@@ -1,0 +1,97 @@
+"""Exercise the built casino locally with a temporary demo database and real Web Audio."""
+import os
+from pathlib import Path
+import subprocess
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+SERVER = """
+import {localServer,openStore} from './local.mjs';
+import {MachineCore} from './src/machine.ts';
+const server=localServer(new MachineCore(openStore()),{assetsDir:'dist-casino'});
+server.listen(0,'127.0.0.1',()=>console.log('http://127.0.0.1:'+server.address().port));
+"""
+# Observe the final connection to the browser destination, including detached buses.
+PROBE = """
+window.peak = 0;
+const connect = AudioNode.prototype.connect;
+AudioNode.prototype.connect = function(target, ...args) {
+  if (target !== this.context.destination) return connect.call(this, target, ...args);
+  const meter = this.context.createAnalyser();
+  connect.call(this, meter);
+  connect.call(meter, target);
+  const data = new Float32Array(meter.fftSize);
+  setInterval(() => {
+    meter.getFloatTimeDomainData(data);
+    for (const value of data) window.peak = Math.max(window.peak, Math.abs(value));
+  }, 12);
+  return target;
+};
+"""
+
+
+def check(browser, origin):
+    page = browser.new_page(viewport={"width": 390, "height": 844}, has_touch=True,
+                            is_mobile=True, service_workers="block")
+    page.set_default_timeout(12000)
+    page.route("**/*", lambda r: r.continue_() if r.request.url.startswith(origin + "/") else r.abort())
+    page.add_init_script(PROBE)
+    page.goto(origin + "/casino-floor/#/studio", wait_until="domcontentloaded")
+
+    def measure(selector, delay=300, silence=False):
+        page.evaluate("window.peak=0")
+        page.locator(selector).tap()
+        if silence:
+            page.wait_for_timeout(160)
+            page.evaluate("window.peak=0")
+        page.wait_for_timeout(delay)
+        peak = page.evaluate("window.peak")
+        print(selector, round(peak, 5))
+        if (silence and peak > 0.0001) or (not silence and peak < 0.001):
+            raise RuntimeError(f"Unexpected peak {peak} for {selector}")
+
+    if page.inner_text("#studioSoundBtn") != "Enable sound":
+        raise RuntimeError("Sound reported active before the first tap")
+    measure("#studioSoundBtn", 650)
+    # Disable narration and allow prior audio to finish before isolating each pad.
+    page.tap("#studioMenu")
+    page.tap("#floorVoice")
+    page.tap("#studioMenu")
+    if page.is_visible("#roomMenu"):
+        raise RuntimeError("Menu did not collapse")
+    page.wait_for_timeout(500)
+    for index in range(1, 17):
+        measure(f"#pads button:nth-child({index})", 450)
+    measure("#studioPlayBtn", 700)
+    measure("#studioMenu", 700)
+    measure("#studioMenu", 700)
+    measure("#studioSoundBtn", 700, silence=True)
+    page.goto(origin + "/verify-audio.html")
+    page.wait_for_selector('#summary[data-ok="true"]')
+    print(page.inner_text("#summary"))
+    if page.get_attribute("#host", "aria-pressed") != "false":
+        raise RuntimeError("Narration preference changed")
+    measure("#master")
+    if page.inner_text("#host") != "Voice off":
+        raise RuntimeError("Voice preference was lost on navigation")
+    page.tap("#host")
+    measure("#hear", 900)
+    page.get_by_text("Welcome signal detected", exact=False).wait_for()
+    print(page.inner_text("#signal"))
+    measure("#host", 500, silence=True)
+    print("PASS · Browser signal only. Check physical speakers separately.")
+
+
+if __name__ == "__main__":
+    if not (ROOT / "dist-casino/build.json").exists():
+        raise SystemExit("Run npm run build:casino first")
+    with subprocess.Popen(["node", "--input-type=module", "-e", SERVER], cwd=ROOT,
+                          stdout=subprocess.PIPE, text=True) as server:
+        try:
+            url = server.stdout.readline().strip()
+            if not url.startswith("http://127.0.0.1:"):
+                raise RuntimeError("Local preview failed to start")
+            with sync_playwright() as pw:
+                check(pw.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH")), url)
+        finally:
+            server.terminate()
