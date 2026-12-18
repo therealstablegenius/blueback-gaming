@@ -1,5 +1,5 @@
 import {buildSync} from 'esbuild';
-import {cpSync,existsSync,mkdirSync,readFileSync,rmSync,statSync,writeFileSync} from 'node:fs';
+import {readdirSync,cpSync,existsSync,mkdirSync,readFileSync,rmSync,statSync,writeFileSync} from 'node:fs';
 import {join,resolve,dirname} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 const repo=resolve(dirname(fileURLToPath(import.meta.url)),'..');
@@ -27,6 +27,16 @@ export function buildCasino(out=join(repo,'dist-casino')) {
   const target=join(out,'casino-floor');mkdirSync(target);
   cpSync(join(repo,'node_modules/three/build/three.module.js'),join(target,'three.module.js'));
   for(const name of floorFiles)cpSync(join(floor,name),join(target,name));
+  // Bundle local speech only on pages whose CSP disallows fetching audio.
+  function bank(names){
+    const clips=Object.fromEntries(names.map(k=>[k,readFileSync(join(rootPublic,'voice',k+'.mp3')).toString('base64')]));
+    return 'window.BluebackClips='+JSON.stringify(clips)+';\n';
+  }
+  const banter=readdirSync(join(rootPublic,'voice')).filter(f=>/^(opening|twist|finish)[a-z]\.mp3$/.test(f)).map(f=>f.slice(0,-4));
+  if(banter.length!==34)throw Error('Missing Ezmerelda speech clips');
+  writeFileSync(join(out,'ez-asides.js'),bank(banter).replace('window.BluebackClips=', 'Object.assign(window.BluebackClips,').replace('};', '});'));
+  const floorBank=bank(['welcome','floor','walk','tv','studio','dominoes','won','lost','tie','turn','win','push','partial','loss']);
+  writeFileSync(join(target,'floor.js'),floorBank+readFileSync(join(floor,'floor.js'),'utf8'));
   writeFileSync(join(target,'index.html'),floorHtml);
   if(preservedOpening){cpSync(priorVideo,join(target,'hrm-opening.mp4'));cpSync(priorPoster,join(target,'hrm-seal-poster.jpg'));}
   const standalone=readFileSync(join(repo,'blueback-casino','index.html'),'utf8')
@@ -36,8 +46,23 @@ export function buildCasino(out=join(repo,'dist-casino')) {
     .replace('id="ollamaEndpoint"','id="ollamaEndpoint" disabled')
     .replace('id="ollamaModel"','id="ollamaModel" disabled')
     .replace('Not tested. Local brain hosting.','Local brain hosting. Managed Ollama connection disabled.');
-  writeFileSync(join(out,'slots.html'),standalone);
-  cpSync(join(repo,'orbital-slots','index.html'),join(out,'orbital.html'));
+  // Standalone cabinets have inline-only CSP. Bundle the same mixer at build time.
+  function withAudio(html,id='alternate'){
+    const style=readFileSync(join(rootPublic,'stage.css'),'utf8').split('#ez-aside{').at(-1);
+    const mixer=bank([id,...banter])+readFileSync(join(rootPublic,'casino-audio.js'),'utf8');
+    if(!html.includes("function tone(")||!html.includes("$('soundBtn').addEventListener"))throw Error('Standalone audio hooks missing');
+    return html
+      .replace('<button id="soundBtn"', '<button id="ez-chat">♥ Ez</button><button id="hostBtn">Voice</button><button id="soundBtn"')
+      .replace(/function tone\([^)]*\)\{[\s\S]*?\n\}/, 'function tone(f,d,type,delay,vol){BBAudio.tone(f,d,type,delay,vol)}')
+      .replace(/\$\('soundBtn'\)\.addEventListener\('click',function\(\)\{[\s\S]*?\n\}\);/, "BBAudio.bind($('soundBtn')); BBAudio.bindVoice($('hostBtn')); BBAudio.banter($('ez-chat')); BBAudio.speak('Welcome to Blueback Gaming.','"+id+"'); window.addEventListener('blueback-sound',function(){if(!BBAudio.enabled&&typeof ambientNodes!=='undefined'&&ambientNodes)$('ambientBtn').click()});")
+      .replace('if(!soundOn)', 'if(!BBAudio.enabled)')
+      .replace('audio=audio||new (window.AudioContext||window.webkitAudioContext)();','audio=BBAudio.unlock();')
+      .replace('connect(audio.destination)','connect(BBAudio.output)')
+      .replace('o.start();lfo.start();return o;', 'o.start();lfo.start();return {stop:function(){o.stop();lfo.stop()}};')
+      .replace('</head>',()=>'<style>#ez-aside{'+style+'</style><script>'+mixer+'</script></head>');
+  }
+  writeFileSync(join(out,'slots.html'),withAudio(standalone));
+  writeFileSync(join(out,'orbital.html'),withAudio(readFileSync(join(repo,'orbital-slots','index.html'),'utf8'),'orbital'));
   return {out,preservedOpening};
 }
 if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){

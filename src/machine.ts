@@ -75,6 +75,11 @@ export class MachineCore{
    this.db.exec('INSERT OR IGNORE INTO cabinet_settings VALUES(1,1,?,?)',initial,t);
    this.db.exec('INSERT OR IGNORE INTO settings_journal SELECT revision,?,settings_json,changed FROM cabinet_settings WHERE revision=1','initial-settings');
   });
+  // Upgrade only untouched factory cabinets. Preserve every operator revision.
+  const prior=this.settings();
+  if(prior.revision===1&&JSON.stringify(prior.settings)===JSON.stringify({...DEFAULT_SETTINGS,voiceEnabled:false,announcement:'wins'})){
+   this.saveSettings('ezmerelda-default-v1',{revision:1,settings:{...DEFAULT_SETTINGS}});
+  }
  }
  one(sql:string,...args:any[]){return this.db.exec(sql,...args)[0];}
  settings(){const row=this.one('SELECT * FROM cabinet_settings WHERE id=1');const settings=JSON.parse(row.settings_json);ensure(validateSettings(settings),503,'Cabinet settings invalid');return {revision:row.revision,settings,changed:row.changed};}

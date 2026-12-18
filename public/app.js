@@ -1,6 +1,6 @@
 'use strict';
 const $=id=>document.getElementById(id),fmt=new Intl.NumberFormat('en-US');
-const S={settings:null,revision:0,settingsPoll:null,account:null,ready:false,busy:false,available:0,reserved:0,game:'classic',rules:null,math:null,hashes:null,pending:null,last:null,poll:null,sound:false,audio:null,grid:null,stops:null,lines:[]};
+const S={settings:null,revision:0,settingsPoll:null,account:null,ready:false,busy:false,available:0,reserved:0,game:'classic',rules:null,math:null,hashes:null,pending:null,last:null,poll:null,grid:null,stops:null,lines:[]};
 window.bluebackCabinetBusy=()=>S.busy||!!S.pending||S.reserved>0||!S.ready;
 const names={TENX7:'10× 7',WILD:'WILD',SEVEN:'7',DIAMOND:'◆',BAR:'BAR',BELL:'🔔',CHERRY:'🍒'};
 const colors={TENX7:['#fff0a2','#9a5b15'],WILD:['#fff1b8','#9b6a1b'],SEVEN:['#e94b50','#761e35'],DIAMOND:['#4ad6ff','#146b90'],BAR:['#f4e9cb','#716248'],BELL:['#ffe17d','#a06e15'],CHERRY:['#ff718b','#a62f49']};
@@ -27,7 +27,7 @@ function update(){
  $('payout-button').disabled=!allow||(p?p.kind!=='payout':payout===null);
  $('deposit-button').textContent=p?.kind==='deposit'&&!S.busy?'Retry same deposit':'Add credits';
  $('payout-button').textContent=p?.kind==='payout'&&!S.busy?'Retry same cash-out':'Simulate cash-out';
- $('verify-button').disabled=!S.last||S.busy;$('theme-select').disabled=S.settings?.allowThemeSelection===false;$('sound-toggle').disabled=S.settings?.soundProfile==='silent'&&!S.settings?.voiceEnabled;
+ $('verify-button').disabled=!S.last||S.busy;$('theme-select').disabled=S.settings?.allowThemeSelection===false;for(const b of [$('sound-toggle'),$('voice')])if(b){b.disabled=S.settings?.soundVolume===0||(S.settings?.soundProfile==='silent'&&!S.settings?.voiceEnabled);if(b.disabled)b.textContent='Sound disabled'}
 }
 function balance(d){S.available=d.availableCredits;S.reserved=d.reservedCredits;$('balance').textContent=fmt.format(S.available);$('wallet-balance').textContent=fmt.format(S.available);$('reserved').textContent=fmt.format(S.reserved);if(d.wallet)$('wallet-name').textContent='Demo …'+d.wallet.slice(-8);update();}
 function row(title,detail,num,style){const li=document.createElement('li'),div=document.createElement('div'),a=document.createElement('span'),b=document.createElement('small'),c=document.createElement('b');a.className='entry-name';a.textContent=title;b.textContent=detail;div.append(a,b);c.textContent=num;if(style)c.className=style;li.append(div,c);return li;}
@@ -76,8 +76,7 @@ function draw(grid,winning=[]){
  ctx.globalAlpha=1;
  canvas.setAttribute('aria-label',grid.map((col,i)=>'Reel '+(i+1)+': '+col.map(x=>names[x]).join(', ')).join('; '));
 }
-function soundStop(){if(!S.sound||!S.audio||S.settings?.soundProfile==='silent'||S.settings?.soundVolume===0)return;const o=S.audio.createOscillator(),g=S.audio.createGain(),t=S.audio.currentTime,synth=S.settings?.soundProfile==='synth';o.type=synth?'sine':'triangle';o.frequency.setValueAtTime(synth?620:130,t);o.frequency.exponentialRampToValueAtTime(synth?320:55,t+.09);g.gain.setValueAtTime(.06*(S.settings?.soundVolume??65)/100,t);g.gain.exponentialRampToValueAtTime(.00001,t+.12);o.connect(g).connect(S.audio.destination);o.start(t);o.stop(t+.13);}
-async function animate(result){const r=rule();if(matchMedia('(prefers-reduced-motion: reduce)').matches){S.grid=result.grid;S.stops=result.stops;S.lines=result.winningLines;draw(S.grid,S.lines);return;}const from=S.stops||Array(r.cols).fill(0),start=performance.now();await new Promise(resolve=>{const tick=now=>{const t=Math.min(1,(now-start)/720),ease=1-(1-t)**3;const grid=from.map((s,i)=>{const strip=r.reelStrips[i],distance=strip.length+(result.stops[i]-s+strip.length)%strip.length,pos=Math.floor(s+ease*distance);return Array.from({length:r.rows},(_,j)=>strip[(pos+j)%strip.length]);});draw(grid);if(t<1)requestAnimationFrame(tick);else resolve();};requestAnimationFrame(tick);});S.grid=result.grid;S.stops=result.stops;S.lines=result.winningLines;draw(S.grid,S.lines);soundStop();}
+async function animate(result){BBAudio.cue("spin",result.grid.length);const r=rule();if(matchMedia('(prefers-reduced-motion: reduce)').matches){S.grid=result.grid;S.stops=result.stops;S.lines=result.winningLines;draw(S.grid,S.lines);return;}const from=S.stops||Array(r.cols).fill(0),start=performance.now();await new Promise(resolve=>{const tick=now=>{const t=Math.max(0,Math.min(1,(now-start)/720)),ease=1-(1-t)**3;const grid=from.map((s,i)=>{const strip=r.reelStrips[i],distance=strip.length+(result.stops[i]-s+strip.length)%strip.length,pos=Math.floor(s+ease*distance);return Array.from({length:r.rows},(_,j)=>strip[(pos+j)%strip.length]);});draw(grid);if(t<1)requestAnimationFrame(tick);else resolve();};requestAnimationFrame(tick);});S.grid=result.grid;S.stops=result.stops;S.lines=result.winningLines;draw(S.grid,S.lines);}
 const bytesToHex=b=>Array.from(new Uint8Array(b),v=>v.toString(16).padStart(2,'0')).join('');
 const hexToBytes=s=>Uint8Array.from(s.match(/../g).map(x=>parseInt(x,16)));
 const randomSeed=()=>bytesToHex(crypto.getRandomValues(new Uint8Array(32)));
@@ -104,17 +103,17 @@ async function doSpin(){if(S.busy||!S.ready||S.pending&&S.pending.kind!=='spin'|
 async function walletAction(event,kind){event.preventDefault();if(S.busy||!S.ready||S.pending&&S.pending.kind!==kind)return;S.busy=true;update();try{let p=S.pending;if(!p){const amountCredits=kind==='deposit'?amount('deposit-amount',1,10000):amount('payout-amount',500,S.available);if(amountCredits===null)throw Error('Invalid amount');p={account:S.account,kind,key:crypto.randomUUID(),body:{amountCredits}};storePending(p);}const result=await api(kind==='deposit'?'/demo/deposit':'/request-payout','POST',p.body,p.key);balance(result);storePending(null);msg('wallet-status',kind==='deposit'?'Demo credits added. No real money accepted.':'Payout reserved. Simulated settlement will update automatically.');try{await refresh()}catch{poll();}}catch(e){if(S.pending&&!isAmbiguous(e))storePending(null);msg('wallet-status',e.message,true);}finally{S.busy=false;update();}}
 
 function announce(result){
- const c=S.settings;if(!S.sound||!c?.voiceEnabled||!('speechSynthesis'in window)||c.announcement==='bonus'&&!result.bonusTriggered||c.announcement==='wins'&&result.totalAward<=result.totalBet)return;
- const voices=speechSynthesis.getVoices().filter(v=>v.localService),voice=voices.find(v=>v.voiceURI===c.voiceURI)||voices.find(v=>v.lang.toLowerCase()===c.voiceLanguage.toLowerCase())||voices.find(v=>v.lang.toLowerCase().split('-')[0]===c.voiceLanguage.toLowerCase().split('-')[0]);
- if(!voice)return;
+ const c=S.settings;
+ if(BBAudio.enabled&&result.totalAward>result.totalBet)BBAudio.cue('win');
+ if(!BBAudio.enabled||!c?.voiceEnabled||c.announcement==='bonus'&&!result.bonusTriggered||c.announcement==='wins'&&result.totalAward<=result.totalBet)return;
  const receipt=receiptValues(result.totalBet,result.totalAward??result.totalWin);
  const phrase=(result.bonusTriggered?'Bonus sevens. ':'')+receipt.kind+'. '+receipt.returned+' demo credits returned.';
- const u=new SpeechSynthesisUtterance(phrase);u.voice=voice;u.lang=voice.lang;u.volume=c.soundVolume/100;u.rate=c.voiceRate/100;speechSynthesis.cancel();speechSynthesis.speak(u);
+ BBAudio.speak(phrase,result.totalAward>result.totalBet?'win':result.totalAward===result.totalBet?'push':result.totalAward?'partial':'loss');
 }
 async function syncSettings(initial=false){
  const data=await api('/cabinet-settings');if(!data?.settings)return;
  if(data.revision===S.revision&&!initial)return;
- const prev=S.settings;S.settings=data.settings;S.revision=data.revision;
+ const prev=S.settings;S.settings=data.settings;BBAudio.config(S.settings);S.revision=data.revision;
  document.body.dataset.screen=data.settings.screen;
  if(initial||!data.settings.allowThemeSelection||prev?.theme!==data.settings.theme){let theme=data.settings.theme;if(initial&&data.settings.allowThemeSelection){try{const stored=localStorage.getItem('axiom-theme');if(['midnight','gold','emerald','neon'].includes(stored))theme=stored}catch{}}document.body.dataset.theme=theme;$('theme-select').value=theme;}
  if(!S.pending&&(initial||!data.settings.enabledGames.includes(S.game)))selectGame(data.settings.defaultGame);else draw(S.grid,S.lines);
@@ -125,5 +124,4 @@ async function init(){try{const session=await api('/demo/session','POST');S.acco
 selectGame(S.pending?.body.mode||(S.settings.enabledGames.includes(requested)?requested:S.settings.defaultGame));if(S.pending?.kind==='spin')$('bet').value=S.pending.body.betPerLine;await refresh();S.ready=true;update();msg('spin-status',S.settings.paused?'Cabinet paused by operator.':'Ready. Demo credits have no cash value.');S.settingsPoll=setInterval(()=>{if(!S.busy)syncSettings().catch(()=>{});},10000);}catch(e){setConnection(false,'Unavailable');msg('spin-status',e.message,true);}}
 $('game-select').addEventListener('change',()=>selectGame($('game-select').value));$('bet').addEventListener('input',update);$('bet-minus').addEventListener('click',()=>{$('bet').value=Math.max(1,Number($('bet').value)-1);update();});$('bet-plus').addEventListener('click',()=>{$('bet').value=Math.min(Number($('bet').max),Number($('bet').value)+1);update();});document.querySelectorAll('[data-bet]').forEach(b=>b.addEventListener('click',()=>{$('bet').value=b.dataset.bet;update();}));
 $('theme-select').addEventListener('change',()=>{document.body.dataset.theme=$('theme-select').value;try{localStorage.setItem('axiom-theme',$('theme-select').value);}catch{}draw(S.grid,S.lines);});try{const saved=localStorage.getItem('axiom-theme');if(['midnight','gold','emerald','neon'].includes(saved)){$('theme-select').value=saved;document.body.dataset.theme=saved;}}catch{}
-$('sound-toggle').addEventListener('click',async()=>{S.sound=!S.sound;if(S.sound){try{S.audio||=new AudioContext();await S.audio.resume();}catch{S.sound=false;}}$('sound-toggle').textContent=S.sound?'Sound on':'Sound off';$('sound-toggle').setAttribute('aria-pressed',String(S.sound));});
 $('spin-button').addEventListener('click',doSpin);$('deposit-form').addEventListener('submit',e=>walletAction(e,'deposit'));$('payout-form').addEventListener('submit',e=>walletAction(e,'payout'));$('deposit-amount').addEventListener('input',update);$('payout-amount').addEventListener('input',update);$('verify-button').addEventListener('click',()=>S.last&&displayProof(S.last.result,S.last.commit));window.addEventListener('resize',()=>draw(S.grid,S.lines));window.addEventListener('offline',()=>{S.ready=false;setConnection(false,'Offline');update();});window.addEventListener('online',()=>location.reload());if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});init();

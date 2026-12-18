@@ -50,7 +50,10 @@
     if (r.view === 'room' && window.Axiom0Rooms && window.Axiom0Rooms.showRoom) {
       window.Axiom0Rooms.showRoom(r.room);
     }
-    if (r.view === 'hallway') setProgress(progress);
+    if (r.view === 'hallway') {
+      setProgress(progress);BBAudio.speak('Welcome to Blueback Gaming. Choose a door to enter.','welcome');
+    }
+    window.dispatchEvent(new Event('blueback-room'));
     window.scrollTo(0, 0);
   }
 
@@ -60,12 +63,7 @@
   $('openingEnter').addEventListener('click', enterHallway);
   if (video) {
     video.addEventListener('ended', enterHallway);
-    $('openingSound').addEventListener('click', function () {
-      video.muted = false;
-      var p = video.play();
-      if (p && p.catch) p.catch(function () {});
-      this.hidden = true;
-    });
+    BBAudio.media($('openingSound'),video);
     if (reducedMotion) {
       // Final seal frame (poster) + Enter; no motion forced.
       video.removeAttribute('autoplay');

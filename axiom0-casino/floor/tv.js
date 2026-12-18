@@ -58,7 +58,9 @@
         JSON.stringify({ event: 'listening', id: 'blueback-tv-casino' }), '*');
     } catch (e) { /* ignore */ }
   }
+  const inLounge=()=>document.body.dataset.view==='room'&&document.body.dataset.room==='tv'&&!document.hidden;
   function applySound() {
+    if(!inLounge()||!BBAudio.enabled)soundOn=false;
     if (soundOn) {
       ytCmd('unMute');
       ytCmd('setVolume', [parseInt($('tvVol').value, 10)]);
@@ -72,6 +74,8 @@
   }
   function enableSound() {
     // The tap itself is the user gesture iPhone requires for audio.
+    if(!BBAudio.enabled)BBAudio.set(true);
+    if(Number($('tvVol').value)===0)$('tvVol').value='60';
     soundOn = true;
     applySound();
     if (playing) ytCmd('playVideo');
@@ -206,6 +210,15 @@
     ytCmd('seekTo', [Number.MAX_SAFE_INTEGER / 1000, true]);
     ytCmd('playVideo');
   });
+  function syncRoom(){
+    if(!inLounge()||!BBAudio.enabled){
+      soundOn=false;applySound();
+      if(current?.kind==='granicus'&&frame.hasAttribute('src'))frame.removeAttribute('src');
+    }else if(current?.kind==='granicus'&&!frame.hasAttribute('src'))frame.src=embedUrl(current);
+  }
+  window.addEventListener('blueback-room',syncRoom);
+  window.addEventListener('blueback-sound',syncRoom);
+  document.addEventListener('visibilitychange',syncRoom);
   $('tvSoundBtn').addEventListener('click', enableSound);
   $('tvMuteBtn').addEventListener('click', () => {
     if (soundOn) { soundOn = false; applySound(); }
@@ -213,6 +226,8 @@
   });
   $('tvVol').addEventListener('input', () => {
     const v = parseInt($('tvVol').value, 10);
+    if(v===0){soundOn=false;applySound();return}
+    if(!BBAudio.enabled)BBAudio.set(true);
     if (v > 0 && !soundOn) { soundOn = true; $('tvSoundBtn').hidden = true; $('tvMuteBtn').textContent = 'Mute'; ytCmd('unMute'); }
     ytCmd('setVolume', [v]);
   });

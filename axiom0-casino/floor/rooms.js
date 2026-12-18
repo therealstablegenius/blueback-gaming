@@ -46,13 +46,14 @@
   let hostIdx = 0;
   let currentRoom = 'floor';
 
-  function hostSpeak(room) {
+  function hostSpeak(room,enter=false) {
     const lines = HOST_LINES[room] || HOST_LINES.floor;
     const line = lines[hostIdx % lines.length];
     hostIdx++;
     // Guardrail-filtered like every Ezmerelda line, social or settled.
     if (F && !F.isSafeLine(line)) return;
     $('hostLine').textContent = line;
+    if(enter&&document.body.dataset.view==='room')BBAudio.speak(line,room);
     const avatar = $('ezAvatar');
     avatar.classList.remove('speaking');
     // Restart the speaking animation without layout thrash.
@@ -72,7 +73,7 @@
       if (on) tab.setAttribute('aria-current', 'page'); else tab.removeAttribute('aria-current');
     });
     document.body.setAttribute('data-room', room);
-    hostSpeak(room);
+    hostSpeak(room,true);
     clearInterval(hostTimer);
     if (!reducedMotion) {
       hostTimer = setInterval(() => hostSpeak(currentRoom), 14000);
@@ -95,22 +96,18 @@
   let meterTimer = null;
 
   function ensureAudio() {
-    if (!audioCtx) {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return false;
-      audioCtx = new AC();
-    }
-    if (audioCtx.state === 'suspended') audioCtx.resume();
-    $('studioSoundBtn').hidden = true;
-    return true;
+    if(!BBAudio.enabled)return false;
+    audioCtx=BBAudio.unlock();
+    return !!audioCtx;
   }
+  BBAudio.bind($('studioSoundBtn'));
   function padSound(index) {
     if (!ensureAudio()) return;
     const t = audioCtx.currentTime;
     const row = Math.floor(index / 4);
     const gain = audioCtx.createGain();
     gain.gain.setValueAtTime(0.5, t);
-    gain.connect(audioCtx.destination);
+    gain.connect(BBAudio.output);
     if (row === 3) {
       // Kick: sine pitch drop.
       const osc = audioCtx.createOscillator();
@@ -179,15 +176,32 @@
       wrap.appendChild(b);
     }
   }
-  $('studioSoundBtn').addEventListener('click', ensureAudio);
+
+  let patternTimer;
+  function stopPattern(){
+    clearInterval(patternTimer);clearInterval(meterTimer);studioPlaying=false;
+    $('meterL').style.width='4%';$('meterR').style.width='4%';
+  }
+  window.addEventListener('blueback-room',()=>{
+    if(document.body.dataset.room!=='studio'||document.body.dataset.view!=='room')stopPattern();
+  });
+  window.addEventListener('blueback-sound',()=>{if(!BBAudio.enabled)stopPattern()});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)stopPattern()});
   $('studioPlayBtn').addEventListener('click', () => {
-    ensureAudio();
+    if(!BBAudio.enabled)BBAudio.set(true);
+    if(!ensureAudio())return;
+    stopPattern();
+    const groove=[[12,0],[4],[8],[4,2],[12],[12,4],[8,3],[4]];
+    let beat=0;
+    const step=()=>{groove[beat].forEach(padSound);beat=(beat+1)%groove.length};
+    step();patternTimer=setInterval(step,60000/184);
     studioPlaying = true;
     clearInterval(meterTimer);
     if (!reducedMotion) meterTimer = setInterval(pulseMeters, 326); // ~92 BPM eighths
     if (window.Axiom0Rooms) window.Axiom0Rooms.refreshEdges();
   });
   $('studioStopBtn').addEventListener('click', () => {
+    stopPattern();
     studioPlaying = false;
     clearInterval(meterTimer);
     $('meterL').style.width = '4%';

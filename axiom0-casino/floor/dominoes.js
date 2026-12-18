@@ -81,7 +81,8 @@
     if (onClick) b.addEventListener('click', onClick);
     return b;
   }
-  function say(line) { $('domEz').textContent = line; }
+  function say(line) { $('domEz').textContent = line;
+    if(document.body.dataset.room==='dominoes'&&document.body.dataset.view==='room')window.BBAudio?.speak(line,line===EZ.win?'won':line===EZ.lose?'lost':line===EZ.blocked?'tie':line===EZ.start?'dominoes':EZ.ai.includes(line)?'turn':''); }
   function status(t) { $('domStatus').textContent = t; }
   function render() {
     const b = $('domBoard'); b.textContent = '';
@@ -114,7 +115,7 @@
   function play(tile, end) {
     const next = place(board, tile, end);
     if (!next) return;
-    board = next; hand = hand.filter((t) => t !== tile); selected = null;
+    board = next;window.BBAudio?.cue("tile"); hand = hand.filter((t) => t !== tile); selected = null;
     say(EZ.play[Math.floor(Math.random() * EZ.play.length)]);
     render();
     if (finishIfDone()) return;
@@ -126,7 +127,7 @@
     let move = aiMove(aiHand, board);
     while (!move && boneyard.length) { aiHand.push(boneyard.pop()); move = aiMove(aiHand, board); }
     if (!move) { status('Ezmerelda passes. Your move.'); render(); return finishIfDone(); }
-    board = place(board, move.tile, move.end);
+    board = place(board, move.tile, move.end);window.BBAudio?.cue("tile");
     aiHand = aiHand.filter((t) => t !== move.tile);
     say(EZ.ai[Math.floor(Math.random() * EZ.ai.length)]);
     status('Your move.');

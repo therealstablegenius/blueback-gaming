@@ -4,11 +4,12 @@ if (/^#\/(hallway|floor|dominoes|tv|studio|walk)$/.test(location.hash)) {
   location.replace('/casino-floor/'+location.hash);
 }
 const $=id=>document.getElementById(id),video=$('opening-video'),intro=$('opening');
+BBAudio.banter($('ez-lobby'));
 let openerSeen=false;try{openerSeen=sessionStorage.getItem('blueback-intro')==='1'}catch{}
-function closeOpening(){video.pause();intro.hidden=true;try{sessionStorage.setItem('blueback-intro','1')}catch{}}
+function closeOpening(){video.pause();intro.hidden=true;BBAudio.speak("Welcome to Blueback Gaming. I'm Ezmerelda. Choose a door, and I'll show you around.",'welcome');try{sessionStorage.setItem('blueback-intro','1')}catch{}}
 video.addEventListener('ended',closeOpening);video.addEventListener('error',closeOpening);
-$('opening-skip').onclick=closeOpening;$('opening-sound').onclick=()=>{video.muted=!video.muted;$('opening-sound').textContent=video.muted?'Enable sound':'Mute sound';video.play().catch(()=>{})};
-$('replay-opening').onclick=()=>{intro.hidden=false;video.currentTime=0;video.play().catch(()=>{})};
+$('opening-skip').onclick=closeOpening;BBAudio.bindVoice($('lobby-host'));BBAudio.bind($('lobby-sound'));BBAudio.media($('opening-sound'),video);
+$('replay-opening').onclick=()=>{BBAudio.stop();intro.hidden=false;video.muted=!BBAudio.enabled;video.currentTime=0;video.play().catch(()=>{})};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(openerSeen||reduce)closeOpening();else video.play().catch(()=>{});
 if(!reduce){let queued=false;addEventListener('scroll',()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{const h=document.querySelector('.hero-bg');h.style.transform='translate3d(0,'+Math.min(scrollY*.14,60)+'px,0) scale(1.03)';queued=false})},{passive:true})}
 let current=null;

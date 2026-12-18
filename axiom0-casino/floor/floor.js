@@ -227,7 +227,10 @@
           netEl.textContent = 'No return. Net loss of ' + settledBet + ' play credits.';
         }
         const line = F.narrate(result.record.payload);
-        if (line.spoken && seq === ezSeq) setText('ezLine', line.line);
+        if (line.spoken && seq === ezSeq) {
+          setText('ezLine',line.line);
+          if(document.body.dataset.room==='floor'&&document.body.dataset.view==='room')BBAudio.speak(line.line,cls==='net-win'?'win':cls==='push'?'push':cls==='partial-return-net-loss'?'partial':'loss');
+        }
       } else {
         proofStep('proofSettle', 'REFUSED: ' + result.reasons.join('; '), false);
         netEl.className = 'net-result loss';
@@ -331,22 +334,14 @@
       '. Your real session record is untouched — witness it again to hear the song.');
   });
 
-  let audioCtx = null;
-  function blip(freq, dur) {
-    if (!audioCtx) return;
-    try {
-      const o = audioCtx.createOscillator(); const g = audioCtx.createGain();
-      o.frequency.value = freq; o.type = 'sine';
-      g.gain.setValueAtTime(0.12, audioCtx.currentTime);
-      g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
-      o.connect(g).connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime + dur);
-    } catch (e) { /* sound is decoration; never break play */ }
-  }
-  $('soundBtn').addEventListener('click', () => {
-    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    audioCtx.resume(); blip(660, 0.12);
-    $('soundBtn').textContent = 'Sound on';
-  });
+  function blip(freq,dur){BBAudio.tone(freq,dur)}
+  BBAudio.banter($('ez-hall'));BBAudio.banter($('ez-room'));
+  BBAudio.bind($('hallSound'));
+  BBAudio.bindVoice($('hallVoice'));
+  BBAudio.bindVoice($('orioleVoice'));
+  BBAudio.bind($('soundBtn'));
+  BBAudio.bind($('floorAudio'));
+  BBAudio.bindVoice($('floorVoice'));
   $('detailsBtn').addEventListener('click', () => {
     const on = document.body.classList.toggle('show-details');
     $('detailsBtn').setAttribute('aria-expanded', String(on));

@@ -736,3 +736,14 @@ body[data-room="floor"]:not(.show-details) .floor { padding-top: 10px; }
 .premium-footer { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
 .premium-enter { margin-top:12px; width:100%; cursor:pointer; }
 @media (max-width: 520px) { .premium-grid { grid-template-columns:1fr; } .premium-card {min-height:250px;} }
+.hallway-audio{display:flex;gap:8px;justify-content:center}
+.hallway-audio button,#floorAudio,#floorVoice{min-height:40px;color:#ffdf9b;border:1px solid #a47743;background:#1c1110;font:600 13px system-ui}
+body[data-view=hallway] .rooms-nav,body[data-view=opening] .rooms-nav{display:none}
+
+#ez-aside{box-sizing:border-box;width:min(90vw,390px);padding:26px;color:#fff2da;background:linear-gradient(140deg,#351120,#110e19);border:1px solid #ca9556;border-radius:18px;text-align:center;box-shadow:0 14px 70px #0009}
+#ez-aside::backdrop{background:#05040bc4}
+#ez-aside strong,#ez-aside small{font:600 12px system-ui;letter-spacing:.08em;color:#f6c988}
+#ez-aside p{font:italic 22px/1.45 Georgia,serif;color:#fff3e5;margin:18px auto}
+#ez-aside button{margin-top:20px;padding:10px 32px;border-radius:22px;background:#f4cd8a;color:#221019;border:0;cursor:pointer}
+#ez-lobby{margin-top:12px;color:#ffddb1}
+#ez-chat{color:#ffcf9b;white-space:nowrap}

@@ -44,3 +44,16 @@ body:not(.rendered) .stage{visibility:hidden}
 .focused .stage{max-height:28svh}
 .focused .canvas-frame .stage{max-height:none}
 @media(max-height:560px){.focused .cabinet-header,.focused .guide{display:none}.focused .deck{padding:3px}.focused .readouts{margin:0}.focused #reels{height:31svh}.focused .readouts div{padding:2px}}
+@media(max-width:540px){
+.deck:has(#table-audio,#cab-host){flex-wrap:wrap;gap:4px 7px}
+.deck:has(#table-audio,#cab-host) select{max-width:none;flex:1;min-width:38vw}
+.deck:has(#table-audio,#cab-host) #table-audio{margin-left:4px}
+}
+
+#ez-aside{box-sizing:border-box;width:min(90vw,390px);padding:26px;color:#fff2da;background:linear-gradient(140deg,#351120,#110e19);border:1px solid #ca9556;border-radius:18px;text-align:center;box-shadow:0 14px 70px #0009}
+#ez-aside::backdrop{background:#05040bc4}
+#ez-aside strong,#ez-aside small{font:600 12px system-ui;letter-spacing:.08em;color:#f6c988}
+#ez-aside p{font:italic 22px/1.45 Georgia,serif;color:#fff3e5;margin:18px auto}
+#ez-aside button{margin-top:20px;padding:10px 32px;border-radius:22px;background:#f4cd8a;color:#221019;border:0;cursor:pointer}
+#ez-lobby{margin-top:12px;color:#ffddb1}
+#ez-chat{color:#ffcf9b;white-space:nowrap}

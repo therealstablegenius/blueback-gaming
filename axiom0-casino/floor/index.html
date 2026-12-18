@@ -7,7 +7,7 @@
 <title>Blueback Gaming Casino — built on AXIOM0, the floor that proves itself</title>
 <meta name="description" content="Blueback Gaming Casino, a play-credits casino built on AXIOM0. Every spin is an evidence event, settlement gated by a signed verdict, witnessed by the Oriole. Not playing for cash.">
 <link rel="stylesheet" href="floor.css">
-<link rel="stylesheet" href="/doors.css"></head>
+<link rel="stylesheet" href="/doors.css"><script src="/casino-audio.js"></script></head>
 <body>
 <section class="opening" id="opening" aria-label="Howard Rice Media opening">
   <video id="openingVideo" autoplay muted playsinline preload="auto" poster="hrm-seal-poster.jpg">
@@ -24,7 +24,7 @@
 </section>
 
   <nav class="rooms-nav" aria-label="Blueback Gaming Casino rooms">
-    <span class="nav-brand">Blueback Gaming Casino</span>
+    <button type="button" id="floorAudio">Sound</button><button type="button" id="floorVoice">Voice</button><span class="nav-brand">Blueback Gaming Casino</span>
     <a class="room-tab" data-room="hallway" href="#/hallway">Hallway</a>
     <a class="room-tab selected" data-room="floor" href="#/floor" aria-current="page">Casino Floor</a>
     <a class="room-tab" href="/#rooms">Game rooms</a>
@@ -34,7 +34,7 @@
     <a class="room-tab" data-room="walk" href="#/walk">Walkthrough</a>
   </nav>
 <section class="hallway" id="hallway" hidden aria-label="Hallway to the rooms">
-  <a class="room-tab" href="/#rooms">All ten tables</a> <a class="room-tab" href="/cabinet?mode=classic">Play Classic 777</a><h2 class="hallway-title">Blueback Gaming Casino</h2>
+  <div class="hallway-audio"><button id="hallSound">Sound</button> <button id="hallVoice">Voice</button> <button id="ez-hall">♥ Ez</button></div><a class="room-tab" href="/#rooms">All ten tables</a> <a class="room-tab" href="/cabinet?mode=classic">Play Classic 777</a><h2 class="hallway-title">Blueback Gaming Casino</h2>
   <p class="hallway-brand">Built on AXIOM0 · down the hallway, choose your room</p>
   <p class="hallway-sub">Ezmerelda hosts. AXIOM0 proves. The Oriole testifies. Play credits only — not playing for cash.</p>
   <div class="corridor" id="corridor" role="application" aria-label="First-person hallway. Move forward, look around, choose a door to enter a room.">
@@ -90,7 +90,7 @@
 
   <section class="host-bar" aria-label="Ezmerelda, host">
     <div class="ez-avatar" id="ezAvatar" aria-hidden="true"><span>E</span></div>
-    <p class="host-line"><span class="ez-name">Ezmerelda</span> <span id="hostLine">Welcome in, welcome in. Three rooms, one record — mind the Oriole, she keeps the books.</span></p>
+    <p class="host-line"><span class="ez-name">Ezmerelda</span> <button type="button" id="ez-room" class="ghost">♥ After hours</button> <span id="hostLine">Welcome in, welcome in. Three rooms, one record — mind the Oriole, she keeps the books.</span></p>
   </section>
 
 
@@ -114,7 +114,7 @@
       <span class="cast-names"><strong>Howard</strong> deals · <strong class="ez-name">Ezmerelda</strong> hosts</span>
       <span class="cast-ez" aria-hidden="true">E</span>
     </span>
-    <button type="button" class="play-menu" id="soundBtn">Tap for sound</button>
+    <button type="button" class="play-menu" id="soundBtn">Sound</button><button type="button" class="play-menu" id="orioleVoice">Voice</button>
     <button type="button" class="play-menu" id="detailsBtn" aria-expanded="false">Proof &amp; details</button>
   </div>
   <section class="oriole-card" aria-label="The Oriole, witness">

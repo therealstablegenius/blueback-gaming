@@ -15,7 +15,7 @@ export function openStore(filename=':memory:'){
 export function localServer(core,options={}){
  const publicOrigin=options.publicOrigin?new URL(options.publicOrigin):null;
  if(publicOrigin&&(publicOrigin.protocol!=='https:'||publicOrigin.pathname!=='/'||publicOrigin.username||publicOrigin.password||publicOrigin.search||publicOrigin.hash))throw Error('PUBLIC_ORIGIN must be an exact HTTPS origin');
- const assets={'/doors.css':'doors.css','/stage.js':'stage.js','/stage.css':'stage.css','/cabinet':'cabinet.html','/cabinet.html':'cabinet.html','/room':'room.html','/room.html':'room.html','/lobby.css':'lobby.css','/room.css':'room.css','/club-api.js':'club-api.js','/lobby.js':'lobby.js','/room.js':'room.js','/media/blueback-opening.mp4':'media/blueback-opening.mp4','/media/opening-poster.webp':'media/opening-poster.webp','/media/rooms.webp':'media/rooms.webp','/pair':'pair.html','/pair.html':'pair.html','/pair.js':'pair.js','/fleet-client.js':'fleet-client.js','/admin':'admin.html','/display':'display.html','/admin.html':'admin.html','/admin.css':'admin.css','/admin.js':'admin.js','/display.html':'display.html','/display.js':'display.js','/':'index.html','/index.html':'index.html','/styles.css':'styles.css','/app.js':'app.js','/manifest.webmanifest':'manifest.webmanifest','/sw.js':'sw.js','/icon-192.png':'icon-192.png','/icon-512.png':'icon-512.png'};
+ const assets={'/casino-audio.js':'casino-audio.js','/doors.css':'doors.css','/stage.js':'stage.js','/stage.css':'stage.css','/cabinet':'cabinet.html','/cabinet.html':'cabinet.html','/room':'room.html','/room.html':'room.html','/lobby.css':'lobby.css','/room.css':'room.css','/club-api.js':'club-api.js','/lobby.js':'lobby.js','/room.js':'room.js','/media/blueback-opening.mp4':'media/blueback-opening.mp4','/media/opening-poster.webp':'media/opening-poster.webp','/media/rooms.webp':'media/rooms.webp','/pair':'pair.html','/pair.html':'pair.html','/pair.js':'pair.js','/fleet-client.js':'fleet-client.js','/admin':'admin.html','/display':'display.html','/admin.html':'admin.html','/admin.css':'admin.css','/admin.js':'admin.js','/display.html':'display.html','/display.js':'display.js','/':'index.html','/index.html':'index.html','/styles.css':'styles.css','/app.js':'app.js','/manifest.webmanifest':'manifest.webmanifest','/sw.js':'sw.js','/icon-192.png':'icon-192.png','/icon-512.png':'icon-512.png'};
  const root=options.assetsDir?path.resolve(options.assetsDir):path.join(here,'public');
  if(fs.existsSync(path.join(root,'blueback3d.js')))assets['/blueback3d.js']='blueback3d.js';
  if(options.assetsDir){
@@ -23,9 +23,11 @@ export function localServer(core,options={}){
     if(fs.statSync(path.join(root,'casino-floor',name)).isFile())assets['/casino-floor/'+name]='casino-floor/'+name;
   }
   assets['/casino-floor/']='casino-floor/index.html';
+  assets['/ez-asides.js']='ez-asides.js';
   assets['/slots.html']='slots.html';assets['/orbital.html']='orbital.html';
  }
- const types={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.mp4':'video/mp4','.webmanifest':'application/manifest+json'};
+ if(fs.existsSync(path.join(root,'voice')))for(const file of fs.readdirSync(path.join(root,'voice')))if(/^[a-z-]+\.mp3$/.test(file))assets['/voice/'+file]='voice/'+file;
+ const types={'.mp3':'audio/mpeg','.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.mp4':'video/mp4','.webmanifest':'application/manifest+json'};
  return http.createServer(async(req,res)=>{
   try{
    if(options.resolveTenant&&req.url==='/_ready'&&req.method==='GET'){res.writeHead(200,{'Content-Type':'text/plain','Cache-Control':'no-store'});res.end('ready');return;}

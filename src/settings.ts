@@ -1,7 +1,7 @@
 export const DEFAULT_SETTINGS={
  theme:'midnight',screen:'standard',defaultGame:'classic',enabledGames:['classic','single','five'],
- soundProfile:'mechanical',soundVolume:65,voiceEnabled:false,voiceURI:'',voiceLanguage:'en-US',
- voiceRate:100,announcement:'wins',allowThemeSelection:true,paused:false,
+ soundProfile:'mechanical',soundVolume:65,voiceEnabled:true,voiceURI:'',voiceLanguage:'en-US',
+ voiceRate:100,announcement:'all',allowThemeSelection:true,paused:false,
 } as const;
 export type CabinetSettings={
  theme:string,screen:string,defaultGame:string,enabledGames:string[],soundProfile:string,soundVolume:number,
