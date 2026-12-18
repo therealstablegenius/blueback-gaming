@@ -25,6 +25,7 @@ export function buildCasino(out=join(repo,'dist-casino')) {
   buildSync({entryPoints:[join(repo,'graphics/table.js')],bundle:true,minify:true,format:'iife',target:'es2022',outfile:join(out,'blueback3d.js')});
   cpSync(join(repo,'graphics/THREE-LICENSE.txt'),join(out,'THREE-LICENSE.txt'));
   const target=join(out,'casino-floor');mkdirSync(target);
+  cpSync(join(repo,'node_modules/three/build/three.module.js'),join(target,'three.module.js'));
   for(const name of floorFiles)cpSync(join(floor,name),join(target,name));
   writeFileSync(join(target,'index.html'),floorHtml);
   if(preservedOpening){cpSync(priorVideo,join(target,'hrm-opening.mp4'));cpSync(priorPoster,join(target,'hrm-seal-poster.jpg'));}

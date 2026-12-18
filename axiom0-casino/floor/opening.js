@@ -45,6 +45,7 @@
 
   function route() {
     var r = parseRoute(window.location.hash);
+    if(document.pointerLockElement&&document.exitPointerLock)document.exitPointerLock();
     setView(r.view);
     if (r.view === 'room' && window.Axiom0Rooms && window.Axiom0Rooms.showRoom) {
       window.Axiom0Rooms.showRoom(r.room);

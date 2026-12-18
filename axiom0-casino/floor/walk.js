@@ -13,7 +13,7 @@
  * jump. Pointer lock/WASD are desktop-only and never required.
  * prefers-reduced-motion: ambient animation holds still.
  */
-import * as THREE from 'https://unpkg.com/three@0.160.0/build/three.module.js';
+import * as THREE from './three.module.js';
 
 const stage = document.getElementById('walkStage');
 const hint = document.getElementById('walkHint');
@@ -38,8 +38,8 @@ function addGamePortals() {
   });
   atlas.colorSpace = THREE.SRGBColorSpace;
   const rooms = [
-    ['SAPPHIRE SLOTS', '/room?game=slots', -12, 0, .5, '#83baff'],
-    ['EMERALD CARDS', '/#rooms', -4, .5, .5, '#9fe8bb'],
+    ['SAPPHIRE SLOTS', '/cabinet?mode=classic', -12, 0, .5, '#83baff'],
+    ['BLACKJACK', '/room?game=blackjack', -4, .5, .5, '#9fe8bb'],
     ['RUBY CRAPS', '/room?game=craps', 4, 0, 0, '#ff9d9d'],
     ['COPPER DOMINOES', '/room?game=dominoes', 12, .5, 0, '#ffb454'],
   ];
@@ -56,15 +56,15 @@ function addGamePortals() {
     sign.position.set(x, 4.38, 5.67); scene.add(sign);
   });
 }
-function enterPortal() {
+function enterPortal(point=portalAim) {
   if (!camera || document.body.getAttribute('data-view') !== 'room' ||
       document.body.getAttribute('data-room') !== 'walk') return;
   camera.updateMatrixWorld();
-  ray.setFromCamera(portalAim, camera);
+  ray.setFromCamera(point, camera);
   const hit = ray.intersectObjects(portals)[0];
   if (hit) {
     if (document.pointerLockElement && document.exitPointerLock) document.exitPointerLock();
-    window.location.assign(hit.object.userData.href);
+    window.location.assign(hit.object.userData.href); return true;
   } else hint.textContent = 'Aim at a premium game-room portal, or choose a shortcut below.';
 }
 
@@ -99,7 +99,7 @@ function box(w, h, d, color, x, y, z, emissive) {
 function buildScene() {
   scene = new THREE.Scene();
   scene.background = new THREE.Color(0x0b0e18);
-  scene.fog = new THREE.FogExp2(0x14102a, 0.028); // mystique, not obscurity
+  scene.fog = new THREE.FogExp2(0x180c0a, 0.028); // mystique, not obscurity
 
   camera = new THREE.PerspectiveCamera(68, 16 / 10, 0.1, 120);
   clock = new THREE.Clock();
@@ -112,12 +112,12 @@ function buildScene() {
   // Floor: deep carpet with a gold path connecting the rooms.
   const carpet = new THREE.Mesh(
     new THREE.PlaneGeometry(36, 30),
-    new THREE.MeshStandardMaterial({ color: 0x1a1430, roughness: 0.95 }));
+    new THREE.MeshStandardMaterial({ color: 0x460914, roughness: 0.95 }));
   carpet.rotation.x = -Math.PI / 2;
   scene.add(carpet);
   const path = new THREE.Mesh(
     new THREE.PlaneGeometry(3.2, 26),
-    new THREE.MeshStandardMaterial({ color: 0x8a6a1c, roughness: 0.5, emissive: 0x332200 }));
+    new THREE.MeshStandardMaterial({ color: 0x69111b, roughness: 0.5, emissive: 0x332200 }));
   path.rotation.x = -Math.PI / 2; path.position.y = 0.01;
   scene.add(path);
 
@@ -132,6 +132,20 @@ function buildScene() {
     scene.add(s);
   });
 
+  // Polished brass carpet edging, ceiling coffers and globe lights.
+  for(const x of [-1.61,1.61])box(.05,.018,26,0xb48a43,x,.018,0,0x69452b);
+  const bulb=new THREE.SphereGeometry(.084,12,8);
+  const porcelain=new THREE.MeshStandardMaterial({color:0xffdd8a,emissive:0xffb848,emissiveIntensity:1.7});
+  const lights=new THREE.InstancedMesh(bulb,porcelain,128);
+  let index=0;
+  for(const x of [-12,-4,4,12]){
+   for(const dx of [-2.89,2.89]){
+    box(.19,4.6,.24,0xc18d46,x+dx,2.3,5.56,0x50300f);
+    for(let j=0;j<10;j++)lights.setMatrixAt(index++,new THREE.Matrix4().makeTranslation(x+dx,.46+j*.39,5.73));
+   }
+   for(let j=0;j<12;j++)lights.setMatrixAt(index++,new THREE.Matrix4().makeTranslation(x-2.64+j*.48,3.94,5.76));
+  }
+  scene.add(lights);
   addGamePortals();
 
   // Casino Floor (center): Oriole Classic cabinets + dealer's table.
@@ -307,11 +321,18 @@ function start() {
   renderer.setSize(w, h);
   stage.insertBefore(renderer.domElement, stage.firstChild);
   buildScene();
+  camera.aspect=w/h;camera.updateProjectionMatrix();
   animate();
-  hint.textContent = 'Desktop: click the view for pointer lock, WASD to walk. Phone: drag to look, buttons to move.';
+  hint.textContent = 'Tap a framed game to enter. Drag to look or use WASD to walk.';
 
   // Desktop pointer lock (Howard's starter), drag-look everywhere else.
-  renderer.domElement.addEventListener('click', () => {
+  let startPoint;
+  renderer.domElement.addEventListener('click', (event) => {
+    if (document.pointerLockElement === renderer.domElement) return enterPortal();
+    if (startPoint && Math.hypot(event.clientX-startPoint.x,event.clientY-startPoint.y)>8) return;
+    const bounds=renderer.domElement.getBoundingClientRect();
+    const point=new THREE.Vector2((event.clientX-bounds.left)*2/bounds.width-1,1-(event.clientY-bounds.top)*2/bounds.height);
+    if(enterPortal(point))return;
     if (window.matchMedia('(pointer: fine)').matches &&
         renderer.domElement.requestPointerLock) {
       renderer.domElement.requestPointerLock();
@@ -325,7 +346,7 @@ function start() {
   });
   let dragging = null;
   renderer.domElement.addEventListener('pointerdown', (e) => {
-    dragging = { x: e.clientX, y: e.clientY };
+    startPoint = dragging = { x: e.clientX, y: e.clientY };
   });
   window.addEventListener('pointermove', (e) => {
     if (!dragging) return;
@@ -340,7 +361,7 @@ function start() {
     if (e.key.toLowerCase() === 'e' && !e.repeat) { enterPortal(); return; }
     keys[e.key.toLowerCase()] = true;
   });
-  document.getElementById('walkEnter')?.addEventListener('click', enterPortal);
+  document.getElementById('walkEnter')?.addEventListener('click', () => enterPortal());
   window.addEventListener('blur', () => {
     for (const k in keys) keys[k] = false;
     for (const k in moveHeld) moveHeld[k] = false;

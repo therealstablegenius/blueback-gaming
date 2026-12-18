@@ -35,7 +35,7 @@ test('staged site preview serves all game URLs and the actual backend',async()=>
  await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
  const origin='http://127.0.0.1:'+server.address().port;
  try{
-  for(const path of ['/',...games.map(game=>'/room?game='+game),'/cabinet','/slots.html','/orbital.html','/casino-floor/','/casino-floor/walk.js','/media/rooms.webp','/admin','/display','/pair']){
+  for(const path of ['/',...games.map(game=>'/room?game='+game),'/cabinet','/slots.html','/orbital.html','/casino-floor/','/casino-floor/walk.js','/casino-floor/three.module.js','/blueback3d.js','/doors.css','/media/rooms.webp','/admin','/display','/pair']){
    const res=await fetch(origin+path);assert.equal(res.status,200,path);await res.arrayBuffer();
   }
   const redirect=await fetch(origin+'/casino-floor',{redirect:'manual'});assert.equal(redirect.status,308);
