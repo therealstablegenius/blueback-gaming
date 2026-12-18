@@ -101,8 +101,20 @@ function buildScene() {
   box(4.6, 1.0, 1.8, 0x2c1e12, 0, 0.5, -4.6);
   // Howard the dealer: portrait placeholder billboard behind the table.
   dealerSign = textSprite('HOWARD · YOUR DEALER', '#ffd28a', 40);
-  dealerSign.position.set(0, 3.1, -6.4);
+  dealerSign.position.set(0, 3.6, -6.4);
   scene.add(dealerSign);
+  if (window.Axiom0DealerPortrait) {
+    const img = new Image();
+    img.onload = () => {
+      const tex = new THREE.CanvasTexture(img);
+      const portrait = new THREE.Mesh(
+        new THREE.PlaneGeometry(1.15, 1.15),
+        new THREE.MeshBasicMaterial({ map: tex }));
+      portrait.position.set(1.65, 2.35, -6.35);
+      scene.add(portrait);
+    };
+    img.src = window.Axiom0DealerPortrait;
+  }
   const dealerBody = box(0.85, 1.5, 0.4, 0x1c1c22, 0, 1.55, -6.2);
   const dealerHead = new THREE.Mesh(
     new THREE.SphereGeometry(0.34, 24, 18),

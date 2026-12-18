@@ -33,6 +33,18 @@
     <p class="host-line"><span class="ez-name">Ezmerelda</span> <span id="hostLine">Welcome in, welcome in. Three rooms, one record — mind the Oriole, she keeps the books.</span></p>
   </section>
 
+
+  <section class="room-graph" aria-label="Room connections">
+    <svg id="roomGraph" viewBox="0 0 360 74" role="img" aria-label="Casino Floor connected to TV Lounge and ELI Studio">
+      <path id="edgeFloorTv" class="signal-edge" d="M120 37 L96 37 Q84 37 84 25 L84 20" fill="none"/>
+      <path id="edgeFloorStudio" class="signal-edge" d="M240 37 L264 37 Q276 37 276 25 L276 20" fill="none"/>
+      <g class="graph-node" data-node="tv"><rect x="34" y="6" width="100" height="28" rx="9"/><text x="84" y="24">TV Lounge</text></g>
+      <g class="graph-node" data-node="floor"><rect x="120" y="23" width="120" height="28" rx="9"/><text x="180" y="41">Casino Floor</text></g>
+      <g class="graph-node" data-node="studio"><rect x="226" y="6" width="100" height="28" rx="9"/><text x="276" y="24">ELI Studio</text></g>
+    </svg>
+    <p class="graph-note" id="graphNote">Signal pulses travel only when a connection is genuinely active.</p>
+  </section>
+
   <div class="room" id="room-floor">
   <section class="oriole-card" aria-label="The Oriole, witness">
     <svg class="oriole" viewBox="0 0 120 90" role="img" aria-label="The Oriole">
@@ -55,12 +67,8 @@
 
 
   <section class="dealer-card" aria-label="Your dealer">
-    <div class="dealer-portrait" id="dealerPortrait" role="img" aria-label="Dealer portrait placeholder">
-      <svg viewBox="0 0 100 100" aria-hidden="true">
-        <circle cx="50" cy="36" r="18" class="dealer-head"/>
-        <path d="M14 92 Q50 58 86 92 L86 100 L14 100 Z" class="dealer-body"/>
-        <path d="M42 66 L50 76 L58 66 L54 62 L50 68 L46 62 Z" class="dealer-bowtie"/>
-      </svg>
+    <div class="dealer-portrait" id="dealerPortrait">
+      <img id="dealerImg" alt="Howard, your dealer, in Blueback casino dress with the Oriole on the rail">
       <span class="dealer-initials">HR</span>
     </div>
     <div>
@@ -201,6 +209,18 @@
     </div>
     <button type="button" class="tv-sound studio-sound" id="studioSoundBtn">Tap for sound</button>
     <div class="pads" id="pads" role="group" aria-label="Demo pads"></div>
+
+    <div class="rack" aria-label="Agent rack">
+      <div class="rack-head">
+        <span class="rack-live-dot" aria-hidden="true"></span>
+        <span class="rack-room-name">ELI Studio rack</span>
+        <span class="rack-users" id="rackUsers">1 live</span>
+      </div>
+      <div class="rack-viewport" id="rackViewport" tabindex="0" aria-label="Rack units, scrollable">
+        <div class="rack-spacer" id="rackSpacer"></div>
+      </div>
+      <p class="rack-note" id="rackNote">Virtualized rack units (Howard's RackSlot spec). Local state with Liveblocks room keys modeled — no Liveblocks account wired. Presence is real local presence: 1 = Howard.</p>
+    </div>
     <p class="studio-note">Demo pads only — not the full ELI workstation, no recording, nothing saved. Sound starts on your tap, the way iPhone requires.</p>
   </section>
   </div>
@@ -233,6 +253,8 @@
 <script src="engine.js"></script>
 <script src="floor.js"></script>
 <script src="tv.js"></script>
+<script src="rack.js"></script>
+<script src="dealer-portrait.js"></script>
 <script src="rooms.js"></script>
 <script type="module" src="walk.js"></script>
 </body>

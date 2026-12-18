@@ -1,5 +1,7 @@
 # 01 — Project Overview: A Casino Built on AXIOM0
 
+<!-- Howard 6-file context: summary, measurable goals, core user flow, out of scope -->
+
 **Vision (Howard, 2026-12-18):** AXIOM0 is the floor itself. Every spin is an
 AXIOM0 event: seed committed before the bet, outcome revealed after, payout
 derived from published math, ledger entry sealed into the evidence chain. The
@@ -35,5 +37,25 @@ RNG, oracle replication pattern). Audit: `~/workspace/blueback-gaming-audit-2026
 **Honest status:** play credits only — **not playing for cash, by Howard's
 decision (2026-12-18), a permanent design constraint, not a phase.** No real
 money, no cash prizes, no deployment, no licensing, no RNG certification. Sandbox verdicts use an ephemeral key and
-prove the mechanism only. See 03-standards for what is never claimed, and
+prove the mechanism only. See 03-code-standards for what is never claimed, and
 06-progress-tracker for the gates that remain Howard's calls.
+
+## Measurable goals
+
+- Every spin recomputable from exported evidence alone (Oriole SINGS).
+- Exact RTP published from enumeration: 93.74%.
+- Tests green with exact counts reported at every unit close.
+- Phone-width fit before any web unit is called shipped.
+
+## Core user flow
+
+Enter a room -> spin (commit shown -> reveal -> verdict -> settle) ->
+Ezmerelda narrates the settled record -> Oriole witnesses the export ->
+export/verify it yourself -> leave any time, limits honored.
+
+## Explicitly out of scope
+
+Real money, cash prizes, PeerPay wiring, licensing path (Howard,
+2026-12-18: not playing for cash). Campaign content/photos anywhere
+in the casino (Blueback/campaign wall). Fake streams, fake Ollama,
+extraction mechanics.

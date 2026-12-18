@@ -12,7 +12,7 @@ the mechanism, nothing more.
 ## Run it
 
 ```bash
-npm test                  # 33 tests (21 core + 12 floor/TV/rooms)
+npm test                  # 39 tests (21 core + 18 floor/TV/rooms/rack)
 node src/demo.js          # commit -> reveal -> verdict -> settle -> Oriole
 node src/demo.js --spins 10 --bet 25 --export evidence.json
 ```
@@ -29,8 +29,9 @@ refuses to issue verdicts without it. Sandbox is explicit opt-in only.
 
 ## Layout
 
-- `context/` — 6-file build plan (overview, architecture, standards,
-  workflow, UI/UX, progress tracker). Start there.
+- `context/` — Howard 6-file context set (01 overview, 02 architecture,
+  03 code standards, 04 AI workflow rules, 05 UI context, 06 progress
+  tracker) + `specs/` unit files. Start there.
 - `src/axiom0-core.js` — evidence chain, checkpoint digest, verdicts.
 - `src/machine.js` — Oriole Classic: published weights/paytable, exact
   RTP 93.74% by enumeration.

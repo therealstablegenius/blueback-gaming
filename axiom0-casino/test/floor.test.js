@@ -215,8 +215,12 @@ test('connected rooms: floor, TV lounge, ELI studio, walkthrough', () => {
   assert.match(html, /Demo pads only/);
   assert.match(rooms, /AudioContext/);
   assert.ok(!/record your|full DAW|studio-grade recording/i.test(html));
-  // Dealer placeholder slot; no campaign photo wired in.
+  // Dealer portrait from non-campaign reference; no campaign photo.
   assert.match(html, /dealer-portrait/);
+  assert.match(html, /id="dealerImg"/);
+  const portrait = fs.readFileSync(path.join(__dirname, '..', 'floor', 'dealer-portrait.js'), 'utf8');
+  assert.match(portrait, /data:image\/jpeg;base64,/);
+  assert.match(portrait, /never a campaign photo/);
   assert.match(html, /Howard — your dealer/);
   assert.ok(!/campaign[^"]*\.(jpg|png|webp)/i.test(html));
   // Ezmerelda host presence, guardrail-checked social lines.
@@ -234,4 +238,186 @@ test('connected rooms: floor, TV lounge, ELI studio, walkthrough', () => {
   assert.match(css, /prefers-reduced-motion/);
   assert.match(rooms, /prefers-reduced-motion/);
   assert.match(html, /93\.74%/);
+});
+
+test('RackSlot spec: states, transitions, virtualization window', () => {
+  const Rack = require('../floor/rack.js');
+  assert.equal(Rack.ROW_HEIGHT, 36);
+  assert.equal(Rack.VIEWPORT_HEIGHT, 252);
+  assert.equal(Rack.OVERSCAN, 2);
+  const slot = Rack.createSlot({ id: 'rack-a:u04', roomId: 'eli-studio', unitIndex: 3, label: 'Ezmerelda' });
+  assert.equal(slot.state, 'idle');
+  Rack.transition(slot, 'active');
+  Rack.transition(slot, 'agent-running');
+  Rack.transition(slot, 'idle');
+  assert.throws(() => Rack.transition(slot, 'agent-running'), /illegal/);
+  Rack.transition(slot, 'error');
+  assert.throws(() => Rack.transition(slot, 'active'), /illegal/);
+  Rack.transition(slot, 'idle');
+  assert.equal(Rack.unitLabel(0), 'U01');
+  assert.equal(Rack.unitLabel(23), 'U24');
+  // Window math: 252/36 = 7 visible, overscan 2 each side.
+  assert.deepEqual(Rack.visibleWindow(0, 24), { start: 0, end: 9, offsetY: 0, totalHeight: 864 });
+  assert.deepEqual(Rack.visibleWindow(360, 24), { start: 8, end: 19, offsetY: 288, totalHeight: 864 });
+  assert.equal(Rack.visibleWindow(100000, 24).end, 24);
+  const rack = Rack.casinoRack();
+  assert.equal(rack.length, 24);
+  assert.ok(rack.some((s) => s.state === 'agent-running' && s.agentPulseMs > 0));
+  assert.ok(rack.some((s) => s.state === 'error')); // Ollama slot, honestly
+  assert.equal(Rack.signalActive(rack, ['casino-floor']), true);
+  assert.equal(Rack.signalActive(rack, ['nowhere']), false);
+});
+
+test('guardrails: presence coalescer, animation gate, layout invariants', () => {
+  const Rack = require('../floor/rack.js');
+  // 1. Burst collapses to the throttle window with trailing delivery.
+  const emitted = [];
+  let timerFn = null;
+  const coalescer = Rack.createPresenceCoalescer({
+    windowMs: 24,
+    emit: (p) => emitted.push(p),
+    schedule: (fn) => { timerFn = fn; return 1; },
+    cancel: () => { timerFn = null; },
+  });
+  for (let i = 0; i < 50; i++) coalescer.push({ hoverSlotId: 'u' + i });
+  assert.equal(emitted.length, 0);
+  timerFn(); // window elapses
+  assert.equal(emitted.length, 1);
+  assert.equal(emitted[0].hoverSlotId, 'u49'); // trailing, latest wins
+  assert.throws(() => Rack.createPresenceCoalescer({ windowMs: 100, emit: () => {} }), /16-33/);
+  // 2. Animation gating.
+  assert.equal(Rack.animationGate({}).animate, true);
+  assert.equal(Rack.animationGate({ inViewport: false }).animate, false);
+  assert.equal(Rack.animationGate({ documentHidden: true }).animate, false);
+  assert.equal(Rack.animationGate({ zoom: 0.3 }).reason, 'below-lod-zoom');
+  assert.equal(Rack.animationGate({ reducedMotion: true }).animate, false);
+  // 3. Highlights never mutate assignment/storage state.
+  const store = Rack.createRackStore(Rack.casinoRack());
+  const before = JSON.stringify(store.persistedState());
+  store.setHighlight('rack-a:u04');
+  store.setHover('rack-c:u02', { x: 1, y: 2 });
+  assert.equal(JSON.stringify(store.persistedState()), before);
+  assert.equal(store.presenceSnapshot().highlightedSlotId, 'rack-a:u04');
+  assert.equal(store.assignmentOf('rack-a:u04').roomId, 'casino-floor');
+  assert.ok(!('highlightedSlotId' in store.persistedState()));
+});
+
+test('rack + signal edge page wiring', () => {
+  const html = fs.readFileSync(path.join(__dirname, '..', 'floor', 'index.html'), 'utf8');
+  const rooms = fs.readFileSync(path.join(__dirname, '..', 'floor', 'rooms.js'), 'utf8');
+  const css = fs.readFileSync(path.join(__dirname, '..', 'floor', 'floor.css'), 'utf8');
+  assert.match(html, /id="rackViewport"/);
+  assert.match(html, /1 live/);
+  assert.match(html, /no Liveblocks account wired/);
+  assert.match(html, /id="edgeFloorTv"/);
+  assert.match(html, /id="edgeFloorStudio"/);
+  assert.match(rooms, /animateMotion/);
+  assert.match(rooms, /#fbbf24/);
+  assert.match(rooms, /createPresenceCoalescer/);
+  assert.match(rooms, /IntersectionObserver/);
+  assert.match(css, /\.rack-viewport \{ height: 252px/);
+  assert.match(css, /\.rack-row\.state-agent-running/);
+  const ref = fs.readFileSync(path.join(__dirname, '..', 'specs', 'reference', 'RackSignalEdge.tsx'), 'utf8');
+  assert.match(ref, /getSmoothStepPath/);
+  assert.match(ref, /dur="1\.4s"/);
+});
+
+test('RackHighlightStore: focus, clear, TTL prune, removeUser, subscriptions', () => {
+  const Rack = require('../floor/rack.js');
+  let t = 100000;
+  let sweepFn = null;
+  const store = Rack.createRackHighlightStore({
+    ttlMs: 2500, now: () => t,
+    setIntervalImpl: (fn) => { sweepFn = fn; return 7; },
+    clearIntervalImpl: () => { sweepFn = null; },
+  });
+  const seen = [];
+  store.subscribeSlot('eli-studio', 'rack-c:u02', (h) => seen.push(h.length));
+  const roomSeen = [];
+  store.subscribeRoom('eli-studio', (h) => roomSeen.push(h.length));
+  store.dispatch({ type: 'SLOT_FOCUS', roomId: 'eli-studio', slotId: 'rack-c:u02', userId: 'howard', color: '#fbbf24' });
+  assert.equal(store.highlightsForSlot('eli-studio', 'rack-c:u02').length, 1);
+  assert.deepEqual(seen, [1]);
+  assert.deepEqual(roomSeen, [1]);
+  store.dispatch({ type: 'SLOT_FOCUS', roomId: 'casino-floor', slotId: 'rack-a:u04', userId: 'howard', color: '#fbbf24' });
+  store.dispatch({ type: 'SLOT_CLEAR', roomId: 'eli-studio', slotId: 'rack-c:u02', userId: 'howard' });
+  assert.equal(store.highlightsForSlot('eli-studio', 'rack-c:u02').length, 0);
+  // TTL expiry prunes via sweeper.
+  store.dispatch({ type: 'SLOT_FOCUS', roomId: 'eli-studio', slotId: 'rack-c:u02', userId: 'howard', color: '#fbbf24' });
+  t += 2501;
+  sweepFn();
+  assert.equal(store.highlightsForSlot('eli-studio', 'rack-c:u02').length, 0);
+  // removeUser cleans all rooms.
+  store.dispatch({ type: 'SLOT_FOCUS', roomId: 'casino-floor', slotId: 'rack-a:u04', userId: 'howard', color: '#fbbf24' });
+  store.dispatch({ type: 'SLOT_FOCUS', roomId: 'tv-lounge', slotId: 'rack-b:u01', userId: 'howard', color: '#fbbf24' });
+  store.removeUser('howard');
+  assert.equal(store.size, 0);
+  // roomId must not contain ':'; slotIds with ':' are fine.
+  assert.throws(() => store.dispatch({ type: 'SLOT_FOCUS', roomId: 'bad:room', slotId: 'x', userId: 'u', color: '#fff' }), /must not contain/);
+  // Highlights never mutate assignment state.
+  const rackStore = Rack.createRackStore(Rack.casinoRack());
+  const before = JSON.stringify(rackStore.persistedState());
+  store.dispatch({ type: 'SLOT_FOCUS', roomId: 'casino-floor', slotId: 'rack-a:u04', userId: 'howard', color: '#fbbf24' });
+  assert.equal(JSON.stringify(rackStore.persistedState()), before);
+});
+
+test('presence transport: throttle, optimistic, clear immediate, snapshot stability', () => {
+  const Rack = require('../floor/rack.js');
+  let t = 0;
+  let timerFn = null;
+  const transport = Rack.createLocalTransport();
+  const presence = Rack.createRackPresence({
+    userId: 'howard', transport, now: () => t,
+    schedule: (fn) => { timerFn = fn; return 1; },
+    cancel: () => { timerFn = null; },
+  });
+  // Burst: immediate + one trailing with latest.
+  presence.focusSlot('eli-studio', 'rack-c:u01');
+  assert.equal(transport.sent.length, 1);
+  // Optimistic: local store already has it before any broadcast trail.
+  assert.equal(presence.slotHighlights('eli-studio', 'rack-c:u01').length, 1);
+  t = 5; presence.focusSlot('eli-studio', 'rack-c:u02');
+  t = 10; presence.focusSlot('eli-studio', 'rack-c:u03');
+  assert.equal(transport.sent.length, 1);
+  t = 40; timerFn();
+  assert.equal(transport.sent.length, 2);
+  assert.equal(transport.sent[1].slotId, 'rack-c:u03');
+  // Clear broadcasts immediately, inside the throttle window.
+  t = 45; presence.clearSlot('eli-studio', 'rack-c:u03');
+  assert.equal(transport.sent.length, 3);
+  assert.equal(transport.sent[2].type, 'SLOT_CLEAR');
+  // Snapshot reference stability.
+  const a = presence.slotHighlights('eli-studio', 'rack-c:u01');
+  const b = presence.slotHighlights('eli-studio', 'rack-c:u01');
+  assert.equal(a, b);
+  // Disconnect cleanup + honest presence count.
+  assert.equal(presence.activeUsers(), 1);
+  presence.disconnect();
+  assert.equal(presence.slotHighlights('eli-studio', 'rack-c:u01').length, 0);
+  // Liveblocks stub: labeled, inactive, never fakes users.
+  const stub = Rack.createLiveblocksTransport({});
+  assert.equal(stub.active, false);
+  assert.equal(stub.activeUsers(), 1);
+  assert.throws(() => stub.broadcast({}), /inactive/);
+});
+
+test('RackSlotRow: primary highlight, 3-dot cap, hover/leave wiring', () => {
+  const Rack = require('../floor/rack.js');
+  const highlights = [1, 2, 3, 4, 5].map((i) => ({
+    userId: 'u' + i, roomId: 'eli-studio', slotId: 'rack-c:u02',
+    color: '#00000' + i, expiresAt: 9999,
+  }));
+  assert.equal(Rack.primaryHighlight(highlights).userId, 'u1');
+  assert.equal(Rack.primaryHighlight([]), null);
+  assert.equal(Rack.presenceDots(highlights).length, 3);
+  assert.equal(Rack.presenceDots(highlights, 3)[2].userId, 'u3');
+  const rooms = fs.readFileSync(path.join(__dirname, '..', 'floor', 'rooms.js'), 'utf8');
+  assert.match(rooms, /pointerenter/);
+  assert.match(rooms, /pointermove/);
+  assert.match(rooms, /pointerleave/);
+  assert.match(rooms, /translate3d/);
+  assert.match(rooms, /boxShadow = '0 0 0 1px '/);
+  const css = fs.readFileSync(path.join(__dirname, '..', 'floor', 'floor.css'), 'utf8');
+  assert.match(css, /transition: box-shadow 150ms/);
+  assert.match(css, /animations-paused \.rack-presence-dot/);
 });

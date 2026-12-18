@@ -2,6 +2,12 @@
 
 Source of truth. Update at every milestone.
 
+## Current phase / active unit
+
+Phase: connected rooms + presence. **Active unit: specs/04-dealer-
+ezmerelda-presence.md — In Progress** (built; Howard phone acceptance
+pending). Units 01-03 Done.
+
 ## Done
 
 - [x] 2026-12-18 — Vision set by Howard: casino built on AXIOM0, with an Oriole.
@@ -24,8 +30,9 @@ Source of truth. Update at every milestone.
   Lounge + ELI Studio (demo pads, tap-for-sound) + first-person
   Walkthrough (Three.js 0.160.0 pinned, pointer lock/WASD desktop,
   drag-look + move buttons phone). Ezmerelda animated host in every
-  room; Howard dealer presence via portrait placeholder (campaign
-  photos held pending Howard's confirmation re Blueback/campaign wall).
+  room; Howard dealer presence via generated portrait from his non-campaign
+  profile reference (Howard confirmed 2026-12-18; campaign photos never
+  used — Blueback/campaign wall stands).
 - [x] 2026-12-18 — Phone-first floor built (`floor/`): Oriole Classic wired
   through the real settlement gate in the page (commit hash shown before
   reveal, verdict + settle/refuse in the open), Oriole SINGS/SILENT presence,
@@ -36,7 +43,7 @@ Source of truth. Update at every milestone.
   SHA-256/HMAC/SHA-512/Ed25519, constants derived, signatures interoperable
   with node:crypto) so the gate does not weaken to fit the browser.
   Sandbox ephemeral verdict key, labeled in UI and every export.
-  Tests: **33/33 passing** (21 core + 12 floor/TV/rooms). Blueback TV Casino
+  Tests: **39/39 passing** (21 core + 18 floor/TV/rooms/rack/presence). Blueback TV Casino
   Edition integrated above the floor (custom controls, guide, tap-for-
   sound, Channel 2 default, verified sources, pending slates). Page JS executed
   end-to-end in a DOM harness (spin → settle → Oriole sings → tamper
@@ -67,3 +74,18 @@ Source of truth. Update at every milestone.
   no cash prizes, no PeerPay payout wiring, no licensing path. The value is
   the proven floor, the Oriole, and the audience — monetization, if any, is
   entertainment/brand, never wagering.
+
+## Architectural decisions log
+
+- 2026-12-18 — Not playing for cash, permanently (Howard).
+- 2026-12-18 — Browser floor runs the real gate via pure-JS crypto
+  port; sandbox ephemeral verdict key labeled everywhere.
+- 2026-12-18 — Dealer portrait: non-campaign reference, generated
+  portrait; campaign photos excluded by the Blueback/campaign wall.
+- 2026-12-18 — Context set aligned to Howard's canonical 6-file
+  template naming (03-code-standards, 04-ai-workflow-rules,
+  05-ui-context) + specs/ unit files; content merged, not replaced.
+
+- 2026-12-18 — Rack + signal edges integrated from Howard's pasted
+  spec (RackSlot, RackRoomNode, RackSignalEdge; references in
+  specs/reference/). Guardrails adopted as binding standards.

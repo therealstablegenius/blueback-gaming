@@ -1,5 +1,9 @@
 # 02 — Architecture
 
+<!-- Howard 6-file context: stack/runtime, layer boundaries, invariants (never break) -->
+
+Stack: Node >=18 zero-dependency core (`src/`); browser floor (`floor/`) with pure-JS crypto port; Three.js 0.160.0 pinned for the walkthrough only.
+
 ## The verdict contract (the center)
 
 ```
@@ -61,3 +65,11 @@ trust boundary moves. Not decided — see 06.
 - Payouts derive from published math; cabinet claims are checked, never trusted.
 - PeerPay is the future payout rail (authorization → direct payout) and
   plugs in *after* a SETTLE verdict, never before. Not wired in prototype.
+
+## Invariants (never break)
+
+- Settlement only on a signed SETTLE verdict bound to the checkpoint digest.
+- Oriole independence: export + public key only, no floor memory.
+- Ezmerelda/Ollama never in the settlement path; settled records only.
+- Published math is the settled math; partial returns are net losses.
+- Play credits permanently; no campaign content in Blueback properties.

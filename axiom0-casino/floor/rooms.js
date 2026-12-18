@@ -73,6 +73,11 @@
       hostTimer = setInterval(() => hostSpeak(currentRoom), 14000);
     }
     if (room === 'walk' && window.Axiom0Walk) window.Axiom0Walk.start();
+    if (window.Axiom0Rooms) {
+      if (room === 'tv') window.Axiom0Rooms.pulseEdge('edgeFloorTv', 4200);
+      if (room === 'studio') window.Axiom0Rooms.pulseEdge('edgeFloorStudio', 4200);
+      window.Axiom0Rooms.refreshEdges();
+    }
   }
 
   document.querySelectorAll('.room-tab').forEach((tab) => {
@@ -175,13 +180,168 @@
     studioPlaying = true;
     clearInterval(meterTimer);
     if (!reducedMotion) meterTimer = setInterval(pulseMeters, 326); // ~92 BPM eighths
+    if (window.Axiom0Rooms) window.Axiom0Rooms.refreshEdges();
   });
   $('studioStopBtn').addEventListener('click', () => {
     studioPlaying = false;
     clearInterval(meterTimer);
     $('meterL').style.width = '4%';
     $('meterR').style.width = '4%';
+    if (window.Axiom0Rooms) window.Axiom0Rooms.refreshEdges();
   });
+
+  if (window.Axiom0DealerPortrait) $('dealerImg').src = window.Axiom0DealerPortrait;
+  // ---------- Rack (Howard's RackSlot spec) + signal edges ----------
+  const Rack = window.Axiom0Rack;
+  const rackSlots = Rack ? Rack.casinoRack() : [];
+  const rackStore = Rack ? Rack.createRackStore(rackSlots) : null;
+  const rackPresence = Rack ? Rack.createRackPresence({
+    userId: 'howard', color: '#fbbf24',
+    transport: Rack.createLocalTransport(),
+  }) : null;
+  const presenceCoalescer = Rack ? Rack.createPresenceCoalescer({
+    windowMs: 24,
+    emit: (presence) => {
+      if (rackPresence) rackPresence.focusSlot(presence.roomId, presence.hoverSlotId);
+      renderRack();
+    },
+  }) : null;
+  let selectedSlot = null;
+  function renderRack() {
+    if (!Rack) return;
+    const viewport = $('rackViewport');
+    const spacer = $('rackSpacer');
+    const win = Rack.visibleWindow(viewport.scrollTop || 0, rackSlots.length);
+    spacer.style.height = win.totalHeight + 'px';
+    while (spacer.firstChild) spacer.removeChild(spacer.firstChild);
+    rackSlots.slice(win.start, win.end).forEach((slot) => {
+      const row = document.createElement('button');
+      row.type = 'button';
+      row.className = 'rack-row state-' + slot.state +
+        (selectedSlot && selectedSlot.id === slot.id ? ' selected' : '');
+      row.style.transform = 'translate3d(0,' + (slot.unitIndex * Rack.ROW_HEIGHT) + 'px,0)';
+      row.style.height = Rack.ROW_HEIGHT + 'px';
+      const unit = document.createElement('span');
+      unit.className = 'rack-unit';
+      unit.textContent = Rack.unitLabel(slot.unitIndex);
+      const label = document.createElement('span');
+      label.className = 'rack-label';
+      label.textContent = slot.label;
+      row.appendChild(unit);
+      row.appendChild(label);
+      const highlights = rackPresence
+        ? rackPresence.slotHighlights(slot.roomId, slot.id) : [];
+      const primary = Rack.primaryHighlight(highlights);
+      if (primary) {
+        row.style.borderColor = primary.color;
+        row.style.boxShadow = '0 0 0 1px ' + primary.color;
+      }
+      Rack.presenceDots(highlights, 3).forEach((h) => {
+        const dot = document.createElement('span');
+        dot.className = 'rack-presence-dot';
+        dot.style.backgroundColor = h.color;
+        row.appendChild(dot);
+      });
+      if (slot.state === 'agent-running') {
+        const dot = document.createElement('span');
+        dot.className = 'rack-dot hot';
+        row.appendChild(dot);
+      } else if (slot.state === 'error') {
+        const dot = document.createElement('span');
+        dot.className = 'rack-dot error';
+        row.appendChild(dot);
+      }
+      const fireHover = () => {
+        // Guardrail: hover presence coalesced, highlight stays local.
+        if (rackStore) rackStore.setHover(slot.id, null);
+        if (presenceCoalescer) {
+          presenceCoalescer.push({ hoverSlotId: slot.id, roomId: slot.roomId });
+        }
+      };
+      row.addEventListener('pointerenter', fireHover);
+      row.addEventListener('pointermove', fireHover);
+      row.addEventListener('pointerleave', () => {
+        if (rackPresence) rackPresence.clearSlot(slot.roomId, slot.id);
+        renderRack();
+      });
+      row.addEventListener('focus', fireHover);
+      row.addEventListener('click', () => {
+        // Touch: tap = focus highlight with TTL (no hover on phone).
+        if (rackPresence) rackPresence.focusSlot(slot.roomId, slot.id);
+        selectedSlot = slot;
+        if (rackStore) rackStore.setHighlight(slot.id);
+        $('rackNote').textContent = slot.id + ' · room ' + slot.roomId +
+          ' · ' + slot.state +
+          (slot.agentPulseMs ? ' · agent pulse ' + slot.agentPulseMs + 'ms' : '') +
+          '. Local state; Liveblocks key modeled, not wired.';
+        renderRack();
+      });
+      spacer.appendChild(row);
+    });
+  }
+  if (Rack) {
+    $('rackViewport').addEventListener('scroll', renderRack);
+    renderRack();
+    // Guardrail: pause ping/pulse animation outside the viewport,
+    // when the document is hidden, or under reduced motion.
+    const applyGate = (inViewport) => {
+      const gate = Rack.animationGate({
+        inViewport,
+        documentHidden: document.hidden,
+        zoom: 1,
+        reducedMotion,
+      });
+      document.body.classList.toggle('animations-paused', !gate.animate);
+      if (!gate.animate) {
+        setEdgeActive('edgeFloorTv', false);
+        setEdgeActive('edgeFloorStudio', false);
+      } else {
+        refreshEdges();
+      }
+    };
+    if (typeof IntersectionObserver !== 'undefined') {
+      const io = new IntersectionObserver(
+        (entries) => applyGate(entries.some((e) => e.isIntersecting)),
+        { threshold: 0.05 });
+      io.observe($('roomGraph'));
+    }
+    document.addEventListener('visibilitychange', () => applyGate(true));
+  }
+
+  // Signal edges: amber pulse travels only on genuine activity.
+  const edgeTimers = {};
+  function setEdgeActive(edgeId, on) {
+    const svg = $('roomGraph');
+    const path = $(edgeId);
+    if (!svg || !path) return;
+    path.classList.toggle('active', !!on);
+    const existing = svg.querySelector('[data-pulse-for="' + edgeId + '"]');
+    if (existing) existing.remove();
+    if (on && !reducedMotion) {
+      const circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+      circle.setAttribute('r', '4');
+      circle.setAttribute('fill', '#fbbf24');
+      circle.setAttribute('data-pulse-for', edgeId);
+      const motion = document.createElementNS('http://www.w3.org/2000/svg', 'animateMotion');
+      motion.setAttribute('dur', '1.4s');
+      motion.setAttribute('repeatCount', 'indefinite');
+      motion.setAttribute('path', path.getAttribute('d'));
+      circle.appendChild(motion);
+      svg.appendChild(circle);
+    }
+  }
+  function pulseEdge(edgeId, ms) {
+    setEdgeActive(edgeId, true);
+    clearTimeout(edgeTimers[edgeId]);
+    edgeTimers[edgeId] = setTimeout(() => refreshEdges(), ms || 2800);
+  }
+  function refreshEdges() {
+    // Genuine activity only: TV signal while in the lounge, ELI agent
+    // while the studio transport plays, floor agents while on the floor.
+    setEdgeActive('edgeFloorTv', currentRoom === 'tv');
+    setEdgeActive('edgeFloorStudio', currentRoom === 'studio' && studioPlaying);
+  }
+  window.Axiom0Rooms = { pulseEdge, refreshEdges, rackSlots };
 
   buildPads();
   showRoom('floor');

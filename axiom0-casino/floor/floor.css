@@ -321,3 +321,66 @@ select {
   .room-tab { font-size: .82rem; }
   .pad { min-height: 60px; font-size: .85rem; }
 }
+
+.dealer-portrait img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* Room graph signal edges + rack (Howard RackSlot/RackSignalEdge spec) */
+.room-graph { padding: 10px 14px; }
+#roomGraph { width: 100%; height: auto; display: block; }
+.signal-edge { stroke: #39436b; stroke-width: 2.5; }
+.signal-edge.active { stroke: #fbbf24; }
+.graph-node rect { fill: #10131c; stroke: #39436b; stroke-width: 2; }
+.graph-node text {
+  fill: #f2ede3; font-size: 12.5px; font-weight: 800;
+  text-anchor: middle; font-family: system-ui, sans-serif;
+}
+.graph-note { margin: 4px 0 0; color: #9a937f; font-size: .82rem; text-align: center; }
+.rack { margin-top: 14px; border: 2px solid #39436b; border-radius: 14px; overflow: hidden; background: #10131c; }
+.rack-head {
+  display: flex; align-items: center; gap: 8px; padding: 10px 12px;
+  border-bottom: 1px solid #2a3049; font-weight: 800;
+}
+.rack-live-dot {
+  width: 10px; height: 10px; border-radius: 50%; background: #34d399;
+  box-shadow: 0 0 0 0 rgba(52, 211, 153, .6); animation: rack-ping 1.6s ease-out infinite;
+}
+@keyframes rack-ping {
+  0% { box-shadow: 0 0 0 0 rgba(52, 211, 153, .55); }
+  70% { box-shadow: 0 0 0 8px rgba(52, 211, 153, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(52, 211, 153, 0); }
+}
+.rack-users { margin-left: auto; color: #9a937f; font-size: .85rem; }
+.rack-viewport { height: 252px; overflow-y: auto; position: relative; }
+.rack-spacer { position: relative; width: 100%; }
+.rack-row {
+  position: absolute; left: 0; width: 100%; display: flex; align-items: center;
+  gap: 10px; padding: 0 12px; background: transparent; color: #f2ede3;
+  border: 1px solid transparent; border-radius: 0; font-size: .92rem;
+  text-align: left; min-height: 36px;
+}
+.rack-row.state-agent-running { border-color: #fbbf24; background: rgba(251, 191, 36, .1); }
+.rack-row.selected { background: rgba(131, 186, 255, .14); }
+.rack-unit { font-family: ui-monospace, monospace; font-size: .78rem; color: #9a937f; flex: 0 0 34px; }
+.rack-label { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rack-dot { width: 9px; height: 9px; border-radius: 50%; flex: 0 0 9px; }
+.rack-dot.hot { background: #fbbf24; animation: rack-ping 1.2s ease-out infinite; }
+.rack-dot.error { background: #f43f5e; }
+.rack-note { color: #9a937f; font-size: .85rem; margin: 10px 0 0; }
+.animations-paused .rack-live-dot, .animations-paused .rack-dot.hot { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .rack-live-dot, .rack-dot.hot { animation: none; }
+}
+.rack-row { transition: box-shadow 150ms ease; will-change: transform; }
+.rack-presence-dot {
+  width: 8px; height: 8px; border-radius: 50%; flex: 0 0 8px;
+  animation: rack-presence-pulse 1.4s ease-in-out infinite;
+}
+@keyframes rack-presence-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: .45; transform: scale(.8); }
+}
+.animations-paused .rack-presence-dot { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .rack-presence-dot { animation: none; }
+  .rack-row { transition: none; }
+}
