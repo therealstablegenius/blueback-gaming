@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; frame-src https://www.youtube-nocookie.com https://kansascity.granicus.com; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>AXIOM0 Casino — the floor that proves itself</title>
+<meta name="description" content="A play-credits casino built on AXIOM0. Every spin is an evidence event, settlement gated by a signed verdict, witnessed by the Oriole. Not playing for cash.">
+<link rel="stylesheet" href="floor.css">
+</head>
+<body>
+<main class="floor">
+  <header class="masthead">
+    <h1>AXIOM0 Casino</h1>
+    <p class="tagline">Ezmerelda hosts. AXIOM0 proves. The Oriole testifies.</p>
+    <p class="badges">
+      <span class="badge">Play credits only</span>
+      <span class="badge">Not playing for cash</span>
+      <span class="badge warn">Sandbox verdict key</span>
+    </p>
+  </header>
+
+  <section class="oriole-card" aria-label="The Oriole, witness">
+    <svg class="oriole" viewBox="0 0 120 90" role="img" aria-label="The Oriole">
+      <path class="branch" d="M4 78 Q60 66 116 76" fill="none" stroke-width="4" stroke-linecap="round"/>
+      <path class="body" d="M38 62 Q30 34 58 24 Q86 14 94 34 Q100 52 84 64 Q58 76 38 62 Z"/>
+      <path class="wing" d="M52 40 Q74 32 84 46 Q70 60 50 54 Q44 46 52 40 Z"/>
+      <path class="tail" d="M40 60 L16 74 L24 58 L34 50 Z"/>
+      <circle class="head" cx="88" cy="30" r="13"/>
+      <path class="beak" d="M99 27 L114 31 L99 36 Z"/>
+      <circle class="eye" cx="91" cy="28" r="2.6"/>
+      <path class="legs" d="M58 68 L56 76 M70 67 L70 75" fill="none" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+    <div class="oriole-text">
+      <p class="oriole-state" id="orioleState">The Oriole is watching</p>
+      <p class="oriole-detail" id="orioleDetail">No spins yet. When the record verifies, it sings. When something doesn't reconcile, it goes silent — and says why.</p>
+    </div>
+  </section>
+
+
+  <section class="tv" aria-label="Blueback TV, casino edition">
+    <div class="tv-marquee">
+      <span class="tv-brand">Blueback TV</span>
+      <span class="tv-edition">Casino Edition</span>
+      <span class="tv-live" id="tvLiveBadge">LIVE</span>
+    </div>
+    <div class="tv-stage" id="tvStage">
+      <iframe id="tvFrame" title="Blueback TV player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <div class="tv-slate" id="tvSlate" hidden>
+        <p class="tv-slate-big">Stream pending</p>
+        <p id="tvSlateText">This channel lights up when its feed connects — no fake signal, ever.</p>
+      </div>
+      <div class="tv-bug" id="tvBug">CH 2</div>
+      <button type="button" class="tv-sound" id="tvSoundBtn">Tap for sound</button>
+    </div>
+    <p class="tv-now"><span class="tv-now-label">Now playing</span> <span id="tvNow">Fountain City TV — KCMO Channel 2</span></p>
+    <p class="tv-desc" id="tvDesc">City of Kansas City government channel · council, committees, city programming · live stream</p>
+    <div class="tv-controls" role="group" aria-label="TV controls">
+      <button type="button" id="tvChDown" aria-label="Channel down">CH −</button>
+      <button type="button" id="tvPlayBtn" aria-label="Play or pause">Pause</button>
+      <button type="button" id="tvChUp" aria-label="Channel up">CH +</button>
+      <button type="button" id="tvBackBtn" aria-label="Back 10 seconds">−10s</button>
+      <button type="button" id="tvLiveBtn" aria-label="Jump to live edge">Live edge</button>
+      <button type="button" id="tvFwdBtn" aria-label="Forward 10 seconds">+10s</button>
+      <button type="button" id="tvMuteBtn" aria-label="Mute or unmute">Sound on</button>
+      <label class="tv-vol"><span>Vol</span><input type="range" id="tvVol" min="0" max="100" value="80" aria-label="Volume"></label>
+      <button type="button" id="tvFullBtn" aria-label="Fullscreen">Fullscreen</button>
+      <button type="button" id="tvGuideBtn" aria-expanded="false" aria-controls="tvGuide">Guide</button>
+    </div>
+    <div class="tv-guide" id="tvGuide" hidden>
+      <p class="tv-guide-head">Channel guide</p>
+      <div id="tvChannels"></div>
+    </div>
+    <p class="tv-note">Ambience above the floor — the TV never touches settlement, the Oriole, or Ezmerelda. Blueback properties are independent of any political campaign.</p>
+  </section>
+
+  <section class="cabinet" aria-label="Oriole Classic cabinet">
+    <div class="cabinet-head">
+      <h2>Oriole Classic</h2>
+      <p class="rtp" id="rtpLabel">exact RTP 93.74% (enumerated, not simulated)</p>
+    </div>
+    <div class="reels" aria-live="polite">
+      <div class="reel" id="reel0">—</div>
+      <div class="reel" id="reel1">—</div>
+      <div class="reel" id="reel2">—</div>
+    </div>
+    <p class="net-result" id="netResult">Set your limits, pick a bet, spin. The proof happens in the open, in order, every spin.</p>
+    <ol class="proof" aria-label="Proof steps">
+      <li><span class="proof-name">Commit</span><span class="proof-value" id="proofCommit">seed hash sealed before the bet is live</span></li>
+      <li><span class="proof-name">Reveal</span><span class="proof-value" id="proofReveal">seed published; reels recomputed from it</span></li>
+      <li><span class="proof-name">Verdict</span><span class="proof-value" id="proofVerdict">checkpoint digest in, signed verdict out</span></li>
+      <li><span class="proof-name">Settle</span><span class="proof-value" id="proofSettle">the machine cannot pay what the record doesn't prove</span></li>
+    </ol>
+    <p class="ezmerelda"><span class="ez-name">Ezmerelda</span> <span id="ezLine">Welcome to the floor. I only speak from settled records — ask the record, it never flatters.</span></p>
+  </section>
+
+  <section class="controls" aria-label="Play controls">
+    <div class="stats">
+      <div><span class="stat-label">Balance</span><span class="stat-value" id="balance">1000</span></div>
+      <div><span class="stat-label">Session net</span><span class="stat-value" id="sessionNet">0</span></div>
+      <div><span class="stat-label">Spins</span><span class="stat-value" id="spinCount">0</span></div>
+    </div>
+    <p class="control-label" id="betLabel">Bet (play credits)</p>
+    <div class="chips" role="group" aria-labelledby="betLabel">
+      <button type="button" class="chip" data-bet="5">5</button>
+      <button type="button" class="chip selected" data-bet="10" aria-pressed="true">10</button>
+      <button type="button" class="chip" data-bet="25">25</button>
+      <button type="button" class="chip" data-bet="50">50</button>
+    </div>
+    <button type="button" class="spin" id="spinBtn">Spin</button>
+    <div class="row">
+      <label class="limit-label" for="lossLimit">Stop if session net loss reaches</label>
+      <select id="lossLimit">
+        <option value="100">100 credits</option>
+        <option value="200" selected>200 credits</option>
+        <option value="500">500 credits</option>
+      </select>
+    </div>
+    <p class="session-note" id="sessionNote">Reality check every 20 spins. Leaving is always one tap.</p>
+    <div class="row">
+      <button type="button" class="ghost" id="leaveBtn">Leave the floor</button>
+      <button type="button" class="ghost" id="newSessionBtn" hidden>New session</button>
+    </div>
+  </section>
+
+  <section class="reality" id="realityCheck" hidden aria-label="Reality check">
+    <h2>Reality check</h2>
+    <p id="realityText"></p>
+    <div class="row">
+      <button type="button" class="spin small" id="realityContinue">Continue</button>
+      <button type="button" class="ghost" id="realityLeave">Leave the floor</button>
+    </div>
+  </section>
+
+  <section class="evidence" aria-label="Evidence">
+    <h2>Verify it yourself</h2>
+    <p>Every spin above is a record in a SHA-256 evidence chain. Export it and the Oriole — or you — can recompute commitments, reels, payouts, balances and verdict signatures from the export alone. No floor access needed.</p>
+    <div class="row wrap">
+      <button type="button" class="ghost" id="exportBtn">Export evidence</button>
+      <button type="button" class="ghost" id="verifyBtn">Oriole, witness this export</button>
+      <button type="button" class="ghost" id="tamperBtn">Tamper a copy — watch it go silent</button>
+    </div>
+    <p class="evidence-result" id="evidenceResult">Nothing exported yet this session.</p>
+  </section>
+
+  <section class="math" aria-label="Published math">
+    <h2>Published math</h2>
+    <p id="mathSummary">Weights and paytable below are the exact constants the engine settles with, rendered from the same source.</p>
+    <div id="paytable"></div>
+  </section>
+
+  <footer class="honesty">
+    <p><strong>Honest labels:</strong> play credits only — not playing for cash, no prizes, nothing redeemable. Sandbox mode: the verdict key is ephemeral, generated in this browser session, and proves the mechanism only. No license, no RNG certification, no security audit is claimed. A singing Oriole proves the record recomputes — nothing more, and the page will never say more.</p>
+  </footer>
+</main>
+<script src="crypto-lite.js"></script>
+<script src="engine.js"></script>
+<script src="floor.js"></script>
+<script src="tv.js"></script>
+</body>
+</html>

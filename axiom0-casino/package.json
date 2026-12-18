@@ -1,0 +1,14 @@
+{
+  "description": "A casino built on AXIOM0: every spin an evidence event, settlement gated by signed verdict, witnessed by the Oriole. Play credits only.",
+  "engines": {
+    "node": ">=18"
+  },
+  "name": "axiom0-casino",
+  "private": true,
+  "scripts": {
+    "demo": "node src/demo.js",
+    "test": "node --test test/core.test.js test/floor.test.js"
+  },
+  "type": "commonjs",
+  "version": "0.2.0"
+}
