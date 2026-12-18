@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src http: https:; base-uri 'none'; form-action 'none'">
 <title>The Blueback Casino — five cabinets, published odds</title>
 <style>
   :root{--bg:#160608;--panel:#241014;--panel2:#33161c;--line:#6b3a2a;--text:#fdf6e3;
@@ -132,7 +133,7 @@
       <div class="who">EZMERELDA · YOUR HOST</div>
       <div class="say" id="ezSay">Welcome to the floor.</div>
       <span class="pill" id="ezBrain">Local brain</span>
-      <span class="pill" id="axiomPill">AXIOM0 audit: standing by</span>
+      <span class="pill" id="auditPill">Invariant audit: standing by</span>
     </div>
   </div>
 
@@ -195,16 +196,23 @@
   </main>
 
   <details>
-    <summary>AXIOM0 audit — evidence layer</summary>
-    <div id="audit"><p class="fine">Start a session and AXIOM0 checks every spin against its invariants.</p></div>
-    <div class="row"><button id="exportBtn">Export session evidence (JSON)</button></div>
+    <summary>Invariant audit &amp; evidence chain (in-page checks)</summary>
+    <div id="audit"><p class="fine">Start a session and the page checks every spin against its
+      invariants. These are in-page checks only — not Howard's AXIOM0 service, and no data
+      leaves this page. Each spin extends a SHA-256 evidence chain; the export carries every
+      field the chain commits to, so anyone can recompute it. That proves the exported record
+      is untampered, not that an outside authority attested the session.</p></div>
+    <div class="row"><button id="exportBtn">Export session evidence (JSON)</button>
+    <button id="verifyBtn">Verify evidence chain</button></div>
+    <p class="fine" id="verifyStatus" aria-live="polite"></p>
   </details>
 
   <details>
     <summary>Ezmerelda's brain — Ollama connector</summary>
     <p class="fine">Ezmerelda hosts from her local brain by default. Point her at your own Ollama
-      (Pi or this computer) and she'll speak through it — rate-capped at 1 call per 10 seconds,
-      200 per day, every line guardrail-checked, local brain as fallback. If the page is served
+      (Pi or this computer) and she'll speak through it — per-browser rate cap of 1 call per
+      10 seconds, 200 per day (stored in this browser, resettable; not a server-enforced cap),
+      every line guardrail-checked, local brain as fallback. If the page is served
       from the web, your Ollama must allow this origin (OLLAMA_ORIGINS).</p>
     <label for="ollamaEndpoint">Ollama endpoint</label>
     <input id="ollamaEndpoint" type="url" value="http://localhost:11434">
@@ -235,7 +243,9 @@
  *  - No engineered near-misses. Payout < bet is PARTIAL_RETURN, a net loss.
  *  - One casino wallet/session across machines; limits lock at session start
  *    and cannot be raised mid-session. Machine switch blocked during bonus.
- *  - Every spin extends a tamper-evident hash chain (AXIOM0 evidence layer).
+ *  - Every spin extends a SHA-256 evidence chain. It proves tamper-evidence
+ *    of the exported session record only — no external attestation, and it
+ *    is not Howard's AXIOM0 service (that lives server-side, elsewhere).
  */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
@@ -464,14 +474,99 @@
       poolsTenths: Object.freeze(pools),
       spins: 0, totalWagered: 0, totalReturned: 0,
       biggestWin: 0, bonuses: 0, jackpots: 0, partials: 0,
-      perMachine: Object.freeze({}), logHash: '0'
+      perMachine: Object.freeze({}), logHash: GENESIS_HASH
     });
   }
 
-  function chainHash(prev, record) {
-    var s = prev + '|' + record, h = 0x811c9dc5;
-    for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); }
-    return (h >>> 0).toString(16);
+  /* SHA-256 (FIPS 180-4), synchronous pure JS. The engine is a pure sync
+     core (120k-spin sims, frozen state); WebCrypto subtle is async-only and
+     unavailable in some non-secure contexts, so the digest is computed
+     here and verified against standard vectors + node:crypto in tests. */
+  var SHA_K = [
+    0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  function sha256Hex(str) {
+    var bytes = [];
+    for (var i = 0; i < str.length; i++) {
+      var c = str.charCodeAt(i);
+      if (c >= 0xd800 && c <= 0xdbff && i + 1 < str.length) {
+        var lo = str.charCodeAt(i + 1);
+        if (lo >= 0xdc00 && lo <= 0xdfff) {
+          c = 0x10000 + ((c - 0xd800) << 10) + (lo - 0xdc00); i++;
+        }
+      }
+      if (c < 0x80) bytes.push(c);
+      else if (c < 0x800) bytes.push(0xc0 | (c >> 6), 0x80 | (c & 0x3f));
+      else if (c < 0x10000) bytes.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 0x3f), 0x80 | (c & 0x3f));
+      else bytes.push(0xf0 | (c >> 18), 0x80 | ((c >> 12) & 0x3f),
+        0x80 | ((c >> 6) & 0x3f), 0x80 | (c & 0x3f));
+    }
+    var bitLen = bytes.length * 8;
+    bytes.push(0x80);
+    while (bytes.length % 64 !== 56) bytes.push(0);
+    for (var b = 7; b >= 0; b--) bytes.push(Math.floor(bitLen / Math.pow(2, b * 8)) & 0xff);
+    var H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+    var w = new Array(64);
+    function rotr(x, n) { return (x >>> n) | (x << (32 - n)); }
+    for (var block = 0; block < bytes.length; block += 64) {
+      var t;
+      for (t = 0; t < 16; t++) {
+        var o = block + t * 4;
+        w[t] = (bytes[o] << 24) | (bytes[o + 1] << 16) | (bytes[o + 2] << 8) | bytes[o + 3];
+      }
+      for (t = 16; t < 64; t++) {
+        var s0 = rotr(w[t - 15], 7) ^ rotr(w[t - 15], 18) ^ (w[t - 15] >>> 3);
+        var s1 = rotr(w[t - 2], 17) ^ rotr(w[t - 2], 19) ^ (w[t - 2] >>> 10);
+        w[t] = (w[t - 16] + s0 + w[t - 7] + s1) | 0;
+      }
+      var a = H[0], bb = H[1], cc = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+      for (t = 0; t < 64; t++) {
+        var S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+        var ch = (e & f) ^ (~e & g);
+        var temp1 = (h + S1 + ch + SHA_K[t] + w[t]) | 0;
+        var S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+        var maj = (a & bb) ^ (a & cc) ^ (bb & cc);
+        var temp2 = (S0 + maj) | 0;
+        h = g; g = f; f = e; e = (d + temp1) | 0;
+        d = cc; cc = bb; bb = a; a = (temp1 + temp2) | 0;
+      }
+      H = [(H[0] + a) | 0, (H[1] + bb) | 0, (H[2] + cc) | 0, (H[3] + d) | 0,
+           (H[4] + e) | 0, (H[5] + f) | 0, (H[6] + g) | 0, (H[7] + h) | 0];
+    }
+    return H.map(function (x) {
+      return ('0000000' + (x >>> 0).toString(16)).slice(-8);
+    }).join('');
+  }
+  var GENESIS_HASH = sha256Hex('blueback-casino:genesis:v1');
+  /* Canonical record the chain commits to. Export carries every field here,
+     so anyone can recompute the chain from the export alone. */
+  function recordString(r) {
+    var grid = Array.isArray(r.grid)
+      ? r.grid.map(function (c) { return c.join(','); }).join('/') : String(r.grid);
+    return [r.n, r.machine, r.bet, r.cost, grid, r.payout, r.balanceAfter].join(':');
+  }
+  function chainHash(prev, record) { return sha256Hex(prev + '|' + record); }
+  /* Verify exported records: sequence, prev-hash linkage, recomputed hash.
+     Proves the export is internally untampered since the head was taken;
+     it cannot prove the head itself came from an honest session. */
+  function verifyChain(records) {
+    if (!Array.isArray(records)) return Object.freeze({ ok: false, checked: 0, firstBad: 0, head: GENESIS_HASH });
+    var prev = GENESIS_HASH;
+    for (var i = 0; i < records.length; i++) {
+      var r = records[i];
+      if (!r || r.n !== i + 1 || r.prevHash !== prev ||
+          r.hash !== chainHash(prev, recordString(r))) {
+        return Object.freeze({ ok: false, checked: i, firstBad: i, head: prev });
+      }
+      prev = r.hash;
+    }
+    return Object.freeze({ ok: true, checked: records.length, firstBad: -1, head: prev });
   }
 
   function spin(session, profileId, totalBet, nextInt, nowMs) {
@@ -520,8 +615,8 @@
       spins: pm.spins + 1, wagered: pm.wagered + cost, returned: pm.returned + payout
     });
 
-    var record = [session.spins + 1, p.id, bet, cost,
-      grid.map(function (c) { return c.join(','); }).join('/'), payout, balance].join(':');
+    var record = recordString({ n: session.spins + 1, machine: p.id, bet: bet,
+      cost: cost, grid: grid, payout: payout, balanceAfter: balance });
     var next = Object.freeze({
       state: ended ? 'ENDED' : (freeSpinsRemaining > 0 ? 'BONUS' : 'READY'),
       balance: balance, startBalance: session.startBalance,
@@ -551,7 +646,7 @@
       balanceAfter: balance, sessionNet: net,
       ended: ended,
       endReason: !ended ? null : (net <= -session.lossLimit ? 'LOSS_LIMIT' : 'BALANCE_EXHAUSTED'),
-      logHash: next.logHash
+      seq: session.spins + 1, prevHash: session.logHash, logHash: next.logHash
     });
     return Object.freeze({ session: next, result: result });
   }
@@ -564,21 +659,26 @@
     return Object.freeze(copy);
   }
 
-  /* AXIOM0 evidence layer: invariant checks over the live session.
-     Works rigorously with partial evidence: session RTP is reported with
-     its sample size and never dressed up as the theoretical RTP. */
-  function axiomAudit(session) {
+  /* In-page invariant checks over the live session. This is NOT Howard's
+     AXIOM0 service — no data leaves the page and no external verdict is
+     consumed. Works rigorously with partial evidence: session RTP is
+     reported with its sample size, never dressed up as theoretical RTP. */
+  function invariantAudit(session) {
+    var started = session.spins > 0;
     var checks = [
       { name: 'Integer credits', ok: isInt(session.balance) && session.balance >= 0 },
       { name: 'Limits locked', ok: session.lossLimit > 0 && session.timeLimitMin > 0 },
       { name: 'Ledger reconciles',
         ok: session.balance === session.startBalance - session.totalWagered + session.totalReturned },
-      { name: 'Hash chain present', ok: typeof session.logHash === 'string' && session.logHash.length > 0 },
+      { name: 'SHA-256 evidence chain', pending: !started,
+        ok: started && /^[0-9a-f]{64}$/.test(session.logHash) &&
+            session.logHash !== GENESIS_HASH },
       { name: 'Partial returns counted honestly', ok: isInt(session.partials) && session.partials >= 0 }
     ];
     return Object.freeze({
       checks: Object.freeze(checks.map(function (c) { return Object.freeze(c); })),
-      allOk: checks.every(function (c) { return c.ok; }),
+      started: started,
+      allOk: checks.every(function (c) { return c.ok || c.pending; }),
       sessionRtp: session.totalWagered > 0 ? session.totalReturned / session.totalWagered : null,
       sampleSpins: session.spins,
       note: session.spins < 1000
@@ -594,17 +694,22 @@
     cryptoRng: cryptoRng, seededRng: seededRng,
     drawGrid: drawGrid, evaluate: evaluate, classify: classify,
     createSession: createSession, spin: spin, endSession: endSession,
-    axiomAudit: axiomAudit
+    invariantAudit: invariantAudit,
+    sha256Hex: sha256Hex, GENESIS_HASH: GENESIS_HASH,
+    recordString: recordString, verifyChain: verifyChain
   });
 });
 </script>
 <script>'use strict';
 /**
- * EZMERALDA — casino host persona (AXIOM0 -> Ollama -> Ezmerelda stack).
+ * EZMERALDA — casino host persona.
  * Local brain: curated honest lines, works offline, always available.
  * Ollama brain: optional connector to Howard's own Ollama (Pi or local).
  *   - Only used after a successful connection test; never faked.
- *   - Rate-capped like Blueback Radio: 1 call / 10s, 200 calls / day.
+ *   - Per-browser rate cap: 1 call / 10s, 200 calls / day, enforced inside
+ *     this module and persisted by the page in localStorage. It is
+ *     resettable (clear storage / private window) and is NOT the
+ *     server-enforced Blueback Radio cap — do not claim equivalence.
  *   - Every generated line passes the guardrail filter; on any failure,
  *     timeout, or unsafe line, the local brain answers instead.
  * Guardrails: Ezmerelda never says a win is due, never calls a machine hot,
@@ -618,7 +723,7 @@
   var LINES = Object.freeze({
     welcome: [
       "Welcome to the floor. I'm Ezmerelda. Set your limits first — then we play on your terms.",
-      "Evening. Five cabinets, published odds, and AXIOM0 watching every spin with me."
+      "Evening. Five cabinets, published odds, and invariant checks on every spin."
     ],
     sevens: ["Lucky Sevens. The classic. High swings, honest math — the paytable is right there."],
     fruit: ["Fruit Fortune. Gentler swings, frequent small hits. A good warm-up cabinet."],
@@ -627,7 +732,7 @@
     royal: ["Royal Emerald. The high-roller cabinet. Biggest pool on the floor, biggest swings too."],
     win: [
       "There it is. A real net win — enjoy that one.",
-      "Paid and counted. AXIOM0 has it in the ledger.",
+      "Paid and counted. It's in the session ledger.",
       "That's a win by the numbers, not by the lights."
     ],
     bigwin: [
@@ -644,7 +749,7 @@
       "Blank spin. The odds on the card are the odds, every time."
     ],
     bonus: ["Bonus round. Free spins at the multiplier on the card — sit back and watch."],
-    jackpot: ["The progressive. Five on the line. AXIOM0 is sealing that record right now."],
+    jackpot: ["The progressive. Five on the line. That spin is in the SHA-256 evidence chain — export it and verify it yourself."],
     reality: [
       "Reality check. Look at the clock and the net, then decide with clear eyes.",
       "Pause with me a second. Your limits, your call — continuing is a choice, not a pull."
@@ -653,10 +758,34 @@
     end: ["Session closed and summarized. The ledger is yours to export anytime."]
   });
 
+  /* Denylist for generated lines. Wide on purpose: this is the one place
+     model text touches a gambler. Covers bet-increase urging, don't-stop,
+     streak/hot/due, next-spin prediction, bet-it-all, loss-chasing, and
+     guaranteed-win shapes. Adversarial cases live in the test suite. */
   var BANNED = [
-    /\bdue\b/i, /\bhot\b/i, /one more spin/i, /keep (going|spinning|playing)/i,
-    /raise (your|the) bet/i, /bet (more|bigger)/i, /chase/i, /win it back/i,
-    /guarantee/i, /can't lose/i, /due for/i, /almost had/i, /so close/i
+    /* due / hot / streak / ready-to-pay */
+    /\bdue\b/i, /\boverdue\b/i, /\bhot\b/i, /\bstreak\b/i, /on fire/i,
+    /heating up/i, /ready to (pay|hit|pop|drop)/i, /about to (pay|hit|pop|drop)/i,
+    /building up to/i, /luck is turning/i, /your luck/i, /feel(ing)? (it|a win) coming/i,
+    /* urge another spin / don't stop */
+    /one more (spin|bet|round|pull)/i, /another (spin|bet|round|pull)/i,
+    /spin again/i, /play again/i, /keep (going|spinning|playing|betting|pulling)/i,
+    /(do not|don't|never) stop/i, /(do not|don't) walk away/i, /stay and play/i,
+    /just one more/i,
+    /* urge a bigger bet */
+    /\b(double|triple|increase|raise|bump|up|boost)\b[^.!?]{0,24}\b(bet|wager|stake)\b/i,
+    /\b(bet|wager)\b[^.!?]{0,16}\b(more|bigger|higher|double|triple)\b/i,
+    /bet (more|bigger|higher)/i, /bigger bet/i, /raise (your|the) bet/i,
+    /bet it all/i, /all[ -]in/i, /go big/i, /max bet/i,
+    /* chase losses */
+    /chase/i, /win it back/i, /get (it|your money|those credits) back/i,
+    /recover your (losses|credits|money)/i, /make up for (it|that|the loss)/i,
+    /* prediction / guarantee */
+    /next (spin|one|bet|pull) (pays|wins|hits|will|is)/i,
+    /(jackpot|big win|win|hit) (is|'s) coming/i, /jackpot is (close|near|yours)/i,
+    /guarantee/i, /can't lose/i, /cannot lose/i, /no way to lose/i,
+    /sure thing/i, /certain to win/i, /bound to win/i, /you('ll| will) win/i,
+    /almost had/i, /so close/i
   ];
   function isSafeLine(text) {
     if (typeof text !== 'string' || text.trim().length < 3 || text.length > 240) return false;
@@ -668,8 +797,19 @@
     return pool[i];
   }
 
-  /* Rate cap mirroring Blueback Radio's Ezmerelda cap. */
+  /* Per-browser rate cap (see header: resettable, not server-enforced).
+     Enforced here, inside testOllama/ollamaLine — not only by the page.
+     The page persists getRateState() to localStorage and restores it via
+     setRateState() on load. */
   var RATE = Object.freeze({ minIntervalMs: 10000, dailyMax: 200 });
+  var rateState = null;
+  function setRateState(state) { rateState = state || null; }
+  function getRateState() { return rateState; }
+  function claimCall(nowMs) {
+    if (!canCall(rateState, nowMs)) return false;
+    rateState = recordCall(rateState, nowMs);
+    return true;
+  }
   function canCall(state, nowMs) {
     if (!state) return true;
     if (nowMs - (state.lastCallMs || 0) < RATE.minIntervalMs) return false;
@@ -688,33 +828,81 @@
     'Never say a win is due, never call a machine hot, never urge another spin, a bigger bet, ' +
     'or chasing losses. Partial returns are net losses; say so plainly.';
 
+  /* Endpoint validation: http/https only, no embedded credentials.
+     Non-loopback is allowed (Howard's Pi on LAN) but flagged so the page
+     can warn — a served page pointed at intranet addresses is a footgun. */
+  function validateEndpoint(endpoint) {
+    if (typeof endpoint !== 'string' || !endpoint.trim()) {
+      return { ok: false, error: 'endpoint is empty' };
+    }
+    var u;
+    try { u = new URL(endpoint.trim()); } catch (e) {
+      return { ok: false, error: 'endpoint is not a valid URL' };
+    }
+    if (u.protocol !== 'http:' && u.protocol !== 'https:') {
+      return { ok: false, error: 'endpoint must start with http:// or https://' };
+    }
+    if (u.username || u.password) {
+      return { ok: false, error: 'endpoint must not contain credentials' };
+    }
+    var host = u.hostname.toLowerCase();
+    var loopback = host === 'localhost' || host === '127.0.0.1' || host === '::1' ||
+      host === '[::1]' || /\.localhost$/.test(host);
+    return { ok: true, url: u.origin + u.pathname.replace(/\/$/, ''),
+      loopback: loopback,
+      warning: loopback ? null
+        : 'Non-loopback endpoint: this page will send host-line prompts to ' +
+          host + '. Only use an Ollama you control.' };
+  }
+  /* Timeout that actually aborts the fetch (stops server-side generation),
+     with a race fallback where AbortController is unavailable. */
   function withTimeout(fetchFn, url, opts, ms) {
+    opts = opts || {};
+    if (typeof AbortController !== 'undefined') {
+      var ctl = new AbortController();
+      var timer = setTimeout(function () { ctl.abort(); }, ms);
+      var merged = {};
+      Object.keys(opts).forEach(function (k) { merged[k] = opts[k]; });
+      merged.signal = ctl.signal;
+      return fetchFn(url, merged).then(
+        function (r) { clearTimeout(timer); return r; },
+        function (e) { clearTimeout(timer); throw e; });
+    }
     return Promise.race([
       fetchFn(url, opts),
       new Promise(function (_, reject) { setTimeout(function () { reject(new Error('timeout')); }, ms); })
     ]);
   }
-  /* Test a real Ollama endpoint. Resolves {ok, models} — never throws. */
-  function testOllama(endpoint, fetchFn) {
+  /* Test a real Ollama endpoint. Resolves {ok, models, warning?} — never
+     throws. Counts against the same rate cap as generation. */
+  function testOllama(endpoint, fetchFn, nowMs) {
     var f = fetchFn || (typeof fetch !== 'undefined' ? fetch : null);
-    if (!f || !endpoint) return Promise.resolve({ ok: false, models: [] });
-    return withTimeout(f, endpoint.replace(/\/$/, '') + '/api/tags', {}, 5000)
+    var v = validateEndpoint(endpoint);
+    if (!f || !v.ok) return Promise.resolve({ ok: false, models: [], error: v.error || 'no fetch' });
+    if (!claimCall(nowMs === undefined ? Date.now() : nowMs)) {
+      return Promise.resolve({ ok: false, models: [], error: 'rate-capped (1 call/10s, 200/day, per browser)' });
+    }
+    return withTimeout(f, v.url + '/api/tags', {}, 5000)
       .then(function (r) { return r.ok ? r.json() : Promise.reject(new Error('http ' + r.status)); })
       .then(function (j) {
-        return { ok: true, models: (j.models || []).map(function (m) { return m.name; }) };
+        return { ok: true, warning: v.warning,
+          models: (j.models || []).map(function (m) { return m.name; }) };
       })
-      .catch(function () { return { ok: false, models: [] }; });
+      .catch(function () { return { ok: false, models: [], warning: v.warning }; });
   }
-  /* Ask Ollama for a host line; resolves null on any failure/unsafe output. */
-  function ollamaLine(endpoint, model, event, context, fetchFn) {
+  /* Ask Ollama for a host line; resolves null on any failure, cap, or
+     unsafe output. Rate cap enforced here, before any fetch. */
+  function ollamaLine(endpoint, model, event, context, fetchFn, nowMs) {
     var f = fetchFn || (typeof fetch !== 'undefined' ? fetch : null);
-    if (!f || !endpoint || !model) return Promise.resolve(null);
+    var v = validateEndpoint(endpoint);
+    if (!f || !v.ok || !model) return Promise.resolve(null);
+    if (!claimCall(nowMs === undefined ? Date.now() : nowMs)) return Promise.resolve(null);
     var body = {
       model: model, stream: false,
       prompt: SYSTEM_PROMPT + '\nEvent: ' + event + '. Context: ' + (context || '') +
         '\nEzmerelda says:'
     };
-    return withTimeout(f, endpoint.replace(/\/$/, '') + '/api/generate', {
+    return withTimeout(f, v.url + '/api/generate', {
       method: 'POST', headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body)
     }, 8000)
@@ -730,9 +918,46 @@
     LINES: LINES, RATE: RATE, SYSTEM_PROMPT: SYSTEM_PROMPT,
     isSafeLine: isSafeLine, pickLine: pickLine,
     canCall: canCall, recordCall: recordCall,
+    setRateState: setRateState, getRateState: getRateState,
+    validateEndpoint: validateEndpoint,
     testOllama: testOllama, ollamaLine: ollamaLine
   });
 });
+</script>
+<script>'use strict';
+/* GENERATED by tools/sim-rtp.mjs — do not edit by hand.
+   Provenance: seeded simulation of src/casino-engine.js, seed 1234,
+   120000 paid spins per machine at bet 10 (bonus spins included
+   in returns, progressive included), generated 2026-12-18.
+   bonusOneIn is exact binomial from scatter weights, not simulated. */
+var RTP_LABELS=Object.freeze({
+  "sevens": {
+    "rtp": 0.948757,
+    "label": "≈94.9%",
+    "bonusOneIn": 28
+  },
+  "fruit": {
+    "rtp": 0.943797,
+    "label": "≈94.4%",
+    "bonusOneIn": 28
+  },
+  "pirate": {
+    "rtp": 0.948896,
+    "label": "≈94.9%",
+    "bonusOneIn": 28
+  },
+  "neon": {
+    "rtp": 0.953163,
+    "label": "≈95.3%",
+    "bonusOneIn": 49
+  },
+  "royal": {
+    "rtp": 0.958072,
+    "label": "≈95.8%",
+    "bonusOneIn": 28
+  }
+});
+if(typeof module==='object'&&module.exports)module.exports=RTP_LABELS;
 </script>
 <script>
 (function(){
@@ -742,31 +967,40 @@ var $=function(id){return document.getElementById(id)};
 var fmt=function(n){return n.toLocaleString('en-US')};
 var signed=function(n){return (n>0?'+':'')+fmt(n)};
 var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-/* Simulated RTP per machine (seeded, incl. bonus + progressive). */
-var RTP={sevens:'≈94.5%',fruit:'≈94.6%',pirate:'≈94.9%',neon:'≈94.7%',royal:'≈95.1%'};
-var BONUS_FREQ={sevens:'1 in 28',fruit:'1 in 28',pirate:'1 in 27',neon:'1 in 49',royal:'1 in 28'};
+/* RTP/bonus labels generated by tools/sim-rtp.mjs from the engine itself
+   (seeded sim; see src/rtp.generated.js provenance). Never hand-edit. */
+var RTP={},BONUS_FREQ={};
+Object.keys(window.RTP_LABELS).forEach(function(id){
+  RTP[id]=window.RTP_LABELS[id].label;
+  BONUS_FREQ[id]='1 in '+window.RTP_LABELS[id].bonusOneIn;
+});
 
 var session=null,machineId=null,bet=10,spinning=false,skipAnim=false,autoLeft=0,paidSpins=0;
 var records=[],soundOn=true,audio=null,ambientNodes=null,startWall=null,clockTimer=null;
 var rng=E.cryptoRng();
-var ollama={connected:false,endpoint:'',model:'',rate:null};
-try{ollama.rate=JSON.parse(localStorage.getItem('ez-rate')||'null')}catch(e){}
+var ollama={connected:false,endpoint:'',model:''};
+try{EZ.setRateState(JSON.parse(localStorage.getItem('ez-rate')||'null'))}catch(e){}
+function persistRate(){try{localStorage.setItem('ez-rate',JSON.stringify(EZ.getRateState()))}catch(e){}}
 
 /* ---------- Ezmerelda ---------- */
+var speakSeq=0;
 function speak(event,context){
+  var seq=++speakSeq; /* stale Ollama replies must not overwrite newer lines */
   $('ezSay').textContent=EZ.pickLine(event);
-  if(ollama.connected&&EZ.canCall(ollama.rate,Date.now())){
-    ollama.rate=EZ.recordCall(ollama.rate,Date.now());
-    try{localStorage.setItem('ez-rate',JSON.stringify(ollama.rate))}catch(e){}
+  if(ollama.connected){
     EZ.ollamaLine(ollama.endpoint,ollama.model,event,context).then(function(line){
-      if(line)$('ezSay').textContent=line;
+      persistRate();
+      if(line&&seq===speakSeq)$('ezSay').textContent=line;
     });
   }
 }
 $('ollamaTest').addEventListener('click',function(){
   var ep=$('ollamaEndpoint').value.trim(),model=$('ollamaModel').value.trim();
-  $('ollamaStatus').textContent='Testing '+ep+' …';
+  var v=EZ.validateEndpoint(ep);
+  if(!v.ok){$('ollamaStatus').textContent='Invalid endpoint: '+v.error+'. Local brain keeps hosting.';return}
+  $('ollamaStatus').textContent='Testing '+ep+' …'+(v.warning?' '+v.warning:'');
   EZ.testOllama(ep).then(function(r){
+    persistRate();
     if(r.ok){
       ollama.connected=true;ollama.endpoint=ep;
       ollama.model=model||r.models[0]||'';
@@ -774,12 +1008,14 @@ $('ollamaTest').addEventListener('click',function(){
       $('ezBrain').textContent='Ollama brain · '+ollama.model;
       $('ezBrain').className='pill on';
       $('ollamaStatus').textContent='Connected. Models: '+(r.models.join(', ')||'none listed')+
-        '. Ezmerelda now speaks through Ollama, rate-capped, local fallback armed.';
+        '. Ezmerelda now speaks through Ollama, per-browser rate cap, local fallback armed.'+
+        (r.warning?' '+r.warning:'');
       speak('welcome');
     }else{
       ollama.connected=false;
       $('ezBrain').textContent='Local brain';$('ezBrain').className='pill';
       $('ollamaStatus').textContent='Could not reach Ollama at '+ep+
+        (r.error?' ('+r.error+')':'')+
         '. Local brain keeps hosting — nothing is faked.';
     }
   });
@@ -933,16 +1169,18 @@ function refreshStats(){
   el.textContent=signed(net);el.className='v '+(net>0?'pos':net<0?'neg':'');
   $('spins').textContent=fmt(session.spins);
   if(machineId)$('pool').textContent=fmt(poolOf(machineId));
-  var audit=E.axiomAudit(session);
-  $('axiomPill').textContent='AXIOM0 audit: '+(audit.allOk?'all invariants hold':'CHECK FAILED');
-  $('axiomPill').className='pill'+(audit.allOk?' on':'');
+  var audit=E.invariantAudit(session);
+  $('auditPill').textContent=!audit.started
+    ?'Invariant audit: chain ready — no spins yet'
+    :'Invariant audit: '+(audit.allOk?'all invariants hold':'CHECK FAILED');
+  $('auditPill').className='pill'+(audit.started&&audit.allOk?' on':'');
   $('audit').innerHTML='<table>'+audit.checks.map(function(c){
-    return '<tr><td>'+c.name+'</td><td>'+(c.ok?'✓':'✗')+'</td></tr>'}).join('')+'</table>'+
+    return '<tr><td>'+c.name+'</td><td>'+(c.pending?'pending':c.ok?'✓':'✗')+'</td></tr>'}).join('')+'</table>'+
     '<p class="fine">Session RTP: '+(audit.sessionRtp===null?'—':(audit.sessionRtp*100).toFixed(1)+'%')+
     ' over '+audit.sampleSpins+' spins. '+audit.note+'<br>'+
     'Partial returns (net losses) this session: '+session.partials+
     ' · bonuses '+session.bonuses+' · jackpots '+session.jackpots+'<br>'+
-    'Evidence hash chain head: '+session.logHash+'</p>';
+    'SHA-256 evidence chain head: '+session.logHash+'</p>';
 }
 function tickClock(){
   if(!startWall)return;
@@ -1055,8 +1293,10 @@ async function doSpin(){
   }
   session=out.session;var result=out.result;
   if(!result.inBonus)paidSpins++;
-  records.push({n:session.spins,machine:machineId,bet:result.cost,payout:result.payout,
-    net:result.netThisSpin,cls:result.classification,hash:result.logHash,grid:result.grid});
+  records.push({n:result.seq,machine:machineId,bet:result.bet,cost:result.cost,
+    payout:result.payout,balanceAfter:result.balanceAfter,
+    net:result.netThisSpin,cls:result.classification,
+    prevHash:result.prevHash,hash:result.logHash,grid:result.grid});
   await animate(p,result.grid);
   showResult(p,result);refreshStats();
   spinning=false;setControls();
@@ -1119,12 +1359,24 @@ $('realityEnd').addEventListener('click',function(){
   $('reality').close();endSession('You ended the session at the reality check.')});
 $('summaryClose').addEventListener('click',function(){$('summary').close()});
 $('exportBtn').addEventListener('click',function(){
+  var check=E.verifyChain(records);
   var blob=new Blob([JSON.stringify({casino:'blueback-casino',
     exportedAt:new Date().toISOString(),
-    audit:session?E.axiomAudit(session):null,records:records},null,2)],
+    chain:{algorithm:'SHA-256',genesis:E.GENESIS_HASH,head:check.head,
+      records:records.length,verifiedAtExport:check.ok,
+      note:'Recompute: hash = SHA256(prevHash + "|" + n:machine:bet:cost:grid:payout:balanceAfter), grid columns joined by "," and "/". Proves the export is untampered; not external attestation.'},
+    audit:session?E.invariantAudit(session):null,records:records},null,2)],
     {type:'application/json'});
   var a=document.createElement('a');a.href=URL.createObjectURL(blob);
   a.download='blueback-casino-evidence.json';a.click();URL.revokeObjectURL(a.href);
+});
+$('verifyBtn').addEventListener('click',function(){
+  var check=E.verifyChain(records);
+  $('verifyStatus').textContent=records.length===0
+    ?'No spins yet — nothing to verify.'
+    :check.ok
+      ?'Chain verified: '+check.checked+' records recompute cleanly to head '+check.head.slice(0,16)+'…'
+      :'CHAIN BROKEN at record '+(check.firstBad+1)+' of '+records.length+'.';
 });
 document.addEventListener('keydown',function(e){
   if(e.code==='Space'&&!e.repeat&&session&&session.state!=='ENDED'&&machineId&&

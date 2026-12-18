@@ -72,7 +72,7 @@ Run:
 sudo bash deploy/install-oracle.sh /secure/path/observer.env
 ```
 
-The service reads signed event pages and reports status. Ollama's optional advisory draft is available in a manual `oracle/esmeralda.py --advisory` run with appropriate env; the installed service doesn't generate a model draft every heartbeat. Open admin Oracle section and check current Esmeralda cursor, observed service reachability and timestamp. REACHABLE is not proof that an AXIOM0 attestation is valid or that Ollama recommendations are true.
+The service reads signed event pages and reports status. Ollama's optional advisory draft is available in a manual `oracle/esmeralda.py --advisory` run with appropriate env; the installed service doesn't generate a model draft every heartbeat. Open admin Oracle section and check current Esmeralda cursor, observed service reachability and timestamp. REACHABLE is a reachability check only — no AXIOM0 verdict is consumed, nothing gates on it, and it is not proof that an AXIOM0 attestation is valid or that Ollama recommendations are true. The Ollama advisory is capped at 1 call/10s and 200/day (persistent counter) and guardrail-filtered before printing.
 
 ## 5. Web OTA
 

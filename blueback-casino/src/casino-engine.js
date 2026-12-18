@@ -9,7 +9,9 @@
  *  - No engineered near-misses. Payout < bet is PARTIAL_RETURN, a net loss.
  *  - One casino wallet/session across machines; limits lock at session start
  *    and cannot be raised mid-session. Machine switch blocked during bonus.
- *  - Every spin extends a tamper-evident hash chain (AXIOM0 evidence layer).
+ *  - Every spin extends a SHA-256 evidence chain. It proves tamper-evidence
+ *    of the exported session record only — no external attestation, and it
+ *    is not Howard's AXIOM0 service (that lives server-side, elsewhere).
  */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
@@ -238,14 +240,99 @@
       poolsTenths: Object.freeze(pools),
       spins: 0, totalWagered: 0, totalReturned: 0,
       biggestWin: 0, bonuses: 0, jackpots: 0, partials: 0,
-      perMachine: Object.freeze({}), logHash: '0'
+      perMachine: Object.freeze({}), logHash: GENESIS_HASH
     });
   }
 
-  function chainHash(prev, record) {
-    var s = prev + '|' + record, h = 0x811c9dc5;
-    for (var i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 0x01000193); }
-    return (h >>> 0).toString(16);
+  /* SHA-256 (FIPS 180-4), synchronous pure JS. The engine is a pure sync
+     core (120k-spin sims, frozen state); WebCrypto subtle is async-only and
+     unavailable in some non-secure contexts, so the digest is computed
+     here and verified against standard vectors + node:crypto in tests. */
+  var SHA_K = [
+    0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,
+    0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,
+    0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,
+    0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,
+    0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,
+    0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,
+    0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,
+    0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2];
+  function sha256Hex(str) {
+    var bytes = [];
+    for (var i = 0; i < str.length; i++) {
+      var c = str.charCodeAt(i);
+      if (c >= 0xd800 && c <= 0xdbff && i + 1 < str.length) {
+        var lo = str.charCodeAt(i + 1);
+        if (lo >= 0xdc00 && lo <= 0xdfff) {
+          c = 0x10000 + ((c - 0xd800) << 10) + (lo - 0xdc00); i++;
+        }
+      }
+      if (c < 0x80) bytes.push(c);
+      else if (c < 0x800) bytes.push(0xc0 | (c >> 6), 0x80 | (c & 0x3f));
+      else if (c < 0x10000) bytes.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 0x3f), 0x80 | (c & 0x3f));
+      else bytes.push(0xf0 | (c >> 18), 0x80 | ((c >> 12) & 0x3f),
+        0x80 | ((c >> 6) & 0x3f), 0x80 | (c & 0x3f));
+    }
+    var bitLen = bytes.length * 8;
+    bytes.push(0x80);
+    while (bytes.length % 64 !== 56) bytes.push(0);
+    for (var b = 7; b >= 0; b--) bytes.push(Math.floor(bitLen / Math.pow(2, b * 8)) & 0xff);
+    var H = [0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19];
+    var w = new Array(64);
+    function rotr(x, n) { return (x >>> n) | (x << (32 - n)); }
+    for (var block = 0; block < bytes.length; block += 64) {
+      var t;
+      for (t = 0; t < 16; t++) {
+        var o = block + t * 4;
+        w[t] = (bytes[o] << 24) | (bytes[o + 1] << 16) | (bytes[o + 2] << 8) | bytes[o + 3];
+      }
+      for (t = 16; t < 64; t++) {
+        var s0 = rotr(w[t - 15], 7) ^ rotr(w[t - 15], 18) ^ (w[t - 15] >>> 3);
+        var s1 = rotr(w[t - 2], 17) ^ rotr(w[t - 2], 19) ^ (w[t - 2] >>> 10);
+        w[t] = (w[t - 16] + s0 + w[t - 7] + s1) | 0;
+      }
+      var a = H[0], bb = H[1], cc = H[2], d = H[3], e = H[4], f = H[5], g = H[6], h = H[7];
+      for (t = 0; t < 64; t++) {
+        var S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+        var ch = (e & f) ^ (~e & g);
+        var temp1 = (h + S1 + ch + SHA_K[t] + w[t]) | 0;
+        var S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+        var maj = (a & bb) ^ (a & cc) ^ (bb & cc);
+        var temp2 = (S0 + maj) | 0;
+        h = g; g = f; f = e; e = (d + temp1) | 0;
+        d = cc; cc = bb; bb = a; a = (temp1 + temp2) | 0;
+      }
+      H = [(H[0] + a) | 0, (H[1] + bb) | 0, (H[2] + cc) | 0, (H[3] + d) | 0,
+           (H[4] + e) | 0, (H[5] + f) | 0, (H[6] + g) | 0, (H[7] + h) | 0];
+    }
+    return H.map(function (x) {
+      return ('0000000' + (x >>> 0).toString(16)).slice(-8);
+    }).join('');
+  }
+  var GENESIS_HASH = sha256Hex('blueback-casino:genesis:v1');
+  /* Canonical record the chain commits to. Export carries every field here,
+     so anyone can recompute the chain from the export alone. */
+  function recordString(r) {
+    var grid = Array.isArray(r.grid)
+      ? r.grid.map(function (c) { return c.join(','); }).join('/') : String(r.grid);
+    return [r.n, r.machine, r.bet, r.cost, grid, r.payout, r.balanceAfter].join(':');
+  }
+  function chainHash(prev, record) { return sha256Hex(prev + '|' + record); }
+  /* Verify exported records: sequence, prev-hash linkage, recomputed hash.
+     Proves the export is internally untampered since the head was taken;
+     it cannot prove the head itself came from an honest session. */
+  function verifyChain(records) {
+    if (!Array.isArray(records)) return Object.freeze({ ok: false, checked: 0, firstBad: 0, head: GENESIS_HASH });
+    var prev = GENESIS_HASH;
+    for (var i = 0; i < records.length; i++) {
+      var r = records[i];
+      if (!r || r.n !== i + 1 || r.prevHash !== prev ||
+          r.hash !== chainHash(prev, recordString(r))) {
+        return Object.freeze({ ok: false, checked: i, firstBad: i, head: prev });
+      }
+      prev = r.hash;
+    }
+    return Object.freeze({ ok: true, checked: records.length, firstBad: -1, head: prev });
   }
 
   function spin(session, profileId, totalBet, nextInt, nowMs) {
@@ -294,8 +381,8 @@
       spins: pm.spins + 1, wagered: pm.wagered + cost, returned: pm.returned + payout
     });
 
-    var record = [session.spins + 1, p.id, bet, cost,
-      grid.map(function (c) { return c.join(','); }).join('/'), payout, balance].join(':');
+    var record = recordString({ n: session.spins + 1, machine: p.id, bet: bet,
+      cost: cost, grid: grid, payout: payout, balanceAfter: balance });
     var next = Object.freeze({
       state: ended ? 'ENDED' : (freeSpinsRemaining > 0 ? 'BONUS' : 'READY'),
       balance: balance, startBalance: session.startBalance,
@@ -325,7 +412,7 @@
       balanceAfter: balance, sessionNet: net,
       ended: ended,
       endReason: !ended ? null : (net <= -session.lossLimit ? 'LOSS_LIMIT' : 'BALANCE_EXHAUSTED'),
-      logHash: next.logHash
+      seq: session.spins + 1, prevHash: session.logHash, logHash: next.logHash
     });
     return Object.freeze({ session: next, result: result });
   }
@@ -338,21 +425,26 @@
     return Object.freeze(copy);
   }
 
-  /* AXIOM0 evidence layer: invariant checks over the live session.
-     Works rigorously with partial evidence: session RTP is reported with
-     its sample size and never dressed up as the theoretical RTP. */
-  function axiomAudit(session) {
+  /* In-page invariant checks over the live session. This is NOT Howard's
+     AXIOM0 service — no data leaves the page and no external verdict is
+     consumed. Works rigorously with partial evidence: session RTP is
+     reported with its sample size, never dressed up as theoretical RTP. */
+  function invariantAudit(session) {
+    var started = session.spins > 0;
     var checks = [
       { name: 'Integer credits', ok: isInt(session.balance) && session.balance >= 0 },
       { name: 'Limits locked', ok: session.lossLimit > 0 && session.timeLimitMin > 0 },
       { name: 'Ledger reconciles',
         ok: session.balance === session.startBalance - session.totalWagered + session.totalReturned },
-      { name: 'Hash chain present', ok: typeof session.logHash === 'string' && session.logHash.length > 0 },
+      { name: 'SHA-256 evidence chain', pending: !started,
+        ok: started && /^[0-9a-f]{64}$/.test(session.logHash) &&
+            session.logHash !== GENESIS_HASH },
       { name: 'Partial returns counted honestly', ok: isInt(session.partials) && session.partials >= 0 }
     ];
     return Object.freeze({
       checks: Object.freeze(checks.map(function (c) { return Object.freeze(c); })),
-      allOk: checks.every(function (c) { return c.ok; }),
+      started: started,
+      allOk: checks.every(function (c) { return c.ok || c.pending; }),
       sessionRtp: session.totalWagered > 0 ? session.totalReturned / session.totalWagered : null,
       sampleSpins: session.spins,
       note: session.spins < 1000
@@ -368,6 +460,8 @@
     cryptoRng: cryptoRng, seededRng: seededRng,
     drawGrid: drawGrid, evaluate: evaluate, classify: classify,
     createSession: createSession, spin: spin, endSession: endSession,
-    axiomAudit: axiomAudit
+    invariantAudit: invariantAudit,
+    sha256Hex: sha256Hex, GENESIS_HASH: GENESIS_HASH,
+    recordString: recordString, verifyChain: verifyChain
   });
 });

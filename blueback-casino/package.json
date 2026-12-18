@@ -1,0 +1,1 @@
+{"description":"Five traditional slot variations, play credits only, published odds, Ezmerelda host with optional Ollama connector.","name":"blueback-casino","private":true,"scripts":{"build":"node tools/build.mjs","sim-rtp":"node tools/sim-rtp.mjs","test":"node --test test/casino.test.js"},"type":"commonjs","version":"1.1.0"}

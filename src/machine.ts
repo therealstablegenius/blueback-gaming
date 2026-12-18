@@ -259,11 +259,11 @@ export class MachineCore{
   const route=new URL(req.url).pathname;
   if(route==='/api/oracle/heartbeat'){
    ensure(req.method==='POST'&&req.headers.get('origin')===new URL(req.url).origin,403,'Same-origin Oracle report required');
-   const d=await readBody(req);keys(d,['seq','status','axiom0','ollama']);
+   const d=await readBody(req);keys(d,['seq','status','axiom0Reachability','ollamaReachability']); /* reachability only: no AXIOM0 verdict is consumed */
    const seq=integer(d.seq,0,Number.MAX_SAFE_INTEGER);
-   ensure(['VERIFIED','CATCHING_UP','REVIEW'].includes(d.status)&&['REACHABLE','UNKNOWN'].includes(d.axiom0)&&['REACHABLE','UNKNOWN'].includes(d.ollama),400,'Invalid observer status');
+   ensure(['VERIFIED','CATCHING_UP','REVIEW'].includes(d.status)&&['REACHABLE','UNKNOWN'].includes(d.axiom0Reachability)&&['REACHABLE','UNKNOWN'].includes(d.ollamaReachability),400,'Invalid observer status');
    const head=this.one('SELECT COALESCE(MAX(seq),0) AS n FROM oracle_journal').n;ensure(seq<=head,409,'Observer cursor ahead of ledger');
-   this.db.exec('INSERT INTO oracle_observer VALUES(1,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET seq=excluded.seq,observed=excluded.observed,status=excluded.status,axiom0=excluded.axiom0,ollama=excluded.ollama',seq,NOW(),d.status,d.axiom0,d.ollama);
+   this.db.exec('INSERT INTO oracle_observer VALUES(1,?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET seq=excluded.seq,observed=excluded.observed,status=excluded.status,axiom0=excluded.axiom0,ollama=excluded.ollama',seq,NOW(),d.status,d.axiom0Reachability,d.ollamaReachability);
    return reply({recorded:true});
   }
   ensure(req.method==='GET',405,'Read-only Oracle feed');
@@ -301,7 +301,7 @@ export class MachineCore{
   if(req.method==='PUT'&&path==='/api/admin/settings')return reply(this.saveSettings(idem(req),await readBody(req)));
   if(req.method==='GET'&&path==='/api/admin/status'){
    const f=this.one('SELECT * FROM machine_funds WHERE id=1'),events=this.one('SELECT COUNT(*) AS n,COALESCE(SUM(contribution_hundredths),0) AS contributed,COALESCE(SUM(award_hundredths),0) AS awarded FROM oracle_journal');
-   return reply({mode:MODE,configuration:this.settings(),vaults:f,auditPassed:this.audit(),baseMath:MATH,allocation:{operator:8,prize:91,oracle:1},oracle:{account:ORACLE_ACCOUNT,readFeedConfigured:Boolean(this.oracle.readKey),peerWalletConfigured:Boolean(this.oracle.peerWalletAddress),walletConnectionVerified:false,realMoneyTransferred:false,observer:this.one('SELECT seq,observed,status,axiom0,ollama FROM oracle_observer WHERE id=1')||null,...events},payoutsPending:this.one("SELECT COUNT(*) AS n FROM payouts WHERE status='PENDING_SIMULATION'").n,changes:this.db.exec('SELECT revision,changed FROM settings_journal ORDER BY revision DESC LIMIT 10')});
+   return reply({mode:MODE,configuration:this.settings(),vaults:f,auditPassed:this.audit(),baseMath:MATH,allocation:{operator:8,prize:91,oracle:1},oracle:{account:ORACLE_ACCOUNT,readFeedConfigured:Boolean(this.oracle.readKey),peerWalletConfigured:Boolean(this.oracle.peerWalletAddress),walletConnectionVerified:false,realMoneyTransferred:false,observer:this.one('SELECT seq,observed,status,axiom0 AS axiom0Reachability,ollama AS ollamaReachability FROM oracle_observer WHERE id=1')||null,...events},payoutsPending:this.one("SELECT COUNT(*) AS n FROM payouts WHERE status='PENDING_SIMULATION'").n,changes:this.db.exec('SELECT revision,changed FROM settings_journal ORDER BY revision DESC LIMIT 10')});
   }
   if(req.method==='GET'&&path==='/api/admin/audit')return reply({mode:MODE,vaults:this.one('SELECT * FROM machine_funds WHERE id=1'),sweptHundredths:this.one('SELECT COALESCE(SUM(amount),0) AS n FROM operator_sweeps').n,auditPassed:this.audit()});
   if(req.method==='POST'&&path==='/api/admin/sweep-rake'){

@@ -121,7 +121,7 @@ test('admin settings, fleet pairing, telemetry, OTA and protected fairness',asyn
   const nonce=freshSeed(),e=await request('/api/oracle/events?after=0&nonce='+nonce,'GET',undefined,{'X-Oracle-Key':readKey});assert.equal(e.status,200);const p=JSON.parse(e.data.payload);assert.equal(p.rows.length,23);assert.equal(p.nonce,nonce);assert.equal(p.auditPassed,true);
   const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(signingKey),{name:'HMAC',hash:'SHA-256'},false,['verify']);
   assert.ok(await crypto.subtle.verify('HMAC',key,fromHex(e.data.signature),new TextEncoder().encode(e.data.payload)));
-  const ob=await request('/api/oracle/heartbeat','POST',{seq:p.head,status:'VERIFIED',axiom0:'UNKNOWN',ollama:'UNKNOWN'},{'X-Oracle-Key':readKey});assert.equal(ob.status,200);
+  const ob=await request('/api/oracle/heartbeat','POST',{seq:p.head,status:'VERIFIED',axiom0Reachability:'UNKNOWN',ollamaReachability:'UNKNOWN'},{'X-Oracle-Key':readKey});assert.equal(ob.status,200);
   const state=(await request('/api/admin/status','GET',undefined,auth)).data;assert.equal(state.oracle.observer.seq,23);assert.equal(state.oracle.walletConnectionVerified,false);
   assert.equal((await request('/api/admin/fleet','GET',undefined,auth)).data.nodes[0].spins,23);
   const revoked=await request('/api/admin/fleet/command','POST',{nodeId:node.nodeId,command:'revoke'},{...auth,'Idempotency-Key':crypto.randomUUID()});assert.equal(revoked.status,200);

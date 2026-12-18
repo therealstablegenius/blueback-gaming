@@ -1,0 +1,1 @@
+{"description":"Play-credits-only slot with honest-machine rules; CommonJS scope so tests run inside the type:module repo.","name":"orbital-slots","private":true,"scripts":{"build":"node tools/build.mjs","test":"node --test test/engine.test.js"},"type":"commonjs","version":"1.0.1"}
