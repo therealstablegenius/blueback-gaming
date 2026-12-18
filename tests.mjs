@@ -130,7 +130,7 @@ test('admin settings, fleet pairing, telemetry, OTA and protected fairness',asyn
 });
 
 import {GAMES,newGame,action,playerView,blackjackValue,crapsStart,settleCraps} from './src/table-games.ts';
-test('casino lobby: all seven two-seat game modes, account isolation, room joining, redaction and idempotency',async()=>{
+test('casino lobby: all ten two-seat game modes, account isolation, room joining, redaction and idempotency',async()=>{
  const store=openStore(),core=new MachineCore(store),server=localServer(core);await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port;
  try{
   const call=async(path,method='GET',body,session)=>{const r=await fetch(base+path,{method,headers:{Origin:base,...(body!==undefined?{'Content-Type':'application/json'}:{}),...(session?{Cookie:session}:{})},body:body===undefined?undefined:JSON.stringify(body)});return {status:r.status,data:await r.json(),cookie:r.headers.get('set-cookie')?.split(';')[0]}};

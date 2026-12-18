@@ -1,5 +1,6 @@
 import http from 'node:http';
 import {isIP} from 'node:net';
+import {hostSelector} from './src/ezmerelda.ts';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -14,8 +15,9 @@ export function openStore(filename=':memory:'){
 export function localServer(core,options={}){
  const publicOrigin=options.publicOrigin?new URL(options.publicOrigin):null;
  if(publicOrigin&&(publicOrigin.protocol!=='https:'||publicOrigin.pathname!=='/'||publicOrigin.username||publicOrigin.password||publicOrigin.search||publicOrigin.hash))throw Error('PUBLIC_ORIGIN must be an exact HTTPS origin');
- const assets={'/cabinet':'cabinet.html','/cabinet.html':'cabinet.html','/room':'room.html','/room.html':'room.html','/lobby.css':'lobby.css','/room.css':'room.css','/club-api.js':'club-api.js','/lobby.js':'lobby.js','/room.js':'room.js','/media/blueback-opening.mp4':'media/blueback-opening.mp4','/media/opening-poster.webp':'media/opening-poster.webp','/media/rooms.webp':'media/rooms.webp','/pair':'pair.html','/pair.html':'pair.html','/pair.js':'pair.js','/fleet-client.js':'fleet-client.js','/admin':'admin.html','/display':'display.html','/admin.html':'admin.html','/admin.css':'admin.css','/admin.js':'admin.js','/display.html':'display.html','/display.js':'display.js','/':'index.html','/index.html':'index.html','/styles.css':'styles.css','/app.js':'app.js','/manifest.webmanifest':'manifest.webmanifest','/sw.js':'sw.js','/icon-192.png':'icon-192.png','/icon-512.png':'icon-512.png'};
+ const assets={'/stage.js':'stage.js','/stage.css':'stage.css','/cabinet':'cabinet.html','/cabinet.html':'cabinet.html','/room':'room.html','/room.html':'room.html','/lobby.css':'lobby.css','/room.css':'room.css','/club-api.js':'club-api.js','/lobby.js':'lobby.js','/room.js':'room.js','/media/blueback-opening.mp4':'media/blueback-opening.mp4','/media/opening-poster.webp':'media/opening-poster.webp','/media/rooms.webp':'media/rooms.webp','/pair':'pair.html','/pair.html':'pair.html','/pair.js':'pair.js','/fleet-client.js':'fleet-client.js','/admin':'admin.html','/display':'display.html','/admin.html':'admin.html','/admin.css':'admin.css','/admin.js':'admin.js','/display.html':'display.html','/display.js':'display.js','/':'index.html','/index.html':'index.html','/styles.css':'styles.css','/app.js':'app.js','/manifest.webmanifest':'manifest.webmanifest','/sw.js':'sw.js','/icon-192.png':'icon-192.png','/icon-512.png':'icon-512.png'};
  const root=options.assetsDir?path.resolve(options.assetsDir):path.join(here,'public');
+ if(fs.existsSync(path.join(root,'blueback3d.js')))assets['/blueback3d.js']='blueback3d.js';
  if(options.assetsDir){
   for(const name of fs.readdirSync(path.join(root,'casino-floor'))){
     if(fs.statSync(path.join(root,'casino-floor',name)).isFile())assets['/casino-floor/'+name]='casino-floor/'+name;
@@ -61,6 +63,7 @@ if(process.argv[1]===fileURLToPath(import.meta.url)){
  const dataDir=process.env.DATA_DIR||path.join(here,'data');fs.mkdirSync(dataDir,{recursive:true,mode:0o700});process.umask(0o077);
  if(process.env.BIND_HOST&&process.env.BIND_HOST!=='127.0.0.1'&&!process.env.PUBLIC_ORIGIN)throw Error('Non-loopback binding requires PUBLIC_ORIGIN');
  const store=openStore(path.join(dataDir,'machine.sqlite')),core=new MachineCore(store,process.env.ADMIN_API_KEY,{readKey:process.env.ORACLE_READ_KEY,signingKey:process.env.ORACLE_SIGNING_KEY,peerWalletAddress:process.env.ORACLE_PEER_WALLET_ADDRESS}),server=localServer(core,{publicOrigin:process.env.PUBLIC_ORIGIN,assetsDir:process.env.CASINO_ASSETS_DIR});
+   if(process.env.OLLAMA_MODEL)core.casino.welcome=hostSelector({fetch},process.env.OLLAMA_MODEL);
  const timer=setInterval(()=>core.settleDue(),1500);timer.unref();
  server.listen(Number(process.env.PORT)||3000,process.env.BIND_HOST||'127.0.0.1',()=>console.log('AXIOM VLT demo: http://127.0.0.1:'+(Number(process.env.PORT)||3000)));
 }

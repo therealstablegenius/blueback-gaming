@@ -1,6 +1,8 @@
 # Pilot build. Pin the approved Node base by digest in your release pipeline.
 FROM node:24-bookworm-slim AS build
 WORKDIR /app
+COPY graphics ./graphics
+RUN npm install --no-save three@0.170.0 esbuild@0.25.12
 COPY public ./public
 COPY axiom0-casino/floor ./axiom0-casino/floor
 COPY blueback-casino/index.html ./blueback-casino/index.html

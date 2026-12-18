@@ -2,7 +2,8 @@ import {DurableObject} from 'cloudflare:workers';
 import {MachineCore,SECURITY} from './machine.ts';
 import {siteAssetPath,sitePagePolicy,assetCacheControl} from './site-assets.ts';
 import {readTenants,readTenantSecrets,tenantForHost,tenantObjectName,tenantOracleAccount} from './tenancy.ts';
-type Env={ASSETS:Fetcher,MACHINE:DurableObjectNamespace<Machine>,MODE:string,SAAS_REQUIRED?:string,TENANT_HOSTS?:string,TENANT_SECRETS?:string,ADMIN_API_KEY?:string,ORACLE_READ_KEY?:string,ORACLE_SIGNING_KEY?:string,ORACLE_PEER_WALLET_ADDRESS?:string};
+import {hostSelector} from './ezmerelda.ts';
+type Env={OLLAMA?:Fetcher,OLLAMA_MODEL?:string,ASSETS:Fetcher,MACHINE:DurableObjectNamespace<Machine>,MODE:string,SAAS_REQUIRED?:string,TENANT_HOSTS?:string,TENANT_SECRETS?:string,ADMIN_API_KEY?:string,ORACLE_READ_KEY?:string,ORACLE_SIGNING_KEY?:string,ORACLE_PEER_WALLET_ADDRESS?:string};
 const ROUTES=new Set(['/health','/cabinet-settings','/progressive-display','/demo/session','/balance','/game-rules','/machine-math','/activity','/payouts','/fairness/commitment','/spin','/demo/deposit','/request-payout','/create-checkout-session','/webhook','/deposit','/live/payout','/api/oracle/events','/api/oracle/heartbeat','/api/admin/audit','/api/admin/sweep-rake','/api/admin/settings','/api/admin/status','/api/admin/fleet','/api/admin/fleet/enroll','/api/admin/fleet/command','/api/admin/fleet/report','/fleet/pair','/fleet/heartbeat']);
 export class Machine extends DurableObject<Env>{
  core:MachineCore;
@@ -21,6 +22,7 @@ export class Machine extends DurableObject<Env>{
     // privileged endpoints rather than fall back to a global admin key.
     this.core=new MachineCore(store,secret?.adminKey,{readKey:secret?.oracleReadKey,signingKey:secret?.oracleSigningKey,account:tenantOracleAccount(tenant.id)});
   }else this.core=new MachineCore(store,env.ADMIN_API_KEY,{readKey:env.ORACLE_READ_KEY,signingKey:env.ORACLE_SIGNING_KEY,peerWalletAddress:env.ORACLE_PEER_WALLET_ADDRESS});
+  if(env.OLLAMA&&env.OLLAMA_MODEL)this.core.casino.welcome=hostSelector(env.OLLAMA,env.OLLAMA_MODEL);
  }
  async fetch(request:Request){
   if(this.host&&new URL(request.url).hostname!==this.host)return new Response('Unknown tenant',{status:421});

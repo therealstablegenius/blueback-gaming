@@ -1,6 +1,6 @@
 'use strict';
 window.BB={
- names:{slots:'Slots',blackjack:'Blackjack',solitaire:'Solitaire race',tunk:'Tunk','pitty-pat':'Pitty Pat',craps:'Craps',dominoes:'Dominoes'},
+ names:{poker:'Five-card draw',baccarat:'Baccarat',roulette:'Roulette',slots:'Slots',blackjack:'Blackjack',solitaire:'Solitaire race',tunk:'Tunk','pitty-pat':'Pitty Pat',craps:'Craps',dominoes:'Dominoes'},
  async api(path,method='GET',body){const r=await fetch('/casino'+path,{method,headers:body===undefined?{}:{'Content-Type':'application/json'},body:body===undefined?undefined:JSON.stringify(body),credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(15000)});const d=await r.json();if(!r.ok){let e=new Error(d.error||'Request failed');e.status=r.status;throw e}return d;},
  key:()=>crypto.randomUUID(),
  button(label,fn,cls='outline-button'){const b=document.createElement('button');b.type='button';b.className=cls;b.textContent=label;b.addEventListener('click',fn);return b;},

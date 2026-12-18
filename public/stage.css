@@ -1,0 +1,46 @@
+:root{--body:#080708;--gold:#f2cd85;--panel:#171313;--line:#cca65d55}
+body,.room-page{background:radial-gradient(ellipse at top,#321018,#0b090a 55%,#060607);min-height:100svh}
+.hero-actions{flex-wrap:wrap}.hero h1 em,.cabinet-header em{color:#fa3944;text-shadow:0 2px #ffd798,0 5px #6d0716,0 0 32px #e8162a77}
+.room-tile,.club-nav,.room-shell,.cabinet{border-color:#bc9254}
+.deck,.guide{display:flex;justify-content:center;gap:12px;align-items:center;padding:8px;color:#ffe9b5;font:600 14px system-ui}
+.deck{position:sticky;top:0;z-index:30;background:#0b090af7;border-bottom:1px solid #bd9258}
+.deck a{color:#ffda91;text-decoration:none}
+.deck button,.deck select{min-height:40px;background:#201917;color:#ffedc6;border:1px solid #956c39;border-radius:8px;padding:6px 12px;font:inherit;cursor:pointer;min-width:0}
+.deck button:hover,.deck select:hover{background:#493225}
+.deck select{max-width:46vw}.deck button{white-space:nowrap}
+.guide{font-size:13px;color:#eee2cb;font-weight:400}.guide b{font-size:10px;letter-spacing:.14em;color:#f1bc70}
+body.focused :is(.topbar,.side,footer,.paytable,.fairness,.jackpot,.intro,.progressive-meter,.switches,.club-nav,.room-hero,.seats,.table-top,#room-rules){display:none!important}
+body.focused .workspace{display:block;max-width:min(1050px,120svh);padding:8px;margin:auto}
+body.focused .cabinet{padding:clamp(7px,1.7vh,20px);background:linear-gradient(125deg,#321015,#120e10 33%,#090809 68%,#391315);box-shadow:inset 0 0 0 3px #1b0e09,inset 0 0 0 4px #c59551,0 18px 60px #000}
+.focused .cabinet-header h1{font:900 italic clamp(22px,4svh,48px) Georgia;margin:0;color:#ffe4a6}
+.focused .readouts,.focused .result,.focused .controls,.focused .spin-receipt{margin:5px 0;padding-block:5px}
+.focused .readouts strong{font-size:clamp(16px,3vh,29px)}
+.focused .spin-button{background:linear-gradient(#ff5256,#b20a1f 50%,#7b0012);border:2px solid #ffda86;color:#fff4d1;box-shadow:inset 0 2px 3px #fff5,0 4px #50000b}
+.focused .room-shell{padding:6px 2%;margin:auto;max-width:1050px;min-height:0}
+.focused #game-area{min-height:0;padding:10px}
+.focused .game-controls{position:sticky;bottom:0;background:#100f10f7;padding:8px;justify-content:center;z-index:3}
+.stage{width:min(100%,980px);height:clamp(130px,min(37vw,32vh),350px);margin:auto;overflow:hidden;border-radius:14px}
+.stage canvas{display:block;width:100%!important;height:100%!important;aspect-ratio:auto!important}
+.canvas-frame{position:relative}.canvas-frame .stage{position:absolute;inset:8px;width:auto;height:auto;pointer-events:none}
+.rendered #reels{opacity:0}.rendered .slot-row{position:absolute;clip-path:inset(100%);height:1px;overflow:hidden}
+body:not(.rendered) .stage{visibility:hidden}
+.stage[hidden]{display:none}
+.room-page[data-game=poker]{--felt:#075241}.room-page[data-game=baccarat],.room-page[data-game=roulette]{--felt:#661426}
+@media(max-width:600px){.deck{gap:5px;font-size:12px}.deck button,.deck select{padding:5px}.deck a{white-space:nowrap}.guide{font-size:12px}.focused .readouts small{font-size:10px}.hero-actions a{padding:10px}.focused .spin-receipt{font-size:11px}}
+.focused .workspace{max-width:min(1040px,108svh)}
+.focused .canvas-frame{max-width:100%;margin:auto}
+.focused #reels{height:min(36svh,39vw);width:100%}
+.focused .readouts div{background:#150e0c;border-color:#70502e;padding:5px}
+.focused .result{min-height:29px}
+.focused .spin-receipt{display:none}
+.focused .controls{margin-bottom:0}
+.focused .presets{display:none}
+.focused .spin-button{min-height:74px}
+.focused .cabinet{margin:0}
+.focused .deck{position:relative}
+.focused .readouts div span{color:#f7e1ac}
+.focused .guide{padding:5px}
+.focused .cabinet .guide{display:none}
+.focused .stage{max-height:28svh}
+.focused .canvas-frame .stage{max-height:none}
+@media(max-height:560px){.focused .cabinet-header,.focused .guide{display:none}.focused .deck{padding:3px}.focused .readouts{margin:0}.focused #reels{height:31svh}.focused .readouts div{padding:2px}}

@@ -1,5 +1,5 @@
 import {RULES,evaluate} from './slot-engine.ts';
-export const GAMES=['solitaire','blackjack','tunk','pitty-pat','slots','craps','dominoes'] as const;
+export const GAMES=['solitaire','blackjack','tunk','pitty-pat','slots','craps','dominoes','poker','baccarat','roulette'] as const;
 export type Game=typeof GAMES[number];
 export class RuleError extends Error{}
 export function rule(c:unknown,msg:string):asserts c{if(!c)throw new RuleError(msg)}
@@ -111,13 +111,78 @@ function craps(s:any,p:number,a:any){rule(!s.finished,'Table session finished');
  else if(/^(place|buy|lay|hard)/.test(kind)){point=Number(kind.match(/\d+$/)[0])}
  s.bank[p]-=stake;s.bets.push({id:s.nextBet++,p,kind,stake,point,parent});s.message='Practice chips placed.';
 }
-export function newGame(game:Game){switch(game){case 'tunk':case 'pitty-pat':return startCards(game);case 'blackjack':return blackjackStart();case 'solitaire':return solitaireStart();case 'dominoes':return dominoStart();case 'slots':return slotsStart();case 'craps':return crapsStart()}}
-export function action(s:any,p:number,a:any){rule(a&&typeof a==='object'&&typeof a.type==='string','Invalid action');switch(s.game){case 'tunk':tunk(s,p,a);break;case 'pitty-pat':pitty(s,p,a);break;case 'blackjack':bj(s,p,a);break;case 'solitaire':sol(s,p,a);break;case 'dominoes':domino(s,p,a);break;case 'slots':slots(s,p,a);break;case 'craps':craps(s,p,a);break;default:throw new RuleError('Unsupported game')};return s}
+export function newGame(game:Game){switch(game){case 'poker':case 'baccarat':case 'roulette':return duelStart(game);case 'tunk':case 'pitty-pat':return startCards(game);case 'blackjack':return blackjackStart();case 'solitaire':return solitaireStart();case 'dominoes':return dominoStart();case 'slots':return slotsStart();case 'craps':return crapsStart()}}
+export function action(s:any,p:number,a:any){rule(a&&typeof a==='object'&&typeof a.type==='string','Invalid action');switch(s.game){case 'poker':case 'baccarat':case 'roulette':duel(s,p,a);break;case 'tunk':tunk(s,p,a);break;case 'pitty-pat':pitty(s,p,a);break;case 'blackjack':bj(s,p,a);break;case 'solitaire':sol(s,p,a);break;case 'dominoes':domino(s,p,a);break;case 'slots':slots(s,p,a);break;case 'craps':craps(s,p,a);break;default:throw new RuleError('Unsupported game')};return s}
 export function playerView(s:any,p:number){
  const {stock,hands,boards,dealer,discard,...safe}=s;
+ if(s.picks){
+  const reveal=s.result!==undefined;
+  return {...safe,picks:reveal?s.picks:s.picks.map((v:any,i:number)=>i===p?v:null),
+    locked:s.picks.map((v:any)=>v!==null),hand:hands?.[p],hands:reveal?hands:undefined};
+ }
  if(s.finished&&s.game==='blackjack')return {...safe,hands,dealer};
  if(s.game==='blackjack')return {...safe,hand:hands[p],opponentCount:hands[seat(p)].length,dealer:[dealer[0],null]};
  if(s.game==='solitaire'){const b=boards[p],op=boards[seat(p)],{stock,...rest}=b;return {...safe,board:{...rest,stockCount:stock.length,tableau:b.tableau.map((t:any)=>({open:t.open,cards:t.cards.map((c:number,i:number)=>i<t.cards.length-t.open?null:c)}))},opponentFoundations:op.foundations.reduce((n:number,f:any[])=>n+f.length,0)}}
  if(hands)return {...safe,hand:hands[p],opponentCount:hands[seat(p)].length,stockCount:stock.length,upcard:discard?.at(-1)??null};
  return safe
+}
+
+// Heads-up, simultaneous commitments. Keep choices and draws private until reveal.
+export function pokerScore(cards:number[]){
+ const ranks=cards.map(c=>rank(c)===1?14:rank(c));
+ const groups=[...new Set(ranks)].map(r=>({r,n:ranks.filter(x=>x===r).length}))
+   .sort((a,b)=>b.n-a.n||b.r-a.r);
+ const values=groups.map(x=>x.r), pattern=groups.map(x=>x.n).join('');
+ const flush=cards.every(c=>suit(c)===suit(cards[0]));
+ const wheel=values.join()==='14,5,4,3,2';
+ const straight=values.length===5&&(wheel||values[0]-values[4]===4);
+ const category=straight&&flush?8:pattern==='41'?7:pattern==='32'?6:flush?5:straight?4:
+   pattern==='311'?3:pattern==='221'?2:pattern==='2111'?1:0;
+ let score=category;
+ for(let i=0;i<5;i++)score=score*15+(wheel?(i?0:5):values[i]||0);
+ return score
+}
+export function puntoBanco(stock:number[]){
+ const draw=()=>stock.pop()!,value=(c:number)=>cardPoints(c)%10;
+ const total=(h:number[])=>h.reduce((n,c)=>n+value(c),0)%10;
+ const player=[draw()],banker=[draw()];player.push(draw());banker.push(draw());
+ const p=total(player),b=total(banker);
+ if(Math.max(p,b)<8){
+  if(p<=5){
+   const card=draw(),v=value(card);player.push(card);
+   if(b<=2||b===3&&v!==8||b===4&&v>=2&&v<=7||b===5&&v>=4&&v<=7||b===6&&(v===6||v===7))banker.push(draw());
+  }else if(b<=5)banker.push(draw());
+ }
+ const result=total(player)===total(banker)?'tie':total(player)>total(banker)?'player':'banker';
+ return {player,banker,result,totals:[total(player),total(banker)]};
+}
+function duelStart(game:Game){
+ const stock=shuffle(pack());
+ return {game,stock,hands:game==='poker'?[stock.splice(0,5),stock.splice(0,5)]:undefined,
+  picks:[null,null],finished:false,message:game==='poker'?'Select up to five cards to replace, or keep your hand.':'Each seat chooses once. Correct picks score one point.'}
+}
+function duel(s:any,p:number,a:any){
+ rule(!s.finished&&s.picks[p]===null,'Choice already locked');
+ if(s.game==='poker'){
+  rule(a.type==='draw'&&Array.isArray(a.indices)&&a.indices.length<=5&&new Set(a.indices).size===a.indices.length,'Invalid draw');
+  for(const i of a.indices)idx(i,5);
+  s.picks[p]=a.indices;
+ }else{
+  const options=s.game==='roulette'?['red','black','zero']:['player','banker','tie'];
+  rule(a.type==='pick'&&options.includes(a.choice),'Invalid pick');s.picks[p]=a.choice;
+ }
+ if(s.picks.includes(null)){s.message='One seat locked. Waiting for the other player.';return}
+ if(s.game==='poker'){
+  s.picks.forEach((draw:number[],seat:number)=>{for(const i of draw)s.hands[seat][i]=s.stock.pop()});
+  s.scores=s.hands.map(pokerScore);
+  const names=['High card','One pair','Two pair','Three of a kind','Straight','Flush','Full house','Four of a kind','Straight flush'];
+  s.result=s.scores.map((n:number)=>names[Math.floor(n/15**5)]).join(' / ');
+ }else{
+  if(s.game==='roulette'){
+   s.number=randomInt(37);
+   s.result=!s.number?'zero':[1,3,5,7,9,12,14,16,18,19,21,23,25,27,30,32,34,36].includes(s.number)?'red':'black';
+  }else Object.assign(s,puntoBanco(s.stock));
+  s.scores=s.picks.map((x:string)=>Number(x===s.result));
+ }
+ finish(s,s.scores[0]===s.scores[1]?null:s.scores[0]>s.scores[1]?0:1,(s.number===undefined?'':s.number+' · ')+s.result);
 }

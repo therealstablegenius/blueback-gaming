@@ -15,6 +15,7 @@ async function body(req:Request){assert(req.headers.get('content-type')?.startsW
 async function passwordHash(pass:string,salt:string){const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass),'PBKDF2',false,['deriveBits']);return hex(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:fromHex(salt),iterations:100000},key,256))}
 function equal(a:string,b:string){let mismatch=a.length^b.length;for(let i=0;i<Math.max(a.length,b.length);i++)mismatch|=(a.charCodeAt(i)||0)^(b.charCodeAt(i)||0);return mismatch===0}
 export class Casino{
+ welcome?:(game:string)=>Promise<number>;
  db:Store; limit:(bucket:string,max:number)=>void;
  constructor(db:Store,limit:(bucket:string,max:number)=>void){this.db=db;this.limit=limit;for(const q of [
  'CREATE TABLE IF NOT EXISTS arcade_users(id TEXT PRIMARY KEY,username TEXT NOT NULL UNIQUE,salt TEXT NOT NULL,password_hash TEXT NOT NULL,created INTEGER NOT NULL)',
@@ -43,6 +44,11 @@ export class Casino{
   if(path==='/casino/login'&&method==='POST')return await this.auth(req,false);
   if(path==='/casino/logout'&&method==='POST'){const h=await this.token(req);if(h)this.db.exec('DELETE FROM arcade_sessions WHERE hash=?',h);return json({ok:true},200,{'Set-Cookie':this.cookie('',req,0)})}
   const u=await this.account(req);if(!u)return fail(401,'Sign in to Blueback Gaming');this.limit('arcade-user:'+u.id,180);
+  if(path==='/casino/host'&&method==='POST'){
+   const {game}=await body(req);rule(GAMES.includes(game),'Unknown table');
+   const pick=this.welcome?await this.welcome(game):-1;
+   return json({source:pick===-1?'local':'ollama',friendly:pick===1});
+  }
   if(path==='/casino/me'&&method==='GET')return json({user:u,mode:'DEMO_ONLY'});
   if(path==='/casino/rooms'&&method==='GET')return json({rooms:this.list(u.id),games:GAMES});
   if(path==='/casino/craps-rules'&&method==='GET')return json({bets:CRAPS_BETS,practice:true});

@@ -1,3 +1,4 @@
+import {hostSelector} from '../src/ezmerelda.ts';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -17,6 +18,7 @@ export function createAwsApp({registry,secrets,dataDir,assetsDir,deployment,auto
    const store=openStore(filename);stores.push(store);
    const k=keys.get(t.id);
    const core=new MachineCore(store,k?.adminKey,{readKey:k?.oracleReadKey,signingKey:k?.oracleSigningKey,account:tenantOracleAccount(t.id,deployment)});
+   if(process.env.OLLAMA_MODEL)core.casino.welcome=hostSelector({fetch},process.env.OLLAMA_MODEL);
    cores.set(t.id,core);
   }
  }catch(e){for(const store of stores)store.db.close();throw e;}

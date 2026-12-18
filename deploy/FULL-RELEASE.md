@@ -1,7 +1,7 @@
 # Blueback Gaming full premium release
 The Grand Lobby is the entry page. The previous 3D floor lives at
 /casino-floor/ (legacy root hash links redirect). The original premium
-four-panel artwork is reused, not replaced. Seven remote two-seat rooms
+four-panel artwork is reused, not replaced. Ten remote two-seat rooms
 use the existing /casino/ backend and require demo accounts; the floor's
 house-AI dominoes is separate. All slot variants remain accessible.
 
@@ -43,3 +43,10 @@ The managed build disables model-driven narration until its audit is closed.
 The AWS container runs the same backend using independent per-tenant SQLite
 databases; the single-writer pilot template is not HA and creates costs only
 if an authorized operator actually deploys it. Run npm run verify:saas.
+
+## Ten-table release
+Use Node 24 and npm install before building. npm start builds the complete site and starts the local server. Classic opens at /cabinet?mode=classic. Focus hides the sidebar, receipts and operator panels. Restore brings them back. Two separate player accounts are needed for table play. The three new tables are five-card draw, single-deck baccarat and single-zero roulette. These use practice scores. The lobby and table list use polling. Signing back in restores access to existing tables.
+
+The production build bundles Three 0.170.0 locally with AxiomRenderEngine and Hyper-Engine v2 from therealstablegenius/blueback3dengine commit b64e1a1193a0d06ccdb7073ea4675ad0b1ab6c29. The shared renderer uses Hyper's Q32.32 motion and telemetry with procedural meshes. The standalone orbital shader is not started on casino pages. The meshes are not sealed Unit 04 GLBs. The HTML controls and original reel canvas remain usable without WebGL2.
+
+Room introductions use local prompts. Configuring OLLAMA_MODEL enables a constrained introduction style selector on the local loopback Ollama service. Cloudflare additionally needs a private OLLAMA service binding implementing /api/generate. No model text is rendered or used for settlement. The managed standalone narration feature remains disabled. No account or hand data goes to the selector.

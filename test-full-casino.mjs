@@ -7,7 +7,7 @@ import {siteAssetPath,sitePagePolicy} from './src/site-assets.ts';
 import {MachineCore} from './src/machine.ts';
 import {openStore,localServer} from './local.mjs';
 const {out}=buildCasino();
-const games=['slots','blackjack','solitaire','tunk','pitty-pat','craps','dominoes'];
+const games=['baccarat','roulette','poker','slots','blackjack','solitaire','tunk','pitty-pat','craps','dominoes'];
 const read=p=>readFileSync(join(out,p),'utf8');
 test('full casino build contains real media, game links, all cabinets and 3D portals',()=>{
  const lobby=read('index.html'),floor=read('casino-floor/index.html'),walk=read('casino-floor/walk.js');
