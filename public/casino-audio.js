@@ -7,10 +7,11 @@
  let sources=[],volume=1,profile='mechanical',line='',clip="",serial=0,waiting=false,settings;
  const buttons=new Set(),voices=new Set(),speech=window.speechSynthesis;
  const localVoice=()=>speech?.getVoices().find(v=>v.localService&&/^en/i.test(v.lang));
+ const running=()=>on&&ctx?.state==='running'&&!!bus;
  function labels(){
   for(const b of buttons){
-   b.textContent=!on?'Sound off':blocked?'Retry sound':'Sound on';
-   b.setAttribute('aria-pressed',String(on&&!blocked));
+   b.textContent=b.disabled?'Sound disabled':running()?'Mute sound':blocked?'Retry sound':'Enable sound';
+   b.setAttribute('aria-pressed',String(!!running()));
   }
   for(const b of voices){
    b.textContent=!voice?'Voice off':!on?'Voice muted':'Voice on';
@@ -37,12 +38,18 @@
   if(!on||document.hidden)return;
   try{
    if(!ctx||ctx.state==='closed'){
+    try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}
     ctx=new (window.AudioContext||window.webkitAudioContext)();bus=null;hiss=null;
-    ctx.onstatechange=()=>{if(ctx.state==='running'){blocked=false;labels()}};
+    ctx.onstatechange=()=>{
+     if(ctx.state==='running')blocked=false;
+     labels();
+    };
    }
    output();
-   if(ctx.state!=='running')ctx.resume().catch(()=>{blocked=true;labels()});
-   blocked=false;
+   if(ctx.state!=='running'){
+    ctx.resume().then(labels,()=>{blocked=true;labels()});
+   }else if(blocked){blocked=false;labels()}
+   if(buttons.size&&[...buttons].some(b=>b.getAttribute('aria-pressed')!==String(!!running())))labels();
    if(waiting)play();
    return ctx;
   }catch{blocked=true;labels()}
@@ -56,7 +63,7 @@
  }
  function bind(btn){
   if(!btn||buttons.has(btn))return;
-  buttons.add(btn);btn.addEventListener('click',()=>set(blocked||!on));labels();
+  buttons.add(btn);btn.addEventListener('click',()=>set(!running()));labels();
  }
  function tone(f,d=.1,type='sine',delay=0,level=.13,end=f){
   if(!on||!bus||!ctx||document.hidden||!volume||profile==='silent')return;
@@ -195,8 +202,12 @@
    }else speak(text,ids);
   };
  }
- window.BBAudio={edition,banter,bind,bindVoice,stop,config,media,speak,unlock,tone,cue,set,get enabled(){return on},get output(){return bus}};
- for(const ev of ['pointerdown','touchend','keydown','click'])document.addEventListener(ev,unlock,{capture:true,passive:true});
+ window.BBAudio={edition,banter,bind,bindVoice,stop,config,media,speak,unlock,tone,cue,set,get running(){return !!running()},get enabled(){return on},get output(){return bus}};
+ for(const ev of ['pointerdown','touchend','keydown','click'])document.addEventListener(ev,e=>{
+  // The sound button must act on the state shown before the gesture.
+  if(buttons.has(e.target.closest?.('button'))||e.target.closest?.('#openingSound,#opening-sound'))return;
+  if(!running())unlock();
+ },{capture:true,passive:true});
  document.addEventListener('click',e=>{
   if(e.target.closest('.arch,.fp-door,.hallway-door,.room-tab,.room-button,.game-links a'))cue('door');
   if(e.target.closest('.playing-card:not(:disabled)'))cue('card');

@@ -23,7 +23,12 @@
   <p class="opening-credit">Howard Rice Media seal &amp; reveal by Sean Icyroc Raspberry</p>
 </section>
 
-  <nav class="rooms-nav" aria-label="Blueback Gaming Casino rooms">
+  <div id="studioBar">
+    <button type="button" id="studioMenu" aria-expanded="false" aria-controls="roomMenu">☰ Menu</button>
+    <strong>ELI Studio</strong>
+    <button type="button" id="studioSoundBtn">Enable sound</button>
+  </div>
+  <nav id="roomMenu" class="rooms-nav" aria-label="Blueback Gaming Casino rooms">
     <button type="button" id="floorAudio">Sound</button><button type="button" id="floorVoice">Voice</button><span class="nav-brand">Blueback Gaming Casino</span>
     <a class="room-tab" data-room="hallway" href="#/hallway">Hallway</a>
     <a class="room-tab selected" data-room="floor" href="#/floor" aria-current="page">Casino Floor</a>
@@ -315,9 +320,16 @@
       <span class="studio-bpm">92 BPM</span>
       <span class="studio-meter" aria-hidden="true"><span id="meterL"></span><span id="meterR"></span></span>
     </div>
-    <button type="button" class="tv-sound studio-sound" id="studioSoundBtn">Tap for sound</button>
+    <div class="studio-monitor">
+      <button type="button" id="studioTest">Test sound</button>
+      <span role="status" id="studioStatus">Tap Play or a pad to hear it.</span>
+    </div>
     <div class="pads" id="pads" role="group" aria-label="Demo pads"></div>
 
+    <div class="studio-options">
+      <button type="button" id="studioAwake" aria-pressed="false">Keep screen awake</button>
+      <a href="https://eliworkstation.com" target="_blank" rel="noopener">Full workstation ↗</a>
+    </div>
     <div class="rack" aria-label="Agent rack">
       <div class="rack-head">
         <span class="rack-live-dot" aria-hidden="true"></span>
@@ -329,7 +341,7 @@
       </div>
       <p class="rack-note" id="rackNote">Virtualized rack units (Howard's RackSlot spec). Local state with Liveblocks room keys modeled — no Liveblocks account wired. Presence is real local presence: 1 = Howard.</p>
     </div>
-    <p class="studio-note">Demo pads only — not the full ELI workstation, no recording, nothing saved. Sound starts on your tap, the way iPhone requires.</p>
+    <p class="studio-note">Demo pads · No recording. Sound pauses when you leave the studio.</p>
   </section>
   </div>
 

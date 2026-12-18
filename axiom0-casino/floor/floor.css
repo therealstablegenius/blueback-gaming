@@ -747,3 +747,26 @@ body[data-view=hallway] .rooms-nav,body[data-view=opening] .rooms-nav{display:no
 #ez-aside button{margin-top:20px;padding:10px 32px;border-radius:22px;background:#f4cd8a;color:#221019;border:0;cursor:pointer}
 #ez-lobby{margin-top:12px;color:#ffddb1}
 #ez-chat{color:#ffcf9b;white-space:nowrap}
+
+#studioBar{display:none}
+body[data-view=room][data-room=studio] #studioBar{display:flex;position:sticky;top:0;z-index:65;align-items:center;justify-content:space-between;gap:5px;padding:8px 10px;background:#0c1120;border-bottom:1px solid #b99553;max-width:760px;margin:auto}
+#studioBar strong{font:700 clamp(14px,4vw,22px) Georgia;color:#f5d69d}
+#studioBar button,.studio-monitor button,.studio-options button{color:#f3e6cb;background:#191f31;border:1px solid #78664e;border-radius:10px;font-weight:700;padding:8px 10px;min-height:42px;cursor:pointer}
+#studioBar #studioSoundBtn[aria-pressed=false],#studioPlayBtn[aria-pressed=true]{background:#f9ca79;color:#19111a}
+body[data-room=studio]:not(.studio-expanded) .rooms-nav,
+body[data-room=studio] .masthead,body[data-room=studio] .host-bar,
+body[data-room=studio] .room-graph,#room-studio .studio-marquee,#room-studio .studio-intro,
+body[data-room=studio] #floorAudio{display:none}
+body[data-room=studio] .rooms-nav{grid-template-columns:repeat(3,minmax(0,1fr));top:59px;max-width:760px}
+body[data-room=studio] .floor{max-width:760px;padding:10px;gap:8px}
+#room-studio .studio{margin:0;padding:12px}
+.studio-monitor,.studio-options{display:flex;gap:10px;align-items:center;color:#d5def3;font-size:13px;margin:10px 0}
+.studio-monitor button{flex-shrink:0}
+.studio-options{justify-content:space-between;margin-top:18px}
+.studio-options a{color:#e3c288}
+#studioAwake[aria-pressed=true]{color:#9be7c9}
+#pads .pad{touch-action:manipulation;min-height:clamp(54px,10svh,98px)}
+#room-studio .studio-transport button{min-height:44px;padding:8px 13px}
+#room-studio .studio-meter{min-width:52px}
+@media(max-width:400px){#studioBar button{font-size:12px;padding:7px}.studio-bpm{font-size:12px}}
+body[data-view=room][data-room=studio].studio-expanded .rooms-nav{position:fixed;left:0;right:0;max-height:calc(100svh - 60px);overflow:auto;padding:12px;background:#101a2b;box-shadow:0 12px 32px #000a}
