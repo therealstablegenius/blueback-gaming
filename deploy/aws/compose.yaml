@@ -1,0 +1,35 @@
+services:
+  app:
+    build:
+      context: ../..
+      dockerfile: deploy/aws/Dockerfile
+    env_file:
+      - ${BLUEBACK_SECRETS_ENV:?private absolute path required}
+    environment:
+      PUBLIC_ORIGIN: https://${PUBLIC_HOST:?approved DNS hostname required}
+    volumes:
+      - ${BLUEBACK_DATA_DIR:?persistent EBS directory required}:/data
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp
+  proxy:
+    image: caddy:2
+    environment:
+      PUBLIC_HOST: ${PUBLIC_HOST:?approved DNS hostname required}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - proxy_data:/data
+      - proxy_config:/config
+    restart: unless-stopped
+    depends_on:
+      app:
+        condition: service_healthy
+volumes:
+  proxy_data:
+  proxy_config:

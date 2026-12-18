@@ -1,4 +1,4 @@
-export const RELEASE='3.0.0';
+export const RELEASE='4.0.0';
 export const NODE_SCHEMA=[
 "CREATE TABLE IF NOT EXISTS fleet_nodes(id TEXT PRIMARY KEY,label TEXT NOT NULL,created INTEGER NOT NULL,pair_expires INTEGER NOT NULL,browser_pair TEXT,agent_pair TEXT,browser_token TEXT UNIQUE,agent_token TEXT UNIQUE,browser_seen INTEGER,agent_seen INTEGER,browser_telemetry TEXT,agent_telemetry TEXT,ota_epoch INTEGER NOT NULL DEFAULT 0,ota_applied INTEGER NOT NULL DEFAULT 0,revoked INTEGER NOT NULL DEFAULT 0)",
 "CREATE TABLE IF NOT EXISTS fleet_spins(spin_id TEXT PRIMARY KEY REFERENCES machine_journal(spin_id),node_id TEXT NOT NULL REFERENCES fleet_nodes(id))",

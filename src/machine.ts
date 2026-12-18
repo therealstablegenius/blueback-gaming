@@ -1,3 +1,4 @@
+import {Casino} from './casino.ts';
 import {RELEASE,NODE_SCHEMA,telemetryValid} from './fleet.ts';
 import {DEFAULT_SETTINGS,validateSettings} from './settings.ts';
 import {RULES,MATH,spin,rulesHash,sha256,freshSeed,fromHex,PROGRESSIVE_POLICY,hex} from './slot-engine.ts';
@@ -32,7 +33,7 @@ export const SECURITY={'Cache-Control':'no-store','X-Content-Type-Options':'nosn
 function reply(data:any,status=200,headers:Record<string,string>={}){return new Response(JSON.stringify(data),{status,headers:{...SECURITY,'Content-Type':'application/json; charset=utf-8',...headers}});}
 
 export class MachineCore{
- db:Store; adminKey:string|undefined; oracle:OracleConfig;
+ db:Store; adminKey:string|undefined; oracle:OracleConfig; casino:Casino;
  constructor(db:Store,adminKey?:string,oracle:OracleConfig={}){
   this.db=db;this.adminKey=typeof adminKey==='string'&&adminKey.length>=32?adminKey:undefined;
   this.oracle={...oracle};
@@ -68,6 +69,7 @@ export class MachineCore{
   ];
   for(const statement of [...schema,...NODE_SCHEMA])this.db.exec(statement);
   this.db.exec('INSERT OR IGNORE INTO machine_funds VALUES(1,0,?,0,0,0)',INITIAL_RESERVE);
+  this.casino=new Casino(this.db,(bucket,max)=>this.limit(bucket,max));
   this.db.tx(()=>{const initial=JSON.stringify(DEFAULT_SETTINGS),t=NOW();
    this.db.exec('INSERT OR IGNORE INTO cabinet_settings VALUES(1,1,?,?)',initial,t);
    this.db.exec('INSERT OR IGNORE INTO settings_journal SELECT revision,?,settings_json,changed FROM cabinet_settings WHERE revision=1','initial-settings');
@@ -317,6 +319,7 @@ export class MachineCore{
  async fetch(req:Request){
   try{
    const path=new URL(req.url).pathname;
+   if(path.startsWith('/casino/'))return await this.casino.fetch(req);
    if(path==='/api/oracle/events'||path==='/api/oracle/heartbeat')return await this.oracleFeed(req);
    if(path.startsWith('/api/admin/'))return await this.admin(req,path);
    if(req.method==='GET'&&path==='/cabinet-settings')return reply(this.settings());

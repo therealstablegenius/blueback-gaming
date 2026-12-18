@@ -100,7 +100,7 @@ test('admin settings, fleet pairing, telemetry, OTA and protected fairness',asyn
   const browser=await request('/fleet/pair','POST',{code:node.browserCode,kind:'browser'});assert.equal(browser.status,200);
   assert.equal((await request('/fleet/pair','POST',{code:node.browserCode,kind:'browser'})).status,401);
   const agent=await request('/fleet/pair','POST',{code:node.agentCode,kind:'agent'});assert.equal(agent.status,200);
-  const bt={release:'3.0.0',uptimeSec:10,width:390,height:844,platform:'ios',displayMode:'standalone',appliedEpoch:0},agentT={release:'3.0.0',uptimeSec:20,diskFreeMiB:2000,memAvailableMiB:230,sensors:{cabinetTempC:null,cpuTempC:42,doorOpen:null,humidityPct:null,underVoltage:false,vibrationRms:null}};
+  const bt={release:'4.0.0',uptimeSec:10,width:390,height:844,platform:'ios',displayMode:'standalone',appliedEpoch:0},agentT={release:'4.0.0',uptimeSec:20,diskFreeMiB:2000,memAvailableMiB:230,sensors:{cabinetTempC:null,cpuTempC:42,doorOpen:null,humidityPct:null,underVoltage:false,vibrationRms:null}};
   assert.equal((await request('/fleet/heartbeat','POST',bt)).status,401);
   assert.equal((await request('/fleet/heartbeat','POST',bt,{Cookie:browser.cookie})).status,200);
   assert.equal((await request('/fleet/heartbeat','POST',agentT,{Authorization:'Bearer '+agent.data.token})).status,200);
@@ -127,4 +127,42 @@ test('admin settings, fleet pairing, telemetry, OTA and protected fairness',asyn
   const revoked=await request('/api/admin/fleet/command','POST',{nodeId:node.nodeId,command:'revoke'},{...auth,'Idempotency-Key':crypto.randomUUID()});assert.equal(revoked.status,200);
   assert.equal((await request('/fleet/heartbeat','POST',bt,{Cookie:browser.cookie})).status,401);
  }finally{await new Promise(r=>server.close(r));store.db.close();}
+});
+
+import {GAMES,newGame,action,playerView,blackjackValue,crapsStart,settleCraps} from './src/table-games.ts';
+test('casino lobby: all seven two-seat game modes, account isolation, room joining, redaction and idempotency',async()=>{
+ const store=openStore(),core=new MachineCore(store),server=localServer(core);await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port;
+ try{
+  const call=async(path,method='GET',body,session)=>{const r=await fetch(base+path,{method,headers:{Origin:base,...(body!==undefined?{'Content-Type':'application/json'}:{}),...(session?{Cookie:session}:{})},body:body===undefined?undefined:JSON.stringify(body)});return {status:r.status,data:await r.json(),cookie:r.headers.get('set-cookie')?.split(';')[0]}};
+  assert.equal((await fetch(base+'/')).status,200);assert.equal((await fetch(base+'/cabinet')).status,200);assert.equal((await fetch(base+'/room?game=craps')).status,200);
+  const media=await fetch(base+'/media/blueback-opening.mp4',{headers:{Range:'bytes=0-99'}});assert.equal(media.status,206);assert.equal((await media.arrayBuffer()).byteLength,100);
+  assert.equal((await call('/casino/rooms')).status,401);
+  const a=await call('/casino/register','POST',{username:'player_one',password:'long-demo-passphrase-1'}),b=await call('/casino/register','POST',{username:'player_two',password:'long-demo-passphrase-2'}),c=await call('/casino/register','POST',{username:'player_three',password:'long-demo-passphrase-3'});
+  assert.equal(a.status,201);assert.equal(b.status,201);assert.equal(c.status,201);assert.ok(a.cookie);assert.equal((await call('/casino/me','GET',undefined,a.cookie)).data.user.username,'player_one');
+  const login=await call('/casino/login','POST',{username:'player_one',password:'long-demo-passphrase-1'});assert.equal(login.status,200);assert.equal((await call('/casino/login','POST',{username:'player_one',password:'incorrect-long-pass'})).status,401);
+  for(const game of GAMES){
+   const key=crypto.randomUUID(),create=await call('/casino/rooms','POST',{game,key},a.cookie);assert.equal(create.status,201);const id=create.data.id;
+   assert.equal((await call('/casino/rooms','POST',{game,key},a.cookie)).data.id,id);
+   assert.ok((await call('/casino/rooms','GET',undefined,b.cookie)).data.rooms.some(x=>x.id===id&&x.status==='waiting'));
+   assert.equal((await call('/casino/rooms/'+id,'GET',undefined,c.cookie)).status,403);
+   const join=await call('/casino/rooms/'+id+'/join','POST',{},b.cookie);assert.equal(join.status,200);assert.equal(join.data.seat,1);assert.equal((await call('/casino/rooms/'+id+'/join','POST',{},c.cookie)).status,409);
+   const r=(await call('/casino/rooms/'+id,'GET',undefined,a.cookie)).data;assert.equal(r.seat,0);assert.equal(r.state.stock,undefined);assert.equal(r.state.boards,undefined);if(game!=='blackjack'||!r.state.finished)assert.equal(r.state.hands,undefined);
+   if(game==='slots'){
+    const data={version:r.version,key:crypto.randomUUID(),action:{type:'spin'}};const t=await call('/casino/rooms/'+id+'/action','POST',data,a.cookie);assert.equal(t.status,200);assert.equal(t.data.state.rounds[0],1);const replay=await call('/casino/rooms/'+id+'/action','POST',data,a.cookie);assert.equal(replay.data.state.rounds[0],1);assert.equal((await call('/casino/rooms/'+id+'/action','POST',{...data,key:crypto.randomUUID()},b.cookie)).status,409);
+   }
+   if(game==='solitaire'){assert.ok(r.state.board.tableau.some(t=>t.cards.includes(null)));const t=await call('/casino/rooms/'+id+'/action','POST',{version:r.version,key:crypto.randomUUID(),action:{type:'stock'}},a.cookie);assert.equal(t.status,200);assert.equal(t.data.state.board.waste.length,1)}
+   if(game==='craps'){const t=await call('/casino/rooms/'+id+'/action','POST',{version:r.version,key:crypto.randomUUID(),action:{type:'roll'}},a.cookie);assert.equal(t.status,409)}
+   if(game==='dominoes'){const t=await call('/casino/rooms/'+id+'/action','POST',{version:r.version,key:crypto.randomUUID(),action:{type:'play',end:'right',index:0}},a.cookie);assert.equal(t.status,200);assert.equal(t.data.state.board.length,1)}
+   await call('/casino/rooms/'+id+'/leave','POST',{},a.cookie);
+  }
+ }finally{await new Promise(r=>server.close(r));store.db.close()}
+});
+test('table rules: blackjack values, Tunk spreads, Pitty Pat matching, craps contract + odds settlement and field',()=>{
+ assert.equal(blackjackValue([0,12]).natural,true);assert.equal(blackjackValue([0,12,8]).total,20);
+ const t={game:'tunk',stock:[20],hands:[[0,1,2,18,34],[4,5,6,7,8]],discard:[10],melds:[],phase:'draw',turn:0,finished:false};
+ action(t,0,{type:'draw',source:'stock'});action(t,0,{type:'meld',cards:[0,1,2]});assert.equal(t.melds.length,1);assert.equal(t.hands[0].length,3);
+ const p={game:'pitty-pat',stock:[20],hands:[[0,5],[7,8]],discard:[13],phase:'draw',turn:0,finished:false};action(p,0,{type:'pair',index:0});action(p,0,{type:'discard',index:0});assert.equal(p.winner,0);
+ const s=crapsStart();action(s,0,{type:'bet',kind:'pass',stake:60});action(s,1,{type:'bet',kind:'dont',stake:60});settleCraps(s,2,2);assert.equal(s.point,4);action(s,0,{type:'bet',kind:'odds',parent:1,stake:180});assert.throws(()=>action(s,0,{type:'bet',kind:'odds',parent:1,stake:60}));settleCraps(s,2,2);assert.equal(s.bank[0],6420);assert.equal(s.bank[1],5940);assert.equal(s.point,null);
+ action(s,0,{type:'bet',kind:'field',stake:60});settleCraps(s,6,6);assert.equal(s.bank[0],6600);
+ const h=crapsStart();h.point=6;action(h,0,{type:'bet',kind:'hard6',stake:60});settleCraps(h,3,3);assert.equal(h.bank[0],6540);
 });

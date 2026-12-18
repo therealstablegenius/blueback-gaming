@@ -1,6 +1,6 @@
-# Blueback Gaming · AXIOM VLT 3.0 — Cabinet fleet and Oracle
+# Blueback Gaming · 4.0 — Grand Lobby, Two-Player Rooms, Cabinet Fleet and Oracle
 
-A touchscreen-capable digital slot cabinet. This package is **DEMO ONLY**. Credits are free, nonredeemable and do not represent currency or crypto. The application deliberately cannot accept or transfer real money; the separate Peer Pay adapters are reference code for a separately approved and audited live integration.
+A cinematic casino lobby, two-player practice games and a touchscreen-capable digital slot cabinet. This package is **DEMO ONLY**. Credits are free, nonredeemable and do not represent currency or crypto. The application deliberately cannot accept or transfer real money; the separate Peer Pay adapters are reference code for a separately approved and audited live integration.
 
 ## White-glove deployment
 
@@ -16,6 +16,41 @@ npm start
 ```
 
 Open **http://127.0.0.1:3000/** on the machine running the server. No dependency installation is necessary for the local demo or its unit tests. The local SQLite store is placed in `data/machine.sqlite`. Keep it private. Do not expose the loopback server publicly.
+
+## Grand Lobby and multiplayer
+
+- / — opening HRM video (once per tab), parallax game selector, sign-in and open tables.
+- /room — two-player rooms: Classic 777 duel, Klondike solitaire race, blackjack,
+  Tunk, Pitty Pat, craps, and draw dominoes. Create a table, share the invite
+  link, or join a waiting table after signing in. Each room has exactly two seats.
+- /cabinet — original AXIOM VLT with its separate demo ledger, 10× seven
+  alignment and Oracle progressive.
+- /admin — existing administration, fleet, OTA and Oracle panels.
+- Truck It Up: external link to https://truckitup.io as requested.
+
+Practice room scores and chips cannot be transferred or redeemed and never
+contribute to the cabinet progressive. Room games use server-side CSPRNG and
+atomic/versioned actions, with opponent hidden cards removed from responses.
+Room RNG is not the cabinet's commit/reveal protocol. Solitaire is a parallel
+race, blackjack plays against a dealer (3:2 blackjack, no split or insurance),
+Tunk uses the included five-card house variant, Pitty Pat uses the included
+match/discard variant, and dominoes uses double-six draw rules. Craps includes
+pass/don't pass, come/don't come, 3–4–5× odds, place, buy/lay, field, hardways
+and major proposition bets; not every casino's proprietary or exotic bet.
+See the in-room rules and listed payout schedule. All are practice rules and
+not certified casino rules. Account sign-in is a local prototype rather than
+an existing external identity provider. Account recovery, MFA, production
+anti-abuse, load testing and independent review remain required.
+
+## Hosting options
+
+Intended primary domain: **https://bluebackgaming.com** (DNS/TLS activation and domain ownership verification pending).
+
+- [Cloudflare SaaS rollout notes](deploy/CLOUDFLARE-SAAS.md)
+- [AWS EC2 + persistent SQLite container](deploy/aws/README.md)
+
+Use exactly one authority for a given ledger. Neither service has been deployed
+by this release.
 
 ## Deploy the demo on Cloudflare
 

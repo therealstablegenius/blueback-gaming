@@ -36,3 +36,10 @@ All checks require observed evidence; no checklist item is pre-marked. Record da
 - [ ] Plan forward recovery for schema/ledger changes; do not deploy incompatible older code against newer progressive ledger.
 - [ ] Document separate physical-device signed OTA/A-B rollback if required.
 - [ ] Obtain independent regulatory, security and payment-provider review for any future live-money product. This demo cannot process real funds.
+
+## Release 4 room acceptance
+
+- [ ] Opening video plays/skips; reduced-motion and mobile layout work.
+- [ ] Two separate accounts join each practice game; third seat rejected.
+- [ ] Verify table scores never enter redeemable or cabinet ledger balances.
+- [ ] Verify deployment with exact HTTPS origin and video byte-range support.

@@ -49,7 +49,7 @@ def verify(origin,d):
     origin=trusted_origin(origin)
     health=read(origin,"/health")
     if health.get("mode")!="DEMO_ONLY" or health.get("ok") is not True:raise ValueError("Unexpected deployment mode")
-    for route,text in [("/","AXIOM VLT"),("/admin","Machine administration"),("/pair","Pair this cabinet"),("/display","ORACLE PROGRESSIVE")]:
+    for route,text in [("/","BLUEBACK"),("/cabinet","AXIOM VLT"),("/room","Take a seat"),("/admin","Machine administration"),("/pair","Pair this cabinet"),("/display","ORACLE PROGRESSIVE")]:
         if text.encode() not in read(origin,route,expect_json=False):raise ValueError("Unexpected page "+route)
     status=read(origin,"/api/admin/status",d["ADMIN_API_KEY"])
     if status.get("mode")!="DEMO_ONLY" or status.get("auditPassed") is not True or not status["oracle"]["readFeedConfigured"]:raise ValueError("Ledger/Oracle configuration needs review")

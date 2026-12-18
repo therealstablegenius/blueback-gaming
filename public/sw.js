@@ -1,6 +1,6 @@
 'use strict';
-const CACHE='axiom-shell-v3';
-const SHELL=['/','/styles.css','/app.js','/fleet-client.js','/manifest.webmanifest','/icon-192.png','/icon-512.png'];
+const CACHE='axiom-shell-v4';
+const SHELL=['/','/cabinet','/room','/lobby.css','/room.css','/club-api.js','/lobby.js','/room.js','/media/opening-poster.webp','/media/rooms.webp','/styles.css','/app.js','/fleet-client.js','/manifest.webmanifest','/icon-192.png','/icon-512.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('axiom-shell-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',event=>{

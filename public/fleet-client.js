@@ -1,7 +1,7 @@
 'use strict';
 // Web OTA only: never runs remote commands, installs arbitrary files or updates the OS.
 (function(){
- const RELEASE='3.0.0',started=Date.now(),K='blueback-web-ota';
+ const RELEASE='4.0.0',started=Date.now(),K='blueback-web-ota';
  let running=false;
  const ua=navigator.userAgent||'',platform=/iPhone|iPad|iPod/i.test(ua)||(/Macintosh/i.test(ua)&&navigator.maxTouchPoints>1)?'ios':/Android/i.test(ua)?'android':/Windows|Macintosh|Linux|CrOS/i.test(ua)?'desktop':'other';
  const displayMode=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true?'standalone':'browser';

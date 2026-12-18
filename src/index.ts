@@ -19,9 +19,9 @@ export default {
  async fetch(request:Request,env:Env){
   if(env.MODE!=='DEMO_ONLY')return new Response('Live mode is disabled',{status:503});
   const path=new URL(request.url).pathname;
-  if(ROUTES.has(path))return env.MACHINE.get(env.MACHINE.idFromName('axiom-demo-v2')).fetch(request);
+  if(ROUTES.has(path)||path.startsWith('/casino/'))return env.MACHINE.get(env.MACHINE.idFromName('axiom-demo-v2')).fetch(request);
   if(request.method!=='GET'&&request.method!=='HEAD')return new Response('Not found',{status:404});
-  const assetPath=path==='/admin'?'/admin.html':path==='/display'?'/display.html':path==='/pair'?'/pair.html':path;
+  const assetPath=path==='/'?'/index.html':path==='/cabinet'?'/cabinet.html':path==='/room'?'/room.html':path==='/admin'?'/admin.html':path==='/display'?'/display.html':path==='/pair'?'/pair.html':path;
   const assetRequest=assetPath===path?request:new Request(new URL(assetPath,request.url),request);
   const response=await env.ASSETS.fetch(assetRequest),headers=new Headers(response.headers);
   for(const [k,v] of Object.entries(SECURITY))headers.set(k,v);

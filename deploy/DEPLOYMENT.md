@@ -1,7 +1,9 @@
 # Blueback Gaming · White-glove deployment runbook
-Release 3.0.0 · DEMO_ONLY · human-controlled deployment
+Release 4.0.0 · DEMO_ONLY · human-controlled deployment
 
 ## Topology
+
+The default route is the new casino lobby; /cabinet retains the progressive slot. /room hosts seven two-player practice games. See [Cloudflare SaaS](CLOUDFLARE-SAAS.md) and [AWS alternative](aws/README.md).
 
 - **Cloudflare Workers + Durable Object:** authoritative shared ledger, fixed paylines/RNG, progressive settlement, cabinet settings, fleet registry and status APIs. One shared machine pool in this build.
 - **Any supported modern browser**: cabinet, phone or tablet PWA install or regular web session. All phones and browsers use the same enrollment system; a paired phone needs no Pi agent.

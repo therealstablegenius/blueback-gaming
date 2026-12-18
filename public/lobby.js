@@ -1,0 +1,14 @@
+'use strict';
+const $=id=>document.getElementById(id),video=$('opening-video'),intro=$('opening');
+let openerSeen=false;try{openerSeen=sessionStorage.getItem('blueback-intro')==='1'}catch{}
+function closeOpening(){video.pause();intro.hidden=true;try{sessionStorage.setItem('blueback-intro','1')}catch{}}
+video.addEventListener('ended',closeOpening);video.addEventListener('error',closeOpening);
+$('opening-skip').onclick=closeOpening;$('opening-sound').onclick=()=>{video.muted=!video.muted;$('opening-sound').textContent=video.muted?'Enable sound':'Mute sound';video.play().catch(()=>{})};
+$('replay-opening').onclick=()=>{intro.hidden=false;video.currentTime=0;video.play().catch(()=>{})};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;if(openerSeen||reduce)closeOpening();else video.play().catch(()=>{});
+if(!reduce){let queued=false;addEventListener('scroll',()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{const h=document.querySelector('.hero-bg');h.style.transform='translate3d(0,'+Math.min(scrollY*.14,60)+'px,0) scale(1.03)';queued=false})},{passive:true})}
+let current=null;
+async function refresh(){const box=$('lobby-tables');if(!current){box.replaceChildren(BB.text('p','Sign in to view or join tables.','muted'),BB.button('Sign in / create account',()=>auth.open()));return}try{const d=await BB.api('/rooms');box.replaceChildren();if(!d.rooms.length)box.append(BB.text('p','No open tables yet. Choose a room to create one.','muted'));for(const r of d.rooms){const card=document.createElement('div');card.className='open-table';const left=document.createElement('div');left.append(BB.text('b',BB.names[r.game]),BB.text('small',r.players.filter(Boolean).join(' · ')+' · '+(r.status==='waiting'?'1 of 2 seats':r.status)));const a=document.createElement('a');a.className='room-button';a.href='/room?id='+encodeURIComponent(r.id);a.textContent=r.mine?'Open table →':'Join table →';card.append(left,a);box.append(card)}}catch(e){box.replaceChildren(BB.text('p',e.message,'error'))}}
+const auth=BB.auth(u=>{current=u;refresh()});$('refresh-tables').onclick=refresh;setInterval(()=>{if(current&&!document.hidden)refresh()},15000);
+window.bluebackCabinetBusy=()=>false;
+if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
