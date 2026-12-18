@@ -1,0 +1,7 @@
+AXIOM VLT — final demonstration build verification
+Node.js 24: 5/5 test groups passed (including API, math, seed, ledger, admin sweep, reserve guard).
+Peer Pay adapter: 22/22 mock checks passed. No real funds transferred.
+Chromium desktop/mobile: passed mode switching, theme selection and persistence, independently verified spin proof, demo deposit, simulated payout, ledger integrity, responsive viewport and zero page errors.
+PWA: service worker took control; manifest standalone mode verified.
+Cloudflare Worker TypeScript: syntax checked. Wrangler/workerd runtime and Cloudflare account deployment not exercised.
+No independent security audit, gaming certification or live payment approval.

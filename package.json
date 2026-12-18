@@ -1,0 +1,1 @@
+{"name":"axiom-vlt","version":"2.0.0","private":true,"type":"module","engines":{"node":">=24"},"scripts":{"start":"node local.mjs","test":"node --test tests.mjs && node peer-pay.cjs --self-test","dev":"wrangler dev","deploy":"wrangler deploy"},"devDependencies":{"wrangler":"^4.0.0"}}
