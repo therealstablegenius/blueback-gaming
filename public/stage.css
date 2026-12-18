@@ -57,3 +57,4 @@ body:not(.rendered) .stage{visibility:hidden}
 #ez-aside button{margin-top:20px;padding:10px 32px;border-radius:22px;background:#f4cd8a;color:#221019;border:0;cursor:pointer}
 #ez-lobby{margin-top:12px;color:#ffddb1}
 #ez-chat{color:#ffcf9b;white-space:nowrap}
+.bb-build{display:block;width:fit-content;margin:14px auto;color:#d9be8b;font:12px system-ui;padding:8px;text-decoration:underline;text-underline-offset:3px}

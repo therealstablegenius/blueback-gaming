@@ -770,3 +770,4 @@ body[data-room=studio] .floor{max-width:760px;padding:10px;gap:8px}
 #room-studio .studio-meter{min-width:52px}
 @media(max-width:400px){#studioBar button{font-size:12px;padding:7px}.studio-bpm{font-size:12px}}
 body[data-view=room][data-room=studio].studio-expanded .rooms-nav{position:fixed;left:0;right:0;max-height:calc(100svh - 60px);overflow:auto;padding:12px;background:#101a2b;box-shadow:0 12px 32px #000a}
+.bb-build{display:block;width:fit-content;margin:14px auto;color:#d9be8b;font:12px system-ui;padding:8px;text-decoration:underline;text-underline-offset:3px}

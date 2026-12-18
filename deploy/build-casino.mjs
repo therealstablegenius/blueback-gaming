@@ -1,3 +1,4 @@
+import {stamp} from './stamp.mjs';
 import {buildSync} from 'esbuild';
 import {readdirSync,cpSync,existsSync,mkdirSync,readFileSync,rmSync,statSync,writeFileSync} from 'node:fs';
 import {join,resolve,dirname} from 'node:path';
@@ -63,6 +64,7 @@ export function buildCasino(out=join(repo,'dist-casino')) {
   }
   writeFileSync(join(out,'slots.html'),withAudio(standalone));
   writeFileSync(join(out,'orbital.html'),withAudio(readFileSync(join(repo,'orbital-slots','index.html'),'utf8'),'orbital'));
+  stamp(repo,out);
   return {out,preservedOpening};
 }
 if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){

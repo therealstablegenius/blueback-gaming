@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {existsSync,readFileSync} from 'node:fs';
@@ -48,4 +49,28 @@ test('staged site preview serves all game URLs and the actual backend',async()=>
  }finally{
   server.closeAllConnections();await new Promise(resolve=>server.close(resolve));store.db.close();
  }
+});
+test('served voice controls, captions and hashes belong to the stamped casino build',async()=>{
+ const store=openStore(),server=localServer(new MachineCore(store),{assetsDir:out});
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+ const origin='http://127.0.0.1:'+server.address().port;
+ try{
+  const manifest=await (await fetch(origin+'/build.json')).json();
+  assert.match(manifest.id,/^[a-f0-9]{12}$/);
+  for(const url of ['/','/cabinet','/room','/casino-floor/','/slots.html','/orbital.html']){
+   const page=await (await fetch(origin+url)).text();
+   assert.ok(page.includes('Build '+manifest.id+' · Check audio'),url);
+   if(!url.endsWith('.html'))assert.ok(page.includes('/casino-audio.js?build='+manifest.id),url);
+  }
+  assert.ok(manifest.controls['stage.js'].includes('BBAudio.bindVoice(host)'));
+  for(const file of [...Object.keys(manifest.controls),'verify-audio.js','verify-audio.html','voice/welcome.mp3','voice/classic.mp3']){
+   const path='/'+file;
+   const res=await fetch(origin+path+(file.endsWith('.js')?'?build='+manifest.id:''));
+   assert.equal(res.status,200,path);
+   const bytes=Buffer.from(await res.arrayBuffer());
+   assert.equal(createHash('sha256').update(bytes).digest('hex'),manifest.sha256[path],path);
+   if(file.endsWith('.js'))assert.ok(bytes.toString().startsWith('// Blueback Gaming build '+manifest.id),path);
+   for(const marker of manifest.controls[file]||[])assert.ok(bytes.includes(marker),marker);
+  }
+ }finally{server.closeAllConnections();await new Promise(resolve=>server.close(resolve));store.db.close()}
 });

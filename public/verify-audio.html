@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Audio check · Blueback Gaming</title>
+<link rel="stylesheet" href="/verify-audio.css">
+<script defer src="/casino-audio.js"></script><script defer src="/verify-audio.js"></script>
+</head><body>
+<main>
+<nav><a href="/">◆ Blueback Gaming</a> <a href="/cabinet?mode=classic">Classic 777</a> <a href="/casino-floor/#/studio">ELI Studio</a></nav>
+<h1>Voice &amp; sound check</h1>
+<p id="release"></p>
+<a href="/build.json">View build manifest and SHA-256 hashes</a>
+<section>
+<h2>Hear Ezmerelda</h2>
+<p>Play her welcome, then try muting and restoring her voice. Sound and voice preferences apply across the casino.</p>
+<button id="hear">Play welcome</button> <button id="master">Sound</button> <button id="host">Voice</button>
+<p role="status" id="signal">Waiting for playback</p>
+<small>This measures the browser audio signal. Only you can confirm what reaches your speakers.</small>
+</section>
+<h2>Deployed code</h2>
+<p id="summary" role="status">Checking the files served by this site…</p>
+<p>Expand a file to inspect its voice controls. Each check compares the downloaded bytes with this release’s manifest.</p>
+<div id="checks"></div>
+<button id="again">Check again</button>
+</main></body></html>
