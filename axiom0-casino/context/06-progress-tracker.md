@@ -102,3 +102,16 @@ Unit 03 per Howard's spec; it stays a recorded guardrail in
   validates against schema; validator UNTESTED (no Blender in VM).
 - 2026-12-18 — Architecture principles (four pillars) recorded in
   02-architecture with build mapping; staged, tooling-tax caution noted.
+
+- 2026-12-18 (Unit 05): Howard deterministic-core scaffold reconstructed,
+  chmod +x, executed — specs/05-deterministic-core.md,
+  src/engine/causal-ring.ts + tests/causal-ring.test.ts (vitest
+  reference), setup-deterministic-core-monolith.sh ships in repo.
+  JS equivalent src/causal-ring.js runs in this build; his two vitest
+  cases ported to node runner (convergence + overflow) — green.
+  Unit 05 queued/scaffold landed; Unit 03 remains active. Invariants:
+  fixed topological fold, explicit overflow=false, no silent drops;
+  settlement stays on the evidence chain.
+- 2026-12-18 (deploy): Howard directed "Ok push this to git deploy."
+  Floor deploys to bluebackgaming.com (Worker; email routing
+  untouched). Bio + developer bio live.

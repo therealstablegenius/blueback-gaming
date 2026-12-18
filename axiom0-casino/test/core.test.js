@@ -227,3 +227,33 @@ test('checkpoint digest binds count and head', () => {
   assert.equal(checkpointDigest('m/v1', chain.records), chain.checkpoint());
   assert.notEqual(checkpointDigest('other/v1', chain.records), chain.checkpoint());
 });
+
+test('causal ring: out-of-order ops converge to identical state', () => {
+  const { CausalOpRing, foldSlotState } = require('../src/causal-ring.js');
+  const ops = [
+    { tick: 2, originId: 'b', seq: 1, lane: 'soft', slotId: 'rack-a:u04', payload: { state: 'active' } },
+    { tick: 1, originId: 'a', seq: 2, lane: 'hard', slotId: 'rack-a:u04', payload: { state: 'idle' } },
+    { tick: 2, originId: 'a', seq: 1, lane: 'hard', slotId: 'rack-a:u04', payload: { state: 'agent-running' } },
+    { tick: 3, originId: 'a', seq: 3, lane: 'best-effort', slotId: 'rack-c:u02', payload: { state: 'active' } },
+  ];
+  const forward = foldSlotState(ops);
+  const reversed = foldSlotState(ops.slice().reverse());
+  assert.deepEqual(forward, reversed);
+  const ring = new CausalOpRing(8);
+  ops.slice().reverse().forEach((op) => assert.equal(ring.push(op), true));
+  assert.deepEqual(foldSlotState(ring.drainSorted()), forward);
+});
+
+test('causal ring: wraparound and overflow rejection, no silent drops', () => {
+  const { CausalOpRing } = require('../src/causal-ring.js');
+  const ring = new CausalOpRing(3);
+  const op = (seq) => ({ tick: seq, originId: 'a', seq, lane: 'hard', slotId: 's', payload: {} });
+  assert.equal(ring.push(op(1)), true);
+  assert.equal(ring.push(op(2)), true);
+  assert.equal(ring.push(op(3)), true);
+  assert.equal(ring.push(op(4)), false); // explicit overflow
+  assert.equal(ring.size, 3);
+  assert.deepEqual(ring.drainSorted().map((o) => o.seq), [1, 2, 3]);
+  assert.equal(ring.size, 0);
+  assert.equal(ring.push(op(5)), true); // wraparound reuse after drain
+});
