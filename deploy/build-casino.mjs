@@ -25,7 +25,14 @@ export function buildCasino(out=join(repo,'dist-casino')) {
   for(const name of floorFiles)cpSync(join(floor,name),join(target,name));
   writeFileSync(join(target,'index.html'),floorHtml);
   if(preservedOpening){cpSync(priorVideo,join(target,'hrm-opening.mp4'));cpSync(priorPoster,join(target,'hrm-seal-poster.jpg'));}
-  cpSync(join(repo,'blueback-casino','index.html'),join(out,'slots.html'));
+  const standalone=readFileSync(join(repo,'blueback-casino','index.html'),'utf8')
+    .replace('<summary>Ezmerelda\'s brain — Ollama connector</summary>',"<summary>Ezmerelda — local narration</summary><p>Managed SaaS: Ollama is disabled pending verification audit.</p>")
+    .replace(/<p class="fine">Ezmerelda hosts from her local brain by default[\s\S]*?<\/p>/,'<p class="fine">Ezmerelda uses local deterministic narration on the managed service.</p>')
+    .replace('id="ollamaTest"','id="ollamaTest" disabled')
+    .replace('id="ollamaEndpoint"','id="ollamaEndpoint" disabled')
+    .replace('id="ollamaModel"','id="ollamaModel" disabled')
+    .replace('Not tested. Local brain hosting.','Local brain hosting. Managed Ollama connection disabled.');
+  writeFileSync(join(out,'slots.html'),standalone);
   cpSync(join(repo,'orbital-slots','index.html'),join(out,'orbital.html'));
   return {out,preservedOpening};
 }

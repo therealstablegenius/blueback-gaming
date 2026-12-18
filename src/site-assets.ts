@@ -11,7 +11,13 @@ const FLOOR = "default-src 'self'; script-src 'self' https://unpkg.com; style-sr
 const CABINET = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src http: https:; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors 'none'";
 export function sitePagePolicy(path: string): string | undefined {
   if(path==='/casino-floor/index.html')return FLOOR;
-  if(path==='/slots.html')return CABINET;
+  if(path==='/slots.html')return CABINET.replace('connect-src http: https:',"connect-src 'none'");
   if(path==='/orbital.html')return CABINET.replace('connect-src http: https:','connect-src \'none\'');
   return undefined; // retain standard Worker/API policy on all other routes
+}
+
+// Media-only cache; HTML, scripts and configuration revalidate on release.
+export function assetCacheControl(path:string,status:number):string {
+ return (status===200||status===206)&&/\.(?:webp|jpg|png|mp4)$/i.test(path)
+   ?'public, max-age=3600':'no-cache';
 }

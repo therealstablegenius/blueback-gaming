@@ -140,3 +140,14 @@ Unit 03 per Howard's spec; it stays a recorded guardrail in
   hallucination probes reproduced; model-driven verified narration and
   voice acceptance held pending remediation. No live Ollama connection
   or ledger compromise shown.
+
+- 2026-12-18 — SaaS dev/pilot preparation: In Progress → staged and tested,
+  exact-host tenant isolation, distinct per-tenant DB, admin and Oracle
+  namespace, primary DO name preserved, public media cache only. Separate
+  Cloudflare and AWS targets, AWS non-root container + encrypted retained
+  single-writer EBS pilot template; no live infrastructure creation. Managed
+  Ollama disabled pending audit; cabinet announcement gated by browser proof.
+  Tests: AXIOM0 45/45, root 13/13, mocked Peer Pay 22/22, release 3/3, SaaS
+  5/5. Valid export sings; tampered export silent. Cloudflare/Wrangler
+  deployment and AWS Docker/CloudFormation live validation remain pending.
+  Play credits only. Do not claim unlimited nodes, tenant billing, or HA.

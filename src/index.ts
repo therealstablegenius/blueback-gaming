@@ -1,15 +1,29 @@
 import {DurableObject} from 'cloudflare:workers';
 import {MachineCore,SECURITY} from './machine.ts';
-import {siteAssetPath,sitePagePolicy} from './site-assets.ts';
-type Env={ASSETS:Fetcher,MACHINE:DurableObjectNamespace<Machine>,MODE:string,ADMIN_API_KEY?:string,ORACLE_READ_KEY?:string,ORACLE_SIGNING_KEY?:string,ORACLE_PEER_WALLET_ADDRESS?:string};
+import {siteAssetPath,sitePagePolicy,assetCacheControl} from './site-assets.ts';
+import {readTenants,readTenantSecrets,tenantForHost,tenantObjectName,tenantOracleAccount} from './tenancy.ts';
+type Env={ASSETS:Fetcher,MACHINE:DurableObjectNamespace<Machine>,MODE:string,SAAS_REQUIRED?:string,TENANT_HOSTS?:string,TENANT_SECRETS?:string,ADMIN_API_KEY?:string,ORACLE_READ_KEY?:string,ORACLE_SIGNING_KEY?:string,ORACLE_PEER_WALLET_ADDRESS?:string};
 const ROUTES=new Set(['/health','/cabinet-settings','/progressive-display','/demo/session','/balance','/game-rules','/machine-math','/activity','/payouts','/fairness/commitment','/spin','/demo/deposit','/request-payout','/create-checkout-session','/webhook','/deposit','/live/payout','/api/oracle/events','/api/oracle/heartbeat','/api/admin/audit','/api/admin/sweep-rake','/api/admin/settings','/api/admin/status','/api/admin/fleet','/api/admin/fleet/enroll','/api/admin/fleet/command','/api/admin/fleet/report','/fleet/pair','/fleet/heartbeat']);
 export class Machine extends DurableObject<Env>{
  core:MachineCore;
+ host?:string;
  constructor(ctx:DurableObjectState,env:Env){
   super(ctx,env);
-  this.core=new MachineCore({exec:(sql,...a)=>ctx.storage.sql.exec(sql,...a).toArray(),tx:fn=>ctx.storage.transactionSync(fn)},env.ADMIN_API_KEY,{readKey:env.ORACLE_READ_KEY,signingKey:env.ORACLE_SIGNING_KEY,peerWalletAddress:env.ORACLE_PEER_WALLET_ADDRESS});
+  const store={exec:(sql:string,...a:any[])=>ctx.storage.sql.exec(sql,...a).toArray(),tx:<T>(fn:()=>T)=>ctx.storage.transactionSync(fn)};
+  if(env.SAAS_REQUIRED==='true'&&!env.TENANT_HOSTS)throw Error('Missing SaaS tenant registry');
+  if(env.TENANT_HOSTS){
+    const tenants=readTenants(env.TENANT_HOSTS),secrets=readTenantSecrets(env.TENANT_SECRETS,tenants);
+    const tenant=[...tenants.values()].find(t=>env.MACHINE.idFromName(tenantObjectName(t.id)).toString()===ctx.id.toString());
+    if(!tenant)throw Error('Unconfigured tenant Durable Object');
+    this.host=tenant.host;
+    const secret=secrets.get(tenant.id);
+    // SaaS credentials are scoped to each tenant; missing keys disable
+    // privileged endpoints rather than fall back to a global admin key.
+    this.core=new MachineCore(store,secret?.adminKey,{readKey:secret?.oracleReadKey,signingKey:secret?.oracleSigningKey,account:tenantOracleAccount(tenant.id)});
+  }else this.core=new MachineCore(store,env.ADMIN_API_KEY,{readKey:env.ORACLE_READ_KEY,signingKey:env.ORACLE_SIGNING_KEY,peerWalletAddress:env.ORACLE_PEER_WALLET_ADDRESS});
  }
  async fetch(request:Request){
+  if(this.host&&new URL(request.url).hostname!==this.host)return new Response('Unknown tenant',{status:421});
   const response=await this.core.fetch(request);
   if(this.core.pending()&&!await this.ctx.storage.getAlarm())await this.ctx.storage.setAlarm(Date.now()+5000);
   return response;
@@ -19,8 +33,17 @@ export class Machine extends DurableObject<Env>{
 export default {
  async fetch(request:Request,env:Env){
   if(env.MODE!=='DEMO_ONLY')return new Response('Live mode is disabled',{status:503});
-  const path=new URL(request.url).pathname;
-  if(ROUTES.has(path)||path.startsWith('/casino/'))return env.MACHINE.get(env.MACHINE.idFromName('axiom-demo-v2')).fetch(request);
+  if(env.SAAS_REQUIRED==='true'&&!env.TENANT_HOSTS)return new Response('Tenant configuration unavailable',{status:503,headers:{'Cache-Control':'no-store'}});
+  const url=new URL(request.url),path=url.pathname;
+  let objectName='axiom-demo-v2';
+  if(env.TENANT_HOSTS){
+    let tenants;
+    try{tenants=readTenants(env.TENANT_HOSTS)}catch{return new Response('Tenant configuration unavailable',{status:503});}
+    const tenant=url.protocol==='https:'&&tenantForHost(url.host,tenants);
+    if(!tenant)return new Response('Unknown tenant',{status:421,headers:{'Cache-Control':'no-store'}});
+    objectName=tenantObjectName(tenant.id);
+  }
+  if(ROUTES.has(path)||path.startsWith('/casino/'))return env.MACHINE.get(env.MACHINE.idFromName(objectName)).fetch(request);
   if(request.method!=='GET'&&request.method!=='HEAD')return new Response('Not found',{status:404});
   if(path==='/casino-floor')return Response.redirect(new URL('/casino-floor/',request.url),308);
   const assetPath=siteAssetPath(path);
@@ -29,7 +52,7 @@ export default {
   for(const [k,v] of Object.entries(SECURITY))headers.set(k,v);
   const policy=sitePagePolicy(assetPath);
   if(policy)headers.set('Content-Security-Policy',policy);
-  headers.set('Cache-Control','no-cache');
+  headers.set('Cache-Control',assetCacheControl(assetPath,response.status));
   return new Response(response.body,{status:response.status,statusText:response.statusText,headers});
  }
 };

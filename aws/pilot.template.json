@@ -1,0 +1,464 @@
+{
+  "AWSTemplateFormatVersion": "2010-09-09",
+  "Description": "Blueback Gaming AWS separate single-writer development/pilot (play credits only, not HA).",
+  "Parameters": {
+    "Environment": {
+      "Type": "String",
+      "AllowedValues": [
+        "aws-dev",
+        "aws-pilot"
+      ],
+      "Default": "aws-dev"
+    },
+    "VpcId": {
+      "Type": "AWS::EC2::VPC::Id"
+    },
+    "PublicSubnets": {
+      "Type": "List<AWS::EC2::Subnet::Id>",
+      "Description": "Two public ALB subnets in different AZs."
+    },
+    "PrivateSubnet": {
+      "Type": "AWS::EC2::Subnet::Id",
+      "Description": "Private instance subnet with package/ECR/SSM/Secrets Manager access."
+    },
+    "AvailabilityZone": {
+      "Type": "AWS::EC2::AvailabilityZone::Name",
+      "Description": "Must match PrivateSubnet."
+    },
+    "CertificateArn": {
+      "Type": "String",
+      "AllowedPattern": "arn:[a-z0-9-]+:acm:[a-z0-9-]+:[0-9]{12}:certificate/[a-f0-9-]+",
+      "Description": "Existing ACM certificate covering the intended AWS hostnames."
+    },
+    "ImageUri": {
+      "Type": "String",
+      "AllowedPattern": "[0-9]{12}\\.dkr\\.ecr\\.[a-z0-9-]+\\.amazonaws\\.com/[a-z0-9][a-z0-9._/-]*@sha256:[a-f0-9]{64}",
+      "Description": "Immutable ECR image digest, same region."
+    },
+    "RepositoryArn": {
+      "Type": "String",
+      "AllowedPattern": "arn:[a-z0-9-]+:ecr:[a-z0-9-]+:[0-9]{12}:repository/[a-z0-9._/-]+",
+      "Description": "Exact ECR repository ARN for runtime pull."
+    },
+    "RuntimeSecretArn": {
+      "Type": "String",
+      "AllowedPattern": "arn:[a-z0-9-]+:secretsmanager:[a-z0-9-]+:[0-9]{12}:secret:[A-Za-z0-9/_+=.@-]+",
+      "Description": "Exact environment-specific Secrets Manager ARN, containing tenants and secrets JSON."
+    },
+    "InstanceType": {
+      "Type": "String",
+      "Default": "t3.small",
+      "AllowedValues": [
+        "t3.small",
+        "t3.medium",
+        "t3.large",
+        "m6i.large"
+      ]
+    },
+    "DataSizeGiB": {
+      "Type": "Number",
+      "Default": 20,
+      "MinValue": 20,
+      "MaxValue": 512
+    },
+    "AmiId": {
+      "Type": "AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>",
+      "Default": "/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64"
+    }
+  },
+  "Resources": {
+    "AlbSecurityGroup": {
+      "Type": "AWS::EC2::SecurityGroup",
+      "Properties": {
+        "GroupDescription": "HTTPS access to pilot load balancer",
+        "VpcId": {
+          "Ref": "VpcId"
+        },
+        "SecurityGroupIngress": [
+          {
+            "IpProtocol": "tcp",
+            "FromPort": 443,
+            "ToPort": 443,
+            "CidrIp": "0.0.0.0/0"
+          }
+        ],
+        "SecurityGroupEgress": [
+          {
+            "IpProtocol": "tcp",
+            "FromPort": 3000,
+            "ToPort": 3000,
+            "CidrIp": "0.0.0.0/0"
+          }
+        ]
+      }
+    },
+    "AppSecurityGroup": {
+      "Type": "AWS::EC2::SecurityGroup",
+      "Properties": {
+        "GroupDescription": "App reachable only from load balancer",
+        "VpcId": {
+          "Ref": "VpcId"
+        },
+        "SecurityGroupIngress": [
+          {
+            "IpProtocol": "tcp",
+            "FromPort": 3000,
+            "ToPort": 3000,
+            "SourceSecurityGroupId": {
+              "Ref": "AlbSecurityGroup"
+            }
+          }
+        ],
+        "SecurityGroupEgress": [
+          {
+            "IpProtocol": "tcp",
+            "FromPort": 443,
+            "ToPort": 443,
+            "CidrIp": "0.0.0.0/0"
+          },
+          {
+            "IpProtocol": "udp",
+            "FromPort": 53,
+            "ToPort": 53,
+            "CidrIp": "0.0.0.0/0"
+          },
+          {
+            "IpProtocol": "tcp",
+            "FromPort": 53,
+            "ToPort": 53,
+            "CidrIp": "0.0.0.0/0"
+          }
+        ]
+      }
+    },
+    "AppLogs": {
+      "Type": "AWS::Logs::LogGroup",
+      "Properties": {
+        "RetentionInDays": 30
+      },
+      "DeletionPolicy": "Retain",
+      "UpdateReplacePolicy": "Retain"
+    },
+    "AppRole": {
+      "Type": "AWS::IAM::Role",
+      "Properties": {
+        "AssumeRolePolicyDocument": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Effect": "Allow",
+              "Principal": {
+                "Service": [
+                  "ec2.amazonaws.com"
+                ]
+              },
+              "Action": [
+                "sts:AssumeRole"
+              ]
+            }
+          ]
+        },
+        "ManagedPolicyArns": [
+          {
+            "Fn::Sub": "arn:${AWS::Partition}:iam::aws:policy/AmazonSSMManagedInstanceCore"
+          }
+        ],
+        "Policies": [
+          {
+            "PolicyName": "ExactReleaseResources",
+            "PolicyDocument": {
+              "Version": "2012-10-17",
+              "Statement": [
+                {
+                  "Effect": "Allow",
+                  "Action": "ecr:GetAuthorizationToken",
+                  "Resource": "*"
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "ecr:BatchGetImage",
+                    "ecr:GetDownloadUrlForLayer",
+                    "ecr:BatchCheckLayerAvailability"
+                  ],
+                  "Resource": {
+                    "Ref": "RepositoryArn"
+                  }
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": "secretsmanager:GetSecretValue",
+                  "Resource": {
+                    "Ref": "RuntimeSecretArn"
+                  }
+                },
+                {
+                  "Effect": "Allow",
+                  "Action": [
+                    "logs:CreateLogStream",
+                    "logs:PutLogEvents"
+                  ],
+                  "Resource": {
+                    "Fn::Sub": "arn:${AWS::Partition}:logs:${AWS::Region}:${AWS::AccountId}:log-group:${AppLogs}:log-stream:*"
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    "AppProfile": {
+      "Type": "AWS::IAM::InstanceProfile",
+      "Properties": {
+        "Roles": [
+          {
+            "Ref": "AppRole"
+          }
+        ]
+      }
+    },
+    "DataVolume": {
+      "Type": "AWS::EC2::Volume",
+      "Properties": {
+        "AvailabilityZone": {
+          "Ref": "AvailabilityZone"
+        },
+        "Encrypted": true,
+        "VolumeType": "gp3",
+        "Size": {
+          "Ref": "DataSizeGiB"
+        },
+        "Tags": [
+          {
+            "Key": "Name",
+            "Value": {
+              "Fn::Sub": "${AWS::StackName}-tenant-ledgers"
+            }
+          }
+        ]
+      },
+      "DeletionPolicy": "Retain",
+      "UpdateReplacePolicy": "Retain"
+    },
+    "AppInstance": {
+      "Type": "AWS::EC2::Instance",
+      "Properties": {
+        "ImageId": {
+          "Ref": "AmiId"
+        },
+        "InstanceType": {
+          "Ref": "InstanceType"
+        },
+        "IamInstanceProfile": {
+          "Ref": "AppProfile"
+        },
+        "AvailabilityZone": {
+          "Ref": "AvailabilityZone"
+        },
+        "MetadataOptions": {
+          "HttpTokens": "required",
+          "HttpEndpoint": "enabled",
+          "HttpPutResponseHopLimit": 1
+        },
+        "BlockDeviceMappings": [
+          {
+            "DeviceName": "/dev/xvda",
+            "Ebs": {
+              "Encrypted": true,
+              "VolumeSize": 12,
+              "VolumeType": "gp3",
+              "DeleteOnTermination": true
+            }
+          }
+        ],
+        "Volumes": [
+          {
+            "Device": "/dev/sdf",
+            "VolumeId": {
+              "Ref": "DataVolume"
+            }
+          }
+        ],
+        "UserData": {
+          "Fn::Base64": {
+            "Fn::Sub": "#!/bin/bash\nset -euo pipefail\ndnf install -y docker\nsystemctl enable --now docker\nmkdir -p /mnt/blueback /etc/blueback\nVOL_ID='${DataVolume}'\n# NVMe EBS serial equals volume id without the hyphen.\nvolume_serial=$(printf '%s' \"$VOL_ID\" | tr -d '-')\ndev=''\nfor i in $(seq 1 90); do\n dev=$(lsblk -ndo PATH,SERIAL | awk -v serial=\"$volume_serial\" '$2==serial {print $1; exit}')\n if test -b \"$dev\"; then break; fi\n sleep 2\ndone\ntest -b \"$dev\"\nif blkid -p \"$dev\" >/dev/null; then\n :\nelse\n rc=$?\n test \"$rc\" -eq 2\n # The newly allocated volume is expected to be blank; never format a\n # partitioned or otherwise recognizable volume.\n test -z \"$(wipefs -n \"$dev\" --noheadings -o TYPE)\"\n test \"$(lsblk -nro TYPE \"$dev\" | wc -l)\" -eq 1\n mkfs.ext4 \"$dev\"\nfi\ntest \"$(blkid -s TYPE -o value \"$dev\")\" = ext4\nuuid=$(blkid -s UUID -o value \"$dev\")\ntest -n \"$uuid\"\ngrep -q \"UUID=$uuid \" /etc/fstab || printf 'UUID=%s /mnt/blueback ext4 defaults,nofail 0 2\\n' \"$uuid\" >> /etc/fstab\nmount /mnt/blueback\nmountpoint -q /mnt/blueback\ninstall -d -o 1000 -g 1000 -m 0700 /mnt/blueback/data\ncat >/etc/blueback/prepare.sh <<'SCRIPT'\n#!/bin/bash\nset -euo pipefail\numask 077\nmountpoint -q /mnt/blueback\ninstall -d -m 0700 /run/blueback /run/blueback/docker\nexport DOCKER_CONFIG=/run/blueback/docker\naws secretsmanager get-secret-value --region '${AWS::Region}' --secret-id '${RuntimeSecretArn}' --query SecretString --output text > /run/blueback/runtime.json.tmp\npython3 -m json.tool /run/blueback/runtime.json.tmp >/dev/null\nchown 1000:1000 /run/blueback/runtime.json.tmp\nchmod 0400 /run/blueback/runtime.json.tmp\nmv /run/blueback/runtime.json.tmp /run/blueback/runtime.json\naws ecr get-login-password --region '${AWS::Region}' | docker login --username AWS --password-stdin \"$(printf '%s' '${ImageUri}' | cut -d/ -f1)\"\ndocker pull '${ImageUri}'\nSCRIPT\nchmod 0700 /etc/blueback/prepare.sh\ncat >/etc/systemd/system/blueback.service <<'UNIT'\n[Unit]\nDescription=Blueback Gaming isolated pilot\nAfter=docker.service network-online.target\nRequires=docker.service\nRequiresMountsFor=/mnt/blueback\n[Service]\nType=simple\nRestart=on-failure\nRestartSec=15\nTimeoutStopSec=45\nExecStartPre=/etc/blueback/prepare.sh\nExecStartPre=-/usr/bin/docker rm -f blueback\nExecStart=/usr/bin/docker run --rm --name blueback --read-only --cap-drop ALL --security-opt no-new-privileges --tmpfs /tmp:rw,noexec,nosuid,size=32m --publish 3000:3000 --mount type=bind,src=/mnt/blueback/data,dst=/var/lib/blueback --mount type=bind,src=/run/blueback/runtime.json,dst=/run/runtime.json,readonly --env TRUST_ALB=true --env DEPLOYMENT_ID=${Environment} --env RUNTIME_CONFIG_FILE=/run/runtime.json --log-driver=awslogs --log-opt awslogs-region=${AWS::Region} --log-opt awslogs-group=${AppLogs} --log-opt awslogs-stream=pilot-app ${ImageUri}\nExecStop=/usr/bin/docker stop --time 30 blueback\n[Install]\nWantedBy=multi-user.target\nUNIT\nsystemctl daemon-reload\nsystemctl enable --now blueback.service\n"
+          }
+        },
+        "Tags": [
+          {
+            "Key": "Name",
+            "Value": {
+              "Fn::Sub": "${AWS::StackName}-app"
+            }
+          }
+        ],
+        "NetworkInterfaces": [
+          {
+            "DeviceIndex": "0",
+            "AssociatePublicIpAddress": false,
+            "SubnetId": {
+              "Ref": "PrivateSubnet"
+            },
+            "GroupSet": [
+              {
+                "Ref": "AppSecurityGroup"
+              }
+            ],
+            "DeleteOnTermination": true
+          }
+        ]
+      }
+    },
+    "LoadBalancer": {
+      "Type": "AWS::ElasticLoadBalancingV2::LoadBalancer",
+      "Properties": {
+        "Scheme": "internet-facing",
+        "Type": "application",
+        "Subnets": {
+          "Ref": "PublicSubnets"
+        },
+        "SecurityGroups": [
+          {
+            "Ref": "AlbSecurityGroup"
+          }
+        ],
+        "LoadBalancerAttributes": [
+          {
+            "Key": "routing.http.drop_invalid_header_fields.enabled",
+            "Value": "true"
+          },
+          {
+            "Key": "routing.http.preserve_host_header.enabled",
+            "Value": "true"
+          },
+          {
+            "Key": "deletion_protection.enabled",
+            "Value": "false"
+          },
+          {
+            "Key": "routing.http.xff_header_processing.mode",
+            "Value": "append"
+          },
+          {
+            "Key": "routing.http.xff_client_port.enabled",
+            "Value": "false"
+          }
+        ]
+      }
+    },
+    "TargetGroup": {
+      "Type": "AWS::ElasticLoadBalancingV2::TargetGroup",
+      "Properties": {
+        "VpcId": {
+          "Ref": "VpcId"
+        },
+        "Protocol": "HTTP",
+        "Port": 3000,
+        "TargetType": "instance",
+        "Targets": [
+          {
+            "Id": {
+              "Ref": "AppInstance"
+            },
+            "Port": 3000
+          }
+        ],
+        "HealthCheckPath": "/_ready",
+        "HealthCheckProtocol": "HTTP",
+        "Matcher": {
+          "HttpCode": "200"
+        },
+        "TargetGroupAttributes": [
+          {
+            "Key": "deregistration_delay.timeout_seconds",
+            "Value": "30"
+          }
+        ]
+      }
+    },
+    "HttpsListener": {
+      "Type": "AWS::ElasticLoadBalancingV2::Listener",
+      "Properties": {
+        "LoadBalancerArn": {
+          "Ref": "LoadBalancer"
+        },
+        "Port": 443,
+        "Protocol": "HTTPS",
+        "SslPolicy": "ELBSecurityPolicy-TLS13-1-2-2021-06",
+        "Certificates": [
+          {
+            "CertificateArn": {
+              "Ref": "CertificateArn"
+            }
+          }
+        ],
+        "DefaultActions": [
+          {
+            "Type": "forward",
+            "TargetGroupArn": {
+              "Ref": "TargetGroup"
+            }
+          }
+        ]
+      }
+    },
+    "PrivateHealthPath": {
+      "Type": "AWS::ElasticLoadBalancingV2::ListenerRule",
+      "Properties": {
+        "ListenerArn": {
+          "Ref": "HttpsListener"
+        },
+        "Priority": 1,
+        "Conditions": [
+          {
+            "Field": "path-pattern",
+            "PathPatternConfig": {
+              "Values": [
+                "/_ready"
+              ]
+            }
+          }
+        ],
+        "Actions": [
+          {
+            "Type": "fixed-response",
+            "FixedResponseConfig": {
+              "StatusCode": "404",
+              "ContentType": "text/plain",
+              "MessageBody": "Not found"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "Outputs": {
+    "AlbDNS": {
+      "Value": {
+        "Fn::GetAtt": [
+          "LoadBalancer",
+          "DNSName"
+        ]
+      }
+    },
+    "AlbZoneId": {
+      "Value": {
+        "Fn::GetAtt": [
+          "LoadBalancer",
+          "CanonicalHostedZoneID"
+        ]
+      }
+    },
+    "AppInstanceId": {
+      "Value": {
+        "Ref": "AppInstance"
+      }
+    },
+    "RetainedDataVolume": {
+      "Value": {
+        "Ref": "DataVolume"
+      }
+    }
+  }
+}

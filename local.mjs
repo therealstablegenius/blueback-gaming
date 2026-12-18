@@ -1,10 +1,11 @@
 import http from 'node:http';
+import {isIP} from 'node:net';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {DatabaseSync} from 'node:sqlite';
 import {MachineCore,SECURITY} from './src/machine.ts';
-import {siteAssetPath,sitePagePolicy} from './src/site-assets.ts';
+import {siteAssetPath,sitePagePolicy,assetCacheControl} from './src/site-assets.ts';
 const here=path.dirname(fileURLToPath(import.meta.url));
 export function openStore(filename=':memory:'){
  const db=new DatabaseSync(filename);db.exec('PRAGMA foreign_keys=ON;PRAGMA journal_mode=WAL;PRAGMA synchronous=FULL;');
@@ -25,20 +26,34 @@ export function localServer(core,options={}){
  const types={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.mp4':'video/mp4','.webmanifest':'application/manifest+json'};
  return http.createServer(async(req,res)=>{
   try{
-   if(publicOrigin?req.headers.host!==publicOrigin.host:!/^(127\.0\.0\.1|localhost)(:\d+)?$/.test(req.headers.host||'')){res.writeHead(403);res.end();return;}
-   const url=(publicOrigin?publicOrigin.origin:'http://'+req.headers.host)+req.url,p=new URL(url).pathname;
+   if(options.resolveTenant&&req.url==='/_ready'&&req.method==='GET'){res.writeHead(200,{'Content-Type':'text/plain','Cache-Control':'no-store'});res.end('ready');return;}
+   const tenant=options.resolveTenant?.(req.headers.host);
+   if(options.resolveTenant&&!tenant){res.writeHead(421,{'Cache-Control':'no-store'});res.end('Unknown tenant');return;}
+   if(!options.resolveTenant&&(publicOrigin?req.headers.host!==publicOrigin.host:!/^(127\.0\.0\.1|localhost)(:\d+)?$/.test(req.headers.host||''))){res.writeHead(403);res.end();return;}
+   if(!req.url?.startsWith('/')||req.url.startsWith('//')){res.writeHead(400);res.end();return;}
+   const url=(tenant?.origin||publicOrigin?.origin||'http://'+req.headers.host)+req.url,p=new URL(url).pathname;
    if(['GET','HEAD'].includes(req.method)&&p==='/casino-floor'&&options.assetsDir){res.writeHead(308,{Location:'/casino-floor/'});res.end();return;}
    if(['GET','HEAD'].includes(req.method)&&Object.hasOwn(assets,p)){
-    const f=path.join(root,assets[p]),size=fs.statSync(f).size,ext=path.extname(f);const headers={...SECURITY,'Content-Type':types[ext],'Content-Length':size,'Cache-Control':'no-cache'};
+    const f=path.join(root,assets[p]),size=fs.statSync(f).size,ext=path.extname(f);const headers={...SECURITY,'Content-Type':types[ext],'Content-Length':size,'Cache-Control':assetCacheControl(p,200)};
     const policy=sitePagePolicy(siteAssetPath(p));if(policy)headers['Content-Security-Policy']=policy;
     let start=0,end=size-1,status=200;const range=req.headers.range;
     if(ext==='.mp4'){headers['Accept-Ranges']='bytes';if(range){const m=/^bytes=(\d*)-(\d*)$/.exec(range);if(!m||(!m[1]&&!m[2])){res.writeHead(416,{'Content-Range':'bytes */'+size});res.end();return;}if(!m[1])start=Math.max(0,size-Number(m[2]));else{start=Number(m[1]);if(m[2])end=Math.min(end,Number(m[2]))}if(!Number.isSafeInteger(start)||!Number.isSafeInteger(end)||start<0||start>end||start>=size){res.writeHead(416,{'Content-Range':'bytes */'+size});res.end();return;}headers['Content-Range']='bytes '+start+'-'+end+'/'+size;headers['Content-Length']=end-start+1;status=206}}
     res.writeHead(status,headers);if(req.method==='HEAD')res.end();else fs.createReadStream(f,{start,end}).pipe(res);return;
    }
    const headers=new Headers();for(const [k,v] of Object.entries(req.headers))if(v)headers.set(k,String(v));
+   if(options.resolveTenant){
+    headers.delete('CF-Connecting-IP');
+    // In the private AWS deployment only, ALB append mode writes the
+    // immediate client address at the end of XFF. Never trust a client-
+    // supplied Cloudflare header or the spoofable earlier XFF entries.
+    if(options.trustAlb){
+      const last=String(req.headers['x-forwarded-for']||'').split(',').at(-1).trim();
+      if(isIP(last))headers.set('CF-Connecting-IP',last);
+    }
+   }
    const chunks=[];let n=0;for await(const c of req){n+=c.length;if(n>8192){res.writeHead(413);res.end();return;}chunks.push(c);}
    const body=chunks.length?Buffer.concat(chunks):undefined;
-   const r=await core.fetch(new Request(url,{method:req.method,headers,body}));res.writeHead(r.status,Object.fromEntries(r.headers));res.end(Buffer.from(await r.arrayBuffer()));
+   const r=await (tenant?.core||core).fetch(new Request(url,{method:req.method,headers,body}));res.writeHead(r.status,Object.fromEntries(r.headers));res.end(Buffer.from(await r.arrayBuffer()));
   }catch(e){console.error(e);if(!res.headersSent)res.writeHead(500);res.end();}
  });
 }

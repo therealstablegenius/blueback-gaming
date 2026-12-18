@@ -33,3 +33,13 @@ upload. Never run it against an unrelated account or conflicting
 migration. Verify health, account creation, a two-player room on separate
 devices, all asset routes, and Oriole/player receipts after deployment.
 No CI credential, remote deployment or live verification is asserted.
+
+## SaaS / AWS release profiles
+See deploy/cloudflare/README.md and aws/README.md for separate targets.
+Cloudflare production resolves exact allowlisted tenant hostnames and
+preserves the primary database identity. Scoped TENANT_SECRETS must be
+provisioned for admin/Oracle; legacy environment credentials are not shared.
+The managed build disables model-driven narration until its audit is closed.
+The AWS container runs the same backend using independent per-tenant SQLite
+databases; the single-writer pilot template is not HA and creates costs only
+if an authorized operator actually deploys it. Run npm run verify:saas.

@@ -9,9 +9,30 @@
     "html_handling": "none"
   },
   "durable_objects": {
-    "bindings": [{ "name": "MACHINE", "class_name": "Machine" }]
+    "bindings": [
+      {
+        "name": "MACHINE",
+        "class_name": "Machine"
+      }
+    ]
   },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Machine"] }],
-  "vars": { "MODE": "DEMO_ONLY" },
-  "routes": [{ "pattern": "bluebackgaming.com", "custom_domain": true }]
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": [
+        "Machine"
+      ]
+    }
+  ],
+  "vars": {
+    "MODE": "DEMO_ONLY",
+    "TENANT_HOSTS": "{\"bluebackgaming.com\":\"blueback\"}",
+    "SAAS_REQUIRED": "true"
+  },
+  "routes": [
+    {
+      "pattern": "bluebackgaming.com",
+      "custom_domain": true
+    }
+  ]
 }

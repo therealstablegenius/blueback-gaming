@@ -1,0 +1,22 @@
+services:
+  casino:
+    build:
+      context: ..
+      dockerfile: aws/Dockerfile
+    environment:
+      DEPLOYMENT_ID: aws-dev
+      TENANT_HOSTS: '{"dev.blueback.test":"blueback-dev","second.blueback.test":"second-dev"}'
+      MODE: DEMO_ONLY
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - dev_data:/var/lib/blueback
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+volumes:
+  dev_data:

@@ -8,7 +8,7 @@ const MODE='DEMO_ONLY', MAX=1000000000, MIN_CASHOUT=500, MIN_ADD=1, MAX_ADD=1000
 // All machine-fund buckets use integer hundredths of a demonstration credit.
 const INITIAL_RESERVE=500000, OPERATIONAL_RATE=8, PROGRESSIVE_RATE=PROGRESSIVE_POLICY.ratePercent;
 const ORACLE_ACCOUNT="blueback-gaming:peer-progressive:demo-v1";
-export type OracleConfig={readKey?:string,signingKey?:string,peerWalletAddress?:string};
+export type OracleConfig={readKey?:string,signingKey?:string,peerWalletAddress?:string;account?:string};
 const strong=(v:unknown):v is string=>typeof v==="string"&&v.length>=32&&v.length<=512;
 const KEY=/^[A-Za-z0-9_-]{16,128}$/;
 const SEED=/^[0-9a-f]{64}$/;
@@ -33,9 +33,10 @@ export const SECURITY={'Cache-Control':'no-store','X-Content-Type-Options':'nosn
 function reply(data:any,status=200,headers:Record<string,string>={}){return new Response(JSON.stringify(data),{status,headers:{...SECURITY,'Content-Type':'application/json; charset=utf-8',...headers}});}
 
 export class MachineCore{
- db:Store; adminKey:string|undefined; oracle:OracleConfig; casino:Casino;
+ db:Store; adminKey:string|undefined; oracle:OracleConfig; oracleAccount:string; casino:Casino;
  constructor(db:Store,adminKey?:string,oracle:OracleConfig={}){
   this.db=db;this.adminKey=typeof adminKey==='string'&&adminKey.length>=32?adminKey:undefined;
+  this.oracleAccount=oracle.account||ORACLE_ACCOUNT;
   this.oracle={...oracle};
   if(!strong(oracle.readKey)||!strong(oracle.signingKey)||oracle.readKey===oracle.signingKey||oracle.readKey===adminKey||oracle.signingKey===adminKey)this.oracle={};
   if(oracle.peerWalletAddress&&(!/^0x[0-9a-fA-F]{40}$/.test(oracle.peerWalletAddress)||/^0x0{40}$/i.test(oracle.peerWalletAddress)))throw new Error('Invalid Oracle Peer wallet address');
@@ -173,7 +174,7 @@ export class MachineCore{
    if(outcome.totalWin)balance=this.move(id,spinId,'WIN',outcome.totalWin,0);
    if(progressiveWin)balance=this.move(id,spinId,'PROGRESSIVE_WIN',progressiveWin,0);
    this.db.exec('UPDATE commitments SET used=1 WHERE id=?',c.id);
-   return this.remember(id,'SPIN',k,payload,{mode:MODE,game,spinId,commitmentId:c.id,...outcome,progressiveWin,totalAward,oracle:{account:ORACLE_ACCOUNT,seq:oracleSeq,poolBeforeHundredths:progressiveBefore,contributionHundredths:progressive,awardHundredths:award,poolAfterHundredths:progressiveAfter},...balance});
+   return this.remember(id,'SPIN',k,payload,{mode:MODE,game,spinId,commitmentId:c.id,...outcome,progressiveWin,totalAward,oracle:{account:this.oracleAccount,seq:oracleSeq,poolBeforeHundredths:progressiveBefore,contributionHundredths:progressive,awardHundredths:award,poolAfterHundredths:progressiveAfter},...balance});
   });
  }
  add(id:string,k:string,amount:number){
@@ -278,7 +279,7 @@ export class MachineCore{
    return {head,rows,poolHundredths:funds.progressive,auditPassed:this.audit()};
   });
   const peerWalletFingerprint=peerWalletAddress?await sha256('base:'+peerWalletAddress.toLowerCase()):null;
-  const payload=JSON.stringify({version:'oracle-feed-v1',mode:MODE,account:ORACLE_ACCOUNT,peerWalletFingerprint,nonce,issuedAt:NOW(),after,policy:PROGRESSIVE_POLICY,...snapshot});
+  const payload=JSON.stringify({version:'oracle-feed-v1',mode:MODE,account:this.oracleAccount,peerWalletFingerprint,nonce,issuedAt:NOW(),after,policy:PROGRESSIVE_POLICY,...snapshot});
   const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(signingKey!),{name:'HMAC',hash:'SHA-256'},false,['sign']);
   const signature=hex(await crypto.subtle.sign('HMAC',key,new TextEncoder().encode(payload)));
   return reply({payload,signature,algorithm:'HMAC-SHA256'});
@@ -301,7 +302,7 @@ export class MachineCore{
   if(req.method==='PUT'&&path==='/api/admin/settings')return reply(this.saveSettings(idem(req),await readBody(req)));
   if(req.method==='GET'&&path==='/api/admin/status'){
    const f=this.one('SELECT * FROM machine_funds WHERE id=1'),events=this.one('SELECT COUNT(*) AS n,COALESCE(SUM(contribution_hundredths),0) AS contributed,COALESCE(SUM(award_hundredths),0) AS awarded FROM oracle_journal');
-   return reply({mode:MODE,configuration:this.settings(),vaults:f,auditPassed:this.audit(),baseMath:MATH,allocation:{operator:8,prize:91,oracle:1},oracle:{account:ORACLE_ACCOUNT,readFeedConfigured:Boolean(this.oracle.readKey),peerWalletConfigured:Boolean(this.oracle.peerWalletAddress),walletConnectionVerified:false,realMoneyTransferred:false,observer:this.one('SELECT seq,observed,status,axiom0 AS axiom0Reachability,ollama AS ollamaReachability FROM oracle_observer WHERE id=1')||null,...events},payoutsPending:this.one("SELECT COUNT(*) AS n FROM payouts WHERE status='PENDING_SIMULATION'").n,changes:this.db.exec('SELECT revision,changed FROM settings_journal ORDER BY revision DESC LIMIT 10')});
+   return reply({mode:MODE,configuration:this.settings(),vaults:f,auditPassed:this.audit(),baseMath:MATH,allocation:{operator:8,prize:91,oracle:1},oracle:{account:this.oracleAccount,readFeedConfigured:Boolean(this.oracle.readKey),peerWalletConfigured:Boolean(this.oracle.peerWalletAddress),walletConnectionVerified:false,realMoneyTransferred:false,observer:this.one('SELECT seq,observed,status,axiom0 AS axiom0Reachability,ollama AS ollamaReachability FROM oracle_observer WHERE id=1')||null,...events},payoutsPending:this.one("SELECT COUNT(*) AS n FROM payouts WHERE status='PENDING_SIMULATION'").n,changes:this.db.exec('SELECT revision,changed FROM settings_journal ORDER BY revision DESC LIMIT 10')});
   }
   if(req.method==='GET'&&path==='/api/admin/audit')return reply({mode:MODE,vaults:this.one('SELECT * FROM machine_funds WHERE id=1'),sweptHundredths:this.one('SELECT COALESCE(SUM(amount),0) AS n FROM operator_sweeps').n,auditPassed:this.audit()});
   if(req.method==='POST'&&path==='/api/admin/sweep-rake'){
@@ -332,7 +333,7 @@ export class MachineCore{
    if(['/create-checkout-session','/webhook','/deposit','/live/payout'].includes(path))return reply({mode:MODE,error:'Live money and provider callbacks disabled'},503);
    const id=await this.sessionId(req);ensure(id,401,'Session required');this.limit('account:'+id,120);this.settleDue();
    if(req.method==='GET'&&path==='/balance'){const a=this.account(id!);return reply({mode:MODE,availableCredits:a.available,reservedCredits:a.reserved,wallet:'demo-wallet-'+id!.slice(-8),redeemable:false});}
-   if(req.method==='GET'&&path==='/machine-math'){const f=this.one('SELECT * FROM machine_funds WHERE id=1');return reply({mode:MODE,operationalHundredths:f.operational,prizeHundredths:f.prize,progressiveHundredths:f.progressive,wageredHundredths:f.wagered,paidHundredths:f.paid,observedRTP:f.wagered?f.paid/f.wagered:null,operationalRate:0.08,progressiveRate:PROGRESSIVE_RATE/100,progressiveAwardConfigured:true,oracleAccount:ORACLE_ACCOUNT,oracleWalletConfigured:Boolean(this.oracle.peerWalletAddress),progressivePolicy:PROGRESSIVE_POLICY});}
+   if(req.method==='GET'&&path==='/machine-math'){const f=this.one('SELECT * FROM machine_funds WHERE id=1');return reply({mode:MODE,operationalHundredths:f.operational,prizeHundredths:f.prize,progressiveHundredths:f.progressive,wageredHundredths:f.wagered,paidHundredths:f.paid,observedRTP:f.wagered?f.paid/f.wagered:null,operationalRate:0.08,progressiveRate:PROGRESSIVE_RATE/100,progressiveAwardConfigured:true,oracleAccount:this.oracleAccount,oracleWalletConfigured:Boolean(this.oracle.peerWalletAddress),progressivePolicy:PROGRESSIVE_POLICY});}
    if(req.method==='GET'&&path==='/game-rules'){return reply({mode:MODE,rules:RULES,math:MATH,rulesHashes:{classic:await rulesHash('classic'),single:await rulesHash('single'),five:await rulesHash('five')}});}
    if(req.method==='GET'&&path==='/payouts')return reply({mode:MODE,payouts:this.db.exec('SELECT id,amount,status,created AS created_at,resolved AS resolved_at FROM payouts WHERE account=? ORDER BY created DESC,rowid DESC LIMIT 20',id)});
    if(req.method==='GET'&&path==='/activity')return reply({mode:MODE,activity:this.db.exec('SELECT kind AS category,available_delta AS delta_available,created AS created_at FROM ledger WHERE account=? ORDER BY seq DESC LIMIT 20',id)});

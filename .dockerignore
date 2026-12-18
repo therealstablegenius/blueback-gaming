@@ -1,0 +1,10 @@
+.git
+.codex
+**/.env
+**/*.env
+**/.dev.vars
+**/node_modules
+**/data
+**/*.sqlite*
+**/oracle-data
+dist-casino
