@@ -9,3 +9,6 @@
 ## Decisions Log
 - 2026-12-18: Data points used as design map; extraction mechanics inverted, not shipped.
 - Bonus: 8 free spins at 2x, no retrigger. Progressive: 1% of paid bets, seed 1,000.
+
+- 2026-12-18 — Cabinet upgrade: In Progress; bounded to presentation, honest last-settled receipts, mobile accessibility and regression verification. Existing math and settlement invariants unchanged.
+- 2026-12-18 — Cabinet upgrade complete locally for review. 12/12 engine tests passed including 300k spin simulation; receipt checks passed in root test-slot-receipts.mjs. Rebuilt single-file HTML; pending release approval.

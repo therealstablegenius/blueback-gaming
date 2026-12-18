@@ -102,7 +102,23 @@
     wrap.appendChild(note);
   }
 
+  function receiptValues(cost, returned) {
+    const net = returned - cost;
+    const kind = net > 0 ? 'Net win' : net < 0 ? (returned > 0 ? 'Partial return · net loss' : 'Net loss') : cost === 0 ? 'Free spin · no return' : 'Push · net zero';
+    return { cost, returned, net, kind: cost === 0 && returned > 0 ? 'Free spin · net win' : kind };
+  }
+  function renderReceipt(cost, returned) {
+    const r = cost === undefined ? null : receiptValues(cost, returned);
+    const show = n => n.toLocaleString('en-US');
+    $('receipt-kind').textContent = r ? r.kind : 'No spin recorded';
+    $('receipt-cost').textContent = r ? show(r.cost) : '—';
+    $('receipt-return').textContent = r ? show(r.returned) : '—';
+    $('receipt-net').textContent = r ? (r.net > 0 ? '+' : r.net < 0 ? '−' : '') + show(Math.abs(r.net)) : '—';
+    $('receipt-net').dataset.outcome = !r || r.net === 0 ? 'neutral' : r.net > 0 ? 'positive' : 'negative';
+  }
+
   function newSession() {
+    renderReceipt();
     floor = new F.CasinoFloor({ startingBalance: START_BALANCE });
     spins = 0;
     ended = false;
@@ -152,6 +168,7 @@
     }
     spinning = true;
     $('spinBtn').disabled = true;
+    document.querySelectorAll('.chip').forEach((chip) => { chip.disabled = true; });
     const seq = ++ezSeq;
     resetProof();
     const netEl = $('netResult');
@@ -173,7 +190,7 @@
       }, 90);
       blip(520, 0.08);
       netEl.textContent = 'Committed. The outcome is already fixed — and provably so. Revealing…';
-      await delay(850);
+      await delay(window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 850);
       clearInterval(cycler);
 
       // 2-4 REVEAL -> VERDICT -> SETTLE/REFUSE, through the real gate.
@@ -192,8 +209,10 @@
         ' · Ed25519 signature ' + result.verdict.signature.slice(0, 16) + '… (sandbox key)', true);
 
       if (result.settled) {
+        const settledBet = result.record.payload.bet;
+        renderReceipt(settledBet, result.payout);
         const cls = result.record.payload.classification;
-        proofStep('proofSettle', 'paid ' + result.payout + ' on bet ' + bet + ' · balance ' + result.balance, true);
+        proofStep('proofSettle', 'paid ' + result.payout + ' on bet ' + settledBet + ' · balance ' + result.balance, true);
         if (cls === 'net-win') { blip(880, 0.18);
           netEl.className = 'net-result win';
           netEl.textContent = 'Net win: +' + result.net + ' play credits.';
@@ -201,11 +220,11 @@
           netEl.textContent = 'Push: exactly your bet back. Net zero.';
         } else if (cls === 'partial-return-net-loss') {
           netEl.className = 'net-result loss';
-          netEl.textContent = 'Partial return: ' + result.payout + ' back on a ' + bet +
+          netEl.textContent = 'Partial return: ' + result.payout + ' back on a ' + settledBet +
             ' bet — that is a net loss of ' + (-result.net) + ', labeled as one.';
         } else {
           netEl.className = 'net-result loss';
-          netEl.textContent = 'No return. Net loss of ' + bet + ' play credits.';
+          netEl.textContent = 'No return. Net loss of ' + settledBet + ' play credits.';
         }
         const line = F.narrate(result.record.payload);
         if (line.spoken && seq === ezSeq) setText('ezLine', line.line);
@@ -242,6 +261,7 @@
       netEl.textContent = 'Spin refused before commit: ' + err.message;
     } finally {
       spinning = false;
+      document.querySelectorAll('.chip').forEach((chip) => { chip.disabled = false; });
       if (!ended && $('realityCheck').hidden) $('spinBtn').disabled = false;
     }
   }
@@ -265,6 +285,7 @@
 
   document.querySelectorAll('.chip').forEach((chip) => {
     chip.addEventListener('click', () => {
+      if (spinning || ended) return;
       document.querySelectorAll('.chip').forEach((c) => {
         c.classList.remove('selected');
         c.removeAttribute('aria-pressed');

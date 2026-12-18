@@ -6,3 +6,6 @@
 ## in-page verifier, expanded guardrails w/ adversarial tests, generated RTP
 ## labels (94.4-95.8%), endpoint validation + abort + in-module per-browser
 ## rate cap, CSP, honest invariant-audit naming. 17/17 tests.
+
+- 2026-12-18 — Cabinet upgrade: In Progress; bounded to presentation, honest last-settled receipts, mobile accessibility and regression verification. Existing math and settlement invariants unchanged.
+- 2026-12-18 — Cabinet upgrade complete locally for review. 17/17 engine tests passed; five cabinet receipt paths tested by root test-slot-receipts.mjs. Rebuilt single-file HTML. Pending release approval.

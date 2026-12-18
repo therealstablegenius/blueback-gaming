@@ -116,6 +116,27 @@
     .coins i{animation:fall 1.7s ease-in forwards}
     @keyframes fall{to{transform:translateY(108dvh) rotate(540deg);opacity:.25}}
   }
+
+/* Cabinet receipt: actual credits, never preview or simulated animations. */
+.spin-receipt { margin: 12px 0 16px; min-width: 0; padding: 12px 14px;
+  border: 1px solid var(--receipt-accent, #8e794c); border-radius: 12px;
+  background: linear-gradient(145deg,#151d2d,#090e17); color: #f5f7fb;
+  box-shadow: inset 0 1px 0 #ffffff12, 0 4px 12px #0003; }
+.receipt-label { display: flex; flex-wrap: wrap; gap: 4px 12px; justify-content: space-between;
+  align-items: baseline; font-size: 11px; font-weight: 700; letter-spacing: .08em; color:#cbd5e1; }
+.receipt-label span { color: #f5f7fb; text-transform: none; letter-spacing: 0; font-size: 12px; }
+.spin-receipt dl { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; margin: 9px 0 0; }
+.spin-receipt dl div { min-width:0; padding: 0 8px; border-inline-start: 1px solid #ffffff20; }
+.spin-receipt dl div:first-child { border: 0; padding-inline-start: 0; }
+.spin-receipt dt { font-size: 12px; color: #cbd5e1; }
+.spin-receipt dd { margin: 2px 0 0; font-size: clamp(15px, 3vw, 22px); font-weight: 800; font-variant-numeric: tabular-nums; overflow-wrap:anywhere; }
+.spin-receipt dd[data-outcome="negative"] { color:#ffb8ad; }
+.spin-receipt dd[data-outcome="positive"] { color:#a2efc7; }
+@media (max-width:360px) { .spin-receipt { padding: 9px; } .spin-receipt dl { gap: 4px; } .spin-receipt dl div { padding-inline: 4px; } }
+@media (prefers-reduced-motion:reduce) { .spin-receipt,.spin-receipt * { animation:none!important; transition:none!important; } }
+
+.spin-receipt { --receipt-accent:var(--theme-accent,#a18b57); }
+.grid { box-shadow: 0 6px 22px #0007; }
 </style>
 </head>
 <body>
@@ -169,6 +190,10 @@
         <div class="amt" id="pool">1,000</div></div>
       <div class="reelFrame"><div class="grid" id="grid" aria-label="Slot reels"></div></div>
       <div id="banner" aria-live="polite">Place your bet.</div>
+<section class="spin-receipt" aria-label="Last completed spin in play credits">
+  <div class="receipt-label">LAST COMPLETED SPIN <span id="receipt-kind">No spin recorded</span></div>
+  <dl><div><dt>Wager</dt><dd id="receipt-cost">—</dd></div><div><dt>Return</dt><dd id="receipt-return">—</dd></div><div><dt>Net</dt><dd id="receipt-net">—</dd></div></dl>
+</section>
       <div class="controls">
         <button id="spinBtn">SPIN</button>
         <button id="leverBtn" title="Pull the lever (starts the spin; outcome is drawn by the RNG)" aria-label="Pull the lever">🕹️</button>
@@ -1137,6 +1162,7 @@ function enterMachine(id){
     speak('reality');return;
   }
   machineId=id;
+  renderReceipt();
   var p=E.PROFILES[id];
   document.documentElement.style.setProperty('--theme-a',p.theme.a);
   document.documentElement.style.setProperty('--theme-b',p.theme.b);
@@ -1220,7 +1246,23 @@ function animate(p,grid){
     },200);
   });
 }
+function receiptValues(cost, returned) {
+  const net = returned - cost;
+  const kind = net > 0 ? 'Net win' : net < 0 ? (returned > 0 ? 'Partial return · net loss' : 'Net loss') : cost === 0 ? 'Free spin · no return' : 'Push · net zero';
+  return { cost, returned, net, kind: cost === 0 && returned > 0 ? 'Free spin · net win' : kind };
+}
+function renderReceipt(cost, returned) {
+  const r = cost === undefined ? null : receiptValues(cost, returned);
+  const show = n => n.toLocaleString('en-US');
+  $('receipt-kind').textContent = r ? r.kind : 'No spin recorded';
+  $('receipt-cost').textContent = r ? show(r.cost) : '—';
+  $('receipt-return').textContent = r ? show(r.returned) : '—';
+  $('receipt-net').textContent = r ? (r.net > 0 ? '+' : r.net < 0 ? '−' : '') + show(Math.abs(r.net)) : '—';
+  $('receipt-net').dataset.outcome = !r || r.net === 0 ? 'neutral' : r.net > 0 ? 'positive' : 'negative';
+}
+
 function showResult(p,result){
+  renderReceipt(result.cost,result.payout);
   var winCells={},scatterCells={};
   result.lineWins.forEach(function(w){
     for(var reel=0;reel<w.count;reel++)winCells[reel+','+E.LINES[w.line][reel]]=true;
@@ -1229,13 +1271,13 @@ function showResult(p,result){
     if(result.grid[reel][row]==='SCATTER')scatterCells[reel+','+row]=true;
   paintGrid(p,result.grid,winCells,scatterCells);
   var ctx=p.name+', bet '+result.bet+', returned '+result.payout;
-  if(result.jackpot){
+  if(result.jackpot && result.netThisSpin > 0){
     banner('🏆 PROGRESSIVE! +'+fmt(result.payout)+' credits','win');
     sfx.jackpot();coinBurst();speak('jackpot',ctx);
   }else if(result.freeSpinsAwarded>0){
-    banner('✦ BONUS: '+result.freeSpinsAwarded+' free spins at '+p.freeMultiplier+
-      '× — returned '+fmt(result.payout),'bonus');
-    sfx.bonus();coinBurst();speak('bonus',ctx);
+    banner('Bonus available: '+result.freeSpinsAwarded+' free spins at '+p.freeMultiplier+
+      '× · '+receiptValues(result.cost,result.payout).kind+' · returned '+fmt(result.payout),result.netThisSpin>0?'bonus':'partial');
+    if(result.netThisSpin>0){sfx.bonus();coinBurst();speak('bonus',ctx)}else{sfx.partial();}
   }else if(result.classification==='WIN'){
     banner('WIN +'+fmt(result.payout)+' · net '+signed(result.netThisSpin)+' this spin','win');
     if(result.payout>=result.bet*10){sfx.big();coinBurst();speak('bigwin',ctx)}
@@ -1326,7 +1368,7 @@ $('startBtn').addEventListener('click',function(){
       lossLimit:Number($('lossLimit').value),
       timeLimitMin:Number($('timeLimit').value),nowMs:Date.now()});
   }catch(e){banner(e.message,'loss');speak('reality');return}
-  records=[];paidSpins=0;autoLeft=0;startWall=Date.now();
+  renderReceipt();records=[];paidSpins=0;autoLeft=0;startWall=Date.now();
   ['startBalance','lossLimit','timeLimit'].forEach(function(id){$(id).disabled=true});
   $('startBtn').disabled=true;
   clearInterval(clockTimer);clockTimer=setInterval(tickClock,1000);tickClock();

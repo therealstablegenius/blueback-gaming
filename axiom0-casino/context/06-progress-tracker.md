@@ -120,3 +120,6 @@ Unit 03 per Howard's spec; it stays a recorded guardrail in
   Raspberry credit), first-person hallway with signed doors to
   Casino Floor / TV Lounge / ELI Studio, room hyperlinks pinned at
   top, deep-link hash routes. Spec specs/06-opening-hallway.md.
+
+- 2026-12-18 — Cabinet upgrade: In Progress; bounded to presentation, honest last-settled receipts, mobile accessibility and regression verification. Existing math and settlement invariants unchanged.
+- 2026-12-18 — Cabinet upgrade complete locally for review. 44/45 existing tests passed; sole failure is the pre-existing missing floor/hrm-opening.mp4 in the source tree. Deterministic demo verified (valid evidence SINGS, tampered evidence SILENT). Receipt now uses signed settlement bet, wager controls lock during settlement; reduced-motion reveal honors preference. Pending release approval.
