@@ -1,0 +1,21 @@
+[Unit]
+Description=Blueback AXIOM0 Esmeralda observer (demo ledger only)
+After=network-online.target
+Wants=network-online.target
+[Service]
+Type=simple
+User=blueback-oracle
+Group=blueback-oracle
+EnvironmentFile=/etc/blueback/observer.env
+WorkingDirectory=/var/lib/blueback-oracle
+ExecStart=/usr/bin/python3 /opt/blueback/oracle/esmeralda.py --db /var/lib/blueback-oracle/observer.sqlite
+Restart=on-failure
+RestartSec=15
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+StateDirectory=blueback-oracle
+UMask=0077
+[Install]
+WantedBy=multi-user.target

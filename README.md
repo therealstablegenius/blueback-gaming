@@ -2,6 +2,10 @@
 
 A touchscreen-capable digital slot cabinet. This package is **DEMO ONLY**. Credits are free, nonredeemable and do not represent currency or crypto. The application deliberately cannot accept or transfer real money; the separate Peer Pay adapters are reference code for a separately approved and audited live integration.
 
+## White-glove deployment
+
+Follow [deploy/DEPLOYMENT.md](deploy/DEPLOYMENT.md) for the guided Cloudflare installer, private secret bootstrap, post-deploy verification, phone/browser enrollment, Pi Zero WH systemd installation and Oracle oversight. The operator acceptance checklist is [deploy/ACCEPTANCE.md](deploy/ACCEPTANCE.md). Nothing deploys until the owner explicitly runs the guided deploy command and confirms.
+
 ## Start locally
 
 Install Node.js 24 or newer. Extract the package and run these commands in the `axiom-vlt` folder:
