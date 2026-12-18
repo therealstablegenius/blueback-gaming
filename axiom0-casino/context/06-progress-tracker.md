@@ -4,7 +4,7 @@ Source of truth. Update at every milestone.
 
 ## Current phase / active unit
 
-Phase: opening + hallway layout (Unit 06, Howard 2026-12-18). **Active unit: specs/03-rack-slots.md
+Phase: 777 play mode declutter (Howard 2026-12-18 03:49 CST: standard 777 slot, remove everything else while playing, same wall, game is the attraction). Math unchanged (classic seven/bell/bar/cherry/lemon already; exact RTP 93.74% enumerated), presentation reskinned; play mode hides masthead/host/graph/dealer/evidence/math/nav, proof behind menu, Oriole mini indicator stays, exit to hallway obvious. **Active unit: specs/03-rack-slots.md
 (Unit 03: Rack Slot Highlights & Liveblocks Presence Sync) — In
 Progress.** Local transport now; Liveblocks adapter stub pending
 Howard's key/go-ahead. Unit 04 (3D asset pipeline, spec truncated as

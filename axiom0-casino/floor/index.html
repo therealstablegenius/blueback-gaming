@@ -27,6 +27,7 @@
     <span class="nav-brand">Blueback Gaming Casino</span>
     <a class="room-tab" data-room="hallway" href="#/hallway">Hallway</a>
     <a class="room-tab selected" data-room="floor" href="#/floor" aria-current="page">Casino Floor</a>
+    <a class="room-tab" data-room="dominoes" href="#/dominoes">Dominoes</a>
     <a class="room-tab" data-room="tv" href="#/tv">TV Lounge</a>
     <a class="room-tab" data-room="studio" href="#/studio">ELI Studio</a>
     <a class="room-tab" data-room="walk" href="#/walk">Walkthrough</a>
@@ -53,6 +54,7 @@
   <p class="hallway-hint">Desktop: WASD or hold forward, pointer look to aim, click a door (or press E) to enter. Phone: drag to look, hold forward, tap a door. Top links jump straight to any room.</p>
   <div class="hallway-doors">
     <a class="hallway-door" href="#/floor"><span class="door-name">Casino Floor</span><span class="door-note">Oriole Classic · exact RTP 93.74%</span></a>
+    <a class="hallway-door" href="#/dominoes"><span class="door-name">Dominoes</span><span class="door-note">Double-six · Ezmerelda deals the trouble</span></a>
     <a class="hallway-door" href="#/tv"><span class="door-name">TV Lounge</span><span class="door-note">Blueback TV · Channel 2 default</span></a>
     <a class="hallway-door" href="#/studio"><span class="door-name">ELI Studio</span><span class="door-note">Recording studio · rack presence</span></a>
     <a class="hallway-door" href="#/walk"><span class="door-name">Walkthrough</span><span class="door-note">First-person · three rooms, one floor</span></a>
@@ -92,6 +94,17 @@
   </section>
 
   <div class="room" id="room-floor">
+  <div class="play-bar">
+    <a class="play-exit" href="#/hallway">← Hallway</a>
+    <span class="oriole-mini" id="orioleMini" role="status">🪶 Oriole watching</span>
+    <span class="cast-strip">
+      <img class="cast-dealer" id="castDealerImg" alt="Howard, your dealer">
+      <span class="cast-names"><strong>Howard</strong> deals · <strong class="ez-name">Ezmerelda</strong> hosts</span>
+      <span class="cast-ez" aria-hidden="true">E</span>
+    </span>
+    <button type="button" class="play-menu" id="soundBtn">Tap for sound</button>
+    <button type="button" class="play-menu" id="detailsBtn" aria-expanded="false">Proof &amp; details</button>
+  </div>
   <section class="oriole-card" aria-label="The Oriole, witness">
     <svg class="oriole" viewBox="0 0 120 90" role="img" aria-label="The Oriole">
       <path class="branch" d="M4 78 Q60 66 116 76" fill="none" stroke-width="4" stroke-linecap="round"/>
@@ -125,14 +138,18 @@
 
   <section class="cabinet" aria-label="Oriole Classic cabinet">
     <div class="cabinet-head">
-      <h2>Oriole Classic</h2>
+      <h2><span class="seven-marquee" aria-hidden="true">7 7 7</span> Oriole Classic</h2>
       <p class="rtp" id="rtpLabel">exact RTP 93.74% (enumerated, not simulated)</p>
     </div>
+    <div class="reel-window">
+    <div class="payline" aria-hidden="true"></div>
     <div class="reels" aria-live="polite">
       <div class="reel" id="reel0">—</div>
       <div class="reel" id="reel1">—</div>
       <div class="reel" id="reel2">—</div>
     </div>
+    </div>
+    <p class="payline-note">One payline · three of a kind, first-two pair, cherry on reel 1</p>
     <p class="net-result" id="netResult">Set your limits, pick a bet, spin. The proof happens in the open, in order, every spin.</p>
     <ol class="proof" aria-label="Proof steps">
       <li><span class="proof-name">Commit</span><span class="proof-value" id="proofCommit">seed hash sealed before the bet is live</span></li>
@@ -199,6 +216,35 @@
   </section>
 
 
+  </div>
+
+  <div class="room" id="room-dominoes" hidden>
+  <section class="dominoes" aria-label="Dominoes table">
+    <div class="play-bar">
+      <a class="play-exit" href="#/hallway">← Hallway</a>
+      <span class="cast-strip">
+        <img class="cast-dealer" id="castDealerImg2" alt="Howard, your dealer">
+        <span class="cast-names"><strong>Howard</strong> deals · <strong class="ez-name">Ezmerelda</strong> hosts</span>
+        <span class="cast-ez" aria-hidden="true">E</span>
+      </span>
+    </div>
+    <h2 class="dom-title">Dominoes</h2>
+    <p class="dom-rules">Standard double-six · 7 tiles each · match either open end · draw if stuck · lowest pips wins a blocked board. Play credits pride only — not playing for cash. Your opponent is Ezmerelda, the house AI — no fake people at this table.</p>
+    <p class="ezmerelda dom-ez-line"><span class="ez-name">Ezmerelda</span> <span id="domEz"></span></p>
+    <p class="dom-status" id="domStatus" aria-live="polite"></p>
+    <p class="dom-ends" id="domEnds"></p>
+    <div class="dom-board" id="domBoard" aria-label="Domino board"></div>
+    <div class="dom-endpick" id="domEndPick" hidden>
+      <button type="button" id="domLeft">Play left end</button>
+      <button type="button" id="domRight">Play right end</button>
+    </div>
+    <p class="dom-counts" id="domCounts"></p>
+    <div class="dom-hand" id="domHand" aria-label="Your hand"></div>
+    <div class="row">
+      <button type="button" class="ghost" id="domDraw">Draw from boneyard</button>
+      <button type="button" class="spin small" id="domNew">New game</button>
+    </div>
+  </section>
   </div>
 
   <div class="room" id="room-tv" hidden>
@@ -301,6 +347,7 @@
 <script src="tv.js"></script>
 <script src="rack.js"></script>
 <script src="dealer-portrait.js"></script>
+<script src="dominoes.js"></script>
 <script src="rooms.js"></script>
 <script src="opening.js"></script>
 <script type="module" src="walk.js"></script>

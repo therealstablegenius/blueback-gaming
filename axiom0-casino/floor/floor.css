@@ -569,3 +569,129 @@ button, .chip, .ghost, .hallway-controls button, .opening-btn {
 .opening-btn.primary { background: rgba(47,111,180,.35); color: #f3f7ff; border-color: #83baff; }
 .host-bar { background: linear-gradient(90deg, rgba(47,111,180,.22), rgba(16,27,46,.9)); border-color: #283754; }
 .rtp { color: #83baff; }
+
+/* 777 play mode (Howard 2026-12-18): standard classic 777 slot,
+   game is the attraction. Same wall, everything else removed while
+   playing; proof/evidence/math behind one menu. */
+.play-bar {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.play-exit {
+  min-height: 48px; display: inline-flex; align-items: center;
+  padding: 8px 16px; border-radius: 999px; text-decoration: none;
+  background: rgba(47,111,180,.35); border: 1px solid #83baff;
+  color: #f3f7ff; font-weight: 800;
+}
+.oriole-mini { color: #ffd166; font-weight: 700; font-size: .9rem; margin-right: auto; }
+.play-menu {
+  min-height: 48px; padding: 8px 14px; font-weight: 700;
+  background: rgba(16,27,46,.8); color: #bac9e1; border: 1px solid #283754;
+}
+body[data-room="floor"]:not(.show-details) .rooms-nav,
+body[data-room="floor"]:not(.show-details) .masthead,
+body[data-room="floor"]:not(.show-details) .host-bar,
+body[data-room="floor"]:not(.show-details) .room-graph,
+body[data-room="floor"]:not(.show-details) .oriole-card,
+body[data-room="floor"]:not(.show-details) .dealer-card,
+body[data-room="floor"]:not(.show-details) .evidence,
+body[data-room="floor"]:not(.show-details) .math,
+body[data-room="floor"]:not(.show-details) .honesty,
+body[data-room="floor"]:not(.show-details) .proof,
+body[data-room="floor"]:not(.show-details) .ezmerelda { display: none; }
+body[data-room="floor"]:not(.show-details) .floor { padding-top: 10px; }
+.seven-marquee {
+  color: #ff3b30; font-size: 1.5rem; letter-spacing: .18em;
+  text-shadow: 0 0 14px rgba(255,59,48,.65), 0 2px 0 #7a0d08;
+  margin-right: 8px; vertical-align: -2px;
+}
+.cabinet {
+  border: 2px solid rgba(255,209,102,.55);
+  box-shadow: 0 0 0 1px rgba(131,186,255,.25), 0 24px 60px rgba(0,0,0,.5),
+    inset 0 1px 0 rgba(255,209,102,.35);
+}
+.reel-window { position: relative; }
+.payline {
+  position: absolute; left: -4px; right: -4px; top: 50%; height: 3px;
+  transform: translateY(-50%); z-index: 2; pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(255,59,48,.85) 12%, rgba(255,59,48,.85) 88%, transparent);
+  border-radius: 2px;
+}
+.payline-note { margin: 0 0 10px; text-align: center; color: #bac9e1; font-size: .85rem; }
+.reels { gap: 8px; }
+.reel {
+  min-height: 132px; font-size: 3.4rem; border-radius: 16px;
+  background: linear-gradient(180deg, #fffdf4, #f7f2e4 55%, #e9dfc8);
+  box-shadow: inset 0 10px 18px rgba(0,0,0,.22), inset 0 -10px 18px rgba(0,0,0,.18);
+}
+.reel.sym-seven { color: #ff3b30; font-size: 4.6rem; text-shadow: 0 3px 0 #7a0d08, 0 0 22px rgba(255,59,48,.45); }
+.reel.sym-bar { color: #10131c; font-size: 2rem; letter-spacing: .1em; }
+.reel.spinning { opacity: .85; filter: blur(1.5px); }
+.spin { min-height: 68px; font-size: 1.35rem; letter-spacing: .06em; text-transform: uppercase; }
+@media (max-width: 390px) {
+  .reel { min-height: 112px; font-size: 2.9rem; }
+  .reel.sym-seven { font-size: 3.9rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reel.spinning { filter: none; }
+}
+
+/* Cast strip + dominoes (Howard 2026-12-18): Howard's face as dealer
+   and Ezmerelda seen hosting, nobody else. Compact during play. */
+.cast-strip { display: inline-flex; align-items: center; gap: 10px; }
+.cast-dealer {
+  width: 72px; height: 72px; border-radius: 50%; object-fit: cover;
+  border: 3px solid #ffd166; box-shadow: 0 6px 20px rgba(0,0,0,.45);
+  background: #241a38;
+}
+.cast-names { font-size: .95rem; color: #f3f7ff; }
+.cast-ez {
+  width: 56px; height: 56px; border-radius: 50%; flex: 0 0 56px;
+  display: inline-flex; align-items: center; justify-content: center;
+  font-weight: 900; font-size: 1.5rem; color: #fff;
+  background: radial-gradient(circle at 35% 30%, #ff9ecf, #c2187a 72%);
+  border: 3px solid #ffd166; box-shadow: 0 6px 20px rgba(0,0,0,.45);
+}
+.dominoes { border: 2px solid rgba(255,209,102,.45); }
+.dom-title { font-size: 1.5rem; text-align: center; margin: 4px 0; }
+.dom-rules { color: #bac9e1; font-size: .9rem; text-align: center; margin: 0 0 10px; }
+.dom-ez-line { margin-bottom: 8px; }
+.dom-status { font-weight: 800; text-align: center; min-height: 1.4em; margin: 4px 0; }
+.dom-ends { text-align: center; color: #83baff; font-weight: 700; margin: 0 0 6px; min-height: 1.2em; }
+.dom-board {
+  display: flex; flex-wrap: wrap; gap: 6px; justify-content: center;
+  align-items: center; min-height: 92px; padding: 14px 10px;
+  background: radial-gradient(ellipse at center, #14532d 0%, #0b3d20 75%);
+  border: 2px solid #b8860b; border-radius: 18px; margin-bottom: 10px;
+}
+.dom-empty { color: #c9e7d4; font-weight: 700; }
+.dom-tile {
+  display: inline-flex; align-items: stretch; gap: 0;
+  background: linear-gradient(180deg, #fffdf4, #efe6cf);
+  border: 2px solid #8a7a52; border-radius: 10px; padding: 6px 4px;
+  box-shadow: 0 4px 10px rgba(0,0,0,.35);
+}
+.dom-half {
+  width: 34px; min-height: 44px; display: grid;
+  grid-template-columns: 1fr 1fr; place-items: center; color: #8a7a52;
+}
+.dom-pip { width: 9px; height: 9px; border-radius: 50%; background: #191c28; }
+.dom-div { width: 2px; background: #8a7a52; margin: 2px 3px; }
+.dom-tile.on-board { transform: scale(.92); }
+.dom-tile.double { outline: 2px solid #ffd166; }
+.dom-hand { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin: 10px 0 14px; }
+.dom-tile.in-hand { min-height: 72px; cursor: pointer; }
+.dom-tile.in-hand.playable { border-color: #83baff; box-shadow: 0 0 0 2px rgba(131,186,255,.55), 0 8px 18px rgba(0,0,0,.4); }
+.dom-tile.in-hand.dim { opacity: .45; }
+.dom-tile.in-hand.selected { outline: 3px solid #ffd166; transform: translateY(-6px); }
+.dom-counts { text-align: center; color: #bac9e1; font-weight: 700; margin: 0; }
+.dom-endpick { display: flex; gap: 10px; justify-content: center; margin-bottom: 10px; }
+.dom-endpick[hidden] { display: none; }
+.dom-endpick button { min-height: 52px; padding: 8px 18px; font-weight: 800;
+  background: rgba(47,111,180,.35); color: #f3f7ff; border: 1px solid #83baff; }
+.rooms-nav { grid-template-columns: repeat(6, minmax(0,1fr)); }
+@media (max-width: 390px) {
+  .cast-dealer { width: 64px; height: 64px; }
+  .cast-ez { width: 50px; height: 50px; flex-basis: 50px; }
+  .dom-half { width: 30px; }
+}

@@ -25,6 +25,10 @@
       'Howard deals, AXIOM0 proves, I host. Everybody has a job and nobody fudges theirs.',
       'The math is on the cabinet face, darling. Published, enumerated, no fine print.',
     ],
+    dominoes: [
+      'Dominoes, darling — Howard deals, I cause trouble, the tiles tell the truth.',
+      'Double-six, no mercy, all charm. Sit down, handsome.',
+    ],
     tv: [
       'The lounge! Channel 2 by default, the way Howard likes it. Tap for sound, the picture is already talking.',
       'Council, committees, Kansas City pictures — ambience with a civic record. My favorite kind.',
@@ -58,7 +62,7 @@
 
   function showRoom(room) {
     currentRoom = room;
-    ['floor', 'tv', 'studio', 'walk'].forEach((r) => {
+    ['floor', 'dominoes', 'tv', 'studio', 'walk'].forEach((r) => {
       $('room-' + r).hidden = r !== room;
     });
     document.querySelectorAll('.room-tab').forEach((tab) => {
@@ -190,7 +194,11 @@
     if (window.Axiom0Rooms) window.Axiom0Rooms.refreshEdges();
   });
 
-  if (window.Axiom0DealerPortrait) $('dealerImg').src = window.Axiom0DealerPortrait;
+  if (window.Axiom0DealerPortrait) {
+      $('dealerImg').src = window.Axiom0DealerPortrait;
+      const c1 = $('castDealerImg'); if (c1) c1.src = window.Axiom0DealerPortrait;
+      const c2 = $('castDealerImg2'); if (c2) c2.src = window.Axiom0DealerPortrait;
+    }
   // ---------- Rack (Howard's RackSlot spec) + signal edges ----------
   const Rack = window.Axiom0Rack;
   const rackSlots = Rack ? Rack.casinoRack() : [];

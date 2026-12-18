@@ -506,3 +506,42 @@ test('opening video, first-person hallway, top room hyperlinks', () => {
   assert.match(html, /Not playing for cash/);
   assert.match(html, /93\.74%/);
 });
+
+test('777 play mode: classic cabinet, decluttered, exit + proof menu', () => {
+  const fs = require('fs'); const path = require('path');
+  const html = fs.readFileSync(path.join(__dirname, '..', 'floor', 'index.html'), 'utf8');
+  const css = fs.readFileSync(path.join(__dirname, '..', 'floor', 'floor.css'), 'utf8');
+  const js = fs.readFileSync(path.join(__dirname, '..', 'floor', 'floor.js'), 'utf8');
+  assert.match(html, /seven-marquee/);
+  assert.match(html, /class="payline"/);
+  assert.match(html, /id="detailsBtn"/);
+  assert.match(html, /class="play-exit" href="#\/hallway"/);
+  assert.match(html, /id="orioleMini"/);
+  assert.match(css, /body\[data-room="floor"\]:not\(\.show-details\) \.masthead/);
+  assert.match(css, /\.reel\.sym-seven/);
+  assert.match(js, /show-details/);
+  assert.match(js, /🍒/);
+  // Math unchanged: exact RTP label still enumerated 93.74%.
+  assert.match(html, /93\.74%/);
+});
+
+test('dominoes: double-six logic, honest AI, cast strip both visible', () => {
+  const D = require('../floor/dominoes.js');
+  assert.equal(D.buildSet().length, 28);
+  assert.deepEqual(D.place([], [6, 6], 'right'), [[6, 6]]);
+  assert.deepEqual(D.place([[6, 6]], [6, 3], 'right'), [[6, 6], [6, 3]]);
+  assert.deepEqual(D.place([[6, 6]], [3, 6], 'left'), [[3, 6], [6, 6]]);
+  assert.equal(D.place([[6, 6]], [2, 3], 'right'), null);
+  assert.equal(D.pips([[6, 6], [0, 1]]), 13);
+  assert.ok(D.aiMove([[6, 1], [2, 2]], [[6, 6]]));
+  assert.equal(D.aiMove([[2, 3]], [[6, 6]]), null);
+  const fs = require('fs'); const path = require('path');
+  const html = fs.readFileSync(path.join(__dirname, '..', 'floor', 'index.html'), 'utf8');
+  assert.match(html, /id="room-dominoes"/);
+  assert.match(html, /house AI/);
+  assert.match(html, /cast-strip/);
+  assert.match(html, /castDealerImg/);
+  assert.match(html, /Ezmerelda<\/strong> hosts/);
+  const deploy = fs.readFileSync(path.join(__dirname, '..', 'deploy-bluebackgaming.py'), 'utf8');
+  assert.ok(deploy.includes('dominoes.js'));
+});

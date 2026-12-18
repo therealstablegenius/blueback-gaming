@@ -10,7 +10,7 @@
   const F = window.Axiom0Floor;
   const $ = (id) => document.getElementById(id);
   const SYMBOL_LABEL = {
-    seven: '7', bell: 'BELL', bar: 'BAR', cherry: 'CHERRY', lemon: 'LEMON', blank: '—',
+    seven: '7', bell: '🔔', bar: 'BAR', cherry: '🍒', lemon: '🍋', blank: '—',
   };
   const START_BALANCE = 1000;
   const REALITY_EVERY = 20;
@@ -38,20 +38,20 @@
     const card = document.querySelector('.oriole-card');
     card.classList.remove('sings', 'silent');
     if (!result) {
-      setText('orioleState', 'The Oriole is watching');
+      setText('orioleState', 'The Oriole is watching'); setText('orioleMini', '🪶 Oriole watching');
       setText('orioleDetail', 'No spins yet. When the record verifies, it sings. When something doesn\'t reconcile, it goes silent — and says why.');
       return;
     }
     if (result.state === 'SINGS') {
       card.classList.add('sings');
-      setText('orioleState', 'The Oriole sings');
+      setText('orioleState', 'The Oriole sings'); setText('orioleMini', '🪶 Oriole sings ✓');
       setText('orioleDetail',
         context + ': ' + result.checked.records + ' records recomputed from the export alone — ' +
         result.checked.settlements + ' settlements, final balance ' + result.checked.finalBalance +
         '. The record proves itself.');
     } else {
       card.classList.add('silent');
-      setText('orioleState', 'The Oriole is silent');
+      setText('orioleState', 'The Oriole is silent'); setText('orioleMini', '🪶 Oriole SILENT');
       setText('orioleDetail',
         context + ' does not reconcile: ' + result.reasons.join('; ') +
         '. Silence is the alarm.');
@@ -162,8 +162,19 @@
       proofStep('proofCommit', commit.spinId + ' · seedHash ' + shortHash(commit.seedHash) + ' · bet ' + bet + ' escrowed', true);
       renderStats();
       ['reel0', 'reel1', 'reel2'].forEach((id) => $(id).classList.add('spinning'));
+      const cycleSyms = ['7', '🍒', 'BAR', '🔔', '🍋', '7'];
+      let cycleI = 0;
+      const cycler = setInterval(() => {
+        cycleI++;
+        ['reel0', 'reel1', 'reel2'].forEach((id, i) => {
+          const el = $(id);
+          if (el.classList.contains('spinning')) el.textContent = cycleSyms[(cycleI + i * 2) % cycleSyms.length];
+        });
+      }, 90);
+      blip(520, 0.08);
       netEl.textContent = 'Committed. The outcome is already fixed — and provably so. Revealing…';
-      await delay(550);
+      await delay(850);
+      clearInterval(cycler);
 
       // 2-4 REVEAL -> VERDICT -> SETTLE/REFUSE, through the real gate.
       const result = floor.revealAndSettle(commit.spinId);
@@ -172,6 +183,8 @@
         const el = $('reel' + i);
         el.classList.remove('spinning');
         el.textContent = SYMBOL_LABEL[sym];
+        el.className = 'reel sym-' + sym;
+        blip(300 + i * 120, 0.07);
       });
       proofStep('proofReveal', 'reels ' + result.reels.join(' · ') + ' derived from the revealed seed', true);
       proofStep('proofVerdict',
@@ -181,7 +194,7 @@
       if (result.settled) {
         const cls = result.record.payload.classification;
         proofStep('proofSettle', 'paid ' + result.payout + ' on bet ' + bet + ' · balance ' + result.balance, true);
-        if (cls === 'net-win') {
+        if (cls === 'net-win') { blip(880, 0.18);
           netEl.className = 'net-result win';
           netEl.textContent = 'Net win: +' + result.net + ' play credits.';
         } else if (cls === 'push') {
@@ -295,6 +308,28 @@
       'Demonstration on a COPY: one payout quietly raised by 500. Oriole: ' + result.state +
       '. Reasons: ' + result.reasons.join('; ') +
       '. Your real session record is untouched — witness it again to hear the song.');
+  });
+
+  let audioCtx = null;
+  function blip(freq, dur) {
+    if (!audioCtx) return;
+    try {
+      const o = audioCtx.createOscillator(); const g = audioCtx.createGain();
+      o.frequency.value = freq; o.type = 'sine';
+      g.gain.setValueAtTime(0.12, audioCtx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+      o.connect(g).connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime + dur);
+    } catch (e) { /* sound is decoration; never break play */ }
+  }
+  $('soundBtn').addEventListener('click', () => {
+    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    audioCtx.resume(); blip(660, 0.12);
+    $('soundBtn').textContent = 'Sound on';
+  });
+  $('detailsBtn').addEventListener('click', () => {
+    const on = document.body.classList.toggle('show-details');
+    $('detailsBtn').setAttribute('aria-expanded', String(on));
+    $('detailsBtn').textContent = on ? 'Back to game' : 'Proof & details';
   });
 
   setText('rtpLabel', F.rtpLabel());
