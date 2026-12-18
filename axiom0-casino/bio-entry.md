@@ -1,4 +1,4 @@
-# AXIOM0 Casino — bio entry (ready to paste)
+# Blueback Gaming Casino (built on AXIOM0) — bio entry (ready to paste)
 
 Portfolio roster (therealhowardrice.cricket, live 2026-12-18):
 AXIOM0 Casino — A casino built on AXIOM0 — play credits only, not
@@ -7,6 +7,7 @@ before the bet, payout from published math (exact RTP 93.74%),
 settlement gated by a signed verdict, witnessed by the Oriole.
 Connected rooms: casino floor, Blueback TV lounge, ELI studio and a
 first-person walkthrough, with Ezmerelda hosting and Howard dealing.
+Live: https://bluebackgaming.com
 https://github.com/therealstablegenius/blueback-gaming/tree/main/axiom0-casino
 
 GitHub profile (therealstablegenius, live 2026-12-18):

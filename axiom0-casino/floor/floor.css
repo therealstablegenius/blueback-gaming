@@ -384,3 +384,130 @@ select {
   .rack-presence-dot { animation: none; }
   .rack-row { transition: none; }
 }
+
+/* Opening video + hallway + top room hyperlinks (2026-12-18) */
+.rooms-nav {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  max-width: 520px; margin: 0 auto; padding: 8px 14px 0;
+  position: sticky; top: 0; z-index: 60; background: #10131c;
+}
+.room-tab {
+  display: flex; align-items: center; justify-content: center;
+  text-align: center; text-decoration: none; border-radius: 12px;
+  line-height: 1.15;
+}
+.opening {
+  position: fixed; inset: 0; z-index: 100; background: #000;
+  display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 14px; padding: 16px;
+  border: 0; border-radius: 0;
+}
+.opening[hidden], .hallway[hidden], main[hidden] { display: none; }
+.opening video {
+  width: min(100%, 720px); max-height: 72vh; object-fit: contain;
+  background: #000; border-radius: 12px;
+}
+.opening-controls { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.opening-btn {
+  min-height: 52px; padding: 10px 20px; font-weight: 800;
+  background: #171b28; color: #f2ede3; border: 2px solid #6b5220;
+}
+.opening-btn.primary { background: #3a2c14; color: #ffd28a; border-color: #ffb454; }
+.opening-credit { margin: 0; color: #c9b98a; font-size: .88rem; text-align: center; }
+.hallway {
+  max-width: 520px; margin: 0 auto; padding: 18px 14px 40px;
+  background: transparent; border: 0; border-radius: 0;
+  display: flex; flex-direction: column; gap: 14px;
+}
+.hallway-title { font-size: 1.6rem; margin: 0; }
+.hallway-sub { margin: 0; color: #ffb454; font-weight: 600; }
+.corridor {
+  --hall-progress: 0;
+  position: relative; height: 240px; overflow: hidden;
+  border-radius: 16px; border: 1px solid #6b5220;
+  background: radial-gradient(ellipse at 50% 45%, #3a2c14 0%, #171b28 55%, #07080d 100%);
+  perspective: 420px;
+}
+.corridor-wall {
+  position: absolute; top: 0; bottom: 0; width: 46%;
+  background: repeating-linear-gradient(90deg, #241a38 0 34px, #171b28 34px 68px);
+  opacity: .9;
+}
+.corridor-wall.left { left: 0; transform-origin: left center;
+  transform: rotateY(58deg) translateX(calc(var(--hall-progress) * -46px)) scale(calc(1 + var(--hall-progress) * .35)); }
+.corridor-wall.right { right: 0; transform-origin: right center;
+  transform: rotateY(-58deg) translateX(calc(var(--hall-progress) * 46px)) scale(calc(1 + var(--hall-progress) * .35)); }
+.corridor-floor {
+  position: absolute; left: 18%; right: 18%; bottom: 0; height: 46%;
+  background: repeating-linear-gradient(0deg, #2a1f10 0 18px, #171208 18px 36px);
+  transform: rotateX(58deg) translateY(calc(var(--hall-progress) * 30px));
+  transform-origin: bottom center;
+}
+.corridor-glow {
+  position: absolute; left: 50%; top: 42%; width: 90px; height: 120px;
+  transform: translate(-50%, -50%) scale(calc(.7 + var(--hall-progress) * .8));
+  background: radial-gradient(ellipse, rgba(255,180,84,.85), rgba(255,180,84,0) 70%);
+}
+.hallway-doors { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.hallway-door {
+  display: flex; flex-direction: column; gap: 4px; min-height: 88px;
+  justify-content: center; padding: 14px; text-decoration: none;
+  background: linear-gradient(180deg, #241a38, #171b28);
+  border: 2px solid #6b5220; border-radius: 14px 14px 4px 4px;
+  color: #f2ede3;
+}
+.hallway-door:active, .hallway-door:focus-visible { border-color: #ffb454; }
+.door-name { font-weight: 900; font-size: 1.05rem; color: #ffd28a; }
+.door-note { font-size: .85rem; color: #c9c2b2; }
+.hallway-advance { width: 100%; }
+.hallway-progress { margin: 0; text-align: center; color: #c9c2b2; }
+@media (max-width: 390px) {
+  .room-tab { font-size: .76rem; padding: 8px 2px; }
+  .hallway-doors { grid-template-columns: 1fr; }
+  .corridor { height: 200px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .corridor-wall, .corridor-floor, .corridor-glow { transition: none; }
+}
+
+/* First-person hallway doors */
+.corridor { --look-x: 0; --look-y: 0; height: 320px; touch-action: none; cursor: grab; }
+.fp-door {
+  position: absolute; bottom: 12%; width: 27%; min-height: 52%;
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+  gap: 6px; padding: 14px 6px; text-align: center; text-decoration: none;
+  background: linear-gradient(180deg, #2c1e12, #171208);
+  border: 3px solid #ffb454; border-radius: 90px 90px 6px 6px;
+  box-shadow: 0 0 24px rgba(255,180,84,.35), inset 0 0 30px rgba(0,0,0,.7);
+  transition: transform 120ms linear;
+}
+.door-sign { font-weight: 900; color: #ffd28a; font-size: .95rem; line-height: 1.2; }
+.fp-door .door-note { font-size: .78rem; }
+.door-tv { left: 4%; transform: translate(calc(var(--look-x) * -26px), calc(var(--look-y) * -10px)) scale(calc(.78 + var(--hall-progress) * .38)); }
+.door-floor { left: 36.5%; border-color: #f5821f;
+  transform: translate(calc(var(--look-x) * -38px), calc(var(--look-y) * -14px)) scale(calc(.9 + var(--hall-progress) * .45)); }
+.door-studio { right: 4%; border-color: #c4a8ff;
+  transform: translate(calc(var(--look-x) * -26px), calc(var(--look-y) * -10px)) scale(calc(.78 + var(--hall-progress) * .38)); }
+.fp-door:active, .fp-door:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+.hallway-crosshair { position: absolute; }
+.hallway-controls { display: grid; grid-template-columns: 1fr 1.6fr 1fr; gap: 8px; }
+.hallway-controls button {
+  min-height: 56px; font-weight: 800; background: #171b28; color: #f2ede3;
+  border: 2px solid #6b5220; touch-action: none; user-select: none; -webkit-user-select: none;
+}
+.hallway-hint { margin: 0; color: #c9c2b2; font-size: .88rem; text-align: center; }
+@media (max-width: 390px) {
+  .corridor { height: 280px; }
+  .door-sign { font-size: .82rem; }
+  .fp-door .door-note { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fp-door { transition: none; }
+}
+
+.built-on { margin: 0 0 6px; color: #8fb7ff; font-weight: 700; }
+.opening-title { margin: 0; font-size: 1.7rem; font-weight: 900; color: #ffd28a; text-align: center; }
+.opening-sub { margin: 0; color: #f2ede3; font-weight: 600; text-align: center; }
+.hallway-brand { margin: 0; color: #8fb7ff; font-weight: 700; }
+.rooms-nav { grid-template-columns: repeat(5, minmax(0,1fr)); }
+.nav-brand { grid-column: 1 / -1; font-weight: 900; color: #ffd28a; padding: 2px 2px 6px; font-size: 1rem; }

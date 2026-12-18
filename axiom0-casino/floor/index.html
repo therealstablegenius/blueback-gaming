@@ -3,15 +3,67 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self'; img-src 'self' data:; frame-src https://www.youtube-nocookie.com https://kansascity.granicus.com; connect-src 'none'; base-uri 'none'; form-action 'none'">
-<title>AXIOM0 Casino — the floor that proves itself</title>
-<meta name="description" content="A play-credits casino built on AXIOM0. Every spin is an evidence event, settlement gated by a signed verdict, witnessed by the Oriole. Not playing for cash.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self'; img-src 'self' data:; media-src 'self'; frame-src https://www.youtube-nocookie.com https://kansascity.granicus.com; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Blueback Gaming Casino — built on AXIOM0, the floor that proves itself</title>
+<meta name="description" content="Blueback Gaming Casino, a play-credits casino built on AXIOM0. Every spin is an evidence event, settlement gated by a signed verdict, witnessed by the Oriole. Not playing for cash.">
 <link rel="stylesheet" href="floor.css">
 </head>
 <body>
-<main class="floor">
+<section class="opening" id="opening" aria-label="Howard Rice Media opening">
+  <video id="openingVideo" autoplay muted playsinline preload="auto" poster="hrm-seal-poster.jpg">
+    <source src="hrm-opening.mp4" type="video/mp4">
+  </video>
+  <div class="opening-controls">
+    <button type="button" class="opening-btn" id="openingSound">Tap for sound</button>
+    <button type="button" class="opening-btn primary" id="openingEnter">Enter</button>
+    <button type="button" class="opening-btn" id="openingSkip">Skip opening</button>
+  </div>
+  <p class="opening-title">Blueback Gaming Casino</p>
+  <p class="opening-sub">Built on AXIOM0 — the floor that proves itself</p>
+  <p class="opening-credit">Howard Rice Media seal &amp; reveal by Sean Icyroc Raspberry</p>
+</section>
+
+  <nav class="rooms-nav" aria-label="Blueback Gaming Casino rooms">
+    <span class="nav-brand">Blueback Gaming Casino</span>
+    <a class="room-tab" data-room="hallway" href="#/hallway">Hallway</a>
+    <a class="room-tab selected" data-room="floor" href="#/floor" aria-current="page">Casino Floor</a>
+    <a class="room-tab" data-room="tv" href="#/tv">TV Lounge</a>
+    <a class="room-tab" data-room="studio" href="#/studio">ELI Studio</a>
+    <a class="room-tab" data-room="walk" href="#/walk">Walkthrough</a>
+  </nav>
+<section class="hallway" id="hallway" hidden aria-label="Hallway to the rooms">
+  <h2 class="hallway-title">Blueback Gaming Casino</h2>
+  <p class="hallway-brand">Built on AXIOM0 · down the hallway, choose your room</p>
+  <p class="hallway-sub">Ezmerelda hosts. AXIOM0 proves. The Oriole testifies. Play credits only — not playing for cash.</p>
+  <div class="corridor" id="corridor" role="application" aria-label="First-person hallway. Move forward, look around, choose a door to enter a room.">
+    <div class="corridor-wall left" aria-hidden="true"></div>
+    <div class="corridor-wall right" aria-hidden="true"></div>
+    <div class="corridor-floor" aria-hidden="true"></div>
+    <div class="corridor-glow" aria-hidden="true"></div>
+    <a class="fp-door door-tv" href="#/tv"><span class="door-sign">Blueback TV Lounge</span><span class="door-note">Channel 2 default</span></a>
+    <a class="fp-door door-floor" href="#/floor"><span class="door-sign">Casino Floor</span><span class="door-note">Oriole Classic · RTP 93.74%</span></a>
+    <a class="fp-door door-studio" href="#/studio"><span class="door-sign">ELI Studio</span><span class="door-note">Recording studio</span></a>
+    <div class="walk-crosshair hallway-crosshair" aria-hidden="true"></div>
+  </div>
+  <div class="hallway-controls" role="group" aria-label="Hallway movement controls">
+    <button type="button" id="hallwayBack">◀ Back</button>
+    <button type="button" id="hallwayAdvance">Hold to move forward ▲</button>
+    <button type="button" id="hallwayLook">Pointer look</button>
+  </div>
+  <p class="hallway-hint">Desktop: WASD or hold forward, pointer look to aim, click a door (or press E) to enter. Phone: drag to look, hold forward, tap a door. Top links jump straight to any room.</p>
+  <div class="hallway-doors">
+    <a class="hallway-door" href="#/floor"><span class="door-name">Casino Floor</span><span class="door-note">Oriole Classic · exact RTP 93.74%</span></a>
+    <a class="hallway-door" href="#/tv"><span class="door-name">TV Lounge</span><span class="door-note">Blueback TV · Channel 2 default</span></a>
+    <a class="hallway-door" href="#/studio"><span class="door-name">ELI Studio</span><span class="door-note">Recording studio · rack presence</span></a>
+    <a class="hallway-door" href="#/walk"><span class="door-name">Walkthrough</span><span class="door-note">First-person · three rooms, one floor</span></a>
+  </div>
+    <p class="hallway-progress" id="hallwayProgress" aria-live="polite">Swipe, scroll, or tap to move down the hallway.</p>
+</section>
+
+<main class="floor" id="casinoMain" hidden>
   <header class="masthead">
-    <h1>AXIOM0 Casino</h1>
+    <h1>Blueback Gaming Casino</h1>
+    <p class="built-on">Built on AXIOM0</p>
     <p class="tagline">Ezmerelda hosts. AXIOM0 proves. The Oriole testifies.</p>
     <p class="badges">
       <span class="badge">Play credits only</span>
@@ -21,12 +73,6 @@
   </header>
 
 
-  <nav class="rooms-nav" aria-label="Casino rooms">
-    <button type="button" class="room-tab selected" data-room="floor" aria-pressed="true">Casino Floor</button>
-    <button type="button" class="room-tab" data-room="tv" aria-pressed="false">TV Lounge</button>
-    <button type="button" class="room-tab" data-room="studio" aria-pressed="false">ELI Studio</button>
-    <button type="button" class="room-tab" data-room="walk" aria-pressed="false">Walkthrough</button>
-  </nav>
 
   <section class="host-bar" aria-label="Ezmerelda, host">
     <div class="ez-avatar" id="ezAvatar" aria-hidden="true"><span>E</span></div>
@@ -256,6 +302,7 @@
 <script src="rack.js"></script>
 <script src="dealer-portrait.js"></script>
 <script src="rooms.js"></script>
+<script src="opening.js"></script>
 <script type="module" src="walk.js"></script>
 </body>
 </html>

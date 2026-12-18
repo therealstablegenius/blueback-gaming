@@ -4,7 +4,7 @@ Source of truth. Update at every milestone.
 
 ## Current phase / active unit
 
-Phase: rack presence sync. **Active unit: specs/03-rack-slots.md
+Phase: opening + hallway layout (Unit 06, Howard 2026-12-18). **Active unit: specs/03-rack-slots.md
 (Unit 03: Rack Slot Highlights & Liveblocks Presence Sync) — In
 Progress.** Local transport now; Liveblocks adapter stub pending
 Howard's key/go-ahead. Unit 04 (3D asset pipeline, spec truncated as
@@ -115,3 +115,8 @@ Unit 03 per Howard's spec; it stays a recorded guardrail in
 - 2026-12-18 (deploy): Howard directed "Ok push this to git deploy."
   Floor deploys to bluebackgaming.com (Worker; email routing
   untouched). Bio + developer bio live.
+
+- 2026-12-18 (Unit 06): HRM logo video opening (Sean Icyroc
+  Raspberry credit), first-person hallway with signed doors to
+  Casino Floor / TV Lounge / ELI Studio, room hyperlinks pinned at
+  top, deep-link hash routes. Spec specs/06-opening-hallway.md.

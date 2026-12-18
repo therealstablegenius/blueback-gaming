@@ -465,3 +465,44 @@ test('Unit 03 acceptance: broadcast ceiling, targeted updates, timer cleanup', (
   assert.equal(store2.size, 0);
   assert.equal(cleared, true);
 });
+
+test('opening video, first-person hallway, top room hyperlinks', () => {
+  const Opening = require('../floor/opening.js');
+  assert.deepEqual(Opening.parseRoute(''), { view: 'opening' });
+  assert.deepEqual(Opening.parseRoute('#/hallway'), { view: 'hallway' });
+  assert.deepEqual(Opening.parseRoute('#/floor'), { view: 'room', room: 'floor' });
+  assert.deepEqual(Opening.parseRoute('#/tv'), { view: 'room', room: 'tv' });
+  assert.deepEqual(Opening.parseRoute('#/studio'), { view: 'room', room: 'studio' });
+  const html = fs.readFileSync(path.join(__dirname, '..', 'floor', 'index.html'), 'utf8');
+  // HRM opening: muted inline autoplay, poster seal, skip + sound, credit.
+  assert.match(html, /<video id="openingVideo" autoplay muted playsinline/);
+  assert.match(html, /poster="hrm-seal-poster\.jpg"/);
+  assert.match(html, /src="hrm-opening\.mp4"/);
+  assert.match(html, /id="openingSkip"/);
+  assert.match(html, /id="openingSound"/);
+  assert.match(html, /Sean Icyroc Raspberry/);
+  assert.match(html, /media-src 'self'/);
+  // Top-of-page room hyperlinks (fast path) incl. hallway.
+  for (const r of ['hallway', 'floor', 'tv', 'studio', 'walk']) {
+    assert.match(html, new RegExp('class="room-tab[^"]*" data-room="' + r + '" href="#/' + r + '"'));
+  }
+  // First-person hallway doors with signage, choose to enter and play.
+  for (const [href, sign] of [['#/tv', 'Blueback TV Lounge'], ['#/floor', 'Casino Floor'], ['#/studio', 'ELI Studio']]) {
+    assert.match(html, new RegExp('class="fp-door[^"]*" href="' + href + '"'));
+    assert.ok(html.includes(sign), sign);
+  }
+  assert.match(html, /id="hallwayAdvance"/);
+  assert.match(html, /id="hallwayLook"/);
+  const js = fs.readFileSync(path.join(__dirname, '..', 'floor', 'opening.js'), 'utf8');
+  assert.match(js, /requestPointerLock/);
+  assert.match(js, /enterLookedDoor/);
+  assert.match(js, /prefers-reduced-motion/);
+  const css = fs.readFileSync(path.join(__dirname, '..', 'floor', 'floor.css'), 'utf8');
+  assert.match(css, /\.rooms-nav \{[^}]*position: sticky; top: 0/s);
+  // Deploy ships opening assets; honest labels intact.
+  const deploy = fs.readFileSync(path.join(__dirname, '..', 'deploy-bluebackgaming.py'), 'utf8');
+  for (const f of ['opening.js', 'hrm-opening.mp4', 'hrm-seal-poster.jpg']) assert.ok(deploy.includes(f), f);
+  assert.ok(fs.statSync(path.join(__dirname, '..', 'floor', 'hrm-opening.mp4')).size > 100000);
+  assert.match(html, /Not playing for cash/);
+  assert.match(html, /93\.74%/);
+});

@@ -64,7 +64,7 @@
     document.querySelectorAll('.room-tab').forEach((tab) => {
       const on = tab.getAttribute('data-room') === room;
       tab.classList.toggle('selected', on);
-      tab.setAttribute('aria-pressed', String(on));
+      if (on) tab.setAttribute('aria-current', 'page'); else tab.removeAttribute('aria-current');
     });
     document.body.setAttribute('data-room', room);
     hostSpeak(room);
@@ -341,7 +341,7 @@
     setEdgeActive('edgeFloorTv', currentRoom === 'tv');
     setEdgeActive('edgeFloorStudio', currentRoom === 'studio' && studioPlaying);
   }
-  window.Axiom0Rooms = { pulseEdge, refreshEdges, rackSlots };
+  window.Axiom0Rooms = { pulseEdge, refreshEdges, rackSlots, showRoom };
 
   buildPads();
   showRoom('floor');

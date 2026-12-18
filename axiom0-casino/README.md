@@ -1,4 +1,4 @@
-# AXIOM0 Casino — prototype core
+# Blueback Gaming Casino (built on AXIOM0) — prototype core
 
 A casino built on AXIOM0. Every spin is an evidence event: seed committed
 before the bet, outcome revealed after, payout derived from published math,
