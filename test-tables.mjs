@@ -12,7 +12,8 @@ test('baccarat natural and banker three vs player third card eight',()=>{
  assert.deepEqual(puntoBanco([0,6,0,0]).totals,[8,2]);
  const b=puntoBanco([7,1,0,0,0]);assert.equal(b.banker.length,2);assert.equal(b.player.length,3)
 });
-test('ten two-seat rooms over HTTP with retries, private hands and reconnect',async()=>{
+test('ten two-seat rooms over HTTP with retries, private hands and reconnect',async t=>{
+ t.mock.timers.enable({apis:['Date'],now:Date.now()});
  const store=openStore(),server=localServer(new MachineCore(store));
  await new Promise(r=>server.listen(0,'127.0.0.1',r));
  const base='http://127.0.0.1:'+server.address().port,cookies=[];
@@ -28,6 +29,7 @@ test('ten two-seat rooms over HTTP with retries, private hands and reconnect',as
    const path='rooms/'+(await call(0,'rooms',{game,key:crypto.randomUUID()})).id;
    let r=await call(1,path+'/join',{}),moves=0;
    async function play(p,action){
+    t.mock.timers.tick(3000); // Simulate turn pacing without relaxing production rate limits.
     const req={key:crypto.randomUUID(),version:r.version,action};
     const next=await call(p,path+'/action',req);
     assert.equal(next.version,r.version+1);
