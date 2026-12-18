@@ -49,3 +49,23 @@ designed here so the build, when Howard calls for it, starts from intent.
   by default, muted until tap, per Howard's Blueback TV direction.
 - Sources verified from Blueback TV code, never invented; pending
   channels show an honest "stream pending" slate. No campaign content.
+
+## Connected rooms (built 2026-12-18)
+
+- Four connected spaces, one animated casino: Casino Floor, Blueback TV
+  Lounge, ELI Recording Studio, and a first-person Walkthrough
+  (Three.js pinned 0.160.0; pointer lock + WASD on desktop, drag-look +
+  move buttons + room tabs on phone).
+- ELI Studio: demo pads with WebAudio tap-for-sound, animated meters,
+  transport visual, link to eliworkstation.com. Demo only, labeled.
+- Ezmerelda is the life of the party: animated host presence in every
+  room; floor lines from settled records only, social lines local and
+  guardrail-filtered. In the walkthrough she moves room to room.
+- Howard the dealer appears through the casino (table, lounge/studio
+  chips, walkthrough billboard) via a portrait placeholder slot.
+  Campaign photos are HELD pending Howard's confirmation — Blueback/
+  campaign separation is his own hard rule; a non-campaign portrait
+  can drop into the slot.
+- Mystery and mystique: fog, string lights, reveal glow, Oriole in
+  the rafters. Atmosphere only — odds/RTP/records stay bright.
+  prefers-reduced-motion respected throughout.

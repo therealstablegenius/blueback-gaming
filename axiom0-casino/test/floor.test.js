@@ -200,3 +200,38 @@ test('Blueback TV casino edition: verified sources, custom controls, honest pend
   assert.ok(!/campaign|candidate|vote for/i.test(html.replace('independent of any political campaign', '')));
   assert.ok(!tv.includes('innerHTML'), 'tv.js renders with textContent only');
 });
+
+test('connected rooms: floor, TV lounge, ELI studio, walkthrough', () => {
+  const html = fs.readFileSync(path.join(__dirname, '..', 'floor', 'index.html'), 'utf8');
+  const rooms = fs.readFileSync(path.join(__dirname, '..', 'floor', 'rooms.js'), 'utf8');
+  const walk = fs.readFileSync(path.join(__dirname, '..', 'floor', 'walk.js'), 'utf8');
+  const css = fs.readFileSync(path.join(__dirname, '..', 'floor', 'floor.css'), 'utf8');
+  for (const room of ['floor', 'tv', 'studio', 'walk']) {
+    assert.ok(html.includes('id="room-' + room + '"'), room);
+    assert.ok(html.includes('data-room="' + room + '"'), room + ' tab');
+  }
+  // ELI studio: honest demo pads, link out, tap-for-sound.
+  assert.match(html, /eliworkstation\.com/);
+  assert.match(html, /Demo pads only/);
+  assert.match(rooms, /AudioContext/);
+  assert.ok(!/record your|full DAW|studio-grade recording/i.test(html));
+  // Dealer placeholder slot; no campaign photo wired in.
+  assert.match(html, /dealer-portrait/);
+  assert.match(html, /Howard — your dealer/);
+  assert.ok(!/campaign[^"]*\.(jpg|png|webp)/i.test(html));
+  // Ezmerelda host presence, guardrail-checked social lines.
+  assert.match(html, /id="hostLine"/);
+  assert.match(rooms, /isSafeLine/);
+  assert.ok(!rooms.includes('innerHTML'));
+  // Walkthrough: pinned Three.js, pointer lock + WASD, phone fallback.
+  assert.match(walk, /three@0\.160\.0\/build\/three\.module\.js/);
+  assert.match(html, /script-src 'self' https:\/\/unpkg\.com/);
+  assert.match(walk, /requestPointerLock/);
+  assert.match(walk, /data-move/);
+  assert.match(html, /data-move="forward"/);
+  // Mystique without obscuring honesty; reduced motion respected.
+  assert.match(walk, /FogExp2/);
+  assert.match(css, /prefers-reduced-motion/);
+  assert.match(rooms, /prefers-reduced-motion/);
+  assert.match(html, /93\.74%/);
+});

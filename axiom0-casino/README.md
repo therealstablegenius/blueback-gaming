@@ -12,7 +12,7 @@ the mechanism, nothing more.
 ## Run it
 
 ```bash
-npm test                  # 32 tests (21 core + 11 floor/TV)
+npm test                  # 33 tests (21 core + 12 floor/TV/rooms)
 node src/demo.js          # commit -> reveal -> verdict -> settle -> Oriole
 node src/demo.js --spins 10 --bet 25 --export evidence.json
 ```
@@ -48,7 +48,9 @@ refuses to issue verdicts without it. Sandbox is explicit opt-in only.
   verdict contract; sandbox ephemeral key, labeled everywhere.
   Includes Blueback TV — Casino Edition above the floor: custom
   controls, channel guide, tap-for-sound, Channel 2 live by default,
-  verified Blueback sources, honest stream-pending slates.
+  verified Blueback sources, honest stream-pending slates. Connected
+  rooms: Casino Floor, TV Lounge, ELI Studio (demo pads), and a
+  first-person Walkthrough; Ezmerelda hosts every room, Howard deals.
 - `test/floor.test.js` — crypto interop, gate semantics, page rules.
 
 Zero dependencies. Node ≥ 18 built-ins only.

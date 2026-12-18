@@ -194,3 +194,130 @@ select {
   .tv-controls { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .tv-vol { grid-column: span 2; }
 }
+
+/* Connected rooms: nav, host bar, dealer, studio, walkthrough.
+   Mystery and mystique in atmosphere; honesty surfaces stay bright. */
+.rooms-nav {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px;
+  position: sticky; top: 8px; z-index: 20;
+}
+.room-tab {
+  background: #171b28; color: #c9c2b2; border: 2px solid #2a3049;
+  font-weight: 800; font-size: .92rem; padding: 10px 4px; min-height: 52px;
+}
+.room-tab.selected { border-color: #f5821f; color: #ffb454; background: #241a38; }
+.room { display: flex; flex-direction: column; gap: 14px; }
+.room[hidden] { display: none; }
+.host-bar {
+  display: flex; gap: 12px; align-items: center;
+  background: linear-gradient(90deg, #241a38, #171b28);
+  border: 1px solid #3a2f5c;
+}
+.ez-avatar {
+  flex: 0 0 52px; width: 52px; height: 52px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #c4a8ff, #7a4fd0 70%);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 900; font-size: 1.4rem; color: #fff;
+  box-shadow: 0 0 16px rgba(164, 120, 255, .55);
+}
+.ez-avatar.speaking { animation: ez-bob 0.9s ease-in-out 3; }
+@keyframes ez-bob {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-5px) scale(1.06); }
+}
+.host-line { margin: 0; }
+.dealer-card { display: flex; gap: 14px; align-items: center; border-color: #b8860b; }
+.dealer-portrait {
+  position: relative; flex: 0 0 84px; width: 84px; height: 84px;
+  border-radius: 50%; overflow: hidden; background: #241a38;
+  border: 3px solid #b8860b;
+}
+.dealer-portrait svg { width: 100%; height: 100%; display: block; }
+.dealer-head { fill: #8a6a52; }
+.dealer-body { fill: #1c1c22; }
+.dealer-bowtie { fill: #f5821f; }
+.dealer-initials {
+  position: absolute; right: 6px; bottom: 4px; font-weight: 900;
+  font-size: .78rem; color: #ffd28a; text-shadow: 0 1px 4px #000;
+}
+.dealer-name { margin: 0 0 4px; font-weight: 900; color: #ffd28a; }
+.dealer-line { margin: 0; color: #d8d2c2; font-size: .94rem; }
+.dealer-chip {
+  margin-left: auto; font-size: .78rem; font-weight: 800; color: #ffd28a;
+  border: 1px solid #b8860b; padding: 4px 10px; border-radius: 999px;
+}
+.studio, .walk {
+  background: linear-gradient(180deg, #1d1428, #171b28 36%);
+  border: 2px solid #3a2f5c;
+}
+.studio-marquee { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+.studio-brand { font-size: 1.3rem; font-weight: 900; color: #c4a8ff; text-shadow: 0 0 12px rgba(164, 120, 255, .45); }
+.studio-edition { font-weight: 800; text-transform: uppercase; letter-spacing: .12em; font-size: .75rem; color: #ffb454; }
+.studio-intro { margin: 0 0 12px; color: #d8d2c2; }
+.studio-intro a { color: #83baff; font-weight: 700; }
+.studio-transport { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-bottom: 12px; }
+.studio-transport button {
+  background: #10131c; color: #f2ede3; border: 2px solid #39436b;
+  font-weight: 800; padding: 10px 18px; min-height: 52px;
+}
+.studio-bpm { font-weight: 800; color: #9a937f; }
+.studio-meter {
+  flex: 1; min-width: 90px; display: flex; flex-direction: column; gap: 4px;
+  background: #10131c; border: 1px solid #232942; border-radius: 8px; padding: 6px;
+}
+.studio-meter span {
+  display: block; height: 8px; width: 4%; border-radius: 4px;
+  background: linear-gradient(90deg, #2e9e5b, #ffd28a, #ff6b5e);
+  transition: width 120ms ease;
+}
+.studio-sound { position: static; transform: none; display: block; margin: 0 auto 12px; }
+.studio-sound[hidden] { display: none; }
+.pads { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.pad {
+  min-height: 68px; border: none; border-radius: 14px; font-weight: 900;
+  font-size: .95rem; color: #191c28; padding: 8px 2px;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, .45);
+}
+.pad-row-0 { background: #c4a8ff; }
+.pad-row-1 { background: #83baff; }
+.pad-row-2 { background: #ffb454; }
+.pad-row-3 { background: #f5821f; }
+.pad.hit { transform: translateY(3px) scale(.97); filter: brightness(1.35); }
+.studio-note { color: #9a937f; font-size: .88rem; margin: 12px 0 0; }
+.walk-stage {
+  position: relative; background: #0b0e18; border: 2px solid #3a2f5c;
+  border-radius: 12px; overflow: hidden; min-height: 240px;
+}
+.walk-stage canvas { display: block; width: 100%; touch-action: none; }
+.walk-crosshair {
+  position: absolute; left: 50%; top: 50%; width: 18px; height: 18px;
+  transform: translate(-50%, -50%); pointer-events: none; z-index: 3;
+}
+.walk-crosshair::before, .walk-crosshair::after {
+  content: ""; position: absolute; background: rgba(255, 210, 138, .9);
+}
+.walk-crosshair::before { left: 8px; top: 0; width: 2px; height: 18px; }
+.walk-crosshair::after { left: 0; top: 8px; width: 18px; height: 2px; }
+.walk-hint {
+  position: absolute; left: 10px; right: 10px; bottom: 8px; margin: 0;
+  color: #d8d2c2; font-size: .85rem; text-shadow: 0 1px 6px #000;
+  pointer-events: none; z-index: 3;
+}
+.walk-controls {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px;
+  margin-top: 10px;
+}
+.walk-controls button {
+  background: #10131c; color: #ffb454; border: 2px solid #39436b;
+  font-size: 1.25rem; font-weight: 900; min-height: 56px; padding: 10px 4px;
+  touch-action: none; user-select: none; -webkit-user-select: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ez-avatar.speaking { animation: none; }
+  .studio-meter span { transition: none; }
+  .pad.hit { transform: none; }
+}
+@media (max-width: 420px) {
+  .room-tab { font-size: .82rem; }
+  .pad { min-height: 60px; font-size: .85rem; }
+}

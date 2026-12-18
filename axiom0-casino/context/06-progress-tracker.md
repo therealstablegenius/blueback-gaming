@@ -20,6 +20,12 @@ Source of truth. Update at every milestone.
     Ollama advisory behind 1/10s + 200/day cap, local fallback, never faked.
   - `src/demo.js` — CLI end-to-end incl. tamper → Oriole silent.
   - Tests: **21/21 passing** (`npm test`), demo verified.
+- [x] 2026-12-18 — Connected rooms built: Casino Floor + Blueback TV
+  Lounge + ELI Studio (demo pads, tap-for-sound) + first-person
+  Walkthrough (Three.js 0.160.0 pinned, pointer lock/WASD desktop,
+  drag-look + move buttons phone). Ezmerelda animated host in every
+  room; Howard dealer presence via portrait placeholder (campaign
+  photos held pending Howard's confirmation re Blueback/campaign wall).
 - [x] 2026-12-18 — Phone-first floor built (`floor/`): Oriole Classic wired
   through the real settlement gate in the page (commit hash shown before
   reveal, verdict + settle/refuse in the open), Oriole SINGS/SILENT presence,
@@ -30,7 +36,7 @@ Source of truth. Update at every milestone.
   SHA-256/HMAC/SHA-512/Ed25519, constants derived, signatures interoperable
   with node:crypto) so the gate does not weaken to fit the browser.
   Sandbox ephemeral verdict key, labeled in UI and every export.
-  Tests: **32/32 passing** (21 core + 11 floor/TV). Blueback TV Casino
+  Tests: **33/33 passing** (21 core + 12 floor/TV/rooms). Blueback TV Casino
   Edition integrated above the floor (custom controls, guide, tap-for-
   sound, Channel 2 default, verified sources, pending slates). Page JS executed
   end-to-end in a DOM harness (spin → settle → Oriole sings → tamper

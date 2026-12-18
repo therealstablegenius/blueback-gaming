@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; frame-src https://www.youtube-nocookie.com https://kansascity.granicus.com; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self'; img-src 'self' data:; frame-src https://www.youtube-nocookie.com https://kansascity.granicus.com; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>AXIOM0 Casino — the floor that proves itself</title>
 <meta name="description" content="A play-credits casino built on AXIOM0. Every spin is an evidence event, settlement gated by a signed verdict, witnessed by the Oriole. Not playing for cash.">
 <link rel="stylesheet" href="floor.css">
@@ -20,6 +20,20 @@
     </p>
   </header>
 
+
+  <nav class="rooms-nav" aria-label="Casino rooms">
+    <button type="button" class="room-tab selected" data-room="floor" aria-pressed="true">Casino Floor</button>
+    <button type="button" class="room-tab" data-room="tv" aria-pressed="false">TV Lounge</button>
+    <button type="button" class="room-tab" data-room="studio" aria-pressed="false">ELI Studio</button>
+    <button type="button" class="room-tab" data-room="walk" aria-pressed="false">Walkthrough</button>
+  </nav>
+
+  <section class="host-bar" aria-label="Ezmerelda, host">
+    <div class="ez-avatar" id="ezAvatar" aria-hidden="true"><span>E</span></div>
+    <p class="host-line"><span class="ez-name">Ezmerelda</span> <span id="hostLine">Welcome in, welcome in. Three rooms, one record — mind the Oriole, she keeps the books.</span></p>
+  </section>
+
+  <div class="room" id="room-floor">
   <section class="oriole-card" aria-label="The Oriole, witness">
     <svg class="oriole" viewBox="0 0 120 90" role="img" aria-label="The Oriole">
       <path class="branch" d="M4 78 Q60 66 116 76" fill="none" stroke-width="4" stroke-linecap="round"/>
@@ -38,40 +52,21 @@
   </section>
 
 
-  <section class="tv" aria-label="Blueback TV, casino edition">
-    <div class="tv-marquee">
-      <span class="tv-brand">Blueback TV</span>
-      <span class="tv-edition">Casino Edition</span>
-      <span class="tv-live" id="tvLiveBadge">LIVE</span>
+
+
+  <section class="dealer-card" aria-label="Your dealer">
+    <div class="dealer-portrait" id="dealerPortrait" role="img" aria-label="Dealer portrait placeholder">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <circle cx="50" cy="36" r="18" class="dealer-head"/>
+        <path d="M14 92 Q50 58 86 92 L86 100 L14 100 Z" class="dealer-body"/>
+        <path d="M42 66 L50 76 L58 66 L54 62 L50 68 L46 62 Z" class="dealer-bowtie"/>
+      </svg>
+      <span class="dealer-initials">HR</span>
     </div>
-    <div class="tv-stage" id="tvStage">
-      <iframe id="tvFrame" title="Blueback TV player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-      <div class="tv-slate" id="tvSlate" hidden>
-        <p class="tv-slate-big">Stream pending</p>
-        <p id="tvSlateText">This channel lights up when its feed connects — no fake signal, ever.</p>
-      </div>
-      <div class="tv-bug" id="tvBug">CH 2</div>
-      <button type="button" class="tv-sound" id="tvSoundBtn">Tap for sound</button>
+    <div>
+      <p class="dealer-name">Howard — your dealer</p>
+      <p class="dealer-line" id="dealerLine">Every spin at my table is committed before it is live, and settled only on a signed verdict. That is the house rule, and the Oriole enforces it.</p>
     </div>
-    <p class="tv-now"><span class="tv-now-label">Now playing</span> <span id="tvNow">Fountain City TV — KCMO Channel 2</span></p>
-    <p class="tv-desc" id="tvDesc">City of Kansas City government channel · council, committees, city programming · live stream</p>
-    <div class="tv-controls" role="group" aria-label="TV controls">
-      <button type="button" id="tvChDown" aria-label="Channel down">CH −</button>
-      <button type="button" id="tvPlayBtn" aria-label="Play or pause">Pause</button>
-      <button type="button" id="tvChUp" aria-label="Channel up">CH +</button>
-      <button type="button" id="tvBackBtn" aria-label="Back 10 seconds">−10s</button>
-      <button type="button" id="tvLiveBtn" aria-label="Jump to live edge">Live edge</button>
-      <button type="button" id="tvFwdBtn" aria-label="Forward 10 seconds">+10s</button>
-      <button type="button" id="tvMuteBtn" aria-label="Mute or unmute">Sound on</button>
-      <label class="tv-vol"><span>Vol</span><input type="range" id="tvVol" min="0" max="100" value="80" aria-label="Volume"></label>
-      <button type="button" id="tvFullBtn" aria-label="Fullscreen">Fullscreen</button>
-      <button type="button" id="tvGuideBtn" aria-expanded="false" aria-controls="tvGuide">Guide</button>
-    </div>
-    <div class="tv-guide" id="tvGuide" hidden>
-      <p class="tv-guide-head">Channel guide</p>
-      <div id="tvChannels"></div>
-    </div>
-    <p class="tv-note">Ambience above the floor — the TV never touches settlement, the Oriole, or Ezmerelda. Blueback properties are independent of any political campaign.</p>
   </section>
 
   <section class="cabinet" aria-label="Oriole Classic cabinet">
@@ -149,6 +144,87 @@
     <div id="paytable"></div>
   </section>
 
+
+  </div>
+
+  <div class="room" id="room-tv" hidden>
+<section class="tv" aria-label="Blueback TV, casino edition">
+    <div class="tv-marquee">
+      <span class="tv-brand">Blueback TV</span>
+      <span class="tv-edition">Casino Edition</span>
+      <span class="tv-live" id="tvLiveBadge">LIVE</span>
+    </div>
+    <div class="tv-stage" id="tvStage">
+      <iframe id="tvFrame" title="Blueback TV player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      <div class="tv-slate" id="tvSlate" hidden>
+        <p class="tv-slate-big">Stream pending</p>
+        <p id="tvSlateText">This channel lights up when its feed connects — no fake signal, ever.</p>
+      </div>
+      <div class="tv-bug" id="tvBug">CH 2</div>
+      <button type="button" class="tv-sound" id="tvSoundBtn">Tap for sound</button>
+    </div>
+    <p class="tv-now"><span class="tv-now-label">Now playing</span> <span id="tvNow">Fountain City TV — KCMO Channel 2</span></p>
+    <p class="tv-desc" id="tvDesc">City of Kansas City government channel · council, committees, city programming · live stream</p>
+    <div class="tv-controls" role="group" aria-label="TV controls">
+      <button type="button" id="tvChDown" aria-label="Channel down">CH −</button>
+      <button type="button" id="tvPlayBtn" aria-label="Play or pause">Pause</button>
+      <button type="button" id="tvChUp" aria-label="Channel up">CH +</button>
+      <button type="button" id="tvBackBtn" aria-label="Back 10 seconds">−10s</button>
+      <button type="button" id="tvLiveBtn" aria-label="Jump to live edge">Live edge</button>
+      <button type="button" id="tvFwdBtn" aria-label="Forward 10 seconds">+10s</button>
+      <button type="button" id="tvMuteBtn" aria-label="Mute or unmute">Sound on</button>
+      <label class="tv-vol"><span>Vol</span><input type="range" id="tvVol" min="0" max="100" value="80" aria-label="Volume"></label>
+      <button type="button" id="tvFullBtn" aria-label="Fullscreen">Fullscreen</button>
+      <button type="button" id="tvGuideBtn" aria-expanded="false" aria-controls="tvGuide">Guide</button>
+    </div>
+    <div class="tv-guide" id="tvGuide" hidden>
+      <p class="tv-guide-head">Channel guide</p>
+      <div id="tvChannels"></div>
+    </div>
+    <p class="tv-note">Ambience above the floor — the TV never touches settlement, the Oriole, or Ezmerelda. Blueback properties are independent of any political campaign.</p>
+  </section>
+  </div>
+
+  <div class="room" id="room-studio" hidden>
+  <section class="studio" aria-label="ELI recording studio">
+    <div class="studio-marquee">
+      <span class="studio-brand">ELI Studio</span>
+      <span class="studio-edition">Embedded Logic &amp; Instrument</span>
+      <span class="dealer-chip">Howard in the booth</span>
+    </div>
+    <p class="studio-intro">The virtual recording studio inside the casino, featuring ELI — Howard's workstation. These are demo pads with real sound; the full instrument lives at <a href="https://eliworkstation.com" target="_blank" rel="noopener">eliworkstation.com</a>.</p>
+    <div class="studio-transport" aria-label="Transport">
+      <button type="button" id="studioPlayBtn">Play</button>
+      <button type="button" id="studioStopBtn">Stop</button>
+      <span class="studio-bpm">92 BPM</span>
+      <span class="studio-meter" aria-hidden="true"><span id="meterL"></span><span id="meterR"></span></span>
+    </div>
+    <button type="button" class="tv-sound studio-sound" id="studioSoundBtn">Tap for sound</button>
+    <div class="pads" id="pads" role="group" aria-label="Demo pads"></div>
+    <p class="studio-note">Demo pads only — not the full ELI workstation, no recording, nothing saved. Sound starts on your tap, the way iPhone requires.</p>
+  </section>
+  </div>
+
+  <div class="room" id="room-walk" hidden>
+  <section class="walk" aria-label="First-person walkthrough">
+    <div class="studio-marquee">
+      <span class="studio-brand">The Walkthrough</span>
+      <span class="studio-edition">Three rooms, one floor</span>
+    </div>
+    <p class="studio-intro">Walk the connected rooms: Casino Floor, TV Lounge, ELI Studio. On desktop, click the view for pointer lock and use WASD. On phone, drag to look and use the move buttons. Howard deals, Ezmerelda hosts, the Oriole watches from the rafters.</p>
+    <div class="walk-stage" id="walkStage">
+      <div class="walk-crosshair" aria-hidden="true"></div>
+      <p class="walk-hint" id="walkHint">Tap a room tab any time to jump straight there.</p>
+    </div>
+    <div class="walk-controls" role="group" aria-label="Walk controls">
+      <button type="button" data-move="left" aria-label="Move left">◀</button>
+      <button type="button" data-move="forward" aria-label="Move forward">▲</button>
+      <button type="button" data-move="back" aria-label="Move back">▼</button>
+      <button type="button" data-move="right" aria-label="Move right">▶</button>
+    </div>
+  </section>
+  </div>
+
   <footer class="honesty">
     <p><strong>Honest labels:</strong> play credits only — not playing for cash, no prizes, nothing redeemable. Sandbox mode: the verdict key is ephemeral, generated in this browser session, and proves the mechanism only. No license, no RNG certification, no security audit is claimed. A singing Oriole proves the record recomputes — nothing more, and the page will never say more.</p>
   </footer>
@@ -157,5 +233,7 @@
 <script src="engine.js"></script>
 <script src="floor.js"></script>
 <script src="tv.js"></script>
+<script src="rooms.js"></script>
+<script type="module" src="walk.js"></script>
 </body>
 </html>
