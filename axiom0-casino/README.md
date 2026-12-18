@@ -12,7 +12,7 @@ the mechanism, nothing more.
 ## Run it
 
 ```bash
-npm test                  # 39 tests (21 core + 18 floor/TV/rooms/rack)
+npm test                  # 40 tests (21 core + 19 floor/TV/rooms/rack)
 node src/demo.js          # commit -> reveal -> verdict -> settle -> Oriole
 node src/demo.js --spins 10 --bet 25 --export evidence.json
 ```

@@ -421,3 +421,47 @@ test('RackSlotRow: primary highlight, 3-dot cap, hover/leave wiring', () => {
   assert.match(css, /transition: box-shadow 150ms/);
   assert.match(css, /animations-paused \.rack-presence-dot/);
 });
+
+test('Unit 03 acceptance: broadcast ceiling, targeted updates, timer cleanup', () => {
+  const Rack = require('../floor/rack.js');
+  // <=30 broadcasts/sec under scrub load (33ms trailing throttle).
+  let t = 0;
+  const timers = [];
+  const transport = Rack.createLocalTransport();
+  const presence = Rack.createRackPresence({
+    userId: 'howard', transport, now: () => t,
+    schedule: (fn, ms) => { timers.push({ fn, at: t + ms }); return timers.length; },
+    cancel: () => {},
+  });
+  for (let i = 0; i < 200; i++) {
+    t = i * 5; // 200 hovers in 1s of scrubbing
+    presence.focusSlot('eli-studio', 'rack-c:u' + String((i % 24) + 1).padStart(2, '0'));
+    timers.filter((x) => x.at <= t).forEach((x) => x.fn());
+    timers.length = 0;
+  }
+  assert.ok(transport.sent.length <= 31, 'broadcasts=' + transport.sent.length);
+  // Targeted updates: only the affected slot/room subscribers fire.
+  const store = Rack.createRackHighlightStore({ ttlMs: 2200 });
+  let slotHits = 0, otherHits = 0, roomHits = 0;
+  store.subscribeSlot('eli-studio', 'rack-c:u02', () => slotHits++);
+  store.subscribeSlot('eli-studio', 'rack-c:u03', () => otherHits++);
+  store.subscribeRoom('eli-studio', () => roomHits++);
+  store.dispatch({ type: 'SLOT_FOCUS', roomId: 'eli-studio', slotId: 'rack-c:u02', userId: 'howard', color: '#fbbf24' });
+  assert.equal(slotHits, 1);
+  assert.equal(otherHits, 0);
+  assert.equal(roomHits, 1);
+  // TTL prune + timer cleanup on teardown: sweeper stops when empty.
+  let cleared = false;
+  let sweepFn = null;
+  let now = 0;
+  const store2 = Rack.createRackHighlightStore({
+    ttlMs: 100, now: () => now,
+    setIntervalImpl: (fn) => { sweepFn = fn; return 9; },
+    clearIntervalImpl: () => { cleared = true; },
+  });
+  store2.dispatch({ type: 'SLOT_FOCUS', roomId: 'eli-studio', slotId: 'rack-c:u02', userId: 'howard', color: '#fbbf24' });
+  now = 101;
+  sweepFn();
+  assert.equal(store2.size, 0);
+  assert.equal(cleared, true);
+});

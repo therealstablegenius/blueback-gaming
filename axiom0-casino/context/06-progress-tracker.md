@@ -4,9 +4,15 @@ Source of truth. Update at every milestone.
 
 ## Current phase / active unit
 
-Phase: connected rooms + presence. **Active unit: specs/04-dealer-
-ezmerelda-presence.md — In Progress** (built; Howard phone acceptance
-pending). Units 01-03 Done.
+Phase: rack presence sync. **Active unit: specs/03-rack-slots.md
+(Unit 03: Rack Slot Highlights & Liveblocks Presence Sync) — In
+Progress.** Local transport now; Liveblocks adapter stub pending
+Howard's key/go-ahead. Unit 04 (3D asset pipeline, spec truncated as
+received) queued, not active. Dealer/Ezmerelda presence built;
+Howard phone acceptance pending.
+Reconciliation: LOD/offscreen animation pausing is out of scope for
+Unit 03 per Howard's spec; it stays a recorded guardrail in
+03-code-standards for a later unit, not Unit 03 acceptance.
 
 ## Done
 
@@ -43,7 +49,7 @@ pending). Units 01-03 Done.
   SHA-256/HMAC/SHA-512/Ed25519, constants derived, signatures interoperable
   with node:crypto) so the gate does not weaken to fit the browser.
   Sandbox ephemeral verdict key, labeled in UI and every export.
-  Tests: **39/39 passing** (21 core + 18 floor/TV/rooms/rack/presence). Blueback TV Casino
+  Tests: **40/40 passing** (21 core + 19 floor/TV/rooms/rack/presence). Blueback TV Casino
   Edition integrated above the floor (custom controls, guide, tap-for-
   sound, Channel 2 default, verified sources, pending slates). Page JS executed
   end-to-end in a DOM harness (spin → settle → Oriole sings → tamper
