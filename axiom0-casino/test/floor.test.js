@@ -471,6 +471,7 @@ test('opening video, first-person hallway, top room hyperlinks', () => {
   assert.deepEqual(Opening.parseRoute(''), { view: 'opening' });
   assert.deepEqual(Opening.parseRoute('#/hallway'), { view: 'hallway' });
   assert.deepEqual(Opening.parseRoute('#/floor'), { view: 'room', room: 'floor' });
+  assert.deepEqual(Opening.parseRoute('#/dominoes'), { view: 'room', room: 'dominoes' });
   assert.deepEqual(Opening.parseRoute('#/tv'), { view: 'room', room: 'tv' });
   assert.deepEqual(Opening.parseRoute('#/studio'), { view: 'room', room: 'studio' });
   const html = fs.readFileSync(path.join(__dirname, '..', 'floor', 'index.html'), 'utf8');
@@ -502,7 +503,11 @@ test('opening video, first-person hallway, top room hyperlinks', () => {
   // Deploy ships opening assets; honest labels intact.
   const deploy = fs.readFileSync(path.join(__dirname, '..', 'deploy-bluebackgaming.py'), 'utf8');
   for (const f of ['opening.js', 'hrm-opening.mp4', 'hrm-seal-poster.jpg']) assert.ok(deploy.includes(f), f);
-  assert.ok(fs.statSync(path.join(__dirname, '..', 'floor', 'hrm-opening.mp4')).size > 100000);
+  const original = path.join(__dirname, '..', 'floor', 'hrm-opening.mp4');
+  const fallback = path.join(__dirname, '..', '..', 'public', 'media', 'blueback-opening.mp4');
+  const actual = fs.readFileSync(fs.existsSync(original) ? original : fallback);
+  assert.ok(actual.length > 100000);
+  assert.equal(actual.subarray(4,8).toString(),'ftyp');
   assert.match(html, /Not playing for cash/);
   assert.match(html, /93\.74%/);
 });

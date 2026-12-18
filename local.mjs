@@ -4,6 +4,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {DatabaseSync} from 'node:sqlite';
 import {MachineCore,SECURITY} from './src/machine.ts';
+import {siteAssetPath,sitePagePolicy} from './src/site-assets.ts';
 const here=path.dirname(fileURLToPath(import.meta.url));
 export function openStore(filename=':memory:'){
  const db=new DatabaseSync(filename);db.exec('PRAGMA foreign_keys=ON;PRAGMA journal_mode=WAL;PRAGMA synchronous=FULL;');
@@ -13,13 +14,23 @@ export function localServer(core,options={}){
  const publicOrigin=options.publicOrigin?new URL(options.publicOrigin):null;
  if(publicOrigin&&(publicOrigin.protocol!=='https:'||publicOrigin.pathname!=='/'||publicOrigin.username||publicOrigin.password||publicOrigin.search||publicOrigin.hash))throw Error('PUBLIC_ORIGIN must be an exact HTTPS origin');
  const assets={'/cabinet':'cabinet.html','/cabinet.html':'cabinet.html','/room':'room.html','/room.html':'room.html','/lobby.css':'lobby.css','/room.css':'room.css','/club-api.js':'club-api.js','/lobby.js':'lobby.js','/room.js':'room.js','/media/blueback-opening.mp4':'media/blueback-opening.mp4','/media/opening-poster.webp':'media/opening-poster.webp','/media/rooms.webp':'media/rooms.webp','/pair':'pair.html','/pair.html':'pair.html','/pair.js':'pair.js','/fleet-client.js':'fleet-client.js','/admin':'admin.html','/display':'display.html','/admin.html':'admin.html','/admin.css':'admin.css','/admin.js':'admin.js','/display.html':'display.html','/display.js':'display.js','/':'index.html','/index.html':'index.html','/styles.css':'styles.css','/app.js':'app.js','/manifest.webmanifest':'manifest.webmanifest','/sw.js':'sw.js','/icon-192.png':'icon-192.png','/icon-512.png':'icon-512.png'};
- const types={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.png':'image/png','.webp':'image/webp','.mp4':'video/mp4','.webmanifest':'application/manifest+json'};
+ const root=options.assetsDir?path.resolve(options.assetsDir):path.join(here,'public');
+ if(options.assetsDir){
+  for(const name of fs.readdirSync(path.join(root,'casino-floor'))){
+    if(fs.statSync(path.join(root,'casino-floor',name)).isFile())assets['/casino-floor/'+name]='casino-floor/'+name;
+  }
+  assets['/casino-floor/']='casino-floor/index.html';
+  assets['/slots.html']='slots.html';assets['/orbital.html']='orbital.html';
+ }
+ const types={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.mp4':'video/mp4','.webmanifest':'application/manifest+json'};
  return http.createServer(async(req,res)=>{
   try{
    if(publicOrigin?req.headers.host!==publicOrigin.host:!/^(127\.0\.0\.1|localhost)(:\d+)?$/.test(req.headers.host||'')){res.writeHead(403);res.end();return;}
    const url=(publicOrigin?publicOrigin.origin:'http://'+req.headers.host)+req.url,p=new URL(url).pathname;
+   if(['GET','HEAD'].includes(req.method)&&p==='/casino-floor'&&options.assetsDir){res.writeHead(308,{Location:'/casino-floor/'});res.end();return;}
    if(['GET','HEAD'].includes(req.method)&&Object.hasOwn(assets,p)){
-    const f=path.join(here,'public',assets[p]),size=fs.statSync(f).size,ext=path.extname(f);const headers={...SECURITY,'Content-Type':types[ext],'Content-Length':size,'Cache-Control':'no-cache'};
+    const f=path.join(root,assets[p]),size=fs.statSync(f).size,ext=path.extname(f);const headers={...SECURITY,'Content-Type':types[ext],'Content-Length':size,'Cache-Control':'no-cache'};
+    const policy=sitePagePolicy(siteAssetPath(p));if(policy)headers['Content-Security-Policy']=policy;
     let start=0,end=size-1,status=200;const range=req.headers.range;
     if(ext==='.mp4'){headers['Accept-Ranges']='bytes';if(range){const m=/^bytes=(\d*)-(\d*)$/.exec(range);if(!m||(!m[1]&&!m[2])){res.writeHead(416,{'Content-Range':'bytes */'+size});res.end();return;}if(!m[1])start=Math.max(0,size-Number(m[2]));else{start=Number(m[1]);if(m[2])end=Math.min(end,Number(m[2]))}if(!Number.isSafeInteger(start)||!Number.isSafeInteger(end)||start<0||start>end||start>=size){res.writeHead(416,{'Content-Range':'bytes */'+size});res.end();return;}headers['Content-Range']='bytes '+start+'-'+end+'/'+size;headers['Content-Length']=end-start+1;status=206}}
     res.writeHead(status,headers);if(req.method==='HEAD')res.end();else fs.createReadStream(f,{start,end}).pipe(res);return;
@@ -34,7 +45,7 @@ export function localServer(core,options={}){
 if(process.argv[1]===fileURLToPath(import.meta.url)){
  const dataDir=process.env.DATA_DIR||path.join(here,'data');fs.mkdirSync(dataDir,{recursive:true,mode:0o700});process.umask(0o077);
  if(process.env.BIND_HOST&&process.env.BIND_HOST!=='127.0.0.1'&&!process.env.PUBLIC_ORIGIN)throw Error('Non-loopback binding requires PUBLIC_ORIGIN');
- const store=openStore(path.join(dataDir,'machine.sqlite')),core=new MachineCore(store,process.env.ADMIN_API_KEY,{readKey:process.env.ORACLE_READ_KEY,signingKey:process.env.ORACLE_SIGNING_KEY,peerWalletAddress:process.env.ORACLE_PEER_WALLET_ADDRESS}),server=localServer(core,{publicOrigin:process.env.PUBLIC_ORIGIN});
+ const store=openStore(path.join(dataDir,'machine.sqlite')),core=new MachineCore(store,process.env.ADMIN_API_KEY,{readKey:process.env.ORACLE_READ_KEY,signingKey:process.env.ORACLE_SIGNING_KEY,peerWalletAddress:process.env.ORACLE_PEER_WALLET_ADDRESS}),server=localServer(core,{publicOrigin:process.env.PUBLIC_ORIGIN,assetsDir:process.env.CASINO_ASSETS_DIR});
  const timer=setInterval(()=>core.settleDue(),1500);timer.unref();
  server.listen(Number(process.env.PORT)||3000,process.env.BIND_HOST||'127.0.0.1',()=>console.log('AXIOM VLT demo: http://127.0.0.1:'+(Number(process.env.PORT)||3000)));
 }

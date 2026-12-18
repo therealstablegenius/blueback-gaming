@@ -1,0 +1,17 @@
+{
+  "name": "bluebackgaming",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-18",
+  "assets": {
+    "directory": "./dist-casino",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "none"
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "MACHINE", "class_name": "Machine" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Machine"] }],
+  "vars": { "MODE": "DEMO_ONLY" },
+  "routes": [{ "pattern": "bluebackgaming.com", "custom_domain": true }]
+}

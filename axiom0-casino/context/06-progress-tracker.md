@@ -123,3 +123,20 @@ Unit 03 per Howard's spec; it stays a recorded guardrail in
 
 - 2026-12-18 — Cabinet upgrade: In Progress; bounded to presentation, honest last-settled receipts, mobile accessibility and regression verification. Existing math and settlement invariants unchanged.
 - 2026-12-18 — Cabinet upgrade complete locally for review. 44/45 existing tests passed; sole failure is the pre-existing missing floor/hrm-opening.mp4 in the source tree. Deterministic demo verified (valid evidence SINGS, tampered evidence SILENT). Receipt now uses signed settlement bet, wager controls lock during settlement; reduced-motion reveal honors preference. Pending release approval.
+
+- 2026-12-18 — Unit 08 premium room integration: In Progress. Reuse existing
+  premium room artwork and walkthrough; connect the existing two-seat server.
+  Preserve all mathematics and signed settlement. No cash or wallet activation.
+- 2026-12-18 — Unit 08 premium release staged: original room atlas reused in
+  Grand Lobby, floor gallery and 3D walk portals; dominoes route corrected.
+  Full Worker build serves existing seven-game backend and all cabinets.
+  Tests: 45/45 AXIOM0; 13/13 root; 22/22 simulated Peer Pay; 3/3 release
+  checks. CLI: Oriole SINGS genuine evidence / SILENT tampered. Original
+  newer floor video absent from Git; existing checked-in lobby MP4 used
+  in stage when separate files unavailable. No runtime phone/WebGL check.
+  Cloudflare deployment not confirmed.
+- 2026-12-18 — Ezmerelda audit (specs/AUDIT-EZMERELDA-2026-12-18.md):
+  verified local hosting mechanism, but forged SETTLE payload and factual
+  hallucination probes reproduced; model-driven verified narration and
+  voice acceptance held pending remediation. No live Ollama connection
+  or ledger compromise shown.

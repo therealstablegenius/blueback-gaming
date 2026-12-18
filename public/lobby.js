@@ -1,4 +1,8 @@
 'use strict';
+// The earlier floor used root hash routes; preserve saved bookmarks.
+if (/^#\/(hallway|floor|dominoes|tv|studio|walk)$/.test(location.hash)) {
+  location.replace('/casino-floor/'+location.hash);
+}
 const $=id=>document.getElementById(id),video=$('opening-video'),intro=$('opening');
 let openerSeen=false;try{openerSeen=sessionStorage.getItem('blueback-intro')==='1'}catch{}
 function closeOpening(){video.pause();intro.hidden=true;try{sessionStorage.setItem('blueback-intro','1')}catch{}}

@@ -26,6 +26,47 @@ const keys = {};
 const moveHeld = {};
 let ezmerelda, oriole, tvScreen, meterBars = [], dealerSign;
 const player = new THREE.Vector3(0, 1.7, 14);
+const portals = [];
+const ray = new THREE.Raycaster();
+const portalAim = new THREE.Vector2(0, 0);
+
+function addGamePortals() {
+  // Same premium four-panel artwork as the CSS gallery. The geometry is
+  // navigation-only; it never participates in game math or settlement.
+  const atlas = new THREE.TextureLoader().load('/media/rooms.webp', () => {
+    portals.forEach(mesh => { mesh.material.map.needsUpdate = true; });
+  });
+  atlas.colorSpace = THREE.SRGBColorSpace;
+  const rooms = [
+    ['SAPPHIRE SLOTS', '/room?game=slots', -12, 0, .5, '#83baff'],
+    ['EMERALD CARDS', '/#rooms', -4, .5, .5, '#9fe8bb'],
+    ['RUBY CRAPS', '/room?game=craps', 4, 0, 0, '#ff9d9d'],
+    ['COPPER DOMINOES', '/room?game=dominoes', 12, .5, 0, '#ffb454'],
+  ];
+  rooms.forEach(([name, href, x, u, v, color]) => {
+    const texture = atlas.clone();
+    texture.repeat.set(.5, .5); texture.offset.set(u, v);
+    const frame = box(5.7, 3.5, .25, 0xb8860b, x, 2.2, 5.5);
+    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(5.45, 3.25),
+      new THREE.MeshBasicMaterial({ map: texture, color: 0xffffff }));
+    mesh.position.set(x, 2.2, 5.66);
+    mesh.userData.href = href; mesh.userData.name = name;
+    scene.add(mesh); portals.push(mesh);
+    const sign = textSprite(name, color, 34);
+    sign.position.set(x, 4.38, 5.67); scene.add(sign);
+  });
+}
+function enterPortal() {
+  if (!camera || document.body.getAttribute('data-view') !== 'room' ||
+      document.body.getAttribute('data-room') !== 'walk') return;
+  camera.updateMatrixWorld();
+  ray.setFromCamera(portalAim, camera);
+  const hit = ray.intersectObjects(portals)[0];
+  if (hit) {
+    if (document.pointerLockElement && document.exitPointerLock) document.exitPointerLock();
+    window.location.assign(hit.object.userData.href);
+  } else hint.textContent = 'Aim at a premium game-room portal, or choose a shortcut below.';
+}
 
 function textSprite(text, color, size) {
   const canvas = document.createElement('canvas');
@@ -90,6 +131,8 @@ function buildScene() {
     s.position.set(x, 5.6, -11.7);
     scene.add(s);
   });
+
+  addGamePortals();
 
   // Casino Floor (center): Oriole Classic cabinets + dealer's table.
   [-3.4, 0, 3.4].forEach((x, i) => {
@@ -198,6 +241,8 @@ function buildScene() {
 function animate() {
   requestAnimationFrame(animate);
   const dt = Math.min(clock.getDelta(), 0.05);
+  if (document.hidden || document.body.getAttribute('data-view') !== 'room' ||
+      document.body.getAttribute('data-room') !== 'walk') return;
   const t = clock.elapsedTime;
 
   // Movement: WASD/arrows + held on-screen buttons.
@@ -253,8 +298,9 @@ function animate() {
 
 function start() {
   if (started) return;
+  try { renderer = new THREE.WebGLRenderer({ antialias: true }); }
+  catch { hint.textContent = '3D is unavailable on this device. Use the room shortcuts below.'; return; }
   started = true;
-  renderer = new THREE.WebGLRenderer({ antialias: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   const w = stage.clientWidth || 360;
   const h = Math.round(w * 0.72);
@@ -289,7 +335,16 @@ function start() {
   });
   window.addEventListener('pointerup', () => { dragging = null; });
 
-  window.addEventListener('keydown', (e) => { keys[e.key.toLowerCase()] = true; });
+  window.addEventListener('keydown', (e) => {
+    if (document.body.getAttribute('data-room') !== 'walk') return;
+    if (e.key.toLowerCase() === 'e' && !e.repeat) { enterPortal(); return; }
+    keys[e.key.toLowerCase()] = true;
+  });
+  document.getElementById('walkEnter')?.addEventListener('click', enterPortal);
+  window.addEventListener('blur', () => {
+    for (const k in keys) keys[k] = false;
+    for (const k in moveHeld) moveHeld[k] = false;
+  });
   window.addEventListener('keyup', (e) => { keys[e.key.toLowerCase()] = false; });
   document.querySelectorAll('[data-move]').forEach((btn) => {
     const dir = btn.getAttribute('data-move');
@@ -310,3 +365,6 @@ function start() {
 }
 
 window.Axiom0Walk = { start };
+// The room router runs before this module is fetched on a deep link.
+if (document.body.getAttribute('data-room') === 'walk' &&
+    document.body.getAttribute('data-view') === 'room') start();

@@ -2,12 +2,12 @@
 /**
  * OPENING + HALLWAY + TOP ROOM HYPERLINKS (Howard, 2026-12-18).
  * HRM seal video opens, then a hallway of doors, then the rooms.
- * Every room is a deep link (#/floor, #/tv, #/studio, #/walk) and
+ * Every room is a deep link (#/floor, #/dominoes, #/tv, #/studio, #/walk) and
  * the room hyperlinks stay pinned at the top of every room view.
  * Deep links skip the opening so a room link opens directly.
  */
 (function () {
-  var ROOMS = ['floor', 'tv', 'studio', 'walk'];
+  var ROOMS = ['floor', 'dominoes', 'tv', 'studio', 'walk'];
 
   function parseRoute(hash) {
     var h = String(hash || '').replace(/^#\/?/, '');
@@ -167,7 +167,7 @@
     if (k === 's' || e.key === 'ArrowDown') startHold('back');
     if (e.key === 'ArrowLeft' || k === 'a') { lookX = Math.max(-1, lookX - 0.15); applyLook(); }
     if (e.key === 'ArrowRight' || k === 'd') { lookX = Math.min(1, lookX + 0.15); applyLook(); }
-    if (k === 'e' || e.key === 'Enter') enterLookedDoor();
+    if (k === 'e' || (e.key === 'Enter' && !e.target.closest('a,button,input,select'))) enterLookedDoor();
   });
   document.addEventListener('keyup', function (e) {
     var k = e.key.toLowerCase();

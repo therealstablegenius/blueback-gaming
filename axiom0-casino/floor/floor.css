@@ -716,3 +716,23 @@ body[data-room="floor"]:not(.show-details) .floor { padding-top: 10px; }
 
 .spin-receipt { --receipt-accent:#ae8d53; }
 .reel-window { border-color:#d0ad6a; box-shadow:0 5px 20px #0007,inset 0 1px 0 #ffffff20; }
+
+/* The original premium game-room artwork, shared with the Grand Lobby. */
+.premium-gallery { margin: 24px auto; max-width: 1040px; text-align: left; }
+.premium-gallery h2 { margin: 0 0 4px; font-family: Georgia,serif; font-size: clamp(24px,5vw,40px); color: #ffcf88; }
+.premium-caption { margin: 0 0 16px; color: #d1d4df; }
+.premium-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.premium-card { position: relative; isolation: isolate; overflow: hidden; min-height: 240px; border: 1px solid #b8860b; border-radius: 15px; display: flex; align-items: flex-end; background: #171b28; }
+.premium-art { position: absolute; inset: 0; z-index: -2; background-image: url('/media/rooms.webp'); background-size: 200% 200%; background-repeat: no-repeat; }
+.premium-card::after { content:''; position:absolute; inset:0; z-index:-1; background:linear-gradient(0deg,#10131cf5 0%,#10131cbd 57%,#10131c00 100%); }
+.premium-slots .premium-art { background-position: 0 0; }
+.premium-cards .premium-art { background-position: 100% 0; }
+.premium-craps .premium-art { background-position: 0 100%; }
+.premium-domino .premium-art { background-position: 100% 100%; }
+.premium-content { padding: 16px; width:100%; display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+.premium-content h3 { width:100%; margin:0 0 3px; font:700 23px Georgia,serif; color:#fff8e8; }
+.premium-content a, .premium-footer a, .premium-enter { display:inline-flex; min-height:48px; align-items:center; justify-content:center; border:1px solid #b8860b; border-radius:8px; padding:10px 12px; background:#10131ce8; color:#ffcf88; text-decoration:none; font-weight:700; font-size:14px; }
+.premium-content a:focus-visible, .premium-footer a:focus-visible, .premium-enter:focus-visible { outline: 3px solid white; outline-offset:2px; }
+.premium-footer { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+.premium-enter { margin-top:12px; width:100%; cursor:pointer; }
+@media (max-width: 520px) { .premium-grid { grid-template-columns:1fr; } .premium-card {min-height:250px;} }

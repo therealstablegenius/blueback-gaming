@@ -1,0 +1,51 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {existsSync,readFileSync} from 'node:fs';
+import {join} from 'node:path';
+import {buildCasino} from './deploy/build-casino.mjs';
+import {siteAssetPath,sitePagePolicy} from './src/site-assets.ts';
+import {MachineCore} from './src/machine.ts';
+import {openStore,localServer} from './local.mjs';
+const {out}=buildCasino();
+const games=['slots','blackjack','solitaire','tunk','pitty-pat','craps','dominoes'];
+const read=p=>readFileSync(join(out,p),'utf8');
+test('full casino build contains real media, game links, all cabinets and 3D portals',()=>{
+ const lobby=read('index.html'),floor=read('casino-floor/index.html'),walk=read('casino-floor/walk.js');
+ for (const game of games) {
+  assert.ok(lobby.includes('/room?game='+game),game);
+  assert.ok(floor.includes('/room?game='+game),game);
+ }
+ for(const f of ['slots.html','orbital.html','room.html','admin.html','pair.html','display.html','casino-floor/walk.js','media/rooms.webp','media/blueback-opening.mp4'])assert.ok(existsSync(join(out,f)),f);
+ assert.ok(floor.includes('id="walkEnter"'));
+ assert.ok(walk.includes("TextureLoader().load('/media/rooms.webp'"));
+ assert.ok(walk.includes('ray.intersectObjects(portals)'));
+ assert.deepEqual(readFileSync(join(out,'media/rooms.webp')),readFileSync('public/media/rooms.webp'));
+ assert.equal(readFileSync(join(out,'media/blueback-opening.mp4')).subarray(4,8).toString(),'ftyp');
+});
+test('scope CSP only to pages requiring the existing 3D or standalone rendering',()=>{
+ assert.equal(siteAssetPath('/casino-floor/'),'/casino-floor/index.html');
+ assert.equal(siteAssetPath('/room'),'/room.html');
+ assert.match(sitePagePolicy('/casino-floor/index.html'),/https:\/\/unpkg.com/);
+ assert.match(sitePagePolicy('/slots.html'),/frame-ancestors 'none'/);
+ assert.match(sitePagePolicy('/orbital.html'),/connect-src 'none'/);
+ for(const path of ['/index.html','/room.html','/admin.html','/casino/rooms','/spin'])assert.equal(sitePagePolicy(path),undefined);
+});
+test('staged site preview serves all game URLs and the actual backend',async()=>{
+ const store=openStore(),server=localServer(new MachineCore(store),{assetsDir:out});
+ await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));
+ const origin='http://127.0.0.1:'+server.address().port;
+ try{
+  for(const path of ['/',...games.map(game=>'/room?game='+game),'/cabinet','/slots.html','/orbital.html','/casino-floor/','/casino-floor/walk.js','/media/rooms.webp','/admin','/display','/pair']){
+   const res=await fetch(origin+path);assert.equal(res.status,200,path);await res.arrayBuffer();
+  }
+  const redirect=await fetch(origin+'/casino-floor',{redirect:'manual'});assert.equal(redirect.status,308);
+  const floor=await fetch(origin+'/casino-floor/');assert.match(floor.headers.get('content-security-policy'),/unpkg.com/);await floor.text();
+  const room=await fetch(origin+'/room');assert.doesNotMatch(room.headers.get('content-security-policy'),/unsafe-inline/);await room.text();
+  const health=await fetch(origin+'/health');assert.equal(health.status,200);await health.text();
+  const unauthorized=await fetch(origin+'/casino/rooms');assert.equal(unauthorized.status,401);await unauthorized.text();
+  const video=await fetch(origin+'/media/blueback-opening.mp4',{headers:{Range:'bytes=0-31'}});
+  assert.equal(video.status,206);assert.equal((await video.arrayBuffer()).byteLength,32);
+ }finally{
+  server.closeAllConnections();await new Promise(resolve=>server.close(resolve));store.db.close();
+ }
+});

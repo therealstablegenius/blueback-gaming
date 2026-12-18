@@ -27,6 +27,7 @@
     <span class="nav-brand">Blueback Gaming Casino</span>
     <a class="room-tab" data-room="hallway" href="#/hallway">Hallway</a>
     <a class="room-tab selected" data-room="floor" href="#/floor" aria-current="page">Casino Floor</a>
+    <a class="room-tab" href="/#rooms">Game rooms</a>
     <a class="room-tab" data-room="dominoes" href="#/dominoes">Dominoes</a>
     <a class="room-tab" data-room="tv" href="#/tv">TV Lounge</a>
     <a class="room-tab" data-room="studio" href="#/studio">ELI Studio</a>
@@ -59,6 +60,17 @@
     <a class="hallway-door" href="#/studio"><span class="door-name">ELI Studio</span><span class="door-note">Recording studio · rack presence</span></a>
     <a class="hallway-door" href="#/walk"><span class="door-name">Walkthrough</span><span class="door-note">First-person · three rooms, one floor</span></a>
   </div>
+  <section class="premium-gallery" aria-labelledby="premium-title">
+    <h2 id="premium-title">The game rooms</h2>
+    <p class="premium-caption">Two players · Blueback account required · free play credits</p>
+    <div class="premium-grid">
+      <article class="premium-card premium-slots"><div class="premium-art" aria-hidden="true"></div><div class="premium-content"><h3>Sapphire Slots</h3><a href="/room?game=slots">Two-player 777</a><a href="/cabinet">AXIOM VLT</a><a href="/slots.html">Five cabinets</a><a href="/orbital.html">Orbital Slots</a></div></article>
+      <article class="premium-card premium-cards"><div class="premium-art" aria-hidden="true"></div><div class="premium-content"><h3>Emerald Card Club</h3><a href="/room?game=blackjack">Blackjack</a><a href="/room?game=solitaire">Solitaire race</a><a href="/room?game=tunk">Tunk</a><a href="/room?game=pitty-pat">Pitty Pat</a></div></article>
+      <article class="premium-card premium-craps"><div class="premium-art" aria-hidden="true"></div><div class="premium-content"><h3>Ruby Dice Room</h3><a href="/room?game=craps">Craps</a></div></article>
+      <article class="premium-card premium-domino"><div class="premium-art" aria-hidden="true"></div><div class="premium-content"><h3>Copper Dominoes</h3><a href="/room?game=dominoes">Two-player dominoes</a><a href="#/dominoes">Practice against house AI</a></div></article>
+    </div>
+    <div class="premium-footer"><a href="/#tables">Open tables</a><a href="https://truckitup.io/" target="_blank" rel="noopener noreferrer">Truck It Up</a></div>
+  </section>
     <p class="hallway-progress" id="hallwayProgress" aria-live="polite">Swipe, scroll, or tap to move down the hallway.</p>
 </section>
 
@@ -325,9 +337,9 @@
   <section class="walk" aria-label="First-person walkthrough">
     <div class="studio-marquee">
       <span class="studio-brand">The Walkthrough</span>
-      <span class="studio-edition">Three rooms, one floor</span>
+      <span class="studio-edition">Connected casino</span>
     </div>
-    <p class="studio-intro">Walk the connected rooms: Casino Floor, TV Lounge, ELI Studio. On desktop, click the view for pointer lock and use WASD. On phone, drag to look and use the move buttons. Howard deals, Ezmerelda hosts, the Oriole watches from the rafters.</p>
+    <p class="studio-intro">Walk the connected rooms: Casino Floor, TV Lounge, ELI Studio. On desktop, click the view for pointer lock and use WASD. On phone, drag to look and use the move buttons. Howard deals, Ezmerelda hosts, the Oriole watches from the rafters. Aim at a game-room portal and press E, or use the links below.</p>
     <div class="walk-stage" id="walkStage">
       <div class="walk-crosshair" aria-hidden="true"></div>
       <p class="walk-hint" id="walkHint">Tap a room tab any time to jump straight there.</p>
@@ -338,6 +350,10 @@
       <button type="button" data-move="back" aria-label="Move back">▼</button>
       <button type="button" data-move="right" aria-label="Move right">▶</button>
     </div>
+    <button type="button" id="walkEnter" class="premium-enter">Enter aimed room</button>
+    <nav class="premium-footer" aria-label="Game room shortcuts">
+      <a href="/room?game=slots">Slots</a><a href="/#rooms">Card games</a><a href="/room?game=craps">Craps</a><a href="/room?game=dominoes">Dominoes</a>
+    </nav>
   </section>
   </div>
 

@@ -61,6 +61,7 @@
   }
 
   function showRoom(room) {
+    if (!Object.hasOwn(HOST_LINES, room)) return;
     currentRoom = room;
     ['floor', 'dominoes', 'tv', 'studio', 'walk'].forEach((r) => {
       $('room-' + r).hidden = r !== room;
