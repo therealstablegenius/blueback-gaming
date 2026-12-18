@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Orbital Slots — play credits, published odds</title>
+<style>
+  :root{--bg:#070b1d;--panel:#101736;--panel2:#171f47;--line:#2b3670;--text:#f4f6ff;
+    --muted:#a9b2d8;--gold:#ffc94d;--win:#3ddc84;--partial:#8fb7ff;--loss:#ff7a7a;--accent:#6c5cff}
+  *{box-sizing:border-box} html,body{margin:0;padding:0}
+  body{background:radial-gradient(1200px 700px at 50% -10%,#1d2760,var(--bg));color:var(--text);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100dvh}
+  .wrap{max-width:560px;margin:0 auto;padding:14px 14px 40px}
+  header{text-align:center;padding:8px 0 2px}
+  h1{margin:0;font-size:clamp(28px,8vw,42px);letter-spacing:.04em}
+  h1 .gold{color:var(--gold)}
+  .sub{color:var(--muted);font-size:14px;margin:4px 0 0}
+  .pool{margin:12px auto 0;max-width:420px;background:linear-gradient(180deg,#241a05,#171106);
+    border:1px solid #6b5210;border-radius:14px;padding:8px;text-align:center}
+  .pool .label{font-size:11px;letter-spacing:.22em;color:var(--gold)}
+  .pool .amt{font-size:clamp(26px,7vw,36px);font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 4px;text-align:center}
+  .stat .k{font-size:10px;letter-spacing:.14em;color:var(--muted)}
+  .stat .v{font-size:clamp(16px,4.6vw,21px);font-weight:700;font-variant-numeric:tabular-nums}
+  .neg{color:var(--loss)} .pos{color:var(--win)}
+  .machine{background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid var(--line);
+    border-radius:20px;padding:14px;box-shadow:0 18px 50px rgba(0,0,0,.45)}
+  .grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+  .cell{background:#0a0f2b;border:1px solid var(--line);border-radius:14px;aspect-ratio:.82;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden}
+  .cell .g{font-size:clamp(30px,9.5vw,52px);line-height:1}
+  .cell .n{font-size:9px;letter-spacing:.12em;color:var(--muted);margin-top:3px}
+  .cell.win{border-color:var(--win);box-shadow:0 0 0 2px rgba(61,220,132,.35),0 0 18px rgba(61,220,132,.35)}
+  .cell.scatter{border-color:var(--gold);box-shadow:0 0 0 2px rgba(255,201,77,.4)}
+  .cell.spinning .g{filter:blur(2px);opacity:.75}
+  @media (prefers-reduced-motion:no-preference){
+    .cell.win .g{animation:pop .5s ease}
+    @keyframes pop{40%{transform:scale(1.25)}}
+  }
+  #banner{min-height:52px;display:flex;align-items:center;justify-content:center;text-align:center;
+    font-size:clamp(16px,4.8vw,20px);font-weight:700;padding:8px 4px 2px}
+  #banner.win{color:var(--win)} #banner.partial{color:var(--partial)}
+  #banner.loss{color:var(--muted)} #banner.bonus{color:var(--gold)}
+  .controls{display:flex;gap:10px;align-items:stretch;margin-top:10px}
+  button{font:inherit;cursor:pointer;border-radius:14px;border:1px solid var(--line);
+    background:var(--panel2);color:var(--text);padding:12px 14px;font-weight:700}
+  button:disabled{opacity:.45;cursor:not-allowed}
+  button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+  #spinBtn{flex:1;font-size:clamp(20px,6vw,26px);padding:16px;background:linear-gradient(180deg,#ffdf7e,var(--gold));
+    color:#231a00;border:none;box-shadow:0 8px 24px rgba(255,201,77,.35)}
+  .betRow{display:flex;gap:8px;margin-top:10px}
+  .betRow button{flex:1}
+  .betRow button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent)}
+  .row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .row button{flex:1;min-width:100px}
+  section.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;margin-top:14px}
+  section.panel h2{margin:0 0 8px;font-size:17px}
+  label{display:block;font-size:13px;color:var(--muted);margin:10px 0 4px}
+  input,select{width:100%;font:inherit;padding:11px;border-radius:10px;border:1px solid var(--line);
+    background:#0a0f2b;color:var(--text)}
+  details{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-top:12px}
+  summary{cursor:pointer;font-weight:700}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px;font-variant-numeric:tabular-nums}
+  th,td{padding:5px 4px;text-align:right;border-bottom:1px solid var(--line)}
+  th:first-child,td:first-child{text-align:left}
+  .fine{color:var(--muted);font-size:13px;line-height:1.5}
+  dialog{border:1px solid var(--line);border-radius:18px;background:var(--panel2);color:var(--text);
+    max-width:min(92vw,440px);padding:20px}
+  dialog::backdrop{background:rgba(0,0,0,.65)}
+  .confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+  .confetti i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px}
+  @media (prefers-reduced-motion:no-preference){
+    .confetti i{animation:fall 1.6s ease-in forwards}
+    @keyframes fall{to{transform:translateY(105dvh) rotate(560deg);opacity:.2}}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🚀 ORBITAL <span class="gold">SLOTS</span></h1>
+    <p class="sub">Play credits only — no real money, no prizes. Odds published below.</p>
+    <div class="pool"><div class="label">PROGRESSIVE POOL · FIVE ROCKETS ON A LINE</div>
+      <div class="amt" id="pool">1,000</div></div>
+  </header>
+
+  <div class="stats" aria-label="Session status, always visible">
+    <div class="stat"><div class="k">BALANCE</div><div class="v" id="balance">—</div></div>
+    <div class="stat"><div class="k">SESSION NET</div><div class="v" id="net">—</div></div>
+    <div class="stat"><div class="k">TIME</div><div class="v" id="clock">0:00</div></div>
+    <div class="stat"><div class="k">SPINS</div><div class="v" id="spins">0</div></div>
+  </div>
+
+  <main class="machine">
+    <div class="grid" id="grid" aria-label="Slot reels"></div>
+    <div id="banner" aria-live="polite">Set your limits, then start your session.</div>
+    <div class="controls">
+      <button id="spinBtn" disabled>START SESSION FIRST</button>
+    </div>
+    <div class="betRow" role="group" aria-label="Total bet across 10 lines">
+      <button data-bet="10" aria-pressed="true">Bet 10</button>
+      <button data-bet="20" aria-pressed="false">Bet 20</button>
+      <button data-bet="50" aria-pressed="false">Bet 50</button>
+      <button data-bet="100" aria-pressed="false">Bet 100</button>
+    </div>
+    <div class="row">
+      <button id="autoBtn" disabled>Auto ×10</button>
+      <button id="soundBtn" aria-pressed="true">🔊 Sound on</button>
+      <button id="endBtn" disabled>End session</button>
+    </div>
+    <p class="fine" id="autoNote">Auto-play is capped at 10 spins and stops on any bonus, big win,
+      reality check, or limit. The outcome of every spin is drawn before the reels move —
+      skipping the animation never changes it. No spin is ever “due”: each one is independent.</p>
+  </main>
+
+  <section class="panel" id="setup">
+    <h2>Session limits — set before you play</h2>
+    <p class="fine">Limits lock when the session starts and cannot be raised mid-session.
+      To change them you end the session first. That is deliberate.</p>
+    <label for="startBalance">Starting play credits</label>
+    <input id="startBalance" type="number" value="1000" min="100" step="100">
+    <label for="lossLimit">Stop if I am down (credits)</label>
+    <input id="lossLimit" type="number" value="500" min="10" step="10">
+    <label for="timeLimit">Stop after (minutes)</label>
+    <input id="timeLimit" type="number" value="30" min="1" step="1">
+    <div class="row"><button id="startBtn">Start session</button></div>
+  </section>
+
+  <details>
+    <summary>Paytable &amp; published odds</summary>
+    <div id="odds"></div>
+    <p class="fine">Simulated return to player: <strong>94.8%</strong> over 300,000 seeded spins,
+      including the bonus round and progressive. Hit rate 31.6% of paid spins return something;
+      12.0% return less than the bet — those are net losses and this machine says so, in plain
+      language, with no win sounds. Bonus (3+ scatters, 8 free spins at 2×) lands about
+      1 in 28 paid spins. Symbol weights below are the exact weights the engine draws from;
+      there is no near-miss weighting and no hot or cold state.</p>
+  </details>
+
+  <details>
+    <summary>Session history &amp; audit log</summary>
+    <div id="history"><p class="fine">No spins yet.</p></div>
+    <div class="row"><button id="exportBtn">Export session log (JSON)</button></div>
+  </details>
+
+  <p class="fine" style="margin-top:14px">18+. Play credits have no cash value and cannot be bought,
+    sold, or redeemed. If gambling stops being fun, stop — and consider your national
+    problem-gambling helpline (US: 1-800-GAMBLER).</p>
+</div>
+
+<dialog id="reality">
+  <h2>Reality check</h2>
+  <p id="realityText" class="fine"></p>
+  <div class="row">
+    <button id="realityContinue">Continue</button>
+    <button id="realityEnd">End session</button>
+  </div>
+</dialog>
+
+<dialog id="summary">
+  <h2>Session summary</h2>
+  <p id="summaryText" class="fine"></p>
+  <div class="row"><button id="summaryClose">Close</button></div>
+</dialog>
+
+<script>/*__ENGINE__*/</script>
+<script>
+(function(){
+'use strict';
+var E = window.OrbitalEngine;
+var GLYPH = {STAR:'⭐',MOON:'🌙',COMET:'☄️',SAT:'🛰️',PLANET:'🪐',GEM:'💎',ROCKET:'🚀',WILD:'🌌',SCATTER:'✦'};
+var $ = function(id){return document.getElementById(id)};
+var fmt = function(n){return n.toLocaleString('en-US')};
+var signed = function(n){return (n>0?'+':'')+fmt(n)};
+var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+var session=null, bet=10, spinning=false, skipAnim=false, autoLeft=0, paidSpins=0;
+var records=[], soundOn=true, audio=null, startWall=null, clockTimer=null;
+var rng = E.cryptoRng();
+
+/* --- grid --- */
+var cells=[];
+(function buildGrid(){
+  var g=$('grid');
+  for(var row=0;row<3;row++) for(var reel=0;reel<5;reel++){
+    var d=document.createElement('div'); d.className='cell';
+    d.innerHTML='<div class="g">⭐</div><div class="n">STAR</div>';
+    g.appendChild(d); cells[reel*3+row]=d;
+  }
+})();
+function paintCell(reel,row,sym,cls){
+  var c=cells[reel*3+row];
+  c.className='cell'+(cls?' '+cls:'');
+  c.querySelector('.g').textContent=GLYPH[sym];
+  c.querySelector('.n').textContent=sym;
+}
+function paintGrid(grid,winCells,scatterCells){
+  for(var reel=0;reel<5;reel++) for(var row=0;row<3;row++){
+    var key=reel+','+row;
+    paintCell(reel,row,grid[reel][row],
+      winCells&&winCells[key]?'win':(scatterCells&&scatterCells[key]?'scatter':''));
+  }
+}
+
+/* --- sound: synthesized, distinct per honest outcome class --- */
+function tone(freq,dur,type,delay){
+  if(!soundOn) return;
+  try{
+    audio = audio || new (window.AudioContext||window.webkitAudioContext)();
+    var t=audio.currentTime+(delay||0), o=audio.createOscillator(), g=audio.createGain();
+    o.type=type||'sine'; o.frequency.value=freq;
+    g.gain.setValueAtTime(.12,t); g.gain.exponentialRampToValueAtTime(.001,t+dur);
+    o.connect(g).connect(audio.destination); o.start(t); o.stop(t+dur);
+  }catch(e){/* sound is optional, never blocks play */}
+}
+var sfx={
+  stop:function(){tone(220,.07,'triangle')},
+  win:function(){[523,659,784,1047].forEach(function(f,i){tone(f,.22,'sine',i*.09)})},
+  big:function(){[523,659,784,1047,1319,1568].forEach(function(f,i){tone(f,.3,'sine',i*.11)})},
+  partial:function(){tone(330,.15,'sine')},       /* neutral: NOT a win sound */
+  loss:function(){},
+  bonus:function(){[392,523,659,784].forEach(function(f,i){tone(f,.25,'triangle',i*.12)})}
+};
+function confetti(){
+  if(reduced) return;
+  var box=document.createElement('div'); box.className='confetti';
+  var colors=['#ffc94d','#3ddc84','#6c5cff','#ff7ab6','#8fb7ff'];
+  for(var i=0;i<60;i++){var p=document.createElement('i');
+    p.style.left=(Math.random()*100)+'vw';
+    p.style.background=colors[i%colors.length];
+    p.style.animationDelay=(Math.random()*.4)+'s'; box.appendChild(p);}
+  document.body.appendChild(box);
+  setTimeout(function(){box.remove()},2400);
+}
+
+/* --- odds panel, generated from the engine's own constants --- */
+(function odds(){
+  var rows=Object.keys(E.PAYTABLE).map(function(s){
+    var p=E.PAYTABLE[s];
+    return '<tr><td>'+GLYPH[s]+' '+s+'</td><td>'+E.WEIGHTS[s]+'%</td><td>'+p[3]+'</td><td>'+p[4]+'</td><td>'+p[5]+'</td></tr>';
+  }).join('');
+  rows+='<tr><td>✦ SCATTER</td><td>'+E.WEIGHTS.SCATTER+'%</td><td colspan="3">3+ anywhere: 8 free spins at 2× + 2×/5×/20× total bet</td></tr>';
+  $('odds').innerHTML='<table><tr><th>Symbol</th><th>Weight/cell</th><th>3</th><th>4</th><th>5</th></tr>'+rows+
+    '</table><p class="fine">Line pays are per credit on that line (total bet ÷ 10 lines), '+
+    'left to right, best win per line. 🌌 WILD substitutes for every symbol except SCATTER. '+
+    'Five 🚀/🌌 on a line wins the progressive pool, seeded at 1,000 and fed by 1% of each paid bet.</p>';
+})();
+
+function refreshStats(){
+  if(!session) return;
+  $('balance').textContent=fmt(session.balance);
+  var net=session.balance-session.startBalance, el=$('net');
+  el.textContent=signed(net); el.className='v '+(net>0?'pos':net<0?'neg':'');
+  $('spins').textContent=fmt(session.spins);
+  $('pool').textContent=fmt(Math.floor(session.progressiveTenths/10));
+}
+function tickClock(){
+  if(!startWall) return;
+  var s=Math.floor((Date.now()-startWall)/1000);
+  $('clock').textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+}
+function banner(text,cls){var b=$('banner');b.textContent=text;b.className=cls||''}
+function setControls(){
+  var active=session&&session.state!=='ENDED';
+  $('spinBtn').disabled=!active||spinning;
+  $('spinBtn').textContent=!session?'START SESSION FIRST'
+    :session.state==='ENDED'?'SESSION ENDED'
+    :spinning?'SKIP ANIMATION'
+    :session.freeSpinsRemaining>0?'FREE SPIN ('+session.freeSpinsRemaining+' LEFT)':'SPIN · '+bet;
+  $('autoBtn').disabled=!active||spinning||session.freeSpinsRemaining>0;
+  $('autoBtn').textContent=autoLeft>0?'Stop auto ('+autoLeft+')':'Auto ×10';
+  $('endBtn').disabled=!active;
+  document.querySelectorAll('[data-bet]').forEach(function(b){
+    b.disabled=!!(session&&session.freeSpinsRemaining>0)||spinning;
+    b.setAttribute('aria-pressed',String(Number(b.dataset.bet)===bet));
+  });
+}
+function renderHistory(){
+  if(!records.length){$('history').innerHTML='<p class="fine">No spins yet.</p>';return}
+  var rows=records.slice(-8).reverse().map(function(r){
+    return '<tr><td>#'+r.n+'</td><td>'+r.bet+'</td><td>'+fmt(r.payout)+'</td><td>'+signed(r.net)+
+      '</td><td>'+r.cls.replace('_',' ')+'</td></tr>'}).join('');
+  $('history').innerHTML='<table><tr><th>Spin</th><th>Bet</th><th>Returned</th><th>Net</th><th>Outcome</th></tr>'+
+    rows+'</table><p class="fine">Log hash (tamper-evident chain): '+(session?session.logHash:'—')+'</p>';
+}
+
+function animate(grid){
+  return new Promise(function(resolve){
+    if(reduced){paintGrid(grid);resolve();return}
+    skipAnim=false;
+    var reel=0;
+    var cycler=setInterval(function(){
+      for(var r=reel;r<5;r++) for(var row=0;row<3;row++)
+        paintCell(r,row,E.SYMBOLS[Math.floor(Math.random()*E.SYMBOLS.length)],'spinning');
+    },70);
+    var step=setInterval(function(){
+      if(skipAnim) reel=5;
+      if(reel<5){
+        for(var row=0;row<3;row++) paintCell(reel,row,grid[reel][row]);
+        sfx.stop(); reel++;
+      }
+      if(reel>=5){clearInterval(step);clearInterval(cycler);paintGrid(grid);resolve()}
+    },190);
+  });
+}
+
+function showResult(result){
+  var winCells={}, scatterCells={};
+  result.lineWins.forEach(function(w){
+    for(var reel=0;reel<w.count;reel++) winCells[reel+','+E.LINES[w.line][reel]]=true;
+  });
+  for(var reel=0;reel<5;reel++) for(var row=0;row<3;row++)
+    if(result.grid[reel][row]==='SCATTER') scatterCells[reel+','+row]=true;
+  paintGrid(result.grid,winCells,scatterCells);
+
+  if(result.jackpot){
+    banner('🏆 PROGRESSIVE! +'+fmt(result.payout)+' credits','win'); sfx.big(); confetti();
+  }else if(result.freeSpinsAwarded>0){
+    banner('✦ BONUS: '+result.freeSpinsAwarded+' free spins at 2× — returned '+fmt(result.payout),'bonus');
+    sfx.bonus(); confetti();
+  }else if(result.classification==='WIN'){
+    banner('WIN +'+fmt(result.payout)+' · net '+signed(result.netThisSpin)+' this spin','win');
+    if(result.payout>=result.bet*10){sfx.big();confetti()}else sfx.win();
+    if(navigator.vibrate) navigator.vibrate(30);
+  }else if(result.classification==='PUSH'){
+    banner('Returned '+fmt(result.payout)+' — exactly your bet back. Net 0.','partial'); sfx.partial();
+  }else if(result.classification==='PARTIAL_RETURN'){
+    banner('Returned '+fmt(result.payout)+' of '+result.bet+' — net '+signed(result.netThisSpin)+' this spin.','partial');
+    sfx.partial();
+  }else{
+    banner(result.inBonus?'Free spin returned 0.':'No return. Net '+signed(result.netThisSpin)+' this spin.','loss');
+    sfx.loss();
+  }
+}
+
+function realityCheck(){
+  autoLeft=0;
+  var mins=Math.max(1,Math.round((Date.now()-startWall)/60000));
+  $('realityText').textContent='You have played '+paidSpins+' paid spins over about '+mins+
+    ' minute(s). Wagered '+fmt(session.totalWagered)+', returned '+fmt(session.totalReturned)+
+    ', session net '+signed(session.balance-session.startBalance)+' credits. '+
+    'Continuing is your choice — nothing is due, and the next spin is independent of the last.';
+  $('reality').showModal();
+}
+function endSession(reason){
+  if(!session) return;
+  autoLeft=0; session=E.endSession(session);
+  clearInterval(clockTimer); refreshStats(); setControls(); renderHistory();
+  $('summaryText').textContent=(reason?reason+' ':'')+'Spins: '+session.spins+
+    ' · wagered '+fmt(session.totalWagered)+' · returned '+fmt(session.totalReturned)+
+    ' · final net '+signed(session.balance-session.startBalance)+' credits'+
+    ' · biggest single return '+fmt(session.biggestWin)+
+    ' · bonuses '+session.bonuses+' · jackpots '+session.jackpots+'.'+
+    ' Start a new session below whenever you like — limits reset only between sessions.';
+  ['startBalance','lossLimit','timeLimit'].forEach(function(id){$(id).disabled=false});
+  $('startBtn').disabled=false;
+  $('summary').showModal();
+}
+
+async function doSpin(){
+  if(!session||spinning||session.state==='ENDED') return;
+  spinning=true; setControls();
+  var out;
+  try{ out=E.spin(session,bet,rng,Date.now()); }
+  catch(e){
+    spinning=false; autoLeft=0; setControls();
+    if(e.code==='TIME_LIMIT'){endSession('Time limit reached.');return}
+    banner(e.message,'loss'); return;
+  }
+  session=out.session;
+  var result=out.result;
+  if(!result.inBonus) paidSpins++;
+  records.push({n:session.spins,bet:result.cost,payout:result.payout,
+    net:result.netThisSpin,cls:result.classification,hash:result.logHash,
+    grid:result.grid});
+  await animate(result.grid);
+  showResult(result); refreshStats(); renderHistory();
+  spinning=false; setControls();
+
+  if(result.ended){
+    endSession(result.endReason==='LOSS_LIMIT'?'Loss limit reached — session stopped as planned.'
+      :'Balance below the minimum bet.');
+    return;
+  }
+  if(!result.inBonus && paidSpins>0 && paidSpins%50===0 && session.freeSpinsRemaining===0){
+    realityCheck(); return;
+  }
+  if(session.freeSpinsRemaining>0){
+    autoLeft=0; setControls();
+    setTimeout(doSpin,reduced?150:1000); return;
+  }
+  if(autoLeft>0){
+    if(result.payout>=result.bet*10){autoLeft=0;setControls();return}
+    autoLeft--; setControls();
+    if(autoLeft>0) setTimeout(doSpin,reduced?150:650);
+  }
+}
+
+$('startBtn').addEventListener('click',function(){
+  try{
+    session=E.createSession({
+      startBalance:Number($('startBalance').value),
+      lossLimit:Number($('lossLimit').value),
+      timeLimitMin:Number($('timeLimit').value),
+      nowMs:Date.now()});
+  }catch(e){banner(e.message,'loss');return}
+  records=[]; paidSpins=0; autoLeft=0; startWall=Date.now();
+  ['startBalance','lossLimit','timeLimit'].forEach(function(id){$(id).disabled=true});
+  $('startBtn').disabled=true;
+  clearInterval(clockTimer); clockTimer=setInterval(tickClock,1000); tickClock();
+  banner('Session started. Limits locked: down '+fmt(session.lossLimit)+' or '+
+    session.timeLimitMin+' minutes, whichever comes first.','bonus');
+  refreshStats(); renderHistory(); setControls();
+});
+$('spinBtn').addEventListener('click',function(){
+  if(spinning){skipAnim=true;return}
+  autoLeft=0; doSpin();
+});
+document.querySelectorAll('[data-bet]').forEach(function(b){
+  b.addEventListener('click',function(){bet=Number(b.dataset.bet);setControls()});
+});
+$('autoBtn').addEventListener('click',function(){
+  if(autoLeft>0){autoLeft=0;setControls();return}
+  autoLeft=10; setControls(); doSpin();
+});
+$('soundBtn').addEventListener('click',function(){
+  soundOn=!soundOn;
+  this.textContent=soundOn?'🔊 Sound on':'🔇 Sound off';
+  this.setAttribute('aria-pressed',String(soundOn));
+});
+$('endBtn').addEventListener('click',function(){endSession('You ended the session.')});
+$('realityContinue').addEventListener('click',function(){$('reality').close()});
+$('realityEnd').addEventListener('click',function(){$('reality').close();endSession('You ended the session at the reality check.')});
+$('summaryClose').addEventListener('click',function(){$('summary').close()});
+$('exportBtn').addEventListener('click',function(){
+  var blob=new Blob([JSON.stringify({game:'orbital-slots',exportedAt:new Date().toISOString(),
+    records:records},null,2)],{type:'application/json'});
+  var a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+  a.download='orbital-slots-session.json'; a.click(); URL.revokeObjectURL(a.href);
+});
+document.addEventListener('keydown',function(e){
+  if(e.code==='Space'&&!e.repeat&&session&&session.state!=='ENDED'&&
+     !/INPUT|BUTTON|SUMMARY/.test(document.activeElement.tagName)){
+    e.preventDefault(); if(spinning)skipAnim=true; else{autoLeft=0;doSpin()}
+  }
+});
+setControls();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "description": "Ledger-first payout core built from the ground up. Sandbox provider only; live mode is gated.",
+  "engines": {
+    "node": ">=18"
+  },
+  "main": "peer-pay.js",
+  "name": "peer-pay",
+  "private": true,
+  "scripts": {
+    "check": "node --check peer-pay.js && node --check process-payout.js && node --check authorization.js && node --check onboarding.js",
+    "test": "node --test peer-pay.test.js process-payout.test.js authorization.test.js onboarding.test.js"
+  },
+  "version": "0.1.0"
+}
