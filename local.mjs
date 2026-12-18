@@ -10,7 +10,7 @@ export function openStore(filename=':memory:'){
  return {db,exec:(sql,...a)=>db.prepare(sql).all(...a),tx:fn=>{db.exec('BEGIN IMMEDIATE');try{const v=fn();db.exec('COMMIT');return v;}catch(e){db.exec('ROLLBACK');throw e;}}};
 }
 export function localServer(core){
- const assets={'/':'index.html','/index.html':'index.html','/styles.css':'styles.css','/app.js':'app.js','/manifest.webmanifest':'manifest.webmanifest','/sw.js':'sw.js','/icon-192.png':'icon-192.png','/icon-512.png':'icon-512.png'};
+ const assets={'/pair':'pair.html','/pair.html':'pair.html','/pair.js':'pair.js','/fleet-client.js':'fleet-client.js','/admin':'admin.html','/display':'display.html','/admin.html':'admin.html','/admin.css':'admin.css','/admin.js':'admin.js','/display.html':'display.html','/display.js':'display.js','/':'index.html','/index.html':'index.html','/styles.css':'styles.css','/app.js':'app.js','/manifest.webmanifest':'manifest.webmanifest','/sw.js':'sw.js','/icon-192.png':'icon-192.png','/icon-512.png':'icon-512.png'};
  const types={'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.png':'image/png','.webmanifest':'application/manifest+json'};
  return http.createServer(async(req,res)=>{
   try{
@@ -26,7 +26,7 @@ export function localServer(core){
 }
 if(process.argv[1]===fileURLToPath(import.meta.url)){
  fs.mkdirSync(path.join(here,'data'),{recursive:true,mode:0o700});process.umask(0o077);
- const store=openStore(path.join(here,'data','machine.sqlite')),core=new MachineCore(store,process.env.ADMIN_API_KEY),server=localServer(core);
+ const store=openStore(path.join(here,'data','machine.sqlite')),core=new MachineCore(store,process.env.ADMIN_API_KEY,{readKey:process.env.ORACLE_READ_KEY,signingKey:process.env.ORACLE_SIGNING_KEY,peerWalletAddress:process.env.ORACLE_PEER_WALLET_ADDRESS}),server=localServer(core);
  const timer=setInterval(()=>core.settleDue(),1500);timer.unref();
  server.listen(Number(process.env.PORT)||3000,'127.0.0.1',()=>console.log('AXIOM VLT demo: http://127.0.0.1:'+(Number(process.env.PORT)||3000)));
 }

@@ -6,3 +6,7 @@ data/
 *.sqlite
 *.sqlite-wal
 *.sqlite-shm
+__pycache__/
+*.pyc
+oracle-data/
+*.env

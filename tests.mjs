@@ -39,7 +39,7 @@ test('full authenticated machine flow and accounting',async()=>{
   assert.equal((await call('POST','/demo/deposit',{amountCredits:1000},'add-credit-test-123')).data.availableCredits,2000);
   assert.equal((await call('POST','/demo/deposit',{amountCredits:1001},'add-credit-test-123')).status,409);
   assert.equal((await call('POST','/demo/deposit',{amountCredits:1000},'cross-origin-123456',{Origin:'https://evil.test'})).status,403);
-  let wager=0,paid=0;
+  let wager=0,paid=0,progressivePaid=0;
   for(const mode of ['classic','single','five']){
    const c=(await call('POST','/fairness/commitment',{mode})).data;assert.equal(c.serverSeed,undefined);
    assert.equal((await call('POST','/fairness/commitment',{mode})).data.commitmentId,c.commitmentId);
@@ -47,10 +47,10 @@ test('full authenticated machine flow and accounting',async()=>{
    const key='spin-valid-'+mode+'-123456';const [a,b]=await Promise.all([call('POST','/spin',data,key),call('POST','/spin',data,key)]);
    assert.equal(a.status,200);assert.deepEqual(a.data,b.data);assert.equal(a.data.proof.serverSeedHash,c.serverSeedHash);assert.equal(a.data.proof.rulesHash,c.rulesHash);
    const v=await spin(mode,a.data.proof.serverSeed,data.clientSeed,c.nonce,2);assert.deepEqual(v.grid,a.data.grid);assert.equal(v.totalWin,a.data.totalWin);
-   assert.equal((await call('POST','/spin',data,key+'-new')).status,409);wager+=a.data.totalBet;paid+=a.data.totalWin;
+   assert.equal((await call('POST','/spin',data,key+'-new')).status,409);wager+=a.data.totalBet;paid+=a.data.totalWin;progressivePaid+=a.data.progressiveWin;
   }
-  const f=(await call('GET','/machine-math')).data;assert.equal(f.wageredHundredths,wager*100);assert.equal(f.operationalHundredths,wager*8);assert.equal(f.progressiveHundredths,0);assert.equal(f.paidHundredths,paid*100);
-  assert.equal(f.prizeHundredths,500000+wager*92-paid*100);
+  const f=(await call('GET','/machine-math')).data;assert.equal(f.wageredHundredths,wager*100);assert.equal(f.operationalHundredths,wager*8);assert.equal(f.progressiveHundredths,wager-progressivePaid*100);assert.equal(f.paidHundredths,(paid+progressivePaid)*100);
+  assert.equal(f.prizeHundredths,500000+wager*91-paid*100);
   const before=(await call('GET','/balance')).data.availableCredits;
   const p=await call('POST','/request-payout',{amountCredits:500},'withdrawal-test-123');assert.equal(p.status,202);assert.equal(p.data.realMoneyTransferred,false);
   assert.equal((await call('GET','/balance')).data.reservedCredits,500);
@@ -73,5 +73,58 @@ test('full authenticated machine flow and accounting',async()=>{
   assert.equal(store.exec('SELECT used FROM commitments WHERE id=?',noFunds.commitmentId)[0].used,0);
   store.exec('UPDATE machine_funds SET prize=? WHERE id=1',prior);assert.equal(core.audit(),true);
   assert.ok(account.startsWith('player-'));
+ }finally{await new Promise(r=>server.close(r));store.db.close();}
+});
+test('admin settings, fleet pairing, telemetry, OTA and protected fairness',async()=>{
+ const adminKey='test-admin-key-very-long-not-a-real-key',readKey='test-oracle-read-key-very-long-not-real',signingKey='test-oracle-sign-key-very-long-not-real';
+ const store=openStore(),core=new MachineCore(store,adminKey,{readKey,signingKey,peerWalletAddress:'0x1111111111111111111111111111111111111111'}),server=localServer(core);
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port;
+ try{
+  const request=async(path,method='GET',data,headers={})=>{const r=await fetch(base+path,{method,headers:{Origin:base,...(data!==undefined?{'Content-Type':'application/json'}:{}),...headers},body:data===undefined?undefined:JSON.stringify(data)});return {status:r.status,data:await r.json(),cookie:r.headers.get('set-cookie')?.split(';')[0]};};
+  const auth={'X-Admin-Key':adminKey};
+  for(const path of ['/admin','/display','/pair'])assert.equal((await fetch(base+path)).status,200);
+  assert.equal((await request('/api/admin/settings')).status,401);
+  const initial=(await request('/api/admin/settings','GET',undefined,auth)).data;
+  assert.equal(initial.revision,1);
+  const next={...initial.settings,theme:'emerald',screen:'compact',soundProfile:'synth',voiceEnabled:true,paused:true};
+  const saveHeaders={...auth,'Idempotency-Key':crypto.randomUUID()};
+  assert.equal((await request('/api/admin/settings','PUT',{revision:1,settings:next},saveHeaders)).data.revision,2);
+  assert.equal((await request('/api/admin/settings','PUT',{revision:1,settings:next},saveHeaders)).data.revision,2);
+  assert.equal((await request('/api/admin/settings','PUT',{revision:1,settings:next},{...auth,'Idempotency-Key':crypto.randomUUID()})).status,409);
+  assert.equal((await request('/api/admin/settings','PUT',{revision:2,settings:{...next,progressiveRate:20}},{...auth,'Idempotency-Key':crypto.randomUUID()})).status,400);
+  assert.equal((await request('/cabinet-settings')).data.settings.screen,'compact');
+  const session=await request('/demo/session','POST');const playerCookie=session.cookie;
+  assert.equal((await request('/fairness/commitment','POST',{mode:'classic'},{Cookie:playerCookie})).status,423);
+  assert.equal((await request('/api/admin/settings','PUT',{revision:2,settings:{...next,paused:false}},{...auth,'Idempotency-Key':crypto.randomUUID()})).status,200);
+  const node=(await request('/api/admin/fleet/enroll','POST',{label:'Pi Zero WH 01'},auth)).data;assert.ok(node.browserCode&&node.agentCode);
+  const browser=await request('/fleet/pair','POST',{code:node.browserCode,kind:'browser'});assert.equal(browser.status,200);
+  assert.equal((await request('/fleet/pair','POST',{code:node.browserCode,kind:'browser'})).status,401);
+  const agent=await request('/fleet/pair','POST',{code:node.agentCode,kind:'agent'});assert.equal(agent.status,200);
+  const bt={release:'3.0.0',uptimeSec:10,width:390,height:844,platform:'ios',displayMode:'standalone',appliedEpoch:0},agentT={release:'3.0.0',uptimeSec:20,diskFreeMiB:2000,memAvailableMiB:230,sensors:{cabinetTempC:null,cpuTempC:42,doorOpen:null,humidityPct:null,underVoltage:false,vibrationRms:null}};
+  assert.equal((await request('/fleet/heartbeat','POST',bt)).status,401);
+  assert.equal((await request('/fleet/heartbeat','POST',bt,{Cookie:browser.cookie})).status,200);
+  assert.equal((await request('/fleet/heartbeat','POST',agentT,{Authorization:'Bearer '+agent.data.token})).status,200);
+  const command=await request('/api/admin/fleet/command','POST',{nodeId:node.nodeId,command:'ota'},{...auth,'Idempotency-Key':crypto.randomUUID()});assert.equal(command.data.otaEpoch,1);
+  assert.equal((await request('/fleet/heartbeat','POST',{...bt,appliedEpoch:1},{Cookie:browser.cookie})).data.otaEpoch,1);
+  const fleet=(await request('/api/admin/fleet','GET',undefined,auth)).data;assert.equal(fleet.totals.enrolled,1);assert.equal(fleet.nodes[0].ota_applied,1);assert.equal(fleet.nodes[0].agent_telemetry.sensors.cpuTempC,42);assert.equal(fleet.nodes[0].browser_telemetry.platform,'ios');assert.equal(fleet.nodes[0].browser_telemetry.displayMode,'standalone');assert.equal(fleet.nodes[0].agent_token,undefined);
+  assert.equal((await request('/api/admin/fleet/report?node='+node.nodeId,'GET',undefined,auth)).data.samples.length,3);
+  // Resolve a deterministic classic bonus, after accumulating a pool through accepted wagers.
+  const account=session.data.account;let contribution=0;
+  for(let i=0;i<22;i++){
+   const c=await core.commit(account,'five');const r=await core.play(account,crypto.randomUUID(),{mode:'five',betPerLine:1,clientSeed:freshSeed(),commitmentId:c.commitmentId},node.nodeId);contribution+=r.oracle.contributionHundredths;
+  }
+  const c=await core.commit(account,'classic'),seed=store.exec('SELECT seed FROM commitments WHERE id=?',c.commitmentId)[0].seed;
+  let clientSeed,selected;for(let i=0;i<10000;i++){clientSeed=i.toString(16).padStart(64,'0');selected=await spin('classic',seed,clientSeed,c.nonce,1);if(selected.bonusTriggered)break;}
+  assert.ok(selected.bonusTriggered);const result=await core.play(account,crypto.randomUUID(),{mode:'classic',betPerLine:1,clientSeed,commitmentId:c.commitmentId},node.nodeId);
+  assert.equal(result.totalWin,250);assert.ok(result.progressiveWin>0);assert.equal(result.progressiveWin,Math.floor((contribution+1)/100));assert.equal(result.totalAward,result.totalWin+result.progressiveWin);assert.equal(result.oracle.poolAfterHundredths,(contribution+1)%100);
+  assert.equal(core.audit(),true);assert.throws(()=>store.exec('DELETE FROM oracle_journal'),/append only/);
+  const nonce=freshSeed(),e=await request('/api/oracle/events?after=0&nonce='+nonce,'GET',undefined,{'X-Oracle-Key':readKey});assert.equal(e.status,200);const p=JSON.parse(e.data.payload);assert.equal(p.rows.length,23);assert.equal(p.nonce,nonce);assert.equal(p.auditPassed,true);
+  const key=await crypto.subtle.importKey('raw',new TextEncoder().encode(signingKey),{name:'HMAC',hash:'SHA-256'},false,['verify']);
+  assert.ok(await crypto.subtle.verify('HMAC',key,fromHex(e.data.signature),new TextEncoder().encode(e.data.payload)));
+  const ob=await request('/api/oracle/heartbeat','POST',{seq:p.head,status:'VERIFIED',axiom0:'UNKNOWN',ollama:'UNKNOWN'},{'X-Oracle-Key':readKey});assert.equal(ob.status,200);
+  const state=(await request('/api/admin/status','GET',undefined,auth)).data;assert.equal(state.oracle.observer.seq,23);assert.equal(state.oracle.walletConnectionVerified,false);
+  assert.equal((await request('/api/admin/fleet','GET',undefined,auth)).data.nodes[0].spins,23);
+  const revoked=await request('/api/admin/fleet/command','POST',{nodeId:node.nodeId,command:'revoke'},{...auth,'Idempotency-Key':crypto.randomUUID()});assert.equal(revoked.status,200);
+  assert.equal((await request('/fleet/heartbeat','POST',bt,{Cookie:browser.cookie})).status,401);
  }finally{await new Promise(r=>server.close(r));store.db.close();}
 });

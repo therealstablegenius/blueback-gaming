@@ -1,0 +1,19 @@
+[Unit]
+Description=Blueback Gaming read-only telemetry
+After=network-online.target
+Wants=network-online.target
+[Service]
+Type=simple
+User=blueback
+Group=blueback
+ExecStart=/usr/bin/python3 /opt/blueback/pi/agent.py --config /var/lib/blueback/node.json
+Restart=on-failure
+RestartSec=20
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+StateDirectory=blueback
+UMask=0077
+[Install]
+WantedBy=multi-user.target

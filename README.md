@@ -1,4 +1,4 @@
-# AXIOM VLT — Cloudflare-ready demo PWA
+# Blueback Gaming · AXIOM VLT 3.0 — Cabinet fleet and Oracle
 
 A touchscreen-capable digital slot cabinet. This package is **DEMO ONLY**. Credits are free, nonredeemable and do not represent currency or crypto. The application deliberately cannot accept or transfer real money; the separate Peer Pay adapters are reference code for a separately approved and audited live integration.
 
@@ -26,7 +26,7 @@ npm run deploy
 
 Wrangler will return your Worker URL. Open that HTTPS URL on the intended device. Use the browser's **Install app** / **Add to Home Screen** feature where supported. For a cabinet, open the HTTPS URL in a browser's kiosk mode on the intended touchscreen computer.
 
-The deployment name is `axiom-vlt-demo`. Change it in the Wrangler configuration if that name conflicts. The Durable Object is a single shared machine; it is not a distributed fleet or high-throughput production system. We have not deployed to your account, tested Wrangler / workerd, benchmarked Cloudflare load, or obtained regulatory certification.
+The deployment name is `axiom-vlt-demo`. Change it in the Wrangler configuration if that name conflicts. The Durable Object is a single shared authoritative demo ledger and fleet registry. Enrollment has no fixed application-level node cap, but the current storage, polling, rate limits and shared coordinator impose finite capacity. Do not claim unlimited throughput; use paginated fleet views, shard telemetry per node and keep progressive settlement authoritative before large-scale deployment. We have not deployed to your account, tested Wrangler / workerd, benchmarked Cloudflare load, or obtained regulatory certification.
 
 ## Game formats
 
@@ -46,16 +46,57 @@ The RNG uses Web Crypto HMAC-SHA256 with rejection sampling. The server issues a
 
 ## Accounting
 
-Each accepted wager is split into integer hundredths of a **demo** credit: 8% operator allocation and 92% prize reserve contribution; progressive allocation is disabled. Awards debit the prize reserve. This is an allocation, not guaranteed profit or solvency. The classic RTP exceeds the 92% prize contribution, so the reserve has negative expected drift for that mode before other costs. A starting demonstration reserve of 5,000 credits permits testing. If the reserve cannot cover a conservative maximum spin liability, the machine refuses the wager, rather than changing weights, lowering RTP or suppressing a winning outcome. No progressive jackpot award or contribution is configured. The reserve is tracked separately, without a fictitious jackpot.
+Each accepted wager allocates 8% to the operator, 91% to the base prize reserve, and 1% to the Oracle progressive reserve, using integer hundredths of demo credits. All three modes contribute, but only aligned **three TENX7 symbols in Classic 777** win the accrued progressive, in addition to the 250× base award. The triggering wager contributes before settlement. The player balance is whole-credit, so fractional jackpot credits remain in the pool. The base prize reserve must cover worst-case base liability and the account ceiling must accommodate the full possible progressive before any new wager can settle. The exact base RTP remains unchanged; the classic base RTP already exceeds the 91% contribution, and payouts/solvency are not guaranteed. A closed reserve refuses the wager; weights never change based on balances. A separate append-only Oracle journal links every new spin to its contribution, award, and before/after pool.
+
+The player verifies base RNG and paytable plus progressive arithmetic. This doesn't independently verify the shared jackpot balance; the independent signed observer compares the complete event sequence. HMAC authentication is shared-secret authentication, not public-key nonrepudiation. Old outstanding commitments are retired when new rules are requested; new commitments include the progressive rule. Legacy accepted receipts are not re-settled.
 
 ## Operator administration (demo only)
 
-Admin endpoints are disabled unless a secret of at least 32 characters is configured. On Cloudflare, run `npx wrangler secret put ADMIN_API_KEY` and provide a strong randomly generated secret. For local testing, set the ADMIN_API_KEY environment variable. Never share or embed it in frontend code.
+Open **/admin**. Set a unique random secret of at least 32 characters (Cloudflare: `npx wrangler secret put ADMIN_API_KEY`; local: environment). The console unlocks only after an authenticated API read and holds the entered key only in tab memory. Use HTTPS remotely. This prototype has a single shared operator key, not individual operator accounts or MFA; use an authenticated access proxy and scoped roles before production.
 
-- GET /api/admin/audit with X-Admin-Key returns aggregate vault balances and audit status, not player identifiers.
-- POST /api/admin/sweep-rake with X-Admin-Key, Idempotency-Key, and an application/json body containing a positive integer amountHundredths moves that exact amount from the demo operator vault into an append-only sweep receipt. It releases no player balance or prize reserve and transfers no real money.
+- Configure default game and permitted modes, screen layout, theme, local sound pack/volume, speech voice/language/rate, announcement scope, player theme override, and pause/resume. A revision-checked atomic save creates an append-only settings record. Cabinets refresh when idle.
+- Monitor prize/operator/progressive reserves, reconciliation, pending demo settlements and configuration history. Fixed RNG, payouts, rates and wallet credentials cannot be edited from this UI.
+- Enroll cabinets with two one-time, 10-minute pairing codes (browser and optional Pi agent). Each node uses its own revocable token; browser credentials are HttpOnly cookies, agent credentials are stored locally under restricted permissions. Enrolled browser spins are attributed to the node; unpaired demo spins are shown separately. The admin API never returns node secrets.
+- Fleet views are paginated at 50 rows; online is defined as a browser or agent heartbeat within 90 seconds. Machine accounting is authoritative; device health readings are self-reported. Raw samples are retained for seven days, with latest readings retained on the node. Export up to 500 recent samples/node as JSON. No player names, wallet addresses or payment details appear in the telemetry.
+- Queue **web OTA** on an individual node. The next idle browser checks the service worker for the currently deployed same-origin release, reloads and reports its release/generation. No arbitrary remote commands or package URL are accepted. Offline nodes remain pending; this does not upgrade Pi firmware, OS, Python agent or install a not-yet-deployed release. An agent-native signed release/rollback pipeline is a separate production requirement.
+- Open **/display** for the read-only progressive display; **/pair** or the cabinet footer to pair a cabinet browser, smartphone or tablet. Android and iOS devices can install the HTTPS PWA (browser support varies) or use it in the browser. Pair inside the actual installed app if its storage is separate. Phone nodes report viewport, broad platform, install mode, browser release and heartbeat; no GPS, raw user-agent, device fingerprint, or personal data. Pi agent pairing is optional. Mobile OS background suspension can stop heartbeats/OTA; update resumes when the PWA becomes active. Older browsers and individual phone models require validation.
+- Operator vault sweeps require an explicit action, same-origin request and idempotency key; no real money is transferred.
 
-Player ledger and machine journal changes, payout reservations, idempotency responses and nonce consumption occur in atomic SQLite transactions. The ledgers are append-only through normal SQL operations but are not tamper-proof against a privileged database administrator. The code is not an audited production accounting system.
+## Raspberry Pi Zero WH sensor node
+
+The Zero WH has 512 MB RAM and a single-core processor. Use Raspberry Pi OS Lite and the Python 3 standard-library agent; keep Cloudflare as the ledger host and Ollama on a separate capable host. The graphical kiosk/browser must be tested for ARMv6 compatibility and performance; the agent does not require a browser. On constrained display clients choose Compact and disable audio or voice if resources are insufficient. This code has not been exercised on physical Pi hardware.
+
+1. Copy `pi/agent.py` to the node. From administration enroll a cabinet, then pair its browser separately at /pair.
+2. From the Pi, run `python3 pi/agent.py --pair https://YOUR-WORKER-HOST`. Enter the agent code at the prompt. The config contains the node token; do not publish it.
+3. Run `python3 pi/agent.py --once`, then `python3 pi/agent.py` to report every 30 seconds with bounded retry/backoff. For unattended Linux operation use the supplied `pi/blueback-node.service` example after creating a restricted blueback service account, placing the script in /opt/blueback/pi and pairing under that account to /var/lib/blueback/node.json. Review the unit on the target OS before enabling it.
+
+The agent reads CPU temperature, free RAM/storage, OS uptime and current undervoltage status where supported. An external, independently calibrated sensor reader may atomically write /run/blueback/sensors.json (or pass --sensor-file) at least every 30 seconds using the following schema; readings older than 60 seconds or invalid values become unknown:
+
+```json
+{"observedAt": 1797570000, "cabinetTempC": 24.1, "humidityPct": 46.2, "doorOpen": false, "vibrationRms": 0.02}
+```
+
+The timestamp here is only an example. Use epoch seconds for the actual sample. Hardware selection, bus addresses, GPIO pin mapping, voltage levels and calibration require the actual sensor parts. Do not wire mains or actuator control into this telemetry agent; no sensor input influences game outcomes, wallet payments or game RNG. Multiple machines may have different sensor arrays.
+
+## AXIOM0 Oracle + Esmeralda + Ollama
+
+Configure distinct strong `ORACLE_READ_KEY` and `ORACLE_SIGNING_KEY` (both also distinct from ADMIN_API_KEY). Set Cloudflare secrets using `npx wrangler secret put` for each. The optional `ORACLE_PEER_WALLET_ADDRESS` is a Base-style EVM wallet reference for the existing Peer.xyz account, not a verified ownership connection or live custody instruction. It remains on the server; only an SHA-256 fingerprint appears in the private signed feed. Never supply a wallet private key to this service. Actual verified payment integration and wallet funding remain disabled.
+
+On a dedicated secure monitoring host, run a separate AXIOM0 instance ([repository](https://github.com/therealstablegenius/axiom0)) with a gaming-only data directory and its authenticated local API; do not mix municipal data. Run Ollama locally on that host. Set these environment variables in a restricted secret manager:
+
+- BLUEBACK_ORIGIN (trusted HTTPS Worker URL)
+- ORACLE_READ_KEY and ORACLE_SIGNING_KEY
+- AXIOM0_API_KEY (separate local AXIOM0 service key)
+- optional AXIOM0_URL (default http://127.0.0.1:8765), OLLAMA_URL (default http://127.0.0.1:11434), OLLAMA_MODEL
+
+```bash
+python3 oracle/esmeralda.py --once
+python3 oracle/esmeralda.py --advisory
+```
+
+Esmeralda replicates HMAC-authenticated pages, checks freshness, request nonce, sequence, pool continuity, contribution/award arithmetic and account fingerprint continuity, and preserves signed page evidence and checkpoints in a local SQLite database. AXIOM0's /v1/verify and Ollama /api/tags are checked for reachability; their actual status and ledger sync cursor are reported to administration; no remote service is assumed healthy without observation. The optional Ollama advisory uses only aggregate verified demo facts. Changing the wallet fingerprint requires a reviewed monitor checkpoint migration; never silently overwrite evidence. The observer cannot create spins, settle funds, adjust game math, or change admin settings. This is a new gaming bridge, not a deployed or independently certified AXIOM0 service. An HMAC verifier holding the key can forge signatures; independent public-key witnessing and tamper-evident external retention are future requirements.
+
+The current implementation prioritizes the strict shared ledger. An expandable production deployment should separate telemetry into per-node Durable Objects or partitioned storage, maintain asynchronous indexed summaries, use bounded queues and batch ingestion, implement operator SSO/MFA, signed release artifacts with staged rollout and rollback, external monitoring and backups, and load-test defined node/heartbeat targets. No finite deployment is literally unlimited.
 
 ## Wallet and payment integration boundary
 
@@ -71,9 +112,12 @@ For an approved future integration, obtain the current official Peer Pay SDK (th
 
 ## Verification
 
-Run `npm test`. Included tests cover the reel weights and exact arithmetic, special-bonus alignment, deterministic seeds, idempotent requests, access/CSRF, accounting split, demo deposits and payouts, ledger audit, reserve guard, and mock Peer Pay API behavior. The local PWA was also exercised in desktop and mobile Chromium, including switching formats/themes, proof verification and wallet simulation. The cloud runtime itself was not available for execution here.
+Run `npm test`. Included tests cover the reel weights and exact arithmetic, special-bonus alignment, deterministic seeds, idempotent requests, access/CSRF, accounting split, demo deposits and payouts, ledger audit, reserve guard, and mock Peer Pay API behavior. The local PWA and administration console were exercised in desktop and mobile Chromium: unlock, settings publication, pairing, spin proof and fleet heartbeat. Automated tests cover a positive progressive award, authenticated signed feed, device telemetry and OTA acknowledgement. The cloud runtime itself was not available for execution here.
 
 References:
+- https://www.raspberrypi.com/products/raspberry-pi-zero-w/
+- https://www.raspberrypi.com/news/raspberry-pi-product-series-explained/
+- https://docs.ollama.com/api/generate
 - https://developers.cloudflare.com/durable-objects/best-practices/access-durable-objects-storage/
 - https://developers.cloudflare.com/workers/static-assets/binding/
 - https://docs.pay.peer.xyz/api/payouts

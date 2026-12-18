@@ -1,6 +1,8 @@
 export type SymbolId='TENX7'|'WILD'|'SEVEN'|'DIAMOND'|'BAR'|'BELL'|'CHERRY';
 export type Mode='classic'|'single'|'five';
 export const ENGINE_VERSION='axiom-vlt-3';
+// Versioned public accounting policy; never selected dynamically by AI.
+export const PROGRESSIVE_POLICY={version:'oracle-progressive-v1',ratePercent:1,eligibleMode:'classic',trigger:'THREE_TENX7',awardUnit:'whole-credit',contributesAllModes:true} as const;
 type SymbolRule={id:SymbolId,weight:number,payout3:number,payout4:number,payout5:number};
 const fiveSymbols:SymbolRule[]=[
 {id:'WILD',weight:2,payout3:35,payout4:120,payout5:400},
@@ -26,7 +28,7 @@ function rules(mode:Mode){
  const symbols=mode==='classic'?classicSymbols:fiveSymbols;
  const lines=mode==='classic'?[[0,0,0]]:mode==='single'?[[1,1,1,1,1]]:[[1,1,1,1,1],[0,0,0,0,0],[2,2,2,2,2],[0,1,2,1,0],[2,1,0,1,2]];
  const cols=mode==='classic'?3:5,rows=mode==='classic'?1:3;
- return {mode,version:ENGINE_VERSION,cols,rows,symbols,lines,reelStrips:Array.from({length:cols},(_,r)=>strip(symbols,r))};
+ return {mode,version:ENGINE_VERSION,progressivePolicy:PROGRESSIVE_POLICY,cols,rows,symbols,lines,reelStrips:Array.from({length:cols},(_,r)=>strip(symbols,r))};
 }
 export const RULES={classic:rules('classic'),single:rules('single'),five:rules('five')};
 export const hex=(b:ArrayBuffer|Uint8Array)=>Array.from(b instanceof Uint8Array?b:new Uint8Array(b),v=>v.toString(16).padStart(2,'0')).join('');

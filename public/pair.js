@@ -1,0 +1,2 @@
+'use strict';
+document.getElementById('pair-form').onsubmit=async e=>{e.preventDefault();const input=document.getElementById('code'),code=input.value.trim(),msg=document.getElementById('pair-message');input.value='';try{const r=await fetch('/fleet/pair',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code,kind:'browser'})});const d=await r.json();if(!r.ok)throw Error(d.error||'Pairing failed');msg.textContent='Cabinet paired: '+d.label;location.assign('/');}catch(e){msg.textContent=e.message;msg.classList.add('error');}};

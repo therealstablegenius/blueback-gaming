@@ -1,7 +1,13 @@
-AXIOM VLT — final demonstration build verification
-Node.js 24: 5/5 test groups passed (including API, math, seed, ledger, admin sweep, reserve guard).
-Peer Pay adapter: 22/22 mock checks passed. No real funds transferred.
-Chromium desktop/mobile: passed mode switching, theme selection and persistence, independently verified spin proof, demo deposit, simulated payout, ledger integrity, responsive viewport and zero page errors.
-PWA: service worker took control; manifest standalone mode verified.
-Cloudflare Worker TypeScript: syntax checked. Wrangler/workerd runtime and Cloudflare account deployment not exercised.
-No independent security audit, gaming certification or live payment approval.
+AXIOM VLT 3.0.0 — local prototype verification
+PASS: 6 Node test groups covering reel arithmetic, HMAC verification,
+positive progressive jackpot, reserve reconciliation, authenticated admin
+settings, idempotency, pause, pairing, node telemetry, OTA acknowledgement,
+Oracle event HMAC, observer status, revoked credentials and demo accounting.
+PASS: 22 Peer Pay mock adapter checks; no real transfers.
+PASS: desktop and mobile Chromium admin unlock, configuration publishing,
+browser pairing, spin proof, heartbeat, no page errors, no mobile overflow.
+PASS: Python compilation, fresh/stale sensor fixture, Oracle HMAC page verification and tamper rejection.
+Not tested: deployed Cloudflare runtime, physical Pi Zero WH sensors/kiosk,
+actual OTA browser reload across separate deployed releases, live AXIOM0 or
+Ollama installation, verified Peer wallet ownership, payment provider,
+production load/capacity, or independent regulatory/security certification.
