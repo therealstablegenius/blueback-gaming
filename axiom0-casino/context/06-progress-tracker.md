@@ -95,3 +95,10 @@ Unit 03 per Howard's spec; it stays a recorded guardrail in
 - 2026-12-18 — Rack + signal edges integrated from Howard's pasted
   spec (RackSlot, RackRoomNode, RackSignalEdge; references in
   specs/reference/). Guardrails adopted as binding standards.
+
+- 2026-12-18 — Unit 04 scaffold landed (canonical spec
+  specs/04-alien-3d-asset.md + manifest schema/sample +
+  scripts/validate-asset.py); queued, Unit 03 active. Sample manifest
+  validates against schema; validator UNTESTED (no Blender in VM).
+- 2026-12-18 — Architecture principles (four pillars) recorded in
+  02-architecture with build mapping; staged, tooling-tax caution noted.

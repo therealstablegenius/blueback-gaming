@@ -73,3 +73,45 @@ trust boundary moves. Not decided — see 06.
 - Ezmerelda/Ollama never in the settlement path; settled records only.
 - Published math is the settled math; partial returns are net losses.
 - Play credits permanently; no campaign content in Blueback properties.
+
+## Architecture principles (Howard-supplied, 2026-12-18)
+
+Governing principles, adopted as staged direction — not a mandate to
+build the full engine in this build. Tooling-tax caution is the
+staging rationale: implement cheap already-scoped pieces, stage the
+rest behind real need.
+
+1. **Determinism-first spatial/causal graphs** — causal delta logs +
+   content-addressed chunks (typed ops slot_id/tick/intent_hash, fold
+   in fixed topological order), speculative branch pinning on CoW
+   Merkle trees O(log N) discard, constraint-certified physics.
+2. **Zero-copy frame-paced compute scheduling** — budget-aware DAG
+   lanes (hard/soft/best-effort deadlines, frame-time shedding),
+   triple-buffered SharedArrayBuffer ring handoffs, temporal
+   reprojection for state with velocity+jerk + critically damped
+   springs.
+3. **Hierarchical streaming & semantic LOD** — semantic culling to
+   statistical summaries, virtualized residency pools with
+   predictive prefetch.
+4. **Local-first edge/offline** — WAL-backed client authority,
+   CRDT/op-log sync, auditable agent sandboxes (capability-scoped
+   read+propose, invariant-validated before commit).
+
+Honest breakage notes (Howard): FP determinism drift; tooling
+tax/overkill risk.
+
+### Mapping to this build
+
+- Causal delta log ≈ AXIOM0 evidence chain: append-only records,
+  checkpoint digests, deterministic derivation in the settlement
+  path (commit/reveal/HMAC) — determinism alignment already holds
+  where money-shaped state moves.
+- Auditable agent sandboxes ≈ Ezmerelda/Oriole capability boundaries:
+  propose/narrate and witness, never settle; invariant-validated
+  before commit is the settlement gate itself.
+- Semantic LOD ≈ rack animation scoping guardrail (viewport/LOD/
+  reduced-motion gating) and virtualized rack residency.
+- WAL/local-first ≈ local presence state + evidence export;
+  persistence/CRDT sync staged future work.
+- Frame-paced scheduling, CoW Merkle branch pinning, SharedArrayBuffer
+  rings, constraint-certified physics: staged, not built here.
