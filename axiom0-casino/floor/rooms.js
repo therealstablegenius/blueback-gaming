@@ -46,16 +46,14 @@
   let hostIdx = 0;
   let currentRoom = 'floor';
 
-  function hostSpeak(room, audible) {
+  function hostSpeak(room,enter=false) {
     const lines = HOST_LINES[room] || HOST_LINES.floor;
     const line = lines[hostIdx % lines.length];
     hostIdx++;
     // Guardrail-filtered like every Ezmerelda line, social or settled.
     if (F && !F.isSafeLine(line)) return;
     $('hostLine').textContent = line;
-    // Audible on room entry once Howard has tapped to enable her voice;
-    // periodic text refreshes stay silent so she never nags.
-    if (audible && window.EzmereldaVoice) window.EzmereldaVoice.speak(line);
+    if(enter&&document.body.dataset.view==='room')BBAudio.speak(line,room);
     const avatar = $('ezAvatar');
     avatar.classList.remove('speaking');
     // Restart the speaking animation without layout thrash.
@@ -64,6 +62,7 @@
   }
 
   function showRoom(room) {
+    if (!Object.hasOwn(HOST_LINES, room)) return;
     currentRoom = room;
     ['floor', 'dominoes', 'tv', 'studio', 'walk'].forEach((r) => {
       $('room-' + r).hidden = r !== room;
@@ -74,7 +73,7 @@
       if (on) tab.setAttribute('aria-current', 'page'); else tab.removeAttribute('aria-current');
     });
     document.body.setAttribute('data-room', room);
-    hostSpeak(room, true);
+    hostSpeak(room,true);
     clearInterval(hostTimer);
     if (!reducedMotion) {
       hostTimer = setInterval(() => hostSpeak(currentRoom), 14000);
@@ -94,25 +93,85 @@
   // ---------- ELI Studio demo pads (WebAudio, tap-for-sound) ----------
   let audioCtx = null;
   let studioPlaying = false;
-  let meterTimer = null;
-
-  function ensureAudio() {
-    if (!audioCtx) {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return false;
-      audioCtx = new AC();
+  const inStudio=()=>document.body.dataset.view==='room'&&document.body.dataset.room==='studio';
+  const menu=$('studioMenu'), awake=$('studioAwake'), status=$('studioStatus');
+  function expand(open){
+    document.body.classList.toggle('studio-expanded',open);
+    menu.setAttribute('aria-expanded',String(open));
+    menu.textContent=open?'× Close':'☰ Menu';
+  }
+  menu.onclick=()=>expand(menu.getAttribute('aria-expanded')!=='true');
+  document.addEventListener('keydown',e=>{
+    if(e.key==='Escape'&&inStudio()&&menu.getAttribute('aria-expanded')==='true'&&!document.querySelector('dialog[open]')){
+      expand(false);menu.focus();
     }
-    if (audioCtx.state === 'suspended') audioCtx.resume();
-    $('studioSoundBtn').hidden = true;
+  });
+  let lock,requesting=false,keepAwake=true;
+  async function syncScreen(){
+    if(!navigator.wakeLock){awake.textContent='Screen lock unavailable';awake.disabled=true;return}
+    if(!keepAwake||!inStudio()||document.hidden){
+      const old=lock;lock=null;old?.release().catch(()=>{});
+      awake.textContent='Keep screen awake';awake.setAttribute('aria-pressed','false');return;
+    }
+    if(lock||requesting)return;
+    requesting=true;
+    try{
+      const held=await navigator.wakeLock.request('screen');
+      if(!keepAwake||!inStudio()||document.hidden){await held.release();return}
+      lock=held;awake.title='Allow screen sleep';awake.textContent='Screen awake ✓';awake.setAttribute('aria-pressed','true');
+      held.addEventListener('release',()=>{
+        if(lock===held){lock=null;awake.textContent='Keep screen awake';awake.setAttribute('aria-pressed','false')}
+      });
+    }catch{awake.textContent='Keep awake · Retry';awake.title='Screen wake lock was blocked by this browser or device.'}
+    finally{requesting=false}
+  }
+  awake.onclick=()=>{keepAwake=!lock;syncScreen()};
+  document.addEventListener('visibilitychange',syncScreen);
+  window.addEventListener('pageshow',syncScreen);
+  window.addEventListener('pagehide',()=>{lock?.release().catch(()=>{});lock=null;stopPattern()});
+  let meter,output,samples,frame,testTimer,until=0;
+  function monitor(){
+    frame=0;
+    if(!meter||!BBAudio.running||!inStudio()||document.hidden||performance.now()>until){
+      $('meterL').style.width=$('meterR').style.width='0%';return;
+    }
+    meter.getFloatTimeDomainData(samples);
+    let peak=0,sum=0;
+    for(const v of samples){peak=Math.max(peak,Math.abs(v));sum+=v*v}
+    $('meterL').style.width=Math.min(100,peak*160)+'%';
+    $('meterR').style.width=Math.min(100,Math.sqrt(sum/samples.length)*260)+'%';
+    if(peak>.001)status.textContent=studioPlaying?'Playing · 92 BPM':'Signal detected';
+    if(!reducedMotion)frame=requestAnimationFrame(monitor);
+  }
+  function ensureAudio() {
+    if(!BBAudio.enabled){status.textContent='Muted. Tap Enable sound.';return false}
+    audioCtx=BBAudio.unlock();
+    if(!audioCtx){status.textContent='Audio unavailable. Tap Retry sound.';return false}
+    if(output!==BBAudio.output){
+      output=BBAudio.output;
+      meter=audioCtx.createAnalyser();meter.fftSize=2048;
+      samples=new Float32Array(meter.fftSize);meter.connect(output);
+    }
+    if(audioCtx.state!=='running')status.textContent='Tap Enable sound to resume.';
     return true;
   }
+  BBAudio.bind($('studioSoundBtn'));
+  $('studioTest').onclick=()=>{
+    if(!BBAudio.enabled)BBAudio.set(true);
+    BBAudio.stop();padSound(0);
+    if(audioCtx)BBAudio.tone(784,.38,'sine',.19,.35);
+    clearTimeout(testTimer);testTimer=setTimeout(()=>{
+      if(studioPlaying||!BBAudio.running||!inStudio())return;
+      status.textContent='Check device volume and audio output if silent.';
+    },1100);
+  };
   function padSound(index) {
     if (!ensureAudio()) return;
     const t = audioCtx.currentTime;
     const row = Math.floor(index / 4);
     const gain = audioCtx.createGain();
     gain.gain.setValueAtTime(0.5, t);
-    gain.connect(audioCtx.destination);
+    gain.connect(meter);
     if (row === 3) {
       // Kick: sine pitch drop.
       const osc = audioCtx.createOscillator();
@@ -141,8 +200,8 @@
       const src = audioCtx.createBufferSource();
       src.buffer = buf;
       const filter = audioCtx.createBiquadFilter();
-      filter.type = 'highpass'; filter.frequency.value = 7000;
-      gain.gain.setValueAtTime(0.25, t);
+      filter.type = 'highpass'; filter.frequency.value = 4200;
+      gain.gain.setValueAtTime(0.45, t);
       gain.gain.exponentialRampToValueAtTime(0.001, t + 0.05);
       src.connect(filter); filter.connect(gain); src.start(t);
     } else {
@@ -154,14 +213,9 @@
       gain.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
       osc.connect(gain); osc.start(t); osc.stop(t + 0.37);
     }
-    pulseMeters();
-  }
-  function pulseMeters() {
-    if (reducedMotion) return;
-    const l = $('meterL'), r = $('meterR');
-    l.style.width = (55 + Math.random() * 45) + '%';
-    r.style.width = (55 + Math.random() * 45) + '%';
-    setTimeout(() => { l.style.width = '12%'; r.style.width = '12%'; }, 160);
+    until=performance.now()+550;
+    if(reducedMotion)status.textContent=BBAudio.running?'Audio running':'Tap Enable sound';
+    else if(!frame)frame=requestAnimationFrame(monitor);
   }
   function buildPads() {
     const wrap = $('pads');
@@ -174,39 +228,50 @@
       b.textContent = labels[i];
       b.setAttribute('aria-label', 'Demo pad ' + labels[i]);
       b.addEventListener('click', () => {
-        padSound(i);
+        clearTimeout(testTimer);BBAudio.stop();padSound(i);
         b.classList.add('hit');
         setTimeout(() => b.classList.remove('hit'), 140);
       });
       wrap.appendChild(b);
     }
   }
-  $('studioSoundBtn').addEventListener('click', ensureAudio);
-  $('studioPlayBtn').addEventListener('click', () => {
-    ensureAudio();
-    studioPlaying = true;
-    clearInterval(meterTimer);
-    if (!reducedMotion) meterTimer = setInterval(pulseMeters, 326); // ~92 BPM eighths
-    if (window.Axiom0Rooms) window.Axiom0Rooms.refreshEdges();
-  });
-  $('studioStopBtn').addEventListener('click', () => {
-    studioPlaying = false;
-    clearInterval(meterTimer);
-    $('meterL').style.width = '4%';
-    $('meterR').style.width = '4%';
-    if (window.Axiom0Rooms) window.Axiom0Rooms.refreshEdges();
-  });
 
+  let patternTimer;
+  function stopPattern(){
+    clearTimeout(testTimer);clearInterval(patternTimer);studioPlaying=false;
+    if(meter)meter.disconnect();
+    meter=output=null;
+    $('meterL').style.width=$('meterR').style.width='0%';
+    $('studioPlayBtn').setAttribute('aria-pressed','false');
+    window.Axiom0Rooms?.refreshEdges();
+  }
+  window.addEventListener('blueback-room',()=>{
+    expand(false);syncScreen();
+    if(!inStudio())stopPattern();
+    else status.textContent=BBAudio.enabled?'Tap Play or a pad to hear it.':'Muted. Tap Enable sound.';
+  });
+  window.addEventListener('blueback-sound',()=>{
+    if(!BBAudio.enabled)stopPattern();
+    status.textContent=BBAudio.enabled?'Tap a pad to play.':'Muted. Tap Enable sound.';
+  });
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){stopPattern();status.textContent='Paused. Tap Play to resume.'}});
+  $('studioPlayBtn').onclick=()=>{
+    if(!BBAudio.enabled)BBAudio.set(true);
+    BBAudio.stop();stopPattern();
+    if(!ensureAudio())return;
+    const groove=[[12,0],[4],[8],[4,2],[12],[12,4],[8,3],[4]];
+    let beat=0;
+    const step=()=>{groove[beat].forEach(padSound);beat=(beat+1)%groove.length};
+    studioPlaying=true;$('studioPlayBtn').setAttribute('aria-pressed','true');
+    step();patternTimer=setInterval(step,60000/184);
+    window.Axiom0Rooms.refreshEdges();
+  };
+  $('studioStopBtn').onclick=()=>{stopPattern();BBAudio.stop();status.textContent='Stopped'};
   if (window.Axiom0DealerPortrait) {
       $('dealerImg').src = window.Axiom0DealerPortrait;
       const c1 = $('castDealerImg'); if (c1) c1.src = window.Axiom0DealerPortrait;
       const c2 = $('castDealerImg2'); if (c2) c2.src = window.Axiom0DealerPortrait;
-      document.querySelectorAll('[data-dealer-portrait]').forEach((el) => { el.src = window.Axiom0DealerPortrait; });
     }
-  if (window.Axiom0EzmereldaPortrait) {
-    const av = $('ezAvatar'); if (av) av.src = window.Axiom0EzmereldaPortrait;
-    document.querySelectorAll('[data-ez-portrait]').forEach((el) => { el.src = window.Axiom0EzmereldaPortrait; });
-  }
   // ---------- Rack (Howard's RackSlot spec) + signal edges ----------
   const Rack = window.Axiom0Rack;
   const rackSlots = Rack ? Rack.casinoRack() : [];

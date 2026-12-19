@@ -696,66 +696,27 @@ body[data-room="floor"]:not(.show-details) .floor { padding-top: 10px; }
   .dom-half { width: 30px; }
 }
 
-/* Phone field-test fix (Howard 2026-12-18): cast strip stays visible
-   without scrolling during play; SPIN / New session pinned above
-   browser chrome with safe-area padding, never obscured. */
-.play-bar {
-  position: sticky; top: 0; z-index: 40;
-  background: rgba(10,16,29,.94); backdrop-filter: blur(8px);
-  padding: 8px 4px; border-bottom: 1px solid #283754;
-}
-body { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 16px); }
-.controls { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 12px); }
-#spinBtn, #newSessionBtn {
-  position: sticky;
-  bottom: calc(env(safe-area-inset-bottom, 0px) + 12px);
-  z-index: 35; width: 100%;
-  box-shadow: 0 12px 32px rgba(0,0,0,.55);
-}
-#newSessionBtn[hidden] { display: none; }
-@media (max-width: 480px) {
-  .play-bar { gap: 6px; }
-  .cast-names { font-size: .85rem; }
-  .play-menu { min-height: 44px; padding: 6px 10px; }
-}
+/* Cabinet receipt: actual credits, never preview or simulated animations. */
+.spin-receipt { margin: 12px 0 16px; min-width: 0; padding: 12px 14px;
+  border: 1px solid var(--receipt-accent, #8e794c); border-radius: 12px;
+  background: linear-gradient(145deg,#151d2d,#090e17); color: #f5f7fb;
+  box-shadow: inset 0 1px 0 #ffffff12, 0 4px 12px #0003; }
+.receipt-label { display: flex; flex-wrap: wrap; gap: 4px 12px; justify-content: space-between;
+  align-items: baseline; font-size: 11px; font-weight: 700; letter-spacing: .08em; color:#cbd5e1; }
+.receipt-label span { color: #f5f7fb; text-transform: none; letter-spacing: 0; font-size: 12px; }
+.spin-receipt dl { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; margin: 9px 0 0; }
+.spin-receipt dl div { min-width:0; padding: 0 8px; border-inline-start: 1px solid #ffffff20; }
+.spin-receipt dl div:first-child { border: 0; padding-inline-start: 0; }
+.spin-receipt dt { font-size: 12px; color: #cbd5e1; }
+.spin-receipt dd { margin: 2px 0 0; font-size: clamp(15px, 3vw, 22px); font-weight: 800; font-variant-numeric: tabular-nums; overflow-wrap:anywhere; }
+.spin-receipt dd[data-outcome="negative"] { color:#ffb8ad; }
+.spin-receipt dd[data-outcome="positive"] { color:#a2efc7; }
+@media (max-width:360px) { .spin-receipt { padding: 9px; } .spin-receipt dl { gap: 4px; } .spin-receipt dl div { padding-inline: 4px; } }
+@media (prefers-reduced-motion:reduce) { .spin-receipt,.spin-receipt * { animation:none!important; transition:none!important; } }
 
-/* Ezmerelda seen (Howard 2026-12-18): real host portrait, not an
-   initial badge. Cast strip compact; game remains the attraction. */
-.cast-ez { object-fit: cover; object-position: 50% 28%; padding: 0; }
-img.ez-avatar { object-fit: cover; object-position: 50% 28%; border: 3px solid #ffd166; }
-.hallway-cast { display: flex; align-items: center; justify-content: center; gap: 10px; margin: 6px 0 12px; }
-.hallway-cast .cast-dealer { width: 56px; height: 56px; }
-.hallway-cast .cast-ez { width: 56px; height: 56px; flex-basis: 56px; }
-/* Clipped result-card fix: sticky play-bar must never cover card text */
-html { scroll-padding-top: 120px; }
-.cabinet { scroll-margin-top: 120px; overflow: visible; }
-.net-result { padding: 10px 12px; line-height: 1.5; border-radius: 10px;
-  background: rgba(16,27,46,.65); border: 1px solid #283754; }
+.spin-receipt { --receipt-accent:#ae8d53; }
+.reel-window { border-color:#d0ad6a; box-shadow:0 5px 20px #0007,inset 0 1px 0 #ffffff20; }
 
-/* Ezmerelda voice (Howard 2026-12-18): audible host, tap-gated for
-   iPhone. State is always visible; unavailable is honest, never silent. */
-.voice-row {
-  display: flex; align-items: center; justify-content: center;
-  flex-wrap: wrap; gap: 8px; margin: 0 0 12px;
-}
-.ez-voice-btn {
-  min-height: 48px; padding: 8px 16px; border-radius: 999px;
-  font-weight: 900; color: #10131c;
-  background: linear-gradient(180deg, #ffd166, #ffb454);
-  border: 1px solid #ffe3a3; box-shadow: 0 8px 24px rgba(255,180,84,.28);
-}
-.ez-voice-btn.voice-on {
-  color: #f3f7ff; background: rgba(47,111,180,.45);
-  border-color: #83baff; box-shadow: 0 8px 24px rgba(131,186,255,.25);
-}
-.ez-voice-btn:disabled {
-  color: #bac9e1; background: rgba(16,27,46,.8);
-  border-color: #283754; box-shadow: none;
-}
-.voice-status { color: #bac9e1; font-size: .88rem; font-weight: 700; }
-@media (max-width: 480px) {
-  .ez-voice-btn { min-height: 48px; padding: 8px 12px; font-size: .92rem; }
-}
 /* The original premium game-room artwork, shared with the Grand Lobby. */
 .premium-gallery { margin: 24px auto; max-width: 1040px; text-align: left; }
 .premium-gallery h2 { margin: 0 0 4px; font-family: Georgia,serif; font-size: clamp(24px,5vw,40px); color: #ffcf88; }
