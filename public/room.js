@@ -11,7 +11,7 @@ const $=id=>document.getElementById(id),query=new URLSearchParams(location.searc
  craps:['RUBY DICE ROOM','A shared shooter table with classic casino payouts and 3–4–5× odds.','craps-art'],
  dominoes:['COPPER DOMINO CLUB','Double-six draw dominoes. Match either open end.','domino-art']
 };
-let game=BB.names[query.get('game')]?query.get('game'):null,roomId=query.get('id'),room=null,user=null,pending=null,sending=false,selection=[],source=null,betKey='pass',stake=60,parent=null,crapsRules=[],refreshing=false;
+let game=BB.names[query.get('game')]?query.get('game'):null,roomId=query.get('id'),room=null,user=null,pending=null,sending=false,selection=[],source=null,betKey='pass',stake=60,parent=null,crapsRules=[],refreshing=false,paused=false;const seenLive=new Set(),cheered=new Set();
 function message(text,error=false){$('game-status').textContent=text;$('game-status').classList.toggle('error',error)}
 function title(g){if(!g||!descriptions[g])return;game=g;document.body.dataset.game=g;$('room-kicker').textContent=descriptions[g][0];$('room-title').textContent=BB.names[g];$('room-description').textContent=descriptions[g][1];$('room-art').className='art '+descriptions[g][2];document.title=BB.names[g]+' | Blueback Gaming'}
 title(game);window.stageFrame?.({game});
@@ -21,6 +21,7 @@ function card(c,fn,selected=false){const suits=['♠','♥','♦','♣'],ranks=[
 function cards(list,fn){const e=document.createElement('div');e.className='cards';list.forEach((c,i)=>e.append(card(c,fn?()=>fn(i,c):null,selection.includes(i)&&Boolean(fn))));return e}
 function score(data){const e=document.createElement('div');e.className='scoreboard';for(const [label,val] of data){const cell=document.createElement('div');cell.append(BB.text('small',label),BB.text('b',String(val)));e.append(cell)}return e}
 window.stagePick=index=>{
+ if(paused)return;
  if(!room?.state||room.status!=='active'||sending||pending)return;
  if(game==='dominoes')document.querySelectorAll('#game-area .cards .domino')[index]?.click();
  if(['poker','pitty-pat','tunk'].includes(game))document.querySelectorAll('#game-area .hand-panel .cards .playing-card:not(:disabled)')[index]?.click();
@@ -41,7 +42,7 @@ function showRules(){const box=$('rules-content');box.replaceChildren();const te
  };box.append(BB.text('p',texts[game]||'Practice only.'));
  if(game==='craps'&&crapsRules.length){const t=document.createElement('table');t.className='payout-table';const head=document.createElement('tr');head.append(BB.text('th','Bet'),BB.text('th','Profit odds'));t.append(head);for(const x of crapsRules){const tr=document.createElement('tr');tr.append(BB.text('td',x.label),BB.text('td',x.odds));t.append(tr)}box.append(t)}
 }
-function render(){if(!room)return;title(room.game);window.stageFrame?.({game,room,selection});$('room-setup').hidden=true;$('room-play').hidden=false;$('table-name').textContent=BB.names[room.game]+' · Table '+room.id.slice(0,8);$('table-status').textContent=room.status==='waiting'?'WAITING FOR SECOND PLAYER':room.status==='active'?(room.solo?'YOU VS THE SYSTEM':'TWO PLAYERS CONNECTED'):room.status.toUpperCase();$('invite').hidden=!!room.solo;
+function render(){if(!room)return;title(room.game);window.stageFrame?.({game,room,selection});$('room-setup').hidden=true;$('room-play').hidden=false;$('table-name').textContent=BB.names[room.game]+' · Table '+room.id.slice(0,8);$('table-status').textContent=room.status==='waiting'?'WAITING FOR SECOND PLAYER':room.status==='active'?(room.solo?'YOU VS THE SYSTEM':'TWO PLAYERS CONNECTED'):room.status.toUpperCase();$('invite').hidden=!!room.solo;flowState();
  const seats=$('seats');seats.replaceChildren();for(let i=0;i<2;i++){const e=document.createElement('div');e.className='seat'+(room.state?.turn===i||i===room.seat?' active':'');const av=BB.text('span',room.players[i]?.slice(0,1).toUpperCase()||'–','avatar'),txt=document.createElement('div');txt.append(BB.text('b',room.players[i]||'Open seat'),BB.text('small',i===room.seat?'You':room.solo?'The system · same rules, own cards only':room.players[i]?'Opponent':'Share invite'));e.append(av,txt);seats.append(e)}
  const area=$('game-area'),ctrl=$('game-controls');area.replaceChildren();ctrl.replaceChildren();showRules();const s=room.state,p=room.seat;
  if(!s){area.append(BB.text('div','Waiting for your second player…','waiting'));message('Share the invite link or ask another logged-in player to join this table.');return}
@@ -82,8 +83,24 @@ function render(){if(!room)return;title(room.game);window.stageFrame?.({game,roo
  ctrl.append(button('Place practice bet',()=>play({type:'bet',kind:betKey,stake,parent}),!active||s.ready[p]||!crapsRules.length,'gold-button'));add(s.ready[p]?'Unready':'Ready to roll',{type:s.ready[p]?'unready':'ready'},s.ready.every(Boolean));add('Roll dice',{type:'roll'},s.shooter!==p||!s.ready.every(Boolean),'gold-button');area.append(BB.text('p','Ready: '+(s.ready[p]?'You ✓':'You —')+' · '+(s.ready[1-p]?'Opponent ✓':'Opponent —'),'small-info'))
  }
  if(sending)$('game-controls').querySelectorAll('button').forEach(b=>b.disabled=true);
+ cheer(s,p);veil();
 }
-async function send(action){if(sending||!room||pending)return;pending={key:BB.key(),version:room.version,action};await retry()}
+// Pause / Restart / Stop for every table game. Slots duel does not need them.
+function flowOn(){return !!room&&room.game!=='slots'}
+function flowState(){const on=flowOn();$('game-flow').hidden=!on;$('leave-table').hidden=on;if(!on)return;const live=room.status==='active'&&!room.state?.finished;
+ $('pause-game').hidden=!live;$('pause-game').textContent=paused?'Resume':'Pause';$('pause-game').setAttribute('aria-pressed',String(paused));
+ $('restart-game').hidden=room.status==='waiting';$('restart-game').textContent=room.state?.finished?'Play again':'Restart';if(!live&&paused)paused=false}
+function veil(){const area=$('game-area');area.querySelector('.pause-veil')?.remove();if(!paused)return;$('game-controls').querySelectorAll('button,select,input').forEach(b=>b.disabled=true);
+ const v=document.createElement('div');v.className='pause-veil';v.append(BB.text('b','PAUSED'),BB.text('p',room?.solo?'The table is on hold. The system only moves after you do.':'Your seat is on hold. Nothing is sent from your side until you resume.'));v.append(button('Resume',()=>setPaused(false),false,'gold-button'));area.append(v)}
+function setPaused(on){if(on&&!(room?.status==='active'&&!room.state?.finished))return;paused=on;selection=[];source=null;render();message(on?'Game paused.':'Welcome back. Your move when ready.')}
+function cheer(s,p){if(!room||!s)return;if(!s.finished){seenLive.add(room.id);return}if(s.winner===p&&seenLive.has(room.id)&&!cheered.has(room.id)){cheered.add(room.id);window.EzCheckin?.win()}}
+async function quit(){if(room?.status==='active'&&!room.state?.finished)await BB.api('/rooms/'+room.id+'/leave','POST',{})}
+$('pause-game').onclick=()=>setPaused(!paused);
+$('restart-game').onclick=async()=>{if(!room||sending||pending)return;const solo=!!room.solo,g=room.game;if(room.status==='active'&&!room.state?.finished&&!confirm('Restart this game? The current game counts as a forfeit and a fresh table opens.'))return;
+ try{await quit();paused=false;game=g;room=null;roomId=null;pending=null;selection=[];source=null;await openTable(solo);message(solo?'Fresh table. New shuffle, same rules.':'Fresh table opened. Copy the invite link for your second player.')}catch(e){message(e.message,true)}};
+$('stop-game').onclick=async()=>{if(!room)return;if(room.status==='active'&&!room.state?.finished&&!confirm('Stop this game? It counts as a forfeit and you return to the table menu.'))return;
+ try{await quit();location.assign('/room?game='+encodeURIComponent(room.game))}catch(e){message(e.message,true)}};
+async function send(action){if(paused||sending||!room||pending)return;pending={key:BB.key(),version:room.version,action};await retry()}
 async function retry(){if(!pending||sending)return;sending=true;$('retry-action').hidden=true;render();try{room=await BB.api('/rooms/'+room.id+'/action','POST',pending);pending=null;selection=[];source=null;render()}catch(e){if(e.status&&e.status<500&&e.status!==429){pending=null;sending=false;await pollRoom();message(e.message,true)}else{message('Connection interrupted. Retry the same action.',true);$('retry-action').hidden=false}}finally{sending=false;const m=$('game-status').textContent,err=$('game-status').classList.contains('error');render();message(m,err)}}
 $('retry-action').onclick=retry;window.bluebackCabinetBusy=()=>sending||!!pending||room?.status==='active';
 async function pollRoom(){if(!user||!roomId||refreshing||sending||pending)return;refreshing=true;try{const r=await BB.api('/rooms/'+roomId);if(user&&!sending&&!pending&&(!room||room.version<r.version)){room=r;selection=[];source=null;if(game==='craps'||r.game==='craps'){if(!crapsRules.length)crapsRules=(await BB.api('/craps-rules')).bets}render()}}catch(e){if(!room&&e.status===403){$('room-play').hidden=true;$('room-setup').hidden=false;$('join-table').hidden=false;$('setup-message').textContent='Join the second seat at this table.'}else if(e.status!==401){$('setup-message').textContent=e.message}}finally{refreshing=false}}
@@ -96,4 +113,5 @@ $('join-table').onclick=async()=>{try{const r=await BB.api('/rooms/'+roomId+'/jo
 $('invite').onclick=async()=>{const url=location.origin+'/room?id='+room.id;try{await navigator.clipboard.writeText(url);message('Invite link copied. Share it with another Blueback player.')}catch{message('Invite: '+url)}};
 $('leave-table').onclick=async()=>{if(!confirm('Leave this table? Active games count as forfeited.'))return;try{await BB.api('/rooms/'+room.id+'/leave','POST',{});location.assign('/#tables')}catch(e){message(e.message,true)}};
 setInterval(()=>{if(user&&!document.hidden){if(roomId)pollRoom();else loadTables()}},1250);
+window.EzCheckin?.start({onBreak:()=>setPaused(true),isBusy:()=>sending||!!pending});
 if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
