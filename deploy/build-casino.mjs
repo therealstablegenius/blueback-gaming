@@ -50,7 +50,7 @@ export function buildCasino(out=join(repo,'dist-casino')) {
   // Standalone cabinets have inline-only CSP. Bundle the same mixer at build time.
   function withAudio(html,id='alternate'){
     const style=readFileSync(join(rootPublic,'stage.css'),'utf8').split('#ez-aside{').at(-1);
-    const mixer=bank([id,...banter])+readFileSync(join(rootPublic,'casino-audio.js'),'utf8');
+    const mixer=bank([id,...banter])+readFileSync(join(rootPublic,'casino-audio.js'),'utf8')+'\n'+readFileSync(join(rootPublic,'screen-fit.js'),'utf8');
     if(!html.includes("function tone(")||!html.includes("$('soundBtn').addEventListener"))throw Error('Standalone audio hooks missing');
     return html
       .replace('<button id="soundBtn"', '<button id="ez-chat">♥ Ez</button><button id="hostBtn">Voice</button><button id="soundBtn"')

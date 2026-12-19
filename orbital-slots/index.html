@@ -95,6 +95,12 @@
 
 .spin-receipt { --receipt-accent:#78a8df; }
 .grid { box-shadow: 0 6px 22px #0007; }
+
+/* Large screens (html.bb-wide from screen-fit): play area left, session panel right. Phones unchanged. */
+html.bb-wide .wrap{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,400px);grid-template-rows:repeat(12,auto) 1fr;gap:0 28px;align-items:start;padding:14px 28px 40px}
+html.bb-wide .wrap>*{grid-column:2;min-width:0}
+html.bb-wide .wrap>main{grid-column:1;grid-row:1/-1;justify-self:center}
+html.bb-wide .wrap>main.machine{width:532px}
 </style>
 </head>
 <body>
@@ -113,7 +119,7 @@
     <div class="stat"><div class="k">SPINS</div><div class="v" id="spins">0</div></div>
   </div>
 
-  <main class="machine">
+  <main class="machine" data-fit data-fit-reserve-w="440" data-fit-end=".betRow">
     <div class="grid" id="grid" aria-label="Slot reels"></div>
     <div id="banner" aria-live="polite">Set your limits, then start your session.</div>
 <section class="spin-receipt" aria-label="Last completed spin in play credits">

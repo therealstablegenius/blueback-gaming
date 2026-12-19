@@ -110,7 +110,7 @@
     <p class="graph-note" id="graphNote">Signal pulses travel only when a connection is genuinely active.</p>
   </section>
 
-  <div class="room" id="room-floor">
+  <div class="room" id="room-floor" data-fit data-fit-when='body[data-room="floor"]:not(.show-details)'>
   <div class="play-bar">
     <a class="play-exit" href="#/hallway">← Hallway</a>
     <span class="oriole-mini" id="orioleMini" role="status">🪶 Oriole watching</span>
@@ -381,6 +381,7 @@
     <p><strong>Honest labels:</strong> play credits only — not playing for cash, no prizes, nothing redeemable. Sandbox mode: the verdict key is ephemeral, generated in this browser session, and proves the mechanism only. No license, no RNG certification, no security audit is claimed. A singing Oriole proves the record recomputes — nothing more, and the page will never say more.</p>
   </footer>
 </main>
+<script src="/screen-fit.js"></script>
 <script src="crypto-lite.js"></script>
 <script src="engine.js"></script>
 <script src="floor.js"></script>

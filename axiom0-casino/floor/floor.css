@@ -775,3 +775,14 @@ body[data-view=room][data-room=studio].studio-expanded .rooms-nav{position:fixed
 .walk-jumps{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0}
 .walk-jumps button{min-height:44px;padding:8px 12px;border-radius:999px;border:1px solid #ffb454;background:#1a1420;color:#ffd28a;font-weight:600}
 #room-dominoes .row{flex-wrap:wrap;justify-content:center}
+
+/* Large screens (html.bb-wide from /screen-fit.js): the Oriole floor plays side by side
+   and zooms to fill the screen. Phones keep the single column above. */
+html.bb-wide body[data-room="floor"]:not(.show-details) .floor { max-width: none; }
+html.bb-wide body[data-room="floor"]:not(.show-details) #room-floor {
+  display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: 14px 18px; align-items: start; width: 1020px; max-width: none; margin: 0 auto;
+}
+html.bb-wide body[data-room="floor"]:not(.show-details) #room-floor > * { grid-column: 1 / -1; }
+html.bb-wide body[data-room="floor"]:not(.show-details) #room-floor > .cabinet { grid-column: 1; }
+html.bb-wide body[data-room="floor"]:not(.show-details) #room-floor > .controls { grid-column: 2; }

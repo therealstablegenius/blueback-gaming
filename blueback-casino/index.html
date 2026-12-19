@@ -137,6 +137,13 @@
 
 .spin-receipt { --receipt-accent:var(--theme-accent,#a18b57); }
 .grid { box-shadow: 0 6px 22px #0007; }
+
+/* Large screens (html.bb-wide from screen-fit): play area left, session panel right. Phones unchanged. */
+html.bb-wide .wrap{max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,400px);grid-template-rows:repeat(12,auto) 1fr;gap:0 28px;align-items:start;padding:14px 28px 40px}
+html.bb-wide .wrap>*{grid-column:2;min-width:0}
+html.bb-wide .wrap>main{grid-column:1;grid-row:1/-1;justify-self:center}
+html.bb-wide .wrap>#lobbyView{justify-self:stretch;width:auto}
+html.bb-wide .wrap>#machineView{width:732px}
 </style>
 </head>
 <body>
@@ -183,7 +190,7 @@
     <div class="lobby" id="lobby"></div>
   </main>
 
-  <main id="machineView" class="hidden">
+  <main id="machineView" class="hidden" data-fit data-fit-reserve-w="440" data-fit-end=".chips">
     <div class="cabinet" id="cabinet">
       <h2 id="machineName">Lucky Sevens</h2>
       <div class="poolBox"><div class="label" id="poolLabel">PROGRESSIVE POOL</div>
