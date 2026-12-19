@@ -28,6 +28,7 @@ import { OracleAudio, SignalFrame, DECK_TRACKS } from './oracle-audio.js';
 import { ezmereldaReads } from './ezmerelda-oracle.js';
 import { startStageSync, onStage, stageOffset, trackUrl, advance, mountAdmin, stageState } from './stage-queue.js';
 import { Presence } from './presence.js';
+import { ChessMaster } from './chess-game.js';
 
 const $ = (id) => document.getElementById(id);
 const stage = $('walkStage');
@@ -38,7 +39,7 @@ const LOW = coarse || Math.min(screen.width, screen.height) < 700;
 const inWorld = () => document.body.getAttribute('data-view') === 'room' && document.body.getAttribute('data-room') === 'walk';
 
 let started = false, renderer, scene, camera, clock, composer = null, bloom = null, cssRenderer = null, cssScene = null;
-let world, hall, hallGroup, sanctum, amph, admin, presence;
+let world, hall, hallGroup, sanctum, amph, admin, presence, chess = null;
 const audio = new OracleAudio();
 const ray = new THREE.Raycaster();
 const portals = [];            // every clickable doorway: vinyl monoliths + hall game portals
@@ -61,6 +62,7 @@ const JUMPS = {
   stage: { orbit: [0, 7, 62, 48, 1.12, Math.PI], walk: [0, 40, Math.PI] },
   portals: { orbit: [0, 8, 0, 150, .9, .6], walk: [70, -30, 2.0] },
   skyline: { orbit: [0, 24, -6, 150, 1.32, .1], walk: [0, 30, 0] },
+  chess: { orbit: [0, 24, -1, 30, .95, 0], walk: [0, 16, 0] },
 };
 const facePoint = (x, z, tx, tz) => Math.atan2(-(tx - x), -(tz - z));
 
@@ -119,7 +121,7 @@ function ask(question) {
 
 /* ---------------- interactions ---------------- */
 let insideHallNow = false;
-function interactables() { return [...(presence ? presence.hits() : []), ...world.portals.map((p) => p.disc), ...(insideHallNow ? hall.portals : []), ...world.dataDisks.filter((d) => !d.taken).map((d) => d.hit), ...world.fountains.map((f) => f.hitMesh), sanctum.hit]; }
+function interactables() { return [...(chess ? [chess.hit] : []), ...(presence ? presence.hits() : []), ...world.portals.map((p) => p.disc), ...(insideHallNow ? hall.portals : []), ...world.dataDisks.filter((d) => !d.taken).map((d) => d.hit), ...world.fountains.map((f) => f.hitMesh), sanctum.hit]; }
 function pick(ndc) {
   camera.updateMatrixWorld(); ray.setFromCamera(ndc, camera);
   return ray.intersectObjects(interactables(), false)[0] || null;
@@ -151,6 +153,7 @@ function clickAt(ndc) {
   if (u.kind === 'peer') { const msg = presence.toggleMute(u.id); if (msg) say(msg + ' (Tap them again to switch back.)'); return true; }
   if (u.kind === 'data') { collect(world.dataDisks[u.index]); return true; }
   if (u.kind === 'fountain') { const fo = world.fountains[u.index]; if (!deposit(fo)) tossCoin(fo); return true; }
+  if (u.kind === 'chess') { chess.openMenu(); say('The Pinnacle Game: pick a mode.'); return true; }
   if (u.kind === 'sanctum') { $('owQuestion')?.focus(); say('Ask the Oracle below — Ezmerelda will read it.'); return true; }
   if (u.href) { travel(hit.object); return true; }
   return false;
@@ -191,6 +194,7 @@ function setSound(on) {
   if (camera && camera.userData.listener) camera.userData.listener.setMasterVolume(on ? 1 : 0);
   const b = $('owSound'); if (b) { b.setAttribute('aria-pressed', String(on)); b.textContent = on ? 'Sound on' : 'Sound off'; }
   amph?.resume(on);
+  chess?.setSound(on);
 }
 
 /* ---------------- stage sync ---------------- */
@@ -232,6 +236,7 @@ function setMode(kind) {
 }
 function setOrbitGoal([x, y, z, r, phi, theta]) { orbit.goal = { target: new THREE.Vector3(x, y, z), r, phi, theta }; }
 function jump(where) {
+  if (where === 'chess') { if (mode.kind === 'orbit') setOrbitGoal(JUMPS.chess.orbit); chess?.openMenu(); say('The Pinnacle Game floats above the Sanctum. Choose how to play.'); return; }
   const j = JUMPS[where]; if (!j) return;
   if (mode.kind === 'orbit') setOrbitGoal(j.orbit);
   else { player.set(j.walk[0], 1.7, j.walk[1]); yaw = yawGoal = j.walk[2]; pitch = pitchGoal = -.04; vel.set(0, 0, 0); flash('rgba(0,0,0,.85)', 350); }
@@ -317,6 +322,13 @@ async function start() {
   startStageSync();
 
   presence = new Presence(scene, { onChange: onlineText, say });
+  // The Pinnacle Game: the floating board over the Sanctum.
+  const bloomBase = LOW ? .6 : .72;
+  chess = new ChessMaster({ scene, camera, renderer, LOW, audio, amph, presence, say, isSoundOn: () => soundOn,
+    setFlowGlow: (k) => { if (bloom) bloom.strength = bloomBase + k * .35; },
+    duckWorld: (down) => { if (audio.master && audio.ctx) audio.master.gain.setTargetAtTime(soundOn ? (down ? .35 : .9) : 0, audio.ctx.currentTime, down ? .05 : .4); },
+    exitPointerLock: () => { if (document.pointerLockElement && document.exitPointerLock) document.exitPointerLock(); } });
+  presence.onChess = (m) => chess.onNet(m);
   if (inWorld()) presence.connect();
   wireInput(); deckPanel(); huntText(); onlineText();
   // Ground level first: you arrive on the plaza facing the Sanctum.
@@ -353,6 +365,7 @@ function tuneQuality(dt) {
 
 /* ---------------- frame ---------------- */
 const tmp = new THREE.Vector3(), aimNDC = new THREE.Vector2(0, 0);
+const chessCam = { pos: new THREE.Vector3(0, 31, 12), target: new THREE.Vector3(0, 24, -1), was: false };
 function animate() {
   requestAnimationFrame(animate);
   const dt = Math.min(clock.getDelta(), .05);
@@ -366,6 +379,10 @@ function animate() {
     const k = Math.min(1, (performance.now() - flight.t0) / flight.dur), e = k * k * k;
     camera.position.lerpVectors(flight.from, flight.to, e * .92); camera.lookAt(flight.to);
     if (k >= 1) { const href = flight.href; flight = null; resetAfterTravel(); window.location.assign(href); }
+  } else if (chess && chess.active) {
+    const pose = chess.cameraPose(), k = Math.min(1, dt * 3.2);
+    chessCam.pos.lerp(pose.pos, k); chessCam.target.lerp(pose.target, k);
+    camera.position.copy(chessCam.pos); camera.up.set(Math.sin(pose.roll || 0), Math.cos(pose.roll || 0), 0); camera.lookAt(chessCam.target); camera.up.set(0, 1, 0);
   } else if (mode.kind === 'orbit') {
     const g = orbit.goal, k = Math.min(1, dt * 2.6);
     if (g) { orbit.target.lerp(g.target, k); orbit.r += (g.r - orbit.r) * k; orbit.phi += (g.phi - orbit.phi) * k;
@@ -402,6 +419,8 @@ function animate() {
   const insideHall = hallInside(camLocalHall); insideHallNow = insideHall;
   if (insideHall || camera.position.distanceTo(hallGroup.position) < 90) updateCasinoHall(t, dt, camLocalHall);
   sanctum.update(t, dt, camera, sig);
+  chess.update(t, dt);
+  if (chess.active !== chessCam.was) { chessCam.was = chess.active; if (chess.active) { chessCam.pos.copy(camera.position); chessCam.target.copy(camera.position).add(camera.getWorldDirection(tmp).multiplyScalar(10)); } else if (mode.kind === 'walk') camera.rotation.set(pitch, yaw, 0, 'YXZ'); }
   const dSanctum = Math.hypot(camera.position.x, camera.position.z);
   amph.update(t, dt, camera, sig, { nearSanctum: dSanctum, insideHall });
   for (let i = coins.length - 1; i >= 0; i--) { const c = coins[i]; c.t += dt / .8; const k = Math.min(1, c.t);
@@ -410,11 +429,11 @@ function animate() {
 
   presence.update(t, dt, mode.kind === 'walk' ? { x: player.x, y: player.y, z: player.z, yaw, m: 'walk' } : { x: camera.position.x, y: camera.position.y, z: camera.position.z, yaw: orbit.theta, m: 'orbit' });
   // Visitors who walk up to the Sanctum get a reading.
-  if (mode.kind === 'walk' && dSanctum < 15 && t - lastGreeting > 45) { lastGreeting = t; ask(''); }
+  if (mode.kind === 'walk' && !chess.active && dSanctum < 15 && t - lastGreeting > 45) { lastGreeting = t; ask(''); }
 
   // Aim / hover highlight, proximity to records, data disks and fountains.
   const ndc = mode.kind === 'walk' ? aimNDC : pointer;
-  const hit = (mode.kind === 'walk' || !coarse) ? pick(ndc) : null;
+  const hit = !chess.active && (mode.kind === 'walk' || !coarse) ? pick(ndc) : null;
   let near = null, nearD = 1e9;
   for (const p of world.portals) { const d = Math.hypot(camera.position.x - p.x, camera.position.z - p.z); if (d < nearD) { nearD = d; near = p; } }
   if (near && nearD < 16) near.hi = 1;
@@ -442,12 +461,14 @@ function wireInput() {
   const ndcOf = (e) => { const b = el.getBoundingClientRect(); return new THREE.Vector2((e.clientX - b.left) / b.width * 2 - 1, 1 - (e.clientY - b.top) / b.height * 2); };
   el.addEventListener('contextmenu', (e) => e.preventDefault());
   el.addEventListener('pointerdown', (e) => {
+    if (chess?.active) { chess.pointer('down', ndcOf(e)); return; }
     el.setPointerCapture?.(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY, b: e.button });
     downAt = { x: e.clientX, y: e.clientY }; moved = 0; orbit.idle = 0; orbit.goal = null;
     if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch0 = Math.hypot(a.x - b.x, a.y - b.y); }
   });
   el.addEventListener('pointermove', (e) => {
     pointer.copy(ndcOf(e));
+    if (chess?.active) { chess.pointer('move', pointer); return; }
     const p = pts.get(e.pointerId); if (!p) return;
     const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY; moved += Math.abs(dx) + Math.abs(dy);
     if (pts.size === 2) {
@@ -463,6 +484,7 @@ function wireInput() {
     } else if (document.pointerLockElement !== el) { yawGoal -= dx * .0048; pitchGoal = Math.max(-1.2, Math.min(1.2, pitchGoal - dy * .0042)); }
   });
   const up = (e) => {
+    if (chess?.active) { pts.delete(e.pointerId); chess.pointer('up', ndcOf(e)); return; }
     const p = pts.get(e.pointerId); pts.delete(e.pointerId);
     if (!p || moved > 8 || pts.size) return;
     if (document.pointerLockElement === el) { if (!clickAt(aimNDC)) enterPortal(aimNDC); return; }
@@ -479,6 +501,7 @@ function wireInput() {
     const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName);
     if (e.shiftKey && (e.key === 'A' || e.key === 'a') && !typing) { e.preventDefault(); admin.toggle(); return; }
     if (typing) return;
+    if (chess?.active && chess.key(e)) return;
     const k = e.key.toLowerCase();
     if ((k === 'enter' || k === 'e') && !e.repeat) { if (!clickAt(mode.kind === 'walk' ? aimNDC : pointer)) enterPortal(mode.kind === 'walk' ? aimNDC : pointer); return; }
     if (k === 'm' && !e.repeat) { setMode(mode.kind === 'walk' ? 'orbit' : 'walk'); return; }
@@ -519,10 +542,11 @@ function wireInput() {
   const toggle = (btnId, panelId) => { const b = $(btnId), p = $(panelId); if (!b || !p) return; b.addEventListener('click', () => { p.hidden = !p.hidden; b.setAttribute('aria-expanded', String(!p.hidden)); }); };
   toggle('owDecks', 'owDecksPanel'); toggle('owHelp', 'owHelpPanel');
   $('owHuntBtn')?.addEventListener('click', () => { resetHunt(); });
+  $('owLeave')?.addEventListener('click', () => { if (chess?.active) chess.leave(); });
   $('owAdminBtn')?.addEventListener('click', () => admin.toggle(true));
   $('owLeave')?.addEventListener('click', () => { if (document.pointerLockElement && document.exitPointerLock) document.exitPointerLock(); audio.stopDeck(); setSound(false); });
   // Pause the stage when the visitor leaves the world.
-  new MutationObserver(() => { if (!inWorld()) { if (document.pointerLockElement && document.exitPointerLock) document.exitPointerLock(); audio.stopDeck(); presence.disconnect(); } else presence.connect(); })
+  new MutationObserver(() => { if (!inWorld()) { if (document.pointerLockElement && document.exitPointerLock) document.exitPointerLock(); audio.stopDeck(); presence.disconnect(); if (chess?.active) chess.leave(); } else presence.connect(); })
     .observe(document.body, { attributes: true, attributeFilter: ['data-room', 'data-view'] });
 }
 
@@ -533,7 +557,7 @@ function look(where, p = -.1, y) {
   else if (JUMPS[where]) { const [x, yy, z, r, phi, th] = JUMPS[where].orbit; mode.kind = 'orbit'; orbit.target.set(x, yy, z); orbit.r = r; orbit.phi = phi; orbit.theta = th; orbit.goal = null; }
 }
 
-window.Axiom0Walk = { start, jump, look, ask, setMode, glyphs: GLYPHS, get debug() { return { scene, camera, sanctum, THREE }; } };
+window.Axiom0Walk = { start, jump, look, ask, setMode, glyphs: GLYPHS, get chess() { return chess; }, get debug() { return { scene, camera, sanctum, chess, THREE }; } };
 // The room router runs before this module is fetched on a deep link.
 if (document.body.getAttribute('data-room') === 'walk' &&
     document.body.getAttribute('data-view') === 'room') start();

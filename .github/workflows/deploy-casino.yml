@@ -32,6 +32,18 @@ jobs:
       - name: Install
         run: npm install --no-audit --no-fund
 
+      - name: Sovereign chess core — Rust perft and search tests
+        working-directory: engines/sovereign
+        run: cargo test --release --lib
+
+      - name: Sovereign chess core — WebAssembly (the page falls back to JavaScript without it)
+        working-directory: engines/sovereign
+        continue-on-error: true
+        run: |
+          rustup target add wasm32-unknown-unknown
+          cargo build --release --target wasm32-unknown-unknown --lib
+          ls -l target/wasm32-unknown-unknown/release/sovereign.wasm
+
       - name: Build, test and deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}

@@ -936,3 +936,59 @@ body[data-room="walk"][data-view="room"] .walk-stage {
 .ow-admin textarea { width: 100%; box-sizing: border-box; min-height: 84px; border-radius: 10px; border: 1px solid rgba(214, 170, 80, .55); background: #0d0b12; color: #fff3d6; padding: 8px 10px; font: inherit; font-size: .8rem; }
 .ow-admin fieldset > input { width: 100%; box-sizing: border-box; }
 .ow-admin input[type="checkbox"] { appearance: auto; -webkit-appearance: checkbox; flex: none; min-height: 0; width: 18px; height: 18px; padding: 0; accent-color: #f3c862; }
+
+/* ---------- The Pinnacle Game (chess above the Sanctum) ---------- */
+.oc-menu { width: min(520px, calc(100% - 20px)); max-height: calc(100% - 90px); top: 56px; }
+.oc-head { display: flex; justify-content: space-between; align-items: center; }
+.oc-menu section { border-top: 1px solid rgba(214, 170, 80, .25); padding: 10px 0 4px; }
+.oc-menu section b { color: #ffd98a; }
+.oc-menu .ow-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 6px; }
+.oc-menu label.oc-inline { display: inline-flex; grid-template-columns: none; gap: 6px; margin: 0; }
+.oc-menu select, .oc-menu input, .oc-timeline select { font: inherit; font-size: .82rem; background: #0c0a12; color: #fff3d6; border: 1px solid rgba(214, 170, 80, .6); border-radius: 10px; padding: 6px 8px; min-height: 36px; }
+.oc-menu input { flex: 1; min-width: 180px; }
+.oc-rank { color: #9fe8d8; letter-spacing: .08em; font-size: .78rem; }
+.oc-memory { font-family: Georgia, serif; font-style: italic; color: #f3e6cc; }
+.oc-tables { display: grid; gap: 6px; margin-top: 6px; }
+.oc-table { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: .8rem; }
+.oc-fine { font-size: .72rem; color: rgba(240, 226, 196, .7); }
+body.oc-playing .ow-bottom, body.oc-playing .ow-hunt, body.oc-playing .walk-controls, body.oc-playing .walk-crosshair { display: none !important; }
+body.oc-playing .oracle-world .walk-hint { bottom: calc(104px + env(safe-area-inset-bottom)); top: auto; }
+.oc-hud { position: absolute; inset: 0; z-index: 6; pointer-events: none; }
+.oc-hud > * { pointer-events: auto; }
+.oc-bar { position: absolute; top: 64px; left: 50%; transform: translateX(-50%); width: min(760px, calc(100% - 20px)); display: grid; gap: 4px; justify-items: center; text-align: center;
+  background: rgba(6, 5, 10, .72); border: 1px solid rgba(214, 170, 80, .45); border-radius: 14px; padding: 8px 12px; color: #f0e2c4; font-size: .8rem; }
+.oc-title strong { display: block; color: #ffd98a; letter-spacing: .14em; font-size: .82rem; }
+.oc-title span { margin: 0 6px; }
+.oc-opening { color: #9fe8d8; }
+.oc-stats, .oc-flowbox { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; justify-content: center; }
+.oc-eval { display: inline-flex; align-items: center; gap: 6px; }
+.oc-eval i { --w: .5; width: 90px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, #f3c862 calc(var(--w) * 100%), #1a1426 0); border: 1px solid #6b5426; }
+.oc-flow { --flow: 0; width: 140px; height: 8px; border-radius: 4px; background: #1a1426; overflow: hidden; border: 1px solid #6b5426; }
+.oc-flow i { display: block; height: 100%; width: calc(var(--flow) * 100%); background: linear-gradient(90deg, #4ef2d2, #f3c862); transition: width .3s; }
+.oc-hud.overdrive .oc-flow i { background: linear-gradient(90deg, #ff6ad5, #f3c862, #4ef2d2); animation: ocPulse .5s infinite alternate; }
+.oc-hud.overdrive .oc-bar { box-shadow: 0 0 30px rgba(255, 190, 80, .55); }
+@keyframes ocPulse { to { filter: brightness(1.6); } }
+#ocMult { color: #ffd98a; font-size: 1rem; }
+.oc-result { margin: 0; color: #ffe3a0; font-weight: 700; min-height: 1em; }
+.oc-tools { position: absolute; left: 50%; transform: translateX(-50%); bottom: max(12px, env(safe-area-inset-bottom)); display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; width: min(900px, calc(100% - 20px)); }
+.oc-tools .ow-btn { min-height: 36px; padding: 5px 11px; font-size: .74rem; }
+.oc-timeline { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(64px + env(safe-area-inset-bottom)); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; justify-content: center;
+  background: rgba(6, 5, 10, .72); border-radius: 12px; padding: 6px 10px; color: #f0e2c4; font-size: .78rem; width: min(760px, calc(100% - 20px)); }
+.oc-timeline input[type="range"] { width: min(360px, 60vw); accent-color: #f3c862; }
+.oc-bstatus { color: #9fe8d8; }
+.oc-float { position: absolute; right: 18px; top: 45%; display: grid; gap: 4px; justify-items: end; pointer-events: none; }
+.oc-float span { color: #ffd98a; font-weight: 700; text-shadow: 0 0 10px rgba(255, 170, 60, .8); animation: ocRise 1.6s ease-out forwards; }
+.oc-float span.big { font-size: 1.6rem; letter-spacing: .12em; color: #4ef2d2; }
+@keyframes ocRise { from { opacity: 0; transform: translateY(14px); } 15% { opacity: 1; } to { opacity: 0; transform: translateY(-40px); } }
+.oc-subs { --ink: #9fe8d8; position: absolute; z-index: 8; left: 50%; transform: translateX(-50%); bottom: calc(150px + env(safe-area-inset-bottom)); margin: 0; max-width: min(760px, calc(100% - 24px));
+  text-align: center; font-family: Georgia, "Times New Roman", serif; font-size: 1.15rem; line-height: 1.4; color: rgba(255, 255, 255, .55); background: rgba(4, 3, 8, .72); border-radius: 12px; padding: 10px 16px; pointer-events: none; }
+.oc-subs b { display: block; font-family: "Futura", "Avenir Next", system-ui, sans-serif; font-size: .66rem; letter-spacing: .3em; color: var(--ink); }
+.oc-subs span span { animation: ocWord .35s ease-out both; }
+.oc-subs span span.said { color: #fff; text-shadow: 0 0 12px var(--ink); }
+.oc-subs[data-mood="TRAGIC_OVERREACH"] { font-style: italic; }
+.oc-subs[data-mood="SERENE_DOMINANCE"] { letter-spacing: .02em; }
+@keyframes ocWord { from { opacity: 0; filter: blur(3px); } to { opacity: 1; filter: none; } }
+.oc-promo { position: absolute; z-index: 9; left: 50%; top: 50%; transform: translate(-50%, -50%); display: flex; gap: 8px; background: rgba(8, 6, 12, .94); border: 1px solid #d6aa50; border-radius: 16px; padding: 14px; }
+@media (max-width: 640px) { .oc-bar { top: 56px; font-size: .72rem; } .oc-subs { font-size: .95rem; bottom: calc(150px + env(safe-area-inset-bottom)); } .oc-timeline { bottom: calc(96px + env(safe-area-inset-bottom)); } }
+@media (prefers-reduced-motion: reduce) { .oc-subs span span, .oc-float span, .oc-hud.overdrive .oc-flow i { animation: none; } }
+.oc-hud[hidden], .oc-hud [hidden], .oc-promo[hidden], .oc-subs[hidden], .oc-menu[hidden], .oc-menu [hidden] { display: none !important; }

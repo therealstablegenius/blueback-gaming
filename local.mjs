@@ -28,7 +28,7 @@ export function localServer(core,options={}){
   assets['/slots.html']='slots.html';assets['/orbital.html']='orbital.html';
  }
  if(fs.existsSync(path.join(root,'voice')))for(const file of fs.readdirSync(path.join(root,'voice')))if(/^[a-z-]+\.mp3$/.test(file))assets['/voice/'+file]='voice/'+file;
- const types={'.json':'application/json','.mp3':'audio/mpeg','.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.mp4':'video/mp4','.webmanifest':'application/manifest+json'};
+ const types={'.json':'application/json','.mp3':'audio/mpeg','.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.mp4':'video/mp4','.webmanifest':'application/manifest+json','.wasm':'application/wasm','.txt':'text/plain; charset=utf-8'};
  return http.createServer(async(req,res)=>{
   try{
    if(options.resolveTenant&&req.url==='/_ready'&&req.method==='GET'){res.writeHead(200,{'Content-Type':'text/plain','Cache-Control':'no-store'});res.end('ready');return;}

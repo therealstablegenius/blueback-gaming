@@ -4,7 +4,7 @@ import {readdirSync,cpSync,existsSync,mkdirSync,readFileSync,rmSync,statSync,wri
 import {join,resolve,dirname} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 const repo=resolve(dirname(fileURLToPath(import.meta.url)),'..');
-const floorFiles=['index.html','floor.css','crypto-lite.js','engine.js','floor.js','tv.js','rack.js','dealer-portrait.js','dominoes.js','rooms.js','opening.js','walk.js','kc-world.js','casino-hall.js','sanctum.js','amphitheater.js','oracle-audio.js','ezmerelda-oracle.js','stage-queue.js','presence.js','stage-presets.js','ezmerelda-voice.js','ezmerelda-portrait.js','ez-checkin.js','ez-checkin.css'];
+const floorFiles=['index.html','floor.css','crypto-lite.js','engine.js','floor.js','tv.js','rack.js','dealer-portrait.js','dominoes.js','rooms.js','opening.js','walk.js','kc-world.js','casino-hall.js','sanctum.js','amphitheater.js','oracle-audio.js','ezmerelda-oracle.js','stage-queue.js','presence.js','stage-presets.js','ezmerelda-voice.js','ezmerelda-portrait.js','ez-checkin.js','ez-checkin.css','chess-game.js','chess-arena.js','chess-engine.js','chess-audio.js','chess-tactics.js','chess-oracle.js','chess-broadcast.js'];
 export function buildCasino(out=join(repo,'dist-casino')) {
   out=resolve(out);
   // Never erase source files or an arbitrary output directory.
@@ -33,6 +33,15 @@ export function buildCasino(out=join(repo,'dist-casino')) {
   const postfx=join(target,'postfx.js'),fx=readFileSync(postfx,'utf8').replace(/from\s*"three"/g,'from"./three.module.js"');
   if(/from\s*"three"/.test(fx)||!fx.includes('./three.module.js'))throw Error('postfx.js must import the shared three.module.js');
   writeFileSync(postfx,fx);
+  // The Pinnacle Game: chess.js rules, Stockfish 19 (GPL-3.0) and the Sovereign core.
+  buildSync({entryPoints:[join(floor,'chess-rules-src.js')],bundle:true,minify:true,format:'esm',target:'es2020',outfile:join(target,'chess-rules.js'),logLevel:'error'});
+  const sf=join(repo,'node_modules/stockfish/bin');
+  for(const f of ['stockfish-19-lite-single.js','stockfish-19-lite-single.wasm'])cpSync(join(sf,f),join(target,f));
+  cpSync(join(repo,'node_modules/stockfish/Copying.txt'),join(target,'STOCKFISH-LICENSE.txt'));
+  cpSync(join(repo,'node_modules/chess.js/LICENSE'),join(target,'CHESSJS-LICENSE.txt'));
+  // The Rust engine is compiled to WebAssembly in CI; without it the page uses the JavaScript path.
+  const sov=join(repo,'engines/sovereign/target/wasm32-unknown-unknown/release/sovereign.wasm');
+  if(existsSync(sov))cpSync(sov,join(target,'sovereign.wasm'));
   // HLS for the Sankofa Stage, loaded only when an .m3u8 link plays (Safari plays HLS natively).
   buildSync({entryPoints:[join(repo,'node_modules/hls.js/dist/hls.light.mjs')],bundle:true,minify:true,format:'esm',target:'es2020',outfile:join(target,'hls.js'),logLevel:'error'});
   // Bundle local speech only on pages whose CSP disallows fetching audio.
