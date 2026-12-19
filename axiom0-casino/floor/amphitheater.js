@@ -130,7 +130,12 @@ export function buildAmphitheater(parent, audio, { LOW, cssLayer }) {
     [[-.25, .12], [0, -.12], [.25, .12]],     // splayed
     [[.55, -.1], [Math.PI * 2, 0], [-.55, -.1]], // centre spins a full turn
   ];
-  let formation = 0;
+  let formation = 0, castTex = null;
+  function setBroadcast(tex) {
+    castTex = tex || null;
+    if (!castTex) { screenMats[0].map = screenMats[2].map = screenMats[1].map; screenMats[0].needsUpdate = screenMats[2].needsUpdate = true; }
+  }
+  function pulse(k = 1) { gimbals.forEach((gm) => { gm.scr.scale.setScalar(1 + .06 * k); }); stageLight.intensity += 400 * k; }
   function nextFormation() {
     formation = (formation + 1) % FORMATIONS.length;
     gimbals.forEach((gm, k) => { gm.ty = FORMATIONS[formation][k][0] + (formation === 3 && k === 1 ? gm.yaw - gm.yaw % (Math.PI * 2) : 0); gm.tp = FORMATIONS[formation][k][1]; });
@@ -274,6 +279,7 @@ export function buildAmphitheater(parent, audio, { LOW, cssLayer }) {
       gm.yaw += (gm.ty - gm.yaw) * Math.min(1, dt * (reducedMotion ? 10 : 1.4));
       gm.pitch += (gm.tp - gm.pitch) * Math.min(1, dt * 1.4);
       gm.yoke.rotation.y = gm.yaw; gm.cradle.rotation.x = gm.pitch;
+      if (gm.scr.scale.x !== 1) gm.scr.scale.setScalar(Math.max(1, 1 + (gm.scr.scale.x - 1) * Math.exp(-dt * 6)));
     }
     for (const p of pillars) p.filMat.color.copy(AMBER).multiplyScalar(.9 + sig.subBass * 4.5 + sig.kick * 1.5);
     const peak = Math.max(sig.midRange, sig.highTransient);
@@ -283,7 +289,9 @@ export function buildAmphitheater(parent, audio, { LOW, cssLayer }) {
     });
     stageLight.intensity = 80 + sig.level * 260;
     // Idle screens animate at ~12 fps when nothing streams to them.
-    if (screenMats[0].map === idleTex && t - lastScreenRefresh > .08) { lastScreenRefresh = t; drawIdle(t, current, current && ['youtube', 'embed'].includes(mediaKind(current.url)) ? 'On the centre screen' : (current && !current.url ? 'Link needed — paste one in the admin queue' : '')); }
+    // Chess broadcast: the two side screens carry the live board; the centre keeps the stage feed.
+    if (castTex && screenMats[0].map !== castTex) { screenMats[0].map = screenMats[2].map = castTex; screenMats[0].needsUpdate = screenMats[2].needsUpdate = true; }
+    if (screenMats[1].map === idleTex && t - lastScreenRefresh > .08) { lastScreenRefresh = t; drawIdle(t, current, current && ['youtube', 'embed'].includes(mediaKind(current.url)) ? 'On the centre screen' : (current && !current.url ? 'Link needed — paste one in the admin queue' : '')); }
     // Spatial mix for Path A: louder near the stage, warm low-pass by the Sanctum or inside the hall.
     if (stageFilter && audio.ctx) {
       const f = insideHall ? 520 : (nearSanctum < 40 ? 420 + Math.pow(Math.max(0, nearSanctum - 6) / 34, 2) * 19000 : 20000);
@@ -312,5 +320,5 @@ export function buildAmphitheater(parent, audio, { LOW, cssLayer }) {
     else if (on && video.src && video.paused) { wireAudio(); video.play().catch(() => {}); }
   }
   const footprint = { x: AMPH.x, z: AMPH.z + 4, r: 17 };
-  return { root, play, resume, stop: stopAll, setStem, update, prefetchNext, onEnded, time, nextFormation, current: () => current, footprint, get stemMode() { return stemMode; } };
+  return { root, setBroadcast, pulse, play, resume, stop: stopAll, setStem, update, prefetchNext, onEnded, time, nextFormation, current: () => current, footprint, get stemMode() { return stemMode; } };
 }

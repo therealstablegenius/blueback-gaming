@@ -73,7 +73,7 @@ test('floor policy allows the stage streams and queue sync, nothing else new', (
  assert.match(p, /media-src 'self' blob: https:/);
  assert.match(p, /frame-src https:\/\/www\.youtube-nocookie\.com/);
  assert.match(p, /object-src 'none'/);
- assert.doesNotMatch(p, /unsafe-eval/);
+ assert.doesNotMatch(p, /'unsafe-eval'/);
  const html = readFileSync('axiom0-casino/floor/index.html', 'utf8');
  assert.ok(html.includes("connect-src 'self' https:"));
 });

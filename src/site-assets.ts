@@ -7,10 +7,13 @@ export function siteAssetPath(path: string): string {
   };
   return Object.hasOwn(pages,path) ? pages[path] : path;
 }
-const FLOOR = "default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self'; img-src 'self' data:; media-src 'self' blob: https:; frame-src https://www.youtube-nocookie.com https://kansascity.granicus.com; connect-src 'self' https:; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors 'none'";
+const FLOOR = "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://unpkg.com; style-src 'self'; img-src 'self' data:; media-src 'self' blob: https:; frame-src https://www.youtube-nocookie.com https://kansascity.granicus.com; connect-src 'self' https:; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors 'none'";
 const CABINET = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src http: https:; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors 'none'";
+const SF_WORKER = "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; base-uri 'none'";
 export function sitePagePolicy(path: string): string | undefined {
   if(path==='/casino-floor/index.html')return FLOOR;
+  // Stockfish runs as a dedicated worker; workers take their own CSP and need WebAssembly compilation.
+  if(path==='/casino-floor/stockfish-19-lite-single.js')return SF_WORKER;
   if(path==='/slots.html')return CABINET.replace('connect-src http: https:',"connect-src 'none'");
   if(path==='/orbital.html')return CABINET.replace('connect-src http: https:','connect-src \'none\'');
   return undefined; // retain standard Worker/API policy on all other routes

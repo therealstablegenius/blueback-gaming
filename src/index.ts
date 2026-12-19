@@ -4,14 +4,16 @@ import {siteAssetPath,sitePagePolicy,assetCacheControl} from './site-assets.ts';
 import {readTenants,readTenantSecrets,tenantForHost,tenantObjectName,tenantOracleAccount} from './tenancy.ts';
 import {hostSelector} from './ezmerelda.ts';
 import {WorldHub} from './world.ts';
+import {ChessHall} from './chess.ts';
 type Env={OLLAMA?:Fetcher,OLLAMA_MODEL?:string,ASSETS:Fetcher,MACHINE:DurableObjectNamespace<Machine>,MODE:string,SAAS_REQUIRED?:string,TENANT_HOSTS?:string,TENANT_SECRETS?:string,ADMIN_API_KEY?:string,ORACLE_READ_KEY?:string,ORACLE_SIGNING_KEY?:string,ORACLE_PEER_WALLET_ADDRESS?:string};
 const ROUTES=new Set(['/health','/cabinet-settings','/progressive-display','/demo/session','/balance','/game-rules','/machine-math','/activity','/payouts','/fairness/commitment','/spin','/demo/deposit','/request-payout','/create-checkout-session','/webhook','/deposit','/live/payout','/api/oracle/events','/api/oracle/heartbeat','/api/admin/audit','/api/admin/sweep-rake','/api/admin/settings','/api/admin/status','/api/admin/fleet','/api/admin/fleet/enroll','/api/admin/fleet/command','/api/admin/fleet/report','/fleet/pair','/fleet/heartbeat','/api/stage/queue','/api/admin/stage/queue','/world/ws']);
 export class Machine extends DurableObject<Env>{
  core:MachineCore;
+ store:{exec:(sql:string,...a:any[])=>any[],tx:<T>(fn:()=>T)=>T};
  host?:string;
  constructor(ctx:DurableObjectState,env:Env){
   super(ctx,env);
-  const store={exec:(sql:string,...a:any[])=>ctx.storage.sql.exec(sql,...a).toArray(),tx:<T>(fn:()=>T)=>ctx.storage.transactionSync(fn)};
+  const store=this.store={exec:(sql:string,...a:any[])=>ctx.storage.sql.exec(sql,...a).toArray(),tx:<T>(fn:()=>T)=>ctx.storage.transactionSync(fn)};
   if(env.SAAS_REQUIRED==='true'&&!env.TENANT_HOSTS)throw Error('Missing SaaS tenant registry');
   if(env.TENANT_HOSTS){
     const tenants=readTenants(env.TENANT_HOSTS),secrets=readTenantSecrets(env.TENANT_SECRETS,tenants);
@@ -34,7 +36,7 @@ export class Machine extends DurableObject<Env>{
   return response;
  }
  hub?:WorldHub;
- world(){return this.hub??=new WorldHub(this.ctx as any);}
+ world(){return this.hub??=new WorldHub(this.ctx as any,new ChessHall(this.store));}
  async webSocketMessage(ws:WebSocket,message:string|ArrayBuffer){this.world().message(ws,message);}
  async webSocketClose(ws:WebSocket){this.world().close(ws);}
  async webSocketError(ws:WebSocket){this.world().close(ws);}

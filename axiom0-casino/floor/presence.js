@@ -72,7 +72,7 @@ export class Presence {
     this.wanted = true; if (this.ws && this.ws.readyState <= 1) return;
     let ws; try { ws = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/world/ws'); } catch { return; }
     this.ws = ws;
-    ws.onopen = () => { this.retry = 1000; this.send({ t: 'hello', name: this.name, color: this.color }); this.onChange(); };
+    ws.onopen = () => { this.retry = 1000; this.send({ t: 'hello', name: this.name, color: this.color }); this.onChange(); this.onChess?.({ t: 'chess-open' }); };
     ws.onmessage = (e) => this.receive(e.data);
     ws.onclose = () => { this.clear(); this.onChange(); if (this.wanted) setTimeout(() => this.connect(), this.retry = Math.min(20000, this.retry * 2)); };
     ws.onerror = () => {};
@@ -91,6 +91,7 @@ export class Presence {
   }
   receive(raw) {
     let m; try { m = JSON.parse(raw); } catch { return; }
+    if (typeof m.t === 'string' && m.t.startsWith('chess-')) { this.onChess?.(m); return; }
     if (m.t === 'welcome') { this.id = m.id; this.clear(); m.peers.forEach((p) => this.add(p)); this.onChange(); }
     else if (m.t === 'join') { this.add(m.p); this.onChange(); this.say(`${m.p.name} entered the world.`); }
     else if (m.t === 'leave') { const p = this.peers.get(m.id); if (p) { this.scene.remove(p.av.g); this.peers.delete(m.id); this.onChange(); } }

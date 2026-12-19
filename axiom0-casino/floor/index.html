@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self'; img-src 'self' data:; media-src 'self' blob: https:; frame-src https://www.youtube-nocookie.com https://kansascity.granicus.com; connect-src 'self' https:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://unpkg.com; style-src 'self'; img-src 'self' data:; media-src 'self' blob: https:; frame-src https://www.youtube-nocookie.com https://kansascity.granicus.com; connect-src 'self' https:; base-uri 'none'; form-action 'none'">
 <title>Blueback Gaming Casino — built on AXIOM0, the floor that proves itself</title>
 <meta name="description" content="Blueback Gaming Casino, a play-credits casino built on AXIOM0. Every spin is an evidence event, settlement gated by a signed verdict, witnessed by the Oracle. Not playing for cash.">
 <link rel="stylesheet" href="floor.css">
@@ -380,6 +380,7 @@
           <button type="button" id="walkEnter" class="ow-btn ow-cyan">Enter portal</button>
           <button type="button" class="ow-btn" id="owDecks" aria-expanded="false" aria-controls="owDecksPanel">Spin the decks</button>
           <button type="button" class="ow-btn" id="owHuntBtn">Data hunt</button>
+          <button type="button" class="ow-btn ow-gold" id="ocOpen">♛ Chess</button>
         </div>
         <div class="ow-emotes" role="group" aria-label="Emotes everyone can see">
           <button type="button" class="ow-btn" data-emote="wave" aria-label="Wave">👋</button>
@@ -390,6 +391,7 @@
         </div>
         <div class="walk-jumps" role="group" aria-label="Go to">
           <button type="button" data-jump="sanctum">Sanctum</button>
+          <button type="button" data-jump="chess">Chess arena</button>
           <button type="button" data-jump="hall">Casino hall</button>
           <button type="button" data-jump="stage">Sankofa stage</button>
           <button type="button" data-jump="vine">18th &amp; Vine</button>
@@ -424,10 +426,65 @@
         <p><b>The Oracle:</b> type a question below. Howard drops a gold disk; Ezmerelda reads the answer. For fun, not advice.</p>
         <p><b>Decks:</b> spin one of Howard’s four records and ride the filter, echo and tempo — the grid, towers and halo move with you.</p>
         <p><b>Data hunt:</b> twelve gold disks float over the grid. Collect them and bring them to a fountain. Practice points only. Toss a coin into River Market or 18th &amp; Vine to isolate the stage’s rhythm or vocals.</p>
+        <p><b>AFROTRON promo:</b> Howard's film plays on the gold jumbotron on the tower beside the arrival plaza. Tap or click the screen for sound; tap again to mute.</p>
+        <p><b>Chess:</b> the gold board floats above the Sanctum. Play Howard Rice, take a visitor table, run the Gauntlet, beat the masters, or watch live grandmaster broadcasts on the board and the Sankofa screens. Keys while seated: Tab control map, Space top view, F tactics, P engine lines, O openings, H hint, C clip, Esc back.
+          Howard's engine is <a href="https://github.com/nmrugg/stockfish.js" rel="noopener" target="_blank">Stockfish.js 19</a> (<a href="STOCKFISH-LICENSE.txt" target="_blank">GPL-3.0 licence and source</a>, based on <a href="https://github.com/official-stockfish/Stockfish" rel="noopener" target="_blank">Stockfish</a>); rules by chess.js (<a href="CHESSJS-LICENSE.txt" target="_blank">BSD-2</a>); puzzles, broadcasts, endgame tablebases and the masters explorer from lichess.org.</p>
         <p><b>Stage:</b> the Sankofa Amphitheater plays the admin queue. Admins press Shift + A. <button type="button" class="ow-btn" id="owAdminBtn">Open stage controller</button></p>
         <nav class="premium-footer" aria-label="Game room shortcuts">
           <a href="/room?game=slots">Slots</a><a href="/#rooms">Card games</a><a href="/room?game=craps">Craps</a><a href="/room?game=dominoes">Dominoes</a>
         </nav>
+      </div>
+
+      <div class="ow-panel oc-menu" id="ocMenu" hidden role="dialog" aria-label="The Pinnacle Game">
+        <div class="oc-head"><strong>THE PINNACLE GAME</strong><button type="button" class="ow-btn" id="ocMenuClose" aria-label="Close">✕</button></div>
+        <p class="oc-rank" id="ocRank"></p>
+        <p class="oc-memory" id="ocMemory"></p>
+        <section><b>Play the Oracle — Howard Rice</b>
+          <div class="ow-row">
+            <label class="oc-inline">Side <select id="ocSide"><option value="w">Gold (white)</option><option value="b">Obsidian (black)</option><option value="random">Random</option></select></label>
+            <label class="oc-inline">Howard <select id="ocStrength"></select></label>
+            <button type="button" class="ow-btn ow-gold" id="ocPlay">Sit down</button>
+          </div></section>
+        <section><b>Visitor tables</b> <label class="oc-inline">Clock <select id="ocControl"><option value="blitz">5 + 3</option><option value="rapid">10 + 5</option><option value="classical">30 + 10</option></select></label>
+          <div id="ocTables" class="oc-tables">Connect to the world to see the tables.</div></section>
+        <section><b>Oracle Gauntlet</b> — puzzles from real games, three lives. <button type="button" class="ow-btn" id="ocGauntlet">Run the Gauntlet</button></section>
+        <section><b>Beat the GM</b> — sit in the master's chair at the turning point.<div class="ow-row" id="ocGMList"></div></section>
+        <section><b>Live broadcast</b> — paste a lichess.org/broadcast round link.
+          <div class="ow-row"><input id="ocBUrl" placeholder="https://lichess.org/broadcast/…/…/AbCd1234" autocomplete="off"><button type="button" class="ow-btn" id="ocBLoad">Watch</button></div></section>
+        <section><button type="button" class="ow-btn" id="ocAnalysis">Analysis board</button> <button type="button" class="ow-btn" id="ocForget">Make Howard forget me</button></section>
+        <p class="oc-fine">Practice play only — XP and ranks are bragging rights, nothing is staked or redeemable. Howard's brain is Stockfish 19 (GPL-3.0). <span id="ocCore"></span></p>
+      </div>
+      <div class="oc-hud" id="ocHud" hidden>
+        <div class="oc-bar">
+          <div class="oc-title"><strong id="ocMode"></strong><span id="ocPlayers"></span><span id="ocOpening" class="oc-opening"></span></div>
+          <div class="oc-stats"><span id="ocTurn"></span><span id="ocClocks"></span><span class="oc-eval"><i id="ocEvalBar"></i><b id="ocEval">…</b></span></div>
+          <div class="oc-flowbox"><span class="oc-flow" id="ocFlow"><i></i></span><b id="ocMult">1×</b><span id="ocStreak"></span><span id="ocXP"></span></div>
+          <p class="oc-result" id="ocResult" role="status"></p>
+        </div>
+        <div class="oc-tools" role="toolbar" aria-label="Board tools">
+          <button type="button" class="ow-btn" id="ocOverlay" aria-pressed="false" title="Tab">Control map</button>
+          <button type="button" class="ow-btn" id="ocTop" aria-pressed="false" title="Space">Top view</button>
+          <button type="button" class="ow-btn" id="ocMind" aria-pressed="false" title="F">Tactics</button>
+          <button type="button" class="ow-btn" id="ocLines" aria-pressed="false" title="P">Engine lines</button>
+          <button type="button" class="ow-btn" id="ocExplorer" aria-pressed="true" title="O">Openings</button>
+          <button type="button" class="ow-btn" id="ocDirector" aria-pressed="true">Cinematic</button>
+          <button type="button" class="ow-btn" id="ocHint" title="H">Hint</button>
+          <button type="button" class="ow-btn" id="ocFlip">Flip</button>
+          <button type="button" class="ow-btn" id="ocClip" title="C">Clip</button>
+          <button type="button" class="ow-btn" id="ocMirror" hidden title="M">Mirror to board</button>
+          <button type="button" class="ow-btn" id="ocLive" hidden title="L">● Live</button>
+          <button type="button" class="ow-btn" id="ocDraw" hidden>Offer draw</button>
+          <button type="button" class="ow-btn" id="ocResign" hidden>Resign</button>
+          <button type="button" class="ow-btn ow-gold" id="ocRematch" hidden>Again</button>
+          <button type="button" class="ow-btn" id="ocExit" title="Esc">Back to the city</button>
+        </div>
+        <div class="oc-timeline" id="ocTimelineRow" hidden><label>Timeline <input type="range" id="ocTimeline" min="0" max="0" value="0"></label>
+          <select id="ocBGame" aria-label="Broadcast board"></select><span id="ocBStatus" class="oc-bstatus"></span></div>
+        <div class="oc-float" id="ocFloat" aria-hidden="true"></div>
+      </div>
+      <p class="oc-subs" id="ocSubs" hidden aria-live="polite"></p>
+      <div class="oc-promo" id="ocPromo" hidden role="dialog" aria-label="Promote to">
+        <button type="button" class="ow-btn" data-oc-promo="q">♛ Queen</button><button type="button" class="ow-btn" data-oc-promo="r">♜ Rook</button><button type="button" class="ow-btn" data-oc-promo="b">♝ Bishop</button><button type="button" class="ow-btn" data-oc-promo="n">♞ Knight</button>
       </div>
       <div class="ow-flash" id="owFlash" aria-hidden="true"></div>
     </div>
