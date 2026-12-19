@@ -756,3 +756,61 @@ html { scroll-padding-top: 120px; }
 @media (max-width: 480px) {
   .ez-voice-btn { min-height: 48px; padding: 8px 12px; font-size: .92rem; }
 }
+/* The original premium game-room artwork, shared with the Grand Lobby. */
+.premium-gallery { margin: 24px auto; max-width: 1040px; text-align: left; }
+.premium-gallery h2 { margin: 0 0 4px; font-family: Georgia,serif; font-size: clamp(24px,5vw,40px); color: #ffcf88; }
+.premium-caption { margin: 0 0 16px; color: #d1d4df; }
+.premium-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.premium-card { position: relative; isolation: isolate; overflow: hidden; min-height: 240px; border: 1px solid #b8860b; border-radius: 15px; display: flex; align-items: flex-end; background: #171b28; }
+.premium-art { position: absolute; inset: 0; z-index: -2; background-image: url('/media/rooms.webp'); background-size: 200% 200%; background-repeat: no-repeat; }
+.premium-card::after { content:''; position:absolute; inset:0; z-index:-1; background:linear-gradient(0deg,#10131cf5 0%,#10131cbd 57%,#10131c00 100%); }
+.premium-slots .premium-art { background-position: 0 0; }
+.premium-cards .premium-art { background-position: 100% 0; }
+.premium-craps .premium-art { background-position: 0 100%; }
+.premium-domino .premium-art { background-position: 100% 100%; }
+.premium-content { padding: 16px; width:100%; display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+.premium-content h3 { width:100%; margin:0 0 3px; font:700 23px Georgia,serif; color:#fff8e8; }
+.premium-content a, .premium-footer a, .premium-enter { display:inline-flex; min-height:48px; align-items:center; justify-content:center; border:1px solid #b8860b; border-radius:8px; padding:10px 12px; background:#10131ce8; color:#ffcf88; text-decoration:none; font-weight:700; font-size:14px; }
+.premium-content a:focus-visible, .premium-footer a:focus-visible, .premium-enter:focus-visible { outline: 3px solid white; outline-offset:2px; }
+.premium-footer { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+.premium-enter { margin-top:12px; width:100%; cursor:pointer; }
+@media (max-width: 520px) { .premium-grid { grid-template-columns:1fr; } .premium-card {min-height:250px;} }
+.hallway-audio{display:flex;gap:8px;justify-content:center}
+.hallway-audio button,#floorAudio,#floorVoice{min-height:40px;color:#ffdf9b;border:1px solid #a47743;background:#1c1110;font:600 13px system-ui}
+body[data-view=hallway] .rooms-nav,body[data-view=opening] .rooms-nav{display:none}
+
+#ez-aside{box-sizing:border-box;width:min(90vw,390px);padding:26px;color:#fff2da;background:linear-gradient(140deg,#351120,#110e19);border:1px solid #ca9556;border-radius:18px;text-align:center;box-shadow:0 14px 70px #0009}
+#ez-aside::backdrop{background:#05040bc4}
+#ez-aside strong,#ez-aside small{font:600 12px system-ui;letter-spacing:.08em;color:#f6c988}
+#ez-aside p{font:italic 22px/1.45 Georgia,serif;color:#fff3e5;margin:18px auto}
+#ez-aside button{margin-top:20px;padding:10px 32px;border-radius:22px;background:#f4cd8a;color:#221019;border:0;cursor:pointer}
+#ez-lobby{margin-top:12px;color:#ffddb1}
+#ez-chat{color:#ffcf9b;white-space:nowrap}
+
+#studioBar{display:none}
+body[data-view=room][data-room=studio] #studioBar{display:flex;position:sticky;top:0;z-index:65;align-items:center;justify-content:space-between;gap:5px;padding:8px 10px;background:#0c1120;border-bottom:1px solid #b99553;max-width:760px;margin:auto}
+#studioBar strong{font:700 clamp(14px,4vw,22px) Georgia;color:#f5d69d}
+#studioBar button,.studio-monitor button,.studio-options button{color:#f3e6cb;background:#191f31;border:1px solid #78664e;border-radius:10px;font-weight:700;padding:8px 10px;min-height:42px;cursor:pointer}
+#studioBar #studioSoundBtn[aria-pressed=false],#studioPlayBtn[aria-pressed=true]{background:#f9ca79;color:#19111a}
+body[data-room=studio]:not(.studio-expanded) .rooms-nav,
+body[data-room=studio] .masthead,body[data-room=studio] .host-bar,
+body[data-room=studio] .room-graph,#room-studio .studio-marquee,#room-studio .studio-intro,
+body[data-room=studio] #floorAudio{display:none}
+body[data-room=studio] .rooms-nav{grid-template-columns:repeat(3,minmax(0,1fr));top:59px;max-width:760px}
+body[data-room=studio] .floor{max-width:760px;padding:10px;gap:8px}
+#room-studio .studio{margin:0;padding:12px}
+.studio-monitor,.studio-options{display:flex;gap:10px;align-items:center;color:#d5def3;font-size:13px;margin:10px 0}
+.studio-monitor button{flex-shrink:0}
+.studio-options{justify-content:space-between;margin-top:18px}
+.studio-options a{color:#e3c288}
+#studioAwake[aria-pressed=true]{color:#9be7c9}
+#pads .pad{touch-action:manipulation;min-height:clamp(54px,10svh,98px)}
+#room-studio .studio-transport button{min-height:44px;padding:8px 13px}
+#room-studio .studio-meter{min-width:52px}
+@media(max-width:400px){#studioBar button{font-size:12px;padding:7px}.studio-bpm{font-size:12px}}
+body[data-view=room][data-room=studio].studio-expanded .rooms-nav{position:fixed;left:0;right:0;max-height:calc(100svh - 60px);overflow:auto;padding:12px;background:#101a2b;box-shadow:0 12px 32px #000a}
+.bb-build{display:block;width:fit-content;margin:14px auto;color:#d9be8b;font:12px system-ui;padding:8px;text-decoration:underline;text-underline-offset:3px}
+
+.walk-jumps{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0}
+.walk-jumps button{min-height:44px;padding:8px 12px;border-radius:999px;border:1px solid #ffb454;background:#1a1420;color:#ffd28a;font-weight:600}
+#room-dominoes .row{flex-wrap:wrap;justify-content:center}

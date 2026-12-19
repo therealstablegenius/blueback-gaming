@@ -6,12 +6,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self'; img-src 'self' data:; media-src 'self'; frame-src https://www.youtube-nocookie.com https://kansascity.granicus.com; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Blueback Gaming Casino — built on AXIOM0, the floor that proves itself</title>
 <meta name="description" content="Blueback Gaming Casino, a play-credits casino built on AXIOM0. Every spin is an evidence event, settlement gated by a signed verdict, witnessed by the Oriole. Not playing for cash.">
-<link rel="stylesheet" href="floor.css?v=20261218-0741-voice1">
+<link rel="stylesheet" href="floor.css?v=20261218-2050-hall1">
+<link rel="stylesheet" href="ez-checkin.css?v=20261218-2050-hall1">
 </head>
 <body>
 <section class="opening" id="opening" aria-label="Howard Rice Media opening">
-  <video id="openingVideo" autoplay muted playsinline preload="auto" poster="hrm-seal-poster.jpg?v=20261218-0741-voice1">
-    <source src="hrm-opening.mp4?v=20261218-0741-voice1" type="video/mp4">
+  <video id="openingVideo" autoplay muted playsinline preload="auto" poster="hrm-seal-poster.jpg?v=20261218-2050-hall1">
+    <source src="hrm-opening.mp4?v=20261218-2050-hall1" type="video/mp4">
   </video>
   <div class="opening-controls">
     <button type="button" class="opening-btn" id="openingSound">Tap for sound</button>
@@ -236,7 +237,7 @@
     <p class="ezmerelda dom-ez-line"><span class="ez-name">Ezmerelda</span> <span id="domEz"></span></p>
     <p class="dom-status" id="domStatus" aria-live="polite"></p>
     <p class="dom-ends" id="domEnds"></p>
-    <div class="dom-board" id="domBoard" aria-label="Domino board"></div>
+    <div class="pause-host"><div class="dom-board" id="domBoard" aria-label="Domino board"></div><div class="pause-veil" id="domVeil" hidden><b>PAUSED</b><p>Ezmerelda is holding the table. Nothing moves until you resume.</p><button type="button" class="spin small" id="domResume">Resume</button></div></div>
     <div class="dom-endpick" id="domEndPick" hidden>
       <button type="button" id="domLeft">Play left end</button>
       <button type="button" id="domRight">Play right end</button>
@@ -245,7 +246,9 @@
     <div class="dom-hand" id="domHand" aria-label="Your hand"></div>
     <div class="row">
       <button type="button" class="ghost" id="domDraw">Draw from boneyard</button>
-      <button type="button" class="spin small" id="domNew">New game</button>
+      <button type="button" class="ghost" id="domPause" aria-pressed="false">Pause</button>
+      <button type="button" class="spin small" id="domNew">Restart</button>
+      <button type="button" class="ghost" id="domStop">Stop</button>
     </div>
   </section>
   </div>
@@ -326,7 +329,7 @@
       <span class="studio-brand">The Walkthrough</span>
       <span class="studio-edition">Three rooms, one floor</span>
     </div>
-    <p class="studio-intro">Walk the connected rooms: Casino Floor, TV Lounge, ELI Studio. On desktop, click the view for pointer lock and use WASD. On phone, drag to look and use the move buttons. Howard deals, Ezmerelda hosts, the Oriole watches from the rafters.</p>
+    <p class="studio-intro">Walk the whole house: marble foyer, Casino Floor, TV Lounge, ELI Studio, the Table Pit and the Blueback Bar. On desktop, click the view for pointer lock and use WASD. On phone, drag to look and use the move buttons. Howard deals, Ezmerelda hosts, the Oriole watches from the rafters. Aim at a game portal or a table where Howard is dealing and press E (or tap it). Walk up to Ezmerelda and she checks on you. Hold Shift to walk faster.</p>
     <div class="walk-stage" id="walkStage">
       <div class="walk-crosshair" aria-hidden="true"></div>
       <p class="walk-hint" id="walkHint">Tap a room tab any time to jump straight there.</p>
@@ -337,6 +340,12 @@
       <button type="button" data-move="back" aria-label="Move back">▼</button>
       <button type="button" data-move="right" aria-label="Move right">▶</button>
     </div>
+    <div class="walk-jumps" role="group" aria-label="Jump to an area">
+      <button type="button" data-jump="foyer">Foyer</button>
+      <button type="button" data-jump="floor">Casino floor</button>
+      <button type="button" data-jump="pit">Table pit</button>
+      <button type="button" data-jump="bar">Blueback Bar</button>
+    </div>
   </section>
   </div>
 
@@ -344,17 +353,18 @@
     <p><strong>Honest labels:</strong> play credits only — not playing for cash, no prizes, nothing redeemable. Sandbox mode: the verdict key is ephemeral, generated in this browser session, and proves the mechanism only. No license, no RNG certification, no security audit is claimed. A singing Oriole proves the record recomputes — nothing more, and the page will never say more.</p>
   </footer>
 </main>
-<script src="crypto-lite.js?v=20261218-0741-voice1"></script>
-<script src="engine.js?v=20261218-0741-voice1"></script>
-<script src="ezmerelda-voice.js?v=20261218-0741-voice1"></script>
-<script src="floor.js?v=20261218-0741-voice1"></script>
-<script src="tv.js?v=20261218-0741-voice1"></script>
-<script src="rack.js?v=20261218-0741-voice1"></script>
-<script src="dealer-portrait.js?v=20261218-0741-voice1"></script>
-<script src="ezmerelda-portrait.js?v=20261218-0741-voice1"></script>
-<script src="dominoes.js?v=20261218-0741-voice1"></script>
-<script src="rooms.js?v=20261218-0741-voice1"></script>
-<script src="opening.js?v=20261218-0741-voice1"></script>
-<script type="module" src="walk.js?v=20261218-0741-voice1"></script>
+<script src="crypto-lite.js?v=20261218-2050-hall1"></script>
+<script src="engine.js?v=20261218-2050-hall1"></script>
+<script src="ezmerelda-voice.js?v=20261218-2050-hall1"></script>
+<script src="floor.js?v=20261218-2050-hall1"></script>
+<script src="tv.js?v=20261218-2050-hall1"></script>
+<script src="rack.js?v=20261218-2050-hall1"></script>
+<script src="dealer-portrait.js?v=20261218-2050-hall1"></script>
+<script src="ezmerelda-portrait.js?v=20261218-2050-hall1"></script>
+<script src="ez-checkin.js?v=20261218-2050-hall1"></script>
+<script src="dominoes.js?v=20261218-2050-hall1"></script>
+<script src="rooms.js?v=20261218-2050-hall1"></script>
+<script src="opening.js?v=20261218-2050-hall1"></script>
+<script type="module" src="walk.js?v=20261218-2050-hall1"></script>
 </body>
 </html>

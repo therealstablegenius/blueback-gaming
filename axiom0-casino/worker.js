@@ -8,7 +8,7 @@
  * Unversioned assets also revalidate so old references cannot pin
  * stale code. Email Routing is DNS-side and never touched here.
  */
-const BUILD = '20261218-0741-voice1';
+const BUILD = '20261218-2050-hall1';
 
 export default {
   async fetch(request, env) {

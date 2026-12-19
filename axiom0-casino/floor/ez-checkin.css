@@ -1,0 +1,21 @@
+.ez-checkin{position:fixed;right:max(12px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:9000;width:min(360px,calc(100vw - 24px));background:linear-gradient(160deg,#241638f2,#120c1ef5);border:1px solid #c4a8ff;border-radius:16px;padding:14px 14px 12px;color:#f4efff;box-shadow:0 18px 44px #000a,0 0 0 4px #c4a8ff1f;font:15px/1.4 system-ui,sans-serif;animation:ezIn .35s ease-out}
+.ez-checkin-head{display:flex;align-items:center;gap:9px;margin-bottom:6px}
+.ez-checkin-head strong{font-size:11px;letter-spacing:.14em;color:#c4a8ff;flex:1}
+.ez-checkin-badge{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#b892ff,#5b33a8);color:#fff;font:700 15px Georgia,serif;box-shadow:0 0 12px #c4a8ff99}
+.ez-checkin-close{background:none;border:0;color:#d9ccff;font-size:24px;line-height:1;min-width:44px;min-height:44px;margin:-10px -8px -10px 0;cursor:pointer}
+.ez-checkin-line{margin:4px 0 10px;font:600 17px/1.35 Georgia,serif}
+.ez-checkin-answers{display:flex;flex-wrap:wrap;gap:7px}
+.ez-checkin-answer{background:#2f1f4a;color:#fff;border:1px solid #c4a8ff88;border-radius:999px;padding:10px 14px;min-height:44px;font:600 14px system-ui,sans-serif;cursor:pointer}
+.ez-checkin-answer:hover,.ez-checkin-answer:focus-visible{background:#c4a8ff;color:#1a1028;outline:none}
+.ez-checkin-win{border-color:#ffb454;box-shadow:0 18px 44px #000a,0 0 0 4px #ffb45426}
+.ez-checkin-win .ez-checkin-line{color:#ffd28a;margin-bottom:2px}
+@keyframes ezIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.ez-checkin{animation:none}}
+/* Game-control bar and pause veil shared by the table rooms and the floor. */
+.game-flow{display:flex;gap:7px;flex-wrap:wrap}
+.game-flow button{min-height:44px}
+.pause-host{position:relative}
+.pause-veil{position:absolute;inset:0;z-index:5;display:grid;place-items:center;align-content:center;gap:10px;text-align:center;background:#060a12d9;border-radius:inherit;backdrop-filter:blur(3px)}
+.pause-veil b{font:700 clamp(1.8rem,6vw,2.8rem) Georgia,serif;letter-spacing:.12em;color:#ffd28a}
+.pause-veil p{margin:0;color:#d6e0e8;font-size:14px;max-width:30ch}
+.pause-veil[hidden]{display:none}

@@ -161,3 +161,15 @@ Unit 03 per Howard's spec; it stays a recorded guardrail in
   serves HTML no-store/no-cache, versioned assets immutable,
   unversioned assets revalidate. Tests 47/47. Git push still pending
   Howard approval card — do not re-run; files synced ready-to-push.
+- 2026-12-18 — SaaS dev/pilot preparation: In Progress → staged and tested,
+  exact-host tenant isolation, distinct per-tenant DB, admin and Oracle
+  namespace, primary DO name preserved, public media cache only. Separate
+  Cloudflare and AWS targets, AWS non-root container + encrypted retained
+  single-writer EBS pilot template; no live infrastructure creation. Managed
+  Ollama disabled pending audit; cabinet announcement gated by browser proof.
+  Tests: AXIOM0 45/45, root 13/13, mocked Peer Pay 22/22, release 3/3, SaaS
+  5/5. Valid export sings; tampered export silent. Cloudflare/Wrangler
+  deployment and AWS Docker/CloudFormation live validation remain pending.
+  Play credits only. Do not claim unlimited nodes, tenant billing, or HA.
+
+- 2026-12-18 — Howard directed: stop/pause/restart on every casino game (slots exempt); bigger 3D space with walls, floors, paint and carpet; Howard as dealer from his photo; Ezmerelda asks "need a drink / how are you feeling / how's your night" and says "keep winning". Done locally: Pause/Restart/Stop on all nine table rooms + floor dominoes; walkthrough rebuilt as a ~60×68 m walled hall (marble foyer, carpeted floor and Table Pit, wood-floor Blueback Bar, painted damask walls, coffered ceiling, chandeliers) with Howard dealing at six tables; Ezmerelda check-ins on a timer, at the bar and when you walk up to her; "keep winning" only after a settled win. Drinks virtual and free. Settlement and math untouched. Tests: AXIOM0 44/45 (pre-existing "Demo pads only" failure), root 18/18, release 4/4; demo SINGS/SILENT unchanged. Push pending Howard's go-ahead.

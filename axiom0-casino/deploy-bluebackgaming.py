@@ -12,7 +12,7 @@ BASE = f"https://api.cloudflare.com/client/v4/accounts/{ACCT}/workers/scripts/{S
 FLOOR = pathlib.Path.home() / "workspace/axiom0-casino/floor"
 FILES = ["index.html", "floor.css", "floor.js", "engine.js", "crypto-lite.js",
          "tv.js", "rooms.js", "rack.js", "walk.js", "dealer-portrait.js", "ezmerelda-portrait.js",
-         "opening.js", "dominoes.js", "ezmerelda-voice.js", "hrm-opening.mp4", "hrm-seal-poster.jpg"]
+         "opening.js", "dominoes.js", "ezmerelda-voice.js", "ez-checkin.js", "ez-checkin.css", "hrm-opening.mp4", "hrm-seal-poster.jpg"]
 
 def call(method, url, body=None, headers=None, auth=True):
     r = urllib.request.Request(url, data=body, method=method, headers=headers or {})

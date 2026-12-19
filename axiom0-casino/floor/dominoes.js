@@ -57,7 +57,7 @@
   window.Axiom0Dominoes = api;
 
   const $ = (id) => document.getElementById(id);
-  let hand = [], aiHand = [], boneyard = [], board = [], selected = null, over = false;
+  let hand = [], aiHand = [], boneyard = [], board = [], selected = null, over = false, paused = false, aiDue = false;
   const EZ = {
     start: 'Dominoes, darling? I deal fair and flirt unfair. Your move — make it pretty.',
     play: ['Oh, bold. I like a player who commits.', 'Mm, noted. Watch my hands, not my smile.', 'Cute. My turn to be trouble.'],
@@ -99,12 +99,20 @@
       h.appendChild(el);
     });
     $('domCounts').textContent = 'You: ' + hand.length + ' tiles · Ezmerelda (house AI): ' + aiHand.length + ' · Boneyard: ' + boneyard.length;
-    $('domDraw').disabled = over || can.length > 0;
+    $('domDraw').disabled = over || paused || can.length > 0;
+    h.querySelectorAll('button').forEach((x) => { if (paused) x.disabled = true; });
+    $('domVeil').hidden = !paused;
+    $('domPause').hidden = over;
+    $('domPause').textContent = paused ? 'Resume' : 'Pause';
+    $('domPause').setAttribute('aria-pressed', String(paused));
+    $('domNew').textContent = over ? 'New game' : 'Restart';
+    $('domStop').disabled = over;
     $('domDraw').textContent = boneyard.length ? 'Draw from boneyard' : 'Pass';
     const both = selected && ends && (selected[0] === ends[0] || selected[1] === ends[0]) && (selected[0] === ends[1] || selected[1] === ends[1]) && ends[0] !== ends[1];
     $('domEndPick').hidden = !both;
   }
   function pick(tile) {
+    if (paused || over) return;
     const ends = endsOf(board);
     if (!ends) return play(tile, 'right');
     const canL = tile[0] === ends[0] || tile[1] === ends[0];
@@ -120,10 +128,26 @@
     render();
     if (finishIfDone()) return;
     status('Ezmerelda is thinking…');
-    setTimeout(aiTurn, 650);
+    queueAi(650);
+  }
+  function queueAi(ms) { aiDue = true; setTimeout(() => { if (!paused) aiTurn(); }, ms); }
+  function setPaused(on) {
+    if (over && on) return;
+    paused = on;
+    status(on ? 'Paused. Take your time, darling.' : (aiDue ? 'Ezmerelda is thinking…' : 'Your move.'));
+    render();
+    if (!on && aiDue) setTimeout(() => { if (!paused) aiTurn(); }, 400);
+  }
+  function stopGame() {
+    if (over) return;
+    over = true; paused = false; aiDue = false; selected = null;
+    say('Table closed. Come back whenever you want a rematch, sugar.');
+    status('Game stopped. Tap New game for a fresh shuffle.');
+    render();
   }
   function aiTurn() {
-    if (over) return;
+    if (over || paused) return;
+    aiDue = false;
     let move = aiMove(aiHand, board);
     while (!move && boneyard.length) { aiHand.push(boneyard.pop()); move = aiMove(aiHand, board); }
     if (!move) { status('Ezmerelda passes. Your move.'); render(); return finishIfDone(); }
@@ -139,7 +163,8 @@
     if (!hand.length || !aiHand.length || blocked) {
       over = true;
       const mine = pips(hand), hers = pips(aiHand);
-      if (!hand.length || mine < hers) { say(EZ.win); status('You win — ' + mine + ' pips left vs her ' + hers + '. Play credits pride only, nothing redeemable.'); }
+      aiDue = false; paused = false;
+      if (!hand.length || mine < hers) { say(EZ.win); window.EzCheckin?.win(); status('You win — ' + mine + ' pips left vs her ' + hers + '. Play credits pride only, nothing redeemable.'); }
       else if (!aiHand.length || hers < mine) { say(EZ.lose); status('Ezmerelda wins — ' + hers + ' pips left vs your ' + mine + '.'); }
       else { say(EZ.blocked); status('Dead heat at ' + mine + ' pips. The record calls it even.'); }
       render(); return true;
@@ -149,19 +174,26 @@
   function newGame() {
     const deck = shuffle(buildSet());
     hand = deck.slice(0, 7); aiHand = deck.slice(7, 14); boneyard = deck.slice(14);
-    board = []; selected = null; over = false;
+    board = []; selected = null; over = false; paused = false; aiDue = false;
     say(EZ.start); status('Your move — tap a tile.');
     render();
   }
   document.addEventListener('DOMContentLoaded', () => {
     if (!$('domHand')) return;
-    $('domNew').addEventListener('click', newGame);
+    $('domNew').addEventListener('click', () => {
+      if (!over && board.length && !window.confirm('Restart dominoes? The current hand is dealt again from a fresh shuffle.')) return;
+      newGame();
+    });
+    $('domPause').addEventListener('click', () => setPaused(!paused));
+    $('domResume').addEventListener('click', () => setPaused(false));
+    $('domStop').addEventListener('click', stopGame);
+    window.EzCheckin?.start({ onBreak: () => setPaused(true), isBusy: () => document.body.dataset.view !== 'room' });
     $('domLeft').addEventListener('click', () => selected && play(selected, 'left'));
     $('domRight').addEventListener('click', () => selected && play(selected, 'right'));
     $('domDraw').addEventListener('click', () => {
-      if (over) return;
+      if (over || paused) return;
       if (boneyard.length) { hand.push(boneyard.pop()); say(EZ.draw); render(); finishIfDone(); }
-      else { status('You pass. Ezmerelda plays.'); setTimeout(aiTurn, 500); }
+      else { status('You pass. Ezmerelda plays.'); queueAi(500); }
     });
     newGame();
   });
