@@ -7,7 +7,7 @@ const surfaces = [
  ['Root three variants','public/app.js','public/cabinet.html'],
  ['Blueback five themes','blueback-casino/src/index.template.html','blueback-casino/src/index.template.html'],
  ['Orbital Slots','orbital-slots/src/index.template.html','orbital-slots/src/index.template.html'],
- ['Oriole Classic','axiom0-casino/floor/floor.js','axiom0-casino/floor/index.html'],
+ ['Oracle Classic','axiom0-casino/floor/floor.js','axiom0-casino/floor/index.html'],
 ];
 for (const [name,source,html] of surfaces) {
  test(name+': actual receipt renderer displays honest settled values and clears old results', () => {

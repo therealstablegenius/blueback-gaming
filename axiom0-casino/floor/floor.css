@@ -781,7 +781,7 @@ body[data-view=room][data-room=studio].studio-expanded .rooms-nav{position:fixed
 html.bb-wide body[data-room="floor"]:not(.show-details) .floor { max-width: none; }
 html.bb-wide body[data-room="floor"]:not(.show-details) #room-floor {
   display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
-  gap: 14px 18px; align-items: start; width: 1020px; max-width: none; margin: 0 auto;
+  gap: 14px 18px; align-items: start; width: min(1020px, 100%); max-width: none; margin: 0 auto;
 }
 html.bb-wide body[data-room="floor"]:not(.show-details) #room-floor > * { grid-column: 1 / -1; }
 html.bb-wide body[data-room="floor"]:not(.show-details) #room-floor > .cabinet { grid-column: 1; }

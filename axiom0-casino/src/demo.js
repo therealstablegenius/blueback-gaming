@@ -2,8 +2,8 @@
 /**
  * CLI demo — the whole loop, end to end, in the open:
  * commit -> reveal -> verdict -> settle -> Ezmerelda narrates the
- * settled record -> the Oriole re-verifies from the export alone.
- * Then a tampered export, and the Oriole goes silent.
+ * settled record -> the Oracle re-verifies from the export alone.
+ * Then a tampered export, and the Oracle goes silent.
  *
  *   node src/demo.js [--spins 5] [--bet 10] [--export evidence.json]
  * Sandbox mode is explicit: play credits, ephemeral verdict key.
@@ -24,7 +24,7 @@ const bet = Math.max(1, parseInt(arg('bet', '10'), 10) || 10);
 
 console.log('AXIOM0 CASINO — prototype core (SANDBOX: play credits, ephemeral verdict key)');
 console.log(`${MACHINE.name} · ${rtpLabel()} · weights and paytable published in src/machine.js`);
-console.log('Ezmerelda hosts. AXIOM0 proves. The Oriole testifies.\n');
+console.log('Ezmerelda hosts. AXIOM0 proves. The Oracle testifies.\n');
 
 const floor = new CasinoFloor({ mode: 'sandbox', startingBalance: 1000 });
 for (let i = 0; i < spins; i++) {
@@ -46,7 +46,7 @@ const tampered = JSON.parse(JSON.stringify(exported));
 const target = tampered.records.find((r) => r.type === 'SETTLEMENT');
 if (target) target.payload.payout += 500;
 const tamperVerdict = witness(tampered);
-console.log(`\nSame export with one payout quietly raised by 500: Oriole is ${tamperVerdict.state}`);
+console.log(`\nSame export with one payout quietly raised by 500: Oracle is ${tamperVerdict.state}`);
 tamperVerdict.reasons.forEach((r) => console.log('  - ' + r));
 
 const exportPath = arg('export', null);

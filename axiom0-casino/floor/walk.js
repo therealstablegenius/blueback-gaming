@@ -9,7 +9,7 @@
  * craps, roulette, baccarat — Howard dealing at every table from his
  * dealer portrait), and the Blueback Bar on a wood floor at the back.
  * Ezmerelda moves through every room as hostess; walk up to her and she
- * checks on you. The Oriole watches from the rafters.
+ * checks on you. The Oracle watches from the rafters.
  *
  * Surfaces (paint, damask, wainscot, carpet, marble, wood) are drawn on
  * canvases at load — no extra downloads, CSP-safe (img-src 'self' data:).
@@ -475,7 +475,7 @@ function buildMainFloor() {
     const s = textSprite(text, color);
     s.position.set(x, 5.6, DIVIDER_Z + .3); scene.add(s);
   });
-  // Oriole Classic cabinets + Howard's center table.
+  // Oracle Classic cabinets + Howard's center table.
   // Cabinets flank the arch so the runner stays clear.
   [-9.4, -7.2, 7.2, 9.4].forEach((x, i) => {
     const cab = box(1.7, 2.6, 0.9, 0x232942, x, 1.3, -8.5);
@@ -613,7 +613,7 @@ function buildCast() {
   ezmerelda.userData.tag = ezTag;
   scene.add(ezmerelda);
 
-  // The Oriole in the rafters: orange, watchful, mostly still.
+  // The Oracle in the rafters: orange, watchful, mostly still.
   oriole = new THREE.Group();
   const orange = mat(0xf5821f, { emissive: 0x5c2c05, emissiveIntensity: 0.7 });
   const oBody = new THREE.Mesh(new THREE.SphereGeometry(0.3, 22, 18), orange);

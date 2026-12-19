@@ -179,7 +179,7 @@
     };
     const el = byId[context] && global.document.getElementById(byId[context]);
     const current = el && el.textContent && el.textContent.trim();
-    return current || 'Welcome in, darling. Howard deals, I host, and the Oriole keeps us honest.';
+    return current || 'Welcome in, darling. Howard deals, I host, and the Oracle keeps us honest.';
   }
 
   function renderVoiceState(current) {

@@ -62,7 +62,7 @@ test('live mode works with an env-provided key', () => {
   assert.equal(result.verdict.mode, 'live');
 });
 
-test('full lifecycle settles and the Oriole sings from the export alone', () => {
+test('full lifecycle settles and the Oracle sings from the export alone', () => {
   const floor = sandboxFloor();
   for (let i = 0; i < 10; i++) assert.equal(play(floor).settled, true);
   const exported = floor.exportEvidence();
@@ -105,7 +105,7 @@ test('tampered evidence freezes the floor and refuses settlement', () => {
   assert.throws(() => floor.commitSpin({ bet: 10 }), /frozen/);
 });
 
-test('Oriole goes silent on a raised payout in the export', () => {
+test('Oracle goes silent on a raised payout in the export', () => {
   const floor = sandboxFloor();
   play(floor); play(floor);
   const exported = floor.exportEvidence();
@@ -115,7 +115,7 @@ test('Oriole goes silent on a raised payout in the export', () => {
   assert.ok(w.reasons.length >= 1);
 });
 
-test('Oriole goes silent on a forged verdict signature', () => {
+test('Oracle goes silent on a forged verdict signature', () => {
   const floor = sandboxFloor();
   play(floor);
   const exported = floor.exportEvidence();

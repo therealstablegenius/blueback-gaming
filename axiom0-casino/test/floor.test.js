@@ -59,7 +59,7 @@ test('floor machine math is identical to src/machine.js', () => {
   assert.deepEqual(F.deriveReels(seed, 'spin-7', 'player'), machine.deriveReels(seed, 'spin-7', 'player'));
 });
 
-test('floor spin settles through the gate and the Oriole sings', () => {
+test('floor spin settles through the gate and the Oracle sings', () => {
   const floor = new F.CasinoFloor({ startingBalance: 1000 });
   for (let i = 0; i < 10; i++) {
     const commit = floor.commitSpin({ bet: 10, clientNonce: 'test' });
@@ -87,7 +87,7 @@ test('floor export verifies under the Node core chain verifier', () => {
   assert.equal(exported.checkpointDigest, core.checkpointDigest(exported.machineId, exported.records));
 });
 
-test('tampered floor export makes the Oriole silent with reasons', () => {
+test('tampered floor export makes the Oracle silent with reasons', () => {
   const floor = new F.CasinoFloor({ startingBalance: 1000 });
   const commit = floor.commitSpin({ bet: 10, clientNonce: 'test' });
   floor.revealAndSettle(commit.spinId);

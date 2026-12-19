@@ -11,7 +11,7 @@
  * silhouette until Howard confirms which portrait to use.
  *
  * Mystery and mystique are atmosphere only: fog, reveal light, the
- * Oriole in the rafters. Odds, RTP and records stay bright and readable.
+ * Oracle in the rafters. Odds, RTP and records stay bright and readable.
  */
 (function () {
   const $ = (id) => document.getElementById(id);
@@ -21,7 +21,7 @@
 
   const HOST_LINES = {
     floor: [
-      'Welcome in, welcome in. Three rooms, one record — mind the Oriole, she keeps the books.',
+      'Welcome in, welcome in. Three rooms, one record — mind the Oracle, she keeps the books.',
       'Howard deals, AXIOM0 proves, I host. Everybody has a job and nobody fudges theirs.',
       'The math is on the cabinet face, darling. Published, enumerated, no fine print.',
     ],

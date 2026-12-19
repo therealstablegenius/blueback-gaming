@@ -6,7 +6,7 @@
  * proprietary marquee, channel bug, lower-third, and full custom
  * controls (channel up/down, play/pause, seek, live edge, tap-for-
  * sound, mute, volume, guide, fullscreen). Ambience only — it never
- * touches settlement, the Oriole, or Ezmerelda.
+ * touches settlement, the Oracle, or Ezmerelda.
  *
  * Sources are verified from the Blueback TV code
  * (howard-rice-media/blueback-world-news/blueback-tv.html), never

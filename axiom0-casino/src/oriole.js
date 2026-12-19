@@ -2,7 +2,7 @@
 /**
  * THE ORIOLE — oracle and witness.
  *
- * The Oriole shares no memory with the floor. It receives ONLY the
+ * The Oracle shares no memory with the floor. It receives ONLY the
  * exported evidence and the published verdict public key, and
  * re-derives everything: chain hashes, seed commitments, reels from
  * revealed seeds, payouts from published math, balance continuity,

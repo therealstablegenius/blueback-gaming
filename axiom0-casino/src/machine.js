@@ -1,7 +1,7 @@
 'use strict';
 /**
  * THE MACHINE — published math, nothing hidden.
- * One cabinet: "Oriole Classic", 3 reels, weighted symbols, integer
+ * One cabinet: "Oracle Classic", 3 reels, weighted symbols, integer
  * multipliers. RTP is computed EXACTLY by enumerating every outcome
  * (20^3 = 8000 weighted combinations) — not simulated, not estimated.
  * Outcome derivation is deterministic from the revealed server seed,
@@ -11,7 +11,7 @@ const crypto = require('node:crypto');
 
 const MACHINE = Object.freeze({
   id: 'oriole-classic-3reel/v1',
-  name: 'Oriole Classic',
+  name: 'Oracle Classic',
   reels: 3,
   weights: Object.freeze({ seven: 1, bell: 2, bar: 3, cherry: 5, lemon: 6, blank: 3 }),
   payThree: Object.freeze({ seven: 250, bell: 50, bar: 20, cherry: 10, lemon: 6 }),

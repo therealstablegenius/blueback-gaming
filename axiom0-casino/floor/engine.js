@@ -3,7 +3,7 @@
  * FLOOR ENGINE — browser port of the AXIOM0 Casino core.
  *
  * Same contract as src/ (Node): evidence chain, checkpoint digest in ->
- * signed verdict out, settlement gate, Oriole witness from export only,
+ * signed verdict out, settlement gate, Oracle witness from export only,
  * Ezmerelda narration from settled records only. The port exists so the
  * phone-first floor runs the REAL gate in the page, not a simulation of
  * it. Primitives come from crypto-lite.js (pure JS, test-verified
@@ -42,7 +42,7 @@
   // ---------- machine: published math, identical to src/machine.js ----------
   const MACHINE = Object.freeze({
     id: 'oriole-classic-3reel/v1',
-    name: 'Oriole Classic',
+    name: 'Oracle Classic',
     reels: 3,
     weights: Object.freeze({ seven: 1, bell: 2, bar: 3, cherry: 5, lemon: 6, blank: 3 }),
     payThree: Object.freeze({ seven: 250, bell: 50, bar: 20, cherry: 10, lemon: 6 }),
@@ -288,7 +288,7 @@
     }
   }
 
-  // ---------- the Oriole: witness from export only ----------
+  // ---------- the Oracle: witness from export only ----------
   function witness(exported) {
     const reasons = [];
     const chain = verifyExport(exported);

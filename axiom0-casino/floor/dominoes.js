@@ -64,7 +64,7 @@
     ai: ['There. Try to keep up, handsome.', 'I warned you I was naughty at this table.', 'Your move, sugar. No pressure.'],
     draw: 'Drawing from the boneyard? Desperate looks good on you.',
     win: 'You beat me. I demand a rematch and a compliment.',
-    lose: 'House wins, honey. The Oriole saw it all — no hard feelings.',
+    lose: 'House wins, honey. The Oracle saw it all — no hard feelings.',
     blocked: 'Blocked board. Even I cannot charm a tile into fitting.',
   };
   function tileEl(tile, cls, onClick) {

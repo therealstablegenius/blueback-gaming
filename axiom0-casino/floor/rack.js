@@ -73,7 +73,7 @@
 
   /**
    * The casino rack: agent presence across rooms. Ezmerelda, the
-   * Oriole, ELI and the dealer occupy slots; the Ollama advisory slot
+   * Oracle, ELI and the dealer occupy slots; the Ollama advisory slot
    * sits in error until an endpoint is configured — honestly, because
    * no endpoint is configured in the floor build.
    */
@@ -81,7 +81,7 @@
     const defs = [
       ['rack-a:u01', 'casino-floor', 'AXIOM0 verdict authority (sandbox)', 'agent-running', 900],
       ['rack-a:u02', 'casino-floor', 'Evidence chain writer', 'active', undefined],
-      ['rack-a:u03', 'casino-floor', 'Oriole witness', 'agent-running', 1400],
+      ['rack-a:u03', 'casino-floor', 'Oracle witness', 'agent-running', 1400],
       ['rack-a:u04', 'casino-floor', 'Ezmerelda host', 'agent-running', 1100],
       ['rack-a:u05', 'casino-floor', 'Howard — dealer', 'active', undefined],
       ['rack-a:u06', 'casino-floor', 'Ollama advisory (no endpoint configured)', 'error', undefined],

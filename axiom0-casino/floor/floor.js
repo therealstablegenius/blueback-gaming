@@ -4,7 +4,7 @@
  * textContent-only rendering. No extraction mechanics: no auto-play,
  * no chase prompts, partial returns labeled net losses, limits and
  * reality checks, leaving always one tap. Ezmerelda speaks only from
- * settled records; the Oriole witnesses the export, not floor memory.
+ * settled records; the Oracle witnesses the export, not floor memory.
  */
 (function () {
   const F = window.Axiom0Floor;
@@ -38,20 +38,20 @@
     const card = document.querySelector('.oriole-card');
     card.classList.remove('sings', 'silent');
     if (!result) {
-      setText('orioleState', 'The Oriole is watching'); setText('orioleMini', '🪶 Oriole watching');
-      setText('orioleDetail', 'No spins yet. When the record verifies, it sings. When something doesn\'t reconcile, it goes silent — and says why.');
+      setText('orioleState', 'The Oracle is watching'); setText('orioleMini', '🔮 Oracle watching');
+      setText('orioleDetail', 'No spins yet. When the record verifies, it speaks. When something doesn\'t reconcile, it goes silent — and says why.');
       return;
     }
     if (result.state === 'SINGS') {
       card.classList.add('sings');
-      setText('orioleState', 'The Oriole sings'); setText('orioleMini', '🪶 Oriole sings ✓');
+      setText('orioleState', 'The Oracle speaks'); setText('orioleMini', '🔮 Oracle speaks ✓');
       setText('orioleDetail',
         context + ': ' + result.checked.records + ' records recomputed from the export alone — ' +
         result.checked.settlements + ' settlements, final balance ' + result.checked.finalBalance +
         '. The record proves itself.');
     } else {
       card.classList.add('silent');
-      setText('orioleState', 'The Oriole is silent'); setText('orioleMini', '🪶 Oriole SILENT');
+      setText('orioleState', 'The Oracle is silent'); setText('orioleMini', '🔮 Oracle SILENT');
       setText('orioleDetail',
         context + ' does not reconcile: ' + result.reasons.join('; ') +
         '. Silence is the alarm.');
@@ -312,7 +312,7 @@
     const result = F.witness(exported);
     renderOriole(result, 'Session export');
     setText('evidenceResult',
-      'Oriole witnessed the current export: ' + result.state + ' — ' +
+      'Oracle witnessed the current export: ' + result.state + ' — ' +
       result.checked.records + ' records, ' + result.checked.settlements +
       ' settlements, final balance ' + result.checked.finalBalance +
       (result.reasons.length ? '. Reasons: ' + result.reasons.join('; ') : '.'));
@@ -322,14 +322,14 @@
     const copy = JSON.parse(JSON.stringify(exported));
     const target = copy.records.find((r) => r.type === 'SETTLEMENT');
     if (!target) {
-      setText('evidenceResult', 'Spin at least once first — then tamper with a copy of the export and watch the Oriole refuse it.');
+      setText('evidenceResult', 'Spin at least once first — then tamper with a copy of the export and watch the Oracle refuse it.');
       return;
     }
     target.payload.payout += 500;
     const result = F.witness(copy);
     renderOriole(result, 'Tampered copy (one payout raised by 500)');
     setText('evidenceResult',
-      'Demonstration on a COPY: one payout quietly raised by 500. Oriole: ' + result.state +
+      'Demonstration on a COPY: one payout quietly raised by 500. Oracle: ' + result.state +
       '. Reasons: ' + result.reasons.join('; ') +
       '. Your real session record is untouched — witness it again to hear the song.');
   });
