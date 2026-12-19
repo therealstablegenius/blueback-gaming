@@ -6,12 +6,12 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self'; img-src 'self' data:; media-src 'self'; frame-src https://www.youtube-nocookie.com https://kansascity.granicus.com; connect-src 'none'; base-uri 'none'; form-action 'none'">
 <title>Blueback Gaming Casino — built on AXIOM0, the floor that proves itself</title>
 <meta name="description" content="Blueback Gaming Casino, a play-credits casino built on AXIOM0. Every spin is an evidence event, settlement gated by a signed verdict, witnessed by the Oriole. Not playing for cash.">
-<link rel="stylesheet" href="floor.css">
-<link rel="stylesheet" href="/doors.css"><script src="/casino-audio.js"></script></head>
+<link rel="stylesheet" href="floor.css?v=20261218-0741-voice1">
+</head>
 <body>
 <section class="opening" id="opening" aria-label="Howard Rice Media opening">
-  <video id="openingVideo" autoplay muted playsinline preload="auto" poster="hrm-seal-poster.jpg">
-    <source src="hrm-opening.mp4" type="video/mp4">
+  <video id="openingVideo" autoplay muted playsinline preload="auto" poster="hrm-seal-poster.jpg?v=20261218-0741-voice1">
+    <source src="hrm-opening.mp4?v=20261218-0741-voice1" type="video/mp4">
   </video>
   <div class="opening-controls">
     <button type="button" class="opening-btn" id="openingSound">Tap for sound</button>
@@ -23,25 +23,21 @@
   <p class="opening-credit">Howard Rice Media seal &amp; reveal by Sean Icyroc Raspberry</p>
 </section>
 
-  <div id="studioBar">
-    <button type="button" id="studioMenu" aria-expanded="false" aria-controls="roomMenu">☰ Menu</button>
-    <strong>ELI Studio</strong>
-    <button type="button" id="studioSoundBtn">Enable sound</button>
-  </div>
-  <nav id="roomMenu" class="rooms-nav" aria-label="Blueback Gaming Casino rooms">
-    <button type="button" id="floorAudio">Sound</button><button type="button" id="floorVoice">Voice</button><span class="nav-brand">Blueback Gaming Casino</span>
+  <nav class="rooms-nav" aria-label="Blueback Gaming Casino rooms">
+    <span class="nav-brand">Blueback Gaming Casino</span>
     <a class="room-tab" data-room="hallway" href="#/hallway">Hallway</a>
     <a class="room-tab selected" data-room="floor" href="#/floor" aria-current="page">Casino Floor</a>
-    <a class="room-tab" href="/#rooms">Game rooms</a>
     <a class="room-tab" data-room="dominoes" href="#/dominoes">Dominoes</a>
     <a class="room-tab" data-room="tv" href="#/tv">TV Lounge</a>
     <a class="room-tab" data-room="studio" href="#/studio">ELI Studio</a>
     <a class="room-tab" data-room="walk" href="#/walk">Walkthrough</a>
   </nav>
 <section class="hallway" id="hallway" hidden aria-label="Hallway to the rooms">
-  <div class="hallway-audio"><button id="hallSound">Sound</button> <button id="hallVoice">Voice</button> <button id="ez-hall">♥ Ez</button></div><a class="room-tab" href="/#rooms">All ten tables</a> <a class="room-tab" href="/cabinet?mode=classic">Play Classic 777</a><h2 class="hallway-title">Blueback Gaming Casino</h2>
+  <h2 class="hallway-title">Blueback Gaming Casino</h2>
   <p class="hallway-brand">Built on AXIOM0 · down the hallway, choose your room</p>
   <p class="hallway-sub">Ezmerelda hosts. AXIOM0 proves. The Oriole testifies. Play credits only — not playing for cash.</p>
+  <p class="hallway-cast"><img class="cast-dealer" data-dealer-portrait alt="Howard, your dealer"><span class="cast-names"><strong>Howard</strong> deals · <strong class="ez-name">Ezmerelda</strong> hosts</span><img class="cast-ez" data-ez-portrait alt="Ezmerelda, your host"></p>
+  <p class="voice-row"><button type="button" class="ez-voice-btn" data-ez-voice data-ez-voice-line="Welcome in, darling. Howard deals, I host, and the Oriole keeps us honest. Choose a room, handsome." aria-pressed="false">Tap to hear Ezmerelda</button><span class="voice-status" data-ez-voice-status aria-live="polite">Ezmerelda voice muted</span></p>
   <div class="corridor" id="corridor" role="application" aria-label="First-person hallway. Move forward, look around, choose a door to enter a room.">
     <div class="corridor-wall left" aria-hidden="true"></div>
     <div class="corridor-wall right" aria-hidden="true"></div>
@@ -52,7 +48,7 @@
     <a class="fp-door door-studio" href="#/studio"><span class="door-sign">ELI Studio</span><span class="door-note">Recording studio</span></a>
     <div class="walk-crosshair hallway-crosshair" aria-hidden="true"></div>
   </div>
-  <nav class="arcade" aria-label="Game doors"><a class="arch solo" href="/cabinet?mode=classic"><span aria-hidden="true">777</span><strong>Classic 777</strong><small>ENTER</small></a><a class="arch cards" href="/room?game=blackjack"><span aria-hidden="true">A♠</span><strong>Blackjack</strong><small>ENTER</small></a><a class="arch cards" href="/room?game=poker"><span aria-hidden="true">K♣</span><strong>Poker</strong><small>ENTER</small></a><a class="arch ruby" href="/room?game=baccarat"><span aria-hidden="true">9♥</span><strong>Baccarat</strong><small>ENTER</small></a><a class="arch copper" href="/room?game=dominoes"><span aria-hidden="true">⚅</span><strong>Dominoes</strong><small>ENTER</small></a><a class="arch ruby" href="/room?game=roulette"><span aria-hidden="true">◎</span><strong>Roulette</strong><small>ENTER</small></a><a class="arch cards" href="/room?game=tunk"><span aria-hidden="true">Q♦</span><strong>Tunk</strong><small>ENTER</small></a><a class="arch ruby" href="/room?game=pitty-pat"><span aria-hidden="true">J♥</span><strong>Pitty Pat</strong><small>ENTER</small></a><a class="arch cards" href="/room?game=solitaire"><span aria-hidden="true">A♦</span><strong>Solitaire</strong><small>ENTER</small></a><a class="arch solo" href="/room?game=slots"><span aria-hidden="true">7×</span><strong>777 Duel</strong><small>ENTER</small></a><a class="arch copper" href="/room?game=craps"><span aria-hidden="true">⚄</span><strong>Craps</strong><small>ENTER</small></a><a class="arch copper" href="/casino-floor/#/walk"><span aria-hidden="true">◆</span><strong>3D floor</strong><small>ENTER</small></a></nav><div class="hallway-controls" role="group" aria-label="Hallway movement controls">
+  <div class="hallway-controls" role="group" aria-label="Hallway movement controls">
     <button type="button" id="hallwayBack">◀ Back</button>
     <button type="button" id="hallwayAdvance">Hold to move forward ▲</button>
     <button type="button" id="hallwayLook">Pointer look</button>
@@ -65,17 +61,6 @@
     <a class="hallway-door" href="#/studio"><span class="door-name">ELI Studio</span><span class="door-note">Recording studio · rack presence</span></a>
     <a class="hallway-door" href="#/walk"><span class="door-name">Walkthrough</span><span class="door-note">First-person · three rooms, one floor</span></a>
   </div>
-  <section class="premium-gallery" aria-labelledby="premium-title">
-    <h2 id="premium-title">The game rooms</h2>
-    <p class="premium-caption">Two players · Blueback account required · free play credits</p>
-    <div class="premium-grid">
-      <article class="premium-card premium-slots"><div class="premium-art" aria-hidden="true"></div><div class="premium-content"><h3>Sapphire Slots</h3><a href="/room?game=slots">Two-player 777</a><a href="/cabinet">AXIOM VLT</a><a href="/slots.html">Five cabinets</a><a href="/orbital.html">Orbital Slots</a></div></article>
-      <article class="premium-card premium-cards"><div class="premium-art" aria-hidden="true"></div><div class="premium-content"><h3>Emerald Card Club</h3><a href="/room?game=poker">Poker</a><a href="/room?game=baccarat">Baccarat</a><a href="/room?game=roulette">Roulette</a><a href="/room?game=blackjack">Blackjack</a><a href="/room?game=solitaire">Solitaire race</a><a href="/room?game=tunk">Tunk</a><a href="/room?game=pitty-pat">Pitty Pat</a></div></article>
-      <article class="premium-card premium-craps"><div class="premium-art" aria-hidden="true"></div><div class="premium-content"><h3>Ruby Dice Room</h3><a href="/room?game=craps">Craps</a></div></article>
-      <article class="premium-card premium-domino"><div class="premium-art" aria-hidden="true"></div><div class="premium-content"><h3>Copper Dominoes</h3><a href="/room?game=dominoes">Two-player dominoes</a><a href="#/dominoes">Practice against house AI</a></div></article>
-    </div>
-    <div class="premium-footer"><a href="/#tables">Open tables</a><a href="https://truckitup.io/" target="_blank" rel="noopener noreferrer">Truck It Up</a></div>
-  </section>
     <p class="hallway-progress" id="hallwayProgress" aria-live="polite">Swipe, scroll, or tap to move down the hallway.</p>
 </section>
 
@@ -94,8 +79,8 @@
 
 
   <section class="host-bar" aria-label="Ezmerelda, host">
-    <div class="ez-avatar" id="ezAvatar" aria-hidden="true"><span>E</span></div>
-    <p class="host-line"><span class="ez-name">Ezmerelda</span> <button type="button" id="ez-room" class="ghost">♥ After hours</button> <span id="hostLine">Welcome in, welcome in. Three rooms, one record — mind the Oriole, she keeps the books.</span></p>
+    <img class="ez-avatar" id="ezAvatar" alt="Ezmerelda, your host">
+    <p class="host-line"><span class="ez-name">Ezmerelda</span> <span id="hostLine">Welcome in, welcome in. Three rooms, one record — mind the Oriole, she keeps the books.</span></p>
   </section>
 
 
@@ -117,9 +102,9 @@
     <span class="cast-strip">
       <img class="cast-dealer" id="castDealerImg" alt="Howard, your dealer">
       <span class="cast-names"><strong>Howard</strong> deals · <strong class="ez-name">Ezmerelda</strong> hosts</span>
-      <span class="cast-ez" aria-hidden="true">E</span>
+      <img class="cast-ez" data-ez-portrait alt="Ezmerelda, your host">
     </span>
-    <button type="button" class="play-menu" id="soundBtn">Sound</button><button type="button" class="play-menu" id="orioleVoice">Voice</button>
+    <button type="button" class="play-menu ez-voice-btn" id="soundBtn" data-ez-voice data-ez-voice-context="floor" aria-pressed="false">Tap to hear Ezmerelda</button>
     <button type="button" class="play-menu" id="detailsBtn" aria-expanded="false">Proof &amp; details</button>
   </div>
   <section class="oriole-card" aria-label="The Oriole, witness">
@@ -167,10 +152,6 @@
     </div>
     </div>
     <p class="payline-note">One payline · three of a kind, first-two pair, cherry on reel 1</p>
-    <section class="spin-receipt" aria-label="Last completed spin in play credits">
-  <div class="receipt-label">LAST COMPLETED SPIN <span id="receipt-kind">No spin recorded</span></div>
-  <dl><div><dt>Wager</dt><dd id="receipt-cost">—</dd></div><div><dt>Return</dt><dd id="receipt-return">—</dd></div><div><dt>Net</dt><dd id="receipt-net">—</dd></div></dl>
-</section>
     <p class="net-result" id="netResult">Set your limits, pick a bet, spin. The proof happens in the open, in order, every spin.</p>
     <ol class="proof" aria-label="Proof steps">
       <li><span class="proof-name">Commit</span><span class="proof-value" id="proofCommit">seed hash sealed before the bet is live</span></li>
@@ -203,10 +184,10 @@
         <option value="500">500 credits</option>
       </select>
     </div>
-    <p class="session-note" id="sessionNote">Reality check every 20 spins. Leaving is always one tap.</p>
+    <p class="session-note" id="sessionNote">Reality check every 20 spins. Switching rooms keeps your session open — balance, net, spins and evidence resume when you return. Only End session, your loss limit, or a reality-check stop closes it.</p>
     <div class="row">
-      <button type="button" class="ghost" id="leaveBtn">Leave the floor</button>
-      <button type="button" class="ghost" id="newSessionBtn" hidden>New session</button>
+      <button type="button" class="ghost" id="endSessionBtn">End session</button>
+      <button type="button" class="spin" id="newSessionBtn" hidden>New session</button>
     </div>
   </section>
 
@@ -215,7 +196,7 @@
     <p id="realityText"></p>
     <div class="row">
       <button type="button" class="spin small" id="realityContinue">Continue</button>
-      <button type="button" class="ghost" id="realityLeave">Leave the floor</button>
+      <button type="button" class="ghost" id="realityLeave">End session here</button>
     </div>
   </section>
 
@@ -246,8 +227,9 @@
       <span class="cast-strip">
         <img class="cast-dealer" id="castDealerImg2" alt="Howard, your dealer">
         <span class="cast-names"><strong>Howard</strong> deals · <strong class="ez-name">Ezmerelda</strong> hosts</span>
-        <span class="cast-ez" aria-hidden="true">E</span>
+        <img class="cast-ez" data-ez-portrait alt="Ezmerelda, your host">
       </span>
+      <button type="button" class="play-menu ez-voice-btn" data-ez-voice data-ez-voice-context="dominoes" aria-pressed="false">Tap to hear Ezmerelda</button>
     </div>
     <h2 class="dom-title">Dominoes</h2>
     <p class="dom-rules">Standard double-six · 7 tiles each · match either open end · draw if stuck · lowest pips wins a blocked board. Play credits pride only — not playing for cash. Your opponent is Ezmerelda, the house AI — no fake people at this table.</p>
@@ -320,16 +302,9 @@
       <span class="studio-bpm">92 BPM</span>
       <span class="studio-meter" aria-hidden="true"><span id="meterL"></span><span id="meterR"></span></span>
     </div>
-    <div class="studio-monitor">
-      <button type="button" id="studioTest">Test sound</button>
-      <span role="status" id="studioStatus">Tap Play or a pad to hear it.</span>
-    </div>
+    <button type="button" class="tv-sound studio-sound" id="studioSoundBtn">Tap for sound</button>
     <div class="pads" id="pads" role="group" aria-label="Demo pads"></div>
 
-    <div class="studio-options">
-      <button type="button" id="studioAwake" aria-pressed="false">Keep screen awake</button>
-      <a href="https://eliworkstation.com" target="_blank" rel="noopener">Full workstation ↗</a>
-    </div>
     <div class="rack" aria-label="Agent rack">
       <div class="rack-head">
         <span class="rack-live-dot" aria-hidden="true"></span>
@@ -341,7 +316,7 @@
       </div>
       <p class="rack-note" id="rackNote">Virtualized rack units (Howard's RackSlot spec). Local state with Liveblocks room keys modeled — no Liveblocks account wired. Presence is real local presence: 1 = Howard.</p>
     </div>
-    <p class="studio-note">Demo pads · No recording. Sound pauses when you leave the studio.</p>
+    <p class="studio-note">Demo pads only — not the full ELI workstation, no recording, nothing saved. Sound starts on your tap, the way iPhone requires.</p>
   </section>
   </div>
 
@@ -349,9 +324,9 @@
   <section class="walk" aria-label="First-person walkthrough">
     <div class="studio-marquee">
       <span class="studio-brand">The Walkthrough</span>
-      <span class="studio-edition">Connected casino</span>
+      <span class="studio-edition">Three rooms, one floor</span>
     </div>
-    <p class="studio-intro">Walk the connected rooms: Casino Floor, TV Lounge, ELI Studio. On desktop, click the view for pointer lock and use WASD. On phone, drag to look and use the move buttons. Howard deals, Ezmerelda hosts, the Oriole watches from the rafters. Aim at a game-room portal and press E, or use the links below.</p>
+    <p class="studio-intro">Walk the connected rooms: Casino Floor, TV Lounge, ELI Studio. On desktop, click the view for pointer lock and use WASD. On phone, drag to look and use the move buttons. Howard deals, Ezmerelda hosts, the Oriole watches from the rafters.</p>
     <div class="walk-stage" id="walkStage">
       <div class="walk-crosshair" aria-hidden="true"></div>
       <p class="walk-hint" id="walkHint">Tap a room tab any time to jump straight there.</p>
@@ -362,10 +337,6 @@
       <button type="button" data-move="back" aria-label="Move back">▼</button>
       <button type="button" data-move="right" aria-label="Move right">▶</button>
     </div>
-    <button type="button" id="walkEnter" class="premium-enter">Enter aimed room</button>
-    <nav class="premium-footer" aria-label="Game room shortcuts">
-      <a href="/room?game=slots">Slots</a><a href="/#rooms">Card games</a><a href="/room?game=craps">Craps</a><a href="/room?game=dominoes">Dominoes</a>
-    </nav>
   </section>
   </div>
 
@@ -373,15 +344,17 @@
     <p><strong>Honest labels:</strong> play credits only — not playing for cash, no prizes, nothing redeemable. Sandbox mode: the verdict key is ephemeral, generated in this browser session, and proves the mechanism only. No license, no RNG certification, no security audit is claimed. A singing Oriole proves the record recomputes — nothing more, and the page will never say more.</p>
   </footer>
 </main>
-<script src="crypto-lite.js"></script>
-<script src="engine.js"></script>
-<script src="floor.js"></script>
-<script src="tv.js"></script>
-<script src="rack.js"></script>
-<script src="dealer-portrait.js"></script>
-<script src="dominoes.js"></script>
-<script src="rooms.js"></script>
-<script src="opening.js"></script>
-<script type="module" src="walk.js"></script>
+<script src="crypto-lite.js?v=20261218-0741-voice1"></script>
+<script src="engine.js?v=20261218-0741-voice1"></script>
+<script src="ezmerelda-voice.js?v=20261218-0741-voice1"></script>
+<script src="floor.js?v=20261218-0741-voice1"></script>
+<script src="tv.js?v=20261218-0741-voice1"></script>
+<script src="rack.js?v=20261218-0741-voice1"></script>
+<script src="dealer-portrait.js?v=20261218-0741-voice1"></script>
+<script src="ezmerelda-portrait.js?v=20261218-0741-voice1"></script>
+<script src="dominoes.js?v=20261218-0741-voice1"></script>
+<script src="rooms.js?v=20261218-0741-voice1"></script>
+<script src="opening.js?v=20261218-0741-voice1"></script>
+<script type="module" src="walk.js?v=20261218-0741-voice1"></script>
 </body>
 </html>

@@ -11,8 +11,8 @@ ZONE = "18eec726fc09cde92b409f4ccb9121e0"
 BASE = f"https://api.cloudflare.com/client/v4/accounts/{ACCT}/workers/scripts/{SCRIPT}"
 FLOOR = pathlib.Path.home() / "workspace/axiom0-casino/floor"
 FILES = ["index.html", "floor.css", "floor.js", "engine.js", "crypto-lite.js",
-         "tv.js", "rooms.js", "rack.js", "walk.js", "dealer-portrait.js",
-         "opening.js", "dominoes.js", "hrm-opening.mp4", "hrm-seal-poster.jpg"]
+         "tv.js", "rooms.js", "rack.js", "walk.js", "dealer-portrait.js", "ezmerelda-portrait.js",
+         "opening.js", "dominoes.js", "ezmerelda-voice.js", "hrm-opening.mp4", "hrm-seal-poster.jpg"]
 
 def call(method, url, body=None, headers=None, auth=True):
     r = urllib.request.Request(url, data=body, method=method, headers=headers or {})
@@ -58,14 +58,24 @@ for bucket in resp["result"].get("buckets") or []:
     if resp["result"].get("jwt"):
         completion = resp["result"]["jwt"]
 
-metadata = {"compatibility_date": "2025-09-01", "bindings": [],
+# Worker wrapper (worker.js) runs first so HTML can ship no-store:
+# Howard's iPhone showed "no changes" from stale cache despite live
+# bytes being current. Versioned assets (?v=...) cache hard safely.
+worker_code = (pathlib.Path.home() / "workspace/axiom0-casino/worker.js").read_bytes()
+metadata = {"compatibility_date": "2025-09-01",
+            "main_module": "worker.js",
+            "bindings": [{"type": "assets", "name": "ASSETS"}],
             "assets": {"jwt": completion,
                        "config": {"html_handling": "auto-trailing-slash",
-                                  "not_found_handling": "single-page-application"}}}
+                                  "not_found_handling": "single-page-application",
+                                  "run_worker_first": True}}}
 boundary = uuid.uuid4().hex
 body = (f'--{boundary}\r\nContent-Disposition: form-data; name="metadata"\r\n'
         f'Content-Type: application/json\r\n\r\n'.encode()
         + json.dumps(metadata).encode() + b"\r\n"
+        + f'--{boundary}\r\nContent-Disposition: form-data; name="worker.js"; filename="worker.js"\r\n'
+          f'Content-Type: application/javascript+module\r\n\r\n'.encode()
+        + worker_code + b"\r\n"
         + f"--{boundary}--\r\n".encode())
 s, body = call("PUT", BASE, body, {"Content-Type": f"multipart/form-data; boundary={boundary}"})
 resp = json.loads(body); print("worker deploy", s, resp.get("success"))

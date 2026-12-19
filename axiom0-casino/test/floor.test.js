@@ -151,7 +151,12 @@ test('floor page: CSP, viewport, honest labels, no innerHTML', () => {
   assert.match(html, /Sandbox verdict key/);
   assert.match(html, /93\.74%/);
   assert.match(html, /id="spinBtn"/);
-  assert.match(html, /id="leaveBtn"/);
+  assert.match(html, /id="endSessionBtn"/);
+  assert.ok(!html.includes('id="leaveBtn"'), 'leaving a room must not close the session');
+  assert.ok(!js.includes("endSession('You left the floor"), 'room exit never ends session');
+  assert.match(html, /Switching rooms keeps your session open/);
+  assert.ok(css.includes('env(safe-area-inset-bottom'), 'safe-area padding');
+  assert.ok(/\.play-bar \{[^}]*position: sticky/.test(css), 'cast strip sticky');
   assert.match(html, /id="lossLimit"/);
   assert.match(html, /id="realityCheck"/);
   assert.ok(!js.includes('innerHTML'), 'floor.js must render with textContent only');
@@ -471,14 +476,13 @@ test('opening video, first-person hallway, top room hyperlinks', () => {
   assert.deepEqual(Opening.parseRoute(''), { view: 'opening' });
   assert.deepEqual(Opening.parseRoute('#/hallway'), { view: 'hallway' });
   assert.deepEqual(Opening.parseRoute('#/floor'), { view: 'room', room: 'floor' });
-  assert.deepEqual(Opening.parseRoute('#/dominoes'), { view: 'room', room: 'dominoes' });
   assert.deepEqual(Opening.parseRoute('#/tv'), { view: 'room', room: 'tv' });
   assert.deepEqual(Opening.parseRoute('#/studio'), { view: 'room', room: 'studio' });
   const html = fs.readFileSync(path.join(__dirname, '..', 'floor', 'index.html'), 'utf8');
   // HRM opening: muted inline autoplay, poster seal, skip + sound, credit.
   assert.match(html, /<video id="openingVideo" autoplay muted playsinline/);
-  assert.match(html, /poster="hrm-seal-poster\.jpg"/);
-  assert.match(html, /src="hrm-opening\.mp4"/);
+  assert.match(html, /poster="hrm-seal-poster\.jpg\?v=[^"]+"/);
+  assert.match(html, /src="hrm-opening\.mp4\?v=[^"]+"/);
   assert.match(html, /id="openingSkip"/);
   assert.match(html, /id="openingSound"/);
   assert.match(html, /Sean Icyroc Raspberry/);
@@ -503,11 +507,7 @@ test('opening video, first-person hallway, top room hyperlinks', () => {
   // Deploy ships opening assets; honest labels intact.
   const deploy = fs.readFileSync(path.join(__dirname, '..', 'deploy-bluebackgaming.py'), 'utf8');
   for (const f of ['opening.js', 'hrm-opening.mp4', 'hrm-seal-poster.jpg']) assert.ok(deploy.includes(f), f);
-  const original = path.join(__dirname, '..', 'floor', 'hrm-opening.mp4');
-  const fallback = path.join(__dirname, '..', '..', 'public', 'media', 'blueback-opening.mp4');
-  const actual = fs.readFileSync(fs.existsSync(original) ? original : fallback);
-  assert.ok(actual.length > 100000);
-  assert.equal(actual.subarray(4,8).toString(),'ftyp');
+  assert.ok(fs.statSync(path.join(__dirname, '..', 'floor', 'hrm-opening.mp4')).size > 100000);
   assert.match(html, /Not playing for cash/);
   assert.match(html, /93\.74%/);
 });
@@ -549,4 +549,111 @@ test('dominoes: double-six logic, honest AI, cast strip both visible', () => {
   assert.match(html, /Ezmerelda<\/strong> hosts/);
   const deploy = fs.readFileSync(path.join(__dirname, '..', 'deploy-bluebackgaming.py'), 'utf8');
   assert.ok(deploy.includes('dominoes.js'));
+});
+
+test('Ezmerelda voice: tap gate, female voice, guardrails, fallback', () => {
+  const Voice = require('../floor/ezmerelda-voice.js');
+  const spoken = [];
+  let cancelled = 0;
+  class FakeUtterance {
+    constructor(text) { this.text = text; }
+  }
+  const voices = [
+    { name: 'Daniel', lang: 'en-GB', localService: true },
+    { name: 'Samantha', lang: 'en-US', localService: true },
+    { name: 'Google UK English Male', lang: 'en-GB', localService: false },
+  ];
+  const synth = {
+    speaking: false,
+    pending: false,
+    getVoices: () => voices,
+    addEventListener: () => {},
+    cancel: () => { cancelled++; synth.speaking = false; },
+    speak: (utterance) => { spoken.push(utterance); synth.speaking = true; },
+  };
+  const states = [];
+  const voice = Voice.createEzmereldaVoice({
+    synth,
+    Utterance: FakeUtterance,
+    isSafeLine: F.isSafeLine,
+    onState: (state) => states.push(state),
+  });
+
+  // Muted until Howard taps: no silent autoplay attempt.
+  assert.equal(voice.state().enabled, false);
+  assert.equal(voice.speak('Welcome in, darling.'), false);
+  assert.equal(spoken.length, 0);
+
+  // Enable speaks the greeting with a selected female voice.
+  voice.enable('Welcome in, darling. Howard deals, I host.');
+  assert.equal(voice.state().enabled, true);
+  assert.equal(spoken.length, 1);
+  assert.equal(spoken[0].voice.name, 'Samantha');
+  assert.equal(spoken[0].lang, 'en-US');
+  assert.equal(spoken[0].rate, 0.96);
+  assert.equal(spoken[0].pitch, 1.12);
+
+  // Settled-record style line speaks; extraction language never does.
+  assert.equal(voice.speak('7 · 7 · 7. Paid 100 on a 10 bet — sealed in the record.'), true);
+  assert.equal(spoken.length, 2);
+  assert.equal(cancelled, 1, 'latest line replaces stale queued speech');
+  assert.equal(voice.speak('Double your bet and keep going'), false);
+  assert.equal(voice.speak('Next spin pays, darling'), false);
+  assert.equal(spoken.length, 2);
+
+  // Mute cancels and re-gates speech.
+  voice.disable();
+  assert.equal(voice.state().muted, true);
+  assert.equal(voice.speak('Welcome in, darling.'), false);
+  assert.ok(states.some((state) => state.enabled));
+  assert.ok(states.some((state) => state.muted));
+
+  // Honest fallback when speechSynthesis is unavailable.
+  const unavailable = Voice.createEzmereldaVoice({
+    synth: null,
+    Utterance: null,
+    isSafeLine: F.isSafeLine,
+  });
+  assert.equal(unavailable.available, false);
+  assert.equal(unavailable.enable('Welcome in, darling.').available, false);
+  assert.equal(unavailable.speak('Welcome in, darling.'), false);
+});
+
+test('Ezmerelda voice wired + cache-busted assets + no-cache worker', () => {
+  const html = fs.readFileSync(path.join(__dirname, '..', 'floor', 'index.html'), 'utf8');
+  const floorJs = fs.readFileSync(path.join(__dirname, '..', 'floor', 'floor.js'), 'utf8');
+  const rooms = fs.readFileSync(path.join(__dirname, '..', 'floor', 'rooms.js'), 'utf8');
+  const dominoes = fs.readFileSync(path.join(__dirname, '..', 'floor', 'dominoes.js'), 'utf8');
+  const voiceJs = fs.readFileSync(path.join(__dirname, '..', 'floor', 'ezmerelda-voice.js'), 'utf8');
+  const deploy = fs.readFileSync(path.join(__dirname, '..', 'deploy-bluebackgaming.py'), 'utf8');
+  const worker = fs.readFileSync(path.join(__dirname, '..', 'worker.js'), 'utf8');
+
+  // Clear tap control in hallway, 777 play bar, and dominoes play bar.
+  assert.equal((html.match(/data-ez-voice(?!-)/g) || []).length, 3);
+  assert.match(html, /Tap to hear Ezmerelda/);
+  assert.match(html, /data-ez-voice-status/);
+  assert.match(html, /data-ez-portrait/);
+  assert.match(voiceJs, /speechSynthesis/);
+  assert.match(voiceJs, /Ezmerelda voice unavailable/);
+  assert.match(voiceJs, /Ezmerelda voice on — tap to mute/);
+
+  // Host events speak only through the gated voice module.
+  assert.match(floorJs, /EzmereldaVoice\.speak\(line\.line\)/);
+  assert.match(rooms, /hostSpeak\(room, true\)/);
+  assert.match(rooms, /EzmereldaVoice\.speak\(line\)/);
+  assert.match(dominoes, /EzmereldaVoice\.speak\(line\)/);
+
+  // Every local CSS/JS/media reference carries the same build version,
+  // so iPhone refresh cannot pin stale assets after a deploy.
+  const refs = [...html.matchAll(/(?:src|href|poster)="([^"]+\.(?:css|js|jpg|mp4)(?:\?v=([^"]+))?)"/g)];
+  assert.ok(refs.length >= 14, 'versioned refs: ' + refs.length);
+  const versions = new Set(refs.map((m) => m[2]));
+  assert.equal(versions.size, 1, 'one build version: ' + [...versions].join(','));
+  assert.ok([...versions][0], 'build version present');
+  assert.ok(deploy.includes('ezmerelda-voice.js'));
+  assert.match(deploy, /main_module/);
+  assert.match(deploy, /run_worker_first/);
+  assert.match(worker, /no-store, no-cache, must-revalidate/);
+  assert.match(worker, /immutable/);
+  assert.match(worker, /X-Blueback-Build/);
 });

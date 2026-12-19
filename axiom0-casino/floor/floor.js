@@ -102,23 +102,7 @@
     wrap.appendChild(note);
   }
 
-  function receiptValues(cost, returned) {
-    const net = returned - cost;
-    const kind = net > 0 ? 'Net win' : net < 0 ? (returned > 0 ? 'Partial return · net loss' : 'Net loss') : cost === 0 ? 'Free spin · no return' : 'Push · net zero';
-    return { cost, returned, net, kind: cost === 0 && returned > 0 ? 'Free spin · net win' : kind };
-  }
-  function renderReceipt(cost, returned) {
-    const r = cost === undefined ? null : receiptValues(cost, returned);
-    const show = n => n.toLocaleString('en-US');
-    $('receipt-kind').textContent = r ? r.kind : 'No spin recorded';
-    $('receipt-cost').textContent = r ? show(r.cost) : '—';
-    $('receipt-return').textContent = r ? show(r.returned) : '—';
-    $('receipt-net').textContent = r ? (r.net > 0 ? '+' : r.net < 0 ? '−' : '') + show(Math.abs(r.net)) : '—';
-    $('receipt-net').dataset.outcome = !r || r.net === 0 ? 'neutral' : r.net > 0 ? 'positive' : 'negative';
-  }
-
   function newSession() {
-    renderReceipt();
     floor = new F.CasinoFloor({ startingBalance: START_BALANCE });
     spins = 0;
     ended = false;
@@ -133,7 +117,7 @@
     setText('evidenceResult', 'Nothing exported yet this session.');
     $('realityCheck').hidden = true;
     $('newSessionBtn').hidden = true;
-    $('leaveBtn').hidden = false;
+    $('endSessionBtn').hidden = false;
     $('spinBtn').disabled = false;
     resetProof();
     renderOriole(null);
@@ -144,7 +128,7 @@
     ended = true;
     $('spinBtn').disabled = true;
     $('realityCheck').hidden = true;
-    $('leaveBtn').hidden = true;
+    $('endSessionBtn').hidden = true;
     $('newSessionBtn').hidden = false;
     const net = floor.balance - START_BALANCE;
     const mins = Math.max(1, Math.round((Date.now() - sessionStart) / 60000));
@@ -168,7 +152,6 @@
     }
     spinning = true;
     $('spinBtn').disabled = true;
-    document.querySelectorAll('.chip').forEach((chip) => { chip.disabled = true; });
     const seq = ++ezSeq;
     resetProof();
     const netEl = $('netResult');
@@ -190,7 +173,7 @@
       }, 90);
       blip(520, 0.08);
       netEl.textContent = 'Committed. The outcome is already fixed — and provably so. Revealing…';
-      await delay(window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 850);
+      await delay(850);
       clearInterval(cycler);
 
       // 2-4 REVEAL -> VERDICT -> SETTLE/REFUSE, through the real gate.
@@ -209,10 +192,8 @@
         ' · Ed25519 signature ' + result.verdict.signature.slice(0, 16) + '… (sandbox key)', true);
 
       if (result.settled) {
-        const settledBet = result.record.payload.bet;
-        renderReceipt(settledBet, result.payout);
         const cls = result.record.payload.classification;
-        proofStep('proofSettle', 'paid ' + result.payout + ' on bet ' + settledBet + ' · balance ' + result.balance, true);
+        proofStep('proofSettle', 'paid ' + result.payout + ' on bet ' + bet + ' · balance ' + result.balance, true);
         if (cls === 'net-win') { blip(880, 0.18);
           netEl.className = 'net-result win';
           netEl.textContent = 'Net win: +' + result.net + ' play credits.';
@@ -220,16 +201,18 @@
           netEl.textContent = 'Push: exactly your bet back. Net zero.';
         } else if (cls === 'partial-return-net-loss') {
           netEl.className = 'net-result loss';
-          netEl.textContent = 'Partial return: ' + result.payout + ' back on a ' + settledBet +
+          netEl.textContent = 'Partial return: ' + result.payout + ' back on a ' + bet +
             ' bet — that is a net loss of ' + (-result.net) + ', labeled as one.';
         } else {
           netEl.className = 'net-result loss';
-          netEl.textContent = 'No return. Net loss of ' + settledBet + ' play credits.';
+          netEl.textContent = 'No return. Net loss of ' + bet + ' play credits.';
         }
         const line = F.narrate(result.record.payload);
         if (line.spoken && seq === ezSeq) {
-          setText('ezLine',line.line);
-          if(document.body.dataset.room==='floor'&&document.body.dataset.view==='room')BBAudio.speak(line.line,cls==='net-win'?'win':cls==='push'?'push':cls==='partial-return-net-loss'?'partial':'loss');
+          setText('ezLine', line.line);
+          // Audible Ezmerelda: settled-record narration only. The voice
+          // module itself stays muted until Howard taps to enable it.
+          if (window.EzmereldaVoice) window.EzmereldaVoice.speak(line.line);
         }
       } else {
         proofStep('proofSettle', 'REFUSED: ' + result.reasons.join('; '), false);
@@ -264,7 +247,6 @@
       netEl.textContent = 'Spin refused before commit: ' + err.message;
     } finally {
       spinning = false;
-      document.querySelectorAll('.chip').forEach((chip) => { chip.disabled = false; });
       if (!ended && $('realityCheck').hidden) $('spinBtn').disabled = false;
     }
   }
@@ -288,7 +270,6 @@
 
   document.querySelectorAll('.chip').forEach((chip) => {
     chip.addEventListener('click', () => {
-      if (spinning || ended) return;
       document.querySelectorAll('.chip').forEach((c) => {
         c.classList.remove('selected');
         c.removeAttribute('aria-pressed');
@@ -299,13 +280,15 @@
     });
   });
   $('spinBtn').addEventListener('click', spin);
-  $('leaveBtn').addEventListener('click', () => endSession('You left the floor.'));
+  $('endSessionBtn').addEventListener('click', () => endSession('You ended the session.'));
+  // Room switches / hallway trips never end the session: floor state lives
+  // in this module and resumes intact (balance, net, spins, evidence).
   $('newSessionBtn').addEventListener('click', newSession);
   $('realityContinue').addEventListener('click', () => {
     $('realityCheck').hidden = true;
     if (!ended) $('spinBtn').disabled = false;
   });
-  $('realityLeave').addEventListener('click', () => endSession('You left the floor at the reality check.'));
+  $('realityLeave').addEventListener('click', () => endSession('You stopped at the reality check.'));
   $('exportBtn').addEventListener('click', exportEvidence);
   $('verifyBtn').addEventListener('click', () => {
     const exported = floor.exportEvidence();
@@ -334,14 +317,26 @@
       '. Your real session record is untouched — witness it again to hear the song.');
   });
 
-  function blip(freq,dur){BBAudio.tone(freq,dur)}
-  BBAudio.banter($('ez-hall'));BBAudio.banter($('ez-room'));
-  BBAudio.bind($('hallSound'));
-  BBAudio.bindVoice($('hallVoice'));
-  BBAudio.bindVoice($('orioleVoice'));
-  BBAudio.bind($('soundBtn'));
-  BBAudio.bind($('floorAudio'));
-  BBAudio.bindVoice($('floorVoice'));
+  let audioCtx = null;
+  function blip(freq, dur) {
+    if (!audioCtx) return;
+    try {
+      const o = audioCtx.createOscillator(); const g = audioCtx.createGain();
+      o.frequency.value = freq; o.type = 'sine';
+      g.gain.setValueAtTime(0.12, audioCtx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+      o.connect(g).connect(audioCtx.destination); o.start(); o.stop(audioCtx.currentTime + dur);
+    } catch (e) { /* sound is decoration; never break play */ }
+  }
+  // The same tap that enables Ezmerelda's voice unlocks cabinet blips.
+  // Button label/state are owned by ezmerelda-voice.js.
+  document.addEventListener('ezmerelda-voice-state', (event) => {
+    if (!event.detail || !event.detail.enabled) return;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      audioCtx.resume();
+    } catch (e) { /* voice still works; blips are decoration */ }
+  });
   $('detailsBtn').addEventListener('click', () => {
     const on = document.body.classList.toggle('show-details');
     $('detailsBtn').setAttribute('aria-expanded', String(on));

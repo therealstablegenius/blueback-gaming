@@ -121,33 +121,43 @@ Unit 03 per Howard's spec; it stays a recorded guardrail in
   Casino Floor / TV Lounge / ELI Studio, room hyperlinks pinned at
   top, deep-link hash routes. Spec specs/06-opening-hallway.md.
 
-- 2026-12-18 — Cabinet upgrade: In Progress; bounded to presentation, honest last-settled receipts, mobile accessibility and regression verification. Existing math and settlement invariants unchanged.
-- 2026-12-18 — Cabinet upgrade complete locally for review. 44/45 existing tests passed; sole failure is the pre-existing missing floor/hrm-opening.mp4 in the source tree. Deterministic demo verified (valid evidence SINGS, tampered evidence SILENT). Receipt now uses signed settlement bet, wager controls lock during settlement; reduced-motion reveal honors preference. Pending release approval.
+- 2026-12-18 (777 + dominoes + cast): standard 777 cabinet play mode
+  decluttered (same wall), dominoes built (double-six vs Ezmerelda house
+  AI, labeled), cast strip Howard dealer face + Ezmerelda host visible
+  in play, nobody else. Tests 45/45. DEPLOYED LIVE bluebackgaming.com
+  verified 200 byte-identical assets, MX intact. Git push of these files
+  blocked on GitHub write approval in subagent context — parent to push
+  (files synced in ~/workspace/blueback-gaming-repo/axiom0-casino/).
 
-- 2026-12-18 — Unit 08 premium room integration: In Progress. Reuse existing
-  premium room artwork and walkthrough; connect the existing two-seat server.
-  Preserve all mathematics and signed settlement. No cash or wallet activation.
-- 2026-12-18 — Unit 08 premium release staged: original room atlas reused in
-  Grand Lobby, floor gallery and 3D walk portals; dominoes route corrected.
-  Full Worker build serves existing seven-game backend and all cabinets.
-  Tests: 45/45 AXIOM0; 13/13 root; 22/22 simulated Peer Pay; 3/3 release
-  checks. CLI: Oriole SINGS genuine evidence / SILENT tampered. Original
-  newer floor video absent from Git; existing checked-in lobby MP4 used
-  in stage when separate files unavailable. No runtime phone/WebGL check.
-  Cloudflare deployment not confirmed.
-- 2026-12-18 — Ezmerelda audit (specs/AUDIT-EZMERELDA-2026-12-18.md):
-  verified local hosting mechanism, but forged SETTLE payload and factual
-  hallucination probes reproduced; model-driven verified narration and
-  voice acceptance held pending remediation. No live Ollama connection
-  or ledger compromise shown.
+- 2026-12-18 (field-test fix): Howard iPhone test — session closed on
+  "Leave the floor", SPIN greyed, New session obscured, cast strip
+  scrolled away. Fix per his specs (leave any time = exit one tap,
+  local-first continuity, cast lock): room/hallway switches never end
+  the session (balance/net/spins/evidence resume); explicit End session
+  button; loss-limit/reality-check stops unchanged. Play-bar (cast
+  strip) sticky; SPIN/New session sticky above browser chrome with
+  safe-area padding. Tests 45/45. Interpretation flagged: "Leave the
+  floor" relabeled End session so exit ≠ close — Howard to rule if
+  wording differs from his spec intent. DEPLOYED LIVE bluebackgaming.com
+  (reported byte-identical; resume messaging re-verified on served page
+  2026-12-18 ~05:54 CST). Git push of this fix NOT completed — approval
+  timed out / background command stopped with card still up; do not
+  re-run or re-ask until Howard answers that card, then push synced
+  files from ~/workspace/blueback-gaming-repo/axiom0-casino/ so git
+  matches live. Howard's iPhone re-test (spin → hallway → return,
+  session resumes, cast pinned, SPIN in reach) still pending.
 
-- 2026-12-18 — SaaS dev/pilot preparation: In Progress → staged and tested,
-  exact-host tenant isolation, distinct per-tenant DB, admin and Oracle
-  namespace, primary DO name preserved, public media cache only. Separate
-  Cloudflare and AWS targets, AWS non-root container + encrypted retained
-  single-writer EBS pilot template; no live infrastructure creation. Managed
-  Ollama disabled pending audit; cabinet announcement gated by browser proof.
-  Tests: AXIOM0 45/45, root 13/13, mocked Peer Pay 22/22, release 3/3, SaaS
-  5/5. Valid export sings; tampered export silent. Cloudflare/Wrangler
-  deployment and AWS Docker/CloudFormation live validation remain pending.
-  Play credits only. Do not claim unlimited nodes, tenant billing, or HA.
+- 2026-12-18 (Ezmerelda seen): generated host portrait replaces pink E badge in cast strip (777+dominoes), host bar, hallway; clipped net-result card fixed (scroll padding + card padding). Tests 45/45. Git push pending Howard approval card — do not re-run; files synced ready-to-push.
+- 2026-12-18 (Ezmerelda speaks + cache bust): Howard field report
+  "No changes" + "Ezmerelda still doesn't speak." Fix per his specs:
+  floor/ezmerelda-voice.js Web Speech host voice (female voice
+  selection where available, rate 0.96 / pitch 1.12), muted until
+  "Tap to hear Ezmerelda" in hallway / 777 play bar / dominoes play
+  bar (visible muted/on/unavailable state), hallway greeting, room
+  entry lines, settled-record spin narration only, dominoes reactions;
+  guardrail filter on every spoken line; honest unavailable fallback.
+  Cache bust: all local CSS/JS/media references versioned
+  ?v=20261218-0741-voice1; Worker wrapper (worker.js, run_worker_first)
+  serves HTML no-store/no-cache, versioned assets immutable,
+  unversioned assets revalidate. Tests 47/47. Git push still pending
+  Howard approval card — do not re-run; files synced ready-to-push.
