@@ -4,13 +4,13 @@ import {readdirSync,cpSync,existsSync,mkdirSync,readFileSync,rmSync,statSync,wri
 import {join,resolve,dirname} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 const repo=resolve(dirname(fileURLToPath(import.meta.url)),'..');
-const floorFiles=['index.html','floor.css','crypto-lite.js','engine.js','floor.js','tv.js','rack.js','dealer-portrait.js','dominoes.js','rooms.js','opening.js','walk.js','kc-world.js','casino-hall.js','sanctum.js','amphitheater.js','oracle-audio.js','ezmerelda-oracle.js','stage-queue.js','presence.js','stage-presets.js','ezmerelda-voice.js','ezmerelda-portrait.js','ez-checkin.js','ez-checkin.css','chess-game.js','chess-arena.js','chess-engine.js','chess-audio.js','chess-tactics.js','chess-oracle.js','chess-broadcast.js'];
+const floorFiles=['index.html','floor.css','crypto-lite.js','engine.js','floor.js','tv.js','rack.js','dealer-portrait.js','dominoes.js','rooms.js','opening.js','walk.js','kc-world.js','casino-hall.js','sanctum.js','amphitheater.js','oracle-audio.js','ezmerelda-oracle.js','stage-queue.js','presence.js','stage-presets.js','ezmerelda-voice.js','ezmerelda-portrait.js','ez-checkin.js','ez-checkin.css','chess-game.js','chess-arena.js','chess-engine.js','chess-audio.js','chess-tactics.js','chess-oracle.js','chess-broadcast.js','promo-screen.js'];
 export function buildCasino(out=join(repo,'dist-casino')) {
   out=resolve(out);
   // Never erase source files or an arbitrary output directory.
   if(out!==join(repo,'dist-casino'))throw Error('Build output must be dist-casino');
   const rootPublic=join(repo,'public'),floor=join(repo,'axiom0-casino','floor');
-  for(const artifact of ['media/rooms.webp','media/blueback-opening.mp4','media/opening-poster.webp','index.html','room.html','room.js','club-api.js','admin.html','admin.js','sw.js']) {
+  for(const artifact of ['media/afrotron-promo.mp4','media/afrotron-promo.webp','media/rooms.webp','media/blueback-opening.mp4','media/opening-poster.webp','index.html','room.html','room.js','club-api.js','admin.html','admin.js','sw.js']) {
     const file=join(rootPublic,artifact);
     if(!existsSync(file)||!statSync(file).size)throw Error('Missing required asset: '+artifact);
   }

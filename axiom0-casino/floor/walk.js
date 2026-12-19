@@ -29,6 +29,7 @@ import { ezmereldaReads } from './ezmerelda-oracle.js';
 import { startStageSync, onStage, stageOffset, trackUrl, advance, mountAdmin, stageState } from './stage-queue.js';
 import { Presence } from './presence.js';
 import { ChessMaster } from './chess-game.js';
+import { buildPromoScreen } from './promo-screen.js';
 
 const $ = (id) => document.getElementById(id);
 const stage = $('walkStage');
@@ -39,7 +40,7 @@ const LOW = coarse || Math.min(screen.width, screen.height) < 700;
 const inWorld = () => document.body.getAttribute('data-view') === 'room' && document.body.getAttribute('data-room') === 'walk';
 
 let started = false, renderer, scene, camera, clock, composer = null, bloom = null, cssRenderer = null, cssScene = null;
-let world, hall, hallGroup, sanctum, amph, admin, presence, chess = null;
+let world, hall, hallGroup, sanctum, amph, admin, presence, chess = null, promo = null;
 const audio = new OracleAudio();
 const ray = new THREE.Raycaster();
 const portals = [];            // every clickable doorway: vinyl monoliths + hall game portals
@@ -121,7 +122,7 @@ function ask(question) {
 
 /* ---------------- interactions ---------------- */
 let insideHallNow = false;
-function interactables() { return [...(chess ? [chess.hit] : []), ...(presence ? presence.hits() : []), ...world.portals.map((p) => p.disc), ...(insideHallNow ? hall.portals : []), ...world.dataDisks.filter((d) => !d.taken).map((d) => d.hit), ...world.fountains.map((f) => f.hitMesh), sanctum.hit]; }
+function interactables() { return [...(promo ? [promo.hit] : []), ...(chess ? [chess.hit] : []), ...(presence ? presence.hits() : []), ...world.portals.map((p) => p.disc), ...(insideHallNow ? hall.portals : []), ...world.dataDisks.filter((d) => !d.taken).map((d) => d.hit), ...world.fountains.map((f) => f.hitMesh), sanctum.hit]; }
 function pick(ndc) {
   camera.updateMatrixWorld(); ray.setFromCamera(ndc, camera);
   return ray.intersectObjects(interactables(), false)[0] || null;
@@ -153,6 +154,7 @@ function clickAt(ndc) {
   if (u.kind === 'peer') { const msg = presence.toggleMute(u.id); if (msg) say(msg + ' (Tap them again to switch back.)'); return true; }
   if (u.kind === 'data') { collect(world.dataDisks[u.index]); return true; }
   if (u.kind === 'fountain') { const fo = world.fountains[u.index]; if (!deposit(fo)) tossCoin(fo); return true; }
+  if (u.kind === 'promo') { say(promo.toggleSound()); return true; }
   if (u.kind === 'chess') { chess.openMenu(); say('The Pinnacle Game: pick a mode.'); return true; }
   if (u.kind === 'sanctum') { $('owQuestion')?.focus(); say('Ask the Oracle below — Ezmerelda will read it.'); return true; }
   if (u.href) { travel(hit.object); return true; }
@@ -307,7 +309,9 @@ async function start() {
     fo.hitMesh.position.set(fo.x, 2.7, fo.z); fo.hitMesh.userData = { kind: 'fountain', index: i }; scene.add(fo.hitMesh);
     fo.stem = fo.name === 'RIVER MARKET' ? 'rhythm' : fo.name === '18TH & VINE' ? 'voice' : 'full';
   });
-  obstacles.push(...world.obstacles, { x: 0, z: -1.4, r: 2.7 }, { x: 3.1, z: -1.3, r: .8 }, { x: AMPH.x, z: AMPH.z + 4, r: 16.6 });
+  // Howard's AFROTRON promo on the plaza where visitors arrive.
+  promo = buildPromoScreen(scene, { LOW });
+  obstacles.push(...promo.footprint, ...world.obstacles, { x: 0, z: -1.4, r: 2.7 }, { x: 3.1, z: -1.3, r: .8 }, { x: AMPH.x, z: AMPH.z + 4, r: 16.6 });
 
   if (fx && fx.EffectComposer) {
     composer = new fx.EffectComposer(renderer);
@@ -420,6 +424,7 @@ function animate() {
   if (insideHall || camera.position.distanceTo(hallGroup.position) < 90) updateCasinoHall(t, dt, camLocalHall);
   sanctum.update(t, dt, camera, sig);
   chess.update(t, dt);
+  promo.update(camera, !chess.active || camera.position.distanceTo(promo.root.position) < 95);
   if (chess.active !== chessCam.was) { chessCam.was = chess.active; if (chess.active) { chessCam.pos.copy(camera.position); chessCam.target.copy(camera.position).add(camera.getWorldDirection(tmp).multiplyScalar(10)); } else if (mode.kind === 'walk') camera.rotation.set(pitch, yaw, 0, 'YXZ'); }
   const dSanctum = Math.hypot(camera.position.x, camera.position.z);
   amph.update(t, dt, camera, sig, { nearSanctum: dSanctum, insideHall });
@@ -546,7 +551,7 @@ function wireInput() {
   $('owAdminBtn')?.addEventListener('click', () => admin.toggle(true));
   $('owLeave')?.addEventListener('click', () => { if (document.pointerLockElement && document.exitPointerLock) document.exitPointerLock(); audio.stopDeck(); setSound(false); });
   // Pause the stage when the visitor leaves the world.
-  new MutationObserver(() => { if (!inWorld()) { if (document.pointerLockElement && document.exitPointerLock) document.exitPointerLock(); audio.stopDeck(); presence.disconnect(); if (chess?.active) chess.leave(); } else presence.connect(); })
+  new MutationObserver(() => { if (!inWorld()) { if (document.pointerLockElement && document.exitPointerLock) document.exitPointerLock(); audio.stopDeck(); presence.disconnect(); promo?.stop(); if (chess?.active) chess.leave(); } else presence.connect(); })
     .observe(document.body, { attributes: true, attributeFilter: ['data-room', 'data-view'] });
 }
 
@@ -557,7 +562,7 @@ function look(where, p = -.1, y) {
   else if (JUMPS[where]) { const [x, yy, z, r, phi, th] = JUMPS[where].orbit; mode.kind = 'orbit'; orbit.target.set(x, yy, z); orbit.r = r; orbit.phi = phi; orbit.theta = th; orbit.goal = null; }
 }
 
-window.Axiom0Walk = { start, jump, look, ask, setMode, glyphs: GLYPHS, get chess() { return chess; }, get debug() { return { scene, camera, sanctum, chess, THREE }; } };
+window.Axiom0Walk = { start, jump, look, ask, setMode, glyphs: GLYPHS, get chess() { return chess; }, get debug() { return { scene, camera, sanctum, chess, promo, THREE }; } };
 // The room router runs before this module is fetched on a deep link.
 if (document.body.getAttribute('data-room') === 'walk' &&
     document.body.getAttribute('data-view') === 'room') start();

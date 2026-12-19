@@ -193,3 +193,14 @@ test('the build ships the chess modules, Stockfish with its GPL licence, and che
  assert.ok(html.includes('STOCKFISH-LICENSE.txt') && html.includes('github.com/nmrugg/stockfish.js'), 'GPL source offer is linked in Help');
  assert.ok(html.includes("'wasm-unsafe-eval'"));
 });
+
+test('the AFROTRON promo ships web-sized and is mounted in the world', async () => {
+ const {buildCasino} = await import('./deploy/build-casino.mjs');
+ const {out} = buildCasino();
+ const mp4 = join(out, 'media', 'afrotron-promo.mp4');
+ assert.ok(existsSync(mp4) && existsSync(join(out, 'media', 'afrotron-promo.webp')));
+ assert.ok(statSync(mp4).size < 25 * 1024 * 1024, 'Cloudflare assets must stay under 25 MiB');
+ assert.ok(existsSync(join(out, 'casino-floor', 'promo-screen.js')));
+ const walk = readFileSync(join(out, 'casino-floor', 'walk.js'), 'utf8');
+ assert.ok(walk.includes('buildPromoScreen(scene') && walk.includes("u.kind === 'promo'"));
+});
