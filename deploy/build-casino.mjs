@@ -4,7 +4,7 @@ import {readdirSync,cpSync,existsSync,mkdirSync,readFileSync,rmSync,statSync,wri
 import {join,resolve,dirname} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 const repo=resolve(dirname(fileURLToPath(import.meta.url)),'..');
-const floorFiles=['index.html','floor.css','crypto-lite.js','engine.js','floor.js','tv.js','rack.js','dealer-portrait.js','dominoes.js','rooms.js','opening.js','walk.js','ezmerelda-voice.js','ezmerelda-portrait.js','ez-checkin.js','ez-checkin.css'];
+const floorFiles=['index.html','floor.css','crypto-lite.js','engine.js','floor.js','tv.js','rack.js','dealer-portrait.js','dominoes.js','rooms.js','opening.js','walk.js','kc-world.js','casino-hall.js','sanctum.js','amphitheater.js','oracle-audio.js','ezmerelda-oracle.js','stage-queue.js','presence.js','ezmerelda-voice.js','ezmerelda-portrait.js','ez-checkin.js','ez-checkin.css'];
 export function buildCasino(out=join(repo,'dist-casino')) {
   out=resolve(out);
   // Never erase source files or an arbitrary output directory.
@@ -28,6 +28,13 @@ export function buildCasino(out=join(repo,'dist-casino')) {
   const target=join(out,'casino-floor');mkdirSync(target);
   cpSync(join(repo,'node_modules/three/build/three.module.js'),join(target,'three.module.js'));
   for(const name of floorFiles)cpSync(join(floor,name),join(target,name));
+  // Bloom for the Oracle world: Three.js addons bundled against the shared three.module.js.
+  buildSync({entryPoints:[join(floor,'postfx-src.js')],bundle:true,minify:true,format:'esm',target:'es2022',outfile:join(target,'postfx.js'),external:['three']});
+  const postfx=join(target,'postfx.js'),fx=readFileSync(postfx,'utf8').replace(/from\s*"three"/g,'from"./three.module.js"');
+  if(/from\s*"three"/.test(fx)||!fx.includes('./three.module.js'))throw Error('postfx.js must import the shared three.module.js');
+  writeFileSync(postfx,fx);
+  // HLS for the Sankofa Stage, loaded only when an .m3u8 link plays (Safari plays HLS natively).
+  buildSync({entryPoints:[join(repo,'node_modules/hls.js/dist/hls.light.mjs')],bundle:true,minify:true,format:'esm',target:'es2020',outfile:join(target,'hls.js'),logLevel:'error'});
   // Bundle local speech only on pages whose CSP disallows fetching audio.
   function bank(names){
     const clips=Object.fromEntries(names.map(k=>[k,readFileSync(join(rootPublic,'voice',k+'.mp3')).toString('base64')]));

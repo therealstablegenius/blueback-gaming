@@ -1,849 +1,537 @@
 /**
- * THE WALKTHROUGH — first-person Blueback casino, full house.
+ * THE ORACLE WORLD — Blueback's 3D Kansas City (replaces the casino-hall walkthrough,
+ * which now stands inside it as a real building).
  *
- * Built from Howard's pasted Three.js starter (pointer lock + WASD +
- * crosshair), originally pinned to three@0.160.0/build/three.module.js
- * and served locally. The house is now a walled, painted hall roughly
- * 60 m × 68 m: marble foyer, carpeted Casino Floor with the TV Lounge
- * and ELI Studio, an archway into the Table Pit (blackjack, poker,
- * craps, roulette, baccarat — Howard dealing at every table from his
- * dealer portrait), and the Blueback Bar on a wood floor at the back.
- * Ezmerelda moves through every room as hostess; walk up to her and she
- * checks on you. The Oracle watches from the rafters.
+ * History: begun from Howard's pasted Three.js starter (pointer lock + WASD +
+ * crosshair), originally pinned to three@0.160.0/build/three.module.js and served
+ * locally; now Three.js r170 from ./three.module.js, same idea, same CSP.
  *
- * Surfaces (paint, damask, wainscot, carpet, marble, wood) are drawn on
- * canvases at load — no extra downloads, CSP-safe (img-src 'self' data:).
- * Phone fallback: drag to look, on-screen move buttons, jump buttons.
- * Pointer lock/WASD are desktop-only and never required.
- * prefers-reduced-motion: ambient animation holds still.
+ * What's here (modern-day AfroTron, real human casino, hybrid):
+ *  - kc-world.js      obsidian street-grid floor, Missouri River, fog, towers, halo,
+ *                     fountains, vinyl monolith portals, gold data-disks
+ *  - casino-hall.js   the real Blueback casino hall (Howard dealing, Ezmerelda hosting)
+ *  - sanctum.js       Howard, the Oracle, at the centre console
+ *  - amphitheater.js  the Sankofa Stage with gimbal screens and the stage player
+ *  - oracle-audio.js  Web Audio: synth, decks, stage analysis, the SignalFrame bus
+ *  - ezmerelda-oracle.js  Ezmerelda's local brain answers the Oracle's questions
+ *  - stage-queue.js   the stage queue and the Shift + A admin controller
+ * Fills the whole screen on every device. Orbit (drag, zoom) or Walk (WASD /
+ * pointer lock on desktop, drag + pad on phones). prefers-reduced-motion holds
+ * ambient motion still. Points in the data hunt are practice points only.
  */
 import * as THREE from './three.module.js';
+import { buildKCWorld, HALL_PLACE, SANCTUM, AMPH, WORLD_R, DATA_SPOTS, GLYPHS } from './kc-world.js';
+import { buildCasinoHall, updateCasinoHall, hallCollide, hallInside } from './casino-hall.js';
+import { buildSanctum } from './sanctum.js';
+import { buildAmphitheater } from './amphitheater.js';
+import { OracleAudio, SignalFrame, DECK_TRACKS } from './oracle-audio.js';
+import { ezmereldaReads } from './ezmerelda-oracle.js';
+import { startStageSync, onStage, stageOffset, trackUrl, advance, mountAdmin, stageState } from './stage-queue.js';
+import { Presence } from './presence.js';
 
-const stage = document.getElementById('walkStage');
-const hint = document.getElementById('walkHint');
+const $ = (id) => document.getElementById(id);
+const stage = $('walkStage');
+const hint = $('walkHint');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const coarse = window.matchMedia('(pointer: coarse)').matches;
+const LOW = coarse || Math.min(screen.width, screen.height) < 700;
+const inWorld = () => document.body.getAttribute('data-view') === 'room' && document.body.getAttribute('data-room') === 'walk';
 
-// Hall bounds (meters). Player starts in the foyer facing the portals.
-const HALL = { x0: -30, x1: 30, z0: -44, z1: 24, h: 9 };
-const DIVIDER_Z = -12, ARCH = 6;
-const JUMPS = {
-  foyer: [0, 20, 0], floor: [0, 2.5, 0], pit: [0, -14.5, 0], bar: [0, -34, 0],
-};
-
-let started = false;
-let renderer, scene, camera, clock;
-let yaw = 0, pitch = 0;
-const keys = {};
-const moveHeld = {};
-let ezmerelda, oriole, tvScreen, roulette, meterBars = [];
-const dealers = [];
-const obstacles = []; // {x, z, r} circles the player cannot walk into
-const player = new THREE.Vector3(0, 1.7, 20);
-const portals = [];
+let started = false, renderer, scene, camera, clock, composer = null, bloom = null, cssRenderer = null, cssScene = null;
+let world, hall, hallGroup, sanctum, amph, admin, presence;
+const audio = new OracleAudio();
 const ray = new THREE.Raycaster();
-const portalAim = new THREE.Vector2(0, 0);
-let lastEzAsk = -1e9;
+const portals = [];            // every clickable doorway: vinyl monoliths + hall game portals
+const pointer = new THREE.Vector2(0, 0);
 
-/* ---------- canvas surfaces: paint, carpet, marble, wood ---------- */
+/* ---------------- camera rigs ---------------- */
+const mode = { kind: 'orbit' };
+const orbit = { target: new THREE.Vector3(0, 4, 0), r: 110, phi: 1.02, theta: .35, goal: null, idle: 0 };
+orbit.goal = { target: orbit.target.clone(), r: 92, phi: 1.0, theta: .2 };
+const player = new THREE.Vector3(0, 1.7, 34);
+let yaw = 0, pitch = -.04, yawGoal = 0, pitchGoal = -.04;
+const vel = new THREE.Vector3();
+const keys = {}, moveHeld = {};
 
-function canvasTex(w, h, draw, repeatX = 1, repeatY = 1) {
-  const c = document.createElement('canvas');
-  c.width = w; c.height = h;
-  draw(c.getContext('2d'), w, h);
-  const t = new THREE.CanvasTexture(c);
-  t.colorSpace = THREE.SRGBColorSpace;
-  t.wrapS = t.wrapT = THREE.RepeatWrapping;
-  t.repeat.set(repeatX, repeatY);
-  t.anisotropy = 4;
-  return t;
+const JUMPS = {
+  sanctum: { orbit: [0, 3.2, -1, 17, 1.2, .0], walk: [0, 16, 0] },
+  river: { orbit: [-10, 0, -76, 64, .98, .3], walk: [-6, -60, 0] },
+  vine: { orbit: [70, 2, 34, 34, 1.05, -.5], walk: [60, 46, -.67] },
+  hall: { orbit: [-72, 4, 0, 70, .92, -1.2], walk: [-34, 0, -Math.PI / 2] },
+  stage: { orbit: [0, 7, 62, 48, 1.12, Math.PI], walk: [0, 40, Math.PI] },
+  portals: { orbit: [0, 8, 0, 150, .9, .6], walk: [70, -30, 2.0] },
+  skyline: { orbit: [0, 24, -6, 150, 1.32, .1], walk: [0, 30, 0] },
+};
+const facePoint = (x, z, tx, tz) => Math.atan2(-(tx - x), -(tz - z));
+
+/* ---------------- HUD helpers ---------------- */
+const hud = {};
+function say(text) { if (hint) hint.textContent = text; if (coarse && mode.kind === 'walk' && /collected|restored|entered|muted|unmuted|full|said|now sees/.test(text)) toast(text); }
+function toast(text) { const r = $('owReading'); if (!r) return; r.hidden = false; r.textContent = text; clearTimeout(showReading.t); showReading.t = setTimeout(() => { r.hidden = true; }, 3500); }
+function flash(color = 'rgba(80,240,210,.9)', ms = 650) { const f = $('owFlash'); if (!f) return; f.style.background = color; f.classList.remove('on'); void f.offsetWidth; f.classList.add('on'); setTimeout(() => f.classList.remove('on'), ms); }
+function showReading(text, title = 'EZMERELDA READS THE ORACLE') {
+  const r = $('owReading'); if (!r) return; r.hidden = false; r.replaceChildren(Object.assign(document.createElement('strong'), { textContent: title }), document.createTextNode(' ' + text));
+  clearTimeout(showReading.t); showReading.t = setTimeout(() => { r.hidden = true; sanctum?.hideReading(); }, 22000);
 }
 
-// Painted wall: satin paint with a faint damask, gold chair rail, dark
-// wood wainscot panels, crown molding. One texture = full wall height.
-function wallTexture(paint, damask) {
-  return canvasTex(512, 1024, (g, w, h) => {
-    const rail = h * 0.66;
-    const grad = g.createLinearGradient(0, 0, 0, rail);
-    grad.addColorStop(0, shade(paint, -0.25)); grad.addColorStop(1, paint);
-    g.fillStyle = grad; g.fillRect(0, 0, w, rail);
-    // damask motif, two staggered rows per tile
-    g.strokeStyle = damask; g.fillStyle = damask; g.lineWidth = 3; g.globalAlpha = 0.28;
-    for (let row = 0; row < 6; row++) {
-      for (let col = 0; col < 3; col++) {
-        const cx = col * 256 + (row % 2 ? 128 : 0), cy = 70 + row * 110;
-        g.beginPath();
-        g.moveTo(cx, cy - 44); g.bezierCurveTo(cx + 40, cy - 20, cx + 40, cy + 20, cx, cy + 44);
-        g.bezierCurveTo(cx - 40, cy + 20, cx - 40, cy - 20, cx, cy - 44); g.stroke();
-        g.beginPath(); g.arc(cx, cy, 9, 0, Math.PI * 2); g.fill();
-        g.beginPath(); g.moveTo(cx - 26, cy); g.quadraticCurveTo(cx, cy - 16, cx + 26, cy); g.stroke();
-      }
-    }
-    g.globalAlpha = 1;
-    // crown molding
-    g.fillStyle = '#c9a052'; g.fillRect(0, 0, w, 14);
-    g.fillStyle = '#5a3f1c'; g.fillRect(0, 14, w, 6);
-    // chair rail
-    g.fillStyle = '#e0b35f'; g.fillRect(0, rail - 10, w, 14);
-    g.fillStyle = '#6b4a1f'; g.fillRect(0, rail + 4, w, 4);
-    // wainscot wood panels
-    const wood = g.createLinearGradient(0, rail, 0, h);
-    wood.addColorStop(0, '#3b2414'); wood.addColorStop(1, '#22140b');
-    g.fillStyle = wood; g.fillRect(0, rail + 8, w, h - rail - 8);
-    for (let i = 0; i < 2; i++) {
-      const x = 22 + i * 256, y = rail + 34, pw = 212, ph = h - rail - 90;
-      g.strokeStyle = '#1a0e06'; g.lineWidth = 6; g.strokeRect(x, y, pw, ph);
-      g.strokeStyle = '#8a6232'; g.lineWidth = 2; g.strokeRect(x + 6, y + 6, pw - 12, ph - 12);
-    }
-    // baseboard
-    g.fillStyle = '#120a05'; g.fillRect(0, h - 30, w, 30);
-    g.fillStyle = '#b48a43'; g.fillRect(0, h - 32, w, 3);
-  });
+/* ---------------- data hunt ---------------- */
+const hunt = { carried: 0, deposited: 0, score: 0, best: 0 };
+try { hunt.best = +localStorage.getItem('bb-oracle-best') || 0; } catch { /* storage off */ }
+function huntText() { const el = $('owHunt'); if (el) el.textContent = `◈ Data ${hunt.deposited}/${DATA_SPOTS.length} · carrying ${hunt.carried} · ${hunt.score} pts (best ${hunt.best})`; }
+function collect(d) {
+  if (d.taken) return; d.taken = true; hunt.carried++; d.group.visible = false;
+  audio.chime(true); say(`Gold data-disk collected. Bring it to a fountain — ${DATA_SPOTS.length - hunt.deposited - hunt.carried} still out there.`); huntText();
+}
+function deposit(fo) {
+  if (!hunt.carried) return false;
+  const n = hunt.carried, pts = n * 100 + (n >= 3 ? n * 50 : 0);
+  hunt.deposited += n; hunt.carried = 0; hunt.score += pts;
+  fo.uBoost.value = 2.2; world.u.uWaveT.value = clock.elapsedTime; world.u.uWaveC.value.set(fo.x, fo.z);
+  audio.cascade(n); say(`${fo.name}: ${n} disk${n > 1 ? 's' : ''} restored, +${pts} practice points${n >= 3 ? ' (combo!)' : ''}.`);
+  if (hunt.score > hunt.best) { hunt.best = hunt.score; try { localStorage.setItem('bb-oracle-best', String(hunt.best)); } catch { /* ignore */ } }
+  huntText();
+  if (hunt.deposited >= DATA_SPOTS.length) oracleSpeak('The city remembers, darling. Every data-disk is home. Howard is spinning one for you.', 'ALL 12 RESTORED');
+  return true;
+}
+function resetHunt() {
+  hunt.carried = 0; hunt.deposited = 0; hunt.score = 0;
+  world.dataDisks.forEach((d) => { d.taken = false; d.group.visible = true; });
+  huntText(); say('Data hunt: twelve gold disks are floating over the grid. Walk into one (or tap it), then bring them to a fountain. Practice points only.');
 }
 
-// Casino carpet: deep base, medallions, swirls and confetti flecks.
-function carpetTexture(base, a, b, repeat) {
-  return canvasTex(512, 512, (g, w, h) => {
-    g.fillStyle = base; g.fillRect(0, 0, w, h);
-    const medal = (cx, cy, r) => {
-      g.strokeStyle = a; g.lineWidth = 7;
-      g.beginPath(); g.arc(cx, cy, r, 0, Math.PI * 2); g.stroke();
-      g.strokeStyle = b; g.lineWidth = 4;
-      for (let k = 0; k < 8; k++) {
-        const t = k * Math.PI / 4;
-        g.beginPath(); g.moveTo(cx, cy);
-        g.quadraticCurveTo(cx + Math.cos(t + .5) * r * .9, cy + Math.sin(t + .5) * r * .9,
-          cx + Math.cos(t) * r * .75, cy + Math.sin(t) * r * .75);
-        g.stroke();
-      }
-      g.fillStyle = a; g.beginPath(); g.arc(cx, cy, r * .18, 0, Math.PI * 2); g.fill();
-    };
-    for (const [x, y] of [[0, 0], [w, 0], [0, h], [w, h], [w / 2, h / 2]]) medal(x, y, 92);
-    g.strokeStyle = b; g.lineWidth = 3; g.globalAlpha = .7;
-    for (const [x, y, s] of [[w / 2, 0, 1], [0, h / 2, -1], [w / 2, h, -1], [w, h / 2, 1]]) {
-      g.beginPath(); g.moveTo(x - 70, y); g.bezierCurveTo(x - 30, y + 50 * s, x + 30, y - 50 * s, x + 70, y); g.stroke();
-    }
-    g.globalAlpha = 1;
-    let seed = 7;
-    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    for (let i = 0; i < 380; i++) {
-      g.fillStyle = [a, b, '#ffffff'][i % 3]; g.globalAlpha = .35;
-      g.fillRect(rnd() * w, rnd() * h, 3, 3);
-    }
-    g.globalAlpha = 1;
-  }, repeat, repeat);
+/* ---------------- the Oracle ---------------- */
+let lastGreeting = -1e9, soundOn = false, chatMode = false;
+function onlineText() { const el = $('owOnline'); if (!el || !presence) return; el.textContent = presence.online ? `● ${presence.count} here` : '○ offline'; el.classList.toggle('on', !!presence.online); }
+function oracleSpeak(line, title = 'EZMERELDA READS THE ORACLE') {
+  sanctum.perform({ title, text: line, onDrop: () => {
+    audio.drop(); audio.reading(3);
+    world.u.uWaveT.value = clock.elapsedTime; world.u.uWaveC.value.set(0, 0);
+    flash('rgba(255,200,90,.35)', 500);
+  } });
+  showReading(line, title);
+  if (soundOn && window.BBAudio && typeof window.BBAudio.speak === 'function') { try { window.BBAudio.speak(line, 'walk'); } catch { /* voice optional */ } }
+}
+function ask(question) {
+  const { line, topic } = ezmereldaReads(question);
+  if (mode.kind === 'orbit' && orbit.target.distanceTo(new THREE.Vector3(0, 3, 0)) > 30) setOrbitGoal(JUMPS.sanctum.orbit);
+  oracleSpeak(line, topic === 'crisis' ? 'PLEASE REACH OUT' : 'EZMERELDA READS THE ORACLE');
 }
 
-function marbleTexture(repeat) {
-  return canvasTex(512, 512, (g, w, h) => {
-    const s = w / 4;
-    for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) {
-      g.fillStyle = (i + j) % 2 ? '#e9e2d3' : '#1b1a1f';
-      g.fillRect(i * s, j * s, s, s);
-    }
-    let seed = 11;
-    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    g.lineWidth = 1.4;
-    for (let v = 0; v < 40; v++) {
-      g.strokeStyle = v % 2 ? 'rgba(120,110,95,.35)' : 'rgba(200,170,110,.28)';
-      g.beginPath(); let x = rnd() * w, y = rnd() * h; g.moveTo(x, y);
-      for (let k = 0; k < 6; k++) { x += (rnd() - .4) * 60; y += (rnd() - .5) * 60; g.lineTo(x, y); }
-      g.stroke();
-    }
-    g.strokeStyle = '#b8924a'; g.lineWidth = 3;
-    for (let i = 0; i <= 4; i++) {
-      g.beginPath(); g.moveTo(i * s, 0); g.lineTo(i * s, h); g.stroke();
-      g.beginPath(); g.moveTo(0, i * s); g.lineTo(w, i * s); g.stroke();
-    }
-  }, repeat, repeat);
+/* ---------------- interactions ---------------- */
+let insideHallNow = false;
+function interactables() { return [...(presence ? presence.hits() : []), ...world.portals.map((p) => p.disc), ...(insideHallNow ? hall.portals : []), ...world.dataDisks.filter((d) => !d.taken).map((d) => d.hit), ...world.fountains.map((f) => f.hitMesh), sanctum.hit]; }
+function pick(ndc) {
+  camera.updateMatrixWorld(); ray.setFromCamera(ndc, camera);
+  return ray.intersectObjects(interactables(), false)[0] || null;
 }
-
-function woodTexture(rx, ry) {
-  return canvasTex(512, 512, (g, w, h) => {
-    const rows = 8, rh = h / rows;
-    let seed = 3;
-    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    for (let r = 0; r < rows; r++) {
-      const off = (r % 2) * 180;
-      for (let x = -off; x < w; x += 360) {
-        const tone = 70 + rnd() * 30;
-        g.fillStyle = `rgb(${tone + 40},${tone + 8},${tone - 25})`;
-        g.fillRect(x, r * rh, 358, rh - 2);
-        g.strokeStyle = 'rgba(40,20,8,.35)'; g.lineWidth = 1;
-        for (let k = 0; k < 5; k++) {
-          g.beginPath(); const y = r * rh + 6 + k * (rh / 5);
-          g.moveTo(x, y); g.bezierCurveTo(x + 120, y + 4, x + 240, y - 4, x + 358, y); g.stroke();
-        }
-      }
-    }
-  }, rx, ry);
-}
-
-function ceilingTexture(rx, ry) {
-  return canvasTex(256, 256, (g, w, h) => {
-    g.fillStyle = '#120f1a'; g.fillRect(0, 0, w, h);
-    g.fillStyle = '#1c1828'; g.fillRect(24, 24, w - 48, h - 48);
-    g.strokeStyle = '#a07a3a'; g.lineWidth = 6; g.strokeRect(3, 3, w - 6, h - 6);
-    g.strokeStyle = '#6a4f25'; g.lineWidth = 3; g.strokeRect(24, 24, w - 48, h - 48);
-  }, rx, ry);
-}
-
-function shade(hex, k) {
-  const c = new THREE.Color(hex);
-  c.offsetHSL(0, 0, k * 0.5);
-  return '#' + c.getHexString();
-}
-
-/* ---------- small builders ---------- */
-
-function textSprite(text, color, size, wide = 4.4) {
-  const canvas = document.createElement('canvas');
-  canvas.width = 512; canvas.height = 128;
-  const ctx = canvas.getContext('2d');
-  ctx.fillStyle = 'rgba(10,12,20,0.85)';
-  ctx.fillRect(0, 0, 512, 128);
-  ctx.strokeStyle = color; ctx.lineWidth = 6;
-  ctx.strokeRect(6, 6, 500, 116);
-  ctx.fillStyle = color;
-  ctx.font = 'bold ' + (size || 44) + 'px system-ui, sans-serif';
-  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-  ctx.fillText(text, 256, 66);
-  const tex = new THREE.CanvasTexture(canvas);
-  tex.colorSpace = THREE.SRGBColorSpace;
-  const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, side: THREE.DoubleSide });
-  return new THREE.Mesh(new THREE.PlaneGeometry(wide, wide / 4), mat);
-}
-
-function mat(color, opts = {}) {
-  return new THREE.MeshStandardMaterial({ color, roughness: 0.65, metalness: 0.15, ...opts });
-}
-
-function box(w, h, d, color, x, y, z, emissive) {
-  const m = mat(color, { emissive: emissive || 0x000000, emissiveIntensity: emissive ? 0.9 : 0 });
-  const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m);
-  mesh.position.set(x, y, z);
-  scene.add(mesh);
-  return mesh;
-}
-
-function floorPlane(w, d, x, z, material, y = 0) {
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), material);
-  m.rotation.x = -Math.PI / 2; m.position.set(x, y, z);
-  scene.add(m);
-  return m;
-}
-
-// Wall segment along X (facing ±z) or along Z (facing ±x). Painted on
-// both faces; texture repeats once per ~6 m so the damask stays in scale.
-function wall(x1, z1, x2, z2, paintTex, height = HALL.h, y0 = 0) {
-  const len = Math.hypot(x2 - x1, z2 - z1);
-  const t = paintTex.clone(); t.needsUpdate = true;
-  t.repeat.set(Math.max(1, len / 6), height / HALL.h);
-  t.offset.set(0, 1 - height / HALL.h);
-  const m = new THREE.Mesh(new THREE.BoxGeometry(len, height, 0.35),
-    [mat(0x2a1c12), mat(0x2a1c12), mat(0x2a1c12), mat(0x2a1c12),
-      new THREE.MeshStandardMaterial({ map: t, roughness: 0.82 }),
-      new THREE.MeshStandardMaterial({ map: t, roughness: 0.82 })]);
-  m.position.set((x1 + x2) / 2, y0 + height / 2, (z1 + z2) / 2);
-  m.rotation.y = -Math.atan2(z2 - z1, x2 - x1);
-  scene.add(m);
-  return m;
-}
-
-function column(x, z) {
-  const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.48, HALL.h, 20), mat(0x2b1d2e, { roughness: .4 }));
-  shaft.position.set(x, HALL.h / 2, z); scene.add(shaft);
-  for (const y of [0.2, HALL.h - 0.3, 3.2]) {
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.07, 10, 28),
-      mat(0xd4a850, { metalness: .8, roughness: .3, emissive: 0x3a2508, emissiveIntensity: .6 }));
-    ring.rotation.x = Math.PI / 2; ring.position.set(x, y, z); scene.add(ring);
-  }
-  obstacles.push({ x, z, r: 0.75 });
-}
-
-function chandelier(x, z, scale = 1) {
-  const g = new THREE.Group();
-  const gold = mat(0xd9ad55, { metalness: .85, roughness: .25, emissive: 0x4a3008, emissiveIntensity: .5 });
-  const crystal = new THREE.MeshStandardMaterial({ color: 0xfff1cf, emissive: 0xffcf7a, emissiveIntensity: 1.5 });
-  const rod = new THREE.Mesh(new THREE.CylinderGeometry(.03, .03, 1.4, 6), gold); rod.position.y = .7; g.add(rod);
-  for (const [r, y, n] of [[1.2, 0, 14], [.8, -.35, 10], [.4, -.7, 6]]) {
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(r, .04, 8, 36), gold);
-    ring.rotation.x = Math.PI / 2; ring.position.y = y; g.add(ring);
-    for (let i = 0; i < n; i++) {
-      const t = i / n * Math.PI * 2;
-      const drop = new THREE.Mesh(new THREE.OctahedronGeometry(.09), crystal);
-      drop.position.set(Math.cos(t) * r, y - .16, Math.sin(t) * r); g.add(drop);
-    }
-  }
-  g.scale.setScalar(scale);
-  g.position.set(x, HALL.h - 1.6 * scale, z);
-  scene.add(g);
-  return g;
-}
-
-/* ---------- Howard the dealer (from his portrait) ---------- */
-
-let dealerTexture = null;
-const dealerWaiting = [];
-function loadDealerTexture() {
-  if (!window.Axiom0DealerPortrait) return;
-  const img = new Image();
-  img.onload = () => {
-    // Cut the bust out of the portrait: head oval, neck and shoulders.
-    const c = document.createElement('canvas');
-    c.width = c.height = 512;
-    const g = c.getContext('2d');
-    g.drawImage(img, 0, 0, 512, 512);
-    const mask = document.createElement('canvas');
-    mask.width = mask.height = 512;
-    const m = mask.getContext('2d');
-    if ('filter' in m) m.filter = 'blur(3px)';
-    m.fillStyle = '#fff';
-    m.beginPath(); m.ellipse(243, 222, 122, 160, 0, 0, Math.PI * 2); m.fill();
-    m.fillRect(190, 300, 110, 110);
-    m.beginPath();
-    m.moveTo(14, 512); m.bezierCurveTo(20, 420, 90, 372, 245, 368);
-    m.bezierCurveTo(400, 372, 470, 420, 498, 512); m.closePath(); m.fill();
-    g.globalCompositeOperation = 'destination-in';
-    g.drawImage(mask, 0, 0);
-    dealerTexture = new THREE.CanvasTexture(c);
-    dealerTexture.colorSpace = THREE.SRGBColorSpace;
-    dealerWaiting.splice(0).forEach((fn) => fn());
-  };
-  img.src = window.Axiom0DealerPortrait;
-}
-
-// A dealer standing at (x, z) facing `face` radians (0 = toward +z).
-function makeDealer(x, z, face, label) {
-  const g = new THREE.Group();
-  const black = mat(0x15151b, { roughness: .55 });
-  const shirt = mat(0xf2efe8, { roughness: .6 });
-  const legs = new THREE.Mesh(new THREE.BoxGeometry(.5, .95, .3), black); legs.position.y = .48; g.add(legs);
-  const torso = new THREE.Mesh(new THREE.BoxGeometry(.74, .62, .34), black); torso.position.y = 1.26; g.add(torso);
-  const front = new THREE.Mesh(new THREE.PlaneGeometry(.2, .6), shirt); front.position.set(0, 1.27, .175); g.add(front);
-  for (const s of [-1, 1]) {
-    const arm = new THREE.Mesh(new THREE.BoxGeometry(.16, .62, .2), shirt);
-    arm.position.set(s * .44, 1.18, .08); arm.rotation.x = -.5; g.add(arm);
-    const hand = new THREE.Mesh(new THREE.SphereGeometry(.07, 10, 8), mat(0x6b4a36));
-    hand.position.set(s * .44, .97, .3); g.add(hand);
-  }
-  const bust = new THREE.Mesh(new THREE.PlaneGeometry(.92, .92),
-    new THREE.MeshBasicMaterial({ transparent: true, alphaTest: .35, color: 0xffffff }));
-  bust.position.set(0, 1.98, .02);
-  bust.visible = false;
-  g.add(bust);
-  const apply = () => { bust.material.map = dealerTexture; bust.material.needsUpdate = true; bust.visible = true; };
-  if (dealerTexture) apply(); else dealerWaiting.push(apply);
-  if (label) {
-    const tag = textSprite(label, '#ffd28a', 34, 2.2);
-    tag.position.set(0, 2.78, 0); g.add(tag);
-  }
-  g.position.set(x, 0, z);
-  g.rotation.y = face;
-  g.userData = { face, x, z, phase: Math.random() * 6, bust };
-  scene.add(g);
-  dealers.push(g);
-  return g;
-}
-
-/* ---------- tables ---------- */
-
-const felt = (c) => mat(c, { roughness: .95 });
-const rail = mat(0x3a2414, { roughness: .45, metalness: .2 });
-
-function clickable(mesh, href, name) {
-  mesh.userData.href = href; mesh.userData.name = name;
-  portals.push(mesh);
-}
-
-function tableSign(text, color, x, z) {
-  const s = textSprite(text, color, 36, 3.6);
-  s.position.set(x, 4.4, z); scene.add(s);
-  const lamp = new THREE.Mesh(new THREE.CylinderGeometry(.9, 1.2, .5, 24, 1, true),
-    mat(0x0d2a20, { emissive: 0x0c3a1e, emissiveIntensity: .7, side: THREE.DoubleSide }));
-  lamp.position.set(x, 3.4, z); scene.add(lamp);
-  const glow = new THREE.Mesh(new THREE.CircleGeometry(.9, 24),
-    new THREE.MeshBasicMaterial({ color: 0xffe2a8 }));
-  glow.rotation.x = Math.PI / 2; glow.position.set(x, 3.16, z); scene.add(glow);
-}
-
-function halfMoonTable(x, z, game, name, color) {
-  const top = new THREE.Mesh(new THREE.CylinderGeometry(1.8, 1.8, .14, 40, 1, false, -Math.PI / 2, Math.PI), felt(color));
-  top.position.set(x, 1.0, z); scene.add(top);
-  const edge = new THREE.Mesh(new THREE.TorusGeometry(1.8, .09, 10, 40, Math.PI), rail);
-  edge.rotation.x = -Math.PI / 2; edge.rotation.z = Math.PI; edge.position.set(x, 1.06, z); scene.add(edge);
-  const base = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 1.6, .9, 40, 1, false, -Math.PI / 2, Math.PI), rail);
-  base.position.set(x, .45, z); scene.add(base);
-  for (let i = 0; i < 5; i++) {
-    const t = Math.PI * (0.15 + i * 0.175);
-    const stool = new THREE.Mesh(new THREE.CylinderGeometry(.24, .2, .75, 14), mat(0x6b1420));
-    stool.position.set(x + Math.cos(t) * 2.35, .38, z + Math.sin(t) * 2.35); scene.add(stool);
-  }
-  clickable(top, '/room?game=' + game, name);
-  makeDealer(x, z - .35, 0, 'HOWARD · DEALER');
-  tableSign(name, '#9fe8bb', x, z + .6);
-  obstacles.push({ x, z: z + .5, r: 2.2 });
-}
-
-function ovalTable(x, z, game, name, color, sx = 1.6, sz = 1) {
-  const top = new THREE.Mesh(new THREE.CylinderGeometry(1.5, 1.5, .14, 40), felt(color));
-  top.scale.set(sx, 1, sz); top.position.set(x, 1.0, z); scene.add(top);
-  const edge = new THREE.Mesh(new THREE.TorusGeometry(1.5, .1, 10, 48), rail);
-  edge.rotation.x = Math.PI / 2; edge.scale.set(sx, sz, 1); edge.position.set(x, 1.07, z); scene.add(edge);
-  const base = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.3, .92, 32), rail);
-  base.scale.set(sx, 1, sz); base.position.set(x, .46, z); scene.add(base);
-  clickable(top, '/room?game=' + game, name);
-  obstacles.push({ x, z, r: 1.5 * Math.max(sx, sz) + .4 });
-  return top;
-}
-
-/* ---------- scene ---------- */
-
-function addGamePortals() {
-  // Same premium four-panel artwork as the CSS gallery. The geometry is
-  // navigation-only; it never participates in game math or settlement.
-  const atlas = new THREE.TextureLoader().load('/media/rooms.webp', () => {
-    portals.forEach(mesh => { if (mesh.material.map) mesh.material.map.needsUpdate = true; });
-  });
-  atlas.colorSpace = THREE.SRGBColorSpace;
-  const rooms = [
-    ['SAPPHIRE SLOTS', '/cabinet?mode=classic', -12, 0, .5, '#83baff'],
-    ['BLACKJACK', '/room?game=blackjack', -4, .5, .5, '#9fe8bb'],
-    ['RUBY CRAPS', '/room?game=craps', 4, 0, 0, '#ff9d9d'],
-    ['COPPER DOMINOES', '/room?game=dominoes', 12, .5, 0, '#ffb454'],
-  ];
-  rooms.forEach(([name, href, x, u, v, color]) => {
-    const texture = atlas.clone();
-    texture.repeat.set(.5, .5); texture.offset.set(u, v);
-    box(5.7, 3.5, .25, 0xb8860b, x, 2.2, 5.5);
-    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(5.45, 3.25),
-      new THREE.MeshBasicMaterial({ map: texture, color: 0xffffff }));
-    mesh.position.set(x, 2.2, 5.66);
-    clickable(mesh, href, name);
-    scene.add(mesh);
-    const sign = textSprite(name, color, 34);
-    sign.position.set(x, 4.38, 5.67); scene.add(sign);
-    obstacles.push({ x: x - 2, z: 5.5, r: .9 }, { x, z: 5.5, r: .9 }, { x: x + 2, z: 5.5, r: .9 });
-  });
-}
-
-function buildShell() {
-  const { x0, x1, z0, z1, h } = HALL, W = x1 - x0;
-  // Floors: marble foyer, carpet on the floor and in the pit, wood at the bar.
-  floorPlane(W, z1 - 8, 0, (z1 + 8) / 2, new THREE.MeshStandardMaterial({ map: marbleTexture(W / 8), roughness: .25, metalness: .1 }));
-  floorPlane(W, 8 - DIVIDER_Z, 0, (8 + DIVIDER_Z) / 2, new THREE.MeshStandardMaterial({ map: carpetTexture('#4a0b16', '#d8a64a', '#2a7a72', W / 6), roughness: .96 }));
-  floorPlane(W, DIVIDER_Z - (-37), 0, (DIVIDER_Z - 37) / 2, new THREE.MeshStandardMaterial({ map: carpetTexture('#0e2a2a', '#d8a64a', '#9b2238', W / 6), roughness: .96 }));
-  floorPlane(W, -37 - z0, 0, (-37 + z0) / 2, new THREE.MeshStandardMaterial({ map: woodTexture(W / 8, 1), roughness: .5 }));
-  // Gold runner from the foyer through the arch into the pit.
-  floorPlane(3.2, 46, 0, -7, new THREE.MeshStandardMaterial({ color: 0x69111b, roughness: .5, emissive: 0x332200 }), .012);
-  for (const x of [-1.61, 1.61]) floorPlane(.06, 46, x, -7, mat(0xb48a43, { emissive: 0x69452b, emissiveIntensity: .8 }), .016);
-
-  // Paint: wine-red damask out front, emerald in the pit, plum at the bar.
-  const wine = wallTexture('#5e1424', '#e9b766');
-  const emerald = wallTexture('#0f3b33', '#e0c070');
-  const plum = wallTexture('#3a1747', '#e7b8ff');
-  wall(x0, z1, x1, z1, wine);                         // front (behind start)
-  wall(x0, z1, x0, DIVIDER_Z, wine); wall(x1, z1, x1, DIVIDER_Z, wine);
-  wall(x0, DIVIDER_Z, x0, z0, emerald); wall(x1, DIVIDER_Z, x1, z0, emerald);
-  wall(x0, z0, x1, z0, plum);                         // back wall at the bar
-  // Divider with a grand arch in the middle.
-  wall(x0, DIVIDER_Z, -ARCH, DIVIDER_Z, wine);
-  wall(ARCH, DIVIDER_Z, x1, DIVIDER_Z, wine);
-  wall(-ARCH, DIVIDER_Z, ARCH, DIVIDER_Z, wine, h - 5.5, 5.5);  // lintel over the arch
-  for (const x of [-ARCH, ARCH]) column(x, DIVIDER_Z);
-  const archSign = textSprite('THE TABLE PIT', '#9fe8bb', 46, 5);
-  archSign.position.set(0, 6.4, DIVIDER_Z + .2); scene.add(archSign);
-  const back = archSign.clone(); back.position.z = DIVIDER_Z - .2; back.rotation.y = Math.PI; scene.add(back);
-
-  // Ceiling with gold coffers.
-  const ceil = new THREE.Mesh(new THREE.PlaneGeometry(W, z1 - z0),
-    new THREE.MeshStandardMaterial({ map: ceilingTexture(W / 4, (z1 - z0) / 4), roughness: .9 }));
-  ceil.rotation.x = Math.PI / 2; ceil.position.set(0, h, (z1 + z0) / 2); scene.add(ceil);
-
-  // Columns down the long sides; chandeliers in every zone.
-  for (const z of [16, 0, -24, -36]) { column(-22, z); column(22, z); }
-  chandelier(0, 15, 1.2); chandelier(-10, 0); chandelier(10, 0);
-  chandelier(-12, -26); chandelier(12, -26); chandelier(0, -30, 1.3);
-
-  // Foyer welcome sign over the start, facing the room.
-  const welcome = textSprite('WELCOME TO BLUEBACK', '#ffd28a', 44, 6);
-  welcome.position.set(0, 6.6, z1 - .3); welcome.rotation.y = Math.PI; scene.add(welcome);
-}
-
-function buildMainFloor() {
-  const signs = [['ELI STUDIO', '#c4a8ff', 15], ['TV LOUNGE', '#83baff', -15]];
-  signs.forEach(([text, color, x]) => {
-    const s = textSprite(text, color);
-    s.position.set(x, 5.6, DIVIDER_Z + .3); scene.add(s);
-  });
-  // Oracle Classic cabinets + Howard's center table.
-  // Cabinets flank the arch so the runner stays clear.
-  [-9.4, -7.2, 7.2, 9.4].forEach((x, i) => {
-    const cab = box(1.7, 2.6, 0.9, 0x232942, x, 1.3, -8.5);
-    box(1.4, 0.9, 0.1, 0xf7f2e4, x, 1.95, -8.0, i % 3 === 0 ? 0x665522 : 0x222211);
-    box(1.4, 0.28, 0.1, 0xf5821f, x, 2.75, -8.0, 0x7a3c08);
-    clickable(cab, '/cabinet?mode=classic', 'ORIOLE CLASSIC');
-    obstacles.push({ x, z: -8.5, r: 1.1 });
-  });
-  box(4.6, 0.18, 1.8, 0x1d3a2a, 0, 1.02, -3.6);
-  const t = box(4.6, 1.0, 1.8, 0x2c1e12, 0, 0.5, -3.6);
-  clickable(t, '/room?game=blackjack', 'HOWARD\u2019S TABLE');
-  obstacles.push({ x: -1.6, z: -3.6, r: 1.2 }, { x: 0, z: -3.6, r: 1.2 }, { x: 1.6, z: -3.6, r: 1.2 }, { x: 0, z: -5.2, r: .6 });
-  makeDealer(0, -5.0, 0, 'HOWARD · YOUR DEALER');
-
-  // TV Lounge (left).
-  tvScreen = box(7.4, 4.2, 0.18, 0x0a1626, -15, 3.0, DIVIDER_Z + .45, 0x1d4d7a);
-  const tvLabel = textSprite('BLUEBACK TV · CH 2 LIVE', '#83baff', 38);
-  tvLabel.position.set(-15, 3.0, DIVIDER_Z + .6); scene.add(tvLabel);
-  [-18, -15, -12].forEach((x) => {
-    box(2.2, 0.55, 1.1, 0x2a1e3e, x, 0.45, -5.4);
-    box(2.2, 0.8, 0.3, 0x2a1e3e, x, 0.95, -4.9);
-    obstacles.push({ x, z: -5.2, r: 1.2 });
-  });
-  floorPlane(10, 6, -15, -7.5, felt(0x1d1530), .008);
-
-  // ELI Studio (right): pad console and animated meters.
-  box(5.6, 0.16, 1.6, 0x241a38, 15, 1.05, -7.6);
-  box(5.6, 1.0, 1.6, 0x18122a, 15, .5, -7.6);
-  obstacles.push({ x: 13, z: -7.6, r: 1.1 }, { x: 15, z: -7.6, r: 1.1 }, { x: 17, z: -7.6, r: 1.1 });
-  const colors = [0xc4a8ff, 0x83baff, 0xffb454, 0xf5821f];
-  for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++)
-    box(0.62, 0.1, 0.62, colors[r], 13.6 + c * 0.95, 1.18, -8.1 + r * 0.34, colors[r]);
-  for (let i = 0; i < 8; i++) meterBars.push(box(0.3, 1, 0.12, 0x9fe8bb, 12.6 + i * 0.68, 2.4, DIVIDER_Z + .3, 0x1d5c38));
-  const eliLabel = textSprite('ELI · DEMO PADS', '#c4a8ff', 40);
-  eliLabel.position.set(15, 4.3, DIVIDER_Z + .3); scene.add(eliLabel);
-
-  // String lights over the main floor.
-  for (let i = 0; i < 34; i++) {
-    const orb = new THREE.Mesh(new THREE.SphereGeometry(0.07, 10, 8),
-      new THREE.MeshStandardMaterial({ color: 0xffd28a, emissive: 0xffb454, emissiveIntensity: 1.6 }));
-    const k = i / 33;
-    orb.position.set(-26 + k * 52, 7.4 - Math.sin(k * Math.PI * 5) * 0.4, 2.5);
-    scene.add(orb);
-  }
-}
-
-function buildPit() {
-  halfMoonTable(-14, -20, 'blackjack', 'BLACKJACK', 0x135c3c);
-  halfMoonTable(-14, -31, 'poker', 'FIVE-CARD DRAW', 0x1b4b6b);
-
-  // Craps: long table with rail, Howard on the stick side.
-  const craps = ovalTable(0, -22, 'craps', 'RUBY CRAPS', 0x14563c, 2.1, .9);
-  for (const s of [-1, 1]) {
-    const die = box(.18, .18, .18, 0xf6f2ea, s * .5, 1.18, -22);
-    die.rotation.set(.3 * s, .6, .2);
-  }
-  void craps;
-  makeDealer(0, -23.7, 0, 'HOWARD · STICKMAN');
-  tableSign('RUBY CRAPS', '#ff9d9d', 0, -22);
-
-  // Roulette with a spinning wheel.
-  ovalTable(14, -20, 'roulette', 'GOLD ROULETTE', 0x175236, 1.5, .85);
-  roulette = new THREE.Group();
-  const bowl = new THREE.Mesh(new THREE.CylinderGeometry(.62, .5, .16, 37), mat(0x2b1408, { metalness: .4 }));
-  roulette.add(bowl);
-  for (let i = 0; i < 37; i++) {
-    const t = i / 37 * Math.PI * 2;
-    const pocket = new THREE.Mesh(new THREE.BoxGeometry(.09, .02, .16),
-      mat(i === 0 ? 0x1c8a3c : i % 2 ? 0xb3122a : 0x111111));
-    pocket.position.set(Math.cos(t) * .45, .09, Math.sin(t) * .45); pocket.rotation.y = -t;
-    roulette.add(pocket);
-  }
-  const hub = new THREE.Mesh(new THREE.ConeGeometry(.12, .2, 12), mat(0xd9ad55, { metalness: .9, roughness: .2 }));
-  hub.position.y = .16; roulette.add(hub);
-  roulette.position.set(14 - 1.4, 1.15, -20); scene.add(roulette);
-  makeDealer(14, -21.6, 0, 'HOWARD · CROUPIER');
-  tableSign('GOLD ROULETTE', '#ffd28a', 14, -20);
-
-  // Baccarat.
-  ovalTable(14, -31, 'baccarat', 'ROUGE BACCARAT', 0x6b1424, 1.5, .9);
-  makeDealer(14, -32.6, 0, 'HOWARD · DEALER');
-  tableSign('ROUGE BACCARAT', '#ff9d9d', 14, -31);
-
-  // Dominoes table near the arch.
-  ovalTable(0, -31, 'dominoes', 'COPPER DOMINOES', 0x5a3a1c, 1.2, 1.2);
-  for (let i = 0; i < 6; i++) box(.22, .04, .44, 0xf3eee2, -.6 + i * .25, 1.1, -31 + (i % 2 ? .2 : -.2));
-  tableSign('COPPER DOMINOES', '#ffb454', 0, -31);
-}
-
-function buildBar() {
-  const z = -41.2;
-  const counter = box(18, 1.15, 1.1, 0x2a160b, 0, .58, z);
-  box(18.4, .1, 1.4, 0x111018, 0, 1.2, z);              // black stone top
-  box(18, .08, .05, 0xd9ad55, 0, 1.05, z + .56, 0x5a3a10);
-  clickable(counter, 'drink', 'THE BLUEBACK BAR');
-  obstacles.push(...Array.from({ length: 10 }, (_, i) => ({ x: -9 + i * 2, z, r: 1.2 })));
-  // Back bar shelves with glowing bottles.
-  for (let s = 0; s < 3; s++) {
-    box(17, .06, .45, 0x3a2414, 0, 2 + s * .75, z - 2.4);
-    for (let i = 0; i < 26; i++) {
-      const c = [0x9fe8bb, 0xffb454, 0xc4a8ff, 0x83baff, 0xff9d9d][(i + s) % 5];
-      const b = new THREE.Mesh(new THREE.CylinderGeometry(.06, .08, .42, 10),
-        new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: .45, transparent: true, opacity: .85 }));
-      b.position.set(-8 + i * .64, 2.25 + s * .75, z - 2.4); scene.add(b);
-    }
-  }
-  box(17.6, 3.2, .1, 0x1a1020, 0, 2.8, z - 2.7, 0x140a1e);
-  for (let i = 0; i < 9; i++) {
-    const x = -8 + i * 2;
-    const stool = new THREE.Mesh(new THREE.CylinderGeometry(.26, .22, .08, 16), mat(0x7a1626));
-    stool.position.set(x, .8, z + 1.15); scene.add(stool);
-    const post = new THREE.Mesh(new THREE.CylinderGeometry(.04, .04, .8, 8), mat(0xd9ad55, { metalness: .9 }));
-    post.position.set(x, .4, z + 1.15); scene.add(post);
-  }
-  const neon = textSprite('THE BLUEBACK BAR', '#c4a8ff', 46, 6);
-  neon.position.set(0, 5.4, z - 2.5); scene.add(neon);
-  const tip = textSprite('TAP THE BAR · EZMERELDA POURS', '#ffd28a', 30, 4);
-  tip.position.set(0, 1.9, z + .6); scene.add(tip);
-}
-
-function buildCast() {
-  // Ezmerelda: a warm violet presence who moves through every room.
-  ezmerelda = new THREE.Group();
-  const ezBody = new THREE.Mesh(new THREE.SphereGeometry(0.42, 28, 22),
-    mat(0x7a4fd0, { emissive: 0x4a2a8a, emissiveIntensity: 0.9, roughness: 0.35 }));
-  ezBody.position.y = 1.55;
-  const ezHalo = new THREE.Mesh(new THREE.TorusGeometry(0.62, 0.045, 12, 40),
-    mat(0xffb454, { emissive: 0x8a5a10, emissiveIntensity: 1 }));
-  ezHalo.position.y = 2.25; ezHalo.rotation.x = Math.PI / 2.4;
-  const ezTag = textSprite('EZMERELDA', '#c4a8ff', 44, 1.8);
-  ezTag.position.y = 2.75;
-  const ezLight = new THREE.PointLight(0xc4a8ff, 14, 8);
-  ezLight.position.y = 1.8;
-  ezmerelda.add(ezBody, ezHalo, ezTag, ezLight);
-  ezmerelda.userData.tag = ezTag;
-  scene.add(ezmerelda);
-
-  // The Oracle in the rafters: orange, watchful, mostly still.
-  oriole = new THREE.Group();
-  const orange = mat(0xf5821f, { emissive: 0x5c2c05, emissiveIntensity: 0.7 });
-  const oBody = new THREE.Mesh(new THREE.SphereGeometry(0.3, 22, 18), orange);
-  oBody.scale.set(1.25, 0.9, 0.9);
-  const oHead = new THREE.Mesh(new THREE.SphereGeometry(0.19, 20, 16), orange);
-  oHead.position.set(0.34, 0.2, 0);
-  const oWing = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.08, 0.34), mat(0x1c1c22));
-  oWing.position.set(-0.05, 0.08, 0.24);
-  const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 7, 10), mat(0x5a4632, { roughness: 0.9 }));
-  beam.rotation.z = Math.PI / 2; beam.position.y = -0.34;
-  oriole.add(oBody, oHead, oWing, beam);
-  oriole.position.set(4.6, 7.6, -2);
-  scene.add(oriole);
-}
-
-function buildScene() {
-  scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x0b0e18);
-  scene.fog = new THREE.FogExp2(0x180c0a, 0.014); // mystique, not obscurity
-
-  camera = new THREE.PerspectiveCamera(68, 16 / 10, 0.1, 160);
-  clock = new THREE.Clock();
-
-  scene.add(new THREE.HemisphereLight(0xffe7c2, 0x2a1020, 0.75));
-  scene.add(new THREE.AmbientLight(0x8a7bd8, 0.35));
-  const lights = [
-    [0xffd59a, 70, 34, 0, 7, 14],   // foyer
-    [0xffb454, 80, 40, 0, 7, -2],   // casino floor
-    [0x83baff, 40, 24, -15, 5, -8], // TV lounge
-    [0xc4a8ff, 40, 24, 15, 5, -8],  // ELI studio
-    [0xffe2b0, 90, 44, 0, 7.5, -26],// table pit
-    [0xe7b8ff, 50, 26, 0, 5, -39],  // bar
-  ];
-  for (const [c, i, d, x, y, z] of lights) {
-    const l = new THREE.PointLight(c, i, d, 1.6); l.position.set(x, y, z); scene.add(l);
-  }
-
-  loadDealerTexture();
-  buildShell();
-  addGamePortals();
-  buildMainFloor();
-  buildPit();
-  buildBar();
-  buildCast();
-}
-
-/* ---------- movement + collision ---------- */
-
-function collide(p) {
-  const pad = 0.6;
-  p.x = Math.max(HALL.x0 + pad, Math.min(HALL.x1 - pad, p.x));
-  p.z = Math.max(HALL.z0 + pad, Math.min(HALL.z1 - pad, p.z));
-  // Divider wall: only the arch is open.
-  if (Math.abs(p.z - DIVIDER_Z) < pad && Math.abs(p.x) > ARCH - pad) {
-    p.z = p.z > DIVIDER_Z ? DIVIDER_Z + pad : DIVIDER_Z - pad;
-  }
-  for (const o of obstacles) {
-    const dx = p.x - o.x, dz = p.z - o.z, d = Math.hypot(dx, dz), min = o.r + 0.35;
-    if (d < min && d > 1e-4) { p.x = o.x + dx / d * min; p.z = o.z + dz / d * min; }
-  }
-}
-
-const ezStops = [[0, 1], [-15, -3], [0, -1.5], [15, -4.5], [4, -9], [3, -16], [-10, -24], [0, -35], [10, -27], [4, -10], [0, 12], [0, 1]];
-
-function animate() {
-  requestAnimationFrame(animate);
-  const dt = Math.min(clock.getDelta(), 0.05);
-  if (document.hidden || document.body.getAttribute('data-view') !== 'room' ||
-      document.body.getAttribute('data-room') !== 'walk') return;
-  const t = clock.elapsedTime;
-
-  // Movement: WASD/arrows + held on-screen buttons. Shift walks faster.
-  const speed = (keys.shift ? 10 : 6) * dt;
-  const sin = Math.sin(yaw), cos = Math.cos(yaw);
-  let fwd = 0, strafe = 0;
-  if (keys.w || keys.arrowup || moveHeld.forward) fwd += 1;
-  if (keys.s || keys.arrowdown || moveHeld.back) fwd -= 1;
-  if (keys.a || keys.arrowleft || moveHeld.left) strafe -= 1;
-  if (keys.d || keys.arrowright || moveHeld.right) strafe += 1;
-  player.x += (-sin * fwd + cos * strafe) * speed;
-  player.z += (-cos * fwd - sin * strafe) * speed;
-  collide(player);
-
-  camera.position.copy(player);
-  camera.rotation.order = 'YXZ';
-  camera.rotation.y = yaw;
-  camera.rotation.x = pitch;
-
-  // Howard turns toward you when you're near his table (within reason).
-  for (const d of dealers) {
-    const { face, x, z, phase } = d.userData;
-    const want = Math.atan2(player.x - x, player.z - z);
-    let delta = want - face;
-    delta = Math.atan2(Math.sin(delta), Math.cos(delta));
-    const near = Math.hypot(player.x - x, player.z - z) < 12;
-    const target = face + (near ? Math.max(-1.1, Math.min(1.1, delta)) : 0);
-    d.rotation.y += (target - d.rotation.y) * Math.min(1, dt * 3);
-    if (!reducedMotion) d.position.y = Math.sin(t * 1.3 + phase) * 0.012;
-  }
-
-  if (!reducedMotion) {
-    // Ezmerelda makes her rounds through every room.
-    const loop = 90, phase = (t % loop) / loop, n = ezStops.length - 1;
-    const seg = Math.min(n - 1, Math.floor(phase * n)), local = phase * n - seg;
-    const ease = local * local * (3 - 2 * local);
-    const [x1, z1] = ezStops[seg], [x2, z2] = ezStops[seg + 1];
-    ezmerelda.position.set(x1 + (x2 - x1) * ease, Math.sin(t * 1.7) * 0.14, z1 + (z2 - z1) * ease);
-    ezmerelda.rotation.y = Math.atan2(player.x - ezmerelda.position.x, player.z - ezmerelda.position.z);
-    oriole.rotation.y = Math.sin(t * 0.45) * 0.65;
-    const flight = (t % 48);
-    if (flight > 44) {
-      const k = (flight - 44) / 4;
-      oriole.position.x = 4.6 - Math.sin(k * Math.PI) * 9.2 * Math.sign(Math.sin(t));
-      oriole.position.y = 7.6 + Math.sin(k * Math.PI) * 0.8;
-    } else oriole.position.y = 7.6 + Math.sin(t * 2.2) * 0.03;
-    meterBars.forEach((bar, i) => {
-      const h = 0.35 + Math.abs(Math.sin(t * 3.1 + i * 1.3)) * 1.5;
-      bar.scale.y = h; bar.position.y = 1.9 + h / 2;
-    });
-    if (tvScreen) tvScreen.material.emissiveIntensity = 0.85 + Math.sin(t * 2.3) * 0.18;
-    if (roulette) roulette.rotation.y += dt * 1.6;
-  } else if (ezmerelda.position.lengthSq() === 0) ezmerelda.position.set(0, 0, 1);
-
-  // Walk up to Ezmerelda and she checks on you (at most every two minutes).
-  const ezDist = Math.hypot(player.x - ezmerelda.position.x, player.z - ezmerelda.position.z);
-  if (ezDist < 2.6 && t - lastEzAsk > 120 && window.EzCheckin && !window.EzCheckin.open) {
-    lastEzAsk = t;
-    window.EzCheckin.ask(Math.floor(t / 120) % 3);
-  }
-  renderer.render(scene, camera);
-}
-
-function enterPortal(point = portalAim) {
-  if (!camera || document.body.getAttribute('data-view') !== 'room' ||
-      document.body.getAttribute('data-room') !== 'walk') return;
+function enterPortal(point = pointer) {
+  if (!camera || !inWorld()) return false;
   camera.updateMatrixWorld();
   ray.setFromCamera(point, camera);
   const hit = ray.intersectObjects(portals)[0];
-  if (hit && hit.distance < 30) {
-    if (document.pointerLockElement && document.exitPointerLock) document.exitPointerLock();
-    if (hit.object.userData.href === 'drink') { window.EzCheckin?.ask(0); return true; }
-    window.location.assign(hit.object.userData.href); return true;
-  }
-  hint.textContent = 'Aim at a game portal or a table where Howard is dealing, or use a jump button.';
+  if (hit && (insideHallNow || !hall.portals.includes(hit.object)) && hit.distance < (mode.kind === 'orbit' ? 400 : 40)) { travel(hit.object); return true; }
+  say('Aim at a spinning record or a lit doorway, then press Enter or tap it.');
+  return false;
+}
+function travel(obj) {
+  const { href, name } = obj.userData;
+  if (document.pointerLockElement && document.exitPointerLock) document.exitPointerLock();
+  if (href === 'drink') { window.EzCheckin?.ask(0); return; }
+  audio.whoosh(); say(`Entering ${name}…`);
+  const to = obj.getWorldPosition(new THREE.Vector3());
+  const from = camera.position.clone(), t0 = performance.now();
+  if (obj.material && obj.material.uniforms && obj.material.uniforms.uHi) obj.material.uniforms.uHi.value = 1;
+  flight = { from, to, t0, dur: reducedMotion ? 10 : 900, href };
+  flash('rgba(90,240,220,.95)', 900);
+}
+let flight = null;
+function clickAt(ndc) {
+  const hit = pick(ndc); if (!hit) return false;
+  const u = hit.object.userData;
+  if (u.kind === 'peer') { const msg = presence.toggleMute(u.id); if (msg) say(msg + ' (Tap them again to switch back.)'); return true; }
+  if (u.kind === 'data') { collect(world.dataDisks[u.index]); return true; }
+  if (u.kind === 'fountain') { const fo = world.fountains[u.index]; if (!deposit(fo)) tossCoin(fo); return true; }
+  if (u.kind === 'sanctum') { $('owQuestion')?.focus(); say('Ask the Oracle below — Ezmerelda will read it.'); return true; }
+  if (u.href) { travel(hit.object); return true; }
+  return false;
+}
+// Harmonic coin toss: each fountain isolates part of the stage mix.
+const coins = [];
+function tossCoin(fo) {
+  const mode2 = fo.stem;
+  const coin = new THREE.Mesh(new THREE.CylinderGeometry(.22, .22, .04, 24), new THREE.MeshBasicMaterial({ color: new THREE.Color(1, .75, .3).multiplyScalar(2.4), toneMapped: false }));
+  const from = camera.position.clone().add(new THREE.Vector3(0, -.6, 0));
+  scene.add(coin); coins.push({ coin, from, to: new THREE.Vector3(fo.x, 1.1, fo.z), t: 0 });
+  const next = amph.stemMode === mode2 ? 'full' : mode2;
+  amph.setStem(next); audio.chime(next !== 'full');
+  say(next === 'rhythm' ? `${fo.name}: coin in — the stage strips down to drums and sub-bass.` : next === 'voice' ? `${fo.name}: coin in — vocals and lead guitars step forward.` : `${fo.name}: coin in — the full stage mix is back.`);
 }
 
+/* ---------------- decks ---------------- */
+function deckPanel() {
+  const p = $('owDecksPanel'); if (!p) return;
+  p.querySelectorAll('[data-track]').forEach((b) => b.addEventListener('click', () => {
+    setSound(true);
+    const tr = DECK_TRACKS.find((d) => d.id === b.dataset.track);
+    sanctum.perform({ title: 'ON THE DECKS', text: '', onDrop: () => { audio.drop(); audio.playDeck(tr.id); world.u.uWaveT.value = clock.elapsedTime; world.u.uWaveC.value.set(0, 0); } });
+    sanctum.nowSpinning('You on the decks', tr.name);
+    p.querySelectorAll('[data-track]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    hud.bpm = tr.bpm; say(`Howard drops “${tr.name}”. Ride the knobs — the whole city moves with you.`);
+  }));
+  const bind = (id, fn) => { const el = $(id); if (el) el.addEventListener('input', () => fn(+el.value / 100)); };
+  bind('owFilter', (k) => audio.setFilter(k)); bind('owEcho', (k) => audio.setEcho(k)); bind('owTempo', (k) => { audio.setTempo(.8 + k * .4); });
+  $('owDrop')?.addEventListener('click', () => { setSound(true); audio.drop(); world.u.uWaveT.value = clock.elapsedTime; world.u.uWaveC.value.set(0, 0); flash('rgba(255,190,80,.3)', 400); });
+  $('owScratch')?.addEventListener('click', () => { setSound(true); audio.scratch(); });
+  $('owDeckStop')?.addEventListener('click', () => { audio.stopDeck(); sanctum.platters.forEach((pl) => { pl.spinning = false; }); p.querySelectorAll('[data-track]').forEach((x) => x.setAttribute('aria-pressed', 'false')); });
+}
+
+/* ---------------- sound ---------------- */
+function setSound(on) {
+  soundOn = on; audio.setOn(on);
+  if (camera && camera.userData.listener) camera.userData.listener.setMasterVolume(on ? 1 : 0);
+  const b = $('owSound'); if (b) { b.setAttribute('aria-pressed', String(on)); b.textContent = on ? 'Sound on' : 'Sound off'; }
+  amph?.resume(on);
+}
+
+/* ---------------- stage sync ---------------- */
+let lastKey = '';
+function syncStage(force = false) {
+  const s = stageState(); if (!s || !amph) return;
+  const np = s.nowPlaying, track = np && s.queue.find((t) => t.id === np.id);
+  const key = track ? track.id + '@' + np.startedAt + '|' + trackUrl(track) : 'none';
+  if (key === lastKey && !force) return;
+  const isNew = key !== lastKey; lastKey = key;
+  if (!track) { amph.play(null); return; }
+  amph.play({ ...track, url: trackUrl(track) }, { at: stageOffset(), rotate: s.autoRotate });
+  if (isNew) {
+    sanctum.perform({ title: 'NOW SPINNING', text: '', onDrop: () => { audio.drop(); world.u.uWaveT.value = clock.elapsedTime; world.u.uWaveC.value.set(0, 66); } });
+    sanctum.nowSpinning(track.artist, track.title);
+    hud.bpm = track.bpm;
+    const i = s.queue.indexOf(track); amph.prefetchNext(s.queue[(i + 1) % s.queue.length]);
+  }
+}
+
+/* ---------------- controls ---------------- */
+function setMode(kind) {
+  if (kind === mode.kind) return;
+  mode.kind = kind;
+  const b = $('owView'); if (b) { b.setAttribute('aria-pressed', String(kind === 'walk')); b.textContent = kind === 'walk' ? 'Orbit view' : 'Walk mode'; }
+  stage.classList.toggle('walking', kind === 'walk');
+  if (kind === 'walk') {
+    const tx = orbit.target.x, tz = orbit.target.z;
+    if (Math.hypot(tx, tz) < 9) { player.set(0, 1.7, 18); } else player.set(tx, 1.7, tz);
+    yaw = yawGoal = facePoint(player.x, player.z, 0, 0); pitch = pitchGoal = -.04;
+    say(coarse ? 'Walk: drag to look, hold the arrows to move. Tap records, disks and fountains.' : 'Walk: click the view to look with the mouse, WASD to move, Shift to run, Enter to go through a record.');
+  } else {
+    if (document.pointerLockElement && document.exitPointerLock) document.exitPointerLock();
+    orbit.goal = { target: new THREE.Vector3(player.x, 3, player.z), r: 40, phi: 1.05, theta: yaw };
+    say('Orbit: drag to turn, scroll or pinch to zoom, right-drag to pan. Tap anything that glows.');
+  }
+}
+function setOrbitGoal([x, y, z, r, phi, theta]) { orbit.goal = { target: new THREE.Vector3(x, y, z), r, phi, theta }; }
 function jump(where) {
   const j = JUMPS[where]; if (!j) return;
-  player.set(j[0], 1.7, j[1]); yaw = j[2]; pitch = 0;
-  hint.textContent = { foyer: 'The marble foyer. Portals ahead.', floor: 'Casino Floor. Howard is dealing at the center table.',
-    pit: 'The Table Pit. Tap any table to sit down with Howard.', bar: 'The Blueback Bar. Tap the bar for a drink.' }[where];
+  if (mode.kind === 'orbit') setOrbitGoal(j.orbit);
+  else { player.set(j.walk[0], 1.7, j.walk[1]); yaw = yawGoal = j.walk[2]; pitch = pitchGoal = -.04; vel.set(0, 0, 0); flash('rgba(0,0,0,.85)', 350); }
+  say({ sanctum: 'The Sanctum: Howard at the console. Ask the Oracle anything.', river: 'The Missouri — liquid gold and indigo light.', vine: '18th & Vine: the jazz district and its fountain.',
+    hall: 'The Blueback Casino: walk through the gold doorway. Howard deals, Ezmerelda hosts.', stage: 'The Sankofa Amphitheater. Press Shift + A to manage the stage queue.',
+    portals: 'The ring of vinyl portals: every game in the house.', skyline: 'The skyline under the halo.' }[where] || '');
 }
 
-function start() {
+function groundHeight(x, z) {
+  const r = Math.hypot(x - SANCTUM.x, z - SANCTUM.z);
+  if (r < 6.15) return sanctum.DAIS_H;
+  if (Math.abs(x) < 2.1 && z > 6.1 && z < 8.1) return z < 7.05 ? sanctum.DAIS_H * 2 / 3 : sanctum.DAIS_H / 3;
+  return 0;
+}
+const obstacles = [];
+function collideWorld(p) {
+  const r = Math.hypot(p.x, p.z), max = WORLD_R - 4;
+  if (r > max) { p.x *= max / r; p.z *= max / r; }
+  for (const o of obstacles) {
+    const dx = p.x - o.x, dz = p.z - o.z, d = Math.hypot(dx, dz), min = o.r + .35;
+    if (d < min && d > 1e-4) { p.x = o.x + dx / d * min; p.z = o.z + dz / d * min; }
+  }
+  const local = hallGroup.worldToLocal(p.clone());
+  if (hallInside(local, 2)) { hallCollide(local); const w = hallGroup.localToWorld(local); p.x = w.x; p.z = w.z; }
+}
+
+/* ---------------- build ---------------- */
+async function start() {
   if (started) return;
-  try { renderer = new THREE.WebGLRenderer({ antialias: true }); }
-  catch { hint.textContent = '3D is unavailable on this device. Use the room shortcuts below.'; return; }
+  try { renderer = new THREE.WebGLRenderer({ antialias: !LOW, powerPreference: 'high-performance' }); }
+  catch { say('3D is unavailable on this device. Use the game links in Help.'); return; }
   started = true;
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  const w = stage.clientWidth || 360;
-  const h = Math.round(w * 0.72);
-  renderer.setSize(w, h);
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
   stage.insertBefore(renderer.domElement, stage.firstChild);
-  buildScene();
-  camera.aspect = w / h; camera.updateProjectionMatrix();
+  scene = new THREE.Scene(); clock = new THREE.Clock();
+  camera = new THREE.PerspectiveCamera(60, 16 / 9, .1, 900);
+  const listener = new THREE.AudioListener(); camera.add(listener); camera.userData.listener = listener; listener.setMasterVolume(0);
+  scene.add(camera);
+
+  world = buildKCWorld(scene, renderer, { LOW });
+  scene.userData.listener = listener;
+  if (scene.fog instanceof THREE.FogExp2) world.u.uFogDensity.value = scene.fog.density; // floor shader matches the scene fog
+  // The real casino hall, door facing the Sanctum. Its four game panels use the
+  // same premium artwork as the lobby gallery.
+  const atlas = new THREE.TextureLoader().load('/media/rooms.webp', () => { portals.forEach((m) => { if (m.material && m.material.map) m.material.map.needsUpdate = true; }); });
+  atlas.colorSpace = THREE.SRGBColorSpace;
+  hallGroup = new THREE.Group(); hallGroup.position.set(HALL_PLACE.x, .03, HALL_PLACE.z); hallGroup.rotation.y = HALL_PLACE.rot; scene.add(hallGroup);
+  hall = buildCasinoHall(hallGroup, { atlas });
+  sanctum = buildSanctum(scene, { LOW });
+  sanctum.hit = new THREE.Mesh(new THREE.CylinderGeometry(3, 3, 5, 8), new THREE.MeshBasicMaterial({ visible: false })); sanctum.hit.position.set(0, 3.5, -1.5); sanctum.hit.userData = { kind: 'sanctum' }; scene.add(sanctum.hit);
+
+  // Post-processing + the CSS3D layer for YouTube (bundled at build time).
+  let fx = null;
+  try { fx = await import('./postfx.js'); } catch { fx = null; }
+  if (fx && fx.CSS3DRenderer) {
+    cssRenderer = new fx.CSS3DRenderer(); cssRenderer.domElement.className = 'ow-css3d'; stage.insertBefore(cssRenderer.domElement, renderer.domElement.nextSibling);
+    cssScene = new THREE.Scene();
+  }
+  amph = buildAmphitheater(scene, audio, { LOW, cssLayer: fx && fx.CSS3DObject ? { CSS3DObject: fx.CSS3DObject, scene: cssScene } : null });
+  amph.onEnded(() => { const c = amph.current(); if (c) advance(c.id); });
+
+  // Clickable doors: vinyl monoliths (world) + the hall's four game panels.
+  world.portals.forEach((p) => portals.push(p.disc));
+  hall.portals.forEach((m) => portals.push(m));
+  world.fountains.forEach((fo, i) => {
+    fo.hitMesh = new THREE.Mesh(new THREE.CylinderGeometry(5.4, 5.4, 5.5, 8), new THREE.MeshBasicMaterial({ visible: false }));
+    fo.hitMesh.position.set(fo.x, 2.7, fo.z); fo.hitMesh.userData = { kind: 'fountain', index: i }; scene.add(fo.hitMesh);
+    fo.stem = fo.name === 'RIVER MARKET' ? 'rhythm' : fo.name === '18TH & VINE' ? 'voice' : 'full';
+  });
+  obstacles.push(...world.obstacles, { x: 0, z: -1.4, r: 2.7 }, { x: 3.1, z: -1.3, r: .8 }, { x: AMPH.x, z: AMPH.z + 4, r: 16.6 });
+
+  if (fx && fx.EffectComposer) {
+    composer = new fx.EffectComposer(renderer);
+    composer.addPass(new fx.RenderPass(scene, camera));
+    bloom = new fx.UnrealBloomPass(new THREE.Vector2(512, 512), LOW ? .6 : .72, .5, .9);
+    composer.addPass(bloom);
+    composer.addPass(new fx.OutputPass());
+  }
+
+  admin = mountAdmin(stage);
+  onStage(() => syncStage());
+  startStageSync();
+
+  presence = new Presence(scene, { onChange: onlineText, say });
+  if (inWorld()) presence.connect();
+  wireInput(); deckPanel(); huntText(); onlineText();
+  // Ground level first: you arrive on the plaza facing the Sanctum.
+  mode.kind = 'orbit'; orbit.target.set(0, 3, 30); setMode('walk'); player.set(0, 1.7, 32); yaw = yawGoal = 0;
+  resize(); new ResizeObserver(resize).observe(stage);
+  say(coarse ? 'You are on the plaza. Drag to look, hold the arrows to walk. Tap anything that glows.' : 'You are on the plaza. Click the view, then WASD and the mouse to walk (Shift runs). Orbit view shows the whole city.');
   animate();
-  hint.textContent = 'Tap a framed game or a table to enter. Drag to look or use WASD to walk.';
+}
 
-  // Desktop pointer lock (Howard's starter), drag-look everywhere else.
-  let startPoint;
-  renderer.domElement.addEventListener('click', (event) => {
-    if (document.pointerLockElement === renderer.domElement) return enterPortal();
-    if (startPoint && Math.hypot(event.clientX - startPoint.x, event.clientY - startPoint.y) > 8) return;
-    const bounds = renderer.domElement.getBoundingClientRect();
-    const point = new THREE.Vector2((event.clientX - bounds.left) * 2 / bounds.width - 1, 1 - (event.clientY - bounds.top) * 2 / bounds.height);
-    if (enterPortal(point)) return;
-    if (window.matchMedia('(pointer: fine)').matches && renderer.domElement.requestPointerLock) {
-      renderer.domElement.requestPointerLock();
-    }
+/* ---------------- quality ---------------- */
+const quality = { cap: Math.min(window.devicePixelRatio || 1, LOW ? 1.5 : 2), pr: 1, tier: 'ULTRA', acc: 0, frames: 0, slow: 0, fast: 0, fps: 60 };
+quality.pr = Math.min(quality.cap, LOW ? 1.25 : 1.5);
+function resize() {
+  if (!renderer) return;
+  const w = stage.clientWidth || window.innerWidth, h = stage.clientHeight || window.innerHeight;
+  // Very large displays: hold the drawing buffer near 4 megapixels.
+  const prMax = Math.min(quality.pr, Math.sqrt(4.2e6 / Math.max(1, w * h)));
+  renderer.setPixelRatio(prMax); renderer.setSize(w, h, false);
+  renderer.domElement.style.width = '100%'; renderer.domElement.style.height = '100%';
+  camera.aspect = w / h; camera.fov = w / h < .8 ? 72 : 60; camera.updateProjectionMatrix();
+  if (composer) { composer.setPixelRatio(prMax); composer.setSize(w, h); bloom.resolution.set(w * prMax / 2, h * prMax / 2); }
+  if (cssRenderer) cssRenderer.setSize(w, h);
+  world.u.uPix.value = prMax;
+}
+function tuneQuality(dt) {
+  quality.acc += dt; quality.frames++;
+  if (quality.acc < 1) return;
+  quality.fps = quality.frames / quality.acc; quality.acc = 0; quality.frames = 0;
+  if (quality.fps < 45) { quality.slow++; quality.fast = 0; } else if (quality.fps > 58) { quality.fast++; quality.slow = 0; } else { quality.slow = quality.fast = 0; }
+  if (quality.slow >= 2 && quality.pr > .7) { quality.pr = Math.max(.7, quality.pr - .25); quality.tier = quality.pr <= .8 ? 'LOW' : 'BALANCED'; quality.slow = 0; resize(); world.fogLayers.slice(1).forEach((m) => { m.visible = quality.tier !== 'LOW'; }); }
+  if (quality.fast >= 6 && quality.pr < quality.cap) { quality.pr = Math.min(quality.cap, quality.pr + .25); quality.tier = quality.pr >= 1.4 ? 'ULTRA' : 'BALANCED'; quality.fast = 0; resize(); world.fogLayers.forEach((m) => { m.visible = true; }); }
+  const tel = $('owTelemetry'); if (tel) tel.textContent = `${Math.round(quality.fps)} FPS · ${quality.tier} · ${hud.bpm || '—'} BPM`;
+}
+
+/* ---------------- frame ---------------- */
+const tmp = new THREE.Vector3(), aimNDC = new THREE.Vector2(0, 0);
+function animate() {
+  requestAnimationFrame(animate);
+  const dt = Math.min(clock.getDelta(), .05);
+  if (document.hidden || !inWorld()) return;
+  const t = clock.elapsedTime;
+  tuneQuality(dt);
+  const sig = audio.frame(dt);
+
+  // Camera.
+  if (flight) {
+    const k = Math.min(1, (performance.now() - flight.t0) / flight.dur), e = k * k * k;
+    camera.position.lerpVectors(flight.from, flight.to, e * .92); camera.lookAt(flight.to);
+    if (k >= 1) { const href = flight.href; flight = null; resetAfterTravel(); window.location.assign(href); }
+  } else if (mode.kind === 'orbit') {
+    const g = orbit.goal, k = Math.min(1, dt * 2.6);
+    if (g) { orbit.target.lerp(g.target, k); orbit.r += (g.r - orbit.r) * k; orbit.phi += (g.phi - orbit.phi) * k;
+      let dth = g.theta - orbit.theta; dth = Math.atan2(Math.sin(dth), Math.cos(dth)); orbit.theta += dth * k;
+      if (Math.abs(g.r - orbit.r) < .05 && Math.abs(dth) < .002 && orbit.target.distanceTo(g.target) < .02) orbit.goal = null; }
+    orbit.idle += dt; if (orbit.idle > 10 && !reducedMotion && !orbit.goal) orbit.theta += dt * .03;
+    orbit.phi = Math.max(.25, Math.min(1.45, orbit.phi)); orbit.r = Math.max(10, Math.min(190, orbit.r));
+    const sp = Math.sin(orbit.phi);
+    camera.position.set(orbit.target.x + orbit.r * sp * Math.sin(orbit.theta), orbit.target.y + orbit.r * Math.cos(orbit.phi), orbit.target.z + orbit.r * sp * Math.cos(orbit.theta));
+    if (camera.position.y < 1.2) camera.position.y = 1.2;
+    camera.lookAt(orbit.target);
+  } else {
+    const run = keys.shift ? 2 : 1, speed = 6.5 * run;
+    let fwd = 0, strafe = 0;
+    if (keys.w || keys.arrowup || moveHeld.forward) fwd += 1;
+    if (keys.s || keys.arrowdown || moveHeld.back) fwd -= 1;
+    if (keys.a || keys.arrowleft || moveHeld.left) strafe -= 1;
+    if (keys.d || keys.arrowright || moveHeld.right) strafe += 1;
+    const sin = Math.sin(yaw), cos = Math.cos(yaw);
+    const want = tmp.set((-sin * fwd + cos * strafe) * speed, 0, (-cos * fwd - sin * strafe) * speed);
+    vel.lerp(want, Math.min(1, dt * 8));
+    player.x += vel.x * dt; player.z += vel.z * dt;
+    collideWorld(player);
+    const gh = groundHeight(player.x, player.z);
+    player.y += (gh + 1.7 - player.y) * Math.min(1, dt * 10);
+    yaw += (yawGoal - yaw) * Math.min(1, dt * 14); pitch += (pitchGoal - pitch) * Math.min(1, dt * 14);
+    camera.position.copy(player);
+    camera.rotation.set(pitch, yaw, 0, 'YXZ');
+  }
+
+  // World + characters.
+  world.update(t, dt, sig);
+  const camLocalHall = hallGroup.worldToLocal(camera.position.clone());
+  const insideHall = hallInside(camLocalHall); insideHallNow = insideHall;
+  if (insideHall || camera.position.distanceTo(hallGroup.position) < 90) updateCasinoHall(t, dt, camLocalHall);
+  sanctum.update(t, dt, camera, sig);
+  const dSanctum = Math.hypot(camera.position.x, camera.position.z);
+  amph.update(t, dt, camera, sig, { nearSanctum: dSanctum, insideHall });
+  for (let i = coins.length - 1; i >= 0; i--) { const c = coins[i]; c.t += dt / .8; const k = Math.min(1, c.t);
+    c.coin.position.lerpVectors(c.from, c.to, k); c.coin.position.y += Math.sin(k * Math.PI) * 3; c.coin.rotation.x += dt * 14;
+    if (k >= 1) { scene.remove(c.coin); coins.splice(i, 1); } }
+
+  presence.update(t, dt, mode.kind === 'walk' ? { x: player.x, y: player.y, z: player.z, yaw, m: 'walk' } : { x: camera.position.x, y: camera.position.y, z: camera.position.z, yaw: orbit.theta, m: 'orbit' });
+  // Visitors who walk up to the Sanctum get a reading.
+  if (mode.kind === 'walk' && dSanctum < 15 && t - lastGreeting > 45) { lastGreeting = t; ask(''); }
+
+  // Aim / hover highlight, proximity to records, data disks and fountains.
+  const ndc = mode.kind === 'walk' ? aimNDC : pointer;
+  const hit = (mode.kind === 'walk' || !coarse) ? pick(ndc) : null;
+  let near = null, nearD = 1e9;
+  for (const p of world.portals) { const d = Math.hypot(camera.position.x - p.x, camera.position.z - p.z); if (d < nearD) { nearD = d; near = p; } }
+  if (near && nearD < 16) near.hi = 1;
+  if (hit && hit.object.userData.kind === 'portal') { const p = world.portals.find((q) => q.disc === hit.object); if (p) p.hi = 1; }
+  if (mode.kind === 'walk') {
+    for (const d of world.dataDisks) if (!d.taken && Math.hypot(player.x - d.x, player.z - d.z) < 2.4) collect(d);
+    if (hunt.carried) for (const fo of world.fountains) if (Math.hypot(player.x - fo.x, player.z - fo.z) < 7.5) deposit(fo);
+  }
+  const enterBtn = $('walkEnter');
+  if (enterBtn) { const target = (hit && hit.object.userData.href) ? hit.object.userData.name : (near && nearD < 16 ? near.name : null);
+    enterBtn.textContent = target ? `Enter ${target.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase())}` : 'Enter portal'; enterBtn.dataset.target = target || ''; }
+
+  if (composer) composer.render(dt); else renderer.render(scene, camera);
+  if (cssRenderer && cssScene) cssRenderer.render(cssScene, camera);
+}
+function resetAfterTravel() {
+  // Coming back to the world should not leave you inside a record.
+  if (mode.kind === 'orbit') setOrbitGoal(JUMPS.portals.orbit); else { player.set(0, 1.7, 30); yaw = yawGoal = 0; }
+}
+
+/* ---------------- input ---------------- */
+function wireInput() {
+  const el = renderer.domElement;
+  const pts = new Map(); let downAt = null, moved = 0, pinch0 = 0;
+  const ndcOf = (e) => { const b = el.getBoundingClientRect(); return new THREE.Vector2((e.clientX - b.left) / b.width * 2 - 1, 1 - (e.clientY - b.top) / b.height * 2); };
+  el.addEventListener('contextmenu', (e) => e.preventDefault());
+  el.addEventListener('pointerdown', (e) => {
+    el.setPointerCapture?.(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY, b: e.button });
+    downAt = { x: e.clientX, y: e.clientY }; moved = 0; orbit.idle = 0; orbit.goal = null;
+    if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch0 = Math.hypot(a.x - b.x, a.y - b.y); }
   });
+  el.addEventListener('pointermove', (e) => {
+    pointer.copy(ndcOf(e));
+    const p = pts.get(e.pointerId); if (!p) return;
+    const dx = e.clientX - p.x, dy = e.clientY - p.y; p.x = e.clientX; p.y = e.clientY; moved += Math.abs(dx) + Math.abs(dy);
+    if (pts.size === 2) {
+      const [a, b] = [...pts.values()]; const d = Math.hypot(a.x - b.x, a.y - b.y);
+      if (pinch0 && mode.kind === 'orbit') { orbit.r *= pinch0 / d; pinch0 = d; }
+      return;
+    }
+    if (mode.kind === 'orbit') {
+      if (p.b === 2 || e.shiftKey) {     // pan
+        const s = orbit.r * .0016; const sin = Math.sin(orbit.theta), cos = Math.cos(orbit.theta);
+        orbit.target.x -= (cos * dx - sin * dy) * s; orbit.target.z -= (-sin * dx - cos * dy) * s;
+      } else { orbit.theta -= dx * .0052; orbit.phi -= dy * .0042; }
+    } else if (document.pointerLockElement !== el) { yawGoal -= dx * .0048; pitchGoal = Math.max(-1.2, Math.min(1.2, pitchGoal - dy * .0042)); }
+  });
+  const up = (e) => {
+    const p = pts.get(e.pointerId); pts.delete(e.pointerId);
+    if (!p || moved > 8 || pts.size) return;
+    if (document.pointerLockElement === el) { if (!clickAt(aimNDC)) enterPortal(aimNDC); return; }
+    if (clickAt(ndcOf(e))) return;
+    if (mode.kind === 'walk' && window.matchMedia('(pointer: fine)').matches && el.requestPointerLock) el.requestPointerLock();
+  };
+  el.addEventListener('pointerup', up); el.addEventListener('pointercancel', (e) => pts.delete(e.pointerId));
+  el.addEventListener('wheel', (e) => { if (mode.kind !== 'orbit') return; e.preventDefault(); orbit.goal = null; orbit.idle = 0; orbit.r *= Math.pow(1.0012, e.deltaY); }, { passive: false });
   document.addEventListener('mousemove', (e) => {
-    if (document.pointerLockElement === renderer.domElement) {
-      yaw -= e.movementX * 0.0022;
-      pitch = Math.max(-1.1, Math.min(1.1, pitch - e.movementY * 0.0022));
-    }
+    if (document.pointerLockElement === el) { yawGoal -= e.movementX * .0022; pitchGoal = Math.max(-1.2, Math.min(1.2, pitchGoal - e.movementY * .0022)); }
   });
-  let dragging = null;
-  renderer.domElement.addEventListener('pointerdown', (e) => { startPoint = dragging = { x: e.clientX, y: e.clientY }; });
-  window.addEventListener('pointermove', (e) => {
-    if (!dragging) return;
-    yaw -= (e.clientX - dragging.x) * 0.005;
-    pitch = Math.max(-1.1, Math.min(1.1, pitch - (e.clientY - dragging.y) * 0.005));
-    dragging = { x: e.clientX, y: e.clientY };
-  });
-  window.addEventListener('pointerup', () => { dragging = null; });
-
   window.addEventListener('keydown', (e) => {
-    if (document.body.getAttribute('data-room') !== 'walk') return;
-    if (e.key.toLowerCase() === 'e' && !e.repeat) { enterPortal(); return; }
-    keys[e.key.toLowerCase()] = true;
-  });
-  document.getElementById('walkEnter')?.addEventListener('click', () => enterPortal());
-  document.querySelectorAll('[data-jump]').forEach((b) => b.addEventListener('click', () => jump(b.getAttribute('data-jump'))));
-  window.addEventListener('blur', () => {
-    for (const k in keys) keys[k] = false;
-    for (const k in moveHeld) moveHeld[k] = false;
+    if (!inWorld()) return;
+    const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName);
+    if (e.shiftKey && (e.key === 'A' || e.key === 'a') && !typing) { e.preventDefault(); admin.toggle(); return; }
+    if (typing) return;
+    const k = e.key.toLowerCase();
+    if ((k === 'enter' || k === 'e') && !e.repeat) { if (!clickAt(mode.kind === 'walk' ? aimNDC : pointer)) enterPortal(mode.kind === 'walk' ? aimNDC : pointer); return; }
+    if (k === 'm' && !e.repeat) { setMode(mode.kind === 'walk' ? 'orbit' : 'walk'); return; }
+    if (k === 't' && !e.repeat) { e.preventDefault(); $('owQuestion')?.focus(); return; }
+    keys[k] = true; if (mode.kind === 'orbit' && ['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright'].includes(k)) setMode('walk');
   });
   window.addEventListener('keyup', (e) => { keys[e.key.toLowerCase()] = false; });
+  window.addEventListener('blur', () => { for (const k in keys) keys[k] = false; for (const k in moveHeld) moveHeld[k] = false; });
   document.querySelectorAll('[data-move]').forEach((btn) => {
     const dir = btn.getAttribute('data-move');
-    const on = (e) => { e.preventDefault(); moveHeld[dir] = true; };
+    const on = (e) => { e.preventDefault(); moveHeld[dir] = true; if (mode.kind === 'orbit') setMode('walk'); };
     const off = () => { moveHeld[dir] = false; };
-    btn.addEventListener('pointerdown', on);
-    btn.addEventListener('pointerup', off);
-    btn.addEventListener('pointerleave', off);
-    btn.addEventListener('pointercancel', off);
+    btn.addEventListener('pointerdown', on); btn.addEventListener('pointerup', off); btn.addEventListener('pointerleave', off); btn.addEventListener('pointercancel', off);
   });
-  window.addEventListener('resize', () => {
-    if (!renderer) return;
-    const nw = stage.clientWidth || 360;
-    renderer.setSize(nw, Math.round(nw * 0.72));
-    camera.aspect = nw / Math.round(nw * 0.72);
-    camera.updateProjectionMatrix();
+  $('walkEnter')?.addEventListener('click', () => {
+    const name = $('walkEnter').dataset.target;
+    const p = name && world.portals.find((q) => q.name === name);
+    if (p) travel(p.disc); else enterPortal(mode.kind === 'walk' ? aimNDC : pointer);
   });
-  // Test hook: render one still frame from a named spot (no animation loop needed).
-  window.Axiom0Walk.look = (where, p = 0, y) => { if (Array.isArray(where)) player.set(where[0], 1.7, where[1]); else jump(where); if (y != null) yaw = y; pitch = p; camera.position.copy(player); camera.rotation.set(pitch, yaw, 0, 'YXZ'); renderer.render(scene, camera); };
+  document.querySelectorAll('[data-jump]').forEach((b) => b.addEventListener('click', () => jump(b.getAttribute('data-jump'))));
+  $('owSound')?.addEventListener('click', () => setSound(!soundOn));
+  $('owView')?.addEventListener('click', () => setMode(mode.kind === 'walk' ? 'orbit' : 'walk'));
+  $('owAsk')?.addEventListener('submit', (e) => {
+    e.preventDefault(); const q = $('owQuestion');
+    if (chatMode) { if (!presence.online) say('Not connected to other visitors right now.'); else if (presence.chat(q.value)) say('You said: ' + q.value.trim().slice(0, 140)); }
+    else { setSound(soundOn || true); ask(q.value); }
+    q.value = ''; q.blur();
+  });
+  $('owAskMode')?.addEventListener('click', () => {
+    chatMode = !chatMode; const b = $('owAskMode'), q = $('owQuestion');
+    b.textContent = chatMode ? 'Say' : 'Oracle'; b.setAttribute('aria-pressed', String(chatMode));
+    q.placeholder = chatMode ? 'Say something to everyone nearby (140 characters)…' : 'Ask the Oracle… Ezmerelda will read it';
+    $('owAskLabel').textContent = chatMode ? 'Say to everyone' : 'Ask the Oracle';
+  });
+  document.querySelectorAll('[data-emote]').forEach((b) => b.addEventListener('click', () => { presence.emote(b.dataset.emote); say(`You ${{ wave: 'wave', dance: 'dance', cheer: 'cheer', clap: 'clap', bow: 'take a bow' }[b.dataset.emote]}.`); }));
+  const nameIn = $('owName'); if (nameIn) { nameIn.value = presence.name;
+    $('owNameSave')?.addEventListener('click', () => say(presence.setName(nameIn.value) ? `Everyone now sees you as ${presence.name}.` : 'Names are 2–20 letters, numbers, spaces, dots or dashes.')); }
+  const toggle = (btnId, panelId) => { const b = $(btnId), p = $(panelId); if (!b || !p) return; b.addEventListener('click', () => { p.hidden = !p.hidden; b.setAttribute('aria-expanded', String(!p.hidden)); }); };
+  toggle('owDecks', 'owDecksPanel'); toggle('owHelp', 'owHelpPanel');
+  $('owHuntBtn')?.addEventListener('click', () => { resetHunt(); });
+  $('owAdminBtn')?.addEventListener('click', () => admin.toggle(true));
+  $('owLeave')?.addEventListener('click', () => { if (document.pointerLockElement && document.exitPointerLock) document.exitPointerLock(); audio.stopDeck(); setSound(false); });
+  // Pause the stage when the visitor leaves the world.
+  new MutationObserver(() => { if (!inWorld()) { if (document.pointerLockElement && document.exitPointerLock) document.exitPointerLock(); audio.stopDeck(); presence.disconnect(); } else presence.connect(); })
+    .observe(document.body, { attributes: true, attributeFilter: ['data-room', 'data-view'] });
 }
 
-window.Axiom0Walk = { start, jump };
+// Test hook: render one still frame from a named spot (no animation loop needed).
+function look(where, p = -.1, y) {
+  if (!renderer) return;
+  if (Array.isArray(where)) { mode.kind = 'walk'; player.set(where[0], 1.7, where[1]); yaw = yawGoal = y ?? 0; pitch = pitchGoal = p; camera.position.copy(player); camera.rotation.set(pitch, yaw, 0, 'YXZ'); }
+  else if (JUMPS[where]) { const [x, yy, z, r, phi, th] = JUMPS[where].orbit; mode.kind = 'orbit'; orbit.target.set(x, yy, z); orbit.r = r; orbit.phi = phi; orbit.theta = th; orbit.goal = null; }
+}
+
+window.Axiom0Walk = { start, jump, look, ask, setMode, glyphs: GLYPHS, get debug() { return { scene, camera, sanctum, THREE }; } };
 // The room router runs before this module is fetched on a deep link.
 if (document.body.getAttribute('data-room') === 'walk' &&
     document.body.getAttribute('data-view') === 'room') start();

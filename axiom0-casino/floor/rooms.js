@@ -38,8 +38,8 @@
       'Tap a pad, feel the room answer. Then go hear what ELI really does.',
     ],
     walk: [
-      'Walk it like you own it — floor, lounge, studio, all connected. I will be everywhere, it is a gift.',
-      'Look up in the rafters. Orange feathers, perfect memory. That is our witness.',
+      'Welcome to the Oracle, darling. Kansas City in gold light — the casino hall is west, the Sankofa stage is south.',
+      'Howard is at the Sanctum with a crate of gold disks. Ask the Oracle a question and I will read it for you.',
     ],
   };
   let hostTimer = null;

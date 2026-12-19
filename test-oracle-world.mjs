@@ -1,0 +1,113 @@
+// The Oracle world: stage queue rules, presence filters, Ezmerelda's readings, CSP, build.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync, existsSync} from 'node:fs';
+import {join} from 'node:path';
+import {genesisState, validateStage, validUrl, StageQueue} from './src/stage.ts';
+import {cleanChat, cleanName} from './src/world.ts';
+import {sitePagePolicy} from './src/site-assets.ts';
+import {buildCasino} from './deploy/build-casino.mjs';
+import {openStore} from './local.mjs';
+
+test('Genesis Rotation is seeded with every band and no invented links', () => {
+ const g = genesisState();
+ const bands = ['System of a Down', 'Scars on Broadway', 'Maximum the Hormone', 'Vampires on Tomato Juice', 'Manapart', 'Mr. Bungle',
+  'Dog Fashion Disco', 'Tardigrade Inferno', 'Twelve Foot Ninja', 'Rage Against the Machine', 'Serj Tankian', 'Fair to Midland'];
+ assert.deepEqual(g.queue.map((t) => t.artist), bands);
+ assert.ok(g.queue.every((t) => t.url === '' && t.category === 'Genesis Rotation'));
+});
+
+test('stage queue accepts https links only and validates every field', () => {
+ const base = genesisState();
+ const ok = validateStage({queue: base.queue, loop: true, autoRotate: false, playNow: 'genesis-1'}, 100);
+ assert.equal(ok.nowPlaying.id, 'genesis-1'); assert.equal(ok.nowPlaying.startedAt, 100);
+ assert.throws(() => validUrl('http://example.com/a.mp4'));
+ assert.throws(() => validUrl('javascript:alert(1)'));
+ assert.equal(validUrl('https://www.youtube.com/watch?v=abc'), 'https://www.youtube.com/watch?v=abc');
+ assert.throws(() => validateStage({queue: [{...base.queue[0], bpm: 9}], loop: true, autoRotate: true}, 1));
+ assert.throws(() => validateStage({queue: [{...base.queue[0], extra: 1}], loop: true, autoRotate: true}, 1));
+ assert.throws(() => validateStage({queue: base.queue, loop: true, autoRotate: true, playNow: 'nope'}, 1));
+ assert.throws(() => validateStage({queue: Array.from({length: 81}, (_, i) => ({...base.queue[0], id: 'trk-' + i})), loop: true, autoRotate: true}, 1));
+});
+
+test('stage queue persists, versions, and keeps the current track unless told otherwise', () => {
+ const store = openStore(), q = new StageQueue(store);
+ assert.equal(q.read().version, 0);
+ const a = q.write({queue: genesisState().queue, loop: true, autoRotate: true, playNow: 'genesis-2'}, 50);
+ assert.equal(a.version, 1);
+ const b = q.write({queue: genesisState().queue, loop: false, autoRotate: true}, 60);
+ assert.equal(b.nowPlaying.id, 'genesis-2'); assert.equal(b.version, 2);
+ const c = q.write({queue: genesisState().queue, loop: false, autoRotate: true, stop: true}, 70);
+ assert.equal(c.nowPlaying, null);
+});
+
+test('presence shares only clean names and short clean chat', () => {
+ assert.equal(cleanName('DJ Section8'), 'DJ Section8');
+ assert.equal(cleanName('<script>'), null);
+ assert.equal(cleanName('x'), null);
+ assert.equal(cleanChat('  hello\u0000 there  '), 'hello there');
+ assert.equal(cleanChat('a'.repeat(400)).length, 140);
+ assert.equal(cleanChat(''), null);
+});
+
+test('every Ezmerelda Oracle reading passes her guardrail and fits the panel', async () => {
+ const F = await import('./axiom0-casino/floor/engine.js').catch(() => null);
+ const src = readFileSync('axiom0-casino/floor/ezmerelda-oracle.js', 'utf8');
+ const lines = [...src.matchAll(/^\s{4}'((?:[^'\\]|\\.)*)',?$/gm)].map((m) => m[1].replace(/\\'/g, "'"));
+ assert.ok(lines.length >= 30, 'readings found: ' + lines.length);
+ const engine = readFileSync('axiom0-casino/floor/engine.js', 'utf8');
+ const banned = engine.slice(engine.indexOf('const BANNED = ['), engine.indexOf('];', engine.indexOf('const BANNED = [')) + 2);
+ const BANNED = eval(banned.replace('const BANNED = ', ''));
+ for (const line of lines) {
+  assert.ok(line.length <= 240, 'too long: ' + line);
+  if (/988/.test(line)) continue; // crisis help is always allowed
+  assert.ok(!BANNED.some((re) => re.test(line)), 'guardrail: ' + line);
+ }
+ void F;
+});
+
+test('floor policy allows the stage streams and queue sync, nothing else new', () => {
+ const p = sitePagePolicy('/casino-floor/index.html');
+ assert.match(p, /connect-src 'self' https:/);
+ assert.match(p, /media-src 'self' blob: https:/);
+ assert.match(p, /frame-src https:\/\/www\.youtube-nocookie\.com/);
+ assert.match(p, /object-src 'none'/);
+ assert.doesNotMatch(p, /unsafe-eval/);
+ const html = readFileSync('axiom0-casino/floor/index.html', 'utf8');
+ assert.ok(html.includes("connect-src 'self' https:"));
+});
+
+test('the build ships the Oracle world modules, bloom and HLS', () => {
+ const {out} = buildCasino();
+ for (const f of ['walk.js', 'kc-world.js', 'casino-hall.js', 'sanctum.js', 'amphitheater.js', 'oracle-audio.js', 'ezmerelda-oracle.js', 'stage-queue.js', 'presence.js', 'postfx.js', 'hls.js'])
+  assert.ok(existsSync(join(out, 'casino-floor', f)), f);
+ const fx = readFileSync(join(out, 'casino-floor', 'postfx.js'), 'utf8');
+ assert.ok(fx.includes('./three.module.js') && !/from\s*"three"/.test(fx));
+ const walk = readFileSync(join(out, 'casino-floor', 'walk.js'), 'utf8');
+ assert.ok(walk.includes("TextureLoader().load('/media/rooms.webp'"));
+ assert.ok(walk.includes('ray.intersectObjects(portals)'));
+});
+
+test('presence hub relays only validated position, emotes and chat, and announces leaving', async () => {
+ const {WorldHub} = await import('./src/world.ts');
+ const mk = (peer) => { const s = {sent: [], att: peer, send(d) { this.sent.push(JSON.parse(d)); }, serializeAttachment(v) { this.att = v; }, deserializeAttachment() { return this.att; }}; return s; };
+ const a = mk({id: 'aaaa', name: 'A', color: '#ffcf6e', x: 0, y: 1.7, z: 0, yaw: 0, m: 'walk', lastPos: 0, lastChat: 0, lastEmote: 0});
+ const b = mk({id: 'bbbb', name: 'B', color: '#4ef2d2', x: 0, y: 1.7, z: 0, yaw: 0, m: 'walk', lastPos: 0, lastChat: 0, lastEmote: 0});
+ const hub = new WorldHub({acceptWebSocket() {}, getWebSockets: () => [a, b]});
+ hub.message(a, JSON.stringify({t: 'pos', x: 5, y: 1.7, z: -3, yaw: 1, m: 'walk'}));
+ assert.deepEqual(b.sent.at(-1), {t: 'pos', id: 'aaaa', x: 5, y: 1.7, z: -3, yaw: 1, m: 'walk'});
+ assert.equal(a.sent.length, 0);
+ hub.message(a, JSON.stringify({t: 'pos', x: 1e9, y: 0, z: 0, yaw: 0}));           // out of range: dropped
+ assert.equal(b.sent.length, 1);
+ hub.message(a, JSON.stringify({t: 'emote', e: 'wave'}));
+ hub.message(a, JSON.stringify({t: 'emote', e: 'rm -rf'}));
+ assert.deepEqual(b.sent.at(-1), {t: 'emote', id: 'aaaa', e: 'wave'});
+ hub.message(a, JSON.stringify({t: 'chat', text: 'hello <b>there</b>'}));
+ hub.message(a, JSON.stringify({t: 'chat', text: 'spam'}));                          // within 2 s: dropped
+ assert.equal(b.sent.filter((m) => m.t === 'chat').length, 1);
+ hub.message(a, JSON.stringify({t: 'hello', name: 'DJ Section8', color: '#00ff00'}));
+ assert.deepEqual(b.sent.at(-1), {t: 'name', id: 'aaaa', name: 'DJ Section8', color: '#00ff00'});
+ hub.message(a, 'x'.repeat(5000));                                                    // oversized: ignored
+ hub.close(a);
+ assert.deepEqual(b.sent.at(-1), {t: 'leave', id: 'aaaa'});
+});

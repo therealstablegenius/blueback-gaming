@@ -1,4 +1,5 @@
 import {Casino} from './casino.ts';
+import {StageQueue,StageFault,readStageBody} from './stage.ts';
 import {RELEASE,NODE_SCHEMA,telemetryValid} from './fleet.ts';
 import {DEFAULT_SETTINGS,validateSettings} from './settings.ts';
 import {RULES,MATH,spin,rulesHash,sha256,freshSeed,fromHex,PROGRESSIVE_POLICY,hex} from './slot-engine.ts';
@@ -33,7 +34,7 @@ export const SECURITY={'Cache-Control':'no-store','X-Content-Type-Options':'nosn
 function reply(data:any,status=200,headers:Record<string,string>={}){return new Response(JSON.stringify(data),{status,headers:{...SECURITY,'Content-Type':'application/json; charset=utf-8',...headers}});}
 
 export class MachineCore{
- db:Store; adminKey:string|undefined; oracle:OracleConfig; oracleAccount:string; casino:Casino;
+ db:Store; adminKey:string|undefined; oracle:OracleConfig; oracleAccount:string; casino:Casino; stage:StageQueue;
  constructor(db:Store,adminKey?:string,oracle:OracleConfig={}){
   this.db=db;this.adminKey=typeof adminKey==='string'&&adminKey.length>=32?adminKey:undefined;
   this.oracleAccount=oracle.account||ORACLE_ACCOUNT;
@@ -71,6 +72,7 @@ export class MachineCore{
   for(const statement of [...schema,...NODE_SCHEMA])this.db.exec(statement);
   this.db.exec('INSERT OR IGNORE INTO machine_funds VALUES(1,0,?,0,0,0)',INITIAL_RESERVE);
   this.casino=new Casino(this.db,(bucket,max)=>this.limit(bucket,max));
+  this.stage=new StageQueue(this.db);
   this.db.tx(()=>{const initial=JSON.stringify(DEFAULT_SETTINGS),t=NOW();
    this.db.exec('INSERT OR IGNORE INTO cabinet_settings VALUES(1,1,?,?)',initial,t);
    this.db.exec('INSERT OR IGNORE INTO settings_journal SELECT revision,?,settings_json,changed FROM cabinet_settings WHERE revision=1','initial-settings');
@@ -295,6 +297,8 @@ export class MachineCore{
   const expected=await sha256(this.adminKey!),received=await sha256(raw);let mismatch=0;for(let i=0;i<expected.length;i++)mismatch|=expected.charCodeAt(i)^received.charCodeAt(i);ensure(mismatch===0,401,'Unauthorized');
   this.limit('admin',60);
   if(req.method==='POST'||req.method==='PUT')ensure(req.headers.get('origin')===new URL(req.url).origin,403,'Same-origin request required');
+  if(req.method==='GET'&&path==='/api/admin/stage/queue')return reply(this.stage.read());
+  if(req.method==='PUT'&&path==='/api/admin/stage/queue'){try{return reply(this.stage.write(await readStageBody(req),NOW()));}catch(e){if(e instanceof StageFault)return reply({error:e.message},(e as any).status||400);throw e;}}
   if(req.method==='GET'&&path==='/api/admin/fleet')return reply(this.fleet(new URL(req.url).searchParams.get('after')||''));
   if(req.method==='POST'&&path==='/api/admin/fleet/enroll')return await this.newNode(req);
   if(req.method==='POST'&&path==='/api/admin/fleet/command')return reply(this.fleetCommand(idem(req),await readBody(req)));
@@ -331,6 +335,7 @@ export class MachineCore{
    if(req.method==='GET'&&path==='/cabinet-settings')return reply(this.settings());
    if(req.method==='GET'&&path==='/progressive-display'){const f=this.one('SELECT progressive FROM machine_funds WHERE id=1');return reply({mode:MODE,poolHundredths:f.progressive,policy:PROGRESSIVE_POLICY,paused:this.settings().settings.paused});}
    if(req.method==='GET'&&path==='/health')return reply({ok:true,mode:MODE});
+   if(req.method==='GET'&&path==='/api/stage/queue'){const ip=req.headers.get('CF-Connecting-IP')||'local';this.limit('stage:'+await sha256(ip),90);return reply({...this.stage.read(),serverTime:NOW()});}
    if(req.method==='POST')ensure(req.headers.get('origin')===new URL(req.url).origin,403,'Same-origin request required');
    if(req.method==='POST'&&path==='/fleet/pair')return await this.pairNode(req);
    if(req.method==='POST'&&path==='/fleet/heartbeat')return await this.heartbeat(req);

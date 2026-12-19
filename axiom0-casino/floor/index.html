@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self'; img-src 'self' data:; media-src 'self'; frame-src https://www.youtube-nocookie.com https://kansascity.granicus.com; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://unpkg.com; style-src 'self'; img-src 'self' data:; media-src 'self' blob: https:; frame-src https://www.youtube-nocookie.com https://kansascity.granicus.com; connect-src 'self' https:; base-uri 'none'; form-action 'none'">
 <title>Blueback Gaming Casino — built on AXIOM0, the floor that proves itself</title>
 <meta name="description" content="Blueback Gaming Casino, a play-credits casino built on AXIOM0. Every spin is an evidence event, settlement gated by a signed verdict, witnessed by the Oracle. Not playing for cash.">
 <link rel="stylesheet" href="floor.css">
@@ -36,7 +36,7 @@
     <a class="room-tab" data-room="dominoes" href="#/dominoes">Dominoes</a>
     <a class="room-tab" data-room="tv" href="#/tv">TV Lounge</a>
     <a class="room-tab" data-room="studio" href="#/studio">ELI Studio</a>
-    <a class="room-tab" data-room="walk" href="#/walk">Walkthrough</a>
+    <a class="room-tab" data-room="walk" href="#/walk">The Oracle 3D</a>
   </nav>
 <section class="hallway" id="hallway" hidden aria-label="Hallway to the rooms">
   <div class="hallway-audio"><button id="hallSound">Sound</button> <button id="hallVoice">Voice</button> <button id="ez-hall">♥ Ez</button></div><a class="room-tab" href="/#rooms">All ten tables</a> <a class="room-tab" href="/cabinet?mode=classic">Play Classic 777</a><h2 class="hallway-title">Blueback Gaming Casino</h2>
@@ -63,7 +63,7 @@
     <a class="hallway-door" href="#/dominoes"><span class="door-name">Dominoes</span><span class="door-note">Double-six · Ezmerelda deals the trouble</span></a>
     <a class="hallway-door" href="#/tv"><span class="door-name">TV Lounge</span><span class="door-note">Blueback TV · Channel 2 default</span></a>
     <a class="hallway-door" href="#/studio"><span class="door-name">ELI Studio</span><span class="door-note">Recording studio · rack presence</span></a>
-    <a class="hallway-door" href="#/walk"><span class="door-name">Walkthrough</span><span class="door-note">First-person · three rooms, one floor</span></a>
+    <a class="hallway-door" href="#/walk"><span class="door-name">Walkthrough</span><span class="door-note">The Oracle · 3D Kansas City, every game</span></a>
   </div>
   <section class="premium-gallery" aria-labelledby="premium-title">
     <h2 id="premium-title">The game rooms</h2>
@@ -348,32 +348,89 @@
   </div>
 
   <div class="room" id="room-walk" hidden>
-  <section class="walk" aria-label="First-person walkthrough">
-    <div class="studio-marquee">
-      <span class="studio-brand">The Walkthrough</span>
-      <span class="studio-edition">Connected casino</span>
-    </div>
-    <p class="studio-intro">Walk the whole house: marble foyer, Casino Floor, TV Lounge, ELI Studio, the Table Pit and the Blueback Bar. On desktop, click the view for pointer lock and use WASD. On phone, drag to look and use the move buttons. Howard deals, Ezmerelda hosts, the Oracle watches from the rafters. Aim at a game portal or a table where Howard is dealing and press E (or tap it). Walk up to Ezmerelda and she checks on you. Hold Shift to walk faster.</p>
+  <section class="walk oracle-world" aria-label="The Oracle — Blueback's 3D Kansas City">
     <div class="walk-stage" id="walkStage">
       <div class="walk-crosshair" aria-hidden="true"></div>
-      <p class="walk-hint" id="walkHint">Tap a room tab any time to jump straight there.</p>
+      <div class="ow-top">
+        <div class="ow-left"><a class="ow-btn ow-leave" id="owLeave" href="#/hallway">← Leave</a><span class="ow-online" id="owOnline" role="status">○ offline</span></div>
+        <div class="ow-title"><strong>THE ORACLE</strong><span>Kansas City · Blueback</span><small id="owTelemetry" aria-hidden="true">— FPS</small></div>
+        <div class="ow-tools">
+          <button type="button" class="ow-btn" id="owSound" aria-pressed="false">Sound off</button>
+          <button type="button" class="ow-btn" id="owView" aria-pressed="false">Walk mode</button>
+          <button type="button" class="ow-btn" id="owHelp" aria-expanded="false" aria-controls="owHelpPanel">Help</button>
+        </div>
+      </div>
+      <p class="ow-reading" id="owReading" aria-live="polite" hidden></p>
+      <p class="ow-hunt" id="owHunt" role="status"></p>
+      <p class="walk-hint" id="walkHint">Loading the city…</p>
+      <div class="walk-controls" role="group" aria-label="Walk controls">
+        <button type="button" data-move="left" aria-label="Move left">◀</button>
+        <button type="button" data-move="forward" aria-label="Move forward">▲</button>
+        <button type="button" data-move="back" aria-label="Move back">▼</button>
+        <button type="button" data-move="right" aria-label="Move right">▶</button>
+      </div>
+      <div class="ow-bottom">
+        <form class="ow-ask" id="owAsk" autocomplete="off">
+          <button type="button" class="ow-btn ow-mode" id="owAskMode" aria-pressed="false" title="Switch between asking the Oracle and talking to other visitors">Oracle</button>
+          <label class="ow-sr" for="owQuestion" id="owAskLabel">Ask the Oracle</label>
+          <input id="owQuestion" maxlength="160" placeholder="Ask the Oracle… Ezmerelda will read it">
+          <button type="submit" class="ow-btn ow-gold">Ask</button>
+        </form>
+        <div class="ow-actions">
+          <button type="button" id="walkEnter" class="ow-btn ow-cyan">Enter portal</button>
+          <button type="button" class="ow-btn" id="owDecks" aria-expanded="false" aria-controls="owDecksPanel">Spin the decks</button>
+          <button type="button" class="ow-btn" id="owHuntBtn">Data hunt</button>
+        </div>
+        <div class="ow-emotes" role="group" aria-label="Emotes everyone can see">
+          <button type="button" class="ow-btn" data-emote="wave" aria-label="Wave">👋</button>
+          <button type="button" class="ow-btn" data-emote="dance" aria-label="Dance">💃</button>
+          <button type="button" class="ow-btn" data-emote="cheer" aria-label="Cheer">🙌</button>
+          <button type="button" class="ow-btn" data-emote="clap" aria-label="Clap">👏</button>
+          <button type="button" class="ow-btn" data-emote="bow" aria-label="Bow">🙇</button>
+        </div>
+        <div class="walk-jumps" role="group" aria-label="Go to">
+          <button type="button" data-jump="sanctum">Sanctum</button>
+          <button type="button" data-jump="hall">Casino hall</button>
+          <button type="button" data-jump="stage">Sankofa stage</button>
+          <button type="button" data-jump="vine">18th &amp; Vine</button>
+          <button type="button" data-jump="river">Riverfront</button>
+          <button type="button" data-jump="portals">Portal ring</button>
+          <button type="button" data-jump="skyline">Skyline</button>
+        </div>
+      </div>
+      <div class="ow-panel ow-decks" id="owDecksPanel" hidden>
+        <strong>HOWARD’S DECKS</strong>
+        <div class="ow-row">
+          <button type="button" class="ow-btn" data-track="vine" aria-pressed="false">18th &amp; Vine Swing</button>
+          <button type="button" class="ow-btn" data-track="paseo" aria-pressed="false">Paseo Boom Bap</button>
+          <button type="button" class="ow-btn" data-track="westport" aria-pressed="false">Westport After Dark</button>
+          <button type="button" class="ow-btn" data-track="river" aria-pressed="false">River Drift</button>
+        </div>
+        <label>Filter <input type="range" id="owFilter" min="0" max="100" value="100"></label>
+        <label>Echo <input type="range" id="owEcho" min="0" max="100" value="0"></label>
+        <label>Tempo <input type="range" id="owTempo" min="0" max="100" value="50"></label>
+        <div class="ow-row">
+          <button type="button" class="ow-btn ow-gold" id="owDrop">Bass drop</button>
+          <button type="button" class="ow-btn" id="owScratch">Scratch</button>
+          <button type="button" class="ow-btn" id="owDeckStop">Stop</button>
+        </div>
+      </div>
+      <div class="ow-panel ow-help" id="owHelpPanel" hidden>
+        <strong>HOW TO PLAY</strong>
+        <div class="ow-row"><label class="ow-namefield">Your name <input id="owName" maxlength="20" autocomplete="off"></label><button type="button" class="ow-btn ow-gold" id="owNameSave">Save</button></div>
+        <p><b>Other visitors:</b> everyone in the world sees each other. Use the emotes, or switch the box below to <b>Say</b> to talk. Tap a visitor to mute them on your screen. Only your chosen name, colour and position are shared, and nothing is kept.</p>
+        <p><b>Look around:</b> drag to orbit, scroll or pinch to zoom, right-drag to pan. <b>Walk mode:</b> click the view, then WASD and the mouse (Shift runs). On a phone, drag to look and hold the arrows.</p>
+        <p><b>Portals:</b> the spinning records around the city are doors to every game. Aim or tap, then Enter. The Blueback Casino hall stands on the west side — walk through its gold doorway.</p>
+        <p><b>The Oracle:</b> type a question below. Howard drops a gold disk; Ezmerelda reads the answer. For fun, not advice.</p>
+        <p><b>Decks:</b> spin one of Howard’s four records and ride the filter, echo and tempo — the grid, towers and halo move with you.</p>
+        <p><b>Data hunt:</b> twelve gold disks float over the grid. Collect them and bring them to a fountain. Practice points only. Toss a coin into River Market or 18th &amp; Vine to isolate the stage’s rhythm or vocals.</p>
+        <p><b>Stage:</b> the Sankofa Amphitheater plays the admin queue. Admins press Shift + A. <button type="button" class="ow-btn" id="owAdminBtn">Open stage controller</button></p>
+        <nav class="premium-footer" aria-label="Game room shortcuts">
+          <a href="/room?game=slots">Slots</a><a href="/#rooms">Card games</a><a href="/room?game=craps">Craps</a><a href="/room?game=dominoes">Dominoes</a>
+        </nav>
+      </div>
+      <div class="ow-flash" id="owFlash" aria-hidden="true"></div>
     </div>
-    <div class="walk-controls" role="group" aria-label="Walk controls">
-      <button type="button" data-move="left" aria-label="Move left">◀</button>
-      <button type="button" data-move="forward" aria-label="Move forward">▲</button>
-      <button type="button" data-move="back" aria-label="Move back">▼</button>
-      <button type="button" data-move="right" aria-label="Move right">▶</button>
-    </div>
-    <div class="walk-jumps" role="group" aria-label="Jump to an area">
-      <button type="button" data-jump="foyer">Foyer</button>
-      <button type="button" data-jump="floor">Casino floor</button>
-      <button type="button" data-jump="pit">Table pit</button>
-      <button type="button" data-jump="bar">Blueback Bar</button>
-    </div>
-    <button type="button" id="walkEnter" class="premium-enter">Enter aimed room</button>
-    <nav class="premium-footer" aria-label="Game room shortcuts">
-      <a href="/room?game=slots">Slots</a><a href="/#rooms">Card games</a><a href="/room?game=craps">Craps</a><a href="/room?game=dominoes">Dominoes</a>
-    </nav>
   </section>
   </div>
 

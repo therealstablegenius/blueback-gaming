@@ -144,7 +144,7 @@ test('floor page: CSP, viewport, honest labels, no innerHTML', () => {
   const js = fs.readFileSync(path.join(__dirname, '..', 'floor', 'floor.js'), 'utf8');
   const css = fs.readFileSync(path.join(__dirname, '..', 'floor', 'floor.css'), 'utf8');
   assert.match(html, /Content-Security-Policy/);
-  assert.match(html, /connect-src 'none'/);
+  assert.match(html, /connect-src 'self' https:/); // stage queue sync + stage streams
   assert.match(html, /name="viewport" content="width=device-width, initial-scale=1/);
   assert.match(html, /Play credits only/);
   assert.match(html, /Not playing for cash/);
@@ -171,7 +171,7 @@ test('Blueback TV casino edition: verified sources, custom controls, honest pend
   const css = fs.readFileSync(path.join(__dirname, '..', 'floor', 'floor.css'), 'utf8');
   // CSP admits exactly the two verified frame sources, nothing else.
   assert.match(html, /frame-src https:\/\/www\.youtube-nocookie\.com https:\/\/kansascity\.granicus\.com/);
-  assert.match(html, /connect-src 'none'/);
+  assert.match(html, /connect-src 'self' https:/); // stage queue sync + stage streams
   // Verified sources only: Fountain City live channel, Granicus clips, movie picks.
   assert.match(tv, /UCYYgwhGr1HSqRi_h5uPF2Kg/);
   assert.match(tv, /kansascity\.granicus\.com\/player\/clip\/14624/);

@@ -3,8 +3,9 @@ import {MachineCore,SECURITY} from './machine.ts';
 import {siteAssetPath,sitePagePolicy,assetCacheControl} from './site-assets.ts';
 import {readTenants,readTenantSecrets,tenantForHost,tenantObjectName,tenantOracleAccount} from './tenancy.ts';
 import {hostSelector} from './ezmerelda.ts';
+import {WorldHub} from './world.ts';
 type Env={OLLAMA?:Fetcher,OLLAMA_MODEL?:string,ASSETS:Fetcher,MACHINE:DurableObjectNamespace<Machine>,MODE:string,SAAS_REQUIRED?:string,TENANT_HOSTS?:string,TENANT_SECRETS?:string,ADMIN_API_KEY?:string,ORACLE_READ_KEY?:string,ORACLE_SIGNING_KEY?:string,ORACLE_PEER_WALLET_ADDRESS?:string};
-const ROUTES=new Set(['/health','/cabinet-settings','/progressive-display','/demo/session','/balance','/game-rules','/machine-math','/activity','/payouts','/fairness/commitment','/spin','/demo/deposit','/request-payout','/create-checkout-session','/webhook','/deposit','/live/payout','/api/oracle/events','/api/oracle/heartbeat','/api/admin/audit','/api/admin/sweep-rake','/api/admin/settings','/api/admin/status','/api/admin/fleet','/api/admin/fleet/enroll','/api/admin/fleet/command','/api/admin/fleet/report','/fleet/pair','/fleet/heartbeat']);
+const ROUTES=new Set(['/health','/cabinet-settings','/progressive-display','/demo/session','/balance','/game-rules','/machine-math','/activity','/payouts','/fairness/commitment','/spin','/demo/deposit','/request-payout','/create-checkout-session','/webhook','/deposit','/live/payout','/api/oracle/events','/api/oracle/heartbeat','/api/admin/audit','/api/admin/sweep-rake','/api/admin/settings','/api/admin/status','/api/admin/fleet','/api/admin/fleet/enroll','/api/admin/fleet/command','/api/admin/fleet/report','/fleet/pair','/fleet/heartbeat','/api/stage/queue','/api/admin/stage/queue','/world/ws']);
 export class Machine extends DurableObject<Env>{
  core:MachineCore;
  host?:string;
@@ -26,10 +27,17 @@ export class Machine extends DurableObject<Env>{
  }
  async fetch(request:Request){
   if(this.host&&new URL(request.url).hostname!==this.host)return new Response('Unknown tenant',{status:421});
+  // Oracle world presence: visitors see each other (WebSocket, hibernation API).
+  if(new URL(request.url).pathname==='/world/ws')return this.world().accept(request);
   const response=await this.core.fetch(request);
   if(this.core.pending()&&!await this.ctx.storage.getAlarm())await this.ctx.storage.setAlarm(Date.now()+5000);
   return response;
  }
+ hub?:WorldHub;
+ world(){return this.hub??=new WorldHub(this.ctx as any);}
+ async webSocketMessage(ws:WebSocket,message:string|ArrayBuffer){this.world().message(ws,message);}
+ async webSocketClose(ws:WebSocket){this.world().close(ws);}
+ async webSocketError(ws:WebSocket){this.world().close(ws);}
  async alarm(){this.core.settleDue();if(this.core.pending())await this.ctx.storage.setAlarm(Date.now()+5000);}
 }
 export default {
