@@ -932,3 +932,7 @@ body[data-room="walk"][data-view="room"] .walk-stage {
 .ow-bottom { box-sizing: border-box; }
 .ow-bottom > * { max-width: 100%; box-sizing: border-box; }
 .ow-ask > button { flex: none; }
+
+.ow-admin textarea { width: 100%; box-sizing: border-box; min-height: 84px; border-radius: 10px; border: 1px solid rgba(214, 170, 80, .55); background: #0d0b12; color: #fff3d6; padding: 8px 10px; font: inherit; font-size: .8rem; }
+.ow-admin fieldset > input { width: 100%; box-sizing: border-box; }
+.ow-admin input[type="checkbox"] { appearance: auto; -webkit-appearance: checkbox; flex: none; min-height: 0; width: 18px; height: 18px; padding: 0; accent-color: #f3c862; }

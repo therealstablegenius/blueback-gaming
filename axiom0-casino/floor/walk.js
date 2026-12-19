@@ -197,12 +197,14 @@ function setSound(on) {
 let lastKey = '';
 function syncStage(force = false) {
   const s = stageState(); if (!s || !amph) return;
-  const np = s.nowPlaying, track = np && s.queue.find((t) => t.id === np.id);
-  const key = track ? track.id + '@' + np.startedAt + '|' + trackUrl(track) : 'none';
+  const np = s.nowPlaying;
+  // Nothing picked by the admin: the stage stays on air with the first playable item (KCMO Channel 2 by default).
+  const track = np ? s.queue.find((t) => t.id === np.id) : s.queue.find((t) => trackUrl(t));
+  const key = track ? track.id + '@' + (np ? np.startedAt : 'air') + '|' + trackUrl(track) : 'none';
   if (key === lastKey && !force) return;
   const isNew = key !== lastKey; lastKey = key;
   if (!track) { amph.play(null); return; }
-  amph.play({ ...track, url: trackUrl(track) }, { at: stageOffset(), rotate: s.autoRotate });
+  amph.play({ ...track, url: trackUrl(track) }, { at: np ? stageOffset() : 0, rotate: s.autoRotate });
   if (isNew) {
     sanctum.perform({ title: 'NOW SPINNING', text: '', onDrop: () => { audio.drop(); world.u.uWaveT.value = clock.elapsedTime; world.u.uWaveC.value.set(0, 66); } });
     sanctum.nowSpinning(track.artist, track.title);

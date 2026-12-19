@@ -15,8 +15,20 @@ const GENESIS: [string, string, number, string][] = [
 export type StageTrack = {id: string; title: string; artist: string; genre: string; url: string; bpm: number; energy: string; category: string};
 export type StageState = {queue: StageTrack[]; loop: boolean; autoRotate: boolean; nowPlaying: {id: string; startedAt: number} | null};
 
+// Live & Local: the same sources the TV Lounge already plays. Mirrors axiom0-casino/floor/stage-presets.js
+// (the admin panel's copy); test-oracle-world.mjs fails if the two ever differ.
+export const LIVE_LOCAL: StageTrack[] = [
+ {id: 'live-kcmo-2', title: 'Fountain City TV — Channel 2 LIVE', artist: 'City of Kansas City, MO', genre: 'Civic', url: 'https://www.youtube.com/channel/UCYYgwhGr1HSqRi_h5uPF2Kg/live', bpm: 90, energy: 'ambient', category: 'Live & Local'},
+ {id: 'kc-granicus-14624', title: 'Finance, Governance & Public Safety Committee', artist: 'KCMO City Council', genre: 'Civic', url: 'https://kansascity.granicus.com/player/clip/14624', bpm: 90, energy: 'ambient', category: 'KC Council & Committees'},
+ {id: 'kc-granicus-14617', title: 'Finance, Governance & Public Safety Committee', artist: 'KCMO City Council', genre: 'Civic', url: 'https://kansascity.granicus.com/player/clip/14617', bpm: 90, energy: 'ambient', category: 'KC Council & Committees'},
+ {id: 'kc-granicus-14613', title: 'Budget Hearing — Mar 5, 2026', artist: 'KCMO City Council', genre: 'Civic', url: 'https://kansascity.granicus.com/player/clip/14613', bpm: 90, energy: 'ambient', category: 'KC Council & Committees'},
+ {id: 'kc-granicus-14611', title: 'Budget Hearing — Feb 25, 2026', artist: 'KCMO City Council', genre: 'Civic', url: 'https://kansascity.granicus.com/player/clip/14611', bpm: 90, energy: 'ambient', category: 'KC Council & Committees'},
+ {id: 'bbtv-kc-bomber', title: 'Kansas City Bomber', artist: "Howard's pick", genre: 'Film', url: 'https://www.youtube.com/watch?v=D3kGIiRRE-s', bpm: 100, energy: 'groove', category: 'Blueback TV Picks'},
+ {id: 'bbtv-kc-confidential', title: 'Kansas City Confidential (1952)', artist: "Howard's pick", genre: 'Film', url: 'https://www.youtube.com/watch?v=61nbSaU7ufc', bpm: 90, energy: 'jazz', category: 'Blueback TV Picks'},
+];
+
 export function genesisState(): StageState {
- return {queue: GENESIS.map(([artist, genre, bpm, energy], i) => ({id: 'genesis-' + (i + 1), title: 'Add official video link', artist, genre, url: '', bpm, energy, category: 'Genesis Rotation'})),
+ return {queue: [...LIVE_LOCAL.map((t) => ({...t})), ...GENESIS.map(([artist, genre, bpm, energy], i) => ({id: 'genesis-' + (i + 1), title: 'Add official video link', artist, genre, url: '', bpm, energy, category: 'Genesis Rotation'}))],
   loop: true, autoRotate: true, nowPlaying: null};
 }
 

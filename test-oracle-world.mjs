@@ -13,8 +13,9 @@ test('Genesis Rotation is seeded with every band and no invented links', () => {
  const g = genesisState();
  const bands = ['System of a Down', 'Scars on Broadway', 'Maximum the Hormone', 'Vampires on Tomato Juice', 'Manapart', 'Mr. Bungle',
   'Dog Fashion Disco', 'Tardigrade Inferno', 'Twelve Foot Ninja', 'Rage Against the Machine', 'Serj Tankian', 'Fair to Midland'];
- assert.deepEqual(g.queue.map((t) => t.artist), bands);
- assert.ok(g.queue.every((t) => t.url === '' && t.category === 'Genesis Rotation'));
+ const genesis = g.queue.filter((t) => t.category === 'Genesis Rotation');
+ assert.deepEqual(genesis.map((t) => t.artist), bands);
+ assert.ok(genesis.every((t) => t.url === ''));
 });
 
 test('stage queue accepts https links only and validates every field', () => {
@@ -110,4 +111,23 @@ test('presence hub relays only validated position, emotes and chat, and announce
  hub.message(a, 'x'.repeat(5000));                                                    // oversized: ignored
  hub.close(a);
  assert.deepEqual(b.sent.at(-1), {t: 'leave', id: 'aaaa'});
+});
+
+test('Live & Local presets are the TV Lounge sources: KCMO Channel 2 first', () => {
+ const g = genesisState(), tv = readFileSync('axiom0-casino/floor/tv.js', 'utf8');
+ assert.equal(g.queue[0].id, 'live-kcmo-2');
+ assert.match(g.queue[0].url, /youtube\.com\/channel\/UCYYgwhGr1HSqRi_h5uPF2Kg\/live$/);
+ assert.ok(tv.includes('UCYYgwhGr1HSqRi_h5uPF2Kg'));
+ for (const t of g.queue.filter((x) => x.url)) {
+  const ref = t.url.match(/clip\/(\d+)|v=([\w-]+)|channel\/([\w-]+)/); assert.ok(ref, t.url);
+  assert.ok(tv.includes(ref[1] || ref[2] || ref[3]), 'not a TV Lounge source: ' + t.url);
+ }
+ assert.ok(validateStage({queue: g.queue, loop: true, autoRotate: true, playNow: 'live-kcmo-2'}, 1));
+});
+
+test('server and admin-panel preset lists are identical', async () => {
+ const {LIVE_LOCAL} = await import('./src/stage.ts');
+ const js = readFileSync('axiom0-casino/floor/stage-presets.js', 'utf8');
+ const browser = new Function(js.replace('export const LIVE_LOCAL =', 'return'))();
+ assert.deepEqual(JSON.parse(JSON.stringify(browser)), JSON.parse(JSON.stringify(LIVE_LOCAL)));
 });

@@ -34,9 +34,22 @@ export function youTubeId(url) {
   } catch { /* not a URL */ }
   return null;
 }
+// A YouTube channel's live stream: /channel/ID/live or /embed/live_stream?channel=ID.
+export function youTubeLiveChannel(url) {
+  try {
+    const u = new URL(url);
+    if (!/(^|\.)youtube(-nocookie)?\.com$/.test(u.hostname)) return null;
+    const m = u.pathname.match(/^\/channel\/(UC[\w-]{20,})\/live\/?$/); if (m) return m[1];
+    if (/\/embed\/live_stream/.test(u.pathname) && /^UC[\w-]{20,}$/.test(u.searchParams.get('channel') || '')) return u.searchParams.get('channel');
+  } catch { /* not a URL */ }
+  return null;
+}
+// Kansas City's Granicus meeting player (already allowed for the TV Lounge).
+export function granicusUrl(url) { try { const u = new URL(url); return u.protocol === 'https:' && u.hostname === 'kansascity.granicus.com' ? u.toString() : null; } catch { return null; } }
 export function mediaKind(url) {
   if (!url) return 'none';
-  if (youTubeId(url)) return 'youtube';
+  if (youTubeLiveChannel(url) || youTubeId(url)) return 'youtube';
+  if (granicusUrl(url)) return 'embed';
   if (/^blob:/.test(url)) return 'file';
   if (/\.m3u8(\?|#|$)/i.test(url)) return 'hls';
   if (/\.(mp4|webm|m4v|mov|ogv)(\?|#|$)/i.test(url)) return 'video';
@@ -188,6 +201,7 @@ export function buildAmphitheater(parent, audio, { LOW, cssLayer }) {
     const kind = mediaKind(track.url);
     drawIdle(0, track, kind === 'none' ? 'Link needed — paste one in the admin queue' : 'Loading…');
     if (kind === 'youtube') return playYouTube(track, at);
+    if (kind === 'embed') { const r = playYouTube(track, at, 'embed'); audio.beat.start = performance.now() / 1000 - (at || 0); return r; }
     if (kind === 'none' || kind === 'unknown') { audio.setBeat({ bpm: track.bpm, energy: track.energy }); audio.beat.playing = true; audio.beat.start = performance.now() / 1000 - at; return; }
     const startVideo = () => {
       video.currentTime = at || 0;
@@ -214,10 +228,11 @@ export function buildAmphitheater(parent, audio, { LOW, cssLayer }) {
     startVideo();
   }
 
-  function playYouTube(track, at) {
-    const id = youTubeId(track.url);
+  function playYouTube(track, at, kindOverride) {
+    const live = youTubeLiveChannel(track.url), id = live ? null : youTubeId(track.url);
     const iframe = document.createElement('iframe');
-    iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&mute=${soundOn ? 0 : 1}&playsinline=1&enablejsapi=1&rel=0&modestbranding=1&start=${Math.floor(at || 0)}&origin=${encodeURIComponent(location.origin)}`;
+    if (kindOverride === 'embed') { iframe.src = granicusUrl(track.url); }
+    else iframe.src = (live ? `https://www.youtube-nocookie.com/embed/live_stream?channel=${encodeURIComponent(live)}&` : `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?`) + `autoplay=1&mute=${soundOn ? 0 : 1}&playsinline=1&enablejsapi=1&rel=0&modestbranding=1&start=${Math.floor(at || 0)}&origin=${encodeURIComponent(location.origin)}`;
     iframe.allow = 'autoplay; encrypted-media; picture-in-picture';
     iframe.title = `${track.artist || ''} — ${track.title || ''}`;
     iframe.width = '960'; iframe.height = '540'; iframe.style.border = '0'; iframe.style.background = '#000';
@@ -231,7 +246,7 @@ export function buildAmphitheater(parent, audio, { LOW, cssLayer }) {
       cssLayer.scene.add(cssObj);
     }
     screenMats.forEach((m, k) => { m.map = idleTex; m.needsUpdate = true; });
-    drawIdle(0, track, 'Playing on the centre screen');
+    drawIdle(0, track, kindOverride === 'embed' ? 'City meeting on the centre screen' : (live ? 'LIVE on the centre screen' : 'Playing on the centre screen'));
   }
   // YouTube posts its state back; keep the beat engine locked to its clock.
   window.addEventListener('message', (ev) => {
@@ -268,7 +283,7 @@ export function buildAmphitheater(parent, audio, { LOW, cssLayer }) {
     });
     stageLight.intensity = 80 + sig.level * 260;
     // Idle screens animate at ~12 fps when nothing streams to them.
-    if (screenMats[0].map === idleTex && t - lastScreenRefresh > .08) { lastScreenRefresh = t; drawIdle(t, current, current && mediaKind(current.url) === 'youtube' ? 'Playing on the centre screen' : (current && !current.url ? 'Link needed — paste one in the admin queue' : '')); }
+    if (screenMats[0].map === idleTex && t - lastScreenRefresh > .08) { lastScreenRefresh = t; drawIdle(t, current, current && ['youtube', 'embed'].includes(mediaKind(current.url)) ? 'On the centre screen' : (current && !current.url ? 'Link needed — paste one in the admin queue' : '')); }
     // Spatial mix for Path A: louder near the stage, warm low-pass by the Sanctum or inside the hall.
     if (stageFilter && audio.ctx) {
       const f = insideHall ? 520 : (nearSanctum < 40 ? 420 + Math.pow(Math.max(0, nearSanctum - 6) / 34, 2) * 19000 : 20000);
@@ -280,7 +295,7 @@ export function buildAmphitheater(parent, audio, { LOW, cssLayer }) {
       const d = Math.hypot(camLocal.x, camLocal.z + 2);
       const vol = Math.round(Math.max(6, Math.min(100, 100 * 16 / Math.max(16, d))) * (insideHall ? .35 : 1));
       if (Math.abs(vol - (yt.__vol || 0)) > 3) { yt.__vol = vol; ytCommand('setVolume', [vol]); }
-      if (audio.beat.playing) { audio.beat.time = ytTime + (performance.now() - ytLastMsg) / 1000; }
+      if (audio.beat.playing) { audio.beat.time = audio.beat.start != null ? performance.now() / 1000 - audio.beat.start : ytTime + (performance.now() - ytLastMsg) / 1000; }
       if (cssObj) { const cr = gimbals[1].cradle; cr.updateWorldMatrix(true, false); cssObj.position.copy(cr.localToWorld(new THREE.Vector3(0, 0, .14))); cr.getWorldQuaternion(cssObj.quaternion); }
       // Hide the iframe when the screen is behind the camera or far away.
       if (cssObj) { const wp = gimbals[1].scr.getWorldPosition(new THREE.Vector3()); const v = wp.clone().sub(cam.position); const fwd = new THREE.Vector3(); cam.getWorldDirection(fwd); cssObj.element.style.display = (v.length() < 170 && v.dot(fwd) > 0) ? '' : 'none'; }

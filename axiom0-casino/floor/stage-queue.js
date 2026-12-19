@@ -10,6 +10,7 @@
  * Local video files play only in the browser that picked them (never uploaded).
  */
 import { mediaKind } from './amphitheater.js';
+import { LIVE_LOCAL } from './stage-presets.js';
 
 const ENERGY = ['chaos', 'thrash', 'heavy', 'groove', 'jazz', 'ambient'];
 const LS = 'bb-stage-local', KEYS = 'bb-stage-key';
@@ -114,12 +115,18 @@ export function mountAdmin(container, { onLocalFile } = {}) {
   const rotate = h('input', { type: 'checkbox', 'aria-label': 'Auto-rotate screens' });
   const stopBtn = h('button', { type: 'button', class: 'ow-btn' }, 'Stop stage');
   const list = h('ol', { class: 'ow-queue', 'aria-label': 'Stage queue' });
+  const bulk = h('textarea', { rows: 4, placeholder: 'https://www.youtube.com/channel/UC…/live | City of Kansas City | Channel 2 LIVE\nhttps://www.youtube.com/watch?v=… | System of a Down | Official video | 120 | chaos', 'aria-label': 'Links to add, one per line' });
+  const bulkBtn = h('button', { type: 'button', class: 'ow-btn ow-gold' }, 'Add all to queue');
+  const presetBtn = h('button', { type: 'button', class: 'ow-btn' }, 'Restore Live & Local (Channel 2, council, TV picks)');
   const close = h('button', { type: 'button', class: 'ow-btn ow-close', 'aria-label': 'Close admin' }, '×');
   el.append(
     h('header', {}, h('strong', {}, 'ADMIN STAGE CONTROLLER'), close),
     h('div', { class: 'ow-row' }, keyInput, keyBtn, localBtn), status,
     h('fieldset', {}, h('legend', {}, 'Add a track'), url, h('label', { class: 'ow-file' }, 'or a local file (this browser only) ', file),
       h('div', { class: 'ow-row' }, title, artist), h('div', { class: 'ow-row' }, genre, category), h('div', { class: 'ow-row' }, h('label', {}, 'BPM ', bpm), h('label', {}, 'Energy ', energy), add)),
+    h('fieldset', {}, h('legend', {}, 'Load a whole list'), bulk,
+      h('p', { class: 'ow-fine' }, 'One per line:  link | artist | title | BPM | energy   (only the link is required). YouTube videos and live channels (youtube.com/channel/…/live), MP4, WebM, M3U8 and kansascity.granicus.com players all work.'),
+      h('div', { class: 'ow-row' }, bulkBtn, presetBtn)),
     h('div', { class: 'ow-row ow-toggles' }, h('label', {}, loop, ' Loop queue'), h('label', {}, rotate, ' Auto-rotate screens'), stopBtn),
     list,
     h('p', { class: 'ow-fine' }, 'YouTube plays on the centre screen; MP4/HLS plays on all three and drives the world from its real audio when the host allows it. Drag to reorder, or use ↑ ↓.'));
@@ -147,6 +154,22 @@ export function mountAdmin(container, { onLocalFile } = {}) {
     next.queue.push({ id, title: title.value.trim() || 'Untitled', artist: artist.value.trim() || 'Unknown artist', genre: genre.value.trim(), url: link, bpm: Math.max(40, Math.min(260, +bpm.value || 120)), energy: energy.value, category: category.value.trim() });
     url.value = ''; title.value = ''; artist.value = ''; genre.value = ''; file.value = '';
     save(next);
+  });
+  bulkBtn.addEventListener('click', () => {
+    const next = editable(); let added = 0, skipped = 0;
+    for (const raw of bulk.value.split(/\n+/)) {
+      const [link, a, t, b, e] = raw.split('|').map((x) => (x || '').trim()); if (!link) continue;
+      if (mediaKind(link) === 'unknown' || mediaKind(link) === 'none' || next.queue.length >= 80) { skipped++; continue; }
+      next.queue.push({ id: uid(), title: t || 'Untitled', artist: a || 'Unknown artist', genre: '', url: link, bpm: Math.max(40, Math.min(260, +b || 120)), energy: ENERGY.includes(e) ? e : 'groove', category: '' }); added++;
+    }
+    if (!added) { say(skipped ? 'None of those links are YouTube, MP4/WebM/M3U8 or Granicus links.' : 'Paste at least one link.'); return; }
+    bulk.value = ''; save(next).then(() => { if (skipped) say(`Added ${added}; skipped ${skipped} link${skipped > 1 ? 's' : ''} that would not play.`); });
+  });
+  presetBtn.addEventListener('click', () => {
+    const next = editable(); const have = new Set(next.queue.map((t) => t.id));
+    const add = LIVE_LOCAL.filter((t) => !have.has(t.id)).map((t) => ({ ...t }));
+    if (!add.length) { say('Live & Local is already in the queue.'); return; }
+    next.queue.unshift(...add); save(next);
   });
   loop.addEventListener('change', () => { const n = editable(); n.loop = loop.checked; save(n); });
   rotate.addEventListener('change', () => { const n = editable(); n.autoRotate = rotate.checked; save(n); });
