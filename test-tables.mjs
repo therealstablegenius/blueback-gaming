@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {GAMES,pokerScore,puntoBanco} from './src/table-games.ts';
+import {GAMES,pokerScore,puntoBanco,botAction,botCanAct} from './src/table-games.ts';
 import {MachineCore} from './src/machine.ts';
 import {openStore,localServer} from './local.mjs';
 test('poker kickers, wheel, full house and straight flush',()=>{
@@ -78,4 +78,48 @@ test('Ezmerelda accepts only a style choice and defaults locally on model errors
   }},'test-model');
   assert.equal(await select('poker'),expected)
  }
+});
+
+test('solo tables: the house takes seat two in all ten games, keeps its cards private and cannot sign in',async t=>{
+ t.mock.timers.enable({apis:['Date'],now:Date.now()});
+ const store=openStore(),server=localServer(new MachineCore(store));
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));
+ const base='http://127.0.0.1:'+server.address().port;let cookie='';
+ async function call(path,body,ok=true){
+  t.mock.timers.tick(3000);
+  const res=await fetch(base+'/casino/'+path,{method:body?'POST':'GET',headers:{Origin:base,'Content-Type':'application/json',Cookie:cookie},body:JSON.stringify(body)});
+  const data=await res.json();if(ok)assert.ok(res.ok,path+' '+data.error);
+  if(path==='register'&&res.ok)cookie=res.headers.get('set-cookie').split(';')[0];
+  return Object.assign(data,{http:res.status})
+ }
+ // Rebuild the seat-0 view into the shape the scripted player reads, so the test drives the real HTTP API.
+ function mine(v){const s={...v.state};
+  if(s.hand){s.hands={0:s.hand};s.discard=s.upcard==null?[]:[s.upcard];s.stock={length:s.stockCount||0}}
+  if(s.board&&s.game==='solitaire'){s.boards={0:{...s.board,stock:{length:s.board.stockCount}}}}
+  return s}
+ try{
+  await call('register',{username:'soloist',password:crypto.randomUUID()});
+  const house=await call('login',{username:'ezmerelda.house',password:'x'.repeat(16)},false);assert.equal(house.http,401);
+  const taken=await call('register',{username:'ezmerelda.house',password:crypto.randomUUID()},false);assert.equal(taken.http,409);
+  for(const game of GAMES){
+   let r=await call('rooms',{game,key:crypto.randomUUID(),solo:true});
+   assert.equal(r.solo,true);assert.equal(r.seat,0);assert.equal(r.players[1],'Ezmerelda’s House');assert.ok(['active','finished'].includes(r.status),game+' '+r.status);
+   if(['poker','baccarat','roulette'].includes(game))assert.deepEqual(r.state.locked,[false,true],game+' house commits first, blind');
+   let moves=0;const cap=game==='solitaire'?40:400;
+   while(r.status==='active'&&moves<cap){
+    const s=mine(r);
+    if(r.state.hands===undefined&&r.state.hand)assert.equal(r.state.hands,undefined,'house cards stay hidden');
+    let a=null;
+    if(game==='slots')a={type:'spin'};else if(botCanAct(s,0)||game==='solitaire')a=botAction(s,0);
+    if(!a)break;
+    const next=await call('rooms/'+r.id+'/action',{key:crypto.randomUUID(),version:r.version,action:a});
+    assert.ok(next.version>r.version);r=next;moves++;
+   }
+   if(game!=='solitaire'&&game!=='tunk')assert.equal(r.status,'finished',game+' should finish solo after '+moves+' moves');
+   if(game==='slots')assert.deepEqual(r.state.rounds,[5,5]);
+   if(game==='craps')assert.equal(r.state.rolls,30);
+  }
+  const bj=await call('rooms',{game:'blackjack',key:crypto.randomUUID(),solo:true});
+  if(bj.status==='active'){const left=await call('rooms/'+bj.id+'/leave',{});assert.equal(left.status,'finished');assert.equal(left.state.winner,1)}
+ }finally{server.close()}
 });

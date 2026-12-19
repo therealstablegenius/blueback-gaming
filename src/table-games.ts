@@ -186,3 +186,56 @@ function duel(s:any,p:number,a:any){
  }
  finish(s,s.scores[0]===s.scores[1]?null:s.scores[0]>s.scores[1]?0:1,(s.number===undefined?'':s.number+' · ')+s.result);
 }
+
+// ---- Solo play: the house seat --------------------------------------------
+// Plays any seat by the same rules engine and reads only what that seat may
+// see: its own hand or board, the upcard, the public board and melds. Plain
+// deterministic policy: no Ollama or Ezmerelda in this path, and no peeking.
+export const HOUSE_SEAT=1;
+function findMeld(h:number[]){
+ for(const r of new Set(h.map(rank))){const book=h.filter(c=>rank(c)===r);if(book.length>=3)return book.slice(0,4)}
+ for(let su=0;su<4;su++){const cards=h.filter(c=>suit(c)===su).sort((a,b)=>rank(a)-rank(b));let run:number[]=[];for(const c of cards){if(run.length&&rank(c)===rank(run.at(-1)!)+1)run.push(c);else{if(run.length>=3)return run;run=[c]}}if(run.length>=3)return run}
+ return null}
+const highest=(h:number[])=>h.reduce((bi,c,i)=>cardPoints(c)>cardPoints(h[bi])?i:bi,0);
+function solitaireMove(b:any){
+ const top=(t:any)=>t.cards.at(-1),fits=(c:number,t:any)=>{const x=top(t);return x===undefined?rank(c)===13:rank(x)===rank(c)+1&&red(x)!==red(c)},toF=(c:number)=>rank(c)===b.foundations[suit(c)].length+1;
+ const w=b.waste.at(-1);if(w!==undefined&&toF(w))return {type:'move',from:'waste',to:'f'+suit(w)};
+ for(let i=0;i<7;i++){const t=b.tableau[i],c=top(t);if(c!==undefined&&toF(c))return {type:'move',from:'t'+i,index:t.cards.length-1,to:'f'+suit(c)}}
+ for(let i=0;i<7;i++){const t=b.tableau[i];if(!t.cards.length)continue;const start=t.cards.length-t.open,c=t.cards[start];if(start===0&&rank(c)===13)continue;
+  for(let j=0;j<7;j++)if(j!==i&&fits(c,b.tableau[j])&&!(rank(c)===13&&start===0))return {type:'move',from:'t'+i,index:start,to:'t'+j}}
+ if(w!==undefined)for(let j=0;j<7;j++)if(fits(w,b.tableau[j]))return {type:'move',from:'waste',to:'t'+j};
+ if(b.stock.length||b.waste.length)return {type:'stock'};
+ return null}
+export function botCanAct(s:any,p:number){
+ if(s.finished)return false;
+ switch(s.game){case 'poker':case 'baccarat':case 'roulette':return s.picks[p]===null;case 'slots':return s.rounds[p]<s.rounds[seat(p)]||s.rounds[seat(p)]===5&&s.rounds[p]<5;case 'solitaire':return true;
+  case 'craps':return !s.ready[p]||s.ready.every(Boolean)&&s.shooter===p;default:return s.turn===p}}
+export function botAction(s:any,p:number):any{
+ switch(s.game){
+ case 'tunk':{const h=s.hands[p];if(s.phase==='draw'){const top=s.discard.at(-1);if(points(h)<=5||top===undefined&&!s.stock.length)return {type:'drop'};return {type:'draw',source:top!==undefined&&h.some((c:number)=>matchRank(c,top))?'discard':'stock'}}
+  const m=findMeld(h);if(m)return {type:'meld',cards:m};
+  for(let mi=0;mi<s.melds.length;mi++)for(let i=0;i<h.length;i++)if(validMeld([...s.melds[mi].cards,h[i]]))return {type:'layoff',meld:mi,index:i};
+  return {type:'discard',index:highest(h)}}
+ case 'pitty-pat':{const h=s.hands[p],top=s.discard.at(-1);if(s.phase==='finish-pair')return {type:'discard',index:highest(h)};const i=h.findIndex((c:number)=>top!==undefined&&matchRank(c,top));return i>=0?{type:'pair',index:i}:{type:'turn'}}
+ case 'blackjack':{const h=s.hands[p],v=blackjackValue(h);if(h.length===2&&!v.soft&&(v.total===10||v.total===11))return {type:'double'};return {type:v.total<17||v.soft&&v.total===17?'hit':'stand'}}
+ case 'solitaire':return solitaireMove(s.boards[p]);
+ case 'dominoes':{const h=s.hands[p],ends=s.board.length?[s.board[0][0],s.board.at(-1)[1]]:[];let best=-1;h.forEach((t:number[],i:number)=>{if(fits(t,ends)&&(best<0||t[0]+t[1]>h[best][0]+h[best][1]))best=i});
+  if(best>=0)return {type:'play',index:best,end:!ends.length||h[best].includes(ends[0])?'left':'right'};return s.stock.length?{type:'draw'}:{type:'pass'}}
+ case 'slots':return {type:'spin'};
+ case 'craps':{if(s.ready.every(Boolean)&&s.shooter===p)return {type:'roll'};
+  const mine=s.bets.filter((b:any)=>b.p===p);
+  if(s.point===null&&!mine.some((b:any)=>b.kind==='pass'&&b.point===null)&&s.bank[p]>=60)return {type:'bet',kind:'pass',stake:60};
+  const flat=mine.find((b:any)=>b.kind==='pass'&&b.point!==null&&!s.bets.some((x:any)=>x.parent===b.id));if(flat&&s.bank[p]>=60)return {type:'bet',kind:'odds',parent:flat.id,stake:60};
+  return {type:'ready'}}
+ case 'poker':{const h=s.hands[p];if(Math.floor(pokerScore(h)/15**5)>=4)return {type:'draw',indices:[]};const counts=h.map((c:number)=>h.filter((x:number)=>rank(x)===rank(c)).length);
+  let keep=counts.map((n:number)=>n>=2);if(!keep.some(Boolean)){const hi=(c:number)=>rank(c)===1?14:rank(c);const order=[0,1,2,3,4].sort((a,b)=>hi(h[b])-hi(h[a]));keep=[0,1,2,3,4].map(i=>i===order[0]||i===order[1])}
+  return {type:'draw',indices:[0,1,2,3,4].filter(i=>!keep[i])}}
+ case 'baccarat':return {type:'pick',choice:randomInt(20)<9?'player':randomInt(10)<9?'banker':'tie'};
+ case 'roulette':return {type:'pick',choice:randomInt(2)?'red':'black'};
+ }
+ return null}
+// Let the house act until it is the person's move. Solitaire is a race on
+// separate boards, so the house makes one move per human move there.
+export function housePlay(s:any){let n=0;const limit=s.game==='solitaire'?1:400;
+ while(n<limit&&botCanAct(s,HOUSE_SEAT)){const a=botAction(s,HOUSE_SEAT);if(!a)break;action(s,HOUSE_SEAT,a);n++}
+ return n}

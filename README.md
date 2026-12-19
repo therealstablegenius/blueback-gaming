@@ -161,3 +161,7 @@ References:
 - https://developers.cloudflare.com/workers/static-assets/binding/
 - https://docs.pay.peer.xyz/api/payouts
 - https://www.npmjs.com/package/@zkp2p/pay-sdk
+
+## Play against the system
+
+Every table game offers a choice: **Play against the system** or **Invite a second player**. Against the system, "Ezmerelda's House" takes seat two. It plays by the same rules engine with a plain, deterministic policy (no Ollama, nothing in the settlement path) and reads only what seat two may see: its own hand or board, the upcard and the public table. In poker, baccarat and roulette it locks its choice before seeing yours. In slots it spins once per spin of yours, in solitaire it makes one move per move of yours, and in craps it bets, readies up and rolls when it is the shooter. The house account cannot be signed into.

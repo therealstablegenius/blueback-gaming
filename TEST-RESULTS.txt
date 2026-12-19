@@ -4,6 +4,12 @@ HMAC seed proof, authorized hosted checkout intent validation, progressive
 and accounting, authenticated admin/fleet/OTA, seven two-seat game rooms
 with login, room join, action replay/stale version rejection, hidden-card
 isolation and rule tests (blackjack, Tunk, Pitty Pat, craps odds settlement).
+PASS (2026-12-18): play against the system. All ten games open against
+"Ezmerelda's House" over HTTP; the house commits blind in poker, baccarat
+and roulette, never sees the player's cards, and cannot be signed into.
+Table tests 5/5; npm test groups 18/18; ~3,700 simulated house games with
+zero illegal moves. axiom0-casino: 44/45, the same pre-existing
+'connected rooms' failure and demo balance notes as before this change.
 PASS: 22 mock Peer Pay adapter checks; no real transfers.
 PASS: Desktop/mobile Chromium lobby with opening video and skip, account
 registration, two-player craps invite and join, wager and dice roll,
