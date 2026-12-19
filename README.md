@@ -165,3 +165,10 @@ References:
 ## Play against the system
 
 Every table game offers a choice: **Play against the system** or **Invite a second player**. Against the system, "Ezmerelda's House" takes seat two. It plays by the same rules engine with a plain, deterministic policy (no Ollama, nothing in the settlement path) and reads only what seat two may see: its own hand or board, the upcard and the public table. In poker, baccarat and roulette it locks its choice before seeing yours. In slots it spins once per spin of yours, in solitaire it makes one move per move of yours, and in craps it bets, readies up and rolls when it is the shooter. The house account cannot be signed into.
+
+## Raspberry Pi 5 touchscreen cabinet
+
+Use a Pi 5 (4 or 8 GB) with a large HDMI + USB touchscreen. On the Pi's desktop user run
+`bash pi/kiosk-pi5.sh` (lobby), or pass `walk`, `cabinet`, a table name such as `blackjack`, or a full URL.
+It boots straight into full-screen Chromium and relaunches if closed; `--remove` undoes it.
+The Pi Zero WH stays a fleet node (`pi/agent.py`), not a display. Not yet verified on physical Pi 5 hardware.
