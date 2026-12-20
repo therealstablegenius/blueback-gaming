@@ -56,6 +56,7 @@
   <div class="mono controls-line">
     CONTROLS: WASD Move | MOUSE Look | SHIFT Sprint | SPACE Jump / Wall-kick | C Slide | Q or RIGHT-CLICK Grapple | E Interact/Hash/Rescue | F Decoy beacon | G Blackbody jammer | CLICK Fire | 1–3 Weapons | R Reload | X Kerr cloak | T Thumper | B AfroKoin Store | P / ESC Pause
   </div>
+  <div class="mono fine">Streets, buildings and businesses: © OpenStreetMap contributors (when the live map loads). Weather: Open-Meteo.</div>
   <div class="mono fine">AfroKoin (AFK) here are Blueback demo credits — earned by running, nonredeemable, no real money. Your runner and the city stay on this device.</div>
 </div>
 
@@ -91,6 +92,11 @@
       <button type="button" class="btn btn-secondary" id="btn-restart">RESTART RUN</button>
       <button type="button" class="btn btn-secondary" id="btn-sound">SOUND: ON</button>
       <button type="button" class="btn btn-secondary" id="btn-voice">HOWARD'S VOICE: ON</button>
+      <button type="button" class="btn btn-secondary" id="btn-radio-toggle">CAR RADIO: ON</button>
+      <label class="mono radio-label" for="radio-links">CAR RADIO — paste YouTube links (one per line); cruising cars play them as they ride by</label>
+      <textarea id="radio-links" rows="3" spellcheck="false" placeholder="https://www.youtube.com/watch?v=…"></textarea>
+      <button type="button" class="btn btn-secondary" id="btn-radio-save">SAVE RADIO LINKS</button>
+      <span class="mono fine" id="radio-note"></span>
       <a class="btn btn-secondary" href="/casino-floor/#/walk">STOP · BACK TO THE ORACLE 3D</a>
     </div>
   </div>
@@ -184,6 +190,8 @@
     <button type="button" class="btn btn-secondary" id="clip-close" hidden>CLOSE</button>
   </div>
 </div>
+<div id="car-radio" aria-label="Car radio — now playing"></div>
+<div id="osm-credit" class="mono" hidden>Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></div>
 <div id="voice-caption" hidden></div>
 <div id="event-toast" class="mono" hidden></div>
 <div id="glitch" aria-hidden="true"></div>

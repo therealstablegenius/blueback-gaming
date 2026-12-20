@@ -19,6 +19,8 @@ import * as THREE from './three.module.js';
 import { AxiomHyperGeodesicCore, blackbodyRGB, rayAABB, EYE } from './truth-ave-core.js';
 import { KCMOStreetAtlasEngine, WINDOW_LIGHTS } from './truth-ave-atlas.js';
 import { CityLook, createAsphaltTextures } from './truth-ave-realism.js';
+import { CityTraffic } from './truth-ave-traffic.js';
+import { CarRadio, DEFAULT_CAR_RADIO } from './truth-ave-radio.js';
 import { RUNNERS, buildRunner, buildHoward, buildSentinel, animateHuman, tickHoward } from './truth-ave-humans.js';
 import { AxiomAudioSystem, SCENE_SCRIPTS, TAUNTS } from './truth-ave-audio.js';
 import { AXIOM_ARMORY_CATALOG, AxiomArmorySystem, SHIELD_KNOCKBACK, SHIELD_STUN } from './truth-ave-armory.js';
@@ -138,7 +140,8 @@ const state = {
   decoys: 0, anchorUsed: false, runTime: 0, lastTaunt: -99, lastZone: '', shatterCd: 0,
   boundStart: false, manifest: '', log: [], earned: 0, shieldUsed: false, coolantActive: false, firing: false, ePrev: false, mode: 'runner', huntLeft: 0, huntSouls: 0, dashCd: 0, ledgerStats: null,
 };
-let transit = null, clipPlayer = null;
+let transit = null, clipPlayer = null, traffic = null;
+const radio = new CarRadio(document.getElementById('car-radio'));
 const clip = new ClipRecorder();
 const howard = {
   mesh: null, active: false, x: 0, z: 0, vx: 0, vz: 0, stun: 0, divert: null, divertT: 0, phaseCd: 0,
@@ -351,6 +354,13 @@ $('btn-restart').addEventListener('click', () => { $('pause-modal').classList.ad
 $('btn-sound').addEventListener('click', (e) => { audio.setMuted(!audio.muted); e.target.textContent = 'SOUND: ' + (audio.muted ? 'OFF' : 'ON'); });
 $('btn-voice').addEventListener('click', (e) => { audio.voiceOn = !audio.voiceOn; if (!audio.voiceOn) window.speechSynthesis?.cancel(); e.target.textContent = "HOWARD'S VOICE: " + (audio.voiceOn ? 'ON' : 'OFF'); });
 $('btn-close-store').addEventListener('click', toggleStore);
+$('btn-radio-save').addEventListener('click', () => {
+  const links = $('radio-links').value.split(/\s+/).filter(Boolean).slice(0, 25);
+  save.radioLinks = links; persist();
+  const n = radio.setLinks([...DEFAULT_CAR_RADIO, ...links]);
+  $('radio-note').textContent = n ? `${n} track(s) on the car radio.` : 'No valid YouTube links yet.';
+});
+$('btn-radio-toggle').addEventListener('click', (e) => { radio.on = !radio.on; e.target.textContent = 'CAR RADIO: ' + (radio.on ? 'ON' : 'OFF'); });
 $('btn-topup-afk').addEventListener('click', () => { save.afk += 100; persist(); audio.playTone(780, 0.2); renderStoreUI(); updateHUD(); });
 
 function owned(id) { return !!save.owned[id]; }
@@ -816,7 +826,7 @@ function hasLineOfSight(ax, ay, az, bx, by, bz) {
   const dx = bx - ax, dy = by - ay, dz = bz - az, L = Math.hypot(dx, dy, dz);
   if (L < 0.5) return true;
   const list = core.spatialIndex.queryRadius((ax + bx) / 2, (az + bz) / 2, L / 2 + 4, _near);
-  for (const c of transit ? list.concat(transit.colliders) : list) {
+  for (const c of list.concat(transit ? transit.colliders : [], traffic ? traffic.colliders : [])) {
     const t = rayAABB(ax, ay, az, dx / L, dy / L, dz / L, c.minX, 0, c.minZ, c.maxX, c.maxY || 20, c.maxZ);
     if (t !== null && t < L - 0.5) return false;
   }
@@ -1174,6 +1184,15 @@ function animate() {
   if (state.phase === 'replay' && clipPlayer) { clipPlayer.step(dt); return; }
   podMeshes.forEach((m, i) => { m.rotation.y += dt * (i === 8 ? 3.5 : 1.5); });
   if (transit && !(state.phase === 'running' && state.paused)) transit.update(dt);
+  if (traffic && !(state.phase === 'running' && state.paused)) {
+    const live = state.phase === 'running' && core;
+    const px = live ? core.x : camera.position.x, pz = live ? core.z : camera.position.z;
+    const threat = state.mode === 'howard' && live ? { x: core.x, z: core.z } : howard.active ? { x: howard.x, z: howard.z } : null;
+    const near = traffic.update(dt, px, pz, threat);
+    if (live) core.dynamic = transit ? transit.colliders.concat(near) : near;
+    radio.update(dt, traffic.nearestRadio(px, pz), audio.muted || state.paused || state.phase !== 'running');
+    $('car-radio').classList.toggle('on', !!radio.frame && radio.vol > 4);
+  }
   if (atlas.fountainWater) atlas.fountainWater.material.emissiveIntensity = 0.5 + Math.sin(t * 2) * 0.15;
 
   if (state.phase === 'intro' || state.phase === 'loading') {
@@ -1374,7 +1393,12 @@ async function boot() {
   }
   buildPods(); buildDecoys(); buildSentinels(); buildLineup();
   transit = new TransitSystem(scene);
+  traffic = new CityTraffic(scene, atlas.roadSegments, { low: LOW, audio });
+  radio.setLinks([...DEFAULT_CAR_RADIO, ...(save.radioLinks || [])]);
+  $('radio-links').value = (save.radioLinks || []).join('\n');
+  if (live) atlas.loadBusinesses(LOW ? 90 : 240).then((n) => { if (n) { $('osm-credit').hidden = false; toast(`${n} real Kansas City businesses on the map (OpenStreetMap).`); } }).catch(() => {});
   state.phase = 'intro';
+  if (atlas.osmStatus === 'live') $('osm-credit').hidden = false;
   const src = atlas.osmStatus === 'live' ? `live OpenStreetMap (${atlas.osmCount} buildings)` : 'offline KC block grid (OpenStreetMap unreachable)';
   const sunNote = { day: 'daylight', golden: 'golden hour', night: 'night' }[state.lightPhase] || '';
   const wx = weather.source === 'live' ? (weather.isRaining ? 'RAIN — wet asphalt, longer slides' : 'dry') : 'weather offline';
@@ -1393,4 +1417,4 @@ boot().catch((err) => {
 });
 
 // Exposed for tests and the console.
-window.TruthAve = { cityLook, applyLight, get composer() { return composer; }, state, howard, clip, rivals, sentinels, get transit() { return transit; }, get clipPlayer() { return clipPlayer; }, TASKS, STORE_CATALOG, armory, net, AXIOM_ARMORY_CATALOG, buyArmory, equipWeapon, throwThumper, useCloak, get core() { return core; }, atlas, scene, camera, save, completeTask, triggerEnding, startRun, resetToIntro, renderer };
+window.TruthAve = { get traffic() { return traffic; }, radio, cityLook, applyLight, get composer() { return composer; }, state, howard, clip, rivals, sentinels, get transit() { return transit; }, get clipPlayer() { return clipPlayer; }, TASKS, STORE_CATALOG, armory, net, AXIOM_ARMORY_CATALOG, buyArmory, equipWeapon, throwThumper, useCloak, get core() { return core; }, atlas, scene, camera, save, completeTask, triggerEnding, startRun, resetToIntro, renderer };
