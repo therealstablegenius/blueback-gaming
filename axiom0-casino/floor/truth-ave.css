@@ -192,3 +192,6 @@ body.touch #car-radio { bottom: 300px; }
 #hurt.on { animation: hurtFlash .5s ease-out; }
 @keyframes hurtFlash { from { opacity: 1; } to { opacity: 0; } }
 body.driving #reticle { opacity: .25; }
+
+#car-radio.tap::before { content: '♪ CAR RADIO — TAP ▶ ONCE FOR MUSIC'; color: #fff; background: #b8860b; padding: 2px 6px; border-radius: 4px; }
+#car-radio.tap .car-radio-frame { width: 240px; height: 135px; box-shadow: 0 0 0 3px #f5b942; }
