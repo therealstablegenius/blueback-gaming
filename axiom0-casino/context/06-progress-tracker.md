@@ -267,3 +267,10 @@ Unit 03 per Howard's spec; it stays a recorded guardrail in
 - Cabinet: "Limits" in the top deck + footer; play-limits dialog shows today's played/returned/net, cap and pending raise; reality-check "Keep playing" / "Take a break".
 - Found and fixed: the prize reserve took 91% of every wager (8% operations, 1% progressive) for every game, so any game paying back more than 91% drained it — Classic 777 (92.82% base) slowly, Royale (97.50%) fast; once drained, every machine refuses wagers. OPERATIONAL_RATES per game: classic 6, single 8, five 8, royale 1 — the prize reserve now takes in more than each game pays on average (test). Published on /rtp ("where each credit goes") and in /game-rules.
 - Tests: root 21; release 49; SaaS 5; AXIOM0 44/45 (pre-existing #35); demo SINGS/SILENT.
+
+## 2026-12-20 — Hallway V2 (Howard approved the concept art as real backgrounds)
+- hall/: Howard Rice Media original AI-generated concept art — flagship hallway (1672×941 webp) + 100 scenes in 10 collections (upscaled 1110 px webp, unsharp), scenes.json (id, name, collection, description, palette). ~11 MB, loaded on demand.
+- Corridor rebuilt: full-bleed 16:9 (4:5 on phones) art backdrop with dolly-in on walk (--hall-progress) and look parallax (--look-x/y), cross-fades between scenes, light sheen, chandelier glints, floor glow, vignette; palette-tinted trim per scene.
+- Five gilded art-deco portal doors on the walls in perspective, each a window into its own room: TV Lounge (Sapphire salon), Casino Floor (Ruby promenade), TRUTH AVE (Amethyst cathedral vault, end of the hall), ELI Studio (Emerald salon), Blueback Royale (Midnight Royale crown passage). Door under the crosshair glows; E/Enter/click enters it with a swing-into-light transition (reduced-motion: straight through).
+- Ambience picker: collection select, ‹ › (also [ ]), "♥ Ez picks" (random, Ezmerelda welcomes you to the room when voice is on); choice saved per device. Duplicate door list removed (arcade remains the room directory).
+- Tests: truth-ave 22 (hall assets + doors); root 21; release 50; SaaS 5; AXIOM0 44/45 (pre-existing #35 "Demo pads only", unchanged).
