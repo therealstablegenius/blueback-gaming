@@ -111,6 +111,23 @@ export class AxiomAudioSystem {
     this.pulseLfo.frequency.setTargetAtTime(2 + close * 6, t, 0.2);
     this.pulseDepth.gain.setTargetAtTime(prox * 0.06 + close * 0.08, t, 0.1);
   }
+  /** Freight train horn: two long tones, then a short one. */
+  horn() {
+    if (!this.ctx) return;
+    [[0, 1.4], [1.7, 1.4], [3.4, 0.6]].forEach(([at, dur]) => { this.playTone(311, dur, 'sawtooth', 0.06, at); this.playTone(370, dur, 'sawtooth', 0.05, at); this.playTone(466, dur, 'sawtooth', 0.04, at); });
+  }
+  /** Distant jet engine roar, 0..1. */
+  engineHum(level) {
+    if (!this.ctx) return;
+    if (!this.jet) {
+      const c = this.ctx, len = c.sampleRate * 2, buf = c.createBuffer(1, len, c.sampleRate), d = buf.getChannelData(0);
+      let last = 0; for (let i = 0; i < len; i++) { last = (last + 0.02 * (Math.random() * 2 - 1)) / 1.02; d[i] = last * 3.5; }
+      const src = c.createBufferSource(); src.buffer = buf; src.loop = true;
+      const f = c.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 420;
+      this.jet = c.createGain(); this.jet.gain.value = 0; src.connect(f); f.connect(this.jet); this.jet.connect(this.master); src.start();
+    }
+    this.jet.gain.setTargetAtTime(Math.max(0, Math.min(1, level)) * 0.22, this.ctx.currentTime, 0.4);
+  }
   collapse(level) { if (this.ctx) this.noiseGain.gain.setTargetAtTime(Math.max(0, Math.min(1, level)) * 0.35, this.ctx.currentTime, 0.1); }
 
   playTone(freq = 520, duration = 0.25, type = 'triangle', vol = 0.15, delay = 0) {

@@ -40,12 +40,12 @@ export function createAsphaltTextures(wet = false) {
   rc.fillStyle = '#d8d8d8'; rc.fillRect(0, 0, size, size);
   for (let i = 0; i < 28000; i++) { const v = 26 + Math.floor(Math.random() * 24); dc.fillStyle = `rgb(${v},${v + 1},${v + 3})`; dc.fillRect(Math.random() * size, Math.random() * size, 2, 2); }
   for (let i = 0; i < 40; i++) { dc.strokeStyle = 'rgba(12,13,15,.35)'; dc.lineWidth = 1 + Math.random() * 2; dc.beginPath(); const x = Math.random() * size, y = Math.random() * size; dc.moveTo(x, y); dc.lineTo(x + (Math.random() - .5) * 60, y + (Math.random() - .5) * 60); dc.stroke(); }
-  for (let p = 0; p < (wet ? 26 : 12); p++) {
-    const px = Math.random() * size, py = Math.random() * size, rad = 24 + Math.random() * (wet ? 80 : 55);
+  for (let p = 0; p < (wet ? 26 : 5); p++) {
+    const px = Math.random() * size, py = Math.random() * size, rad = wet ? 24 + Math.random() * 80 : 14 + Math.random() * 30;
     const grad = rc.createRadialGradient(px, py, 4, px, py, rad);
-    grad.addColorStop(0, wet ? 'rgba(10,10,10,.98)' : 'rgba(40,40,40,.9)'); grad.addColorStop(0.7, 'rgba(70,70,70,.5)'); grad.addColorStop(1, 'rgba(216,216,216,0)');
+    grad.addColorStop(0, wet ? 'rgba(10,10,10,.98)' : 'rgba(120,120,120,.8)'); grad.addColorStop(0.7, 'rgba(70,70,70,.5)'); grad.addColorStop(1, 'rgba(216,216,216,0)');
     rc.fillStyle = grad; rc.beginPath(); rc.arc(px, py, rad, 0, Math.PI * 2); rc.fill();
-    const dg = dc.createRadialGradient(px, py, 4, px, py, rad); dg.addColorStop(0, 'rgba(8,10,14,.45)'); dg.addColorStop(1, 'rgba(8,10,14,0)'); dc.fillStyle = dg; dc.beginPath(); dc.arc(px, py, rad, 0, Math.PI * 2); dc.fill();
+    const dg = dc.createRadialGradient(px, py, 4, px, py, rad); dg.addColorStop(0, wet ? 'rgba(8,10,14,.45)' : 'rgba(8,10,14,.18)'); dg.addColorStop(1, 'rgba(8,10,14,0)'); dc.fillStyle = dg; dc.beginPath(); dc.arc(px, py, rad, 0, Math.PI * 2); dc.fill();
   }
   const map = new THREE.CanvasTexture(d), roughnessMap = new THREE.CanvasTexture(r);
   map.colorSpace = THREE.SRGBColorSpace;

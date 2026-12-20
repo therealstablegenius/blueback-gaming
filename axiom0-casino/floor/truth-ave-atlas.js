@@ -40,6 +40,7 @@ export const ARTERIALS = [
 ];
 
 const TRUTH = { lat1: 39.1025, lat2: 39.1065, lon: -94.5532, width: 10 };
+export const RAIL = { z: -712, x0: -1400, x1: 1800 }; // freight line under the Cliff Drive bluffs
 export const OVERPASS_HOSTS = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter'];
 
 /** Merges many small geometries into one mesh per material (few draw calls on a Pi 5). */
@@ -163,6 +164,7 @@ export class KCMOStreetAtlasEngine {
     for (const w of this._waypoints) this.keepClear.push({ x: w.worldPos.x, z: w.worldPos.z, r: 14 });
     const t1 = this.latLonToMeters(TRUTH.lat1, TRUTH.lon), t2 = this.latLonToMeters(TRUTH.lat2, TRUTH.lon);
     this.keepClear.push({ minX: t1.x - 12, maxX: t1.x + 12, minZ: Math.min(t1.z, t2.z) - 14, maxZ: Math.max(t1.z, t2.z) + 14 });
+    this.keepClear.push({ minX: RAIL.x0, maxX: RAIL.x1, minZ: RAIL.z - 9, maxZ: RAIL.z + 9 });
 
     this._buildTerrainBase();
     onProgress('Paving Independence Ave, The Paseo, Prospect, Truman Rd, 18th St and Cliff Drive…');
@@ -520,6 +522,42 @@ export class KCMOStreetAtlasEngine {
       this.worldGroup.add(im);
     }
   }
+
+  /**
+   * Real businesses from OpenStreetMap (shops, restaurants, cafés, bars, banks, pharmacies,
+   * museums, theatres, churches…) as storefront signs at their mapped spots. Names come only
+   * from OSM data (© OpenStreetMap contributors); offline, no business is shown or invented.
+   */
+  async loadBusinesses(max = 240) {
+    const bbox = '39.0880,-94.5640,39.1160,-94.5440';
+    const q = `[out:json][timeout:20][bbox:${bbox}];(nwr["name"]["shop"];nwr["name"]["amenity"~"restaurant|cafe|bar|pub|fast_food|bank|pharmacy|fuel|library|theatre|cinema|place_of_worship|community_centre|ice_cream|nightclub|clinic|post_office"];nwr["name"]["tourism"~"museum|gallery|attraction|hotel"];nwr["name"]["leisure"="park"];);out center tags;`;
+    let data = null;
+    for (const host of OVERPASS_HOSTS) {
+      const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 12000);
+      try { const res = await fetch(host, { method: 'POST', body: 'data=' + encodeURIComponent(q), headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, signal: ctl.signal }); if (res.ok) { data = await res.json(); break; } }
+      catch { /* try the mirror */ } finally { clearTimeout(timer); }
+    }
+    if (!data) return 0;
+    const colors = { shop: '#ffcf6e', food: '#ff9d5c', drink: '#ff7ad9', civic: '#9fe8ff', culture: '#d8b4fe', park: '#5ef29c' };
+    const kind = (t) => t.shop ? 'shop' : /restaurant|cafe|fast_food|ice_cream/.test(t.amenity || '') ? 'food' : /bar|pub|nightclub/.test(t.amenity || '') ? 'drink' : t.tourism || /theatre|cinema/.test(t.amenity || '') ? 'culture' : t.leisure ? 'park' : 'civic';
+    const seen = new Set(); this.businesses = [];
+    for (const el of data.elements) {
+      const lat = el.lat ?? el.center?.lat, lon = el.lon ?? el.center?.lon, t = el.tags || {};
+      if (lat == null || !t.name || seen.has(t.name + Math.round(lat * 1e4))) continue;
+      seen.add(t.name + Math.round(lat * 1e4));
+      const p = this.latLonToMeters(lat, lon);
+      this.businesses.push({ name: String(t.name).slice(0, 40), kind: kind(t), x: p.x, z: p.z });
+    }
+    this.businesses.sort((a, b) => this._routeDist(a) - this._routeDist(b));
+    this.businesses = this.businesses.slice(0, max);
+    for (const b of this.businesses) {
+      const sign = labelSprite(b.name.toUpperCase(), colors[b.kind], 44, 0.95); sign.position.set(b.x, 4.6, b.z);
+      const post = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 4.2, 6), this.mats.metal); post.position.set(b.x, 2.1, b.z);
+      this.worldGroup.add(sign, post);
+    }
+    return this.businesses.length;
+  }
+  _routeDist(b) { let d = Infinity; for (const w of this._waypoints || []) d = Math.min(d, Math.hypot(b.x - w.worldPos.x, b.z - w.worldPos.z)); for (const r of this.roadSegments) if (r.arterial) { const along = r.x1 === r.x2; d = Math.min(d, along ? Math.abs(b.x - r.x1) : Math.abs(b.z - r.z1)); } return d; }
 
   /** Nearest street (true point-to-segment distance) and live GPS for the HUD. */
   getPlayerLocationTelemetry(px, pz) {

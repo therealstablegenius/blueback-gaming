@@ -208,3 +208,19 @@ test('the real Kansas City sun: noon due south in December, golden hour at sunse
  assert.equal(at('2026-12-21T04:00:00Z').phase, 'night');
  assert.ok(at('2026-06-21T18:30:00Z').e > 70, 'high summer sun');
 });
+
+test('car radio only plays real YouTube links; traffic keeps right and the rail line stays clear', async () => {
+ const Rd = await floor('truth-ave-radio.js');
+ assert.equal(Rd.youtubeId('https://www.youtube.com/watch?v=dQw4w9WgXcQ'), 'dQw4w9WgXcQ');
+ assert.equal(Rd.youtubeId('https://youtu.be/dQw4w9WgXcQ?t=5'), 'dQw4w9WgXcQ');
+ assert.equal(Rd.youtubeId('https://www.youtube.com/shorts/dQw4w9WgXcQ'), 'dQw4w9WgXcQ');
+ assert.equal(Rd.youtubeId('https://evil.example/watch?v=dQw4w9WgXcQ'), null);
+ assert.equal(Rd.youtubeId('javascript:alert(1)'), null);
+ assert.deepEqual(Rd.DEFAULT_CAR_RADIO.filter((l) => !Rd.youtubeId(l)), [], 'every default radio link is a real YouTube link');
+ const atlas = readFileSync('axiom0-casino/floor/truth-ave-atlas.js', 'utf8');
+ assert.match(atlas, /keepClear\.push\(\{ minX: RAIL\.x0, maxX: RAIL\.x1/);
+ assert.match(atlas, /© OpenStreetMap contributors/);
+ assert.match(readFileSync('axiom0-casino/floor/truth-ave.html', 'utf8'), /openstreetmap\.org\/copyright/);
+ const traffic = readFileSync('axiom0-casino/floor/truth-ave-traffic.js', 'utf8');
+ assert.match(traffic, /southbound \(\+z\) keeps west \(-x\); eastbound \(\+x\) keeps south \(\+z\)/);
+});
