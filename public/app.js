@@ -4,7 +4,7 @@ const S={settings:null,revision:0,settingsPoll:null,account:null,ready:false,bus
 window.bluebackCabinetBusy=()=>S.busy||!!S.pending||S.reserved>0||!S.ready;
 const names={TENX7:'10× 7',WILD:'WILD',SEVEN:'7',DIAMOND:'◆',BAR:'BAR',BELL:'🔔',CHERRY:'🍒'};
 const colors={TENX7:['#fff0a2','#9a5b15'],WILD:['#fff1b8','#9b6a1b'],SEVEN:['#e94b50','#761e35'],DIAMOND:['#4ad6ff','#146b90'],BAR:['#f4e9cb','#716248'],BELL:['#ffe17d','#a06e15'],CHERRY:['#ff718b','#a62f49']};
-const modeNames={classic:['CLASSIC','777','Align three matching 10× 7 symbols for the special award.'],single:['FIVE REELS','SINGLE LINE','Five reels · one center payline · left-to-right matching.'],five:['FIVE REELS','FIVE LINES','Five reels · center, top, bottom, V and inverted V.']};
+const modeNames={classic:['CLASSIC','777','Align three matching 10× 7 symbols for the special award.'],single:['FIVE REELS','SINGLE LINE','Five reels · one center payline · left-to-right matching.'],five:['FIVE REELS','FIVE LINES','Five reels · center, top, bottom, V and inverted V.'],royale:['BLUEBACK','ROYALE','The flagship: exact RTP 97.50% · three reels · WILD substitutes · 500× top award.']};
 const ledgerNames={GRANT:'Demo credit grant',BET:'Wager',WIN:'Game win',PROGRESSIVE_WIN:'Oracle progressive award',DEMO_ADD:'Simulated deposit',HOLD:'Payout reserved',SIMULATED_SETTLEMENT:'Simulated settlement'};
 function setConnection(ok,label){$('connection-led').className='led '+(ok?'online':'offline');$('connection-label').textContent=label;}
 function msg(id,text,error=false){$(id).textContent=text;$(id).classList.toggle('error',error);}

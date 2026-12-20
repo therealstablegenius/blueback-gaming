@@ -60,6 +60,11 @@ export class Casino{
   this.db.exec('UPDATE arcade_users SET username=?,salt=?,password_hash=? WHERE id=?',username,salt,hash,u.id);
   return json({user:{id:u.id,username}});
  }
+ /** Live lobby counts per game: tables in play (moved in the last 5 min), tables waiting, people seated. */
+ counts(){const t=NOW()-300,out:any={},people=new Set<string>();for(const g of GAMES)out[g]={playing:0,waiting:0,solo:0};
+  for(const r of this.db.exec("SELECT game,status,host,guest,updated FROM arcade_rooms WHERE (status='active' AND updated>?) OR (status='waiting' AND updated>?)",t,NOW()-86400) as any[]){
+   const c=out[r.game];if(!c)continue;if(r.status==='waiting')c.waiting++;else{c.playing++;if(r.guest===HOUSE)c.solo++;people.add(r.host);if(r.guest&&r.guest!==HOUSE)people.add(r.guest)}}
+  return {games:out,online:people.size,tables:Object.values(out).reduce((n:number,c:any)=>n+c.playing+c.waiting,0)}}
  /** Tables waiting for a second player, visible without signing in. */
  openTables(){return (this.db.exec("SELECT r.id,r.game,r.updated,h.username AS host_name FROM arcade_rooms r JOIN arcade_users h ON h.id=r.host WHERE r.status='waiting' AND r.updated>? ORDER BY r.updated DESC LIMIT 40",NOW()-86400) as any[]).map((r)=>({id:r.id,game:r.game,host:String(r.host_name).startsWith('guest-')?'Guest':r.host_name,updated:r.updated}))}
  async fetch(req:Request){try{const url=new URL(req.url),path=url.pathname;const method=req.method;
@@ -69,7 +74,7 @@ export class Casino{
   if(path==='/casino/logout'&&method==='POST'){const h=await this.token(req);if(h)this.db.exec('DELETE FROM arcade_sessions WHERE hash=?',h);return json({ok:true},200,{'Set-Cookie':this.cookie('',req,0)})}
   // No sign-in wall: a guest seat in one tap (practice credits only), open tables visible to everyone.
   if(path==='/casino/guest'&&method==='POST')return await this.guest(req);
-  if(path==='/casino/open'&&method==='GET')return json({tables:this.openTables(),games:GAMES,mode:'DEMO_ONLY'});
+  if(path==='/casino/open'&&method==='GET')return json({tables:this.openTables(),counts:this.counts(),games:GAMES,mode:'DEMO_ONLY'},200,{'Cache-Control':'public, max-age=10'});
   if(path==='/casino/claim'&&method==='POST')return await this.claim(req);
   const u=await this.account(req);if(!u)return fail(401,'Sign in to Blueback Gaming');this.limit('arcade-user:'+u.id,180);
   if(path==='/casino/host'&&method==='POST'){

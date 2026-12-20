@@ -145,6 +145,7 @@ test('no sign-in wall: a guest seat in one call, solo vs the labeled AI house, o
   // a guest's invite table shows up publicly, host shown as Guest
   const inv=await call('rooms',{game:'dominoes',key:crypto.randomUUID()},c);const open1=await call('open');
   assert.ok(open1.tables.some(x=>x.id===inv.id&&x.host==='Guest'&&x.game==='dominoes'));
+  assert.equal(open1.counts.games.dominoes.waiting,1);assert.equal(open1.counts.online,1,'one person seated');assert.ok(open1.counts.games.blackjack.solo<=1&&open1.counts.tables>=1);
   // guests can't be signed into, can't be registered as names, and can claim a real name keeping their tables
   assert.equal((await call('login',{username:g.user.username,password:'x'.repeat(16)})).http,401);
   assert.equal((await call('register',{username:'guest-abcdef12',password:crypto.randomUUID()})).http,409);

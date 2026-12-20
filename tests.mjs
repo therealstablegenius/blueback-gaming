@@ -16,9 +16,13 @@ test('classic 10x only when all 3 special symbols align',()=>{
  assert.equal(evaluate('classic',[['TENX7'],['SEVEN'],['TENX7']],2).totalWin,0);
  assert.equal(evaluate('classic',[['SEVEN'],['SEVEN'],['SEVEN']],2).totalWin,50);
  assert.equal(bestLine('five',['WILD','WILD','WILD','CHERRY','BELL']).multiplier,35);
+ // Blueback Royale flagship: exact enumeration over all 64³ outcomes, 97–98% RTP band
+ assert.equal(MATH.royale.numerator,'255583');assert.equal(MATH.royale.denominator,'262144');assert.ok(MATH.royale.rtp>0.97&&MATH.royale.rtp<0.98);
+ assert.equal(bestLine('royale',['WILD','SEVEN','SEVEN']).multiplier,60);assert.equal(bestLine('royale',['WILD','WILD','WILD']).multiplier,500);
+ for(const r of [0,1,2]){const st=RULES.royale.reelStrips[r];assert.equal(st.length,64);for(const sym of RULES.royale.symbols)assert.equal(st.filter(x=>x===sym.id).length,sym.weight)}
 });
 test('HMAC outcomes deterministic and seed commitment correct',async()=>{
- for(const mode of ['classic','single','five']){const a=await spin(mode,testSeed,client,1,2),b=await spin(mode,testSeed,client,1,2);assert.deepEqual(a,b);assert.equal(a.proof.serverSeedHash,await sha256(fromHex(testSeed)));assert.equal(a.grid.length,RULES[mode].cols);}
+ for(const mode of ['classic','single','five','royale']){const a=await spin(mode,testSeed,client,1,2),b=await spin(mode,testSeed,client,1,2);assert.deepEqual(a,b);assert.equal(a.proof.serverSeedHash,await sha256(fromHex(testSeed)));assert.equal(a.grid.length,RULES[mode].cols);}
 });
 test('Peer hosted checkout validates an authorized intent, live disabled by default',async()=>{
  const rec={id:'deposit_test_123',state:'AUTHORIZED_DEPOSIT',verifiedCustomer:true,amountCents:1025},cfg={merchantWallet:'0x1111111111111111111111111111111111111111',successUrl:'https://example.test/success',cancelUrl:'https://example.test/cancel'};
@@ -40,7 +44,7 @@ test('full authenticated machine flow and accounting',async()=>{
   assert.equal((await call('POST','/demo/deposit',{amountCredits:1001},'add-credit-test-123')).status,409);
   assert.equal((await call('POST','/demo/deposit',{amountCredits:1000},'cross-origin-123456',{Origin:'https://evil.test'})).status,403);
   let wager=0,paid=0,progressivePaid=0;
-  for(const mode of ['classic','single','five']){
+  for(const mode of ['classic','single','five','royale']){
    const c=(await call('POST','/fairness/commitment',{mode})).data;assert.equal(c.serverSeed,undefined);
    assert.equal((await call('POST','/fairness/commitment',{mode})).data.commitmentId,c.commitmentId);
    const data={mode,betPerLine:2,clientSeed:freshSeed(),commitmentId:c.commitmentId};
@@ -165,4 +169,18 @@ test('table rules: blackjack values, Tunk spreads, Pitty Pat matching, craps con
  const s=crapsStart();action(s,0,{type:'bet',kind:'pass',stake:60});action(s,1,{type:'bet',kind:'dont',stake:60});settleCraps(s,2,2);assert.equal(s.point,4);action(s,0,{type:'bet',kind:'odds',parent:1,stake:180});assert.throws(()=>action(s,0,{type:'bet',kind:'odds',parent:1,stake:60}));settleCraps(s,2,2);assert.equal(s.bank[0],6420);assert.equal(s.bank[1],5940);assert.equal(s.point,null);
  action(s,0,{type:'bet',kind:'field',stake:60});settleCraps(s,6,6);assert.equal(s.bank[0],6600);
  const h=crapsStart();h.point=6;action(h,0,{type:'bet',kind:'hard6',stake:60});settleCraps(h,3,3);assert.equal(h.bank[0],6540);
+});
+
+test('Blueback Royale is offered once to cabinets that predate it; an operator who turns it off keeps it off',()=>{
+ const store=openStore();let core=new MachineCore(store);
+ assert.ok(core.settings().settings.enabledGames.includes('royale'),'new cabinets ship with the flagship');
+ // an operator turns it off
+ const cur=core.settings();core.saveSettings('turn-royale-off-1',{revision:cur.revision,settings:{...cur.settings,enabledGames:['classic','single','five']}});
+ core=new MachineCore(store);assert.deepEqual(core.settings().settings.enabledGames,['classic','single','five'],'restart keeps the operator choice');
+ // a cabinet whose journal never mentioned royale gets it once
+ const old=openStore();old.exec("CREATE TABLE IF NOT EXISTS cabinet_settings(id INTEGER PRIMARY KEY CHECK(id=1),revision INTEGER NOT NULL CHECK(revision>=1),settings_json TEXT NOT NULL,changed INTEGER NOT NULL)");
+ const legacy=JSON.stringify({...new MachineCore(openStore()).settings().settings,enabledGames:['classic','single','five'],voiceEnabled:true,announcement:'all'});
+ old.exec('INSERT INTO cabinet_settings VALUES(1,4,?,?)',legacy,1);
+ const migrated=new MachineCore(old);assert.ok(migrated.settings().settings.enabledGames.includes('royale'));assert.equal(migrated.settings().revision,5);
+ assert.equal(new MachineCore(old).settings().revision,5,'runs once');
 });

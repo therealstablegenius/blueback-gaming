@@ -253,3 +253,11 @@ Unit 03 per Howard's spec; it stays a recorded guardrail in
 - New table retires your oldest unfinished solo table instead of hitting the 8-table cap (hopping between games).
 - Measured: landing → seated vs AI in ~1.4 s (local). Smoke monitor now checks the first minute on live.
 - Tests: tables 6 (new guest test) + truth-ave 21; root 19; release 49; SaaS 5; AXIOM0 44/45 (pre-existing #35).
+
+## 2026-12-20 — Phase 1 #3 live lobby counts, #5 Blueback Royale (exact RTP 97.50%)
+- /casino/open now returns counts (playing in the last 5 min, waiting, solo, people seated). Hallway doors show "N playing · M waiting · solo now"; hallway headline; lobby solo links; room page line.
+- Blueback Royale (mode 'royale', worker slot engine): 3 reels × 64 stops, 1 line, WILD substitutes. WILD 4/500×, SEVEN 5/60×, DIAMOND 7/25×, BAR 10/15×, BELL 14/8×, CHERRY 24/3×. Exact RTP 255,583 / 262,144 = 97.4972% by full enumeration; hit rate 12.33%. Same seed/HMAC/rejection-sampling spin path and receipts as the other modes.
+- Settings: royale in DEFAULT_SETTINGS; cabinets whose settings journal never mentioned royale get it once (journaled save); an operator who switches it off keeps it off (test).
+- /game-rules is public (rules, paytables, reel strips, exact math, rules hashes). /rtp (alias /trust): public "Every RTP, exactly" page built live from /game-rules + Oracle Classic 93.74%.
+- Doors: Blueback Royale first in the hallway arcade; lobby hero "Play Blueback Royale · RTP 97.50%"; "Every RTP, exactly" links. stage.js: royale in the stage switcher; sync no longer throws on options it lacks.
+- Tests: root 20 (royale exact math, strips, spin/HTTP loop, settings migration once); release 49; SaaS 5; AXIOM0 44/45 (pre-existing #35).

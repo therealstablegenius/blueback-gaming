@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Every RTP, exactly — Blueback Gaming</title>
+<meta name="description" content="Exact return-to-player for every Blueback Gaming machine, computed by full enumeration of every reel outcome — not simulated. Paytables, reel weights and rules hashes.">
+<link rel="stylesheet" href="/rtp.css"></head><body>
+<header><a href="/" class="brand">BLUEBACK GAMING</a><a href="/cabinet?mode=royale" class="cta">Play Blueback Royale</a></header>
+<main>
+<p class="kicker">PROOF, NOT PROMISES</p>
+<h1>Every RTP, exactly.</h1>
+<p class="lede">Return-to-player (RTP) is the share of every credit played that a machine pays back over its full cycle. We don't estimate it from simulations — we enumerate <b>every possible reel outcome</b> and publish the exact fraction, the paytable, the reel weights and the rules hash your spin receipts point to.</p>
+<p class="note">Blueback Gaming is a practice casino: credits are demo credits and points, nonredeemable, with no cash value. These numbers describe the games exactly as they run.</p>
+<section id="machines" aria-live="polite"><p>Loading the live rules…</p></section>
+<section class="method"><h2>How these numbers are computed</h2>
+<ol><li>Each reel is a fixed public strip; symbol weights are the count of stops for that symbol.</li>
+<li>Every combination of stops is visited (for example 64 × 64 × 64 = 262,144 outcomes on Blueback Royale), each weighted by its exact probability.</li>
+<li>Each outcome is scored by the same evaluator the server uses for real spins. RTP = total weighted award ÷ total weighted bet, as an exact fraction.</li>
+<li>Spins are drawn with a committed server seed + your client seed (HMAC-SHA-256, rejection sampling — no modulo bias). Every spin receipt carries the rules hash below, so you can check which table paid you.</li></ol>
+<p>The data on this page comes live from <a href="/game-rules">/game-rules</a>.</p></section>
+</main>
+<footer>Practice credits only · nonredeemable · <a href="/">Blueback Gaming</a></footer>
+<script src="/rtp.js"></script></body></html>

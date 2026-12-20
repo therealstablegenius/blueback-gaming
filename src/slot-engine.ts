@@ -1,5 +1,5 @@
 export type SymbolId='TENX7'|'WILD'|'SEVEN'|'DIAMOND'|'BAR'|'BELL'|'CHERRY';
-export type Mode='classic'|'single'|'five';
+export type Mode='classic'|'single'|'five'|'royale';
 export const ENGINE_VERSION='axiom-vlt-3';
 // Versioned public accounting policy; never selected dynamically by AI.
 export const PROGRESSIVE_POLICY={version:'oracle-progressive-v1',ratePercent:1,eligibleMode:'classic',trigger:'THREE_TENX7',awardUnit:'whole-credit',contributesAllModes:true} as const;
@@ -18,6 +18,15 @@ const classicSymbols:SymbolRule[]=[
 {id:'BAR',weight:11,payout3:10,payout4:0,payout5:0},
 {id:'BELL',weight:14,payout3:5,payout4:0,payout5:0},
 {id:'CHERRY',weight:18,payout3:3,payout4:0,payout5:0}];
+// Blueback Royale — the flagship: three reels, one line, WILD substitutes (and pays on its own).
+// 64 stops per reel. Exact RTP 97.4972% by full enumeration (64³ = 262,144 outcomes), published at /rtp.html.
+const royaleSymbols:SymbolRule[]=[
+{id:'WILD',weight:4,payout3:500,payout4:0,payout5:0},
+{id:'SEVEN',weight:5,payout3:60,payout4:0,payout5:0},
+{id:'DIAMOND',weight:7,payout3:25,payout4:0,payout5:0},
+{id:'BAR',weight:10,payout3:15,payout4:0,payout5:0},
+{id:'BELL',weight:14,payout3:8,payout4:0,payout5:0},
+{id:'CHERRY',weight:24,payout3:3,payout4:0,payout5:0}];
 function strip(symbols:SymbolRule[],reel:number):SymbolId[]{
  // Fixed public interleaving, not random shuffling at spin time. Permutation is
  // a bijection for the 64 or 58 stops, so all documented weights are preserved.
@@ -25,12 +34,12 @@ function strip(symbols:SymbolRule[],reel:number):SymbolId[]{
  return Array.from({length:n},(_,i)=>x[(i*17+reel*11)%n]);
 }
 function rules(mode:Mode){
- const symbols=mode==='classic'?classicSymbols:fiveSymbols;
- const lines=mode==='classic'?[[0,0,0]]:mode==='single'?[[1,1,1,1,1]]:[[1,1,1,1,1],[0,0,0,0,0],[2,2,2,2,2],[0,1,2,1,0],[2,1,0,1,2]];
- const cols=mode==='classic'?3:5,rows=mode==='classic'?1:3;
+ const symbols=mode==='classic'?classicSymbols:mode==='royale'?royaleSymbols:fiveSymbols;
+ const lines=mode==='classic'||mode==='royale'?[[0,0,0]]:mode==='single'?[[1,1,1,1,1]]:[[1,1,1,1,1],[0,0,0,0,0],[2,2,2,2,2],[0,1,2,1,0],[2,1,0,1,2]];
+ const cols=mode==='classic'||mode==='royale'?3:5,rows=mode==='classic'||mode==='royale'?1:3;
  return {mode,version:ENGINE_VERSION,progressivePolicy:PROGRESSIVE_POLICY,cols,rows,symbols,lines,reelStrips:Array.from({length:cols},(_,r)=>strip(symbols,r))};
 }
-export const RULES={classic:rules('classic'),single:rules('single'),five:rules('five')};
+export const RULES={classic:rules('classic'),single:rules('single'),five:rules('five'),royale:rules('royale')};
 export const hex=(b:ArrayBuffer|Uint8Array)=>Array.from(b instanceof Uint8Array?b:new Uint8Array(b),v=>v.toString(16).padStart(2,'0')).join('');
 export const fromHex=(s:string)=>{if(!/^[0-9a-f]{64}$/.test(s))throw Error('Invalid seed');return Uint8Array.from(s.match(/../g)!.map(x=>parseInt(x,16)));};
 export const freshSeed=()=>hex(crypto.getRandomValues(new Uint8Array(32)));
@@ -83,4 +92,4 @@ export function exactMath(mode:Mode){
  return {rtp:Number(weightedWin)/Number(denominator),lineHitRate:Number(weightedHit)/Number(denominator),
  numerator:weightedWin.toString(),denominator:denominator.toString()};
 }
-export const MATH={classic:exactMath('classic'),single:exactMath('single'),five:exactMath('five')};
+export const MATH={classic:exactMath('classic'),single:exactMath('single'),five:exactMath('five'),royale:exactMath('royale')};

@@ -79,9 +79,14 @@ export class MachineCore{
   });
   // Upgrade only untouched factory cabinets. Preserve every operator revision.
   const prior=this.settings();
-  if(prior.revision===1&&JSON.stringify(prior.settings)===JSON.stringify({...DEFAULT_SETTINGS,voiceEnabled:false,announcement:'wins'})){
+  if(prior.revision===1&&JSON.stringify(prior.settings)===JSON.stringify({...DEFAULT_SETTINGS,enabledGames:['classic','single','five'],voiceEnabled:false,announcement:'wins'})){
    this.saveSettings('ezmerelda-default-v1',{revision:1,settings:{...DEFAULT_SETTINGS}});
   }
+  // Blueback Royale (flagship, exact RTP 97.50%) is offered once to every cabinet, journaled under its own key.
+  // Only cabinets that have never seen it (no journal entry mentions royale); an operator who turns it off keeps it off.
+  const now=this.settings();
+  if(!this.one("SELECT revision FROM settings_journal WHERE settings_json LIKE '%\"royale\"%' LIMIT 1")&&!now.settings.enabledGames.includes('royale')&&now.settings.enabledGames.length<4)
+   this.saveSettings('royale-flagship-v1',{revision:now.revision,settings:{...now.settings,enabledGames:[...now.settings.enabledGames,'royale']}});
  }
  one(sql:string,...args:any[]){return this.db.exec(sql,...args)[0];}
  settings(){const row=this.one('SELECT * FROM cabinet_settings WHERE id=1');const settings=JSON.parse(row.settings_json);ensure(validateSettings(settings),503,'Cabinet settings invalid');return {revision:row.revision,settings,changed:row.changed};}
@@ -347,10 +352,11 @@ export class MachineCore{
    if(req.method==='POST'&&path==='/fleet/heartbeat')return await this.heartbeat(req);
    if(req.method==='POST'&&path==='/demo/session')return await this.newSession(req);
    if(['/create-checkout-session','/webhook','/deposit','/live/payout'].includes(path))return reply({mode:MODE,error:'Live money and provider callbacks disabled'},503);
+   // Rules, paytables, reel strips and exact RTP are public: no account needed to read them.
+   if(req.method==='GET'&&path==='/game-rules'){return reply({mode:MODE,rules:RULES,math:MATH,rulesHashes:{classic:await rulesHash('classic'),single:await rulesHash('single'),five:await rulesHash('five'),royale:await rulesHash('royale')}});}
    const id=await this.sessionId(req);ensure(id,401,'Session required');this.limit('account:'+id,120);this.settleDue();
    if(req.method==='GET'&&path==='/balance'){const a=this.account(id!);return reply({mode:MODE,availableCredits:a.available,reservedCredits:a.reserved,wallet:'demo-wallet-'+id!.slice(-8),redeemable:false});}
    if(req.method==='GET'&&path==='/machine-math'){const f=this.one('SELECT * FROM machine_funds WHERE id=1');return reply({mode:MODE,operationalHundredths:f.operational,prizeHundredths:f.prize,progressiveHundredths:f.progressive,wageredHundredths:f.wagered,paidHundredths:f.paid,observedRTP:f.wagered?f.paid/f.wagered:null,operationalRate:0.08,progressiveRate:PROGRESSIVE_RATE/100,progressiveAwardConfigured:true,oracleAccount:this.oracleAccount,oracleWalletConfigured:Boolean(this.oracle.peerWalletAddress),progressivePolicy:PROGRESSIVE_POLICY});}
-   if(req.method==='GET'&&path==='/game-rules'){return reply({mode:MODE,rules:RULES,math:MATH,rulesHashes:{classic:await rulesHash('classic'),single:await rulesHash('single'),five:await rulesHash('five')}});}
    if(req.method==='GET'&&path==='/payouts')return reply({mode:MODE,payouts:this.db.exec('SELECT id,amount,status,created AS created_at,resolved AS resolved_at FROM payouts WHERE account=? ORDER BY created DESC,rowid DESC LIMIT 20',id)});
    if(req.method==='GET'&&path==='/activity')return reply({mode:MODE,activity:this.db.exec('SELECT kind AS category,available_delta AS delta_available,created AS created_at FROM ledger WHERE account=? ORDER BY seq DESC LIMIT 20',id)});
    if(req.method==='POST'&&path==='/fairness/commitment'){const data=await readBody(req);keys(data,['mode']);return reply(await this.commit(id!,mode(data.mode)));}

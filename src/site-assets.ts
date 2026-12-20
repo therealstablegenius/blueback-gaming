@@ -8,7 +8,7 @@ export const SITE_REDIRECTS: Record<string,string> = {
 export function siteRedirect(path: string, search = ''): string | null { return Object.hasOwn(SITE_REDIRECTS, path) ? SITE_REDIRECTS[path] + search : null; }
 export function siteAssetPath(path: string): string {
   const pages: Record<string,string> = {
-    '/':'/index.html','/cabinet':'/cabinet.html','/room':'/room.html',
+    '/':'/index.html','/cabinet':'/cabinet.html','/room':'/room.html','/rtp':'/rtp.html','/trust':'/rtp.html',
     '/admin':'/admin.html','/display':'/display.html','/pair':'/pair.html',
     '/casino-floor/':'/casino-floor/index.html'
   };
