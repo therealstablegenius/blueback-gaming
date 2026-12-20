@@ -340,6 +340,16 @@ async function start() {
   resize(); new ResizeObserver(resize).observe(stage);
   say(coarse ? 'You are on the plaza. Drag to look, hold the arrows to walk. Tap anything that glows.' : 'You are on the plaza. Click the view, then WASD and the mouse to walk (Shift runs). Orbit view shows the whole city.');
   animate();
+  // Start the original world first. The new visual tier cannot prevent gameplay
+  // from starting, even if an asset, decoder, network request or GPU fails.
+  // ?oracleVisuals=legacy is an immediate, reload-only rollback switch.
+  if (new URLSearchParams(location.search).get('oracleVisuals') !== 'legacy') {
+    setTimeout(() => {
+      import('./oracle-visuals.js')
+        .then(m => m.upgradeOracleVisuals({ world, sanctum, LOW }))
+        .catch(error => console.warn('[Oracle visuals] retained legacy world', error?.message));
+    }, 250);
+  }
 }
 
 /* ---------------- quality ---------------- */
@@ -584,3 +594,4 @@ window.Axiom0Walk = { start, jump, look, ask, setMode, glyphs: GLYPHS, get chess
 // The room router runs before this module is fetched on a deep link.
 if (document.body.getAttribute('data-room') === 'walk' &&
     document.body.getAttribute('data-view') === 'room') start();
+

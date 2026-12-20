@@ -1,0 +1,178 @@
+{
+  "source_zip_sha256": "703076dc32eda67723610058806c6b24ec9c5fa147c2d1dff37462e251058d72",
+  "source": "Truth Ave KC V2",
+  "files": {
+    "charcoal_wool-basecolor.jpg": {
+      "sha256": "a863a020470dddd05d569421a64b172ecd46c462a1611eebb6be5360b6df9a91",
+      "bytes": 9659
+    },
+    "charcoal_wool-normal.png": {
+      "sha256": "df13d41a873f1487afecb71e08aab32d26612cac04692e42874b18504fe0488c",
+      "bytes": 41987
+    },
+    "charcoal_wool-orm.png": {
+      "sha256": "b52c29a74975d2a953eec39ae774da59817c73c9193719aafcb0f4f6ba5bf35a",
+      "bytes": 20845
+    },
+    "howard-face.jpg": {
+      "sha256": "831fd4dd667118b0b648ceb6bf13b495cb9e4babf82374edc231f927630a0fc5",
+      "bytes": 59867
+    },
+    "howard-head.json": {
+      "sha256": "856d065286b3f611a5aa64bb775526809d83ce318ad9b3cf0693c72839efe9bf",
+      "bytes": 260356
+    },
+    "kcmo_city_hall-0.bin": {
+      "sha256": "586e92896d1ab7bbf0809edba53d73d4052e18be871af13237413ac638365403",
+      "bytes": 359736
+    },
+    "kcmo_city_hall-1.bin": {
+      "sha256": "c98cb4be65da46396b423a87e7f740de36ed848a85ab57b141252bbbb86302a2",
+      "bytes": 347904
+    },
+    "kcmo_city_hall-2.bin": {
+      "sha256": "a5147fc01c0f7191a9dc70fe972092f3dd01dace9b680179a90f43186d85e426",
+      "bytes": 352992
+    },
+    "kcmo_city_hall-3.bin": {
+      "sha256": "2f4c6e8cf1371f266fa7cf1162ad5d72ec64a0b3403f08d1e2deb48937a85f3e",
+      "bytes": 370944
+    },
+    "kcmo_city_hall-4.bin": {
+      "sha256": "3c975c5d3b673cbec55af2770f6396ca35a6fdf8152cfa682d3b2ea472e66faf",
+      "bytes": 172200
+    },
+    "kcmo_city_hall.gltf": {
+      "sha256": "1ae81aace85f285f0d6f3803e6eb90a44aee63af9f1663a1de14a028ff78533f",
+      "bytes": 8594
+    },
+    "ruby_jeans_juicery-0.bin": {
+      "sha256": "9fdab7e6cfd9d574fe2acffd1ffa39fd48973b4b76911226b90da1d27cd14824",
+      "bytes": 378048
+    },
+    "ruby_jeans_juicery-1.bin": {
+      "sha256": "9218f0fbabaa3c866a05a2322d87dcf01f5a7b271b114a993f938ef23a031cee",
+      "bytes": 252936
+    },
+    "ruby_jeans_juicery.gltf": {
+      "sha256": "c6a62507445a894804eba525e013caea9df46bd9931dab61bff56ec75c7a3f98",
+      "bytes": 18017
+    },
+    "skyline_sculpture_original-0.bin": {
+      "sha256": "8f63e065780e1b67687d87591a433ab2fc1c403c8fca6cdcdfcd47f7ec9de78a",
+      "bytes": 149184
+    },
+    "skyline_sculpture_original.gltf": {
+      "sha256": "23e04bf725e52c2b472e446f6713ba6e1625dc5cea286390a4711ea2f5acf476",
+      "bytes": 3752
+    },
+    "surface-1881af181d90771d.jpg": {
+      "sha256": "3f56c14aa3cf412aaab10ddb934fb40b89cf0210c20b40c3748e70894a8fc79e",
+      "bytes": 27288
+    },
+    "surface-315d89882c3146c7.png": {
+      "sha256": "de2994b63c63806a5a049f7aa9709c6d1494d94a0530a7709cbd4401de55955b",
+      "bytes": 83863
+    },
+    "surface-37f52578967c02c7.png": {
+      "sha256": "453e1e5ab63cd6064c2df4557fabe087ef7368b82c2c26b696d8f173afd0b7db",
+      "bytes": 35147
+    },
+    "surface-42e58169b5926fcd.png": {
+      "sha256": "0b1d5a3ebfddae4bd363ec8b954b3e35fe922e34bff21afe50785c26d0585bba",
+      "bytes": 42110
+    },
+    "surface-68d3b1c7df16b7b4.png": {
+      "sha256": "bef97e80332723e0993c1f1abfa1e37a2953d5721df954c18228727e1b510a2e",
+      "bytes": 34635
+    },
+    "surface-6d830bcfe6c58212.jpg": {
+      "sha256": "9e5bf6ebc1094631816ffac54647266bc171d84c863e2771e1923d8c3c62c457",
+      "bytes": 17105
+    },
+    "surface-7159527c92250df1.png": {
+      "sha256": "859dad19ad7255e2c1225fcb899c03f6611d915cecb8cce40d05514af949b721",
+      "bytes": 58478
+    },
+    "surface-7a03cc9b255ae293.jpg": {
+      "sha256": "e7c1b5f95b08439b9738626bde74f0962979b01c7ef26c733cfd513d52436238",
+      "bytes": 47060
+    },
+    "surface-7a0bb4be7398e97c.png": {
+      "sha256": "6c25fd143d3911d14030ae89defda7f7155a71bf52e56a17b77e682a1b95c251",
+      "bytes": 46279
+    },
+    "surface-81681694464df238.png": {
+      "sha256": "94c8fe2030f60597c32fb42f090d3c953403183aead35e0e498f89e6c213b07a",
+      "bytes": 35317
+    },
+    "surface-84d12c33a60e6054.png": {
+      "sha256": "38b2bc1e105fb3864d5751b66a57d8e764c2320351677cc1480c1e31dc56904d",
+      "bytes": 56206
+    },
+    "surface-9deb9970d5028368.jpg": {
+      "sha256": "4f67d838bfbcf8bd4f34592b3726e8532fb40ee2e9b10bf4b5848841e19ccbe3",
+      "bytes": 25380
+    },
+    "surface-a221c782b1876469.png": {
+      "sha256": "92317703ecc5ac43ac44cf210ce504a6184072b225c2ee8d7e640e31301a15b9",
+      "bytes": 54994
+    },
+    "surface-a2bfbe8eeb9cbb9a.png": {
+      "sha256": "f85b28fe9200e2c2556c53cc4c81bcfe5d2c0bf3d9802f325bcc0ae65feee638",
+      "bytes": 35388
+    },
+    "surface-a3ef258b9ae3f199.jpg": {
+      "sha256": "65f6b014792e186bf06db553aa121eda72fc72daed0bafe93271c649a7da1988",
+      "bytes": 13131
+    },
+    "surface-a643c0255b751043.jpg": {
+      "sha256": "684511ed9b20b8e65df158f0ad3b085fed76d379c806bae4b5eb4c1ab41e323d",
+      "bytes": 25532
+    },
+    "surface-ad6a9ec86e253910.png": {
+      "sha256": "a784e30491a48985fb96f64f272d4bda91b988fb39e1ca840a66d635a21d6002",
+      "bytes": 36509
+    },
+    "surface-b5c42415a16f2c52.png": {
+      "sha256": "0e7b69479936cd7895964862dffbd0e25c319a32fc9bc2c5c789742e21a5ae65",
+      "bytes": 42392
+    },
+    "surface-c6723c6292a46d2b.jpg": {
+      "sha256": "99d139e6c57700428a4db25b12543403600f506f94217e4911a83b64e1c25d63",
+      "bytes": 23390
+    },
+    "surface-cb3da9c2a18d9c94.png": {
+      "sha256": "2673ed8ada0cc29e398b2f5e37360a2d6462142f71a7efc174151ced4d9c9985",
+      "bytes": 40182
+    },
+    "surface-d624d38721c97d06.png": {
+      "sha256": "85c43048aaa638153021144f1be7af7eb90c5ba5c1a3d00516c7bb244ea3de71",
+      "bytes": 54825
+    },
+    "surface-d665e900f6368773.png": {
+      "sha256": "1a4f446c81e15a632b36230c87c4484d8f268525992605c41b3beb44b4844e72",
+      "bytes": 35185
+    },
+    "surface-efef193f5b268c95.jpg": {
+      "sha256": "5b22e4473fa0087952f589e8de70bd69e8b70fdb2cdff0731351b20d88cded5f",
+      "bytes": 23933
+    },
+    "surface-f27b1c9e244c920a.png": {
+      "sha256": "07ff14483c7f8a3cb7b779921a910c5a12d1112d928edc7b978b47cf8b143889",
+      "bytes": 92031
+    },
+    "warm_wood-basecolor.jpg": {
+      "sha256": "684511ed9b20b8e65df158f0ad3b085fed76d379c806bae4b5eb4c1ab41e323d",
+      "bytes": 25532
+    },
+    "warm_wood-normal.png": {
+      "sha256": "859dad19ad7255e2c1225fcb899c03f6611d915cecb8cce40d05514af949b721",
+      "bytes": 58478
+    },
+    "warm_wood-orm.png": {
+      "sha256": "453e1e5ab63cd6064c2df4557fabe087ef7368b82c2c26b696d8f173afd0b7db",
+      "bytes": 35147
+    }
+  }
+}
