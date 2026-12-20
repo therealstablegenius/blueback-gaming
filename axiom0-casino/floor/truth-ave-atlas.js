@@ -45,12 +45,16 @@ export const OVERPASS_HOSTS = ['https://overpass-api.de/api/interpreter', 'https
 /** Merges many small geometries into one mesh per material (few draw calls on a Pi 5). */
 class MergeBuilder {
   constructor() { this.pos = []; this.nor = []; this.uv = []; }
-  add(geo, matrix) {
+  add(geo, matrix, worldUV = 0) {
     const g = geo.index ? geo.toNonIndexed() : geo.clone();
     if (matrix) g.applyMatrix4(matrix);
     if (!g.attributes.normal) g.computeVertexNormals();
     this.pos.push(g.attributes.position.array); this.nor.push(g.attributes.normal.array);
-    this.uv.push(g.attributes.uv ? g.attributes.uv.array : new Float32Array(g.attributes.position.count * 2));
+    if (worldUV) { // world-space texture coords: asphalt tiles evenly on a 1 km road and a 20 m street alike
+      const p = g.attributes.position.array, uv = new Float32Array(g.attributes.position.count * 2);
+      for (let i = 0, j = 0; i < p.length; i += 3, j += 2) { uv[j] = p[i] / worldUV; uv[j + 1] = p[i + 2] / worldUV; }
+      this.uv.push(uv);
+    } else this.uv.push(g.attributes.uv ? g.attributes.uv.array : new Float32Array(g.attributes.position.count * 2));
     g.dispose();
   }
   build(material) {
@@ -67,29 +71,38 @@ class MergeBuilder {
 }
 
 /** World-space lit-window pattern for building facades (works on merged and instanced meshes). */
+export const WINDOW_LIGHTS = { value: 1 }; // 1 at night, ~0.15 by day (set from the real sun)
 function withWindows(mat, warm = 0xffc27a, density = 0.42) {
   mat.onBeforeCompile = (sh) => {
     sh.uniforms.uWin = { value: new THREE.Color(warm) };
     sh.uniforms.uDensity = { value: density };
+    sh.uniforms.uNight = WINDOW_LIGHTS;
     sh.vertexShader = 'varying vec3 vWPos; varying vec3 vWNor;\n' + sh.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>
       vec4 wpw = vec4(transformed, 1.0); vec3 wn = objectNormal;
       #ifdef USE_INSTANCING
         wpw = instanceMatrix * wpw; wn = mat3(instanceMatrix) * wn;
       #endif
       vWPos = (modelMatrix * wpw).xyz; vWNor = normalize(mat3(modelMatrix) * wn);`);
-    sh.fragmentShader = 'uniform vec3 uWin; uniform float uDensity; varying vec3 vWPos; varying vec3 vWNor;\nfloat bbHash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }\n' +
-      sh.fragmentShader.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+    sh.fragmentShader = 'uniform vec3 uWin; uniform float uDensity; uniform float uNight; varying vec3 vWPos; varying vec3 vWNor;\nfloat bbHash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }\nfloat bbNoise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(bbHash(i), bbHash(i + vec2(1, 0)), f.x), mix(bbHash(i + vec2(0, 1)), bbHash(i + vec2(1, 1)), f.x), f.y); }\n' +
+      sh.fragmentShader
+        .replace('#include <map_fragment>', `#include <map_fragment>
+      float bbPane = 0., bbLit = 0., bbSeed = 0.;
       if (abs(vWNor.y) < 0.5 && vWPos.y > 1.2) {
         vec2 t = normalize(vec2(-vWNor.z, vWNor.x));
         float u = dot(vWPos.xz, t), v = vWPos.y;
         vec2 cell = floor(vec2(u / 3.2, v / 3.8)); vec2 f = fract(vec2(u / 3.2, v / 3.8));
-        float pane = step(.28, f.x) * step(f.x, .72) * step(.34, f.y) * step(f.y, .74);
-        float lit = step(1. - uDensity, bbHash(cell + floor(vWPos.xz / 40.)));
-        diffuseColor.rgb *= 1. - pane * .55;
-        totalEmissiveRadiance += uWin * pane * lit * (.22 + .2 * bbHash(cell * 1.7));
-      }`);
+        bbPane = step(.28, f.x) * step(f.x, .72) * step(.34, f.y) * step(f.y, .74);
+        bbLit = step(1. - uDensity, bbHash(cell + floor(vWPos.xz / 40.))); bbSeed = bbHash(cell * 1.7);
+        // weathered precast concrete and brick: streaks run down from each sill
+        float weather = .86 + .14 * bbNoise(vec2(u * .7, v * .7)) - .06 * bbNoise(vec2(u * 3., v * .15));
+        diffuseColor.rgb *= mix(weather, .45, bbPane);
+      }`)
+        .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
+      roughnessFactor = mix(roughnessFactor, .06, bbPane); // tinted architectural glass`)
+        .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+      totalEmissiveRadiance += uWin * bbPane * bbLit * (.22 + .2 * bbSeed) * uNight;`);
   };
-  mat.customProgramCacheKey = () => 'bb-windows-' + warm + density;
+  mat.customProgramCacheKey = () => 'bb-windows2-' + warm + density;
   return mat;
 }
 
@@ -225,14 +238,14 @@ export class KCMOStreetAtlasEngine {
     if (length < 1) return;
     const midX = (x1 + x2) / 2, midZ = (z1 + z2) / 2, angle = Math.atan2(dx, dz);
     const m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler();
-    const place = (b, geo, ox, oy, oz, rx = 0) => {
+    const place = (b, geo, ox, oy, oz, rx = 0, worldUV = 0) => {
       e.set(rx, angle, 0, 'YXZ'); q.setFromEuler(e);
       const off = new THREE.Vector3(ox, 0, oz).applyAxisAngle(new THREE.Vector3(0, 1, 0), angle);
       m.compose(new THREE.Vector3(midX + off.x, oy, midZ + off.z), q, new THREE.Vector3(1, 1, 1));
-      b.add(geo, m);
+      b.add(geo, m, worldUV);
     };
     const B = this._roadB;
-    place(B.road, new THREE.PlaneGeometry(width, length), 0, arterial ? 0.03 : 0.025, 0, -Math.PI / 2);
+    place(B.road, new THREE.PlaneGeometry(width, length), 0, arterial ? 0.03 : 0.025, 0, -Math.PI / 2, 14);
     if (arterial) {
       place(B.center, new THREE.PlaneGeometry(0.28, length), 0, 0.045, 0, -Math.PI / 2);
       for (const lane of [-width / 4, width / 4]) {
