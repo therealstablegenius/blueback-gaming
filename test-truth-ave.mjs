@@ -382,3 +382,14 @@ test('opening shuffle remembers each mode when browser storage rejects access', 
   else delete globalThis.localStorage;
  }
 });
+test('Hallway V2: flagship + 100 interchangeable scenes, five themed doors, door art and scene files present', async () => {
+ const fs = await import('node:fs'), dir = 'axiom0-casino/floor/hall';
+ const d = JSON.parse(fs.readFileSync(dir + '/scenes.json', 'utf8'));
+ assert.equal(d.scenes.length, 100); assert.equal(new Set(d.scenes.map((x) => x.id)).size, 100); assert.equal(new Set(d.scenes.map((x) => x.collection)).size, 10);
+ for (const x of d.scenes) assert.ok(fs.statSync(`${dir}/${x.id}.webp`).size > 10000, x.id);
+ assert.ok(fs.statSync(dir + '/flagship.webp').size > 100000);
+ const html = fs.readFileSync('axiom0-casino/floor/index.html', 'utf8'), css = fs.readFileSync('axiom0-casino/floor/floor.css', 'utf8');
+ for (const door of ['door-tv', 'door-floor', 'door-truthave', 'door-studio', 'door-royale']) assert.match(html, new RegExp(`class="fp-door ${door}"`));
+ for (const id of css.match(/hall\/(BBH-\d{3})\.webp/g) || []) assert.ok(fs.existsSync('axiom0-casino/floor/' + id), id);
+ assert.match(html, /<script src="hall-v2\.js"><\/script>/); assert.ok(!/\sstyle="/.test(html.slice(html.indexOf('id="hallway"'), html.indexOf('id="hallway"') + 6000)), 'no inline styles under the floor CSP');
+});

@@ -153,6 +153,8 @@
     }
   });
   function enterLookedDoor() {
+    var d = window.BBHall && window.BBHall.looked && window.BBHall.looked(); // Hallway V2: the door under the crosshair
+    if (d) { d.click(); return; }
     go(lookX < -0.33 ? '#/tv' : lookX > 0.33 ? '#/studio' : '#/floor');
   }
   var lookBtn = $('hallwayLook');

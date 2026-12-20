@@ -22,6 +22,7 @@ export function localServer(core,options={}){
   for(const name of fs.readdirSync(path.join(root,'casino-floor'))){
     if(fs.statSync(path.join(root,'casino-floor',name)).isFile())assets['/casino-floor/'+name]='casino-floor/'+name;
   }
+  const hall=path.join(root,'casino-floor','hall');if(fs.existsSync(hall))for(const name of fs.readdirSync(hall))assets['/casino-floor/hall/'+name]='casino-floor/hall/'+name;
   assets['/casino-floor/']='casino-floor/index.html';
   for(const f of ['build.json','verify-audio.html','verify-audio.js','verify-audio.css'])assets['/'+f]=f;
   assets['/ez-asides.js']='ez-asides.js';
