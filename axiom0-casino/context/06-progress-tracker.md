@@ -193,3 +193,6 @@ Unit 03 per Howard's spec; it stays a recorded guardrail in
 - Pedestrians are never targets; they take cover when shots fly or a stolen car comes through fast.
 - Steal a car (truth-ave-vehicle.js): V at a parked car (6 curbside spots, kept clear in the atlas) or pull a driver out of slow traffic. WASD drive, SPACE handbrake, chase camera, V to get out. Tasks are done on foot; Truth Ave is closed to cars; Howard's field stalls your engine within 15 m.
 - Tests: test-truth-ave.mjs now 17 (hit chance, reserve ammo, car vs wall, parked spot fix). Release 45/45, root 18/18, SaaS 5/5, AXIOM0 44/45 (pre-existing #35).
+
+## 2026-12-19 — Car radio links
+- Howard's links are now the car-radio defaults: one track (gY9wKHUYWgU) and two YouTube Mixes (Rich The Factor, Fat Tone). The radio accepts playlists/Mixes and rotates sources car by car.
