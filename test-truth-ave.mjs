@@ -366,3 +366,19 @@ test('Killa City Arena page: client layout matches the server arena blocks', asy
  assert.match(src, /EXTRACT = \{ x: 0, z: -48, radius: 5\.5, hold: 15, unlockKills: 8, payout: 1500 \}/);
  assert.deepEqual(A.EXTRACT, { x: 0, z: -48, radius: 5.5, hold: 15, unlockKills: 8, payout: 1500 });
 });
+
+test('opening shuffle remembers each mode when browser storage rejects access', async () => {
+ const O = await floor('truth-ave-openings.js');
+ const saved = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+ Object.defineProperty(globalThis, 'localStorage', { configurable: true, get() { throw new Error('storage denied'); } });
+ try {
+  const roll = () => 0.5;
+  const first = await O.nextOpening(false, null, roll);
+  const hunt = await O.nextOpening(true, null, roll);
+  assert.notEqual((await O.nextOpening(false, null, roll)).index, first.index);
+  assert.notEqual((await O.nextOpening(true, null, roll)).index, hunt.index);
+ } finally {
+  if (saved) Object.defineProperty(globalThis, 'localStorage', saved);
+  else delete globalThis.localStorage;
+ }
+});

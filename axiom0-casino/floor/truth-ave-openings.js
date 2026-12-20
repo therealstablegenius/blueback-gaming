@@ -56,6 +56,7 @@ export const HUNT_OPENINGS = [
   'The ledger is hungry, Howard. Fifteen minutes to feed it. Walk through the buildings. Let them run. Let them hope. Then take them.',
   'The city exhales and you rise. Fifteen minutes. No wall stops you, no runner outruns you. Make the ledger heavy tonight.',
 ];
+const lastInPage = new Map();
 const LAST_KEY = 'bb-truth-ave-last-opening';
 /**
  * The opening for this start. Asks Ezmerelda first (server → Ollama, approved lines only); falls back to a
@@ -63,7 +64,7 @@ const LAST_KEY = 'bb-truth-ave-last-opening';
  */
 export async function nextOpening(hunt = false, fetcher = globalThis.fetch, rand = Math.random) {
   const count = hunt ? HUNT_OPENINGS.length : OPENING_COUNT;
-  let last = -1; try { last = Number(localStorage.getItem(LAST_KEY + (hunt ? '-hunt' : ''))); } catch { /* private mode */ }
+  const key = LAST_KEY + (hunt ? '-hunt' : '');
   let pick = -1, source = 'shuffle';
   if (fetcher) {
     try {
@@ -75,7 +76,13 @@ export async function nextOpening(hunt = false, fetcher = globalThis.fetch, rand
   }
   // Ezmerelda's pick (0–63) seeds a slot; a device roll spreads it across all 1,152 openings.
   let idx = pick >= 0 ? (hunt ? pick : pick + 64 * Math.floor(rand() * Math.ceil(count / 64))) % count : Math.floor(rand() * count);
+  // Read after the async selection so concurrent starts see the latest choice.
+  let last = lastInPage.get(key);
+  if (last === undefined) {
+    try { last = Number(localStorage.getItem(key) ?? -1); } catch { /* storage denied */ }
+  }
   if (idx === last) idx = (idx + 1 + Math.floor(rand() * (count - 1))) % count;
-  try { localStorage.setItem(LAST_KEY + (hunt ? '-hunt' : ''), String(idx)); } catch { /* private mode */ }
+  lastInPage.set(key, idx);
+  try { localStorage.setItem(key, String(idx)); } catch { /* page memory still works */ }
   return { text: hunt ? HUNT_OPENINGS[idx] : openingAt(idx), source, index: idx };
 }

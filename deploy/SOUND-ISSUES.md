@@ -65,3 +65,7 @@ The browser check uses a temporary loopback server, an in-memory database and a 
 - [HRM replay thumbnail](https://github.com/therealstablegenius/blueback-gaming/commit/660e643e5d2bfe88a22011f0faf010880f917541)
 - [First-tap activation and studio controls](https://github.com/therealstablegenius/blueback-gaming/commit/bf54f7d51cee449bdf283562803b97677503a12a)
 - [Build stamp and public voice checks](https://github.com/therealstablegenius/blueback-gaming/commit/df1aa48102955d094ec5b8dc72d753a33df0b77a)
+
+## December 20, 2026 — repeated Truth Ave introductions
+
+The release test caught consecutive identical shuffle lines. With storage denied and a fixed random draw of 0.5, two normal starts both selected index 576. The selector now remembers the last opening per mode in page memory and still saves it for reloads where storage works. The regression test in test-truth-ave.mjs alternates normal and hunt starts with blocked storage and identical draws. With storage blocked, history ends at page reload. This tests line selection only. Physical playback remains unverified.
