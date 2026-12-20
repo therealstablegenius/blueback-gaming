@@ -54,7 +54,7 @@
   </div>
   <div class="mono load-status" id="load-status" role="status">Loading the KCMO street atlas…</div>
   <div class="mono controls-line">
-    CONTROLS: WASD Move | MOUSE Look | SHIFT Sprint | SPACE Jump / Wall-kick | C Slide | Q or RIGHT-CLICK Grapple | E Interact/Hash/Rescue | F Decoy beacon | G Blackbody jammer | CLICK Fire | 1–3 Weapons | R Reload | X Kerr cloak | T Thumper | B AfroKoin Store | P / ESC Pause
+    CONTROLS: WASD Move | MOUSE Look | SHIFT Sprint | SPACE Jump / Wall-kick | C Slide | Q or RIGHT-CLICK Grapple | E Interact/Hash/Rescue | V Steal / exit a car | H Medkit | F Decoy beacon | G Blackbody jammer | CLICK Fire | 1–4 Weapons | R Reload | X Kerr cloak | T Thumper | B AfroKoin Store | P / ESC Pause
   </div>
   <div class="mono fine">Streets, buildings and businesses: © OpenStreetMap contributors (when the live map loads). Weather: Open-Meteo.</div>
   <div class="mono fine">AfroKoin (AFK) here are Blueback demo credits — earned by running, nonredeemable, no real money. Your runner and the city stay on this device.</div>
@@ -149,6 +149,8 @@
 
   <div class="bottom-bar">
     <div class="bars">
+      <div class="bar-label mono"><span>HEALTH</span><span id="health-val">100</span></div>
+      <div class="bar-track"><div class="bar-fill" id="health-fill"></div></div>
       <div class="bar-label mono"><span>RUNNER STAMINA</span><span id="stamina-val">100%</span></div>
       <div class="bar-track"><div class="bar-fill" id="stamina-fill"></div></div>
       <div class="bar-label mono"><span>HOWARD SOUL-TETHER LOCK</span><span id="howard-val">0%</span></div>
@@ -196,6 +198,7 @@
 <div id="event-toast" class="mono" hidden></div>
 <div id="glitch" aria-hidden="true"></div>
 <div id="flash" aria-hidden="true"></div>
+<div id="hurt" aria-hidden="true"></div>
 
 <!-- TOUCH CONTROLS (phones, tablets, Pi 5 touch consoles) -->
 <div id="touch" hidden>
@@ -212,6 +215,8 @@
     <button type="button" data-t="fire">FIRE</button>
     <button type="button" data-t="cloak">CLOAK</button>
     <button type="button" data-t="thumper">THUMP</button>
+    <button type="button" data-t="car">CAR</button>
+    <button type="button" data-t="med">MED</button>
     <button type="button" data-t="pause">II</button>
   </div>
 </div>

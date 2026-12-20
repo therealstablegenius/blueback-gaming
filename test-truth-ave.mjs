@@ -86,7 +86,7 @@ test('armory: swept hits cannot tunnel at Mach 4; Coil Lance strips the shield; 
  assert.notEqual(A.segmentHitsCylinder({x: 0, y: 1.5, z: 0}, {x: 22.7, y: 1.5, z: 0}, 10, 0, 1.0, 0, 2.3), null);
  assert.equal(A.segmentHitsCylinder({x: 0, y: 1.5, z: 5}, {x: 22.7, y: 1.5, z: 5}, 10, 0, 1.0, 0, 2.3), null);
  const ids = A.AXIOM_ARMORY_CATALOG.map((i) => i.id);
- assert.deepEqual(ids, ['axiom_pdw_762', 'paseo_arc_railgun', 'independence_scatter_12', 'grapple_winch_mk2', 'kerr_phase_cloak', 'seismic_thumper_beacon', 'soul_anchor_syringe', 'unit04_coolant_canister']);
+ assert.deepEqual(ids, ['axiom_pdw_762', 'paseo_arc_railgun', 'independence_scatter_12', 'kc9_sidearm', 'grapple_winch_mk2', 'kerr_phase_cloak', 'seismic_thumper_beacon', 'soul_anchor_syringe', 'unit04_coolant_canister', 'ammo_bundle', 'kevlar_vest', 'field_medkit']);
  const lance = A.AXIOM_ARMORY_CATALOG.find((i) => i.id === 'paseo_arc_railgun');
  assert.equal(lance.ballistics.stripsShield, 4.5); assert.equal(lance.costAFK, 450);
  assert.ok(A.SHIELD_KNOCKBACK < 0.5 && A.SHIELD_STUN < 0.5);
@@ -223,4 +223,33 @@ test('car radio only plays real YouTube links; traffic keeps right and the rail 
  assert.match(readFileSync('axiom0-casino/floor/truth-ave.html', 'utf8'), /openstreetmap\.org\/copyright/);
  const traffic = readFileSync('axiom0-casino/floor/truth-ave-traffic.js', 'utf8');
  assert.match(traffic, /southbound \(\+z\) keeps west \(-x\); eastbound \(\+x\) keeps south \(\+z\)/);
+});
+
+test('street combat: crews miss more at range, at speed and against cars; guns run dry without reserve ammo', async () => {
+ await floor('truth-ave-humans.js');
+ const {hitChance} = await floor('truth-ave-combat.js');
+ assert.ok(hitChance(10, 0) > hitChance(60, 0));
+ assert.ok(hitChance(20, 0) > hitChance(20, 9));
+ assert.ok(hitChance(20, 0, true) < hitChance(20, 0));
+ for (const d of [0, 30, 500]) for (const v of [0, 30]) { const p = hitChance(d, v); assert.ok(p >= 0.06 && p <= 0.5); }
+ const A = await floor('truth-ave-armory.js');
+ const sys = Object.create(A.AxiomArmorySystem.prototype);
+ sys.reserve = {kc9_sidearm: 20};
+ assert.equal(sys.take('kc9_sidearm', 15), 15); assert.equal(sys.take('kc9_sidearm', 15), 5); assert.equal(sys.take('kc9_sidearm', 15), 0);
+ assert.equal(sys.rounds('kc9_sidearm'), 0);
+});
+
+test('stolen cars: drive forward, bounce off buildings, and parked cars stay clear of the city blocks', async () => {
+ await floor('truth-ave-core.js'); const At = await floor('truth-ave-atlas.js');
+ const V = await floor('truth-ave-vehicle.js');
+ const scene = {add() {}, remove() {}};
+ const vs = new V.VehicleSystem(scene);
+ const idx = {queryRadius(x, z, r, out) { out.length = 0; out.push({minX: -50, maxX: 50, minZ: -40, maxZ: -30, maxY: 10}); return out; }};
+ const car = vs.add(0, 0, Math.PI, 0xff0000); // facing -z toward the wall
+ vs.enter(car);
+ for (let i = 0; i < 240; i++) vs.drive(1 / 60, {throttle: 1, steer: 0, handbrake: false}, idx, [], Infinity);
+ assert.ok(car.z > -30, 'car never passes through the wall');
+ assert.ok(car.z < -5, 'car actually drove');
+ assert.ok(At.PARKED_SPOTS.length >= 6);
+ assert.ok(At.PARKED_SPOTS.some(([x, z]) => x === 70 && z === 1722.5), '18th & Vine car moved out of the building');
 });

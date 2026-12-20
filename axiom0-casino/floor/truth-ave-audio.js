@@ -140,6 +140,16 @@ export class AxiomAudioSystem {
   chord(base = 440) { [1, 1.25, 1.5, 2].forEach((m, i) => this.playTone(base * m, 0.5, 'triangle', 0.09, i * 0.06)); }
   shatter() { for (let i = 0; i < 8; i++) this.playTone(1400 + Math.random() * 1800, 0.18, 'square', 0.04, i * 0.025); }
   thud() { this.playTone(70, 0.35, 'sine', 0.3); }
+  /** Street gunfire: a short noise crack, quieter with distance (metres). */
+  gunshot(dist = 20) {
+    if (!this.ctx) return;
+    const c = this.ctx, t = c.currentTime, len = Math.floor(c.sampleRate * 0.12), buf = c.createBuffer(1, len, c.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
+    const src = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
+    src.buffer = buf; f.type = 'lowpass'; f.frequency.value = 2600 - Math.min(2000, dist * 25);
+    g.gain.value = Math.max(0.03, 0.4 - dist * 0.005);
+    src.connect(f); f.connect(g); g.connect(this.master); src.start(t);
+  }
 
   caption(text, ms = 9000) {
     const el = this.captionEl || (this.captionEl = document.getElementById('voice-caption'));
