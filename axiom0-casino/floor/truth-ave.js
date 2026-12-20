@@ -368,7 +368,7 @@ $('btn-radio-save').addEventListener('click', () => {
   const links = $('radio-links').value.split(/\s+/).filter(Boolean).slice(0, 25);
   save.radioLinks = links; persist();
   const n = radio.setLinks([...DEFAULT_CAR_RADIO, ...links]);
-  $('radio-note').textContent = n ? `${n} track(s) on the car radio.` : 'No valid YouTube links yet.';
+  $('radio-note').textContent = n ? `${n} song/mix link(s) on the car radio.` : 'No valid YouTube links yet.';
 });
 $('btn-radio-toggle').addEventListener('click', (e) => { radio.on = !radio.on; e.target.textContent = 'CAR RADIO: ' + (radio.on ? 'ON' : 'OFF'); });
 $('btn-topup-afk').addEventListener('click', () => { save.afk += 100; persist(); audio.playTone(780, 0.2); renderStoreUI(); updateHUD(); });

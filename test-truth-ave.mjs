@@ -216,7 +216,11 @@ test('car radio only plays real YouTube links; traffic keeps right and the rail 
  assert.equal(Rd.youtubeId('https://www.youtube.com/shorts/dQw4w9WgXcQ'), 'dQw4w9WgXcQ');
  assert.equal(Rd.youtubeId('https://evil.example/watch?v=dQw4w9WgXcQ'), null);
  assert.equal(Rd.youtubeId('javascript:alert(1)'), null);
- assert.deepEqual(Rd.DEFAULT_CAR_RADIO.filter((l) => !Rd.youtubeId(l)), [], 'every default radio link is a real YouTube link');
+ assert.deepEqual(Rd.DEFAULT_CAR_RADIO.filter((l) => !Rd.youtubeId(l) && !Rd.youtubeList(l)), [], 'every default radio link is a real YouTube video or playlist');
+ assert.equal(Rd.youtubeList('https://youtube.com/playlist?list=RDEMcmqCHy0z18MfDQPGnmOuaw&playnext=1&si=x'), 'RDEMcmqCHy0z18MfDQPGnmOuaw');
+ assert.equal(Rd.youtubeList('https://evil.example/playlist?list=RDEMcmqCHy0z18MfDQPGnmOuaw'), null);
+ assert.equal(Rd.youtubeId('https://youtu.be/gY9wKHUYWgU?is=6WThcuFWi2BWHw9o'), 'gY9wKHUYWgU');
+ const r = new Rd.CarRadio(null); assert.equal(r.setLinks(Rd.DEFAULT_CAR_RADIO), 3); assert.equal(r.sources.length, 3);
  const atlas = readFileSync('axiom0-casino/floor/truth-ave-atlas.js', 'utf8');
  assert.match(atlas, /keepClear\.push\(\{ minX: RAIL\.x0, maxX: RAIL\.x1/);
  assert.match(atlas, /© OpenStreetMap contributors/);
