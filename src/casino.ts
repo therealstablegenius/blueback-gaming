@@ -35,27 +35,55 @@ export class Casino{
  async auth(req:Request,register:boolean){const d=await body(req);assert(typeof d.username==='string'&&typeof d.password==='string'&&d.password.length>=12&&d.password.length<=128,'Username and 12–128 character passphrase required');const username=d.username.trim().toLowerCase();assert(USER.test(username),'Username: 3–24 letters, digits, dot, dash or underscore; starts with letter');const password=d.password;
   const ip=req.headers.get('CF-Connecting-IP')||'local';this.limit('arcade-auth-ip:'+await sha256(ip),12);this.limit('arcade-auth-name:'+username,6);
   const old=this.one('SELECT * FROM arcade_users WHERE username=?',username);
-  if(register){if(old)return fail(409,'Username unavailable');const id=crypto.randomUUID(),salt=freshSeed(),hash=await passwordHash(password,salt),raw=freshSeed(),session=await sha256(raw);try{this.db.tx(()=>{this.db.exec('INSERT INTO arcade_users VALUES(?,?,?,?,?)',id,username,salt,hash,NOW());this.db.exec('INSERT INTO arcade_sessions VALUES(?,?,?)',session,id,NOW()+ttl)})}catch{ return fail(409,'Username unavailable') }return json({user:{id,username}},201,{'Set-Cookie':this.cookie(raw,req)})}
+  if(register){if(old||username.startsWith('guest-'))return fail(409,'Username unavailable');const id=crypto.randomUUID(),salt=freshSeed(),hash=await passwordHash(password,salt),raw=freshSeed(),session=await sha256(raw);try{this.db.tx(()=>{this.db.exec('INSERT INTO arcade_users VALUES(?,?,?,?,?)',id,username,salt,hash,NOW());this.db.exec('INSERT INTO arcade_sessions VALUES(?,?,?)',session,id,NOW()+ttl)})}catch{ return fail(409,'Username unavailable') }return json({user:{id,username}},201,{'Set-Cookie':this.cookie(raw,req)})}
   const hash=await passwordHash(password,old?.salt||'0'.repeat(64));if(!old||!equal(hash,old.password_hash))return fail(401,'Invalid username or passphrase');const raw=freshSeed(),session=await sha256(raw);this.db.tx(()=>{this.db.exec('DELETE FROM arcade_sessions WHERE expires<=?',NOW());this.db.exec('INSERT INTO arcade_sessions VALUES(?,?,?)',session,old.id,NOW()+ttl)});return json({user:{id:old.id,username}},200,{'Set-Cookie':this.cookie(raw,req)})
  }
  room(id:string){assert(ID.test(id),'Invalid table ID');const r=this.one('SELECT r.*,h.username AS host_name,g.username AS guest_name FROM arcade_rooms r JOIN arcade_users h ON h.id=r.host LEFT JOIN arcade_users g ON g.id=r.guest WHERE r.id=?',id);assert(r,'Table not found');return r}
- view(r:any,user:string){const seat=r.host===user?0:r.guest===user?1:-1;assert(seat!==-1,'Join this table first');const state=r.state?playerView(JSON.parse(r.state),seat):null;return {id:r.id,game:r.game,players:[r.host_name,r.guest===HOUSE?'Ezmerelda’s House':r.guest_name],solo:r.guest===HOUSE,seat,status:r.status,version:r.version,state}}
+ view(r:any,user:string){const seat=r.host===user?0:r.guest===user?1:-1;assert(seat!==-1,'Join this table first');const state=r.state?playerView(JSON.parse(r.state),seat):null;return {id:r.id,game:r.game,players:[r.host_name,r.guest===HOUSE?'Ezmerelda · AI house':r.guest_name],solo:r.guest===HOUSE,seat,status:r.status,version:r.version,state}}
  list(user:string){return this.db.exec("SELECT r.id,r.game,r.status,r.updated,h.username AS host_name,g.username AS guest_name,r.host=? AS is_host,r.guest=? AS is_guest FROM arcade_rooms r JOIN arcade_users h ON h.id=r.host LEFT JOIN arcade_users g ON g.id=r.guest WHERE (r.status='waiting' OR r.host=? OR r.guest=?) AND r.updated>? ORDER BY r.updated DESC LIMIT 80",user,user,user,user,NOW()-604800).map(r=>({id:r.id,game:r.game,status:r.status,updated:r.updated,players:[r.host_name,r.guest_name],mine:Boolean(r.is_host||r.is_guest)}))}
+ /** One-tap guest seat: random name, a password hash that can never match (like the house seat), 7-day session. */
+ async guest(req:Request){
+  const ip=req.headers.get('CF-Connecting-IP')||'local';this.limit('arcade-guest-ip:'+await sha256(ip),10);
+  const id=crypto.randomUUID(),username='guest-'+freshSeed().slice(0,8),raw=freshSeed(),session=await sha256(raw);
+  this.db.tx(()=>{this.db.exec('INSERT INTO arcade_users VALUES(?,?,?,?,?)',id,username,'0'.repeat(64),'',NOW());this.db.exec('INSERT INTO arcade_sessions VALUES(?,?,?)',session,id,NOW()+ttl)});
+  return json({user:{id,username,guest:true}},201,{'Set-Cookie':this.cookie(raw,req)});
+ }
+ /** Keep a guest's tables: turn the guest seat into a named account (same id, new name + passphrase). */
+ async claim(req:Request){
+  const u=await this.account(req);if(!u)return fail(401,'Sign in to Blueback Gaming');
+  const row=this.one('SELECT * FROM arcade_users WHERE id=?',u.id);assert(row&&row.password_hash===''&&String(row.username).startsWith('guest-'),'Only a guest seat can be claimed');
+  const d=await body(req);assert(typeof d.username==='string'&&typeof d.password==='string'&&d.password.length>=12&&d.password.length<=128,'Username and 12–128 character passphrase required');
+  const username=d.username.trim().toLowerCase();assert(USER.test(username)&&!username.startsWith('guest-')&&username!==HOUSE_NAME,'Username: 3–24 letters, digits, dot, dash or underscore; starts with letter');
+  this.limit('arcade-auth-name:'+username,6);
+  if(this.one('SELECT id FROM arcade_users WHERE username=?',username))return fail(409,'Username unavailable');
+  const salt=freshSeed(),hash=await passwordHash(d.password,salt);
+  this.db.exec('UPDATE arcade_users SET username=?,salt=?,password_hash=? WHERE id=?',username,salt,hash,u.id);
+  return json({user:{id:u.id,username}});
+ }
+ /** Tables waiting for a second player, visible without signing in. */
+ openTables(){return (this.db.exec("SELECT r.id,r.game,r.updated,h.username AS host_name FROM arcade_rooms r JOIN arcade_users h ON h.id=r.host WHERE r.status='waiting' AND r.updated>? ORDER BY r.updated DESC LIMIT 40",NOW()-86400) as any[]).map((r)=>({id:r.id,game:r.game,host:String(r.host_name).startsWith('guest-')?'Guest':r.host_name,updated:r.updated}))}
  async fetch(req:Request){try{const url=new URL(req.url),path=url.pathname;const method=req.method;
   if(method==='POST'&&req.headers.get('origin')!==url.origin)return fail(403,'Same-origin request required');
   if(path==='/casino/register'&&method==='POST')return await this.auth(req,true);
   if(path==='/casino/login'&&method==='POST')return await this.auth(req,false);
   if(path==='/casino/logout'&&method==='POST'){const h=await this.token(req);if(h)this.db.exec('DELETE FROM arcade_sessions WHERE hash=?',h);return json({ok:true},200,{'Set-Cookie':this.cookie('',req,0)})}
+  // No sign-in wall: a guest seat in one tap (practice credits only), open tables visible to everyone.
+  if(path==='/casino/guest'&&method==='POST')return await this.guest(req);
+  if(path==='/casino/open'&&method==='GET')return json({tables:this.openTables(),games:GAMES,mode:'DEMO_ONLY'});
+  if(path==='/casino/claim'&&method==='POST')return await this.claim(req);
   const u=await this.account(req);if(!u)return fail(401,'Sign in to Blueback Gaming');this.limit('arcade-user:'+u.id,180);
   if(path==='/casino/host'&&method==='POST'){
    const {game}=await body(req);rule(GAMES.includes(game),'Unknown table');
    const pick=this.welcome?await this.welcome(game):-1;
    return json({source:pick===-1?'local':'ollama',friendly:pick===1});
   }
-  if(path==='/casino/me'&&method==='GET')return json({user:u,mode:'DEMO_ONLY'});
+  if(path==='/casino/me'&&method==='GET')return json({user:{...u,guest:String(u.username).startsWith('guest-')},mode:'DEMO_ONLY'});
   if(path==='/casino/rooms'&&method==='GET')return json({rooms:this.list(u.id),games:GAMES});
   if(path==='/casino/craps-rules'&&method==='GET')return json({bets:CRAPS_BETS,practice:true});
-  if(path==='/casino/rooms'&&method==='POST'){const d=await body(req);assert(GAMES.includes(d.game)&&typeof d.key==='string'&&KEY.test(d.key),'Invalid game or request key');return json(this.db.tx(()=>{const old=this.one('SELECT * FROM arcade_creates WHERE user_id=? AND key=?',u.id,d.key);if(old){assert(old.game===d.game,'Request key reused');return this.view(this.room(old.room),u.id)}const count=this.one("SELECT COUNT(*) AS n FROM arcade_rooms WHERE (host=? OR guest=?) AND status IN ('waiting','active')",u.id,u.id).n;assert(count<8,'Maximum eight unfinished tables per user');const id=crypto.randomUUID();if(d.solo===true){assert(this.one('SELECT id FROM arcade_users WHERE id=? AND username=?',HOUSE,HOUSE_NAME),'House seat unavailable');const state=newGame(d.game as Game);housePlay(state);this.db.exec("INSERT INTO arcade_rooms VALUES(?,?,?,?,?,?,1,?,?)",id,d.game,u.id,HOUSE,state.finished?'finished':'active',JSON.stringify(state),NOW(),NOW())}else this.db.exec("INSERT INTO arcade_rooms VALUES(?,?,?,NULL,'waiting',NULL,1,?,?)",id,d.game,u.id,NOW(),NOW());this.db.exec('INSERT INTO arcade_creates VALUES(?,?,?,?)',u.id,d.key,d.game,id);return this.view(this.room(id),u.id)}),201)}
+  if(path==='/casino/rooms'&&method==='POST'){const d=await body(req);assert(GAMES.includes(d.game)&&typeof d.key==='string'&&KEY.test(d.key),'Invalid game or request key');return json(this.db.tx(()=>{const old=this.one('SELECT * FROM arcade_creates WHERE user_id=? AND key=?',u.id,d.key);if(old){assert(old.game===d.game,'Request key reused');return this.view(this.room(old.room),u.id)}let count=this.one("SELECT COUNT(*) AS n FROM arcade_rooms WHERE (host=? OR guest=?) AND status IN ('waiting','active')",u.id,u.id).n;
+   // hopping between games: a new table retires your oldest unfinished solo table instead of hitting the cap
+   if(count>=8){const old=this.one("SELECT id,state FROM arcade_rooms WHERE host=? AND guest=? AND status='active' ORDER BY updated ASC LIMIT 1",u.id,HOUSE);if(old){const st=JSON.parse(old.state);st.finished=true;st.winner=null;st.message='Table set aside when you started another solo game.';this.db.exec("UPDATE arcade_rooms SET status='finished',state=?,version=version+1,updated=? WHERE id=?",JSON.stringify(st),NOW(),old.id);count--}}
+   assert(count<8,'Maximum eight unfinished tables per user');const id=crypto.randomUUID();if(d.solo===true){assert(this.one('SELECT id FROM arcade_users WHERE id=? AND username=?',HOUSE,HOUSE_NAME),'House seat unavailable');const state=newGame(d.game as Game);housePlay(state);this.db.exec("INSERT INTO arcade_rooms VALUES(?,?,?,?,?,?,1,?,?)",id,d.game,u.id,HOUSE,state.finished?'finished':'active',JSON.stringify(state),NOW(),NOW())}else this.db.exec("INSERT INTO arcade_rooms VALUES(?,?,?,NULL,'waiting',NULL,1,?,?)",id,d.game,u.id,NOW(),NOW());this.db.exec('INSERT INTO arcade_creates VALUES(?,?,?,?)',u.id,d.key,d.game,id);return this.view(this.room(id),u.id)}),201)}
   const match=path.match(/^\/casino\/rooms\/([0-9a-f-]{36})(?:\/(join|action|leave))?$/);
   if(!match)return fail(404,'Not found');const id=match[1],verb=match[2];
   if(!verb&&method==='GET'){try{return json(this.view(this.room(id),u.id))}catch(e){return fail(403,'Join this table first')}}
