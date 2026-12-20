@@ -172,6 +172,18 @@
   <div class="mono fine">← / → or mouse wheel to tune · hold steady on the signal</div>
 </div>
 
+<!-- CLIP THEATER: the replay and the finished clip fill whatever screen they play on -->
+<div id="clip-theater" hidden role="dialog" aria-modal="true" aria-label="Your Truth Ave clip">
+  <div id="clip-live" class="clip-frame"></div>
+  <video id="clip-video" class="clip-frame" playsinline muted loop hidden></video>
+  <div class="clip-bar" id="clip-bar">
+    <span class="mono" id="clip-note">RECORDING YOUR CLIP…</span>
+    <button type="button" class="btn" id="clip-save" hidden>SAVE VIDEO</button>
+    <button type="button" class="btn btn-secondary" id="clip-share" hidden>SHARE</button>
+    <button type="button" class="btn btn-secondary" id="clip-full">FULL SCREEN</button>
+    <button type="button" class="btn btn-secondary" id="clip-close" hidden>CLOSE</button>
+  </div>
+</div>
 <div id="voice-caption" hidden></div>
 <div id="event-toast" class="mono" hidden></div>
 <div id="glitch" aria-hidden="true"></div>
