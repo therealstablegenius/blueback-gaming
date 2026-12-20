@@ -232,3 +232,14 @@ Unit 03 per Howard's spec; it stays a recorded guardrail in
 - Truth Ave openings (truth-ave-openings.js): 1,152 dark Howard openings (12 arrivals × 8 rule lines × 12 threats); a different one every start, never the same twice running. /truth-ave/opening: Ezmerelda asks Ollama (when OLLAMA/OLLAMA_MODEL are set) to pick an index among the approved lines only — no free text, no player data; otherwise the device shuffles. Live worker has no Ollama binding today → shuffle.
 - Voice smoothing: waits for system voices (no voice switch on the first word), sentence-by-sentence queue (Chrome cut-offs), lower/slower (pitch 0.8, rate 0.9), prefers neural/natural voices, ducks game audio under Howard.
 - Tests: test-truth-ave.mjs 21; release 49/49; root 18/18; SaaS 5/5; AXIOM0 44/45 (pre-existing #35); demo SINGS/SILENT.
+
+## 2026-12-20 — Defect list (P0/P1), controls & accessibility, Truth Ave brand
+- P0 fixed: /truth-ave and /killa-city 308 to /casino-floor/*.html (served in place, their relative JS/CSS 404'd → unstyled / never booted). /truthave → brand page.
+- YouTube error 153: floor pages now send Referrer-Policy strict-origin-when-cross-origin (site default no-referrer starved the player of its origin); iframes set referrerpolicy; 152/153 fail every source at once; 10 s no-handshake fallback to the local deck.
+- Truth Ave AFK: one renderAfk() for every readout (HUD, combat bar, store, Gunsmith, pause, ending), refreshed on every persist.
+- Chess/world GPU: nearest 7 point/spot lights only (constant count, no shader recompiles; was 23); chess focus hides the city's small props from 30 m up. Chess view 730 → 394 draw calls, frame 5.5 → 2.9 ms (SwiftShader).
+- Arena regression (real loop, aimbot harness): ammo starvation in wave 1 found and fixed (carbine 7 mags, crate guaranteed when low, wave-clear supply drop, auto-switch when dry, recoil recovery). Wave 1 → 2 verified.
+- game-input.js (shared): difficulty Recruit/Runner/Killa (bot damage, bot/Howard toughness, payout multiplier), key remapping (capture layer → default codes), Gamepad API (standard mapping + menu navigation), subtitles on/off/size/solid background, mouse/controller sensitivity, invert Y. Wired into Truth Ave and Killa City; touch controls gained reload/gun/more drawer (Truth Ave) and crouch/tacticals/blade/music (Arena).
+- Monitor: deploy/smoke.mjs real-browser boot test (short URLs, styles applied, game starts, no page/asset errors) hourly + after deploys.
+- Truth Ave brand: /casino-floor/truthave.html standalone page; hallway TRUTH AVE door + 3D WORLDS cards; 3D world portal → brand page.
+- Tests: truth-ave 21; release 49; root 18; SaaS 5; AXIOM0 44/45 (pre-existing #35); demo SINGS/SILENT.

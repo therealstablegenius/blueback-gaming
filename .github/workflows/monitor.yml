@@ -6,6 +6,7 @@ name: Monitor bluebackgaming.com
 on:
   schedule:
     - cron: '*/10 * * * *'
+    - cron: '7 * * * *'   # hourly: real-browser game boot test
   workflow_run:
     workflows: ['Deploy casino (bluebackgaming worker)']
     types: [completed]
@@ -23,11 +24,13 @@ concurrency:
 jobs:
   monitor:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
         with:
-          sparse-checkout: deploy/monitor.mjs
+          sparse-checkout: |
+            deploy/monitor.mjs
+            deploy/smoke.mjs
           sparse-checkout-cone-mode: false
       - uses: actions/setup-node@v4
         with:
@@ -43,20 +46,33 @@ jobs:
         id: check
         continue-on-error: true
         run: node deploy/monitor.mjs ${{ github.event_name != 'schedule' && '--deep' || '' }}
+      - name: Real-browser smoke (games boot, styled, no errors)
+        id: smoke
+        if: github.event_name != 'schedule' || github.event.schedule == '7 * * * *'
+        continue-on-error: true
+        run: |
+          npm i --no-save --no-package-lock playwright@1 >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
+          node deploy/smoke.mjs
+      - uses: actions/upload-artifact@v4
+        if: steps.smoke.outcome == 'failure'
+        with:
+          name: smoke-screenshots
+          path: smoke-shots/
       - name: Open, update or close the monitor issue
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-          SITE_OK: ${{ steps.check.outcome == 'success' }}
+          SITE_OK: ${{ steps.check.outcome == 'success' && steps.smoke.outcome != 'failure' }}
           DEPLOY: ${{ steps.deploy.outputs.conclusion }}
         run: |
           TITLE="🔴 Site monitor: bluebackgaming.com needs attention"
           gh label create site-monitor --color d73a4a --description "Automatic live-site monitor" -R "$REPO" 2>/dev/null || true
           NUM=$(gh issue list -R "$REPO" --label site-monitor --state open --json number --jq '.[0].number' 2>/dev/null || true)
           BAD=false; [ "$SITE_OK" != "true" ] && BAD=true; [ -n "$DEPLOY" ] && [ "$DEPLOY" != "success" ] && BAD=true
-          SIG=$( { echo "$DEPLOY"; grep -E '^- \*\*' monitor-report.md | sed -E 's/ \([0-9]+ ms\)$//'; } | sha1sum | cut -c1-12)
-          { [ -n "$DEPLOY" ] && [ "$DEPLOY" != "success" ] && echo "### ❌ The last deploy finished: **$DEPLOY**" && echo; cat monitor-report.md; echo; echo "Run: $RUN_URL"; echo "<!-- sig:$SIG -->"; } > body.md
+          SIG=$( { echo "$DEPLOY"; cat monitor-report.md smoke-report.md 2>/dev/null | grep -E '^- \*\*' | sed -E 's/ \([0-9]+ ms\)$//'; } | sha1sum | cut -c1-12)
+          { [ -n "$DEPLOY" ] && [ "$DEPLOY" != "success" ] && echo "### ❌ The last deploy finished: **$DEPLOY**" && echo; cat monitor-report.md; [ -f smoke-report.md ] && { echo; cat smoke-report.md; }; echo; echo "Run: $RUN_URL"; echo "<!-- sig:$SIG -->"; } > body.md
           if [ "$BAD" = true ]; then
             if [ -z "$NUM" ]; then gh issue create -R "$REPO" --title "$TITLE" --label site-monitor --body-file body.md
             else

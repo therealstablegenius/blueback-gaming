@@ -50,6 +50,7 @@
     <button type="button" class="btn" id="btn-start" disabled>MAPPING KANSAS CITY…</button>
     <button type="button" class="btn btn-secondary" id="btn-howard">PLAY AS HOWARD · 300 AFK · 15-MIN HUNT</button>
     <button type="button" class="btn btn-secondary" id="btn-play-intro-audio">PREVIEW OPENING AUDIO</button>
+    <button type="button" class="btn btn-secondary" id="btn-settings-intro">SETTINGS · CONTROLS</button>
     <a class="btn btn-secondary" href="/casino-floor/#/walk">← BACK TO THE ORACLE 3D</a>
   </div>
   <div class="mono load-status" id="load-status" role="status">Loading the KCMO street atlas…</div>
@@ -83,6 +84,10 @@
   </div>
 </div>
 
+<!-- SETTINGS (game-input.js) -->
+<div id="ta-settings" class="modal hidden" role="dialog" aria-modal="true" aria-label="Settings">
+  <div class="store-panel"><div id="ta-settings-body"></div><button type="button" class="btn" id="ta-settings-close">DONE</button></div>
+</div>
 <!-- PAUSE MENU -->
 <div id="pause-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Paused">
   <div class="store-panel pause-panel">
@@ -94,6 +99,7 @@
       <button type="button" class="btn btn-secondary" id="btn-sound">SOUND: ON</button>
       <button type="button" class="btn btn-secondary" id="btn-voice">HOWARD'S VOICE: ON</button>
       <button type="button" class="btn btn-secondary" id="btn-radio-toggle">CAR RADIO: ON</button>
+      <button type="button" class="btn btn-secondary" id="btn-settings">SETTINGS · DIFFICULTY · CONTROLS · SUBTITLES</button>
       <label class="mono radio-label" for="radio-links">CAR RADIO — paste YouTube links (one per line); cruising cars play them as they ride by</label>
       <textarea id="radio-links" rows="3" spellcheck="false" placeholder="https://www.youtube.com/watch?v=…"></textarea>
       <button type="button" class="btn btn-secondary" id="btn-radio-save">SAVE RADIO LINKS</button>
@@ -255,21 +261,24 @@
     <button type="button" data-t="sprint">RUN</button>
     <button type="button" data-t="slide">CROUCH</button>
     <button type="button" data-t="grapple">HOOK</button>
-    <button type="button" data-t="decoy">DECOY</button>
-    <button type="button" data-t="jammer">JAM</button>
-    <button type="button" data-t="store">STORE</button>
-    <button type="button" data-t="fire">FIRE</button>
+    <button type="button" data-t="decoy" class="more">DECOY</button>
+    <button type="button" data-t="jammer" class="more">JAM</button>
+    <button type="button" data-t="store" class="more">STORE</button>
+    <button type="button" data-t="fire" class="big">FIRE</button>
     <button type="button" data-t="aim">AIM</button>
-    <button type="button" data-t="frag_grenade" class="tac-btn" hidden>FRAG</button>
-    <button type="button" data-t="emp_pulse" class="tac-btn" hidden>EMP</button>
-    <button type="button" data-t="stim_injector" class="tac-btn" hidden>STIM</button>
-    <button type="button" data-t="deploy_shield" class="tac-btn" hidden>WALL</button>
-    <button type="button" data-t="recon_dart" class="tac-btn" hidden>DART</button>
-    <button type="button" data-t="cloak">CLOAK</button>
-    <button type="button" data-t="thumper">THUMP</button>
-    <button type="button" data-t="car">CAR</button>
-    <button type="button" data-t="med">MED</button>
-    <button type="button" data-t="pause">II</button>
+    <button type="button" data-t="reload">RELOAD</button>
+    <button type="button" data-t="next">GUN</button>
+    <button type="button" data-t="more">MORE</button>
+    <button type="button" data-t="frag_grenade" class="tac-btn more" hidden>FRAG</button>
+    <button type="button" data-t="emp_pulse" class="tac-btn more" hidden>EMP</button>
+    <button type="button" data-t="stim_injector" class="tac-btn more" hidden>STIM</button>
+    <button type="button" data-t="deploy_shield" class="tac-btn more" hidden>WALL</button>
+    <button type="button" data-t="recon_dart" class="tac-btn more" hidden>DART</button>
+    <button type="button" data-t="cloak" class="more">CLOAK</button>
+    <button type="button" data-t="thumper" class="more">THUMP</button>
+    <button type="button" data-t="car" class="more">CAR</button>
+    <button type="button" data-t="med" class="more">MED</button>
+    <button type="button" data-t="pause" class="more">II</button>
   </div>
 </div>
 

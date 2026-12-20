@@ -31,6 +31,7 @@
   <div class="kc-actions">
     <button type="button" class="btn" id="btn-deploy-online">DEPLOY — CO-OP ONLINE</button>
     <button type="button" class="btn btn-secondary" id="btn-deploy-solo">DEPLOY SOLO</button>
+    <button type="button" class="btn btn-secondary" id="btn-settings">SETTINGS · DIFFICULTY · CONTROLS</button>
   </div>
   <label class="mono kc-file">+ LOAD YOUR OWN MP3/WAV FOR THE ARENA (Fat Tone · Tech N9ne · Rich The Factor…)<input type="file" id="kc-track" accept="audio/*" multiple></label>
   <p class="mono fine kc-controls">WASD move · SHIFT sprint · C/CTRL slide · SPACE jump · CLICK fire · RIGHT-CLICK aim · 1–6 Arsenal (1 carbine · 2 shotgun · 3 railgun · 4 SMG · 5 launcher · 6 blade) · wheel cycles · T/Y/U mods · R reload · G frag (hold) · Q EMP · X stim · V shield · F recon dart · B armory · M music · ESC pause</p>
@@ -49,7 +50,7 @@
 <!-- PAUSE -->
 <div id="screen-pause" class="kc-screen hidden">
   <h1>PAUSED</h1>
-  <div class="kc-actions"><button type="button" class="btn" id="btn-resume">RESUME</button><button type="button" class="btn btn-secondary" id="btn-music">MUSIC: ON</button><button type="button" class="btn btn-secondary" id="btn-quit">QUIT TO TITLE</button></div>
+  <div class="kc-actions"><button type="button" class="btn" id="btn-resume">RESUME</button><button type="button" class="btn btn-secondary" id="btn-music">MUSIC: ON</button><button type="button" class="btn btn-secondary" id="btn-settings2">SETTINGS</button><button type="button" class="btn btn-secondary" id="btn-quit">QUIT TO TITLE</button></div>
 </div>
 
 <!-- ARMORY (press B) -->
@@ -65,6 +66,11 @@
     </div>
     <button type="button" class="btn" id="kc-shop-close">BACK TO THE FIGHT</button>
   </div>
+</div>
+
+<!-- SETTINGS (difficulty, subtitles, look, key remapping, controller map) -->
+<div id="kc-settings" class="modal hidden" role="dialog" aria-modal="true" aria-label="Settings">
+  <div class="store-panel"><div id="kc-settings-body"></div><button type="button" class="btn" id="kc-settings-close">DONE</button></div>
 </div>
 
 <!-- HUD -->
@@ -102,15 +108,23 @@
 <div id="touch" hidden>
   <div id="stick" class="stick"><div id="stick-knob"></div></div>
   <div class="touch-buttons">
-    <button type="button" data-t="fire">FIRE</button>
+    <button type="button" data-t="fire" class="big">FIRE</button>
     <button type="button" data-t="aim">AIM</button>
     <button type="button" data-t="jump">JUMP</button>
     <button type="button" data-t="sprint">RUN</button>
+    <button type="button" data-t="crouch">SLIDE</button>
     <button type="button" data-t="reload">RELOAD</button>
-    <button type="button" data-t="frag">FRAG</button>
     <button type="button" data-t="next">GUN</button>
-    <button type="button" data-t="shop">SHOP</button>
-    <button type="button" data-t="pause">II</button>
+    <button type="button" data-t="frag">FRAG</button>
+    <button type="button" data-t="more">MORE</button>
+    <button type="button" data-t="emp" class="more">EMP</button>
+    <button type="button" data-t="stim" class="more">STIM</button>
+    <button type="button" data-t="shield" class="more">WALL</button>
+    <button type="button" data-t="dart" class="more">DART</button>
+    <button type="button" data-t="blade" class="more">BLADE</button>
+    <button type="button" data-t="music" class="more">MUSIC</button>
+    <button type="button" data-t="shop" class="more">SHOP</button>
+    <button type="button" data-t="pause" class="more">PAUSE</button>
   </div>
 </div>
 

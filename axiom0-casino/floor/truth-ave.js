@@ -32,6 +32,7 @@ import { ProceduralV8Audio } from './truth-ave-v8.js';
 import { RUNNERS, buildRunner, buildHoward, buildSentinel, animateHuman, tickHoward } from './truth-ave-humans.js';
 import { AxiomAudioSystem, SCENE_SCRIPTS, TAUNTS } from './truth-ave-audio.js';
 import { nextOpening } from './truth-ave-openings.js';
+import { loadSettings, applySubtitles, installRemap, GamepadInput, renderSettings, diff } from './game-input.js';
 import { AXIOM_ARMORY_CATALOG, AxiomArmorySystem, SHIELD_KNOCKBACK, SHIELD_STUN } from './truth-ave-armory.js';
 import { AxiomNetClient } from './truth-ave-net.js';
 import { TransitSystem } from './truth-ave-transit.js';
@@ -279,6 +280,21 @@ function lockMouse() {
   try { const p = el.requestPointerLock?.({ unadjustedMovement: true }); if (p && p.catch) p.catch(() => el.requestPointerLock?.()); } catch { el.requestPointerLock?.(); }
 }
 
+/* ---------- player settings: difficulty, remapped keys, controller, subtitles (game-input.js) ---------- */
+const settings = loadSettings();
+const ACTIONS = [
+  ['forward', 'Move forward', 'KeyW'], ['back', 'Move back', 'KeyS'], ['left', 'Strafe left', 'KeyA'], ['right', 'Strafe right', 'KeyD'],
+  ['sprint', 'Sprint', 'ShiftLeft'], ['crouch', 'Crouch / slide', 'KeyC'], ['jump', 'Jump', 'Space'], ['interact', 'Interact', 'KeyE'], ['grapple', 'Grapple', 'KeyQ'],
+  ['car', 'Steal / exit car', 'KeyV'], ['reload', 'Reload / radio power', 'KeyR'], ['decoy', 'Decoy', 'KeyF'], ['jammer', 'Jammer', 'KeyG'], ['cloak', 'Cloak', 'KeyX'],
+  ['thumper', 'Thumper', 'KeyT'], ['medkit', 'Medkit', 'KeyH'], ['frag', 'Frag (hold)', 'KeyZ'], ['emp', 'EMP', 'KeyK'], ['stim', 'Stim', 'KeyJ'], ['shield', 'Wall', 'KeyL'],
+  ['dart', 'Recon dart / mute radio', 'KeyM'], ['optic', 'Cycle optic', 'KeyY'], ['muzzle', 'Cycle muzzle', 'KeyU'], ['grip', 'Cycle grip', 'KeyI'],
+  ['store', 'AfroKoin store', 'KeyB'], ['gunsmith', 'Gunsmith', 'KeyN'], ['pause', 'Pause', 'KeyP'], ['holster', 'Holster', 'Backquote'], ['blade', 'Blade', 'Digit0'],
+  ['tuneDown', 'Radio tune down', 'BracketLeft'], ['tuneUp', 'Radio tune up', 'BracketRight'],
+].map(([id, label, code]) => ({ id, label, code }));
+const PAD_MAP = { 0: 'Space', 1: 'KeyC', 2: 'KeyE', 3: 'KeyV', 4: 'KeyQ', 5: 'KeyR', 6: 'aim', 7: 'fire', 8: 'KeyB', 9: 'KeyP', 10: 'ShiftLeft', 11: 'KeyF', 12: 'KeyJ', 13: 'KeyH', 14: 'KeyZ', 15: 'KeyK' };
+const PAD_NAMES = { Space: 'Jump', KeyC: 'Crouch / slide', KeyE: 'Interact', KeyV: 'Car', KeyQ: 'Grapple (hold)', KeyR: 'Reload', aim: 'Aim', fire: 'Fire', KeyB: 'Store', KeyP: 'Pause', ShiftLeft: 'Sprint (hold)', KeyF: 'Decoy', KeyJ: 'Stim', KeyH: 'Medkit', KeyZ: 'Frag (hold)', KeyK: 'EMP' };
+installRemap(ACTIONS, () => settings);
+applySubtitles(settings);
 window.addEventListener('keydown', (e) => {
   if (e.repeat && !['KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyE', 'ArrowLeft', 'ArrowRight'].includes(e.code)) return;
   keys[e.code] = true;
@@ -320,9 +336,9 @@ window.addEventListener('blur', () => { for (const k in keys) keys[k] = false; }
 document.addEventListener('mousemove', (e) => {
   if (document.pointerLockElement === renderer.domElement && running()) {
     if (vehicles && vehicles.driving) { state.camSwing = Math.max(-1.2, Math.min(1.2, (state.camSwing || 0) - e.movementX * 0.003)); return; }
-    const sens = 0.0022 * Math.min(1, camera.fov / 75); // slower aim when zoomed in
+    const sens = 0.0022 * settings.sens * Math.min(1, camera.fov / 75); // slower aim when zoomed in
     yaw -= e.movementX * sens;
-    pitch = Math.max(-1.35, Math.min(1.35, pitch - e.movementY * sens));
+    pitch = Math.max(-1.35, Math.min(1.35, pitch - e.movementY * sens * (settings.invertY ? -1 : 1)));
   }
 });
 // Right-click: aim down sights with a gun out; grapple bare-handed (Q always grapples).
@@ -358,7 +374,7 @@ function setupTouch() {
   cv.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') { lookId = e.pointerId; lx = e.clientX; ly = e.clientY; } });
   cv.addEventListener('pointermove', (e) => {
     if (e.pointerId !== lookId || !running()) return;
-    yaw -= (e.clientX - lx) * 0.005; pitch = Math.max(-1.35, Math.min(1.35, pitch - (e.clientY - ly) * 0.005)); lx = e.clientX; ly = e.clientY;
+    const k = 0.005 * settings.sens; yaw -= (e.clientX - lx) * k; pitch = Math.max(-1.35, Math.min(1.35, pitch - (e.clientY - ly) * k * (settings.invertY ? -1 : 1))); lx = e.clientX; ly = e.clientY;
   });
   cv.addEventListener('pointerup', (e) => { if (e.pointerId === lookId) lookId = null; });
   document.querySelectorAll('#touch [data-t]').forEach((b) => {
@@ -382,6 +398,9 @@ function setupTouch() {
       else if (t === 'thumper') throwThumper();
       else if (t === 'car') toggleCar();
       else if (t === 'med') useMedkit();
+      else if (t === 'reload') armory.reload();
+      else if (t === 'next') cycleWeapon(1);
+      else if (t === 'more') { $('touch').classList.toggle('more-open'); b.classList.toggle('on'); }
     });
     const up = () => { if (t === 'interact') touchInput.interact = false; if (t === 'grapple') touchInput.grapple = false; if (t === 'slide') keys.KeyC = false; if (t === 'fire') state.firing = false; };
     b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up); b.addEventListener('pointerleave', up);
@@ -412,6 +431,43 @@ function togglePause(force) {
   } else { window.speechSynthesis?.resume?.(); if (!touchInput.active) lockMouse(); }
 }
 $('btn-resume').addEventListener('click', () => togglePause(false));
+/* ---------- controller (Gamepad API, standard mapping) ---------- */
+const pad = { x: 0, y: 0, menuPrev: {}, focus: 0 };
+const gamepad = new GamepadInput({
+  active: () => running(),
+  move: (x, y) => { pad.x = x; pad.y = y; },
+  look: (dx, dy) => {
+    if (vehicles && vehicles.driving) { state.camSwing = Math.max(-1.2, Math.min(1.2, (state.camSwing || 0) + dx)); return; }
+    const z = Math.min(1, camera.fov / 75); yaw += dx * z; pitch = Math.max(-1.35, Math.min(1.35, pitch + dy * z));
+  },
+  fire: (d) => { state.firing = d && running(); if (d) state.fireEdge = true; },
+  aim: (d) => { if (canAim()) armory.adsHeld = d; else grappleMouse = d; },
+  press: (code, down) => { const ev = new KeyboardEvent(down ? 'keydown' : 'keyup', { code, bubbles: true }); ev.bbDirect = true; window.dispatchEvent(ev); },
+  notice: (m) => toast(m),
+}, PAD_MAP, () => settings);
+/** Menus with a controller: d-pad / left stick moves the highlight, A presses it, B backs out. */
+function padMenus() {
+  const p = [...(navigator.getGamepads ? navigator.getGamepads() : [])].find((g) => g && g.connected); if (!p) return;
+  const open = ['ta-settings', 'gunsmith', 'store-modal', 'pause-modal', 'ending-screen', 'intro-screen'].map($).find((n) => n && !n.classList.contains('hidden'));
+  if (!open) return;
+  const list = [...open.querySelectorAll('button:not(:disabled):not([hidden]), input[type=range]')].filter((b) => b.offsetParent !== null); if (!list.length) return;
+  const edge = (i, on) => { const was = pad.menuPrev[i]; pad.menuPrev[i] = on; return on && !was; };
+  const down = edge('d', p.buttons[13]?.pressed || (p.axes[1] || 0) > 0.6), up = edge('u', p.buttons[12]?.pressed || (p.axes[1] || 0) < -0.6);
+  if (down) pad.focus = (pad.focus + 1) % list.length; if (up) pad.focus = (pad.focus - 1 + list.length) % list.length;
+  pad.focus = Math.min(pad.focus, list.length - 1);
+  if (down || up || !open.contains(document.activeElement)) list[pad.focus].focus();
+  if (edge('a', p.buttons[0]?.pressed)) list[pad.focus].click();
+  if (edge('b', p.buttons[1]?.pressed)) { if (!$('ta-settings').classList.contains('hidden')) closeSettings(); else if (state.paused) togglePause(false); }
+}
+/* ---------- settings panel (difficulty, subtitles, look, keys, controller) ---------- */
+function openSettings() {
+  renderSettings($('ta-settings-body'), { actions: ACTIONS, settings, padMap: PAD_MAP, padActions: PAD_NAMES, title: 'SETTINGS — TRUTH AVE' });
+  $('ta-settings').classList.remove('hidden'); document.exitPointerLock?.();
+}
+function closeSettings() { $('ta-settings').classList.add('hidden'); }
+$('btn-settings').addEventListener('click', openSettings);
+$('btn-settings-intro').addEventListener('click', openSettings);
+$('ta-settings-close').addEventListener('click', closeSettings);
 $('btn-restart').addEventListener('click', () => { $('pause-modal').classList.add('hidden'); state.paused = false; resetToIntro(); });
 $('btn-sound').addEventListener('click', (e) => { audio.setMuted(!audio.muted); e.target.textContent = 'SOUND: ' + (audio.muted ? 'OFF' : 'ON'); });
 $('btn-voice').addEventListener('click', (e) => { audio.voiceOn = !audio.voiceOn; if (!audio.voiceOn) window.speechSynthesis?.cancel(); e.target.textContent = "HOWARD'S VOICE: " + (audio.voiceOn ? 'ON' : 'OFF'); });
@@ -569,7 +625,7 @@ function killfeed(html, head) {
   while ($('killfeed').children.length > 5) $('killfeed').firstChild.remove();
 }
 function onCrewDown(spec, head, how = '') {
-  const pay = bounty(spec); save.afk += pay; state.earned += pay; combatStats.kills++; persist();
+  const pay = Math.round(bounty(spec) * diff(settings).pay); save.afk += pay; state.earned += pay; combatStats.kills++; persist();
   killfeed([['ELIMINATED ', false], [spec.name, true], [`${head ? ' · HEADSHOT' : ''}${how ? ' · ' + how : ''} `, false], [`+${pay} AFK`, true]], head);
 }
 /** Does a Syndicate shot from a → b get through? Walls, cars, trains and Aegis barricades block it (and the barricade takes the hit). */
@@ -1244,6 +1300,7 @@ function updateHoward(dt, pose) {
   if (state.inTruth) speed = 8.0;
   if (howard.divert) speed = 9.0;
   if (dist > 70 && !howard.divert) speed *= 1.5;                   // phases through blocks to close the gap
+  speed *= diff(settings).howard;                                   // Recruit 0.8× · Runner 1× · Killa 1.15×
   // Fold ahead of the runner when far behind.
   howard.phaseCd -= dt;
   if (dist > 220 && howard.phaseCd <= 0 && !state.inTruth) {
@@ -1573,6 +1630,7 @@ function animate() {
   requestAnimationFrame(animate);
   const raw = clock.getDelta(), dt = Math.min(raw, 0.05), t = clock.elapsedTime;
   tuneResolution(raw * 1000);
+  if (gamepad.poll(dt) && !running()) padMenus();
   if (state.phase === 'replay' && clipPlayer) { clipPlayer.step(dt); return; }
   podMeshes.forEach((m, i) => { m.rotation.y += dt * (i === 8 ? 3.5 : 1.5); });
   if (transit && !(state.phase === 'running' && state.paused)) transit.update(dt);
@@ -1604,8 +1662,8 @@ function animate() {
     state.runTime += dt;
     core.yaw = yaw; core.pitch = pitch;
     const arrows = !state.tunerOpen; // arrow keys tune the dish while the tuner is open
-    const forward = touchInput.active ? touchInput.y : (keys.KeyW || (arrows && keys.ArrowUp) ? 1 : 0) - (keys.KeyS || (arrows && keys.ArrowDown) ? 1 : 0);
-    const right = touchInput.active ? touchInput.x : (keys.KeyD || (arrows && keys.ArrowRight) ? 1 : 0) - (keys.KeyA || (arrows && keys.ArrowLeft) ? 1 : 0);
+    const forward = pad.x || pad.y ? pad.y : touchInput.active ? touchInput.y : (keys.KeyW || (arrows && keys.ArrowUp) ? 1 : 0) - (keys.KeyS || (arrows && keys.ArrowDown) ? 1 : 0);
+    const right = pad.x || pad.y ? pad.x : touchInput.active ? touchInput.x : (keys.KeyD || (arrows && keys.ArrowRight) ? 1 : 0) - (keys.KeyA || (arrows && keys.ArrowLeft) ? 1 : 0);
     const driving = vehicles && vehicles.driving;
     if (driving) {
       const T = atlas.truthAve, extra = T.open ? [{ minX: T.x - 5.6, maxX: T.x + 5.6, minZ: T.northZ - 2, maxZ: T.southZ + 2, maxY: 8 }] : [];
@@ -1682,7 +1740,8 @@ function animate() {
     if (combat) {
       const cr = combat.update(dt, { px: core.x, py: pose.y, pz: core.z, yaw: driving ? driving.yaw + Math.PI : yaw, speed: tel.biometrics.speedMps + (driving ? Math.abs(driving.v) : 0), inCar: !!driving,
         los: crewLOS, blocked: streetBlocked, active: state.mode === 'runner' && (howard.active || state.taskIndex >= 2), safe: Math.hypot(core.x - wpPos(0).x, core.z - wpPos(0).z) < 60 || state.inTruth });
-      for (const hh of cr.hits) hurt(driving ? hh.damage * 0.5 : hh.damage, hh.from);
+      for (const hh of cr.hits) hurt((driving ? hh.damage * 0.5 : hh.damage) * diff(settings).dmg, hh.from);
+      if (cr.wave) for (const c of combat.crew) if (!c.diffScaled) { c.diffScaled = true; combat.setHp(c, Math.round(c.hp * diff(settings).hp), Math.round(c.maxHp * diff(settings).hp)); }
       if (cr.wave) audio.caption(`SYNDICATE WAVE ${combat.wave}: ${cr.wave.length} shooters on the block — ${[...new Set(cr.wave)].map((k) => ({ enforcer: 'Enforcers', breacher: 'Shock Breachers', marksman: 'a Marksman', juggernaut: 'an Aegis Juggernaut' })[k]).join(', ')}. Find cover.`, 4500);
       if (state.phase !== 'running') { draw(); return; }
       for (const k of cr.pickups) {
