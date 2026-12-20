@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>KANSAS CITY: TRUTH AVE RELAY // BLUEBACK 3D ENGINE</title>
+<meta name="description" content="Kansas City: Truth Ave Relay — a first-person 3D chase through real Kansas City streets inside Blueback Gaming. Complete 8 tasks to open Truth Ave, a 9th to keep your soul.">
+<link rel="stylesheet" href="truth-ave.css">
+</head>
+<body data-phase="intro">
+
+<div id="tv-stage" aria-hidden="true"></div>
+
+<!-- START / INTRO SCREEN -->
+<div id="intro-screen" class="overlay-screen">
+  <div class="mono gold intro-kicker">BLUEBACK 3D ENGINE // UNIT 04 // Q32.32 FIXED-POINT CORE</div>
+  <h1>KANSAS CITY: TRUTH AVE RELAY</h1>
+  <p class="subtitle">
+    Howard—muscular, relentless, and fused into the city's deterministic core—hunts every runner on the grid.
+    Complete <strong>Tasks 1–8</strong> across <strong>Independence Ave, Cliff Drive, The Paseo, 18th &amp; Vine, and Prospect</strong> to open <strong>Truth Ave</strong>.
+    Complete <strong>Task 9</strong> inside the fold to sever your soul-ledger—or escape without your soul and belong to Howard forever.
+  </p>
+  <p class="bound-note" id="bound-note" hidden></p>
+  <div class="callsign-row"><label class="mono">RUNNER CALLSIGN <input id="runner-name" maxlength="20" autocomplete="off" spellcheck="false"></label><span class="mono fine" id="net-note">Other runners on the live KCMO grid see your callsign, runner and position.</span></div>
+
+  <div class="char-grid" id="char-select" role="radiogroup" aria-label="Choose your runner">
+    <button type="button" class="char-card selected" data-char="marcus" role="radio" aria-checked="true">
+      <span class="gold">MARCUS VANCE (28)</span>
+      <span class="mono char-role">NORTHEAST COURIER · 1.80 m</span>
+      <span class="char-perk"><b>Corner Break.</b> +20% sprint speed &amp; fast slide recovery on Independence Ave; cuts 90° alleys without losing momentum.</span>
+    </button>
+    <button type="button" class="char-card" data-char="elena" role="radio" aria-checked="false">
+      <span class="gold">ELENA MORALES (31)</span>
+      <span class="mono char-role">GRID FIELD TECHNICIAN · 1.68 m</span>
+      <span class="char-perk"><b>Fast Hash.</b> Completes Tasks 2, 5 and 7 (the 11500K Singularity hold) 25% faster.</span>
+    </button>
+    <button type="button" class="char-card" data-char="devon" role="radio" aria-checked="false">
+      <span class="gold">DEVON BROOKS (24)</span>
+      <span class="mono char-role">18TH &amp; VINE SOUND ENG. · 1.88 m</span>
+      <span class="char-perk"><b>Sub-Bass Sense.</b> Early proximity radar detects Howard through walls +25 m earlier.</span>
+    </button>
+    <button type="button" class="char-card" data-char="tasha" role="radio" aria-checked="false">
+      <span class="gold">TASHA JENKINS (35)</span>
+      <span class="mono char-role">EAST SIDE PARAMEDIC · 1.74 m</span>
+      <span class="char-perk"><b>Soul Anchor.</b> +40% stamina capacity &amp; soul-tether resistance; revives once from the tether; stamina bursts in Task 9.</span>
+    </button>
+  </div>
+
+  <div class="intro-actions">
+    <button type="button" class="btn" id="btn-start" disabled>MAPPING KANSAS CITY…</button>
+    <button type="button" class="btn btn-secondary" id="btn-play-intro-audio">PREVIEW OPENING AUDIO</button>
+    <a class="btn btn-secondary" href="/casino-floor/#/walk">← BACK TO THE ORACLE 3D</a>
+  </div>
+  <div class="mono load-status" id="load-status" role="status">Loading the KCMO street atlas…</div>
+  <div class="mono controls-line">
+    CONTROLS: WASD Move | MOUSE Look | SHIFT Sprint | SPACE Jump / Wall-kick | C Slide | Q or RIGHT-CLICK Grapple | E Interact/Hash/Rescue | F Decoy beacon | G Blackbody jammer | CLICK Fire | 1–3 Weapons | R Reload | X Kerr cloak | T Thumper | B AfroKoin Store | P / ESC Pause
+  </div>
+  <div class="mono fine">AfroKoin (AFK) here are Blueback demo credits — earned by running, nonredeemable, no real money. Your runner and the city stay on this device.</div>
+</div>
+
+<!-- GTA-STYLE AFROKOIN STORE MODAL -->
+<div id="store-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="AfroKoin Armory">
+  <div class="store-panel">
+    <div class="store-header">
+      <div>
+        <div class="mono gold">AFROLEDGER TACTICAL SUPPLY // KC BLACK MARKET</div>
+        <h2>AFROKOIN ARMORY &amp; RUNNER GEAR</h2>
+      </div>
+      <div class="wallet">
+        <div class="mono">WALLET BALANCE</div>
+        <div class="gold wallet-amt"><span id="store-afrokoin">250</span> AFK</div>
+      </div>
+    </div>
+    <div class="store-grid" id="store-items"></div>
+    <div class="store-foot">
+      <button type="button" class="btn btn-secondary" id="btn-topup-afk">+100 AFK (SIMULATE WALLET TOP-UP)</button>
+      <span class="mono fine">Demo credits only · nonredeemable</span>
+      <button type="button" class="btn" id="btn-close-store">RESUME RUN [B / ESC]</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAUSE MENU -->
+<div id="pause-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Paused">
+  <div class="store-panel pause-panel">
+    <h2 class="gold">RUN PAUSED</h2>
+    <p class="mono" id="pause-stats"></p>
+    <div class="pause-actions">
+      <button type="button" class="btn" id="btn-resume">RESUME</button>
+      <button type="button" class="btn btn-secondary" id="btn-restart">RESTART RUN</button>
+      <button type="button" class="btn btn-secondary" id="btn-sound">SOUND: ON</button>
+      <button type="button" class="btn btn-secondary" id="btn-voice">HOWARD'S VOICE: ON</button>
+      <a class="btn btn-secondary" href="/casino-floor/#/walk">STOP · BACK TO THE ORACLE 3D</a>
+    </div>
+  </div>
+</div>
+
+<!-- ENDING SCREEN (DYNAMIC AUDIO + NARRATIVE) -->
+<div id="ending-screen" class="overlay-screen hidden">
+  <div class="mono" id="ending-tag">EXTRACTION COMPLETE</div>
+  <h1 id="ending-title">SOUL UNBOUND</h1>
+  <p class="subtitle" id="ending-copy"></p>
+  <div class="mono gold" id="ending-stats"></div>
+  <div class="mono receipt" id="ending-receipt"></div>
+  <div class="intro-actions">
+    <button type="button" class="btn" id="btn-run-again">RUN AGAIN</button>
+    <button type="button" class="btn btn-secondary" id="btn-replay-ending">REPLAY ENDING AUDIO</button>
+    <a class="btn btn-secondary" href="/casino-floor/#/walk">BACK TO THE ORACLE 3D</a>
+  </div>
+</div>
+
+<!-- LIVE HUD -->
+<div id="hud" hidden>
+  <div class="top-bar">
+    <div class="telemetry-box mono">
+      <div class="gold">AXIOM HYPER-ENGINE // Q64.64 · 240 Hz</div>
+      <div>CORRIDOR: <span id="hud-zone" class="gold">HOME SAFE HOUSE</span></div>
+      <div>STREET: <span id="hud-street">—</span></div>
+      <div>GPS: <span id="hud-gps">—</span></div>
+      <div>REACTOR: <span id="hud-kelvin" class="cyan">3200K IDLE</span></div>
+      <div>AFROKOIN: <span id="hud-afk" class="gold">250 AFK</span> [Press B: Store]</div>
+      <div>HOWARD DIST: <span id="hud-howard-dist" class="danger">-- m</span></div>
+      <div>WEATHER: <span id="hud-weather">—</span></div>
+      <div>GRID: <span id="hud-net" class="cyan">OFFLINE SOLO</span> · RUNNERS <span id="hud-runners">1</span></div>
+    </div>
+    <div class="center-top">
+      <div id="entity-alert" class="entity-alert mono" hidden>
+        <div class="danger">ENTITY_DETECTED: HOWARD [CORE_ORACLE // UNBOUND]</div>
+        <div>SOUL_STATUS: UNSEALED — DO NOT ALLOW PROXIMITY LOCK</div>
+        <div>EXTRACTION_GATE: TRUTH AVE [REQUIRES 3/3 POD HASHES]</div>
+      </div>
+      <div id="compass" class="compass mono"><span id="compass-arrow" class="compass-arrow">▲</span> <span id="compass-text">—</span></div>
+    </div>
+    <div class="task-box">
+      <div class="mono gold">9-SEQUENCE EXTRACTION PROTOCOL</div>
+      <div id="task-list"></div>
+      <div class="mono hash-line">HASH FRAGMENTS: <span id="hud-frags">0/3</span></div>
+    </div>
+  </div>
+
+  <div class="bottom-bar">
+    <div class="bars">
+      <div class="bar-label mono"><span>RUNNER STAMINA</span><span id="stamina-val">100%</span></div>
+      <div class="bar-track"><div class="bar-fill" id="stamina-fill"></div></div>
+      <div class="bar-label mono"><span>HOWARD SOUL-TETHER LOCK</span><span id="howard-val">0%</span></div>
+      <div class="bar-track"><div class="bar-fill" id="howard-fill"></div></div>
+      <div class="mono">GEAR: <span id="hud-gear">STANDARD DECK</span></div>
+      <div class="mono">SOUL STATUS: <span id="hud-soul">UNSEALED</span></div>
+      <div class="mono">ITEMS: <span id="hud-items">—</span></div>
+      <div class="mono">ARMORY: <span id="hud-weapon">UNARMED</span></div>
+      <div class="mono receipt-line">CHAIN <span id="hud-chain">0x00000000</span> · T<span id="hud-tick">0</span> · τ <span id="hud-dilation">1.000</span></div>
+    </div>
+    <canvas id="minimap" width="200" height="200" aria-label="Map of Kansas City around you"></canvas>
+  </div>
+</div>
+
+<!-- CENTER RETICLE & INTERACT -->
+<div id="center-ui" hidden>
+  <div id="reticle"></div>
+  <div id="prompt" hidden>PRESS [E] TO INTERACT</div>
+  <div id="progress" class="progress" hidden><div id="progress-fill"></div></div>
+</div>
+
+<!-- 18TH & VINE RADIO TUNER -->
+<div id="tuner" class="tuner" hidden>
+  <div class="mono gold">18TH &amp; VINE TRANSCEIVER — MATCH THE KC JAZZ FREQUENCY</div>
+  <div class="tuner-readout mono"><span id="tuner-freq">88.0</span> MHz <span id="tuner-lock" class="danger">NO LOCK</span></div>
+  <input type="range" id="tuner-dial" min="880" max="1080" value="880" aria-label="Frequency">
+  <div class="mono fine">← / → or mouse wheel to tune · hold steady on the signal</div>
+</div>
+
+<div id="voice-caption" hidden></div>
+<div id="event-toast" class="mono" hidden></div>
+<div id="glitch" aria-hidden="true"></div>
+<div id="flash" aria-hidden="true"></div>
+
+<!-- TOUCH CONTROLS (phones, tablets, Pi 5 touch consoles) -->
+<div id="touch" hidden>
+  <div id="stick" class="stick"><div id="stick-knob"></div></div>
+  <div class="touch-buttons">
+    <button type="button" data-t="interact">E</button>
+    <button type="button" data-t="jump">JUMP</button>
+    <button type="button" data-t="sprint">RUN</button>
+    <button type="button" data-t="slide">SLIDE</button>
+    <button type="button" data-t="grapple">HOOK</button>
+    <button type="button" data-t="decoy">DECOY</button>
+    <button type="button" data-t="jammer">JAM</button>
+    <button type="button" data-t="store">STORE</button>
+    <button type="button" data-t="fire">FIRE</button>
+    <button type="button" data-t="cloak">CLOAK</button>
+    <button type="button" data-t="thumper">THUMP</button>
+    <button type="button" data-t="pause">II</button>
+  </div>
+</div>
+
+<script type="module" src="truth-ave.js"></script>
+</body>
+</html>
