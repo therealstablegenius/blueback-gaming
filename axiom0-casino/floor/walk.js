@@ -367,6 +367,24 @@ function tuneQuality(dt) {
   const tel = $('owTelemetry'); if (tel) tel.textContent = `${Math.round(quality.fps)} FPS · ${quality.tier} · ${hud.bpm || '—'} BPM`;
 }
 
+/* ---------------- GPU budget ----------------
+ * Every point/spot light is evaluated for every lit pixel (forward renderer): the city had 18+ of them on at once.
+ * Keep only the nearest LIGHT_BUDGET on (a constant count, so shaders never recompile), and while you sit at the
+ * chess board (30 m above the plaza) skip the city's small props — they are a few pixels from up there. */
+const LIGHT_BUDGET = LOW ? 4 : 7;
+const budget = { t: 0, lights: [], props: null, focus: false, scan: 0 };
+function gpuBudget(dt, chessActive) {
+  budget.t -= dt; if (budget.t > 0) return; budget.t = 0.25;
+  if ((budget.scan -= 1) <= 0) { budget.scan = 8; budget.lights = []; scene.traverse((o) => { if ((o.isPointLight || o.isSpotLight) && !o.userData.alwaysOn) budget.lights.push(o); }); }
+  const cam = camera.position, wp = tmp;
+  const ranked = budget.lights.map((l) => { l.getWorldPosition(wp); const reach = l.distance || 60; return [l, wp.distanceTo(cam) - reach]; }).sort((a, b) => a[1] - b[1]);
+  ranked.forEach(([l], i) => { l.visible = i < LIGHT_BUDGET; });
+  if (!world || !world.world) return;
+  if (!budget.props) { budget.props = []; world.world.traverse((o) => { if (!o.isMesh || o.isInstancedMesh) return; o.geometry.computeBoundingSphere?.(); const R = (o.geometry.boundingSphere?.radius || 0) * Math.max(o.scale.x, o.scale.y, o.scale.z); if (R < 4) budget.props.push(o); }); }
+  const focus = !!chessActive && cam.y > 20;
+  if (focus !== budget.focus) { budget.focus = focus; for (const m of budget.props) { if (focus) { m.userData.preFocus = m.visible; m.visible = false; } else if (m.userData.preFocus !== undefined) { m.visible = m.userData.preFocus; delete m.userData.preFocus; } } }
+}
+
 /* ---------------- frame ---------------- */
 const tmp = new THREE.Vector3(), aimNDC = new THREE.Vector2(0, 0);
 const chessCam = { pos: new THREE.Vector3(0, 31, 12), target: new THREE.Vector3(0, 24, -1), was: false };
@@ -375,7 +393,7 @@ function animate() {
   const dt = Math.min(clock.getDelta(), .05);
   if (document.hidden || !inWorld()) return;
   const t = clock.elapsedTime;
-  tuneQuality(dt);
+  tuneQuality(dt); gpuBudget(dt, chess && chess.active);
   const sig = audio.frame(dt);
 
   // Camera.
@@ -562,7 +580,7 @@ function look(where, p = -.1, y) {
   else if (JUMPS[where]) { const [x, yy, z, r, phi, th] = JUMPS[where].orbit; mode.kind = 'orbit'; orbit.target.set(x, yy, z); orbit.r = r; orbit.phi = phi; orbit.theta = th; orbit.goal = null; }
 }
 
-window.Axiom0Walk = { start, jump, look, ask, setMode, glyphs: GLYPHS, get chess() { return chess; }, get debug() { return { scene, camera, sanctum, chess, promo, THREE }; } };
+window.Axiom0Walk = { start, jump, look, ask, setMode, glyphs: GLYPHS, get chess() { return chess; }, get debug() { return { scene, camera, sanctum, chess, promo, THREE, renderer, quality }; } };
 // The room router runs before this module is fetched on a deep link.
 if (document.body.getAttribute('data-room') === 'walk' &&
     document.body.getAttribute('data-view') === 'room') start();

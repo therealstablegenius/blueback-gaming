@@ -119,10 +119,12 @@ export class CarRadio {
       if (!d || !d.event) return;
       if (d.event === 'onReady' || (d.event === 'infoDelivery' && !this.ready)) { this.ready = true; clearInterval(this.hello); const q = this.queue; this.queue = []; q.forEach(([f, a]) => this.cmd(f, a)); }
       if (d.event === 'onStateChange') this.ytState = d.info;
-      if (d.event === 'onError') { // 100/101/150: removed, or the label blocks playback off YouTube → skip it
-        this.failed.add(this.cur); this.ytErrors = (this.ytErrors || 0) + 1;
-        if (this.near && this.failed.size < this.sources.length) this.next(true);
-        else if (this.failed.size >= this.sources.length) { this.fellBack = true; this.blocked = false; }
+      if (d.event === 'onError') { // 100/101/150: removed or label-blocked; 152/153: embed configuration → skip it, then fall back
+        this.failed.add(this.cur); this.ytErrors = (this.ytErrors || 0) + 1; this.lastError = d.info;
+        if (d.info === 153 || d.info === 152) { for (const c of this.sources) this.failed.add(c.list || 'videos'); } // every video would fail the same way
+        const keys = new Set(this.sources.map((c) => c.list || 'videos')).size;
+        if (this.near && this.failed.size < keys) this.next(true);
+        else if (this.failed.size >= keys) { this.fellBack = true; this.blocked = false; }
       }
       if (d.event === 'infoDelivery' && d.info && typeof d.info.playerState === 'number') this.ytState = d.info.playerState;
       if (d.event === 'infoDelivery' && d.info && d.info.videoData && typeof d.info.videoData.title === 'string' && d.info.videoData.title) this.title = d.info.videoData.title.slice(0, 80);
@@ -145,6 +147,7 @@ export class CarRadio {
     if (this.frame || !this.sources.length || !this.host) return;
     const f = document.createElement('iframe');
     f.title = 'Car radio'; f.allow = 'autoplay; encrypted-media'; f.className = 'car-radio-frame';
+    f.referrerPolicy = 'strict-origin-when-cross-origin'; // YouTube error 153 = the player got no referrer
     const first = this.sources[0].videos ? this.sources[0].videos[0] : null;
     const common = `autoplay=1&mute=1&playsinline=1&enablejsapi=1&controls=1&rel=0&origin=${encodeURIComponent(location.origin)}`;
     f.src = first ? `${YT}/embed/${first}?${common}&loop=1&playlist=${this.sources[0].videos.join(',')}` : `${YT}/embed/videoseries?list=${this.sources[0].list}&${common}`;
@@ -154,6 +157,8 @@ export class CarRadio {
       say(); this.hello = setInterval(() => { if (this.ready) clearInterval(this.hello); else say(); }, 250);
     });
     this.host.append(f); this.frame = f; this.vol = -1;
+    // a player that never says hello (error 153 before onReady, blocked frame, offline) → built-in deck
+    clearTimeout(this.readyTimer); this.readyTimer = setTimeout(() => { if (!this.ready) { this.fellBack = true; this.blocked = false; this.ytErrors = (this.ytErrors || 0) + 1; } }, 10000);
     this.cmd('setVolume', [0]);
   }
   cmd(func, args = []) {
