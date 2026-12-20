@@ -335,6 +335,12 @@ export class MachineCore{
    if(req.method==='GET'&&path==='/cabinet-settings')return reply(this.settings());
    if(req.method==='GET'&&path==='/progressive-display'){const f=this.one('SELECT progressive FROM machine_funds WHERE id=1');return reply({mode:MODE,poolHundredths:f.progressive,policy:PROGRESSIVE_POLICY,paused:this.settings().settings.paused});}
    if(req.method==='GET'&&path==='/health')return reply({ok:true,mode:MODE});
+   if(req.method==='GET'&&path==='/truth-ave/opening'){ // Ezmerelda (Ollama) picks one of Howard's approved openings; -1 = no model connected
+    const u=new URL(req.url),n=Math.max(2,Math.min(64,Math.floor(Number(u.searchParams.get('n'))||0)));
+    const moods=['cold','starving','restless','patient','hungry','silent','bleeding'],mood=moods[Math.floor(Math.random()*moods.length)];
+    const pick=this.casino.opening?await this.casino.opening(n,mood):-1;
+    return reply({pick,source:pick>=0?'ezmerelda':'shuffle'});
+   }
    if(req.method==='GET'&&path==='/api/stage/queue'){const ip=req.headers.get('CF-Connecting-IP')||'local';this.limit('stage:'+await sha256(ip),90);return reply({...this.stage.read(),serverTime:NOW()});}
    if(req.method==='POST')ensure(req.headers.get('origin')===new URL(req.url).origin,403,'Same-origin request required');
    if(req.method==='POST'&&path==='/fleet/pair')return await this.pairNode(req);

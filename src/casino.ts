@@ -18,6 +18,7 @@ async function passwordHash(pass:string,salt:string){const key=await crypto.subt
 function equal(a:string,b:string){let mismatch=a.length^b.length;for(let i=0;i<Math.max(a.length,b.length);i++)mismatch|=(a.charCodeAt(i)||0)^(b.charCodeAt(i)||0);return mismatch===0}
 export class Casino{
  welcome?:(game:string)=>Promise<number>;
+ opening?:(count:number,mood:string)=>Promise<number>;
  db:Store; limit:(bucket:string,max:number)=>void;
  constructor(db:Store,limit:(bucket:string,max:number)=>void){this.db=db;this.limit=limit;for(const q of [
  'CREATE TABLE IF NOT EXISTS arcade_users(id TEXT PRIMARY KEY,username TEXT NOT NULL UNIQUE,salt TEXT NOT NULL,password_hash TEXT NOT NULL,created INTEGER NOT NULL)',

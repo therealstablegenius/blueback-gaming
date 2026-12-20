@@ -1,6 +1,6 @@
 import http from 'node:http';
 import {isIP} from 'node:net';
-import {hostSelector} from './src/ezmerelda.ts';
+import {hostSelector,openingSelector} from './src/ezmerelda.ts';
 import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -66,7 +66,7 @@ if(process.argv[1]===fileURLToPath(import.meta.url)){
  const dataDir=process.env.DATA_DIR||path.join(here,'data');fs.mkdirSync(dataDir,{recursive:true,mode:0o700});process.umask(0o077);
  if(process.env.BIND_HOST&&process.env.BIND_HOST!=='127.0.0.1'&&!process.env.PUBLIC_ORIGIN)throw Error('Non-loopback binding requires PUBLIC_ORIGIN');
  const store=openStore(path.join(dataDir,'machine.sqlite')),core=new MachineCore(store,process.env.ADMIN_API_KEY,{readKey:process.env.ORACLE_READ_KEY,signingKey:process.env.ORACLE_SIGNING_KEY,peerWalletAddress:process.env.ORACLE_PEER_WALLET_ADDRESS}),server=localServer(core,{publicOrigin:process.env.PUBLIC_ORIGIN,assetsDir:process.env.CASINO_ASSETS_DIR});
-   if(process.env.OLLAMA_MODEL)core.casino.welcome=hostSelector({fetch},process.env.OLLAMA_MODEL);
+   if(process.env.OLLAMA_MODEL){core.casino.welcome=hostSelector({fetch},process.env.OLLAMA_MODEL);core.casino.opening=openingSelector({fetch},process.env.OLLAMA_MODEL);}
  const timer=setInterval(()=>core.settleDue(),1500);timer.unref();
  server.listen(Number(process.env.PORT)||3000,process.env.BIND_HOST||'127.0.0.1',()=>console.log('AXIOM VLT demo: http://127.0.0.1:'+(Number(process.env.PORT)||3000)));
 }

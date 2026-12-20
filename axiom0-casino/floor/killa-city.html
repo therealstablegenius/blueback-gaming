@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>KILLA CITY ARENA // BLUEBACK 3D ENGINE</title>
+<meta name="description" content="Killa City Arena — co-op wave survival on a Kansas City corridor inside Blueback Gaming. Hold Truth Ave, face Howard, extract.">
+<link rel="stylesheet" href="truth-ave.css">
+<link rel="stylesheet" href="killa-city.css">
+</head>
+<body data-phase="title">
+
+<div id="tv-stage" aria-hidden="true"></div>
+
+<!-- TITLE: callsign + division badge + wallet -->
+<div id="screen-title" class="kc-screen">
+  <div class="mono kc-kicker">BLUEBACK 3D TACTICAL ENGINE</div>
+  <h1>KILLA CITY ARENA</h1>
+  <p class="kc-sub">Co-op wave survival on a Kansas City corridor — Independence Ave, Prospect, The Paseo, 18th &amp; Vine. Rack up 8 eliminations, step into the Truth Ave fold, survive Howard, Keeper of the Ledger, and hold for 15 seconds to extract.</p>
+  <div id="kc-badge" class="kc-card">
+    <div class="kc-wallet-row">
+      <div><div class="mono fine">AFROKOIN RUNNER WALLET</div><div class="mono cyan" id="badge-wallet">0x…AFK</div></div>
+      <div class="kc-right"><div class="mono fine">BALANCE</div><div class="gold kc-bal" id="badge-afk">0 AFK</div></div>
+    </div>
+    <label class="mono kc-label" for="badge-handle">CALLSIGN / RUNNER HANDLE</label>
+    <input id="badge-handle" maxlength="14" autocomplete="off" spellcheck="false" placeholder="Enter callsign…">
+    <div class="mono kc-label">CORRIDOR DIVISION BADGE</div>
+    <div id="badge-crews" class="kc-pills"></div>
+    <div class="kc-preview mono"><span class="fine">ACTIVE BADGE:</span> <b id="badge-preview">[IND] Runner</b></div>
+  </div>
+  <div class="kc-actions">
+    <button type="button" class="btn" id="btn-deploy-online">DEPLOY — CO-OP ONLINE</button>
+    <button type="button" class="btn btn-secondary" id="btn-deploy-solo">DEPLOY SOLO</button>
+  </div>
+  <label class="mono kc-file">+ LOAD YOUR OWN MP3/WAV FOR THE ARENA (Fat Tone · Tech N9ne · Rich The Factor…)<input type="file" id="kc-track" accept="audio/*" multiple></label>
+  <p class="mono fine kc-controls">WASD move · SHIFT sprint · C/CTRL slide · SPACE jump · CLICK fire · RIGHT-CLICK aim · 1–6 Arsenal (1 carbine · 2 shotgun · 3 railgun · 4 SMG · 5 launcher · 6 blade) · wheel cycles · T/Y/U mods · R reload · G frag (hold) · Q EMP · X stim · V shield · F recon dart · B armory · M music · ESC pause</p>
+  <p class="mono fine">AfroKoin are Blueback demo credits — nonredeemable, no real money. Co-op shares your callsign, badge, position, weapon and HP with other runners in the arena; your career stats go on the arena leaderboard.</p>
+  <a class="mono fine kc-back" href="/casino-floor/#/hallway">← Back to the casino</a>
+</div>
+
+<!-- GAME OVER / VICTORY -->
+<div id="screen-over" class="kc-screen hidden">
+  <div class="mono kc-over-tag" id="over-tag">OPERATOR DOWN</div>
+  <h1 id="over-title">RUN TERMINATED</h1>
+  <div id="over-stats" class="mono"></div>
+  <div class="kc-actions"><button type="button" class="btn" id="btn-redeploy">REDEPLOY</button><a class="btn btn-secondary" href="/casino-floor/#/hallway">CASINO</a></div>
+</div>
+
+<!-- PAUSE -->
+<div id="screen-pause" class="kc-screen hidden">
+  <h1>PAUSED</h1>
+  <div class="kc-actions"><button type="button" class="btn" id="btn-resume">RESUME</button><button type="button" class="btn btn-secondary" id="btn-music">MUSIC: ON</button><button type="button" class="btn btn-secondary" id="btn-quit">QUIT TO TITLE</button></div>
+</div>
+
+<!-- ARMORY (press B) -->
+<div id="kc-armory" class="modal hidden" role="dialog" aria-modal="true" aria-label="Black-market armory">
+  <div class="store-panel">
+    <div class="store-header">
+      <div><div class="mono gold">BLACK-MARKET ARMORY &amp; MOD BENCH</div><h2>RE-ARM BETWEEN WAVES</h2><div class="mono fine">[B] or [ESC] to return to combat</div></div>
+      <div class="wallet"><div class="mono">WALLET BALANCE</div><div class="gold wallet-amt"><span id="kc-shop-afk">0</span> AFK</div></div>
+    </div>
+    <div class="kc-shop-grid">
+      <div><h4 class="mono">1. EQUIP &amp; REFILL WEAPONS</h4><div id="kc-shop-weapons"></div></div>
+      <div><h4 class="mono">2. ARMOR, TACTICALS &amp; ATTACHMENTS</h4><div id="kc-shop-gear"></div></div>
+    </div>
+    <button type="button" class="btn" id="kc-shop-close">BACK TO THE FIGHT</button>
+  </div>
+</div>
+
+<!-- HUD -->
+<div id="kc-hud" hidden>
+  <div id="kc-leaderboard" class="mono"><div class="gold">TOP RUNNERS (AFROKOIN LEDGER)</div><div id="kc-lb-rows"></div></div>
+  <div id="kc-extract" class="mono"><div id="kc-extract-title">TRUTH AVE EXTRACTION LOCKED (0 / 8 ELIMS)</div><div class="kc-bar"><i id="kc-extract-bar"></i></div><div id="kc-boss" hidden>BOSS ACTIVE: HOWARD, KEEPER OF THE LEDGER — <span id="kc-boss-hp">1200</span> HP</div></div>
+  <div id="kc-banner" class="mono" hidden></div>
+  <div id="kc-vitals" class="mono">
+    <div class="vital-row"><span>ARMOR</span><span id="txt-armor">0 / 100</span></div><div class="kc-bar"><i id="bar-armor"></i></div>
+    <div class="vital-row"><span>HEALTH</span><span id="txt-hp">100 / 100</span></div><div class="kc-bar"><i id="bar-hp"></i></div>
+    <div class="fine" id="kc-net"></div>
+  </div>
+</div>
+
+<!-- shared combat HUD (same look as Truth Ave) -->
+<div id="center-ui" hidden>
+  <div id="reticle"></div>
+  <div id="crosshair" aria-hidden="true"><i class="ch-t"></i><i class="ch-b"></i><i class="ch-l"></i><i class="ch-r"></i><i class="ch-dot"></i></div>
+  <div id="hitmarker" aria-hidden="true"></div>
+  <div id="prompt" hidden></div>
+</div>
+<div id="combat-hud" hidden>
+  <div id="combat-top" class="mono"><span>WAVE <b id="hud-wave">1</b></span><span>ELIMS <b id="hud-kills">0</b></span><span><b id="hud-afk2">0</b> AFK</span><span>[B] ARMORY</span></div>
+  <div id="killfeed" class="mono" aria-live="polite"></div>
+  <div id="tac-belt" class="mono"></div>
+  <div id="weapon-panel" class="mono"><div id="wp-name">UNARMED</div><div id="wp-ammo">—</div><div id="wp-atts"></div></div>
+</div>
+<div id="hurt" aria-hidden="true"></div>
+<div id="dmg-arc" aria-hidden="true"></div>
+<div id="scope" aria-hidden="true" hidden><div class="scope-lens"><i class="scope-h"></i><i class="scope-v"></i></div></div>
+<div id="voice-caption" hidden></div>
+<div id="event-toast" class="mono" hidden></div>
+
+<!-- touch -->
+<div id="touch" hidden>
+  <div id="stick" class="stick"><div id="stick-knob"></div></div>
+  <div class="touch-buttons">
+    <button type="button" data-t="fire">FIRE</button>
+    <button type="button" data-t="aim">AIM</button>
+    <button type="button" data-t="jump">JUMP</button>
+    <button type="button" data-t="sprint">RUN</button>
+    <button type="button" data-t="reload">RELOAD</button>
+    <button type="button" data-t="frag">FRAG</button>
+    <button type="button" data-t="next">GUN</button>
+    <button type="button" data-t="shop">SHOP</button>
+    <button type="button" data-t="pause">II</button>
+  </div>
+</div>
+
+<script type="module" src="killa-city.js"></script>
+</body>
+</html>

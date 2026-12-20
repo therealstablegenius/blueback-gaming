@@ -330,3 +330,30 @@ test('Killa City Arena hub: waves, validated hits + kill credit, ledger, extract
  // walls block bot fire: a shot straight through the West warehouse is blocked
  assert.equal(A.blocked(-45, 16, -20, 16), true); assert.equal(A.blocked(0, 40, 0, 30), false);
 });
+test('Howard openings: a different dark opening every start; Ezmerelda (Ollama) only picks an index among approved lines', async () => {
+ const O = await floor('truth-ave-openings.js');
+ assert.equal(O.OPENING_COUNT, 12 * 8 * 12);
+ const seen = new Set(); for (let i = 0; i < O.OPENING_COUNT; i++) seen.add(O.openingAt(i));
+ assert.equal(seen.size, O.OPENING_COUNT, 'every index is a distinct opening');
+ for (const r of O.RULES) assert.match(r, /eight/i) && assert.match(r, /ninth/i); // the rules never drift
+ // no model: device shuffle; never the same opening twice in a row
+ let prev = null; for (let k = 0; k < 40; k++) { const o = await O.nextOpening(false, null); assert.equal(o.source, 'shuffle'); assert.notEqual(o.text, prev); prev = o.text; }
+ // model answered: source ezmerelda
+ const fake = async () => ({ ok: true, json: async () => ({ pick: 5, source: 'ezmerelda' }) });
+ const o = await O.nextOpening(false, fake); assert.equal(o.source, 'ezmerelda');
+ const h = await O.nextOpening(true, fake); assert.equal(h.text, O.HUNT_OPENINGS[5 % O.HUNT_OPENINGS.length]);
+ // server side: the selector accepts only an in-range whole number from the model
+ const { openingSelector } = await import('./src/ezmerelda.ts');
+ const reply = (response) => ({ fetch: async () => new Response(JSON.stringify({ response })) });
+ assert.equal(await openingSelector(reply(' 17 '), 'm')(64, 'cold'), 17);
+ assert.equal(await openingSelector(reply('99'), 'm')(64, 'cold'), -1);
+ assert.equal(await openingSelector(reply('Welcome, runner'), 'm')(64, 'cold'), -1);
+ assert.equal(await openingSelector({ fetch: async () => { throw Error('down'); } }, 'm')(64, 'cold'), -1);
+});
+test('Killa City Arena page: client layout matches the server arena blocks', async () => {
+ const A = await import('./src/arena-hub.ts'), src = (await import('node:fs')).readFileSync('axiom0-casino/floor/killa-city.js', 'utf8');
+ const layout = JSON.parse(/ARENA_LAYOUT = (\[[\s\S]*?\]);/.exec(src)[1].replace(/\s+/g, '').replace(/,\]/g, ']'));
+ assert.deepEqual(layout, A.ARENA_BLOCKS);
+ assert.match(src, /EXTRACT = \{ x: 0, z: -48, radius: 5\.5, hold: 15, unlockKills: 8, payout: 1500 \}/);
+ assert.deepEqual(A.EXTRACT, { x: 0, z: -48, radius: 5.5, hold: 15, unlockKills: 8, payout: 1500 });
+});

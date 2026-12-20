@@ -73,7 +73,10 @@ export class AxiomAudioSystem {
   }
   _pickVoice() {
     const vs = window.speechSynthesis ? window.speechSynthesis.getVoices() : [];
-    this.voice = vs.find((v) => /en[-_]US/i.test(v.lang) && /(male|david|guy|daniel|alex|fred|aaron|matthew)/i.test(v.name)) || vs.find((v) => /en[-_]US/i.test(v.lang)) || vs[0] || null;
+    const en = vs.filter((v) => /^en[-_]/i.test(v.lang));
+    // smoothest first: neural / natural / premium voices, deep male timbres, then any US English
+    const score = (v) => (/natural|neural|online|premium|enhanced|google us english/i.test(v.name) ? 4 : 0) + (/(guy|davis|tony|jason|christopher|eric|andrew|brian|roger|steffan|male|david|daniel|alex|aaron|matthew|fred)/i.test(v.name) ? 2 : 0) + (/en[-_]US/i.test(v.lang) ? 1 : 0);
+    this.voice = en.sort((a, b) => score(b) - score(a))[0] || vs[0] || null;
   }
   setMuted(m) { this.muted = m; if (this.master) this.master.gain.setTargetAtTime(m ? 0 : 0.9, this.ctx.currentTime, 0.05); if (m && window.speechSynthesis) window.speechSynthesis.cancel(); }
 
@@ -234,12 +237,30 @@ export class AxiomAudioSystem {
     clearTimeout(this.captionTimer);
     this.captionTimer = setTimeout(() => { el.hidden = true; }, ms);
   }
-  speak(text, pitch = 0.82, rate = 0.96) {
-    this.caption(text, Math.max(5000, text.length * 70));
+  /**
+   * Howard's voice, smoothed: waits for the system voices to load (no first-word voice switch), speaks sentence
+   * by sentence (Chrome cuts long utterances off mid-word), slower and lower, and ducks the game audio under it.
+   */
+  speak(text, pitch = 0.8, rate = 0.9) {
+    this.caption(text, Math.max(5000, text.length * 75));
     if (!this.voiceOn || this.muted || !('speechSynthesis' in window)) return;
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.pitch = pitch; u.rate = rate; if (this.voice) u.voice = this.voice;
-    window.speechSynthesis.speak(u);
+    const synth = window.speechSynthesis, token = (this._speakToken = (this._speakToken || 0) + 1);
+    synth.cancel();
+    const duck = (on) => { if (this.master && this.ctx && !this.muted) this.master.gain.setTargetAtTime(on ? 0.38 : 0.9, this.ctx.currentTime, on ? 0.12 : 0.6); };
+    const go = () => {
+      if (token !== this._speakToken) return;
+      if (!this.voice) this._pickVoice();
+      const parts = (text.match(/[^.!?]+[.!?]+["”']?|[^.!?]+$/g) || [text]).map((p) => p.trim()).filter(Boolean);
+      duck(true);
+      parts.forEach((p, i) => {
+        const u = new SpeechSynthesisUtterance(p);
+        u.pitch = pitch; u.rate = rate; u.volume = 1; if (this.voice) { u.voice = this.voice; u.lang = this.voice.lang; }
+        if (i === parts.length - 1) u.onend = u.onerror = () => { if (token === this._speakToken) duck(false); };
+        synth.speak(u);
+      });
+    };
+    if (synth.getVoices().length) setTimeout(go, 80);
+    else { let done = false; const once = () => { if (done) return; done = true; this._pickVoice(); go(); }; synth.addEventListener?.('voiceschanged', once, { once: true }); setTimeout(once, 900); }
   }
+
 }
