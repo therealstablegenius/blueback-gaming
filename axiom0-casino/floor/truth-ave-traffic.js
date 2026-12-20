@@ -148,8 +148,21 @@ export class CityTraffic {
       this.people.push({ mesh, on: false, x: 0, z: 0, vx: 0, vz: 0, speed: 1.2 + Math.random() * 0.5, flee: 0 });
     }
   }
+  /** Knocked down by a punch: falls away from the hit, lies there, then gets up and runs. */
+  knockDown(p, fx, fz) {
+    p.down = 2.6 + Math.random(); p.fall = 0; p.hitX = fx; p.hitZ = fz; p.flee = 0;
+    p.mesh.rotation.y = Math.atan2(-fx, -fz);
+  }
   updatePeople(dt, px, pz, threat) {
     for (const p of this.people) {
+      if (p.down > 0 && p.on) {
+        p.down -= dt; p.fall = Math.min(1, p.fall + dt * 5);
+        if (p.fall < 1) { p.x += p.hitX * 2.2 * dt; p.z += p.hitZ * 2.2 * dt; }
+        p.mesh.rotation.order = 'YXZ'; p.mesh.rotation.x = -p.fall * Math.PI / 2 * 0.96;
+        p.mesh.position.set(p.x, 0.12 * p.fall, p.z);
+        if (p.down <= 0) { p.mesh.rotation.x = 0; p.mesh.position.y = 0; p.vx = p.hitX * p.speed; p.vz = p.hitZ * p.speed; p.flee = 4; }
+        continue;
+      }
       if (!p.on || Math.hypot(p.x - px, p.z - pz) > 190) {
         // Respawn on a sidewalk 40–150 m from the runner, walking along it.
         const near = this.lanes.filter((l) => (l.alongZ ? Math.abs(l.fixed - px) : Math.abs(l.fixed - pz)) < 150);
@@ -158,14 +171,14 @@ export class CityTraffic {
         const along = (l.alongZ ? pz : px) + (Math.random() < 0.5 ? -1 : 1) * (40 + Math.random() * 110);
         const s = THREE.MathUtils.clamp(along, l.lo, l.hi), d = Math.random() < 0.5 ? 1 : -1;
         p.x = l.alongZ ? walk : s; p.z = l.alongZ ? s : walk;
-        p.vx = l.alongZ ? 0 : d * p.speed; p.vz = l.alongZ ? d * p.speed : 0; p.on = true; p.mesh.visible = true; p.flee = 0;
+        p.vx = l.alongZ ? 0 : d * p.speed; p.vz = l.alongZ ? d * p.speed : 0; p.on = true; p.mesh.visible = true; p.flee = 0; p.down = 0; p.mesh.rotation.x = 0;
       }
       let vx = p.vx, vz = p.vz, sp = p.speed, stress = 0;
       if (threat) {
         const dx = p.x - threat.x, dz = p.z - threat.z, d = Math.hypot(dx, dz);
         if (d < 25) { p.flee = 3; vx = dx / d * 5.2; vz = dz / d * 5.2; sp = 5.2; stress = 1; }
       }
-      if (p.flee > 0 && sp < 5) { p.flee -= dt; }
+      if (p.flee > 0 && sp < 5) { p.flee -= dt; if (!threat) { const n = Math.hypot(vx, vz) || 1; vx = vx / n * 4.6; vz = vz / n * 4.6; sp = 4.6; stress = 1; } }
       p.x += vx * dt; p.z += vz * dt;
       p.mesh.position.set(p.x, 0, p.z); p.mesh.rotation.y = Math.atan2(vx, vz);
       animateHuman(p.mesh, dt, sp, stress, { lookBack: stress > 0 });

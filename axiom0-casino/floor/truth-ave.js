@@ -321,7 +321,7 @@ const ACTIONS = [
   ['thumper', 'Thumper', 'KeyT'], ['medkit', 'Medkit', 'KeyH'], ['frag', 'Frag (hold)', 'KeyZ'], ['emp', 'EMP', 'KeyK'], ['stim', 'Stim', 'KeyJ'], ['shield', 'Wall', 'KeyL'],
   ['dart', 'Recon dart / mute radio', 'KeyM'], ['optic', 'Cycle optic', 'KeyY'], ['muzzle', 'Cycle muzzle', 'KeyU'], ['grip', 'Cycle grip', 'KeyI'],
   ['store', 'AfroKoin store', 'KeyB'], ['gunsmith', 'Gunsmith', 'KeyN'], ['pause', 'Pause', 'KeyP'], ['holster', 'Holster', 'Backquote'], ['blade', 'Blade', 'Digit0'],
-  ['tuneDown', 'Radio tune down', 'BracketLeft'], ['tuneUp', 'Radio tune up', 'BracketRight'],
+  ['punch', 'Punch (fists)', 'KeyO'], ['tuneDown', 'Radio tune down', 'BracketLeft'], ['tuneUp', 'Radio tune up', 'BracketRight'],
 ].map(([id, label, code]) => ({ id, label, code }));
 const PAD_MAP = { 0: 'Space', 1: 'KeyC', 2: 'KeyE', 3: 'KeyV', 4: 'KeyQ', 5: 'KeyR', 6: 'aim', 7: 'fire', 8: 'KeyB', 9: 'KeyP', 10: 'ShiftLeft', 11: 'KeyF', 12: 'KeyJ', 13: 'KeyH', 14: 'KeyZ', 15: 'KeyK' };
 const PAD_NAMES = { Space: 'Jump', KeyC: 'Crouch / slide', KeyE: 'Interact', KeyV: 'Car', KeyQ: 'Grapple (hold)', KeyR: 'Reload', aim: 'Aim', fire: 'Fire', KeyB: 'Store', KeyP: 'Pause', ShiftLeft: 'Sprint (hold)', KeyF: 'Decoy', KeyJ: 'Stim', KeyH: 'Medkit', KeyZ: 'Frag (hold)', KeyK: 'EMP' };
@@ -358,6 +358,7 @@ window.addEventListener('keydown', (e) => {
   if (e.code === 'KeyL') useTactical('deploy_shield');
   if (e.code === 'KeyM') useTactical('recon_dart');
   if (e.code === 'KeyV') toggleCar();
+  if (e.code === 'KeyO') punch();
   if (e.code === 'KeyH') useMedkit();
   if (e.code === 'Digit0') { if (save.armory.owned.includes('tactical_blade')) equipWeapon('tactical_blade'); else holster(); }
   if (e.code === 'Backquote') holster();
@@ -704,16 +705,31 @@ function applyBlast(b, emp = false, stun = 0) {
     state.stumble = Math.max(state.stumble || 0, 0.25 * Math.max(0.3, 1 - Math.hypot(core.x - b.x, core.z - b.z) / 40));
   }
 }
+/** Bare fists: O any time on foot, or fire with nothing in your hands (holster with `). */
+const FISTS = { reach: 1.9, damage: 24, knockbackM: 0.7, stunSec: 0.7, fists: true };
+function punch() {
+  if (!running() || state.mode === 'howard' || (vehicles && vehicles.driving)) return;
+  if (state.runTime - (state.lastPunch ?? -9) < 0.42) return;
+  state.lastPunch = state.runTime; state.punchSide = !state.punchSide;
+  document.body.classList.remove('punch-l', 'punch-r'); void document.body.offsetWidth; document.body.classList.add(state.punchSide ? 'punch-l' : 'punch-r');
+  meleeStrike(FISTS);
+}
 function meleeStrike(k) {
-  audio.playTone(260, 0.12, 'sawtooth', 0.08); audio.playTone(900, 0.06, 'triangle', 0.05, 0.03);
-  state.bladeBoost = 1.5;
+  if (k.fists) audio.playTone(120, 0.08, 'triangle', 0.07); else { audio.playTone(260, 0.12, 'sawtooth', 0.08); audio.playTone(900, 0.06, 'triangle', 0.05, 0.03); state.bladeBoost = 1.5; }
+  let landed = false;
   const fx = -Math.sin(yaw), fz = -Math.cos(yaw), inFront = (x, z, reach) => { const dx = x - core.x, dz = z - core.z, d = Math.hypot(dx, dz); return d <= reach && (dx * fx + dz * fz) / (d || 1) > 0.45; };
   if (combat) combat.crew.forEach((c, i) => {
     if (c.down || !inFront(c.x, c.z, k.reach)) return;
     if (k.emp) combat.stun(i, k.emp, true);
-    const spec = combat.damage(i, k.damage, { x: c.x, y: c.h * 0.7, z: c.z }); hitMark(false); if (spec) onCrewDown(spec, false, 'BLADE');
+    const spec = combat.damage(i, k.damage, { x: c.x, y: c.h * 0.7, z: c.z }); hitMark(false); landed = true; if (spec) onCrewDown(spec, false, k.fists ? 'FISTS' : 'BLADE');
   });
-  for (const q of sentinels) if (inFront(q.x, q.z, k.reach)) { q.stun = Math.max(q.stun, 3); hitMark(false); }
+  for (const q of sentinels) if (inFront(q.x, q.z, k.reach)) { q.stun = Math.max(q.stun, k.fists ? 1.2 : 3); hitMark(false); landed = true; }
+  // People on the sidewalk go down, get back up and run — and somebody calls it in.
+  if (traffic) for (const p of traffic.people) if (p.on && !(p.down > 0) && inFront(p.x, p.z, k.reach + 0.2)) {
+    traffic.knockDown(p, fx, fz); hitMark(false); landed = true;
+    police?.crime(1, 0, k.fists ? 'ASSAULT ON A KC STREET' : 'STABBING ON A KC STREET');
+  }
+  if (k.fists && landed) audio.thud();
   if (howard.active && inFront(howard.x, howard.z, k.reach + 0.4)) {
     if (k.emp) { howard.shieldOff = Math.max(howard.shieldOff, k.emp); audio.shatter(); }
     const open = howard.shieldOff > 0;
@@ -752,7 +768,7 @@ function updateCombatHud(force = false) {
   document.querySelectorAll('#touch .tac-btn').forEach((b) => { b.hidden = !tactical || !tactical.owned.includes(b.dataset.t); });
   const w = armory.equippedWeapon;
   if (state.carHud && vehicles && vehicles.driving) {
-    const ch = state.carHud; $('wp-name').textContent = vehicles.stall > 0 ? 'ENGINE DEAD — HOWARD' : 'MUSCLE INTERCEPTOR';
+    const ch = state.carHud; $('wp-name').textContent = vehicles.stall > 0 ? 'ENGINE DEAD — HOWARD' : vehicles.driving.kind === 'bike' ? 'STREET BIKE' : 'MUSCLE INTERCEPTOR';
     $('wp-ammo').className = ''; $('wp-ammo').textContent = `${ch.mph} MPH`; const hu = radio.headUnit(); $('wp-atts').textContent = `GEAR ${ch.gear} · ${ch.rpm} RPM${hu ? ` · ♪ ${hu.freq} ${hu.name}: ${hu.now}` : ''} · [R] radio [ / ] tune`;
     return;
   }
@@ -864,8 +880,8 @@ function toggleCar() {
     }
   }
   if (!car) { audio.caption('Get right up to a car to take it (traffic stops for you).', 2500); return; }
-  if (car && !car.stolen) { car.stolen = true; if (Math.random() < 0.5) police?.crime(1, 0, 'A WITNESS REPORTED A STOLEN CAR'); }
-  vehicles.enter(car); document.body.classList.add('driving'); vehFX?.attach(car); v8.start(); radio.enterCar(car.mesh); if (radio.power) radio._apply(); state.firing = false; armory.viewModel.visible = false;
+  if (car && !car.stolen) { car.stolen = true; if (Math.random() < 0.5) police?.crime(1, 0, car.kind === 'bike' ? 'A WITNESS REPORTED A STOLEN MOTORCYCLE' : 'A WITNESS REPORTED A STOLEN CAR'); }
+  vehicles.enter(car); document.body.classList.add('driving'); if (car.kind !== 'bike') vehFX?.attach(car); v8.start(); radio.enterCar(car.mesh); if (radio.power) radio._apply(); state.firing = false; armory.viewModel.visible = false;
   audio.playTone(90, 0.5, 'sawtooth', 0.08); audio.caption('DRIVING — W/S gas & brake · A/D steer · SPACE handbrake · V to get out. Tasks are done on foot.', 4000);
 }
 function equipWeapon(id) {
@@ -1795,6 +1811,7 @@ function animate() {
 
     // Armory: fire, ballistics, hits on Howard and sentinels
     armory.feetY = core.y - EYE;
+    if (state.fireEdge && !armory.equippedWeapon && !driving) punch();
     if ((state.firing || state.fireEdge) && armory.equippedWeapon && !driving) {
       const kick = armory.fire(!!state.fireEdge, tel.biometrics.speedMps / core.sprintSpeed);
       if (kick && kick.dry) { state.firing = false; audio.playTone(1800, 0.03, 'square', 0.03); audio.caption('Out of ammo — grab a crate, buy an Ammo Bundle (B) or refill in the Gunsmith (N).', 2000); }

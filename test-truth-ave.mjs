@@ -480,3 +480,13 @@ test('I-70 across Missouri: real exit list, town stops, missions, troopers, live
  const build = fs.readFileSync('deploy/build-casino.mjs', 'utf8'); for (const f of ['i70.html', 'i70.js', 'i70.css', 'i70-exits.js', 'live-feeds.js']) assert.ok(build.includes(`'${f}'`), f);
  assert.ok(fs.readFileSync('axiom0-casino/floor/index.html', 'utf8').includes('door-i70" href="/i70"'));
 });
+test('Truth Ave street bikes and fists: parked bikes steal on V, punches drop people and draw heat', async () => {
+ const fs = await import('node:fs');
+ const veh = fs.readFileSync('axiom0-casino/floor/truth-ave-vehicle.js', 'utf8');
+ assert.match(veh, /export function buildBike/); assert.match(veh, /i % 3 === 2\) this\.add\(x, z, yaw, BIKE_COLORS/); assert.match(veh, /kind === 'bike'/);
+ const ta = fs.readFileSync('axiom0-casino/floor/truth-ave.js', 'utf8');
+ assert.match(ta, /\['punch', 'Punch \(fists\)', 'KeyO'\]/); assert.match(ta, /if \(e\.code === 'KeyO'\) punch\(\);/);
+ assert.match(ta, /state\.fireEdge && !armory\.equippedWeapon && !driving\) punch\(\)/, 'fire with empty hands throws a punch');
+ assert.match(ta, /traffic\.knockDown\(p, fx, fz\)/); assert.match(ta, /ASSAULT ON A KC STREET/);
+ assert.match(fs.readFileSync('axiom0-casino/floor/truth-ave-traffic.js', 'utf8'), /knockDown\(p, fx, fz\)/);
+});

@@ -33,20 +33,54 @@ export function buildCar(color = 0x2b3a55) {
 
 export { PARKED_SPOTS };
 
+/** Street bike: same 6-DOF core underneath, two visible wheels, leans into turns. */
+export function buildBike(color = 0xb02222) {
+  const g = new THREE.Group(), body = new THREE.Group(); g.add(body);
+  const paint = new THREE.MeshStandardMaterial({ color, roughness: 0.28, metalness: 0.6 });
+  const dark = new THREE.MeshStandardMaterial({ color: 0x16181c, roughness: 0.5, metalness: 0.7 });
+  const chrome = new THREE.MeshStandardMaterial({ color: 0xcfd3d8, roughness: 0.15, metalness: 1 });
+  const tire = new THREE.MeshStandardMaterial({ color: 0x0d0d0d, roughness: 0.9 });
+  const tank = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.34, 0.9), paint); tank.position.set(0, 0.98, 0.2);
+  const seat = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.12, 0.7), dark); seat.position.set(0, 1.0, -0.45);
+  const frame = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.32, 1.4), dark); frame.position.set(0, 0.66, -0.05);
+  const engine = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.36, 0.5), chrome); engine.position.set(0, 0.55, 0.1);
+  const fork = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.9, 8), chrome); fork.position.set(0, 0.78, 0.86); fork.rotation.x = -0.4;
+  const bars = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.7, 8), chrome); bars.rotation.z = Math.PI / 2; bars.position.set(0, 1.2, 0.68);
+  const pipe = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.06, 0.9, 8), chrome); pipe.rotation.x = Math.PI / 2; pipe.position.set(0.22, 0.42, -0.5);
+  body.add(tank, seat, frame, engine, fork, bars, pipe);
+  const spin = [];
+  for (const z of [1.02, -0.88]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.34, 0.14, 18), tire); w.rotation.z = Math.PI / 2; const hub = new THREE.Group(); hub.position.set(0, 0.34, z); hub.add(w); body.add(hub); spin.push(hub); }
+  const head = new THREE.Mesh(new THREE.SphereGeometry(0.1, 10, 8), new THREE.MeshBasicMaterial({ color: 0xfff3d6 })); head.position.set(0, 1.05, 1.0);
+  const tailMat = new THREE.MeshStandardMaterial({ color: 0x400000, emissive: 0xff2020, emissiveIntensity: 2.5 });
+  const tail = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.06, 0.04), tailMat); tail.position.set(0, 0.98, -0.82);
+  body.add(head, tail);
+  g.traverse((o) => { if (o.isMesh) o.castShadow = true; });
+  // The physics core positions four hardpoint wheels; a bike keeps them as invisible markers.
+  const wheels = [0, 1, 2, 3].map(() => { const m = new THREE.Object3D(); g.add(m); return m; });
+  Object.assign(g.userData, { wheels, tailMat, bike: true, body, spin });
+  return g;
+}
+const BIKE_COLORS = [0xb02222, 0x111111, 0xf5b942, 0x2d5a8a, 0xd9dbe0];
+
 export class VehicleSystem {
   constructor(scene) {
     this.scene = scene; this.cars = []; this.driving = null; this.stall = 0; this.field = 0;
-    for (const [x, z, yaw] of PARKED_SPOTS) this.add(x, z, yaw, [0x6b1d1d, 0x2b3a55, 0xd9dbe0, 0x3d4a3a, 0x8a8f96, 0x101418][this.cars.length % 6]);
+    // Every third parked spot is a motorcycle, parked beside the curb; both steal the same way (V).
+    PARKED_SPOTS.forEach(([x, z, yaw], i) => {
+      if (i % 3 === 2) this.add(x, z, yaw, BIKE_COLORS[(i / 3 | 0) % BIKE_COLORS.length], 'bike');
+      else this.add(x, z, yaw, [0x6b1d1d, 0x2b3a55, 0xd9dbe0, 0x3d4a3a, 0x8a8f96, 0x101418][this.cars.length % 6]);
+    });
     this._near = [];
   }
-  add(x, z, yaw, color) {
-    // procedural PBR muscle car (clearcoat), driven by the 6-DOF aerospace vehicle core
-    const mesh = createProceduralMuscleCar({ paintColor: color }).root; mesh.position.set(x, 0.023, z); mesh.rotation.y = yaw; this.scene.add(mesh);
-    const car = { mesh, x, z, yaw, v: 0, collider: { minX: 0, maxX: 0, minZ: 0, maxZ: 0, maxY: 1.8, vx: 0, vz: 0, tag: 'PARKED' } };
+  add(x, z, yaw, color, kind = 'car') {
+    // procedural PBR muscle car (clearcoat) or street bike, both driven by the 6-DOF aerospace vehicle core
+    const bike = kind === 'bike';
+    const mesh = bike ? buildBike(color) : createProceduralMuscleCar({ paintColor: color }).root; mesh.position.set(x, 0.023, z); mesh.rotation.y = yaw; this.scene.add(mesh);
+    const car = { mesh, x, z, yaw, v: 0, kind, hw: bike ? 0.4 : 0.95, hl: bike ? 1.15 : 2.3, collider: { minX: 0, maxX: 0, minZ: 0, maxZ: 0, maxY: 1.8, vx: 0, vz: 0, tag: 'PARKED' } };
     this.updateCollider(car); this.cars.push(car); return car;
   }
   updateCollider(car) {
-    const c = Math.abs(Math.cos(car.yaw)), s = Math.abs(Math.sin(car.yaw)), hx = 0.95 * c + 2.3 * s, hz = 0.95 * s + 2.3 * c;
+    const c = Math.abs(Math.cos(car.yaw)), s = Math.abs(Math.sin(car.yaw)), hx = car.hw * c + car.hl * s, hz = car.hw * s + car.hl * c;
     Object.assign(car.collider, { minX: car.x - hx, maxX: car.x + hx, minZ: car.z - hz, maxZ: car.z + hz, vx: Math.sin(car.yaw) * car.v, vz: Math.cos(car.yaw) * car.v });
   }
   /** Parked/abandoned cars are solid to a runner on foot. */
@@ -80,7 +114,7 @@ export class VehicleSystem {
     const px = P.x, pz = P.z;
     P.step(dt);
     const yaw = P.yaw, sg = Math.sign(P.forwardSpeed || 1), nx = P.x, nz = P.z;
-    const front = { x: nx + Math.sin(yaw) * 2.3 * sg, z: nz + Math.cos(yaw) * 2.3 * sg };
+    const front = { x: nx + Math.sin(yaw) * car.hl * sg, z: nz + Math.cos(yaw) * car.hl * sg };
     const list = spatialIndex.queryRadius(nx, nz, 8, this._near).concat(dynamic, this.colliders());
     let hit = false;
     for (const c of list) {
@@ -91,6 +125,11 @@ export class VehicleSystem {
     if (hit) { this.lastImpact = Math.abs(P.forwardSpeed); P.bounce(px, pz); }
     car.x = P.x; car.z = P.z; car.yaw = P.yaw; car.v = P.forwardSpeed;
     P.syncThreeMesh(car.mesh, car.mesh.userData.wheels);
+    if (car.kind === 'bike') { // lean into the turn, spin the two real wheels
+      const u = car.mesh.userData, lean = THREE.MathUtils.clamp(input.steer * Math.min(1, Math.abs(car.v) / 12) * 0.42, -0.42, 0.42);
+      u.body.rotation.z += (lean - u.body.rotation.z) * Math.min(1, dt * 6);
+      for (const h of u.spin) h.rotation.x += car.v * dt / 0.34;
+    }
     this.updateCollider(car);
     void rayAABB;
   }

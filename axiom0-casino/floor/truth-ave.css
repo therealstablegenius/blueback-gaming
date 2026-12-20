@@ -295,3 +295,9 @@ body.subs-bg #voice-caption { background: #000 !important; color: #fff !importan
 .live-feeds .live-link { display: block; padding: 8px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.04); color: #eef2f8; text-decoration: none; font-size: 13px; }
 .live-feeds .live-link:hover { border-color: #f5b942; }
 .live-feeds .live-fine { color: #94a3b8; font-size: 11px; margin: 2px 0 0; }
+
+/* Fists: a quick jab from the bottom of the screen, alternating hands. */
+body.punch-l::after, body.punch-r::after { content: '👊🏾'; position: fixed; bottom: -40px; font-size: 140px; pointer-events: none; z-index: 30; animation: ta-jab 0.32s ease-out forwards; }
+body.punch-l::after { left: 34%; } body.punch-r::after { right: 34%; transform: scaleX(-1); }
+@keyframes ta-jab { 0% { translate: 0 60px; opacity: 0.9; } 35% { translate: 0 -170px; opacity: 1; } 100% { translate: 0 80px; opacity: 0; } }
+body.driving.punch-l::after, body.driving.punch-r::after { display: none; }
