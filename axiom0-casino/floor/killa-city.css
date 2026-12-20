@@ -1,0 +1,39 @@
+/* Killa City Arena — screens and HUD on top of the shared Truth Ave styles */
+.kc-screen { position: fixed; inset: 0; z-index: 30; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  background: rgba(6, 10, 19, 0.9); backdrop-filter: blur(10px); text-align: center; padding: 24px; overflow: auto; }
+.kc-screen h1 { font-size: clamp(32px, 6vw, 52px); letter-spacing: 2px; text-shadow: 0 0 25px rgba(0, 240, 255, .5); }
+.kc-kicker { color: #38bdf8; letter-spacing: 4px; font-size: 13px; }
+.kc-sub { color: #94a3b8; max-width: 620px; line-height: 1.6; font-size: 14px; }
+.kc-card { width: 460px; max-width: 92vw; background: rgba(15, 23, 42, .92); border: 1px solid rgba(56, 189, 248, .45); border-radius: 8px; padding: 14px 18px; text-align: left; }
+.kc-wallet-row { display: flex; justify-content: space-between; border-bottom: 1px solid rgba(148, 163, 184, .2); padding-bottom: 8px; margin-bottom: 10px; }
+.kc-right { text-align: right; } .kc-bal { font-size: 16px; }
+.kc-label { display: block; color: #cbd5e1; margin: 8px 0 6px; font-weight: 700; }
+#badge-handle { width: 100%; background: #020617; color: #f8fafc; border: 1px solid #334155; border-radius: 5px; padding: 9px 12px; font: 14px Consolas, monospace; user-select: text; }
+.kc-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.kc-pill { background: #0f172a; border: 1px solid #334155; border-radius: 4px; padding: 5px 9px; font: 700 11px Consolas, monospace; cursor: pointer; }
+.kc-pill.on { background: rgba(56, 189, 248, .2); border-color: currentColor; }
+.kc-preview { margin-top: 10px; background: #020617; padding: 8px 12px; border-radius: 5px; border: 1px dashed rgba(251, 191, 36, .4); }
+.kc-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+.kc-file { position: relative; color: #fbbf24; text-decoration: underline; cursor: pointer; font-size: 12px; }
+.kc-file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.kc-controls { max-width: 760px; line-height: 1.6; }
+.kc-back { color: #94a3b8; }
+.kc-over-tag { color: #ef4444; letter-spacing: 4px; font-size: 14px; } .kc-over-tag.win { color: #22c55e; }
+#over-stats { font-size: 16px; color: #e2e8f0; margin-bottom: 10px; line-height: 1.8; }
+#kc-hud { position: fixed; inset: 0; pointer-events: none; z-index: 6; }
+#kc-leaderboard { position: absolute; top: 18px; left: 18px; width: 260px; background: rgba(15, 23, 42, .78); border-left: 3px solid #fbbf24; padding: 10px 14px; border-radius: 6px; font-size: 11px; }
+#kc-lb-rows { display: flex; flex-direction: column; gap: 3px; margin-top: 6px; } #kc-lb-rows div { display: flex; justify-content: space-between; gap: 8px; color: #cbd5e1; } #kc-lb-rows .me { color: #00f0ff; font-weight: 700; } #kc-lb-rows b { color: #fbbf24; font-weight: 700; }
+#kc-extract { position: absolute; top: 102px; left: 50%; transform: translateX(-50%); width: 380px; max-width: 90vw; background: rgba(15, 23, 42, .88); border: 1px solid #fbbf24; border-radius: 6px; padding: 8px 14px; text-align: center; font-size: 11px; }
+#kc-extract-title { color: #fbbf24; font-weight: 800; letter-spacing: 1px; } #kc-extract-title.on { color: #00f0ff; } #kc-extract-title.done { color: #22c55e; }
+.kc-bar { height: 8px; background: rgba(255, 255, 255, .12); border-radius: 4px; overflow: hidden; margin: 5px 0 8px; } .kc-bar i { display: block; height: 100%; width: 0; background: #fbbf24; }
+#kc-boss { color: #ef4444; font-weight: 800; }
+#kc-banner { position: absolute; top: 200px; left: 50%; transform: translateX(-50%); background: rgba(15, 23, 42, .9); border: 1px solid #fbbf24; color: #fbbf24; padding: 8px 22px; border-radius: 5px; font-weight: 700; font-size: 13px; white-space: nowrap; }
+#kc-vitals { position: absolute; bottom: 24px; left: 24px; width: 270px; background: rgba(15, 23, 42, .78); border-left: 4px solid #00f0ff; padding: 12px 16px; border-radius: 6px; }
+#kc-vitals .vital-row { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; }
+#bar-armor { background: #38bdf8 !important; } #bar-hp { background: #22c55e !important; } #bar-hp.low { background: #ef4444 !important; }
+#kc-shop-weapons, #kc-shop-gear { display: flex; flex-direction: column; gap: 6px; }
+.kc-shop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 12px 0; } .kc-shop-grid h4 { color: #38bdf8; margin-bottom: 8px; font-size: 12px; }
+.shop-btn { display: flex; justify-content: space-between; gap: 10px; align-items: center; background: #1e293b; color: #f8fafc; border: 1px solid #334155; padding: 9px 12px; border-radius: 5px; cursor: pointer; font: 12px 'Segoe UI', sans-serif; text-align: left; }
+.shop-btn:hover:not(:disabled) { border-color: #00f0ff; } .shop-btn:disabled { opacity: .45; cursor: default; } .shop-btn .c { color: #fbbf24; font-weight: 700; white-space: nowrap; }
+@media (max-width: 860px) { .kc-shop-grid { grid-template-columns: 1fr; } #kc-leaderboard { display: none; } #kc-extract { top: 84px; } }
+body[data-phase="title"] #center-ui, body[data-phase="over"] #center-ui { display: none; }

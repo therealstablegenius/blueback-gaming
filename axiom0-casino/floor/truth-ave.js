@@ -31,6 +31,7 @@ import { VehicleFX } from './truth-ave-musclecar.js';
 import { ProceduralV8Audio } from './truth-ave-v8.js';
 import { RUNNERS, buildRunner, buildHoward, buildSentinel, animateHuman, tickHoward } from './truth-ave-humans.js';
 import { AxiomAudioSystem, SCENE_SCRIPTS, TAUNTS } from './truth-ave-audio.js';
+import { nextOpening } from './truth-ave-openings.js';
 import { AXIOM_ARMORY_CATALOG, AxiomArmorySystem, SHIELD_KNOCKBACK, SHIELD_STUN } from './truth-ave-armory.js';
 import { AxiomNetClient } from './truth-ave-net.js';
 import { TransitSystem } from './truth-ave-transit.js';
@@ -838,7 +839,7 @@ document.querySelectorAll('.char-card').forEach((card) => card.addEventListener(
   card.classList.add('selected'); card.setAttribute('aria-checked', 'true');
   state.character = card.dataset.char;
 }));
-$('btn-play-intro-audio').addEventListener('click', () => { audio.init(); audio.speak(SCENE_SCRIPTS.intro); });
+$('btn-play-intro-audio').addEventListener('click', () => { audio.init(); nextOpening(false).then((o) => audio.speak(o.text)); });
 $('btn-start').addEventListener('click', () => startRun('runner'));
 $('btn-howard').addEventListener('click', () => {
   if (save.afk < 300) { $('load-status').textContent = 'Play-as-Howard costs 300 AFK (demo credits). Run and earn, or use the simulated top-up in the store.'; return; }
@@ -965,7 +966,9 @@ function startRun(mode = 'runner') {
   $('hud').hidden = false; $('center-ui').hidden = false;
   if (coarse || params.has('touch')) { if (!touchInput.active) setupTouch(); } else lockMouse();
   renderTaskUI(); updateHUD();
-  audio.speak(mode === 'howard' ? SCENE_SCRIPTS.huntIntro : SCENE_SCRIPTS.intro);
+  // a different dark opening every start — Ezmerelda (Ollama) picks when connected, otherwise the device shuffles
+  const runId = (state.runId = (state.runId || 0) + 1);
+  nextOpening(mode === 'howard').then((o) => { if (state.runId === runId && state.phase === 'running') { audio.speak(o.text); logEvent('OPENING', { source: o.source, index: o.index }); } });
   logEvent('RUN_START', { runner: mode === 'howard' ? 'howard' : state.character, bound: state.boundStart });
   net.connect({ rid: save.rid, name: save.callsign || (mode === 'howard' ? 'Howard' : RUNNERS[state.character].name), character: state.character, role: mode, bound: mode === 'runner' && save.soul === 'bound', boundAt: save.boundAt || 0 });
   if (state.boundStart) net.event('sentinel');

@@ -572,6 +572,7 @@ export const PORTALS = [
   ['ELI STUDIO', 'Demo pads', '#/studio'],
   ['ALL THE TABLES', 'Tunk · Pitty Pat · more', '/#rooms'],
   ['TRUTH AVE RELAY', 'Run from Howard', '/casino-floor/truth-ave.html'],
+  ['KILLA CITY ARENA', 'Co-op waves · extract', '/casino-floor/killa-city.html'],
 ];
 
 function buildPortals(world, u) {
