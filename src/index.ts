@@ -1,6 +1,6 @@
 import {DurableObject} from 'cloudflare:workers';
 import {MachineCore,SECURITY} from './machine.ts';
-import {siteAssetPath,sitePagePolicy,assetCacheControl} from './site-assets.ts';
+import {siteAssetPath,sitePagePolicy,assetCacheControl,siteRedirect} from './site-assets.ts';
 import {readTenants,readTenantSecrets,tenantForHost,tenantObjectName,tenantOracleAccount} from './tenancy.ts';
 import {hostSelector,openingSelector} from './ezmerelda.ts';
 import {WorldHub} from './world.ts';
@@ -70,12 +70,14 @@ export default {
   if(ROUTES.has(path)||path.startsWith('/casino/'))return env.MACHINE.get(env.MACHINE.idFromName(objectName)).fetch(request);
   if(request.method!=='GET'&&request.method!=='HEAD')return new Response('Not found',{status:404});
   if(path==='/casino-floor')return Response.redirect(new URL('/casino-floor/',request.url),308);
+  const moved=siteRedirect(path,url.search);if(moved)return new Response(null,{status:308,headers:{Location:moved,'Cache-Control':'public, max-age=300'}});
   const assetPath=siteAssetPath(path);
   const assetRequest=assetPath===path?request:new Request(new URL(assetPath,request.url),request);
   const response=await env.ASSETS.fetch(assetRequest),headers=new Headers(response.headers);
   for(const [k,v] of Object.entries(SECURITY))headers.set(k,v);
   const policy=sitePagePolicy(assetPath);
   if(policy)headers.set('Content-Security-Policy',policy);
+  if(policy&&policy.includes('youtube-nocookie'))headers.set('Referrer-Policy','strict-origin-when-cross-origin'); // embedded players need the origin (YouTube error 153)
   headers.set('Cache-Control',assetCacheControl(assetPath,response.status));
   return new Response(response.body,{status:response.status,statusText:response.statusText,headers});
  }

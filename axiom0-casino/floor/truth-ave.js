@@ -74,7 +74,14 @@ function loadSave() {
 const save = loadSave();
 if (!/^[a-f0-9]{24}$/.test(save.rid || '')) save.rid = [...crypto.getRandomValues(new Uint8Array(12))].map((b) => b.toString(16).padStart(2, '0')).join('');
 function setSoul(v, at = Date.now()) { if (save.soul !== v) { save.soul = v; save.boundAt = at; } }
-function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch { /* private mode: progress lasts this visit */ } }
+function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch { /* private mode: progress lasts this visit */ } renderAfk(); }
+/** One wallet, one number: every AFK readout (HUD, combat bar, store, Gunsmith) shows the same balance, same format. */
+const fmtAfk = (n) => Math.floor(Number(n) || 0).toLocaleString('en-US');
+let shownAfk = null;
+function renderAfk(force = false) {
+  const v = fmtAfk(save.afk); if (!force && v === shownAfk) return; shownAfk = v;
+  for (const [id, txt] of [['hud-afk', `${v} AFK`], ['hud-afk2', v], ['store-afrokoin', v], ['gs-afk', v]]) { const el = document.getElementById(id); if (el) el.textContent = txt; }
+}
 
 /* ============================================================================
    2. RENDERER, SCENE, LIGHTS
@@ -401,7 +408,7 @@ function togglePause(force) {
   state.paused = opening;
   if (opening) {
     document.exitPointerLock?.(); window.speechSynthesis?.pause?.();
-    $('pause-stats').textContent = `${RUNNERS[state.character].name} · TASKS ${state.taskIndex}/9 · ${fmtTime(state.runTime)} · ${save.afk} AFK`;
+    $('pause-stats').textContent = `${RUNNERS[state.character].name} · TASKS ${state.taskIndex}/9 · ${fmtTime(state.runTime)} · ${fmtAfk(save.afk)} AFK`;
   } else { window.speechSynthesis?.resume?.(); if (!touchInput.active) lockMouse(); }
 }
 $('btn-resume').addEventListener('click', () => togglePause(false));
@@ -442,7 +449,7 @@ function buyTactical(id) {
   audio.chord(640); renderStoreUI(); updateHUD(); updateCombatHud(true);
 }
 function renderStoreUI() {
-  $('store-afrokoin').textContent = save.afk;
+  renderAfk(true);
   const box = $('store-items'); box.textContent = '';
   // Live Soul-Auction board
   const ah = document.createElement('div'); ah.className = 'store-section mono'; ah.textContent = 'LIVE SOUL-AUCTION BOARD — pool AFK to FREE a bound runner, or bid to CLAIM them as a Sentinel for your crew'; box.append(ah);
@@ -644,7 +651,7 @@ let combatHudT = 0;
 function updateCombatHud(force = false) {
   if (!force && (combatHudT += 1) % 6) return;
   { const w = $('hud-wanted'), n = police ? police.stars : 0; w.textContent = n ? `${'★'.repeat(n)}${'☆'.repeat(5 - n)}${state.copsSeeYou ? '' : ' SEARCHING'}` : ''; w.className = n ? (state.copsSeeYou ? 'hot' : 'cool') : ''; }
-  $('hud-wave').textContent = combat ? combat.wave : 0; $('hud-kills').textContent = combatStats.kills; $('hud-afk2').textContent = save.afk;
+  $('hud-wave').textContent = combat ? combat.wave : 0; $('hud-kills').textContent = combatStats.kills; renderAfk();
   const belt = $('tac-belt'); belt.textContent = '';
   if (tactical) for (const id of TACTICAL_ORDER) {
     if (!tactical.owned.includes(id)) continue;
@@ -695,7 +702,7 @@ function closeGunsmith() {
 }
 function renderGunsmith() {
   const A = save.armory, w = ARSENAL_WEAPONS.find((x) => x.id === gs.sel), fit = kitFor(w), st = effectiveStats(w, fit), have = A.owned.includes(w.id);
-  $('gs-afk').textContent = save.afk;
+  renderAfk(true);
   const list = $('gs-weapons'); list.textContent = '';
   const h = document.createElement('h4'); h.textContent = 'ARSENAL'; list.append(h);
   for (const x of ARSENAL_WEAPONS) {
@@ -1428,7 +1435,7 @@ async function triggerEnding(type) {
   if (type === 'winWithSoul' || type === 'winWithoutSoul') save.best = save.best ? Math.min(save.best, state.runTime) : state.runTime;
   persist();
   copy.textContent = (type === 'captured' ? '“' + SCENE_SCRIPTS.capturedLine + '” — Howard\n\n' : '') + script;
-  $('ending-stats').textContent = type === 'hunt' ? `FINAL AFROKOIN: ${save.afk} AFK (+${state.earned} this hunt) | SOULS TAKEN: ${state.huntSouls} | TIME ${fmtTime(state.runTime)}` : `FINAL AFROKOIN: ${save.afk} AFK (+${state.earned} this run) | TASKS COMPLETED: ${state.taskIndex}/9 | TIME ${fmtTime(state.runTime)} | RUNNER ${RUNNERS[state.character].name}`;
+  $('ending-stats').textContent = type === 'hunt' ? `FINAL AFROKOIN: ${fmtAfk(save.afk)} AFK (+${fmtAfk(state.earned)} this hunt) | SOULS TAKEN: ${state.huntSouls} | TIME ${fmtTime(state.runTime)}` : `FINAL AFROKOIN: ${fmtAfk(save.afk)} AFK (+${fmtAfk(state.earned)} this run) | TASKS COMPLETED: ${state.taskIndex}/9 | TIME ${fmtTime(state.runTime)} | RUNNER ${RUNNERS[state.character].name}`;
   $('btn-clip').disabled = !pickMime() || clip.n < 30; $('clip-status').textContent = pickMime() ? '' : 'This browser cannot record video clips.';
   const receipt = await sha256Hex(JSON.stringify({ type, runner: state.character, log: state.log }));
   $('ending-receipt').textContent = `RUN RECEIPT (SHA-256): ${receipt} · TRUTH AVE MANIFEST: ${state.manifest || 'NOT SEALED'} · CORE CHAIN 0x${core.stateChainHash.toString(16).padStart(8, '0')} @ TICK ${core.tick}`;
@@ -1461,7 +1468,7 @@ function updateHUD() {
   const t = TASKS[Math.min(state.taskIndex, 8)];
   $('hud-zone').textContent = state.truthTraversed ? 'HOME — SAFE HOUSE DOOR' : t.zone;
   $('hud-kelvin').textContent = state.taskIndex >= 9 ? 'SOUL UNBOUND' : t.kelvin;
-  $('hud-afk').textContent = `${save.afk} AFK`;
+  renderAfk();
   $('hud-soul').textContent = state.soulSevered ? 'SEVERED (FREE)' : save.soul === 'bound' ? 'BOUND TO HOWARD' : (howard.active ? 'TETHERED TO HOWARD' : 'UNSEALED');
   const gear = STORE_CATALOG.filter((i) => i.kind === 'permanent' && owned(i.id)).map((i) => i.name);
   $('hud-gear').textContent = gear.join(', ') || 'STANDARD DECK';

@@ -238,7 +238,7 @@ export function buildAmphitheater(parent, audio, { LOW, cssLayer }) {
     const iframe = document.createElement('iframe');
     if (kindOverride === 'embed') { iframe.src = granicusUrl(track.url); }
     else iframe.src = (live ? `https://www.youtube-nocookie.com/embed/live_stream?channel=${encodeURIComponent(live)}&` : `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?`) + `autoplay=1&mute=${soundOn ? 0 : 1}&playsinline=1&enablejsapi=1&rel=0&modestbranding=1&start=${Math.floor(at || 0)}&origin=${encodeURIComponent(location.origin)}`;
-    iframe.allow = 'autoplay; encrypted-media; picture-in-picture';
+    iframe.allow = 'autoplay; encrypted-media; picture-in-picture'; iframe.referrerPolicy = 'strict-origin-when-cross-origin';
     iframe.title = `${track.artist || ''} — ${track.title || ''}`;
     iframe.width = '960'; iframe.height = '540'; iframe.style.border = '0'; iframe.style.background = '#000';
     iframe.addEventListener('load', () => { ytReady = true; iframe.contentWindow?.postMessage(JSON.stringify({ event: 'listening', id: 'bbstage' }), 'https://www.youtube-nocookie.com'); });

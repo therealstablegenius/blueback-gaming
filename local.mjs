@@ -6,7 +6,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {DatabaseSync} from 'node:sqlite';
 import {MachineCore,SECURITY} from './src/machine.ts';
-import {siteAssetPath,sitePagePolicy,assetCacheControl} from './src/site-assets.ts';
+import {siteAssetPath,sitePagePolicy,assetCacheControl,siteRedirect} from './src/site-assets.ts';
 const here=path.dirname(fileURLToPath(import.meta.url));
 export function openStore(filename=':memory:'){
  const db=new DatabaseSync(filename);db.exec('PRAGMA foreign_keys=ON;PRAGMA journal_mode=WAL;PRAGMA synchronous=FULL;');
@@ -38,9 +38,10 @@ export function localServer(core,options={}){
    if(!req.url?.startsWith('/')||req.url.startsWith('//')){res.writeHead(400);res.end();return;}
    const url=(tenant?.origin||publicOrigin?.origin||'http://'+req.headers.host)+req.url,p=new URL(url).pathname;
    if(['GET','HEAD'].includes(req.method)&&p==='/casino-floor'&&options.assetsDir){res.writeHead(308,{Location:'/casino-floor/'});res.end();return;}
+   if(['GET','HEAD'].includes(req.method)&&options.assetsDir){const moved=siteRedirect(p,new URL(url).search);if(moved){res.writeHead(308,{Location:moved});res.end();return;}}
    if(['GET','HEAD'].includes(req.method)&&Object.hasOwn(assets,p)){
     const f=path.join(root,assets[p]),size=fs.statSync(f).size,ext=path.extname(f);const headers={...SECURITY,'Content-Type':types[ext],'Content-Length':size,'Cache-Control':assetCacheControl(p,200)};
-    const policy=sitePagePolicy(siteAssetPath(p));if(policy)headers['Content-Security-Policy']=policy;
+    const policy=sitePagePolicy(siteAssetPath(p));if(policy)headers['Content-Security-Policy']=policy;if(policy&&policy.includes('youtube-nocookie'))headers['Referrer-Policy']='strict-origin-when-cross-origin';
     let start=0,end=size-1,status=200;const range=req.headers.range;
     if(ext==='.mp4'){headers['Accept-Ranges']='bytes';if(range){const m=/^bytes=(\d*)-(\d*)$/.exec(range);if(!m||(!m[1]&&!m[2])){res.writeHead(416,{'Content-Range':'bytes */'+size});res.end();return;}if(!m[1])start=Math.max(0,size-Number(m[2]));else{start=Number(m[1]);if(m[2])end=Math.min(end,Number(m[2]))}if(!Number.isSafeInteger(start)||!Number.isSafeInteger(end)||start<0||start>end||start>=size){res.writeHead(416,{'Content-Range':'bytes */'+size});res.end();return;}headers['Content-Range']='bytes '+start+'-'+end+'/'+size;headers['Content-Length']=end-start+1;status=206}}
     res.writeHead(status,headers);if(req.method==='HEAD')res.end();else fs.createReadStream(f,{start,end}).pipe(res);return;

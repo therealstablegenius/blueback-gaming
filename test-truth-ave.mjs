@@ -6,7 +6,7 @@ import {readFileSync, writeFileSync, mkdtempSync, existsSync} from 'node:fs';
 import {join, resolve} from 'node:path';
 import {tmpdir} from 'node:os';
 import {pathToFileURL} from 'node:url';
-import {sitePagePolicy, siteAssetPath} from './src/site-assets.ts';
+import {sitePagePolicy, siteAssetPath, siteRedirect } from './src/site-assets.ts';
 
 // Floor modules are browser ES modules inside a CommonJS package: load copies as .mjs.
 const dir = mkdtempSync(join(tmpdir(), 'ta-'));
@@ -121,7 +121,11 @@ test('live runner grid relays clean positions, keeps world presence separate and
 });
 
 test('Truth Ave is served under the floor policy and linked from the Oracle 3D world', () => {
- assert.equal(siteAssetPath('/truth-ave'), '/casino-floor/truth-ave.html');
+ // short URLs redirect to the page's folder (served at /truth-ave its relative truth-ave.js/.css would 404)
+ for (const [from, to] of [['/truth-ave', '/casino-floor/truth-ave.html'], ['/killa-city', '/casino-floor/killa-city.html'], ['/casino-floor/killa-city', '/casino-floor/killa-city.html']]) {
+  assert.equal(siteRedirect(from, '?x=1'), to + '?x=1'); assert.equal(siteAssetPath(from), from, 'never served in place');
+ }
+ assert.equal(siteRedirect('/casino-floor/truth-ave.html'), null);
  assert.equal(sitePagePolicy('/casino-floor/truth-ave.html'), sitePagePolicy('/casino-floor/index.html'));
  assert.match(readFileSync('axiom0-casino/floor/kc-world.js', 'utf8'), /\['TRUTH AVE RELAY', 'Run from Howard', '\/casino-floor\/truth-ave\.html'\]/);
  const html = readFileSync('axiom0-casino/floor/truth-ave.html', 'utf8');

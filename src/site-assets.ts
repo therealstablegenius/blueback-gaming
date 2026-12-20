@@ -1,10 +1,15 @@
 // Shared routing for the premium static assets. APIs are routed before this.
+/** Short game URLs redirect (308) to the page's real folder, so its relative ./*.js and ./*.css load. */
+export const SITE_REDIRECTS: Record<string,string> = {
+  '/truth-ave':'/casino-floor/truth-ave.html','/truth-ave/':'/casino-floor/truth-ave.html','/casino-floor/truth-ave':'/casino-floor/truth-ave.html',
+  '/killa-city':'/casino-floor/killa-city.html','/killa-city/':'/casino-floor/killa-city.html','/casino-floor/killa-city':'/casino-floor/killa-city.html',
+};
+export function siteRedirect(path: string, search = ''): string | null { return Object.hasOwn(SITE_REDIRECTS, path) ? SITE_REDIRECTS[path] + search : null; }
 export function siteAssetPath(path: string): string {
   const pages: Record<string,string> = {
     '/':'/index.html','/cabinet':'/cabinet.html','/room':'/room.html',
     '/admin':'/admin.html','/display':'/display.html','/pair':'/pair.html',
-    '/casino-floor/':'/casino-floor/index.html',
-    '/truth-ave':'/casino-floor/truth-ave.html','/casino-floor/truth-ave':'/casino-floor/truth-ave.html','/killa-city':'/casino-floor/killa-city.html','/casino-floor/killa-city':'/casino-floor/killa-city.html'
+    '/casino-floor/':'/casino-floor/index.html'
   };
   return Object.hasOwn(pages,path) ? pages[path] : path;
 }
