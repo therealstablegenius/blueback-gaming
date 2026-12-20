@@ -15,6 +15,8 @@ export const SCENE_SCRIPTS = {
   winWithoutSoul: "You crossed Truth Ave alive, Runner, but skipped Task Nine. Your body made it Home, yet your soul-receipt remains locked in Howard's ledger. When the city clock strikes the hour, you belong to Howard forever.",
   captured: "Howard's grip closed around your collar in a surge of eleven-thousand-five-hundred Kelvin light. 'You ran well,' Howard whispers as your SHA-256 signature locks into his vault. You belong to Howard now—and in this city, nobody ever leaves.",
   capturedLine: "You ran well, Runner. Now you belong to me—and in my city, nobody ever leaves.",
+  huntIntro: "You are Howard now. Every brick on Independence, every fountain on The Paseo answers to you. Fifteen minutes. Walls fold when you walk through them. Find the runners, and add their souls to your ledger.",
+  huntEnd: "The hunt is over. The city clock resets, and every soul you took stays on the ledger until someone buys it back.",
 };
 
 // Howard's taunts across the corridors (from the spec's offered voice-over draft).

@@ -158,3 +158,10 @@ body.touch #minimap { width: 120px; height: 120px; }
 body.cloaked #tv-stage { filter: saturate(.35) hue-rotate(200deg) brightness(.9); }
 .touch-buttons { grid-template-columns: repeat(4, 60px); }
 #ending-copy { white-space: pre-line; }
+
+.bid-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; }
+.bid-row .btn { margin: 0; padding: 9px 8px; font-size: 11px; }
+.store-wide { grid-column: 1 / -1; }
+.singularity { color: var(--singularity); font-weight: 700; }
+body.as-howard #tv-stage { filter: hue-rotate(-25deg) saturate(1.25) contrast(1.08); }
+body.as-howard #reticle { border-color: var(--singularity); box-shadow: 0 0 14px var(--singularity); }

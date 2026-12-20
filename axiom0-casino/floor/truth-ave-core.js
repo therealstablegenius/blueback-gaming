@@ -194,6 +194,9 @@ export class AxiomHyperGeodesicCore {
 
     this.spatialIndex = new SpatialManifoldIndex(32.0, 4096);
     this._nearby = [];
+    this.dynamic = [];                  // moving platforms (KC Streetcar, RideKC MAX): {minX,maxX,minZ,maxZ,maxY,vx,vz}
+    this.standingOn = null;             // the moving roof under the runner, if any
+    this.phaseThrough = false;          // Play-as-Howard: buildings don't stop him
     this.lastLanding = 0;               // impact speed of the last hard landing (stumble cue)
   }
 
@@ -311,7 +314,8 @@ export class AxiomHyperGeodesicCore {
       this.stamina = Math.min(this.staminaMax, this.stamina + (this.grounded ? 18.0 : 8.0) * this.staminaRegenMult * dt);
     }
 
-    const nearby = this.spatialIndex.queryRadius(px, pz, 14.0, this._nearby);
+    const nearby = this.phaseThrough ? (this._nearby.length = 0, this._nearby) : this.spatialIndex.queryRadius(px, pz, 14.0, this._nearby);
+    for (let i = 0; i < this.dynamic.length; i++) { const d = this.dynamic[i]; if (Math.abs(d.minX - px) < 40 && Math.abs(d.minZ - pz) < 40) nearby.push(d); }
 
     // 5. Wall-run: tangential projection, reduced gravity, bank toward the brick
     if (!this.grounded && !this.grappleActive && this.wallCooldown <= 0 && wishLen > 0.2 && this.stamina > 5 && this.wallTimer < this.maxWallRunTime) {
@@ -378,14 +382,16 @@ export class AxiomHyperGeodesicCore {
       }
     }
 
-    // 9. Q64.64 integration, rooftop landing, wall slide, mantle
-    let nx = px + vx * dt, ny = py + vy * dt, nz = pz + vz * dt;
+    // 9. Q64.64 integration, rooftop landing, wall slide, mantle (riding a moving roof carries you with it)
+    const ride = this.standingOn && this.grounded ? this.standingOn : null;
+    let nx = px + (vx + (ride ? ride.vx : 0)) * dt, ny = py + vy * dt, nz = pz + (vz + (ride ? ride.vz : 0)) * dt;
+    this.standingOn = null;
     let onRoof = false;
     for (let i = 0; i < nearby.length; i++) {
       const c = nearby[i], roofY = (c.maxY || 20) + EYE;
       if (nx > c.minX && nx < c.maxX && nz > c.minZ && nz < c.maxZ && py >= roofY - 0.35 && ny <= roofY && vy <= 0) {
         if (!this.grounded && vy < -9) this.lastLanding = -vy;
-        ny = roofY; vy = 0; this.grounded = true; onRoof = true; break;
+        ny = roofY; vy = 0; this.grounded = true; onRoof = true; if (c.vx !== undefined) this.standingOn = c; break;
       }
     }
     let fx = px;
@@ -403,6 +409,13 @@ export class AxiomHyperGeodesicCore {
         if (!this.grounded && vy < -9) this.lastLanding = -vy;
         ny = EYE; vy = 0; this.grounded = true;
       } else this.grounded = false;
+    }
+    for (let i = 0; i < this.dynamic.length; i++) {
+      const d = this.dynamic[i];
+      if (fx > d.minX && fx < d.maxX && fz > d.minZ && fz < d.maxZ && ny - EYE < d.maxY - 0.15) {
+        const ex = [d.minX - fx, d.maxX - fx, d.minZ - fz, d.maxZ - fz], ab = ex.map(Math.abs), k = ab.indexOf(Math.min(...ab));
+        if (k < 2) fx += ex[k] + (k ? 0.05 : -0.05); else fz += ex[k] + (k === 3 ? 0.05 : -0.05);
+      }
     }
     this.pos.x = Q64.fromFloat(fx); this.pos.y = Q64.fromFloat(ny); this.pos.z = Q64.fromFloat(fz);
     this.vel.x = Q64.fromFloat(vx); this.vel.y = Q64.fromFloat(vy); this.vel.z = Q64.fromFloat(vz);

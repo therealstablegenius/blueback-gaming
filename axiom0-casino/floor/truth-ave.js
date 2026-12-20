@@ -22,6 +22,8 @@ import { RUNNERS, buildRunner, buildHoward, buildSentinel, animateHuman, tickHow
 import { AxiomAudioSystem, SCENE_SCRIPTS, TAUNTS } from './truth-ave-audio.js';
 import { AXIOM_ARMORY_CATALOG, AxiomArmorySystem, SHIELD_KNOCKBACK, SHIELD_STUN } from './truth-ave-armory.js';
 import { AxiomNetClient } from './truth-ave-net.js';
+import { TransitSystem } from './truth-ave-transit.js';
+import { ClipRecorder, ClipPlayer, pickMime } from './truth-ave-clip.js';
 
 const $ = (id) => document.getElementById(id);
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -58,6 +60,8 @@ function loadSave() {
   try { const v = { ...base, ...JSON.parse(localStorage.getItem(SAVE_KEY) || '{}') }; v.armory = { ...base.armory, ...(v.armory || {}) }; return v; } catch { return base; }
 }
 const save = loadSave();
+if (!/^[a-f0-9]{24}$/.test(save.rid || '')) save.rid = [...crypto.getRandomValues(new Uint8Array(12))].map((b) => b.toString(16).padStart(2, '0')).join('');
+function setSoul(v, at = Date.now()) { if (save.soul !== v) { save.soul = v; save.boundAt = at; } }
 function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch { /* private mode: progress lasts this visit */ } }
 
 /* ============================================================================
@@ -98,9 +102,25 @@ const net = new AxiomNetClient(scene, {
   onCount: (n) => { $('hud-runners').textContent = n; },
   onEvent: (text) => toast(text),
   onRescued: (by) => {
-    save.soul = 'free'; persist(); if (core) core.soulTetherIntegrity = 100; state.boundStart = false;
+    setSoul('free'); persist(); if (core) core.soulTetherIntegrity = 100; state.boundStart = false;
     audio.shatter(); flash(0.8); audio.speak(`${by} broke your hash-chain. Your soul is yours again, Runner.`); updateHUD();
   },
+  onLedger: (m) => {
+    const local = save.soul === 'bound';
+    if (m.bound !== local && state.mode !== 'howard') {
+      setSoul(m.bound ? 'bound' : 'free', m.updated); persist();
+      if (m.bound && core && state.phase === 'running') { core.soulTetherIntegrity = Math.min(core.soulTetherIntegrity, 50); if (!howard.active) howard.wakeAt = state.runTime + 6; toast("The Soul-Ledger says your soul is bound to Howard."); }
+      if (!m.bound) toast('The Soul-Ledger shows your soul is free.');
+      updateHUD();
+    }
+    if (m.stats) state.ledgerStats = m.stats;
+  },
+  onAuctions: () => { if (!$('store-modal').classList.contains('hidden')) renderStoreUI(); },
+  onRefund: (amount, note) => { save.afk += amount; persist(); toast(`+${amount} AFK — ${note}`); updateHUD(); },
+  onBid: (ok, m) => { if (!ok) { save.afk += m.amt || 0; persist(); toast(m.reason === 'own-soul' ? "You can't bid to keep your own soul bound." : 'That auction just closed — pledge returned.'); } else toast(`Pledged ${m.amt} AFK to ${m.side === 'free' ? 'FREE' : 'CLAIM'}.`); renderStoreUI(); updateHUD(); },
+  onFreed: () => { setSoul('free'); persist(); if (core) core.soulTetherIntegrity = 100; state.boundStart = false; audio.shatter(); flash(0.8); audio.speak('The Soul-Auction bought you free, Runner.'); updateHUD(); },
+  onSoulTaken: (name) => { if (state.mode === 'howard') { state.huntSouls++; save.afk += 100; state.earned += 100; persist(); audio.chord(220); toast(`You took ${name}'s soul. +100 AFK.`); } },
+  onHowardDenied: () => { toast('Another player is Howard right now. Try again when the seat is free.'); if (state.mode === 'howard' && state.phase === 'running') { save.afk += 300; persist(); resetToIntro(); } },
   onRescuer: (name) => { save.afk += 250; state.earned += 250; persist(); audio.chord(700); audio.caption(`CO-OP RESCUE: you freed ${name}. +250 AFK rescue bounty.`, 5000); updateHUD(); },
 });
 let core = null, waypoints = [], baseColliders = [];
@@ -109,8 +129,10 @@ const state = {
   truthOpen: false, inTruth: false, truthEnteredAt: 0, truthTraversed: false, soulSevered: false,
   t7Plugged: false, tunerOpen: false, tunerFreq: 88.0, tunerTarget: 99.1, invariants: 0,
   decoys: 0, anchorUsed: false, runTime: 0, lastTaunt: -99, lastZone: '', shatterCd: 0,
-  boundStart: false, manifest: '', log: [], earned: 0, shieldUsed: false, coolantActive: false, firing: false, ePrev: false,
+  boundStart: false, manifest: '', log: [], earned: 0, shieldUsed: false, coolantActive: false, firing: false, ePrev: false, mode: 'runner', huntLeft: 0, huntSouls: 0, dashCd: 0, ledgerStats: null,
 };
+let transit = null, clipPlayer = null;
+const clip = new ClipRecorder();
 const howard = {
   mesh: null, active: false, x: 0, z: 0, vx: 0, vz: 0, stun: 0, divert: null, divertT: 0, phaseCd: 0,
   los: true, losT: 0, kelvin: 3200, dist: Infinity, wakeAt: Infinity, shieldOff: 0, lastKnown: null,
@@ -187,9 +209,11 @@ const RIVAL_LOOPS = [
 function buildRivals(chosen) {
   rivals.forEach((r) => scene.remove(r.mesh)); rivals.length = 0;
   Object.keys(RUNNERS).filter((k) => k !== chosen).forEach((id, i) => {
-    const loop = RIVAL_LOOPS[i], mesh = buildRunner(id);
+    const loop = RIVAL_LOOPS[i % RIVAL_LOOPS.length], mesh = buildRunner(id);
     mesh.position.set(loop[0][0], 0, loop[0][1]); scene.add(mesh);
-    rivals.push({ id, mesh, loop, leg: 1, x: loop[0][0], z: loop[0][1], speed: 4.6 + i * 0.5, bound: false });
+    const off = i >= RIVAL_LOOPS.length ? 0.5 : 0, sx = loop[0][0] + (loop[1][0] - loop[0][0]) * off, sz = loop[0][1] + (loop[1][1] - loop[0][1]) * off;
+    mesh.position.set(sx, 0, sz);
+    rivals.push({ id, mesh, loop, leg: 1, x: sx, z: sz, speed: 4.6 + i * 0.5, bound: false });
   });
 }
 
@@ -326,6 +350,25 @@ function owned(id) { return !!save.owned[id]; }
 function renderStoreUI() {
   $('store-afrokoin').textContent = save.afk;
   const box = $('store-items'); box.textContent = '';
+  // Live Soul-Auction board
+  const ah = document.createElement('div'); ah.className = 'store-section mono'; ah.textContent = 'LIVE SOUL-AUCTION BOARD — pool AFK to FREE a bound runner, or bid to CLAIM them as a Sentinel for your crew'; box.append(ah);
+  if (!net.online) { const n = document.createElement('p'); n.className = 'mono fine store-wide'; n.textContent = 'Connect to the live KCMO grid (start a run) to see and bid on auctions.'; box.append(n); }
+  else if (!net.auctions.length) { const n = document.createElement('p'); n.className = 'mono fine store-wide'; n.textContent = 'No souls on the block right now.'; box.append(n); }
+  for (const a of net.auctions) {
+    const div = document.createElement('div'); div.className = 'store-item ransom';
+    const h4 = document.createElement('h4'); h4.textContent = `${a.name}'s soul`;
+    const left = Math.max(0, Math.round((a.closes - Date.now()) / 1000));
+    const p = document.createElement('p'); p.textContent = `Receipt ${a.receipt}… · closes in ${Math.floor(left / 60)}:${String(left % 60).padStart(2, '0')} · FREE ${a.free} AFK vs CLAIM ${a.claim} AFK · ${a.bidders} pledge(s). Losing pledges are returned.`;
+    div.append(h4, p);
+    const row = document.createElement('div'); row.className = 'bid-row';
+    for (const [side, amt] of [['free', 50], ['free', 250], ['claim', 50], ['claim', 250]]) {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'btn' + (side === 'claim' ? ' btn-secondary' : '');
+      b.textContent = `${side === 'free' ? 'FREE' : 'CLAIM'} +${amt}`; b.disabled = save.afk < amt;
+      b.addEventListener('click', () => { if (save.afk < amt) return; save.afk -= amt; persist(); net.bid(a.id, side, amt); renderStoreUI(); updateHUD(); });
+      row.append(b);
+    }
+    div.append(row); box.append(div);
+  }
   for (const item of STORE_CATALOG) {
     if (item.kind === 'ransom' && save.soul !== 'bound') continue;
     const div = document.createElement('div'); div.className = 'store-item' + (item.kind === 'ransom' ? ' ransom' : '');
@@ -402,9 +445,9 @@ function buy(item) {
   if (item.kind === 'permanent') save.owned[item.id] = true;
   if (item.kind === 'charge') save.jammers++;
   if (item.kind === 'ransom') {
-    save.soul = 'free';
+    setSoul('free');
     if (core) core.soulTetherIntegrity = 100;
-    audio.shatter(); flash(); audio.speak('Ledger ransom paid. Your soul-key is back in your hands, Runner.');
+    audio.shatter(); flash(); audio.speak('Ledger ransom paid. Your soul-key is back in your hands, Runner.'); net.ransom();
   }
   persist(); applyGear(); audio.chord(660); renderStoreUI(); updateHUD();
 }
@@ -422,8 +465,31 @@ document.querySelectorAll('.char-card').forEach((card) => card.addEventListener(
   state.character = card.dataset.char;
 }));
 $('btn-play-intro-audio').addEventListener('click', () => { audio.init(); audio.speak(SCENE_SCRIPTS.intro); });
-$('btn-start').addEventListener('click', startRun);
+$('btn-start').addEventListener('click', () => startRun('runner'));
+$('btn-howard').addEventListener('click', () => {
+  if (save.afk < 300) { $('load-status').textContent = 'Play-as-Howard costs 300 AFK (demo credits). Run and earn, or use the simulated top-up in the store.'; return; }
+  save.afk -= 300; persist(); startRun('howard');
+});
 $('btn-run-again').addEventListener('click', resetToIntro);
+$('btn-clip').addEventListener('click', () => {
+  const samples = clip.window(); if (samples.length < 30 || !pickMime()) return;
+  window.speechSynthesis?.cancel();
+  $('ending-screen').classList.add('hidden'); $('clip-status').textContent = 'Recording your clip…';
+  const prevPhase = state.phase; state.phase = 'replay';
+  const runnerMesh = state.mode === 'howard' ? buildHoward() : buildRunner(state.character);
+  const title = state.mode === 'howard' ? `HOWARD HUNT · ${state.huntSouls} SOUL${state.huntSouls === 1 ? "" : "S"}` : `${RUNNERS[state.character].name} · ${$('ending-title').textContent}`;
+  const wasVisible = howard.mesh.visible;
+  clipPlayer = new ClipPlayer(samples, { renderer, scene, camera, runnerMesh, howardMesh: howard.mesh, animateHuman, title,
+    onDone: (blob, ext) => {
+      clipPlayer = null; state.phase = prevPhase; howard.mesh.visible = wasVisible;
+      $('ending-screen').classList.remove('hidden');
+      if (!blob) { $('clip-status').textContent = 'The clip could not be recorded in this browser.'; return; }
+      const url = URL.createObjectURL(blob), a = document.createElement('a');
+      a.href = url; a.download = `truth-ave-clip-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')}.${ext}`;
+      document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 30000);
+      $('clip-status').textContent = `Clip saved (${(blob.size / 1e6).toFixed(1)} MB, 9:16 ${ext.toUpperCase()}).`;
+    } });
+});
 
 /* ============================================================================
    7. RUN LIFECYCLE
@@ -436,13 +502,15 @@ const CHAR_SPECS = {
 };
 function radarRange() { return state.character === 'devon' ? 70 : 45; }
 
-function startRun() {
+function startRun(mode = 'runner') {
+  if (mode !== 'howard') mode = 'runner';
   audio.init();
   window.speechSynthesis?.cancel();
   const spec = CHAR_SPECS[state.character];
-  core = new AxiomHyperGeodesicCore(spec);
+  core = new AxiomHyperGeodesicCore(mode === 'howard' ? { walkSpeed: 6.5, sprintSpeed: 13.8, jumpImpulse: 13, staminaMax: 160 } : spec);
   core.tetherRate = 3.0;
   core.indexWorldColliders(atlas.colliders);
+  if (transit) core.dynamic = transit.colliders;
   core.asphaltFriction = atlas.weatherState.surfaceFriction;
   const h = wpPos(0);
   core.setPosition(h.x, h.z + 5); yaw = 0; pitch = -0.05;
@@ -451,25 +519,32 @@ function startRun() {
     soulSevered: false, t7Plugged: false, tunerOpen: false, invariants: 0, decoys: 0, anchorUsed: false, runTime: 0, lastTaunt: -99,
     lastZone: '', shatterCd: 0, boundStart: save.soul === 'bound', manifest: '', log: [], earned: 0,
     tunerTarget: Math.round((88.5 + Math.random() * 19) * 10) / 10, tunerFreq: 88.0, shieldUsed: false, coolantActive: false, firing: false,
+    mode, huntLeft: 15 * 60, huntSouls: 0, dashCd: 0,
   });
+  clip.reset();
   Object.assign(howard, { active: false, stun: 0, divert: null, divertT: 0, phaseCd: 0, dist: Infinity, wakeAt: Infinity, kelvin: 3200, shieldOff: 0, lastKnown: null });
   const cs = ($('runner-name').value || '').trim();
   if (/^[\p{L}\p{N} ._'-]{2,20}$/u.test(cs)) { save.callsign = cs; }
-  if (save.armory.equipped) equipWeapon(save.armory.equipped); else armory.equipWeapon(null);
+  if (save.armory.equipped && mode === 'runner') equipWeapon(save.armory.equipped); else armory.equipWeapon(null);
   howard.mesh.visible = false;
   lineup.visible = false;
-  buildRivals(state.character);
+  buildRivals(mode === 'howard' ? null : state.character);
   applyGear();
   save.runs++; persist();
-  if (state.boundStart) { core.soulTetherIntegrity = 50; howard.wakeAt = 8; }
+  if (mode === 'howard') {
+    core.phaseThrough = true; state.boundStart = false;
+    const s7 = wpPos(6); core.setPosition(s7.x + 10, s7.z - 10); yaw = Math.PI;
+    podMeshes.forEach((m) => { m.visible = false; }); beam.visible = false;
+    document.body.classList.add('as-howard');
+  } else if (state.boundStart) { core.soulTetherIntegrity = 50; howard.wakeAt = 8; }
   document.body.dataset.phase = 'running';
   $('intro-screen').classList.add('hidden'); $('ending-screen').classList.add('hidden');
   $('hud').hidden = false; $('center-ui').hidden = false;
   if (coarse || params.has('touch')) { if (!touchInput.active) setupTouch(); } else renderer.domElement.requestPointerLock?.();
   renderTaskUI(); updateHUD();
-  audio.speak(SCENE_SCRIPTS.intro);
-  logEvent('RUN_START', { runner: state.character, bound: state.boundStart });
-  net.connect({ name: save.callsign || RUNNERS[state.character].name, character: state.character, bound: save.soul === 'bound' });
+  audio.speak(mode === 'howard' ? SCENE_SCRIPTS.huntIntro : SCENE_SCRIPTS.intro);
+  logEvent('RUN_START', { runner: mode === 'howard' ? 'howard' : state.character, bound: state.boundStart });
+  net.connect({ rid: save.rid, name: save.callsign || (mode === 'howard' ? 'Howard' : RUNNERS[state.character].name), character: state.character, role: mode, bound: mode === 'runner' && save.soul === 'bound', boundAt: save.boundAt || 0 });
   if (state.boundStart) net.event('sentinel');
 }
 
@@ -480,7 +555,9 @@ function resetToIntro() {
   decoyPickups.forEach((d) => { d.taken = false; d.mesh.visible = true; });
   rivals.forEach((r) => scene.remove(r.mesh)); rivals.length = 0;
   howard.mesh.visible = false; howard.active = false;
-  thumpers.forEach((t) => scene.remove(t.mesh)); thumpers.length = 0; state.firing = false; document.body.classList.remove('cloaked');
+  thumpers.forEach((t) => scene.remove(t.mesh)); thumpers.length = 0; state.firing = false; document.body.classList.remove('cloaked', 'as-howard');
+  if (state.mode === 'howard') net.disconnect();
+  state.mode = 'runner'; if (clipPlayer) clipPlayer = null;
   state.phase = 'intro'; state.paused = false; document.body.dataset.phase = 'intro';
   lineup.visible = true;
   $('ending-screen').classList.add('hidden'); $('hud').hidden = true; $('center-ui').hidden = true; $('tuner').hidden = true; $('touch').hidden = true;
@@ -633,7 +710,7 @@ async function completeTask() {
   if (t.id === 9) {
     state.soulSevered = true; audio.shatter(); flash(1);
     core.soulTetherIntegrity = 100;
-    if (save.soul === 'bound') { save.soul = 'free'; persist(); }
+    if (save.soul === 'bound') { setSoul('free'); persist(); }
     audio.speak(SCENE_SCRIPTS.soulSevered);
   }
   renderTaskUI(); updateHUD();
@@ -687,14 +764,26 @@ function hasLineOfSight(ax, ay, az, bx, by, bz) {
   const dx = bx - ax, dy = by - ay, dz = bz - az, L = Math.hypot(dx, dy, dz);
   if (L < 0.5) return true;
   const list = core.spatialIndex.queryRadius((ax + bx) / 2, (az + bz) / 2, L / 2 + 4, _near);
-  for (const c of list) {
+  for (const c of transit ? list.concat(transit.colliders) : list) {
     const t = rayAABB(ax, ay, az, dx / L, dy / L, dz / L, c.minX, 0, c.minZ, c.maxX, c.maxY || 20, c.maxZ);
     if (t !== null && t < L - 0.5) return false;
   }
   return true;
 }
 
+function nearestLiveHoward() {
+  let best = null, d0 = Infinity;
+  for (const h of net.howards()) { const d = Math.hypot(h.tx - core.x, h.tz - core.z); if (d < d0) { d0 = d; best = h; } }
+  return best ? { h: best, d: d0 } : null;
+}
 function updateHoward(dt, pose) {
+  // A live player as Howard: same rules as the city's Howard.
+  const live = nearestLiveHoward();
+  state.liveHoward = live;
+  if (live && live.d < 1.6) {
+    if (save.armory.syringe > 0 && !state.shieldUsed) { save.armory.syringe--; persist(); state.shieldUsed = true; core.soulTetherIntegrity = 60; flash(0.6); audio.shatter(); audio.caption('SOUL-ANCHOR INJECTOR: the live Howard could not bind you. Run!', 4000); }
+    else { state.capturedBy = live.h.id; triggerEnding('captured'); return; }
+  }
   if (!howard.active) {
     if (state.runTime >= howard.wakeAt) { awakenHoward(); placeHowardAt(160); }
     howard.dist = Infinity; return;
@@ -803,7 +892,8 @@ function updateRivals(dt) {
     if (r.bound) { animateHuman(r.mesh, dt, 0, 0.3); continue; }
     const [tx, tz] = r.loop[r.leg], dx = tx - r.x, dz = tz - r.z, L = Math.hypot(dx, dz);
     if (L < 1.5) { r.leg = 1 - r.leg; continue; }
-    const flee = howard.active && Math.hypot(howard.x - r.x, howard.z - r.z) < 30;
+    const flee = state.mode === 'howard' ? Math.hypot(core.x - r.x, core.z - r.z) < 30 : howard.active && Math.hypot(howard.x - r.x, howard.z - r.z) < 30;
+    if (flee) { const th = state.mode === 'howard' ? core : howard; const far = Math.hypot(r.loop[0][0] - th.x, r.loop[0][1] - th.z) > Math.hypot(r.loop[1][0] - th.x, r.loop[1][1] - th.z) ? 0 : 1; if (far !== r.leg) { r.leg = far; continue; } }
     const sp = r.speed * (flee ? 1.6 : 1);
     r.x += dx / L * sp * dt; r.z += dz / L * sp * dt;
     r.mesh.position.set(r.x, 0, r.z); r.mesh.rotation.y = Math.atan2(dx, dz);
@@ -819,6 +909,29 @@ function updateDecoyPickups(dt) {
       audio.caption('DECOY TELEMETRY BEACON picked up — press F to divert Howard onto a rival runner.', 4500);
     }
   }
+}
+
+/* Play-as-Howard: a 15-minute hunt through the folded city. */
+function updateHuntMode(dt, pose) {
+  state.huntLeft -= dt; state.dashCd = Math.max(0, state.dashCd - dt);
+  if (keys.KeyF && state.dashCd <= 0) { // 11500K Kerr singularity dash
+    state.dashCd = 4; const v = 26; core.vel.x = BigInt(Math.round(-Math.sin(yaw) * v * 2 ** 32)) << 32n; core.vel.z = BigInt(Math.round(-Math.cos(yaw) * v * 2 ** 32)) << 32n;
+    flash(0.25); audio.thud();
+  }
+  for (const r of rivals) {
+    if (r.bound) continue;
+    if (Math.hypot(r.x - core.x, r.z - core.z) < 1.8) {
+      r.bound = true; const s2 = buildSentinel(RUNNERS[r.id]); s2.position.copy(r.mesh.position); scene.remove(r.mesh); r.mesh = s2; scene.add(s2);
+      state.huntSouls++; save.afk += 100; state.earned += 100; persist(); audio.chord(220); flash(0.4);
+      audio.speak(`${RUNNERS[r.id].name.split(' ')[0]}, you ran well. Now you belong to me.`);
+    }
+  }
+  const prompt = $('prompt'); prompt.hidden = false;
+  const left = Math.max(0, state.huntLeft);
+  prompt.textContent = `HUNT ${Math.floor(left / 60)}:${String(Math.floor(left % 60)).padStart(2, '0')} · SOULS ${state.huntSouls} · DASH ${state.dashCd > 0 ? Math.ceil(state.dashCd) + 's' : 'READY [F]'}`;
+  $('progress').hidden = true;
+  if (state.huntLeft <= 0) triggerEnding('hunt');
+  void pose;
 }
 
 /* ============================================================================
@@ -864,20 +977,25 @@ async function triggerEnding(type) {
   if (type === 'winWithSoul') {
     tag.textContent = '9/9 TASKS COMPLETE // CHAIN OF CUSTODY INTACT'; tag.className = 'mono cyan';
     title.textContent = 'ESCAPED WITH YOUR SOUL'; script = SCENE_SCRIPTS.winWithSoul;
-    save.soul = 'free'; save.escapes++; save.freeEscapes++; audio.thud(); flash(1); net.event('free');
+    setSoul('free'); save.escapes++; save.freeEscapes++; audio.thud(); flash(1); net.event('free');
   } else if (type === 'winWithoutSoul') {
     tag.textContent = '8/9 TASKS COMPLETE // SOUL BOUND TO HOWARD'; tag.className = 'mono gold';
     title.textContent = 'ESCAPED — SOUL LEFT BEHIND'; script = SCENE_SCRIPTS.winWithoutSoul;
-    save.soul = 'bound'; save.escapes++; audio.thud(); net.event('escaped');
+    setSoul('bound'); save.escapes++; audio.thud(); net.event('escaped');
+  } else if (type === 'hunt') {
+    tag.textContent = 'HOWARD HUNT COMPLETE // SOULS ON THE LEDGER'; tag.className = 'mono singularity';
+    title.textContent = `${state.huntSouls} SOUL${state.huntSouls === 1 ? '' : 'S'} TAKEN`; script = SCENE_SCRIPTS.huntEnd;
+    document.body.classList.remove('as-howard');
   } else {
     tag.textContent = 'CAPTURED BY HOWARD // LEDGER SEALED'; tag.className = 'mono danger';
     title.textContent = 'YOU BELONG TO HOWARD FOREVER'; script = SCENE_SCRIPTS.captured;
-    save.soul = 'bound'; flash(1); net.event('claimed');
+    setSoul('bound'); flash(1); net.event('claimed', 0, state.capturedBy || undefined);
   }
-  if (type !== 'captured') save.best = save.best ? Math.min(save.best, state.runTime) : state.runTime;
+  if (type === 'winWithSoul' || type === 'winWithoutSoul') save.best = save.best ? Math.min(save.best, state.runTime) : state.runTime;
   persist();
   copy.textContent = (type === 'captured' ? '“' + SCENE_SCRIPTS.capturedLine + '” — Howard\n\n' : '') + script;
-  $('ending-stats').textContent = `FINAL AFROKOIN: ${save.afk} AFK (+${state.earned} this run) | TASKS COMPLETED: ${state.taskIndex}/9 | TIME ${fmtTime(state.runTime)} | RUNNER ${RUNNERS[state.character].name}`;
+  $('ending-stats').textContent = type === 'hunt' ? `FINAL AFROKOIN: ${save.afk} AFK (+${state.earned} this hunt) | SOULS TAKEN: ${state.huntSouls} | TIME ${fmtTime(state.runTime)}` : `FINAL AFROKOIN: ${save.afk} AFK (+${state.earned} this run) | TASKS COMPLETED: ${state.taskIndex}/9 | TIME ${fmtTime(state.runTime)} | RUNNER ${RUNNERS[state.character].name}`;
+  $('btn-clip').disabled = !pickMime() || clip.n < 30; $('clip-status').textContent = pickMime() ? '' : 'This browser cannot record video clips.';
   const receipt = await sha256Hex(JSON.stringify({ type, runner: state.character, log: state.log }));
   $('ending-receipt').textContent = `RUN RECEIPT (SHA-256): ${receipt} · TRUTH AVE MANIFEST: ${state.manifest || 'NOT SEALED'} · CORE CHAIN 0x${core.stateChainHash.toString(16).padStart(8, '0')} @ TICK ${core.tick}`;
   $('ending-screen').classList.remove('hidden'); $('hud').hidden = true; $('touch').hidden = true;
@@ -893,6 +1011,10 @@ async function triggerEnding(type) {
 function fmtTime(s) { const m = Math.floor(s / 60); return `${m}:${String(Math.floor(s % 60)).padStart(2, '0')}`; }
 function renderTaskUI() {
   const list = $('task-list'); list.textContent = '';
+  if (state.mode === 'howard') {
+    for (const line of ['HOWARD HUNT — you are the Oracle of the Core', 'Catch runners: get within 1.8 m', 'SHIFT sprint · SPACE rooftop leap · F Kerr dash', 'Buildings fold around you', '+100 AFK per soul (demo credits)']) { const d = document.createElement('div'); d.textContent = line; list.append(d); }
+    return;
+  }
   TASKS.forEach((t, i) => {
     const div = document.createElement('div');
     let cls = i < state.taskIndex ? 'task-done' : i === state.taskIndex ? 'task-active' : '';
@@ -949,8 +1071,11 @@ function drawMinimap(pose) {
   for (const r of rivals) dot(r.x, r.z, r.bound ? '#a78bfa' : '#f4f6fb', 2.5);
   for (const s of sentinels) if (Math.hypot(s.x - px, s.z - pz) < 80) dot(s.x, s.z, '#a78bfa', 3);
   const tgt = currentTarget();
-  if (tgt) dot(tgt.x, tgt.z, '#f5b942', 5, true);
+  if (tgt && state.mode !== 'howard') dot(tgt.x, tgt.z, '#f5b942', 5, true);
   if (howard.active && howard.dist < radarRange()) dot(howard.x, howard.z, '#ff3b5c', 5);
+  for (const h of net.howards()) if (Math.hypot(h.tx - px, h.tz - pz) < radarRange() || state.mode === 'howard') dot(h.tx, h.tz, '#ff3b5c', 5);
+  if (state.mode === 'howard') for (const p of net.remote.values()) if (p.role !== 'howard') dot(p.tx, p.tz, p.b ? '#a78bfa' : '#38e8ff', 3.5);
+  if (transit) for (const v of transit.vehicles) dot(v.mesh.position.x, v.mesh.position.z, '#5ef29c', 2.5);
   c.restore();
   c.fillStyle = '#38e8ff'; c.beginPath(); c.moveTo(R, R - 8); c.lineTo(R - 5, R + 6); c.lineTo(R + 5, R + 6); c.closePath(); c.fill();
 }
@@ -976,6 +1101,15 @@ function flash(strength = 1) {
   clearTimeout(flashTimer); flashTimer = setTimeout(() => { f.classList.remove('on'); f.style.opacity = ''; }, 60);
 }
 
+/** The pursuer the runner core feels: the city's Howard or a live player as Howard, whichever is nearer. */
+function pursuer() {
+  if (state.mode === 'howard') return { pos: { x: 0, y: 0, z: 1e6 }, active: false };
+  const local = { pos: { x: howard.x, y: 0, z: howard.z }, vel: { x: howard.vx, y: 0, z: howard.vz }, kelvin: howard.kelvin, active: howard.active && howard.stun <= 0 && !armory.cloaked };
+  const live = state.liveHoward;
+  if (live && !armory.cloaked && (!local.active || live.d < Math.hypot(howard.x - core.x, howard.z - core.z))) return { pos: { x: live.h.tx, y: 0, z: live.h.tz }, vel: { x: 0, y: 0, z: 0 }, kelvin: 11500, active: true };
+  return local;
+}
+
 /* ============================================================================
    12. MAIN LOOP
    ========================================================================== */
@@ -985,7 +1119,9 @@ const _bg = new THREE.Color();
 function animate() {
   requestAnimationFrame(animate);
   const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
+  if (state.phase === 'replay' && clipPlayer) { clipPlayer.step(dt); return; }
   podMeshes.forEach((m, i) => { m.rotation.y += dt * (i === 8 ? 3.5 : 1.5); });
+  if (transit && !(state.phase === 'running' && state.paused)) transit.update(dt);
   if (atlas.fountainWater) atlas.fountainWater.material.emissiveIntensity = 0.5 + Math.sin(t * 2) * 0.15;
 
   if (state.phase === 'intro' || state.phase === 'loading') {
@@ -1008,7 +1144,7 @@ function animate() {
       sprint: !!(keys.ShiftLeft || keys.ShiftRight) || touchInput.sprint,
       jumpPressed: jumpEdge, jumpHeld: !!keys.Space,
       slide: !!keys.KeyC, grappleHeld: grappleMouse || !!keys.KeyQ || touchInput.grapple,
-    }, { pos: { x: howard.x, y: 0, z: howard.z }, vel: { x: howard.vx, y: 0, z: howard.vz }, kelvin: howard.kelvin, active: howard.active && howard.stun <= 0 && !armory.cloaked });
+    }, pursuer());
     jumpEdge = false;
     const pose = tel.pose;
     // Hard landing off Cliff Drive ledges: a stumble dip.
@@ -1019,6 +1155,18 @@ function animate() {
     if (Math.abs(camera.fov - pose.fov) > 0.05) { camera.fov += (pose.fov - camera.fov) * Math.min(1, dt * 6); camera.updateProjectionMatrix(); }
     lantern.position.set(pose.x, pose.y + 2.5, pose.z);
 
+    clip.push(dt, { x: core.x, y: core.y, z: core.z, yaw, sp: tel.biometrics.speedMps, st: tel.biometrics.stamina / tel.biometrics.staminaMax * 100, tt: tel.biometrics.soulTether,
+      ha: howard.active, hx: howard.x, hz: howard.z, hd: howard.active ? howard.dist : 999, task: state.taskIndex, chain: tel.receipt.chainHashHex, street: (state.street || 'KANSAS CITY') });
+    if (state.mode === 'howard') {
+      updateHuntMode(dt, pose); updateSentinels(dt); updateRivals(dt);
+      net.update(t, dt, { x: core.x, y: core.y, z: core.z, yaw, s: tel.biometrics.speedMps, k: 0, b: false });
+      $('stamina-fill').style.width = (tel.biometrics.stamina / tel.biometrics.staminaMax * 100) + '%';
+      $('stamina-val').textContent = Math.round(tel.biometrics.stamina / tel.biometrics.staminaMax * 100) + '%';
+      hudTimer -= dt;
+      if (hudTimer <= 0) { hudTimer = 0.2; const loc = atlas.getPlayerLocationTelemetry(pose.x, pose.z); state.street = loc.street; $('hud-street').textContent = loc.street; $('hud-gps').textContent = `${loc.lat}°N, ${Math.abs(loc.lon).toFixed(6)}°W`; $('hud-zone').textContent = 'HOWARD HUNT'; $('hud-howard-dist').textContent = 'YOU ARE HOWARD'; }
+      drawMinimap(pose);
+      renderer.render(scene, camera); return;
+    }
     updateHoward(dt, pose);
     if (state.phase !== 'running') { renderer.render(scene, camera); return; }
     updateSentinels(dt); updateRivals(dt); updateDecoyPickups(dt);
@@ -1091,7 +1239,7 @@ function animate() {
       a.setXYZ(1, b.grappleAnchor.x, b.grappleAnchor.y, b.grappleAnchor.z); a.needsUpdate = true;
     } else grappleLine.visible = false;
 
-    audio.updateHowardProximity(howard.active ? howard.dist : Infinity, tel.relativity.dopplerShift, state.character === 'devon' ? 90 : 65);
+    audio.updateHowardProximity(Math.min(howard.active ? howard.dist : Infinity, state.liveHoward ? state.liveHoward.d : Infinity), tel.relativity.dopplerShift, state.character === 'devon' ? 90 : 65);
 
     // Bars every frame, text every 0.2 s
     const lock = 100 - b.soulTether;
@@ -1103,9 +1251,10 @@ function animate() {
     if (hudTimer <= 0) {
       hudTimer = 0.2;
       const loc = atlas.getPlayerLocationTelemetry(pose.x, pose.z);
-      $('hud-street').textContent = loc.street;
+      $('hud-street').textContent = loc.street; state.street = loc.street;
       $('hud-gps').textContent = `${loc.lat}°N, ${Math.abs(loc.lon).toFixed(6)}°W`;
       let hd = howard.active ? `${howard.dist.toFixed(1)} m` : 'DORMANT';
+      if (state.liveHoward) hd += ` · LIVE HOWARD ${state.liveHoward.d.toFixed(0)} m`;
       if (howard.active && state.character === 'devon' && !howard.los && howard.dist < 60) hd += ' · SUB-BASS: BEHIND WALL';
       if (howard.stun > 0) hd += ' · BLINDED';
       if (howard.divert) hd += ' · DIVERTED';
@@ -1142,6 +1291,7 @@ async function boot() {
   waypoints[8].worldPos = { x: atlas.truthAve.x, z: waypoints[8].worldPos.z };
   if (weather.isDay) { skyBase.copy(DAY); scene.background.copy(DAY); scene.fog.color.copy(DAY); scene.fog.density = 0.0035; hemi.intensity = 1.2; }
   buildPods(); buildDecoys(); buildSentinels(); buildLineup();
+  transit = new TransitSystem(scene);
   state.phase = 'intro';
   const src = atlas.osmStatus === 'live' ? `live OpenStreetMap (${atlas.osmCount} buildings)` : 'offline KC block grid (OpenStreetMap unreachable)';
   const wx = weather.source === 'live' ? (weather.isRaining ? 'RAIN — wet asphalt, longer slides' : 'dry') + (weather.isDay ? ', daylight' : ', night') : 'weather offline';
@@ -1159,4 +1309,4 @@ boot().catch((err) => {
 });
 
 // Exposed for tests and the console.
-window.TruthAve = { state, howard, TASKS, STORE_CATALOG, armory, net, AXIOM_ARMORY_CATALOG, buyArmory, equipWeapon, throwThumper, useCloak, get core() { return core; }, atlas, scene, camera, save, completeTask, triggerEnding, startRun, resetToIntro, renderer };
+window.TruthAve = { state, howard, clip, rivals, sentinels, get transit() { return transit; }, get clipPlayer() { return clipPlayer; }, TASKS, STORE_CATALOG, armory, net, AXIOM_ARMORY_CATALOG, buyArmory, equipWeapon, throwThumper, useCloak, get core() { return core; }, atlas, scene, camera, save, completeTask, triggerEnding, startRun, resetToIntro, renderer };
