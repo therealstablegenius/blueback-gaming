@@ -37,7 +37,7 @@ import { AXIOM_ARMORY_CATALOG, AxiomArmorySystem, SHIELD_KNOCKBACK, SHIELD_STUN 
 import { AxiomNetClient } from './truth-ave-net.js';
 import { TransitSystem } from './truth-ave-transit.js';
 import { ClipRecorder, ClipPlayer, pickMime } from './truth-ave-clip.js';
-import { skylineLandmark, kitOn, QUALITY_LOW } from './kc-kit.js';
+import { skylineLandmark, kitOn, QUALITY_LOW, worldPBR } from './kc-kit.js';
 import { reserveStorefronts, placeStorefronts } from './kc-storefronts.js';
 
 const $ = (id) => document.getElementById(id);
@@ -1942,6 +1942,15 @@ async function boot() {
   const asphalt = createAsphaltTextures(weather.isRaining);
   Object.assign(atlas.mats.asphalt, { map: asphalt.map, roughnessMap: asphalt.roughnessMap, roughness: weather.isRaining ? 0.75 : 0.88 });
   atlas.mats.asphalt.color.setHex(0xffffff); atlas.mats.asphalt.needsUpdate = true;
+  // Truth Ave v2 kit surfaces, world-space so they tile true to scale: wet asphalt streets, concrete sidewalks,
+  // red brick / limestone / dark brick buildings. The lit-window shader still runs on top of the brick.
+  if (kitOn('pbr')) {
+    worldPBR(atlas.mats.asphalt, 'wet_asphalt', { tile: 4, normal: 0.8, ao: 0.5 });
+    worldPBR(atlas.mats.sidewalk, 'sidewalk', { tile: 2, tint: 0xb8bcc4 });
+    worldPBR(atlas.mats.brickBuilding, 'brick_red', { tile: 2.4, tint: 0xd8c8bc, metalness: 0.05 });
+    worldPBR(atlas.mats.limestoneBuilding, 'limestone', { tile: 2.4, tint: 0xd8d2c6, metalness: 0.05 });
+    worldPBR(atlas.mats.glassTower, 'dark_brick', { tile: 2.4, metalness: 0.1 });
+  }
   cityLook.setWeather(weather); applyLight(true); setInterval(() => applyLight(false), 30000);
   if (!LOW) {
     atlas.worldGroup.traverse((o) => { if (o.isMesh || o.isInstancedMesh) { const m = o.material; o.receiveShadow = true; if (m !== atlas.mats.asphalt && m !== atlas.mats.sidewalk && m !== atlas.mats.parkGrass && m !== atlas.mats.laneMarking && m !== atlas.mats.laneWhite && !(m && m.isShaderMaterial)) o.castShadow = true; } });

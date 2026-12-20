@@ -20,7 +20,7 @@ export const QUALITY_LOW = Q.get('quality') === 'low';
 
 export const KIT_MATERIALS = Object.freeze({
   wet_asphalt: { tile: 4 }, brick_red: { tile: 2 }, dark_brick: { tile: 2 }, limestone: { tile: 2 },
-  dark_metal: { tile: 1 }, industrial_concrete: { tile: 2 },
+  dark_metal: { tile: 1 }, industrial_concrete: { tile: 2 }, sidewalk: { tile: 2 },
 });
 
 const loader = new THREE.TextureLoader();
@@ -111,4 +111,64 @@ export async function paseoFountain(scene, x, z, radius, hide = []) {
   m.scale.setScalar(k); m.position.set(x, 0, z); m.traverse((o) => { if (o.isMesh) o.matrixAutoUpdate = true; });
   scene.add(m); for (const h of hide) h.visible = false;
   return true;
+}
+
+/**
+ * World-space PBR for surfaces whose UVs can't be trusted (merged city blocks, instanced boxes, kilometre-long
+ * sidewalks). Walls sample (along-facade, height), floors and roofs sample (x, z), all in metres / tile, so brick
+ * courses stay brick-sized on a 4 m shop and a 30 m tower alike. Chains onto any existing onBeforeCompile (the
+ * lit-window shader runs after it, so panes and window light stay on top of the brick). Installs only once the
+ * three maps have loaded; until then the material keeps its old look.
+ * opts: { tile (m), tint (hex), normal (strength), ao (0..1), metalness }
+ */
+export async function worldPBR(mat, id, opts = {}) {
+  if (!mat || !KIT_MATERIALS[id]) return false;
+  try {
+    const [base, normal, orm] = await Promise.all([tex(id, 'basecolor', true), tex(id, 'normal', false), tex(id, 'orm', false)]);
+    if (!base || !normal || !orm) return false;
+    const prev = mat.onBeforeCompile, prevKey = mat.customProgramCacheKey ? mat.customProgramCacheKey.bind(mat) : () => '';
+    const tile = opts.tile || KIT_MATERIALS[id].tile;
+    mat.onBeforeCompile = (sh, r) => {
+      if (prev) prev.call(mat, sh, r);
+      Object.assign(sh.uniforms, {
+        kBase: { value: base }, kNrm: { value: normal }, kOrm: { value: orm },
+        kTile: { value: tile }, kTint: { value: new THREE.Color(opts.tint ?? 0xffffff) }, kNs: { value: opts.normal ?? 1 }, kAo: { value: opts.ao ?? 0.7 },
+      });
+      sh.vertexShader = 'varying vec3 kWPos; varying vec3 kWNor;\n' + sh.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>
+      { vec4 kw = vec4(transformed, 1.0); vec3 kn = objectNormal;
+      #ifdef USE_INSTANCING
+        kw = instanceMatrix * kw; kn = mat3(instanceMatrix) * kn;
+      #endif
+      kWPos = (modelMatrix * kw).xyz; kWNor = normalize(mat3(modelMatrix) * kn); }`);
+      sh.fragmentShader = `uniform sampler2D kBase; uniform sampler2D kNrm; uniform sampler2D kOrm; uniform float kTile; uniform vec3 kTint; uniform float kNs; uniform float kAo;
+varying vec3 kWPos; varying vec3 kWNor;
+vec2 kUV() {
+  if (abs(kWNor.y) > 0.5) return kWPos.xz / kTile;
+  vec2 t = normalize(vec2(-kWNor.z, kWNor.x));
+  return vec2(dot(kWPos.xz, t), kWPos.y) / kTile;
+}
+mat3 kTBN(vec3 eye, vec3 n, vec2 uv) {
+  vec3 q0 = dFdx(eye), q1 = dFdy(eye); vec2 s0 = dFdx(uv), s1 = dFdy(uv);
+  vec3 q1p = cross(q1, n), q0p = cross(n, q0);
+  vec3 T = q1p * s0.x + q0p * s1.x, B = q1p * s0.y + q0p * s1.y;
+  float det = max(dot(T, T), dot(B, B)); float sc = det == 0.0 ? 0.0 : inversesqrt(det);
+  return mat3(T * sc, B * sc, n);
+}
+` + sh.fragmentShader
+        .replace('#include <map_fragment>', `#include <map_fragment>
+      vec2 kuv = kUV(); vec3 kOrmV = texture2D(kOrm, kuv).rgb;
+      diffuseColor.rgb = texture2D(kBase, kuv).rgb * kTint * mix(1.0, kOrmV.r, kAo);`)
+        .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
+      roughnessFactor = kOrmV.g;`)
+        .replace('#include <metalnessmap_fragment>', `#include <metalnessmap_fragment>
+      metalnessFactor = min(metalnessFactor, kOrmV.b);`)
+        .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+      { vec3 kn = texture2D(kNrm, kuv).xyz * 2.0 - 1.0; kn.xy *= kNs; normal = normalize(kTBN(-vViewPosition, normal, kuv) * kn); }`);
+    };
+    mat.customProgramCacheKey = () => prevKey() + '|kit-world-' + id;
+    if (opts.metalness !== undefined) mat.metalness = opts.metalness;
+    mat.color.set(0xffffff); mat.map = null; mat.roughnessMap = null;
+    mat.needsUpdate = true;
+    return true;
+  } catch { return false; }
 }

@@ -428,3 +428,11 @@ test('Everything on by default on every device; ?quality=low and ?kit=off / ?kit
  for (const piece of ['storefronts', 'skyline']) assert.match(f('truth-ave.js'), new RegExp(`kitOn\\('${piece}'\\)`));
  for (const piece of ['pbr', 'skyline', 'fountain']) assert.match(f('killa-city.js'), new RegExp(`kitOn\\('${piece}'\\)`));
 });
+test('Truth Ave city surfaces: world-space zip brick/limestone/dark brick on buildings, wet asphalt + sidewalk, windows kept', async () => {
+ const fs = await import('node:fs'), ta = fs.readFileSync('axiom0-casino/floor/truth-ave.js', 'utf8'), kit = fs.readFileSync('axiom0-casino/floor/kc-kit.js', 'utf8');
+ for (const [mat, id] of [['asphalt', 'wet_asphalt'], ['sidewalk', 'sidewalk'], ['brickBuilding', 'brick_red'], ['limestoneBuilding', 'limestone'], ['glassTower', 'dark_brick']]) {
+  assert.match(ta, new RegExp(`worldPBR\\(atlas\\.mats\\.${mat}, '${id}'`)); for (const t of ['basecolor', 'normal', 'orm']) assert.ok(fs.existsSync(`axiom0-casino/floor/kc3d/${id}_${t}.webp`), id + t);
+ }
+ assert.match(kit, /if \(prev\) prev\.call\(mat, sh, r\)/, 'chains onto the lit-window shader instead of replacing it');
+ assert.match(ta, /if \(kitOn\('pbr'\)\) \{\n    worldPBR/);
+});
