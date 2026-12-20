@@ -199,3 +199,12 @@ test('clip recorder keeps 20 s and centres the window on the closest brush with 
  const all = r.samples(); assert.equal(all.length, 600);
  const w = r.window(); assert.equal(w.length, 360); assert.ok(w.some((s) => s.i === 700));
 });
+
+test('the real Kansas City sun: noon due south in December, golden hour at sunset, night after dark', async () => {
+ const L = await floor('truth-ave-realism.js');
+ const at = (iso) => { const p = L.solarPosition(new Date(iso), 39.1068, -94.5558); return {e: p.elev * 180 / Math.PI, a: ((p.az * 180 / Math.PI) + 360) % 360, phase: L.lightPhase(p.elev)}; };
+ const noon = at('2026-12-20T18:17:00Z'); assert.ok(Math.abs(noon.e - 27.5) < 1 && Math.abs(noon.a - 180) < 3 && noon.phase === 'day', JSON.stringify(noon));
+ const dusk = at('2026-12-20T22:57:00Z'); assert.equal(dusk.phase, 'golden'); assert.ok(dusk.a > 230 && dusk.a < 250);
+ assert.equal(at('2026-12-21T04:00:00Z').phase, 'night');
+ assert.ok(at('2026-06-21T18:30:00Z').e > 70, 'high summer sun');
+});

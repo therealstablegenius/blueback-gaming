@@ -17,7 +17,8 @@
  */
 import * as THREE from './three.module.js';
 import { AxiomHyperGeodesicCore, blackbodyRGB, rayAABB, EYE } from './truth-ave-core.js';
-import { KCMOStreetAtlasEngine } from './truth-ave-atlas.js';
+import { KCMOStreetAtlasEngine, WINDOW_LIGHTS } from './truth-ave-atlas.js';
+import { CityLook, createAsphaltTextures } from './truth-ave-realism.js';
 import { RUNNERS, buildRunner, buildHoward, buildSentinel, animateHuman, tickHoward } from './truth-ave-humans.js';
 import { AxiomAudioSystem, SCENE_SCRIPTS, TAUNTS } from './truth-ave-audio.js';
 import { AXIOM_ARMORY_CATALOG, AxiomArmorySystem, SHIELD_KNOCKBACK, SHIELD_STUN } from './truth-ave-armory.js';
@@ -80,6 +81,12 @@ const NIGHT = new THREE.Color(0x06080f), DAY = new THREE.Color(0x1c2838), UV_WHI
 const skyBase = NIGHT.clone();
 scene.background = skyBase.clone();
 scene.fog = new THREE.FogExp2(skyBase.getHex(), 0.0052);
+// Realistic city look: real Kansas City sun, atmospheric sky + sky-lit reflections, shadows (not on Pi/phones), bloom.
+const cityLook = new CityLook(renderer, scene, { low: LOW });
+scene.background = null;
+let composer = null, uvAmt = 0;
+function draw() { if (composer) composer.render(); else renderer.render(scene, camera); }
+function castShadows(obj) { if (!LOW) obj.traverse((o) => { if (o.isMesh) { o.castShadow = true; } }); return obj; }
 const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.08, 1600);
 camera.rotation.order = 'YXZ';
 scene.add(camera); // first-person armory viewmodel rides on the camera
@@ -193,7 +200,7 @@ const SENTINEL_ROUTES = [
 ];
 function buildSentinels() {
   for (const r of SENTINEL_ROUTES) {
-    const mesh = buildSentinel(RUNNERS[r.base]);
+    const mesh = castShadows(buildSentinel(RUNNERS[r.base]));
     mesh.position.set(r.a[0], 0, r.a[1]); scene.add(mesh);
     sentinels.push({ mesh, route: r, t: Math.random(), dir: 1, x: r.a[0], z: r.a[1], stun: 0, speed: 0 });
   }
@@ -209,7 +216,7 @@ const RIVAL_LOOPS = [
 function buildRivals(chosen) {
   rivals.forEach((r) => scene.remove(r.mesh)); rivals.length = 0;
   Object.keys(RUNNERS).filter((k) => k !== chosen).forEach((id, i) => {
-    const loop = RIVAL_LOOPS[i % RIVAL_LOOPS.length], mesh = buildRunner(id);
+    const loop = RIVAL_LOOPS[i % RIVAL_LOOPS.length], mesh = castShadows(buildRunner(id));
     mesh.position.set(loop[0][0], 0, loop[0][1]); scene.add(mesh);
     const off = i >= RIVAL_LOOPS.length ? 0.5 : 0, sx = loop[0][0] + (loop[1][0] - loop[0][0]) * off, sz = loop[0][1] + (loop[1][1] - loop[0][1]) * off;
     mesh.position.set(sx, 0, sz);
@@ -221,7 +228,7 @@ function buildLineup() {
   const h = wpPos(0);
   const ids = Object.keys(RUNNERS);
   ids.forEach((id, i) => {
-    const m = buildRunner(id); m.position.set(h.x - 3 + i * 2, 0, h.z + 9); m.userData.id = id;
+    const m = castShadows(buildRunner(id)); m.position.set(h.x - 3 + i * 2, 0, h.z + 9); m.userData.id = id;
     lineup.add(m);
   });
   const hw = buildHoward(); hw.position.set(h.x, 0, h.z + 6); lineup.add(hw);
@@ -1210,14 +1217,14 @@ function animate() {
       hudTimer -= dt;
       if (hudTimer <= 0) { hudTimer = 0.2; const loc = atlas.getPlayerLocationTelemetry(pose.x, pose.z); state.street = loc.street; $('hud-street').textContent = loc.street; $('hud-gps').textContent = `${loc.lat}°N, ${Math.abs(loc.lon).toFixed(6)}°W`; $('hud-zone').textContent = 'HOWARD HUNT'; $('hud-howard-dist').textContent = 'YOU ARE HOWARD'; }
       drawMinimap(pose);
-      renderer.render(scene, camera); return;
+      draw(); return;
     }
     updateHoward(dt, pose);
-    if (state.phase !== 'running') { renderer.render(scene, camera); return; }
+    if (state.phase !== 'running') { draw(); return; }
     updateSentinels(dt); updateRivals(dt); updateDecoyPickups(dt);
     updateTasks(dt, pose);
     updateTruthAve(dt, pose);
-    if (state.phase !== 'running') { renderer.render(scene, camera); return; }
+    if (state.phase !== 'running') { draw(); return; }
 
     // Armory: fire, ballistics, hits on Howard and sentinels
     if (state.firing && armory.equippedWeapon) {
@@ -1259,7 +1266,7 @@ function animate() {
       tickHoward(howard.mesh, t, rgb, 0.35 + heat * 0.65);
       atlas.flickerLamps(howard.x, howard.z, true, t);
       const uv = Math.max(0, 1 - howard.dist / 45) * 0.55 + (state.t7Plugged && state.taskIndex === 6 ? 0.18 : 0);
-      _bg.copy(skyBase).lerp(UV_WHITE, Math.min(0.75, uv)); scene.background.copy(_bg); scene.fog.color.copy(_bg);
+      uvAmt = Math.min(0.75, uv);
       const g = howard.dist < 8 ? (1 - howard.dist / 8) * (reducedMotion ? 0.35 : 0.85) : 0;
       const gl = $('glitch'); gl.style.opacity = String(g);
       if (g > 0 && !reducedMotion) gl.style.transform = `translate(${(Math.random() - 0.5) * 12 * g}px, ${(Math.random() - 0.5) * 8 * g}px)`;
@@ -1274,7 +1281,7 @@ function animate() {
         a.needsUpdate = true;
       } else chains.visible = false;
       $('entity-alert').hidden = !(state.runTime < (howard.alertUntil || 0) || howard.dist < 20);
-    } else { $('glitch').style.opacity = '0'; chains.visible = false; }
+    } else { $('glitch').style.opacity = '0'; chains.visible = false; uvAmt = 0; }
     // Grapple cable
     const b = tel.biometrics;
     if (b.grappleActive && b.grappleAnchor) {
@@ -1310,19 +1317,35 @@ function animate() {
     }
     drawMinimap(pose);
   }
-  renderer.render(scene, camera);
+  if (state.phase !== 'running') uvAmt = 0;
+  scene.fog.color.copy(cityLook.frame(camera, uvAmt));
+  draw();
 }
 
 window.addEventListener('resize', () => {
   camera.aspect = window.innerWidth / window.innerHeight; camera.updateProjectionMatrix();
-  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setSize(window.innerWidth, window.innerHeight); composer?.setSize(window.innerWidth, window.innerHeight);
 });
 
 /* ============================================================================
    13. BOOT: MAP KANSAS CITY, THEN OPEN THE INTRO
    ========================================================================== */
+/** Light the city for the real sun over Kansas City right now: night, golden hour or day. */
+function applyLight(force, date = window.__bbTime ? new Date(window.__bbTime) : new Date()) {
+  const phase = cityLook.updateSun(date, force), rain = cityLook.raining;
+  const day = cityLook.uniforms.uDay.value, gold = cityLook.uniforms.uGold.value;
+  hemi.intensity = 0.55 + 0.55 * day + 0.25 * gold;
+  hemi.color.setRGB(0.54 + 0.1 * day, 0.7, 0.97); hemi.groundColor.setRGB(0.23 + 0.06 * gold, 0.2, 0.17);
+  moon.intensity = phase === 'night' ? 0.55 : 0;
+  WINDOW_LIGHTS.value = phase === 'night' ? 1 : phase === 'golden' ? 0.55 : 0.12;
+  renderer.toneMappingExposure = phase === 'day' ? 1.0 : 1.1;
+  scene.fog.density = (phase === 'day' ? 0.0032 : phase === 'golden' ? 0.0036 : 0.0052) * (rain ? 1.5 : 1);
+  lantern.intensity = phase === 'night' ? 2.2 : 0.6;
+  state.lightPhase = phase;
+  const hw = $('hud-weather'); if (hw && hw.dataset.base) hw.textContent = `${hw.dataset.base} · ${phase.toUpperCase()} (KC SUN)`;
+}
 async function boot() {
-  howard.mesh = buildHoward(); howard.mesh.visible = false; scene.add(howard.mesh);
+  howard.mesh = castShadows(buildHoward()); howard.mesh.visible = false; scene.add(howard.mesh);
   animate();
   const status = (s) => { $('load-status').textContent = s; };
   const live = params.get('osm') !== '0';
@@ -1334,14 +1357,30 @@ async function boot() {
   // Task 8's pod stands in the mouth between the two storefronts, just south of the arch.
   waypoints[7].worldPos = { x: atlas.truthAve.x, z: atlas.truthAve.southZ + 4 };
   waypoints[8].worldPos = { x: atlas.truthAve.x, z: waypoints[8].worldPos.z };
-  if (weather.isDay) { skyBase.copy(DAY); scene.background.copy(DAY); scene.fog.color.copy(DAY); scene.fog.density = 0.0035; hemi.intensity = 1.2; }
+  // Realistic city: textured asphalt (wetter when it rains in KC), real sun, shadows, bloom.
+  const asphalt = createAsphaltTextures(weather.isRaining);
+  Object.assign(atlas.mats.asphalt, { map: asphalt.map, roughnessMap: asphalt.roughnessMap, roughness: weather.isRaining ? 0.75 : 0.88 });
+  atlas.mats.asphalt.color.setHex(0xffffff); atlas.mats.asphalt.needsUpdate = true;
+  cityLook.setWeather(weather); applyLight(true); setInterval(() => applyLight(false), 30000);
+  if (!LOW) {
+    atlas.worldGroup.traverse((o) => { if (o.isMesh || o.isInstancedMesh) { const m = o.material; o.receiveShadow = true; if (m !== atlas.mats.asphalt && m !== atlas.mats.sidewalk && m !== atlas.mats.parkGrass && m !== atlas.mats.laneMarking && m !== atlas.mats.laneWhite && !(m && m.isShaderMaterial)) o.castShadow = true; } });
+    try {
+      const fx = await import('./postfx.js');
+      composer = new fx.EffectComposer(renderer);
+      composer.addPass(new fx.RenderPass(scene, camera));
+      composer.addPass(new fx.UnrealBloomPass(new THREE.Vector2(window.innerWidth, window.innerHeight), 0.32, 0.5, 0.9));
+      composer.addPass(new fx.OutputPass());
+    } catch { composer = null; }
+  }
   buildPods(); buildDecoys(); buildSentinels(); buildLineup();
   transit = new TransitSystem(scene);
   state.phase = 'intro';
   const src = atlas.osmStatus === 'live' ? `live OpenStreetMap (${atlas.osmCount} buildings)` : 'offline KC block grid (OpenStreetMap unreachable)';
-  const wx = weather.source === 'live' ? (weather.isRaining ? 'RAIN — wet asphalt, longer slides' : 'dry') + (weather.isDay ? ', daylight' : ', night') : 'weather offline';
-  status(`Kansas City mapped from ${src} · live KC weather: ${wx}.`);
-  $('hud-weather').textContent = weather.source === 'live' ? `${weather.isRaining ? 'RAIN' : 'DRY'} · FRICTION ${weather.surfaceFriction}` : 'OFFLINE';
+  const sunNote = { day: 'daylight', golden: 'golden hour', night: 'night' }[state.lightPhase] || '';
+  const wx = weather.source === 'live' ? (weather.isRaining ? 'RAIN — wet asphalt, longer slides' : 'dry') : 'weather offline';
+  status(`Kansas City mapped from ${src} · live KC weather: ${wx} · KC sun right now: ${sunNote}.`);
+  $('hud-weather').dataset.base = weather.source === 'live' ? `${weather.isRaining ? 'RAIN' : 'DRY'} · FRICTION ${weather.surfaceFriction}` : 'OFFLINE';
+  $('hud-weather').textContent = `${$('hud-weather').dataset.base} · ${String(state.lightPhase || '').toUpperCase()} (KC SUN)`;
   $('runner-name').value = save.callsign || '';
   $('runner-name').placeholder = 'KC_Runner_' + String(Math.floor(Math.random() * 90) + 10);
   const btn = $('btn-start'); btn.disabled = false; btn.textContent = 'ENTER KCMO GRID (AUDIO + 3D)';
@@ -1354,4 +1393,4 @@ boot().catch((err) => {
 });
 
 // Exposed for tests and the console.
-window.TruthAve = { state, howard, clip, rivals, sentinels, get transit() { return transit; }, get clipPlayer() { return clipPlayer; }, TASKS, STORE_CATALOG, armory, net, AXIOM_ARMORY_CATALOG, buyArmory, equipWeapon, throwThumper, useCloak, get core() { return core; }, atlas, scene, camera, save, completeTask, triggerEnding, startRun, resetToIntro, renderer };
+window.TruthAve = { cityLook, applyLight, get composer() { return composer; }, state, howard, clip, rivals, sentinels, get transit() { return transit; }, get clipPlayer() { return clipPlayer; }, TASKS, STORE_CATALOG, armory, net, AXIOM_ARMORY_CATALOG, buyArmory, equipWeapon, throwThumper, useCloak, get core() { return core; }, atlas, scene, camera, save, completeTask, triggerEnding, startRun, resetToIntro, renderer };
