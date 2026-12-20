@@ -3,9 +3,10 @@ import assert from 'node:assert/strict';
 import {readFileSync, existsSync, statSync} from 'node:fs';
 import {join} from 'node:path';
 import {createHash} from 'node:crypto';
-import {landmarkFit} from './axiom0-casino/floor/oracle-visual-fit.js';
 const assetDir='public/media/truth-ave-v2';
 const srcDir='axiom0-casino/floor';
+// axiom0-casino/ is a CommonJS package, so load this browser ES module as ESM explicitly.
+const {landmarkFit}=await import('data:text/javascript,'+encodeURIComponent(readFileSync('axiom0-casino/floor/oracle-visual-fit.js','utf8')));
 const json=(p)=>JSON.parse(readFileSync(p,'utf8'));
 test('shared assets have immutable provenance, declared byte sizes and exact checksums',()=>{
  const manifest=json(join(assetDir,'manifest.json'));
