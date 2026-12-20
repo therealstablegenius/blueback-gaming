@@ -571,6 +571,7 @@ export const PORTALS = [
   ['TV LOUNGE', 'Blueback TV', '#/tv'],
   ['ELI STUDIO', 'Demo pads', '#/studio'],
   ['ALL THE TABLES', 'Tunk · Pitty Pat · more', '/#rooms'],
+  ['TRUTH AVE RELAY', 'Run from Howard', '/casino-floor/truth-ave.html'],
 ];
 
 function buildPortals(world, u) {

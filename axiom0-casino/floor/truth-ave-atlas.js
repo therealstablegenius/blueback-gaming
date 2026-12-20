@@ -1,0 +1,537 @@
+/**
+ * BLUEBACK 3D ENGINE // KCMO STREET ATLAS & GEOSPATIAL WORLD ENGINE v3.0
+ * True metric geodesic projection (WGS84 -> local tangent plane, 1 unit = 1 m)
+ * anchored at Independence Ave & The Paseo (39.1068° N, 94.5558° W).
+ *  - Real KC arterials: Independence Ave, The Paseo, Prospect Ave, Truman Rd,
+ *    E 18th St (18th & Vine), Cliff Drive — curbs, sidewalks, lane paint, streetlights
+ *  - Live OpenStreetMap Overpass buildings + streets, with a deterministic
+ *    brick/limestone East Side block generator when offline
+ *  - Landmarks: Home safe house, Cliff Drive bluff, Paseo fountain, 18th & Vine
+ *    marquee, Prospect storefronts + shuttered bodega, Prospect & Truman relay spire
+ *  - Truth Ave: the quantum fold between Prospect and The Paseo (opens at Task 8)
+ *  - Live Kansas City weather (Open-Meteo): rain lowers asphalt friction 11.5 → 7.8
+ * Everything solid registers an AABB {minX,maxX,minZ,maxZ,maxY} for the player core.
+ */
+import * as THREE from './three.module.js';
+import { makeGeodesic, KCMO_GEODESIC_ANCHOR } from './truth-ave-core.js';
+
+export const KCMO_ORIGIN = { lat: KCMO_GEODESIC_ANCHOR.lat, lon: KCMO_GEODESIC_ANCHOR.lon, elevationM: 268.0 };
+
+// Real-world mission waypoints (WGS84), from Howard's spec.
+export const KCMO_LANDMARKS = [
+  { id: 1, name: 'HOME SAFE HOUSE (NORTHEAST)', lat: 39.1082, lon: -94.5525, task: '1. Sync Q32.32 Safe House Deck' },
+  { id: 2, name: 'INDEPENDENCE AVE & THE PASEO', lat: 39.1068, lon: -94.5558, task: '2. Inject Telemetry at Independence Pod' },
+  { id: 3, name: 'CLIFF DRIVE SCENIC OVERLOOK', lat: 39.1124, lon: -94.5510, task: '3. Align Cliff Drive Signal Dish' },
+  { id: 4, name: 'THE PASEO & 12TH ST FOUNTAIN', lat: 39.0989, lon: -94.5561, task: '4. Cool Core in The Paseo Fountain' },
+  { id: 5, name: '18TH & VINE JAZZ DISTRICT', lat: 39.0912, lon: -94.5554, task: '5. Match Live 18th & Vine Radio' },
+  { id: 6, name: 'PROSPECT AVE & 18TH ST CORRIDOR', lat: 39.0911, lon: -94.5508, task: '6. Recover Prospect Ave Dead-Drop' },
+  { id: 7, name: 'PROSPECT & TRUMAN RELAY SPIRE', lat: 39.0956, lon: -94.5507, task: '7. Survive 11500K Singularity Hold' },
+  { id: 8, name: 'TRUTH AVE QUANTUM FOLD PORTAL', lat: 39.1025, lon: -94.5532, task: '8. Manifest Truth Ave Gate' },
+  { id: 9, name: 'CORE INVERSION NODE (TRUTH AVE)', lat: 39.1048, lon: -94.5532, task: '9. Sever Soul-Ledger Inside Fold' },
+];
+
+export const ARTERIALS = [
+  { name: 'INDEPENDENCE AVE', lat1: 39.1068, lon1: -94.5720, lat2: 39.1068, lon2: -94.5350, width: 18 },
+  { name: 'THE PASEO', lat1: 39.1150, lon1: -94.5558, lat2: 39.0850, lon2: -94.5558, width: 24 },
+  { name: 'PROSPECT AVE', lat1: 39.1140, lon1: -94.5508, lat2: 39.0850, lon2: -94.5508, width: 18 },
+  { name: 'TRUMAN RD', lat1: 39.0956, lon1: -94.5720, lat2: 39.0956, lon2: -94.5350, width: 18 },
+  { name: 'E 18TH ST (18TH & VINE)', lat1: 39.0912, lon1: -94.5680, lat2: 39.0912, lon2: -94.5420, width: 15 },
+  { name: 'CLIFF DRIVE', lat1: 39.1124, lon1: -94.5620, lat2: 39.1124, lon2: -94.5420, width: 12 },
+];
+
+const TRUTH = { lat1: 39.1025, lat2: 39.1065, lon: -94.5532, width: 10 };
+
+/** Merges many small geometries into one mesh per material (few draw calls on a Pi 5). */
+class MergeBuilder {
+  constructor() { this.pos = []; this.nor = []; this.uv = []; }
+  add(geo, matrix) {
+    const g = geo.index ? geo.toNonIndexed() : geo.clone();
+    if (matrix) g.applyMatrix4(matrix);
+    if (!g.attributes.normal) g.computeVertexNormals();
+    this.pos.push(g.attributes.position.array); this.nor.push(g.attributes.normal.array);
+    this.uv.push(g.attributes.uv ? g.attributes.uv.array : new Float32Array(g.attributes.position.count * 2));
+    g.dispose();
+  }
+  build(material) {
+    if (!this.pos.length) return null;
+    const cat = (parts) => { const n = parts.reduce((a, p) => a + p.length, 0), out = new Float32Array(n); let o = 0; for (const p of parts) { out.set(p, o); o += p.length; } return out; };
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(cat(this.pos), 3));
+    geo.setAttribute('normal', new THREE.BufferAttribute(cat(this.nor), 3));
+    geo.setAttribute('uv', new THREE.BufferAttribute(cat(this.uv), 2));
+    geo.computeBoundingSphere();
+    this.pos = []; this.nor = []; this.uv = [];
+    return new THREE.Mesh(geo, material);
+  }
+}
+
+/** World-space lit-window pattern for building facades (works on merged and instanced meshes). */
+function withWindows(mat, warm = 0xffc27a, density = 0.42) {
+  mat.onBeforeCompile = (sh) => {
+    sh.uniforms.uWin = { value: new THREE.Color(warm) };
+    sh.uniforms.uDensity = { value: density };
+    sh.vertexShader = 'varying vec3 vWPos; varying vec3 vWNor;\n' + sh.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>
+      vec4 wpw = vec4(transformed, 1.0); vec3 wn = objectNormal;
+      #ifdef USE_INSTANCING
+        wpw = instanceMatrix * wpw; wn = mat3(instanceMatrix) * wn;
+      #endif
+      vWPos = (modelMatrix * wpw).xyz; vWNor = normalize(mat3(modelMatrix) * wn);`);
+    sh.fragmentShader = 'uniform vec3 uWin; uniform float uDensity; varying vec3 vWPos; varying vec3 vWNor;\nfloat bbHash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }\n' +
+      sh.fragmentShader.replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
+      if (abs(vWNor.y) < 0.5 && vWPos.y > 1.2) {
+        vec2 t = normalize(vec2(-vWNor.z, vWNor.x));
+        float u = dot(vWPos.xz, t), v = vWPos.y;
+        vec2 cell = floor(vec2(u / 3.2, v / 3.8)); vec2 f = fract(vec2(u / 3.2, v / 3.8));
+        float pane = step(.28, f.x) * step(f.x, .72) * step(.34, f.y) * step(f.y, .74);
+        float lit = step(1. - uDensity, bbHash(cell + floor(vWPos.xz / 40.)));
+        diffuseColor.rgb *= 1. - pane * .55;
+        totalEmissiveRadiance += uWin * pane * lit * (.22 + .2 * bbHash(cell * 1.7));
+      }`);
+  };
+  mat.customProgramCacheKey = () => 'bb-windows-' + warm + density;
+  return mat;
+}
+
+function labelSprite(text, color = '#f5b942', size = 64, scale = 1) {
+  const c = document.createElement('canvas'), ctx = c.getContext('2d');
+  ctx.font = `700 ${size}px "Segoe UI", system-ui, sans-serif`;
+  const w = Math.ceil(ctx.measureText(text).width) + 40; c.width = w; c.height = size + 30;
+  ctx.font = `700 ${size}px "Segoe UI", system-ui, sans-serif`;
+  ctx.fillStyle = 'rgba(7,8,12,.72)'; ctx.fillRect(0, 0, w, c.height);
+  ctx.strokeStyle = color; ctx.lineWidth = 4; ctx.strokeRect(2, 2, w - 4, c.height - 4);
+  ctx.fillStyle = color; ctx.textBaseline = 'middle'; ctx.fillText(text, 20, c.height / 2 + 2);
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthWrite: false, fog: true }));
+  sp.scale.set(w / 100 * scale, c.height / 100 * scale, 1);
+  return sp;
+}
+
+export class KCMOStreetAtlasEngine {
+  constructor(scene, options = {}) {
+    this.scene = scene;
+    this.geo = makeGeodesic();
+    this.worldGroup = new THREE.Group(); this.worldGroup.name = 'KCMO_REAL_GEOSPATIAL_GRID';
+    scene.add(this.worldGroup);
+    this.colliders = [];
+    this.roadSegments = [];
+    this.keepClear = [];          // circles {x,z,r} and rects {minX,maxX,minZ,maxZ} no building may cover
+    this.streetLamps = [];        // positions of streetlight bulbs (for Howard's flicker)
+    this.weatherState = { isRaining: false, surfaceFriction: 11.5, isDay: false, source: 'default' };
+    this.osmStatus = 'pending';
+    this.low = !!options.low;
+
+    this.mats = {
+      asphalt: new THREE.MeshStandardMaterial({ color: 0x161922, roughness: 0.82, metalness: 0.12 }),
+      laneMarking: new THREE.MeshBasicMaterial({ color: 0xf5b942 }),
+      laneWhite: new THREE.MeshBasicMaterial({ color: 0xc9cdd4 }),
+      sidewalk: new THREE.MeshStandardMaterial({ color: 0x3a3f4d, roughness: 0.88, metalness: 0.05 }),
+      parkGrass: new THREE.MeshStandardMaterial({ color: 0x162b20, roughness: 0.92, metalness: 0.02 }),
+      brickBuilding: withWindows(new THREE.MeshStandardMaterial({ color: 0x5b3328, roughness: 0.78, metalness: 0.1 })),
+      limestoneBuilding: withWindows(new THREE.MeshStandardMaterial({ color: 0x6b675d, roughness: 0.74, metalness: 0.12 }), 0xffe1a8, 0.35),
+      glassTower: withWindows(new THREE.MeshStandardMaterial({ color: 0x1a2636, roughness: 0.18, metalness: 0.85 }), 0x9fe8ff, 0.55),
+      limestone: new THREE.MeshStandardMaterial({ color: 0x8a8476, roughness: 0.86, metalness: 0.03 }),
+      metal: new THREE.MeshStandardMaterial({ color: 0x2b2f38, roughness: 0.45, metalness: 0.8 }),
+      bulb: new THREE.MeshBasicMaterial({ color: 0xffffff }),
+      water: new THREE.MeshStandardMaterial({ color: 0x0f3a4a, roughness: 0.08, metalness: 0.4, emissive: 0x0a4a5a, emissiveIntensity: 0.6 }),
+      truthAveShader: this._truthShader(),
+    };
+    this.truthAve = null;
+  }
+
+  latLonToMeters(lat, lon) { return this.geo.toMeters(lat, lon); }
+  metersToLatLon(x, z) { return this.geo.toLatLon(x, z); }
+
+  /**
+   * Builds the city. onProgress(text). Returns { colliders, waypoints, roadSegments }.
+   */
+  async buildKansasCity(useLiveOSM = true, onProgress = () => {}) {
+    this._waypoints = KCMO_LANDMARKS.map((lm) => ({ ...lm, worldPos: this.latLonToMeters(lm.lat, lm.lon), y: 0 }));
+    for (const w of this._waypoints) this.keepClear.push({ x: w.worldPos.x, z: w.worldPos.z, r: 14 });
+    const t1 = this.latLonToMeters(TRUTH.lat1, TRUTH.lon), t2 = this.latLonToMeters(TRUTH.lat2, TRUTH.lon);
+    this.keepClear.push({ minX: t1.x - 12, maxX: t1.x + 12, minZ: Math.min(t1.z, t2.z) - 14, maxZ: Math.max(t1.z, t2.z) + 14 });
+
+    this._buildTerrainBase();
+    onProgress('Paving Independence Ave, The Paseo, Prospect, Truman Rd, 18th St and Cliff Drive…');
+    this._roadB = { road: new MergeBuilder(), center: new MergeBuilder(), walk: new MergeBuilder(), dash: new MergeBuilder() };
+    this._buildCoreKCMOArterials();
+    this._buildLandmarks();
+    this._buildTruthAveCorridor();
+    for (const w of this._waypoints) this.keepClear.push({ x: w.worldPos.x, z: w.worldPos.z, r: 10 });
+
+    if (useLiveOSM) {
+      onProgress('Streaming real Kansas City buildings from OpenStreetMap…');
+      try { await this._streamLiveOpenStreetMapData(); this.osmStatus = 'live'; }
+      catch (err) {
+        console.warn('[KCMOStreetAtlas] Live OSM unreachable, using the deterministic KC East Side block generator.', err);
+        this.osmStatus = 'offline'; this._buildDeterministicKCMOBlocks();
+      }
+    } else { this.osmStatus = 'offline'; this._buildDeterministicKCMOBlocks(); }
+
+    const add = (b, m, y) => { const mesh = b.build(m); if (mesh) { if (y) mesh.position.y = y; this.worldGroup.add(mesh); } };
+    add(this._roadB.road, this.mats.asphalt); add(this._roadB.walk, this.mats.sidewalk);
+    add(this._roadB.center, this.mats.laneMarking); add(this._roadB.dash, this.mats.laneWhite);
+    this._buildStreetLamps();
+    onProgress('City online.');
+    return { colliders: this.colliders, waypoints: this._waypoints, roadSegments: this.roadSegments };
+  }
+
+  _clear(minX, maxX, minZ, maxZ) {
+    for (const k of this.keepClear) {
+      if (k.r !== undefined) {
+        const cx = Math.max(minX, Math.min(k.x, maxX)), cz = Math.max(minZ, Math.min(k.z, maxZ));
+        if (Math.hypot(cx - k.x, cz - k.z) < k.r) return false;
+      } else if (maxX > k.minX && minX < k.maxX && maxZ > k.minZ && minZ < k.maxZ) return false;
+    }
+    return true;
+  }
+  _onRoad(minX, maxX, minZ, maxZ) {
+    for (const r of this.roadSegments) {
+      if (!r.arterial) continue;
+      const half = r.width / 2 + 3.6;
+      const rminX = Math.min(r.x1, r.x2) - (r.x1 === r.x2 ? half : 0), rmaxX = Math.max(r.x1, r.x2) + (r.x1 === r.x2 ? half : 0);
+      const rminZ = Math.min(r.z1, r.z2) - (r.z1 === r.z2 ? half : 0), rmaxZ = Math.max(r.z1, r.z2) + (r.z1 === r.z2 ? half : 0);
+      if (maxX > rminX && minX < rmaxX && maxZ > rminZ && minZ < rmaxZ) return true;
+    }
+    return false;
+  }
+  addCollider(c) { this.colliders.push(c); return c; }
+
+  _buildTerrainBase() {
+    const ground = new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000, 1, 1), this.mats.parkGrass);
+    ground.rotation.x = -Math.PI / 2; ground.position.set(200, 0, 700);
+    this.worldGroup.add(ground);
+  }
+
+  _buildCoreKCMOArterials() {
+    for (const road of ARTERIALS) {
+      const p1 = this.latLonToMeters(road.lat1, road.lon1), p2 = this.latLonToMeters(road.lat2, road.lon2);
+      this.addStreetSegment(road.name, p1.x, p1.z, p2.x, p2.z, road.width, true);
+      const mid = { x: (p1.x + p2.x) / 2, z: (p1.z + p2.z) / 2 };
+      // Street name signs every ~300 m
+      const len = Math.hypot(p2.x - p1.x, p2.z - p1.z), n = Math.floor(len / 300);
+      for (let i = 1; i <= n; i++) {
+        const t = i / (n + 1), x = p1.x + (p2.x - p1.x) * t, z = p1.z + (p2.z - p1.z) * t;
+        const sign = labelSprite(road.name, '#9fe8ff', 48, 1.2); sign.position.set(x + (p1.x === p2.x ? road.width / 2 + 2 : 0), 6.5, z + (p1.z === p2.z ? road.width / 2 + 2 : 0));
+        this.worldGroup.add(sign);
+      }
+      void mid;
+    }
+  }
+
+  /** Asphalt roadbed, gold Axiom centreline, white lane dashes and curbed sidewalks. Merged at build time. */
+  addStreetSegment(streetName, x1, z1, x2, z2, width = 14, arterial = false) {
+    const dx = x2 - x1, dz = z2 - z1, length = Math.hypot(dx, dz);
+    if (length < 1) return;
+    const midX = (x1 + x2) / 2, midZ = (z1 + z2) / 2, angle = Math.atan2(dx, dz);
+    const m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler();
+    const place = (b, geo, ox, oy, oz, rx = 0) => {
+      e.set(rx, angle, 0, 'YXZ'); q.setFromEuler(e);
+      const off = new THREE.Vector3(ox, 0, oz).applyAxisAngle(new THREE.Vector3(0, 1, 0), angle);
+      m.compose(new THREE.Vector3(midX + off.x, oy, midZ + off.z), q, new THREE.Vector3(1, 1, 1));
+      b.add(geo, m);
+    };
+    const B = this._roadB;
+    place(B.road, new THREE.PlaneGeometry(width, length), 0, arterial ? 0.03 : 0.025, 0, -Math.PI / 2);
+    if (arterial) {
+      place(B.center, new THREE.PlaneGeometry(0.28, length), 0, 0.045, 0, -Math.PI / 2);
+      for (const lane of [-width / 4, width / 4]) {
+        for (let s = -length / 2 + 3; s < length / 2 - 3; s += 12) place(B.dash, new THREE.PlaneGeometry(0.16, 3), lane, 0.042, s, -Math.PI / 2);
+      }
+      const walk = 3.2;
+      for (const side of [-1, 1]) place(B.walk, new THREE.BoxGeometry(walk, 0.16, length), side * (width / 2 + walk / 2), 0.08, 0);
+    }
+    this.roadSegments.push({ streetName, x1, z1, x2, z2, width, arterial });
+  }
+
+  _buildStreetLamps() {
+    const pts = [];
+    for (const r of this.roadSegments) {
+      if (!r.arterial) continue;
+      const len = Math.hypot(r.x2 - r.x1, r.z2 - r.z1), n = Math.floor(len / (this.low ? 60 : 36));
+      const px = -(r.z2 - r.z1) / len, pz = (r.x2 - r.x1) / len;
+      for (let i = 0; i <= n; i++) {
+        const t = i / n, side = i % 2 ? 1 : -1, off = r.width / 2 + 1.2;
+        pts.push({ x: r.x1 + (r.x2 - r.x1) * t + px * off * side, z: r.z1 + (r.z2 - r.z1) * t + pz * off * side });
+      }
+    }
+    const pole = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.08, 0.12, 7, 6), this.mats.metal, pts.length);
+    const bulb = new THREE.InstancedMesh(new THREE.SphereGeometry(0.32, 10, 8), this.mats.bulb, pts.length);
+    const m = new THREE.Matrix4(), base = new THREE.Color(0xffc27a);
+    pts.forEach((p, i) => {
+      m.makeTranslation(p.x, 3.5, p.z); pole.setMatrixAt(i, m);
+      m.makeTranslation(p.x, 7.1, p.z); bulb.setMatrixAt(i, m); bulb.setColorAt(i, base);
+    });
+    pole.instanceMatrix.needsUpdate = true; bulb.instanceMatrix.needsUpdate = true; bulb.instanceColor.needsUpdate = true;
+    this.worldGroup.add(pole, bulb);
+    this.streetLamps = pts; this.lampMesh = bulb; this._lampBase = base;
+  }
+
+  /** Streetlights flicker out as Howard approaches. */
+  flickerLamps(hx, hz, active, t) {
+    if (!this.lampMesh) return;
+    const c = new THREE.Color(), off = new THREE.Color(0x120c18);
+    let changed = false;
+    for (let i = 0; i < this.streetLamps.length; i++) {
+      const p = this.streetLamps[i];
+      const d = active ? Math.hypot(p.x - hx, p.z - hz) : 999;
+      const dark = d < 45 ? (1 - d / 45) : 0;
+      const prev = p.dark || 0;
+      if (dark === 0 && prev === 0) continue;
+      const flick = dark > 0 && Math.sin(t * 37 + i * 13.1) > 1 - dark * 1.6 ? 1 : 0;
+      c.copy(this._lampBase).lerp(off, Math.min(1, dark * 1.2 + flick * 0.5));
+      this.lampMesh.setColorAt(i, c); p.dark = dark; changed = true;
+    }
+    if (changed) this.lampMesh.instanceColor.needsUpdate = true;
+  }
+
+  _box(x, y, z, w, h, d, mat, collide = true, tag = '') {
+    const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); mesh.position.set(x, y + h / 2, z);
+    this.worldGroup.add(mesh);
+    if (collide) this.addCollider({ minX: x - w / 2, maxX: x + w / 2, minZ: z - d / 2, maxZ: z + d / 2, maxY: y + h, tag });
+    // Landmarks own their ground: no streamed or generated building may overlap them.
+    this.keepClear.push({ minX: x - w / 2 - 2, maxX: x + w / 2 + 2, minZ: z - d / 2 - 2, maxZ: z + d / 2 + 2 });
+    return mesh;
+  }
+
+  _buildLandmarks() {
+    const W = this._waypoints, P = (i) => W[i - 1].worldPos;
+    // 1. Home safe house — brick two-flat with a gold-trimmed door, north of the start point.
+    {
+      const h = P(1);
+      this._box(h.x, 0, h.z - 13, 14, 7.6, 9, this.mats.brickBuilding, true, 'HOME');
+      const door = new THREE.Mesh(new THREE.BoxGeometry(1.4, 2.4, 0.2), new THREE.MeshStandardMaterial({ color: 0x3a2412, roughness: 0.6, emissive: 0xf5b942, emissiveIntensity: 0.15 }));
+      door.position.set(h.x, 1.2, h.z - 8.4); this.worldGroup.add(door); this.homeDoor = door;
+      const frame = new THREE.Mesh(new THREE.BoxGeometry(1.8, 2.8, 0.14), this.mats.laneMarking); frame.position.set(h.x, 1.4, h.z - 8.52); this.worldGroup.add(frame);
+      const sign = labelSprite('HOME · SAFE HOUSE', '#f5b942', 56, 1.1); sign.position.set(h.x, 9.4, h.z - 8); this.worldGroup.add(sign);
+      this.homeDoorPos = { x: h.x, z: h.z - 7.4 };
+    }
+    // 3. Cliff Drive bluff: limestone terraces climbing north of the road to the signal-dish ledge.
+    {
+      const c = P(3), x = c.x, z0 = c.z - 9;
+      for (let k = 0; k < 6; k++) {
+        this._box(x, 0, z0 - 2 - k * 4, 18, k + 1, 4, this.mats.limestone, true, 'CLIFF_BLUFF');
+      }
+      this._box(x, 0, z0 - 30, 40, 13, 12, this.mats.limestone, true, 'CLIFF_BLUFF');
+      this._box(x - 16, 0, z0 - 14, 12, 9, 20, this.mats.limestone, true, 'CLIFF_BLUFF');
+      this._box(x + 16, 0, z0 - 14, 12, 9, 20, this.mats.limestone, true, 'CLIFF_BLUFF');
+      W[2].worldPos = { x, z: z0 - 22 }; W[2].y = 6;
+      this.keepClear.push({ minX: x - 24, maxX: x + 24, minZ: z0 - 44, maxZ: z0 + 2 });
+      const dish = new THREE.Group();
+      const bowl = new THREE.Mesh(new THREE.SphereGeometry(1.3, 20, 10, 0, Math.PI * 2, 0, Math.PI * 0.38), this.mats.metal);
+      bowl.rotation.x = Math.PI * 0.62; bowl.position.y = 2.2; dish.add(bowl);
+      const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.12, 2.2, 8), this.mats.metal); mast.position.y = 1.1; dish.add(mast);
+      dish.position.set(x + 2.6, 6, z0 - 22); this.worldGroup.add(dish); this.cliffDish = bowl;
+    }
+    // 4. The Paseo fountain: stone basin you can vault into.
+    {
+      const f = P(4);
+      const rim = new THREE.Mesh(new THREE.CylinderGeometry(6, 6.4, 0.8, 40, 1, true), this.mats.limestone); rim.position.set(f.x, 0.4, f.z); this.worldGroup.add(rim);
+      const water = new THREE.Mesh(new THREE.CircleGeometry(5.9, 40), this.mats.water); water.rotation.x = -Math.PI / 2; water.position.set(f.x, 0.55, f.z); this.worldGroup.add(water);
+      const tier = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 2.2, 1.4, 24), this.mats.limestone); tier.position.set(f.x + 3, 0.7, f.z); this.worldGroup.add(tier);
+      this.fountainWater = water;
+      // Low rim only: the basin floor is walkable at street level.
+      for (const [dx, dz, w, d] of [[0, -6, 12.8, 0.8], [0, 6, 12.8, 0.8], [-6, 0, 0.8, 12.8], [6, 0, 0.8, 12.8]]) this.addCollider({ minX: f.x + dx - w / 2, maxX: f.x + dx + w / 2, minZ: f.z + dz - d / 2, maxZ: f.z + dz + d / 2, maxY: 0.8, tag: 'FOUNTAIN', noGrapple: true });
+    }
+    // 5. 18th & Vine marquee + jazz-district brick fronts.
+    {
+      const v = P(5);
+      const marquee = labelSprite('18TH & VINE · JAZZ DISTRICT', '#ff7ad9', 72, 1.6); marquee.position.set(v.x + 30, 11, v.z - 14); this.worldGroup.add(marquee);
+      for (const dx of [-100, -70, 30, 62]) this._box(v.x + dx, 0, v.z - 22, 26, 10 + (Math.abs(dx) % 7), 14, this.mats.brickBuilding, true, '18TH_VINE');
+      for (const dx of [-100, -70, 30, 62]) this._box(v.x + dx, 0, v.z + 22, 26, 9 + (Math.abs(dx) % 5), 14, this.mats.brickBuilding, true, '18TH_VINE');
+      const radio = new THREE.Mesh(new THREE.BoxGeometry(0.7, 1.4, 0.5), new THREE.MeshStandardMaterial({ color: 0x2a1a10, emissive: 0xff7ad9, emissiveIntensity: 0.35, roughness: 0.5 }));
+      radio.position.set(v.x + 1.6, 0.7, v.z); this.worldGroup.add(radio);
+    }
+    // 6. Prospect storefront row with a shuttered bodega; the dead-drop sits in the gap behind.
+    {
+      const p = P(6);
+      const shutter = new THREE.MeshStandardMaterial({ color: 0x4a4e56, roughness: 0.55, metalness: 0.7 });
+      // South of 18th St along the east curb of Prospect: bodega, the dead-drop alley, then the store row.
+      this._box(p.x + 19, 0, p.z + 8, 12, 6, 8, shutter, true, 'BODEGA');
+      for (const dz of [27, 43]) this._box(p.x + 19, 0, p.z + dz, 12, 7, 14, dz === 27 ? this.mats.brickBuilding : this.mats.limestoneBuilding, true, 'PROSPECT_STORE');
+      this._box(p.x + 31, 0, p.z + 16, 8, 7, 20, this.mats.brickBuilding, true, 'PROSPECT_STORE');
+      const sign = labelSprite('BODEGA · CLOSED', '#ff3b5c', 48, 1); sign.position.set(p.x + 12.5, 5.2, p.z + 8); this.worldGroup.add(sign);
+      W[5].worldPos = { x: p.x + 21, z: p.z + 16 };
+    }
+    // 7. Prospect & Truman relay spire.
+    {
+      const s = P(7);
+      const spire = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 2.2, 46, 6), new THREE.MeshStandardMaterial({ color: 0x0d0f16, roughness: 0.3, metalness: 0.9, emissive: 0x581c87, emissiveIntensity: 0.4 }));
+      spire.position.set(s.x + 16, 23, s.z - 16); this.worldGroup.add(spire); this.spire = spire;
+      this.addCollider({ minX: s.x + 14, maxX: s.x + 18, minZ: s.z - 18, maxZ: s.z - 14, maxY: 46, tag: 'RELAY_SPIRE' });
+      this.keepClear.push({ minX: s.x + 8, maxX: s.x + 24, minZ: s.z - 24, maxZ: s.z - 8 });
+      const sign = labelSprite('CENTRAL RELAY SPIRE', '#d8b4fe', 56, 1.3); sign.position.set(s.x + 16, 49, s.z - 16); this.worldGroup.add(sign);
+    }
+  }
+
+  _truthShader() {
+    return new THREE.ShaderMaterial({
+      transparent: true, side: THREE.DoubleSide, depthWrite: false,
+      uniforms: { uTime: { value: 0 }, uOpen: { value: 0 }, uCollapse: { value: 0 } },
+      vertexShader: 'varying vec2 vUv; varying vec3 vW; void main(){ vUv = uv; vec4 w = modelMatrix*vec4(position,1.); vW = w.xyz; gl_Position = projectionMatrix*viewMatrix*w; }',
+      fragmentShader: `uniform float uTime; uniform float uOpen; varying vec2 vUv; varying vec3 vW;
+        float sdBox(vec2 p, vec2 b){ vec2 d = abs(p)-b; return length(max(d,0.)) + min(max(d.x,d.y),0.); }
+        void main(){
+          // folding geometric lattice, SDF-evaluated per fragment
+          vec2 p = vec2(vW.z * .12, vW.y * .35 + vW.x * .05);
+          float t = uTime * .6, acc = 0.;
+          for (int i = 0; i < 4; i++) {
+            p = abs(fract(p + vec2(t * .07, -t * .05)) - .5) * 1.6;
+            acc += .02 / (abs(sdBox(p, vec2(.18 + .05 * sin(t + float(i)), .12))) + .02);
+          }
+          vec3 c = mix(vec3(.85, .7, 1.), vec3(1.), .3) * acc * .35 + vec3(.55, .3, .9) * .25;
+          gl_FragColor = vec4(c, clamp(acc * .25 + .25, 0., .92) * uOpen);
+        }`,
+    });
+  }
+
+  /** Truth Ave: the fold from Task 8 (south mouth) to the north mouth, toward Home. Hidden until opened. */
+  _buildTruthAveCorridor() {
+    const a = this.latLonToMeters(TRUTH.lat1, TRUTH.lon), b = this.latLonToMeters(TRUTH.lat2, TRUTH.lon);
+    const length = Math.abs(b.z - a.z), midZ = (a.z + b.z) / 2, x = a.x;
+    const g = new THREE.Group(); g.visible = false;
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(TRUTH.width, length), this.mats.truthAveShader); floor.rotation.x = -Math.PI / 2; floor.position.set(x, 0.06, midZ); g.add(floor);
+    for (const off of [-5.2, 5.2]) {
+      const wall = new THREE.Mesh(new THREE.BoxGeometry(0.6, 8, length), this.mats.truthAveShader); wall.position.set(x + off, 4, midZ); g.add(wall);
+    }
+    // The two storefronts the fold tears open between.
+    const fronts = [];
+    for (const off of [-11, 11]) {
+      const s = new THREE.Mesh(new THREE.BoxGeometry(10, 8, 10), this.mats.brickBuilding); s.position.set(x + off, 4, a.z); this.worldGroup.add(s);
+      fronts.push({ minX: x + off - 5, maxX: x + off + 5, minZ: a.z - 5, maxZ: a.z + 5, maxY: 8, tag: 'TRUTH_STOREFRONT' });
+    }
+    fronts.forEach((c) => this.addCollider(c));
+    const arch = new THREE.Group();
+    const archMat = new THREE.MeshBasicMaterial({ color: 0xd8b4fe });
+    const l = new THREE.Mesh(new THREE.BoxGeometry(0.8, 7, 0.8), archMat); l.position.set(x - 4.4, 3.5, a.z);
+    const r = l.clone(); r.position.x = x + 4.4;
+    const top = new THREE.Mesh(new THREE.BoxGeometry(9.6, 0.8, 0.8), archMat); top.position.set(x, 7, a.z);
+    arch.add(l, r, top); g.add(arch);
+    const exit = arch.clone(); exit.position.z = b.z - a.z; g.add(exit);
+    const node = new THREE.Mesh(new THREE.OctahedronGeometry(1.1, 0), new THREE.MeshBasicMaterial({ color: 0xffffff, wireframe: true }));
+    const n9 = this._waypoints[8].worldPos; node.position.set(n9.x, 2.2, n9.z); g.add(node);
+    // Collapse shockwave (moves north behind the runner).
+    const wave = new THREE.Mesh(new THREE.PlaneGeometry(TRUTH.width + 1, 9), new THREE.MeshBasicMaterial({ color: 0xf3e8ff, transparent: true, opacity: 0.8, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, depthWrite: false }));
+    wave.position.set(x, 4.5, a.z + 2); wave.visible = false; g.add(wave);
+    this.worldGroup.add(g);
+    this.truthAve = {
+      group: g, node, wave, x, southZ: a.z, northZ: b.z, width: TRUTH.width, open: false,
+      walls: [-5.2, 5.2].map((off) => ({ minX: x + off - 0.5, maxX: x + off + 0.5, minZ: Math.min(a.z, b.z), maxZ: Math.max(a.z, b.z), maxY: 8, tag: 'TRUTH_AVE_WALL' })),
+    };
+  }
+
+  openTruthAve() {
+    const T = this.truthAve; if (!T || T.open) return [];
+    T.open = true; T.group.visible = true;
+    T.walls.forEach((c) => this.addCollider(c));
+    return T.walls;
+  }
+
+  /** Live OpenStreetMap buildings and streets across the mission corridor. */
+  async _streamLiveOpenStreetMapData() {
+    const bbox = '39.0880,-94.5640,39.1160,-94.5440';
+    const query = `[out:json][timeout:20][bbox:${bbox}];(way["building"];way["highway"~"residential|secondary|tertiary|primary|unclassified"];);out body;>;out skel qt;`;
+    const ctl = new AbortController();
+    const timer = setTimeout(() => ctl.abort(), 15000);
+    let data;
+    try {
+      const res = await fetch('https://overpass-api.de/api/interpreter', { method: 'POST', body: 'data=' + encodeURIComponent(query), headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, signal: ctl.signal });
+      if (!res.ok) throw new Error('Overpass HTTP ' + res.status);
+      data = await res.json();
+    } finally { clearTimeout(timer); }
+    const nodes = new Map();
+    for (const el of data.elements) if (el.type === 'node') nodes.set(el.id, el);
+    const bricks = new MergeBuilder(), stone = new MergeBuilder(), glass = new MergeBuilder();
+    let count = 0;
+    const cap = this.low ? 1400 : 3200;
+    for (const el of data.elements) {
+      if (el.type !== 'way' || !el.nodes || el.nodes.length < 2) continue;
+      const tags = el.tags || {};
+      if (tags.highway) {
+        if (/independence avenue|the paseo|prospect avenue|truman road|east 18th street|cliff drive/i.test(tags.name || '')) continue; // arterials already paved
+        for (let i = 0; i < el.nodes.length - 1; i++) {
+          const n1 = nodes.get(el.nodes[i]), n2 = nodes.get(el.nodes[i + 1]);
+          if (n1 && n2) { const p1 = this.latLonToMeters(n1.lat, n1.lon), p2 = this.latLonToMeters(n2.lat, n2.lon); this.addStreetSegment(tags.name || 'KC LOCAL STREET', p1.x, p1.z, p2.x, p2.z, 9); }
+        }
+      } else if (tags.building && count < cap) {
+        const pts = el.nodes.map((id) => nodes.get(id)).filter(Boolean).map((n) => this.latLonToMeters(n.lat, n.lon));
+        if (pts.length >= 3 && this._extrudeOSMBuilding(pts, tags, { bricks, stone, glass })) count++;
+      }
+    }
+    if (count < 20) throw new Error('OSM returned too few buildings (' + count + ')');
+    for (const [b, m] of [[bricks, this.mats.brickBuilding], [stone, this.mats.limestoneBuilding], [glass, this.mats.glassTower]]) { const mesh = b.build(m); if (mesh) this.worldGroup.add(mesh); }
+    this.osmCount = count;
+  }
+
+  _extrudeOSMBuilding(pts, tags, builders) {
+    let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
+    for (const p of pts) { minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x); minZ = Math.min(minZ, p.z); maxZ = Math.max(maxZ, p.z); }
+    if (maxX - minX < 2 || maxZ - minZ < 2 || maxX - minX > 300 || maxZ - minZ > 300) return false;
+    if (!this._clear(minX, maxX, minZ, maxZ) || this._onRoad(minX, maxX, minZ, maxZ)) return false;
+    const shape = new THREE.Shape();
+    pts.forEach((p, i) => (i ? shape.lineTo(p.x, -p.z) : shape.moveTo(p.x, -p.z)));
+    const levels = parseInt(tags['building:levels'], 10) || (tags.building === 'house' || tags.building === 'residential' ? 2 : 2 + Math.floor(Math.abs(minX + minZ) % 4));
+    const height = parseFloat(tags.height) || Math.max(5.5, levels * 3.8);
+    const geom = new THREE.ExtrudeGeometry(shape, { depth: height, bevelEnabled: false });
+    geom.rotateX(-Math.PI / 2);
+    (levels >= 6 ? builders.glass : levels % 2 === 0 ? builders.bricks : builders.stone).add(geom);
+    geom.dispose();
+    this.addCollider({ minX: minX - 0.35, maxX: maxX + 0.35, minZ: minZ - 0.35, maxZ: maxZ + 0.35, maxY: height, tag: tags.name || 'KCMO_STRUCTURE' });
+    return true;
+  }
+
+  /** High-density deterministic KCMO brick and limestone blocks (offline fallback), instanced. */
+  _buildDeterministicKCMOBlocks() {
+    const start = this.latLonToMeters(39.0880, -94.5600), end = this.latLonToMeters(39.1140, -94.5460);
+    const sets = { brick: [], stone: [], glass: [] };
+    for (let x = start.x; x <= end.x; x += 46) {
+      for (let z = end.z; z <= start.z; z += 46) {
+        const hash = Math.abs(Math.sin(x * 12.9898 + z * 78.233) * 43758.5453);
+        const w = 20 + (hash % 10), d = 20 + ((hash * 7) % 10), h = 7 + ((hash * 13) % 22);
+        const minX = x - w / 2, maxX = x + w / 2, minZ = z - d / 2, maxZ = z + d / 2;
+        if (!this._clear(minX, maxX, minZ, maxZ) || this._onRoad(minX, maxX, minZ, maxZ)) continue;
+        (h > 24 ? sets.glass : Math.floor(hash) % 2 === 0 ? sets.brick : sets.stone).push({ x, z, w, h, d });
+        this.addCollider({ minX: minX - 0.4, maxX: maxX + 0.4, minZ: minZ - 0.4, maxZ: maxZ + 0.4, maxY: h, tag: 'KCMO_BLOCK' });
+      }
+    }
+    const unit = new THREE.BoxGeometry(1, 1, 1); unit.translate(0, 0.5, 0);
+    const m = new THREE.Matrix4();
+    for (const [key, mat] of [['brick', this.mats.brickBuilding], ['stone', this.mats.limestoneBuilding], ['glass', this.mats.glassTower]]) {
+      const list = sets[key]; if (!list.length) continue;
+      const im = new THREE.InstancedMesh(unit, mat, list.length);
+      list.forEach((b, i) => { m.makeScale(b.w, b.h, b.d); m.setPosition(b.x, 0, b.z); im.setMatrixAt(i, m); });
+      im.instanceMatrix.needsUpdate = true; im.computeBoundingSphere();
+      this.worldGroup.add(im);
+    }
+  }
+
+  /** Nearest street (true point-to-segment distance) and live GPS for the HUD. */
+  getPlayerLocationTelemetry(px, pz) {
+    const gps = this.metersToLatLon(px, pz);
+    let best = Infinity, street = 'EAST SIDE GRID';
+    for (const r of this.roadSegments) {
+      const dx = r.x2 - r.x1, dz = r.z2 - r.z1, L2 = dx * dx + dz * dz || 1;
+      const t = Math.max(0, Math.min(1, ((px - r.x1) * dx + (pz - r.z1) * dz) / L2));
+      const d = Math.hypot(px - (r.x1 + dx * t), pz - (r.z1 + dz * t)) - (r.arterial ? 4 : 0);
+      if (d < best) { best = d; street = r.streetName; }
+    }
+    if (this.truthAve?.open && Math.abs(px - this.truthAve.x) < 6 && pz < this.truthAve.southZ && pz > this.truthAve.northZ) street = 'TRUTH AVE';
+    return { street: best < 40 ? street : 'EAST SIDE GRID', lat: gps.lat.toFixed(6), lon: gps.lon.toFixed(6), friction: this.weatherState.surfaceFriction };
+  }
+
+  /** Live Kansas City weather (Open-Meteo): rain → wet asphalt, day/night sky. */
+  async syncLiveKCMOWeather() {
+    const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 6000);
+    try {
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${KCMO_ORIGIN.lat}&longitude=${KCMO_ORIGIN.lon}&current=precipitation,rain,wind_speed_10m,is_day`;
+      const res = await fetch(url, { signal: ctl.signal });
+      if (!res.ok) throw new Error('Open-Meteo HTTP ' + res.status);
+      const cur = (await res.json()).current || {};
+      this.weatherState.isRaining = (cur.rain > 0 || cur.precipitation > 0);
+      this.weatherState.surfaceFriction = this.weatherState.isRaining ? 7.8 : 11.5;
+      this.weatherState.isDay = cur.is_day === 1;
+      this.weatherState.source = 'live';
+    } catch { this.weatherState.source = 'offline'; }
+    finally { clearTimeout(timer); }
+    return this.weatherState;
+  }
+}

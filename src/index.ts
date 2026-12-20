@@ -4,9 +4,10 @@ import {siteAssetPath,sitePagePolicy,assetCacheControl} from './site-assets.ts';
 import {readTenants,readTenantSecrets,tenantForHost,tenantObjectName,tenantOracleAccount} from './tenancy.ts';
 import {hostSelector} from './ezmerelda.ts';
 import {WorldHub} from './world.ts';
+import {TruthAveHub} from './truth-ave-hub.ts';
 import {ChessHall} from './chess.ts';
 type Env={OLLAMA?:Fetcher,OLLAMA_MODEL?:string,ASSETS:Fetcher,MACHINE:DurableObjectNamespace<Machine>,MODE:string,SAAS_REQUIRED?:string,TENANT_HOSTS?:string,TENANT_SECRETS?:string,ADMIN_API_KEY?:string,ORACLE_READ_KEY?:string,ORACLE_SIGNING_KEY?:string,ORACLE_PEER_WALLET_ADDRESS?:string};
-const ROUTES=new Set(['/health','/cabinet-settings','/progressive-display','/demo/session','/balance','/game-rules','/machine-math','/activity','/payouts','/fairness/commitment','/spin','/demo/deposit','/request-payout','/create-checkout-session','/webhook','/deposit','/live/payout','/api/oracle/events','/api/oracle/heartbeat','/api/admin/audit','/api/admin/sweep-rake','/api/admin/settings','/api/admin/status','/api/admin/fleet','/api/admin/fleet/enroll','/api/admin/fleet/command','/api/admin/fleet/report','/fleet/pair','/fleet/heartbeat','/api/stage/queue','/api/admin/stage/queue','/world/ws']);
+const ROUTES=new Set(['/health','/cabinet-settings','/progressive-display','/demo/session','/balance','/game-rules','/machine-math','/activity','/payouts','/fairness/commitment','/spin','/demo/deposit','/request-payout','/create-checkout-session','/webhook','/deposit','/live/payout','/api/oracle/events','/api/oracle/heartbeat','/api/admin/audit','/api/admin/sweep-rake','/api/admin/settings','/api/admin/status','/api/admin/fleet','/api/admin/fleet/enroll','/api/admin/fleet/command','/api/admin/fleet/report','/fleet/pair','/fleet/heartbeat','/api/stage/queue','/api/admin/stage/queue','/world/ws','/truth-ave/ws']);
 export class Machine extends DurableObject<Env>{
  core:MachineCore;
  store:{exec:(sql:string,...a:any[])=>any[],tx:<T>(fn:()=>T)=>T};
@@ -31,15 +32,20 @@ export class Machine extends DurableObject<Env>{
   if(this.host&&new URL(request.url).hostname!==this.host)return new Response('Unknown tenant',{status:421});
   // Oracle world presence: visitors see each other (WebSocket, hibernation API).
   if(new URL(request.url).pathname==='/world/ws')return this.world().accept(request);
+  // Truth Ave Relay live runner grid: its own socket tag, separate from the Oracle world.
+  if(new URL(request.url).pathname==='/truth-ave/ws')return this.truthAve().accept(request);
   const response=await this.core.fetch(request);
   if(this.core.pending()&&!await this.ctx.storage.getAlarm())await this.ctx.storage.setAlarm(Date.now()+5000);
   return response;
  }
  hub?:WorldHub;
  world(){return this.hub??=new WorldHub(this.ctx as any,new ChessHall(this.store));}
- async webSocketMessage(ws:WebSocket,message:string|ArrayBuffer){this.world().message(ws,message);}
- async webSocketClose(ws:WebSocket){this.world().close(ws);}
- async webSocketError(ws:WebSocket){this.world().close(ws);}
+ truthHub?:TruthAveHub;
+ truthAve(){return this.truthHub??=new TruthAveHub(this.ctx as any);}
+ isTruth(ws:WebSocket){try{return (ws as any).deserializeAttachment()?.hub==='truth'}catch{return false}}
+ async webSocketMessage(ws:WebSocket,message:string|ArrayBuffer){if(this.isTruth(ws))this.truthAve().message(ws,message);else this.world().message(ws,message);}
+ async webSocketClose(ws:WebSocket){if(this.isTruth(ws))this.truthAve().close(ws);else this.world().close(ws);}
+ async webSocketError(ws:WebSocket){if(this.isTruth(ws))this.truthAve().close(ws);else this.world().close(ws);}
  async alarm(){this.core.settleDue();if(this.core.pending())await this.ctx.storage.setAlarm(Date.now()+5000);}
 }
 export default {

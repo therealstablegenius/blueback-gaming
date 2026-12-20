@@ -3,7 +3,8 @@ export function siteAssetPath(path: string): string {
   const pages: Record<string,string> = {
     '/':'/index.html','/cabinet':'/cabinet.html','/room':'/room.html',
     '/admin':'/admin.html','/display':'/display.html','/pair':'/pair.html',
-    '/casino-floor/':'/casino-floor/index.html'
+    '/casino-floor/':'/casino-floor/index.html',
+    '/truth-ave':'/casino-floor/truth-ave.html','/casino-floor/truth-ave':'/casino-floor/truth-ave.html'
   };
   return Object.hasOwn(pages,path) ? pages[path] : path;
 }
@@ -12,6 +13,8 @@ const CABINET = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsa
 const SF_WORKER = "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; base-uri 'none'";
 export function sitePagePolicy(path: string): string | undefined {
   if(path==='/casino-floor/index.html')return FLOOR;
+  // Kansas City: Truth Ave Relay — same floor policy (OpenStreetMap + Open-Meteo over https, same-origin WebSocket).
+  if(path==='/casino-floor/truth-ave.html')return FLOOR;
   // Stockfish runs as a dedicated worker; workers take their own CSP and need WebAssembly compilation.
   if(path==='/casino-floor/stockfish-19-lite-single.js')return SF_WORKER;
   if(path==='/slots.html')return CABINET.replace('connect-src http: https:',"connect-src 'none'");
