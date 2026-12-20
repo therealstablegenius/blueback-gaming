@@ -243,3 +243,4 @@ Unit 03 per Howard's spec; it stays a recorded guardrail in
 - Monitor: deploy/smoke.mjs real-browser boot test (short URLs, styles applied, game starts, no page/asset errors) hourly + after deploys.
 - Truth Ave brand: /casino-floor/truthave.html standalone page; hallway TRUTH AVE door + 3D WORLDS cards; 3D world portal → brand page.
 - Tests: truth-ave 21; release 49; root 18; SaaS 5; AXIOM0 44/45 (pre-existing #35); demo SINGS/SILENT.
+- Hallway V2 art direction received (reference only, not for publishing): collections Ruby/Burgundy & gold, Emerald & gold, Sapphire & gold, Onyx & crystal, Emerald-Sapphire aurora, Ivory & gold; plus Howard's critique ZIP (100 presets in hallway-scenes.json). Queued after Phase 1 #1 (solo house AI in all 10 rooms) per Howard, 2026-12-20.

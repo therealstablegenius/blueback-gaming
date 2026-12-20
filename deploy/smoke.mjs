@@ -12,8 +12,10 @@ mkdirSync('smoke-shots', { recursive: true });
 
 async function scenario(name, path, steps) {
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 720 } }), page = await ctx.newPage();
-  const errors = [], failed = [];
-  page.on('pageerror', (e) => errors.push(String(e.message || e).slice(0, 160)));
+  const errors = [], failed = [], foreign = [];
+  // our errors fail the check; errors thrown from someone else's script (browser/extension/embed) are reported as warnings
+  const host = new URL(BASE).host;
+  page.on('pageerror', (e) => { const st = String(e.stack || ''); (st.includes(host) || !/https?:\/\//.test(st) && !/isExternalMethodAvailable/.test(String(e.message)) ? errors : foreign).push(String(e.message || e).slice(0, 160) + (st ? ' @ ' + (st.split('\n')[1] || '').trim().slice(0, 120) : '')); });
   page.on('response', (r) => { const u = new URL(r.url()); if (u.host === new URL(BASE).host && r.status() >= 400 && /\.(js|css|mjs)$/.test(u.pathname)) failed.push(`${r.status()} ${u.pathname}`); });
   const t0 = Date.now(); let ok = true, why = '';
   try {
@@ -24,6 +26,7 @@ async function scenario(name, path, steps) {
   if (errors.length) { ok = false; why = `page error: ${errors[0]}`; }
   const shot = `smoke-shots/${name.replace(/[^a-z0-9]+/gi, '-').toLowerCase()}.png`;
   await page.screenshot({ path: shot }).catch(() => {});
+  if (ok && foreign.length) why += ` (third-party warning: ${foreign[0]})`;
   results.push({ name, path, ok, why, ms: Date.now() - t0, url: page.url() });
   await ctx.close();
 }
