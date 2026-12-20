@@ -220,7 +220,7 @@ test('car radio only plays real YouTube links; traffic keeps right and the rail 
  assert.equal(Rd.youtubeList('https://youtube.com/playlist?list=RDEMcmqCHy0z18MfDQPGnmOuaw&playnext=1&si=x'), 'RDEMcmqCHy0z18MfDQPGnmOuaw');
  assert.equal(Rd.youtubeList('https://evil.example/playlist?list=RDEMcmqCHy0z18MfDQPGnmOuaw'), null);
  assert.equal(Rd.youtubeId('https://youtu.be/gY9wKHUYWgU?is=6WThcuFWi2BWHw9o'), 'gY9wKHUYWgU');
- const r = new Rd.CarRadio(null); assert.equal(r.setLinks(Rd.DEFAULT_CAR_RADIO), 3); assert.equal(r.sources.length, 3);
+ const r = new Rd.CarRadio(null); assert.equal(r.setLinks(Rd.DEFAULT_CAR_RADIO), 16); assert.equal(r.sources.length, 5);
  const atlas = readFileSync('axiom0-casino/floor/truth-ave-atlas.js', 'utf8');
  assert.match(atlas, /keepClear\.push\(\{ minX: RAIL\.x0, maxX: RAIL\.x1/);
  assert.match(atlas, /© OpenStreetMap contributors/);
@@ -256,4 +256,25 @@ test('stolen cars: drive forward, bounce off buildings, and parked cars stay cle
  assert.ok(car.z < -5, 'car actually drove');
  assert.ok(At.PARKED_SPOTS.length >= 6);
  assert.ok(At.PARKED_SPOTS.some(([x, z]) => x === 70 && z === 1722.5), '18th & Vine car moved out of the building');
+});
+
+test('standard PC movement: no catapult — walk/sprint settle to target speed, air speed never builds up, jump is 8.5 m/s', async () => {
+ const c = new C.AxiomHyperGeodesicCore({});
+ c.setPosition(0, 0);
+ for (let i = 0; i < 120; i++) c.step(1 / 60, {forward: 1, right: 0});
+ assert.ok(Math.abs(c.getHyperTelemetry().biometrics.speedMps - 7.5) < 0.3, 'walk 7.5');
+ for (let i = 0; i < 120; i++) c.step(1 / 60, {forward: 1, right: 0, sprint: true});
+ const sprint = c.getHyperTelemetry().biometrics.speedMps;
+ assert.ok(Math.abs(sprint - 13) < 0.4, 'sprint 13: ' + sprint);
+ // jump while sprinting and keep holding forward: speed must not climb past sprint (the old catapult)
+ c.step(1 / 60, {forward: 1, sprint: true, jumpPressed: true});
+ let peak = 0, maxV = 0;
+ for (let i = 0; i < 90; i++) { c.step(1 / 60, {forward: 1, sprint: true}); peak = Math.max(peak, c.y); maxV = Math.max(maxV, c.getHyperTelemetry().biometrics.speedMps); }
+ assert.ok(maxV <= sprint + 0.3, 'no air acceleration past sprint: ' + maxV);
+ assert.ok(Math.abs(peak - C.EYE - 8.5 * 8.5 / 48) < 0.25, 'jump apex ~1.5 m: ' + (peak - C.EYE));
+ // crouch walks at 4 m/s; sideways sprint is not allowed
+ for (let i = 0; i < 120; i++) c.step(1 / 60, {forward: 1, crouch: true});
+ assert.ok(Math.abs(c.getHyperTelemetry().biometrics.speedMps - 4) < 0.3, 'crouch 4');
+ for (let i = 0; i < 120; i++) c.step(1 / 60, {forward: 0, right: 1, sprint: true});
+ assert.ok(c.getHyperTelemetry().biometrics.speedMps < 7.8, 'strafe-sprint stays at walk speed');
 });

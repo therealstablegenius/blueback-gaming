@@ -196,3 +196,8 @@ Unit 03 per Howard's spec; it stays a recorded guardrail in
 
 ## 2026-12-19 — Car radio links
 - Howard's links are now the car-radio defaults: one track (gY9wKHUYWgU) and two YouTube Mixes (Rich The Factor, Fat Tone). The radio accepts playlists/Mixes and rotates sources car by car.
+
+## 2026-12-19 — Standard PC movement + car radio fix + KC playlist
+- Movement now uses Howard's StandardPCMovement tuning inside the existing collision engine: walk 7.5, sprint 13 (Shift + forward only), crouch 4 (C / Left Ctrl; crouch while sprinting = slide, no boost), jump 8.5, gravity 24, ground accel 14 with 35% air control. Catapult sources removed: uncapped air acceleration, grapple slingshot exit, vault hop, oversized wall-kick, Play-as-Howard 13 m/s jump. Arrow keys move too (except while the dish tuner is open).
+- Car radio rewritten: one persistent player created inside the START click (muted), proper YouTube iframe handshake before commands, loadPlaylist per car, volume by distance; if sound is still blocked (iPhone/iPad), the player card shows "TAP ▶ ONCE FOR MUSIC".
+- Radio defaults: Fat Tone, Tech N9ne, The Popper, Rich The Factor tracks + Tech N9ne 5816 Forest and Rich The Factor playlists + the two Mixes. (Fat Tone 103-track playlist link arrived truncated; not added.)

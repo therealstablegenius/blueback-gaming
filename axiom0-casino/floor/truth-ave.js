@@ -261,6 +261,7 @@ window.addEventListener('keydown', (e) => {
   else if (e.code === 'Escape' || e.code === 'KeyP') { if (!$('store-modal').classList.contains('hidden')) toggleStore(); else togglePause(); }
   if (state.paused) return;
   if (e.code === 'Space') { jumpEdge = true; e.preventDefault(); }
+  if (e.code.startsWith('Arrow') && state.phase === 'running') e.preventDefault(); // arrows move, never scroll
   if (e.code === 'KeyF') fireDecoy();
   if (e.code === 'KeyG') fireJammer();
   if (e.code === 'KeyR') armory.reload();
@@ -613,19 +614,20 @@ $('btn-clip').addEventListener('click', () => {
    7. RUN LIFECYCLE
    ========================================================================== */
 const CHAR_SPECS = {
-  marcus: { sprintSpeed: 10.4 * 1.2, cornerBreak: true, jumpImpulse: 6.9 },
-  elena: { sprintSpeed: 10.0, jumpImpulse: 6.6 },
-  devon: { sprintSpeed: 10.4, jumpImpulse: 7.0 },
-  tasha: { sprintSpeed: 10.2, staminaMax: 140, tetherResist: 0.4 },
+  // Standard PC base: walk 7.5, sprint 13, jump 8.5 — each runner keeps a small edge
+  marcus: { sprintSpeed: 14.5, cornerBreak: true, jumpImpulse: 8.6 },
+  elena: { sprintSpeed: 12.6, jumpImpulse: 8.3 },
+  devon: { sprintSpeed: 13.0, jumpImpulse: 8.8 },
+  tasha: { sprintSpeed: 12.8, staminaMax: 140, tetherResist: 0.4 },
 };
 function radarRange() { return state.character === 'devon' ? 70 : 45; }
 
 function startRun(mode = 'runner') {
   if (mode !== 'howard') mode = 'runner';
-  audio.init();
+  audio.init(); radio.warmUp(); // inside the START click: the browser lets this player make sound later
   window.speechSynthesis?.cancel();
   const spec = CHAR_SPECS[state.character];
-  core = new AxiomHyperGeodesicCore(mode === 'howard' ? { walkSpeed: 6.5, sprintSpeed: 13.8, jumpImpulse: 13, staminaMax: 160 } : spec);
+  core = new AxiomHyperGeodesicCore(mode === 'howard' ? { walkSpeed: 8.0, sprintSpeed: 15.0, jumpImpulse: 9.5, staminaMax: 160 } : spec);
   core.tetherRate = 3.0;
   core.indexWorldColliders(atlas.colliders);
   if (transit) core.dynamic = transit.colliders;
@@ -1252,7 +1254,8 @@ function animate() {
     const near = traffic.update(dt, px, pz, threat);
     if (live) core.dynamic = (transit ? transit.colliders.concat(near) : near).concat(vehicles ? vehicles.colliders() : []);
     radio.update(dt, traffic.nearestRadio(px, pz), audio.muted || state.paused || state.phase !== 'running');
-    $('car-radio').classList.toggle('on', !!radio.frame && radio.vol > 4);
+    $('car-radio').classList.toggle('on', radio.visible);
+    $('car-radio').classList.toggle('tap', radio.blocked && radio.on);
   }
   if (atlas.fountainWater) atlas.fountainWater.material.emissiveIntensity = 0.5 + Math.sin(t * 2) * 0.15;
 
@@ -1269,8 +1272,9 @@ function animate() {
   } else if (state.phase === 'running' && !state.paused && core) {
     state.runTime += dt;
     core.yaw = yaw; core.pitch = pitch;
-    const forward = touchInput.active ? touchInput.y : (keys.KeyW ? 1 : 0) - (keys.KeyS ? 1 : 0);
-    const right = touchInput.active ? touchInput.x : (keys.KeyD ? 1 : 0) - (keys.KeyA ? 1 : 0);
+    const arrows = !state.tunerOpen; // arrow keys tune the dish while the tuner is open
+    const forward = touchInput.active ? touchInput.y : (keys.KeyW || (arrows && keys.ArrowUp) ? 1 : 0) - (keys.KeyS || (arrows && keys.ArrowDown) ? 1 : 0);
+    const right = touchInput.active ? touchInput.x : (keys.KeyD || (arrows && keys.ArrowRight) ? 1 : 0) - (keys.KeyA || (arrows && keys.ArrowLeft) ? 1 : 0);
     const driving = vehicles && vehicles.driving;
     if (driving) {
       const T = atlas.truthAve, extra = T.open ? [{ minX: T.x - 5.6, maxX: T.x + 5.6, minZ: T.northZ - 2, maxZ: T.southZ + 2, maxY: 8 }] : [];
@@ -1285,7 +1289,7 @@ function animate() {
       forward, right,
       sprint: !!(keys.ShiftLeft || keys.ShiftRight) || touchInput.sprint,
       jumpPressed: jumpEdge, jumpHeld: !!keys.Space,
-      slide: !!keys.KeyC, grappleHeld: grappleMouse || !!keys.KeyQ || touchInput.grapple,
+      crouch: !!(keys.KeyC || keys.ControlLeft), slide: false, grappleHeld: grappleMouse || !!keys.KeyQ || touchInput.grapple,
     }, pursuer());
     jumpEdge = false;
     const pose = tel.pose;

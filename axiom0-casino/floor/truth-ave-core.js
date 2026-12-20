@@ -156,13 +156,17 @@ export class AxiomHyperGeodesicCore {
     this.vel = { x: 0n, y: 0n, z: 0n };
     this.geo = makeGeodesic();
 
-    this.walkSpeed = spec.walkSpeed || 5.0;
-    this.sprintSpeed = spec.sprintSpeed || 10.4;
+    // Standard PC FPS tuning (Howard's StandardPCMovement): no catapult — speed always settles to a target, in the air too.
+    this.walkSpeed = spec.walkSpeed || 7.5;      // m/s
+    this.sprintSpeed = spec.sprintSpeed || 13.0; // m/s (Left Shift, moving forward)
+    this.crouchSpeed = spec.crouchSpeed || 4.0;  // m/s (C / Left Ctrl)
     this.sprintMult = 1.0;                // store upgrades (Kinetic Carbon Runners)
-    this.jumpImpulse = spec.jumpImpulse || 6.8;
-    this.baseGravity = 19.62;
-    this.asphaltFriction = 11.5;          // 7.8 on wet KC asphalt
-    this.groundAccel = spec.cornerBreak ? 96.0 : 72.0; // Marcus: Corner Break keeps momentum through 90° cuts
+    this.jumpImpulse = spec.jumpImpulse || 8.5;  // m/s upward
+    this.baseGravity = 24.0;              // m/s²
+    this.asphaltFriction = 11.5;          // (slide drag only)
+    this.groundAccel = spec.cornerBreak ? 18.0 : 14.0; // snappy PC response; Marcus: Corner Break turns sharper
+    this.airControl = 0.35;               // mid-air steering ratio
+    this.crouchEye = 1.05; this.crouching = false;
     this.staminaMax = spec.staminaMax || 100;
     this.staminaRegenMult = 1.0;
     this.tetherResist = spec.tetherResist || 0;
@@ -241,7 +245,7 @@ export class AxiomHyperGeodesicCore {
     if (!this.grappleActive) return;
     this.grappleActive = false;
     const vy = Q64.toFloat(this.vel.y);
-    if (vy > 1.0) this.vel.y = Q64.fromFloat(vy + 2.8); // slingshot exit
+    if (vy > 1.0) this.vel.y = Q64.fromFloat(vy); // let go and fall naturally (no slingshot boost)
   }
 
   /** frameDt seconds; input {forward,right,sprint,jumpPressed,jumpHeld,slide,grappleHeld}; howardState {pos,vel,kelvin,active} */
@@ -306,7 +310,8 @@ export class AxiomHyperGeodesicCore {
     if (wishLen > 1e-5) { wishX /= wishLen; wishZ /= wishLen; }
 
     // 4. Biometric stamina curve
-    const sprinting = !!input.sprint && wishLen > 0.1 && this.stamina > 2 && this.slideTime <= 0;
+    const crouchHeld = !!(input.crouch || input.slide);
+    const sprinting = !!input.sprint && (input.forward || 0) > 0.1 && !crouchHeld && this.stamina > 2 && this.slideTime <= 0;
     if (sprinting || this.wallRunning) {
       const burn = (this.wallRunning ? 12.0 : 16.0) * (1 - this.adrenaline * 0.35) * (100 / this.staminaMax);
       this.stamina = Math.max(0, this.stamina - burn * this.staminaMax / 100 * dt);
@@ -321,13 +326,13 @@ export class AxiomHyperGeodesicCore {
     if (!this.grounded && !this.grappleActive && this.wallCooldown <= 0 && wishLen > 0.2 && this.stamina > 5 && this.wallTimer < this.maxWallRunTime) {
       const wall = this._findWallNormal(px, pz, py, nearby);
       if (wall && Math.hypot(vx, vz) > 5.0) {
-        if (!this.wallRunning) { this.wallRunning = true; vy = Math.max(vy, 2.5); }
+        if (!this.wallRunning) { this.wallRunning = true; vy = Math.max(vy, 0.5); }
         this.wallNormal = wall.normal; this.wallTimer += dt;
         this.wallSide = (wall.normal.x * cosY + wall.normal.z * -sinY) < 0 ? 1 : -1;
         const vn = vx * wall.normal.x + vz * wall.normal.z;
         vx -= wall.normal.x * vn; vz -= wall.normal.z * vn;
         vx += wishX * 38 * dt; vz += wishZ * 38 * dt;
-        const cap = this.sprintSpeed * this.sprintMult * 1.15 * (1 - this.howardShear * 0.5), s = Math.hypot(vx, vz);
+        const cap = this.sprintSpeed * this.sprintMult * (1 - this.howardShear * 0.5), s = Math.hypot(vx, vz);
         if (s > cap) { vx = vx / s * cap; vz = vz / s * cap; }
         vy -= this.baseGravity * (0.28 + (this.wallTimer / this.maxWallRunTime) * 0.45) * dt;
       } else this.wallRunning = false;
@@ -352,20 +357,21 @@ export class AxiomHyperGeodesicCore {
     // 7. Ground / slide / air
     if (!this.wallRunning && !this.grappleActive) {
       const horiz = Math.hypot(vx, vz);
-      if (input.slide && this.grounded && horiz > 6.2 && this.slideTime <= 0 && this.stamina >= 10) {
-        this.slideTime = 0.68; this.stamina -= 10; vx += wishX * 3.8; vz += wishZ * 3.8;
+      // crouch while sprinting = slide (no speed boost); otherwise crouch-walk
+      if (crouchHeld && !this.crouching && this.grounded && horiz > 9.5 && this.slideTime <= 0 && this.stamina >= 10) {
+        this.slideTime = 0.6; this.stamina -= 10;
       }
+      this.crouching = crouchHeld;
       if (this.slideTime > 0) {
         this.slideTime -= dt;
         const drag = Math.exp(-1.75 * dt);
         vx = vx * drag + wishX * 10 * dt; vz = vz * drag + wishZ * 10 * dt;
-      } else if (this.grounded) {
-        const drag = Math.exp(-this.asphaltFriction * dt);
-        vx = vx * drag + wishX * this.groundAccel * dt; vz = vz * drag + wishZ * this.groundAccel * dt;
-        const cap = (sprinting ? this.sprintSpeed * this.sprintMult : this.walkSpeed) * (1 + this.adrenaline * 0.14) * (1 - this.howardShear);
-        const s = Math.hypot(vx, vz);
-        if (s > cap) { vx = vx / s * cap; vz = vz / s * cap; }
-      } else { vx += wishX * 22 * dt; vz += wishZ * 22 * dt; }
+      } else {
+        // Standard PC: velocity eases toward wishDir × target speed; air control is 35% of ground accel.
+        const target = (crouchHeld ? this.crouchSpeed : sprinting ? this.sprintSpeed * this.sprintMult : this.walkSpeed) * (1 + this.adrenaline * 0.14) * (1 - this.howardShear);
+        const k = Math.min(1, (this.grounded ? this.groundAccel : this.groundAccel * this.airControl) * dt);
+        vx += (wishX * target - vx) * k; vz += (wishZ * target - vz) * k;
+      }
       vy -= this.baseGravity * dt;
     }
     // Kerr frame drag
@@ -374,8 +380,8 @@ export class AxiomHyperGeodesicCore {
     // 8. Jump and wall-kick
     if (this.jumpBuffer > 0) {
       if (this.wallRunning) {
-        vx += this.wallNormal.x * 8.4 + wishX * 2.5; vz += this.wallNormal.z * 8.4 + wishZ * 2.5;
-        vy = this.jumpImpulse * 1.15; this.wallRunning = false; this.wallCooldown = 0.28; this.jumpBuffer = 0;
+        vx += this.wallNormal.x * 5.0 + wishX * 1.5; vz += this.wallNormal.z * 5.0 + wishZ * 1.5;
+        vy = this.jumpImpulse; this.wallRunning = false; this.wallCooldown = 0.28; this.jumpBuffer = 0;
       } else if (this.coyoteTime > 0) {
         vy = this.jumpImpulse * (1 - this.howardShear * 0.25);
         this.grounded = false; this.coyoteTime = 0; this.jumpBuffer = 0; this.slideTime = 0;
@@ -397,12 +403,12 @@ export class AxiomHyperGeodesicCore {
     let fx = px;
     const hx2 = this._hitsHorizontal(nx, pz, ny, nearby);
     if (!hx2) fx = nx;
-    else if (hx2.maxY + EYE - ny <= 1.25 && this.vaultCooldown <= 0 && wishLen > 0.2) { ny = hx2.maxY + EYE; vy = 3.0; this.vaultCooldown = 0.45; fx = nx; }
+    else if (hx2.maxY + EYE - ny <= 1.25 && this.vaultCooldown <= 0 && wishLen > 0.2) { ny = hx2.maxY + EYE; vy = 0; this.vaultCooldown = 0.45; fx = nx; }
     else vx = 0;
     let fz = pz;
     const hz2 = this._hitsHorizontal(fx, nz, ny, nearby);
     if (!hz2) fz = nz;
-    else if (hz2.maxY + EYE - ny <= 1.25 && this.vaultCooldown <= 0 && wishLen > 0.2) { ny = hz2.maxY + EYE; vy = 3.0; this.vaultCooldown = 0.45; fz = nz; }
+    else if (hz2.maxY + EYE - ny <= 1.25 && this.vaultCooldown <= 0 && wishLen > 0.2) { ny = hz2.maxY + EYE; vy = 0; this.vaultCooldown = 0.45; fz = nz; }
     else vz = 0;
     if (!onRoof) {
       if (ny <= EYE) {
@@ -421,7 +427,7 @@ export class AxiomHyperGeodesicCore {
     this.vel.x = Q64.fromFloat(vx); this.vel.y = Q64.fromFloat(vy); this.vel.z = Q64.fromFloat(vz);
 
     // 10. Inertial camera: eye height, stride bob, bank roll
-    this.eyeHeight += ((this.slideTime > 0 ? 0.90 : EYE) - this.eyeHeight) * 15 * dt;
+    this.eyeHeight += ((this.slideTime > 0 ? 0.90 : this.crouching && this.grounded ? this.crouchEye : EYE) - this.eyeHeight) * 15 * dt;
     const speed = Math.hypot(vx, vz);
     if (this.grounded && speed > 0.5 && this.slideTime <= 0) this.stridePhase += speed * 1.45 * dt;
     const targetRoll = this.wallRunning ? this.wallSide * 0.25 : (this.slideTime > 0 ? 0.07 : -(input.right || 0) * 0.03);
