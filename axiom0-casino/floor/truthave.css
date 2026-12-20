@@ -49,11 +49,21 @@ h1, h2, h3, .ta-logo, .ta-cta, .ta-ghost, .ta-kicker { font-family: 'Arial Black
 .ta-card h3, .ta-feature h3 { color: var(--gold); font-size: 16px; margin-bottom: 8px; letter-spacing: .1em; text-transform: uppercase; }
 .ta-card p, .ta-feature p { color: #bdb6cc; font-size: 15px; }
 .ta-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.ta-districts { text-align: center; }
+.ta-districts-note { color: var(--mute); max-width: 680px; margin: 0 auto 34px; }
+.ta-district-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; max-width: 1180px; margin: 0 auto; text-align: left; }
+.ta-district { position: relative; margin: 0; overflow: hidden; border-radius: 6px; border: 1px solid rgba(245, 185, 66, .22); background: #0b0814; }
+.ta-district img { display: block; width: 100%; height: auto; aspect-ratio: 405 / 400; object-fit: cover; transition: transform .6s ease; }
+.ta-district:hover img { transform: scale(1.05); }
+.ta-district figcaption { position: absolute; inset: auto 0 0 0; padding: 40px 16px 14px; background: linear-gradient(180deg, transparent, rgba(7, 5, 12, .92)); }
+.ta-district figcaption b { display: block; color: var(--gold); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; }
+.ta-district figcaption span { color: #d6d0e4; font-size: 14px; }
 .ta-final { text-align: center; padding: 110px 20px 80px; background: radial-gradient(50% 70% at 50% 100%, rgba(245, 185, 66, .12), transparent 70%); }
 .ta-final h2 { font-size: clamp(30px, 5vw, 56px); color: #fff; margin-bottom: 26px; }
 @media (max-width: 860px) {
   .ta-nav nav a:not(.ta-cta) { display: none; }
   .ta-strip { grid-template-columns: repeat(2, 1fr); } .ta-strip div:nth-child(2) { border-right: 0; }
+  .ta-district-grid { grid-template-columns: 1fr 1fr; }
   .ta-split, .ta-cards, .ta-grid { grid-template-columns: 1fr; } .ta-split.reverse .ta-shot { order: 0; }
   .ta-hero { min-height: 86vh; }
 }

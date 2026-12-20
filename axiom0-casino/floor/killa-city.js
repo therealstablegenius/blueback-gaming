@@ -18,6 +18,7 @@ import { TacticalSystem, TACTICAL_CATALOG, TACTICAL_ORDER } from './truth-ave-ta
 import { AxiomAudioSystem } from './truth-ave-audio.js';
 import { LocalDeck } from './truth-ave-radio.js';
 import { RUNNERS, buildHuman, buildHoward, animateHuman } from './truth-ave-humans.js';
+import { pbr, skylineLandmark } from './kc-kit.js';
 import { loadSettings, applySubtitles, installRemap, GamepadInput, renderSettings, diff } from './game-input.js';
 
 const $ = (id) => document.getElementById(id);
@@ -169,6 +170,15 @@ function buildArena() {
   });
   scene.add(new THREE.HemisphereLight(0x5a6a9a, 0x0b0b10, 0.55));
   const moon = new THREE.DirectionalLight(0x8fa8ff, 0.5); moon.position.set(-30, 60, 20); scene.add(moon);
+  // Truth Ave v2 kit: photoreal surfaces stream in over the painted ones (the arena plays the same if they don't),
+  // and Kansas City City Hall stands over the north wall, out past the fold. Scenery only — no colliders.
+  if (!LOW) {
+    pbr(ground.material, 'wet_asphalt', [S / 4, S / 4], { keepMap: true, keepRoughness: true, metalness: 0.12, normal: 0.8 });
+    pbr(coverMat, 'industrial_concrete', [2, 1], { tint: 0x9aa0a8, metalness: 0.2 });
+    pbr(wallMat, 'dark_brick', [(2 * H + 8) / 2, 4], { tint: 0x8a8e98, metalness: 0.1 });
+  }
+  skylineLandmark(scene, 'kcmo_city_hall', { x: 14, z: -H - 230, rotY: 0.3, maxDist: 2000, haze: [0.08, 0.3], flood: 0xffc27a })
+    .then((sky) => { if (sky) { sky.tick({ position: new THREE.Vector3(0, 1.7, 0) }, scene.fog.color, 0.3); window.__kcSkyline = true; } });
   return colliders;
 }
 /* The Truth Ave fold: a light column that turns gold when unlocked and green while you hold it. */

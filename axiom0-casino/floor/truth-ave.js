@@ -37,6 +37,7 @@ import { AXIOM_ARMORY_CATALOG, AxiomArmorySystem, SHIELD_KNOCKBACK, SHIELD_STUN 
 import { AxiomNetClient } from './truth-ave-net.js';
 import { TransitSystem } from './truth-ave-transit.js';
 import { ClipRecorder, ClipPlayer, pickMime } from './truth-ave-clip.js';
+import { skylineLandmark } from './kc-kit.js';
 
 const $ = (id) => document.getElementById(id);
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -120,6 +121,10 @@ const singularity = new THREE.PointLight(0xd8b4fe, 0, 260, 1.2); scene.add(singu
    ========================================================================== */
 const audio = new AxiomAudioSystem();
 const atlas = new KCMOStreetAtlasEngine(scene, { low: LOW });
+// Truth Ave v2 kit: Kansas City City Hall on the western skyline, at its real bearing (414 E 12th St), held on the
+// horizon past 1.3 km. Scenery only — no collider, never blocks the run if it fails to load.
+let kcSkyline = null;
+{ const ch = atlas.latLonToMeters(39.0997, -94.5786); skylineLandmark(scene, 'kcmo_city_hall', { x: ch.x, z: ch.z, rotY: 0.2, maxDist: 1300, flood: 0xffc27a }).then((s) => { kcSkyline = s; }); }
 const armory = new AxiomArmorySystem(scene, camera);
 armory.reserve = (save.armory.ammo ||= {});
 let toastTimer = 0;
@@ -1890,6 +1895,7 @@ function animate() {
   }
   if (state.phase !== 'running') uvAmt = 0;
   scene.fog.color.copy(cityLook.frame(camera, uvAmt));
+  if (kcSkyline) kcSkyline.tick(camera, scene.fog.color, 1 - WINDOW_LIGHTS.value * 0.8);
   draw();
 }
 
@@ -1974,4 +1980,4 @@ boot().catch((err) => {
 });
 
 // Exposed for tests and the console.
-window.TruthAve = { get police() { return police; }, wpPos, hasLineOfSight, findItem, buyTactical, openGunsmith, closeGunsmith, streetBlocked, onCrewDown, useTactical, get tactical() { return tactical; }, get combat() { return combat; }, get vehicles() { return vehicles; }, hurt, toggleCar, addAmmo, get traffic() { return traffic; }, radio, cityLook, applyLight, get composer() { return composer; }, state, howard, clip, rivals, sentinels, get transit() { return transit; }, get clipPlayer() { return clipPlayer; }, TASKS, STORE_CATALOG, armory, net, AXIOM_ARMORY_CATALOG, buyArmory, equipWeapon, throwThumper, useCloak, get core() { return core; }, atlas, scene, camera, save, completeTask, triggerEnding, startRun, resetToIntro, renderer };
+window.TruthAve = { get skyline() { return kcSkyline; }, look(y, p) { yaw = y; pitch = p; }, get police() { return police; }, wpPos, hasLineOfSight, findItem, buyTactical, openGunsmith, closeGunsmith, streetBlocked, onCrewDown, useTactical, get tactical() { return tactical; }, get combat() { return combat; }, get vehicles() { return vehicles; }, hurt, toggleCar, addAmmo, get traffic() { return traffic; }, radio, cityLook, applyLight, get composer() { return composer; }, state, howard, clip, rivals, sentinels, get transit() { return transit; }, get clipPlayer() { return clipPlayer; }, TASKS, STORE_CATALOG, armory, net, AXIOM_ARMORY_CATALOG, buyArmory, equipWeapon, throwThumper, useCloak, get core() { return core; }, atlas, scene, camera, save, completeTask, triggerEnding, startRun, resetToIntro, renderer };

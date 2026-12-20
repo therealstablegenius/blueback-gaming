@@ -393,3 +393,17 @@ test('Hallway V2: flagship + 100 interchangeable scenes, five themed doors, door
  for (const id of css.match(/hall\/(BBH-\d{3})\.webp/g) || []) assert.ok(fs.existsSync('axiom0-casino/floor/' + id), id);
  assert.match(html, /<script src="hall-v2\.js"><\/script>/); assert.ok(!/\sstyle="/.test(html.slice(html.indexOf('id="hallway"'), html.indexOf('id="hallway"') + 6000)), 'no inline styles under the floor CSP');
 });
+test('Truth Ave v2 kit: City Hall skyline + PBR materials ship as scenery only; Howard keeps his procedural face and mole', async () => {
+ const fs = await import('node:fs'), kc = 'axiom0-casino/floor/kc3d';
+ assert.ok(fs.statSync(kc + '/kcmo_city_hall.glb').size > 100000);
+ for (const m of ['wet_asphalt', 'brick_red', 'dark_brick', 'limestone', 'dark_metal', 'industrial_concrete']) for (const t of ['basecolor', 'normal', 'orm']) assert.ok(fs.statSync(`${kc}/${m}_${t}.webp`).size > 1000, m + t);
+ assert.ok(!fs.existsSync(kc + '/howard_rice.glb'), 'the kit avatar (no modeled mole) is not shipped');
+ const humans = fs.readFileSync('axiom0-casino/floor/truth-ave-humans.js', 'utf8'); assert.match(humans, /howard-mole/); assert.doesNotMatch(humans, /howard_rice\.glb/);
+ const kit = fs.readFileSync('axiom0-casino/floor/kc-kit.js', 'utf8'); assert.doesNotMatch(kit, /colliders\.push|addCollider/);
+ const build = fs.readFileSync('deploy/build-casino.mjs', 'utf8'); assert.match(build, /'kc-kit\.js'/); assert.match(build, /join\(floor,'kc3d'\)/); assert.match(build, /'gltf\.js'|gltf/);
+ const ta = fs.readFileSync('axiom0-casino/floor/truth-ave.js', 'utf8'), arena = fs.readFileSync('axiom0-casino/floor/killa-city.js', 'utf8');
+ assert.match(ta, /skylineLandmark\(scene, 'kcmo_city_hall'/); assert.match(arena, /skylineLandmark\(scene, 'kcmo_city_hall'/); assert.match(arena, /pbr\(wallMat, 'dark_brick'/);
+ const page = fs.readFileSync('axiom0-casino/floor/truthave.html', 'utf8');
+ for (let i = 1; i <= 9; i++) { assert.match(page, new RegExp(`truthave-d${i}\\.webp`)); assert.ok(fs.statSync(`axiom0-casino/floor/truthave-d${i}.webp`).size > 10000); assert.match(build, new RegExp(`'truthave-d${i}\\.webp'`)); }
+ assert.doesNotMatch(page, /\sstyle="/);
+});

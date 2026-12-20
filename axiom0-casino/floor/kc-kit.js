@@ -1,0 +1,94 @@
+/**
+ * Truth Ave v2 kit — shared loaders for the photoreal pack (kc3d/).
+ *  - pbr(material, id, repeat): streams basecolor / normal / ORM (R AO, G roughness, B metallic) onto an
+ *    existing MeshStandardMaterial. The material renders with its old look until the textures arrive, and
+ *    keeps it if they never do.
+ *  - landmark(file): loads a civic landmark GLB (Kansas City City Hall, the skyline sculpture) once and
+ *    returns a fresh clone per call, or null when it can't be loaded.
+ * Everything here is scenery: no colliders, no gameplay state, nothing that can stop a game from starting.
+ */
+import * as THREE from './three.module.js';
+
+export const KIT_MATERIALS = Object.freeze({
+  wet_asphalt: { tile: 4 }, brick_red: { tile: 2 }, dark_brick: { tile: 2 }, limestone: { tile: 2 },
+  dark_metal: { tile: 1 }, industrial_concrete: { tile: 2 },
+});
+
+const loader = new THREE.TextureLoader();
+const cache = new Map();
+function tex(id, kind, srgb) {
+  const key = id + '_' + kind;
+  if (!cache.has(key)) cache.set(key, new Promise((res) => loader.load('kc3d/' + key + '.webp', (t) => {
+    t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; res(t);
+  }, undefined, () => res(null))));
+  return cache.get(key);
+}
+
+/** Apply kit material `id` to `mat`. repeat = [u, v] tiles across the surface. opts.keepMap keeps the current map
+ * (painted lane lines etc.) and only adds surface detail (normal + ORM). Returns a promise of true/false. */
+export async function pbr(mat, id, repeat = [1, 1], opts = {}) {
+  if (!KIT_MATERIALS[id] || !mat) return false;
+  try {
+    const [base, normal, orm] = await Promise.all([opts.keepMap ? null : tex(id, 'basecolor', true), tex(id, 'normal', false), tex(id, 'orm', false)]);
+    if (!normal || !orm || (!opts.keepMap && !base)) return false;
+    const rep = (t) => { const c = t.clone(); c.repeat.set(repeat[0], repeat[1]); c.needsUpdate = true; return c; };
+    if (base) { mat.map = rep(base); if (opts.tint !== undefined) mat.color.set(opts.tint); else mat.color.set(0xffffff); }
+    mat.normalMap = rep(normal); mat.normalScale.set(opts.normal ?? 1, opts.normal ?? 1);
+    if (!opts.keepRoughness) { mat.roughnessMap = rep(orm); mat.roughness = 1; }
+    mat.metalnessMap = rep(orm); mat.metalness = opts.metalness ?? 1;
+    mat.aoMap = rep(orm); mat.aoMapIntensity = opts.ao ?? 0.8;
+    mat.needsUpdate = true;
+    return true;
+  } catch { return false; }
+}
+
+const landmarks = new Map();
+let gltfMod = null;
+/** A fresh clone of a civic landmark GLB (meters, Y-up, origin at its base), or null. */
+export async function landmark(file) {
+  try {
+    if (!landmarks.has(file)) {
+      gltfMod = gltfMod || import('./gltf.js');
+      landmarks.set(file, gltfMod.then(({ GLTFLoader }) => new GLTFLoader().loadAsync('kc3d/' + file + '.glb')).catch(() => null));
+    }
+    const g = await landmarks.get(file);
+    if (!g) return null;
+    const m = g.scene.clone(true); m.name = 'kc-landmark-' + file;
+    m.traverse((o) => { if (o.isMesh) { o.castShadow = false; o.receiveShadow = false; o.matrixAutoUpdate = false; o.updateMatrix(); } });
+    return m;
+  } catch { return null; }
+}
+
+/**
+ * A skyline landmark: a far-off building at a true bearing that stays on the horizon. It ignores scene fog (which
+ * would swallow anything past a few hundred meters) and instead fades toward the fog colour by distance, so it
+ * reads as atmosphere. Past `maxDist` it is drawn at maxDist and scaled down by the same ratio — same bearing, same
+ * apparent size, never clipped by the far plane. Scenery only: no colliders.
+ * opts: { x, z, rotY, maxDist = 1300, haze = [min, max], flood: 0xRRGGBB night floodlighting (scaled by 1 - light) }
+ * Returns { group, tick(camera, fogColor, light) } or null if the model can't load.
+ */
+export async function skylineLandmark(scene, file, opts = {}) {
+  const model = await landmark(file);
+  if (!model) return null;
+  const group = new THREE.Group(); group.name = 'kc-skyline-' + file; group.add(model);
+  model.rotation.y = opts.rotY || 0; model.matrixAutoUpdate = true;
+  const mats = [];
+  model.traverse((o) => {
+    if (!o.isMesh) return;
+    const list = Array.isArray(o.material) ? o.material : [o.material];
+    const fresh = list.map((m) => { const c = m.clone(); c.fog = false; if (opts.flood && c.map) c.emissiveMap = c.map; mats.push({ m: c, base: c.color.clone() }); return c; });
+    o.material = Array.isArray(o.material) ? fresh : fresh[0];
+  });
+  scene.add(group);
+  const flood = opts.flood !== undefined ? new THREE.Color(opts.flood) : null, tmp = new THREE.Color();
+  const maxDist = opts.maxDist || 1300, haze = opts.haze || [0.35, 0.8], at = new THREE.Vector3(opts.x || 0, 0, opts.z || 0);
+  const tick = (camera, fogColor, light = 1) => {
+    const dx = at.x - camera.position.x, dz = at.z - camera.position.z, d = Math.hypot(dx, dz) || 1;
+    const k = d > maxDist ? maxDist / d : 1;
+    group.position.set(camera.position.x + dx * k, camera.position.y * (1 - k), camera.position.z + dz * k);
+    group.scale.setScalar(k);
+    const h = Math.min(haze[1], haze[0] + d / 5000), lit = 0.18 + 0.82 * Math.max(0, Math.min(1, light));
+    for (const { m, base } of mats) { m.color.copy(base).multiplyScalar((1 - h) * lit); m.emissive.setRGB(0, 0, 0); if (fogColor) m.emissive.copy(fogColor).multiplyScalar(h); if (flood) m.emissive.add(tmp.copy(flood).multiplyScalar(1 - lit)); }
+  };
+  return { group, tick };
+}
