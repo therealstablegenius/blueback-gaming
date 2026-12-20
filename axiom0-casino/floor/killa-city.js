@@ -18,7 +18,7 @@ import { TacticalSystem, TACTICAL_CATALOG, TACTICAL_ORDER } from './truth-ave-ta
 import { AxiomAudioSystem } from './truth-ave-audio.js';
 import { LocalDeck } from './truth-ave-radio.js';
 import { RUNNERS, buildHuman, buildHoward, animateHuman } from './truth-ave-humans.js';
-import { pbr, skylineLandmark } from './kc-kit.js';
+import { pbr, skylineLandmark, paseoFountain } from './kc-kit.js';
 import { loadSettings, applySubtitles, installRemap, GamepadInput, renderSettings, diff } from './game-input.js';
 
 const $ = (id) => document.getElementById(id);
@@ -158,6 +158,7 @@ function buildArena() {
   const jet = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.25, 3.2, 12, 1, true), new THREE.MeshStandardMaterial({ color: 0xbfe9ff, transparent: true, opacity: 0.45, emissive: 0x3aa0d8, emissiveIntensity: 0.6, depthWrite: false }));
   jet.position.set(FOUNTAIN.x, 2.4, FOUNTAIN.z); scene.add(jet);
   sign('CITY OF FOUNTAINS', 'KANSAS CITY, MO', FOUNTAIN.x, 1.9, FOUNTAIN.z - 3.45, Math.PI, '#38bdf8');
+  paseoFountain(scene, FOUNTAIN.x, FOUNTAIN.z, 3.2, [basin, water, jet]).then((ok) => { window.__kcFountain = ok; }); // the same vaultable basin collider
   colliders.push({ minX: FOUNTAIN.x - 3.2, maxX: FOUNTAIN.x + 3.2, minZ: FOUNTAIN.z - 3.2, maxZ: FOUNTAIN.z + 3.2, maxY: 0.9 });
   // streetlights: sodium heads (emissive) + a few real lights
   const pole = new THREE.MeshStandardMaterial({ color: 0x181b20, metalness: 0.85, roughness: 0.3 });

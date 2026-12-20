@@ -38,6 +38,7 @@ import { AxiomNetClient } from './truth-ave-net.js';
 import { TransitSystem } from './truth-ave-transit.js';
 import { ClipRecorder, ClipPlayer, pickMime } from './truth-ave-clip.js';
 import { skylineLandmark } from './kc-kit.js';
+import { reserveStorefronts, placeStorefronts } from './kc-storefronts.js';
 
 const $ = (id) => document.getElementById(id);
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -155,7 +156,7 @@ const net = new AxiomNetClient(scene, {
   onHowardDenied: () => { toast('Another player is Howard right now. Try again when the seat is free.'); if (state.mode === 'howard' && state.phase === 'running') { save.afk += 300; persist(); resetToIntro(); } },
   onRescuer: (name) => { save.afk += 250; state.earned += 250; persist(); audio.chord(700); audio.caption(`CO-OP RESCUE: you freed ${name}. +250 AFK rescue bounty.`, 5000); updateHUD(); },
 });
-let core = null, waypoints = [], baseColliders = [];
+let core = null, waypoints = [], baseColliders = [], storefronts = [];
 const state = {
   phase: 'loading', paused: false, character: 'marcus', taskIndex: 0, progress: 0, fragments: 0,
   truthOpen: false, inTruth: false, truthEnteredAt: 0, truthTraversed: false, soulSevered: false,
@@ -1926,11 +1927,13 @@ async function boot() {
   animate();
   const status = (s) => { $('load-status').textContent = s; };
   const live = params.get('osm') !== '0';
+  const lots = LOW ? [] : reserveStorefronts(atlas); // 18th & Vine row + Independence Ave markets keep their lots
   const [city, weather] = await Promise.all([
     atlas.buildKansasCity(live, status),
     atlas.syncLiveKCMOWeather(),
   ]);
   waypoints = city.waypoints; baseColliders = city.colliders.slice();
+  storefronts = placeStorefronts(atlas, scene, lots, (c) => { if (core) core.addCollider(c); });
   // Task 8's pod stands in the mouth between the two storefronts, just south of the arch.
   waypoints[7].worldPos = { x: atlas.truthAve.x, z: atlas.truthAve.southZ + 4 };
   waypoints[8].worldPos = { x: atlas.truthAve.x, z: waypoints[8].worldPos.z };
@@ -1980,4 +1983,4 @@ boot().catch((err) => {
 });
 
 // Exposed for tests and the console.
-window.TruthAve = { get skyline() { return kcSkyline; }, look(y, p) { yaw = y; pitch = p; }, get police() { return police; }, wpPos, hasLineOfSight, findItem, buyTactical, openGunsmith, closeGunsmith, streetBlocked, onCrewDown, useTactical, get tactical() { return tactical; }, get combat() { return combat; }, get vehicles() { return vehicles; }, hurt, toggleCar, addAmmo, get traffic() { return traffic; }, radio, cityLook, applyLight, get composer() { return composer; }, state, howard, clip, rivals, sentinels, get transit() { return transit; }, get clipPlayer() { return clipPlayer; }, TASKS, STORE_CATALOG, armory, net, AXIOM_ARMORY_CATALOG, buyArmory, equipWeapon, throwThumper, useCloak, get core() { return core; }, atlas, scene, camera, save, completeTask, triggerEnding, startRun, resetToIntro, renderer };
+window.TruthAve = { get skyline() { return kcSkyline; }, get storefronts() { return storefronts; }, look(y, p) { yaw = y; pitch = p; }, get police() { return police; }, wpPos, hasLineOfSight, findItem, buyTactical, openGunsmith, closeGunsmith, streetBlocked, onCrewDown, useTactical, get tactical() { return tactical; }, get combat() { return combat; }, get vehicles() { return vehicles; }, hurt, toggleCar, addAmmo, get traffic() { return traffic; }, radio, cityLook, applyLight, get composer() { return composer; }, state, howard, clip, rivals, sentinels, get transit() { return transit; }, get clipPlayer() { return clipPlayer; }, TASKS, STORE_CATALOG, armory, net, AXIOM_ARMORY_CATALOG, buyArmory, equipWeapon, throwThumper, useCloak, get core() { return core; }, atlas, scene, camera, save, completeTask, triggerEnding, startRun, resetToIntro, renderer };

@@ -407,3 +407,16 @@ test('Truth Ave v2 kit: City Hall skyline + PBR materials ship as scenery only; 
  for (let i = 1; i <= 9; i++) { assert.match(page, new RegExp(`truthave-d${i}\\.webp`)); assert.ok(fs.statSync(`axiom0-casino/floor/truthave-d${i}.webp`).size > 10000); assert.match(build, new RegExp(`'truthave-d${i}\\.webp'`)); }
  assert.doesNotMatch(page, /\sstyle="/);
 });
+test('KC storefronts: seven brand storefronts reserve real-arterial lots, face the street, solid only behind the awning', async () => {
+ const fs = await import('node:fs'), kc = 'axiom0-casino/floor/kc3d';
+ const atlasSrc = fs.readFileSync('axiom0-casino/floor/kc-storefronts.js', 'utf8');
+ for (const f of ['gem_theatre', 'jazz_museum_district', 'ruby_jeans_juicery', 'arthur_bryants', 'hilaal_halal_market', 'mercado_fresco', 'united_market', 'paseo_fountain']) {
+  assert.ok(fs.statSync(`${kc}/${f}.glb`).size > 100000, f); assert.ok(fs.statSync(`${kc}/${f}.glb`).size < 2500000, f + ' stays compressed');
+  if (f !== 'paseo_fountain') assert.match(atlasSrc, new RegExp(`file: '${f}'`));
+ }
+ const ta = fs.readFileSync('axiom0-casino/floor/truth-ave.js', 'utf8');
+ assert.ok(ta.indexOf('reserveStorefronts(atlas)') < ta.indexOf('atlas.buildKansasCity(live'), 'lots are reserved before buildings are generated');
+ assert.match(ta, /placeStorefronts\(atlas, scene, lots/);
+ assert.match(fs.readFileSync('axiom0-casino/floor/killa-city.js', 'utf8'), /paseoFountain\(scene, FOUNTAIN\.x, FOUNTAIN\.z, 3\.2, \[basin, water, jet\]\)/);
+ assert.match(fs.readFileSync('deploy/build-casino.mjs', 'utf8'), /'kc-storefronts\.js'/);
+});

@@ -92,3 +92,14 @@ export async function skylineLandmark(scene, file, opts = {}) {
   };
   return { group, tick };
 }
+
+/** Killa City: the Paseo fountain model over the arena's basin. Returns true once swapped in. */
+export async function paseoFountain(scene, x, z, radius, hide = []) {
+  const m = await landmark('paseo_fountain');
+  if (!m) return false;
+  const box = new THREE.Box3().setFromObject(m), size = box.getSize(new THREE.Vector3());
+  const k = (radius * 2.1) / Math.max(size.x, size.z);
+  m.scale.setScalar(k); m.position.set(x, 0, z); m.traverse((o) => { if (o.isMesh) o.matrixAutoUpdate = true; });
+  scene.add(m); for (const h of hide) h.visible = false;
+  return true;
+}
