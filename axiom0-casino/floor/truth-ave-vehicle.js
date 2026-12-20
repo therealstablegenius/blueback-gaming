@@ -8,6 +8,8 @@
 import * as THREE from './three.module.js';
 import { rayAABB } from './truth-ave-core.js';
 import { PARKED_SPOTS } from './truth-ave-atlas.js';
+import { createProceduralMuscleCar, CAR_HARDPOINTS } from './truth-ave-musclecar.js';
+import { AerospaceVehicleCore } from './truth-ave-carphysics.js';
 
 export function buildCar(color = 0x2b3a55) {
   const g = new THREE.Group();
@@ -38,7 +40,8 @@ export class VehicleSystem {
     this._near = [];
   }
   add(x, z, yaw, color) {
-    const mesh = buildCar(color); mesh.position.set(x, 0, z); mesh.rotation.y = yaw; this.scene.add(mesh);
+    // procedural PBR muscle car (clearcoat), driven by the 6-DOF aerospace vehicle core
+    const mesh = createProceduralMuscleCar({ paintColor: color }).root; mesh.position.set(x, 0.023, z); mesh.rotation.y = yaw; this.scene.add(mesh);
     const car = { mesh, x, z, yaw, v: 0, collider: { minX: 0, maxX: 0, minZ: 0, maxZ: 0, maxY: 1.8, vx: 0, vz: 0, tag: 'PARKED' } };
     this.updateCollider(car); this.cars.push(car); return car;
   }
@@ -49,7 +52,10 @@ export class VehicleSystem {
   /** Parked/abandoned cars are solid to a runner on foot. */
   colliders() { return this.cars.filter((c) => c !== this.driving).map((c) => c.collider); }
   nearest(px, pz, r = 3.4) { let best = null, d0 = r; for (const c of this.cars) { const d = Math.hypot(c.x - px, c.z - pz); if (d < d0) { d0 = d; best = c; } } return best; }
-  enter(car) { this.driving = car; car.v = 0; this.stall = 0; }
+  enter(car) {
+    this.driving = car; car.v = 0; this.stall = 0;
+    car.phys = new AerospaceVehicleCore({ hardpoints: CAR_HARDPOINTS }); car.phys.setPose(car.x, car.z, car.yaw);
+  }
   /** Returns a safe spot beside the driver's door. */
   exit(isFree) {
     const car = this.driving; if (!car) return null;
@@ -65,15 +71,16 @@ export class VehicleSystem {
     this.field = howardDist < 15 ? this.field + dt : 0;
     if (this.field > 1.5 && this.stall <= 0) this.stall = 4;
     if (this.stall > 0) this.stall -= dt;
-    const thr = this.stall > 0 ? 0 : input.throttle;
-    const maxF = 34, maxR = -9, accel = thr > 0 ? 9.5 : thr < 0 ? (car.v > 0 ? 22 : 6) : 0;
-    car.v += thr * accel * dt;
-    car.v *= Math.exp(-(input.handbrake ? 1.8 : 0.35) * dt);
-    car.v = Math.max(maxR, Math.min(maxF, car.v));
-    const steerRate = (input.handbrake ? 2.4 : 1.6) * Math.min(1, Math.abs(car.v) / 6) * Math.sign(car.v || 1) / (1 + Math.abs(car.v) / 28);
-    car.yaw += -input.steer * steerRate * dt;
-    const nx = car.x + Math.sin(car.yaw) * car.v * dt, nz = car.z + Math.cos(car.yaw) * car.v * dt;
-    const front = { x: nx + Math.sin(car.yaw) * 2.3 * Math.sign(car.v || 1), z: nz + Math.cos(car.yaw) * 2.3 * Math.sign(car.v || 1) };
+    const P = car.phys || (this.enter(car), car.phys), vLong = P.forwardSpeed;
+    // W: throttle (or brake when rolling backwards); S: brake, then reverse once stopped
+    const f = this.stall > 0 ? Math.min(0, input.throttle) : input.throttle;
+    P.controls.throttle = f > 0 ? (vLong < -1 ? 0 : f) : (f < 0 && vLong < 1 ? f * 0.6 : 0);
+    P.controls.brake = f < 0 && vLong >= 1 ? -f : f > 0 && vLong < -1 ? f : 0;
+    P.controls.steer = -input.steer; P.controls.handbrake = input.handbrake ? 1 : 0;
+    const px = P.x, pz = P.z;
+    P.step(dt);
+    const yaw = P.yaw, sg = Math.sign(P.forwardSpeed || 1), nx = P.x, nz = P.z;
+    const front = { x: nx + Math.sin(yaw) * 2.3 * sg, z: nz + Math.cos(yaw) * 2.3 * sg };
     const list = spatialIndex.queryRadius(nx, nz, 8, this._near).concat(dynamic, this.colliders());
     let hit = false;
     for (const c of list) {
@@ -81,10 +88,9 @@ export class VehicleSystem {
       for (const p of [front, { x: nx, z: nz }]) if (p.x > c.minX - 0.8 && p.x < c.maxX + 0.8 && p.z > c.minZ - 0.8 && p.z < c.maxZ + 0.8 && (c.maxY || 20) > 0.4) hit = true;
       if (hit) break;
     }
-    if (hit) { this.lastImpact = Math.abs(car.v); car.v = -car.v * 0.25; }
-    else { car.x = nx; car.z = nz; }
-    car.mesh.position.set(car.x, 0, car.z); car.mesh.rotation.y = car.yaw;
-    for (const w of car.mesh.userData.wheels) w.rotation.x += car.v * dt / 0.36;
+    if (hit) { this.lastImpact = Math.abs(P.forwardSpeed); P.bounce(px, pz); }
+    car.x = P.x; car.z = P.z; car.yaw = P.yaw; car.v = P.forwardSpeed;
+    P.syncThreeMesh(car.mesh, car.mesh.userData.wheels);
     this.updateCollider(car);
     void rayAABB;
   }

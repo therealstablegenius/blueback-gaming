@@ -17,7 +17,7 @@ async function floor(name) {
  return import(pathToFileURL(join(dir, name.replace(/\.js$/, '.mjs'))).href);
 }
 const C = await floor('truth-ave-core.js');
-await floor('truth-ave-humans.js'); await floor('truth-ave-arsenal.js'); // modules other floor modules import
+await floor('truth-ave-humans.js'); await floor('truth-ave-arsenal.js'); await floor('truth-ave-musclecar.js'); await floor('truth-ave-carphysics.js'); // modules other floor modules import
 
 test('Q64.64 fixed point round-trips positive and negative metres', () => {
  for (const v of [0, 1.75, -0.25, 285.4368, -622.1, 1743.25, -1e-6]) assert.ok(Math.abs(C.Q64.toFloat(C.Q64.fromFloat(v)) - v) < 1e-9, String(v));

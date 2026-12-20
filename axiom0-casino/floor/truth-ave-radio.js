@@ -4,6 +4,7 @@
  * (loud as it rolls up, fading as it passes). Links come from DEFAULT_CAR_RADIO (set by
  * Howard) plus any the player pastes in the pause menu. No link, no music — nothing is guessed.
  */
+import * as THREE from './three.module.js';
 // Set by Howard (Dec 2026): KC rap for the cruising cars — Fat Tone, Rich The Factor, Tech N9ne, The Popper.
 export const DEFAULT_CAR_RADIO = [
   // Fat Tone
@@ -124,6 +125,7 @@ export class CarRadio {
         else if (this.failed.size >= this.sources.length) { this.fellBack = true; this.blocked = false; }
       }
       if (d.event === 'infoDelivery' && d.info && typeof d.info.playerState === 'number') this.ytState = d.info.playerState;
+      if (d.event === 'infoDelivery' && d.info && d.info.videoData && typeof d.info.videoData.title === 'string' && d.info.videoData.title) this.title = d.info.videoData.title.slice(0, 80);
       if (this.ytState === 1) this.blocked = false;
     };
     if (typeof window !== 'undefined') window.addEventListener('message', this.onMsg);
@@ -191,6 +193,78 @@ export class CarRadio {
       // browser refused to start sound (iPhone/iPad or strict autoplay): ask for one tap on the player
       if (this.nearFor > 2.5 && this.ytState !== 1) this.blocked = true;
     } else this.vol = 0;
+  }
+  /* ---------- In-car radio (InCarYouTubeRadio spec): stations, tuning static, SSV, head-unit display ---------- */
+  stations() {
+    const yt = this.sources.map((src, i) => ({ kind: 'yt', i, freq: `${(98.7 + i * 2.4).toFixed(1)} FM`, name: src.list ? (src.list.startsWith('RD') ? 'KC ARTIST MIX' : src.list.startsWith('PLuJ') ? 'RICH THE FACTOR' : src.list.startsWith('PLeK') ? 'TECH N9NE · 5816 FOREST' : 'KC PLAYLIST') : 'KC STREET CLASSICS' }));
+    return yt.concat([{ kind: 'files', freq: '89.9 AM', name: 'MY MP3s' }, { kind: 'beat', freq: '106.9 FM', name: 'KC BEAT (BUILT-IN)' }]);
+  }
+  _static() {
+    const c = this.deck.ctx; if (!c) return;
+    const len = Math.floor(c.sampleRate * 0.18), b = c.createBuffer(1, len, c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len);
+    const s = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain(); s.buffer = b; f.type = 'bandpass'; f.frequency.value = 1800; f.Q.value = 2.2; g.gain.value = 0.16;
+    s.connect(f); f.connect(g); g.connect(this.deck.audio.master || c.destination); s.start();
+  }
+  /** Get in a car: the radio plays in the cabin; a head unit shows on the rear deck (chase cam). */
+  enterCar(carRoot) {
+    this.incar = true; this.power = this.on; this.station = this.station || 0; this.title = ''; this.nearFor = 0;
+    if (typeof document === 'undefined' || !carRoot) return;
+    if (!this.oled) {
+      const c = document.createElement('canvas'); c.width = 768; c.height = 192; this.oledCtx = c.getContext('2d');
+      this.oledTex = new THREE.CanvasTexture(c); this.oledTex.colorSpace = THREE.SRGBColorSpace; this.oledW = c.width; this.oledH = c.height;
+      this.oled = new THREE.Mesh(new THREE.PlaneGeometry(1.15, 0.28), new THREE.MeshBasicMaterial({ map: this.oledTex, transparent: true, depthWrite: false, side: THREE.DoubleSide, toneMapped: false }));
+      this.oled.position.set(0, 1.02, -1.75); this.oled.rotation.set(-0.12, Math.PI, 0);
+    }
+    carRoot.add(this.oled); this.oledT = 0;
+  }
+  _drawOLED(t) {
+    const x = this.oledCtx, w = this.oledW, h = this.oledH, hu = this.headUnit(); if (!x || !hu) return;
+    x.clearRect(0, 0, w, h); x.fillStyle = 'rgba(6,10,18,0.78)'; x.strokeStyle = 'rgba(0,216,255,0.55)'; x.lineWidth = 3;
+    x.beginPath(); x.roundRect ? x.roundRect(6, 6, w - 12, h - 12, 16) : x.rect(6, 6, w - 12, h - 12); x.fill(); x.stroke();
+    x.fillStyle = hu.on ? '#ff2a00' : '#445060'; x.fillRect(24, 24, 155, 44);
+    x.fillStyle = '#fff'; x.font = 'bold 26px monospace'; x.textAlign = 'center'; x.fillText(hu.freq, 101, 54);
+    x.textAlign = 'left'; x.fillStyle = '#00e5ff'; x.font = 'bold 24px monospace'; x.fillText(hu.name.slice(0, 30), 198, 54);
+    x.fillStyle = '#fff'; x.font = 'bold 26px monospace'; x.fillText(hu.now.slice(0, 34), 24, 114);
+    x.fillStyle = 'rgba(180,220,255,0.65)'; x.font = '18px monospace'; x.fillText('[R] POWER   [ / ] TUNE   [M] MUTE', 24, 160);
+    for (let b = 0; b < 14; b++) { const a = hu.on ? 0.25 + 0.75 * Math.abs(Math.sin(t * (7 + b * 1.3) + b)) : 0.08; x.fillStyle = b > 10 ? '#ff2a00' : '#00d8ff'; x.fillRect(w - 220 + b * 14, 145 - 95 * a, 9, 95 * a); }
+    this.oledTex.needsUpdate = true;
+  }
+  exitCar() { this.incar = false; this.forcedLocal = null; if (this.oled && this.oled.parent) this.oled.parent.remove(this.oled); this.deck.stop(); if (this.frame) { this.cmd('pauseVideo'); this.vol = 0; } this.near = false; }
+  tune(delta) {
+    const list = this.stations(); if (!list.length) return;
+    this.station = ((this.station || 0) + delta + list.length) % list.length; this.power = true; this.title = '';
+    this._static(); this._apply();
+  }
+  togglePower() { this.power = !this.power; if (this.power) { this._static(); this._apply(); } else { this.deck.stop(); this.cmd('pauseVideo'); } }
+  _apply() {
+    const st = this.stations()[this.station]; if (!st) return;
+    this.deck.stop();
+    if (st.kind === 'yt') { this.forcedLocal = null; if (!this.frame) this.warmUp(); this.turn = st.i; this.failed.delete(this.sources[st.i].list || 'videos'); this.fellBack = false; this.next(true); this.cmd('unMute'); this.cmd('playVideo'); this.nearFor = 0; }
+    else { this.forcedLocal = st.kind; if (this.frame) this.cmd('pauseVideo'); }
+  }
+  /** Cabin audio while driving: speed-sensitive volume (+38% at 50 m/s), exterior chase-cam muffling. */
+  updateInCar(dt, speed, muted) {
+    this.oledT = (this.oledT || 0) - dt; this.oledClock = (this.oledClock || 0) + dt;
+    if (this.oled && this.oledT <= 0) { this.oledT = 0.12; this._drawOLED(this.oledClock); }
+    const st = this.stations()[this.station || 0];
+    if (!this.power || muted || !st) { this.deck.stop(); if (this.frame && this.vol !== 0) { this.cmd('setVolume', [0]); this.vol = 0; } return; }
+    const v = Math.min(100, Math.round(62 * (1 + Math.min(1, speed / 50) * 0.38) * 0.85));
+    const local = this.forcedLocal || (st.kind === 'yt' && (this.fellBack || (this.nearFor > 3 && this.ytState !== 1)));
+    this.nearFor = (this.nearFor || 0) + dt;
+    if (local) {
+      this.deck.start(this.forcedLocal === 'beat' || (!this.deck.hasFiles && this.forcedLocal !== 'files')); this.deck.setVolume(v / 100);
+      if (this.frame && this.vol !== 0 && this.forcedLocal) { this.cmd('pauseVideo'); this.vol = 0; }
+    } else {
+      this.deck.stop();
+      if (Math.abs(v - this.vol) >= 3) { this.vol = v; this.cmd('unMute'); this.cmd('setVolume', [v]); }
+    }
+  }
+  /** Head-unit text for the HUD: frequency, station, now playing. */
+  headUnit() {
+    const st = this.stations()[this.station || 0]; if (!st) return null;
+    const local = this.forcedLocal || (st.kind === 'yt' && this.fellBack);
+    const now = !this.power ? 'RADIO OFF — [R] POWER' : local ? (this.forcedLocal === 'files' && !this.deck.hasFiles ? 'NO FILES — LOAD MP3s IN THE PAUSE MENU' : (this.deck.nowPlaying || 'KC BEAT')) : (this.ytState === 1 ? (this.title || 'NOW PLAYING') : this.fellBack ? 'YOUTUBE BLOCKED — KC BEAT' : 'TUNING…');
+    return { freq: st.freq, name: st.name, now: now.toUpperCase(), on: !!this.power };
   }
   /** Card visible while music plays, or while a tap is needed. */
   get visible() { return !!this.frame && !this.local && this.on && (this.near || this.blocked) && (this.vol > 4 || this.blocked); }

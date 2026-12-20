@@ -10,7 +10,7 @@
  */
 import * as THREE from './three.module.js';
 import { buildHuman, animateHuman } from './truth-ave-humans.js';
-import { buildCar } from './truth-ave-vehicle.js';
+import { createProceduralMuscleCar } from './truth-ave-musclecar.js';
 
 export const MAX_STARS = 5;
 export const LOSE_SEC = 18;      // out of sight this long → one star drops
@@ -23,15 +23,8 @@ const officerLook = () => ({
 
 /** Cruiser: KCPD black & white with a lightbar. */
 export function buildCruiser() {
-  const g = buildCar(0x0d0f14);
-  const white = new THREE.MeshStandardMaterial({ color: 0xf1f3f6, roughness: 0.35, metalness: 0.4 });
-  for (const sx of [-1, 1]) { const door = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.5, 2.2), white); door.position.set(0.93 * sx, 0.78, 0.1); g.add(door); }
-  const bar = new THREE.Mesh(new THREE.BoxGeometry(1.3, 0.12, 0.3), new THREE.MeshStandardMaterial({ color: 0x222831 })); bar.position.set(0, 1.84, -0.2); g.add(bar);
-  const red = new THREE.MeshBasicMaterial({ color: 0xff1a2e }), blue = new THREE.MeshBasicMaterial({ color: 0x1a5cff });
-  const lr = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.13, 0.28), red), lb = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.13, 0.28), blue);
-  lr.position.set(-0.33, 1.9, -0.2); lb.position.set(0.33, 1.9, -0.2); g.add(lr, lb);
-  g.userData.lights = { red, blue, lr, lb };
-  return g;
+  // KCPD interceptor: the procedural PBR muscle car in black-and-white with a lightbar
+  return createProceduralMuscleCar({ paintColor: 0x0d0f14, police: true }).root;
 }
 
 export class PoliceSystem {
@@ -142,7 +135,7 @@ export class PoliceSystem {
         if (!ctx.blocked(nx, nz)) { u.x = nx; u.z = nz; u.stuckT = 0; } else { u.v *= 0.3; u.stuckT += dt; if (u.stuckT > 2) { u.detour = (Math.random() < 0.5 ? 1 : -1) * 1.5; u.stuckT = 0; } }
         if (d < 16 && !chaseCar) this._bailOut(u);
       }
-      u.car.position.set(u.x, 0, u.z); u.car.rotation.y = u.yaw;
+      u.car.position.set(u.x, 0.023, u.z); u.car.rotation.y = u.yaw;
       for (const w of u.car.userData.wheels) w.rotation.x += u.v * dt / 0.36;
       u.col.minX = u.x - 1.2; u.col.maxX = u.x + 1.2; u.col.minZ = u.z - 1.2; u.col.maxZ = u.z + 1.2;
       // --- officers on foot ---

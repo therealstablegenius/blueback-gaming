@@ -27,6 +27,8 @@ import { ARSENAL_WEAPONS, ATTACHMENTS, SLOTS, fitFor, effectiveStats, buildGunMo
 import { TacticalSystem, TACTICAL_CATALOG, TACTICAL_ORDER } from './truth-ave-tactical.js';
 import { bounty } from './truth-ave-combat.js';
 import { PoliceSystem } from './truth-ave-police.js';
+import { VehicleFX } from './truth-ave-musclecar.js';
+import { ProceduralV8Audio } from './truth-ave-v8.js';
 import { RUNNERS, buildRunner, buildHoward, buildSentinel, animateHuman, tickHoward } from './truth-ave-humans.js';
 import { AxiomAudioSystem, SCENE_SCRIPTS, TAUNTS } from './truth-ave-audio.js';
 import { AXIOM_ARMORY_CATALOG, AxiomArmorySystem, SHIELD_KNOCKBACK, SHIELD_STUN } from './truth-ave-armory.js';
@@ -148,7 +150,8 @@ const state = {
   boundStart: false, manifest: '', log: [], earned: 0, shieldUsed: false, coolantActive: false, firing: false, ePrev: false, mode: 'runner', huntLeft: 0, huntSouls: 0, dashCd: 0, ledgerStats: null,
   health: 100, lastHurt: -99, downed: false, vPrev: false, camSwing: 0, stallNoted: false,
 };
-let transit = null, clipPlayer = null, traffic = null, combat = null, vehicles = null, tactical = null, police = null;
+let transit = null, clipPlayer = null, traffic = null, combat = null, vehicles = null, tactical = null, police = null, vehFX = null;
+const v8 = new ProceduralV8Audio(audio);
 const MAGS = { axiom_pdw_762: 30, paseo_arc_railgun: 6, independence_scatter_12: 8, kc9_sidearm: 15, pulse_carbine: 30, void_shotgun: 8, rail_sniper: 5, arc_smg: 25, plasma_launcher: 4 };
 const CRATE = { paseo_arc_railgun: 3, plasma_launcher: 1 }; // rounds per crate "magazine" for heavy guns
 const ALL_WEAPONS = [...AXIOM_ARMORY_CATALOG.filter((i) => i.category === 'WEAPON'), ...ARSENAL_WEAPONS];
@@ -276,6 +279,12 @@ window.addEventListener('keydown', (e) => {
   else if (e.code === 'KeyN') { if ($('gunsmith').classList.contains('hidden')) openGunsmith(); else closeGunsmith(); return; }
   else if (e.code === 'Escape' || e.code === 'KeyP') { if (!$('gunsmith').classList.contains('hidden')) closeGunsmith(); else if (!$('store-modal').classList.contains('hidden')) toggleStore(); else togglePause(); }
   if (state.paused) return;
+  if (vehicles && vehicles.driving) { // in-car radio controls (guns and gadgets are stowed while driving)
+    if (e.code === 'KeyR') { radio.togglePower(); return; }
+    if (e.code === 'BracketRight') { radio.tune(1); return; }
+    if (e.code === 'BracketLeft') { radio.tune(-1); return; }
+    if (e.code === 'KeyM') { radio.mutedInCar = !radio.mutedInCar; toast(radio.mutedInCar ? 'Car radio muted.' : 'Car radio on.'); return; }
+  }
   if (e.code === 'Space') { jumpEdge = true; e.preventDefault(); }
   if (e.code.startsWith('Arrow') && state.phase === 'running') e.preventDefault(); // arrows move, never scroll
   if (e.code === 'KeyF') fireDecoy();
@@ -646,6 +655,11 @@ function updateCombatHud(force = false) {
   }
   document.querySelectorAll('#touch .tac-btn').forEach((b) => { b.hidden = !tactical || !tactical.owned.includes(b.dataset.t); });
   const w = armory.equippedWeapon;
+  if (state.carHud && vehicles && vehicles.driving) {
+    const ch = state.carHud; $('wp-name').textContent = vehicles.stall > 0 ? 'ENGINE DEAD — HOWARD' : 'MUSCLE INTERCEPTOR';
+    $('wp-ammo').className = ''; $('wp-ammo').textContent = `${ch.mph} MPH`; const hu = radio.headUnit(); $('wp-atts').textContent = `GEAR ${ch.gear} · ${ch.rpm} RPM${hu ? ` · ♪ ${hu.freq} ${hu.name}: ${hu.now}` : ''} · [R] radio [ / ] tune`;
+    return;
+  }
   $('wp-name').textContent = w ? w.name.split(' (')[0].toUpperCase() : 'UNARMED';
   const am = $('wp-ammo'); am.className = '';
   if (!w) am.textContent = '—';
@@ -737,7 +751,7 @@ function toggleCar() {
   if (!running() || !vehicles || state.mode === 'howard') return;
   if (vehicles.driving) {
     const spot = vehicles.exit((x, z) => !core._hitsHorizontal(x, z, core.y, core.spatialIndex.queryRadius(x, z, 4, [])));
-    core.setPosition(spot.x, spot.z); yaw = vehicles.cars.length ? yaw : yaw; document.body.classList.remove('driving');
+    core.setPosition(spot.x, spot.z); yaw = vehicles.cars.length ? yaw : yaw; document.body.classList.remove('driving'); vehFX?.detach(); v8.stop(); radio.exitCar(); state.carHud = null;
     armory.viewModel.visible = true; audio.thud(); return;
   }
   let car = vehicles.nearest(core.x, core.z);
@@ -755,7 +769,7 @@ function toggleCar() {
   }
   if (!car) { audio.caption('Get right up to a car to take it (traffic stops for you).', 2500); return; }
   if (car && !car.stolen) { car.stolen = true; if (Math.random() < 0.5) police?.crime(1, 0, 'A WITNESS REPORTED A STOLEN CAR'); }
-  vehicles.enter(car); document.body.classList.add('driving'); state.firing = false; armory.viewModel.visible = false;
+  vehicles.enter(car); document.body.classList.add('driving'); vehFX?.attach(car); v8.start(); radio.enterCar(car.mesh); if (radio.power) radio._apply(); state.firing = false; armory.viewModel.visible = false;
   audio.playTone(90, 0.5, 'sawtooth', 0.08); audio.caption('DRIVING — W/S gas & brake · A/D steer · SPACE handbrake · V to get out. Tasks are done on foot.', 4000);
 }
 function equipWeapon(id) {
@@ -967,7 +981,7 @@ function resetToIntro() {
   thumpers.forEach((t) => scene.remove(t.mesh)); thumpers.length = 0; state.firing = false; document.body.classList.remove('cloaked', 'as-howard');
   if (state.mode === 'howard') net.disconnect();
   state.mode = 'runner'; if (clipPlayer) clipPlayer = null;
-  if (vehicles?.driving) vehicles.exit(() => true); document.body.classList.remove('driving', 'armed', 'scoped'); armory.viewModel.visible = true; combat?.reset(); tactical?.reset([]); police?.reset();
+  if (vehicles?.driving) vehicles.exit(() => true); vehFX?.detach(); v8.stop(); radio.exitCar(); state.carHud = null; document.body.classList.remove('driving', 'armed', 'scoped'); armory.viewModel.visible = true; combat?.reset(); tactical?.reset([]); police?.reset();
   $('combat-hud').hidden = true; $('scope').hidden = true; $('gunsmith').classList.add('hidden');
   state.phase = 'intro'; state.paused = false; document.body.dataset.phase = 'intro';
   lineup.visible = true;
@@ -1558,7 +1572,8 @@ function animate() {
     const threat = state.mode === 'howard' && live ? { x: core.x, z: core.z } : combat && combat.gunfireNear() && live ? { x: core.x, z: core.z } : (vehicles && vehicles.driving && Math.abs(vehicles.driving.v) > 6) ? { x: vehicles.driving.x, z: vehicles.driving.z } : howard.active ? { x: howard.x, z: howard.z } : null;
     const near = traffic.update(dt, px, pz, threat);
     if (live) core.dynamic = (transit ? transit.colliders.concat(near) : near).concat(vehicles ? vehicles.colliders() : [], tactical ? tactical.colliders : [], police ? police.colliders() : []);
-    radio.update(dt, traffic.nearestRadio(px, pz), audio.muted || state.paused || state.phase !== 'running');
+    if (vehicles && vehicles.driving && state.phase === 'running') radio.updateInCar(dt, Math.abs(vehicles.driving.v), audio.muted || state.paused || radio.mutedInCar);
+    else radio.update(dt, traffic.nearestRadio(px, pz), audio.muted || state.paused || state.phase !== 'running');
     $('car-radio').classList.toggle('on', radio.visible);
     $('car-radio').classList.toggle('tap', radio.blocked && radio.on);
     if (radio.fellBack && !state.radioNoted) { state.radioNoted = true; toast(`Car radio: YouTube won't play these songs outside YouTube — playing ${radio.deck.hasFiles ? 'your files' : 'the built-in KC beat'}. Load your own MP3s in the pause menu (P).`); }
@@ -1591,6 +1606,7 @@ function animate() {
       if (vehicles.stall > 0 && !state.stallNoted) { state.stallNoted = true; audio.caption("HOWARD'S 11500K FIELD KILLED YOUR ENGINE — get out and run (V).", 3500); }
       if (vehicles.stall <= 0) state.stallNoted = false;
       core.setPosition(driving.x, driving.z);
+      state.carHud = v8.update(dt, state.runTime, driving.phys, vehicles.stall > 0, audio.muted || state.paused);
     }
     const tel = driving ? core.getHyperTelemetry() : core.step(dt, {
       forward, right,
@@ -1685,6 +1701,7 @@ function animate() {
       }
     }
     state.fireEdge = false;
+    vehFX?.update(dt, state.runTime, camera);
     // Thermal optic: crews glow through smoke and walls while you're aimed in
     if (combat && armory.stats && armory.stats.thermal && armory.ads > 0.6) combat.markNear(core.x, core.z, 140, 0.15);
     // Tactical loadout: grenades, EMP, stim, barricades, recon darts
@@ -1863,6 +1880,7 @@ async function boot() {
   combat = new StreetCombat(scene, { audio, low: LOW });
   tactical = new TacticalSystem(scene, { audio });
   police = new PoliceSystem(scene, { audio, low: LOW });
+  vehFX = new VehicleFX(scene, LOW);
   vehicles = new VehicleSystem(scene);
   radio.setLinks([...DEFAULT_CAR_RADIO, ...(save.radioLinks || [])]);
   $('radio-links').value = (save.radioLinks || []).join('\n');
