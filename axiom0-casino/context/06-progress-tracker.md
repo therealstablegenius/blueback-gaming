@@ -244,3 +244,12 @@ Unit 03 per Howard's spec; it stays a recorded guardrail in
 - Truth Ave brand: /casino-floor/truthave.html standalone page; hallway TRUTH AVE door + 3D WORLDS cards; 3D world portal → brand page.
 - Tests: truth-ave 21; release 49; root 18; SaaS 5; AXIOM0 44/45 (pre-existing #35); demo SINGS/SILENT.
 - Hallway V2 art direction received (reference only, not for publishing): collections Ruby/Burgundy & gold, Emerald & gold, Sapphire & gold, Onyx & crystal, Emerald-Sapphire aurora, Ivory & gold; plus Howard's critique ZIP (100 presets in hallway-scenes.json). Queued after Phase 1 #1 (solo house AI in all 10 rooms) per Howard, 2026-12-20.
+
+## 2026-12-20 — Phase 1 #1/#2: no sign-in wall, solo vs the labeled AI house in all 10 rooms
+- Found: solo vs Ezmerelda's house (HOUSE_SEAT, botAction/housePlay) was already built and tested server-side for all 10 games; the blocker was the sign-in wall (solo button hidden until signed in).
+- /casino/guest: one-tap guest seat (random guest-xxxxxxxx, unmatchable password hash like the house seat, 7-day session, 10/min per IP). /casino/claim: a guest picks a name + passphrase and keeps its tables. guest-* names can't be registered.
+- /casino/open: tables waiting for a second player, public. Room page: rules & payouts visible before sitting, "Play solo now · vs Ezmerelda (AI)" works signed out (guest made on click), ?play=solo starts directly; lobby lists solo links for all ten games + open tables for guests.
+- AI labeling: house seat "Ezmerelda · AI house", "AI dealer · same rules, own cards only", Ezmerelda (AI) in place of "Opponent" at solo tables.
+- New table retires your oldest unfinished solo table instead of hitting the 8-table cap (hopping between games).
+- Measured: landing → seated vs AI in ~1.4 s (local). Smoke monitor now checks the first minute on live.
+- Tests: tables 6 (new guest test) + truth-ave 21; root 19; release 49; SaaS 5; AXIOM0 44/45 (pre-existing #35).

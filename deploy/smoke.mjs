@@ -51,6 +51,14 @@ await scenario('Killa City Arena (short URL)', '/killa-city', async (page) => {
   await page.waitForFunction(() => KillaCity.state.wave >= 1 && KillaCity.combat.alive > 0, null, { timeout: 20000 });
   return `solo wave ${await page.evaluate(() => KillaCity.state.wave)} with ${await page.evaluate(() => KillaCity.combat.alive)} hostiles`;
 });
+await scenario('First minute: solo table with no account', '/room?game=blackjack', async (page) => {
+  const t = Date.now();
+  await page.click('#solo-table', { timeout: 15000 });
+  await page.waitForSelector('#room-play:not([hidden])', { timeout: 10000 });
+  const seats = await page.innerText('#seats');
+  if (!/AI house/.test(seats)) throw Error('house seat not labeled AI');
+  return `seated vs Ezmerelda (AI) in ${((Date.now() - t) / 1000).toFixed(1)} s, no sign-in`;
+});
 await scenario('Casino floor hallway', '/casino-floor/#/hallway', async (page) => {
   await page.waitForSelector('nav.arcade a', { timeout: 30000 });
   const n = await page.$$eval('nav.arcade a', (a) => a.length);
@@ -67,7 +75,7 @@ await scenario('3D world (walk)', '/casino-floor/#/walk', async (page) => {
 await browser.close();
 
 const bad = results.filter((r) => !r.ok);
-let md = `## ${bad.length ? '🔴' : '🟢'} Real-browser smoke — ${results.length - bad.length}/${results.length} games boot\n\n| Game | Result | Time |\n|---|---|---|\n`;
+let md = `## ${bad.length ? '🔴' : '🟢'} Real-browser smoke — ${results.length - bad.length}/${results.length} checks pass\n\n| Game | Result | Time |\n|---|---|---|\n`;
 md += results.map((r) => `| ${r.name} | ${r.ok ? '✅' : '❌'} ${r.why} | ${(r.ms / 1000).toFixed(1)} s |`).join('\n') + '\n';
 if (bad.length) md = md.replace('\n\n|', `\n\n### Failing\n${bad.map((r) => `- **${r.name}** — ${r.why}`).join('\n')}\n\n|`);
 writeFileSync('smoke-report.md', md);

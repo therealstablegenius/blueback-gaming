@@ -5,3 +5,8 @@
 .dealer-badge{display:flex;align-items:center;gap:10px;margin:0;padding:8px 14px 8px 8px;border:1px solid var(--room-accent);border-radius:999px;background:#0a111bd9;box-shadow:0 8px 22px #0007}.dealer-badge img{width:62px;height:62px;border-radius:50%;object-fit:cover;border:2px solid #ffb454}.dealer-badge b{display:block;font:700 18px Georgia;color:var(--room-accent)}.dealer-badge small{font-size:11px;color:#d6e0e8;letter-spacing:.04em}@media(max-width:640px){.room-hero{flex-wrap:wrap}.dealer-badge img{width:48px;height:48px}}
 .flow-bar{justify-content:flex-end;margin:0 0 10px}.flow-bar[hidden]{display:none}.focused .flow-bar{justify-content:center;margin:4px 0 8px}
 .flow-dealer{display:flex;align-items:center;gap:8px;margin-right:auto;color:var(--room-accent);font:700 14px Georgia}.flow-dealer img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid #ffb454}
+/* Phase 1: no sign-in wall — AI label + rules visible before you sit */
+.ai-note{margin:10px 0 0;color:#cdbf9f;font-size:.92rem;line-height:1.5}
+#setup-rules{margin:14px 0;border:1px solid rgba(234,193,112,.35);border-radius:10px;padding:10px 14px;background:rgba(0,0,0,.25)}
+#setup-rules summary{cursor:pointer;font-weight:800;color:#ffdda2}
+#setup-rules p{margin-top:8px;line-height:1.55}

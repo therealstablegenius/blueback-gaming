@@ -103,7 +103,7 @@ test('solo tables: the house takes seat two in all ten games, keeps its cards pr
   const taken=await call('register',{username:'ezmerelda.house',password:crypto.randomUUID()},false);assert.equal(taken.http,409);
   for(const game of GAMES){
    let r=await call('rooms',{game,key:crypto.randomUUID(),solo:true});
-   assert.equal(r.solo,true);assert.equal(r.seat,0);assert.equal(r.players[1],'Ezmerelda’s House');assert.ok(['active','finished'].includes(r.status),game+' '+r.status);
+   assert.equal(r.solo,true);assert.equal(r.seat,0);assert.equal(r.players[1],'Ezmerelda · AI house');assert.ok(['active','finished'].includes(r.status),game+' '+r.status);
    if(['poker','baccarat','roulette'].includes(game))assert.deepEqual(r.state.locked,[false,true],game+' house commits first, blind');
    let moves=0;const cap=game==='solitaire'?40:400;
    while(r.status==='active'&&moves<cap){
@@ -121,5 +121,37 @@ test('solo tables: the house takes seat two in all ten games, keeps its cards pr
   }
   const bj=await call('rooms',{game:'blackjack',key:crypto.randomUUID(),solo:true});
   if(bj.status==='active'){const left=await call('rooms/'+bj.id+'/leave',{});assert.equal(left.status,'finished');assert.equal(left.state.winner,1)}
+ }finally{server.close()}
+});
+
+test('no sign-in wall: a guest seat in one call, solo vs the labeled AI house, open tables public, guest can claim a name',async t=>{
+ t.mock.timers.enable({apis:['Date'],now:Date.now()});
+ const store=openStore(),server=localServer(new MachineCore(store));
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));
+ const base='http://127.0.0.1:'+server.address().port;
+ async function call(path,body,cookie=''){
+  t.mock.timers.tick(3000);
+  const res=await fetch(base+'/casino/'+path,{method:body?'POST':'GET',headers:{Origin:base,'Content-Type':'application/json',Cookie:cookie},body:body&&JSON.stringify(body)});
+  const data=await res.json();return Object.assign(data,{http:res.status,cookie:(res.headers.get('set-cookie')||'').split(';')[0]});
+ }
+ try{
+  // browsing needs no account
+  const open0=await call('open');assert.equal(open0.http,200);assert.deepEqual(open0.tables,[]);assert.equal(open0.mode,'DEMO_ONLY');
+  assert.equal((await call('rooms')).http,401);
+  // one tap → guest seat → solo table with the AI house, every game
+  const g=await call('guest',{});assert.equal(g.http,201);assert.match(g.user.username,/^guest-[0-9a-f]{8}$/);assert.equal(g.user.guest,true);const c=g.cookie;
+  const me=await call('me',undefined,c);assert.equal(me.user.guest,true);
+  for(const game of GAMES){const r=await call('rooms',{game,key:crypto.randomUUID(),solo:true},c);assert.equal(r.http,201,game);assert.equal(r.players[1],'Ezmerelda · AI house');}
+  // a guest's invite table shows up publicly, host shown as Guest
+  const inv=await call('rooms',{game:'dominoes',key:crypto.randomUUID()},c);const open1=await call('open');
+  assert.ok(open1.tables.some(x=>x.id===inv.id&&x.host==='Guest'&&x.game==='dominoes'));
+  // guests can't be signed into, can't be registered as names, and can claim a real name keeping their tables
+  assert.equal((await call('login',{username:g.user.username,password:'x'.repeat(16)})).http,401);
+  assert.equal((await call('register',{username:'guest-abcdef12',password:crypto.randomUUID()})).http,409);
+  const cl=await call('claim',{username:'qriket_runner',password:'long-demo-passphrase-9'},c);assert.equal(cl.http,200);assert.equal(cl.user.username,'qriket_runner');
+  assert.equal((await call('me',undefined,c)).user.guest,false);
+  assert.ok((await call('rooms',undefined,c)).rooms.length>=GAMES.length,'tables kept after claiming');
+  assert.equal((await call('claim',{username:'another_name',password:'long-demo-passphrase-9'},c)).http,409,'only guest seats can be claimed');
+  assert.equal((await call('login',{username:'qriket_runner',password:'long-demo-passphrase-9'})).http,200);
  }finally{server.close()}
 });
