@@ -1,0 +1,26 @@
+name: Oracle visual assets check
+on:
+  pull_request:
+    paths:
+      - 'axiom0-casino/floor/**'
+      - 'public/media/truth-ave-v2/**'
+      - 'deploy/build-casino.mjs'
+      - 'test-oracle-visuals.mjs'
+      - '.github/workflows/oracle-visual-assets-check.yml'
+permissions:
+  contents: read
+jobs:
+  visual-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+      - run: node --test test-oracle-visuals.mjs
+      - run: npm run build:casino
+      - run: npm run test:release
+      - run: npm run test:saas
+      - run: node --input-type=module -e "import {existsSync,readFileSync} from 'node:fs'; for(const path of ['dist-casino/casino-floor/oracle-visuals.js','dist-casino/casino-floor/oracle-visual-fit.js','dist-casino/casino-floor/oracle-gltf.js','dist-casino/media/truth-ave-v2/manifest.json'])if(!existsSync(path))throw Error(path); if(!readFileSync('dist-casino/casino-floor/oracle-gltf.js','utf8').includes('./three.module.js'))throw Error('Shared Three import missing')"

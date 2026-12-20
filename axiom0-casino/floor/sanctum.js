@@ -246,7 +246,7 @@ export function buildSanctum(parent, { LOW }) {
   }
 
   const obstacle = { x: 0, z: 0, r: 0 }; // the dais is walkable (a step up)
-  return { root, perform, showReading, nowSpinning, update, platters, howard: H, DAIS_H, obstacle, hideReading: () => { S.holoTarget = 0; } };
+  return { root, perform, showReading, nowSpinning, update, platters, howard: H, visualTargets: { walnut: [walnut, inlayMat] }, DAIS_H, obstacle, hideReading: () => { S.holoTarget = 0; } };
 }
 
 /* ---------------- Howard ---------------- */
@@ -295,6 +295,8 @@ function buildHoward(kente) {
   }
   const bridge = new THREE.Mesh(new THREE.BoxGeometry(.025, .004, .004), goldRim); bridge.position.set(0, .142, .12); headPivot.add(bridge);
 
+  const fallbackHead = [...headPivot.children];
+
   // Arms: shoulder -> elbow -> hand, solved with 2-bone IK.
   const arms = {};
   for (const [name, s] of [['R', -1], ['L', 1]]) {
@@ -340,5 +342,6 @@ function buildHoward(kente) {
     headPivot.rotation.y += (yaw - headPivot.rotation.y) * k; headPivot.rotation.x += (pitch - headPivot.rotation.x) * k;
     if (sig.level > .15 && !reducedMotion) headPivot.rotation.x += Math.sin(t * 7.5) * .03 * sig.level;
   }
-  return { root, solve, handL: arms.L.hand, handR: arms.R.hand, headLocal, kenteMat };
+  return { root, solve, handL: arms.L.hand, handR: arms.R.hand, headLocal, kenteMat, visualTargets: { headPivot, fallbackHead, suit: [coat, pants] } };
 }
+

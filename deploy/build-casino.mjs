@@ -4,7 +4,7 @@ import {readdirSync,cpSync,existsSync,mkdirSync,readFileSync,rmSync,statSync,wri
 import {join,resolve,dirname} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 const repo=resolve(dirname(fileURLToPath(import.meta.url)),'..');
-const floorFiles=['index.html','floor.css','crypto-lite.js','engine.js','floor.js','tv.js','rack.js','dealer-portrait.js','dominoes.js','rooms.js','opening.js','walk.js','kc-world.js','casino-hall.js','sanctum.js','amphitheater.js','oracle-audio.js','ezmerelda-oracle.js','stage-queue.js','presence.js','stage-presets.js','ezmerelda-voice.js','ezmerelda-portrait.js','ez-checkin.js','ez-checkin.css','chess-game.js','chess-arena.js','chess-engine.js','chess-audio.js','chess-tactics.js','chess-oracle.js','chess-broadcast.js','promo-screen.js','truth-ave.html','truth-ave.css','truth-ave.js','truth-ave-core.js','truth-ave-atlas.js','truth-ave-humans.js','truth-ave-audio.js','truth-ave-net.js','truth-ave-armory.js','truth-ave-transit.js','truth-ave-clip.js','truth-ave-realism.js','truth-ave-traffic.js','truth-ave-radio.js','truth-ave-combat.js','truth-ave-vehicle.js','truth-ave-arsenal.js','truth-ave-tactical.js','truth-ave-police.js','truth-ave-musclecar.js','truth-ave-carphysics.js','truth-ave-v8.js','truth-ave-openings.js','game-input.js','truthave.html','truthave.css','truth-ave-key.jpg','truth-ave-street.jpg','killa-city.html','killa-city.css','killa-city.js','hall-v2.js','hall/scenes.json','hall/flagship.webp'];
+const floorFiles=['index.html','floor.css','crypto-lite.js','engine.js','floor.js','tv.js','rack.js','dealer-portrait.js','dominoes.js','rooms.js','opening.js','walk.js','oracle-visuals.js','oracle-visual-fit.js','kc-world.js','casino-hall.js','sanctum.js','amphitheater.js','oracle-audio.js','ezmerelda-oracle.js','stage-queue.js','presence.js','stage-presets.js','ezmerelda-voice.js','ezmerelda-portrait.js','ez-checkin.js','ez-checkin.css','chess-game.js','chess-arena.js','chess-engine.js','chess-audio.js','chess-tactics.js','chess-oracle.js','chess-broadcast.js','promo-screen.js','truth-ave.html','truth-ave.css','truth-ave.js','truth-ave-core.js','truth-ave-atlas.js','truth-ave-humans.js','truth-ave-audio.js','truth-ave-net.js','truth-ave-armory.js','truth-ave-transit.js','truth-ave-clip.js','truth-ave-realism.js','truth-ave-traffic.js','truth-ave-radio.js','truth-ave-combat.js','truth-ave-vehicle.js','truth-ave-arsenal.js','truth-ave-tactical.js','truth-ave-police.js','truth-ave-musclecar.js','truth-ave-carphysics.js','truth-ave-v8.js','truth-ave-openings.js','game-input.js','truthave.html','truthave.css','truth-ave-key.jpg','truth-ave-street.jpg','killa-city.html','killa-city.css','killa-city.js','hall-v2.js','hall/scenes.json','hall/flagship.webp'];
 export function buildCasino(out=join(repo,'dist-casino')) {
   out=resolve(out);
   // Never erase source files or an arbitrary output directory.
@@ -34,6 +34,11 @@ export function buildCasino(out=join(repo,'dist-casino')) {
   const postfx=join(target,'postfx.js'),fx=readFileSync(postfx,'utf8').replace(/from\s*"three"/g,'from"./three.module.js"');
   if(/from\s*"three"/.test(fx)||!fx.includes('./three.module.js'))throw Error('postfx.js must import the shared three.module.js');
   writeFileSync(postfx,fx);
+  // Optional visual layer, same shared Three.js module; no CDN, no CSP changes.
+  buildSync({entryPoints:[join(floor,'oracle-gltf-src.js')],bundle:true,minify:true,format:'esm',target:'es2022',outfile:join(target,'oracle-gltf.js'),external:['three']});
+  const gltfBundle=join(target,'oracle-gltf.js'),gltfCode=readFileSync(gltfBundle,'utf8').replace(/from\s*"three"/g,'from"./three.module.js"');
+  if(/from\s*"three"/.test(gltfCode)||!gltfCode.includes('./three.module.js'))throw Error('oracle-gltf.js must import the shared three.module.js');
+  writeFileSync(gltfBundle,gltfCode);
   // The Pinnacle Game: chess.js rules, Stockfish 19 (GPL-3.0) and the Sovereign core.
   buildSync({entryPoints:[join(floor,'chess-rules-src.js')],bundle:true,minify:true,format:'esm',target:'es2020',outfile:join(target,'chess-rules.js'),logLevel:'error'});
   const sf=join(repo,'node_modules/stockfish/bin');
@@ -89,3 +94,4 @@ if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.u
   console.log('Built full casino:',r.out);
   console.log(r.preservedOpening?'Original floor opening preserved.':'Floor uses existing checked-in Blueback opening; separate HRM cut not in source.');
 }
+

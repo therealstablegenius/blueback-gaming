@@ -8,6 +8,7 @@ import {cleanChat, cleanName} from './src/world.ts';
 import {sitePagePolicy} from './src/site-assets.ts';
 import {buildCasino} from './deploy/build-casino.mjs';
 import {openStore} from './local.mjs';
+import './test-oracle-visuals.mjs';
 
 test('Genesis Rotation is seeded with every band and no invented links', () => {
  const g = genesisState();
@@ -80,7 +81,7 @@ test('floor policy allows the stage streams and queue sync, nothing else new', (
 
 test('the build ships the Oracle world modules, bloom and HLS', () => {
  const {out} = buildCasino();
- for (const f of ['walk.js', 'kc-world.js', 'casino-hall.js', 'sanctum.js', 'amphitheater.js', 'oracle-audio.js', 'ezmerelda-oracle.js', 'stage-queue.js', 'presence.js', 'postfx.js', 'hls.js'])
+ for (const f of ['walk.js', 'kc-world.js', 'casino-hall.js', 'sanctum.js', 'amphitheater.js', 'oracle-audio.js', 'ezmerelda-oracle.js', 'stage-queue.js', 'presence.js', 'postfx.js', 'hls.js', 'oracle-visuals.js', 'oracle-visual-fit.js', 'oracle-gltf.js'])
   assert.ok(existsSync(join(out, 'casino-floor', f)), f);
  const fx = readFileSync(join(out, 'casino-floor', 'postfx.js'), 'utf8');
  assert.ok(fx.includes('./three.module.js') && !/from\s*"three"/.test(fx));
@@ -131,3 +132,4 @@ test('server and admin-panel preset lists are identical', async () => {
  const browser = new Function(js.replace('export const LIVE_LOCAL =', 'return'))();
  assert.deepEqual(JSON.parse(JSON.stringify(browser)), JSON.parse(JSON.stringify(LIVE_LOCAL)));
 });
+
