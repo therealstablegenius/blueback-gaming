@@ -1,0 +1,71 @@
+name: Monitor bluebackgaming.com
+
+# Every 10 minutes: pages, game code, APIs and live hubs. After every deploy: a deep run that also
+# joins the Arena for a moment. Anything red opens (or updates) one "Site monitor" issue — GitHub emails
+# Howard — and the issue closes itself when everything is green again.
+on:
+  schedule:
+    - cron: '*/10 * * * *'
+  workflow_run:
+    workflows: ['Deploy casino (bluebackgaming worker)']
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+  actions: read
+
+concurrency:
+  group: site-monitor
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: deploy/monitor.mjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Deploy result
+        id: deploy
+        if: github.event_name == 'workflow_run'
+        run: echo "conclusion=${{ github.event.workflow_run.conclusion }}" >> "$GITHUB_OUTPUT"
+      - name: Wait for the new deploy to settle
+        if: github.event_name == 'workflow_run'
+        run: sleep 20
+      - name: Check the live site
+        id: check
+        continue-on-error: true
+        run: node deploy/monitor.mjs ${{ github.event_name != 'schedule' && '--deep' || '' }}
+      - name: Open, update or close the monitor issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          SITE_OK: ${{ steps.check.outcome == 'success' }}
+          DEPLOY: ${{ steps.deploy.outputs.conclusion }}
+        run: |
+          TITLE="🔴 Site monitor: bluebackgaming.com needs attention"
+          gh label create site-monitor --color d73a4a --description "Automatic live-site monitor" -R "$REPO" 2>/dev/null || true
+          NUM=$(gh issue list -R "$REPO" --label site-monitor --state open --json number --jq '.[0].number' 2>/dev/null || true)
+          BAD=false; [ "$SITE_OK" != "true" ] && BAD=true; [ -n "$DEPLOY" ] && [ "$DEPLOY" != "success" ] && BAD=true
+          SIG=$( { echo "$DEPLOY"; grep -E '^- \*\*' monitor-report.md | sed -E 's/ \([0-9]+ ms\)$//'; } | sha1sum | cut -c1-12)
+          { [ -n "$DEPLOY" ] && [ "$DEPLOY" != "success" ] && echo "### ❌ The last deploy finished: **$DEPLOY**" && echo; cat monitor-report.md; echo; echo "Run: $RUN_URL"; echo "<!-- sig:$SIG -->"; } > body.md
+          if [ "$BAD" = true ]; then
+            if [ -z "$NUM" ]; then gh issue create -R "$REPO" --title "$TITLE" --label site-monitor --body-file body.md
+            else
+              # same problem as the last note and under an hour old: stay quiet (no comment every 10 minutes)
+              LAST=$(gh api "repos/$REPO/issues/$NUM/comments?per_page=100" --jq '[.[] | select(.body | contains("<!-- sig:"))] | last | [.body, .created_at] | @tsv' 2>/dev/null || true)
+              AGE=999999; case "$LAST" in *"sig:$SIG"*) AGE=$(( $(date +%s) - $(date -d "$(echo "$LAST" | awk -F'\t' '{print $NF}')" +%s) ));; esac
+              if [ "$AGE" -ge 3600 ]; then gh issue comment "$NUM" -R "$REPO" --body-file body.md; else echo "Same failure noted $((AGE/60)) min ago — not commenting again."; fi
+            fi
+          elif [ -n "$NUM" ]; then
+            gh issue comment "$NUM" -R "$REPO" --body "🟢 Recovered — every check passes again. $RUN_URL"
+            gh issue close "$NUM" -R "$REPO"
+          fi
