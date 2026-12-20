@@ -72,11 +72,11 @@ export class ClipPlayer {
     g.fillStyle = 'rgba(5,6,10,.72)'; g.fillRect(0, 0, W, 150); g.fillRect(0, H - 220, W, 220);
     g.fillStyle = '#f5b942'; g.font = '800 40px system-ui, sans-serif'; g.fillText('KANSAS CITY: TRUTH AVE RELAY', 28, 62);
     g.fillStyle = '#cbd5e1'; g.font = '600 26px system-ui, sans-serif'; g.fillText(c.title, 28, 110);
-    g.font = '600 26px Consolas, monospace';
+    g.font = '600 23px Consolas, monospace';
     g.fillStyle = s.ha && s.hd < 8 ? '#ff3b5c' : '#38e8ff';
     g.fillText(`HOWARD ${s.ha ? s.hd.toFixed(1) + ' m' : 'DORMANT'}  ·  ${s.sp.toFixed(1)} m/s  ·  TASK ${s.task}/9`, 28, H - 160);
-    g.fillStyle = '#f4f6fb'; g.fillText(`${s.street}  ·  STAMINA ${Math.round(s.st)}%  ·  TETHER ${Math.round(100 - s.tt)}%`, 28, H - 115);
-    g.fillStyle = '#94a3b8'; g.font = '500 22px Consolas, monospace'; g.fillText(`CHAIN ${s.chain}  ·  bluebackgaming.com/truth-ave`, 28, H - 70);
+    g.fillStyle = '#f4f6fb'; g.fillText(`${s.street.slice(0, 22)} · STAMINA ${Math.round(s.st)}% · TETHER ${Math.round(100 - s.tt)}%`, 28, H - 115);
+    g.fillStyle = '#94a3b8'; g.font = '500 20px Consolas, monospace'; g.fillText(`CHAIN ${s.chain} · bluebackgaming.com/truth-ave`, 28, H - 70);
     if (this.t >= this.s.length / HZ) this.stop();
   }
   stop() { if (this.done) return; this.done = true; if (this.rec && this.rec.state !== 'inactive') this.rec.stop(); else this.finish(); }

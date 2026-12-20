@@ -471,24 +471,69 @@ $('btn-howard').addEventListener('click', () => {
   save.afk -= 300; persist(); startRun('howard');
 });
 $('btn-run-again').addEventListener('click', resetToIntro);
+/* Clip theater: full screen on whatever device plays it, letterboxed (object-fit: contain). */
+const theater = $('clip-theater'); let clipBlob = null, clipExt = 'mp4', clipUrl = null, idleTimer = 0;
+function enterFullscreen(el) {
+  const req = el.requestFullscreen || el.webkitRequestFullscreen;
+  if (req && !document.fullscreenElement && !document.webkitFullscreenElement) {
+    try { const p = req.call(el, { navigationUI: 'hide' }); if (p && p.catch) p.catch(() => {}); } catch { /* not allowed here */ }
+  }
+  // iPhone Safari has no element fullscreen: use the video's native player when the clip is ready.
+}
+function exitFullscreen() { if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {}); else if (document.webkitFullscreenElement) document.webkitExitFullscreen?.(); }
+function wakeBar() { theater.classList.remove('idle'); clearTimeout(idleTimer); idleTimer = setTimeout(() => { if (!$('clip-video').hidden) theater.classList.add('idle'); }, 2500); }
+theater.addEventListener('pointermove', wakeBar); theater.addEventListener('pointerdown', wakeBar);
+function clipFileName() { return `truth-ave-clip-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')}.${clipExt}`; }
+$('clip-full').addEventListener('click', () => {
+  const v = $('clip-video');
+  if (!v.hidden && !theater.requestFullscreen && !theater.webkitRequestFullscreen && v.webkitEnterFullscreen) v.webkitEnterFullscreen();
+  else if (document.fullscreenElement || document.webkitFullscreenElement) exitFullscreen(); else enterFullscreen(theater);
+});
+$('clip-save').addEventListener('click', () => {
+  if (!clipUrl) return;
+  const a = document.createElement('a'); a.href = clipUrl; a.download = clipFileName(); document.body.append(a); a.click(); a.remove();
+});
+$('clip-share').addEventListener('click', async () => {
+  try { await navigator.share({ files: [new File([clipBlob], clipFileName(), { type: clipBlob.type })], title: 'Kansas City: Truth Ave Relay' }); } catch { /* cancelled */ }
+});
+$('clip-close').addEventListener('click', () => {
+  const v = $('clip-video'); v.pause(); v.removeAttribute('src'); v.load(); v.hidden = true;
+  if (clipUrl) { URL.revokeObjectURL(clipUrl); clipUrl = null; }
+  exitFullscreen(); theater.hidden = true; $('ending-screen').classList.remove('hidden');
+});
+document.addEventListener('fullscreenchange', () => { $('clip-full').textContent = document.fullscreenElement ? 'EXIT FULL SCREEN' : 'FULL SCREEN'; });
+
 $('btn-clip').addEventListener('click', () => {
   const samples = clip.window(); if (samples.length < 30 || !pickMime()) return;
   window.speechSynthesis?.cancel();
+  // Go full screen now, while the tap still counts as a user gesture.
+  theater.hidden = false; theater.classList.remove('idle');
+  $('clip-video').hidden = true; $('clip-live').hidden = false; $('clip-live').textContent = '';
+  for (const id of ['clip-save', 'clip-share', 'clip-close']) $(id).hidden = true;
+  $('clip-note').textContent = 'RECORDING YOUR CLIP…';
+  enterFullscreen(theater);
+  try { screen.orientation?.lock?.('portrait').catch(() => {}); } catch { /* desktop */ }
   $('ending-screen').classList.add('hidden'); $('clip-status').textContent = 'Recording your clip…';
   const prevPhase = state.phase; state.phase = 'replay';
   const runnerMesh = state.mode === 'howard' ? buildHoward() : buildRunner(state.character);
   const title = state.mode === 'howard' ? `HOWARD HUNT · ${state.huntSouls} SOUL${state.huntSouls === 1 ? "" : "S"}` : `${RUNNERS[state.character].name} · ${$('ending-title').textContent}`;
   const wasVisible = howard.mesh.visible;
+  $('tv-stage').style.visibility = 'hidden'; // the 9:16 composite is what shows, letterboxed
   clipPlayer = new ClipPlayer(samples, { renderer, scene, camera, runnerMesh, howardMesh: howard.mesh, animateHuman, title,
     onDone: (blob, ext) => {
       clipPlayer = null; state.phase = prevPhase; howard.mesh.visible = wasVisible;
-      $('ending-screen').classList.remove('hidden');
-      if (!blob) { $('clip-status').textContent = 'The clip could not be recorded in this browser.'; return; }
-      const url = URL.createObjectURL(blob), a = document.createElement('a');
-      a.href = url; a.download = `truth-ave-clip-${new Date().toISOString().slice(0, 19).replace(/[:T]/g, '-')}.${ext}`;
-      document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 30000);
-      $('clip-status').textContent = `Clip saved (${(blob.size / 1e6).toFixed(1)} MB, 9:16 ${ext.toUpperCase()}).`;
+      $('tv-stage').style.visibility = ''; $('clip-live').textContent = '';
+      if (!blob) { $('clip-status').textContent = 'The clip could not be recorded in this browser.'; exitFullscreen(); theater.hidden = true; $('ending-screen').classList.remove('hidden'); return; }
+      clipBlob = blob; clipExt = ext; if (clipUrl) URL.revokeObjectURL(clipUrl); clipUrl = URL.createObjectURL(blob);
+      const v = $('clip-video'); v.src = clipUrl; v.hidden = false; $('clip-live').hidden = true;
+      v.play().catch(() => {});
+      $('clip-note').textContent = `YOUR CLIP · 9:16 ${ext.toUpperCase()} · ${(blob.size / 1e6).toFixed(1)} MB`;
+      $('clip-save').hidden = false; $('clip-close').hidden = false;
+      $('clip-share').hidden = !(navigator.canShare && navigator.canShare({ files: [new File([blob], 'clip.' + ext, { type: blob.type })] }));
+      $('clip-status').textContent = 'Clip ready — saved to this screen; press SAVE VIDEO to keep it.';
+      wakeBar();
     } });
+  $('clip-live').append(clipPlayer.out);
 });
 
 /* ============================================================================

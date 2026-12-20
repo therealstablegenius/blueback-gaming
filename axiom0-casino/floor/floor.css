@@ -992,3 +992,55 @@ body.oc-playing .oracle-world .walk-hint { bottom: calc(104px + env(safe-area-in
 @media (max-width: 640px) { .oc-bar { top: 56px; font-size: .72rem; } .oc-subs { font-size: .95rem; bottom: calc(150px + env(safe-area-inset-bottom)); } .oc-timeline { bottom: calc(96px + env(safe-area-inset-bottom)); } }
 @media (prefers-reduced-motion: reduce) { .oc-subs span span, .oc-float span, .oc-hud.overdrive .oc-flow i { animation: none; } }
 .oc-hud[hidden], .oc-hud [hidden], .oc-promo[hidden], .oc-subs[hidden], .oc-menu[hidden], .oc-menu [hidden] { display: none !important; }
+
+/* ---------- BLUEBACK TV: full-screen theater ----------
+   In the TV Lounge the set fills the whole screen like the Oracle 3D world: the
+   picture is the largest 16:9 that fits (no stretching, no cropping), with a slim
+   control bar underneath. Phones in portrait get full width; landscape fills height. */
+.tv-exit { display: none; }
+body[data-room="tv"][data-view="room"] { overflow: hidden; }
+body[data-room="tv"][data-view="room"] #room-tv .tv {
+  position: fixed; inset: 0; z-index: 60; margin: 0; max-width: none; width: auto; border: 0; border-radius: 0;
+  box-shadow: none; padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+  display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; gap: 6px; background: #05040a;
+}
+body[data-room="tv"][data-view="room"] .tv-marquee { margin: 0; align-items: center; }
+body[data-room="tv"][data-view="room"] .tv-exit {
+  display: inline-block; order: -1; margin-right: 4px; padding: 6px 12px; border: 1px solid #b8860b; border-radius: 999px;
+  color: #ffd28a; text-decoration: none; font-weight: 700; font-size: .85rem;
+}
+body[data-room="tv"][data-view="room"] .tv-screen-wrap {
+  container-type: size; min-height: 0; min-width: 0; display: flex; align-items: center; justify-content: center;
+}
+body[data-room="tv"][data-view="room"] .tv-stage {
+  width: min(100cqw, 100cqh * 16 / 9); height: min(100cqh, 100cqw * 9 / 16); aspect-ratio: auto; border-radius: 6px;
+}
+body[data-room="tv"][data-view="room"] .tv-now { margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: .9rem; }
+body[data-room="tv"][data-view="room"] .tv-desc, body[data-room="tv"][data-view="room"] .tv-note { display: none; }
+body[data-room="tv"][data-view="room"] .tv-controls { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+body[data-room="tv"][data-view="room"] .tv-controls button { min-height: 40px; padding: 6px 12px; }
+body[data-room="tv"][data-view="room"] .tv-vol { min-width: 160px; }
+body[data-room="tv"][data-view="room"] .tv-guide {
+  position: absolute; right: 10px; bottom: 70px; width: min(380px, calc(100vw - 20px)); max-height: 60vh; overflow: auto;
+  background: rgba(10, 8, 18, .96); border: 1px solid #b8860b; border-radius: 10px; padding: 10px; z-index: 2;
+}
+@media (max-height: 480px) { /* phone landscape: give the picture every pixel */
+  body[data-room="tv"][data-view="room"] .tv-now { display: none; }
+  body[data-room="tv"][data-view="room"] .tv-controls button { min-height: 34px; padding: 4px 9px; font-size: .8rem; }
+}
+.tv-stage:fullscreen { width: 100vw; height: 100vh; border: 0; border-radius: 0; }
+@media (max-height: 480px) and (orientation: landscape) { /* phone sideways: picture full height, controls in a side rail */
+  body[data-room="tv"][data-view="room"] #room-tv .tv {
+    grid-template-columns: minmax(0, 1fr) 118px; grid-template-rows: auto minmax(0, 1fr);
+    grid-template-areas: "screen bar" "screen ctl"; padding: 6px calc(6px + env(safe-area-inset-right)) 6px calc(6px + env(safe-area-inset-left));
+  }
+  body[data-room="tv"][data-view="room"] .tv-screen-wrap { grid-area: screen; }
+  body[data-room="tv"][data-view="room"] .tv-marquee { grid-area: bar; flex-direction: column; align-items: stretch; gap: 4px; }
+  body[data-room="tv"][data-view="room"] .tv-brand, body[data-room="tv"][data-view="room"] .tv-edition { display: none; }
+  body[data-room="tv"][data-view="room"] .tv-live { margin: 0; text-align: center; }
+  body[data-room="tv"][data-view="room"] .tv-exit { text-align: center; margin: 0; }
+  body[data-room="tv"][data-view="room"] .tv-controls { grid-area: ctl; flex-direction: column; flex-wrap: nowrap; justify-content: flex-start; overflow-y: auto; min-height: 0; }
+  body[data-room="tv"][data-view="room"] .tv-controls button { width: 100%; }
+  body[data-room="tv"][data-view="room"] .tv-vol { display: none; }
+  body[data-room="tv"][data-view="room"] .tv-guide { bottom: 10px; right: 134px; }
+}
