@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {RULES,MATH,spin,evaluate,bestLine,freshSeed,sha256,fromHex} from './src/slot-engine.ts';
-import {MachineCore} from './src/machine.ts';
+import {MachineCore,OPERATIONAL_RATES} from './src/machine.ts';
 import {openStore,localServer} from './local.mjs';
 import {checkoutIntent,createApprovedCheckout} from './peer-checkout.mjs';
 const testSeed='a'.repeat(64),client='b'.repeat(64);
@@ -17,6 +17,8 @@ test('classic 10x only when all 3 special symbols align',()=>{
  assert.equal(evaluate('classic',[['SEVEN'],['SEVEN'],['SEVEN']],2).totalWin,50);
  assert.equal(bestLine('five',['WILD','WILD','WILD','CHERRY','BELL']).multiplier,35);
  // Blueback Royale flagship: exact enumeration over all 64³ outcomes, 97–98% RTP band
+ // the prize reserve takes in more than any game pays back on average (no slow drain)
+ for(const [m,op] of Object.entries(OPERATIONAL_RATES))assert.ok(100-op-1>MATH[m].rtp*100,m+' contribution covers RTP');
  assert.equal(MATH.royale.numerator,'255583');assert.equal(MATH.royale.denominator,'262144');assert.ok(MATH.royale.rtp>0.97&&MATH.royale.rtp<0.98);
  assert.equal(bestLine('royale',['WILD','SEVEN','SEVEN']).multiplier,60);assert.equal(bestLine('royale',['WILD','WILD','WILD']).multiplier,500);
  for(const r of [0,1,2]){const st=RULES.royale.reelStrips[r];assert.equal(st.length,64);for(const sym of RULES.royale.symbols)assert.equal(st.filter(x=>x===sym.id).length,sym.weight)}
@@ -43,7 +45,7 @@ test('full authenticated machine flow and accounting',async()=>{
   assert.equal((await call('POST','/demo/deposit',{amountCredits:1000},'add-credit-test-123')).data.availableCredits,2000);
   assert.equal((await call('POST','/demo/deposit',{amountCredits:1001},'add-credit-test-123')).status,409);
   assert.equal((await call('POST','/demo/deposit',{amountCredits:1000},'cross-origin-123456',{Origin:'https://evil.test'})).status,403);
-  let wager=0,paid=0,progressivePaid=0;
+  let wager=0,paid=0,progressivePaid=0,ops=0;
   for(const mode of ['classic','single','five','royale']){
    const c=(await call('POST','/fairness/commitment',{mode})).data;assert.equal(c.serverSeed,undefined);
    assert.equal((await call('POST','/fairness/commitment',{mode})).data.commitmentId,c.commitmentId);
@@ -51,10 +53,10 @@ test('full authenticated machine flow and accounting',async()=>{
    const key='spin-valid-'+mode+'-123456';const [a,b]=await Promise.all([call('POST','/spin',data,key),call('POST','/spin',data,key)]);
    assert.equal(a.status,200);assert.deepEqual(a.data,b.data);assert.equal(a.data.proof.serverSeedHash,c.serverSeedHash);assert.equal(a.data.proof.rulesHash,c.rulesHash);
    const v=await spin(mode,a.data.proof.serverSeed,data.clientSeed,c.nonce,2);assert.deepEqual(v.grid,a.data.grid);assert.equal(v.totalWin,a.data.totalWin);
-   assert.equal((await call('POST','/spin',data,key+'-new')).status,409);wager+=a.data.totalBet;paid+=a.data.totalWin;progressivePaid+=a.data.progressiveWin;
+   assert.equal((await call('POST','/spin',data,key+'-new')).status,409);wager+=a.data.totalBet;paid+=a.data.totalWin;progressivePaid+=a.data.progressiveWin;ops+=a.data.totalBet*OPERATIONAL_RATES[mode];
   }
-  const f=(await call('GET','/machine-math')).data;assert.equal(f.wageredHundredths,wager*100);assert.equal(f.operationalHundredths,wager*8);assert.equal(f.progressiveHundredths,wager-progressivePaid*100);assert.equal(f.paidHundredths,(paid+progressivePaid)*100);
-  assert.equal(f.prizeHundredths,500000+wager*91-paid*100);
+  const f=(await call('GET','/machine-math')).data;assert.equal(f.wageredHundredths,wager*100);assert.equal(f.operationalHundredths,ops);assert.equal(f.progressiveHundredths,wager-progressivePaid*100);assert.equal(f.paidHundredths,(paid+progressivePaid)*100);
+  assert.equal(f.prizeHundredths,500000+wager*99-ops-paid*100);
   const before=(await call('GET','/balance')).data.availableCredits;
   const p=await call('POST','/request-payout',{amountCredits:500},'withdrawal-test-123');assert.equal(p.status,202);assert.equal(p.data.realMoneyTransferred,false);
   assert.equal((await call('GET','/balance')).data.reservedCredits,500);
@@ -183,4 +185,26 @@ test('Blueback Royale is offered once to cabinets that predate it; an operator w
  old.exec('INSERT INTO cabinet_settings VALUES(1,4,?,?)',legacy,1);
  const migrated=new MachineCore(old);assert.ok(migrated.settings().settings.enabledGames.includes('royale'));assert.equal(migrated.settings().revision,5);
  assert.equal(new MachineCore(old).settings().revision,5,'runs once');
+});
+
+test('responsible play is enforced by the server: daily loss cap (lower now, raise in 24 h), reality check every 30 min, spin-rate cap',async t=>{
+ t.mock.timers.enable({apis:['Date'],now:Date.UTC(2026,11,20,12,0,0)});
+ const store=openStore(),core=new MachineCore(store);
+ const session=await core.newSession(new Request('http://x/demo/session',{method:'POST'}));const account=(await session.json()).account;
+ const play=async()=>{const c=await core.commit(account,'classic');return core.play(account,crypto.randomUUID(),{mode:'classic',betPerLine:2,clientSeed:freshSeed(),commitmentId:c.commitmentId})};
+ let v=core.limitsView(account);assert.equal(v.dailyLossCap,5000);assert.equal(v.enforcedBy,'server');
+ // lowering applies at once; raising waits 24 h
+ v=core.setLossCap(account,100);assert.equal(v.dailyLossCap,100);
+ v=core.setLossCap(account,3000);assert.equal(v.dailyLossCap,100);assert.equal(v.pendingLossCap,3000);
+ // play until the cap stops a wager whose loss would pass 100 credits
+ let stopped=null;for(let i=0;i<400&&!stopped;i++){t.mock.timers.tick(2000);try{await play()}catch(e){stopped=e}}
+ assert.ok(stopped&&stopped.status===409&&/loss limit/.test(stopped.message),'loss cap enforced: '+(stopped&&stopped.message));assert.ok(core.limitsView(account).netLossToday<=100);
+ // next UTC day: counters reset; 24 h later the raise is live
+ t.mock.timers.tick(86400*1000);v=core.limitsView(account);assert.equal(v.netLossToday,0);assert.equal(v.dailyLossCap,3000);assert.equal(v.pendingLossCap,null);
+ // reality check: after 30 minutes the server refuses spins until the player reviews the session
+ t.mock.timers.tick(31*60*1000);await assert.rejects(play(),(e)=>e.status===428);
+ v=core.realityAck(account);assert.equal(v.realityCheckDue,false);t.mock.timers.tick(2000);await play();
+ // spin-rate cap: 60 settled spins a minute
+ let rate=null;for(let i=0;i<70&&!rate;i++){try{await play()}catch(e){if(e.status===429&&/rate|Too many|many/i.test(e.message))rate=e;else if(e.status!==429)throw e}}
+ assert.ok(rate,'rate cap enforced');
 });

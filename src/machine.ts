@@ -7,13 +7,20 @@ import type {Mode} from './slot-engine.ts';
 export type Store={exec:(sql:string,...args:any[])=>any[],tx:<T>(fn:()=>T)=>T};
 const MODE='DEMO_ONLY', MAX=1000000000, MIN_CASHOUT=500, MIN_ADD=1, MAX_ADD=10000;
 // All machine-fund buckets use integer hundredths of a demonstration credit.
-const INITIAL_RESERVE=500000, OPERATIONAL_RATE=8, PROGRESSIVE_RATE=PROGRESSIVE_POLICY.ratePercent;
+const INITIAL_RESERVE=500000, PROGRESSIVE_RATE=PROGRESSIVE_POLICY.ratePercent;
+// Operations share per credit played, by game: the prize reserve must take in at least what a game pays back on average,
+// so a 97.50% RTP game keeps 1% for operations (1% feeds the progressive, 98% funds prizes) instead of the default 8%.
+export const OPERATIONAL_RATES:Record<Mode,number>={classic:6,single:8,five:8,royale:1};
 const ORACLE_ACCOUNT="blueback-gaming:peer-progressive:demo-v1";
 export type OracleConfig={readKey?:string,signingKey?:string,peerWalletAddress?:string;account?:string};
 const strong=(v:unknown):v is string=>typeof v==="string"&&v.length>=32&&v.length<=512;
 const KEY=/^[A-Za-z0-9_-]{16,128}$/;
 const SEED=/^[0-9a-f]{64}$/;
 const NOW=()=>Math.floor(Date.now()/1000);
+// Responsible play, enforced here on the server (never in the browser): daily net-loss cap (lower now, raise after 24 h),
+// a reality check every 30 minutes of play, and a spin-rate cap.
+export const PLAY_GUARD={defaultLossCap:5000,minLossCap:100,maxLossCap:50000,raiseDelaySec:86400,realityCheckSec:1800,spinsPerMinute:60} as const;
+const UTC_DAY=(t:number)=>new Date(t*1000).toISOString().slice(0,10);
 class Fault extends Error {status:number;constructor(status:number,reason:string){super(reason);this.status=status;}}
 function ensure(x:any,status:number,reason:string){if(!x)throw new Fault(status,reason);}
 function mode(x:any):Mode{ensure(typeof x==='string'&&Object.hasOwn(RULES,x),400,'Invalid game mode');return x as Mode;}
@@ -52,6 +59,7 @@ export class MachineCore{
   'CREATE TABLE IF NOT EXISTS requests(account TEXT NOT NULL REFERENCES accounts(id),kind TEXT NOT NULL,key TEXT NOT NULL,payload TEXT NOT NULL,response TEXT NOT NULL,PRIMARY KEY(account,kind,key))',
   "CREATE TABLE IF NOT EXISTS payouts(id TEXT PRIMARY KEY,account TEXT NOT NULL REFERENCES accounts(id),amount INTEGER NOT NULL CHECK(amount>=500),status TEXT NOT NULL CHECK(status IN ('PENDING_SIMULATION','SIMULATED_SETTLED')),created INTEGER NOT NULL,resolved INTEGER)",
   'CREATE INDEX IF NOT EXISTS due_payouts ON payouts(status,created)',
+  'CREATE TABLE IF NOT EXISTS play_guard(account TEXT PRIMARY KEY REFERENCES accounts(id),day TEXT NOT NULL,wagered INTEGER NOT NULL,won INTEGER NOT NULL,spins INTEGER NOT NULL,loss_cap INTEGER NOT NULL,cap_next INTEGER,cap_next_at INTEGER,check_at INTEGER NOT NULL,session_start INTEGER NOT NULL)',
   'CREATE TABLE IF NOT EXISTS limits(bucket TEXT PRIMARY KEY,start INTEGER NOT NULL,n INTEGER NOT NULL)',
   'CREATE TABLE IF NOT EXISTS machine_funds(id INTEGER PRIMARY KEY CHECK(id=1),operational INTEGER NOT NULL CHECK(operational>=0),prize INTEGER NOT NULL CHECK(prize>=0),progressive INTEGER NOT NULL CHECK(progressive>=0),wagered INTEGER NOT NULL CHECK(wagered>=0),paid INTEGER NOT NULL CHECK(paid>=0))',
   'CREATE TABLE IF NOT EXISTS machine_journal(spin_id TEXT PRIMARY KEY,mode TEXT NOT NULL,wager INTEGER NOT NULL,paid INTEGER NOT NULL,operational_delta INTEGER NOT NULL,prize_delta INTEGER NOT NULL,progressive_delta INTEGER NOT NULL,created INTEGER NOT NULL)',
@@ -146,12 +154,28 @@ export class MachineCore{
    return {commitmentId,serverSeedHash:hash,nonce,rulesHash:rh,mode:game};
   });
  }
+ guardRow(id:string){
+  const t=NOW(),day=UTC_DAY(t);let g=this.one('SELECT * FROM play_guard WHERE account=?',id);
+  if(!g){this.db.exec('INSERT INTO play_guard VALUES(?,?,0,0,0,?,NULL,NULL,?,?)',id,day,PLAY_GUARD.defaultLossCap,t+PLAY_GUARD.realityCheckSec,t);g=this.one('SELECT * FROM play_guard WHERE account=?',id);}
+  if(g.day!==day){this.db.exec('UPDATE play_guard SET day=?,wagered=0,won=0,spins=0 WHERE account=?',day,id);g={...g,day,wagered:0,won:0,spins:0};}
+  if(g.cap_next!==null&&g.cap_next_at<=t){this.db.exec('UPDATE play_guard SET loss_cap=?,cap_next=NULL,cap_next_at=NULL WHERE account=?',g.cap_next,id);g={...g,loss_cap:g.cap_next,cap_next:null,cap_next_at:null};}
+  return g;
+ }
+ limitsView(id:string){return this.db.tx(()=>this.limitsNow(id))}
+ limitsNow(id:string){{const g=this.guardRow(id),t=NOW();return {mode:MODE,day:g.day,wageredToday:g.wagered,wonToday:g.won,netLossToday:Math.max(0,g.wagered-g.won),spinsToday:g.spins,
+  dailyLossCap:g.loss_cap,pendingLossCap:g.cap_next,pendingLossCapAt:g.cap_next_at,nextRealityCheckAt:g.check_at,realityCheckDue:t>=g.check_at,playingMinutes:Math.floor((t-g.session_start)/60),policy:PLAY_GUARD,enforcedBy:'server'}}}
+ setLossCap(id:string,cap:number){return this.db.tx(()=>{const g=this.guardRow(id),t=NOW();
+  if(cap<=g.loss_cap)this.db.exec('UPDATE play_guard SET loss_cap=?,cap_next=NULL,cap_next_at=NULL WHERE account=?',cap,id); // lowering: right away
+  else this.db.exec('UPDATE play_guard SET cap_next=?,cap_next_at=? WHERE account=?',cap,t+PLAY_GUARD.raiseDelaySec,id);    // raising: after a 24 h cool-off
+  return this.limitsNow(id)})}
+ realityAck(id:string){return this.db.tx(()=>{this.guardRow(id);this.db.exec('UPDATE play_guard SET check_at=? WHERE account=?',NOW()+PLAY_GUARD.realityCheckSec,id);return this.limitsNow(id)})}
  async play(id:string,k:string,data:any,nodeId?:string){
   keys(data,['mode','betPerLine','clientSeed','commitmentId']);
   const game=mode(data.mode),bet=integer(data.betPerLine,1,Math.floor(100/RULES[game].lines.length));
   ensure(typeof data.clientSeed==='string'&&SEED.test(data.clientSeed)&&typeof data.commitmentId==='string'&&KEY.test(data.commitmentId),400,'Invalid seed or commitment');
   const payload=JSON.stringify([game,bet,data.clientSeed,data.commitmentId]),replay=this.replay(id,'SPIN',k,payload);if(replay)return replay;
   this.accepts(game);
+  this.limit('spins:'+id,PLAY_GUARD.spinsPerMinute);
   const c=this.one('SELECT * FROM commitments WHERE id=? AND account=? AND mode=?',data.commitmentId,id,game);ensure(c&&!c.used,409,'Commitment missing or already used');
   const outcome=await spin(game,c.seed,data.clientSeed,c.nonce,bet);
   ensure(outcome.proof.serverSeedHash===c.hash&&outcome.proof.rulesHash===c.rules_hash,409,'Engine rules changed; commitment requires review');
@@ -160,10 +184,13 @@ export class MachineCore{
    this.accepts(game);
    const current=this.one('SELECT used FROM commitments WHERE id=? AND account=?',c.id,id);ensure(current&&!current.used,409,'Commitment already consumed');
    const a=this.account(id);ensure(a.available>=outcome.totalBet,409,'Insufficient credits');
+   const g=this.guardRow(id),tNow=NOW();
+   ensure(tNow<g.check_at,428,'Reality check: you have been playing a while. Review your session to keep playing.');
+   ensure(g.wagered-g.won+outcome.totalBet<=g.loss_cap,409,'Daily practice loss limit reached ('+g.loss_cap+' credits). It resets at midnight UTC.');
    // Guard the maximum possible win independently of the chosen outcome.
    const maxMultiplier=Math.max(...RULES[game].symbols.flatMap(s=>[s.payout3,s.payout4,s.payout5]));
    const maxLiability=100*bet*RULES[game].lines.length*maxMultiplier;
-   const wager=outcome.totalBet*100,basePaid=outcome.totalWin*100,operational=outcome.totalBet*OPERATIONAL_RATE,progressive=outcome.totalBet*PROGRESSIVE_RATE,contribution=wager-operational-progressive;
+   const wager=outcome.totalBet*100,basePaid=outcome.totalWin*100,operational=outcome.totalBet*OPERATIONAL_RATES[game],progressive=outcome.totalBet*PROGRESSIVE_RATE,contribution=wager-operational-progressive;
    const funds=this.one('SELECT * FROM machine_funds WHERE id=1');
    const progressiveBefore=funds.progressive,availablePool=progressiveBefore+progressive;
    ensure(Number.isSafeInteger(availablePool),409,'Progressive accounting limit');
@@ -186,6 +213,7 @@ export class MachineCore{
    if(outcome.totalWin)balance=this.move(id,spinId,'WIN',outcome.totalWin,0);
    if(progressiveWin)balance=this.move(id,spinId,'PROGRESSIVE_WIN',progressiveWin,0);
    this.db.exec('UPDATE commitments SET used=1 WHERE id=?',c.id);
+   this.db.exec('UPDATE play_guard SET wagered=wagered+?,won=won+?,spins=spins+1 WHERE account=?',outcome.totalBet,totalAward,id);
    return this.remember(id,'SPIN',k,payload,{mode:MODE,game,spinId,commitmentId:c.id,...outcome,progressiveWin,totalAward,oracle:{account:this.oracleAccount,seq:oracleSeq,poolBeforeHundredths:progressiveBefore,contributionHundredths:progressive,awardHundredths:award,poolAfterHundredths:progressiveAfter},...balance});
   });
  }
@@ -353,13 +381,16 @@ export class MachineCore{
    if(req.method==='POST'&&path==='/demo/session')return await this.newSession(req);
    if(['/create-checkout-session','/webhook','/deposit','/live/payout'].includes(path))return reply({mode:MODE,error:'Live money and provider callbacks disabled'},503);
    // Rules, paytables, reel strips and exact RTP are public: no account needed to read them.
-   if(req.method==='GET'&&path==='/game-rules'){return reply({mode:MODE,rules:RULES,math:MATH,rulesHashes:{classic:await rulesHash('classic'),single:await rulesHash('single'),five:await rulesHash('five'),royale:await rulesHash('royale')}});}
+   if(req.method==='GET'&&path==='/game-rules'){return reply({mode:MODE,rules:RULES,math:MATH,operationalRates:OPERATIONAL_RATES,progressiveRate:PROGRESSIVE_RATE,rulesHashes:{classic:await rulesHash('classic'),single:await rulesHash('single'),five:await rulesHash('five'),royale:await rulesHash('royale')}});}
    const id=await this.sessionId(req);ensure(id,401,'Session required');this.limit('account:'+id,120);this.settleDue();
    if(req.method==='GET'&&path==='/balance'){const a=this.account(id!);return reply({mode:MODE,availableCredits:a.available,reservedCredits:a.reserved,wallet:'demo-wallet-'+id!.slice(-8),redeemable:false});}
    if(req.method==='GET'&&path==='/machine-math'){const f=this.one('SELECT * FROM machine_funds WHERE id=1');return reply({mode:MODE,operationalHundredths:f.operational,prizeHundredths:f.prize,progressiveHundredths:f.progressive,wageredHundredths:f.wagered,paidHundredths:f.paid,observedRTP:f.wagered?f.paid/f.wagered:null,operationalRate:0.08,progressiveRate:PROGRESSIVE_RATE/100,progressiveAwardConfigured:true,oracleAccount:this.oracleAccount,oracleWalletConfigured:Boolean(this.oracle.peerWalletAddress),progressivePolicy:PROGRESSIVE_POLICY});}
    if(req.method==='GET'&&path==='/payouts')return reply({mode:MODE,payouts:this.db.exec('SELECT id,amount,status,created AS created_at,resolved AS resolved_at FROM payouts WHERE account=? ORDER BY created DESC,rowid DESC LIMIT 20',id)});
    if(req.method==='GET'&&path==='/activity')return reply({mode:MODE,activity:this.db.exec('SELECT kind AS category,available_delta AS delta_available,created AS created_at FROM ledger WHERE account=? ORDER BY seq DESC LIMIT 20',id)});
    if(req.method==='POST'&&path==='/fairness/commitment'){const data=await readBody(req);keys(data,['mode']);return reply(await this.commit(id!,mode(data.mode)));}
+   if(req.method==='GET'&&path==='/limits')return reply(this.limitsView(id!));
+   if(req.method==='POST'&&path==='/limits'){const data=await readBody(req);keys(data,['dailyLossCap']);return reply(this.setLossCap(id!,integer(data.dailyLossCap,PLAY_GUARD.minLossCap,PLAY_GUARD.maxLossCap)));}
+   if(req.method==='POST'&&path==='/reality-check'){const data=await readBody(req);keys(data,[]);return reply(this.realityAck(id!));}
    if(req.method==='POST'&&path==='/spin')return reply(await this.play(id!,idem(req),await readBody(req),(await this.nodeAuth(req,'browser'))?.id));
    if(req.method==='POST'&&path==='/demo/deposit'){const data=await readBody(req);keys(data,['amountCredits']);return reply(this.add(id!,idem(req),integer(data.amountCredits,MIN_ADD,MAX_ADD)));}
    if(req.method==='POST'&&path==='/request-payout'){const data=await readBody(req);keys(data,['amountCredits']);return reply(this.payout(id!,idem(req),integer(data.amountCredits,MIN_CASHOUT,MAX)),202);}
