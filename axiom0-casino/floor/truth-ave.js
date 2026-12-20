@@ -41,6 +41,7 @@ import { skylineLandmark, kitOn, QUALITY_LOW, worldPBR } from './kc-kit.js';
 import { reserveStorefronts, placeStorefronts } from './kc-storefronts.js';
 import { CITY, cityText } from './truth-ave-city.js';
 import { buildCitySet } from './stl-landmarks.js';
+import { renderLive } from './live-feeds.js';
 
 const $ = (id) => document.getElementById(id);
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -48,6 +49,7 @@ const coarse = window.matchMedia('(pointer: coarse)').matches;
 // Full quality on every device by default (Howard's call); ?quality=low brings back the low-power mode.
 const LOW = QUALITY_LOW;
 const params = new URLSearchParams(location.search);
+renderLive(document.getElementById('live-feeds'), CITY.id, CITY.name.toUpperCase());
 // Other cities (St. Louis): every on-screen string, now and later, gets the city's wording; the story intro
 // goes on the start screen.
 if (CITY.text.length) {

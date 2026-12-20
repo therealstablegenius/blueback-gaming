@@ -288,3 +288,10 @@ body.subs-bg #voice-caption { background: #000 !important; color: #fff !importan
 /* Other cities: the story on the start screen */
 .story-kicker { color: #9fe8ff; letter-spacing: .28em; font-size: 12px; margin: -4px 0 8px; }
 .story-intro { max-width: 760px; margin: 0 auto 14px; color: #d9d2e8; font-style: italic; line-height: 1.55; }
+
+/* Live public feeds in the pause menu */
+.live-feeds { display: grid; gap: 6px; margin: 10px 0; text-align: left; }
+.live-feeds .live-head { color: #9fe8ff; letter-spacing: .2em; font-size: 11px; }
+.live-feeds .live-link { display: block; padding: 8px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.04); color: #eef2f8; text-decoration: none; font-size: 13px; }
+.live-feeds .live-link:hover { border-color: #f5b942; }
+.live-feeds .live-fine { color: #94a3b8; font-size: 11px; margin: 2px 0 0; }

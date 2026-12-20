@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>I-70 · ACROSS MISSOURI // BLUEBACK 3D ENGINE</title>
+<meta name="description" content="Drive I-70 across Missouri, Kansas City to St. Louis and back: every real exit and mile marker, town stops, the Missouri State Highway Patrol, a muscle car or a motorcycle.">
+<link rel="stylesheet" href="i70.css">
+</head>
+<body>
+<div id="stage"></div>
+
+<div id="i70-menu" class="i70-panel">
+  <div class="i70-kicker">BLUEBACK 3D ENGINE · HIGHWAY</div>
+  <h1><span class="shield">70</span> I-70 · ACROSS MISSOURI</h1>
+  <p class="i70-sub">Kansas City to St. Louis and back on the real interstate: every exit number, every mile marker, every town between. 70 in a 70 — or deal with the Missouri State Highway Patrol.</p>
+  <div class="i70-row" role="group" aria-label="Run">
+    <button type="button" class="i70-pick on" data-mode="castle"><b>THE CASTLE RUN</b><small>Start in KC · sliders at Black Castle, Exit 249B St. Louis · then drive them back warm</small></button>
+    <button type="button" class="i70-pick" data-mode="gates"><b>THE GATES RUN</b><small>Start in St. Louis · burnt ends at Gate City Bar-B-Q, Exit 3A KC · then drive them back</small></button>
+    <button type="button" class="i70-pick" data-mode="pickup_kc"><b>THE PICKUP · KC</b><small>Your girl needs a ride to St. Louis to get her kids from their dad — then everybody home</small></button>
+    <button type="button" class="i70-pick" data-mode="pickup_stl"><b>THE PICKUP · STL</b><small>Same ride from the St. Louis side: to KC for the kids, then home</small></button>
+    <button type="button" class="i70-pick" data-mode="como"><b>THE AIRPORT RUN · COLUMBIA</b><small>Columbia → Lambert Arrivals for your cousin → back before dinner</small></button>
+    <button type="button" class="i70-pick" data-mode="jc"><b>THE BIRTHDAY RUN · JEFF CITY</b><small>Your aunt's birthday dinner at 18th &amp; Vine, then home to Jefferson City</small></button>
+    <button type="button" class="i70-pick" data-mode="open"><b>OPEN ROAD</b><small>No clock. Just I-70.</small></button>
+  </div>
+  <div class="i70-row" role="group" aria-label="Ride">
+    <button type="button" class="i70-pick on" data-veh="car"><b>MUSCLE CAR</b><small>Takes a hit. Top end ~148 mph.</small></button>
+    <button type="button" class="i70-pick" data-veh="bike"><b>MOTORCYCLE</b><small>Quicker, faster, splits lanes — crashes hurt.</small></button>
+  </div>
+  <button type="button" id="i70-go" class="i70-btn primary">HIT THE ROAD ▸</button>
+  <p class="i70-fine">W/↑ gas · S/↓/Space brake · A D / ← → steer · E take the ★ STOP exit (right lane) · P pause · gamepad works. A radar detector beeps when a trooper is parked ahead. <a href="/casino-floor/#/hallway">◀ Hallway</a></p>
+</div>
+
+<div id="i70-hud" hidden>
+  <div class="i70-left">
+    <div class="i70-shield"><span class="shield">70</span><span id="i70-dir">I-70 EAST</span></div>
+    <div id="i70-mile" class="i70-mono">MILE 0.0</div>
+    <div id="i70-next" class="i70-mono small"></div>
+    <div id="i70-stopnext" class="i70-mono small gold"></div>
+  </div>
+  <button type="button" id="i70-live-btn" class="i70-live-btn">LIVE ▸</button>
+  <div class="i70-top"><div id="i70-goal" class="i70-mono"></div><div id="i70-time" class="i70-mono big">0:00</div><div id="i70-heat" class="i70-mono red"></div></div>
+  <div class="i70-dash">
+    <div class="i70-limit"><small>SPEED<br>LIMIT</small><b>70</b></div>
+    <div class="i70-speedo"><b id="i70-speed">0</b><small>MPH</small></div>
+    <div class="i70-bars"><label>FUEL <span id="i70-fuel" class="bar"></span></label><label>DAMAGE <span id="i70-dmg" class="bar red"></span></label></div>
+    <div id="i70-radar" class="i70-radar" title="Radar detector">RADAR</div>
+  </div>
+  <div class="i70-touch" aria-hidden="true">
+    <button type="button" id="t-left">◀</button><button type="button" id="t-right">▶</button>
+    <button type="button" id="t-exit" class="exit">EXIT ★</button>
+    <button type="button" id="t-brake">BRAKE</button><button type="button" id="t-gas">GAS</button>
+  </div>
+</div>
+
+<div id="i70-toast" class="i70-toast" role="status" hidden></div>
+<div id="i70-pulled" class="i70-pulled" hidden><b>🚨 PULLED OVER</b><span id="i70-pulled-text"></span></div>
+
+<div id="i70-live" class="i70-panel" hidden><div id="i70-live-list" class="i70-col"></div><button type="button" id="i70-live-close" class="i70-btn primary">Back to the road ▸</button></div>
+
+<div id="i70-stop" class="i70-panel" hidden>
+  <div class="i70-kicker">★ TOWN STOP</div>
+  <h2 id="i70-stop-title">EXIT</h2>
+  <div id="i70-stop-actions" class="i70-col"></div>
+</div>
+
+<div id="i70-end" class="i70-panel" hidden>
+  <div class="i70-kicker">I-70 · ACROSS MISSOURI</div>
+  <h2 id="i70-end-title"></h2>
+  <p id="i70-end-text" class="i70-sub"></p>
+  <div class="i70-col">
+    <button type="button" id="i70-back" class="i70-btn gold">DRIVE IT BACK ▸</button>
+    <button type="button" id="i70-again" class="i70-btn">NEW RUN</button>
+    <a class="i70-btn" href="/casino-floor/#/hallway">◀ HALLWAY</a>
+  </div>
+</div>
+
+<script type="module" src="i70.js"></script>
+</body>
+</html>

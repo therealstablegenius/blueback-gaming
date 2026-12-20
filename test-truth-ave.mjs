@@ -464,3 +464,19 @@ test('Missouri cities: KC unchanged; St. Louis, Columbia and Jefferson City prof
  for (const k of ['GATEWAY_ARCH', 'MISSISSIPPI_RIVER', 'EADS BRIDGE', 'THE_COLUMNS', 'MO_CAPITOL', 'THE_WALLS', "SOLDIERS' MEMORIAL", 'MISSOURI_RIVER']) assert.ok(set.includes(k), k);
  const build = fs.readFileSync('deploy/build-casino.mjs', 'utf8'); for (const f of ['truth-ave-city.js', 'stl-landmarks.js']) assert.ok(build.includes(`'${f}'`), f);
 });
+test('I-70 across Missouri: real exit list, town stops, missions, troopers, live feeds link out', async () => {
+ const fs = await import('node:fs');
+ const X = await floor('i70-exits.js');
+ assert.ok(X.EXITS.length > 100); assert.ok(Math.abs(X.I70_LENGTH_MI - 250.06) < 0.01);
+ for (let i = 1; i < X.EXITS.length; i++) assert.ok(X.EXITS[i][0] >= X.EXITS[i - 1][0], 'exits in mile order');
+ for (const ex of ['3A', '4B', '126', '128A', '235C', '247', '249B']) assert.ok(X.STOPS.find((t) => t.exit === ex), ex);
+ const js = fs.readFileSync('axiom0-casino/floor/i70.js', 'utf8');
+ for (const m of ['castle', 'gates', 'pickup_kc', 'pickup_stl', 'como', 'jc', 'open']) assert.match(js, new RegExp(`\\n  ${m}: \\{`), m);
+ for (const ex of [...js.matchAll(/goal: '([\w]+)', back: '([\w]+)'/g)]) { assert.ok(X.STOPS.find((t) => t.exit === ex[1]), ex[1]); assert.ok(X.STOPS.find((t) => t.exit === ex[2]), ex[2]); }
+ assert.match(js, /RADAR = 35\.76/); assert.match(js, /Missouri State Highway Patrol/);
+ const live = fs.readFileSync('axiom0-casino/floor/live-feeds.js', 'utf8');
+ assert.match(live, /target = '_blank'/); assert.doesNotMatch(live, /<audio|new Audio\(|createMediaElementSource/, 'scanner audio is linked, never re-streamed');
+ const site = fs.readFileSync('src/site-assets.ts', 'utf8'); assert.ok(site.includes("'/i70':'/casino-floor/i70.html'")); assert.match(site, /casino-floor\/i70\.html'\)return FLOOR/);
+ const build = fs.readFileSync('deploy/build-casino.mjs', 'utf8'); for (const f of ['i70.html', 'i70.js', 'i70.css', 'i70-exits.js', 'live-feeds.js']) assert.ok(build.includes(`'${f}'`), f);
+ assert.ok(fs.readFileSync('axiom0-casino/floor/index.html', 'utf8').includes('door-i70" href="/i70"'));
+});
