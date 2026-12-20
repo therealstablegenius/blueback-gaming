@@ -53,3 +53,9 @@ Use Node 24 and npm install before building. npm start builds the complete site 
 The production build bundles Three 0.170.0 locally with AxiomRenderEngine and Hyper-Engine v2 from therealstablegenius/blueback3dengine commit b64e1a1193a0d06ccdb7073ea4675ad0b1ab6c29. The shared renderer uses Hyper's Q32.32 motion and telemetry with procedural meshes. The standalone orbital shader is not started on casino pages. The meshes are not sealed Unit 04 GLBs. The HTML controls and original reel canvas remain usable without WebGL2.
 
 Room introductions use local prompts. Configuring OLLAMA_MODEL enables a constrained introduction style selector on the local loopback Ollama service. Cloudflare additionally needs a private OLLAMA service binding implementing /api/generate. No model text is rendered or used for settlement. The managed standalone narration feature remains disabled. No account or hand data goes to the selector.
+
+## December 20, 2026 — daily loss cap regression test
+
+The original test expected a 100-credit net loss within 400 random spins. A failing demo run recorded 800 wagered and 1,220 won, so the cap correctly never triggered. This could falsely block a release.
+
+The test now sets up the isolated in-memory guard row at 98 and 99 credits of net loss. It verifies a two-credit spin is accepted at the boundary, checks accounting against the actual award, then verifies HTTP status 409 and unchanged guard counters when a spin would exceed the cap. This covers the server guard, not long-run payout behavior. No production code, limits, odds or player records changed.

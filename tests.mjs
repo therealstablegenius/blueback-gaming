@@ -196,9 +196,20 @@ test('responsible play is enforced by the server: daily loss cap (lower now, rai
  // lowering applies at once; raising waits 24 h
  v=core.setLossCap(account,100);assert.equal(v.dailyLossCap,100);
  v=core.setLossCap(account,3000);assert.equal(v.dailyLossCap,100);assert.equal(v.pendingLossCap,3000);
- // play until the cap stops a wager whose loss would pass 100 credits
- let stopped=null;for(let i=0;i<400&&!stopped;i++){t.mock.timers.tick(2000);try{await play()}catch(e){stopped=e}}
- assert.ok(stopped&&stopped.status===409&&/loss limit/.test(stopped.message),'loss cap enforced: '+(stopped&&stopped.message));assert.ok(core.limitsView(account).netLossToday<=100);
+ // Seed only this in-memory guard row. Random wins can keep 400 spins below the cap.
+ store.exec('UPDATE play_guard SET wagered=100,won=2 WHERE account=?',account);
+ assert.equal(core.limitsView(account).netLossToday,98);
+ const atBoundary=await play(); // exactly 100 at risk is allowed
+ v=core.limitsView(account);
+ assert.equal(v.wageredToday,102);
+ assert.equal(v.wonToday,2+atBoundary.totalAward);
+ assert.equal(v.netLossToday,Math.max(0,100-atBoundary.totalAward));
+ store.exec('UPDATE play_guard SET wagered=102,won=3 WHERE account=?',account);
+ t.mock.timers.tick(2000);
+ const before=core.limitsView(account);
+ assert.equal(before.netLossToday,99);
+ await assert.rejects(play(),e=>e.status===409&&/loss limit/.test(e.message));
+ assert.deepEqual(core.limitsView(account),before,'rejected spin must not change guard counters');
  // next UTC day: counters reset; 24 h later the raise is live
  t.mock.timers.tick(86400*1000);v=core.limitsView(account);assert.equal(v.netLossToday,0);assert.equal(v.dailyLossCap,3000);assert.equal(v.pendingLossCap,null);
  // reality check: after 30 minutes the server refuses spins until the player reviews the session
