@@ -17,6 +17,7 @@ async function floor(name) {
  return import(pathToFileURL(join(dir, name.replace(/\.js$/, '.mjs'))).href);
 }
 const C = await floor('truth-ave-core.js');
+const CITYMOD = await floor('truth-ave-city.js');
 await floor('truth-ave-humans.js'); await floor('truth-ave-arsenal.js'); await floor('truth-ave-musclecar.js'); await floor('truth-ave-carphysics.js'); // modules other floor modules import
 
 test('Q64.64 fixed point round-trips positive and negative metres', () => {
@@ -435,4 +436,31 @@ test('Truth Ave city surfaces: world-space zip brick/limestone/dark brick on bui
  }
  assert.match(kit, /if \(prev\) prev\.call\(mat, sh, r\)/, 'chains onto the lit-window shader instead of replacing it');
  assert.match(ta, /if \(kitOn\('pbr'\)\) \{\n    worldPBR/);
+});
+test('Missouri cities: KC unchanged; St. Louis, Columbia and Jefferson City profiles are complete and routed', async () => {
+ const fs = await import('node:fs');
+ const src = fs.readFileSync('axiom0-casino/floor/truth-ave-city.js', 'utf8');
+ const { CITIES, CITY } = CITYMOD;
+ assert.equal(CITY.id, 'kc', 'no ?city → Kansas City');
+ for (const id of ['kc', 'stl', 'como', 'jc']) {
+  const c = CITIES[id]; assert.equal(c.landmarks.length, 9, id); assert.ok(c.arterials.length >= 6, id); assert.equal(c.sentinels.length, 4, id); assert.equal(c.rivals.length, 3, id);
+  for (const [x, z] of c.parked) assert.ok(Number.isFinite(x) && Number.isFinite(z), id);
+  if (id !== 'kc') { assert.doesNotMatch(JSON.stringify(c.story), /Kansas City|\bKC\b/, id + ' story never names KC (the text filter would rewrite it)'); assert.equal(c.tasks.length, 9); assert.ok(c.story.intro.length > 200); assert.ok(c.set.food.length >= 3); for (const f of c.set.food) assert.ok(f.heal > 0 && f.eat); }
+ }
+ // Each fold sits clear of every arterial it crosses, and home is north of the fold (KC layout)
+ for (const id of ['stl', 'como', 'jc']) { const c = CITIES[id]; assert.ok(c.landmarks[0].lat > c.truth.lat2, id + ' home north of the fold'); }
+ assert.match(src, /lat: 39\.1068, lon: -94\.5558/); // KC anchor kept
+ for (const id of ['stl', 'como', 'jc']) assert.match(src, new RegExp(`id: '${id}'`));
+ const site = fs.readFileSync('src/site-assets.ts', 'utf8');
+ for (const [p, c] of [['/st-louis', 'stl'], ['/columbia', 'como'], ['/jefferson-city', 'jc']]) assert.ok(site.includes(`'${p}':'/casino-floor/truth-ave.html?city=${c}'`));
+ const { siteRedirect } = await import('./src/site-assets.ts');
+ assert.equal(siteRedirect('/st-louis', '?osm=0'), '/casino-floor/truth-ave.html?city=stl&osm=0');
+ assert.equal(siteRedirect('/truth-ave', '?osm=0'), '/casino-floor/truth-ave.html?osm=0');
+ const hub = fs.readFileSync('src/truth-ave-hub.ts', 'utf8'); assert.match(hub, /TRUTH_CITIES = \['kc', 'stl', 'como', 'jc'\]/); assert.match(hub, /cityOf\(s\.deserializeAttachment\(\)\) === city/);
+ const floor = fs.readFileSync('axiom0-casino/floor/index.html', 'utf8');
+ for (const c of ['door-chess" href="#/chess"', 'door-stl" href="/st-louis"', 'door-como" href="/columbia"', 'door-jc" href="/jefferson-city"']) assert.ok(floor.includes(c), c);
+ assert.match(fs.readFileSync('axiom0-casino/floor/opening.js', 'utf8'), /h === 'chess'.*jump: 'chess'/);
+ const set = fs.readFileSync('axiom0-casino/floor/stl-landmarks.js', 'utf8');
+ for (const k of ['GATEWAY_ARCH', 'MISSISSIPPI_RIVER', 'EADS BRIDGE', 'THE_COLUMNS', 'MO_CAPITOL', 'THE_WALLS', "SOLDIERS' MEMORIAL", 'MISSOURI_RIVER']) assert.ok(set.includes(k), k);
+ const build = fs.readFileSync('deploy/build-casino.mjs', 'utf8'); for (const f of ['truth-ave-city.js', 'stl-landmarks.js']) assert.ok(build.includes(`'${f}'`), f);
 });

@@ -13,36 +13,19 @@
  * Everything solid registers an AABB {minX,maxX,minZ,maxZ,maxY} for the player core.
  */
 import * as THREE from './three.module.js';
-import { makeGeodesic, KCMO_GEODESIC_ANCHOR } from './truth-ave-core.js';
+import { makeGeodesic } from './truth-ave-core.js';
+import { CITY } from './truth-ave-city.js';
 
-export const KCMO_ORIGIN = { lat: KCMO_GEODESIC_ANCHOR.lat, lon: KCMO_GEODESIC_ANCHOR.lon, elevationM: 268.0 };
+export const KCMO_ORIGIN = { lat: CITY.anchor.lat, lon: CITY.anchor.lon, elevationM: CITY.anchor.alt };
 
-// Real-world mission waypoints (WGS84), from Howard's spec.
-export const KCMO_LANDMARKS = [
-  { id: 1, name: 'HOME SAFE HOUSE (NORTHEAST)', lat: 39.1082, lon: -94.5525, task: '1. Sync Q32.32 Safe House Deck' },
-  { id: 2, name: 'INDEPENDENCE AVE & THE PASEO', lat: 39.1068, lon: -94.5558, task: '2. Inject Telemetry at Independence Pod' },
-  { id: 3, name: 'CLIFF DRIVE SCENIC OVERLOOK', lat: 39.1124, lon: -94.5510, task: '3. Align Cliff Drive Signal Dish' },
-  { id: 4, name: 'THE PASEO & 12TH ST FOUNTAIN', lat: 39.0989, lon: -94.5561, task: '4. Cool Core in The Paseo Fountain' },
-  { id: 5, name: '18TH & VINE JAZZ DISTRICT', lat: 39.0912, lon: -94.5554, task: '5. Match Live 18th & Vine Radio' },
-  { id: 6, name: 'PROSPECT AVE & 18TH ST CORRIDOR', lat: 39.0911, lon: -94.5508, task: '6. Recover Prospect Ave Dead-Drop' },
-  { id: 7, name: 'PROSPECT & TRUMAN RELAY SPIRE', lat: 39.0956, lon: -94.5507, task: '7. Survive 11500K Singularity Hold' },
-  { id: 8, name: 'TRUTH AVE QUANTUM FOLD PORTAL', lat: 39.1025, lon: -94.5532, task: '8. Manifest Truth Ave Gate' },
-  { id: 9, name: 'CORE INVERSION NODE (TRUTH AVE)', lat: 39.1048, lon: -94.5532, task: '9. Sever Soul-Ledger Inside Fold' },
-];
-
-export const ARTERIALS = [
-  { name: 'INDEPENDENCE AVE', lat1: 39.1068, lon1: -94.5720, lat2: 39.1068, lon2: -94.5350, width: 18 },
-  { name: 'THE PASEO', lat1: 39.1150, lon1: -94.5558, lat2: 39.0850, lon2: -94.5558, width: 24 },
-  { name: 'PROSPECT AVE', lat1: 39.1140, lon1: -94.5508, lat2: 39.0850, lon2: -94.5508, width: 18 },
-  { name: 'TRUMAN RD', lat1: 39.0956, lon1: -94.5720, lat2: 39.0956, lon2: -94.5350, width: 18 },
-  { name: 'E 18TH ST (18TH & VINE)', lat1: 39.0912, lon1: -94.5680, lat2: 39.0912, lon2: -94.5420, width: 15 },
-  { name: 'CLIFF DRIVE', lat1: 39.1124, lon1: -94.5620, lat2: 39.1124, lon2: -94.5420, width: 12 },
-];
-
-const TRUTH = { lat1: 39.1025, lat2: 39.1065, lon: -94.5532, width: 10 };
-export const RAIL = { z: -712, x0: -1400, x1: 1800 }; // freight line under the Cliff Drive bluffs
+// City profile (truth-ave-city.js): Kansas City by default, St. Louis on st-louis.html. Real-world mission
+// waypoints (WGS84) and arterials come from the profile; the KC values are the ones this file always had.
+export const KCMO_LANDMARKS = CITY.landmarks;
+export const ARTERIALS = CITY.arterials;
+const TRUTH = CITY.truth;
+export const RAIL = CITY.rail; // KC: freight line under the Cliff Drive bluffs
 // Curbside cars you can steal near the mission route: [x, z, yaw] in local metres.
-export const PARKED_SPOTS = [[276, -142, 0], [16, 22, 0], [-14, 860, Math.PI], [70, 1722.5, Math.PI / 2], [446, 1270, 0], [212, 498, Math.PI / 2]];
+export const PARKED_SPOTS = CITY.parked;
 export const OVERPASS_HOSTS = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter'];
 
 /** Merges many small geometries into one mesh per material (few draw calls on a Pi 5). */
@@ -109,7 +92,7 @@ function withWindows(mat, warm = 0xffc27a, density = 0.42) {
   return mat;
 }
 
-function labelSprite(text, color = '#f5b942', size = 64, scale = 1) {
+export function labelSprite(text, color = '#f5b942', size = 64, scale = 1) {
   const c = document.createElement('canvas'), ctx = c.getContext('2d');
   ctx.font = `700 ${size}px "Segoe UI", system-ui, sans-serif`;
   const w = Math.ceil(ctx.measureText(text).width) + 40; c.width = w; c.height = size + 30;
@@ -126,7 +109,7 @@ function labelSprite(text, color = '#f5b942', size = 64, scale = 1) {
 export class KCMOStreetAtlasEngine {
   constructor(scene, options = {}) {
     this.scene = scene;
-    this.geo = makeGeodesic();
+    this.geo = makeGeodesic(CITY.anchor);
     this.worldGroup = new THREE.Group(); this.worldGroup.name = 'KCMO_REAL_GEOSPATIAL_GRID';
     scene.add(this.worldGroup);
     this.colliders = [];
@@ -217,7 +200,7 @@ export class KCMOStreetAtlasEngine {
 
   _buildTerrainBase() {
     const ground = new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000, 1, 1), this.mats.parkGrass);
-    ground.rotation.x = -Math.PI / 2; ground.position.set(200, 0, 700);
+    ground.rotation.x = -Math.PI / 2; ground.position.set(CITY.ground[0], 0, CITY.ground[1]);
     this.worldGroup.add(ground);
   }
 
@@ -321,7 +304,7 @@ export class KCMOStreetAtlasEngine {
       const door = new THREE.Mesh(new THREE.BoxGeometry(1.4, 2.4, 0.2), new THREE.MeshStandardMaterial({ color: 0x3a2412, roughness: 0.6, emissive: 0xf5b942, emissiveIntensity: 0.15 }));
       door.position.set(h.x, 1.2, h.z - 8.4); this.worldGroup.add(door); this.homeDoor = door;
       const frame = new THREE.Mesh(new THREE.BoxGeometry(1.8, 2.8, 0.14), this.mats.laneMarking); frame.position.set(h.x, 1.4, h.z - 8.52); this.worldGroup.add(frame);
-      const sign = labelSprite('HOME · SAFE HOUSE', '#f5b942', 56, 1.1); sign.position.set(h.x, 9.4, h.z - 8); this.worldGroup.add(sign);
+      const sign = labelSprite(CITY.labels.home, '#f5b942', 56, 1.1); sign.position.set(h.x, 9.4, h.z - 8); this.worldGroup.add(sign);
       this.homeDoorPos = { x: h.x, z: h.z - 7.4 };
     }
     // 3. Cliff Drive bluff: limestone terraces climbing north of the road to the signal-dish ledge.
@@ -354,7 +337,7 @@ export class KCMOStreetAtlasEngine {
     // 5. 18th & Vine marquee + jazz-district brick fronts.
     {
       const v = P(5);
-      const marquee = labelSprite('18TH & VINE · JAZZ DISTRICT', '#ff7ad9', 72, 1.6); marquee.position.set(v.x + 30, 11, v.z - 14); this.worldGroup.add(marquee);
+      const marquee = labelSprite(CITY.labels.marquee, '#ff7ad9', 72, 1.6); marquee.position.set(v.x + 30, 11, v.z - 14); this.worldGroup.add(marquee);
       for (const dx of [-100, -70, 30, 62]) this._box(v.x + dx, 0, v.z - 22, 26, 10 + (Math.abs(dx) % 7), 14, this.mats.brickBuilding, true, '18TH_VINE');
       for (const dx of [-100, -70, 30, 62]) this._box(v.x + dx, 0, v.z + 22, 26, 9 + (Math.abs(dx) % 5), 14, this.mats.brickBuilding, true, '18TH_VINE');
       const radio = new THREE.Mesh(new THREE.BoxGeometry(0.7, 1.4, 0.5), new THREE.MeshStandardMaterial({ color: 0x2a1a10, emissive: 0xff7ad9, emissiveIntensity: 0.35, roughness: 0.5 }));
@@ -368,7 +351,7 @@ export class KCMOStreetAtlasEngine {
       this._box(p.x + 19, 0, p.z + 8, 12, 6, 8, shutter, true, 'BODEGA');
       for (const dz of [27, 43]) this._box(p.x + 19, 0, p.z + dz, 12, 7, 14, dz === 27 ? this.mats.brickBuilding : this.mats.limestoneBuilding, true, 'PROSPECT_STORE');
       this._box(p.x + 31, 0, p.z + 16, 8, 7, 20, this.mats.brickBuilding, true, 'PROSPECT_STORE');
-      const sign = labelSprite('BODEGA · CLOSED', '#ff3b5c', 48, 1); sign.position.set(p.x + 12.5, 5.2, p.z + 8); this.worldGroup.add(sign);
+      const sign = labelSprite(CITY.labels.bodega, '#ff3b5c', 48, 1); sign.position.set(p.x + 12.5, 5.2, p.z + 8); this.worldGroup.add(sign);
       W[5].worldPos = { x: p.x + 21, z: p.z + 16 };
     }
     // 7. Prospect & Truman relay spire.
@@ -378,7 +361,7 @@ export class KCMOStreetAtlasEngine {
       spire.position.set(s.x + 16, 23, s.z - 16); this.worldGroup.add(spire); this.spire = spire;
       this.addCollider({ minX: s.x + 14, maxX: s.x + 18, minZ: s.z - 18, maxZ: s.z - 14, maxY: 46, tag: 'RELAY_SPIRE' });
       this.keepClear.push({ minX: s.x + 8, maxX: s.x + 24, minZ: s.z - 24, maxZ: s.z - 8 });
-      const sign = labelSprite('CENTRAL RELAY SPIRE', '#d8b4fe', 56, 1.3); sign.position.set(s.x + 16, 49, s.z - 16); this.worldGroup.add(sign);
+      const sign = labelSprite(CITY.labels.spire, '#d8b4fe', 56, 1.3); sign.position.set(s.x + 16, 49, s.z - 16); this.worldGroup.add(sign);
     }
   }
 
@@ -447,7 +430,7 @@ export class KCMOStreetAtlasEngine {
 
   /** Live OpenStreetMap buildings and streets across the mission corridor. */
   async _streamLiveOpenStreetMapData() {
-    const bbox = '39.0880,-94.5640,39.1160,-94.5440';
+    const bbox = CITY.osmBbox;
     const query = `[out:json][timeout:20][bbox:${bbox}];(way["building"];way["highway"~"residential|secondary|tertiary|primary|unclassified"];);out body;>;out skel qt;`;
     // Main Overpass server, then a public mirror, before the offline grid.
     let data, lastErr;
@@ -469,10 +452,10 @@ export class KCMOStreetAtlasEngine {
       if (el.type !== 'way' || !el.nodes || el.nodes.length < 2) continue;
       const tags = el.tags || {};
       if (tags.highway) {
-        if (/independence avenue|the paseo|prospect avenue|truman road|east 18th street|cliff drive/i.test(tags.name || '')) continue; // arterials already paved
+        if (CITY.arterialOSM.test(tags.name || '')) continue; // arterials already paved
         for (let i = 0; i < el.nodes.length - 1; i++) {
           const n1 = nodes.get(el.nodes[i]), n2 = nodes.get(el.nodes[i + 1]);
-          if (n1 && n2) { const p1 = this.latLonToMeters(n1.lat, n1.lon), p2 = this.latLonToMeters(n2.lat, n2.lon); this.addStreetSegment(tags.name || 'KC LOCAL STREET', p1.x, p1.z, p2.x, p2.z, 9); }
+          if (n1 && n2) { const p1 = this.latLonToMeters(n1.lat, n1.lon), p2 = this.latLonToMeters(n2.lat, n2.lon); this.addStreetSegment(tags.name || CITY.short + ' LOCAL STREET', p1.x, p1.z, p2.x, p2.z, 9); }
         }
       } else if (tags.building && count < cap) {
         const pts = el.nodes.map((id) => nodes.get(id)).filter(Boolean).map((n) => this.latLonToMeters(n.lat, n.lon));
@@ -503,7 +486,7 @@ export class KCMOStreetAtlasEngine {
 
   /** High-density deterministic KCMO brick and limestone blocks (offline fallback), instanced. */
   _buildDeterministicKCMOBlocks() {
-    const start = this.latLonToMeters(39.0880, -94.5600), end = this.latLonToMeters(39.1140, -94.5460);
+    const [la0, lo0, la1, lo1] = CITY.offline, start = this.latLonToMeters(la0, lo0), end = this.latLonToMeters(la1, lo1);
     const sets = { brick: [], stone: [], glass: [] };
     for (let x = start.x; x <= end.x; x += 46) {
       for (let z = end.z; z <= start.z; z += 46) {
@@ -532,7 +515,7 @@ export class KCMOStreetAtlasEngine {
    * from OSM data (© OpenStreetMap contributors); offline, no business is shown or invented.
    */
   async loadBusinesses(max = 240) {
-    const bbox = '39.0880,-94.5640,39.1160,-94.5440';
+    const bbox = CITY.osmBbox;
     const q = `[out:json][timeout:20][bbox:${bbox}];(nwr["name"]["shop"];nwr["name"]["amenity"~"restaurant|cafe|bar|pub|fast_food|bank|pharmacy|fuel|library|theatre|cinema|place_of_worship|community_centre|ice_cream|nightclub|clinic|post_office"];nwr["name"]["tourism"~"museum|gallery|attraction|hotel"];nwr["name"]["leisure"="park"];);out center tags;`;
     let data = null;
     for (const host of OVERPASS_HOSTS) {

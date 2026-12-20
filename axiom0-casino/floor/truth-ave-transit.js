@@ -6,14 +6,16 @@
  * line on Independence Ave is a game route, labelled as such.
  */
 import * as THREE from './three.module.js';
+import { CITY } from './truth-ave-city.js';
 
 // Routes in local metres (Independence & The Paseo = origin). Lanes sit inside the paved arterials.
-export const TRANSIT_ROUTES = [
+const KC_TRANSIT_ROUTES = [
   { id: 'max-n', label: 'RIDEKC PROSPECT MAX', kind: 'bus', axis: 'z', lane: 428.5, from: 10, to: 1730, speed: 9, phase: 0.0, stops: [0, 470, 880, 1240, 1730] },
   { id: 'max-s', label: 'RIDEKC PROSPECT MAX', kind: 'bus', axis: 'z', lane: 436.5, from: 1730, to: 10, speed: 9, phase: 0.45, stops: [0, 470, 880, 1240, 1730] },
   { id: 'truman', label: 'RIDEKC 25 TRUMAN', kind: 'bus', axis: 'x', lane: 1247, from: -200, to: 560, speed: 8, phase: 0.2, stops: [0, 300, 441] },
   { id: 'streetcar', label: 'KC STREETCAR · GAME LINE', kind: 'streetcar', axis: 'x', lane: -4, from: -180, to: 520, speed: 7.5, phase: 0.6, stops: [0, 160, 330] },
 ];
+export const TRANSIT_ROUTES = CITY.transit || KC_TRANSIT_ROUTES;
 const DIMS = { bus: { w: 2.6, h: 3.2, l: 12.5 }, streetcar: { w: 2.7, h: 3.7, l: 20 } };
 const DWELL = 6;
 

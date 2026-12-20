@@ -341,6 +341,7 @@ async function start() {
   resize(); new ResizeObserver(resize).observe(stage);
   say(coarse ? 'You are on the plaza. Drag to look, hold the arrows to walk. Tap anything that glows.' : 'You are on the plaza. Click the view, then WASD and the mouse to walk (Shift runs). Orbit view shows the whole city.');
   animate();
+  pendingJump();
 }
 
 /* ---------------- quality ---------------- */
@@ -581,6 +582,9 @@ function look(where, p = -.1, y) {
   else if (JUMPS[where]) { const [x, yy, z, r, phi, th] = JUMPS[where].orbit; mode.kind = 'orbit'; orbit.target.set(x, yy, z); orbit.r = r; orbit.phi = phi; orbit.theta = th; orbit.goal = null; }
 }
 
+// Deep link #/chess (the hallway's Pinnacle Chess door): open the board as soon as the world is up.
+function pendingJump() { const j = window.__bbJump; if (j && started && scene) { window.__bbJump = null; jump(j); } }
+window.addEventListener('blueback-room', () => setTimeout(pendingJump, 50));
 window.Axiom0Walk = { start, jump, look, ask, setMode, glyphs: GLYPHS, get chess() { return chess; }, get debug() { return { scene, camera, sanctum, chess, promo, THREE, renderer, quality }; } };
 // The room router runs before this module is fetched on a deep link.
 if (document.body.getAttribute('data-room') === 'walk' &&

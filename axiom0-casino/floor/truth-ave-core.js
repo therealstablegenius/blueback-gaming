@@ -154,7 +154,7 @@ export class AxiomHyperGeodesicCore {
   constructor(spec = {}) {
     this.pos = { x: Q64.fromFloat(0), y: Q64.fromFloat(EYE), z: Q64.fromFloat(4) };
     this.vel = { x: 0n, y: 0n, z: 0n };
-    this.geo = makeGeodesic();
+    this.geo = makeGeodesic(spec.anchor);
 
     // Standard PC FPS tuning (Howard's StandardPCMovement): no catapult — speed always settles to a target, in the air too.
     // EngineFeelCore tuning (supersedes StandardPCMovement numbers)

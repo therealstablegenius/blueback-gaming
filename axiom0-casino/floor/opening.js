@@ -12,6 +12,7 @@
   function parseRoute(hash) {
     var h = String(hash || '').replace(/^#\/?/, '');
     if (h === 'hallway') return { view: 'hallway' };
+    if (h === 'chess') return { view: 'room', room: 'walk', jump: 'chess' }; // Pinnacle Chess door: straight to the board
     if (ROOMS.indexOf(h) !== -1) return { view: 'room', room: h };
     return { view: 'opening' };
   }
@@ -47,6 +48,7 @@
     var r = parseRoute(window.location.hash);
     if(document.pointerLockElement&&document.exitPointerLock)document.exitPointerLock();
     setView(r.view);
+    window.__bbJump = r.jump || null;
     if (r.view === 'room' && window.Axiom0Rooms && window.Axiom0Rooms.showRoom) {
       window.Axiom0Rooms.showRoom(r.room);
     }

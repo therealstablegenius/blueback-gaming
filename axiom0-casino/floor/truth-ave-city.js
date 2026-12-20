@@ -1,0 +1,441 @@
+/**
+ * Truth Ave — city profiles. The same game (9 tasks, the Fold, Howard) runs on more than one real city.
+ *   kc  — Kansas City, MO (the original; every value here is the one the game always used)
+ *   stl — St. Louis, MO: Washington Ave & Tucker, the Gateway Arch, Kiener Plaza, Laclede's Landing,
+ *         North Broadway, Union Station, Busch Stadium, City Hall, the Old Courthouse, and parody food spots
+ * The city comes from window.__TA_CITY (st-louis.html sets it) or ?city=stl; anything else is Kansas City.
+ * Street lines are straight approximations of the real streets; buildings stream from OpenStreetMap when online.
+ */
+import { makeGeodesic, KCMO_GEODESIC_ANCHOR } from './truth-ave-core.js';
+
+const KC = {
+  id: 'kc', name: 'Kansas City', short: 'KC', grid: 'KCMO GRID', police: 'KCPD', title: 'KANSAS CITY: TRUTH AVE RELAY',
+  anchor: KCMO_GEODESIC_ANCHOR,
+  landmarks: [
+    { id: 1, name: 'HOME SAFE HOUSE (NORTHEAST)', lat: 39.1082, lon: -94.5525, task: '1. Sync Q32.32 Safe House Deck' },
+    { id: 2, name: 'INDEPENDENCE AVE & THE PASEO', lat: 39.1068, lon: -94.5558, task: '2. Inject Telemetry at Independence Pod' },
+    { id: 3, name: 'CLIFF DRIVE SCENIC OVERLOOK', lat: 39.1124, lon: -94.5510, task: '3. Align Cliff Drive Signal Dish' },
+    { id: 4, name: 'THE PASEO & 12TH ST FOUNTAIN', lat: 39.0989, lon: -94.5561, task: '4. Cool Core in The Paseo Fountain' },
+    { id: 5, name: '18TH & VINE JAZZ DISTRICT', lat: 39.0912, lon: -94.5554, task: '5. Match Live 18th & Vine Radio' },
+    { id: 6, name: 'PROSPECT AVE & 18TH ST CORRIDOR', lat: 39.0911, lon: -94.5508, task: '6. Recover Prospect Ave Dead-Drop' },
+    { id: 7, name: 'PROSPECT & TRUMAN RELAY SPIRE', lat: 39.0956, lon: -94.5507, task: '7. Survive 11500K Singularity Hold' },
+    { id: 8, name: 'TRUTH AVE QUANTUM FOLD PORTAL', lat: 39.1025, lon: -94.5532, task: '8. Manifest Truth Ave Gate' },
+    { id: 9, name: 'CORE INVERSION NODE (TRUTH AVE)', lat: 39.1048, lon: -94.5532, task: '9. Sever Soul-Ledger Inside Fold' },
+  ],
+  arterials: [
+    { name: 'INDEPENDENCE AVE', lat1: 39.1068, lon1: -94.5720, lat2: 39.1068, lon2: -94.5350, width: 18 },
+    { name: 'THE PASEO', lat1: 39.1150, lon1: -94.5558, lat2: 39.0850, lon2: -94.5558, width: 24 },
+    { name: 'PROSPECT AVE', lat1: 39.1140, lon1: -94.5508, lat2: 39.0850, lon2: -94.5508, width: 18 },
+    { name: 'TRUMAN RD', lat1: 39.0956, lon1: -94.5720, lat2: 39.0956, lon2: -94.5350, width: 18 },
+    { name: 'E 18TH ST (18TH & VINE)', lat1: 39.0912, lon1: -94.5680, lat2: 39.0912, lon2: -94.5420, width: 15 },
+    { name: 'CLIFF DRIVE', lat1: 39.1124, lon1: -94.5620, lat2: 39.1124, lon2: -94.5420, width: 12 },
+  ],
+  arterialOSM: /independence avenue|the paseo|prospect avenue|truman road|east 18th street|cliff drive/i,
+  truth: { lat1: 39.1025, lat2: 39.1065, lon: -94.5532, width: 10 },
+  rail: { z: -712, x0: -1400, x1: 1800 },
+  parked: [[276, -142, 0], [16, 22, 0], [-14, 860, Math.PI], [70, 1722.5, Math.PI / 2], [446, 1270, 0], [212, 498, Math.PI / 2]],
+  osmBbox: '39.0880,-94.5640,39.1160,-94.5440',
+  offline: [39.0880, -94.5600, 39.1140, -94.5460],
+  ground: [200, 700],
+  sentinels: [
+    { a: [-120, 6], b: [200, 6], base: 'marcus' },
+    { a: [438, 900], b: [438, 1600], base: 'tasha' },
+    { a: [-10, 1726], b: [130, 1726], base: 'devon' },
+    { a: [130, 1744], b: [-10, 1744], base: 'elena' },
+  ],
+  rivals: [[[-160, 8], [260, 8]], [[6, 60], [6, 860]], [[426, 200], [426, 1200]]],
+  decoys: [-70, 130, 380],
+  labels: { home: 'HOME · SAFE HOUSE', marquee: '18TH & VINE · JAZZ DISTRICT', bodega: 'BODEGA · CLOSED', spire: 'CENTRAL RELAY SPIRE' },
+  transit: null, // keep truth-ave-transit.js's own KC routes
+  radio: null,   // keep truth-ave-radio.js's own KC list (Fat Tone, Tech N9ne, The Popper, Rich The Factor)
+  kit: true,     // KC storefronts + City Hall skyline from the v2 kit
+  text: [],
+};
+
+/* ---------------------------------------------------------------- St. Louis */
+const STL_ANCHOR = Object.freeze({ lat: 38.6311, lon: -90.1965, alt: 141.0 }); // Washington Ave & N Tucker Blvd
+const g = makeGeodesic(STL_ANCHOR), M = (lat, lon) => g.toMeters(lat, lon);
+const LAT = { cass: 38.6428, wash: 38.6311, market: 38.6268, chouteau: 38.6198 };
+const LON = { jefferson: -90.2135, tucker: -90.1965, broadway: -90.1880 };
+const X = Object.fromEntries(Object.entries(LON).map(([k, v]) => [k, M(LAT.wash, v).x]));
+const Z = Object.fromEntries(Object.entries(LAT).map(([k, v]) => [k, M(v, LON.tucker).z]));
+const STL_LANDMARKS = [
+  { id: 1, name: 'HOME SAFE HOUSE (NORTH SIDE)', lat: 38.6416, lon: -90.2010, task: '1. Sync Q32.32 Safe House Deck' },
+  { id: 2, name: 'WASHINGTON AVE & TUCKER', lat: LAT.wash, lon: LON.tucker, task: '2. Inject Telemetry at Washington Ave Pod' },
+  { id: 3, name: 'GATEWAY ARCH GROUNDS', lat: 38.6247, lon: -90.1872, task: '3. Align Arch Grounds Signal Dish' },
+  { id: 4, name: 'KIENER PLAZA FOUNTAIN', lat: 38.6259, lon: -90.1915, task: '4. Cool Core in the Kiener Plaza Fountain' },
+  { id: 5, name: "LACLEDE'S LANDING", lat: LAT.wash, lon: -90.1856, task: "5. Match Live Laclede's Landing Radio" },
+  { id: 6, name: 'N BROADWAY & CASS CORRIDOR', lat: LAT.cass, lon: LON.broadway, task: '6. Recover North Broadway Dead-Drop' },
+  { id: 7, name: 'UNION STATION RELAY SPIRE', lat: 38.6281, lon: -90.2078, task: '7. Survive 11500K Singularity Hold' },
+  { id: 8, name: 'TRUTH AVE QUANTUM FOLD PORTAL', lat: 38.6335, lon: -90.1925, task: '8. Manifest Truth Ave Gate' },
+  { id: 9, name: 'CORE INVERSION NODE (TRUTH AVE)', lat: 38.6358, lon: -90.1925, task: '9. Sever Soul-Ledger Inside Fold' },
+];
+const near = (i, dx, dz, yaw = 0) => { const p = M(STL_LANDMARKS[i].lat, STL_LANDMARKS[i].lon); return [Math.round(p.x + dx), Math.round(p.z + dz), yaw]; };
+const lane = (x, side) => x + side * 4.25;
+const STL = {
+  id: 'stl', name: 'St. Louis', short: 'STL', grid: 'STL GRID', police: 'SLMPD', title: 'ST. LOUIS: TRUTH AVE RELAY',
+  anchor: STL_ANCHOR,
+  landmarks: STL_LANDMARKS,
+  arterials: [
+    { name: 'WASHINGTON AVE', lat1: LAT.wash, lon1: -90.2150, lat2: LAT.wash, lon2: -90.1828, width: 18 },
+    { name: 'LEONOR K SULLIVAN BLVD (RIVERFRONT)', lat1: 38.6440, lon1: -90.1828, lat2: 38.6188, lon2: -90.1828, width: 12 },
+    { name: 'N TUCKER BLVD', lat1: 38.6440, lon1: LON.tucker, lat2: 38.6188, lon2: LON.tucker, width: 20 },
+    { name: 'N BROADWAY', lat1: 38.6440, lon1: LON.broadway, lat2: 38.6188, lon2: LON.broadway, width: 18 },
+    { name: 'MARKET ST', lat1: LAT.market, lon1: -90.2150, lat2: LAT.market, lon2: -90.1872, width: 18 },
+    { name: 'CASS AVE', lat1: LAT.cass, lon1: -90.2150, lat2: LAT.cass, lon2: LON.broadway, width: 16 },
+    { name: 'N JEFFERSON AVE', lat1: 38.6440, lon1: LON.jefferson, lat2: 38.6188, lon2: LON.jefferson, width: 18 },
+    { name: 'CHOUTEAU AVE', lat1: LAT.chouteau, lon1: -90.2150, lat2: LAT.chouteau, lon2: LON.broadway, width: 16 },
+  ],
+  arterialOSM: /leonor k|washington avenue|tucker boulevard|north broadway|^broadway|market street|cass avenue|jefferson avenue|chouteau avenue/i,
+  truth: { lat1: 38.6335, lat2: 38.6375, lon: -90.1925, width: 10 },
+  rail: { z: Math.round(M(38.6204, LON.tucker).z), x0: Math.round(X.jefferson - 120), x1: Math.round(X.broadway + 60) }, // the Mill Creek Valley rail corridor
+  parked: [near(0, -14, 14), near(1, -18, 18), near(3, -14, 14), near(4, -14, 30, Math.PI / 2), near(5, -14, 14, Math.PI), near(6, -14, 14)],
+  osmBbox: '38.6185,-90.2150,38.6445,-90.1822',
+  offline: [38.6200, -90.2110, 38.6435, -90.1885],
+  ground: [Math.round((X.jefferson + X.broadway) / 2 + 150), Math.round((Z.cass + Z.chouteau) / 2)],
+  sentinels: [
+    { a: [-150, 6], b: [250, 6], base: 'marcus' },                                        // Washington Ave
+    { a: [X.broadway + 6, Z.cass + 60], b: [X.broadway + 6, Z.market - 60], base: 'tasha' }, // N Broadway
+    { a: [-260, Z.market + 6], b: [140, Z.market + 6], base: 'devon' },                    // Market St
+    { a: [140, Z.market - 6], b: [-260, Z.market - 6], base: 'elena' },                    // Market St
+  ],
+  rivals: [[[-180, 8], [300, 8]], [[6, Z.cass + 40], [6, Z.chouteau - 40]], [[X.broadway - 6, Z.cass + 40], [X.broadway - 6, Z.chouteau - 40]]],
+  decoys: [-70, 130, 380],
+  labels: { home: 'HOME · SAFE HOUSE', marquee: "LACLEDE'S LANDING · RIVERFRONT", bodega: 'CORNER STORE · CLOSED', spire: 'UNION STATION RELAY SPIRE' },
+  transit: [
+    { id: 'tucker-n', label: 'METRO 40 · N TUCKER', kind: 'bus', axis: 'z', lane: lane(0, -1), from: Math.round(Z.chouteau - 20), to: Math.round(Z.cass + 20), speed: 9, phase: 0.0, stops: [Math.round(Z.chouteau - 20), Math.round(Z.market), 0, Math.round(Z.cass + 20)] },
+    { id: 'tucker-s', label: 'METRO 40 · N TUCKER', kind: 'bus', axis: 'z', lane: lane(0, 1), from: Math.round(Z.cass + 20), to: Math.round(Z.chouteau - 20), speed: 9, phase: 0.45, stops: [Math.round(Z.chouteau - 20), Math.round(Z.market), 0, Math.round(Z.cass + 20)] },
+    { id: 'market', label: 'METRO 99 · MARKET ST', kind: 'bus', axis: 'x', lane: Math.round(Z.market + 4), from: Math.round(X.jefferson + 30), to: Math.round(X.broadway - 30), speed: 8, phase: 0.2, stops: [Math.round(X.jefferson + 30), 0, Math.round(X.broadway - 30)] },
+    { id: 'metrolink', label: 'METROLINK · GAME LINE', kind: 'streetcar', axis: 'x', lane: -4, from: -260, to: Math.round(X.broadway + 220), speed: 7.5, phase: 0.6, stops: [-200, 0, Math.round(X.broadway - 40)] },
+  ],
+  // Set by Howard (Dec 2026): St. Louis on the car radio — Nelly & the St. Lunatics, Zeus Rebel Waters.
+  radio: [
+    'https://www.youtube.com/watch?v=Y5qKNlcUwKs', // Nelly — Country Grammar
+    'https://www.youtube.com/watch?v=GeZZr_p6vB8', // Nelly — Hot In Herre
+    'https://www.youtube.com/watch?v=EiXWbi6GaHo', // Nelly — Hot In Herre (St. Louis Arch version)
+    'https://www.youtube.com/watch?v=RtSDWq6HsJE', // Nelly — Ride Wit Me ft. St. Lunatics
+    'https://www.youtube.com/watch?v=mNaMR8AyeWc', // Nelly — E.I.
+    'https://www.youtube.com/watch?v=BfzsMQGqrt0', // Nelly — Air Force Ones
+    'https://www.youtube.com/watch?v=HNGaa5Opfmc', // Nelly, St. Lunatics — Batter Up
+    'https://www.youtube.com/watch?v=70o_F6Yo7ck', // Nelly — Pimp Juice
+    'https://www.youtube.com/watch?v=NxNiGfPbCeg', // Zeus Rebel Waters — LUV
+    'https://www.youtube.com/watch?v=d9r788ZZ678', // Zeus Rebel Waters — Baby
+  ],
+
+  // ---- "THE RIVER LEDGER" — the dark St. Louis story (Howard, Dec 2026) ----
+  tasks: [
+    { zone: 'NORTH SIDE SAFE HOUSE', title: '1. Sync Q32.32 Safe House Deck' },
+    { zone: 'WASHINGTON AVE', title: '2. Inject Telemetry at Washington Ave Pod' },
+    { zone: 'GATEWAY ARCH GROUNDS', title: '3. Align Arch Grounds Signal Dish' },
+    { zone: 'KIENER PLAZA FOUNTAIN', title: '4. Cool Core in the Kiener Plaza Fountain' },
+    { zone: "LACLEDE'S LANDING", title: "5. Match Live Laclede's Landing Radio" },
+    { zone: 'NORTH BROADWAY', title: '6. Recover the River Ledger Page on N Broadway' },
+    { zone: 'UNION STATION', title: '7. Survive 11500K Singularity Hold at Union Station' },
+    { zone: 'TRUTH AVE PORTAL', title: '8. Manifest Truth Ave Gate (Exit Map)' },
+    { zone: 'INSIDE TRUTH AVE', title: '9. CORE INVERSION: Return the River Ledger' },
+  ],
+  story: {
+    title: 'THE RIVER LEDGER',
+    intro: 'Before Howard ever built his grid up the Missouri River, he kept his first ledger on the Mississippi. Every soul that crossed the river at St. Louis was written down in river water — and the city kept feeding him names it wanted to forget. Tonight the river is rising, the lamps on Eads Bridge are going out one by one, and you wake in a North Side safe house with your own name already wet on the page. Eight tasks open Truth Ave. The ninth, inside the fold, returns the ledger to the river.',
+    scripts: {
+      intro: "Welcome to St. Louis, Runner. Before any grid up the Missouri, there was this river — and before the river forgot, I wrote everything down. Every name that crossed at the Gateway is in my ledger. Yours is the newest. Eight tasks open Truth Ave. The ninth, inside the fold, is the only way to take your name back.",
+      broadcast: "The river is up tonight, Runner. Hear it under Washington Avenue? That's my ink moving. Run for the pods. I'll be on the levee, reading your name out loud.",
+      truthOpen: "Manifest verified. Truth Ave is open over the North Side. Cross now and your body walks out — or stop at Node Nine inside the fold and give the river ledger back to the water.",
+      soulSevered: "Core inversion complete. The ledger is soaked through — the ink is running back to the river, and every name on that page is free. Yours too. Step through the threshold, Runner.",
+      winWithSoul: "You slammed the safe house door as the Arch went dark for one long second. On the river, the ledger came apart page by page, and the names floated south, free. Howard's book is empty tonight. You escaped St. Louis with your soul and your AfroKoin.",
+      winWithoutSoul: "You crossed Truth Ave alive, Runner, but you left Node Nine standing. Your body made it home. Your name is still drying on Howard's page — and the river always rises again.",
+      captured: "Howard caught you on the levee with the river at your heels. 'The river keeps everything,' he whispered, and your name sank into the ledger with the rest. In this city, the water remembers — and so does he.",
+      capturedLine: "The river keeps everything, Runner. Now it keeps you.",
+      huntIntro: "You are Howard now. The levee, the Landing, Union Station — all of it answers to your ledger. Fifteen minutes. Find the runners and write them into the river.",
+      huntEnd: "The hunt is over. The river rolls on, and every name you wrote stays on the ledger until someone takes it back.",
+    },
+    taunts: {
+      'NORTH SIDE SAFE HOUSE': ["The North Side remembers every address the city ever crossed out. So do I."],
+      'WASHINGTON AVE': ["Washington Avenue was all garment lofts and shoe factories. Long shifts, short pay. I kept those books too.", "MetroLink runs right under your feet. So does my ledger."],
+      'GATEWAY ARCH GROUNDS': ["Look up, Runner. Six hundred thirty feet of steel. They called it a gateway west. It's a staple — holding this city to my page.", "The higher the steel, the longer the shadow. You're standing in mine."],
+      'KIENER PLAZA FOUNTAIN': ["Cool your core all you want. River water always finds its way back to me."],
+      "LACLEDE'S LANDING": ["These are the oldest streets in the city — cobblestones the river laid down before the city had a name. The river learned mine first.", "Hear the calliope on the riverboat? It plays for every name I collect."],
+      'NORTH BROADWAY': ["The barges unloaded on North Broadway for a century. Some cargo nobody wrote down. I did."],
+      'UNION STATION': ["West of these rails was Mill Creek Valley — twenty thousand people, forty churches, eight hundred businesses, cleared for rail yards and highway starting in 1959. The city erased the addresses. I kept the names. That's what this ledger is, Runner.", "Hold the light if you can. Eleven thousand five hundred Kelvin. The trains never stopped for anybody else."],
+      'TRUTH AVE PORTAL': ["The fold opens over the North Side. Every runner thinks the door is the end. It's only the margin of the page."],
+      'INSIDE TRUTH AVE': ["Inside the fold the river runs backwards. Take the ledger, Runner — if you can carry that many names."],
+    },
+    beats: {
+      2: "SIGNAL: the river is rising. Eads Bridge lamps going dark, east to west.",
+      3: "The Arch hums when Howard is near. Somewhere under the steel, a page turns.",
+      5: "Riverboat calliope on the Landing. The tune skips — Howard is listening.",
+      6: "You found a torn ledger page: a list of North Side addresses, every one crossed out in river ink.",
+      7: "Union Station: west of these tracks stood Mill Creek Valley, home to about 20,000 people, mostly Black, razed for urban renewal starting in 1959. The Pillars of the Valley memorial honors them today.",
+    },
+  },
+  kit: false,
+  // Applied to on-screen text, captions and Howard's voice lines in St. Louis.
+  text: [
+    [/KANSAS CITY/g, 'ST. LOUIS'], [/Kansas City/g, 'St. Louis'], [/\bKCMO\b/g, 'STL'], [/\bKCPD\b/g, 'SLMPD'],
+    [/INDEPENDENCE AVE(NUE)?/g, 'WASHINGTON AVE'], [/Independence Ave(nue)?/g, 'Washington Ave'], [/Independence/g, 'Washington'],
+    [/CLIFF DRIVE/g, 'ARCH GROUNDS'], [/Cliff Drive/g, 'the Arch grounds'],
+    [/THE PASEO/g, 'KIENER PLAZA'], [/The Paseo/g, 'Kiener Plaza'], [/PASEO/g, 'KIENER'], [/Paseo/g, 'Kiener'],
+    [/18TH (&|&amp;) VINE/g, "LACLEDE'S LANDING"], [/18th (&|&amp;) Vine/g, "Laclede's Landing"],
+    [/PROSPECT AVE(NUE)?/g, 'N BROADWAY'], [/Prospect Ave(nue)?/g, 'North Broadway'], [/PROSPECT/g, 'BROADWAY'], [/Prospect/g, 'Broadway'],
+    [/TRUMAN( RD)?/g, 'UNION STATION'], [/Truman( Rd)?/g, 'Union Station'], [/Northeast/g, 'North Side'], [/NORTHEAST/g, 'NORTH SIDE'],
+    [/\bKC\b/g, 'STL'],
+  ],
+  // St. Louis set pieces built by stl-landmarks.js (lat/lon; scenery + solid footprints).
+  set: {
+    kind: 'stl',
+    arch: { lat: 38.6247, lon: -90.1848 },
+    oldCourthouse: { lat: 38.6256, lon: -90.1895 },
+    busch: { lat: 38.6226, lon: -90.1928 },
+    cityHall: { lat: 38.6259, lon: -90.1995 },
+    unionStation: { lat: 38.6256, lon: -90.2082 },
+    food: [
+      { kind: 'castle', name: 'BLACK CASTLE', sub: 'SLIDERS · OPEN 24 HRS', eat: 'a sack of sliders', heal: 25, lat: 38.6398, lon: -90.1952 },
+      { kind: 'wok', name: 'GOLDEN WOK', sub: 'ST. PAUL SANDWICH · CHOP SUEY', eat: 'a St. Paul sandwich', heal: 40, lat: 38.6412, lon: -90.2118 },
+      { kind: 'pizza', name: "PROVEL PIE CO.", sub: 'THIN CRUST · SQUARE CUT', eat: 'provel square-cut pizza', heal: 35, lat: 38.6290, lon: -90.2120 },
+      { kind: 'custard', name: 'CONCRETE CORNER', sub: 'FROZEN CUSTARD · UPSIDE-DOWN SHAKES', eat: 'a frozen custard concrete', heal: 30, lat: 38.6216, lon: -90.2020 },
+      { kind: 'bbq', name: 'SOULARD SMOKE', sub: 'PORK STEAKS · ST. LOUIS-CUT RIBS', eat: 'a pork steak', heal: 45, lat: 38.6290, lon: -90.1950 },
+      { kind: 'cake', name: 'GOOEY BUTTER BAKERY', sub: 'GOOEY BUTTER CAKE · T-RAVS', eat: 'toasted ravioli (T-ravs)', heal: 30, lat: 38.6330, lon: -90.2060 },
+    ],
+    river: { bankLon: -90.1820, widthM: 620, eads: { lat: 38.6311 }, boat: { lat: 38.6262 } },
+    landing: { lat: 38.6311, lon: -90.1856 },
+    kiener: { lat: 38.6259, lon: -90.1915 },
+  },
+};
+
+
+/* ------------------------------------------------- Columbia & Jefferson City (shared builder) */
+function makeCity(d) {
+  const geo = makeGeodesic(d.anchor), P = (lat, lon) => geo.toMeters(lat, lon);
+  const ew = d.arterials.filter((a) => a.lat1 === a.lat2), ns = d.arterials.filter((a) => a.lon1 === a.lon2);
+  const zOf = (a) => P(a.lat1, d.anchor.lon).z, xOf = (a) => P(d.anchor.lat, a.lon1).x;
+  const xr = (a) => [P(a.lat1, a.lon1).x, P(a.lat2, a.lon2).x].sort((u, v) => u - v), zr = (a) => [P(a.lat1, a.lon1).z, P(a.lat2, a.lon2).z].sort((u, v) => u - v);
+  const lm = d.landmarks, near = (i, dx, dz, yaw = 0) => { const p = P(lm[i].lat, lm[i].lon); return [Math.round(p.x + dx), Math.round(p.z + dz), yaw]; };
+  const [e0, e1] = ew, [n0, n1] = ns, R = Math.round;
+  const ex = xr(e0), nz = zr(n0), ex1 = xr(e1), nz1 = zr(n1);
+  return {
+    ...d,
+    landmarks: lm.map((l, i) => ({ id: i + 1, ...l })),
+    rail: { z: R(P(d.railLat, d.anchor.lon).z), x0: R(P(d.anchor.lat, d.railLon[0]).x), x1: R(P(d.anchor.lat, d.railLon[1]).x) },
+    parked: [near(0, -14, 14), near(1, -18, 18), near(3, -14, 14), near(4, -14, 30, Math.PI / 2), near(5, -14, 14, Math.PI), near(6, -14, 14)],
+    ground: [R((P(d.anchor.lat, d.offline[1]).x + P(d.anchor.lat, d.offline[3]).x) / 2), R((P(d.offline[0], d.anchor.lon).z + P(d.offline[2], d.anchor.lon).z) / 2)],
+    sentinels: [
+      { a: [R(ex[0] + 120), R(zOf(e0) + 6)], b: [R(ex[1] - 120), R(zOf(e0) + 6)], base: 'marcus' },
+      { a: [R(xOf(n1) + 6), R(nz1[0] + 60)], b: [R(xOf(n1) + 6), R(nz1[1] - 60)], base: 'tasha' },
+      { a: [R(ex1[0] + 120), R(zOf(e1) + 6)], b: [R(ex1[1] - 120), R(zOf(e1) + 6)], base: 'devon' },
+      { a: [R(ex1[1] - 120), R(zOf(e1) - 6)], b: [R(ex1[0] + 120), R(zOf(e1) - 6)], base: 'elena' },
+    ],
+    rivals: [[[R(ex[0] + 80), R(zOf(e0) + 8)], [R(ex[1] - 80), R(zOf(e0) + 8)]], [[R(xOf(n0) + 6), R(nz[0] + 40)], [R(xOf(n0) + 6), R(nz[1] - 40)]], [[R(xOf(n1) - 6), R(nz1[0] + 40)], [R(xOf(n1) - 6), R(nz1[1] - 40)]]],
+    decoys: [-70, 130, 380].map((x) => Math.max(ex[0] + 20, Math.min(ex[1] - 20, x))),
+    transit: [
+      { id: 'ns-n', label: d.bus + ' · ' + n0.name, kind: 'bus', axis: 'z', lane: R(xOf(n0) - 4.25), from: R(nz[1] - 20), to: R(nz[0] + 20), speed: 9, phase: 0, stops: [R(nz[0] + 20), R(zOf(e0)), R(nz[1] - 20)] },
+      { id: 'ns-s', label: d.bus + ' · ' + n0.name, kind: 'bus', axis: 'z', lane: R(xOf(n0) + 4.25), from: R(nz[0] + 20), to: R(nz[1] - 20), speed: 9, phase: 0.45, stops: [R(nz[0] + 20), R(zOf(e0)), R(nz[1] - 20)] },
+      { id: 'ew', label: d.bus + ' · ' + e1.name, kind: 'bus', axis: 'x', lane: R(zOf(e1) + 4), from: R(ex1[0] + 30), to: R(ex1[1] - 30), speed: 8, phase: 0.2, stops: [R(ex1[0] + 30), 0, R(ex1[1] - 30)] },
+    ],
+    radio: null, kit: false,
+  };
+}
+
+const COMO = makeCity({
+  id: 'como', name: 'Columbia', short: 'COMO', grid: 'COMO GRID', police: 'CPD', title: 'COLUMBIA: TRUTH AVE RELAY', bus: 'GO COMO',
+  anchor: Object.freeze({ lat: 38.9515, lon: -92.3270, alt: 230.0 }), // Broadway & 9th St
+  landmarks: [
+    { name: 'HOME SAFE HOUSE (NORTH CENTRAL)', lat: 38.9578, lon: -92.3290, task: '1. Sync Q32.32 Safe House Deck' },
+    { name: 'BROADWAY & 9TH ST', lat: 38.9515, lon: -92.3270, task: '2. Inject Telemetry at the Broadway Pod' },
+    { name: 'FLAT BRANCH CREEK BLUFF', lat: 38.9497, lon: -92.3335, task: '3. Align Flat Branch Signal Dish' },
+    { name: 'PEACE PARK FOUNTAIN', lat: 38.9488, lon: -92.3245, task: '4. Cool Core in the Peace Park Fountain' },
+    { name: 'THE DISTRICT · BROADWAY', lat: 38.9515, lon: -92.3235, task: '5. Match Live District Radio' },
+    { name: 'COLLEGE AVE & ASH ST', lat: 38.9548, lon: -92.3203, task: '6. Recover the College Ave Dead-Drop' },
+    { name: 'THE COLUMNS RELAY SPIRE', lat: 38.9470, lon: -92.3310, task: '7. Survive 11500K Singularity Hold' },
+    { name: 'TRUTH AVE QUANTUM FOLD PORTAL', lat: 38.9520, lon: -92.3320, task: '8. Manifest Truth Ave Gate' },
+    { name: 'CORE INVERSION NODE (TRUTH AVE)', lat: 38.9532, lon: -92.3320, task: '9. Sever Soul-Ledger Inside Fold' },
+  ],
+  arterials: [
+    { name: 'BROADWAY', lat1: 38.9515, lon1: -92.3420, lat2: 38.9515, lon2: -92.3170, width: 16 },
+    { name: 'ELM ST', lat1: 38.9480, lon1: -92.3365, lat2: 38.9480, lon2: -92.3203, width: 14 },
+    { name: 'PROVIDENCE RD', lat1: 38.9600, lon1: -92.3365, lat2: 38.9410, lon2: -92.3365, width: 18 },
+    { name: 'COLLEGE AVE', lat1: 38.9600, lon1: -92.3203, lat2: 38.9410, lon2: -92.3203, width: 18 },
+    { name: 'ASH ST', lat1: 38.9548, lon1: -92.3420, lat2: 38.9548, lon2: -92.3170, width: 14 },
+    { name: '9TH ST', lat1: 38.9515, lon1: -92.3270, lat2: 38.9482, lon2: -92.3270, width: 12 },
+  ],
+  arterialOSM: /^broadway|elm street|providence road|college avenue|ash street|9th street/i,
+  truth: { lat1: 38.9520, lat2: 38.9543, lon: -92.3320, width: 10 },
+  railLat: 38.9592, railLon: [-92.3400, -92.3180],
+  osmBbox: '38.9405,-92.3420,38.9600,-92.3170',
+  offline: [38.9420, -92.3380, 38.9570, -92.3190],
+  labels: { home: 'HOME · SAFE HOUSE', marquee: 'THE DISTRICT · BROADWAY', bodega: 'CORNER STORE · CLOSED', spire: 'THE COLUMNS RELAY SPIRE' },
+  tasks: [
+    { zone: 'NORTH CENTRAL SAFE HOUSE', title: '1. Sync Q32.32 Safe House Deck' },
+    { zone: 'BROADWAY', title: '2. Inject Telemetry at the Broadway Pod' },
+    { zone: 'FLAT BRANCH BLUFF', title: '3. Align Flat Branch Signal Dish' },
+    { zone: 'PEACE PARK FOUNTAIN', title: '4. Cool Core in the Peace Park Fountain' },
+    { zone: 'THE DISTRICT', title: '5. Match Live District Radio' },
+    { zone: 'COLLEGE AVE', title: '6. Recover the College Ave Dead-Drop' },
+    { zone: 'THE COLUMNS', title: '7. Survive 11500K Singularity Hold at the Columns' },
+    { zone: 'TRUTH AVE PORTAL', title: '8. Manifest Truth Ave Gate (Exit Map)' },
+    { zone: 'INSIDE TRUTH AVE', title: '9. CORE INVERSION: Burn the Ash Ledger' },
+  ],
+  story: {
+    title: 'THE ASH LEDGER',
+    intro: 'On the night of January 9, 1892, Academic Hall burned to the ground and six limestone columns were left standing in the cold. Everyone in Columbia knows that much. What they don\'t know is that Howard was there with his ledger open, writing down every name the smoke carried off. The Columns have been holding that page up ever since. Tonight the bells are wrong, the District is too quiet, and your name is already written in ash. Eight tasks open Truth Ave. The ninth, inside the fold, burns the ledger for good.',
+    scripts: {
+      intro: "Welcome to Columbia, Runner. Six columns, one fire, and a ledger that never burned. I wrote down every name the smoke carried off in 1892 — and tonight I added yours. Eight tasks open Truth Ave. The ninth, inside the fold, is the only fire that can touch my book.",
+      broadcast: "Broadway is quiet tonight, Runner. Too quiet for a college town. That's because they can all hear me turning pages. Run for the pods.",
+      truthOpen: "Manifest verified. Truth Ave is open behind Broadway. Cross now and you walk out — or stop at Node Nine and set the ash ledger on fire.",
+      soulSevered: "Core inversion complete. The ash ledger caught. Every name in it is smoke again — free. Yours too. Step through, Runner.",
+      winWithSoul: "You slammed the safe house door as the Columns went dark for one breath. Somewhere on the Quad, a ledger finished burning. Howard's page is blank. You escaped Columbia with your soul and your AfroKoin.",
+      winWithoutSoul: "You made it out of the fold, Runner, but Node Nine is still standing. Your body is home. Your name is still in the ash — and ash keeps.",
+      captured: "Howard caught you under the Columns. 'Limestone doesn't burn,' he whispered, 'and neither does my ledger.' Your name settled into the ash with the rest.",
+      capturedLine: "Limestone doesn't burn, Runner. Neither does my ledger.",
+      huntIntro: "You are Howard now. Broadway, the District, the Quad — all of it answers to your ledger. Fifteen minutes. Write them into the ash.",
+      huntEnd: "The hunt is over. The ash settles, and every name you wrote stays until someone burns the page.",
+    },
+    taunts: {
+      'NORTH CENTRAL SAFE HOUSE': ["Quiet street, Runner. Quiet streets are where I write the neatest."],
+      BROADWAY: ["Every storefront on Broadway has a back door. I hold all the keys.", "Hear the bars emptying out? Nobody's coming to help a runner at closing time."],
+      'FLAT BRANCH BLUFF': ["Flat Branch used to flood this whole valley. Water keeps records too. Mine are better."],
+      'PEACE PARK FOUNTAIN': ["Peace Park. Cool your core, Runner. Peace is the one thing I never sell."],
+      'THE DISTRICT': ["The District never sleeps. Neither do I."],
+      'COLLEGE AVE': ["College Avenue. So many students, so many names. I never lose a roster."],
+      'THE COLUMNS': ["Six columns held up a burning building in 1892. They're holding up my ledger now. Hold the light, Runner, if you can.", "Forty-three feet of limestone. They outlasted the fire. They'll outlast you."],
+      'TRUTH AVE PORTAL': ["The fold opens behind Broadway. Every runner thinks the door is the end."],
+      'INSIDE TRUTH AVE': ["Inside the fold it is always January, 1892. Can you smell the smoke?"],
+    },
+    beats: {
+      3: "The creek is running backwards under the Flat Branch bridge. Howard is close.",
+      5: "Every bar sign on Broadway flickers at once. Someone is reading names out loud.",
+      7: "The Columns: on January 9, 1892, Academic Hall burned and its six limestone columns were all that stayed standing. They still are.",
+    },
+  },
+  text: [
+    [/KANSAS CITY/g, 'COLUMBIA'], [/Kansas City/g, 'Columbia'], [/\bKCMO\b/g, 'COMO'], [/\bKCPD\b/g, 'CPD'],
+    [/INDEPENDENCE AVE(NUE)?/g, 'BROADWAY'], [/Independence Ave(nue)?/g, 'Broadway'], [/Independence/g, 'Broadway'],
+    [/CLIFF DRIVE/g, 'FLAT BRANCH'], [/Cliff Drive/g, 'Flat Branch'],
+    [/THE PASEO/g, 'PEACE PARK'], [/The Paseo/g, 'Peace Park'], [/PASEO/g, 'PEACE PARK'], [/Paseo/g, 'Peace Park'],
+    [/18TH (&|&amp;) VINE/g, 'THE DISTRICT'], [/18th (&|&amp;) Vine/g, 'the District'],
+    [/PROSPECT AVE(NUE)?/g, 'COLLEGE AVE'], [/Prospect Ave(nue)?/g, 'College Ave'], [/PROSPECT/g, 'COLLEGE'], [/Prospect/g, 'College'],
+    [/TRUMAN( RD)?/g, 'ELM ST'], [/Truman( Rd)?/g, 'Elm St'], [/Northeast/g, 'North Central'], [/NORTHEAST/g, 'NORTH CENTRAL'],
+    [/\bKC\b/g, 'COMO'],
+  ],
+  set: {
+    kind: 'como',
+    columns: { lat: 38.9461, lon: -92.3289 }, jesse: { lat: 38.9447, lon: -92.3289 },
+    food: [
+      { kind: 'pizza', name: "BARD'S PIZZA", sub: 'BY THE SLICE · SINCE FOREVER', eat: 'a slice from the Bard', heal: 35, lat: 38.9505, lon: -92.3262 },
+      { kind: 'bbq', name: 'BACK-ROOM BURGERS', sub: 'POOL TABLES · CASH ONLY', eat: 'a back-room burger', heal: 40, lat: 38.9525, lon: -92.3300 },
+      { kind: 'cake', name: 'HOLE TRUTH DONUTS', sub: 'DOUGHNUTS · LATE NIGHT', eat: 'a fresh doughnut', heal: 25, lat: 38.9535, lon: -92.3240 },
+    ],
+  },
+});
+
+const JC = makeCity({
+  id: 'jc', name: 'Jefferson City', short: 'JC', grid: 'JEFF CITY GRID', police: 'JCPD', title: 'JEFFERSON CITY: TRUTH AVE RELAY', bus: 'JEFFTRAN',
+  anchor: Object.freeze({ lat: 38.5772, lon: -92.1710, alt: 190.0 }), // High St & Madison St
+  landmarks: [
+    { name: 'HOME SAFE HOUSE (OLD TOWN)', lat: 38.5758, lon: -92.1760, task: '1. Sync Q32.32 Safe House Deck' },
+    { name: 'HIGH ST & MADISON', lat: 38.5772, lon: -92.1710, task: '2. Inject Telemetry at the High Street Pod' },
+    { name: 'CAPITOL BLUFF OVERLOOK', lat: 38.5800, lon: -92.1800, task: '3. Align Capitol Bluff Signal Dish' },
+    { name: 'CAPITOL LAWN FOUNTAIN', lat: 38.5779, lon: -92.1748, task: '4. Cool Core in the Capitol Fountain' },
+    { name: 'HIGH STREET · DOWNTOWN', lat: 38.5772, lon: -92.1670, task: '5. Match Live High Street Radio' },
+    { name: 'LAFAYETTE & DUNKLIN', lat: 38.5700, lon: -92.1630, task: '6. Recover the Lafayette Dead-Drop' },
+    { name: 'THE WALLS RELAY SPIRE', lat: 38.5760, lon: -92.1590, task: '7. Survive 11500K Singularity Hold' },
+    { name: 'TRUTH AVE QUANTUM FOLD PORTAL', lat: 38.5712, lon: -92.1750, task: '8. Manifest Truth Ave Gate' },
+    { name: 'CORE INVERSION NODE (TRUTH AVE)', lat: 38.5728, lon: -92.1750, task: '9. Sever Soul-Ledger Inside Fold' },
+  ],
+  arterials: [
+    { name: 'HIGH ST', lat1: 38.5772, lon1: -92.1860, lat2: 38.5772, lon2: -92.1600, width: 16 },
+    { name: 'DUNKLIN ST', lat1: 38.5700, lon1: -92.1860, lat2: 38.5700, lon2: -92.1580, width: 16 },
+    { name: 'MADISON ST', lat1: 38.5785, lon1: -92.1710, lat2: 38.5660, lon2: -92.1710, width: 14 },
+    { name: 'LAFAYETTE ST', lat1: 38.5785, lon1: -92.1630, lat2: 38.5660, lon2: -92.1630, width: 14 },
+    { name: 'MCCARTY ST', lat1: 38.5752, lon1: -92.1860, lat2: 38.5752, lon2: -92.1600, width: 14 },
+    { name: 'BROADWAY', lat1: 38.5790, lon1: -92.1790, lat2: 38.5660, lon2: -92.1790, width: 14 },
+    { name: 'CAPITOL AVE', lat1: 38.5785, lon1: -92.1700, lat2: 38.5785, lon2: -92.1560, width: 14 },
+  ],
+  arterialOSM: /high street|dunklin street|madison street|lafayette street|mccarty street|^broadway|capitol avenue/i,
+  truth: { lat1: 38.5712, lat2: 38.5742, lon: -92.1750, width: 10 },
+  railLat: 38.5806, railLon: [-92.1860, -92.1580],
+  osmBbox: '38.5650,-92.1870,38.5812,-92.1550',
+  offline: [38.5665, -92.1850, 38.5800, -92.1580],
+  labels: { home: 'HOME · SAFE HOUSE', marquee: 'HIGH STREET · DOWNTOWN', bodega: 'CORNER STORE · CLOSED', spire: 'THE WALLS RELAY SPIRE' },
+  tasks: [
+    { zone: 'OLD TOWN SAFE HOUSE', title: '1. Sync Q32.32 Safe House Deck' },
+    { zone: 'HIGH STREET', title: '2. Inject Telemetry at the High Street Pod' },
+    { zone: 'CAPITOL BLUFF', title: '3. Align Capitol Bluff Signal Dish' },
+    { zone: 'CAPITOL FOUNTAIN', title: '4. Cool Core in the Capitol Fountain' },
+    { zone: 'DOWNTOWN', title: '5. Match Live High Street Radio' },
+    { zone: 'LAFAYETTE ST', title: '6. Recover the Lafayette Dead-Drop' },
+    { zone: 'THE WALLS', title: '7. Survive 11500K Singularity Hold at the Walls' },
+    { zone: 'TRUTH AVE PORTAL', title: '8. Manifest Truth Ave Gate (Exit Map)' },
+    { zone: 'INSIDE TRUTH AVE', title: '9. CORE INVERSION: Break the Walls Ledger' },
+  ],
+  story: {
+    title: 'THE WALLS LEDGER',
+    intro: 'In March 1836 the Missouri State Penitentiary opened on the bluff over the Missouri River, and for 168 years it never closed. They called it the Walls. In 1967, TIME called it the bloodiest 47 acres in America. Howard kept its intake register — and when the prison emptied in 2004, the register didn\'t. Tonight the Capitol dome is dark, the river fog is coming up Lafayette Street, and your name is the newest line in the book. Eight tasks open Truth Ave. The ninth, inside the fold, breaks the Walls ledger.',
+    scripts: {
+      intro: "Welcome to Jefferson City, Runner. The Capitol makes the laws. I keep the register. One hundred sixty-eight years of names went through the Walls, and I wrote every one. Tonight I wrote yours. Eight tasks open Truth Ave. The ninth, inside the fold, is the only way out of my book.",
+      broadcast: "Hear the river under the bluff, Runner? It carried the stone that built the Walls. Run for the pods. The fog is coming up from the water, and so am I.",
+      truthOpen: "Manifest verified. Truth Ave is open south of High Street. Cross now and your body walks — or stop at Node Nine and break the Walls ledger open.",
+      soulSevered: "Core inversion complete. The register is torn at the spine. Every name in it walks out free tonight. Yours too, Runner. Step through.",
+      winWithSoul: "You slammed the safe house door as the Capitol dome flickered back on. Down by the river, a ledger lay open and empty in the fog. You escaped Jefferson City with your soul and your AfroKoin.",
+      winWithoutSoul: "You made it out of the fold, Runner, but you left Node Nine standing. Your body is home. Your name is still in the register — and the Walls always had room for one more.",
+      captured: "Howard caught you in the river fog below the Walls. 'Nobody walks out of my register,' he whispered. The book closed on your name.",
+      capturedLine: "Nobody walks out of my register, Runner.",
+      huntIntro: "You are Howard now. The Capitol, High Street, the Walls — all of it answers to your register. Fifteen minutes. Write them in.",
+      huntEnd: "The hunt is over. The fog lifts, and every name you wrote stays in the register until someone breaks it.",
+    },
+    taunts: {
+      'OLD TOWN SAFE HOUSE': ["Old Town has thick walls, Runner. Thick walls are my specialty."],
+      'HIGH STREET': ["High Street. Every lawmaker walks it. Every lawmaker's name is in a book somewhere.", "The Capitol makes the laws. I enforce the ledger."],
+      'CAPITOL BLUFF': ["Look down at the river from the bluff, Runner. Everything that floats past ends up in my register."],
+      'CAPITOL FOUNTAIN': ["Cool your core at the Capitol. Even the fountain works for the state."],
+      DOWNTOWN: ["Downtown closes early. I don't."],
+      'LAFAYETTE ST': ["Lafayette Street runs down to the old prison and up to Lincoln. One road, two kinds of book."],
+      'THE WALLS': ["The Walls opened in 1836 and didn't close until 2004. Hold the light for fifteen seconds, Runner. Men held on in there for decades.", "TIME called it the bloodiest 47 acres in America. I called it inventory."],
+      'TRUTH AVE PORTAL': ["The fold opens south of High Street. The gate is only the first page."],
+      'INSIDE TRUTH AVE': ["Inside the fold, the cell doors never stop slamming. Keep running."],
+    },
+    beats: {
+      3: "From the bluff you can see the river fog rolling toward the Walls.",
+      6: "Up the hill is Lincoln University, founded in 1866 by soldiers of the 62nd and 65th U.S. Colored Infantry with their own pay. The one book Howard could never write in.",
+      7: "The Missouri State Penitentiary operated from 1836 to 2004. In 1967 TIME called it the bloodiest 47 acres in America.",
+    },
+  },
+  text: [
+    [/KANSAS CITY/g, 'JEFFERSON CITY'], [/Kansas City/g, 'Jefferson City'], [/\bKCMO\b/g, 'JEFF CITY'], [/\bKCPD\b/g, 'JCPD'],
+    [/INDEPENDENCE AVE(NUE)?/g, 'HIGH ST'], [/Independence Ave(nue)?/g, 'High Street'], [/Independence/g, 'High Street'],
+    [/CLIFF DRIVE/g, 'CAPITOL BLUFF'], [/Cliff Drive/g, 'the Capitol bluff'],
+    [/THE PASEO/g, 'THE CAPITOL LAWN'], [/The Paseo/g, 'the Capitol lawn'], [/PASEO/g, 'CAPITOL'], [/Paseo/g, 'Capitol'],
+    [/18TH (&|&amp;) VINE/g, 'HIGH STREET'], [/18th (&|&amp;) Vine/g, 'High Street'],
+    [/PROSPECT AVE(NUE)?/g, 'LAFAYETTE ST'], [/Prospect Ave(nue)?/g, 'Lafayette Street'], [/PROSPECT/g, 'LAFAYETTE'], [/Prospect/g, 'Lafayette'],
+    [/TRUMAN( RD)?/g, 'CAPITOL AVE'], [/Truman( Rd)?/g, 'Capitol Ave'], [/Northeast/g, 'Old Town'], [/NORTHEAST/g, 'OLD TOWN'],
+    [/\bKC\b/g, 'JC'],
+  ],
+  set: {
+    kind: 'jc',
+    capitol: { lat: 38.5791, lon: -92.1730 }, mansion: { lat: 38.5779, lon: -92.1693 },
+    walls: { lat: 38.5768, lon: -92.1560 }, lincoln: { lat: 38.5683, lon: -92.1612 },
+    river: { side: 'north', bankLat: 38.5812, widthM: 380, bridgeLon: -92.1780, name: 'MISSOURI RIVER', bridgeName: 'MISSOURI RIVER BRIDGE' },
+    food: [
+      { kind: 'custard', name: 'CENTRAL CREAMERY', sub: 'ICE CREAM · MALTS · SINCE THE OLD DAYS', eat: 'a malt', heal: 30, lat: 38.5745, lon: -92.1690 },
+      { kind: 'bbq', name: 'THE WALLS TAPHOUSE', sub: 'SMOKED CATFISH · RIB TIPS', eat: 'a plate of rib tips', heal: 40, lat: 38.5762, lon: -92.1600 },
+      { kind: 'pizza', name: 'STATEHOUSE SLICE', sub: 'BY THE SLICE · LATE SESSION', eat: 'a statehouse slice', heal: 35, lat: 38.5762, lon: -92.1690 },
+    ],
+  },
+});
+
+export const CITIES = Object.freeze({ kc: KC, stl: STL, como: COMO, jc: JC });
+function pick() {
+  try {
+    const w = typeof window !== 'undefined' ? window : {};
+    const q = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('city') : null;
+    const id = String(w.__TA_CITY || q || 'kc').toLowerCase();
+    return CITIES[id] || KC;
+  } catch { return KC; }
+}
+export const CITY = pick();
+
+/** City-specific wording for on-screen text and voice lines (identity in Kansas City). */
+export function cityText(s) {
+  if (typeof s !== 'string' || !CITY.text.length) return s;
+  let out = s; for (const [re, to] of CITY.text) out = out.replace(re, to);
+  return out;
+}

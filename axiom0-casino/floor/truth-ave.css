@@ -284,3 +284,7 @@ body.subs-bg #voice-caption { background: #000 !important; color: #fff !importan
 #touch.more-open .touch-buttons button.more { display: block; }
 #touch .touch-buttons button.big { grid-row: span 2; height: auto; min-height: 112px; font-size: 14px; background: rgba(220, 38, 38, .35); border-color: #ef4444; color: #fff; }
 #ta-settings, #kc-settings { z-index: 40; }
+
+/* Other cities: the story on the start screen */
+.story-kicker { color: #9fe8ff; letter-spacing: .28em; font-size: 12px; margin: -4px 0 8px; }
+.story-intro { max-width: 760px; margin: 0 auto 14px; color: #d9d2e8; font-style: italic; line-height: 1.55; }

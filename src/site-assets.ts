@@ -4,8 +4,16 @@ export const SITE_REDIRECTS: Record<string,string> = {
   '/truth-ave':'/casino-floor/truth-ave.html','/truth-ave/':'/casino-floor/truth-ave.html','/casino-floor/truth-ave':'/casino-floor/truth-ave.html',
   '/truthave':'/casino-floor/truthave.html','/truthave/':'/casino-floor/truthave.html','/play/truth-ave':'/casino-floor/truth-ave.html',
   '/killa-city':'/casino-floor/killa-city.html','/killa-city/':'/casino-floor/killa-city.html','/casino-floor/killa-city':'/casino-floor/killa-city.html',
+  // Truth Ave: St. Louis — the same game on the St. Louis city profile
+  '/st-louis':'/casino-floor/truth-ave.html?city=stl','/st-louis/':'/casino-floor/truth-ave.html?city=stl','/stl':'/casino-floor/truth-ave.html?city=stl','/casino-floor/st-louis':'/casino-floor/truth-ave.html?city=stl','/play/st-louis':'/casino-floor/truth-ave.html?city=stl',
+  '/columbia':'/casino-floor/truth-ave.html?city=como','/columbia/':'/casino-floor/truth-ave.html?city=como','/como':'/casino-floor/truth-ave.html?city=como',
+  '/jefferson-city':'/casino-floor/truth-ave.html?city=jc','/jefferson-city/':'/casino-floor/truth-ave.html?city=jc','/jeff-city':'/casino-floor/truth-ave.html?city=jc','/jc':'/casino-floor/truth-ave.html?city=jc',
 };
-export function siteRedirect(path: string, search = ''): string | null { return Object.hasOwn(SITE_REDIRECTS, path) ? SITE_REDIRECTS[path] + search : null; }
+export function siteRedirect(path: string, search = ''): string | null {
+  if (!Object.hasOwn(SITE_REDIRECTS, path)) return null;
+  const to = SITE_REDIRECTS[path];
+  return to + (search && to.includes('?') ? '&' + search.replace(/^\?/, '') : search);
+}
 export function siteAssetPath(path: string): string {
   const pages: Record<string,string> = {
     '/':'/index.html','/cabinet':'/cabinet.html','/room':'/room.html','/rtp':'/rtp.html','/trust':'/rtp.html',

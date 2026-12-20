@@ -39,6 +39,8 @@ import { TransitSystem } from './truth-ave-transit.js';
 import { ClipRecorder, ClipPlayer, pickMime } from './truth-ave-clip.js';
 import { skylineLandmark, kitOn, QUALITY_LOW, worldPBR } from './kc-kit.js';
 import { reserveStorefronts, placeStorefronts } from './kc-storefronts.js';
+import { CITY, cityText } from './truth-ave-city.js';
+import { buildCitySet } from './stl-landmarks.js';
 
 const $ = (id) => document.getElementById(id);
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -46,6 +48,26 @@ const coarse = window.matchMedia('(pointer: coarse)').matches;
 // Full quality on every device by default (Howard's call); ?quality=low brings back the low-power mode.
 const LOW = QUALITY_LOW;
 const params = new URLSearchParams(location.search);
+// Other cities (St. Louis): every on-screen string, now and later, gets the city's wording; the story intro
+// goes on the start screen.
+if (CITY.text.length) {
+  document.title = CITY.title + ' // BLUEBACK 3D ENGINE';
+  document.body.dataset.city = CITY.id;
+  const fix = (n) => { const t = n.nodeValue, r = cityText(t); if (r !== t) n.nodeValue = r; };
+  const walk = (root) => { const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) fix(n); };
+  for (const el of document.querySelectorAll('[aria-label]')) el.setAttribute('aria-label', cityText(el.getAttribute('aria-label')));
+  walk(document.body);
+  new MutationObserver((ms) => { for (const m of ms) { if (m.type === 'characterData') fix(m.target); else for (const n of m.addedNodes) { if (n.nodeType === 3) fix(n); else if (n.nodeType === 1) walk(n); } } })
+    .observe(document.body, { subtree: true, childList: true, characterData: true });
+  if (CITY.story) {
+    const h1 = document.querySelector('#intro-screen h1');
+    if (h1) {
+      const k = document.createElement('div'); k.className = 'mono story-kicker'; k.textContent = CITY.story.title;
+      const p = document.createElement('p'); p.className = 'story-intro'; p.textContent = CITY.story.intro;
+      h1.after(k, p);
+    }
+  }
+}
 
 /* ============================================================================
    1. TASKS, STORE CATALOG, SAVED PROGRESS
@@ -62,6 +84,8 @@ export const TASKS = [
   { id: 9, zone: 'INSIDE TRUTH AVE', title: '9. CORE INVERSION: Sever Soul-Ledger', reward: 300, kelvin: 'SOUL UNBOUND', k: 11500, hold: 5 },
 ];
 
+for (const t of TASKS) { const o = CITY.tasks && CITY.tasks[t.id - 1]; if (o) Object.assign(t, o); }
+
 export const STORE_CATALOG = [
   { id: 'boots', name: 'Kinetic Carbon Runners', cost: 120, desc: '+25% permanent sprint speed across Independence & Prospect.', kind: 'permanent' },
   { id: 'jammer', name: 'Blackbody Signal Decoy', cost: 150, desc: 'Blinds Howard for 6 seconds & resets his proximity tether. Press G to fire. Stackable.', kind: 'charge' },
@@ -69,6 +93,14 @@ export const STORE_CATALOG = [
   { id: 'stims', name: 'Paseo Electrolyte Pack', cost: 100, desc: 'Doubles stamina regeneration rate during long sprints.', kind: 'permanent' },
   { id: 'ransom', name: 'Ledger Ransom', cost: 500, desc: "Buy your soul back off Howard's ledger. Clears your Bound status.", kind: 'ransom' },
 ];
+
+for (const it of STORE_CATALOG) it.desc = cityText(it.desc);
+// City story (St. Louis: "The River Ledger") replaces Howard's scripts and corridor taunts.
+if (CITY.story) {
+  Object.assign(SCENE_SCRIPTS, CITY.story.scripts);
+  Object.assign(TAUNTS, CITY.story.taunts);
+  TAUNTS['INDEPENDENCE AVE'] = CITY.story.taunts['WASHINGTON AVE'] || TAUNTS['INDEPENDENCE AVE'];
+}
 
 const SAVE_KEY = 'bb-truth-ave-v1';
 function loadSave() {
@@ -104,7 +136,7 @@ const skyBase = NIGHT.clone();
 scene.background = skyBase.clone();
 scene.fog = new THREE.FogExp2(skyBase.getHex(), 0.0052);
 // Realistic city look: real Kansas City sun, atmospheric sky + sky-lit reflections, shadows (not on Pi/phones), bloom.
-const cityLook = new CityLook(renderer, scene, { low: LOW });
+const cityLook = new CityLook(renderer, scene, { low: LOW, lat: CITY.anchor.lat, lon: CITY.anchor.lon });
 scene.background = null;
 let composer = null, uvAmt = 0;
 function draw() { if (composer) composer.render(); else renderer.render(scene, camera); }
@@ -125,8 +157,8 @@ const audio = new AxiomAudioSystem();
 const atlas = new KCMOStreetAtlasEngine(scene, { low: LOW });
 // Truth Ave v2 kit: Kansas City City Hall on the western skyline, at its real bearing (414 E 12th St), held on the
 // horizon past 1.3 km. Scenery only — no collider, never blocks the run if it fails to load.
-let kcSkyline = null;
-if (kitOn('skyline')) { const ch = atlas.latLonToMeters(39.0997, -94.5786); skylineLandmark(scene, 'kcmo_city_hall', { x: ch.x, z: ch.z, rotY: 0.2, maxDist: 1300, flood: 0xffc27a }).then((s) => { kcSkyline = s; }); }
+let kcSkyline = null, stlSet = null;
+if (CITY.kit && kitOn('skyline')) { const ch = atlas.latLonToMeters(39.0997, -94.5786); skylineLandmark(scene, 'kcmo_city_hall', { x: ch.x, z: ch.z, rotY: 0.2, maxDist: 1300, flood: 0xffc27a }).then((s) => { kcSkyline = s; }); }
 const armory = new AxiomArmorySystem(scene, camera);
 armory.reserve = (save.armory.ammo ||= {});
 let toastTimer = 0;
@@ -164,7 +196,7 @@ const state = {
   t7Plugged: false, tunerOpen: false, tunerFreq: 88.0, tunerTarget: 99.1, invariants: 0,
   decoys: 0, anchorUsed: false, runTime: 0, lastTaunt: -99, lastZone: '', shatterCd: 0,
   boundStart: false, manifest: '', log: [], earned: 0, shieldUsed: false, coolantActive: false, firing: false, ePrev: false, mode: 'runner', huntLeft: 0, huntSouls: 0, dashCd: 0, ledgerStats: null,
-  health: 100, lastHurt: -99, downed: false, vPrev: false, camSwing: 0, stallNoted: false,
+  health: 100, lastHurt: -99, foodUsed: {}, downed: false, vPrev: false, camSwing: 0, stallNoted: false,
 };
 let transit = null, clipPlayer = null, traffic = null, combat = null, vehicles = null, tactical = null, police = null, vehFX = null;
 const v8 = new ProceduralV8Audio(audio);
@@ -222,19 +254,14 @@ function resetPods() {
 
 function buildDecoys() {
   const geo = new THREE.TetrahedronGeometry(0.6), mat = new THREE.MeshBasicMaterial({ color: 0x38e8ff, wireframe: true });
-  for (const x of [-70, 130, 380]) {
+  for (const x of CITY.decoys) {
     const m = new THREE.Mesh(geo, mat); m.position.set(x, 1.4, 4);
     const b = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 12, 6, 1, true), new THREE.MeshBasicMaterial({ color: 0x38e8ff, transparent: true, opacity: 0.35, blending: THREE.AdditiveBlending, depthWrite: false }));
     b.position.y = 5; m.add(b); scene.add(m); decoyPickups.push({ mesh: m, taken: false });
   }
 }
 
-const SENTINEL_ROUTES = [
-  { a: [-120, 6], b: [200, 6], base: 'marcus' },    // Independence Ave
-  { a: [438, 900], b: [438, 1600], base: 'tasha' }, // Prospect Ave
-  { a: [-10, 1726], b: [130, 1726], base: 'devon' },// 18th & Vine
-  { a: [130, 1744], b: [-10, 1744], base: 'elena' },// 18th & Vine
-];
+const SENTINEL_ROUTES = CITY.sentinels; // KC: Independence Ave, Prospect Ave, 18th & Vine ×2
 function buildSentinels() {
   for (const r of SENTINEL_ROUTES) {
     const mesh = castShadows(buildSentinel(RUNNERS[r.base]));
@@ -245,11 +272,7 @@ function buildSentinels() {
 function resetSentinels() { sentinels.forEach((s) => { s.x = s.route.a[0]; s.z = s.route.a[1]; s.stun = 0; s.mesh.position.set(s.x, 0, s.z); }); }
 
 // Rival runners (the three you didn't pick) jog loops along real arterials.
-const RIVAL_LOOPS = [
-  [[-160, 8], [260, 8]],          // Independence Ave
-  [[6, 60], [6, 860]],            // The Paseo
-  [[426, 200], [426, 1200]],      // Prospect Ave
-];
+const RIVAL_LOOPS = CITY.rivals; // KC: Independence Ave, The Paseo, Prospect Ave
 function buildRivals(chosen) {
   rivals.forEach((r) => scene.remove(r.mesh)); rivals.length = 0;
   Object.keys(RUNNERS).filter((k) => k !== chosen).forEach((id, i) => {
@@ -482,7 +505,7 @@ $('btn-close-store').addEventListener('click', toggleStore);
 $('btn-radio-save').addEventListener('click', () => {
   const links = $('radio-links').value.split(/\s+/).filter(Boolean).slice(0, 25);
   save.radioLinks = links; persist();
-  const n = radio.setLinks([...DEFAULT_CAR_RADIO, ...links]);
+  const n = radio.setLinks([...(CITY.radio || DEFAULT_CAR_RADIO), ...links]);
   $('radio-note').textContent = n ? `${n} song/mix link(s) on the car radio.` : 'No valid YouTube links yet.';
 });
 $('btn-radio-toggle').addEventListener('click', (e) => { radio.on = !radio.on; e.target.textContent = 'CAR RADIO: ' + (radio.on ? 'ON' : 'OFF'); });
@@ -909,7 +932,7 @@ document.querySelectorAll('.char-card').forEach((card) => card.addEventListener(
   card.classList.add('selected'); card.setAttribute('aria-checked', 'true');
   state.character = card.dataset.char;
 }));
-$('btn-play-intro-audio').addEventListener('click', () => { audio.init(); nextOpening(false).then((o) => audio.speak(o.text)); });
+$('btn-play-intro-audio').addEventListener('click', () => { audio.init(); nextOpening(false).then((o) => audio.speak(CITY.story && !state.storyHeard ? (state.storyHeard = true, SCENE_SCRIPTS.intro) : cityText(o.text))); });
 $('btn-start').addEventListener('click', () => startRun('runner'));
 $('btn-howard').addEventListener('click', () => {
   if (save.afk < 300) { $('load-status').textContent = 'Play-as-Howard costs 300 AFK (demo credits). Run and earn, or use the simulated top-up in the store.'; return; }
@@ -998,7 +1021,7 @@ function startRun(mode = 'runner') {
   audio.init(); radio.warmUp(); // inside the START click: the browser lets this player make sound later
   window.speechSynthesis?.cancel();
   const spec = CHAR_SPECS[state.character];
-  core = new AxiomHyperGeodesicCore(mode === 'howard' ? { walkSpeed: 8.0, sprintSpeed: 15.0, jumpImpulse: 9.5, staminaMax: 160 } : spec);
+  core = new AxiomHyperGeodesicCore({ ...(mode === 'howard' ? { walkSpeed: 8.0, sprintSpeed: 15.0, jumpImpulse: 9.5, staminaMax: 160 } : spec), anchor: CITY.anchor });
   core.tetherRate = 3.0;
   core.indexWorldColliders(atlas.colliders);
   if (transit) core.dynamic = transit.colliders;
@@ -1013,7 +1036,7 @@ function startRun(mode = 'runner') {
     mode, huntLeft: 15 * 60, huntSouls: 0, dashCd: 0,
   });
   clip.reset();
-  state.health = 100; state.downed = false; state.lastHurt = -99; combat?.reset();
+  state.health = 100; state.downed = false; state.lastHurt = -99; state.foodUsed = {}; combat?.reset();
   tactical?.reset(mode === 'runner' ? save.tactical : []); police?.reset(); state.busted = false; state.copsSeeYou = false; combatStats.kills = 0; state.cooking = false; state.bladeBoost = 0; state.fireEdge = false; armory.adsHeld = false;
   $('combat-hud').hidden = mode !== 'runner'; $('killfeed').textContent = '';
   Object.assign(howard, { active: false, stun: 0, divert: null, divertT: 0, phaseCd: 0, dist: Infinity, wakeAt: Infinity, kelvin: 3200, shieldOff: 0, lastKnown: null });
@@ -1038,7 +1061,7 @@ function startRun(mode = 'runner') {
   renderTaskUI(); updateHUD();
   // a different dark opening every start — Ezmerelda (Ollama) picks when connected, otherwise the device shuffles
   const runId = (state.runId = (state.runId || 0) + 1);
-  nextOpening(mode === 'howard').then((o) => { if (state.runId === runId && state.phase === 'running') { audio.speak(o.text); logEvent('OPENING', { source: o.source, index: o.index }); } });
+  nextOpening(mode === 'howard').then((o) => { if (state.runId === runId && state.phase === 'running') { audio.speak(CITY.story && !state.storyHeard ? (state.storyHeard = true, SCENE_SCRIPTS.intro) : cityText(o.text)); logEvent('OPENING', { source: o.source, index: o.index }); } });
   logEvent('RUN_START', { runner: mode === 'howard' ? 'howard' : state.character, bound: state.boundStart });
   net.connect({ rid: save.rid, name: save.callsign || (mode === 'howard' ? 'Howard' : RUNNERS[state.character].name), character: state.character, role: mode, bound: mode === 'runner' && save.soul === 'bound', boundAt: save.boundAt || 0 });
   if (state.boundStart) net.event('sentinel');
@@ -1196,8 +1219,10 @@ async function completeTask() {
   }
   if (t.id === 4) audio.caption('CORE COOLED: 6800K SPIN → 3200K.', 4000);
   if (combat && (t.id === 2 || t.id === 4 || t.id === 6)) { const p = wpPos(i); combat.dropPickup(p.x + 2, p.z + 2, 'ammo'); }
-  if (t.id === 3) setTimeout(() => audio.caption('Long run to The Paseo fountain — steal a car (V). Traffic stops for you.', 5000), 4000);
+  if (t.id === 3) setTimeout(() => audio.caption(cityText('Long run to The Paseo fountain — steal a car (V). Traffic stops for you.'), 5000), 4000);
   if (t.id === 7) { ring.visible = false; singularity.intensity = 25; }
+  const beat = CITY.story && CITY.story.beats && CITY.story.beats[t.id];
+  if (beat) setTimeout(() => { if (running()) audio.caption(beat, 8000); }, 6500);
   if (t.id === 8) {
     state.manifest = await sha256Hex(JSON.stringify({ runner: state.character, log: state.log, chain: core.stateChainHash }));
     logEvent('MANIFEST_SEALED', { sha256: state.manifest });
@@ -1743,6 +1768,13 @@ function animate() {
       updateCombatHud();
     }
 
+    // St. Louis food spots heal once per run: sliders, a St. Paul sandwich, T-ravs, provel pizza, a pork steak, custard.
+    if (stlSet && core && state.mode !== 'howard') for (const f of stlSet.food) {
+      if (state.foodUsed[f.name] || Math.hypot(core.x - f.x, core.z - f.z) > f.r) continue;
+      if (state.health >= 100) { if (state.runTime - (state.foodNote || -99) > 20) { state.foodNote = state.runTime; toast(`${f.name}: you're full. Come back hurt.`); } continue; }
+      state.foodUsed[f.name] = true;
+      state.health = Math.min(100, state.health + f.heal); audio.chord(540); toast(`${f.name}: ${f.eat} — +${f.heal} health.`); updateHUD();
+    }
     // Street combat: Syndicate crews, pickups, health
     if (combat) {
       const cr = combat.update(dt, { px: core.x, py: pose.y, pz: core.z, yaw: driving ? driving.yaw + Math.PI : yaw, speed: tel.biometrics.speedMps + (driving ? Math.abs(driving.v) : 0), inCar: !!driving,
@@ -1898,6 +1930,7 @@ function animate() {
   if (state.phase !== 'running') uvAmt = 0;
   scene.fog.color.copy(cityLook.frame(camera, uvAmt));
   if (kcSkyline) kcSkyline.tick(camera, scene.fog.color, 1 - WINDOW_LIGHTS.value * 0.8);
+  if (stlSet) stlSet.tick(camera, scene.fog.color, WINDOW_LIGHTS.value);
   draw();
 }
 
@@ -1928,7 +1961,8 @@ async function boot() {
   animate();
   const status = (s) => { $('load-status').textContent = s; };
   const live = params.get('osm') !== '0';
-  const lots = kitOn('storefronts') ? reserveStorefronts(atlas) : []; // 18th & Vine row + Independence Ave markets keep their lots
+  if (CITY.set) stlSet = buildCitySet(atlas, CITY.set); // the Arch, Old Courthouse, Busch, City Hall, Union Station, food spots
+  const lots = CITY.kit && kitOn('storefronts') ? reserveStorefronts(atlas) : []; // 18th & Vine row + Independence Ave markets keep their lots
   const [city, weather] = await Promise.all([
     atlas.buildKansasCity(live, status),
     atlas.syncLiveKCMOWeather(),
@@ -1970,7 +2004,7 @@ async function boot() {
   police = new PoliceSystem(scene, { audio, low: LOW });
   vehFX = new VehicleFX(scene, LOW);
   vehicles = new VehicleSystem(scene);
-  radio.setLinks([...DEFAULT_CAR_RADIO, ...(save.radioLinks || [])]);
+  radio.setLinks([...(CITY.radio || DEFAULT_CAR_RADIO), ...(save.radioLinks || [])]);
   $('radio-links').value = (save.radioLinks || []).join('\n');
   if (live) atlas.loadBusinesses(LOW ? 90 : 240).then((n) => { if (n) { $('osm-credit').hidden = false; toast(`${n} real Kansas City businesses on the map (OpenStreetMap).`); } }).catch(() => {});
   state.phase = 'intro';
@@ -1993,4 +2027,4 @@ boot().catch((err) => {
 });
 
 // Exposed for tests and the console.
-window.TruthAve = { get skyline() { return kcSkyline; }, get storefronts() { return storefronts; }, look(y, p) { yaw = y; pitch = p; }, get police() { return police; }, wpPos, hasLineOfSight, findItem, buyTactical, openGunsmith, closeGunsmith, streetBlocked, onCrewDown, useTactical, get tactical() { return tactical; }, get combat() { return combat; }, get vehicles() { return vehicles; }, hurt, toggleCar, addAmmo, get traffic() { return traffic; }, radio, cityLook, applyLight, get composer() { return composer; }, state, howard, clip, rivals, sentinels, get transit() { return transit; }, get clipPlayer() { return clipPlayer; }, TASKS, STORE_CATALOG, armory, net, AXIOM_ARMORY_CATALOG, buyArmory, equipWeapon, throwThumper, useCloak, get core() { return core; }, atlas, scene, camera, save, completeTask, triggerEnding, startRun, resetToIntro, renderer };
+window.TruthAve = { city: CITY.id, get atlas() { return atlas; }, get stl() { return stlSet; }, get skyline() { return kcSkyline; }, get storefronts() { return storefronts; }, look(y, p) { yaw = y; pitch = p; }, get police() { return police; }, wpPos, hasLineOfSight, findItem, buyTactical, openGunsmith, closeGunsmith, streetBlocked, onCrewDown, useTactical, get tactical() { return tactical; }, get combat() { return combat; }, get vehicles() { return vehicles; }, hurt, toggleCar, addAmmo, get traffic() { return traffic; }, radio, cityLook, applyLight, get composer() { return composer; }, state, howard, clip, rivals, sentinels, get transit() { return transit; }, get clipPlayer() { return clipPlayer; }, TASKS, STORE_CATALOG, armory, net, AXIOM_ARMORY_CATALOG, buyArmory, equipWeapon, throwThumper, useCloak, get core() { return core; }, atlas, scene, camera, save, completeTask, triggerEnding, startRun, resetToIntro, renderer };

@@ -7,6 +7,7 @@
  * Howard stays on each player's own device; AfroKoin never travels the wire.
  */
 import * as THREE from './three.module.js';
+import { CITY } from './truth-ave-city.js';
 import { RUNNERS, buildRunner, buildSentinel, buildHoward, animateHuman, tickHoward } from './truth-ave-humans.js';
 import { blackbodyRGB } from './truth-ave-core.js';
 
@@ -34,7 +35,7 @@ export class AxiomNetClient {
     this.profile = profile; this.wanted = true;
     if (this.ws && this.ws.readyState <= 1) { this.hello(); return; }
     let ws;
-    try { ws = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/truth-ave/ws'); }
+    try { ws = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/truth-ave/ws' + (CITY.id === 'kc' ? '' : '?city=' + CITY.id)); }
     catch { this.setStatus('OFFLINE SOLO'); return; }
     this.ws = ws;
     ws.onopen = () => { this.retry = 1500; this.setStatus('24/7 LIVE GRID'); this.hello(); };

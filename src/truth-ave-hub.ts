@@ -18,6 +18,9 @@ export const RANSOM_AFK = 500;
 const CHARACTERS = ['marcus', 'elena', 'devon', 'tasha'];
 const EVENTS = ['task', 'awake', 'claimed', 'escaped', 'free', 'sentinel', 'jammed'];
 const GRID_M = 3000;
+// One live grid per city (same Soul-Ledger): runners only see, rescue and get hunted by runners in their own city.
+export const TRUTH_CITIES = ['kc', 'stl', 'como', 'jc'];
+const cityOf = (r: any) => (r && TRUTH_CITIES.includes(r.city) ? r.city : 'kc');
 const RID = /^[a-f0-9]{24}$/;
 const SCHEMA = [
  'CREATE TABLE IF NOT EXISTS truth_ledger(rid TEXT PRIMARY KEY,name TEXT NOT NULL,char TEXT NOT NULL,bound INTEGER NOT NULL DEFAULT 0,receipt TEXT,escapes INTEGER NOT NULL DEFAULT 0,free_escapes INTEGER NOT NULL DEFAULT 0,captures INTEGER NOT NULL DEFAULT 0,rescues INTEGER NOT NULL DEFAULT 0,hunts INTEGER NOT NULL DEFAULT 0,souls_taken INTEGER NOT NULL DEFAULT 0,updated INTEGER NOT NULL)',
@@ -25,7 +28,7 @@ const SCHEMA = [
  'CREATE TABLE IF NOT EXISTS truth_refund(id INTEGER PRIMARY KEY AUTOINCREMENT,rid TEXT NOT NULL,amount INTEGER NOT NULL,note TEXT NOT NULL,created INTEGER NOT NULL)',
 ];
 
-type Runner = {hub: 'truth'; id: string; rid: string; name: string; char: string; role: 'runner' | 'howard'; x: number; y: number; z: number; yaw: number; s: number; k: number; b: boolean; lastPos: number; lastEv: number; lastRescue: number; lastBid: number};
+type Runner = {hub: 'truth'; city?: string; id: string; rid: string; name: string; char: string; role: 'runner' | 'howard'; x: number; y: number; z: number; yaw: number; s: number; k: number; b: boolean; lastPos: number; lastEv: number; lastRescue: number; lastBid: number};
 type Sock = WebSocket & {serializeAttachment(v: any): void; deserializeAttachment(): any};
 type State = {acceptWebSocket(ws: WebSocket, tags?: string[]): void; getWebSockets(tag?: string): WebSocket[]};
 type Store = {exec: (sql: string, ...a: any[]) => any[]};
@@ -49,8 +52,8 @@ export class TruthAveHub {
  sockFor(pred: (r: Runner) => boolean) { return this.sockets().find((s) => { const r = s.deserializeAttachment() as Runner; return r && pred(r); }); }
  send(s: Sock | undefined, msg: any) { if (s) try { s.send(JSON.stringify(msg)); } catch { /* closing */ } }
  broadcast(from: Sock | null, msg: any) {
-  const data = JSON.stringify(msg);
-  for (const s of this.sockets()) if (s !== from) { try { s.send(data); } catch { /* closing */ } }
+  const data = JSON.stringify(msg), city = from ? cityOf(from.deserializeAttachment()) : null;
+  for (const s of this.sockets()) if (s !== from && (city === null || cityOf(s.deserializeAttachment()) === city)) { try { s.send(data); } catch { /* closing */ } }
  }
 
  /* ---------- Soul-Ledger ---------- */
@@ -120,11 +123,11 @@ export class TruthAveHub {
   const pair = new WebSocketPair(), client = pair[0], server = pair[1] as Sock;
   this.ctx.acceptWebSocket(server, ['truth']);
   if (this.sockets().length > MAX_RUNNERS) { server.send(JSON.stringify({t: 'full'})); server.close(1013, 'Grid full'); return new Response(null, {status: 101, webSocket: client}); }
-  const id = crypto.randomUUID().slice(0, 8);
-  const r: Runner = {hub: 'truth', id, rid: '', name: 'Runner ' + id.slice(0, 4).toUpperCase(), char: 'marcus', role: 'runner', x: 285, y: 1.75, z: -150, yaw: 0, s: 0, k: 0, b: false, lastPos: 0, lastEv: 0, lastRescue: 0, lastBid: 0};
+  const id = crypto.randomUUID().slice(0, 8), qc = url.searchParams.get('city') || 'kc', city = TRUTH_CITIES.includes(qc) ? qc : 'kc';
+  const r: Runner = {hub: 'truth', city, id, rid: '', name: 'Runner ' + id.slice(0, 4).toUpperCase(), char: 'marcus', role: 'runner', x: 285, y: 1.75, z: -150, yaw: 0, s: 0, k: 0, b: false, lastPos: 0, lastEv: 0, lastRescue: 0, lastBid: 0};
   server.serializeAttachment(r);
   this.sweep();
-  server.send(JSON.stringify({t: 'welcome', id, runners: this.runners().filter((p) => p.id !== id).map(publicRunner), auctions: this.auctions()}));
+  server.send(JSON.stringify({t: 'welcome', id, runners: this.runners().filter((p) => p.id !== id && cityOf(p) === city).map(publicRunner), auctions: this.auctions()}));
   this.broadcast(server, {t: 'join', r: publicRunner(r)});
   return new Response(null, {status: 101, webSocket: client});
  }
@@ -149,7 +152,7 @@ export class TruthAveHub {
    if (typeof m.rid === 'string' && RID.test(m.rid)) r.rid = m.rid;
    // The Howard seat: one live Howard at a time.
    if (m.role === 'howard') {
-    const taken = this.runners().some((o) => o.role === 'howard' && o.id !== r.id);
+    const taken = this.runners().some((o) => o.role === 'howard' && o.id !== r.id && cityOf(o) === cityOf(r));
     if (taken) { r.role = 'runner'; this.send(s, {t: 'howard-denied'}); }
     else { if (r.role !== 'howard') this.bump(r.rid, 'hunts'); r.role = 'howard'; }
    } else r.role = 'runner';
@@ -184,7 +187,7 @@ export class TruthAveHub {
      await this.bind(r, m.e);
      // Caught by the live Howard player: credit his ledger.
      if (m.e === 'claimed' && typeof m.by === 'string') {
-      const hs = this.sockFor((o) => o.id === m.by && o.role === 'howard'), h = hs?.deserializeAttachment() as Runner | undefined;
+      const hs = this.sockFor((o) => o.id === m.by && o.role === 'howard' && cityOf(o) === cityOf(r)), h = hs?.deserializeAttachment() as Runner | undefined;
       if (hs && h && Math.hypot(h.x - r.x, h.z - r.z) < 8) { this.bump(h.rid, 'souls_taken'); this.send(hs, {t: 'soul-taken', name: r.name}); }
      }
     } else if (m.e === 'free') { r.b = false; save(); this.bump(r.rid, 'escapes'); this.bump(r.rid, 'free_escapes'); this.free(r.rid, 'escaped with soul'); }
@@ -194,7 +197,7 @@ export class TruthAveHub {
   } else if (m.t === 'rescue') {
    if (r.b || r.role !== 'runner' || now - r.lastRescue < 3000 || typeof m.id !== 'string') return;
    r.lastRescue = now; save();
-   const target = this.sockFor((o) => o.id === m.id), cap = target?.deserializeAttachment() as Runner | undefined;
+   const target = this.sockFor((o) => o.id === m.id && cityOf(o) === cityOf(r)), cap = target?.deserializeAttachment() as Runner | undefined;
    if (!target || !cap || !cap.b) return this.send(s, {t: 'rescue-denied', reason: 'not-bound'});
    if (Math.hypot(cap.x - r.x, cap.z - r.z) > RESCUE_RANGE_M) return this.send(s, {t: 'rescue-denied', reason: 'out-of-range'});
    cap.b = false; target.serializeAttachment(cap);

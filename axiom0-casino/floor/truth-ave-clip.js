@@ -7,6 +7,7 @@
  * otherwise WebM) for Shorts / TikTok / Reels. Everything stays in the browser.
  */
 import * as THREE from './three.module.js';
+import { CITY } from './truth-ave-city.js';
 
 const HZ = 30, KEEP_S = 20, CLIP_S = 12, W = 720, H = 1280;
 
@@ -70,7 +71,7 @@ export class ClipPlayer {
     // Compose 9:16 frame with telemetry overlay
     const g = this.g; g.drawImage(c.renderer.domElement, 0, 0, W, H);
     g.fillStyle = 'rgba(5,6,10,.72)'; g.fillRect(0, 0, W, 150); g.fillRect(0, H - 220, W, 220);
-    g.fillStyle = '#f5b942'; g.font = '800 40px system-ui, sans-serif'; g.fillText('KANSAS CITY: TRUTH AVE RELAY', 28, 62);
+    g.fillStyle = '#f5b942'; g.font = '800 40px system-ui, sans-serif'; g.fillText(CITY.title, 28, 62);
     g.fillStyle = '#cbd5e1'; g.font = '600 26px system-ui, sans-serif'; g.fillText(c.title, 28, 110);
     g.font = '600 23px Consolas, monospace';
     g.fillStyle = s.ha && s.hd < 8 ? '#ff3b5c' : '#38e8ff';
