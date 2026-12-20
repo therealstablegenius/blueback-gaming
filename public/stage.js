@@ -8,8 +8,8 @@
  nav.append(aside);BBAudio.banter(aside);
  body.prepend(nav);
  const select=nav.querySelector('select'),mode=$('game-select');
- const machines={classic:'Classic 777',single:'5 reels · 1 line',five:'5 reels · 5 lines',slots:'777 duel',blackjack:'Blackjack',poker:'Five-card draw',baccarat:'Baccarat',roulette:'Roulette',dominoes:'Dominoes',craps:'Craps',solitaire:'Solitaire',tunk:'Tunk','pitty-pat':'Pitty Pat'};
- const isMachine=k=>['classic','single','five'].includes(k);
+ const machines={royale:'Blueback Royale · 97.50%',classic:'Classic 777',single:'5 reels · 1 line',five:'5 reels · 5 lines',slots:'777 duel',blackjack:'Blackjack',poker:'Five-card draw',baccarat:'Baccarat',roulette:'Roulette',dominoes:'Dominoes',craps:'Craps',solitaire:'Solitaire',tunk:'Tunk','pitty-pat':'Pitty Pat'};
+ const isMachine=k=>['classic','single','five','royale'].includes(k);
  for(const [key,label] of Object.entries(machines))select.add(new Option(label,key));
  let focused=false,frame,renderer,lastLine='',lastGame='',lastVersion='',isActive=false;
  function focus(on){
@@ -30,7 +30,7 @@
   location.assign(isMachine(key)?'/cabinet?mode='+key:'/room?game='+key);
  };
  if(mode){
-  const sync=()=>{select.disabled=mode.disabled;for(const o of mode.options)select.querySelector('[value="'+o.value+'"]').disabled=o.disabled};
+  const sync=()=>{select.disabled=mode.disabled;for(const o of mode.options){const x=select.querySelector('[value="'+o.value+'"]');if(x)x.disabled=o.disabled}};
   new MutationObserver(sync).observe(mode,{attributes:true,subtree:true});sync();
  }
  const stage=document.createElement('div');stage.className='stage';stage.setAttribute('aria-hidden','true');

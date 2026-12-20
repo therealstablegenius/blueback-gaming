@@ -352,3 +352,23 @@
   renderPaytable();
   newSession();
 })();
+
+/* Live lobby counts on every hallway door (public /casino/open): "N playing · M waiting · solo now". */
+(() => {
+  const doors = () => [...document.querySelectorAll('nav.arcade a[href*="game="]')];
+  async function update() {
+    if (document.hidden || !doors().length) return;
+    try {
+      const r = await fetch('/casino/open', { cache: 'no-store' }); if (!r.ok) return;
+      const { counts } = await r.json();
+      for (const a of doors()) {
+        const g = new URL(a.href, location.href).searchParams.get('game'), c = counts.games[g]; if (!c) continue;
+        let tag = a.querySelector('.live-count'); if (!tag) { tag = document.createElement('em'); tag.className = 'live-count'; a.append(tag); }
+        tag.textContent = (c.playing ? `${c.playing} playing · ` : '') + (c.waiting ? `${c.waiting} waiting · ` : '') + 'solo now';
+        tag.classList.toggle('hot', c.playing + c.waiting > 0);
+      }
+      const total = document.getElementById('hall-live'); if (total) total.textContent = `${counts.online} playing now · ${counts.tables} tables open · every room plays solo vs Ezmerelda (AI)`;
+    } catch { /* offline: doors still work */ }
+  }
+  update(); setInterval(update, 20000);
+})();

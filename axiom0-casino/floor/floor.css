@@ -1065,3 +1065,10 @@ body[data-room="tv"][data-view="room"] .tv-guide {
 .wc-arena { border-color: rgba(0,240,255,.45); } .wc-oracle { border-color: rgba(255,180,84,.45); }
 @media (max-width: 760px) { .worlds { grid-template-columns: 1fr; } .corridor .door-note { display: none; } }
 @media (prefers-reduced-motion: reduce) { .door-truthave { animation: none; } }
+
+.arcade .live-count { display: block; font-style: normal; font-size: 10px; letter-spacing: .04em; color: #9fe6c3; opacity: .85; margin-top: 2px; }
+.arcade .live-count.hot { color: #4ade80; opacity: 1; }
+.hallway-live { color: #9fe6c3; font: 700 12px Consolas, monospace; letter-spacing: .06em; min-height: 1em; }
+
+.arcade .arch.royale { border-color: #f2c46d; box-shadow: 0 0 24px rgba(242,196,109,.35); }
+.hallway-proof a { color: #f2c46d; font-weight: 700; font-size: 13px; }
