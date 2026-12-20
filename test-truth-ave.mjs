@@ -420,3 +420,11 @@ test('KC storefronts: seven brand storefronts reserve real-arterial lots, face t
  assert.match(fs.readFileSync('axiom0-casino/floor/killa-city.js', 'utf8'), /paseoFountain\(scene, FOUNTAIN\.x, FOUNTAIN\.z, 3\.2, \[basin, water, jet\]\)/);
  assert.match(fs.readFileSync('deploy/build-casino.mjs', 'utf8'), /'kc-storefronts\.js'/);
 });
+test('Everything on by default on every device; ?quality=low and ?kit=off / ?kit-off= switch pieces off', async () => {
+ const fs = await import('node:fs'), f = (n) => fs.readFileSync('axiom0-casino/floor/' + n, 'utf8');
+ assert.match(f('truth-ave.js'), /const LOW = QUALITY_LOW;/); assert.match(f('killa-city.js'), /const LOW = QUALITY_LOW;/);
+ assert.match(f('walk.js'), /const LOW = new URLSearchParams\(location\.search\)\.get\('quality'\) === 'low';/);
+ const kit = f('kc-kit.js'); assert.match(kit, /export function kitOn/); assert.match(kit, /'kit-off'/);
+ for (const piece of ['storefronts', 'skyline']) assert.match(f('truth-ave.js'), new RegExp(`kitOn\\('${piece}'\\)`));
+ for (const piece of ['pbr', 'skyline', 'fountain']) assert.match(f('killa-city.js'), new RegExp(`kitOn\\('${piece}'\\)`));
+});

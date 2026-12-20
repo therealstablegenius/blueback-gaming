@@ -37,13 +37,14 @@ import { AXIOM_ARMORY_CATALOG, AxiomArmorySystem, SHIELD_KNOCKBACK, SHIELD_STUN 
 import { AxiomNetClient } from './truth-ave-net.js';
 import { TransitSystem } from './truth-ave-transit.js';
 import { ClipRecorder, ClipPlayer, pickMime } from './truth-ave-clip.js';
-import { skylineLandmark } from './kc-kit.js';
+import { skylineLandmark, kitOn, QUALITY_LOW } from './kc-kit.js';
 import { reserveStorefronts, placeStorefronts } from './kc-storefronts.js';
 
 const $ = (id) => document.getElementById(id);
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const coarse = window.matchMedia('(pointer: coarse)').matches;
-const LOW = coarse || Math.min(screen.width, screen.height) < 700 || /\bPi\b|aarch64|armv/i.test(navigator.userAgent);
+// Full quality on every device by default (Howard's call); ?quality=low brings back the low-power mode.
+const LOW = QUALITY_LOW;
 const params = new URLSearchParams(location.search);
 
 /* ============================================================================
@@ -125,7 +126,7 @@ const atlas = new KCMOStreetAtlasEngine(scene, { low: LOW });
 // Truth Ave v2 kit: Kansas City City Hall on the western skyline, at its real bearing (414 E 12th St), held on the
 // horizon past 1.3 km. Scenery only — no collider, never blocks the run if it fails to load.
 let kcSkyline = null;
-{ const ch = atlas.latLonToMeters(39.0997, -94.5786); skylineLandmark(scene, 'kcmo_city_hall', { x: ch.x, z: ch.z, rotY: 0.2, maxDist: 1300, flood: 0xffc27a }).then((s) => { kcSkyline = s; }); }
+if (kitOn('skyline')) { const ch = atlas.latLonToMeters(39.0997, -94.5786); skylineLandmark(scene, 'kcmo_city_hall', { x: ch.x, z: ch.z, rotY: 0.2, maxDist: 1300, flood: 0xffc27a }).then((s) => { kcSkyline = s; }); }
 const armory = new AxiomArmorySystem(scene, camera);
 armory.reserve = (save.armory.ammo ||= {});
 let toastTimer = 0;
@@ -1927,7 +1928,7 @@ async function boot() {
   animate();
   const status = (s) => { $('load-status').textContent = s; };
   const live = params.get('osm') !== '0';
-  const lots = LOW ? [] : reserveStorefronts(atlas); // 18th & Vine row + Independence Ave markets keep their lots
+  const lots = kitOn('storefronts') ? reserveStorefronts(atlas) : []; // 18th & Vine row + Independence Ave markets keep their lots
   const [city, weather] = await Promise.all([
     atlas.buildKansasCity(live, status),
     atlas.syncLiveKCMOWeather(),

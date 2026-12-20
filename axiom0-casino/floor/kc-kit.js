@@ -9,6 +9,15 @@
  */
 import * as THREE from './three.module.js';
 
+/** Test switches. Everything is on by default on every device. Turn pieces off from the URL:
+ *  ?kit=off                         → all v2 kit visuals off (the games look as they did before the kit)
+ *  ?kit-off=storefronts,skyline     → just those: storefronts, skyline, pbr, fountain
+ *  ?quality=low                     → the old low-power mode (fewer lights, no bloom/shadows) */
+const Q = typeof location !== 'undefined' ? new URLSearchParams(location.search) : new URLSearchParams();
+const OFF = new Set((Q.get('kit-off') || '').toLowerCase().split(',').map((x) => x.trim()).filter(Boolean));
+export function kitOn(piece) { return Q.get('kit') !== 'off' && !OFF.has(piece); }
+export const QUALITY_LOW = Q.get('quality') === 'low';
+
 export const KIT_MATERIALS = Object.freeze({
   wet_asphalt: { tile: 4 }, brick_red: { tile: 2 }, dark_brick: { tile: 2 }, limestone: { tile: 2 },
   dark_metal: { tile: 1 }, industrial_concrete: { tile: 2 },

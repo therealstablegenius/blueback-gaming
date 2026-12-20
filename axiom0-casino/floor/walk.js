@@ -36,7 +36,8 @@ const stage = $('walkStage');
 const hint = $('walkHint');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const coarse = window.matchMedia('(pointer: coarse)').matches;
-const LOW = coarse || Math.min(screen.width, screen.height) < 700;
+// Full quality on every device by default (Howard's call); ?quality=low brings back the low-power mode.
+const LOW = new URLSearchParams(location.search).get('quality') === 'low';
 const inWorld = () => document.body.getAttribute('data-view') === 'room' && document.body.getAttribute('data-room') === 'walk';
 
 let started = false, renderer, scene, camera, clock, composer = null, bloom = null, cssRenderer = null, cssScene = null;

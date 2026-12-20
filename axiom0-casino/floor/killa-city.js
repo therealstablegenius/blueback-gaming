@@ -18,11 +18,12 @@ import { TacticalSystem, TACTICAL_CATALOG, TACTICAL_ORDER } from './truth-ave-ta
 import { AxiomAudioSystem } from './truth-ave-audio.js';
 import { LocalDeck } from './truth-ave-radio.js';
 import { RUNNERS, buildHuman, buildHoward, animateHuman } from './truth-ave-humans.js';
-import { pbr, skylineLandmark, paseoFountain } from './kc-kit.js';
+import { pbr, skylineLandmark, paseoFountain, kitOn, QUALITY_LOW } from './kc-kit.js';
 import { loadSettings, applySubtitles, installRemap, GamepadInput, renderSettings, diff } from './game-input.js';
 
 const $ = (id) => document.getElementById(id);
-const LOW = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) || (navigator.hardwareConcurrency || 8) <= 4;
+// Full quality on every device by default (Howard's call); ?quality=low brings back the low-power mode.
+const LOW = QUALITY_LOW;
 
 /* ---------- Arena layout: MUST match src/arena-hub.ts ARENA_BLOCKS (x, z, w, d, h) ---------- */
 export const ARENA_LAYOUT = [
@@ -158,7 +159,7 @@ function buildArena() {
   const jet = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.25, 3.2, 12, 1, true), new THREE.MeshStandardMaterial({ color: 0xbfe9ff, transparent: true, opacity: 0.45, emissive: 0x3aa0d8, emissiveIntensity: 0.6, depthWrite: false }));
   jet.position.set(FOUNTAIN.x, 2.4, FOUNTAIN.z); scene.add(jet);
   sign('CITY OF FOUNTAINS', 'KANSAS CITY, MO', FOUNTAIN.x, 1.9, FOUNTAIN.z - 3.45, Math.PI, '#38bdf8');
-  paseoFountain(scene, FOUNTAIN.x, FOUNTAIN.z, 3.2, [basin, water, jet]).then((ok) => { window.__kcFountain = ok; }); // the same vaultable basin collider
+  if (kitOn('fountain')) paseoFountain(scene, FOUNTAIN.x, FOUNTAIN.z, 3.2, [basin, water, jet]).then((ok) => { window.__kcFountain = ok; }); // the same vaultable basin collider
   colliders.push({ minX: FOUNTAIN.x - 3.2, maxX: FOUNTAIN.x + 3.2, minZ: FOUNTAIN.z - 3.2, maxZ: FOUNTAIN.z + 3.2, maxY: 0.9 });
   // streetlights: sodium heads (emissive) + a few real lights
   const pole = new THREE.MeshStandardMaterial({ color: 0x181b20, metalness: 0.85, roughness: 0.3 });
@@ -173,12 +174,12 @@ function buildArena() {
   const moon = new THREE.DirectionalLight(0x8fa8ff, 0.5); moon.position.set(-30, 60, 20); scene.add(moon);
   // Truth Ave v2 kit: photoreal surfaces stream in over the painted ones (the arena plays the same if they don't),
   // and Kansas City City Hall stands over the north wall, out past the fold. Scenery only — no colliders.
-  if (!LOW) {
+  if (kitOn('pbr')) {
     pbr(ground.material, 'wet_asphalt', [S / 4, S / 4], { keepMap: true, keepRoughness: true, metalness: 0.12, normal: 0.8 });
     pbr(coverMat, 'industrial_concrete', [2, 1], { tint: 0x9aa0a8, metalness: 0.2 });
     pbr(wallMat, 'dark_brick', [(2 * H + 8) / 2, 4], { tint: 0x8a8e98, metalness: 0.1 });
   }
-  skylineLandmark(scene, 'kcmo_city_hall', { x: 14, z: -H - 230, rotY: 0.3, maxDist: 2000, haze: [0.08, 0.3], flood: 0xffc27a })
+  if (kitOn('skyline')) skylineLandmark(scene, 'kcmo_city_hall', { x: 14, z: -H - 230, rotY: 0.3, maxDist: 2000, haze: [0.08, 0.3], flood: 0xffc27a })
     .then((sky) => { if (sky) { sky.tick({ position: new THREE.Vector3(0, 1.7, 0) }, scene.fog.color, 0.3); window.__kcSkyline = true; } });
   return colliders;
 }
