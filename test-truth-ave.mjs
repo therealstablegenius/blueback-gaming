@@ -17,6 +17,7 @@ async function floor(name) {
  return import(pathToFileURL(join(dir, name.replace(/\.js$/, '.mjs'))).href);
 }
 const C = await floor('truth-ave-core.js');
+await floor('truth-ave-humans.js'); await floor('truth-ave-arsenal.js'); // modules other floor modules import
 
 test('Q64.64 fixed point round-trips positive and negative metres', () => {
  for (const v of [0, 1.75, -0.25, 285.4368, -622.1, 1743.25, -1e-6]) assert.ok(Math.abs(C.Q64.toFloat(C.Q64.fromFloat(v)) - v) < 1e-9, String(v));
@@ -258,23 +259,27 @@ test('stolen cars: drive forward, bounce off buildings, and parked cars stay cle
  assert.ok(At.PARKED_SPOTS.some(([x, z]) => x === 70 && z === 1722.5), '18th & Vine car moved out of the building');
 });
 
-test('standard PC movement: no catapult — walk/sprint settle to target speed, air speed never builds up, jump is 8.5 m/s', async () => {
+test('PC movement (EngineFeelCore): no catapult — walk/sprint settle to target speed, air speed never builds up, jump 8.6 m/s, momentum slide decays', async () => {
  const c = new C.AxiomHyperGeodesicCore({});
  c.setPosition(0, 0);
  for (let i = 0; i < 120; i++) c.step(1 / 60, {forward: 1, right: 0});
- assert.ok(Math.abs(c.getHyperTelemetry().biometrics.speedMps - 7.5) < 0.3, 'walk 7.5');
+ assert.ok(Math.abs(c.getHyperTelemetry().biometrics.speedMps - 7.8) < 0.3, 'walk 7.8');
  for (let i = 0; i < 120; i++) c.step(1 / 60, {forward: 1, right: 0, sprint: true});
  const sprint = c.getHyperTelemetry().biometrics.speedMps;
- assert.ok(Math.abs(sprint - 13) < 0.4, 'sprint 13: ' + sprint);
+ assert.ok(Math.abs(sprint - 13.2) < 0.4, 'sprint 13.2: ' + sprint);
  // jump while sprinting and keep holding forward: speed must not climb past sprint (the old catapult)
  c.step(1 / 60, {forward: 1, sprint: true, jumpPressed: true});
  let peak = 0, maxV = 0;
  for (let i = 0; i < 90; i++) { c.step(1 / 60, {forward: 1, sprint: true}); peak = Math.max(peak, c.y); maxV = Math.max(maxV, c.getHyperTelemetry().biometrics.speedMps); }
  assert.ok(maxV <= sprint + 0.3, 'no air acceleration past sprint: ' + maxV);
- assert.ok(Math.abs(peak - C.EYE - 8.5 * 8.5 / 48) < 0.25, 'jump apex ~1.5 m: ' + (peak - C.EYE));
+ assert.ok(Math.abs(peak - C.EYE - 8.6 * 8.6 / 50) < 0.25, 'jump apex ~1.48 m: ' + (peak - C.EYE));
  // crouch walks at 4 m/s; sideways sprint is not allowed
- for (let i = 0; i < 120; i++) c.step(1 / 60, {forward: 1, crouch: true});
- assert.ok(Math.abs(c.getHyperTelemetry().biometrics.speedMps - 4) < 0.3, 'crouch 4');
+ // momentum slide from a sprint: burst to 15.5, then friction bleeds it off (no lasting speed gain)
+ for (let i = 0; i < 60; i++) c.step(1 / 60, {forward: 1, sprint: true});
+ c.step(1 / 60, {forward: 1, crouch: true});
+ assert.ok(c.getHyperTelemetry().biometrics.speedMps > 14.5, 'slide burst');
+ for (let i = 0; i < 160; i++) c.step(1 / 60, {forward: 1, crouch: true});
+ assert.ok(Math.abs(c.getHyperTelemetry().biometrics.speedMps - 4.2) < 0.3, 'crouch 4.2 after the slide');
  for (let i = 0; i < 120; i++) c.step(1 / 60, {forward: 0, right: 1, sprint: true});
  assert.ok(c.getHyperTelemetry().biometrics.speedMps < 7.8, 'strafe-sprint stays at walk speed');
 });

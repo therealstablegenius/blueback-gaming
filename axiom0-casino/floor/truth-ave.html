@@ -54,7 +54,7 @@
   </div>
   <div class="mono load-status" id="load-status" role="status">Loading the KCMO street atlas…</div>
   <div class="mono controls-line">
-    CONTROLS: WASD / Arrows Move | MOUSE Look (click to lock) | SHIFT Sprint (forward) | SPACE Jump / Wall-kick | C or CTRL Crouch (while sprinting = slide) | Q or RIGHT-CLICK Grapple | E Interact/Hash/Rescue | V Steal / exit a car | H Medkit | F Decoy beacon | G Blackbody jammer | CLICK Fire | 1–4 Weapons | R Reload | X Kerr cloak | T Thumper | B AfroKoin Store | P / ESC Pause
+    CONTROLS: WASD / Arrows Move | MOUSE Look (click to lock) | SHIFT Sprint (forward) | SPACE Jump / Wall-kick | C or CTRL Crouch (while sprinting = slide) | Q or RIGHT-CLICK Grapple | E Interact/Hash/Rescue | V Steal / exit a car | H Medkit | F Decoy beacon | G Blackbody jammer | CLICK Fire | RIGHT-CLICK Aim (grapple when bare-handed) | 1–9, 0 Weapons · wheel cycles · ` holster | Y/U/I Attachments | N Gunsmith | Z cook+throw frag | K EMP | J Stim | L Barricade | M Recon dart | R Reload | X Kerr cloak | T Thumper | B AfroKoin Store | P / ESC Pause
   </div>
   <div class="mono fine">Streets, buildings and businesses: © OpenStreetMap contributors (when the live map loads). Weather: Open-Meteo.</div>
   <div class="mono fine">AfroKoin (AFK) here are Blueback demo credits — earned by running, nonredeemable, no real money. Your runner and the city stay on this device.</div>
@@ -73,6 +73,7 @@
         <div class="gold wallet-amt"><span id="store-afrokoin">250</span> AFK</div>
       </div>
     </div>
+    <div class="store-tabs"><button type="button" class="btn" id="btn-open-gunsmith">GUNSMITH — FIT ATTACHMENTS [N]</button></div>
     <div class="store-grid" id="store-items"></div>
     <div class="store-foot">
       <button type="button" class="btn btn-secondary" id="btn-topup-afk">+100 AFK (SIMULATE WALLET TOP-UP)</button>
@@ -168,6 +169,8 @@
 <!-- CENTER RETICLE & INTERACT -->
 <div id="center-ui" hidden>
   <div id="reticle"></div>
+  <div id="crosshair" aria-hidden="true"><i class="ch-t"></i><i class="ch-b"></i><i class="ch-l"></i><i class="ch-r"></i><i class="ch-dot"></i></div>
+  <div id="hitmarker" aria-hidden="true"></div>
   <div id="prompt" hidden>PRESS [E] TO INTERACT</div>
   <div id="progress" class="progress" hidden><div id="progress-fill"></div></div>
 </div>
@@ -199,6 +202,42 @@
 <div id="glitch" aria-hidden="true"></div>
 <div id="flash" aria-hidden="true"></div>
 <div id="hurt" aria-hidden="true"></div>
+<div id="dmg-arc" aria-hidden="true"></div>
+<div id="scope" aria-hidden="true" hidden><div class="scope-lens"><i class="scope-h"></i><i class="scope-v"></i></div></div>
+
+<!-- COMBAT HUD (Howard's CombatHudAndArmory spec, AfroKoin as credits) -->
+<div id="combat-hud" hidden>
+  <div id="combat-top" class="mono"><span>WAVE <b id="hud-wave">0</b></span><span>ELIMS <b id="hud-kills">0</b></span><span><b id="hud-afk2">0</b> AFK</span><span>[B] ARMORY · [N] GUNSMITH</span></div>
+  <div id="killfeed" class="mono" aria-live="polite"></div>
+  <div id="tac-belt" class="mono"></div>
+  <div id="weapon-panel" class="mono">
+    <div id="wp-name">UNARMED</div>
+    <div id="wp-ammo">—</div>
+    <div id="wp-atts"></div>
+  </div>
+</div>
+
+<!-- GUNSMITH: the GTA-style mod bench -->
+<div id="gunsmith" class="modal hidden" role="dialog" aria-modal="true" aria-label="Gunsmith">
+  <div class="gs-panel">
+    <div class="store-header">
+      <div><div class="mono gold">PASEO GUNSMITH // MOD BENCH</div><h2>FIT YOUR ARSENAL</h2></div>
+      <div class="wallet"><div class="mono">WALLET BALANCE</div><div class="gold wallet-amt"><span id="gs-afk">0</span> AFK</div></div>
+    </div>
+    <div class="gs-body">
+      <div id="gs-weapons" class="gs-col"></div>
+      <div class="gs-center">
+        <canvas id="gs-bench" width="560" height="300" aria-label="Your weapon on the bench"></canvas>
+        <div id="gs-title" class="mono gold"></div>
+        <div id="gs-stats"></div>
+        <div class="gs-actions"><button type="button" class="btn" id="gs-equip">EQUIP</button><button type="button" class="btn btn-secondary" id="gs-refill">REFILL AMMO (150 AFK)</button></div>
+      </div>
+      <div id="gs-slots" class="gs-col"></div>
+    </div>
+    <div class="mono fine">Attachments unlock once with AfroKoin and fit any compatible Arsenal weapon. In a run: Y / U / I cycle optic, muzzle and underbarrel. AfroKoin are Blueback demo credits — nonredeemable, no real money.</div>
+    <button type="button" class="btn" id="gs-close">BACK TO THE STREET</button>
+  </div>
+</div>
 
 <!-- TOUCH CONTROLS (phones, tablets, Pi 5 touch consoles) -->
 <div id="touch" hidden>
@@ -213,6 +252,12 @@
     <button type="button" data-t="jammer">JAM</button>
     <button type="button" data-t="store">STORE</button>
     <button type="button" data-t="fire">FIRE</button>
+    <button type="button" data-t="aim">AIM</button>
+    <button type="button" data-t="frag_grenade" class="tac-btn" hidden>FRAG</button>
+    <button type="button" data-t="emp_pulse" class="tac-btn" hidden>EMP</button>
+    <button type="button" data-t="stim_injector" class="tac-btn" hidden>STIM</button>
+    <button type="button" data-t="deploy_shield" class="tac-btn" hidden>WALL</button>
+    <button type="button" data-t="recon_dart" class="tac-btn" hidden>DART</button>
     <button type="button" data-t="cloak">CLOAK</button>
     <button type="button" data-t="thumper">THUMP</button>
     <button type="button" data-t="car">CAR</button>

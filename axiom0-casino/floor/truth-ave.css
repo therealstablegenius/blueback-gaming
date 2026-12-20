@@ -195,3 +195,61 @@ body.driving #reticle { opacity: .25; }
 
 #car-radio.tap::before { content: '♪ CAR RADIO — TAP ▶ ONCE FOR MUSIC'; color: #fff; background: #b8860b; padding: 2px 6px; border-radius: 4px; }
 #car-radio.tap .car-radio-frame { width: 240px; height: 135px; box-shadow: 0 0 0 3px #f5b942; }
+
+/* ===== COMBAT HUD (CombatHudAndArmory spec) ===== */
+#crosshair { position: relative; width: 40px; height: 40px; margin: -25px auto 0; display: none; }
+body.armed #crosshair { display: block; }
+body.armed #reticle { display: none; }
+#crosshair i { position: absolute; background: rgba(0, 240, 255, .9); box-shadow: 0 0 4px rgba(0, 240, 255, .8); }
+#crosshair .ch-t, #crosshair .ch-b { width: 2px; height: 8px; left: 19px; }
+#crosshair .ch-l, #crosshair .ch-r { width: 8px; height: 2px; top: 19px; }
+#crosshair .ch-t { top: calc(12px - var(--gap, 4px)); } #crosshair .ch-b { bottom: calc(12px - var(--gap, 4px)); } #crosshair .ch-l { left: calc(12px - var(--gap, 4px)); } #crosshair .ch-r { right: calc(12px - var(--gap, 4px)); }
+#crosshair .ch-dot { width: 3px; height: 3px; border-radius: 50%; background: #fff; top: 18.5px; left: 18.5px; box-shadow: none; }
+body.scoped #crosshair { opacity: 0; }
+#hitmarker { position: fixed; top: 50%; left: 50%; width: 24px; height: 24px; transform: translate(-50%, -50%) rotate(45deg); opacity: 0; pointer-events: none; z-index: 12; }
+#hitmarker::before, #hitmarker::after { content: ''; position: absolute; background: #fff; }
+#hitmarker::before { width: 2px; height: 24px; left: 11px; top: 0; }
+#hitmarker::after { width: 24px; height: 2px; top: 11px; left: 0; }
+#hitmarker.head::before, #hitmarker.head::after { background: #ffd700; box-shadow: 0 0 8px #ffd700; }
+#hitmarker.on { animation: hitFade .16s ease-out; }
+@keyframes hitFade { from { opacity: 1; } to { opacity: 0; } }
+#dmg-arc { position: fixed; top: 50%; left: 50%; width: 220px; height: 220px; margin: -110px 0 0 -110px; border-radius: 50%; border-top: 6px solid rgba(239, 68, 68, .95); opacity: 0; pointer-events: none; z-index: 9; }
+#scope { position: fixed; inset: 0; z-index: 8; pointer-events: none; background: radial-gradient(circle at center, transparent 0 32vmin, #000 32.3vmin); }
+#scope .scope-lens { position: absolute; left: 50%; top: 50%; width: 64vmin; height: 64vmin; transform: translate(-50%, -50%); border-radius: 50%; box-shadow: inset 0 0 40px rgba(0,0,0,.7); }
+#scope .scope-h, #scope .scope-v { position: absolute; background: rgba(0,0,0,.85); }
+#scope .scope-h { left: 0; right: 0; top: 50%; height: 1px; } #scope .scope-v { top: 0; bottom: 0; left: 50%; width: 1px; }
+#combat-hud { position: fixed; inset: 0; pointer-events: none; z-index: 7; }
+#combat-top { position: absolute; top: 64px; left: 50%; transform: translateX(-50%); display: flex; gap: 18px; background: rgba(15, 23, 42, .75); border: 1px solid rgba(56, 189, 248, .35); padding: 5px 16px; border-radius: 6px; font-size: 11px; letter-spacing: 1px; white-space: nowrap; }
+#combat-top b { color: #38bdf8; }
+#killfeed { position: absolute; top: 300px; right: 22px; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.kf-item { background: rgba(15, 23, 42, .85); border-right: 3px solid #f59e0b; padding: 5px 12px; font-size: 12px; border-radius: 3px; animation: kfFade 3.5s forwards; }
+.kf-item b { color: #fbbf24; } .kf-item.head { border-right-color: #ffd700; }
+@keyframes kfFade { 0% { opacity: 0; transform: translateX(15px); } 10% { opacity: 1; transform: none; } 80% { opacity: 1; } 100% { opacity: 0; } }
+#tac-belt { position: absolute; bottom: 132px; right: 240px; display: flex; gap: 8px; }
+.tac-slot { background: rgba(15, 23, 42, .82); border: 1px solid rgba(148, 163, 184, .35); padding: 5px 9px; border-radius: 5px; text-align: center; min-width: 54px; font-size: 10px; }
+.tac-slot .k { color: #38bdf8; font-weight: 800; display: block; font-size: 11px; }
+.tac-slot .n { font-size: 13px; font-weight: 700; } .tac-slot.empty { opacity: .45; } .tac-slot.live { border-color: #39ff14; }
+#weapon-panel { position: absolute; bottom: 24px; right: 240px; text-align: right; background: rgba(15, 23, 42, .78); border-right: 4px solid #00f0ff; padding: 10px 16px; border-radius: 6px; max-width: 340px; }
+#wp-name { font-size: 14px; font-weight: 800; color: #00f0ff; letter-spacing: .5px; }
+#wp-ammo { font-size: 24px; font-weight: 900; margin: 2px 0; } #wp-ammo small { font-size: 13px; color: #94a3b8; } #wp-ammo.reload { color: #fbbf24; font-size: 18px; }
+#wp-atts { font-size: 10px; color: #94a3b8; }
+body.touch #weapon-panel { right: auto; left: 12px; bottom: auto; top: 200px; transform: scale(.8); transform-origin: left top; }
+body.touch #tac-belt { bottom: auto; right: auto; left: 50%; top: 96px; transform: translateX(-50%) scale(.8); }
+@media (max-width: 900px) { #combat-top { top: 54px; font-size: 9px; gap: 10px; } #killfeed { top: 230px; } }
+/* Gunsmith */
+#gunsmith .gs-panel { background: #0b1020; border: 1px solid #38bdf8; border-radius: 10px; padding: 20px; width: min(1180px, 96vw); max-height: 94vh; overflow: auto; }
+.gs-body { display: grid; grid-template-columns: 230px 1fr 300px; gap: 16px; margin: 12px 0; }
+.gs-col { display: flex; flex-direction: column; gap: 6px; }
+.gs-col h4 { margin: 8px 0 2px; color: #38bdf8; font: 700 12px Consolas, monospace; letter-spacing: .1em; }
+.gs-btn { display: flex; justify-content: space-between; gap: 8px; align-items: center; background: #1e293b; color: #f8fafc; border: 1px solid #334155; padding: 8px 10px; border-radius: 5px; cursor: pointer; font: 12px 'Segoe UI', sans-serif; text-align: left; }
+.gs-btn:hover { border-color: #00f0ff; } .gs-btn.sel { border-color: #f5b942; background: #2a2412; } .gs-btn.fit { border-color: #39ff14; }
+.gs-btn .c { color: #fbbf24; font-weight: 700; white-space: nowrap; } .gs-btn.locked { opacity: .55; }
+.gs-center canvas { width: 100%; height: auto; background: radial-gradient(ellipse at center, #26354d, #0b1020 70%); border-radius: 8px; border: 1px solid #334155; }
+#gs-stats { display: grid; grid-template-columns: 110px 1fr 54px; gap: 4px 8px; align-items: center; font: 11px Consolas, monospace; margin: 8px 0; }
+.gs-bar { height: 8px; background: rgba(255,255,255,.12); border-radius: 4px; overflow: hidden; } .gs-bar i { display: block; height: 100%; background: #38bdf8; }
+.gs-actions { display: flex; gap: 8px; }
+@media (max-width: 900px) { .gs-body { grid-template-columns: 1fr; } }
+.store-tabs { margin: 0 0 10px; }
+
+#dmg-arc.on { animation: hurtFlash .6s ease-out; }
+#touch button.on { background: rgba(245, 185, 66, .45); }

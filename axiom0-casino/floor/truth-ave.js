@@ -23,6 +23,9 @@ import { CityTraffic } from './truth-ave-traffic.js';
 import { CarRadio, DEFAULT_CAR_RADIO } from './truth-ave-radio.js';
 import { StreetCombat } from './truth-ave-combat.js';
 import { VehicleSystem } from './truth-ave-vehicle.js';
+import { ARSENAL_WEAPONS, ATTACHMENTS, SLOTS, fitFor, effectiveStats, buildGunModel } from './truth-ave-arsenal.js';
+import { TacticalSystem, TACTICAL_CATALOG, TACTICAL_ORDER } from './truth-ave-tactical.js';
+import { bounty } from './truth-ave-combat.js';
 import { RUNNERS, buildRunner, buildHoward, buildSentinel, animateHuman, tickHoward } from './truth-ave-humans.js';
 import { AxiomAudioSystem, SCENE_SCRIPTS, TAUNTS } from './truth-ave-audio.js';
 import { AXIOM_ARMORY_CATALOG, AxiomArmorySystem, SHIELD_KNOCKBACK, SHIELD_STUN } from './truth-ave-armory.js';
@@ -62,7 +65,7 @@ export const STORE_CATALOG = [
 const SAVE_KEY = 'bb-truth-ave-v1';
 function loadSave() {
   const base = { afk: 250, soul: 'free', owned: {}, jammers: 0, runs: 0, escapes: 0, freeEscapes: 0, best: 0, callsign: '', armory: { owned: [], thumper: 0, syringe: 0, coolant: 0, equipped: null, ammo: {}, armor: 0, medkits: 0 } };
-  try { const v = { ...base, ...JSON.parse(localStorage.getItem(SAVE_KEY) || '{}') }; v.armory = { ...base.armory, ...(v.armory || {}) }; return v; } catch { return base; }
+  try { const v = { ...base, ...JSON.parse(localStorage.getItem(SAVE_KEY) || '{}') }; v.armory = { ...base.armory, ...(v.armory || {}) }; v.armory.att ||= { owned: [], fit: {} }; v.tactical ||= []; return v; } catch { base.armory.att = { owned: [], fit: {} }; base.tactical = []; return base; }
 }
 const save = loadSave();
 if (!/^[a-f0-9]{24}$/.test(save.rid || '')) save.rid = [...crypto.getRandomValues(new Uint8Array(12))].map((b) => b.toString(16).padStart(2, '0')).join('');
@@ -144,8 +147,13 @@ const state = {
   boundStart: false, manifest: '', log: [], earned: 0, shieldUsed: false, coolantActive: false, firing: false, ePrev: false, mode: 'runner', huntLeft: 0, huntSouls: 0, dashCd: 0, ledgerStats: null,
   health: 100, lastHurt: -99, downed: false, vPrev: false, camSwing: 0, stallNoted: false,
 };
-let transit = null, clipPlayer = null, traffic = null, combat = null, vehicles = null;
-const MAGS = { axiom_pdw_762: 30, paseo_arc_railgun: 6, independence_scatter_12: 8, kc9_sidearm: 15 };
+let transit = null, clipPlayer = null, traffic = null, combat = null, vehicles = null, tactical = null;
+const MAGS = { axiom_pdw_762: 30, paseo_arc_railgun: 6, independence_scatter_12: 8, kc9_sidearm: 15, pulse_carbine: 30, void_shotgun: 8, rail_sniper: 5, arc_smg: 25, plasma_launcher: 4 };
+const CRATE = { paseo_arc_railgun: 3, plasma_launcher: 1 }; // rounds per crate "magazine" for heavy guns
+const ALL_WEAPONS = [...AXIOM_ARMORY_CATALOG.filter((i) => i.category === 'WEAPON'), ...ARSENAL_WEAPONS];
+const findItem = (id) => AXIOM_ARMORY_CATALOG.find((i) => i.id === id) || ARSENAL_WEAPONS.find((i) => i.id === id);
+const kitFor = (w) => (w && w.arsenal ? fitFor(w, save.armory.att.fit, save.armory.att.owned) : {});
+const combatStats = { kills: 0, wave: 0 };
 const radio = new CarRadio(document.getElementById('car-radio'));
 const clip = new ClipRecorder();
 const howard = {
@@ -252,13 +260,19 @@ const keys = {};
 let yaw = 0, pitch = 0, jumpEdge = false, grappleMouse = false;
 const touchInput = { x: 0, y: 0, sprint: false, interact: false, grapple: false, active: false };
 const running = () => state.phase === 'running' && !state.paused;
+/** Raw mouse input (no OS acceleration) where the browser supports it. */
+function lockMouse() {
+  const el = renderer.domElement;
+  try { const p = el.requestPointerLock?.({ unadjustedMovement: true }); if (p && p.catch) p.catch(() => el.requestPointerLock?.()); } catch { el.requestPointerLock?.(); }
+}
 
 window.addEventListener('keydown', (e) => {
   if (e.repeat && !['KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyE', 'ArrowLeft', 'ArrowRight'].includes(e.code)) return;
   keys[e.code] = true;
   if (state.phase !== 'running') return;
   if (e.code === 'KeyB') toggleStore();
-  else if (e.code === 'Escape' || e.code === 'KeyP') { if (!$('store-modal').classList.contains('hidden')) toggleStore(); else togglePause(); }
+  else if (e.code === 'KeyN') { if ($('gunsmith').classList.contains('hidden')) openGunsmith(); else closeGunsmith(); return; }
+  else if (e.code === 'Escape' || e.code === 'KeyP') { if (!$('gunsmith').classList.contains('hidden')) closeGunsmith(); else if (!$('store-modal').classList.contains('hidden')) toggleStore(); else togglePause(); }
   if (state.paused) return;
   if (e.code === 'Space') { jumpEdge = true; e.preventDefault(); }
   if (e.code.startsWith('Arrow') && state.phase === 'running') e.preventDefault(); // arrows move, never scroll
@@ -267,26 +281,41 @@ window.addEventListener('keydown', (e) => {
   if (e.code === 'KeyR') armory.reload();
   if (e.code === 'KeyX') useCloak();
   if (e.code === 'KeyT') throwThumper();
-  if (e.code === 'Digit1' || e.code === 'Digit2' || e.code === 'Digit3' || e.code === 'Digit4') equipByKey(e.code.slice(-1));
+  if (/^Digit[1-9]$/.test(e.code)) equipByKey(e.code.slice(-1));
+  if (e.code === 'KeyY') cycleAttachment('optic');
+  if (e.code === 'KeyU') cycleAttachment('muzzle');
+  if (e.code === 'KeyI') cycleAttachment('underbarrel');
+  if (e.code === 'KeyZ' && tactical && tactical.startCook()) state.cooking = true;
+  if (e.code === 'KeyK') useTactical('emp_pulse');
+  if (e.code === 'KeyJ') useTactical('stim_injector');
+  if (e.code === 'KeyL') useTactical('deploy_shield');
+  if (e.code === 'KeyM') useTactical('recon_dart');
   if (e.code === 'KeyV') toggleCar();
   if (e.code === 'KeyH') useMedkit();
-  if (e.code === 'Digit0') { armory.equipWeapon(null); save.armory.equipped = null; persist(); }
+  if (e.code === 'Digit0') { if (save.armory.owned.includes('tactical_blade')) equipWeapon('tactical_blade'); else holster(); }
+  if (e.code === 'Backquote') holster();
   if (state.tunerOpen && (e.code === 'ArrowLeft' || e.code === 'ArrowRight')) { tune(e.code === 'ArrowLeft' ? -0.1 : 0.1); e.preventDefault(); }
 });
-window.addEventListener('keyup', (e) => { keys[e.code] = false; });
+window.addEventListener('keyup', (e) => { keys[e.code] = false; if (e.code === 'KeyZ' && state.cooking) useTactical('frag_grenade'); });
 window.addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
 document.addEventListener('mousemove', (e) => {
   if (document.pointerLockElement === renderer.domElement && running()) {
     if (vehicles && vehicles.driving) { state.camSwing = Math.max(-1.2, Math.min(1.2, (state.camSwing || 0) - e.movementX * 0.003)); return; }
-    yaw -= e.movementX * 0.0022;
-    pitch = Math.max(-1.35, Math.min(1.35, pitch - e.movementY * 0.0022));
+    const sens = 0.0022 * Math.min(1, camera.fov / 75); // slower aim when zoomed in
+    yaw -= e.movementX * sens;
+    pitch = Math.max(-1.35, Math.min(1.35, pitch - e.movementY * sens));
   }
 });
-renderer.domElement.addEventListener('mousedown', (e) => { if (e.button === 2) grappleMouse = true; if (e.button === 0 && document.pointerLockElement === renderer.domElement) state.firing = true; });
-window.addEventListener('mouseup', (e) => { if (e.button === 2) grappleMouse = false; if (e.button === 0) state.firing = false; });
+// Right-click: aim down sights with a gun out; grapple bare-handed (Q always grapples).
+const canAim = () => armory.equippedWeapon && !armory.equippedWeapon.ballistics.melee;
+renderer.domElement.addEventListener('mousedown', (e) => {
+  if (e.button === 2) { if (canAim()) armory.adsHeld = true; else grappleMouse = true; }
+  if (e.button === 0 && document.pointerLockElement === renderer.domElement) { state.firing = true; state.fireEdge = true; }
+});
+window.addEventListener('mouseup', (e) => { if (e.button === 2) { grappleMouse = false; armory.adsHeld = false; } if (e.button === 0) state.firing = false; });
 renderer.domElement.addEventListener('contextmenu', (e) => e.preventDefault());
-renderer.domElement.addEventListener('click', () => { if (running() && !touchInput.active) renderer.domElement.requestPointerLock?.(); });
-window.addEventListener('wheel', (e) => { if (state.tunerOpen && running()) tune(e.deltaY > 0 ? -0.1 : 0.1); }, { passive: true });
+renderer.domElement.addEventListener('click', () => { if (running() && !touchInput.active) lockMouse(); });
+window.addEventListener('wheel', (e) => { if (!running()) return; if (state.tunerOpen) tune(e.deltaY > 0 ? -0.1 : 0.1); else if (document.pointerLockElement === renderer.domElement) cycleWeapon(e.deltaY > 0 ? 1 : -1); }, { passive: true });
 document.addEventListener('pointerlockchange', () => {
   // Esc releases the mouse: treat it as pause, never leave the run uncontrolled.
   if (!document.pointerLockElement && state.phase === 'running' && !state.paused && !touchInput.active) togglePause(true);
@@ -326,7 +355,10 @@ function setupTouch() {
       else if (t === 'jammer') fireJammer();
       else if (t === 'store') toggleStore();
       else if (t === 'pause') togglePause();
-      else if (t === 'fire') state.firing = true;
+      else if (t === 'fire') { state.firing = true; state.fireEdge = true; }
+      else if (t === 'aim') { if (canAim()) { armory.adsHeld = !armory.adsHeld; b.classList.toggle('on', armory.adsHeld); } }
+      else if (t === 'frag_grenade') { if (tactical && tactical.startCook()) { state.cooking = true; setTimeout(() => { if (state.cooking) useTactical('frag_grenade'); }, 900); } }
+      else if (TACTICAL_CATALOG[t]) useTactical(t);
       else if (t === 'cloak') useCloak();
       else if (t === 'thumper') throwThumper();
       else if (t === 'car') toggleCar();
@@ -347,7 +379,7 @@ function toggleStore() {
   modal.classList.toggle('hidden', !opening);
   state.paused = opening;
   if (opening) { document.exitPointerLock?.(); renderStoreUI(); }
-  else if (!touchInput.active) renderer.domElement.requestPointerLock?.();
+  else if (!touchInput.active) lockMouse();
 }
 function togglePause(force) {
   if (state.phase !== 'running') return;
@@ -358,7 +390,7 @@ function togglePause(force) {
   if (opening) {
     document.exitPointerLock?.(); window.speechSynthesis?.pause?.();
     $('pause-stats').textContent = `${RUNNERS[state.character].name} · TASKS ${state.taskIndex}/9 · ${fmtTime(state.runTime)} · ${save.afk} AFK`;
-  } else { window.speechSynthesis?.resume?.(); if (!touchInput.active) renderer.domElement.requestPointerLock?.(); }
+  } else { window.speechSynthesis?.resume?.(); if (!touchInput.active) lockMouse(); }
 }
 $('btn-resume').addEventListener('click', () => togglePause(false));
 $('btn-restart').addEventListener('click', () => { $('pause-modal').classList.add('hidden'); state.paused = false; resetToIntro(); });
@@ -375,6 +407,21 @@ $('btn-radio-toggle').addEventListener('click', (e) => { radio.on = !radio.on; e
 $('btn-topup-afk').addEventListener('click', () => { save.afk += 100; persist(); audio.playTone(780, 0.2); renderStoreUI(); updateHUD(); });
 
 function owned(id) { return !!save.owned[id]; }
+const EXTRA_SUPPLY = [
+  { id: 'armor_plates', category: 'SUPPLY', consumable: true, name: 'Armor Plates (+50)', costAFK: 100, desc: 'Restores 50 armor (max 100). Armor absorbs 70% of incoming Syndicate fire until it wears through.' },
+  { id: 'tactical_refill', category: 'SUPPLY', consumable: true, name: 'Refill All Tactical Charges', costAFK: 175, desc: 'Instantly refills every unlocked frag, EMP, stim, barricade and recon-dart charge.' },
+];
+function storeItems(cat) {
+  const base = AXIOM_ARMORY_CATALOG.filter((i) => i.category === cat);
+  return cat === 'WEAPON' ? base.concat(ARSENAL_WEAPONS) : cat === 'SUPPLY' ? base.concat(EXTRA_SUPPLY) : base;
+}
+function buyTactical(id) {
+  const spec = TACTICAL_CATALOG[id];
+  if (save.tactical.includes(id) || save.afk < spec.costAFK) return;
+  save.afk -= spec.costAFK; save.tactical.push(id); persist();
+  if (tactical && state.phase === 'running' && state.mode === 'runner') { tactical.owned.push(id); tactical.equipment[id].charges = spec.maxCharges; }
+  audio.chord(640); renderStoreUI(); updateHUD(); updateCombatHud(true);
+}
 function renderStoreUI() {
   $('store-afrokoin').textContent = save.afk;
   const box = $('store-items'); box.textContent = '';
@@ -411,11 +458,11 @@ function renderStoreUI() {
     b.addEventListener('click', () => buy(item));
     div.append(b); box.append(div);
   }
-  const sections = { WEAPON: 'AEROSPACE KINETIC & BLACKBODY WEAPONS', TOOL: 'TACTICAL FIELD TOOLS & BREACHING GEAR', SUPPLY: 'BIOMETRIC SUPPLIES & SOUL-LEDGER CONSUMABLES' };
+  const sections = { WEAPON: 'WEAPONS — AXIOM KINETIC + ARSENAL (FIT ARSENAL GUNS IN THE GUNSMITH)', TOOL: 'TACTICAL FIELD TOOLS & BREACHING GEAR', SUPPLY: 'BIOMETRIC SUPPLIES & SOUL-LEDGER CONSUMABLES' };
   const A = save.armory;
   for (const [cat, label] of Object.entries(sections)) {
     const h = document.createElement('div'); h.className = 'store-section mono'; h.textContent = label; box.append(h);
-    for (const item of AXIOM_ARMORY_CATALOG.filter((i) => i.category === cat)) {
+    for (const item of storeItems(cat)) {
       const div = document.createElement('div'); div.className = 'store-item';
       const h4 = document.createElement('h4'); h4.textContent = item.name;
       const p = document.createElement('p'); p.textContent = item.desc;
@@ -432,25 +479,38 @@ function renderStoreUI() {
       div.append(b); box.append(div);
     }
   }
+  const th = document.createElement('div'); th.className = 'store-section mono'; th.textContent = 'TACTICAL LOADOUT — UNLOCK ONCE, CHARGES RECHARGE EVERY RUN'; box.append(th);
+  for (const id of TACTICAL_ORDER) {
+    const spec = TACTICAL_CATALOG[id], have = save.tactical.includes(id);
+    const div = document.createElement('div'); div.className = 'store-item';
+    const h4 = document.createElement('h4'); h4.textContent = `${spec.name} [${spec.key}]`;
+    const p = document.createElement('p'); p.textContent = spec.desc; div.append(h4, p);
+    if (have) { const o = document.createElement('div'); o.className = 'owned mono'; const e = tactical?.equipment[id]; o.textContent = `UNLOCKED · KEY ${spec.key}${e && state.phase === 'running' ? ` · ${e.charges}/${spec.maxCharges} CHARGES` : ''}`; div.append(o); }
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'btn';
+    b.textContent = have ? 'UNLOCKED' : `UNLOCK (${spec.costAFK} AFK)`; b.disabled = have || save.afk < spec.costAFK; b.addEventListener('click', () => buyTactical(id));
+    div.append(b); box.append(div);
+  }
 }
 function buyArmory(item) {
   const A = save.armory;
   if (save.afk < item.costAFK || (!item.consumable && A.owned.includes(item.id))) return;
   save.afk -= item.costAFK;
   if (!item.consumable) A.owned.push(item.id);
-  if (item.category === 'WEAPON') { A.ammo[item.id] = (A.ammo[item.id] || 0) + MAGS[item.id] * 2; equipWeapon(item.id); }
+  if (item.category === 'WEAPON') { if (MAGS[item.id]) A.ammo[item.id] = (A.ammo[item.id] || 0) + MAGS[item.id] * 2; equipWeapon(item.id); }
   if (item.id === 'seismic_thumper_beacon') A.thumper++;
   if (item.id === 'unit04_coolant_canister') A.coolant++;
   if (item.id === 'soul_anchor_syringe') { A.syringe++; if (core) core.stamina = core.staminaMax; }
   if (item.id === 'ammo_bundle') addAmmo(item.effect.mags);
   if (item.id === 'kevlar_vest') A.armor = 100;
   if (item.id === 'field_medkit') A.medkits = (A.medkits || 0) + 1;
+  if (item.id === 'armor_plates') A.armor = Math.min(100, (A.armor || 0) + 50);
+  if (item.id === 'tactical_refill' && tactical) for (const id of TACTICAL_ORDER) if (tactical.owned.includes(id)) tactical.equipment[id].charges = TACTICAL_CATALOG[id].maxCharges;
   persist(); applyGear(); audio.chord(620); renderStoreUI(); updateHUD();
 }
 /** Give every owned gun `mags` magazines (Coil Lance: 3 rounds per "mag"). */
 function addAmmo(mags) {
   const A = save.armory;
-  for (const id of Object.keys(MAGS)) if (A.owned.includes(id)) A.ammo[id] = (A.ammo[id] || 0) + (id === 'paseo_arc_railgun' ? 3 : MAGS[id]) * mags;
+  for (const id of Object.keys(MAGS)) if (A.owned.includes(id)) A.ammo[id] = (A.ammo[id] || 0) + (CRATE[id] || MAGS[id]) * mags;
   persist();
 }
 function useMedkit() {
@@ -459,14 +519,209 @@ function useMedkit() {
   state.health = Math.min(100, state.health + (state.character === 'tasha' ? 75 : 50)); audio.chord(500);
   audio.caption(state.character === 'tasha' ? 'Tasha patches herself up like the paramedic she is. +75 health.' : 'Field medkit: +50 health.', 2500); updateHUD();
 }
-function hurt(amount) {
+function hurt(amount, from = null) {
   if (state.phase !== 'running' || state.mode === 'howard') return;
   const A = save.armory;
-  if (A.armor > 0) { const soak = Math.min(A.armor, amount * 0.6); A.armor -= soak; amount -= soak; }
+  if (A.armor > 0) { const soak = Math.min(A.armor, amount * 0.7); A.armor -= soak; amount -= soak; } // armor absorbs 70% until it wears through
   state.health -= amount; state.lastHurt = state.runTime;
   const el = $('hurt'); el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
+  if (from) { // directional arc: which way the shot came from
+    const dx = from.x - core.x, dz = from.z - core.z, rel = Math.atan2(dx * Math.cos(yaw) - dz * Math.sin(yaw), -dx * Math.sin(yaw) - dz * Math.cos(yaw));
+    const arc = $('dmg-arc'); arc.style.transform = `rotate(${rel}rad)`; arc.classList.remove('on'); void arc.offsetWidth; arc.classList.add('on');
+  }
   if (state.health <= 0) { state.health = 0; state.downed = true; persist(); triggerEnding('captured'); }
 }
+/* ---------- Arsenal / tactical / bot-wave helpers ---------- */
+function hitMark(head) {
+  const el = $('hitmarker'); el.classList.remove('on', 'head'); void el.offsetWidth; el.classList.add('on'); el.classList.toggle('head', !!head);
+  audio.playTone(head ? 1450 : 880, 0.06, 'sine', 0.12);
+}
+function killfeed(html, head) {
+  const item = document.createElement('div'); item.className = 'kf-item' + (head ? ' head' : '');
+  for (const [txt, bold] of html) { const n = bold ? document.createElement('b') : document.createTextNode(txt); if (bold) n.textContent = txt; item.append(n); }
+  $('killfeed').append(item); setTimeout(() => item.remove(), 3500);
+  while ($('killfeed').children.length > 5) $('killfeed').firstChild.remove();
+}
+function onCrewDown(spec, head, how = '') {
+  const pay = bounty(spec); save.afk += pay; state.earned += pay; combatStats.kills++; persist();
+  killfeed([['ELIMINATED ', false], [spec.name, true], [`${head ? ' · HEADSHOT' : ''}${how ? ' · ' + how : ''} `, false], [`+${pay} AFK`, true]], head);
+}
+/** Does a Syndicate shot from a → b get through? Walls, cars, trains and Aegis barricades block it (and the barricade takes the hit). */
+function crewLOS(ax, ay, az, bx, by, bz, dmg = 12) {
+  if (tactical) {
+    const dx = bx - ax, dy = by - ay, dz = bz - az, L = Math.hypot(dx, dy, dz);
+    for (const c of tactical.colliders) {
+      const t = rayAABB(ax, ay, az, dx / L, dy / L, dz / L, c.minX, 0, c.minZ, c.maxX, c.maxY, c.maxZ);
+      if (t !== null && t < L) { c.onBlock(dmg); combat?.sparksAt(ax + dx / L * t, ay + dy / L * t, az + dz / L * t, 0x3b82f6, 5); return false; }
+    }
+  }
+  return hasLineOfSight(ax, ay, az, bx, by, bz);
+}
+const _bq = [];
+function streetBlocked(x, z) { for (const c of core.spatialIndex.queryRadius(x, z, 1, _bq)) if (x > c.minX - 0.4 && x < c.maxX + 0.4 && z > c.minZ - 0.4 && z < c.maxZ + 0.4 && (c.maxY || 20) > 1.2) return true; return false; }
+/** Splash: launcher rounds, frags (damage) and EMP (stun + shield strip). */
+function applyBlast(b, emp = false, stun = 0) {
+  const fall = (d) => (d >= b.radius ? 0 : 1 - d / b.radius);
+  if (combat) {
+    combat.lastShotNear = combat.t;
+    combat.crew.forEach((c, i) => {
+      if (c.down) return; const f = fall(Math.hypot(c.x - b.x, c.z - b.z, c.h * 0.5 - b.y)); if (f <= 0) return;
+      if (emp) combat.stun(i, stun, true);
+      const spec = combat.damage(i, Math.round(b.damage * f), { x: c.x, y: c.h * 0.6, z: c.z });
+      hitMark(false); if (spec) onCrewDown(spec, false, emp ? 'EMP' : 'BLAST');
+    });
+  }
+  for (const q of sentinels) if (fall(Math.hypot(q.x - b.x, q.z - b.z)) > 0) q.stun = Math.max(q.stun, emp ? stun : 3);
+  if (howard.active) {
+    const d = Math.hypot(howard.x - b.x, howard.z - b.z), f = fall(d);
+    if (f > 0) {
+      if (emp) { howard.shieldOff = Math.max(howard.shieldOff, stun); audio.shatter(); audio.caption("EMP: Howard's 11500K singularity shield is down.", 2500); }
+      else {
+        const open = howard.shieldOff > 0, kb = (b.knockbackM || 8) * f * (open ? 1 : SHIELD_KNOCKBACK), st = (b.stunSec || 2) * f * (open ? 1 : SHIELD_STUN);
+        howard.x += (howard.x - b.x) / (d || 1) * kb; howard.z += (howard.z - b.z) / (d || 1) * kb; howard.mesh.position.set(howard.x, 0, howard.z);
+        howard.stun = Math.max(howard.stun, st);
+      }
+    }
+  }
+  if (!emp) {
+    const self = fall(Math.hypot(core.x - b.x, core.z - b.z, core.y - 1 - b.y));
+    if (self > 0) hurt(b.damage * self * 0.5, { x: b.x, z: b.z });
+    state.stumble = Math.max(state.stumble || 0, 0.25 * Math.max(0.3, 1 - Math.hypot(core.x - b.x, core.z - b.z) / 40));
+  }
+}
+function meleeStrike(k) {
+  audio.playTone(260, 0.12, 'sawtooth', 0.08); audio.playTone(900, 0.06, 'triangle', 0.05, 0.03);
+  state.bladeBoost = 1.5;
+  const fx = -Math.sin(yaw), fz = -Math.cos(yaw), inFront = (x, z, reach) => { const dx = x - core.x, dz = z - core.z, d = Math.hypot(dx, dz); return d <= reach && (dx * fx + dz * fz) / (d || 1) > 0.45; };
+  if (combat) combat.crew.forEach((c, i) => {
+    if (c.down || !inFront(c.x, c.z, k.reach)) return;
+    if (k.emp) combat.stun(i, k.emp, true);
+    const spec = combat.damage(i, k.damage, { x: c.x, y: c.h * 0.7, z: c.z }); hitMark(false); if (spec) onCrewDown(spec, false, 'BLADE');
+  });
+  for (const q of sentinels) if (inFront(q.x, q.z, k.reach)) { q.stun = Math.max(q.stun, 3); hitMark(false); }
+  if (howard.active && inFront(howard.x, howard.z, k.reach + 0.4)) {
+    if (k.emp) { howard.shieldOff = Math.max(howard.shieldOff, k.emp); audio.shatter(); }
+    const open = howard.shieldOff > 0;
+    howard.x += fx * k.knockbackM * (open ? 1 : SHIELD_KNOCKBACK); howard.z += fz * k.knockbackM * (open ? 1 : SHIELD_KNOCKBACK); howard.mesh.position.set(howard.x, 0, howard.z);
+    howard.stun = Math.max(howard.stun, (k.emp || k.stunSec) * (open ? 1 : SHIELD_STUN)); audio.thud(); hitMark(false);
+  }
+}
+function useTactical(id) {
+  if (!running() || !tactical || state.mode === 'howard') return;
+  const spec = TACTICAL_CATALOG[id];
+  if (!tactical.owned.includes(id)) { state.cooking = false; toast(`${spec.name} isn't unlocked — buy it in the AfroKoin store (B).`); return; }
+  if (vehicles && vehicles.driving && id !== 'stim_injector') { toast('Get out of the car first (V).'); state.cooking = false; return; }
+  const before = tactical.equipment[id].charges;
+  if (id === 'frag_grenade') { state.cooking = false; const sp = core.getHyperTelemetry().biometrics.speedMps; tactical.releaseFrag(camera, new THREE.Vector3(-Math.sin(yaw) * sp, 0, -Math.cos(yaw) * sp)); }
+  else if (id === 'emp_pulse') tactical.throwEmp(camera);
+  else if (id === 'stim_injector') { const heal = tactical.useStim(); if (heal) { state.health = Math.min(100, state.health + heal); toast('ADRENO-CORE STIM: +55 health, +35% speed for 6 s.'); } }
+  else if (id === 'deploy_shield') tactical.deployBarricade(core.x, core.z, core.y - EYE, yaw);
+  else if (id === 'recon_dart') tactical.fireDart(camera);
+  if (tactical.equipment[id].charges === before) toast(`${spec.name}: recharging (${Math.ceil(spec.cooldown - tactical.equipment[id].recharge)} s).`);
+  updateCombatHud(true);
+}
+let combatHudT = 0;
+function updateCombatHud(force = false) {
+  if (!force && (combatHudT += 1) % 6) return;
+  $('hud-wave').textContent = combat ? combat.wave : 0; $('hud-kills').textContent = combatStats.kills; $('hud-afk2').textContent = save.afk;
+  const belt = $('tac-belt'); belt.textContent = '';
+  if (tactical) for (const id of TACTICAL_ORDER) {
+    if (!tactical.owned.includes(id)) continue;
+    const e = tactical.equipment[id], d = document.createElement('div');
+    d.className = 'tac-slot' + (e.charges ? '' : ' empty') + (id === 'stim_injector' && tactical.stimLeft > 0 ? ' live' : '');
+    const k = document.createElement('span'); k.className = 'k'; k.textContent = `[${e.spec.key}] ${{ frag_grenade: 'FRAG', emp_pulse: 'EMP', stim_injector: 'STIM', deploy_shield: 'WALL', recon_dart: 'DART' }[id]}`;
+    const n = document.createElement('span'); n.className = 'n'; n.textContent = e.charges < e.spec.maxCharges ? `${e.charges} · ${Math.ceil(e.spec.cooldown - e.recharge)}s` : String(e.charges);
+    d.append(k, n); belt.append(d);
+  }
+  document.querySelectorAll('#touch .tac-btn').forEach((b) => { b.hidden = !tactical || !tactical.owned.includes(b.dataset.t); });
+  const w = armory.equippedWeapon;
+  $('wp-name').textContent = w ? w.name.split(' (')[0].toUpperCase() : 'UNARMED';
+  const am = $('wp-ammo'); am.className = '';
+  if (!w) am.textContent = '—';
+  else if (w.ballistics.melee) am.textContent = 'MELEE';
+  else if (armory.reloadTimer > 0) { am.textContent = 'RELOADING…'; am.className = 'reload'; }
+  else { am.textContent = `${armory.ammoInMag} / ${armory.magCap} `; const sm = document.createElement('small'); sm.textContent = `| ${armory.rounds(w.id)}`; am.append(sm); }
+  if (w && w.arsenal) {
+    const f = kitFor(w), names = { optic: 'Y', muzzle: 'U', underbarrel: 'I' };
+    $('wp-atts').textContent = Object.keys(w.compat).map((sl) => `${names[sl] ? '[' + names[sl] + '] ' : ''}${ATTACHMENTS[f[sl]].name}`).join(' · ');
+  } else $('wp-atts').textContent = w ? 'Factory build' : '1–9, 0 · wheel · ` holster';
+}
+/* ---------- Gunsmith: GTA-style mod bench ---------- */
+const gs = { sel: null, renderer: null, scene: null, cam: null, model: null, raf: 0 };
+function openGunsmith() {
+  if (state.phase !== 'running') return;
+  $('store-modal').classList.add('hidden'); $('pause-modal').classList.add('hidden');
+  $('gunsmith').classList.remove('hidden'); state.paused = true; document.exitPointerLock?.();
+  gs.sel = gs.sel || (armory.equippedWeapon && armory.equippedWeapon.arsenal ? armory.equippedWeapon.id : ARSENAL_WEAPONS[0].id);
+  if (!gs.renderer) {
+    gs.renderer = new THREE.WebGLRenderer({ canvas: $('gs-bench'), antialias: true, alpha: true });
+    gs.scene = new THREE.Scene(); gs.cam = new THREE.PerspectiveCamera(32, 560 / 300, 0.05, 20); gs.cam.position.set(0.9, 0.35, 1.1); gs.cam.lookAt(0, 0, -0.1);
+    gs.scene.add(new THREE.HemisphereLight(0xcfe8ff, 0x202030, 1.6)); const dl = new THREE.DirectionalLight(0xffffff, 2.2); dl.position.set(2, 3, 2); gs.scene.add(dl);
+    const bench = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.05, 0.8), new THREE.MeshStandardMaterial({ color: 0x3a2a1c, roughness: 0.8 })); bench.position.y = -0.2; gs.scene.add(bench);
+  }
+  renderGunsmith();
+  const spin = () => { if ($('gunsmith').classList.contains('hidden')) return; if (gs.model) gs.model.rotation.y += 0.008; gs.renderer.render(gs.scene, gs.cam); gs.raf = requestAnimationFrame(spin); };
+  cancelAnimationFrame(gs.raf); spin();
+}
+function closeGunsmith() {
+  $('gunsmith').classList.add('hidden'); cancelAnimationFrame(gs.raf);
+  if (state.phase === 'running') { state.paused = false; if (!touchInput.active) lockMouse(); }
+}
+function renderGunsmith() {
+  const A = save.armory, w = ARSENAL_WEAPONS.find((x) => x.id === gs.sel), fit = kitFor(w), st = effectiveStats(w, fit), have = A.owned.includes(w.id);
+  $('gs-afk').textContent = save.afk;
+  const list = $('gs-weapons'); list.textContent = '';
+  const h = document.createElement('h4'); h.textContent = 'ARSENAL'; list.append(h);
+  for (const x of ARSENAL_WEAPONS) {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'gs-btn' + (x.id === gs.sel ? ' sel' : '') + (A.owned.includes(x.id) ? '' : ' locked');
+    const n = document.createElement('span'); n.textContent = `[${x.key}] ${x.name}`; const c = document.createElement('span'); c.className = 'c';
+    c.textContent = A.owned.includes(x.id) ? (A.equipped === x.id ? 'EQUIPPED' : 'OWNED') : `${x.costAFK} AFK`;
+    b.append(n, c); b.addEventListener('click', () => { gs.sel = x.id; renderGunsmith(); }); list.append(b);
+  }
+  if (gs.model) gs.scene.remove(gs.model);
+  gs.model = buildGunModel(w, fit); gs.model.scale.setScalar(w.ballistics.melee ? 2.2 : 1.6); gs.scene.add(gs.model);
+  $('gs-title').textContent = `${w.name.toUpperCase()} — ${w.desc}`;
+  const b = w.ballistics, rows = [
+    ['DAMAGE', st.damage * (b.pellets || 1), 230], ['RANGE', b.melee ? b.reachM : st.rangeM, b.melee ? 600 : 600], ['FIRE RATE', b.fireRateRpm, 1050],
+    ['CONTROL', b.melee ? 1 : Math.max(0.05, 1 - (b.recoilPitchRad || 0) * st.recoilMult / 0.1), 1], ['MOBILITY', st.moveMult, 1], ['MAGAZINE', st.magCapacity, 45]];
+  const sg = $('gs-stats'); sg.textContent = '';
+  for (const [label, v, max] of rows) {
+    const l = document.createElement('span'); l.textContent = label; const bar = document.createElement('div'); bar.className = 'gs-bar'; const i = document.createElement('i'); i.style.width = `${Math.min(100, v / max * 100)}%`; bar.append(i);
+    const n = document.createElement('span'); n.textContent = label === 'CONTROL' || label === 'MOBILITY' ? `${Math.round(v * 100)}%` : label === 'RANGE' ? `${Math.round(v)} m` : String(Math.round(v));
+    sg.append(l, bar, n);
+  }
+  const eq = $('gs-equip'); eq.disabled = have ? A.equipped === w.id : save.afk < w.costAFK; eq.textContent = have ? (A.equipped === w.id ? 'EQUIPPED' : 'EQUIP') : `BUY (${w.costAFK} AFK)`;
+  $('gs-refill').disabled = !have || !MAGS[w.id] || save.afk < 150; $('gs-refill').hidden = !!b.melee;
+  const slots = $('gs-slots'); slots.textContent = '';
+  for (const [slot, opts] of Object.entries(w.compat)) {
+    const sh = document.createElement('h4'); sh.textContent = slot.toUpperCase(); slots.append(sh);
+    for (const k of opts) {
+      const a = ATTACHMENTS[k], ownedAtt = a.cost === 0 || A.att.owned.includes(k), fitted = fit[slot] === k;
+      const bt = document.createElement('button'); bt.type = 'button'; bt.className = 'gs-btn' + (fitted ? ' fit' : '') + (ownedAtt ? '' : ' locked');
+      const n = document.createElement('span'); n.textContent = a.name; const c = document.createElement('span'); c.className = 'c'; c.textContent = fitted ? 'FITTED' : ownedAtt ? 'FIT' : `${a.cost} AFK`;
+      bt.append(n, c); bt.disabled = fitted || (!ownedAtt && save.afk < a.cost);
+      bt.addEventListener('click', () => {
+        if (!ownedAtt) { if (save.afk < a.cost) return; save.afk -= a.cost; A.att.owned.push(k); audio.chord(620); }
+        (A.att.fit[w.id] ||= {})[slot] = k; persist();
+        if (armory.equippedWeapon && armory.equippedWeapon.id === w.id) { const mag = armory.ammoInMag; armory.equipWeapon(w, kitFor(w)); armory.ammoInMag = Math.min(armory.magCap, mag + armory.take(w.id, 0)); }
+        renderGunsmith(); updateHUD();
+      });
+      slots.append(bt);
+    }
+  }
+}
+$('gs-close').addEventListener('click', closeGunsmith);
+$('btn-open-gunsmith').addEventListener('click', openGunsmith);
+$('gs-equip').addEventListener('click', () => {
+  const w = ARSENAL_WEAPONS.find((x) => x.id === gs.sel);
+  if (save.armory.owned.includes(w.id)) equipWeapon(w.id); else buyArmory(w);
+  renderGunsmith();
+});
+$('gs-refill').addEventListener('click', () => {
+  const w = ARSENAL_WEAPONS.find((x) => x.id === gs.sel); if (save.afk < 150 || !MAGS[w.id]) return;
+  save.afk -= 150; save.armory.ammo[w.id] = (save.armory.ammo[w.id] || 0) + MAGS[w.id] * 3; persist(); audio.chord(560); renderGunsmith(); updateHUD();
+});
+
 function toggleCar() {
   if (!running() || !vehicles || state.mode === 'howard') return;
   if (vehicles.driving) {
@@ -491,11 +746,29 @@ function toggleCar() {
   audio.playTone(90, 0.5, 'sawtooth', 0.08); audio.caption('DRIVING — W/S gas & brake · A/D steer · SPACE handbrake · V to get out. Tasks are done on foot.', 4000);
 }
 function equipWeapon(id) {
-  const item = AXIOM_ARMORY_CATALOG.find((i) => i.id === id && i.category === 'WEAPON');
+  const item = ALL_WEAPONS.find((i) => i.id === id);
   if (!item || !save.armory.owned.includes(id)) return;
-  save.armory.equipped = id; persist(); armory.equipWeapon(item); audio.playTone(300, 0.12, 'square', 0.06);
+  save.armory.equipped = id; persist(); armory.equipWeapon(item, kitFor(item)); audio.playTone(300, 0.12, 'square', 0.06);
+  document.body.classList.toggle('armed', true);
 }
-function equipByKey(k) { const item = AXIOM_ARMORY_CATALOG.find((i) => i.key === k && i.category === 'WEAPON'); if (item) equipWeapon(item.id); }
+function holster() { armory.equipWeapon(null); save.armory.equipped = null; persist(); document.body.classList.remove('armed', 'scoped'); }
+function equipByKey(k) { const item = ALL_WEAPONS.find((i) => i.key === k); if (item) equipWeapon(item.id); }
+/** Mouse wheel / touch: next owned weapon. */
+function cycleWeapon(dir) {
+  const own = ALL_WEAPONS.filter((w) => save.armory.owned.includes(w.id)); if (!own.length) return;
+  const i = own.findIndex((w) => w.id === save.armory.equipped);
+  equipWeapon(own[((i < 0 ? (dir > 0 ? -1 : 0) : i) + dir + own.length) % own.length].id);
+}
+/** Y / U / I: next owned attachment for a slot on the equipped Arsenal weapon. */
+function cycleAttachment(slot) {
+  const w = armory.equippedWeapon; if (!w || !w.arsenal || !w.compat[slot]) return;
+  const A = save.armory.att, opts = w.compat[slot].filter((k) => ATTACHMENTS[k].cost === 0 || A.owned.includes(k));
+  if (opts.length < 2) { toast(`No other ${slot} unlocked for the ${w.name} — buy more in the Gunsmith (N).`); return; }
+  const cur = kitFor(w)[slot], next = opts[(opts.indexOf(cur) + 1) % opts.length];
+  (A.fit[w.id] ||= {})[slot] = next; persist();
+  const mag = armory.ammoInMag; armory.equipWeapon(w, kitFor(w)); armory.ammoInMag = Math.min(armory.magCap, mag + armory.take(w.id, 0));
+  toast(`${w.name}: ${ATTACHMENTS[next].name}`); audio.playTone(520, 0.08, 'square', 0.05);
+}
 function useCloak() {
   if (!running() || !save.armory.owned.includes('kerr_phase_cloak')) return;
   const item = AXIOM_ARMORY_CATALOG.find((i) => i.id === 'kerr_phase_cloak');
@@ -643,6 +916,8 @@ function startRun(mode = 'runner') {
   });
   clip.reset();
   state.health = 100; state.downed = false; state.lastHurt = -99; combat?.reset();
+  tactical?.reset(mode === 'runner' ? save.tactical : []); combatStats.kills = 0; state.cooking = false; state.bladeBoost = 0; state.fireEdge = false; armory.adsHeld = false;
+  $('combat-hud').hidden = mode !== 'runner'; $('killfeed').textContent = '';
   Object.assign(howard, { active: false, stun: 0, divert: null, divertT: 0, phaseCd: 0, dist: Infinity, wakeAt: Infinity, kelvin: 3200, shieldOff: 0, lastKnown: null });
   const cs = ($('runner-name').value || '').trim();
   if (/^[\p{L}\p{N} ._'-]{2,20}$/u.test(cs)) { save.callsign = cs; }
@@ -661,7 +936,7 @@ function startRun(mode = 'runner') {
   document.body.dataset.phase = 'running';
   $('intro-screen').classList.add('hidden'); $('ending-screen').classList.add('hidden');
   $('hud').hidden = false; $('center-ui').hidden = false;
-  if (coarse || params.has('touch')) { if (!touchInput.active) setupTouch(); } else renderer.domElement.requestPointerLock?.();
+  if (coarse || params.has('touch')) { if (!touchInput.active) setupTouch(); } else lockMouse();
   renderTaskUI(); updateHUD();
   audio.speak(mode === 'howard' ? SCENE_SCRIPTS.huntIntro : SCENE_SCRIPTS.intro);
   logEvent('RUN_START', { runner: mode === 'howard' ? 'howard' : state.character, bound: state.boundStart });
@@ -679,7 +954,8 @@ function resetToIntro() {
   thumpers.forEach((t) => scene.remove(t.mesh)); thumpers.length = 0; state.firing = false; document.body.classList.remove('cloaked', 'as-howard');
   if (state.mode === 'howard') net.disconnect();
   state.mode = 'runner'; if (clipPlayer) clipPlayer = null;
-  if (vehicles?.driving) vehicles.exit(() => true); document.body.classList.remove('driving'); armory.viewModel.visible = true; combat?.reset();
+  if (vehicles?.driving) vehicles.exit(() => true); document.body.classList.remove('driving', 'armed', 'scoped'); armory.viewModel.visible = true; combat?.reset(); tactical?.reset([]);
+  $('combat-hud').hidden = true; $('scope').hidden = true; $('gunsmith').classList.add('hidden');
   state.phase = 'intro'; state.paused = false; document.body.dataset.phase = 'intro';
   lineup.visible = true;
   $('ending-screen').classList.add('hidden'); $('hud').hidden = true; $('center-ui').hidden = true; $('tuner').hidden = true; $('touch').hidden = true;
@@ -1158,7 +1434,7 @@ function updateHUD() {
   $('hud-items').textContent = `DECOY BEACONS ${state.decoys} [F] · JAMMERS ${save.jammers} [G]`;
   $('hud-frags').textContent = `${state.fragments}/3`;
   const A = save.armory, w = armory.equippedWeapon;
-  const parts = [w ? `${w.name.split(' (')[0]} ${armory.reloadTimer > 0 ? 'RELOADING' : armory.ammoInMag + '/' + w.ballistics.magCapacity} · RESERVE ${armory.rounds(w.id)}` : 'UNARMED'];
+  const parts = [w ? `${w.name.split(' (')[0]} ${armory.reloadTimer > 0 ? 'RELOADING' : (w.ballistics.melee ? 'MELEE' : armory.ammoInMag + '/' + armory.magCap)}${w.ballistics.melee ? '' : ` · RESERVE ${armory.rounds(w.id)}`}` : 'UNARMED'];
   if (A.medkits) parts.push(`MEDKITS ${A.medkits} [H]`);
   if (A.owned.includes('kerr_phase_cloak')) parts.push(armory.cloaked ? 'CLOAKED' : armory.cloakCooldown > 0 ? `CLOAK ${Math.ceil(armory.cloakCooldown)}s` : 'CLOAK READY [X]');
   if (A.thumper) parts.push(`THUMPERS ${A.thumper} [T]`);
@@ -1241,9 +1517,21 @@ function pursuer() {
 const clock = new THREE.Clock();
 let introAngle = 0, hudTimer = 0;
 const _bg = new THREE.Color();
+/* Dynamic resolution (EngineFeelCore): keep frame times smooth by trading a little sharpness under load. */
+const DRS = { ema: 1000 / 60, cool: 0, ratio: renderer.getPixelRatio(), min: 0.75, max: Math.min(window.devicePixelRatio || 1, LOW ? 1 : 2) };
+function tuneResolution(frameMs) {
+  if (frameMs > 100 || state.phase !== 'running') return; // ignore tab-switch spikes and menus
+  DRS.ema = DRS.ema * 0.92 + frameMs * 0.08; DRS.cool -= frameMs / 1000; if (DRS.cool > 0) return;
+  const target = 1000 / 60;
+  let r = DRS.ratio;
+  if (DRS.ema > target * 1.18 && r > DRS.min) { r = Math.max(DRS.min, r - 0.1); DRS.cool = 1.5; }
+  else if (DRS.ema < target * 0.82 && r < DRS.max) { r = Math.min(DRS.max, r + 0.05); DRS.cool = 2.5; }
+  if (r !== DRS.ratio) { DRS.ratio = r; renderer.setPixelRatio(r); if (composer) { composer.setPixelRatio?.(r); composer.setSize(window.innerWidth, window.innerHeight); } }
+}
 function animate() {
   requestAnimationFrame(animate);
-  const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
+  const raw = clock.getDelta(), dt = Math.min(raw, 0.05), t = clock.elapsedTime;
+  tuneResolution(raw * 1000);
   if (state.phase === 'replay' && clipPlayer) { clipPlayer.step(dt); return; }
   podMeshes.forEach((m, i) => { m.rotation.y += dt * (i === 8 ? 3.5 : 1.5); });
   if (transit && !(state.phase === 'running' && state.paused)) transit.update(dt);
@@ -1252,7 +1540,7 @@ function animate() {
     const px = live ? core.x : camera.position.x, pz = live ? core.z : camera.position.z;
     const threat = state.mode === 'howard' && live ? { x: core.x, z: core.z } : combat && combat.gunfireNear() && live ? { x: core.x, z: core.z } : (vehicles && vehicles.driving && Math.abs(vehicles.driving.v) > 6) ? { x: vehicles.driving.x, z: vehicles.driving.z } : howard.active ? { x: howard.x, z: howard.z } : null;
     const near = traffic.update(dt, px, pz, threat);
-    if (live) core.dynamic = (transit ? transit.colliders.concat(near) : near).concat(vehicles ? vehicles.colliders() : []);
+    if (live) core.dynamic = (transit ? transit.colliders.concat(near) : near).concat(vehicles ? vehicles.colliders() : [], tactical ? tactical.colliders : []);
     radio.update(dt, traffic.nearestRadio(px, pz), audio.muted || state.paused || state.phase !== 'running');
     $('car-radio').classList.toggle('on', radio.visible);
     $('car-radio').classList.toggle('tap', radio.blocked && radio.on);
@@ -1307,7 +1595,9 @@ function animate() {
     } else {
       camera.position.set(pose.x, pose.y - state.stumble, pose.z);
       camera.rotation.set(pose.pitch - state.stumble * 0.5, pose.yaw, pose.roll);
-      if (Math.abs(camera.fov - pose.fov) > 0.05) { camera.fov += (pose.fov - camera.fov) * Math.min(1, dt * 6); camera.updateProjectionMatrix(); }
+      // ADS zoom: blend the runner FOV toward the optic's zoom
+      const zf = armory.stats ? armory.stats.zoomFov : 62, tf = pose.fov + (zf - pose.fov) * armory.ads;
+      if (Math.abs(camera.fov - tf) > 0.05) { camera.fov += (tf - camera.fov) * Math.min(1, dt * 10); camera.updateProjectionMatrix(); }
     }
     lantern.position.set(pose.x, pose.y + 2.5, pose.z);
 
@@ -1333,12 +1623,22 @@ function animate() {
     } else updateTasks(dt, pose);
     updateTruthAve(dt, pose);
     if (state.phase !== 'running') { draw(); return; }
+    {
+      const scoped = !driving && armory.ads > 0.75 && armory.stats && armory.stats.scope;
+      $('scope').hidden = !scoped; document.body.classList.toggle('scoped', !!scoped);
+      armory.viewModel.visible = !scoped && !driving;
+      document.body.classList.toggle('armed', !!armory.equippedWeapon && !driving);
+      const gap = Math.round((4 + Math.min(18, tel.biometrics.speedMps * 1.4)) * (1 - armory.ads * 0.65));
+      $('crosshair').style.setProperty('--gap', `${gap}px`);
+      updateCombatHud();
+    }
 
     // Street combat: Syndicate crews, pickups, health
     if (combat) {
       const cr = combat.update(dt, { px: core.x, py: pose.y, pz: core.z, yaw: driving ? driving.yaw + Math.PI : yaw, speed: tel.biometrics.speedMps + (driving ? Math.abs(driving.v) : 0), inCar: !!driving,
-        los: hasLineOfSight, active: howard.active || state.taskIndex >= 2, safe: Math.hypot(core.x - wpPos(0).x, core.z - wpPos(0).z) < 60 || state.inTruth });
-      for (const dmg of cr.hits) hurt(driving ? dmg * 0.5 : dmg);
+        los: crewLOS, blocked: streetBlocked, active: state.mode === 'runner' && (howard.active || state.taskIndex >= 2), safe: Math.hypot(core.x - wpPos(0).x, core.z - wpPos(0).z) < 60 || state.inTruth });
+      for (const hh of cr.hits) hurt(driving ? hh.damage * 0.5 : hh.damage, hh.from);
+      if (cr.wave) audio.caption(`SYNDICATE WAVE ${combat.wave}: ${cr.wave.length} shooters on the block — ${[...new Set(cr.wave)].map((k) => ({ enforcer: 'Enforcers', breacher: 'Shock Breachers', marksman: 'a Marksman', juggernaut: 'an Aegis Juggernaut' })[k]).join(', ')}. Find cover.`, 4500);
       if (state.phase !== 'running') { draw(); return; }
       for (const k of cr.pickups) {
         if (k === 'ammo') { addAmmo(1); audio.playTone(700, 0.12, 'square', 0.05); toast('AMMO CRATE: +1 magazine for every gun you own.'); }
@@ -1349,10 +1649,30 @@ function animate() {
     }
 
     // Armory: fire, ballistics, hits on Howard and sentinels
-    if (state.firing && armory.equippedWeapon && !driving) {
-      const kick = armory.fire();
-      if (kick && kick.dry) { state.firing = false; audio.playTone(1800, 0.03, 'square', 0.03); audio.caption('Out of ammo — grab a crate or buy an Ammo Bundle (B).', 2000); }
-      else if (kick) { pitch = Math.min(1.35, pitch + kick.pitch); yaw += kick.yaw; audio.playTone(armory.equippedWeapon.id === 'paseo_arc_railgun' ? 1800 : 140, 0.08, 'sawtooth', 0.07); }
+    armory.feetY = core.y - EYE;
+    if ((state.firing || state.fireEdge) && armory.equippedWeapon && !driving) {
+      const kick = armory.fire(!!state.fireEdge, tel.biometrics.speedMps / core.sprintSpeed);
+      if (kick && kick.dry) { state.firing = false; audio.playTone(1800, 0.03, 'square', 0.03); audio.caption('Out of ammo — grab a crate, buy an Ammo Bundle (B) or refill in the Gunsmith (N).', 2000); }
+      else if (kick && kick.melee) meleeStrike(kick);
+      else if (kick) {
+        pitch = Math.min(1.35, pitch + kick.pitch); yaw += kick.yaw;
+        const w = armory.equippedWeapon; audio.gunshot(armory.stats && armory.stats.silent ? 70 : w.id === 'plasma_launcher' ? 10 : 3);
+        if (w.id === 'paseo_arc_railgun' || w.id === 'rail_sniper') audio.playTone(1800, 0.08, 'sawtooth', 0.06);
+        if (combat && !(armory.stats && armory.stats.silent)) combat.lastShotNear = combat.t; // pedestrians duck
+      }
+    }
+    state.fireEdge = false;
+    // Thermal optic: crews glow through smoke and walls while you're aimed in
+    if (combat && armory.stats && armory.stats.thermal && armory.ads > 0.6) combat.markNear(core.x, core.z, 140, 0.15);
+    // Tactical loadout: grenades, EMP, stim, barricades, recon darts
+    if (tactical) {
+      if (tactical.cookedOff) { tactical.cookedOff = false; if (state.cooking) useTactical('frag_grenade'); }
+      for (const e of tactical.update(dt, { spatialIndex: core.spatialIndex, feetY: () => 0 })) {
+        if (e.type === 'scan') { const n = combat ? combat.markNear(e.x, e.z, e.radius, 1.6) : 0; if (n) audio.playTone(2200, 0.04, 'sine', 0.04); }
+        else applyBlast(e, e.type === 'emp', e.stun);
+      }
+      state.bladeBoost = Math.max(0, (state.bladeBoost || 0) - dt);
+      core.speedBuff = Math.max(tactical.speedMult, state.bladeBoost > 0 ? 1.15 : 1) * (armory.stats ? armory.stats.moveMult : 1);
     }
     const crewT = combat ? combat.targets() : [];
     const hits = armory.update(dt, tel.biometrics.speedMps, howard.active ? howard.mesh : null, core.spatialIndex, sentinels.map((q) => ({ x: q.x, z: q.z, alive: true })).concat(crewT));
@@ -1364,8 +1684,11 @@ function animate() {
         howard.x += h.dir.x * kb; howard.z += h.dir.z * kb; howard.mesh.position.set(howard.x, 0, howard.z);
         howard.stun = Math.max(howard.stun, st); audio.thud();
       } else if (h.target === 'person') {
-        if (h.index < sentinels.length) sentinels[h.index].stun = Math.max(sentinels[h.index].stun, h.stunSec);
-        else if (combat && combat.damage(h.index - sentinels.length, h.damage)) { save.afk += 40; state.earned += 40; persist(); toast('Syndicate shooter down. +40 AFK — they dropped ammo.'); }
+        if (h.index < sentinels.length) { sentinels[h.index].stun = Math.max(sentinels[h.index].stun, h.stunSec); hitMark(false); }
+        else if (combat) { hitMark(h.head); const spec = combat.damage(h.index - sentinels.length, h.damage, h.point, h.head); if (spec) onCrewDown(spec, h.head); }
+      } else if (h.target === 'splash') {
+        tactical?._shockwave(new THREE.Vector3(h.x, h.y, h.z), h.radius, 0xff2a55, 0.35); audio.explosion();
+        applyBlast(h);
       }
     }
     document.body.classList.toggle('cloaked', armory.cloaked);
@@ -1504,6 +1827,7 @@ async function boot() {
   transit = new TransitSystem(scene);
   traffic = new CityTraffic(scene, atlas.roadSegments, { low: LOW, audio });
   combat = new StreetCombat(scene, { audio, low: LOW });
+  tactical = new TacticalSystem(scene, { audio });
   vehicles = new VehicleSystem(scene);
   radio.setLinks([...DEFAULT_CAR_RADIO, ...(save.radioLinks || [])]);
   $('radio-links').value = (save.radioLinks || []).join('\n');
@@ -1528,4 +1852,4 @@ boot().catch((err) => {
 });
 
 // Exposed for tests and the console.
-window.TruthAve = { wpPos, hasLineOfSight, get combat() { return combat; }, get vehicles() { return vehicles; }, hurt, toggleCar, addAmmo, get traffic() { return traffic; }, radio, cityLook, applyLight, get composer() { return composer; }, state, howard, clip, rivals, sentinels, get transit() { return transit; }, get clipPlayer() { return clipPlayer; }, TASKS, STORE_CATALOG, armory, net, AXIOM_ARMORY_CATALOG, buyArmory, equipWeapon, throwThumper, useCloak, get core() { return core; }, atlas, scene, camera, save, completeTask, triggerEnding, startRun, resetToIntro, renderer };
+window.TruthAve = { wpPos, hasLineOfSight, findItem, buyTactical, openGunsmith, closeGunsmith, streetBlocked, onCrewDown, useTactical, get tactical() { return tactical; }, get combat() { return combat; }, get vehicles() { return vehicles; }, hurt, toggleCar, addAmmo, get traffic() { return traffic; }, radio, cityLook, applyLight, get composer() { return composer; }, state, howard, clip, rivals, sentinels, get transit() { return transit; }, get clipPlayer() { return clipPlayer; }, TASKS, STORE_CATALOG, armory, net, AXIOM_ARMORY_CATALOG, buyArmory, equipWeapon, throwThumper, useCloak, get core() { return core; }, atlas, scene, camera, save, completeTask, triggerEnding, startRun, resetToIntro, renderer };

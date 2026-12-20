@@ -157,16 +157,21 @@ export class AxiomHyperGeodesicCore {
     this.geo = makeGeodesic();
 
     // Standard PC FPS tuning (Howard's StandardPCMovement): no catapult — speed always settles to a target, in the air too.
-    this.walkSpeed = spec.walkSpeed || 7.5;      // m/s
-    this.sprintSpeed = spec.sprintSpeed || 13.0; // m/s (Left Shift, moving forward)
-    this.crouchSpeed = spec.crouchSpeed || 4.0;  // m/s (C / Left Ctrl)
+    // EngineFeelCore tuning (supersedes StandardPCMovement numbers)
+    this.walkSpeed = spec.walkSpeed || 7.8;      // m/s
+    this.sprintSpeed = spec.sprintSpeed || 13.2; // m/s (Left Shift, moving forward)
+    this.crouchSpeed = spec.crouchSpeed || 4.2;  // m/s (C / Left Ctrl)
+    this.slideBoost = 15.5;                      // momentum slide: crouch while sprinting
     this.sprintMult = 1.0;                // store upgrades (Kinetic Carbon Runners)
-    this.jumpImpulse = spec.jumpImpulse || 8.5;  // m/s upward
-    this.baseGravity = 24.0;              // m/s²
+    this.jumpImpulse = spec.jumpImpulse || 8.6;  // m/s upward
+    this.baseGravity = 25.0;              // m/s²
     this.asphaltFriction = 11.5;          // (slide drag only)
-    this.groundAccel = spec.cornerBreak ? 18.0 : 14.0; // snappy PC response; Marcus: Corner Break turns sharper
-    this.airControl = 0.35;               // mid-air steering ratio
-    this.crouchEye = 1.05; this.crouching = false;
+    this.groundAccel = spec.cornerBreak ? 20.0 : 16.0; // snappy PC response; Marcus: Corner Break turns sharper
+    this.airAccel = 5.5;                  // mid-air steering
+    this.crouchEye = 0.98; this.crouching = false; this.stepHeight = 0.45;
+    this.speedBuff = 1;                   // stim / blade sprint boost
+    // camera feel springs (critically damped): landing compression, strafe roll; sprint FOV kick
+    this.landSpring = { v: 0, x: 0 }; this.prevPose = null;
     this.staminaMax = spec.staminaMax || 100;
     this.staminaRegenMult = 1.0;
     this.tetherResist = spec.tetherResist || 0;
@@ -206,7 +211,7 @@ export class AxiomHyperGeodesicCore {
 
   setPosition(x, z, feetY = 0) {
     this.pos.x = Q64.fromFloat(x); this.pos.y = Q64.fromFloat(feetY + EYE); this.pos.z = Q64.fromFloat(z);
-    this.vel.x = this.vel.y = this.vel.z = 0n;
+    this.vel.x = this.vel.y = this.vel.z = 0n; this._px = undefined; // teleports don't smear
   }
   get x() { return Q64.toFloat(this.pos.x); }
   get y() { return Q64.toFloat(this.pos.y); }
@@ -261,6 +266,7 @@ export class AxiomHyperGeodesicCore {
 
   _integrate240Hz(input) {
     this.tick++;
+    this._px = this.x; this._py = this.y; this._pz = this.z;
     const px = this.x, py = this.y, pz = this.z;
     let vx = Q64.toFloat(this.vel.x), vy = Q64.toFloat(this.vel.y), vz = Q64.toFloat(this.vel.z);
 
@@ -292,7 +298,7 @@ export class AxiomHyperGeodesicCore {
     const dt = FIXED_DT * this.timeDilationFactor;
 
     // 2. Timers and grapple edge detection
-    if (this.grounded) { this.coyoteTime = 0.14; this.wallRunning = false; this.wallTimer = 0; }
+    if (this.grounded) { this.coyoteTime = 0.12; this.wallRunning = false; this.wallTimer = 0; }
     else this.coyoteTime = Math.max(0, this.coyoteTime - dt);
     if (input.jumpPressed) this.jumpBuffer = 0.15; else this.jumpBuffer = Math.max(0, this.jumpBuffer - dt);
     if (this.vaultCooldown > 0) this.vaultCooldown -= dt;
@@ -357,19 +363,21 @@ export class AxiomHyperGeodesicCore {
     // 7. Ground / slide / air
     if (!this.wallRunning && !this.grappleActive) {
       const horiz = Math.hypot(vx, vz);
-      // crouch while sprinting = slide (no speed boost); otherwise crouch-walk
-      if (crouchHeld && !this.crouching && this.grounded && horiz > 9.5 && this.slideTime <= 0 && this.stamina >= 10) {
-        this.slideTime = 0.6; this.stamina -= 10;
+      // momentum slide: press crouch while moving faster than 1.15× walk → 15.5 m/s burst that decays (exp −2.4/s), max 0.75 s
+      if (crouchHeld && !this.crouching && this.grounded && horiz > this.walkSpeed * 1.15 && this.slideTime <= 0 && this.stamina >= 10) {
+        this.slideTime = 0.75; this.stamina -= 10; this.fovKick = 6;
+        vx = vx / horiz * this.slideBoost; vz = vz / horiz * this.slideBoost;
       }
+      if (!crouchHeld) this.slideTime = 0; // releasing crouch ends the slide
       this.crouching = crouchHeld;
       if (this.slideTime > 0) {
         this.slideTime -= dt;
-        const drag = Math.exp(-1.75 * dt);
-        vx = vx * drag + wishX * 10 * dt; vz = vz * drag + wishZ * 10 * dt;
+        const drag = Math.exp(-2.4 * dt);
+        vx *= drag; vz *= drag;
       } else {
-        // Standard PC: velocity eases toward wishDir × target speed; air control is 35% of ground accel.
-        const target = (crouchHeld ? this.crouchSpeed : sprinting ? this.sprintSpeed * this.sprintMult : this.walkSpeed) * (1 + this.adrenaline * 0.14) * (1 - this.howardShear);
-        const k = Math.min(1, (this.grounded ? this.groundAccel : this.groundAccel * this.airControl) * dt);
+        // velocity blends toward wishDir × target speed (1 − e^(−k·dt)): ground k = 16, air k = 5.5
+        const target = (crouchHeld ? this.crouchSpeed : sprinting ? this.sprintSpeed * this.sprintMult : this.walkSpeed) * this.speedBuff * (1 + this.adrenaline * 0.14) * (1 - this.howardShear);
+        const k = 1 - Math.exp(-(this.grounded ? this.groundAccel : this.airAccel) * dt);
         vx += (wishX * target - vx) * k; vz += (wishZ * target - vz) * k;
       }
       vy -= this.baseGravity * dt;
@@ -383,7 +391,7 @@ export class AxiomHyperGeodesicCore {
         vx += this.wallNormal.x * 5.0 + wishX * 1.5; vz += this.wallNormal.z * 5.0 + wishZ * 1.5;
         vy = this.jumpImpulse; this.wallRunning = false; this.wallCooldown = 0.28; this.jumpBuffer = 0;
       } else if (this.coyoteTime > 0) {
-        vy = this.jumpImpulse * (1 - this.howardShear * 0.25);
+        vy = this.jumpImpulse * (1 - this.howardShear * 0.25); this.landSpring.v += -1.8;
         this.grounded = false; this.coyoteTime = 0; this.jumpBuffer = 0; this.slideTime = 0;
       }
     }
@@ -396,23 +404,23 @@ export class AxiomHyperGeodesicCore {
     for (let i = 0; i < nearby.length; i++) {
       const c = nearby[i], roofY = (c.maxY || 20) + EYE;
       if (nx > c.minX && nx < c.maxX && nz > c.minZ && nz < c.maxZ && py >= roofY - 0.35 && ny <= roofY && vy <= 0) {
-        if (!this.grounded && vy < -9) this.lastLanding = -vy;
+        if (!this.grounded && vy < -9) this.lastLanding = -vy; if (!this.grounded && vy < -3) this.landSpring.v += Math.max(-9, vy * 0.45);
         ny = roofY; vy = 0; this.grounded = true; onRoof = true; if (c.vx !== undefined) this.standingOn = c; break;
       }
     }
     let fx = px;
     const hx2 = this._hitsHorizontal(nx, pz, ny, nearby);
     if (!hx2) fx = nx;
-    else if (hx2.maxY + EYE - ny <= 1.25 && this.vaultCooldown <= 0 && wishLen > 0.2) { ny = hx2.maxY + EYE; vy = 0; this.vaultCooldown = 0.45; fx = nx; }
+    else if (hx2.maxY + EYE - ny <= this.stepHeight || (hx2.maxY + EYE - ny <= 1.25 && this.vaultCooldown <= 0 && wishLen > 0.2)) { ny = hx2.maxY + EYE; vy = 0; this.vaultCooldown = 0.45; fx = nx; }
     else vx = 0;
     let fz = pz;
     const hz2 = this._hitsHorizontal(fx, nz, ny, nearby);
     if (!hz2) fz = nz;
-    else if (hz2.maxY + EYE - ny <= 1.25 && this.vaultCooldown <= 0 && wishLen > 0.2) { ny = hz2.maxY + EYE; vy = 0; this.vaultCooldown = 0.45; fz = nz; }
+    else if (hz2.maxY + EYE - ny <= this.stepHeight || (hz2.maxY + EYE - ny <= 1.25 && this.vaultCooldown <= 0 && wishLen > 0.2)) { ny = hz2.maxY + EYE; vy = 0; this.vaultCooldown = 0.45; fz = nz; }
     else vz = 0;
     if (!onRoof) {
       if (ny <= EYE) {
-        if (!this.grounded && vy < -9) this.lastLanding = -vy;
+        if (!this.grounded && vy < -9) this.lastLanding = -vy; if (!this.grounded && vy < -3) this.landSpring.v += Math.max(-9, vy * 0.45);
         ny = EYE; vy = 0; this.grounded = true;
       } else this.grounded = false;
     }
@@ -427,10 +435,12 @@ export class AxiomHyperGeodesicCore {
     this.vel.x = Q64.fromFloat(vx); this.vel.y = Q64.fromFloat(vy); this.vel.z = Q64.fromFloat(vz);
 
     // 10. Inertial camera: eye height, stride bob, bank roll
-    this.eyeHeight += ((this.slideTime > 0 ? 0.90 : this.crouching && this.grounded ? this.crouchEye : EYE) - this.eyeHeight) * 15 * dt;
+    this.eyeHeight += ((this.slideTime > 0 || (this.crouching && this.grounded) ? this.crouchEye : EYE) - this.eyeHeight) * Math.min(1, 18 * dt);
+    { const sp = this.landSpring; sp.v = (sp.v + (0 - sp.x) * 220 * dt) * Math.exp(-20 * dt); sp.x += sp.v * dt; }
+    this.fovKick = Math.max(0, (this.fovKick || 0) - 12 * dt);
     const speed = Math.hypot(vx, vz);
     if (this.grounded && speed > 0.5 && this.slideTime <= 0) this.stridePhase += speed * 1.45 * dt;
-    const targetRoll = this.wallRunning ? this.wallSide * 0.25 : (this.slideTime > 0 ? 0.07 : -(input.right || 0) * 0.03);
+    const targetRoll = this.wallRunning ? this.wallSide * 0.25 : (this.slideTime > 0 ? -0.045 : -(input.right || 0) * 0.018);
     this.roll += (targetRoll - this.roll) * 12 * dt;
 
     this._commitTelemetry(speed);
@@ -470,16 +480,21 @@ export class AxiomHyperGeodesicCore {
   }
 
   getHyperTelemetry() {
-    const x = this.x, y = this.y, z = this.z;
+    // render between the last two physics substeps (no micro-jitter at 144 Hz+)
+    const a = this._px === undefined ? 1 : Math.min(1, this.accumulator / FIXED_DT);
+    const x = this._px === undefined ? this.x : this._px + (this.x - this._px) * a;
+    const y = this._px === undefined ? this.y : this._py + (this.y - this._py) * a;
+    const z = this._px === undefined ? this.z : this._pz + (this.z - this._pz) * a;
     const speed = Math.hypot(Q64.toFloat(this.vel.x), Q64.toFloat(this.vel.z));
     const gps = this.metersToGeodesic(x, z);
     const bob = this.grounded && this.slideTime <= 0;
     const bobY = bob ? Math.sin(this.stridePhase) * 0.045 : 0, bobX = bob ? Math.cos(this.stridePhase * 0.5) * 0.025 : 0;
     return {
       pose: {
-        x: x + Math.cos(this.yaw) * bobX, y: (y - EYE) + this.eyeHeight + bobY, z: z - Math.sin(this.yaw) * bobX,
+        x: x + Math.cos(this.yaw) * bobX, y: (y - EYE) + this.eyeHeight + bobY + this.landSpring.x * 0.045, z: z - Math.sin(this.yaw) * bobX,
         feetY: y - EYE, yaw: this.yaw, pitch: this.pitch, roll: this.roll,
-        fov: 75 + Math.min(20, Math.max(0, (speed - 5.0) * 2.0) + (1 - this.timeDilationFactor) * 18 + (this.grappleActive ? 5 : 0)),
+        // sprint FOV kick past 85% of sprint speed, plus slide kick and Howard's time dilation
+        fov: 75 + Math.min(20, Math.max(0, (speed / this.sprintSpeed - 0.85) * 24) + (this.fovKick || 0) + (1 - this.timeDilationFactor) * 18 + (this.grappleActive ? 5 : 0)),
       },
       geodesic: { lat: gps.lat, lon: gps.lon, q64HexX: '0x' + this.pos.x.toString(16), q64HexZ: '0x' + this.pos.z.toString(16) },
       relativity: { timeDilation: this.timeDilationFactor, dopplerShift: this.dopplerShift, blackbodyRGB: blackbodyRGB(this.howardKelvin), howardKelvin: this.howardKelvin, shear: this.howardShear },
