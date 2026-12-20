@@ -5,9 +5,10 @@ import {readTenants,readTenantSecrets,tenantForHost,tenantObjectName,tenantOracl
 import {hostSelector} from './ezmerelda.ts';
 import {WorldHub} from './world.ts';
 import {TruthAveHub} from './truth-ave-hub.ts';
+import {ArenaHub} from './arena-hub.ts';
 import {ChessHall} from './chess.ts';
 type Env={OLLAMA?:Fetcher,OLLAMA_MODEL?:string,ASSETS:Fetcher,MACHINE:DurableObjectNamespace<Machine>,MODE:string,SAAS_REQUIRED?:string,TENANT_HOSTS?:string,TENANT_SECRETS?:string,ADMIN_API_KEY?:string,ORACLE_READ_KEY?:string,ORACLE_SIGNING_KEY?:string,ORACLE_PEER_WALLET_ADDRESS?:string};
-const ROUTES=new Set(['/health','/cabinet-settings','/progressive-display','/demo/session','/balance','/game-rules','/machine-math','/activity','/payouts','/fairness/commitment','/spin','/demo/deposit','/request-payout','/create-checkout-session','/webhook','/deposit','/live/payout','/api/oracle/events','/api/oracle/heartbeat','/api/admin/audit','/api/admin/sweep-rake','/api/admin/settings','/api/admin/status','/api/admin/fleet','/api/admin/fleet/enroll','/api/admin/fleet/command','/api/admin/fleet/report','/fleet/pair','/fleet/heartbeat','/api/stage/queue','/api/admin/stage/queue','/world/ws','/truth-ave/ws']);
+const ROUTES=new Set(['/health','/cabinet-settings','/progressive-display','/demo/session','/balance','/game-rules','/machine-math','/activity','/payouts','/fairness/commitment','/spin','/demo/deposit','/request-payout','/create-checkout-session','/webhook','/deposit','/live/payout','/api/oracle/events','/api/oracle/heartbeat','/api/admin/audit','/api/admin/sweep-rake','/api/admin/settings','/api/admin/status','/api/admin/fleet','/api/admin/fleet/enroll','/api/admin/fleet/command','/api/admin/fleet/report','/fleet/pair','/fleet/heartbeat','/api/stage/queue','/api/admin/stage/queue','/world/ws','/truth-ave/ws','/arena/ws']);
 export class Machine extends DurableObject<Env>{
  core:MachineCore;
  store:{exec:(sql:string,...a:any[])=>any[],tx:<T>(fn:()=>T)=>T};
@@ -34,6 +35,8 @@ export class Machine extends DurableObject<Env>{
   if(new URL(request.url).pathname==='/world/ws')return this.world().accept(request);
   // Truth Ave Relay live runner grid: its own socket tag, separate from the Oracle world.
   if(new URL(request.url).pathname==='/truth-ave/ws')return this.truthAve().accept(request);
+  // Killa City Arena: authoritative co-op wave server, its own socket tag.
+  if(new URL(request.url).pathname==='/arena/ws')return this.arena().accept(request);
   const response=await this.core.fetch(request);
   if(this.core.pending()&&!await this.ctx.storage.getAlarm())await this.ctx.storage.setAlarm(Date.now()+5000);
   return response;
@@ -43,9 +46,12 @@ export class Machine extends DurableObject<Env>{
  truthHub?:TruthAveHub;
  truthAve(){return this.truthHub??=new TruthAveHub(this.ctx as any,this.store);}
  isTruth(ws:WebSocket){try{return (ws as any).deserializeAttachment()?.hub==='truth'}catch{return false}}
- async webSocketMessage(ws:WebSocket,message:string|ArrayBuffer){if(this.isTruth(ws))await this.truthAve().message(ws,message);else this.world().message(ws,message);}
- async webSocketClose(ws:WebSocket){if(this.isTruth(ws))this.truthAve().close(ws);else this.world().close(ws);}
- async webSocketError(ws:WebSocket){if(this.isTruth(ws))this.truthAve().close(ws);else this.world().close(ws);}
+ arenaHub?:ArenaHub;
+ arena(){return this.arenaHub??=new ArenaHub(this.ctx as any,this.store);}
+ isArena(ws:WebSocket){try{return (ws as any).deserializeAttachment()?.hub==='arena'}catch{return false}}
+ async webSocketMessage(ws:WebSocket,message:string|ArrayBuffer){if(this.isArena(ws)){const a=this.arena();a.start();a.message(ws,message);}else if(this.isTruth(ws))await this.truthAve().message(ws,message);else this.world().message(ws,message);}
+ async webSocketClose(ws:WebSocket){if(this.isArena(ws))this.arena().close(ws);else if(this.isTruth(ws))this.truthAve().close(ws);else this.world().close(ws);}
+ async webSocketError(ws:WebSocket){if(this.isArena(ws))this.arena().close(ws);else if(this.isTruth(ws))this.truthAve().close(ws);else this.world().close(ws);}
  async alarm(){this.core.settleDue();if(this.core.pending())await this.ctx.storage.setAlarm(Date.now()+5000);}
 }
 export default {
