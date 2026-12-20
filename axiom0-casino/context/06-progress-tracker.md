@@ -261,3 +261,9 @@ Unit 03 per Howard's spec; it stays a recorded guardrail in
 - /game-rules is public (rules, paytables, reel strips, exact math, rules hashes). /rtp (alias /trust): public "Every RTP, exactly" page built live from /game-rules + Oracle Classic 93.74%.
 - Doors: Blueback Royale first in the hallway arcade; lobby hero "Play Blueback Royale · RTP 97.50%"; "Every RTP, exactly" links. stage.js: royale in the stage switcher; sync no longer throws on options it lacks.
 - Tests: root 20 (royale exact math, strips, spin/HTTP loop, settings migration once); release 49; SaaS 5; AXIOM0 44/45 (pre-existing #35).
+
+## 2026-12-20 — Phase 1 #6: server-enforced responsible play; prize-reserve funding per game
+- play_guard (per account, server-side): daily net practice-loss cap (default 5,000; 100–50,000; lowering immediate, raising after 24 h cool-off), reality check every 30 min of play (spins refused with 428 until the player reviews the session: POST /reality-check), spin-rate cap 60/min (limits table). GET/POST /limits. Counters reset at midnight UTC.
+- Cabinet: "Limits" in the top deck + footer; play-limits dialog shows today's played/returned/net, cap and pending raise; reality-check "Keep playing" / "Take a break".
+- Found and fixed: the prize reserve took 91% of every wager (8% operations, 1% progressive) for every game, so any game paying back more than 91% drained it — Classic 777 (92.82% base) slowly, Royale (97.50%) fast; once drained, every machine refuses wagers. OPERATIONAL_RATES per game: classic 6, single 8, five 8, royale 1 — the prize reserve now takes in more than each game pays on average (test). Published on /rtp ("where each credit goes") and in /game-rules.
+- Tests: root 21; release 49; SaaS 5; AXIOM0 44/45 (pre-existing #35); demo SINGS/SILENT.

@@ -14,7 +14,7 @@
       const big = el('div', 'rtp'); big.append(el('b', null, (math.rtp * 100).toFixed(2) + '%'), el('small', null, 'exact RTP'));
       head.append(t, big); card.append(head);
       const facts = el('dl', 'facts');
-      for (const [k, v] of [['Exact fraction', `${BigInt(math.numerator).toLocaleString()} ÷ ${BigInt(math.denominator).toLocaleString()} credits per credit-cycle`], ['Hit rate (any win)', (math.lineHitRate * 100).toFixed(2) + '% of lines'], ['Outcomes enumerated', BigInt(math.denominator).toLocaleString() + ' weighted'], ['Rules hash (on your receipts)', d.rulesHashes[id]]]) { facts.append(el('dt', null, k), el('dd', k.startsWith('Rules') ? 'mono' : null, v)); }
+      for (const [k, v] of [['Exact fraction', `${BigInt(math.numerator).toLocaleString()} ÷ ${BigInt(math.denominator).toLocaleString()} credits per credit-cycle`], ['Hit rate (any win)', (math.lineHitRate * 100).toFixed(2) + '% of lines'], ['Outcomes enumerated', BigInt(math.denominator).toLocaleString() + ' weighted'], ['Where each credit goes', d.operationalRates ? `${(math.rtp * 100).toFixed(2)} back to players on average · ${d.progressiveRate} to the progressive pool · ${d.operationalRates[id]} to operations` : '—'], ['Rules hash (on your receipts)', d.rulesHashes[id]]]) { facts.append(el('dt', null, k), el('dd', k.startsWith('Rules') ? 'mono' : null, v)); }
       card.append(facts);
       const tab = el('table', 'pay'); const hr = el('tr'); hr.append(el('th', null, 'Symbol'), el('th', null, 'Stops per reel'), el('th', null, '3 in a row'), ...(rules.cols > 3 ? [el('th', null, '4'), el('th', null, '5')] : []));
       tab.append(hr);
