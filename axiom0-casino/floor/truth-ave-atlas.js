@@ -41,6 +41,8 @@ export const ARTERIALS = [
 
 const TRUTH = { lat1: 39.1025, lat2: 39.1065, lon: -94.5532, width: 10 };
 export const RAIL = { z: -712, x0: -1400, x1: 1800 }; // freight line under the Cliff Drive bluffs
+// Curbside cars you can steal near the mission route: [x, z, yaw] in local metres.
+export const PARKED_SPOTS = [[276, -142, 0], [16, 22, 0], [-14, 860, Math.PI], [70, 1722.5, Math.PI / 2], [446, 1270, 0], [212, 498, Math.PI / 2]];
 export const OVERPASS_HOSTS = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter'];
 
 /** Merges many small geometries into one mesh per material (few draw calls on a Pi 5). */
@@ -165,6 +167,7 @@ export class KCMOStreetAtlasEngine {
     const t1 = this.latLonToMeters(TRUTH.lat1, TRUTH.lon), t2 = this.latLonToMeters(TRUTH.lat2, TRUTH.lon);
     this.keepClear.push({ minX: t1.x - 12, maxX: t1.x + 12, minZ: Math.min(t1.z, t2.z) - 14, maxZ: Math.max(t1.z, t2.z) + 14 });
     this.keepClear.push({ minX: RAIL.x0, maxX: RAIL.x1, minZ: RAIL.z - 9, maxZ: RAIL.z + 9 });
+    for (const [x, z] of PARKED_SPOTS) this.keepClear.push({ x, z, r: 6 });
 
     this._buildTerrainBase();
     onProgress('Paving Independence Ave, The Paseo, Prospect, Truman Rd, 18th St and Cliff Drive…');

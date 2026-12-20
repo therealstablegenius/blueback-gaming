@@ -19,20 +19,26 @@ export const AXIOM_ARMORY_CATALOG = Object.freeze([
   {
     id: 'axiom_pdw_762', category: 'WEAPON', key: '1', name: 'AXIOM-762 PDW (Suppressed Short-Barrel)', costAFK: 280,
     desc: 'Compact 7.62x39mm tactical carbine with silent captured buffer. Fires subsonic heavy slugs that stagger Howard by 3.5m on torso hits without alerting rival Syndicate crews.',
-    ballistics: { muzzleVelMps: 315.0, fireRateRpm: 650, magCapacity: 30, recoilPitchRad: 0.022, recoilYawRad: 0.008, howardKnockbackM: 3.5, howardStunSec: 0.65, kelvinTracer: 3200 },
+    ballistics: { muzzleVelMps: 315.0, fireRateRpm: 650, magCapacity: 30, recoilPitchRad: 0.022, recoilYawRad: 0.008, howardKnockbackM: 3.5, howardStunSec: 0.65, kelvinTracer: 3200, damage: 34 },
     pbrSpec: { metalness: 0.88, roughness: 0.24, emissiveHex: 0xffb74d },
   },
   {
     id: 'paseo_arc_railgun', category: 'WEAPON', key: '2', name: 'PASEO-9K Electromagnetic Coil Lance', costAFK: 450,
     desc: 'Hyper-velocity Mach-4 rail lance powered by Unit 04 capacitor cells. Pierces brick cover on Prospect Ave and strips Howard’s 11500K singularity shield for 4.5 seconds.',
-    ballistics: { muzzleVelMps: 1360.0, fireRateRpm: 75, magCapacity: 6, recoilPitchRad: 0.068, recoilYawRad: 0.014, howardKnockbackM: 9.0, howardStunSec: 4.5, kelvinTracer: 11500, pierce: true, stripsShield: 4.5 },
+    ballistics: { muzzleVelMps: 1360.0, fireRateRpm: 75, magCapacity: 6, recoilPitchRad: 0.068, recoilYawRad: 0.014, howardKnockbackM: 9.0, howardStunSec: 4.5, kelvinTracer: 11500, pierce: true, stripsShield: 4.5, damage: 140 },
     pbrSpec: { metalness: 0.92, roughness: 0.14, emissiveHex: 0xd8b4fe },
   },
   {
     id: 'independence_scatter_12', category: 'WEAPON', key: '3', name: 'INDEPENDENCE-12 Inertia Breacher', costAFK: 220,
     desc: 'Semi-auto 12-gauge inertia shotgun loaded with magnesium-tungsten flechettes. Devastating close-quarters stopping power in narrow alleys and Truth Ave chokepoints.',
-    ballistics: { muzzleVelMps: 420.0, fireRateRpm: 210, magCapacity: 8, pellets: 8, spreadRad: 0.055, recoilPitchRad: 0.055, recoilYawRad: 0.018, howardKnockbackM: 6.2, howardStunSec: 1.8, kelvinTracer: 6800 },
+    ballistics: { muzzleVelMps: 420.0, fireRateRpm: 210, magCapacity: 8, pellets: 8, spreadRad: 0.055, recoilPitchRad: 0.055, recoilYawRad: 0.018, howardKnockbackM: 6.2, howardStunSec: 1.8, kelvinTracer: 6800, damage: 16 },
     pbrSpec: { metalness: 0.82, roughness: 0.30, emissiveHex: 0x38e8ff },
+  },
+  {
+    id: 'kc9_sidearm', category: 'WEAPON', key: '4', name: 'KC-9 Sidearm', costAFK: 90,
+    desc: 'Compact 9mm service pistol. Cheap, quick, reliable — the first gun most runners carry. 15-round magazine.',
+    ballistics: { muzzleVelMps: 360.0, fireRateRpm: 400, magCapacity: 15, recoilPitchRad: 0.03, recoilYawRad: 0.01, howardKnockbackM: 1.6, howardStunSec: 0.35, kelvinTracer: 3200, damage: 26 },
+    pbrSpec: { metalness: 0.85, roughness: 0.28, emissiveHex: 0xffd27a },
   },
   // --- CATEGORY 2: TACTICAL FIELD TOOLS & BREACHING GEAR ---
   {
@@ -61,6 +67,21 @@ export const AXIOM_ARMORY_CATALOG = Object.freeze([
     desc: 'Drops relay reactor temperature from 11500K Singularity down to 3200K Idle during Task 7, cutting hold time in half.',
     effect: { hashSpeedMult: 2.0 }, pbrSpec: { metalness: 0.80, roughness: 0.22, emissiveHex: 0x38e8ff },
   },
+  {
+    id: 'ammo_bundle', category: 'SUPPLY', consumable: true, name: 'Ammo Bundle', costAFK: 60,
+    desc: 'Two spare magazines for every gun you own (Coil Lance: six capacitor rounds). Crates on the street and downed Syndicate shooters drop more.',
+    effect: { mags: 2 }, pbrSpec: { metalness: 0.6, roughness: 0.4, emissiveHex: 0x16a34a },
+  },
+  {
+    id: 'kevlar_vest', category: 'SUPPLY', consumable: true, name: 'Paseo Kevlar Vest', costAFK: 160,
+    desc: 'Body armour: soaks 60% of incoming Syndicate fire until it wears through (100 armour). Buy again to refill.',
+    effect: { armor: 100 }, pbrSpec: { metalness: 0.2, roughness: 0.8, emissiveHex: 0x4f6a8a },
+  },
+  {
+    id: 'field_medkit', category: 'SUPPLY', consumable: true, name: 'Field Medkit', costAFK: 45,
+    desc: 'Patches you up for +50 health (Tasha, a paramedic, gets +75). Press H to use. Stackable.',
+    effect: { heal: 50 }, pbrSpec: { metalness: 0.3, roughness: 0.6, emissiveHex: 0xd94040 },
+  },
 ]);
 
 export const SHIELD_KNOCKBACK = 0.15, SHIELD_STUN = 0.3;
@@ -78,6 +99,7 @@ export class AxiomArmorySystem {
   constructor(scene, camera) {
     this.scene = scene; this.camera = camera;
     this.equippedWeapon = null; this.ammoInMag = 0; this.fireCooldown = 0; this.reloadTimer = 0;
+    this.reserve = null; // { weaponId: rounds } — limited ammo; null means unlimited (tests)
     this.cloakTimer = 0; this.cloakCooldown = 0;
     this.recoilOffsetZ = 0; this.swayTime = 0;
     this.maxProjectiles = 512;
@@ -93,8 +115,12 @@ export class AxiomArmorySystem {
     this.muzzleFlash.position.set(0.24, -0.16, -0.85); this.viewModel.add(this.muzzleFlash);
     this._v = new THREE.Vector3(); this._near = [];
   }
+  take(id, n) { if (!this.reserve) return n; const have = this.reserve[id] || 0, t = Math.min(n, have); this.reserve[id] = have - t; return t; }
+  rounds(id) { return this.reserve ? (this.reserve[id] || 0) : Infinity; }
   equipWeapon(spec) {
-    this.equippedWeapon = spec; this.ammoInMag = spec ? spec.ballistics.magCapacity : 0; this.reloadTimer = 0;
+    const prev = this.equippedWeapon;
+    if (prev && this.reserve && this.ammoInMag > 0 && this.reloadTimer <= 0) this.reserve[prev.id] = (this.reserve[prev.id] || 0) + this.ammoInMag;
+    this.equippedWeapon = spec; this.ammoInMag = spec ? this.take(spec.id, spec.ballistics.magCapacity) : 0; this.reloadTimer = 0;
     while (this.viewModel.children.length > 1) this.viewModel.remove(this.viewModel.children[1]);
     if (!spec) return;
     const body = new THREE.MeshStandardMaterial({ color: 0x141822, metalness: spec.pbrSpec.metalness, roughness: spec.pbrSpec.roughness });
@@ -111,15 +137,15 @@ export class AxiomArmorySystem {
     this.viewModel.add(gun);
     this.muzzleFlash.color.setHex(spec.pbrSpec.emissiveHex);
   }
-  reload() { if (this.equippedWeapon && this.reloadTimer <= 0 && this.ammoInMag < this.equippedWeapon.ballistics.magCapacity) this.reloadTimer = 1.4; }
+  reload() { const w = this.equippedWeapon; if (w && this.reloadTimer <= 0 && this.ammoInMag < w.ballistics.magCapacity && this.rounds(w.id) > 0) this.reloadTimer = 1.4; }
   /** core: AxiomHyperGeodesicCore (recoil writes yaw/pitch back to the caller via return) */
   fire() {
     const w = this.equippedWeapon;
     if (!w || this.fireCooldown > 0 || this.reloadTimer > 0) return null;
-    if (this.ammoInMag <= 0) { this.reload(); return null; }
+    if (this.ammoInMag <= 0) { this.reload(); return this.rounds(w.id) > 0 ? null : { dry: true }; }
     const b = w.ballistics;
     this.fireCooldown = 60 / b.fireRateRpm; this.ammoInMag--;
-    if (this.ammoInMag === 0) this.reloadTimer = 1.4; // tactical auto-reload
+    if (this.ammoInMag === 0 && this.rounds(w.id) > 0) this.reloadTimer = 1.4; // tactical auto-reload
     this.recoilOffsetZ = 0.085; this.muzzleFlash.intensity = 18;
     const forward = new THREE.Vector3(0, 0, -1).applyQuaternion(this.camera.quaternion);
     const origin = this.camera.position.clone().addScaledVector(forward, 0.8);
@@ -128,7 +154,7 @@ export class AxiomArmorySystem {
       const dir = forward.clone();
       if (b.spreadRad) { dir.x += (Math.random() - 0.5) * b.spreadRad; dir.y += (Math.random() - 0.5) * b.spreadRad; dir.z += (Math.random() - 0.5) * b.spreadRad; dir.normalize(); }
       p.active = true; p.pos.copy(origin); p.prev.copy(origin); p.vel.copy(dir).multiplyScalar(b.muzzleVelMps);
-      p.life = 1.6; p.knockback = b.howardKnockbackM; p.stunSec = b.howardStunSec; p.strips = b.stripsShield || 0; p.pierce = !!b.pierce;
+      p.life = 1.6; p.knockback = b.howardKnockbackM; p.stunSec = b.howardStunSec; p.strips = b.stripsShield || 0; p.pierce = !!b.pierce; p.damage = b.damage || 20;
       p.mesh.material.color.setHex(w.pbrSpec.emissiveHex); p.mesh.position.copy(origin); p.mesh.lookAt(this._v.copy(origin).add(dir)); p.mesh.visible = true;
     }
     return { pitch: b.recoilPitchRad, yaw: (Math.random() - 0.5) * b.recoilYawRad };
@@ -138,10 +164,11 @@ export class AxiomArmorySystem {
     this.cloakTimer = item.effect.cloakDurationSec; this.cloakCooldown = item.effect.cooldownSec; return true;
   }
   get cloaked() { return this.cloakTimer > 0; }
-  /** Steps rounds; returns hits [{target:'howard'|'sentinel', index, knockbackM, stunSec, strips, dir}] */
-  update(dt, speedMps, howard, spatialIndex, sentinels = []) {
+  /** Steps rounds; returns hits [{target:'howard'|'person', index, damage, knockbackM, stunSec, strips, dir}].
+   *  targets: [{x, z, alive}] — Sentinels and Syndicate crews (pedestrians are never targets). */
+  update(dt, speedMps, howard, spatialIndex, targets = []) {
     this.fireCooldown = Math.max(0, this.fireCooldown - dt);
-    if (this.reloadTimer > 0) { this.reloadTimer -= dt; if (this.reloadTimer <= 0 && this.equippedWeapon) this.ammoInMag = this.equippedWeapon.ballistics.magCapacity; }
+    if (this.reloadTimer > 0) { this.reloadTimer -= dt; const w = this.equippedWeapon; if (this.reloadTimer <= 0 && w) this.ammoInMag += this.take(w.id, w.ballistics.magCapacity - this.ammoInMag); }
     this.cloakTimer = Math.max(0, this.cloakTimer - dt); this.cloakCooldown = Math.max(0, this.cloakCooldown - dt);
     this.muzzleFlash.intensity = Math.max(0, this.muzzleFlash.intensity - 140 * dt);
     this.recoilOffsetZ += (0 - this.recoilOffsetZ) * Math.min(1, 16 * dt);
@@ -170,9 +197,9 @@ export class AxiomArmorySystem {
           continue;
         }
       }
-      for (let i = 0; i < sentinels.length; i++) {
-        const s = sentinels[i];
-        if (segmentHitsCylinder(p.prev, p.pos, s.x, s.z, 0.6, 0, 2) !== null) { p.active = false; p.mesh.visible = false; hits.push({ target: 'sentinel', index: i, stunSec: 2 }); break; }
+      for (let i = 0; i < targets.length; i++) {
+        const s = targets[i]; if (s.alive === false) continue;
+        if (segmentHitsCylinder(p.prev, p.pos, s.x, s.z, 0.6, 0, 2) !== null) { p.active = false; p.mesh.visible = false; hits.push({ target: 'person', index: i, damage: p.damage, stunSec: 2 }); break; }
       }
     }
     return hits;

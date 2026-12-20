@@ -21,6 +21,8 @@ import { KCMOStreetAtlasEngine, WINDOW_LIGHTS } from './truth-ave-atlas.js';
 import { CityLook, createAsphaltTextures } from './truth-ave-realism.js';
 import { CityTraffic } from './truth-ave-traffic.js';
 import { CarRadio, DEFAULT_CAR_RADIO } from './truth-ave-radio.js';
+import { StreetCombat } from './truth-ave-combat.js';
+import { VehicleSystem } from './truth-ave-vehicle.js';
 import { RUNNERS, buildRunner, buildHoward, buildSentinel, animateHuman, tickHoward } from './truth-ave-humans.js';
 import { AxiomAudioSystem, SCENE_SCRIPTS, TAUNTS } from './truth-ave-audio.js';
 import { AXIOM_ARMORY_CATALOG, AxiomArmorySystem, SHIELD_KNOCKBACK, SHIELD_STUN } from './truth-ave-armory.js';
@@ -59,7 +61,7 @@ export const STORE_CATALOG = [
 
 const SAVE_KEY = 'bb-truth-ave-v1';
 function loadSave() {
-  const base = { afk: 250, soul: 'free', owned: {}, jammers: 0, runs: 0, escapes: 0, freeEscapes: 0, best: 0, callsign: '', armory: { owned: [], thumper: 0, syringe: 0, coolant: 0, equipped: null } };
+  const base = { afk: 250, soul: 'free', owned: {}, jammers: 0, runs: 0, escapes: 0, freeEscapes: 0, best: 0, callsign: '', armory: { owned: [], thumper: 0, syringe: 0, coolant: 0, equipped: null, ammo: {}, armor: 0, medkits: 0 } };
   try { const v = { ...base, ...JSON.parse(localStorage.getItem(SAVE_KEY) || '{}') }; v.armory = { ...base.armory, ...(v.armory || {}) }; return v; } catch { return base; }
 }
 const save = loadSave();
@@ -104,6 +106,7 @@ const singularity = new THREE.PointLight(0xd8b4fe, 0, 260, 1.2); scene.add(singu
 const audio = new AxiomAudioSystem();
 const atlas = new KCMOStreetAtlasEngine(scene, { low: LOW });
 const armory = new AxiomArmorySystem(scene, camera);
+armory.reserve = (save.armory.ammo ||= {});
 let toastTimer = 0;
 function toast(text) { const el = $('event-toast'); el.textContent = text; el.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { el.hidden = true; }, 4200); }
 const net = new AxiomNetClient(scene, {
@@ -139,8 +142,10 @@ const state = {
   t7Plugged: false, tunerOpen: false, tunerFreq: 88.0, tunerTarget: 99.1, invariants: 0,
   decoys: 0, anchorUsed: false, runTime: 0, lastTaunt: -99, lastZone: '', shatterCd: 0,
   boundStart: false, manifest: '', log: [], earned: 0, shieldUsed: false, coolantActive: false, firing: false, ePrev: false, mode: 'runner', huntLeft: 0, huntSouls: 0, dashCd: 0, ledgerStats: null,
+  health: 100, lastHurt: -99, downed: false, vPrev: false, camSwing: 0, stallNoted: false,
 };
-let transit = null, clipPlayer = null, traffic = null;
+let transit = null, clipPlayer = null, traffic = null, combat = null, vehicles = null;
+const MAGS = { axiom_pdw_762: 30, paseo_arc_railgun: 6, independence_scatter_12: 8, kc9_sidearm: 15 };
 const radio = new CarRadio(document.getElementById('car-radio'));
 const clip = new ClipRecorder();
 const howard = {
@@ -261,7 +266,9 @@ window.addEventListener('keydown', (e) => {
   if (e.code === 'KeyR') armory.reload();
   if (e.code === 'KeyX') useCloak();
   if (e.code === 'KeyT') throwThumper();
-  if (e.code === 'Digit1' || e.code === 'Digit2' || e.code === 'Digit3') equipByKey(e.code.slice(-1));
+  if (e.code === 'Digit1' || e.code === 'Digit2' || e.code === 'Digit3' || e.code === 'Digit4') equipByKey(e.code.slice(-1));
+  if (e.code === 'KeyV') toggleCar();
+  if (e.code === 'KeyH') useMedkit();
   if (e.code === 'Digit0') { armory.equipWeapon(null); save.armory.equipped = null; persist(); }
   if (state.tunerOpen && (e.code === 'ArrowLeft' || e.code === 'ArrowRight')) { tune(e.code === 'ArrowLeft' ? -0.1 : 0.1); e.preventDefault(); }
 });
@@ -269,6 +276,7 @@ window.addEventListener('keyup', (e) => { keys[e.code] = false; });
 window.addEventListener('blur', () => { for (const k in keys) keys[k] = false; });
 document.addEventListener('mousemove', (e) => {
   if (document.pointerLockElement === renderer.domElement && running()) {
+    if (vehicles && vehicles.driving) { state.camSwing = Math.max(-1.2, Math.min(1.2, (state.camSwing || 0) - e.movementX * 0.003)); return; }
     yaw -= e.movementX * 0.0022;
     pitch = Math.max(-1.35, Math.min(1.35, pitch - e.movementY * 0.0022));
   }
@@ -320,6 +328,8 @@ function setupTouch() {
       else if (t === 'fire') state.firing = true;
       else if (t === 'cloak') useCloak();
       else if (t === 'thumper') throwThumper();
+      else if (t === 'car') toggleCar();
+      else if (t === 'med') useMedkit();
     });
     const up = () => { if (t === 'interact') touchInput.interact = false; if (t === 'grapple') touchInput.grapple = false; if (t === 'slide') keys.KeyC = false; if (t === 'fire') state.firing = false; };
     b.addEventListener('pointerup', up); b.addEventListener('pointercancel', up); b.addEventListener('pointerleave', up);
@@ -427,11 +437,57 @@ function buyArmory(item) {
   if (save.afk < item.costAFK || (!item.consumable && A.owned.includes(item.id))) return;
   save.afk -= item.costAFK;
   if (!item.consumable) A.owned.push(item.id);
-  if (item.category === 'WEAPON') equipWeapon(item.id);
+  if (item.category === 'WEAPON') { A.ammo[item.id] = (A.ammo[item.id] || 0) + MAGS[item.id] * 2; equipWeapon(item.id); }
   if (item.id === 'seismic_thumper_beacon') A.thumper++;
   if (item.id === 'unit04_coolant_canister') A.coolant++;
   if (item.id === 'soul_anchor_syringe') { A.syringe++; if (core) core.stamina = core.staminaMax; }
+  if (item.id === 'ammo_bundle') addAmmo(item.effect.mags);
+  if (item.id === 'kevlar_vest') A.armor = 100;
+  if (item.id === 'field_medkit') A.medkits = (A.medkits || 0) + 1;
   persist(); applyGear(); audio.chord(620); renderStoreUI(); updateHUD();
+}
+/** Give every owned gun `mags` magazines (Coil Lance: 3 rounds per "mag"). */
+function addAmmo(mags) {
+  const A = save.armory;
+  for (const id of Object.keys(MAGS)) if (A.owned.includes(id)) A.ammo[id] = (A.ammo[id] || 0) + (id === 'paseo_arc_railgun' ? 3 : MAGS[id]) * mags;
+  persist();
+}
+function useMedkit() {
+  if (!running() || !(save.armory.medkits > 0) || state.health >= 100) return;
+  save.armory.medkits--; persist();
+  state.health = Math.min(100, state.health + (state.character === 'tasha' ? 75 : 50)); audio.chord(500);
+  audio.caption(state.character === 'tasha' ? 'Tasha patches herself up like the paramedic she is. +75 health.' : 'Field medkit: +50 health.', 2500); updateHUD();
+}
+function hurt(amount) {
+  if (state.phase !== 'running' || state.mode === 'howard') return;
+  const A = save.armory;
+  if (A.armor > 0) { const soak = Math.min(A.armor, amount * 0.6); A.armor -= soak; amount -= soak; }
+  state.health -= amount; state.lastHurt = state.runTime;
+  const el = $('hurt'); el.classList.remove('on'); void el.offsetWidth; el.classList.add('on');
+  if (state.health <= 0) { state.health = 0; state.downed = true; persist(); triggerEnding('captured'); }
+}
+function toggleCar() {
+  if (!running() || !vehicles || state.mode === 'howard') return;
+  if (vehicles.driving) {
+    const spot = vehicles.exit((x, z) => !core._hitsHorizontal(x, z, core.y, core.spatialIndex.queryRadius(x, z, 4, [])));
+    core.setPosition(spot.x, spot.z); yaw = vehicles.cars.length ? yaw : yaw; document.body.classList.remove('driving');
+    armory.viewModel.visible = true; audio.thud(); return;
+  }
+  let car = vehicles.nearest(core.x, core.z);
+  if (!car && traffic) { // pull a stopped/slow car out of traffic
+    const tc = traffic.cars.find((c) => c.on && c.v < 3 && Math.hypot((c.c.minX + c.c.maxX) / 2 - core.x, (c.c.minZ + c.c.maxZ) / 2 - core.z) < 3.6);
+    if (tc) {
+      const x = (tc.c.minX + tc.c.maxX) / 2, z = (tc.c.minZ + tc.c.maxZ) / 2, l = tc.lane;
+      const cyaw = l.alongZ ? (l.dir > 0 ? 0 : Math.PI) : (l.dir > 0 ? Math.PI / 2 : -Math.PI / 2);
+      const col = new THREE.Color(); traffic.carBody.getColorAt(tc.i, col);
+      tc.on = false; tc.wait = 30; traffic.setCar(tc, null);
+      car = vehicles.add(x, z, cyaw, col.getHex());
+      audio.caption('You pulled the driver out and took the car.', 2500);
+    }
+  }
+  if (!car) { audio.caption('Get right up to a car to take it (traffic stops for you).', 2500); return; }
+  vehicles.enter(car); document.body.classList.add('driving'); state.firing = false; armory.viewModel.visible = false;
+  audio.playTone(90, 0.5, 'sawtooth', 0.08); audio.caption('DRIVING — W/S gas & brake · A/D steer · SPACE handbrake · V to get out. Tasks are done on foot.', 4000);
 }
 function equipWeapon(id) {
   const item = AXIOM_ARMORY_CATALOG.find((i) => i.id === id && i.category === 'WEAPON');
@@ -584,6 +640,7 @@ function startRun(mode = 'runner') {
     mode, huntLeft: 15 * 60, huntSouls: 0, dashCd: 0,
   });
   clip.reset();
+  state.health = 100; state.downed = false; state.lastHurt = -99; combat?.reset();
   Object.assign(howard, { active: false, stun: 0, divert: null, divertT: 0, phaseCd: 0, dist: Infinity, wakeAt: Infinity, kelvin: 3200, shieldOff: 0, lastKnown: null });
   const cs = ($('runner-name').value || '').trim();
   if (/^[\p{L}\p{N} ._'-]{2,20}$/u.test(cs)) { save.callsign = cs; }
@@ -620,6 +677,7 @@ function resetToIntro() {
   thumpers.forEach((t) => scene.remove(t.mesh)); thumpers.length = 0; state.firing = false; document.body.classList.remove('cloaked', 'as-howard');
   if (state.mode === 'howard') net.disconnect();
   state.mode = 'runner'; if (clipPlayer) clipPlayer = null;
+  if (vehicles?.driving) vehicles.exit(() => true); document.body.classList.remove('driving'); armory.viewModel.visible = true; combat?.reset();
   state.phase = 'intro'; state.paused = false; document.body.dataset.phase = 'intro';
   lineup.visible = true;
   $('ending-screen').classList.add('hidden'); $('hud').hidden = true; $('center-ui').hidden = true; $('tuner').hidden = true; $('touch').hidden = true;
@@ -759,6 +817,8 @@ async function completeTask() {
     audio.caption('SIGNAL BOUNCE: Howard\'s proximity lock scrambled.', 4000);
   }
   if (t.id === 4) audio.caption('CORE COOLED: 6800K SPIN → 3200K.', 4000);
+  if (combat && (t.id === 2 || t.id === 4 || t.id === 6)) { const p = wpPos(i); combat.dropPickup(p.x + 2, p.z + 2, 'ammo'); }
+  if (t.id === 3) setTimeout(() => audio.caption('Long run to The Paseo fountain — steal a car (V). Traffic stops for you.', 5000), 4000);
   if (t.id === 7) { ring.visible = false; singularity.intensity = 25; }
   if (t.id === 8) {
     state.manifest = await sha256Hex(JSON.stringify({ runner: state.character, log: state.log, chain: core.stateChainHash }));
@@ -1049,7 +1109,7 @@ async function triggerEnding(type) {
     title.textContent = `${state.huntSouls} SOUL${state.huntSouls === 1 ? '' : 'S'} TAKEN`; script = SCENE_SCRIPTS.huntEnd;
     document.body.classList.remove('as-howard');
   } else {
-    tag.textContent = 'CAPTURED BY HOWARD // LEDGER SEALED'; tag.className = 'mono danger';
+    tag.textContent = state.downed ? 'DOWNED BY THE SYNDICATE // HOWARD COLLECTED YOUR SOUL' : 'CAPTURED BY HOWARD // LEDGER SEALED'; tag.className = 'mono danger';
     title.textContent = 'YOU BELONG TO HOWARD FOREVER'; script = SCENE_SCRIPTS.captured;
     setSoul('bound'); flash(1); net.event('claimed', 0, state.capturedBy || undefined);
   }
@@ -1096,7 +1156,8 @@ function updateHUD() {
   $('hud-items').textContent = `DECOY BEACONS ${state.decoys} [F] · JAMMERS ${save.jammers} [G]`;
   $('hud-frags').textContent = `${state.fragments}/3`;
   const A = save.armory, w = armory.equippedWeapon;
-  const parts = [w ? `${w.name.split(' (')[0]} ${armory.reloadTimer > 0 ? 'RELOADING' : armory.ammoInMag + '/' + w.ballistics.magCapacity}` : 'UNARMED'];
+  const parts = [w ? `${w.name.split(' (')[0]} ${armory.reloadTimer > 0 ? 'RELOADING' : armory.ammoInMag + '/' + w.ballistics.magCapacity} · RESERVE ${armory.rounds(w.id)}` : 'UNARMED'];
+  if (A.medkits) parts.push(`MEDKITS ${A.medkits} [H]`);
   if (A.owned.includes('kerr_phase_cloak')) parts.push(armory.cloaked ? 'CLOAKED' : armory.cloakCooldown > 0 ? `CLOAK ${Math.ceil(armory.cloakCooldown)}s` : 'CLOAK READY [X]');
   if (A.thumper) parts.push(`THUMPERS ${A.thumper} [T]`);
   if (A.syringe) parts.push(`SOUL-SHIELD ${A.syringe}`);
@@ -1187,9 +1248,9 @@ function animate() {
   if (traffic && !(state.phase === 'running' && state.paused)) {
     const live = state.phase === 'running' && core;
     const px = live ? core.x : camera.position.x, pz = live ? core.z : camera.position.z;
-    const threat = state.mode === 'howard' && live ? { x: core.x, z: core.z } : howard.active ? { x: howard.x, z: howard.z } : null;
+    const threat = state.mode === 'howard' && live ? { x: core.x, z: core.z } : combat && combat.gunfireNear() && live ? { x: core.x, z: core.z } : (vehicles && vehicles.driving && Math.abs(vehicles.driving.v) > 6) ? { x: vehicles.driving.x, z: vehicles.driving.z } : howard.active ? { x: howard.x, z: howard.z } : null;
     const near = traffic.update(dt, px, pz, threat);
-    if (live) core.dynamic = transit ? transit.colliders.concat(near) : near;
+    if (live) core.dynamic = (transit ? transit.colliders.concat(near) : near).concat(vehicles ? vehicles.colliders() : []);
     radio.update(dt, traffic.nearestRadio(px, pz), audio.muted || state.paused || state.phase !== 'running');
     $('car-radio').classList.toggle('on', !!radio.frame && radio.vol > 4);
   }
@@ -1210,7 +1271,17 @@ function animate() {
     core.yaw = yaw; core.pitch = pitch;
     const forward = touchInput.active ? touchInput.y : (keys.KeyW ? 1 : 0) - (keys.KeyS ? 1 : 0);
     const right = touchInput.active ? touchInput.x : (keys.KeyD ? 1 : 0) - (keys.KeyA ? 1 : 0);
-    const tel = core.step(dt, {
+    const driving = vehicles && vehicles.driving;
+    if (driving) {
+      const T = atlas.truthAve, extra = T.open ? [{ minX: T.x - 5.6, maxX: T.x + 5.6, minZ: T.northZ - 2, maxZ: T.southZ + 2, maxY: 8 }] : [];
+      vehicles.drive(dt, { throttle: forward, steer: right, handbrake: !!keys.Space }, core.spatialIndex, (traffic ? traffic.colliders : []).concat(transit ? transit.colliders : [], extra), Math.min(howard.active ? howard.dist : Infinity, state.liveHoward ? state.liveHoward.d : Infinity));
+      if (vehicles.lastImpact > 12) { hurt(Math.min(30, (vehicles.lastImpact - 12) * 2)); audio.thud(); }
+      vehicles.lastImpact = 0;
+      if (vehicles.stall > 0 && !state.stallNoted) { state.stallNoted = true; audio.caption("HOWARD'S 11500K FIELD KILLED YOUR ENGINE — get out and run (V).", 3500); }
+      if (vehicles.stall <= 0) state.stallNoted = false;
+      core.setPosition(driving.x, driving.z);
+    }
+    const tel = driving ? core.getHyperTelemetry() : core.step(dt, {
       forward, right,
       sprint: !!(keys.ShiftLeft || keys.ShiftRight) || touchInput.sprint,
       jumpPressed: jumpEdge, jumpHeld: !!keys.Space,
@@ -1221,9 +1292,19 @@ function animate() {
     // Hard landing off Cliff Drive ledges: a stumble dip.
     if (core.lastLanding > 0) { state.stumble = Math.min(0.35, core.lastLanding * 0.02); core.lastLanding = 0; audio.thud(); }
     state.stumble = Math.max(0, (state.stumble || 0) - dt * 1.2);
-    camera.position.set(pose.x, pose.y - state.stumble, pose.z);
-    camera.rotation.set(pose.pitch - state.stumble * 0.5, pose.yaw, pose.roll);
-    if (Math.abs(camera.fov - pose.fov) > 0.05) { camera.fov += (pose.fov - camera.fov) * Math.min(1, dt * 6); camera.updateProjectionMatrix(); }
+    if (driving) { // chase camera behind the stolen car (mouse swings it around)
+      const look = driving.yaw + Math.PI + (yaw - Math.round(yaw / (Math.PI * 2)) * Math.PI * 2) * 0;
+      const ang = driving.yaw + Math.PI + state.camSwing, dist = 7 + Math.abs(driving.v) * 0.08;
+      const tx = driving.x + Math.sin(ang) * dist, tz = driving.z + Math.cos(ang) * dist;
+      camera.position.lerp(new THREE.Vector3(tx, 2.9 + Math.abs(driving.v) * 0.02, tz), Math.min(1, dt * 6));
+      camera.lookAt(driving.x + Math.sin(driving.yaw) * 4, 1.2, driving.z + Math.cos(driving.yaw) * 4);
+      void look;
+      const f = 70 + Math.min(14, Math.abs(driving.v) * 0.4); if (Math.abs(camera.fov - f) > 0.05) { camera.fov += (f - camera.fov) * Math.min(1, dt * 4); camera.updateProjectionMatrix(); }
+    } else {
+      camera.position.set(pose.x, pose.y - state.stumble, pose.z);
+      camera.rotation.set(pose.pitch - state.stumble * 0.5, pose.yaw, pose.roll);
+      if (Math.abs(camera.fov - pose.fov) > 0.05) { camera.fov += (pose.fov - camera.fov) * Math.min(1, dt * 6); camera.updateProjectionMatrix(); }
+    }
     lantern.position.set(pose.x, pose.y + 2.5, pose.z);
 
     clip.push(dt, { x: core.x, y: core.y, z: core.z, yaw, sp: tel.biometrics.speedMps, st: tel.biometrics.stamina / tel.biometrics.staminaMax * 100, tt: tel.biometrics.soulTether,
@@ -1241,16 +1322,36 @@ function animate() {
     updateHoward(dt, pose);
     if (state.phase !== 'running') { draw(); return; }
     updateSentinels(dt); updateRivals(dt); updateDecoyPickups(dt);
-    updateTasks(dt, pose);
+    if (driving) {
+      $('prompt').hidden = true; $('progress').hidden = true;
+      const t = TASKS[state.taskIndex];
+      if (t && Math.hypot(core.x - wpPos(state.taskIndex).x, core.z - wpPos(state.taskIndex).z) < 25) { $('prompt').hidden = false; $('prompt').textContent = 'GET OUT [V] — TASKS ARE DONE ON FOOT'; }
+    } else updateTasks(dt, pose);
     updateTruthAve(dt, pose);
     if (state.phase !== 'running') { draw(); return; }
 
-    // Armory: fire, ballistics, hits on Howard and sentinels
-    if (state.firing && armory.equippedWeapon) {
-      const kick = armory.fire();
-      if (kick) { pitch = Math.min(1.35, pitch + kick.pitch); yaw += kick.yaw; audio.playTone(armory.equippedWeapon.id === 'paseo_arc_railgun' ? 1800 : 140, 0.08, 'sawtooth', 0.07); }
+    // Street combat: Syndicate crews, pickups, health
+    if (combat) {
+      const cr = combat.update(dt, { px: core.x, py: pose.y, pz: core.z, yaw: driving ? driving.yaw + Math.PI : yaw, speed: tel.biometrics.speedMps + (driving ? Math.abs(driving.v) : 0), inCar: !!driving,
+        los: hasLineOfSight, active: howard.active || state.taskIndex >= 2, safe: Math.hypot(core.x - wpPos(0).x, core.z - wpPos(0).z) < 60 || state.inTruth });
+      for (const dmg of cr.hits) hurt(driving ? dmg * 0.5 : dmg);
+      if (state.phase !== 'running') { draw(); return; }
+      for (const k of cr.pickups) {
+        if (k === 'ammo') { addAmmo(1); audio.playTone(700, 0.12, 'square', 0.05); toast('AMMO CRATE: +1 magazine for every gun you own.'); }
+        else if (state.health < 100) { state.health = Math.min(100, state.health + (state.character === 'tasha' ? 50 : 35)); audio.chord(500); toast('MEDKIT: health restored.'); }
+        else { save.armory.medkits = (save.armory.medkits || 0) + 1; persist(); toast('MEDKIT stowed — press H when you need it.'); }
+      }
+      if (state.runTime - state.lastHurt > 6 && state.health < 60) state.health = Math.min(60, state.health + 3 * dt);
     }
-    const hits = armory.update(dt, tel.biometrics.speedMps, howard.active ? howard.mesh : null, core.spatialIndex, sentinels);
+
+    // Armory: fire, ballistics, hits on Howard and sentinels
+    if (state.firing && armory.equippedWeapon && !driving) {
+      const kick = armory.fire();
+      if (kick && kick.dry) { state.firing = false; audio.playTone(1800, 0.03, 'square', 0.03); audio.caption('Out of ammo — grab a crate or buy an Ammo Bundle (B).', 2000); }
+      else if (kick) { pitch = Math.min(1.35, pitch + kick.pitch); yaw += kick.yaw; audio.playTone(armory.equippedWeapon.id === 'paseo_arc_railgun' ? 1800 : 140, 0.08, 'sawtooth', 0.07); }
+    }
+    const crewT = combat ? combat.targets() : [];
+    const hits = armory.update(dt, tel.biometrics.speedMps, howard.active ? howard.mesh : null, core.spatialIndex, sentinels.map((q) => ({ x: q.x, z: q.z, alive: true })).concat(crewT));
     for (const h of hits) {
       if (h.target === 'howard') {
         if (h.strips) { howard.shieldOff = h.strips; audio.shatter(); audio.caption('COIL LANCE: Howard\'s 11500K singularity shield stripped for 4.5 s.', 3000); }
@@ -1258,7 +1359,10 @@ function animate() {
         const kb = h.knockbackM * (open ? 1 : SHIELD_KNOCKBACK), st = h.stunSec * (open ? 1 : SHIELD_STUN);
         howard.x += h.dir.x * kb; howard.z += h.dir.z * kb; howard.mesh.position.set(howard.x, 0, howard.z);
         howard.stun = Math.max(howard.stun, st); audio.thud();
-      } else if (h.target === 'sentinel') sentinels[h.index].stun = Math.max(sentinels[h.index].stun, h.stunSec);
+      } else if (h.target === 'person') {
+        if (h.index < sentinels.length) sentinels[h.index].stun = Math.max(sentinels[h.index].stun, h.stunSec);
+        else if (combat && combat.damage(h.index - sentinels.length, h.damage)) { save.afk += 40; state.earned += 40; persist(); toast('Syndicate shooter down. +40 AFK — they dropped ammo.'); }
+      }
     }
     document.body.classList.toggle('cloaked', armory.cloaked);
     for (let i = thumpers.length - 1; i >= 0; i--) { thumpers[i].t -= dt; thumpers[i].mesh.rotation.y += dt * 6; if (thumpers[i].t <= 0) { scene.remove(thumpers[i].mesh); thumpers.splice(i, 1); } }
@@ -1318,6 +1422,7 @@ function animate() {
     $('stamina-val').textContent = Math.round(b.stamina / b.staminaMax * 100) + '%';
     $('howard-fill').style.width = lock + '%';
     $('howard-val').textContent = Math.round(lock) + '%';
+    $('health-fill').style.width = state.health + '%'; $('health-val').textContent = Math.round(state.health) + (save.armory.armor > 0 ? ` · ARMOR ${Math.round(save.armory.armor)}` : '');
     hudTimer -= dt;
     if (hudTimer <= 0) {
       hudTimer = 0.2;
@@ -1394,6 +1499,8 @@ async function boot() {
   buildPods(); buildDecoys(); buildSentinels(); buildLineup();
   transit = new TransitSystem(scene);
   traffic = new CityTraffic(scene, atlas.roadSegments, { low: LOW, audio });
+  combat = new StreetCombat(scene, { audio, low: LOW });
+  vehicles = new VehicleSystem(scene);
   radio.setLinks([...DEFAULT_CAR_RADIO, ...(save.radioLinks || [])]);
   $('radio-links').value = (save.radioLinks || []).join('\n');
   if (live) atlas.loadBusinesses(LOW ? 90 : 240).then((n) => { if (n) { $('osm-credit').hidden = false; toast(`${n} real Kansas City businesses on the map (OpenStreetMap).`); } }).catch(() => {});
@@ -1417,4 +1524,4 @@ boot().catch((err) => {
 });
 
 // Exposed for tests and the console.
-window.TruthAve = { get traffic() { return traffic; }, radio, cityLook, applyLight, get composer() { return composer; }, state, howard, clip, rivals, sentinels, get transit() { return transit; }, get clipPlayer() { return clipPlayer; }, TASKS, STORE_CATALOG, armory, net, AXIOM_ARMORY_CATALOG, buyArmory, equipWeapon, throwThumper, useCloak, get core() { return core; }, atlas, scene, camera, save, completeTask, triggerEnding, startRun, resetToIntro, renderer };
+window.TruthAve = { wpPos, hasLineOfSight, get combat() { return combat; }, get vehicles() { return vehicles; }, hurt, toggleCar, addAmmo, get traffic() { return traffic; }, radio, cityLook, applyLight, get composer() { return composer; }, state, howard, clip, rivals, sentinels, get transit() { return transit; }, get clipPlayer() { return clipPlayer; }, TASKS, STORE_CATALOG, armory, net, AXIOM_ARMORY_CATALOG, buyArmory, equipWeapon, throwThumper, useCloak, get core() { return core; }, atlas, scene, camera, save, completeTask, triggerEnding, startRun, resetToIntro, renderer };
