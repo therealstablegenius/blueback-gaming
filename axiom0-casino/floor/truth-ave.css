@@ -253,3 +253,9 @@ body.touch #tac-belt { bottom: auto; right: auto; left: 50%; top: 96px; transfor
 
 #dmg-arc.on { animation: hurtFlash .6s ease-out; }
 #touch button.on { background: rgba(245, 185, 66, .45); }
+
+.file-btn { position: relative; display: inline-block; cursor: pointer; } .file-btn input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+#radio-source { background: #0b1020; color: #f4f6fb; border: 1px solid #334155; border-radius: 4px; padding: 6px; }
+
+#hud-wanted { letter-spacing: 2px; } #hud-wanted.hot { color: #ff3b5c; animation: wantedFlash .5s steps(2) infinite; } #hud-wanted.cool { color: #94a3b8; }
+@keyframes wantedFlash { 0% { color: #ff1a2e; } 100% { color: #3b82f6; } }

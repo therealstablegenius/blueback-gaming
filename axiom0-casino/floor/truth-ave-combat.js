@@ -17,6 +17,8 @@ export const BOT_ARCHETYPES = Object.freeze({
   breacher: { id: 'breacher', name: 'CQB Shock Breacher', hp: 160, speed: 7.8, preferredRange: 6, fireRate: 0.85, damage: 34, accuracy: 0.11, color: 0xd97706, visorColor: 0xfbbf24, scale: 1.05, scoreValue: 200 },
   marksman: { id: 'marksman', name: 'Ghost-Line Marksman', hp: 90, speed: 3.8, preferredRange: 42, fireRate: 0.42, damage: 44, accuracy: 0.015, color: 0x7c3aed, visorColor: 0xc084fc, scale: 0.96, scoreValue: 250 },
   juggernaut: { id: 'juggernaut', name: 'Aegis Juggernaut', hp: 360, speed: 3.1, preferredRange: 12, fireRate: 2.2, damage: 16, accuracy: 0.08, color: 0x1f2937, visorColor: 0xf59e0b, scale: 1.28, scoreValue: 500 },
+  // Killa City Arena boss (KCLandmarksAndExtraction spec): spawns when a runner steps into the Truth Ave fold
+  howard_boss: { id: 'howard_boss', name: 'HOWARD, KEEPER OF THE LEDGER', hp: 1200, speed: 6.4, preferredRange: 4.5, fireRate: 1 / 1.15, damage: 22, accuracy: 0, color: 0x090d16, visorColor: 0xff0033, scale: 1.45, scoreValue: 1000, boss: true, reach: 45 },
 });
 export const CREW_HEALTH = BOT_ARCHETYPES.enforcer.hp;
 /** AfroKoin bounty for a downed shooter. */
@@ -66,12 +68,18 @@ export class StreetCombat {
     this.crew.length = 0; this.pickups.length = 0; this.tracers.length = 0; this.sparks.length = 0; this.nextCrew = 35; this.nextCrate = 20; this.t = 0; this.wave = 0;
   }
   /** One bot of an archetype at (x, z). */
-  spawnBot(type, x, z) {
+  /** build(): optional custom figure (the Arena boss uses Howard's own model — mole and all). */
+  spawnBot(type, x, z, build = null) {
     const spec = BOT_ARCHETYPES[type] || BOT_ARCHETYPES.enforcer;
-    const look = crewLook(spec), mesh = buildHuman(look), r = mesh.userData.rig;
-    const v = new THREE.Mesh(new THREE.BoxGeometry(0.17, 0.035, 0.05), new THREE.MeshBasicMaterial({ color: spec.visorColor })); v.position.set(0, 0.115 * r.s, 0.1 * r.s); r.head.add(v);
-    const gun = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.1, spec.id === 'marksman' ? 0.7 : 0.42), new THREE.MeshStandardMaterial({ color: 0x111111, metalness: 0.8, roughness: 0.3 }));
-    gun.position.set(0, -0.32 * r.s, 0.18); r.arms[0].elbow.add(gun);
+    const look = crewLook(spec), mesh = build ? build() : buildHuman(look), r = mesh.userData.rig;
+    if (build) look.height = 1.9;
+    // visor: Howard's crimson tether light sits off his face so the mole stays visible
+    const v = new THREE.Mesh(new THREE.BoxGeometry(build ? 0.05 : 0.17, 0.035, 0.05), new THREE.MeshBasicMaterial({ color: spec.visorColor }));
+    v.position.set(build ? 0.3 * r.s : 0, build ? 0.32 * r.s : 0.115 * r.s, build ? 0 : 0.1 * r.s); r.head.add(v);
+    if (!build) {
+      const gun = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.1, spec.id === 'marksman' ? 0.7 : 0.42), new THREE.MeshStandardMaterial({ color: 0x111111, metalness: 0.8, roughness: 0.3 }));
+      gun.position.set(0, -0.32 * r.s, 0.18); r.arms[0].elbow.add(gun);
+    }
     if (spec.id === 'juggernaut') { const plate = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.45, 0.3), new THREE.MeshStandardMaterial({ color: spec.color, metalness: 0.7, roughness: 0.35 })); plate.position.set(0, 1.3 * r.s, 0); mesh.add(plate); }
     mesh.scale.setScalar(spec.scale);
     const h = look.height * spec.scale;
@@ -136,6 +144,10 @@ export class StreetCombat {
     }
     return false;
   }
+  /** Server snapshot: set a puppet's health bar. */
+  setHp(c, hp, maxHp) { c.hp = hp; c.maxHp = maxHp; this._bar(c); }
+  /** Remove a bot without a death (left the snapshot). */
+  remove(c) { const i = this.crew.indexOf(c); if (i >= 0) { this.scene.remove(c.mesh); this.crew.splice(i, 1); } }
   /** EMP / stun. */
   stun(i, sec, emp = false) { const c = this.crew[i]; if (!c || c.down) return; c.stun = Math.max(c.stun, sec); if (emp) c.emp = Math.max(c.emp, sec); }
   /** Recon dart / thermal: show the mark through walls for `sec`. */
@@ -165,11 +177,18 @@ export class StreetCombat {
       const c = this.crew[i], spec = c.spec;
       if (c.down) { c.down -= dt; if (c.down <= 0) { this.scene.remove(c.mesh); this.crew.splice(i, 1); } continue; }
       const dx = ctx.px - c.x, dz = ctx.pz - c.z, d = Math.hypot(dx, dz);
-      if (d > 240) { this.scene.remove(c.mesh); this.crew.splice(i, 1); continue; }
+      if (d > 240 && !c.puppet) { this.scene.remove(c.mesh); this.crew.splice(i, 1); continue; }
       c.stun = Math.max(0, c.stun - dt); c.emp = Math.max(0, c.emp - dt); c.marked = Math.max(0, c.marked - dt);
       c.mark.visible = c.marked > 0;
       c.visor.material.color.setHex(c.emp > 0 ? 0x00e5ff : spec.visorColor);
       c.mesh.rotation.z = c.emp > 0 ? Math.sin(this.t * 40) * 0.12 : 0;
+      if (c.puppet) { // server-owned bot (Killa City Arena co-op): glide to the replicated pose, no local AI
+        const k = Math.min(1, dt * 12), ox = c.x, oz = c.z; c.x += (c.tx - c.x) * k; c.z += (c.tz - c.z) * k;
+        c.mesh.position.set(c.x, 0, c.z); c.mesh.rotation.y = c.trot ?? Math.atan2(dx, dz);
+        animateHuman(c.mesh, dt, Math.hypot(c.x - ox, c.z - oz) / Math.max(dt, 1e-3), 0.6);
+        const rg = c.mesh.userData.rig; rg.arms[0].sh.rotation.x = -1.45; rg.arms[0].elbow.rotation.x = -0.1;
+        continue;
+      }
       if (c.emp > 0) continue; // EMP: frozen, can't shoot
       // hold preferred range + strafe (spec); slide along KC buildings
       c.strafeT -= dt; if (c.strafeT <= 0) { c.strafeDir *= -1; c.strafeT = 1.4 + Math.random() * 2.2; }
@@ -187,17 +206,20 @@ export class StreetCombat {
       animateHuman(c.mesh, dt, sp, 0.6);
       const rig = c.mesh.userData.rig; rig.arms[0].sh.rotation.x = -1.45; rig.arms[0].elbow.rotation.x = -0.1; // aim
       c.cool -= dt;
-      const reach = spec.id === 'marksman' ? 95 : 60;
+      const reach = spec.reach || (spec.id === 'marksman' ? 95 : 60);
       if (c.cool <= 0 && c.stun <= 0 && d < reach) {
         c.cool = (1 / spec.fireRate) * (0.85 + Math.random() * 0.3);
         const mx0 = c.x + Math.sin(c.mesh.rotation.y) * 0.5, mz0 = c.z + Math.cos(c.mesh.rotation.y) * 0.5, my = c.h * 0.78;
         const clear = ctx.los(mx0, my, mz0, ctx.px, ctx.py - 0.4, ctx.pz, spec.damage);
         if (!clear) { c.blockedT += 1 / spec.fireRate; continue; } // no clean shot: close in / flank
         c.blockedT = 0;
-        const hit = shotHits(d, spec.accuracy, ctx.speed, ctx.inCar) && Math.random() < 0.55 / (ctx.inCar ? 1.2 : 1);
+        const hit = spec.boss ? true : shotHits(d, spec.accuracy, ctx.speed, ctx.inCar) && Math.random() < 0.55 / (ctx.inCar ? 1.2 : 1);
         const miss = hit ? 0 : 0.8 + Math.random() * 1.5, ma = Math.random() * Math.PI * 2;
         this.tracer(mx0, my, mz0, ctx.px + Math.cos(ma) * miss, ctx.py - 0.4 + (Math.random() - 0.5) * miss, ctx.pz + Math.sin(ma) * miss, spec.visorColor);
-        this.audio?.gunshot?.(d);
+        // spatial: pan by where the shooter stands relative to where you're looking
+        const pan = ctx.yaw === undefined ? 0 : Math.max(-1, Math.min(1, ((c.x - ctx.px) * Math.cos(ctx.yaw) - (c.z - ctx.pz) * Math.sin(ctx.yaw)) / (d || 1)));
+        this.audio?.gunshot?.(d, spec.boss ? 'rail' : spec.id === 'marksman' ? 'sniper' : spec.id === 'breacher' ? 'shotgun' : 'rifle', pan);
+        if (!hit && miss < 2.4) this.audio?.whiz?.(pan);
         if (hit) out.hits.push({ damage: spec.damage, from: { x: c.x, z: c.z }, name: spec.name });
         out.shots = true; this.lastShotNear = this.t; this.shotsFired = (this.shotsFired || 0) + 1;
       }

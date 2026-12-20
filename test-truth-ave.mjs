@@ -283,3 +283,50 @@ test('PC movement (EngineFeelCore): no catapult — walk/sprint settle to target
  for (let i = 0; i < 120; i++) c.step(1 / 60, {forward: 0, right: 1, sprint: true});
  assert.ok(c.getHyperTelemetry().biometrics.speedMps < 7.8, 'strafe-sprint stays at walk speed');
 });
+
+test('Killa City Arena hub: waves, validated hits + kill credit, ledger, extraction checks, PvP armor, rate limits', async () => {
+ const A = await import('./src/arena-hub.ts');
+ const rows = new Map(); const tx = [];
+ const db = {exec(sql, ...a) {
+  if (sql.startsWith('CREATE')) return [];
+  if (sql.startsWith('INSERT INTO arena_runners')) { const [rid, handle, t] = a; const r = rows.get(rid) || {runner_id: rid, handle, afk_earned: 0, total_kills: 0, extractions: 0, highest_wave: 1}; r.handle = handle; rows.set(rid, r); return []; }
+  if (sql.startsWith('UPDATE arena_runners')) { const [afk, k, e, w, , rid] = a; const r = rows.get(rid); if (r) { r.afk_earned += afk; r.total_kills += k; r.extractions += e; r.highest_wave = Math.max(r.highest_wave, w); } return []; }
+  if (sql.startsWith('INSERT INTO arena_tx')) { tx.push(a); return []; }
+  if (sql.startsWith('SELECT') && sql.includes('WHERE runner_id')) { const r = rows.get(a[0]); return r ? [r] : []; }
+  if (sql.startsWith('SELECT')) return [...rows.values()];
+  return [];
+ }};
+ const socks = [];
+ const ctx = {acceptWebSocket() {}, getWebSockets() { return socks; }};
+ const mk = () => { const s = {att: null, sent: [], send(d) { this.sent.push(JSON.parse(d)); }, serializeAttachment(v) { this.att = structuredClone(v); }, deserializeAttachment() { return this.att; }}; socks.push(s); return s; };
+ let now = 1_000_000; let seed = 1; const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+ const hub = new A.ArenaHub(ctx, db, () => now, rand);
+ const a = mk(); hub.join(a); const b = mk(); hub.join(b);
+ assert.equal(hub.wave, 1); assert.deepEqual([...hub.bots.values()].map((x) => x.archetype), A.waveRoster(1));
+ const rid = 'ab'.repeat(12);
+ hub.message(a, JSON.stringify({type: 'AUTH_RUNNER', runnerId: rid, handle: 'Qriket', crew: 'IND'}));
+ assert.equal(a.att.name, '[IND] Qriket'); assert.ok(a.sent.some((m) => m.type === 'PROFILE_SYNC'));
+ // bots never spawn inside a building or cover block
+ for (const bot of hub.bots.values()) for (const [x, z, w, d] of A.ARENA_BLOCKS) assert.ok(!(Math.abs(bot.pos.x - x) < w / 2 && Math.abs(bot.pos.z - z) < d / 2), 'bot inside a block');
+ // damage is capped at 350 per hit; killing every bot credits the shooter and opens an intermission
+ for (const bot of [...hub.bots.values()]) for (let k = 0; k < 3; k++) { now += 30; hub.message(a, JSON.stringify({type: 'BOT_HIT', botId: bot.id, damage: 99999, isHeadshot: k === 2})); }
+ assert.equal(hub.bots.size, 0); assert.equal(a.att.kills, 3); assert.ok(hub.intermission > 0);
+ assert.equal(rows.get(rid).total_kills, 3); assert.ok(rows.get(rid).afk_earned > 0 && tx.length === 3);
+ // rate limit: 40 hits a second, then dropped
+ hub.spawnWave(2); const first = [...hub.bots.values()][0]; const hp0 = first.hp;
+ for (let k = 0; k < 60; k++) hub.message(b, JSON.stringify({type: 'BOT_HIT', botId: first.id, damage: 1}));
+ assert.equal(hp0 - first.hp, 40);
+ // extraction: needs the runner inside the fold AND enough server-seen hold time
+ hub.message(a, JSON.stringify({type: 'TRANSFORM', pos: {x: 0, y: 1.75, z: -48}}));
+ hub.message(a, JSON.stringify({type: 'EXTRACTION_COMPLETE'}));
+ assert.equal(rows.get(rid).extractions, 0, 'no instant extraction');
+ hub.message(a, JSON.stringify({type: 'EXTRACT_ENTER'})); assert.ok(hub.boss(), 'Howard rises when a runner steps into Truth Ave');
+ for (let k = 0; k < 20 * 16; k++) { now += 50; hub.tick(); }
+ hub.message(a, JSON.stringify({type: 'EXTRACTION_COMPLETE'}));
+ assert.equal(rows.get(rid).extractions, 1); assert.ok(a.sent.some((m) => m.type === 'EXTRACTED' && m.payout === A.EXTRACT.payout));
+ // PvP: armor soaks 70%, damage capped at 250
+ const before = b.att.hp; b.att.armor = 50; hub.message(a, JSON.stringify({type: 'PVP_HIT', targetId: b.att.id, damage: 10}));
+ assert.equal(before - b.att.hp, 3); assert.equal(b.att.armor, 43);
+ // walls block bot fire: a shot straight through the West warehouse is blocked
+ assert.equal(A.blocked(-45, 16, -20, 16), true); assert.equal(A.blocked(0, 40, 0, 30), false);
+});

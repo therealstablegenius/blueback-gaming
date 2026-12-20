@@ -54,7 +54,7 @@
   </div>
   <div class="mono load-status" id="load-status" role="status">Loading the KCMO street atlas…</div>
   <div class="mono controls-line">
-    CONTROLS: WASD / Arrows Move | MOUSE Look (click to lock) | SHIFT Sprint (forward) | SPACE Jump / Wall-kick | C or CTRL Crouch (while sprinting = slide) | Q or RIGHT-CLICK Grapple | E Interact/Hash/Rescue | V Steal / exit a car | H Medkit | F Decoy beacon | G Blackbody jammer | CLICK Fire | RIGHT-CLICK Aim (grapple when bare-handed) | 1–9, 0 Weapons · wheel cycles · ` holster | Y/U/I Attachments | N Gunsmith | Z cook+throw frag | K EMP | J Stim | L Barricade | M Recon dart | R Reload | X Kerr cloak | T Thumper | B AfroKoin Store | P / ESC Pause
+    CONTROLS: WASD / Arrows Move | MOUSE Look (click to lock) | SHIFT Sprint (forward) | SPACE Jump / Wall-kick | C or CTRL Crouch (while sprinting = slide) | Q or RIGHT-CLICK Grapple | E Interact/Hash/Rescue | V Steal / exit a car | H Medkit | F Decoy beacon | G Blackbody jammer | CLICK Fire | RIGHT-CLICK Aim (grapple when bare-handed) | 1–9, 0 Weapons · wheel cycles · ` holster | Y/U/I Attachments | N Gunsmith | Z cook+throw frag | K EMP | J Stim | L Barricade | M Recon dart | KCPD: carjacking, gunfire and explosions raise your wanted level — break line of sight to lose them | R Reload | X Kerr cloak | T Thumper | B AfroKoin Store | P / ESC Pause
   </div>
   <div class="mono fine">Streets, buildings and businesses: © OpenStreetMap contributors (when the live map loads). Weather: Open-Meteo.</div>
   <div class="mono fine">AfroKoin (AFK) here are Blueback demo credits — earned by running, nonredeemable, no real money. Your runner and the city stay on this device.</div>
@@ -97,6 +97,13 @@
       <label class="mono radio-label" for="radio-links">CAR RADIO — paste YouTube links (one per line); cruising cars play them as they ride by</label>
       <textarea id="radio-links" rows="3" spellcheck="false" placeholder="https://www.youtube.com/watch?v=…"></textarea>
       <button type="button" class="btn btn-secondary" id="btn-radio-save">SAVE RADIO LINKS</button>
+      <label class="mono radio-label" for="radio-source">RADIO SOURCE</label>
+      <select id="radio-source" class="mono">
+        <option value="auto">YouTube links (falls back to your files or the KC beat)</option>
+        <option value="files">My own MP3 / WAV files</option>
+        <option value="beat">Built-in KC beat</option>
+      </select>
+      <label class="btn btn-secondary file-btn">LOAD MY MP3s / WAVs<input type="file" id="radio-files" accept="audio/*" multiple></label>
       <span class="mono fine" id="radio-note"></span>
       <a class="btn btn-secondary" href="/casino-floor/#/walk">STOP · BACK TO THE ORACLE 3D</a>
     </div>
@@ -207,7 +214,7 @@
 
 <!-- COMBAT HUD (Howard's CombatHudAndArmory spec, AfroKoin as credits) -->
 <div id="combat-hud" hidden>
-  <div id="combat-top" class="mono"><span>WAVE <b id="hud-wave">0</b></span><span>ELIMS <b id="hud-kills">0</b></span><span><b id="hud-afk2">0</b> AFK</span><span>[B] ARMORY · [N] GUNSMITH</span></div>
+  <div id="combat-top" class="mono"><b id="hud-wanted"></b><span>WAVE <b id="hud-wave">0</b></span><span>ELIMS <b id="hud-kills">0</b></span><span><b id="hud-afk2">0</b> AFK</span><span>[B] ARMORY · [N] GUNSMITH</span></div>
   <div id="killfeed" class="mono" aria-live="polite"></div>
   <div id="tac-belt" class="mono"></div>
   <div id="weapon-panel" class="mono">

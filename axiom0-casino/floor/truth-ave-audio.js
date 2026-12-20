@@ -150,15 +150,81 @@ export class AxiomAudioSystem {
     g.gain.setValueAtTime(0.75, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.65);
     src.connect(f); f.connect(g); g.connect(this.master); src.start(t);
   }
-  /** Street gunfire: a short noise crack, quieter with distance (metres). */
-  gunshot(dist = 20) {
+  /* ---------- Gunfire: layered, per-weapon, spatial (procedural — no sound files) ----------
+   * crack (supersonic transient) + body (band-passed blast) + sub thump + urban slap-back echo.
+   * Distance: quieter, darker and slightly late; bearing → stereo pan. */
+  _noise() {
+    if (!this._nbuf) { const c = this.ctx, n = c.sampleRate * 1.2; this._nbuf = c.createBuffer(1, n, c.sampleRate); const d = this._nbuf.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; }
+    return this._nbuf;
+  }
+  _gunBus() {
+    if (this._bus) return this._bus;
+    const c = this.ctx, bus = c.createGain(), comp = c.createDynamicsCompressor();
+    comp.threshold.value = -14; comp.knee.value = 8; comp.ratio.value = 6; comp.attack.value = 0.002; comp.release.value = 0.12;
+    // slap-back off KC brick: two taps, low-passed, short feedback
+    const d1 = c.createDelay(1), d2 = c.createDelay(1), fb = c.createGain(), lp = c.createBiquadFilter(), wet = c.createGain();
+    d1.delayTime.value = 0.085; d2.delayTime.value = 0.23; fb.gain.value = 0.28; lp.type = 'lowpass'; lp.frequency.value = 1800; wet.gain.value = 0.32;
+    bus.connect(comp); comp.connect(this.master);
+    bus.connect(lp); lp.connect(d1); lp.connect(d2); d2.connect(fb); fb.connect(d2); d1.connect(wet); d2.connect(wet); wet.connect(comp);
+    return (this._bus = bus);
+  }
+  static GUN = {
+    pistol:   { crack: 0.5, body: 0.45, bodyHz: 1400, q: 0.9, len: 0.16, sub: 0.35, subHz: 170, tail: 0.9 },
+    rifle:    { crack: 0.7, body: 0.6, bodyHz: 1050, q: 0.8, len: 0.22, sub: 0.5, subHz: 140, tail: 1.0 },
+    smg:      { crack: 0.45, body: 0.4, bodyHz: 1600, q: 1.1, len: 0.11, sub: 0.25, subHz: 190, tail: 0.6 },
+    shotgun:  { crack: 0.55, body: 0.85, bodyHz: 650, q: 0.6, len: 0.34, sub: 0.8, subHz: 110, tail: 1.3 },
+    sniper:   { crack: 1.0, body: 0.8, bodyHz: 900, q: 0.7, len: 0.42, sub: 0.75, subHz: 95, tail: 1.6 },
+    rail:     { crack: 0.9, body: 0.5, bodyHz: 2400, q: 2.5, len: 0.3, sub: 0.6, subHz: 80, tail: 1.2, zap: true },
+    launcher: { crack: 0.1, body: 0.55, bodyHz: 420, q: 0.7, len: 0.38, sub: 0.9, subHz: 70, tail: 0.8 },
+  };
+  /** dist (m), kind (pistol|rifle|smg|shotgun|sniper|rail|launcher), pan (-1..1), silent (suppressor) */
+  gunshot(dist = 20, kind = 'rifle', pan = 0, silent = false) {
     if (!this.ctx) return;
-    const c = this.ctx, t = c.currentTime, len = Math.floor(c.sampleRate * 0.12), buf = c.createBuffer(1, len, c.sampleRate), d = buf.getChannelData(0);
-    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3);
-    const src = c.createBufferSource(), f = c.createBiquadFilter(), g = c.createGain();
-    src.buffer = buf; f.type = 'lowpass'; f.frequency.value = 2600 - Math.min(2000, dist * 25);
-    g.gain.value = Math.max(0.03, 0.4 - dist * 0.005);
-    src.connect(f); f.connect(g); g.connect(this.master); src.start(t);
+    const c = this.ctx, P = AxiomAudioSystem.GUN[kind] || AxiomAudioSystem.GUN.rifle, nb = this._noise();
+    const t = c.currentTime + Math.min(0.25, dist / 343); // sound travels
+    const near = 1 / (1 + dist / 14), dark = Math.max(500, 9000 / (1 + dist / 25)); // far shots are quieter and darker
+    const out = c.createGain(); out.gain.value = Math.max(0.025, near) * (silent ? 0.35 : 1) * (0.92 + Math.random() * 0.16);
+    const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = silent ? Math.min(dark, 1100) : dark;
+    let tail = out;
+    if (c.createStereoPanner) { const sp = c.createStereoPanner(); sp.pan.value = Math.max(-1, Math.min(1, pan)); out.connect(sp); tail = sp; }
+    lp.connect(out); tail.connect(this._gunBus());
+    const off = Math.random() * 0.8;
+    if (!silent && P.crack) { // supersonic crack: 4 ms high-passed transient
+      const s = c.createBufferSource(), hp = c.createBiquadFilter(), g = c.createGain();
+      s.buffer = nb; hp.type = 'highpass'; hp.frequency.value = 2500; g.gain.setValueAtTime(P.crack, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.012);
+      s.connect(hp); hp.connect(g); g.connect(lp); s.start(t, off, 0.02);
+    }
+    { // body of the blast
+      const s = c.createBufferSource(), bp = c.createBiquadFilter(), g = c.createGain(), len = P.len * (silent ? 0.45 : 1);
+      s.buffer = nb; bp.type = 'bandpass'; bp.frequency.setValueAtTime(P.bodyHz * (silent ? 0.6 : 1), t); bp.frequency.exponentialRampToValueAtTime(P.bodyHz * 0.45, t + len); bp.Q.value = P.q;
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(P.body, t + 0.003); g.gain.exponentialRampToValueAtTime(0.001, t + len);
+      s.connect(bp); bp.connect(g); g.connect(lp); s.start(t, off + 0.05, len + 0.05);
+    }
+    { // sub thump (felt more than heard; fades fast with distance)
+      const o = c.createOscillator(), g = c.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(P.subHz * 1.8, t); o.frequency.exponentialRampToValueAtTime(P.subHz * 0.35, t + 0.14);
+      g.gain.setValueAtTime(P.sub * (silent ? 0.5 : 1) * Math.min(1, 12 / (dist + 6)), t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
+      o.connect(g); g.connect(out); o.start(t); o.stop(t + 0.18);
+    }
+    if (P.zap) { // coil lance: capacitor whine
+      const o = c.createOscillator(), g = c.createGain(); o.type = 'sawtooth'; o.frequency.setValueAtTime(3200, t); o.frequency.exponentialRampToValueAtTime(400, t + 0.2);
+      g.gain.setValueAtTime(0.12, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.22); o.connect(g); g.connect(lp); o.start(t); o.stop(t + 0.24);
+    }
+  }
+  /** A round passing close by: short band-passed zip that sweeps down. */
+  whiz(pan = 0) {
+    if (!this.ctx) return;
+    const c = this.ctx, t = c.currentTime, s = c.createBufferSource(), bp = c.createBiquadFilter(), g = c.createGain();
+    s.buffer = this._noise(); bp.type = 'bandpass'; bp.Q.value = 6; bp.frequency.setValueAtTime(5200, t); bp.frequency.exponentialRampToValueAtTime(1400, t + 0.09);
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.22, t + 0.02); g.gain.exponentialRampToValueAtTime(0.001, t + 0.1);
+    let n = g; if (c.createStereoPanner) { const sp = c.createStereoPanner(); sp.pan.value = pan; g.connect(sp); n = sp; }
+    s.connect(bp); bp.connect(g); n.connect(this.master); s.start(t, Math.random() * 0.8, 0.12);
+  }
+  /** Brass hitting the pavement. */
+  tink() {
+    if (!this.ctx) return;
+    const c = this.ctx, t = c.currentTime + 0.25 + Math.random() * 0.2;
+    for (const f of [5200, 7400]) { const o = c.createOscillator(), g = c.createGain(); o.frequency.value = f * (0.95 + Math.random() * 0.1); g.gain.setValueAtTime(0.025, t); g.gain.exponentialRampToValueAtTime(0.0005, t + 0.09); o.connect(g); g.connect(this.master); o.start(t); o.stop(t + 0.1); }
   }
 
   caption(text, ms = 9000) {
