@@ -41,9 +41,9 @@ export class Machine extends DurableObject<Env>{
  hub?:WorldHub;
  world(){return this.hub??=new WorldHub(this.ctx as any,new ChessHall(this.store));}
  truthHub?:TruthAveHub;
- truthAve(){return this.truthHub??=new TruthAveHub(this.ctx as any);}
+ truthAve(){return this.truthHub??=new TruthAveHub(this.ctx as any,this.store);}
  isTruth(ws:WebSocket){try{return (ws as any).deserializeAttachment()?.hub==='truth'}catch{return false}}
- async webSocketMessage(ws:WebSocket,message:string|ArrayBuffer){if(this.isTruth(ws))this.truthAve().message(ws,message);else this.world().message(ws,message);}
+ async webSocketMessage(ws:WebSocket,message:string|ArrayBuffer){if(this.isTruth(ws))await this.truthAve().message(ws,message);else this.world().message(ws,message);}
  async webSocketClose(ws:WebSocket){if(this.isTruth(ws))this.truthAve().close(ws);else this.world().close(ws);}
  async webSocketError(ws:WebSocket){if(this.isTruth(ws))this.truthAve().close(ws);else this.world().close(ws);}
  async alarm(){this.core.settleDue();if(this.core.pending())await this.ctx.storage.setAlarm(Date.now()+5000);}

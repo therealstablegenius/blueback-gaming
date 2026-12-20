@@ -96,24 +96,24 @@ test('live runner grid relays clean positions, keeps world presence separate and
  const {TruthAveHub, RESCUE_RANGE_M} = await import('./src/truth-ave-hub.ts');
  const sock = () => { const s = {att: null, sent: [], send(d) { this.sent.push(JSON.parse(d)); }, serializeAttachment(v) { this.att = structuredClone(v); }, deserializeAttachment() { return this.att; }}; return s; };
  const a = sock(), b = sock(), w = sock();
- const base = {lastPos: 0, lastEv: 0, lastRescue: 0, hub: 'truth', y: 1.75, yaw: 0, s: 0, k: 0};
+ const base = {lastPos: 0, lastEv: 0, lastRescue: 0, lastBid: 0, hub: 'truth', role: 'runner', rid: '', y: 1.75, yaw: 0, s: 0, k: 0};
  a.att = {...base, id: 'aaaa1111', name: 'Qriket', char: 'tasha', x: 100, z: 100, b: false};
  b.att = {...base, id: 'bbbb2222', name: 'Guest', char: 'devon', x: 103, z: 100, b: true};
  w.att = {id: 'world', name: 'Visitor'}; // an Oracle-world peer: not part of this hub
  const hub = new TruthAveHub({acceptWebSocket() {}, getWebSockets: (tag) => (tag === 'truth' ? [a, b] : [w])});
  assert.equal(hub.runners().length, 2);
- hub.message(a, JSON.stringify({t: 'pos', x: 4000, y: 1, z: 0, yaw: 0, s: 1, k: 1})); // off the grid
+ await hub.message(a, JSON.stringify({t: 'pos', x: 4000, y: 1, z: 0, yaw: 0, s: 1, k: 1})); // off the grid
  assert.equal(b.sent.length, 0);
- hub.message(a, JSON.stringify({t: 'pos', x: 101, y: 1.75, z: 100, yaw: 0.5, s: 9.5, k: 3, b: false}));
+ await hub.message(a, JSON.stringify({t: 'pos', x: 101, y: 1.75, z: 100, yaw: 0.5, s: 9.5, k: 3, b: false}));
  assert.equal(b.sent.at(-1).t, 'pos'); assert.equal(b.sent.at(-1).k, 3);
- hub.message(a, JSON.stringify({t: 'hello', name: '<script>', char: 'howard'}));
+ await hub.message(a, JSON.stringify({t: 'hello', name: '<script>', char: 'howard'}));
  assert.equal(a.att.name, 'Qriket'); assert.equal(a.att.char, 'tasha');
  // Rescue within range frees the bound runner for everyone.
- hub.message(a, JSON.stringify({t: 'rescue', id: 'bbbb2222'}));
+ await hub.message(a, JSON.stringify({t: 'rescue', id: 'bbbb2222'}));
  assert.equal(b.att.b, false); assert.equal(b.sent.at(-1).t, 'rescued'); assert.equal(a.sent.at(-1).t, 'rescued');
  // Out of range is refused.
  b.att.b = true; b.att.x = 100 + RESCUE_RANGE_M + 5; a.att.lastRescue = 0;
- hub.message(a, JSON.stringify({t: 'rescue', id: 'bbbb2222'}));
+ await hub.message(a, JSON.stringify({t: 'rescue', id: 'bbbb2222'}));
  assert.equal(a.sent.at(-1).t, 'rescue-denied'); assert.equal(b.att.b, true);
  assert.equal(w.sent.length, 0, 'Oracle world visitors never receive Truth Ave traffic');
  assert.ok(!JSON.stringify([...a.sent, ...b.sent]).includes('afk'), 'no AfroKoin travels the wire');
@@ -137,4 +137,65 @@ test('the build ships every Truth Ave module beside the shared three.module.js',
  if (!existsSync(out)) return; // build-dependent: runs after build:casino in test:release
  for (const f of ['truth-ave.html', 'truth-ave.css', 'truth-ave.js', 'truth-ave-core.js', 'truth-ave-atlas.js', 'truth-ave-humans.js', 'truth-ave-audio.js', 'truth-ave-net.js', 'truth-ave-armory.js']) assert.ok(existsSync(join(out, f)), f);
  for (const f of ['truth-ave.js', 'truth-ave-atlas.js', 'truth-ave-humans.js', 'truth-ave-net.js', 'truth-ave-armory.js']) assert.match(readFileSync(join(out, f), 'utf8'), /from '\.\/three\.module\.js'/, f);
+});
+
+test('Soul-Ledger persists binds, the auction refunds the losing side, and only one player can be Howard', async () => {
+ const {TruthAveHub, AUCTION_MS} = await import('./src/truth-ave-hub.ts');
+ const {openStore} = await import('./local.mjs');
+ const store = openStore(), clock = {t: 1_000_000};
+ const sock = () => ({att: null, sent: [], send(d) { this.sent.push(JSON.parse(d)); }, serializeAttachment(v) { this.att = structuredClone(v); }, deserializeAttachment() { return this.att; }});
+ const mk = (id, rid, x) => { const s = sock(); s.att = {hub: 'truth', id, rid: '', name: id, char: 'marcus', role: 'runner', x, y: 1.75, z: 0, yaw: 0, s: 0, k: 0, b: false, lastPos: 0, lastEv: 0, lastRescue: 0, lastBid: 0}; s.rid = rid; return s; };
+ const a = mk('alice', 'a'.repeat(24), 0), b = mk('bob', 'b'.repeat(24), 50), c = mk('cara', 'c'.repeat(24), 100);
+ const hub = new TruthAveHub({acceptWebSocket() {}, getWebSockets: () => [a, b, c]}, store, () => clock.t);
+ for (const s of [a, b, c]) await hub.message(s, JSON.stringify({t: 'hello', rid: s.rid, name: s.att.id === 'alice' ? 'Alice' : s.att.id === 'bob' ? 'Bobby' : 'Cara', char: 'devon'}));
+ // Alice is caught: bound, SHA-256 receipt, auction opens.
+ clock.t += 2000; await hub.message(a, JSON.stringify({t: 'ev', e: 'claimed'}));
+ const row = store.exec('SELECT * FROM truth_ledger WHERE rid=?', a.rid)[0];
+ assert.equal(row.bound, 1); assert.match(row.receipt, /^[a-f0-9]{64}$/); assert.equal(row.captures, 1);
+ assert.equal(hub.auctions().length, 1);
+ const id = hub.auctions()[0].id;
+ clock.t += 1000; await hub.message(b, JSON.stringify({t: 'bid', id, side: 'free', amt: 250}));
+ clock.t += 1000; await hub.message(c, JSON.stringify({t: 'bid', id, side: 'claim', amt: 100}));
+ clock.t += 1000; await hub.message(a, JSON.stringify({t: 'bid', id, side: 'claim', amt: 100}));
+ assert.equal(a.sent.at(-1).t, 'bid-denied', 'no bidding to keep your own soul bound');
+ assert.deepEqual([hub.auctions()[0].free, hub.auctions()[0].claim], [250, 100]);
+ // Close: FREE wins; Cara's claim pledge comes back; Alice is freed.
+ clock.t += AUCTION_MS; await hub.message(b, JSON.stringify({t: 'pos', x: 50, y: 1.75, z: 0, yaw: 0, s: 0, k: 0}));
+ assert.equal(store.exec('SELECT bound FROM truth_ledger WHERE rid=?', a.rid)[0].bound, 0);
+ assert.ok(c.sent.some((m) => m.t === 'refund' && m.amount === 100));
+ assert.ok(!b.sent.some((m) => m.t === 'refund'), 'the winning side is spent');
+ assert.ok(a.sent.some((m) => m.t === 'freed'));
+ // Reconnect: the ledger is what the server stored, newest wins.
+ clock.t += 1000; await hub.message(a, JSON.stringify({t: 'hello', rid: a.rid, name: 'Alice', char: 'devon', b: true, bt: clock.t - 10 * 60_000}));
+ assert.equal(a.sent.filter((m) => m.t === 'ledger').at(-1).bound, false, 'an older device bind does not override the auction');
+ // One Howard seat.
+ await hub.message(b, JSON.stringify({t: 'hello', rid: b.rid, name: 'Bobby', role: 'howard'}));
+ assert.equal(b.att.role, 'howard');
+ await hub.message(c, JSON.stringify({t: 'hello', rid: c.rid, name: 'Cara', role: 'howard'}));
+ assert.equal(c.att.role, 'runner'); assert.equal(c.sent.at(-1).t === 'howard-denied' || c.sent.some((m) => m.t === 'howard-denied'), true);
+ // Howard catches Cara nearby: credited on his ledger.
+ b.att.x = 100; c.att.x = 101; clock.t += 2000;
+ await hub.message(c, JSON.stringify({t: 'ev', e: 'claimed', by: 'bob'}));
+ assert.equal(store.exec('SELECT souls_taken FROM truth_ledger WHERE rid=?', b.rid)[0].souls_taken, 1);
+ assert.ok(b.sent.some((m) => m.t === 'soul-taken'));
+});
+
+test('streetcars and buses are moving platforms: runners ride their roofs and get pushed clear', async () => {
+ const T = await floor('truth-ave-transit.js');
+ assert.ok(T.TRANSIT_ROUTES.some((r) => r.label === 'RIDEKC PROSPECT MAX'));
+ const deck = {minX: -1.3, maxX: 1.3, minZ: -6, maxZ: 6, maxY: 3.2, vx: 0, vz: 9};
+ const c = new C.AxiomHyperGeodesicCore(); c.dynamic = [deck]; c.setPosition(0, 0, 3.2);
+ for (let i = 0; i < 60; i++) { c.step(1 / 60, {forward: 0, right: 0}, null); deck.minZ += 9 / 60; deck.maxZ += 9 / 60; }
+ assert.ok(c.z > 7 && Math.abs(c.y - (3.2 + C.EYE)) < 0.05, 'rode the bus roof: z=' + c.z);
+ const g = new C.AxiomHyperGeodesicCore(); const bus = {minX: -1.3, maxX: 1.3, minZ: -1, maxZ: 11, maxY: 3.2, vx: 0, vz: 0};
+ g.dynamic = [bus]; g.setPosition(0, 0); g.step(1 / 60, {forward: 0, right: 0}, null);
+ assert.ok(g.z < -1 || g.x < -1.3 || g.x > 1.3, 'pushed out of the bus body');
+});
+
+test('clip recorder keeps 20 s and centres the window on the closest brush with Howard', async () => {
+ const K = await floor('truth-ave-clip.js');
+ const r = new K.ClipRecorder();
+ for (let i = 0; i < 900; i++) r.push(1 / 30, {i, ha: true, hd: i === 700 ? 0.4 : 20});
+ const all = r.samples(); assert.equal(all.length, 600);
+ const w = r.window(); assert.equal(w.length, 360); assert.ok(w.some((s) => s.i === 700));
 });

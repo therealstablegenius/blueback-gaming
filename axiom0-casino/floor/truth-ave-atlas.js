@@ -40,6 +40,7 @@ export const ARTERIALS = [
 ];
 
 const TRUTH = { lat1: 39.1025, lat2: 39.1065, lon: -94.5532, width: 10 };
+export const OVERPASS_HOSTS = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter'];
 
 /** Merges many small geometries into one mesh per material (few draw calls on a Pi 5). */
 class MergeBuilder {
@@ -430,14 +431,17 @@ export class KCMOStreetAtlasEngine {
   async _streamLiveOpenStreetMapData() {
     const bbox = '39.0880,-94.5640,39.1160,-94.5440';
     const query = `[out:json][timeout:20][bbox:${bbox}];(way["building"];way["highway"~"residential|secondary|tertiary|primary|unclassified"];);out body;>;out skel qt;`;
-    const ctl = new AbortController();
-    const timer = setTimeout(() => ctl.abort(), 15000);
-    let data;
-    try {
-      const res = await fetch('https://overpass-api.de/api/interpreter', { method: 'POST', body: 'data=' + encodeURIComponent(query), headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, signal: ctl.signal });
-      if (!res.ok) throw new Error('Overpass HTTP ' + res.status);
-      data = await res.json();
-    } finally { clearTimeout(timer); }
+    // Main Overpass server, then a public mirror, before the offline grid.
+    let data, lastErr;
+    for (const host of OVERPASS_HOSTS) {
+      const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 12000);
+      try {
+        const res = await fetch(host, { method: 'POST', body: 'data=' + encodeURIComponent(query), headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, signal: ctl.signal });
+        if (!res.ok) throw new Error('Overpass HTTP ' + res.status);
+        data = await res.json(); this.osmHost = new URL(host).host; break;
+      } catch (e) { lastErr = e; } finally { clearTimeout(timer); }
+    }
+    if (!data) throw lastErr || new Error('Overpass unreachable');
     const nodes = new Map();
     for (const el of data.elements) if (el.type === 'node') nodes.set(el.id, el);
     const bricks = new MergeBuilder(), stone = new MergeBuilder(), glass = new MergeBuilder();

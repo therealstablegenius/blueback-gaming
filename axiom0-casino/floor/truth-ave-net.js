@@ -7,7 +7,8 @@
  * Howard stays on each player's own device; AfroKoin never travels the wire.
  */
 import * as THREE from './three.module.js';
-import { RUNNERS, buildRunner, buildSentinel, animateHuman } from './truth-ave-humans.js';
+import { RUNNERS, buildRunner, buildSentinel, buildHoward, animateHuman, tickHoward } from './truth-ave-humans.js';
+import { blackbodyRGB } from './truth-ave-core.js';
 
 function nameTag(text, bound) {
   const c = document.createElement('canvas'), g = c.getContext('2d');
@@ -25,7 +26,7 @@ function nameTag(text, bound) {
 export class AxiomNetClient {
   constructor(scene, cb = {}) {
     this.scene = scene; this.cb = cb; this.ws = null; this.id = null; this.wanted = false; this.retry = 1500;
-    this.remote = new Map(); this.lastSent = 0; this.status = 'OFFLINE SOLO';
+    this.remote = new Map(); this.lastSent = 0; this.status = 'OFFLINE SOLO'; this.auctions = []; this.ledger = null;
   }
   get online() { return !!this.ws && this.ws.readyState === 1; }
   get count() { return this.remote.size + 1; }
@@ -44,14 +45,18 @@ export class AxiomNetClient {
   disconnect() { this.wanted = false; try { this.ws?.close(); } catch { /* ignore */ } this.clear(); }
   setStatus(s) { this.status = s; this.cb.onStatus?.(s); }
   send(m) { if (this.online) try { this.ws.send(JSON.stringify(m)); } catch { /* ignore */ } }
-  hello() { this.send({ t: 'hello', name: this.profile.name, char: this.profile.character, b: !!this.profile.bound }); }
-  event(e, n = 0) { this.send({ t: 'ev', e, n }); }
+  hello() { const p = this.profile; this.send({ t: 'hello', rid: p.rid, name: p.name, char: p.character, role: p.role || 'runner', b: !!p.bound, bt: p.boundAt || 0 }); }
+  event(e, n = 0, by) { this.send(by ? { t: 'ev', e, n, by } : { t: 'ev', e, n }); }
+  bid(id, side, amt) { this.send({ t: 'bid', id, side, amt }); }
+  ransom() { this.send({ t: 'ransom' }); }
+  /** Live Howard players on the grid. */
+  howards() { return [...this.remote.values()].filter((p) => p.role === 'howard'); }
   rescue(id) { this.send({ t: 'rescue', id }); }
   clear() { for (const r of this.remote.values()) this.scene.remove(r.mesh); this.remote.clear(); this.cb.onCount?.(this.count); }
 
   _mesh(r) {
-    const mesh = r.b ? buildSentinel(RUNNERS[r.char] || RUNNERS.marcus) : buildRunner(r.char in RUNNERS ? r.char : 'marcus');
-    const tag = nameTag((r.b ? 'BOUND · ' : '') + r.name, r.b); tag.position.y = 2.25; mesh.add(tag);
+    const mesh = r.role === 'howard' ? buildHoward() : r.b ? buildSentinel(RUNNERS[r.char] || RUNNERS.marcus) : buildRunner(r.char in RUNNERS ? r.char : 'marcus');
+    const tag = nameTag((r.role === 'howard' ? 'HOWARD · ' : r.b ? 'BOUND · ' : '') + r.name, r.b || r.role === 'howard'); tag.position.y = r.role === 'howard' ? 2.6 : 2.25; mesh.add(tag);
     mesh.position.set(r.x, Math.max(0, r.y - 1.75), r.z);
     this.scene.add(mesh); return mesh;
   }
@@ -63,11 +68,20 @@ export class AxiomNetClient {
   rebuild(p) { const at = p.mesh.position.clone(); this.scene.remove(p.mesh); p.mesh = this._mesh(p); p.mesh.position.copy(at); }
   receive(raw) {
     let m; try { m = JSON.parse(raw); } catch { return; }
-    if (m.t === 'welcome') { this.id = m.id; this.clear(); m.runners.forEach((r) => this.add(r)); }
+    if (m.t === 'welcome') { this.id = m.id; this.clear(); m.runners.forEach((r) => this.add(r)); this.auctions = m.auctions || []; this.cb.onAuctions?.(this.auctions); }
+    else if (m.t === 'ledger') { this.ledger = m; this.cb.onLedger?.(m); }
+    else if (m.t === 'auctions') { this.auctions = m.list || []; this.cb.onAuctions?.(this.auctions); }
+    else if (m.t === 'auction-closed') this.cb.onEvent?.(m.outcome === 'freed' ? `Soul-Auction: ${m.name} was bought free.` : m.outcome === 'kept' ? `Soul-Auction: ${m.name} stays bound${m.crew ? ' — Sentinel for ' + m.crew : ''}.` : `Soul-Auction for ${m.name} closed.`);
+    else if (m.t === 'refund') this.cb.onRefund?.(m.amount, m.note);
+    else if (m.t === 'bid-ok') this.cb.onBid?.(true, m);
+    else if (m.t === 'bid-denied') this.cb.onBid?.(false, m);
+    else if (m.t === 'freed') this.cb.onFreed?.(m.how);
+    else if (m.t === 'soul-taken') this.cb.onSoulTaken?.(m.name);
+    else if (m.t === 'howard-denied') this.cb.onHowardDenied?.();
     else if (m.t === 'join') { this.add(m.r); this.cb.onEvent?.(`${m.r.name} joined the KCMO grid.`); }
     else if (m.t === 'leave') { const p = this.remote.get(m.id); if (p) { this.scene.remove(p.mesh); this.remote.delete(m.id); this.cb.onCount?.(this.count); } }
     else if (m.t === 'pos') { const p = this.remote.get(m.id); if (p) { Object.assign(p, { tx: m.x, ty: m.y, tz: m.z, tyaw: m.yaw, s: m.s, k: m.k }); if (p.b !== m.b) { p.b = m.b; this.rebuild(p); } } }
-    else if (m.t === 'name') { const p = this.remote.get(m.id); if (p) { p.name = m.name; p.char = m.char; p.b = m.b; this.rebuild(p); } }
+    else if (m.t === 'name') { const p = this.remote.get(m.id); if (p) { p.name = m.name; p.char = m.char; p.b = m.b; p.role = m.role; this.rebuild(p); } }
     else if (m.t === 'ev') {
       const p = this.remote.get(m.id); const who = m.name || 'A runner';
       if (p && (m.e === 'claimed' || m.e === 'sentinel') && !p.b) { p.b = true; this.rebuild(p); }
@@ -87,7 +101,7 @@ export class AxiomNetClient {
   /** Nearest bound remote runner within range (for co-op rescue). */
   nearestBound(x, z, range = 6) {
     let best = null, d0 = range;
-    for (const p of this.remote.values()) { if (!p.b) continue; const d = Math.hypot(p.tx - x, p.tz - z); if (d < d0) { d0 = d; best = p; } }
+    for (const p of this.remote.values()) { if (!p.b || p.role === 'howard') continue; const d = Math.hypot(p.tx - x, p.tz - z); if (d < d0) { d0 = d; best = p; } }
     return best;
   }
   update(t, dt, me) {
@@ -100,7 +114,8 @@ export class AxiomNetClient {
       const g = p.mesh.position;
       g.x += (p.tx - g.x) * k; g.z += (p.tz - g.z) * k; g.y += (Math.max(0, p.ty - 1.75) - g.y) * k;
       let dy = p.tyaw + Math.PI - p.mesh.rotation.y; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); p.mesh.rotation.y += dy * k;
-      animateHuman(p.mesh, dt, p.b ? 2 : (p.s || 0), 0.3);
+      animateHuman(p.mesh, dt, p.b ? 2 : (p.s || 0), p.role === 'howard' ? 1 : 0.3);
+      if (p.role === 'howard') tickHoward(p.mesh, t, blackbodyRGB(11500), 0.8);
     }
   }
 }
