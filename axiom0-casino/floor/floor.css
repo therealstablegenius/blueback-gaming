@@ -1044,3 +1044,24 @@ body[data-room="tv"][data-view="room"] .tv-guide {
   body[data-room="tv"][data-view="room"] .tv-vol { display: none; }
   body[data-room="tv"][data-view="room"] .tv-guide { bottom: 10px; right: 134px; }
 }
+
+/* Hallway: Truth Ave door + 3D world cards (Truth Ave has its own identity: /casino-floor/truthave.html) */
+.hallway .corridor .fp-door { width: 22%; } .hallway .corridor .door-tv { left: 2%; } .hallway .corridor .door-floor { left: 26%; }
+.hallway .corridor .door-truthave { left: 51%; } .hallway .corridor .door-studio { right: 2%; left: auto; }
+@media (min-width: 860px) { .hallway .corridor .door-sign { font-size: 19px; } }
+  .door-truthave { border-color: #8b5cf6 !important; background: linear-gradient(180deg, rgba(60,30,110,.96), rgba(12,6,24,.98)) !important;
+  box-shadow: 0 0 34px rgba(139,92,246,.6), inset 0 0 34px rgba(0,0,0,.6) !important; animation: taDoor 3.2s ease-in-out infinite;
+  transform: translate(calc(var(--look-x) * -38px), calc(var(--look-y) * -14px)) scale(calc(.9 + var(--hall-progress) * .45)); }
+.door-truthave .door-sign { color: #e9ddff !important; letter-spacing: .12em; } .door-truthave .door-note { color: #c4b5fd; }
+@keyframes taDoor { 50% { box-shadow: 0 0 60px rgba(196,181,253,.85), inset 0 0 34px rgba(0,0,0,.6); } }
+.worlds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 14px 0; }
+.world-card { display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; border-radius: 10px; text-decoration: none; color: #e7e3f2; border: 1px solid rgba(255,255,255,.14); background: #0c0a14; transition: transform .15s, box-shadow .15s; }
+.world-card:hover, .world-card:focus-visible { transform: translateY(-2px); }
+.world-card small { font: 700 11px Consolas, monospace; letter-spacing: .2em; color: #9c96ad; }
+.world-card strong { font: 900 20px 'Arial Black', sans-serif; letter-spacing: .06em; color: #fff; }
+.world-card span { font-size: 14px; color: #c9c2d6; line-height: 1.45; } .world-card em { font-style: normal; font-weight: 800; color: #f5b942; margin-top: auto; }
+.wc-truth { border-color: #8b5cf6; background: radial-gradient(120% 120% at 100% 0%, rgba(139,92,246,.4), #0c0a14 60%); box-shadow: 0 0 30px rgba(139,92,246,.35); }
+.wc-truth small { color: #c4b5fd; }
+.wc-arena { border-color: rgba(0,240,255,.45); } .wc-oracle { border-color: rgba(255,180,84,.45); }
+@media (max-width: 760px) { .worlds { grid-template-columns: 1fr; } .corridor .door-note { display: none; } }
+@media (prefers-reduced-motion: reduce) { .door-truthave { animation: none; } }

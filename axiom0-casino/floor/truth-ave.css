@@ -259,3 +259,28 @@ body.touch #tac-belt { bottom: auto; right: auto; left: 50%; top: 96px; transfor
 
 #hud-wanted { letter-spacing: 2px; } #hud-wanted.hot { color: #ff3b5c; animation: wantedFlash .5s steps(2) infinite; } #hud-wanted.cool { color: #94a3b8; }
 @keyframes wantedFlash { 0% { color: #ff1a2e; } 100% { color: #3b82f6; } }
+
+/* ---------- shared player settings (game-input.js): subtitles, settings panel, touch drawer ---------- */
+body.subs-off #voice-caption { display: none !important; }
+body.subs-s #voice-caption { font-size: 13px; }
+body.subs-m #voice-caption { font-size: 16px; }
+body.subs-l #voice-caption { font-size: 21px; line-height: 1.45; }
+body.subs-xl #voice-caption { font-size: 27px; line-height: 1.4; max-width: min(1100px, 94vw); }
+body.subs-bg #voice-caption { background: #000 !important; color: #fff !important; border-color: #fff !important; opacity: 1 !important; }
+.gs-title { margin-bottom: 12px; letter-spacing: 2px; }
+.gs-row { margin: 14px 0; padding-bottom: 12px; border-bottom: 1px solid rgba(148, 163, 184, .18); }
+.gs-label { color: #cbd5e1; font-weight: 700; margin-bottom: 8px; }
+.gs-hint { color: #94a3b8; margin-top: 6px; }
+.gs-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.gs-pill { background: #111827; color: #e2e8f0; border: 1px solid #334155; border-radius: 5px; padding: 8px 12px; font: 700 12px Consolas, monospace; cursor: pointer; }
+.gs-pill.on { background: rgba(245, 185, 66, .2); border-color: var(--gold, #f5b942); color: var(--gold, #f5b942); }
+.gs-pill:focus-visible, .gs-key:focus-visible, .btn:focus-visible, .shop-btn:focus-visible { outline: 3px solid #00f0ff; outline-offset: 2px; }
+.gs-slider { display: flex; align-items: center; gap: 10px; margin: 6px 0; color: #cbd5e1; }
+.gs-slider input { flex: 1; max-width: 260px; }
+.gs-keys { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 6px; margin-bottom: 8px; }
+.gs-key { display: flex; justify-content: space-between; gap: 8px; background: #0f172a; color: #e2e8f0; border: 1px solid #1e293b; border-radius: 5px; padding: 7px 10px; text-align: left; cursor: pointer; }
+.gs-key b { color: var(--gold, #f5b942); } .gs-key b.clash { color: #ef4444; } .gs-key.listening { border-color: #00f0ff; } .gs-key.listening b { color: #00f0ff; }
+#touch .touch-buttons button.more { display: none; }
+#touch.more-open .touch-buttons button.more { display: block; }
+#touch .touch-buttons button.big { grid-row: span 2; height: auto; min-height: 112px; font-size: 14px; background: rgba(220, 38, 38, .35); border-color: #ef4444; color: #fff; }
+#ta-settings, #kc-settings { z-index: 40; }

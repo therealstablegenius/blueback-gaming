@@ -1,0 +1,60 @@
+/* TRUTH AVE — standalone brand page. Kansas City at night: ink black, sodium gold, Howard's 11500K violet. */
+:root { --ink: #07050c; --gold: #f5b942; --violet: #8b5cf6; --uv: #c4b5fd; --text: #e7e3f2; --mute: #9c96ad; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--ink); color: var(--text); font: 17px/1.65 'Segoe UI', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+a { color: var(--gold); }
+h1, h2, h3, .ta-logo, .ta-cta, .ta-ghost, .ta-kicker { font-family: 'Arial Black', 'Segoe UI', sans-serif; letter-spacing: .04em; }
+.ta-nav { position: sticky; top: 0; z-index: 10; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px clamp(16px, 4vw, 48px); background: rgba(7, 5, 12, .82); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(139, 92, 246, .2); }
+.ta-logo { color: #fff; text-decoration: none; font-size: 20px; letter-spacing: .18em; } .ta-logo span { color: var(--violet); margin: 0 .2em; }
+.ta-nav nav { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; } .ta-nav nav a { color: var(--mute); text-decoration: none; font-size: 14px; } .ta-nav nav a:hover { color: #fff; }
+.ta-cta { display: inline-block; background: linear-gradient(180deg, #ffd27a, var(--gold)); color: #1a1205 !important; text-decoration: none; font-size: 15px; padding: 15px 28px; border-radius: 4px; box-shadow: 0 0 28px rgba(245, 185, 66, .35); transition: transform .15s, box-shadow .15s; }
+.ta-cta:hover, .ta-cta:focus-visible { transform: translateY(-2px); box-shadow: 0 0 40px rgba(245, 185, 66, .6); }
+.ta-cta.small { padding: 9px 16px; font-size: 12px; }
+.ta-ghost { color: var(--text); text-decoration: none; font-size: 14px; padding: 15px 10px; }
+:focus-visible { outline: 3px solid var(--uv); outline-offset: 3px; }
+.ta-kicker { color: var(--violet); font-size: 12px; letter-spacing: .32em; margin-bottom: 14px; }
+.ta-fine { color: var(--mute); font-size: 13px; margin-top: 18px; }
+/* hero */
+.ta-hero { position: relative; min-height: 92vh; display: flex; align-items: flex-end; padding: 0 clamp(18px, 6vw, 90px) 10vh; overflow: hidden; }
+.ta-hero-bg { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(7, 5, 12, .25) 0%, rgba(7, 5, 12, .55) 55%, var(--ink) 100%), radial-gradient(60% 50% at 70% 35%, rgba(139, 92, 246, .35), transparent 70%), url('truth-ave-key.jpg') center 60% / cover no-repeat; animation: drift 40s ease-in-out infinite alternate; }
+.ta-hero-bg::after { content: ''; position: absolute; inset: 0; background: radial-gradient(40% 30% at 72% 30%, rgba(196, 181, 253, .18), transparent 70%); animation: pulse 6s ease-in-out infinite; }
+@keyframes drift { from { transform: scale(1.04); } to { transform: scale(1.12) translateY(-1.5%); } }
+@keyframes pulse { 50% { opacity: .35; } }
+.ta-hero-copy { position: relative; max-width: 820px; }
+.ta-hero h1 { font-size: clamp(38px, 7vw, 86px); line-height: .98; color: #fff; text-shadow: 0 4px 40px rgba(0, 0, 0, .6); }
+.ta-hero h1 em { font-style: normal; color: transparent; background: linear-gradient(90deg, var(--uv), var(--violet)); -webkit-background-clip: text; background-clip: text; }
+.ta-lede { font-size: clamp(17px, 2vw, 21px); color: #d6d1e4; max-width: 640px; margin: 22px 0 28px; }
+.ta-actions { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+/* strip */
+.ta-strip { display: grid; grid-template-columns: repeat(4, 1fr); border-block: 1px solid rgba(139, 92, 246, .22); background: #0b0814; }
+.ta-strip div { padding: 26px clamp(14px, 3vw, 34px); border-right: 1px solid rgba(139, 92, 246, .14); } .ta-strip div:last-child { border-right: 0; }
+.ta-strip b { display: block; font: 34px 'Arial Black', sans-serif; color: var(--gold); } .ta-strip span { color: var(--mute); font-size: 14px; }
+/* sections */
+.ta-section { padding: clamp(60px, 10vw, 120px) clamp(18px, 6vw, 90px); }
+.ta-section h2 { font-size: clamp(28px, 4.2vw, 48px); line-height: 1.05; color: #fff; margin-bottom: 18px; } .ta-section h2 em { font-style: normal; color: var(--gold); }
+.ta-split { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(28px, 5vw, 70px); align-items: center; }
+.ta-split.reverse .ta-shot { order: 2; }
+.ta-shot img { width: 100%; height: auto; display: block; border-radius: 6px; border: 1px solid rgba(139, 92, 246, .3); box-shadow: 0 30px 80px rgba(0, 0, 0, .6), 0 0 60px rgba(139, 92, 246, .15); }
+.ta-split p { color: #cfc9dd; margin-bottom: 16px; }
+.ta-list { list-style: none; margin: 18px 0 26px; } .ta-list li { padding: 8px 0 8px 26px; position: relative; color: #e2dcef; border-bottom: 1px solid rgba(255, 255, 255, .05); }
+.ta-list li::before { content: '◆'; position: absolute; left: 0; color: var(--violet); font-size: 12px; top: 12px; }
+.ta-howard { position: relative; text-align: center; overflow: hidden; background: radial-gradient(70% 60% at 50% 0%, #1a1030, var(--ink)); }
+.ta-howard-glow { position: absolute; left: 50%; top: -120px; width: 520px; height: 520px; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(circle, rgba(196, 181, 253, .55), rgba(139, 92, 246, .15) 45%, transparent 70%); filter: blur(10px); animation: pulse 5s ease-in-out infinite; }
+.ta-howard > * { position: relative; } .ta-howard h2 { letter-spacing: .08em; }
+.ta-howard blockquote { font: italic 22px/1.5 Georgia, serif; color: var(--uv); max-width: 760px; margin: 10px auto 22px; }
+.ta-howard > p { max-width: 760px; margin: 0 auto 40px; color: #cfc9dd; }
+.ta-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; max-width: 1100px; margin: 0 auto; text-align: left; }
+.ta-card, .ta-feature { background: linear-gradient(180deg, #120c20, #0b0814); border: 1px solid rgba(139, 92, 246, .22); border-radius: 6px; padding: 24px; }
+.ta-card h3, .ta-feature h3 { color: var(--gold); font-size: 16px; margin-bottom: 8px; letter-spacing: .1em; text-transform: uppercase; }
+.ta-card p, .ta-feature p { color: #bdb6cc; font-size: 15px; }
+.ta-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.ta-final { text-align: center; padding: 110px 20px 80px; background: radial-gradient(50% 70% at 50% 100%, rgba(245, 185, 66, .12), transparent 70%); }
+.ta-final h2 { font-size: clamp(30px, 5vw, 56px); color: #fff; margin-bottom: 26px; }
+@media (max-width: 860px) {
+  .ta-nav nav a:not(.ta-cta) { display: none; }
+  .ta-strip { grid-template-columns: repeat(2, 1fr); } .ta-strip div:nth-child(2) { border-right: 0; }
+  .ta-split, .ta-cards, .ta-grid { grid-template-columns: 1fr; } .ta-split.reverse .ta-shot { order: 0; }
+  .ta-hero { min-height: 86vh; }
+}
+@media (prefers-reduced-motion: reduce) { .ta-hero-bg, .ta-hero-bg::after, .ta-howard-glow { animation: none; } html { scroll-behavior: auto; } }

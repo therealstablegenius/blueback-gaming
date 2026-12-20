@@ -127,7 +127,12 @@ test('Truth Ave is served under the floor policy and linked from the Oracle 3D w
  }
  assert.equal(siteRedirect('/casino-floor/truth-ave.html'), null);
  assert.equal(sitePagePolicy('/casino-floor/truth-ave.html'), sitePagePolicy('/casino-floor/index.html'));
- assert.match(readFileSync('axiom0-casino/floor/kc-world.js', 'utf8'), /\['TRUTH AVE RELAY', 'Run from Howard', '\/casino-floor\/truth-ave\.html'\]/);
+ assert.match(readFileSync('axiom0-casino/floor/kc-world.js', 'utf8'), /\['TRUTH AVE', 'KC supernatural open world', '\/casino-floor\/truthave\.html'\]/);
+ assert.equal(siteRedirect('/truthave'), '/casino-floor/truthave.html'); assert.equal(sitePagePolicy('/casino-floor/truthave.html'), sitePagePolicy('/casino-floor/index.html'));
+ const hall = readFileSync('axiom0-casino/floor/index.html', 'utf8');
+ assert.match(hall, /class="fp-door door-truthave" href="\/casino-floor\/truthave\.html"/); assert.match(hall, /class="world-card wc-truth" href="\/casino-floor\/truthave\.html"/);
+ const land = readFileSync('axiom0-casino/floor/truthave.html', 'utf8');
+ assert.ok(!/<script/.test(land) && !/\sstyle="/.test(land), 'brand page: no scripts or inline styles'); assert.match(land, /href="\/casino-floor\/truth-ave\.html"/); assert.match(land, /nonredeemable/);
  const html = readFileSync('axiom0-casino/floor/truth-ave.html', 'utf8');
  assert.ok(!/<script(?![^>]*\bsrc=)/.test(html), 'no inline script under the floor CSP');
  assert.ok(!/\sstyle="/.test(html), 'no inline style attributes under the floor CSP');

@@ -2,6 +2,7 @@
 /** Short game URLs redirect (308) to the page's real folder, so its relative ./*.js and ./*.css load. */
 export const SITE_REDIRECTS: Record<string,string> = {
   '/truth-ave':'/casino-floor/truth-ave.html','/truth-ave/':'/casino-floor/truth-ave.html','/casino-floor/truth-ave':'/casino-floor/truth-ave.html',
+  '/truthave':'/casino-floor/truthave.html','/truthave/':'/casino-floor/truthave.html','/play/truth-ave':'/casino-floor/truth-ave.html',
   '/killa-city':'/casino-floor/killa-city.html','/killa-city/':'/casino-floor/killa-city.html','/casino-floor/killa-city':'/casino-floor/killa-city.html',
 };
 export function siteRedirect(path: string, search = ''): string | null { return Object.hasOwn(SITE_REDIRECTS, path) ? SITE_REDIRECTS[path] + search : null; }
@@ -19,7 +20,7 @@ const SF_WORKER = "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; con
 export function sitePagePolicy(path: string): string | undefined {
   if(path==='/casino-floor/index.html')return FLOOR;
   // Kansas City: Truth Ave Relay — same floor policy (OpenStreetMap + Open-Meteo over https, same-origin WebSocket).
-  if(path==='/casino-floor/truth-ave.html'||path==='/casino-floor/killa-city.html')return FLOOR;
+  if(path==='/casino-floor/truth-ave.html'||path==='/casino-floor/killa-city.html'||path==='/casino-floor/truthave.html')return FLOOR;
   // Stockfish runs as a dedicated worker; workers take their own CSP and need WebAssembly compilation.
   if(path==='/casino-floor/stockfish-19-lite-single.js')return SF_WORKER;
   if(path==='/slots.html')return CABINET.replace('connect-src http: https:',"connect-src 'none'");

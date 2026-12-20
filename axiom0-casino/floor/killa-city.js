@@ -18,6 +18,7 @@ import { TacticalSystem, TACTICAL_CATALOG, TACTICAL_ORDER } from './truth-ave-ta
 import { AxiomAudioSystem } from './truth-ave-audio.js';
 import { LocalDeck } from './truth-ave-radio.js';
 import { RUNNERS, buildHuman, buildHoward, animateHuman } from './truth-ave-humans.js';
+import { loadSettings, applySubtitles, installRemap, GamepadInput, renderSettings, diff } from './game-input.js';
 
 const $ = (id) => document.getElementById(id);
 const LOW = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) || (navigator.hardwareConcurrency || 8) <= 4;
@@ -55,6 +56,20 @@ const owns = (id) => LOANERS.includes(id) || save.armory.owned.includes(id);
 const weapon = (id) => ARSENAL_WEAPONS.find((w) => w.id === id);
 const kit = (w) => fitFor(w, save.armory.att.fit, save.armory.att.owned);
 const badge = () => `[${save.arena.crew}] ${save.arena.handle || 'Runner'}`;
+/* ---------- player settings: difficulty, remapped keys, controller, subtitles ---------- */
+const settings = loadSettings();
+const ACTIONS = [
+  ['forward', 'Move forward', 'KeyW'], ['back', 'Move back', 'KeyS'], ['left', 'Strafe left', 'KeyA'], ['right', 'Strafe right', 'KeyD'],
+  ['sprint', 'Sprint', 'ShiftLeft'], ['crouch', 'Crouch / slide', 'KeyC'], ['jump', 'Jump', 'Space'], ['reload', 'Reload', 'KeyR'],
+  ['next', 'Next weapon', 'KeyE'], ['frag', 'Frag (hold to cook)', 'KeyG'], ['emp', 'EMP', 'KeyQ'], ['stim', 'Stim', 'KeyX'], ['shield', 'Hard-light wall', 'KeyV'],
+  ['dart', 'Recon dart', 'KeyF'], ['optic', 'Cycle optic', 'KeyT'], ['muzzle', 'Cycle muzzle', 'KeyY'], ['grip', 'Cycle grip', 'KeyU'],
+  ['armory', 'Armory', 'KeyB'], ['music', 'Music', 'KeyM'], ['pause', 'Pause', 'KeyP'],
+  ['w1', 'Pulse carbine', 'Digit1'], ['w2', 'Shotgun', 'Digit2'], ['w3', 'Railgun', 'Digit3'], ['w4', 'SMG', 'Digit4'], ['w5', 'Launcher', 'Digit5'], ['w6', 'Blade', 'Digit6'],
+].map(([id, label, code]) => ({ id, label, code }));
+const PAD_MAP = { 0: 'Space', 1: 'KeyC', 2: 'KeyR', 3: 'KeyE', 4: 'KeyG', 5: 'KeyQ', 6: 'aim', 7: 'fire', 8: 'KeyB', 9: 'KeyP', 10: 'ShiftLeft', 11: 'Digit6', 12: 'KeyX', 13: 'KeyV', 14: 'KeyF', 15: 'KeyM' };
+const PAD_NAMES = { Space: 'Jump', KeyC: 'Crouch / slide', KeyR: 'Reload', KeyE: 'Next weapon', KeyG: 'Frag (hold)', KeyQ: 'EMP', aim: 'Aim', fire: 'Fire', KeyB: 'Armory', KeyP: 'Pause', ShiftLeft: 'Sprint (hold)', Digit6: 'Blade', KeyX: 'Stim', KeyV: 'Wall', KeyF: 'Dart', KeyM: 'Music' };
+installRemap(ACTIONS, () => settings);
+applySubtitles(settings);
 
 /* ---------- renderer / scene ---------- */
 const renderer = new THREE.WebGLRenderer({ antialias: !LOW, powerPreference: 'high-performance' });
@@ -281,10 +296,12 @@ function cycleAttachment(slot) {
 function pay(n, why) { save.afk += n; state.earned += n; persist(); if (why) toast(`+${n} AFK — ${why}`); }
 function onKill(spec, head, how = '', c = null) {
   state.kills++; save.arena.kills++;
-  const p = bounty(spec); pay(p);
+  const p = Math.round(bounty(spec) * diff(settings).pay); pay(p);
   killfeed([['ELIMINATED ', false], [spec.name, true], [`${head ? ' · HEADSHOT' : ''}${how ? ' · ' + how : ''} `, false], [`+${p} AFK`, true]], head);
   if (spec.boss) { state.bossDown = true; banner('HOWARD IS DOWN — HOLD THE FOLD', 4); audio.chord(330); }
-  if (c && Math.random() < 0.45) combat.dropPickup(c.x, c.z, Math.random() < 0.35 ? 'med' : 'ammo');
+  // supply: a runner low on rounds always gets an ammo crate; otherwise 45% (a third of those are med kits)
+  const w = armory.equippedWeapon, low = w && !w.ballistics.melee && armory.rounds(w.id) < armory.magCap;
+  if (c && (low || Math.random() < 0.45)) combat.dropPickup(c.x, c.z, !low && Math.random() < 0.35 ? 'med' : 'ammo');
   if (state.kills === EXTRACT.unlockKills) { banner('TRUTH AVE EXTRACTION UNLOCKED — NORTH, THE GOLD COLUMN', 4); audio.chord(523); }
 }
 /** One hit on bot i. Online: the server owns its HP (BOT_HIT); offline: local. */
@@ -346,6 +363,10 @@ function useTactical(id) {
 }
 
 /* ---------- waves (solo) ---------- */
+function resupply() { // wave cleared: two mags for every gun you carry
+  for (const id of SLOT_KEYS) { const w = weapon(id); if (w && owns(id) && !w.ballistics.melee) state.reserve[id] = (state.reserve[id] || 0) + w.ballistics.magCapacity * 2; }
+  toast('SUPPLY DROP: +2 magazines for every gun.');
+}
 function startWave(n) {
   state.wave = n; state.intermission = 0; save.arena.best = Math.max(save.arena.best, n); persist();
   const roster = waveRoster(n);
@@ -353,21 +374,21 @@ function startWave(n) {
     // farthest open spawn points from the runner first, rotating
     const pts = SPAWNS.slice().sort((a, b) => Math.hypot(b[0] - core.x, b[1] - core.z) - Math.hypot(a[0] - core.x, a[1] - core.z));
     const [x, z] = pts[k % Math.min(5, pts.length)];
-    combat.spawnBot(type, x + (Math.random() - 0.5) * 4, z + (Math.random() - 0.5) * 4);
+    const c = combat.spawnBot(type, x + (Math.random() - 0.5) * 4, z + (Math.random() - 0.5) * 4); combat.setHp(c, Math.round(c.hp * diff(settings).hp), Math.round(c.maxHp * diff(settings).hp));
   });
   banner(`WAVE ${n} — ${roster.length} SYNDICATE HOSTILES`, 3); audio.playTone(196, 0.5, 'sawtooth', 0.12);
 }
 function spawnBoss() {
   if (state.bossUp) return; state.bossUp = true;
   if (state.online) { netSend({ type: 'EXTRACT_ENTER' }); return; }
-  combat.spawnBot('howard_boss', 0, -40, buildHoward);
+  { const c = combat.spawnBot('howard_boss', 0, -40, buildHoward); combat.setHp(c, Math.round(c.hp * diff(settings).howard), Math.round(c.maxHp * diff(settings).howard)); }
   banner('HOWARD, KEEPER OF THE LEDGER, RISES', 4); audio.caption('Howard steps out of the fold. Hold your ground — 15 seconds in the light and you walk out paid.', 5000);
   audio.playTone(55, 1.2, 'sawtooth', 0.25); audio.playTone(82, 1.0, 'square', 0.12, 0.2);
 }
 function extract() {
   if (state.extracted) return; state.extracted = true;
   if (state.online) { netSend({ type: 'EXTRACTION_COMPLETE' }); return; } // server validates the hold and pays the ledger; EXTRACTED pays here
-  finishExtraction(EXTRACT.payout);
+  finishExtraction(Math.round(EXTRACT.payout * diff(settings).pay));
 }
 function finishExtraction(payout) {
   save.arena.extractions++; pay(payout); audio.chord(523); audio.chord(659);
@@ -439,7 +460,7 @@ function onNet(m) {
       const d = Math.hypot(m.start.x - core.x, m.start.z - core.z), pan = Math.max(-1, Math.min(1, ((m.start.x - core.x) * Math.cos(yaw) - (m.start.z - core.z) * Math.sin(yaw)) / (d || 1)));
       audio.gunshot(d, 'rifle', pan); if (m.targetId === myId && !m.hit) audio.whiz(pan); break;
     }
-    case 'DAMAGED': hurt(m.damage, m.attackerPos); break;
+    case 'DAMAGED': hurt(m.damage * diff(settings).dmg, m.attackerPos); break;
     case 'REMOTE_FIRE': combat.tracer(m.start.x, m.start.y, m.start.z, m.end.x, m.end.y, m.end.z, m.color); audio.gunshot(Math.hypot(m.start.x - core.x, m.start.z - core.z), 'rifle', 0); break;
     case 'PROJECTILE_DETONATE': combat.sparksAt(m.pos.x, m.pos.y, m.pos.z, m.color, 14); audio.explosion(); break;
     case 'EXTRACTED': finishExtraction(m.payout); break;
@@ -534,7 +555,7 @@ function deploy(online) {
   audio.init(); save.arena.handle ||= 'Runner'; persist();
   combat.reset(); combat.nextCrate = Infinity;
   Object.assign(state, { health: 100, kills: 0, wave: 0, earned: 0, intermission: online ? 0 : 2.5, zone: 0, bossUp: false, bossDown: false, extracted: false, paused: false, cooking: false, runTime: 0, stumble: 0, online, reserve: {} });
-  for (const id of SLOT_KEYS) { const w = weapon(id); if (w && !w.ballistics.melee) state.reserve[id] = w.ballistics.magCapacity * 3; }
+  for (const id of SLOT_KEYS) { const w = weapon(id); if (w && !w.ballistics.melee) state.reserve[id] = w.ballistics.magCapacity * (id === 'pulse_carbine' ? 7 : 4); }
   armory.reserve = state.reserve;
   tactical.reset(save.tactical.filter((id) => TACTICAL_CATALOG[id]));
   yaw = 0; pitch = 0; core.setPosition((Math.random() - 0.5) * 12, 30); core.speedBuff = 1;
@@ -564,7 +585,8 @@ $('btn-redeploy').addEventListener('click', () => {
   }
   const online = state.online; goSolo(); deploy(online);
 });
-$('btn-resume').addEventListener('click', () => { $('screen-pause').classList.add('hidden'); state.paused = false; lockMouse(); });
+function resume() { $('screen-pause').classList.add('hidden'); $('kc-settings').classList.add('hidden'); state.paused = false; lockMouse(); }
+$('btn-resume').addEventListener('click', resume);
 $('btn-quit').addEventListener('click', () => { $('screen-pause').classList.add('hidden'); state.paused = false; goSolo(); combat.reset(); showPhase('title'); renderBadge(); });
 $('btn-music').addEventListener('click', toggleMusic);
 $('kc-shop-close').addEventListener('click', closeShop);
@@ -588,12 +610,14 @@ window.addEventListener('keydown', (e) => {
   if (e.code === 'KeyB') { e.preventDefault(); if (state.shop) closeShop(); else openShop(); return; }
   if (e.code === 'Escape' && state.shop) { closeShop(); return; }
   if (e.code === 'KeyM') { toggleMusic(); return; }
+  if (e.code === 'KeyP' || (e.code === 'Escape' && !document.pointerLockElement)) { if ($('screen-pause').classList.contains('hidden')) pause(); else resume(); return; }
   if (!running()) return;
   if (['Space', 'Tab'].includes(e.code)) e.preventDefault();
   if (!keys[e.code] && e.code === 'Space') jumpEdge = true;
   keys[e.code] = true;
   const n = /^Digit([1-6])$/.exec(e.code); if (n) { equip(SLOT_KEYS[+n[1] - 1]); return; }
   if (e.code === 'KeyR') armory.reload();
+  if (e.code === 'KeyE') cycleWeapon(1);
   if (e.code === 'KeyT') cycleAttachment('optic'); if (e.code === 'KeyY') cycleAttachment('muzzle'); if (e.code === 'KeyU') cycleAttachment('underbarrel');
   const tac = TAC_KEYS[e.code];
   if (tac === 'frag_grenade') { if (!e.repeat && !state.cooking) { if (tactical.startCook()) state.cooking = true; else useTactical('frag_grenade'); } }
@@ -603,7 +627,7 @@ window.addEventListener('keyup', (e) => { keys[e.code] = false; if (e.code === '
 window.addEventListener('blur', () => { for (const k in keys) keys[k] = false; state.firing = false; armory.adsHeld = false; });
 document.addEventListener('mousemove', (e) => {
   if (document.pointerLockElement !== renderer.domElement || !running()) return;
-  const sens = 0.0022 * Math.min(1, camera.fov / 75); yaw -= e.movementX * sens; pitch = Math.max(-1.35, Math.min(1.35, pitch - e.movementY * sens));
+  const sens = 0.0022 * settings.sens * Math.min(1, camera.fov / 75); yaw -= e.movementX * sens; pitch = Math.max(-1.35, Math.min(1.35, pitch - e.movementY * sens * (settings.invertY ? -1 : 1)));
 });
 renderer.domElement.addEventListener('mousedown', (e) => {
   if (e.button === 2 && armory.equippedWeapon && !armory.equippedWeapon.ballistics.melee) armory.adsHeld = true;
@@ -626,7 +650,7 @@ if (touch.active) {
         const r = stick.getBoundingClientRect(), dx = t.clientX - (r.left + r.width / 2), dy = t.clientY - (r.top + r.height / 2), L = Math.min(45, Math.hypot(dx, dy)), a = Math.atan2(dy, dx);
         touch.fx = Math.cos(a) * L / 45; touch.fz = -Math.sin(a) * L / 45; knob.style.transform = `translate(${Math.cos(a) * L}px, ${Math.sin(a) * L}px)`;
       } else if (t.identifier === touch.lookId) {
-        yaw -= (t.clientX - touch.lx) * 0.005; pitch = Math.max(-1.35, Math.min(1.35, pitch - (t.clientY - touch.ly) * 0.005)); touch.lx = t.clientX; touch.ly = t.clientY;
+        const k = 0.005 * settings.sens; yaw -= (t.clientX - touch.lx) * k; pitch = Math.max(-1.35, Math.min(1.35, pitch - (t.clientY - touch.ly) * k * (settings.invertY ? -1 : 1))); touch.lx = t.clientX; touch.ly = t.clientY;
       }
     }
   }, { passive: true });
@@ -636,25 +660,65 @@ if (touch.active) {
     const t = b.dataset.t;
     b.addEventListener('touchstart', (e) => {
       e.preventDefault(); audio.init();
-      if (t === 'fire') { state.firing = true; state.fireEdge = true; } else if (t === 'aim') armory.adsHeld = !armory.adsHeld; else if (t === 'jump') jumpEdge = true;
-      else if (t === 'sprint') { touch.sprint = !touch.sprint; b.classList.toggle('on', touch.sprint); } else if (t === 'reload') armory.reload(); else if (t === 'frag') useTactical('frag_grenade');
-      else if (t === 'next') cycleWeapon(1); else if (t === 'shop') openShop(); else if (t === 'pause') pause();
+      if (t === 'fire') { state.firing = true; state.fireEdge = true; } else if (t === 'aim') { armory.adsHeld = !armory.adsHeld; b.classList.toggle('on', armory.adsHeld); } else if (t === 'jump') jumpEdge = true;
+      else if (t === 'sprint') { touch.sprint = !touch.sprint; b.classList.toggle('on', touch.sprint); } else if (t === 'crouch') keys.KeyC = true; else if (t === 'reload') armory.reload();
+      else if (t === 'frag') { if (tactical.startCook()) state.cooking = true; else useTactical('frag_grenade'); } else if (t === 'next') cycleWeapon(1);
+      else if (t === 'more') { $('touch').classList.toggle('more-open'); b.classList.toggle('on'); }
+      else if (t === 'emp') useTactical('emp_pulse'); else if (t === 'stim') useTactical('stim_injector'); else if (t === 'shield') useTactical('deploy_shield'); else if (t === 'dart') useTactical('recon_dart');
+      else if (t === 'blade') equip('tactical_blade'); else if (t === 'music') toggleMusic(); else if (t === 'shop') openShop(); else if (t === 'pause') pause();
     }, { passive: false });
-    if (t === 'fire') b.addEventListener('touchend', () => { state.firing = false; });
+    b.addEventListener('touchend', () => { if (t === 'fire') state.firing = false; if (t === 'crouch') keys.KeyC = false; if (t === 'frag' && state.cooking) useTactical('frag_grenade'); });
   });
 }
+
+/* ---------- controller ---------- */
+const pad = { x: 0, y: 0, menuPrev: {}, focus: 0 };
+const gamepad = new GamepadInput({
+  active: () => running(),
+  move: (x, y) => { pad.x = x; pad.y = y; },
+  look: (dx, dy) => { const z = Math.min(1, camera.fov / 75); yaw += dx * z; pitch = Math.max(-1.35, Math.min(1.35, pitch + dy * z)); },
+  fire: (d) => { state.firing = d && running(); if (d) state.fireEdge = true; },
+  aim: (d) => { armory.adsHeld = d && !!armory.equippedWeapon && !armory.equippedWeapon.ballistics.melee; },
+  press: (code, down) => { const ev = new KeyboardEvent(down ? 'keydown' : 'keyup', { code, bubbles: true }); ev.bbDirect = true; window.dispatchEvent(ev); },
+  notice: (m) => toast(m),
+}, PAD_MAP, () => settings);
+/** Menus with a controller: d-pad / left stick moves the highlight, A presses it, B backs out. */
+function padMenus() {
+  const p = [...(navigator.getGamepads ? navigator.getGamepads() : [])].find((g) => g && g.connected); if (!p) return;
+  const open = ['kc-settings', 'kc-armory', 'screen-pause', 'screen-over', 'screen-title'].map($).find((n) => n && !n.classList.contains('hidden'));
+  if (!open) return;
+  const list = [...open.querySelectorAll('button:not(:disabled), input[type=range]')]; if (!list.length) return;
+  const edge = (i, on) => { const was = pad.menuPrev[i]; pad.menuPrev[i] = on; return on && !was; };
+  const down = edge('d', p.buttons[13]?.pressed || (p.axes[1] || 0) > 0.6), up = edge('u', p.buttons[12]?.pressed || (p.axes[1] || 0) < -0.6);
+  if (down) pad.focus = (pad.focus + 1) % list.length; if (up) pad.focus = (pad.focus - 1 + list.length) % list.length;
+  pad.focus = Math.min(pad.focus, list.length - 1);
+  if (down || up || document.activeElement === document.body) list[pad.focus].focus();
+  if (edge('a', p.buttons[0]?.pressed)) list[pad.focus].click();
+  if (edge('b', p.buttons[1]?.pressed)) { if (!$('kc-settings').classList.contains('hidden')) closeSettings(); else if (state.shop) closeShop(); else if (state.paused) resume(); }
+}
+
+/* ---------- settings panel ---------- */
+function openSettings() {
+  renderSettings($('kc-settings-body'), { actions: ACTIONS, settings, padMap: PAD_MAP, padActions: PAD_NAMES, title: 'SETTINGS — KILLA CITY ARENA' });
+  $('kc-settings').classList.remove('hidden'); if (document.pointerLockElement) document.exitPointerLock();
+}
+function closeSettings() { $('kc-settings').classList.add('hidden'); if (state.phase === 'playing' && $('screen-pause').classList.contains('hidden')) resume(); }
+$('btn-settings').addEventListener('click', openSettings);
+$('btn-settings2').addEventListener('click', openSettings);
+$('kc-settings-close').addEventListener('click', closeSettings);
 
 /* ---------- main loop ---------- */
 const clock = new THREE.Clock();
 function frame() {
   requestAnimationFrame(frame);
   const dt = Math.min(clock.getDelta(), 0.05);
+  if (gamepad.poll(dt) && !running()) padMenus();
   if (state.toastT > 0 && (state.toastT -= dt) <= 0) $('event-toast').hidden = true;
   if (state.bannerT > 0 && (state.bannerT -= dt) <= 0) $('kc-banner').hidden = true;
   if (state.phase !== 'playing' || state.paused) { if (state.phase === 'title') { yaw += dt * 0.05; camera.position.set(Math.sin(yaw) * 40, 14, Math.cos(yaw) * 40); camera.lookAt(0, 3, -10); } draw(); return; }
   state.runTime += dt;
   core.yaw = yaw; core.pitch = pitch;
-  const forward = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0) + touch.fz, right = (keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0) + touch.fx;
+  const forward = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0) + touch.fz + pad.y, right = (keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0) + touch.fx + pad.x;
   core.speedBuff = Math.max(tactical.speedMult, core.speedBuff > 1 ? core.speedBuff - dt * 0.2 : 1);
   const tel = core.step(dt, { forward, right, sprint: !!(keys.ShiftLeft || keys.ShiftRight) || touch.sprint, jumpPressed: jumpEdge, jumpHeld: !!keys.Space, crouch: !!(keys.KeyC || keys.ControlLeft), slide: false, grappleHeld: false });
   jumpEdge = false;
@@ -673,15 +737,22 @@ function frame() {
   if (state.firing) {
     const r = armory.fire(state.fireEdge, tel.biometrics.speedMps / core.sprintSpeed);
     if (r && r.melee) meleeStrike(r);
-    else if (r && r.dry) { if (state.fireEdge) { audio.playTone(180, 0.05, 'square', 0.06); toast('Out of ammo — buy mags in the armory (B) or grab a crate.'); } }
+    else if (r && r.dry) {
+      if (state.fireEdge) audio.playTone(180, 0.05, 'square', 0.06);
+      // dry and nothing left for this gun: swap to the next gun with rounds, else the blade
+      const next = SLOT_KEYS.find((id) => owns(id) && id !== armory.equippedWeapon.id && (weapon(id).ballistics.melee ? false : (state.reserve[id] || 0) > 0)) || 'tactical_blade';
+      equip(next); toast(`Out of rounds — switched to ${weapon(next).name}. Crates drop from eliminations; mags in the armory (B).`);
+    }
     else if (r) {
-      pitch = Math.min(1.35, pitch + r.pitch); yaw += r.yaw;
+      pitch = Math.min(1.35, pitch + r.pitch); yaw += r.yaw; state.recoil = (state.recoil || 0) + r.pitch;
       const w = armory.equippedWeapon, kind = w.id === 'void_shotgun' ? 'shotgun' : w.id === 'rail_sniper' ? 'rail' : w.id === 'plasma_launcher' ? 'launcher' : w.id === 'arc_smg' ? 'smg' : 'rifle';
       audio.gunshot(0, kind, 0, armory.stats && armory.stats.silent);
       if (state.online && (fxT -= 1) <= 0) { fxT = 2; const f = new THREE.Vector3(0, 0, -1).applyQuaternion(camera.quaternion); netSend({ type: 'FIRE_EFFECT', start: { x: camera.position.x, y: camera.position.y - 0.15, z: camera.position.z }, end: { x: camera.position.x + f.x * 60, y: camera.position.y + f.y * 60, z: camera.position.z + f.z * 60 }, color: w.pbrSpec.emissiveHex }); }
     }
     state.fireEdge = false;
   }
+  // recoil recovery: the muzzle settles back toward where you were aiming (most of the kick, not all of it)
+  if (state.recoil > 0) { const back = Math.min(state.recoil, (state.firing ? 0.35 : 1.6) * dt * Math.max(0.4, state.recoil * 6)); pitch -= back * 0.85; state.recoil -= back; }
   armory.feetY = core.y - EYE;
   for (const h of armory.update(dt, tel.biometrics.speedMps, null, core.spatialIndex, combat.targets())) {
     if (h.target === 'splash') { applyBlast(h); audio.explosion(); }
@@ -696,7 +767,7 @@ function frame() {
 
   // Syndicate AI (solo) / puppets (online)
   const out = combat.update(dt, { px: core.x, py: core.y, pz: core.z, yaw, speed: tel.biometrics.speedMps, inCar: false, los: crewLOS, active: false, safe: true, blocked, camera });
-  if (!state.online) for (const h of out.hits) hurt(h.damage, h.from);
+  if (!state.online) for (const h of out.hits) hurt(h.damage * diff(settings).dmg, h.from);
   for (const k of out.pickups) {
     if (k === 'med') { state.health = Math.min(100, state.health + 35); toast('+35 HEALTH'); }
     else { const w = armory.equippedWeapon; for (const id of SLOT_KEYS) { const s = weapon(id); if (s && !s.ballistics.melee) state.reserve[id] = (state.reserve[id] || 0) + Math.ceil(s.ballistics.magCapacity * (w && w.id === id ? 1 : 0.5)); } toast('AMMO CRATE: magazines restocked'); }
@@ -704,7 +775,7 @@ function frame() {
   }
   if (!state.online) {
     if (state.intermission > 0) { state.intermission -= dt; if (state.intermission <= 0) startWave(state.wave + 1); }
-    else if (state.wave > 0 && combat.alive === 0) { state.intermission = 6; banner(`WAVE ${state.wave} CLEARED — WAVE ${state.wave + 1} IN 6 s · [B] ARMORY`, 5); }
+    else if (state.wave > 0 && combat.alive === 0) { resupply(); state.intermission = 6; banner(`WAVE ${state.wave} CLEARED — WAVE ${state.wave + 1} IN 6 s · [B] ARMORY`, 5); }
   }
 
   // extraction fold
@@ -741,4 +812,4 @@ window.addEventListener('resize', () => { camera.aspect = window.innerWidth / wi
   showPhase('title'); frame();
 })();
 
-window.KillaCity = { state, save, combat, armory, tactical, core, scene, camera, deploy, gameOver, startWave, spawnBoss, extract, equip, applyBlast, hurt, onNet, hasLineOfSight, blocked, get remotes() { return remotes; }, ARENA_LAYOUT, EXTRACT };
+window.KillaCity = { look(y, p) { yaw = y; pitch = p; }, get yaw() { return yaw; }, state, save, combat, armory, tactical, core, scene, camera, deploy, gameOver, startWave, spawnBoss, extract, equip, applyBlast, hurt, onNet, hasLineOfSight, blocked, get remotes() { return remotes; }, ARENA_LAYOUT, EXTRACT };
