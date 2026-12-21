@@ -301,3 +301,13 @@ body.punch-l::after, body.punch-r::after { content: '👊🏾'; position: fixed;
 body.punch-l::after { left: 34%; } body.punch-r::after { right: 34%; transform: scaleX(-1); }
 @keyframes ta-jab { 0% { translate: 0 60px; opacity: 0.9; } 35% { translate: 0 -170px; opacity: 1; } 100% { translate: 0 80px; opacity: 0; } }
 body.driving.punch-l::after, body.driving.punch-r::after { display: none; }
+
+/* THE HIGHWAY: get on I-70 to another Truth Ave city */
+.highway { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin: 10px 0 4px; text-align: left; }
+.highway .hw-head { grid-column: 1 / -1; color: #93c5fd; letter-spacing: .2em; font-size: 11px; display: flex; align-items: center; gap: 8px; }
+.highway .hw-head::before { content: '70'; display: inline-grid; place-items: center; width: 22px; height: 22px; font: 900 11px system-ui, sans-serif; color: #fff; background: #1d4ed8; border-top: 3px solid #c81e1e; border-radius: 3px 3px 10px 10px; }
+.highway .hw-go { display: grid; gap: 2px; padding: 9px 12px; border-radius: 8px; border: 1px solid rgba(59,130,246,.55); background: rgba(29,78,216,.14); color: #eef2f8; cursor: pointer; text-align: left; font: inherit; }
+.highway .hw-go strong { font-size: 14px; } .highway .hw-go span { font-size: 11px; color: #9fb4d8; }
+.highway .hw-go:hover, .highway .hw-go:focus-visible { border-color: #f5b942; background: rgba(29,78,216,.28); outline: none; }
+.highway .hw-fine { grid-column: 1 / -1; color: #94a3b8; font-size: 11px; margin: 0; }
+@media (max-width: 560px) { .highway { grid-template-columns: 1fr; } }

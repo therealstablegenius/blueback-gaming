@@ -42,6 +42,7 @@ import { reserveStorefronts, placeStorefronts } from './kc-storefronts.js';
 import { CITY, cityText } from './truth-ave-city.js';
 import { buildCitySet } from './stl-landmarks.js';
 import { renderLive } from './live-feeds.js';
+import { GATEWAYS, CITY_ORDER, tripMiles, leaveCity, takeArrival } from './truth-ave-travel.js';
 
 const $ = (id) => document.getElementById(id);
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -50,6 +51,42 @@ const coarse = window.matchMedia('(pointer: coarse)').matches;
 const LOW = QUALITY_LOW;
 const params = new URLSearchParams(location.search);
 renderLive(document.getElementById('live-feeds'), CITY.id, CITY.name.toUpperCase());
+
+/* ---------- THE HIGHWAY: I-70 connects every Truth Ave city ---------- */
+const arrival = takeArrival(CITY.id); // you drove in from I-70: same ride, same health, same heat
+function currentRide() {
+  const d = vehicles && vehicles.driving;
+  return { veh: d ? d.kind : 'car', color: d && d.color, hp: state.phase === 'running' ? state.health : 100, heat: police ? police.heat : 0 };
+}
+function hitTheHighway(to) {
+  const ride = currentRide();
+  if (ride.heat > 0) audio.caption('Police are on you — the Highway Patrol will be listening.', 2500);
+  leaveCity(CITY.id, to, ride);
+}
+(function buildHighway() {
+  const box = document.getElementById('highway'); if (!box || !GATEWAYS[CITY.id]) return;
+  const head = document.createElement('div'); head.className = 'hw-head'; head.textContent = `THE HIGHWAY · I-70 EXIT ${GATEWAYS[CITY.id].exit}`; box.append(head);
+  for (const id of CITY_ORDER) {
+    if (id === CITY.id) continue;
+    const g = GATEWAYS[id], b = document.createElement('button');
+    b.type = 'button'; b.className = 'hw-go'; b.dataset.city = id;
+    b.innerHTML = `<strong>${g.name}</strong><span>${Math.round(tripMiles(CITY.id, id))} mi · Exit ${g.exit}${g.spur ? ' · ' + g.spur : ''}</span>`;
+    b.addEventListener('click', () => hitTheHighway(id));
+    box.append(b);
+  }
+  const fine = document.createElement('p'); fine.className = 'hw-fine'; fine.textContent = 'You keep your ride (car or bike), your health and your heat. Take the exit at the other end and you roll straight in.';
+  box.append(fine);
+})();
+function applyArrival() {
+  if (!arrival || arrival.used || state.mode === 'howard' || !vehicles) return;
+  arrival.used = true;
+  state.health = arrival.hp;
+  const x = core.x + 2.6, z = core.z;
+  const car = vehicles.add(x, z, yaw + Math.PI, arrival.color, arrival.veh); car.stolen = true;
+  toggleCar();
+  if (arrival.heat > 0) police?.crime(arrival.heat, 0, 'HIGHWAY PATROL RADIOED AHEAD');
+  toast(`Off I-70 at Exit ${arrival.via} — welcome to ${CITY.name}.${arrival.hp < 100 ? ` (${arrival.hp}% health)` : ''}${arrival.heat > 0 ? ' The Highway Patrol called ahead.' : ''} Pause (P) → THE HIGHWAY to drive on.`);
+}
 // Other cities (St. Louis): every on-screen string, now and later, gets the city's wording; the story intro
 // goes on the start screen.
 if (CITY.text.length) {
@@ -1083,6 +1120,7 @@ function startRun(mode = 'runner') {
   logEvent('RUN_START', { runner: mode === 'howard' ? 'howard' : state.character, bound: state.boundStart });
   net.connect({ rid: save.rid, name: save.callsign || (mode === 'howard' ? 'Howard' : RUNNERS[state.character].name), character: state.character, role: mode, bound: mode === 'runner' && save.soul === 'bound', boundAt: save.boundAt || 0 });
   if (state.boundStart) net.event('sentinel');
+  applyArrival();
 }
 
 function resetToIntro() {
@@ -2046,4 +2084,4 @@ boot().catch((err) => {
 });
 
 // Exposed for tests and the console.
-window.TruthAve = { city: CITY.id, get atlas() { return atlas; }, get stl() { return stlSet; }, get skyline() { return kcSkyline; }, get storefronts() { return storefronts; }, look(y, p) { yaw = y; pitch = p; }, get police() { return police; }, wpPos, hasLineOfSight, findItem, buyTactical, openGunsmith, closeGunsmith, streetBlocked, onCrewDown, useTactical, get tactical() { return tactical; }, get combat() { return combat; }, get vehicles() { return vehicles; }, hurt, toggleCar, addAmmo, get traffic() { return traffic; }, radio, cityLook, applyLight, get composer() { return composer; }, state, howard, clip, rivals, sentinels, get transit() { return transit; }, get clipPlayer() { return clipPlayer; }, TASKS, STORE_CATALOG, armory, net, AXIOM_ARMORY_CATALOG, buyArmory, equipWeapon, throwThumper, useCloak, get core() { return core; }, atlas, scene, camera, save, completeTask, triggerEnding, startRun, resetToIntro, renderer };
+window.TruthAve = { city: CITY.id, arrival, hitTheHighway, currentRide, get atlas() { return atlas; }, get stl() { return stlSet; }, get skyline() { return kcSkyline; }, get storefronts() { return storefronts; }, look(y, p) { yaw = y; pitch = p; }, get police() { return police; }, wpPos, hasLineOfSight, findItem, buyTactical, openGunsmith, closeGunsmith, streetBlocked, onCrewDown, useTactical, get tactical() { return tactical; }, get combat() { return combat; }, get vehicles() { return vehicles; }, hurt, toggleCar, addAmmo, get traffic() { return traffic; }, radio, cityLook, applyLight, get composer() { return composer; }, state, howard, clip, rivals, sentinels, get transit() { return transit; }, get clipPlayer() { return clipPlayer; }, TASKS, STORE_CATALOG, armory, net, AXIOM_ARMORY_CATALOG, buyArmory, equipWeapon, throwThumper, useCloak, get core() { return core; }, atlas, scene, camera, save, completeTask, triggerEnding, startRun, resetToIntro, renderer };

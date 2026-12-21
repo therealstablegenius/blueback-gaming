@@ -499,3 +499,27 @@ test('hallway v3: three zones, chess on the games wall, Missouri cities as plaqu
  assert.ok(html.includes('class="fp-door door-chess" href="#/chess"'));
  const css = fs.readFileSync('axiom0-casino/floor/floor.css', 'utf8'); assert.match(css, /Hallway arrangement v3/);
 });
+test('I-70 is the transportation layer: leave a city, drive, roll into the next in the same ride', async () => {
+ const fs = await import('node:fs');
+ const T = await floor('truth-ave-travel.js');
+ const mem = new Map(); globalThis.window = { sessionStorage: { getItem: (k) => mem.get(k) ?? null, setItem: (k, v) => mem.set(k, v), removeItem: (k) => mem.delete(k) } };
+ const X = await floor('i70-exits.js');
+ for (const id of T.CITY_ORDER) { const g = T.GATEWAYS[id], st = X.STOPS.find((t) => t.exit === g.exit); assert.ok(st, id + ' gateway is a stop'); assert.equal(st.city, id); assert.ok(Math.abs(st.mile - g.mile) < 0.01); }
+ assert.equal(T.tripDir('kc', 'stl'), 1); assert.equal(T.tripDir('stl', 'como'), -1); assert.ok(Math.abs(T.tripMiles('kc', 'stl') - 244.92) < 0.01);
+ let went = null; const go = (u) => { went = u; };
+ T.leaveCity('kc', 'stl', { veh: 'bike', color: 0xb02222, hp: 72, heat: 2 }, go); assert.equal(went, '/i70?trip=kc-stl');
+ const d = T.pendingDeparture('?trip=kc-stl'); assert.equal(d.veh, 'bike'); assert.equal(d.hp, 72); assert.equal(d.heat, 2);
+ assert.equal(T.pendingDeparture('?trip=kc-kc'), null); assert.equal(T.pendingDeparture('?trip=kc-mars'), null);
+ assert.equal(T.pendingDeparture('?trip=como-jc').hp, 100, 'a shared link still works with a default ride');
+ T.arriveCity('stl', { veh: 'bike', color: 0xb02222, hp: 72, heat: 1 }, go); assert.equal(went, '/st-louis');
+ assert.equal(T.takeArrival('kc'), null, 'an arrival is only for its own city');
+ const a = T.takeArrival('stl'); assert.equal(a.via, '249B'); assert.equal(a.veh, 'bike'); assert.equal(a.hp, 72);
+ assert.equal(T.takeArrival('stl'), null, 'consumed once');
+ delete globalThis.window;
+ const i70 = fs.readFileSync('axiom0-casino/floor/i70.js', 'utf8');
+ assert.match(i70, /arriveCity\(M\.travel\.to, rideOut\(\)\)/); assert.match(i70, /RADAR = ride\.heat > 0 \? 33\.53/);
+ const ta = fs.readFileSync('axiom0-casino/floor/truth-ave.js', 'utf8');
+ assert.match(ta, /const arrival = takeArrival\(CITY\.id\)/); assert.match(ta, /leaveCity\(CITY\.id, to, ride\)/); assert.match(ta, /applyArrival\(\);/);
+ assert.ok(fs.readFileSync('axiom0-casino/floor/truth-ave.html', 'utf8').includes('id="highway"'));
+ assert.ok(fs.readFileSync('deploy/build-casino.mjs', 'utf8').includes("'truth-ave-travel.js'"));
+});

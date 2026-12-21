@@ -76,7 +76,7 @@ export class VehicleSystem {
     // procedural PBR muscle car (clearcoat) or street bike, both driven by the 6-DOF aerospace vehicle core
     const bike = kind === 'bike';
     const mesh = bike ? buildBike(color) : createProceduralMuscleCar({ paintColor: color }).root; mesh.position.set(x, 0.023, z); mesh.rotation.y = yaw; this.scene.add(mesh);
-    const car = { mesh, x, z, yaw, v: 0, kind, hw: bike ? 0.4 : 0.95, hl: bike ? 1.15 : 2.3, collider: { minX: 0, maxX: 0, minZ: 0, maxZ: 0, maxY: 1.8, vx: 0, vz: 0, tag: 'PARKED' } };
+    const car = { mesh, x, z, yaw, v: 0, kind, color, hw: bike ? 0.4 : 0.95, hl: bike ? 1.15 : 2.3, collider: { minX: 0, maxX: 0, minZ: 0, maxZ: 0, maxY: 1.8, vx: 0, vz: 0, tag: 'PARKED' } };
     this.updateCollider(car); this.cars.push(car); return car;
   }
   updateCollider(car) {

@@ -52,3 +52,7 @@ body.touch .i70-dash { bottom: auto; top: 120px; transform: scale(.8); transform
 .live-link { display: block; padding: 11px 14px; border-radius: 10px; border: 1px solid rgba(255,255,255,.18); background: rgba(255,255,255,.05); color: #eef2f8; text-decoration: none; font-weight: 600; }
 .live-link:hover { border-color: #f5b942; }
 .live-fine { color: #94a3b8; font-size: 12px; margin: 4px 0 8px; }
+.i70-trip { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,.12); }
+.i70-trip .i70-kicker { flex-basis: 100%; }
+.i70-trip label { font-size: 13px; color: #cbd5e1; display: flex; gap: 6px; align-items: center; }
+.i70-trip select { background: #0b1222; color: #eef2f8; border: 1px solid rgba(59,130,246,.6); border-radius: 6px; padding: 6px 8px; font: inherit; }

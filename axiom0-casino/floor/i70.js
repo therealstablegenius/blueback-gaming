@@ -11,8 +11,10 @@ import * as THREE from './three.module.js';
 import { EXITS, STOPS, RIVERS, BILLBOARDS, I70_LENGTH_MI } from './i70-exits.js';
 import { archGeometry } from './stl-landmarks.js';
 import { renderLive, regionForMile } from './live-feeds.js';
+import { GATEWAYS, CITY_ORDER, tripDir, pendingDeparture, arriveCity } from './truth-ave-travel.js';
 
-const S = 55, L = I70_LENGTH_MI * S, LIMIT = 31.29 /* 70 mph */, RADAR = 35.76 /* 80 mph */;
+const S = 55, L = I70_LENGTH_MI * S, LIMIT = 31.29 /* 70 mph */;
+let RADAR = 35.76 /* 80 mph; 75 if a city's police radioed ahead */;
 const MPH = (v) => v * 2.23694;
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -283,11 +285,31 @@ function nextExit() {
 function nextStop() { const m = mileOf(st.s); let best = null; for (const t of STOPS) { const ahead = (t.mile - m) * st.dir; if (ahead > -0.05 && (!best || ahead < best.ahead)) best = { t, ahead }; } return best; }
 
 /* ---------------- start / stops / end */
+/* ---------------- THE HIGHWAY: city-to-city trips (the Truth Ave transportation layer) */
+const TRIP_FOOD = { kc: 'GATE CITY BAR-B-Q', como: 'HOLE TRUTH DONUTS', jc: 'CENTRAL CREAMERY', stl: 'BLACK CASTLE' };
+function tripMode(from, to) {
+  const g0 = GATEWAYS[from], g1 = GATEWAYS[to], dir = tripDir(from, to);
+  return { label: `${g0.name.toUpperCase()} → ${g1.name.toUpperCase()}`, dir, startMile: g0.mile + 0.12 * dir, goal: g1.exit, travel: { from, to },
+    goalBtn: `Roll into ${g1.name}`, arrive: g1.name.toUpperCase(),
+    intro: `I-70 ${dir > 0 ? 'EAST' : 'WEST'} out of ${g0.name}. ${g1.name} is Exit ${g1.exit}${g1.spur ? `, then ${g1.spur}` : ''} — ★ STOP signs mark it. ${Math.round(Math.abs(g1.mile - g0.mile))} miles; stops for ${TRIP_FOOD[to] ? 'gas and food' : 'gas'} on the way.` };
+}
+let playerColor = 0xf5b942, rideIn = null;
+function rideOut() { return { veh: st.veh, color: playerColor, hp: Math.max(25, Math.round(100 - st.dmg)), heat: st.fled ? 1 : 0 }; }
+function startTrip(from, to, ride = {}) {
+  MODES.trip = tripMode(from, to); rideIn = ride;
+  playerColor = Number.isFinite(ride.color) ? ride.color : 0xf5b942;
+  RADAR = ride.heat > 0 ? 33.53 /* 75 mph */ : 35.76;
+  start('trip', ride.veh === 'bike' ? 'bike' : 'car');
+  if (Number.isFinite(ride.hp)) st.dmg = Math.max(0, Math.min(70, 100 - ride.hp));
+  if (ride.heat > 0) setTimeout(() => toast(`Police radioed the Highway Patrol from ${GATEWAYS[from].name} — radar trips at 75 today.`, 4500), 6800);
+}
 function start(mode, veh) {
   audioInit(); st.mode = mode; st.veh = veh; const M = MODES[mode];
+  if (mode !== 'trip') { RADAR = 35.76; playerColor = 0xf5b942; rideIn = null; }
+  st.fled = false; st.fledAny = false;
   Object.assign(st, { phase: 'drive', dir: M.dir, s: M.startMile * S, r: LANE_OUT, lv: 0, v: 0, fuel: 100, dmg: 0, time: 0, tickets: 0, crashes: 0, stops: 0, leg: 'out', carrying: null, warm: 0, chase: null, pulled: 0 });
   if (player) scene.remove(player);
-  player = veh === 'bike' ? makeBike(0xf5b942) : makeCar(0xf5b942); scene.add(player);
+  player = veh === 'bike' ? makeBike(playerColor) : makeCar(playerColor); scene.add(player);
   traffic.forEach((c) => spawn(c, st.s, false)); troopers.forEach((t) => Object.assign(t, { s: t.home, v: 0, state: 'parked' }));
   $('i70-menu').hidden = true; $('i70-hud').hidden = false; $('i70-stop').hidden = true; $('i70-end').hidden = true;
   st.said = 0;
@@ -302,18 +324,19 @@ function tryExit() {
 }
 function openStop(t) {
   st.phase = 'stop'; st.v = 0; st.stops++;
-  if (st.chase) { st.time += 10; toast(`You ducked off at ${t.town}. The trooper rolls on by.`); endChase(); }
+  if (st.chase) { st.time += 10; st.fled = true; st.fledAny = true; toast(`You ducked off at ${t.town}. The trooper rolls on by.`); endChase(); } else st.fled = false;
   const M = MODES[st.mode], goal = M.goal && stopAt(st.leg === 'out' ? M.goal : M.back);
   $('i70-stop-title').textContent = `EXIT ${t.exit} · ${t.town}`;
   const box = $('i70-stop-actions'); box.textContent = '';
   const btn = (label, fn, cls = '') => { const b = document.createElement('button'); b.type = 'button'; b.className = 'i70-btn ' + cls; b.textContent = label; b.addEventListener('click', fn); box.append(b); return b; };
   btn(`⛽ Fill up (${Math.round(100 - st.fuel)}% of a tank, +6 s)`, () => { st.fuel = 100; st.time += 6; beep(900, 0.1); toast('Tank full.'); });
   if (t.food) btn(`🍽 ${t.food} — ${t.bite} (fix the ride, +8 s)`, () => { st.dmg = Math.max(0, st.dmg - 45); st.time += 8; beep(660, 0.12); toast(`${t.bite[0].toUpperCase() + t.bite.slice(1)} from ${t.food}. Back to it.`); });
-  if (goal && t.exit === goal.exit) {
+  if (M.travel && t.exit === M.goal) btn(`★ ${M.goalBtn} ▸`, () => arriveCity(M.travel.to, rideOut()), 'gold');
+  else if (goal && t.exit === goal.exit) {
     if (st.leg === 'out') btn(`★ ${M.goalBtn}`, () => arrive(goal), 'gold');
     else btn(`★ ${M.backBtn}`, () => finish(true), 'gold');
   }
-  if (t.city) btn(`Play Truth Ave: ${t.town.split(' (')[0]} ▸`, () => { location.href = { kc: '/truth-ave', stl: '/st-louis', como: '/columbia', jc: '/jefferson-city' }[t.city]; });
+  if (t.city && !(M.travel && M.travel.to === t.city && t.exit === M.goal)) btn(`Exit into Truth Ave: ${GATEWAYS[t.city].name} ▸`, () => arriveCity(t.city, rideOut()));
   btn('Back on I-70 ▸', () => { st.phase = 'drive'; $('i70-stop').hidden = true; st.r = LANE_OUT; }, 'primary');
   $('i70-stop').hidden = false;
 }
@@ -352,6 +375,16 @@ let pickedMode = 'castle', pickedVeh = 'car';
 document.querySelectorAll('[data-mode]').forEach((b) => b.addEventListener('click', () => { pickedMode = b.dataset.mode; document.querySelectorAll('[data-mode]').forEach((x) => x.classList.toggle('on', x === b)); }));
 document.querySelectorAll('[data-veh]').forEach((b) => b.addEventListener('click', () => { pickedVeh = b.dataset.veh; document.querySelectorAll('[data-veh]').forEach((x) => x.classList.toggle('on', x === b)); }));
 $('i70-go')?.addEventListener('click', () => start(pickedMode, pickedVeh));
+// ROAD TRIP: city to city, ending inside that city's Truth Ave
+const tripFrom = $('trip-from'), tripTo = $('trip-to');
+for (const sel of [tripFrom, tripTo]) if (sel) for (const id of CITY_ORDER) { const o = document.createElement('option'); o.value = id; o.textContent = GATEWAYS[id].name; sel.append(o); }
+if (tripTo) tripTo.value = 'stl';
+$('trip-go')?.addEventListener('click', () => { if (tripFrom.value === tripTo.value) return toast('Pick two different cities.'); startTrip(tripFrom.value, tripTo.value, { veh: pickedVeh }); });
+// sent here from a Truth Ave city's pause menu: skip the menu, you're already rolling
+const departure = pendingDeparture();
+if (departure) startTrip(departure.from, departure.to, departure);
+addEventListener('pointerdown', () => { try { ac && ac.state === 'suspended' && ac.resume(); } catch { /* */ } }, { once: false });
+addEventListener('keydown', () => { try { ac && ac.state === 'suspended' && ac.resume(); } catch { /* */ } });
 function togglePause() { if (st.phase === 'drive') { st.phase = 'paused'; toast('Paused — P to resume.', 99999); } else if (st.phase === 'paused') { st.phase = 'drive'; $('i70-toast').hidden = true; } }
 function endChase() { if (!st.chase) return; const t = st.chase; t.state = 'return'; st.chase = null; }
 
@@ -491,4 +524,4 @@ function loop(now) {
 }
 requestAnimationFrame(loop);
 if (coarse || params.has('touch')) document.body.classList.add('touch');
-window.I70 = { st, start, tryExit, openStop, troopers, traffic, frame, pos, S, step: (dt) => step(dt), STOPS, EXITS };
+window.I70 = { st, start, startTrip, rideOut, get radar() { return RADAR; }, MODES, tryExit, openStop, troopers, traffic, frame, pos, S, step: (dt) => step(dt), STOPS, EXITS };
