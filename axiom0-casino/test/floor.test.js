@@ -591,3 +591,12 @@ test('photoreal art is IN the game worlds: I-70 roadside boards + estate stable/
     assert.ok(ew.includes(m), 'estate panel for ' + m);
   assert.match(ew, /catch \{ \/\* decoration only \*\//);
 });
+
+test('sunken town mini dive page is on the floor, wired to the photo-dive plates', () => {
+  const html = fs.readFileSync(path.join(__dirname, '..', 'floor', 'sunken-town.html'), 'utf8');
+  for (const m of ['photo-dive-surface.js', 'photo-dive-town.js', 'photo-dive-cave.js', 'photo-dive-chamber.js'])
+    assert.ok(html.includes(m), 'mini dive uses ' + m);
+  assert.match(html, /8 golden ciphers/);
+  const build = fs.readFileSync(path.join(__dirname, '..', '..', 'deploy', 'build-casino.mjs'), 'utf8');
+  assert.ok(build.includes("'sunken-town.html'"), 'build carries sunken-town.html');
+});
