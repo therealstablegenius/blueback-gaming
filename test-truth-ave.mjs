@@ -1213,4 +1213,8 @@ test('SHE DEVIL (game 18): six missions on six kinds of wheels and wings, her he
  const build = fs.readFileSync('deploy/build-casino.mjs', 'utf8'); for (const f of ['she-devil.html', 'she-devil.js', 'she-devil.css', 'she-devil-core.js', 'she-devil-story.js', 'deep-funk.js', 'kc-vehicles.js']) assert.ok(build.includes(`'${f}'`), f);
  assert.match(fs.readFileSync('axiom0-casino/floor/index.html', 'utf8'), /wc-shedevil" href="\/she-devil"/); assert.ok(fs.readFileSync('axiom0-casino/floor/manual.html', 'utf8').includes('id="she-devil"'));
  assert.match(fs.readFileSync('axiom0-casino/floor/she-devil.js', 'utf8'), /createKCSky\(THREE/);
+ // everyone talks: Howard, the exes (each her own voice), Delilah, the wife, the brothers, the Client
+ const V = await floor('voices.js'); assert.ok(V.castFor('HOWARD').pitch < 0.8); assert.equal(V.castFor('TASHA (EX #1)').key, 'EX:TASHA'); assert.notEqual(V.castFor('TASHA (EX #1)').pitch, V.castFor('MONIQUE (EX #3)').pitch); assert.equal(V.castFor('GEM'), null); assert.equal(V.castFor('DELILAH').gender, 'f');
+ for (const f of ['paseo.js', 'she-devil.js']) assert.match(fs.readFileSync(`axiom0-casino/floor/${f}`, 'utf8'), /voices\.say\(/, f);
+ assert.ok(fs.readFileSync('deploy/build-casino.mjs', 'utf8').includes("'voices.js'"));
 });

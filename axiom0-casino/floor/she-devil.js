@@ -17,6 +17,8 @@ import { makeVehicle } from './kc-vehicles.js';
 import { createKCSky } from './kc-sky.js';
 import { createDeepFunk } from './deep-funk.js';
 import { creditWorldJob, SAVE_KEY } from './prospect-core.js';
+import { createVoices } from './voices.js';
+const voices = createVoices();
 import { PROLOGUE, CHAPTERS, VINE_PAGES, EPILOGUE, NARRATOR, CALLS, CLIENT_NUMBER, MISSION_NARRATOR, CORRECTIONS, cutUp } from './she-devil-story.js';
 
 const $ = (id) => document.getElementById(id);
@@ -143,7 +145,7 @@ function placeFungus() { if (MISSIONS[run.mi].mode !== 'boat') { fungus.count = 
 
 /* ---------------- HUD ---------------- */
 const run = { mi: 0, hex: 0, phase: 'intro', gems: 0, stars: 0, fightsWon: 0, wifeCaught: 0, ghostT: 14, wispT: 0, itemsBack: [] };
-function caption(who, text, ms = 3400) { if (run.hex > 70 && !/^(YOU|GEM|MUSIC)$/.test(who)) text = cutUp(text, (run.hex - 70) / 30); const el = $('sd-cap'); el.innerHTML = ''; const b = document.createElement('b'); b.textContent = who; el.append(b, document.createTextNode(` ${text}`)); el.hidden = false; el.className = `sd-cap ${who === 'DELILAH' ? 'she' : who === 'YOUR WIFE' ? 'wife' : /CORNELL|LONNIE/.test(who) ? 'bro' : ''}`; clearTimeout(caption.t); caption.t = setTimeout(() => { el.hidden = true; }, ms); }
+function caption(who, text, ms = 3400) { if (run.hex > 70 && !/^(YOU|GEM|MUSIC)$/.test(who)) text = cutUp(text, (run.hex - 70) / 30); voices.say(who, text, { urgent: /\(EX|DELILAH|YOUR WIFE|CORNELL|LONNIE/.test(who) }); const el = $('sd-cap'); el.innerHTML = ''; const b = document.createElement('b'); b.textContent = who; el.append(b, document.createTextNode(` ${text}`)); el.hidden = false; el.className = `sd-cap ${who === 'DELILAH' ? 'she' : who === 'YOUR WIFE' ? 'wife' : /CORNELL|LONNIE/.test(who) ? 'bro' : ''}`; clearTimeout(caption.t); caption.t = setTimeout(() => { el.hidden = true; }, ms); }
 const gps = $('sd-gps'), gx = gps.getContext('2d');
 const allLL = MISSIONS.flatMap((m) => m.pts); const la0 = Math.min(...allLL.map((a) => a[0])), la1 = Math.max(...allLL.map((a) => a[0])), lo0 = Math.min(...allLL.map((a) => a[1])), lo1 = Math.max(...allLL.map((a) => a[1]));
 const gxy = (la, lo) => [12 + (lo - lo0) / (lo1 - lo0) * (gps.width - 24), 12 + (la1 - la) / (la1 - la0) * (gps.height - 24)];
@@ -151,7 +153,7 @@ function drawGPS(ll) { gx.clearRect(0, 0, gps.width, gps.height); gx.fillStyle =
 
 /* ---------------- input ---------------- */
 const keys = new Set(), tb = { gas: 0, brake: 0, left: 0, right: 0, duck: 0, up: 0, down: 0 };
-addEventListener('keydown', (e) => { if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return; keys.add(e.code); if (run.phase === 'fight') fightKey(e.code, true, e.repeat); if (e.code === 'KeyM' && !e.repeat) caption('MUSIC', funk.toggle() ? 'On.' : 'Off.', 1000); });
+addEventListener('keydown', (e) => { if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return; keys.add(e.code); if (run.phase === 'fight') fightKey(e.code, true, e.repeat); if (e.code === 'KeyM' && !e.repeat) caption('MUSIC', funk.toggle() ? 'On.' : 'Off.', 1000); if (e.code === 'KeyV' && !e.repeat) caption('VOICES', voices.toggle() ? 'On.' : 'Off.', 1000); });
 addEventListener('keyup', (e) => { keys.delete(e.code); if (run.phase === 'fight') fightKey(e.code, false); });
 addEventListener('blur', () => keys.clear());
 for (const [id, k] of [['sd-t-gas', 'gas'], ['sd-t-brake', 'brake'], ['sd-t-left', 'left'], ['sd-t-right', 'right'], ['sd-t-duck', 'duck'], ['sd-up', 'up'], ['sd-down', 'down']]) { const b = $(id); b.addEventListener('pointerdown', (e) => { e.preventDefault(); tb[k] = 1; }); for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) b.addEventListener(ev, () => { tb[k] = 0; }); }
@@ -162,7 +164,7 @@ const k = (...c) => c.some((x) => keys.has(x));
 $('sd-prologue').textContent = PROLOGUE.join('\n\n');
 function showPage(text) { const el = $('sd-page'); el.textContent = text; el.hidden = false; clearTimeout(showPage.t); showPage.t = setTimeout(() => { el.hidden = true; }, 9000); }
 $('sd-page').addEventListener('click', () => { $('sd-page').hidden = true; });
-function ringPhone() { const el = $('sd-call'); $('sd-call-n').textContent = `UNKNOWN · ${CLIENT_NUMBER}`; $('sd-call-t').textContent = pick(CALLS); el.hidden = false; funk.sting('ring'); clearTimeout(ringPhone.t); ringPhone.t = setTimeout(() => { el.hidden = true; }, 6500); }
+function ringPhone() { const el = $('sd-call'); $('sd-call-n').textContent = `UNKNOWN · ${CLIENT_NUMBER}`; const line = pick(CALLS); $('sd-call-t').textContent = line; el.hidden = false; voices.say('CLIENT', line, { urgent: true }); funk.sting('ring'); clearTimeout(ringPhone.t); ringPhone.t = setTimeout(() => { el.hidden = true; }, 6500); }
 /* ---------------- missions ---------------- */
 function startMission(mi) {
   run.mi = mi; const m = MISSIONS[mi]; buildMission(mi); setMode(m.mode); spawnMission(mi); placeFungus();

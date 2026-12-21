@@ -19,6 +19,8 @@ import { createKCSky } from './kc-sky.js';
 import { creditWorldJob, SAVE_KEY } from './prospect-core.js';
 import { createMansion } from './paseo-mansion.js';
 import { makeVehicle } from './kc-vehicles.js';
+import { createVoices } from './voices.js';
+const voices = createVoices();
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -182,7 +184,7 @@ for (let k = 0; k < 26; k++) { const kind = trafficKind(Math.random()), vk = kin
 
 /* ---------------- the HUD ---------------- */
 const run = { leg: 0, mode: 'intro', stopT: 0, swoon: { swoon: 0 }, peak: 0, fightsWon: 0, started: 0, capT: 0, stolenT: 0 };
-function caption(who, text, ms = 3600) { const el = $('pd-cap'); el.innerHTML = ''; const b = document.createElement('b'); b.textContent = who; el.append(b, document.createTextNode(` ${text}`)); el.hidden = false; el.className = `pd-cap ${who.startsWith('HOWARD') ? 'howard' : who.startsWith('EZ') ? 'ez' : 'her'}`; clearTimeout(caption.t); caption.t = setTimeout(() => { el.hidden = true; }, ms); }
+function caption(who, text, ms = 3600) { voices.say(who, text, { urgent: who.startsWith('HOWARD') }); const el = $('pd-cap'); el.innerHTML = ''; const b = document.createElement('b'); b.textContent = who; el.append(b, document.createTextNode(` ${text}`)); el.hidden = false; el.className = `pd-cap ${who.startsWith('HOWARD') ? 'howard' : who.startsWith('EZ') ? 'ez' : 'her'}`; clearTimeout(caption.t); caption.t = setTimeout(() => { el.hidden = true; }, ms); }
 function setObjective() { const L = LEGS[run.leg]; $('pd-obj').textContent = L ? `${run.leg + 1}/3 · ${L.name.toUpperCase()} → ${L.dest} (${L.destNote})` : 'DATE NIGHT COMPLETE'; }
 // GPS mini-map: the route in real lat/lon, you, Howard, the stops
 const gps = $('pd-gps'), gx = gps.getContext('2d');
@@ -198,7 +200,7 @@ function drawGPS(meLL, hLL) {
 
 /* ---------------- input ---------------- */
 const keys = new Set(); const tbtn = { gas: 0, brake: 0, left: 0, right: 0 };
-addEventListener('keydown', (e) => { if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return; keys.add(e.code); if (run.mode === 'fight') fightKey(e.code, true, e.repeat); if (e.code === 'KeyH' && run.mode === 'drive') honk(); });
+addEventListener('keydown', (e) => { if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return; keys.add(e.code); if (run.mode === 'fight') fightKey(e.code, true, e.repeat); if (e.code === 'KeyH' && run.mode === 'drive') honk(); if (e.code === 'KeyV' && !e.repeat) { const on = voices.toggle(); const el = $('pd-cap'); el.textContent = on ? 'Voices on (V)' : 'Voices off (V)'; el.hidden = false; setTimeout(() => { el.hidden = true; }, 1200); } });
 addEventListener('keyup', (e) => { keys.delete(e.code); if (run.mode === 'fight') fightKey(e.code, false); });
 addEventListener('blur', () => keys.clear());
 for (const [id, k] of [['pd-t-gas', 'gas'], ['pd-t-brake', 'brake'], ['pd-t-left', 'left'], ['pd-t-right', 'right']]) { const b = $(id); b.addEventListener('pointerdown', (e) => { e.preventDefault(); tbtn[k] = 1; }); for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) b.addEventListener(ev, () => { tbtn[k] = 0; }); }
