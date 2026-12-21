@@ -4,8 +4,8 @@
  */
 import * as THREE from './three.module.js';
 import { labelSprite } from './truth-ave-atlas.js';
-import { NightmareRun, LycanForm, LYCAN } from './london-nightmare-core.js';
-export { LYCAN };
+import { NightmareRun, LycanForm, LYCAN, MOON, moonAt } from './london-nightmare-core.js';
+export { LYCAN, MOON, moonAt };
 
 const std = (color, emissive = 0x000000, ei = 1, extra = {}) => new THREE.MeshStandardMaterial({ color, emissive, emissiveIntensity: ei, roughness: 0.55, ...extra });
 const M = {
@@ -55,6 +55,20 @@ const PROP = {
   forms: (g) => { part(g, G.box, M.wood, 0, 0.55, 0, 3, 1.1, 1.4); part(g, G.cap, M.dark, 0, 1.4, -0.9, 0.9); part(g, G.ball, M.clay, 0, 2.3, -0.9, 0.44); part(g, G.cyl, M.dark, 0, 2.68, -0.9, 0.4, 0.4, 0.4); for (let k = 0; k < 4; k++) part(g, G.box, M.bone, -1 + k * 0.6, 1.3 + (k % 2) * 0.12, 0, 0.45, 0.4 + (k % 3) * 0.2, 0.6); },
   bridge: () => {}, beast: () => {},
 };
+/** The moon over London: one sprite, drawn once on a small canvas (disc, soft glow, a few seas). No texture download. */
+function moonSprite() {
+  const n = 128, c = document.createElement('canvas'); c.width = c.height = n; const x = c.getContext('2d'), h = n / 2;
+  const glow = x.createRadialGradient(h, h, n * 0.16, h, h, h); glow.addColorStop(0, 'rgba(255,244,214,.55)'); glow.addColorStop(0.45, 'rgba(255,236,190,.16)'); glow.addColorStop(1, 'rgba(255,236,190,0)');
+  x.fillStyle = glow; x.fillRect(0, 0, n, n);
+  const disc = x.createRadialGradient(h - 6, h - 6, 2, h, h, n * 0.2); disc.addColorStop(0, '#fffaf0'); disc.addColorStop(1, '#efe2bf');
+  x.fillStyle = disc; x.beginPath(); x.arc(h, h, n * 0.2, 0, Math.PI * 2); x.fill();
+  x.fillStyle = 'rgba(150,140,120,.32)'; for (const [dx, dy, r] of [[-7, -5, 6], [5, -8, 4], [6, 5, 7], [-4, 9, 3.5], [-10, 4, 3]]) { x.beginPath(); x.arc(h + dx, h + dy, r, 0, Math.PI * 2); x.fill(); }
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthWrite: false, fog: false, toneMapped: false }));
+  s.renderOrder = -1; s.frustumCulled = false; s.name = 'london-moon'; return s;
+}
+const MOON_DIST = 1150, MOON_SIZE = 220; // inside the 1600 m far plane; about 11 degrees across with its glow, the disc about 4
+
 const SIGN = { pub: "THE SLAUGHTERED LAMB'S COUSIN", dishes: 'PICCADILLY CIRCUS · LIVE FROM TROOST AVE', tube: 'BAKERLOO LINE · MIND THE GAP', museum: 'STOLEN FAIR AND SQUARE, 1884 · PLEASE DO NOT FEED', cart: 'KC SMOKES & BURNT ENDS', gallery: 'THE WHISPERING GALLERY', forms: 'NOW SERVING: 4 · YOUR TICKET: 1066', bridge: 'RUN', beast: '1950s DINER · OPEN FOREVER' };
 
 export class NightmareWorld {
@@ -73,14 +87,41 @@ export class NightmareWorld {
     el.innerHTML = '<div class="nm-head"><b class="nm-title"></b><span class="nm-count"></span></div><div class="nm-goal"></div><div class="nm-track"><i class="nm-fill"></i></div>';
     document.querySelector('.center-top')?.append(el);
     const bars = document.querySelector('.bars');
-    if (bars) { const d = document.createElement('div'); d.innerHTML = '<div class="bar-label mono"><span id="rage-label">LUNAR RAGE<i> · [F] WOLF · [G] HOWL</i></span><span id="rage-val">25%</span></div><div class="bar-track"><div class="bar-fill" id="rage-fill"></div></div>'; bars.prepend(d); }
+    if (bars) { const d = document.createElement('div'); d.innerHTML = '<div class="bar-label mono"><span id="rage-label">LUNAR RAGE<i> · [F] WOLF · [G] HOWL</i></span><span id="rage-val">25%</span></div><div class="bar-track"><div class="bar-fill" id="rage-fill"></div></div>'; const m = document.createElement('div'); m.id = 'moon-meter'; m.innerHTML = '<div class="bar-label mono"><span id="moon-label">MOON<i> · FULL AT STAGE 5</i></span><span id="moon-val">0%</span></div><div class="bar-track" role="meter" aria-label="Moon" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="bar-fill" id="moon-fill"></div></div>';
+      const both = document.createElement('div'); both.id = 'ldn-meters'; both.append(d); bars.prepend(both);
+      // Phones: beside Lunar Rage, so the panel grows no taller (on its side, CSS lifts it to the top). Desktop: under the readout, top left.
+      const phone = matchMedia('(max-width: 760px), (max-height: 500px)'), box = document.querySelector('.telemetry-box');
+      const place = () => { if (phone.matches || !box) both.prepend(m); else box.append(m); }; place(); phone.addEventListener?.('change', place); }
+    this.moon = moonSprite(); this.moon.scale.setScalar(MOON_SIZE); scene.add(this.moon); this.moonRise = 0; this.moonEl = MOON.low; this.moonDir = new THREE.Vector3();
+    this.howlRing = new THREE.Mesh(G.ring, new THREE.MeshBasicMaterial({ color: 0xfde68a, transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false })); this.howlRing.rotation.x = -Math.PI / 2; this.howlRing.visible = false; this.howlT = -1; scene.add(this.howlRing);
+    this.placeMoon();
+  }
+  /** Climb toward where the moon belongs at this stage. Eases on screen; under reduced motion it simply steps. */
+  tickMoon(dt, stage, progress) {
+    const m = moonAt(stage, progress), k = this.still ? 1 : Math.min(1, dt * 1.5);
+    this.moonRise += (m.rise - this.moonRise) * k; this.moonEl += (m.el - this.moonEl) * k; this.moonFull = m.full; this.placeMoon(m.az);
+    const pct = Math.round(this.moonRise * 100), v = document.getElementById('moon-val'), f = document.getElementById('moon-fill'), t = f?.parentElement, txt = m.full ? 'FULL' : pct + '%';
+    if (v && v.textContent !== txt) v.textContent = txt; if (f) f.style.transform = `scaleX(${this.moonRise})`; if (t && t.getAttribute('aria-valuenow') !== String(pct)) t.setAttribute('aria-valuenow', String(pct));
+  }
+  placeMoon(az = MOON.az) {
+    const e = this.moonEl * Math.PI / 180, a = az * Math.PI / 180, c = this.camera.position;
+    this.moonDir.set(Math.sin(a) * Math.cos(e), Math.sin(e), -Math.cos(a) * Math.cos(e));
+    this.moon.position.copy(c).addScaledVector(this.moonDir, MOON_DIST);
+    this.moon.material.color.setRGB(1, 0.82 + 0.18 * this.moonRise, 0.62 + 0.38 * this.moonRise); // amber on the rooftops, white when it's up
+  }
+  /** The howl's reach on the ground (LYCAN.howlR). Grows out under normal motion; under reduced motion it shows and fades in place. */
+  howlFx(x, z) { this.howlRing.position.set(x, 0.5, z); this.howlT = 0; this.howlRing.visible = true; }
+  tickFx(dt) {
+    if (this.howlT < 0) return; this.howlT += dt; const t = this.howlT / 0.7;
+    if (t >= 1) { this.howlT = -1; this.howlRing.visible = false; return; }
+    this.howlRing.scale.setScalar(LYCAN.howlR * (this.still ? 1 : 0.2 + 0.8 * t)); this.howlRing.material.opacity = 0.8 * (1 - t);
   }
   /** Compile every nightmare material while the start screen is up, so a scene never stutters open (Howard's Hyper-Shell prototype). */
   async prewarm(renderer) {
     const g = new THREE.Group(); Object.values(M).forEach((m) => part(g, G.box, m, 0, 0, 0)); part(g, G.ring, M.shock, 0, 0, 0);
     try { if (renderer.compileAsync) await renderer.compileAsync(g, this.camera, this.scene); else renderer.compile(g, this.camera, this.scene); } catch { /* the scene compiles on first use instead */ }
   }
-  reset() { this.run.reset(); this.lycan.reset(); this.clear(); this.shape(); }
+  reset() { this.run.reset(); this.lycan.reset(); this.clear(); this.shape(); this.moonTurned = false; this.moonRise = 0; this.moonEl = MOON.low; this.howlT = -1; if (this.howlRing) this.howlRing.visible = false; }
   shape() { this.claws.visible = this.lycan.on; document.body.classList.toggle('wolf', this.lycan.on); }
   clear() { if (this.stage) { this.scene.remove(this.stage); this.stage.traverse((o) => { if (o.isSprite) { o.material.map?.dispose(); o.material.dispose(); } }); } this.stage = null; this.light.intensity = 0; }
   build() {

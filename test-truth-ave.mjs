@@ -1379,6 +1379,18 @@ test('London: the wolf shifts, burns rage, howls and turns back; only London loa
  const js = readFileSync('axiom0-casino/floor/truth-ave.js', 'utf8'); assert.match(js, /CITY\.werewolf \? await import\('\.\/london-nightmare\.js'\) : null/);
  assert.equal(Object.values(CITYMOD.CITIES).filter((c) => c.werewolf).length, 1); const b = readFileSync('deploy/build-casino.mjs', 'utf8'); for (const f of ['london-nightmare.js', 'london-nightmare-core.js']) assert.ok(b.includes(`'${f}'`), f);
 });
+test('London: the moon rises with the stages, is full at Stage 5, turns the wolf and keeps wolves out of cars', async () => {
+ const { MOON, moonAt } = await floor('london-nightmare-core.js');
+ const m = [0, 1, 2, 3, 4, 5, 8, 9].map((s) => moonAt(s));
+ for (let i = 1; i < m.length; i++) assert.ok(m[i].el > m[i - 1].el, 'climbs every stage');
+ assert.equal(m[0].rise, 0); assert.equal(m[0].el, MOON.low); assert.ok(MOON.low >= 10, 'clears the rooftops'); assert.equal(moonAt(3).full, false); assert.equal(moonAt(4).full, true); assert.equal(moonAt(4).rise, 1); assert.equal(moonAt(4).el, MOON.high); assert.equal(moonAt(9).el, MOON.top);
+ assert.ok(moonAt(2, 0.5).rise > moonAt(2).rise && moonAt(2, 0.5).rise < moonAt(3).rise, 'and within a stage'); assert.deepEqual(moonAt(-3), moonAt(0)); assert.deepEqual(moonAt(99), moonAt(9));
+ const js = readFileSync('axiom0-casino/floor/truth-ave.js', 'utf8');
+ assert.match(js, /nightmare\.tickMoon\(dt, state\.taskIndex, state\.progress\)/); assert.match(js, /nightmare\.moonFull && !nightmare\.moonTurned && !driving/);
+ assert.match(js, /if \(!vehicles\.driving && nightmare && nightmare\.lycan\.on\) \{/, 'wolf lockout before any car is taken');
+ assert.match(js, /e\.code === 'KeyH'\) \{ if \(nightmare && nightmare\.lycan\.on\) howl\(\); else useMedkit\(\); \}/, 'H howls in wolf form, medkit otherwise (Kansas City: nightmare is null)');
+ const nm = readFileSync('axiom0-casino/floor/london-nightmare.js', 'utf8'); assert.match(nm, /m\.id = 'moon-meter'/); assert.match(nm, /fog: false/);
+});
 test('London and every overseas game play the overseas mix, artists in turn', async () => {
  const M = await floor('bb-music.js'), names = M.OVERSEAS.map((k) => M.ARTISTS[k].name), links = CITYMOD.CITIES.ldn.radio;
  for (const n of ['Rich The Factor', 'Tech N9ne', 'The Popper', 'Nelly', 'Zeus Rebel Waters', 'E-40', 'Lil Boosie']) assert.ok(names.includes(n), n);

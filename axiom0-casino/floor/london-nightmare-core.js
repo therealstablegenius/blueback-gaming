@@ -276,3 +276,16 @@ export class LycanForm {
     this.rage = 0; this.on = false; return true;
   }
 }
+
+/**
+ * The rising moon (London only). It is drawn from the stage you are on, so it adds nothing new to the run's state or
+ * its seals. It clears the rooftops at Stage 1, is full when Stage 5 opens (`full`, the 0-based stage index), and keeps
+ * climbing to `top` degrees by the bell. At full moon the wolf comes out: same LycanForm, same Unified Master numbers.
+ */
+export const MOON = Object.freeze({ full: 4, low: 14, high: 52, top: 70, az: 118 });
+/** stage: 0-8 (9 when the run is done); progress: 0-1 through that stage's task. Returns { rise (0-1, full at 1), el, az } in degrees. */
+export function moonAt(stage, progress = 0) {
+  const s = Math.max(0, Math.min(9, (stage | 0) + Math.max(0, Math.min(1, +progress || 0))));
+  const rise = Math.min(1, s / MOON.full), after = Math.max(0, s - MOON.full) / (9 - MOON.full);
+  return { rise, full: rise >= 1, el: MOON.low + (MOON.high - MOON.low) * rise + (MOON.top - MOON.high) * after, az: MOON.az };
+}
