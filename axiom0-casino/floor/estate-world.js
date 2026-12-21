@@ -323,6 +323,20 @@ export function buildEstate(e, opts = {}) {
   const cupola = box(2, 2, 2, M(0xf2efe8), 0, 11, 0); stable.add(cupola); { const cap = new THREE.Mesh(new THREE.ConeGeometry(1.6, 1.6, 4), M(0x2f3338)); cap.position.set(0, 12.8, 0); stable.add(cap); }
   for (let i = 0; i < 5; i++) { stable.add(box(3, 3.2, 0.3, M(0x1d130c), -10 + i * 5, 1.9, 5.05)); stable.add(box(3.1, 0.2, 0.32, M(0xf2efe8), -10 + i * 5, 2.3, 5.1)); }
   local.add(stable);
+  // Photoreal stable + gate boards (spec 10 follow-on). Fail-safe, decoration only: placeholder
+  // panels until each photo texture lands, ?photo=off disables, nothing here touches world state.
+  try {
+    if (new URLSearchParams(location.search).get('photo') !== 'off') {
+      const panel = (mod, w, h, x, y, z, parent) => {
+        const mt = new THREE.MeshStandardMaterial({ color: 0x14100c, roughness: 0.6 });
+        const ms = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mt); ms.position.set(x, y, z); parent.add(ms);
+        import(mod).then((m) => { if (typeof m.default === 'string') new THREE.TextureLoader().load(m.default, (t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; mt.map = t; mt.color.set(0xffffff); mt.needsUpdate = true; }); }).catch(() => {});
+      };
+      panel('./photo-stallion.js', 5.6, 3.15, -6.5, 4.55, 5.09, stable);
+      panel('./photo-clydesdales.js', 5.6, 3.15, 6.5, 4.55, 5.09, stable);
+      panel('./photo-estate.js', 16, 9, 27, 4.6, 198.1, local);
+    }
+  } catch { /* decoration only */ }
   fenceRect(local, 70, 16, 150, 90, whiteFence);
   const horseColors = [0x6b3e1f, 0x1a1410, 0xd8d2c4, 0x8a5a2b, 0x3b2516];
   for (let i = 0; i < 5; i++) { const h = buildHorse(horseColors[i]); h.position.set(rnd(80, 140), 0, rnd(25, 82)); h.rotation.y = rnd(0, 6); h.userData.seed = i; animals.push({ mesh: h, bounds: [75, 145, 22, 85] }); local.add(h); }

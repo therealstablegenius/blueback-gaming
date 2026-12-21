@@ -25,3 +25,13 @@ inside the three screens they belong to, as embedded data-URI modules in `floor/
 `npm test` in axiom0-casino (incl. the new floor test), `node src/demo.js`,
 root `npm run build:casino` succeeds, and the built bundle carries the heroes.
 Live deploy is a separate Howard-approved release step (deploy/FULL-RELEASE.md).
+
+## Follow-on (same day): IN the game worlds
+Howard: "Put it in the game — make it look real."
+- `i70.js`: five photoreal roadside boards at real miles (6 key art, 61 Truth rig,
+  98 horseback chase, 126 Columbia night chase, 193 Warrenton weigh station),
+  pushed into the existing `boards[]` so the game's own proximity visibility
+  drives them. Dynamic import + try/catch, placeholder face until texture lands.
+- `estate-world.js`: photoreal panels on every estate — stallion + Clydesdales
+  on the stable front, the estate hero board at the gate.
+- Same rules: decoration only, `?photo=off`, failure = world exactly as before.

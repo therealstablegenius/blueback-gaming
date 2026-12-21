@@ -134,6 +134,32 @@ for (let m = 4, i = 0; m < I70_LENGTH_MI - 2; m += 2.9, i++) {
   for (const x of [-4, 4]) { const p = new THREE.Mesh(new THREE.BoxGeometry(0.3, 7, 0.3), new THREE.MeshStandardMaterial({ color: 0x5b4636 })); p.position.set(x, 3.5, -0.2); g.add(p); }
   pos(s, side * 34, 0, g.position); orient(g, s, side > 0 ? -1 : 1); g.rotation.y += side * 0.5; g.visible = false; scene.add(g); boards.push({ g, s });
 }
+// Photoreal roadside boards (spec 10 follow-on, Howard 2026-12-20: "put it in the game, make it look real").
+// Real photographs on big boards at real miles, riding the same boards[] visibility system as the
+// painted billboards. Fail-safe by construction: dynamic import + try/catch, placeholder face until
+// the photo texture lands, ?photo=off disables. Decoration only - no drive state is touched.
+try {
+  if (new URLSearchParams(location.search).get('photo') !== 'off') {
+    const PHOTO_BOARDS = [
+      { mile: 6, side: 1, mod: './photo-i70-keyart.js' },      // I-70 across Missouri, sunset
+      { mile: 61, side: -1, mod: './photo-i70-rig.js' },       // Truth Logistics rig
+      { mile: 98, side: 1, mod: './photo-horsechase.js' },     // horseback chase, river country
+      { mile: 126, side: -1, mod: './photo-i70-chase.js' },    // Columbia night chase
+      { mile: 193, side: 1, mod: './photo-i70-weigh.js' },     // Warrenton weigh station
+    ];
+    for (const pb of PHOTO_BOARDS) {
+      const s = pb.mile * S, g = new THREE.Group();
+      const mt = new THREE.MeshStandardMaterial({ color: 0x191512, roughness: 0.55, emissive: 0xffffff, emissiveIntensity: NIGHT ? 0.18 : 0 });
+      const face = new THREE.Mesh(new THREE.PlaneGeometry(17, 9.56), mt); face.position.y = 8.4; g.add(face);
+      for (const x of [-6, 6]) { const p = new THREE.Mesh(new THREE.BoxGeometry(0.35, 8.4, 0.35), new THREE.MeshStandardMaterial({ color: 0x4a3826 })); p.position.set(x, 4.2, -0.25); g.add(p); }
+      pos(s, pb.side * 36, 0, g.position); orient(g, s, pb.side > 0 ? -1 : 1); g.rotation.y += pb.side * 0.5; g.visible = false; scene.add(g); boards.push({ g, s });
+      import(pb.mod).then((m) => {
+        if (typeof m.default !== 'string') return;
+        new THREE.TextureLoader().load(m.default, (t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; mt.map = t; mt.emissiveMap = t; mt.color.set(0xffffff); mt.needsUpdate = true; });
+      }).catch(() => { /* a missing photo must never break the drive */ });
+    }
+  }
+} catch { /* decoration only */ }
 // Trees: one instanced forest that follows you
 const TREES = 700, treeGeo = new THREE.ConeGeometry(2.4, 7, 6); treeGeo.translate(0, 3.5, 0);
 const trees = new THREE.InstancedMesh(treeGeo, new THREE.MeshStandardMaterial({ color: NIGHT ? 0x16301a : 0x2f5a2a, roughness: 1 }), TREES); scene.add(trees);

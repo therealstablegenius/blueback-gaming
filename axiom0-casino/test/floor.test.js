@@ -577,3 +577,17 @@ test('photoreal art layer: fail-safe loader, every referenced module exists and 
   const build = fs.readFileSync(path.join(__dirname, '..', '..', 'deploy', 'build-casino.mjs'), 'utf8');
   for (const m of ['photo-art.js', ...allMods]) assert.ok(build.includes("'" + m + "'"), 'build allowlist carries ' + m);
 });
+
+test('photoreal art is IN the game worlds: I-70 roadside boards + estate stable/gate panels, fail-safe', () => {
+  const floor = (n) => fs.readFileSync(path.join(__dirname, '..', 'floor', n), 'utf8');
+  const i70 = floor('i70.js');
+  assert.match(i70, /PHOTO_BOARDS/);
+  for (const m of ['photo-i70-keyart.js', 'photo-i70-rig.js', 'photo-horsechase.js', 'photo-i70-chase.js', 'photo-i70-weigh.js'])
+    assert.ok(i70.includes(m), 'i70 board for ' + m);
+  assert.match(i70, /boards\.push\(\{ g, s \}\)/);   // rides the existing billboard visibility system
+  assert.match(i70, /photo.*off/);
+  const ew = floor('estate-world.js');
+  for (const m of ['photo-stallion.js', 'photo-clydesdales.js', 'photo-estate.js'])
+    assert.ok(ew.includes(m), 'estate panel for ' + m);
+  assert.match(ew, /catch \{ \/\* decoration only \*\//);
+});
