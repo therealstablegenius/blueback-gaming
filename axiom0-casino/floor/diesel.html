@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>START YO DIESEL · Truck It Up! in 3D // BLUEBACK 3D ENGINE</title>
+<meta name="description" content="The online 3D version of the Truck It Up! board game: roll, take the broker's call, drive your 18-wheeler around the board and back it into the dock. First to a million wins.">
+<link rel="stylesheet" href="diesel.css">
+</head>
+<body>
+<div id="stage"></div>
+
+<div id="sd-setup" class="sd-panel">
+  <img class="sd-boardart" src="truck-it-up-board.webp" alt="The Truck It Up! board" width="220" height="220">
+  <div class="sd-kicker">PTX HOWARD RICE MEDIA · BLUEBACK 3D ENGINE</div>
+  <h1>START YO DIESEL</h1>
+  <p class="sd-sub">Truck It Up! — the million-dollar freight run, in 3D. The board is a real highway loop: 24 stops clockwise from Kansas City GO. Roll two dice, move by either die or their sum, then <b>drive your 18-wheeler there and back it into the dock</b>. The broker pays what's printed, Freight Math pays $10,000 more, and the road rules bite. First to end a turn with <b>$1,000,000</b> wins.</p>
+  <div id="sd-seats" class="sd-seats" aria-label="Drivers (2 to 6)"></div>
+  <div class="sd-opts">
+    <label>Your turns: <select id="sd-drive"><option value="drive">I drive every load</option><option value="auto">Dispatch drives (board game pace)</option></select></label>
+    <label>Docking: <select id="sd-dock"><option value="me">I back it in</option><option value="yard">Yard dog can help (Y)</option></select></label>
+  </div>
+  <button type="button" id="sd-start" class="sd-btn gold">START YO DIESEL ▸</button>
+  <p class="sd-fine"><span id="sd-record"></span> Everyone plays on this device: pass it between human drivers or fill seats with AI drivers. Your deliveries and wins pay AfroKoin (AFK) play credits into your Blueback save. <a href="/casino-floor/">Hallway</a> · <a href="/manual#diesel">Manual</a></p>
+</div>
+
+<div id="sd-hud" hidden>
+  <div class="sd-side">
+    <canvas id="sd-board" width="300" height="300" aria-label="The board with every driver's truck"></canvas>
+    <ol id="sd-drivers" class="sd-drivers"></ol>
+  </div>
+  <div id="sd-turn" class="sd-turn"></div>
+  <button type="button" id="sd-roll" class="sd-btn gold sd-roll" hidden>🎲 ROLL (Space)</button>
+  <div id="sd-broker" class="sd-panel sd-broker" hidden><div class="sd-kicker">KANSAS CITY FREIGHT BROKER</div><p id="sd-dice"></p><div id="sd-options" class="sd-col"></div></div>
+  <div id="sd-card" class="sd-panel sd-broker" hidden><div class="sd-kicker" id="sd-card-who">FREIGHT MATH</div><p id="sd-q" class="sd-q"></p><div id="sd-answers" class="sd-col"></div></div>
+  <div id="sd-drivehud" hidden>
+    <div class="sd-cluster">
+      <div class="sd-speed"><b id="sd-mph">0</b><small>MPH</small></div>
+      <div class="sd-col2"><span id="sd-gear" class="sd-gear">A1</span><progress id="sd-rpm" max="1" value="0"></progress><span id="sd-rpm-t"></span></div>
+      <div class="sd-col2"><span id="sd-air"></span><span id="sd-fuel"></span><span id="sd-jake"></span><span id="sd-load"></span></div>
+    </div>
+    <div id="sd-nav" class="sd-nav"></div>
+    <div id="sd-dockinfo" class="sd-nav sd-dock"></div>
+    <div id="sd-speedwarn" class="sd-warn" hidden>SLOW DOWN — 65 MPH</div>
+    <div class="sd-help">W gas · S / Space brake · A D steer · R reverse · E engine brake · Q auto/manual (Shift/Ctrl) · J highway autopilot · Y yard dog · V camera · P parking brake · drag to look</div>
+    <div class="sd-touch" aria-hidden="true"><button type="button" data-t="left">◀</button><button type="button" data-t="right">▶</button><button type="button" data-t="brake">BRAKE</button><button type="button" data-t="gas">GAS</button><button type="button" data-k="KeyR">R</button><button type="button" data-k="KeyJ">AUTO</button><button type="button" data-k="KeyY">YARD</button><button type="button" data-k="KeyV">CAM</button></div>
+  </div>
+</div>
+<div id="sd-over" class="sd-panel" hidden><h2 id="sd-over-title"></h2><p id="sd-over-text"></p><button type="button" id="sd-again" class="sd-btn gold">New game ▸</button></div>
+<div id="sd-toast" class="sd-toast" role="status" hidden></div>
+<script type="module" src="diesel.js"></script>
+</body>
+</html>

@@ -1,0 +1,289 @@
+start_space,start_name,distance,landing_space,landing_name,final_space,freight,go_pay,repair,bonus_if_correct,miss_next_turn
+1,Kansas City GO,1,2,Omaha,2,40000,0,0,10000,false
+1,Kansas City GO,2,3,Des Moines,3,50000,0,0,10000,false
+1,Kansas City GO,3,4,Flat Tire,4,0,0,-10000,0,false
+1,Kansas City GO,4,5,St. Paul,5,60000,0,0,10000,false
+1,Kansas City GO,5,6,Milwaukee,6,65000,0,0,10000,false
+1,Kansas City GO,6,7,Chicago,7,80000,0,0,10000,false
+1,Kansas City GO,7,8,Detroit,8,70000,0,0,10000,false
+1,Kansas City GO,8,9,Storm,9,0,0,0,0,true
+1,Kansas City GO,9,10,Cleveland,10,60000,0,0,10000,false
+1,Kansas City GO,10,11,Pittsburgh,11,55000,0,0,10000,false
+1,Kansas City GO,11,12,Baltimore,12,75000,0,0,10000,false
+1,Kansas City GO,12,13,Go to Jail,19,0,0,0,0,true
+2,Omaha,1,3,Des Moines,3,50000,0,0,10000,false
+2,Omaha,2,4,Flat Tire,4,0,0,-10000,0,false
+2,Omaha,3,5,St. Paul,5,60000,0,0,10000,false
+2,Omaha,4,6,Milwaukee,6,65000,0,0,10000,false
+2,Omaha,5,7,Chicago,7,80000,0,0,10000,false
+2,Omaha,6,8,Detroit,8,70000,0,0,10000,false
+2,Omaha,7,9,Storm,9,0,0,0,0,true
+2,Omaha,8,10,Cleveland,10,60000,0,0,10000,false
+2,Omaha,9,11,Pittsburgh,11,55000,0,0,10000,false
+2,Omaha,10,12,Baltimore,12,75000,0,0,10000,false
+2,Omaha,11,13,Go to Jail,19,0,0,0,0,true
+2,Omaha,12,14,Richmond,14,45000,0,0,10000,false
+3,Des Moines,1,4,Flat Tire,4,0,0,-10000,0,false
+3,Des Moines,2,5,St. Paul,5,60000,0,0,10000,false
+3,Des Moines,3,6,Milwaukee,6,65000,0,0,10000,false
+3,Des Moines,4,7,Chicago,7,80000,0,0,10000,false
+3,Des Moines,5,8,Detroit,8,70000,0,0,10000,false
+3,Des Moines,6,9,Storm,9,0,0,0,0,true
+3,Des Moines,7,10,Cleveland,10,60000,0,0,10000,false
+3,Des Moines,8,11,Pittsburgh,11,55000,0,0,10000,false
+3,Des Moines,9,12,Baltimore,12,75000,0,0,10000,false
+3,Des Moines,10,13,Go to Jail,19,0,0,0,0,true
+3,Des Moines,11,14,Richmond,14,45000,0,0,10000,false
+3,Des Moines,12,15,Charlotte,15,50000,0,0,10000,false
+4,Flat Tire,1,5,St. Paul,5,60000,0,0,10000,false
+4,Flat Tire,2,6,Milwaukee,6,65000,0,0,10000,false
+4,Flat Tire,3,7,Chicago,7,80000,0,0,10000,false
+4,Flat Tire,4,8,Detroit,8,70000,0,0,10000,false
+4,Flat Tire,5,9,Storm,9,0,0,0,0,true
+4,Flat Tire,6,10,Cleveland,10,60000,0,0,10000,false
+4,Flat Tire,7,11,Pittsburgh,11,55000,0,0,10000,false
+4,Flat Tire,8,12,Baltimore,12,75000,0,0,10000,false
+4,Flat Tire,9,13,Go to Jail,19,0,0,0,0,true
+4,Flat Tire,10,14,Richmond,14,45000,0,0,10000,false
+4,Flat Tire,11,15,Charlotte,15,50000,0,0,10000,false
+4,Flat Tire,12,16,Flat Tire,16,0,0,-10000,0,false
+5,St. Paul,1,6,Milwaukee,6,65000,0,0,10000,false
+5,St. Paul,2,7,Chicago,7,80000,0,0,10000,false
+5,St. Paul,3,8,Detroit,8,70000,0,0,10000,false
+5,St. Paul,4,9,Storm,9,0,0,0,0,true
+5,St. Paul,5,10,Cleveland,10,60000,0,0,10000,false
+5,St. Paul,6,11,Pittsburgh,11,55000,0,0,10000,false
+5,St. Paul,7,12,Baltimore,12,75000,0,0,10000,false
+5,St. Paul,8,13,Go to Jail,19,0,0,0,0,true
+5,St. Paul,9,14,Richmond,14,45000,0,0,10000,false
+5,St. Paul,10,15,Charlotte,15,50000,0,0,10000,false
+5,St. Paul,11,16,Flat Tire,16,0,0,-10000,0,false
+5,St. Paul,12,17,Atlanta,17,75000,0,0,10000,false
+6,Milwaukee,1,7,Chicago,7,80000,0,0,10000,false
+6,Milwaukee,2,8,Detroit,8,70000,0,0,10000,false
+6,Milwaukee,3,9,Storm,9,0,0,0,0,true
+6,Milwaukee,4,10,Cleveland,10,60000,0,0,10000,false
+6,Milwaukee,5,11,Pittsburgh,11,55000,0,0,10000,false
+6,Milwaukee,6,12,Baltimore,12,75000,0,0,10000,false
+6,Milwaukee,7,13,Go to Jail,19,0,0,0,0,true
+6,Milwaukee,8,14,Richmond,14,45000,0,0,10000,false
+6,Milwaukee,9,15,Charlotte,15,50000,0,0,10000,false
+6,Milwaukee,10,16,Flat Tire,16,0,0,-10000,0,false
+6,Milwaukee,11,17,Atlanta,17,75000,0,0,10000,false
+6,Milwaukee,12,18,Memphis,18,65000,0,0,10000,false
+7,Chicago,1,8,Detroit,8,70000,0,0,10000,false
+7,Chicago,2,9,Storm,9,0,0,0,0,true
+7,Chicago,3,10,Cleveland,10,60000,0,0,10000,false
+7,Chicago,4,11,Pittsburgh,11,55000,0,0,10000,false
+7,Chicago,5,12,Baltimore,12,75000,0,0,10000,false
+7,Chicago,6,13,Go to Jail,19,0,0,0,0,true
+7,Chicago,7,14,Richmond,14,45000,0,0,10000,false
+7,Chicago,8,15,Charlotte,15,50000,0,0,10000,false
+7,Chicago,9,16,Flat Tire,16,0,0,-10000,0,false
+7,Chicago,10,17,Atlanta,17,75000,0,0,10000,false
+7,Chicago,11,18,Memphis,18,65000,0,0,10000,false
+7,Chicago,12,19,Jail,19,0,0,0,0,false
+8,Detroit,1,9,Storm,9,0,0,0,0,true
+8,Detroit,2,10,Cleveland,10,60000,0,0,10000,false
+8,Detroit,3,11,Pittsburgh,11,55000,0,0,10000,false
+8,Detroit,4,12,Baltimore,12,75000,0,0,10000,false
+8,Detroit,5,13,Go to Jail,19,0,0,0,0,true
+8,Detroit,6,14,Richmond,14,45000,0,0,10000,false
+8,Detroit,7,15,Charlotte,15,50000,0,0,10000,false
+8,Detroit,8,16,Flat Tire,16,0,0,-10000,0,false
+8,Detroit,9,17,Atlanta,17,75000,0,0,10000,false
+8,Detroit,10,18,Memphis,18,65000,0,0,10000,false
+8,Detroit,11,19,Jail,19,0,0,0,0,false
+8,Detroit,12,20,Dallas,20,70000,0,0,10000,false
+9,Storm,1,10,Cleveland,10,60000,0,0,10000,false
+9,Storm,2,11,Pittsburgh,11,55000,0,0,10000,false
+9,Storm,3,12,Baltimore,12,75000,0,0,10000,false
+9,Storm,4,13,Go to Jail,19,0,0,0,0,true
+9,Storm,5,14,Richmond,14,45000,0,0,10000,false
+9,Storm,6,15,Charlotte,15,50000,0,0,10000,false
+9,Storm,7,16,Flat Tire,16,0,0,-10000,0,false
+9,Storm,8,17,Atlanta,17,75000,0,0,10000,false
+9,Storm,9,18,Memphis,18,65000,0,0,10000,false
+9,Storm,10,19,Jail,19,0,0,0,0,false
+9,Storm,11,20,Dallas,20,70000,0,0,10000,false
+9,Storm,12,21,Storm,21,0,0,0,0,true
+10,Cleveland,1,11,Pittsburgh,11,55000,0,0,10000,false
+10,Cleveland,2,12,Baltimore,12,75000,0,0,10000,false
+10,Cleveland,3,13,Go to Jail,19,0,0,0,0,true
+10,Cleveland,4,14,Richmond,14,45000,0,0,10000,false
+10,Cleveland,5,15,Charlotte,15,50000,0,0,10000,false
+10,Cleveland,6,16,Flat Tire,16,0,0,-10000,0,false
+10,Cleveland,7,17,Atlanta,17,75000,0,0,10000,false
+10,Cleveland,8,18,Memphis,18,65000,0,0,10000,false
+10,Cleveland,9,19,Jail,19,0,0,0,0,false
+10,Cleveland,10,20,Dallas,20,70000,0,0,10000,false
+10,Cleveland,11,21,Storm,21,0,0,0,0,true
+10,Cleveland,12,22,Tulsa,22,55000,0,0,10000,false
+11,Pittsburgh,1,12,Baltimore,12,75000,0,0,10000,false
+11,Pittsburgh,2,13,Go to Jail,19,0,0,0,0,true
+11,Pittsburgh,3,14,Richmond,14,45000,0,0,10000,false
+11,Pittsburgh,4,15,Charlotte,15,50000,0,0,10000,false
+11,Pittsburgh,5,16,Flat Tire,16,0,0,-10000,0,false
+11,Pittsburgh,6,17,Atlanta,17,75000,0,0,10000,false
+11,Pittsburgh,7,18,Memphis,18,65000,0,0,10000,false
+11,Pittsburgh,8,19,Jail,19,0,0,0,0,false
+11,Pittsburgh,9,20,Dallas,20,70000,0,0,10000,false
+11,Pittsburgh,10,21,Storm,21,0,0,0,0,true
+11,Pittsburgh,11,22,Tulsa,22,55000,0,0,10000,false
+11,Pittsburgh,12,23,Wichita,23,65000,0,0,10000,false
+12,Baltimore,1,13,Go to Jail,19,0,0,0,0,true
+12,Baltimore,2,14,Richmond,14,45000,0,0,10000,false
+12,Baltimore,3,15,Charlotte,15,50000,0,0,10000,false
+12,Baltimore,4,16,Flat Tire,16,0,0,-10000,0,false
+12,Baltimore,5,17,Atlanta,17,75000,0,0,10000,false
+12,Baltimore,6,18,Memphis,18,65000,0,0,10000,false
+12,Baltimore,7,19,Jail,19,0,0,0,0,false
+12,Baltimore,8,20,Dallas,20,70000,0,0,10000,false
+12,Baltimore,9,21,Storm,21,0,0,0,0,true
+12,Baltimore,10,22,Tulsa,22,55000,0,0,10000,false
+12,Baltimore,11,23,Wichita,23,65000,0,0,10000,false
+12,Baltimore,12,24,Topeka,24,40000,0,0,10000,false
+13,Go to Jail,1,14,Richmond,14,45000,0,0,10000,false
+13,Go to Jail,2,15,Charlotte,15,50000,0,0,10000,false
+13,Go to Jail,3,16,Flat Tire,16,0,0,-10000,0,false
+13,Go to Jail,4,17,Atlanta,17,75000,0,0,10000,false
+13,Go to Jail,5,18,Memphis,18,65000,0,0,10000,false
+13,Go to Jail,6,19,Jail,19,0,0,0,0,false
+13,Go to Jail,7,20,Dallas,20,70000,0,0,10000,false
+13,Go to Jail,8,21,Storm,21,0,0,0,0,true
+13,Go to Jail,9,22,Tulsa,22,55000,0,0,10000,false
+13,Go to Jail,10,23,Wichita,23,65000,0,0,10000,false
+13,Go to Jail,11,24,Topeka,24,40000,0,0,10000,false
+13,Go to Jail,12,1,Kansas City GO,1,0,20000,0,0,false
+14,Richmond,1,15,Charlotte,15,50000,0,0,10000,false
+14,Richmond,2,16,Flat Tire,16,0,0,-10000,0,false
+14,Richmond,3,17,Atlanta,17,75000,0,0,10000,false
+14,Richmond,4,18,Memphis,18,65000,0,0,10000,false
+14,Richmond,5,19,Jail,19,0,0,0,0,false
+14,Richmond,6,20,Dallas,20,70000,0,0,10000,false
+14,Richmond,7,21,Storm,21,0,0,0,0,true
+14,Richmond,8,22,Tulsa,22,55000,0,0,10000,false
+14,Richmond,9,23,Wichita,23,65000,0,0,10000,false
+14,Richmond,10,24,Topeka,24,40000,0,0,10000,false
+14,Richmond,11,1,Kansas City GO,1,0,20000,0,0,false
+14,Richmond,12,2,Omaha,2,40000,20000,0,10000,false
+15,Charlotte,1,16,Flat Tire,16,0,0,-10000,0,false
+15,Charlotte,2,17,Atlanta,17,75000,0,0,10000,false
+15,Charlotte,3,18,Memphis,18,65000,0,0,10000,false
+15,Charlotte,4,19,Jail,19,0,0,0,0,false
+15,Charlotte,5,20,Dallas,20,70000,0,0,10000,false
+15,Charlotte,6,21,Storm,21,0,0,0,0,true
+15,Charlotte,7,22,Tulsa,22,55000,0,0,10000,false
+15,Charlotte,8,23,Wichita,23,65000,0,0,10000,false
+15,Charlotte,9,24,Topeka,24,40000,0,0,10000,false
+15,Charlotte,10,1,Kansas City GO,1,0,20000,0,0,false
+15,Charlotte,11,2,Omaha,2,40000,20000,0,10000,false
+15,Charlotte,12,3,Des Moines,3,50000,20000,0,10000,false
+16,Flat Tire,1,17,Atlanta,17,75000,0,0,10000,false
+16,Flat Tire,2,18,Memphis,18,65000,0,0,10000,false
+16,Flat Tire,3,19,Jail,19,0,0,0,0,false
+16,Flat Tire,4,20,Dallas,20,70000,0,0,10000,false
+16,Flat Tire,5,21,Storm,21,0,0,0,0,true
+16,Flat Tire,6,22,Tulsa,22,55000,0,0,10000,false
+16,Flat Tire,7,23,Wichita,23,65000,0,0,10000,false
+16,Flat Tire,8,24,Topeka,24,40000,0,0,10000,false
+16,Flat Tire,9,1,Kansas City GO,1,0,20000,0,0,false
+16,Flat Tire,10,2,Omaha,2,40000,20000,0,10000,false
+16,Flat Tire,11,3,Des Moines,3,50000,20000,0,10000,false
+16,Flat Tire,12,4,Flat Tire,4,0,20000,-10000,0,false
+17,Atlanta,1,18,Memphis,18,65000,0,0,10000,false
+17,Atlanta,2,19,Jail,19,0,0,0,0,false
+17,Atlanta,3,20,Dallas,20,70000,0,0,10000,false
+17,Atlanta,4,21,Storm,21,0,0,0,0,true
+17,Atlanta,5,22,Tulsa,22,55000,0,0,10000,false
+17,Atlanta,6,23,Wichita,23,65000,0,0,10000,false
+17,Atlanta,7,24,Topeka,24,40000,0,0,10000,false
+17,Atlanta,8,1,Kansas City GO,1,0,20000,0,0,false
+17,Atlanta,9,2,Omaha,2,40000,20000,0,10000,false
+17,Atlanta,10,3,Des Moines,3,50000,20000,0,10000,false
+17,Atlanta,11,4,Flat Tire,4,0,20000,-10000,0,false
+17,Atlanta,12,5,St. Paul,5,60000,20000,0,10000,false
+18,Memphis,1,19,Jail,19,0,0,0,0,false
+18,Memphis,2,20,Dallas,20,70000,0,0,10000,false
+18,Memphis,3,21,Storm,21,0,0,0,0,true
+18,Memphis,4,22,Tulsa,22,55000,0,0,10000,false
+18,Memphis,5,23,Wichita,23,65000,0,0,10000,false
+18,Memphis,6,24,Topeka,24,40000,0,0,10000,false
+18,Memphis,7,1,Kansas City GO,1,0,20000,0,0,false
+18,Memphis,8,2,Omaha,2,40000,20000,0,10000,false
+18,Memphis,9,3,Des Moines,3,50000,20000,0,10000,false
+18,Memphis,10,4,Flat Tire,4,0,20000,-10000,0,false
+18,Memphis,11,5,St. Paul,5,60000,20000,0,10000,false
+18,Memphis,12,6,Milwaukee,6,65000,20000,0,10000,false
+19,Jail,1,20,Dallas,20,70000,0,0,10000,false
+19,Jail,2,21,Storm,21,0,0,0,0,true
+19,Jail,3,22,Tulsa,22,55000,0,0,10000,false
+19,Jail,4,23,Wichita,23,65000,0,0,10000,false
+19,Jail,5,24,Topeka,24,40000,0,0,10000,false
+19,Jail,6,1,Kansas City GO,1,0,20000,0,0,false
+19,Jail,7,2,Omaha,2,40000,20000,0,10000,false
+19,Jail,8,3,Des Moines,3,50000,20000,0,10000,false
+19,Jail,9,4,Flat Tire,4,0,20000,-10000,0,false
+19,Jail,10,5,St. Paul,5,60000,20000,0,10000,false
+19,Jail,11,6,Milwaukee,6,65000,20000,0,10000,false
+19,Jail,12,7,Chicago,7,80000,20000,0,10000,false
+20,Dallas,1,21,Storm,21,0,0,0,0,true
+20,Dallas,2,22,Tulsa,22,55000,0,0,10000,false
+20,Dallas,3,23,Wichita,23,65000,0,0,10000,false
+20,Dallas,4,24,Topeka,24,40000,0,0,10000,false
+20,Dallas,5,1,Kansas City GO,1,0,20000,0,0,false
+20,Dallas,6,2,Omaha,2,40000,20000,0,10000,false
+20,Dallas,7,3,Des Moines,3,50000,20000,0,10000,false
+20,Dallas,8,4,Flat Tire,4,0,20000,-10000,0,false
+20,Dallas,9,5,St. Paul,5,60000,20000,0,10000,false
+20,Dallas,10,6,Milwaukee,6,65000,20000,0,10000,false
+20,Dallas,11,7,Chicago,7,80000,20000,0,10000,false
+20,Dallas,12,8,Detroit,8,70000,20000,0,10000,false
+21,Storm,1,22,Tulsa,22,55000,0,0,10000,false
+21,Storm,2,23,Wichita,23,65000,0,0,10000,false
+21,Storm,3,24,Topeka,24,40000,0,0,10000,false
+21,Storm,4,1,Kansas City GO,1,0,20000,0,0,false
+21,Storm,5,2,Omaha,2,40000,20000,0,10000,false
+21,Storm,6,3,Des Moines,3,50000,20000,0,10000,false
+21,Storm,7,4,Flat Tire,4,0,20000,-10000,0,false
+21,Storm,8,5,St. Paul,5,60000,20000,0,10000,false
+21,Storm,9,6,Milwaukee,6,65000,20000,0,10000,false
+21,Storm,10,7,Chicago,7,80000,20000,0,10000,false
+21,Storm,11,8,Detroit,8,70000,20000,0,10000,false
+21,Storm,12,9,Storm,9,0,20000,0,0,true
+22,Tulsa,1,23,Wichita,23,65000,0,0,10000,false
+22,Tulsa,2,24,Topeka,24,40000,0,0,10000,false
+22,Tulsa,3,1,Kansas City GO,1,0,20000,0,0,false
+22,Tulsa,4,2,Omaha,2,40000,20000,0,10000,false
+22,Tulsa,5,3,Des Moines,3,50000,20000,0,10000,false
+22,Tulsa,6,4,Flat Tire,4,0,20000,-10000,0,false
+22,Tulsa,7,5,St. Paul,5,60000,20000,0,10000,false
+22,Tulsa,8,6,Milwaukee,6,65000,20000,0,10000,false
+22,Tulsa,9,7,Chicago,7,80000,20000,0,10000,false
+22,Tulsa,10,8,Detroit,8,70000,20000,0,10000,false
+22,Tulsa,11,9,Storm,9,0,20000,0,0,true
+22,Tulsa,12,10,Cleveland,10,60000,20000,0,10000,false
+23,Wichita,1,24,Topeka,24,40000,0,0,10000,false
+23,Wichita,2,1,Kansas City GO,1,0,20000,0,0,false
+23,Wichita,3,2,Omaha,2,40000,20000,0,10000,false
+23,Wichita,4,3,Des Moines,3,50000,20000,0,10000,false
+23,Wichita,5,4,Flat Tire,4,0,20000,-10000,0,false
+23,Wichita,6,5,St. Paul,5,60000,20000,0,10000,false
+23,Wichita,7,6,Milwaukee,6,65000,20000,0,10000,false
+23,Wichita,8,7,Chicago,7,80000,20000,0,10000,false
+23,Wichita,9,8,Detroit,8,70000,20000,0,10000,false
+23,Wichita,10,9,Storm,9,0,20000,0,0,true
+23,Wichita,11,10,Cleveland,10,60000,20000,0,10000,false
+23,Wichita,12,11,Pittsburgh,11,55000,20000,0,10000,false
+24,Topeka,1,1,Kansas City GO,1,0,20000,0,0,false
+24,Topeka,2,2,Omaha,2,40000,20000,0,10000,false
+24,Topeka,3,3,Des Moines,3,50000,20000,0,10000,false
+24,Topeka,4,4,Flat Tire,4,0,20000,-10000,0,false
+24,Topeka,5,5,St. Paul,5,60000,20000,0,10000,false
+24,Topeka,6,6,Milwaukee,6,65000,20000,0,10000,false
+24,Topeka,7,7,Chicago,7,80000,20000,0,10000,false
+24,Topeka,8,8,Detroit,8,70000,20000,0,10000,false
+24,Topeka,9,9,Storm,9,0,20000,0,0,true
+24,Topeka,10,10,Cleveland,10,60000,20000,0,10000,false
+24,Topeka,11,11,Pittsburgh,11,55000,20000,0,10000,false
+24,Topeka,12,12,Baltimore,12,75000,20000,0,10000,false
