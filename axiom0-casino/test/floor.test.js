@@ -641,7 +641,7 @@ test('river run helm view: multiplayer, CSP-clean (no inline styles), on the flo
   const js = fs.readFileSync(path.join(__dirname, '..', 'floor', 'river-run.js'), 'utf8');
   assert.ok(!/style\.display/.test(js), 'show/hide via .hidden class only');
   assert.match(js, /world\/ws/); assert.match(js, /m: 'river'/); assert.match(js, /river-plate-helm\.js/);
-  for (const m of ['helm','launch','marina','interior','barge','confluence','patrol','captain','party','peace'])
+  for (const m of ['helm','launch','marina','interior','barge','confluence','patrol','captain','party','peace','bow'])
     assert.ok(fs.existsSync(path.join(__dirname, '..', 'floor', 'river-plate-' + m + '.js')), 'plate module ' + m);
   const build = fs.readFileSync(path.join(__dirname, '..', '..', 'deploy', 'build-casino.mjs'), 'utf8');
   assert.ok(build.includes("'river-run.html'") && build.includes("'river-plate-captain.js'"), 'build carries river run + plates');

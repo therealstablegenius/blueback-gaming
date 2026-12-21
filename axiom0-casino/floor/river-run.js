@@ -17,6 +17,7 @@ import patrolNight from './river-plate-patrol.js';
 import captain from './river-plate-captain.js';
 import partyPlate from './river-plate-party.js';
 import peacePlate from './river-plate-peace.js';
+import bowPlate from './river-plate-bow.js';
 
 const $ = (id) => document.getElementById(id);
 const CITIES = [
@@ -67,6 +68,7 @@ const cityNear = () => { for (let i = 0; i < CITIES.length; i++) { const cs = (3
 const cityAhead = () => { for (let i = 0; i < CITIES.length; i++) { const cs = (365 - CITIES[i].mile) * MI; if (cs > S.s + 40) return i; } return CITIES.length - 1; };
 function say(t) { $('msg').textContent = t; }
 let curPlate = '';
+$('bow').src = bowPlate;
 function plate(src) { if (src === curPlate) return; curPlate = src; const a = $('plateA'), b = $('plateB'); const show = a.dataset.on ? b : a; const hide = show === a ? b : a; show.src = src; show.style.opacity = '1'; show.dataset.on = '1'; hide.style.opacity = '0'; hide.dataset.on = ''; }
 function charge(n, why) { S.cash -= n; say(why + ' −$' + n.toLocaleString() + '. Cash: $' + Math.max(0, Math.round(S.cash)).toLocaleString()); if (S.cash < 0 && !S.over) endGame(false, 'Out of money mid-river. The tow back to Kansas City is — of course — Howard\'s.'); }
 function endGame(won, text) {
@@ -108,6 +110,11 @@ const vesselEl = $('vessel'), vesselKind = $('vesselKind');
 const gps = $('gps').getContext('2d');
 
 function renderScene() {
+  const spd = sog(), bob = Math.sin(performance.now() / 340) * (1.5 + spd * 0.09), roll = Math.sin(performance.now() / 470) * (0.3 + spd * 0.012);
+  $('bow').style.transform = 'translateX(-50%) translateY(' + bob.toFixed(1) + 'px) rotate(' + roll.toFixed(2) + 'deg)';
+  const spray = Math.max(0, Math.min(0.85, (spd - 6) / 34));
+  $('sprayL').style.opacity = spray; $('sprayR').style.opacity = spray;
+  $('sprayL').style.transform = 'scale(' + (0.7 + spray) + ')'; $('sprayR').style.transform = 'scale(' + (0.7 + spray) + ')';
   const w = scene.clientWidth, h = scene.clientHeight, horizon = h * 0.30;
   $('ribbon').style.transform = 'translateX(calc(-50% + ' + (-S.lat * w * 0.13) + 'px))';
   $('ribbon').style.opacity = Math.abs(S.lat) > 1 ? '0.22' : '0.45';
