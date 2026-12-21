@@ -608,3 +608,28 @@ test('sunken town mini dive page is on the floor, wired to the photo-dive plates
   const policy = fs.readFileSync(path.join(__dirname, '..', '..', 'src', 'site-assets.ts'), 'utf8');
   assert.match(policy, /sunken-town\.html.*return FLOOR/);
 });
+
+test('sunken town has a REAL 3D dive mode (three.js swim, 8 ciphers in the water)', () => {
+  const js = fs.readFileSync(path.join(__dirname, '..', 'floor', 'sunken-town-3d.js'), 'utf8');
+  assert.match(js, /three\.module\.js/);
+  assert.match(js, /WebGLRenderer/);
+  assert.match(js, /the Altar/);
+  assert.match(js, /spots = \[/);
+  const html = fs.readFileSync(path.join(__dirname, '..', 'floor', 'sunken-town.html'), 'utf8');
+  assert.match(html, /dive3dBtn/);
+  assert.match(html, /sunken-town-3d\.js/);
+  const build = fs.readFileSync(path.join(__dirname, '..', '..', 'deploy', 'build-casino.mjs'), 'utf8');
+  assert.ok(build.includes("'sunken-town-3d.js'"), 'build carries sunken-town-3d.js');
+});
+
+test('sunken town 3D: dry cave, monsters that bite, the squeeze, mud, and the Golden Sauce', () => {
+  const js = fs.readFileSync(path.join(__dirname, '..', 'floor', 'sunken-town-3d.js'), 'utf8');
+  assert.match(js, /DRY CAVE/);
+  assert.match(js, /GONNA EAT YOU/);
+  assert.match(js, /OOVERMOB BIT YOUR LEG OFF/);
+  assert.match(js, /legTimer/);
+  assert.match(js, /GOLDEN SAUCE/);
+  assert.match(js, /mud pushes back/);
+  assert.match(js, /squeezeSlab/);
+  assert.match(js, /S\.sauce/);
+});

@@ -35,3 +35,13 @@ Howard: "Put it in the game — make it look real."
 - `estate-world.js`: photoreal panels on every estate — stallion + Clydesdales
   on the stable front, the estate hero board at the gate.
 - Same rules: decoration only, `?photo=off`, failure = world exactly as before.
+
+## Follow-on 2 (same night): Sunken Town becomes a real 3D dive + the dry cave
+Howard: "Make this into that" (a real 3D dive like Ozark Deep), then his design:
+the cave is DRY inside; monsters run you down screaming "WHEN I GET YOU I'M GONNA
+EAT YOU"; bites cost health; the Oovermob can bite your leg off and it grows back
+over 20 s at half speed; a tight squeeze you must crouch through; mud in the
+tunnel current repels you; and the Golden Sauce at the back of the dry cave is
+the way home — win now requires 8 ciphers AND the sauce at the surface.
+All in sunken-town-3d.js (Three.js, lazily loaded on the DIVE IN 3D tap), sharing
+the page HUD. Story mode untouched.

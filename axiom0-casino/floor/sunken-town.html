@@ -17,6 +17,7 @@
       <div class="gauge"><span>Lights</span><b id="lights">2</b></div>
       <div class="gauge" id="ciphers"><span>Golden ciphers</span><b id="dots">○○○○○○○○</b></div>
     </div>
+    <button id="dive3dBtn" class="d3toggle">🤿 DIVE IT IN 3D — swim the town yourself</button>
     <div id="spacer"></div>
     <div id="card">
       <p id="log"></p>
@@ -28,6 +29,17 @@
     </div>
   </div>
 </div>
+  <div id="d3">
+    <div id="gl"></div>
+    <div id="d3hud"><span>Drag to look · hold SWIM to kick</span><button id="d3exit" class="d3btn">✕ Story mode</button></div>
+    <div id="d3banner"></div>
+    <div id="d3ctl">
+      <button id="d3up" class="d3pad">▲ Rise</button>
+      <button id="d3fwd" class="d3pad big">SWIM ▸</button>
+      <button id="d3down" class="d3pad">▼ Sink</button>
+    </div>
+  </div>
 <script type="module" src="./sunken-town.js"></script>
+<script type="module" src="./sunken-town-3d.js"></script>
 </body>
 </html>
