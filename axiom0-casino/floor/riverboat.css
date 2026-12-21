@@ -23,3 +23,6 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #0a1418; col
 .rr-touch { position: fixed; left: 12px; bottom: 12px; z-index: 21; display: none; flex-wrap: wrap; gap: 6px; width: 280px; }
 .rr-touch button { min-width: 62px; height: 50px; border-radius: 12px; background: rgba(4,10,12,.6); border: 1px solid rgba(212,165,74,.5); color: #fff; font: 800 12px system-ui; }
 @media (pointer: coarse) { .rr-touch { display: flex; } .rr-inst { width: 200px; font-size: 11px; } .rr-big { font-size: 30px; } }
+
+#rr-backdrop { position: fixed; inset: 0; width: 100vw; height: 100vh; object-fit: cover; z-index: 10; pointer-events: none; transition: opacity .6s; }
+#rr-hb, #rr-howard { background-size: cover; background-position: center; }

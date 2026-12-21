@@ -33,7 +33,6 @@ export function sitePagePolicy(path: string): string | undefined {
   if(path==='/casino-floor/manual.html')return FLOOR;
   if(path==='/casino-floor/ozark-dive.html')return FLOOR;
   if(path==='/casino-floor/sunken-town.html')return FLOOR;
-  if(path==='/casino-floor/river-run.html')return FLOOR;
   if(path==='/casino-floor/diesel.html')return FLOOR;
   if(path==='/casino-floor/riverboat.html')return FLOOR;
   if(path==='/casino-floor/bullet-train.html')return ESTATES;

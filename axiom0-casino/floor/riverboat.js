@@ -11,6 +11,7 @@ import { pbr } from './kc-kit.js';
 import { createCopilot } from './ez-copilot.js';
 import { createJukebox, pickFor } from './bb-music.js';
 import { heistJob } from './heist-hook.js';
+import './riverboat-art.js';
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
