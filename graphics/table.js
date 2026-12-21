@@ -56,6 +56,24 @@ function blackjackPrint(c,v){
  corner();c.font='184px Georgia';c.fillText(suit,512/3.1,256);
  c.translate(512/1.55,512);c.rotate(Math.PI);corner();c.restore();
 }
+// Original ivory polymer artwork: near-neutral albedo with a dark inset-pip
+// approximation. The aspect correction keeps all pips circular on a 2:1 tile.
+function dominoPrint(c,v){
+ c.fillStyle='#e6dfd0';c.fillRect(0,0,512,512);
+ c.fillStyle='#332f29';c.fillRect(22,250,468,12);
+ c.save();c.scale(1.92/.94,1);
+ const cx=256*.94/1.92;
+ for(let k=0;k<2;k++){
+  const dots=[[],[4],[0,8],[0,4,8],[0,2,6,8],[0,2,4,6,8],[0,2,3,5,6,8]][v[k]];
+  for(const j of dots){
+   const x=cx+(j%3-1)*68,y=128+k*256+(Math.floor(j/3)-1)*68;
+   const g=c.createRadialGradient(x,y+3,14,x,y,23);
+   g.addColorStop(0,'#201e1a');g.addColorStop(.81,'#302d28');g.addColorStop(1,'#7b7469');
+   c.fillStyle=g;c.beginPath();c.arc(x,y,23,0,tau);c.fill()
+  }
+ }
+ c.restore()
+}
 function roundedCard(w,h){
  const r=w*.065,x=w/2,y=h/2,s=new T.Shape();
  s.moveTo(-x+r,-y);s.lineTo(x-r,-y);s.quadraticCurveTo(x,-y,x,-y+r);
@@ -147,14 +165,19 @@ window.mountBlueback=host=>{
  }
  function table(game,s,p,selection){
   box(5.4,2.07,.22,metal,0,0,-.32);
-  const felt=game==='blackjack'?null:art('felt'+game,c=>{const g=c.createRadialGradient(255,215,55,256,256,320);g.addColorStop(0,['roulette','baccarat','craps'].includes(game)?'#852134':'#07624f');g.addColorStop(1,'#060f12');c.fillStyle=g;c.fillRect(0,0,512,512);c.strokeStyle='#ddb56f';c.strokeRect(10,16,492,480)});
+  const felt=['blackjack','dominoes'].includes(game)?null:art('felt'+game,c=>{const g=c.createRadialGradient(255,215,55,256,256,320);g.addColorStop(0,['roulette','baccarat','craps'].includes(game)?'#852134':'#07624f');g.addColorStop(1,'#060f12');c.fillStyle=g;c.fillRect(0,0,512,512);c.strokeStyle='#ddb56f';c.strokeRect(10,16,492,480)});
   const surface=game==='blackjack'?pbrArt('blackjack-felt-v1',c=>{
    c.fillStyle='#103225';c.fillRect(0,0,512,512);
    // Small deterministic woven threads; no external texture or baked glare.
    c.fillStyle='#ffffff0d';for(let a=0;a<512;a+=4)c.fillRect(a,0,1,512);
    c.fillStyle='#00000012';for(let a=0;a<512;a+=4)c.fillRect(0,a,512,1);
    c.strokeStyle='#b99e62';c.lineWidth=2;c.strokeRect(10,16,492,480);
-  },.96):felt;
+  },.96):game==='dominoes'?pbrArt('domino-felt-v1',c=>{
+   c.fillStyle='#352a22';c.fillRect(0,0,512,512);
+   c.fillStyle='#ffffff0b';for(let a=0;a<512;a+=4)c.fillRect(a,0,1,512);
+   c.fillStyle='#00000018';for(let a=0;a<512;a+=4)c.fillRect(0,a,512,1);
+   c.strokeStyle='#8c6845';c.lineWidth=3;c.strokeRect(10,16,492,480);
+  },.94):felt;
   mesh(new T.PlaneGeometry(5.26,1.98),surface,0,0,-.19);
   if(game==='roulette')return wheelScene(s?.number);
   const tiles=game==='dominoes',dice=game==='craps';
@@ -175,6 +198,15 @@ window.mountBlueback=host=>{
     for(let j=0;j<positions.count;j++)uv.setXY(j,positions.getX(j)/cw+.5,positions.getY(j)/h+.5);
     mesh(print,pbrArt('blackjack-print-v1:'+v,c=>blackjackPrint(c,v),.73),0,0,thickness/2+.0005,o);
     return;
+   }
+   if(tiles){
+    const tw=w*.94,depth=tw*.27,shape=roundedCard(tw*.94,h*.97);
+    const o=box(tw,h,depth,sel?metal:stock,x,sel?.16:0,-.19+depth/2+.01);
+    o.rotation.y=.025;o.userData.z=o.position.z;objects.push(o);
+    const print=new T.ShapeGeometry(shape,5),positions=print.attributes.position,uv=print.attributes.uv;
+    for(let j=0;j<positions.count;j++)uv.setXY(j,positions.getX(j)/(tw*.94)+.5,positions.getY(j)/(h*.97)+.5);
+    mesh(print,pbrArt('domino-print-v1:'+v.join('-'),c=>dominoPrint(c,v),.67),0,0,depth/2+.001,o);
+    return
    }
    const o=box(w*.94,h,dice?.55:.12,sel?metal:ivory,x,sel?.16:0,0);
    o.rotation.y=dice?-.23:.025;o.rotation.z=dice?x*.42:tiles?0:-x*.06;

@@ -1,0 +1,1 @@
+{"name":"desktop","error":"TimeoutError: page.waitForFunction: Timeout 15000ms exceeded.","stack":"page.waitForFunction: Timeout 15000ms exceeded.\n    at setup (/workspace/scratch/0e4cfd8c1c80/domino-work/deploy/test-dominoes-visual.mjs:80:13)\n    at async file:///workspace/scratch/0e4cfd8c1c80/domino-work/deploy/test-dominoes-visual.mjs:93:7"}

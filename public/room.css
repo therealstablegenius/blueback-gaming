@@ -73,3 +73,60 @@ body.room-page.focused[data-game="blackjack"] #game-controls button {min-height:
   .room-page.focused[data-game="blackjack"] #game-area {padding:8px;gap:5px}
   .room-page.focused[data-game="blackjack"] #game-area > .hand-panel {padding:4px}
 }
+
+/* Copper Domino Club: tactile, high-contrast pips on original ivory tile art.
+   Actual server-projected tile values remain the accessible button names. */
+.room-page[data-game="dominoes"] #game-area {
+  background:repeating-linear-gradient(45deg,#ffffff03 0 1px,transparent 1px 4px),radial-gradient(ellipse at 50% 35%,#514032,#26221f 80%);
+  border-color:#b28c63;
+  box-shadow:inset 0 0 0 3px #191611,inset 0 0 0 5px #b28c6366,inset 0 0 25px #0005,0 12px 28px #0005;
+}
+.room-page[data-game="dominoes"] .domino-chain {
+  align-content:center;min-height:86px;padding:12px 0;gap:5px;
+}
+.room-page[data-game="dominoes"] .domino {
+  display:inline-grid;grid-template-columns:1fr 1fr;place-items:stretch;
+  flex:0 0 auto;gap:0;width:88px;height:44px;min-height:44px;padding:3px;
+  border:1px solid #b7ae9e;border-radius:6px;
+  background:linear-gradient(165deg,#fffdf4,#e5ded0);
+  box-shadow:inset 0 1px 1px #fff,inset 0 -2px 2px #ac9e88,0 3px 0 #968976,0 5px 7px #0009;
+}
+.room-page[data-game="dominoes"] .domino:disabled {opacity:1;cursor:default}
+.room-page[data-game="dominoes"] .domino .domino-half {
+  display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);place-items:center;
+  padding:2px 3px;border:0;min-width:0;
+}
+.room-page[data-game="dominoes"] .domino .domino-half+.domino-half {
+  border-left:1px solid #7a7265;
+}
+.room-page[data-game="dominoes"] .domino .domino-pip {
+  width:7px;height:7px;padding:0;border:0;border-radius:50%;
+  background:#25221e;box-shadow:inset 0 1px 1px #000,0 1px 0 #fff9;
+}
+.room-page[data-game="dominoes"] .domino.selected {
+  outline:2px solid #8af7b5;outline-offset:2px;
+  box-shadow:inset 0 1px 1px #fff,inset 0 -2px 2px #ac9e88,0 3px 0 #968976,0 5px 7px #0009;
+}
+.room-page[data-game="dominoes"] .domino:focus-visible {
+  outline:3px solid #fff;outline-offset:3px;
+}
+.room-page.focused[data-game="dominoes"] #room-main:has(#room-play:not([hidden])) > .stage {
+  width:min(100%,680px);height:clamp(112px,19svh,180px);max-height:none;
+}
+.room-page.focused[data-game="dominoes"] #game-area {padding:12px;min-height:0}
+.room-page.focused[data-game="dominoes"] #game-area .cards {gap:9px;padding:8px 0 12px}
+body.room-page.focused[data-game="dominoes"] #game-controls {
+  position:static;margin-top:8px;padding:8px;gap:8px;
+}
+body.room-page.focused[data-game="dominoes"] #game-controls button {min-height:44px}
+@media (max-width:360px) {
+  .room-page.focused[data-game="dominoes"] #game-area {padding:8px}
+  .room-page[data-game="dominoes"] .domino {width:80px}
+}
+@media (max-width:560px) {
+  .room-page.focused[data-game="dominoes"] #room-main:has(#room-play:not([hidden])) > .stage {
+    height:clamp(112px,16svh,144px);
+  }
+  .room-page[data-game="dominoes"] .domino {width:80px}
+  .room-page.focused[data-game="dominoes"] #game-area .cards {gap:6px}
+}
