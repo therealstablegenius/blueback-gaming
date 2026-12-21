@@ -88,6 +88,84 @@ function draw() { if (composer) composer.render(); else renderer.render(scene, c
 
 function canvasTex(w, h, paint) { const c = document.createElement('canvas'); c.width = w; c.height = h; paint(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
 
+/* Original industrial masonry and glazing atlases. Color and emission are separate:
+ * only interior lights emit, never mortar, roofing or unlit glazing.
+ * The atlas is shared by every building of a given height class. No new meshes,
+ * external files, lights, colliders or shader features. Atlas v > .25 = facade.
+ */
+function arenaFacade(warehouse) {
+  const size = LOW ? 256 : 512, wallH = 384;
+  const base = document.createElement('canvas'), emission = document.createElement('canvas');
+  for (const c of [base, emission]) c.width = c.height = size;
+  const b = base.getContext('2d'), e = emission.getContext('2d');
+  for (const g of [b, e]) g.scale(size / 512, size / 512);
+  let seed = warehouse ? 712049 : 312049;
+  const rand = () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296);
+  const rect = (g, color, x, y, w, h) => { g.fillStyle = color; g.fillRect(x, y, w, h); };
+  rect(b, '#4b4a46', 0, 0, 512, 512); rect(e, '#000', 0, 0, 512, 512);
+  // Mottled fired brick, recessed mortar, darker parapet and structural bands.
+  const step = warehouse ? 14 : 9, brick = warehouse ? 23 : 16;
+  for (let y = 0; y < wallH; y += step) for (let x = -(Math.floor(y / step) % 2) * brick / 2; x < 512; x += brick) {
+    const n = Math.floor(rand() * 22);
+    rect(b, warehouse ? `rgb(${117+n},${85+n},${65+n})` : `rgb(${94+n},${77+n},${64+n})`, x, y, brick - 1.3, step - 1);
+  }
+  const stories = warehouse ? 1 : 3, bays = warehouse ? 7 : 8, bay = 512 / bays;
+  const usable = wallH - 68, floor = usable / stories;
+  for (let story = 0; story < stories; story++) {
+    const top = 28 + story * floor, hh = warehouse ? 104 : 59;
+    rect(b, '#8e8980', 0, top + floor - 12, 512, 5);
+    rect(b, '#4b4742', 0, top + floor - 7, 512, 3);
+    for (let col = 0; col < bays; col++) {
+      const x = col * bay + 10, y = top + 14, w = bay - 20, lit = rand() < (warehouse ? .35 : .44);
+      rect(b, '#4b4038', x-3, y-3, w+6, hh+7);
+      rect(b, '#9e9586', x-2, y-2, w+4, hh+4);
+      rect(b, '#282c30', x, y, w, hh);
+      const glass = b.createLinearGradient(0, y, 0, y + hh);
+      glass.addColorStop(0, lit ? '#86745b' : '#35404a'); glass.addColorStop(1, lit ? '#50483d' : '#19222c');
+      rect(b, glass, x+2, y+2, w-4, hh-4);
+      if (lit) {
+        const warm = rand() < .8, gl = e.createLinearGradient(0, y, 0, y + hh);
+        gl.addColorStop(0, warm ? '#e6ba7c' : '#a0bbd0'); gl.addColorStop(1, warm ? '#7b5940' : '#475f73');
+        rect(e, gl, x+2, y+2, w-4, hh-4);
+      }
+      for (const g of [b,e]) {
+        rect(g, g === e ? '#000' : '#2f3437', x + w / 2 - 1.5, y, 3, hh);
+        rect(g, g === e ? '#000' : '#333839', x, y + hh * .46, w, 3);
+        rect(g, g === e ? '#000' : '#333839', x, y + hh * .77, w, 2);
+      }
+      rect(b, '#afa194', x-4,y+hh+3,w+8,4);
+    }
+  }
+  if (warehouse) {
+    // Roll-up service doors and piers at ground level, below the clerestory.
+    for (let col=0; col<bays; col++) {
+      const x=col*bay+9, w=bay-18, y=180;
+      rect(b,'#4b4945',x-3,y-5,w+6,wallH-y-22);
+      rect(b,col%2?'#585b59':'#71706a',x,y,w,wallH-y-31);
+      for(let q=y+6;q<wallH-31;q+=9) rect(b,'#454846',x,q,w,1.3);
+      rect(b,'#333837',x,wallH-35,w,4);
+    }
+  }
+  rect(b,'#a19b91',0,0,512,10); rect(b,'#67645d',0,10,512,5);
+  rect(b,'#77746c',0,wallH-30,512,30); rect(b,'#a39c8e',0,wallH-30,512,3);
+  // Non-emitting roof membrane; no window grid on horizontal faces.
+  rect(b,'#505457',0,wallH,512,512-wallH);
+  for (let x=0;x<512;x+=64) rect(b,'#3c4145',x,wallH,2,128);
+  for(let i=0;i<1600;i++) {const n=66+Math.floor(rand()*22);rect(b,`rgb(${n},${n+2},${n+4})`,rand()*512,wallH+rand()*128,2,1);}
+  const tex = c => { const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = LOW ? 1 : 4; return t; };
+  return new THREE.MeshStandardMaterial({ map: tex(base), emissiveMap: tex(emission), emissive: 0xffffff, emissiveIntensity: .85, roughness: .86, metalness: .04, envMapIntensity: .85 });
+}
+function facadeBox(w,h,d) {
+  const geo=new THREE.BoxGeometry(w,h,d), uv=geo.attributes.uv;
+  // BoxGeometry vertices are grouped by +X,-X,+Y,-Y,+Z,-Z. Inset both
+  // atlas regions to guard their boundary during filtering and minification.
+  for(let i=0;i<uv.count;i++) {
+    const roof = Math.floor(i/4) === 2 || Math.floor(i/4) === 3;
+    uv.setXY(i,.012+uv.getX(i)*.976,(roof?.012:.262)+uv.getY(i)*(roof?.226:.726));
+  }
+  return geo;
+}
+
 /* Wet-street look: glossy asphalt + puddle roughness, lit by a PMREM city environment (sodium bars + a cool skyline glow). */
 function buildEnvironment() {
   const pm = new THREE.PMREMGenerator(renderer), env = new THREE.Scene(); env.background = new THREE.Color(0x04060c);
@@ -114,19 +192,14 @@ function buildArena() {
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(S, S), new THREE.MeshStandardMaterial({ map: asphalt, roughnessMap: puddles, roughness: 1, metalness: 0.12, envMapIntensity: LOW ? 0.6 : 1.3 }));
   ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; scene.add(ground);
 
-  const winTex = canvasTex(256, 512, (g, w, h) => {
-    g.fillStyle = '#0b0e14'; g.fillRect(0, 0, w, h);
-    for (let y = 8; y < h; y += 26) for (let x = 8; x < w; x += 22) { const lit = Math.random() < 0.38; g.fillStyle = lit ? (Math.random() < 0.7 ? '#f6c56a' : '#8fd3ff') : '#141822'; g.fillRect(x, y, 13, 15); }
-  });
-  winTex.wrapS = winTex.wrapT = THREE.RepeatWrapping;
-  const bodyMat = new THREE.MeshStandardMaterial({ color: 0x2a2e38, roughness: 0.8, metalness: 0.2, emissive: 0xffffff, emissiveMap: winTex, emissiveIntensity: 0.9, map: winTex });
+  const warehouseMat = arenaFacade(true), loftMat = arenaFacade(false);
   const coverMat = new THREE.MeshStandardMaterial({ color: 0x4a4f58, roughness: 0.55, metalness: 0.35 });
-  const trimMat = new THREE.MeshStandardMaterial({ color: 0x00f0ff, emissive: 0x00f0ff, emissiveIntensity: 2.2, toneMapped: false });
+  const trimMat = new THREE.MeshStandardMaterial({ color: 0x257b84, emissive: 0x00a5b1, emissiveIntensity: .65 });
+  const copingMat = new THREE.MeshStandardMaterial({ color: 0xa8a399, roughness: .8, metalness: .02 });
   for (const [x, z, w, d, h] of ARENA_LAYOUT) {
-    const tall = h >= 4, m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), tall ? bodyMat.clone() : coverMat);
-    if (tall) { m.material.map = winTex.clone(); m.material.emissiveMap = m.material.map; m.material.map.repeat.set(w / 8, h / 8); m.material.map.needsUpdate = true; }
+    const tall = h >= 4, m = new THREE.Mesh(tall ? facadeBox(w,h,d) : new THREE.BoxGeometry(w, h, d), tall ? (h < 5 ? warehouseMat : loftMat) : coverMat);
     m.position.set(x, h / 2, z); m.castShadow = m.receiveShadow = !LOW; scene.add(m);
-    if (tall) { const t = new THREE.Mesh(new THREE.BoxGeometry(w + 0.1, 0.12, d + 0.1), trimMat); t.position.set(x, h + 0.06, z); scene.add(t); }
+    if (tall) { const t = new THREE.Mesh(new THREE.BoxGeometry(w + 0.1, 0.12, d + 0.1), copingMat); t.position.set(x, h + 0.06, z); scene.add(t); }
     else { const t = new THREE.Mesh(new THREE.BoxGeometry(w + 0.04, 0.05, d + 0.04), trimMat); t.position.set(x, h + 0.02, z); scene.add(t); }
     colliders.push({ minX: x - w / 2, maxX: x + w / 2, minZ: z - d / 2, maxZ: z + d / 2, maxY: h });
   }
@@ -171,8 +244,8 @@ function buildArena() {
     const b = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.08, 0.28), bulb); b.position.set(x, 7.45, z); scene.add(b);
     if (!LOW || i % 2 === 0) { const l = new THREE.PointLight(0xffb36b, 34, 26, 1.6); l.position.set(x, 7, z); scene.add(l); }
   });
-  scene.add(new THREE.HemisphereLight(0x5a6a9a, 0x0b0b10, 0.55));
-  const moon = new THREE.DirectionalLight(0x8fa8ff, 0.5); moon.position.set(-30, 60, 20); scene.add(moon);
+  scene.add(new THREE.HemisphereLight(0x9ca9bd, 0x292b31, 0.82));
+  const moon = new THREE.DirectionalLight(0xb5ccff, 0.65); moon.position.set(-30, 60, 20); scene.add(moon);
   // Truth Ave v2 kit: photoreal surfaces stream in over the painted ones (the arena plays the same if they don't),
   // and Kansas City City Hall stands over the north wall, out past the fold. Scenery only — no colliders.
   if (kitOn('pbr')) {
