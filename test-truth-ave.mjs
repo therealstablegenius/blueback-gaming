@@ -625,3 +625,25 @@ test('real place names stay real in other cities (highway, live feeds, chat are 
  assert.match(html, /id="highway" class="highway" data-real/); assert.match(html, /id="live-feeds" class="live-feeds" data-real/);
  assert.match(fs.readFileSync('axiom0-casino/floor/bb-chat.js', 'utf8'), /box\.dataset\.real = ''/);
 });
+
+test('the hangar: every aircraft takes off, cruises near its book speed and autolands on the 1,200 m strip', async () => {
+ const J = await floor('jet-core.js');
+ assert.deepEqual(Object.keys(J.AIRCRAFT).sort(), ['longbow', 'mule', 'redtail', 'sj50', 'skylark']);
+ for (const type of Object.keys(J.AIRCRAFT)) {
+  const j = new J.JetCore(type); j.place(-560, 0, Math.PI / 2); j.flaps = 1; j.msl0 = 244;
+  const dest = { x: 50000, z: 6000, heading: Math.PI / 2, length: 1200 };
+  j.setAutopilot({ mode: 'nav', to: dest, alt: Math.min(9000, j.ac.ceiling - 2000) / J.FT - 244, spd: j.ac.vcruise });
+  let phase = 'nav', maxKt = 0;
+  for (let i = 0; i < 60 * 1800 && !j.crashed; i++) {
+   j.step(1 / 60, {}); if (j.pos.y > 1500) maxKt = Math.max(maxKt, j.ias * J.KT);
+   if (phase === 'nav' && Math.hypot(dest.x - j.pos.x, dest.z - j.pos.z) < 22000) { phase = 'land'; j.setAutopilot({ mode: 'land', rwy: dest }); }
+   if (phase === 'land' && j.onGround && !j.ap) break;
+  }
+  assert.ok(!j.crashed && j.touchdown?.ok, type + ' landed: ' + JSON.stringify(j.touchdown));
+  assert.ok(j.pos.x > dest.x - 600 && j.pos.x < dest.x + 600 && Math.abs(j.pos.z - dest.z) < 15, type + ' stopped on the runway');
+  assert.ok(maxKt > j.ac.vcruise * J.KT * 0.8, `${type} reaches ~cruise (${Math.round(maxKt)} kt)`);
+ }
+ const fs = await import('node:fs'), w = fs.readFileSync('axiom0-casino/floor/estate-world.js', 'utf8');
+ for (const f of ['buildSkylark', 'buildMule', 'buildRedTail', 'buildLongbow', 'buildAircraft']) assert.match(w, new RegExp('export function ' + f));
+ assert.match(w, /Tuskegee Airmen/); assert.match(fs.readFileSync('axiom0-casino/floor/estates.js', 'utf8'), /es-hangar/);
+});

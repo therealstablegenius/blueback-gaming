@@ -21,11 +21,25 @@
 import * as THREE from './three.module.js';
 
 export const KT = 1.94384, FT = 3.28084, G = 9.80665;
-export const SJ50 = Object.freeze({
-  mass: 2722, wingArea: 18, maxThrust: 8200, gearHeight: 1.35,
-  vr: 85 / KT, vref: 85 / KT, vcruise: 300 / KT, vmo: 315 / KT,
-  stallAlpha: 0.27, flapCL: 0.38, flapCD: 0.048, gearCD: 0.024, cd0: 0.026, k: 0.052,
+/**
+ * The hangar: every aircraft flies the same core with its own numbers.
+ * thrust: jets = N1² × maxThrust (spool lag); props = power-limited: min(static thrust, η·P / V), so thrust falls with speed.
+ * vr rotate, vapp final approach, vcruise, ceiling (ft); pitchRate / rollRate shape the stick feel.
+ */
+const base = { cd0: 0.026, k: 0.052, stallAlpha: 0.27, flapCL: 0.38, flapCD: 0.048, gearCD: 0.024, retract: true, caps: false, pitchRate: 0.32, rollRate: 1.25, spoolUp: 1.8, spoolDown: 1.2, span: 11.8, eye: [-0.3, 2.0, -2.05] };
+export const AIRCRAFT = Object.freeze({
+  sj50: Object.freeze({ ...base, id: 'sj50', name: 'STRATUS SJ50', kind: 'Personal jet', radio: 'Vision jet', seats: 7, mass: 2722, wingArea: 18, maxThrust: 8200, gearHeight: 1.35, vr: 85 / KT, vapp: 88 / KT, vcruise: 300 / KT, ceiling: 31000, caps: true, span: 11.8,
+    blurb: 'Single-engine personal jet with the engine on its back, a whole-airframe parachute and a glass cockpit. The way to cross Missouri.' }),
+  skylark: Object.freeze({ ...base, id: 'skylark', name: 'SKYLARK 172', kind: 'Piston trainer', radio: 'Skylark', seats: 4, mass: 1110, wingArea: 16.2, maxThrust: 2900, power: 119000, gearHeight: 1.05, retract: false, gearCD: 0.018, cd0: 0.031, k: 0.045, vr: 55 / KT, vapp: 65 / KT, vcruise: 120 / KT, ceiling: 13000, pitchRate: 0.42, rollRate: 1.1, spoolUp: 0.6, spoolDown: 0.5, span: 11, eye: [-0.3, 1.75, -0.6],
+    blurb: 'High-wing four-seater. Slow, forgiving, fixed gear — the best way to learn the stick, the flaps and the landing flare.' }),
+  mule: Object.freeze({ ...base, id: 'mule', name: 'MULE 100', kind: 'Turboprop utility', radio: 'Mule', seats: 10, mass: 3290, wingArea: 22.3, maxThrust: 12500, power: 560000, gearHeight: 1.35, retract: false, gearCD: 0.022, cd0: 0.034, vr: 62 / KT, vapp: 78 / KT, vcruise: 170 / KT, ceiling: 25000, pitchRate: 0.36, rollRate: 1.0, spoolUp: 1.0, spoolDown: 0.8, span: 13.7, eye: [-0.35, 2.25, -1.2],
+    blurb: 'Big-tired, big-winged bush plane. Hauls ten, lands short on grass, climbs like an elevator. Fixed gear.' }),
+  redtail: Object.freeze({ ...base, id: 'redtail', name: 'RED TAIL', kind: 'WWII fighter', radio: 'Red Tail', seats: 1, mass: 4100, wingArea: 21.8, maxThrust: 17000, power: 1110000, gearHeight: 1.45, cd0: 0.021, k: 0.06, vr: 100 / KT, vapp: 105 / KT, vcruise: 330 / KT, ceiling: 35000, pitchRate: 0.55, rollRate: 2.4, spoolUp: 0.7, spoolDown: 0.6, span: 11.3, eye: [0, 2.25, 0.2],
+    blurb: 'A silver propeller fighter with its tail painted red, in honor of the Tuskegee Airmen of the 332nd Fighter Group. Rolls fast and climbs hard.' }),
+  longbow: Object.freeze({ ...base, id: 'longbow', name: 'LONGBOW 7', kind: 'Midsize business jet', radio: 'Longbow', seats: 9, mass: 16000, wingArea: 48.5, maxThrust: 58000, gearHeight: 1.6, cd0: 0.022, k: 0.05, vr: 118 / KT, vapp: 122 / KT, vcruise: 440 / KT, ceiling: 45000, pitchRate: 0.26, rollRate: 0.9, spoolUp: 2.4, spoolDown: 1.6, span: 21, eye: [-0.45, 2.35, -6.6], flapCL: 0.5,
+    blurb: 'Two engines, swept wings, a cabin for nine. The fastest thing in the hangar — and the longest landing. Use all 1,200 m.' }),
 });
+export const SJ50 = AIRCRAFT.sj50;
 
 /** ISA density, sea level to the tropopause. */
 export function airDensity(h) { const T = 288.15 - 0.0065 * Math.max(0, Math.min(11000, h)); return 1.225 * Math.pow(T / 288.15, 4.2561); }
@@ -33,7 +47,8 @@ const wrapPi = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 const clamp = THREE.MathUtils.clamp;
 
 export class JetCore {
-  constructor() {
+  constructor(type = 'sj50') {
+    this.ac = AIRCRAFT[type] || AIRCRAFT.sj50;
     this.pos = new THREE.Vector3(); this.vel = new THREE.Vector3();
     this.heading = 0; this.pitch = 0; this.roll = 0;   // radians; heading clockwise from north (-Z)
     this.q = new THREE.Quaternion();
@@ -53,14 +68,14 @@ export class JetCore {
   }
   /** Park on the ground at (x, z) pointing `heading`. */
   place(x, z, heading) {
-    this.pos.set(x, this.ground(x, z) + SJ50.gearHeight, z); this.vel.set(0, 0, 0); this.heading = heading; this.pitch = 0; this.roll = 0;
+    this.pos.set(x, this.ground(x, z) + this.ac.gearHeight, z); this.vel.set(0, 0, 0); this.heading = heading; this.pitch = 0; this.roll = 0;
     this.rates.set(0, 0, 0); this.onGround = true; this.crashed = false; this.caps = false; this.gear = true; this.touchdown = null; this.n1 = 0.22; this.throttle = 0; this.updateQuat();
   }
   updateQuat() { this._e.set(this.pitch, -this.heading, -this.roll, 'YXZ'); this.q.setFromEuler(this._e); }
   get ias() { return this.air().length(); }          // airspeed (through the air)
   get gs() { return Math.hypot(this.vel.x, this.vel.z); } // ground speed
   get msl() { return this.pos.y + this.msl0; }
-  get agl() { return this.pos.y - this.ground(this.pos.x, this.pos.z) - SJ50.gearHeight; }
+  get agl() { return this.pos.y - this.ground(this.pos.x, this.pos.z) - this.ac.gearHeight; }
   get track() { return Math.atan2(this.vel.x, -this.vel.z); }
 
   /** Wind (m/s, world) at a point: steady wind + shear near the ground + gusts that move with time. */
@@ -80,22 +95,22 @@ export class JetCore {
 
   /** World acceleration at a given velocity (the RK4 stage function). */
   accel(pos, vel, out) {
-    const rho = airDensity(pos.y + this.msl0), m = SJ50.mass, T0 = 288.15 - 0.0065 * clamp(pos.y + this.msl0, 0, 11000);
+    const rho = airDensity(pos.y + this.msl0), m = this.ac.mass, T0 = 288.15 - 0.0065 * clamp(pos.y + this.msl0, 0, 11000);
     const air = this.onGround ? this._va.copy(vel).sub(this.windAt(pos, this.t)).setY(0) : this._va.copy(vel).sub(this.windAt(pos, this.t));
     this._qi.copy(this.q).invert(); const vb = this._vb.copy(air).applyQuaternion(this._qi);
     const V = vb.length(), u = Math.max(0.1, -vb.z), w = vb.y;
     const alpha = V < 1 ? 0 : Math.atan2(-w, u), beta = V < 1 ? 0 : Math.asin(clamp(vb.x / V, -1, 1));
-    const stall = !this.onGround && Math.abs(alpha) > SJ50.stallAlpha;
+    const stall = !this.onGround && Math.abs(alpha) > this.ac.stallAlpha;
     const mach = Math.min(0.85, V / Math.sqrt(1.4 * 287.05 * T0)), pg = 1 / Math.sqrt(1 - mach * mach); // Prandtl-Glauert
-    const agl = pos.y - this.ground(pos.x, pos.z) - SJ50.gearHeight, hb = Math.max(0.05, agl / 11.79);
+    const agl = pos.y - this.ground(pos.x, pos.z) - this.ac.gearHeight, hb = Math.max(0.05, agl / this.ac.span);
     const phi = hb < 1 ? (16 * hb) ** 2 / (1 + (16 * hb) ** 2) : 1;                                      // Wieselsberger ground effect
-    const clLin = (0.24 + 4.95 * alpha + this.flaps * SJ50.flapCL * 0.5) * pg, clPost = 0.45 * Math.sin(2 * alpha);
-    const blend = THREE.MathUtils.smoothstep(Math.abs(alpha), SJ50.stallAlpha - 0.03, SJ50.stallAlpha + 0.05);
+    const clLin = (0.24 + 4.95 * alpha + this.flaps * this.ac.flapCL * 0.5) * pg, clPost = 0.45 * Math.sin(2 * alpha);
+    const blend = THREE.MathUtils.smoothstep(Math.abs(alpha), this.ac.stallAlpha - 0.03, this.ac.stallAlpha + 0.05);
     const cl = this.onGround ? clLin : THREE.MathUtils.lerp(clLin, clPost, blend);
-    const cd = SJ50.cd0 + SJ50.k * cl * cl * phi + this.flaps * SJ50.flapCD * 0.5 + (this.gear ? SJ50.gearCD : 0) + (stall ? 0.4 * Math.sin(alpha) ** 2 : 0);
+    const cd = this.ac.cd0 + this.ac.k * cl * cl * phi + this.flaps * this.ac.flapCD * 0.5 + (this.gear ? this.ac.gearCD : 0) + (stall ? 0.4 * Math.sin(alpha) ** 2 : 0);
     this.mach = mach; this.groundEffect = phi < 0.85;
-    const qS = 0.5 * rho * V * V * SJ50.wingArea;
-    const L = qS * cl, D = qS * cd, Y = qS * -0.85 * beta, T = this.n1 * this.n1 * SJ50.maxThrust * (rho / 1.225) ** 0.7;
+    const qS = 0.5 * rho * V * V * this.ac.wingArea;
+    const L = qS * cl, D = qS * cd, Y = qS * -0.85 * beta, T = this.ac.power ? this.n1 * Math.min(this.ac.maxThrust, 0.8 * this.ac.power / Math.max(V, 5)) * (rho / 1.225) ** 0.8 : this.n1 * this.n1 * this.ac.maxThrust * (rho / 1.225) ** 0.7;
     const fb = this._fb.set(Y, L * Math.cos(alpha) + D * Math.sin(alpha) + T * 0.052, -T + D * Math.cos(alpha) - L * Math.sin(alpha));
     out.copy(fb.applyQuaternion(this.q)).divideScalar(m); out.y -= G;
     this.alpha = alpha; this.stall = stall; this.lift = L;
@@ -117,7 +132,7 @@ export class JetCore {
     let cmd = { pitch: input.pitch || 0, roll: input.roll || 0, yaw: input.yaw || 0 };
     if (this.ap) cmd = this.autopilot(dt, cmd);
     // turbofan spool: N1 follows the lever (idle 22%) slower up than down
-    const n1Cmd = 0.22 + 0.78 * this.throttle, tau = n1Cmd > this.n1 ? 1.8 : 1.2, n1Was = this.n1;
+    const n1Cmd = 0.22 + 0.78 * this.throttle, tau = n1Cmd > this.n1 ? this.ac.spoolUp : this.ac.spoolDown, n1Was = this.n1;
     this.n1 += (n1Cmd - this.n1) * Math.min(1, dt / tau); this.n1Rate = (this.n1 - n1Was) / Math.max(dt, 1e-4);
 
     if (this.caps) { // airframe parachute: forward speed bleeds off, ~8 m/s sink, wings come level
@@ -127,11 +142,11 @@ export class JetCore {
     }
 
     // rotation: rate command
-    const V = this.ias, auth = clamp(V / 40, 0.15, 1);
-    const want = new THREE.Vector3(cmd.pitch * 0.32 * auth, cmd.roll * 1.25 * auth, 0);
+    const V = this.ias, auth = clamp(V / (this.ac.vr * 0.9), 0.15, 1);
+    const want = new THREE.Vector3(cmd.pitch * this.ac.pitchRate * auth, cmd.roll * this.ac.rollRate * auth, 0);
     if (this.onGround) {
       want.y = 0; this.roll *= Math.exp(-6 * dt);
-      if (V < SJ50.vr * 0.92 && cmd.pitch > 0) want.x = 0; // can't rotate before Vr
+      if (V < this.ac.vr * 0.92 && cmd.pitch > 0) want.x = 0; // can't rotate before Vr
       want.z = cmd.yaw * clamp(V / 12, 0, 1) * 0.35;    // nose-wheel steering
     } else {
       // coordinated turn + a little rudder
@@ -175,11 +190,11 @@ export class JetCore {
   }
 
   groundContact(dt) {
-    const gy = this.ground(this.pos.x, this.pos.z) + SJ50.gearHeight, below = this.pos.y <= gy;
+    const gy = this.ground(this.pos.x, this.pos.z) + this.ac.gearHeight, below = this.pos.y <= gy;
     if (!below) { if (this.onGround && this.pos.y > gy + 0.3) this.onGround = false; return; }
     if (!this.onGround) { // touching down
       const fpm = -this.vel.y * 196.85, kt = this.ias * KT;
-      const bad = !this.gear || fpm > 1500 || Math.abs(this.roll) > 0.35 || this.pitch < -0.12;
+      const bad = (!this.gear && this.ac.retract) || fpm > 1500 || Math.abs(this.roll) > 0.35 || this.pitch < -0.22;
       if (this.caps) this.touchdown = { fpm, kt, grade: 'CAPS — down under canopy', ok: true };
       else if (bad) { this.crashed = true; this.touchdown = { fpm, kt, grade: !this.gear ? 'GEAR UP — belly landing' : 'CRASH', ok: false }; this.vel.set(0, 0, 0); }
       else this.touchdown = { fpm, kt, ok: true, grade: fpm < 180 ? 'BUTTER' : fpm < 400 ? 'SMOOTH' : fpm < 800 ? 'FIRM' : 'HARD' };
@@ -193,16 +208,16 @@ export class JetCore {
   autopilot(dt, manual) {
     const ap = this.ap, V = this.ias, out = { pitch: 0, roll: 0, yaw: 0 };
     if (Math.abs(manual.pitch) > 0.4 || Math.abs(manual.roll) > 0.4) { this.ap = null; this.apDisc = true; return manual; } // stick override disconnects
-    let hdg = ap.hdg ?? this.heading, alt = ap.alt ?? this.pos.y, spd = ap.spd ?? SJ50.vcruise, path = null;
+    let hdg = ap.hdg ?? this.heading, alt = ap.alt ?? this.pos.y, spd = ap.spd ?? this.ac.vcruise, path = null;
     if (ap.mode === 'nav' && ap.to) hdg = Math.atan2(ap.to.x - this.pos.x, -(ap.to.z - this.pos.z));
     if (ap.mode === 'land') ({ hdg, alt, spd, path } = this.landGuidance(ap.rwy));
     if (this.onGround && ap.mode !== 'land') { // auto-takeoff: full power, rotate at Vr, gear up at 300 ft
       this.throttle = 1; out.yaw = clamp(wrapPi(hdg - this.heading) * 3, -1, 1);
-      if (V > SJ50.vr) out.pitch = clamp((0.16 - this.pitch) * 6, -1, 1);
+      if (V > this.ac.vr) out.pitch = clamp((0.16 - this.pitch) * 6, -1, 1);
       return out;
     }
     if (ap.mode === 'land' && this.onGround) { const g = this.gs; this.throttle = 0; this.brakes = g > 1; out.yaw = clamp(wrapPi(hdg - this.heading) * 3, -1, 1); out.pitch = clamp((0 - this.pitch) * 4, -1, 1); if (g < 1) this.ap = null; return out; }
-    if (this.agl > 90 && this.gear && ap.mode !== 'land') this.gear = false;
+    if (this.agl > 90 && this.gear && ap.mode !== 'land' && this.ac.retract) this.gear = false;
     if (this.agl > 150 && this.flaps && ap.mode !== 'land' && V > 70) this.flaps = 0; // clean up after takeoff
     // lateral: heading → bank (max 25°)
     const bank = clamp(wrapPi(hdg - this.heading) * 1.6, -0.44, 0.44);
@@ -223,20 +238,21 @@ export class JetCore {
     const dx = this.pos.x - thx, dz = this.pos.z - thz;
     const along = -(dx * fx + dz * fz);                                          // metres before the aim point
     const right = dx * -fz + dz * fx;                                            // + = right of the centreline
-    const gy = this.ground(thx, thz) + SJ50.gearHeight, h = this.pos.y - gy, ap = this.ap || (this._fd ||= {});
+    const gy = this.ground(thx, thz) + this.ac.gearHeight, h = this.pos.y - gy, ap = this.ap || (this._fd ||= {});
+    const sc = Math.max(1, this.ac.vapp / (88 / KT));           // faster airplanes get a longer, gentler final
     // join a 7 km final from wherever we are: fly to the intercept fix first unless already lined up behind the runway
     if (!ap.final) {
       const lined = along > 6000 && along < 12000 && Math.abs(right) < along * 0.2 && h < along * 0.0524 + 150 && Math.abs(wrapPi(this.heading - r.heading)) < 1.2;
-      const ix = thx - fx * 7000, iz = thz - fz * 7000, di = Math.hypot(ix - this.pos.x, iz - this.pos.z);
-      if (lined || di < 1200) ap.final = true;
-      else return { hdg: Math.atan2(ix - this.pos.x, -(iz - this.pos.z)), alt: gy + clamp((di - 4000) * 0.055, 380, Math.max(380, this.pos.y - gy)), spd: (di > 15000 ? 250 : 150) / KT, path: null }; // ~3° descent profile to the fix
+      const ix = thx - fx * 7000 * sc, iz = thz - fz * 7000 * sc, di = Math.hypot(ix - this.pos.x, iz - this.pos.z);
+      if (lined || di < 1200 * sc) ap.final = true;
+      else return { hdg: Math.atan2(ix - this.pos.x, -(iz - this.pos.z)), alt: gy + clamp((di - 4000) * 0.055, 380, Math.max(380, this.pos.y - gy)), spd: di > 15000 ? Math.min(this.ac.vcruise, 250 / KT) : this.ac.vapp * 1.7, path: null }; // ~3° descent profile to the fix
     }
-    if (along < 250 && h > 45) { ap.final = false; ap.goArounds = (ap.goArounds || 0) + 1; if (this.ap) { this.gear = false; this.flaps = 1; } return { hdg: r.heading, alt: gy + 450, spd: 140 / KT, path: 0.08 }; } // too high: go around
+    if (along < 250 && h > 45) { ap.final = false; ap.goArounds = (ap.goArounds || 0) + 1; if (this.ap) { this.gear = false; this.flaps = 1; } return { hdg: r.heading, alt: gy + 450, spd: this.ac.vapp * 1.6, path: 0.08 }; } // too high: go around
     if (this.ap) { if (along < 4000) { this.flaps = 2; this.gear = true; } else if (along < 7500) this.flaps = Math.max(this.flaps, 1); } // only the autopilot moves your levers
-    const hdg = r.heading - clamp(right * 0.0025, -0.6, 0.6);
-    if (h < 8) return { hdg: r.heading - clamp(right * 0.002, -0.05, 0.05), alt: gy, spd: 66 / KT, path: -0.006 };   // flare
+    const hdg = r.heading - clamp(right * 0.0025 / sc, -0.6, 0.6);
+    if (h < 8) return { hdg: r.heading - clamp(right * 0.002, -0.05, 0.05), alt: gy, spd: this.ac.vapp * 0.75, path: -0.006 * sc * sc };   // flare (firmer for fast airplanes: no floating)
     const target = Math.max(0, along) * 0.0524;                                  // 3° glide path
     const path = h > target + 30 ? -0.09 : clamp(-0.0524 + (target - h) * 0.004, -0.09, 0.01);
-    return { hdg, alt: gy, spd: (along < 4000 ? 88 : 130) / KT, path };
+    return { hdg, alt: gy, spd: along < 4000 ? this.ac.vapp : this.ac.vapp * 1.5, path };
   }
 }

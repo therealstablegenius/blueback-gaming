@@ -12,9 +12,9 @@
  */
 import * as THREE from './three.module.js';
 import { ESTATES, ESTATE, runwayOf, deeds, buyDeed, priceOf, DEED_PRICE, CALLSIGN, toLonLat, fmtGPS, MSL0, AIRSPACE_NM } from './estates-data.js';
-import { buildEstate, buildMissouri, buildJet, rideHorse } from './estate-world.js';
+import { buildEstate, buildMissouri, buildAircraft, rideHorse } from './estate-world.js';
 import { buildRunner, animateHuman } from './truth-ave-humans.js';
-import { JetCore, KT, FT, SJ50 } from './jet-core.js';
+import { JetCore, KT, FT, AIRCRAFT } from './jet-core.js';
 import { GlassAvionics } from './jet-avionics.js';
 import { ATC, radioVoices } from './jet-atc.js';
 import { ImageryGround, IMAGERY_CREDIT } from './geo-tiles.js';
@@ -50,7 +50,8 @@ const imagery = new ImageryGround(scene, { enabled: !params.has('noimagery'), an
 const estates = Object.fromEntries(ESTATES.map((e) => { const b = buildEstate(e, { low: params.get('quality') === 'low' }); scene.add(b.root); return [e.id, b]; }));
 
 /* ---------------- state ---------------- */
-const st = { mode: 'menu', estate: null, rate: 1, view: 'cockpit', capsArm: 0, saveT: 0, t: 0 };
+const st = { mode: 'menu', estate: null, rate: 1, view: 'cockpit', capsArm: 0, saveT: 0, t: 0, aircraft: AIRCRAFT[loadSave().aircraft] ? loadSave().aircraft : 'sj50' };
+const PLANE_K = { sj50: 1, skylark: 3, mule: 4, redtail: 5, longbow: 6 }, K_PLANE = Object.fromEntries(Object.entries(PLANE_K).map(([k, v]) => [v, k]));
 const keys = new Set();
 const toast = (msg, ms = 3600) => { const el = $('es-toast'); el.textContent = msg; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { el.hidden = true; }, ms); };
 function fade(fn) { const f = $('es-fade'); f.hidden = false; requestAnimationFrame(() => f.classList.add('on')); setTimeout(() => { fn(); f.classList.remove('on'); setTimeout(() => { f.hidden = true; }, 650); }, 650); }
@@ -101,7 +102,7 @@ function interactions(b) {
   if (me.horse) best = { kind: 'dismount', label: 'Get down off the horse' };
   near = best; const p = $('es-prompt');
   if (!best) { p.hidden = true; return; }
-  const lbl = best.kind === 'garage' ? `${best.label} ${b.e.city} (Truth Ave)` : best.label;
+  const lbl = best.kind === 'garage' ? `${best.label} ${b.e.city} (Truth Ave)` : best.kind === 'plane' ? `Fly the ${AIRCRAFT[best.plane].name} (${AIRCRAFT[best.plane].kind})` : best.label;
   p.textContent = `${coarse ? 'TAP' : 'E'} — ${lbl}`; p.hidden = false;
 }
 function use() {
@@ -116,6 +117,7 @@ function use() {
   if (near.kind === 'dismount') { me.horse.userData.ridden = false; me.horse.userData.walking = false; me.horse.userData.wait = 3; me.horse = null; toast('Back on your feet.'); return; }
   if (near.kind === 'chickens') { const n = 3 + Math.floor(Math.random() * 6); const v = patchSave((s) => { s.eggs = (s.eggs || 0) + n; }); toast(`You collected ${n} eggs. ${v.eggs} eggs in the basket all told.`); return; }
   if (near.kind === 'sheep') { toast('Fourteen sheep, all accounted for. The flock looks good.'); return; }
+  if (near.kind === 'plane') { pickAircraft(near.plane); openPlan(); return; }
   if (near.kind === 'jet') { openPlan(); return; }
 }
 
@@ -139,27 +141,31 @@ function buildCockpit(avx) {
   g.userData = { stick, lever };
   return g;
 }
-const EYE = new THREE.Vector3(-0.3, 2.0, -2.05);
+const EYE = new THREE.Vector3(-0.3, 2.0, -2.05), BASE_EYE = EYE.clone();
+function pickAircraft(id) { if (!AIRCRAFT[id]) return; st.aircraft = id; patchSave((s) => { s.aircraft = id; }); }
 function startFlight(fromId, toId, resume = null) {
   const from = ESTATE[fromId], to = toId ? ESTATE[toId] : null, rw = runwayOf(from);
-  jet = new JetCore(); jet.msl0 = MSL0; jet.wind = { dir: (250 + Math.random() * 50) * Math.PI / 180, kt: 4 + Math.random() * 10, gust: 0.6 + Math.random() * 0.8 };
+  const type = (resume && resume.type) || st.aircraft, AC = AIRCRAFT[type]; st.flying = type;
+  jet = new JetCore(type); jet.msl0 = MSL0; EYE.fromArray(AC.eye); jet.wind = { dir: (250 + Math.random() * 50) * Math.PI / 180, kt: 4 + Math.random() * 10, gust: 0.6 + Math.random() * 0.8 };
   const fx = Math.sin(rw.heading), fz = -Math.cos(rw.heading);
   jet.place(rw.x - fx * (rw.length / 2 - 70), rw.z - fz * (rw.length / 2 - 70), rw.heading); jet.flaps = 1;
   if (resume) { jet.pos.fromArray(resume.pos); jet.vel.fromArray(resume.vel); Object.assign(jet, { heading: resume.heading, pitch: resume.pitch, roll: resume.roll, n1: resume.n1, throttle: resume.throttle, flaps: resume.flaps, gear: resume.gear, onGround: resume.onGround }); jet.updateQuat(); }
-  if (!jetMesh) { jetMesh = buildJet(); scene.add(jetMesh); }
+  if (jetMesh) scene.remove(jetMesh);
+  jetMesh = buildAircraft(type); scene.add(jetMesh);
+  for (const b of Object.values(estates)) for (const f of b.fleet) f.mesh.visible = !(b.e.id === fromId && f.id === type); // it's out of the hangar
   av = new GlassAvionics(); av.unlockAudio();
-  if (cockpit) jetMesh.remove(cockpit); cockpit = buildCockpit(av); jetMesh.add(cockpit);
+  cockpit = buildCockpit(av); cockpit.position.copy(EYE).sub(BASE_EYE); jetMesh.add(cockpit);
   const dest = to || from, rwTo = runwayOf(dest);
   plan = { from, to: dest, dist: Math.hypot(rwTo.x - rw.x, rwTo.z - rw.z), dir: rwTo.x >= rw.x ? 1 : -1, rwyFrom: rw, rwyTo: rwTo, local: !to };
-  atc = new ATC(plan, { callsign: CALLSIGN, say });
+  atc = new ATC(plan, { callsign: CALLSIGN, say, radio: AC.radio, ceiling: AC.ceiling });
   atc.onLine = (e) => { const log = $('es-radio-log'), d = document.createElement('div'); d.className = e.who; d.textContent = `${e.who === 'atc' ? atc.facility.toUpperCase() : CALLSIGN}: ${e.text}`; log.prepend(d); while (log.children.length > 6) log.lastChild.remove(); };
   if (resume && resume.atc) { atc.phase = resume.atc.phase; atc.cleared = resume.atc.cleared; atc.freq = resume.atc.freq; atc.facility = resume.atc.facility; atc.target = resume.atc.target; atc.fieldInSight = resume.atc.fieldInSight; }
-  airborne = !jet.onGround; st.rate = 1; st.mode = 'flight'; st.capsArm = 0; me.mesh.visible = false; jetMesh.visible = true;
+  airborne = !jet.onGround; st.rate = 1; st.mode = 'flight'; st.capsArm = 0; st.ended = false; st.paused = false; st.apTarget = null; me.mesh.visible = false; jetMesh.visible = true;
   jetMesh.userData.chute.visible = jetMesh.userData.lines.visible = false;
   $('es-hud').hidden = true; $('es-plan').hidden = true; $('es-fly').hidden = false; $('es-menu').hidden = true;
   const cl = $('es-cluster'); cl.textContent = ''; cl.append(av.pfd, av.mfd);
   setView(st.view);
-  if (!resume) toast(to ? `Lined up on runway ${rw.ident} at ${from.estate}. Press T to call for your clearance to ${to.estate}, then full throttle (Shift).` : `Lined up on runway ${rw.ident}. Local flight — fly the pattern and land back here.`, 7000);
+  if (!resume) toast(to ? `${AC.name} lined up on runway ${rw.ident} at ${from.estate}. Press T to call for your clearance to ${to.estate}, then full throttle (Shift).` : `Lined up on runway ${rw.ident}. Local flight — fly the pattern and land back here.`, 7000);
   else toast(`Back in the air, ${Math.round(Math.hypot(rwTo.x - jet.pos.x, rwTo.z - jet.pos.z) / 1852)} NM from ${dest.estate}.`, 4000);
 }
 function setView(v) { st.view = v; document.body.classList.toggle('cockpit', v === 'cockpit'); if (cockpit) cockpit.visible = v === 'cockpit'; for (const m of jetMesh?.userData.shell || []) m.visible = v !== 'cockpit'; camera.fov = v === 'cockpit' ? 72 : 60; camera.updateProjectionMatrix(); }
@@ -185,8 +191,9 @@ function flyFrame(dt) {
   if (jet.apDisc) { jet.apDisc = false; toast('Autopilot disconnected (stick input).'); }
   if (!jet.onGround && jet.agl > 30) airborne = true;
   // jet mesh + chute
-  jetMesh.position.set(jet.pos.x, jet.pos.y - SJ50.gearHeight, jet.pos.z); jetMesh.quaternion.copy(jet.q);
-  jetMesh.userData.gear.visible = jet.gear; jetMesh.userData.strobe.visible = Math.floor(st.t * 1.2 % 1 * 10) === 0;
+  jetMesh.position.set(jet.pos.x, jet.pos.y - jet.ac.gearHeight, jet.pos.z);
+  if (jetMesh.userData.prop) jetMesh.userData.prop.rotation.z += jet.n1 * dt * 70; jetMesh.quaternion.copy(jet.q);
+  jetMesh.userData.gear.visible = jet.gear || !jet.ac.retract; jetMesh.userData.strobe.visible = Math.floor(st.t * 1.2 % 1 * 10) === 0;
   if (jet.caps) { jetMesh.userData.chute.visible = jetMesh.userData.lines.visible = true; }
   if (cockpit) { cockpit.userData.stick.rotation.set(-inp.pitch * 0.3, 0, -inp.roll * 0.3); cockpit.userData.lever.position.z = -2.4 - jet.throttle * 0.1; }
   // destination, ATC, displays
@@ -220,7 +227,7 @@ function flightDirector(dist) {
   const rw = plan.rwyTo;
   if (atc.phase === 'approach' || atc.phase === 'ctaf' || atc.phase === 'final' || dist < 15000 || plan.local) { const g = jet.landGuidance(rw); return { hdg: g.hdg, alt: g.alt, spd: g.spd, gamma: g.path ?? undefined }; }
   const hdg = Math.atan2(rw.x - jet.pos.x, -(rw.z - jet.pos.z)), alt = (atc.target || 3000) / FT - MSL0;
-  return { hdg, alt, spd: 280 / KT, gamma: clamp((alt - jet.pos.y) * 0.004, -0.11, 0.12) };
+  return { hdg, alt, spd: jet.ac.vcruise, gamma: clamp((alt - jet.pos.y) * 0.004, -0.11, 0.12) };
 }
 function onStrip(e) {
   const rw = runwayOf(e), fx = Math.sin(rw.heading), fz = -Math.cos(rw.heading), dx = jet.pos.x - rw.x, dz = jet.pos.z - rw.z;
@@ -241,7 +248,8 @@ function landed() {
 function nearestEstate() { return ESTATES.slice().sort((a, b) => Math.hypot(a.x - jet.pos.x, a.z - jet.pos.z) - Math.hypot(b.x - jet.pos.x, b.z - jet.pos.z))[0]; }
 function endFlight(id, msg, visitor = false) {
   st.mode = 'estate'; st.ended = false; st.rate = 1; if (jet) jet.setAutopilot(null);
-  const b = estates[id]; jetMesh.position.set(b.parking.x, 0, b.parking.z); jetMesh.quaternion.setFromEuler(new THREE.Euler(0, -b.parking.heading, 0)); jetMesh.userData.chute.visible = jetMesh.userData.lines.visible = false; jetMesh.userData.gear.visible = true; if (cockpit) cockpit.visible = false; for (const m of jetMesh.userData.shell) m.visible = true;
+  const b = estates[id]; if (jetMesh) { scene.remove(jetMesh); jetMesh = null; } cockpit = null;
+  for (const e of Object.values(estates)) for (const f of e.fleet) f.mesh.visible = true; // every hangar has the whole fleet
   jet = null; atc = null; plan = null; window.speechSynthesis?.cancel();
   $('es-fly').hidden = true; $('es-hud').hidden = false; document.body.classList.remove('cockpit');
   placeAtEstate(id, { x: b.parking.x - 12, z: b.parking.z + 14, yaw: Math.PI });
@@ -268,12 +276,22 @@ function showForSale(e) {
 /* ---------------- flight plan panel ---------------- */
 function openPlan() {
   const here = st.estate, d = deeds(), box = $('es-dests'); box.textContent = '';
+  // THE HANGAR: pick the airplane
+  const hangar = document.createElement('div'); hangar.className = 'es-hangar'; hangar.setAttribute('role', 'radiogroup'); hangar.setAttribute('aria-label', 'Choose an aircraft');
+  for (const ac of Object.values(AIRCRAFT)) {
+    const c = document.createElement('button'); c.type = 'button'; c.className = 'es-ac' + (ac.id === st.aircraft ? ' on' : ''); c.setAttribute('aria-pressed', String(ac.id === st.aircraft));
+    c.innerHTML = `<b>${ac.name}</b><small>${ac.kind} · ${ac.seats} seat${ac.seats > 1 ? 's' : ''}</small><span>${Math.round(ac.vcruise * KT)} kt cruise · lands at ${Math.round(ac.vapp * KT)} kt · ${(ac.ceiling / 1000).toFixed(0)}k ft${ac.caps ? ' · parachute' : ''}${ac.retract ? '' : ' · fixed gear'}</span><i>${ac.blurb}</i>`;
+    c.addEventListener('click', () => { pickAircraft(ac.id); openPlan(); });
+    hangar.append(c);
+  }
+  box.append(hangar);
+  const h = document.createElement('div'); h.className = 'es-kicker'; h.textContent = `DESTINATION · ${AIRCRAFT[st.aircraft].name}`; box.append(h);
   $('es-cs').textContent = CALLSIGN;
   for (const e of ESTATES) {
     if (e.id === here) continue;
     const owned = d.owned.includes(e.id), rw = runwayOf(e), a = runwayOf(ESTATE[here]), nm = Math.hypot(rw.x - a.x, rw.z - a.z) / 1852;
     const b = document.createElement('button'); b.type = 'button'; b.className = 'es-btn es-dest';
-    b.innerHTML = `<b>${owned ? '✈' : '🏷'} ${e.estate} · ${e.city}</b><span>${Math.round(nm)} NM · runway ${rw.ident} · ~${Math.round(nm / 300 * 60 + 8)} min at 1× ${owned ? '' : '· for sale — land and look, buy on arrival'}</span>`;
+    b.innerHTML = `<b>${owned ? '✈' : '🏷'} ${e.estate} · ${e.city}</b><span>${Math.round(nm)} NM · runway ${rw.ident} · ~${Math.round(nm / (AIRCRAFT[st.aircraft].vcruise * KT) * 60 + 8)} min at 1× ${owned ? '' : '· for sale — land and look, buy on arrival'}</span>`;
     b.addEventListener('click', () => startFlight(here, e.id)); box.append(b);
   }
   const loc = document.createElement('button'); loc.type = 'button'; loc.className = 'es-btn es-dest'; loc.innerHTML = '<b>↺ Local flight</b><span>Take off, fly around the estate, land back here</span>'; loc.addEventListener('click', () => startFlight(here, null)); box.append(loc);
@@ -312,15 +330,13 @@ $('es-continue').addEventListener('click', () => {
 });
 function enterEstate(id, story, spot) {
   $('es-menu').hidden = true; $('es-hud').hidden = false; st.mode = 'estate'; placeAtEstate(id, spot);
-  if (jetMesh) jetMesh.visible = true; else { jetMesh = buildJet(); scene.add(jetMesh); }
-  const b = estates[id]; jetMesh.position.set(b.parking.x, 0, b.parking.z); jetMesh.rotation.set(0, -b.parking.heading, 0);
   const seen = loadSave().chapters || [];
   if (story && !seen.includes(id)) showChapter(ESTATE[id]);
   autosave();
 }
 function autosave() {
   patchSave((s) => {
-    if (st.mode === 'flight' && jet && plan) s.estateLast = { mode: 'flight', from: plan.from.id, to: plan.to.id, nm: Math.hypot(plan.rwyTo.x - jet.pos.x, plan.rwyTo.z - jet.pos.z) / 1852, jet: { pos: jet.pos.toArray(), vel: jet.vel.toArray(), heading: jet.heading, pitch: jet.pitch, roll: jet.roll, n1: jet.n1, throttle: jet.throttle, flaps: jet.flaps, gear: jet.gear, onGround: jet.onGround }, atc: { phase: atc.phase, cleared: atc.cleared, freq: atc.freq, facility: atc.facility, target: atc.target, fieldInSight: atc.fieldInSight }, t: Date.now() };
+    if (st.mode === 'flight' && jet && plan) s.estateLast = { mode: 'flight', from: plan.from.id, to: plan.to.id, nm: Math.hypot(plan.rwyTo.x - jet.pos.x, plan.rwyTo.z - jet.pos.z) / 1852, jet: { type: jet.ac.id, pos: jet.pos.toArray(), vel: jet.vel.toArray(), heading: jet.heading, pitch: jet.pitch, roll: jet.roll, n1: jet.n1, throttle: jet.throttle, flaps: jet.flaps, gear: jet.gear, onGround: jet.onGround }, atc: { phase: atc.phase, cleared: atc.cleared, freq: atc.freq, facility: atc.facility, target: atc.target, fieldInSight: atc.fieldInSight }, t: Date.now() };
     else if (st.mode === 'estate' && st.estate) s.estateLast = { mode: 'estate', id: st.estate, x: me.x, z: me.z, yaw: me.yaw, t: Date.now() };
   });
 }
@@ -339,7 +355,7 @@ addEventListener('keydown', (e) => {
   if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault();
   if (e.repeat) return;
   if (e.code === 'KeyF') { jet.flaps = (jet.flaps + 1) % 3; toast(`Flaps ${['UP', '50%', '100%'][jet.flaps]}`, 1200); }
-  if (e.code === 'KeyG') { if (jet.onGround) toast("Squat switch — the gear won't come up on the ground.", 1800); else { jet.gear = !jet.gear; toast(`Gear ${jet.gear ? 'DOWN' : 'UP'}`, 1200); } }
+  if (e.code === 'KeyG') { if (!jet.ac.retract) toast('Fixed gear on this airplane — it stays down.', 1600); else if (jet.onGround) toast("Squat switch — the gear won't come up on the ground.", 1800); else { jet.gear = !jet.gear; toast(`Gear ${jet.gear ? 'DOWN' : 'UP'}`, 1200); } }
   if (e.code === 'KeyT') ptt();
   if (e.code === 'KeyZ') toggleAP();
   if (e.code === 'KeyL') autoland();
@@ -356,12 +372,13 @@ function ptt() { if (!atc) return; atc.ptt(jet); }
 function toggleAP() {
   if (jet.ap && jet.ap.mode !== 'land') { jet.setAutopilot(null); st.rate = 1; toast('Autopilot OFF', 1400); return; }
   const rw = plan.rwyTo, alt = (atc.target || (jet.onGround ? atc.cruiseFt : Math.max(3000, Math.round(jet.msl * FT / 500) * 500))) / FT - MSL0;
-  jet.setAutopilot(plan.local ? { mode: 'hold', hdg: jet.heading, alt: Math.max(jet.pos.y, 900 / FT), spd: 160 / KT } : { mode: 'nav', to: { x: rw.x, z: rw.z }, alt, spd: (jet.onGround ? 250 : 280) / KT });
+  jet.setAutopilot(plan.local ? { mode: 'hold', hdg: jet.heading, alt: Math.max(jet.pos.y, 900 / FT), spd: jet.ac.vapp * 1.8 } : { mode: 'nav', to: { x: rw.x, z: rw.z }, alt, spd: jet.ac.vcruise });
   toast(`Autopilot ON — ${plan.local ? 'HDG / ALT hold' : `NAV direct ${plan.to.estate}, ${Math.round((alt + MSL0) * FT / 100) * 100} ft`}. [ ] = sim rate.`, 3000);
 }
 function autoland() { if (!jet || jet.onGround) return; jet.setAutopilot({ mode: 'land', rwy: plan.rwyTo }); toast(`AUTOLAND armed — runway ${plan.rwyTo.ident} at ${plan.to.estate}. It flies the approach, lands and stops.`, 4000); }
 function caps() {
   if (jet.caps) return;
+  if (!jet.ac.caps) { toast(`No airframe parachute on the ${jet.ac.name}. Fly it down.`, 2200); return; }
   if (jet.agl < 120) { toast('Too low for the parachute.', 1600); return; }
   if (st.capsArm > 0) { jet.caps = true; jet.setAutopilot(null); toast('CAPS PULLED — the parachute is out. Hold on.', 5000); }
   else { st.capsArm = 2.5; toast('CAPS: press P again to pull the red handle.', 2500); }
@@ -422,7 +439,7 @@ function nameTag(text) {
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthWrite: false, transparent: true })); s.scale.set(w / 110, 50 / 110, 1); return s;
 }
 function remoteMesh(r) {
-  const flying = r.k === 1, mesh = flying ? buildJet(0xe8eef5, 0x38e8ff) : buildRunner(r.char in { marcus: 1, elena: 1, devon: 1, tasha: 1 } ? r.char : 'marcus');
+  const flying = !!K_PLANE[r.k], mesh = flying ? buildAircraft(K_PLANE[r.k], { paint: 0xe8eef5, stripe: 0x38e8ff }) : buildRunner(r.char in { marcus: 1, elena: 1, devon: 1, tasha: 1 } ? r.char : 'marcus');
   const tag = nameTag(r.name); tag.position.y = flying ? 5 : 2.25; if (flying) tag.scale.multiplyScalar(4); mesh.add(tag); mesh.userData.k = r.k; scene.add(mesh); return mesh;
 }
 function netAdd(r) { if (r.id === net.id || net.remote.has(r.id)) return; net.remote.set(r.id, { ...r, tx: r.x, ty: r.y, tz: r.z, tyaw: r.yaw, mesh: remoteMesh(r) }); }
@@ -439,13 +456,13 @@ function netUpdate(dt) {
   const now = performance.now() / 1000;
   if (now - net.lastSent > 0.15 && st.mode !== 'menu') {
     net.lastSent = now;
-    if (st.mode === 'flight' && jet) netSend({ t: 'pos', x: +jet.pos.x.toFixed(1), y: +clamp(jet.pos.y, 0, 5999).toFixed(1), z: +jet.pos.z.toFixed(1), yaw: +(((jet.heading % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI)).toFixed(3), s: +Math.min(199, jet.gs).toFixed(1), k: 1, b: false });
+    if (st.mode === 'flight' && jet) netSend({ t: 'pos', x: +jet.pos.x.toFixed(1), y: +clamp(jet.pos.y, 0, 5999).toFixed(1), z: +jet.pos.z.toFixed(1), yaw: +(((jet.heading % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI)).toFixed(3), s: +Math.min(199, jet.gs).toFixed(1), k: PLANE_K[jet.ac.id] || 1, b: false });
     else if (st.mode === 'estate') netSend({ t: 'pos', x: +me.x.toFixed(2), y: 1.75, z: +me.z.toFixed(2), yaw: +(((me.yaw % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI)).toFixed(3), s: +me.speed.toFixed(2), k: me.horse ? 2 : 0, b: false });
   }
   const k = Math.min(1, dt * 6);
   for (const p of net.remote.values()) {
-    const g = p.mesh.position, flying = p.k === 1;
-    g.x += (p.tx - g.x) * k; g.z += (p.tz - g.z) * k; g.y += ((flying ? p.ty - SJ50.gearHeight : 0) - g.y) * k;
+    const g = p.mesh.position, flying = !!K_PLANE[p.k];
+    g.x += (p.tx - g.x) * k; g.z += (p.tz - g.z) * k; g.y += ((flying ? p.ty - AIRCRAFT[K_PLANE[p.k]].gearHeight : 0) - g.y) * k;
     const yaw = flying ? -p.tyaw : p.tyaw; let dy = wrap(yaw - p.mesh.rotation.y); p.mesh.rotation.y += dy * k;
     if (!flying) animateHuman(p.mesh, dt, p.s || 0, 0);
   }
@@ -453,8 +470,8 @@ function netUpdate(dt) {
 const comms = createChat({
   send: (m) => { if (!net.ws || net.ws.readyState !== 1) { if (m.t === 'chat' || m.t === 'ping') comms.sys('Offline — nobody in the sky to hear you yet.'); return; } netSend(m); },
   myId: () => net.id, me: () => (st.mode === 'flight' && jet ? { x: jet.pos.x, z: jet.pos.z } : st.mode === 'estate' ? { x: me.x, z: me.z } : null),
-  players: () => { const m = new Map(); for (const [id, p] of net.remote) m.set(id, { name: p.name, x: p.tx, z: p.tz, voice: !!p.voice, k: p.k, mesh: p.mesh }); return m; },
-  world: 'sky', scene, title: 'pilots and neighbours', bottom: 230,
+  players: () => { const m = new Map(); for (const [id, p] of net.remote) m.set(id, { name: p.name, x: p.tx, z: p.tz, voice: !!p.voice, k: K_PLANE[p.k] ? 1 : p.k, mesh: p.mesh }); return m; },
+  world: 'sky', scene, title: 'pilots and neighbours', bottom: 340,
 });
 if (!params.has('offline')) netConnect();
 

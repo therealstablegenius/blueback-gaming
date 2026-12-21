@@ -55,3 +55,7 @@ body.touch #es-credit { display: block; }
 #es-fly ~ #es-gps { } body:has(#es-fly:not([hidden])) #es-gps { top: auto; bottom: 120px; left: auto; right: 12px; }
 body.cockpit #es-flyhelp { opacity: 0; transition: opacity .4s; } body.cockpit #es-flyhelp:hover, body.cockpit.help #es-flyhelp { opacity: 1; }
 body.cockpit #es-gps { bottom: 64px; }
+.es-hangar { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; margin-bottom: 14px; }
+.es-ac { text-align: left; display: grid; gap: 3px; padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.04); color: #eef2f8; cursor: pointer; font: inherit; }
+.es-ac b { font: 700 15px Georgia, serif; color: #f5d58a; letter-spacing: .04em; } .es-ac small { color: #93c5fd; } .es-ac span { font-size: 12px; color: #cbd5e1; } .es-ac i { font-size: 12px; color: #94a3b8; font-style: normal; }
+.es-ac.on { border-color: #f5b942; background: rgba(245,185,66,.12); box-shadow: 0 0 0 2px rgba(245,185,66,.35) inset; }

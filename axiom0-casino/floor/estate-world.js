@@ -125,6 +125,102 @@ export function buildJet(paint = 0xf5f5f7, stripe = 0xf5b942) {
   return g;
 }
 
+/* ---------------- the hangar: every aircraft's model ---------------- */
+function propeller(blades, r, mat) {
+  const hub = new THREE.Group();
+  for (let i = 0; i < blades; i++) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.12, r, 0.04), mat); b.position.y = r / 2; const arm = new THREE.Group(); arm.rotation.z = i * Math.PI * 2 / blades; arm.add(b); hub.add(arm); }
+  const disc = new THREE.Mesh(new THREE.CircleGeometry(r, 24), new THREE.MeshBasicMaterial({ color: 0xbbbbbb, transparent: true, opacity: 0.12, side: THREE.DoubleSide, depthWrite: false })); hub.add(disc);
+  return hub;
+}
+function fixedGear(g, pts, dark, tyreR = 0.3) {
+  const gear = new THREE.Group(), tyre = M(0x111111, { roughness: 0.9 });
+  for (const [x, z, r = tyreR, h = 0.9] of pts) { gear.add(cyl(0.05, 0.05, h, dark, x, r + h / 2 - 0.1, z, 6)); const w = cyl(r, r, 0.2, tyre, x, r, z, 14); w.rotation.z = Math.PI / 2; gear.add(w); }
+  g.add(gear); return gear;
+}
+function finish(g, parts) {
+  g.traverse((o) => { if (o.isMesh) o.castShadow = true; });
+  const nav = (c, x, y, z) => { const l = new THREE.Mesh(new THREE.SphereGeometry(0.08, 8, 6), new THREE.MeshBasicMaterial({ color: c })); l.position.set(x, y, z); g.add(l); return l; };
+  nav(0xff2020, -parts.half, parts.wingY, parts.wingZ); nav(0x20ff40, parts.half, parts.wingY, parts.wingZ);
+  const strobe = nav(0xffffff, 0, parts.tailY, parts.tailZ);
+  const chute = new THREE.Mesh(new THREE.SphereGeometry(9, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2.4), M(0xff6a00, { side: THREE.DoubleSide })); chute.position.y = 26; chute.visible = false; g.add(chute);
+  const lines = new THREE.Mesh(new THREE.ConeGeometry(8.4, 24, 12, 1, true), new THREE.MeshBasicMaterial({ color: 0xcccccc, wireframe: true, transparent: true, opacity: 0.35 })); lines.position.y = 14; lines.rotation.x = Math.PI; lines.visible = false; g.add(lines);
+  g.userData = { gear: parts.gear, strobe, chute, lines, shell: parts.shell, prop: parts.prop || null };
+  return g;
+}
+/** Skylark 172: high-wing four-seat trainer, fixed tricycle gear, two-blade prop. */
+export function buildSkylark(paint = 0xf3f4f6, stripe = 0x1d4ed8) {
+  const g = new THREE.Group(), body = M(paint, { roughness: 0.4, metalness: 0.2 }), st = M(stripe, { roughness: 0.4 }), dark = M(0x2a2d32, { metalness: 0.5 }), glass = M(0x0c1420, { roughness: 0.05, metalness: 0.9 });
+  const cabin = box(1.15, 1.25, 2.6, body, 0, 1.55, -0.3), tail = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.18, 4.2, 12), body); tail.rotation.x = Math.PI / 2; tail.position.set(0, 1.6, 3.0);
+  const cowl = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.62, 1.2, 14), body); cowl.rotation.x = Math.PI / 2; cowl.position.set(0, 1.45, -2.2);
+  const wind = box(1.0, 0.6, 0.05, glass, 0, 1.95, -1.45); wind.rotation.x = 0.6;
+  const wing = box(11, 0.14, 1.5, body, 0, 2.28, -0.4), band = box(11.02, 0.15, 0.25, st, 0, 2.28, 0.15);
+  const strutL = box(0.06, 1.1, 0.12, dark, -1.9, 1.7, -0.4), strutR = box(0.06, 1.1, 0.12, dark, 1.9, 1.7, -0.4); strutL.rotation.z = -0.95; strutR.rotation.z = 0.95;
+  const hstab = box(3.4, 0.08, 0.9, body, 0, 1.7, 4.8), fin = box(0.1, 1.4, 1.0, st, 0, 2.3, 4.85);
+  g.add(cabin, tail, cowl, wind, wing, band, strutL, strutR, hstab, fin);
+  const prop = propeller(2, 0.95, dark); prop.position.set(0, 1.45, -2.85); g.add(prop);
+  const gear = fixedGear(g, [[0, -1.9, 0.22, 0.7], [-1.1, 0, 0.27, 0.6], [1.1, 0, 0.27, 0.6]], dark);
+  return finish(g, { gear, prop, shell: [cabin, cowl, wind, tail], half: 5.5, wingY: 2.28, wingZ: -0.4, tailY: 3.0, tailZ: 5.2 });
+}
+/** Mule 100: big high-wing turboprop bush plane, fat tyres, four-blade prop. */
+export function buildMule(paint = 0xe8e2d0, stripe = 0x7a2e22) {
+  const g = new THREE.Group(), body = M(paint, { roughness: 0.45, metalness: 0.2 }), st = M(stripe, { roughness: 0.4 }), dark = M(0x2a2d32, { metalness: 0.5 }), glass = M(0x0c1420, { roughness: 0.05, metalness: 0.9 });
+  const cabin = box(1.45, 1.7, 4.4, body, 0, 1.9, 0), tail = new THREE.Mesh(new THREE.CylinderGeometry(0.7, 0.2, 4.6, 12), body); tail.rotation.x = Math.PI / 2; tail.position.set(0, 2.0, 4.4);
+  const nose = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.72, 2.0, 14), body); nose.rotation.x = Math.PI / 2; nose.position.set(0, 1.75, -3.0);
+  const wind = box(1.3, 0.7, 0.05, glass, 0, 2.45, -2.25); wind.rotation.x = 0.55;
+  const wing = box(13.7, 0.18, 1.9, body, 0, 2.85, -0.9), band = box(13.72, 0.19, 0.3, st, 0, 2.85, -0.1);
+  const strutL = box(0.08, 1.6, 0.14, dark, -2.4, 2.0, -0.9), strutR = box(0.08, 1.6, 0.14, dark, 2.4, 2.0, -0.9); strutL.rotation.z = -1.0; strutR.rotation.z = 1.0;
+  const hstab = box(4.6, 0.1, 1.2, body, 0, 2.2, 6.4), fin = box(0.12, 1.9, 1.4, st, 0, 3.0, 6.4);
+  const pod = box(1.2, 0.5, 3.2, st, 0, 0.95, 0);
+  g.add(cabin, tail, nose, wind, wing, band, strutL, strutR, hstab, fin, pod);
+  const prop = propeller(4, 1.15, dark); prop.position.set(0, 1.75, -4.05); g.add(prop);
+  const gear = fixedGear(g, [[0, -2.6, 0.36, 0.8], [-1.5, 0.3, 0.45, 0.7], [1.5, 0.3, 0.45, 0.7]], dark);
+  return finish(g, { gear, prop, shell: [cabin, nose, wind, tail, pod], half: 6.85, wingY: 2.85, wingZ: -0.9, tailY: 3.95, tailZ: 6.6 });
+}
+/** Red Tail: silver WWII fighter with the red tail of the Tuskegee Airmen, four-blade prop, bubble canopy. */
+export function buildRedTail() {
+  const g = new THREE.Group(), body = M(0xd9dee6, { roughness: 0.28, metalness: 0.55 }), red = M(0xc81e1e, { roughness: 0.35, metalness: 0.3 }), dark = M(0x1d2026, { metalness: 0.5 }), glass = M(0x0c1420, { roughness: 0.05, metalness: 0.9, transparent: true, opacity: 0.55 });
+  const fus = new THREE.Mesh(new THREE.CapsuleGeometry(0.62, 7.2, 8, 16), body); fus.rotation.x = Math.PI / 2; fus.position.set(0, 1.9, 0.4);
+  const spinner = new THREE.Mesh(new THREE.ConeGeometry(0.42, 0.9, 16), red); spinner.rotation.x = -Math.PI / 2; spinner.position.set(0, 1.9, -4.3);
+  const canopy = new THREE.Mesh(new THREE.SphereGeometry(0.5, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), glass); canopy.scale.set(1, 0.9, 1.8); canopy.position.set(0, 2.45, -0.2);
+  const scoop = box(0.7, 0.45, 2.2, body, 0, 1.25, 0.6);
+  const wing = new THREE.Mesh(new THREE.BoxGeometry(11.3, 0.2, 2.0), body); wing.position.set(0, 1.45, -0.9);
+  const tailCone = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.5, 2.2, 12), red); tailCone.rotation.x = Math.PI / 2; tailCone.position.set(0, 2.0, 4.6);
+  const hstab = box(4.2, 0.1, 1.1, body, 0, 2.05, 4.9), fin = box(0.12, 1.6, 1.3, red, 0, 2.85, 4.95);
+  for (const sx of [-1, 1]) { const tip = box(0.6, 0.21, 2.0, red, 5.4 * sx, 1.45, -0.9); g.add(tip); }
+  g.add(fus, spinner, canopy, scoop, wing, tailCone, hstab, fin);
+  const prop = propeller(4, 1.7, dark); prop.position.set(0, 1.9, -3.95); g.add(prop);
+  const gear = fixedGear(g, [[-1.7, -0.9, 0.38, 1.1], [1.7, -0.9, 0.38, 1.1], [0, 4.4, 0.16, 0.5]], dark);
+  return finish(g, { gear, prop, shell: [fus, spinner, scoop], half: 5.65, wingY: 1.45, wingZ: -0.9, tailY: 3.65, tailZ: 5.4 });
+}
+/** Longbow 7: swept-wing twin business jet, T-tail, engines on the tail. */
+export function buildLongbow(paint = 0xf5f5f7, stripe = 0x0f172a) {
+  const g = new THREE.Group(), body = M(paint, { roughness: 0.25, metalness: 0.35 }), st = M(stripe, { roughness: 0.3, metalness: 0.5 }), dark = M(0x22252b, { metalness: 0.6 }), glass = M(0x0c1420, { roughness: 0.05, metalness: 0.9 });
+  const fus = new THREE.Mesh(new THREE.CapsuleGeometry(1.05, 13.5, 8, 18), body); fus.rotation.x = Math.PI / 2; fus.position.set(0, 2.1, 0);
+  const nose = new THREE.Mesh(new THREE.ConeGeometry(1.05, 2.6, 18), body); nose.rotation.x = -Math.PI / 2; nose.position.set(0, 2.05, -8.9);
+  const wind = box(1.5, 0.45, 0.05, glass, 0, 2.75, -7.3); wind.rotation.x = 0.7;
+  const cheat = box(2.12, 0.2, 13, st, 0, 1.75, 0);
+  for (const sx of [-1, 1]) {
+    const w = box(9.5, 0.22, 2.6, body, 5.3 * sx, 1.3, 0.8); w.rotation.y = 0.32 * sx; g.add(w);
+    const let_ = box(0.12, 1.1, 0.9, st, 9.9 * sx, 1.85, 2.3); let_.rotation.z = -0.25 * sx; g.add(let_);
+    const eng = new THREE.Mesh(new THREE.CapsuleGeometry(0.62, 2.4, 6, 14), body); eng.rotation.x = Math.PI / 2; eng.position.set(1.9 * sx, 2.75, 5.4); g.add(eng);
+    const py = box(0.9, 0.25, 1.2, body, 1.25 * sx, 2.65, 5.4); g.add(py);
+  }
+  const fin = box(0.25, 3.2, 2.4, body, 0, 4.3, 7.2), finTop = box(5.6, 0.18, 1.6, body, 0, 5.9, 7.8), finStripe = box(0.26, 1.2, 2.2, st, 0, 4.2, 7.2);
+  g.add(fus, nose, wind, cheat, fin, finTop, finStripe);
+  const gearG = new THREE.Group(), tyre = M(0x111111, { roughness: 0.9 });
+  for (const [x, z, r] of [[0, -6.6, 0.32], [-1.6, 1.4, 0.42], [1.6, 1.4, 0.42]]) { gearG.add(cyl(0.07, 0.07, 1.3, dark, x, 0.95, z, 6)); const w = cyl(r, r, 0.26, tyre, x, r, z, 14); w.rotation.z = Math.PI / 2; gearG.add(w); }
+  g.add(gearG);
+  return finish(g, { gear: gearG, shell: [fus, nose, wind, cheat], half: 10, wingY: 1.6, wingZ: 2.4, tailY: 6.0, tailZ: 8.5 });
+}
+/** Any aircraft in the hangar by id. */
+export function buildAircraft(id, opts = {}) {
+  if (id === 'skylark') return buildSkylark(opts.paint, opts.stripe);
+  if (id === 'mule') return buildMule(opts.paint, opts.stripe);
+  if (id === 'redtail') return buildRedTail();
+  if (id === 'longbow') return buildLongbow(opts.paint, opts.stripe);
+  return buildJet(opts.paint, opts.stripe);
+}
+
 /* ---------------- one estate ---------------- */
 function fence(group, x0, z0, x1, z1, mat) {
   const len = Math.hypot(x1 - x0, z1 - z0), n = Math.ceil(len / 3), yaw = Math.atan2(x1 - x0, z1 - z0);
@@ -270,7 +366,7 @@ export function buildEstate(e, opts = {}) {
   local.add(edges);
   for (let i = -6; i <= 6; i++) for (const [a, mat] of [[-603, endG], [603, endR]]) { const l = new THREE.Mesh(lightGeo, mat); l.position.set(fxr * a + (-fzr) * i * 2.4, 0.4, rz + fzr * a + fxr * i * 2.4); local.add(l); }
   // taxiway + apron + hangar east of the strip's midpoint
-  const apron = box(70, 0.05, 50, M(0x34373c, { roughness: 0.9 }), 120, 0.05, rz + 48); local.add(apron);
+  const apron = box(120, 0.05, 56, M(0x34373c, { roughness: 0.9 }), 130, 0.05, rz + 50); local.add(apron);
   local.add(box(14, 0.05, 40, M(0x34373c, { roughness: 0.9 }), 120, 0.05, rz + 15));
   const hangar = new THREE.Group(); hangar.position.set(120, 0, rz + 78);
   const arch = new THREE.Mesh(new THREE.CylinderGeometry(13, 13, 30, 24, 1, false, 0, Math.PI), M(0x9aa1a9, { metalness: 0.7, roughness: 0.35, side: THREE.DoubleSide }));
@@ -287,14 +383,21 @@ export function buildEstate(e, opts = {}) {
   const pole = cyl(0.1, 0.12, 7, M(0xdddddd), 60, 3.5, rz + 36, 6); local.add(pole);
   const sock = new THREE.Mesh(new THREE.ConeGeometry(0.55, 3.4, 10, 1, true), new THREE.MeshStandardMaterial({ color: 0xff6a00, side: THREE.DoubleSide })); sock.rotation.z = Math.PI / 2; sock.position.set(61.8, 6.6, rz + 36); local.add(sock);
   // the jet parks on the apron, nose to the taxiway
+  // the fleet: every aircraft in the hangar parked on the apron, nose to the taxiway
+  const FLEET = ['sj50', 'skylark', 'mule', 'redtail', 'longbow'], fleet = [];
+  FLEET.forEach((id, i) => {
+    const x = 84 + i * 21 + (id === 'longbow' ? 6 : 0), z = rz + 62, m = buildAircraft(id); m.position.set(x, 0, z); local.add(m);
+    fleet.push({ id, mesh: m, x: e.x + x, z: e.z + z });
+    interact.push({ kind: 'plane', plane: id, label: 'Fly', x, z: z + (id === 'longbow' ? 10 : 6), r: 6 });
+  });
   const parking = { x: e.x + 120, z: e.z + rz + 40, heading: 0 };
-  interact.push({ kind: 'jet', label: 'Fly the jet', x: 120, z: rz + 40, r: 9 });
+  interact.push({ kind: 'jet', label: 'Open the hangar — choose an aircraft', x: 120, z: rz + 92, r: 10 });
 
   // simple walk blockers (local rects: x0, z0, x1, z1)
   const blocks = [[-37, -9, 37, 10], [-11, 10, 11, 15], [-95, 14, -61, 26], [77, 1, 103, 11], [-123, 93, -117, 97], [156, 115, 164, 121]];
   const fountR = 9.6;
   return {
-    blocks, fountR, root, e, animals, interact, runway: rw, parking, beacon, sock, fountainJet: jet,
+    fleet, blocks, fountR, root, e, animals, interact, runway: rw, parking, beacon, sock, fountainJet: jet,
     spawn: { x: e.x, z: e.z + 75, yaw: Math.PI },
     tick(dt, t) {
       for (const a of animals) animateAnimal(a.mesh, dt, t, a.bounds);

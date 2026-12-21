@@ -34,7 +34,7 @@ export class GlassAvionics {
     const { dt, t, fd, dest, route, ap, atc } = ctx;
     const kt = jet.ias * KT, alt = jet.msl * FT, agl = Math.max(0, jet.agl * FT);
     this.vsi += ((jet.vel.y * 196.85) - this.vsi) * Math.min(1, dt * 4);
-    const stallKt = jet.flaps === 2 ? 67 : jet.flaps === 1 ? 74 : 83;
+    const vs0 = jet.ac.vapp * KT / 1.3, stallKt = Math.round(vs0 * [1.18, 1.09, 1][jet.flaps]);
     const tti = jet.vel.y < -0.5 ? jet.agl / -jet.vel.y : 999;
     let w = null;
     if (jet.caps) w = { level: 'CAPS', text: 'CAPS DEPLOYED — DESCENT UNDER CANOPY' };
@@ -43,7 +43,7 @@ export class GlassAvionics {
     else if (!jet.onGround && !(ap && ap.mode === 'land') && ((agl < 500 && this.vsi < -1500) || (tti < 8 && agl < 900 && !jet.gear))) { w = { level: 'WARNING', text: 'TERRAIN — PULL UP' }; this.aural('PULL_UP', t); }
     else if (!jet.onGround && agl < 300 && !jet.gear) w = { level: 'CAUTION', text: 'TOO LOW — GEAR' };
     else if (!jet.onGround && agl < 1000 && this.vsi < -1200) w = { level: 'CAUTION', text: 'SINK RATE' };
-    else if (kt > 315) w = { level: 'CAUTION', text: 'OVERSPEED' };
+    else if (kt > jet.ac.vcruise * KT * 1.08 + 10) w = { level: 'CAUTION', text: 'OVERSPEED' };
     this.warning = w;
     if (atc) this.com = { freq: atc.freq, name: atc.facility, last: atc.lastLine || '' };
     this.drawPFD(jet, { kt, alt, agl, stallKt, fd, t, ap, dest });

@@ -22,11 +22,13 @@ const FREQ = { ctaf: '122.900', clr: '121.650', dep: '119.000', ctr: '127.900', 
 export class ATC {
   /** plan: { from (estate), to (estate), dist (m), dir (+1 east / -1 west), rwyFrom, rwyTo } */
   constructor(plan, opts = {}) {
-    this.plan = plan; this.cs = opts.callsign || CALLSIGN; this.say = opts.say || (() => {});
+    this.plan = plan; this.cs = opts.callsign || CALLSIGN; this.say = opts.say || (() => {}); this.radio = opts.radio || 'Vision jet';
     this.phase = 'ground'; this.log = []; this.freq = FREQ.ctaf; this.facility = `${plan.from.estate} traffic`;
     // IFR hemispheric rule: eastbound odd thousands, westbound even
     const east = plan.dir > 0, d = plan.dist;
     this.cruiseFt = d > 200000 ? (east ? 17000 : 16000) : d > 80000 ? (east ? 13000 : 12000) : d > 30000 ? (east ? 9000 : 8000) : (east ? 5000 : 6000);
+    // stay well under the airplane's ceiling, keeping the east-odd / west-even rule
+    const cap = (opts.ceiling || 45000) * 0.7; while (this.cruiseFt > cap && this.cruiseFt > 4000) this.cruiseFt -= 2000;
     this.squawk = String(4000 + Math.floor(Math.random() * 3000)).replace(/[89]/g, '7');
     this.cleared = false; this.altCheckT = 0; this.lastLine = '';
   }
@@ -58,15 +60,15 @@ export class ATC {
       }, 2600);
       return;
     }
-    if (this.phase === 'ground') { this.tune('ctaf', `${P.from.estate} traffic`); this.phase = 'taxi'; this.me(`${P.from.estate} traffic, Vision jet ${sc}, taxiing to runway ${P.rwyFrom.ident}, ${P.from.estate}.`); return; }
-    if (this.phase === 'taxi') { this.me(`${P.from.estate} traffic, jet ${sc}, departing runway ${P.rwyFrom.ident}, ${P.dir > 0 ? 'eastbound' : 'westbound'}, ${P.from.estate}.`); this.phase = 'rolling'; return; }
+    if (this.phase === 'ground') { this.tune('ctaf', `${P.from.estate} traffic`); this.phase = 'taxi'; this.me(`${P.from.estate} traffic, ${this.radio} ${sc}, taxiing to runway ${P.rwyFrom.ident}, ${P.from.estate}.`); return; }
+    if (this.phase === 'taxi') { this.me(`${P.from.estate} traffic, ${this.radio} ${sc}, departing runway ${P.rwyFrom.ident}, ${P.dir > 0 ? 'eastbound' : 'westbound'}, ${P.from.estate}.`); this.phase = 'rolling'; return; }
     if (this.phase === 'approach' && !this.fieldInSight) {
       this.fieldInSight = true; this.me(`${cs}, field in sight.`);
       setTimeout(() => this.atc(`${cs}, cleared visual approach runway ${P.rwyTo.ident} at the ${P.to.estate.toLowerCase()} strip. Radar service terminated, squawk VFR, change to advisory frequency approved. Good day.`), 2000);
       setTimeout(() => { this.me(`Cleared visual ${P.rwyTo.ident}, squawk VFR, good day, ${cs}.`); this.tune('ctaf', `${P.to.estate} traffic`); this.phase = 'ctaf'; }, 7200);
       return;
     }
-    if (this.phase === 'ctaf') { this.me(`${P.to.estate} traffic, Vision jet ${sc}, final runway ${P.rwyTo.ident}, full stop, ${P.to.estate}.`); this.phase = 'final'; return; }
+    if (this.phase === 'ctaf') { this.me(`${P.to.estate} traffic, ${this.radio} ${sc}, final runway ${P.rwyTo.ident}, full stop, ${P.to.estate}.`); this.phase = 'final'; return; }
     this.atc(`${cs}, ${this.facility.toLowerCase()}, go ahead.`);
   }
 
@@ -97,7 +99,7 @@ export class ATC {
       setTimeout(() => { if (this.phase === 'descent') this.phase = 'approach'; }, 11600);
       return;
     }
-    if (this.phase === 'final' && jet.onGround && jet.gs < 15) { this.phase = 'landed'; this.me(`${P.to.estate} traffic, jet ${shortCall(this.cs)}, clear of runway ${P.rwyTo.ident}, ${P.to.estate}.`); this.onLanded?.(); return; }
+    if (this.phase === 'final' && jet.onGround && jet.gs < 15) { this.phase = 'landed'; this.me(`${P.to.estate} traffic, ${this.radio} ${shortCall(this.cs)}, clear of runway ${P.rwyTo.ident}, ${P.to.estate}.`); this.onLanded?.(); return; }
     if ((this.phase === 'ctaf' || this.phase === 'approach') && jet.onGround && jet.gs < 15 && distTo < 3000) { this.phase = 'final'; }
     // altitude check while under radar control
     this.altCheckT -= dt;
