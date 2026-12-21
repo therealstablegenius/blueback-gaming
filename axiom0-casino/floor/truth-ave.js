@@ -1793,7 +1793,7 @@ function animate() {
 
   if (state.phase === 'intro' || state.phase === 'loading') {
     if (waypoints.length) {
-      const h = wpPos(0); introAngle += dt * 0.12;
+      const h = wpPos(0); if (!(CITY.id === 'ldn' && reducedMotion)) introAngle += dt * 0.12;
       const sw = Math.sin(introAngle) * 0.9;
       camera.position.set(h.x + Math.sin(sw) * 9, 2.6, h.z + 8 + Math.cos(sw) * 9);
       camera.lookAt(h.x, 1.4, h.z + 8);

@@ -1,0 +1,4 @@
+{"artRouting":"KC","result":{"hidden":false,"captionHidden":true,"src":"data"},"requests":["/casino-floor/photo-i70-keyart.js"]}
+{"artRouting":"LDN","result":{"hidden":false,"captionHidden":false,"src":"./london-keyart.webp"},"requests":["/casino-floor/london-keyart.webp"]}
+{"artRouting":"LDN-off","result":{"hidden":true,"captionHidden":true,"src":null},"requests":[]}
+{"artRouting":"LDN-missing","result":{"hidden":true,"captionHidden":true,"src":"./london-keyart.webp"},"requests":["/casino-floor/london-keyart.webp"]}

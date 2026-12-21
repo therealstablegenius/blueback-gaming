@@ -9,10 +9,22 @@
  */
 (async () => {
   try {
-    if (new URLSearchParams(location.search).get('photo') === 'off') return;
+    const params = new URLSearchParams(location.search);
+    if (params.get('photo') === 'off') return;
     const imgs = document.querySelectorAll('img[data-photo]');
     await Promise.all([...imgs].map(async (img) => {
       try {
+        // London uses its own locally served, compressed concept art. Never
+        // fall back to the Missouri highway if the London asset fails.
+        if ((params.get('city') || '').toLowerCase() === 'ldn' && img.dataset.ldnPhoto) {
+          img.alt = img.dataset.ldnAlt;
+          img.src = img.dataset.ldnPhoto;
+          await img.decode();
+          img.hidden = false;
+          const caption = document.getElementById(img.dataset.ldnCaption);
+          if (caption) caption.hidden = false;
+          return;
+        }
         const mod = await import(img.dataset.photo);
         if (typeof mod.default === 'string' && mod.default.startsWith('data:image/')) {
           img.src = mod.default;

@@ -319,3 +319,18 @@ body:not([data-phase="running"]) #bb-chat, body:not([data-phase="running"]) #bb-
 /* Photorealistic art layer (specs/10) — decoration only, hidden until loaded */
 .photo-hero { width: 100%; height: auto; max-height: 30vh; object-fit: cover; display: block; border-radius: 14px; margin: 0 auto 14px; box-shadow: 0 10px 32px rgba(0,0,0,.5); }
 .photo-hero[hidden] { display: none; }
+
+
+/* London-only launch: short/mobile screens scroll from the actual top;
+   preserve the whole original 3:1 establishing plate and all actions. */
+body[data-city="ldn"] #intro-screen {
+  justify-content: safe center; padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  touch-action: pan-y;
+}
+body[data-city="ldn"] #intro-screen > * { flex-shrink: 0; min-width: 0; max-width: 100%; }
+body[data-city="ldn"] #photo-truth-hero { width: min(100%, 980px, 90vh); height: auto; max-height: none; object-fit: contain; }
+body[data-city="ldn"] #intro-screen :is(.story-intro,.subtitle) { max-width: min(760px, 100%); }
+body[data-city="ldn"] #intro-screen h1 { overflow-wrap: anywhere; }
+body[data-city="ldn"] #intro-screen .btn:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+
+body[data-city="ldn"] #london-keyart-caption { margin: -8px auto 12px; }

@@ -6,7 +6,7 @@
  */
 import * as THREE from './three.module.js';
 import { labelSprite } from './truth-ave-atlas.js';
-import { worldPBR, kitOn } from './kc-kit.js';
+import { worldPBR, kitOn, QUALITY_LOW } from './kc-kit.js';
 import { shop } from './stl-landmarks.js';
 
 // Thames centreline from Lambeth Bridge to past Tower Bridge.
@@ -22,6 +22,59 @@ export const BRIDGES = [
   { name: 'TOWER BRIDGE', lat: 51.5057, lon: -0.0754, along: 'z', color: 0x5b8fc7, tower: true },
 ];
 const RIVER_W = 220;
+
+// Original procedural clock artwork. Reference the real public landmark's restored
+// opal glass, deep blue ironwork and gilt (UK Parliament, 2019); no photographic
+// or third-party game texture. One mipmapped texture shared by all four dials.
+function clockDial() {
+  const size = QUALITY_LOW ? 256 : 512, c = document.createElement('canvas');
+  c.width = c.height = size; const g = c.getContext('2d');
+  g.scale(size / 512, size / 512); g.translate(256, 256);
+  const navy = '#17354a', gilt = '#ba9147';
+  const glass = g.createRadialGradient(-65, -75, 16, 0, 0, 257);
+  glass.addColorStop(0, '#fff8e7'); glass.addColorStop(.72, '#f4e7ca'); glass.addColorStop(1, '#cabda3');
+  g.fillStyle = glass; g.fillRect(-256, -256, 512, 512);
+  const circle = (r, stroke, w) => { g.beginPath(); g.arc(0, 0, r, 0, Math.PI * 2); g.strokeStyle = stroke; g.lineWidth = w; g.stroke(); };
+  circle(247, navy, 15); circle(235, gilt, 4); circle(218, navy, 4); circle(169, navy, 5); circle(163, gilt, 2);
+  circle(124, navy, 3); circle(72, navy, 3); circle(24, navy, 4);
+  // Simplified cast-iron glazing divisions, not an exact reproduction of the
+  // historic 324-pane arrangement. The alternate pane tones remain subtle.
+  for (let i = 0; i < 24; i++) {
+    const a = i * Math.PI / 12, x = Math.cos(a), y = Math.sin(a);
+    g.beginPath(); g.moveTo(x * 24, y * 24); g.lineTo(x * 163, y * 163);
+    g.strokeStyle = navy; g.lineWidth = i % 2 ? 1.6 : 3; g.stroke();
+  }
+  for (let i = 0; i < 60; i++) {
+    const a = i * Math.PI / 30, x = Math.sin(a), y = -Math.cos(a);
+    g.beginPath(); g.moveTo(x * 224, y * 224); g.lineTo(x * (i % 5 === 0 ? 238 : 232), y * (i % 5 === 0 ? 238 : 232));
+    g.strokeStyle = navy; g.lineWidth = i % 5 === 0 ? 4 : 2; g.stroke();
+  }
+  g.font = 'bold 38px Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = navy;
+  const numerals = ['XII','I','II','III','IV','V','VI','VII','VIII','IX','X','XI'];
+  numerals.forEach((n, i) => { const a = i * Math.PI / 6; g.fillText(n, Math.sin(a) * 194, -Math.cos(a) * 194); });
+  // An authored frozen cinematic time (11:55), not a live clock.
+  function hand(a, r, w) {
+    g.save(); g.rotate(a); g.fillStyle = navy; g.strokeStyle = gilt; g.lineWidth = 2;
+    g.beginPath(); g.moveTo(-w, 29); g.lineTo(-w * .75, -r * .66); g.lineTo(0, -r); g.lineTo(w * .75, -r * .66); g.lineTo(w, 29); g.closePath(); g.fill(); g.stroke(); g.restore();
+  }
+  hand((11 + 55/60) * Math.PI / 6, 138, 9); hand(55 * Math.PI / 30, 209, 6);
+  g.beginPath(); g.arc(0, 0, 12, 0, Math.PI * 2); g.fillStyle = gilt; g.fill();
+  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = QUALITY_LOW ? 1 : 4; tex.name = 'london-clock-opal-art';
+  return tex;
+}
+
+// Batch repeated stonework/ironwork into single meshes, rather than a draw
+// per mullion. The visible relief stays inside the pre-existing tower collider.
+function instanceParts(group, name, geometry, material, placements, origin) {
+  const mesh = new THREE.InstancedMesh(geometry, material, placements.length), o = new THREE.Object3D();
+  mesh.name = name; mesh.position.set(origin.x, 0, origin.z);
+  placements.forEach(([x,y,z,sx,sy,sz,ry=0], i) => {
+    o.position.set(x,y,z); o.scale.set(sx,sy,sz); o.rotation.set(0,ry,0); o.updateMatrix(); mesh.setMatrixAt(i,o.matrix);
+  });
+  mesh.instanceMatrix.needsUpdate = true; mesh.computeBoundingSphere(); mesh.receiveShadow = true;
+  group.add(mesh); return mesh;
+}
 
 export function buildLondon(atlas, set) {
   const M = (lat, lon) => atlas.latLonToMeters(lat, lon), W = atlas.worldGroup, mats = atlas.mats;
@@ -70,12 +123,37 @@ export function buildLondon(atlas, set) {
     sign('TOWER BRIDGE · 1894', '#9fd0ff', tb.x, 66, tb.z, 56, 1.4); }
 
   // --- Palace of Westminster, Elizabeth Tower (Big Ben) and Victoria Tower.
+  let clockFace;
   { const et = M(51.50072, -0.12462), pal = M(51.4995, -0.1250), vt = M(51.4984, -0.1253);
     box(60, 30, 265, stone, pal.x - 18, 15, pal.z); solid(pal.x - 18, pal.z, 30, 132, 30, 'PALACE_OF_WESTMINSTER');
     for (let k = -6; k <= 6; k++) cyl(0.2, 1.4, 9, stone, pal.x + 13, 34, pal.z + k * 20, 4);
     box(12, 61, 12, stone, et.x, 30.5, et.z); box(14, 14, 14, stone, et.x, 66, et.z); cyl(0.2, 9, 22, dark, et.x, 84, et.z, 4).rotation.y = Math.PI / 4;
-    const faceM = new THREE.MeshStandardMaterial({ color: 0xf6f1e0, emissive: 0xfff2c4, emissiveIntensity: 0.55, roughness: 0.4 });
-    for (const [nx, nz, ry] of [[0, 1, 0], [0, -1, Math.PI], [1, 0, Math.PI / 2], [-1, 0, -Math.PI / 2]]) { const f = new THREE.Mesh(new THREE.CircleGeometry(3.5, 32), faceM); f.position.set(et.x + nx * 7.05, 66, et.z + nz * 7.05); f.rotation.y = ry; W.add(f); const ring = new THREE.Mesh(new THREE.TorusGeometry(3.6, 0.35, 8, 32), gold); ring.position.copy(f.position); ring.rotation.y = ry; W.add(ring); }
+    const dial = clockDial();
+    clockFace = new THREE.MeshStandardMaterial({ color: 0xffffff, map: dial, emissiveMap: dial, emissive: 0xfff2d4, emissiveIntensity: 0.5, roughness: 0.42, metalness: 0 });
+    const sides = [[0,1,0],[0,-1,Math.PI],[1,0,Math.PI/2],[-1,0,-Math.PI/2]];
+    const faces = sides.map(([nx,nz,ry]) => [nx * 7.05,66,nz * 7.05,1,1,1,ry]);
+    instanceParts(W,'london-clock-dials',new THREE.CircleGeometry(3.5,48),clockFace,faces,et);
+    instanceParts(W,'london-clock-bezels',new THREE.TorusGeometry(3.6,.24,8,48),gold,faces,et);
+    const relief = [], recesses = [];
+    // Stone cornices, corner pilasters and tall shadowed lancets. Dimensions are
+    // compatible with the existing 12x12 shaft and 14x14 collision envelope.
+    for (const [nx,nz,ry] of sides) {
+      const part = (arr,u,y,depth,w,h,d) => arr.push([nx*depth+nz*u,y,nz*depth-nx*u,w,h,d,ry]);
+      for (const h of [5,23,41,59,73]) part(relief,0,h,h===73?6.65:6.25,12.7,.55,.72);
+      for (const u of [-5.55,5.55]) part(relief,u,31,6.1,.5,56,.6);
+      for (const y of [14,32,50]) {
+        part(recesses,0,y,6.025,1.8,7,.08);
+        for (const u of [-1.02,1.02]) part(relief,u,y,6.12,.28,7.45,.34);
+        part(relief,0,y-3.65,6.17,2.55,.25,.52);
+        part(relief,0,y+3.65,6.13,2.2,.3,.36);
+      }
+      for (const u of [-5.25,5.25]) part(relief,u,66,6.72,.55,12,.52);
+    }
+    instanceParts(W,'london-tower-stone-relief',new THREE.BoxGeometry(1,1,1),stone,relief,et);
+    const lancet = new THREE.Shape();
+    lancet.moveTo(-.5,-.5); lancet.lineTo(.5,-.5); lancet.lineTo(.5,.20);
+    lancet.quadraticCurveTo(.5,.35,0,.5); lancet.quadraticCurveTo(-.5,.35,-.5,.20); lancet.closePath();
+    instanceParts(W,'london-tower-window-insets',new THREE.ShapeGeometry(lancet,6),dark,recesses,et);
     solid(et.x, et.z, 7, 7, 96, 'ELIZABETH_TOWER');
     box(23, 98, 23, stone, vt.x, 49, vt.z); solid(vt.x, vt.z, 12, 12, 98, 'VICTORIA_TOWER');
     sign('ELIZABETH TOWER · BIG BEN', '#f5d77b', et.x, 100, et.z, 60, 1.5); sign('HOUSES OF PARLIAMENT', '#e8edf5', pal.x - 18, 40, pal.z, 48, 1.1); }
@@ -139,7 +217,7 @@ export function buildLondon(atlas, set) {
   let t = 0;
   return {
     food, eye, warders,
-    tick(camera, fogColor, lights) { t += 1 / 60; eye.rotation.x += (Math.PI * 2) / (30 * 60 * 60); // one turn in about 30 minutes
+    tick(camera, fogColor, lights) { t += 1 / 60; if (clockFace) clockFace.emissiveIntensity = .10 + .48 * lights; eye.rotation.x += (Math.PI * 2) / (30 * 60 * 60); // one turn in about 30 minutes
       for (const w of warders) { w.a += 0.0009; w.g.position.set(w.cx + Math.cos(w.a) * w.r, 0, w.cz + Math.sin(w.a) * w.r); w.g.rotation.y = -w.a; } },
   };
 }
