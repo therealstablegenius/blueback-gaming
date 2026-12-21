@@ -26,3 +26,11 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #08080a; col
 .pr-touch { position: fixed; right: 12px; bottom: 60px; z-index: 22; display: none; flex-direction: column; gap: 8px; } .pr-touch button { width: 86px; height: 54px; border-radius: 14px; background: rgba(120,90,20,.7); border: 1px solid var(--gold); color: #fff; font: 800 13px system-ui; }
 @media (pointer: coarse) { .pr-touch { display: flex; } .pr-help { display: none; } }
 .pr-tv-frame { position: fixed; left: 0; top: 0; width: 640px; height: 360px; border: 0; transform-origin: 0 0; z-index: 6; pointer-events: none; background: #000; } .pr-tv-frame.away { opacity: 0; }
+
+/* the security camera view */
+.pr-cam { position: fixed; inset: 0; z-index: 30; pointer-events: none; box-shadow: inset 0 0 160px rgba(0,0,0,.75); font-family: ui-monospace, monospace; color: #e5e7eb; }
+.pr-cam::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(0deg, rgba(255,255,255,.035) 0 2px, transparent 2px 4px); }
+.pr-cam-top { position: absolute; top: 14px; left: 16px; right: 16px; display: flex; justify-content: space-between; font-size: 15px; letter-spacing: .08em; text-shadow: 0 1px 2px #000; }
+.pr-cam-top span { color: #ff5c5c; }
+.pr-cam-bar { position: absolute; bottom: 22px; left: 0; right: 0; display: flex; gap: 10px; justify-content: center; pointer-events: auto; z-index: 1; }
+.pr-camming .pr-tag, .pr-camming .pr-prompt, .pr-camming .pr-help, .pr-camming .pr-cross, .pr-camming .pr-touch { display: none !important; }

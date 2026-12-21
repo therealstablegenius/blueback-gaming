@@ -1120,9 +1120,16 @@ test('PROSPECT: the garage, ranks, street jobs in the Truth Ave streets, world j
  await hub.message(a, JSON.stringify({t: 'crew-mission', job: 'getaway'})); assert.deepEqual([b.sent.at(-1).t, b.sent.at(-1).job], ['crew-mission', 'getaway']); assert.ok(!h.sent.some((m) => m.t === 'crew-mission'));
  await hub.message(a, JSON.stringify({t: 'crew-say', text: 'roll out'})); assert.equal(b.sent.at(-1).text, 'roll out');
  await hub.message(a, JSON.stringify({t: 'pos', x: 3, y: 1.75, z: 4, yaw: 0, s: 0, k: 0, b: false})); assert.equal(b.sent.at(-1).t, 'pos'); assert.ok(!h.sent.some((m) => m.t === 'pos'));
+ // the TVs: MF DOOM and Eric B. & Rakim, official uploads, both artists on the wall; the security cameras outside
+ assert.deepEqual([...new Set(P.TV_VIDEOS.map((v) => v.artist))].sort(), ['ERIC B. & RAKIM', 'MF DOOM']); for (const v of P.TV_VIDEOS) assert.match(v.id, /^[\w-]{11}$/);
+ assert.ok(P.TV_VIDEOS.filter((v) => v.artist === 'ERIC B. & RAKIM').every((v) => v.by === 'EricBAndRakimVEVO'));
+ assert.equal(P.SECURITY_CAMS.length, 4); for (const c of P.SECURITY_CAMS) assert.ok(Math.abs(c.pos[0]) > P.WAREHOUSE.w / 2 || Math.abs(c.pos[2]) > P.WAREHOUSE.d / 2, `${c.id} is outside`);
+ assert.equal(P.daylight(0), 0); assert.ok(P.daylight(12.5) > 0.9); assert.equal(P.daylight(23), 0);
+ assert.equal(P.kcHours(new Date('2026-12-21T06:03:00Z')), 0.05); // 12:03 AM in Kansas City
+ const outSrc = fs.readFileSync('axiom0-casino/floor/prospect-outside.js', 'utf8'); assert.match(outSrc, /new THREE\.Scene\(\)/, 'the outside has its own scene so it never lights the inside');
  // the page
  const html = fs.readFileSync('axiom0-casino/floor/prospect.html', 'utf8'); assert.doesNotMatch(html, /<style|style="/); assert.match(html, /PROSPECT/);
  const site = fs.readFileSync('src/site-assets.ts', 'utf8'); assert.ok(site.includes("'/prospect':'/casino-floor/prospect.html'")); assert.match(site, /prospect\.html'\)return FLOOR/);
- const build = fs.readFileSync('deploy/build-casino.mjs', 'utf8'); for (const f of ['prospect.html', 'prospect.js', 'prospect.css', 'prospect-core.js', 'prospect-mission.js', 'prospect-mission.css']) assert.ok(build.includes(`'${f}'`), f);
+ const build = fs.readFileSync('deploy/build-casino.mjs', 'utf8'); for (const f of ['prospect.html', 'prospect.js', 'prospect.css', 'prospect-core.js', 'prospect-mission.js', 'prospect-mission.css', 'prospect-outside.js']) assert.ok(build.includes(`'${f}'`), f);
  assert.match(fs.readFileSync('axiom0-casino/floor/index.html', 'utf8'), /wc-prospect" href="\/prospect"/); assert.ok(fs.readFileSync('axiom0-casino/floor/manual.html', 'utf8').includes('id="prospect"'));
 });

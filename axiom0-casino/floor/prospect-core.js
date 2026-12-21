@@ -76,6 +76,28 @@ export function finishStreetJob(save, ok) {
 export function creditWorldJob(save, id) { const job = WORLD_JOBS.find((j) => j.id === id); if (!job) return null; const p = prospectOf(save), before = rankOf(p.rep).index; p.rep += job.rep; p.done[id] = (p.done[id] || 0) + 1; const rank = rankOf(p.rep); return { rep: job.rep, rank, promoted: rank.index > before }; }
 
 /** The warehouse on Prospect Ave (metres; +z is the street side with the roll-up doors). */
+// the TVs: MF DOOM and Eric B. & Rakim, official uploads only (each checked against YouTube oEmbed)
+export const TV_VIDEOS = Object.freeze([
+  { id: 'gQtKJbptcns', artist: 'MF DOOM', title: 'Rapp Snitch Knishes', by: 'MF Doom - Topic' },
+  { id: 'E7t8eoA_1jQ', artist: 'ERIC B. & RAKIM', title: 'Paid In Full', by: 'EricBAndRakimVEVO' },
+  { id: 'okYZpiuvQi4', artist: 'MF DOOM', title: 'Madvillain — Money Folder', by: 'Stones Throw' },
+  { id: '95gP3m-uBHA', artist: 'ERIC B. & RAKIM', title: 'Follow The Leader', by: 'EricBAndRakimVEVO' },
+  { id: 'x8Ru8d0l_fU', artist: 'MF DOOM', title: 'Madvillain — Meat Grinder', by: 'Stones Throw' },
+  { id: 'uPfIIn5V_LQ', artist: 'ERIC B. & RAKIM', title: 'Microphone Fiend', by: 'EricBAndRakimVEVO' },
+  { id: 'jytxkJUM_7U', artist: 'MF DOOM', title: "Madvillain — America's Most Blunted", by: 'Stones Throw' },
+  { id: '2TN-kDEKxF0', artist: 'ERIC B. & RAKIM', title: "I Ain't No Joke", by: 'EricBAndRakimVEVO' },
+]);
+// the security cameras outside the warehouse (positions in warehouse metres; the street side is +z)
+export const SECURITY_CAMS = Object.freeze([
+  { id: 'front', name: 'CAM 1 · FRONT DOORS', pos: [-31, 7.4, 18.9], look: [-12, 0, 27] },
+  { id: 'street', name: 'CAM 2 · PROSPECT AVE', pos: [31, 7.4, 18.9], look: [2, 0, 32] },
+  { id: 'alley', name: 'CAM 3 · THE ALLEY', pos: [-32.9, 7, -16], look: [-40, 0, 10] },
+  { id: 'lot', name: 'CAM 4 · THE BACK LOT', pos: [30, 7, -18.9], look: [-6, 0, -32] },
+]);
+// Kansas City clock time (America/Chicago) as hours 0–24, and how much daylight there is (0 night … 1 noon)
+export function kcHours(date = new Date()) { const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(date).map((q) => [q.type, q.value])); return (+p.hour % 24) + (+p.minute) / 60; }
+export function daylight(h) { return Math.max(0, Math.min(1, Math.sin((h - 6.2) / 13 * Math.PI) * 1.4)); }
+
 export const WAREHOUSE = Object.freeze({
   w: 64, d: 36, h: 9,
   rooms: [
