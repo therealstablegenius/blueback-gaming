@@ -107,3 +107,11 @@ In a local replay of e63e4d24da74, Channel 1 advanced from YouTube to Granicus c
 The lounge now tracks the active Granicus URL separately from the guide selection. It unloads the frame when muted, hidden or outside the lounge and offers “Load clip with sound” on return. Restoring sound reloads the selected clip and may restart it. This also applies when TV volume reaches zero. YouTube keeps its own mute commands.
 
 The browser audio check blocks external requests, simulates the end of the first rotation item, and checks the frame address on exit, restore, TV mute and direct tuning with master audio off. It failed on the retained frame before the repair. These checks cover the casino controls. They do not verify external stream availability, player behavior or physical speaker output.
+
+## December 21, 2026 — 3D world continued sounding after master mute and browser Back
+
+On c50b08ea0193, a local two-tab check enabled world sound and tapped Stop on the decks. Muting the lobby left the world control on and its Web Audio signal peaked at 0.238. Navigating directly to the hallway bypassed Leave. The vinyl loop continued there, including a peak of 0.018 with master sound off. The detached promo video also stayed unmuted when tested separately.
+
+The world now mutes its Three.js audio, stage, chess and promo on master mute, when hidden or on room exit. During testing, stopping chess speech replaced the world mute with a slower fade and left a measurable signal after 1.2 seconds. Chess now adjusts the world mix only while sound is on. Only the explicit world sound control can re-enable a muted master from the walkthrough. Deck effects and questions respect the saved setting. Turning master sound back on elsewhere does not restart world sound.
+
+The browser check uses the local low-quality 3D view, blocks external streams, disables hallway narration for the signal measurement and checks master mute, promo state, sound restore and hash navigation. The old code failed the master mute assertion. WebGL is needed for this check. Browser measurements cannot verify external streams or physical speaker output.
