@@ -634,11 +634,12 @@ test('sunken town 3D: dry cave, monsters that bite, the squeeze, mud, and the Go
   assert.match(js, /S\.sauce/);
 });
 
-test('river run: helm view scrapped, photoreal plates serve the running-boat game', () => {
+test('river run: helm URL redirects to the running-boat game, photoreal plates serve it', () => {
   const hall = fs.readFileSync(path.join(__dirname, '..', 'floor', 'index.html'), 'utf8');
   assert.ok(!hall.includes('href="./river-run.html"'), 'helm view card is gone from the hallway');
   const build = fs.readFileSync(path.join(__dirname, '..', '..', 'deploy', 'build-casino.mjs'), 'utf8');
-  assert.ok(!build.includes("'river-run.html'"), 'helm view is out of the build');
+  const site = fs.readFileSync(path.join(__dirname, '..', '..', 'src', 'site-assets.ts'), 'utf8');
+  assert.ok(site.includes("'/casino-floor/river-run.html':'/casino-floor/riverboat.html'"), 'helm URL redirects to the running-boat game');
   assert.ok(build.includes("'riverboat-art.js'"), 'riverboat art module ships');
   const art = fs.readFileSync(path.join(__dirname, '..', 'floor', 'riverboat-art.js'), 'utf8');
   assert.match(art, /river-plate-launch\.js/); assert.match(art, /river-plate-interior\.js/);

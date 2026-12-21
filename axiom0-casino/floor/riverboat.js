@@ -11,7 +11,7 @@ import { pbr } from './kc-kit.js';
 import { createCopilot } from './ez-copilot.js';
 import { createJukebox, pickFor } from './bb-music.js';
 import { heistJob } from './heist-hook.js';
-import './riverboat-art.js';
+import('./riverboat-art.js').catch(() => {}); // photoreal plates: pure enhancement — they can never take the game down
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -178,14 +178,47 @@ const howard = { m: buildHoward(), on: false, x: 0, z: 0, hdg: 0, v: 0, near: 0,
 
 /* ---------------- your boat ---------------- */
 function buildBoat() {
-  const g = new THREE.Group(), hull = M(0x0b1a2e, { metalness: 0.55, roughness: 0.2 }), deck = M(0xf2f2ee, { roughness: 0.4 });
-  const shape = new THREE.Shape(); shape.moveTo(-1.9, -6.5); shape.lineTo(1.9, -6.5); shape.lineTo(2.0, 3); shape.quadraticCurveTo(1.4, 6.5, 0, 6.8); shape.quadraticCurveTo(-1.4, 6.5, -2.0, 3); shape.lineTo(-1.9, -6.5);
-  const hullG = new THREE.ExtrudeGeometry(shape, { depth: 1.5, bevelEnabled: true, bevelSize: 0.25, bevelThickness: 0.3, bevelSegments: 3 }); hullG.rotateX(Math.PI / 2); const h = new THREE.Mesh(hullG, hull); h.position.y = 1.4; g.add(h);
-  const dk = new THREE.Mesh(new THREE.ShapeGeometry(shape), deck); dk.rotation.x = Math.PI / 2; dk.material.side = THREE.DoubleSide; dk.position.y = 1.45; g.add(dk);
-  g.add(box(2.6, 1.3, 2.2, deck, 0, 2.1, 0.5)); const ws = box(2.7, 0.9, 0.08, glass, 0, 3.1, 1.5); ws.rotation.x = -0.4; g.add(ws);
-  const tt = box(3.4, 0.12, 3.4, deck, 0, 4.2, 0.2); g.add(tt); for (const [x, z] of [[-1.5, 1.6], [1.5, 1.6], [-1.5, -1.2], [1.5, -1.2]]) g.add(box(0.08, 2.1, 0.08, M(0xd0d4d8, { metalness: 0.9, roughness: 0.2 }), x, 3.1, z));
-  const stripe = box(4.1, 0.25, 9, M(0xf5b942, { metalness: 0.6, roughness: 0.25 }), 0, 1.05, 0.5); g.add(stripe);
-  for (const sd of [-0.75, 0.75]) { const ob = new THREE.Group(); ob.add(box(0.7, 1.4, 0.9, M(0x101010, { metalness: 0.5, roughness: 0.3 }), 0, 1.6, 0)); ob.add(box(0.3, 1.3, 0.4, M(0x202020), 0, 0.4, 0.1)); ob.position.set(sd, 0, -6.9); g.add(ob); }
+  const g = new THREE.Group();
+  const gel = M(0x0d2140, { metalness: 0.35, roughness: 0.16 });       // deep-navy gelcoat
+  const deckM = M(0xf4f4f0, { roughness: 0.35 });
+  const darkM = M(0x111318, { metalness: 0.4, roughness: 0.3 });
+  // Lofted V-hull: real stations from transom to stem — no boxes.
+  const ST = [ // [z, halfBeam, keelY, sheerY]
+    [-6.5, 1.85, 0.55, 1.78], [-4, 1.96, 0.34, 1.82], [-1, 2.0, 0.3, 1.88], [2, 1.9, 0.44, 2.02],
+    [4.5, 1.55, 0.8, 2.32], [6.0, 0.95, 1.25, 2.62], [6.8, 0.1, 1.72, 2.86]];
+  const sec = (w, k, s) => [[-w, s], [-w * 0.97, s - 0.52], [-w * 0.74, k + 0.3], [-w * 0.26, k], [w * 0.26, k], [w * 0.74, k + 0.3], [w * 0.97, s - 0.52], [w, s]];
+  const rings = ST.map(([z, w, k, s]) => sec(w, k, s).map(([x, y]) => [x, y, z]));
+  const pos = [];
+  const quad = (a, b, c, d) => { pos.push(...a, ...b, ...c, ...a, ...c, ...d); };
+  for (let i = 0; i < rings.length - 1; i++) for (let k = 0; k < 7; k++) quad(rings[i][k], rings[i + 1][k], rings[i + 1][k + 1], rings[i][k + 1]);
+  const t0 = rings[0]; for (let k = 1; k < 7; k++) pos.push(...t0[0], ...t0[k], ...t0[k + 1]); // transom cap
+  const hullGeo = new THREE.BufferGeometry();
+  hullGeo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); hullGeo.computeVertexNormals();
+  g.add(new THREE.Mesh(hullGeo, gel));
+  // Crowned deck following the sheer line
+  const dp = [];
+  for (let i = 0; i < ST.length - 1; i++) {
+    const [z0, w0, , s0] = ST[i], [z1, w1, , s1] = ST[i + 1];
+    quad([-w0, s0 + 0.03, z0], [0, s0 + 0.16, z0], [0, s1 + 0.16, z1], [-w1, s1 + 0.03, z1]);
+    quad([0, s0 + 0.16, z0], [w0, s0 + 0.03, z0], [w1, s1 + 0.03, z1], [0, s1 + 0.16, z1]);
+  }
+  const deckGeo = new THREE.BufferGeometry();
+  deckGeo.setAttribute('position', new THREE.Float32BufferAttribute(dp, 3)); deckGeo.computeVertexNormals();
+  const dk = new THREE.Mesh(deckGeo, deckM); dk.material = deckM; g.add(dk);
+  // Center console, windshield, leaning post, T-top on round legs
+  g.add(box(1.9, 1.3, 1.7, deckM, 0, 2.55, 0.7));
+  const ws = box(2.0, 0.8, 0.07, glass, 0, 3.55, 1.35); ws.rotation.x = -0.38; g.add(ws);
+  g.add(box(1.7, 0.95, 0.55, darkM, 0, 2.4, -0.85));
+  g.add(box(3.0, 0.1, 3.3, deckM, 0, 4.75, 0.25));
+  for (const [x, z] of [[-1.35, 1.7], [1.35, 1.7], [-1.35, -1.2], [1.35, -1.2]]) { const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 2.2, 8), M(0xc9ced4, { metalness: 0.9, roughness: 0.25 })); leg.position.set(x, 3.6, z); g.add(leg); }
+  // Twin outboards: rounded cowlings, shafts, fins
+  for (const sd of [-0.78, 0.78]) {
+    const ob = new THREE.Group();
+    const cow = new THREE.Mesh(new THREE.SphereGeometry(0.55, 20, 16), darkM); cow.scale.set(0.78, 1.15, 0.95); cow.position.y = 2.15; ob.add(cow);
+    ob.add(box(0.2, 1.25, 0.34, darkM, 0, 1.15, -0.05));
+    ob.add(box(0.06, 0.5, 0.85, darkM, 0, 0.35, -0.25));
+    ob.position.set(sd, 0, -6.85); g.add(ob);
+  }
   g.traverse((o) => { if (o.isMesh) o.castShadow = true; });
   return g;
 }
