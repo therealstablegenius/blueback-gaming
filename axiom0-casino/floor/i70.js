@@ -9,6 +9,7 @@
  */
 import * as THREE from './three.module.js';
 import { EXITS, STOPS, RIVERS, BILLBOARDS, I70_LENGTH_MI, gpsAtMile } from './i70-exits.js';
+import { makeHighwayHeroCar, rollHighwayHeroWheels } from './i70-hero-car.js';
 import { archGeometry } from './stl-landmarks.js';
 import { renderLive, regionForMile } from './live-feeds.js';
 import { GATEWAYS, CITY_ORDER, CITY_GAME, tripDir, pendingDeparture, arriveCity } from './truth-ave-travel.js';
@@ -351,8 +352,10 @@ function start(mode, veh) {
   if (mode !== 'trip') { RADAR = 35.76; playerColor = 0xf5b942; rideIn = null; }
   st.fled = false; st.fledAny = false;
   Object.assign(st, { phase: 'drive', dir: M.dir, s: M.startMile * S, r: LANE_OUT, lv: 0, v: 0, fuel: 100, dmg: 0, time: 0, tickets: 0, crashes: 0, stops: 0, leg: 'out', carrying: null, warm: 0, chase: null, pulled: 0 });
-  if (player) scene.remove(player);
-  player = veh === 'bike' ? makeBike(playerColor) : makeCar(playerColor);
+  if (player) { scene.remove(player); player.userData.disposeVisual?.(); }
+  // The detailed body ships in both tiers. Default to the lighter wheels;
+  // opt into the full spoke mesh explicitly until physical GPU profiling is available.
+  player = veh === 'bike' ? makeBike(playerColor) : makeHighwayHeroCar(playerColor, NIGHT, params.get('quality') !== 'high');
   if (NIGHT) addPlayerHeadlamp(player, veh === 'bike');
   scene.add(player);
   traffic.forEach((c) => spawn(c, st.s, false)); troopers.forEach((t) => Object.assign(t, { s: t.home, v: 0, state: 'parked' }));
@@ -506,6 +509,7 @@ function step(dt) {
   pos(st.s, pd, 0, player.position);
   const f = frame(st.s).t; const yaw = Math.atan2(f.x * st.dir, f.z * st.dir) - Math.atan2(st.lv, Math.max(st.v, 4)) * 1;
   player.rotation.set(0, yaw, st.veh === 'bike' ? -st.lv * 0.09 : 0);
+  rollHighwayHeroWheels(player, ds);
   if (st.msgT > 0 && (st.msgT -= dt) <= 0) $('i70-toast').hidden = true;
 }
 function crash(c) {

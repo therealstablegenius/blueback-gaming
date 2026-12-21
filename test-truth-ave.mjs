@@ -1278,3 +1278,29 @@ test('The Kansas City Werewolf: London is a complete, routed, left-hand city wit
  const hubPage = fs.readFileSync('axiom0-casino/floor/werewolf.html', 'utf8'); assert.match(hubPage, /href="\/london"/); assert.match(hubPage, /Dubai/); assert.match(hubPage, /World Tour/);
  const lobby = fs.readFileSync('public/index.html', 'utf8'); assert.match(lobby, /room-werewolf/); assert.match(lobby, /href="\/werewolf"/);
 });
+
+test('I-70 hero coupe: original closed geometry, bounded dimensions and display-only wheel rotation', async () => {
+ const H = await floor('i70-hero-car.js'), T = await import(three);
+ const car = H.makeHighwayHeroCar(0xf5b942, false), night = H.makeHighwayHeroCar(0x4477aa, true), low = H.makeHighwayHeroCar(0xf5b942, true, true);
+ const bounds = new T.Box3().setFromObject(car), size = bounds.getSize(new T.Vector3());
+ assert.ok(bounds.min.y >= -.001 && bounds.min.y < .02, 'tires contact the road');
+ assert.ok(size.x > 1.9 && size.x <= 2.19 && size.y > 1.35 && size.y <= 1.60 && size.z >= 4.6 && size.z <= 4.72, size.toArray().toString());
+ let meshes = 0, triangles = 0; const mats = new Set();
+ car.traverse(o => { if(!o.isMesh)return; meshes++; const g=o.geometry; triangles+=(g.index?.count??g.attributes.position.count)/3*(o.isInstancedMesh?o.count:1); mats.add(o.material);
+   assert.ok([...g.attributes.position.array,...g.attributes.normal.array].every(Number.isFinite));
+ });
+ assert.equal(meshes,9); assert.ok(triangles<3500, triangles.toString()); assert.equal(mats.size,7);
+ assert.equal(car.userData.visualWheels.length,4); assert.ok(car.userData.visualWheelBatches.every(m=>m.isInstancedMesh&&m.count===4));
+ assert.deepEqual(car.position.toArray(),[0,0,0]); H.rollHighwayHeroWheels(car,.38);
+ for(const w of car.userData.visualWheels) assert.ok(Math.abs(w.rotation.x-1)<1e-9);
+ assert.deepEqual(car.position.toArray(),[0,0,0]);
+ const tail = c => c.children.find(o=>o.isMesh&&o.material.emissive.getHex()===0xff2632).material;
+ assert.ok(tail(night).emissiveIntensity>tail(car).emissiveIntensity);
+ assert.equal(car.userData.visualQuality,'full'); assert.equal(low.userData.visualQuality,'low');
+ let lowTris=0;low.traverse(o=>{if(o.isMesh)lowTris+=(o.geometry.index?.count??o.geometry.attributes.position.count)/3*(o.isInstancedMesh?o.count:1)});
+ assert.ok(lowTris<1200&&lowTris<triangles*.4,lowTris.toString());
+ const lowBounds=new T.Box3().setFromObject(low).getSize(new T.Vector3());assert.ok(lowBounds.x<=2.19&&Math.abs(lowBounds.y-size.y)<.02&&Math.abs(lowBounds.z-size.z)<.02);
+ let disposed=0; const tire=car.userData.visualWheelBatches[0].geometry; tire.addEventListener('dispose',()=>disposed++);
+ car.userData.disposeVisual(); assert.equal(disposed,1); night.userData.disposeVisual(); low.userData.disposeVisual();
+ assert.ok(existsSync('dist-casino/casino-floor/i70-hero-car.js'));
+});
