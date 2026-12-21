@@ -633,3 +633,20 @@ test('sunken town 3D: dry cave, monsters that bite, the squeeze, mud, and the Go
   assert.match(js, /squeezeSlab/);
   assert.match(js, /S\.sauce/);
 });
+
+test('river run helm view: multiplayer, CSP-clean (no inline styles), on the floor for real', () => {
+  const html = fs.readFileSync(path.join(__dirname, '..', 'floor', 'river-run.html'), 'utf8');
+  assert.ok(!/style=/.test(html), 'no inline style attributes (floor CSP)');
+  assert.match(html, /river-run\.css/); assert.match(html, /river-run\.js/); assert.match(html, /capName/);
+  const js = fs.readFileSync(path.join(__dirname, '..', 'floor', 'river-run.js'), 'utf8');
+  assert.ok(!/style\.display/.test(js), 'show/hide via .hidden class only');
+  assert.match(js, /world\/ws/); assert.match(js, /m: 'river'/); assert.match(js, /river-plate-helm\.js/);
+  for (const m of ['helm','launch','marina','interior','barge','confluence','patrol','captain'])
+    assert.ok(fs.existsSync(path.join(__dirname, '..', 'floor', 'river-plate-' + m + '.js')), 'plate module ' + m);
+  const build = fs.readFileSync(path.join(__dirname, '..', '..', 'deploy', 'build-casino.mjs'), 'utf8');
+  assert.ok(build.includes("'river-run.html'") && build.includes("'river-plate-captain.js'"), 'build carries river run + plates');
+  const site = fs.readFileSync(path.join(__dirname, '..', '..', 'src', 'site-assets.ts'), 'utf8');
+  assert.ok(site.includes("'/casino-floor/river-run.html'"), 'CSP FLOOR policy lists river-run');
+  const hall = fs.readFileSync(path.join(__dirname, '..', 'floor', 'index.html'), 'utf8');
+  assert.ok(hall.includes('href="./river-run.html"'), 'hallway card links river run');
+});
