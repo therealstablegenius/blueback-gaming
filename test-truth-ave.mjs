@@ -857,3 +857,19 @@ test('Start Yo Diesel: Truck It Up! rules match the board (all 288 moves), a ful
  const build = fs.readFileSync('deploy/build-casino.mjs', 'utf8'); for (const f of ['diesel.html', 'diesel.js', 'diesel.css', 'diesel-core.js', 'truck-it-up-board.webp']) assert.ok(build.includes(`'${f}'`), f);
  assert.match(fs.readFileSync('axiom0-casino/floor/index.html', 'utf8'), /wc-diesel" href="\/start-yo-diesel"/); assert.ok(fs.readFileSync('axiom0-casino/floor/manual.html', 'utf8').includes('Start Yo Diesel'));
 });
+
+test('River Run: the speedboat, the river towns and miles, the budget, the Great Loop, the page', async () => {
+ const fs = await import('node:fs');
+ const B = await floor('boat-core.js');
+ assert.equal(B.RIVER[0][2], 'Kansas City'); assert.equal(B.RIVER[0][3], 367); assert.ok(B.RIVER.some((r) => r[2].startsWith('St. Louis') && r[4]));
+ for (let i = 1; i < B.RIVER.length; i++) assert.ok(B.RIVER[i][3] < B.RIVER[i - 1][3], 'river miles run downstream');
+ assert.equal(B.RIVER.filter((r) => r[4]).length, 9, 'a houseboat at every marina town');
+ const b = new B.Boat(); let t = 0; while (b.mph < 60 && t < 60) { b.step(0.05, { throttle: 1, steer: 0, trimUp: true }, { x: 0, z: 0 }, 9); t += 0.05; } assert.ok(t > 3 && t < 20, '0-60 ' + t);
+ for (let i = 0; i < 1200; i++) b.step(0.05, { throttle: 1, steer: 0, trimUp: true }, { x: 0, z: 0 }, 9); assert.ok(b.mph > 68 && b.mph < 82, 'top ' + b.mph);
+ assert.ok(B.burnGph(45, 0.5) > 20 && B.burnGph(45, 0.5) < 50); assert.equal(B.BUDGET, 6000); assert.ok(B.COSTS.howard > 0 && B.COSTS.howard < 1);
+ const L = B.loopBudget(); assert.ok(L.miles > 5000 && L.miles < 7000 && L.total > 0);
+ const html = fs.readFileSync('axiom0-casino/floor/riverboat.html', 'utf8'); assert.doesNotMatch(html, /<style|style="/); assert.match(html, /RIVER RUN/);
+ const site = fs.readFileSync('src/site-assets.ts', 'utf8'); for (const r of ['/river-run', '/boat']) assert.ok(site.includes(`'${r}':'/casino-floor/riverboat.html'`), r); assert.match(site, /riverboat\.html'\)return FLOOR/);
+ const build = fs.readFileSync('deploy/build-casino.mjs', 'utf8'); for (const f of ['riverboat.html', 'riverboat.js', 'riverboat.css', 'boat-core.js']) assert.ok(build.includes(`'${f}'`), f);
+ assert.match(fs.readFileSync('axiom0-casino/floor/index.html', 'utf8'), /wc-river" href="\/river-run"/); assert.ok(fs.readFileSync('axiom0-casino/floor/manual.html', 'utf8').includes('id="river-run"'));
+});

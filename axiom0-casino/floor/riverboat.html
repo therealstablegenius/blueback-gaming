@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>RIVER RUN · Kansas City to St. Louis by speedboat // BLUEBACK 3D ENGINE</title>
+<meta name="description" content="A top-of-the-line speedboat down the Missouri River from Kansas City to the Mississippi and St. Louis. Your houseboats at every river town. Stay on budget and stay away from Howard.">
+<link rel="stylesheet" href="riverboat.css">
+</head>
+<body>
+<div id="stage"></div>
+<div id="rr-menu" class="rr-panel">
+  <div class="rr-kicker">BLUEBACK · 3D BOATING · THE MISSOURI RIVER</div>
+  <h1>RIVER RUN</h1>
+  <p>A 42-foot offshore center console with twin 450s, about 75 mph flat out, from <b>Kansas City (river mile 367)</b> down the Big Muddy to <b>the Mississippi</b> and on to <b>the Arch in St. Louis</b>. Your own lavish houseboat waits at every marina along the way: Kansas City, Lexington, Glasgow, Boonville, Jefferson City, Hermann, Washington, St. Charles and St. Louis. Fuel, slips and repairs come out of a <b>$6,000 budget</b>. Wing dikes, sandbars, drift logs and barge tows wreck boats. And <b>Howard</b> runs a black boat on this river. If he touches yours, he takes a fifth of everything you have left.</p>
+  <button type="button" id="rr-go" class="rr-btn gold">CAST OFF ▸</button>
+  <details class="rr-keys"><summary>Controls</summary><p><b>W</b> throttle · <b>S</b> back off · <b>A / D</b> steer · <b>T / G</b> trim out / in · <b>J</b> autopilot down the channel (then <b>[ ]</b> to speed up time) · <b>E</b> tie up at your houseboat · <b>V</b> camera · drag to look</p></details>
+  <details class="rr-keys"><summary>The Great Loop</summary><p>The long run: about 6,000 miles around the eastern U.S. and Canada, usually counterclockwise over a year. Here are the legs and a budget sketch:</p><ol id="rr-loop"></ol><p id="rr-loop-total"></p></details>
+  <p class="rr-fine"><span id="rr-best"></span> Finish under budget for +300 AFK plus a twentieth of what's left. The river towns, river miles and GPS are real; the boat, the budget and Howard are the game. <a href="/casino-floor/">Hallway</a> · <a href="/manual#river-run">Manual</a></p>
+</div>
+<div id="rr-hud" hidden>
+  <div class="rr-inst">
+    <div class="rr-row"><b id="rr-mph" class="rr-big">0</b><small>MPH</small><span id="rr-rpm"></span></div>
+    <div id="rr-cash"></div><div id="rr-fuel"></div><div id="rr-depth"></div>
+  </div>
+  <div id="rr-mile" class="rr-tag rr-mile"></div>
+  <div id="rr-gps" class="rr-tag rr-gps"></div>
+  <div id="rr-next" class="rr-tag rr-next"></div>
+  <div id="rr-howard" class="rr-howard" hidden></div>
+  <div id="rr-prompt" class="rr-prompt" hidden></div>
+  <div class="rr-help">W throttle · S back off · A/D steer · T/G trim · J autopilot · [ ] time · E tie up · V camera</div>
+  <div class="rr-touch" aria-hidden="true"><button type="button" data-t="left">◀</button><button type="button" data-t="right">▶</button><button type="button" data-t="back">SLOW</button><button type="button" data-t="gas">THROTTLE</button><button type="button" data-k="KeyJ">AUTO</button><button type="button" data-k="KeyE">TIE UP</button><button type="button" data-k="KeyV">CAM</button></div>
+</div>
+<div id="rr-hb" class="rr-panel" hidden><div class="rr-kicker">HOUSEBOAT</div><h2 id="rr-hb-title"></h2><p id="rr-hb-text"></p>
+  <button type="button" id="rr-fuel-btn" class="rr-btn">⛽ Top off the tanks</button><button type="button" id="rr-night-btn" class="rr-btn">🛏 Spend the night</button><button type="button" id="rr-finish-btn" class="rr-btn gold" hidden>Tie up for good ▸</button><button type="button" id="rr-leave-btn" class="rr-btn gold">Back on the river ▸</button></div>
+<div id="rr-end" class="rr-panel" hidden><h2 id="rr-end-title"></h2><p id="rr-end-text"></p><button type="button" id="rr-again" class="rr-btn gold">Run it again ▸</button></div>
+<div id="rr-toast" class="rr-toast" role="status" hidden></div>
+<script type="module" src="riverboat.js"></script>
+</body>
+</html>

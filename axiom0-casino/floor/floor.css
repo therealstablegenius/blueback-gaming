@@ -1226,3 +1226,5 @@ body[data-room="tv"][data-view="room"] .tv-guide {
 .wc-sky small { color: #7dd3fc; }
 .wc-diesel { border-color: rgba(245,185,66,.8); background: radial-gradient(120% 120% at 100% 0%, rgba(15,107,79,.45), #0b1a22 60%); }
 .wc-diesel small { color: #f5b942; }
+.wc-river { border-color: rgba(94,234,212,.75); background: radial-gradient(120% 120% at 100% 0%, rgba(110,80,40,.5), #0b1a22 60%); }
+.wc-river small { color: #5eead4; }
