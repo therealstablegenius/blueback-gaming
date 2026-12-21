@@ -85,3 +85,9 @@ On build 2c4570f51f57, three public GETs for `/voice/royale.mp3` returned 404. I
 Added a recorded synthetic greeting, “Welcome to Blueback Royale. Three reels, one payline.” It uses the parlor introductions’ Kokoro af_heart voice and mono 24 kHz, 48 kbps MP3 format. The release test now checks status, media type, nonempty content and manifest hash for each cabinet in RULES and each table in GAMES. It failed on the missing Royale file before the repair.
 
 To repeat without playing, tap the Royale title in a fresh demo, then use Switch machine to visit Classic, both five-reel modes and Royale. Allow each greeting to finish. The repaired clip returned 200 and produced a 0.438 mixer peak on both Royale entries at 390 × 844. Physical playback and voice consistency still require device checks.
+
+## December 21, 2026 — duplicate greetings on floor tabs
+
+On c399385d0c00, a single tap from the floor’s Dominoes room to ELI Studio requested the studio greeting twice. Switching to TV Lounge also requested two lines, about 170 ms apart in one local Chromium run. Each new narration cancels the previous one. Both the tab click and the hash router were opening the destination.
+
+The hash router now handles changes of room. The click handler still handles a tap on the current room and works without the router. The audio check starts at the floor’s Dominoes room, taps the Studio tab, waits for routing to finish and counts narration requests. It failed with two studio requests before the change and expects exactly one. This checks browser behavior only. Physical playback and third-party TV audio require separate verification.

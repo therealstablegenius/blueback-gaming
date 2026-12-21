@@ -79,7 +79,25 @@ def check(browser, origin):
     page.get_by_text("Welcome signal detected", exact=False).wait_for()
     print(page.inner_text("#signal"))
     measure("#host", 500, silence=True)
-    # Returning from audio verification, every hallway entrance must accept taps.
+    # Count requests as well as output. A second greeting cancels the first.
+    page.tap("#host")
+    page.goto(origin + "/casino-floor/#/dominoes", wait_until="domcontentloaded")
+    page.evaluate("""() => {
+        window.greetings = [];
+        const speak = BBAudio.speak;
+        BBAudio.speak = (line, id) => {
+            window.greetings.push(id);
+            return speak(line, id);
+        };
+        window.addEventListener('blueback-room', () => { window.routed = true }, {once: true});
+    }""")
+    page.tap('#roomMenu [data-room="studio"]')
+    page.wait_for_function("window.routed && location.hash === '#/studio'")
+    greetings = page.evaluate("window.greetings")
+    if greetings != ["studio"]:
+        raise RuntimeError(f"Expected a single Studio greeting, got {greetings}")
+    print("Room tab · one Studio greeting")
+    # Every hallway entrance must accept taps.
     page.goto(origin + "/casino-floor/#/hallway", wait_until="domcontentloaded")
     doors = page.locator(".fp-door")
     doors.first.wait_for()

@@ -87,7 +87,12 @@
   }
 
   document.querySelectorAll('.room-tab').forEach((tab) => {
-    tab.addEventListener('click', () => showRoom(tab.getAttribute('data-room')));
+    tab.addEventListener('click', () => {
+      // The router handles changed hashes. Keep same-tab replay and standalone use.
+      if (!window.Axiom0Opening || tab.hash === window.location.hash) {
+        showRoom(tab.getAttribute('data-room'));
+      }
+    });
   });
 
   // ---------- ELI Studio demo pads (WebAudio, tap-for-sound) ----------
