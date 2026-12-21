@@ -1232,3 +1232,21 @@ body[data-room="tv"][data-view="room"] .tv-guide {
 .wc-train small { color: #7dd3fc; }
 .wc-heist { border-color: rgba(255,201,74,.95); background: radial-gradient(120% 120% at 100% 0%, rgba(160,110,20,.55), #0b0a08 62%); box-shadow: 0 0 24px rgba(212,165,74,.35); }
 .wc-heist small { color: #ffc94a; } .wc-heist strong { color: #ffe29a; }
+
+
+/* Hallway framing: keep the cinematic corridor in the first viewport.
+   All links, notices, audio buttons and door hit areas remain available. */
+.hallway { gap: 10px; }
+.hallway-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.hallway-shortcuts { display: flex; gap: 8px; flex-wrap: wrap; }
+.hallway-shortcuts .room-tab { min-height: 44px; padding: 8px 16px; }
+.hallway .hallway-live, .hallway .hallway-proof { margin: 0; }
+.hallway .corridor#corridor { flex-shrink: 0; align-self: center; }
+@media (min-width: 761px) and (min-height: 650px) {
+  .hallway .corridor#corridor { width: min(100%, calc((100svh - 230px) * 16 / 9)); max-height: none; }
+}
+@media (max-width: 760px) {
+  .hallway-toolbar { justify-content: center; gap: 8px; }
+  .hallway-shortcuts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
+  .hallway-shortcuts .room-tab { min-width: 0; padding: 6px 4px; }
+}
