@@ -39,6 +39,7 @@ import { TransitSystem } from './truth-ave-transit.js';
 import { ClipRecorder, ClipPlayer, pickMime } from './truth-ave-clip.js';
 import { skylineLandmark, kitOn, QUALITY_LOW, worldPBR } from './kc-kit.js';
 import { reserveStorefronts, placeStorefronts } from './kc-storefronts.js';
+import { moonCycle, call as moonCall, talons } from './london-howl.js';
 import { CITY, cityText } from './truth-ave-city.js';
 import { buildCitySet } from './stl-landmarks.js';
 import { renderLive } from './live-feeds.js';
@@ -210,6 +211,18 @@ const singularity = new THREE.PointLight(0xd8b4fe, 0, 260, 1.2); scene.add(singu
    3. STATE
    ========================================================================== */
 const audio = new AxiomAudioSystem();
+const london = CITY.id === 'ldn';
+let wolfCycle = null, claws = null;
+if (london) {
+  const hint = document.createElement('p');
+  hint.className = 'mono gold';
+  hint.textContent = 'After Covent Garden, start a forward sprint for 4 seconds of wolf speed. Howard tracks your howl for 10 seconds. Release sprint to rearm after 18 seconds.';
+  $('btn-start').before(hint);
+  $('tuner').firstElementChild.textContent = 'BUSH HOUSE · FIND THE WORLD SERVICE SIGNAL';
+  $('hud-kelvin').previousSibling.textContent = 'MOON: ';
+  $('hud-frags').previousSibling.textContent = 'MOON SEALS: ';
+  $('task-list').previousElementSibling.textContent = 'THE LONDON HOWL · NINE STAGES';
+}
 const atlas = new KCMOStreetAtlasEngine(scene, { low: LOW });
 // Truth Ave v2 kit: Kansas City City Hall on the western skyline, at its real bearing (414 E 12th St), held on the
 // horizon past 1.3 km. Scenery only — no collider, never blocks the run if it fails to load.
@@ -1119,6 +1132,8 @@ function startRun(mode = 'runner') {
   window.speechSynthesis?.cancel();
   const spec = CHAR_SPECS[state.character];
   core = new AxiomHyperGeodesicCore({ ...(mode === 'howard' ? { walkSpeed: 8.0, sprintSpeed: 15.0, jumpImpulse: 9.5, staminaMax: 160 } : spec), anchor: CITY.anchor });
+  wolfCycle = london && mode === 'runner' ? moonCycle() : null;
+  if (wolfCycle && !claws) claws = talons(THREE, camera, matchMedia('(prefers-reduced-motion: reduce)').matches);
   core.tetherRate = 3.0;
   core.indexWorldColliders(atlas.colliders);
   if (transit) core.dynamic = transit.colliders;
@@ -1237,7 +1252,7 @@ function updateTasks(dt, pose) {
   const need = holdTime(t);
   if (t.tuner) {
     $('tuner').hidden = !(inside && state.tunerOpen);
-    if (inside && !state.tunerOpen) { prompt.hidden = false; prompt.textContent = 'PRESS [E] — OPEN THE 18TH & VINE TRANSCEIVER'; if (interact) openTuner(); }
+    if (inside && !state.tunerOpen) { prompt.hidden = false; prompt.textContent = london ? 'PRESS [E] — TUNE THE BUSH HOUSE RECEIVER' : 'PRESS [E] — OPEN THE 18TH & VINE TRANSCEIVER'; if (interact) openTuner(); }
     if (state.tunerOpen && !inside) { state.tunerOpen = false; $('tuner').hidden = true; }
     if (state.tunerOpen) {
       const off = Math.abs(state.tunerFreq - state.tunerTarget), locked = off <= 0.15;
@@ -1252,24 +1267,29 @@ function updateTasks(dt, pose) {
   }
   if (t.zoneHold) {
     if (!state.t7Plugged) {
-      if (inside) { prompt.hidden = false; prompt.textContent = `PRESS [E] — PLUG ${state.fragments}/3 HASH FRAGMENTS INTO THE MASTER RELAY POD`; if (interact) plugMaster(); }
+      if (inside) { prompt.hidden = false; prompt.textContent = london ? 'PRESS [E] — SET THE THREE MOON SEALS ON TOWER BRIDGE' : `PRESS [E] — PLUG ${state.fragments}/3 HASH FRAGMENTS INTO THE MASTER RELAY POD`; if (interact) plugMaster(); }
       return;
     }
     if (inside) state.progress += dt / need;
     prompt.hidden = false;
-    prompt.textContent = inside ? `HOLD POSITION — 11500K SINGULARITY ${Math.ceil(need * (1 - state.progress))}s` : 'BACK INSIDE THE RING! THE SINGULARITY HOLD IS PAUSED';
+    prompt.textContent = london ? (inside ? 'HOLD TOWER BRIDGE · ' + Math.ceil(need * (1 - state.progress)) + 's' : 'RETURN TO THE MOON RING TO RESUME') : inside ? `HOLD POSITION — 11500K SINGULARITY ${Math.ceil(need * (1 - state.progress))}s` : 'BACK INSIDE THE RING! THE SINGULARITY HOLD IS PAUSED';
     showProgress(state.progress);
     if (state.progress >= 1) completeTask();
     return;
   }
   if (!inside) return;
   prompt.hidden = false;
-  if (t.invariants) {
-    prompt.textContent = `HOLD [E] — 43/43 INVARIANT VALIDATION · ${state.invariants}/43`;
+  if (wolfCycle && t.id === 9) {
+    prompt.textContent = 'HOLD [E] — RING BIG BEN · ' + Math.min(3,1 + Math.floor(state.progress * 3)) + ' OF 3';
+  } else if (t.invariants) {
+    prompt.textContent = london ? 'HOLD [E] — OPEN THE PARLIAMENT STREET FOLD · ' + Math.floor(state.progress * 100) + '%' : `HOLD [E] — 43/43 INVARIANT VALIDATION · ${state.invariants}/43`;
   } else prompt.textContent = `HOLD [E] — ${t.title.toUpperCase()}`;
   if (interact) {
+    const prior = state.progress;
     state.progress += dt / need;
-    if (t.invariants) {
+    if (wolfCycle && t.id === 9) {
+      if (state.progress < 1 && Math.floor(prior * 3) < Math.floor(state.progress * 3)) moonCall(audio,true);
+    } else if (t.invariants) {
       const n = Math.min(43, Math.floor(state.progress * 43));
       if (n > state.invariants) { state.invariants = n; audio.playTone(500 + n * 12, 0.05, 'square', 0.04); }
     } else if (Math.random() < dt * 6) audio.playTone(420 + state.progress * 500, 0.05, 'triangle', 0.04);
@@ -1315,7 +1335,7 @@ async function completeTask() {
     if (atlas.cliffDish) atlas.cliffDish.rotation.z = 0.6;
     audio.caption('SIGNAL BOUNCE: Howard\'s proximity lock scrambled.', 4000);
   }
-  if (t.id === 4) audio.caption('CORE COOLED: 6800K SPIN → 3200K.', 4000);
+  if (t.id === 4) audio.caption(london ? 'The fountains still the fever. Find the signal at Bush House.' : 'CORE COOLED: 6800K SPIN → 3200K.', 4000);
   if (combat && (t.id === 2 || t.id === 4 || t.id === 6)) { const p = wpPos(i); combat.dropPickup(p.x + 2, p.z + 2, 'ammo'); }
   if (t.id === 3) setTimeout(() => audio.caption(cityText('Long run to The Paseo fountain — steal a car (V). Traffic stops for you.'), 5000), 4000);
   if (t.id === 7) { ring.visible = false; singularity.intensity = 25; }
@@ -1336,7 +1356,9 @@ async function completeTask() {
     audio.speak(SCENE_SCRIPTS.truthOpen);
   }
   if (t.id === 9) {
-    state.soulSevered = true; audio.shatter(); flash(1);
+    state.soulSevered = true;
+    if (wolfCycle) { moonCall(audio, true); claws(0); audio.caption('Big Ben rings. For the first time since Truth Ave, you hear only your own breath.', 5000); }
+    else { audio.shatter(); flash(1); }
     core.soulTetherIntegrity = 100;
     if (save.soul === 'bound') { setSoul('free'); persist(); }
     audio.speak(SCENE_SCRIPTS.soulSevered);
@@ -1442,6 +1464,7 @@ function updateHoward(dt, pose) {
     placeHowardAt(70, true); howard.phaseCd = 28; flash(0.25); audio.thud();
     audio.caption('HOWARD FOLDED THROUGH THE BLOCK AHEAD OF YOU.', 3500);
   }
+  if (wolfCycle?.pursuit && !state.soulSevered && !howard.divert) speed *= 1.18;
   if (howard.stun > 0) { howard.stun -= dt; speed = 0; }
   if (howard.shieldOff > 0) howard.shieldOff -= dt;
   const dx = tx - howard.x, dz = tz - howard.z, d = Math.hypot(dx, dz);
@@ -1659,7 +1682,8 @@ function renderTaskUI() {
 function updateHUD() {
   const t = TASKS[Math.min(state.taskIndex, 8)];
   $('hud-zone').textContent = state.truthTraversed ? 'HOME — SAFE HOUSE DOOR' : t.zone;
-  $('hud-kelvin').textContent = state.taskIndex >= 9 ? 'SOUL UNBOUND' : t.kelvin;
+  $('hud-kelvin').textContent = state.taskIndex >= 9 ? 'SOUL UNBOUND' :
+    wolfCycle ? (state.taskIndex === 0 ? 'DORMANT' : vehicles?.driving ? 'ON FOOT ONLY' : wolfCycle.label) : t.kelvin;
   renderAfk();
   $('hud-soul').textContent = state.soulSevered ? 'SEVERED (FREE)' : save.soul === 'bound' ? 'BOUND TO HOWARD' : (howard.active ? 'TETHERED TO HOWARD' : 'UNSEALED');
   const gear = STORE_CATALOG.filter((i) => i.kind === 'permanent' && owned(i.id)).map((i) => i.name);
@@ -1768,6 +1792,7 @@ function animate() {
   requestAnimationFrame(animate);
   const raw = clock.getDelta(), dt = Math.min(raw, 0.05), t = clock.elapsedTime;
   tuneResolution(raw * 1000);
+  if (claws && (state.phase !== 'running' || state.paused || !wolfCycle)) claws(0);
   if (gamepad.poll(dt) && !running()) padMenus();
   if (state.phase === 'replay' && clipPlayer) { clipPlayer.step(dt); return; }
   podMeshes.forEach((m, i) => { m.rotation.y += dt * (i === 8 ? 3.5 : 1.5); });
@@ -1823,12 +1848,25 @@ function animate() {
       if (state.mode !== 'howard' && waypoints[state.taskIndex]) { const w = wpPos(state.taskIndex), tk = TASKS[Math.min(state.taskIndex, 8)]; ez.route({ x: w.x, z: w.z, label: cityText(tk.zone).toLowerCase().replace(/\b([a-z])/g, (m) => m.toUpperCase()) }); }
       ez.city({ dt, x: driving.x, z: driving.z, heading: driving.yaw, speed: Math.abs(driving.v || 0), street: streetAt, police: police ? police.units.map((u) => ({ x: u.x, z: u.z })) : [], heat: police ? police.stars : 0, howardNear: vehicles.stall > 0, crashed: (state.lastImpactShown || 0) > 0 });
     } else ez.show(false);
+    const sprint = !!(keys.ShiftLeft || keys.ShiftRight || touchInput.sprint);
+    const wasSprintSpeed = core.sprintSpeed;
+    if (wolfCycle) {
+      const canHowl = !driving && state.taskIndex > 0 && !state.soulSevered && !state.tunerOpen &&
+        !keys.KeyC && !keys.ControlLeft && core.stamina > 2 && core.slideTime <= 0;
+      if (wolfCycle.tick(dt, sprint && forward > .1, canHowl)) {
+        moonCall(audio);
+        audio.caption(howard.active ? 'Your howl carries over the Thames. Howard is gaining speed.' : 'The pack answers from across the Thames.', 2600);
+      }
+      if (wolfCycle.burst && !driving && !state.soulSevered) core.sprintSpeed *= 1.32;
+      claws(driving || armory.equippedWeapon || state.soulSevered ? 0 : wolfCycle.burst);
+    }
     const tel = driving ? core.getHyperTelemetry() : core.step(dt, {
       forward, right,
-      sprint: !!(keys.ShiftLeft || keys.ShiftRight) || touchInput.sprint,
+      sprint,
       jumpPressed: jumpEdge, jumpHeld: !!keys.Space,
       crouch: !!(keys.KeyC || keys.ControlLeft), slide: false, grappleHeld: grappleMouse || !!keys.KeyQ || touchInput.grapple,
     }, pursuer());
+    if (wolfCycle) core.sprintSpeed = wasSprintSpeed;
     jumpEdge = false;
     const pose = tel.pose;
     // Hard landing off Cliff Drive ledges: a stumble dip.
