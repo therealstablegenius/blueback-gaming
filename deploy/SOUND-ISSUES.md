@@ -99,3 +99,11 @@ On a96c223c86d7 the Invitation link increased the space needed by the single-row
 The lobby header now uses its existing wrapped layout through 1100 pixels. Other sections keep their original breakpoints. All links remain available.
 
 The browser audio check now compares the header controls with the requested viewport width and tests tap targets for sound, voice and sign-in without activating them. Before the repair it failed at 821 pixels with controls extending to 988.5 pixels. These are Chromium layout checks. Physical device playback and browser-specific text scaling remain separate checks.
+
+## December 21, 2026 — TV Lounge rotation ignored mute and exit
+
+In a local replay of e63e4d24da74, Channel 1 advanced from YouTube to Granicus clip 14624. Leaving for the hallway or muting TV left the frame pointed at the clip. Selecting channel 7 directly also loaded that frame with master audio off. The guide still identified Channel 1 as the rotation, so the exit handler missed its active provider. Granicus does not use the YouTube mute command.
+
+The lounge now tracks the active Granicus URL separately from the guide selection. It unloads the frame when muted, hidden or outside the lounge and offers “Load clip with sound” on return. Restoring sound reloads the selected clip and may restart it. This also applies when TV volume reaches zero. YouTube keeps its own mute commands.
+
+The browser audio check blocks external requests, simulates the end of the first rotation item, and checks the frame address on exit, restore, TV mute and direct tuning with master audio off. It failed on the retained frame before the repair. These checks cover the casino controls. They do not verify external stream availability, player behavior or physical speaker output.

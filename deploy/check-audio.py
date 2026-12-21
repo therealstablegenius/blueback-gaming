@@ -121,6 +121,39 @@ def check(browser, origin):
         for selector in ("#lobby-sound", "#lobby-host", "#signin"):
             page.locator(selector).tap(trial=True, timeout=4000)
         print(f"{width}x{height} · lobby audio and sign-in controls fit")
+    # Exercise the rotation with a simulated end event. All provider requests are blocked.
+    page.set_viewport_size({"width": 390, "height": 844})
+    page.goto(origin + "/casino-floor/#/tv", wait_until="domcontentloaded")
+    frame = page.locator("#tvFrame")
+    page.tap("#tvSoundBtn")
+    page.tap("#tvChDown")
+    page.evaluate("""() => window.dispatchEvent(new MessageEvent('message', {
+        origin: 'https://www.youtube-nocookie.com',
+        source: document.getElementById('tvFrame').contentWindow,
+        data: {event: 'onStateChange', info: 0}
+    }))""")
+    clip = frame.get_attribute("src")
+    if not clip or "kansascity.granicus.com/player/clip/" not in clip:
+        raise RuntimeError("Main rotation did not advance to a Granicus clip")
+    page.tap(".tv-exit")
+    page.wait_for_selector('body[data-view="hallway"]')
+    if frame.get_attribute("src") is not None:
+        raise RuntimeError("Rotating TV clip still loaded after leaving the lounge")
+    page.tap('.fp-door[href="#/tv"]')
+    page.tap("#tvSoundBtn")
+    if frame.get_attribute("src") != clip:
+        raise RuntimeError("TV sound did not restore the selected clip")
+    page.tap("#tvMuteBtn")
+    if frame.get_attribute("src") is not None:
+        raise RuntimeError("Rotating TV clip still loaded after TV mute")
+    page.tap(".tv-exit")
+    page.tap("#hallSound")
+    page.tap('.fp-door[href="#/tv"]')
+    page.tap("#tvGuideBtn")
+    page.locator(".tv-chan").filter(has_text="14624").tap()
+    if page.evaluate("BBAudio.enabled") or frame.get_attribute("src") is not None:
+        raise RuntimeError("Tuning Granicus bypassed master mute")
+    print("TV · rotation exit, sound restore, TV mute and muted channel selection")
     print("PASS · Browser signal only. Check physical speakers separately.")
 
 

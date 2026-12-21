@@ -38,6 +38,8 @@
   const ROTATION = [24, 7, 25, 8, 9, 10];
 
   let current = null;       // channel object on screen
+  // The guide keeps Main selected while the underlying player changes.
+  let granicusUrl = null;
   let rotationIdx = 0;
   let rotationTimer = null;
   let playing = true;
@@ -47,6 +49,7 @@
   const frame = $('tvFrame');
 
   function ytCmd(func, args) {
+    if (granicusUrl) return;
     try {
       frame.contentWindow.postMessage(
         JSON.stringify({ event: 'command', func: func, args: args || [] }), '*');
@@ -61,6 +64,11 @@
   const inLounge=()=>document.body.dataset.view==='room'&&document.body.dataset.room==='tv'&&!document.hidden;
   function applySound() {
     if(!inLounge()||!BBAudio.enabled)soundOn=false;
+    // Granicus has no YouTube mute command. Unload it until sound is requested.
+    if (granicusUrl) {
+      if (!soundOn) frame.removeAttribute('src');
+      else if (frame.getAttribute('src') !== granicusUrl) frame.src = granicusUrl;
+    }
     if (soundOn) {
       ytCmd('unMute');
       ytCmd('setVolume', [parseInt($('tvVol').value, 10)]);
@@ -123,6 +131,8 @@
 
   function playChannel(ch, labelPrefix) {
     current = ch;
+    granicusUrl = ch.kind === 'granicus' ? embedUrl(ch) : null;
+    $('tvSoundBtn').textContent = granicusUrl ? 'Load clip with sound' : 'Tap for sound';
     playing = true;
     $('tvPlayBtn').textContent = 'Pause';
     $('tvBug').textContent = 'CH ' + ch.n;
@@ -131,6 +141,11 @@
     $('tvLiveBadge').hidden = !ch.live;
     if (ch.kind === 'pending') {
       showSlate(ch);
+    } else if (granicusUrl) {
+      $('tvSlate').hidden = true;
+      frame.hidden = false;
+      frame.onload = null;
+      applySound();
     } else {
       $('tvSlate').hidden = true;
       frame.hidden = false;
@@ -211,10 +226,7 @@
     ytCmd('playVideo');
   });
   function syncRoom(){
-    if(!inLounge()||!BBAudio.enabled){
-      soundOn=false;applySound();
-      if(current?.kind==='granicus'&&frame.hasAttribute('src'))frame.removeAttribute('src');
-    }else if(current?.kind==='granicus'&&!frame.hasAttribute('src'))frame.src=embedUrl(current);
+    if (!inLounge() || !BBAudio.enabled) applySound();
   }
   window.addEventListener('blueback-room',syncRoom);
   window.addEventListener('blueback-sound',syncRoom);
@@ -228,8 +240,8 @@
     const v = parseInt($('tvVol').value, 10);
     if(v===0){soundOn=false;applySound();return}
     if(!BBAudio.enabled)BBAudio.set(true);
-    if (v > 0 && !soundOn) { soundOn = true; $('tvSoundBtn').hidden = true; $('tvMuteBtn').textContent = 'Mute'; ytCmd('unMute'); }
-    ytCmd('setVolume', [v]);
+    soundOn = true;
+    applySound();
   });
   $('tvGuideBtn').addEventListener('click', () => {
     const guide = $('tvGuide');
