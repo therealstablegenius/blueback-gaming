@@ -427,3 +427,51 @@ improvement inferred. [Wall before](graphics-evidence/2026-12-21-ozark-karst/bef
 → [after](graphics-evidence/2026-12-21-ozark-karst/after-phone-low-surface.jpg).
 [Raw phone data](graphics-evidence/2026-12-21-ozark-karst/phone-report.json).
 Full tier paired test remains in progress; production hold unchanged.
+
+### Full desktop tier continuation and release decision
+
+Paired 960×540 desktop full tier passed: actual keyboard descent and lamp
+toggle, full-tier wall/ceiling image captures and texture URLs, zero captured
+JS/shader/asset/WebGL errors. Full-quality cave shell has 18,465 vertices in
+both; positions, normals and index digest matched across before/after at
+this tier. All three paired profiles (desktop low, phone low, desktop full)
+completed. The visual defect is reduced at each matched pose. The rest of the
+scene is still prototype-grade: the outdoor bluff and loose stones retain the
+old material outside the cave, the hard flashlight hotspot, simplified
+silhouettes and dark repetitive stone remain. Existing voice caption is
+preserved; audible playback, motion/voice quality, full dive completion,
+multiplayer across other games and physical mobile clients were not verified.
+
+| Local metric (desktop full, before → after) | Result |
+|---|---:|
+| Navigation to game export | 2409 → 2444 ms |
+| Direct render + gl.finish, 5 samples median | 1.0 → 5.2 ms |
+| Render draw calls / submitted triangles | 72/254166 → 70/254670 |
+| Renderer texture handles (not VRAM) | 125 → 104 |
+
+**Hold:** full-tier direct-render timing worsened in this short software
+sample, while low-tier samples were flat/mixed. These are not actual presented
+frame times (the direct measurements specifically exclude the composer);
+no performance improvement, true 60 FPS, physical device or GPU memory
+benchmark is established, and additional texture sampling needs profiling.
+Optimize the triplanar path or bake stable UVs where appropriate, retain
+material fidelity, and repeat real hardware frame-time and memory tests with
+a representative cave route. Fix P1 HUD overlap and reduced-motion/a11y
+issues as separate, tested changes. No merge or Cloudflare deployment; main
+and production visuals are not claimed updated by this candidate.
+
+Full tier evidence: [wall before](graphics-evidence/2026-12-21-ozark-karst/before-desktop-full-wall.jpg)
+→ [after](graphics-evidence/2026-12-21-ozark-karst/after-desktop-full-wall.jpg);
+[ceiling before](graphics-evidence/2026-12-21-ozark-karst/before-desktop-full-ceiling.jpg)
+→ [after](graphics-evidence/2026-12-21-ozark-karst/after-desktop-full-ceiling.jpg);
+[surface before](graphics-evidence/2026-12-21-ozark-karst/before-desktop-full-surface.jpg)
+→ [after](graphics-evidence/2026-12-21-ozark-karst/after-desktop-full-surface.jpg).
+[Raw full tier data](graphics-evidence/2026-12-21-ozark-karst/full-report.json).
+
+Reproduce fixture from repository root after `npm run build:casino`:
+`BASELINE_ASSET_DIR=/path/to/exact/original/built/casino-floor PLAYWRIGHT_MODULE=playwright CHROMIUM_EXECUTABLE_PATH=/path/to/chromium EVIDENCE_DIR=/tmp/ozark-evidence node deploy/test-ozark-karst.mjs`.
+The fixture may be run one profile at a time with PROFILE=desktop-low,
+phone-low or desktop-full (comma-separated values supported); archive each
+report before another invocation overwrites report.json. Full checks concluded
+successfully, but the visual candidate's unresolved full-tier timing signal
+and physical-device/accessibility gaps preclude deployment.
