@@ -79,6 +79,13 @@ export class VehicleSystem {
     const car = { mesh, x, z, yaw, v: 0, kind, color, hw: bike ? 0.4 : 0.95, hl: bike ? 1.15 : 2.3, collider: { minX: 0, maxX: 0, minZ: 0, maxZ: 0, maxY: 1.8, vx: 0, vz: 0, tag: 'PARKED' } };
     this.updateCollider(car); this.cars.push(car); return car;
   }
+  /** A ride that brings its own body and physics (London's stolen horse). */
+  addRide(mesh, x, z, yaw, { kind, hw, hl, maxY = 1.8, makePhys }) {
+    mesh.position.set(x, 0, z); mesh.rotation.y = yaw; this.scene.add(mesh);
+    const car = { mesh, x, z, yaw, v: 0, kind, color: 0x15110e, hw, hl, makePhys, collider: { minX: 0, maxX: 0, minZ: 0, maxZ: 0, maxY, vx: 0, vz: 0, tag: 'RIDE' } };
+    this.updateCollider(car); this.cars.push(car); return car;
+  }
+  removeRide(car, keepMesh = false) { const i = this.cars.indexOf(car); if (i >= 0) this.cars.splice(i, 1); if (this.driving === car) this.driving = null; if (!keepMesh) this.scene.remove(car.mesh); }
   updateCollider(car) {
     const c = Math.abs(Math.cos(car.yaw)), s = Math.abs(Math.sin(car.yaw)), hx = car.hw * c + car.hl * s, hz = car.hw * s + car.hl * c;
     Object.assign(car.collider, { minX: car.x - hx, maxX: car.x + hx, minZ: car.z - hz, maxZ: car.z + hz, vx: Math.sin(car.yaw) * car.v, vz: Math.cos(car.yaw) * car.v });
@@ -88,7 +95,7 @@ export class VehicleSystem {
   nearest(px, pz, r = 3.4) { let best = null, d0 = r; for (const c of this.cars) { const d = Math.hypot(c.x - px, c.z - pz); if (d < d0) { d0 = d; best = c; } } return best; }
   enter(car) {
     this.driving = car; car.v = 0; this.stall = 0;
-    car.phys = new AerospaceVehicleCore({ hardpoints: CAR_HARDPOINTS }); car.phys.setPose(car.x, car.z, car.yaw);
+    car.phys = car.makePhys ? car.makePhys() : new AerospaceVehicleCore({ hardpoints: CAR_HARDPOINTS }); car.phys.setPose(car.x, car.z, car.yaw);
   }
   /** Returns a safe spot beside the driver's door. */
   exit(isFree) {
@@ -102,7 +109,7 @@ export class VehicleSystem {
   drive(dt, input, spatialIndex, dynamic, howardDist) {
     const car = this.driving; if (!car) return;
     // Howard's field: inside 15 m for 1.5 s and the engine dies for 4 s.
-    this.field = howardDist < 15 ? this.field + dt : 0;
+    this.field = howardDist < 15 && !car.makePhys ? this.field + dt : 0; // a horse has no engine to kill
     if (this.field > 1.5 && this.stall <= 0) this.stall = 4;
     if (this.stall > 0) this.stall -= dt;
     const P = car.phys || (this.enter(car), car.phys), vLong = P.forwardSpeed;

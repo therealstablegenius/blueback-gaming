@@ -9,6 +9,8 @@ import { labelSprite } from './truth-ave-atlas.js';
 import { worldPBR, kitOn, QUALITY_LOW } from './kc-kit.js';
 import { shop } from './stl-landmarks.js';
 import { NIGHTMARES } from './london-nightmare-core.js';
+import { buildStreets, riverSkin } from './london-streets.js';
+import { WarderPatrol, WARDER } from './london-chapter-core.js';
 
 // Thames centreline from Lambeth Bridge to past Tower Bridge.
 export const THAMES = [[51.4935, -0.1228], [51.4990, -0.1222], [51.5009, -0.1219], [51.5045, -0.1214], [51.5065, -0.1200], [51.5085, -0.1165], [51.5092, -0.1110],
@@ -89,7 +91,7 @@ export function buildLondon(atlas, set) {
   const sign = (text, color, x, y, z, size = 52, scale = 1.2) => { const s = labelSprite(text, color, size, scale); s.position.set(x, y, z); W.add(s); return s; };
 
   // --- The Thames: water quads along the centreline; walls except where a bridge crosses.
-  const water = new THREE.MeshStandardMaterial({ color: 0x3d4a48, roughness: 0.12, metalness: 0.2, envMapIntensity: 1.2 });
+  const water = new THREE.MeshStandardMaterial({ color: 0x3d4a48, roughness: 0.12, metalness: 0.2, envMapIntensity: 1.2 }), ripples = riverSkin(water);
   const bridgePts = BRIDGES.map((b) => ({ ...b, p: M(b.lat, b.lon) }));
   for (let i = 0; i < THAMES.length - 1; i++) {
     const a = M(...THAMES[i]), b = M(...THAMES[i + 1]), dx = b.x - a.x, dz = b.z - a.z, len = Math.hypot(dx, dz);
@@ -109,11 +111,12 @@ export function buildLondon(atlas, set) {
 
   // --- Bridges: road decks at street level so you can drive or run across.
   for (const b of bridgePts) {
+    if (b.tower) continue; // Tower Bridge lifts: its deck is built in london-streets.js
     const len = RIVER_W + 60, w = b.foot ? 6 : 22, deck = b.along === 'x' ? box(len, 0.4, w, new THREE.MeshStandardMaterial({ color: 0x3a3d42, roughness: 0.8 }), b.p.x, 0.12, b.p.z) : box(w, 0.4, len, new THREE.MeshStandardMaterial({ color: 0x3a3d42, roughness: 0.8 }), b.p.x, 0.12, b.p.z);
     deck.receiveShadow = true; deck.castShadow = false;
     const rail = new THREE.MeshStandardMaterial({ color: b.color, roughness: 0.5, metalness: 0.3 });
     for (const s of [-1, 1]) b.along === 'x' ? box(len, 1.1, 0.4, rail, b.p.x, 0.85, b.p.z + s * w / 2) : box(0.4, 1.1, len, rail, b.p.x + s * w / 2, 0.85, b.p.z);
-    if (!b.tower) sign(b.name, '#f5b942', b.p.x, 9, b.p.z, 44, 1.0);
+    sign(b.name, '#f5b942', b.p.x, 9, b.p.z, 44, 1.0);
   }
 
   // --- Tower Bridge: two Gothic towers, high walkways, blue suspension chains.
@@ -128,7 +131,7 @@ export function buildLondon(atlas, set) {
   { const et = M(51.50072, -0.12462), pal = M(51.4995, -0.1250), vt = M(51.4984, -0.1253);
     box(60, 30, 265, stone, pal.x - 18, 15, pal.z); solid(pal.x - 18, pal.z, 30, 132, 30, 'PALACE_OF_WESTMINSTER');
     for (let k = -6; k <= 6; k++) cyl(0.2, 1.4, 9, stone, pal.x + 13, 34, pal.z + k * 20, 4);
-    box(12, 61, 12, stone, et.x, 30.5, et.z); box(14, 14, 14, stone, et.x, 66, et.z); cyl(0.2, 9, 22, dark, et.x, 84, et.z, 4).rotation.y = Math.PI / 4;
+    box(12, 61, 12, stone, et.x, 30.5, et.z); box(14, 14, 14, stone, et.x, 66, et.z).name = 'london-clock-head'; cyl(0.2, 9, 22, dark, et.x, 84, et.z, 4).rotation.y = Math.PI / 4;
     const dial = clockDial();
     clockFace = new THREE.MeshStandardMaterial({ color: 0xffffff, map: dial, emissiveMap: dial, emissive: 0xfff2d4, emissiveIntensity: 0.5, roughness: 0.42, metalness: 0 });
     const sides = [[0,1,0],[0,-1,Math.PI],[1,0,Math.PI/2],[-1,0,-Math.PI/2]];
@@ -159,7 +162,7 @@ export function buildLondon(atlas, set) {
     box(23, 98, 23, stone, vt.x, 49, vt.z); solid(vt.x, vt.z, 12, 12, 98, 'VICTORIA_TOWER');
     sign('ELIZABETH TOWER · BIG BEN', '#f5d77b', et.x, 100, et.z, 60, 1.5); sign('HOUSES OF PARLIAMENT', '#e8edf5', pal.x - 18, 40, pal.z, 48, 1.1); }
 
-  // --- The London Eye: 120 m wheel, 32 capsules, turning slowly (one turn takes about 30 minutes).
+  // --- The London Eye: 120 m wheel, 32 capsules, turning (sped up: a real turn takes about 30 minutes).
   const eye = new THREE.Group(); { const e = M(51.50330, -0.11953); eye.position.set(e.x + 6, 75, e.z); W.add(eye);
     const white = new THREE.MeshStandardMaterial({ color: 0xf2f4f6, metalness: 0.6, roughness: 0.3 });
     const rim = new THREE.Mesh(new THREE.TorusGeometry(60, 0.9, 8, 96), white); rim.rotation.y = Math.PI / 2; eye.add(rim);
@@ -178,23 +181,20 @@ export function buildLondon(atlas, set) {
     sign("TRAFALGAR SQUARE · NELSON'S COLUMN", '#f5b942', t.x, 60, t.z, 56, 1.3); }
 
   // --- The Tower of London: the White Tower inside its curtain wall, and the Yeoman Warders (Beefeaters).
-  const warders = []; { const w = M(51.50812, -0.07595); box(36, 27, 32, portland, w.x, 13.5, w.z); solid(w.x, w.z, 18, 16, 27, 'WHITE_TOWER');
+  const warders = [], tw = M(51.50812, -0.07595), patrol = new WarderPatrol(tw.x, tw.z), lampM = new THREE.MeshBasicMaterial({ color: 0xffd98a, transparent: true, opacity: 0.2, depthWrite: false, side: THREE.DoubleSide }), glowM = new THREE.MeshBasicMaterial({ color: 0xffd98a }); { const w = tw; box(36, 27, 32, portland, w.x, 13.5, w.z); solid(w.x, w.z, 18, 16, 27, 'WHITE_TOWER');
     for (const [ox, oz] of [[-18, -16], [18, -16], [-18, 16], [18, 16]]) { cyl(3.2, 3.2, 32, portland, w.x + ox, 16, w.z + oz, 12); const cup = new THREE.Mesh(new THREE.SphereGeometry(3.4, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2), dark); cup.position.set(w.x + ox, 32, w.z + oz); W.add(cup); }
-    for (const [ox, oz, ww, dd] of [[0, -62, 124, 4], [0, 62, 124, 4], [-62, 0, 4, 124], [62, 0, 4, 124]]) { box(ww, 11, dd, stone, w.x + ox, 5.5, w.z + oz); }
+    for (const [ox, oz, ww, dd] of [[0, -62, 124, 4], [0, 62, 124, 4], [62, 0, 4, 124]]) { box(ww, 11, dd, stone, w.x + ox, 5.5, w.z + oz); }
     for (const [ox, oz] of [[-62, -62], [62, -62], [-62, 62], [62, 62]]) cyl(7, 7, 16, stone, w.x + ox, 8, w.z + oz, 14);
     const beef = new THREE.MeshStandardMaterial({ color: 0x1b2a5a, roughness: 0.7 }), redTrim = new THREE.MeshStandardMaterial({ color: 0xc8102e, roughness: 0.6 }), skin = new THREE.MeshStandardMaterial({ color: 0x8d5a3b, roughness: 0.8 });
     for (let k = 0; k < 6; k++) { const g = new THREE.Group(), a = (k / 6) * Math.PI * 2; g.position.set(w.x + Math.cos(a) * 38, 0, w.z + Math.sin(a) * 38);
       const body = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.5, 1.5, 10), beef); body.position.y = 1.05; g.add(body); const belt = new THREE.Mesh(new THREE.CylinderGeometry(0.44, 0.44, 0.12, 10), redTrim); belt.position.y = 1.1; g.add(belt);
       const head = new THREE.Mesh(new THREE.SphereGeometry(0.24, 12, 8), skin); head.position.y = 2.0; g.add(head); const hat = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.3, 0.32, 12), beef); hat.position.y = 2.32; g.add(hat);
-      W.add(g); warders.push({ g, a, r: 38, cx: w.x, cz: w.z }); }
+      const beamM = new THREE.Mesh(new THREE.CircleGeometry(WARDER.range, 18, Math.PI / 2 - WARDER.half, WARDER.half * 2), lampM); beamM.rotation.x = -Math.PI / 2; beamM.rotation.z = Math.PI; beamM.position.y = 0.12; g.add(beamM); const lan = new THREE.Mesh(new THREE.SphereGeometry(0.16, 8, 6), glowM); lan.position.set(0.5, 1.1, 0.35); g.add(lan);
+      W.add(g); warders.push(g); }
     sign('THE TOWER OF LONDON · 1078', '#f5d77b', w.x, 44, w.z, 60, 1.5); sign('YEOMAN WARDERS · THE BEEFEATERS', '#ff6b6b', w.x, 8, w.z + 48, 40, 0.9); }
 
-  // --- Horse Guards: two mounted sentries on the Whitehall side.
-  { const h = M(51.5048, -0.1273), coat = new THREE.MeshStandardMaterial({ color: 0x9e1b22, roughness: 0.6 }), horseM = new THREE.MeshStandardMaterial({ color: 0x1d1713, roughness: 0.55 });
-    for (const s of [-1, 1]) { const g = new THREE.Group(); g.position.set(h.x + 6, 0, h.z + s * 7); g.rotation.y = Math.PI; const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.7, 1.8, 4, 10), horseM); body.rotation.z = Math.PI / 2; body.position.y = 1.7; g.add(body);
-      for (const [lx, lz] of [[-0.8, -0.35], [0.8, -0.35], [-0.8, 0.35], [0.8, 0.35]]) { const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.1, 1.3, 6), horseM); leg.position.set(lx, 0.65, lz); g.add(leg); }
-      const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.4, 1.2, 8), horseM); neck.position.set(-1.25, 2.4, 0); neck.rotation.z = 0.6; g.add(neck);
-      const rider = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.4, 1.1, 10), coat); rider.position.set(0, 2.85, 0); g.add(rider); const helm = new THREE.Mesh(new THREE.SphereGeometry(0.26, 10, 8), gold); helm.position.set(0, 3.55, 0); g.add(helm); W.add(g); }
+  // --- Horse Guards, on the Whitehall side.
+  { const h = M(51.5048, -0.1273); // the mounted guards themselves are in london-chapter.js: one of them is about to lose his horse
     box(20, 14, 60, portland, h.x - 18, 7, h.z); solid(h.x - 18, h.z, 10, 30, 14, 'HORSE_GUARDS'); sign("HORSE GUARDS · THE KING'S LIFE GUARD", '#f5b942', h.x + 6, 9, h.z, 42, 1.0); }
 
   // --- St Paul's Cathedral, the Shard, Shakespeare's Globe.
@@ -218,10 +218,16 @@ export function buildLondon(atlas, set) {
   for (const n of NIGHTMARES) if (n.r < 900) { const p = M(n.lat, n.lon); atlas.keepClear.push({ x: p.x, z: p.z, r: n.kind === 'cart' ? 30 : 24 }); }
 
   const food = set.food.map((f) => { const p = M(f.lat, f.lon); shop(atlas, p, f); return { ...f, x: p.x, z: p.z, r: 11 }; });
-  let t = 0;
+  const streets = buildStreets(atlas, mats); let last = 0;
   return {
-    food, eye, warders,
-    tick(camera, fogColor, lights) { t += 1 / 60; if (clockFace) clockFace.emissiveIntensity = .10 + .48 * lights; eye.rotation.x += (Math.PI * 2) / (30 * 60 * 60); // one turn in about 30 minutes
-      for (const w of warders) { w.a += 0.0009; w.g.position.set(w.cx + Math.cos(w.a) * w.r, 0, w.cz + Math.sin(w.a) * w.r); w.g.rotation.y = -w.a; } },
+    food, eye, warders, patrol, streets, sneaking: false,
+    tick(camera, fogColor, lights) {
+      const now = performance.now() / 1000, dt = Math.min(0.1, now - (last || now)); last = now;
+      if (clockFace) clockFace.emissiveIntensity = .10 + .48 * lights;
+      eye.rotation.x += Math.PI * 2 / 150 * dt; // the real wheel takes about 30 minutes a turn; this one takes two and a half, so you can see it move
+      ripples.offset.x += dt * 0.012; ripples.offset.y += dt * 0.02;
+      if (!this.sneaking) patrol.update(dt, null);
+      warders.forEach((g, i) => { const m = patrol.men[i]; g.position.set(m.x, 0, m.z); g.rotation.y = m.yaw; });
+    },
   };
 }

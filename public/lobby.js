@@ -31,3 +31,5 @@ async function refresh(){const box=$('lobby-tables');if(!current){try{const d=aw
 const auth=BB.auth(u=>{current=u;refresh()});$('refresh-tables').onclick=refresh;setInterval(()=>{if(current&&!document.hidden)refresh()},15000);
 window.bluebackCabinetBusy=()=>false;
 if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
+// Your London, kept on this device by the game (london-chapter-core.js): stages, horse, bell, curse.
+try{const r=(JSON.parse(localStorage.getItem('bb-truth-ave-v1')||'{}')||{}).ldn,el=$('london-curse');if(el&&r&&(r.stage||r.horse||r.bell))el.textContent='STAGES '+Math.max(0,Math.min(9,Number(r.stage)||0))+'/9 · HORSE '+(r.horse?'STOLEN':'NOT YET')+' · BELL '+(r.bell?'RUNG':'SILENT')+' · CURSE: '+(r.curse==='broken'?'BROKEN '+String(r.date||'').slice(0,20):'ACTIVE')}catch{}

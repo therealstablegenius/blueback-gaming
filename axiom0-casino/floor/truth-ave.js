@@ -52,6 +52,8 @@ import { ProspectMission } from './prospect-mission.js';
 import { createKCSky } from './kc-sky.js';
 // London only: the Nine Nightmares and the werewolf form (no other city downloads them)
 const LDN = CITY.werewolf ? await import('./london-nightmare.js') : null;
+// …and the chapter that makes each stage do what its title says: the Moon, the horse, the Beefeaters, the bridge, the bell.
+const CHAP = CITY.werewolf ? await import('./london-chapter.js') : null;
 
 const $ = (id) => document.getElementById(id);
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -60,7 +62,7 @@ const coarse = window.matchMedia('(pointer: coarse)').matches;
 const LOW = QUALITY_LOW;
 const params = new URLSearchParams(location.search);
 const LONDON_ASSET_PREVIEW = CITY.id === 'ldn' && params.get('london-assets') !== '0' && kitOn('london-env');
-renderLive(document.getElementById('live-feeds'), CITY.id, CITY.name.toUpperCase());
+if (!CITY.werewolf) renderLive(document.getElementById('live-feeds'), CITY.id, CITY.name.toUpperCase()); // those feeds are Missouri's
 
 /* ---------- THE HIGHWAY: I-70 connects every Truth Ave city ---------- */
 const arrival = takeArrival(CITY.id); // you drove in from I-70: same ride, same health, same heat
@@ -118,6 +120,7 @@ if (CITY.text.length) {
   walk(document.body);
   new MutationObserver((ms) => { for (const m of ms) { if (m.type === 'characterData') fix(m.target); else for (const n of m.addedNodes) { if (n.nodeType === 3) fix(n); else if (n.nodeType === 1) walk(n); } } })
     .observe(document.body, { subtree: true, childList: true, characterData: true });
+  if (CHAP) document.querySelector('.pause-panel h2')?.after(Object.assign(document.createElement('div'), { innerHTML: CHAP.wolfArt() }));
   if (CITY.story) {
     const h1 = document.querySelector('#intro-screen h1');
     if (h1) {
@@ -170,6 +173,7 @@ function loadSave() {
   try { const v = { ...base, ...JSON.parse(localStorage.getItem(SAVE_KEY) || '{}') }; v.armory = { ...base.armory, ...(v.armory || {}) }; v.armory.att ||= { owned: [], fit: {} }; v.tactical ||= []; return v; } catch { base.armory.att = { owned: [], fit: {} }; base.tactical = []; return base; }
 }
 const save = loadSave();
+if (CHAP) save.ldn = CHAP.curseRecord(save.ldn); // London's own page: stages, horse, bell, curse (the lobby tile reads it)
 if (!/^[a-f0-9]{24}$/.test(save.rid || '')) save.rid = [...crypto.getRandomValues(new Uint8Array(12))].map((b) => b.toString(16).padStart(2, '0')).join('');
 buildHighway();
 function setSoul(v, at = Date.now()) { if (save.soul !== v) { save.soul = v; save.boundAt = at; } }
@@ -186,6 +190,8 @@ function renderAfk(force = false) {
    2. RENDERER, SCENE, LIGHTS
    ========================================================================== */
 const stage = $('tv-stage');
+// London says so plainly when a browser has no 3D, instead of "mapping" for ever.
+if (CHAP) { let gl = null; try { gl = document.createElement('canvas').getContext('webgl2'); } catch { /* none */ } if (gl) gl.getExtension('WEBGL_lose_context')?.loseContext(); else { $('btn-start').textContent = 'NO 3D ON THIS BROWSER'; $('load-status').textContent = 'This browser has 3D graphics (WebGL 2) switched off, so the game cannot start here. Turn on hardware acceleration in the browser settings, or open this page in Chrome, Edge, Firefox or Safari on another device.'; } }
 const renderer = new THREE.WebGLRenderer({ antialias: !LOW, powerPreference: 'high-performance' });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, LOW ? 1 : 1.5));
 renderer.setSize(window.innerWidth, window.innerHeight);
@@ -321,6 +327,7 @@ const chainGeo = new THREE.BufferGeometry(); chainGeo.setAttribute('position', n
 const chains = new THREE.LineSegments(chainGeo, new THREE.LineBasicMaterial({ color: 0xd8b4fe, transparent: true, opacity: 0.85 }));
 chains.visible = false; chains.frustumCulled = false; scene.add(chains);
 
+const sprintHeld = () => !!(keys.ShiftLeft || keys.ShiftRight) || touchInput.sprint;
 function wpPos(i) { const w = waypoints[i]; return { x: w.worldPos.x, z: w.worldPos.z, y: w.y || 0 }; }
 
 function buildPods() {
@@ -403,15 +410,15 @@ const settings = loadSettings();
 const ACTIONS = [
   ['forward', 'Move forward', 'KeyW'], ['back', 'Move back', 'KeyS'], ['left', 'Strafe left', 'KeyA'], ['right', 'Strafe right', 'KeyD'],
   ['sprint', 'Sprint', 'ShiftLeft'], ['crouch', 'Crouch / slide', 'KeyC'], ['jump', 'Jump', 'Space'], ['interact', 'Interact', 'KeyE'], ['grapple', 'Grapple', 'KeyQ'],
-  ['car', 'Steal / exit car', 'KeyV'], ['reload', 'Reload / radio power', 'KeyR'], ['decoy', 'Decoy', LDN ? 'Comma' : 'KeyF'], ['jammer', LDN ? 'Howl (wolf) / jammer' : 'Jammer', 'KeyG'], ['cloak', 'Cloak', 'KeyX'],
-  ['thumper', 'Thumper', 'KeyT'], ['medkit', 'Medkit', 'KeyH'], ['frag', 'Frag (hold)', 'KeyZ'], ['emp', 'EMP', 'KeyK'], ['stim', 'Stim', 'KeyJ'], ['shield', 'Wall', 'KeyL'],
+  ['car', 'Steal / exit car', 'KeyV'], ['reload', 'Reload / radio power', 'KeyR'], ['decoy', 'Decoy', LDN ? 'Comma' : 'KeyF'], ['jammer', 'Jammer', 'KeyG'], ['cloak', 'Cloak', 'KeyX'],
+  ['thumper', 'Thumper', 'KeyT'], ['medkit', 'Medkit', LDN ? 'Period' : 'KeyH'], ['frag', 'Frag (hold)', 'KeyZ'], ['emp', 'EMP', 'KeyK'], ['stim', 'Stim', 'KeyJ'], ['shield', 'Wall', 'KeyL'],
   ['dart', 'Recon dart / mute radio', 'KeyM'], ['optic', 'Cycle optic', 'KeyY'], ['muzzle', 'Cycle muzzle', 'KeyU'], ['grip', 'Cycle grip', 'KeyI'],
   ['store', 'AfroKoin store', 'KeyB'], ['gunsmith', 'Gunsmith', 'KeyN'], ['pause', 'Pause', 'KeyP'], ['holster', 'Holster', 'Backquote'], ['blade', 'Blade', 'Digit0'],
-  ['punch', 'Punch (fists)', 'KeyO'], ...(LDN ? [['wolf', 'Turn into the wolf', 'KeyF']] : []), ['tuneDown', 'Radio tune down', 'BracketLeft'], ['tuneUp', 'Radio tune up', 'BracketRight'],
+  ['punch', 'Punch (fists)', 'KeyO'], ...(LDN ? [['wolf', 'Turn into the wolf', 'KeyF'], ['howl', 'Howl', 'KeyH']] : []), ['tuneDown', 'Radio tune down', 'BracketLeft'], ['tuneUp', 'Radio tune up', 'BracketRight'],
 ].map(([id, label, code]) => ({ id, label, code }));
 const PAD_MAP = { 0: 'Space', 1: 'KeyC', 2: 'KeyE', 3: 'KeyV', 4: 'KeyQ', 5: 'KeyR', 6: 'aim', 7: 'fire', 8: 'KeyB', 9: 'KeyP', 10: 'ShiftLeft', 11: 'KeyF', 12: 'KeyJ', 13: 'KeyH', 14: 'KeyZ', 15: 'KeyK' };
 const PAD_NAMES = { Space: 'Jump', KeyC: 'Crouch / slide', KeyE: 'Interact', KeyV: 'Car', KeyQ: 'Grapple (hold)', KeyR: 'Reload', aim: 'Aim', fire: 'Fire', KeyB: 'Store', KeyP: 'Pause', ShiftLeft: 'Sprint (hold)', KeyF: 'Decoy', KeyJ: 'Stim', KeyH: 'Medkit', KeyZ: 'Frag (hold)', KeyK: 'EMP' };
-if (LDN) { PAD_MAP[15] = 'KeyG'; PAD_NAMES.KeyF = 'Turn into the wolf'; PAD_NAMES.KeyG = 'Howl (wolf) / jammer'; }
+if (LDN) { PAD_MAP[13] = 'Period'; PAD_MAP[15] = 'KeyH'; PAD_NAMES.KeyF = 'Turn into the wolf'; PAD_NAMES.KeyH = 'Howl'; PAD_NAMES.Period = 'Medkit'; }
 installRemap(ACTIONS, () => settings);
 applySubtitles(settings);
 window.addEventListener('keydown', (e) => {
@@ -433,7 +440,8 @@ window.addEventListener('keydown', (e) => {
   if (e.code.startsWith('Arrow') && state.phase === 'running') e.preventDefault(); // arrows move, never scroll
   if (e.code === (LDN ? 'Comma' : 'KeyF')) fireDecoy();
   if (LDN && e.code === 'KeyF') shiftWolf();
-  if (e.code === 'KeyG') { if (nightmare && nightmare.lycan.on) howl(); else fireJammer(); }
+  if (e.code === 'KeyG') fireJammer();
+  if (LDN && e.code === 'KeyH') howl();
   if (e.code === 'KeyR') armory.reload();
   if (e.code === 'KeyX') useCloak();
   if (e.code === 'KeyT') throwThumper();
@@ -448,7 +456,7 @@ window.addEventListener('keydown', (e) => {
   if (e.code === 'KeyM') useTactical('recon_dart');
   if (e.code === 'KeyV') toggleCar();
   if (e.code === 'KeyO') punch();
-  if (e.code === 'KeyH') useMedkit();
+  if (e.code === (LDN ? 'Period' : 'KeyH')) useMedkit();
   if (e.code === 'Digit0') { if (save.armory.owned.includes('tactical_blade')) equipWeapon('tactical_blade'); else holster(); }
   if (e.code === 'Backquote') holster();
   if (state.tunerOpen && (e.code === 'ArrowLeft' || e.code === 'ArrowRight')) { tune(e.code === 'ArrowLeft' ? -0.1 : 0.1); e.preventDefault(); }
@@ -502,7 +510,7 @@ function setupTouch() {
   document.querySelectorAll('#touch [data-t]').forEach((b) => {
     const t = b.dataset.t;
     b.addEventListener('pointerdown', (e) => {
-      e.preventDefault(); audio.init();
+      e.preventDefault(); audio.init(); if (CHAP) { try { b.setPointerCapture(e.pointerId); } catch { /* mouse */ } } // a hold survives a thumb that slides off the button
       if (t === 'interact') touchInput.interact = true;
       else if (t === 'grapple') touchInput.grapple = true;
       else if (t === 'jump') jumpEdge = true;
@@ -551,7 +559,7 @@ function togglePause(force) {
   state.paused = opening;
   if (opening) {
     document.exitPointerLock?.(); window.speechSynthesis?.pause?.();
-    $('pause-stats').textContent = `${RUNNERS[state.character].name} · TASKS ${state.taskIndex}/9 · ${fmtTime(state.runTime)} · ${fmtAfk(save.afk)} AFK`;
+    $('pause-stats').textContent = `${CHAP ? 'THE WOLF · ' : ''}${RUNNERS[state.character].name} · TASKS ${state.taskIndex}/9 · ${fmtTime(state.runTime)} · ${fmtAfk(save.afk)} AFK`;
   } else { window.speechSynthesis?.resume?.(); if (!touchInput.active) lockMouse(); }
 }
 $('btn-resume').addEventListener('click', () => togglePause(false));
@@ -725,22 +733,24 @@ function useMedkit() {
   state.health = Math.min(100, state.health + (state.character === 'tasha' ? 75 : 50)); audio.chord(500);
   audio.caption(state.character === 'tasha' ? 'Tasha patches herself up like the paramedic she is. +75 health.' : 'Field medkit: +50 health.', 2500); updateHUD();
 }
-/* ---------- London: the wolf (F), the howl (G) and the Nine Nightmares (london-nightmare.js) ---------- */
-let nightmare = null, wolfGun = null;
+/* ---------- London: the wolf (F), the howl (H) and the Nine Nightmares (london-nightmare.js) ---------- */
+let nightmare = null, wolfGun = null, chapter = null;
 function shiftWolf() {
   if (!nightmare || !running() || state.mode === 'howard' || (vehicles && vehicles.driving)) return;
   const r = nightmare.lycan.toggle();
+  if (r === 'moon') { toast('The moon has you now. Only the bell turns you back.'); return; }
   if (r === 'low') { toast(`You need ${LDN.LYCAN.need}% Lunar Rage to turn. Claw hits and finished stages fill it.`); return; }
   wolfShape(r === 'wolf');
 }
-function wolfShape(on) {
-  if (on) { wolfGun = armory.equippedWeapon ? armory.equippedWeapon.id : null; holster(); audio.playTone(140, 0.5, 'sawtooth', 0.16); audio.playTone(420, 0.9, 'triangle', 0.12, 0.35); audio.caption('THE WOLF IS OUT. Faster, higher, harder to hurt. ' + (touchInput.active ? 'FIRE to claw, HOWL to howl, WOLF to turn back.' : 'CLICK to claw, G to howl, F to turn back.'), 4500); flash(0.35); } else { if (wolfGun) equipWeapon(wolfGun); wolfGun = null; audio.thud(); }
+function wolfShape(on, quiet = false) {
+  nightmare.lycan.on = on;
+  if (on) { wolfGun = armory.equippedWeapon ? armory.equippedWeapon.id : wolfGun; holster(); audio.playTone(140, 0.5, 'sawtooth', 0.16); audio.playTone(420, 0.9, 'triangle', 0.12, 0.35); if (!quiet) audio.caption('THE WOLF IS OUT. Faster, higher, harder to hurt. ' + (touchInput.active ? 'FIRE to claw, HOWL to howl, WOLF to turn back.' : 'CLICK to claw, H to howl, F to turn back.'), 4500); flash(0.35); } else { if (wolfGun) equipWeapon(wolfGun); wolfGun = null; audio.thud(); }
   nightmare.shape(); updateHUD();
 }
 function howl() {
-  if (!nightmare || !running()) return;
-  if (!nightmare.lycan.howl()) { if (nightmare.lycan.on) toast(`A howl costs ${LDN.LYCAN.howlCost}% Lunar Rage.`); return; }
-  const L = LDN.LYCAN; audio.playTone(140, 0.5, 'sawtooth', 0.2); audio.playTone(420, 0.8, 'triangle', 0.18, 0.4); audio.caption('BLOOD MOON HOWL', 2000);
+  if (!chapter || !running() || state.mode === 'howard' || !chapter.howl()) return;
+  if (!nightmare.lycan.on) return; // a man can howl; only the wolf's hits anything
+  const L = LDN.LYCAN;
   const push = (o) => { const dx = o.x - core.x, dz = o.z - core.z, d = Math.hypot(dx, dz) || 1; o.x += dx / d * L.howlPush; o.z += dz / d * L.howlPush; };
   const near = (o) => Math.hypot(o.x - core.x, o.z - core.z) < L.howlR;
   if (combat) combat.crew.forEach((c, i) => { if (c.down || !near(c)) return; combat.stun(i, 1.9, true); const spec = combat.damage(i, L.howlDmg, { x: c.x, y: c.h * 0.6, z: c.z }); if (spec) { state.health = Math.min(100, state.health + L.howlHeal); onCrewDown(spec, false, 'HOWL'); } });
@@ -750,7 +760,7 @@ function howl() {
 }
 /** One frame of the nightmares. Howard, the police and the crews wait outside while one is open. */
 function updateNightmare(dt, driving) {
-  const run = nightmare.run, L = nightmare.lycan, swipe = state.nmSwipe || ((!!keys.KeyE || touchInput.interact) && !state.nmPrev);
+  const run = nightmare.run, L = nightmare.lycan; if (chapter && chapter.pocket) return; const swipe = state.nmSwipe || ((!!keys.KeyE || touchInput.interact) && !state.nmPrev);
   state.nmPrev = !!keys.KeyE || touchInput.interact; state.nmSwipe = false; nightmare.settle(dt);
   if (driving && L.on) { L.on = false; wolfShape(false); } else if (L.update(dt)) { wolfShape(false); audio.caption('The rage runs out. You are a man again, in what is left of your shirt.', 3500); }
   if (L.on && armory.equippedWeapon) holster();
@@ -916,7 +926,7 @@ function updateCombatHud(force = false) {
   document.querySelectorAll('#touch .tac-btn').forEach((b) => { b.hidden = !tactical || !tactical.owned.includes(b.dataset.t); });
   const w = armory.equippedWeapon;
   if (state.carHud && vehicles && vehicles.driving) {
-    const ch = state.carHud; $('wp-name').textContent = vehicles.stall > 0 ? 'ENGINE DEAD — HOWARD' : vehicles.driving.kind === 'bike' ? 'STREET BIKE' : 'MUSCLE INTERCEPTOR';
+    const ch = state.carHud; if (ch.horse) { $('wp-name').textContent = "THE KING'S HORSE"; $('wp-ammo').className = ''; $('wp-ammo').textContent = `${ch.mph} MPH`; $('wp-atts').textContent = ch.pace; return; } $('wp-name').textContent = vehicles.stall > 0 ? 'ENGINE DEAD — HOWARD' : vehicles.driving.kind === 'bike' ? 'STREET BIKE' : 'MUSCLE INTERCEPTOR';
     $('wp-ammo').className = ''; $('wp-ammo').textContent = `${ch.mph} MPH`; const hu = radio.headUnit(); $('wp-atts').textContent = `GEAR ${ch.gear} · ${ch.rpm} RPM${hu ? ` · ♪ ${hu.freq} ${hu.name}: ${hu.now}` : ''} · [R] radio [ / ] tune`;
     return;
   }
@@ -1009,6 +1019,7 @@ $('gs-refill').addEventListener('click', () => {
 
 function toggleCar() {
   if (!running() || !vehicles || state.mode === 'howard') return;
+  if (chapter && !vehicles.driving && (chapter.pocket || chapter.turned)) { toast(chapter.pocket ? 'Not down here.' : 'Claws don\'t do car doors. The moon keeps you on foot now.'); return; }
   if (vehicles.driving) {
     const spot = vehicles.exit((x, z) => !core._hitsHorizontal(x, z, core.y, core.spatialIndex.queryRadius(x, z, 4, [])));
     core.setPosition(spot.x, spot.z); yaw = vehicles.cars.length ? yaw : yaw; document.body.classList.remove('driving'); vehFX?.detach(); v8.stop(); radio.exitCar(); state.carHud = null;
@@ -1029,8 +1040,15 @@ function toggleCar() {
   }
   if (!car) { audio.caption('Get right up to a car to take it (traffic stops for you).', 2500); return; }
   if (car && !car.stolen) { car.stolen = true; if (Math.random() < 0.5) police?.crime(1, 0, car.kind === 'bike' ? 'A WITNESS REPORTED A STOLEN MOTORCYCLE' : 'A WITNESS REPORTED A STOLEN CAR'); }
+  if (car.kind === 'horse') { mountHorse(car); return; }
   vehicles.enter(car); document.body.classList.add('driving'); if (car.kind !== 'bike') vehFX?.attach(car); v8.start(); radio.enterCar(car.mesh); if (radio.power) radio._apply(); ezDJ(); state.firing = false; armory.viewModel.visible = false;
   audio.playTone(90, 0.5, 'sawtooth', 0.08); audio.caption('DRIVING — W/S gas & brake · A/D steer · SPACE handbrake · V to get out. Tasks are done on foot.', 4000);
+}
+/** London: up on the King's horse (null gets you down). No engine, no radio, nothing for Howard to stall. */
+function mountHorse(car) {
+  if (!car) { if (vehicles.driving) toggleCar(); return; }
+  if (nightmare.lycan.on) wolfShape(false, true);
+  vehicles.enter(car); document.body.classList.add('driving'); state.firing = false; state.camSwing = 0; armory.viewModel.visible = false;
 }
 function equipWeapon(id) {
   const item = ALL_WEAPONS.find((i) => i.id === id);
@@ -1088,7 +1106,7 @@ function buy(item) {
 function applyGear() {
   if (!core) return;
   core.sprintMult = 1 + (owned('boots') ? 0.25 : 0);
-  core.staminaRegenMult = (owned('stims') ? 2 : 1) * (state.character === 'tasha' && state.inTruth ? 2 : 1);
+  core.staminaRegenMult = (owned('stims') ? 2 : 1) * (state.character === 'tasha' && state.inTruth ? 2 : 1) * (chapter && chapter.turned ? CHAP.MOON.regen : 1);
   const winch = save.armory.owned.includes('grapple_winch_mk2');
   core.grappleRange = winch ? 68 : (CHAR_SPECS[state.character].grappleRange || 42); core.grappleWinch = winch ? 18 : 11;
 }
@@ -1201,7 +1219,7 @@ function startRun(mode = 'runner') {
     tunerTarget: Math.round((88.5 + Math.random() * 19) * 10) / 10, tunerFreq: 88.0, shieldUsed: false, coolantActive: false, firing: false,
     mode, huntLeft: 15 * 60, huntSouls: 0, dashCd: 0,
   });
-  clip.reset(); nightmare?.reset(); core.baseJump = core.jumpImpulse;
+  clip.reset(); nightmare?.reset(); chapter?.reset(); if (wolfGun) { save.armory.equipped ||= wolfGun; wolfGun = null; } core.baseJump = core.jumpImpulse;
   state.health = 100; state.downed = false; state.lastHurt = -99; state.foodUsed = {}; combat?.reset();
   tactical?.reset(mode === 'runner' ? save.tactical : []); police?.reset(); state.busted = false; state.copsSeeYou = false; combatStats.kills = 0; state.cooking = false; state.bladeBoost = 0; state.fireEdge = false; armory.adsHeld = false;
   $('combat-hud').hidden = mode !== 'runner'; $('killfeed').textContent = '';
@@ -1237,7 +1255,7 @@ function startRun(mode = 'runner') {
 function resetToIntro() {
   window.speechSynthesis?.cancel();
   if (atlas.truthAve.open) closeTruthAve();
-  resetPods(); resetSentinels(); nightmare?.reset();
+  resetPods(); resetSentinels(); nightmare?.reset(); chapter?.reset();
   decoyPickups.forEach((d) => { d.taken = false; d.mesh.visible = true; });
   rivals.forEach((r) => scene.remove(r.mesh)); rivals.length = 0;
   howard.mesh.visible = false; howard.active = false;
@@ -1296,6 +1314,7 @@ function nearTask(t, i, pose) {
 }
 
 function updateTasks(dt, pose) {
+  if (chapter && chapter.pocket) return; // the tower and the train run their own prompts
   const t = TASKS[state.taskIndex];
   const prompt = $('prompt'), prog = $('progress');
   prompt.hidden = true; prog.hidden = true;
@@ -1304,6 +1323,7 @@ function updateTasks(dt, pose) {
   const { inside } = nearTask(t, state.taskIndex, pose);
   const interact = !!keys.KeyE || touchInput.interact;
   const need = holdTime(t);
+  if (chapter && chapter.task(t, dt, pose, inside)) return;
   if (t.tuner) {
     $('tuner').hidden = !(inside && state.tunerOpen);
     if (inside && !state.tunerOpen) { prompt.hidden = false; prompt.textContent = 'PRESS [E] — OPEN THE 18TH & VINE TRANSCEIVER'; if (interact) openTuner(); }
@@ -1369,15 +1389,15 @@ async function completeTask() {
   const i = state.taskIndex, t = TASKS[i];
   state.progress = 0; state.invariants = 0;
   save.afk += t.reward; state.earned += t.reward; persist();
-  const m = podMeshes[i]; m.material.color.setHex(0x22c55e); m.material.emissive.setHex(0x16a34a);
+  const m = podMeshes[i]; if (!chapter) { m.material.color.setHex(0x22c55e); m.material.emissive.setHex(0x16a34a); }
   audio.chord(520 + i * 40);
   if (t.fragment) state.fragments = Math.max(state.fragments, t.fragment);
   logEvent('TASK_DONE', { task: t.id });
   net.event('task', t.id);
   howard.kelvin = t.k; nightmare?.lycan.gain(LDN.LYCAN.stage);
-  state.taskIndex++;
+  state.taskIndex++; chapter?.taskDone(t.id);
   if (t.id === 1) audio.speak(SCENE_SCRIPTS.broadcast);
-  if (t.id === 2) awakenHoward();
+  if (t.id === 2 && !chapter) awakenHoward(); // London wakes him a stage earlier
   if (t.id === 3) { // signal bounce scrambles Howard's first proximity lock
     core.soulTetherIntegrity = 100;
     if (howard.active) { placeHowardAt(140); howard.stun = 2.5; }
@@ -1399,7 +1419,7 @@ async function completeTask() {
     state.manifest = await sha256Hex(JSON.stringify({ runner: state.character, log: state.log, chain: core.stateChainHash }));
     logEvent('MANIFEST_SEALED', { sha256: state.manifest });
     const walls = atlas.openTruthAve(); walls.forEach((c) => core.addCollider(c));
-    state.truthOpen = true; podMeshes[8].visible = true;
+    state.truthOpen = true; podMeshes[8].visible = true; chapter?.solids();
     core.soulTetherIntegrity = 100; audio.shatter(); flash(0.6); // 43/43 shatters the tether
     singularity.intensity = 0;
     audio.speak(SCENE_SCRIPTS.truthOpen);
@@ -1428,7 +1448,8 @@ function awakenHoward() {
   placeHowardAt(120);
   $('entity-alert').hidden = false; howard.alertUntil = state.runTime + 8;
   flash(0.35);
-  setTimeout(() => audio.speak(TAUNTS['INDEPENDENCE AVE'][1]), 4500);
+  if (chapter) { state.lastTaunt = state.runTime; setTimeout(() => { if (running()) audio.speak("There you are, wolf. I could smell Kansas\u00a0City on you from Waterloo. Run. I like it when they run."); }, 15000); }
+  else setTimeout(() => audio.speak(TAUNTS['INDEPENDENCE AVE'][1]), 4500);
   logEvent('HOWARD_AWAKE');
   net.event('awake');
 }
@@ -1504,6 +1525,7 @@ function updateHoward(dt, pose) {
   if (state.inTruth) speed = 8.0;
   if (howard.divert) speed = 9.0;
   if (dist > 70 && !howard.divert) speed *= 1.5;                   // phases through blocks to close the gap
+  if (chapter) speed *= (nightmare.lycan.on ? CHAP.MOON.howard : 1) * (chapter.heard > 0 ? 1.15 : 1); // the wolf is worth chasing, and he heard that howl
   speed *= diff(settings).howard;                                   // Recruit 0.8× · Runner 1× · Killa 1.15×
   // Fold ahead of the runner when far behind.
   howard.phaseCd -= dt;
@@ -1787,6 +1809,7 @@ function drawMinimap(pose) {
   c.fillStyle = '#38e8ff'; c.beginPath(); c.moveTo(R, R - 8); c.lineTo(R - 5, R + 6); c.lineTo(R + 5, R + 6); c.closePath(); c.fill();
 }
 function currentTarget() {
+  const inside = chapter && chapter.target(); if (inside) return inside;
   if (state.truthTraversed) return atlas.homeDoorPos;
   if (state.taskIndex >= 9) return { x: atlas.truthAve.x, z: atlas.truthAve.northZ };
   const p = wpPos(state.taskIndex); return { x: p.x, z: p.z };
@@ -1798,7 +1821,7 @@ function updateCompass(pose) {
   const bearing = Math.atan2(dx, -dz);                     // world bearing, 0 = north (-z)
   const rel = bearing + yaw;
   $('compass-arrow').style.transform = `rotate(${rel}rad)`;
-  const label = state.truthTraversed ? 'HOME DOOR' : state.taskIndex >= 9 ? 'TRUTH AVE EXIT' : `TASK ${state.taskIndex + 1}`;
+  const label = t.label ? t.label : state.truthTraversed ? 'HOME DOOR' : state.taskIndex >= 9 ? 'TRUTH AVE EXIT' : `TASK ${state.taskIndex + 1}`;
   $('compass-text').textContent = `${label} · ${d.toFixed(0)} m ${DIRS[(Math.round(((bearing + Math.PI * 2) % (Math.PI * 2)) / (Math.PI / 4))) % 8]}`;
 }
 let flashTimer = 0;
@@ -1845,6 +1868,7 @@ function animate() {
   if (state.phase === 'replay' && clipPlayer) { clipPlayer.step(dt); return; }
   podMeshes.forEach((m, i) => { m.rotation.y += dt * (i === 8 ? 3.5 : 1.5); });
   if (transit && !(state.phase === 'running' && state.paused)) transit.update(dt);
+  if (chapter && !(state.phase === 'running' && state.paused)) chapter.idle(dt);
   // PROSPECT: a street job from the warehouse on Prospect Ave (Kansas City only)
   if (CITY.id === 'kc' && state.phase === 'running' && core && state.mode !== 'howard') {
     if (prospectJob === null) prospectJob = new ProspectMission({ scene, atlas, save, persist, toast, caption: (text, ms) => audio.caption(text, ms), police: () => police });
@@ -1856,7 +1880,7 @@ function animate() {
     const threat = state.mode === 'howard' && live ? { x: core.x, z: core.z } : combat && combat.gunfireNear() && live ? { x: core.x, z: core.z } : (vehicles && vehicles.driving && Math.abs(vehicles.driving.v) > 6) ? { x: vehicles.driving.x, z: vehicles.driving.z } : howard.active ? { x: howard.x, z: howard.z } : null;
     const near = traffic.update(dt, px, pz, threat);
     if (live) core.dynamic = (transit ? transit.colliders.concat(near) : near).concat(vehicles ? vehicles.colliders() : [], tactical ? tactical.colliders : [], police ? police.colliders() : []);
-    if (vehicles && vehicles.driving && state.phase === 'running') radio.updateInCar(dt, Math.abs(vehicles.driving.v), audio.muted || state.paused || radio.mutedInCar);
+    if (vehicles && vehicles.driving && vehicles.driving.kind !== 'horse' && state.phase === 'running') radio.updateInCar(dt, Math.abs(vehicles.driving.v), audio.muted || state.paused || radio.mutedInCar);
     else radio.update(dt, traffic.nearestRadio(px, pz), audio.muted || state.paused || state.phase !== 'running');
     $('car-radio').classList.toggle('on', radio.visible);
     $('car-radio').classList.toggle('tap', radio.blocked && radio.on);
@@ -1890,18 +1914,21 @@ function animate() {
       if (vehicles.stall > 0 && !state.stallNoted) { state.stallNoted = true; audio.caption("HOWARD'S 11500K FIELD KILLED YOUR ENGINE — get out and run (V).", 3500); }
       if (vehicles.stall <= 0) state.stallNoted = false;
       core.setPosition(driving.x, driving.z);
-      state.carHud = v8.update(dt, state.runTime, driving.phys, vehicles.stall > 0, audio.muted || state.paused);
+      if (driving.kind === 'horse') { chapter.hooves(driving); const s = Math.abs(driving.v); state.carHud = { horse: true, mph: Math.round(s * 2.237), pace: s > 9 ? 'GALLOP' : s > 4 ? 'TROT' : s > 0.4 ? 'WALK' : 'STANDING · [V] GET DOWN' }; }
+      else state.carHud = v8.update(dt, state.runTime, driving.phys, vehicles.stall > 0, audio.muted || state.paused);
       // Ezmerelda: route to the current task, watch the police
-      ez.show(true);
+      ez.show(driving.kind !== 'horse');
       if (state.mode !== 'howard' && waypoints[state.taskIndex]) { const w = wpPos(state.taskIndex), tk = TASKS[Math.min(state.taskIndex, 8)]; ez.route({ x: w.x, z: w.z, label: cityText(tk.zone).toLowerCase().replace(/\b([a-z])/g, (m) => m.toUpperCase()) }); }
       ez.city({ dt, x: driving.x, z: driving.z, heading: driving.yaw, speed: Math.abs(driving.v || 0), street: streetAt, police: police ? police.units.map((u) => ({ x: u.x, z: u.z })) : [], heat: police ? police.stars : 0, howardNear: vehicles.stall > 0, crashed: (state.lastImpactShown || 0) > 0 });
     } else ez.show(false);
     core.health = state.health; core.skip(raw - dt);
+    if (chapter && state.mode !== 'howard') { $('prompt').hidden = true; $('progress').hidden = true; chapter.frame(dt); if (chapter.pocket) howard.stun = Math.max(howard.stun, 0.6); }
+    const pocket = !!(chapter && chapter.pocket), paced = pocket && chapter.speed(core, sprintHeld() && core.stamina > 2 && forward > 0.1); if (pocket) { core.speedBuff = paced; core.jumpImpulse = core.baseJump; }
     const tel = driving ? core.getHyperTelemetry() : core.step(dt, {
       forward, right,
-      sprint: !!(keys.ShiftLeft || keys.ShiftRight) || touchInput.sprint,
+      sprint: sprintHeld(),
       jumpPressed: jumpEdge, jumpHeld: !!keys.Space,
-      crouch: !!(keys.KeyC || keys.ControlLeft), slide: false, grappleHeld: grappleMouse || !!keys.KeyQ || touchInput.grapple,
+      crouch: !!(keys.KeyC || keys.ControlLeft), slide: false, grappleHeld: !pocket && (grappleMouse || !!keys.KeyQ || touchInput.grapple),
     }, pursuer());
     jumpEdge = false;
     const pose = tel.pose;
@@ -1918,6 +1945,7 @@ function animate() {
       const f = 70 + Math.min(14, Math.abs(driving.v) * 0.4); if (Math.abs(camera.fov - f) > 0.05) { camera.fov += (f - camera.fov) * Math.min(1, dt * 4); camera.updateProjectionMatrix(); }
     } else {
       camera.position.set(pose.x, pose.y - state.stumble, pose.z);
+      if (chapter) { chapter.body(dt, pose, tel.biometrics.speedMps > 9 && !driving); if (chapter.shake > 0) { camera.position.x += (Math.random() - 0.5) * 0.16 * chapter.shake; camera.position.y += (Math.random() - 0.5) * 0.12 * chapter.shake; } }
       camera.rotation.set(pose.pitch - state.stumble * 0.5, pose.yaw, pose.roll);
       // ADS zoom: blend the runner FOV toward the optic's zoom
       const zf = armory.stats ? armory.stats.zoomFov : 62, tf = pose.fov + (nightmare && nightmare.lycan.on && !reducedMotion ? LDN.LYCAN.fov : 0) + (zf - pose.fov) * armory.ads;
@@ -1939,14 +1967,14 @@ function animate() {
     }
     updateHoward(dt, pose);
     if (state.phase !== 'running') { draw(); return; }
-    updateSentinels(dt); updateRivals(dt); updateDecoyPickups(dt);
+    if (!pocket) updateSentinels(dt); updateRivals(dt); updateDecoyPickups(dt);
     if (driving) {
       $('prompt').hidden = true; $('progress').hidden = true;
       const t = TASKS[state.taskIndex];
-      if (t && Math.hypot(core.x - wpPos(state.taskIndex).x, core.z - wpPos(state.taskIndex).z) < 25) { $('prompt').hidden = false; $('prompt').textContent = 'GET OUT [V] — TASKS ARE DONE ON FOOT'; }
+      if (t && Math.hypot(core.x - wpPos(state.taskIndex).x, core.z - wpPos(state.taskIndex).z) < 25) { $('prompt').hidden = false; $('prompt').textContent = driving.kind === 'horse' ? 'GET DOWN [V] — THIS PART IS ON FOOT' : 'GET OUT [V] — TASKS ARE DONE ON FOOT'; }
     } else updateTasks(dt, pose);
     if (nightmare) { updateNightmare(dt, !!driving); if (state.phase !== 'running') { draw(); return; } }
-    updateTruthAve(dt, pose);
+    if (chapter && chapter.pocket) state.truthEnteredAt += dt; else updateTruthAve(dt, pose); // the wave waits while you climb
     if (state.phase !== 'running') { draw(); return; }
     {
       const scoped = !driving && armory.ads > 0.75 && armory.stats && armory.stats.scope;
@@ -1968,7 +1996,7 @@ function animate() {
     // Street combat: Syndicate crews, pickups, health
     if (combat) {
       const cr = combat.update(dt, { px: core.x, py: pose.y, pz: core.z, yaw: driving ? driving.yaw + Math.PI : yaw, speed: tel.biometrics.speedMps + (driving ? Math.abs(driving.v) : 0), inCar: !!driving,
-        los: crewLOS, blocked: streetBlocked, active: state.mode === 'runner' && (howard.active || state.taskIndex >= 2), safe: Math.hypot(core.x - wpPos(0).x, core.z - wpPos(0).z) < 60 || state.inTruth || !!(nightmare && nightmare.run.active) });
+        los: crewLOS, blocked: streetBlocked, active: state.mode === 'runner' && (howard.active || state.taskIndex >= 2), safe: Math.hypot(core.x - wpPos(0).x, core.z - wpPos(0).z) < 60 || state.inTruth || pocket || !!(nightmare && nightmare.run.active) });
       for (const hh of cr.hits) hurt((driving ? hh.damage * 0.5 : hh.damage) * diff(settings).dmg, hh.from);
       if (cr.wave) for (const c of combat.crew) if (!c.diffScaled) { c.diffScaled = true; combat.setHp(c, Math.round(c.hp * diff(settings).hp), Math.round(c.maxHp * diff(settings).hp)); }
       if (cr.wave) audio.caption(`SYNDICATE WAVE ${combat.wave}: ${cr.wave.length} shooters on the block — ${[...new Set(cr.wave)].map((k) => ({ enforcer: 'Enforcers', breacher: 'Shock Breachers', marksman: 'a Marksman', juggernaut: 'an Aegis Juggernaut' })[k]).join(', ')}. Find cover.`, 4500);
@@ -2017,7 +2045,7 @@ function animate() {
     // KCPD: wanted level, cruisers, officers, tasers, busts
     if (police && state.mode === 'runner') {
       const pr = police.update(dt, { px: core.x, pz: core.z, yaw, speed: tel.biometrics.speedMps, inCar: !!driving, carSpeed: driving ? Math.abs(driving.v) : 0,
-        blocked: streetBlocked, los: hasLineOfSight, hidden: state.inTruth || !!(nightmare && nightmare.run.active), safe: Math.hypot(core.x - wpPos(0).x, core.z - wpPos(0).z) < 60 });
+        blocked: streetBlocked, los: hasLineOfSight, hidden: state.inTruth || !!(nightmare && nightmare.run.active) || !!(chapter && chapter.hidden), safe: Math.hypot(core.x - wpPos(0).x, core.z - wpPos(0).z) < 60 });
       state.copsSeeYou = pr.seen;
       if (pr.raised) { toast(`WANTED ${'★'.repeat(police.stars)}${'☆'.repeat(5 - police.stars)} — ${police.lastCrime}. Break line of sight to lose them; officers can't be shot.`); audio.playTone(880, 0.12, 'square', 0.06); }
       if (pr.tased) { flash(0.5); audio.caption('TASED — you can barely move. Get away from the officers!', 1800); }
@@ -2058,7 +2086,7 @@ function animate() {
     const tgt = currentTarget();
     if (tgt) {
       const bd = Math.hypot(pose.x - tgt.x, pose.z - tgt.z);
-      beam.visible = bd > 10; beam.position.set(tgt.x, 70, tgt.z);
+      beam.visible = bd > 10 && !pocket; beam.position.set(tgt.x, 70, tgt.z);
       beam.material.opacity = Math.min(0.22, (bd - 10) / 60 * 0.22);
       const rgb = blackbodyRGB(TASKS[Math.min(state.taskIndex, 8)].k); beam.material.color.setRGB(rgb.r, rgb.g, rgb.b);
     }
@@ -2121,6 +2149,7 @@ function animate() {
     drawMinimap(pose);
   }
   if (state.phase !== 'running') uvAmt = 0;
+  if (chapter) scene.fog.density = (state.fogBase || 0.0052) * (state.phase === 'running' ? chapter.fog : 1);
   scene.fog.color.copy(cityLook.frame(camera, uvAmt));
   if (kcSkyline) kcSkyline.tick(camera, scene.fog.color, 1 - WINDOW_LIGHTS.value * 0.8);
   if (stlSet) stlSet.tick(camera, scene.fog.color, WINDOW_LIGHTS.value);
@@ -2138,15 +2167,17 @@ window.addEventListener('resize', () => {
    ========================================================================== */
 /** Light the city for the real sun over Kansas City right now: night, golden hour or day. */
 function applyLight(force, date = window.__bbTime ? new Date(window.__bbTime) : new Date()) {
+  if (CHAP && !window.__bbTime) date = new Date(new Date().setUTCHours(23, 30, 0, 0)); // London's story is one night under a full moon
   const phase = cityLook.updateSun(date, force), rain = cityLook.raining;
   const day = cityLook.uniforms.uDay.value, gold = cityLook.uniforms.uGold.value;
   hemi.intensity = 0.55 + 0.55 * day + 0.25 * gold;
+  if (CHAP) hemi.intensity *= 1.6; // moonlit, not blacked out
   hemi.color.setRGB(0.54 + 0.1 * day, 0.7, 0.97); hemi.groundColor.setRGB(0.23 + 0.06 * gold, 0.2, 0.17);
-  moon.intensity = phase === 'night' ? 0.55 : 0;
+  if (!chapter) moon.intensity = phase === 'night' ? 0.55 : 0;
   WINDOW_LIGHTS.value = phase === 'night' ? 1 : phase === 'golden' ? 0.55 : 0.12;
   renderer.toneMappingExposure = phase === 'day' ? 1.0 : 1.1;
   scene.fog.density = (phase === 'day' ? 0.0032 : phase === 'golden' ? 0.0036 : 0.0052) * (rain ? 1.5 : 1);
-  lantern.intensity = phase === 'night' ? 2.2 : 0.6;
+  state.fogBase = scene.fog.density; lantern.intensity = phase === 'night' ? 2.2 : 0.6;
   state.lightPhase = phase;
   const hw = $('hud-weather'); if (hw && hw.dataset.base) hw.textContent = `${hw.dataset.base} · ${phase.toUpperCase()} (KC SUN)`;
 }
@@ -2195,6 +2226,14 @@ async function boot() {
     } catch { composer = null; }
   }
   buildPods(); buildDecoys(); buildSentinels(); buildLineup();
+  if (CHAP) {
+    chapter = new CHAP.LondonChapter({
+      state, audio, save, persist, howard, toast, flash, lycan: nightmare.lycan, claws: nightmare.claws, still: reducedMotion, moonlight: moon, core: () => core, police: () => police, vehicles: () => vehicles, traffic: () => traffic,
+      shape: wolfShape, applyGear, complete: completeTask, mountUp: mountHorse, wakeHoward: awakenHoward, howardAt: (d) => { if (howard.active) placeHowardAt(d); }, need: holdTime, touch: () => touchInput.active,
+      hold: () => !!keys.KeyE || touchInput.interact, crouching: () => !!(keys.KeyC || keys.ControlLeft), nightmareOpen: () => !!nightmare.run.active, nearTask: () => { const t = TASKS[state.taskIndex]; return !!t && nearTask(t, state.taskIndex, { x: core.x, z: core.z, feetY: core.y - EYE }).inside; },
+      prompt: (t) => { $('prompt').hidden = false; $('prompt').textContent = t; }, progress: showProgress, setYaw: (y) => { yaw = y; pitch = 0; }, setWave: (z) => { state.truthEnteredAt = state.runTime - 3 - (atlas.truthAve.southZ - z) / 6; },
+    }, { scene, camera, atlas, set: stlSet, pods: podMeshes, wp: waypoints });
+  }
   transit = new TransitSystem(scene);
   traffic = new CityTraffic(scene, atlas.roadSegments, { low: LOW, audio });
   combat = new StreetCombat(scene, { audio, low: LOW });
@@ -2231,4 +2270,4 @@ boot().catch((err) => {
 });
 
 // Exposed for tests and the console.
-window.TruthAve = { city: CITY.id, get nightmare() { return nightmare; }, shiftWolf, howl, ezDJ, arrival, hitTheHighway, currentRide, get atlas() { return atlas; }, get stl() { return stlSet; }, get skyline() { return kcSkyline; }, get storefronts() { return storefronts; }, look(y, p) { yaw = y; pitch = p; }, get police() { return police; }, wpPos, hasLineOfSight, findItem, buyTactical, openGunsmith, closeGunsmith, streetBlocked, onCrewDown, useTactical, get tactical() { return tactical; }, get combat() { return combat; }, get vehicles() { return vehicles; }, hurt, toggleCar, addAmmo, get traffic() { return traffic; }, radio, cityLook, applyLight, get composer() { return composer; }, state, howard, clip, rivals, sentinels, get transit() { return transit; }, get clipPlayer() { return clipPlayer; }, TASKS, STORE_CATALOG, armory, net, AXIOM_ARMORY_CATALOG, buyArmory, equipWeapon, throwThumper, useCloak, get core() { return core; }, atlas, scene, camera, save, completeTask, triggerEnding, startRun, resetToIntro, renderer };
+window.TruthAve = { city: CITY.id, get chapter() { return chapter; }, completeTask, get nightmare() { return nightmare; }, shiftWolf, howl, ezDJ, arrival, hitTheHighway, currentRide, get atlas() { return atlas; }, get stl() { return stlSet; }, get skyline() { return kcSkyline; }, get storefronts() { return storefronts; }, look(y, p) { yaw = y; pitch = p; }, get police() { return police; }, wpPos, hasLineOfSight, findItem, buyTactical, openGunsmith, closeGunsmith, streetBlocked, onCrewDown, useTactical, get tactical() { return tactical; }, get combat() { return combat; }, get vehicles() { return vehicles; }, hurt, toggleCar, addAmmo, get traffic() { return traffic; }, radio, cityLook, applyLight, get composer() { return composer; }, state, howard, clip, rivals, sentinels, get transit() { return transit; }, get clipPlayer() { return clipPlayer; }, TASKS, STORE_CATALOG, armory, net, AXIOM_ARMORY_CATALOG, buyArmory, equipWeapon, throwThumper, useCloak, get core() { return core; }, atlas, scene, camera, save, completeTask, triggerEnding, startRun, resetToIntro, renderer };

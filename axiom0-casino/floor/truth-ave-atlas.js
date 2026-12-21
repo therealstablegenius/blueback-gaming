@@ -435,9 +435,9 @@ export class KCMOStreetAtlasEngine {
     const bbox = CITY.osmBbox;
     const query = `[out:json][timeout:20][bbox:${bbox}];(way["building"];way["highway"~"residential|secondary|tertiary|primary|unclassified"];);out body;>;out skel qt;`;
     // Main Overpass server, then a public mirror, before the offline grid.
-    let data, lastErr;
+    let data, lastErr; const t0 = Date.now(), budget = CITY.mapBudgetMs || Infinity; // London: playable inside 15 s on a phone, live map or not
     for (const host of OVERPASS_HOSTS) {
-      const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 12000);
+      const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), Math.max(1, Math.min(12000, budget / 1.6, budget - (Date.now() - t0))));
       try {
         const res = await fetch(host, { method: 'POST', body: 'data=' + encodeURIComponent(query), headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, signal: ctl.signal });
         if (!res.ok) throw new Error('Overpass HTTP ' + res.status);

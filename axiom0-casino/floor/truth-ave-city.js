@@ -433,7 +433,7 @@ const JC = makeCity({
 // London: the Kansas City Werewolf's first city outside Missouri. Westminster to the Tower of London.
 // Traffic drives on the left. Stage facts are real; buildings stream from OpenStreetMap when online.
 const LDN = makeCity({
-  id: 'ldn', name: 'London', short: 'LDN', grid: 'LONDON GRID', police: 'MET POLICE', title: 'KANSAS\u00a0CITY WEREWOLF IN LONDON', game: 'Kansas\u00a0City Werewolf in London', bus: 'LONDON BUS', leftHand: true, werewolf: true,
+  id: 'ldn', name: 'London', short: 'LDN', grid: 'LONDON GRID', police: 'MET POLICE', title: 'KANSAS\u00a0CITY WEREWOLF IN LONDON', game: 'Kansas\u00a0City Werewolf in London', bus: 'LONDON BUS', leftHand: true, werewolf: true, mapBudgetMs: 9000,
   radio: overseasLinks(), // Howard's overseas mix (bb-music.js): every London and overseas game plays it
   anchor: Object.freeze({ lat: 51.5074, lon: -0.1278, alt: 20.0 }), // Charing Cross
   landmarks: [
@@ -466,21 +466,21 @@ const LDN = makeCity({
   offline: [51.4990, -0.1295, 51.5140, -0.0730],
   labels: { home: 'SAFE HOUSE · COVENT GARDEN', marquee: 'THE STRAND · THEATRELAND', bodega: 'OFF-LICENCE · SHUT', spire: 'TOWER BRIDGE' },
   tasks: [
-    { zone: 'COVENT GARDEN', title: '1. Wake the Wolf in the Covent Garden Safe House' },
-    { zone: 'HORSE GUARDS', title: "2. Steal a Guard's Horse at Horse Guards" },
-    { zone: 'SOUTH BANK', title: '3. Signal the Pack from the London Eye' },
-    { zone: 'SOMERSET HOUSE', title: '4. Cool the Fever in the Somerset House Fountains' },
-    { zone: 'ALDWYCH', title: '5. Match the Old World Service Frequency at Bush House' },
-    { zone: 'THE TOWER', title: '6. Slip Past the Beefeaters at the Tower of London' },
-    { zone: 'TOWER BRIDGE', title: '7. Hold Tower Bridge Until the Moon Breaks Through' },
-    { zone: 'THE FOLD', title: '8. Open the Fold on Parliament Street' },
-    { zone: 'BIG BEN', title: '9. CURSE BREAKER: Climb Elizabeth Tower and Ring Big Ben' },
+    { zone: 'COVENT GARDEN', kelvin: 'RISING', title: '1. Wake the Wolf in the Covent Garden Safe House' },
+    { zone: 'HORSE GUARDS', kelvin: 'OVER THE ROOFTOPS', title: "2. Steal a Guard's Horse at Horse Guards" },
+    { zone: 'SOUTH BANK', kelvin: 'ON THE RIVER', title: '3. Signal the Pack from the London Eye' },
+    { zone: 'SOMERSET HOUSE', kelvin: 'BURNING', title: '4. Cool the Fever in the Somerset House Fountains' },
+    { zone: 'ALDWYCH', kelvin: 'SHE HAS YOU', title: '5. Match the Old World Service Frequency at Bush House' },
+    { zone: 'THE TOWER', kelvin: 'BEHIND CLOUD', title: '6. Slip Past the Beefeaters at the Tower of London' },
+    { zone: 'TOWER BRIDGE', kelvin: 'BREAKING THROUGH', title: '7. Hold Tower Bridge Until the Moon Breaks Through' },
+    { zone: 'THE FOLD', kelvin: 'FULL', title: '8. Open the Fold on Parliament Street' },
+    { zone: 'BIG BEN', kelvin: 'WAITING FOR THE BELL', title: '9. CURSE BREAKER: Climb Elizabeth Tower and Ring Big Ben' },
   ],
   story: {
     title: 'KANSAS\u00a0CITY WEREWOLF IN LONDON',
-    intro: 'You were bitten on Truth Ave and you ran. Kansas City to Heathrow, the moon behind you the whole way. Tonight it rises full over the Thames and the Kansas City werewolf wakes up in a Covent Garden safe house with no passport, no pack and no good jacket. Something else came through with the moon. London has folded: Soho has slid into Covent Garden, Piccadilly hangs over Trafalgar Square, and Camden Lock has turned up on Aldwych without planning permission. Howard, the Oracle, followed you across the ocean. He says the curse breaks for one sound only: Big Ben, rung by your own hands. Eight stages carry you across London. The ninth is the bell. On the way wait nine nightmares, and the last one has your face. Mind the gap.',
+    intro: 'You were bitten on Truth Ave and you ran. Kansas City to Heathrow, the moon behind you the whole way. Tonight it rises full over the Thames and the Kansas City werewolf wakes up in a Covent Garden safe house with no passport, no pack and no good jacket. Something else came through with the moon. London has folded: Soho has slid into Covent Garden, Piccadilly hangs over Trafalgar Square, and Camden Lock has turned up on Aldwych without planning permission. Howard, the Oracle, followed you across the ocean. His ledger is where London\u2019s curses are written down, every one since the Normans. The bell is the one eraser it can\u2019t overrule: Big Ben, rung by your own hands. Eight stages carry you across London. The ninth is the bell. On the way wait nine nightmares, and the last one has your face. Mind the gap.',
     scripts: {
-      intro: "Good evening, wolf. You ran a long way from Truth Ave to end up on my side of the river. London has kept its ledgers since the Normans, and tonight yours opens at Covent Garden. Eight stages across the city. The ninth is the bell in Elizabeth Tower. Ring it and the curse breaks. One warning. The city has folded, and the violet lights are nightmares. Walk in and you may come out with something useful. Press F when the moon gets too loud.",
+      intro: "Good evening, wolf. You ran a long way from Truth Ave to end up on my side of the river. London has kept its ledgers since the Normans, and tonight yours opens at Covent Garden. Eight stages across the city. The ninth is the bell in Elizabeth Tower. Every curse in London is written in this ledger, wolf, and that bell is the only eraser I cannot overrule. One warning. The city has folded, and the violet lights are nightmares. Walk in and you may come out with something useful. Let the wolf out when the moon gets too loud.",
       broadcast: "Hear the river, wolf? Two thousand years of London have gone down the Thames. Keep to the left, mind the Met, and run for the stages. The fog is coming up from the water, and so am I. If a pub smells of wet wool and ozone, don't sit down.",
       truthOpen: "The fold is open on Parliament Street. There's a diner in there, and somebody in the back booth who knows you. Cross now and walk out a man — or climb the tower and ring the bell, and walk out free.",
       soulSevered: "The Great Bell rang thirteen and a half tonnes of bronze across Westminster. The curse is broken, wolf. Step through.",
@@ -526,7 +526,14 @@ const LDN = makeCity({
     [/18TH (&|&amp;) VINE/g, 'COVENT GARDEN'], [/18th (&|&amp;) Vine/g, 'Covent Garden'],
     [/PROSPECT AVE(NUE)?/g, 'CANNON ST'], [/Prospect Ave(nue)?/g, 'Cannon Street'], [/PROSPECT/g, 'CANNON ST'], [/Prospect/g, 'Cannon Street'],
     [/TRUMAN( RD)?/g, 'SOUTHWARK ST'], [/Truman( Rd)?/g, 'Southwark Street'], [/Northeast/g, 'Covent Garden'], [/NORTHEAST/g, 'COVENT GARDEN'],
-    [/SYNDICATE/g, 'SILVER HUNTERS'], [/Syndicate/g, 'Silver Hunter'], [/\bF Decoy beacon/g, 'F TURN INTO THE WOLF | G HOWL (as the wolf) | , Decoy beacon'], [/\bRunner\b/g, 'wolf'], [/\bKC\b/g, 'LDN'],
+    [/SYNDICATE/g, 'SILVER HUNTERS'], [/Syndicate/g, 'Silver Hunter'], [/\bF Decoy beacon/g, 'F TURN INTO THE WOLF | H HOWL (costs stamina, drops a star, Howard hears) | , Decoy beacon'], [/\bH Medkit/g, '. Medkit'], [/MEDKITS (\d+) \[H\]/g, 'MEDKITS $1 [.]'], [/press H when/g, 'press . when'], [/\bRunner\b/g, 'wolf'], [/\bKC\b/g, 'LDN'],
+    // One mythology on the surface: a moon, a ledger of curses and a bell. No reactors, hashes or singularities.
+    [/^REACTOR: $/g, 'MOON: '], [/9-SEQUENCE EXTRACTION PROTOCOL/g, 'NINE STAGES TO THE BELL'], [/HASH FRAGMENTS: /g, 'MOONSTONES: '], [/AXIOM HYPER-ENGINE \/\/ Q64\.64 · 240 Hz/g, 'THE WOLF IN LONDON'], [/BLUEBACK 3D ENGINE \/\/ UNIT 04 \/\/ Q32\.32 FIXED-POINT CORE/g, 'BLUEBACK GAMING · ONE NIGHT, NINE STAGES, ONE BELL'],
+    [/ENTITY_DETECTED: HOWARD \[CORE_ORACLE \/\/ UNBOUND\]/g, 'HOWARD IS IN LONDON'], [/SOUL_STATUS: UNSEALED — DO NOT ALLOW PROXIMITY LOCK/g, 'DO NOT LET HIM GET WITHIN ARM\u2019S REACH'], [/EXTRACTION_GATE: [A-Z ]+\[REQUIRES 3\/3 POD HASHES\]/g, 'THE WAY OUT: THE FOLD, THEN THE BELL'],
+    [/HOWARD SOUL-TETHER LOCK/g, 'HOWARD\u2019S HOLD'], [/RUNNER STAMINA/g, 'WOLF STAMINA'], [/SOUL-TETHER/g, 'HOLD'], [/[Ss]oul-tether/g, 'hold'], [/SOUL STATUS: /g, 'CURSE: '], [/TETHERED TO HOWARD/g, 'IN HOWARD\u2019S LEDGER'], [/SEVERED \(FREE\)/g, 'BROKEN'], [/^UNSEALED$/g, 'WRITTEN, NOT YET CALLED IN'],
+    [/PRESS \[E\] — PLUG \d\/3 HASH FRAGMENTS INTO THE MASTER RELAY POD/g, 'PRESS [E] — RAISE TOWER BRIDGE'], [/HOLD POSITION — 11500K SINGULARITY (\d+)s/g, 'HOLD THE BRIDGE — MOONLIGHT IN $1s'], [/BACK INSIDE THE RING! THE SINGULARITY HOLD IS PAUSED/g, 'BACK INSIDE THE RING! THE CLOUDS ARE CLOSING'], [/43\/43 INVARIANT VALIDATION/g, 'OPEN THE FOLD, FORTY-THREE LOCKS'],
+    [/Ledger Ransom/g, 'Curse Ransom'], [/Ledger ransom/g, 'Curse ransom'], [/11500K( singularity)?/gi, 'moonfire'], [/Task 9 \(Core Inversion\)/g, 'Stage 9 (ring the bell)'], [/hash-chain/g, 'curse'], [/HASH-CHAIN/g, 'CURSE'], [/soul-ledger/g, 'page in the ledger'], [/deterministic core/g, 'folded streets'], [/the Task 7 Singularity hold/g, 'the Tower Bridge hold'],
+    [/CORE COOLED: 6800K SPIN → 3200K\./g, 'THE FEVER BREAKS. For about a minute.'], [/SIGNAL BOUNCE: Howard's proximity lock scrambled\./g, 'THE PACK ANSWERS. Howard is running the wrong way.'], [/Long run to Whitehall fountain[^]*/g, 'Next, the Somerset House fountains. The horse is quicker than you are, for now.'],
   ],
   set: {
     kind: 'ldn',

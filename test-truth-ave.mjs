@@ -1372,13 +1372,76 @@ test('London: a guided raven catches a runner who jogs straight, and a late side
  assert.equal(rate(() => 0), 100); assert.ok(rate(() => 7.5) > 70, 'jogging straight is not safe'); assert.ok(rate((d, s) => { if (d < 3.6) s.go = 1; return s.go ? 13 * s.dir : 0; }) < 40, 'a sidestep is');
  assert.ok(readFileSync('deploy/build-casino.mjs', 'utf8').includes("'gnc-apn-guidance.js'"));
 });
-test('London: the wolf shifts, burns rage, howls and turns back; only London loads it', async () => {
- const { LycanForm, LYCAN } = await floor('london-nightmare-core.js'), w = new LycanForm();
- assert.equal(w.toggle(), 'low'); w.gain(50); assert.equal(w.howl(), false); assert.equal(w.toggle(), 'wolf'); assert.equal(w.howl(), true); assert.equal(w.rage, 75 - LYCAN.howlCost); assert.equal(w.howl(), false, 'one howl at a time');
+test('London: the wolf shifts, burns rage and turns back, and the moon can hold the form; only London loads it', async () => {
+ const { LycanForm } = await floor('london-nightmare-core.js'), w = new LycanForm();
+ assert.equal(w.toggle(), 'low'); w.gain(50); assert.equal(w.toggle(), 'wolf');
  let back = false; for (let i = 0; i < 1200 && !back; i++) back = w.update(1 / 60); assert.ok(back && !w.on && w.rage === 0); assert.equal(w.toggle(), 'low');
- const js = readFileSync('axiom0-casino/floor/truth-ave.js', 'utf8'); assert.match(js, /CITY\.werewolf \? await import\('\.\/london-nightmare\.js'\) : null/);
- assert.equal(Object.values(CITYMOD.CITIES).filter((c) => c.werewolf).length, 1); const b = readFileSync('deploy/build-casino.mjs', 'utf8'); for (const f of ['london-nightmare.js', 'london-nightmare-core.js']) assert.ok(b.includes(`'${f}'`), f);
+ w.moon = true; for (let i = 0; i < 6000; i++) assert.equal(w.update(1 / 60), false); assert.ok(w.on, 'the moon turns you and never runs out'); assert.equal(w.toggle(), 'moon'); w.reset(); assert.ok(!w.moon && !w.on);
+ const js = readFileSync('axiom0-casino/floor/truth-ave.js', 'utf8'); assert.match(js, /CITY\.werewolf \? await import\('\.\/london-nightmare\.js'\) : null/); assert.match(js, /CITY\.werewolf \? await import\('\.\/london-chapter\.js'\) : null/);
+ assert.equal(Object.values(CITYMOD.CITIES).filter((c) => c.werewolf).length, 1); const b = readFileSync('deploy/build-casino.mjs', 'utf8'); for (const f of ['london-nightmare.js', 'london-nightmare-core.js', 'london-chapter.js', 'london-chapter-core.js', 'london-streets.js']) assert.ok(b.includes(`'${f}'`), f);
 });
+
+test('London Cue 1: the moon rises stage by stage, turns you at the fifth, and only London feels it', async () => {
+ const L = await floor('london-chapter-core.js'); let last = -1, y = -1;
+ for (let s = 0; s <= 9; s++) { const m = L.moonMeter(s), d = L.moonDirection(m); assert.ok(m > last && d.y > y && Math.abs(Math.hypot(d.x, d.y, d.z) - 1) < 1e-9); last = m; y = d.y; } assert.equal(last, 1);
+ assert.equal(L.MOON.turnAt, 4); assert.deepEqual([L.MOON.regen, L.MOON.heat, L.MOON.tether, L.MOON.howard], [1.5, 2, 0.5, 1.1]);
+ const { LYCAN } = await floor('london-nightmare-core.js'); assert.equal(LYCAN.speed, 1.3, '+30% while turned');
+ const { PoliceSystem } = await floor('truth-ave-police.js'), p = new PoliceSystem({ add() {}, remove() {} }, { low: true }); p.crime(1); assert.equal(p.stars, 1, 'every other city unchanged'); p.reset(); p.heatMult = L.MOON.heat; p.crime(1); assert.equal(p.stars, 2); p.crime(5, 5); assert.equal(p.stars, 5);
+});
+
+test('London Cue 3: the stolen horse gallops at 14 m/s, stops, reverses, turns and sounds its hooves', async () => {
+ const { HorsePhys, HORSE } = await floor('london-chapter-core.js'), h = new HorsePhys(), run = (s) => { let n = 0; for (let i = 0; i < s * 60; i++) { h.step(1 / 60); n += h.hooves(); } return n; };
+ h.setPose(0, 0, 0); h.controls.throttle = 1; run(3); assert.ok(Math.abs(h.forwardSpeed - 14) < 0.01 && HORSE.gallop === 14); assert.ok(h.z > 25 && Math.abs(h.x) < 1e-6); assert.ok(run(1) >= 5, 'hoofbeats at the gallop');
+ h.controls.steer = 1; run(0.5); assert.ok(h.yaw > 0.4); h.controls.steer = 0; h.controls.throttle = 0; h.controls.brake = 1; run(1.5); assert.equal(h.forwardSpeed, 0); assert.equal(run(1), 0); h.bounce(1, 2); assert.deepEqual([h.x, h.z], [1, 2]);
+ const v = readFileSync('axiom0-casino/floor/truth-ave-vehicle.js', 'utf8'); assert.match(v, /howardDist < 15 && !car\.makePhys/, 'Howard cannot stall a horse');
+});
+
+test('London Cue 4: a player climbs all 334 steps on the real physics core, at any frame rate, and the bell breaks the curse', async () => {
+ const L = await floor('london-chapter-core.js'), times = [];
+ for (const [fps, sprint] of [[30, true], [60, true], [144, true], [60, false]]) {
+  const core = new C.AxiomHyperGeodesicCore({ sprintSpeed: 14.5 }), T = new L.TowerClimb(200, 700), dt = 1 / fps; core.indexWorldColliders(T.colliders); const s = T.start(); core.setPosition(s.x, s.z, 0); let t = 0, seen = new Set(), ledges = 0;
+  while (T.phase === 'climb' && t < 200) {
+   const land = T.steps[Math.min(333, Math.floor(T.k / 12) * 12 + 11)], aim = T.best >= 334 ? [200, 700] : T.k >= 324 ? [195.5, 700 + T.steps[333].z] : [200 + land.x, 700 + land.z];
+   core.yaw = Math.atan2(-(aim[0] - core.x), -(aim[1] - core.z)); const jump = T.steps[Math.min(333, T.k)].missing;
+   const o = T.update(dt, { x: core.x, z: core.z, feet: core.y - C.EYE, stamina: core.stamina }); for (const e of o.events) { if (e.t === 'step') seen.add(e.k); if (e.t === 'ledge') ledges++; } if (o.back) core.setPosition(o.back.x, o.back.z, o.back.y);
+   core.stamina = Math.max(0, core.stamina - o.cost); core.staminaRegenMult = 1.5 * o.regen; const go = sprint && core.stamina > 20; core.speedBuff = (go ? L.CLIMB.sprint / core.sprintSpeed : L.CLIMB.walk / core.walkSpeed) * o.speed;
+   core.step(dt, { forward: 1, right: 0, sprint: go, jumpPressed: jump, jumpHeld: jump }, null); t += dt;
+  }
+  assert.equal(T.phase, 'belfry', `${fps} fps`); assert.ok(core.y - C.EYE > 55, '334 steps of 16.5 cm'); assert.equal(ledges, 10); assert.ok(seen.size >= 320); times.push(t);
+ }
+ assert.ok(Math.max(...times.slice(0, 3)) - Math.min(...times.slice(0, 3)) < 3, 'same climb at 30, 60 and 144 fps'); assert.ok(times[0] > 60 && times[3] < 110, `about ninety seconds (${times.map((x) => x.toFixed(0))})`);
+ const T = new L.TowerClimb(0, 0); T.start(); T.k = T.best = T.check = 60; T.raise(60); const f = T.update(1 / 60, { x: 0, z: 0, feet: T.steps[59].y - 4, stamina: 50 }); assert.ok(f.back && f.back.y === T.steps[59].y, 'a fall puts you back on the last landing');
+ T.phase = 'belfry'; const ev = []; for (let i = 0; i < 60 * 14; i++) ev.push(...T.update(1 / 60, { x: 0, z: 1, feet: L.TOP, stamina: 50 }, true).events.map((e) => e.t)); assert.deepEqual(ev, ['toll', 'toll', 'toll', 'broken']);
+ T.reset(); assert.ok(T.colliders.every((c) => c.maxY <= 0.01), 'the tower is empty again for everyone else');
+});
+
+test('London Stage 6: the Beefeaters catch a wolf who strolls through the light, and a careful one gets past', async () => {
+ const { WarderPatrol } = await floor('london-chapter-core.js'), dt = 1 / 30, clone = (P) => Object.assign(new WarderPatrol(P.cx, P.cz), { men: P.men.map((m) => ({ ...m })), seen: P.seen, t: P.t });
+ let caught = 0, through = 0;
+ for (let k = 0; k < 12; k++) {
+  const P = new WarderPatrol(0, 0); for (let i = 0; i < k * 45; i++) P.update(dt, null);
+  { const Q = clone(P), m = Q.men[0]; for (let i = 0; i < 60; i++) if (Q.update(dt, { x: m.x + Math.sin(m.yaw) * 6, z: m.z + Math.cos(m.yaw) * 6 }) === 'halt') { caught++; break; } }
+  const p = { x: -56, z: 0 }, way = [[-30, 40], [0, 40], [34, 40], [53, 0]]; let w = 0, halts = 0, t = 0;
+  while (w < way.length && t < 120) {
+   const [gx, gz] = way[w]; if (Math.hypot(gx - p.x, gz - p.z) < 3) { w++; continue; } let best = null;
+   for (let a = 0; a <= 12; a++) { const v = a === 12 ? 0 : 7, dx = Math.sin(a / 12 * 2 * Math.PI) * v, dz = Math.cos(a / 12 * 2 * Math.PI) * v, Q = clone(P), q = { ...p }; let bad = 0; for (let i = 0; i < 24; i++) { q.x += dx * dt; q.z += dz * dt; Q.update(dt, q); bad = Math.max(bad, Q.seen); } if (Math.abs(q.x) > 58 || Math.abs(q.z) > 58 || (Math.abs(q.x) < 20 && Math.abs(q.z) < 18)) continue; const score = Math.hypot(gx - q.x, gz - q.z) + bad * 60; if (!best || score < best.score) best = { score, dx, dz }; }
+   for (let i = 0; i < 8; i++) { p.x += best.dx * dt; p.z += best.dz * dt; t += dt; if (P.update(dt, p) === 'halt') halts++; }
+  }
+  if (w === way.length && !halts) through++;
+ }
+ assert.equal(caught, 12); assert.ok(through >= 9, `${through}/12 careful runs got past unseen`);
+});
+
+test('London Cues 7–12: solid pillars, one train, one mythology, a curse record, a capped map and honest labels', async () => {
+ const L = await floor('london-chapter-core.js'), ldn = CITYMOD.CITIES.ldn, word = (s) => ldn.text.reduce((o, [re, to]) => o.replace(re, to), s), read = (f) => readFileSync('axiom0-casino/floor/' + f, 'utf8'), ch = read('london-chapter.js'), js = read('truth-ave.js');
+ assert.match(ch, /tag: 'STAGE_PILLAR'/); assert.equal(L.TUBE.time, 20); assert.ok(L.TUBE.beats.every(([t], i, a) => t < 20 && (!i || t > a[i - 1][0]))); assert.equal(L.fogBank(0.3), 1); assert.ok(L.fogBank(0.66) > 4); assert.match(ch, /!this\.rode/);
+ assert.equal(word('Ledger Ransom'), 'Curse Ransom'); for (const s of ['REACTOR: ', 'HOLD POSITION — 11500K SINGULARITY 9s', 'HASH FRAGMENTS: ', 'PRESS [E] — PLUG 3/3 HASH FRAGMENTS INTO THE MASTER RELAY POD', 'HOLD [E] — 43/43 INVARIANT VALIDATION · 4/43']) assert.doesNotMatch(word(s), /REACTOR|SINGULARITY|HASH|INVARIANT|11500K/i, s);
+ assert.match(ldn.story.intro, /ledger is where London.s curses are written/); assert.match(ldn.story.intro, /one eraser/);
+ assert.deepEqual(L.curseRecord(null), { stage: 0, horse: false, bell: false, curse: 'active', date: '' }); assert.equal(L.curseLine({ stage: 9, horse: true, bell: true, curse: 'broken', date: '21 Dec 2026' }), 'STAGES 9/9 · HORSE STOLEN · BELL RUNG · CURSE: BROKEN 21 Dec 2026'); assert.match(readFileSync('public/index.html', 'utf8'), /id="london-curse"/); assert.match(readFileSync('public/lobby.js', 'utf8'), /bb-truth-ave-v1/);
+ assert.equal(ldn.mapBudgetMs, 9000); assert.ok(Object.values(CITYMOD.CITIES).every((c) => c.id === 'ldn' || !c.mapBudgetMs)); assert.match(js, /NO 3D ON THIS BROWSER/); assert.match(js, /if \(CHAP\) \{ try \{ b\.setPointerCapture/);
+ const hub = read('werewolf.html'); assert.equal(hub.split('CONCEPT — NOT YET BUILT').length, 3); assert.doesNotMatch(hub, /COMING NEXT|WORKSHOP|are next/i);
+});
+
 test('London and every overseas game play the overseas mix, artists in turn', async () => {
  const M = await floor('bb-music.js'), names = M.OVERSEAS.map((k) => M.ARTISTS[k].name), links = CITYMOD.CITIES.ldn.radio;
  for (const n of ['Rich The Factor', 'Tech N9ne', 'The Popper', 'Nelly', 'Zeus Rebel Waters', 'E-40', 'Lil Boosie']) assert.ok(names.includes(n), n);

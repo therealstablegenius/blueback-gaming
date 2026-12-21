@@ -347,6 +347,11 @@ body[data-city="ldn"] #london-keyart-caption { margin: -8px auto 12px; }
 .nm-track { height: 6px; background: #1a1d29; border-radius: 3px; overflow: hidden; margin-top: 6px; } .nm-fill { display: block; height: 100%; width: 100%; transform: scaleX(0); transform-origin: left; background: linear-gradient(90deg, #c084fc, #f43f5e); }
 #rage-label i { font-style: normal; }
 #rage-fill { width: 100%; transform: scaleX(.25); transform-origin: left; transition: none; background: linear-gradient(90deg, #dc2626, #f97316); }
+/* London: the Moon meter, the wolf on the pause screen (london-chapter.js) */
+.moon-disc { display: inline-block; width: 11px; height: 11px; border-radius: 50%; vertical-align: -1px; background: linear-gradient(0deg, #f4ecd0 var(--lit, 0%), #2a3040 var(--lit, 0%)); box-shadow: 0 0 6px rgba(210, 225, 255, .5); }
+#moon-fill { width: 100%; transform: scaleX(0); transform-origin: left; transition: none; background: linear-gradient(90deg, #7f9ad6, #f4ecd0); }
+.wolf-art { display: block; width: min(300px, 80%); height: auto; margin: 0 auto 6px; }
+body[data-city="ldn"] .touch-buttons { touch-action: none; -webkit-touch-callout: none; }
 body.wolf #hurt { opacity: 1; background: radial-gradient(circle, transparent 52%, rgba(220, 38, 38, .34) 100%); animation: none; }
 body.wolf #crosshair i { background: #ff2a2a; } body.wolf.punch-l::after, body.wolf.punch-r::after { display: none; }
 body.claw::before { content: ''; position: fixed; inset: 0; z-index: 9; pointer-events: none; background: linear-gradient(115deg, transparent 42%, rgba(255,90,70,.55) 43%, transparent 45%, transparent 49%, rgba(255,90,70,.55) 50%, transparent 52%, transparent 56%, rgba(255,90,70,.55) 57%, transparent 59%); animation: nm-claw .22s ease-out forwards; }
@@ -356,3 +361,27 @@ body.touch[data-city="ldn"] #voice-caption { left: 8px; right: 8px; top: 160px; 
 @media (max-width: 760px) { #nightmare { position: fixed; left: 8px; right: 8px; top: 92px; width: auto; margin: 0; padding: 5px 9px; font-size: 10px; z-index: 5; background: rgb(18, 6, 30); }
   body[data-city="ldn"] .center-top { position: relative; z-index: 5; } #rage-label i { display: none; } .nm-goal { font-size: 10px; } #nightmare:not(.live) .nm-goal { display: none; } }
 @media (prefers-reduced-motion: reduce) { body.claw::before { display: none; } }
+
+/* London on a phone: the street is the screen. One stage, one arrow, four thin bars, and nothing under your thumbs. */
+body[data-city="ldn"]:has(#pause-modal:not(.hidden), #store-modal:not(.hidden)) :is(#voice-caption, #event-toast, #bb-chat-btn, #bb-ptt) { display: none !important; }
+@media (max-width: 760px) {
+  body.touch[data-city="ldn"] :is(.telemetry-box, .task-box > .mono, .task-box .task-done, .task-box #task-list > :not(.task-active), .bars > .mono:not(.bar-label), #reticle, #wp-atts, #combat-top span, #entity-alert div:not(.danger), .touch-buttons [data-t="reload"], .touch-buttons [data-t="next"]) { display: none; }
+  body.touch.armed[data-city="ldn"] .touch-buttons :is([data-t="reload"], [data-t="next"]) { display: block; } body.touch[data-city="ldn"]:not(.armed) .touch-buttons [data-t="aim"] { display: none; }
+  body.touch[data-city="ldn"] .task-box { position: fixed; left: 8px; right: 124px; top: 8px; min-width: 0; width: auto; max-width: none; max-height: none; padding: 4px 9px; font-size: 10px; line-height: 1.25; }
+  body.touch[data-city="ldn"] #minimap { position: fixed; right: 8px; top: 8px; bottom: auto; left: auto; width: 108px; height: 108px; }
+  body.touch[data-city="ldn"] #compass { position: fixed; left: 8px; top: 54px; right: auto; bottom: auto; margin: 0; transform: none; border-radius: 6px; padding: 4px 9px; font-size: 11px; white-space: nowrap; }
+  body.touch[data-city="ldn"] #entity-alert { position: fixed; right: 8px; top: 120px; left: auto; margin: 0; width: auto; max-width: 150px; padding: 4px 8px; font-size: 9px; transform: none; animation: none; }
+  body.touch[data-city="ldn"] #nightmare { left: 8px; right: 124px; top: 83px; padding: 4px 8px; font-size: 9px; } body.touch[data-city="ldn"] #nightmare.live { right: 8px; top: 122px; font-size: 11px; }
+  body.touch[data-city="ldn"] .nm-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  body.touch[data-city="ldn"] .bars { position: fixed; left: 8px; top: 112px; bottom: auto; width: 128px; padding: 5px 8px; line-height: 1.25; background: rgba(7, 8, 12, .5); border: 0; }
+  body.touch[data-city="ldn"] .bars .bar-label { font-size: 8px; white-space: nowrap; } body.touch[data-city="ldn"] .bars .bar-track { height: 4px; margin: 1px 0 3px; }
+  body.touch[data-city="ldn"] #weapon-panel { position: fixed; right: 8px; left: auto; top: 150px; bottom: auto; width: auto; min-width: 0; padding: 4px 8px; font-size: 10px; } body.touch[data-city="ldn"] #wp-ammo { font-size: 16px; }
+  body.touch[data-city="ldn"] #combat-top { position: fixed; right: 8px; left: auto; top: 200px; transform: none; padding: 0 6px; border: 0; background: none; }
+  body.touch[data-city="ldn"] #voice-caption { top: 254px; font-size: 12px; line-height: 1.32; padding: 6px 9px; background: rgba(7, 8, 12, .62); }
+  body.touch[data-city="ldn"] #event-toast { top: 222px; left: 8px; right: 8px; transform: none; max-width: none; width: auto; font-size: 11px; padding: 5px 9px; border-radius: 6px; }
+  body.touch[data-city="ldn"] #prompt { top: 56%; bottom: auto; width: max-content; max-width: 84vw; font-size: 13px; margin-left: 50%; transform: translateX(-50%); }
+  body.touch[data-city="ldn"] .touch-buttons { right: 8px; bottom: 34px; grid-template-columns: repeat(4, 52px); gap: 6px; } body.touch[data-city="ldn"] .touch-buttons button { height: 50px; font-size: 10px; } body.touch[data-city="ldn"] #touch .touch-buttons button.big { min-height: 106px; }
+  body.touch[data-city="ldn"] .touch-buttons [data-t="interact"] { font-size: 18px; background: rgba(245, 185, 66, .28); }
+  body.touch[data-city="ldn"] #stick { left: 8px; bottom: 40px; width: 124px; height: 124px; }
+  body.touch[data-city="ldn"] :is(#bb-chat-btn, #bb-ptt) { left: auto; right: 8px; bottom: auto; top: 232px; font-size: 0; padding: 4px 7px; min-width: 0; } body.touch[data-city="ldn"] :is(#bb-chat-btn, #bb-ptt)::first-letter { font-size: 14px; }
+}

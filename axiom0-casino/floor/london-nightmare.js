@@ -67,13 +67,13 @@ export class NightmareWorld {
     part(this.mark, new THREE.RingGeometry(6.4, 7, 48), new THREE.MeshBasicMaterial({ color: 0xc084fc, transparent: true, opacity: 0.85, side: THREE.DoubleSide }), 0, 0.42, 0, 1, 1, 1, -Math.PI / 2);
     part(this.mark, new THREE.CylinderGeometry(0.7, 0.7, 90, 12, 1, true), new THREE.MeshBasicMaterial({ color: 0xc084fc, transparent: true, opacity: 0.25, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }), 0, 45, 0);
     this.claws = new THREE.Group(); this.claws.visible = false; camera.add(this.claws);
-    for (const s of [-1, 1]) { const paw = new THREE.Group(); paw.position.set(s * 0.34, -0.3, -0.62); this.claws.add(paw); part(paw, G.ball, M.fur, 0, -0.02, 0.1, 0.17, 0.11, 0.26); for (let k = -1.5; k <= 1.5; k++) part(paw, G.cone, M.brass, k * 0.055, 0.02, -0.17, 0.034, 0.24, 0.034, -Math.PI / 2 - 0.25); }
+    for (const s of [-1, 1]) { const paw = new THREE.Group(); paw.position.set(s * 0.34, -0.36, -0.7); paw.rotation.z = s * 0.22; this.claws.add(paw); part(paw, G.ball, M.fur, 0, -0.05, 0.04, 0.17, 0.13, 0.22); for (let k = -1.5; k <= 1.5; k++) { const y = 0.012 - Math.abs(k) * 0.008; part(paw, G.ball, M.fur, k * 0.042, y - 0.02, -0.05, 0.046, 0.05, 0.09); part(paw, G.cone, M.brass, k * 0.046, y + 0.045, -0.115, 0.026, 0.15, 0.03, -0.75, 0, -k * 0.07); } }
     this.claws.traverse((o) => { o.frustumCulled = false; });
     const el = this.el = document.createElement('div'); el.id = 'nightmare'; el.className = 'mono'; el.hidden = true;
     el.innerHTML = '<div class="nm-head"><b class="nm-title"></b><span class="nm-count"></span></div><div class="nm-goal"></div><div class="nm-track"><i class="nm-fill"></i></div>';
     document.querySelector('.center-top')?.append(el);
     const bars = document.querySelector('.bars');
-    if (bars) { const d = document.createElement('div'); d.innerHTML = '<div class="bar-label mono"><span id="rage-label">LUNAR RAGE<i> · [F] WOLF · [G] HOWL</i></span><span id="rage-val">25%</span></div><div class="bar-track"><div class="bar-fill" id="rage-fill"></div></div>'; bars.prepend(d); }
+    if (bars) { const d = document.createElement('div'); d.innerHTML = '<div class="bar-label mono"><span id="rage-label">LUNAR RAGE<i> · [F] WOLF · [H] HOWL</i></span><span id="rage-val">25%</span></div><div class="bar-track"><div class="bar-fill" id="rage-fill"></div></div>'; bars.prepend(d); }
   }
   /** Compile every nightmare material while the start screen is up, so a scene never stutters open (Howard's Hyper-Shell prototype). */
   async prewarm(renderer) {
@@ -127,7 +127,7 @@ export class NightmareWorld {
     if (a) { set(q('.nm-title'), a.s.title); set(q('.nm-count'), a.count); set(q('.nm-goal'), a.s.goal); }
     else if (n) { set(q('.nm-title'), `NIGHTMARE ${n.id}/9 · ${n.title}`); set(q('.nm-count'), `${Math.round(Math.hypot(n.x - p.x, n.z - p.z))} m`); set(q('.nm-goal'), `${n.place}. Find the violet light on your map.`); }
     const bar = a ? (a.hold > 0 ? a.hold : a.meter) : 0; q('.nm-track').hidden = !(bar > 0); q('.nm-fill').style.transform = `scaleX(${Math.min(1, bar)})`; el.classList.toggle('seen', !!a && !!a.seen);
-    const r = Math.round(this.lycan.rage), rv = document.getElementById('rage-val'), rf = document.getElementById('rage-fill'); if (rv) set(rv, this.lycan.on ? `WOLF ${r}%` : r + '%'); if (rf) rf.style.transform = `scaleX(${r / 100})`;
+    const r = Math.round(this.lycan.rage), rv = document.getElementById('rage-val'), rf = document.getElementById('rage-fill'); if (rv) set(rv, this.lycan.moon ? 'MOON-HELD' : this.lycan.on ? `WOLF ${r}%` : r + '%'); if (rf) rf.style.transform = `scaleX(${r / 100})`;
   }
   swipe() { if (!this.lycan.on) return; this.claws.rotation.x = -0.5; document.body.classList.remove('claw'); void document.body.offsetWidth; document.body.classList.add('claw'); }
   settle(dt) { this.claws.rotation.x += (0 - this.claws.rotation.x) * Math.min(1, dt * 9); }

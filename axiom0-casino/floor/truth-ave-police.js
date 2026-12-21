@@ -32,7 +32,7 @@ export class PoliceSystem {
     this.scene = scene; this.audio = opts.audio; this.low = !!opts.low;
     this.heat = 0; this.units = []; this.unseen = 0; this.bust = 0; this.t = 0; this.tased = 0; this.gunfireT = 0; this.reasonCd = 0;
     this.flash = opts.low ? null : new THREE.PointLight(0xff1a2e, 0, 26); if (this.flash) scene.add(this.flash);
-    this.siren = null;
+    this.siren = null; this.heatMult = 1; // London's wolf is noticed twice as fast
   }
   get stars() { return Math.ceil(this.heat); }
   reset() {
@@ -42,7 +42,7 @@ export class PoliceSystem {
   }
   /** Raise the wanted level: at least `min` stars, plus `inc`. */
   crime(min, inc = 0, why = '') {
-    const before = this.stars;
+    const before = this.stars; min *= this.heatMult; inc *= this.heatMult;
     this.heat = Math.min(MAX_STARS, Math.max(this.heat, min) + inc);
     this.unseen = 0;
     if (this.stars > before) { this.lastCrime = why; this.raised = true; }

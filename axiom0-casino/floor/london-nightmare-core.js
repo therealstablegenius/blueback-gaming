@@ -257,20 +257,18 @@ export class NightmareRun {
 
 /**
  * The werewolf itself — from Howard's KC Lycan prototypes (Dec 2026), numbers from the Unified Master: rage starts at 25, fills
- * slowly, a claw hit is worth 14, shifting needs 30, the wolf burns 6.5 a second, a howl costs 25 and reaches 16 m.
+ * slowly, a claw hit is worth 14, shifting needs 30, the wolf burns 6.5 a second and a howl reaches 16 m. Howls cost stamina (london-chapter-core.js).
  */
-export const LYCAN = Object.freeze({ start: 25, need: 30, fill: 2.2, burn: 6.5, hit: 14, stage: 20, howlCost: 25, howlR: 16, howlPush: 12, howlDmg: 45, howlHeal: 15, killHeal: 12, reach: 5.2, damage: 65, speed: 1.3, jump: 1.35, soak: 0.5, fov: 12 });
+export const LYCAN = Object.freeze({ start: 25, need: 30, fill: 2.2, burn: 6.5, hit: 14, stage: 20, howlR: 16, howlPush: 12, howlDmg: 45, howlHeal: 15, killHeal: 12, reach: 5.2, damage: 65, speed: 1.3, jump: 1.35, soak: 0.5, fov: 12 });
 export class LycanForm {
   constructor() { this.reset(); }
-  reset() { this.rage = LYCAN.start; this.on = false; this.howlCd = 0; }
+  reset() { this.rage = LYCAN.start; this.on = false; this.moon = false; } // moon: the full moon holds the form from Stage 5 (london-chapter-core.js)
   gain(n) { this.rage = Math.min(100, this.rage + n); }
-  /** F. Returns 'wolf', 'human' or 'low' (not enough rage). */
-  toggle() { if (this.on) { this.on = false; return 'human'; } if (this.rage < LYCAN.need) return 'low'; this.on = true; return 'wolf'; }
-  /** G in wolf form. True when the howl goes out. */
-  howl() { if (!this.on || this.rage < LYCAN.howlCost || this.howlCd > 0) return false; this.rage -= LYCAN.howlCost; this.howlCd = 1; return true; }
+  /** F. Returns 'wolf', 'human', 'low' (not enough rage) or 'moon' (she won't let you turn back). */
+  toggle() { if (this.moon) return 'moon'; if (this.on) { this.on = false; return 'human'; } if (this.rage < LYCAN.need) return 'low'; this.on = true; return 'wolf'; }
   /** Returns true on the frame the rage runs out and the wolf turns back. */
   update(dt) {
-    this.howlCd -= dt;
+    if (this.moon) { this.on = true; this.rage = 100; return false; }
     if (!this.on) { this.gain(LYCAN.fill * dt); return false; }
     this.rage -= LYCAN.burn * dt; if (this.rage > 0) return false;
     this.rage = 0; this.on = false; return true;
