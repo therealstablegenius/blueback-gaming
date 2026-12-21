@@ -45,7 +45,7 @@
 /* Blackjack focus composition: the live hand remains the primary surface.
    The decorative 3D preview is retained, not used as the only card display. */
 .room-page.focused[data-game="blackjack"] #room-main:has(#room-play:not([hidden])) > .stage {
-  width:min(100%,680px);height:clamp(112px,17svh,164px);max-height:none;
+  width:min(100%,680px);height:clamp(150px,25svh,230px);max-height:none;
 }
 .room-page.focused[data-game="blackjack"] #game-area {
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;
@@ -111,7 +111,7 @@ body.room-page.focused[data-game="blackjack"] #game-controls button {min-height:
   outline:3px solid #fff;outline-offset:3px;
 }
 .room-page.focused[data-game="dominoes"] #room-main:has(#room-play:not([hidden])) > .stage {
-  width:min(100%,680px);height:clamp(112px,19svh,180px);max-height:none;
+  width:min(100%,680px);height:clamp(170px,28svh,260px);max-height:none;
 }
 .room-page.focused[data-game="dominoes"] #game-area {padding:12px;min-height:0}
 .room-page.focused[data-game="dominoes"] #game-area .cards {gap:9px;padding:8px 0 12px}
@@ -125,8 +125,11 @@ body.room-page.focused[data-game="dominoes"] #game-controls button {min-height:4
 }
 @media (max-width:560px) {
   .room-page.focused[data-game="dominoes"] #room-main:has(#room-play:not([hidden])) > .stage {
-    height:clamp(112px,16svh,144px);
+    height:clamp(170px,27svh,220px);
   }
   .room-page[data-game="dominoes"] .domino {width:80px}
   .room-page.focused[data-game="dominoes"] #game-area .cards {gap:6px}
 }
+
+/* Every other table: a stage tall enough to read and tap once you are seated. */
+.room-page.focused:not([data-game="blackjack"]):not([data-game="dominoes"]) #room-main:has(#room-play:not([hidden])) > .stage {height:clamp(150px,25svh,230px);max-height:none}

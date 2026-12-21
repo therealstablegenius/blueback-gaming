@@ -307,3 +307,12 @@ Unit 03 per Howard's spec; it stays a recorded guardrail in
 - Routing: /london, /ldn → truth-ave.html?city=ldn; /werewolf → werewolf.html (hub card: London live; Dubai and World Tour marked "in the workshop", no dead links). Lobby tile "The Kansas City Werewolf". Multiplayer hub: 'ldn' added to TRUTH_CITIES so London players never share KC's coordinate space.
 - Not yet built (named plainly): riding the stolen horse, the paraglider, trucks as drivable vehicles, Beefeaters that react to the player, a real bell-ringing climb; Dubai; World Tour. In the offline sandbox OSM was unreachable, so London was checked on the generated block fallback; live OSM is untested from here.
 - Tests: truth-ave 57 (new London test); root 29; release 85; SaaS 5.
+
+## London: twelve cues + the tables (Dec 21, 2026) — branch `london-twelve-cues`
+- New: `london-chapter-core.js` (rules), `london-chapter.js` (drawing), `london-streets.js` (market, lifting bridge, Tower walls, stations, roadblock). London only, behind `CITY.werewolf`. Core v9 unmodified.
+- Moon rises over nine stages and holds the wolf form from Stage 5 (+30% speed, +50% stamina regen, no vehicles, heat x2, tether half). Howl on H (phone: HOWL): 25 stamina, one star off, Howard hears. Medkit moved to `.` in London.
+- Stage 1 turns you; 2 steals a mounted King's Life Guard horse (14 m/s, heat 5); 3 is three howls; 4 is standing in the fountain; 6 is a Beefeater patrol; 7 lifts Tower Bridge for a tall ship; 9 is 334 steps and the bell.
+- Phone HUD rebuilt for London. London is always night (its story is one full-moon night); the real-sun lighting stays in every other city.
+- Tables: `graphics/table-layout.js` + `graphics/table.js`. Only real changes animate; dealer and player rows; the played domino chain; two or three rows when a hand would drop under 44 px; GPU loss falls back to the page's own cards and recovers.
+- Not tested: physical phones, live OpenStreetMap in the new layout, a full human playthrough.
+

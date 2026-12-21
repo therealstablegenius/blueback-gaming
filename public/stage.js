@@ -52,7 +52,7 @@
  };
  function paint(){
   if(!renderer||!frame)return;
-  try{renderer(frame);body.classList.add('rendered')}
+  try{body.classList.toggle('rendered',renderer(frame)!==false)}
   catch(err){console.warn('3D unavailable',err);renderer=null;body.classList.remove('rendered');stage.hidden=true}
  }
  window.stageFrame=data=>{

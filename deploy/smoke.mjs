@@ -43,6 +43,16 @@ await scenario('Truth Ave (short URL)', '/truth-ave', async (page) => {
   if (!(s.tick > 0)) throw Error('physics never ticked');
   return `running, ${s.tick} physics ticks`;
 });
+await scenario('Werewolf in London (short URL)', '/london', async (page) => {
+  await page.waitForURL(/city=ldn/, { timeout: 15000 });
+  const t = Date.now(); await page.waitForFunction(() => window.TruthAve && !document.getElementById('btn-start').disabled, null, { timeout: 90000 });
+  const mapped = ((Date.now() - t) / 1000).toFixed(1);
+  await page.click('#btn-start');
+  await page.waitForFunction(() => TruthAve.state.phase === 'running' && TruthAve.core.tick > 0, null, { timeout: 20000 });
+  const s = await page.evaluate(() => ({ city: TruthAve.city, map: TruthAve.atlas.osmStatus }));
+  if (s.city !== 'ldn') throw Error('not London');
+  return `running, mapped in ${mapped} s (${s.map} map)`;
+});
 await scenario('Killa City Arena (short URL)', '/killa-city', async (page) => {
   await page.waitForURL(/\/casino-floor\/killa-city\.html/, { timeout: 15000 });
   await styled(page, '.kc-screen', 'position', 'static'); // killa-city.css applied
