@@ -157,7 +157,7 @@ function clickAt(ndc) {
   if (u.kind === 'peer') { const msg = presence.toggleMute(u.id); if (msg) say(msg + ' (Tap them again to switch back.)'); return true; }
   if (u.kind === 'data') { collect(world.dataDisks[u.index]); return true; }
   if (u.kind === 'fountain') { const fo = world.fountains[u.index]; if (!deposit(fo)) tossCoin(fo); return true; }
-  if (u.kind === 'promo') { say(promo.toggleSound()); return true; }
+  if (u.kind === 'promo') { say(window.BBAudio?.enabled === false ? 'Enable sound before playing the promo with audio.' : promo.toggleSound()); return true; }
   if (u.kind === 'chess') { chess.openMenu(); say('The Pinnacle Game: pick a mode.'); return true; }
   if (u.kind === 'sanctum') { $('owQuestion')?.focus(); say('Ask the Oracle below — Ezmerelda will read it.'); return true; }
   if (u.href) { travel(hit.object); return true; }
@@ -195,6 +195,8 @@ function deckPanel() {
 
 /* ---------------- sound ---------------- */
 function setSound(on) {
+  // Deck effects and Oracle questions must not override a saved master mute.
+  if (on && window.BBAudio?.enabled === false) return;
   soundOn = on; audio.setOn(on);
   if (camera && camera.userData.listener) camera.userData.listener.setMasterVolume(on ? 1 : 0);
   const b = $('owSound'); if (b) { b.setAttribute('aria-pressed', String(on)); b.textContent = on ? 'Sound on' : 'Sound off'; }
@@ -333,7 +335,8 @@ async function start() {
   const bloomBase = LOW ? .6 : .72;
   chess = new ChessMaster({ scene, camera, renderer, LOW, audio, amph, presence, say, isSoundOn: () => soundOn,
     setFlowGlow: (k) => { if (bloom) bloom.strength = bloomBase + k * .35; },
-    duckWorld: (down) => { if (audio.master && audio.ctx) audio.master.gain.setTargetAtTime(soundOn ? (down ? .35 : .9) : 0, audio.ctx.currentTime, down ? .05 : .4); },
+    // Ending chess speech must not replace the world mute with a slow volume recovery.
+    duckWorld: (down) => { if (soundOn && audio.master && audio.ctx) audio.master.gain.setTargetAtTime(down ? .35 : .9, audio.ctx.currentTime, down ? .05 : .4); },
     exitPointerLock: () => { if (document.pointerLockElement && document.exitPointerLock) document.exitPointerLock(); } });
   presence.onChess = (m) => chess.onNet(m);
   if (inWorld()) presence.connect();
@@ -550,7 +553,10 @@ function wireInput() {
     if (p) travel(p.disc); else enterPortal(mode.kind === 'walk' ? aimNDC : pointer);
   });
   document.querySelectorAll('[data-jump]').forEach((b) => b.addEventListener('click', () => jump(b.getAttribute('data-jump'))));
-  $('owSound')?.addEventListener('click', () => setSound(!soundOn));
+  $('owSound')?.addEventListener('click', () => {
+    if (!soundOn && window.BBAudio?.enabled === false) window.BBAudio.set(true);
+    setSound(!soundOn);
+  });
   $('owView')?.addEventListener('click', () => setMode(mode.kind === 'walk' ? 'orbit' : 'walk'));
   $('owAsk')?.addEventListener('submit', (e) => {
     e.preventDefault(); const q = $('owQuestion');
@@ -573,8 +579,15 @@ function wireInput() {
   $('owLeave')?.addEventListener('click', () => { if (chess?.active) chess.leave(); });
   $('owAdminBtn')?.addEventListener('click', () => admin.toggle(true));
   $('owLeave')?.addEventListener('click', () => { if (document.pointerLockElement && document.exitPointerLock) document.exitPointerLock(); audio.stopDeck(); setSound(false); });
-  // Pause the stage when the visitor leaves the world.
-  new MutationObserver(() => { if (!inWorld()) { if (document.pointerLockElement && document.exitPointerLock) document.exitPointerLock(); audio.stopDeck(); presence.disconnect(); promo?.stop(); if (chess?.active) chess.leave(); } else presence.connect(); })
+  // The Three.js mixer and detached promo video are outside the casino mixer.
+  function muteWorld() {
+    if (soundOn) setSound(false);
+    promo?.mute();
+  }
+  window.addEventListener('blueback-sound', () => { if (!window.BBAudio.enabled) muteWorld(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) muteWorld(); });
+  // Back and room links can bypass the Leave button.
+  new MutationObserver(() => { if (!inWorld()) { if (document.pointerLockElement && document.exitPointerLock) document.exitPointerLock(); audio.stopDeck(); muteWorld(); presence.disconnect(); promo?.stop(); if (chess?.active) chess.leave(); } else presence.connect(); })
     .observe(document.body, { attributes: true, attributeFilter: ['data-room', 'data-view'] });
 }
 

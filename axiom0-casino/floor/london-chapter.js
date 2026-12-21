@@ -192,8 +192,8 @@ export class LondonChapter {
   }
 
   /* ---------- HUD ---------- */
-  hud() { const bars = document.querySelector('.bars'); if (!bars) return; const d = document.createElement('div'); d.id = 'moon-meter'; d.innerHTML = '<div class="bar-label mono"><span><i class="moon-disc"></i> MOON</span><span id="moon-val">0%</span></div><div class="bar-track"><div class="bar-fill" id="moon-fill"></div></div>'; bars.prepend(d); this.disc = d.querySelector('.moon-disc'); this.mv = d.querySelector('#moon-val'); this.mf = d.querySelector('#moon-fill'); }
-  drawMeter() { const p = Math.round(this.shown * 100), txt = this.broken ? 'BROKEN' : p >= 100 ? 'FULL' : `${p}%${this.turned ? ' · TURNED' : ''}`; if (this.mv && this.mv.textContent !== txt) { this.mv.textContent = txt; this.mf.style.transform = `scaleX(${Math.max(0, this.shown)})`; this.disc.style.setProperty('--lit', `${p}%`); } }
+  hud() { const bars = document.querySelector('.bars'); if (!bars) return; const d = document.createElement('div'); d.id = 'moon-meter'; d.innerHTML = '<div class="bar-label mono"><span><i class="moon-disc"></i> MOON</span><span id="moon-val">0%</span></div><div class="bar-track" role="meter" aria-label="Moon" aria-valuemin="0" aria-valuemax="100"><div class="bar-fill" id="moon-fill"></div></div>'; bars.prepend(d); this.disc = d.querySelector('.moon-disc'); this.mv = d.querySelector('#moon-val'); this.mf = d.querySelector('#moon-fill'); }
+  drawMeter() { const p = Math.round(this.shown * 100), txt = this.broken ? 'BROKEN' : p >= 100 ? 'FULL' : `${p}%${this.turned ? ' · TURNED' : ''}`; if (this.mv && this.mv.textContent !== txt) { this.mv.textContent = txt; this.mf.style.transform = `scaleX(${Math.max(0, this.shown)})`; this.mf.parentElement.setAttribute('aria-valuenow', String(p)); this.disc.style.setProperty('--lit', `${p}%`); } }
 
   /* ---------- lifecycle ---------- */
   reset() {

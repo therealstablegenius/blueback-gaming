@@ -749,7 +749,7 @@ function wolfShape(on, quiet = false) {
 }
 function howl() {
   if (!chapter || !running() || state.mode === 'howard' || !chapter.howl()) return;
-  if (!nightmare.lycan.on) return; // a man can howl; only the wolf's hits anything
+  nightmare.howlFx(core.x, core.z); if (!nightmare.lycan.on) return; // a man can howl; only the wolf's hits anything
   const L = LDN.LYCAN;
   const push = (o) => { const dx = o.x - core.x, dz = o.z - core.z, d = Math.hypot(dx, dz) || 1; o.x += dx / d * L.howlPush; o.z += dz / d * L.howlPush; };
   const near = (o) => Math.hypot(o.x - core.x, o.z - core.z) < L.howlR;
@@ -760,7 +760,7 @@ function howl() {
 }
 /** One frame of the nightmares. Howard, the police and the crews wait outside while one is open. */
 function updateNightmare(dt, driving) {
-  const run = nightmare.run, L = nightmare.lycan; if (chapter && chapter.pocket) return; const swipe = state.nmSwipe || ((!!keys.KeyE || touchInput.interact) && !state.nmPrev);
+  const run = nightmare.run, L = nightmare.lycan; nightmare.tickFx(dt); if (chapter && chapter.pocket) return; const swipe = state.nmSwipe || ((!!keys.KeyE || touchInput.interact) && !state.nmPrev);
   state.nmPrev = !!keys.KeyE || touchInput.interact; state.nmSwipe = false; nightmare.settle(dt);
   if (driving && L.on) { L.on = false; wolfShape(false); } else if (L.update(dt)) { wolfShape(false); audio.caption('The rage runs out. You are a man again, in what is left of your shirt.', 3500); }
   if (L.on && armory.equippedWeapon) holster();
@@ -1020,6 +1020,9 @@ $('gs-refill').addEventListener('click', () => {
 function toggleCar() {
   if (!running() || !vehicles || state.mode === 'howard') return;
   if (chapter && !vehicles.driving && (chapter.pocket || chapter.turned)) { toast(chapter.pocket ? 'Not down here.' : 'Claws don\'t do car doors. The moon keeps you on foot now.'); return; }
+  if (!vehicles.driving && nightmare && nightmare.lycan.on) { // London: paws can't work a gearstick
+    toast('WOLVES CAN\'T DRIVE · turn back first (' + (touchInput.active ? 'WOLF' : 'F') + ')'); audio.caption('No car will take a wolf. Turn back into a man to drive.', 2500); return;
+  }
   if (vehicles.driving) {
     const spot = vehicles.exit((x, z) => !core._hitsHorizontal(x, z, core.y, core.spatialIndex.queryRadius(x, z, 4, [])));
     core.setPosition(spot.x, spot.z); yaw = vehicles.cars.length ? yaw : yaw; document.body.classList.remove('driving'); vehFX?.detach(); v8.stop(); radio.exitCar(); state.carHud = null;

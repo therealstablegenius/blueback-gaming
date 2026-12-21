@@ -316,3 +316,5 @@ Unit 03 per Howard's spec; it stays a recorded guardrail in
 - Tables: `graphics/table-layout.js` + `graphics/table.js`. Only real changes animate; dealer and player rows; the played domino chain; two or three rows when a hand would drop under 44 px; GPU loss falls back to the page's own cards and recovers.
 - Not tested: physical phones, live OpenStreetMap in the new layout, a full human playthrough.
 
+
+- Merged with #26 (the first London Cue 1). One moon and one meter now, from `london-chapter*.js`; kept from #26: the howl ring, the wolf-can't-drive message, the phone-on-its-side care. `deploy/test-london-moon.mjs` removed: it checked the #26 rules (turn back and drive at Stage 5) that the full cue replaces; its evidence pictures stay.

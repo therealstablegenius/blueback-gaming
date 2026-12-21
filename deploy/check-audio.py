@@ -154,6 +154,35 @@ def check(browser, origin):
     if page.evaluate("BBAudio.enabled") or frame.get_attribute("src") is not None:
         raise RuntimeError("Tuning Granicus bypassed master mute")
     print("TV · rotation exit, sound restore, TV mute and muted channel selection")
+    # The walk has a separate Three.js audio graph. Test without an external stream.
+    page.set_default_timeout(45000)
+    # Keep the hallway welcome clip out of the exit signal measurement.
+    page.evaluate("localStorage.setItem('blueback-host-v1', 'off')")
+    page.goto(origin + "/casino-floor/?quality=low#/walk", wait_until="domcontentloaded")
+    page.wait_for_function("!!window.Axiom0Walk?.debug?.chess")
+    page.tap("#owSound")
+    page.tap("#owDecks")
+    # Stopping a deck leaves a vinyl loop, which must respect master mute.
+    page.tap("#owDeckStop")
+    page.evaluate("Axiom0Walk.debug.promo.toggleSound()")
+    if page.evaluate("Axiom0Walk.debug.promo.video.muted") or page.get_attribute("#owSound", "aria-pressed") != "true":
+        raise RuntimeError("3D audio controls did not activate")
+    page.evaluate("BBAudio.set(false)")
+    if page.get_attribute("#owSound", "aria-pressed") != "false":
+        raise RuntimeError("3D world stayed on after master mute")
+    if not page.evaluate("Axiom0Walk.debug.promo.video.muted"):
+        raise RuntimeError("3D promo still unmuted after master mute")
+    page.tap("#owSound")
+    if not page.evaluate("BBAudio.enabled"):
+        raise RuntimeError("Explicit 3D sound tap did not enable the mixer")
+    page.evaluate("location.hash = '#/hallway'")
+    page.wait_for_selector('body[data-view="hallway"]')
+    page.wait_for_timeout(1200)
+    page.evaluate("window.peak = 0")
+    page.wait_for_timeout(600)
+    if page.get_attribute("#owSound", "aria-pressed") != "false" or page.evaluate("window.peak") > .0001:
+        raise RuntimeError("3D audio still active after navigating back to the hallway")
+    print("3D world · master mute, promo, sound restore and hallway exit")
     print("PASS · Browser signal only. Check physical speakers separately.")
 
 

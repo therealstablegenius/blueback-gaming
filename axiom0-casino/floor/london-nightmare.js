@@ -69,18 +69,26 @@ export class NightmareWorld {
     this.claws = new THREE.Group(); this.claws.visible = false; camera.add(this.claws);
     for (const s of [-1, 1]) { const paw = new THREE.Group(); paw.position.set(s * 0.34, -0.36, -0.7); paw.rotation.z = s * 0.22; this.claws.add(paw); part(paw, G.ball, M.fur, 0, -0.05, 0.04, 0.17, 0.13, 0.22); for (let k = -1.5; k <= 1.5; k++) { const y = 0.012 - Math.abs(k) * 0.008; part(paw, G.ball, M.fur, k * 0.042, y - 0.02, -0.05, 0.046, 0.05, 0.09); part(paw, G.cone, M.brass, k * 0.046, y + 0.045, -0.115, 0.026, 0.15, 0.03, -0.75, 0, -k * 0.07); } }
     this.claws.traverse((o) => { o.frustumCulled = false; });
+    this.howlRing = new THREE.Mesh(G.ring, new THREE.MeshBasicMaterial({ color: 0xfde68a, transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false })); this.howlRing.rotation.x = -Math.PI / 2; this.howlRing.visible = false; this.howlT = -1; scene.add(this.howlRing);
     const el = this.el = document.createElement('div'); el.id = 'nightmare'; el.className = 'mono'; el.hidden = true;
     el.innerHTML = '<div class="nm-head"><b class="nm-title"></b><span class="nm-count"></span></div><div class="nm-goal"></div><div class="nm-track"><i class="nm-fill"></i></div>';
     document.querySelector('.center-top')?.append(el);
     const bars = document.querySelector('.bars');
     if (bars) { const d = document.createElement('div'); d.innerHTML = '<div class="bar-label mono"><span id="rage-label">LUNAR RAGE<i> · [F] WOLF · [H] HOWL</i></span><span id="rage-val">25%</span></div><div class="bar-track"><div class="bar-fill" id="rage-fill"></div></div>'; bars.prepend(d); }
   }
+  /** The howl's reach on the ground (LYCAN.howlR). Grows out under normal motion; under reduced motion it shows and fades in place. */
+  howlFx(x, z) { this.howlRing.position.set(x, 0.5, z); this.howlT = 0; this.howlRing.visible = true; }
+  tickFx(dt) {
+    if (this.howlT < 0) return; this.howlT += dt; const t = this.howlT / 0.7;
+    if (t >= 1) { this.howlT = -1; this.howlRing.visible = false; return; }
+    this.howlRing.scale.setScalar(LYCAN.howlR * (this.still ? 1 : 0.2 + 0.8 * t)); this.howlRing.material.opacity = 0.8 * (1 - t);
+  }
   /** Compile every nightmare material while the start screen is up, so a scene never stutters open (Howard's Hyper-Shell prototype). */
   async prewarm(renderer) {
     const g = new THREE.Group(); Object.values(M).forEach((m) => part(g, G.box, m, 0, 0, 0)); part(g, G.ring, M.shock, 0, 0, 0);
     try { if (renderer.compileAsync) await renderer.compileAsync(g, this.camera, this.scene); else renderer.compile(g, this.camera, this.scene); } catch { /* the scene compiles on first use instead */ }
   }
-  reset() { this.run.reset(); this.lycan.reset(); this.clear(); this.shape(); }
+  reset() { this.run.reset(); this.lycan.reset(); this.clear(); this.shape(); this.howlT = -1; this.howlRing.visible = false; }
   shape() { this.claws.visible = this.lycan.on; document.body.classList.toggle('wolf', this.lycan.on); }
   clear() { if (this.stage) { this.scene.remove(this.stage); this.stage.traverse((o) => { if (o.isSprite) { o.material.map?.dispose(); o.material.dispose(); } }); } this.stage = null; this.light.intensity = 0; }
   build() {

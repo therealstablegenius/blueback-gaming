@@ -60,6 +60,7 @@ export function buildPromoScreen(scene, { LOW = false } = {}) {
     if (video.paused && (wantSound || (!LOW && d < 70))) play();
     if (wantSound) video.volume = Math.max(0, Math.min(1, 1 - (d - 12) / 55));
   }
+  function mute() { wantSound = false; video.muted = true; }
   function stop() { pause(); }
-  return { root, hit, video, toggleSound, update, stop, footprint: [], get started() { return started; } };
+  return { root, hit, video, toggleSound, mute, update, stop, footprint: [], get started() { return started; } };
 }

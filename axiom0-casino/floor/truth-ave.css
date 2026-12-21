@@ -385,3 +385,20 @@ body[data-city="ldn"]:has(#pause-modal:not(.hidden), #store-modal:not(.hidden)) 
   body.touch[data-city="ldn"] #stick { left: 8px; bottom: 40px; width: 124px; height: 124px; }
   body.touch[data-city="ldn"] :is(#bb-chat-btn, #bb-ptt) { left: auto; right: 8px; bottom: auto; top: 232px; font-size: 0; padding: 4px 7px; min-width: 0; } body.touch[data-city="ldn"] :is(#bb-chat-btn, #bb-ptt)::first-letter { font-size: 14px; }
 }
+
+/* London, phone on its side: the bars panel runs off the bottom, so only the four live bars show, small, and the map goes up top. */
+@media (max-height: 500px) and (min-width: 761px) {
+  body.touch[data-city="ldn"] :is(.telemetry-box, .task-box > .mono, .task-box #task-list > :not(.task-active), .bars > .mono:not(.bar-label), #wp-atts, #combat-top span, #entity-alert div:not(.danger)) { display: none; }
+  body.touch[data-city="ldn"] .task-box { position: fixed; left: 8px; right: auto; top: 6px; width: 250px; min-width: 0; padding: 4px 8px; font-size: 10px; line-height: 1.25; }
+  body.touch[data-city="ldn"] .bars { position: fixed; left: 8px; top: 62px; bottom: auto; width: 128px; padding: 4px 8px; line-height: 1.2; background: rgba(7, 8, 12, .5); border: 0; }
+  body.touch[data-city="ldn"] .bars .bar-label { font-size: 8px; white-space: nowrap; } body.touch[data-city="ldn"] .bars .bar-track { height: 4px; margin: 1px 0 2px; }
+  body.touch[data-city="ldn"] #minimap { position: fixed; right: 8px; top: 6px; bottom: auto; left: auto; width: 96px; height: 96px; }
+  body.touch[data-city="ldn"] #nightmare { position: fixed; left: 266px; right: 112px; top: 36px; width: auto; margin: 0; padding: 3px 8px; font-size: 9px; } body.touch[data-city="ldn"] #nightmare:not(.live) .nm-goal { display: none; }
+  body.touch[data-city="ldn"] #compass { position: fixed; left: 266px; right: auto; top: 6px; margin: 0; transform: none; padding: 3px 9px; font-size: 11px; white-space: nowrap; }
+  body.touch[data-city="ldn"] #entity-alert { position: fixed; right: 112px; left: auto; top: 6px; margin: 0; padding: 3px 8px; font-size: 9px; width: auto; }
+  body.touch[data-city="ldn"] #rage-label i { display: none; }
+  body.touch[data-city="ldn"] #voice-caption { left: 150px; right: 300px; top: 66px; font-size: 11px; padding: 5px 8px; } body.touch[data-city="ldn"] #event-toast { top: 66px; left: auto; right: 112px; transform: none; max-width: 180px; font-size: 10px; padding: 4px 8px; }
+  body.touch[data-city="ldn"] #weapon-panel { position: fixed; right: 8px; left: auto; top: 106px; bottom: auto; width: auto; min-width: 0; padding: 3px 8px; font-size: 10px; } body.touch[data-city="ldn"] #wp-ammo { font-size: 14px; }
+  body.touch[data-city="ldn"] .touch-buttons { right: 8px; bottom: 26px; grid-template-columns: repeat(4, 56px); gap: 6px; } body.touch[data-city="ldn"] .touch-buttons button { height: 48px; } body.touch[data-city="ldn"] #touch .touch-buttons button.big { min-height: 102px; } body.touch[data-city="ldn"] #stick { left: 10px; bottom: 30px; width: 124px; height: 124px; }
+  body.touch[data-city="ldn"]:not(.armed) .touch-buttons :is([data-t="reload"], [data-t="next"], [data-t="aim"]) { display: none; } body.touch[data-city="ldn"] :is(#bb-chat-btn, #bb-ptt) { left: 150px; bottom: 30px; font-size: 0; padding: 4px 7px; } body.touch[data-city="ldn"] :is(#bb-chat-btn, #bb-ptt)::first-letter { font-size: 14px; }
+}
