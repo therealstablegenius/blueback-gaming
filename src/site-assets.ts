@@ -27,7 +27,7 @@ const FLOOR = "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://
 const CABINET = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src http: https:; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors 'none'";
 const SF_WORKER = "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; base-uri 'none'";
 // Blueback Estates: the floor policy plus USGS National Map aerial imagery (public domain) under the jet.
-const ESTATES = FLOOR.replace("img-src 'self' data: blob:", "img-src 'self' data: blob: https://basemap.nationalmap.gov");
+const ESTATES = FLOOR.replace("img-src 'self' data: blob:", "img-src 'self' data: blob: https://basemap.nationalmap.gov https://s3.amazonaws.com");
 export function sitePagePolicy(path: string): string | undefined {
   if(path==='/casino-floor/estates.html')return ESTATES;
   if(path==='/casino-floor/manual.html')return FLOOR;

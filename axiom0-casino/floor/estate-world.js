@@ -11,6 +11,7 @@ import { CITIES, MISSOURI_RIVER, MISSISSIPPI, I70, LANDMARKS, geo, runwayOf } fr
 import { createProceduralMuscleCar } from './truth-ave-musclecar.js';
 import { buildBike } from './truth-ave-vehicle.js';
 import { pbr } from './kc-kit.js';
+import { STABLE, BREEDS, buildHorseBreed } from './estate-horses.js';
 import { archGeometry } from './stl-landmarks.js';
 
 const M = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.7, ...o });
@@ -76,7 +77,7 @@ export function buildChicken(color = Math.random() < 0.5 ? 0xf4efe6 : 0x8a4b22) 
 /** Wander inside a rectangle, stop to graze / peck. */
 export function animateAnimal(a, dt, t, bounds) {
   const u = a.userData; u.wait = (u.wait ?? rnd(0, 3)) - dt;
-  if (u.ridden) return;
+  if (u.ridden || u.away) return;
   if (u.wait <= 0 && !u.walking) { u.walking = true; u.tx = rnd(bounds[0], bounds[1]); u.tz = rnd(bounds[2], bounds[3]); }
   const legSwing = (amp, f) => u.legs.forEach((l, i) => { l.rotation.x = Math.sin(t * f + (i % 2 ? Math.PI : 0) + (i > 1 ? Math.PI / 2 : 0)) * amp; });
   if (u.walking) {
@@ -338,9 +339,16 @@ export function buildEstate(e, opts = {}) {
     }
   } catch { /* decoration only */ }
   fenceRect(local, 70, 16, 150, 90, whiteFence);
-  const horseColors = [0x6b3e1f, 0x1a1410, 0xd8d2c4, 0x8a5a2b, 0x3b2516];
-  for (let i = 0; i < 5; i++) { const h = buildHorse(horseColors[i]); h.position.set(rnd(80, 140), 0, rnd(25, 82)); h.rotation.y = rnd(0, 6); h.userData.seed = i; animals.push({ mesh: h, bounds: [75, 145, 22, 85] }); local.add(h); }
-  interact.push({ kind: 'horse', label: 'Ride a horse', x: 110, z: 16, r: 6 });
+  // the stable's horses: fast ones and the Quarter Horse in the paddock, the Clydesdales by the barn, the pets on the lawn
+  const horses = [];
+  STABLE.forEach((breed, i) => {
+    const h = buildHorseBreed(breed), role = BREEDS[breed].role;
+    const bounds = role === 'pet' ? [-40, 40, 50, 120] : role === 'pull' ? [72, 104, 18, 34] : [75, 145, 22, 85];
+    h.position.set(rnd(bounds[0], bounds[1]), 0, rnd(bounds[2], bounds[3])); h.rotation.y = rnd(0, 6); h.userData.seed = i; h.userData.home = bounds;
+    animals.push({ mesh: h, bounds }); horses.push(h); local.add(h);
+  });
+  interact.push({ kind: 'stable', label: 'Open the stable — horses, pets and missions', x: 90, z: 14, r: 7 });
+  interact.push({ kind: 'horse', label: 'Ride the nearest horse', x: 110, z: 16, r: 6 });
 
   // chicken coop + run (south-west)
   const coop = new THREE.Group(); coop.position.set(-120, 0, 95);
@@ -411,7 +419,7 @@ export function buildEstate(e, opts = {}) {
   const blocks = [[-37, -9, 37, 10], [-11, 10, 11, 15], [-95, 14, -61, 26], [77, 1, 103, 11], [-123, 93, -117, 97], [156, 115, 164, 121]];
   const fountR = 9.6;
   return {
-    fleet, blocks, fountR, root, e, animals, interact, runway: rw, parking, beacon, sock, fountainJet: jet,
+    horses, fleet, blocks, fountR, root, e, animals, interact, runway: rw, parking, beacon, sock, fountainJet: jet,
     spawn: { x: e.x, z: e.z + 75, yaw: Math.PI },
     tick(dt, t) {
       for (const a of animals) animateAnimal(a.mesh, dt, t, a.bounds);
@@ -440,26 +448,36 @@ export function buildMissouri(scene, opts = {}) {
     c.strokeStyle = 'rgba(40,40,30,.35)'; c.lineWidth = 2; for (let i = 0; i <= W; i += 64) { c.beginPath(); c.moveTo(i, 0); c.lineTo(i, H); c.moveTo(0, i); c.lineTo(W, i); c.stroke(); }
   }, [1400, 800]);
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(900000, 520000), new THREE.MeshStandardMaterial({ map: farm, roughness: 1 }));
-  ground.rotation.x = -Math.PI / 2; ground.position.set(0, -0.6, 0); ground.receiveShadow = true; scene.add(ground);
+  ground.rotation.x = -Math.PI / 2; ground.position.set(0, opts.terrain ? -420 : -0.6, 0); ground.receiveShadow = true; scene.add(ground); // under the real terrain when it's on
   const waterM = new THREE.MeshStandardMaterial({ color: 0x3c6a7e, roughness: 0.15, metalness: 0.3 });
-  scene.add(ribbon(MISSOURI_RIVER, 300, waterM, -0.5), ribbon(MISSISSIPPI, 700, waterM, -0.48));
-  scene.add(ribbon(I70, 40, new THREE.MeshStandardMaterial({ color: 0x55575c, roughness: 0.9 }), -0.46));
+  const ribbons = [ribbon(MISSOURI_RIVER, 300, waterM, -0.5), ribbon(MISSISSIPPI, 700, waterM, -0.48), ribbon(I70, 40, new THREE.MeshStandardMaterial({ color: 0x55575c, roughness: 0.9 }), -0.46)];
+  scene.add(...ribbons);
+  const towers = [], anchors = [];
   // downtown towers at the real downtowns (the imagery underneath shows the real streets)
   const towerM = new THREE.MeshStandardMaterial({ color: 0x8d939b, roughness: 0.6, metalness: 0.2, emissive: 0x332a18, emissiveIntensity: 0.25 });
   for (const c of CITIES) {
     const p = geo(c.lon, c.lat), n = Math.round(70 * c.size), inst = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), towerM, n), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = new THREE.Vector3(), v = new THREE.Vector3();
+    const items = [];
     for (let i = 0; i < n; i++) {
       const r = Math.pow(Math.random(), 1.4) * 900 * Math.sqrt(c.size), a = Math.random() * Math.PI * 2, h = (15 + Math.random() * 35) * (r < 350 * c.size ? 1 + 5 * c.size * Math.random() : 1);
-      v.set(p.x + Math.cos(a) * r, h / 2, p.z + Math.sin(a) * r); sc.set(22 + Math.random() * 30, h, 22 + Math.random() * 30); m4.compose(v, q, sc); inst.setMatrixAt(i, m4);
+      const it = { x: p.x + Math.cos(a) * r, z: p.z + Math.sin(a) * r, h, sx: 22 + Math.random() * 30, sz: 22 + Math.random() * 30 }; items.push(it);
+      v.set(it.x, h / 2, it.z); sc.set(it.sx, h, it.sz); m4.compose(v, q, sc); inst.setMatrixAt(i, m4);
     }
-    inst.castShadow = true; scene.add(inst);
+    inst.castShadow = true; scene.add(inst); towers.push({ inst, items });
   }
   // real landmarks at their real GPS
   const L = Object.fromEntries(LANDMARKS.map((l) => [l.id, geo(l.lon, l.lat)]));
-  const arch = new THREE.Mesh(archGeometry().geometry, new THREE.MeshStandardMaterial({ color: 0xdfe6ee, metalness: 1, roughness: 0.18 })); arch.position.set(L.arch.x, 0, L.arch.z); scene.add(arch);
+  const arch = new THREE.Mesh(archGeometry().geometry, new THREE.MeshStandardMaterial({ color: 0xdfe6ee, metalness: 1, roughness: 0.18 })); arch.position.set(L.arch.x, 0, L.arch.z); scene.add(arch); anchors.push(arch);
   const dome = new THREE.Group(); dome.position.set(L.capitol.x, 0, L.capitol.z);
   dome.add(box(133, 27, 61, M(0xe8e2d0), 0, 13.5, 0)); dome.add(cyl(18, 20, 22, M(0xe8e2d0), 0, 38, 0, 24));
-  const d = new THREE.Mesh(new THREE.SphereGeometry(19, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), M(0xe8e2d0)); d.position.y = 49; dome.add(d); dome.add(cyl(2, 3, 12, M(0xe8e2d0), 0, 72, 0, 10)); scene.add(dome);
-  for (const id of ['columns']) { const g = new THREE.Group(); g.position.set(L[id].x, 0, L[id].z); for (let i = 0; i < 6; i++) g.add(cyl(0.8, 0.9, 13, M(0xe9e4d8), (i % 3 - 1) * 7, 6.5, (i < 3 ? -1 : 1) * 4, 12)); scene.add(g); }
-  return { ground };
+  const d = new THREE.Mesh(new THREE.SphereGeometry(19, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), M(0xe8e2d0)); d.position.y = 49; dome.add(d); dome.add(cyl(2, 3, 12, M(0xe8e2d0), 0, 72, 0, 10)); scene.add(dome); anchors.push(dome);
+  for (const id of ['columns']) { const g = new THREE.Group(); g.position.set(L[id].x, 0, L[id].z); for (let i = 0; i < 6; i++) g.add(cyl(0.8, 0.9, 13, M(0xe9e4d8), (i % 3 - 1) * 7, 6.5, (i < 3 ? -1 : 1) * 4, 12)); scene.add(g); anchors.push(g); }
+  /** Seat everything on the real terrain (call when elevation arrives). */
+  function reground(terrain) {
+    if (terrain.tiles.size) ribbons.forEach((r) => { r.visible = false; }); // the imagery shows the real rivers and highway
+    for (const o of anchors) o.position.y = terrain.height(o.position.x, o.position.z);
+    const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), v = new THREE.Vector3(), sc = new THREE.Vector3();
+    for (const t of towers) { t.items.forEach((it, i) => { v.set(it.x, terrain.height(it.x, it.z) + it.h / 2, it.z); sc.set(it.sx, it.h, it.sz); m4.compose(v, q, sc); t.inst.setMatrixAt(i, m4); }); t.inst.instanceMatrix.needsUpdate = true; t.inst.computeBoundingSphere(); }
+  }
+  return { ground, farm, reground };
 }

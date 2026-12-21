@@ -65,3 +65,7 @@ body.cockpit #es-gps { bottom: 64px; }
 .photo-hero[hidden], .photo-half[hidden] { display: none; }
 .photo-row { display: flex; gap: 10px; margin: 12px 0 4px; }
 .photo-half { flex: 1 1 0; min-width: 0; width: 100%; height: auto; max-height: 22vh; object-fit: cover; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.4); }
+.es-mission { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); z-index: 12; display: flex; gap: 12px; align-items: center; background: rgba(8,11,18,.88); border: 1px solid #f5b942; border-radius: 12px; padding: 8px 14px; font: 600 14px system-ui; }
+.es-mission b { color: #f5b942; letter-spacing: .1em; } .es-mission span { color: #e2e8f0; font-family: ui-monospace, Menlo, monospace; font-size: 13px; } .es-mission .es-btn { padding: 5px 9px; font-size: 12px; }
+.es-mission.hot { border-color: #ef4444; box-shadow: 0 0 22px rgba(239,68,68,.45); }
+.es-ac .tag { display: inline-block; font-size: 11px; letter-spacing: .12em; padding: 1px 6px; border-radius: 6px; background: rgba(255,255,255,.08); color: #93c5fd; width: fit-content; }

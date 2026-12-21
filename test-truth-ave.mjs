@@ -647,3 +647,40 @@ test('the hangar: every aircraft takes off, cruises near its book speed and auto
  for (const f of ['buildSkylark', 'buildMule', 'buildRedTail', 'buildLongbow', 'buildAircraft']) assert.match(w, new RegExp('export function ' + f));
  assert.match(w, /Tuskegee Airmen/); assert.match(fs.readFileSync('axiom0-casino/floor/estates.js', 'utf8'), /es-hangar/);
 });
+
+test('real Missouri terrain: Terrarium elevation decodes, estates sit level on their real ground, the land rolls beyond', async () => {
+ const fs = await import('node:fs');
+ const T = await floor('geo-terrain.js'), D = await floor('estates-data.js');
+ assert.equal(T.decodeTerrarium(128, 0, 0), 0); assert.equal(T.decodeTerrarium(129, 44, 0), 300);
+ const t = new T.Terrain(), z = 12, e = D.ESTATE.kc;
+ const X = (lon) => (lon + 180) / 360 * 2 ** z, Y = (lat) => { const r = lat * Math.PI / 180; return (1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * 2 ** z; };
+ const tx = Math.floor(X(e.lon)), ty = Math.floor(Y(e.lat)), h = new Float32Array(65536);
+ for (let j = 0; j < 256; j++) for (let i = 0; i < 256; i++) h[j * 256 + i] = 250 + i * 0.3;
+ t.tiles.set(`12/${tx}/${ty}`, { z, x: tx, y: ty, h }); t.version++;
+ assert.equal(t.height(e.x + 1e6, e.z), 0, 'no tile: flat at field elevation');
+ const pad = t.addPad(e.x, e.z - 170, 900, 700);
+ assert.ok(pad.h > -100 && pad.h < 200, 'pad at the real elevation (relative to field level)');
+ for (const [dx, dz] of [[0, 0], [600, -320], [-600, -320], [150, 250]]) assert.ok(Math.abs(t.height(e.x + dx, e.z + dz) - pad.h) < 1e-6, 'estate grounds and runway are level');
+ assert.ok(Math.abs(t.height(e.x + 3000, e.z) - t.raw(e.x + 3000, e.z)) < 1e-6 && t.raw(e.x + 3000, e.z) > pad.h + 5, 'real land beyond the estate rises east');
+ const site = fs.readFileSync('src/site-assets.ts', 'utf8'); assert.match(site, /ESTATES = FLOOR\.replace\(.*https:\/\/s3\.amazonaws\.com/);
+ for (const f of ['geo-terrain.js', 'estate-horses.js']) assert.ok(fs.readFileSync('deploy/build-casino.mjs', 'utf8').includes(`'${f}'`), f);
+});
+
+test('the stable: breeds with real roles, the Clydesdale team, the Mounted Patrol and three missions', async () => {
+ const H = await floor('estate-horses.js');
+ const roles = Object.values(H.BREEDS).map((b) => b.role);
+ for (const r of ['fast', 'ride', 'pull', 'pet']) assert.ok(roles.includes(r), r);
+ assert.ok(H.BREEDS.thoroughbred.gallop > H.BREEDS.arabian.gallop && H.BREEDS.arabian.gallop > H.BREEDS.quarter.gallop && H.BREEDS.quarter.gallop > H.BREEDS.clydesdale.gallop, 'speed order');
+ assert.ok(H.BREEDS.clydesdale.feathers && H.BREEDS.clydesdale.scale > 1.2, 'Clydesdales: big, feathered legs');
+ assert.deepEqual(H.HORSE_MISSIONS.map((m) => m.kind), ['wagon', 'sprint', 'posse']);
+ // the patrol: fast enough to catch a Clydesdale or Quarter Horse, too slow for a stallion
+ const scene = { add() {}, remove() {} }, p = new H.MountedPatrol(scene, () => 0);
+ p.spawn(0, 0, 0, 3); const tops = p.units.map((u) => u.userData.top);
+ assert.ok(Math.min(...tops) > H.BREEDS.quarter.gallop && Math.max(...tops) < H.BREEDS.arabian.gallop);
+ let caught = false; for (let i = 0; i < 60 * 120 && !caught; i++) caught = p.update(1 / 60, i / 60, 0, i / 60 * H.BREEDS.clydesdale.gallop, H.BREEDS.clydesdale.gallop).caught;
+ assert.ok(caught, 'a Clydesdale gets caught');
+ p.spawn(0, 0, 0, 3); let r; for (let i = 0; i < 60 * 120; i++) r = p.update(1 / 60, i / 60, 0, i / 60 * H.BREEDS.arabian.gallop, H.BREEDS.arabian.gallop);
+ assert.ok(!r.caught && r.nearest > 400, 'an Arabian gets away');
+ const fs = await import('node:fs'), w = fs.readFileSync('axiom0-casino/floor/estate-world.js', 'utf8');
+ assert.match(w, /STABLE\.forEach/); assert.match(fs.readFileSync('axiom0-casino/floor/estates.html', 'utf8'), /id="es-stable"/);
+});

@@ -12,12 +12,14 @@
  */
 import * as THREE from './three.module.js';
 import { ESTATES, ESTATE, runwayOf, deeds, buyDeed, priceOf, DEED_PRICE, CALLSIGN, toLonLat, fmtGPS, MSL0, AIRSPACE_NM } from './estates-data.js';
-import { buildEstate, buildMissouri, buildAircraft, rideHorse } from './estate-world.js';
+import { buildEstate, buildMissouri, buildAircraft } from './estate-world.js';
+import { BREEDS, HORSE_MISSIONS, gait, buildTeam, buildMarker, MountedPatrol, buildHorseBreed } from './estate-horses.js';
 import { buildRunner, animateHuman } from './truth-ave-humans.js';
 import { JetCore, KT, FT, AIRCRAFT } from './jet-core.js';
 import { GlassAvionics } from './jet-avionics.js';
 import { ATC, radioVoices } from './jet-atc.js';
 import { ImageryGround, IMAGERY_CREDIT } from './geo-tiles.js';
+import { Terrain, TERRAIN_CREDIT } from './geo-terrain.js';
 import { arriveCity } from './truth-ave-travel.js';
 import { createChat, chatTyping } from './bb-chat.js';
 
@@ -45,9 +47,14 @@ scene.add(sun, sun.target);
 const resize = () => { renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); };
 addEventListener('resize', resize); resize();
 
-buildMissouri(scene);
-const imagery = new ImageryGround(scene, { enabled: !params.has('noimagery'), anisotropy: renderer.capabilities.getMaxAnisotropy() });
-const estates = Object.fromEntries(ESTATES.map((e) => { const b = buildEstate(e, { low: params.get('quality') === 'low' }); scene.add(b.root); return [e.id, b]; }));
+// Real Missouri: elevation (geo-terrain.js) under real aerial imagery (geo-tiles.js), every estate levelled on its real ground
+const terrain = new Terrain({ enabled: !params.has('flat') });
+const missouri = buildMissouri(scene, { terrain: terrain.enabled });
+const fallbackTex = missouri.farm.clone(); fallbackTex.repeat.set(10, 10); fallbackTex.needsUpdate = true;
+const imagery = new ImageryGround(scene, { enabled: !params.has('noimagery'), terrain, fallback: terrain.enabled ? fallbackTex : null, anisotropy: renderer.capabilities.getMaxAnisotropy() });
+const estates = Object.fromEntries(ESTATES.map((e) => { const b = buildEstate(e, { low: params.get('quality') === 'low' }); scene.add(b.root); b.pad = terrain.addPad(e.x, e.z - 170, 900, 700); terrain.load(e.lon, e.lat, 12); return [e.id, b]; }));
+const ground = (x, z) => terrain.height(x, z);
+let terrainDirty = true; terrain.onChange(() => { terrainDirty = true; });
 
 /* ---------------- state ---------------- */
 const st = { mode: 'menu', estate: null, rate: 1, view: 'cockpit', capsArm: 0, saveT: 0, t: 0, aircraft: AIRCRAFT[loadSave().aircraft] ? loadSave().aircraft : 'sj50' };
@@ -74,32 +81,39 @@ function walk(dt) {
   let f = 0, r = 0; if (!chatTyping()) { if (keys.has('KeyW') || keys.has('ArrowUp')) f += 1; if (keys.has('KeyS') || keys.has('ArrowDown')) f -= 1; if (keys.has('KeyD') || keys.has('ArrowRight')) r += 1; if (keys.has('KeyA') || keys.has('ArrowLeft')) r -= 1; }
   f += touchMove.y; r += touchMove.x;
   const run = keys.has('ShiftLeft') || keys.has('ShiftRight'), mag = Math.min(1, Math.hypot(f, r));
-  const sp = me.horse ? (run ? 11 : 4) : (run ? 5.5 : 2.4);
+  if (st.wagon) { driveWagon(dt, f, r, run); interactions(b); return; }
+  const br = me.horse ? BREEDS[me.horse.userData.breed] : null;
+  const sp = br ? (run ? br.gallop : br.walk * 1.6) : (run ? 5.5 : 2.4);
   const fx = Math.sin(me.camYaw), fz = Math.cos(me.camYaw), rx = -fz, rz = fx;
   let vx = (fx * f + rx * r), vz = (fz * f + rz * r); const n = Math.hypot(vx, vz) || 1; vx /= n; vz /= n;
-  me.speed = mag * sp;
-  if (mag > 0.05) {
-    me.yaw = Math.atan2(vx, vz);
-    const nx = me.x + vx * me.speed * dt, nz = me.z + vz * me.speed * dt;
+  me.speed += ((mag > 0.05 ? mag * sp : 0) - me.speed) * Math.min(1, dt * (br ? 2.5 : 8)); // horses build up speed
+  if (me.speed > 0.05) {
+    if (mag > 0.05) me.yaw += wrap(Math.atan2(vx, vz) - me.yaw) * Math.min(1, dt * (br ? 4 : 12));
+    const nx = me.x + Math.sin(me.yaw) * me.speed * dt, nz = me.z + Math.cos(me.yaw) * me.speed * dt;
     if (!blocked(nx, me.z)) me.x = nx; if (!blocked(me.x, nz)) me.z = nz;
-    const lx = me.x - b.e.x, lz = me.z - b.e.z; me.x = b.e.x + clamp(lx, -260, 260); me.z = b.e.z + clamp(lz, -980, 250);
   }
+  const gy = ground(me.x, me.z);
   if (me.horse) {
-    rideHorse(me.horse, me.mesh, dt, st.t, { speed: me.speed, yaw: me.yaw });
-    me.horse.position.set(me.x - b.e.x, 0, me.z - b.e.z);
-    me.mesh.position.set(me.x, 1.35, me.z); me.mesh.rotation.y = me.yaw; animateHuman(me.mesh, dt, 0, 0);
-  } else { me.mesh.position.set(me.x, 0, me.z); me.mesh.rotation.y = me.yaw; animateHuman(me.mesh, dt, me.speed, 0); }
+    const sc = BREEDS[me.horse.userData.breed].scale;
+    me.horse.position.set(me.x, gy, me.z); me.horse.rotation.y = me.yaw; gait(me.horse, st.t, me.speed);
+    me.mesh.position.set(me.x, gy + 1.35 * sc, me.z); me.mesh.rotation.y = me.yaw; animateHuman(me.mesh, dt, 0, 0);
+  } else { me.mesh.position.set(me.x, gy, me.z); me.mesh.rotation.y = me.yaw; animateHuman(me.mesh, dt, me.speed, 0); }
   // camera: third person, orbit with the mouse
   const back = me.horse ? 8 : 5.5, h = me.horse ? 3.6 : 2.6;
-  camera.position.set(me.x - Math.sin(me.camYaw) * back * Math.cos(me.camPitch), h + Math.sin(me.camPitch) * back, me.z - Math.cos(me.camYaw) * back * Math.cos(me.camPitch));
-  camera.lookAt(me.x, me.horse ? 2.6 : 1.6, me.z);
+  camera.position.set(me.x - Math.sin(me.camYaw) * back * Math.cos(me.camPitch), gy + h + Math.sin(me.camPitch) * back, me.z - Math.cos(me.camYaw) * back * Math.cos(me.camPitch));
+  camera.position.y = Math.max(camera.position.y, ground(camera.position.x, camera.position.z) + 0.6);
+  camera.lookAt(me.x, gy + (me.horse ? 2.6 : 1.6), me.z);
+  pets(dt);
   interactions(b);
 }
 let near = null;
 function interactions(b) {
   let best = null, d0 = 1e9;
   for (const it of b.interact) { const d = Math.hypot(me.x - (b.e.x + it.x), me.z - (b.e.z + it.z)); if (d < it.r && d < d0) { d0 = d; best = it; } }
-  if (me.horse) best = { kind: 'dismount', label: 'Get down off the horse' };
+  for (const h of st.loose) { const d = Math.hypot(me.x - h.position.x, me.z - h.position.z); if (d < 4 && d < d0) { d0 = d; best = { kind: 'loose', h, label: `Ride ${h.userData.name}` }; } }
+  for (const h of st.pets) { const d = Math.hypot(me.x - h.position.x, me.z - h.position.z); if (d < 3 && d < d0 && !me.horse) { d0 = d; best = { kind: 'pet', h, label: `Pet ${h.userData.name}` }; } }
+  if (st.wagon) best = { kind: 'unhitch', label: st.mission ? 'Abandon the hay run' : 'Climb down from the wagon' };
+  else if (me.horse) best = { kind: 'dismount', label: `Get down off ${me.horse.userData.name}` };
   near = best; const p = $('es-prompt');
   if (!best) { p.hidden = true; return; }
   const lbl = best.kind === 'garage' ? `${best.label} ${b.e.city} (Truth Ave)` : best.kind === 'plane' ? `Fly the ${AIRCRAFT[best.plane].name} (${AIRCRAFT[best.plane].kind})` : best.label;
@@ -109,17 +123,154 @@ function use() {
   const b = estates[st.estate]; if (!near || !b) return;
   if (near.kind === 'garage') { autosave(); toast(`Pulling out of the garage — next stop, ${b.e.city}.`); setTimeout(() => arriveCity(b.e.id, { veh: near.veh, color: near.color, hp: 100, heat: 0 }), 700); return; }
   if (near.kind === 'horse' && !me.horse) {
-    const horses = b.animals.filter((a) => a.mesh.userData.kind === 'horse');
-    const h = horses.sort((a, c) => a.mesh.position.distanceTo(new THREE.Vector3(me.x - b.e.x, 0, me.z - b.e.z)) - c.mesh.position.distanceTo(new THREE.Vector3(me.x - b.e.x, 0, me.z - b.e.z)))[0];
-    if (h) { me.horse = h.mesh; toast('Up in the saddle. Shift to gallop, E to get down.'); }
-    return;
+    const here = new THREE.Vector3(me.x - b.e.x, 0, me.z - b.e.z);
+    const h = b.horses.filter((x) => !x.userData.away && BREEDS[x.userData.breed].role !== 'pet').sort((a, c) => a.position.distanceTo(here) - c.position.distanceTo(here))[0];
+    if (h) mount(h, b); return;
   }
-  if (near.kind === 'dismount') { me.horse.userData.ridden = false; me.horse.userData.walking = false; me.horse.userData.wait = 3; me.horse = null; toast('Back on your feet.'); return; }
+  if (near.kind === 'loose') { st.loose = st.loose.filter((x) => x !== near.h); mount(near.h, null); return; }
+  if (near.kind === 'dismount') { dismount(); return; }
+  if (near.kind === 'unhitch') { endWagon(st.mission ? 'You left the hay wagon at the side of the road.' : 'Climbed down from the wagon.'); if (st.mission) endMission(false, ''); return; }
+  if (near.kind === 'stable') { openStable(); return; }
+  if (near.kind === 'pet') { toast(`${near.h.userData.name} nuzzles your hand. ❤`); near.h.userData.happy = 2; return; }
   if (near.kind === 'chickens') { const n = 3 + Math.floor(Math.random() * 6); const v = patchSave((s) => { s.eggs = (s.eggs || 0) + n; }); toast(`You collected ${n} eggs. ${v.eggs} eggs in the basket all told.`); return; }
   if (near.kind === 'sheep') { toast('Fourteen sheep, all accounted for. The flock looks good.'); return; }
+  if ((near.kind === 'plane' || near.kind === 'jet') && (me.horse || st.wagon)) { toast('Get down off the horse first.'); return; }
   if (near.kind === 'plane') { pickAircraft(near.plane); openPlan(); return; }
   if (near.kind === 'jet') { openPlan(); return; }
 }
+
+/* ---------------- the stable: horses, pets, the wagon, missions ---------------- */
+st.loose = []; st.pets = [];
+function toWorld(h, b) { if (h.parent === scene) return; const w = new THREE.Vector3(); h.getWorldPosition(w); b.root.remove(h); h.position.copy(w); scene.add(h); h.userData.away = true; }
+function toHome(h, b) { if (h.parent === b.root) return; scene.remove(h); h.position.set(h.position.x - b.e.x, 0, h.position.z - b.e.z); b.root.add(h); h.userData.away = false; h.userData.ridden = false; h.userData.walking = false; h.userData.wait = 3; }
+function mount(h, b) {
+  if (b) toWorld(h, b); h.userData.ridden = true; me.horse = h; me.speed = 0;
+  me.x = h.position.x; me.z = h.position.z; me.yaw = h.rotation.y; me.camYaw = me.yaw;
+  const br = BREEDS[h.userData.breed];
+  toast(`Up on ${h.userData.name === br.name ? 'the ' + br.name : h.userData.name}. Shift to ${br.role === 'pull' ? 'get her moving' : 'gallop'} (${Math.round(br.gallop * 2.237)} mph), E to get down. Ride anywhere — the land is real.`, 4500);
+}
+function nearestOwnEstate(x, z) { let best = null, d0 = 1e12; for (const b of Object.values(estates)) { const d = Math.hypot(x - b.e.x, z - b.e.z); if (d < d0) { d0 = d; best = b; } } return { b: best, d: d0 }; }
+function dismount() {
+  const h = me.horse; if (!h) return; me.horse = null; me.speed = 0; h.userData.ridden = false;
+  const { b, d } = nearestOwnEstate(h.position.x, h.position.z);
+  if (b && d < 400 && b.horses.includes(h)) { toHome(h, b); toast(`${h.userData.name} trots back to the paddock.`); }
+  else { st.loose.push(h); toast(`You left ${h.userData.name} here. Come back and press E to ride again.`, 3500); }
+  me.x += Math.cos(me.yaw) * 1.4; me.z -= Math.sin(me.yaw) * 1.4;
+}
+function pets(dt) {
+  for (const [i, h] of st.pets.entries()) {
+    const br = BREEDS[h.userData.breed], back = 3 + i * 2.2, side = i % 2 ? 1.8 : -1.8;
+    const tx = me.x - Math.sin(me.yaw) * back + Math.cos(me.yaw) * side, tz = me.z - Math.cos(me.yaw) * back - Math.sin(me.yaw) * side;
+    const dx = tx - h.position.x, dz = tz - h.position.z, d = Math.hypot(dx, dz), v = d > 1 ? Math.min(br.gallop, d * 1.6) : 0;
+    if (d > 60) { h.position.set(tx, 0, tz); } // catch up after a gallop
+    else if (v > 0) { h.rotation.y += wrap(Math.atan2(dx, dz) - h.rotation.y) * Math.min(1, dt * 5); h.position.x += Math.sin(h.rotation.y) * v * dt; h.position.z += Math.cos(h.rotation.y) * v * dt; }
+    h.position.y = ground(h.position.x, h.position.z); gait(h, st.t, v);
+    if (h.userData.happy > 0) { h.userData.happy -= dt; h.userData.head.rotation.x = Math.sin(st.t * 12) * 0.3; }
+  }
+}
+function setPets(follow) {
+  const b = estates[st.estate];
+  if (follow) { for (const h of b.horses.filter((x) => BREEDS[x.userData.breed].role === 'pet')) { if (!st.pets.includes(h)) { toWorld(h, b); st.pets.push(h); } } toast(`${st.pets.map((h) => h.userData.name).join(' and ')} will follow you.`); }
+  else { for (const h of st.pets) { const { b: hb } = nearestOwnEstate(h.position.x, h.position.z); const home = Object.values(estates).find((x) => x.horses.includes(h)); if (home) { h.position.set(home.e.x + rnd(-20, 20), 0, home.e.z + 80); toHome(h, home); } void hb; } st.pets = []; toast('The pets went home to the lawn.'); }
+}
+const rnd = (a, b) => a + Math.random() * (b - a);
+function openStable() {
+  const b = estates[st.estate]; $('es-stable-where').textContent = `${b.e.estate} · ${b.e.city.toUpperCase()}`;
+  const hb = $('es-horses'); hb.textContent = '';
+  for (const h of b.horses) {
+    const br = BREEDS[h.userData.breed], c = document.createElement('button'); c.type = 'button'; c.className = 'es-ac';
+    c.innerHTML = `<b>${h.userData.name === br.name ? br.name : `${h.userData.name} · ${br.name}`}</b><span class="tag">${{ fast: 'RUNS FAST', ride: 'ALL-ROUND', pull: 'PULLS', pet: 'PET' }[br.role]}</span><span>${Math.round(br.gallop * 2.237)} mph gallop</span><i>${br.blurb}</i>`;
+    c.disabled = br.role === 'pet' || h.userData.away;
+    c.addEventListener('click', () => { $('es-stable').hidden = true; if (me.horse) dismount(); mount(h, b); });
+    hb.append(c);
+  }
+  const pb = $('es-pets'); pb.textContent = '';
+  const follow = document.createElement('button'); follow.type = 'button'; follow.className = 'es-btn' + (st.pets.length ? '' : ' gold');
+  follow.textContent = st.pets.length ? 'Send the pets home' : `Bring ${b.horses.filter((x) => BREEDS[x.userData.breed].role === 'pet').map((x) => x.userData.name).join(' and ')} along`;
+  follow.addEventListener('click', () => { setPets(!st.pets.length); $('es-stable').hidden = true; }); pb.append(follow);
+  const mb = $('es-missions'); mb.textContent = '';
+  const best = loadSave().horseBest || {};
+  for (const m of HORSE_MISSIONS) {
+    const c = document.createElement('button'); c.type = 'button'; c.className = 'es-btn es-dest';
+    c.innerHTML = `<b>${m.name} · +${m.reward} AFK</b><span>${m.brief}${best[m.id] ? ` Best: ${fmtT(best[m.id])}.` : ''}</span>`;
+    c.addEventListener('click', () => { $('es-stable').hidden = true; startMission(m); }); mb.append(c);
+  }
+  $('es-stable').hidden = false;
+}
+$('es-stable-close').addEventListener('click', () => { $('es-stable').hidden = true; });
+const fmtT = (s) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+// the Clydesdale team and the hay wagon
+function startWagon(b) {
+  if (me.horse) dismount();
+  const g = buildTeam(), x = b.e.x + 70, z = b.e.z + 42; scene.add(g);
+  st.wagon = { g, x, z, yaw: Math.atan2(st.mission ? st.mission.target.x - x : 1, st.mission ? st.mission.target.z - z : 0), v: 0 };
+  me.camYaw = st.wagon.yaw; toast('On the bench. W to get the team moving, A/D to steer, S to slow. Clydesdales pull — they don\u2019t race.', 5000);
+}
+function driveWagon(dt, f, r, run) {
+  const w = st.wagon, top = run ? 9 : 6.5;
+  w.v = clamp(w.v + (f > 0 ? f * 1.4 : f < 0 ? f * 3 : -0.6) * dt, 0, top);
+  w.yaw += r * 0.55 * Math.min(1, w.v / 2.5) * dt;
+  w.x += Math.sin(w.yaw) * w.v * dt; w.z += Math.cos(w.yaw) * w.v * dt;
+  const gy = ground(w.x, w.z), ahead = ground(w.x + Math.sin(w.yaw) * 3, w.z + Math.cos(w.yaw) * 3);
+  w.g.position.set(w.x, gy, w.z); w.g.rotation.set(-Math.atan2(ahead - gy, 3) * 0.8, w.yaw, 0, 'YXZ');
+  for (const h of w.g.userData.horses) gait(h, st.t, w.v * 1.2);
+  for (const wh of w.g.userData.wheels) wh.rotation.x += w.v * dt / 0.55;
+  const seat = w.g.userData.bench.clone().applyEuler(w.g.rotation).add(w.g.position);
+  me.x = w.x; me.z = w.z; me.yaw = w.yaw; me.mesh.position.copy(seat); me.mesh.rotation.y = w.yaw; animateHuman(me.mesh, dt, 0, 0);
+  me.camYaw += wrap(w.yaw - me.camYaw) * Math.min(1, dt * 1.5);
+  camera.position.set(w.x - Math.sin(me.camYaw) * 13, gy + 6 + me.camPitch * 6, w.z - Math.cos(me.camYaw) * 13); camera.lookAt(w.x, gy + 2, w.z);
+  me.speed = w.v;
+}
+function endWagon(msg) { if (!st.wagon) return; scene.remove(st.wagon.g); const w = st.wagon; st.wagon = null; me.x = w.x + Math.cos(w.yaw) * 2.5; me.z = w.z - Math.sin(w.yaw) * 2.5; if (msg) toast(msg); }
+// missions
+const patrol = new MountedPatrol(scene, (x, z) => ground(x, z));
+function startMission(def) {
+  if (st.mission) endMission(false, '');
+  const b = estates[st.estate], tx = b.e.x + Math.sin(def.bearing) * def.dist, tz = b.e.z + Math.cos(def.bearing) * def.dist;
+  const m = st.mission = { def, b, target: { x: tx, z: tz }, t: 0, markers: [], rings: [], idx: 0, lostT: 0, patrolAt: 6 };
+  const put = (g, x, z) => { g.position.set(x, ground(x, z), z); scene.add(g); m.markers.push(g); return g; };
+  if (def.kind === 'wagon') { put(buildMarker('CROSSROADS MARKET', 0xf5b942), tx, tz); startWagon(b); }
+  if (def.kind === 'sprint') {
+    if (!me.horse || BREEDS[me.horse.userData.breed].role !== 'fast') { const fast = b.horses.find((h) => h.userData.breed === 'thoroughbred' && !h.userData.away) || b.horses.find((h) => BREEDS[h.userData.breed].role === 'fast' && !h.userData.away); if (me.horse) dismount(); if (fast) mount(fast, b); }
+    for (let i = 1; i <= def.rings; i++) { const along = def.dist * i, side = (i % 2 ? 1 : -1) * 140, x = me.x + Math.sin(def.bearing) * along + Math.cos(def.bearing) * side, z = me.z + Math.cos(def.bearing) * along - Math.sin(def.bearing) * side; m.rings.push(put(buildMarker(`RING ${i}`, i === def.rings ? 0x22c55e : 0x38e8ff, true), x, z)); }
+    m.target = { x: m.rings[0].position.x, z: m.rings[0].position.z };
+  }
+  if (def.kind === 'posse') { if (!me.horse) { const h = b.horses.find((x) => x.userData.breed === 'arabian' && !x.userData.away) || b.horses.find((x) => BREEDS[x.userData.breed].role !== 'pet' && !x.userData.away); if (h) mount(h, b); } put(buildMarker('RIVER CROSSING', 0x38bdf8), tx, tz); }
+  $('es-mission').hidden = false; $('es-mission-name').textContent = def.name;
+  toast(def.brief, 6500);
+}
+function missionFrame(dt) {
+  const m = st.mission; if (!m) return; m.t += dt;
+  const d = Math.hypot(m.target.x - me.x, m.target.z - me.z), left = m.def.time - m.t, el = $('es-mission');
+  let line = `${Math.round(d).toLocaleString()} m to go · ${fmtT(Math.max(0, left))} left`;
+  if (m.def.kind === 'wagon') { if (!st.wagon) return endMission(false, 'The hay never made it.'); if (d < 14) return endMission(true, 'Hay delivered to the crossroads market. The farmers wave you off.'); }
+  if (m.def.kind === 'sprint') {
+    line = `RING ${m.idx + 1}/${m.def.rings} · ${Math.round(d)} m · ${fmtT(m.t)}`;
+    if (d < 7) { m.rings[m.idx].visible = false; m.idx++; if (m.idx >= m.def.rings) return endMission(true, `Sprint finished in ${fmtT(m.t)}.`); m.target = { x: m.rings[m.idx].position.x, z: m.rings[m.idx].position.z }; toast(`Ring ${m.idx} ✓`, 900); }
+  }
+  if (m.def.kind === 'posse') {
+    if (m.t > m.patrolAt && !patrol.units.length) { patrol.spawn(me.x, me.z, me.yaw, 3); toast('MOUNTED PATROL — "Pull up and hand over that page!" Ride!', 4000); }
+    if (patrol.units.length) {
+      const r = patrol.update(dt, st.t, me.x, me.z, me.speed);
+      line += ` · patrol ${Math.round(r.nearest)} m`; el.classList.toggle('hot', r.nearest < 60);
+      if (r.caught) return endMission(false, 'The Mounted Patrol rode you down and took the page. Back to the estate.', true);
+      m.lostT = r.nearest > 900 ? m.lostT + dt : 0;
+      if (m.lostT > 12) return endMission(true, 'You lost the Mounted Patrol in the hills. The page is yours.');
+    }
+    if (d < 25) return endMission(true, 'You made the river crossing. The Mounted Patrol reins in at the bank.');
+  }
+  if (left <= 0) return endMission(false, 'Out of time.');
+  $('es-mission-line').textContent = line;
+}
+function endMission(ok, msg, caught = false) {
+  const m = st.mission; if (!m) return; st.mission = null;
+  for (const g of m.markers) scene.remove(g); patrol.clear(); $('es-mission').hidden = true; $('es-mission').classList.remove('hot');
+  if (st.wagon && ok) endWagon(null);
+  if (ok) { const v = patchSave((s) => { s.afk = (s.afk ?? 250) + m.def.reward; if (m.def.kind === 'sprint') { s.horseBest = s.horseBest || {}; s.horseBest[m.def.id] = Math.min(s.horseBest[m.def.id] || 1e9, m.t); } }); toast(`${msg} +${m.def.reward} AFK (${v.afk.toLocaleString()} AFK).`, 5000); }
+  else if (msg) toast(msg, 4500);
+  if (caught) fade(() => { if (st.wagon) endWagon(null); if (me.horse) { const h = me.horse; dismount(); const home = Object.values(estates).find((x) => x.horses.includes(h)); if (home && h.parent === scene) { st.loose = st.loose.filter((x) => x !== h); toHome(h, home); h.position.set(rnd(80, 140), 0, rnd(25, 80)); } } placeAtEstate(m.b.e.id); });
+}
+$('es-mission-quit').addEventListener('click', () => { if (st.wagon) endWagon(null); endMission(false, 'Mission abandoned.'); });
 
 /* ---------------- flight ---------------- */
 let jet = null, jetMesh = null, cockpit = null, av = null, atc = null, plan = null, airborne = false;
@@ -146,7 +297,7 @@ function pickAircraft(id) { if (!AIRCRAFT[id]) return; st.aircraft = id; patchSa
 function startFlight(fromId, toId, resume = null) {
   const from = ESTATE[fromId], to = toId ? ESTATE[toId] : null, rw = runwayOf(from);
   const type = (resume && resume.type) || st.aircraft, AC = AIRCRAFT[type]; st.flying = type;
-  jet = new JetCore(type); jet.msl0 = MSL0; EYE.fromArray(AC.eye); jet.wind = { dir: (250 + Math.random() * 50) * Math.PI / 180, kt: 4 + Math.random() * 10, gust: 0.6 + Math.random() * 0.8 };
+  jet = new JetCore(type); jet.msl0 = MSL0; jet.ground = ground; EYE.fromArray(AC.eye); jet.wind = { dir: (250 + Math.random() * 50) * Math.PI / 180, kt: 4 + Math.random() * 10, gust: 0.6 + Math.random() * 0.8 };
   const fx = Math.sin(rw.heading), fz = -Math.cos(rw.heading);
   jet.place(rw.x - fx * (rw.length / 2 - 70), rw.z - fz * (rw.length / 2 - 70), rw.heading); jet.flaps = 1;
   if (resume) { jet.pos.fromArray(resume.pos); jet.vel.fromArray(resume.vel); Object.assign(jet, { heading: resume.heading, pitch: resume.pitch, roll: resume.roll, n1: resume.n1, throttle: resume.throttle, flaps: resume.flaps, gear: resume.gear, onGround: resume.onGround }); jet.updateQuat(); }
@@ -457,12 +608,12 @@ function netUpdate(dt) {
   if (now - net.lastSent > 0.15 && st.mode !== 'menu') {
     net.lastSent = now;
     if (st.mode === 'flight' && jet) netSend({ t: 'pos', x: +jet.pos.x.toFixed(1), y: +clamp(jet.pos.y, 0, 5999).toFixed(1), z: +jet.pos.z.toFixed(1), yaw: +(((jet.heading % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI)).toFixed(3), s: +Math.min(199, jet.gs).toFixed(1), k: PLANE_K[jet.ac.id] || 1, b: false });
-    else if (st.mode === 'estate') netSend({ t: 'pos', x: +me.x.toFixed(2), y: 1.75, z: +me.z.toFixed(2), yaw: +(((me.yaw % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI)).toFixed(3), s: +me.speed.toFixed(2), k: me.horse ? 2 : 0, b: false });
+    else if (st.mode === 'estate') netSend({ t: 'pos', x: +me.x.toFixed(2), y: 1.75, z: +me.z.toFixed(2), yaw: +(((me.yaw % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI)).toFixed(3), s: +me.speed.toFixed(2), k: st.wagon ? 7 : me.horse ? 2 : 0, b: false });
   }
   const k = Math.min(1, dt * 6);
   for (const p of net.remote.values()) {
     const g = p.mesh.position, flying = !!K_PLANE[p.k];
-    g.x += (p.tx - g.x) * k; g.z += (p.tz - g.z) * k; g.y += ((flying ? p.ty - AIRCRAFT[K_PLANE[p.k]].gearHeight : 0) - g.y) * k;
+    g.x += (p.tx - g.x) * k; g.z += (p.tz - g.z) * k; g.y += ((flying ? p.ty - AIRCRAFT[K_PLANE[p.k]].gearHeight : ground(g.x, g.z)) - g.y) * k;
     const yaw = flying ? -p.tyaw : p.tyaw; let dy = wrap(yaw - p.mesh.rotation.y); p.mesh.rotation.y += dy * k;
     if (!flying) animateHuman(p.mesh, dt, p.s || 0, 0);
   }
@@ -477,11 +628,12 @@ if (!params.has('offline')) netConnect();
 
 /* ---------------- GPS readout (every vehicle: the jet, you on foot or horseback) ---------------- */
 const gpsEl = document.createElement('div'); gpsEl.className = 'es-tag'; gpsEl.id = 'es-gps'; document.body.append(gpsEl);
-const credit = document.createElement('div'); credit.className = 'es-help'; credit.id = 'es-credit'; credit.textContent = IMAGERY_CREDIT; document.body.append(credit);
+const credit = document.createElement('div'); credit.className = 'es-help'; credit.id = 'es-credit'; credit.textContent = `${IMAGERY_CREDIT} · ${TERRAIN_CREDIT}`; document.body.append(credit);
 function gps() {
   const p = st.mode === 'flight' && jet ? jet.pos : st.mode === 'estate' ? { x: me.x, z: me.z } : null; if (!p) { gpsEl.hidden = true; return; }
   const { lon, lat } = toLonLat(p.x, p.z); gpsEl.hidden = false;
-  gpsEl.textContent = `GPS ${fmtGPS(lon, lat)}${st.mode === 'flight' && jet ? ` · ${Math.round(jet.msl * FT)} FT MSL · GS ${Math.round(jet.gs * KT)} KT` : ''} · ${imagery.status}`;
+  const elevFt = Math.round((ground(p.x, p.z) + MSL0) * FT);
+  gpsEl.textContent = `GPS ${fmtGPS(lon, lat)} · GROUND ${elevFt.toLocaleString()} FT${st.mode === 'flight' && jet ? ` · ${Math.round(jet.msl * FT).toLocaleString()} FT MSL · GS ${Math.round(jet.gs * KT)} KT` : ''} · ${terrain.status} · ${imagery.status}`;
 }
 
 /* ---------------- loop ---------------- */
@@ -489,12 +641,13 @@ let last = performance.now();
 function loop(now) {
   requestAnimationFrame(loop);
   const dt = Math.min(0.05, (now - last) / 1000); last = now; st.t += dt;
-  if (st.mode === 'estate') walk(dt);
+  if (st.mode === 'estate') { walk(dt); missionFrame(dt); }
   else if (st.mode === 'flight' && jet && !st.paused) flyFrame(dt);
-  else if (st.mode === 'menu') { const e = ESTATE[deeds().owned[0] || 'kc'], a = st.t * 0.05; camera.position.set(e.x + Math.sin(a) * 260, 90, e.z + Math.cos(a) * 260); camera.lookAt(e.x, 10, e.z - 60); }
+  else if (st.mode === 'menu') { const e = ESTATE[deeds().owned[0] || 'kc'], a = st.t * 0.05; const py = estates[e.id].pad.h ?? 0; camera.position.set(e.x + Math.sin(a) * 260, py + 90, e.z + Math.cos(a) * 260); camera.lookAt(e.x, py + 10, e.z - 60); }
   // estates near the camera animate and draw
-  for (const b of Object.values(estates)) { const d = Math.hypot(camera.position.x - b.e.x, camera.position.z - b.e.z); b.root.visible = d < 12000; if (d < 1500) b.tick(dt, st.t); }
-  const agl = Math.max(1, camera.position.y);
+  for (const b of Object.values(estates)) { const d = Math.hypot(camera.position.x - b.e.x, camera.position.z - b.e.z); b.root.visible = d < 12000; b.root.position.y = b.pad.h ?? 0; if (d < 1500) b.tick(dt, st.t); }
+  const agl = Math.max(1, camera.position.y - ground(camera.position.x, camera.position.z));
+  st.terrT = (st.terrT || 0) + dt; if (st.terrT > 1) { st.terrT = 0; terrain.around(camera.position.x, camera.position.z, agl > 3000 ? 2 : 1); if (terrainDirty) { terrainDirty = false; missouri.reground(terrain); } }
   imagery.update(dt, camera.position.x, camera.position.z, agl);
   scene.fog.near = agl > 800 ? 8000 : 900; scene.fog.far = agl > 800 ? 160000 : 16000;
   sun.position.set(camera.position.x + 300, camera.position.y + 600, camera.position.z + 200); sun.target.position.set(camera.position.x, Math.max(0, camera.position.y - 50), camera.position.z);
@@ -511,5 +664,5 @@ const at = params.get('at');
 if (at && deeds().owned.includes(at)) enterEstate(at, true);
 addEventListener('pagehide', autosave);
 
-window.Estates = { simulate(sec) { for (let i = 0; i < sec * 60 && st.mode === 'flight' && jet && !st.ended; i++) { st.t += 1 / 60; flyFrame(1 / 60); } }, toggleAP: () => toggleAP(), autoland: () => autoland(), ptt: () => ptt(), setView: (v) => setView(v), camera, scene, renderer, st, estates, get jet() { return jet; }, get atc() { return atc; }, get av() { return av; }, startFlight, enterEstate, autosave, me, imagery, deeds, buyDeed, net, comms, toLonLat };
+window.Estates = { simulateGround(sec) { for (let i = 0; i < sec * 30 && st.mode === 'estate'; i++) { st.t += 1 / 30; walk(1 / 30); missionFrame(1 / 30); } }, keys, startMission, openStable, mount, dismount, setPets, patrol, get mission() { return st.mission; }, terrain, ground, simulate(sec) { for (let i = 0; i < sec * 60 && st.mode === 'flight' && jet && !st.ended; i++) { st.t += 1 / 60; flyFrame(1 / 60); } }, toggleAP: () => toggleAP(), autoland: () => autoland(), ptt: () => ptt(), setView: (v) => setView(v), camera, scene, renderer, st, estates, get jet() { return jet; }, get atc() { return atc; }, get av() { return av; }, startFlight, enterEstate, autosave, me, imagery, deeds, buyDeed, net, comms, toLonLat };
 void DEED_PRICE; void pfdCanvas;
