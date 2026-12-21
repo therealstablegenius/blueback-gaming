@@ -11,6 +11,7 @@
 import * as THREE from './three.module.js';
 import { labelSprite } from './truth-ave-atlas.js';
 import { worldPBR, landmark, kitOn } from './kc-kit.js';
+import { buildLondon } from './london-landmarks.js';
 
 const FT = 0.3048, XMAX_FT = 299.2239;
 const archY = (xFt) => (693.8597 - 68.7672 * Math.cosh(0.0100333 * xFt)) * FT;
@@ -43,7 +44,7 @@ export function archGeometry(segments = 180) {
   return { geometry: flat, span: XMAX_FT * FT * 2, height: top + 16.46 / Math.sqrt(3) };
 }
 
-function shop(atlas, p, f) {
+export function shop(atlas, p, f) {
   const STYLE = {
     castle: { body: 0x16161a, trim: 0xf4f4f0, sign: '#f4f4f0', w: 13, h: 5.2, d: 11 },
     wok: { body: 0x8b1a1a, trim: 0xf5b942, sign: '#f5b942', w: 12, h: 5, d: 12 },
@@ -318,5 +319,6 @@ export function buildCitySet(atlas, set) {
   if (set.kind === 'stl') return buildStLouis(atlas, set);
   if (set.kind === 'como') return buildColumbia(atlas, set);
   if (set.kind === 'jc') return buildJeffCity(atlas, set);
+  if (set.kind === 'ldn') return buildLondon(atlas, set);
   return null;
 }

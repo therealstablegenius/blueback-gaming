@@ -428,7 +428,114 @@ const JC = makeCity({
   },
 });
 
-export const CITIES = Object.freeze({ kc: KC, stl: STL, como: COMO, jc: JC });
+
+// London: the Kansas City Werewolf's first city outside Missouri. Westminster to the Tower of London.
+// Traffic drives on the left. Stage facts are real; buildings stream from OpenStreetMap when online.
+const LDN = makeCity({
+  id: 'ldn', name: 'London', short: 'LDN', grid: 'LONDON GRID', police: 'MET POLICE', title: 'THE KANSAS CITY WEREWOLF: LONDON', game: 'The London Howl', bus: 'LONDON BUS', leftHand: true, werewolf: true,
+  anchor: Object.freeze({ lat: 51.5074, lon: -0.1278, alt: 20.0 }), // Charing Cross
+  landmarks: [
+    { name: 'COVENT GARDEN SAFE HOUSE', lat: 51.5117, lon: -0.1235, task: '1. Wake the Wolf in the Covent Garden Safe House' },
+    { name: 'HORSE GUARDS · WHITEHALL', lat: 51.5048, lon: -0.1269, task: "2. Steal a Guard's Horse at Horse Guards" },
+    { name: 'LONDON EYE · SOUTH BANK', lat: 51.5030, lon: -0.1185, task: '3. Signal the Pack from the London Eye' },
+    { name: 'SOMERSET HOUSE FOUNTAINS', lat: 51.5108, lon: -0.1160, task: '4. Cool the Fever in the Somerset House Fountains' },
+    { name: 'BUSH HOUSE · ALDWYCH', lat: 51.5126, lon: -0.1192, task: '5. Match the Old World Service Frequency at Bush House' },
+    { name: 'THE TOWER OF LONDON', lat: 51.5072, lon: -0.0790, task: '6. Slip Past the Beefeaters at the Tower of London' },
+    { name: 'TOWER BRIDGE', lat: 51.5057, lon: -0.0754, task: '7. Hold Tower Bridge Until the Moon Breaks Through' },
+    { name: 'PARLIAMENT STREET · THE FOLD', lat: 51.5036, lon: -0.1275, task: '8. Open the Fold on Parliament Street' },
+    { name: 'ELIZABETH TOWER · BIG BEN', lat: 51.5006, lon: -0.1275, task: '9. Climb Elizabeth Tower and Ring Big Ben' },
+  ],
+  arterials: [
+    { name: 'STRAND · FLEET ST · CANNON ST', lat1: 51.5112, lon1: -0.1268, lat2: 51.5112, lon2: -0.0790, width: 18 },
+    { name: 'WESTMINSTER BRIDGE RD', lat1: 51.5009, lon1: -0.1290, lat2: 51.5009, lon2: -0.1120, width: 20 },
+    { name: 'WHITEHALL · PARLIAMENT ST', lat1: 51.5080, lon1: -0.1266, lat2: 51.5000, lon2: -0.1266, width: 20 },
+    { name: 'WATERLOO BRIDGE · LANCASTER PL', lat1: 51.5128, lon1: -0.1178, lat2: 51.5040, lon2: -0.1178, width: 18 },
+    { name: 'SOUTHWARK ST · THE CUT', lat1: 51.5048, lon1: -0.1150, lat2: 51.5048, lon2: -0.0890, width: 16 },
+    { name: 'LONDON BRIDGE · KING WILLIAM ST', lat1: 51.5125, lon1: -0.0877, lat2: 51.5030, lon2: -0.0877, width: 18 },
+    { name: 'GREAT TOWER ST · TOWER HILL', lat1: 51.5098, lon1: -0.0877, lat2: 51.5098, lon2: -0.0725, width: 16 },
+    { name: 'TOWER BRIDGE', lat1: 51.5068, lon1: -0.0754, lat2: 51.5010, lon2: -0.0754, width: 18 },
+    { name: 'ST KATHARINE WAY', lat1: 51.5068, lon1: -0.0760, lat2: 51.5068, lon2: -0.0725, width: 14 },
+    { name: 'TOWER BRIDGE APPROACH', lat1: 51.5100, lon1: -0.0727, lat2: 51.5068, lon2: -0.0727, width: 14 },
+  ],
+  arterialOSM: /strand|fleet street|cannon street|westminster bridge|whitehall|parliament street|lancaster place|waterloo bridge|southwark street|the cut|london bridge|king william street|great tower street|tower hill|tower bridge|st katharine/i,
+  truth: { lat1: 51.5003, lat2: 51.5040, lon: -0.1275, width: 10 },
+  railLat: 51.5030, railLon: [-0.1150, -0.0890],
+  osmBbox: '51.4985,-0.1300,51.5145,-0.0725',
+  offline: [51.4990, -0.1295, 51.5140, -0.0730],
+  labels: { home: 'SAFE HOUSE · COVENT GARDEN', marquee: 'THE STRAND · THEATRELAND', bodega: 'OFF-LICENCE · SHUT', spire: 'TOWER BRIDGE' },
+  tasks: [
+    { zone: 'COVENT GARDEN', title: '1. Wake the Wolf in the Covent Garden Safe House' },
+    { zone: 'HORSE GUARDS', title: "2. Steal a Guard's Horse at Horse Guards" },
+    { zone: 'SOUTH BANK', title: '3. Signal the Pack from the London Eye' },
+    { zone: 'SOMERSET HOUSE', title: '4. Cool the Fever in the Somerset House Fountains' },
+    { zone: 'ALDWYCH', title: '5. Match the Old World Service Frequency at Bush House' },
+    { zone: 'THE TOWER', title: '6. Slip Past the Beefeaters at the Tower of London' },
+    { zone: 'TOWER BRIDGE', title: '7. Hold Tower Bridge Until the Moon Breaks Through' },
+    { zone: 'THE FOLD', title: '8. Open the Fold on Parliament Street' },
+    { zone: 'BIG BEN', title: '9. CURSE BREAKER: Climb Elizabeth Tower and Ring Big Ben' },
+  ],
+  story: {
+    title: 'THE LONDON HOWL',
+    intro: 'You were bitten on Truth Ave and you ran. Kansas City to Heathrow, the moon behind you the whole way. Tonight it rises full over the Thames and the Kansas City werewolf wakes up in a Covent Garden safe house with no passport and no pack. Howard, the Oracle, followed you across the ocean. He says the curse breaks for one sound only: Big Ben, rung by your own hands. Eight stages carry you across London. The ninth is the bell.',
+    scripts: {
+      intro: "Good evening, wolf. You ran a long way from Truth Ave to end up on my side of the river. London has kept its ledgers since the Normans, and tonight yours opens at Covent Garden. Eight stages across the city. The ninth is the bell in Elizabeth Tower. Ring it and the curse breaks.",
+      broadcast: "Hear the river, wolf? Two thousand years of London have gone down the Thames. Keep to the left, mind the Met, and run for the stages. The fog is coming up from the water, and so am I.",
+      truthOpen: "The fold is open on Parliament Street. Cross now and walk out a man — or climb the tower and ring the bell, and walk out free.",
+      soulSevered: "The Great Bell rang thirteen and a half tonnes of bronze across Westminster. The curse is broken, wolf. Step through.",
+      winWithSoul: "You came down from Elizabeth Tower as the bell's last note rolled across the Thames. The moon went behind the clouds and stayed there. The Kansas City werewolf flew home a man, with his soul and his AfroKoin.",
+      winWithoutSoul: "You made it out of the fold, but the bell never rang. The moon will be full again in twenty-nine days, and London will be waiting.",
+      captured: "Howard caught you in the fog under Westminster Bridge. 'Every wolf runs to the river,' he said. 'None of them can swim the ledger.'",
+      capturedLine: "Every wolf runs to the river, and every river runs to me.",
+      huntIntro: "You are Howard now, the Oracle in London. Westminster, the Strand, the Tower — all of it answers to your ledger. Fifteen minutes. Find the wolf.",
+      huntEnd: "The hunt is over. The fog lifts off the Thames and the bell waits for the next full moon.",
+    },
+    taunts: {
+      'COVENT GARDEN': ["Covent Garden has sold fruit and flowers since 1670. Tonight it sells you, wolf."],
+      'HORSE GUARDS': ["The King's Life Guard sits that horse for an hour at a stretch without moving. Can you hold still that long?", "Steal a horse in London and the whole Household Cavalry knows by morning."],
+      'SOUTH BANK': ["The Eye turns once every half hour. I turn every page."],
+      'SOMERSET HOUSE': ["Cool the fever, wolf. Fifty-five fountains and not one of them can wash out a curse."],
+      ALDWYCH: ["The BBC broadcast to the world from Bush House for seventy years. I broadcast to one wolf."],
+      'THE TOWER': ["The Beefeaters have guarded the Tower since the 1400s. They have seen wolves before.", "Six ravens at the Tower, wolf. Legend says if they ever leave, the kingdom falls. Don't feed them."],
+      'TOWER BRIDGE': ["Hold the bridge until the moon breaks through, wolf. The bascules lift for ships, not for you."],
+      'THE FOLD': ["Parliament makes the laws. I keep the ledger. Mind which one you break."],
+      'BIG BEN': ["Big Ben isn't the tower, wolf. It's the bell. Learn the difference before you climb.", "Three hundred and thirty-four steps to the belfry. Count them."],
+    },
+    beats: {
+      1: "Covent Garden: King Charles II granted a charter for a fruit, flower and vegetable market here in 1670.",
+      2: "Beefeaters don't ride. They're the Yeoman Warders of the Tower, on foot since Tudor times. The mounted sentries at Horse Guards are the King's Life Guard of the Household Cavalry.",
+      3: "The London Eye opened in 2000. It stands 135 metres tall, carries 32 capsules, and one turn takes about 30 minutes.",
+      4: "London drives on the left, and the Metropolitan Police have policed the city since Robert Peel founded them in 1829. That's why officers are still called bobbies.",
+      5: "Bush House on Aldwych was home to the BBC World Service from 1941 until 2012.",
+      6: "The Tower of London was begun by William the Conqueror after 1066. The Yeoman Warders have guarded it since Tudor times, and at least six ravens are kept there by tradition.",
+      7: "Tower Bridge opened in 1894. Its two bascules still lift so tall ships can pass up the Thames.",
+      8: "In 1834 fire destroyed most of the old Palace of Westminster. Charles Barry and Augustus Pugin designed the Parliament you see today.",
+      9: "Big Ben is the Great Bell, about 13.7 tonnes. The tower was renamed Elizabeth Tower in 2012 for Queen Elizabeth II's Diamond Jubilee. The bell first rang out in 1859.",
+    },
+  },
+  text: [
+    [/TRUTH AVE RELAY/g, 'THE LONDON HOWL'], [/Truth Ave Relay/g, 'The London Howl'], [/(^|[.!?:]\s+)Truth Ave/g, '$1The London Howl'], [/TRUTH AVE/g, 'THE LONDON HOWL'], [/Truth Ave/g, 'the London Howl'], [/TRUTH-AVE/g, 'THE LONDON HOWL'], [/the the London Howl/g, 'the London Howl'], [/THE THE LONDON HOWL/g, 'THE LONDON HOWL'],
+    [/KANSAS CITY/g, 'LONDON'], [/Kansas City/g, 'London'], [/\bKCMO\b/g, 'LONDON'], [/\bKCPD\b/g, 'MET POLICE'],
+    [/INDEPENDENCE AVE(NUE)?/g, 'THE STRAND'], [/Independence Ave(nue)?/g, 'the Strand'], [/Independence/g, 'the Strand'],
+    [/CLIFF DRIVE/g, 'THE SOUTH BANK'], [/Cliff Drive/g, 'the South Bank'],
+    [/THE PASEO/g, 'WHITEHALL'], [/The Paseo/g, 'Whitehall'], [/PASEO/g, 'WHITEHALL'], [/Paseo/g, 'Whitehall'],
+    [/18TH (&|&amp;) VINE/g, 'COVENT GARDEN'], [/18th (&|&amp;) Vine/g, 'Covent Garden'],
+    [/PROSPECT AVE(NUE)?/g, 'CANNON ST'], [/Prospect Ave(nue)?/g, 'Cannon Street'], [/PROSPECT/g, 'CANNON ST'], [/Prospect/g, 'Cannon Street'],
+    [/TRUMAN( RD)?/g, 'SOUTHWARK ST'], [/Truman( Rd)?/g, 'Southwark Street'], [/Northeast/g, 'Covent Garden'], [/NORTHEAST/g, 'COVENT GARDEN'],
+    [/\bRunner\b/g, 'wolf'], [/\bKC\b/g, 'LDN'],
+  ],
+  set: {
+    kind: 'ldn',
+    food: [
+      { kind: 'bbq', name: 'THE THAMES CHIPPY', sub: 'FISH & CHIPS · MUSHY PEAS', eat: 'a parcel of fish and chips', heal: 40, lat: 51.5116, lon: -0.1205 },
+      { kind: 'pizza', name: 'TOWER HILL PIE & MASH', sub: 'PIE · MASH · LIQUOR', eat: 'pie and mash', heal: 35, lat: 51.5104, lon: -0.0830 },
+      { kind: 'custard', name: 'WHITEHALL TEA ROOM', sub: 'SCONES · CLOTTED CREAM', eat: 'a scone with clotted cream', heal: 30, lat: 51.5060, lon: -0.1258 },
+    ],
+  },
+});
+// London buses keep left too: swap the paired bus lanes onto the other side of the road.
+{ const [a, b] = LDN.transit; [a.lane, b.lane] = [b.lane, a.lane]; for (const t of LDN.transit.slice(2)) t.lane -= 8; }
+
+export const CITIES = Object.freeze({ kc: KC, stl: STL, como: COMO, jc: JC, ldn: LDN });
 function pick() {
   try {
     const w = typeof window !== 'undefined' ? window : {};

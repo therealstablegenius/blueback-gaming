@@ -14,6 +14,7 @@
 import * as THREE from './three.module.js';
 import { buildHuman, animateHuman } from './truth-ave-humans.js';
 import { RAIL } from './truth-ave-atlas.js';
+import { CITY } from './truth-ave-city.js';
 
 const CAR_COLORS = [0x1c1d22, 0xd9dbe0, 0x8a8f96, 0x2b3a55, 0x6b1d1d, 0x3d4a3a, 0xc7c2b6, 0x101418, 0x5b6470, 0x7a2f12, 0x2d5a8a];
 const SKIN = [0x3b2219, 0x4a2e22, 0x5a3727, 0x6b4430, 0x8a5a3c, 0x9a6b4c, 0xb98a68, 0xd6a88a, 0xe8c4a8];
@@ -27,7 +28,7 @@ export class CityTraffic {
     this.lanes = [];
     for (const r of roadSegments) {
       if (!r.arterial) continue;
-      const alongZ = r.x1 === r.x2, off = r.width / 2 - 2.4;
+      const alongZ = r.x1 === r.x2, off = (r.width / 2 - 2.4) * (CITY.leftHand ? -1 : 1); // London drives on the left
       const lo = alongZ ? Math.min(r.z1, r.z2) : Math.min(r.x1, r.x2), hi = alongZ ? Math.max(r.z1, r.z2) : Math.max(r.x1, r.x2);
       const c = alongZ ? r.x1 : r.z1;
       // Right-hand traffic: southbound (+z) keeps west (-x); eastbound (+x) keeps south (+z).

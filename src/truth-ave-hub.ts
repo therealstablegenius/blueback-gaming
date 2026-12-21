@@ -19,7 +19,7 @@ const CHARACTERS = ['marcus', 'elena', 'devon', 'tasha'];
 const EVENTS = ['task', 'awake', 'claimed', 'escaped', 'free', 'sentinel', 'jammed'];
 const GRID_M = 3000;
 // One live grid per city (same Soul-Ledger): runners only see, rescue and get hunted by runners in their own city.
-export const TRUTH_CITIES = ['kc', 'stl', 'como', 'jc', 'sky', 'train', 'heist', 'prospect'];
+export const TRUTH_CITIES = ['kc', 'stl', 'como', 'jc', 'sky', 'train', 'heist', 'prospect', 'ldn'];
 // Worlds where players gather in crews under a four-letter code (positions and crew messages stay in the crew).
 export const CREW_CITIES = ['heist', 'prospect'];
 // 'sky' = Blueback Estates: the Missouri flight map and every estate, where players walk their land and fly jets.

@@ -456,7 +456,7 @@ test('Missouri cities: KC unchanged; St. Louis, Columbia and Jefferson City prof
  const { siteRedirect } = await import('./src/site-assets.ts');
  assert.equal(siteRedirect('/st-louis', '?osm=0'), '/casino-floor/truth-ave.html?city=stl&osm=0');
  assert.equal(siteRedirect('/truth-ave', '?osm=0'), '/casino-floor/truth-ave.html?osm=0');
- const hub = fs.readFileSync('src/truth-ave-hub.ts', 'utf8'); assert.match(hub, /TRUTH_CITIES = \['kc', 'stl', 'como', 'jc', 'sky', 'train', 'heist', 'prospect'\]/); assert.match(hub, /cityOf\(s\.deserializeAttachment\(\)\) === city/);
+ const hub = fs.readFileSync('src/truth-ave-hub.ts', 'utf8'); assert.match(hub, /TRUTH_CITIES = \['kc', 'stl', 'como', 'jc', 'sky', 'train', 'heist', 'prospect', 'ldn'\]/); assert.match(hub, /cityOf\(s\.deserializeAttachment\(\)\) === city/);
  const floor = fs.readFileSync('axiom0-casino/floor/index.html', 'utf8');
  for (const c of ['door-chess" href="#/chess"', 'door-stl city-plaque" href="/st-louis"', 'door-como city-plaque" href="/columbia"', 'door-jc city-plaque" href="/jefferson-city"']) assert.ok(floor.includes(c), c);
  assert.match(fs.readFileSync('axiom0-casino/floor/opening.js', 'utf8'), /h === 'chess'.*jump: 'chess'/);
@@ -1255,4 +1255,26 @@ test('SHE DEVIL (game 18): six missions on six kinds of wheels and wings, her he
  assert.equal(T.TONE.length, 6); assert.equal(T.STREET.length, 6); assert.ok(T.DELILAH_STREET.length >= 8 && T.YOU_SAY.length >= 6);
  for (const who of ['TONE (PHONE)', 'OG ON THE CORNER', 'THE BARBER', 'AUNTIE ON THE PORCH', 'CORNER STORE', 'RIVER RAT', 'TOWER', 'OG ON THE DOCK']) assert.ok(V.castFor(who), who);
  assert.match(sd, /run\.chatT/); assert.ok((sd.match(/sheSays\(/g) || []).length >= 8);
+});
+test('The Kansas City Werewolf: London is a complete, routed, left-hand city with its set pieces', async () => {
+ const fs = await import('node:fs');
+ const { CITIES } = CITYMOD, L = CITIES.ldn;
+ assert.equal(L.landmarks.length, 9); assert.equal(L.tasks.length, 9); assert.ok(L.arterials.length >= 6); assert.equal(L.sentinels.length, 4); assert.equal(L.rivals.length, 3);
+ assert.equal(L.leftHand, true, 'London keeps left'); assert.equal(L.police, 'MET POLICE');
+ assert.match(L.tasks[1].title, /Horse Guards/); assert.match(L.tasks[5].title, /Beefeaters/); assert.match(L.tasks[8].title, /Ring Big Ben/);
+ for (const [k, line] of Object.entries(L.story.beats)) assert.ok(line.length > 40, 'stage ' + k + ' teaches a fact');
+ assert.equal(Object.keys(L.story.beats).length, 9, 'a London lesson at every stage');
+ // the werewolf's Kansas City and Truth Ave survive the word swap (non-breaking spaces)
+ assert.match(L.story.intro, /Kansas\u00a0City/); assert.match(L.story.intro, /Truth\u00a0Ave/);
+ // buses keep left: the paired north/south routes swapped lanes
+ const x = L.transit[0].lane, y = L.transit[1].lane; assert.ok(x !== y);
+ const traffic = fs.readFileSync('axiom0-casino/floor/truth-ave-traffic.js', 'utf8'); assert.match(traffic, /CITY\.leftHand \? -1 : 1/);
+ const set = fs.readFileSync('axiom0-casino/floor/stl-landmarks.js', 'utf8'); assert.match(set, /set\.kind === 'ldn'\) return buildLondon/);
+ const ldn = fs.readFileSync('axiom0-casino/floor/london-landmarks.js', 'utf8');
+ for (const piece of ['ELIZABETH TOWER · BIG BEN', 'THE LONDON EYE', 'TOWER BRIDGE · 1894', 'THE TOWER OF LONDON · 1078', 'YEOMAN WARDERS', "HORSE GUARDS · THE KING'S LIFE GUARD", "ST PAUL'S CATHEDRAL", 'THE SHARD', 'RIVER THAMES']) assert.ok(ldn.includes(piece), piece);
+ const { siteRedirect } = await import('./src/site-assets.ts');
+ assert.equal(siteRedirect('/london'), '/casino-floor/truth-ave.html?city=ldn'); assert.equal(siteRedirect('/werewolf'), '/casino-floor/werewolf.html');
+ const build = fs.readFileSync('deploy/build-casino.mjs', 'utf8'); for (const f of ['london-landmarks.js', 'werewolf.html', 'werewolf.css']) assert.ok(build.includes(`'${f}'`), f);
+ const hubPage = fs.readFileSync('axiom0-casino/floor/werewolf.html', 'utf8'); assert.match(hubPage, /href="\/london"/); assert.match(hubPage, /Dubai/); assert.match(hubPage, /World Tour/);
+ const lobby = fs.readFileSync('public/index.html', 'utf8'); assert.match(lobby, /room-werewolf/); assert.match(lobby, /href="\/werewolf"/);
 });

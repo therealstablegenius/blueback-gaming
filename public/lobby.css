@@ -16,3 +16,4 @@
  #hrm-preview span{border:0;background:none;gap:12px}
 }
 .solo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin:10px 0 16px}
+.werewolf-art{background-image:radial-gradient(circle at 74% 30%,#f7e7b0 0 13%,rgba(247,231,176,.22) 14% 22%,transparent 23%),linear-gradient(180deg,#1b2347 0%,#0c0f1e 70%,#06070d 100%);background-size:auto}
