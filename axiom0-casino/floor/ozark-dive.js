@@ -178,7 +178,58 @@ const chests = TREASURE.map(([bi, off, name, afk], i) => {
 });
 
 /* ---------------- the cave ---------------- */
-const caveMat = new THREE.MeshStandardMaterial({ color: 0x7a7468, roughness: 0.92, side: THREE.DoubleSide }); pbr(caveMat, 'limestone', [1, 1], { metalness: 0, tint: 0x8a8476 });
+const caveMat = new THREE.MeshStandardMaterial({ color: 0x7a7468, roughness: 0.92, side: THREE.DoubleSide });
+// Surface-nets UVs switch projection axes at chamber bends and smear the old masonry.
+// The static cave shell is authored in metre-space, so blend the three rock projections
+// per fragment. Preserve the geometry, SDF, light placement and all collision/state logic.
+caveMat.customProgramCacheKey = () => 'ozark-karst-triplanar-v1';
+caveMat.onBeforeCompile = (shader) => {
+  shader.vertexShader = 'varying vec3 karstP; varying vec3 karstN;\n' + shader.vertexShader
+    .replace('#include <project_vertex>', `#include <project_vertex>
+      karstP = (modelMatrix * vec4(transformed, 1.0)).xyz / 2.0;
+      karstN = normalize(mat3(modelMatrix) * objectNormal);`);
+  shader.fragmentShader = `varying vec3 karstP; varying vec3 karstN;
+vec3 karstWeight(vec3 n) {
+  vec3 w = abs(n); w *= w; w *= w;
+  return w / max(dot(w, vec3(1.0)), 0.00001);
+}
+vec4 karstSample(sampler2D tex, vec3 p, vec3 w) {
+  return texture2D(tex, p.zy) * w.x + texture2D(tex, p.xz) * w.y + texture2D(tex, p.xy) * w.z;
+}
+` + shader.fragmentShader
+    .replace('#include <map_fragment>', `
+      vec3 karstGeometric = normalize(karstN);
+      vec3 karstW = karstWeight(karstGeometric);
+      #ifdef USE_MAP
+        diffuseColor *= karstSample(map, karstP, karstW);
+      #endif
+      #ifdef USE_ROUGHNESSMAP
+        vec3 karstOrm = karstSample(roughnessMap, karstP, karstW).rgb;
+      #endif`)
+    .replace('#include <roughnessmap_fragment>', `float roughnessFactor = roughness;
+      #ifdef USE_ROUGHNESSMAP
+        roughnessFactor *= karstOrm.g;
+      #endif`)
+    .replace('#include <metalnessmap_fragment>', 'float metalnessFactor = metalness;') // rock is dielectric
+    .replace('#include <normal_fragment_maps>', `
+      #ifdef USE_NORMALMAP_TANGENTSPACE
+        vec3 nx = texture2D(normalMap, karstP.zy).xyz * 2.0 - 1.0;
+        vec3 ny = texture2D(normalMap, karstP.xz).xyz * 2.0 - 1.0;
+        vec3 nz = texture2D(normalMap, karstP.xy).xyz * 2.0 - 1.0;
+        // Blend projected height gradients, then remove the component along the
+        // mesh normal. Flat normal maps therefore preserve the surface normal.
+        vec3 bump = vec3(0.0, nx.y, nx.x) * karstW.x
+                  + vec3(ny.x, 0.0, ny.y) * karstW.y
+                  + vec3(nz.x, nz.y, 0.0) * karstW.z;
+        bump -= karstGeometric * dot(bump, karstGeometric);
+        normal = normalize(normal + mat3(viewMatrix) * bump * normalScale.x);
+      #endif`)
+    .replace('#include <aomap_fragment>', `
+      #if defined(USE_AOMAP) && defined(USE_ROUGHNESSMAP)
+        reflectedLight.indirectDiffuse *= mix(1.0, karstOrm.r, aoMapIntensity);
+      #endif`);
+};
+pbr(caveMat, 'ozark_karst', [1, 1], { metalness: 0, tint: 0xc1bbb0, normal: 0.8, ao: 0.65 });
 let cave = null;
 function buildCave() {
   if (cave) return; cave = new THREE.Mesh(buildCaveGeometry(params.get('quality') === 'low' ? 1.8 : 1.4), caveMat); cave.receiveShadow = true; cave.castShadow = true; scene.add(cave);

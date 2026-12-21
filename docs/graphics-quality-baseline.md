@@ -23,6 +23,7 @@ Rubric (0–4 in each dimension): 0 = unavailable/broken, 1 = primitive prototyp
 | Ash Ledger (Columbia) | Source/door listed. | U/U/U/U/U/U/U/U/U | Verify architecture, streets and lighting. |
 | Walls Ledger (Jefferson City) | Source/door listed. | U/U/U/U/U/U/U/U/U | Verify Capitol, bluffs, street and interior materials. |
 | Estates (house, ranch, horses, farm, jet, air patrol) | Source/door listed; four house floors recently added. | U/U/U/U/U/U/U/U/U | Verify each indoor/outdoor subscene, cockpit, animals and locomotion. |
+| Estates ranch raid / defense (embedded subscene) | `estate-raid.js` and `estate-raid-core.js` are in the current build; `estates.js` exposes ranch-fight controls and network events. Not independently verified or started on production. | U/U/U/U/U/U/U/U/U | Audit combat rig/motion, landscape, visibility and UI in a local no-stakes fixture; preserve ownership, live network, tolls and rules. |
 | Ozark Deep | Source/door listed. | U/U/U/U/U/U/U/U/U | Underwater attenuation, volumetric depth, caustics, fish. |
 | Sunken Town | Source/door listed as plate-based mini dive. | U/U/U/U/U/U/U/U/U | Plate quality and transition baseline; distinguish from mesh-based Ozark Deep. |
 | Sky Run | Source/door listed. | U/U/U/U/U/U/U/U/U | Vegetation, wing, atmospheric perspective, terrain. |
@@ -289,3 +290,110 @@ Target Nine Nightmares branch paired mobile emulation completed after the first 
 ### 2026-12-21 — London kit released by default
 
 Howard asked for the kit in the live game. On for all London players, `&london-assets=0` switches it off, coarse-pointer devices use the low tier. The close-facade software timing regression above is still open and unmeasured on physical phones.
+
+## Ozark Deep — original karst material, 2026-12-21 CST
+
+Source synchronized from main `ffa0d32434cc18d677ec9514f47ca5579d3735fc`
+(tree `d2af016d856c9ce2779a7bc38cd9f17618729b8a`); main contains the newly
+integrated London moon/nightmare cue and original environment kit. Rechecked
+the production Ozark Deep route at `/casino-floor/ozark-dive.html?quality=low`.
+The title opens with coherent lake artwork and legible instructions; this is a
+2D opening illustration, not evidence of live photorealistic 3D rendering.
+No production dive/treasure, credit or account action taken.
+
+**Specific confirmed defect:** the original curved surface-net cave uses the
+shared manufactured limestone masonry map, whose rectangular mortared joints
+are visible in the natural tunnel. The UVs change projection axes based on
+vertex normals and smear at transitions; the flashlight reveals this clearly.
+The isolated material candidate replaces the cave-only texture set with an
+original periodic mineral/erosion field and three-axis, normal-weighted
+2 m projection. Natural bedding and irregular pits replace square joints.
+Base color, roughness, indirect occlusion and approximate normal perturbation
+are evaluated continuously in metre space. This uses the existing Three.js
+metallic/roughness lighting path; the rock is dielectric, no displacement, GI,
+ray tracing, reflections, or physically simulated light transport is claimed.
+The unchanged surface, caves, bluff, buildings, player, wildlife and lighting
+remain prototype-grade. Existing cut limestone remains on masonry/other props.
+
+Reference methods: [Three.js MeshStandardMaterial](https://threejs.org/docs/pages/MeshStandardMaterial.html)
+(metallic/roughness material convention), [Unity triplanar projection](https://docs.unity3d.com/Packages/com.unity.shadergraph@10.0/manual/Triplanar-Node.html)
+(blended coordinate axes for irregular surfaces). These are public technique
+references, not recreation of another title or assets. See
+[authoring source and provenance](../tools/ozark-material-source/README.md).
+Three new 512×512 WebP files add 307,212 bytes of source assets; the existing
+limestone is still used elsewhere. GPU allocation and real network transfer
+time have not been measured. Shader sampling adds work at both quality tiers;
+do not infer a speedup from no new draw calls. No new cost.
+
+**Regression boundary:** no modification to cave SDF, collision, dive physics,
+treasure locations, ciphers, monsters, oxygen/decompression, AFK state,
+wallet/auth/RNG, audio, Ezmerelda, input or backend. Shared loader change adds
+one material ID only. Source-reviewed existing Ozark touch controls are
+`aria-hidden` and existing alert blink/zone transition animations lack a
+reduced-motion override; track separately, do not claim accessible gameplay
+or WCAG conformance. Prior all-game baseline inventory and per-game priorities
+retained; next rotation prioritize unverified Paseo/Prospect and original
+standalone 3D tables rather than repeating London every cycle.
+
+Decoded asset checks: all three maps are 512×512 RGB; ORM metallic byte is
+exactly zero throughout, roughness byte range 154–230, and quantized normal-map
+vector length is 0.990–1.004. Mean across-wrap per-channel difference is
+1.70/1.87 (albedo), 1.57/1.38 (normal), 0.19/0.34 (ORM), horizontal/vertical on
+a 0–255 scale. Periodicity is generated from the source field; lossy color
+compression can leave minor edge differences. These measurements verify map
+encoding properties, not perceptual equivalence to scanned rock. Existing
+scene RNG code remains unchanged; asynchronous loader/UUID timing and live
+simulation trajectories are not asserted bit-for-bit identical.
+
+**Current quality evaluation (local desktop, cave diagnostic + surface launch):**
+whole game M/G/L/A/C/I/UI/P/R = 1/1/1/U/1/2/1/U/2, both before and candidate.
+Cave material-only M 1 → 2 (prototype-stone to coherent layered rock with
+reduced visible UV smearing); geometry and lighting intentionally unchanged.
+The surface still has low-poly green hills, sparse conifers and simplistic
+water; the voice caption overlies part of the dive computer in the desktop
+launch. The flashlight hotspot still clips much of the material contrast.
+P1 backlog: underwater attenuation and caustics, calibrated lamp falloff with
+light-conserving material values, actual rock formation/debris silhouettes;
+dive computer and Ezmerelda panel spacing/accessibility; realistic wildlife
+anatomy, rigging and propulsion. P2: LODs, lower tier sample budget and texture
+streaming; validate actual hardware frame-time, load and memory before release.
+
+**Controlled desktop low result:** 960×540 actual canvas at DPR 1, Chromium
+158.0.8127.0, ANGLE Vulkan SwiftShader software renderer, AMD EPYC 9V74 host
+(allocated cores unknown). Local isolated built scene, external requests
+blocked, same seed, reduced-motion preference enabled. Start and C-key descent
+and F light toggle confirmed in both; diagnostic moved the local camera to
+(0, −118, −445) and froze the gameplay state to compare the same tunnel wall
+and ceiling. EZ caption left visible; HUD hidden for the two comparison poses.
+Cave geometry digest (positions/normals/indices) equal, 11,308 vertices in
+both. Zero captured JS/shader/asset errors and WebGL errors in both.
+Build passed; release tests 96/96 and SaaS 5/5 passed including existing
+dive source/physics, multiplayer and voice guardrails.
+
+| Local metric (desktop low, before → after) | Result |
+|---|---:|
+| Navigation to game export | 2689 → 1503 ms |
+| Direct render + gl.finish, 5 samples median (no composer/readback) | 2.6 → 1.5 ms |
+| Render draw calls (one frame; visible dynamic objects vary) | 72 → 70 |
+| Submitted triangles (one frame) | 239946 → 240450 |
+| Renderer texture handle count (not VRAM bytes) | 111 → 91 |
+
+The short direct-render call samples exclude presentation and may not capture
+the real software-render bottleneck (screen capture and animation were much
+slower); they are not FPS, latency improvement or a real-device benchmark.
+Texture counts and visible dynamic object variation are not proof of memory or
+draw-call savings. Real frame pacing, physical-device/mobile and complete
+accessibility remain release gates.
+
+Desktop evidence: [wall before](graphics-evidence/2026-12-21-ozark-karst/before-desktop-low-wall.jpg)
+→ [after](graphics-evidence/2026-12-21-ozark-karst/after-desktop-low-wall.jpg);
+[ceiling before](graphics-evidence/2026-12-21-ozark-karst/before-desktop-low-ceiling.jpg)
+→ [after](graphics-evidence/2026-12-21-ozark-karst/after-desktop-low-ceiling.jpg);
+[surface before](graphics-evidence/2026-12-21-ozark-karst/before-desktop-low-surface.jpg)
+→ [after](graphics-evidence/2026-12-21-ozark-karst/after-desktop-low-surface.jpg).
+[Raw desktop data](graphics-evidence/2026-12-21-ozark-karst/desktop-report.json).
+The candidate is isolated on `graphics/ozark-karst-20261221`; no main merge
+or Cloudflare deployment. Mobile baseline Playwright tap initially timed out
+at the light button (canvas intercepted synthetic tap), so the follow-up uses
+actual CDP touch events with visible center hit checks; do not label that
+initial run a candidate failure. Additional paired mobile/full tests pending.

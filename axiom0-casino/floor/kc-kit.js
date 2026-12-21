@@ -19,7 +19,7 @@ export function kitOn(piece) { return Q.get('kit') !== 'off' && !OFF.has(piece);
 export const QUALITY_LOW = Q.get('quality') === 'low';
 
 export const KIT_MATERIALS = Object.freeze({
-  wet_asphalt: { tile: 4 }, brick_red: { tile: 2 }, dark_brick: { tile: 2 }, limestone: { tile: 2 },
+  wet_asphalt: { tile: 4 }, brick_red: { tile: 2 }, dark_brick: { tile: 2 }, limestone: { tile: 2 }, ozark_karst: { tile: 2 },
   dark_metal: { tile: 1 }, industrial_concrete: { tile: 2 }, sidewalk: { tile: 2 },
 });
 
