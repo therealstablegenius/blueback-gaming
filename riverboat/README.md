@@ -14,6 +14,15 @@ spotlight and an unlimited fine book, and three unpaid fines end your run.
 | `assets/confluence-mississippi.webp` | The confluence — barges, the Arch in the distance |
 | `assets/howard-patrol-night.webp` | Howard's patrol boat at night. The spotlight. |
 
+## The game — riverboat/game/ (playable)
+`game/index.html` — **River Run**, the full nautical game built on this pack:
+natural chart map of the real 365-mile route, channel buoys + depth sounder,
+barge & pleasure traffic, fuel/dock/repair economics at all 9 cities, delivery
+jobs, fog + night legs, no-wake zones, and Howard on patrol (pay or RUN; three
+strikes = impound). Plates from this pack dress every situation: helm, launch,
+marina, interior (docks), barge (traffic), confluence (the last leg), patrol
+night, and the Captain himself when he writes you up.
+
 ## High-level set (added same night)
 | Asset | Scene |
 |---|---|

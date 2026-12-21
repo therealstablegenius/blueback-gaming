@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>River Run — KC to the Mississippi | Blueback Gaming</title>
+<link rel="stylesheet" href="./river-run.css">
+</head>
+<body>
+<div id="wrap">
+  <img id="plate" alt="">
+  <div id="hud">
+    <div class="g"><span>Cash</span><b id="cash">$5,000</b></div>
+    <div class="g"><span>Fuel</span><div id="fuelbar"><div id="fuelFill"></div></div></div>
+    <div class="g"><span>Depth</span><b id="depth">— ft</b></div>
+    <div class="g"><span>Speed</span><b id="sog">0 kn</b></div>
+    <div class="g"><span>Position</span><b id="mile">RM 365</b></div>
+    <div class="g"><span>Damage</span><b id="dmg">0%</b></div>
+  </div>
+  <div id="nextCity">Next: Kansas City</div>
+  <canvas id="chart"></canvas>
+  <p id="msg">Dawn at the Home Slip, Kansas City.</p>
+  <div id="ctl">
+    <div class="cluster">
+      <button id="stLeft" class="pad">◀ PORT</button>
+      <button id="stRight" class="pad">STARBOARD ▶</button>
+    </div>
+    <button id="dockBtn" class="btn gold" style="display:none">⚓ DOCK</button>
+    <button id="refloatBtn" class="btn" style="display:none">REFLOAT</button>
+    <div class="cluster">
+      <button id="thDown" class="pad">▼ SLOW</button>
+      <button id="thUp" class="pad gold">THROTTLE ▲</button>
+    </div>
+  </div>
+
+  <div id="intro" class="card">
+    <h1>River Run</h1>
+    <p class="sub">Kansas City to the Mississippi · 365 river miles · $5,000 · one Howard</p>
+    <p>Your top-of-the-line speedboat, a houseboat waiting at every city, and the whole Missouri River. Mind the channel buoys and the depth sounder — the deep water is the light water. Barges can't stop and won't. Fuel burns 1.2 gal a mile at cruise and 3.8 at full send, so speed is a budget decision. Deliver cargo between docks to earn. And if a black boat with a spotlight slides up while you're breaking the rules… that's Howard. Fines are $125–$300. Three unpaid strikes and he impounds her.</p>
+    <button id="startBtn" class="btn gold big">CAST OFF — 06:30, KANSAS CITY</button>
+    <p class="foot">Blueback Gaming · play dollars only · art: the River Run photoreal pack · data: real river miles, KC RM 365 to the confluence</p>
+  </div>
+
+  <div id="dockCard" class="card" style="display:none">
+    <h2 id="dockTitle">Dock</h2>
+    <p id="dockInfo"></p>
+    <div class="row">
+      <button id="fuelBtn" class="btn">⛽ Fill tanks</button>
+      <button id="fixBtn" class="btn">🔧 Repair</button>
+      <button id="jobBtn" class="btn">📦 Delivery</button>
+      <button id="restBtn" class="btn">🌙 Rest (dock fee)</button>
+      <button id="departBtn" class="btn gold">Depart ▶</button>
+    </div>
+  </div>
+
+  <div id="fineCard" class="card warn" style="display:none">
+    <h2>🚨 HOWARD</h2>
+    <p id="fineText"></p>
+    <div class="row">
+      <button id="payFine" class="btn gold">Pay the fine</button>
+      <button id="runFine" class="btn">🏃 RUN</button>
+    </div>
+    <p class="foot">Running risks double at a dock — but a clean escape is only a strike. Three strikes: impound.</p>
+  </div>
+
+  <div id="banner" style="display:none"></div>
+</div>
+<script type="module" src="./river-run.js"></script>
+</body>
+</html>
