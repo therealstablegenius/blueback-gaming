@@ -373,7 +373,16 @@ function loop(now) {
   sun.position.set(camera.position.x + 150, 320, camera.position.z + 100); sun.target.position.set(boat.x, 0, boat.z);
   renderer.render(scene, camera);
 }
-const kcSky = createKCSky(THREE, { scene, camera, selfTick: true, fogDistance: false }); // real Kansas City time and weather (kc-sky.js)
+const kcSky = createKCSky(THREE, {
+  scene, camera, selfTick: true, fogDistance: false,
+  // The baked daytime PMREM is still an approximation, not a current-sky
+  // reflection. Attenuate its indirect light in sync with the actual sky so
+  // water and the hull do not reflect midday brightness after sunset.
+  // Keep the clear-day baseline and avoid regenerating the probe every frame.
+  onChange: ({ daylight, look }) => {
+    scene.environmentIntensity = 0.32 + 0.48 * daylight + 0.20 * look.sun;
+  },
+}); // real Kansas City time and weather (kc-sky.js)
 window.__kcSky = kcSky;
 requestAnimationFrame(loop);
 // the Great Loop planner (menu)
