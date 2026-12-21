@@ -3,7 +3,7 @@
  * Screenshot mode: ?shot=<name>&quality=<tier> gives a fixed camera, clock, size and WebGL2 backend.
  */
 import * as THREE from 'three';
-import { AssetLibrary, instance, createRenderer, applyResolution, TIERS, pickTier, readDevice, QualityGovernor, WorldStreamer, FootPlanter, SpatialAudio } from '../src/index.js';
+import { AssetLibrary, instance, createRenderer, applyResolution, TIERS, pickTier, assetTierFor, readDevice, QualityGovernor, WorldStreamer, FootPlanter, SpatialAudio } from '../src/index.js';
 
 const params = new URLSearchParams(location.search), $ = (id) => document.getElementById(id), shot = params.get('shot');
 const CELL = 60.96, COUNT = 40, LENGTH = CELL * COUNT, LANE = 5.5, PATH = 13.4, DRIVE = 29; // m, m/s (65 mph)
@@ -77,7 +77,7 @@ function unloadCell(h) { scene.remove(h.group); h.group.traverse((o) => o.isInst
 async function setTier(name) {
   tierName = name; const tier = TIERS[name], turn = ++switches;
   // The old scene keeps running until the new tier is ready, then both are swapped in one step.
-  const next = new AssetLibrary({ renderer, base: './assets/', transcoder: './basis/', tier: tier.assetTier, anisotropy: tier.anisotropy }); await next.init();
+  const next = new AssetLibrary({ renderer, base: './assets/', transcoder: './basis/', tier: assetTierFor(name, choice !== 'auto'), anisotropy: tier.anisotropy }); await next.init();
   if (turn !== switches) { next.dispose(); return; }
   const human = await next.acquire('calibration-human');
   if (turn !== switches) { human.release(); next.dispose(); return; }

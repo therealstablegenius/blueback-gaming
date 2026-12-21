@@ -50,6 +50,8 @@ export function sitePagePolicy(path: string): string | undefined {
   if(path==='/casino-floor/truth-ave.html'||path==='/casino-floor/killa-city.html'||path==='/casino-floor/truthave.html'||path==='/casino-floor/truth-ave-privacy.html'||path==='/casino-floor/truth-ave-terms.html'||path==='/casino-floor/i70.html')return FLOOR;
   // Stockfish runs as a dedicated worker; workers take their own CSP and need WebAssembly compilation.
   if(path==='/casino-floor/stockfish-19-lite-single.js')return SF_WORKER;
+  // Basis/KTX2 texture transcoder worker (static file, same WASM-only worker policy).
+  if(path==='/casino-floor/axiom-ktx2-worker.js')return SF_WORKER;
   if(path==='/slots.html')return CABINET.replace('connect-src http: https:',"connect-src 'none'");
   if(path==='/orbital.html')return CABINET.replace('connect-src http: https:','connect-src \'none\'');
   return undefined; // retain standard Worker/API policy on all other routes

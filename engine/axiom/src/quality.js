@@ -17,6 +17,24 @@ export function pickTier({ override, backend = 'webgl2', mobile = false, memoryG
   return backend === 'webgpu' && memoryGB >= 8 && cores >= 8 ? 'high' : 'medium';
 }
 
+/** A player's explicit choice: ?quality=..., else the stored setting. Pass the result as pickTier's override. */
+export function requestedTier(search = globalThis.location?.search || '', storage) {
+  let stored = null;
+  try { stored = (storage ?? globalThis.localStorage)?.getItem('bb-quality'); } catch { /* private mode */ }
+  return [new URLSearchParams(search).get('quality'), stored].find((t) => TIER_ORDER.includes(t));
+}
+
+/** Which asset files to download. High-tier files are several times larger, so only an explicit choice gets them. */
+export function assetTierFor(tier, chosen = false) {
+  const wanted = TIERS[tier].assetTier;
+  return !chosen && wanted === 'high' ? 'medium' : wanted;
+}
+
+/** ?renderer=webgpu opts a page into the WebGPU bundle. */
+export function webgpuRequested(search = globalThis.location?.search || '') {
+  return new URLSearchParams(search).get('renderer') === 'webgpu';
+}
+
 export function readDevice(renderer, nav = globalThis.navigator || {}) {
   const gl = renderer?.getContext?.();
   let name = '';

@@ -12,6 +12,9 @@
     "test": "node --test test/*.test.mjs",
     "visual": "node tools/visual.mjs",
     "visual:update": "node tools/visual.mjs --update",
+    "visual:live": "node tools/visual-live.mjs",
+    "visual:live:update": "node tools/visual-live.mjs --update",
+    "fixture": "node tools/make-fixture.mjs",
     "all": "npm run assets && npm run build && npm test && npm run visual"
   },
   "dependencies": { "three": "0.170.0" },

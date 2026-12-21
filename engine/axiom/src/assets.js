@@ -4,11 +4,13 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { KTX2Loader } from 'three/addons/loaders/KTX2Loader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { clone as cloneSkinned } from 'three/addons/utils/SkeletonUtils.js';
+import { useStaticWorker } from './ktx2-static-worker.js';
 
 export class AssetLibrary {
-  constructor({ renderer, base, transcoder, tier = 'medium', anisotropy = 4 }) {
+  constructor({ renderer, base, transcoder, tier = 'medium', anisotropy = 4, staticWorker = null }) {
     this.base = base; this.tier = tier; this.anisotropy = anisotropy; this.entries = new Map();
     this.ktx2 = new KTX2Loader().setTranscoderPath(transcoder).detectSupport(renderer);
+    if (staticWorker) useStaticWorker(this.ktx2, staticWorker); // needed under the casino CSP
     this.gltf = new GLTFLoader().setKTX2Loader(this.ktx2).setMeshoptDecoder(MeshoptDecoder);
   }
   async init() {

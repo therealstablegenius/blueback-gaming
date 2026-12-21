@@ -1,6 +1,6 @@
 # AXIOM graphics pipeline
 
-Shared graphics foundation for the Blueback games: compressed assets, adaptive quality, world streaming, foot IK, sound placement and a screenshot gate. It is its own package, so nothing here changes the live build until a game imports it.
+Shared graphics foundation for the Blueback games: compressed assets, adaptive quality, world streaming, foot IK, sound placement and a screenshot gate. It is its own package. The casino build ships its modules to `casino-floor/`, but nothing changes in a game until that game imports them. Milestone status: [docs/engine-pipeline.md](../../docs/engine-pipeline.md).
 
 | Part | Where | State |
 |---|---|---|
@@ -12,8 +12,10 @@ Shared graphics foundation for the Blueback games: compressed assets, adaptive q
 | Inverse kinematics | `src/ik.js` | Two-bone legs, pelvis drop, foot tilt |
 | Spatial audio | `src/audio.js` | Places sounds a game already has. Never creates or replaces audio |
 | Adaptive rendering | `src/quality.js` | Drops resolution first, then the tier. Recovers slowly |
-| Asset streaming | `src/streaming.js` | Loads by distance, looks ahead at speed, frees GPU memory |
+| Asset streaming | `src/streaming.js`, `src/grid-streaming.js` | Loads by distance, looks ahead at speed, frees GPU memory. Grid variant swaps LODs |
+| Casino build | `src/casino.js`, `../../deploy/build-engine.mjs` | Ships WebGL and WebGPU bundles and a CSP-safe KTX2 worker |
 | Visual regression | `tools/visual.mjs`, `baselines/` | 9 lab views and 2 deliberate faults that must be caught |
+| Live game regression | `tools/visual-live.mjs`, `baselines-live/` | 4 game pages and a loader smoke scene, desktop and phone |
 
 ## Run it
 
@@ -31,14 +33,14 @@ Serve `dist/` with any static server to open the lab. It is a synthetic test str
 
 ## Use it in a game
 
-The games pin three 0.170 as `three.module.js`. `dist/axiom.webgl.js` imports that same file, so there is only one copy of three. Put it beside `three.module.js` and copy `dist/assets` and `dist/basis` along with it.
+The games pin three 0.170 as `three.module.js`. The casino build puts `axiom.webgl.js` beside it, so there is only one copy of three, along with the KTX2 worker and transcoder the loader needs under the casino CSP. Copy the `dist/assets` files you need next to the page. Details: [docs/engine-pipeline.md](../../docs/engine-pipeline.md).
 
 ```js
-import { AssetLibrary, QualityGovernor, TIERS, pickTier, readDevice, applyResolution } from './axiom.webgl.js';
+import { AssetLibrary, QualityGovernor, TIERS, pickTier, readDevice, applyResolution, assetTierFor } from './axiom.webgl.js';
 let tier = pickTier(readDevice(renderer));
-const library = await new AssetLibrary({ renderer, base: './assets/', transcoder: './basis/', tier: TIERS[tier].assetTier }).init();
+const library = await new AssetLibrary({ renderer, base: './assets/', tier: assetTierFor(tier) }).init();
 const sign = await library.acquire('i70-sign'); scene.add(sign.scene);   // later: scene.remove(...); sign.release()
-const governor = new QualityGovernor({ tier, onScale: (s) => applyResolution(renderer, TIERS[tier], s, innerWidth, innerHeight), onTier: (t) => { tier = t; /* reload assets at TIERS[t].assetTier */ } });
+const governor = new QualityGovernor({ tier, onScale: (s) => applyResolution(renderer, TIERS[tier], s, innerWidth, innerHeight), onTier: (t) => { tier = t; /* reload assets at assetTierFor(t) */ } });
 // each frame: governor.sample(msSinceLastFrame)
 ```
 
@@ -65,7 +67,7 @@ GPU texture memory is calculated from encoded size (1 byte per pixel plus mipmap
 
 - **KTX2 saves GPU memory, not always download.** High-tier files can be several times larger than the WebP sources. Medium is the sensible default for most players.
 - No frame rate has been measured on a real GPU or phone. The test machine renders in software.
-- The gate covers the lab only. It does not protect a live game until that game's views are added, and it does not block deploys.
+- The live gate covers I-70, Killa City, Ozark Deep and She Devil (WebGL canvas only). Neither gate blocks deploys.
 - Baselines come from Chromium's software renderer. They catch changes in the look, not driver-specific faults.
 - **WebGPU has not been seen drawing a frame.** The test machine drops any WebGPU device that draws to a canvas, even on a bare page. The lab recovers by restarting on WebGL2. Games should pass `onLost` to `createRenderer` and do the same.
 - three 0.170 cannot upload BC7 under WebGPU, so desktop WebGPU gets BC1/BC3 instead.
