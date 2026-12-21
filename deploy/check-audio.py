@@ -108,6 +108,19 @@ def check(browser, origin):
         for door in doors.all():
             door.tap(trial=True, timeout=4000)
         print(f"{width}x{height} · {doors.count()} hallway tap targets clear")
+    # Check against the requested viewport. Mobile auto-zoom can conceal overflow.
+    page.emulate_media(reduced_motion="reduce")
+    page.goto(origin + "/")
+    for width, height in [(320, 640), (821, 600), (844, 390), (960, 540), (1101, 768)]:
+        page.set_viewport_size({"width": width, "height": height})
+        right = page.locator(".club-nav a, .club-nav button").evaluate_all(
+            "els => Math.max(...els.map(el => el.getBoundingClientRect().right))"
+        )
+        if right > width + 1:
+            raise RuntimeError(f"Lobby controls extend to {right:.1f}px at {width}px")
+        for selector in ("#lobby-sound", "#lobby-host", "#signin"):
+            page.locator(selector).tap(trial=True, timeout=4000)
+        print(f"{width}x{height} · lobby audio and sign-in controls fit")
     print("PASS · Browser signal only. Check physical speakers separately.")
 
 

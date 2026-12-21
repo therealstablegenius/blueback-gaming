@@ -91,3 +91,11 @@ To repeat without playing, tap the Royale title in a fresh demo, then use Switch
 On c399385d0c00, a single tap from the floor’s Dominoes room to ELI Studio requested the studio greeting twice. Switching to TV Lounge also requested two lines, about 170 ms apart in one local Chromium run. Each new narration cancels the previous one. Both the tab click and the hash router were opening the destination.
 
 The hash router now handles changes of room. The click handler still handles a tap on the current room and works without the router. The audio check starts at the floor’s Dominoes room, taps the Studio tab, waits for routing to finish and counts narration requests. It failed with two studio requests before the change and expects exactly one. This checks browser behavior only. Physical playback and third-party TV audio require separate verification.
+
+## December 21, 2026 — lobby Voice and Sign in controls overflow
+
+On a96c223c86d7 the Invitation link increased the space needed by the single-row header. At 844 CSS pixels wide in Chromium, Voice extended to pixel 901 and Sign in to 990. On 408900109f14 Voice fit at that width, but Sign in already extended to 908. At 960 pixels both had fit before the change. Mobile auto-zoom could hide the overflow by shrinking the page.
+
+The lobby header now uses its existing wrapped layout through 1100 pixels. Other sections keep their original breakpoints. All links remain available.
+
+The browser audio check now compares the header controls with the requested viewport width and tests tap targets for sound, voice and sign-in without activating them. Before the repair it failed at 821 pixels with controls extending to 988.5 pixels. These are Chromium layout checks. Physical device playback and browser-specific text scaling remain separate checks.
