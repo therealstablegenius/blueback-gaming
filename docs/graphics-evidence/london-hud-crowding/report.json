@@ -1,0 +1,331 @@
+[
+ {
+  "view": "phone-portrait",
+  "build": "before",
+  "overlapsAtStart": 52,
+  "overlapsAtStage5": 70,
+  "offscreen": 6,
+  "clipped": 35
+ },
+ {
+  "view": "phone-portrait",
+  "build": "after",
+  "chips": {
+   "readout": [
+    2,
+    9
+   ],
+   "chain": [
+    1,
+    true
+   ]
+  },
+  "captionAtStart": true,
+  "texts": 54,
+  "panels": {
+   ".telemetry-box": [
+    8,
+    8,
+    192,
+    53
+   ],
+   ".task-box": [
+    198,
+    8,
+    382,
+    72
+   ],
+   "#combat-top": [
+    8,
+    78,
+    382,
+    94
+   ],
+   "#entity-alert": [
+    8,
+    98,
+    382,
+    116
+   ],
+   "#compass": [
+    82,
+    120,
+    224,
+    142
+   ],
+   "#weapon-panel": [
+    230,
+    122,
+    308,
+    140
+   ],
+   "#nightmare": [
+    8,
+    146,
+    382,
+    166
+   ],
+   ".bars": [
+    8,
+    428,
+    382,
+    580
+   ],
+   "#minimap": [
+    14,
+    604,
+    110,
+    700
+   ],
+   "#voice-caption": [
+    8,
+    226,
+    382,
+    272
+   ],
+   "#event-toast": [
+    8,
+    172,
+    382,
+    220
+   ],
+   "#bb-chat-btn": [
+    12,
+    385,
+    114,
+    421
+   ],
+   ".bb-kcsky": [
+    24,
+    820,
+    366,
+    838
+   ],
+   "#stick": [
+    10,
+    710,
+    114,
+    814
+   ]
+  }
+ },
+ {
+  "view": "phone-landscape",
+  "build": "before",
+  "overlapsAtStart": 54,
+  "overlapsAtStage5": 59,
+  "offscreen": 50,
+  "clipped": 60
+ },
+ {
+  "view": "phone-landscape",
+  "build": "after",
+  "chips": {
+   "readout": [
+    3,
+    9
+   ],
+   "chain": [
+    1,
+    true
+   ]
+  },
+  "captionAtStart": true,
+  "texts": 56,
+  "panels": {
+   ".telemetry-box": [
+    8,
+    8,
+    180,
+    77
+   ],
+   ".task-box": [
+    636,
+    8,
+    836,
+    60
+   ],
+   "#combat-top": [
+    186,
+    8,
+    630,
+    24
+   ],
+   "#entity-alert": [
+    186,
+    28,
+    630,
+    46
+   ],
+   "#compass": [
+    295,
+    50,
+    437,
+    72
+   ],
+   "#weapon-panel": [
+    443,
+    52,
+    521,
+    70
+   ],
+   "#nightmare": [
+    186,
+    76,
+    630,
+    96
+   ],
+   ".bars": [
+    144,
+    221,
+    520,
+    362
+   ],
+   "#minimap": [
+    12,
+    154,
+    92,
+    234
+   ],
+   "#voice-caption": [
+    144,
+    156,
+    520,
+    195
+   ],
+   "#event-toast": [
+    144,
+    102,
+    520,
+    150
+   ],
+   "#bb-chat-btn": [
+    12,
+    118,
+    114,
+    154
+   ],
+   ".bb-kcsky": [
+    251,
+    366,
+    593,
+    384
+   ],
+   "#stick": [
+    16,
+    242,
+    136,
+    362
+   ]
+  }
+ },
+ {
+  "view": "desktop",
+  "build": "before",
+  "overlapsAtStart": 7,
+  "overlapsAtStage5": 15,
+  "offscreen": 0,
+  "clipped": 0
+ },
+ {
+  "view": "desktop",
+  "build": "after",
+  "captionAtStart": true,
+  "texts": 78,
+  "panels": {
+   ".telemetry-box": [
+    16,
+    16,
+    342,
+    242
+   ],
+   ".task-box": [
+    864,
+    16,
+    1264,
+    301
+   ],
+   "#combat-top": [
+    379,
+    16,
+    827,
+    40
+   ],
+   "#entity-alert": [
+    386,
+    48,
+    820,
+    124
+   ],
+   "#compass": [
+    516,
+    132,
+    691,
+    164
+   ],
+   "#weapon-panel": [
+    829,
+    608,
+    1040,
+    686
+   ],
+   "#nightmare": [
+    383,
+    172,
+    823,
+    244
+   ],
+   ".bars": [
+    16,
+    392,
+    346,
+    704
+   ],
+   "#minimap": [
+    1064,
+    504,
+    1264,
+    704
+   ],
+   "#voice-caption": [
+    356,
+    532,
+    854,
+    602
+   ],
+   "#event-toast": [
+    441,
+    250,
+    769,
+    280
+   ],
+   "#bb-chat-btn": [
+    12,
+    350,
+    114,
+    386
+   ],
+   ".bb-kcsky": [
+    421,
+    691,
+    859,
+    712
+   ]
+  }
+ },
+ {
+  "view": "kc-phone-portrait",
+  "unchanged": true,
+  "elements": 19
+ },
+ {
+  "view": "kc-phone-landscape",
+  "unchanged": true,
+  "elements": 19
+ },
+ {
+  "view": "kc-desktop",
+  "unchanged": true,
+  "elements": 19
+ }
+]

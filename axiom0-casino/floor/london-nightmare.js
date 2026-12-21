@@ -95,6 +95,7 @@ export class NightmareWorld {
     this.moon = moonSprite(); this.moon.scale.setScalar(MOON_SIZE); scene.add(this.moon); this.moonRise = 0; this.moonEl = MOON.low; this.moonDir = new THREE.Vector3();
     this.howlRing = new THREE.Mesh(G.ring, new THREE.MeshBasicMaterial({ color: 0xfde68a, transparent: true, opacity: 0, side: THREE.DoubleSide, depthWrite: false })); this.howlRing.rotation.x = -Math.PI / 2; this.howlRing.visible = false; this.howlT = -1; scene.add(this.howlRing);
     this.placeMoon();
+    this.layout = londonHud();
   }
   /** Climb toward where the moon belongs at this stage. Eases on screen; under reduced motion it simply steps. */
   tickMoon(dt, stage, progress) {
@@ -172,4 +173,50 @@ export class NightmareWorld {
   }
   swipe() { if (!this.lycan.on) return; this.claws.rotation.x = -0.5; document.body.classList.remove('claw'); void document.body.offsetWidth; document.body.classList.add('claw'); }
   settle(dt) { this.claws.rotation.x += (0 - this.claws.rotation.x) * Math.min(1, dt * 9); }
+}
+
+/**
+ * London HUD layout. Phones get compact panels that expand on tap (readout, objectives, Howard alert, seal chain),
+ * every meter in one grid, and a message lane for toasts and captions that sits between the top panels and the
+ * bars, clear of the touch buttons. Desktop keeps its panels; toasts and captions take the gap between them.
+ * Display only: nothing here touches the simulation, the seals or the run record.
+ */
+export function londonHud() {
+  if (typeof document === 'undefined' || typeof matchMedia === 'undefined') return null;
+  const q = (s) => document.querySelector(s), root = document.documentElement;
+  const phone = matchMedia('(max-width: 760px), (max-height: 500px)'), flat = matchMedia('(max-height: 500px)');
+  const bars = q('.bars'), meters = q('#ldn-meters'), center = q('.center-top'), wp = q('#weapon-panel'), home = q('#combat-hud');
+  if (bars && meters) {
+    for (const l of [...bars.querySelectorAll(':scope > .bar-label')]) { const m = document.createElement('div'); const t = l.nextElementSibling; m.append(l); if (t?.classList.contains('bar-track')) m.append(t); meters.append(m); }
+    const lines = [...bars.querySelectorAll(':scope > .mono:not(.receipt-line)')];
+    if (lines.length) { const g = document.createElement('div'); g.className = 'ldn-lines'; lines[0].before(g); g.append(...lines); }
+  }
+  const msgs = document.createElement('div'); msgs.id = 'ldn-msgs'; document.body.append(msgs);
+  for (const id of ['event-toast', 'voice-caption']) { const e = document.getElementById(id); if (e) msgs.append(e); }
+  const strip = q('#combat-top'); if (center && strip) center.prepend(strip);
+  const place = () => { if (!wp) return; if (phone.matches && center) (q('#compass') || center.firstChild).after(wp); else if (home && wp.parentElement !== home) home.append(wp); };
+  const vis = (e) => !!e && e.isConnected && e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden';
+  const rect = (e) => (vis(e) ? e.getBoundingClientRect() : null);
+  const fit = () => {
+    const W = innerWidth, H = innerHeight, br = rect(bars);
+    if (br) root.style.setProperty('--bbc-bottom', Math.round(H - br.top + 2) + 'px');
+    let L = 8, R = W - 8;
+    if (!phone.matches) { L = Math.max(rect(q('.telemetry-box'))?.right || 0, br?.right || 0) + 10; R = (rect(q('.task-box'))?.left ?? W) - 10; }
+    else if (flat.matches && br) { L = br.left; R = br.right; }
+    const hits = (r) => r && r.width > 0 && r.right > L && r.left < R;
+    let top = 0; for (const e of document.querySelectorAll('.top-bar > *, .center-top > *')) { if (e.classList.contains('open')) continue; const r = rect(e); if (hits(r)) top = Math.max(top, r.bottom); }
+    let bottom = H; for (const e of [bars, q('#minimap'), wp, q('#touch .touch-buttons'), q('#stick'), q('#bb-chat-btn'), q('.bb-kcsky')]) { const r = rect(e); if (hits(r) && r.top > top) bottom = Math.min(bottom, r.top); }
+    Object.assign(msgs.style, { left: Math.round(L) + 'px', width: Math.max(0, Math.round(R - L)) + 'px', top: Math.round(top + 6) + 'px', height: Math.max(0, Math.round(bottom - top - 12)) + 'px' });
+    msgs.classList.remove('tight'); if (msgs.scrollHeight > msgs.clientHeight + 1) msgs.classList.add('tight'); // a long caption steps its type down rather than run into the bars
+  };
+  const chip = (el, label) => {
+    if (!el) return; el.classList.add('ldn-chip'); el.setAttribute('aria-expanded', 'false'); el.title = label;
+    el.addEventListener('click', () => { if (!phone.matches) return; const o = el.classList.toggle('open'); el.setAttribute('aria-expanded', String(o)); document.body.classList.toggle('ldn-chip-open', !!document.querySelector('.ldn-chip.open')); fit(); });
+  };
+  chip(q('.telemetry-box'), 'Tap for the full readout'); chip(q('.task-box'), 'Tap for all nine objectives'); chip(q('#entity-alert'), 'Tap for Howard\'s full alert'); chip(q('.receipt-line'), 'Tap for the fair-play seal chain');
+  if (typeof ResizeObserver !== 'undefined') { const ro = new ResizeObserver(() => fit()); for (const e of [q('.top-bar'), center, bars, q('.task-box'), q('.telemetry-box'), q('#touch .touch-buttons')]) if (e) ro.observe(e); }
+  if (typeof MutationObserver !== 'undefined') new MutationObserver(() => fit()).observe(msgs, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['hidden'] });
+  addEventListener('resize', fit); phone.addEventListener?.('change', () => { place(); fit(); });
+  place(); fit(); setInterval(fit, 500);
+  return { fit, msgs };
 }

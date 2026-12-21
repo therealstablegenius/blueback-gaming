@@ -339,7 +339,6 @@ body[data-city="ldn"] #london-keyart-caption { margin: -8px auto 12px; }
 /* London: the Nine Nightmares panel, the wolf (london-nightmare.js) */
 #nightmare { width: min(440px, 92vw); background: rgba(18, 6, 30, 0.86); border: 1px solid rgba(192, 132, 252, .45); border-radius: 6px; padding: 8px 12px; line-height: 1.45; }
 /* clear the wave/elims strip above and keep toasts below the panel */
-#nightmare { margin-top: 38px; } body[data-city="ldn"] #event-toast { top: 206px; }
 #nightmare.live { border-color: #c084fc; box-shadow: 0 0 22px rgba(147, 51, 234, .45); }
 #nightmare.seen { border-color: #f43f5e; }
 .nm-head { display: flex; justify-content: space-between; gap: 12px; color: #d8b4fe; } .nm-count { color: #fff; font-weight: 700; white-space: nowrap; }
@@ -352,17 +351,116 @@ body.wolf #crosshair i { background: #ff2a2a; } body.wolf.punch-l::after, body.w
 body.claw::before { content: ''; position: fixed; inset: 0; z-index: 9; pointer-events: none; background: linear-gradient(115deg, transparent 42%, rgba(255,90,70,.55) 43%, transparent 45%, transparent 49%, rgba(255,90,70,.55) 50%, transparent 52%, transparent 56%, rgba(255,90,70,.55) 57%, transparent 59%); animation: nm-claw .22s ease-out forwards; }
 @keyframes nm-claw { from { opacity: 1; } to { opacity: 0; } }
 body[data-city="ldn"] #bb-chat-btn, body[data-city="ldn"] #bb-ptt { bottom: calc(var(--bbc-bottom, 200px) + 4px); }
-body.touch[data-city="ldn"] #voice-caption { left: 8px; right: 8px; top: 160px; bottom: auto; width: auto; max-width: none; transform: none; font-size: 13px; line-height: 1.35; padding: 8px 10px; }
-@media (max-width: 760px) { #nightmare { position: fixed; left: 8px; right: 8px; top: 92px; width: auto; margin: 0; padding: 5px 9px; font-size: 10px; z-index: 5; background: rgb(18, 6, 30); }
-  body[data-city="ldn"] .center-top { position: relative; z-index: 5; } #rage-label i { display: none; } .nm-goal { font-size: 10px; } #nightmare:not(.live) .nm-goal { display: none; } }
 @media (prefers-reduced-motion: reduce) { body.claw::before { display: none; } }
 /* London: the rising moon's meter (london-nightmare.js). Sits in the bars panel above Lunar Rage, so it never covers other HUD. */
 #moon-label i { font-style: normal; color: #cbd5e1; }
 #moon-fill { width: 100%; transform: scaleX(0); transform-origin: left; transition: none; background: linear-gradient(90deg, #f59e0b, #fde68a 60%, #f8fafc); }
 body.wolf #moon-val { color: #fde68a; }
 @media (max-width: 760px), (max-height: 500px) { #moon-label i { display: none; } }
-@media (max-width: 760px), (max-height: 500px) { #ldn-meters { display: grid; grid-template-columns: 1fr 1fr; column-gap: 10px; } #ldn-meters .bar-label { white-space: nowrap; overflow: hidden; } }
-/* Phone on its side: the bars panel runs off the bottom, so the MOON meter rides up top between the readout and the compass. */
-@media (max-height: 500px) { #ldn-meters { display: block; } body[data-city="ldn"] #moon-meter { position: fixed; top: 12px; left: 162px; width: 112px; z-index: 5; background: var(--panel); border: 1px solid rgba(253, 230, 138, .45); border-radius: 6px; padding: 3px 8px 0; line-height: 1.3; }
-  body[data-city="ldn"] #moon-meter .bar-label { font-size: 10px; margin-bottom: 2px; } body[data-city="ldn"] #moon-meter .bar-track { margin-bottom: 5px; height: 6px; } }
 .telemetry-box #moon-meter { margin-top: 6px; } .telemetry-box #moon-meter .bar-track { margin-bottom: 2px; }
+
+/* ===== London HUD layout (london-nightmare.js londonHud). London only; Kansas City keeps its HUD. ===== */
+/* The wave/elims strip leads the centre column, so the Howard alert and the nightmare panel stack under it. */
+body[data-city="ldn"] .center-top > #combat-top { position: static; transform: none; max-width: 100%; flex-wrap: wrap; justify-content: center; row-gap: 2px; }
+body[data-city="ldn"]:has(#combat-hud[hidden]) :is(.center-top > #combat-top, .center-top > #weapon-panel) { display: none; }
+body[data-city="ldn"] .task-box { max-width: 400px; }
+body[data-city="ldn"]:not(.touch) #weapon-panel { bottom: 34px; } /* clear of the live-clock ticker */
+/* Toasts and captions share one lane (placed by londonHud between the panels) and stack instead of overlapping. */
+#ldn-msgs { position: fixed; z-index: 40; display: flex; flex-direction: column; align-items: center; gap: 6px; pointer-events: none; }
+#ldn-msgs > :is(#voice-caption, #event-toast) { position: static; inset: auto; transform: none; max-width: 100%; flex: none; }
+#ldn-msgs > #voice-caption { margin-top: auto; }
+
+/* Phones (either way up) */
+@media (max-width: 760px), (max-height: 500px) {
+  body[data-city="ldn"] #hud { padding: 8px; }
+  body[data-city="ldn"] .ldn-chip { pointer-events: auto; cursor: pointer; }
+  body[data-city="ldn"] .ldn-chip.open { position: relative; z-index: 45; box-shadow: 0 8px 24px rgba(0,0,0,.6); }
+  body[data-city="ldn"] .top-bar { gap: 6px; }
+  /* Readout: no ellipsis; three lines until tapped. */
+  body[data-city="ldn"] .telemetry-box { min-width: 0; font-size: 9px; line-height: 1.35; padding: 4px 7px; letter-spacing: .02em; background: rgb(10, 12, 18); }
+  body[data-city="ldn"] .telemetry-box > div { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; max-width: none; }
+  body[data-city="ldn"] .telemetry-box:not(.open) > div:not(:nth-child(2), :nth-child(3), :nth-child(7)) { display: none; }
+  body[data-city="ldn"] .telemetry-box.open > div { display: block; }
+  body[data-city="ldn"] .telemetry-box:not(.open)::after { content: '▾ READOUT'; display: block; color: #94a3b8; font-size: 8px; }
+  /* Objectives: only the live one until tapped. */
+  body[data-city="ldn"] .task-box { min-width: 0; max-width: none; font-size: 9px; line-height: 1.35; padding: 4px 7px; background: rgb(10, 12, 18); }
+  body[data-city="ldn"] .task-box > .mono.gold { font-size: 9px; }
+  body[data-city="ldn"] .task-box:not(.open) > .mono.gold { display: none; }
+  body[data-city="ldn"] #task-list { font-size: 9px; margin-top: 0; max-height: none; overflow: visible; }
+  body[data-city="ldn"] .task-box.open #task-list { max-height: 55vh; overflow-y: auto; }
+  body[data-city="ldn"] .task-box:not(.open) #task-list > :not(.task-active) { display: none; }
+  body[data-city="ldn"] .task-box .hash-line { font-size: 9px; margin-top: 2px; }
+  body[data-city="ldn"] .task-box:not(.open) .hash-line::after { content: ' · ▾ ALL 9'; color: #94a3b8; }
+  /* Centre column: strip, alert chip, compass + weapon, nightmare panel. */
+  body[data-city="ldn"] .center-top { position: relative; z-index: 5; flex-flow: row wrap; justify-content: center; align-content: flex-start; gap: 4px 6px; min-width: 0; }
+  body[data-city="ldn"] .center-top > #combat-top { order: 0; width: 100%; font-size: 9px; letter-spacing: .5px; gap: 2px 10px; padding: 2px 8px; }
+  body.touch[data-city="ldn"] #combat-top > span:last-child { display: none; }
+  body[data-city="ldn"] .center-top > #entity-alert { order: 1; width: 100%; background: rgb(40, 6, 16); font-size: 9px; padding: 2px 8px; line-height: 1.35; overflow-wrap: anywhere; }
+  body[data-city="ldn"] #entity-alert:not(.open) > :not(:first-child) { display: none; }
+  body[data-city="ldn"] #entity-alert:not(.open) > :first-child::after { content: ' ▾'; }
+  body[data-city="ldn"] .center-top > #compass { order: 2; font-size: 10px; padding: 3px 10px; white-space: nowrap; }
+  body[data-city="ldn"] .compass-arrow { font-size: 12px; }
+  body[data-city="ldn"] .center-top > #weapon-panel { order: 3; position: static; transform: none; inset: auto; display: flex; align-items: baseline; gap: 6px; padding: 3px 8px; border-right-width: 3px; max-width: 100%; }
+  body[data-city="ldn"] .center-top > #weapon-panel #wp-name { font-size: 10px; } body[data-city="ldn"] .center-top > #weapon-panel #wp-ammo { font-size: 11px; margin: 0; } body[data-city="ldn"] .center-top > #weapon-panel #wp-ammo small { font-size: 9px; }
+  body.touch[data-city="ldn"] .center-top > #weapon-panel #wp-atts { display: none; }
+  body[data-city="ldn"] .center-top > #nightmare { order: 4; position: static; width: 100%; margin: 0; padding: 3px 8px; font-size: 9px; line-height: 1.35; background: rgb(18, 6, 30); }
+  body[data-city="ldn"] .nm-goal { font-size: 9px; } body[data-city="ldn"] #nightmare:not(.live) .nm-goal { display: none; } body[data-city="ldn"] .nm-track { margin-top: 3px; height: 4px; }
+  /* Bars: every meter in one two-column grid; the four status lines in two columns; the seal chain behind a chip. */
+  body[data-city="ldn"] .bars { position: fixed; z-index: 4; width: auto; padding: 5px 8px; line-height: 1.3; }
+  body[data-city="ldn"] #ldn-meters { display: grid; grid-template-columns: 1fr 1fr; column-gap: 10px; }
+  body[data-city="ldn"] .bars .bar-label { font-size: 9px; margin-bottom: 2px; white-space: nowrap; letter-spacing: .02em; }
+  body[data-city="ldn"] .bars .bar-track { height: 5px; margin-bottom: 5px; }
+  body[data-city="ldn"] #rage-label i, body[data-city="ldn"] #moon-label i { display: none; }
+  body[data-city="ldn"] #moon-meter { position: static; width: auto; background: none; border: 0; padding: 0; }
+  body[data-city="ldn"] .ldn-lines { display: grid; grid-template-columns: 1fr 1fr; column-gap: 10px; }
+  body[data-city="ldn"] .bars .mono { font-size: 9px; letter-spacing: .02em; overflow-wrap: anywhere; }
+  body[data-city="ldn"] .bars .receipt-line { display: inline-block; margin-top: 2px; padding: 1px 6px; border: 1px solid rgba(148,163,184,.4); border-radius: 8px; overflow-wrap: anywhere; }
+  body[data-city="ldn"] .bars .receipt-line:not(.open) { font-size: 0; }
+  body[data-city="ldn"] .bars .receipt-line:not(.open)::before { content: 'SEAL CHAIN ▸'; font-size: 9px; }
+  body[data-city="ldn"] .bars .receipt-line.open { display: block; }
+  body[data-city="ldn"] #minimap { position: fixed; }
+  /* Messages lane */
+  body[data-city="ldn"] #ldn-msgs > #voice-caption { margin-top: 0; line-height: 1.35; padding: 6px 10px; }
+  /* Phone caption sizes follow the player's subtitle setting (S/M/L/XL), a notch smaller than desktop. */
+  body.subs-s[data-city="ldn"] #ldn-msgs > #voice-caption { font-size: 10px; } body.subs-m[data-city="ldn"] #ldn-msgs > #voice-caption { font-size: 12px; }
+  body.subs-l[data-city="ldn"] #ldn-msgs > #voice-caption { font-size: 16px; } body.subs-xl[data-city="ldn"] #ldn-msgs > #voice-caption { font-size: 20px; }
+  body[data-city="ldn"] #ldn-msgs > #event-toast { font-size: 11px; padding: 5px 12px; border-radius: 12px; }
+  /* The live-clock ticker sits below the touch controls, whole and on screen. */
+  body[data-city="ldn"] .bb-kcsky { bottom: 6px !important; font-size: 9px !important; max-width: calc(100% - 16px); white-space: normal; text-align: center; letter-spacing: .02em !important; }
+}
+
+/* Phone upright (390×844) */
+@media (max-width: 760px) and (min-height: 501px) {
+  body[data-city="ldn"] .top-bar { display: grid; grid-template-columns: 1fr 1fr; align-items: start; }
+  body[data-city="ldn"] .top-bar > .telemetry-box { grid-column: 1; grid-row: 1; }
+  body[data-city="ldn"] .top-bar > .task-box { grid-column: 2; grid-row: 1; }
+  body[data-city="ldn"] .top-bar > .center-top { grid-column: 1 / -1; grid-row: 2; }
+  body.touch[data-city="ldn"] #touch .stick { left: 10px; bottom: 30px; width: 104px; height: 104px; }
+  body.touch[data-city="ldn"] #stick-knob { left: 28px; top: 28px; width: 46px; height: 46px; }
+  body.touch[data-city="ldn"] #touch .touch-buttons { right: 10px; bottom: 30px; gap: 6px; }
+  body.touch[data-city="ldn"] #minimap { left: 14px; bottom: 144px; width: 96px; height: 96px; }
+  body.touch[data-city="ldn"] .bars { left: 8px; right: 8px; bottom: 264px; }
+}
+
+/* Phone on its side (844×390): five-wide touch grid, left column for readout, COMMS, map and stick; bars in the middle. */
+@media (max-height: 500px) {
+  body[data-city="ldn"] .top-bar { display: flex; }
+  body[data-city="ldn"] .top-bar > .telemetry-box { flex: 0 0 172px; }
+  body[data-city="ldn"] .top-bar > .task-box { flex: 0 0 200px; }
+  body[data-city="ldn"] .top-bar > .center-top { flex: 1 1 0; }
+  body.touch[data-city="ldn"] #touch .stick { left: 16px; bottom: 28px; width: 120px; height: 120px; }
+  body.touch[data-city="ldn"] #stick-knob { left: 35px; top: 35px; }
+  body.touch[data-city="ldn"] #touch .touch-buttons { right: 12px; bottom: 28px; grid-template-columns: repeat(5, 56px); gap: 6px; }
+  body.touch[data-city="ldn"] #touch .touch-buttons button { height: 50px; }
+  body.touch[data-city="ldn"] #touch .touch-buttons button.big { min-height: 106px; }
+  body.touch[data-city="ldn"] #minimap { left: 12px; bottom: 156px; width: 80px; height: 80px; }
+  body[data-city="ldn"] #bb-chat-btn { top: 118px; bottom: auto; left: 12px; } body[data-city="ldn"] #bb-ptt { top: 118px; bottom: auto; }
+  body.touch[data-city="ldn"] .bars { left: 144px; right: 324px; bottom: 28px; }
+  body[data-city="ldn"] #ldn-msgs > #voice-caption { line-height: 1.3; padding: 4px 8px; } body.subs-m[data-city="ldn"] #ldn-msgs > #voice-caption { font-size: 11px; }
+}
+/* A panel opened on a phone draws over the rest of the HUD until it is tapped closed. */
+body.ldn-chip-open[data-city="ldn"] #hud { z-index: 41; }
+body[data-city="ldn"] #ldn-msgs.tight > #voice-caption { line-height: 1.25; padding: 3px 8px; }
+body.subs-s[data-city="ldn"] #ldn-msgs.tight > #voice-caption, body.subs-m[data-city="ldn"] #ldn-msgs.tight > #voice-caption { font-size: 10px; }
+body.subs-l[data-city="ldn"] #ldn-msgs.tight > #voice-caption { font-size: 13px; } body.subs-xl[data-city="ldn"] #ldn-msgs.tight > #voice-caption { font-size: 16px; }
+#ldn-msgs.tight > #event-toast { font-size: 10px; padding: 3px 10px; }
