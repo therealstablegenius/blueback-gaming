@@ -6,6 +6,7 @@ import {join} from 'node:path';
 import {buildCasino} from './deploy/build-casino.mjs';
 import {siteAssetPath,sitePagePolicy} from './src/site-assets.ts';
 import {GAMES} from './src/table-games.ts';
+import {RULES} from './src/slot-engine.ts';
 import {MachineCore} from './src/machine.ts';
 import {openStore,localServer} from './local.mjs';
 const {out}=buildCasino();
@@ -64,8 +65,8 @@ test('served voice controls, captions and hashes belong to the stamped casino bu
    if(!url.endsWith('.html'))assert.ok(page.includes('/casino-audio.js?build='+manifest.id),url);
   }
   assert.ok(manifest.controls['stage.js'].includes('BBAudio.bindVoice(host)'));
-  const greetings=GAMES.map(game=>'voice/'+game+'.mp3');
-  for(const file of [...greetings,...Object.keys(manifest.controls),'verify-audio.js','verify-audio.html','voice/welcome.mp3','voice/classic.mp3']){
+  const greetings=[...GAMES,...Object.keys(RULES)].map(game=>'voice/'+game+'.mp3');
+  for(const file of [...greetings,...Object.keys(manifest.controls),'verify-audio.js','verify-audio.html','voice/welcome.mp3']){
    const path='/'+file;
    const res=await fetch(origin+path+(file.endsWith('.js')?'?build='+manifest.id:''));
    assert.equal(res.status,200,path);

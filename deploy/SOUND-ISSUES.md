@@ -77,3 +77,11 @@ On ccb9515b9e52, Spades, Bid Whist, Texas Hold’em, Three Card Poker, Pai Gow P
 Added eight synthetic introductions based on the existing room tips (Kokoro 82M v1.0, af_heart, mono 24 kHz MP3 at 48 kbps). Only the recordings ship. The mixer, caption text, player settings and result verification are unchanged.
 
 The release test now requests the greeting for every entry in the server’s GAMES list, checks the response status, audio type and nonempty body, and compares the bytes to the manifest hash. It failed on the missing Spades file before the repair. All 18 passed after the repair. Repeating the local tap check produced audio signals in all eight affected rooms (peaks 0.459–0.602). To repeat, open each `/room?game=<game>` in a fresh local demo with sound and voice enabled, tap the room title and check the matching MP3 response and mixer output. Physical iPhone playback, Bluetooth routing and perceived voice consistency remain device checks.
+
+## December 21, 2026 — Blueback Royale greeting
+
+On build 2c4570f51f57, three public GETs for `/voice/royale.mp3` returned 404. In a fresh local mobile Chromium demo without a usable speech voice, both tapping the title at `/cabinet?mode=royale` and switching back to Royale produced a zero mixer peak. The other three cabinet greetings and verified result narration worked. The voice test covered all table games but sampled only Classic among the cabinets.
+
+Added a recorded synthetic greeting, “Welcome to Blueback Royale. Three reels, one payline.” It uses the parlor introductions’ Kokoro af_heart voice and mono 24 kHz, 48 kbps MP3 format. The release test now checks status, media type, nonempty content and manifest hash for each cabinet in RULES and each table in GAMES. It failed on the missing Royale file before the repair.
+
+To repeat without playing, tap the Royale title in a fresh demo, then use Switch machine to visit Classic, both five-reel modes and Royale. Allow each greeting to finish. The repaired clip returned 200 and produced a 0.438 mixer peak on both Royale entries at 390 × 844. Physical playback and voice consistency still require device checks.
