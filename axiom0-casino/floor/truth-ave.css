@@ -335,3 +335,24 @@ body[data-city="ldn"] #intro-screen h1 { overflow-wrap: anywhere; }
 body[data-city="ldn"] #intro-screen .btn:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
 
 body[data-city="ldn"] #london-keyart-caption { margin: -8px auto 12px; }
+
+/* London: the Nine Nightmares panel, the wolf (london-nightmare.js) */
+#nightmare { width: min(440px, 92vw); background: rgba(18, 6, 30, 0.86); border: 1px solid rgba(192, 132, 252, .45); border-radius: 6px; padding: 8px 12px; line-height: 1.45; }
+/* clear the wave/elims strip above and keep toasts below the panel */
+#nightmare { margin-top: 38px; } body[data-city="ldn"] #event-toast { top: 206px; }
+#nightmare.live { border-color: #c084fc; box-shadow: 0 0 22px rgba(147, 51, 234, .45); }
+#nightmare.seen { border-color: #f43f5e; }
+.nm-head { display: flex; justify-content: space-between; gap: 12px; color: #d8b4fe; } .nm-count { color: #fff; font-weight: 700; white-space: nowrap; }
+.nm-goal { color: #e2e8f0; font-size: 12px; margin-top: 2px; }
+.nm-track { height: 6px; background: #1a1d29; border-radius: 3px; overflow: hidden; margin-top: 6px; } .nm-fill { display: block; height: 100%; width: 100%; transform: scaleX(0); transform-origin: left; background: linear-gradient(90deg, #c084fc, #f43f5e); }
+#rage-label i { font-style: normal; }
+#rage-fill { width: 100%; transform: scaleX(.25); transform-origin: left; transition: none; background: linear-gradient(90deg, #dc2626, #f97316); }
+body.wolf #hurt { opacity: 1; background: radial-gradient(circle, transparent 52%, rgba(220, 38, 38, .34) 100%); animation: none; }
+body.wolf #crosshair i { background: #ff2a2a; } body.wolf.punch-l::after, body.wolf.punch-r::after { display: none; }
+body.claw::before { content: ''; position: fixed; inset: 0; z-index: 9; pointer-events: none; background: linear-gradient(115deg, transparent 42%, rgba(255,90,70,.55) 43%, transparent 45%, transparent 49%, rgba(255,90,70,.55) 50%, transparent 52%, transparent 56%, rgba(255,90,70,.55) 57%, transparent 59%); animation: nm-claw .22s ease-out forwards; }
+@keyframes nm-claw { from { opacity: 1; } to { opacity: 0; } }
+body[data-city="ldn"] #bb-chat-btn, body[data-city="ldn"] #bb-ptt { bottom: calc(var(--bbc-bottom, 200px) + 4px); }
+body.touch[data-city="ldn"] #voice-caption { left: 8px; right: 8px; top: 160px; bottom: auto; width: auto; max-width: none; transform: none; font-size: 13px; line-height: 1.35; padding: 8px 10px; }
+@media (max-width: 760px) { #nightmare { position: fixed; left: 8px; right: 8px; top: 92px; width: auto; margin: 0; padding: 5px 9px; font-size: 10px; z-index: 5; background: rgb(18, 6, 30); }
+  body[data-city="ldn"] .center-top { position: relative; z-index: 5; } #rage-label i { display: none; } .nm-goal { font-size: 10px; } #nightmare:not(.live) .nm-goal { display: none; } }
+@media (prefers-reduced-motion: reduce) { body.claw::before { display: none; } }

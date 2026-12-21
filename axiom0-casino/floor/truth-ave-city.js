@@ -7,6 +7,7 @@
  * Street lines are straight approximations of the real streets; buildings stream from OpenStreetMap when online.
  */
 import { makeGeodesic, KCMO_GEODESIC_ANCHOR } from './truth-ave-core.js';
+import { overseasLinks } from './bb-music.js';
 
 const KC = {
   id: 'kc', name: 'Kansas City', short: 'KC', grid: 'KCMO GRID', police: 'KCPD', title: 'KANSAS CITY: TRUTH AVE RELAY', game: 'Truth Ave',
@@ -233,7 +234,7 @@ function makeCity(d) {
       { id: 'ns-s', label: d.bus + ' · ' + n0.name, kind: 'bus', axis: 'z', lane: R(xOf(n0) + 4.25), from: R(nz[0] + 20), to: R(nz[1] - 20), speed: 9, phase: 0.45, stops: [R(nz[0] + 20), R(zOf(e0)), R(nz[1] - 20)] },
       { id: 'ew', label: d.bus + ' · ' + e1.name, kind: 'bus', axis: 'x', lane: R(zOf(e1) + 4), from: R(ex1[0] + 30), to: R(ex1[1] - 30), speed: 8, phase: 0.2, stops: [R(ex1[0] + 30), 0, R(ex1[1] - 30)] },
     ],
-    radio: null, kit: false,
+    radio: d.radio || null, kit: false,
   };
 }
 
@@ -433,6 +434,7 @@ const JC = makeCity({
 // Traffic drives on the left. Stage facts are real; buildings stream from OpenStreetMap when online.
 const LDN = makeCity({
   id: 'ldn', name: 'London', short: 'LDN', grid: 'LONDON GRID', police: 'MET POLICE', title: 'KANSAS\u00a0CITY WEREWOLF IN LONDON', game: 'Kansas\u00a0City Werewolf in London', bus: 'LONDON BUS', leftHand: true, werewolf: true,
+  radio: overseasLinks(), // Howard's overseas mix (bb-music.js): every London and overseas game plays it
   anchor: Object.freeze({ lat: 51.5074, lon: -0.1278, alt: 20.0 }), // Charing Cross
   landmarks: [
     { name: 'COVENT GARDEN SAFE HOUSE', lat: 51.5117, lon: -0.1235, task: '1. Wake the Wolf in the Covent Garden Safe House' },
@@ -476,11 +478,11 @@ const LDN = makeCity({
   ],
   story: {
     title: 'KANSAS\u00a0CITY WEREWOLF IN LONDON',
-    intro: 'You were bitten on Truth Ave and you ran. Kansas City to Heathrow, the moon behind you the whole way. Tonight it rises full over the Thames and the Kansas City werewolf wakes up in a Covent Garden safe house with no passport and no pack. Howard, the Oracle, followed you across the ocean. He says the curse breaks for one sound only: Big Ben, rung by your own hands. Eight stages carry you across London. The ninth is the bell.',
+    intro: 'You were bitten on Truth Ave and you ran. Kansas City to Heathrow, the moon behind you the whole way. Tonight it rises full over the Thames and the Kansas City werewolf wakes up in a Covent Garden safe house with no passport, no pack and no good jacket. Something else came through with the moon. London has folded: Soho has slid into Covent Garden, Piccadilly hangs over Trafalgar Square, and Camden Lock has turned up on Aldwych without planning permission. Howard, the Oracle, followed you across the ocean. He says the curse breaks for one sound only: Big Ben, rung by your own hands. Eight stages carry you across London. The ninth is the bell. On the way wait nine nightmares, and the last one has your face. Mind the gap.',
     scripts: {
-      intro: "Good evening, wolf. You ran a long way from Truth Ave to end up on my side of the river. London has kept its ledgers since the Normans, and tonight yours opens at Covent Garden. Eight stages across the city. The ninth is the bell in Elizabeth Tower. Ring it and the curse breaks.",
-      broadcast: "Hear the river, wolf? Two thousand years of London have gone down the Thames. Keep to the left, mind the Met, and run for the stages. The fog is coming up from the water, and so am I.",
-      truthOpen: "The fold is open on Parliament Street. Cross now and walk out a man — or climb the tower and ring the bell, and walk out free.",
+      intro: "Good evening, wolf. You ran a long way from Truth Ave to end up on my side of the river. London has kept its ledgers since the Normans, and tonight yours opens at Covent Garden. Eight stages across the city. The ninth is the bell in Elizabeth Tower. Ring it and the curse breaks. One warning. The city has folded, and the violet lights are nightmares. Walk in and you may come out with something useful. Press F when the moon gets too loud.",
+      broadcast: "Hear the river, wolf? Two thousand years of London have gone down the Thames. Keep to the left, mind the Met, and run for the stages. The fog is coming up from the water, and so am I. If a pub smells of wet wool and ozone, don't sit down.",
+      truthOpen: "The fold is open on Parliament Street. There's a diner in there, and somebody in the back booth who knows you. Cross now and walk out a man — or climb the tower and ring the bell, and walk out free.",
       soulSevered: "The Great Bell rang thirteen and a half tonnes of bronze across Westminster. The curse is broken, wolf. Step through.",
       winWithSoul: "You came down from Elizabeth Tower as the bell's last note rolled across the Thames. The moon went behind the clouds and stayed there. The Kansas City werewolf flew home a man, with his soul and his AfroKoin.",
       winWithoutSoul: "You made it out of the fold, but the bell never rang. The moon will be full again in twenty-nine days, and London will be waiting.",
@@ -489,14 +491,15 @@ const LDN = makeCity({
       huntIntro: "You are Howard now, the Oracle in London. Westminster, the Strand, the Tower — all of it answers to your ledger. Fifteen minutes. Find the wolf.",
       huntEnd: "The hunt is over. The fog lifts off the Thames and the bell waits for the next full moon.",
     },
+    winWhole: "And the Beast came home too, quiet, on the inside, where it belongs. The pitmaster kept your place in the queue. Your good jacket was on the hook where you left it.",
     taunts: {
-      'COVENT GARDEN': ["Covent Garden has sold fruit and flowers since 1670. Tonight it sells you, wolf."],
+      'COVENT GARDEN': ["Covent Garden has sold fruit and flowers since 1670. Tonight it sells you, wolf.", "Don't drink with the regulars. They've had their faces off since closing time."],
       'HORSE GUARDS': ["The King's Life Guard sits that horse for an hour at a stretch without moving. Can you hold still that long?", "Steal a horse in London and the whole Household Cavalry knows by morning."],
-      'SOUTH BANK': ["The Eye turns once every half hour. I turn every page."],
-      'SOMERSET HOUSE': ["Cool the fever, wolf. Fifty-five fountains and not one of them can wash out a curse."],
-      ALDWYCH: ["The BBC broadcast to the world from Bush House for seventy years. I broadcast to one wolf."],
-      'THE TOWER': ["The Beefeaters have guarded the Tower since the 1400s. They have seen wolves before.", "Six ravens at the Tower, wolf. Legend says if they ever leave, the kingdom falls. Don't feed them."],
-      'TOWER BRIDGE': ["Hold the bridge until the moon breaks through, wolf. The bascules lift for ships, not for you."],
+      'SOUTH BANK': ["The Eye turns once every half hour. I turn every page.", "The Bakerloo line is running, wolf. Nobody said what it's running from."],
+      'SOMERSET HOUSE': ["Cool the fever, wolf. Fifty-five fountains and not one of them can wash out a curse.", "Everything in that museum was borrowed. I should know. I kept the receipts."],
+      ALDWYCH: ["The BBC broadcast to the world from Bush House for seventy years. I broadcast to one wolf.", "I can smell burnt ends on Aldwych. That man is meant to be retired."],
+      'THE TOWER': ["The Beefeaters have guarded the Tower since the 1400s. They have seen wolves before.", "Six ravens at the Tower, wolf. Legend says if they ever leave, the kingdom falls. Don't feed them.", "Lord Blackwood bought your debt from me at a very fair price. Take a ticket."],
+      'TOWER BRIDGE': ["Hold the bridge until the moon breaks through, wolf. The bascules lift for ships, not for you.", "The other bridge wobbles, wolf. Tonight it bites."],
       'THE FOLD': ["Parliament makes the laws. I keep the ledger. Mind which one you break."],
       'BIG BEN': ["Big Ben isn't the tower, wolf. It's the bell. Learn the difference before you climb.", "Three hundred and thirty-four steps to the belfry. Count them."],
     },
@@ -523,7 +526,7 @@ const LDN = makeCity({
     [/18TH (&|&amp;) VINE/g, 'COVENT GARDEN'], [/18th (&|&amp;) Vine/g, 'Covent Garden'],
     [/PROSPECT AVE(NUE)?/g, 'CANNON ST'], [/Prospect Ave(nue)?/g, 'Cannon Street'], [/PROSPECT/g, 'CANNON ST'], [/Prospect/g, 'Cannon Street'],
     [/TRUMAN( RD)?/g, 'SOUTHWARK ST'], [/Truman( Rd)?/g, 'Southwark Street'], [/Northeast/g, 'Covent Garden'], [/NORTHEAST/g, 'COVENT GARDEN'],
-    [/\bRunner\b/g, 'wolf'], [/\bKC\b/g, 'LDN'],
+    [/SYNDICATE/g, 'SILVER HUNTERS'], [/Syndicate/g, 'Silver Hunter'], [/\bF Decoy beacon/g, 'F TURN INTO THE WOLF | G HOWL (as the wolf) | , Decoy beacon'], [/\bRunner\b/g, 'wolf'], [/\bKC\b/g, 'LDN'],
   ],
   set: {
     kind: 'ldn',

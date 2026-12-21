@@ -8,6 +8,7 @@ import * as THREE from './three.module.js';
 import { labelSprite } from './truth-ave-atlas.js';
 import { worldPBR, kitOn, QUALITY_LOW } from './kc-kit.js';
 import { shop } from './stl-landmarks.js';
+import { NIGHTMARES } from './london-nightmare-core.js';
 
 // Thames centreline from Lambeth Bridge to past Tower Bridge.
 export const THAMES = [[51.4935, -0.1228], [51.4990, -0.1222], [51.5009, -0.1219], [51.5045, -0.1214], [51.5065, -0.1200], [51.5085, -0.1165], [51.5092, -0.1110],
@@ -212,6 +213,9 @@ export function buildLondon(atlas, set) {
   for (const [lat, lon] of [[51.5079, -0.1262], [51.5112, -0.1232], [51.5010, -0.1262], [51.5098, -0.0790], [51.5108, -0.1170], [51.5040, -0.1188]]) {
     const p = M(lat, lon); box(1.0, 2.5, 1.0, red, p.x, 1.25, p.z); const top = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 0.6, 1.0, 12, 1, false, 0, Math.PI), red); top.rotation.z = Math.PI / 2; top.position.set(p.x, 2.6, p.z); W.add(top);
     cyl(0.32, 0.32, 1.4, red, p.x + 2.2, 0.7, p.z, 12); atlas.addCollider({ minX: p.x - 0.6, maxX: p.x + 2.6, minZ: p.z - 0.6, maxZ: p.z + 0.6, maxY: 2.6, tag: 'PHONE_BOX' }); }
+
+  // Open ground for the Nine Nightmares: no building may stand in an arena.
+  for (const n of NIGHTMARES) if (n.r < 900) { const p = M(n.lat, n.lon); atlas.keepClear.push({ x: p.x, z: p.z, r: n.kind === 'cart' ? 30 : 24 }); }
 
   const food = set.food.map((f) => { const p = M(f.lat, f.lon); shop(atlas, p, f); return { ...f, x: p.x, z: p.z, r: 11 }; });
   let t = 0;

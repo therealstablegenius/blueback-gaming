@@ -17,6 +17,7 @@ async function floor(name) {
  return import(pathToFileURL(join(dir, name.replace(/\.js$/, '.mjs'))).href);
 }
 const C = await floor('truth-ave-core.js');
+await floor('bb-music.js'); // the city profiles import the overseas mix
 const CITYMOD = await floor('truth-ave-city.js');
 await floor('truth-ave-humans.js'); await floor('truth-ave-arsenal.js'); await floor('truth-ave-musclecar.js'); await floor('truth-ave-carphysics.js'); // modules other floor modules import
 
@@ -1282,6 +1283,58 @@ test('The Kansas City Werewolf: London is a complete, routed, left-hand city wit
  const hubPage = fs.readFileSync('axiom0-casino/floor/werewolf.html', 'utf8'); assert.match(hubPage, /href="\/london"/); assert.match(hubPage, /Dubai/); assert.match(hubPage, /World Tour/);
  const lobby = fs.readFileSync('public/index.html', 'utf8'); assert.match(lobby, /room-werewolf/); assert.match(lobby, /href="\/werewolf"/);
  assert.match(lobby, /id="invitation"/); assert.match(lobby, /invited to the Howard Rice Universe/);
+});
+
+test('London: all nine nightmares can be won, are optional, and carry their rewards to the Beast', async () => {
+ const { NIGHTMARES, NightmareRun } = await floor('london-nightmare-core.js'), L = CITYMOD.CITIES.ldn;
+ const g = C.makeGeodesic(L.anchor), toM = (a, b) => g.toMeters(a, b), south = toM(L.truth.lat1, L.truth.lon), fold = { x: south.x, southZ: south.z };
+ assert.deepEqual(NIGHTMARES.map((n) => n.id), [1, 2, 3, 4, 5, 6, 7, 8, 9]); for (const n of NIGHTMARES) assert.ok(n.fact.length > 40 && n.goal && n.say && n.win, n.title);
+ let seed = 7; const rng = () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; };
+ const run = new NightmareRun(toM, fold, rng), d = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
+ // out of order is closed: stage 1 can't open nightmare 5
+ const far = run.scenes[4]; run.update(1 / 60, { x: far.x, z: far.z, feet: 0, stage: 0, onFoot: true }); assert.equal(run.active, null);
+ // a player who runs at human speed, dodges, holds E and swipes
+ for (const s of run.scenes) {
+  const inFold = s.kind === 'beast', p = { x: s.x, z: s.z, feet: 0, stage: s.id - 1, onFoot: true, inFold }; let hp = 100, won = false, tries = 0, hop = 0, shut = 0;
+  for (let k = 0; k < 60 * 240 && !won; k++) {
+   const a = run.active; p.interact = false; p.swipe = false; let to = null, sp = 7.5;
+   if (!a) { p.x = s.x; p.z = s.z; } else if (a.s.kind === 'pub') to = a.nodes.find((n) => n.lit);
+   else if (a.s.kind === 'dishes') { to = a.nodes.filter((n) => !n.done).sort((m, n) => d(m, p) - d(n, p))[0]; p.interact = true; }
+   else if (a.s.kind === 'tube' || a.s.kind === 'gallery') { to = a.nodes[a.step]; if (k % 150 === 0) p.swipe = a.s.kind === 'tube'; if (a.rails && a.rails.some((r) => d(r, p) < 1.6)) hop = 8; if (a.shock >= 0 && Math.abs(a.shock - d(s, p)) < 1.2) hop = 12; }
+   else if (a.s.kind === 'museum') { to = a.nodes[a.real]; p.interact = true; }
+   else if (a.s.kind === 'cart') { to = a.foes.filter((f) => f.alive).sort((m, n) => d(m, s) - d(n, s))[0]; p.swipe = k % 20 === 0; }
+   else if (a.s.kind === 'forms') { to = a.nodes.find((n) => n.lit); p.interact = d(to, p) < 2.7; p.swipe = k % 30 === 0; }
+   else if (a.s.kind === 'bridge') { to = { x: s.x, z: p.z + 10 }; sp = 13; if (a.nodes.some((n) => Math.abs(n.z - p.z) < 2.5)) hop = 20; }
+   else { to = a.nodes.find((n) => !n.done) || a.foes[0]; p.interact = true; p.swipe = k % 30 === 0; }
+   p.feet = hop-- > 0 ? 0.8 : 0;
+   if (to) { const q = d(to, p), stop = to.speed ? 2 : 0.4; if (q > stop) { p.x += (to.x - p.x) / q * sp / 60; p.z += (to.z - p.z) / q * sp / 60; } }
+   for (const e of run.update(1 / 60, p)) { if (e.t === 'hurt') hp -= e.n; if (e.t === 'lose') { tries++; hp = 100; } if (e.t === 'win') won = true; if (e.t === 'warp') { p.x = e.x; p.z = e.z; } }
+  }
+  assert.ok(won, `${s.title} can be won`); assert.ok(tries <= 1 && hp > 0, `${s.title} is fair: ${tries} losses, ${hp} health left`); shut++;
+ }
+ assert.equal(run.done.size, 9); assert.equal(run.whole, true); assert.deepEqual([...run.items], ['BRASS CLAWS', 'BRONZE TUNING FORK OF UR', 'SILVER DRY RUB', 'MASTER LEDGER KEY']);
+ // skip everything and the Beast is still beatable, just tougher; the wave only waits 75 seconds
+ const bare = new NightmareRun(toM, fold, rng); bare.update(1 / 60, { x: fold.x, z: fold.southZ - 4, feet: 0, stage: 8, onFoot: true, inFold: true });
+ assert.equal(bare.active.foes[0].hp, 6); assert.equal(bare.holdsWave, true); bare.held = 76; assert.equal(bare.holdsWave, false);
+ assert.equal(run.fold01, 1); assert.equal(bare.fold01, 0);
+ // the Beast leads a running player: it closes on where you are going, not only where you are
+ const lead = (vx) => { const r = new NightmareRun(toM, fold, rng), q = { x: fold.x, z: fold.southZ - 12, feet: 0, stage: 8, onFoot: true, inFold: true }; for (let i = 0; i < 40; i++) { q.x += vx / 60; r.update(1 / 60, q); } return r.active.foes[0].x - fold.x; };
+ assert.ok(lead(5) > 0 && lead(-5) < 0);
+ run.reset(); assert.equal(run.done.size + run.items.size, 0);
+});
+test('London: the wolf shifts, burns rage, howls and turns back; only London loads it', async () => {
+ const { LycanForm, LYCAN } = await floor('london-nightmare-core.js'), w = new LycanForm();
+ assert.equal(w.toggle(), 'low'); w.gain(50); assert.equal(w.howl(), false); assert.equal(w.toggle(), 'wolf'); assert.equal(w.howl(), true); assert.equal(w.rage, 75 - LYCAN.howlCost); assert.equal(w.howl(), false, 'one howl at a time');
+ let back = false; for (let i = 0; i < 1200 && !back; i++) back = w.update(1 / 60); assert.ok(back && !w.on && w.rage === 0); assert.equal(w.toggle(), 'low');
+ const js = readFileSync('axiom0-casino/floor/truth-ave.js', 'utf8'); assert.match(js, /CITY\.werewolf \? await import\('\.\/london-nightmare\.js'\) : null/);
+ assert.equal(Object.values(CITYMOD.CITIES).filter((c) => c.werewolf).length, 1); const b = readFileSync('deploy/build-casino.mjs', 'utf8'); for (const f of ['london-nightmare.js', 'london-nightmare-core.js']) assert.ok(b.includes(`'${f}'`), f);
+});
+test('London and every overseas game play the overseas mix, artists in turn', async () => {
+ const M = await floor('bb-music.js'), names = M.OVERSEAS.map((k) => M.ARTISTS[k].name), links = CITYMOD.CITIES.ldn.radio;
+ for (const n of ['Rich The Factor', 'Tech N9ne', 'The Popper', 'Nelly', 'Zeus Rebel Waters', 'E-40', 'Lil Boosie']) assert.ok(names.includes(n), n);
+ assert.deepEqual(links, M.overseasLinks()); assert.equal(new Set(links).size, links.length); for (const l of links) assert.match(l, /^https:\/\/www\.youtube\.com\/watch\?v=[\w-]{11}$/);
+ const who = (l) => M.OVERSEAS.find((k) => M.ARTISTS[k].ids.includes(l.slice(-11))); assert.equal(new Set(links.slice(0, 10).map(who)).size, 10, 'ten different artists before anyone repeats');
+ for (const place of ['ldn', 'dxb', 'tour', 'overseas']) assert.ok(names.includes(M.ARTISTS[M.pickFor(place)].name)); assert.ok(['Tech N9ne', 'Rich The Factor'].includes(M.ARTISTS[M.pickFor('kc')].name), 'Kansas City unchanged');
 });
 
 test('Truth Ave privacy policy: public page, short link, and linked inside the game', () => {

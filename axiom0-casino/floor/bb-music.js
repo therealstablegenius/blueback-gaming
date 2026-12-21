@@ -2,7 +2,7 @@
  * BLUEBACK MUSIC — what's playing depends on where you are.
  * Ezmerelda picks the artist for the place (Kansas City → Tech N9ne or Rich The Factor, St. Louis →
  * Nelly or Zeus Rebel Waters, Columbia / Jefferson City → Amy Winehouse) and, on a horseback chase,
- * the Devil's Rejects soundtrack. Songs are official YouTube uploads played in a youtube-nocookie player.
+ * the Devil's Rejects soundtrack. London and every overseas game play Howard's overseas mix, all artists together. Songs are official YouTube uploads played in a youtube-nocookie player.
  * Every id here was set by Howard or checked against an official source; nothing is guessed.
  */
 const YT = 'https://www.youtube-nocookie.com';
@@ -14,6 +14,11 @@ export const ARTISTS = Object.freeze({
   popper: { name: 'The Popper', ids: ['U24Nqbh86jo', 'EfGOJcLFbyk'] },
   nelly: { name: 'Nelly', ids: ['Y5qKNlcUwKs', 'GeZZr_p6vB8', 'RtSDWq6HsJE', 'mNaMR8AyeWc', 'BfzsMQGqrt0', 'HNGaa5Opfmc', '70o_F6Yo7ck'] },
   zeus: { name: 'Zeus Rebel Waters', ids: ['NxNiGfPbCeg', 'd9r788ZZ678'] },
+  // Overseas mix (Howard, Dec 2026). E-40: Tell Me When To Go (Warner), Choices (Yup) (E40TV). Boosie: Set It Off, Wipe Me Down (his channel / Trill). UGK & Too $hort: official channels.
+  e40: { name: 'E-40', ids: ['2GZbaXdK8Js', 'mPtXW7L0dfQ'] },
+  boosie: { name: 'Lil Boosie', ids: ['7UR3FCSFAN8', '2rKpDn-r6aQ'] },
+  ugk: { name: 'UGK', ids: ['WG3qnNkmqvU'] },
+  tooShort: { name: 'Too $hort', ids: ['CBJtzEKetBM'] },
   // Tech N9ne — The P.A.S.E.O. (The Poem Aaron Saw Extra Ordinary), official upload (Tech N9ne - Topic). Plays on Date Night on the Paseo.
   paseo: { name: 'Tech N9ne — The P.A.S.E.O.', ids: ['I9FjIHSRvMs'] },
   // Amy Winehouse — Back To Black, Rehab (official videos)
@@ -22,9 +27,19 @@ export const ARTISTS = Object.freeze({
   devilsRejects: { name: 'The Devil\u2019s Rejects soundtrack', ids: ['MQNRKX8GwPo'] },
 });
 
+/** London and everywhere overseas (Dubai, the World Tour): Howard's list plus artists in the same vein. */
+export const OVERSEAS = Object.freeze(['rich', 'techN9ne', 'popper', 'nelly', 'zeus', 'e40', 'boosie', 'fatTone', 'ugk', 'tooShort']);
+/** The mix as links, one song per artist in turn, so no artist runs back to back. */
+export function overseasLinks() {
+  const out = [], most = Math.max(...OVERSEAS.map((k) => ARTISTS[k].ids.length));
+  for (let i = 0; i < most; i++) for (const k of OVERSEAS) if (ARTISTS[k].ids[i]) out.push('https://www.youtube.com/watch?v=' + ARTISTS[k].ids[i]);
+  return out;
+}
+
 /** Who Ezmerelda puts on, by place. */
 export const PLACE_PICKS = Object.freeze({
   kc: ['techN9ne', 'rich'], stl: ['nelly', 'zeus'], como: ['amy'], jc: ['amy'], sky: ['amy'], chase: ['devilsRejects'],
+  ldn: OVERSEAS, dxb: OVERSEAS, tour: OVERSEAS, overseas: OVERSEAS,
 });
 
 /** I-70 by mile marker: the KC side, the middle of the state, the St. Louis side. */
