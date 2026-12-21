@@ -157,7 +157,7 @@ function startDive(THREE) {
   // State + HUD (shared with the story mode's gauges)
   const S = { air: 100, got: 0, over: false, won: false, health: 100, sauce: false, legOff: 0, legTimer: 0, bigBites: 0, screamT: 4, dry: false, mudWarned: false };
   // Health gauge joins the shared HUD
-  const hp = document.createElement('div'); hp.className = 'gauge'; hp.innerHTML = '<span>Health</span><b id="hp3">100</b>'; $('hud')?.appendChild(hp);
+  if (!$('hp3')) { const hp = document.createElement('div'); hp.className = 'gauge'; hp.innerHTML = '<span>Health</span><b id="hp3">100</b>'; $('hud')?.appendChild(hp); }
   const flash = document.createElement('div');
   flash.style.cssText = 'position:absolute;inset:0;background:rgba(200,20,10,0);pointer-events:none;transition:background .12s;z-index:4';
   $('d3').appendChild(flash);
@@ -184,6 +184,7 @@ function startDive(THREE) {
     $('d3exit2').onclick = () => exitDive();
   }
   function exitDive() {
+    hold.fwd = hold.up = hold.down = false; for (const k in keys) keys[k] = false;
     cancelAnimationFrame(raf); running = false;
     $('d3').style.display = 'none'; $('card').style.display = ''; $('bg').style.display = ''; $('shade').style.display = '';
     renderer.dispose(); wrap.innerHTML = '';
@@ -200,7 +201,13 @@ function startDive(THREE) {
   el.addEventListener('pointermove', (e) => { if (!dragging) return; yaw -= (e.clientX - lx) * 0.005; pitch -= (e.clientY - ly) * 0.005; pitch = Math.max(-1.2, Math.min(1.2, pitch)); lx = e.clientX; ly = e.clientY; });
   addEventListener('keydown', (e) => keys[e.code] = true);
   addEventListener('keyup', (e) => keys[e.code] = false);
-  const bindHold = (id, k) => { const b = $(id); if (!b) return; b.addEventListener('pointerdown', (e) => { e.preventDefault(); hold[k] = true; }); b.addEventListener('pointerup', () => hold[k] = false); b.addEventListener('pointerleave', () => hold[k] = false); };
+  const bindHold = (id, k) => { const b = $(id); if (!b) return; const release = () => hold[k] = false; b.addEventListener('pointerdown', (e) => { e.preventDefault(); hold[k] = true; }); b.addEventListener('pointerup', release); b.addEventListener('pointerleave', release); b.addEventListener('pointercancel', release); b.addEventListener('lostpointercapture', release); };
+  // A phone interruption (call, gesture, tab switch) must never leave a
+  // swim/sink button stuck on — that is how a diver keeps sinking after release.
+  const releaseAll = () => { hold.fwd = hold.up = hold.down = false; for (const k in keys) keys[k] = false; dragging = false; };
+  addEventListener('pointercancel', releaseAll);
+  addEventListener('blur', releaseAll);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) releaseAll(); });
   bindHold('d3fwd', 'fwd'); bindHold('d3up', 'up'); bindHold('d3down', 'down');
 
   const clock = new THREE.Clock();
