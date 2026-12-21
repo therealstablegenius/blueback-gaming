@@ -30,6 +30,8 @@ import { startStageSync, onStage, stageOffset, trackUrl, advance, mountAdmin, st
 import { Presence } from './presence.js';
 import { ChessMaster } from './chess-game.js';
 import { buildPromoScreen } from './promo-screen.js';
+import { createRecord } from './run-record.js';
+const record = createRecord({ game: 'Blueback 3D world', state: () => [player], badge: false }); // a place, not a match: recorded, no badge
 
 const $ = (id) => document.getElementById(id);
 const stage = $('walkStage');
@@ -392,8 +394,9 @@ const tmp = new THREE.Vector3(), aimNDC = new THREE.Vector2(0, 0);
 const chessCam = { pos: new THREE.Vector3(0, 31, 12), target: new THREE.Vector3(0, 24, -1), was: false };
 function animate() {
   requestAnimationFrame(animate);
-  const dt = Math.min(clock.getDelta(), .05);
+  const raw = clock.getDelta(), dt = Math.min(raw, .05);
   if (document.hidden || !inWorld()) return;
+  record.frame(raw, dt);
   const t = clock.elapsedTime;
   tuneQuality(dt); gpuBudget(dt, chess && chess.active);
   const sig = audio.frame(dt);

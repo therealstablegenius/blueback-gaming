@@ -20,6 +20,8 @@ import { creditWorldJob, SAVE_KEY } from './prospect-core.js';
 import { createVoices } from './voices.js';
 const voices = createVoices();
 import { PROLOGUE, CHAPTERS, VINE_PAGES, EPILOGUE, NARRATOR, CALLS, CLIENT_NUMBER, MISSION_NARRATOR, CORRECTIONS, cutUp, TONE, STREET, DELILAH_STREET, YOU_SAY } from './she-devil-story.js';
+import { createRecord } from './run-record.js';
+const record = createRecord({ game: 'She Devil', state: () => [run, { s: you.s, d: you.d, rel: you.rel, v: you.v, h: you.h, duck: you.duck, crash: you.crash, mode: you.mode }], playing: () => run.phase === 'play' || run.phase === 'fight' }); // counted time, full-state hash, SHA-256 seals
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -260,6 +262,7 @@ function missionDone() {
   caption('YOU', `Got it back: ${m.item}.`, 2200); setTimeout(() => sheSays(pick(DELILAH_SAYS.itemBack)), 2300); run.phase = 'between'; setTimeout(() => startMission(run.mi + 1), 2200);
 }
 function ending(won) {
+  record.end(won ? 'won' : 'lost');
   run.phase = 'end'; funk.setIntensity(won ? 0.4 : 1); if (F.on) { scene.remove(F.grp); F.on = false; } $('sd-fight').hidden = true; document.body.classList.add('sd-ended'); vineInst.count = 0; strings.material.opacity = 0; const pay = finalPay({ won, hex: run.hex, fightsWon: run.fightsWon, wifeCaught: run.wifeCaught }) + (run.gems >= TOTAL_GEMS ? GEM.allBonus : 0) + run.gems * GEM.afk;
   const s = patchSave((v) => { v.afk = (v.afk ?? 250) + pay; const d = sdOf(v); if (won) { d.wins++; d.best = Math.max(d.best, pay); creditWorldJob(v, 'shedevil'); } else d.losses++; });
   if (!W.mansion) { buildMission(MISSIONS.length - 1); setMode('plane'); }
@@ -307,7 +310,7 @@ let last = performance.now(), hudT = 0, tt = 0, ghost = null, wisps = [];
 for (let i = 0; i < 6; i++) { const w = new THREE.Mesh(new THREE.SphereGeometry(0.22, 10, 8), new THREE.MeshBasicMaterial({ color: 0xe879f9, toneMapped: false })); const l = new THREE.PointLight(0xd946ef, 4, 8, 1.5); w.add(l); w.visible = false; scene.add(w); wisps.push(w); }
 function placeObj(o, s, d, rel = 0, y = 0) { pose(s, d, o.position); o.position.y = y; const t = tanAt(s), n = norAt(s); o.rotation.y = Math.atan2(t.x * Math.cos(rel) + n.x * Math.sin(rel), t.z * Math.cos(rel) + n.z * Math.sin(rel)); }
 function loop(now) {
-  requestAnimationFrame(loop); const dt = Math.min(0.05, (now - last) / 1000); last = now; tt += dt;
+  requestAnimationFrame(loop); const raw = (now - last) / 1000, dt = Math.min(0.05, raw); last = now; record.frame(raw, dt); tt += dt;
   sky.update(dt, camera);
   const fx = curseEffects(run.hex);
   // the spirit fog: the sky goes violet as her hex climbs

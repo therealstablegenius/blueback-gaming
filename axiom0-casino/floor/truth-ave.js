@@ -17,6 +17,7 @@
  */
 import * as THREE from './three.module.js';
 import { AxiomHyperGeodesicCore, blackbodyRGB, rayAABB, EYE } from './truth-ave-core.js';
+import { SealChain } from './truth-ave-seal.js';
 import { KCMOStreetAtlasEngine, WINDOW_LIGHTS } from './truth-ave-atlas.js';
 import { CityLook, createAsphaltTextures } from './truth-ave-realism.js';
 import { CityTraffic } from './truth-ave-traffic.js';
@@ -274,6 +275,7 @@ const net = new AxiomNetClient(scene, {
   onHowardDenied: () => { toast('Another player is Howard right now. Try again when the seat is free.'); if (state.mode === 'howard' && state.phase === 'running') { save.afk += 300; persist(); resetToIntro(); } },
   onRescuer: (name) => { save.afk += 250; state.earned += 250; persist(); audio.chord(700); audio.caption(`CO-OP RESCUE: you freed ${name}. +250 AFK rescue bounty.`, 5000); updateHUD(); },
 });
+const seals = new SealChain(); // SHA-256 seal over every tick of a run, one block a second
 let core = null, waypoints = [], baseColliders = [], storefronts = [];
 const state = {
   phase: 'loading', paused: false, character: 'marcus', taskIndex: 0, progress: 0, fragments: 0,
@@ -1185,7 +1187,7 @@ function startRun(mode = 'runner') {
   window.speechSynthesis?.cancel();
   const spec = CHAR_SPECS[state.character];
   core = new AxiomHyperGeodesicCore({ ...(mode === 'howard' ? { walkSpeed: 8.0, sprintSpeed: 15.0, jumpImpulse: 9.5, staminaMax: 160 } : spec), anchor: CITY.anchor });
-  core.tetherRate = 3.0;
+  core.tetherRate = 3.0; seals.reset(); core.onBlock = (b) => seals.add(b);
   core.indexWorldColliders(atlas.colliders);
   if (transit) core.dynamic = transit.colliders;
   core.asphaltFriction = atlas.weatherState.surfaceFriction;
@@ -1696,8 +1698,10 @@ async function triggerEnding(type) {
   copy.textContent = (type === 'captured' ? '“' + SCENE_SCRIPTS.capturedLine + '” — Howard\n\n' : '') + script;
   $('ending-stats').textContent = type === 'hunt' ? `FINAL AFROKOIN: ${fmtAfk(save.afk)} AFK (+${fmtAfk(state.earned)} this hunt) | SOULS TAKEN: ${state.huntSouls} | TIME ${fmtTime(state.runTime)}` : `FINAL AFROKOIN: ${fmtAfk(save.afk)} AFK (+${fmtAfk(state.earned)} this run) | TASKS COMPLETED: ${state.taskIndex}/9 | TIME ${fmtTime(state.runTime)} | RUNNER ${RUNNERS[state.character].name}`;
   $('btn-clip').disabled = !pickMime() || clip.n < 30; $('clip-status').textContent = pickMime() ? '' : 'This browser cannot record video clips.';
-  const receipt = await sha256Hex(JSON.stringify({ type, runner: state.character, log: state.log }));
-  $('ending-receipt').textContent = `RUN RECEIPT (SHA-256): ${receipt} · TRUTH AVE MANIFEST: ${state.manifest || 'NOT SEALED'} · CORE CHAIN 0x${core.stateChainHash.toString(16).padStart(8, '0')} @ TICK ${core.tick}`;
+  core.health = state.health; core.flushBlock(); // the last part-second counts too
+  const ticks = core.tick, skipped = core.skippedTicks, movement = await seals.finish();
+  const receipt = await sha256Hex(JSON.stringify({ type, runner: state.character, log: state.log, movement: { ...movement, ticks, skipped } }));
+  $('ending-receipt').textContent = `RUN RECEIPT (SHA-256): ${receipt} · TRUTH AVE MANIFEST: ${state.manifest || 'NOT SEALED'} · CORE CHAIN 0x${core.stateChainHash.toString(16).padStart(8, '0')} @ TICK ${ticks} · MOVEMENT SEAL: ${movement.seal ? `${movement.seal} (${movement.seals} blocks)` : 'NOT AVAILABLE IN THIS BROWSER'} · SKIPPED STEPS ${skipped}`;
   $('ending-screen').classList.remove('hidden'); $('hud').hidden = true; $('touch').hidden = true;
   audio.updateHowardProximity(Infinity); audio.collapse(0);
   if (type === 'captured') { audio.speak(SCENE_SCRIPTS.capturedLine); setTimeout(() => state.phase === 'ended' && audio.speak(script), 6500); }
@@ -1891,6 +1895,7 @@ function animate() {
       if (state.mode !== 'howard' && waypoints[state.taskIndex]) { const w = wpPos(state.taskIndex), tk = TASKS[Math.min(state.taskIndex, 8)]; ez.route({ x: w.x, z: w.z, label: cityText(tk.zone).toLowerCase().replace(/\b([a-z])/g, (m) => m.toUpperCase()) }); }
       ez.city({ dt, x: driving.x, z: driving.z, heading: driving.yaw, speed: Math.abs(driving.v || 0), street: streetAt, police: police ? police.units.map((u) => ({ x: u.x, z: u.z })) : [], heat: police ? police.stars : 0, howardNear: vehicles.stall > 0, crashed: (state.lastImpactShown || 0) > 0 });
     } else ez.show(false);
+    core.health = state.health; core.skip(raw - dt);
     const tel = driving ? core.getHyperTelemetry() : core.step(dt, {
       forward, right,
       sprint: !!(keys.ShiftLeft || keys.ShiftRight) || touchInput.sprint,
@@ -2108,7 +2113,7 @@ function animate() {
       if (howard.stun > 0) hd += ' · BLINDED';
       if (howard.divert) hd += ' · DIVERTED';
       $('hud-howard-dist').textContent = hd;
-      $('hud-chain').textContent = tel.receipt.chainHashHex; $('hud-tick').textContent = tel.receipt.tick;
+      $('hud-chain').textContent = tel.receipt.chainHashHex; $('hud-tick').textContent = tel.receipt.tick; $('hud-skipped').textContent = tel.receipt.skipped; $('hud-seals').textContent = seals.failed ? 'OFF' : seals.count;
       $('hud-dilation').textContent = tel.relativity.timeDilation.toFixed(3);
       updateHUD(); updateCompass(pose);
     }

@@ -18,6 +18,8 @@ import { arriveCity } from './truth-ave-travel.js';
 import { buildRunner, animateHuman } from './truth-ave-humans.js';
 import { createCopilot } from './ez-copilot.js';
 import { createJukebox } from './bb-music.js';
+import { createRecord } from './run-record.js';
+const record = createRecord({ game: 'Prospect', state: () => [me, st], playing: () => true }); // counted time, full-state hash, SHA-256 seals
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -276,7 +278,7 @@ function tvFrameUpdate() {
 /* ---------------- the frame ---------------- */
 let last = performance.now();
 function loop(now) {
-  requestAnimationFrame(loop); const dt = Math.min(0.05, (now - last) / 1000); last = now; st.t += dt;
+  requestAnimationFrame(loop); const raw = (now - last) / 1000, dt = Math.min(0.05, raw); last = now; record.frame(raw, dt); st.t += dt;
   if (!st.panel && st.cam === null) {
     const f = (keys.has('KeyW') || keys.has('ArrowUp') ? 1 : 0) - (keys.has('KeyS') || keys.has('ArrowDown') ? 1 : 0) + touch.mz, r = (keys.has('KeyD') || keys.has('ArrowRight') ? 1 : 0) - (keys.has('KeyA') || keys.has('ArrowLeft') ? 1 : 0) + touch.mx;
     if (Math.abs(f) + Math.abs(r) > 0.05) { const sp = (keys.has('ShiftLeft') || keys.has('ShiftRight') ? 6 : 3.4) * dt, n = Math.hypot(f, r) || 1, fx = -Math.sin(me.yaw), fz = -Math.cos(me.yaw), rx = Math.cos(me.yaw), rz = -Math.sin(me.yaw), nx = me.x + (fx * f + rx * r) / n * sp, nz = me.z + (fz * f + rz * r) / n * sp; if (walkable(nx, me.z)) me.x = nx; if (walkable(me.x, nz)) me.z = nz; }

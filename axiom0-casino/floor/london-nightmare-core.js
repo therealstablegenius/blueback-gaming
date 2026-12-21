@@ -100,7 +100,7 @@ export class NightmareRun {
   }
   /** The fold tightens with every nightmare you survive (0 to 1): the creatures get up to 15% quicker. */
   get fold01() { return Math.min(1, this.done.size / 8); }
-  reset() { this.last = null; this.vel = { x: 0, z: 0 }; this.done = new Set(); this.items = new Set(); this.active = null; this.cool = 0; this.iframes = 0; this.swipeCd = 0; this.held = 0; }
+  reset() { this.last = null; this.at = null; this.debt = 0; this.pressed = false; this.vel = { x: 0, z: 0 }; this.done = new Set(); this.items = new Set(); this.active = null; this.cool = 0; this.iframes = 0; this.swipeCd = 0; this.held = 0; }
   get whole() { return this.done.has(9); }
   /** The nightmare the map should point at: the one on the way to the current stage. */
   next(stage) { const s = this.scenes[Math.min(8, stage)]; return s && s.kind !== 'beast' && !this.done.has(s.id) ? s : null; }
@@ -134,6 +134,18 @@ export class NightmareRun {
   }
   pickDoor(a) { const was = a.nodes.findIndex((n) => n.lit); let k; do k = Math.floor(this.rng() * 3); while (k === was); a.nodes.forEach((n, i) => { n.lit = i === k; }); a.lamp = 0; }
   pickWindow(a, was) { let k; do k = Math.floor(this.rng() * 3); while (k === was); a.nodes.forEach((n, i) => { n.lit = i === k; }); }
+
+  /** Same rules on every device: always 60 steps a second, whatever the screen does. Between frames the player moves in a straight line. */
+  advance(dt, p) {
+    const STEP = 1 / 60, ev = []; this.pressed = this.pressed || !!p.swipe; this.debt = Math.min(0.1, (this.debt || 0) + dt);
+    const from = this.at || p, n = Math.floor(this.debt / STEP + 1e-6); this.debt = Math.max(0, this.debt - n * STEP); if (!n) return ev;
+    const far = Math.hypot(p.x - from.x, p.z - from.z) > 6; // a teleport, not a run
+    for (let i = 1; i <= n; i++) {
+      const k = far ? 1 : i / n; ev.push(...this.update(STEP, { ...p, x: from.x + (p.x - from.x) * k, z: from.z + (p.z - from.z) * k, swipe: this.pressed })); this.pressed = false;
+      if (ev.some((e) => e.t === 'warp')) break;
+    }
+    this.at = { x: p.x, z: p.z }; return ev;
+  }
 
   /** p: {x, z, feet, interact, swipe (edge), stage (0-8), onFoot, inFold}. Returns events for the game to play. */
   update(dt, p) {

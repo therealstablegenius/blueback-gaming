@@ -96,7 +96,7 @@ export class NightmareWorld {
   }
   /** Runs the rules, moves the meshes, fills the HUD panel. Returns the rule events. */
   update(dt, p) {
-    this.t += dt; const run = this.run, before = run.active, ev = run.update(dt, p), a = run.active;
+    this.t += dt; const run = this.run, before = run.active, ev = run.advance(dt, p), a = run.active;
     if (a && a !== before) this.build(); else if (!a && this.stage) this.clear();
     if (a) this.pose(a, p);
     const n = a ? null : run.next(p.stage); this.mark.visible = !!n && !p.inFold; if (n) this.mark.position.set(n.x, 0, n.z);

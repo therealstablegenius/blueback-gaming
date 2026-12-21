@@ -20,6 +20,8 @@ import { SFX } from './bb-sfx.js';
 import { createCopilot } from './ez-copilot.js';
 import { createJukebox, pickFor } from './bb-music.js';
 import { createKCSky } from './kc-sky.js';
+import { createRecord } from './run-record.js';
+const record = createRecord({ game: 'Sky Run', state: () => [pm, { phase: st.phase, mission: st.mission && st.mission.id, rate: st.rate, dist: st.dist }], playing: () => st.phase === 'fly' }); // counted time, full-state hash, SHA-256 seals
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -268,7 +270,7 @@ function fuelAndTalk() {
 }
 function musicFrame() { if (!jukebox || jukebox.off || pm.onGround || patrol.on) return; const near = nearestEstate().id; if (near !== st.musicAt) { st.musicAt = near; const a = jukebox.play(pickFor(near), 45); if (a) ez.dj(a.name); } }
 function end(kind) {
-  if (st.phase === 'end') return; st.phase = 'end'; engine?.stop(); engine = null; patrol.stop(); jukebox?.stop(); if (vario.gain) vario.gain.gain.value = 0;
+  if (st.phase === 'end') return; record.end(kind); st.phase = 'end'; engine?.stop(); engine = null; patrol.stop(); jukebox?.stop(); if (vario.gain) vario.gain.gain.value = 0;
   const m = st.mission, tricks = pm.score, pay = kind === 'arrive' ? m.pay + Math.round(tricks / 5) : kind === 'crash' || kind === 'busted' ? 0 : Math.round(tricks / 5);
   const v = patchSave((s) => {
     s.afk = (s.afk ?? 250) + pay; s.skyRun = s.skyRun || { best: {}, tricks: 0 }; s.skyRun.tricks = (s.skyRun.tricks || 0) + tricks;
@@ -329,7 +331,7 @@ function hud() {
 let last = performance.now();
 function loop(now) {
   requestAnimationFrame(loop);
-  const dt = Math.min(0.05, (now - last) / 1000); last = now; st.t += dt;
+  const raw = (now - last) / 1000, dt = Math.min(0.05, raw); last = now; record.frame(raw, dt); st.t += dt;
   if (st.phase === 'fly') flyFrame(dt);
   // the rig
   const p = pm.pos; rig.position.set(p.x, p.y + (pm.onGround ? 0 : 0), p.z);

@@ -9,6 +9,8 @@ import * as THREE from './three.module.js';
 import { ROUTE, Table, Truck, RIG, brokerLine, START_CASH, WIN_CASH, JAIL } from './diesel-core.js';
 import { pbr } from './kc-kit.js';
 import { createKCSky } from './kc-sky.js';
+import { createRecord } from './run-record.js';
+const record = createRecord({ game: 'Start Yo Diesel', state: () => [{ phase: st.phase, reverse: st.reverse }, table && { turn: table.turn, phase: table.phase, drivers: table.drivers }, trucks.map((t) => [t.x, t.z, t.hdg, t.v, t.trailerHdg])], playing: () => st.phase !== 'setup' && st.phase !== 'over' }); // counted time, full-state hash, SHA-256 seals
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -314,6 +316,7 @@ function answer(a) {
   setTimeout(nextTurn, 1500);
 }
 function gameOver() {
+  record.end(`${table.winner.name} wins`);
   const w = table.winner; st.phase = 'over'; renderBoardPanel(); $('sd-turn').textContent = `${w.name} WINS`;
   const human = !w.ai; if (human) patchSave((sv) => { sv.afk = (sv.afk ?? 250) + 500; sv.diesel = sv.diesel || {}; sv.diesel.wins = (sv.diesel.wins || 0) + 1; });
   $('sd-over-title').textContent = `${w.name.toUpperCase()} WINS THE MILLION-DOLLAR FREIGHT RUN`;
@@ -424,7 +427,7 @@ function renderBoardPanel() {
 let last = performance.now();
 const rain = new THREE.Points(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(new Float32Array(3000 * 3).map(() => rnd(-40, 40)), 3)), new THREE.PointsMaterial({ color: 0xaab4c0, size: 0.12, transparent: true, opacity: 0.7 })); rain.visible = false; scene.add(rain);
 function loop(now) {
-  requestAnimationFrame(loop); const dt = Math.min(0.05, (now - last) / 1000); last = now; st.t += dt;
+  requestAnimationFrame(loop); const raw = (now - last) / 1000, dt = Math.min(0.05, raw); last = now; record.frame(raw, dt); st.t += dt;
   diceFrame(dt); if (st.phase === 'auto') autoFrame(dt); if (st.phase === 'drive') driveFrame(dt);
   for (const d of depots) for (const l of d.lights || []) l.material.color.set(Math.floor(st.t * 4) % 2 ? 0xff2a2a : 0x2a5aff);
   const D = st.drive, k = D ? D.k : st.follow ?? 0, t = trucks[k];

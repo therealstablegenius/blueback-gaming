@@ -23,6 +23,9 @@ const Q64_HALF = 1n << 63n;
 const Q64_SCALE = 18446744073709551616; // 2^64
 export const SUBTICKS_HZ = 240;
 export const FIXED_DT = 1.0 / SUBTICKS_HZ;
+export const MAX_FRAME = 0.05;          // longer frames are cut here, so nobody is caught while the tab was hidden
+export const SEAL_TICKS = SUBTICKS_HZ;  // one sealed block a second
+export const TICK_BYTES = 144;          // tick, position x/y/z and velocity x/y/z (128-bit each), 5 float64
 export const EYE = 1.75;
 
 // WGS84 ellipsoid (geodesic anchor: Independence Ave & The Paseo, KCMO)
@@ -200,6 +203,11 @@ export class AxiomHyperGeodesicCore {
     this.ringBuffer = new Float64Array(this.ringCapacity * this.ringStride);
     this.tick = 0; this.accumulator = 0;
     this.stateChainHash = 0x811c9dc5;
+    this.skippedTicks = 0; this._skipDebt = 0; // simulation steps cut from long frames (tab switches, stalls)
+    this.health = 100;                  // mirrored in by the game so the record covers it
+    // One tick as raw bytes, and the block being filled for the next SHA-256 seal (truth-ave-seal.js). Allocated once.
+    this._rec = new ArrayBuffer(TICK_BYTES); this._recBig = new BigInt64Array(this._rec); this._recF64 = new Float64Array(this._rec); this._recU32 = new Uint32Array(this._rec); this._recU8 = new Uint8Array(this._rec);
+    this._block = new Uint8Array(TICK_BYTES * SEAL_TICKS); this._blockTicks = 0; this.onBlock = null;
 
     this.spatialIndex = new SpatialManifoldIndex(32.0, 4096);
     this._nearby = [];
@@ -259,9 +267,22 @@ export class AxiomHyperGeodesicCore {
       this.howardPos = howardState.pos; this.howardVel = howardState.vel || { x: 0, y: 0, z: 0 };
       this.howardKelvin = howardState.kelvin || 6800; this.howardActive = !!howardState.active;
     }
-    this.accumulator += Math.min(frameDt, 0.05);
+    this.skip(frameDt - MAX_FRAME); this.accumulator += Math.min(frameDt, MAX_FRAME);
     while (this.accumulator >= FIXED_DT) { this._integrate240Hz(input); this.accumulator -= FIXED_DT; }
     return this.getHyperTelemetry();
+  }
+
+  /** Time the game deliberately does not simulate. Counted, never hidden. */
+  skip(seconds) {
+    if (!(seconds > 0)) return;
+    this._skipDebt += seconds / FIXED_DT; const n = Math.floor(this._skipDebt + 1e-6);
+    this._skipDebt = Math.max(0, this._skipDebt - n); this.skippedTicks += n;
+  }
+
+  /** Hand over whatever is waiting for a seal (called every second, and at the end of a run). */
+  flushBlock() {
+    if (this._blockTicks && this.onBlock) this.onBlock(this._block.slice(0, this._blockTicks * TICK_BYTES));
+    this._blockTicks = 0;
   }
 
   _integrate240Hz(input) {
@@ -472,8 +493,15 @@ export class AxiomHyperGeodesicCore {
 
   _commitTelemetry(speed) {
     const slot = (this.tick % this.ringCapacity) * this.ringStride, b = this.ringBuffer;
-    const lowX = Number(this.pos.x & 0xFFFFFFFFn), lowZ = Number(this.pos.z & 0xFFFFFFFFn);
-    this.stateChainHash = Math.imul(this.stateChainHash ^ lowX ^ lowZ ^ this.tick, 0x01000193) >>> 0;
+    // The whole state: every bit of position and velocity on all three axes, plus stamina, tether, adrenaline, health.
+    const B = this._recBig, F = this._recF64, U = this._recU32, p = this.pos, v = this.vel;
+    B[0] = BigInt(this.tick);
+    B[1] = p.x; B[2] = p.x >> 64n; B[3] = p.y; B[4] = p.y >> 64n; B[5] = p.z; B[6] = p.z >> 64n;
+    B[7] = v.x; B[8] = v.x >> 64n; B[9] = v.y; B[10] = v.y >> 64n; B[11] = v.z; B[12] = v.z >> 64n;
+    F[13] = this.stamina; F[14] = this.soulTetherIntegrity; F[15] = this.adrenaline; F[16] = this.health; F[17] = this.skippedTicks;
+    let h = this.stateChainHash; for (let i = 0; i < U.length; i++) h = Math.imul(h ^ U[i], 0x01000193);
+    this.stateChainHash = h >>> 0;
+    this._block.set(this._recU8, this._blockTicks++ * TICK_BYTES); if (this._blockTicks === SEAL_TICKS) this.flushBlock();
     b[slot] = this.tick; b[slot + 1] = this.x; b[slot + 2] = this.y; b[slot + 3] = this.z;
     b[slot + 4] = speed; b[slot + 5] = this.stamina; b[slot + 6] = this.adrenaline; b[slot + 7] = this.timeDilationFactor;
     b[slot + 8] = this.dopplerShift; b[slot + 9] = this.soulTetherIntegrity; b[slot + 10] = this.howardKelvin; b[slot + 11] = this.stateChainHash;
@@ -503,7 +531,7 @@ export class AxiomHyperGeodesicCore {
         grounded: this.grounded, sliding: this.slideTime > 0, wallRunning: this.wallRunning, grappleActive: this.grappleActive,
         grappleAnchor: this.grappleActive ? { ...this.grappleAnchor } : null,
       },
-      receipt: { tick: this.tick, chainHashHex: '0x' + this.stateChainHash.toString(16).padStart(8, '0') },
+      receipt: { tick: this.tick, skipped: this.skippedTicks, chainHashHex: '0x' + this.stateChainHash.toString(16).padStart(8, '0') },
     };
   }
 }

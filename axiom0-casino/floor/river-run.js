@@ -18,6 +18,8 @@ import captain from './river-plate-captain.js';
 import partyPlate from './river-plate-party.js';
 import peacePlate from './river-plate-peace.js';
 import bowPlate from './river-plate-bow.js';
+import { createRecord } from './run-record.js';
+const record = createRecord({ game: 'River Run classic', state: () => [S], playing: () => S.started && !S.over }); // counted time, full-state hash, SHA-256 seals
 
 const $ = (id) => document.getElementById(id);
 const CITIES = [
@@ -72,6 +74,7 @@ $('bow').src = bowPlate;
 function plate(src) { if (src === curPlate) return; curPlate = src; const a = $('plateA'), b = $('plateB'); const show = a.dataset.on ? b : a; const hide = show === a ? b : a; show.src = src; show.style.opacity = '1'; show.dataset.on = '1'; hide.style.opacity = '0'; hide.dataset.on = ''; }
 function charge(n, why) { S.cash -= n; say(why + ' −$' + n.toLocaleString() + '. Cash: $' + Math.max(0, Math.round(S.cash)).toLocaleString()); if (S.cash < 0 && !S.over) endGame(false, 'Out of money mid-river. The tow back to Kansas City is — of course — Howard\'s.'); }
 function endGame(won, text) {
+  record.end(won ? 'won' : 'lost');
   S.over = true; S.won = won;
   const b = $('banner');
   b.innerHTML = (won ? '⚓ THE ARCH SLIP — YOU MADE THE MISSISSIPPI' : '🌊 THE RUN ENDS HERE') + '<br><span style="font-size:15px">' + text + '</span><br><span style="font-size:15px">Cash left: $' + Math.max(0, Math.round(S.cash)).toLocaleString() + ' · Damage: ' + Math.round(S.damage) + '% · Strikes: ' + S.strikes + ' · Days: ' + S.day + '</span><br><button class="btn gold" onclick="location.reload()">Run it again</button>';
@@ -201,7 +204,7 @@ $('hailBtn').onclick = () => { if (MP.online) { try { MP.ws.send(JSON.stringify(
 let last = performance.now(), plateT = 0;
 function tick(now) {
   requestAnimationFrame(tick);
-  const dt = Math.min((now - last) / 1000, 0.05); last = now;
+  const raw = (now - last) / 1000, dt = Math.min(0.05, raw); last = now; record.frame(raw, dt);
   if (S.started && !S.over && S.docked === null && !S.pendingFine) {
     if (hold.up || keys.ArrowUp) S.throttle = Math.min(1, S.throttle + dt * 0.5);
     if (hold.down || keys.ArrowDown) S.throttle = Math.max(0, S.throttle - dt * 0.6);

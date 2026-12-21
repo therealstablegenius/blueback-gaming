@@ -16,6 +16,8 @@ import { createCopilot } from './ez-copilot.js';
 import { createJukebox, pickFor, placeForMile } from './bb-music.js';
 import { heistJob } from './heist-hook.js';
 import { createKCSky, kcClock } from './kc-sky.js';
+import { createRecord } from './run-record.js';
+const record = createRecord({ game: 'I-70', state: () => [st], playing: () => st.phase === 'drive' || st.phase === 'stop' }); // counted time, full-state hash, SHA-256 seals
 let jukebox = null;
 const ez = createCopilot({ name: () => { try { return JSON.parse(localStorage.getItem('bb-truth-ave-v1') || '{}').callsign || null; } catch { return null; } } });
 
@@ -397,12 +399,13 @@ function driveBack() {
   $('i70-end').hidden = true; toast(`Now get ${M.carry} home: Exit ${M.back}${M.kids ? '. Kids aboard — tickets and crashes cost double.' : '.'}`, 5000);
 }
 function finish(delivered) {
+  record.end(delivered ? 'delivered' : 'finished');
   st.phase = 'end'; jukebox?.stop(); st.musicPlace = null; const M = MODES[st.mode];
   const warm = delivered && st.warm > 0, hj = delivered ? heistJob('driver') : '';
   showEnd(delivered ? (warm ? `HOME — ${M.timer[0]} ✓` : 'HOME (LATE)') : 'RUN OVER', `${M.label} round trip: ${fmtT(st.time)} · ${st.tickets} ticket(s) · ${st.crashes} crash(es) · ${st.stops} stop(s).${warm ? ` ${fmtT(st.warm)} to spare.` : ''}${hj ? ' ' + hj : ''}`, false);
 }
 function showEnd(title, text, canReturn) {
-  st.phase = 'end'; jukebox?.stop(); st.musicPlace = null; $('i70-end-title').textContent = title; $('i70-end-text').textContent = text;
+  record.end(title); st.phase = 'end'; jukebox?.stop(); st.musicPlace = null; $('i70-end-title').textContent = title; $('i70-end-text').textContent = text;
   $('i70-back').hidden = !canReturn; $('i70-end').hidden = false;
 }
 $('i70-back')?.addEventListener('click', driveBack);
@@ -560,7 +563,7 @@ addEventListener('resize', resize); resize();
 let last = performance.now();
 function loop(now) {
   requestAnimationFrame(loop);
-  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  const raw = (now - last) / 1000, dt = Math.min(0.05, raw); last = now; record.frame(raw, dt);
   if (st.crashCd > 0) st.crashCd -= dt;
   if (player && (st.phase === 'drive' || st.pulled > 0)) {
     step(dt); hud();

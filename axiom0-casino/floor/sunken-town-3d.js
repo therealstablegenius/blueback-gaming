@@ -156,6 +156,7 @@ function startDive(THREE) {
 
   // State + HUD (shared with the story mode's gauges)
   const S = { air: 100, got: 0, over: false, won: false, health: 100, sauce: false, legOff: 0, legTimer: 0, bigBites: 0, screamT: 4, dry: false, mudWarned: false };
+  let record = null; import('./run-record.js').then((R) => { record = R.createRecord({ game: 'Sunken Town', state: () => [{ x: camera.position.x, y: camera.position.y, z: camera.position.z }, S], playing: () => !S.over }); }).catch(() => {}); // classic start: the dive never waits for it
   // Health gauge joins the shared HUD
   if (!$('hp3')) { const hp = document.createElement('div'); hp.className = 'gauge'; hp.innerHTML = '<span>Health</span><b id="hp3">100</b>'; $('hud')?.appendChild(hp); }
   const flash = document.createElement('div');
@@ -178,6 +179,7 @@ function startDive(THREE) {
     return ft;
   }
   function endBanner(html) {
+    record?.end(S.won ? 'won' : 'lost');
     const b = $('d3banner'); b.innerHTML = html + '<br><button id="d3again" class="d3btn">Dive again</button> <button id="d3exit2" class="d3btn">Story mode</button>';
     b.style.display = 'block';
     $('d3again').onclick = () => location.reload();
@@ -214,7 +216,7 @@ function startDive(THREE) {
   let raf = 0, hudT = 0;
   function tick() {
     raf = requestAnimationFrame(tick);
-    const dt = Math.min(clock.getDelta(), 0.05), t = clock.elapsedTime;
+    const raw = clock.getDelta(), dt = Math.min(raw, 0.05), t = clock.elapsedTime; record?.frame(raw, dt);
     camera.rotation.set(0, 0, 0); camera.rotateY(yaw); camera.rotateX(pitch);
     const fwd = new THREE.Vector3(); camera.getWorldDirection(fwd);
     const right = new THREE.Vector3().crossVectors(fwd, new THREE.Vector3(0, 1, 0)).normalize();

@@ -11,6 +11,8 @@ import { Wildlife } from './dive-life.js';
 import { pbr } from './kc-kit.js';
 import { createCopilot } from './ez-copilot.js';
 import { heistJob } from './heist-hook.js';
+import { createRecord } from './run-record.js';
+const record = createRecord({ game: 'Ozark Deep', state: () => [{ x: pos.x, y: pos.y, z: pos.z }, st, diver], playing: () => st.phase === 'dive' }); // counted time, full-state hash, SHA-256 seals
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -405,7 +407,7 @@ function climbOut() {
   end(st.ciphers === 8 ? 'win' : 'surface');
 }
 function end(kind) {
-  if (st.phase !== 'dive') return; st.phase = 'end'; document.exitPointerLock?.(); window.speechSynthesis?.cancel();
+  if (st.phase !== 'dive') return; record.end(kind); st.phase = 'end'; document.exitPointerLock?.(); window.speechSynthesis?.cancel();
   const tre = st.treasure.reduce((a, i) => a + chests[i].afk, 0), clean = kind === 'win' || kind === 'surface';
   const pay = clean ? tre + (kind === 'win' ? 8 * 60 + 200 : 0) : 0;
   const v = patchSave((s) => { s.afk = (s.afk ?? 250) + pay; s.dive = s.dive || { runs: 0, wins: 0, deepest: 0 }; s.dive.runs++; if (kind === 'win') s.dive.wins++; s.dive.deepest = Math.max(s.dive.deepest, Math.round(diver.maxDepth * FT)); s.dive.ciphers = Math.max(s.dive.ciphers || 0, st.ciphers); });
@@ -448,7 +450,7 @@ let last = performance.now(), shake = 0, narcFx = 0;
 const tmpC = new THREE.Color();
 function loop(now) {
   requestAnimationFrame(loop);
-  const dt = Math.min(0.05, (now - last) / 1000); last = now; st.t += dt;
+  const raw = (now - last) / 1000, dt = Math.min(0.05, raw); last = now; record.frame(raw, dt); st.t += dt;
   if (st.phase === 'dive') {
     swim(dt); caveEvents(dt); hud(dt);
     if (diver.bent && st.phase === 'dive') end('bent'); else if (diver.gasL <= 0 && pos.y < -1.5) end('gas');

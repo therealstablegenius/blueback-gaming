@@ -1322,6 +1322,50 @@ test('London: all nine nightmares can be won, are optional, and carry their rewa
  assert.ok(lead(5) > 0 && lead(-5) < 0);
  run.reset(); assert.equal(run.done.size + run.items.size, 0);
 });
+test('Movement record: skipped steps are counted, the hash covers the whole state, and SHA-256 seals chain in order', async () => {
+ const { SealChain } = await floor('truth-ave-seal.js'), { createHash } = await import('node:crypto'), go = { forward: 1, right: 0, sprint: true };
+ const make = () => { const c = new C.AxiomHyperGeodesicCore({}); c.indexWorldColliders([]); return c; };
+ // a 5 s tab switch: 12 steps run, 1188 counted; ordinary frames count nothing
+ const s = make(); s.step(5, go, null); assert.equal(s.tick + s.skippedTicks, 1200); assert.equal(s.skippedTicks, 1188);
+ const f = make(); for (let i = 0; i < 600; i++) f.step(1 / 60, go, null); assert.equal(f.skippedTicks, 0); for (let i = 0; i < 240; i++) f.skip(1 / 480); assert.equal(f.skippedTicks, 120, 'fractions add up');
+ // one tick, one difference, a different hash: every field matters, down to the last bit
+ const hash = (change) => { const c = make(); change(c); c._commitTelemetry(0); return c.stateChainHash; }, base = hash(() => {});
+ for (const k of ['x', 'y', 'z']) for (const part of ['pos', 'vel']) for (const by of [1n, 1n << 63n, 1n << 64n, 1n << 70n]) assert.notEqual(hash((c) => { c[part][k] += by; }), base, part + k + by);
+ for (const k of ['stamina', 'soulTetherIntegrity', 'adrenaline', 'health', 'skippedTicks']) assert.notEqual(hash((c) => { c[k] += 0.5; }), base, k);
+ // the seals: 2.5 s of running is two full blocks and a part block, and node's own SHA-256 agrees
+ const blocks = [], c = make(), chain = new SealChain(); c.onBlock = (b) => { blocks.push(b); chain.add(b); };
+ for (let i = 0; i < 150; i++) c.step(1 / 60, go, null); c.flushBlock(); c.flushBlock();
+ assert.equal(blocks.reduce((n, b) => n + b.length, 0), c.tick * C.TICK_BYTES); assert.ok(blocks.length >= 2);
+ const by = (list) => list.reduce((prev, b) => createHash('sha256').update(prev).update(b).digest(), Buffer.alloc(32)).toString('hex');
+ const sum = await chain.finish(); assert.equal(sum.seals, blocks.length); assert.equal(sum.seal, by(blocks));
+ const bent = blocks.map((b) => b.slice()); bent[0][9] ^= 1; assert.notEqual(by(bent), sum.seal); assert.notEqual(by([...blocks].reverse()), sum.seal);
+ // a new run starts clean even with an old seal still in flight; no crypto means no seal, never a pretend one
+ chain.add(blocks[0]); chain.reset(); assert.deepEqual(await chain.finish(), { seal: '0'.repeat(64), seals: 0 });
+ const none = new SealChain(null); none.add(blocks[0]); assert.equal((await none.finish()).seal, null);
+ const js = readFileSync('axiom0-casino/floor/truth-ave.js', 'utf8'); assert.match(js, /core\.skip\(raw - dt\)/); assert.match(js, /movement: \{ \.\.\.movement, ticks, skipped \}/);
+ assert.ok(readFileSync('deploy/build-casino.mjs', 'utf8').includes("'truth-ave-seal.js'"));
+});
+test('Run record: every 3D game counts cut time, hashes full-precision state and seals it', async () => {
+ await floor('truth-ave-seal.js'); const { RunRecord, pack } = await floor('run-record.js');
+ const out = new Float64Array(300); assert.equal(pack({ a: 1, b: true, c: 'x', d: { e: [2, 3] }, mesh: { isObject3D: true, x: 9 }, f() {}, m: new Map([[1, 2]]) }, out), 5);
+ const loop = { n: 1 }; loop.self = loop; assert.ok(pack(loop, out) <= 256, 'a loop in the state cannot hang it'); assert.equal(pack(new Array(900).fill(1), out), 256);
+ const play = async (bend = 0) => { let on = false; const st = { x: 1, y: 2 }, r = new RunRecord({ game: 'T', state: () => [st], playing: () => on, badge: false });
+  r.frame(9, 0.05); assert.equal(r.frames, 0, 'the menu is not the run'); on = true; r.frame(9, 0.05); assert.equal(r.cut, 0, 'time in the menu is not cut time');
+  for (let i = 0; i < 150; i++) { st.x += 0.1 + (i === 70 ? bend : 0); r.frame(1 / 60, 1 / 60); } r.frame(5, 0.05); return r.end('won'); };
+ const a = await play(), b = await play(), c = await play(1e-12); assert.equal(a.cut, 4.95); assert.ok(a.seals >= 2); assert.match(a.seal, /^[0-9a-f]{64}$/);
+ assert.deepEqual(a, b, 'same run, same receipt'); assert.notEqual(a.seal, c.seal, 'a trillionth of a metre shows'); assert.notEqual(a.chain, c.chain);
+ const build = readFileSync('deploy/build-casino.mjs', 'utf8'); assert.ok(build.includes("'run-record.js'"));
+ for (const f of ['bullet-train', 'diesel', 'estates', 'heist', 'i70', 'ozark-dive', 'paramotor', 'paseo', 'prospect', 'riverboat', 'she-devil', 'river-run', 'killa-city', 'walk', 'sunken-town-3d']) { const js = readFileSync(`axiom0-casino/floor/${f}.js`, 'utf8'); assert.match(js, /run-record\.js/, f); assert.match(js, /record\??\.frame\(raw, dt\)/, f); }
+});
+test('London plays the same at 30, 60 and 144 frames a second', async () => {
+ const { NightmareRun } = await floor('london-nightmare-core.js'), L = CITYMOD.CITIES.ldn, g = C.makeGeodesic(L.anchor), toM = (a, b) => g.toMeters(a, b), so = toM(L.truth.lat1, L.truth.lon);
+ const play = (id, fps, path) => { let seed = 5; const run = new NightmareRun(toM, { x: so.x, southZ: so.z }, () => { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; }), s = run.scenes[id - 1]; let hurt = 0, swipes = 0;
+  for (let i = 0; i <= fps * 12; i++) { const t = i / fps, [dx, dz] = path(t); for (const e of run.advance(1 / fps, { x: s.x + dx, z: s.z + dz, feet: 0, stage: 8, onFoot: true, swipe: i > 0 && i % (fps / 6 * 3) === 0 })) { if (e.t === 'hurt') hurt += e.n; if (e.t === 'swipe') swipes++; } }
+  return { hurt, swipes, foes: run.active ? run.active.foes.map((f) => [f.x - s.x, f.z - s.z]) : [], t: run.active ? run.active.t : -1 }; };
+ for (const [id, path] of [[1, (t) => [Math.sin(t) * 3, Math.cos(t) * 3 - 3]], [7, (t) => [Math.sin(t / 2) * 5, 0]], [5, () => [0, 3]]]) {
+  const a = play(id, 60, path); for (const fps of [30, 144]) { const b = play(id, fps, path); assert.ok(Math.abs(a.t - b.t) < 0.04, `${id}@${fps} clock`); assert.ok(Math.abs(a.hurt - b.hurt) <= 8, `${id}@${fps} damage ${a.hurt} ${b.hurt}`); assert.ok(Math.abs(a.swipes - b.swipes) <= 1, `${id}@${fps} swipes ${a.swipes} ${b.swipes}`); }
+ }
+});
 test('London: a guided raven catches a runner who jogs straight, and a late sidestep usually beats it', async () => {
  const { flyRaven } = await floor('london-nightmare-core.js'), dt = 1 / 60;
  const rate = (move) => { let hits = 0; for (let i = 0; i < 100; i++) { const q = i / 100 * Math.PI * 2, f = { x: 14 * Math.cos(q), z: 14 * Math.sin(q) }, p = { x: 0, z: 0 }, s = { dir: i % 2 ? 1 : -1 }; for (let k = 0; k < 156; k++) { p.x += move(Math.hypot(f.x - p.x, f.z - p.z), s) * dt; flyRaven(f, p, dt); assert.ok(Number.isFinite(f.x + f.z)); if (Math.hypot(f.x - p.x, f.z - p.z) < 1.3) { hits++; break; } } } return hits; };

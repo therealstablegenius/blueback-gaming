@@ -12,6 +12,8 @@ import { createCopilot } from './ez-copilot.js';
 import { createJukebox, pickFor } from './bb-music.js';
 import { heistJob } from './heist-hook.js';
 import { createKCSky } from './kc-sky.js';
+import { createRecord } from './run-record.js';
+const record = createRecord({ game: 'River Run', state: () => [boat, { phase: st.phase, cash: st.cash, rate: st.rate, auto: st.auto, crashCd: st.crashCd }], playing: () => st.phase === 'run' }); // counted time, full-state hash, SHA-256 seals
 import('./riverboat-art.js').catch(() => {}); // photoreal plates: pure enhancement — they can never take the game down
 
 const $ = (id) => document.getElementById(id);
@@ -330,7 +332,7 @@ function howardStep(dt, pr) {
 }
 function vanish() { howard.on = false; howard.m.visible = false; howard.next = rnd(180, 320); scene.fog.near = 800; scene.fog.far = 9000; st.musicAt = null; }
 function end(kind) {
-  if (st.phase !== 'run') return; st.phase = 'end'; jukebox?.stop(); ez.show(false);
+  if (st.phase !== 'run') return; record.end(kind); st.phase = 'end'; jukebox?.stop(); ez.show(false);
   const miles = (boat.odo / 1609).toFixed(0), left = Math.max(0, st.cash), pay = kind === 'arrive' ? 300 + Math.round(left / 20) : 0;
   const v = patchSave((s) => { s.afk = (s.afk ?? 250) + pay; s.riverRun = s.riverRun || {}; s.riverRun.runs = (s.riverRun.runs || 0) + 1; if (kind === 'arrive') { s.riverRun.done = (s.riverRun.done || 0) + 1; s.riverRun.best = Math.max(s.riverRun.best || 0, left); } });
   $('rr-end-title').textContent = kind === 'arrive' ? 'ST. LOUIS — UNDER BUDGET' : 'OVER BUDGET';
@@ -359,7 +361,7 @@ function hud() {
 /* ---------------- render ---------------- */
 let last = performance.now();
 function loop(now) {
-  requestAnimationFrame(loop); const dt = Math.min(0.05, (now - last) / 1000); last = now; st.t += dt; rippleTex.offset.set(st.t * 0.012, -st.t * 0.03);
+  requestAnimationFrame(loop); const raw = (now - last) / 1000, dt = Math.min(0.05, raw); last = now; record.frame(raw, dt); st.t += dt; rippleTex.offset.set(st.t * 0.012, -st.t * 0.03);
   if (st.phase === 'run') runFrame(dt);
   // traffic
   for (const t of tows) { t.s += t.v * t.dir * dt * st.rate; if (t.s < 2000 || t.s > LEN - 2000) t.dir *= -1; const p = at(t.s), nx = Math.cos(p.hdg), nz = -Math.sin(p.hdg); t.m.position.set(p.x + nx * t.lat, 0, p.z + nz * t.lat); t.m.rotation.y = p.hdg + (t.dir < 0 ? Math.PI : 0); t.lat = t.dir > 0 ? -55 : 55; }

@@ -20,6 +20,8 @@ import { creditWorldJob, SAVE_KEY } from './prospect-core.js';
 import { createMansion } from './paseo-mansion.js';
 import { makeVehicle } from './kc-vehicles.js';
 import { createVoices } from './voices.js';
+import { createRecord } from './run-record.js';
+const record = createRecord({ game: 'Date Night on the Paseo', state: () => [run, { s: you.s, d: you.d, rel: you.rel, v: you.v, crash: you.crash }], playing: () => run.mode !== 'intro' && run.mode !== 'end' }); // counted time, full-state hash, SHA-256 seals
 const voices = createVoices();
 
 const $ = (id) => document.getElementById(id);
@@ -293,7 +295,7 @@ const tmp = new THREE.Vector3(), tmp2 = new THREE.Vector3(), camPos = new THREE.
 let last = performance.now(), hudT = 0, tt = 0;
 function placeVehicle(g, s, d, rel = 0, dir = 1) { pose(s, d, g.position); const t = tanAt(s), n = norAt(s); const fx = (t.x * Math.cos(rel) + n.x * Math.sin(rel)) * dir, fz = (t.z * Math.cos(rel) + n.z * Math.sin(rel)) * dir; g.rotation.y = Math.atan2(fx, fz); }
 function loop(now) {
-  requestAnimationFrame(loop); const dt = Math.min(0.05, (now - last) / 1000); last = now; tt += dt;
+  requestAnimationFrame(loop); const raw = (now - last) / 1000, dt = Math.min(0.05, raw); last = now; record.frame(raw, dt); tt += dt;
   if (run.mode === 'mansion' && mansion) { mansion.update(dt); return; }
   sky.update(dt, camera);
   for (const j of jets) j.scale.y = 0.85 + 0.2 * Math.sin(tt * 5 + j.position.x);
@@ -378,6 +380,7 @@ function arrive() {
   if (run.leg >= LEGS.length) finish();
 }
 function finish() {
+  record.end('date finished');
   run.mode = 'end'; const pay = datePay({ finished: true, fightsWon: run.fightsWon, peakSwoon: run.peak });
   const s = patchSave((v) => { v.afk = (v.afk ?? 250) + pay; const p = paseoOf(v); p.wins++; p.best = Math.max(p.best, pay); creditWorldJob(v, 'date'); });
   $('pd-end').hidden = false; $('pd-end-title').textContent = 'DATE NIGHT: COMPLETE';

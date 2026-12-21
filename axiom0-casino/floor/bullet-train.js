@@ -17,6 +17,8 @@ import { createCopilot } from './ez-copilot.js';
 import { createJukebox } from './bb-music.js';
 import { heistJob } from './heist-hook.js';
 import { createKCSky } from './kc-sky.js';
+import { createRecord } from './run-record.js';
+const record = createRecord({ game: 'Show Me Bullet', state: () => [{ phase: st.phase, dir: st.dir, s: st.s, rate: st.rate, turn: st.turn, notch: st.notch, horned: st.horned, riders: st.riders.length }, tr], playing: () => st.phase === 'run' }); // counted time, full-state hash, SHA-256 seals
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -308,7 +310,7 @@ function step(dt) {
   void was;
 }
 function derail(why) {
-  if (st.phase !== 'run') return; st.phase = 'derail'; st.derail = { why, t: 0, v: tr.v, parts: cars.map((c, k) => ({ vx: rnd(-1, 1) * (8 + k), vy: rnd(4, 10), vz: rnd(-3, 3), spin: V3(rnd(-1, 1), rnd(-2, 2), rnd(-1, 1)) })) };
+  if (st.phase !== 'run') return; record.end('derailed'); st.phase = 'derail'; st.derail = { why, t: 0, v: tr.v, parts: cars.map((c, k) => ({ vx: rnd(-1, 1) * (8 + k), vy: rnd(4, 10), vz: rnd(-3, 3), spin: V3(rnd(-1, 1), rnd(-2, 2), rnd(-1, 1)) })) };
   if (st.cow) { trackCow.visible = false; st.cow = null; }
   const R = { curve: `Too fast for the curve: ${Math.round(tr.mph)} mph where the line was posted ${Math.round(limit[idxAt(st.s)] * MPH)}.`, overspeed: `Over 600 mph too long: ${Math.round(tr.mph)} mph.`, heat: 'The motors overheated at 100% and the train came apart.', cow: `Hit a cow at ${Math.round(tr.mph)} mph.`, buffer: `Ran out of track at ${Math.round(tr.mph)} mph.` }[why];
   jukebox?.stop(); say('Oh no. No, no, no—'); st.view = 'side';
@@ -316,7 +318,7 @@ function derail(why) {
   setTimeout(() => { $('bt-end-title').textContent = 'DERAILED'; $('bt-end-text').textContent = `${R} The Show-Me Bullet left the rails at mile ${Math.round(mileAtIdx(idxAt(st.s)))} near ${nearTown()}. Everybody aboard died. ${scoreLine()}`; $('bt-end').hidden = false; $('bt-hud').hidden = true; $('bt-quiz').hidden = true; ez.show(false); }, 3500);
 }
 function arrive() {
-  if (st.phase !== 'run') return; st.phase = 'end'; jukebox?.stop();
+  if (st.phase !== 'run') return; record.end('arrived'); st.phase = 'end'; jukebox?.stop();
   const right = st.riders.reduce((a, r) => a + r.right, 0), pay = 400 + right * 10;
   const v = patchSave((s) => { s.afk = (s.afk ?? 250) + pay; s.bulletTrain = s.bulletTrain || {}; s.bulletTrain.runs = (s.bulletTrain.runs || 0) + 1; s.bulletTrain.done = (s.bulletTrain.done || 0) + 1; s.bulletTrain.best = Math.max(s.bulletTrain.best || 0, right); });
   $('bt-end-title').textContent = st.dir > 0 ? 'ST. LOUIS · GATEWAY STATION' : 'KANSAS CITY · UNION STATION';
@@ -359,7 +361,7 @@ function hud() {
 /* ---------------- render ---------------- */
 let last = performance.now();
 function loop(now) {
-  requestAnimationFrame(loop); const dt = Math.min(0.05, (now - last) / 1000); last = now; st.t += dt;
+  requestAnimationFrame(loop); const raw = (now - last) / 1000, dt = Math.min(0.05, raw); last = now; record.frame(raw, dt); st.t += dt;
   if (st.phase === 'run') { for (let k = 0; k < st.rate; k++) step(dt); quizFrame(); hud(); }
   if (st.derail) { const D = st.derail; D.t += dt; cars.forEach((c, k) => { const P = D.parts[k], fwd = Math.max(0, D.v - D.t * 30) * dt * Math.max(0, 1 - k * 0.05); c.position.x += Math.sin(c.rotation.y) * fwd + P.vx * dt; c.position.z += Math.cos(c.rotation.y) * fwd + P.vz * dt; c.position.y = Math.max(1.6, c.position.y + P.vy * dt); P.vy -= 9.8 * dt; if (c.position.y <= 1.61) { P.vx *= 0.9; P.vz *= 0.9; P.spin.multiplyScalar(0.9); } c.rotation.x += P.spin.x * dt; c.rotation.y += P.spin.y * dt * 0.3; c.rotation.z += P.spin.z * dt * 1.5; }); }
   else placeTrain(st.s, st.dir, st.t);

@@ -18,6 +18,8 @@ import { pickWeapon, takeHit, rayCylinder, FIGHTER_HP } from './estate-raid-core
 import { createCopilot } from './ez-copilot.js';
 import { createJukebox } from './bb-music.js';
 import { heistJob } from './heist-hook.js';
+import { createRecord } from './run-record.js';
+const record = createRecord({ game: 'Blueback Heist', state: () => [me, st], playing: () => st.phase === 'job' }); // counted time, full-state hash, SHA-256 seals
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -225,7 +227,7 @@ function shoot() {
   viewmodel.position.z = -0.38; boom(1, 0);
 }
 function end(ok, why) {
-  if (st.ended) return; st.ended = true; st.phase = 'end'; siren(false); jukebox?.stop(); document.exitPointerLock?.(); ez?.show(false);
+  if (st.ended) return; record.end(ok ? 'clean getaway' : 'caught'); st.ended = true; st.phase = 'end'; siren(false); jukebox?.stop(); document.exitPointerLock?.(); ez?.show(false);
   const size = 1 + crew.members.size, total = st.loot + [...crew.loot.values()].reduce((a, b) => a + b, 0), pay = ok && !st.practice ? share(total, size, st.setup.takeMult) : 0;
   send({ t: 'heist-out', ok });
   const pl = ok && !st.practice ? heistJob('heist') : '';
@@ -281,7 +283,7 @@ function hud() {
 }
 let last = performance.now();
 function loop(now) {
-  requestAnimationFrame(loop); const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  requestAnimationFrame(loop); const raw = (now - last) / 1000, dt = Math.min(0.05, raw); last = now; record.frame(raw, dt);
   if (st.phase === 'job') jobFrame(dt);
   else { st.t += dt; const a = st.t * 0.1; camera.position.set(Math.sin(a) * 6, 2.4, 30 + Math.cos(a) * 10); camera.lookAt(0, 2.2, 55); }
   renderer.render(scene, camera);

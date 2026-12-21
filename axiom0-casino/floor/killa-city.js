@@ -21,6 +21,8 @@ import { RUNNERS, buildHuman, buildHoward, animateHuman } from './truth-ave-huma
 import { pbr, skylineLandmark, paseoFountain, kitOn, QUALITY_LOW } from './kc-kit.js';
 import { loadSettings, applySubtitles, installRemap, GamepadInput, renderSettings, diff } from './game-input.js';
 import { createKCSky } from './kc-sky.js';
+import { createRecord } from './run-record.js';
+const record = createRecord({ game: 'Killa City', state: () => [{ x: core.x, y: core.y, z: core.z, tick: core.tick, skipped: core.skippedTicks, chain: core.stateChainHash }, state], playing: () => state.phase === 'playing' && !state.paused }); // counted time, full-state hash, SHA-256 seals
 
 const $ = (id) => document.getElementById(id);
 // Full quality on every device by default (Howard's call); ?quality=low brings back the low-power mode.
@@ -578,6 +580,7 @@ function deploy(online) {
   if (!deck.playing && state.music !== false) { deck.start(!deck.hasFiles); deck.setVolume(0.45); }
 }
 function gameOver(win, payout = 0) {
+  record.end(win ? 'extracted' : 'down');
   if (state.phase !== 'playing') return;
   state.deaths += win ? 0 : 1; persist();
   if (document.pointerLockElement) document.exitPointerLock();
@@ -732,7 +735,7 @@ const kcSky = createKCSky(THREE, { scene, camera, selfTick: true, mode: 'weather
 window.__kcSky = kcSky;
 function frame() {
   requestAnimationFrame(frame);
-  const dt = Math.min(clock.getDelta(), 0.05);
+  const raw = clock.getDelta(), dt = Math.min(raw, 0.05); if (state.phase === 'playing' && !state.paused) core.skip(raw - dt); record.frame(raw, dt);
   if (gamepad.poll(dt) && !running()) padMenus();
   if (state.toastT > 0 && (state.toastT -= dt) <= 0) $('event-toast').hidden = true;
   if (state.bannerT > 0 && (state.bannerT -= dt) <= 0) $('kc-banner').hidden = true;

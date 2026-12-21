@@ -34,6 +34,8 @@ import { buildHouse, paintTV, homography, houseStep, DOOR as HOUSE_DOOR, DOOM_VI
 import { HANDS_OFFLINE, HANDS_DEFENDED, loseRanch, winRanch, payToll } from './estate-raid-core.js';
 import { heistJob } from './heist-hook.js';
 import { createKCSky } from './kc-sky.js';
+import { createRecord } from './run-record.js';
+const record = createRecord({ game: 'Blueback Estates', state: () => [{ mode: st.mode, estate: st.estate, rate: st.rate }, { x: me.x, z: me.z, yaw: me.yaw, speed: me.speed }, jet], playing: () => st.mode !== 'menu' && !st.paused }); // counted time, full-state hash, SHA-256 seals
 
 const sfx = new SFX();
 const ENGINE = { sj50: ['jet'], longbow: ['jet'], skylark: ['prop', { rpm: 2700, blades: 2 }], mule: ['prop', { rpm: 1700, blades: 4, turbine: true }], redtail: ['prop', { rpm: 2900, blades: 4 }] };
@@ -415,6 +417,7 @@ function missionFrame(dt) {
   $('es-mission-line').textContent = line;
 }
 function endMission(ok, msg, caught = false) {
+  record.end(ok ? 'mission done' : 'mission failed');
   const m = st.mission; if (!m) return; st.mission = null;
   for (const g of m.markers) scene.remove(g); patrol.clear(); if (m.def.kind === 'posse') { jukebox?.stop(); ezc?.show(false); } $('es-mission').hidden = true; $('es-mission').classList.remove('hot');
   if (st.wagon && ok) endWagon(null);
@@ -561,6 +564,7 @@ function landed() {
 }
 function nearestEstate() { return ESTATES.slice().sort((a, b) => Math.hypot(a.x - jet.pos.x, a.z - jet.pos.z) - Math.hypot(b.x - jet.pos.x, b.z - jet.pos.z))[0]; }
 function endFlight(id, msg, visitor = false) {
+  record.end('landed');
   st.mode = 'estate'; st.ended = false; st.rate = 1; if (jet) jet.setAutopilot(null);
   const b = estates[id]; if (jetMesh) { scene.remove(jetMesh); jetMesh = null; } cockpit = null;
   for (const e of Object.values(estates)) for (const f of e.fleet) f.mesh.visible = true; // every hangar has the whole fleet
@@ -1033,7 +1037,7 @@ function gps() {
 let last = performance.now();
 function loop(now) {
   requestAnimationFrame(loop);
-  const dt = Math.min(0.05, (now - last) / 1000); last = now; st.t += dt;
+  const raw = (now - last) / 1000, dt = Math.min(0.05, raw); last = now; record.frame(raw, dt); st.t += dt;
   if (st.mode !== 'estate') { st.amb?.update({ speed: 0, vol: 0 }); farmEl.hidden = true; }
   if (st.mode === 'house') houseFrame(dt);
   if (st.mode === 'estate') { walk(dt); fight.update(dt); raidFrame(dt); missionFrame(dt); storyFrame(dt); beatFrame(dt); landSounds(dt); st.farmT = (st.farmT || 0) - dt; if (st.farmT <= 0) { st.farmT = 1.5; farmHud(); } }
