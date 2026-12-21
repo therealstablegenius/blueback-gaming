@@ -24,5 +24,52 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #0a1418; col
 .rr-touch button { min-width: 62px; height: 50px; border-radius: 12px; background: rgba(4,10,12,.6); border: 1px solid rgba(212,165,74,.5); color: #fff; font: 800 12px system-ui; }
 @media (pointer: coarse) { .rr-touch { display: flex; } .rr-inst { width: 200px; font-size: 11px; } .rr-big { font-size: 30px; } }
 
-#rr-backdrop { position: fixed; inset: 0; width: 100vw; height: 100vh; object-fit: cover; z-index: 10; pointer-events: none; transition: opacity .6s; }
+#rr-backdrop { position: fixed; inset: 0; width: 100vw; height: 100vh; object-fit: cover; z-index: 10; pointer-events: none; }
 #rr-hb, #rr-howard { background-size: cover; background-position: center; }
+
+/* The concept artwork is a menu/result backdrop, never a gameplay layer. */
+#rr-backdrop[hidden] { display: none; }
+.rr-touch button:focus-visible, .rr-btn:focus-visible { outline: 3px solid var(--river); outline-offset: 2px; }
+.rr-toast, .rr-prompt { pointer-events: none; }
+
+/* Give the playable controls their own strip on touch screens; music and
+   Ezmerelda stay visible and available without covering the controls. */
+@media (pointer: coarse) {
+  #rr-hud .rr-touch {
+    z-index: 41; left: max(8px, env(safe-area-inset-left)); right: max(8px, env(safe-area-inset-right));
+    bottom: max(34px, calc(env(safe-area-inset-bottom) + 26px)); width: auto;
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px;
+  }
+  #rr-hud .rr-touch button { min-width: 0; min-height: 48px; height: 48px; touch-action: none; }
+  body .bb-jukebox { left: auto; right: 8px; bottom: max(142px, calc(env(safe-area-inset-bottom) + 134px)); }
+  .rr-toast {
+    bottom: max(142px, calc(env(safe-area-inset-bottom) + 134px)); left: 8px; transform: none;
+    max-width: calc(100vw - 196px); box-sizing: border-box; padding: 8px; font-size: 12px;
+  }
+  .rr-prompt { bottom: max(266px, calc(env(safe-area-inset-bottom) + 258px)); }
+}
+@media (pointer: coarse) and (orientation: portrait) {
+  .rr-inst { right: 8px; top: 8px; box-sizing: border-box; width: calc(50vw - 12px); padding: 7px; font-size: 11px; }
+  .rr-tag { left: 8px; box-sizing: border-box; max-width: calc(50vw - 12px); padding: 5px 7px; font-size: 11px; overflow-wrap: anywhere; }
+  .rr-mile { top: 8px; } .rr-gps { top: 44px; } .rr-next { top: 91px; }
+  body #ez-nav { top: 124px; width: calc(100vw - 16px); box-sizing: border-box; }
+  .rr-howard { top: 220px; }
+  .rr-panel { box-sizing: border-box; }
+}
+/* In a short landscape viewport, use a side-by-side controls/player layout. */
+@media (pointer: coarse) and (orientation: landscape) {
+  #rr-hud .rr-touch { left: auto; width: min(50vw, 360px); }
+  body .bb-jukebox { left: 8px; right: auto; bottom: 34px; }
+  .rr-toast { left: 50%; transform: translateX(-50%); bottom: 145px; max-width: min(55vw, 480px); }
+  .rr-prompt { bottom: 145px; }
+  body #ez-nav { top: 106px; width: min(420px, 65vw); box-sizing: border-box; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #rr-cash.low, #rr-fuel.low, #rr-depth.low, .rr-howard { animation: none; }
+  body #ez-nav.talk .ezn-face { animation: none; }
+  body #ez-nav .ezn-arrow { transition: none; }
+}
+/* At compact desktop widths the dialogue card would cover navigation/fuel. */
+@media (pointer: fine) and (max-width: 1150px) {
+  body #ez-nav { top: 140px; }
+}

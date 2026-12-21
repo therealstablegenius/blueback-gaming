@@ -874,6 +874,37 @@ test('River Run: the speedboat, the river towns and miles, the budget, the Great
  assert.match(fs.readFileSync('axiom0-casino/floor/index.html', 'utf8'), /wc-river" href="\/river-run"/); assert.ok(fs.readFileSync('axiom0-casino/floor/manual.html', 'utf8').includes('id="river-run"'));
 });
 
+test('River Run art never covers active play; menu and results keep their artwork', async () => {
+ const menu = { hidden: false }, end = { hidden: true }, house = { style: {} }, howard = { style: {} };
+ const panels = { 'rr-menu': menu, 'rr-end': end, 'rr-hb': house, 'rr-howard': howard };
+ const observed = new Map(); let backdrop;
+ const oldDocument = globalThis.document, oldObserver = globalThis.MutationObserver;
+ // Local tiny placeholders exercise the art controller without decoding its large image modules.
+ for (const name of ['launch', 'interior', 'confluence', 'captain']) writeFileSync(join(dir, 'river-plate-' + name + '.js'), 'export default ' + JSON.stringify(name + '.jpg'));
+ try {
+  globalThis.document = { body: { prepend(el) { backdrop = el; } }, createElement: () => ({ hidden: false, style: {} }), getElementById: (id) => panels[id] };
+  globalThis.MutationObserver = class {
+   constructor(cb) { this.cb = cb; }
+   observe(panel, opts) { assert.deepEqual(opts, { attributes: true, attributeFilter: ['hidden'] }); observed.set(panel, this.cb); }
+  };
+  await floor('riverboat-art.js');
+  assert.equal(backdrop.id, 'rr-backdrop'); assert.equal(backdrop.alt, ''); assert.equal(backdrop.hidden, false); assert.equal(backdrop.src, 'launch.jpg');
+  menu.hidden = true; observed.get(menu)(); assert.equal(backdrop.hidden, true, 'cast off hides plate');
+  end.hidden = false; observed.get(end)(); assert.equal(backdrop.hidden, false); assert.equal(backdrop.src, 'confluence.jpg');
+  end.hidden = true; menu.hidden = false; observed.get(end)(); assert.equal(backdrop.hidden, false); assert.equal(backdrop.src, 'launch.jpg');
+  assert.match(house.style.backgroundImage, /interior\.jpg/); assert.match(howard.style.backgroundImage, /captain\.jpg/);
+ } finally {
+  if (oldDocument === undefined) delete globalThis.document; else globalThis.document = oldDocument;
+  if (oldObserver === undefined) delete globalThis.MutationObserver; else globalThis.MutationObserver = oldObserver;
+ }
+ const h = readFileSync('axiom0-casino/floor/riverboat.html', 'utf8');
+ assert.match(h, /class="rr-touch" role="group" aria-label="Boat controls"/);
+ assert.doesNotMatch(h, /class="rr-touch"[^>]*aria-hidden/);
+ const css = readFileSync('axiom0-casino/floor/riverboat.css', 'utf8');
+ assert.match(css, /#rr-backdrop\[hidden\]\s*\{\s*display:\s*none/);
+ assert.match(css, /prefers-reduced-motion:\s*reduce/);
+});
+
 test('Show-Me Bullet: 600 mph rules, heat, wrong answers surge it, cows, the trivia bank, the train room on the hub, the page', async () => {
  const fs = await import('node:fs');
  const B = await floor('bullet-train-core.js');

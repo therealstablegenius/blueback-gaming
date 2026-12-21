@@ -10,7 +10,7 @@ Rubric (0–4 in each dimension): 0 = unavailable/broken, 1 = primitive prototyp
 |---|---|---|---|
 | Hallway and doors | Live high-quality art-deco photo plates and layered perspective links (not a true traversable mesh scene); navigation visible. | 2/1/2/U/2/U/2/U/U | P1 framing patch verified locally; long-term geometry, probe lighting, actual camera depth. |
 | Oracle City / Sanctum / casino hall / chess arena / amphitheater | Live rendered after initial loading; gold neon, repeated window patterns and simplified pavement/geometry. | 1/2/2/U/2/U/2/U/U | P1 physical materials, occlusion and real-scale architecture; measure cold boot. Preserve authored art direction. |
-| River Run | Live running-boat scene started at river mile 366.9. Faceted hull, repeating gray-brown water, flat blue sky, sparse spherical trees; throttle key response not verified. | 1/1/1/U/2/U/2/U/U | P1 multi-scale river normals, sky/IBL consistency, hero hull and shoreline vegetation; active changes upstream so isolate later. |
+| River Run | Live route and current build verified. Local desktop/mobile boat starts and controls respond; fixed blocked touch controls and launch-art handoff in isolated test (see below). Faceted hull, repeated water, sparse trees remain. | 1/1/1/U/2/U/2/U/U | P1 actual water fidelity/visibility, sky/IBL consistency, hero hull and shoreline vegetation; mobile stability and hardware validation. |
 | Classic 777 / Royale / 3D casino floor, standalone cabinets, Orbital | Live listed; source available; visual not verified. | U/U/U/U/U/U/U/U/U | P1 inspection of original cabinets, reel faces, glass/metal, audio-preserving interaction. |
 | Blackjack, poker, baccarat, roulette, craps, tunk, pitty-pat, solitaire, dominoes, 777 duel | Live listed; 3D/table rendering and each room's controls not verified. | U/U/U/U/U/U/U/U/U | P1 table surfaces, chip/card proportions, legibility; verify practice-only controls without financial changes. |
 | Truth Ave open world (Kansas City) | Source includes nine landmark GLBs, eight material map sets and city/atlas/human/vehicle modules; live listed. | U/U/U/U/U/U/U/U/U | P1 verify gameplay with original assets versus fallback; characterize loading and frustum/LOD. |
@@ -29,6 +29,10 @@ Rubric (0–4 in each dimension): 0 = unavailable/broken, 1 = primitive prototyp
 | Blueback Heist | Source/door listed. | U/U/U/U/U/U/U/U/U | Scene/animation and co-op interaction audit. |
 | Pinnacle Chess | Source/door listed, separate board and arena. | U/U/U/U/U/U/U/U/U | Piece fidelity, board material, camera and move clarity. |
 | TV Lounge, ELI Studio | Source/doors listed as adjacent experiences. | U/U/U/U/U/U/U/U/U | Preserve media/audio; audit any 3D presentation. |
+
+| She Devil | Live lobby entry and source modules (mission/story, six vehicle types). | U/U/U/U/U/U/U/U/U | P1 inspect mesh/animation fidelity, scene handoffs and voice/UI separation. |
+| Paseo | Live lobby entry and source modules (route, street and mansion). | U/U/U/U/U/U/U/U/U | P1 inspect street scale, human animation, interior and driving camera. |
+| Prospect | Live lobby entry and source modules (garage, outside, missions). | U/U/U/U/U/U/U/U/U | P1 inspect vehicle geometry, garage materials, mission transitions and crews. |
 
 Re-inventory current navigation/build list every cycle. Rotate until all U dimensions have evidence; revisit lowest-scoring verified components. Priority P1 = immediate investigation; P2 = planned enhancement.
 
@@ -52,3 +56,35 @@ Evidence (local built pages; JPEG-encoded screenshots at original resolution): [
 - Source already contains Three.js PBR materials and exposure/tone-map implementations; check actual integration and asset licenses/provenance scene by scene.
 - Proposed performance gate: measure cold/warm loads, 60 s movement frame-time median and p95 (target <=16.7 ms on specified capable hardware), peak memory, GPU draw calls, actual render resolution, browser/GPU details, and lowered quality fallback on actual mobile hardware. Hold hardware and routes constant for before/after; no claim of AAA or superiority until independently reproducible comparative evidence.
 - No proprietary asset copying. Preserve controls, motion preferences, audio, voice, door navigation, play-credit semantics, game rules, authentication, wallet/payment/RNG and multiplayer. Verify real device/user experience separately from build tests.
+
+## River Run — playable presentation / touch controls (2026-12-21 CST)
+
+Source base and live lobby stamp: `36bd68f36607`. Live /river-run returned HTTP 200 with old polling artwork module and inaccessible `aria-hidden` touch group. The previous [lighting study](https://github.com/therealstablegenius/blueback-gaming/tree/graphics/river-lighting-20261221) remains held separately. **This candidate changes no material, 3D geometry, renderer, physics, economy, audio or backend logic.** It fixes an immediate obstruction: launch/result artwork is only visible during those panels; an observer follows the actual panel state instead of polling every 800 ms, and the artwork is removed from layout/paint when the game starts. Touch controls have a dedicated strip and labeled group with 48 px minimum height; music, voice, navigation and instruments are separated. The low-state alerts remain red, but no longer blink under reduced-motion preference. Desktop compact-width voice card no longer covers fuel and GPS.
+
+Evidence: full static build served in disposable Chromium contexts, seeded Math.random = 12345, clear day/night query, DPR 1, reduced-motion preference, actual CSS viewport = canvas size. Local route fixture blocks external APIs/media; no production game/account/wallet transactions. Browser-observed handoff delay uses requestAnimationFrame polling of menu hidden and art hidden/opacity zero, not hardware paint latency. The 0 ms values mean both states observed in the same callback. Actual CDP touchStart/touchEnd at the visible throttle center and touchscreen CAM/AUTO taps; no programmatically bypassed overlay. Desktop held W until simulation responds. End/replay tested in local fixture only, with a no-award end state.
+
+| Viewport | Artwork-clear delay before → after | Hit-testable touch controls before → after | Local input |
+|---|---:|---:|---|
+| 960×540 desktop, clear night | 1363.8 → 0 ms | not applicable | W throttle; result/menu artwork restored |
+| 960×540 desktop, clear day | 2559.3 → 0 ms | not applicable | W throttle |
+| 390×844 mobile portrait | 2577 → 0 ms | 0/7 → 7/7 | Throttle, camera, autopilot on/off |
+| 844×390 mobile landscape | not measured → 0 ms | not measured → 7/7 | Throttle, camera, autopilot on/off |
+| 320×568 mobile portrait | not measured → 0 ms | not measured → 7/7 | Throttle, camera, autopilot on/off |
+
+All five candidate scenarios reached run without captured page/shader errors; all three touch viewports had 7/7 button centers hit-testable; reduced-motion low-state alert had computed animation `none`; artwork had computed display `none`. In the 390×844 fixture throttle reached 0.2085 and speed 0.3844 mph after the touch hold (duration variable). No claim about latency or physical-device accessibility. Existing media player and voice card remain visible; external playback not tested. At 320×568 the initial toast/music still occupy much of the scene, and GPS/next text spacing needs work; an extra narrow-screen adjustment was deliberately excluded from the tested candidate when its retest was not complete. No complete WCAG claim.
+
+**Performance, not a device benchmark:** ANGLE Vulkan SwiftShader (software GPU emulation; host CPU model not reliably surfaced), viewport/canvas sizes above, local fixture. Short post-capture stationary rAF sample medians, milliseconds:
+
+| View | Before median (n) | After median (n) | Before/after boot to menu + decoded artwork |
+|---|---:|---:|---:|
+| desktop night | 433.2 (10) | 466.7 (10) | 2696/3441 ms |
+| mobile portrait | 350.1 (11) | 366.7 (11) | 3101/2437 ms |
+| desktop day | 441.6 (10) | 433.3 (9) | 2954/2921 ms |
+| mobile landscape | — | 399.9 (9) | —/2859 ms |
+| small portrait | — | 358.4 (10) | —/2656 ms |
+
+These short, noisy software-render samples do not establish an FPS target, memory improvement, hardware load time or performance improvement. The prior missing-water screenshot recurred in desktop base captures (green river surface); after captures show water, but since renderer/materials are unchanged, the cause and fix are NOT established. Hold the lighting candidate independently. UI score 1→2 (previous local baseline obstruction versus demonstrated reachability, not production polish). All other scores unchanged: M/G/L/A/C/I/UI/P/R = 1/1/1/U/2/U/2/U/U. Prioritize inspection of water mesh visibility on hardware, multi-scale procedural waves, original hull and vegetation, followed by casino cabinets and unmeasured games.
+
+Build, release 84/84 including added art state/accessibility test, SaaS 5/5, root legacy 21/21 plus 22 mock Peer Pay checks pass. No real transfers or new assets purchased. Existing images retained. References: [Three scene environment](https://threejs.org/docs/pages/Scene.html), [MDN reduced-motion guidance](https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Media_queries/Using_for_accessibility). The scene-intensity benchmark informs the held study, not a feature shipped here.
+
+Screenshots (actual local gameplay, not artwork plates): [portrait before](graphics-evidence/2026-12-21-river-ui/before-mobile-day.jpg) · [portrait after](graphics-evidence/2026-12-21-river-ui/after-mobile-day.jpg) · [landscape after](graphics-evidence/2026-12-21-river-ui/after-mobile-landscape.jpg) · [small after](graphics-evidence/2026-12-21-river-ui/after-mobile-small.jpg) · [day desktop before](graphics-evidence/2026-12-21-river-ui/before-desktop-day.jpg) · [day desktop after](graphics-evidence/2026-12-21-river-ui/after-desktop-day.jpg) · [night desktop before](graphics-evidence/2026-12-21-river-ui/before-desktop-night.jpg) · [night desktop after](graphics-evidence/2026-12-21-river-ui/after-desktop-night.jpg). Raw measurement logs: [before](graphics-evidence/2026-12-21-river-ui/before.jsonl), [after](graphics-evidence/2026-12-21-river-ui/after.jsonl).
