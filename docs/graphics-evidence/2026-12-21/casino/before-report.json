@@ -1,0 +1,212 @@
+[
+ {
+  "game": "blackjack",
+  "view": "desktop",
+  "stage": [
+   680,
+   122
+  ],
+  "rafMedianMs": 16.7,
+  "overflow": false,
+  "errors": [
+   "Service Worker registration blocked by Playwright",
+   "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+   "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+  ]
+ },
+ {
+  "game": "blackjack",
+  "view": "mobile",
+  "stage": [
+   390,
+   143
+  ],
+  "rafMedianMs": 16.7,
+  "overflow": false,
+  "errors": [
+   "Service Worker registration blocked by Playwright",
+   "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+   "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+  ]
+ },
+ {
+  "game": "dominoes",
+  "view": "desktop",
+  "stage": [
+   680,
+   137
+  ],
+  "rafMedianMs": 16.7,
+  "overflow": false,
+  "errors": [
+   "Service Worker registration blocked by Playwright",
+   "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+   "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+  ]
+ },
+ {
+  "game": "dominoes",
+  "view": "mobile",
+  "stage": [
+   390,
+   135
+  ],
+  "rafMedianMs": 16.7,
+  "overflow": false,
+  "errors": [
+   "Service Worker registration blocked by Playwright",
+   "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+   "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+  ]
+ },
+ {
+  "game": "solitaire",
+  "view": "desktop",
+  "stage": [
+   980,
+   202
+  ],
+  "rafMedianMs": 16.7,
+  "overflow": false,
+  "errors": [
+   "Service Worker registration blocked by Playwright",
+   "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+   "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+  ]
+ },
+ {
+  "game": "solitaire",
+  "view": "mobile",
+  "stage": [
+   390,
+   144
+  ],
+  "rafMedianMs": 16.7,
+  "overflow": false,
+  "errors": [
+   "Service Worker registration blocked by Playwright",
+   "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+   "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+  ]
+ },
+ {
+  "game": "baccarat",
+  "view": "desktop",
+  "stage": [
+   980,
+   202
+  ],
+  "rafMedianMs": 16.6,
+  "overflow": false,
+  "errors": [
+   "Service Worker registration blocked by Playwright",
+   "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+   "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+  ]
+ },
+ {
+  "game": "baccarat",
+  "view": "mobile",
+  "stage": [
+   390,
+   144
+  ],
+  "rafMedianMs": 16.7,
+  "overflow": false,
+  "errors": [
+   "Service Worker registration blocked by Playwright",
+   "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+   "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+  ]
+ },
+ {
+  "game": "craps",
+  "view": "desktop",
+  "stage": [
+   980,
+   202
+  ],
+  "rafMedianMs": 16.7,
+  "overflow": false,
+  "errors": [
+   "Service Worker registration blocked by Playwright",
+   "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+   "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+  ]
+ },
+ {
+  "game": "craps",
+  "view": "mobile",
+  "stage": [
+   390,
+   144
+  ],
+  "rafMedianMs": 16.7,
+  "overflow": false,
+  "errors": [
+   "Service Worker registration blocked by Playwright",
+   "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+   "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+  ]
+ },
+ {
+  "game": "roulette",
+  "view": "desktop",
+  "stage": [
+   980,
+   202
+  ],
+  "rafMedianMs": 16.6,
+  "overflow": false,
+  "errors": [
+   "Service Worker registration blocked by Playwright",
+   "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+   "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+  ]
+ },
+ {
+  "game": "roulette",
+  "view": "mobile",
+  "stage": [
+   390,
+   144
+  ],
+  "rafMedianMs": 16.7,
+  "overflow": false,
+  "errors": [
+   "Service Worker registration blocked by Playwright",
+   "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+   "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+  ]
+ },
+ {
+  "game": "poker",
+  "view": "desktop",
+  "stage": [
+   980,
+   202
+  ],
+  "rafMedianMs": 16.7,
+  "overflow": false,
+  "errors": [
+   "Service Worker registration blocked by Playwright",
+   "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+   "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+  ]
+ },
+ {
+  "game": "poker",
+  "view": "mobile",
+  "stage": [
+   390,
+   144
+  ],
+  "rafMedianMs": 16.6,
+  "overflow": false,
+  "errors": [
+   "Service Worker registration blocked by Playwright",
+   "Failed to load resource: the server responded with a status of 401 (Unauthorized)",
+   "Failed to load resource: the server responded with a status of 401 (Unauthorized)"
+  ]
+ }
+]

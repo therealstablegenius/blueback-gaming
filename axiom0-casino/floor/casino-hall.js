@@ -322,8 +322,20 @@ function makeDealer(x, z, face, label) {
 
 /* ---------- tables ---------- */
 
-const felt = (c) => mat(c, { roughness: .95 });
-const rail = mat(0x3a2414, { roughness: .45, metalness: .2 });
+// Felt: fibre-noise map and cloth sheen; rail: lacquered wood with clearcoat (graphics only).
+let feltFibre = null;
+function feltFibreTex() {
+  if (feltFibre) return feltFibre;
+  feltFibre = canvasTex(256, 256, (g, w, h) => {
+    g.fillStyle = '#d6d6d6'; g.fillRect(0, 0, w, h);
+    let s = 4242; const r = () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296;
+    for (let i = 0; i < 7000; i++) { const l = 150 + r() * 105 | 0; g.fillStyle = `rgba(${l},${l},${l},.35)`; g.fillRect(r() * w, r() * h, 1 + r() * 4, 1 + r() * 2); }
+  });
+  feltFibre.wrapS = feltFibre.wrapT = THREE.RepeatWrapping; feltFibre.repeat.set(4, 4);
+  return feltFibre;
+}
+const felt = (c) => new THREE.MeshPhysicalMaterial({ color: c, map: feltFibreTex(), roughness: .95, sheen: .7, sheenRoughness: .6, sheenColor: new THREE.Color(c).lerp(new THREE.Color(0xffffff), .2), envMapIntensity: .4 });
+const rail = new THREE.MeshPhysicalMaterial({ color: 0x3a2414, roughness: .42, metalness: .05, clearcoat: .85, clearcoatRoughness: .14 });
 
 function clickable(mesh, href, name) {
   mesh.userData.href = href; mesh.userData.name = name;
@@ -448,8 +460,9 @@ function buildShell() {
 // same geometry/materials and existing scene environment probe.
 function classicCabinetModel() {
   const model = new THREE.Group();
-  const shell = mat(0x111721, { roughness: .43, metalness: .12 });
-  const trim = mat(0xc7a36b, { roughness: .3, metalness: .82 });
+  // Enamel shell with clearcoat, brushed-brass trim (physical materials; geometry unchanged).
+  const shell = new THREE.MeshPhysicalMaterial({ color: 0x111721, roughness: .4, metalness: .12, clearcoat: .9, clearcoatRoughness: .12 });
+  const trim = new THREE.MeshPhysicalMaterial({ color: 0xc7a36b, roughness: .28, metalness: 1, clearcoat: .3, clearcoatRoughness: .3 });
   const inset = mat(0x15171b, { roughness: .68, metalness: .08 });
   const ceramic = mat(0xe8d6ae, { roughness: .27, metalness: .06 });
   const teal = mat(0x31776b, { roughness: .32, metalness: .15 });
@@ -498,6 +511,8 @@ function classicCabinetModel() {
   });
   const display = mat(0xffffff, { map: artwork, emissiveMap: artwork, emissive: 0xffffff, emissiveIntensity: .24, roughness: .31, metalness: 0 });
   part(new THREE.PlaneGeometry(1.29, .94), display, 0, 1.83, .373);
+  // Cover glass over the display: thin, low-opacity and reflective.
+  part(new THREE.PlaneGeometry(1.33, .98), new THREE.MeshPhysicalMaterial({ color: 0xffffff, roughness: .05, metalness: 0, transparent: true, opacity: .12, clearcoat: 1, clearcoatRoughness: .03, depthWrite: false }), 0, 1.83, .382);
   // Real geometry on the control shelf, with the same muted finish as
   // the frame. The controls are props; clicking the cabinet opens the existing game.
   const deck = part(new THREE.BoxGeometry(1.46, .10, .39), trim, 0, 1.17, .35);

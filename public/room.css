@@ -45,7 +45,7 @@
 /* Blackjack focus composition: the live hand remains the primary surface.
    The decorative 3D preview is retained, not used as the only card display. */
 .room-page.focused[data-game="blackjack"] #room-main:has(#room-play:not([hidden])) > .stage {
-  width:min(100%,680px);height:clamp(112px,17svh,164px);max-height:none;
+  width:min(100%,760px);height:clamp(120px,24svh,210px);max-height:none;
 }
 .room-page.focused[data-game="blackjack"] #game-area {
   display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;
@@ -111,7 +111,7 @@ body.room-page.focused[data-game="blackjack"] #game-controls button {min-height:
   outline:3px solid #fff;outline-offset:3px;
 }
 .room-page.focused[data-game="dominoes"] #room-main:has(#room-play:not([hidden])) > .stage {
-  width:min(100%,680px);height:clamp(112px,19svh,180px);max-height:none;
+  width:min(100%,760px);height:clamp(120px,25svh,220px);max-height:none;
 }
 .room-page.focused[data-game="dominoes"] #game-area {padding:12px;min-height:0}
 .room-page.focused[data-game="dominoes"] #game-area .cards {gap:9px;padding:8px 0 12px}
@@ -129,4 +129,13 @@ body.room-page.focused[data-game="dominoes"] #game-controls button {min-height:4
   }
   .room-page[data-game="dominoes"] .domino {width:80px}
   .room-page.focused[data-game="dominoes"] #game-area .cards {gap:6px}
+}
+
+/* 3D layouts that need two bands (solitaire columns, craps layout, baccarat sides,
+   roulette wheel + result) get a taller stage. The DOM table stays below, unchanged. */
+.room-page.focused:is([data-game="solitaire"],[data-game="craps"],[data-game="baccarat"],[data-game="roulette"]) #room-main:has(#room-play:not([hidden])) > .stage {
+  height:clamp(150px,32svh,330px);max-height:none;
+}
+@media (max-width:560px) {
+  .room-page.focused:is([data-game="solitaire"],[data-game="craps"]) #room-main:has(#room-play:not([hidden])) > .stage {height:clamp(150px,26svh,240px)}
 }

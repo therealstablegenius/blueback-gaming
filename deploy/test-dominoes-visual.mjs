@@ -57,7 +57,9 @@ async function setup(name,viewport,mobile){
  // Even counts use the left-of-center object; starting hand is seven.
  const stage=page.locator('.stage canvas');await stage.scrollIntoViewIfNeeded();
  const bounds=await stage.boundingBox();
- await page.mouse.click(bounds.x+bounds.width/2,bounds.y+bounds.height/2);
+ // The 3D stage draws the played chain in the upper band and the player's tray in the lower band;
+ // click the centre of the tray row (tiles in the chain are not pickable).
+ await page.mouse.click(bounds.x+bounds.width/2,bounds.y+bounds.height*0.76);
  assert.equal(await page.locator(hand+'[aria-pressed=true]').count(),1,'3D preview selection');
  const playLeft=page.getByRole('button',{name:'Play left',exact:true}),playRight=page.getByRole('button',{name:'Play right',exact:true});
  let picked=-1;
