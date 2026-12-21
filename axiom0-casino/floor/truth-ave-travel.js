@@ -16,6 +16,8 @@ export const GATEWAYS = Object.freeze({
   stl: { name: 'St. Louis', exit: '249B', mile: 249.34, url: '/st-louis', note: 'downtown · the Arch' },
 });
 export const CITY_ORDER = ['kc', 'como', 'jc', 'stl'];
+/** Each city's own game: Truth Ave is Kansas City's alone. */
+export const CITY_GAME = Object.freeze({ kc: 'Truth Ave', stl: 'The River Ledger', como: 'The Ash Ledger', jc: 'The Walls Ledger' });
 const KEY = 'bb-trip', MAX_AGE_MS = 3 * 60 * 60 * 1000;
 
 const store = () => { try { return window.sessionStorage; } catch { return null; } };

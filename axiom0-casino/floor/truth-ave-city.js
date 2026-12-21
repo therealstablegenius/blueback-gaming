@@ -9,7 +9,7 @@
 import { makeGeodesic, KCMO_GEODESIC_ANCHOR } from './truth-ave-core.js';
 
 const KC = {
-  id: 'kc', name: 'Kansas City', short: 'KC', grid: 'KCMO GRID', police: 'KCPD', title: 'KANSAS CITY: TRUTH AVE RELAY',
+  id: 'kc', name: 'Kansas City', short: 'KC', grid: 'KCMO GRID', police: 'KCPD', title: 'KANSAS CITY: TRUTH AVE RELAY', game: 'Truth Ave',
   anchor: KCMO_GEODESIC_ANCHOR,
   landmarks: [
     { id: 1, name: 'HOME SAFE HOUSE (NORTHEAST)', lat: 39.1082, lon: -94.5525, task: '1. Sync Q32.32 Safe House Deck' },
@@ -73,7 +73,7 @@ const STL_LANDMARKS = [
 const near = (i, dx, dz, yaw = 0) => { const p = M(STL_LANDMARKS[i].lat, STL_LANDMARKS[i].lon); return [Math.round(p.x + dx), Math.round(p.z + dz), yaw]; };
 const lane = (x, side) => x + side * 4.25;
 const STL = {
-  id: 'stl', name: 'St. Louis', short: 'STL', grid: 'STL GRID', police: 'SLMPD', title: 'ST. LOUIS: TRUTH AVE RELAY',
+  id: 'stl', name: 'St. Louis', short: 'STL', grid: 'STL GRID', police: 'SLMPD', title: 'ST. LOUIS: THE RIVER LEDGER', game: 'The River Ledger',
   anchor: STL_ANCHOR,
   landmarks: STL_LANDMARKS,
   arterials: [
@@ -171,6 +171,8 @@ const STL = {
   kit: false,
   // Applied to on-screen text, captions and Howard's voice lines in St. Louis.
   text: [
+    // Truth Ave is Kansas City's alone: here the game is The River Ledger
+    [/TRUTH AVE RELAY/g, 'THE RIVER LEDGER'], [/Truth Ave Relay/g, 'The River Ledger'], [/(^|[.!?:]\s+)Truth Ave/g, '$1The River Ledger'], [/TRUTH AVE/g, 'THE RIVER LEDGER'], [/Truth Ave/g, 'the River Ledger'], [/TRUTH-AVE/g, 'THE RIVER LEDGER'], [/the the River Ledger/g, 'the River Ledger'], [/THE THE RIVER LEDGER/g, 'THE RIVER LEDGER'],
     [/KANSAS CITY/g, 'ST. LOUIS'], [/Kansas City/g, 'St. Louis'], [/\bKCMO\b/g, 'STL'], [/\bKCPD\b/g, 'SLMPD'],
     [/INDEPENDENCE AVE(NUE)?/g, 'WASHINGTON AVE'], [/Independence Ave(nue)?/g, 'Washington Ave'], [/Independence/g, 'Washington'],
     [/CLIFF DRIVE/g, 'ARCH GROUNDS'], [/Cliff Drive/g, 'the Arch grounds'],
@@ -236,7 +238,7 @@ function makeCity(d) {
 }
 
 const COMO = makeCity({
-  id: 'como', name: 'Columbia', short: 'COMO', grid: 'COMO GRID', police: 'CPD', title: 'COLUMBIA: TRUTH AVE RELAY', bus: 'GO COMO',
+  id: 'como', name: 'Columbia', short: 'COMO', grid: 'COMO GRID', police: 'CPD', title: 'COLUMBIA: THE ASH LEDGER', game: 'The Ash Ledger', bus: 'GO COMO',
   anchor: Object.freeze({ lat: 38.9515, lon: -92.3270, alt: 230.0 }), // Broadway & 9th St
   landmarks: [
     { name: 'HOME SAFE HOUSE (NORTH CENTRAL)', lat: 38.9578, lon: -92.3290, task: '1. Sync Q32.32 Safe House Deck' },
@@ -307,6 +309,8 @@ const COMO = makeCity({
     },
   },
   text: [
+    // Truth Ave is Kansas City's alone: here the game is The Ash Ledger
+    [/TRUTH AVE RELAY/g, 'THE ASH LEDGER'], [/Truth Ave Relay/g, 'The Ash Ledger'], [/(^|[.!?:]\s+)Truth Ave/g, '$1The Ash Ledger'], [/TRUTH AVE/g, 'THE ASH LEDGER'], [/Truth Ave/g, 'the Ash Ledger'], [/TRUTH-AVE/g, 'THE ASH LEDGER'], [/the the Ash Ledger/g, 'the Ash Ledger'], [/THE THE ASH LEDGER/g, 'THE ASH LEDGER'],
     [/KANSAS CITY/g, 'COLUMBIA'], [/Kansas City/g, 'Columbia'], [/\bKCMO\b/g, 'COMO'], [/\bKCPD\b/g, 'CPD'],
     [/INDEPENDENCE AVE(NUE)?/g, 'BROADWAY'], [/Independence Ave(nue)?/g, 'Broadway'], [/Independence/g, 'Broadway'],
     [/CLIFF DRIVE/g, 'FLAT BRANCH'], [/Cliff Drive/g, 'Flat Branch'],
@@ -328,7 +332,7 @@ const COMO = makeCity({
 });
 
 const JC = makeCity({
-  id: 'jc', name: 'Jefferson City', short: 'JC', grid: 'JEFF CITY GRID', police: 'JCPD', title: 'JEFFERSON CITY: TRUTH AVE RELAY', bus: 'JEFFTRAN',
+  id: 'jc', name: 'Jefferson City', short: 'JC', grid: 'JEFF CITY GRID', police: 'JCPD', title: 'JEFFERSON CITY: THE WALLS LEDGER', game: 'The Walls Ledger', bus: 'JEFFTRAN',
   anchor: Object.freeze({ lat: 38.5772, lon: -92.1710, alt: 190.0 }), // High St & Madison St
   landmarks: [
     { name: 'HOME SAFE HOUSE (OLD TOWN)', lat: 38.5758, lon: -92.1760, task: '1. Sync Q32.32 Safe House Deck' },
@@ -400,6 +404,8 @@ const JC = makeCity({
     },
   },
   text: [
+    // Truth Ave is Kansas City's alone: here the game is The Walls Ledger
+    [/TRUTH AVE RELAY/g, 'THE WALLS LEDGER'], [/Truth Ave Relay/g, 'The Walls Ledger'], [/(^|[.!?:]\s+)Truth Ave/g, '$1The Walls Ledger'], [/TRUTH AVE/g, 'THE WALLS LEDGER'], [/Truth Ave/g, 'the Walls Ledger'], [/TRUTH-AVE/g, 'THE WALLS LEDGER'], [/the the Walls Ledger/g, 'the Walls Ledger'], [/THE THE WALLS LEDGER/g, 'THE WALLS LEDGER'],
     [/KANSAS CITY/g, 'JEFFERSON CITY'], [/Kansas City/g, 'Jefferson City'], [/\bKCMO\b/g, 'JEFF CITY'], [/\bKCPD\b/g, 'JCPD'],
     [/INDEPENDENCE AVE(NUE)?/g, 'HIGH ST'], [/Independence Ave(nue)?/g, 'High Street'], [/Independence/g, 'High Street'],
     [/CLIFF DRIVE/g, 'CAPITOL BLUFF'], [/Cliff Drive/g, 'the Capitol bluff'],

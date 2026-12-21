@@ -1,6 +1,6 @@
 /**
- * BLUEBACK ESTATES — a house outside every Truth Ave city, and a jet to fly between them.
- *  ESTATE  walk your grounds (third person): garage → drive a car or bike into that city's Truth Ave;
+ * BLUEBACK ESTATES — a house outside Kansas City (Truth Ave) and every Ledger city, and a jet to fly between them.
+ *  ESTATE  walk your grounds (third person): garage → drive a car or bike into that city's game (Truth Ave in KC, the Ledger games elsewhere);
  *          stable → ride a horse; coop → collect eggs; pasture → check the flock; hangar → fly.
  *  FLIGHT  STRATUS SJ50 personal jet (jet-core.js): cockpit view with the glass displays or chase view,
  *          simulated ATC from clearance to "clear of the runway", autopilot, autoland, CAPS, sim rate.
@@ -26,7 +26,7 @@ import { GlassAvionics } from './jet-avionics.js';
 import { ATC, radioVoices } from './jet-atc.js';
 import { ImageryGround, IMAGERY_CREDIT } from './geo-tiles.js';
 import { Terrain, TERRAIN_CREDIT } from './geo-terrain.js';
-import { arriveCity } from './truth-ave-travel.js';
+import { arriveCity, CITY_GAME } from './truth-ave-travel.js';
 import { createChat, chatTyping } from './bb-chat.js';
 import { SFX, hoofInterval } from './bb-sfx.js';
 
@@ -139,7 +139,7 @@ function interactions(b) {
   else if (me.horse) best = { kind: 'dismount', label: `Get down off ${me.horse.userData.name}` };
   near = best; const p = $('es-prompt');
   if (!best) { p.hidden = true; return; }
-  const lbl = best.kind === 'garage' ? `${best.label} ${b.e.city} (Truth Ave)` : best.kind === 'plane' ? `Fly the ${AIRCRAFT[best.plane].name} (${AIRCRAFT[best.plane].kind})` : best.label;
+  const lbl = best.kind === 'garage' ? `${best.label} ${b.e.city} (${CITY_GAME[b.e.id]})` : best.kind === 'plane' ? `Fly the ${AIRCRAFT[best.plane].name} (${AIRCRAFT[best.plane].kind})` : best.label;
   p.textContent = `${coarse ? 'TAP' : 'E'} — ${lbl}`; p.hidden = false;
 }
 function use() {
@@ -719,7 +719,7 @@ function renderMenu() {
     go.textContent = owned ? 'Go home ▸' : cost === 0 ? 'Claim the deed ▸' : d.afk >= cost ? `Buy · ${cost.toLocaleString()} AFK` : `Need ${(cost - d.afk).toLocaleString()} more AFK`;
     go.disabled = !owned && d.afk < cost;
     go.addEventListener('click', () => {
-      if (!owned) { const r = buyDeed(e.id); if (!r.ok) { toast(`You need ${r.need} more AFK — run Truth Ave to earn it.`); return; } toast(r.reason === 'free' ? `${e.estate} is yours. Welcome home.` : `Bought ${e.estate} for ${r.cost} AFK.`); }
+      if (!owned) { const r = buyDeed(e.id); if (!r.ok) { toast(`You need ${r.need} more AFK — run Truth Ave or a Ledger city to earn it.`); return; } toast(r.reason === 'free' ? `${e.estate} is yours. Welcome home.` : `Bought ${e.estate} for ${r.cost} AFK.`); }
       enterEstate(e.id, true);
     });
     row.append(go); box.append(el);

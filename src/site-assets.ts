@@ -4,7 +4,7 @@ export const SITE_REDIRECTS: Record<string,string> = {
   '/truth-ave':'/casino-floor/truth-ave.html','/truth-ave/':'/casino-floor/truth-ave.html','/casino-floor/truth-ave':'/casino-floor/truth-ave.html',
   '/truthave':'/casino-floor/truthave.html','/truthave/':'/casino-floor/truthave.html','/play/truth-ave':'/casino-floor/truth-ave.html',
   '/killa-city':'/casino-floor/killa-city.html','/killa-city/':'/casino-floor/killa-city.html','/casino-floor/killa-city':'/casino-floor/killa-city.html',
-  // Truth Ave: St. Louis — the same game on the St. Louis city profile
+  // The River Ledger (St. Louis) — Truth Ave's engine on the St. Louis city profile (Truth Ave itself is Kansas City only)
   '/st-louis':'/casino-floor/truth-ave.html?city=stl','/st-louis/':'/casino-floor/truth-ave.html?city=stl','/stl':'/casino-floor/truth-ave.html?city=stl','/casino-floor/st-louis':'/casino-floor/truth-ave.html?city=stl','/play/st-louis':'/casino-floor/truth-ave.html?city=stl',
   '/columbia':'/casino-floor/truth-ave.html?city=como','/columbia/':'/casino-floor/truth-ave.html?city=como','/como':'/casino-floor/truth-ave.html?city=como',
   '/manual':'/casino-floor/manual.html','/help':'/casino-floor/manual.html','/how-to-play':'/casino-floor/manual.html','/estates':'/casino-floor/estates.html','/dive':'/casino-floor/ozark-dive.html','/ozark-deep':'/casino-floor/ozark-dive.html','/ozarks':'/casino-floor/ozark-dive.html','/diving':'/casino-floor/ozark-dive.html','/estate':'/casino-floor/estates.html','/fly':'/casino-floor/estates.html','/jet':'/casino-floor/estates.html','/i70':'/casino-floor/i70.html','/i-70':'/casino-floor/i70.html','/i70/':'/casino-floor/i70.html','/casino-floor/i70':'/casino-floor/i70.html',

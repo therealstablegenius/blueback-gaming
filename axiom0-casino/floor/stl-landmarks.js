@@ -1,5 +1,5 @@
 /**
- * Truth Ave: St. Louis — set pieces. Built before the city streams in, so OpenStreetMap buildings and the
+ * The River Ledger (St. Louis) — set pieces. Built before the city streams in, so OpenStreetMap buildings and the
  * offline block grid leave their ground clear (atlas._box registers colliders + keep-clear rects).
  *  - Gateway Arch: the real weighted-catenary centroid curve (NPS: y = 693.8597 − 68.7672·cosh(0.0100333·x) ft),
  *    equilateral-triangle section tapering 16.5 m → 5.2 m, stainless steel, legs solid. It ignores scene fog and

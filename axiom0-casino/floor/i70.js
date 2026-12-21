@@ -11,7 +11,7 @@ import * as THREE from './three.module.js';
 import { EXITS, STOPS, RIVERS, BILLBOARDS, I70_LENGTH_MI, gpsAtMile } from './i70-exits.js';
 import { archGeometry } from './stl-landmarks.js';
 import { renderLive, regionForMile } from './live-feeds.js';
-import { GATEWAYS, CITY_ORDER, tripDir, pendingDeparture, arriveCity } from './truth-ave-travel.js';
+import { GATEWAYS, CITY_ORDER, CITY_GAME, tripDir, pendingDeparture, arriveCity } from './truth-ave-travel.js';
 import { createCopilot } from './ez-copilot.js';
 import { createJukebox, pickFor, placeForMile } from './bb-music.js';
 let jukebox = null;
@@ -366,7 +366,7 @@ function openStop(t) {
     if (st.leg === 'out') btn(`★ ${M.goalBtn}`, () => arrive(goal), 'gold');
     else btn(`★ ${M.backBtn}`, () => finish(true), 'gold');
   }
-  if (t.city && !(M.travel && M.travel.to === t.city && t.exit === M.goal)) btn(`Exit into Truth Ave: ${GATEWAYS[t.city].name} ▸`, () => arriveCity(t.city, rideOut()));
+  if (t.city && !(M.travel && M.travel.to === t.city && t.exit === M.goal)) btn(`Exit into ${CITY_GAME[t.city]}: ${GATEWAYS[t.city].name} ▸`, () => arriveCity(t.city, rideOut()));
   btn('Back on I-70 ▸', () => { st.phase = 'drive'; $('i70-stop').hidden = true; st.r = LANE_OUT; }, 'primary');
   $('i70-stop').hidden = false;
 }

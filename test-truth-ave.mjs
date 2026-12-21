@@ -780,3 +780,14 @@ test('Ozark Deep: decompression model, the cave, the town, wildlife, wiring and 
  const { execFileSync } = await import('node:child_process'); assert.match(execFileSync('node', ['diving/test/verify-pack.mjs']).toString(), /PACK VERIFIED/);
  for (const f of ['photo-dive-surface.js', 'photo-dive-town.js', 'photo-dive-cave.js', 'photo-dive-chamber.js']) { assert.ok(build.includes(`'${f}'`), f); assert.match(fs.readFileSync('axiom0-casino/floor/' + f, 'utf8').slice(0, 400), /export default 'data:image\/webp;base64,/); }
 });
+
+test('Truth Ave is Kansas City only: St. Louis, Columbia and Jefferson City are the Ledger games', async () => {
+ const fs = await import('node:fs');
+ const C = fs.readFileSync('axiom0-casino/floor/truth-ave-city.js', 'utf8');
+ for (const t of ["'ST. LOUIS: THE RIVER LEDGER'", "'COLUMBIA: THE ASH LEDGER'", "'JEFFERSON CITY: THE WALLS LEDGER'", "'KANSAS CITY: TRUTH AVE RELAY'"]) assert.ok(C.includes(t), t);
+ assert.equal((C.match(/\[\/TRUTH AVE\/g, 'THE (RIVER|ASH|WALLS) LEDGER'\]/g) || []).length, 3, 'every other city rewrites the name on screen');
+ const T = await floor('truth-ave-travel.js'); assert.deepEqual(T.CITY_GAME, { kc: 'Truth Ave', stl: 'The River Ledger', como: 'The Ash Ledger', jc: 'The Walls Ledger' });
+ const hall = fs.readFileSync('axiom0-casino/floor/index.html', 'utf8');
+ assert.doesNotMatch(hall, /TRUTH AVE: (ST\. LOUIS|COLUMBIA|JEFFERSON CITY)/); for (const n of ['THE RIVER LEDGER', 'THE ASH LEDGER', 'THE WALLS LEDGER']) assert.ok(hall.includes(n), n);
+ assert.match(fs.readFileSync('axiom0-casino/floor/i70.js', 'utf8'), /Exit into \$\{CITY_GAME\[t\.city\]\}/);
+});
