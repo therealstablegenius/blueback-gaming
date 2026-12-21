@@ -1,0 +1,70 @@
+{
+  "assets": [
+    {
+      "file": "assets/stallion-black-hero.webp",
+      "format": "webp",
+      "height": 1152,
+      "id": "stallion-black-hero",
+      "sha256": "0eb7b2eddb39a946489280bdca8e1824e96e4542c420cb6d82a29029e72c7652",
+      "subject": "Black stallion, full-body side profile, player estate at golden hour",
+      "use": [
+        "horse-selection",
+        "estate-hero",
+        "chase-player-mount-reference"
+      ],
+      "width": 2048,
+      "embedded": "assets/stallion-black-hero.js"
+    },
+    {
+      "file": "assets/clydesdale-pair-stable.webp",
+      "format": "webp",
+      "height": 1152,
+      "id": "clydesdale-pair-stable",
+      "sha256": "be50c3114122a4775b87cda5355b7463a2505c3b2f3cb321a8a4b6e9eafc8032",
+      "subject": "Pair of bay Clydesdales with white feathering in front of luxury wooden stable",
+      "use": [
+        "stable-scene",
+        "draft-horse-selection",
+        "estate-work-reference"
+      ],
+      "width": 2048,
+      "embedded": "assets/clydesdale-pair-stable.js"
+    },
+    {
+      "file": "assets/player-estate-stable-livestock.webp",
+      "format": "webp",
+      "height": 1152,
+      "id": "player-estate-stable-livestock",
+      "sha256": "9ff013bd9fedcfa8f251a50fd2b21cb51ce8f0323e7cc71566f7c10f938b33ac",
+      "subject": "Player estate: stone/wood stable, pastures, Black Angus cattle, goats, chickens, pond, Ozark hills",
+      "use": [
+        "estate-overview",
+        "map-node-art",
+        "loading-screen"
+      ],
+      "width": 2048,
+      "embedded": "assets/player-estate-stable-livestock.js"
+    },
+    {
+      "file": "assets/missouri-horseback-police-chase.webp",
+      "format": "webp",
+      "height": 1152,
+      "id": "missouri-horseback-police-chase",
+      "sha256": "cd3f43bd222868b6c8d67ca0f804e54714dc08b2085265bb052c3c6d3dd58a11",
+      "subject": "Missouri State Highway Patrol mounted chase after a rider on a black stallion, Missouri River town / Hermann bluffs",
+      "use": [
+        "chase-mode-key-art",
+        "mission-screen",
+        "loading-screen"
+      ],
+      "width": 2048,
+      "embedded": "assets/missouri-horseback-police-chase.js"
+    }
+  ],
+  "created": "2026-12-20",
+  "notes": "Photorealistic concept/reference assets (2048x1152 WebP). Use as in-game scene art, selection screens, loading screens, and 3D model reference. Not yet rigged 3D models.",
+  "owner": "Howard Rice Media / Blueback Gaming",
+  "pack": "blueback-gaming-horses-estates",
+  "status": "concept-assets-ready-for-integration",
+  "version": "0.1.0"
+}
