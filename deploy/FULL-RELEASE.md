@@ -59,3 +59,9 @@ Room introductions use local prompts. Configuring OLLAMA_MODEL enables a constra
 The original test expected a 100-credit net loss within 400 random spins. A failing demo run recorded 800 wagered and 1,220 won, so the cap correctly never triggered. This could falsely block a release.
 
 The test now sets up the isolated in-memory guard row at 98 and 99 credits of net loss. It verifies a two-credit spin is accepted at the boundary, checks accounting against the actual award, then verifies HTTP status 409 and unchanged guard counters when a spin would exceed the cap. This covers the server guard, not long-run payout behavior. No production code, limits, odds or player records changed.
+
+## December 20, 2026 — narrow hallway tap targets
+
+At 320 × 640 the ambience picker wrapped to 102 CSS pixels. Its Ez picks button intercepted the center of Pinnacle Chess and the picker intercepted I-70. At 568 × 320 the picker also overlapped the upper doors. The mobile layout now keeps the buttons on one row, lets the collection selector shrink and reserves 320 pixels of corridor height. In local Chromium the picker measured 48 pixels high with clearance at both sizes.
+
+Run the existing audio check after building. It now checks all ten hallway entrances with Playwright trial taps at 320 × 640, 568 × 320 and 390 × 844. These check hit targets without entering games. Physical phone playback and external TV streams remain separate checks.

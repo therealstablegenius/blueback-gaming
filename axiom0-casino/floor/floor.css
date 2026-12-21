@@ -1149,7 +1149,11 @@ body[data-room="tv"][data-view="room"] .tv-guide {
 .hall-scene-name { margin-left: auto; font: italic 13px Georgia, serif; color: #ffe7b8; text-shadow: 0 1px 6px #000; background: rgba(10,6,4,.45); padding: 4px 10px; border-radius: 999px; }
 .hallway .corridor .hallway-crosshair { z-index: 5; }
 @media (max-width: 760px) {
-  .hallway .corridor#corridor { aspect-ratio: 4 / 5; max-height: 70vh; }
+  .hallway .corridor#corridor { aspect-ratio: 4 / 5; min-height: 320px; max-height: 70vh; }
+  /* Let the collection shrink before the picker wraps over Chess and I-70. */
+  .hall-scene-picker { flex-wrap: nowrap; }
+  .hall-scene-picker select { min-width: 0; }
+  .hall-scene-picker button { flex: none; }
   .hall-scene { inset: -4%; background-position: 50% 50%; }
   .hallway .corridor .door-tv, .hallway .corridor .door-royale { width: 24%; height: 52%; bottom: 8%; }
   .hallway .corridor .door-floor, .hallway .corridor .door-studio { width: 17%; height: 34%; bottom: 30%; }

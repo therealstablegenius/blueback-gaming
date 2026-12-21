@@ -79,6 +79,17 @@ def check(browser, origin):
     page.get_by_text("Welcome signal detected", exact=False).wait_for()
     print(page.inner_text("#signal"))
     measure("#host", 500, silence=True)
+    # Returning from audio verification, every hallway entrance must accept taps.
+    page.goto(origin + "/casino-floor/#/hallway", wait_until="domcontentloaded")
+    doors = page.locator(".fp-door")
+    doors.first.wait_for()
+    if doors.count() < 10:
+        raise RuntimeError("Missing hallway entrances")
+    for width, height in [(320, 640), (568, 320), (390, 844)]:
+        page.set_viewport_size({"width": width, "height": height})
+        for door in doors.all():
+            door.tap(trial=True, timeout=4000)
+        print(f"{width}x{height} · {doors.count()} hallway tap targets clear")
     print("PASS · Browser signal only. Check physical speakers separately.")
 
 
