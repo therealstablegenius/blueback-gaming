@@ -44,6 +44,25 @@ function face(c,v){
  c.fillStyle=v==='BAR'?'#fff':v==='DIAMOND'?'#166da0':'#cf0016';c.fillText(label,254,274,436);
  if(v==='TENX7'){c.font='bold 90px Georgia';c.fillStyle='#170b09';c.fillText('10×',378,398)}
 }
+// Original, neutral card stock artwork, separate from the legacy symbol atlas.
+// Correct aspect of the printed marks for the tall card surface.
+function blackjackPrint(c,v){
+ c.fillStyle='#e4dfd1';c.fillRect(0,0,512,512);
+ if(typeof v!=='number')return;
+ const suit='♠♥♦♣'[Math.floor(v/13)],rank='A23456789TJQK'[v%13].replace('T','10');
+ c.fillStyle='♥♦'.includes(suit)?'#a51e30':'#151b21';
+ c.save();c.scale(1.55,1);
+ const corner=()=>{c.font='bold 80px Georgia';c.fillText(rank,47,51);c.font='60px Georgia';c.fillText(suit,47,110)};
+ corner();c.font='184px Georgia';c.fillText(suit,512/3.1,256);
+ c.translate(512/1.55,512);c.rotate(Math.PI);corner();c.restore();
+}
+function roundedCard(w,h){
+ const r=w*.065,x=w/2,y=h/2,s=new T.Shape();
+ s.moveTo(-x+r,-y);s.lineTo(x-r,-y);s.quadraticCurveTo(x,-y,x,-y+r);
+ s.lineTo(x,y-r);s.quadraticCurveTo(x,y,x-r,y);s.lineTo(-x+r,y);
+ s.quadraticCurveTo(-x,y,-x,y-r);s.lineTo(-x,-y+r);s.quadraticCurveTo(-x,-y,-x+r,-y);
+ return s;
+}
 window.mountBlueback=host=>{
  const engine=new AxiomRenderEngine(host),hyper=new AxiomHyperEngine(host,engine);
  const {scene,camera,renderer}=engine;
@@ -55,6 +74,19 @@ window.mountBlueback=host=>{
  const ivory=new T.MeshStandardMaterial({color:0xf9e6bc,roughness:.28});
  const mats=new Map();
  const art=(key,fn)=>{if(!mats.has(key))mats.set(key,new T.MeshBasicMaterial({map:texture(key,fn,cache),toneMapped:false}));return mats.get(key)};
+ const pbrArt=(key,fn,roughness)=>{if(!mats.has(key))mats.set(key,new T.MeshStandardMaterial({map:texture(key,fn,cache),metalness:0,roughness}));return mats.get(key)};
+ const stock=new T.MeshStandardMaterial({color:0xe3ddd0,metalness:0,roughness:.84});
+ // A single reusable painted contact shadow for thin cards; not a shadow map.
+ let contact;
+ function cardContact(){
+  if(!contact)contact=new T.MeshBasicMaterial({map:texture('blackjack-contact-v1',c=>{
+   c.clearRect(0,0,512,512);c.shadowColor='#000b';c.shadowBlur=34;
+   c.fillStyle='#0007';c.beginPath();c.roundRect(65,57,382,398,30);c.fill();
+  },cache),transparent:true,depthWrite:false,opacity:.65,toneMapped:false});
+  return contact;
+ }
+
+
  function mesh(geo,mat,x=0,y=0,z=0,parent=group){const o=new T.Mesh(geo,mat);o.position.set(x,y,z);parent.add(o);return o}
  const box=(w,h,d,mat,x,y,z)=>mesh(new RoundedBoxGeometry(w,h,d,3,Math.min(.055,d/3)),mat,x,y,z);
  let key='',objects=[],spin=null,began=0,raf=0,width=5,height=2,rotor=null,endAngle=0,priorRound=-1;
@@ -115,8 +147,15 @@ window.mountBlueback=host=>{
  }
  function table(game,s,p,selection){
   box(5.4,2.07,.22,metal,0,0,-.32);
-  const felt=art('felt'+game,c=>{const g=c.createRadialGradient(255,215,55,256,256,320);g.addColorStop(0,['roulette','baccarat','craps'].includes(game)?'#852134':'#07624f');g.addColorStop(1,'#060f12');c.fillStyle=g;c.fillRect(0,0,512,512);c.strokeStyle='#ddb56f';c.strokeRect(10,16,492,480)});
-  mesh(new T.PlaneGeometry(5.26,1.98),felt,0,0,-.19);
+  const felt=game==='blackjack'?null:art('felt'+game,c=>{const g=c.createRadialGradient(255,215,55,256,256,320);g.addColorStop(0,['roulette','baccarat','craps'].includes(game)?'#852134':'#07624f');g.addColorStop(1,'#060f12');c.fillStyle=g;c.fillRect(0,0,512,512);c.strokeStyle='#ddb56f';c.strokeRect(10,16,492,480)});
+  const surface=game==='blackjack'?pbrArt('blackjack-felt-v1',c=>{
+   c.fillStyle='#103225';c.fillRect(0,0,512,512);
+   // Small deterministic woven threads; no external texture or baked glare.
+   c.fillStyle='#ffffff0d';for(let a=0;a<512;a+=4)c.fillRect(a,0,1,512);
+   c.fillStyle='#00000012';for(let a=0;a<512;a+=4)c.fillRect(0,a,512,1);
+   c.strokeStyle='#b99e62';c.lineWidth=2;c.strokeRect(10,16,492,480);
+  },.96):felt;
+  mesh(new T.PlaneGeometry(5.26,1.98),surface,0,0,-.19);
   if(game==='roulette')return wheelScene(s?.number);
   const tiles=game==='dominoes',dice=game==='craps';
   const values=dice?s?.dice||[5,3]:tiles?s?.hand||[[6,6],[5,3],[4,1],[2,2],[6,3]]:
@@ -125,6 +164,18 @@ window.mountBlueback=host=>{
   const w=Math.min(dice?1.15:tiles?.71:.88,4.95/values.length),h=dice?w:tiles?w*1.92:w*1.55;
   values.forEach((v,i)=>{
    const x=(i-(values.length-1)/2)*w,sel=selection?.includes(i);
+   if(game==='blackjack'&&typeof v==='number'){
+    const cw=w*.94,shape=roundedCard(cw,h),thickness=cw*.007;
+    const geo=new T.ExtrudeGeometry(shape,{depth:thickness,bevelEnabled:false,curveSegments:5});
+    geo.translate(0,0,-thickness/2);
+    const shadow=mesh(new T.PlaneGeometry(cw*1.21,h*1.21),cardContact(),x+.013,-.014,-.186);
+    shadow.rotation.z=-x*.06;
+    const o=mesh(geo,stock,x,0,-.177);o.rotation.y=.005;o.rotation.z=-x*.06;o.userData.z=-.177;objects.push(o);
+    const print=new T.ShapeGeometry(shape,5),positions=print.attributes.position,uv=print.attributes.uv;
+    for(let j=0;j<positions.count;j++)uv.setXY(j,positions.getX(j)/cw+.5,positions.getY(j)/h+.5);
+    mesh(print,pbrArt('blackjack-print-v1:'+v,c=>blackjackPrint(c,v),.73),0,0,thickness/2+.0005,o);
+    return;
+   }
    const o=box(w*.94,h,dice?.55:.12,sel?metal:ivory,x,sel?.16:0,0);
    o.rotation.y=dice?-.23:.025;o.rotation.z=dice?x*.42:tiles?0:-x*.06;
    o.userData.z=0;objects.push(o);

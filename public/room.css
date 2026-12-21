@@ -41,3 +41,35 @@
 .bingo-cell.free{background:#14213a;color:var(--room-accent);font-size:12px}
 .bingo-cell.win{box-shadow:0 0 0 3px #fff,0 0 14px var(--room-accent)}
 .bingo-card .bingo-cell.free,.bingo-card.trucker .bingo-cell.free.marked,.bingo-card .bingo-cell.free.marked{background:#14213a;color:var(--room-accent);font:700 11px/1.1 Georgia,serif}
+
+/* Blackjack focus composition: the live hand remains the primary surface.
+   The decorative 3D preview is retained, not used as the only card display. */
+.room-page.focused[data-game="blackjack"] #room-main:has(#room-play:not([hidden])) > .stage {
+  width:min(100%,680px);height:clamp(112px,17svh,164px);max-height:none;
+}
+.room-page.focused[data-game="blackjack"] #game-area {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;
+  padding:12px;min-height:0;
+  border:1px solid #a98955;border-radius:18px;
+  background:repeating-linear-gradient(45deg,#ffffff03 0 1px,transparent 1px 4px),radial-gradient(ellipse at 50% 35%,#184d40,#0b2528 80%);
+  box-shadow:inset 0 0 0 3px #090d11,inset 0 0 0 5px #a9895566,inset 0 0 24px #0005,0 12px 28px #0005;
+}
+.room-page.focused[data-game="blackjack"] #game-area > .hand-panel {
+  min-width:0;padding:5px 6px 7px;border:1px solid #c3e7d627;border-radius:9px;
+  background:#071b1924;
+}
+.room-page.focused[data-game="blackjack"] #game-area > .hand-panel:nth-child(3),
+.room-page.focused[data-game="blackjack"] #game-area > .scoreboard {grid-column:1/-1}
+.room-page.focused[data-game="blackjack"] #game-area > .hand-panel:nth-child(3) {
+  border-color:#b5d6c34d;background:#092f2d50;
+}
+.room-page.focused[data-game="blackjack"] #game-area .hand-label {margin:3px 0 5px}
+.room-page.focused[data-game="blackjack"] #game-area .cards {padding:4px 0}
+body.room-page.focused[data-game="blackjack"] #game-controls {
+  position:static;margin-top:8px;padding:8px;gap:8px;
+}
+body.room-page.focused[data-game="blackjack"] #game-controls button {min-height:44px}
+@media(max-width:360px) {
+  .room-page.focused[data-game="blackjack"] #game-area {padding:8px;gap:5px}
+  .room-page.focused[data-game="blackjack"] #game-area > .hand-panel {padding:4px}
+}
