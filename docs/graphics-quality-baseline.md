@@ -397,3 +397,33 @@ or Cloudflare deployment. Mobile baseline Playwright tap initially timed out
 at the light button (canvas intercepted synthetic tap), so the follow-up uses
 actual CDP touch events with visible center hit checks; do not label that
 initial run a candidate failure. Additional paired mobile/full tests pending.
+
+### Phone portrait continuation
+
+Paired actual CDP touch descent and flashlight control passed in both versions
+at 390×844 canvas, DPR 1, reduced-motion preference, same emulated renderer
+and host. Both button centers hit their intended `KeyC` and `KeyF` elements.
+Observed vertical displacement 0.0425/0.0396 m while held (variable simulated
+duration), light toggled, same cave geometry digest and 11,308 vertices.
+Zero captured JS/shader/asset errors and WebGL errors. This is emulation,
+not a physical phone or a latency benchmark. The mobile launch screenshot
+shows GPS, dive computer, and Ezmerelda caption overlapping; **P1 fix before
+claiming polished/accessible mobile HUD**. Controls remained usable in this
+narrow test, not all interactions or accessibility modes.
+
+| Local metric (phone low, before → after) | Result |
+|---|---:|
+| Navigation to game export | 1587 → 1269 ms |
+| Direct render + gl.finish, 5 samples median | 0.8 → 0.8 ms |
+| Render draw calls / submitted triangles | 37/236304 → 37/236304 |
+| Renderer texture handles (not VRAM) | 83 → 71 |
+
+Same limitations as the desktop measurements apply; no FPS or memory
+improvement inferred. [Wall before](graphics-evidence/2026-12-21-ozark-karst/before-phone-low-wall.jpg)
+→ [after](graphics-evidence/2026-12-21-ozark-karst/after-phone-low-wall.jpg);
+[ceiling before](graphics-evidence/2026-12-21-ozark-karst/before-phone-low-ceiling.jpg)
+→ [after](graphics-evidence/2026-12-21-ozark-karst/after-phone-low-ceiling.jpg);
+[surface before](graphics-evidence/2026-12-21-ozark-karst/before-phone-low-surface.jpg)
+→ [after](graphics-evidence/2026-12-21-ozark-karst/after-phone-low-surface.jpg).
+[Raw phone data](graphics-evidence/2026-12-21-ozark-karst/phone-report.json).
+Full tier paired test remains in progress; production hold unchanged.
