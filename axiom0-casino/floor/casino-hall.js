@@ -443,6 +443,75 @@ function buildShell() {
   welcome.position.set(0, 6.6, z1 - .3); welcome.rotation.y = Math.PI; root.add(welcome);
 }
 
+// Shared original casino-floor cabinet prop. Static artwork is a wayfinding
+// display, not a spin, outcome or playable machine. All four props reuse the
+// same geometry/materials and existing scene environment probe.
+function classicCabinetModel() {
+  const model = new THREE.Group();
+  const shell = mat(0x111721, { roughness: .43, metalness: .12 });
+  const trim = mat(0xc7a36b, { roughness: .3, metalness: .82 });
+  const inset = mat(0x15171b, { roughness: .68, metalness: .08 });
+  const ceramic = mat(0xe8d6ae, { roughness: .27, metalness: .06 });
+  const teal = mat(0x31776b, { roughness: .32, metalness: .15 });
+  function part(geometry, material, x = 0, y = 0, z = 0) {
+    const mesh = new THREE.Mesh(geometry, material); mesh.position.set(x, y, z); model.add(mesh); return mesh;
+  }
+  // Cabinet cross-section in depth/height. Beveled solid with an angled
+  // console, tapered display support and recessed toe kick; metres.
+  const shape = new THREE.Shape();
+  shape.moveTo(-.43, .07); shape.lineTo(.31, .07); shape.lineTo(.40, .18);
+  shape.lineTo(.40, 1.01); shape.lineTo(.43, 1.12); shape.lineTo(.25, 1.33);
+  shape.lineTo(.21, 2.30); shape.lineTo(.29, 2.42); shape.lineTo(.25, 2.61);
+  shape.lineTo(-.35, 2.61); shape.lineTo(-.43, 2.48); shape.closePath();
+  const body = new THREE.ExtrudeGeometry(shape, { depth: 1.54, bevelEnabled: true, bevelThickness: .025, bevelSize: .025, bevelSegments: 2, steps: 1 });
+  body.translate(0, 0, -.77); body.rotateY(-Math.PI / 2);
+  part(body, shell);
+  // Plinth and softly beveled metal frame against the enamel shell.
+  part(new THREE.BoxGeometry(1.58, .12, .82), inset, 0, .07, -.01);
+  part(new THREE.BoxGeometry(1.43, 1.08, .095), trim, 0, 1.83, .275);
+  part(new THREE.BoxGeometry(1.35, 1.00, .055), inset, 0, 1.83, .342);
+  const artwork = canvasTex(512, 512, (g, w, h) => {
+    g.fillStyle = '#101b24'; g.fillRect(0, 0, w, h);
+    const title = g.createLinearGradient(0, 0, w, 0);
+    title.addColorStop(0, '#1c353b'); title.addColorStop(.5, '#264c50'); title.addColorStop(1, '#1c353b');
+    g.fillStyle = title; g.fillRect(10, 10, 492, 86);
+    g.strokeStyle = '#bf9c5d'; g.lineWidth = 2; g.strokeRect(13, 13, 486, 80);
+    g.fillStyle = '#f3dfb9'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = 'bold 37px Georgia, serif'; g.fillText('ORACLE CLASSIC', 256, 56);
+    // Three individually shaded ivory sample reels. Never animate or show
+    // an actual outcome in the walk-through.
+    const sample = ['7', 'BAR', '7'];
+    for (let i = 0; i < 3; i++) {
+      const x = 24 + 156 * i, y = 130, rw = 150, rh = 256;
+      g.fillStyle = '#0a1015'; g.fillRect(x - 4, y - 6, rw + 8, rh + 12);
+      const paper = g.createLinearGradient(0, y, 0, y + rh);
+      paper.addColorStop(0, '#7f7562'); paper.addColorStop(.19, '#d7cbb4'); paper.addColorStop(.5, '#fff4de'); paper.addColorStop(.81, '#d5c7aa'); paper.addColorStop(1, '#786d58');
+      g.fillStyle = paper; g.fillRect(x, y, rw, rh);
+      g.save(); g.beginPath(); g.rect(x, y, rw, rh); g.clip();
+      g.fillStyle = '#885e29'; g.font = 'bold 38px Georgia, serif';
+      g.fillText('BAR', x + rw / 2, y + 23); g.fillText('BAR', x + rw / 2, y + rh - 23);
+      g.fillStyle = i === 1 ? '#20352f' : '#9e2430'; g.font = i === 1 ? 'bold 47px system-ui, sans-serif' : 'bold 112px Georgia, serif';
+      g.fillText(sample[i], x + rw / 2, y + rh / 2 + 4);
+      g.restore(); g.strokeStyle = '#bc995c'; g.lineWidth = 3; g.strokeRect(x, y, rw, rh);
+    }
+    g.fillStyle = '#d5b983'; g.font = '600 21px system-ui, sans-serif'; g.fillText('OPEN CABINET', 256, 447);
+    g.fillStyle = '#8b9e9e'; g.font = '16px system-ui, sans-serif'; g.fillText('DISPLAY ONLY · ENTER TO PLAY', 256, 482);
+  });
+  const display = mat(0xffffff, { map: artwork, emissiveMap: artwork, emissive: 0xffffff, emissiveIntensity: .24, roughness: .31, metalness: 0 });
+  part(new THREE.PlaneGeometry(1.29, .94), display, 0, 1.83, .373);
+  // Real geometry on the control shelf, with the same muted finish as
+  // the frame. The controls are props; clicking the cabinet opens the existing game.
+  const deck = part(new THREE.BoxGeometry(1.46, .10, .39), trim, 0, 1.17, .35);
+  deck.rotation.x = -.12;
+  const cap = new THREE.CylinderGeometry(.075, .095, .065, 16);
+  for (let i = 0; i < 4; i++) part(cap, i === 3 ? teal : ceramic, -.42 + i * .28, 1.246, .43);
+  part(new THREE.BoxGeometry(1.23, .55, .055), inset, 0, .59, .423);
+  part(new THREE.BoxGeometry(.48, .055, .035), trim, 0, .77, .465);
+  part(new THREE.BoxGeometry(.38, .046, .035), inset, 0, .77, .486);
+  // A subtle title crown instead of the old emissive rectangular block.
+  part(new THREE.BoxGeometry(1.42, .14, .11), trim, 0, 2.50, .29);
+  return model;
+}
+
 function buildMainFloor() {
   const signs = [['ELI STUDIO', '#c4a8ff', 15], ['TV LOUNGE', '#83baff', -15]];
   signs.forEach(([text, color, x]) => {
@@ -451,10 +520,29 @@ function buildMainFloor() {
   });
   // Oracle Classic cabinets + Howard's center table.
   // Cabinets flank the arch so the runner stays clear.
-  [-9.4, -7.2, 7.2, 9.4].forEach((x, i) => {
-    const cab = box(1.7, 2.6, 0.9, 0x232942, x, 1.3, -8.5);
-    box(1.4, 0.9, 0.1, 0xf7f2e4, x, 1.95, -8.0, i % 3 === 0 ? 0x665522 : 0x222211);
-    box(1.4, 0.28, 0.1, 0xf5821f, x, 2.75, -8.0, 0x7a3c08);
+  const cabinet = classicCabinetModel();
+  const cabinetXs = [-9.4, -7.2, 7.2, 9.4];
+  // Batch the identical parts across all four displays: one submission per
+  // part instead of four, and one shared artwork texture for the whole set.
+  cabinet.updateMatrixWorld(true);
+  for (const part of cabinet.children) {
+    const instances = new THREE.InstancedMesh(part.geometry, part.material, cabinetXs.length);
+    instances.name = 'Oracle Classic cabinet display';
+    for (let i = 0; i < cabinetXs.length; i++) {
+      const matrix = new THREE.Matrix4().makeTranslation(cabinetXs[i], 0, -8.5).multiply(part.matrix);
+      instances.setMatrixAt(i, matrix);
+    }
+    instances.instanceMatrix.needsUpdate = true;
+    instances.computeBoundingSphere();
+    root.add(instances);
+  }
+  const cabinetHitGeometry = new THREE.BoxGeometry(1.7, 2.6, .9);
+  const cabinetHitMaterial = new THREE.MeshBasicMaterial({ visible: false });
+  cabinetXs.forEach((x) => {
+    // Keep the established clickable volume and collision radius independent
+    // of the cosmetic model. This matches the other invisible world hit meshes.
+    const cab = new THREE.Mesh(cabinetHitGeometry, cabinetHitMaterial);
+    cab.position.set(x, 1.3, -8.5); root.add(cab);
     clickable(cab, '/cabinet?mode=classic', 'ORACLE CLASSIC');
     obstacles.push({ x, z: -8.5, r: 1.1 });
   });
