@@ -73,7 +73,8 @@
   <div class="store-panel"><div id="kc-settings-body"></div><button type="button" class="btn" id="kc-settings-close">DONE</button></div>
 </div>
 
-<!-- HUD -->
+<!-- HUD: touch layout composes both groups without changing desktop anchors. -->
+<div id="arena-hud">
 <div id="kc-hud" hidden>
   <div id="kc-leaderboard" class="mono"><div class="gold">TOP RUNNERS (AFROKOIN LEDGER)</div><div id="kc-lb-rows"></div></div>
   <div id="kc-extract" class="mono"><div id="kc-extract-title">TRUTH AVE EXTRACTION LOCKED (0 / 8 ELIMS)</div><div class="kc-bar"><i id="kc-extract-bar"></i></div><div id="kc-boss" hidden>BOSS ACTIVE: HOWARD, KEEPER OF THE LEDGER — <span id="kc-boss-hp">1200</span> HP</div></div>
@@ -86,37 +87,40 @@
 </div>
 
 <!-- shared combat HUD (same look as Truth Ave) -->
+<div id="combat-hud" hidden>
+  <div id="combat-top" class="mono"><span>WAVE <b id="hud-wave">1</b></span><span>ELIMS <b id="hud-kills">0</b></span><span><b id="hud-afk2">0</b> AFK</span><span class="kc-keyboard-hint">[B] ARMORY</span><span class="kc-touch-hint">MORE · SHOP</span></div>
+  <div id="killfeed" class="mono" aria-live="polite"></div>
+  <div id="tac-belt" class="mono"></div>
+  <div id="weapon-panel" class="mono"><div id="wp-name">UNARMED</div><div id="wp-ammo">—</div><div id="wp-atts"></div></div>
+</div>
+</div>
 <div id="center-ui" hidden>
   <div id="reticle"></div>
   <div id="crosshair" aria-hidden="true"><i class="ch-t"></i><i class="ch-b"></i><i class="ch-l"></i><i class="ch-r"></i><i class="ch-dot"></i></div>
   <div id="hitmarker" aria-hidden="true"></div>
   <div id="prompt" hidden></div>
 </div>
-<div id="combat-hud" hidden>
-  <div id="combat-top" class="mono"><span>WAVE <b id="hud-wave">1</b></span><span>ELIMS <b id="hud-kills">0</b></span><span><b id="hud-afk2">0</b> AFK</span><span>[B] ARMORY</span></div>
-  <div id="killfeed" class="mono" aria-live="polite"></div>
-  <div id="tac-belt" class="mono"></div>
-  <div id="weapon-panel" class="mono"><div id="wp-name">UNARMED</div><div id="wp-ammo">—</div><div id="wp-atts"></div></div>
-</div>
 <div id="hurt" aria-hidden="true"></div>
 <div id="dmg-arc" aria-hidden="true"></div>
 <div id="scope" aria-hidden="true" hidden><div class="scope-lens"><i class="scope-h"></i><i class="scope-v"></i></div></div>
-<div id="voice-caption" hidden></div>
-<div id="event-toast" class="mono" hidden></div>
+<div id="arena-messages">
+  <div id="voice-caption" hidden></div>
+  <div id="event-toast" class="mono" hidden></div>
+</div>
 
 <!-- touch -->
-<div id="touch" hidden>
-  <div id="stick" class="stick"><div id="stick-knob"></div></div>
+<div id="touch" role="group" aria-label="Arena touch controls" hidden>
+  <div id="stick" class="stick" role="group" aria-label="Movement joystick"><div id="stick-knob" aria-hidden="true"></div></div>
   <div class="touch-buttons">
     <button type="button" data-t="fire" class="big">FIRE</button>
     <button type="button" data-t="aim">AIM</button>
-    <button type="button" data-t="jump">JUMP</button>
-    <button type="button" data-t="sprint">RUN</button>
-    <button type="button" data-t="crouch">SLIDE</button>
-    <button type="button" data-t="reload">RELOAD</button>
-    <button type="button" data-t="next">GUN</button>
-    <button type="button" data-t="frag">FRAG</button>
-    <button type="button" data-t="more">MORE</button>
+    <button type="button" data-t="jump" class="primary">JUMP</button>
+    <button type="button" data-t="sprint" class="primary">RUN</button>
+    <button type="button" data-t="crouch" class="primary">SLIDE</button>
+    <button type="button" data-t="reload" class="primary">RELOAD</button>
+    <button type="button" data-t="next" class="primary" aria-label="Next weapon">GUN</button>
+    <button type="button" data-t="frag" class="primary">FRAG</button>
+    <button type="button" data-t="more" aria-expanded="false" aria-label="More controls">MORE</button>
     <button type="button" data-t="emp" class="more">EMP</button>
     <button type="button" data-t="stim" class="more">STIM</button>
     <button type="button" data-t="shield" class="more">WALL</button>
@@ -124,7 +128,7 @@
     <button type="button" data-t="blade" class="more">BLADE</button>
     <button type="button" data-t="music" class="more">MUSIC</button>
     <button type="button" data-t="shop" class="more">SHOP</button>
-    <button type="button" data-t="pause" class="more">PAUSE</button>
+    <button type="button" data-t="pause">PAUSE</button>
   </div>
 </div>
 

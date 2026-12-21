@@ -37,3 +37,101 @@
 .shop-btn:hover:not(:disabled) { border-color: #00f0ff; } .shop-btn:disabled { opacity: .45; cursor: default; } .shop-btn .c { color: #fbbf24; font-weight: 700; white-space: nowrap; }
 @media (max-width: 860px) { .kc-shop-grid { grid-template-columns: 1fr; } #kc-leaderboard { display: none; } #kc-extract { top: 84px; } }
 body[data-phase="title"] #center-ui, body[data-phase="over"] #center-ui { display: none; }
+
+/* Arena-only touch presentation. Keep desktop HUD anchors and shared Truth Ave CSS unchanged.
+   One top status grid, one bottom control dock, with an unobstructed central view. */
+.kc-touch-hint { display: none; }
+body.kc-touch {
+  --kc-left: max(8px, env(safe-area-inset-left));
+  --kc-right: max(8px, env(safe-area-inset-right));
+  --kc-top: max(8px, env(safe-area-inset-top));
+  --kc-bottom: calc(48px + env(safe-area-inset-bottom));
+  --kc-stick-size: clamp(120px, 32vw, 140px);
+  --kc-button-size: clamp(44px, 6vh, 54px);
+  --kc-cols: 4;
+  --kc-rows: 3;
+  --kc-dock-height: calc(var(--kc-rows) * var(--kc-button-size) + (var(--kc-rows) - 1) * 6px);
+}
+body.kc-touch .kc-keyboard-hint { display: none; }
+body.kc-touch .kc-touch-hint { display: inline; }
+body.kc-touch #arena-hud {
+  position: fixed; top: var(--kc-top); left: var(--kc-left); right: var(--kc-right);
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas: "top top" "extract extract" "vitals weapon" "belt belt" "banner banner" "feed feed";
+  gap: 5px 8px; align-items: start; pointer-events: none; z-index: 7;
+}
+body.kc-touch #kc-hud:not([hidden]), body.kc-touch #combat-hud:not([hidden]) { display: contents; }
+body.kc-touch :is(#combat-top,#kc-extract,#kc-vitals,#weapon-panel,#tac-belt,#kc-banner,#killfeed) {
+  position: static; inset: auto; transform: none; width: auto; max-width: none; min-width: 0;
+  overflow-wrap: anywhere; margin: 0;
+}
+body.kc-touch #combat-top { grid-area: top; justify-content: center; align-items: center; flex-wrap: wrap; gap: 4px 12px; padding: 6px 8px; font-size: 11px; letter-spacing: 0; white-space: normal; }
+body.kc-touch #kc-extract { grid-area: extract; padding: 6px 8px; font-size: 10px; }
+body.kc-touch #kc-extract-title { letter-spacing: 0; }
+body.kc-touch #kc-boss { font-size: 10px; line-height: 1.3; }
+body.kc-touch #kc-vitals { grid-area: vitals; padding: 7px 9px; background: rgba(15,23,42,.92); }
+body.kc-touch #kc-vitals .vital-row { font-size: 11px; gap: 4px; }
+body.kc-touch .kc-bar { height: 5px; margin: 3px 0 5px; }
+body.kc-touch #kc-net { font-size: 10px; line-height: 1.25; margin-top: 4px; }
+body.kc-touch #weapon-panel { grid-area: weapon; align-self: stretch; padding: 7px 9px; background: rgba(15,23,42,.92); }
+body.kc-touch #wp-name { font-size: 12px; letter-spacing: 0; line-height: 1.3; }
+body.kc-touch #wp-ammo { font-size: 20px; }
+body.kc-touch #wp-atts { font-size: 10px; line-height: 1.2; }
+body.kc-touch #tac-belt { grid-area: belt; justify-content: center; flex-wrap: wrap; gap: 3px 8px; font-size: 10px; }
+body.kc-touch #tac-belt:empty, body.kc-touch #killfeed:empty { display: none; }
+body.kc-touch #tac-belt .tac { padding: 3px 5px; background: rgba(15,23,42,.9); border-radius: 3px; }
+body.kc-touch #kc-banner { grid-area: banner; justify-self: center; padding: 5px 8px; white-space: normal; text-align: center; font-size: 11px; }
+body.kc-touch #killfeed { grid-area: feed; align-items: flex-end; gap: 3px; }
+body.kc-touch .kf-item { padding: 4px 7px; font-size: 10px; }
+body.kc-touch #touch .stick {
+  left: var(--kc-left); bottom: var(--kc-bottom); width: var(--kc-stick-size); height: var(--kc-stick-size);
+  border-color: rgba(245,185,66,.75); background: rgba(7,8,12,.64);
+}
+body.kc-touch #stick-knob { width: 30px; height: 30px; left: calc(50% - 15px); top: calc(50% - 15px); }
+body.kc-touch #touch .touch-buttons {
+  right: var(--kc-right); bottom: var(--kc-bottom); width: min(320px, calc(100% - var(--kc-left) - var(--kc-right) - var(--kc-stick-size) - 8px));
+  display: grid; grid-template-columns: repeat(var(--kc-cols), minmax(0, 1fr)); grid-template-rows: repeat(var(--kc-rows), var(--kc-button-size));
+  gap: 6px; grid-auto-flow: dense; pointer-events: none;
+}
+body.kc-touch #touch .touch-buttons button {
+  height: auto; min-height: 44px; min-width: 0; padding: 2px; font-size: 11px; line-height: 1.05;
+  border-radius: 8px; background: rgba(7,8,12,.86); pointer-events: auto; touch-action: none;
+}
+body.kc-touch #touch .touch-buttons button.big { min-height: 0; background: rgba(115,25,28,.9); font-size: 13px; }
+body.kc-touch #touch .touch-buttons button.on { background: rgba(116,78,24,.94); color: #fff2ca; }
+body.kc-touch #touch .touch-buttons button:focus-visible { outline: 3px solid #00f0ff; outline-offset: 1px; }
+body.kc-touch #touch .touch-buttons [data-t="pause"] { grid-row: var(--kc-rows); grid-column: -3 / -2; }
+body.kc-touch #touch .touch-buttons [data-t="more"] { grid-row: var(--kc-rows); grid-column: -2 / -1; }
+body.kc-touch #touch.more-open .touch-buttons button.primary { display: none; }
+body.kc-touch #arena-messages {
+  position: fixed; left: var(--kc-left); right: var(--kc-right); bottom: calc(var(--kc-bottom) + var(--kc-dock-height) + 8px);
+  z-index: 40; pointer-events: none; display: flex; flex-direction: column; align-items: center; gap: 4px;
+}
+body.kc-touch #arena-messages :is(#voice-caption,#event-toast) { position: static; inset: auto; transform: none; max-width: 100%; overflow-wrap: anywhere; padding: 6px 10px; }
+body.kc-touch #event-toast { font-size: 11px; }
+body.kc-touch .bb-kcsky { bottom: max(5px, env(safe-area-inset-bottom)) !important; width: max-content; box-sizing: border-box; max-width: calc(100% - var(--kc-left) - var(--kc-right)); white-space: normal !important; text-align: center; font-size: 10px !important; }
+body.kc-touch .kc-screen { justify-content: safe center; padding: var(--kc-top) var(--kc-right) var(--kc-bottom) var(--kc-left); touch-action: pan-y; }
+body.kc-touch .kc-screen > * { flex-shrink: 0; }
+body.kc-touch .store-panel { touch-action: pan-y; }
+@media (max-width: 360px) {
+  body.kc-touch { --kc-cols: 3; --kc-rows: 4; --kc-button-size: 44px; }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  body.kc-touch { --kc-stick-size: 120px; --kc-button-size: 44px; }
+  body.kc-touch #arena-hud {
+    grid-template-columns: minmax(115px, 1fr) minmax(0, 1.1fr) minmax(0, 1.1fr) minmax(115px, 1fr);
+    grid-template-areas: "vitals top top weapon" "vitals extract extract weapon" "belt belt banner banner" "feed feed feed feed";
+    gap: 4px 6px;
+  }
+  body.kc-touch #kc-vitals, body.kc-touch #weapon-panel { padding: 5px 7px; }
+}
+@media (min-width: 861px) {
+  body.kc-touch #arena-hud {
+    grid-template-columns: minmax(170px, 1fr) minmax(0, 1.1fr) minmax(0, 1.1fr) minmax(170px, 1fr);
+    grid-template-areas: "leader top top weapon" "leader extract extract weapon" "vitals belt banner weapon" "feed feed feed feed";
+  }
+  body.kc-touch #kc-leaderboard { grid-area: leader; position: static; width: auto; padding: 7px 9px; overflow-wrap: anywhere; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kc-screen .btn:hover:not(:disabled) { transform: none; }
+}

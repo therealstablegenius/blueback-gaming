@@ -654,6 +654,7 @@ document.addEventListener('pointerlockchange', () => { if (!document.pointerLock
 
 /* touch: left stick moves, right half looks, buttons */
 const touch = { active: matchMedia('(pointer: coarse)').matches, fx: 0, fz: 0, sprint: false, stickId: null, lookId: null, lx: 0, ly: 0 };
+document.body.classList.toggle('kc-touch', touch.active);
 if (touch.active) {
   const stick = $('stick'), knob = $('stick-knob');
   stick.addEventListener('touchstart', (e) => { touch.stickId = e.changedTouches[0].identifier; e.preventDefault(); }, { passive: false });
@@ -676,7 +677,11 @@ if (touch.active) {
       if (t === 'fire') { state.firing = true; state.fireEdge = true; } else if (t === 'aim') { armory.adsHeld = !armory.adsHeld; b.classList.toggle('on', armory.adsHeld); } else if (t === 'jump') jumpEdge = true;
       else if (t === 'sprint') { touch.sprint = !touch.sprint; b.classList.toggle('on', touch.sprint); } else if (t === 'crouch') keys.KeyC = true; else if (t === 'reload') armory.reload();
       else if (t === 'frag') { if (tactical.startCook()) state.cooking = true; else useTactical('frag_grenade'); } else if (t === 'next') cycleWeapon(1);
-      else if (t === 'more') { $('touch').classList.toggle('more-open'); b.classList.toggle('on'); }
+      else if (t === 'more') {
+        const open = $('touch').classList.toggle('more-open');
+        b.classList.toggle('on', open); b.setAttribute('aria-expanded', String(open));
+        b.textContent = open ? 'LESS' : 'MORE'; b.setAttribute('aria-label', open ? 'Primary controls' : 'More controls');
+      }
       else if (t === 'emp') useTactical('emp_pulse'); else if (t === 'stim') useTactical('stim_injector'); else if (t === 'shield') useTactical('deploy_shield'); else if (t === 'dart') useTactical('recon_dart');
       else if (t === 'blade') equip('tactical_blade'); else if (t === 'music') toggleMusic(); else if (t === 'shop') openShop(); else if (t === 'pause') pause();
     }, { passive: false });
@@ -722,6 +727,7 @@ $('kc-settings-close').addEventListener('click', closeSettings);
 
 /* ---------- main loop ---------- */
 const clock = new THREE.Clock();
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const kcSky = createKCSky(THREE, { scene, camera, selfTick: true, mode: 'weather' }); // Killa City stays a night arena; KC's real rain and snow fall in it
 window.__kcSky = kcSky;
 function frame() {
@@ -730,7 +736,7 @@ function frame() {
   if (gamepad.poll(dt) && !running()) padMenus();
   if (state.toastT > 0 && (state.toastT -= dt) <= 0) $('event-toast').hidden = true;
   if (state.bannerT > 0 && (state.bannerT -= dt) <= 0) $('kc-banner').hidden = true;
-  if (state.phase !== 'playing' || state.paused) { if (state.phase === 'title') { yaw += dt * 0.05; camera.position.set(Math.sin(yaw) * 40, 14, Math.cos(yaw) * 40); camera.lookAt(0, 3, -10); } draw(); return; }
+  if (state.phase !== 'playing' || state.paused) { if (state.phase === 'title') { if (!reducedMotion.matches) yaw += dt * 0.05; camera.position.set(Math.sin(yaw) * 40, 14, Math.cos(yaw) * 40); camera.lookAt(0, 3, -10); } draw(); return; }
   state.runTime += dt;
   core.yaw = yaw; core.pitch = pitch;
   const forward = (keys.KeyW || keys.ArrowUp ? 1 : 0) - (keys.KeyS || keys.ArrowDown ? 1 : 0) + touch.fz + pad.y, right = (keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0) + touch.fx + pad.x;
