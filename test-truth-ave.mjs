@@ -703,3 +703,47 @@ test('Ezmerelda co-pilot, music by place, horse-chase soundtrack and sounds', as
  for (const f of ['bb-music.js', 'ez-copilot.js', 'bb-sfx.js']) assert.doesNotMatch(fs.readFileSync('axiom0-casino/floor/' + f, 'utf8'), /createElement\('style'\)|style="/, f + ' CSP-clean');
  assert.ok(fs.readFileSync('axiom0-casino/floor/manual.html', 'utf8').includes('Music by place'));
 });
+
+test('farm life: twice-daily checks, the field, member alerts; Air Patrol; the Ledger Run', async () => {
+ const fs = await import('node:fs');
+ const F = await floor('estate-farm.js');
+ // Missouri time: 9am CST = 15:00Z (am), 3pm CST = 21:00Z (pm)
+ const am = Date.parse('2026-12-20T15:00:00Z'), pm = Date.parse('2026-12-20T21:00:00Z'), nextAm = Date.parse('2026-12-21T15:00:00Z'), later = Date.parse('2026-12-23T15:00:00Z');
+ assert.equal(F.farmHalf(am).key, '2026-12-20-am'); assert.equal(F.farmHalf(pm).half, 'pm'); assert.equal(F.halvesBetween('2026-12-20-am', '2026-12-21-pm'), 3);
+ const s = { afk: 100 };
+ let r = F.doCheck(s, 'kc', 'horses', am); assert.ok(!r.complete); assert.deepEqual(r.missing, ['chickens', 'sheep']);
+ F.doCheck(s, 'kc', 'chickens', am); r = F.doCheck(s, 'kc', 'sheep', am); assert.ok(r.complete); assert.equal(r.reward, 15); assert.equal(s.afk, 115);
+ assert.ok(F.doCheck(s, 'kc', 'sheep', am).already, 'one reward per check');
+ assert.equal(F.farmOf(s, 'kc', pm).done.horses, undefined, 'evening is a new check');
+ const c0 = F.farmOf(s, 'kc', pm).content; F.farmOf(s, 'kc', later); assert.ok(s.farm.kc.content < c0 && s.farm.kc.content >= 20, 'missed checks make them hungry, never below 20');
+ assert.ok(F.eggsFor(100, 0.5) > F.eggsFor(20, 0.5));
+ // the field: plow, plant, grow 6 h, harvest pays
+ const n = F.FIELD.cols * F.FIELD.rows, t0 = am;
+ for (let i = 0; i < n; i++) F.workCell(s, 'kc', i, t0); assert.equal(s.farm.kc.field.stage, 'plowed');
+ for (let i = 0; i < n; i++) F.workCell(s, 'kc', i, t0); assert.equal(s.farm.kc.field.stage, 'planted');
+ assert.equal(F.workCell(s, 'kc', 0, t0 + 3600e3).worked, false, 'nothing to do while it grows');
+ assert.equal(F.farmOf(s, 'kc', t0 + F.GROW_MS + 1).field.stage, 'ready');
+ const before = s.afk; let last; for (let i = 0; i < n; i++) last = F.workCell(s, 'kc', i, t0 + F.GROW_MS + 2); assert.equal(last.pay, n * F.CELL_PAY); assert.equal(s.afk, before + n * F.CELL_PAY); assert.equal(s.farm.kc.field.stage, 'fallow');
+ assert.equal(F.cellAt(-419, -59), 0); assert.equal(F.cellAt(0, 0), -1);
+ // alerts
+ const al = F.farmAlerts({ farm: {} }, ['kc'], { kc: 'BLUFF HOUSE' }, nextAm); assert.equal(al[0].kind, 'check'); assert.match(al[0].text, /Morning check at BLUFF HOUSE/);
+ // Air Patrol: busted when it sits on you, lost when you go low
+ const A = await floor('air-patrol.js');
+ const mk = (x, y, z) => ({ pos: { x, y, z, clone() { return mk(this.x, this.y, this.z).pos; } }, vel: { x: 0, y: 0, z: -60 }, heading: 0, gs: 60, ac: { vcruise: 80 } });
+ assert.ok(A.patrolSpeed(80) * 1.94384 >= 245);
+ // (kinematics are exercised in the browser check; here the rule constants)
+ assert.deepEqual([A.AIR_PATROL.intercept, A.AIR_PATROL.holdS, A.AIR_PATROL.lowS], [300, 10, 15]); void mk;
+ // story
+ const S = await floor('estate-story.js');
+ assert.deepEqual(S.LEDGER_RUN.map((l) => l.from + '>' + l.to), ['kc>como', 'como>jc', 'jc>stl']);
+ const sv = { afk: 0 }; assert.equal(S.finishLeg(sv, false).pay, 200); assert.equal(S.finishLeg(sv, true).pay, 100); const fin = S.finishLeg(sv, false); assert.equal(fin.pay, 700); assert.ok(fin.done); assert.equal(S.runOf(sv).leg, 0);
+ // wiring, build, CSP, manual
+ const E = fs.readFileSync('axiom0-casino/floor/estates.js', 'utf8');
+ for (const k of ['startTractor(b)', 'doCheck(s, b.e.id, \'horses\')', 'airChaseFrame(dt)', 'storyArrive(where)', 'duckFor(text)', 'beatFrame(dt)']) assert.ok(E.includes(k), k);
+ assert.doesNotMatch(fs.readFileSync('axiom0-casino/floor/estate-farm.js', 'utf8'), /^import/m, 'farm logic loads without 3D (hallway alerts)');
+ const build = fs.readFileSync('deploy/build-casino.mjs', 'utf8'); for (const f of ['estate-farm.js', 'estate-farm-world.js', 'air-patrol.js', 'estate-story.js', 'bb-notify.js', 'bb-notify.css']) assert.ok(build.includes(`'${f}'`), f);
+ for (const f of ['bb-notify.js', 'estate-farm-world.js', 'air-patrol.js']) assert.doesNotMatch(fs.readFileSync('axiom0-casino/floor/' + f, 'utf8'), /createElement\('style'\)|style="/, f + ' CSP-clean');
+ assert.match(fs.readFileSync('axiom0-casino/floor/index.html', 'utf8'), /bb-notify\.js/);
+ assert.match(fs.readFileSync('public/sw.js', 'utf8'), /notificationclick/);
+ const man = fs.readFileSync('axiom0-casino/floor/manual.html', 'utf8'); for (const k of ['Farm life', 'Missouri Air Patrol', 'LEDGER RUN', 'tractor']) assert.ok(man.includes(k), k);
+});

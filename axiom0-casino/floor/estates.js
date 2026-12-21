@@ -10,12 +10,16 @@
  *  ONLINE  the shared sky: other players' jets and walkers with name tags, plus COMMS (text, quick calls,
  *          pins, opt-in proximity voice) — see bb-chat.js.
  */
-import { createJukebox } from './bb-music.js';
+import { createJukebox, pickFor } from './bb-music.js';
+import { farmOf, doCheck, eggsFor, mood, farmHalf, CHECKS, CHECK_ICON, CHECK_LABEL, cellAt, workCell, nextWork, FIELD } from './estate-farm.js';
+import { buildField, buildTractor } from './estate-farm-world.js';
+import { AirPatrol, PATROL_CALLS } from './air-patrol.js';
+import { LEDGER_RUN, runOf, finishLeg } from './estate-story.js';
 import { createCopilot } from './ez-copilot.js';
 import * as THREE from './three.module.js';
 import { ESTATES, ESTATE, runwayOf, deeds, buyDeed, priceOf, DEED_PRICE, CALLSIGN, toLonLat, fmtGPS, MSL0, AIRSPACE_NM } from './estates-data.js';
 import { buildEstate, buildMissouri, buildAircraft } from './estate-world.js';
-import { BREEDS, HORSE_MISSIONS, gait, buildTeam, buildMarker, MountedPatrol, buildHorseBreed } from './estate-horses.js';
+import { BREEDS, HORSE_MISSIONS, gait, buildTeam, buildMarker, MountedPatrol, buildHorseBreed, PatrolBeat, BEAT_ROUTE } from './estate-horses.js';
 import { buildRunner, animateHuman } from './truth-ave-humans.js';
 import { JetCore, KT, FT, AIRCRAFT } from './jet-core.js';
 import { GlassAvionics } from './jet-avionics.js';
@@ -61,6 +65,16 @@ const fallbackTex = missouri.farm.clone(); fallbackTex.repeat.set(10, 10); fallb
 const imagery = new ImageryGround(scene, { enabled: !params.has('noimagery'), terrain, fallback: terrain.enabled ? fallbackTex : null, anisotropy: renderer.capabilities.getMaxAnisotropy() });
 const estates = Object.fromEntries(ESTATES.map((e) => { const b = buildEstate(e, { low: params.get('quality') === 'low' }); scene.add(b.root); b.pad = terrain.addPad(e.x, e.z - 170, 900, 700); terrain.load(e.lon, e.lat, 12); return [e.id, b]; }));
 const ground = (x, z) => terrain.height(x, z);
+/* ---------------- farm life: the field, the tractor, the trough ---------------- */
+for (const b of Object.values(estates)) {
+  b.field = buildField(); b.root.add(b.field);
+  b.tractor = buildTractor(); b.tractor.position.set(-268, 0, 40); b.tractor.rotation.y = -Math.PI / 2; b.root.add(b.tractor);
+  const trough = new THREE.Mesh(new THREE.BoxGeometry(4, 0.8, 1.2), new THREE.MeshStandardMaterial({ color: 0x6b4a2b, roughness: 0.8 })); trough.position.set(62, 0.4, 30); trough.castShadow = true; b.root.add(trough);
+  const water = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.05, 0.9), new THREE.MeshStandardMaterial({ color: 0x3b82c4, roughness: 0.1, metalness: 0.3 })); water.position.set(62, 0.78, 30); b.root.add(water);
+  b.interact.push({ kind: 'tractor', label: 'Drive the tractor', x: -268, z: 40, r: 6 }, { kind: 'trough', label: CHECK_LABEL.horses, x: 62, z: 33, r: 5 });
+}
+const farmSave = (fn) => { let out; patchSave((s) => { out = fn(s); }); return out; };
+function paintField(b) { const f = farmSave((s) => farmOf(s, b.e.id)); b.field.userData.paint(f.field); return f; }
 let terrainDirty = true; terrain.onChange(() => { terrainDirty = true; });
 
 /* ---------------- state ---------------- */
@@ -89,6 +103,7 @@ function walk(dt) {
   f += touchMove.y; r += touchMove.x;
   const run = keys.has('ShiftLeft') || keys.has('ShiftRight'), mag = Math.min(1, Math.hypot(f, r));
   if (st.wagon) { driveWagon(dt, f, r, run); interactions(b); return; }
+  if (st.tractor) { driveTractor(dt, f, r, run); interactions(b); return; }
   const br = me.horse ? BREEDS[me.horse.userData.breed] : null;
   const sp = br ? (run ? br.gallop : br.walk * 1.6) : (run ? 5.5 : 2.4);
   const fx = Math.sin(me.camYaw), fz = Math.cos(me.camYaw), rx = -fz, rz = fx;
@@ -119,7 +134,8 @@ function interactions(b) {
   for (const it of b.interact) { const d = Math.hypot(me.x - (b.e.x + it.x), me.z - (b.e.z + it.z)); if (d < it.r && d < d0) { d0 = d; best = it; } }
   for (const h of st.loose) { const d = Math.hypot(me.x - h.position.x, me.z - h.position.z); if (d < 4 && d < d0) { d0 = d; best = { kind: 'loose', h, label: `Ride ${h.userData.name}` }; } }
   for (const h of st.pets) { const d = Math.hypot(me.x - h.position.x, me.z - h.position.z); if (d < 3 && d < d0 && !me.horse) { d0 = d; best = { kind: 'pet', h, label: `Pet ${h.userData.name}` }; } }
-  if (st.wagon) best = { kind: 'unhitch', label: st.mission ? 'Abandon the hay run' : 'Climb down from the wagon' };
+  if (st.tractor) best = { kind: 'untractor', label: 'Climb down from the tractor' };
+  else if (st.wagon) best = { kind: 'unhitch', label: st.mission ? 'Abandon the hay run' : 'Climb down from the wagon' };
   else if (me.horse) best = { kind: 'dismount', label: `Get down off ${me.horse.userData.name}` };
   near = best; const p = $('es-prompt');
   if (!best) { p.hidden = true; return; }
@@ -139,8 +155,14 @@ function use() {
   if (near.kind === 'unhitch') { endWagon(st.mission ? 'You left the hay wagon at the side of the road.' : 'Climbed down from the wagon.'); if (st.mission) endMission(false, ''); return; }
   if (near.kind === 'stable') { openStable(); return; }
   if (near.kind === 'pet') { toast(`${near.h.userData.name} nuzzles your hand. ❤`); near.h.userData.happy = 2; return; }
-  if (near.kind === 'chickens') { const n = 3 + Math.floor(Math.random() * 6); const v = patchSave((s) => { s.eggs = (s.eggs || 0) + n; }); toast(`You collected ${n} eggs. ${v.eggs} eggs in the basket all told.`); return; }
-  if (near.kind === 'sheep') { toast('Fourteen sheep, all accounted for. The flock looks good.'); return; }
+  if (near.kind === 'chickens') {
+    const r = farmSave((s) => { const n = eggsFor(farmOf(s, b.e.id).content); s.eggs = (s.eggs || 0) + n; return { n, eggs: s.eggs, chk: doCheck(s, b.e.id, 'chickens') }; });
+    toast(`${r.chk.already ? '' : 'Chickens fed. '}You collected ${r.n} eggs — ${r.eggs} in the basket all told.${checkNote(r.chk)}`, 4500); return;
+  }
+  if (near.kind === 'sheep') { const r = farmSave((s) => ({ chk: doCheck(s, b.e.id, 'sheep'), m: mood(farmOf(s, b.e.id).content) })); toast(`Fourteen sheep, all accounted for. ${{ content: 'The flock looks great.', fine: 'The flock looks fine.', hungry: 'They crowd the gate — they\u2019ve been waiting on you.', grumpy: 'Thin and grumpy. They needed you.' }[r.m]}${checkNote(r.chk)}`, 4500); return; }
+  if (near.kind === 'trough') { const r = farmSave((s) => doCheck(s, b.e.id, 'horses')); toast(`${r.already ? 'The trough is full and the hay is down.' : 'Hay in the racks, fresh water in the trough. The horses crowd in.'}${checkNote(r)}`, 4500); return; }
+  if (near.kind === 'tractor') { startTractor(b); return; }
+  if (near.kind === 'untractor') { endTractor(); return; }
   if ((near.kind === 'plane' || near.kind === 'jet') && (me.horse || st.wagon)) { toast('Get down off the horse first.'); return; }
   if (near.kind === 'plane') { pickAircraft(near.plane); openPlan(); return; }
   if (near.kind === 'jet') { openPlan(); return; }
@@ -248,6 +270,9 @@ function openStable() {
     c.innerHTML = `<b>${m.name} · +${m.reward} AFK</b><span>${m.brief}${best[m.id] ? ` Best: ${fmtT(best[m.id])}.` : ''}</span>`;
     c.addEventListener('click', () => { $('es-stable').hidden = true; startMission(m); }); mb.append(c);
   }
+  const run = runOf(loadSave()), lg = LEDGER_RUN[run.leg], sb = document.createElement('button'); sb.type = 'button'; sb.className = 'es-btn es-dest gold';
+  sb.innerHTML = `<b>📒 THE LEDGER RUN · ${run.leg + 1} of ${LEDGER_RUN.length}${run.done ? ' · finished once' : ''}</b><span>${lg.title}. Horseback to the hangar with the Mounted Police behind you, then fly to ${ESTATE[lg.to].estate} with the Missouri Air Patrol on your tail. +200 AFK a leg, +500 at the end.</span>`;
+  sb.addEventListener('click', () => { $('es-stable').hidden = true; startStory(); }); mb.prepend(sb);
   $('es-stable').hidden = false;
 }
 $('es-stable-close').addEventListener('click', () => { $('es-stable').hidden = true; });
@@ -275,6 +300,70 @@ function driveWagon(dt, f, r, run) {
   me.speed = w.v;
 }
 function endWagon(msg) { if (!st.wagon) return; scene.remove(st.wagon.g); const w = st.wagon; st.wagon = null; me.x = w.x + Math.cos(w.yaw) * 2.5; me.z = w.z - Math.sin(w.yaw) * 2.5; if (msg) toast(msg); }
+// ---- farm: twice-daily checks and the tractor ----
+function checkNote(r) {
+  const h = farmHalf();
+  if (r.complete && r.reward) return ` ${h.label[0]}${h.label.slice(1).toLowerCase()} done — the animals are content. +${r.reward} AFK.`;
+  if (r.complete) return ` The ${h.label.toLowerCase()} is already done.`;
+  return ` Still to do for the ${h.label.toLowerCase()}: ${r.missing.map((c) => CHECK_ICON[c]).join(' ')}.`;
+}
+const farmEl = document.createElement('div'); farmEl.id = 'es-farm'; farmEl.className = 'es-farm'; farmEl.hidden = true; document.body.append(farmEl);
+function farmHud() {
+  if (st.mode !== 'estate' || !st.estate || st.visitor) { farmEl.hidden = true; return; }
+  const f = farmSave((s) => farmOf(s, st.estate)), h = farmHalf();
+  farmEl.textContent = `${h.label} · ${CHECKS.map((c) => CHECK_ICON[c] + (f.done[c] ? '✓' : '·')).join(' ')} · animals ${mood(f.content)} · field: ${f.field.stage}${f.field.stage === 'planted' ? ' (growing)' : ''}`;
+  farmEl.hidden = false;
+}
+const TOOL = { plow: 'plow', plant: 'plant', harvest: 'harvest' };
+function startTractor(b) {
+  if (me.horse) dismount();
+  const g = b.tractor, w = new THREE.Vector3(); g.getWorldPosition(w); b.root.remove(g); scene.add(g); g.position.copy(w);
+  const f = paintField(b), job = nextWork(f.field);
+  g.userData.setTool(job ? TOOL[job] : null);
+  st.tractor = { g, b, x: w.x, z: w.z, yaw: -Math.PI / 2, v: 0, job, note: 0 };
+  me.camYaw = st.tractor.yaw; me.mesh.visible = false;
+  toast(job ? `On the tractor with the ${job === 'plow' ? 'plow' : job === 'plant' ? 'seeder' : 'combine header'}. Drive the rows of the field to the west — every strip you cover gets ${job === 'plow' ? 'plowed' : job === 'plant' ? 'planted' : 'harvested'}. W/S drive, A/D steer.` : f.field.stage === 'planted' ? 'The corn is in and growing (six hours). Take her for a spin — the field needs nothing yet.' : 'Nothing to do in the field right now.', 6500);
+}
+function endTractor() {
+  const t = st.tractor; if (!t) return; st.tractor = null; const b = t.b;
+  scene.remove(t.g); t.g.position.set(t.x - b.e.x, 0, t.z - b.e.z); t.g.rotation.y = t.yaw; b.root.add(t.g); t.g.userData.setTool(null);
+  me.x = t.x + Math.cos(t.yaw) * 2.4; me.z = t.z - Math.sin(t.yaw) * 2.4; me.mesh.visible = true; toast('Parked the tractor.');
+}
+function driveTractor(dt, f, r, run) {
+  const t = st.tractor, top = run ? 9 : 6.5;
+  t.v += clamp(f * top - t.v, -6 * dt, 2.5 * dt); if (Math.abs(f) < 0.05) t.v *= Math.pow(0.4, dt);
+  t.yaw -= r * dt * 0.9 * clamp(Math.abs(t.v) / 3, 0, 1) * Math.sign(t.v || 1);
+  t.x += Math.sin(t.yaw) * t.v * dt; t.z += Math.cos(t.yaw) * t.v * dt;
+  const gy = ground(t.x, t.z); t.g.position.set(t.x, gy, t.z); t.g.rotation.y = t.yaw;
+  for (const w of t.g.userData.wheels) w.rotation.x += t.v * dt / 0.8;
+  // the implement on the back works the strip under it
+  if (t.job && Math.abs(t.v) > 0.6) {
+    const ix = t.x - Math.sin(t.yaw) * 3, iz = t.z - Math.cos(t.yaw) * 3, b = t.b, cell = cellAt(ix - b.e.x, iz - b.e.z);
+    if (cell >= 0) {
+      const res = farmSave((s) => workCell(s, b.e.id, cell));
+      if (res.worked) {
+        const fd = paintField(b).field;
+        if (res.finished) {
+          t.job = nextWork(fd); t.g.userData.setTool(t.job ? TOOL[t.job] : null);
+          toast(res.stage === 'plowed' ? 'Field plowed. Swap to the seeder — drive it again to plant.' : res.stage === 'planted' ? 'Corn planted. It grows for six real hours — come back and harvest.' : `Harvest in! The co-op paid +${res.pay} AFK.`, 5500);
+        } else if (st.t - t.note > 4) { t.note = st.t; toast(`${fd.cells.length} of ${FIELD.cols * FIELD.rows} strips ${t.job === 'plow' ? 'plowed' : t.job === 'plant' ? 'planted' : 'harvested'}`, 1500); }
+      }
+    }
+  }
+  me.x = t.x; me.z = t.z; me.speed = Math.abs(t.v); me.yaw = t.yaw;
+  me.camYaw += wrap(t.yaw - me.camYaw) * Math.min(1, dt * 1.5);
+  camera.position.set(t.x - Math.sin(me.camYaw) * 12, gy + 6 + me.camPitch * 6, t.z - Math.cos(me.camYaw) * 12); camera.lookAt(t.x, gy + 2, t.z);
+}
+// the county Mounted Police on their beat around whichever estate you're at
+const beat = new PatrolBeat(scene, (x, z) => ground(x, z), BEAT_ROUTE);
+function beatFrame(dt) {
+  if (!st.estate) return; const b = estates[st.estate];
+  if (!beat.at || beat.at[0] !== b.e.x || beat.at[1] !== b.e.z) beat.place(b.e.x, b.e.z);
+  beat.visible = !patrol.units.length;
+  const near = beat.update(dt, st.t, me.x, me.z);
+  if (near && !patrol.units.length) toast(me.horse && me.speed > 10 ? 'The mounted officer calls out: \u201cEasy on the gallop near the road!\u201d' : 'A mounted officer touches the brim of his hat. \u201cEvening.\u201d', 2600);
+}
+
 // missions
 // Ezmerelda rides along on the chase and puts on the Devil's Rejects soundtrack
 let jukebox = null, ezc = null;
@@ -331,7 +420,8 @@ $('es-mission-quit').addEventListener('click', () => { if (st.wagon) endWagon(nu
 
 /* ---------------- flight ---------------- */
 let jet = null, jetMesh = null, cockpit = null, av = null, atc = null, plan = null, airborne = false;
-const say = radioVoices(() => !st.muteRadio);
+const sayRadio = radioVoices(() => !st.muteRadio);
+const say = (who, text) => { duckFor(text); sayRadio(who, text); };
 const pfdCanvas = () => av && av.pfd;
 function buildCockpit(avx) {
   const g = new THREE.Group(), dark = new THREE.MeshStandardMaterial({ color: 0x15171b, roughness: 0.8 }), trim = new THREE.MeshStandardMaterial({ color: 0x2a2e35, roughness: 0.5, metalness: 0.4 });
@@ -372,6 +462,7 @@ function startFlight(fromId, toId, resume = null) {
   jetMesh.userData.chute.visible = jetMesh.userData.lines.visible = false;
   $('es-hud').hidden = true; $('es-plan').hidden = true; $('es-fly').hidden = false; $('es-menu').hidden = true;
   const cl = $('es-cluster'); cl.textContent = ''; cl.append(av.pfd, av.mfd);
+  musicJukebox(); st.musicAt = null; st.patrolDone = false; airPatrol.stop();
   st.engine?.stop(); sfx.unlock(); const [ek, eo] = ENGINE[type] || ENGINE.sj50; st.engine = sfx.engine(ek, eo); st.lastTd = null;
   setView(st.view);
   if (!resume) toast(to ? `${AC.name} lined up on runway ${rw.ident} at ${from.estate}. Press T to call for your clearance to ${to.estate}, then full throttle (Shift).` : `Lined up on runway ${rw.ident}. Local flight — fly the pattern and land back here.`, 7000);
@@ -427,10 +518,11 @@ function flyFrame(dt) {
     const back = new THREE.Vector3(0, 4.2, 17).applyAxisAngle(new THREE.Vector3(0, 1, 0), -jet.heading + look.yaw);
     const target = jetMesh.position.clone().add(back); camera.position.lerp(target, Math.min(1, dt * 4)); camera.lookAt(jetMesh.position.x, jetMesh.position.y + 1.6, jetMesh.position.z);
   }
+  airChaseFrame(dt); flightMusic();
   // CAPS arm timeout
   if (st.capsArm > 0) st.capsArm -= dt;
   // outcomes
-  if (jet.crashed && !st.ended) { st.ended = true; toast(jet.touchdown?.grade === 'GEAR UP — belly landing' ? 'Gear up! She slid to a stop on her belly. Everyone walks away.' : 'CRASH. Everyone is okay — this time.', 5000); setTimeout(() => fade(() => endFlight(plan.from.id, 'The tow truck brought you home.')), 3500); }
+  if (jet.crashed && !st.ended) { if (st.story) storyFail('The run ended in a field. Try the leg again from the stable.'); st.ended = true; toast(jet.touchdown?.grade === 'GEAR UP — belly landing' ? 'Gear up! She slid to a stop on her belly. Everyone walks away.' : 'CRASH. Everyone is okay — this time.', 5000); setTimeout(() => fade(() => endFlight(plan.from.id, 'The tow truck brought you home.')), 3500); }
   else if (jet.onGround && airborne && jet.gs < 1.2 && !st.ended) landed();
 }
 function flightDirector(dist) {
@@ -449,6 +541,10 @@ function landed() {
   const grade = td ? `${td.grade} · ${Math.round(td.fpm)} fpm at ${Math.round(td.kt)} kt` : '';
   if (jet.caps) { toast(`Down under the canopy. ${grade}`, 5000); setTimeout(() => fade(() => endFlight(nearestEstate().id, 'A crane and a flatbed brought her home.')), 3000); return; }
   if (!where) { toast(`You put her down in a field. ${grade}. A tow is on the way.`, 5000); setTimeout(() => fade(() => endFlight(nearestEstate().id, 'Towed to the nearest strip.')), 3500); return; }
+  if (st.story && st.story.phase === 'air') {
+    if (where.id === st.story.to) { toast(`Down at ${where.estate}. ${grade}`, 4000); setTimeout(() => fade(() => { endFlight(where.id, null, !deeds().owned.includes(where.id)); storyArrive(where); }), 2200); return; }
+    storyFail(`Wrong strip — the run goes to ${ESTATE[st.story.to].estate}. Start the leg again from the stable.`);
+  }
   const owned = deeds().owned.includes(where.id);
   toast(`Welcome to ${where.estate}. ${grade}`, 5000);
   setTimeout(() => {
@@ -462,9 +558,107 @@ function endFlight(id, msg, visitor = false) {
   const b = estates[id]; if (jetMesh) { scene.remove(jetMesh); jetMesh = null; } cockpit = null;
   for (const e of Object.values(estates)) for (const f of e.fleet) f.mesh.visible = true; // every hangar has the whole fleet
   jet = null; atc = null; plan = null; window.speechSynthesis?.cancel(); st.engine?.stop(); st.engine = null;
+  airPatrol.stop(); chaseEl.hidden = true; st.hotFlight = false; if (!st.story) jukebox?.stop();
   $('es-fly').hidden = true; $('es-hud').hidden = false; document.body.classList.remove('cockpit');
   placeAtEstate(id, { x: b.parking.x - 12, z: b.parking.z + 14, yaw: Math.PI });
   st.visitor = visitor; if (msg) toast(msg, 4000); autosave();
+}
+
+/* ---------------- in-flight music (takes turns with ATC) and the Missouri Air Patrol ---------------- */
+function musicJukebox() { if (!jukebox) jukebox = createJukebox(); jukebox.warmUp(); return jukebox; }
+function copilot() { if (!ezc) ezc = createCopilot({ name: () => loadSave().callsign || null }); return ezc; }
+// ATC and the pilot talk over the music: it ducks while a call is on the radio, then comes back up
+function duckFor(text) {
+  if (!jukebox || !jukebox.artist) return;
+  jukebox.volume(8); clearTimeout(duckFor.t);
+  duckFor.t = setTimeout(() => { if (jukebox && jukebox.artist) jukebox.volume(st.mode === 'flight' ? 50 : 60); }, Math.max(2500, text.length * 70));
+}
+function flightMusic() {
+  if (!jukebox || jukebox.off || !airborne || !jet) return;
+  if (st.story && st.story.phase === 'air' && airPatrol.on) return; // the chase keeps its own soundtrack
+  const near = nearestEstate().id;
+  if (near !== st.musicAt) { st.musicAt = near; const a = jukebox.play(pickFor(near), 50); if (a) { copilot(); ezc.dj(a.name); } }
+}
+const airPatrol = new AirPatrol(scene, () => {
+  const m = buildAircraft('mule', { paint: 0x1d3f8f, stripe: 0xf2f2f2 });
+  const strobe = new THREE.Group(); const red = new THREE.Mesh(new THREE.SphereGeometry(0.35, 8, 6), new THREE.MeshBasicMaterial({ color: 0xff2a2a })); red.position.set(-0.6, 3.4, 1); const blue = new THREE.Mesh(new THREE.SphereGeometry(0.35, 8, 6), new THREE.MeshBasicMaterial({ color: 0x3b82f6 })); blue.position.set(0.6, 3.4, 1); strobe.add(red, blue); m.add(strobe); m.userData.strobe = red;
+  const tag = buildMarker('MISSOURI AIR PATROL', 0x60a5fa); tag.children[0].visible = false; tag.scale.setScalar(0.5); m.add(tag);
+  return m;
+});
+const chaseEl = document.createElement('div'); chaseEl.id = 'es-chase'; chaseEl.className = 'es-chase'; chaseEl.hidden = true; document.body.append(chaseEl);
+function patrolCall(kind) { const a = PATROL_CALLS[kind], text = a[Math.floor(Math.random() * a.length)].replace(/\{cs\}/g, 'November seven zero Hotel Romeo'); radioLine('atc', text, 'MO AIR PATROL'); say('atc', text); }
+function radioLine(who, text, fac) { const log = $('es-radio-log'), d = document.createElement('div'); d.className = who; d.textContent = `${fac}: ${text}`; log.prepend(d); while (log.children.length > 6) log.lastChild.remove(); }
+function airChaseFrame(dt) {
+  const wants = st.hotFlight || (st.story && st.story.phase === 'air');
+  if (wants && !airPatrol.on && !st.patrolDone && airborne && jet.agl > 250) {
+    airPatrol.launch(jet); st.rate = 1; patrolCall('launch'); st.patrolCloseT = 0;
+    if (jukebox && !jukebox.off) { const a = jukebox.play('devilsRejects', 55); if (a) { copilot(); ezc.show(true); ezc.say('{n}, Missouri Air Patrol behind us. Get low in the hills or outrun him. I put the chase music on.', {}, 0, true); } }
+    toast('MISSOURI AIR PATROL is on your tail. Shake it: get 5 NM clear, or drop under 500 ft for 15 seconds so their radar loses you in the hills.', 7000);
+  }
+  if (!airPatrol.on) { chaseEl.hidden = true; return; }
+  if (st.rate > 1) st.rate = 1;
+  const r = airPatrol.update(dt, jet, jet.agl);
+  chaseEl.hidden = false; chaseEl.classList.toggle('hot', r.dist < 1200);
+  chaseEl.textContent = `🚨 MO AIR PATROL ${r.dist < 1852 ? Math.round(r.dist) + ' m' : (r.dist / 1852).toFixed(1) + ' NM'} behind${r.hold > 1 ? ` · ON YOUR WING ${Math.ceil(10 - r.hold)}s` : ''}${r.low > 1 ? ` · low in the hills ${Math.floor(r.low)}/15 s` : ''}`;
+  if (r.hold > 3 && st.t - (st.patrolCloseT || -99) > 20) { st.patrolCloseT = st.t; patrolCall('close'); }
+  if (r.state === 'lost') {
+    airPatrol.stop(); st.patrolDone = true; chaseEl.hidden = true; patrolCall('lost'); st.musicAt = null;
+    if (st.story) st.story.shook = true;
+    toast('You shook the Missouri Air Patrol. They\u2019re heading home.', 4500); if (ezc) ezc.say('Clean. Nobody on the radar but us, {n}.', {}, 0, true);
+  } else if (r.state === 'busted' && !st.ended) {
+    airPatrol.stop(); st.patrolDone = true; st.ended = true; chaseEl.hidden = true; patrolCall('busted');
+    toast('The Air Patrol escorted you down. They towed you back home.', 5000);
+    const from = plan.from.id; if (st.story) storyFail('The Air Patrol forced you down. The ledger went back with you — try the leg again.');
+    setTimeout(() => fade(() => endFlight(from, null)), 3500);
+  }
+}
+/* ---------------- THE LEDGER RUN — the story chase across Missouri ---------------- */
+function storyPanel(kicker, title, text, btn, fn) {
+  $('es-story-kicker').textContent = kicker; $('es-story-title').textContent = title; $('es-story-text').textContent = text;
+  $('es-story-go').textContent = btn; $('es-story-go').onclick = () => { $('es-story').hidden = true; fn?.(); }; $('es-story').hidden = false;
+}
+function startStory() {
+  const run = runOf(loadSave()), leg = LEDGER_RUN[run.leg]; if (st.mission) endMission(false, '');
+  musicJukebox(); copilot();
+  fade(() => {
+    if (st.estate !== leg.from) placeAtEstate(leg.from);
+    st.story = { leg: run.leg, phase: 'brief', to: leg.to, hot: run.leg > 0 && !!loadSave().ledgerRun?.hot };
+    storyPanel(`THE LEDGER RUN · ${run.leg + 1} OF ${LEDGER_RUN.length}`, leg.title, leg.intro, 'Ride for the hangar ▸', storyRide);
+  });
+}
+function storyRide() {
+  const s = st.story, b = estates[st.estate], plane = b.fleet.find((f) => f.id === st.aircraft) || b.fleet[0];
+  if (!me.horse) { const h = b.horses.find((x) => x.userData.breed === 'arabian' && !x.userData.away) || b.horses.find((x) => BREEDS[x.userData.breed].role === 'fast' && !x.userData.away); if (h) mount(h, b); }
+  s.phase = 'ride'; s.target = { x: plane.x, z: plane.z + 8 }; s.plane = plane.id;
+  s.marker = buildMarker(`THE HANGAR · ${AIRCRAFT[plane.id].name}`, 0x22c55e); s.marker.position.set(s.target.x, ground(s.target.x, s.target.z), s.target.z); scene.add(s.marker);
+  patrol.spawn(me.x, me.z, me.yaw, 3); if (s.hot) for (const u of patrol.units) { u.userData.x = me.x + (u.userData.x - me.x) * 0.6; u.userData.z = me.z + (u.userData.z - me.z) * 0.6; }
+  chaseMusic();
+  $('es-mission').hidden = false; $('es-mission-name').textContent = 'THE LEDGER RUN';
+  toast(s.hot ? 'They radioed ahead — the Mounted Police are already close. Ride!' : 'Mounted Police coming up the lane. Ride for the hangar!', 5000);
+}
+function storyFrame(dt) {
+  const s = st.story; if (!s || s.phase !== 'ride') return;
+  const d = Math.hypot(s.target.x - me.x, s.target.z - me.z), r = patrol.update(dt, st.t, me.x, me.z, me.speed);
+  $('es-mission-line').textContent = `${Math.round(d)} m to the hangar · police ${Math.round(r.nearest)} m`; $('es-mission').classList.toggle('hot', r.nearest < 60);
+  if (r.caught) { storyFail('The Mounted Police rode you down before you reached the hangar. Catch your breath — and try the leg again.'); fade(() => { if (me.horse) dismount(); placeAtEstate(st.estate); }); return; }
+  if (d < 12) {
+    scene.remove(s.marker); patrol.clear(); $('es-mission').hidden = true; if (me.horse) dismount();
+    s.phase = 'air'; st.patrolDone = false; pickAircraft(s.plane);
+    toast('Into the cockpit — get her in the air! The Air Patrol will be up after you.', 4000);
+    startFlight(st.estate, s.to);
+  }
+}
+function storyFail(msg) {
+  const s = st.story; if (!s) return; if (s.marker) scene.remove(s.marker); patrol.clear(); airPatrol.stop(); $('es-mission').hidden = true; $('es-mission').classList.remove('hot');
+  st.story = null; jukebox?.stop(); ezc?.show(false); toast(msg, 5500);
+}
+function storyArrive(where) {
+  const s = st.story, hot = airPatrol.on || !s.shook; airPatrol.stop(); chaseEl.hidden = true;
+  const res = farmSave((sv) => finishLeg(sv, hot)), leg = LEDGER_RUN[s.leg];
+  st.story = null; jukebox?.stop(); ezc?.show(false);
+  const pay = `+${res.pay} AFK${hot ? ' (they were still on you — half pay, and the riders start close next time)' : ' (clean landing — full pay)'}`;
+  if (res.done) storyPanel('THE LEDGER RUN · COMPLETE', 'Out in the open', `${leg.arrive} ${pay}.`, 'Walk the grounds ▸');
+  else storyPanel(`THE LEDGER RUN · LEG ${s.leg + 1} DONE`, where.estate, `${leg.arrive} ${pay}.`, `Next: ${res.next.title} ▸`, startStory);
 }
 
 /* ---------------- story chapters ---------------- */
@@ -505,6 +699,9 @@ function openPlan() {
     b.innerHTML = `<b>${owned ? '✈' : '🏷'} ${e.estate} · ${e.city}</b><span>${Math.round(nm)} NM · runway ${rw.ident} · ~${Math.round(nm / (AIRCRAFT[st.aircraft].vcruise * KT) * 60 + 8)} min at 1× ${owned ? '' : '· for sale — land and look, buy on arrival'}</span>`;
     b.addEventListener('click', () => startFlight(here, e.id)); box.append(b);
   }
+  const hot = document.createElement('button'); hot.type = 'button'; hot.className = 'es-btn es-dest' + (st.hotFlight ? ' on' : ''); hot.setAttribute('aria-pressed', String(!!st.hotFlight));
+  hot.innerHTML = `<b>🚨 Hot flight ${st.hotFlight ? 'ON' : 'off'}</b><span>The Missouri Air Patrol comes up after you once you're airborne. Shake them low in the hills or outrun them.</span>`;
+  hot.addEventListener('click', () => { st.hotFlight = !st.hotFlight; openPlan(); }); box.append(hot);
   const loc = document.createElement('button'); loc.type = 'button'; loc.className = 'es-btn es-dest'; loc.innerHTML = '<b>↺ Local flight</b><span>Take off, fly around the estate, land back here</span>'; loc.addEventListener('click', () => startFlight(here, null)); box.append(loc);
   $('es-plan').hidden = false;
 }
@@ -540,7 +737,7 @@ $('es-continue').addEventListener('click', () => {
   else enterEstate(last.id, false, last.x !== undefined ? { x: last.x, z: last.z, yaw: last.yaw } : null);
 });
 function enterEstate(id, story, spot) {
-  $('es-menu').hidden = true; $('es-hud').hidden = false; st.mode = 'estate'; placeAtEstate(id, spot);
+  $('es-menu').hidden = true; $('es-hud').hidden = false; st.mode = 'estate'; placeAtEstate(id, spot); paintField(estates[id]);
   const seen = loadSave().chapters || [];
   if (story && !seen.includes(id)) showChapter(ESTATE[id]);
   autosave();
@@ -701,8 +898,8 @@ let last = performance.now();
 function loop(now) {
   requestAnimationFrame(loop);
   const dt = Math.min(0.05, (now - last) / 1000); last = now; st.t += dt;
-  if (st.mode !== 'estate') st.amb?.update({ speed: 0, vol: 0 });
-  if (st.mode === 'estate') { walk(dt); missionFrame(dt); landSounds(dt); }
+  if (st.mode !== 'estate') { st.amb?.update({ speed: 0, vol: 0 }); farmEl.hidden = true; }
+  if (st.mode === 'estate') { walk(dt); missionFrame(dt); storyFrame(dt); beatFrame(dt); landSounds(dt); st.farmT = (st.farmT || 0) - dt; if (st.farmT <= 0) { st.farmT = 1.5; farmHud(); } }
   else if (st.mode === 'flight' && jet && !st.paused) flyFrame(dt);
   else if (st.mode === 'menu') { const e = ESTATE[deeds().owned[0] || 'kc'], a = st.t * 0.05; const py = estates[e.id].pad.h ?? 0; camera.position.set(e.x + Math.sin(a) * 260, py + 90, e.z + Math.cos(a) * 260); camera.lookAt(e.x, py + 10, e.z - 60); }
   // estates near the camera animate and draw
@@ -725,5 +922,5 @@ const at = params.get('at');
 if (at && deeds().owned.includes(at)) enterEstate(at, true);
 addEventListener('pagehide', autosave);
 
-window.Estates = { sfx, get jukebox() { return jukebox; }, get ezc() { return ezc; }, simulateGround(sec) { for (let i = 0; i < sec * 30 && st.mode === 'estate'; i++) { st.t += 1 / 30; walk(1 / 30); missionFrame(1 / 30); } }, keys, startMission, openStable, mount, dismount, setPets, patrol, get mission() { return st.mission; }, terrain, ground, simulate(sec) { for (let i = 0; i < sec * 60 && st.mode === 'flight' && jet && !st.ended; i++) { st.t += 1 / 60; flyFrame(1 / 60); } }, toggleAP: () => toggleAP(), autoland: () => autoland(), ptt: () => ptt(), setView: (v) => setView(v), camera, scene, renderer, st, estates, get jet() { return jet; }, get atc() { return atc; }, get av() { return av; }, startFlight, enterEstate, autosave, me, imagery, deeds, buyDeed, net, comms, toLonLat };
+window.Estates = { airPatrol, startStory, storyArrive: (id) => storyArrive(ESTATE[id]), get story() { return st.story; }, beat, startTractor: () => startTractor(estates[st.estate]), endTractor, paintField, farmHud, sfx, get jukebox() { return jukebox; }, get ezc() { return ezc; }, simulateGround(sec) { for (let i = 0; i < sec * 30 && st.mode === 'estate'; i++) { st.t += 1 / 30; walk(1 / 30); missionFrame(1 / 30); } }, keys, startMission, openStable, mount, dismount, setPets, patrol, get mission() { return st.mission; }, terrain, ground, simulate(sec) { for (let i = 0; i < sec * 60 && st.mode === 'flight' && jet && !st.ended; i++) { st.t += 1 / 60; flyFrame(1 / 60); } }, toggleAP: () => toggleAP(), autoland: () => autoland(), ptt: () => ptt(), setView: (v) => setView(v), camera, scene, renderer, st, estates, get jet() { return jet; }, get atc() { return atc; }, get av() { return av; }, startFlight, enterEstate, autosave, me, imagery, deeds, buyDeed, net, comms, toLonLat };
 void DEED_PRICE; void pfdCanvas;

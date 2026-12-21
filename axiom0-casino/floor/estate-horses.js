@@ -136,6 +136,43 @@ export class MountedPatrol {
   }
 }
 
+/**
+ * The county Mounted Police on their beat: two officers ride a slow loop around the estate grounds
+ * (outside the lawn fence), tip a hat when you pass, and turn back into a chase when you're wanted.
+ * route: [[localX, localZ], ...] around the estate; x0/z0 = the estate's world origin.
+ */
+export class PatrolBeat {
+  constructor(scene, ground, route) { this.scene = scene; this.ground = ground; this.route = route; this.units = []; this.at = null; }
+  place(x0, z0) {
+    this.clear(); this.at = [x0, z0];
+    const L = this.route.length;
+    for (let i = 0; i < 2; i++) {
+      const u = buildMountedOfficer(); u.userData.light.visible = false;
+      Object.assign(u.userData, { leg: (i * Math.floor(L / 2)) % L, f: 0, v: 3.2, x: x0 + this.route[(i * Math.floor(L / 2)) % L][0], z: z0 + this.route[(i * Math.floor(L / 2)) % L][1], yaw: 0, greeted: -99 });
+      this.scene.add(u); this.units.push(u);
+    }
+  }
+  clear() { for (const u of this.units) this.scene.remove(u); this.units.length = 0; this.at = null; }
+  set visible(v) { for (const u of this.units) u.visible = v; }
+  /** Returns the officer within `r` of (px, pz), if any (for a greeting). */
+  update(dt, t, px, pz, r = 12) {
+    if (!this.at) return null; let near = null;
+    for (const u of this.units) {
+      const s = u.userData, [tx, tz] = this.route[(s.leg + 1) % this.route.length], wx = this.at[0] + tx, wz = this.at[1] + tz;
+      const dx = wx - s.x, dz = wz - s.z, d = Math.hypot(dx, dz);
+      if (d < 3) s.leg = (s.leg + 1) % this.route.length;
+      s.yaw += wrap(Math.atan2(dx, dz) - s.yaw) * Math.min(1, dt * 1.5);
+      s.x += Math.sin(s.yaw) * s.v * dt; s.z += Math.cos(s.yaw) * s.v * dt;
+      u.position.set(s.x, this.ground(s.x, s.z), s.z); u.rotation.y = s.yaw;
+      gait(s.horse, t, s.v); animateHuman(s.rider, dt, 0, 0);
+      if (Math.hypot(px - s.x, pz - s.z) < r && t - s.greeted > 60) { s.greeted = t; near = u; }
+    }
+    return near;
+  }
+}
+/** The beat: a loop outside the lawn fence (local metres). */
+export const BEAT_ROUTE = Object.freeze([[-265, 230], [290, 230], [290, 0], [-265, 0]]);
+
 /** A ring checkpoint (sprint) or a finish marker (hay market, river crossing) planted on the real ground. */
 export function buildMarker(label, color = 0xf5b942, ring = false) {
   const g = new THREE.Group();

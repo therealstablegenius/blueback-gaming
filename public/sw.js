@@ -9,3 +9,6 @@ self.addEventListener('fetch',event=>{
   if(event.request.method!=='GET'||url.origin!==self.location.origin||!SHELL.includes(url.pathname))return;
   event.respondWith(fetch(event.request).catch(async()=>await caches.match(event.request)||Response.error()));
 });
+
+// Blueback member alerts (bb-notify.js): tapping one opens the estates
+self.addEventListener('notificationclick',event=>{event.notification.close();const url=(event.notification.data&&event.notification.data.url)||'/estates';event.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(list=>{for(const c of list){if('focus'in c&&c.url.includes(url))return c.focus();}return self.clients.openWindow?self.clients.openWindow(url):undefined;}));});

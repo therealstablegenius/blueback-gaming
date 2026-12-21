@@ -1,0 +1,7 @@
+/* member alerts card (bb-notify.js) */
+.bb-notify { position: fixed; right: 16px; bottom: 16px; z-index: 60; width: min(380px, 92vw); background: linear-gradient(135deg, rgba(36,10,46,.95), rgba(8,11,18,.95)); border: 1px solid rgba(232,121,249,.6); border-radius: 14px; padding: 12px 14px; color: #f5f3ff; font: 500 13px/1.4 system-ui, sans-serif; box-shadow: 0 12px 30px rgba(0,0,0,.5); }
+.bb-notify b { color: #f0abfc; }
+.bb-notify ul { margin: 8px 0; padding-left: 18px; }
+.bb-notify .bbn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.bb-notify .bbn-btn { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.25); color: #fff; border-radius: 8px; padding: 6px 10px; font: 600 12px system-ui; cursor: pointer; text-decoration: none; }
+.bb-notify .bbn-btn.gold { background: #f5b942; color: #1a1206; border-color: #f5b942; }
