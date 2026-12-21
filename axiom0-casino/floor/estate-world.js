@@ -11,7 +11,7 @@ import { CITIES, MISSOURI_RIVER, MISSISSIPPI, I70, LANDMARKS, geo, runwayOf } fr
 import { createProceduralMuscleCar } from './truth-ave-musclecar.js';
 import { buildBike } from './truth-ave-vehicle.js';
 import { pbr } from './kc-kit.js';
-import { STABLE, BREEDS, buildHorseBreed } from './estate-horses.js';
+import { STABLE, BREEDS, buildHorseBreed, gait } from './estate-horses.js';
 import { archGeometry } from './stl-landmarks.js';
 
 const M = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.7, ...o });
@@ -84,17 +84,16 @@ export function animateAnimal(a, dt, t, bounds) {
     const dx = u.tx - a.position.x, dz = u.tz - a.position.z, d = Math.hypot(dx, dz);
     if (d < 0.3) { u.walking = false; u.wait = rnd(2, 7); }
     else { const s = Math.min(d, u.speed * dt); a.position.x += dx / d * s; a.position.z += dz / d * s; a.rotation.y += (Math.atan2(dx, dz) - a.rotation.y) * Math.min(1, dt * 3); }
-    legSwing(u.kind === 'chicken' ? 0.7 : 0.45, u.kind === 'chicken' ? 14 : 6); u.head.rotation.x = 0;
+    if(u.kind === 'horse') gait(a,t,d<.3?0:u.speed); else {legSwing(u.kind === 'chicken' ? 0.7 : 0.45, u.kind === 'chicken' ? 14 : 6); u.head.rotation.x = 0;}
   } else {
-    legSwing(0, 1);
+    if(u.kind === 'horse') gait(a,t,0); else legSwing(0, 1);
     u.head.rotation.x = u.kind === 'chicken' ? Math.max(0, Math.sin(t * 9 + (u.seed || 0))) * 0.9 : 0.6 + Math.sin(t * 0.8 + (u.seed || 0)) * 0.1; // peck / graze
   }
 }
 export function rideHorse(horse, player, dt, t, mv) {
   const u = horse.userData; u.ridden = true;
   const s = mv.speed; horse.position.x += Math.sin(mv.yaw) * s * dt; horse.position.z += Math.cos(mv.yaw) * s * dt; horse.rotation.y = mv.yaw;
-  const f = s > 6 ? 11 : 7; u.legs.forEach((l, i) => { l.rotation.x = s > 0.2 ? Math.sin(t * f + (i % 2 ? Math.PI : 0) + (i > 1 ? Math.PI / 2 : 0)) * 0.55 : 0; });
-  u.head.rotation.x = 0;
+  gait(horse,t,s);
 }
 
 /* ---------------- the jet (exterior): low wing, engine on the spine, V-tail ---------------- */

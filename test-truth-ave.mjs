@@ -1310,3 +1310,35 @@ test('every live game has its own privacy policy, reachable and linked', async (
  for (const [f, s] of Object.entries(links)) { assert.ok(readFileSync(F + f + '.html', 'utf8').includes(`href="/privacy/${s}"`), f); assert.ok(slugs.includes(s), s); }
  for (const s of ['river-ledger', 'ash-ledger', 'walls-ledger', 'werewolf-in-london']) assert.ok(readFileSync(F + 'truth-ave.js', 'utf8').includes(`'${s}'`) && slugs.includes(s), s);
 });
+
+test('Estates equine rigs articulate and seat the existing runner without changing stable roles', async () => {
+ const H=await floor('estate-horses.js'), R=await floor('truth-ave-humans.js');
+ for(const breed of Object.keys(H.BREEDS)){
+  const h=H.buildHorseBreed(breed), s=H.BREEDS[breed].scale;
+  assert.equal(h.scale.x,s);assert.equal(h.userData.legs.length,4);
+  let seenLift=false, seenBend=false;
+  for(let i=0;i<90;i++){
+   const speed=i<5?0:H.BREEDS[breed].gallop*.78;
+   H.gait(h,i/60,speed);h.updateMatrixWorld(true);
+   for(const l of h.userData.legs){
+    const {upper,knee,fetlock,toe,targetY}=l.userData;
+    assert.ok([upper.rotation.x,knee.rotation.x,fetlock.rotation.x].every(Number.isFinite));
+    assert.ok(Math.abs(toe.getWorldPosition(h.position.clone()).y-targetY*s)<.012*s,'planted or recovery contact height');
+    seenLift ||=targetY>.05;seenBend ||=Math.abs(knee.rotation.x)>.5;
+   }
+  }
+  assert.ok(seenLift&&seenBend);
+  H.gait(h,2,0);h.updateMatrixWorld(true);
+  for(const l of h.userData.legs)assert.ok(Math.abs(l.userData.toe.getWorldPosition(h.position.clone()).y)<.012*s);
+  const rider=R.buildRunner('marcus');
+  H.poseMountedRider(rider,h,0);rider.updateMatrixWorld(true);
+  const rig=rider.userData.rig, pelvis=rig.hips.getWorldPosition(h.position.clone());
+  assert.ok(Math.abs(pelvis.y-h.userData.seatY*s)<1e-6);
+  assert.ok(rig.legs.every(l=>l.knee.rotation.x>1 && Math.abs(l.hip.rotation.z)>.5));
+  assert.equal(h.userData.tack.visible,true);H.horseTack(h,false);assert.equal(h.userData.tack.visible,false);
+  H.releaseRiderPose(rider);R.animateHuman(rider,1/60,0);
+  assert.ok(rig.legs.every(l=>l.hip.rotation.z===0&&l.knee.rotation.z===0&&l.ankle.rotation.z===0));
+ }
+ const team=H.buildTeam();assert.equal(team.userData.horses.length,2);for(const h of team.userData.horses)H.gait(h,1,6);
+ const officer=H.buildMountedOfficer();assert.ok(officer.userData.rider.userData.rig.legs[0].knee.rotation.x>1);
+});
