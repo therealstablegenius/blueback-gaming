@@ -1,0 +1,53 @@
+{
+  "pack": "blueback-gaming-diving",
+  "name": "3D Diving Assets — The Sunken Town (390 ft)",
+  "game": "Diving game: descend 390 ft to a sunken Ozarks town, enter the cave, recover the 8 golden ciphers to leave",
+  "generated": "2026-12-20",
+  "style": "photorealistic",
+  "assets": [
+    {
+      "id": "ozarks-lake-surface-descent",
+      "file": "assets/ozarks-lake-surface-descent.webp",
+      "embeddedModule": "assets/ozarks-lake-surface-descent.js",
+      "format": "webp",
+      "width": 2048,
+      "height": 1152,
+      "bytes": 492820,
+      "sha256": "1756f4f5af45e10909868ce359476f5299e4187ae0c1c53acd5af1fabf5b5713",
+      "description": "Key art: dawn on the Ozarks reservoir, dive boat, diver-down flag, buoy line and descent line — the surface world above the town."
+    },
+    {
+      "id": "sunken-town-390ft",
+      "file": "assets/sunken-town-390ft.webp",
+      "embeddedModule": "assets/sunken-town-390ft.js",
+      "format": "webp",
+      "width": 2048,
+      "height": 1152,
+      "bytes": 446040,
+      "sha256": "09d101a732c8d15b2effb3e08f3cce42bcac1e9f7c2dcedf6dcb9dfab8686d59",
+      "description": "The sunken town at 390 ft: church steeple, 1940s main street, water tower, silt and darkness, lit by the diver’s twin beams."
+    },
+    {
+      "id": "cave-mouth-creatures",
+      "file": "assets/cave-mouth-creatures.webp",
+      "embeddedModule": "assets/cave-mouth-creatures.js",
+      "format": "webp",
+      "width": 2048,
+      "height": 1152,
+      "bytes": 548968,
+      "sha256": "bed98142b0f0ca734b8f9db71e26b273d86d4972ecdd6e256f4627348a0dfaaf",
+      "description": "The cave mouth on the lake bottom: blind cavefish and a grotto salamander at the limestone entrance, faint bioluminescence."
+    },
+    {
+      "id": "cipher-chamber-golden",
+      "file": "assets/cipher-chamber-golden.webp",
+      "embeddedModule": "assets/cipher-chamber-golden.js",
+      "format": "webp",
+      "width": 2048,
+      "height": 1152,
+      "bytes": 696474,
+      "sha256": "db4f0ce022320a1c1cf77d42bb54886fc458affaa23bf771931214403a39efc6",
+      "description": "The cipher chamber: eight golden cipher discs in a ring on a stone altar, cavefish circling — find all 8 to leave."
+    }
+  ]
+}
