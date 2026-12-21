@@ -41,8 +41,9 @@ const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(68, 16 / 9
 const hour = (() => { const t = window.__bbTime ? new Date(window.__bbTime) : new Date(); return kcClock(t).hours; })(); // the clock in Kansas City
 const NIGHT = params.get('night') === '1' || (params.get('night') !== '0' && (hour < 6.5 || hour > 18.5));
 const SKY = new THREE.Color(NIGHT ? 0x0b1020 : 0x9cc4e4); scene.background = SKY; scene.fog = new THREE.Fog(SKY, 180, NIGHT ? 900 : 1500);
-scene.add(new THREE.HemisphereLight(NIGHT ? 0x34406a : 0xdfefff, NIGHT ? 0x0a0c10 : 0x56603a, NIGHT ? 0.55 : 1.1));
-const sun = new THREE.DirectionalLight(NIGHT ? 0x8fa8ff : 0xfff2d8, NIGHT ? 0.35 : 2.0); sun.position.set(-300, 500, 200); scene.add(sun); scene.add(sun.target);
+// Diffuse moon/sky and ground bounce: retain night contrast without crushing dark surfaces.
+scene.add(new THREE.HemisphereLight(NIGHT ? 0x9aacc8 : 0xdfefff, NIGHT ? 0x414650 : 0x56603a, NIGHT ? 0.85 : 1.1));
+const sun = new THREE.DirectionalLight(NIGHT ? 0xb5c6e5 : 0xfff2d8, NIGHT ? 0.55 : 2.0); sun.position.set(-300, 500, 200); scene.add(sun); scene.add(sun.target);
 
 /* ---------------- ground + road */
 const ground = new THREE.Mesh(new THREE.PlaneGeometry(6000, 6000), new THREE.MeshStandardMaterial({ color: NIGHT ? 0x1c2a18 : 0x5d7a3a, roughness: 1 }));
@@ -198,6 +199,16 @@ function lights(g, z0, z1, wid, y) {
   const tail = new THREE.MeshStandardMaterial({ color: 0x5a0a0a, emissive: 0xff2020, emissiveIntensity: NIGHT ? 1.6 : 0.5 });
   for (const x of [-wid, wid]) { const h = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.16, 0.05), head); h.position.set(x, y, z1); g.add(h); const t = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.14, 0.05), tail); t.position.set(x, y, z0); g.add(t); }
 }
+// One combined player headlamp beam to bound fragment-light work. The beam and
+// its target share the vehicle's local +Z heading, including westbound travel.
+// No shadow map, extra texture, glare overlay, or change to driving state.
+function addPlayerHeadlamp(vehicle, bike) {
+  const front = bike ? 1.05 : 2.31, height = bike ? 0.9 : 0.75;
+  const beam = new THREE.SpotLight(0xffebc8, bike ? 950 : 1550, 64, 0.30, 0.65, 2);
+  beam.position.set(0, height, front);
+  beam.target.position.set(0, 0.04, front + 25);
+  vehicle.add(beam, beam.target);
+}
 function makeCar(color, trooper = false) {
   const g = new THREE.Group(), paint = new THREE.MeshStandardMaterial({ color, metalness: 0.55, roughness: 0.35 });
   const body = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.7, 4.6), paint); body.position.y = 0.65; g.add(body);
@@ -341,7 +352,9 @@ function start(mode, veh) {
   st.fled = false; st.fledAny = false;
   Object.assign(st, { phase: 'drive', dir: M.dir, s: M.startMile * S, r: LANE_OUT, lv: 0, v: 0, fuel: 100, dmg: 0, time: 0, tickets: 0, crashes: 0, stops: 0, leg: 'out', carrying: null, warm: 0, chase: null, pulled: 0 });
   if (player) scene.remove(player);
-  player = veh === 'bike' ? makeBike(playerColor) : makeCar(playerColor); scene.add(player);
+  player = veh === 'bike' ? makeBike(playerColor) : makeCar(playerColor);
+  if (NIGHT) addPlayerHeadlamp(player, veh === 'bike');
+  scene.add(player);
   traffic.forEach((c) => spawn(c, st.s, false)); troopers.forEach((t) => Object.assign(t, { s: t.home, v: 0, state: 'parked' }));
   $('i70-menu').hidden = true; $('i70-hud').hidden = false; $('i70-stop').hidden = true; $('i70-end').hidden = true;
   st.said = 0;
