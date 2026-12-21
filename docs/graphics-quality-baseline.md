@@ -289,3 +289,24 @@ Target Nine Nightmares branch paired mobile emulation completed after the first 
 ### 2026-12-21 — London kit released by default
 
 Howard asked for the kit in the live game. On for all London players, `&london-assets=0` switches it off, coarse-pointer devices use the low tier. The close-facade software timing regression above is still open and unmeasured on physical phones.
+
+### 2026-12-21 — She Devil asphalt depth-fight fix (issue #23, 16:30 CST)
+
+**Measured cause.** The streets' 9 km ground plane (dark green, `y = -0.06`) sat 7 cm under the asphalt ribbon (`y = 0.01`) with camera depth range 0.1–4000 m, and both wrote depth. Old build, Mission 2 car, seeded route, **default camera range**: at route position s=140 the road area of the frame read 85% ground-green (s=30/60/90 clean). This reproduces the live #23 symptom (green across the road during movement). With `camera.near` stressed to 0.0005 to amplify depth error, the old build went green at s=60/90/140 (98%). Ribbon winding was checked first: 0 reversed triangles across Missions 1–4, so winding was ruled out.
+
+**Change (rendering only, `she-devil.js`).** Ground material `depthWrite=false`, `renderOrder=-2` (drawn first, can never cover road, river, runway or curbs); same height, size, color, shadows. Yellow center paint shares one material with a small negative `polygonOffset` over the asphalt. No road width, route, collision, input, mission, RNG, audio or backend change.
+
+| Check (SwiftShader software, AMD EPYC host) | Before | After |
+|---|---:|---:|
+| Road-area green fraction, default depth, s=30/60/90/140 | 0.01/0.01/0.01/**0.85** | 0.01/0.01/0.01/0.01 |
+| Same, near-plane stress | 0.01/**0.98/0.98/0.99** | 0.01/0.01/0.01/0.01 |
+| rAF, 3 s stationary, desktop 1280×720 / mobile 390×844 | 0.8 / 3.3 fps | 1.0 / 3.2 fps |
+| Scene download (all responses) | 1,503,914 B | 1,504,308 B |
+| Keyboard W (desktop) / touch GAS (mobile) moves car | pass / pass | pass / pass |
+| Page / shader errors | 0 | 0 |
+
+Boat (Mission 5) and plane (Mission 6) smoke after the change render normally, no errors. Suites: `npm test`, `test:release`, `test:saas` pass. Evidence: [default-depth pair s=140](graphics-evidence/2026-12-21-she-devil-asphalt/pair-s140-normal-depth.jpg) · [stress pairs](graphics-evidence/2026-12-21-she-devil-asphalt/pair-stress-s30-s90.jpg) · [boat/plane](graphics-evidence/2026-12-21-she-devil-asphalt/after-boat-plane-smoke.jpg) · [all frames + results.json + road-green-fraction.json](graphics-evidence/2026-12-21-she-devil-asphalt/). Probe: `deploy/probe-she-devil-asphalt.mjs` (manual, not yet a CI gate).
+
+**Honest limits.** Software renderer only; fps numbers are SwiftShader, not hardware. Not yet re-checked on a physical phone/GPU or the live cloud-Chrome profile that first saw it. Matched poses are set by moving the player on the route; camera follow lerps at low software fps so framing differs slightly within pairs.
+
+**Scores (She Devil street).** M/G/L/A/C/I/UI/P/R 2/2/1/1/1/2/2/U/U → 2/2/1/1/1/2/2/U/**2** (regression: a measured, repeatable visual defect fixed with paired evidence). **Next target:** I-70 hero — integrate the staged I-70 photoreal roadway kit (asphalt PBR, markings, guardrail, night HDRI) on the high tier.

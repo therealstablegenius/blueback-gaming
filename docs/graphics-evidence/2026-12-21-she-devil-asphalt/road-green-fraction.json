@@ -1,0 +1,18 @@
+{
+ "after-desktop-s140.png": 0.012,
+ "after-desktop-s30.png": 0.009,
+ "after-desktop-s60.png": 0.01,
+ "after-desktop-s90.png": 0.01,
+ "after-desktop-stress-s140.png": 0.012,
+ "after-desktop-stress-s30.png": 0.009,
+ "after-desktop-stress-s60.png": 0.01,
+ "after-desktop-stress-s90.png": 0.011,
+ "before-desktop-s140.png": 0.852,
+ "before-desktop-s30.png": 0.009,
+ "before-desktop-s60.png": 0.01,
+ "before-desktop-s90.png": 0.011,
+ "before-desktop-stress-s140.png": 0.987,
+ "before-desktop-stress-s30.png": 0.01,
+ "before-desktop-stress-s60.png": 0.982,
+ "before-desktop-stress-s90.png": 0.982
+}

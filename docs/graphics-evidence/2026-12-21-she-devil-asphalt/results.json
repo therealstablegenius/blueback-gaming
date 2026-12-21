@@ -1,0 +1,92 @@
+[
+ {
+  "tag": "before-desktop",
+  "raf": 0.8,
+  "inputOk": false,
+  "moved": 3.2,
+  "errs": [],
+  "shader": [],
+  "bytes": 1503914,
+  "files": [
+   "before-desktop-s30.png",
+   "before-desktop-s60.png",
+   "before-desktop-s90.png",
+   "before-desktop-s140.png"
+  ]
+ },
+ {
+  "tag": "before-desktop-stress",
+  "raf": 0.9,
+  "inputOk": false,
+  "moved": 3.2,
+  "errs": [],
+  "shader": [],
+  "bytes": 1503915,
+  "files": [
+   "before-desktop-stress-s30.png",
+   "before-desktop-stress-s60.png",
+   "before-desktop-stress-s90.png",
+   "before-desktop-stress-s140.png"
+  ]
+ },
+ {
+  "tag": "before-mobile",
+  "raf": 3.3,
+  "inputOk": false,
+  "moved": 3.6,
+  "errs": [],
+  "shader": [],
+  "bytes": 1503915,
+  "files": [
+   "before-mobile-s30.png",
+   "before-mobile-s60.png",
+   "before-mobile-s90.png",
+   "before-mobile-s140.png"
+  ]
+ },
+ {
+  "tag": "after-desktop",
+  "raf": 1,
+  "inputOk": false,
+  "moved": 3.2,
+  "errs": [],
+  "shader": [],
+  "bytes": 1504308,
+  "files": [
+   "after-desktop-s30.png",
+   "after-desktop-s60.png",
+   "after-desktop-s90.png",
+   "after-desktop-s140.png"
+  ]
+ },
+ {
+  "tag": "after-desktop-stress",
+  "raf": 0.9,
+  "inputOk": false,
+  "moved": 3.4,
+  "errs": [],
+  "shader": [],
+  "bytes": 1504308,
+  "files": [
+   "after-desktop-stress-s30.png",
+   "after-desktop-stress-s60.png",
+   "after-desktop-stress-s90.png",
+   "after-desktop-stress-s140.png"
+  ]
+ },
+ {
+  "tag": "after-mobile",
+  "raf": 3.2,
+  "inputOk": true,
+  "moved": 4.5,
+  "errs": [],
+  "shader": [],
+  "bytes": 1504308,
+  "files": [
+   "after-mobile-s30.png",
+   "after-mobile-s60.png",
+   "after-mobile-s90.png",
+   "after-mobile-s140.png"
+  ]
+ }
+]

@@ -152,7 +152,11 @@ function buildMission(mi) {
   W.P = []; W.T = []; W.N = []; for (let i = 0; i < W.NS; i++) { const u = Math.min(1, i * W.step / W.L), p = curve.getPointAt(u), t = curve.getTangentAt(u); W.P.push(p); W.T.push(new THREE.Vector3(t.x, 0, t.z).normalize()); W.N.push(new THREE.Vector3(-t.z, 0, t.x).normalize()); }
   W.notes = m.pts.map((p) => ({ street: p[2], note: p[3] })); W.noteS = wp.map((v) => { let best = 0, bd = 1e18; for (let i = 0; i < W.NS; i++) { const d = W.P[i].distanceToSquared(v); if (d < bd) { bd = d; best = i; } } return best * W.step; });
   const g = W.group = new THREE.Group(); scene.add(g);
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(9000, 9000), M(m.mode === 'boat' ? 0x3a4a2c : 0x2f3a24, { roughness: 1 })); ground.rotation.x = -Math.PI / 2; ground.position.y = -0.06; ground.receiveShadow = true; g.add(ground);
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(9000, 9000), M(m.mode === 'boat' ? 0x3a4a2c : 0x2f3a24, { roughness: 1 })); ground.rotation.x = -Math.PI / 2; ground.position.y = -0.06; ground.receiveShadow = true;
+  // #23: the 9 km ground sat 7 cm under the road and could depth-fight it at
+  // distance or on low-precision depth buffers. Draw it first without writing
+  // depth so the road, river, runway and curbs always cover it. Same height.
+  ground.material.depthWrite = false; ground.renderOrder = -2; ground.name = 'sd-ground'; g.add(ground);
   const H = W.half, dummy = new THREE.Object3D(); const blds = [];
   if (m.mode === 'boat') { // the Missouri: brown water, banks, the bridges, the city up on the bluffs
     ribbon(g, H, -H, 0.02, river, 0.03); ribbon(g, H + 4, H, 0.4, M(0x7a6a50)); ribbon(g, -H, -H - 4, 0.4, M(0x7a6a50));
@@ -162,7 +166,7 @@ function buildMission(mi) {
     for (let k = 0; k < 900; k++) { const s = Math.random() * W.L, side = Math.random() < 0.5 ? 1 : -1; blds.push({ s, side, d: 20 + Math.random() * 380, w: 14 + Math.random() * 10, dep: 14 + Math.random() * 10, h: 6 + Math.random() * (s < W.L * 0.45 ? 70 : 20) }); }
     ribbon(g, 14, -14, 0.03, asphalt, 0.04); const rw = sign('DOWNTOWN AIRPORT', 20, 3, '#ffffff'); rw.rotation.x = -Math.PI / 2; rw.position.copy(pose(40, 0)); rw.position.y = 0.06; g.add(rw);
   } else { // streets: asphalt, paint, sidewalks, the block both sides
-    ribbon(g, H, -H, 0.01, asphalt, 0.08); if (m.mode !== 'foot') { ribbon(g, 0.28, 0.12, 0.025, new THREE.MeshBasicMaterial({ color: 0xf2c94c })); ribbon(g, -0.12, -0.28, 0.025, new THREE.MeshBasicMaterial({ color: 0xf2c94c })); }
+    ribbon(g, H, -H, 0.01, asphalt, 0.08).name = 'sd-asphalt'; if (m.mode !== 'foot') { const paint = new THREE.MeshBasicMaterial({ color: 0xf2c94c, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 }); ribbon(g, 0.28, 0.12, 0.025, paint); ribbon(g, -0.12, -0.28, 0.025, paint); }
     const walk = M(0xa69c8e, { roughness: .9, vertexColors: true });
     sidewalk(g, H, 1, walk); sidewalk(g, H, -1, walk);
     for (let s = 6; s < W.L; s += m.mode === 'foot' ? 9 : 13) for (const side of [1, -1]) blds.push({ s, side, d: H + 5 + 6, w: m.mode === 'foot' ? 8 : 10, dep: 12, h: 7 + Math.random() * (m.mode === 'foot' ? 8 : 22) });
