@@ -78,3 +78,30 @@ body.cockpit #es-gps { bottom: 64px; }
 .es-chase[hidden] { display: none; }
 @keyframes es-chase-blink { 50% { box-shadow: 0 0 0 3px rgba(59,130,246,.6); } }
 .es-dest.on { border-color: #ff2a2a; }
+
+/* ---------------- Ranch raids ---------------- */
+.rf-hud[hidden] { display: none; }
+.rf-cross { position: fixed; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; z-index: 24; pointer-events: none; border: 2px solid rgba(255,255,255,.85); border-radius: 50%; box-shadow: 0 0 0 1px rgba(0,0,0,.5); }
+.rf-cross::after { content: ''; position: absolute; left: 9px; top: 9px; width: 4px; height: 4px; background: #fff; border-radius: 50%; }
+.rf-cross.hit { animation: rf-hit .18s ease-out; border-color: #ff3b3b; }
+@keyframes rf-hit { from { transform: scale(1.5); } to { transform: scale(1); } }
+.rf-status { position: fixed; top: 92px; left: 50%; transform: translateX(-50%); z-index: 24; background: rgba(40,6,6,.85); border: 1px solid #ff3b3b; border-radius: 10px; padding: 6px 14px; font: 800 14px ui-monospace, Menlo, monospace; color: #fecaca; letter-spacing: .06em; }
+.rf-status:empty { display: none; }
+.rf-bars { position: fixed; left: 50%; bottom: 14px; transform: translateX(-50%); z-index: 24; display: flex; gap: 8px; font: 800 13px ui-monospace, Menlo, monospace; }
+.rf-bars > div { background: rgba(4,8,12,.85); border: 1px solid rgba(255,255,255,.25); border-radius: 8px; padding: 6px 10px; color: #e2e8f0; }
+.rf-bars .rf-hp { color: #86efac; } .rf-bars .rf-hp.low { color: #f87171; animation: rf-blink .5s steps(2) infinite; } .rf-bars .rf-armor { color: #93c5fd; } .rf-bars .rf-armor[hidden] { display: none; }
+@keyframes rf-blink { 50% { opacity: .4; } }
+.rf-hitfx { position: fixed; inset: 0; z-index: 23; pointer-events: none; box-shadow: inset 0 0 120px rgba(220,0,0,0); }
+.rf-hitfx.on { animation: rf-red .45s ease-out; }
+@keyframes rf-red { from { box-shadow: inset 0 0 140px rgba(220,0,0,.75); } to { box-shadow: inset 0 0 120px rgba(220,0,0,0); } }
+.rf-touch { position: fixed; right: 12px; bottom: 170px; z-index: 25; display: none; flex-direction: column; gap: 8px; }
+.rf-touch button { width: 84px; height: 54px; border-radius: 14px; background: rgba(120,10,10,.7); border: 1px solid #ff6b6b; color: #fff; font: 800 13px system-ui; }
+@media (pointer: coarse) { .rf-touch { display: flex; } }
+.rf-panel { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 40; width: min(520px, 92vw); background: rgba(12,6,6,.95); border: 2px solid #ff3b3b; border-radius: 16px; padding: 16px 20px; color: #fff; font: 500 14px/1.45 system-ui; }
+.rf-panel[hidden] { display: none; }
+.rf-panel h3 { margin: 0 0 6px; font: 900 22px Georgia, serif; color: #fecaca; letter-spacing: .03em; }
+.rf-panel .rf-k { font: 700 11px ui-monospace, Menlo, monospace; letter-spacing: .14em; color: #f87171; }
+.rf-panel button { margin: 10px 8px 0 0; border-radius: 10px; padding: 9px 14px; font: 800 14px system-ui; cursor: pointer; border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.08); color: #fff; }
+.rf-panel button.go { background: #dc2626; border-color: #dc2626; }
+.rf-raid-btn { position: fixed; right: 12px; top: 200px; z-index: 22; background: #b91c1c; color: #fff; border: 1px solid #fca5a5; border-radius: 10px; padding: 8px 12px; font: 800 13px system-ui; cursor: pointer; }
+.rf-raid-btn[hidden] { display: none; }

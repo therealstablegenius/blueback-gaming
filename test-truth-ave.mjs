@@ -926,3 +926,82 @@ test('Sky Run wing upgrade: brake surge, ground effect and the flare, the two-bo
  assert.match(fs.readFileSync('axiom0-casino/floor/paramotor.js', 'utf8'), /new ProceduralParagliderAsset\(/);
  assert.ok(fs.readFileSync('deploy/build-casino.mjs', 'utf8').includes("'paraglider-asset.js'"));
 });
+
+test('Ranch raids: the hub runs the fight — owner online or away, hits, deeds change hands, the loser\'s toll reaches the winner', async () => {
+ const {TruthAveHub, RAID_DEFEND_MS} = await import('./src/truth-ave-hub.ts');
+ const sock = (att) => ({att, sent: [], send(d) { this.sent.push(JSON.parse(d)); }, serializeAttachment(v) { this.att = structuredClone(v); }, deserializeAttachment() { return this.att; }});
+ const base = {lastPos: 0, lastEv: 0, lastRescue: 0, lastBid: 0, hub: 'truth', role: 'runner', y: 1.75, yaw: 0, s: 0, k: 0, b: false, char: 'marcus', x: 0, z: 0, city: 'sky'};
+ // a tiny SQL stand-in for the three tables the raids use
+ const T = {ranch_deed: [], ranch_loss: [], truth_refund: []};
+ const db = {exec(sql, ...a) {
+  if (/^CREATE/.test(sql)) return [];
+  if (/DELETE FROM ranch_deed WHERE rid=\? AND estate=\?/.test(sql)) { T.ranch_deed = T.ranch_deed.filter((r) => !(r.rid === a[0] && r.estate === a[1])); return []; }
+  if (/DELETE FROM ranch_deed WHERE rid=\?/.test(sql)) { T.ranch_deed = T.ranch_deed.filter((r) => r.rid !== a[0]); return []; }
+  if (/INSERT (OR REPLACE )?INTO ranch_deed/.test(sql)) { T.ranch_deed = T.ranch_deed.filter((r) => !(r.rid === a[0] && r.estate === a[1])); T.ranch_deed.push({rid: a[0], estate: a[1], name: a[2], updated: a[3]}); return []; }
+  if (/SELECT \* FROM ranch_deed WHERE estate=\?/.test(sql)) return T.ranch_deed.filter((r) => r.estate === a[0] && r.rid !== a[1]).sort((x, y) => y.updated - x.updated).slice(0, 1);
+  if (/INSERT INTO ranch_loss/.test(sql)) { T.ranch_loss.push({id: T.ranch_loss.length + 1, rid: a[0], estate: a[1], by: a[2], by_rid: a[3]}); return []; }
+  if (/SELECT \* FROM ranch_loss/.test(sql)) return T.ranch_loss.filter((r) => r.rid === a[0]);
+  if (/DELETE FROM ranch_loss/.test(sql)) { T.ranch_loss = T.ranch_loss.filter((r) => r.rid !== a[0]); return []; }
+  if (/INSERT INTO truth_refund/.test(sql)) { T.truth_refund.push({rid: a[0], amount: a[1], note: a[2]}); return []; }
+  return [];
+ }};
+ let now = 1_000_000; const clock = () => now;
+ const owner = sock({...base, id: 'own1', name: 'Bertha', rid: 'a'.repeat(24)}), raider = sock({...base, id: 'rd01', name: 'Qriket', rid: 'b'.repeat(24), x: 5});
+ let socks = [owner, raider]; const hub = new TruthAveHub({acceptWebSocket() {}, getWebSockets: (tag) => (tag === 'truth' ? socks : [])}, db, clock);
+ await hub.message(owner, JSON.stringify({t: 'hello', name: 'Bertha', rid: 'a'.repeat(24), deeds: ['stl', 'kc']}));
+ await hub.message(raider, JSON.stringify({t: 'hello', name: 'Qriket', rid: 'b'.repeat(24), deeds: ['kc']}));
+ // who holds River House? Bertha, online
+ await hub.message(raider, JSON.stringify({t: 'ranch-who', estate: 'stl'})); assert.deepEqual(raider.sent.at(-1), {t: 'ranch', estate: 'stl', owner: 'Bertha', online: true});
+ await hub.message(raider, JSON.stringify({t: 'raid', estate: 'kc'})); assert.equal(raider.sent.at(-1).reason, 'yours', 'you cannot raid your own ranch');
+ await hub.message(raider, JSON.stringify({t: 'raid', estate: 'stl'})); assert.equal(raider.sent.at(-1).t, 'raid-start'); assert.equal(owner.sent.at(-1).t, 'raid-alert');
+ // shots don't count until the owner comes to defend
+ await hub.message(raider, JSON.stringify({t: 'hit', to: 'own1', dmg: 30})); assert.notEqual(owner.sent.at(-1).t, 'hit');
+ // clearing the hands right away isn't enough while the owner still has time to come
+ now += 25000; await hub.message(raider, JSON.stringify({t: 'raid-clear'})); assert.equal(raider.sent.at(-1).t, 'raid-wait');
+ await hub.message(owner, JSON.stringify({t: 'raid-join'})); assert.equal(raider.sent.at(-1).t, 'raid-defender');
+ await hub.message(raider, JSON.stringify({t: 'hit', to: 'own1', dmg: 999})); assert.notEqual(owner.sent.at(-1).t, 'hit', 'capped');
+ await hub.message(raider, JSON.stringify({t: 'hit', to: 'own1', dmg: 45, head: true})); assert.deepEqual(owner.sent.at(-1), {t: 'hit', from: 'rd01', dmg: 45, head: true});
+ // the owner goes down: the deed changes hands, the owner owes the toll and it reaches the raider
+ await hub.message(owner, JSON.stringify({t: 'down'}));
+ assert.deepEqual([raider.sent.at(-1).t, raider.sent.at(-1).result], ['raid-over', 'won']); assert.deepEqual([owner.sent.at(-1).result, owner.sent.at(-1).by], ['lost', 'Qriket']);
+ assert.ok(T.ranch_deed.some((r) => r.rid === 'b'.repeat(24) && r.estate === 'stl')); assert.ok(!T.ranch_deed.some((r) => r.rid === 'a'.repeat(24) && r.estate === 'stl'));
+ await hub.message(owner, JSON.stringify({t: 'raid-toll', amt: 240})); assert.deepEqual([raider.sent.at(-1).t, raider.sent.at(-1).amt], ['raid-toll', 240]);
+ await hub.message(owner, JSON.stringify({t: 'raid-toll', amt: 240})); assert.equal(raider.sent.filter((m) => m.t === 'raid-toll').length, 1, 'paid once');
+ // Bertha goes offline; Qriket raids Bluff House... no, Bertha owns kc too: a third player raids it while she's away
+ socks = [raider]; const third = sock({...base, id: 'th01', name: 'Daliah', rid: 'c'.repeat(24)}); socks.push(third);
+ await hub.message(third, JSON.stringify({t: 'hello', name: 'Daliah', rid: 'c'.repeat(24), deeds: []}));
+ await hub.message(raider, JSON.stringify({t: 'deeds', list: ['stl']})); // Qriket's kc deed is still in his save? he lists only stl here
+ await hub.message(third, JSON.stringify({t: 'raid', estate: 'kc'})); const start = third.sent.at(-1); assert.deepEqual([start.t, start.owner, start.online], ['raid-start', 'Bertha', false]);
+ now += 10000; await hub.message(third, JSON.stringify({t: 'raid-clear'})); assert.equal(third.sent.at(-1).t, 'raid-wait', 'a raid has to last 20 seconds');
+ now += 15000; await hub.message(third, JSON.stringify({t: 'raid-clear'})); assert.equal(third.sent.at(-1).result, 'won');
+ assert.equal(T.ranch_loss.length, 1);
+ // Bertha logs back in: she hears she lost Bluff House, pays her toll, and it waits in Daliah's refunds if she's gone
+ socks = [raider, owner]; owner.sent = []; owner.att.owes = null;
+ await hub.message(owner, JSON.stringify({t: 'hello', name: 'Bertha', rid: 'a'.repeat(24), deeds: ['kc']}));
+ const lost = owner.sent.find((m) => m.t === 'raid-over'); assert.deepEqual([lost.estate, lost.result, lost.by, lost.offline], ['kc', 'lost', 'Daliah', true]);
+ await hub.message(owner, JSON.stringify({t: 'raid-toll', amt: 150})); assert.deepEqual(T.truth_refund.at(-1), {rid: 'c'.repeat(24), amount: 150, note: 'Ranch toll from Bertha'});
+ // a raider who goes down loses: the owner held, the raider owes the toll
+ const r2 = sock({...base, id: 'rd02', name: 'Raider2', rid: 'd'.repeat(24)}); socks.push(r2);
+ await hub.message(r2, JSON.stringify({t: 'hello', name: 'Raider2', rid: 'd'.repeat(24), deeds: []}));
+ await hub.message(owner, JSON.stringify({t: 'deeds', list: ['jc']}));
+ await hub.message(r2, JSON.stringify({t: 'raid', estate: 'jc'})); await hub.message(r2, JSON.stringify({t: 'down'}));
+ assert.equal(r2.sent.at(-1).result, 'lost'); assert.equal(owner.sent.at(-1).result, 'held');
+ await hub.message(r2, JSON.stringify({t: 'raid-toll', amt: 50})); assert.equal(owner.sent.at(-1).t, 'raid-toll');
+ assert.ok(RAID_DEFEND_MS >= 30000);
+});
+
+test('Ranch raids: the rules on the device — deed lost and the ranch starts over, toll, gun from the Truth Ave armory', async () => {
+ const R = await floor('estate-raid-core.js');
+ const s = { afk: 1000, estates: ['kc', 'stl'], farm: { kc: { content: 90 }, stl: { content: 50 } }, estateLast: { id: 'kc' } };
+ assert.equal(R.loseRanch(s, 'kc'), 200); assert.deepEqual(s.estates, ['stl']); assert.equal(s.afk, 800); assert.ok(!s.farm.kc && s.farm.stl && !s.estateLast);
+ R.winRanch(s, 'jc'); R.winRanch(s, 'jc'); assert.deepEqual(s.estates, ['stl', 'jc']);
+ assert.equal(R.payToll({ afk: 99 }), 19);
+ assert.deepEqual(R.takeHit(100, 50, 40), { hp: 80, armor: 30 }); assert.deepEqual(R.takeHit(10, 0, 40), { hp: 0, armor: 0 });
+ const cat = [{ id: 'pulse_carbine', ballistics: { damage: 28 } }, { id: 'tactical_blade', ballistics: { melee: true } }];
+ assert.equal(R.pickWeapon({ armory: { owned: ['pulse_carbine'], equipped: 'pulse_carbine' } }, cat).id, 'pulse_carbine');
+ assert.equal(R.pickWeapon({ armory: { owned: ['tactical_blade'], equipped: 'tactical_blade' } }, cat).id, 'ranch_rifle', 'a blade is no gun');
+ assert.equal(R.pickWeapon({}, cat).id, 'ranch_rifle');
+ assert.ok(R.rayCylinder({ x: 0, y: 1, z: 0 }, { x: 0, y: 0, z: 1 }, { x: 0, z: 10, y0: 0, y1: 2, r: 0.5 }) > 9);
+ assert.equal(R.rayCylinder({ x: 0, y: 3, z: 0 }, { x: 0, y: 0, z: 1 }, { x: 0, z: 10, y0: 0, y1: 2, r: 0.5 }), -1);
+ const fs = await import('node:fs'); const b = fs.readFileSync('deploy/build-casino.mjs', 'utf8'); for (const f of ['estate-raid.js', 'estate-raid-core.js']) assert.ok(b.includes(`'${f}'`), f);
+});

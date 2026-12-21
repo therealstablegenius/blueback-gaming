@@ -28,13 +28,21 @@ export const NEAR_M = 80, SKY_NEAR_M = 15000, RTC_MAX = 6000, RTC_PER_SEC = 30;
 const nearOf = (r: any) => (cityOf(r) === 'sky' ? SKY_NEAR_M : NEAR_M);
 const cityOf = (r: any) => (r && TRUTH_CITIES.includes(r.city) ? r.city : 'kc');
 const RID = /^[a-f0-9]{24}$/;
+// Ranch raids: the estates, how long an online owner has to come defend, the longest a raid can run, the most one shot can do.
+export const ESTATE_IDS = ['kc', 'como', 'jc', 'stl'], RAID_DEFEND_MS = 60000, RAID_MIN_MS = 20000, RAID_MAX_MS = 6 * 60000, HIT_MAX = 200, HIT_RANGE_M = 300;
+const cleanDeeds = (v: any) => (Array.isArray(v) ? [...new Set(v.filter((x: any) => ESTATE_IDS.includes(x)))] as string[] : []);
 const SCHEMA = [
  'CREATE TABLE IF NOT EXISTS truth_ledger(rid TEXT PRIMARY KEY,name TEXT NOT NULL,char TEXT NOT NULL,bound INTEGER NOT NULL DEFAULT 0,receipt TEXT,escapes INTEGER NOT NULL DEFAULT 0,free_escapes INTEGER NOT NULL DEFAULT 0,captures INTEGER NOT NULL DEFAULT 0,rescues INTEGER NOT NULL DEFAULT 0,hunts INTEGER NOT NULL DEFAULT 0,souls_taken INTEGER NOT NULL DEFAULT 0,updated INTEGER NOT NULL)',
  'CREATE TABLE IF NOT EXISTS truth_auction(id INTEGER PRIMARY KEY AUTOINCREMENT,rid TEXT NOT NULL,name TEXT NOT NULL,receipt TEXT,opened INTEGER NOT NULL,closes INTEGER NOT NULL,pledges TEXT NOT NULL,state TEXT NOT NULL,outcome TEXT)',
+ // Ranch raids (Blueback Estates): who holds which estate deed, and losses waiting for an owner who was offline.
+ 'CREATE TABLE IF NOT EXISTS ranch_deed(rid TEXT NOT NULL,estate TEXT NOT NULL,name TEXT NOT NULL,updated INTEGER NOT NULL,PRIMARY KEY(rid,estate))',
+ 'CREATE TABLE IF NOT EXISTS ranch_loss(id INTEGER PRIMARY KEY AUTOINCREMENT,rid TEXT NOT NULL,estate TEXT NOT NULL,by TEXT NOT NULL,by_rid TEXT NOT NULL DEFAULT \'\',created INTEGER NOT NULL)',
  'CREATE TABLE IF NOT EXISTS truth_refund(id INTEGER PRIMARY KEY AUTOINCREMENT,rid TEXT NOT NULL,amount INTEGER NOT NULL,note TEXT NOT NULL,created INTEGER NOT NULL)',
 ];
 
-type Runner = {lastQuiz?: number; qs?: number; lastChat?: number; voice?: boolean; rtcT?: number; rtcN?: number; lastPing?: number; lastPtt?: number; hub: 'truth'; city?: string; id: string; rid: string; name: string; char: string; role: 'runner' | 'howard'; x: number; y: number; z: number; yaw: number; s: number; k: number; b: boolean; lastPos: number; lastEv: number; lastRescue: number; lastBid: number};
+type Raid = {estate: string; side: 'raider' | 'defender'; vs: string; vrid: string; vname: string; start: number; joined: boolean};
+type Owes = {id: string; rid: string; name: string; estate: string};
+type Runner = {owes?: Owes | null; deeds?: string[]; raid?: Raid | null; lastHit?: number; lastQuiz?: number; qs?: number; lastChat?: number; voice?: boolean; rtcT?: number; rtcN?: number; lastPing?: number; lastPtt?: number; hub: 'truth'; city?: string; id: string; rid: string; name: string; char: string; role: 'runner' | 'howard'; x: number; y: number; z: number; yaw: number; s: number; k: number; b: boolean; lastPos: number; lastEv: number; lastRescue: number; lastBid: number};
 type Sock = WebSocket & {serializeAttachment(v: any): void; deserializeAttachment(): any};
 type State = {acceptWebSocket(ws: WebSocket, tags?: string[]): void; getWebSockets(tag?: string): WebSocket[]};
 type Store = {exec: (sql: string, ...a: any[]) => any[]};
@@ -138,6 +146,106 @@ export class TruthAveHub {
   return new Response(null, {status: 101, webSocket: client});
  }
 
+ // ---- Ranch raids (Blueback Estates) ----
+ syncDeeds(r: Runner) {
+  if (!this.db || !r.rid) return;
+  this.db.exec('DELETE FROM ranch_deed WHERE rid=?', r.rid);
+  for (const e of r.deeds || []) this.db.exec('INSERT INTO ranch_deed(rid,estate,name,updated) VALUES(?,?,?,?)', r.rid, e, r.name, this.now());
+ }
+ deliverLosses(s: Sock, r: Runner) {
+  if (!this.db || !r.rid) return;
+  for (const f of this.db.exec('SELECT * FROM ranch_loss WHERE rid=? ORDER BY id', r.rid) as any[]) { r.owes = {id: '', rid: f.by_rid || '', name: f.by, estate: f.estate}; s.serializeAttachment(r); this.send(s, {t: 'raid-over', estate: f.estate, result: 'lost', by: f.by, offline: true}); }
+  this.db.exec('DELETE FROM ranch_loss WHERE rid=?', r.rid);
+ }
+ /** Who holds an estate for a raid: an owner online in the sky first, else the owner on record most recently. */
+ ranchOwner(estate: string, not: Runner) {
+  const live = this.sockFor((o) => cityOf(o) === 'sky' && o.id !== not.id && (!not.rid || o.rid !== not.rid) && (o.deeds || []).includes(estate));
+  if (live) { const o = live.deserializeAttachment() as Runner; return {sock: live, id: o.id, rid: o.rid, name: o.name}; }
+  if (!this.db) return null;
+  const row = (this.db.exec('SELECT * FROM ranch_deed WHERE estate=? AND rid<>? ORDER BY updated DESC LIMIT 1', estate, not.rid || '-') as any[])[0];
+  return row ? {sock: null as Sock | null, id: '', rid: row.rid as string, name: row.name as string} : null;
+ }
+ raidPeer(r: Runner) { const id = r.raid?.vs; return id ? this.sockFor((o) => o.id === id && cityOf(o) === 'sky' && !!o.raid) : undefined; }
+ /** End a raid. winner: 'raider' | 'defender' | null (called off). */
+ endRaid(raiderSock: Sock, raider: Runner, winner: 'raider' | 'defender' | null) {
+  const R = raider.raid; if (!R || R.side !== 'raider') return;
+  // the owner's socket: still in the fight, or online somewhere in the sky (they hear about it now, not at their next login)
+  const ds = this.raidPeer(raider) || (R.vrid ? this.sockFor((o) => o.rid === R.vrid && cityOf(o) === 'sky' && o.id !== raider.id) : undefined), d = ds?.deserializeAttachment() as Runner | undefined;
+  if (winner === 'raider') {
+   if (this.db && R.vrid) {
+    this.db.exec('DELETE FROM ranch_deed WHERE rid=? AND estate=?', R.vrid, R.estate);
+    if (raider.rid) this.db.exec('INSERT OR REPLACE INTO ranch_deed(rid,estate,name,updated) VALUES(?,?,?,?)', raider.rid, R.estate, raider.name, this.now());
+   }
+   raider.deeds = [...new Set([...(raider.deeds || []), R.estate])];
+   if (ds && d) { d.deeds = (d.deeds || []).filter((e) => e !== R.estate); d.raid = null; d.owes = {id: raider.id, rid: raider.rid, name: raider.name, estate: R.estate}; ds.serializeAttachment(d); this.send(ds, {t: 'raid-over', estate: R.estate, result: 'lost', by: raider.name}); }
+   else if (this.db && R.vrid) this.db.exec('INSERT INTO ranch_loss(rid,estate,by,by_rid,created) VALUES(?,?,?,?,?)', R.vrid, R.estate, raider.name, raider.rid || '', this.now());
+   this.send(raiderSock, {t: 'raid-over', estate: R.estate, result: 'won', vs: R.vname});
+  } else {
+   if (ds && d) { d.raid = null; ds.serializeAttachment(d); this.send(ds, {t: 'raid-over', estate: R.estate, result: winner === 'defender' ? 'held' : 'called-off', by: raider.name}); }
+   if (winner === 'defender') raider.owes = {id: d ? d.id : '', rid: R.vrid, name: R.vname, estate: R.estate};
+   this.send(raiderSock, {t: 'raid-over', estate: R.estate, result: winner === 'defender' ? 'lost' : 'called-off', vs: R.vname});
+  }
+  raider.raid = null; raiderSock.serializeAttachment(raider);
+ }
+ async ranch(s: Sock, r: Runner, m: any, now: number) {
+  const save = () => s.serializeAttachment(r);
+  // a raid that ran too long is called off
+  if (r.raid && now - r.raid.start > RAID_MAX_MS) { if (r.raid.side === 'raider') this.endRaid(s, r, null); else { r.raid = null; save(); } }
+  if (m.t === 'deeds') { r.deeds = cleanDeeds(m.list); save(); this.syncDeeds(r); return; }
+  if (m.t === 'ranch-who') {
+   if (!ESTATE_IDS.includes(m.estate)) return;
+   const o = this.ranchOwner(m.estate, r); this.send(s, {t: 'ranch', estate: m.estate, owner: o ? o.name : null, online: !!o?.sock}); return;
+  }
+  if (m.t === 'raid') {
+   if (!ESTATE_IDS.includes(m.estate) || r.raid) return this.send(s, {t: 'raid-denied', reason: 'busy'});
+   if ((r.deeds || []).includes(m.estate)) return this.send(s, {t: 'raid-denied', reason: 'yours'});
+   const o = this.ranchOwner(m.estate, r); if (!o) return this.send(s, {t: 'raid-denied', reason: 'unowned'});
+   if (o.sock && (o.sock.deserializeAttachment() as Runner).raid) return this.send(s, {t: 'raid-denied', reason: 'owner-busy'});
+   r.raid = {estate: m.estate, side: 'raider', vs: o.id, vrid: o.rid, vname: o.name, start: now, joined: false}; save();
+   if (o.sock) { const d = o.sock.deserializeAttachment() as Runner; d.raid = {estate: m.estate, side: 'defender', vs: r.id, vrid: r.rid, vname: r.name, start: now, joined: false}; o.sock.serializeAttachment(d); this.send(o.sock, {t: 'raid-alert', estate: m.estate, by: r.name, id: r.id, ms: RAID_DEFEND_MS}); }
+   this.send(s, {t: 'raid-start', estate: m.estate, owner: o.name, online: !!o.sock, ms: RAID_DEFEND_MS});
+   return;
+  }
+  if (m.t === 'raid-join') {
+   if (!r.raid || r.raid.side !== 'defender') return;
+   const rs = this.raidPeer(r); if (!rs) { r.raid = null; save(); return; }
+   r.raid.joined = true; save(); const rr = rs.deserializeAttachment() as Runner; if (rr.raid) { rr.raid.joined = true; rs.serializeAttachment(rr); }
+   this.send(rs, {t: 'raid-defender', id: r.id, name: r.name}); return;
+  }
+  if (m.t === 'hit') {
+   // shots between the two fighters of one raid, once the owner has come to defend, in range, rate-limited, capped
+   const dmg = typeof m.dmg === 'number' && Number.isFinite(m.dmg) ? Math.round(m.dmg) : 0;
+   if (!r.raid || !r.raid.joined || m.to !== r.raid.vs || dmg < 1 || dmg > HIT_MAX || now - (r.lastHit || 0) < 60) return;
+   const ts = this.raidPeer(r), t = ts?.deserializeAttachment() as Runner | undefined; if (!ts || !t || t.raid?.vs !== r.id) return;
+   if (Math.hypot(t.x - r.x, t.z - r.z) > HIT_RANGE_M) return;
+   r.lastHit = now; save(); this.send(ts, {t: 'hit', from: r.id, dmg, head: m.head === true}); return;
+  }
+  if (m.t === 'down') {
+   if (!r.raid) return;
+   if (r.raid.side === 'raider') return this.endRaid(s, r, 'defender');
+   const rs = this.raidPeer(r); if (!rs) { r.raid = null; save(); return; }
+   if (!r.raid.joined) return; // an owner can only lose a fight they came to
+   return this.endRaid(rs, rs.deserializeAttachment() as Runner, 'raider'); // endRaid clears both sides
+  }
+  if (m.t === 'raid-clear') {
+   // the raider cleared the ranch hands: it's theirs if the owner is offline, or never came, and the fight ran long enough
+   const R = r.raid; if (!R || R.side !== 'raider') return;
+   const ds = this.raidPeer(r), el = now - R.start;
+   if (el < RAID_MIN_MS || (ds && (R.joined || el < RAID_DEFEND_MS))) return this.send(s, {t: 'raid-wait', ms: ds && !R.joined ? Math.max(0, RAID_DEFEND_MS - el) : Math.max(0, RAID_MIN_MS - el), owner: ds && R.joined});
+   return this.endRaid(s, r, 'raider');
+  }
+  if (m.t === 'raid-toll') {
+   // the loser's AFK toll (Blueback test tokens) goes to whoever won: live if they're on, else waiting in their refunds
+   const o = r.owes, amt = typeof m.amt === 'number' && Number.isInteger(m.amt) && m.amt >= 0 && m.amt <= 1e7 ? m.amt : -1;
+   if (!o || amt < 0) return; r.owes = null; save(); if (!amt) return;
+   const ws2 = this.sockFor((x) => (o.id && x.id === o.id) || (!!o.rid && x.rid === o.rid));
+   if (ws2) this.send(ws2, {t: 'raid-toll', amt, from: r.name, estate: o.estate});
+   else if (this.db && o.rid) this.db.exec('INSERT INTO truth_refund(rid,amount,note,created) VALUES(?,?,?,?)', o.rid, amt, `Ranch toll from ${r.name}`, this.now());
+   return;
+  }
+  if (m.t === 'raid-quit') { if (r.raid?.side === 'raider') this.endRaid(s, r, null); else if (r.raid) { const rs = this.raidPeer(r); if (rs && r.raid.joined) this.endRaid(rs, rs.deserializeAttachment() as Runner, 'raider'); else { r.raid = null; save(); } } }
+ }
+
  async message(ws: WebSocket, raw: string | ArrayBuffer) {
   const s = ws as Sock; const r = s.deserializeAttachment() as Runner; if (!r || r.hub !== 'truth') return;
   if (typeof raw !== 'string' || raw.length > RTC_MAX) return;
@@ -180,6 +288,7 @@ export class TruthAveHub {
      this.db.exec('DELETE FROM truth_refund WHERE rid=?', r.rid);
     }
    }
+   if (cityOf(r) === 'sky') { r.deeds = cleanDeeds(m.deeds); save(); this.syncDeeds(r); this.deliverLosses(s, r); }
    this.send(s, {t: 'auctions', list: this.auctions()});
    this.broadcast(s, {t: 'name', id: r.id, name: r.name, char: r.char, role: r.role, b: r.b});
   } else if (m.t === 'chat') {
@@ -220,6 +329,8 @@ export class TruthAveHub {
    save();
    const to = this.sockFor((o) => o.id === m.to && o.voice === true && cityOf(o) === cityOf(r));
    if (to) this.send(to, {t: 'rtc', from: r.id, d: m.d});
+  } else if (cityOf(r) === 'sky' && ['deeds', 'ranch-who', 'raid', 'raid-join', 'hit', 'down', 'raid-clear', 'raid-quit', 'raid-toll'].includes(m.t)) {
+   await this.ranch(s, r, m, now);
   } else if (m.t === 'quiz') {
    // Show-Me Bullet trivia: riders on the train answer the clock's question; everyone aboard sees who got it.
    if (cityOf(r) !== 'train' || !Number.isInteger(m.slot) || m.slot < 0 || now - (r.lastQuiz || 0) < 2000) return;
@@ -274,5 +385,8 @@ export class TruthAveHub {
  close(ws: WebSocket) {
   const r = (ws as Sock).deserializeAttachment() as Runner;
   if (r && r.hub === 'truth') this.broadcast(ws as Sock, {t: 'leave', id: r.id});
+  // a raider who logs off calls the raid off; an owner who logs off mid-fight leaves the ranch hands to hold it
+  if (r && r.raid) { const ps = this.raidPeer(r); if (r.raid.side === 'raider' && ps) { const d = ps.deserializeAttachment() as Runner; d.raid = null; ps.serializeAttachment(d); this.send(ps, {t: 'raid-over', estate: r.raid.estate, result: 'called-off', by: r.name}); }
+   else if (r.raid.side === 'defender' && ps) { const rr = ps.deserializeAttachment() as Runner; if (rr.raid) { rr.raid.joined = false; rr.raid.vs = ''; rr.raid.start = Math.min(rr.raid.start, this.now() - RAID_DEFEND_MS); ps.serializeAttachment(rr); } this.send(ps, {t: 'raid-defender-left', name: r.name}); } }
  }
 }

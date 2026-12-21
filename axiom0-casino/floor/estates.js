@@ -29,6 +29,8 @@ import { Terrain, TERRAIN_CREDIT } from './geo-terrain.js';
 import { arriveCity, CITY_GAME } from './truth-ave-travel.js';
 import { createChat, chatTyping } from './bb-chat.js';
 import { SFX, hoofInterval } from './bb-sfx.js';
+import { RanchFight } from './estate-raid.js';
+import { HANDS_OFFLINE, HANDS_DEFENDED, loseRanch, winRanch, payToll } from './estate-raid-core.js';
 
 const sfx = new SFX();
 const ENGINE = { sj50: ['jet'], longbow: ['jet'], skylark: ['prop', { rpm: 2700, blades: 2 }], mule: ['prop', { rpm: 1700, blades: 4, turbine: true }], redtail: ['prop', { rpm: 2900, blades: 4 }] };
@@ -442,6 +444,7 @@ function buildCockpit(avx) {
 const EYE = new THREE.Vector3(-0.3, 2.0, -2.05), BASE_EYE = EYE.clone();
 function pickAircraft(id) { if (!AIRCRAFT[id]) return; st.aircraft = id; patchSave((s) => { s.aircraft = id; }); }
 function startFlight(fromId, toId, resume = null) {
+  if (fight.active) { netSend({ t: 'raid-quit' }); fight.stop(true); raid.side = null; toast('You left the fight.', 2500); }
   const from = ESTATE[fromId], to = toId ? ESTATE[toId] : null, rw = runwayOf(from);
   const type = (resume && resume.type) || st.aircraft, AC = AIRCRAFT[type]; st.flying = type;
   jet = new JetCore(type); jet.msl0 = MSL0; jet.ground = ground; EYE.fromArray(AC.eye); jet.wind = { dir: (250 + Math.random() * 50) * Math.PI / 180, kt: 4 + Math.random() * 10, gust: 0.6 + Math.random() * 0.8 };
@@ -674,7 +677,8 @@ function showForSale(e) {
   $('es-story-kicker').textContent = `${e.city.toUpperCase()} · FOR SALE`; $('es-story-title').textContent = `${e.estate} is for sale`;
   $('es-story-text').textContent = `You landed at ${e.estate} outside ${e.city}. The deed is ${cost ? cost.toLocaleString() + ' AFK' : 'free (your first)'} — you have ${d.afk.toLocaleString()} AFK. Buy it and it's yours: the house, the garage, the horses, the strip.`;
   $('es-story-go').textContent = d.afk >= cost ? `Buy ${e.estate} ▸` : 'Look around as a visitor ▸';
-  $('es-story-go').onclick = () => { if (d.afk >= cost) { const r = buyDeed(e.id); if (r.ok) { st.visitor = false; showChapter(e); return; } } $('es-story').hidden = true; };
+  $('es-story-go').onclick = () => { if (d.afk >= cost) { const r = buyDeed(e.id); if (r.ok) { st.visitor = false; netSend({ t: 'deeds', list: deeds().owned }); showChapter(e); return; } } $('es-story').hidden = true; };
+  netSend({ t: 'ranch-who', estate: e.id }); raid.askFor = e.id;
   $('es-story').hidden = false;
 }
 
@@ -719,7 +723,7 @@ function renderMenu() {
     go.textContent = owned ? 'Go home ▸' : cost === 0 ? 'Claim the deed ▸' : d.afk >= cost ? `Buy · ${cost.toLocaleString()} AFK` : `Need ${(cost - d.afk).toLocaleString()} more AFK`;
     go.disabled = !owned && d.afk < cost;
     go.addEventListener('click', () => {
-      if (!owned) { const r = buyDeed(e.id); if (!r.ok) { toast(`You need ${r.need} more AFK — run Truth Ave or a Ledger city to earn it.`); return; } toast(r.reason === 'free' ? `${e.estate} is yours. Welcome home.` : `Bought ${e.estate} for ${r.cost} AFK.`); }
+      if (!owned) { const r = buyDeed(e.id); if (!r.ok) { toast(`You need ${r.need} more AFK — run Truth Ave or a Ledger city to earn it.`); return; } netSend({ t: 'deeds', list: deeds().owned }); toast(r.reason === 'free' ? `${e.estate} is yours. Welcome home.` : `Bought ${e.estate} for ${r.cost} AFK.`); }
       enterEstate(e.id, true);
     });
     row.append(go); box.append(el);
@@ -754,11 +758,13 @@ function openMenu() {
 }
 
 /* ---------------- input ---------------- */
+addEventListener('keyup', (e) => { if (e.code === 'KeyX') fight.trigger = false; });
 addEventListener('keydown', (e) => {
   if (chatTyping()) return;
   keys.add(e.code);
   if (e.code === 'Escape') { openMenu(); return; }
   if (st.mode === 'estate' && e.code === 'KeyE') use();
+  if (fight.active && e.code === 'KeyX') fight.trigger = true; if (fight.active && e.code === 'KeyR') fight.reload(); if (fight.active && e.code === 'KeyC') fight.medkit();
   if (st.mode !== 'flight' || !jet) return;
   if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault();
   if (e.repeat) return;
@@ -802,7 +808,8 @@ $('es-prompt').addEventListener('click', use);
 // mouse look (drag) — walker orbit or cockpit head
 let drag = null;
 renderer.domElement.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY, id: e.pointerId }; if (!coarse && st.mode !== 'menu') renderer.domElement.requestPointerLock?.(); av?.unlockAudio(); });
-addEventListener('pointerup', () => { drag = null; });
+addEventListener('pointerup', () => { drag = null; fight.trigger = false; });
+renderer.domElement.addEventListener('pointerdown', (e) => { if (fight.active && e.button === 0 && (document.pointerLockElement || !coarse)) fight.trigger = true; });
 addEventListener('pointermove', (e) => {
   const locked = document.pointerLockElement === renderer.domElement; if (!locked && !drag) return;
   const dx = locked ? e.movementX : e.clientX - drag.x, dy = locked ? e.movementY : e.clientY - drag.y; if (drag) { drag.x = e.clientX; drag.y = e.clientY; }
@@ -835,12 +842,12 @@ thrSlider.el.addEventListener('change', () => { thrSlider.dragging = false; });
 const net = { ws: null, id: null, remote: new Map(), lastSent: 0, retry: 1500 };
 function netConnect() {
   try { net.ws = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/truth-ave/ws?city=sky'); } catch { return; }
-  net.ws.onopen = () => { net.retry = 1500; const s = loadSave(); netSend({ t: 'hello', rid: /^[a-f0-9]{24}$/.test(s.rid || '') ? s.rid : '', name: s.callsign || `Pilot ${CALLSIGN.slice(-3)}`, char: 'marcus', role: 'runner', b: false }); };
+  net.ws.onopen = () => { net.retry = 1500; const s = loadSave(); netSend({ t: 'hello', rid: /^[a-f0-9]{24}$/.test(s.rid || '') ? s.rid : '', name: s.callsign || `Pilot ${CALLSIGN.slice(-3)}`, char: 'marcus', role: 'runner', b: false, deeds: deeds().owned }); };
   net.ws.onmessage = (ev) => netReceive(ev.data);
   net.ws.onclose = () => { for (const r of net.remote.values()) scene.remove(r.mesh); net.remote.clear(); setTimeout(netConnect, net.retry = Math.min(20000, net.retry * 2)); };
   net.ws.onerror = () => {};
 }
-const netSend = (m) => { if (net.ws && net.ws.readyState === 1) try { net.ws.send(JSON.stringify(m)); } catch { /* */ } };
+const netSend = (m) => { if (window.Estates?.netSent) window.Estates.netSent.push(m); if (net.ws && net.ws.readyState === 1) try { net.ws.send(JSON.stringify(m)); } catch { /* */ } };
 function nameTag(text) {
   const c = document.createElement('canvas'), g = c.getContext('2d'); g.font = '700 34px system-ui'; const w = Math.ceil(g.measureText(text).width) + 28; c.width = w; c.height = 50; g.font = '700 34px system-ui';
   g.fillStyle = 'rgba(7,8,12,.78)'; g.fillRect(0, 0, w, 50); g.fillStyle = '#38e8ff'; g.textBaseline = 'middle'; g.fillText(text, 14, 27);
@@ -859,6 +866,7 @@ function netReceive(raw) {
   else if (m.t === 'leave') { comms.handle(m); const p = net.remote.get(m.id); if (p) { scene.remove(p.mesh); net.remote.delete(m.id); } }
   else if (m.t === 'pos') { const p = net.remote.get(m.id); if (p) { Object.assign(p, { tx: m.x, ty: m.y, tz: m.z, tyaw: m.yaw, s: m.s }); if (p.k !== m.k) { p.k = m.k; const at = p.mesh.position.clone(); scene.remove(p.mesh); p.mesh = remoteMesh(p); p.mesh.position.copy(at); } } }
   else if (m.t === 'name') { const p = net.remote.get(m.id); if (p) p.name = m.name; }
+  else if (['ranch', 'raid-start', 'raid-denied', 'raid-alert', 'raid-defender', 'raid-defender-left', 'hit', 'raid-wait', 'raid-over', 'raid-toll', 'refund'].includes(m.t)) raidReceive(m);
 }
 function netUpdate(dt) {
   const now = performance.now() / 1000;
@@ -883,6 +891,73 @@ const comms = createChat({
 });
 if (!params.has('offline')) netConnect();
 
+/* ---------------- Ranch raids: fight for someone's ranch, or defend yours (Truth Ave arsenal) ---------------- */
+const ezSay = (text) => { const c = copilot(); c.show(true); c.say(text, {}, 0, true); };
+const raid = { side: null, estate: null, askFor: null, waitT: 0, ownerOnline: false };
+const fight = new RanchFight({ scene, camera, ground: (x, z) => ground(x, z), blocked: (x, z) => blocked(x, z),
+  me: () => ({ x: me.x, z: me.z, y: ground(me.x, me.z), yaw: me.yaw, camYaw: me.camYaw, speed: me.speed, mesh: me.mesh }),
+  remote: (id) => net.remote.get(id)?.mesh || null,
+  sendHit: (to, dmg, head) => netSend({ t: 'hit', to, dmg, head }),
+  onEvent: (type) => {
+    if (type === 'down') { netSend({ t: 'down' }); toast(raid.side === 'raider' ? 'You went down. The ranch holds.' : 'You went down defending your ranch…', 4000); }
+    if (type === 'cleared') { toast('The ranch hands are down.', 3000); netSend({ t: 'raid-clear' }); }
+    if (type === 'medkit') patchSave((s) => { if (s.armory) s.armory.medkits = fight.medkits; });
+  } });
+const raidPanel = document.createElement('div'); raidPanel.className = 'rf-panel'; raidPanel.hidden = true; document.body.append(raidPanel);
+const raidBtn = document.createElement('button'); raidBtn.type = 'button'; raidBtn.className = 'rf-raid-btn'; raidBtn.hidden = true; raidBtn.textContent = '⚔ FIGHT FOR THIS RANCH'; document.body.append(raidBtn);
+function panel(kicker, title, text, buttons) {
+  raidPanel.textContent = ''; const k = document.createElement('div'); k.className = 'rf-k'; k.textContent = kicker; const h = document.createElement('h3'); h.textContent = title; const p = document.createElement('p'); p.textContent = text; raidPanel.append(k, h, p);
+  for (const [label, go, fn] of buttons) { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; if (go) b.className = 'go'; b.addEventListener('click', () => { raidPanel.hidden = true; fn?.(); }); raidPanel.append(b); }
+  raidPanel.hidden = false;
+}
+function beginRaid() { if (!st.estate || fight.active) return; netSend({ t: 'raid', estate: st.estate }); }
+raidBtn.addEventListener('click', beginRaid);
+function startFightHere(side, hands, opponent) {
+  const b = estates[st.estate]; raid.side = side; raid.estate = st.estate;
+  fight.start({ side, estate: st.estate, center: { x: b.e.x, z: b.e.z }, padY: b.pad.h ?? ground(b.e.x, b.e.z), hands, save: loadSave(), opponent });
+  if (!coarse) renderer.domElement.requestPointerLock?.();
+}
+function raidReceive(m) {
+  const E = (id) => ESTATE[id]?.estate || 'the ranch';
+  if (m.t === 'refund' && m.amount > 0) { patchSave((s) => { s.afk = (s.afk ?? 250) + m.amount; }); toast(`+${m.amount} AFK: ${m.note || 'refund'}`, 4000); return; }
+  if (m.t === 'ranch') {
+    if (m.estate !== st.estate || !st.visitor || !m.owner) { raidBtn.dataset.for = ''; return; }
+    $('es-story').hidden = true; raid.ownerOnline = m.online; raidBtn.dataset.for = m.estate;
+    panel(`${ESTATE[m.estate].city.toUpperCase()} · ${m.online ? 'OWNER ONLINE' : 'OWNER AWAY'}`, `${E(m.estate)} belongs to ${m.owner}`, `This ranch isn't for sale. Take it by force: ${m.online ? `${m.owner} gets 60 seconds to come defend it, with ranch hands holding the house until then` : `${HANDS_OFFLINE} ranch hands hold it while ${m.owner} is away`}. Win and the deed is yours, plus the loser's 20% AFK toll. Lose and you pay 20% of your AFK.`,
+      [['⚔ Fight for it', true, beginRaid], ['Just visiting', false, null]]);
+    return;
+  }
+  if (m.t === 'raid-denied') { toast({ busy: 'A fight is already on.', yours: 'That ranch is yours.', unowned: 'Nobody holds this ranch — buy the deed instead.', 'owner-busy': 'The owner is already in a fight. Try again soon.' }[m.reason] || 'No raid.', 3500); return; }
+  if (m.t === 'raid-start') { raidBtn.hidden = true; startFightHere('raider', m.online ? HANDS_DEFENDED : HANDS_OFFLINE, null); toast(`RAID ON ${E(m.estate)}! ${m.online ? `${m.owner} has 60 seconds to show up.` : `${m.owner} is away — take out the ranch hands.`} Click / X to fire, R reload, C medkit.`, 7000); ezSay(`We're taking ${E(m.estate)}. Stay low and clear the hands.`); return; }
+  if (m.t === 'raid-alert') {
+    raid.alertFor = m.estate; raid.alertBy = m.by;
+    panel('YOUR RANCH IS UNDER ATTACK', `${m.by} is raiding ${E(m.estate)}`, `Get there in 60 seconds and fight, or the ranch hands hold it alone. If they fall, the deed goes to ${m.by}, the ranch starts over and you pay a 20% AFK toll.`,
+      [['🛡 Defend it now', true, () => { if (st.mode === 'flight') { toast('Land first — then defend.', 3000); return; } if (st.mode !== 'estate' || st.estate !== m.estate) enterEstate(m.estate, false); setTimeout(() => { startFightHere('defender', 0, m.id); netSend({ t: 'raid-join' }); }, 400); }], ['Leave it to the hands', false, null]]);
+    ezSay(`${copilot().name}! ${m.by} is on your land at ${E(m.estate)}!`); return;
+  }
+  if (m.t === 'raid-defender') { fight.setOpponent(m.id); toast(`${m.name} came to defend the ranch. Take them down.`, 4000); return; }
+  if (m.t === 'raid-defender-left') { fight.setOpponent(null); toast(`${m.name} ran off. Finish the hands.`, 3000); return; }
+  if (m.t === 'hit') { fight.applyHit(m.dmg); return; }
+  if (m.t === 'raid-wait') { fight.note = m.owner ? 'TAKE DOWN THE OWNER' : `HOLD THE RANCH ${Math.ceil(m.ms / 1000)}s`; raid.waitT = Math.max(2, (m.ms || 4000) / 1000); return; }
+  if (m.t === 'raid-over') {
+    const was = raid.side; fight.stop(true); raid.side = null; fight.note = ''; let toll = 0, msg = '';
+    if (m.result === 'won') { patchSave((s) => winRanch(s, m.estate)); st.visitor = false; msg = `${E(m.estate)} is yours. ${m.vs} lost the deed and owes you their toll.`; ezSay(`It's ours. Welcome home to ${E(m.estate)}.`); }
+    else if (m.result === 'lost' && (was === 'defender' || m.by) && was !== 'raider') { patchSave((s) => { toll = loseRanch(s, m.estate); }); if (st.estate === m.estate) st.visitor = true; msg = `${m.by} took ${E(m.estate)}${m.offline ? ' while you were away' : ''}. The ranch starts over without you, and you paid a ${toll.toLocaleString()} AFK toll.${deeds().owned.length ? '' : ' Your next deed is free.'}`; }
+    else if (m.result === 'lost') { patchSave((s) => { toll = payToll(s); }); msg = `The raid failed. You paid ${m.vs} a ${toll.toLocaleString()} AFK toll.`; }
+    else if (m.result === 'held') msg = `You held ${E(m.estate)}! ${m.by} pays you their toll.`;
+    else msg = 'The raid was called off.';
+    if (m.result === 'lost') netSend({ t: 'raid-toll', amt: toll });
+    netSend({ t: 'deeds', list: deeds().owned });
+    panel('RANCH RAID', m.result === 'won' || m.result === 'held' ? 'VICTORY' : m.result === 'lost' ? 'DEFEAT' : 'CALLED OFF', msg, [['OK', true, null]]);
+    return;
+  }
+  if (m.t === 'raid-toll') { patchSave((s) => { s.afk = (s.afk ?? 250) + m.amt; }); toast(`+${m.amt.toLocaleString()} AFK toll from ${m.from}.`, 5000); }
+}
+function raidFrame(dt) {
+  if (fight.active && fight.cleared && raid.side === 'raider' && raid.waitT > 0) { raid.waitT -= dt; if (raid.waitT <= 0) netSend({ t: 'raid-clear' }); }
+  raidBtn.hidden = !(st.visitor && !fight.active && raidBtn.dataset.for === st.estate && net.ws && net.ws.readyState === 1);
+}
+
 /* ---------------- GPS readout (every vehicle: the jet, you on foot or horseback) ---------------- */
 const gpsEl = document.createElement('div'); gpsEl.className = 'es-tag'; gpsEl.id = 'es-gps'; document.body.append(gpsEl);
 const credit = document.createElement('div'); credit.className = 'es-help'; credit.id = 'es-credit'; credit.textContent = `${IMAGERY_CREDIT} · ${TERRAIN_CREDIT}`; document.body.append(credit);
@@ -899,7 +974,7 @@ function loop(now) {
   requestAnimationFrame(loop);
   const dt = Math.min(0.05, (now - last) / 1000); last = now; st.t += dt;
   if (st.mode !== 'estate') { st.amb?.update({ speed: 0, vol: 0 }); farmEl.hidden = true; }
-  if (st.mode === 'estate') { walk(dt); missionFrame(dt); storyFrame(dt); beatFrame(dt); landSounds(dt); st.farmT = (st.farmT || 0) - dt; if (st.farmT <= 0) { st.farmT = 1.5; farmHud(); } }
+  if (st.mode === 'estate') { walk(dt); fight.update(dt); raidFrame(dt); missionFrame(dt); storyFrame(dt); beatFrame(dt); landSounds(dt); st.farmT = (st.farmT || 0) - dt; if (st.farmT <= 0) { st.farmT = 1.5; farmHud(); } }
   else if (st.mode === 'flight' && jet && !st.paused) flyFrame(dt);
   else if (st.mode === 'menu') { const e = ESTATE[deeds().owned[0] || 'kc'], a = st.t * 0.05; const py = estates[e.id].pad.h ?? 0; camera.position.set(e.x + Math.sin(a) * 260, py + 90, e.z + Math.cos(a) * 260); camera.lookAt(e.x, py + 10, e.z - 60); }
   // estates near the camera animate and draw
@@ -922,5 +997,5 @@ const at = params.get('at');
 if (at && deeds().owned.includes(at)) enterEstate(at, true);
 addEventListener('pagehide', autosave);
 
-window.Estates = { airPatrol, startStory, storyArrive: (id) => storyArrive(ESTATE[id]), get story() { return st.story; }, beat, startTractor: () => startTractor(estates[st.estate]), endTractor, paintField, farmHud, sfx, get jukebox() { return jukebox; }, get ezc() { return ezc; }, simulateGround(sec) { for (let i = 0; i < sec * 30 && st.mode === 'estate'; i++) { st.t += 1 / 30; walk(1 / 30); missionFrame(1 / 30); } }, keys, startMission, openStable, mount, dismount, setPets, patrol, get mission() { return st.mission; }, terrain, ground, simulate(sec) { for (let i = 0; i < sec * 60 && st.mode === 'flight' && jet && !st.ended; i++) { st.t += 1 / 60; flyFrame(1 / 60); } }, toggleAP: () => toggleAP(), autoland: () => autoland(), ptt: () => ptt(), setView: (v) => setView(v), camera, scene, renderer, st, estates, get jet() { return jet; }, get atc() { return atc; }, get av() { return av; }, startFlight, enterEstate, autosave, me, imagery, deeds, buyDeed, net, comms, toLonLat };
+window.Estates = { fight, raid, raidReceive, netSent: [], enterEstate, get st() { return st; }, get me() { return me; }, airPatrol, startStory, storyArrive: (id) => storyArrive(ESTATE[id]), get story() { return st.story; }, beat, startTractor: () => startTractor(estates[st.estate]), endTractor, paintField, farmHud, sfx, get jukebox() { return jukebox; }, get ezc() { return ezc; }, simulateGround(sec) { for (let i = 0; i < sec * 30 && st.mode === 'estate'; i++) { st.t += 1 / 30; walk(1 / 30); missionFrame(1 / 30); } }, keys, startMission, openStable, mount, dismount, setPets, patrol, get mission() { return st.mission; }, terrain, ground, simulate(sec) { for (let i = 0; i < sec * 60 && st.mode === 'flight' && jet && !st.ended; i++) { st.t += 1 / 60; flyFrame(1 / 60); } }, toggleAP: () => toggleAP(), autoland: () => autoland(), ptt: () => ptt(), setView: (v) => setView(v), camera, scene, renderer, st, estates, get jet() { return jet; }, get atc() { return atc; }, get av() { return av; }, startFlight, enterEstate, autosave, me, imagery, deeds, buyDeed, net, comms, toLonLat };
 void DEED_PRICE; void pfdCanvas;
