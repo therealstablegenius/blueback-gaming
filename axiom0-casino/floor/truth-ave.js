@@ -117,7 +117,7 @@ if (CITY.text.length) {
   if (CITY.story) {
     const h1 = document.querySelector('#intro-screen h1');
     if (h1) {
-      const k = document.createElement('div'); k.className = 'mono story-kicker'; k.textContent = CITY.story.title;
+      const k = document.createElement('div'); k.className = 'mono story-kicker'; k.textContent = CITY.story.title; k.hidden = CITY.story.title === h1.textContent; // no second copy of the game's name
       const p = document.createElement('p'); p.className = 'story-intro'; p.textContent = CITY.story.intro;
       h1.after(k, p);
     }
@@ -1059,7 +1059,7 @@ $('clip-save').addEventListener('click', () => {
   const a = document.createElement('a'); a.href = clipUrl; a.download = clipFileName(); document.body.append(a); a.click(); a.remove();
 });
 $('clip-share').addEventListener('click', async () => {
-  try { await navigator.share({ files: [new File([clipBlob], clipFileName(), { type: clipBlob.type })], title: 'Kansas City: Truth Ave Relay' }); } catch { /* cancelled */ }
+  try { await navigator.share({ files: [new File([clipBlob], clipFileName(), { type: clipBlob.type })], title: cityText('Kansas City: Truth Ave Relay') }); } catch { /* cancelled */ }
 });
 $('clip-close').addEventListener('click', () => {
   const v = $('clip-video'); v.pause(); v.removeAttribute('src'); v.load(); v.hidden = true;

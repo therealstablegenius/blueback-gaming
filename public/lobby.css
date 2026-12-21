@@ -17,3 +17,14 @@
 }
 .solo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin:10px 0 16px}
 .werewolf-art{background-image:radial-gradient(circle at 74% 30%,#f7e7b0 0 13%,rgba(247,231,176,.22) 14% 22%,transparent 23%),linear-gradient(180deg,#1b2347 0%,#0c0f1e 70%,#06070d 100%);background-size:auto}
+
+/* The Howard Rice Universe invitation (front page) */
+.invite{padding:64px 5.3%;border-block:1px solid #8b5cf659;background:radial-gradient(70% 90% at 100% 0%,#8b5cf647,transparent 70%),radial-gradient(60% 80% at 0% 100%,#14b8a638,transparent 70%),#0a0812}
+.invite-head{max-width:760px}.invite h2{margin:8px 0 14px;font-size:clamp(1.9rem,4.4vw,3.3rem);line-height:1.1;text-wrap:balance}.invite p{margin:0 0 12px;color:#d9d2e8}
+.invite .invite-lede{color:var(--gold2);font-size:1.15rem}.invite h3{margin:26px 0 14px;font-size:1.1rem;color:#9ff5e6}
+.invite-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}
+.invite-list a{display:block;height:100%;padding:14px 16px;border:1px solid #ffffff24;border-radius:10px;background:#0c0a14cc;color:inherit;text-decoration:none}
+.invite-list a:hover,.invite-list a:focus-visible{border-color:#5eead4;background:#15102a}.invite-list a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.invite-list strong{display:block;color:#fff;font-size:1.05rem}.invite-list span{display:block;margin-top:4px;color:#c9c2d6;font-size:.94rem}
+.invite-close{max-width:760px;margin-top:28px}.invite-close .gold-button{display:inline-block;margin-top:8px}
+@media(max-width:820px){.invite{padding:45px 5%}.club-nav nav{flex-wrap:wrap;row-gap:8px}}

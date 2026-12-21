@@ -1266,6 +1266,10 @@ test('The Kansas City Werewolf: London is a complete, routed, left-hand city wit
  assert.equal(Object.keys(L.story.beats).length, 9, 'a London lesson at every stage');
  // the werewolf's Kansas City and Truth Ave survive the word swap (non-breaking spaces)
  assert.match(L.story.intro, /Kansas\u00a0City/); assert.match(L.story.intro, /Truth\u00a0Ave/);
+ // the game's name, everywhere it shows
+ const word = (s) => L.text.reduce((o, [re, to]) => o.replace(re, to), s).replace(/\u00a0/g, ' ');
+ assert.equal(L.title.replace(/\u00a0/g, ' '), 'KANSAS CITY WEREWOLF IN LONDON'); assert.equal(word('KANSAS CITY: TRUTH AVE RELAY'), 'KANSAS CITY WEREWOLF IN LONDON'); assert.equal(word('Kansas City: Truth Ave Relay'), 'Kansas City Werewolf in London');
+ assert.equal(word(word('to open Truth Ave.')), 'to open the Fold.'); assert.match(fs.readFileSync('axiom0-casino/floor/werewolf.html', 'utf8'), /<h2>Kansas City Werewolf in London<\/h2>/);
  // buses keep left: the paired north/south routes swapped lanes
  const x = L.transit[0].lane, y = L.transit[1].lane; assert.ok(x !== y);
  const traffic = fs.readFileSync('axiom0-casino/floor/truth-ave-traffic.js', 'utf8'); assert.match(traffic, /CITY\.leftHand \? -1 : 1/);
@@ -1277,4 +1281,5 @@ test('The Kansas City Werewolf: London is a complete, routed, left-hand city wit
  const build = fs.readFileSync('deploy/build-casino.mjs', 'utf8'); for (const f of ['london-landmarks.js', 'werewolf.html', 'werewolf.css']) assert.ok(build.includes(`'${f}'`), f);
  const hubPage = fs.readFileSync('axiom0-casino/floor/werewolf.html', 'utf8'); assert.match(hubPage, /href="\/london"/); assert.match(hubPage, /Dubai/); assert.match(hubPage, /World Tour/);
  const lobby = fs.readFileSync('public/index.html', 'utf8'); assert.match(lobby, /room-werewolf/); assert.match(lobby, /href="\/werewolf"/);
+ assert.match(lobby, /id="invitation"/); assert.match(lobby, /invited to the Howard Rice Universe/);
 });

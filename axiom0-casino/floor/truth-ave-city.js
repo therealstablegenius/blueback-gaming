@@ -432,7 +432,7 @@ const JC = makeCity({
 // London: the Kansas City Werewolf's first city outside Missouri. Westminster to the Tower of London.
 // Traffic drives on the left. Stage facts are real; buildings stream from OpenStreetMap when online.
 const LDN = makeCity({
-  id: 'ldn', name: 'London', short: 'LDN', grid: 'LONDON GRID', police: 'MET POLICE', title: 'THE KANSAS CITY WEREWOLF: LONDON', game: 'The London Howl', bus: 'LONDON BUS', leftHand: true, werewolf: true,
+  id: 'ldn', name: 'London', short: 'LDN', grid: 'LONDON GRID', police: 'MET POLICE', title: 'KANSAS\u00a0CITY WEREWOLF IN LONDON', game: 'Kansas\u00a0City Werewolf in London', bus: 'LONDON BUS', leftHand: true, werewolf: true,
   anchor: Object.freeze({ lat: 51.5074, lon: -0.1278, alt: 20.0 }), // Charing Cross
   landmarks: [
     { name: 'COVENT GARDEN SAFE HOUSE', lat: 51.5117, lon: -0.1235, task: '1. Wake the Wolf in the Covent Garden Safe House' },
@@ -475,7 +475,7 @@ const LDN = makeCity({
     { zone: 'BIG BEN', title: '9. CURSE BREAKER: Climb Elizabeth Tower and Ring Big Ben' },
   ],
   story: {
-    title: 'THE LONDON HOWL',
+    title: 'KANSAS\u00a0CITY WEREWOLF IN LONDON',
     intro: 'You were bitten on Truth Ave and you ran. Kansas City to Heathrow, the moon behind you the whole way. Tonight it rises full over the Thames and the Kansas City werewolf wakes up in a Covent Garden safe house with no passport and no pack. Howard, the Oracle, followed you across the ocean. He says the curse breaks for one sound only: Big Ben, rung by your own hands. Eight stages carry you across London. The ninth is the bell.',
     scripts: {
       intro: "Good evening, wolf. You ran a long way from Truth Ave to end up on my side of the river. London has kept its ledgers since the Normans, and tonight yours opens at Covent Garden. Eight stages across the city. The ninth is the bell in Elizabeth Tower. Ring it and the curse breaks.",
@@ -513,7 +513,9 @@ const LDN = makeCity({
     },
   },
   text: [
-    [/TRUTH AVE RELAY/g, 'THE LONDON HOWL'], [/Truth Ave Relay/g, 'The London Howl'], [/(^|[.!?:]\s+)Truth Ave/g, '$1The London Howl'], [/TRUTH AVE/g, 'THE LONDON HOWL'], [/Truth Ave/g, 'the London Howl'], [/TRUTH-AVE/g, 'THE LONDON HOWL'], [/the the London Howl/g, 'the London Howl'], [/THE THE LONDON HOWL/g, 'THE LONDON HOWL'],
+    // The game's own name first (non-breaking space: its Kansas City survives the swap below), then the gate, which London calls the Fold.
+    [/(KANSAS CITY: )?TRUTH AVE RELAY/g, 'KANSAS\u00a0CITY WEREWOLF IN LONDON'], [/(Kansas City: )?Truth Ave Relay/g, 'Kansas\u00a0City Werewolf in London'], [/SETTINGS — TRUTH AVE/g, 'SETTINGS — KANSAS\u00a0CITY WEREWOLF IN LONDON'], [/Truth Ave clip/g, 'Kansas\u00a0City Werewolf in London clip'],
+    [/(^|[.!?:]\s+)Truth Ave/g, '$1The Fold'], [/TRUTH[ -]AVE/g, 'THE FOLD'], [/Truth Ave/g, 'the Fold'], [/\b([Tt])he the Fold/g, '$1he Fold'], [/THE THE FOLD/g, 'THE FOLD'],
     [/KANSAS CITY/g, 'LONDON'], [/Kansas City/g, 'London'], [/\bKCMO\b/g, 'LONDON'], [/\bKCPD\b/g, 'MET POLICE'],
     [/INDEPENDENCE AVE(NUE)?/g, 'THE STRAND'], [/Independence Ave(nue)?/g, 'the Strand'], [/Independence/g, 'the Strand'],
     [/CLIFF DRIVE/g, 'THE SOUTH BANK'], [/Cliff Drive/g, 'the South Bank'],
