@@ -8,6 +8,7 @@
 import * as THREE from './three.module.js';
 import { ROUTE, Table, Truck, RIG, brokerLine, START_CASH, WIN_CASH, JAIL } from './diesel-core.js';
 import { pbr } from './kc-kit.js';
+import { createKCSky } from './kc-sky.js';
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -435,11 +436,13 @@ function loop(now) {
   // storm weather near the storm stops
   const storm = t && st.cam !== 'table' && depots.some((d) => d.storm && Math.hypot(d.lotC.x - t.x, d.lotC.z - t.z) < 500);
   rain.visible = !!storm; if (storm) { rain.position.copy(camera.position); const p = rain.geometry.attributes.position; for (let i = 0; i < p.count; i++) { let y = p.getY(i) - dt * 30; if (y < -20) y = 30; p.setY(i, y); } p.needsUpdate = true; }
-  scene.background.set(storm ? 0x5a6470 : 0xa9c8e4); hemi.intensity = storm ? 0.55 : 1.0; sun.intensity = storm ? 0.6 : 2.5;
+  if (storm) { scene.background.set(0x5a6470); hemi.intensity = 0.55; sun.intensity = 0.6; } else if (st.wasStorm) kcSky.refresh(); st.wasStorm = !!storm; // a stop's storm, else the real KC sky
   const fx = t && st.cam !== 'table' ? t : { x: 0, z: 0 }; sun.position.set(fx.x + 120, 300, fx.z + 80); sun.target.position.set(fx.x, 0, fx.z);
   soundFrame(D ? t : null);
   renderer.render(scene, camera);
 }
+const kcSky = createKCSky(THREE, { scene, camera, selfTick: true }); // real Kansas City time and weather (kc-sky.js)
+window.__kcSky = kcSky;
 setupMenu(); requestAnimationFrame(loop);
 window.StartYoDiesel = { get table() { return table; }, st, trucks, rigs, depots, keys, project, pointAt, STOP_S, LOOP, doRoll, choose, answer, yardDog, nextTurn, stopXZ, simulate(sec) { for (let i = 0; i < sec * 30; i++) { if (st.phase === 'drive') driveFrame(1 / 30); else if (st.phase === 'auto') autoFrame(1 / 30); } } };
 void START_CASH; void JAIL;

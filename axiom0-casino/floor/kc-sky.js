@@ -52,16 +52,21 @@ export function skyLook(daylight, kind) {
   const sky = dayC.map((v, i) => nightC[i] + (v - nightC[i]) * d);
   if (kind === 'snow') for (let i = 0; i < 3; i++) sky[i] = sky[i] * 0.7 + 0.25 * d + 0.04;
   const fogFar = kind === 'fog' ? 70 : kind === 'storm' ? 160 : kind === 'rain' || kind === 'snow' ? 220 : kind === 'cloudy' ? 420 : 900;
-  return { sky, sun: d * (1 - gloom * 0.85), hemi: 0.12 + 0.88 * d * (1 - gloom * 0.4), fogFar, fogNear: fogFar * 0.08, rain: kind === 'rain' ? 1 : kind === 'storm' ? 1.6 : 0, snow: kind === 'snow' ? 1 : 0, lightning: kind === 'storm', night: d < 0.25 };
+  return { sky, sun: d * (1 - gloom * 0.85), hemi: 0.22 + 0.78 * d * (1 - gloom * 0.4), fogFar, fogNear: fogFar * 0.08, rain: kind === 'rain' ? 1 : kind === 'storm' ? 1.6 : 0, snow: kind === 'snow' ? 1 : 0, lightning: kind === 'storm', night: d < 0.25 };
 }
 
 /** Attach the live KC sky to a three.js scene. Keeps the game's own light levels as the "full day" values. */
-export function createKCSky(THREE, { scene, sun = null, hemi = null, ambient = null, fog = true, chip = true, onChange = null } = {}) {
+/** mode 'full' (default): sky, fog, sun and fill light follow KC time + weather. mode 'weather': the game keeps its own sky and sun
+ *  (it already follows KC time) and gets the falling rain / snow, the lightning and the strip. fogDistance:false keeps the game's
+ *  own fog distances (flight and river games set them every frame). camera + selfTick: runs on its own animation frame. */
+export function createKCSky(THREE, { scene, sun = null, hemi = null, ambient = null, fog = true, chip = true, onChange = null, mode = 'full', fogDistance = true, camera = null, selfTick = false } = {}) {
+  if (!sun) sun = scene.children.find((o) => o.isDirectionalLight) || null; if (!hemi) hemi = scene.children.find((o) => o.isHemisphereLight) || null; // the game's own sun and fill
   const q = new URLSearchParams(location.search), force = q.get('sky'), forceWx = q.get('wx');
   const base = { sun: sun ? sun.intensity : 0, hemi: hemi ? hemi.intensity : 0, ambient: ambient ? ambient.intensity : 0 };
   const state = { hours: 12, daylight: 1, kind: forceWx || 'clear', weather: null, look: null, night: false, label: '' };
-  if (fog && !scene.fog) scene.fog = new THREE.Fog(0x000000, 60, 900);
-  if (!(scene.background && scene.background.isColor)) scene.background = new THREE.Color(0x88aacc);
+  const full = mode === 'full';
+  if (full && fog && !scene.fog) scene.fog = new THREE.Fog(0x000000, 60, 900);
+  if (full && !(scene.background && scene.background.isColor)) scene.background = new THREE.Color(0x88aacc);
   // precipitation: a box of streaks (rain) or flakes (snow) that follows the camera
   const N = 2600, pos = new Float32Array(N * 3), vel = new Float32Array(N); const R = 38, H = 26;
   for (let i = 0; i < N; i++) { pos[i * 3] = (Math.random() - 0.5) * 2 * R; pos[i * 3 + 1] = Math.random() * H; pos[i * 3 + 2] = (Math.random() - 0.5) * 2 * R; vel[i] = 0.7 + Math.random() * 0.6; }
@@ -78,8 +83,8 @@ export function createKCSky(THREE, { scene, sun = null, hemi = null, ambient = n
     state.daylight = force === 'day' ? 1 : force === 'night' ? 0 : daylightAt(c.hours, rise, set);
     state.kind = forceWx || (w ? w.kind : 'clear'); state.night = state.daylight < 0.25;
     const L = state.look = skyLook(state.daylight, state.kind);
-    scene.background.setRGB(...L.sky); if (scene.fog) { scene.fog.color.setRGB(...L.sky); if (scene.fog.isFog) { scene.fog.near = L.fogNear; scene.fog.far = L.fogFar; } }
-    if (sun) sun.intensity = base.sun * L.sun; if (hemi) hemi.intensity = base.hemi * L.hemi; if (ambient) ambient.intensity = base.ambient * L.hemi;
+    if (full) { scene.background.setRGB(...L.sky); if (scene.fog) { scene.fog.color.setRGB(...L.sky); if (scene.fog.isFog && fogDistance) { scene.fog.near = L.fogNear; scene.fog.far = L.fogFar; } }
+      if (sun) sun.intensity = base.sun * L.sun; if (hemi) hemi.intensity = base.hemi * L.hemi; if (ambient) ambient.intensity = base.ambient * L.hemi; }
     precip.material = L.snow ? snowM : rainM; precip.visible = !!(L.rain || L.snow);
     state.label = `KCMO · ${c.date} · ${c.time}${w && w.ok ? ` · ${w.tempF}°F · ${WX_LABEL[state.kind]}` : forceWx ? ` · ${WX_LABEL[state.kind] || state.kind}` : ' · weather unavailable'}`;
     if (el) el.textContent = state.label;
@@ -88,7 +93,7 @@ export function createKCSky(THREE, { scene, sun = null, hemi = null, ambient = n
   apply();
   fetchKCWeather().then((w) => { state.weather = w; apply(); });
   let tick = 0, wxTick = 0;
-  return {
+  const api = {
     state,
     update(dt, camera) {
       if ((tick -= dt) <= 0) { tick = 20; apply(); }
@@ -103,6 +108,9 @@ export function createKCSky(THREE, { scene, sun = null, hemi = null, ambient = n
       if (L.lightning) { nextBolt -= dt; if (nextBolt <= 0) { nextBolt = 5 + Math.random() * 12; flashT = 0.35; } flashT = Math.max(0, flashT - dt); flash.intensity = flashT > 0 ? (Math.sin(flashT * 60) > 0 ? 3.5 : 0.6) : 0; } else flash.intensity = 0;
     },
     refresh: apply,
-    dispose() { scene.remove(precip, flash); el?.remove(); },
+    dispose() { stop = true; scene.remove(precip, flash); el?.remove(); },
   };
+  let stop = false;
+  if (selfTick && camera) { let last = performance.now(); const tickF = (now) => { if (stop) return; requestAnimationFrame(tickF); const dt = Math.min(0.05, (now - last) / 1000); last = now; api.update(dt, camera); }; requestAnimationFrame(tickF); }
+  return api;
 }

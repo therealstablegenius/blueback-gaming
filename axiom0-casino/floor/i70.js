@@ -15,6 +15,7 @@ import { GATEWAYS, CITY_ORDER, CITY_GAME, tripDir, pendingDeparture, arriveCity 
 import { createCopilot } from './ez-copilot.js';
 import { createJukebox, pickFor, placeForMile } from './bb-music.js';
 import { heistJob } from './heist-hook.js';
+import { createKCSky, kcClock } from './kc-sky.js';
 let jukebox = null;
 const ez = createCopilot({ name: () => { try { return JSON.parse(localStorage.getItem('bb-truth-ave-v1') || '{}').callsign || null; } catch { return null; } } });
 
@@ -37,7 +38,7 @@ const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'hi
 renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping; $('stage').appendChild(renderer.domElement);
 const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(68, 16 / 9, 0.3, 2600);
-const hour = (() => { const t = window.__bbTime ? new Date(window.__bbTime) : new Date(); return t.getHours() + t.getMinutes() / 60; })();
+const hour = (() => { const t = window.__bbTime ? new Date(window.__bbTime) : new Date(); return kcClock(t).hours; })(); // the clock in Kansas City
 const NIGHT = params.get('night') === '1' || (params.get('night') !== '0' && (hour < 6.5 || hour > 18.5));
 const SKY = new THREE.Color(NIGHT ? 0x0b1020 : 0x9cc4e4); scene.background = SKY; scene.fog = new THREE.Fog(SKY, 180, NIGHT ? 900 : 1500);
 scene.add(new THREE.HemisphereLight(NIGHT ? 0x34406a : 0xdfefff, NIGHT ? 0x0a0c10 : 0x56603a, NIGHT ? 0.55 : 1.1));
@@ -564,6 +565,8 @@ function loop(now) {
   else { const t = now / 1000, s = 2 * S + t * 18; camera.position.copy(pos(s, -24, 7)); camera.lookAt(pos(s + 60, 10, 2)); st.s = s; updateWorld(); }
   renderer.render(scene, camera);
 }
+const kcSky = createKCSky(THREE, { scene, camera, selfTick: true, mode: 'weather' }); // real Kansas City time and weather (kc-sky.js)
+window.__kcSky = kcSky;
 requestAnimationFrame(loop);
 if (coarse || params.has('touch')) document.body.classList.add('touch');
 window.I70 = { gpsAtMile, st, start, startTrip, rideOut, get radar() { return RADAR; }, MODES, tryExit, openStop, troopers, traffic, frame, pos, S, step: (dt) => step(dt), STOPS, EXITS };

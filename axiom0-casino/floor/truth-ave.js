@@ -48,6 +48,7 @@ import { ARTISTS, pickFor } from './bb-music.js';
 import { GATEWAYS, CITY_ORDER, tripMiles, leaveCity, takeArrival } from './truth-ave-travel.js';
 import { ESTATE } from './estates-data.js';
 import { ProspectMission } from './prospect-mission.js';
+import { createKCSky } from './kc-sky.js';
 
 const $ = (id) => document.getElementById(id);
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1761,6 +1762,8 @@ function tuneResolution(frameMs) {
   if (r !== DRS.ratio) { DRS.ratio = r; renderer.setPixelRatio(r); if (composer) { composer.setPixelRatio?.(r); composer.setSize(window.innerWidth, window.innerHeight); } }
 }
 let prospectJob = null;
+const kcSky = createKCSky(THREE, { scene, camera, selfTick: true, mode: 'weather' }); // real Kansas City time and weather (kc-sky.js): Truth Ave keeps its own real sun; this adds the falling rain/snow and the strip
+window.__kcSky = kcSky;
 function animate() {
   requestAnimationFrame(animate);
   const raw = clock.getDelta(), dt = Math.min(raw, 0.05), t = clock.elapsedTime;

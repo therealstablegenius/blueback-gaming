@@ -19,6 +19,7 @@ import { AirPatrol, PATROL_CALLS } from './air-patrol.js';
 import { SFX } from './bb-sfx.js';
 import { createCopilot } from './ez-copilot.js';
 import { createJukebox, pickFor } from './bb-music.js';
+import { createKCSky } from './kc-sky.js';
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -353,6 +354,8 @@ function loop(now) {
   if (st.phase === 'fly' || st.phase === 'paused') { st.hudT = (st.hudT || 0) - dt; if (st.hudT <= 0) { st.hudT = 0.15; hud(); drawMap(); } }
   renderer.render(scene, camera);
 }
+const kcSky = createKCSky(THREE, { scene, camera, selfTick: true }); // real Kansas City time and weather (kc-sky.js)
+window.__kcSky = kcSky;
 renderMenu(); requestAnimationFrame(loop);
 $('pm-credit').textContent = `${IMAGERY_CREDIT} · ${TERRAIN_CREDIT}`;
 window.SkyRun = { st, get pm() { return pm; }, startMission, keys, patrol, MISSIONS, CASTLE, BBQ, FUEL, flyFrame, end, simulate(sec) { for (let i = 0; i < sec * 20 && st.phase === 'fly'; i++) flyFrame(0.05); }, camera, scene, thermalAt };

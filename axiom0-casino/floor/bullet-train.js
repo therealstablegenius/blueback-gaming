@@ -16,6 +16,7 @@ import { ImageryGround, IMAGERY_CREDIT } from './geo-tiles.js';
 import { createCopilot } from './ez-copilot.js';
 import { createJukebox } from './bb-music.js';
 import { heistJob } from './heist-hook.js';
+import { createKCSky } from './kc-sky.js';
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -379,6 +380,8 @@ function loop(now) {
   if (cab.group.visible) { const ii = idxAt(st.s); cab.update(dt, { mph: tr.mph, limitMph: Math.min(600, postedAt(st.s, st.dir) * MPH), notch: st.notch / 10, brake: keys.has('KeyX') || touch.emerg ? 1 : keys.has('Space') || touch.brake ? 0.7 : 0, tilt: tr.tilt, accelG: tr.accelG, pipe: tr.pipe, amps: tr.amps, slip: tr.slip, cabPa: tr.cabPa, heat: tr.heat, odo: tr.odo, signal: st.signal || { text: 'CLEAR 600', color: '#00ff9d' }, brakeNow: st.brakeNow }); void ii; }
   audioFrame(); renderer.render(scene, camera);
 }
+const kcSky = createKCSky(THREE, { scene, camera, selfTick: true }); // real Kansas City time and weather (kc-sky.js)
+window.__kcSky = kcSky;
 requestAnimationFrame(loop);
 $('bt-credit').textContent = `${IMAGERY_CREDIT}. The line runs beside I-70 on its real mile markers and GPS; the train, the cows and the questions are the game.`;
 window.BulletTrain = { st, scene, imagery, ground, get tr() { return tr; }, keys, start, answer, derail, LEN, STATION, limit, fatal, idxAt, mileAtIdx, nextCurve, postedAt, trackAt, simulate(sec, inp) { for (let k = 0; k < sec * 20 && st.phase === 'run'; k++) step(0.05); }, setNotch(n) { st.notch = n; } };

@@ -11,6 +11,7 @@ import { pbr } from './kc-kit.js';
 import { createCopilot } from './ez-copilot.js';
 import { createJukebox, pickFor } from './bb-music.js';
 import { heistJob } from './heist-hook.js';
+import { createKCSky } from './kc-sky.js';
 import('./riverboat-art.js').catch(() => {}); // photoreal plates: pure enhancement — they can never take the game down
 
 const $ = (id) => document.getElementById(id);
@@ -372,6 +373,8 @@ function loop(now) {
   sun.position.set(camera.position.x + 150, 320, camera.position.z + 100); sun.target.position.set(boat.x, 0, boat.z);
   renderer.render(scene, camera);
 }
+const kcSky = createKCSky(THREE, { scene, camera, selfTick: true, fogDistance: false }); // real Kansas City time and weather (kc-sky.js)
+window.__kcSky = kcSky;
 requestAnimationFrame(loop);
 // the Great Loop planner (menu)
 {

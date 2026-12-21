@@ -20,6 +20,7 @@ import { LocalDeck } from './truth-ave-radio.js';
 import { RUNNERS, buildHuman, buildHoward, animateHuman } from './truth-ave-humans.js';
 import { pbr, skylineLandmark, paseoFountain, kitOn, QUALITY_LOW } from './kc-kit.js';
 import { loadSettings, applySubtitles, installRemap, GamepadInput, renderSettings, diff } from './game-input.js';
+import { createKCSky } from './kc-sky.js';
 
 const $ = (id) => document.getElementById(id);
 // Full quality on every device by default (Howard's call); ?quality=low brings back the low-power mode.
@@ -721,6 +722,8 @@ $('kc-settings-close').addEventListener('click', closeSettings);
 
 /* ---------- main loop ---------- */
 const clock = new THREE.Clock();
+const kcSky = createKCSky(THREE, { scene, camera, selfTick: true, mode: 'weather' }); // Killa City stays a night arena; KC's real rain and snow fall in it
+window.__kcSky = kcSky;
 function frame() {
   requestAnimationFrame(frame);
   const dt = Math.min(clock.getDelta(), 0.05);

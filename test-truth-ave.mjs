@@ -1167,6 +1167,9 @@ test('PASEO: the real route, Howard and his lines, the fight, the mansion one-on
  assert.equal(K.kcClock(new Date('2026-12-21T06:16:00Z')).time, '12:16 AM'); assert.equal(K.daylightAt(0.3, 7.5, 17), 0); assert.ok(K.daylightAt(12.3, 7.5, 17) > 0.9);
  assert.equal(K.weatherKind(0), 'clear'); assert.equal(K.weatherKind(63), 'rain'); assert.equal(K.weatherKind(73), 'snow'); assert.equal(K.weatherKind(95), 'storm'); assert.equal(K.weatherKind(45), 'fog');
  const L = K.skyLook(0, 'snow'); assert.equal(L.snow, 1); assert.ok(L.night); assert.ok(K.skyLook(1, 'storm').lightning);
+ // every outdoor game runs on real KC time and weather
+ for (const g of ['bullet-train.js', 'paramotor.js', 'estates.js', 'riverboat.js', 'diesel.js', 'i70.js', 'truth-ave.js', 'killa-city.js', 'paseo.js', 'paseo-mansion.js']) assert.match(fs.readFileSync(`axiom0-casino/floor/${g}`, 'utf8'), /createKCSky\(THREE/, g);
+ assert.match(fs.readFileSync('axiom0-casino/floor/i70.js', 'utf8'), /kcClock\(t\)\.hours/, 'I-70 night follows the KC clock');
  // the page
  const html = fs.readFileSync('axiom0-casino/floor/paseo.html', 'utf8'); assert.doesNotMatch(html, /<style|style="/);
  const mansion = fs.readFileSync('axiom0-casino/floor/paseo-mansion.js', 'utf8'); assert.match(mansion, /buildHoward/); assert.match(mansion, /pool2/); assert.match(mansion, /PANCAKE_LINES/);

@@ -33,6 +33,7 @@ import { RanchFight } from './estate-raid.js';
 import { buildHouse, paintTV, homography, houseStep, DOOR as HOUSE_DOOR, DOOM_VIDEOS, LEVEL_NAMES, roomAt, FLOOR_H, GROUND_LEVEL, TVS } from './estate-house.js';
 import { HANDS_OFFLINE, HANDS_DEFENDED, loseRanch, winRanch, payToll } from './estate-raid-core.js';
 import { heistJob } from './heist-hook.js';
+import { createKCSky } from './kc-sky.js';
 
 const sfx = new SFX();
 const ENGINE = { sj50: ['jet'], longbow: ['jet'], skylark: ['prop', { rpm: 2700, blades: 2 }], mule: ['prop', { rpm: 1700, blades: 4, turbine: true }], redtail: ['prop', { rpm: 2900, blades: 4 }] };
@@ -1052,6 +1053,8 @@ function loop(now) {
   renderer.render(scene, camera);
 }
 renderMenu();
+const kcSky = createKCSky(THREE, { scene, camera, selfTick: true, fogDistance: false }); // real Kansas City time and weather (kc-sky.js)
+window.__kcSky = kcSky;
 requestAnimationFrame(loop);
 // deep links: /estates?at=kc  (from Truth Ave's pause menu)
 const at = params.get('at');
