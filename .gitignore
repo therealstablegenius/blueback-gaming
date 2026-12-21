@@ -11,3 +11,5 @@ __pycache__/
 oracle-data/
 *.env
 dist-casino/
+dist-assets/
+test-results/
