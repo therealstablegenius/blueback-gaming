@@ -1443,4 +1443,21 @@ test('London original asset preview streams 16 verified model payloads and both 
  const code=readFileSync('axiom0-casino/floor/truth-ave.js','utf8');
  assert.match(code,/CITY\.id === 'ldn' && params\.get\('london-assets'\) !== '0'/);
  assert.match(code,/if \(LONDON_ASSET_PREVIEW\) \{\s*import\('\.\/london-environment\.js'\)/);
+test('Phones: only the controller stays on screen; every read-out pulls up from one drawer', async () => {
+ const fs = await import('node:fs'), F = 'axiom0-casino/floor/', H = await floor('phone-hud.js');
+ const later = ['.rf-bars', '.rf-status', '#es-gps', '#es-farm', '#es-credit', '#es-chase']; // estates.js makes these as you play
+ for (const [page, cfg] of Object.entries(H.SCREENS)) {
+  const html = fs.readFileSync(F + page + '.html', 'utf8'); assert.match(html, /src="phone-hud\.js"/, page); assert.match(html, /href="phone-hud\.css"/, page);
+  assert.ok(html.indexOf('phone-hud.js') > html.indexOf(page === 'index' ? 'src="walk.js"' : `${page}.js"`), page + ': loads after its game');
+  const sels = [...cfg.live, cfg.msgs, ...cfg.panels.map((p) => p[1] || p[2])].join(',').split(',').filter(Boolean);
+  for (const s of sels) if (!later.includes(s)) assert.ok(s[0] === '#' ? html.includes(`id="${s.slice(1)}"`) : new RegExp(`class="[^"]*\\b${s.slice(1)}\\b`).test(html), `${page}: ${s}`);
+ }
+ assert.equal(H.pageKey('/casino-floor/truth-ave.html'), 'truth-ave'); assert.equal(H.pageKey('/casino-floor/'), 'index');
+ const win = (coarse, w, h) => ({ matchMedia: () => ({ matches: coarse }), location: { search: '' }, innerWidth: w, innerHeight: h });
+ assert.equal(H.isPhone(win(true, 390, 844)), true); assert.equal(H.isPhone(win(true, 844, 390)), true); assert.equal(H.isPhone(win(true, 1024, 768)), false); assert.equal(H.isPhone(win(false, 390, 844)), false);
+ const build = fs.readFileSync('deploy/build-casino.mjs', 'utf8'); for (const f of ['phone-hud.js', 'phone-hud.css']) assert.ok(build.includes(`'${f}'`), f);
+});
+test('Show-Me Bullet: every moment on the clock has a question', async () => {
+ const B = await floor('bullet-train-core.js'); const s = B.quizSlot();
+ for (let i = s; i < s + 5000; i++) assert.ok(B.QUESTIONS[B.questionFor(i)], 'slot ' + i);
 });

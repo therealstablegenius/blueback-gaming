@@ -69,7 +69,7 @@ export function cowOutcome(mph, hornedWithin) { if (mph <= COW_SAFE_MPH) return 
 
 /** Which question the clock is on (the same for everyone riding at that moment). */
 export function quizSlot(now = Date.now()) { return Math.floor(now / QUIZ_MS); }
-export function questionFor(slot, bank = QUESTIONS) { let h = (slot ^ 0x9e3779b9) >>> 0; h = Math.imul(h ^ (h >>> 16), 0x45d9f3b) >>> 0; h = Math.imul(h ^ (h >>> 16), 0x45d9f3b) >>> 0; return (h ^ (h >>> 16)) % bank.length; }
+export function questionFor(slot, bank = QUESTIONS) { let h = (slot ^ 0x9e3779b9) >>> 0; h = Math.imul(h ^ (h >>> 16), 0x45d9f3b) >>> 0; h = Math.imul(h ^ (h >>> 16), 0x45d9f3b) >>> 0; return ((h ^ (h >>> 16)) >>> 0) % bank.length; }
 
 /** Black history and Kansas City trivia: [category, question, [four choices], index of the answer, fact]. */
 export const QUESTIONS = Object.freeze([

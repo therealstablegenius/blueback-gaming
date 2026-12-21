@@ -1,0 +1,51 @@
+/* Phones: only the controller stays on screen; read-outs live in a drawer behind ☰ (phone-hud.js). */
+#ph [hidden], #ph[hidden], #ph-msgs[hidden], #ph-msgs > [hidden] { display: none !important; }
+#ph-menu, #ph-tabs, #ph-sheet, #ph-msgs { position: fixed; box-sizing: border-box; font-family: system-ui, sans-serif; }
+#ph-menu { left: max(8px, env(safe-area-inset-left)); top: max(8px, env(safe-area-inset-top)); z-index: 62; width: 44px; height: 44px; padding: 0; border-radius: 12px; border: 1px solid rgba(245,185,66,.6); background: rgba(7,9,14,.5); color: #fff; font-size: 20px; line-height: 1; }
+#ph-menu.warn { border-color: #ff4d4d; background: rgba(150,12,12,.8); animation: ph-warn 1s ease-in-out infinite; }
+@keyframes ph-warn { 50% { box-shadow: 0 0 0 7px rgba(255,60,60,.28); } }
+#ph-tabs { left: calc(max(8px, env(safe-area-inset-left)) + 52px); right: max(8px, env(safe-area-inset-right)); top: max(8px, env(safe-area-inset-top)); z-index: 62; display: flex; flex-wrap: wrap; gap: 6px; }
+.ph-tab { min-height: 44px; padding: 0 12px; border-radius: 12px; border: 1px solid rgba(245,185,66,.6); background: rgba(7,9,14,.92); color: #ffe2a6; font: 800 12px system-ui, sans-serif; }
+.ph-tab[aria-pressed="true"] { background: #f5b942; color: #14100a; }
+#ph-sheet { left: max(8px, env(safe-area-inset-left)); top: calc(max(8px, env(safe-area-inset-top)) + 50px); z-index: 61; width: max-content; min-width: 120px; max-width: min(46vw, 380px); max-height: calc(100dvh - 226px); overflow: auto; overscroll-behavior: contain; touch-action: pan-y;
+  padding: 8px 46px 8px 8px; border-radius: 12px; border: 1px solid rgba(255,255,255,.2); background: rgba(7,9,14,.78); color: #eef2f8; }
+#ph-away { position: absolute; right: 0; top: 0; width: 44px; height: 44px; border: 0; background: none; color: #fff; font-size: 16px; }
+.ph-box { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
+#ph-sheet .ph-box > * { position: static !important; inset: auto !important; transform: none !important; margin: 0 !important; max-width: 100% !important; min-width: 0 !important; box-sizing: border-box; pointer-events: auto; white-space: normal; text-align: left; }
+#ph-sheet .ph-box > :not(canvas) { width: auto !important; max-height: none; }
+#ph-sheet .ph-box > canvas { width: auto !important; height: auto !important; max-height: calc(100dvh - 246px); }
+#ph-sheet .ph-box > .bars { width: 220px !important; padding: 0; }
+#ph-sheet #kc-leaderboard { display: block; }
+#ph-sheet #kc-vitals { width: 200px !important; }
+#ph-sheet .ph-box > .hx-bars, #ph-sheet .ph-box > .rf-bars, #ph-sheet .ow-actions, #ph-sheet .walk-jumps, #ph-sheet .ow-tools { display: flex; flex-wrap: wrap; gap: 6px; overflow: visible; }
+#ph-sheet .walk-jumps > * { height: auto; min-height: 44px; padding: 6px 12px; }
+#ph-sheet .es-cluster { display: flex; width: 316px !important; }
+#ph-sheet .es-cluster canvas { width: calc(50% - 4px); }
+#ph-sheet #sd-board { width: 180px; height: 180px; }
+#ph-sheet #task-list { max-height: none; overflow: visible; }
+#ph-sheet .walk-jump-link { display: inline-flex; align-items: center; color: #ffe2a6; }
+@media (orientation: landscape) { #ph-sheet .ph-box:has(> #minimap) { flex-direction: row-reverse; } }
+/* messages: one strip, top centre */
+#ph-msgs { left: 50%; transform: translateX(-50%); top: max(8px, env(safe-area-inset-top)); z-index: 60; width: min(calc(100vw - 128px), 460px); max-height: 40dvh; overflow: hidden; display: flex; flex-direction: column; align-items: center; gap: 4px; pointer-events: none; }
+#ph-msgs > * { position: static !important; inset: auto !important; transform: none !important; margin: 0 !important; width: auto !important; max-width: 100% !important; box-sizing: border-box; padding: 5px 10px !important; font-size: 12px !important; line-height: 1.35 !important; letter-spacing: 0; white-space: normal !important; text-align: center; border-radius: 10px; }
+#ph:has(#ph-tabs:not([hidden])) + #ph-msgs { visibility: hidden; }
+/* Truth Ave and the Ledger cities, held upright: the stick and the buttons each get their own room */
+@media (orientation: portrait) {
+  body.ph-on:not(.kc-touch) #touch .stick { left: 8px; width: min(132px, calc(100vw - 262px)); height: min(132px, calc(100vw - 262px)); }
+  body.ph-on:not(.kc-touch) #touch #stick-knob { left: calc(50% - 25px); top: calc(50% - 25px); }
+  body.ph-on:not(.kc-touch) #touch .touch-buttons { right: 8px; grid-template-columns: repeat(4, 54px); gap: 6px; }
+}
+/* keyboard help and titles have no job on a phone */
+.ph-on :is(.es-help, #es-flyhelp, .dv-help, .pm-help, .rr-help, .sd-help, .hx-help, .pd-help, .pr-help, .ow-title, #i70-live-btn, #bb-chat-btn) { display: none !important; }
+.ph-on #bb-chat:not(.open) .feed { display: none; }
+.ph-on #bb-chat { z-index: 63; }
+/* these steer from high on the left: open beside the arrows, not on them */
+@media (orientation: landscape) { #ph:is([data-page="i70"], [data-page="index"], [data-page="estates"]) #ph-sheet { left: calc(max(8px, env(safe-area-inset-left)) + 184px); } }
+@media (orientation: portrait) {
+  #ph-sheet { max-width: calc(100vw - 16px); max-height: 42dvh; }
+  #ph-msgs { left: 60px; right: 8px; width: auto; transform: none; }
+}
+/* a screen is up: messages slide over beside it (or under it, held upright) */
+@media (orientation: landscape) { #ph:has(#ph-sheet:not([hidden])) + #ph-msgs { left: auto; right: 8px; transform: none; width: min(calc(100vw - 408px), 460px); } #ph:is([data-page="i70"], [data-page="index"], [data-page="estates"]):has(#ph-sheet:not([hidden])) + #ph-msgs { width: min(calc(100vw - 592px), 460px); } }
+@media (orientation: portrait) { #ph:has(#ph-sheet:not([hidden])) + #ph-msgs { left: 8px; top: calc(42dvh + 64px); } }
+@media (prefers-reduced-motion: reduce) { #ph-menu.warn { animation: none; } }
