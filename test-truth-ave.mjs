@@ -50,6 +50,33 @@ test('original detail rig keeps legacy default, maintains pivots, and has finite
  assert.ok(stats[1]<stats[0],'compact character mesh reduces triangle count');
 });
 
+test('London render LOD partitions each original transform once, with hysteresis and no collision mutation', async () => {
+ const {KCMOStreetAtlasEngine}=await floor('truth-ave-atlas.js');
+ const T=await import(three), atlas=Object.create(KCMOStreetAtlasEngine.prototype);
+ atlas.low=true; atlas.worldGroup=new T.Group();
+ atlas.colliders=[{minX:0,maxX:10,minZ:0,maxZ:10}]; const collision=JSON.stringify(atlas.colliders);
+ const unit=new T.BoxGeometry(1,1,1).translate(0,.5,0);
+ const list=[{x:0,z:0},{x:105,z:0},{x:250,z:0}];
+ const far=new T.InstancedMesh(unit,new T.MeshStandardMaterial(),list.length);
+ const m=new T.Matrix4();
+ list.forEach((v,i)=>far.setMatrixAt(i,m.makeScale(20,10,24).setPosition(v.x,0,v.z)));
+ far.computeBoundingSphere();far.castShadow=true;far.receiveShadow=true;atlas.worldGroup.add(far);
+ const original=far.instanceMatrix.array.slice(),b={key:'brick',list,far,near:null,matrices:original,detail:new Uint8Array(list.length)};
+ atlas.londonLOD={batches:[b],unit,x:Infinity,z:Infinity,nearGeo:null};
+ const check=()=>{
+   const out=[];for(const mesh of [b.far,b.near])for(let i=0;i<mesh.count;i++)out.push(Array.from(mesh.instanceMatrix.array.slice(i*16,i*16+16)).join(','));
+   const expected=list.map((_,i)=>Array.from(original.slice(i*16,i*16+16)).join(','));
+   assert.deepEqual(out.sort(),expected.sort());assert.equal(JSON.stringify(atlas.colliders),collision);
+ };
+ atlas.updateLondonLOD({x:0,z:0});assert.equal(b.near.count,1);assert.equal(b.far.count,2);check();
+ assert.ok(b.near.castShadow&&b.near.receiveShadow);
+ atlas.updateLondonLOD({x:10,z:0});assert.equal(b.near.count,1,'sub-12m movement does not upload');
+ atlas.updateLondonLOD({x:20,z:0});assert.equal(b.near.count,2);check();
+ atlas.updateLondonLOD({x:0,z:0});assert.equal(b.near.count,2,'hysteresis retains nearby detail');check();
+ atlas.updateLondonLOD({x:-30,z:0});assert.equal(b.near.count,1);check();
+ atlas.updateLondonLOD({x:250,z:0});assert.equal(b.near.count,1);check();
+});
+
 test('Q64.64 fixed point round-trips positive and negative metres', () => {
  for (const v of [0, 1.75, -0.25, 285.4368, -622.1, 1743.25, -1e-6]) assert.ok(Math.abs(C.Q64.toFloat(C.Q64.fromFloat(v)) - v) < 1e-9, String(v));
  assert.equal(C.Q64.mul(C.Q64.fromFloat(2), C.Q64.fromFloat(3.5)), C.Q64.fromFloat(7));

@@ -81,7 +81,7 @@ async function run([profile,width,height,mobile,low],version){
   const sample=()=>page.evaluate(()=>new Promise(r=>{let prev,ds=[];function f(n){if(prev!==undefined)ds.push(n-prev);prev=n;if(ds.length>=12)r(ds);else requestAnimationFrame(f)}requestAnimationFrame(f)}));
   const info=()=>page.evaluate(()=>{
    const t=TruthAve,g=t.atlas.worldGroup,parts=['london-clock-dials','london-clock-bezels','london-tower-stone-relief','london-tower-window-insets'].map(n=>{const m=g.getObjectByName(n);return m?{name:n,count:m.count,texture:m.material.map?.image?.width||0,triangles:(m.geometry.index?.count||m.geometry.attributes.position.count)/3*m.count}:null});
-   const blocks=['brick','stone','glass'].map(k=>g.getObjectByName('london-offline-'+k)).filter(Boolean).map(m=>({count:m.count,triangles:m.geometry.index.count/3,vertices:m.geometry.attributes.position.count}));
+   const blocks=[];g.traverse(m=>{if(m.isInstancedMesh&&/^london-(offline|near)-/.test(m.name))blocks.push({name:m.name,count:m.count,triangles:m.geometry.index.count/3,vertices:m.geometry.attributes.position.count});});
    return{blocks,camera:t.camera.position.toArray(),rotation:t.camera.rotation.toArray(),render:{...t.renderer.info.render},memory:{...t.renderer.info.memory},parts,canvas:[t.renderer.domElement.width,t.renderer.domElement.height],composer:!!t.composer};
   });
   await page.evaluate(()=>{const t=TruthAve,p=t.atlas.latLonToMeters(51.5117,-.1235),c=t.camera;c.position.set(p.x+6,2.2,p.z+17);c.lookAt(p.x,3,p.z-20);c.fov=66;c.updateProjectionMatrix()});
@@ -92,7 +92,7 @@ async function run([profile,width,height,mobile,low],version){
   await pose(true);await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));const near=await info();
   await page.screenshot({path:out+'/'+version+'-'+profile+'-dial.jpg',type:'jpeg',quality:90,timeout:60000});
   let cadence=await sample();cadence.sort((a,b)=>a-b);
-  if(version==='after'){assert.ok(near.blocks.length===3&&near.blocks.every(m=>m.triangles>12),'three detailed instanced batches');assert.deepEqual(near.parts.map(p=>p?.count),[4,4,84,12]);assert.equal(near.parts[0].texture,low?256:512)}
+  if(version==='after'){assert.equal(near.blocks.reduce((n,m)=>n+m.count,0),2120,'all offline transforms retained');assert.ok(near.blocks.some(m=>m.name.startsWith('london-near-')&&m.triangles>12&&m.count>0),'near detailed batches');assert.ok(near.blocks.some(m=>m.name.startsWith('london-offline-')&&m.triangles===12&&m.count>0),'cheap far batches');assert.deepEqual(near.parts.map(p=>p?.count),[4,4,84,12]);assert.equal(near.parts[0].texture,low?256:512)}
   assert.equal(initial.osm,'offline');assert.equal(initial.city,'ldn');assert.equal(initial.reduced,true);assert.equal(initial.warders,6);assert.deepEqual(errors,[]);assert.deepEqual(shader,[]);assert.deepEqual(failed,[]);
   const summary=s=>({...s,colliders:s.colliders.length,roads:s.roads.length,colliderHash:digest(s.colliders.map(c=>JSON.stringify(c)).sort()),roadHash:digest(s.roads)});
   return{profile,version,readyMs,initialIntro,laterIntro,scrollGesture,initial:summary(initial),moved:summary(moved),paused:summary(paused),resumed:summary(resumed),far,near,cadence:{median:(cadence[5]+cadence[6])/2,p95:cadence[11],intervals:cadence},errors,shader,failed};

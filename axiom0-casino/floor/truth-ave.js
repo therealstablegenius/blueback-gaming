@@ -195,7 +195,11 @@ scene.fog = new THREE.FogExp2(skyBase.getHex(), 0.0052);
 const cityLook = new CityLook(renderer, scene, { low: LOW, lat: CITY.anchor.lat, lon: CITY.anchor.lon });
 scene.background = null;
 let composer = null, uvAmt = 0;
-function draw() { if (composer) composer.render(); else renderer.render(scene, camera); }
+function draw() {
+  // Boot completes shadow setup before lazy LOD batches are allocated.
+  if (state.phase !== 'loading' && CITY.id === 'ldn') atlas.updateLondonLOD(camera.position);
+  if (composer) composer.render(); else renderer.render(scene, camera);
+}
 function castShadows(obj) { if (!LOW) obj.traverse((o) => { if (o.isMesh) { o.castShadow = true; } }); return obj; }
 const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.08, 1600);
 camera.rotation.order = 'YXZ';
@@ -2079,6 +2083,10 @@ window.addEventListener('resize', () => {
 /** Light the city for the real sun over Kansas City right now: night, golden hour or day. */
 function applyLight(force, date = window.__bbTime ? new Date(window.__bbTime) : new Date()) {
   const phase = cityLook.updateSun(date, force), rain = cityLook.raining;
+  // A zero-intensity sun cannot contribute a visible direct shadow. London
+  // only: avoid the otherwise redundant night shadow pass and restore it
+  // automatically whenever direct sunlight returns. Low tier stays unchanged.
+  if (CITY.id === 'ldn' && !LOW) cityLook.sun.castShadow = cityLook.sun.intensity > 0;
   const day = cityLook.uniforms.uDay.value, gold = cityLook.uniforms.uGold.value;
   hemi.intensity = (CITY.id === 'ldn' ? 0.71 : 0.55) + 0.55 * day + 0.25 * gold;
   hemi.color.setRGB(0.54 + 0.1 * day, 0.7, 0.97); hemi.groundColor.setRGB(0.23 + 0.06 * gold, 0.2, 0.17);

@@ -110,7 +110,9 @@ const LONDON_WINDOW_BODY = `
         float stringcourse=step(f.y,.045)*step(3.4,v);
         float trim=max(max(lintel,sill),stringcourse);
         float reveal=step(xx,ww+.047)*step(.18,f.y)*step(f.y,.84)*(1.-window);
-        float weather=.84+.16*bbNoise(vec2(u*.8,v*.5))-.08*bbNoise(vec2(u*5.,v*.12));
+        // Existing world PBR maps supply fine variation; vary masonry tone per bay
+        // instead of eight additional sine/hash evaluations per fragment.
+        float weather=.84+.12*bbSeed;
         diffuseColor.rgb*=weather*mix(1.,.44,reveal);
         diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.37,.31,.23),trim*.85);
         diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.105,.082,.060),sash);
@@ -596,15 +598,68 @@ export class KCMOStreetAtlasEngine {
       }
     }
     const unit = new THREE.BoxGeometry(1, 1, 1); unit.translate(0, 0.5, 0);
-    if (CITY.id === 'ldn') londonMassing(unit,1,1,1,0,this.low);
     const m = new THREE.Matrix4();
+    const london = CITY.id === 'ldn';
+    // Keep the same three original batch allocations during world construction.
+    // Far geometry is cheap, with the same facade material; the near geometry is
+    // allocated lazily on first render after the original world boot completes.
+    if (london) this.londonLOD = { batches: [], unit, x: Infinity, z: Infinity, nearGeo: null };
     for (const [key, mat] of [['brick', this.mats.brickBuilding], ['stone', this.mats.limestoneBuilding], ['glass', this.mats.glassTower]]) {
       const list = sets[key]; if (!list.length) continue;
       const im = new THREE.InstancedMesh(unit, mat, list.length);
-      if (CITY.id === 'ldn') im.name='london-offline-'+key;
+      if (london) im.name='london-offline-'+key;
       list.forEach((b, i) => { m.makeScale(b.w, b.h, b.d); m.setPosition(b.x, 0, b.z); im.setMatrixAt(i, m); });
       im.instanceMatrix.needsUpdate = true; im.computeBoundingSphere();
       this.worldGroup.add(im);
+      if (london) {
+        im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+        this.londonLOD.batches.push({ key, list, far: im, near: null, matrices: im.instanceMatrix.array.slice(), detail: new Uint8Array(list.length) });
+      }
+    }
+  }
+
+  /** Visual-only LOD: all original transforms remain visible in one of two
+   * material batches. No distance-based deletion, collider, road or spawn
+   * changes. Hysteresis and a 12 m update interval avoid per-frame uploads and
+   * jitter at the threshold. Far meshes retain the same full-city bounds. */
+  updateLondonLOD(cameraPosition) {
+    const lod = this.londonLOD;
+    if (!lod || !Number.isFinite(cameraPosition.x) || !Number.isFinite(cameraPosition.z)) return;
+    // Boot sets all shadow flags before the first call; defer new near batches
+    // until that point so their shadow and receive settings match.
+    const x = cameraPosition.x, z = cameraPosition.z;
+    if (Math.hypot(x-lod.x,z-lod.z) < 12) return;
+    lod.x=x; lod.z=z;
+    if (!lod.nearGeo) {
+      lod.nearGeo = new THREE.BufferGeometry();
+      londonMassing(lod.nearGeo,1,1,1,0,this.low);
+      for (const b of lod.batches) {
+        const near = new THREE.InstancedMesh(lod.nearGeo,b.far.material,b.list.length);
+        near.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+        near.name = 'london-near-'+b.key;
+        near.castShadow=b.far.castShadow; near.receiveShadow=b.far.receiveShadow;
+        // Shared full-city conservative sphere contains both LOD shapes.
+        near.boundingSphere=b.far.boundingSphere.clone();
+        near.count=0; this.worldGroup.add(near); b.near=near;
+      }
+    }
+    const enter=this.low?96:155, exit=enter+30;
+    for (const b of lod.batches) {
+      let n=0,f=0;
+      const near=b.near, far=b.far, source=b.matrices;
+      for(let i=0;i<b.list.length;i++){
+        const v=b.list[i],limit=b.detail[i]?exit:enter;
+        const detailed=(v.x-x)**2+(v.z-z)**2 < limit*limit;
+        b.detail[i]=detailed?1:0;
+        const target=detailed?near:far, j=detailed?n++:f++;
+        const dest=target.instanceMatrix.array;
+        for(let k=0;k<16;k++)dest[j*16+k]=source[i*16+k];
+      }
+      for(const [mesh,count] of [[near,n],[far,f]]){
+        mesh.count=count; mesh.visible=count>0;
+        mesh.instanceMatrix.clearUpdateRanges();
+        if(count){mesh.instanceMatrix.addUpdateRange(0,count*16);mesh.instanceMatrix.needsUpdate=true;}
+      }
     }
   }
 

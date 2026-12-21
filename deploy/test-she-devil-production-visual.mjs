@@ -122,7 +122,23 @@ async function run([profile,w,h,mobile,mission,sky,wx],version) {
     const {writeFile}=await import('node:fs/promises');await writeFile(evidence+'/'+version+'-'+profile+'-character.jpg',Buffer.from(data.split(',')[1],'base64'));
     await p.evaluate(()=>{const s=SheDevil,o=s.you.obj;s.camPos.set(o.position.x-Math.sin(o.rotation.y)*4.6,o.position.y+2.4,o.position.z-Math.cos(o.rotation.y)*4.6);s.camera.fov=62;s.camera.updateProjectionMatrix();});
   }
-  // Sample the actual unchanged gameplay renderer at the matched stationary camera.
+  // Optional fixed-resolution synchronized render probe; no mutation on live route.
+  // Software GL finish measures this synthetic render loop, not presented FPS.
+  const fixed=process.env.FIXED_RENDER?await p.evaluate(readback=>{
+    const s=SheDevil,r=s.renderer,gl=r.getContext(),old=r.info.autoReset;
+    r.setPixelRatio(1);r.setSize(innerWidth,innerHeight);
+    r.info.autoReset=false;
+    const pixels=readback?new Uint8Array(r.domElement.width*r.domElement.height*4):null;
+    const draw=()=>{r.info.reset();r.render(s.scene,s.camera);gl.finish();if(pixels)gl.readPixels(0,0,r.domElement.width,r.domElement.height,gl.RGBA,gl.UNSIGNED_BYTE,pixels);};
+    try{
+      for(let i=0;i<2;i++)draw();
+      const vals=[];let render;
+      for(let i=0;i<(readback?11:7);i++){const a=performance.now();draw();vals.push(performance.now()-a);render={...r.info.render};}
+      const sorted=vals.slice().sort((a,b)=>a-b);
+      return{canvas:[r.domElement.width,r.domElement.height],samples:vals,median:sorted[(sorted.length-1)/2],max:sorted.at(-1),readback,checksum:pixels?pixels.reduce((a,b)=>(a+b)>>>0,0):null,render};
+    }finally{r.info.autoReset=old;}
+  },process.env.FIXED_READBACK==='1'):null;
+  if(fixed){assert.deepEqual(fixed.canvas,[w,h]);if(fixed.readback)assert.ok(fixed.checksum>0);}
   const cad=await p.evaluate(()=>new Promise(r=>{let a=[],prev;function f(n){if(prev!==undefined)a.push(n-prev);prev=n;if(a.length>=12)r(a);else requestAnimationFrame(f)}requestAnimationFrame(f)}));
   cad.sort((a,b)=>a-b);
   assert.deepEqual(errors,[]);assert.deepEqual(shader,[]);assert.deepEqual(missing,[]);
@@ -155,7 +171,7 @@ async function run([profile,w,h,mobile,mission,sky,wx],version) {
     finally{await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});await p.waitForFunction(()=>!SheDevil.F.block,null,{timeout:10000});await cdp.detach()}
   }
   const slim=o=>({...o,route:digest(o.route),matrices:digest(o.matrices),notes:digest(o.notes)});
-  return{profile,version,readyMs,card,fight,rig,roadSamples,inputPassed:moved.s>initial.s+.35,inputError,startPlay:slim(startPlay),initial:slim(initial),moved:slim(moved),scene:slim(scene),cadence:{median:(cad[5]+cad[6])/2,p95:cad[11],intervals:cad},errors,shader,missing};
+  return{profile,version,readyMs,card,fight,rig,roadSamples,inputPassed:moved.s>initial.s+.35,inputError,startPlay:slim(startPlay),initial:slim(initial),moved:slim(moved),scene:slim(scene),fixed,cadence:{median:(cad[5]+cad[6])/2,p95:cad[11],intervals:cad},errors,shader,missing};
  }finally{await ctx.close()}
 }
 try{
