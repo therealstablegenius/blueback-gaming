@@ -15,8 +15,10 @@ spotlight and an unlimited fine book, and three unpaid fines end your run.
 | `assets/howard-patrol-night.webp` | Howard's patrol boat at night. The spotlight. |
 
 ## The game — riverboat/game/ (playable)
-`game/index.html` — **River Run**, the full nautical game built on this pack:
-natural chart map of the real 365-mile route, channel buoys + depth sounder,
+`game/index.html` — **River Run**, the full nautical game built on this pack.
+HELM VIEW edition: the game is played inside these photoreal plates (helm
+cockpit, crossfading legs, interior docks, the Captain for fines) with the
+natural chart map on the GPS chartplotter inset. Channel buoys + depth sounder,
 barge & pleasure traffic, fuel/dock/repair economics at all 9 cities, delivery
 jobs, fog + night legs, no-wake zones, and Howard on patrol (pay or RUN; three
 strikes = impound). Plates from this pack dress every situation: helm, launch,
