@@ -56,3 +56,7 @@ body.touch .i70-dash { bottom: auto; top: 120px; transform: scale(.8); transform
 .i70-trip .i70-kicker { flex-basis: 100%; }
 .i70-trip label { font-size: 13px; color: #cbd5e1; display: flex; gap: 6px; align-items: center; }
 .i70-trip select { background: #0b1222; color: #eef2f8; border: 1px solid rgba(59,130,246,.6); border-radius: 6px; padding: 6px 8px; font: inherit; }
+
+/* Photorealistic art layer (specs/10) — decoration only, hidden until loaded */
+.photo-hero { width: 100%; height: auto; max-height: 34vh; object-fit: cover; display: block; border-radius: 14px; margin: 0 0 14px; box-shadow: 0 10px 32px rgba(0,0,0,.45); }
+.photo-hero[hidden] { display: none; }

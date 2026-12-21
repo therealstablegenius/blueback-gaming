@@ -59,3 +59,9 @@ body.cockpit #es-gps { bottom: 64px; }
 .es-ac { text-align: left; display: grid; gap: 3px; padding: 10px 12px; border-radius: 12px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.04); color: #eef2f8; cursor: pointer; font: inherit; }
 .es-ac b { font: 700 15px Georgia, serif; color: #f5d58a; letter-spacing: .04em; } .es-ac small { color: #93c5fd; } .es-ac span { font-size: 12px; color: #cbd5e1; } .es-ac i { font-size: 12px; color: #94a3b8; font-style: normal; }
 .es-ac.on { border-color: #f5b942; background: rgba(245,185,66,.12); box-shadow: 0 0 0 2px rgba(245,185,66,.35) inset; }
+
+/* Photorealistic art layer (specs/10) — decoration only, hidden until loaded */
+.photo-hero { width: 100%; height: auto; max-height: 34vh; object-fit: cover; display: block; border-radius: 14px; margin: 0 0 14px; box-shadow: 0 10px 32px rgba(0,0,0,.45); }
+.photo-hero[hidden], .photo-half[hidden] { display: none; }
+.photo-row { display: flex; gap: 10px; margin: 12px 0 4px; }
+.photo-half { flex: 1 1 0; min-width: 0; width: 100%; height: auto; max-height: 22vh; object-fit: cover; border-radius: 12px; box-shadow: 0 8px 24px rgba(0,0,0,.4); }

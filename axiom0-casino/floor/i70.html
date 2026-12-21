@@ -11,6 +11,7 @@
 <div id="stage"></div>
 
 <div id="i70-menu" class="i70-panel">
+  <img id="photo-hero" class="photo-hero" data-photo="./photo-i70-keyart.js" alt="Photorealistic Interstate 70 across Missouri at sunset, St. Louis ahead" hidden>
   <div class="i70-kicker">BLUEBACK 3D ENGINE · HIGHWAY</div>
   <h1><span class="shield">70</span> I-70 · ACROSS MISSOURI</h1>
   <p class="i70-sub">Kansas City to St. Louis and back on the real interstate: every exit number, every mile marker, every town between. 70 in a 70 — or deal with the Missouri State Highway Patrol.</p>
@@ -27,6 +28,7 @@
     <button type="button" class="i70-pick on" data-veh="car"><b>MUSCLE CAR</b><small>Takes a hit. Top end ~148 mph.</small></button>
     <button type="button" class="i70-pick" data-veh="bike"><b>MOTORCYCLE</b><small>Quicker, faster, splits lanes — crashes hurt.</small></button>
   </div>
+  <img id="photo-rig" class="photo-hero" data-photo="./photo-i70-rig.js" alt="Photorealistic Truth Logistics semi rig on Interstate 70 in Missouri" hidden>
   <button type="button" id="i70-go" class="i70-btn primary">HIT THE ROAD ▸</button>
   <div class="i70-trip" role="group" aria-label="Road trip between Truth Ave cities">
     <div class="i70-kicker">ROAD TRIP · THE ROAD BETWEEN EVERY TRUTH AVE CITY</div>
@@ -65,12 +67,14 @@
 <div id="i70-live" class="i70-panel" hidden><div id="i70-live-list" class="i70-col"></div><button type="button" id="i70-live-close" class="i70-btn primary">Back to the road ▸</button></div>
 
 <div id="i70-stop" class="i70-panel" hidden>
+  <img id="photo-stop" class="photo-hero" data-photo="./photo-i70-weigh.js" alt="Photorealistic Missouri I-70 weigh station and Highway Patrol inspection" hidden>
   <div class="i70-kicker">★ TOWN STOP</div>
   <h2 id="i70-stop-title">EXIT</h2>
   <div id="i70-stop-actions" class="i70-col"></div>
 </div>
 
 <div id="i70-end" class="i70-panel" hidden>
+  <img id="photo-end" class="photo-hero" data-photo="./photo-i70-chase.js" alt="Photorealistic night chase on I-70 at Columbia, Missouri State Highway Patrol" hidden>
   <div class="i70-kicker">I-70 · ACROSS MISSOURI</div>
   <h2 id="i70-end-title"></h2>
   <p id="i70-end-text" class="i70-sub"></p>
@@ -81,6 +85,7 @@
   </div>
 </div>
 
+<script type="module" src="photo-art.js"></script>
 <script type="module" src="i70.js"></script>
 </body>
 </html>

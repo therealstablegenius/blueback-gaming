@@ -1,0 +1,27 @@
+# Spec 10 — Photorealistic art layer (I-70 · Estates · Truth Ave)
+
+Howard, 2026-12-20: "Go make it all look photorealistic — don't break anything."
+
+## What
+Surface the photorealistic packs already on main (`truth-and-i70/`, `horses-estates/`)
+inside the three screens they belong to, as embedded data-URI modules in `floor/`
+(the repo's portrait pattern):
+- `i70.html` menu: I-70 key art hero + Truth Logistics rig; stop panel: Missouri
+  weigh station; end panel: Columbia night chase.
+- `estates.html` menu: player-estate hero; photo row: black stallion, Clydesdale
+  pair, Missouri horseback chase.
+- `truth-ave.html` intro: I-70 key art hero (the road between Truth Ave cities).
+
+## Invariants (don't break anything)
+- Decoration only. No game logic, state, records, settlement, or audio touched.
+- Images ship `hidden`; `floor/photo-art.js` unhides one only after its module
+  loads and starts with `data:image/`. Any failure = page exactly as before.
+- `?photo=off` disables the layer per page.
+- CSP already allows `img-src data:` and same-origin module scripts on these pages.
+- New files are on the `deploy/build-casino.mjs` floorFiles allowlist, or the
+  release build would silently drop them.
+
+## Gate
+`npm test` in axiom0-casino (incl. the new floor test), `node src/demo.js`,
+root `npm run build:casino` succeeds, and the built bundle carries the heroes.
+Live deploy is a separate Howard-approved release step (deploy/FULL-RELEASE.md).

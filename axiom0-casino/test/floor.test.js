@@ -550,3 +550,30 @@ test('dominoes: double-six logic, honest AI, cast strip both visible', () => {
   const deploy = fs.readFileSync(path.join(__dirname, '..', 'deploy-bluebackgaming.py'), 'utf8');
   assert.ok(deploy.includes('dominoes.js'));
 });
+
+test('photoreal art layer: fail-safe loader, every referenced module exists and decodes to a WebP', () => {
+  const floor = (n) => fs.readFileSync(path.join(__dirname, '..', 'floor', n), 'utf8');
+  const loader = floor('photo-art.js');
+  assert.match(loader, /photo.*off/);            // ?photo=off kill switch
+  assert.match(loader, /catch/);                 // a failed module must never break the page
+  assert.match(loader, /data:image\//);
+  const pages = { 'i70.html': ['photo-i70-keyart.js', 'photo-i70-rig.js', 'photo-i70-weigh.js', 'photo-i70-chase.js'],
+                  'estates.html': ['photo-estate.js', 'photo-stallion.js', 'photo-clydesdales.js', 'photo-horsechase.js'],
+                  'truth-ave.html': ['photo-i70-keyart.js'] };
+  for (const [page, mods] of Object.entries(pages)) {
+    const html = floor(page);
+    assert.match(html, /photo-art\.js/, page + ' loads the art layer');
+    for (const m of mods) assert.ok(html.includes('data-photo="./' + m + '"'), page + ' references ' + m);
+  }
+  const allMods = [...new Set(Object.values(pages).flat())];
+  for (const m of allMods) {
+    const js = floor(m);
+    const b64 = [...js.matchAll(/'([A-Za-z0-9+/=]+)'/g)].map((x) => x[1]).join('');
+    const buf = Buffer.from(b64, 'base64');
+    assert.equal(buf.subarray(0, 4).toString('ascii'), 'RIFF', m + ' decodes to a WebP (RIFF)');
+    assert.equal(buf.subarray(8, 12).toString('ascii'), 'WEBP', m);
+    assert.ok(buf.length > 100000, m + ' is a real photo, not a stub');
+  }
+  const build = fs.readFileSync(path.join(__dirname, '..', '..', 'deploy', 'build-casino.mjs'), 'utf8');
+  for (const m of ['photo-art.js', ...allMods]) assert.ok(build.includes("'" + m + "'"), 'build allowlist carries ' + m);
+});
