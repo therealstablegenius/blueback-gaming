@@ -791,3 +791,43 @@ test('Truth Ave is Kansas City only: St. Louis, Columbia and Jefferson City are 
  assert.doesNotMatch(hall, /TRUTH AVE: (ST\. LOUIS|COLUMBIA|JEFFERSON CITY)/); for (const n of ['THE RIVER LEDGER', 'THE ASH LEDGER', 'THE WALLS LEDGER']) assert.ok(hall.includes(n), n);
  assert.match(fs.readFileSync('axiom0-casino/floor/i70.js', 'utf8'), /Exit into \$\{CITY_GAME\[t\.city\]\}/);
 });
+
+test('Sky Run: paramotor launch, glide, fuel, tricks, GPX, the two food runs and the Air Patrol helicopter', async () => {
+ const fs = await import('node:fs');
+ const P = await floor('paramotor-core.js');
+ const pm = new P.Paramotor(() => 0); pm.place(0, 0, -Math.PI / 2); pm.wind.gust = 0;
+ const inp = (o = {}) => ({ bl: 0, br: 0, bar: 0, ws: 0, run: false, thrUp: false, thrDown: false, ...o });
+ for (let i = 0; i < 200 && pm.onGround; i++) pm.step(0.05, inp({ run: true, thrUp: true }));
+ assert.equal(pm.onGround, false, 'runs, inflates, powers up and lifts off'); assert.ok(pm.inflate >= 1);
+ for (let i = 0; i < 400; i++) pm.step(0.05, inp());
+ assert.ok(pm.vy > 1 && pm.pos.y > 20, 'full power climbs');
+ // glide: motor off, about 9:1 at trim
+ pm.motor = false; pm.pos.y = 1000; pm.wind.ms = 0; for (let i = 0; i < 200; i++) pm.step(0.05, inp());
+ assert.ok(pm.v / -pm.vy > 7 && pm.v / -pm.vy < 11, 'glide ratio ~9:1');
+ // brakes turn, a deep stall drops you
+ const h0 = pm.hdg; for (let i = 0; i < 40; i++) pm.step(0.05, inp({ br: 1 })); assert.notEqual(Math.round(pm.hdg * 10), Math.round(h0 * 10));
+ // fuel: about three hours at mid power
+ const f = new P.Paramotor(() => 0); f.throttle = 0.55; f.rpm = 5000; for (let i = 0; i < 3600; i++) f.step(1, inp()); assert.ok(f.fuel < 14 && f.fuel > 9, 'one hour burns ~3.3 L');
+ // tricks need height; one scores
+ const t = new P.Paramotor(() => 0); t.onGround = false; t.v = 11; t.pos.y = 50;
+ assert.equal(t.startTrick('loop').ok, false, 'a loop at 160 ft is refused');
+ t.pos.y = 600; assert.ok(t.startTrick('sat').ok); for (let i = 0; i < 120; i++) t.step(0.05, inp()); assert.equal(t.score, 120); assert.deepEqual(t.tricksDone, ['sat']);
+ assert.equal(P.TRICKS.length, 10); for (const k of ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0']) assert.ok(P.trickByKey(k), 'trick ' + k);
+ // landing: flared and slow is fine, a dive into the ground is a crash
+ const l = new P.Paramotor(() => 0); l.onGround = false; l.pos.y = 0.1; l.v = 7; l.vy = -1.5; l.flareT = 1; l.wind.ms = 0; l.touchdown(0); assert.ok(l.landed.ok);
+ const c = new P.Paramotor(() => 0); c.onGround = false; c.v = 14; c.vy = -7; c.touchdown(0); assert.ok(c.crashed);
+ // GPS track out as GPX; thermals are deterministic
+ const gpx = P.toGPX([{ lat: 39.1, lon: -94.5, ele: 300, t: 0 }, { lat: 39.2, lon: -94.4, ele: 320, t: 1000 }]);
+ assert.match(gpx, /<gpx version="1.1"/); assert.match(gpx, /<trkpt lat="39.100000" lon="-94.500000">/);
+ assert.equal(P.thermalAt(1234, 5678, 0), P.thermalAt(1234, 5678, 0)); assert.ok(Math.round(P.haversine({ lat: 39.0997, lon: -94.5786 }, { lat: 38.627, lon: -90.1994 }) / 1609) > 230);
+ // the game page: the two runs, fuel stops from I-70, the helicopter, wiring
+ const G = fs.readFileSync('axiom0-casino/floor/paramotor.js', 'utf8');
+ assert.match(G, /lz\(249\.34, 'ST\. LOUIS · EXIT 249B', 'BLACK CASTLE', 'a sack of sliders'/); assert.match(G, /lz\(2\.94, 'KANSAS CITY · EXIT 3A', 'GATE CITY BAR-B-Q'/);
+ assert.match(G, /patrol\.launch\(jetLike, \{ vmax: 48, turn: 0\.45/); assert.match(G, /downloadGPX/);
+ assert.doesNotMatch(fs.readFileSync('axiom0-casino/floor/paramotor.html', 'utf8'), /<style|style="/);
+ const site = fs.readFileSync('src/site-assets.ts', 'utf8'); for (const r of ['/sky-run', '/paramotor', '/paraglide']) assert.ok(site.includes(`'${r}':'/casino-floor/paramotor.html'`), r);
+ assert.match(site, /paramotor\.html'\)return ESTATES/);
+ const build = fs.readFileSync('deploy/build-casino.mjs', 'utf8'); for (const f of ['paramotor.html', 'paramotor.js', 'paramotor.css', 'paramotor-core.js', 'paramotor-menu.js']) assert.ok(build.includes(`'${f}'`), f);
+ assert.match(fs.readFileSync('axiom0-casino/floor/index.html', 'utf8'), /wc-sky" href="\/sky-run"/); assert.ok(fs.readFileSync('axiom0-casino/floor/manual.html', 'utf8').includes('Sky Run'));
+ const A = await floor('air-patrol.js'); assert.match(fs.readFileSync('axiom0-casino/floor/air-patrol.js', 'utf8'), /this\.turnRate = o\.turn \?\? 0\.16/); void A;
+});

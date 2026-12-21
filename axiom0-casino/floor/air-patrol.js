@@ -18,13 +18,14 @@ export function patrolSpeed(vcruise) { return Math.max(245 / KT, vcruise * 0.97)
 
 export class AirPatrol {
   constructor(scene, buildMesh) { this.scene = scene; this.buildMesh = buildMesh; this.mesh = null; this.on = false; this.state = 'off'; }
-  launch(jet) {
+  /** o.vmax / o.turn (rad/s) / o.back / o.mesh override the defaults (e.g. a helicopter for slow targets). */
+  launch(jet, o = {}) {
     this.stop();
-    const back = AIR_PATROL.spawnBack, h = jet.heading;
+    const back = o.back ?? AIR_PATROL.spawnBack, h = jet.heading;
     this.p = new THREE.Vector3(jet.pos.x - Math.sin(h) * back, Math.max(jet.pos.y, 300), jet.pos.z + Math.cos(h) * back);
-    this.hdg = h; this.v = 70; this.vmax = patrolSpeed(jet.ac.vcruise); this.vs = 0;
+    this.hdg = h; this.v = Math.min(70, o.vmax ?? 70); this.vmax = o.vmax ?? patrolSpeed(jet.ac.vcruise); this.turnRate = o.turn ?? 0.16; this.vs = 0;
     this.hold = 0; this.lostT = 0; this.lowT = 0; this.on = true; this.state = 'chasing'; this.t = 0;
-    if (this.buildMesh) { this.mesh = this.buildMesh(); this.scene.add(this.mesh); }
+    const bm = o.mesh || this.buildMesh; if (bm) { this.mesh = bm(); this.scene.add(this.mesh); }
     return this;
   }
   stop() { if (this.mesh) this.scene.remove(this.mesh); this.mesh = null; this.on = false; this.state = 'off'; }
@@ -36,9 +37,9 @@ export class AirPatrol {
     const aim = jet.pos.clone().addScaledVector(jet.vel, lead);
     const want = Math.atan2(aim.x - this.p.x, -(aim.z - this.p.z));
     const turn = Math.atan2(Math.sin(want - this.hdg), Math.cos(want - this.hdg));
-    this.hdg += Math.max(-0.16 * dt, Math.min(0.16 * dt, turn)); // ~9°/s standard-ish police turn
+    this.hdg += Math.max(-this.turnRate * dt, Math.min(this.turnRate * dt, turn)); // ~9°/s for the airplane, faster for a helicopter
     const dist = this.p.distanceTo(jet.pos);
-    this.v += Math.max(-4 * dt, Math.min(3 * dt, (dist < 400 ? Math.min(this.vmax, jet.gs + 4) : this.vmax) - this.v));
+    this.v += Math.max(-4 * dt, Math.min(3 * dt, (dist < 400 ? Math.min(this.vmax, jet.gs + 4) : this.vmax) - this.v)); if (this.v < 0) this.v = 0;
     const wantVs = Math.max(-25, Math.min(18, (aim.y - this.p.y) * 0.25)); this.vs += (wantVs - this.vs) * Math.min(1, dt * 0.8);
     this.p.x += Math.sin(this.hdg) * this.v * dt; this.p.z -= Math.cos(this.hdg) * this.v * dt; this.p.y = Math.max(120, this.p.y + this.vs * dt);
     if (this.mesh) { this.mesh.position.copy(this.p); this.mesh.rotation.set(Math.max(-0.3, Math.min(0.3, this.vs / Math.max(40, this.v))), -this.hdg, -Math.max(-0.6, Math.min(0.6, turn * 2)), 'YXZ'); if (this.mesh.userData.strobe) this.mesh.userData.strobe.visible = Math.floor(this.t * 3) % 2 === 0; }

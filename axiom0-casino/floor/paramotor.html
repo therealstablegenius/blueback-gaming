@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SKY RUN · Paramotor across Missouri // BLUEBACK 3D ENGINE</title>
+<meta name="description" content="Powered paragliding over real Missouri: fly Kansas City to St. Louis for sliders and back for barbecue, with real terrain, true GPS, fuel stops, a full trick list and the Missouri Air Patrol.">
+<link rel="stylesheet" href="paramotor.css">
+</head>
+<body>
+<div id="stage"></div>
+
+<div id="pm-menu" class="pm-panel">
+  <div class="pm-kicker">BLUEBACK · 3D FLIGHT · POWERED PARAGLIDING · REAL MISSOURI</div>
+  <h1>SKY RUN</h1>
+  <p>A paraglider wing over your head and a motor on your back, 24 mph and a thousand feet up over real Missouri, with real elevation, USGS aerial photos and true GPS. Fly <b>Kansas City → St. Louis for sliders</b>, then <b>St. Louis → Kansas City for barbecue</b>. A tank lasts about three hours, so land at the ⛽ green markers along I-70 to fuel up. Stay under 500 ft over the cities or the <b>Missouri Air Patrol</b> helicopter comes up after you.</p>
+  <div id="pm-missions" class="pm-col"></div>
+  <label class="pm-check"><input type="checkbox" id="pm-hot"> 🚨 Hot run: the Air Patrol is looking for you the whole way</label>
+  <details class="pm-keys"><summary>Controls &amp; the trick list</summary>
+    <ul>
+      <li><b>W</b> run (on the ground) / speed bar (in the air) · <b>S</b> both brakes (slow down, flare to land) · <b>A / D</b> left / right brake (turn) · <b>Q / E</b> weight shift</li>
+      <li><b>Shift / Ctrl</b> throttle up / down · <b>X</b> throttle to idle · <b>M</b> motor on/off · <b>T</b> trimmers · <b>R</b> throw the reserve parachute</li>
+      <li><b>V</b> view (chase · pilot · side) · drag to look · <b>[ ]</b> sim rate up to 32× cruising · <b>K</b> trick list · <b>G</b> download your GPS track (GPX) · <b>B</b> vario sound · <b>P</b> pause · <b>Enter</b> launch again after a landing</li>
+    </ul>
+    <ol class="pm-tricklist" id="pm-tricklist-menu"></ol>
+  </details>
+  <p class="pm-fine"><span id="pm-best"></span> Payouts are AfroKoin (AFK) play credits in your Blueback save: +400 for a food run, plus a fifth of your trick points. A game: simplified, never flight instruction. <a href="/estates">Blueback Estates</a> · <a href="/casino-floor/">Hallway</a> · <a href="/manual#sky-run">Manual</a></p>
+</div>
+
+<div id="pm-hud" hidden>
+  <div class="pm-inst">
+    <div id="pm-alt" class="pm-big"></div>
+    <div id="pm-vario"></div>
+    <div id="pm-speed"></div>
+    <div class="pm-row"><span id="pm-thr-t"></span><progress id="pm-thr" max="1" value="0"></progress></div>
+    <div id="pm-fuel"></div>
+    <div id="pm-wind" class="pm-dim"></div>
+  </div>
+  <canvas id="pm-map" width="300" height="160" aria-label="Map of Missouri with your GPS track"></canvas>
+  <div id="pm-gps" class="pm-tag"></div>
+  <div id="pm-nav" class="pm-tag"></div>
+  <div id="pm-score" class="pm-tag"></div>
+  <div id="pm-ground" class="pm-ground" hidden></div>
+  <div id="pm-chase" class="pm-chase" hidden></div>
+  <div id="pm-radio" class="pm-radio" hidden></div>
+  <ol id="pm-tricks" class="pm-panel pm-tricks" hidden></ol>
+  <div class="pm-bar"><button type="button" id="pm-gpx2" class="pm-btn">⤓ GPX</button><button type="button" id="pm-quit" class="pm-btn">End flight</button></div>
+  <div class="pm-touch" aria-hidden="true">
+    <button type="button" data-hold="KeyA">◀ BRAKE</button><button type="button" data-hold="KeyS">FLARE</button><button type="button" data-hold="KeyD">BRAKE ▶</button>
+    <button type="button" data-hold="KeyW">RUN / BAR</button><button type="button" data-hold="ShiftLeft">THR +</button><button type="button" data-hold="ControlLeft">THR −</button>
+    <button type="button" data-k="Digit1">WINGOVER</button><button type="button" data-k="Digit3">SAT</button><button type="button" data-k="KeyR">RESERVE</button><button type="button" data-k="KeyV">VIEW</button><button type="button" data-k="Enter">LAUNCH</button>
+  </div>
+  <div class="pm-help">W run/bar · S flare · A/D brakes · Q/E weight shift · Shift/Ctrl throttle · 1–8 tricks · hold 9 foot drag · R reserve · V view · [ ] sim rate · K tricks · G GPX</div>
+</div>
+<div id="pm-toast" class="pm-toast" role="status" hidden></div>
+<div id="pm-credit" class="pm-credit"></div>
+<div id="pm-end" class="pm-panel" hidden>
+  <h2 id="pm-end-title"></h2>
+  <p id="pm-end-text"></p>
+  <button type="button" id="pm-again" class="pm-btn gold">Fly again ▸</button>
+  <button type="button" id="pm-gpx" class="pm-btn">⤓ Download my GPS track (GPX)</button>
+  <p class="pm-fine"><a href="/estates">Back to the estates</a> · <a href="/casino-floor/">Hallway</a></p>
+</div>
+<script type="module" src="paramotor.js"></script>
+<script type="module" src="paramotor-menu.js"></script>
+</body>
+</html>

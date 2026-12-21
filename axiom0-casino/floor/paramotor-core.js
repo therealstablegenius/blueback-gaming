@@ -1,0 +1,162 @@
+/**
+ * SKY RUN · powered-paraglider (paramotor) flight model and trick system.
+ *  Wing: trims at 24 mph (10.8 m/s); speed bar to ~32 mph; brakes slow it to ~16 mph and stall it if you hold
+ *        them deep. Bank comes from brake differential plus weight shift; turn rate from bank and speed.
+ *  Polar: about 9:1 glide at trim, worse on the bar and in turns. Motor: 2-stroke, ~2.6 m/s climb at full power.
+ *  Fuel: 14 L tank, 1.2 L/h idle to 4.5 L/h full — about 3 hours, so plan your stops.
+ *  Air:   wind from the west with gusts; thermals over sunny fields lift you (the vario sings).
+ *  Ground: foot launch (run, inflate, power up), flare to land, reserve parachute when it all goes wrong.
+ * Heading convention matches the Estates jets: forward = (sin h, −cos h).
+ */
+export const KT = 1.94384, MPH = 2.23694, FT = 3.28084;
+export const WING = Object.freeze({ vTrim: 10.8, vBar: 14.2, vSlow: 7.2, vStall: 6.3, sinkTrim: 1.15, climbFull: 2.6, maxBank: 0.95, tank: 14, burnIdle: 1.2, burnFull: 4.5, run: 4.6, liftOff: 8.2 });
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+
+/** Thermal lift (m/s) at world x, z: sun-warmed fields on a 1.6 km grid, each with its own strength and drift. */
+export function thermalAt(x, z, t = 0) {
+  const G = 1600, gx = Math.floor(x / G), gz = Math.floor(z / G);
+  let best = 0;
+  for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) {
+    const cx = gx + i, cz = gz + j, h = Math.abs(Math.sin(cx * 12.9898 + cz * 78.233) * 43758.5453) % 1;
+    if (h < 0.55) continue;
+    const ox = (cx + 0.5) * G + Math.sin(h * 40 + t * 0.002) * 300, oz = (cz + 0.5) * G + Math.cos(h * 33) * 300;
+    const d = Math.hypot(x - ox, z - oz), r = 140 + h * 160;
+    if (d < r) best = Math.max(best, (0.8 + (h - 0.55) * 5) * (1 - (d / r) ** 2));
+  }
+  return best;
+}
+
+export class Paramotor {
+  constructor(ground = () => 0) {
+    this.ground = ground; this.wind = { dir: Math.PI * 1.5, ms: 3.5, gust: 0.8 }; // from the west
+    this.pos = { x: 0, y: 0, z: 0 }; this.hdg = 0; this.v = 0; this.vy = 0; this.bank = 0; this.swing = 0; this.swingV = 0;
+    this.throttle = 0; this.motor = true; this.rpm = 0; this.fuel = WING.tank; this.onGround = true; this.inflate = 0; this.runV = 0;
+    this.trim = 0; this.crashed = false; this.landed = null; this.reserve = false; this.stall = 0; this.flareT = 0; this.t = 0; this.lift = 0;
+    this.trick = null; this.collapse = 0; this.score = 0; this.combo = 1; this.lastTrickEnd = -99; this.tricksDone = [];
+  }
+  place(x, z, hdg) { this.pos = { x, y: this.ground(x, z), z }; this.hdg = hdg; Object.assign(this, { v: 0, vy: 0, bank: 0, onGround: true, inflate: 0, runV: 0, crashed: false, landed: null, reserve: false, stall: 0, trick: null }); }
+  get agl() { return this.pos.y - this.ground(this.pos.x, this.pos.z); }
+  get gs() { const w = this.windV(); return Math.hypot(Math.sin(this.hdg) * this.v + w.x, -Math.cos(this.hdg) * this.v + w.z); }
+  windV() { const g = Math.sin(this.t * 0.7) * Math.sin(this.t * 0.23 + 1) * this.wind.gust; const to = this.wind.dir + Math.PI; return { x: Math.sin(to) * (this.wind.ms + g), z: -Math.cos(to) * (this.wind.ms + g) }; }
+  /** Velocity over the ground (for the Air Patrol and the camera). */
+  get vel() { const w = this.windV(); return { x: Math.sin(this.hdg) * this.v + (this.onGround ? 0 : w.x), y: this.vy, z: -Math.cos(this.hdg) * this.v + (this.onGround ? 0 : w.z) }; }
+  /**
+   * inp: { bl, br (0..1 brakes), bar (0..1), ws (−1..1 weight shift), run (bool), thrUp, thrDown (bool) }
+   */
+  step(dt, inp) {
+    this.t += dt;
+    if (inp.thrUp) this.throttle = clamp(this.throttle + dt * 0.8, 0, 1); if (inp.thrDown) this.throttle = clamp(this.throttle - dt * 1.2, 0, 1);
+    const power = this.motor && this.fuel > 0 ? this.throttle : 0;
+    this.rpm += ((this.motor && this.fuel > 0 ? 2200 + power * 6200 : 0) - this.rpm) * Math.min(1, dt * 3);
+    this.fuel = Math.max(0, this.fuel - (this.motor && this.rpm > 500 ? WING.burnIdle + (WING.burnFull - WING.burnIdle) * power : 0) * dt / 3600);
+    if (this.crashed || this.landed) return;
+    if (this.reserve) { const w = this.windV(); this.vy = -5.4; this.v *= Math.pow(0.2, dt); this.pos.x += w.x * dt * 0.6; this.pos.z += w.z * dt * 0.6; this.pos.y += this.vy * dt; this.bank *= 0.95; if (this.agl <= 0) { this.pos.y = this.ground(this.pos.x, this.pos.z); this.landed = { grade: 'UNDER THE RESERVE', fpm: 5.4 * 196.85, ok: true }; } return; }
+    if (this.onGround) return this.groundStep(dt, inp, power);
+    // ---- flying ----
+    if (this.trick) return this.trickStep(dt, inp, power);
+    const sym = Math.min(inp.bl, inp.br), diff = inp.br - inp.bl;
+    let vt = WING.vTrim + (WING.vBar - WING.vTrim) * inp.bar * (1 - sym) + this.trim * 1.2 - (WING.vTrim - WING.vSlow) * sym;
+    if (sym > 0.9) this.stall += dt; else this.stall = Math.max(0, this.stall - dt * 2);
+    if (this.collapse > 0) { this.collapse -= dt; this.stall = Math.max(this.stall, 1.3); this.bank = Math.sin(this.t * 3) * 0.6; } // a collapsed wing: falling and twisting until it reopens
+    if (this.stall > 1.2) vt = 3;                                                             // full stall: the wing falls back
+    this.v += (vt - this.v) * Math.min(1, dt * 1.4);
+    const bankT = clamp(diff * 0.85 + inp.ws * 0.35, -1, 1) * WING.maxBank;
+    this.bank += (bankT - this.bank) * Math.min(1, dt * 1.8);
+    this.hdg = wrap(this.hdg + 9.81 * Math.tan(this.bank) / Math.max(4, this.v) * dt);
+    // polar: worse on the bar, worse in turns; motor adds climb; thermals lift
+    const sinkV = WING.sinkTrim * (1 + 0.6 * ((this.v - WING.vTrim) / 4) ** 2) / Math.pow(Math.cos(this.bank), 1.6) + (this.stall > 1.2 ? 6 : 0);
+    this.lift = thermalAt(this.pos.x, this.pos.z, this.t);
+    const vyT = -sinkV + power * WING.climbFull * (this.v / WING.vTrim) + this.lift;
+    this.vy += (vyT - this.vy) * Math.min(1, dt * 1.6);
+    // pendulum: the pilot swings under the wing when the speed or power changes
+    this.swingV += (-(this.swing) * 3.2 - this.swingV * 0.9 + (vt - this.v) * 0.04 + (power - 0.5) * 0.0) * dt; this.swing += this.swingV * dt;
+    if (sym > 0.6) this.flareT = 1.2; else this.flareT = Math.max(0, this.flareT - dt);
+    const w = this.windV();
+    this.pos.x += (Math.sin(this.hdg) * this.v + w.x) * dt; this.pos.z += (-Math.cos(this.hdg) * this.v + w.z) * dt; this.pos.y += this.vy * dt;
+    const gy = this.ground(this.pos.x, this.pos.z);
+    if (this.pos.y <= gy) this.touchdown(gy);
+  }
+  groundStep(dt, inp, power) {
+    // foot launch: run into the wind, the wing comes up overhead, power on, lift off
+    if (inp.run) { this.runV = Math.min(WING.run + power * 3.8, this.runV + dt * 2.2); this.inflate = Math.min(1, this.inflate + dt * 0.55); }
+    else { this.runV = Math.max(0, this.runV - dt * 4); this.inflate = Math.max(0, this.inflate - dt * 0.4); }
+    const w = this.windV(), head = -(Math.sin(this.hdg) * w.x + -Math.cos(this.hdg) * w.z); // headwind component
+    this.v = this.runV + Math.max(0, head) * this.inflate;
+    const diff = inp.br - inp.bl; this.hdg = wrap(this.hdg + diff * dt * 0.8);
+    this.pos.x += Math.sin(this.hdg) * this.runV * dt; this.pos.z += -Math.cos(this.hdg) * this.runV * dt; this.pos.y = this.ground(this.pos.x, this.pos.z);
+    if (this.inflate >= 1 && this.v >= WING.liftOff && power > 0.35) { this.onGround = false; this.vy = 0.6; this.v = Math.max(this.v, WING.liftOff); this.pos.y += 0.3; this.landed = null; }
+  }
+  touchdown(gy) {
+    const sink = -this.vy, gs = this.gs, flared = this.flareT > 0;
+    this.pos.y = gy;
+    const eff = sink * (flared ? 0.55 : 1), effGs = gs * (flared ? 0.7 : 1);
+    if (this.trick) { this.crashed = true; this.landed = { grade: `CRASHED IN THE ${this.trick.def.name}`, ok: false }; this.trick = null; return; }
+    if (eff < 2.2 && effGs < 9.5) this.landed = { grade: flared ? 'GREASED IT' : 'GOOD LANDING', fpm: sink * 196.85, ok: true, gs };
+    else if (eff < 4.2 && effGs < 13) this.landed = { grade: 'HARD LANDING — knees hurt', fpm: sink * 196.85, ok: true, gs };
+    else { this.crashed = true; this.landed = { grade: 'CRASHED', fpm: sink * 196.85, ok: false, gs }; }
+    this.onGround = true; this.v = 0; this.vy = 0; this.runV = 0; this.inflate = this.landed.ok ? 1 : 0; this.bank = 0;
+  }
+  /** Take off again after a landing (touch-and-go or a fuel stop). */
+  relaunch() { this.landed = null; this.onGround = true; this.inflate = 0; this.runV = 0; }
+  deployReserve() { if (this.onGround || this.reserve || this.agl < 25) return false; this.reserve = true; this.trick = null; this.throttle = 0; return true; }
+
+  /* ---------------- tricks ---------------- */
+  startTrick(id) {
+    const def = TRICKS.find((t) => t.id === id); if (!def || this.onGround || this.reserve || this.trick) return { ok: false, why: 'busy' };
+    if (def.special) return { ok: false, why: 'special' };
+    if (this.agl * FT < def.minFt) return { ok: false, why: `Need ${def.minFt} ft above the ground for the ${def.name}.` };
+    if (this.v < def.minV) return { ok: false, why: `Need more speed for the ${def.name} — get on the bar.` };
+    this.trick = { def, t: 0, entryV: this.v, hdg0: this.hdg, risky: def.risk && (this.v < WING.vTrim || this.throttle > 0.3) };
+    return { ok: true };
+  }
+  trickStep(dt, inp, power) {
+    const k = this.trick, d = k.def; k.t += dt; const f = Math.min(1, k.t / d.dur);
+    const m = d.motion(f, k);
+    this.bank = m.bank; this.roll2 = m.roll || 0; this.pitch2 = m.pitch || 0; this.yaw2 = m.yaw || 0;
+    this.hdg = wrap(this.hdg + (m.turn || 0) * dt);
+    this.v = k.entryV * (m.speed ?? 1); this.vy = -(d.altLoss / d.dur) * (m.sinkShape ?? 1) + power * 0.5;
+    const w = this.windV();
+    this.pos.x += (Math.sin(this.hdg) * this.v + w.x) * dt; this.pos.z += (-Math.cos(this.hdg) * this.v + w.z) * dt; this.pos.y += this.vy * dt;
+    const gy = this.ground(this.pos.x, this.pos.z);
+    if (this.pos.y <= gy) { this.touchdown(gy); return; }
+    if (k.risky && f > 0.5 && !k.collapsed) { k.collapsed = true; this.trick = null; this.collapse = 4; this.stall = 2; this.roll2 = this.pitch2 = this.yaw2 = 0; return { collapse: true }; }
+    if (f >= 1) {
+      const chain = this.t - this.lastTrickEnd < 3 ? Math.min(4, this.combo + 0.5) : 1; this.combo = chain;
+      const pts = Math.round(d.points * chain); this.score += pts; this.lastTrickEnd = this.t; this.tricksDone.push(d.id);
+      this.trick = null; this.roll2 = this.pitch2 = this.yaw2 = 0; this.bank *= 0.3; this.v = WING.vTrim; this.vy = -1;
+      this.lastTrick = { name: d.name, pts, combo: chain };
+    }
+  }
+}
+
+const ease = (f) => f * f * (3 - 2 * f);
+/** The full trick list. minFt = height above the ground you need to start it. */
+export const TRICKS = Object.freeze([
+  { id: 'wingover', key: '1', name: 'WINGOVER', minFt: 150, minV: 9.5, dur: 4.5, altLoss: 18, points: 50, blurb: 'Big alternating banks, the wing swinging past horizontal side to side.',
+    motion: (f) => ({ bank: Math.sin(f * Math.PI * 3) * 1.35, turn: Math.sin(f * Math.PI * 3) * 0.6, speed: 1.15 }) },
+  { id: 'spiral', key: '2', name: 'SPIRAL DIVE', minFt: 500, minV: 9, dur: 6, altLoss: 75, points: 80, blurb: 'Nose-down high-G spiral, the ground spinning under you.',
+    motion: (f) => ({ bank: 1.25 * Math.sin(f * Math.PI), turn: 1.6 * Math.sin(f * Math.PI), speed: 1.8, pitch: -0.6 * Math.sin(f * Math.PI) }) },
+  { id: 'sat', key: '3', name: 'SAT', minFt: 600, minV: 9, dur: 5, altLoss: 70, points: 120, blurb: 'Spin around a point between you and the wing — you go backward, it goes forward.',
+    motion: (f) => ({ bank: 1.0, turn: 2.6, speed: 0.35, yaw: f * Math.PI * 6, roll: 0.9 }) },
+  { id: 'heli', key: '4', name: 'HELICOPTER', minFt: 800, minV: 8, dur: 6, altLoss: 60, points: 150, blurb: 'The wing flies flat and backward, turning like a rotor over your head.',
+    motion: (f) => ({ bank: 0.1, turn: 0.4, speed: 0.12, yaw: f * Math.PI * 4, pitch: 0.2 }) },
+  { id: 'ears', key: '5', name: 'BIG EARS', minFt: 100, minV: 7, dur: 6, altLoss: 22, points: 20, blurb: 'Fold the wingtips in to come down fast in a straight line — a real descent technique.',
+    motion: () => ({ bank: 0, speed: 0.9 }) },
+  { id: 'bstall', key: '6', name: 'B-LINE STALL', minFt: 1000, minV: 8, dur: 5, altLoss: 45, points: 100, blurb: 'Pull the B-lines: the wing creases and you drop straight down at 9 m/s.',
+    motion: (f) => ({ bank: 0, speed: 0.15, pitch: 0.25 * Math.sin(f * Math.PI) }) },
+  { id: 'loop', key: '7', name: 'LOOP', minFt: 1500, minV: 10, dur: 5, altLoss: 85, points: 250, blurb: 'Over the top: you swing all the way past the wing and back around.',
+    motion: (f) => ({ bank: 0, speed: 1.2, pitch: ease(f) * Math.PI * 2 }) },
+  { id: 'tumble', key: '8', name: 'INFINITY TUMBLE', minFt: 1800, minV: 10.8, dur: 6, altLoss: 160, points: 400, risk: true, blurb: 'Loop after loop around the wing. Enter fast with the motor off, or the wing collapses — throw your reserve (R).',
+    motion: (f) => ({ bank: 0, speed: 1.3, pitch: f * Math.PI * 6 }) },
+  { id: 'footdrag', key: '9', name: 'FOOT DRAG', minFt: 0, minV: 0, special: true, points: 100, blurb: 'Skim the grass or the water: hold 9 under 4 ft for two seconds without landing.' },
+  { id: 'touchgo', key: '0', name: 'TOUCH & GO', minFt: 0, minV: 0, special: true, points: 60, blurb: 'Kiss the ground running and power straight back up.' },
+]);
+export function trickByKey(k) { return TRICKS.find((t) => t.key === k) || null; }
+
+/** A GPX track from [{lat, lon, ele, t}] — for any GPS app. */
+export function toGPX(points, name = 'Blueback Sky Run') {
+  const esc = (s) => String(s).replace(/[<&>]/g, (c) => ({ '<': '&lt;', '&': '&amp;', '>': '&gt;' }[c]));
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Blueback Gaming" xmlns="http://www.topografix.com/GPX/1/1">\n<trk><name>${esc(name)}</name><trkseg>\n${points.map((p) => `<trkpt lat="${p.lat.toFixed(6)}" lon="${p.lon.toFixed(6)}"><ele>${p.ele.toFixed(1)}</ele><time>${new Date(p.t).toISOString()}</time></trkpt>`).join('\n')}\n</trkseg></trk>\n</gpx>\n`;
+}
+/** Great-circle distance in metres. */
+export function haversine(a, b) { const R = 6371000, r = Math.PI / 180, dLa = (b.lat - a.lat) * r, dLo = (b.lon - a.lon) * r; const h = Math.sin(dLa / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLo / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); }

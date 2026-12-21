@@ -7,7 +7,7 @@ export const SITE_REDIRECTS: Record<string,string> = {
   // The River Ledger (St. Louis) — Truth Ave's engine on the St. Louis city profile (Truth Ave itself is Kansas City only)
   '/st-louis':'/casino-floor/truth-ave.html?city=stl','/st-louis/':'/casino-floor/truth-ave.html?city=stl','/stl':'/casino-floor/truth-ave.html?city=stl','/casino-floor/st-louis':'/casino-floor/truth-ave.html?city=stl','/play/st-louis':'/casino-floor/truth-ave.html?city=stl',
   '/columbia':'/casino-floor/truth-ave.html?city=como','/columbia/':'/casino-floor/truth-ave.html?city=como','/como':'/casino-floor/truth-ave.html?city=como',
-  '/manual':'/casino-floor/manual.html','/help':'/casino-floor/manual.html','/how-to-play':'/casino-floor/manual.html','/estates':'/casino-floor/estates.html','/dive':'/casino-floor/ozark-dive.html','/ozark-deep':'/casino-floor/ozark-dive.html','/ozarks':'/casino-floor/ozark-dive.html','/diving':'/casino-floor/ozark-dive.html','/estate':'/casino-floor/estates.html','/fly':'/casino-floor/estates.html','/jet':'/casino-floor/estates.html','/i70':'/casino-floor/i70.html','/i-70':'/casino-floor/i70.html','/i70/':'/casino-floor/i70.html','/casino-floor/i70':'/casino-floor/i70.html',
+  '/manual':'/casino-floor/manual.html','/help':'/casino-floor/manual.html','/how-to-play':'/casino-floor/manual.html','/estates':'/casino-floor/estates.html','/dive':'/casino-floor/ozark-dive.html','/paramotor':'/casino-floor/paramotor.html','/paraglide':'/casino-floor/paramotor.html','/sky-run':'/casino-floor/paramotor.html','/skyrun':'/casino-floor/paramotor.html','/ozark-deep':'/casino-floor/ozark-dive.html','/ozarks':'/casino-floor/ozark-dive.html','/diving':'/casino-floor/ozark-dive.html','/estate':'/casino-floor/estates.html','/fly':'/casino-floor/estates.html','/jet':'/casino-floor/estates.html','/i70':'/casino-floor/i70.html','/i-70':'/casino-floor/i70.html','/i70/':'/casino-floor/i70.html','/casino-floor/i70':'/casino-floor/i70.html',
   '/jefferson-city':'/casino-floor/truth-ave.html?city=jc','/jefferson-city/':'/casino-floor/truth-ave.html?city=jc','/jeff-city':'/casino-floor/truth-ave.html?city=jc','/jc':'/casino-floor/truth-ave.html?city=jc',
 };
 export function siteRedirect(path: string, search = ''): string | null {
@@ -29,7 +29,7 @@ const SF_WORKER = "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; con
 // Blueback Estates: the floor policy plus USGS National Map aerial imagery (public domain) under the jet.
 const ESTATES = FLOOR.replace("img-src 'self' data: blob:", "img-src 'self' data: blob: https://basemap.nationalmap.gov https://s3.amazonaws.com");
 export function sitePagePolicy(path: string): string | undefined {
-  if(path==='/casino-floor/estates.html')return ESTATES;
+  if(path==='/casino-floor/estates.html'||path==='/casino-floor/paramotor.html')return ESTATES;
   if(path==='/casino-floor/manual.html')return FLOOR;
   if(path==='/casino-floor/ozark-dive.html')return FLOOR;
   if(path==='/casino-floor/index.html')return FLOOR;

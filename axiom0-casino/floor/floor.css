@@ -1222,3 +1222,5 @@ body[data-room="tv"][data-view="room"] .tv-guide {
 .wc-estates small { color: #f5d58a; }
 .wc-dive { border-color: rgba(94,234,212,.7); background: radial-gradient(120% 120% at 100% 0%, rgba(20,120,110,.4), #02100e 60%); }
 .wc-dive small { color: #5eead4; }
+.wc-sky { border-color: rgba(56,189,248,.7); background: radial-gradient(120% 120% at 100% 0%, rgba(56,189,248,.35), #06101c 60%); }
+.wc-sky small { color: #7dd3fc; }
