@@ -1283,3 +1283,30 @@ test('The Kansas City Werewolf: London is a complete, routed, left-hand city wit
  const lobby = fs.readFileSync('public/index.html', 'utf8'); assert.match(lobby, /room-werewolf/); assert.match(lobby, /href="\/werewolf"/);
  assert.match(lobby, /id="invitation"/); assert.match(lobby, /invited to the Howard Rice Universe/);
 });
+
+test('Truth Ave privacy policy: public page, short link, and linked inside the game', () => {
+ const page = readFileSync('axiom0-casino/floor/truth-ave-privacy.html', 'utf8');
+ assert.match(page, /<title>Truth Ave Privacy Policy<\/title>/); assert.match(page, /therealhowardrice@gmail\.com/); assert.doesNotMatch(page, /<style|style="/);
+ assert.equal(siteRedirect('/truth-ave/privacy'), '/casino-floor/truth-ave-privacy.html');
+ assert.equal(sitePagePolicy('/casino-floor/truth-ave-privacy.html'), sitePagePolicy('/casino-floor/truthave.html'));
+ assert.equal(siteRedirect('/truth-ave/terms'), '/casino-floor/truth-ave-terms.html');
+ assert.equal(sitePagePolicy('/casino-floor/truth-ave-terms.html'), sitePagePolicy('/casino-floor/truthave.html'));
+ assert.match(readFileSync('axiom0-casino/floor/truth-ave-terms.html', 'utf8'), /<title>Truth Ave Terms of Service<\/title>/);
+ for (const f of ['truth-ave.html', 'truthave.html']) for (const p of ['privacy', 'terms']) assert.ok(readFileSync('axiom0-casino/floor/' + f, 'utf8').includes(`href="/casino-floor/truth-ave-${p}.html"`), f + ' ' + p);
+});
+
+test('every live game has its own privacy policy, reachable and linked', async () => {
+ const {GAMES: P, policyHtml, indexHtml} = await import('./deploy/policies.mjs');
+ const {GAMES: TABLES} = await import('./src/table-games.ts');
+ const slugs = P.map((x) => x.slug); assert.equal(new Set(slugs).size, slugs.length);
+ for (const t of TABLES) assert.ok(slugs.includes(t), 'table game without a policy: ' + t);
+ for (const x of P) {
+  const h = policyHtml(x); assert.ok(h.includes(`<title>${x.name} Privacy Policy</title>`)); assert.match(h, /therealhowardrice@gmail\.com/);
+  assert.doesNotMatch(h, /undefined|<style|style="|<ul>\s*<\/ul>/, x.slug); assert.equal(siteAssetPath('/privacy/' + x.slug), `/privacy/${x.slug}.html`);
+  assert.ok(indexHtml().includes(`"/privacy/${x.slug}"`));
+ }
+ assert.equal(siteAssetPath('/privacy'), '/privacy/index.html'); assert.equal(siteAssetPath('/privacy/policy.css'), '/privacy/policy.css');
+ const F = 'axiom0-casino/floor/', links = {'bullet-train': 'show-me-bullet', diesel: 'start-yo-diesel', estates: 'blueback-estates', heist: 'blueback-heist', i70: 'i-70', 'ozark-dive': 'ozark-deep', paramotor: 'sky-run', paseo: 'paseo', prospect: 'prospect', riverboat: 'river-run', 'she-devil': 'she-devil', 'killa-city': 'killa-city', 'sunken-town': 'sunken-town', werewolf: 'werewolf-in-london'};
+ for (const [f, s] of Object.entries(links)) { assert.ok(readFileSync(F + f + '.html', 'utf8').includes(`href="/privacy/${s}"`), f); assert.ok(slugs.includes(s), s); }
+ for (const s of ['river-ledger', 'ash-ledger', 'walls-ledger', 'werewolf-in-london']) assert.ok(readFileSync(F + 'truth-ave.js', 'utf8').includes(`'${s}'`) && slugs.includes(s), s);
+});

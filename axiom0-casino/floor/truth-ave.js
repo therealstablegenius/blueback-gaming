@@ -157,6 +157,9 @@ if (CITY.story) {
   TAUNTS['INDEPENDENCE AVE'] = CITY.story.taunts['WASHINGTON AVE'] || TAUNTS['INDEPENDENCE AVE'];
 }
 
+// Each city edition is its own game with its own privacy policy (deploy/policies.mjs); the Terms page is Truth Ave's.
+const CITY_POLICY = { stl: 'river-ledger', como: 'ash-ledger', jc: 'walls-ledger', ldn: 'werewolf-in-london' }[CITY.id];
+if (CITY_POLICY) { const line = document.getElementById('legal-line'), a = document.createElement('a'); a.href = '/privacy/' + CITY_POLICY; a.textContent = 'Privacy Policy'; if (line) line.replaceChildren(CITY.game + ' ', a); }
 const SAVE_KEY = 'bb-truth-ave-v1';
 function loadSave() {
   const base = { afk: 250, soul: 'free', owned: {}, jammers: 0, runs: 0, escapes: 0, freeEscapes: 0, best: 0, callsign: '', armory: { owned: [], thumper: 0, syringe: 0, coolant: 0, equipped: null, ammo: {}, armor: 0, medkits: 0 } };

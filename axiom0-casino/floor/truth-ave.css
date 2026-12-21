@@ -23,6 +23,7 @@ body {
 .cyan { color: var(--cyan); font-weight: 700; }
 .danger { color: var(--danger); font-weight: 700; }
 .fine { color: #94a3b8; font-size: 11px; margin-top: 8px; }
+#legal-line { font-size: 13px; line-height: 1.6; } #legal-line a { color: #f5b942; }
 
 /* HUD */
 #hud { position: fixed; inset: 0; pointer-events: none; display: flex; flex-direction: column; justify-content: space-between; padding: 16px; z-index: 10; }

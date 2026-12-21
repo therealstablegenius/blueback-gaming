@@ -24,6 +24,7 @@ export function localServer(core,options={}){
   }
   for(const sub of ['hall','kc3d']){const dir=path.join(root,'casino-floor',sub);if(fs.existsSync(dir))for(const name of fs.readdirSync(dir))assets['/casino-floor/'+sub+'/'+name]='casino-floor/'+sub+'/'+name;}
   assets['/casino-floor/']='casino-floor/index.html';
+  const policies=path.join(root,'privacy');if(fs.existsSync(policies)){for(const name of fs.readdirSync(policies)){assets['/privacy/'+name]='privacy/'+name;if(name.endsWith('.html'))assets['/privacy/'+name.slice(0,-5)]='privacy/'+name;}assets['/privacy']=assets['/privacy/']='privacy/index.html';}
   for(const f of ['build.json','verify-audio.html','verify-audio.js','verify-audio.css'])assets['/'+f]=f;
   assets['/ez-asides.js']='ez-asides.js';
   assets['/slots.html']='slots.html';assets['/orbital.html']='orbital.html';

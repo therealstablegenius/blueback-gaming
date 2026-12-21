@@ -2,6 +2,8 @@
 /** Short game URLs redirect (308) to the page's real folder, so its relative ./*.js and ./*.css load. */
 export const SITE_REDIRECTS: Record<string,string> = {
   '/truth-ave':'/casino-floor/truth-ave.html','/truth-ave/':'/casino-floor/truth-ave.html','/casino-floor/truth-ave':'/casino-floor/truth-ave.html',
+  '/truth-ave/terms':'/casino-floor/truth-ave-terms.html','/truth-ave-terms':'/casino-floor/truth-ave-terms.html',
+  '/truth-ave/privacy':'/casino-floor/truth-ave-privacy.html','/truth-ave-privacy':'/casino-floor/truth-ave-privacy.html','/privacy/truth-ave':'/casino-floor/truth-ave-privacy.html',
   '/truthave':'/casino-floor/truthave.html','/truthave/':'/casino-floor/truthave.html','/play/truth-ave':'/casino-floor/truth-ave.html',
   '/killa-city':'/casino-floor/killa-city.html','/killa-city/':'/casino-floor/killa-city.html','/casino-floor/killa-city':'/casino-floor/killa-city.html',
   // The River Ledger (St. Louis) — Truth Ave's engine on the St. Louis city profile (Truth Ave itself is Kansas City only)
@@ -22,6 +24,8 @@ export function siteAssetPath(path: string): string {
     '/admin':'/admin.html','/display':'/display.html','/pair':'/pair.html',
     '/casino-floor/':'/casino-floor/index.html'
   };
+  if(path==='/privacy'||path==='/privacy/')return '/privacy/index.html';
+  if(/^\/privacy\/[a-z0-9-]+$/.test(path))return path+'.html'; // one policy per game (deploy/policies.mjs)
   return Object.hasOwn(pages,path) ? pages[path] : path;
 }
 const FLOOR = "default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://unpkg.com; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob: https:; frame-src https://www.youtube-nocookie.com https://kansascity.granicus.com; connect-src 'self' https: blob:; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors 'none'";
@@ -43,7 +47,7 @@ export function sitePagePolicy(path: string): string | undefined {
   if(path==='/casino-floor/prospect.html')return FLOOR;
   if(path==='/casino-floor/index.html')return FLOOR;
   // Kansas City: Truth Ave Relay — same floor policy (OpenStreetMap + Open-Meteo over https, same-origin WebSocket).
-  if(path==='/casino-floor/truth-ave.html'||path==='/casino-floor/killa-city.html'||path==='/casino-floor/truthave.html'||path==='/casino-floor/i70.html')return FLOOR;
+  if(path==='/casino-floor/truth-ave.html'||path==='/casino-floor/killa-city.html'||path==='/casino-floor/truthave.html'||path==='/casino-floor/truth-ave-privacy.html'||path==='/casino-floor/truth-ave-terms.html'||path==='/casino-floor/i70.html')return FLOOR;
   // Stockfish runs as a dedicated worker; workers take their own CSP and need WebAssembly compilation.
   if(path==='/casino-floor/stockfish-19-lite-single.js')return SF_WORKER;
   if(path==='/slots.html')return CABINET.replace('connect-src http: https:',"connect-src 'none'");
