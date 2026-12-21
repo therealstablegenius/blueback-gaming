@@ -69,3 +69,11 @@ The browser check uses a temporary loopback server, an in-memory database and a 
 ## December 20, 2026 — repeated Truth Ave introductions
 
 The release test caught consecutive identical shuffle lines. With storage denied and a fixed random draw of 0.5, two normal starts both selected index 576. The selector now remembers the last opening per mode in page memory and still saves it for reloads where storage works. The regression test in test-truth-ave.mjs alternates normal and hunt starts with blocked storage and identical draws. With storage blocked, history ends at page reload. This tests line selection only. Physical playback remains unverified.
+
+## December 21, 2026 — missing parlor greetings
+
+On ccb9515b9e52, Spades, Bid Whist, Texas Hold’em, Three Card Poker, Pai Gow Poker, Video Poker, Bingo and Trucker Bingo requested `/voice/<game>.mp3` on entry. All eight URLs repeatedly returned HTTP 404 in production. The original ten tables had clips. In a fresh 390 × 844 Chromium demo without a usable local speech voice, tapping the room title produced a zero mixer peak for each new table. The manifest still passed because it listed only files already present.
+
+Added eight synthetic introductions based on the existing room tips (Kokoro 82M v1.0, af_heart, mono 24 kHz MP3 at 48 kbps). Only the recordings ship. The mixer, caption text, player settings and result verification are unchanged.
+
+The release test now requests the greeting for every entry in the server’s GAMES list, checks the response status, audio type and nonempty body, and compares the bytes to the manifest hash. It failed on the missing Spades file before the repair. All 18 passed after the repair. Repeating the local tap check produced audio signals in all eight affected rooms (peaks 0.459–0.602). To repeat, open each `/room?game=<game>` in a fresh local demo with sound and voice enabled, tap the room title and check the matching MP3 response and mixer output. Physical iPhone playback, Bluetooth routing and perceived voice consistency remain device checks.
