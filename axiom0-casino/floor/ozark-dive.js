@@ -10,6 +10,7 @@ import { LAKE, gpsOf, bottomY, CLIFF_Z, BOAT, CAVE_NODES, CHAMBERS, CIPHERS, GAT
 import { Wildlife } from './dive-life.js';
 import { pbr } from './kc-kit.js';
 import { createCopilot } from './ez-copilot.js';
+import { heistJob } from './heist-hook.js';
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -414,7 +415,7 @@ function end(kind) {
     bent: ['BENT', 'You went above your decompression ceiling. Decompression sickness — the boat crew hauls you to the chamber. The treasure stays down there.'],
     gas: ['OUT OF GAS', 'Your tanks ran dry. The lake keeps everything you found.'] }[kind];
   const ep = $('dv-end-photo'); ep.hidden = true; photo(kind === 'win' ? 'chamber' : kind === 'surface' ? 'surface' : 'cave').then((src) => { if (src) { ep.src = src; ep.hidden = false; } });
-  $('dv-end-title').textContent = T[0]; $('dv-end-text').textContent = T[1]; $('dv-end').hidden = false; $('dv-hud').hidden = true; ez.show(false);
+  $('dv-end-title').textContent = T[0]; $('dv-end-text').textContent = T[1] + (kind === 'win' ? (' ' + heistJob('diver')).trimEnd() : ''); $('dv-end').hidden = false; $('dv-hud').hidden = true; ez.show(false);
   $('dv-cp').hidden = !(st.checkpoint && (kind === 'eaten' || kind === 'gas' || kind === 'bent') && inCave([pos.x, pos.y, pos.z]));
 }
 

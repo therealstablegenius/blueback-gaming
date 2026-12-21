@@ -15,6 +15,7 @@ import { I70_GPS, EXITS, STOPS, RIVERS, BILLBOARDS } from './i70-exits.js';
 import { ImageryGround, IMAGERY_CREDIT } from './geo-tiles.js';
 import { createCopilot } from './ez-copilot.js';
 import { createJukebox } from './bb-music.js';
+import { heistJob } from './heist-hook.js';
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -319,6 +320,7 @@ function arrive() {
   const v = patchSave((s) => { s.afk = (s.afk ?? 250) + pay; s.bulletTrain = s.bulletTrain || {}; s.bulletTrain.runs = (s.bulletTrain.runs || 0) + 1; s.bulletTrain.done = (s.bulletTrain.done || 0) + 1; s.bulletTrain.best = Math.max(s.bulletTrain.best || 0, right); });
   $('bt-end-title').textContent = st.dir > 0 ? 'ST. LOUIS · GATEWAY STATION' : 'KANSAS CITY · UNION STATION';
   $('bt-end-text').textContent = `Everybody made it. ${(tr.odo / 1609).toFixed(0)} miles at up to ${Math.round(st.top || 0)} mph. +${pay} AFK (${v.afk.toLocaleString()} AFK). ${scoreLine()}`;
+  { const hj = heistJob('courier'); if (hj) $('bt-end-text').textContent += ' ' + hj; }
   $('bt-end').hidden = false; $('bt-hud').hidden = true; $('bt-quiz').hidden = true; say('Station stop. Everybody off — everybody alive.');
 }
 function scoreLine() { return 'Trivia: ' + st.riders.map((r) => `${r.name} ${r.right} right, ${r.wrong} wrong`).join(' · ') + '.'; }

@@ -14,6 +14,7 @@ import { renderLive, regionForMile } from './live-feeds.js';
 import { GATEWAYS, CITY_ORDER, CITY_GAME, tripDir, pendingDeparture, arriveCity } from './truth-ave-travel.js';
 import { createCopilot } from './ez-copilot.js';
 import { createJukebox, pickFor, placeForMile } from './bb-music.js';
+import { heistJob } from './heist-hook.js';
 let jukebox = null;
 const ez = createCopilot({ name: () => { try { return JSON.parse(localStorage.getItem('bb-truth-ave-v1') || '{}').callsign || null; } catch { return null; } } });
 
@@ -383,8 +384,8 @@ function driveBack() {
 }
 function finish(delivered) {
   st.phase = 'end'; jukebox?.stop(); st.musicPlace = null; const M = MODES[st.mode];
-  const warm = delivered && st.warm > 0;
-  showEnd(delivered ? (warm ? `HOME — ${M.timer[0]} ✓` : 'HOME (LATE)') : 'RUN OVER', `${M.label} round trip: ${fmtT(st.time)} · ${st.tickets} ticket(s) · ${st.crashes} crash(es) · ${st.stops} stop(s).${warm ? ` ${fmtT(st.warm)} to spare.` : ''}`, false);
+  const warm = delivered && st.warm > 0, hj = delivered ? heistJob('driver') : '';
+  showEnd(delivered ? (warm ? `HOME — ${M.timer[0]} ✓` : 'HOME (LATE)') : 'RUN OVER', `${M.label} round trip: ${fmtT(st.time)} · ${st.tickets} ticket(s) · ${st.crashes} crash(es) · ${st.stops} stop(s).${warm ? ` ${fmtT(st.warm)} to spare.` : ''}${hj ? ' ' + hj : ''}`, false);
 }
 function showEnd(title, text, canReturn) {
   st.phase = 'end'; jukebox?.stop(); st.musicPlace = null; $('i70-end-title').textContent = title; $('i70-end-text').textContent = text;

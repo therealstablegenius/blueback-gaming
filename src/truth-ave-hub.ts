@@ -19,7 +19,7 @@ const CHARACTERS = ['marcus', 'elena', 'devon', 'tasha'];
 const EVENTS = ['task', 'awake', 'claimed', 'escaped', 'free', 'sentinel', 'jammed'];
 const GRID_M = 3000;
 // One live grid per city (same Soul-Ledger): runners only see, rescue and get hunted by runners in their own city.
-export const TRUTH_CITIES = ['kc', 'stl', 'como', 'jc', 'sky', 'train'];
+export const TRUTH_CITIES = ['kc', 'stl', 'como', 'jc', 'sky', 'train', 'heist'];
 // 'sky' = Blueback Estates: the Missouri flight map and every estate, where players walk their land and fly jets.
 const SKY_M = 450000, SKY_ALT = 6000;
 export const CHAT_GAP_MS = 1200;
@@ -29,6 +29,8 @@ const nearOf = (r: any) => (cityOf(r) === 'sky' ? SKY_NEAR_M : NEAR_M);
 const cityOf = (r: any) => (r && TRUTH_CITIES.includes(r.city) ? r.city : 'kc');
 const RID = /^[a-f0-9]{24}$/;
 // Ranch raids: the estates, how long an online owner has to come defend, the longest a raid can run, the most one shot can do.
+// Blueback Heist: crews of up to five under a four-letter code; Howard's ledger shield is shared by the crew.
+export const CREW_RE = /^[A-HJ-NP-Z]{4}$/, CREW_MAX = 5, HEIST_JOBS = ['driver', 'pilot', 'captain', 'diver', 'courier'], BOSS_MAX = 20000;
 export const ESTATE_IDS = ['kc', 'como', 'jc', 'stl'], RAID_DEFEND_MS = 60000, RAID_MIN_MS = 20000, RAID_MAX_MS = 6 * 60000, HIT_MAX = 200, HIT_RANGE_M = 300;
 const cleanDeeds = (v: any) => (Array.isArray(v) ? [...new Set(v.filter((x: any) => ESTATE_IDS.includes(x)))] as string[] : []);
 const SCHEMA = [
@@ -42,7 +44,7 @@ const SCHEMA = [
 
 type Raid = {estate: string; side: 'raider' | 'defender'; vs: string; vrid: string; vname: string; start: number; joined: boolean};
 type Owes = {id: string; rid: string; name: string; estate: string};
-type Runner = {owes?: Owes | null; deeds?: string[]; raid?: Raid | null; lastHit?: number; lastQuiz?: number; qs?: number; lastChat?: number; voice?: boolean; rtcT?: number; rtcN?: number; lastPing?: number; lastPtt?: number; hub: 'truth'; city?: string; id: string; rid: string; name: string; char: string; role: 'runner' | 'howard'; x: number; y: number; z: number; yaw: number; s: number; k: number; b: boolean; lastPos: number; lastEv: number; lastRescue: number; lastBid: number};
+type Runner = {crew?: string; lastLoot?: number; owes?: Owes | null; deeds?: string[]; raid?: Raid | null; lastHit?: number; lastQuiz?: number; qs?: number; lastChat?: number; voice?: boolean; rtcT?: number; rtcN?: number; lastPing?: number; lastPtt?: number; hub: 'truth'; city?: string; id: string; rid: string; name: string; char: string; role: 'runner' | 'howard'; x: number; y: number; z: number; yaw: number; s: number; k: number; b: boolean; lastPos: number; lastEv: number; lastRescue: number; lastBid: number};
 type Sock = WebSocket & {serializeAttachment(v: any): void; deserializeAttachment(): any};
 type State = {acceptWebSocket(ws: WebSocket, tags?: string[]): void; getWebSockets(tag?: string): WebSocket[]};
 type Store = {exec: (sql: string, ...a: any[]) => any[]};
@@ -146,6 +148,29 @@ export class TruthAveHub {
   return new Response(null, {status: 101, webSocket: client});
  }
 
+ // ---- Blueback Heist: crew messages and Howard's shared shield ----
+ bosses = new Map<string, {hp: number; max: number; t: number}>();
+ crewSocks(crew: string) { return this.sockets().filter((o) => { const x = o.deserializeAttachment() as Runner; return x && cityOf(x) === 'heist' && x.crew === crew; }); }
+ crewSend(from: Sock | null, r: Runner, msg: any) { const data = JSON.stringify(msg); for (const o of this.crewSocks(r.crew || '')) if (o !== from) { try { o.send(data); } catch { /* closing */ } } }
+ heist(s: Sock, r: Runner, m: any, now: number) {
+  const crew = r.crew as string;
+  if (m.t === 'crew-job') { if (HEIST_JOBS.includes(m.job)) this.crewSend(s, r, {t: 'crew-job', id: r.id, name: r.name, job: m.job}); return; }
+  if (m.t === 'heist-go') { this.crewSend(s, r, {t: 'heist-go', id: r.id, name: r.name}); return; }
+  if (m.t === 'boss-start') {
+   // the first one through the vault door sets Howard's shield for the crew (a fresh one after ten quiet minutes)
+   const max = Number.isInteger(m.max) && m.max > 0 && m.max <= BOSS_MAX ? m.max : 0; if (!max) return;
+   const b = this.bosses.get(crew); if (!b || now - b.t > 600000 || b.hp <= 0) this.bosses.set(crew, {hp: max, max, t: now});
+   const cur = this.bosses.get(crew)!; const out = {t: 'boss', hp: cur.hp, max: cur.max}; this.send(s, out); this.crewSend(s, r, out); return;
+  }
+  if (m.t === 'boss-hit') {
+   const b = this.bosses.get(crew), dmg = typeof m.dmg === 'number' && Number.isFinite(m.dmg) ? Math.round(m.dmg) : 0;
+   if (!b || b.hp <= 0 || dmg < 1 || dmg > 400 || now - (r.lastHit || 0) < 50) return;
+   r.lastHit = now; s.serializeAttachment(r); b.hp = Math.max(0, b.hp - dmg); b.t = now;
+   const out = {t: 'boss', hp: b.hp, max: b.max, by: r.name}; this.send(s, out); this.crewSend(s, r, out); return;
+  }
+  if (m.t === 'heist-loot') { const amt = Number.isInteger(m.amt) && m.amt >= 0 && m.amt <= 100000 ? m.amt : -1; if (amt < 0 || now - (r.lastLoot || 0) < 200) return; r.lastLoot = now; s.serializeAttachment(r); this.crewSend(s, r, {t: 'heist-loot', id: r.id, name: r.name, amt}); return; }
+  if (m.t === 'heist-out') this.crewSend(s, r, {t: 'heist-out', id: r.id, name: r.name, ok: m.ok === true});
+ }
  // ---- Ranch raids (Blueback Estates) ----
  syncDeeds(r: Runner) {
   if (!this.db || !r.rid) return;
@@ -259,7 +284,8 @@ export class TruthAveHub {
    const sky = cityOf(r) === 'sky', x = num(m.x, sky ? SKY_M : GRID_M), y = num(m.y, sky ? SKY_ALT : 200), z = num(m.z, sky ? SKY_M : GRID_M), yaw = num(m.yaw, 50), sp = num(m.s, sky ? 200 : 60), k = typeof m.k === 'number' && Number.isInteger(m.k) && m.k >= 0 && m.k <= 9 ? m.k : null;
    if (x === null || y === null || z === null || yaw === null || sp === null || k === null) return;
    Object.assign(r, {x, y, z, yaw, s: sp, k, b: r.role === 'howard' ? false : m.b === true, lastPos: now}); save();
-   this.broadcast(s, {t: 'pos', id: r.id, x, y, z, yaw, s: sp, k, b: r.b});
+   const posMsg = {t: 'pos', id: r.id, x, y, z, yaw, s: sp, k, b: r.b};
+   if (cityOf(r) === 'heist') { if (r.crew) this.crewSend(s, r, posMsg); } else this.broadcast(s, posMsg);
   } else if (m.t === 'hello') {
    const name = cleanName(m.name);
    if (name) r.name = cleanChat(name) || r.name;
@@ -287,6 +313,11 @@ export class TruthAveHub {
      for (const f of this.db.exec('SELECT * FROM truth_refund WHERE rid=?', r.rid) as any[]) this.send(s, {t: 'refund', amount: f.amount, note: f.note});
      this.db.exec('DELETE FROM truth_refund WHERE rid=?', r.rid);
     }
+   }
+   if (cityOf(r) === 'heist' && typeof m.crew === 'string' && CREW_RE.test(m.crew)) {
+    const mates = this.crewSocks(m.crew).filter((o) => o !== s);
+    if (mates.length >= CREW_MAX) this.send(s, {t: 'crew-full'});
+    else { r.crew = m.crew; save(); this.send(s, {t: 'crew-roster', crew: m.crew, members: mates.map((o) => { const x = o.deserializeAttachment() as Runner; return {id: x.id, name: x.name}; }), boss: this.bosses.get(m.crew) || null}); this.crewSend(s, r, {t: 'crew-hi', id: r.id, name: r.name}); }
    }
    if (cityOf(r) === 'sky') { r.deeds = cleanDeeds(m.deeds); save(); this.syncDeeds(r); this.deliverLosses(s, r); }
    this.send(s, {t: 'auctions', list: this.auctions()});
@@ -329,6 +360,8 @@ export class TruthAveHub {
    save();
    const to = this.sockFor((o) => o.id === m.to && o.voice === true && cityOf(o) === cityOf(r));
    if (to) this.send(to, {t: 'rtc', from: r.id, d: m.d});
+  } else if (cityOf(r) === 'heist' && r.crew && ['crew-job', 'boss-start', 'boss-hit', 'heist-loot', 'heist-out', 'heist-go'].includes(m.t)) {
+   this.heist(s, r, m, now);
   } else if (cityOf(r) === 'sky' && ['deeds', 'ranch-who', 'raid', 'raid-join', 'hit', 'down', 'raid-clear', 'raid-quit', 'raid-toll'].includes(m.t)) {
    await this.ranch(s, r, m, now);
   } else if (m.t === 'quiz') {

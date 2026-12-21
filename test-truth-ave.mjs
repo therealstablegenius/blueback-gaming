@@ -456,7 +456,7 @@ test('Missouri cities: KC unchanged; St. Louis, Columbia and Jefferson City prof
  const { siteRedirect } = await import('./src/site-assets.ts');
  assert.equal(siteRedirect('/st-louis', '?osm=0'), '/casino-floor/truth-ave.html?city=stl&osm=0');
  assert.equal(siteRedirect('/truth-ave', '?osm=0'), '/casino-floor/truth-ave.html?osm=0');
- const hub = fs.readFileSync('src/truth-ave-hub.ts', 'utf8'); assert.match(hub, /TRUTH_CITIES = \['kc', 'stl', 'como', 'jc', 'sky', 'train'\]/); assert.match(hub, /cityOf\(s\.deserializeAttachment\(\)\) === city/);
+ const hub = fs.readFileSync('src/truth-ave-hub.ts', 'utf8'); assert.match(hub, /TRUTH_CITIES = \['kc', 'stl', 'como', 'jc', 'sky', 'train', 'heist'\]/); assert.match(hub, /cityOf\(s\.deserializeAttachment\(\)\) === city/);
  const floor = fs.readFileSync('axiom0-casino/floor/index.html', 'utf8');
  for (const c of ['door-chess" href="#/chess"', 'door-stl city-plaque" href="/st-louis"', 'door-como city-plaque" href="/columbia"', 'door-jc city-plaque" href="/jefferson-city"']) assert.ok(floor.includes(c), c);
  assert.match(fs.readFileSync('axiom0-casino/floor/opening.js', 'utf8'), /h === 'chess'.*jump: 'chess'/);
@@ -1004,4 +1004,52 @@ test('Ranch raids: the rules on the device — deed lost and the ranch starts ov
  assert.ok(R.rayCylinder({ x: 0, y: 1, z: 0 }, { x: 0, y: 0, z: 1 }, { x: 0, z: 10, y0: 0, y1: 2, r: 0.5 }) > 9);
  assert.equal(R.rayCylinder({ x: 0, y: 3, z: 0 }, { x: 0, y: 0, z: 1 }, { x: 0, z: 10, y0: 0, y1: 2, r: 0.5 }), -1);
  const fs = await import('node:fs'); const b = fs.readFileSync('deploy/build-casino.mjs', 'utf8'); for (const f of ['estate-raid.js', 'estate-raid-core.js']) assert.ok(b.includes(`'${f}'`), f);
+});
+
+test('Blueback Heist: prep jobs from the other games, what they buy, the door hack, the split, crews and Howard\'s shared shield on the hub, the page', async () => {
+ const fs = await import('node:fs');
+ const H = await floor('heist-core.js');
+ assert.equal(H.JOBS.length, 5); assert.equal(H.NEED_JOBS, 3);
+ const s = {}; assert.equal(H.markJob(s, 'diver'), false, 'no heist, no job');
+ s.heist = H.newHeist('Test'); assert.ok(H.markJob(s, 'diver')); assert.equal(H.markJob(s, 'diver'), false, 'once'); assert.equal(H.markJob(s, 'nope'), false);
+ assert.deepEqual(H.readiness(s.heist, ['captain']).done, ['captain', 'diver']); assert.equal(H.readiness(s.heist, ['captain', 'pilot']).ready, true);
+ const none = H.finaleSetup([], 1), all = H.finaleSetup(['driver', 'pilot', 'captain', 'diver', 'courier'], 1);
+ assert.ok(none.doorHack && !all.doorHack); assert.equal(all.guards, none.guards - 2); assert.equal(all.escapeSec, none.escapeSec + 60); assert.equal(all.takeMult, 1.25); assert.ok(all.howardHp < none.howardHp);
+ assert.ok(H.finaleSetup([], 4).guards > none.guards && H.finaleSetup([], 4).howardHp > none.howardHp, 'bigger crews, tougher vault');
+ assert.equal(H.share(1000, 2, 1.25), 625); assert.equal(H.share(1000, 9), 200, 'never split more than five ways');
+ assert.match(H.crewCode(() => 0.5), H.CREW_RE);
+ // the door hack: three rounds, wrong resets the round
+ let seed = 3; const rng = () => (seed = (seed * 16807) % 2147483647) / 2147483647; const D = new H.DoorHack(rng);
+ assert.equal(D.press((D.seq[0] + 1) % 5), 'wrong'); let r;
+ for (let round = 0; round < 3; round++) for (const g of [...D.seq]) r = D.press(g);
+ assert.equal(r, 'open'); assert.ok(D.open);
+ // the vault: walls, pillars, the door
+ assert.ok(H.walkable(0, 2, false) && H.walkable(0, 30, false) && !H.walkable(-7, 16, false) && !H.walkable(0, 51, false) && H.walkable(0, 51, true) && H.walkable(0, 70, true) && !H.walkable(30, 30, true));
+ // the hook writes the job into the shared save
+ const store = new Map(); globalThis.localStorage = { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, String(v)) };
+ store.set('bb-truth-ave-v1', JSON.stringify({ afk: 100, heist: H.newHeist() }));
+ const { heistJob } = await floor('heist-hook.js'); assert.match(heistJob('captain'), /THE CAPTAIN job done \(1\/5\)/); assert.equal(heistJob('captain'), '');
+ assert.ok(JSON.parse(store.get('bb-truth-ave-v1')).heist.jobs.captain); delete globalThis.localStorage;
+ // the games call the hook
+ for (const [f, id] of [['i70.js', 'driver'], ['estates.js', 'pilot'], ['riverboat.js', 'captain'], ['ozark-dive.js', 'diver'], ['bullet-train.js', 'courier']]) assert.ok(fs.readFileSync(`axiom0-casino/floor/${f}`, 'utf8').includes(`heistJob('${id}')`), f);
+ // the hub: crews by code, crew-only messages, Howard's shield shared
+ const {TruthAveHub} = await import('./src/truth-ave-hub.ts');
+ const sock = (att) => ({att, sent: [], send(d) { this.sent.push(JSON.parse(d)); }, serializeAttachment(v) { this.att = structuredClone(v); }, deserializeAttachment() { return this.att; }});
+ const base = {lastPos: 0, lastEv: 0, lastRescue: 0, lastBid: 0, hub: 'truth', role: 'runner', rid: '', y: 1.75, yaw: 0, s: 0, k: 0, b: false, char: 'marcus', x: 0, z: 0, city: 'heist'};
+ const a = sock({...base, id: 'aaaa', name: 'Qriket'}), b = sock({...base, id: 'bbbb', name: 'Bertha'}), c = sock({...base, id: 'cccc', name: 'Other'});
+ let now = 5_000_000; const hub = new TruthAveHub({acceptWebSocket() {}, getWebSockets: (tag) => (tag === 'truth' ? [a, b, c] : [])}, null, () => now);
+ await hub.message(a, JSON.stringify({t: 'hello', name: 'Qriket', crew: 'KCMX'})); await hub.message(b, JSON.stringify({t: 'hello', name: 'Bertha', crew: 'KCMX'})); await hub.message(c, JSON.stringify({t: 'hello', name: 'Other', crew: 'STLX'}));
+ assert.equal(b.sent.find((m) => m.t === 'crew-roster').members[0].name, 'Qriket'); assert.ok(a.sent.some((m) => m.t === 'crew-hi' && m.name === 'Bertha')); assert.ok(!c.sent.some((m) => m.t === 'crew-hi'));
+ await hub.message(a, JSON.stringify({t: 'crew-job', job: 'diver'})); assert.deepEqual([b.sent.at(-1).t, b.sent.at(-1).job], ['crew-job', 'diver']); assert.ok(!c.sent.some((m) => m.t === 'crew-job'), 'other crews never see it');
+ await hub.message(a, JSON.stringify({t: 'boss-start', max: 3600})); assert.deepEqual([b.sent.at(-1).t, b.sent.at(-1).hp], ['boss', 3600]);
+ await hub.message(b, JSON.stringify({t: 'boss-start', max: 9000})); assert.equal(b.sent.at(-1).max, 3600, 'one Howard per crew');
+ await hub.message(a, JSON.stringify({t: 'boss-hit', dmg: 300})); now += 100; await hub.message(b, JSON.stringify({t: 'boss-hit', dmg: 500})); assert.equal(a.sent.at(-1).hp, 3300, 'over-cap hits are dropped');
+ now += 100; await hub.message(b, JSON.stringify({t: 'boss-hit', dmg: 400})); assert.equal(a.sent.at(-1).hp, 2900);
+ now += 300; await hub.message(a, JSON.stringify({t: 'heist-loot', amt: 450})); assert.deepEqual([b.sent.at(-1).t, b.sent.at(-1).amt], ['heist-loot', 450]);
+ await hub.message(a, JSON.stringify({t: 'pos', x: 1, y: 1.75, z: 20, yaw: 0, s: 0, k: 0, b: false})); assert.equal(b.sent.at(-1).t, 'pos'); assert.ok(!c.sent.some((m) => m.t === 'pos'), 'positions stay in the crew');
+ // the page
+ const html = fs.readFileSync('axiom0-casino/floor/heist.html', 'utf8'); assert.doesNotMatch(html, /<style|style="/); assert.match(html, /BLUEBACK HEIST/);
+ const site = fs.readFileSync('src/site-assets.ts', 'utf8'); assert.ok(site.includes("'/heist':'/casino-floor/heist.html'")); assert.match(site, /heist\.html'\)return FLOOR/);
+ const build = fs.readFileSync('deploy/build-casino.mjs', 'utf8'); for (const f of ['heist.html', 'heist.js', 'heist.css', 'heist-core.js', 'heist-hook.js']) assert.ok(build.includes(`'${f}'`), f);
+ assert.match(fs.readFileSync('axiom0-casino/floor/index.html', 'utf8'), /wc-heist" href="\/heist"/); assert.ok(fs.readFileSync('axiom0-casino/floor/manual.html', 'utf8').includes('id="heist"'));
 });

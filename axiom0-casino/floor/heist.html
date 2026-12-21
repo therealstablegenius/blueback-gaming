@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BLUEBACK HEIST · Howard's ledger vault under 18th &amp; Vine // BLUEBACK 3D ENGINE</title>
+<meta name="description" content="The flagship: plan the job across every Blueback game, crew up to five, then take Howard's ledger vault under the 18th & Vine casino in 3D with your Truth Ave arsenal.">
+<link rel="stylesheet" href="heist.css">
+</head>
+<body>
+<div id="stage"></div>
+<div id="hx-board" class="hx-panel">
+  <div class="hx-kicker">BLUEBACK · THE FLAGSHIP · CO-OP 1–5</div>
+  <h1>BLUEBACK HEIST</h1>
+  <p>Howard keeps his ledger vault under the 18th &amp; Vine casino: the gold, the names, everything he's ever written down. Your crew is going to take it. First the prep: five jobs, each played in another Blueback game. Every job done makes the vault easier, and <b>three unlock it</b>. Then everybody goes in together.</p>
+  <div class="hx-head"><span id="hx-name"></span><span class="hx-new-wrap"><input id="hx-title" maxlength="40" placeholder="Name the job" aria-label="Name the job"><button type="button" id="hx-new" class="hx-btn gold">PLAN A HEIST ▸</button></span></div>
+  <div id="hx-plan"><ol id="hx-jobs" class="hx-jobs"></ol><p id="hx-ready" class="hx-ready"></p></div>
+  <div class="hx-crew"><b id="hx-crew-code"></b> <span id="hx-crew-list"></span>
+    <div><button type="button" id="hx-make" class="hx-btn">MAKE A CREW CODE</button><input id="hx-code" maxlength="4" placeholder="CODE" aria-label="Crew code"><button type="button" id="hx-join" class="hx-btn">JOIN</button><button type="button" id="hx-leave" class="hx-btn" hidden>LEAVE CREW</button></div></div>
+  <div><button type="button" id="hx-go" class="hx-btn gold big">HIT THE VAULT ▸</button><button type="button" id="hx-practice" class="hx-btn">PRACTICE RUN (no payout)</button></div>
+  <p class="hx-fine"><span id="hx-best"></span> Your gun is the one you have equipped in the Truth Ave armory (with its attachments), along with your armor and medkits. With nothing owned you carry a lever rifle. The crew splits the gold evenly. AFK are Blueback test tokens. <a href="/casino-floor/">Hallway</a> · <a href="/manual#heist">Manual</a></p>
+</div>
+<div id="hx-hud" hidden>
+  <div id="hx-obj" class="hx-obj"></div><div id="hx-alarm" class="hx-alarm" hidden></div>
+  <div id="hx-boss" class="hx-boss" hidden><span id="hx-boss-txt"></span><progress id="hx-boss-fill" max="100" value="100"></progress></div>
+  <div class="hx-cross"></div><div id="hx-prompt" class="hx-prompt" hidden></div>
+  <div class="hx-bars"><div id="hx-hp"></div><div id="hx-armor"></div><div id="hx-ammo"></div><div id="hx-loot"></div></div>
+  <div id="hx-hurt" class="hx-hurt"></div>
+  <div class="hx-touch" aria-hidden="true"><button type="button" id="hx-t-fire">FIRE</button><button type="button" id="hx-t-use">USE</button><button type="button" id="hx-t-reload">RELOAD</button></div>
+</div>
+<div id="hx-hack" class="hx-panel hx-hack" hidden><div class="hx-kicker">THE VAULT DOOR</div><h2 id="hx-hack-seq"></h2><p id="hx-hack-msg"></p><div id="hx-hack-keys"></div></div>
+<div id="hx-end" class="hx-panel" hidden><h2 id="hx-end-title"></h2><p id="hx-end-text"></p><button type="button" id="hx-again" class="hx-btn gold">BACK TO THE BOARD ▸</button></div>
+<div id="hx-toast" class="hx-toast" role="status" hidden></div>
+<script type="module" src="heist.js"></script>
+</body>
+</html>

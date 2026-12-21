@@ -10,6 +10,7 @@ import { geo, toLonLat, fmtGPS } from './estates-data.js';
 import { pbr } from './kc-kit.js';
 import { createCopilot } from './ez-copilot.js';
 import { createJukebox, pickFor } from './bb-music.js';
+import { heistJob } from './heist-hook.js';
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -299,6 +300,7 @@ function end(kind) {
   const v = patchSave((s) => { s.afk = (s.afk ?? 250) + pay; s.riverRun = s.riverRun || {}; s.riverRun.runs = (s.riverRun.runs || 0) + 1; if (kind === 'arrive') { s.riverRun.done = (s.riverRun.done || 0) + 1; s.riverRun.best = Math.max(s.riverRun.best || 0, left); } });
   $('rr-end-title').textContent = kind === 'arrive' ? 'ST. LOUIS — UNDER BUDGET' : 'OVER BUDGET';
   $('rr-end-text').textContent = kind === 'arrive' ? `Kansas City to the Arch: ${miles} miles on the Missouri and the Mississippi with ${money(left)} of your ${money(BUDGET)} budget left. +${pay} AFK (${v.afk.toLocaleString()} AFK). Costs: ${st.log.join(' · ') || 'none — a clean run'}.` : `The money ran out at river mile ${Math.round(mileAt(st.lastS))}. Costs: ${st.log.join(' · ')}.`;
+  if (kind === 'arrive') { const hj = heistJob('captain'); if (hj) $('rr-end-text').textContent += ' ' + hj; }
   $('rr-end').hidden = false; $('rr-hud').hidden = true;
 }
 $('rr-again').addEventListener('click', () => { $('rr-end').hidden = true; $('rr-menu').hidden = false; st.phase = 'menu'; });

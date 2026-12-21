@@ -1230,3 +1230,5 @@ body[data-room="tv"][data-view="room"] .tv-guide {
 .wc-river small { color: #5eead4; }
 .wc-train { border-color: rgba(125,211,252,.8); background: radial-gradient(120% 120% at 100% 0%, rgba(30,64,120,.55), #0b1a22 60%); }
 .wc-train small { color: #7dd3fc; }
+.wc-heist { border-color: rgba(255,201,74,.95); background: radial-gradient(120% 120% at 100% 0%, rgba(160,110,20,.55), #0b0a08 62%); box-shadow: 0 0 24px rgba(212,165,74,.35); }
+.wc-heist small { color: #ffc94a; } .wc-heist strong { color: #ffe29a; }

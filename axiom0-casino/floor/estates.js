@@ -31,6 +31,7 @@ import { createChat, chatTyping } from './bb-chat.js';
 import { SFX, hoofInterval } from './bb-sfx.js';
 import { RanchFight } from './estate-raid.js';
 import { HANDS_OFFLINE, HANDS_DEFENDED, loseRanch, winRanch, payToll } from './estate-raid-core.js';
+import { heistJob } from './heist-hook.js';
 
 const sfx = new SFX();
 const ENGINE = { sj50: ['jet'], longbow: ['jet'], skylark: ['prop', { rpm: 2700, blades: 2 }], mule: ['prop', { rpm: 1700, blades: 4, turbine: true }], redtail: ['prop', { rpm: 2900, blades: 4 }] };
@@ -548,8 +549,8 @@ function landed() {
     if (where.id === st.story.to) { toast(`Down at ${where.estate}. ${grade}`, 4000); setTimeout(() => fade(() => { endFlight(where.id, null, !deeds().owned.includes(where.id)); storyArrive(where); }), 2200); return; }
     storyFail(`Wrong strip — the run goes to ${ESTATE[st.story.to].estate}. Start the leg again from the stable.`);
   }
-  const owned = deeds().owned.includes(where.id);
-  toast(`Welcome to ${where.estate}. ${grade}`, 5000);
+  const owned = deeds().owned.includes(where.id), hj = where.id === 'kc' ? heistJob('pilot') : '';
+  toast(`Welcome to ${where.estate}. ${grade}${hj ? ' ' + hj : ''}`, hj ? 9000 : 5000);
   setTimeout(() => {
     if (owned) fade(() => { endFlight(where.id); showChapter(where); });
     else { endFlight(where.id, null, true); showForSale(where); }
