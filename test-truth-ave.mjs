@@ -1177,3 +1177,40 @@ test('PASEO: the real route, Howard and his lines, the fight, the mansion one-on
  const build = fs.readFileSync('deploy/build-casino.mjs', 'utf8'); for (const f of ['paseo.html', 'paseo.js', 'paseo.css', 'paseo-core.js', 'paseo-mansion.js', 'kc-sky.js']) assert.ok(build.includes(`'${f}'`), f);
  assert.match(fs.readFileSync('axiom0-casino/floor/index.html', 'utf8'), /wc-paseo" href="\/paseo"/); assert.ok(fs.readFileSync('axiom0-casino/floor/manual.html', 'utf8').includes('id="paseo"'));
 });
+
+test('SHE DEVIL (game 18): six missions on six kinds of wheels and wings, her hex, the wife, the exes, the brothers, KCPD, 18 gems, the story, the score, the page', async () => {
+ const fs = await import('node:fs');
+ const S = await floor('she-devil-core.js'), T = await floor('she-devil-story.js');
+ assert.deepEqual(S.MISSIONS.map((m) => m.mode), ['foot', 'car', 'bike', 'truck', 'boat', 'plane']);
+ assert.equal(S.MISSIONS[0].pts[0][2], '18TH & VINE'); assert.match(S.MISSIONS.at(-1).pts.at(-1)[2], /MANSION/);
+ assert.deepEqual(S.MISSIONS.slice(0, 5).map((m) => m.item), ['CAR KEYS + THE CAR', 'THE MOTORCYCLE', 'THE TRUCK', 'THE BOAT', 'THE TV']);
+ for (let i = 1; i < S.MISSIONS.length - 1; i++) { const a = S.MISSIONS[i].pts[0], b = S.MISSIONS[i - 1].pts.at(-1); assert.ok(Math.abs(a[0] - b[0]) < 0.001 && Math.abs(a[1] - b[1]) < 0.001, `mission ${i + 1} starts where ${i} ended (a short walk to the dock at most)`); }
+ for (const m of S.MISSIONS) for (const p of m.pts) assert.ok(p[0] > 39.0 && p[0] < 39.13 && p[1] > -94.62 && p[1] < -94.55, `${p[3]} in KCMO`);
+ assert.ok(S.MISSIONS.some((m) => m.threats.some((t) => t.kind === 'wife')) && S.MISSIONS.filter((m) => m.threats.some((t) => t.kind === 'inlaws')).length >= 2 && S.MISSIONS.flatMap((m) => m.threats).filter((t) => t.kind === 'ex').length >= 5);
+ // the hex: it climbs, items break it, at 100 she gets the house
+ let h = 0; for (let t = 0; t < 60; t++) h = S.hexStep(h, 1, 0); assert.ok(h > 15 && h < 25); assert.equal(S.hexAdd(50, 'itemBack'), 22); assert.equal(S.hexAdd(90, 'wifeSeesYou'), 100);
+ assert.ok(S.curseEffects(65).flip && !S.curseEffects(40).flip);
+ // your wife: duck and go slow
+ assert.equal(S.wifeSees(10, false, 5), true); assert.equal(S.wifeSees(10, true, 5), false); assert.equal(S.wifeSees(10, true, 20), true); assert.equal(S.wifeSees(40, false, 5), false);
+ // KCPD stars
+ let st = 0; for (let t = 0; t < 3; t++) st = S.heatStep(st, 1, 30, 'car', true); assert.ok(st >= 2); assert.equal(S.heatStep(0, 1, 30, 'car', false), 0);
+ // 18 gems on the Vine, a page of the story each
+ assert.equal(S.TOTAL_GEMS, 18); assert.equal(T.VINE_PAGES.length, 18); assert.equal(new Set(S.MISSIONS.flatMap((_, i) => S.gemPlaces(i).map((g) => g.id))).size, 18);
+ // the story
+ assert.equal(T.CHAPTERS.length, 6); assert.ok(T.PROLOGUE.join(' ').includes('Kansas City shuffle')); assert.ok(T.EPILOGUE.win.length && T.EPILOGUE.lose.length); assert.equal(T.MISSION_NARRATOR.length, 6); assert.ok(T.CALLS.length >= 5);
+ assert.equal(T.cutUp('one two three four five six', 0), 'one two three four five six'); assert.notEqual(T.cutUp('one two three four five six seven eight', 1, (() => { let i = 0; return () => [0.1, 0.9, 0.3, 0.7, 0.5, 0.2][i++ % 6]; })()), 'one two three four five six seven eight');
+ assert.ok(T.INFLUENCES.includes('Thomas Ligotti') && T.INFLUENCES.includes('William S. Burroughs'));
+ // pay
+ assert.equal(S.finalPay({ won: false, hex: 10 }), 0); assert.equal(S.finalPay({ won: true, hex: 50, fightsWon: 1, wifeCaught: 1 }), 650);
+ assert.ok((await floor('prospect-core.js')).WORLD_JOBS.some((j) => j.id === 'shedevil' && j.href === '/she-devil'));
+ // the score is synthesised, nothing licensed
+ const funk = fs.readFileSync('axiom0-casino/floor/deep-funk.js', 'utf8'); assert.match(funk, /createOscillator/); assert.doesNotMatch(funk, /youtube|\.mp3|\.ogg/);
+ // the vehicles: pickup, boat, plane added to the shared set
+ const veh = fs.readFileSync('axiom0-casino/floor/kc-vehicles.js', 'utf8'); for (const k of ["'pickup'", "'boat'", "'plane'", "'semi'", "'bike'"]) assert.ok(veh.includes(k), k);
+ // the page
+ const html = fs.readFileSync('axiom0-casino/floor/she-devil.html', 'utf8'); assert.doesNotMatch(html, /<style|style="/);
+ const site = fs.readFileSync('src/site-assets.ts', 'utf8'); assert.ok(site.includes("'/she-devil':'/casino-floor/she-devil.html'") && site.includes("'/18':'/casino-floor/she-devil.html'")); assert.match(site, /she-devil\.html'\)return FLOOR/);
+ const build = fs.readFileSync('deploy/build-casino.mjs', 'utf8'); for (const f of ['she-devil.html', 'she-devil.js', 'she-devil.css', 'she-devil-core.js', 'she-devil-story.js', 'deep-funk.js', 'kc-vehicles.js']) assert.ok(build.includes(`'${f}'`), f);
+ assert.match(fs.readFileSync('axiom0-casino/floor/index.html', 'utf8'), /wc-shedevil" href="\/she-devil"/); assert.ok(fs.readFileSync('axiom0-casino/floor/manual.html', 'utf8').includes('id="she-devil"'));
+ assert.match(fs.readFileSync('axiom0-casino/floor/she-devil.js', 'utf8'), /createKCSky\(THREE/);
+});
