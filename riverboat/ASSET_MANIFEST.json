@@ -1,0 +1,53 @@
+{
+  "pack": "blueback-gaming-riverboat",
+  "name": "River Run — KC to the Mississippi",
+  "game": "River boat game: a top-of-the-line speedboat from Kansas City down the Missouri River to the Mississippi, a lavish houseboat docked at every major city, a budget to protect — and Howard to avoid.",
+  "generated": "2026-12-20",
+  "style": "photorealistic",
+  "assets": [
+    {
+      "id": "kc-speedboat-launch",
+      "file": "assets/kc-speedboat-launch.webp",
+      "embeddedModule": "assets/kc-speedboat-launch.js",
+      "format": "webp",
+      "width": 2048,
+      "height": 1152,
+      "bytes": 781290,
+      "sha256": "3fcc096a8fc48e0a7946f78a5f68999137b3e3eb4c851528c6a9c77c155ae707",
+      "description": "Key art: the top-of-the-line black-and-gold speedboat launching out of Kansas City at dawn, rooster tail flying."
+    },
+    {
+      "id": "houseboat-marina-dusk",
+      "file": "assets/houseboat-marina-dusk.webp",
+      "embeddedModule": "assets/houseboat-marina-dusk.js",
+      "format": "webp",
+      "width": 2048,
+      "height": 1152,
+      "bytes": 707664,
+      "sha256": "16cd430b8e85b198e10a345094d2d8281d02fadbbcca24613d1fb5bdf9f442f9",
+      "description": "Your lavish houseboat docked at a river city marina at dusk — rooftop deck, hot tub, string lights. One waits at every major city."
+    },
+    {
+      "id": "confluence-mississippi",
+      "file": "assets/confluence-mississippi.webp",
+      "embeddedModule": "assets/confluence-mississippi.js",
+      "format": "webp",
+      "width": 2048,
+      "height": 1152,
+      "bytes": 767886,
+      "sha256": "f92d6226d0038e51d796ac795ccf7d5b60d586fb06488c1c06ced6b6a0530a1f",
+      "description": "The prize: the Missouri meets the Mississippi, barge traffic, the Arch in the far distance."
+    },
+    {
+      "id": "howard-patrol-night",
+      "file": "assets/howard-patrol-night.webp",
+      "embeddedModule": "assets/howard-patrol-night.js",
+      "format": "webp",
+      "width": 2048,
+      "height": 1152,
+      "bytes": 540334,
+      "sha256": "8036988170e8c62de47fa4f020fab142afc10132f598667ee98be34cacb78a36",
+      "description": "Howard. The black patrol boat and its spotlight. If his light finds you after dark, the fines find your budget."
+    }
+  ]
+}
