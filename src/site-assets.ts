@@ -7,7 +7,7 @@ export const SITE_REDIRECTS: Record<string,string> = {
   // Truth Ave: St. Louis — the same game on the St. Louis city profile
   '/st-louis':'/casino-floor/truth-ave.html?city=stl','/st-louis/':'/casino-floor/truth-ave.html?city=stl','/stl':'/casino-floor/truth-ave.html?city=stl','/casino-floor/st-louis':'/casino-floor/truth-ave.html?city=stl','/play/st-louis':'/casino-floor/truth-ave.html?city=stl',
   '/columbia':'/casino-floor/truth-ave.html?city=como','/columbia/':'/casino-floor/truth-ave.html?city=como','/como':'/casino-floor/truth-ave.html?city=como',
-  '/manual':'/casino-floor/manual.html','/help':'/casino-floor/manual.html','/how-to-play':'/casino-floor/manual.html','/estates':'/casino-floor/estates.html','/estate':'/casino-floor/estates.html','/fly':'/casino-floor/estates.html','/jet':'/casino-floor/estates.html','/i70':'/casino-floor/i70.html','/i-70':'/casino-floor/i70.html','/i70/':'/casino-floor/i70.html','/casino-floor/i70':'/casino-floor/i70.html',
+  '/manual':'/casino-floor/manual.html','/help':'/casino-floor/manual.html','/how-to-play':'/casino-floor/manual.html','/estates':'/casino-floor/estates.html','/dive':'/casino-floor/ozark-dive.html','/ozark-deep':'/casino-floor/ozark-dive.html','/ozarks':'/casino-floor/ozark-dive.html','/diving':'/casino-floor/ozark-dive.html','/estate':'/casino-floor/estates.html','/fly':'/casino-floor/estates.html','/jet':'/casino-floor/estates.html','/i70':'/casino-floor/i70.html','/i-70':'/casino-floor/i70.html','/i70/':'/casino-floor/i70.html','/casino-floor/i70':'/casino-floor/i70.html',
   '/jefferson-city':'/casino-floor/truth-ave.html?city=jc','/jefferson-city/':'/casino-floor/truth-ave.html?city=jc','/jeff-city':'/casino-floor/truth-ave.html?city=jc','/jc':'/casino-floor/truth-ave.html?city=jc',
 };
 export function siteRedirect(path: string, search = ''): string | null {
@@ -31,6 +31,7 @@ const ESTATES = FLOOR.replace("img-src 'self' data: blob:", "img-src 'self' data
 export function sitePagePolicy(path: string): string | undefined {
   if(path==='/casino-floor/estates.html')return ESTATES;
   if(path==='/casino-floor/manual.html')return FLOOR;
+  if(path==='/casino-floor/ozark-dive.html')return FLOOR;
   if(path==='/casino-floor/index.html')return FLOOR;
   // Kansas City: Truth Ave Relay — same floor policy (OpenStreetMap + Open-Meteo over https, same-origin WebSocket).
   if(path==='/casino-floor/truth-ave.html'||path==='/casino-floor/killa-city.html'||path==='/casino-floor/truthave.html'||path==='/casino-floor/i70.html')return FLOOR;

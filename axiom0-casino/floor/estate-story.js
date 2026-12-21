@@ -14,7 +14,7 @@ export const LEDGER_RUN = Object.freeze([
     arrive: 'Capitol Bluff. From the porch you can see the dome over the river. The pages about the 1983 contracts match what\u2019s in the Walls.' },
   { from: 'jc', to: 'stl', title: 'Leg 3 · Down the river to St. Louis',
     intro: 'Last leg. The Air Patrol has every strip between here and the Mississippi on watch. River House is waiting, and so is the one person in St. Louis who can make the ledger public.',
-    arrive: 'River House. The Arch catches the last light. You walk the ledger inside and hand it over. Every name, every dollar — out in the open, the way Howard wanted it.' },
+    arrive: 'River House. The Arch catches the last light. You walk the ledger inside and hand it over. Every name, every dollar — out in the open, the way Howard wanted it. All but one page: 1931. The day the dam closed, somebody weighted it with eight golden ciphers and dropped it into Cipher Hollow Lake, down in the Ozarks, where the town drowned. (Ozark Deep — /dive)' },
 ]);
 export const LEG_PAY = 200, FINALE_PAY = 500;
 
