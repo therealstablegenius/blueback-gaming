@@ -1,0 +1,238 @@
+[
+ {
+  "view": "phone-portrait",
+  "lit0": {
+   "lit": true,
+   "px": [
+    249,
+    222,
+    184
+   ],
+   "sky": [
+    20,
+    25,
+    34
+   ]
+  },
+  "lit5": {
+   "lit": true,
+   "px": [
+    241,
+    234,
+    218
+   ],
+   "sky": [
+    6,
+    6,
+    11
+   ]
+  },
+  "keyHowl": true,
+  "buttonHowl": true,
+  "humanDrives": true,
+  "moonEl": [
+   14,
+   18.7,
+   22,
+   32.2,
+   42.2
+  ],
+  "moonRiseAtStage5": 0.98,
+  "meterAtStart": "MOON 0%",
+  "meterAtStage5": "MOON FULL",
+  "meterRect": [
+   29,
+   343,
+   119,
+   382
+  ],
+  "howlButton": [
+   178,
+   596,
+   238,
+   648
+  ],
+  "stage5": {
+   "task": 4,
+   "wolf": true,
+   "body": true,
+   "rage": 97.07499999999997,
+   "meter": "FULL",
+   "health": 100
+  },
+  "lockout": {
+   "driving": false,
+   "toast": "WOLVES CAN'T DRIVE · turn back first (WOLF)",
+   "shown": true,
+   "wolf": true
+  },
+  "errors": [],
+  "shader": []
+ },
+ {
+  "view": "phone-landscape",
+  "lit0": {
+   "lit": true,
+   "px": [
+    246,
+    220,
+    181
+   ],
+   "sky": [
+    21,
+    26,
+    36
+   ]
+  },
+  "lit5": {
+   "lit": true,
+   "px": [
+    235,
+    228,
+    212
+   ],
+   "sky": [
+    6,
+    6,
+    11
+   ]
+  },
+  "keyHowl": true,
+  "buttonHowl": true,
+  "humanDrives": true,
+  "moonEl": [
+   14,
+   18.8,
+   20.9,
+   28.9,
+   40.5
+  ],
+  "moonRiseAtStage5": 0.99,
+  "meterAtStart": "MOON 0%",
+  "meterAtStage5": "MOON FULL",
+  "meterRect": [
+   162,
+   12,
+   274,
+   43
+  ],
+  "howlButton": [
+   632,
+   142,
+   692,
+   194
+  ],
+  "stage5": {
+   "task": 4,
+   "wolf": true,
+   "body": true,
+   "rage": 97.07499999999997,
+   "meter": "FULL",
+   "health": 100
+  },
+  "lockout": {
+   "driving": false,
+   "toast": "WOLVES CAN'T DRIVE · turn back first (WOLF)",
+   "shown": true,
+   "wolf": true
+  },
+  "errors": [],
+  "shader": []
+ },
+ {
+  "view": "desktop",
+  "lit0": {
+   "lit": true,
+   "px": [
+    249,
+    221,
+    183
+   ],
+   "sky": [
+    20,
+    25,
+    34
+   ]
+  },
+  "lit5": {
+   "lit": true,
+   "px": [
+    238,
+    230,
+    214
+   ],
+   "sky": [
+    6,
+    6,
+    11
+   ]
+  },
+  "keyHowl": true,
+  "humanDrives": true,
+  "moonEl": [
+   14,
+   17.5,
+   20.2,
+   24.8,
+   32.4
+  ],
+  "moonRiseAtStage5": 0.98,
+  "meterAtStart": "MOON · FULL AT STAGE 5 0%",
+  "meterAtStage5": "MOON · FULL AT STAGE 5 FULL",
+  "meterRect": [
+   34,
+   200,
+   327,
+   231
+  ],
+  "howlButton": null,
+  "stage5": {
+   "task": 4,
+   "wolf": true,
+   "body": true,
+   "rage": 98.63304999999968,
+   "meter": "FULL",
+   "health": 100
+  },
+  "lockout": {
+   "driving": false,
+   "toast": "WOLVES CAN'T DRIVE · turn back first (F)",
+   "shown": true,
+   "wolf": true
+  },
+  "errors": [],
+  "shader": []
+ },
+ {
+  "view": "reduced-motion",
+  "still": true,
+  "rise": 0.25,
+  "ring": 16
+ },
+ {
+  "view": "kc-phone-portrait",
+  "city": "kc",
+  "nightmare": false,
+  "moon": false,
+  "meter": false,
+  "howlBtn": false,
+  "health": 100,
+  "medkits": 0,
+  "tick": 123,
+  "chain": 2749256203,
+  "seals": "0"
+ },
+ {
+  "view": "kc-desktop",
+  "city": "kc",
+  "nightmare": false,
+  "moon": false,
+  "meter": false,
+  "howlBtn": false,
+  "health": 100,
+  "medkits": 0,
+  "tick": 74,
+  "chain": 1020757990,
+  "seals": "0"
+ }
+]

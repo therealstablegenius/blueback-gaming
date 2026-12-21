@@ -404,14 +404,14 @@ const ACTIONS = [
   ['forward', 'Move forward', 'KeyW'], ['back', 'Move back', 'KeyS'], ['left', 'Strafe left', 'KeyA'], ['right', 'Strafe right', 'KeyD'],
   ['sprint', 'Sprint', 'ShiftLeft'], ['crouch', 'Crouch / slide', 'KeyC'], ['jump', 'Jump', 'Space'], ['interact', 'Interact', 'KeyE'], ['grapple', 'Grapple', 'KeyQ'],
   ['car', 'Steal / exit car', 'KeyV'], ['reload', 'Reload / radio power', 'KeyR'], ['decoy', 'Decoy', LDN ? 'Comma' : 'KeyF'], ['jammer', LDN ? 'Howl (wolf) / jammer' : 'Jammer', 'KeyG'], ['cloak', 'Cloak', 'KeyX'],
-  ['thumper', 'Thumper', 'KeyT'], ['medkit', 'Medkit', 'KeyH'], ['frag', 'Frag (hold)', 'KeyZ'], ['emp', 'EMP', 'KeyK'], ['stim', 'Stim', 'KeyJ'], ['shield', 'Wall', 'KeyL'],
+  ['thumper', 'Thumper', 'KeyT'], ['medkit', LDN ? 'Medkit / howl (wolf)' : 'Medkit', 'KeyH'], ['frag', 'Frag (hold)', 'KeyZ'], ['emp', 'EMP', 'KeyK'], ['stim', 'Stim', 'KeyJ'], ['shield', 'Wall', 'KeyL'],
   ['dart', 'Recon dart / mute radio', 'KeyM'], ['optic', 'Cycle optic', 'KeyY'], ['muzzle', 'Cycle muzzle', 'KeyU'], ['grip', 'Cycle grip', 'KeyI'],
   ['store', 'AfroKoin store', 'KeyB'], ['gunsmith', 'Gunsmith', 'KeyN'], ['pause', 'Pause', 'KeyP'], ['holster', 'Holster', 'Backquote'], ['blade', 'Blade', 'Digit0'],
   ['punch', 'Punch (fists)', 'KeyO'], ...(LDN ? [['wolf', 'Turn into the wolf', 'KeyF']] : []), ['tuneDown', 'Radio tune down', 'BracketLeft'], ['tuneUp', 'Radio tune up', 'BracketRight'],
 ].map(([id, label, code]) => ({ id, label, code }));
 const PAD_MAP = { 0: 'Space', 1: 'KeyC', 2: 'KeyE', 3: 'KeyV', 4: 'KeyQ', 5: 'KeyR', 6: 'aim', 7: 'fire', 8: 'KeyB', 9: 'KeyP', 10: 'ShiftLeft', 11: 'KeyF', 12: 'KeyJ', 13: 'KeyH', 14: 'KeyZ', 15: 'KeyK' };
 const PAD_NAMES = { Space: 'Jump', KeyC: 'Crouch / slide', KeyE: 'Interact', KeyV: 'Car', KeyQ: 'Grapple (hold)', KeyR: 'Reload', aim: 'Aim', fire: 'Fire', KeyB: 'Store', KeyP: 'Pause', ShiftLeft: 'Sprint (hold)', KeyF: 'Decoy', KeyJ: 'Stim', KeyH: 'Medkit', KeyZ: 'Frag (hold)', KeyK: 'EMP' };
-if (LDN) { PAD_MAP[15] = 'KeyG'; PAD_NAMES.KeyF = 'Turn into the wolf'; PAD_NAMES.KeyG = 'Howl (wolf) / jammer'; }
+if (LDN) { PAD_MAP[15] = 'KeyG'; PAD_NAMES.KeyF = 'Turn into the wolf'; PAD_NAMES.KeyG = 'Howl (wolf) / jammer'; PAD_NAMES.KeyH = 'Medkit / howl (wolf)'; }
 installRemap(ACTIONS, () => settings);
 applySubtitles(settings);
 window.addEventListener('keydown', (e) => {
@@ -448,7 +448,7 @@ window.addEventListener('keydown', (e) => {
   if (e.code === 'KeyM') useTactical('recon_dart');
   if (e.code === 'KeyV') toggleCar();
   if (e.code === 'KeyO') punch();
-  if (e.code === 'KeyH') useMedkit();
+  if (e.code === 'KeyH') { if (nightmare && nightmare.lycan.on) howl(); else useMedkit(); } // London: H howls in wolf form
   if (e.code === 'Digit0') { if (save.armory.owned.includes('tactical_blade')) equipWeapon('tactical_blade'); else holster(); }
   if (e.code === 'Backquote') holster();
   if (state.tunerOpen && (e.code === 'ArrowLeft' || e.code === 'ArrowRight')) { tune(e.code === 'ArrowLeft' ? -0.1 : 0.1); e.preventDefault(); }
@@ -511,7 +511,7 @@ function setupTouch() {
       else if (t === 'decoy') fireDecoy();
       else if (t === 'jammer') fireJammer();
       else if (t === 'wolf') shiftWolf();
-      else if (t === 'howl') howl();
+      else if (t === 'howl') { if (nightmare && !nightmare.lycan.on) toast('Only the wolf can howl. Tap WOLF first.'); else howl(); }
       else if (t === 'store') toggleStore();
       else if (t === 'pause') togglePause();
       else if (t === 'fire') { state.firing = true; state.fireEdge = true; }
@@ -740,7 +740,7 @@ function wolfShape(on) {
 function howl() {
   if (!nightmare || !running()) return;
   if (!nightmare.lycan.howl()) { if (nightmare.lycan.on) toast(`A howl costs ${LDN.LYCAN.howlCost}% Lunar Rage.`); return; }
-  const L = LDN.LYCAN; audio.playTone(140, 0.5, 'sawtooth', 0.2); audio.playTone(420, 0.8, 'triangle', 0.18, 0.4); audio.caption('BLOOD MOON HOWL', 2000);
+  const L = LDN.LYCAN; nightmare.howlFx(core.x, core.z); audio.playTone(140, 0.5, 'sawtooth', 0.2); audio.playTone(420, 0.8, 'triangle', 0.18, 0.4); audio.caption('BLOOD MOON HOWL', 2000);
   const push = (o) => { const dx = o.x - core.x, dz = o.z - core.z, d = Math.hypot(dx, dz) || 1; o.x += dx / d * L.howlPush; o.z += dz / d * L.howlPush; };
   const near = (o) => Math.hypot(o.x - core.x, o.z - core.z) < L.howlR;
   if (combat) combat.crew.forEach((c, i) => { if (c.down || !near(c)) return; combat.stun(i, 1.9, true); const spec = combat.damage(i, L.howlDmg, { x: c.x, y: c.h * 0.6, z: c.z }); if (spec) { state.health = Math.min(100, state.health + L.howlHeal); onCrewDown(spec, false, 'HOWL'); } });
@@ -752,6 +752,12 @@ function howl() {
 function updateNightmare(dt, driving) {
   const run = nightmare.run, L = nightmare.lycan, swipe = state.nmSwipe || ((!!keys.KeyE || touchInput.interact) && !state.nmPrev);
   state.nmPrev = !!keys.KeyE || touchInput.interact; state.nmSwipe = false; nightmare.settle(dt);
+  nightmare.tickMoon(dt, state.taskIndex, state.progress); nightmare.tickFx(dt);
+  if (nightmare.moonFull && !nightmare.moonTurned && !driving && state.mode !== 'howard') { // Stage 5: the full moon turns you, once a run
+    nightmare.moonTurned = true;
+    if (!L.on) { if (L.rage < LDN.LYCAN.need) L.gain(LDN.LYCAN.need - L.rage); L.toggle(); wolfShape(true); }
+    toast('FULL MOON · STAGE 5 · THE WOLF IS OUT'); logEvent('FULL_MOON', { task: state.taskIndex + 1 });
+  }
   if (driving && L.on) { L.on = false; wolfShape(false); } else if (L.update(dt)) { wolfShape(false); audio.caption('The rage runs out. You are a man again, in what is left of your shirt.', 3500); }
   if (L.on && armory.equippedWeapon) holster();
   const ev = nightmare.update(dt, { x: core.x, z: core.z, feet: core.y - EYE, interact: !!keys.KeyE || touchInput.interact, swipe, stage: state.taskIndex, onFoot: !driving, inFold: state.inTruth, reach: L.on ? 1.4 : 1 });
@@ -1009,6 +1015,9 @@ $('gs-refill').addEventListener('click', () => {
 
 function toggleCar() {
   if (!running() || !vehicles || state.mode === 'howard') return;
+  if (!vehicles.driving && nightmare && nightmare.lycan.on) { // London: paws can't work a gearstick
+    toast('WOLVES CAN\'T DRIVE · turn back first (' + (touchInput.active ? 'WOLF' : 'F') + ')'); audio.caption('No car will take a wolf. Turn back into a man to drive.', 2500); return;
+  }
   if (vehicles.driving) {
     const spot = vehicles.exit((x, z) => !core._hitsHorizontal(x, z, core.y, core.spatialIndex.queryRadius(x, z, 4, [])));
     core.setPosition(spot.x, spot.z); yaw = vehicles.cars.length ? yaw : yaw; document.body.classList.remove('driving'); vehFX?.detach(); v8.stop(); radio.exitCar(); state.carHud = null;

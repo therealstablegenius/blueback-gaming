@@ -356,3 +356,13 @@ body.touch[data-city="ldn"] #voice-caption { left: 8px; right: 8px; top: 160px; 
 @media (max-width: 760px) { #nightmare { position: fixed; left: 8px; right: 8px; top: 92px; width: auto; margin: 0; padding: 5px 9px; font-size: 10px; z-index: 5; background: rgb(18, 6, 30); }
   body[data-city="ldn"] .center-top { position: relative; z-index: 5; } #rage-label i { display: none; } .nm-goal { font-size: 10px; } #nightmare:not(.live) .nm-goal { display: none; } }
 @media (prefers-reduced-motion: reduce) { body.claw::before { display: none; } }
+/* London: the rising moon's meter (london-nightmare.js). Sits in the bars panel above Lunar Rage, so it never covers other HUD. */
+#moon-label i { font-style: normal; color: #cbd5e1; }
+#moon-fill { width: 100%; transform: scaleX(0); transform-origin: left; transition: none; background: linear-gradient(90deg, #f59e0b, #fde68a 60%, #f8fafc); }
+body.wolf #moon-val { color: #fde68a; }
+@media (max-width: 760px), (max-height: 500px) { #moon-label i { display: none; } }
+@media (max-width: 760px), (max-height: 500px) { #ldn-meters { display: grid; grid-template-columns: 1fr 1fr; column-gap: 10px; } #ldn-meters .bar-label { white-space: nowrap; overflow: hidden; } }
+/* Phone on its side: the bars panel runs off the bottom, so the MOON meter rides up top between the readout and the compass. */
+@media (max-height: 500px) { #ldn-meters { display: block; } body[data-city="ldn"] #moon-meter { position: fixed; top: 12px; left: 162px; width: 112px; z-index: 5; background: var(--panel); border: 1px solid rgba(253, 230, 138, .45); border-radius: 6px; padding: 3px 8px 0; line-height: 1.3; }
+  body[data-city="ldn"] #moon-meter .bar-label { font-size: 10px; margin-bottom: 2px; } body[data-city="ldn"] #moon-meter .bar-track { margin-bottom: 5px; height: 6px; } }
+.telemetry-box #moon-meter { margin-top: 6px; } .telemetry-box #moon-meter .bar-track { margin-bottom: 2px; }
