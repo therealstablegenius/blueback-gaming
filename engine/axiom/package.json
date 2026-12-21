@@ -1,0 +1,29 @@
+{
+  "name": "@blueback/axiom-pipeline",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "AXIOM Hyper-Engine graphics pipeline: asset compression, adaptive rendering, streaming, IK, spatial audio and visual regression.",
+  "scripts": {
+    "setup": "bash tools/setup-tools.sh",
+    "rig": "bash tools/blender.sh tools/build_rig.py",
+    "assets": "node tools/build-assets.mjs",
+    "build": "node tools/build-lab.mjs",
+    "test": "node --test test/*.test.mjs",
+    "visual": "node tools/visual.mjs",
+    "visual:update": "node tools/visual.mjs --update",
+    "all": "npm run assets && npm run build && npm test && npm run visual"
+  },
+  "dependencies": { "three": "0.170.0" },
+  "devDependencies": {
+    "@gltf-transform/core": "4.5.1",
+    "@gltf-transform/extensions": "4.5.1",
+    "@gltf-transform/functions": "4.5.1",
+    "esbuild": "0.25.12",
+    "meshoptimizer": "1.3.0",
+    "pixelmatch": "7.1.0",
+    "playwright": "1.65.1",
+    "pngjs": "7.0.0",
+    "sharp": "0.34.5"
+  }
+}
