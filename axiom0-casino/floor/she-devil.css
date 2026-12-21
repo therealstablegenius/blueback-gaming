@@ -43,3 +43,4 @@ body { background: #09050f; }
 .sd-hide { display: none; }
 .sd-bars i.him { background: linear-gradient(90deg, #f59e0b, #b45309); }
 .sd-fighting .sd-help, .sd-fighting .sd-touch, .sd-ended .sd-help, .sd-ended .sd-touch, .sd-ended .sd-hexbox, .sd-ended .sd-tl { display: none !important; }
+.sd-cap.tone b { color: #4ade80; } .sd-cap.street b { color: #fdba74; }

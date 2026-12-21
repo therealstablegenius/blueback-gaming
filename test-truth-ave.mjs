@@ -1217,4 +1217,11 @@ test('SHE DEVIL (game 18): six missions on six kinds of wheels and wings, her he
  const V = await floor('voices.js'); assert.ok(V.castFor('HOWARD').pitch < 0.8); assert.equal(V.castFor('TASHA (EX #1)').key, 'EX:TASHA'); assert.notEqual(V.castFor('TASHA (EX #1)').pitch, V.castFor('MONIQUE (EX #3)').pitch); assert.equal(V.castFor('GEM'), null); assert.equal(V.castFor('DELILAH').gender, 'f');
  for (const f of ['paseo.js', 'she-devil.js']) assert.match(fs.readFileSync(`axiom0-casino/floor/${f}`, 'utf8'), /voices\.say\(/, f);
  assert.ok(fs.readFileSync('deploy/build-casino.mjs', 'utf8').includes("'voices.js'"));
+ // She Devil talks: on every mission, every item, doll, gem, wife, fight and hex mark, her voice dropping as the hex climbs
+ assert.equal(S.DELILAH_SAYS.start.length, 6); assert.ok(S.delilahPitch(0) > 1.3 && S.delilahPitch(100) < 0.4); for (const th of [25, 50, 75, 90]) assert.ok(S.DELILAH_SAYS.hex[th]);
+ const sd = fs.readFileSync('axiom0-casino/floor/she-devil.js', 'utf8'); assert.match(sd, /voices\.unlock\(\)/);
+ // more talking, more street: Tone on the phone, the block, Delilah's street talk, you talking back; every speaker has a voice
+ assert.equal(T.TONE.length, 6); assert.equal(T.STREET.length, 6); assert.ok(T.DELILAH_STREET.length >= 8 && T.YOU_SAY.length >= 6);
+ for (const who of ['TONE (PHONE)', 'OG ON THE CORNER', 'THE BARBER', 'AUNTIE ON THE PORCH', 'CORNER STORE', 'RIVER RAT', 'TOWER', 'OG ON THE DOCK']) assert.ok(V.castFor(who), who);
+ assert.match(sd, /run\.chatT/); assert.ok((sd.match(/sheSays\(/g) || []).length >= 8);
 });

@@ -18,6 +18,13 @@ export const CAST = Object.freeze({
   EX: { gender: 'f', pitch: 1.2, rate: 1.1, prefer: ['Samantha', 'Karen', 'Tessa', 'Moira', 'Zira', 'Google US English', 'Female'] },
   EZ: { gender: 'f', pitch: 1.05, rate: 1.02, prefer: ['Samantha', 'Google US English', 'Female'] },
   YOU: { gender: 'm', pitch: 1.0, rate: 1.05, prefer: ['Alex', 'David', 'Male'] },
+  TONE: { gender: 'm', pitch: 0.82, rate: 1.18, prefer: ['Alex', 'Google US English Male', 'Mark', 'Male'] },
+  'OG ON THE': { gender: 'm', pitch: 0.5, rate: 0.85, prefer: ['Fred', 'Daniel', 'Male'] },
+  'THE BARBER': { gender: 'm', pitch: 0.9, rate: 1.1, prefer: ['David', 'Mark', 'Male'] },
+  'AUNTIE': { gender: 'f', pitch: 0.95, rate: 0.95, prefer: ['Moira', 'Karen', 'Samantha', 'Female'] },
+  'CORNER STORE': { gender: 'm', pitch: 1.05, rate: 1.15, prefer: ['Rishi', 'David', 'Male'] },
+  'RIVER RAT': { gender: 'm', pitch: 0.7, rate: 0.9, prefer: ['Fred', 'Male'] },
+  TOWER: { gender: 'm', pitch: 0.95, rate: 1.2, prefer: ['Google UK English Male', 'Daniel', 'Male'] },
 });
 // every ex sounds different: a pitch and pace per name
 const EX_TUNE = { TASHA: [1.25, 1.12], KEISHA: [1.05, 1.2], MONIQUE: [1.4, 0.95], BRANDI: [1.5, 1.15], CRYSTAL: [1.15, 1.25] };
@@ -31,7 +38,7 @@ export function castFor(who) {
 export function createVoices() {
   const synth = typeof window !== 'undefined' ? window.speechSynthesis : null;
   let off = false; try { off = localStorage.getItem(KEY) === '1'; } catch { /* */ }
-  let voices = [], picked = {};
+  let voices = [], picked = {}, unlocked = false;
   const load = () => { voices = synth ? synth.getVoices().filter((v) => /^en/i.test(v.lang)) : []; picked = {}; };
   if (synth) { load(); synth.onvoiceschanged = load; }
   function voiceFor(c) {
@@ -44,8 +51,11 @@ export function createVoices() {
     get on() { return !off && !!synth; },
     toggle() { off = !off; try { localStorage.setItem(KEY, off ? '1' : '0'); } catch { /* */ } if (off) synth?.cancel(); return !off; },
     /** Say a line as a character. urgent cuts in front of whatever is playing. */
-    say(who, text, { urgent = false } = {}) {
-      if (off || !synth || !text) return false; const c = castFor(who); if (!c) return false;
+    /** Call inside a tap or click: phones only allow speech that starts from one. */
+    unlock() { if (!synth || off || unlocked) return; unlocked = true; try { synth.cancel(); const u = new SpeechSynthesisUtterance(' '); u.volume = 0; synth.speak(u); } catch { /* */ } }, // once: later taps never cut anybody off
+    say(who, text, { urgent = false, pitch = null, rate = null } = {}) {
+      if (off || !synth || !text) return false; const c = castFor(who); if (!c) return false; if (pitch !== null) c.pitch = pitch; if (rate !== null) c.rate = rate;
+      if (synth.paused) synth.resume();
       if (urgent) synth.cancel(); else if (synth.pending) return false; // never pile up more than one waiting line
       const u = new SpeechSynthesisUtterance(String(text).replace(/[()]/g, '').replace(/…/g, ', ')); const v = voiceFor(c); if (v) u.voice = v; u.pitch = c.pitch; u.rate = c.rate; u.volume = 1;
       synth.speak(u); return true;

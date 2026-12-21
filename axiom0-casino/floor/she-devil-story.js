@@ -101,3 +101,43 @@ export function cutUp(text, amount, rnd = Math.random) {
 }
 /** The authors this game tips its hat to (for the manual). The writing here is original. */
 export const INFLUENCES = Object.freeze(['George Saunders', 'Stephen King', 'Kurt Vonnegut', 'H. P. Lovecraft', 'Thomas Ligotti', 'Jeff VanderMeer', 'Caitlin R. Kiernan', 'China Miéville', 'William Hope Hodgson', 'Clark Ashton Smith', 'Robert W. Chambers', 'William S. Burroughs', 'The Weird (ed. Ann & Jeff VanderMeer)']);
+
+/* ---------------- the street talks (more talking, more gangster) ----------------
+ *  Tone is your homie from the warehouse on Prospect; he calls with tips and jokes at your expense. The block has
+ *  opinions: the OG on the corner, the barber, the auntie on the porch, the corner store. Delilah talks her talk.
+ *  You talk back. Somebody is always saying something. Lines are by mission (0–5). */
+export const TONE = [
+  ["Tone: Bro. BRO. Delilah? From the Blue Room? Man, I told you that girl had paperwork energy.", "Tone: Your keys at 19th and Vine, I'm hearing. Move quiet, the Jazz District got eyes.", "Tone: If you see Tasha, keep walking. Don't wave. Don't make eye contact. Walk like you got a warrant."],
+  ["Tone: Your wife's car is in the Crown Center garage, level 3. I'm just saying. Duck, fool.", "Tone: Main Street's hot tonight, two cruisers by Union Station. Keep it at fifty.", "Tone: Cornell and Lonnie just pulled out the Waffle House on Linwood. They saw you. You're famous."],
+  ["Tone: That bike's in Westport with a FOR SALE sign in her handwriting. Ain't that some cold business.", "Tone: The 12th Street viaduct shakes at night. Don't think about it. Just ride.", "Tone: Her grandma's shop in the Bottoms got the lights on. That shop been closed since '84, bro."],
+  ["Tone: Your truck's at the Livestock Exchange. They don't sell cows there no more. They sell YOU now.", "Tone: The in-laws got Lonnie's cousin's truck. Lifted. You can't outrun that in a straight line, take corners.", "Tone: Riverfront's dark. Don't stop for nobody. Not even if they know your name."],
+  ["Tone: Bro, the river at night ain't for us. Get the TV and come home.", "Tone: River patrol out there. Don't wave at them, they don't wave back.", "Tone: Her cousin on that houseboat been watching the same channel for three days. Don't watch it with him."],
+  ["Tone: You can fly?? Since when you can fly?", "Tone: Your mansion lights on. All of 'em. She's in there, bro. With a pen.", "Tone: Whatever happens, I got you a couch at the warehouse. It's got a TV. A small one."],
+];
+export const STREET = [
+  [["OG ON THE CORNER", "Young man, you running from something or to something? 'Cause it looks like both."], ["THE BARBER", "Delilah? She got my cousin for his Cadillac in '09. You ain't special, baby."], ["AUNTIE ON THE PORCH", "Mm-mm-mm. Married man on 18th Street at four in the morning. Lord, put it on Facebook."], ["CORNER STORE", "Your face is on a doll in my window. She paid cash."]],
+  [["OG ON THE CORNER", "Main Street ain't been this lit since the Chiefs won. Slow down, playboy."], ["CORNER STORE", "Your wife bought gum here ten minutes ago. Spearmint. She's chewing it HARD."], ["THE BARBER", "I'd fix that hairline before your wife sees it. And before her brothers do."], ["AUNTIE ON THE PORCH", "Boy, them two Thomas brothers looking for you, and they ain't bringing a casserole."]],
+  [["OG ON THE CORNER", "Westport on a Monday night? Either you lost, or somebody took something from you."], ["CORNER STORE", "Bike? Black and chrome? Yeah, a girl rode it off laughing. Laughing like a haunted house."], ["THE BARBER", "Bottoms used to be stockyards. Now it's haunted houses and lofts. Same thing, really."], ["AUNTIE ON THE PORCH", "Baby, stay out the Bottoms after midnight. Things down there don't pay rent."]],
+  [["OG ON THE CORNER", "That's your truck? She was trying to sell it to me for four hundred and a lottery ticket."], ["CORNER STORE", "Them brothers bought two Gatorades and some zip ties. Just so you know."], ["AUNTIE ON THE PORCH", "If you get to the river, don't look at the water too long. It looks back."], ["THE BARBER", "Lonnie used to box at the Paseo Y. Cornell just used to box people."]],
+  [["OG ON THE DOCK", "Kaw Point at night? Man, Lewis and Clark had sense enough to leave."], ["RIVER RAT", "That grey stuff on the sandbars? Don't. Just don't."], ["OG ON THE DOCK", "Her cousin on the houseboat still owes me forty dollars and a fishing pole."]],
+  [["TOWER", "Downtown tower to the yellow plane: you are not cleared for… whatever this is."], ["TOWER", "Yellow plane, say intentions. And maybe say a prayer."], ["TOWER", "Yellow plane, we have a woman in violet on the radio asking for you by name. Please advise."]],
+];
+export const DELILAH_STREET = [
+  "On everything, sugar, I'm a professional. I bill by the hour, and your hour is up.",
+  "You thought I was the side piece. Baby, I'm the whole closing.",
+  "Kansas City raised me. The Vine finished the job.",
+  "I don't do drama. I do documentation.",
+  "I got a notary stamp, a hex doll and a full tank. What you got?",
+  "Run all you want. Paperwork don't sweat.",
+  "Your wife's nice. I'll send her a Christmas card from your living room.",
+  "Everybody on 18th Street knows my name. By sunrise, so will the county clerk.",
+];
+export const YOU_SAY = [
+  "Lord, if you get me out of this, I'll go to church with her every Sunday. Even the long ones.",
+  "Tone said she had paperwork energy. Tone was right. I hate when Tone is right.",
+  "I'm a grown man running from a girl with a notary stamp. In Kansas City. On a Monday.",
+  "My car, my bike, my truck, my boat, my TV. She took the TV. Who takes the TV?",
+  "If my wife's brothers catch me, they're not going to say anything. That's the scary part.",
+  "Okay. Okay. Breathe. You've survived worse. You've survived… no. No, you haven't.",
+  "Note to self: when a woman laughs at a joke that isn't funny, she's taking notes.",
+];

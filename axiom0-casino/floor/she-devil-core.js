@@ -72,6 +72,25 @@ export const INLAW_LINES = Object.freeze([
   "Cornell: You can run, but you married into this family.",
   "Lonnie: We just want to talk. With our hands.",
 ]);
+// What she says when things happen (she always has something to say)
+export const DELILAH_SAYS = Object.freeze({
+  start: [
+    "Rise and shine, sugar. Your keys are somewhere on 18th Street. Probably.",
+    "Westport, baby. Your little motorcycle misses you. I told everybody it's mine.",
+    "The Bottoms. Grandma's shop is open tonight. That should worry you.",
+    "Run along to the river. My cousins Cornell and Lonnie… oh wait, those are YOUR in-laws.",
+    "The water's high tonight, sweetheart. Don't touch the grey.",
+    "Last one. I'm on your porch with a pen. Hurry, or don't.",
+  ],
+  itemBack: ["Fine. Keep it. I've got the house in mind.", "Aww, you found it. Want a sticker?", "That's one. The house is worth more than all of it.", "You're cute when you're determined.", "Okay, okay. You're better at this than I wrote down."],
+  doll: ["Ooh, that one had your face on it.", "Left is right now, baby.", "Every doll you hit, I get a little closer to your kitchen.", "Careful. She bites."],
+  gem: ["Pretty, aren't they? Those were mine.", "Keep reading, sugar. You won't like the ending.", "The Vine remembers who picks up its gems."],
+  wife: ["Ooh. She saw you. I didn't even have to do anything.", "Tell her I said hey, baby."],
+  fight: ["Get him, Cornell! …I mean, go team.", "This is the best date I've been on all year."],
+  hex: { 25: "A quarter of the way there, baby. I can smell the fresh paint.", 50: "Halfway. I'm picking out curtains.", 75: "Seventy-five. The notary's warming up the stamp.", 90: "Ninety. Say goodbye to the house, sugar." },
+});
+/** Her voice drops from sweet to something else as the hex climbs: pitch 1.35 at 0 → 0.35 at 100. */
+export function delilahPitch(hex) { return Math.max(0.35, 1.35 - (hex / 100) * 1.0); }
 export const DELILAH_LINES = Object.freeze([
   "Aww, look at you, running all over Kansas City for little old me.",
   "Sweetheart, I notarized it. It's legal now. Mostly.",

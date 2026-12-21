@@ -211,7 +211,7 @@ function honk() { try { const a = new AudioContext(), o = a.createOscillator(), 
 { const list = $('pd-rides'); for (const r of RIDES) { const b = document.createElement('button'); b.type = 'button'; b.className = 'pd-ride'; b.dataset.id = r.id; b.textContent = r.name; if (r.id === RIDE.id) b.classList.add('on'); b.addEventListener('click', () => { RIDE = r; for (const x of list.children) x.classList.toggle('on', x === b); patchSave((s) => { paseoOf(s).ride = r.id; }); buildYourRide(); }); list.append(b); } }
 { const p = paseoOf(save0); $('pd-record').textContent = `Dates finished: ${p.wins} · Fights won: ${p.fightsWon} · Howard & ${HER_NAME}'s babies: ${p.babies}`; }
 buildYourRide();
-$('pd-go').addEventListener('click', () => start());
+$('pd-go').addEventListener('click', () => { voices.unlock(); start(); });
 function start() {
   $('pd-intro').hidden = true; run.mode = 'drive'; run.started = performance.now(); patchSave((s) => { paseoOf(s).runs++; });
   if (!jukebox) jukebox = createJukebox(); jukebox.warmUp(); const a = jukebox.play('paseo', 60); if (a) ez.dj?.(a.name);

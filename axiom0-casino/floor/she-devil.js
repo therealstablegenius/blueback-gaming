@@ -10,7 +10,7 @@
  *  AFK are Blueback test tokens.
  */
 import * as THREE from './three.module.js';
-import { SHE, INLAWS, MISSIONS, MODE_SPEC, hexStep, hexAdd, curseEffects, HEX, wifeSees, EX_SEE, EX_LINES, WIFE_LINES, INLAW_LINES, DELILAH_LINES, inlawSpeed, heatStep, LIMIT, finalPay, ENDINGS, gemPlaces, GEM, TOTAL_GEMS } from './she-devil-core.js';
+import { DELILAH_SAYS, delilahPitch, SHE, INLAWS, MISSIONS, MODE_SPEC, hexStep, hexAdd, curseEffects, HEX, wifeSees, EX_SEE, EX_LINES, WIFE_LINES, INLAW_LINES, DELILAH_LINES, inlawSpeed, heatStep, LIMIT, finalPay, ENDINGS, gemPlaces, GEM, TOTAL_GEMS } from './she-devil-core.js';
 import { MOVES, HOWARD_MOVES as BRO_MOVES, resolveHit } from './paseo-core.js';
 import { buildHuman, buildRunner, animateHuman } from './truth-ave-humans.js';
 import { makeVehicle } from './kc-vehicles.js';
@@ -19,7 +19,7 @@ import { createDeepFunk } from './deep-funk.js';
 import { creditWorldJob, SAVE_KEY } from './prospect-core.js';
 import { createVoices } from './voices.js';
 const voices = createVoices();
-import { PROLOGUE, CHAPTERS, VINE_PAGES, EPILOGUE, NARRATOR, CALLS, CLIENT_NUMBER, MISSION_NARRATOR, CORRECTIONS, cutUp } from './she-devil-story.js';
+import { PROLOGUE, CHAPTERS, VINE_PAGES, EPILOGUE, NARRATOR, CALLS, CLIENT_NUMBER, MISSION_NARRATOR, CORRECTIONS, cutUp, TONE, STREET, DELILAH_STREET, YOU_SAY } from './she-devil-story.js';
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -27,7 +27,8 @@ const loadSave = () => { try { return JSON.parse(localStorage.getItem(SAVE_KEY) 
 const patchSave = (fn) => { const v = loadSave(); fn(v); try { localStorage.setItem(SAVE_KEY, JSON.stringify(v)); } catch { /* */ } return v; };
 const sdOf = (s) => (s.sheDevil ||= { runs: 0, wins: 0, losses: 0, best: 0, gemsEver: [] });
 const clamp = THREE.MathUtils.clamp, lerp = THREE.MathUtils.lerp, MPH = (v) => v * 2.23694;
-const pick = (a) => a[Math.floor(Math.random() * a.length)];
+const recent = []; // lines said lately: skip them so nobody repeats themselves
+const pick = (a) => { const fresh = a.filter((x) => !recent.includes(x)); const v = (fresh.length ? fresh : a)[Math.floor(Math.random() * (fresh.length || a.length))]; recent.push(v); if (recent.length > 24) recent.shift(); return v; };
 
 /* ---------------- renderer, scene, sky, music ---------------- */
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
@@ -145,7 +146,7 @@ function placeFungus() { if (MISSIONS[run.mi].mode !== 'boat') { fungus.count = 
 
 /* ---------------- HUD ---------------- */
 const run = { mi: 0, hex: 0, phase: 'intro', gems: 0, stars: 0, fightsWon: 0, wifeCaught: 0, ghostT: 14, wispT: 0, itemsBack: [] };
-function caption(who, text, ms = 3400) { if (run.hex > 70 && !/^(YOU|GEM|MUSIC)$/.test(who)) text = cutUp(text, (run.hex - 70) / 30); voices.say(who, text, { urgent: /\(EX|DELILAH|YOUR WIFE|CORNELL|LONNIE/.test(who) }); const el = $('sd-cap'); el.innerHTML = ''; const b = document.createElement('b'); b.textContent = who; el.append(b, document.createTextNode(` ${text}`)); el.hidden = false; el.className = `sd-cap ${who === 'DELILAH' ? 'she' : who === 'YOUR WIFE' ? 'wife' : /CORNELL|LONNIE/.test(who) ? 'bro' : ''}`; clearTimeout(caption.t); caption.t = setTimeout(() => { el.hidden = true; }, ms); }
+function caption(who, text, ms = 3400) { if (/\(EX|DELILAH|YOUR WIFE|CORNELL|LONNIE|KCPD/.test(who)) caption.bigAt = performance.now(); if (run.hex > 70 && !/^(YOU|GEM|MUSIC)$/.test(who)) text = cutUp(text, (run.hex - 70) / 30); voices.say(who, text, { urgent: /\(EX|DELILAH|YOUR WIFE|CORNELL|LONNIE/.test(who), pitch: who === 'DELILAH' ? delilahPitch(run.hex) : null, rate: who === 'DELILAH' ? 0.95 - run.hex / 400 : null }); const el = $('sd-cap'); el.innerHTML = ''; const b = document.createElement('b'); b.textContent = who; el.append(b, document.createTextNode(` ${text}`)); el.hidden = false; el.className = `sd-cap ${who === 'DELILAH' ? 'she' : who === 'YOUR WIFE' ? 'wife' : /CORNELL|LONNIE/.test(who) ? 'bro' : /^TONE/.test(who) ? 'tone' : /CORNER|BARBER|AUNTIE|OG |RIVER RAT|TOWER/.test(who) ? 'street' : ''}`; clearTimeout(caption.t); caption.t = setTimeout(() => { el.hidden = true; }, ms); }
 const gps = $('sd-gps'), gx = gps.getContext('2d');
 const allLL = MISSIONS.flatMap((m) => m.pts); const la0 = Math.min(...allLL.map((a) => a[0])), la1 = Math.max(...allLL.map((a) => a[0])), lo0 = Math.min(...allLL.map((a) => a[1])), lo1 = Math.max(...allLL.map((a) => a[1]));
 const gxy = (la, lo) => [12 + (lo - lo0) / (lo1 - lo0) * (gps.width - 24), 12 + (la1 - la) / (la1 - la0) * (gps.height - 24)];
@@ -162,6 +163,7 @@ const k = (...c) => c.some((x) => keys.has(x));
 
 /* ---------------- the story on screen ---------------- */
 $('sd-prologue').textContent = PROLOGUE.join('\n\n');
+function sheSays(text) { if (run.phase === 'end') return; caption('DELILAH', text, 3600); }
 function showPage(text) { const el = $('sd-page'); el.textContent = text; el.hidden = false; clearTimeout(showPage.t); showPage.t = setTimeout(() => { el.hidden = true; }, 9000); }
 $('sd-page').addEventListener('click', () => { $('sd-page').hidden = true; });
 function ringPhone() { const el = $('sd-call'); $('sd-call-n').textContent = `UNKNOWN · ${CLIENT_NUMBER}`; const line = pick(CALLS); $('sd-call-t').textContent = line; el.hidden = false; voices.say('CLIENT', line, { urgent: true }); funk.sting('ring'); clearTimeout(ringPhone.t); ringPhone.t = setTimeout(() => { el.hidden = true; }, 6500); }
@@ -173,12 +175,12 @@ function startMission(mi) {
   $('sd-card').hidden = false; $('sd-card-k').textContent = `MISSION ${mi + 1} OF 6 · ${MODE_SPEC[m.mode].label}`; $('sd-card-t').textContent = `${CHAPTERS[mi].title} — ${m.name}`; $('sd-card-story').textContent = CHAPTERS[mi].text; $('sd-card-b').textContent = m.brief; run.phase = 'card'; run.narr = [0.25, 0.5, 0.75];
   $('sd-up').hidden = $('sd-down').hidden = m.mode !== 'plane'; $('sd-help').textContent = m.mode === 'plane' ? 'W throttle · S slow · A/D turn · ↑/R climb · ↓/F descend · fly the gold rings · land on your lawn' : m.mode === 'foot' ? 'W run · S back · A/D steer · Shift sprint · grab the gems · don\'t touch the dolls' : 'W gas · S brake · A/D steer · hold C to duck past your wife · grab the gems · don\'t touch the dolls';
 }
-$('sd-card-go').addEventListener('click', () => { $('sd-card').hidden = true; run.phase = 'play'; funk.start(); });
-$('sd-go').addEventListener('click', () => { $('sd-intro').hidden = true; patchSave((s) => { sdOf(s).runs++; }); funk.start(); startMission(+params.get('mission') || 0); setTimeout(() => caption('DELILAH', 'Morning, sweetheart. Left hand, right hand. You watched the wrong one.', 4200), 600); });
+$('sd-card-go').addEventListener('click', () => { voices.unlock(); $('sd-card').hidden = true; run.phase = 'play'; funk.start(); setTimeout(() => sheSays(DELILAH_SAYS.start[run.mi]), 400); });
+$('sd-go').addEventListener('click', () => { voices.unlock(); $('sd-intro').hidden = true; patchSave((s) => { sdOf(s).runs++; }); funk.start(); caption('DELILAH', 'Morning, sweetheart. Left hand, right hand. You watched the wrong one.', 4200); startMission(+params.get('mission') || 0); });
 function missionDone() {
   const m = MISSIONS[run.mi]; run.hex = hexAdd(run.hex, 'itemBack'); run.itemsBack.push(m.item); funk.sting('win');
   if (run.mi >= MISSIONS.length - 1) return ending(true);
-  caption('YOU', `Got it back: ${m.item}.`, 2600); run.phase = 'between'; setTimeout(() => startMission(run.mi + 1), 2200);
+  caption('YOU', `Got it back: ${m.item}.`, 2200); setTimeout(() => sheSays(pick(DELILAH_SAYS.itemBack)), 2300); run.phase = 'between'; setTimeout(() => startMission(run.mi + 1), 2200);
 }
 function ending(won) {
   run.phase = 'end'; funk.setIntensity(won ? 0.4 : 1); if (F.on) { scene.remove(F.grp); F.on = false; } $('sd-fight').hidden = true; document.body.classList.add('sd-ended'); vineInst.count = 0; strings.material.opacity = 0; const pay = finalPay({ won, hex: run.hex, fightsWon: run.fightsWon, wifeCaught: run.wifeCaught }) + (run.gems >= TOTAL_GEMS ? GEM.allBonus : 0) + run.gems * GEM.afk;
@@ -199,7 +201,7 @@ function startFight() {
   run.phase = 'fight'; you.v = 0; F.on = true; F.end = 0; F.bro = 0; F.hp = F.max = 100 + Math.min(60, +(loadSave().armory?.armor) || 0); F.bhp = F.bmax = INLAWS[0].hp; Object.assign(F, { u: -1.3, hu: 1.3, act: null, actT: 0, block: false, h: { act: null, t: 0, think: 1.2 }, tauntT: 2 });
   const s = you.s; F.axis.copy(tanAt(s)); F.side.copy(norAt(s)); F.origin.copy(pose(s, W.half + 2)); F.origin.y = 0.16;
   F.grp = new THREE.Group(); scene.add(F.grp); F.me = buildRunner('marcus'); F.b = broMesh(0); F.grp.add(F.me, F.b);
-  $('sd-fight').hidden = false; document.body.classList.add('sd-fighting'); fightHud(); caption('CORNELL', 'Step out the car. My sister said hi.', 2800);
+  $('sd-fight').hidden = false; document.body.classList.add('sd-fighting'); fightHud(); caption('CORNELL', 'Step out the car. My sister said hi.', 2800); setTimeout(() => sheSays(pick(DELILAH_SAYS.fight)), 3200);
 }
 function fightKey(code, down, repeat = false) { if (!F.on || F.end) return; if (code === 'KeyL' || code === 'ShiftLeft') { F.block = down; return; } if (!down || repeat || F.act) return; if (code === 'KeyJ') { F.act = 'jab'; F.actT = 0; F.hitDone = false; } if (code === 'KeyK') { F.act = 'hook'; F.actT = 0; F.hitDone = false; } }
 addEventListener('mousedown', (e) => { if (run.phase !== 'fight') return; fightKey(e.button === 2 ? 'KeyK' : 'KeyJ', true); });
@@ -237,6 +239,7 @@ function loop(now) {
   const m = MISSIONS[run.mi], spec = MODE_SPEC[you.mode];
   if (run.phase === 'play') {
     run.hex = hexStep(run.hex, dt, run.mi); funk.setIntensity(0.25 + run.hex / 130);
+    for (const th of [25, 50, 75, 90]) if (run.hex >= th && !(run.hexSaid ||= {})[th]) { run.hexSaid[th] = 1; sheSays(DELILAH_SAYS.hex[th]); }
     if (run.hex >= 100) return ending(false);
     // driving / running / boating / flying
     let steer = ((k('KeyD', 'ArrowRight') ? 1 : 0) + tb.right) - ((k('KeyA', 'ArrowLeft') ? 1 : 0) + tb.left); you.flipT -= dt; if (you.flipT > 0) steer = -steer;
@@ -258,11 +261,11 @@ function loop(now) {
       if (e.done) { if (e.kind === 'ex' && e.follow > 0) { e.follow -= dt; placeObj(e.mesh, Math.max(e.s, you.s - 6), W.half + 1.5); animateHuman(e.mesh, dt, 3, 0.5); } else animateHuman?.(e.mesh, dt, 0, 0); continue; }
       const gap = e.s - you.s;
       if (e.kind === 'ex') { animateHuman(e.mesh, dt, 0, 0); if (Math.abs(gap) < EX_SEE) { e.done = true; e.follow = 4; run.hex = hexAdd(run.hex, 'exScene'); caption(e.name.toUpperCase(), pick(EX_LINES), 3800); } }
-      if (e.kind === 'wife') { animateHuman(e.mesh, dt, 0, 0); e.mesh.rotation.y = Math.atan2(-norAt(e.s).x, -norAt(e.s).z); if (Math.abs(gap) < 30 && !e.warned) { e.warned = true; caption('YOU', 'That\u2019s my WIFE. Hold C, slow down, and duck.', 2400); } if (Math.abs(gap) < 4) { e.done = true; if (wifeSees(Math.abs(gap), you.duck, Math.abs(you.v))) { run.hex = hexAdd(run.hex, 'wifeSeesYou'); run.wifeCaught++; caption('YOUR WIFE', pick(WIFE_LINES), 3800); } else caption('YOU', 'She didn\u2019t see me. She did NOT see me.', 2400); } }
-      if (e.kind === 'doll') { e.mesh.rotation.y += dt * 1.5; const dy = you.mode === 'plane' ? Math.abs(you.h - 40) : 0; if (Math.abs(gap) < (you.mode === 'plane' ? 8 : 2.5) && Math.abs(e.d - you.d) < (you.mode === 'plane' ? 10 : 2) && dy < 10) { e.done = true; e.mesh.visible = false; run.hex = hexAdd(run.hex, 'doll'); you.flipT = 3; funk.sting('laugh'); caption('DELILAH', 'Ooh, you found one of my babies. Left is right now, sugar.', 3000); renderer.domElement.style.filter = 'hue-rotate(160deg) saturate(1.6)'; setTimeout(() => { renderer.domElement.style.filter = ''; }, 3000); } }
+      if (e.kind === 'wife') { animateHuman(e.mesh, dt, 0, 0); e.mesh.rotation.y = Math.atan2(-norAt(e.s).x, -norAt(e.s).z); if (Math.abs(gap) < 30 && !e.warned) { e.warned = true; caption('YOU', 'That\u2019s my WIFE. Hold C, slow down, and duck.', 2400); } if (Math.abs(gap) < 4) { e.done = true; if (wifeSees(Math.abs(gap), you.duck, Math.abs(you.v))) { run.hex = hexAdd(run.hex, 'wifeSeesYou'); run.wifeCaught++; caption('YOUR WIFE', pick(WIFE_LINES), 3800); setTimeout(() => sheSays(pick(DELILAH_SAYS.wife)), 4000); } else caption('YOU', 'She didn\u2019t see me. She did NOT see me.', 2400); } }
+      if (e.kind === 'doll') { e.mesh.rotation.y += dt * 1.5; const dy = you.mode === 'plane' ? Math.abs(you.h - 40) : 0; if (Math.abs(gap) < (you.mode === 'plane' ? 8 : 2.5) && Math.abs(e.d - you.d) < (you.mode === 'plane' ? 10 : 2) && dy < 10) { e.done = true; e.mesh.visible = false; run.hex = hexAdd(run.hex, 'doll'); you.flipT = 3; funk.sting('laugh'); sheSays(pick(DELILAH_SAYS.doll)); renderer.domElement.style.filter = 'hue-rotate(160deg) saturate(1.6)'; setTimeout(() => { renderer.domElement.style.filter = ''; }, 3000); } }
     }
     // gems on the Vine
-    for (const g of gems) { if (g.got) continue; g.mesh.rotation.y += dt * 2; g.mesh.position.y = g.alt + Math.sin(tt * 3 + g.s) * 0.25; const near = Math.abs(g.s - you.s) < (you.mode === 'plane' ? 10 : 2.6) && Math.abs(g.d - you.d) < (you.mode === 'plane' ? 12 : 2.2) && (you.mode !== 'plane' || Math.abs(you.h - g.alt) < 12); if (near) { g.got = true; g.mesh.visible = false; run.gems++; run.hex = hexAdd(run.hex, 'gem') + GEM.hex; run.hex = Math.max(0, run.hex); patchSave((v) => { const d = sdOf(v); if (!d.gemsEver.includes(g.id)) d.gemsEver.push(g.id); }); caption('GEM', `${run.gems}/${TOTAL_GEMS} on the Vine. +${GEM.afk} AFK.`, 1600); funk.sting('gem'); showPage(VINE_PAGES[run.mi * 3 + gems.indexOf(g)]); } }
+    for (const g of gems) { if (g.got) continue; g.mesh.rotation.y += dt * 2; g.mesh.position.y = g.alt + Math.sin(tt * 3 + g.s) * 0.25; const near = Math.abs(g.s - you.s) < (you.mode === 'plane' ? 10 : 2.6) && Math.abs(g.d - you.d) < (you.mode === 'plane' ? 12 : 2.2) && (you.mode !== 'plane' || Math.abs(you.h - g.alt) < 12); if (near) { g.got = true; g.mesh.visible = false; run.gems++; run.hex = hexAdd(run.hex, 'gem') + GEM.hex; run.hex = Math.max(0, run.hex); patchSave((v) => { const d = sdOf(v); if (!d.gemsEver.includes(g.id)) d.gemsEver.push(g.id); }); caption('GEM', `${run.gems}/${TOTAL_GEMS} on the Vine. +${GEM.afk} AFK.`, 1600); funk.sting('gem'); showPage(VINE_PAGES[run.mi * 3 + gems.indexOf(g)]); if (Math.random() < 0.5) setTimeout(() => sheSays(pick(DELILAH_SAYS.gem)), 1700); } }
     // rings
     for (const r of W.rings) { r.mesh.rotation.z += dt; if (!r.done && you.s >= r.s) { r.done = true; const ok = Math.abs(you.h - r.alt) < 10 && Math.abs(you.d) < 10; r.mesh.material.color.setHex(ok ? 0x22c55e : 0xef4444); if (!ok) { run.hex = hexAdd(run.hex, 'doll'); caption('YOU', 'Missed the ring.', 1200); } } }
     // her brothers
@@ -270,11 +273,17 @@ function loop(now) {
     // KCPD
     let near = false; for (const c of cops) { const gap = c.s - you.s; if (Math.abs(gap) < 70) near = true; if (c.chasing) { c.v = Math.min(spec.top * 0.95, Math.abs(you.v) + (gap < -10 ? 6 : -2)); c.s += c.v * dt; c.d += (you.d - 2.5 - c.d) * Math.min(1, dt); if (gap > -5 && Math.abs(you.v) < 6) { c.chasing = false; run.stars = 0; run.hex = hexAdd(run.hex, 'busted'); you.v = 0; caption('KCPD', 'License, registration, and an explanation for the voodoo doll in your cupholder.', 3800); c.s = you.s + 400; } } c.bar.material.emissive.setHex(Math.floor(tt * 6) % 2 ? 0xff0000 : 0x2563eb); placeObj(c.mesh, clamp(c.s, 0, W.L - 1), c.d); }
     run.stars = heatStep(run.stars, dt, Math.abs(you.v), you.mode, near); if (run.stars >= 1.5) for (const c of cops) if (!c.chasing && Math.abs(c.s - you.s) < 300) { c.chasing = true; caption('KCPD', 'Pull it over!', 1600); }
+    // somebody is always talking: Tone on the phone, the block, Delilah, you
+    if ((run.chatT = (run.chatT ?? 5) - dt) <= 0 && performance.now() - (caption.bigAt || 0) > 4500) { run.chatT = 6 + Math.random() * 4; const r = Math.random(), mi = run.mi;
+      if (r < 0.3) { const line = pick(TONE[mi]); caption('TONE (PHONE)', line.replace(/^Tone: /, ''), 4200); }
+      else if (r < 0.58) { const [who, line] = pick(STREET[mi]); caption(who, line, 4200); }
+      else if (r < 0.8) sheSays(pick(DELILAH_STREET));
+      else caption('YOU', pick(YOU_SAY), 3800); }
     // the narrator, at each quarter of a mission; the Client calls now and then
     if (run.narr && run.narr.length && you.s / W.L >= run.narr[0]) { const k = 3 - run.narr.length; run.narr.shift(); const line = (MISSION_NARRATOR[run.mi] || NARRATOR)[k] || pick(NARRATOR); caption('THE VINE', line, 4200); if (Math.random() < 0.35) setTimeout(() => caption('THE VINE', pick(CORRECTIONS), 2600), 4400); }
     if ((run.callT = (run.callT ?? 30) - dt) <= 0) { run.callT = 42 + Math.random() * 25; ringPhone(); }
     // Delilah's ghost: she shows up down the road, says her piece, and fades
-    if ((run.ghostT -= dt) <= 0) { run.ghostT = 18 + Math.random() * 10; if (ghost) scene.remove(ghost.mesh); const gm = her(0x7f1d1d); const glow = new THREE.PointLight(0xff2bd6, 20, 18, 1.5); glow.position.y = 1.5; gm.add(glow); const horns = new THREE.Group(); for (const sx of [-1, 1]) { const h = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.22, 8), new THREE.MeshBasicMaterial({ color: 0xff2b2b })); h.position.set(sx * 0.07, 1.82, 0); h.rotation.z = -sx * 0.35; horns.add(h); } gm.add(horns); ghost = { mesh: gm, s: you.s + 55, life: 4.5 }; scene.add(gm); caption('DELILAH', pick(DELILAH_LINES), 3600); funk.sting('laugh'); }
+    if ((run.ghostT -= dt) <= 0) { run.ghostT = 11 + Math.random() * 7; if (ghost) scene.remove(ghost.mesh); const gm = her(0x7f1d1d); const glow = new THREE.PointLight(0xff2bd6, 20, 18, 1.5); glow.position.y = 1.5; gm.add(glow); const horns = new THREE.Group(); for (const sx of [-1, 1]) { const h = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.22, 8), new THREE.MeshBasicMaterial({ color: 0xff2b2b })); h.position.set(sx * 0.07, 1.82, 0); h.rotation.z = -sx * 0.35; horns.add(h); } gm.add(horns); ghost = { mesh: gm, s: you.s + 55, life: 4.5 }; scene.add(gm); caption('DELILAH', pick(DELILAH_LINES), 3600); funk.sting('laugh'); }
     if (ghost) { ghost.life -= dt; placeObj(ghost.mesh, clamp(ghost.s, 0, W.L - 1), 0, Math.PI, you.mode === 'plane' ? you.h : 0.4 + Math.sin(tt * 2) * 0.3); ghost.mesh.scale.setScalar(Math.max(0.01, Math.min(1, ghost.life))); animateHuman(ghost.mesh, dt, 0, 0); if (ghost.life <= 0) { scene.remove(ghost.mesh); ghost = null; } }
     growVines(fx.fog); pullStrings();
     // the grey on the river: touch it and the hex creeps
