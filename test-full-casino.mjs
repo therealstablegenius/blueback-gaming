@@ -81,3 +81,28 @@ test('served voice controls, captions and hashes belong to the stamped casino bu
   }
  }finally{server.closeAllConnections();await new Promise(resolve=>server.close(resolve));store.db.close()}
 });
+
+test('I-70 original roadway preview is opt-in and versioned textures deploy unchanged',async()=>{
+ const js=read('casino-floor/i70.js');
+ assert.match(js,/params\.get\('road-kit'\) === '1' && !coarse && params\.get\('quality'\) !== 'low'/);
+ assert.match(js,/Promise\.allSettled/);
+ assert.match(js,/legacy asphalt retained/);
+ const server=localServer(new MachineCore(openStore()),{assetsDir:out});
+ await new Promise(r=>server.listen(0,'127.0.0.1',r));
+ try{
+  let bytes=0;
+  for(const name of ['basecolor.webp','normal.webp','orm.webp']){
+   const source=readFileSync(join('axiom0-casino/floor/i70-road-kit',name));
+   const built=readFileSync(join(out,'casino-floor/i70-road-v1-'+name));
+   assert.deepEqual(source,built);
+   assert.equal(built.subarray(0,4).toString(),'RIFF');
+   assert.equal(built.subarray(8,12).toString(),'WEBP');
+   const res=await fetch('http://127.0.0.1:'+server.address().port+'/casino-floor/i70-road-v1-'+name);
+   assert.equal(res.status,200);
+   assert.equal(res.headers.get('content-type'),'image/webp');
+   assert.deepEqual(Buffer.from(await res.arrayBuffer()),built);
+   bytes+=built.length;
+  }
+  assert.ok(bytes<=1300000,'preview download cap');
+ }finally{await new Promise(r=>server.close(r));}
+});

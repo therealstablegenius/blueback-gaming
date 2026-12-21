@@ -20,3 +20,5 @@ None this run. All created assets are original; the one sourced item is CC0.
 ## Run log
 
 - 2026-12-21: I-70 roadway kit (asphalt, markings, 40 ft segment, MGS guardrail, galvanized steel, guide sign, roadside grass) created; night HDRI sourced. Next gaps for I-70: tractor-trailer and passenger cars, Midwest tree cards (bur oak, cottonwood, red cedar), overhead sign bridge, mile markers, concrete median barrier, light poles. Then Killa City / Truth Ave (both lowest verified scores).
+
+- I-70 asphalt/markings **isolated runtime preview**: original derivatives in `axiom0-casino/floor/i70-road-kit/` authored by `tools/photoreal/bake_i70_runtime.py`, 1,224,940 B total. Material-only, opt-in `road-kit=1`, coarse/low/default and missing-map fallback. Not merged or deployed. Remaining model and HDRI pack assets remain staged.

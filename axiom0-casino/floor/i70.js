@@ -77,6 +77,36 @@ function buildRoad() {
   }
 }
 buildRoad();
+// Opt-in high-tier preview. Keep the legacy map and random consumption intact
+// until every original-kit derivative has decoded. Mobile/low and asset errors
+// retain the legacy material; geometry and all driving state are unchanged.
+if (params.get('road-kit') === '1' && !coarse && params.get('quality') !== 'low') {
+  const loader = new THREE.TextureLoader();
+  const files = ['basecolor.webp', 'normal.webp', 'orm.webp'];
+  Promise.allSettled(files.map(file => loader.loadAsync('./i70-road-v1-' + file))).then(results => {
+    if (results.some(result => result.status !== 'fulfilled')) {
+      results.forEach(result => { if (result.status === 'fulfilled') result.value.dispose(); });
+      console.warn('I-70 road kit unavailable; legacy asphalt retained.');
+      return;
+    }
+    const [base, normal, orm] = results.map(result => result.value);
+    for (const t of [base, normal, orm]) {
+      t.wrapS = t.wrapT = THREE.RepeatWrapping;
+      t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    }
+    base.colorSpace = THREE.SRGBColorSpace;
+    // glTF convention: normal/roughness data stay linear; ORM green = roughness.
+    normal.colorSpace = orm.colorSpace = THREE.NoColorSpace;
+    const old = asphalt.map;
+    asphalt.map = base;
+    asphalt.normalMap = normal;
+    asphalt.normalScale.set(0.45, 0.45);
+    asphalt.roughnessMap = orm;
+    asphalt.roughness = NIGHT ? 0.85 : 1;
+    asphalt.needsUpdate = true;
+    old.dispose();
+  });
+}
 
 /* ---------------- sprites / signs */
 function textCanvas(lines, w, h, bg, fg, border) {

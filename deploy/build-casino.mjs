@@ -31,6 +31,7 @@ export function buildCasino(out=join(repo,'dist-casino')) {
   for(const name of floorFiles)cpSync(join(floor,name),join(target,name));
   cpSync(join(floor,'hall'),join(target,'hall'),{recursive:true}); // Hallway V2 concept art (flagship + 100 scenes)
   cpSync(join(floor,'london3d'),join(target,'london3d'),{recursive:true});
+  for (const name of ['basecolor.webp','normal.webp','orm.webp']) cpSync(join(floor,'i70-road-kit',name),join(target,'i70-road-v1-'+name)); // versioned original I-70 material derivatives
   cpSync(join(floor,'kc3d'),join(target,'kc3d'),{recursive:true}); // Truth Ave v2 kit: Howard avatar, City Hall, skyline sculpture, PBR materials
   // Bloom for the Oracle world: Three.js addons bundled against the shared three.module.js.
   buildSync({entryPoints:[join(floor,'postfx-src.js')],bundle:true,minify:true,format:'esm',target:'es2022',outfile:join(target,'postfx.js'),external:['three']});
