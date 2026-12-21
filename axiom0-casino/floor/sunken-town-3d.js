@@ -172,6 +172,8 @@ function startDive(THREE) {
     if (airEl) airEl.textContent = Math.max(0, Math.round(S.air)) + '%';
     if (fillEl) { fillEl.style.width = Math.max(0, S.air) + '%'; fillEl.style.background = S.air < 25 ? 'var(--bad)' : S.air < 50 ? '#e8c65a' : 'var(--good)'; }
     if (dotsEl) dotsEl.textContent = '●'.repeat(S.got) + '○'.repeat(8 - S.got);
+    const g3 = $('d3depth'), a3 = $('d3air'), d3 = $('d3dots');
+    if (g3) g3.textContent = ft + ' ft'; if (a3) a3.textContent = Math.max(0, Math.round(S.air)) + '% air'; if (d3) d3.textContent = '●'.repeat(S.got) + '○'.repeat(8 - S.got);
     const hpEl = $('hp3'); if (hpEl) hpEl.textContent = Math.max(0, Math.round(S.health)) + (S.legTimer > 0 ? ' 🦵' + Math.ceil(S.legTimer) : '') + (S.sauce ? ' 🧂' : '');
     return ft;
   }

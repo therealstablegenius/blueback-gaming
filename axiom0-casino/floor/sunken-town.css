@@ -47,3 +47,6 @@
   .d3pad.big{max-width:220px;padding:22px 10px;background:linear-gradient(180deg,#e8c65a,#b8912a);color:#1c1402;border:none}
   .d3pad:active{transform:scale(.98)}
   #d3banner{display:none;position:absolute;top:22%;left:50%;transform:translateX(-50%);width:min(92vw,560px);background:rgba(3,18,28,.92);border:1px solid rgba(212,175,55,.6);border-radius:16px;padding:20px;color:#eaf6ff;font-size:17px;line-height:1.5;text-align:center;z-index:3}
+
+  #d3gauges{color:#eaf6ff;font-size:14px;letter-spacing:.04em}
+  #d3gauges b{color:#f5d58a}
