@@ -10,3 +10,34 @@
 #setup-rules{margin:14px 0;border:1px solid rgba(234,193,112,.35);border-radius:10px;padding:10px 14px;background:rgba(0,0,0,.25)}
 #setup-rules summary{cursor:pointer;font-weight:800;color:#ffdda2}
 #setup-rules p{margin-top:8px;line-height:1.55}
+/* Classy cards: ivory face, gold hairline frame, serif corner index and a center suit */
+.playing-card{position:relative;font-family:Georgia,'Times New Roman',serif;background:linear-gradient(160deg,#fffdf7 0%,#f6efe0 62%,#ece1c8 100%);border:1px solid #c9b07a;box-shadow:inset 0 0 0 3px #fffdf7,inset 0 0 0 4px #dcc38c66,0 6px 14px #0006}
+.playing-card .card-index{position:absolute;top:4px;left:5px;display:flex;flex-direction:column;align-items:center;font:700 .6em/.95 Georgia,'Times New Roman',serif;letter-spacing:-.02em}
+.playing-card .card-index i{font-style:normal;font-size:.95em}
+.playing-card .card-pip{font:400 1.55em/1 Georgia,'Times New Roman',serif;margin-top:.25em}
+.playing-card.joker .card-pip{color:#b8892c}.playing-card.joker.red .card-pip{color:#b52836}
+.playing-card.back{background:radial-gradient(circle at 50% 50%,#1b2a44 0 38%,transparent 39%),repeating-linear-gradient(45deg,#14213a 0 6px,#1a2a47 6px 12px);border:2px solid #d6b373;box-shadow:inset 0 0 0 3px #14213a,inset 0 0 0 4px #d6b37399,0 6px 14px #0006}
+.playing-card .back-mark{font:700 .72em/1 Georgia,'Times New Roman',serif;color:#e9c77e;letter-spacing:.04em}
+.playing-card.muted-card{filter:saturate(.4) brightness(.78)}
+.room-page[data-game=spades]{--room-accent:#c9d3e6;--felt:#151b2b}.room-page[data-game=bid-whist]{--room-accent:#e7c07a;--felt:#2d2215}.room-page[data-game=holdem]{--room-accent:#8fd6a6;--felt:#0f3524}.room-page[data-game=video-poker]{--room-accent:#9fc0ff;--felt:#141d3a}.room-page[data-game=three-card]{--room-accent:#f0b38f;--felt:#3a1e17}.room-page[data-game=pai-gow]{--room-accent:#f2cf6b;--felt:#3d1212}.room-page[data-game=bingo]{--room-accent:#f4d06f;--felt:#24193d}.room-page[data-game=trucker-bingo]{--room-accent:#ffb347;--felt:#22262b}
+/* Four-seat trick table */
+.trick-table{display:grid;grid-template-columns:1fr auto 1fr;grid-template-areas:". north ." "west . east" ". south .";gap:6px 18px;justify-items:center;align-items:center;margin:14px auto;max-width:520px}
+.trick-spot{display:flex;flex-direction:column;align-items:center;gap:5px;min-height:96px}.trick-spot small{color:var(--muted);font-size:11px;text-align:center}
+.trick-spot.north{grid-area:north}.trick-spot.west{grid-area:west}.trick-spot.east{grid-area:east}.trick-spot.south{grid-area:south}
+.trick-spot.to-play small{color:var(--room-accent);font-weight:700}
+.trick-empty{display:block;width:clamp(44px,7vw,64px);height:clamp(60px,9.5vw,90px);border:1px dashed #ffffff30;border-radius:7px;color:var(--room-accent);text-align:center;line-height:3}
+/* Oracle's lesson */
+.oracle-lesson{border-left:3px solid var(--room-accent);padding:4px 0 4px 12px;margin:0 0 12px}.oracle-lesson p{margin:4px 0 0}
+/* Video poker hold tag */
+.playing-card .held-tag{position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);font:700 10px system-ui;color:var(--room-accent);letter-spacing:.08em}
+/* Bingo */
+.bingo-call{text-align:center;margin:12px auto;max-width:560px}.bingo-call b{display:block;font:700 clamp(28px,5vw,44px)/1.1 Georgia,'Times New Roman',serif;color:var(--room-accent)}.bingo-call p{margin:6px 0 0;color:#e8e2d6}
+.bingo-card{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;max-width:420px;margin:12px auto}.bingo-card.trucker{max-width:560px}
+.bingo-head{text-align:center;font:700 20px Georgia,serif;color:var(--room-accent)}
+.bingo-cell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:8px;background:#fffdf7;color:#14213a;font:700 clamp(15px,3vw,22px) Georgia,serif;box-shadow:inset 0 0 0 1px #dcc38c}
+.bingo-card.trucker .bingo-cell{font:600 clamp(9px,1.6vw,12px)/1.15 system-ui,sans-serif;padding:3px;aspect-ratio:1.1}
+.bingo-cell.marked{background:radial-gradient(circle,var(--room-accent) 0 52%,#fffdf7 53%);color:#14213a}
+.bingo-card.trucker .bingo-cell.marked{background:var(--room-accent)}
+.bingo-cell.free{background:#14213a;color:var(--room-accent);font-size:12px}
+.bingo-cell.win{box-shadow:0 0 0 3px #fff,0 0 14px var(--room-accent)}
+.bingo-card .bingo-cell.free,.bingo-card.trucker .bingo-cell.free.marked,.bingo-card .bingo-cell.free.marked{background:#14213a;color:var(--room-accent);font:700 11px/1.1 Georgia,serif}

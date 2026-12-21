@@ -8,7 +8,7 @@
  nav.append(aside);BBAudio.banter(aside);
  body.prepend(nav);
  const select=nav.querySelector('select'),mode=$('game-select');
- const machines={royale:'Blueback Royale · 97.50%',classic:'Classic 777',single:'5 reels · 1 line',five:'5 reels · 5 lines',slots:'777 duel',blackjack:'Blackjack',poker:'Five-card draw',baccarat:'Baccarat',roulette:'Roulette',dominoes:'Dominoes',craps:'Craps',solitaire:'Solitaire',tunk:'Tunk','pitty-pat':'Pitty Pat'};
+ const machines={royale:'Blueback Royale · 97.50%',classic:'Classic 777',single:'5 reels · 1 line',five:'5 reels · 5 lines',slots:'777 duel',blackjack:'Blackjack',poker:'Five-card draw',baccarat:'Baccarat',roulette:'Roulette',dominoes:'Dominoes',craps:'Craps',solitaire:'Solitaire',tunk:'Tunk','pitty-pat':'Pitty Pat',spades:'Spades','bid-whist':'Bid Whist',holdem:'Texas Hold’em','video-poker':'Video poker','three-card':'Three Card Poker','pai-gow':'Pai Gow Poker',bingo:'Bingo','trucker-bingo':'Trucker Bingo'};
  const isMachine=k=>['classic','single','five','royale'].includes(k);
  for(const [key,label] of Object.entries(machines))select.add(new Option(label,key));
  let focused=false,frame,renderer,lastLine='',lastGame='',lastVersion='',isActive=false;
@@ -46,7 +46,7 @@
   $('voice').before(button);BBAudio.bind(button);BBAudio.bindVoice($('voice'));
  }
  function say(text,id=lastGame){if(text!==lastLine){line.textContent=lastLine=text;if(!cab)BBAudio.speak(text,id)}}
- const tips={poker:'Select the cards you want to replace, then lock your draw.',dominoes:'Select a tile, then play a matching end. Draw if nothing fits.',blackjack:'Hit, stand or double on your opening hand.',slots:'Spin five times. The higher total wins.',roulette:'Predict red, black or green zero.',baccarat:'Choose Player, Banker or Tie.',solitaire:'Build down in alternating colors. Move aces to the foundations.',craps:'Place practice chips and mark ready before the shooter rolls.',tunk:'Draw first, then meld or discard. Drop before drawing.', 'pitty-pat':'Match the upcard or turn the next stock card.'};
+ const tips={poker:'Select the cards you want to replace, then lock your draw.',dominoes:'Select a tile, then play a matching end. Draw if nothing fits.',blackjack:'Hit, stand or double on your opening hand.',slots:'Spin five times. The higher total wins.',roulette:'Predict red, black or green zero.',baccarat:'Choose Player, Banker or Tie.',solitaire:'Build down in alternating colors. Move aces to the foundations.',craps:'Place practice chips and mark ready before the shooter rolls.',tunk:'Draw first, then meld or discard. Drop before drawing.', 'pitty-pat':'Match the upcard or turn the next stock card.',spades:'Bid your tricks, then follow suit. Spades are trump.','bid-whist':'Bid books over six, uptown or downtown.',holdem:'Check, call, raise or fold. Best five cards wins.','video-poker':'Deal, hold the keepers, then draw.','three-card':'Play or fold. The dealer needs queen-high.','pai-gow':'Pick two cards for your low hand.',bingo:'Call the balls. Five in a row wins.','trucker-bingo':'Call the road. Five in a row wins.'};
  window.stageWelcome=(w,game)=>{
   if(frame?.game===game&&!frame.room&&tips[game])say((w.friendly?'Welcome to the table. ':'')+tips[game]);
  };

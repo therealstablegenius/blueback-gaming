@@ -54,6 +54,11 @@ test('ten two-seat rooms over HTTP with retries, private hands and reconnect',as
      const p=r.state.turn,{state:s}=await call(p,path),i=s.hand.findIndex(c=>c%13===s.upcard%13);
      await play(p,s.phase==='finish-pair'?{type:'discard',index:0}:i<0?{type:'turn'}:{type:'pair',index:i});
     }
+   }else if(r.state.legal!==undefined){
+    // Parlor games list each seat's legal moves; play the first until the table closes.
+    while(!r.state.finished&&moves<900){let acted=false;
+     for(const p of [0,1]){const {state:s}=await call(p,path);if(s.finished)break;const a=game==='holdem'?s.legal.find(x=>x.type!=='fold')??s.legal[0]:s.legal[0];if(!a)continue;await play(p,a);acted=true}
+     if(!acted)break}
    }else if(game==='solitaire'||game==='craps'){
     if(game==='solitaire')await play(0,{type:'stock'});
     else{await play(0,{type:'ready'});await play(1,{type:'ready'});await play(0,{type:'roll'})}
@@ -105,12 +110,13 @@ test('solo tables: the house takes seat two in all ten games, keeps its cards pr
    let r=await call('rooms',{game,key:crypto.randomUUID(),solo:true});
    assert.equal(r.solo,true);assert.equal(r.seat,0);assert.equal(r.players[1],'Ezmerelda · AI house');assert.ok(['active','finished'].includes(r.status),game+' '+r.status);
    if(['poker','baccarat','roulette'].includes(game))assert.deepEqual(r.state.locked,[false,true],game+' house commits first, blind');
-   let moves=0;const cap=game==='solitaire'?40:400;
+   let moves=0;const cap=game==='solitaire'?40:900;
    while(r.status==='active'&&moves<cap){
     const s=mine(r);
     if(r.state.hands===undefined&&r.state.hand)assert.equal(r.state.hands,undefined,'house cards stay hidden');
     let a=null;
-    if(game==='slots')a={type:'spin'};else if(botCanAct(s,0)||game==='solitaire')a=botAction(s,0);
+    if(r.state.legal!==undefined)a=game==='holdem'?r.state.legal.find(x=>x.type!=='fold')??r.state.legal[0]:r.state.legal[0]??null;
+    else if(game==='slots')a={type:'spin'};else if(botCanAct(s,0)||game==='solitaire')a=botAction(s,0);
     if(!a)break;
     const next=await call('rooms/'+r.id+'/action',{key:crypto.randomUUID(),version:r.version,action:a});
     assert.ok(next.version>r.version);r=next;moves++;

@@ -9,7 +9,8 @@ const $=id=>document.getElementById(id),query=new URLSearchParams(location.searc
  tunk:['GOLD TUNK TABLE','Draw, form sets or suited runs, discard, or drop with low points.','card-art'],
  'pitty-pat':['VIOLET PITTY PAT','Match the upcard rank and discard your pairs. First empty hand wins.','card-art'],
  craps:['RUBY DICE ROOM','A shared shooter table with classic casino payouts and 3–4–5× odds.','craps-art'],
- dominoes:['COPPER DOMINO CLUB','Double-six draw dominoes. Match either open end.','domino-art']
+ dominoes:['COPPER DOMINO CLUB','Double-six draw dominoes. Match either open end.','domino-art'],
+ ...(window.ParlorRoom?.desc||{})
 };
 let game=BB.names[query.get('game')]?query.get('game'):null,roomId=query.get('id'),room=null,user=null,pending=null,sending=false,selection=[],source=null,betKey='pass',stake=60,parent=null,crapsRules=[],refreshing=false,paused=false;const seenLive=new Set(),cheered=new Set();
 const OPP=()=>room&&room.solo?'Ezmerelda (AI)':'Opponent';
@@ -18,7 +19,11 @@ function title(g){if(!g||!descriptions[g])return;game=g;document.body.dataset.ga
 title(game);window.stageFrame?.({game});
 function button(label,fn,disabled=false,cls='outline-button'){const b=BB.button(label,fn,cls);b.disabled=disabled||sending;return b}
 function group(label,children){const e=document.createElement('div');e.className='hand-panel';e.append(BB.text('div',label,'hand-label'),...children);return e}
-function card(c,fn,selected=false){const suits=['♠','♥','♦','♣'],ranks=['A',2,3,4,5,6,7,8,9,10,'J','Q','K'];const b=document.createElement('button');b.type='button';b.className='playing-card';if(c===null||c===undefined){b.classList.add('back');b.textContent='◆';b.disabled=true;b.setAttribute('aria-label','Face down card');return b}const suit=Math.floor(c/13),rank=c%13;b.classList.toggle('red',suit===1||suit===2);b.classList.toggle('selected',selected);b.textContent=ranks[rank]+suits[suit];b.setAttribute('aria-label',String(ranks[rank])+' '+suits[suit]);if(fn)b.onclick=fn;else b.disabled=true;return b}
+function card(c,fn,selected=false){const suits=['♠','♥','♦','♣'],names=['spades','hearts','diamonds','clubs'],ranks=['A',2,3,4,5,6,7,8,9,10,'J','Q','K'],words=['Ace',2,3,4,5,6,7,8,9,10,'Jack','Queen','King'];const b=document.createElement('button');b.type='button';b.className='playing-card';if(c===null||c===undefined){b.classList.add('back');b.append(BB.text('span','B◆','back-mark'));b.disabled=true;b.setAttribute('aria-label','Face down card');return b}
+ const corner=(r,su)=>{const e=document.createElement('span');e.className='card-index';e.setAttribute('aria-hidden','true');e.append(BB.text('b',String(r)),BB.text('i',su));return e};
+ if(c>=52){b.classList.add('joker');if(c===53)b.classList.add('red');b.append(corner('J','★'),BB.text('span','★','card-pip'));b.setAttribute('aria-label',c===53?'Big joker':'Little joker')}
+ else{const suit=Math.floor(c/13),rank=c%13;b.classList.toggle('red',suit===1||suit===2);b.append(corner(ranks[rank],suits[suit]),BB.text('span',suits[suit],'card-pip'));b.setAttribute('aria-label',words[rank]+' of '+names[suit])}
+ b.classList.toggle('selected',selected);if(fn)b.onclick=fn;else b.disabled=true;return b}
 function cards(list,fn){const e=document.createElement('div');e.className='cards';list.forEach((c,i)=>e.append(card(c,fn?()=>fn(i,c):null,selection.includes(i)&&Boolean(fn))));return e}
 function score(data){const e=document.createElement('div');e.className='scoreboard';for(const [label,val] of data){const cell=document.createElement('div');cell.append(BB.text('small',label),BB.text('b',String(val)));e.append(cell)}return e}
 window.stagePick=index=>{
@@ -40,7 +45,8 @@ function showRules(box=$('rules-content')){box.replaceChildren();const texts={
  'pitty-pat':'Five cards per player. Match the upcard rank, then discard any second card. If you have no match, turn one stock card; match it if possible or pass automatically. First empty hand wins. If stock and recycle are exhausted, fewest cards wins.',
  dominoes:'Double-six set, seven tiles per player. First player may start with any tile, then match either chain end. Draw if no tile fits; pass if stock exhausted. Empty hand wins; blocked table is resolved by lowest remaining pip count.',
  craps:'Shared two-seat practice table; 6,000 chips each, stakes of 60–600 chips. Both ready up, shooter rolls. Standard flat contracts and 3–4–5× true odds (against odds capped at 6× stake); place, buy, lay and hardways off on come-out. Come odds off on come-out; don’t-come odds work. Buy vig = 5% stake, lay vig = 5% potential profit, rounded up and charged only on wins. Place/buy/lay/hardway resolved bets are removed. Field 2 pays double and 12 triple. 30-roll session; unresolved stakes returned at end. House variants differ; points never represent money.'
- };box.append(BB.text('p',texts[game]||'Practice only.'));
+ ,...(window.ParlorRoom?.rules||{})};box.append(BB.text('p',texts[game]||'Practice only.'));
+ const lesson=window.ParlorRoom?.lessons[game];if(lesson){const d=document.createElement('div');d.className='oracle-lesson';d.append(BB.text('span','THE ORACLE’S LESSON','eyebrow'),BB.text('p',lesson));box.prepend(d)}
  if(game==='craps'&&crapsRules.length){const t=document.createElement('table');t.className='payout-table';const head=document.createElement('tr');head.append(BB.text('th','Bet'),BB.text('th','Profit odds'));t.append(head);for(const x of crapsRules){const tr=document.createElement('tr');tr.append(BB.text('td',x.label),BB.text('td',x.odds));t.append(tr)}box.append(t)}
 }
 function render(){if(!room)return;title(room.game);window.stageFrame?.({game,room,selection});$('room-setup').hidden=true;$('room-play').hidden=false;$('table-name').textContent=BB.names[room.game]+' · Table '+room.id.slice(0,8);$('table-status').textContent=room.status==='waiting'?'WAITING FOR SECOND PLAYER':room.status==='active'?(room.solo?'YOU VS THE SYSTEM':'TWO PLAYERS CONNECTED'):room.status.toUpperCase();$('invite').hidden=!!room.solo;flowState();
@@ -49,7 +55,10 @@ function render(){if(!room)return;title(room.game);window.stageFrame?.({game,roo
  if(!s){area.append(BB.text('div','Waiting for your second player…','waiting'));message('Share the invite link or ask another logged-in player to join this table.');return}
  const turn=s.turn===undefined||s.turn===p,active=room.status==='active'&&!s.finished,play=(a)=>send(a),add=(label,a,disabled=false,cls)=>ctrl.append(button(label,()=>play(a),!active||disabled,cls));
  message(s.finished?(s.winner===null?'Draw.':s.winner===p?'You won this practice table.':(OPP()+' won.'))+' '+(s.message||''):s.message||'');if(s.finished)$('table-status').textContent='SESSION COMPLETE';
- if(s.picks){
+ if(window.ParlorRoom?.games.includes(game)){
+  ParlorRoom.render({s,p,area,ctrl,add,room,active,selection,OPP,group,cards,card,score,button,send,message,el:(t,x,c)=>BB.text(t,x,c),toggle:(i,multi)=>toggle(i,multi),select:list=>{selection=[...list];render()}});
+ }
+ else if(s.picks){
    const locked=s.locked[p];
    if(game==='poker'){
     area.append(group('Your hand',[cards(s.hand,!locked&&active?i=>toggle(i,true):null)]));

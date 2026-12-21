@@ -1,5 +1,7 @@
 import {RULES,evaluate} from './slot-engine.ts';
-export const GAMES=['solitaire','blackjack','tunk','pitty-pat','slots','craps','dominoes','poker','baccarat','roulette'] as const;
+import {PARLOR} from './parlor-list.ts';
+import {isParlor,parlorStart,parlorAction,parlorView,parlorCanAct,parlorBot} from './parlor.ts';
+export const GAMES=['solitaire','blackjack','tunk','pitty-pat','slots','craps','dominoes','poker','baccarat','roulette',...PARLOR] as const;
 export type Game=typeof GAMES[number];
 export class RuleError extends Error{}
 export function rule(c:unknown,msg:string):asserts c{if(!c)throw new RuleError(msg)}
@@ -111,9 +113,10 @@ function craps(s:any,p:number,a:any){rule(!s.finished,'Table session finished');
  else if(/^(place|buy|lay|hard)/.test(kind)){point=Number(kind.match(/\d+$/)[0])}
  s.bank[p]-=stake;s.bets.push({id:s.nextBet++,p,kind,stake,point,parent});s.message='Practice chips placed.';
 }
-export function newGame(game:Game){switch(game){case 'poker':case 'baccarat':case 'roulette':return duelStart(game);case 'tunk':case 'pitty-pat':return startCards(game);case 'blackjack':return blackjackStart();case 'solitaire':return solitaireStart();case 'dominoes':return dominoStart();case 'slots':return slotsStart();case 'craps':return crapsStart()}}
-export function action(s:any,p:number,a:any){rule(a&&typeof a==='object'&&typeof a.type==='string','Invalid action');switch(s.game){case 'poker':case 'baccarat':case 'roulette':duel(s,p,a);break;case 'tunk':tunk(s,p,a);break;case 'pitty-pat':pitty(s,p,a);break;case 'blackjack':bj(s,p,a);break;case 'solitaire':sol(s,p,a);break;case 'dominoes':domino(s,p,a);break;case 'slots':slots(s,p,a);break;case 'craps':craps(s,p,a);break;default:throw new RuleError('Unsupported game')};return s}
+export function newGame(game:Game):any{if(isParlor(game))return parlorStart(game);switch(game){case 'poker':case 'baccarat':case 'roulette':return duelStart(game);case 'tunk':case 'pitty-pat':return startCards(game);case 'blackjack':return blackjackStart();case 'solitaire':return solitaireStart();case 'dominoes':return dominoStart();case 'slots':return slotsStart();case 'craps':return crapsStart()}}
+export function action(s:any,p:number,a:any){rule(a&&typeof a==='object'&&typeof a.type==='string','Invalid action');if(isParlor(s.game))return parlorAction(s,p,a);switch(s.game){case 'poker':case 'baccarat':case 'roulette':duel(s,p,a);break;case 'tunk':tunk(s,p,a);break;case 'pitty-pat':pitty(s,p,a);break;case 'blackjack':bj(s,p,a);break;case 'solitaire':sol(s,p,a);break;case 'dominoes':domino(s,p,a);break;case 'slots':slots(s,p,a);break;case 'craps':craps(s,p,a);break;default:throw new RuleError('Unsupported game')};return s}
 export function playerView(s:any,p:number){
+ if(isParlor(s.game))return parlorView(s,p);
  const {stock,hands,boards,dealer,discard,...safe}=s;
  if(s.picks){
   const reveal=s.result!==undefined;
@@ -208,9 +211,11 @@ function solitaireMove(b:any){
  return null}
 export function botCanAct(s:any,p:number){
  if(s.finished)return false;
+ if(isParlor(s.game))return s.game!=='bingo'&&s.game!=='trucker-bingo'&&parlorCanAct(s,p);
  switch(s.game){case 'poker':case 'baccarat':case 'roulette':return s.picks[p]===null;case 'slots':return s.rounds[p]<s.rounds[seat(p)]||s.rounds[seat(p)]===5&&s.rounds[p]<5;case 'solitaire':return true;
   case 'craps':return !s.ready[p]||s.ready.every(Boolean)&&s.shooter===p;default:return s.turn===p}}
 export function botAction(s:any,p:number):any{
+ if(isParlor(s.game))return parlorBot(s,p);
  switch(s.game){
  case 'tunk':{const h=s.hands[p];if(s.phase==='draw'){const top=s.discard.at(-1);if(points(h)<=5||top===undefined&&!s.stock.length)return {type:'drop'};return {type:'draw',source:top!==undefined&&h.some((c:number)=>matchRank(c,top))?'discard':'stock'}}
   const m=findMeld(h);if(m)return {type:'meld',cards:m};
