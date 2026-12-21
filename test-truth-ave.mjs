@@ -456,7 +456,7 @@ test('Missouri cities: KC unchanged; St. Louis, Columbia and Jefferson City prof
  const { siteRedirect } = await import('./src/site-assets.ts');
  assert.equal(siteRedirect('/st-louis', '?osm=0'), '/casino-floor/truth-ave.html?city=stl&osm=0');
  assert.equal(siteRedirect('/truth-ave', '?osm=0'), '/casino-floor/truth-ave.html?osm=0');
- const hub = fs.readFileSync('src/truth-ave-hub.ts', 'utf8'); assert.match(hub, /TRUTH_CITIES = \['kc', 'stl', 'como', 'jc', 'sky'\]/); assert.match(hub, /cityOf\(s\.deserializeAttachment\(\)\) === city/);
+ const hub = fs.readFileSync('src/truth-ave-hub.ts', 'utf8'); assert.match(hub, /TRUTH_CITIES = \['kc', 'stl', 'como', 'jc', 'sky', 'train'\]/); assert.match(hub, /cityOf\(s\.deserializeAttachment\(\)\) === city/);
  const floor = fs.readFileSync('axiom0-casino/floor/index.html', 'utf8');
  for (const c of ['door-chess" href="#/chess"', 'door-stl city-plaque" href="/st-louis"', 'door-como city-plaque" href="/columbia"', 'door-jc city-plaque" href="/jefferson-city"']) assert.ok(floor.includes(c), c);
  assert.match(fs.readFileSync('axiom0-casino/floor/opening.js', 'utf8'), /h === 'chess'.*jump: 'chess'/);
@@ -872,4 +872,38 @@ test('River Run: the speedboat, the river towns and miles, the budget, the Great
  const site = fs.readFileSync('src/site-assets.ts', 'utf8'); for (const r of ['/river-run', '/boat']) assert.ok(site.includes(`'${r}':'/casino-floor/riverboat.html'`), r); assert.match(site, /riverboat\.html'\)return FLOOR/);
  const build = fs.readFileSync('deploy/build-casino.mjs', 'utf8'); for (const f of ['riverboat.html', 'riverboat.js', 'riverboat.css', 'boat-core.js']) assert.ok(build.includes(`'${f}'`), f);
  assert.match(fs.readFileSync('axiom0-casino/floor/index.html', 'utf8'), /wc-river" href="\/river-run"/); assert.ok(fs.readFileSync('axiom0-casino/floor/manual.html', 'utf8').includes('id="river-run"'));
+});
+
+test('Show-Me Bullet: 600 mph rules, heat, wrong answers surge it, cows, the trivia bank, the train room on the hub, the page', async () => {
+ const fs = await import('node:fs');
+ const B = await floor('bullet-train-core.js');
+ // full power runs past 600: the design speed is a line you have to hold
+ const t = new B.Train(); let s = 0; while (t.mph < 600 && s < 600) { t.step(0.1, { throttle: 1 }); s += 0.1; } assert.ok(s > 150 && s < 400, '0-600 ' + s);
+ for (let i = 0; i < 80; i++) t.step(0.1, { throttle: 1 }); assert.equal(t.fault(), 'overspeed');
+ const c = new B.Train(); c.v = 560 / B.MPH; for (let i = 0; i < 6000; i++) c.step(0.1, { throttle: 0.42 }); assert.ok(c.mph > 560 && c.mph < 600 && c.heat < 90 && !c.fault(), 'cruise ' + c.mph + ' ' + c.heat);
+ const h = new B.Train(); h.v = 590 / B.MPH; let k = 0; for (; k < 3000 && !h.fault(); k++) h.step(0.1, { throttle: 1 }); assert.ok(['heat', 'overspeed'].includes(h.fault()));
+ const w = new B.Train(); w.v = 400 / B.MPH; const v0 = w.mph, h0 = w.heat; w.wrongAnswer(); assert.ok(w.mph > v0 + 30 && w.heat > h0 && w.floor > 0); w.rightAnswer(); assert.equal(w.floor, 0);
+ const e = new B.Train(); e.v = 600 / B.MPH; while (e.v > 0.1) e.step(0.1, { emergency: true }); assert.ok(e.odo / 1609 > 3 && e.odo / 1609 < 8, 'emergency stop ' + e.odo);
+ assert.ok(e.pipe < 0.5, 'emergency dumps the brake pipe'); assert.ok(B.adhesionMu(0) > B.adhesionMu(268));
+ assert.equal(B.cowOutcome(90, false), 'safe'); assert.equal(B.cowOutcome(250, true), 'scared'); assert.equal(B.cowOutcome(250, false), 'hit'); assert.equal(B.cowOutcome(450, true), 'hit');
+ assert.ok(B.brakingDistance(268, 125) > 10000 && B.brakingDistance(100, 120) === 0);
+ // trivia: both categories, four distinct choices, the clock picks the same question for everyone
+ assert.ok(B.QUESTIONS.length >= 60); for (const cat of ['kc', 'black']) assert.ok(B.QUESTIONS.filter((q) => q[0] === cat).length >= 30);
+ for (const q of B.QUESTIONS) { assert.equal(q[2].length, 4); assert.equal(new Set(q[2]).size, 4, q[1]); assert.ok(q[3] >= 0 && q[3] < 4 && q[4]); }
+ assert.equal(B.questionFor(B.quizSlot(1_800_000_000_000)), B.questionFor(B.quizSlot(1_800_000_000_000 + 1000)));
+ const sh = B.shuffled(B.QUESTIONS[0], () => 0.3); assert.equal(sh.choices[sh.answer], B.QUESTIONS[0][2][B.QUESTIONS[0][3]]);
+ // the hub: a train room, quiz results go to riders on the train only
+ const {TruthAveHub} = await import('./src/truth-ave-hub.ts');
+ const sock = (att) => ({att, sent: [], send(d) { this.sent.push(JSON.parse(d)); }, serializeAttachment(v) { this.att = structuredClone(v); }, deserializeAttachment() { return this.att; }});
+ const base = {lastPos: 0, lastEv: 0, lastRescue: 0, lastBid: 0, hub: 'truth', role: 'runner', rid: '', y: 1.75, yaw: 0, s: 0, k: 0, b: false, char: 'marcus', x: 0, z: 0};
+ const a = sock({...base, id: 'aaaa', name: 'Qriket', city: 'train'}), b = sock({...base, id: 'bbbb', name: 'Rider', city: 'train'}), kc = sock({...base, id: 'cccc', name: 'KC', city: 'kc'});
+ const hub = new TruthAveHub({acceptWebSocket() {}, getWebSockets: (tag) => (tag === 'truth' ? [a, b, kc] : [])});
+ await hub.message(a, JSON.stringify({t: 'quiz', slot: 99, ok: true})); assert.deepEqual([b.sent.at(-1).t, b.sent.at(-1).ok, b.sent.at(-1).score], ['quiz', true, 1]); assert.equal(kc.sent.length, 0);
+ await hub.message(a, JSON.stringify({t: 'quiz', slot: 100, ok: true})); assert.equal(b.sent.length, 1, 'rate limited');
+ await hub.message(kc, JSON.stringify({t: 'quiz', slot: 1, ok: true})); assert.equal(a.sent.length, 0, 'only from the train');
+ // the page
+ const html = fs.readFileSync('axiom0-casino/floor/bullet-train.html', 'utf8'); assert.doesNotMatch(html, /<style|style="/); assert.match(html, /SHOW-ME BULLET/);
+ const site = fs.readFileSync('src/site-assets.ts', 'utf8'); for (const r of ['/train', '/bullet-train']) assert.ok(site.includes(`'${r}':'/casino-floor/bullet-train.html'`), r); assert.match(site, /bullet-train\.html'\)return ESTATES/);
+ const build = fs.readFileSync('deploy/build-casino.mjs', 'utf8'); for (const f of ['bullet-train.html', 'bullet-train.js', 'bullet-train.css', 'bullet-train-core.js', 'bullet-cab.js']) assert.ok(build.includes(`'${f}'`), f);
+ assert.match(fs.readFileSync('axiom0-casino/floor/index.html', 'utf8'), /wc-train" href="\/train"/); assert.ok(fs.readFileSync('axiom0-casino/floor/manual.html', 'utf8').includes('id="bullet-train"'));
 });

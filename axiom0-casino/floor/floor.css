@@ -1228,3 +1228,5 @@ body[data-room="tv"][data-view="room"] .tv-guide {
 .wc-diesel small { color: #f5b942; }
 .wc-river { border-color: rgba(94,234,212,.75); background: radial-gradient(120% 120% at 100% 0%, rgba(110,80,40,.5), #0b1a22 60%); }
 .wc-river small { color: #5eead4; }
+.wc-train { border-color: rgba(125,211,252,.8); background: radial-gradient(120% 120% at 100% 0%, rgba(30,64,120,.55), #0b1a22 60%); }
+.wc-train small { color: #7dd3fc; }

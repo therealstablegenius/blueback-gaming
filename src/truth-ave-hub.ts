@@ -19,7 +19,7 @@ const CHARACTERS = ['marcus', 'elena', 'devon', 'tasha'];
 const EVENTS = ['task', 'awake', 'claimed', 'escaped', 'free', 'sentinel', 'jammed'];
 const GRID_M = 3000;
 // One live grid per city (same Soul-Ledger): runners only see, rescue and get hunted by runners in their own city.
-export const TRUTH_CITIES = ['kc', 'stl', 'como', 'jc', 'sky'];
+export const TRUTH_CITIES = ['kc', 'stl', 'como', 'jc', 'sky', 'train'];
 // 'sky' = Blueback Estates: the Missouri flight map and every estate, where players walk their land and fly jets.
 const SKY_M = 450000, SKY_ALT = 6000;
 export const CHAT_GAP_MS = 1200;
@@ -34,7 +34,7 @@ const SCHEMA = [
  'CREATE TABLE IF NOT EXISTS truth_refund(id INTEGER PRIMARY KEY AUTOINCREMENT,rid TEXT NOT NULL,amount INTEGER NOT NULL,note TEXT NOT NULL,created INTEGER NOT NULL)',
 ];
 
-type Runner = {lastChat?: number; voice?: boolean; rtcT?: number; rtcN?: number; lastPing?: number; lastPtt?: number; hub: 'truth'; city?: string; id: string; rid: string; name: string; char: string; role: 'runner' | 'howard'; x: number; y: number; z: number; yaw: number; s: number; k: number; b: boolean; lastPos: number; lastEv: number; lastRescue: number; lastBid: number};
+type Runner = {lastQuiz?: number; qs?: number; lastChat?: number; voice?: boolean; rtcT?: number; rtcN?: number; lastPing?: number; lastPtt?: number; hub: 'truth'; city?: string; id: string; rid: string; name: string; char: string; role: 'runner' | 'howard'; x: number; y: number; z: number; yaw: number; s: number; k: number; b: boolean; lastPos: number; lastEv: number; lastRescue: number; lastBid: number};
 type Sock = WebSocket & {serializeAttachment(v: any): void; deserializeAttachment(): any};
 type State = {acceptWebSocket(ws: WebSocket, tags?: string[]): void; getWebSockets(tag?: string): WebSocket[]};
 type Store = {exec: (sql: string, ...a: any[]) => any[]};
@@ -220,6 +220,11 @@ export class TruthAveHub {
    save();
    const to = this.sockFor((o) => o.id === m.to && o.voice === true && cityOf(o) === cityOf(r));
    if (to) this.send(to, {t: 'rtc', from: r.id, d: m.d});
+  } else if (m.t === 'quiz') {
+   // Show-Me Bullet trivia: riders on the train answer the clock's question; everyone aboard sees who got it.
+   if (cityOf(r) !== 'train' || !Number.isInteger(m.slot) || m.slot < 0 || now - (r.lastQuiz || 0) < 2000) return;
+   r.lastQuiz = now; r.qs = (r.qs || 0) + (m.ok === true ? 1 : 0); save();
+   this.broadcast(s, {t: 'quiz', id: r.id, name: r.name, slot: m.slot, ok: m.ok === true, score: r.qs});
   } else if (m.t === 'ev') {
    if (!EVENTS.includes(m.e) || now - r.lastEv < 1500) return;
    const n = typeof m.n === 'number' && Number.isInteger(m.n) && m.n >= 0 && m.n <= 9 ? m.n : 0;

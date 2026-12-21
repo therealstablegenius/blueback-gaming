@@ -85,7 +85,7 @@ const rippleTex = (() => {
   water.receiveShadow = true; scene.add(water);
 }
 // the floodplain: farm fields that follow you, sandy banks, cottonwoods, limestone bluffs, wing dikes
-const farmTex = canvasTex(1024, 1024, (x, w, h) => { const C = ['#6f8f3a', '#8a7a3a', '#5d7a32', '#9a8a5a', '#4e6b2a', '#7f9a46']; for (let i = 0; i < 40; i++) { x.fillStyle = C[i % C.length]; x.fillRect(Math.random() * w, Math.random() * h, 120 + Math.random() * 260, 120 + Math.random() * 260); } for (let i = 0; i < 20000; i++) { x.fillStyle = `rgba(0,0,0,${Math.random() * 0.08})`; x.fillRect(Math.random() * w, Math.random() * h, 2, 2); } }, [24, 24]);
+const farmTex = canvasTex(1024, 1024, (x, w, h) => { const C = ['#6f8f3a', '#8a7a3a', '#5d7a32', '#9a8a5a', '#4e6b2a', '#7f9a46']; x.fillStyle = '#6a8538'; x.fillRect(0, 0, w, h); for (let i = 0; i < 40; i++) { x.fillStyle = C[i % C.length]; x.fillRect(Math.random() * w, Math.random() * h, 120 + Math.random() * 260, 120 + Math.random() * 260); } for (let i = 0; i < 20000; i++) { x.fillStyle = `rgba(0,0,0,${Math.random() * 0.08})`; x.fillRect(Math.random() * w, Math.random() * h, 2, 2); } }, [24, 24]);
 const ground = new THREE.Mesh(new THREE.PlaneGeometry(40000, 40000), new THREE.MeshStandardMaterial({ map: farmTex, roughness: 1 })); ground.rotation.x = -Math.PI / 2; ground.position.y = -0.4; ground.receiveShadow = true; scene.add(ground);
 const sandM = new THREE.MeshStandardMaterial({ color: 0xbfa77a, roughness: 1 }), rockM = new THREE.MeshStandardMaterial({ color: 0x8a8578, roughness: 0.95 }); pbr(rockM, 'limestone', [2, 2], { metalness: 0, tint: 0x9a9484 });
 const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), V3 = (x, y, z) => new THREE.Vector3(x, y, z);
