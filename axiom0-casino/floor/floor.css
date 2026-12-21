@@ -1168,3 +1168,49 @@ body[data-room="tv"][data-view="room"] .tv-guide {
 .hallway .corridor.entering .hall-stage { transition: filter .6s ease; filter: brightness(.35) blur(2px); }
 .hallway .corridor .fp-door.entering { z-index: 9; transform-origin: 50% 50% !important; transition: transform .65s cubic-bezier(.6,0,.3,1), filter .65s; transform: translate(0,0) rotateY(0deg) scale(3.2) !important; filter: brightness(1.8) saturate(1.2); }
 .hallway .corridor .fp-door.entering::after { background: radial-gradient(circle at 50% 55%, rgba(255,240,200,.95), rgba(255,215,140,.4) 35%, transparent 70%); transition: background .3s; }
+
+/* ===== Hallway arrangement v3: three zones instead of ten doors in a pile =====
+   Left wall (games): TV Lounge · Casino Floor · Pinnacle Chess
+   Center (the open world): TRUTH AVE, with the other Missouri cities as brass plaques beneath it
+   Right wall (road & music): Blueback Royale · ELI Studio · I-70 */
+.hallway .corridor .door-tv     { left: 1.5%; bottom: 7%;  width: 16%; height: 66%; }
+.hallway .corridor .door-floor  { left: 20.5%; bottom: 21%; width: 11%; height: 45%; }
+.hallway .corridor .door-chess  { left: 33.5%; bottom: 29%; width: 7.5%; height: 33%; transform-origin: left center;
+  transform: translate(calc(var(--look-x) * -28px), calc(var(--look-y) * -10px)) rotateY(20deg) scale(calc(.92 + var(--hall-progress) * .5));
+  box-shadow: inset 0 0 0 2px #f5b942, inset 0 0 0 6px rgba(10,6,4,.85), inset 0 -80px 60px -20px rgba(0,0,0,.85), 0 0 26px rgba(245,185,66,.45), 0 18px 30px rgba(0,0,0,.6); }
+.hallway .corridor .door-truthave { left: 42.5%; bottom: 33%; width: 15%; height: 40%; }
+.hallway .corridor .door-studio { right: 20.5%; bottom: 21%; width: 11%; height: 45%; }
+.hallway .corridor .door-royale { right: 1.5%; bottom: 7%; width: 16%; height: 66%; }
+.hallway .corridor .door-i70 { --room: url('hall/BBH-066.webp'); left: auto; right: 33.5%; bottom: 29%; width: 7.5%; height: 33%; transform-origin: right center;
+  transform: translate(calc(var(--look-x) * -28px), calc(var(--look-y) * -10px)) rotateY(-20deg) scale(calc(.92 + var(--hall-progress) * .5));
+  box-shadow: inset 0 0 0 2px #3b82f6, inset 0 0 0 6px rgba(6,10,24,.85), inset 0 -80px 60px -20px rgba(0,0,0,.85), 0 0 26px rgba(59,130,246,.55), 0 18px 30px rgba(0,0,0,.6); }
+/* the far doors get a smaller, readable sign instead of clipped big type */
+.hallway .corridor .door-chess .door-sign, .hallway .corridor .door-i70 .door-sign { font-size: clamp(9px, 1vw, 15px); letter-spacing: .03em; }
+.hallway .corridor .door-chess .door-note, .hallway .corridor .door-i70 .door-note { display: block; font-size: clamp(8px, .7vw, 11px); }
+.i70-shield { position: relative; display: grid; place-items: center; width: clamp(22px, 2.4vw, 34px); aspect-ratio: 1; margin-bottom: 2px;
+  font: 900 clamp(10px, 1vw, 14px)/1 system-ui, sans-serif; color: #fff; background: #1d4ed8; border-top: 4px solid #c81e1e;
+  clip-path: path('M0 0 H34 V20 Q34 30 17 34 Q0 30 0 20 Z'); border-radius: 2px; }
+/* Missouri city plaques under the Truth Ave door: one row, same height, nothing clipped */
+.hallway .corridor .city-plaque { --room: none; bottom: 21%; height: 9.5%; width: 9.2%; border-radius: 6px; justify-content: center; padding: 0 4px; gap: 1px;
+  background: linear-gradient(180deg, #2a1a0c, #120a06); transform: translate(calc(var(--look-x) * -22px), calc(var(--look-y) * -8px)) !important;
+  box-shadow: inset 0 0 0 1.5px var(--hall-metal), inset 0 0 0 4px rgba(10,6,4,.85), 0 0 18px rgba(0,0,0,.6), 0 0 14px color-mix(in srgb, var(--plaque, #f5b942) 45%, transparent); }
+.hallway .corridor .city-plaque::after { background: linear-gradient(180deg, rgba(255,230,170,.18), transparent 55%); }
+.hallway .corridor .city-plaque .door-sign { font-size: clamp(8px, .74vw, 12px) !important; letter-spacing: .03em; color: #fff1d0; white-space: nowrap; }
+.hallway .corridor .city-plaque .door-note { display: block !important; font-size: clamp(7px, .62vw, 10px); color: color-mix(in srgb, var(--plaque, #f5b942) 70%, #fff); }
+.hallway .corridor .door-stl  { --plaque: #38bdf8; left: 36.4%; right: auto; transform-origin: center; }
+.hallway .corridor .door-como { --plaque: #facc15; left: 45.4%; right: auto; transform-origin: center; }
+.hallway .corridor .door-jc   { --plaque: #cbd5e1; left: 54.4%; right: auto; width: 9.2%; transform-origin: center; }
+@media (max-width: 760px) {
+  .hallway .corridor .door-tv, .hallway .corridor .door-royale { width: 23%; height: 48%; bottom: 8%; }
+  .hallway .corridor .door-tv { left: 1%; } .hallway .corridor .door-royale { right: 1%; }
+  .hallway .corridor .door-floor, .hallway .corridor .door-studio { width: 17%; height: 31%; bottom: 30%; }
+  .hallway .corridor .door-floor { left: 24%; } .hallway .corridor .door-studio { right: 24%; }
+  .hallway .corridor .door-chess, .hallway .corridor .door-i70 { width: 21%; height: 15%; bottom: 66%; }
+  .hallway .corridor .door-chess { left: 4%; } .hallway .corridor .door-i70 { right: 4%; left: auto; }
+  .hallway .corridor .door-truthave { left: 41%; width: 18%; height: 28%; bottom: 36%; }
+  .hallway .corridor .city-plaque { bottom: 22%; width: 18%; height: 11%; }
+  .hallway .corridor .door-stl { left: 41%; bottom: 23.5%; height: 11%; width: 18%; }
+  .hallway .corridor .door-como, .hallway .corridor .door-jc { bottom: 9%; height: 11%; width: 22%; }
+  .hallway .corridor .door-como { left: 26%; } .hallway .corridor .door-jc { left: 52%; }
+  .hallway .corridor .door-chess .door-note, .hallway .corridor .door-i70 .door-note { display: none; }
+}

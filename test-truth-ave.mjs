@@ -458,7 +458,7 @@ test('Missouri cities: KC unchanged; St. Louis, Columbia and Jefferson City prof
  assert.equal(siteRedirect('/truth-ave', '?osm=0'), '/casino-floor/truth-ave.html?osm=0');
  const hub = fs.readFileSync('src/truth-ave-hub.ts', 'utf8'); assert.match(hub, /TRUTH_CITIES = \['kc', 'stl', 'como', 'jc'\]/); assert.match(hub, /cityOf\(s\.deserializeAttachment\(\)\) === city/);
  const floor = fs.readFileSync('axiom0-casino/floor/index.html', 'utf8');
- for (const c of ['door-chess" href="#/chess"', 'door-stl" href="/st-louis"', 'door-como" href="/columbia"', 'door-jc" href="/jefferson-city"']) assert.ok(floor.includes(c), c);
+ for (const c of ['door-chess" href="#/chess"', 'door-stl city-plaque" href="/st-louis"', 'door-como city-plaque" href="/columbia"', 'door-jc city-plaque" href="/jefferson-city"']) assert.ok(floor.includes(c), c);
  assert.match(fs.readFileSync('axiom0-casino/floor/opening.js', 'utf8'), /h === 'chess'.*jump: 'chess'/);
  const set = fs.readFileSync('axiom0-casino/floor/stl-landmarks.js', 'utf8');
  for (const k of ['GATEWAY_ARCH', 'MISSISSIPPI_RIVER', 'EADS BRIDGE', 'THE_COLUMNS', 'MO_CAPITOL', 'THE_WALLS', "SOLDIERS' MEMORIAL", 'MISSOURI_RIVER']) assert.ok(set.includes(k), k);
@@ -489,4 +489,13 @@ test('Truth Ave street bikes and fists: parked bikes steal on V, punches drop pe
  assert.match(ta, /state\.fireEdge && !armory\.equippedWeapon && !driving\) punch\(\)/, 'fire with empty hands throws a punch');
  assert.match(ta, /traffic\.knockDown\(p, fx, fz\)/); assert.match(ta, /ASSAULT ON A KC STREET/);
  assert.match(fs.readFileSync('axiom0-casino/floor/truth-ave-traffic.js', 'utf8'), /knockDown\(p, fx, fz\)/);
+});
+test('hallway v3: three zones, chess on the games wall, Missouri cities as plaques under Truth Ave', async () => {
+ const fs = await import('node:fs');
+ const html = fs.readFileSync('axiom0-casino/floor/index.html', 'utf8');
+ const order = ['door-tv', 'door-floor', 'door-chess', 'door-truthave', 'door-stl', 'door-como', 'door-jc', 'door-i70', 'door-studio', 'door-royale'].map((d) => html.indexOf(`fp-door ${d}`));
+ assert.ok(order.every((i, k) => i > 0 && (k === 0 || i > order[k - 1])), 'doors in walking order');
+ for (const c of ['door-stl', 'door-como', 'door-jc']) assert.match(html, new RegExp(`fp-door ${c} city-plaque`));
+ assert.ok(html.includes('class="fp-door door-chess" href="#/chess"'));
+ const css = fs.readFileSync('axiom0-casino/floor/floor.css', 'utf8'); assert.match(css, /Hallway arrangement v3/);
 });
