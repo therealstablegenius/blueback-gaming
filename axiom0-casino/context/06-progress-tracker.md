@@ -285,6 +285,7 @@ Unit 03 per Howard's spec; it stays a recorded guardrail in
 - The nine London stages, their order, tasks, rewards and lessons are unchanged. One optional nightmare sits on the way to each stage (violet light + map dot). Rules `london-nightmare-core.js` (runs in Node), drawing and HUD `london-nightmare.js`. Loaded only when `CITY.werewolf`.
 - Wolf form from the prototypes: Lunar Rage bar, F to turn, claws, G to howl, half damage. In London the decoy moved from F to comma. Prototype physics not ported: the live core (Q64.64, 240 Hz, hash-chained) already covers it, and prototypes 2 and 3 can't jump (thrust lasts one frame, about 3 mm).
 - From the Hyper-GNC prototype: lions, ravens and the Beast lead a running player (35% intercept); creatures get up to 15% quicker as nightmares are survived.
+- Wolf numbers now follow Howard's Unified Master (howl 16 m, claws 65, reach 5.2 m, claw kills heal 12). Its Web Worker physics and red fog not ported.
 - From the Hyper-Shell prototype: nightmare shaders compile before play, and the new HUD bars use transforms.
 - `bb-music.js` OVERSEAS: ten artists, one song each in turn; places `ldn`, `dxb`, `tour`, `overseas`. Fixed: `makeCity` dropped a city's own `radio`, which would have left London on the KC list.
 - Named changes from the script, to stay clear of other people's marks: "Mind-Flayer" → Mind-Eater, the Chiefs collar → a red and gold collar, "Slaughterhouse-Five Blood Moon" → The Beast in the Diner; R'lyehian → "a drowned language".

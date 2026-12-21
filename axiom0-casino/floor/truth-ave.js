@@ -740,7 +740,7 @@ function howl() {
   const L = LDN.LYCAN; audio.playTone(140, 0.5, 'sawtooth', 0.2); audio.playTone(420, 0.8, 'triangle', 0.18, 0.4); audio.caption('BLOOD MOON HOWL', 2000);
   const push = (o) => { const dx = o.x - core.x, dz = o.z - core.z, d = Math.hypot(dx, dz) || 1; o.x += dx / d * L.howlPush; o.z += dz / d * L.howlPush; };
   const near = (o) => Math.hypot(o.x - core.x, o.z - core.z) < L.howlR;
-  if (combat) combat.crew.forEach((c, i) => { if (c.down || !near(c)) return; combat.stun(i, 1.9, true); const spec = combat.damage(i, L.howlDmg, { x: c.x, y: c.h * 0.6, z: c.z }); if (spec) { state.health = Math.min(100, state.health + 14); onCrewDown(spec, false, 'HOWL'); } });
+  if (combat) combat.crew.forEach((c, i) => { if (c.down || !near(c)) return; combat.stun(i, 1.9, true); const spec = combat.damage(i, L.howlDmg, { x: c.x, y: c.h * 0.6, z: c.z }); if (spec) { state.health = Math.min(100, state.health + L.howlHeal); onCrewDown(spec, false, 'HOWL'); } });
   for (const q of sentinels) if (near(q)) q.stun = Math.max(q.stun, 3);
   if (howard.active && near(howard)) howard.stun = Math.max(howard.stun, 1.9);
   if (nightmare.run.active) for (const f of nightmare.run.active.foes) if (f.alive && f.kind !== 'beast' && near(f)) push(f);
@@ -797,6 +797,7 @@ function killfeed(html, head) {
   while ($('killfeed').children.length > 5) $('killfeed').firstChild.remove();
 }
 function onCrewDown(spec, head, how = '') {
+  if (how === 'FISTS' && nightmare && nightmare.lycan.on) { how = 'CLAWS'; state.health = Math.min(100, state.health + LDN.LYCAN.killHeal); }
   const pay = Math.round(bounty(spec) * diff(settings).pay); save.afk += pay; state.earned += pay; combatStats.kills++; persist();
   killfeed([['ELIMINATED ', false], [spec.name, true], [`${head ? ' · HEADSHOT' : ''}${how ? ' · ' + how : ''} `, false], [`+${pay} AFK`, true]], head);
 }

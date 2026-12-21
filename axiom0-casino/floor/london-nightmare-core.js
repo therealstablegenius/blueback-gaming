@@ -232,10 +232,10 @@ export class NightmareRun {
 }
 
 /**
- * The werewolf itself — from Howard's KC Lycan prototypes (Dec 2026), numbers from the second one: rage starts at 25, fills
- * slowly, a claw hit is worth 12, shifting needs 30, the wolf burns 6 a second, a howl costs 25 and reaches 15 m.
+ * The werewolf itself — from Howard's KC Lycan prototypes (Dec 2026), numbers from the Unified Master: rage starts at 25, fills
+ * slowly, a claw hit is worth 14, shifting needs 30, the wolf burns 6.5 a second, a howl costs 25 and reaches 16 m.
  */
-export const LYCAN = Object.freeze({ start: 25, need: 30, fill: 2, burn: 6, hit: 12, stage: 18, howlCost: 25, howlR: 15, howlPush: 10, howlDmg: 40, reach: 4.8, damage: 60, speed: 1.3, jump: 1.35, soak: 0.46, fov: 12 });
+export const LYCAN = Object.freeze({ start: 25, need: 30, fill: 2.2, burn: 6.5, hit: 14, stage: 20, howlCost: 25, howlR: 16, howlPush: 12, howlDmg: 45, howlHeal: 15, killHeal: 12, reach: 5.2, damage: 65, speed: 1.3, jump: 1.35, soak: 0.5, fov: 12 });
 export class LycanForm {
   constructor() { this.reset(); }
   reset() { this.rage = LYCAN.start; this.on = false; this.howlCd = 0; }
