@@ -456,7 +456,7 @@ test('Missouri cities: KC unchanged; St. Louis, Columbia and Jefferson City prof
  const { siteRedirect } = await import('./src/site-assets.ts');
  assert.equal(siteRedirect('/st-louis', '?osm=0'), '/casino-floor/truth-ave.html?city=stl&osm=0');
  assert.equal(siteRedirect('/truth-ave', '?osm=0'), '/casino-floor/truth-ave.html?osm=0');
- const hub = fs.readFileSync('src/truth-ave-hub.ts', 'utf8'); assert.match(hub, /TRUTH_CITIES = \['kc', 'stl', 'como', 'jc', 'sky', 'train', 'heist'\]/); assert.match(hub, /cityOf\(s\.deserializeAttachment\(\)\) === city/);
+ const hub = fs.readFileSync('src/truth-ave-hub.ts', 'utf8'); assert.match(hub, /TRUTH_CITIES = \['kc', 'stl', 'como', 'jc', 'sky', 'train', 'heist', 'prospect'\]/); assert.match(hub, /cityOf\(s\.deserializeAttachment\(\)\) === city/);
  const floor = fs.readFileSync('axiom0-casino/floor/index.html', 'utf8');
  for (const c of ['door-chess" href="#/chess"', 'door-stl city-plaque" href="/st-louis"', 'door-como city-plaque" href="/columbia"', 'door-jc city-plaque" href="/jefferson-city"']) assert.ok(floor.includes(c), c);
  assert.match(fs.readFileSync('axiom0-casino/floor/opening.js', 'utf8'), /h === 'chess'.*jump: 'chess'/);
@@ -1028,7 +1028,7 @@ test('Blueback Heist: prep jobs from the other games, what they buy, the door ha
  // the hook writes the job into the shared save
  const store = new Map(); globalThis.localStorage = { getItem: (k) => store.get(k) ?? null, setItem: (k, v) => store.set(k, String(v)) };
  store.set('bb-truth-ave-v1', JSON.stringify({ afk: 100, heist: H.newHeist() }));
- const { heistJob } = await floor('heist-hook.js'); assert.match(heistJob('captain'), /THE CAPTAIN job done \(1\/5\)/); assert.equal(heistJob('captain'), '');
+ await floor('prospect-core.js'); const { heistJob } = await floor('heist-hook.js'); assert.match(heistJob('captain'), /THE CAPTAIN job done \(1\/5\)/); assert.doesNotMatch(heistJob('captain'), /HEIST/);
  assert.ok(JSON.parse(store.get('bb-truth-ave-v1')).heist.jobs.captain); delete globalThis.localStorage;
  // the games call the hook
  for (const [f, id] of [['i70.js', 'driver'], ['estates.js', 'pilot'], ['riverboat.js', 'captain'], ['ozark-dive.js', 'diver'], ['bullet-train.js', 'courier']]) assert.ok(fs.readFileSync(`axiom0-casino/floor/${f}`, 'utf8').includes(`heistJob('${id}')`), f);
@@ -1083,4 +1083,46 @@ test('Inside the house: four floors, the switchback stairs both ways, the walls,
  // wired into the estates and shipped
  const es = fs.readFileSync('axiom0-casino/floor/estates.js', 'utf8'); assert.match(es, /kind: 'house', label: 'Go inside the house'/); assert.match(es, /youtube-nocookie\.com\/embed/);
  assert.ok(fs.readFileSync('deploy/build-casino.mjs', 'utf8').includes("'estate-house.js'")); assert.ok(fs.readFileSync('axiom0-casino/floor/manual.html', 'utf8').includes('id="house"'));
+});
+
+test('PROSPECT: the garage, ranks, street jobs in the Truth Ave streets, world jobs from every game, the warehouse, crews on the hub, the page', async () => {
+ const fs = await import('node:fs');
+ const P = await floor('prospect-core.js');
+ assert.deepEqual(P.CARS.slice(0, 3).map((c) => c.id), ['transam', '280zx', 'escalade']); assert.equal(P.CARS.filter((c) => c.kind === 'van').length, 2);
+ assert.equal(P.rankOf(0).name, 'PROSPECT'); assert.equal(P.rankOf(950).name, 'ASSOCIATE'); assert.equal(P.rankOf(99999).name, 'BOSS'); assert.equal(P.rankOf(250).toNext, 50);
+ // every street stop is inside the Truth Ave Kansas City streets
+ const CITY = (await floor('truth-ave-city.js')).CITIES.kc, [la0, lo0, la1, lo1] = CITY.offline;
+ for (const j of P.STREET_JOBS) for (const s of j.steps) if (s.type === 'reach') assert.ok(s.lat >= la0 - 0.002 && s.lat <= la1 + 0.002 && s.lon >= lo0 - 0.002 && s.lon <= lo1 + 0.002, `${j.id} ${s.label}`);
+ // a street job: start it, finish it, get paid and ranked; locked jobs stay locked
+ const save = { afk: 100 }; assert.equal(P.startStreetJob(save, 'kingpin', 'transam'), null, 'rank first');
+ assert.ok(P.startStreetJob(save, 'drop', 'escalade')); assert.equal(P.pendingStreetJob(save).car, 'escalade');
+ const r = P.finishStreetJob(save, true); assert.equal(r.pay, 150); assert.equal(save.afk, 250); assert.equal(save.prospect.rep, 60); assert.equal(P.pendingStreetJob(save), null);
+ P.startStreetJob(save, 'collect', 'van1'); assert.equal(P.finishStreetJob(save, false).pay, 0); assert.equal(save.afk, 250);
+ save.prospect.mission = { id: 'drop', car: 'transam', step: 0, started: 0 }; assert.equal(P.pendingStreetJob(save, 4_000_000), null, 'stale jobs expire');
+ // world jobs: every other game reports in through the same hook
+ const w = P.creditWorldJob(save, 'captain'); assert.equal(w.rep, 150); assert.equal(P.creditWorldJob(save, 'nope'), null);
+ for (const id of ['driver', 'pilot', 'captain', 'diver', 'courier', 'heist']) assert.ok(P.WORLD_JOBS.some((j) => j.id === id), id);
+ assert.match(fs.readFileSync('axiom0-casino/floor/heist.js', 'utf8'), /heistJob\('heist'\)/); assert.match(fs.readFileSync('axiom0-casino/floor/heist-hook.js', 'utf8'), /creditWorldJob/);
+ // the warehouse: walls, cars, rooms
+ assert.ok(P.walkable(P.WAREHOUSE.spawn.x, P.WAREHOUSE.spawn.z)); assert.ok(!P.walkable(-27, -12), 'a car is parked there'); assert.ok(!P.walkable(12, -12), 'the studio wall'); assert.ok(P.walkable(12, -7), 'the studio door');
+ assert.equal(P.roomAt(-20, 0).id, 'garage'); assert.equal(P.roomAt(20, -9).id, 'studio');
+ // Truth Ave runs the street job
+ const ta = fs.readFileSync('axiom0-casino/floor/truth-ave.js', 'utf8'); assert.match(ta, /new ProspectMission\(/); assert.match(ta, /CITY\.id === 'kc'/);
+ // the hub: a crew warehouse, calls to the crew, nothing leaks to other crews
+ const {TruthAveHub} = await import('./src/truth-ave-hub.ts');
+ const sock = (att) => ({att, sent: [], send(d) { this.sent.push(JSON.parse(d)); }, serializeAttachment(v) { this.att = structuredClone(v); }, deserializeAttachment() { return this.att; }});
+ const base = {lastPos: 0, lastEv: 0, lastRescue: 0, lastBid: 0, hub: 'truth', role: 'runner', rid: '', y: 1.75, yaw: 0, s: 0, k: 0, b: false, char: 'marcus', x: 0, z: 0, city: 'prospect'};
+ const a = sock({...base, id: 'aaaa', name: 'Qriket'}), b = sock({...base, id: 'bbbb', name: 'Bertha'}), h = sock({...base, id: 'hhhh', name: 'HeistCrew', city: 'heist'});
+ const hub = new TruthAveHub({acceptWebSocket() {}, getWebSockets: (tag) => (tag === 'truth' ? [a, b, h] : [])});
+ for (const [s, n] of [[a, 'Qriket'], [b, 'Bertha']]) await hub.message(s, JSON.stringify({t: 'hello', name: n, crew: 'PRSP'}));
+ await hub.message(h, JSON.stringify({t: 'hello', name: 'HeistCrew', crew: 'PRSP'}));
+ assert.ok(!h.sent.find((m) => m.t === 'crew-roster').members.length, 'a heist crew with the same code is another room');
+ await hub.message(a, JSON.stringify({t: 'crew-mission', job: 'getaway'})); assert.deepEqual([b.sent.at(-1).t, b.sent.at(-1).job], ['crew-mission', 'getaway']); assert.ok(!h.sent.some((m) => m.t === 'crew-mission'));
+ await hub.message(a, JSON.stringify({t: 'crew-say', text: 'roll out'})); assert.equal(b.sent.at(-1).text, 'roll out');
+ await hub.message(a, JSON.stringify({t: 'pos', x: 3, y: 1.75, z: 4, yaw: 0, s: 0, k: 0, b: false})); assert.equal(b.sent.at(-1).t, 'pos'); assert.ok(!h.sent.some((m) => m.t === 'pos'));
+ // the page
+ const html = fs.readFileSync('axiom0-casino/floor/prospect.html', 'utf8'); assert.doesNotMatch(html, /<style|style="/); assert.match(html, /PROSPECT/);
+ const site = fs.readFileSync('src/site-assets.ts', 'utf8'); assert.ok(site.includes("'/prospect':'/casino-floor/prospect.html'")); assert.match(site, /prospect\.html'\)return FLOOR/);
+ const build = fs.readFileSync('deploy/build-casino.mjs', 'utf8'); for (const f of ['prospect.html', 'prospect.js', 'prospect.css', 'prospect-core.js', 'prospect-mission.js', 'prospect-mission.css']) assert.ok(build.includes(`'${f}'`), f);
+ assert.match(fs.readFileSync('axiom0-casino/floor/index.html', 'utf8'), /wc-prospect" href="\/prospect"/); assert.ok(fs.readFileSync('axiom0-casino/floor/manual.html', 'utf8').includes('id="prospect"'));
 });

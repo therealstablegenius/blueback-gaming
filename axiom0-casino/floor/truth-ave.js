@@ -47,6 +47,7 @@ import { createCopilot } from './ez-copilot.js';
 import { ARTISTS, pickFor } from './bb-music.js';
 import { GATEWAYS, CITY_ORDER, tripMiles, leaveCity, takeArrival } from './truth-ave-travel.js';
 import { ESTATE } from './estates-data.js';
+import { ProspectMission } from './prospect-mission.js';
 
 const $ = (id) => document.getElementById(id);
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1759,6 +1760,7 @@ function tuneResolution(frameMs) {
   else if (DRS.ema < target * 0.82 && r < DRS.max) { r = Math.min(DRS.max, r + 0.05); DRS.cool = 2.5; }
   if (r !== DRS.ratio) { DRS.ratio = r; renderer.setPixelRatio(r); if (composer) { composer.setPixelRatio?.(r); composer.setSize(window.innerWidth, window.innerHeight); } }
 }
+let prospectJob = null;
 function animate() {
   requestAnimationFrame(animate);
   const raw = clock.getDelta(), dt = Math.min(raw, 0.05), t = clock.elapsedTime;
@@ -1767,6 +1769,11 @@ function animate() {
   if (state.phase === 'replay' && clipPlayer) { clipPlayer.step(dt); return; }
   podMeshes.forEach((m, i) => { m.rotation.y += dt * (i === 8 ? 3.5 : 1.5); });
   if (transit && !(state.phase === 'running' && state.paused)) transit.update(dt);
+  // PROSPECT: a street job from the warehouse on Prospect Ave (Kansas City only)
+  if (CITY.id === 'kc' && state.phase === 'running' && core && state.mode !== 'howard') {
+    if (prospectJob === null) prospectJob = new ProspectMission({ scene, atlas, save, persist, toast, caption: (text, ms) => audio.caption(text, ms), police: () => police });
+    if (prospectJob.active && !state.paused) { const d = vehicles && vehicles.driving; prospectJob.update(dt, d ? { x: d.x, z: d.z } : { x: core.x, z: core.z }); }
+  }
   if (traffic && !(state.phase === 'running' && state.paused)) {
     const live = state.phase === 'running' && core;
     const px = live ? core.x : camera.position.x, pz = live ? core.z : camera.position.z;

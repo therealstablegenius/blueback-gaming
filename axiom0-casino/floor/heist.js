@@ -17,6 +17,7 @@ import { RAID_WEAPONS } from './estate-raid.js';
 import { pickWeapon, takeHit, rayCylinder, FIGHTER_HP } from './estate-raid-core.js';
 import { createCopilot } from './ez-copilot.js';
 import { createJukebox } from './bb-music.js';
+import { heistJob } from './heist-hook.js';
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -227,9 +228,10 @@ function end(ok, why) {
   if (st.ended) return; st.ended = true; st.phase = 'end'; siren(false); jukebox?.stop(); document.exitPointerLock?.(); ez?.show(false);
   const size = 1 + crew.members.size, total = st.loot + [...crew.loot.values()].reduce((a, b) => a + b, 0), pay = ok && !st.practice ? share(total, size, st.setup.takeMult) : 0;
   send({ t: 'heist-out', ok });
+  const pl = ok && !st.practice ? heistJob('heist') : '';
   const v = patchSave((s) => { s.afk = (s.afk ?? 250) + pay; if (s.heist && !st.practice) { s.heist.runs = (s.heist.runs || 0) + 1; if (ok) { s.heist.best = Math.max(s.heist.best || 0, pay); s.heist.active = false; s.heist.done = (s.heist.done || 0) + 1; } } });
   $('hx-end-title').textContent = ok ? (st.practice ? 'PRACTICE: OUT' : 'CLEAN GETAWAY') : 'BUSTED';
-  $('hx-end-text').textContent = ok ? (st.practice ? `You'd have carried ${st.loot.toLocaleString()} out. Do the prep jobs and hit it for real.` : `The crew carried out ${total.toLocaleString()} in gold${st.setup.takeMult > 1 ? ' and the Captain\'s boat added 25%' : ''}. Your share: +${pay.toLocaleString()} AFK (${v.afk.toLocaleString()} AFK). The heist is done; plan another anytime.`) : `${why} Nothing leaves the vault with you. Your prep jobs are still on the board — go again.`;
+  $('hx-end-text').textContent = ok ? (st.practice ? `You'd have carried ${st.loot.toLocaleString()} out. Do the prep jobs and hit it for real.` : `The crew carried out ${total.toLocaleString()} in gold${st.setup.takeMult > 1 ? ' and the Captain\'s boat added 25%' : ''}. Your share: +${pay.toLocaleString()} AFK (${v.afk.toLocaleString()} AFK). The heist is done; plan another anytime.${pl ? ' ' + pl : ''}`) : `${why} Nothing leaves the vault with you. Your prep jobs are still on the board — go again.`;
   $('hx-end').hidden = false; $('hx-hud').hidden = true; $('hx-hack').hidden = true;
 }
 $('hx-again').addEventListener('click', () => { $('hx-end').hidden = true; st.phase = 'board'; $('hx-board').hidden = false; board(); });

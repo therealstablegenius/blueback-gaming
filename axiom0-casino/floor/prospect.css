@@ -1,0 +1,28 @@
+/* PROSPECT */
+:root { --gold: #d4a54a; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #08080a; color: #f1f5f9; font: 500 14px/1.45 system-ui, -apple-system, Segoe UI, sans-serif; }
+#stage, #stage canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; touch-action: none; }
+[hidden] { display: none !important; }
+.pr-tag { position: fixed; z-index: 20; background: rgba(0,0,0,.72); border: 1px solid rgba(212,165,74,.6); border-radius: 10px; padding: 6px 12px; font: 800 12px ui-monospace, Menlo, monospace; letter-spacing: .08em; color: #fde68a; }
+.pr-where { top: 12px; left: 12px; } .pr-stat { top: 12px; right: 12px; } .pr-crew { top: 48px; left: 12px; color: #a7f3d0; border-color: rgba(167,243,208,.5); }
+.pr-cross { position: fixed; left: 50%; top: 50%; width: 4px; height: 4px; margin: -2px 0 0 -2px; background: #fff; border-radius: 50%; z-index: 21; pointer-events: none; }
+.pr-prompt { position: fixed; left: 50%; top: 58%; transform: translateX(-50%); z-index: 21; background: rgba(0,0,0,.78); border: 1px solid var(--gold); border-radius: 10px; padding: 7px 14px; font: 700 14px system-ui; }
+.pr-help { position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%); z-index: 20; font: 600 12px system-ui; color: rgba(255,255,255,.6); }
+.pr-panel { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 40; width: min(860px, 95vw); max-height: 92vh; overflow: auto; background: rgba(10,9,8,.95); border: 1px solid rgba(212,165,74,.6); border-radius: 18px; padding: 18px 24px; box-shadow: 0 24px 70px rgba(0,0,0,.6); }
+.pr-kicker { font: 700 11px ui-monospace, Menlo, monospace; letter-spacing: .16em; color: var(--gold); }
+.pr-panel h1 { margin: 4px 0; font: 900 50px/1 Georgia, serif; letter-spacing: .06em; background: linear-gradient(180deg, #ffe29a, #b8862e); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.pr-panel h2 { margin: 16px 0 4px; font: 800 16px ui-monospace, Menlo, monospace; letter-spacing: .1em; color: #fde68a; }
+.pr-rankrow { display: flex; gap: 12px; align-items: center; font: 800 14px ui-monospace, Menlo, monospace; color: #a7f3d0; } .pr-rankrow progress { flex: 1; height: 10px; accent-color: #d4a54a; }
+.pr-carrow { display: block; margin: 10px 0; font: 700 13px system-ui; } .pr-carrow select, .pr-crewbox input { background: #111318; border: 1px solid #3f3f46; color: #fff; border-radius: 8px; padding: 7px 9px; margin-left: 6px; }
+.pr-jobs { list-style: none; padding: 0; margin: 6px 0; display: grid; gap: 8px; }
+.pr-jobs li { display: grid; grid-template-columns: 1fr auto; gap: 2px 10px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1); border-radius: 12px; padding: 8px 12px; }
+.pr-jobs li.locked { opacity: .5; } .pr-jobs b { font: 800 12px ui-monospace, Menlo, monospace; color: #fde68a; } .pr-jobs span { grid-column: 1; color: #e2e8f0; }
+.pr-jobs button, .pr-jobs a { grid-column: 2; grid-row: 1 / span 2; align-self: center; background: var(--gold); color: #1a1206; border: 0; border-radius: 8px; padding: 8px 12px; font: 800 12px system-ui; text-decoration: none; cursor: pointer; }
+.pr-jobs button.ghost { grid-row: auto; background: transparent; color: #a7f3d0; border: 1px solid #a7f3d0; } .pr-jobs button:disabled { background: #3f3f46; color: #a1a1aa; cursor: not-allowed; }
+.pr-crewbox { margin: 12px 0; padding: 10px 12px; border: 1px dashed rgba(167,243,208,.5); border-radius: 12px; color: #cbd5e1; } .pr-crewbox #pr-code { width: 70px; text-transform: uppercase; letter-spacing: .2em; } .pr-crewbox #pr-say { width: min(300px, 70vw); }
+.pr-btn { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.3); color: #fff; border-radius: 10px; padding: 8px 12px; font: 700 13px system-ui; cursor: pointer; margin: 6px 6px 6px 0; } .pr-btn.gold { background: var(--gold); border-color: var(--gold); color: #1a1206; }
+.pr-fine { font-size: 12px; color: #94a3b8; } .pr-fine a { color: var(--gold); }
+.pr-toast { position: fixed; top: 96px; left: 50%; transform: translateX(-50%); z-index: 45; max-width: min(640px, 92vw); background: rgba(0,0,0,.85); border: 1px solid var(--gold); border-radius: 12px; padding: 10px 14px; font: 600 14px system-ui; }
+.pr-touch { position: fixed; right: 12px; bottom: 60px; z-index: 22; display: none; flex-direction: column; gap: 8px; } .pr-touch button { width: 86px; height: 54px; border-radius: 14px; background: rgba(120,90,20,.7); border: 1px solid var(--gold); color: #fff; font: 800 13px system-ui; }
+@media (pointer: coarse) { .pr-touch { display: flex; } .pr-help { display: none; } }
+.pr-tv-frame { position: fixed; left: 0; top: 0; width: 640px; height: 360px; border: 0; transform-origin: 0 0; z-index: 6; pointer-events: none; background: #000; } .pr-tv-frame.away { opacity: 0; }

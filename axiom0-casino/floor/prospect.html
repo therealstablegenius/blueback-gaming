@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PROSPECT · Kansas City, MO // BLUEBACK 3D ENGINE</title>
+<meta name="description" content="Live alone in a decked-out warehouse on Prospect Ave: your cars, the crew vans, the studio, the TVs. Take a ride out on jobs around KCMO and through every Blueback game. Crews of five.">
+<link rel="stylesheet" href="prospect.css">
+</head>
+<body>
+<div id="stage"></div>
+<div id="pr-where" class="pr-tag pr-where">PROSPECT AVE</div>
+<div id="pr-stat" class="pr-tag pr-stat"></div>
+<div id="pr-crew" class="pr-tag pr-crew"></div>
+<div class="pr-cross"></div>
+<div id="pr-prompt" class="pr-prompt" hidden></div>
+<div class="pr-help">WASD walk · mouse look · Shift run · E use · M the board · Esc close</div>
+<div class="pr-touch" aria-hidden="true"><button type="button" id="pr-t-use">USE</button><button type="button" id="pr-t-board">BOARD</button></div>
+<div id="pr-panel" class="pr-panel" hidden>
+  <div class="pr-kicker">KANSAS CITY, MO · THE WAREHOUSE ON PROSPECT AVE</div>
+  <h1>PROSPECT</h1>
+  <div class="pr-rankrow"><b id="pr-rank"></b><progress id="pr-rep" max="100" value="0"></progress></div>
+  <label class="pr-carrow">Your ride <select id="pr-car" aria-label="Your ride"></select></label>
+  <h2>Street jobs · KCMO</h2>
+  <p class="pr-fine">Played in the Truth Ave streets with the car you pick: gold beams mark every stop, the clock and KCPD are real. Start a run when the streets load and your ride is waiting at the curb.</p>
+  <ol id="pr-street" class="pr-jobs"></ol>
+  <h2>Jobs through the other games</h2>
+  <ol id="pr-world" class="pr-jobs"></ol>
+  <div class="pr-crewbox"><b>The crew</b> · up to five, same warehouse, same calls
+    <div><button type="button" id="pr-make" class="pr-btn">MAKE A CREW CODE</button><input id="pr-code" maxlength="4" placeholder="CODE" aria-label="Crew code"><button type="button" id="pr-join" class="pr-btn">JOIN</button><input id="pr-say" maxlength="140" placeholder="Say something to the crew (Enter)" aria-label="Say something to the crew"></div></div>
+  <p class="pr-fine">Rep ranks: PROSPECT → RUNNER (300) → ASSOCIATE (900) → LIEUTENANT (2,000) → BOSS (4,000). AFK are Blueback test tokens. <a href="/casino-floor/">Hallway</a> · <a href="/manual#prospect">Manual</a></p>
+  <button type="button" id="pr-close" class="pr-btn gold">BACK TO THE WAREHOUSE</button>
+</div>
+<div id="pr-toast" class="pr-toast" role="status" hidden></div>
+<script type="module" src="prospect.js"></script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+/* PROSPECT street job overlay inside Truth Ave */
+.pm-job { position: fixed; top: 74px; right: 14px; z-index: 60; white-space: pre-line; background: rgba(10,8,4,.86); border: 2px solid #d4a54a; border-radius: 12px; padding: 8px 12px; font: 800 13px/1.45 ui-monospace, Menlo, monospace; color: #fde68a; letter-spacing: .04em; max-width: 340px; }
+.pm-job.late { border-color: #ff3b3b; color: #fecaca; }
+.pm-end { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 80; width: min(460px, 92vw); background: rgba(10,8,4,.95); border: 2px solid #d4a54a; border-radius: 16px; padding: 16px 20px; color: #fff; font: 500 15px/1.45 system-ui; text-align: center; }
+.pm-end h2 { margin: 0 0 6px; font: 900 30px Georgia, serif; color: #ffd36b; }
+.pm-end .pm-back, .pm-end button { display: inline-block; margin: 10px 6px 0; padding: 9px 14px; border-radius: 10px; font: 800 14px system-ui; text-decoration: none; cursor: pointer; }
+.pm-end .pm-back { background: #d4a54a; color: #1a1206; } .pm-end button { background: rgba(255,255,255,.08); color: #fff; border: 1px solid rgba(255,255,255,.3); }

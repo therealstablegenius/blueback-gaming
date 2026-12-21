@@ -19,7 +19,9 @@ const CHARACTERS = ['marcus', 'elena', 'devon', 'tasha'];
 const EVENTS = ['task', 'awake', 'claimed', 'escaped', 'free', 'sentinel', 'jammed'];
 const GRID_M = 3000;
 // One live grid per city (same Soul-Ledger): runners only see, rescue and get hunted by runners in their own city.
-export const TRUTH_CITIES = ['kc', 'stl', 'como', 'jc', 'sky', 'train', 'heist'];
+export const TRUTH_CITIES = ['kc', 'stl', 'como', 'jc', 'sky', 'train', 'heist', 'prospect'];
+// Worlds where players gather in crews under a four-letter code (positions and crew messages stay in the crew).
+export const CREW_CITIES = ['heist', 'prospect'];
 // 'sky' = Blueback Estates: the Missouri flight map and every estate, where players walk their land and fly jets.
 const SKY_M = 450000, SKY_ALT = 6000;
 export const CHAT_GAP_MS = 1200;
@@ -150,8 +152,8 @@ export class TruthAveHub {
 
  // ---- Blueback Heist: crew messages and Howard's shared shield ----
  bosses = new Map<string, {hp: number; max: number; t: number}>();
- crewSocks(crew: string) { return this.sockets().filter((o) => { const x = o.deserializeAttachment() as Runner; return x && cityOf(x) === 'heist' && x.crew === crew; }); }
- crewSend(from: Sock | null, r: Runner, msg: any) { const data = JSON.stringify(msg); for (const o of this.crewSocks(r.crew || '')) if (o !== from) { try { o.send(data); } catch { /* closing */ } } }
+ crewSocks(crew: string, city = 'heist') { return this.sockets().filter((o) => { const x = o.deserializeAttachment() as Runner; return x && cityOf(x) === city && x.crew === crew; }); }
+ crewSend(from: Sock | null, r: Runner, msg: any) { const data = JSON.stringify(msg); for (const o of this.crewSocks(r.crew || '', cityOf(r))) if (o !== from) { try { o.send(data); } catch { /* closing */ } } }
  heist(s: Sock, r: Runner, m: any, now: number) {
   const crew = r.crew as string;
   if (m.t === 'crew-job') { if (HEIST_JOBS.includes(m.job)) this.crewSend(s, r, {t: 'crew-job', id: r.id, name: r.name, job: m.job}); return; }
@@ -285,7 +287,7 @@ export class TruthAveHub {
    if (x === null || y === null || z === null || yaw === null || sp === null || k === null) return;
    Object.assign(r, {x, y, z, yaw, s: sp, k, b: r.role === 'howard' ? false : m.b === true, lastPos: now}); save();
    const posMsg = {t: 'pos', id: r.id, x, y, z, yaw, s: sp, k, b: r.b};
-   if (cityOf(r) === 'heist') { if (r.crew) this.crewSend(s, r, posMsg); } else this.broadcast(s, posMsg);
+   if (CREW_CITIES.includes(cityOf(r))) { if (r.crew) this.crewSend(s, r, posMsg); } else this.broadcast(s, posMsg);
   } else if (m.t === 'hello') {
    const name = cleanName(m.name);
    if (name) r.name = cleanChat(name) || r.name;
@@ -314,8 +316,8 @@ export class TruthAveHub {
      this.db.exec('DELETE FROM truth_refund WHERE rid=?', r.rid);
     }
    }
-   if (cityOf(r) === 'heist' && typeof m.crew === 'string' && CREW_RE.test(m.crew)) {
-    const mates = this.crewSocks(m.crew).filter((o) => o !== s);
+   if (CREW_CITIES.includes(cityOf(r)) && typeof m.crew === 'string' && CREW_RE.test(m.crew)) {
+    const mates = this.crewSocks(m.crew, cityOf(r)).filter((o) => o !== s);
     if (mates.length >= CREW_MAX) this.send(s, {t: 'crew-full'});
     else { r.crew = m.crew; save(); this.send(s, {t: 'crew-roster', crew: m.crew, members: mates.map((o) => { const x = o.deserializeAttachment() as Runner; return {id: x.id, name: x.name}; }), boss: this.bosses.get(m.crew) || null}); this.crewSend(s, r, {t: 'crew-hi', id: r.id, name: r.name}); }
    }
@@ -360,6 +362,10 @@ export class TruthAveHub {
    save();
    const to = this.sockFor((o) => o.id === m.to && o.voice === true && cityOf(o) === cityOf(r));
    if (to) this.send(to, {t: 'rtc', from: r.id, d: m.d});
+  } else if (cityOf(r) === 'prospect' && r.crew && ['crew-mission', 'crew-say'].includes(m.t)) {
+   // PROSPECT: call the crew to a job, or a quick line in the warehouse (filtered like chat)
+   if (m.t === 'crew-mission') { if (typeof m.job === 'string' && /^[a-z0-9]{2,16}$/.test(m.job) && now - (r.lastEv || 0) > 1500) { r.lastEv = now; save(); this.crewSend(s, r, {t: 'crew-mission', id: r.id, name: r.name, job: m.job}); } }
+   else { const text = cleanChat(m.text); if (text && now - (r.lastChat || 0) > CHAT_GAP_MS) { r.lastChat = now; save(); this.crewSend(s, r, {t: 'crew-say', id: r.id, name: r.name, text}); } }
   } else if (cityOf(r) === 'heist' && r.crew && ['crew-job', 'boss-start', 'boss-hit', 'heist-loot', 'heist-out', 'heist-go'].includes(m.t)) {
    this.heist(s, r, m, now);
   } else if (cityOf(r) === 'sky' && ['deeds', 'ranch-who', 'raid', 'raid-join', 'hit', 'down', 'raid-clear', 'raid-quit', 'raid-toll'].includes(m.t)) {
