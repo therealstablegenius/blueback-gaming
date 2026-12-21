@@ -33,6 +33,7 @@ export class Paramotor {
     this.throttle = 0; this.motor = true; this.rpm = 0; this.fuel = WING.tank; this.onGround = true; this.inflate = 0; this.runV = 0;
     this.trim = 0; this.crashed = false; this.landed = null; this.reserve = false; this.stall = 0; this.flareT = 0; this.t = 0; this.lift = 0;
     this.trick = null; this.collapse = 0; this.score = 0; this.combo = 1; this.lastTrickEnd = -99; this.tricksDone = [];
+    this.symHeld = 0; this.surge = 0; this.wingRoll = 0; this.wingRollV = 0; this.gLoad = 1; this.glide = 9; this.aoa = 0.14; this.groundEffect = false;
   }
   place(x, z, hdg) { this.pos = { x, y: this.ground(x, z), z }; this.hdg = hdg; Object.assign(this, { v: 0, vy: 0, bank: 0, onGround: true, inflate: 0, runV: 0, crashed: false, landed: null, reserve: false, stall: 0, trick: null }); }
   get agl() { return this.pos.y - this.ground(this.pos.x, this.pos.z); }
@@ -59,20 +60,31 @@ export class Paramotor {
     if (sym > 0.9) this.stall += dt; else this.stall = Math.max(0, this.stall - dt * 2);
     if (this.collapse > 0) { this.collapse -= dt; this.stall = Math.max(this.stall, 1.3); this.bank = Math.sin(this.t * 3) * 0.6; } // a collapsed wing: falling and twisting until it reopens
     if (this.stall > 1.2) vt = 3;                                                             // full stall: the wing falls back
+    // brake surge: hold the brakes past 60% for a second and let them go fast, and the wing dives ahead of you for a moment
+    if (sym > 0.6) this.symHeld += dt; else { if (this.symHeld > 1 && sym < 0.2 && this.stall < 1.2) { this.surge = 1.6; this.swingV -= 0.9; } this.symHeld = sym > 0.3 ? this.symHeld : 0; }
+    if (this.surge > 0) { this.surge = Math.max(0, this.surge - dt); vt += 3.2 * this.surge / 1.6; }
     this.v += (vt - this.v) * Math.min(1, dt * 1.4);
     const bankT = clamp(diff * 0.85 + inp.ws * 0.35, -1, 1) * WING.maxBank;
     this.bank += (bankT - this.bank) * Math.min(1, dt * 1.8);
+    // two bodies on 7 m of line: the wing rolls first and the pilot swings under it, then settles
+    this.wingRollV += ((bankT - this.wingRoll) * 30 - this.wingRollV * 7) * dt; this.wingRoll += this.wingRollV * dt;
     this.hdg = wrap(this.hdg + 9.81 * Math.tan(this.bank) / Math.max(4, this.v) * dt);
     // polar: worse on the bar, worse in turns; motor adds climb; thermals lift
     const sinkV = WING.sinkTrim * (1 + 0.6 * ((this.v - WING.vTrim) / 4) ** 2) / Math.pow(Math.cos(this.bank), 1.6) + (this.stall > 1.2 ? 6 : 0);
     this.lift = thermalAt(this.pos.x, this.pos.z, this.t);
-    const vyT = -sinkV + power * WING.climbFull * (this.v / WING.vTrim) + this.lift;
+    // ground effect: under 3.5 m the wing gets about 12% more lift and 18% less induced drag
+    const agl0 = this.pos.y - this.ground(this.pos.x, this.pos.z); this.groundEffect = agl0 < 3.5;
+    let vyT = -sinkV * (this.groundEffect ? 0.82 : 1) + power * WING.climbFull * (this.v / WING.vTrim) + this.lift - (this.surge > 0 ? 1.4 * this.surge / 1.6 : 0);
+    // the flare: full brakes close to the ground trade speed for lift and level the descent to about 0.2 m/s
+    if (this.groundEffect && sym > 0.6 && this.v > WING.vSlow * 0.7 && this.stall < 1.2) vyT = Math.max(vyT, -0.2);
+    this.gLoad = 1 / Math.max(0.2, Math.cos(this.bank)); this.aoa = 0.145 - inp.bar * 0.065 + sym * 0.11;
     this.vy += (vyT - this.vy) * Math.min(1, dt * 1.6);
     // pendulum: the pilot swings under the wing when the speed or power changes
     this.swingV += (-(this.swing) * 3.2 - this.swingV * 0.9 + (vt - this.v) * 0.04 + (power - 0.5) * 0.0) * dt; this.swing += this.swingV * dt;
     if (sym > 0.6) this.flareT = 1.2; else this.flareT = Math.max(0, this.flareT - dt);
     const w = this.windV();
     this.pos.x += (Math.sin(this.hdg) * this.v + w.x) * dt; this.pos.z += (-Math.cos(this.hdg) * this.v + w.z) * dt; this.pos.y += this.vy * dt;
+    this.glide = this.vy < -0.05 ? Math.min(99.9, this.gs / -this.vy) : 99.9;
     const gy = this.ground(this.pos.x, this.pos.z);
     if (this.pos.y <= gy) this.touchdown(gy);
   }

@@ -11,6 +11,7 @@ import { ESTATES, ESTATE, geo, toLonLat, fmtGPS, MSL0, CITIES, I70, MISSOURI_RIV
 import { buildEstate, buildMissouri } from './estate-world.js';
 import { buildMarker } from './estate-horses.js';
 import { buildHuman, animateHuman } from './truth-ave-humans.js';
+import { ProceduralParagliderAsset } from './paraglider-asset.js';
 import { Terrain, TERRAIN_CREDIT } from './geo-terrain.js';
 import { ImageryGround, IMAGERY_CREDIT } from './geo-tiles.js';
 import { STOPS, gpsAtMile } from './i70-exits.js';
@@ -54,22 +55,12 @@ for (let i = 0; i < 140; i++) { const c = new THREE.Group(); for (let k = 0; k <
 /* ---------------- the rig: wing, lines, pilot, paramotor ---------------- */
 function buildRig() {
   const rig = new THREE.Group(), wingG = new THREE.Group(); rig.add(wingG);
-  // the wing: a ribbed canopy arcing over the pilot, 10.5 m span, alternating Blueback gold, blue and white cells
-  const N = 34, span = 10.5, R = 6.2, chord = 2.7, cells = [], cols = [0xf5b942, 0x1d3f8f, 0xf5f5f7];
-  const top = [], bot = [], colors = [];
-  const pt = (u, v, upper) => { const a = u * (span / 2) / R, c = chord * (1 - 0.45 * u * u), th = 0.16 * c * Math.sin(Math.PI * Math.min(1, v * 1.1)) * (upper ? 1 : -0.25);
-    return new THREE.Vector3(Math.sin(a) * (R + th), Math.cos(a) * (R + th) - R + 8.2, (0.35 - v) * c); };
-  const geoW = new THREE.BufferGeometry(), pos = [], col = [], idx = [], V = 8;
-  for (let i = 0; i <= N; i++) for (let j = 0; j <= V; j++) for (const up of [true, false]) { const p = pt(i / N * 2 - 1, j / V, up); pos.push(p.x, p.y, p.z); const cc = new THREE.Color(cols[Math.floor(i / 2) % 3]); if (!up) cc.multiplyScalar(0.75); col.push(cc.r, cc.g, cc.b); }
-  const I = (i, j, up) => ((i * (V + 1) + j) * 2) + (up ? 0 : 1);
-  for (let i = 0; i < N; i++) for (let j = 0; j < V; j++) for (const up of [true, false]) { const a = I(i, j, up), b = I(i + 1, j, up), c = I(i + 1, j + 1, up), d = I(i, j + 1, up); if (up) idx.push(a, b, c, a, c, d); else idx.push(a, c, b, a, d, c); }
-  geoW.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geoW.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); geoW.setIndex(idx); geoW.computeVertexNormals();
-  const wing = new THREE.Mesh(geoW, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.55, side: THREE.DoubleSide })); wing.castShadow = true; wingG.add(wing);
-  // cell openings along the leading edge (dark), and the lines down to the risers
-  const linePts = [];
-  for (let i = 0; i <= N; i += 2) { const u = i / N * 2 - 1; for (const v of [0.05, 0.4, 0.75]) { const p = pt(u, v, false); linePts.push(p.x, p.y, p.z, u < 0 ? -0.22 : 0.22, 1.55, 0.05); } }
-  const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.Float32BufferAttribute(linePts, 3));
-  wingG.add(new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ color: 0x333333, transparent: true, opacity: 0.6 })));
+  // the wing: Howard's 38-cell procedural ram-air wing (Blueback gold, blue and white cells), its line cascade and a carbon pod harness.
+  // It is built facing −z, so it turns around to face the rig's +z; its carabiners (0.45 m in its space) meet the risers at 1.55 m.
+  const asset = new ProceduralParagliderAsset({ span: 11.8, chord: 2.65, cells: 38, lineLength: 6.7, archRadius: 6.8 });
+  asset.root.rotation.y = Math.PI; asset.root.position.y = 1.1; asset.harnessGroup.children[1].visible = false; // the pilot wears his own helmet
+  wingG.add(asset.canopyGroup, asset.linesGroup); asset.canopyGroup.rotation.y = asset.linesGroup.rotation.y = Math.PI; asset.canopyGroup.position.y = asset.linesGroup.position.y = 1.1;
+  asset.harnessGroup.rotation.y = Math.PI; asset.harnessGroup.position.y = 1.1; rig.add(asset.harnessGroup);
   // the pilot in a harness with the paramotor on his back
   const pilot = buildHuman({ height: 1.78, build: 'strong', skin: 0x6b4430, top: 0x1d3f8f, jacket: 0x1d3f8f, legs: 0x1b1d22, shoes: 0x111111, hair: 0x120d0a });
   pilot.rotation.x = 0.35; pilot.position.set(0, -0.05, 0); rig.add(pilot);
@@ -84,7 +75,7 @@ function buildRig() {
   for (const s of [-1, 1]) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.6, 0.015), new THREE.MeshStandardMaterial({ color: 0x3a2a1a, roughness: 0.4 })); b.position.y = s * 0.3; prop.add(b); }
   const blur = new THREE.Mesh(new THREE.CircleGeometry(0.62, 32), new THREE.MeshBasicMaterial({ color: 0x888888, transparent: true, opacity: 0.12, side: THREE.DoubleSide, depthWrite: false })); blur.position.z = 0.08; pm.add(blur);
   const reserve = new THREE.Mesh(new THREE.SphereGeometry(3.6, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0xff3a2a, side: THREE.DoubleSide, roughness: 0.6 })); reserve.position.y = 9; reserve.visible = false; rig.add(reserve);
-  rig.userData = { wingG, pilot, prop, blur, reserve };
+  rig.userData = { wingG, pilot, prop, blur, reserve, asset };
   rig.traverse((o) => { if (o.isMesh) o.castShadow = true; });
   return rig;
 }
@@ -136,8 +127,8 @@ function varioOn() { const C = window.AudioContext || window.webkitAudioContext;
 function varioTick(vy) {
   if (!vario.ctx || st.varioMute || pm.onGround) { if (vario.gain) vario.gain.gain.value = 0; return; }
   const c = vario.ctx, now = c.currentTime;
-  if (vy > 0.25) { if (now >= vario.next) { const per = clamp(0.5 - vy * 0.09, 0.1, 0.5); vario.osc.frequency.setValueAtTime(600 + vy * 160, now); vario.gain.gain.setValueAtTime(0.05, now); vario.gain.gain.setValueAtTime(0, now + per * 0.55); vario.next = now + per; } }
-  else if (vy < -2.6) { vario.osc.frequency.setValueAtTime(260 + vy * 10, now); vario.gain.gain.setTargetAtTime(0.025, now, 0.05); }
+  if (vy > 0.2) { if (now >= vario.next) { const per = clamp(0.5 - vy * 0.09, 0.1, 0.5); vario.osc.frequency.setValueAtTime(clamp(650 + vy * 170, 650, 1400), now); vario.gain.gain.setValueAtTime(0.05, now); vario.gain.gain.setValueAtTime(0, now + per * 0.55); vario.next = now + per; } }
+  else if (vy < -2.5) { vario.osc.frequency.setValueAtTime(260 + vy * 10, now); vario.gain.gain.setTargetAtTime(0.025, now, 0.05); }
   else vario.gain.gain.setTargetAtTime(0, now, 0.05);
 }
 
@@ -209,7 +200,7 @@ function pause() { if (st.phase === 'fly') { st.phase = 'paused'; toast('Paused 
 
 /* ---------------- the flight frame ---------------- */
 function flyFrame(dt) {
-  const inp = input();
+  const inp = input(); st.inp = inp;
   const steps = Math.max(1, Math.ceil(st.rate * dt / 0.05)), h = st.rate * dt / steps;
   const prevAgl = pm.agl;
   for (let i = 0; i < steps && !pm.landed; i++) pm.step(h, inp);
@@ -319,7 +310,7 @@ function drawMap() {
 function hud() {
   const g = toLonLat(pm.pos.x, pm.pos.z), msl = (pm.pos.y + MSL0) * FT, agl = Math.max(0, pm.agl * FT);
   $('pm-alt').textContent = `${Math.round(msl).toLocaleString()} ft MSL · ${Math.round(agl).toLocaleString()} AGL`;
-  $('pm-vario').textContent = `${pm.vy >= 0 ? '▲' : '▼'} ${Math.abs(pm.vy * 196.85).toFixed(0)} fpm${pm.lift > 0.3 ? ' · THERMAL' : ''}`; $('pm-vario').className = pm.vy > 0.25 ? 'up' : pm.vy < -2.5 ? 'down' : '';
+  $('pm-vario').textContent = `${pm.vy >= 0 ? '▲' : '▼'} ${Math.abs(pm.vy * 196.85).toFixed(0)} fpm${pm.lift > 0.3 ? ' · THERMAL' : ''} · ${pm.gLoad.toFixed(1)} G · L/D ${pm.glide >= 99 ? '—' : pm.glide.toFixed(1)}${pm.surge > 0 ? ' · SURGE' : ''}${pm.groundEffect && !pm.onGround ? ' · GROUND EFFECT' : ''}`; $('pm-vario').className = pm.vy > 0.25 ? 'up' : pm.vy < -2.5 ? 'down' : '';
   $('pm-speed').textContent = `${Math.round(pm.v * MPH)} mph air · ${Math.round(pm.gs * MPH)} mph ground · HDG ${String(Math.round(((pm.hdg * 180 / Math.PI) % 360 + 360) % 360)).padStart(3, '0')}°`;
   $('pm-thr').value = pm.throttle; $('pm-thr-t').textContent = `${pm.motor ? (pm.fuel > 0 ? 'MOTOR' : 'NO FUEL') : 'MOTOR OFF'} ${Math.round(pm.rpm)} rpm`;
   $('pm-fuel').textContent = `⛽ ${pm.fuel.toFixed(1)} L · ~${Math.round(st.rangeMi || 0)} mi`; $('pm-fuel').classList.toggle('low', pm.fuel < 3);
@@ -342,7 +333,8 @@ function loop(now) {
   // the rig
   const p = pm.pos; rig.position.set(p.x, p.y + (pm.onGround ? 0 : 0), p.z);
   const wingUp = pm.onGround ? pm.inflate : 1, ud = rig.userData;
-  ud.wingG.rotation.set(-(1 - wingUp) * 1.4 + (pm.pitch2 || 0) * 0.0, 0, 0);
+  ud.wingG.rotation.set(-(1 - wingUp) * 1.4, 0, pm.onGround ? 0 : ((pm.wingRoll || 0) - pm.bank) * 0.9);
+  if (st.inp && (st.defT = (st.defT || 0) + 1) % 2 === 0) { const q = 0.5 * 1.225 * pm.v * pm.v; ud.asset.updateAeroelasticDeformation(st.inp.bl, st.inp.br, st.inp.bar, q); }
   rig.rotation.order = 'YXZ'; rig.rotation.x = (pm.swing || 0) + (pm.pitch2 || 0); rig.rotation.z = (pm.bank) * 0.9 + (pm.roll2 || 0); rig.rotation.y = Math.PI - pm.hdg + (pm.yaw2 || 0);
   ud.prop.rotation.z += pm.rpm / 60 * Math.PI * 2 * dt; ud.blur.visible = pm.rpm > 1500; ud.reserve.visible = pm.reserve;
   animateHuman(ud.pilot, dt, pm.onGround ? pm.runV : 0, 0);

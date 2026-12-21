@@ -907,3 +907,22 @@ test('Show-Me Bullet: 600 mph rules, heat, wrong answers surge it, cows, the tri
  const build = fs.readFileSync('deploy/build-casino.mjs', 'utf8'); for (const f of ['bullet-train.html', 'bullet-train.js', 'bullet-train.css', 'bullet-train-core.js', 'bullet-cab.js']) assert.ok(build.includes(`'${f}'`), f);
  assert.match(fs.readFileSync('axiom0-casino/floor/index.html', 'utf8'), /wc-train" href="\/train"/); assert.ok(fs.readFileSync('axiom0-casino/floor/manual.html', 'utf8').includes('id="bullet-train"'));
 });
+
+test('Sky Run wing upgrade: brake surge, ground effect and the flare, the two-body roll, the procedural wing ships', async () => {
+ const fs = await import('node:fs');
+ const P = await floor('paramotor-core.js');
+ const fly = () => { const pm = new P.Paramotor(() => 0); pm.place(0, 0, 0); pm.wind.gust = 0; pm.wind.ms = 0; pm.onGround = false; pm.inflate = 1; pm.pos.y = 300; pm.v = P.WING.vTrim; pm.motor = false; return pm; };
+ const none = { bl: 0, br: 0, bar: 0, ws: 0 };
+ // hold the brakes 60%+ for over a second, let go fast: the wing surges ahead and dives
+ const a = fly(); for (let i = 0; i < 40; i++) a.step(0.05, { ...none, bl: 0.7, br: 0.7 }); for (let i = 0; i < 6; i++) a.step(0.05, none);
+ const b = fly(); for (let i = 0; i < 40; i++) b.step(0.05, { ...none, bl: 0.7, br: 0.7 }); for (const x of [0.5, 0.4, 0.25, 0.1, 0, 0]) b.step(0.05, { ...none, bl: x, br: x });
+ assert.ok(a.surge > 0 && b.surge === 0 && a.v > b.v && a.vy < b.vy, 'surge ' + a.v + ' ' + b.v);
+ // ground effect under 3.5 m, and a full flare levels the sink to about 0.2 m/s
+ const g = fly(); g.pos.y = 3; for (let i = 0; i < 10; i++) g.step(0.05, { ...none, bl: 1, br: 1 }); assert.ok(g.groundEffect); assert.ok(g.vy > -0.6, 'flare ' + g.vy);
+ // two bodies: on a turn entry the wing rolls ahead of the pilot
+ const r = fly(); for (let i = 0; i < 4; i++) r.step(0.05, { ...none, br: 1 }); assert.ok(Math.abs(r.wingRoll) > Math.abs(r.bank), 'wing leads ' + r.wingRoll + ' ' + r.bank);
+ assert.ok(r.gLoad >= 1);
+ const src = fs.readFileSync('axiom0-casino/floor/paraglider-asset.js', 'utf8'); assert.match(src, /cellCount = options\.cells \|\| 38/); assert.match(src, /updateAeroelasticDeformation/);
+ assert.match(fs.readFileSync('axiom0-casino/floor/paramotor.js', 'utf8'), /new ProceduralParagliderAsset\(/);
+ assert.ok(fs.readFileSync('deploy/build-casino.mjs', 'utf8').includes("'paraglider-asset.js'"));
+});
