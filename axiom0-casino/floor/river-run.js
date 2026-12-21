@@ -45,6 +45,11 @@ const traffic = [];
   for (let s = 2400; s < L - 800; s += 950 + Math.random() * 550) traffic.push({ kind: 'barge', s, lat: 0.34, len: 300, speed: -2.6 });
   for (let i = 0; i < 26; i++) traffic.push({ kind: 'pleasure', s: 1200 + Math.random() * (L - 2400), lat: (Math.random() - 0.5) * 1.1, len: 26, speed: 9 + Math.random() * 5, ph: Math.random() * 9 });
   for (let i = 0; i < 10; i++) traffic.push({ kind: 'party', s: 1800 + Math.random() * (L - 3600), lat: (Math.random() - 0.5) * 0.9, len: 30, speed: 6 + Math.random() * 3, ph: Math.random() * 9, cheered: false });
+  traffic.push({ kind: 'party', s: 750, lat: 0.3, len: 30, speed: 7, ph: 1, cheered: false });
+  traffic.push({ kind: 'pleasure', s: 1150, lat: -0.4, len: 26, speed: 11, ph: 2 });
+  traffic.push({ kind: 'peace', s: 1550, lat: 1.25, len: 34, speed: 0, ph: 3, blessed: false, hit: false });
+  traffic.push({ kind: 'pleasure', s: 2050, lat: 0.5, len: 26, speed: 12, ph: 4 });
+  traffic.push({ kind: 'party', s: 2900, lat: -0.3, len: 30, speed: 8, ph: 5, cheered: false });
   for (let i = 0; i < 12; i++) traffic.push({ kind: 'peace', s: 1500 + Math.random() * (L - 3000), lat: (i % 2 ? 1 : -1) * (1.18 + Math.random() * 0.3), len: 34, speed: 0, ph: i, blessed: false, hit: false });
   traffic.push({ kind: 'patrol', s: L * 0.45, lat: -0.3, len: 34, speed: -3.4 });
 })();
@@ -121,8 +126,8 @@ function renderScene() {
   }
   let best = null, bestDs = 1e9;
   for (const t of traffic) { const ds = t.s - S.s; if (ds > -80 && ds < bestDs) { bestDs = ds; best = t; } }
-  if (best && bestDs < 1500) {
-    const p = Math.max(0, 1 - bestDs / 1500), x = 50 + (best.lat - S.lat) * 30, sc = 0.25 + p * p * 1.5;
+  if (best && bestDs < 3000) {
+    const p = Math.max(0, 1 - bestDs / 3000), x = 50 + (best.lat - S.lat) * 30, sc = 0.3 + p * p * 1.9;
     vesselEl.classList.remove('hidden');
     vesselEl.style.left = x + '%'; vesselEl.style.bottom = (17 + p * 20) + '%';
     vesselEl.style.transform = 'translateX(-50%) scale(' + sc + ')';
@@ -215,8 +220,8 @@ function tick(now) {
       if (t.s < -400) t.s = L + 400; if (t.s > L + 400) t.s = -400;
       const ds = t.s - S.s;
       if (Math.abs(ds) < 900 && t.kind === 'barge') S.nearBarge = 1;
-      if (Math.abs(ds) < 700 && t.kind === 'party') S.nearParty = 1;
-      if (Math.abs(ds) < 700 && t.kind === 'peace') S.nearPeace = 1;
+      if (Math.abs(ds) < 420 && t.kind === 'party') S.nearParty = 1;
+      if (Math.abs(ds) < 420 && t.kind === 'peace') S.nearPeace = 1;
       // The fun: slide past a party boat close (no touch) and they cheer you on
       if (t.kind === 'party' && !t.cheered && Math.abs(ds) < 55 && Math.abs(t.lat - S.lat) > 0.3 && Math.abs(t.lat - S.lat) < 0.85) { t.cheered = true; say(['🎉 The party boat erupts — cups up, music up: "SEND IT, CAPTAIN!"', '🎉 A girl on the party boat blows you a kiss and the whole boat cheers your line.', '🎉 Party boat horn salute — they are dancing as you slide past.'][Math.floor(Math.random() * 3)]); }
       if (t.kind === 'peace' && !t.blessed && Math.abs(ds) < 55 && sog() < 13) { t.blessed = true; say('☮ Peace on the river — the raft-up waves you through, slow and easy.'); }
