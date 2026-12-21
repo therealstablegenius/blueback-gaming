@@ -594,9 +594,17 @@ test('photoreal art is IN the game worlds: I-70 roadside boards + estate stable/
 
 test('sunken town mini dive page is on the floor, wired to the photo-dive plates', () => {
   const html = fs.readFileSync(path.join(__dirname, '..', 'floor', 'sunken-town.html'), 'utf8');
+  // Floor CSP is script-src/style-src 'self': no inline code or styles allowed.
+  assert.ok(!/<style[\s>]/.test(html) && !/<script>/.test(html), 'no inline style/script blocks');
+  assert.match(html, /sunken-town\.css/);
+  assert.match(html, /sunken-town\.js/);
+  const js = fs.readFileSync(path.join(__dirname, '..', 'floor', 'sunken-town.js'), 'utf8');
   for (const m of ['photo-dive-surface.js', 'photo-dive-town.js', 'photo-dive-cave.js', 'photo-dive-chamber.js'])
-    assert.ok(html.includes(m), 'mini dive uses ' + m);
-  assert.match(html, /8 golden ciphers/);
+    assert.ok(js.includes(m), 'mini dive uses ' + m);
+  assert.match(js, /8 golden ciphers/);
   const build = fs.readFileSync(path.join(__dirname, '..', '..', 'deploy', 'build-casino.mjs'), 'utf8');
-  assert.ok(build.includes("'sunken-town.html'"), 'build carries sunken-town.html');
+  for (const f of ["'sunken-town.html'", "'sunken-town.css'", "'sunken-town.js'"])
+    assert.ok(build.includes(f), 'build carries ' + f);
+  const policy = fs.readFileSync(path.join(__dirname, '..', '..', 'src', 'site-assets.ts'), 'utf8');
+  assert.match(policy, /sunken-town\.html.*return FLOOR/);
 });

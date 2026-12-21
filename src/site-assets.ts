@@ -32,6 +32,7 @@ export function sitePagePolicy(path: string): string | undefined {
   if(path==='/casino-floor/estates.html'||path==='/casino-floor/paramotor.html')return ESTATES;
   if(path==='/casino-floor/manual.html')return FLOOR;
   if(path==='/casino-floor/ozark-dive.html')return FLOOR;
+  if(path==='/casino-floor/sunken-town.html')return FLOOR;
   if(path==='/casino-floor/index.html')return FLOOR;
   // Kansas City: Truth Ave Relay — same floor policy (OpenStreetMap + Open-Meteo over https, same-origin WebSocket).
   if(path==='/casino-floor/truth-ave.html'||path==='/casino-floor/killa-city.html'||path==='/casino-floor/truthave.html'||path==='/casino-floor/i70.html')return FLOOR;
