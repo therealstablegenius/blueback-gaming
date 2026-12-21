@@ -747,3 +747,36 @@ test('farm life: twice-daily checks, the field, member alerts; Air Patrol; the L
  assert.match(fs.readFileSync('public/sw.js', 'utf8'), /notificationclick/);
  const man = fs.readFileSync('axiom0-casino/floor/manual.html', 'utf8'); for (const k of ['Farm life', 'Missouri Air Patrol', 'LEDGER RUN', 'tractor']) assert.ok(man.includes(k), k);
 });
+
+test('Ozark Deep: decompression model, the cave, the town, wildlife, wiring and the diving pack', async () => {
+ const fs = await import('node:fs');
+ const P = await floor('dive-physics.js');
+ const d = new P.Diver(); assert.equal(d.ndl(), 99); assert.equal(d.stop(), 0); assert.equal(d.bar, 232);
+ // descend to 390 ft and stay: deco appears, gas goes fast, trimix below 40 m
+ let depth = 0; const dt = 0.1;
+ for (let s = 0; s < 30; s += dt) { depth = Math.min(119, depth + 1.2 * dt); d.step(dt, depth, -7, 1); }
+ for (let s = 0; s < 60; s += dt) d.step(dt, 119, 0, 1);
+ assert.equal(d.gas, 'bottom'); assert.ok(d.stop() >= 30, 'deep stops after a long bottom time'); assert.ok(d.tts() > 30); assert.ok(d.ppO2() < 1.4);
+ // shooting straight up gets you bent
+ const b = new P.Diver(); for (let s = 0; s < 90; s += dt) b.step(dt, 119, 0, 1); for (let s = 0; s < 6; s += dt) b.step(dt, 3, 20, 1); assert.equal(b.bent, 1);
+ // deco gas is used on the way home
+ assert.equal(P.gasFor(15, true), 'deco'); assert.equal(P.gasFor(15, false), 'travel'); assert.equal(P.gasFor(60, true), 'bottom');
+ // the world: every cave node and cipher is in open water, the town is at 150 ft, treasure and ciphers count
+ const src = fs.readFileSync('axiom0-casino/floor/dive-world.js', 'utf8');
+ assert.match(src, /TOWN_Y = -46/); assert.equal(Math.round(46 * P.FT), 151);
+ assert.match(src, /\['E', 'N1', 3\.3\]/); assert.equal((src.match(/\['[A-D]', \[/g) || []).length, 8, 'eight ciphers');
+ assert.match(src, /When I get you, I\\u2019m gonna eat you!/);
+ const life = fs.readFileSync('axiom0-casino/floor/dive-life.js', 'utf8');
+ for (const k of ['Paddlefish', 'Largemouth bass', 'Channel catfish', 'Ozark hellbender', 'Ozark cavefish', 'bald eagle', 'Wild turkey']) assert.ok(life.toLowerCase().includes(k.toLowerCase()), k);
+ // the game page, CSP, routes, build, links in from the rest of Blueback
+ const html = fs.readFileSync('axiom0-casino/floor/ozark-dive.html', 'utf8'); assert.doesNotMatch(html, /<style|style="/);
+ for (const f of ['ozark-dive.js', 'dive-life.js', 'dive-world.js']) assert.doesNotMatch(fs.readFileSync('axiom0-casino/floor/' + f, 'utf8'), /createElement\('style'\)|style="/, f + ' CSP-clean');
+ const site = fs.readFileSync('src/site-assets.ts', 'utf8'); for (const r of ['/dive', '/diving', '/ozarks']) assert.ok(site.includes(`'${r}':'/casino-floor/ozark-dive.html'`), r); assert.match(site, /ozark-dive\.html'\)return FLOOR/);
+ const build = fs.readFileSync('deploy/build-casino.mjs', 'utf8'); for (const f of ['ozark-dive.html', 'ozark-dive.js', 'ozark-dive.css', 'dive-physics.js', 'dive-world.js', 'dive-life.js']) assert.ok(build.includes(`'${f}'`), f);
+ assert.match(fs.readFileSync('axiom0-casino/floor/index.html', 'utf8'), /wc-dive" href="\/dive"/);
+ assert.match(fs.readFileSync('axiom0-casino/floor/estates.html', 'utf8'), /href="\/dive"/);
+ assert.match(fs.readFileSync('axiom0-casino/floor/estate-story.js', 'utf8'), /Cipher Hollow Lake/);
+ assert.ok(fs.readFileSync('axiom0-casino/floor/manual.html', 'utf8').includes('Ozark Deep'));
+ const { execFileSync } = await import('node:child_process'); assert.match(execFileSync('node', ['diving/test/verify-pack.mjs']).toString(), /PACK VERIFIED/);
+ for (const f of ['photo-dive-surface.js', 'photo-dive-town.js', 'photo-dive-cave.js', 'photo-dive-chamber.js']) { assert.ok(build.includes(`'${f}'`), f); assert.match(fs.readFileSync('axiom0-casino/floor/' + f, 'utf8').slice(0, 400), /export default 'data:image\/webp;base64,/); }
+});

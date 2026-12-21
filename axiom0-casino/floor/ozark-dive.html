@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ozark Deep · Blueback Gaming</title>
+<meta name="description" content="Cave-dive a drowned Ozarks town: treasure at 150 ft, a karst cave at 390 ft, eight golden ciphers, things in the dark, and real decompression.">
+<link rel="stylesheet" href="ozark-dive.css">
+</head>
+<body>
+<img class="dv-photo-bg" data-photo="./photo-dive-surface.js" alt="" hidden>
+<div id="dv-title" class="dv-panel dv-title">
+  <div class="dv-kicker">BLUEBACK · 3D DIVE · CIPHER HOLLOW LAKE, MISSOURI OZARKS</div>
+  <h1>OZARK DEEP</h1>
+  <p>In 1931 the dam closed and the lake swallowed the town of Cipher Hollow. Main street lies at <b>150 ft</b>: the bank, the store, the church and the hotel, with their treasure still inside. Below the town the valley drops to the bluff at <b>390 ft</b>, and in the bluff there's a cave. The way in collapses behind you. Find the <b>eight golden ciphers</b> to open the gate. Get past the things that live in the dark — <i>“When I get you, I'm gonna eat you”</i> — then decompress all the way up.</p>
+  <ul class="dv-keys">
+    <li><b>Mouse</b> look · <b>W A S D</b> swim · <b>Space</b> up · <b>C</b> down · <b>Shift</b> kick hard (uses more gas)</li>
+    <li><b>F</b> dive light (shine it at them) · <b>E</b> take treasure / climb the ladder · <b>H</b> help · phone: left thumb swims, right thumb looks</li>
+    <li>Your dive computer shows depth, gas, your ascent rate and the <b>decompression stop</b> you must hold. Go above the ceiling or rise faster than 30 ft/min and you get bent.</li>
+  </ul>
+  <button type="button" id="dv-start" class="dv-btn gold">DIVE ▸</button>
+  <p class="dv-fine"><span id="dv-best"></span> Treasure and ciphers pay AfroKoin (AFK) play credits into your Blueback save. The lake and town are fiction set in the real Ozarks; the decompression is a simplified Bühlmann model for play, never for planning a real dive. <a href="/estates">Blueback Estates</a> · <a href="/casino-floor/">Hallway</a> · <a href="/manual#dive">Manual</a></p>
+</div>
+
+<div id="dv-hud" hidden>
+  <div class="dv-computer">
+    <div class="dv-row"><b id="dv-depth" class="dv-big">0</b><span>ft</span><span id="dv-max" class="dv-dim"></span></div>
+    <div class="dv-row"><span id="dv-time"></span><span id="dv-rate"></span></div>
+    <div class="dv-row"><span id="dv-gas"></span><progress id="dv-gasbar" max="1" value="1"></progress></div>
+    <div id="dv-mix" class="dv-dim"></div>
+    <div id="dv-deco"></div>
+  </div>
+  <div id="dv-gps" class="dv-tag"></div>
+  <div id="dv-loot" class="dv-tag"></div>
+  <div id="dv-guide" class="dv-tag" hidden></div>
+  <div class="dv-touch" aria-hidden="true"><button type="button" data-k="Space">▲</button><button type="button" data-k="KeyC">▼</button><button type="button" data-k="KeyF">🔦</button><button type="button" data-k="KeyE">E</button><button type="button" data-k="ShiftLeft">KICK</button></div>
+  <div class="dv-help">Mouse look · WASD swim · Space up · C down · Shift kick · F light · E take / ladder · Esc free the mouse</div>
+</div>
+<div id="dv-narc" class="dv-narc"></div>
+<div id="dv-hurt" class="dv-hurt"></div>
+<div id="dv-caption" class="dv-caption" hidden></div>
+<div id="dv-toast" class="dv-toast" role="status" hidden></div>
+<figure id="dv-card" class="dv-card" hidden><img id="dv-card-img" alt=""><figcaption id="dv-card-cap"></figcaption></figure>
+<div id="dv-end" class="dv-panel" hidden>
+  <img id="dv-end-photo" class="dv-end-photo" alt="" hidden>
+  <h2 id="dv-end-title"></h2>
+  <p id="dv-end-text"></p>
+  <button type="button" id="dv-again" class="dv-btn gold">Dive again ▸</button>
+  <button type="button" id="dv-cp" class="dv-btn" hidden>Try the cave again ▸</button>
+  <p class="dv-fine"><a href="/estates">Back to the estates</a> · <a href="/casino-floor/">Hallway</a></p>
+</div>
+<script type="module" src="photo-art.js"></script>
+<script type="module" src="ozark-dive.js"></script>
+</body>
+</html>

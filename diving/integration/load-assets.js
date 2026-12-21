@@ -14,3 +14,13 @@ export function preloadDivingArt(base = '') {
     const img = new Image(); img.onload = () => res({ ...a, ok: true }); img.onerror = () => res({ ...a, ok: false }); img.src = base + a.src;
   })));
 }
+
+// In-engine renders of the playable game, Ozark Deep (/dive): id → path in this pack.
+export const ENGINE_RENDERS = Object.freeze({
+  'lake-surface-ozarks': 'assets/lake-surface-ozarks.webp',
+  'drowned-town-main-street': 'assets/drowned-town-main-street.webp',
+  'cave-entrance-390ft': 'assets/cave-entrance-390ft.webp',
+  'cave-chamber-cipher': 'assets/cave-chamber-cipher.webp',
+  'cave-monster': 'assets/cave-monster.webp',
+  'paddlefish-and-timber': 'assets/paddlefish-and-timber.webp',
+});

@@ -49,5 +49,104 @@
       "sha256": "db4f0ce022320a1c1cf77d42bb54886fc458affaa23bf771931214403a39efc6",
       "description": "The cipher chamber: eight golden cipher discs in a ring on a stone altar, cavefish circling — find all 8 to leave."
     }
-  ]
+  ],
+  "engineRenders": [
+    {
+      "id": "lake-surface-ozarks",
+      "file": "assets/lake-surface-ozarks.webp",
+      "format": "webp",
+      "width": 2048,
+      "height": 1152,
+      "sha256": "49d62740ca979de0d2ff9425ce57b0ba0397a578f2a0d9cd21b9151decbb7743",
+      "subject": "Cipher Hollow Lake from the dive boat: wooded Ozark hills, standing timber and the drowned town under clear green water",
+      "use": [
+        "title-screen",
+        "loading-screen",
+        "map-node"
+      ],
+      "source": "in-engine render (Blueback 3D Engine, ozark-dive.js), not a photograph"
+    },
+    {
+      "id": "drowned-town-main-street",
+      "file": "assets/drowned-town-main-street.webp",
+      "format": "webp",
+      "width": 2048,
+      "height": 1152,
+      "sha256": "97a4f5140abcf7f0060ecf7115a888e8101e1fadeab4c8cbcd1dc80d4b671819",
+      "subject": "Main street of the drowned town at 150 ft: the Cipher Hollow Bank, silt and murk",
+      "use": [
+        "town-scene",
+        "treasure-mission"
+      ],
+      "source": "in-engine render (Blueback 3D Engine, ozark-dive.js), not a photograph"
+    },
+    {
+      "id": "cave-entrance-390ft",
+      "file": "assets/cave-entrance-390ft.webp",
+      "format": "webp",
+      "width": 2048,
+      "height": 1152,
+      "sha256": "4da4bf683a33555797dc354a8f63cfcaf1e6912c8854d96eb714fca959815a95",
+      "subject": "The cave mouth in the limestone bluff at 390 ft, lit by the dive light",
+      "use": [
+        "cave-entry",
+        "depth-milestone"
+      ],
+      "source": "in-engine render (Blueback 3D Engine, ozark-dive.js), not a photograph"
+    },
+    {
+      "id": "cave-chamber-cipher",
+      "file": "assets/cave-chamber-cipher.webp",
+      "format": "webp",
+      "width": 2048,
+      "height": 1152,
+      "sha256": "bea05daaca5060aaaa9a53fdd60b18b45dff642ec7bfdb2c49e2aa1a68ac1cb6",
+      "subject": "A golden cipher glowing in a limestone cave chamber, stalactites overhead",
+      "use": [
+        "cipher-hunt",
+        "loading-screen"
+      ],
+      "source": "in-engine render (Blueback 3D Engine, ozark-dive.js), not a photograph"
+    },
+    {
+      "id": "cave-monster",
+      "file": "assets/cave-monster.webp",
+      "format": "webp",
+      "width": 2048,
+      "height": 1152,
+      "sha256": "7dbb69dc6e3d4a32a84a179a047dd0d250dd50fb17dffbfa7a1aebf5fc92d7e4",
+      "subject": "A giant blind cavefish monster in the cave",
+      "use": [
+        "monster-reference",
+        "chase-key-art"
+      ],
+      "source": "in-engine render (Blueback 3D Engine, ozark-dive.js), not a photograph"
+    },
+    {
+      "id": "paddlefish-and-timber",
+      "file": "assets/paddlefish-and-timber.webp",
+      "format": "webp",
+      "width": 2048,
+      "height": 1152,
+      "sha256": "373b587dc1b0efccd50770cb5b89ad208a4deb29edb6838d909ff21eab34711e",
+      "subject": "A paddlefish over the drowned valley (Missouri state aquatic animal)",
+      "use": [
+        "wildlife",
+        "field-guide"
+      ],
+      "source": "in-engine render (Blueback 3D Engine, ozark-dive.js), not a photograph"
+    }
+  ],
+  "game_live": {
+    "name": "Ozark Deep",
+    "route": "/dive",
+    "engine_source": [
+      "axiom0-casino/floor/ozark-dive.html",
+      "axiom0-casino/floor/ozark-dive.js",
+      "axiom0-casino/floor/ozark-dive.css",
+      "axiom0-casino/floor/dive-physics.js",
+      "axiom0-casino/floor/dive-world.js",
+      "axiom0-casino/floor/dive-life.js"
+    ]
+  }
 }
