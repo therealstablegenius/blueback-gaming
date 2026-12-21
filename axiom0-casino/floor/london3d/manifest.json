@@ -1,0 +1,102 @@
+{
+  "provenance": "Original Blueback London Environment Kit v1, 2026-12-21; procedural, no third party assets",
+  "models": {
+    "cast_iron_bollard_lod0": {
+      "original_sha256": "afbb79214d33c9a52869fa9a9cf087668852119166d53f560b6d62a85c8c56a9",
+      "runtime_sha256": "a5ecad0764fb4332c778326b38222d5ca4798a563129a46d98ec22604733584d",
+      "bytes": 5020,
+      "decoded_bytes": 14924
+    },
+    "cast_iron_bollard_lod1": {
+      "original_sha256": "f61669b8a597a550b1707b50eedb1dc1603d5bfa33a651bfc6baf1c40884d532",
+      "runtime_sha256": "b32d922ecd81fc8f1af5a5c6a1fa1cc0a4e37b37034129dc49bed7eb37ecaada",
+      "bytes": 2721,
+      "decoded_bytes": 8296
+    },
+    "cast_iron_lantern_lod0": {
+      "original_sha256": "2b04ff1b584ad33d647b42e9c931472f74cfc1fc9b025d251e46bf407d8a6194",
+      "runtime_sha256": "b79ae20223da50d3dcd58b919d0d22db25801f6409151917841bf55eac76296e",
+      "bytes": 11369,
+      "decoded_bytes": 41944
+    },
+    "cast_iron_lantern_lod1": {
+      "original_sha256": "cc7edd209f907e18a75106661881b4e4d6e8ad6d3f3e65bda3d2b736447828be",
+      "runtime_sha256": "5a8b7434ee432f5cb8d75051a20d235ff7c4420f00d3dfb58a5bdc664429add3",
+      "bytes": 5974,
+      "decoded_bytes": 21092
+    },
+    "georgian_terrace_lod0": {
+      "original_sha256": "0a5cf6ccab55dfd11742271a7e4032d95a944fd37a5f23f58e446ed24d8e99be",
+      "runtime_sha256": "f3bc3e2e69fb3ebd315ef6df46acfde705c10cb47fd948b071fe5213bcac64ea",
+      "bytes": 125584,
+      "decoded_bytes": 618084
+    },
+    "georgian_terrace_lod1": {
+      "original_sha256": "8a917fc6e1300c7663bc03af7b2d93a2032ee79e3e857784e40680670fc09f31",
+      "runtime_sha256": "e4a4138927e95aa96f8334930f623425c0f5f146ba6af0012369364210ce365d",
+      "bytes": 1464,
+      "decoded_bytes": 5732
+    },
+    "iron_railing_3m_lod0": {
+      "original_sha256": "17a9f868c3270ff69181bb3545c93c99e8b3aa7a276aa1117a0c6d7e39da87fa",
+      "runtime_sha256": "3f4ae2aa1e2699e4a93d570100596841845fa43d4561d9c953349be905ece39c",
+      "bytes": 14124,
+      "decoded_bytes": 63832
+    },
+    "iron_railing_3m_lod1": {
+      "original_sha256": "85616752027bb5f6b91ba8ea75473bb26122288874fcca4afad3114152a5d0a8",
+      "runtime_sha256": "7f2515f0b34107dc019301e16d39d549b8848dad7b2d6bfafa1952e9b4516784",
+      "bytes": 9983,
+      "decoded_bytes": 41936
+    },
+    "oak_park_bench_lod0": {
+      "original_sha256": "c17697e7a24ff1bd9be0d2290d276fae63178ea409e838f9f3055cd6bd9197d6",
+      "runtime_sha256": "b9f4a555401ae3a494050f859de61f84586a9bda07d06420de1104daab66ccce",
+      "bytes": 11831,
+      "decoded_bytes": 53892
+    },
+    "oak_park_bench_lod1": {
+      "original_sha256": "1712d52732fb1452a62a1df1fc2695287fbbd2ccd900efe25588b5b6db3eaf5f",
+      "runtime_sha256": "3d10c1e384d8de249af9cf64c91a0ecfe703332ae41c5e76e0ee6c8ae72fa490",
+      "bytes": 3509,
+      "decoded_bytes": 15900
+    },
+    "stone_civic_house_lod0": {
+      "original_sha256": "e387439f73fb2b5e7d531cb331634277bbaa20c79513d16b63280988414e4a81",
+      "runtime_sha256": "6bff70a4ecf9780a4aecbc5e907c0344375028ab33b109c49cb1ccab4fc15064",
+      "bytes": 225047,
+      "decoded_bytes": 1179684
+    },
+    "stone_civic_house_lod1": {
+      "original_sha256": "a7628eb45a80fccd0cdaf694d5be30e3bf0b03d64f8e167084785023b231c92b",
+      "runtime_sha256": "b1e51e4c16662e48c6597250b219a99741022faeac12c798e54bbe51400dacf6",
+      "bytes": 1480,
+      "decoded_bytes": 5700
+    },
+    "victorian_shopfront_lod0": {
+      "original_sha256": "d8cbf5300773a2180acfa7e1608e1025f11b005ed3061973eaab7260bdd3d40f",
+      "runtime_sha256": "a80397859139f6f00ffddf9c77dd1cbaaa69269f3b5cc47b98c424a55dddf77b",
+      "bytes": 107908,
+      "decoded_bytes": 513220
+    },
+    "victorian_shopfront_lod1": {
+      "original_sha256": "e8286aafd05eb022da70871a1ca5ccf05a4ee31938b54c590b5c19a61bb06be8",
+      "runtime_sha256": "e7c4c542fb364785091a3b51e9fbb0d9023651c7b4de98ffa27eb147e58c5bf0",
+      "bytes": 3018,
+      "decoded_bytes": 9716
+    },
+    "wet_street_kerb_module_lod0": {
+      "original_sha256": "06d08de7805515246b0493c08915c54574ea6039fda5239d8226ac853e76f238",
+      "runtime_sha256": "aea5f6a69af3c79c55f1e03d9b7bdcf3998810b5b6186757b23e4b2bb8c800cf",
+      "bytes": 6426,
+      "decoded_bytes": 30488
+    },
+    "wet_street_kerb_module_lod1": {
+      "original_sha256": "2f51d2770f1b495cbeb5c86b1cdb7a09c244582bf3a1aea092b740eae1ff4d20",
+      "runtime_sha256": "a2883c2e30d1d880338ff8103fbbd7d2a3741d1d16fa8031a15eaed0f6d3a0f9",
+      "bytes": 1434,
+      "decoded_bytes": 6488
+    }
+  },
+  "textures": "Shared 512/256 opaque JPEG derivatives (color sRGB, normal/roughness linear)"
+}

@@ -119,6 +119,7 @@ export class KCMOStreetAtlasEngine {
     this.weatherState = { isRaining: false, surfaceFriction: 11.5, isDay: false, source: 'default' };
     this.osmStatus = 'pending';
     this.low = !!options.low;
+    this.londonAssetPreview = !!options.londonAssetPreview;
 
     this.mats = {
       asphalt: new THREE.MeshStandardMaterial({ color: 0x161922, roughness: 0.82, metalness: 0.12 }),
@@ -266,6 +267,7 @@ export class KCMOStreetAtlasEngine {
     pole.instanceMatrix.needsUpdate = true; bulb.instanceMatrix.needsUpdate = true; bulb.instanceColor.needsUpdate = true;
     this.worldGroup.add(pole, bulb);
     this.streetLamps = pts; this.lampMesh = bulb; this._lampBase = base;
+
   }
 
   /** Streetlights flicker out as Howard approaches. */
@@ -506,6 +508,8 @@ export class KCMOStreetAtlasEngine {
       list.forEach((b, i) => { m.makeScale(b.w, b.h, b.d); m.setPosition(b.x, 0, b.z); im.setMatrixAt(i, m); });
       im.instanceMatrix.needsUpdate = true; im.computeBoundingSphere();
       this.worldGroup.add(im);
+      // Visual-only metadata for the optional London environment kit.
+      if (this.londonAssetPreview) (this.londonBlockBatches ||= []).push({ key, list, mesh: im });
     }
   }
 

@@ -59,6 +59,7 @@ const coarse = window.matchMedia('(pointer: coarse)').matches;
 // Full quality on every device by default (Howard's call); ?quality=low brings back the low-power mode.
 const LOW = QUALITY_LOW;
 const params = new URLSearchParams(location.search);
+const LONDON_ASSET_PREVIEW = CITY.id === 'ldn' && params.get('london-assets') === '1' && kitOn('london-env');
 renderLive(document.getElementById('live-feeds'), CITY.id, CITY.name.toUpperCase());
 
 /* ---------- THE HIGHWAY: I-70 connects every Truth Ave city ---------- */
@@ -216,10 +217,10 @@ const singularity = new THREE.PointLight(0xd8b4fe, 0, 260, 1.2); scene.add(singu
    3. STATE
    ========================================================================== */
 const audio = new AxiomAudioSystem();
-const atlas = new KCMOStreetAtlasEngine(scene, { low: LOW });
+const atlas = new KCMOStreetAtlasEngine(scene, { low: LOW, londonAssetPreview: LONDON_ASSET_PREVIEW });
 // Truth Ave v2 kit: Kansas City City Hall on the western skyline, at its real bearing (414 E 12th St), held on the
 // horizon past 1.3 km. Scenery only — no collider, never blocks the run if it fails to load.
-let kcSkyline = null, stlSet = null;
+let kcSkyline = null, stlSet = null, londonEnvironment = null;
 if (CITY.kit && kitOn('skyline')) { const ch = atlas.latLonToMeters(39.0997, -94.5786); skylineLandmark(scene, 'kcmo_city_hall', { x: ch.x, z: ch.z, rotY: 0.2, maxDist: 1300, flood: 0xffc27a }).then((s) => { kcSkyline = s; }); }
 const armory = new AxiomArmorySystem(scene, camera);
 armory.reserve = (save.armory.ammo ||= {});
@@ -2123,6 +2124,7 @@ function animate() {
   scene.fog.color.copy(cityLook.frame(camera, uvAmt));
   if (kcSkyline) kcSkyline.tick(camera, scene.fog.color, 1 - WINDOW_LIGHTS.value * 0.8);
   if (stlSet) stlSet.tick(camera, scene.fog.color, WINDOW_LIGHTS.value);
+  londonEnvironment?.tick(camera, WINDOW_LIGHTS.value);
   draw();
 }
 
@@ -2215,6 +2217,12 @@ async function boot() {
   $('runner-name').placeholder = 'KC_Runner_' + String(Math.floor(Math.random() * 90) + 10);
   const btn = $('btn-start'); btn.disabled = false; btn.textContent = 'ENTER KCMO GRID (AUDIO + 3D)';
   showBoundNote();
+  // Opt-in during the rendering performance hold: the standard Nine Nightmares run stays unchanged.
+  if (LONDON_ASSET_PREVIEW) {
+    import('./london-environment.js').then(({ installLondonEnvironment }) =>
+      installLondonEnvironment(atlas, { low: LOW || coarse, wet: weather.isRaining })
+    ).then(kit => { londonEnvironment = kit; }).catch(err => console.warn('[London environment] Base scene retained:', err.message));
+  }
   void baseColliders;
 }
 boot().catch((err) => {

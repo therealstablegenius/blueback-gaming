@@ -1413,3 +1413,22 @@ test('every live game has its own privacy policy, reachable and linked', async (
  for (const [f, s] of Object.entries(links)) { assert.ok(readFileSync(F + f + '.html', 'utf8').includes(`href="/privacy/${s}"`), f); assert.ok(slugs.includes(s), s); }
  for (const s of ['river-ledger', 'ash-ledger', 'walls-ledger', 'werewolf-in-london']) assert.ok(readFileSync(F + 'truth-ave.js', 'utf8').includes(`'${s}'`) && slugs.includes(s), s);
 });
+
+test('London original asset preview streams 16 verified model payloads and both texture tiers, only by opt-in', async () => {
+ const {gunzipSync}=await import('node:zlib');const {createHash}=await import('node:crypto');
+ const root='axiom0-casino/floor/london3d', manifest=JSON.parse(readFileSync(join(root,'manifest.json'),'utf8'));
+ assert.equal(Object.keys(manifest.models).length,16);
+ for(const [name,m] of Object.entries(manifest.models)){
+  const path=join(root,'models',name+'.glb.gz'), data=readFileSync(path), glb=gunzipSync(data);
+  assert.equal(createHash('sha256').update(data).digest('hex'),m.runtime_sha256);assert.equal(glb.length,m.decoded_bytes);
+  assert.equal(glb.subarray(0,4).toString(),'glTF');assert.equal(glb.readUInt32LE(4),2);assert.equal(glb.readUInt32LE(8),glb.length);
+  const n=glb.readUInt32LE(12),g=JSON.parse(glb.subarray(20,20+n).toString());assert.ok(g.meshes.length>0);
+  for(const v of g.bufferViews)assert.ok((v.byteOffset||0)+v.byteLength<=g.buffers[0].byteLength);
+  for(const image of g.images||[]){assert.match(image.uri,/^\.\.\/textures\/[a-z_]+-[a-z]+-512\.jpg$/);
+    for(const size of [512,256])assert.ok(existsSync(resolve(root,'models',image.uri.replace('-512.jpg','-'+size+'.jpg'))));}
+  assert.ok(existsSync(join('dist-casino/casino-floor/london3d/models',name+'.glb.gz')));
+ }
+ const code=readFileSync('axiom0-casino/floor/truth-ave.js','utf8');
+ assert.match(code,/CITY\.id === 'ldn' && params\.get\('london-assets'\) === '1'/);
+ assert.match(code,/if \(LONDON_ASSET_PREVIEW\) \{\s*import\('\.\/london-environment\.js'\)/);
+});
