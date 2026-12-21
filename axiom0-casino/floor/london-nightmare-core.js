@@ -5,6 +5,7 @@
  * What you win carries to the end: the Tuning Fork (4) cracks the anchors, the silver rub (5) hurts the Beast.
  * Positions are where the fold dropped each scene, on open ground near the route; `fact` lines are true.
  */
+import { GNCInterceptGuidance } from './gnc-apn-guidance.js';
 const TAU = Math.PI * 2, FOLD_ANGLE = 47 * Math.PI / 180;
 const hyp = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
 
@@ -73,6 +74,17 @@ export const NIGHTMARES = [
     lose: '',
     fact: "Big Ben cracked in 1859, a few months after it first rang. They turned the bell and fitted a lighter hammer, and it has struck with a slightly odd note ever since." },
 ];
+
+/** A raven's dive: fast, but it can only turn so hard, so a late sidestep beats it and running straight doesn't. */
+export const RAVEN = Object.freeze({ speed: 12, turn: 22, dive: 2.6 });
+export function flyRaven(f, p, dt, k = 1) {
+  if (!f.gnc) { f.gnc = new GNCInterceptGuidance(4); f.t3 = new Float64Array(3); f.p3 = new Float64Array(3); f.v3 = new Float64Array(3); f.air = 0; }
+  const g = f.gnc, sp = RAVEN.speed * k; f.t3[0] = p.x; f.t3[2] = p.z; f.p3[0] = f.x; f.p3[2] = f.z;
+  if (f.air <= 0) { const d = hyp(f, p) || 1; g.reset(); f.v3[0] = (p.x - f.x) / d * sp; f.v3[2] = (p.z - f.z) / d * sp; f.air = RAVEN.dive; }
+  g.updateTargetTrack(f.t3, dt); const a = g.computeCommand(f.p3, f.v3, RAVEN.turn);
+  f.v3[0] += a[0] * dt; f.v3[2] += a[2] * dt; const v = Math.hypot(f.v3[0], f.v3[2]) || 1; f.v3[0] *= sp / v; f.v3[2] *= sp / v;
+  f.x += f.v3[0] * dt; f.z += f.v3[2] * dt; f.air -= dt; return f.air <= 0; // true: the dive is spent
+}
 
 export class NightmareRun {
   /** toMeters(lat, lon) → {x, z}; fold = {x, southZ} (southZ is the Fold's mouth, north is -z). */
@@ -143,7 +155,7 @@ export class NightmareRun {
     if (s.kind === 'beast' ? !p.inFold : (!p.onFoot || p.inFold || hyp(s, p) > s.r)) { this.active = null; this.cool = 2; ev.push({ t: 'leave', s }); return ev; }
     // Hunters lead you (Howard's Hyper-GNC prototype: 35% intercept, 65% straight pursuit). Regulars and wraiths just walk.
     const chase = (f, to, sp = f.speed * (1 + 0.15 * this.fold01)) => {
-      const d = hyp(f, to) || 1, lead = to === p && (f.kind === 'lion' || f.kind === 'raven' || f.kind === 'beast') ? 0.35 * Math.min(1, d / sp) : 0;
+      const d = hyp(f, to) || 1, lead = to === p && (f.kind === 'lion' || f.kind === 'beast') ? 0.35 * Math.min(1, d / sp) : 0;
       const tx = to.x + this.vel.x * lead, tz = to.z + this.vel.z * lead, q = Math.hypot(tx - f.x, tz - f.z) || 1, m = Math.min(q, sp * dt); f.x += (tx - f.x) / q * m; f.z += (tz - f.z) / q * m; return d;
     };
     const bounce = (f, r) => { const d = hyp(f, p) || 1; f.x = p.x + (f.x - p.x) / d * r; f.z = p.z + (f.z - p.z) / d * r; };
@@ -210,8 +222,8 @@ export class NightmareRun {
       const n = a.nodes[a.step]; if (hyp(n, p) < 2.4) { n.lit = false; n.done = true; if (++a.step >= 8) win(); else { a.nodes[a.step].lit = true; ev.push({ t: 'good' }); } }
     } else if (s.kind === 'forms') {
       a.count = `STAMPS ${a.step}/5`;
-      for (const f of cut(3.6)) { f.wait = 6; bounce(f, 14); }
-      for (const f of a.foes) { f.wait -= dt; if (f.wait <= 0 && chase(f, p) < 1.3) { hurt(5, f); f.wait = 4; bounce(f, 14); } }
+      for (const f of cut(3.6)) { f.wait = 6; f.air = 0; bounce(f, 14); }
+      for (const f of a.foes) { f.wait -= dt; if (f.wait > 0) continue; const spent = flyRaven(f, p, dt, 1 + 0.15 * this.fold01), hit = hyp(f, p) < 1.3; if (hit) hurt(5, f); if (hit || spent) { f.air = 0; f.wait = hit ? 4 : 2.5; bounce(f, 14); } }
       a.nodes.forEach((n, i) => { if (this.active === a && holdAt(n, 0.9, n.lit ? 'GET YOUR STAMP' : 'THIS WINDOW IS CLOSED')) {
         if (n.lit) { if (++a.step >= 5) win(); else { this.pickWindow(a, i); ev.push({ t: 'stamp' }); } } else { a.step = Math.max(0, a.step - 1); ev.push({ t: 'bad' }); } } });
     } else if (s.kind === 'bridge') {

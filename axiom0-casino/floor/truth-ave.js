@@ -767,7 +767,9 @@ function updateNightmare(dt, driving) {
     else if (e.t === 'bad' || e.t === 'boom') audio.thud(); else if (e.t === 'zap' || e.t === 'anchor') audio.shatter();
     if (state.phase !== 'running') return;
   }
-  const a = run.active; if (!a) return;
+  const a = run.active, roar = a && a.s.kind === 'bridge' ? a.meter * a.meter : 0; // the leviathan's rumble swells as it closes
+  if (roar || state.nmRoar) { audio.collapse(roar); state.nmRoar = roar > 0; }
+  if (!a) return;
   if (howard.active) howard.stun = Math.max(howard.stun, 0.4);
   if (a.prompt) { $('prompt').hidden = false; $('prompt').textContent = a.prompt; }
   if (run.holdsWave) state.truthEnteredAt += dt; // the wave waits for the duel

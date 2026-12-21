@@ -17,7 +17,7 @@ async function floor(name) {
  return import(pathToFileURL(join(dir, name.replace(/\.js$/, '.mjs'))).href);
 }
 const C = await floor('truth-ave-core.js');
-await floor('bb-music.js'); // the city profiles import the overseas mix
+await floor('gnc-apn-guidance.js'); await floor('bb-music.js'); // the city profiles import the overseas mix
 const CITYMOD = await floor('truth-ave-city.js');
 await floor('truth-ave-humans.js'); await floor('truth-ave-arsenal.js'); await floor('truth-ave-musclecar.js'); await floor('truth-ave-carphysics.js'); // modules other floor modules import
 
@@ -1321,6 +1321,12 @@ test('London: all nine nightmares can be won, are optional, and carry their rewa
  const lead = (vx) => { const r = new NightmareRun(toM, fold, rng), q = { x: fold.x, z: fold.southZ - 12, feet: 0, stage: 8, onFoot: true, inFold: true }; for (let i = 0; i < 40; i++) { q.x += vx / 60; r.update(1 / 60, q); } return r.active.foes[0].x - fold.x; };
  assert.ok(lead(5) > 0 && lead(-5) < 0);
  run.reset(); assert.equal(run.done.size + run.items.size, 0);
+});
+test('London: a guided raven catches a runner who jogs straight, and a late sidestep usually beats it', async () => {
+ const { flyRaven } = await floor('london-nightmare-core.js'), dt = 1 / 60;
+ const rate = (move) => { let hits = 0; for (let i = 0; i < 100; i++) { const q = i / 100 * Math.PI * 2, f = { x: 14 * Math.cos(q), z: 14 * Math.sin(q) }, p = { x: 0, z: 0 }, s = { dir: i % 2 ? 1 : -1 }; for (let k = 0; k < 156; k++) { p.x += move(Math.hypot(f.x - p.x, f.z - p.z), s) * dt; flyRaven(f, p, dt); assert.ok(Number.isFinite(f.x + f.z)); if (Math.hypot(f.x - p.x, f.z - p.z) < 1.3) { hits++; break; } } } return hits; };
+ assert.equal(rate(() => 0), 100); assert.ok(rate(() => 7.5) > 70, 'jogging straight is not safe'); assert.ok(rate((d, s) => { if (d < 3.6) s.go = 1; return s.go ? 13 * s.dir : 0; }) < 40, 'a sidestep is');
+ assert.ok(readFileSync('deploy/build-casino.mjs', 'utf8').includes("'gnc-apn-guidance.js'"));
 });
 test('London: the wolf shifts, burns rage, howls and turns back; only London loads it', async () => {
  const { LycanForm, LYCAN } = await floor('london-nightmare-core.js'), w = new LycanForm();
