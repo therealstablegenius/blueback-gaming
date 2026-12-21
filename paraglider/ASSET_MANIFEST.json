@@ -1,0 +1,53 @@
+{
+  "pack": "blueback-gaming-paraglider",
+  "name": "Slider Run — Paraglider: KC to St. Louis and Back",
+  "game": "Paraglider game: fly KCMO to STL for White Castle sliders, then fly STL back to KCMO for barbecue. GPS-tracked cross-country over the real I-70 corridor, full trick list, thermal flight model.",
+  "generated": "2026-12-20",
+  "style": "photorealistic",
+  "assets": [
+    {
+      "id": "kc-launch-golden-hour",
+      "file": "assets/kc-launch-golden-hour.webp",
+      "embeddedModule": "assets/kc-launch-golden-hour.js",
+      "format": "webp",
+      "width": 2048,
+      "height": 1152,
+      "bytes": 977734,
+      "sha256": "42f12372a1467c7336e6b542e5040f44cd17b81c415007f5fd21c560885a2c32",
+      "description": "Key art: launch above Kansas City at golden hour, wing inflating over the bluff, skyline and Missouri River behind."
+    },
+    {
+      "id": "cockpit-i70-gps",
+      "file": "assets/cockpit-i70-gps.webp",
+      "embeddedModule": "assets/cockpit-i70-gps.js",
+      "format": "webp",
+      "width": 2048,
+      "height": 1152,
+      "bytes": 820638,
+      "sha256": "70d0aff0741fb341d741aff9ff9f1e470c5dcc620bf2edb53b3f36aff7a0d06e",
+      "description": "First-person cockpit: boots, harness, vario + GPS deck, I-70 and the Missouri River far below, clouds at eye level."
+    },
+    {
+      "id": "stl-arch-whitecastle",
+      "file": "assets/stl-arch-whitecastle.webp",
+      "embeddedModule": "assets/stl-arch-whitecastle.js",
+      "format": "webp",
+      "width": 2048,
+      "height": 1152,
+      "bytes": 1012394,
+      "sha256": "c336d2e73ab8dee21453a61504e9afe40b53943ada6ffa63119fb5a8dd3596e1",
+      "description": "St. Louis arrival: banking toward the Gateway Arch with the White Castle landing target by the riverfront."
+    },
+    {
+      "id": "kc-return-bbq-dusk",
+      "file": "assets/kc-return-bbq-dusk.webp",
+      "embeddedModule": "assets/kc-return-bbq-dusk.js",
+      "format": "webp",
+      "width": 2048,
+      "height": 1152,
+      "bytes": 620336,
+      "sha256": "1ddaa15af8a6447e6feda86a556cfd4a79158d54358afbb3bcdbed9142de721f",
+      "description": "The return leg: dusk glide into Kansas City, skyline lights on, barbecue smoke rising from the pits below."
+    }
+  ]
+}
