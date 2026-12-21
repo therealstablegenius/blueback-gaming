@@ -1,0 +1,74 @@
+{
+  "approxMilesInMissouri": 250,
+  "direction": "Kansas City (mile 0 area) to St. Louis / Mississippi River (mile ~250)",
+  "game": "Truth and I-70",
+  "playerRig": {
+    "asset": "truth-logistics-rig-i70",
+    "id": "truth-logistics-rig",
+    "livery": "black and gold, Truth Logistics - Haul With Integrity. Deliver With Purpose."
+  },
+  "route": "Interstate 70 \u2014 Missouri, west to east",
+  "segments": [
+    {
+      "gameplay": "start, tutorial, first load check",
+      "mile": "0-25",
+      "order": 1,
+      "segment": "Kansas City / Independence",
+      "terrain": "urban interstate, downtown loop, stadium corridor"
+    },
+    {
+      "gameplay": "cruise, fuel management",
+      "mile": "50-75",
+      "order": 2,
+      "segment": "Odessa / Concordia",
+      "terrain": "open farmland, two-lane-feel stretches, grain elevators"
+    },
+    {
+      "gameplay": "river crossing event",
+      "mile": "~100",
+      "order": 3,
+      "segment": "Boonville / Missouri River crossing",
+      "terrain": "river bridge, bluffs"
+    },
+    {
+      "gameplay": "night rain chase stage (see i70-night-chase-columbia)",
+      "keyArt": "i70-night-chase-columbia",
+      "mile": "124-128",
+      "order": 4,
+      "segment": "Columbia",
+      "terrain": "college town, Exit 126 Columbia / Exit 127 Providence Blvd in key art"
+    },
+    {
+      "gameplay": "rest / repair / load swap node",
+      "mile": "~148",
+      "order": 5,
+      "segment": "Kingdom City / Fulton",
+      "terrain": "truck stops, US-54 junction"
+    },
+    {
+      "gameplay": "weigh station + inspection (truth checkpoint)",
+      "keyArt": "i70-weigh-station-missouri",
+      "mile": "190-200",
+      "order": 6,
+      "segment": "Warrenton / Wright City",
+      "terrain": "rolling hills, weigh station country"
+    },
+    {
+      "gameplay": "traffic density rises",
+      "mile": "~225",
+      "order": 7,
+      "segment": "St. Charles",
+      "terrain": "Missouri River, historic town, metro approach"
+    },
+    {
+      "gameplay": "final delivery, truth verified",
+      "keyArt": "i70-missouri-key-art",
+      "mile": "~250",
+      "order": 8,
+      "segment": "St. Louis / Gateway Arch",
+      "terrain": "urban, Arch, Mississippi River bridge"
+    }
+  ],
+  "truthLoop": "Haul for Truth Logistics. At every weigh station / checkpoint, your papers, weight, and load record are checked against the ledger - the truth has to match the record (AXIOM0 evidence rules). Clean checks pay; mismatches cost time and heat.",
+  "existingGame": "Feeds the live I-70 run in axiom0-casino/floor/i70.js + i70-exits.js (KC <-> St. Louis, 250.06 mi, real exits, Highway Patrol radar - 80+ in a 70 triggers pursuit) and Truth Ave city stops via truth-ave-travel.js. Art here is photorealistic reference / screen art for that run; route segments align to i70-exits.js mileposts (Columbia exits 124-128A, Hermann exit 175, St. Louis 249B)."
+}

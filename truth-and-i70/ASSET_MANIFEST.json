@@ -1,0 +1,70 @@
+{
+  "assets": [
+    {
+      "file": "assets/i70-missouri-key-art.webp",
+      "format": "webp",
+      "height": 1152,
+      "id": "i70-missouri-key-art",
+      "sha256": "929746ef275777c65b9729a6460773c8fd9939315a625038bdaf14e3e5a54d89",
+      "subject": "I-70 East across Missouri at sunset, mile 117, St. Louis 250, Gateway Arch on horizon, semi traffic, farmland",
+      "use": [
+        "key-art",
+        "title-screen",
+        "loading-screen"
+      ],
+      "width": 2048,
+      "embedded": "assets/i70-missouri-key-art.js"
+    },
+    {
+      "file": "assets/truth-logistics-rig-i70.webp",
+      "format": "webp",
+      "height": 1152,
+      "id": "truth-logistics-rig-i70",
+      "sha256": "5ce4a9ddf869da97f29db732378778fdc830636dee3afa171a802d75edf62b50",
+      "subject": "Truth Logistics black-and-gold semi rig, full side profile on I-70, Welcome to Missouri sign",
+      "use": [
+        "player-rig-selection",
+        "livery-reference",
+        "garage-screen"
+      ],
+      "width": 2048,
+      "embedded": "assets/truth-logistics-rig-i70.js"
+    },
+    {
+      "file": "assets/i70-weigh-station-missouri.webp",
+      "format": "webp",
+      "height": 1152,
+      "id": "i70-weigh-station-missouri",
+      "sha256": "4e1f926434e192f0c68c966bb054d09d3613e795cfa58c430db232a040dae2cf",
+      "subject": "Missouri I-70 weigh station / Highway Patrol commercial vehicle enforcement, scale house, trucks on scales",
+      "use": [
+        "weigh-station-gameplay-node",
+        "inspection-reference",
+        "truth-checkpoint"
+      ],
+      "width": 2048,
+      "embedded": "assets/i70-weigh-station-missouri.js"
+    },
+    {
+      "file": "assets/i70-night-chase-columbia.webp",
+      "format": "webp",
+      "height": 1152,
+      "id": "i70-night-chase-columbia",
+      "sha256": "bb3bf4a769006076c067853fcd97911a804e864a34577ebd06d8a231ef89360d",
+      "subject": "Night rain police chase on I-70 West at Columbia, Exit 126/127, Missouri State Highway Patrol, wet highway reflections",
+      "use": [
+        "chase-mode-key-art",
+        "night-weather-reference",
+        "mission-screen"
+      ],
+      "width": 2048,
+      "embedded": "assets/i70-night-chase-columbia.js"
+    }
+  ],
+  "created": "2026-12-20",
+  "notes": "Photorealistic realistic-highway concept/reference assets for Truth and I-70 (2048x1152 WebP). Scene art, selection/loading screens, and 3D environment reference for the real I-70 corridor across Missouri. Not rigged 3D models. Some signage in concept art carries real carrier names from the reference generation - replace with in-game Truth Logistics / Blueback livery before public release.",
+  "owner": "Howard Rice Media / Blueback Gaming",
+  "pack": "blueback-gaming-truth-and-i70",
+  "status": "concept-assets-ready-for-integration",
+  "version": "0.1.0"
+}
