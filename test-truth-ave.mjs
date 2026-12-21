@@ -1053,3 +1053,34 @@ test('Blueback Heist: prep jobs from the other games, what they buy, the door ha
  const build = fs.readFileSync('deploy/build-casino.mjs', 'utf8'); for (const f of ['heist.html', 'heist.js', 'heist.css', 'heist-core.js', 'heist-hook.js']) assert.ok(build.includes(`'${f}'`), f);
  assert.match(fs.readFileSync('axiom0-casino/floor/index.html', 'utf8'), /wc-heist" href="\/heist"/); assert.ok(fs.readFileSync('axiom0-casino/floor/manual.html', 'utf8').includes('id="heist"'));
 });
+
+test('Inside the house: four floors, the switchback stairs both ways, the walls, MF DOOM on every TV (official uploads), the TV picture fit', async () => {
+ const fs = await import('node:fs');
+ const H = await floor('estate-house.js');
+ assert.equal(H.LEVELS, 4); assert.ok(H.TVS.length >= 8); for (let L = 0; L < 4; L++) assert.ok(H.TVS.some((t) => t.level === L), 'a TV on every floor ' + L);
+ assert.equal(H.DOOM_VIDEOS.length, 4); for (const v of H.DOOM_VIDEOS) { assert.match(v.id, /^[\w-]{11}$/); assert.ok(['MF Doom - Topic', 'Stones Throw'].includes(v.by)); }
+ const walk = (p, dx, dz, n) => { for (let k = 0; k < n; k++) p = H.houseStep(p, p.x + dx, p.z + dz); return p; };
+ // ground floor: the east flight climbs south to the second floor
+ let p = walk({ x: 1.2, z: -8, level: 1, on: null }, 0, 0.05, 220); assert.deepEqual([p.level, p.on], [2, null]); assert.ok(Math.abs(p.y - H.FLOOR_H) < 1e-6);
+ // second floor: the west flight climbs north to the third
+ p = walk({ x: -1.2, z: 2, level: 2, on: null }, 0, -0.05, 220); assert.deepEqual([p.level, p.on], [3, null]); assert.ok(Math.abs(p.y - 2 * H.FLOOR_H) < 1e-6);
+ // third floor back down the west flight, then the east flight down to the ground floor
+ p = walk({ x: -1.2, z: -8, level: 3, on: null }, 0, 0.05, 220); assert.equal(p.level, 2); p = walk({ x: 1.2, z: 2, level: 2, on: null }, 0, -0.05, 220); assert.equal(p.level, 1);
+ // ground floor down the west flight to the basement
+ p = walk({ x: -1.2, z: -8, level: 1, on: null }, 0, 0.05, 220); assert.deepEqual([p.level], [0]); assert.ok(Math.abs(p.y + H.FLOOR_H) < 1e-6);
+ // you can't step into the opening from the side or off the top of the house
+ p = walk({ x: -1.2, z: 3, level: 1, on: null }, 0, -0.05, 100); assert.equal(p.level, 1); assert.ok(p.z >= 1, 'the opening over the basement flight has a rail');
+ p = walk({ x: 1.2, z: 3, level: 3, on: null }, 0, -0.05, 100); assert.equal(p.level, 3, 'no flight above the third floor');
+ // walls: the outer shell and the room walls hold; doorways let you through
+ p = walk({ x: 0, z: 7, level: 1, on: null }, 0, 0.05, 100); assert.ok(p.z < 9 - 0.3);
+ p = walk({ x: -4, z: 3.8, level: 1, on: null }, -0.05, 0, 300); assert.ok(p.x < -6.5, 'through the great room doorway');
+ p = walk({ x: -4, z: -5, level: 1, on: null }, -0.05, 0, 300); assert.ok(p.x > -6, 'the wall stops you');
+ assert.equal(H.roomAt(1, -12, 0).name, 'THE GREAT ROOM'); assert.equal(H.roomAt(0, -12, 0).name, 'THE THEATER'); assert.equal(H.roomAt(3, -12, 0).name, 'THE VAULT · STUDIO');
+ // the TV picture: a w × h element maps exactly onto the four projected corners
+ const q = [{ x: 100, y: 50 }, { x: 420, y: 80 }, { x: 400, y: 300 }, { x: 120, y: 280 }], m = H.homography(640, 360, q);
+ const map = (X, Y) => { const w = m[3] * X + m[7] * Y + m[15]; return { x: (m[0] * X + m[4] * Y + m[12]) / w, y: (m[1] * X + m[5] * Y + m[13]) / w }; };
+ for (const [X, Y, k] of [[0, 0, 0], [640, 0, 1], [640, 360, 2], [0, 360, 3]]) { const r = map(X, Y); assert.ok(Math.abs(r.x - q[k].x) < 1e-6 && Math.abs(r.y - q[k].y) < 1e-6, 'corner ' + k); }
+ // wired into the estates and shipped
+ const es = fs.readFileSync('axiom0-casino/floor/estates.js', 'utf8'); assert.match(es, /kind: 'house', label: 'Go inside the house'/); assert.match(es, /youtube-nocookie\.com\/embed/);
+ assert.ok(fs.readFileSync('deploy/build-casino.mjs', 'utf8').includes("'estate-house.js'")); assert.ok(fs.readFileSync('axiom0-casino/floor/manual.html', 'utf8').includes('id="house"'));
+});

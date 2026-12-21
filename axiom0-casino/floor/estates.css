@@ -105,3 +105,8 @@ body.cockpit #es-gps { bottom: 64px; }
 .rf-panel button.go { background: #dc2626; border-color: #dc2626; }
 .rf-raid-btn { position: fixed; right: 12px; top: 200px; z-index: 22; background: #b91c1c; color: #fff; border: 1px solid #fca5a5; border-radius: 10px; padding: 8px 12px; font: 800 13px system-ui; cursor: pointer; }
 .rf-raid-btn[hidden] { display: none; }
+
+/* ---------------- Inside the house: the live TV picture, fitted over the screen ---------------- */
+.es-tv-frame { position: fixed; left: 0; top: 0; width: 640px; height: 360px; border: 0; transform-origin: 0 0; z-index: 6; pointer-events: none; background: #000; }
+.es-tv-frame[hidden] { display: none; }
+.es-tv-frame.away { opacity: 0; }

@@ -30,6 +30,7 @@ import { arriveCity, CITY_GAME } from './truth-ave-travel.js';
 import { createChat, chatTyping } from './bb-chat.js';
 import { SFX, hoofInterval } from './bb-sfx.js';
 import { RanchFight } from './estate-raid.js';
+import { buildHouse, paintTV, homography, houseStep, DOOR as HOUSE_DOOR, DOOM_VIDEOS, LEVEL_NAMES, roomAt, FLOOR_H, GROUND_LEVEL, TVS } from './estate-house.js';
 import { HANDS_OFFLINE, HANDS_DEFENDED, loseRanch, winRanch, payToll } from './estate-raid-core.js';
 import { heistJob } from './heist-hook.js';
 
@@ -169,6 +170,7 @@ function use() {
   if ((near.kind === 'plane' || near.kind === 'jet') && (me.horse || st.wagon)) { toast('Get down off the horse first.'); return; }
   if (near.kind === 'plane') { pickAircraft(near.plane); openPlan(); return; }
   if (near.kind === 'jet') { openPlan(); return; }
+  if (near.kind === 'house') { if (me.horse || st.wagon || st.tractor) { toast('Leave the horse outside.'); return; } enterHouse(b); return; }
 }
 
 /* ---------------- sounds of the land: animals, hooves on grass or pavement, birds, wind, the chase ---------------- */
@@ -765,6 +767,7 @@ addEventListener('keydown', (e) => {
   keys.add(e.code);
   if (e.code === 'Escape') { openMenu(); return; }
   if (st.mode === 'estate' && e.code === 'KeyE') use();
+  else if (st.mode === 'house' && e.code === 'KeyE' && !e.repeat) houseUse();
   if (fight.active && e.code === 'KeyX') fight.trigger = true; if (fight.active && e.code === 'KeyR') fight.reload(); if (fight.active && e.code === 'KeyC') fight.medkit();
   if (st.mode !== 'flight' || !jet) return;
   if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault();
@@ -814,15 +817,16 @@ renderer.domElement.addEventListener('pointerdown', (e) => { if (fight.active &&
 addEventListener('pointermove', (e) => {
   const locked = document.pointerLockElement === renderer.domElement; if (!locked && !drag) return;
   const dx = locked ? e.movementX : e.clientX - drag.x, dy = locked ? e.movementY : e.clientY - drag.y; if (drag) { drag.x = e.clientX; drag.y = e.clientY; }
-  if (coarse && st.mode === 'estate' && drag && drag.x < innerWidth / 2) return; // left half = move stick on touch
+  if (coarse && (st.mode === 'estate' || st.mode === 'house') && drag && drag.x < innerWidth / 2) return; // left half = move stick on touch
   if (st.mode === 'estate') { me.camYaw -= dx * 0.004; me.camPitch = clamp(me.camPitch + dy * 0.003, -0.2, 1.2); }
+  else if (st.mode === 'house') { hs.yaw -= dx * 0.003; hs.pitch = clamp(hs.pitch - dy * 0.003, -1.2, 1.2); }
   else if (st.mode === 'flight') { look.yaw = clamp(look.yaw - dx * 0.003, -2.4, 2.4); look.pitch = clamp(look.pitch - dy * 0.003, -0.9, 0.7); }
 });
 // touch: estate move-stick on the left half; flight stick + throttle slider + buttons
 const touchMove = { x: 0, y: 0 }, touchStick = { x: 0, y: 0 }, touchHold = new Set();
 if (coarse) {
   let mv = null;
-  renderer.domElement.addEventListener('touchstart', (e) => { for (const t of e.changedTouches) if (st.mode === 'estate' && t.clientX < innerWidth / 2 && !mv) mv = { id: t.identifier, x: t.clientX, y: t.clientY }; }, { passive: true });
+  renderer.domElement.addEventListener('touchstart', (e) => { for (const t of e.changedTouches) if ((st.mode === 'estate' || st.mode === 'house') && t.clientX < innerWidth / 2 && !mv) mv = { id: t.identifier, x: t.clientX, y: t.clientY }; }, { passive: true });
   renderer.domElement.addEventListener('touchmove', (e) => { for (const t of e.changedTouches) if (mv && t.identifier === mv.id) { touchMove.x = clamp((t.clientX - mv.x) / 60, -1, 1); touchMove.y = clamp(-(t.clientY - mv.y) / 60, -1, 1); } }, { passive: true });
   renderer.domElement.addEventListener('touchend', (e) => { for (const t of e.changedTouches) if (mv && t.identifier === mv.id) { mv = null; touchMove.x = touchMove.y = 0; } }, { passive: true });
   const stick = $('t-stick'), knob = stick.querySelector('i');
@@ -891,6 +895,61 @@ const comms = createChat({
   world: 'sky', scene, title: 'pilots and neighbours', bottom: 340,
 });
 if (!params.has('offline')) netConnect();
+
+/* ---------------- Inside the house: four floors, every room, MF DOOM on every TV ---------------- */
+for (const b of Object.values(estates)) b.interact.push({ kind: 'house', label: 'Go inside the house', x: 0, z: 16.5, r: 4.5 });
+const hs = { house: null, estate: null, x: 0, z: 7.5, level: GROUND_LEVEL, on: null, y: 0, yaw: 0, pitch: 0, tvOn: false, cur: null, frame: null, paintT: 0 };
+const houses = {};
+const tvFrame = document.createElement('iframe'); tvFrame.className = 'es-tv-frame'; tvFrame.title = 'MF DOOM on the TV'; tvFrame.allow = 'autoplay; encrypted-media'; tvFrame.hidden = true; document.body.append(tvFrame);
+function enterHouse(b) {
+  const id = b.e.id; if (!houses[id]) { houses[id] = buildHouse(b.e); scene.add(houses[id].root); }
+  const H = houses[id], py = b.pad.h ?? ground(b.e.x, b.e.z); H.root.position.set(b.e.x, py - 140, b.e.z); H.root.visible = true; // the interior lives below the estate, out of sight from outside
+  Object.assign(hs, { house: H, estate: id, x: 0, z: 7.6, level: GROUND_LEVEL, on: null, y: 0, yaw: 0, pitch: 0, cur: null });
+  st.mode = 'house'; me.mesh.visible = false; jukebox?.stop(); $('es-prompt').hidden = true;
+  if (!coarse) renderer.domElement.requestPointerLock?.();
+  toast(`Inside ${b.e.estate}. WASD to walk, mouse to look, the grand staircase goes from the basement to the third floor. Every TV plays MF DOOM: E turns them on. E at the front door to step out.`, 7000);
+}
+function leaveHouse() {
+  const b = estates[hs.estate]; st.mode = 'estate'; me.mesh.visible = true; tvFrame.hidden = true; tvFrame.src = 'about:blank'; hs.tvOn = false; hs.cur = null;
+  if (hs.house) hs.house.root.visible = false; placeAtEstate(hs.estate, { x: b.e.x, z: b.e.z + 19, yaw: 0 }); me.camYaw = 0;
+}
+function nearTV() {
+  if (!hs.house) return null; let best = null, d0 = 1e9;
+  for (const tv of hs.house.tvs) { if (tv.level !== hs.level || hs.on !== null) continue; const d = Math.hypot(tv.x - hs.x, tv.z - hs.z); if (d < 10 && d < d0) { d0 = d; best = tv; } }
+  return best;
+}
+function houseUse() {
+  if (hs.level === GROUND_LEVEL && hs.on === null && Math.hypot(hs.x - HOUSE_DOOR.x, hs.z - HOUSE_DOOR.z) < HOUSE_DOOR.r) { leaveHouse(); return; }
+  const tv = nearTV(); if (!tv) return;
+  hs.tvOn = !hs.tvOn; hs.cur = null; if (!hs.tvOn) { tvFrame.hidden = true; tvFrame.src = 'about:blank'; toast('TVs off.', 1500); } else toast(`${DOOM_VIDEOS[tv.v % DOOM_VIDEOS.length].title} — on every TV in the house now.`, 3500);
+}
+const _v = new THREE.Vector3();
+function houseFrame(dt) {
+  const H = hs.house; if (!H) return;
+  // walk
+  let f = 0, r = 0; if (!chatTyping()) { if (keys.has('KeyW') || keys.has('ArrowUp')) f += 1; if (keys.has('KeyS') || keys.has('ArrowDown')) f -= 1; if (keys.has('KeyD') || keys.has('ArrowRight')) r += 1; if (keys.has('KeyA') || keys.has('ArrowLeft')) r -= 1; }
+  f += touchMove.y; r += touchMove.x;
+  if (Math.abs(f) + Math.abs(r) > 0.05) { const sp = (keys.has('ShiftLeft') || keys.has('ShiftRight') ? 4.2 : 2.4) * dt, n = Math.hypot(f, r) || 1, fx = -Math.sin(hs.yaw), fz = -Math.cos(hs.yaw), rx = Math.cos(hs.yaw), rz = -Math.sin(hs.yaw);
+    const p = houseStep(hs, hs.x + (fx * f + rx * r) / n * sp, hs.z + (fz * f + rz * r) / n * sp); Object.assign(hs, p); }
+  else hs.y = hs.on !== null ? hs.y : (hs.level - GROUND_LEVEL) * FLOOR_H;
+  const o = H.root.position; camera.position.set(o.x + hs.x, o.y + hs.y + 1.65, o.z + hs.z); camera.rotation.set(hs.pitch, hs.yaw, 0, 'YXZ');
+  H.levels.forEach((g, L) => { g.visible = Math.abs(L - hs.level) <= 1; });
+  // where am I
+  const room = roomAt(hs.level, hs.x, hs.z); $('es-where').textContent = `${estates[hs.estate].e.estate} · ${hs.on !== null ? 'THE GRAND STAIRCASE' : `${LEVEL_NAMES[hs.level]} · ${room ? room.name : ''}`}`;
+  const atDoor = hs.level === GROUND_LEVEL && hs.on === null && Math.hypot(hs.x - HOUSE_DOOR.x, hs.z - HOUSE_DOOR.z) < HOUSE_DOOR.r, tv = nearTV(), p = $('es-prompt');
+  p.hidden = !(atDoor || tv); if (atDoor) p.textContent = `${coarse ? 'TAP' : 'E'} — step outside`; else if (tv) p.textContent = `${coarse ? 'TAP' : 'E'} — ${hs.tvOn ? 'turn the TVs off' : `turn on the ${tv.name.toLowerCase()}`}`;
+  // TV pictures (the rooms on this floor), ~12 times a second
+  hs.paintT -= dt; if (hs.paintT <= 0) { hs.paintT = 0.08; for (const t of H.tvs) if (t.level === hs.level) paintTV(t, st.t, hs.tvOn); }
+  // the live player rides on the TV you're looking at
+  if (hs.tvOn && tv) {
+    if (hs.cur !== tv) { hs.cur = tv; const v = DOOM_VIDEOS[tv.v % DOOM_VIDEOS.length].id; tvFrame.src = `https://www.youtube-nocookie.com/embed/${v}?autoplay=1&playsinline=1&controls=0&rel=0&loop=1&playlist=${v}`; }
+    const pts = [[-1, 1], [1, 1], [1, -1], [-1, -1]].map(([sx, sy]) => { _v.set(sx * tv.w / 2, sy * tv.h / 2, 0); tv.screen.localToWorld(_v); _v.project(camera); return { x: (_v.x + 1) / 2 * innerWidth, y: (1 - _v.y) / 2 * innerHeight, z: _v.z }; });
+    const facing = Math.cos(tv.yaw) * 0 + (Math.sin(tv.yaw) * (hs.x - tv.x) + Math.cos(tv.yaw) * (hs.z - tv.z)) > 0;
+    const m = pts.every((q) => q.z < 1 && q.z > -1) && facing ? homography(640, 360, pts) : null;
+    if (m) { tvFrame.hidden = false; tvFrame.style.transform = `matrix3d(${m.map((k) => k.toFixed(6)).join(',')})`; tvFrame.classList.remove('away'); }
+    else tvFrame.classList.add('away'); // keeps playing (you still hear it), just out of sight
+  } else if (hs.tvOn) tvFrame.classList.add('away');
+}
 
 /* ---------------- Ranch raids: fight for someone's ranch, or defend yours (Truth Ave arsenal) ---------------- */
 const ezSay = (text) => { const c = copilot(); c.show(true); c.say(text, {}, 0, true); };
@@ -975,6 +1034,7 @@ function loop(now) {
   requestAnimationFrame(loop);
   const dt = Math.min(0.05, (now - last) / 1000); last = now; st.t += dt;
   if (st.mode !== 'estate') { st.amb?.update({ speed: 0, vol: 0 }); farmEl.hidden = true; }
+  if (st.mode === 'house') houseFrame(dt);
   if (st.mode === 'estate') { walk(dt); fight.update(dt); raidFrame(dt); missionFrame(dt); storyFrame(dt); beatFrame(dt); landSounds(dt); st.farmT = (st.farmT || 0) - dt; if (st.farmT <= 0) { st.farmT = 1.5; farmHud(); } }
   else if (st.mode === 'flight' && jet && !st.paused) flyFrame(dt);
   else if (st.mode === 'menu') { const e = ESTATE[deeds().owned[0] || 'kc'], a = st.t * 0.05; const py = estates[e.id].pad.h ?? 0; camera.position.set(e.x + Math.sin(a) * 260, py + 90, e.z + Math.cos(a) * 260); camera.lookAt(e.x, py + 10, e.z - 60); }
@@ -998,5 +1058,5 @@ const at = params.get('at');
 if (at && deeds().owned.includes(at)) enterEstate(at, true);
 addEventListener('pagehide', autosave);
 
-window.Estates = { fight, raid, raidReceive, netSent: [], enterEstate, get st() { return st; }, get me() { return me; }, airPatrol, startStory, storyArrive: (id) => storyArrive(ESTATE[id]), get story() { return st.story; }, beat, startTractor: () => startTractor(estates[st.estate]), endTractor, paintField, farmHud, sfx, get jukebox() { return jukebox; }, get ezc() { return ezc; }, simulateGround(sec) { for (let i = 0; i < sec * 30 && st.mode === 'estate'; i++) { st.t += 1 / 30; walk(1 / 30); missionFrame(1 / 30); } }, keys, startMission, openStable, mount, dismount, setPets, patrol, get mission() { return st.mission; }, terrain, ground, simulate(sec) { for (let i = 0; i < sec * 60 && st.mode === 'flight' && jet && !st.ended; i++) { st.t += 1 / 60; flyFrame(1 / 60); } }, toggleAP: () => toggleAP(), autoland: () => autoland(), ptt: () => ptt(), setView: (v) => setView(v), camera, scene, renderer, st, estates, get jet() { return jet; }, get atc() { return atc; }, get av() { return av; }, startFlight, enterEstate, autosave, me, imagery, deeds, buyDeed, net, comms, toLonLat };
+window.Estates = { hs, enterHouse, leaveHouse, houseUse, houseStepFn: houseStep, fight, raid, raidReceive, netSent: [], enterEstate, get st() { return st; }, get me() { return me; }, airPatrol, startStory, storyArrive: (id) => storyArrive(ESTATE[id]), get story() { return st.story; }, beat, startTractor: () => startTractor(estates[st.estate]), endTractor, paintField, farmHud, sfx, get jukebox() { return jukebox; }, get ezc() { return ezc; }, simulateGround(sec) { for (let i = 0; i < sec * 30 && st.mode === 'estate'; i++) { st.t += 1 / 30; walk(1 / 30); missionFrame(1 / 30); } }, keys, startMission, openStable, mount, dismount, setPets, patrol, get mission() { return st.mission; }, terrain, ground, simulate(sec) { for (let i = 0; i < sec * 60 && st.mode === 'flight' && jet && !st.ended; i++) { st.t += 1 / 60; flyFrame(1 / 60); } }, toggleAP: () => toggleAP(), autoland: () => autoland(), ptt: () => ptt(), setView: (v) => setView(v), camera, scene, renderer, st, estates, get jet() { return jet; }, get atc() { return atc; }, get av() { return av; }, startFlight, enterEstate, autosave, me, imagery, deeds, buyDeed, net, comms, toLonLat };
 void DEED_PRICE; void pfdCanvas;
