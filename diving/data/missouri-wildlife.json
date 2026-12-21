@@ -1,0 +1,128 @@
+{
+  "fish": [
+    {
+      "id": "bluegill",
+      "name": "Bluegill",
+      "lengthM": 0.18,
+      "depthM": [
+        2,
+        12
+      ],
+      "count": 24,
+      "habit": "school"
+    },
+    {
+      "id": "largemouth",
+      "name": "Largemouth bass",
+      "lengthM": 0.45,
+      "depthM": [
+        3,
+        18
+      ],
+      "count": 8,
+      "habit": "cruise"
+    },
+    {
+      "id": "smallmouth",
+      "name": "Smallmouth bass",
+      "lengthM": 0.4,
+      "depthM": [
+        4,
+        20
+      ],
+      "count": 6,
+      "habit": "cruise"
+    },
+    {
+      "id": "crappie",
+      "name": "Black crappie",
+      "lengthM": 0.25,
+      "depthM": [
+        30,
+        46
+      ],
+      "count": 22,
+      "habit": "school"
+    },
+    {
+      "id": "walleye",
+      "name": "Walleye",
+      "lengthM": 0.5,
+      "depthM": [
+        12,
+        35
+      ],
+      "count": 6,
+      "habit": "cruise"
+    },
+    {
+      "id": "channelcat",
+      "name": "Channel catfish",
+      "lengthM": 0.6,
+      "depthM": [
+        20,
+        60
+      ],
+      "count": 5,
+      "habit": "bottom"
+    },
+    {
+      "id": "flathead",
+      "name": "Flathead catfish",
+      "lengthM": 1.1,
+      "depthM": [
+        40,
+        50
+      ],
+      "count": 3,
+      "habit": "bottom"
+    },
+    {
+      "id": "paddlefish",
+      "name": "Paddlefish",
+      "lengthM": 1.5,
+      "depthM": [
+        8,
+        40
+      ],
+      "count": 4,
+      "habit": "cruise"
+    },
+    {
+      "id": "gar",
+      "name": "Longnose gar",
+      "lengthM": 1,
+      "depthM": [
+        0.5,
+        4
+      ],
+      "count": 5,
+      "habit": "surface"
+    },
+    {
+      "id": "sturgeon",
+      "name": "Lake sturgeon",
+      "lengthM": 1.4,
+      "depthM": [
+        60,
+        105
+      ],
+      "count": 2,
+      "habit": "bottom"
+    }
+  ],
+  "other": [
+    "Common snapping turtle",
+    "Red-eared slider",
+    "Ozark hellbender",
+    "Crayfish",
+    "Freshwater mussels",
+    "Ozark cavefish",
+    "Grotto salamander",
+    "White-tailed deer",
+    "Wild turkey",
+    "Great blue heron",
+    "Bald eagle"
+  ],
+  "note": "Every species lives in Missouri. Paddlefish is the state aquatic animal."
+}

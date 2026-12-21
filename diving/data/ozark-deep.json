@@ -1,0 +1,436 @@
+{
+  "lake": {
+    "name": "Cipher Hollow Lake",
+    "lat0": 38.0571,
+    "lon0": -92.7184,
+    "town": "Cipher Hollow",
+    "flooded": 1931,
+    "note": "Fictional lake and town set in the real Missouri Ozarks."
+  },
+  "depthsFt": {
+    "town": 151,
+    "bluffAndCave": 390,
+    "deepestCaveChamber": 443
+  },
+  "town": [
+    {
+      "name": "CIPHER HOLLOW BANK",
+      "x": -30,
+      "z": -20,
+      "w": 14,
+      "d": 12,
+      "h": 7,
+      "kind": "brick",
+      "intact": true
+    },
+    {
+      "name": "GENERAL STORE",
+      "x": 20,
+      "z": -20,
+      "w": 16,
+      "d": 12,
+      "h": 6,
+      "kind": "wood",
+      "intact": false
+    },
+    {
+      "name": "FIRST CHURCH",
+      "x": -40,
+      "z": 40,
+      "w": 14,
+      "d": 22,
+      "h": 9,
+      "kind": "stone",
+      "intact": false
+    },
+    {
+      "name": "SCHOOLHOUSE",
+      "x": 40,
+      "z": 45,
+      "w": 14,
+      "d": 12,
+      "h": 6,
+      "kind": "wood",
+      "intact": false
+    },
+    {
+      "name": "POST OFFICE",
+      "x": -30,
+      "z": -60,
+      "w": 10,
+      "d": 10,
+      "h": 6,
+      "kind": "brick",
+      "intact": true
+    },
+    {
+      "name": "HOTEL",
+      "x": 25,
+      "z": -65,
+      "w": 18,
+      "d": 14,
+      "h": 10,
+      "kind": "brick",
+      "intact": false
+    },
+    {
+      "name": "HOUSE",
+      "x": -75,
+      "z": 0,
+      "w": 10,
+      "d": 10,
+      "h": 6,
+      "kind": "wood",
+      "intact": false
+    },
+    {
+      "name": "HOUSE",
+      "x": 75,
+      "z": 0,
+      "w": 10,
+      "d": 10,
+      "h": 6,
+      "kind": "wood",
+      "intact": false
+    },
+    {
+      "name": "HOUSE",
+      "x": -75,
+      "z": -45,
+      "w": 10,
+      "d": 10,
+      "h": 6,
+      "kind": "wood",
+      "intact": true
+    },
+    {
+      "name": "HOUSE",
+      "x": 70,
+      "z": -45,
+      "w": 10,
+      "d": 10,
+      "h": 6,
+      "kind": "wood",
+      "intact": false
+    },
+    {
+      "name": "FEED MILL",
+      "x": 0,
+      "z": -110,
+      "w": 16,
+      "d": 12,
+      "h": 12,
+      "kind": "wood",
+      "intact": false
+    }
+  ],
+  "treasure": [
+    {
+      "building": "CIPHER HOLLOW BANK",
+      "item": "the bank vault: a sack of 1920s gold coins",
+      "afk": 150
+    },
+    {
+      "building": "GENERAL STORE",
+      "item": "the store safe: silver certificates and a pocket watch",
+      "afk": 90
+    },
+    {
+      "building": "FIRST CHURCH",
+      "item": "the church: a silver communion set",
+      "afk": 110
+    },
+    {
+      "building": "SCHOOLHOUSE",
+      "item": "the schoolhouse: the teacher’s brass bell",
+      "afk": 60
+    },
+    {
+      "building": "HOTEL",
+      "item": "the hotel: a jewelry case from room 6",
+      "afk": 120
+    },
+    {
+      "building": "FEED MILL",
+      "item": "the mill: the miller’s strongbox",
+      "afk": 80
+    }
+  ],
+  "cave": {
+    "nodes": {
+      "E": [
+        0,
+        -117.5,
+        -416
+      ],
+      "N1": [
+        0,
+        -118,
+        -445
+      ],
+      "H": [
+        0,
+        -121,
+        -480
+      ],
+      "a1": [
+        -30,
+        -123,
+        -500
+      ],
+      "A": [
+        -60,
+        -125,
+        -520
+      ],
+      "b1": [
+        30,
+        -119,
+        -505
+      ],
+      "B": [
+        62,
+        -118,
+        -525
+      ],
+      "c1": [
+        0,
+        -127,
+        -515
+      ],
+      "C": [
+        0,
+        -131,
+        -560
+      ],
+      "d1": [
+        -25,
+        -133,
+        -590
+      ],
+      "D": [
+        -45,
+        -135,
+        -615
+      ],
+      "g1": [
+        95,
+        -116,
+        -515
+      ],
+      "G": [
+        128,
+        -113,
+        -470
+      ],
+      "X": [
+        150,
+        -112.5,
+        -428
+      ],
+      "XO": [
+        150,
+        -112,
+        -412
+      ]
+    },
+    "edges": [
+      [
+        "E",
+        "N1",
+        3.3
+      ],
+      [
+        "N1",
+        "H",
+        3.6
+      ],
+      [
+        "H",
+        "a1",
+        3.2
+      ],
+      [
+        "a1",
+        "A",
+        3.2
+      ],
+      [
+        "H",
+        "b1",
+        3.2
+      ],
+      [
+        "b1",
+        "B",
+        3.2
+      ],
+      [
+        "H",
+        "c1",
+        3.4
+      ],
+      [
+        "c1",
+        "C",
+        3.4
+      ],
+      [
+        "C",
+        "d1",
+        3
+      ],
+      [
+        "d1",
+        "D",
+        3
+      ],
+      [
+        "B",
+        "g1",
+        3
+      ],
+      [
+        "g1",
+        "G",
+        3
+      ],
+      [
+        "G",
+        "X",
+        3
+      ],
+      [
+        "X",
+        "XO",
+        3.2
+      ]
+    ],
+    "chambers": {
+      "H": 13,
+      "A": 11,
+      "B": 11,
+      "C": 14,
+      "D": 10,
+      "G": 8
+    },
+    "ciphers": [
+      {
+        "chamber": "A",
+        "offset": [
+          -6,
+          3,
+          2
+        ]
+      },
+      {
+        "chamber": "A",
+        "offset": [
+          5,
+          -5,
+          -4
+        ]
+      },
+      {
+        "chamber": "B",
+        "offset": [
+          6,
+          2,
+          -3
+        ]
+      },
+      {
+        "chamber": "B",
+        "offset": [
+          -4,
+          -4,
+          5
+        ]
+      },
+      {
+        "chamber": "C",
+        "offset": [
+          8,
+          4,
+          0
+        ]
+      },
+      {
+        "chamber": "C",
+        "offset": [
+          -7,
+          -6,
+          -5
+        ]
+      },
+      {
+        "chamber": "D",
+        "offset": [
+          3,
+          3,
+          -3
+        ]
+      },
+      {
+        "chamber": "D",
+        "offset": [
+          -4,
+          -4,
+          2
+        ]
+      }
+    ],
+    "gate": {
+      "a": "G",
+      "b": "X",
+      "at": 0.55
+    }
+  },
+  "monsters": {
+    "kind": "giant blind cavefish (fiction)",
+    "homes": [
+      "H",
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "lines": [
+      "When I get you, I’m gonna eat you!",
+      "When I get you… I’m gonna eat you.",
+      "I can taste your bubbles. When I get you, I’m gonna eat you!"
+    ],
+    "bitesToEat": 3
+  },
+  "physiology": {
+    "model": "Bühlmann ZHL-16C N2 + He, GF 85% (simplified, for play)",
+    "timeX": 10,
+    "stopX": 60,
+    "maxAscentMpm": 10,
+    "gases": {
+      "travel": {
+        "name": "AIR (travel)",
+        "o2": 0.21,
+        "he": 0,
+        "inert": 0.79
+      },
+      "bottom": {
+        "name": "TRIMIX 10/50",
+        "o2": 0.1,
+        "he": 0.5,
+        "inert": 0.9
+      },
+      "deco": {
+        "name": "EAN50 (deco)",
+        "o2": 0.5,
+        "he": 0,
+        "inert": 0.5
+      }
+    }
+  },
+  "payouts": {
+    "treasureMaxAfk": 610,
+    "ciphersAfk": 480,
+    "cleanDecoAfk": 200
+  }
+}
