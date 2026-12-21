@@ -59,7 +59,7 @@ const coarse = window.matchMedia('(pointer: coarse)').matches;
 // Full quality on every device by default (Howard's call); ?quality=low brings back the low-power mode.
 const LOW = QUALITY_LOW;
 const params = new URLSearchParams(location.search);
-const LONDON_ASSET_PREVIEW = CITY.id === 'ldn' && params.get('london-assets') === '1' && kitOn('london-env');
+const LONDON_ASSET_PREVIEW = CITY.id === 'ldn' && params.get('london-assets') !== '0' && kitOn('london-env');
 renderLive(document.getElementById('live-feeds'), CITY.id, CITY.name.toUpperCase());
 
 /* ---------- THE HIGHWAY: I-70 connects every Truth Ave city ---------- */
@@ -2217,7 +2217,7 @@ async function boot() {
   $('runner-name').placeholder = 'KC_Runner_' + String(Math.floor(Math.random() * 90) + 10);
   const btn = $('btn-start'); btn.disabled = false; btn.textContent = 'ENTER KCMO GRID (AUDIO + 3D)';
   showBoundNote();
-  // Opt-in during the rendering performance hold: the standard Nine Nightmares run stays unchanged.
+  // On for every London player (Howard, Dec 21: "push them to the live game"). ?london-assets=0 turns it off; phones get the light tier.
   if (LONDON_ASSET_PREVIEW) {
     import('./london-environment.js').then(({ installLondonEnvironment }) =>
       installLondonEnvironment(atlas, { low: LOW || coarse, wet: weather.isRaining })

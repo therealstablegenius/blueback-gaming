@@ -1414,7 +1414,7 @@ test('every live game has its own privacy policy, reachable and linked', async (
  for (const s of ['river-ledger', 'ash-ledger', 'walls-ledger', 'werewolf-in-london']) assert.ok(readFileSync(F + 'truth-ave.js', 'utf8').includes(`'${s}'`) && slugs.includes(s), s);
 });
 
-test('London original asset preview streams 16 verified model payloads and both texture tiers, only by opt-in', async () => {
+test('London original asset preview streams 16 verified model payloads and both texture tiers, on in London with an off switch', async () => {
  const {gunzipSync}=await import('node:zlib');const {createHash}=await import('node:crypto');
  const root='axiom0-casino/floor/london3d', manifest=JSON.parse(readFileSync(join(root,'manifest.json'),'utf8'));
  assert.equal(Object.keys(manifest.models).length,16);
@@ -1429,6 +1429,6 @@ test('London original asset preview streams 16 verified model payloads and both 
   assert.ok(existsSync(join('dist-casino/casino-floor/london3d/models',name+'.glb.gz')));
  }
  const code=readFileSync('axiom0-casino/floor/truth-ave.js','utf8');
- assert.match(code,/CITY\.id === 'ldn' && params\.get\('london-assets'\) === '1'/);
+ assert.match(code,/CITY\.id === 'ldn' && params\.get\('london-assets'\) !== '0'/);
  assert.match(code,/if \(LONDON_ASSET_PREVIEW\) \{\s*import\('\.\/london-environment\.js'\)/);
 });
