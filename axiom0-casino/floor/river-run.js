@@ -36,7 +36,7 @@ const S = {
   started: false, over: false, won: false, docked: null, chase: 0, chaseFrom: null, pendingFine: null,
   s: 0, lat: 0, throttle: 0, cash: 5000, fuel: 90, tank: 90, damage: 0,
   strikes: 0, cargo: null, hour: 6.5, day: 1, fog: 0, fogTarget: 0,
-  ground: false, nearBarge: 0, warnedCity: -1, patrolCD: 0,
+  ground: false, nearBarge: 0, warnedCity: 0, patrolCD: 0, // warnedCity starts at KC: leaving your home dock is not a violation
 };
 const traffic = [];
 (function spawn() {
@@ -178,7 +178,7 @@ MP.connect = () => {
   } catch { /* solo it is */ }
 };
 MP.sendPos = () => { if (MP.online && MP.ws?.readyState === 1) { const now = performance.now(); if (now - MP.lastSent > 160) { MP.lastSent = now; try { MP.ws.send(JSON.stringify({ t: 'pos', x: Math.round(S.s), y: 0, z: Math.round(S.lat * 40), yaw: 0, m: 'river' })); } catch { /* ignore */ } } } };
-MP.crewLine = () => { const ps = [...MP.peers.values()].sort((a, b) => a.s - b.s); return MP.online ? '⚓ ' + (ps.length + 1) + ' captains on the river — You RM ' + mileLeft().toFixed(0) + ps.map((p) => ' · ' + p.name + ' RM ' + (365 - p.s / MI).toFixed(0)).join('') : '⚓ Solo for now — other captains appear here live'; };
+MP.crewLine = () => { const ps = [...MP.peers.values()].sort((a, b) => a.s - b.s); return MP.online ? '⚓ ' + (ps.length + 1) + ((ps.length + 1) === 1 ? ' captain' : ' captains') + ' on the river — You RM ' + mileLeft().toFixed(0) + ps.map((p) => ' · ' + p.name + ' RM ' + (365 - p.s / MI).toFixed(0)).join('') : '⚓ Solo for now — other captains appear here live'; };
 $('hailBtn').onclick = () => { if (MP.online) { try { MP.ws.send(JSON.stringify({ t: 'chat', text: 'Ahoy from RM ' + mileLeft().toFixed(0) + ' — ' + MP.name })); say('📻 You hail the river.'); } catch { /* ignore */ } } else say('No signal — you are solo on this water.'); };
 
 // ---------- Main loop ----------
