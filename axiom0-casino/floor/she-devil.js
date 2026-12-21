@@ -33,13 +33,13 @@ const pick = (a) => { const fresh = a.filter((x) => !recent.includes(x)); const 
 
 /* ---------------- renderer, scene, sky, music ---------------- */
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5)); renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1; renderer.shadowMap.enabled = true;
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5)); renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1; renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 $('stage').append(renderer.domElement);
 const scene = new THREE.Scene(); scene.background = new THREE.Color(0x0a0716); scene.fog = new THREE.Fog(0x0a0716, 40, 800);
-const camera = new THREE.PerspectiveCamera(62, innerWidth / innerHeight, 0.1, 4000);
+const camera = new THREE.PerspectiveCamera(62, innerWidth / innerHeight, 0.25, 4000);
 addEventListener('resize', () => { renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); });
-const hemi = new THREE.HemisphereLight(0xd8d0ff, 0x2a1a24, 1.0); scene.add(hemi);
-const sun = new THREE.DirectionalLight(0xfff0d8, 2.3); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); Object.assign(sun.shadow.camera, { left: -60, right: 60, top: 60, bottom: -60, far: 900 }); scene.add(sun, sun.target);
+const hemi = new THREE.HemisphereLight(0xe3eaf6, 0x777064, 1.25); scene.add(hemi);
+const sun = new THREE.DirectionalLight(0xfff0d8, 2.3); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); Object.assign(sun.shadow.camera, { left: -24, right: 24, top: 24, bottom: -24, far: 600 }); sun.shadow.normalBias = 0.035; sun.shadow.bias = -0.00015; scene.add(sun, sun.target);
 let night = false, ready = false;
 const sky = createKCSky(THREE, { scene, sun, hemi, onChange: (s) => { night = s.night; if (ready) nightLights(); } });
 night = sky.state.night;
@@ -110,7 +110,7 @@ function buildingBox() {
   for(let i=0;i<uv.count;i++) uv.setXY(i,.015+uv.getX(i)*.97,Math.abs(normal.getY(i))>.5 ? .95+uv.getY(i)*.035 : .012+uv.getY(i)*.91);
   return geo;
 }
-const asphalt = new THREE.MeshStandardMaterial({ map: ct(512, 512, (x, w, h) => { x.fillStyle = '#2b2c30'; x.fillRect(0, 0, w, h); for (let k = 0; k < 16000; k++) { x.fillStyle = `rgba(${Math.random() < 0.5 ? '255,255,255' : '0,0,0'},${Math.random() * 0.07})`; x.fillRect(Math.random() * w, Math.random() * h, 2, 2); } }), roughness: 0.92 });
+const asphalt = new THREE.MeshStandardMaterial({ map: ct(512, 512, (x, w, h) => { x.fillStyle = '#2b2c30'; x.fillRect(0, 0, w, h); for (let k = 0; k < 16000; k++) { x.fillStyle = `rgba(${Math.random() < 0.5 ? '255,255,255' : '0,0,0'},${Math.random() * 0.07})`; x.fillRect(Math.random() * w, Math.random() * h, 2, 2); } }), roughness: 0.92, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 });
 const brick = new THREE.MeshStandardMaterial({ map: ct(256, 256, (x, w, h) => { x.fillStyle = '#3a1f18'; x.fillRect(0, 0, w, h); for (let r = 0; r < 8; r++) for (let c = 0; c < 4; c++) { x.fillStyle = ['#7a3a2a', '#6b3022', '#874434'][(r + c) % 3]; x.fillRect(c * 64 + (r % 2 ? 32 : 0) + 2, r * 32 + 2, 60, 28); } }, [4, 4]), roughness: 0.9 });
 const river = new THREE.MeshPhysicalMaterial({ color: 0x6a5838, roughness: 0.18, metalness: 0.1, clearcoat: 0.6, emissive: 0x2a2030, emissiveIntensity: 0.5 });
 const lampHeads = new THREE.MeshStandardMaterial({ color: 0x9d9a92, emissive: 0xffd4a4, emissiveIntensity: 0 });
@@ -150,7 +150,7 @@ function buildMission(mi) {
   W.P = []; W.T = []; W.N = []; for (let i = 0; i < W.NS; i++) { const u = Math.min(1, i * W.step / W.L), p = curve.getPointAt(u), t = curve.getTangentAt(u); W.P.push(p); W.T.push(new THREE.Vector3(t.x, 0, t.z).normalize()); W.N.push(new THREE.Vector3(-t.z, 0, t.x).normalize()); }
   W.notes = m.pts.map((p) => ({ street: p[2], note: p[3] })); W.noteS = wp.map((v) => { let best = 0, bd = 1e18; for (let i = 0; i < W.NS; i++) { const d = W.P[i].distanceToSquared(v); if (d < bd) { bd = d; best = i; } } return best * W.step; });
   const g = W.group = new THREE.Group(); scene.add(g);
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(9000, 9000), M(m.mode === 'boat' ? 0x3a4a2c : 0x2f3a24, { roughness: 1 })); ground.rotation.x = -Math.PI / 2; ground.position.y = -0.06; ground.receiveShadow = true; g.add(ground);
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(9000, 9000), M(m.mode === 'boat' ? 0x3a4a2c : 0x2f3a24, { roughness: 1 })); ground.rotation.x = -Math.PI / 2; ground.position.y = -0.12; ground.receiveShadow = true; g.add(ground);
   const H = W.half, dummy = new THREE.Object3D(); const blds = [];
   if (m.mode === 'boat') { // the Missouri: brown water, banks, the bridges, the city up on the bluffs
     ribbon(g, H, -H, 0.02, river, 0.03); ribbon(g, H + 4, H, 0.4, M(0x7a6a50)); ribbon(g, -H, -H - 4, 0.4, M(0x7a6a50));
@@ -193,7 +193,7 @@ function setMode(mode) {
 }
 
 /* ---------------- the people and the trouble ---------------- */
-const her = (dress = 0x9f1239) => buildHuman({ height: 1.7, build: 'lean', skin: 0x8a5a3c, top: dress, jacket: dress, legs: dress, shoes: 0x111111, hair: 0x120d0a });
+const her = (dress = 0x9f1239) => buildHuman({ height: 1.7, build: 'lean', skin: 0x8a5a3c, top: dress, jacket: dress, legs: dress, shoes: 0x111111, hair: 0x120d0a, style: 'bob' });
 const ent = []; // { kind, s, d, mesh, done, name, … }
 let inlaws = null, cops = [], gems = [];
 const gemMat = new THREE.MeshStandardMaterial({ color: 0x22c55e, emissive: 0x16a34a, emissiveIntensity: 1.6, metalness: 0.4, roughness: 0.15 });
@@ -376,7 +376,7 @@ function loop(now) {
   if (run.phase === 'fight') fightUpdate(dt);
   else if (run.phase === 'end') { run.endT += dt; const a = reduceMotion.matches ? 0 : run.endT * 0.25, c = run.endAt; camera.position.set(c.x + Math.sin(a) * 34, 12, c.z + 30 + Math.cos(a) * 14); camera.lookAt(c.x, 6, c.z); if (run.endDelilah) { animateHuman(run.endDelilah, dt, 0, 0); if ($('sd-end-t').textContent.startsWith('THE HEX')) { run.endDelilah.position.y += dt * 1.6; run.endDelilah.rotation.y += dt * 6; run.endDelilah.scale.multiplyScalar(1 - dt * 0.25); } } }
   else { const o = you.obj, fwd = tmp.set(Math.sin(o.rotation.y), 0, Math.cos(o.rotation.y)), back = { foot: 4.6, car: 9, bike: 6.5, truck: 10, boat: 14, plane: 22 }[you.mode], up = { foot: 2.4, car: 3.4, bike: 3, truck: 4.2, boat: 5.5, plane: 7 }[you.mode]; const want = o.position.clone().addScaledVector(fwd, -back); want.y += up; camPos.lerp(want, Math.min(1, dt * 4)); camera.position.copy(camPos); camLook.copy(o.position).addScaledVector(fwd, 8); camLook.y += 1.2; camera.lookAt(camLook); camera.fov = lerp(camera.fov, 62 + Math.abs(you.v) * 0.2, dt * 2); camera.updateProjectionMatrix(); }
-  sun.position.set(camera.position.x - 120, 260, camera.position.z + 80); sun.target.position.copy(you.obj ? you.obj.position : camera.position);
+  sun.position.set(camera.position.x - 120, 260, camera.position.z + 80); sun.target.position.copy(you.obj ? you.obj.position : camera.position); if (run.phase === 'fight' && F.on) sun.target.position.copy(F.origin);
   // HUD
   if ((hudT -= dt) <= 0 && W.group) { hudT = 0.1; const n = noteAt(you.s), ll = latLonAt(you.obj.position); $('sd-street').textContent = n.street; $('sd-note').textContent = n.note; $('sd-ll').textContent = `${ll[0].toFixed(5)}, ${ll[1].toFixed(5)}`; $('sd-speed').textContent = you.mode === 'plane' ? `${Math.round(MPH(you.v))} MPH · ${Math.round(you.h * 3.28)} FT` : `${Math.round(MPH(Math.abs(you.v)))} MPH`; $('sd-hex').style.width = `${run.hex}%`; $('sd-hexbox').classList.toggle('hot', run.hex > 75); $('sd-gems').textContent = `💎 ${run.gems}/${TOTAL_GEMS}`; $('sd-stars').textContent = run.stars >= 0.5 ? '★'.repeat(Math.ceil(run.stars)) : ''; $('sd-duck').hidden = !you.duck; $('sd-prog').style.width = `${you.s / W.L * 100}%`; drawGPS(ll); }
   renderer.render(scene, camera);

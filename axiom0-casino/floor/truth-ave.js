@@ -299,7 +299,19 @@ const thumpers = [];
    4. WORLD OBJECTS: PODS, BEACON, DECOYS, CHARACTERS
    ========================================================================== */
 const podMeshes = [];
-const podGeo = new THREE.CylinderGeometry(0.6, 0.6, 2.4, 24);   // 1.2 × 2.4 × 1.2 m Orbital Relay Pod
+// Same 1.2 × 2.4 m volume and centre. London's relay pod is a shaped
+// bronze/gunmetal prop with a narrow illuminated band, not a solid glow cylinder.
+const podGeo = CITY.id === 'ldn' ? new THREE.LatheGeometry([
+  [0,-1.2],[.49,-1.2],[.60,-1.08],[.60,-.91],[.49,-.83],[.44,-.72],
+  [.43,-.18],[.51,-.11],[.52,.12],[.43,.19],[.43,.71],[.52,.82],
+  [.58,.92],[.50,1.08],[.22,1.20],[0,1.20],
+].map(([x,y])=>new THREE.Vector2(x,y)),24) : new THREE.CylinderGeometry(0.6, 0.6, 2.4, 24);
+if(CITY.id==='ldn'){
+  const p=podGeo.attributes.position,v=[];
+  for(let i=0;i<p.count;i++){const y=p.getY(i),a=Math.atan2(p.getX(i),p.getZ(i)),light=Math.abs(y)<.18||Math.abs(y+.83)<.07||Math.abs(y-.82)<.05;
+    const tone=light?1:(.10+.035*Math.cos(a*8));v.push(tone,tone,tone);}
+  podGeo.setAttribute('color',new THREE.Float32BufferAttribute(v,3));
+}
 const beam = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 0.9, 140, 16, 1, true), new THREE.MeshBasicMaterial({ color: 0xf5b942, transparent: true, opacity: 0.22, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }));
 scene.add(beam);
 const ring = new THREE.Mesh(new THREE.RingGeometry(6.6, 7, 64), new THREE.MeshBasicMaterial({ color: 0xd8b4fe, transparent: true, opacity: 0.7, side: THREE.DoubleSide }));
@@ -318,6 +330,11 @@ function wpPos(i) { const w = waypoints[i]; return { x: w.worldPos.x, z: w.world
 function buildPods() {
   TASKS.forEach((t, i) => {
     const mat = new THREE.MeshStandardMaterial({ color: i === 8 ? 0xd8b4fe : 0xf5b942, emissive: i === 8 ? 0x9333ea : 0xd97706, emissiveIntensity: 0.9, roughness: 0.2, metalness: 0.8 });
+    if (CITY.id==='ldn') {
+      mat.vertexColors=true; mat.roughness=.42; mat.metalness=.62; mat.emissiveIntensity=.52;
+      mat.onBeforeCompile=sh=>{sh.fragmentShader=sh.fragmentShader.replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n totalEmissiveRadiance *= vColor.rgb;')};
+      mat.customProgramCacheKey=()=> 'london-relay-pod-v1';
+    }
     const mesh = new THREE.Mesh(podGeo, mat);
     const p = wpPos(i);
     mesh.position.set(p.x, p.y + 1.2, p.z);
@@ -2063,15 +2080,15 @@ window.addEventListener('resize', () => {
 function applyLight(force, date = window.__bbTime ? new Date(window.__bbTime) : new Date()) {
   const phase = cityLook.updateSun(date, force), rain = cityLook.raining;
   const day = cityLook.uniforms.uDay.value, gold = cityLook.uniforms.uGold.value;
-  hemi.intensity = 0.55 + 0.55 * day + 0.25 * gold;
+  hemi.intensity = (CITY.id === 'ldn' ? 0.71 : 0.55) + 0.55 * day + 0.25 * gold;
   hemi.color.setRGB(0.54 + 0.1 * day, 0.7, 0.97); hemi.groundColor.setRGB(0.23 + 0.06 * gold, 0.2, 0.17);
-  moon.intensity = phase === 'night' ? 0.55 : 0;
+  moon.intensity = phase === 'night' ? (CITY.id === 'ldn' ? 0.72 : 0.55) : 0;
   WINDOW_LIGHTS.value = phase === 'night' ? 1 : phase === 'golden' ? 0.55 : 0.12;
   renderer.toneMappingExposure = phase === 'day' ? 1.0 : 1.1;
   scene.fog.density = (phase === 'day' ? 0.0032 : phase === 'golden' ? 0.0036 : 0.0052) * (rain ? 1.5 : 1);
-  lantern.intensity = phase === 'night' ? 2.2 : 0.6;
+  lantern.intensity = phase === 'night' ? (CITY.id === 'ldn' ? 16 : 2.2) : 0.6;
   state.lightPhase = phase;
-  const hw = $('hud-weather'); if (hw && hw.dataset.base) hw.textContent = `${hw.dataset.base} · ${phase.toUpperCase()} (KC SUN)`;
+  const hw = $('hud-weather'); if (hw && hw.dataset.base) hw.textContent = `${hw.dataset.base} · ${phase.toUpperCase()} (${CITY.id === 'ldn' ? 'LONDON SUN' : 'KC SUN'})`;
 }
 async function boot() {
   howard.mesh = castShadows(buildHoward()); howard.mesh.visible = false; scene.add(howard.mesh);
@@ -2098,6 +2115,7 @@ async function boot() {
   if (kitOn('pbr')) {
     worldPBR(atlas.mats.asphalt, 'wet_asphalt', { tile: 4, normal: 0.8, ao: 0.5 });
     worldPBR(atlas.mats.sidewalk, 'sidewalk', { tile: 2, tint: 0xb8bcc4 });
+    if (CITY.id === 'ldn') worldPBR(atlas.mats.parkGrass, 'sidewalk', { tile: 3, tint: 0x827e76, normal: .65, ao: .35, metalness: 0 });
     worldPBR(atlas.mats.brickBuilding, 'brick_red', { tile: 2.4, tint: 0xd8c8bc, metalness: 0.05 });
     worldPBR(atlas.mats.limestoneBuilding, 'limestone', { tile: 2.4, tint: 0xd8d2c6, metalness: 0.05 });
     worldPBR(atlas.mats.glassTower, 'dark_brick', { tile: 2.4, metalness: 0.1 });
@@ -2126,12 +2144,12 @@ async function boot() {
   if (live) atlas.loadBusinesses(LOW ? 90 : 240).then((n) => { if (n) { $('osm-credit').hidden = false; toast(`${n} real Kansas City businesses on the map (OpenStreetMap).`); } }).catch(() => {});
   state.phase = 'intro';
   if (atlas.osmStatus === 'live') $('osm-credit').hidden = false;
-  const src = atlas.osmStatus === 'live' ? `live OpenStreetMap (${atlas.osmCount} buildings)` : 'offline KC block grid (OpenStreetMap unreachable)';
+  const src = atlas.osmStatus === 'live' ? `live OpenStreetMap (${atlas.osmCount} buildings)` : CITY.id === 'ldn' ? 'original procedural London city (offline; not an OSM reconstruction)' : 'offline KC block grid (OpenStreetMap unreachable)';
   const sunNote = { day: 'daylight', golden: 'golden hour', night: 'night' }[state.lightPhase] || '';
   const wx = weather.source === 'live' ? (weather.isRaining ? 'RAIN — wet asphalt, longer slides' : 'dry') : 'weather offline';
   status(`Kansas City mapped from ${src} · live KC weather: ${wx} · KC sun right now: ${sunNote}.`);
   $('hud-weather').dataset.base = weather.source === 'live' ? `${weather.isRaining ? 'RAIN' : 'DRY'} · FRICTION ${weather.surfaceFriction}` : 'OFFLINE';
-  $('hud-weather').textContent = `${$('hud-weather').dataset.base} · ${String(state.lightPhase || '').toUpperCase()} (KC SUN)`;
+  $('hud-weather').textContent = `${$('hud-weather').dataset.base} · ${String(state.lightPhase || '').toUpperCase()} (${CITY.id === 'ldn' ? 'LONDON SUN' : 'KC SUN'})`;
   $('runner-name').value = save.callsign || '';
   $('runner-name').placeholder = 'KC_Runner_' + String(Math.floor(Math.random() * 90) + 10);
   const btn = $('btn-start'); btn.disabled = false; btn.textContent = 'ENTER KCMO GRID (AUDIO + 3D)';

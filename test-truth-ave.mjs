@@ -18,7 +18,37 @@ async function floor(name) {
 }
 const C = await floor('truth-ave-core.js');
 const CITYMOD = await floor('truth-ave-city.js');
-await floor('truth-ave-humans.js'); await floor('truth-ave-arsenal.js'); await floor('truth-ave-musclecar.js'); await floor('truth-ave-carphysics.js'); // modules other floor modules import
+const H = await floor('human-detail.js');
+const HUM = await floor('truth-ave-humans.js'); await floor('truth-ave-arsenal.js'); await floor('truth-ave-musclecar.js'); await floor('truth-ave-carphysics.js'); // modules other floor modules import
+
+
+test('original detail rig keeps legacy default, maintains pivots, and has finite indexed meshes at both tiers', () => {
+ const opts={height:1.78,build:'lean',skin:0x79503a,hair:0x1a120d,jacket:0x505050,extra:'bag'};
+ const legacy=HUM.buildHuman(opts);
+ assert.ok(!legacy.userData.rig.detailed, 'shared non-London default unchanged');
+ const stats=[];
+ for(const low of [false,true]){
+   const root=HUM.buildHuman(opts), r=root.userData.rig;
+   const knees=r.legs.map(x=>x.knee.position.toArray()), ankles=r.legs.map(x=>x.ankle.position.toArray());
+   H.detailHuman(root,opts,{low});
+   assert.ok(r.detailed);
+   assert.deepEqual(r.legs.map(x=>x.knee.position.toArray()),knees);
+   assert.deepEqual(r.legs.map(x=>x.ankle.position.toArray()),ankles);
+   let tri=0;
+   root.traverseVisible(o=>{
+     if(!o.isMesh)return;
+     const g=o.geometry,p=g.attributes.position,n=g.attributes.normal;
+     assert.ok(p.array.every(Number.isFinite)&&n.array.every(Number.isFinite));
+     if(g.index){assert.ok(g.index.array.every(i=>i<p.count));tri+=g.index.count/3}
+   });
+   for(const speed of [0,2.5,8])for(let i=0;i<120;i++){
+     H.animateDetailed(root,1/60,speed,.2,{lookBack:true});root.updateMatrixWorld(true);
+     root.traverse(o=>assert.ok(o.matrixWorld.elements.every(Number.isFinite)));
+   }
+   stats.push(tri);
+ }
+ assert.ok(stats[1]<stats[0],'compact character mesh reduces triangle count');
+});
 
 test('Q64.64 fixed point round-trips positive and negative metres', () => {
  for (const v of [0, 1.75, -0.25, 285.4368, -622.1, 1743.25, -1e-6]) assert.ok(Math.abs(C.Q64.toFloat(C.Q64.fromFloat(v)) - v) < 1e-9, String(v));
@@ -146,8 +176,8 @@ test('Truth Ave is served under the floor policy and linked from the Oracle 3D w
 test('the build ships every Truth Ave module beside the shared three.module.js', () => {
  const out = 'dist-casino/casino-floor';
  if (!existsSync(out)) return; // build-dependent: runs after build:casino in test:release
- for (const f of ['truth-ave.html', 'truth-ave.css', 'truth-ave.js', 'truth-ave-core.js', 'truth-ave-atlas.js', 'truth-ave-humans.js', 'truth-ave-audio.js', 'truth-ave-net.js', 'truth-ave-armory.js']) assert.ok(existsSync(join(out, f)), f);
- for (const f of ['truth-ave.js', 'truth-ave-atlas.js', 'truth-ave-humans.js', 'truth-ave-net.js', 'truth-ave-armory.js']) assert.match(readFileSync(join(out, f), 'utf8'), /from '\.\/three\.module\.js'/, f);
+ for (const f of ['truth-ave.html', 'truth-ave.css', 'truth-ave.js', 'truth-ave-core.js', 'truth-ave-atlas.js', 'truth-ave-humans.js', 'human-detail.js', 'truth-ave-audio.js', 'truth-ave-net.js', 'truth-ave-armory.js']) assert.ok(existsSync(join(out, f)), f);
+ for (const f of ['truth-ave.js', 'truth-ave-atlas.js', 'truth-ave-humans.js', 'human-detail.js', 'truth-ave-net.js', 'truth-ave-armory.js']) assert.match(readFileSync(join(out, f), 'utf8'), /from '\.\/three\.module\.js'/, f);
 });
 
 test('Soul-Ledger persists binds, the auction refunds the losing side, and only one player can be Howard', async () => {

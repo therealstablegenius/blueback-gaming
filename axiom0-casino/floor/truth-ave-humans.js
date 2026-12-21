@@ -10,6 +10,11 @@
  * Albedo kept inside 30–243 luminance; cloth roughness 0.45–0.88.
  */
 import * as THREE from './three.module.js';
+import { detailHuman, animateDetailed } from './human-detail.js';
+// Opt-in only: London and She Devil; every other game retains its original render rig.
+const q = typeof location === 'undefined' ? new URLSearchParams() : new URLSearchParams(location.search);
+const enhanced = typeof location !== 'undefined' && (q.get('city') === 'ldn' || /(?:\/she-devil(?:\.html)?$)/.test(location.pathname));
+const compact = q.get('quality') === 'low' || (q.get('quality') !== 'high' && typeof matchMedia !== 'undefined' && matchMedia('(pointer: coarse)').matches);
 
 export const RUNNERS = {
   marcus: {
@@ -129,6 +134,7 @@ export function buildHuman(opts) {
   }
 
   root.userData.rig = { hips, spine, chestJ, neck, head, arms, legs, s, bulk, phase: Math.random() * 6, breath: 0, glance: 0 };
+  if (enhanced && q.get('human-detail') !== 'off' && !opts.suit) detailHuman(root, opts, { low: compact });
   return root;
 }
 
@@ -138,6 +144,7 @@ export function buildHuman(opts) {
  */
 export function animateHuman(root, dt, speed, stress = 0, opts = {}) {
   const r = root.userData.rig; if (!r) return;
+  if (r.detailed) return animateDetailed(root, dt, speed, stress, opts);
   const run = Math.min(1, speed / 9);
   const cadence = speed < 0.2 ? 0 : (1.6 + speed * 0.32) * (1 + stress * 0.18);
   r.phase += dt * cadence * Math.PI * 2 * 0.5;

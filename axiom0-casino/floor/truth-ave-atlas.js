@@ -56,6 +56,100 @@ class MergeBuilder {
   }
 }
 
+// London offline architecture: the original collision box remains unchanged.
+// Inset stone plinth and stepped parapet/cornice, integrated in the same instanced
+// geometry. Maximum bounds remain the original width/depth/height.
+function londonMassing(geo, w=1, h=1, d=1, base=0, compact=false) {
+  const rings=compact?[[0,.97],[.035,1],[.91,.96],[.945,1],[1,.92]]:
+    [[0,.97],[.025,1],[.105,1],[.13,.96],[.88,.96],[.906,1],[.94,1],[.96,.91],[1,.91]];
+  const pos=[], uv=[], ids=[];
+  // Four independent orthogonal sides ensure crisp stone ledges.
+  const corners=[[-1,1],[1,1],[1,-1],[-1,-1]];
+  for(let face=0;face<4;face++){
+    const a=corners[face], b=corners[(face+1)%4], off=pos.length/3;
+    rings.forEach(([y,k],i)=>{
+      pos.push(a[0]*w*k/2,base+y*h,a[1]*d*k/2,b[0]*w*k/2,base+y*h,b[1]*d*k/2);
+      uv.push(0,y,1,y);
+      if(i){const t=off+i*2;ids.push(t-2,t-1,t,t-1,t+1,t);}
+    });
+  }
+  for(const top of [false,true]){
+    const [y,k]=rings[top?rings.length-1:0],off=pos.length/3;
+    for(const [x,z] of corners){pos.push(x*w*k/2,base+y*h,z*d*k/2);uv.push((x+1)/2,(z+1)/2);}
+    ids.push(...(top?[off,off+1,off+2,off,off+2,off+3]:[off,off+2,off+1,off,off+3,off+2]));
+  }
+  for(const key of Object.keys(geo.attributes))geo.deleteAttribute(key);
+  geo.clearGroups();geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geo.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));geo.setIndex(ids);geo.computeVertexNormals();geo.computeBoundingBox();geo.computeBoundingSphere();
+}
+// World-metre, city-specific Georgian/Victorian-inspired sash windows, recessed
+// bays, arched entries and stone stringcourses. Decorative depth is shaded,
+// not claimed as true reflection or real interior geometry.
+const LONDON_WINDOW_BODY = `
+      float bbPane=0.,bbLit=0.,bbSeed=0.;
+      float roof=0.;
+      #ifdef USE_INSTANCING
+        roof=step(.88,vLDNLocalY);
+      #endif
+      if(abs(vWNor.y)<.65 && vWPos.y>.25 && roof<.5){
+        vec2 t=normalize(vec2(-vWNor.z,vWNor.x));
+        float u=dot(vWPos.xz,t), v=vWPos.y;
+        float floorH=3.45, bayW=2.85;
+        vec2 cell=floor(vec2(u/bayW,v/floorH)), f=fract(vec2(u/bayW,v/floorH));
+        bbSeed=bbHash(cell+floor(vWPos.xz/28.));
+        float ground=1.-step(3.5,v);
+        float ww=mix(.25,.37,ground), xx=abs(f.x-.5);
+        float window=step(xx,ww)*step(.20,f.y)*step(f.y,.82);
+        float arch=step(length(vec2((f.x-.5)/ww,(f.y-.68)/.19)),1.)*step(.68,f.y);
+        window=max(window*(1.-step(.68,f.y))*ground+window*(1.-ground),arch*ground*step(.20,f.y));
+        float frame=window*(1.-step(.045,ww-xx)*step(.23,f.y)*step(f.y,.79));
+        float mull=window*max(1.-step(.018,abs(f.x-.5)),1.-step(.019,abs(f.y-.53)));
+        float sash=max(frame,mull);
+        bbPane=window*(1.-sash);
+        float lintel=step(xx,ww+.08)*step(.83,f.y)*step(f.y,.885);
+        float sill=step(xx,ww+.07)*step(.155,f.y)*step(f.y,.205);
+        float stringcourse=step(f.y,.045)*step(3.4,v);
+        float trim=max(max(lintel,sill),stringcourse);
+        float reveal=step(xx,ww+.047)*step(.18,f.y)*step(f.y,.84)*(1.-window);
+        float weather=.84+.16*bbNoise(vec2(u*.8,v*.5))-.08*bbNoise(vec2(u*5.,v*.12));
+        diffuseColor.rgb*=weather*mix(1.,.44,reveal);
+        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.37,.31,.23),trim*.85);
+        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.105,.082,.060),sash);
+        float gl=mix(.045,.14,smoothstep(.25,.75,f.y));
+        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(gl*.70,gl*.83,gl),bbPane);
+        bbLit=step(1.-uDensity,bbSeed);
+        // Dark blinds and transoms break the repeated emissive panels.
+        bbLit*=mix(1.,.35,step(.61,f.y)*step(.58,bbHash(cell*1.81)));
+      }`;
+// Paved lanes and pedestrian flags fill the otherwise empty procedural block
+// grid. This is deliberately *visual only*: authored arterials, OSM roads,
+// nav/traffic, collision and stage coordinates are not changed.
+function londonFallbackPaving(mat, x0, z0) {
+  const prior=mat.onBeforeCompile;
+  mat.onBeforeCompile=(sh,r)=>{
+    prior?.call(mat,sh,r);
+    sh.uniforms.ldnGrid={value:new THREE.Vector2(x0,z0)};
+    sh.vertexShader='varying vec2 ldnGroundXZ;\n'+sh.vertexShader.replace('#include <project_vertex>',
+      '#include <project_vertex>\nldnGroundXZ=(modelMatrix*vec4(transformed,1.)).xz;');
+    sh.fragmentShader='uniform vec2 ldnGrid; varying vec2 ldnGroundXZ;\n'+sh.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
+      vec2 ldnP=ldnGroundXZ-ldnGrid, ldnD=abs(fract(ldnP/46.)-.5)*46.;
+      float ldnNear=min(ldnD.x,ldnD.y), ldnFar=max(ldnD.x,ldnD.y);
+      float ldnRoad=1.-smoothstep(4.3,4.48,ldnNear);
+      float ldnCurb=(1.-smoothstep(4.65,4.82,ldnNear))*(1.-ldnRoad);
+      float ldnWalk=1.-smoothstep(7.05,7.25,ldnNear);
+      float ldnFine=fract(sin(dot(floor(ldnGroundXZ*33.),vec2(12.9898,78.233)))*43758.5453);
+      float ldnTile=1.-step(.035,min(fract(ldnGroundXZ.x/1.2),fract(ldnGroundXZ.y/.6)));
+      vec3 ldnFlag=mix(vec3(.18,.165,.145),diffuseColor.rgb,.55)*mix(.84,1.,ldnTile);
+      vec3 ldnTar=vec3(.055,.060,.065)*(.84+.28*ldnFine);
+      float ldnAlong=ldnD.x<ldnD.y?ldnP.y:ldnP.x;
+      float ldnDash=(1.-smoothstep(.06,.13,ldnNear))*step(8.,ldnFar)*step(.58,fract(ldnAlong/6.));
+      diffuseColor.rgb=mix(ldnFlag,ldnFlag*.85,1.-ldnWalk);
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.28,.265,.235),ldnCurb);
+      diffuseColor.rgb=mix(diffuseColor.rgb,ldnTar,ldnRoad);
+      diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.54,.54,.50),ldnDash*.75);
+    `);
+  };
+  mat.customProgramCacheKey=()=> 'london-offline-paving-v1';
+}
 /** World-space lit-window pattern for building facades (works on merged and instanced meshes). */
 export const WINDOW_LIGHTS = { value: 1 }; // 1 at night, ~0.15 by day (set from the real sun)
 function withWindows(mat, warm = 0xffc27a, density = 0.42) {
@@ -63,16 +157,16 @@ function withWindows(mat, warm = 0xffc27a, density = 0.42) {
     sh.uniforms.uWin = { value: new THREE.Color(warm) };
     sh.uniforms.uDensity = { value: density };
     sh.uniforms.uNight = WINDOW_LIGHTS;
-    sh.vertexShader = 'varying vec3 vWPos; varying vec3 vWNor;\n' + sh.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>
+    sh.vertexShader = 'varying vec3 vWPos; varying vec3 vWNor; varying float vLDNLocalY;\n' + sh.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>
       vec4 wpw = vec4(transformed, 1.0); vec3 wn = objectNormal;
       #ifdef USE_INSTANCING
         wpw = instanceMatrix * wpw; wn = mat3(instanceMatrix) * wn;
       #endif
-      vWPos = (modelMatrix * wpw).xyz; vWNor = normalize(mat3(modelMatrix) * wn);`);
-    sh.fragmentShader = 'uniform vec3 uWin; uniform float uDensity; uniform float uNight; varying vec3 vWPos; varying vec3 vWNor;\nfloat bbHash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }\nfloat bbNoise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(bbHash(i), bbHash(i + vec2(1, 0)), f.x), mix(bbHash(i + vec2(0, 1)), bbHash(i + vec2(1, 1)), f.x), f.y); }\n' +
+      vWPos = (modelMatrix * wpw).xyz; vWNor = normalize(mat3(modelMatrix) * wn); vLDNLocalY=position.y;`);
+    sh.fragmentShader = 'uniform vec3 uWin; uniform float uDensity; uniform float uNight; varying vec3 vWPos; varying vec3 vWNor; varying float vLDNLocalY;\nfloat bbHash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }\nfloat bbNoise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(bbHash(i), bbHash(i + vec2(1, 0)), f.x), mix(bbHash(i + vec2(0, 1)), bbHash(i + vec2(1, 1)), f.x), f.y); }\n' +
       sh.fragmentShader
         .replace('#include <map_fragment>', `#include <map_fragment>
-      float bbPane = 0., bbLit = 0., bbSeed = 0.;
+      ${CITY.id === 'ldn' ? LONDON_WINDOW_BODY : `      float bbPane = 0., bbLit = 0., bbSeed = 0.;
       if (abs(vWNor.y) < 0.5 && vWPos.y > 1.2) {
         vec2 t = normalize(vec2(-vWNor.z, vWNor.x));
         float u = dot(vWPos.xz, t), v = vWPos.y;
@@ -82,13 +176,13 @@ function withWindows(mat, warm = 0xffc27a, density = 0.42) {
         // weathered precast concrete and brick: streaks run down from each sill
         float weather = .86 + .14 * bbNoise(vec2(u * .7, v * .7)) - .06 * bbNoise(vec2(u * 3., v * .15));
         diffuseColor.rgb *= mix(weather, .45, bbPane);
-      }`)
+      }`}`)
         .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
-      roughnessFactor = mix(roughnessFactor, .06, bbPane); // tinted architectural glass`)
+      roughnessFactor = mix(roughnessFactor, ${CITY.id === 'ldn' ? '.17' : '.06'}, bbPane); // tinted architectural glass`)
         .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
-      totalEmissiveRadiance += uWin * bbPane * bbLit * (.22 + .2 * bbSeed) * uNight;`);
+      totalEmissiveRadiance += uWin * bbPane * bbLit * (${CITY.id === 'ldn' ? '.10 + .14' : '.22 + .2'} * bbSeed) * uNight;`);
   };
-  mat.customProgramCacheKey = () => 'bb-windows2-' + warm + density;
+  mat.customProgramCacheKey = () => 'bb-windows2-' + CITY.id + warm + density;
   return mat;
 }
 
@@ -200,7 +294,8 @@ export class KCMOStreetAtlasEngine {
 
   _buildTerrainBase() {
     const ground = new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000, 1, 1), this.mats.parkGrass);
-    ground.rotation.x = -Math.PI / 2; ground.position.set(CITY.ground[0], 0, CITY.ground[1]);
+    ground.rotation.x = -Math.PI / 2; ground.position.set(CITY.ground[0], CITY.id === 'ldn' ? -.10 : 0, CITY.ground[1]);
+    if (CITY.id === 'ldn') { this.mats.parkGrass.color.setHex(0x63615d); this.mats.parkGrass.roughness = .94; ground.name = 'london-urban-ground'; }
     this.worldGroup.add(ground);
   }
 
@@ -249,7 +344,7 @@ export class KCMOStreetAtlasEngine {
     const pts = [];
     for (const r of this.roadSegments) {
       if (!r.arterial) continue;
-      const len = Math.hypot(r.x2 - r.x1, r.z2 - r.z1), n = Math.floor(len / (this.low ? 60 : 36));
+      const len = Math.hypot(r.x2 - r.x1, r.z2 - r.z1), n = CITY.id === 'ldn' ? Math.max(1, Math.floor(len / (this.low ? 60 : 36))) : Math.floor(len / (this.low ? 60 : 36));
       const px = -(r.z2 - r.z1) / len, pz = (r.x2 - r.x1) / len;
       for (let i = 0; i <= n; i++) {
         const t = i / n, side = i % 2 ? 1 : -1, off = r.width / 2 + 1.2;
@@ -300,7 +395,8 @@ export class KCMOStreetAtlasEngine {
     // 1. Home safe house — brick two-flat with a gold-trimmed door, north of the start point.
     {
       const h = P(1);
-      this._box(h.x, 0, h.z - 13, 14, 7.6, 9, this.mats.brickBuilding, true, 'HOME');
+      const house = this._box(h.x, 0, h.z - 13, 14, 7.6, 9, this.mats.brickBuilding, true, 'HOME');
+      if (CITY.id === 'ldn') { londonMassing(house.geometry,14,7.6,9,-3.8,this.low); house.name='london-safehouse-masonry'; }
       const door = new THREE.Mesh(new THREE.BoxGeometry(1.4, 2.4, 0.2), new THREE.MeshStandardMaterial({ color: 0x3a2412, roughness: 0.6, emissive: 0xf5b942, emissiveIntensity: 0.15 }));
       door.position.set(h.x, 1.2, h.z - 8.4); this.worldGroup.add(door); this.homeDoor = door;
       const frame = new THREE.Mesh(new THREE.BoxGeometry(1.8, 2.8, 0.14), this.mats.laneMarking); frame.position.set(h.x, 1.4, h.z - 8.52); this.worldGroup.add(frame);
@@ -488,6 +584,7 @@ export class KCMOStreetAtlasEngine {
   _buildDeterministicKCMOBlocks() {
     const [la0, lo0, la1, lo1] = CITY.offline, start = this.latLonToMeters(la0, lo0), end = this.latLonToMeters(la1, lo1);
     const sets = { brick: [], stone: [], glass: [] };
+    if (CITY.id === 'ldn') londonFallbackPaving(this.mats.parkGrass,start.x,end.z);
     for (let x = start.x; x <= end.x; x += 46) {
       for (let z = end.z; z <= start.z; z += 46) {
         const hash = Math.abs(Math.sin(x * 12.9898 + z * 78.233) * 43758.5453);
@@ -499,10 +596,12 @@ export class KCMOStreetAtlasEngine {
       }
     }
     const unit = new THREE.BoxGeometry(1, 1, 1); unit.translate(0, 0.5, 0);
+    if (CITY.id === 'ldn') londonMassing(unit,1,1,1,0,this.low);
     const m = new THREE.Matrix4();
     for (const [key, mat] of [['brick', this.mats.brickBuilding], ['stone', this.mats.limestoneBuilding], ['glass', this.mats.glassTower]]) {
       const list = sets[key]; if (!list.length) continue;
       const im = new THREE.InstancedMesh(unit, mat, list.length);
+      if (CITY.id === 'ldn') im.name='london-offline-'+key;
       list.forEach((b, i) => { m.makeScale(b.w, b.h, b.d); m.setPosition(b.x, 0, b.z); im.setMatrixAt(i, m); });
       im.instanceMatrix.needsUpdate = true; im.computeBoundingSphere();
       this.worldGroup.add(im);
@@ -548,7 +647,7 @@ export class KCMOStreetAtlasEngine {
   /** Nearest street (true point-to-segment distance) and live GPS for the HUD. */
   getPlayerLocationTelemetry(px, pz) {
     const gps = this.metersToLatLon(px, pz);
-    let best = Infinity, street = 'EAST SIDE GRID';
+    let best = Infinity, street = CITY.id === 'ldn' ? 'LONDON GRID' : 'EAST SIDE GRID';
     for (const r of this.roadSegments) {
       const dx = r.x2 - r.x1, dz = r.z2 - r.z1, L2 = dx * dx + dz * dz || 1;
       const t = Math.max(0, Math.min(1, ((px - r.x1) * dx + (pz - r.z1) * dz) / L2));
@@ -556,7 +655,7 @@ export class KCMOStreetAtlasEngine {
       if (d < best) { best = d; street = r.streetName; }
     }
     if (this.truthAve?.open && Math.abs(px - this.truthAve.x) < 6 && pz < this.truthAve.southZ && pz > this.truthAve.northZ) street = 'TRUTH AVE';
-    return { street: best < 40 ? street : 'EAST SIDE GRID', lat: gps.lat.toFixed(6), lon: gps.lon.toFixed(6), friction: this.weatherState.surfaceFriction };
+    return { street: best < 40 ? street : CITY.id === 'ldn' ? 'LONDON GRID' : 'EAST SIDE GRID', lat: gps.lat.toFixed(6), lon: gps.lon.toFixed(6), friction: this.weatherState.surfaceFriction };
   }
 
   /** Live Kansas City weather (Open-Meteo): rain → wet asphalt, day/night sky. */
