@@ -48,6 +48,54 @@
       "bytes": 540334,
       "sha256": "8036988170e8c62de47fa4f020fab142afc10132f598667ee98be34cacb78a36",
       "description": "Howard. The black patrol boat and its spotlight. If his light finds you after dark, the fines find your budget."
+    },
+    {
+      "id": "helm-gps-run",
+      "file": "assets/helm-gps-run.webp",
+      "embeddedModule": "assets/helm-gps-run.js",
+      "format": "webp",
+      "width": 2048,
+      "height": 1152,
+      "bytes": 794214,
+      "sha256": "71a4f74b07ec3c91150e9f1f23b214fb4c7d4a92f5f0393e011c84ceb508876c",
+      "tier": "high-level",
+      "description": "HIGH-LEVEL: first-person helm — carbon/gold dash, GPS chartplotter on the river chart, throttles up. The cockpit plate."
+    },
+    {
+      "id": "houseboat-interior",
+      "file": "assets/houseboat-interior.webp",
+      "embeddedModule": "assets/houseboat-interior.js",
+      "format": "webp",
+      "width": 2048,
+      "height": 1152,
+      "bytes": 832458,
+      "sha256": "7fffc131e2142a616e8e9d3cdb5a13d3b95a7bc71e419b21afb47c3594a29836",
+      "tier": "high-level",
+      "description": "HIGH-LEVEL: inside your houseboat — leather, brass, galley, river gold through the windows. The dock-screen interior."
+    },
+    {
+      "id": "barge-encounter-dusk",
+      "file": "assets/barge-encounter-dusk.webp",
+      "embeddedModule": "assets/barge-encounter-dusk.js",
+      "format": "webp",
+      "width": 2048,
+      "height": 1152,
+      "bytes": 828908,
+      "sha256": "f74b55ea95496e8385895995a1ed3c8adf203969e27b170f58fb4a505756e86c",
+      "tier": "high-level",
+      "description": "HIGH-LEVEL: the barge encounter — a fifteen-barge tow at dusk and you, giving way. Scale is the lesson."
+    },
+    {
+      "id": "howard-the-captain",
+      "file": "assets/howard-the-captain.webp",
+      "embeddedModule": "assets/howard-the-captain.js",
+      "format": "webp",
+      "width": 2048,
+      "height": 1152,
+      "bytes": 464056,
+      "sha256": "769d77308d882565daa970c6eb917160d81a6a153288a1ad0517b06c0971a58b",
+      "tier": "high-level",
+      "description": "HIGH-LEVEL: Howard. The captain at dawn, coffee in hand, fine book under his arm, black boat behind him. Avoid."
     }
   ]
 }

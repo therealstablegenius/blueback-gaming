@@ -14,6 +14,14 @@ spotlight and an unlimited fine book, and three unpaid fines end your run.
 | `assets/confluence-mississippi.webp` | The confluence — barges, the Arch in the distance |
 | `assets/howard-patrol-night.webp` | Howard's patrol boat at night. The spotlight. |
 
+## High-level set (added same night)
+| Asset | Scene |
+|---|---|
+| `assets/helm-gps-run.webp` | First-person helm, GPS chartplotter, throttles up |
+| `assets/houseboat-interior.webp` | Inside the houseboat — the dock screen |
+| `assets/barge-encounter-dusk.webp` | Fifteen-barge tow at dusk, giving way |
+| `assets/howard-the-captain.webp` | Howard himself: dawn, coffee, fine book |
+
 Each `.webp` also ships as an embedded data-URI JS module (`assets/<id>.js`,
 decode-verified, identical SHA-256). Hashes in `ASSET_MANIFEST.json`.
 
