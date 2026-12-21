@@ -14,6 +14,8 @@ export const ARTISTS = Object.freeze({
   popper: { name: 'The Popper', ids: ['U24Nqbh86jo', 'EfGOJcLFbyk'] },
   nelly: { name: 'Nelly', ids: ['Y5qKNlcUwKs', 'GeZZr_p6vB8', 'RtSDWq6HsJE', 'mNaMR8AyeWc', 'BfzsMQGqrt0', 'HNGaa5Opfmc', '70o_F6Yo7ck'] },
   zeus: { name: 'Zeus Rebel Waters', ids: ['NxNiGfPbCeg', 'd9r788ZZ678'] },
+  // Tech N9ne — The P.A.S.E.O. (The Poem Aaron Saw Extra Ordinary), official upload (Tech N9ne - Topic). Plays on Date Night on the Paseo.
+  paseo: { name: 'Tech N9ne — The P.A.S.E.O.', ids: ['I9FjIHSRvMs'] },
   // Amy Winehouse — Back To Black, Rehab (official videos)
   amy: { name: 'Amy Winehouse', ids: ['TJAfLE39ZZ8', 'KUmZp8pR1uc'] },
   // The Devil's Rejects (2005) soundtrack — Lynyrd Skynyrd, Free Bird (official video). Plays on horseback chases.

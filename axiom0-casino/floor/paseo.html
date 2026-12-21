@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PASEO · Date Night in KCMO // BLUEBACK 3D ENGINE</title>
+<meta name="description" content="Date night in Kansas City: cruise The Paseo to The Landing, ride to the Country Club Plaza, finish at Power &amp; Light, with Tech N9ne playing. Howard's out to steal your girl. Fight him in the street, or win her back one-on-one at his mansion.">
+<link rel="stylesheet" href="ez-copilot.css">
+<link rel="stylesheet" href="paseo.css">
+</head>
+<body>
+<div id="stage"></div>
+<div id="pd-hud">
+  <div class="pd-tl"><div id="pd-street" class="pd-street">THE PASEO</div><div id="pd-note" class="pd-note"></div><div id="pd-ll" class="pd-ll"></div></div>
+  <canvas id="pd-gps" class="pd-gps" width="220" height="250" aria-label="GPS"></canvas>
+  <div id="pd-obj" class="pd-obj"></div>
+  <div class="pd-br"><div id="pd-speed" class="pd-speed">0 MPH</div><div id="pd-howard" class="pd-howardtag"></div></div>
+  <div id="pd-swoonbox" class="pd-swoonbox"><span>HOWARD'S CHARM ON HER</span><div class="pd-bar"><i id="pd-swoon"></i></div></div>
+  <div id="pd-park" class="pd-park" hidden></div>
+  <div class="pd-help">W gas · S brake · A/D steer · H horn · park in the gold ring at each stop</div>
+  <div class="pd-touch" aria-hidden="true"><div><button type="button" id="pd-t-left">◀</button><button type="button" id="pd-t-right">▶</button></div><div><button type="button" id="pd-t-brake">BRAKE</button><button type="button" id="pd-t-gas">GAS</button></div></div>
+</div>
+<div id="pd-cap" class="pd-cap" hidden></div>
+<div id="pd-fight" class="pd-fight" hidden>
+  <div class="pd-bars"><div><b>YOU</b><div class="pd-bar"><i id="pd-hp" class="you"></i></div><small id="pd-med"></small></div><div><b>HOWARD</b><div class="pd-bar"><i id="pd-hhp" class="him"></i></div></div></div>
+  <div class="pd-fhelp">J / click jab · K / right-click hook (hook him while he winds up to counter) · hold L or Shift to block · A/D footwork · H medkit · his halo turns red right before he swings</div>
+  <div class="pd-ftouch" aria-hidden="true"><button type="button" id="pd-f-back">◀</button><button type="button" id="pd-f-in">▶</button><button type="button" id="pd-f-block">BLOCK</button><button type="button" id="pd-f-jab">JAB</button><button type="button" id="pd-f-hook">HOOK</button><button type="button" id="pd-f-med">MED</button></div>
+</div>
+<div id="pd-intro" class="pd-panel">
+  <div class="pd-kicker">KANSAS CITY, MO · DATE NIGHT</div>
+  <h1>PASEO</h1>
+  <p>Pick her up at the Paseo fountain. Cruise <b>The Paseo</b> south to <b>The Landing</b> (63rd &amp; Troost), ride to the <b>Country Club Plaza</b>, then up Main to the <b>Power &amp; Light District</b>. Tech N9ne's "The P.A.S.E.O." is on.</p>
+  <p><b>Howard is out tonight.</b> When his Trans Am pulls up on her side he starts in with the lines. Leave him there and she starts listening. If he talks her all the way over or catches you parked, you fight him in the street. Lose and she goes home with him: you'll have to beat him one-on-one on his half court to get her back. Every game you lose, they welcome another baby.</p>
+  <h2>Your ride</h2>
+  <div id="pd-rides" class="pd-rides"></div>
+  <p id="pd-record" class="pd-fine"></p>
+  <button type="button" id="pd-go" class="pd-btn gold">LET'S RIDE</button>
+  <p class="pd-fine">Real Kansas City time and weather. Street names and stops are real; distances are squeezed to keep it moving. AFK are Blueback test tokens. <a href="/casino-floor/">Hallway</a> · <a href="/manual#paseo">Manual</a></p>
+</div>
+<div id="pd-end" class="pd-panel" hidden><h1 id="pd-end-title"></h1><p id="pd-end-text"></p><button type="button" id="pd-again" class="pd-btn gold">ANOTHER DATE</button> <a class="pd-btn" href="/prospect">BACK TO THE WAREHOUSE</a> <a class="pd-btn" href="/casino-floor/">HALLWAY</a></div>
+<script type="module" src="paseo.js"></script>
+</body>
+</html>

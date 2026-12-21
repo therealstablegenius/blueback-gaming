@@ -50,6 +50,7 @@ export const WORLD_JOBS = Object.freeze([
   { id: 'pilot', name: 'WHEELS UP', game: 'Blueback Estates', href: '/estates', rank: 0, pay: 0, rep: 120, brief: 'Fly into Bluff House outside Kansas City and land it.' },
   { id: 'captain', name: 'THE RIVER', game: 'River Run', href: '/river-run', rank: 1, pay: 0, rep: 150, brief: 'Run the Missouri to St. Louis under budget.' },
   { id: 'courier', name: 'THE COURIER', game: 'Show-Me Bullet', href: '/train', rank: 1, pay: 0, rep: 150, brief: 'Bring the 600 mph train in with everybody alive.' },
+  { id: 'date', name: 'DATE NIGHT ON THE PASEO', game: 'Paseo', href: '/paseo', rank: 0, pay: 0, rep: 160, brief: 'Get her from the Paseo fountain to Power & Light without Howard stealing her.' },
   { id: 'diver', name: 'THE CIPHERS', game: 'Ozark Deep', href: '/dive', rank: 2, pay: 0, rep: 200, brief: 'Bring all eight golden ciphers out of the cave.' },
 ]);
 export function jobById(id) { return STREET_JOBS.find((j) => j.id === id) || WORLD_JOBS.find((j) => j.id === id) || null; }

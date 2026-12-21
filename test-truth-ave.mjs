@@ -1133,3 +1133,44 @@ test('PROSPECT: the garage, ranks, street jobs in the Truth Ave streets, world j
  const build = fs.readFileSync('deploy/build-casino.mjs', 'utf8'); for (const f of ['prospect.html', 'prospect.js', 'prospect.css', 'prospect-core.js', 'prospect-mission.js', 'prospect-mission.css', 'prospect-outside.js']) assert.ok(build.includes(`'${f}'`), f);
  assert.match(fs.readFileSync('axiom0-casino/floor/index.html', 'utf8'), /wc-prospect" href="\/prospect"/); assert.ok(fs.readFileSync('axiom0-casino/floor/manual.html', 'utf8').includes('id="prospect"'));
 });
+
+test('PASEO: the real route, Howard and his lines, the fight, the mansion one-on-one and the babies, the pay, KC time and weather, the page', async () => {
+ const fs = await import('node:fs');
+ const P = await floor('paseo-core.js'), K = await floor('kc-sky.js');
+ assert.deepEqual(P.LEGS.map((l) => l.dest), ['THE LANDING', 'COUNTRY CLUB PLAZA', 'POWER & LIGHT DISTRICT']);
+ assert.equal(P.LEGS[0].pts[0].street, 'THE PASEO'); assert.ok(P.LEGS[0].pts.filter((p) => p.street === 'THE PASEO').length >= 10, 'The Paseo is most of the first leg');
+ for (const l of P.LEGS) for (const p of l.pts) assert.ok(p.at[0] > 39.0 && p.at[0] < 39.11 && p.at[1] > -94.6 && p.at[1] < -94.55, `${p.note} is in KCMO`);
+ for (let i = 1; i < P.LEGS.length; i++) assert.deepEqual(P.LEGS[i].pts[0].at, P.LEGS[i - 1].pts.at(-1).at, 'legs join');
+ const w = P.toWorld(39.0130, -94.5705), ll = P.toLatLon(w.x, w.z); assert.ok(Math.abs(ll[0] - 39.0130) < 1e-9 && Math.abs(ll[1] + 94.5705) < 1e-9, 'GPS round trip');
+ const total = P.LEGS.reduce((a, l) => a + P.legLength(l), 0); assert.ok(total > 4000 && total < 9000, `${total} m`);
+ // Howard: lines while he's beside you, her charm climbs, cools off when you shake him, a fight at 100
+ const st = {}; let lines = 0; for (let t = 0; t < 60 && !st.fought; t += 0.5) { const r = P.swoonStep(st, 0.5, -2, () => 0.5); if (r.line) lines++; if (r.fight) st.fought = 1; }
+ assert.ok(st.fought && lines >= 5); assert.equal(st.swoon, 100);
+ const st2 = { swoon: 60 }; for (let t = 0; t < 10; t += 0.5) P.swoonStep(st2, 0.5, -200); assert.equal(st2.swoon, 30);
+ assert.ok(P.HOWARD_LINES.length >= 12 && P.HOWARD_LINES.every((l) => l.length < 140));
+ assert.equal(P.howardSpeed(-3, 30, 0), 32.1, 'beside you he matches you'); assert.ok(P.howardSpeed(-300, 20, 0) > 20, 'behind, he reels you in');
+ // the fight
+ assert.equal(P.resolveHit(P.MOVES.jab, 2, false).hit, false, 'out of reach'); assert.equal(P.resolveHit(P.MOVES.hook, 1, true).dmg, 3, 'block soaks 80%'); assert.equal(P.resolveHit(P.MOVES.hook, 1, false, true).dmg, 26, 'counter');
+ assert.deepEqual(P.fightSpec(1, { armory: { armor: 50, medkits: 9 } }), { howardHp: 130, howardAggro: 0.54, yourHp: 150, medkits: 3 });
+ // the mansion: Howard has super skills; releases in the gold count; babies get names
+ assert.ok(P.shotChance({ dist: 7, contest: 9, howard: true }) > P.shotChance({ dist: 7, contest: 9, timing: 1 }));
+ assert.equal(P.releaseQuality(0.82), 1); assert.equal(P.releaseQuality(0.3), 0); assert.equal(P.shotPoints(7), 2); assert.equal(P.shotPoints(3), 1); assert.equal(P.HOOPS.toWin, 7);
+ assert.equal(P.babyName(1), 'Paseo Rice'); assert.equal(P.babyName(17), 'Paseo 2 Rice');
+ // the rides, the traffic mix: cars, bikes, semis, buses
+ assert.deepEqual(P.RIDES.map((r) => r.kind).sort(), ['bike', 'coupe', 'fastback', 'semi', 'suv']); assert.equal(P.trafficKind(0.99), 'bus'); assert.equal(P.trafficKind(0.7), 'bike');
+ // the pay and the Prospect credit
+ assert.equal(P.datePay({ finished: true, fightsWon: 2, peakSwoon: 40 }), 700); assert.equal(P.datePay({ finished: false }), 0);
+ assert.ok((await floor('prospect-core.js')).WORLD_JOBS.some((j) => j.id === 'date' && j.href === '/paseo'));
+ // the song: Tech N9ne, The P.A.S.E.O., official upload
+ assert.deepEqual((await floor('bb-music.js')).ARTISTS.paseo.ids, ['I9FjIHSRvMs']);
+ // KC time and weather
+ assert.equal(K.kcClock(new Date('2026-12-21T06:16:00Z')).time, '12:16 AM'); assert.equal(K.daylightAt(0.3, 7.5, 17), 0); assert.ok(K.daylightAt(12.3, 7.5, 17) > 0.9);
+ assert.equal(K.weatherKind(0), 'clear'); assert.equal(K.weatherKind(63), 'rain'); assert.equal(K.weatherKind(73), 'snow'); assert.equal(K.weatherKind(95), 'storm'); assert.equal(K.weatherKind(45), 'fog');
+ const L = K.skyLook(0, 'snow'); assert.equal(L.snow, 1); assert.ok(L.night); assert.ok(K.skyLook(1, 'storm').lightning);
+ // the page
+ const html = fs.readFileSync('axiom0-casino/floor/paseo.html', 'utf8'); assert.doesNotMatch(html, /<style|style="/);
+ const mansion = fs.readFileSync('axiom0-casino/floor/paseo-mansion.js', 'utf8'); assert.match(mansion, /buildHoward/); assert.match(mansion, /pool2/); assert.match(mansion, /PANCAKE_LINES/);
+ const site = fs.readFileSync('src/site-assets.ts', 'utf8'); assert.ok(site.includes("'/paseo':'/casino-floor/paseo.html'")); assert.match(site, /paseo\.html'\)return FLOOR/);
+ const build = fs.readFileSync('deploy/build-casino.mjs', 'utf8'); for (const f of ['paseo.html', 'paseo.js', 'paseo.css', 'paseo-core.js', 'paseo-mansion.js', 'kc-sky.js']) assert.ok(build.includes(`'${f}'`), f);
+ assert.match(fs.readFileSync('axiom0-casino/floor/index.html', 'utf8'), /wc-paseo" href="\/paseo"/); assert.ok(fs.readFileSync('axiom0-casino/floor/manual.html', 'utf8').includes('id="paseo"'));
+});
