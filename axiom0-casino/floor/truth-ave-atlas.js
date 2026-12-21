@@ -15,6 +15,7 @@
 import * as THREE from './three.module.js';
 import { makeGeodesic } from './truth-ave-core.js';
 import { CITY } from './truth-ave-city.js';
+import { createKansasGroundTextures, colorKansasGround } from './truth-ave-realism.js';
 
 export const KCMO_ORIGIN = { lat: CITY.anchor.lat, lon: CITY.anchor.lon, elevationM: CITY.anchor.alt };
 
@@ -199,7 +200,19 @@ export class KCMOStreetAtlasEngine {
   addCollider(c) { this.colliders.push(c); return c; }
 
   _buildTerrainBase() {
-    const ground = new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000, 1, 1), this.mats.parkGrass);
+    // Keep the same flat collision plane, bounds and road elevations. KC only:
+    // other city profiles retain their current ground until separately reviewed.
+    const kc = CITY.id === 'kc', subdivisions = kc ? (this.low ? 24 : 48) : 1;
+    const geometry = new THREE.PlaneGeometry(4000, 4000, subdivisions, subdivisions);
+    if (kc) {
+      colorKansasGround(geometry);
+      Object.assign(this.mats.parkGrass, createKansasGroundTextures(this.low), { vertexColors: true, roughness: .93, metalness: 0 });
+      this.mats.parkGrass.color.setHex(0xffffff);
+      this.mats.parkGrass.normalScale.setScalar(.75);
+      this.mats.parkGrass.needsUpdate = true;
+    }
+    const ground = new THREE.Mesh(geometry, this.mats.parkGrass);
+    ground.name = 'city-ground';
     ground.rotation.x = -Math.PI / 2; ground.position.set(CITY.ground[0], 0, CITY.ground[1]);
     this.worldGroup.add(ground);
   }
@@ -306,6 +319,25 @@ export class KCMOStreetAtlasEngine {
       const frame = new THREE.Mesh(new THREE.BoxGeometry(1.8, 2.8, 0.14), this.mats.laneMarking); frame.position.set(h.x, 1.4, h.z - 8.52); this.worldGroup.add(frame);
       const sign = labelSprite(CITY.labels.home, '#f5b942', 56, 1.1); sign.position.set(h.x, 9.4, h.z - 8); this.worldGroup.add(sign);
       this.homeDoorPos = { x: h.x, z: h.z - 7.4 };
+      if (CITY.id === 'kc') {
+        // An at-grade original concrete walk connects the existing home entrance
+        // with the open yard. Below road height; decorative, no new collider.
+        const pathGeo = new THREE.PlaneGeometry(2.15, 10.4);
+        pathGeo.attributes.uv.array.forEach((v, i, a) => { a[i] = v * (i % 2 ? 5.2 : 1.075); });
+        const path = new THREE.Mesh(pathGeo, this.mats.sidewalk);
+        path.name = 'home-concrete-walk'; path.rotation.x = -Math.PI / 2;
+        path.position.set(h.x, .015, h.z - 3.2);
+        this.worldGroup.add(path);
+        // Thin pavement joints, batch all five into one mesh with no collider.
+        const joints = new MergeBuilder(), jointMatrix = new THREE.Matrix4();
+        const seamGeo = new THREE.PlaneGeometry(2.10, .018); seamGeo.rotateX(-Math.PI / 2);
+        for (let z = h.z - 6.4; z < h.z + 1.2; z += 1.8) {
+          jointMatrix.makeTranslation(h.x, .017, z); joints.add(seamGeo, jointMatrix);
+        }
+        seamGeo.dispose();
+        const seam = joints.build(new THREE.MeshStandardMaterial({ color: 0x4d4942, roughness: .98 }));
+        if (seam) { seam.name = 'home-walk-joints'; this.worldGroup.add(seam); }
+      }
     }
     // 3. Cliff Drive bluff: limestone terraces climbing north of the road to the signal-dish ledge.
     {

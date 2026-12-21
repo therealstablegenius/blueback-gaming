@@ -53,6 +53,73 @@ export function createAsphaltTextures(wet = false) {
   return { map, roughnessMap };
 }
 
+/**
+ * Original, periodic grass/soil surface for the approximated KC block grid.
+ * No gameplay randomness, photo assets, or remote texture dependency. One tile
+ * spans 6 metres; its normal field is optional on the low-power tier.
+ */
+const terrainHash = (x, y, seed) => {
+  let a = Math.imul(x, 374761393) ^ Math.imul(y, 668265263) ^ seed;
+  a = Math.imul(a ^ (a >>> 13), 1274126177);
+  return ((a ^ (a >>> 16)) >>> 0) / 4294967295;
+};
+function periodicGroundNoise(u, v, cells, seed) {
+  const x = u * cells, y = v * cells, ix = Math.floor(x), iy = Math.floor(y);
+  const sx = x - ix, sy = y - iy, fx = sx * sx * (3 - 2 * sx), fy = sy * sy * (3 - 2 * sy);
+  const h = (a, b) => terrainHash((a % cells + cells) % cells, (b % cells + cells) % cells, seed);
+  return THREE.MathUtils.lerp(THREE.MathUtils.lerp(h(ix, iy), h(ix + 1, iy), fx), THREE.MathUtils.lerp(h(ix, iy + 1), h(ix + 1, iy + 1), fx), fy);
+}
+export function createKansasGroundTextures(low = false) {
+  const size = low ? 256 : 512, rgba = new Uint8Array(size * size * 4);
+  const height = low ? null : new Float32Array(size * size);
+  const lerp = THREE.MathUtils.lerp, clamp = THREE.MathUtils.clamp;
+  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+    const u = x / size, v = y / size, i = y * size + x;
+    const patches = periodicGroundNoise(u, v, 5, 0xa629) * .62 + periodicGroundNoise(u, v, 17, 0x492e) * .38;
+    const cover = THREE.MathUtils.smoothstep(patches, .26, .65);
+    const grain = periodicGroundNoise(u, v, 96, 0xb513), fine = terrainHash(x, y, 0x27d5);
+    const fleck = (grain - .5) * 38 + (fine - .5) * 24;
+    // Muted ochre soil + olive dormant grass; not an asserted survey of actual lots.
+    rgba[i * 4] = clamp(lerp(116, 115, cover) + fleck, 0, 255);
+    rgba[i * 4 + 1] = clamp(lerp(94, 127, cover) + fleck, 0, 255);
+    rgba[i * 4 + 2] = clamp(lerp(70, 76, cover) + fleck * .72, 0, 255);
+    rgba[i * 4 + 3] = 255;
+    if (height) height[i] = patches * .36 + grain * .45 + fine * .19;
+  }
+  const texture = (bytes, colorSpace) => {
+    const t = new THREE.DataTexture(bytes, size, size, THREE.RGBAFormat);
+    t.colorSpace = colorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter;
+    t.generateMipmaps = true; t.anisotropy = low ? 2 : 4; t.needsUpdate = true;
+    t.repeat.set(4000 / 6, 4000 / 6);
+    return t;
+  };
+  const map = texture(rgba, THREE.SRGBColorSpace);
+  if (low) return { map };
+  const normals = new Uint8Array(rgba.length);
+  const z = (x, y) => height[((y + size) % size) * size + (x + size) % size];
+  for (let y = 0; y < size; y++) for (let x = 0; x < size; x++) {
+    const dx = (z(x - 1, y) - z(x + 1, y)) * 1.05, dy = (z(x, y - 1) - z(x, y + 1)) * 1.05;
+    const mag = Math.hypot(dx, dy, 1), i = (y * size + x) * 4;
+    normals[i] = Math.round((dx / mag * .5 + .5) * 255);
+    normals[i + 1] = Math.round((dy / mag * .5 + .5) * 255);
+    normals[i + 2] = Math.round((1 / mag * .5 + .5) * 255); normals[i + 3] = 255;
+  }
+  return { map, normalMap: texture(normals, THREE.NoColorSpace) };
+}
+/** Broad low-frequency shade variation, via vertex color rather than another texture. */
+export function colorKansasGround(geometry) {
+  const count = geometry.attributes.position.count, colors = new Float32Array(count * 3);
+  for (let i = 0; i < count; i++) {
+    const x = geometry.attributes.position.getX(i), y = geometry.attributes.position.getY(i);
+    const n = periodicGroundNoise(x / 4000 + .5, y / 4000 + .5, 31, 0xb6f4);
+    const shade = .70 + .30 * n;
+    colors.set([shade, shade, shade], i * 3);
+  }
+  geometry.setAttribute('color', new THREE.BufferAttribute(colors, 3));
+  return geometry;
+}
+
 const skyVert = 'varying vec3 vDir; void main(){ vDir = normalize(position); vec4 p = modelViewMatrix * vec4(position, 1.0); gl_Position = projectionMatrix * p; gl_Position.z = gl_Position.w; }';
 const skyFrag = `uniform vec3 uSunDir; uniform float uDay; uniform float uGold; uniform vec3 uUV; uniform float uUVAmt; uniform float uStorm; varying vec3 vDir;
   float h21(vec2 p){ return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5453); }

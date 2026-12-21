@@ -1278,3 +1278,23 @@ test('The Kansas City Werewolf: London is a complete, routed, left-hand city wit
  const hubPage = fs.readFileSync('axiom0-casino/floor/werewolf.html', 'utf8'); assert.match(hubPage, /href="\/london"/); assert.match(hubPage, /Dubai/); assert.match(hubPage, /World Tour/);
  const lobby = fs.readFileSync('public/index.html', 'utf8'); assert.match(lobby, /room-werewolf/); assert.match(lobby, /href="\/werewolf"/);
 });
+
+test('KC ground material generates deterministic mipmapped color + non-color normal data; low tier samples color only', async () => {
+ const L = await floor('truth-ave-realism.js'), THREE = await import(three);
+ const a=L.createKansasGroundTextures(), b=L.createKansasGroundTextures(), low=L.createKansasGroundTextures(true);
+ try {
+  assert.equal(a.map.image.width,512); assert.equal(a.map.image.height,512);
+  assert.equal(a.normalMap.image.data.length,512*512*4);
+  assert.equal(a.map.colorSpace,THREE.SRGBColorSpace); assert.equal(a.normalMap.colorSpace,THREE.NoColorSpace);
+  assert.equal(a.map.wrapS,THREE.RepeatWrapping); assert.equal(a.map.wrapT,THREE.RepeatWrapping);
+  assert.equal(a.map.minFilter,THREE.LinearMipmapLinearFilter); assert.equal(a.map.generateMipmaps,true);
+  assert.equal(a.map.repeat.x,4000/6);
+  assert.deepEqual(a.map.image.data,b.map.image.data); assert.deepEqual(a.normalMap.image.data,b.normalMap.image.data);
+  assert.equal(low.map.image.width,256); assert.equal(low.map.image.data.length,256*256*4); assert.equal(low.normalMap,undefined);
+  // Normal vectors are normalized before 8-bit quantization, and alpha stays opaque.
+  for(let i=0;i<a.normalMap.image.data.length;i+=4096){const n=a.normalMap.image.data;assert.ok(Math.abs(Math.hypot(n[i]/127.5-1,n[i+1]/127.5-1,n[i+2]/127.5-1)-1)<.012);assert.equal(n[i+3],255)}
+  const g=new THREE.PlaneGeometry(4000,4000,24,24);
+  const before=g.attributes.position.array.slice(); L.colorKansasGround(g);
+  assert.deepEqual(g.attributes.position.array,before,'flat ground positions unchanged'); assert.equal(g.attributes.color.count,g.attributes.position.count);g.dispose();
+ } finally {for(const t of [a.map,a.normalMap,b.map,b.normalMap,low.map])t.dispose()}
+});
