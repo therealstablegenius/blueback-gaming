@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BLUEBACK ESTATES · YOUR HOUSE IN EVERY CITY // BLUEBACK 3D ENGINE</title>
+<meta name="description" content="Own a lavish estate outside every Truth Ave city — garages, horses, chickens, sheep and a private airstrip — and fly your own personal jet between them with a glass cockpit and air traffic control.">
+<link rel="stylesheet" href="estates.css">
+</head>
+<body>
+<div id="stage"></div>
+
+<div id="es-menu" class="es-panel">
+  <div class="es-kicker">BLUEBACK 3D ENGINE · TRUTH AVE UNIVERSE</div>
+  <h1>BLUEBACK ESTATES</h1>
+  <p class="es-sub">A house outside every city. Garages full of cars, a stable of horses, chickens, sheep — and a private airstrip with its own airspace. Fly your STRATUS SJ50 personal jet from house to house with a glass cockpit and air traffic control.</p>
+  <button type="button" id="es-continue" class="es-btn gold" hidden>CONTINUE ▸</button>
+  <div id="es-deeds" class="es-deeds" role="list"></div>
+  <p class="es-fine"><span id="es-afk">250</span> AFK · Your first deed is free; each estate after that is <b>1,000 AFK</b> (earn AFK running Truth Ave). Your deeds, where you left off and your eggs are saved on this device and browser — come back any time and press CONTINUE. Play credits only, never money.</p>
+  <p class="es-fine"><a href="/casino-floor/">◀ Back to the hallway</a> · <a href="/manual#estates">📖 How to fly</a> · <a href="/truth-ave">Truth Ave</a> · <a href="/i70">I-70</a></p>
+</div>
+
+<div id="es-hud" hidden>
+  <div id="es-where" class="es-tag"></div>
+  <div id="es-prompt" class="es-prompt" hidden></div>
+  <div id="es-help" class="es-help">WASD walk · Shift run · drag / mouse to look · E use · Enter chat · Esc menu</div>
+</div>
+
+<div id="es-plan" class="es-panel" hidden>
+  <div class="es-kicker">FLIGHT PLAN · STRATUS SJ50 · <span id="es-cs">N70HR</span></div>
+  <h2>Where are we flying?</h2>
+  <div id="es-dests" class="es-col"></div>
+  <button type="button" id="es-plan-close" class="es-btn">Stay on the ground</button>
+</div>
+
+<div id="es-fly" hidden>
+  <div id="es-radio" class="es-radio" aria-live="polite"><div class="es-radio-head"><span id="es-freq">COM1 122.900</span> <span id="es-fac">CTAF</span></div><div id="es-radio-log"></div></div>
+  <div id="es-cluster" class="es-cluster"></div>
+  <div class="es-flybar">
+    <button type="button" id="b-ptt" class="es-btn gold">📻 <span id="b-ptt-t">Request IFR clearance</span> (T)</button>
+    <button type="button" id="b-ap" class="es-btn">AP (Z)</button>
+    <button type="button" id="b-land" class="es-btn">AUTOLAND (L)</button>
+    <button type="button" id="b-view" class="es-btn">VIEW (V)</button>
+    <button type="button" id="b-caps" class="es-btn red">CAPS (P×2)</button>
+  </div>
+  <div id="es-flyhelp" class="es-help">W/S nose down/up · A/D roll · Q/E rudder &amp; nose wheel · Shift/Ctrl throttle · F flaps · G gear · B or Space brakes · T talk to ATC · Z autopilot · L autoland · V view · M map range · H help · Esc menu</div>
+  <div class="es-touch" aria-hidden="true">
+    <div id="t-stick" class="t-stick"><i></i></div>
+    <input id="t-thr" class="t-thr" type="range" min="0" max="100" value="0" aria-label="Throttle">
+    <div class="t-btns"><button type="button" data-k="KeyF">FLAPS</button><button type="button" data-k="KeyG">GEAR</button><button type="button" data-hold="KeyB">BRAKE</button><button type="button" data-k="KeyQ" data-hold="KeyQ">◀ RUD</button><button type="button" data-hold="KeyE">RUD ▶</button></div>
+  </div>
+</div>
+
+<div id="es-story" class="es-panel es-story" hidden>
+  <div class="es-kicker" id="es-story-kicker">CHAPTER</div>
+  <h2 id="es-story-title"></h2>
+  <p id="es-story-text"></p>
+  <button type="button" id="es-story-go" class="es-btn gold">Walk the grounds ▸</button>
+</div>
+
+<div id="es-toast" class="es-toast" role="status" hidden></div>
+<div id="es-fade" class="es-fade" hidden></div>
+
+<script type="module" src="estates.js"></script>
+</body>
+</html>

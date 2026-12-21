@@ -50,6 +50,10 @@ export class AxiomNetClient {
   event(e, n = 0, by) { this.send(by ? { t: 'ev', e, n, by } : { t: 'ev', e, n }); }
   bid(id, side, amt) { this.send({ t: 'bid', id, side, amt }); }
   ransom() { this.send({ t: 'ransom' }); }
+  /** Player chat (same city; filtered by the server). */
+  chat(text) { this.send({ t: 'chat', text: String(text).slice(0, 140) }); }
+  /** Other runners for the comms panel: name, position, voice on. */
+  players() { const m = new Map(); for (const [id, p] of this.remote) m.set(id, { name: p.name, x: p.tx ?? p.x, z: p.tz ?? p.z, voice: !!p.voice, mesh: p.mesh }); return m; }
   /** Live Howard players on the grid. */
   howards() { return [...this.remote.values()].filter((p) => p.role === 'howard'); }
   rescue(id) { this.send({ t: 'rescue', id }); }
@@ -69,6 +73,9 @@ export class AxiomNetClient {
   rebuild(p) { const at = p.mesh.position.clone(); this.scene.remove(p.mesh); p.mesh = this._mesh(p); p.mesh.position.copy(at); }
   receive(raw) {
     let m; try { m = JSON.parse(raw); } catch { return; }
+    // comms (chat, pins, voice) go to the comms panel (bb-chat.js)
+    if (['chat', 'chat-denied', 'ping', 'voice', 'ptt', 'rtc'].includes(m.t)) { const p = this.remote.get(m.id || m.from); this.cb.onComms?.(m, p ? p.mesh : null); return; }
+    if (m.t === 'leave') this.cb.onComms?.(m, null);
     if (m.t === 'welcome') { this.id = m.id; this.clear(); m.runners.forEach((r) => this.add(r)); this.auctions = m.auctions || []; this.cb.onAuctions?.(this.auctions); }
     else if (m.t === 'ledger') { this.ledger = m; this.cb.onLedger?.(m); }
     else if (m.t === 'auctions') { this.auctions = m.list || []; this.cb.onAuctions?.(this.auctions); }

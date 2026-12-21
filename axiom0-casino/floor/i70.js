@@ -8,7 +8,7 @@
  * Pull off at any town stop for gas and local food, or to drop into that city's Truth Ave.
  */
 import * as THREE from './three.module.js';
-import { EXITS, STOPS, RIVERS, BILLBOARDS, I70_LENGTH_MI } from './i70-exits.js';
+import { EXITS, STOPS, RIVERS, BILLBOARDS, I70_LENGTH_MI, gpsAtMile } from './i70-exits.js';
 import { archGeometry } from './stl-landmarks.js';
 import { renderLive, regionForMile } from './live-feeds.js';
 import { GATEWAYS, CITY_ORDER, tripDir, pendingDeparture, arriveCity } from './truth-ave-travel.js';
@@ -482,6 +482,7 @@ function hud() {
   const m = mileOf(st.s), n = nextExit(), stop = nextStop();
   $('i70-dir').textContent = st.dir > 0 ? 'I-70 EAST' : 'I-70 WEST';
   $('i70-mile').textContent = `MILE ${m.toFixed(1)}`;
+  { const g = gpsAtMile(m); const el = $('i70-gps'); if (el) el.textContent = `GPS ${g.lat.toFixed(5)}°N ${Math.abs(g.lon).toFixed(5)}°W`; }
   $('i70-next').textContent = n ? `NEXT EXIT ${n.e[1]} · ${n.e[2]} · ${n.ahead.toFixed(1)} MI` : 'END OF I-70 IN MISSOURI';
   $('i70-stopnext').textContent = stop ? `★ ${stop.t.town} · EXIT ${stop.t.exit} · ${Math.max(0, stop.ahead).toFixed(1)} MI${stop.ahead < 0.45 ? ' — PRESS E / TAP EXIT' : ''}` : '';
   $('i70-speed').textContent = Math.round(MPH(st.v)); $('i70-speed').classList.toggle('fast', st.v > RADAR);
@@ -524,4 +525,4 @@ function loop(now) {
 }
 requestAnimationFrame(loop);
 if (coarse || params.has('touch')) document.body.classList.add('touch');
-window.I70 = { st, start, startTrip, rideOut, get radar() { return RADAR; }, MODES, tryExit, openStop, troopers, traffic, frame, pos, S, step: (dt) => step(dt), STOPS, EXITS };
+window.I70 = { gpsAtMile, st, start, startTrip, rideOut, get radar() { return RADAR; }, MODES, tryExit, openStop, troopers, traffic, frame, pos, S, step: (dt) => step(dt), STOPS, EXITS };

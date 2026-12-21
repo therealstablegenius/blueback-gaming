@@ -1,0 +1,22 @@
+/* Blueback COMMS panel (bb-chat.js). Position: --bbc-bottom on :root. */
+#bb-chat{position:fixed;left:12px;bottom:var(--bbc-bottom,200px);width:min(380px,74vw);z-index:60;font:13px/1.35 system-ui,sans-serif;color:#eef2f8;pointer-events:none}
+  #bb-chat .feed{display:flex;flex-direction:column;gap:3px;max-height:190px;overflow:hidden;mask-image:linear-gradient(transparent,#000 22%)}
+  #bb-chat .ln{background:rgba(7,9,14,.62);border-radius:7px;padding:4px 8px;width:fit-content;max-width:100%;pointer-events:auto;animation:bbc .25s;transition:opacity .6s}
+  #bb-chat .ln b{color:#38e8ff;cursor:pointer} #bb-chat .ln.me b{color:#f5b942} #bb-chat .ln.sys{color:#94a3b8;font-style:italic}
+  #bb-chat .ln.w b{color:#e879f9} #bb-chat .ln.near b{color:#86efac} #bb-chat .ln i{font-style:normal;font-size:10px;color:#94a3b8;margin-right:4px}
+  #bb-chat .panel{display:none;margin-top:6px;pointer-events:auto;background:rgba(7,9,14,.88);border:1px solid rgba(56,232,255,.4);border-radius:10px;padding:7px} #bb-chat.open .panel{display:block}
+  #bb-chat .row{display:flex;gap:5px;align-items:center}
+  #bb-chat input{flex:1;min-width:0;background:#05070c;border:1px solid #38e8ff;border-radius:8px;color:#fff;padding:8px 10px;font:inherit}
+  #bb-chat button,#bb-chat-btn,#bb-ptt{background:rgba(7,9,14,.85);border:1px solid rgba(255,255,255,.25);border-radius:8px;color:#fff;padding:6px 8px;font:inherit;cursor:pointer}
+  #bb-chat .chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px} #bb-chat .chips button{padding:4px 7px;font-size:12px}
+  #bb-chat .chips .pin{border-color:rgba(245,185,66,.6)} #bb-chat .ch{min-width:52px;font-weight:700} #bb-chat .ch.near{color:#86efac;border-color:#86efac}
+  #bb-chat .who{display:none;margin-top:6px;max-height:150px;overflow:auto} #bb-chat .who.on{display:grid;gap:3px}
+  #bb-chat .who div{display:flex;gap:6px;align-items:center;justify-content:space-between} #bb-chat .who span{flex:1}
+  #bb-chat .hint{color:#94a3b8;font-size:11px;margin-top:5px}
+  #bb-chat-btn{position:fixed;left:12px;bottom:calc(var(--bbc-bottom,200px) - 38px);z-index:60;pointer-events:auto}
+  #bb-ptt{position:fixed;left:118px;bottom:calc(var(--bbc-bottom,200px) - 38px);z-index:60;pointer-events:auto;user-select:none;-webkit-user-select:none;touch-action:none}
+  #bb-ptt.live{background:#16a34a;border-color:#86efac} #bb-ptt[hidden]{display:none}
+  #bb-talk{position:fixed;left:12px;bottom:calc(var(--bbc-bottom,200px) + 200px);z-index:60;display:grid;gap:3px;pointer-events:none}
+  #bb-talk div{background:rgba(22,163,74,.85);border-radius:7px;padding:3px 8px;font:600 12px system-ui;width:fit-content}
+  @keyframes bbc{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+#bb-chat .row.foot{margin-top:6px;justify-content:space-between}

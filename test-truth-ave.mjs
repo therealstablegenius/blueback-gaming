@@ -456,7 +456,7 @@ test('Missouri cities: KC unchanged; St. Louis, Columbia and Jefferson City prof
  const { siteRedirect } = await import('./src/site-assets.ts');
  assert.equal(siteRedirect('/st-louis', '?osm=0'), '/casino-floor/truth-ave.html?city=stl&osm=0');
  assert.equal(siteRedirect('/truth-ave', '?osm=0'), '/casino-floor/truth-ave.html?osm=0');
- const hub = fs.readFileSync('src/truth-ave-hub.ts', 'utf8'); assert.match(hub, /TRUTH_CITIES = \['kc', 'stl', 'como', 'jc'\]/); assert.match(hub, /cityOf\(s\.deserializeAttachment\(\)\) === city/);
+ const hub = fs.readFileSync('src/truth-ave-hub.ts', 'utf8'); assert.match(hub, /TRUTH_CITIES = \['kc', 'stl', 'como', 'jc', 'sky'\]/); assert.match(hub, /cityOf\(s\.deserializeAttachment\(\)\) === city/);
  const floor = fs.readFileSync('axiom0-casino/floor/index.html', 'utf8');
  for (const c of ['door-chess" href="#/chess"', 'door-stl city-plaque" href="/st-louis"', 'door-como city-plaque" href="/columbia"', 'door-jc city-plaque" href="/jefferson-city"']) assert.ok(floor.includes(c), c);
  assert.match(fs.readFileSync('axiom0-casino/floor/opening.js', 'utf8'), /h === 'chess'.*jump: 'chess'/);
@@ -522,4 +522,106 @@ test('I-70 is the transportation layer: leave a city, drive, roll into the next 
  assert.match(ta, /const arrival = takeArrival\(CITY\.id\)/); assert.match(ta, /leaveCity\(CITY\.id, to, ride\)/); assert.match(ta, /applyArrival\(\);/);
  assert.ok(fs.readFileSync('axiom0-casino/floor/truth-ave.html', 'utf8').includes('id="highway"'));
  assert.ok(fs.readFileSync('deploy/build-casino.mjs', 'utf8').includes("'truth-ave-travel.js'"));
+});
+
+test('comms: channels, whispers, pins, voice signalling — same city only, filtered, nothing about AFK', async () => {
+ const {TruthAveHub, NEAR_M} = await import('./src/truth-ave-hub.ts');
+ const sock = (att) => ({att, sent: [], send(d) { this.sent.push(JSON.parse(d)); }, serializeAttachment(v) { this.att = structuredClone(v); }, deserializeAttachment() { return this.att; }});
+ const base = {lastPos: 0, lastEv: 0, lastRescue: 0, lastBid: 0, hub: 'truth', role: 'runner', rid: '', y: 1.75, yaw: 0, s: 0, k: 0, b: false, char: 'marcus'};
+ const a = sock({...base, id: 'aaaa', name: 'Qriket', city: 'stl', x: 0, z: 0}), near = sock({...base, id: 'bbbb', name: 'Nearby', city: 'stl', x: 30, z: 0});
+ const far = sock({...base, id: 'cccc', name: 'Faraway', city: 'stl', x: NEAR_M + 500, z: 0}), kc = sock({...base, id: 'dddd', name: 'KCRunner', city: 'kc', x: 0, z: 0});
+ const hub = new TruthAveHub({acceptWebSocket() {}, getWebSockets: (tag) => (tag === 'truth' ? [a, near, far, kc] : [])});
+ await hub.message(a, JSON.stringify({t: 'chat', text: 'meet at the Arch', ch: 'all'}));
+ assert.equal(near.sent.at(-1).text, 'meet at the Arch'); assert.equal(far.sent.at(-1).t, 'chat'); assert.equal(kc.sent.length, 0, 'other cities never hear it');
+ await hub.message(a, JSON.stringify({t: 'chat', text: 'too soon', ch: 'all'})); assert.equal(near.sent.length, 1, 'rate limited');
+ a.att.lastChat = 0; await hub.message(a, JSON.stringify({t: 'chat', text: 'psst', ch: 'near'}));
+ assert.equal(near.sent.at(-1).text, 'psst'); assert.equal(far.sent.length, 1, 'NEAR stays near');
+ a.att.lastChat = 0; await hub.message(a, JSON.stringify({t: 'chat', text: 'just you', ch: 'w', to: 'cccc'}));
+ assert.equal(far.sent.at(-1).text, 'just you'); assert.equal(far.sent.at(-1).ch, 'w'); assert.equal(near.sent.length, 2);
+ a.att.lastChat = 0; await hub.message(a, JSON.stringify({t: 'chat', text: 'hi', ch: 'w', to: 'dddd'})); assert.equal(a.sent.at(-1).t, 'chat-denied', 'no whispering across cities');
+ await hub.message(a, JSON.stringify({t: 'ping', x: 10, z: 12, kind: 'danger'})); assert.equal(near.sent.at(-1).t, 'ping'); assert.equal(near.sent.at(-1).kind, 'danger');
+ // voice: signalling only between players who switched voice on, same city
+ await hub.message(a, JSON.stringify({t: 'rtc', to: 'bbbb', d: {sdp: {type: 'offer', sdp: 'v=0'}}})); assert.notEqual(near.sent.at(-1).t, 'rtc', 'mic off: nothing relayed');
+ await hub.message(a, JSON.stringify({t: 'voice', on: true})); await hub.message(near, JSON.stringify({t: 'voice', on: true}));
+ assert.equal(near.sent.find((m) => m.t === 'voice').on, true);
+ await hub.message(a, JSON.stringify({t: 'rtc', to: 'bbbb', d: {sdp: {type: 'offer', sdp: 'v=0\n' + 'x'.repeat(1500)}}}));
+ assert.equal(near.sent.at(-1).t, 'rtc'); assert.equal(near.sent.at(-1).from, 'aaaa');
+ await hub.message(a, JSON.stringify({t: 'chat', text: 'x'.repeat(900)})); assert.notEqual(near.sent.at(-1).t, 'chat', 'only voice signalling may be long');
+ assert.ok(!JSON.stringify([...a.sent, ...near.sent, ...far.sent]).includes('afk'));
+ // the sky (Blueback Estates) takes true-scale positions
+ const sky = sock({...base, id: 'eeee', name: 'Pilot', city: 'sky', x: 0, z: 0}), sky2 = sock({...base, id: 'ffff', name: 'Pilot2', city: 'sky', x: 0, z: 0});
+ const hub2 = new TruthAveHub({acceptWebSocket() {}, getWebSockets: (tag) => (tag === 'truth' ? [sky, sky2] : [])});
+ await hub2.message(sky, JSON.stringify({t: 'pos', x: -169000, y: 3900, z: -2300, yaw: 1.5, s: 150, k: 1, b: false}));
+ assert.equal(sky2.sent.at(-1).t, 'pos'); assert.equal(sky2.sent.at(-1).k, 1);
+});
+
+test('Blueback Estates: deeds, true-scale GPS, the jet takes off, cruises and autolands on the strip', async () => {
+ const fs = await import('node:fs');
+ const D = await floor('estates-data.js');
+ assert.equal(D.ESTATES.length, 4); for (const id of ['kc', 'como', 'jc', 'stl']) { assert.ok(D.ESTATE[id].chapter.title && D.ESTATE[id].chapter.text.length > 80, id + ' has a story chapter'); }
+ // GPS round trip and true distances
+ for (const [lon, lat] of [[-94.58, 39.1], [-90.18, 38.62], [-92.33, 38.95]]) { const p = D.geo(lon, lat), b = D.toLonLat(p.x, p.z); assert.ok(Math.abs(b.lon - lon) < 1e-9 && Math.abs(b.lat - lat) < 1e-9); }
+ const kc = D.geo(-94.5833, 39.0997), stl = D.geo(-90.1915, 38.6270), km = Math.hypot(stl.x - kc.x, stl.z - kc.z) / 1000;
+ assert.ok(km > 375 && km < 390, `KC → STL is the real ~382 km (got ${km.toFixed(1)})`);
+ // deeds: first free, then 1,000 AFK, from the Truth Ave save
+ const mem = new Map(); globalThis.localStorage = { getItem: (k) => mem.get(k) ?? null, setItem: (k, v) => mem.set(k, v) };
+ mem.set('bb-truth-ave-v1', JSON.stringify({ afk: 1200, callsign: 'Q' }));
+ assert.equal(D.priceOf('kc'), 0); let r = D.buyDeed('kc'); assert.ok(r.ok && r.reason === 'free');
+ assert.equal(D.priceOf('stl'), 1000); r = D.buyDeed('stl'); assert.ok(r.ok && r.afk === 200);
+ r = D.buyDeed('como'); assert.ok(!r.ok && r.reason === 'afk' && r.need === 800);
+ assert.deepEqual(D.deeds(), { owned: ['kc', 'stl'], afk: 200 }); assert.equal(JSON.parse(mem.get('bb-truth-ave-v1')).callsign, 'Q', 'the rest of the save is untouched');
+ delete globalThis.localStorage;
+ // the flight model: takeoff, climb, cruise, autoland on a strip 60 km away
+ const J = await floor('jet-core.js');
+ const j = new J.JetCore(); j.place(-560, 0, Math.PI / 2); j.flaps = 1;
+ const dest = { x: 60000, z: 8000, heading: Math.PI / 2, length: 1200 };
+ j.setAutopilot({ mode: 'nav', to: dest, alt: 9000 / J.FT, spd: 280 / J.KT });
+ let phase = 'nav', maxAlt = 0;
+ for (let i = 0; i < 60 * 1200 && !j.crashed; i++) {
+  j.step(1 / 60, {}); maxAlt = Math.max(maxAlt, j.pos.y);
+  if (phase === 'nav' && Math.hypot(dest.x - j.pos.x, dest.z - j.pos.z) < 22000) { phase = 'land'; j.setAutopilot({ mode: 'land', rwy: dest }); }
+  if (phase === 'land' && j.onGround && !j.ap) break;
+ }
+ assert.ok(!j.crashed && j.touchdown && j.touchdown.ok, 'landed: ' + JSON.stringify(j.touchdown));
+ assert.ok(maxAlt * J.FT > 8000, 'climbed to cruise');
+ assert.ok(j.pos.x > dest.x - 600 && j.pos.x < dest.x + 600 && Math.abs(j.pos.z - dest.z) < 15, 'stopped on the runway');
+ // stalls: lift collapses past the critical angle
+ const s = new J.JetCore(); s.onGround = false; s.gear = false; s.pos.set(0, 2000, 0); s.vel.set(0, 0, -30); s.pitch = 0.6; s.updateQuat(); s.accel(s.pos, s.vel, new (await import(three)).Vector3());
+ assert.ok(s.stall, 'slow and nose-high is a stall');
+ // ATC: hemispheric cruise altitudes and real phraseology
+ const A = await floor('jet-atc.js');
+ const east = new A.ATC({ from: D.ESTATE.kc, to: D.ESTATE.stl, dist: 380000, dir: 1, rwyFrom: D.runwayOf(D.ESTATE.kc), rwyTo: D.runwayOf(D.ESTATE.stl) });
+ const west = new A.ATC({ from: D.ESTATE.stl, to: D.ESTATE.kc, dist: 380000, dir: -1, rwyFrom: D.runwayOf(D.ESTATE.stl), rwyTo: D.runwayOf(D.ESTATE.kc) });
+ assert.equal(east.cruiseFt % 2000, 1000, 'eastbound odd thousands'); assert.equal(west.cruiseFt % 2000, 0, 'westbound even thousands');
+ assert.equal(A.spokenCall('N70HR'), 'November seven zero Hotel Romeo');
+ // pages, policy, build
+ const site = fs.readFileSync('src/site-assets.ts', 'utf8');
+ assert.ok(site.includes("'/estates':'/casino-floor/estates.html'")); assert.match(site, /ESTATES = FLOOR\.replace\(.*basemap\.nationalmap\.gov/);
+ const build = fs.readFileSync('deploy/build-casino.mjs', 'utf8');
+ for (const f of ['estates.html', 'estates.js', 'estates.css', 'estates-data.js', 'estate-world.js', 'jet-core.js', 'jet-avionics.js', 'jet-atc.js', 'geo-tiles.js', 'bb-chat.js', 'bb-chat.css', 'manual.html', 'manual.css']) assert.ok(build.includes(`'${f}'`), f);
+ for (const f of ['estates.html', 'manual.html']) assert.doesNotMatch(fs.readFileSync('axiom0-casino/floor/' + f, 'utf8'), /<style|style="/, f + ' has no inline styles (CSP)');
+ assert.doesNotMatch(fs.readFileSync('axiom0-casino/floor/bb-chat.js', 'utf8'), /createElement\('style'\)|style="/, 'comms panel has no inline styles (CSP)');
+ assert.ok(fs.readFileSync('axiom0-casino/floor/index.html', 'utf8').includes('wc-estates" href="/estates"'));
+ // the estate thread in every city's story
+ assert.match(fs.readFileSync('axiom0-casino/floor/truth-ave.js', 'utf8'), /t\.id === 8 && ESTATE\[CITY\.id\]/);
+});
+
+test('I-70 GPS follows the real interstate, and the manual covers every game and the rules', async () => {
+ const fs = await import('node:fs');
+ const X = await floor('i70-exits.js');
+ const a = X.gpsAtMile(0), b = X.gpsAtMile(126.5), c = X.gpsAtMile(249.3);
+ assert.ok(Math.abs(a.lon + 94.6) < 0.02 && Math.abs(a.lat - 39.11) < 0.02, 'Kansas state line');
+ assert.ok(Math.abs(b.lon + 92.33) < 0.02, 'Columbia at exit 126'); assert.ok(Math.abs(c.lon + 90.19) < 0.02 && Math.abs(c.lat - 38.635) < 0.02, 'downtown St. Louis');
+ for (let m = 1; m < 250; m += 7) assert.ok(X.gpsAtMile(m).lon > X.gpsAtMile(m - 1).lon - 0.01, 'eastbound the whole way');
+ const man = fs.readFileSync('axiom0-casino/floor/manual.html', 'utf8');
+ for (const k of ['Truth Ave', 'Kansas City', 'St. Louis', 'Columbia', 'Jefferson City', 'I-70', 'Blueback Estates', 'Killa City', 'Pinnacle Chess', 'Oracle City', 'Blackjack', 'Craps', 'Dominoes', 'Comms', 'You can', "You can't", 'play credits', 'simulated', 'Left Alt', 'CONTINUE'])
+  assert.ok(man.includes(k), 'manual mentions ' + k);
+ const site = fs.readFileSync('src/site-assets.ts', 'utf8'); for (const r of ['/manual', '/help', '/how-to-play']) assert.ok(site.includes(`'${r}':'/casino-floor/manual.html'`), r);
+});
+test('real place names stay real in other cities (highway, live feeds, chat are never rewritten)', async () => {
+ const fs = await import('node:fs');
+ assert.match(fs.readFileSync('axiom0-casino/floor/truth-ave.js', 'utf8'), /closest\('\[data-real\]'\)\) return;/);
+ const html = fs.readFileSync('axiom0-casino/floor/truth-ave.html', 'utf8');
+ assert.match(html, /id="highway" class="highway" data-real/); assert.match(html, /id="live-feeds" class="live-feeds" data-real/);
+ assert.match(fs.readFileSync('axiom0-casino/floor/bb-chat.js', 'utf8'), /box\.dataset\.real = ''/);
 });

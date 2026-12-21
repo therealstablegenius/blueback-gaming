@@ -311,3 +311,7 @@ body.driving.punch-l::after, body.driving.punch-r::after { display: none; }
 .highway .hw-go:hover, .highway .hw-go:focus-visible { border-color: #f5b942; background: rgba(29,78,216,.28); outline: none; }
 .highway .hw-fine { grid-column: 1 / -1; color: #94a3b8; font-size: 11px; margin: 0; }
 @media (max-width: 560px) { .highway { grid-template-columns: 1fr; } }
+
+/* comms panel only while a run is live */
+body:not([data-phase="running"]) #bb-chat, body:not([data-phase="running"]) #bb-chat-btn, body:not([data-phase="running"]) #bb-ptt, body:not([data-phase="running"]) #bb-talk { display: none !important; }
+.highway .hw-estate { grid-column: 1 / -1; text-decoration: none; border-color: rgba(245,185,66,.6); background: rgba(245,185,66,.1); }

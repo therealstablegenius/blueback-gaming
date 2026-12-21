@@ -1,0 +1,348 @@
+/**
+ * Blueback Estates — the 3D world: four lavish estates (full scale) on a 1:6 map of Missouri.
+ *  Each estate: a columned mansion with wings, balustrades, lit windows, a fountain court and a pool;
+ *  a five-bay garage with cars and a bike; a stable and fenced paddock with horses; a chicken coop
+ *  and run; a sheep pasture; a 1,200 m private airstrip with numbers, centreline, edge lights,
+ *  windsock, hangar and a rotating green-white airport beacon.
+ *  Animals are procedural and wander / graze / peck. Nothing is loaded from outside the site.
+ */
+import * as THREE from './three.module.js';
+import { CITIES, MISSOURI_RIVER, MISSISSIPPI, I70, LANDMARKS, geo, runwayOf } from './estates-data.js';
+import { createProceduralMuscleCar } from './truth-ave-musclecar.js';
+import { buildBike } from './truth-ave-vehicle.js';
+import { pbr } from './kc-kit.js';
+import { archGeometry } from './stl-landmarks.js';
+
+const M = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.7, ...o });
+const box = (w, h, d, mat, x = 0, y = 0, z = 0) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; return m; };
+const cyl = (r1, r2, h, mat, x = 0, y = 0, z = 0, seg = 16) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(r1, r2, h, seg), mat); m.position.set(x, y, z); m.castShadow = true; return m; };
+const rnd = (a, b) => a + Math.random() * (b - a);
+
+function canvasTex(w, h, draw, repeat) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  if (repeat) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(repeat[0], repeat[1]); }
+  return t;
+}
+function sign(text, w = 8, h = 1.6, bg = '#0b0b10', fg = '#f5d58a') {
+  const t = canvasTex(1024, 205, (g, W, H) => { g.fillStyle = bg; g.fillRect(0, 0, W, H); g.strokeStyle = fg; g.lineWidth = 8; g.strokeRect(10, 10, W - 20, H - 20); g.fillStyle = fg; g.font = 'bold 92px Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, W / 2, H / 2 + 4); });
+  return new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: t, roughness: 0.5 }));
+}
+
+/* ---------------- animals ---------------- */
+export function buildHorse(color = 0x6b3e1f) {
+  const g = new THREE.Group(), coat = M(color, { roughness: 0.55 }), dark = M(0x1a1410), legs = [];
+  const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.42, 1.3, 6, 12), coat); body.rotation.x = Math.PI / 2; body.position.y = 1.45; g.add(body);
+  const neck = new THREE.Mesh(new THREE.CapsuleGeometry(0.22, 0.75, 4, 10), coat); neck.position.set(0, 1.95, 0.85); neck.rotation.x = -0.75; g.add(neck);
+  const head = new THREE.Group(); head.position.set(0, 2.32, 1.2);
+  const skull = new THREE.Mesh(new THREE.CapsuleGeometry(0.15, 0.5, 4, 10), coat); skull.rotation.x = Math.PI / 2 + 0.55; skull.position.z = 0.18; head.add(skull);
+  for (const s of [-1, 1]) { const ear = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.16, 6), coat); ear.position.set(0.08 * s, 0.2, -0.02); head.add(ear); }
+  g.add(head);
+  const mane = box(0.08, 0.16, 0.85, dark, 0, 2.18, 0.72); mane.rotation.x = -0.75; g.add(mane);
+  const tail = new THREE.Mesh(new THREE.CapsuleGeometry(0.07, 0.75, 4, 8), dark); tail.position.set(0, 1.25, -1.15); tail.rotation.x = 0.5; g.add(tail);
+  for (const [x, z] of [[-0.24, 0.62], [0.24, 0.62], [-0.24, -0.62], [0.24, -0.62]]) {
+    const hip = new THREE.Group(); hip.position.set(x, 1.3, z);
+    const leg = cyl(0.08, 0.06, 1.28, coat, 0, -0.64, 0, 8); const hoof = cyl(0.08, 0.09, 0.1, dark, 0, -1.25, 0, 8); hip.add(leg, hoof); g.add(hip); legs.push(hip);
+  }
+  g.traverse((o) => { if (o.isMesh) o.castShadow = true; });
+  g.userData = { legs, head, kind: 'horse', speed: 1.1 };
+  return g;
+}
+export function buildSheep() {
+  const g = new THREE.Group(), wool = M(0xf1ede4, { roughness: 1 }), face = M(0x1c1c1c), legs = [];
+  const body = new THREE.Mesh(new THREE.SphereGeometry(0.5, 14, 10), wool); body.scale.set(0.85, 0.75, 1.15); body.position.y = 0.72; g.add(body);
+  for (let i = 0; i < 6; i++) { const puff = new THREE.Mesh(new THREE.SphereGeometry(0.22, 8, 6), wool); puff.position.set(rnd(-0.3, 0.3), 0.95 + rnd(0, 0.12), rnd(-0.45, 0.45)); g.add(puff); }
+  const head = new THREE.Group(); head.position.set(0, 0.85, 0.6);
+  const skull = new THREE.Mesh(new THREE.SphereGeometry(0.17, 10, 8), face); skull.scale.set(0.85, 0.9, 1.3); head.add(skull);
+  for (const s of [-1, 1]) { const ear = box(0.16, 0.05, 0.07, face, 0.17 * s, 0.06, -0.02); head.add(ear); }
+  g.add(head);
+  for (const [x, z] of [[-0.2, 0.32], [0.2, 0.32], [-0.2, -0.32], [0.2, -0.32]]) { const hip = new THREE.Group(); hip.position.set(x, 0.5, z); hip.add(cyl(0.05, 0.045, 0.5, face, 0, -0.25, 0, 6)); g.add(hip); legs.push(hip); }
+  g.traverse((o) => { if (o.isMesh) o.castShadow = true; });
+  g.userData = { legs, head, kind: 'sheep', speed: 0.45 };
+  return g;
+}
+export function buildChicken(color = Math.random() < 0.5 ? 0xf4efe6 : 0x8a4b22) {
+  const g = new THREE.Group(), feather = M(color, { roughness: 0.9 }), red = M(0xc81e1e), beakM = M(0xf2a23a), legs = [];
+  const body = new THREE.Mesh(new THREE.SphereGeometry(0.17, 10, 8), feather); body.scale.set(0.85, 0.85, 1.15); body.position.y = 0.28; g.add(body);
+  const tail = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.2, 6), feather); tail.position.set(0, 0.38, -0.18); tail.rotation.x = -0.9; g.add(tail);
+  const head = new THREE.Group(); head.position.set(0, 0.45, 0.15);
+  head.add(new THREE.Mesh(new THREE.SphereGeometry(0.075, 8, 6), feather));
+  const comb = box(0.02, 0.06, 0.08, red, 0, 0.08, 0); const beak = new THREE.Mesh(new THREE.ConeGeometry(0.025, 0.07, 5), beakM); beak.rotation.x = Math.PI / 2; beak.position.z = 0.09;
+  const wattle = box(0.02, 0.04, 0.02, red, 0, -0.05, 0.05); head.add(comb, beak, wattle); g.add(head);
+  for (const x of [-0.06, 0.06]) { const hip = new THREE.Group(); hip.position.set(x, 0.16, 0); hip.add(cyl(0.012, 0.012, 0.16, beakM, 0, -0.08, 0, 4)); g.add(hip); legs.push(hip); }
+  g.userData = { legs, head, kind: 'chicken', speed: 0.6 };
+  return g;
+}
+/** Wander inside a rectangle, stop to graze / peck. */
+export function animateAnimal(a, dt, t, bounds) {
+  const u = a.userData; u.wait = (u.wait ?? rnd(0, 3)) - dt;
+  if (u.ridden) return;
+  if (u.wait <= 0 && !u.walking) { u.walking = true; u.tx = rnd(bounds[0], bounds[1]); u.tz = rnd(bounds[2], bounds[3]); }
+  const legSwing = (amp, f) => u.legs.forEach((l, i) => { l.rotation.x = Math.sin(t * f + (i % 2 ? Math.PI : 0) + (i > 1 ? Math.PI / 2 : 0)) * amp; });
+  if (u.walking) {
+    const dx = u.tx - a.position.x, dz = u.tz - a.position.z, d = Math.hypot(dx, dz);
+    if (d < 0.3) { u.walking = false; u.wait = rnd(2, 7); }
+    else { const s = Math.min(d, u.speed * dt); a.position.x += dx / d * s; a.position.z += dz / d * s; a.rotation.y += (Math.atan2(dx, dz) - a.rotation.y) * Math.min(1, dt * 3); }
+    legSwing(u.kind === 'chicken' ? 0.7 : 0.45, u.kind === 'chicken' ? 14 : 6); u.head.rotation.x = 0;
+  } else {
+    legSwing(0, 1);
+    u.head.rotation.x = u.kind === 'chicken' ? Math.max(0, Math.sin(t * 9 + (u.seed || 0))) * 0.9 : 0.6 + Math.sin(t * 0.8 + (u.seed || 0)) * 0.1; // peck / graze
+  }
+}
+export function rideHorse(horse, player, dt, t, mv) {
+  const u = horse.userData; u.ridden = true;
+  const s = mv.speed; horse.position.x += Math.sin(mv.yaw) * s * dt; horse.position.z += Math.cos(mv.yaw) * s * dt; horse.rotation.y = mv.yaw;
+  const f = s > 6 ? 11 : 7; u.legs.forEach((l, i) => { l.rotation.x = s > 0.2 ? Math.sin(t * f + (i % 2 ? Math.PI : 0) + (i > 1 ? Math.PI / 2 : 0)) * 0.55 : 0; });
+  u.head.rotation.x = 0;
+}
+
+/* ---------------- the jet (exterior): low wing, engine on the spine, V-tail ---------------- */
+export function buildJet(paint = 0xf5f5f7, stripe = 0xf5b942) {
+  const g = new THREE.Group(), body = M(paint, { roughness: 0.25, metalness: 0.35 }), st = M(stripe, { roughness: 0.3, metalness: 0.5 }), glass = M(0x0c1420, { roughness: 0.05, metalness: 0.9 }), dark = M(0x22252b, { metalness: 0.6 });
+  const fus = new THREE.Mesh(new THREE.CapsuleGeometry(0.78, 6.4, 8, 18), body); fus.rotation.x = Math.PI / 2; fus.scale.set(1, 1, 1); fus.position.set(0, 1.55, 0); g.add(fus);
+  const nose = new THREE.Mesh(new THREE.SphereGeometry(0.78, 16, 12), body); nose.scale.set(1, 0.9, 1.8); nose.position.set(0, 1.5, -3.7); g.add(nose);
+  const wind = new THREE.Mesh(new THREE.SphereGeometry(0.74, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2.2), glass); wind.scale.set(1.02, 0.75, 1.9); wind.position.set(0, 1.85, -2.2); g.add(wind);
+  const stripeM = box(1.62, 0.12, 7.2, st, 0, 1.2, -0.2); g.add(stripeM);
+  const wing = new THREE.Mesh(new THREE.BoxGeometry(11.8, 0.18, 1.7), body); wing.position.set(0, 1.0, 0.2); g.add(wing);
+  for (const s of [-1, 1]) { const tip = box(0.08, 0.5, 0.8, st, 5.9 * s, 1.2, 0.35); tip.rotation.z = -0.3 * s; g.add(tip); }
+  const nacelle = new THREE.Mesh(new THREE.CapsuleGeometry(0.42, 1.8, 6, 14), body); nacelle.rotation.x = Math.PI / 2; nacelle.position.set(0, 2.55, 2.1); g.add(nacelle);
+  const intake = cyl(0.36, 0.36, 0.05, dark, 0, 2.55, 0.85, 16); intake.rotation.x = Math.PI / 2; g.add(intake);
+  const pylon = box(0.25, 0.5, 1.6, body, 0, 2.15, 2.1); g.add(pylon);
+  for (const s of [-1, 1]) { const v = box(0.1, 1.4, 1.1, body, 0.7 * s, 2.35, 3.55); v.rotation.z = -0.62 * s; g.add(v); const vs = box(0.11, 0.25, 1.12, st, 1.1 * s, 2.85, 3.55); vs.rotation.z = -0.62 * s; g.add(vs); }
+  // gear
+  const gearG = new THREE.Group(); const tyre = M(0x111111, { roughness: 0.9 });
+  for (const [x, z, r] of [[0, -2.6, 0.24], [-1.4, 0.4, 0.3], [1.4, 0.4, 0.3]]) { gearG.add(cyl(0.05, 0.05, 0.9, dark, x, 0.75, z, 6)); const w = cyl(r, r, 0.18, tyre, x, r, z, 14); w.rotation.z = Math.PI / 2; gearG.add(w); }
+  g.add(gearG);
+  const nav = (c, x, y, z) => { const l = new THREE.Mesh(new THREE.SphereGeometry(0.08, 8, 6), new THREE.MeshBasicMaterial({ color: c })); l.position.set(x, y, z); g.add(l); return l; };
+  nav(0xff2020, -5.95, 1.05, 0.2); nav(0x20ff40, 5.95, 1.05, 0.2); const strobe = nav(0xffffff, 0, 3.05, 4.0);
+  // CAPS parachute canopy (hidden until pulled)
+  const chute = new THREE.Mesh(new THREE.SphereGeometry(9, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2.4), M(0xff6a00, { side: THREE.DoubleSide, roughness: 0.8 })); chute.position.y = 26; chute.visible = false; g.add(chute);
+  const lines = new THREE.Mesh(new THREE.ConeGeometry(8.4, 24, 12, 1, true), new THREE.MeshBasicMaterial({ color: 0xcccccc, wireframe: true, transparent: true, opacity: 0.35 })); lines.position.y = 14; lines.rotation.x = Math.PI; lines.visible = false; g.add(lines);
+  g.traverse((o) => { if (o.isMesh) o.castShadow = true; });
+  // parts that would sit in the pilot's face in the cockpit view
+  const shell = [fus, nose, wind, stripeM, nacelle, intake, pylon];
+  g.userData = { gear: gearG, strobe, chute, lines, shell };
+  return g;
+}
+
+/* ---------------- one estate ---------------- */
+function fence(group, x0, z0, x1, z1, mat) {
+  const len = Math.hypot(x1 - x0, z1 - z0), n = Math.ceil(len / 3), yaw = Math.atan2(x1 - x0, z1 - z0);
+  for (let i = 0; i <= n; i++) group.add(box(0.14, 1.3, 0.14, mat, x0 + (x1 - x0) * i / n, 0.65, z0 + (z1 - z0) * i / n));
+  for (const y of [0.55, 1.05]) { const rail = box(0.06, 0.12, len, mat, (x0 + x1) / 2, y, (z0 + z1) / 2); rail.rotation.y = yaw; group.add(rail); }
+}
+function fenceRect(group, x0, z0, x1, z1, mat, gap) {
+  fence(group, x0, z0, x1, z0, mat); fence(group, x1, z0, x1, z1, mat); fence(group, x0, z1, x0, z0, mat);
+  if (gap) { fence(group, x1, z1, gap[1], z1, mat); fence(group, gap[0], z1, x0, z1, mat); } else fence(group, x1, z1, x0, z1, mat);
+}
+function tree(group, x, z, s = 1) {
+  const trunk = cyl(0.25 * s, 0.35 * s, 3.2 * s, M(0x4a3222), x, 1.6 * s, z, 7);
+  const crown = new THREE.Mesh(new THREE.IcosahedronGeometry(2.6 * s, 1), M(0x2f5d2a, { flatShading: true })); crown.position.set(x, 4.6 * s, z); crown.castShadow = true;
+  group.add(trunk, crown);
+}
+
+function buildMansion(e, matStone, trimM) {
+  const g = new THREE.Group(), roof = M(0x2a2e35, { roughness: 0.6, metalness: 0.3 }), white = M(0xf4f1ea, { roughness: 0.45 });
+  const win = new THREE.MeshStandardMaterial({ color: 0x1b2433, emissive: 0xffc56b, emissiveIntensity: 0.9, roughness: 0.1, metalness: 0.4 });
+  // central block + two wings
+  g.add(box(36, 16, 18, matStone, 0, 8, 0));
+  for (const s of [-1, 1]) { g.add(box(20, 11, 14, matStone, 27 * s, 5.5, 2)); g.add(box(21, 0.6, 15, trimM, 27 * s, 11.2, 2)); g.add(box(20.4, 2.2, 14.4, roof, 27 * s, 12.6, 2)); }
+  g.add(box(37, 0.8, 19, trimM, 0, 16.3, 0));
+  const hip = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 13, 5, 4), roof); hip.rotation.y = Math.PI / 4; hip.scale.set(1.45, 1, 0.75); hip.position.set(0, 19.2, 0); g.add(hip);
+  // balustrade along the roof line
+  for (let x = -17; x <= 17; x += 1.1) g.add(cyl(0.16, 0.12, 1.1, white, x, 17.25, 9.2, 6));
+  g.add(box(35, 0.25, 0.5, white, 0, 17.9, 9.2));
+  // windows, three floors
+  for (const y of [3.2, 8.2, 13]) for (let x = -15; x <= 15; x += 3.75) { if (Math.abs(x) < 4 && y < 5) continue; g.add(box(1.7, 2.6, 0.2, win, x, y, 9.05)); g.add(box(2.1, 0.25, 0.4, white, x, y + 1.45, 9.15)); }
+  for (const s of [-1, 1]) for (const y of [3, 7.6]) for (let x = 20; x <= 34; x += 3.5) g.add(box(1.6, 2.4, 0.2, win, x * s, y, 9.05));
+  // portico: eight columns, pediment, steps
+  for (let i = 0; i < 8; i++) { const x = -10.5 + i * 3; g.add(cyl(0.65, 0.75, 12, white, x, 6.6, 13, 18)); g.add(box(1.8, 0.6, 1.8, white, x, 12.8, 13)); g.add(box(1.8, 0.6, 1.8, white, x, 0.3, 13)); }
+  g.add(box(26, 1.2, 6, white, 0, 13.6, 12.5));
+  const ped = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 14, 4.5, 3), white); ped.rotation.z = Math.PI / 2; ped.rotation.y = Math.PI / 2; ped.scale.set(0.35, 1, 1); ped.position.set(0, 16.4, 12.5); g.add(ped);
+  for (let i = 0; i < 5; i++) g.add(box(26 - i, 0.28, 2.6 - i * 0.3, white, 0, 0.14 + i * 0.28, 17.6 - i * 0.55 - 1.4));
+  const door = box(3.2, 5.8, 0.3, M(0x2a1a10, { roughness: 0.4 }), 0, 2.9, 9.1); g.add(door);
+  g.add(box(3.8, 0.4, 0.5, trimM, 0, 6, 9.2));
+  // estate name over the door
+  const nm = sign(e.estate, 9, 1.4, '#0b0b10', e.accent); nm.position.set(0, 14.4, 15.55); g.add(nm);
+  return g;
+}
+
+function buildGarage(e, stoneM, trimM, slots) {
+  const g = new THREE.Group(), roof = M(0x2a2e35, { metalness: 0.3 }), inside = M(0x15171c, { roughness: 0.9 });
+  g.add(box(34, 6, 12, stoneM, 0, 3, 0)); g.add(box(35, 0.6, 13, trimM, 0, 6.3, 0)); g.add(box(34.4, 1.6, 12.4, roof, 0, 7.4, 0));
+  for (let i = 0; i < 5; i++) {
+    const x = -13.6 + i * 6.8; g.add(box(5.6, 4.4, 0.4, inside, x, 2.2, 6.02)); // open bay
+    g.add(box(6, 0.5, 0.5, trimM, x, 4.65, 6.2));
+    const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.18, 8, 6), new THREE.MeshBasicMaterial({ color: 0xfff1c9 })); lamp.position.set(x, 5.2, 6.3); g.add(lamp);
+    slots.push({ x, z: 4.2, yaw: Math.PI, veh: i === 4 ? 'bike' : 'car' });
+  }
+  const s = sign('GARAGE', 6, 1, '#0b0b10', e.accent); s.position.set(0, 8.6, 6.3); g.add(s);
+  return g;
+}
+
+export function buildEstate(e, opts = {}) {
+  const root = new THREE.Group(); root.name = 'estate-' + e.id;
+  root.position.set(e.x, 0, e.z);
+  const local = new THREE.Group(); root.add(local);
+  const stoneM = M(0xd8cdb6, { roughness: 0.85 }), trimM = M(e.trim, { roughness: 0.25, metalness: 0.85 }), woodM = M(0x6b4a2b), whiteFence = M(0xf2efe8);
+  if (!opts.low) pbr(stoneM, e.stone, [6, 2], { tint: e.stone === 'brick_red' ? 0xffffff : 0xf7f1e3, metalness: 0 });
+  const animals = [], interact = [], slots = [];
+
+  // ground: lawn with mower stripes, driveway, the fountain court
+  const lawnTex = canvasTex(256, 256, (c, W, H) => { for (let i = 0; i < 8; i++) { c.fillStyle = i % 2 ? '#3f7a34' : '#4a8a3c'; c.fillRect(0, i * H / 8, W, H / 8); } }, [12, 12]);
+  const lawn = new THREE.Mesh(new THREE.PlaneGeometry(520, 420), new THREE.MeshStandardMaterial({ map: lawnTex, roughness: 0.95 })); lawn.rotation.x = -Math.PI / 2; lawn.position.set(0, 0.03, 40); lawn.receiveShadow = true; local.add(lawn);
+  const drive = M(0xcfc6b4, { roughness: 0.9 });
+  const ring = new THREE.Mesh(new THREE.RingGeometry(14, 22, 40), drive); ring.rotation.x = -Math.PI / 2; ring.position.set(0, 0.06, 40); local.add(ring);
+  const lane = box(8, 0.05, 140, drive, 0, 0.06, 128); local.add(lane);
+  const fount = new THREE.Group(); fount.position.set(0, 0, 40);
+  fount.add(cyl(9, 9.4, 1.1, M(0xe9e4d8), 0, 0.55, 0, 40)); const water = cyl(8.5, 8.5, 0.12, M(0x2b6c8a, { roughness: 0.05, metalness: 0.4 }), 0, 1.05, 0, 40); fount.add(water);
+  fount.add(cyl(0.7, 1.1, 4.5, M(0xe9e4d8), 0, 2.6, 0, 12)); fount.add(cyl(2.6, 1.6, 0.5, trimM, 0, 4.9, 0, 18));
+  const jet = new THREE.Mesh(new THREE.ConeGeometry(0.5, 3, 10, 1, true), new THREE.MeshStandardMaterial({ color: 0xd7f2ff, transparent: true, opacity: 0.55, roughness: 0 })); jet.position.y = 6.6; fount.add(jet);
+  local.add(fount);
+
+  const mansion = buildMansion(e, stoneM, trimM); local.add(mansion);
+  // pool and deck behind
+  local.add(box(30, 0.2, 16, M(0xe9e4d8), 0, 0.1, -24)); local.add(box(24, 0.15, 10, M(0x1d8fc4, { roughness: 0.05, metalness: 0.2 }), 0, 0.22, -24));
+  for (const x of [-9, -5, 5, 9]) local.add(box(0.9, 0.35, 2.2, M(0xffffff), x, 0.5, -17.5));
+  // hedges and trees
+  for (let x = -60; x <= 60; x += 4) { if (Math.abs(x) < 8) continue; local.add(box(3.6, 1.4, 1.6, M(0x2a5524, { roughness: 1 }), x, 0.7, 62)); }
+  for (let i = 0; i < 30; i++) tree(local, (i % 2 ? 1 : -1) * rnd(180, 250), rnd(-150, 240), rnd(0.8, 1.4));
+  for (let z = 70; z < 196; z += 14) { tree(local, -10, z, 1); tree(local, 10, z, 1); }
+  // gate + estate sign on the lane
+  for (const s of [-1, 1]) { local.add(box(1.6, 5, 1.6, stoneM, 7 * s, 2.5, 198)); local.add(cyl(0.6, 0.2, 0.8, trimM, 7 * s, 5.4, 198, 10)); }
+  const gs = sign(`${e.estate} · ${e.city.toUpperCase()}`, 14, 1.8, '#0b0b10', e.accent); gs.position.set(0, 6.4, 198.1); local.add(gs);
+
+  // garage (west)
+  const garage = buildGarage(e, stoneM, trimM, slots); garage.position.set(-78, 0, 20); local.add(garage);
+  slots.forEach((s, i) => {
+    const v = s.veh === 'bike' ? buildBike([0xb02222, 0x111111][i % 2]) : createProceduralMuscleCar({ paintColor: [0x101418, 0x6b1d1d, 0xd9dbe0, 0x2b3a55][i % 4] }).root;
+    v.position.set(-78 + s.x, 0.02, 20 + s.z); v.rotation.y = 0; local.add(v);
+    interact.push({ kind: 'garage', veh: s.veh, label: s.veh === 'bike' ? 'Take the bike into' : 'Take the car into', x: -78 + s.x, z: 20 + s.z + 2.5, r: 3.2, color: [0x101418, 0x6b1d1d, 0xd9dbe0, 0x2b3a55][i % 4] });
+  });
+
+  // stable + paddock with horses (east)
+  const stable = new THREE.Group(); stable.position.set(90, 0, 6);
+  stable.add(box(26, 6, 10, M(0x7a2e22, { roughness: 0.8 }), 0, 3, 0)); stable.add(box(27, 0.5, 11, M(0xf2efe8), 0, 6.2, 0));
+  const sroof = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 8, 4, 4), M(0x2f3338)); sroof.rotation.y = Math.PI / 4; sroof.scale.set(2.3, 1, 0.9); sroof.position.y = 8.3; stable.add(sroof);
+  const cupola = box(2, 2, 2, M(0xf2efe8), 0, 11, 0); stable.add(cupola); { const cap = new THREE.Mesh(new THREE.ConeGeometry(1.6, 1.6, 4), M(0x2f3338)); cap.position.set(0, 12.8, 0); stable.add(cap); }
+  for (let i = 0; i < 5; i++) { stable.add(box(3, 3.2, 0.3, M(0x1d130c), -10 + i * 5, 1.9, 5.05)); stable.add(box(3.1, 0.2, 0.32, M(0xf2efe8), -10 + i * 5, 2.3, 5.1)); }
+  local.add(stable);
+  fenceRect(local, 70, 16, 150, 90, whiteFence);
+  const horseColors = [0x6b3e1f, 0x1a1410, 0xd8d2c4, 0x8a5a2b, 0x3b2516];
+  for (let i = 0; i < 5; i++) { const h = buildHorse(horseColors[i]); h.position.set(rnd(80, 140), 0, rnd(25, 82)); h.rotation.y = rnd(0, 6); h.userData.seed = i; animals.push({ mesh: h, bounds: [75, 145, 22, 85] }); local.add(h); }
+  interact.push({ kind: 'horse', label: 'Ride a horse', x: 110, z: 16, r: 6 });
+
+  // chicken coop + run (south-west)
+  const coop = new THREE.Group(); coop.position.set(-120, 0, 95);
+  coop.add(box(6, 3, 4, M(0xb33a2a), 0, 2, 0)); coop.add(box(6.4, 0.3, 4.4, M(0xf2efe8), 0, 3.6, 0));
+  const croof = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 4.4, 2, 4), M(0x3a3f45)); croof.rotation.y = Math.PI / 4; croof.scale.set(1.05, 1, 0.75); croof.position.y = 4.7; coop.add(croof);
+  for (const [x, z] of [[-2.6, -1.6], [2.6, -1.6], [-2.6, 1.6], [2.6, 1.6]]) coop.add(box(0.25, 0.6, 0.25, woodM, x, 0.3, z));
+  const ramp = box(0.8, 0.08, 2.4, woodM, 0, 0.6, 3); ramp.rotation.x = 0.45; coop.add(ramp);
+  local.add(coop);
+  fenceRect(local, -140, 85, -98, 125, woodM);
+  for (let i = 0; i < 12; i++) { const c = buildChicken(); c.position.set(rnd(-136, -102), 0, rnd(100, 122)); c.userData.seed = i; animals.push({ mesh: c, bounds: [-137, -101, 99, 123] }); local.add(c); }
+  interact.push({ kind: 'chickens', label: 'Collect eggs', x: -118, z: 126, r: 6 });
+
+  // sheep pasture (south-east)
+  fenceRect(local, 60, 110, 170, 185, whiteFence);
+  const shed = box(8, 3.4, 5, M(0x7a2e22), 160, 1.7, 118); local.add(shed);
+  for (let i = 0; i < 14; i++) { const s = buildSheep(); s.position.set(rnd(68, 162), 0, rnd(118, 180)); s.rotation.y = rnd(0, 6); s.userData.seed = i; animals.push({ mesh: s, bounds: [66, 164, 116, 182] }); local.add(s); }
+  interact.push({ kind: 'sheep', label: 'Check on the flock', x: 115, z: 108, r: 7 });
+
+  // the airstrip, north of the house: 1,200 m × 30 m, numbers, centreline, edge lights
+  const rw = runwayOf(e), rz = rw.z - e.z;
+  const rwyTex = canvasTex(256, 4096, (c, W, H) => {
+    c.fillStyle = '#2a2c30'; c.fillRect(0, 0, W, H); c.fillStyle = '#f2f2f2';
+    for (let y = 300; y < H - 300; y += 120) c.fillRect(W / 2 - 3, y, 6, 60);              // centreline
+    for (const y0 of [16, H - 176]) for (let k = 0; k < 8; k++) c.fillRect(18 + k * 28, y0, 14, 160); // piano keys
+    c.fillRect(6, 0, 4, H); c.fillRect(W - 10, 0, 4, H);
+    c.font = 'bold 120px Arial'; c.textAlign = 'center';
+    c.save(); c.translate(W / 2, 230); c.rotate(Math.PI); c.fillText(rw.ident, 0, 0); c.restore();
+    c.fillText(rw.recip, W / 2, H - 230 + 90);
+  });
+  const strip = new THREE.Mesh(new THREE.PlaneGeometry(30, 1200), new THREE.MeshStandardMaterial({ map: rwyTex, roughness: 0.9 }));
+  strip.rotation.x = -Math.PI / 2; strip.rotation.z = -(rw.heading - Math.PI / 2) + Math.PI / 2; strip.position.set(0, 0.07, rz); strip.receiveShadow = true; local.add(strip);
+  const fxr = Math.sin(rw.heading), fzr = -Math.cos(rw.heading);
+  const edgeM = new THREE.MeshBasicMaterial({ color: 0xfff2cc }), endG = new THREE.MeshBasicMaterial({ color: 0x22ff66 }), endR = new THREE.MeshBasicMaterial({ color: 0xff2a2a });
+  const lightGeo = new THREE.SphereGeometry(0.28, 6, 4);
+  const edges = new THREE.InstancedMesh(lightGeo, edgeM, 2 * 21); let k = 0; const m4 = new THREE.Matrix4();
+  for (let i = 0; i <= 20; i++) for (const sd of [-1, 1]) { const a = -600 + i * 60; m4.makeTranslation(fxr * a + (-fzr) * 16 * sd, 0.4, rz + fzr * a + fxr * 16 * sd); edges.setMatrixAt(k++, m4); }
+  local.add(edges);
+  for (let i = -6; i <= 6; i++) for (const [a, mat] of [[-603, endG], [603, endR]]) { const l = new THREE.Mesh(lightGeo, mat); l.position.set(fxr * a + (-fzr) * i * 2.4, 0.4, rz + fzr * a + fxr * i * 2.4); local.add(l); }
+  // taxiway + apron + hangar east of the strip's midpoint
+  const apron = box(70, 0.05, 50, M(0x34373c, { roughness: 0.9 }), 120, 0.05, rz + 48); local.add(apron);
+  local.add(box(14, 0.05, 40, M(0x34373c, { roughness: 0.9 }), 120, 0.05, rz + 15));
+  const hangar = new THREE.Group(); hangar.position.set(120, 0, rz + 78);
+  const arch = new THREE.Mesh(new THREE.CylinderGeometry(13, 13, 30, 24, 1, false, 0, Math.PI), M(0x9aa1a9, { metalness: 0.7, roughness: 0.35, side: THREE.DoubleSide }));
+  arch.rotation.z = Math.PI / 2; arch.rotation.y = Math.PI / 2; arch.position.y = 0; hangar.add(arch);
+  hangar.add(box(26, 0.3, 30, M(0x2a2d32), 0, 0.15, 0));
+  const hs = sign(`${e.estate} · PRIVATE`, 12, 1.6, '#0b0b10', e.accent); hs.position.set(0, 10.5, -15.2); hs.rotation.y = Math.PI; hangar.add(hs);
+  // rotating airport beacon (green-white = civil land airport)
+  const tower = cyl(0.35, 0.5, 14, M(0xdddddd, { metalness: 0.5 }), 16, 7, 0, 8); hangar.add(tower);
+  const beacon = new THREE.Group(); beacon.position.set(16, 14.6, 0);
+  const bg = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 0.9, 10), new THREE.MeshBasicMaterial({ color: 0x22ff66 })); bg.rotation.z = Math.PI / 2; bg.position.x = 0.5; beacon.add(bg);
+  const bw = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 0.9, 10), new THREE.MeshBasicMaterial({ color: 0xffffff })); bw.rotation.z = Math.PI / 2; bw.position.x = -0.5; beacon.add(bw);
+  hangar.add(beacon); local.add(hangar);
+  // windsock
+  const pole = cyl(0.1, 0.12, 7, M(0xdddddd), 60, 3.5, rz + 36, 6); local.add(pole);
+  const sock = new THREE.Mesh(new THREE.ConeGeometry(0.55, 3.4, 10, 1, true), new THREE.MeshStandardMaterial({ color: 0xff6a00, side: THREE.DoubleSide })); sock.rotation.z = Math.PI / 2; sock.position.set(61.8, 6.6, rz + 36); local.add(sock);
+  // the jet parks on the apron, nose to the taxiway
+  const parking = { x: e.x + 120, z: e.z + rz + 40, heading: 0 };
+  interact.push({ kind: 'jet', label: 'Fly the jet', x: 120, z: rz + 40, r: 9 });
+
+  // simple walk blockers (local rects: x0, z0, x1, z1)
+  const blocks = [[-37, -9, 37, 10], [-11, 10, 11, 15], [-95, 14, -61, 26], [77, 1, 103, 11], [-123, 93, -117, 97], [156, 115, 164, 121]];
+  const fountR = 9.6;
+  return {
+    blocks, fountR, root, e, animals, interact, runway: rw, parking, beacon, sock, fountainJet: jet,
+    spawn: { x: e.x, z: e.z + 75, yaw: Math.PI },
+    tick(dt, t) {
+      for (const a of animals) animateAnimal(a.mesh, dt, t, a.bounds);
+      beacon.rotation.y = t * 2.4; sock.rotation.x = Math.sin(t * 1.7) * 0.08; jet.scale.y = 1 + Math.sin(t * 6) * 0.06;
+    },
+  };
+}
+
+/* ---------------- Missouri from the air: farmland, rivers, the interstate, the cities ---------------- */
+function ribbon(points, width, mat, y) {
+  const pos = [], idx = [];
+  const P = points.map(([lon, lat]) => geo(lon, lat));
+  P.forEach((p, i) => {
+    const a = P[Math.max(0, i - 1)], b = P[Math.min(P.length - 1, i + 1)], dx = b.x - a.x, dz = b.z - a.z, n = Math.hypot(dx, dz) || 1, nx = -dz / n, nz = dx / n;
+    pos.push(p.x + nx * width / 2, y, p.z + nz * width / 2, p.x - nx * width / 2, y, p.z - nz * width / 2);
+    if (i) { const k = i * 2; idx.push(k - 2, k - 1, k, k - 1, k + 1, k); }
+  });
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+  return new THREE.Mesh(g, mat);
+}
+export function buildMissouri(scene, opts = {}) {
+  // Fallback ground for the whole state (true scale); real aerial imagery streams on top of it (geo-tiles.js).
+  const farm = canvasTex(1024, 1024, (c, W, H) => {
+    const cols = ['#5d7d3a', '#6f8a44', '#8a8a4a', '#a39a5c', '#4f6e34', '#7a9150', '#93884e', '#5b7a42'];
+    for (let y = 0; y < H; y += 64) for (let x = 0; x < W; x += 64) { c.fillStyle = cols[(x * 7 + y * 13 + (x * y) % 5) % cols.length]; c.fillRect(x, y, 64, 64); c.fillStyle = 'rgba(0,0,0,.05)'; for (let r = 0; r < 64; r += 4) c.fillRect(x, y + r, 64, 1); }
+    c.strokeStyle = 'rgba(40,40,30,.35)'; c.lineWidth = 2; for (let i = 0; i <= W; i += 64) { c.beginPath(); c.moveTo(i, 0); c.lineTo(i, H); c.moveTo(0, i); c.lineTo(W, i); c.stroke(); }
+  }, [1400, 800]);
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(900000, 520000), new THREE.MeshStandardMaterial({ map: farm, roughness: 1 }));
+  ground.rotation.x = -Math.PI / 2; ground.position.set(0, -0.6, 0); ground.receiveShadow = true; scene.add(ground);
+  const waterM = new THREE.MeshStandardMaterial({ color: 0x3c6a7e, roughness: 0.15, metalness: 0.3 });
+  scene.add(ribbon(MISSOURI_RIVER, 300, waterM, -0.5), ribbon(MISSISSIPPI, 700, waterM, -0.48));
+  scene.add(ribbon(I70, 40, new THREE.MeshStandardMaterial({ color: 0x55575c, roughness: 0.9 }), -0.46));
+  // downtown towers at the real downtowns (the imagery underneath shows the real streets)
+  const towerM = new THREE.MeshStandardMaterial({ color: 0x8d939b, roughness: 0.6, metalness: 0.2, emissive: 0x332a18, emissiveIntensity: 0.25 });
+  for (const c of CITIES) {
+    const p = geo(c.lon, c.lat), n = Math.round(70 * c.size), inst = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), towerM, n), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = new THREE.Vector3(), v = new THREE.Vector3();
+    for (let i = 0; i < n; i++) {
+      const r = Math.pow(Math.random(), 1.4) * 900 * Math.sqrt(c.size), a = Math.random() * Math.PI * 2, h = (15 + Math.random() * 35) * (r < 350 * c.size ? 1 + 5 * c.size * Math.random() : 1);
+      v.set(p.x + Math.cos(a) * r, h / 2, p.z + Math.sin(a) * r); sc.set(22 + Math.random() * 30, h, 22 + Math.random() * 30); m4.compose(v, q, sc); inst.setMatrixAt(i, m4);
+    }
+    inst.castShadow = true; scene.add(inst);
+  }
+  // real landmarks at their real GPS
+  const L = Object.fromEntries(LANDMARKS.map((l) => [l.id, geo(l.lon, l.lat)]));
+  const arch = new THREE.Mesh(archGeometry().geometry, new THREE.MeshStandardMaterial({ color: 0xdfe6ee, metalness: 1, roughness: 0.18 })); arch.position.set(L.arch.x, 0, L.arch.z); scene.add(arch);
+  const dome = new THREE.Group(); dome.position.set(L.capitol.x, 0, L.capitol.z);
+  dome.add(box(133, 27, 61, M(0xe8e2d0), 0, 13.5, 0)); dome.add(cyl(18, 20, 22, M(0xe8e2d0), 0, 38, 0, 24));
+  const d = new THREE.Mesh(new THREE.SphereGeometry(19, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), M(0xe8e2d0)); d.position.y = 49; dome.add(d); dome.add(cyl(2, 3, 12, M(0xe8e2d0), 0, 72, 0, 10)); scene.add(dome);
+  for (const id of ['columns']) { const g = new THREE.Group(); g.position.set(L[id].x, 0, L[id].z); for (let i = 0; i < 6; i++) g.add(cyl(0.8, 0.9, 13, M(0xe9e4d8), (i % 3 - 1) * 7, 6.5, (i < 3 ? -1 : 1) * 4, 12)); scene.add(g); }
+  return { ground };
+}

@@ -42,7 +42,9 @@ import { reserveStorefronts, placeStorefronts } from './kc-storefronts.js';
 import { CITY, cityText } from './truth-ave-city.js';
 import { buildCitySet } from './stl-landmarks.js';
 import { renderLive } from './live-feeds.js';
+import { createChat, chatTyping } from './bb-chat.js';
 import { GATEWAYS, CITY_ORDER, tripMiles, leaveCity, takeArrival } from './truth-ave-travel.js';
+import { ESTATE } from './estates-data.js';
 
 const $ = (id) => document.getElementById(id);
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -63,7 +65,7 @@ function hitTheHighway(to) {
   if (ride.heat > 0) audio.caption('Police are on you — the Highway Patrol will be listening.', 2500);
   leaveCity(CITY.id, to, ride);
 }
-(function buildHighway() {
+function buildHighway() { // called once the save has loaded (it shows your estate)
   const box = document.getElementById('highway'); if (!box || !GATEWAYS[CITY.id]) return;
   const head = document.createElement('div'); head.className = 'hw-head'; head.textContent = `THE HIGHWAY · I-70 EXIT ${GATEWAYS[CITY.id].exit}`; box.append(head);
   for (const id of CITY_ORDER) {
@@ -74,9 +76,18 @@ function hitTheHighway(to) {
     b.addEventListener('click', () => hitTheHighway(id));
     box.append(b);
   }
-  const fine = document.createElement('p'); fine.className = 'hw-fine'; fine.textContent = 'You keep your ride (car or bike), your health and your heat. Take the exit at the other end and you roll straight in.';
+  const fine = document.createElement('p'); fine.className = 'hw-fine'; fine.textContent = 'You keep your ride (car or bike), your health and your heat. Take the exit at the other end and you roll straight in. Every control and rule: the manual at /manual.';
   box.append(fine);
-})();
+  // Your estate outside this city: garage, horses, the airstrip and the jet (Blueback Estates)
+  const est = ESTATE[CITY.id];
+  if (est) {
+    const a = document.createElement('a'); a.className = 'hw-go hw-estate'; a.href = `/estates?at=${est.id}`;
+    const owned = (save.estates || []).includes(est.id);
+    a.innerHTML = `<strong>${owned ? '🏠 Go to' : '🏷 See'} ${est.estate}</strong><span>${owned ? 'Your estate · garage, stables, airstrip, the jet' : 'Your estate here · the deed is waiting'}</span>`;
+    a.addEventListener('click', () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch { /* */ } });
+    box.append(a);
+  }
+}
 function applyArrival() {
   if (!arrival || arrival.used || state.mode === 'howard' || !vehicles) return;
   arrival.used = true;
@@ -92,7 +103,8 @@ function applyArrival() {
 if (CITY.text.length) {
   document.title = CITY.title + ' // BLUEBACK 3D ENGINE';
   document.body.dataset.city = CITY.id;
-  const fix = (n) => { const t = n.nodeValue, r = cityText(t); if (r !== t) n.nodeValue = r; };
+  // Real-world names (THE HIGHWAY destinations, live feeds, other players' chat) are marked data-real and never rewritten.
+  const fix = (n) => { if (n.parentElement && n.parentElement.closest('[data-real]')) return; const t = n.nodeValue, r = cityText(t); if (r !== t) n.nodeValue = r; };
   const walk = (root) => { const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) fix(n); };
   for (const el of document.querySelectorAll('[aria-label]')) el.setAttribute('aria-label', cityText(el.getAttribute('aria-label')));
   walk(document.body);
@@ -148,6 +160,7 @@ function loadSave() {
 }
 const save = loadSave();
 if (!/^[a-f0-9]{24}$/.test(save.rid || '')) save.rid = [...crypto.getRandomValues(new Uint8Array(12))].map((b) => b.toString(16).padStart(2, '0')).join('');
+buildHighway();
 function setSoul(v, at = Date.now()) { if (save.soul !== v) { save.soul = v; save.boundAt = at; } }
 function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch { /* private mode: progress lasts this visit */ } renderAfk(); }
 /** One wallet, one number: every AFK readout (HUD, combat bar, store, Gunsmith) shows the same balance, same format. */
@@ -202,10 +215,16 @@ const armory = new AxiomArmorySystem(scene, camera);
 armory.reserve = (save.armory.ammo ||= {});
 let toastTimer = 0;
 function toast(text) { const el = $('event-toast'); el.textContent = text; el.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { el.hidden = true; }, 4200); }
+// Player chat: Enter to talk to the runners in this city (see bb-chat.js)
+const chat = createChat({
+  send: (m) => { if (!net.online) { if (m.t === 'chat' || m.t === 'ping') chat.sys('Offline solo — nobody on the grid to hear you yet.'); return; } net.send(m); },
+  myId: () => net.id, me: () => (core ? { x: core.x, z: core.z } : null), players: () => net.players(), world: 'city', scene, title: 'runners', bottom: 300,
+});
 const net = new AxiomNetClient(scene, {
   onStatus: (st) => { $('hud-net').textContent = st; },
   onCount: (n) => { $('hud-runners').textContent = n; },
   onEvent: (text) => toast(text),
+  onComms: (m, mesh) => chat.handle(m, mesh),
   onRescued: (by) => {
     setSoul('free'); persist(); if (core) core.soulTetherIntegrity = 100; state.boundStart = false;
     audio.shatter(); flash(0.8); audio.speak(`${by} broke your hash-chain. Your soul is yours again, Runner.`); updateHUD();
@@ -365,6 +384,7 @@ const PAD_NAMES = { Space: 'Jump', KeyC: 'Crouch / slide', KeyE: 'Interact', Key
 installRemap(ACTIONS, () => settings);
 applySubtitles(settings);
 window.addEventListener('keydown', (e) => {
+  if (chatTyping()) return;
   if (e.repeat && !['KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyE', 'ArrowLeft', 'ArrowRight'].includes(e.code)) return;
   keys[e.code] = true;
   if (state.phase !== 'running') return;
@@ -1279,6 +1299,11 @@ async function completeTask() {
   if (t.id === 7) { ring.visible = false; singularity.intensity = 25; }
   const beat = CITY.story && CITY.story.beats && CITY.story.beats[t.id];
   if (beat) setTimeout(() => { if (running()) audio.caption(beat, 8000); }, 6500);
+  // The estate thread: with the gate manifested, a deed slips out of Howard's ledger — the house outside this city.
+  if (t.id === 8 && ESTATE[CITY.id]) {
+    const est = ESTATE[CITY.id], owned = (save.estates || []).includes(est.id);
+    setTimeout(() => { if (running()) audio.caption(owned ? `A page slips out of Howard's ledger: the deed to ${est.estate}, already in your name. Your jet is waiting on the strip.` : `A page slips out of Howard's ledger: the deed to ${est.estate}, a house on the edge of the city. It could be yours — Blueback Estates, from the pause menu.`, 8000); }, beat ? 15500 : 6500);
+  }
   if (t.id === 8) {
     state.manifest = await sha256Hex(JSON.stringify({ runner: state.character, log: state.log, chain: core.stateChainHash }));
     logEvent('MANIFEST_SEALED', { sha256: state.manifest });
@@ -1911,6 +1936,7 @@ function animate() {
     for (let i = thumpers.length - 1; i >= 0; i--) { thumpers[i].t -= dt; thumpers[i].mesh.rotation.y += dt * 6; if (thumpers[i].t <= 0) { scene.remove(thumpers[i].mesh); thumpers.splice(i, 1); } }
 
     // Live grid + co-op soul rescue
+    chat.update(dt);
     net.update(t, dt, { x: core.x, y: core.y, z: core.z, yaw, s: tel.biometrics.speedMps, k: state.taskIndex, b: save.soul === 'bound' && !state.soulSevered });
     const ePressed = (!!keys.KeyE || touchInput.interact) && !state.ePrev; state.ePrev = !!keys.KeyE || touchInput.interact;
     if (save.soul !== 'bound' && $('prompt').hidden) {

@@ -19,7 +19,13 @@ const CHARACTERS = ['marcus', 'elena', 'devon', 'tasha'];
 const EVENTS = ['task', 'awake', 'claimed', 'escaped', 'free', 'sentinel', 'jammed'];
 const GRID_M = 3000;
 // One live grid per city (same Soul-Ledger): runners only see, rescue and get hunted by runners in their own city.
-export const TRUTH_CITIES = ['kc', 'stl', 'como', 'jc'];
+export const TRUTH_CITIES = ['kc', 'stl', 'como', 'jc', 'sky'];
+// 'sky' = Blueback Estates: the Missouri flight map and every estate, where players walk their land and fly jets.
+const SKY_M = 450000, SKY_ALT = 6000;
+export const CHAT_GAP_MS = 1200;
+// Comms: proximity channel radius (m) per world, voice signalling budget.
+export const NEAR_M = 80, SKY_NEAR_M = 15000, RTC_MAX = 6000, RTC_PER_SEC = 30;
+const nearOf = (r: any) => (cityOf(r) === 'sky' ? SKY_NEAR_M : NEAR_M);
 const cityOf = (r: any) => (r && TRUTH_CITIES.includes(r.city) ? r.city : 'kc');
 const RID = /^[a-f0-9]{24}$/;
 const SCHEMA = [
@@ -28,14 +34,14 @@ const SCHEMA = [
  'CREATE TABLE IF NOT EXISTS truth_refund(id INTEGER PRIMARY KEY AUTOINCREMENT,rid TEXT NOT NULL,amount INTEGER NOT NULL,note TEXT NOT NULL,created INTEGER NOT NULL)',
 ];
 
-type Runner = {hub: 'truth'; city?: string; id: string; rid: string; name: string; char: string; role: 'runner' | 'howard'; x: number; y: number; z: number; yaw: number; s: number; k: number; b: boolean; lastPos: number; lastEv: number; lastRescue: number; lastBid: number};
+type Runner = {lastChat?: number; voice?: boolean; rtcT?: number; rtcN?: number; lastPing?: number; lastPtt?: number; hub: 'truth'; city?: string; id: string; rid: string; name: string; char: string; role: 'runner' | 'howard'; x: number; y: number; z: number; yaw: number; s: number; k: number; b: boolean; lastPos: number; lastEv: number; lastRescue: number; lastBid: number};
 type Sock = WebSocket & {serializeAttachment(v: any): void; deserializeAttachment(): any};
 type State = {acceptWebSocket(ws: WebSocket, tags?: string[]): void; getWebSockets(tag?: string): WebSocket[]};
 type Store = {exec: (sql: string, ...a: any[]) => any[]};
 type Pledge = {rid: string; name: string; side: 'free' | 'claim'; amt: number};
 
 const num = (v: any, lim: number) => (typeof v === 'number' && Number.isFinite(v) && Math.abs(v) <= lim ? Math.round(v * 100) / 100 : null);
-const publicRunner = (r: Runner) => ({id: r.id, name: r.name, char: r.char, role: r.role, x: r.x, y: r.y, z: r.z, yaw: r.yaw, s: r.s, k: r.k, b: r.b});
+const publicRunner = (r: Runner) => ({id: r.id, name: r.name, char: r.char, role: r.role, x: r.x, y: r.y, z: r.z, yaw: r.yaw, s: r.s, k: r.k, b: r.b, voice: !!r.voice});
 async function sha256(text: string) {
  const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
  return [...new Uint8Array(d)].map((b) => b.toString(16).padStart(2, '0')).join('');
@@ -134,14 +140,15 @@ export class TruthAveHub {
 
  async message(ws: WebSocket, raw: string | ArrayBuffer) {
   const s = ws as Sock; const r = s.deserializeAttachment() as Runner; if (!r || r.hub !== 'truth') return;
-  if (typeof raw !== 'string' || raw.length > 400) return;
+  if (typeof raw !== 'string' || raw.length > RTC_MAX) return;
   let m: any; try { m = JSON.parse(raw); } catch { return; }
+  if (raw.length > 400 && m?.t !== 'rtc') return; // only voice signalling (SDP) may be long
   const now = this.now();
   this.sweep();
   const save = () => s.serializeAttachment(r);
   if (m.t === 'pos') {
    if (now - r.lastPos < 90) return;
-   const x = num(m.x, GRID_M), y = num(m.y, 200), z = num(m.z, GRID_M), yaw = num(m.yaw, 50), sp = num(m.s, 60), k = typeof m.k === 'number' && Number.isInteger(m.k) && m.k >= 0 && m.k <= 9 ? m.k : null;
+   const sky = cityOf(r) === 'sky', x = num(m.x, sky ? SKY_M : GRID_M), y = num(m.y, sky ? SKY_ALT : 200), z = num(m.z, sky ? SKY_M : GRID_M), yaw = num(m.yaw, 50), sp = num(m.s, sky ? 200 : 60), k = typeof m.k === 'number' && Number.isInteger(m.k) && m.k >= 0 && m.k <= 9 ? m.k : null;
    if (x === null || y === null || z === null || yaw === null || sp === null || k === null) return;
    Object.assign(r, {x, y, z, yaw, s: sp, k, b: r.role === 'howard' ? false : m.b === true, lastPos: now}); save();
    this.broadcast(s, {t: 'pos', id: r.id, x, y, z, yaw, s: sp, k, b: r.b});
@@ -175,6 +182,44 @@ export class TruthAveHub {
    }
    this.send(s, {t: 'auctions', list: this.auctions()});
    this.broadcast(s, {t: 'name', id: r.id, name: r.name, char: r.char, role: r.role, b: r.b});
+  } else if (m.t === 'chat') {
+   // Player chat — channels: 'all' (this city / the sky), 'near' (players around you), 'w' (one player).
+   // Filtered, rate-limited, nothing stored.
+   const text = cleanChat(m.text);
+   if (!text || now - (r.lastChat || 0) < CHAT_GAP_MS) return;
+   r.lastChat = now; save();
+   const ch = m.ch === 'near' || m.ch === 'w' ? m.ch : 'all', out = {t: 'chat', id: r.id, name: r.name, text, ch};
+   if (ch === 'w') {
+    const to = this.sockFor((o) => o.id === m.to && cityOf(o) === cityOf(r));
+    if (!to) return this.send(s, {t: 'chat-denied', reason: 'gone'});
+    this.send(to, out);
+   } else if (ch === 'near') {
+    const R = nearOf(r);
+    for (const o of this.sockets()) { const p = o.deserializeAttachment() as Runner; if (o !== s && p && cityOf(p) === cityOf(r) && Math.hypot(p.x - r.x, p.z - r.z) <= R) this.send(o, out); }
+   } else this.broadcast(s, out);
+  } else if (m.t === 'ping') {
+   // Map pin: "here" / "follow me" / "danger" at a spot.
+   if (now - (r.lastPing || 0) < 2500) return;
+   const sky = cityOf(r) === 'sky', x = num(m.x, sky ? SKY_M : GRID_M), z = num(m.z, sky ? SKY_M : GRID_M), kind = ['here', 'danger', 'meet', 'help'].includes(m.kind) ? m.kind : 'here';
+   if (x === null || z === null) return;
+   r.lastPing = now; save();
+   this.broadcast(s, {t: 'ping', id: r.id, name: r.name, x, z, kind});
+  } else if (m.t === 'voice') {
+   // Opt-in proximity voice: who has their mic switched on. Audio itself goes peer to peer.
+   r.voice = m.on === true; save();
+   this.broadcast(s, {t: 'voice', id: r.id, on: r.voice});
+  } else if (m.t === 'ptt') {
+   if (!r.voice || now - (r.lastPtt || 0) < 150) return;
+   r.lastPtt = now; save();
+   this.broadcast(s, {t: 'ptt', id: r.id, on: m.on === true});
+  } else if (m.t === 'rtc') {
+   // WebRTC signalling relay between two voice-enabled players in the same city.
+   if (!r.voice || typeof m.to !== 'string' || typeof m.d !== 'object' || m.d === null) return;
+   if (now - (r.rtcT || 0) > 1000) { r.rtcT = now; r.rtcN = 0; }
+   if ((r.rtcN = (r.rtcN || 0) + 1) > RTC_PER_SEC) return;
+   save();
+   const to = this.sockFor((o) => o.id === m.to && o.voice === true && cityOf(o) === cityOf(r));
+   if (to) this.send(to, {t: 'rtc', from: r.id, d: m.d});
   } else if (m.t === 'ev') {
    if (!EVENTS.includes(m.e) || now - r.lastEv < 1500) return;
    const n = typeof m.n === 'number' && Number.isInteger(m.n) && m.n >= 0 && m.n <= 9 ? m.n : 0;

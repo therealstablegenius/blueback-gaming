@@ -1,0 +1,498 @@
+/**
+ * BLUEBACK ESTATES — a house outside every Truth Ave city, and a jet to fly between them.
+ *  ESTATE  walk your grounds (third person): garage → drive a car or bike into that city's Truth Ave;
+ *          stable → ride a horse; coop → collect eggs; pasture → check the flock; hangar → fly.
+ *  FLIGHT  STRATUS SJ50 personal jet (jet-core.js): cockpit view with the glass displays or chase view,
+ *          simulated ATC from clearance to "clear of the runway", autopilot, autoland, CAPS, sim rate.
+ *          True-scale Missouri with real USGS aerial imagery under you; GPS on every display.
+ *  SAVE    deeds, eggs, chapters read and exactly where you are (on the ground or mid-flight) autosave on
+ *          this device — CONTINUE puts you back there.
+ *  ONLINE  the shared sky: other players' jets and walkers with name tags, plus COMMS (text, quick calls,
+ *          pins, opt-in proximity voice) — see bb-chat.js.
+ */
+import * as THREE from './three.module.js';
+import { ESTATES, ESTATE, runwayOf, deeds, buyDeed, priceOf, DEED_PRICE, CALLSIGN, toLonLat, fmtGPS, MSL0, AIRSPACE_NM } from './estates-data.js';
+import { buildEstate, buildMissouri, buildJet, rideHorse } from './estate-world.js';
+import { buildRunner, animateHuman } from './truth-ave-humans.js';
+import { JetCore, KT, FT, SJ50 } from './jet-core.js';
+import { GlassAvionics } from './jet-avionics.js';
+import { ATC, radioVoices } from './jet-atc.js';
+import { ImageryGround, IMAGERY_CREDIT } from './geo-tiles.js';
+import { arriveCity } from './truth-ave-travel.js';
+import { createChat, chatTyping } from './bb-chat.js';
+
+const $ = (id) => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+const coarse = matchMedia('(pointer: coarse)').matches || params.has('touch');
+if (coarse) document.body.classList.add('touch');
+const clamp = THREE.MathUtils.clamp, wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+const SAVE_KEY = 'bb-truth-ave-v1';
+const loadSave = () => { try { return JSON.parse(localStorage.getItem(SAVE_KEY) || '{}'); } catch { return {}; } };
+const patchSave = (fn) => { const v = loadSave(); fn(v); try { localStorage.setItem(SAVE_KEY, JSON.stringify(v)); } catch { /* private mode */ } return v; };
+
+/* ---------------- renderer / scene ---------------- */
+const renderer = new THREE.WebGLRenderer({ antialias: true, logarithmicDepthBuffer: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
+$('stage').append(renderer.domElement);
+const scene = new THREE.Scene(), SKY = new THREE.Color(0x9cc4e4);
+scene.background = SKY; scene.fog = new THREE.Fog(SKY, 600, 14000);
+const camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.1, 400000);
+scene.add(new THREE.HemisphereLight(0xdfeeff, 0x4a5a3a, 1.1));
+const sun = new THREE.DirectionalLight(0xfff1d6, 2.4); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+Object.assign(sun.shadow.camera, { left: -120, right: 120, top: 120, bottom: -120, near: 1, far: 900 }); sun.shadow.bias = -0.0004;
+scene.add(sun, sun.target);
+const resize = () => { renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); };
+addEventListener('resize', resize); resize();
+
+buildMissouri(scene);
+const imagery = new ImageryGround(scene, { enabled: !params.has('noimagery'), anisotropy: renderer.capabilities.getMaxAnisotropy() });
+const estates = Object.fromEntries(ESTATES.map((e) => { const b = buildEstate(e, { low: params.get('quality') === 'low' }); scene.add(b.root); return [e.id, b]; }));
+
+/* ---------------- state ---------------- */
+const st = { mode: 'menu', estate: null, rate: 1, view: 'cockpit', capsArm: 0, saveT: 0, t: 0 };
+const keys = new Set();
+const toast = (msg, ms = 3600) => { const el = $('es-toast'); el.textContent = msg; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { el.hidden = true; }, ms); };
+function fade(fn) { const f = $('es-fade'); f.hidden = false; requestAnimationFrame(() => f.classList.add('on')); setTimeout(() => { fn(); f.classList.remove('on'); setTimeout(() => { f.hidden = true; }, 650); }, 650); }
+
+/* ---------------- the walker ---------------- */
+const me = { mesh: buildRunner('marcus'), x: 0, z: 0, yaw: 0, camYaw: 0, camPitch: 0.25, horse: null, speed: 0 };
+me.mesh.visible = false; scene.add(me.mesh);
+function placeAtEstate(id, spot) {
+  const b = estates[id]; st.estate = id; const s = spot || b.spawn;
+  me.x = s.x; me.z = s.z; me.yaw = s.yaw ?? Math.PI; me.camYaw = me.yaw; me.mesh.visible = true;
+  $('es-where').textContent = `${b.e.estate} · ${b.e.city.toUpperCase()}`;
+}
+function blocked(x, z) {
+  const b = estates[st.estate]; if (!b) return false; const lx = x - b.e.x, lz = z - b.e.z;
+  if (Math.hypot(lx, lz - 40) < b.fountR) return true;
+  return b.blocks.some(([x0, z0, x1, z1]) => lx > x0 && lx < x1 && lz > z0 && lz < z1);
+}
+function walk(dt) {
+  const b = estates[st.estate]; if (!b) return;
+  let f = 0, r = 0; if (!chatTyping()) { if (keys.has('KeyW') || keys.has('ArrowUp')) f += 1; if (keys.has('KeyS') || keys.has('ArrowDown')) f -= 1; if (keys.has('KeyD') || keys.has('ArrowRight')) r += 1; if (keys.has('KeyA') || keys.has('ArrowLeft')) r -= 1; }
+  f += touchMove.y; r += touchMove.x;
+  const run = keys.has('ShiftLeft') || keys.has('ShiftRight'), mag = Math.min(1, Math.hypot(f, r));
+  const sp = me.horse ? (run ? 11 : 4) : (run ? 5.5 : 2.4);
+  const fx = Math.sin(me.camYaw), fz = Math.cos(me.camYaw), rx = -fz, rz = fx;
+  let vx = (fx * f + rx * r), vz = (fz * f + rz * r); const n = Math.hypot(vx, vz) || 1; vx /= n; vz /= n;
+  me.speed = mag * sp;
+  if (mag > 0.05) {
+    me.yaw = Math.atan2(vx, vz);
+    const nx = me.x + vx * me.speed * dt, nz = me.z + vz * me.speed * dt;
+    if (!blocked(nx, me.z)) me.x = nx; if (!blocked(me.x, nz)) me.z = nz;
+    const lx = me.x - b.e.x, lz = me.z - b.e.z; me.x = b.e.x + clamp(lx, -260, 260); me.z = b.e.z + clamp(lz, -980, 250);
+  }
+  if (me.horse) {
+    rideHorse(me.horse, me.mesh, dt, st.t, { speed: me.speed, yaw: me.yaw });
+    me.horse.position.set(me.x - b.e.x, 0, me.z - b.e.z);
+    me.mesh.position.set(me.x, 1.35, me.z); me.mesh.rotation.y = me.yaw; animateHuman(me.mesh, dt, 0, 0);
+  } else { me.mesh.position.set(me.x, 0, me.z); me.mesh.rotation.y = me.yaw; animateHuman(me.mesh, dt, me.speed, 0); }
+  // camera: third person, orbit with the mouse
+  const back = me.horse ? 8 : 5.5, h = me.horse ? 3.6 : 2.6;
+  camera.position.set(me.x - Math.sin(me.camYaw) * back * Math.cos(me.camPitch), h + Math.sin(me.camPitch) * back, me.z - Math.cos(me.camYaw) * back * Math.cos(me.camPitch));
+  camera.lookAt(me.x, me.horse ? 2.6 : 1.6, me.z);
+  interactions(b);
+}
+let near = null;
+function interactions(b) {
+  let best = null, d0 = 1e9;
+  for (const it of b.interact) { const d = Math.hypot(me.x - (b.e.x + it.x), me.z - (b.e.z + it.z)); if (d < it.r && d < d0) { d0 = d; best = it; } }
+  if (me.horse) best = { kind: 'dismount', label: 'Get down off the horse' };
+  near = best; const p = $('es-prompt');
+  if (!best) { p.hidden = true; return; }
+  const lbl = best.kind === 'garage' ? `${best.label} ${b.e.city} (Truth Ave)` : best.label;
+  p.textContent = `${coarse ? 'TAP' : 'E'} — ${lbl}`; p.hidden = false;
+}
+function use() {
+  const b = estates[st.estate]; if (!near || !b) return;
+  if (near.kind === 'garage') { autosave(); toast(`Pulling out of the garage — next stop, ${b.e.city}.`); setTimeout(() => arriveCity(b.e.id, { veh: near.veh, color: near.color, hp: 100, heat: 0 }), 700); return; }
+  if (near.kind === 'horse' && !me.horse) {
+    const horses = b.animals.filter((a) => a.mesh.userData.kind === 'horse');
+    const h = horses.sort((a, c) => a.mesh.position.distanceTo(new THREE.Vector3(me.x - b.e.x, 0, me.z - b.e.z)) - c.mesh.position.distanceTo(new THREE.Vector3(me.x - b.e.x, 0, me.z - b.e.z)))[0];
+    if (h) { me.horse = h.mesh; toast('Up in the saddle. Shift to gallop, E to get down.'); }
+    return;
+  }
+  if (near.kind === 'dismount') { me.horse.userData.ridden = false; me.horse.userData.walking = false; me.horse.userData.wait = 3; me.horse = null; toast('Back on your feet.'); return; }
+  if (near.kind === 'chickens') { const n = 3 + Math.floor(Math.random() * 6); const v = patchSave((s) => { s.eggs = (s.eggs || 0) + n; }); toast(`You collected ${n} eggs. ${v.eggs} eggs in the basket all told.`); return; }
+  if (near.kind === 'sheep') { toast('Fourteen sheep, all accounted for. The flock looks good.'); return; }
+  if (near.kind === 'jet') { openPlan(); return; }
+}
+
+/* ---------------- flight ---------------- */
+let jet = null, jetMesh = null, cockpit = null, av = null, atc = null, plan = null, airborne = false;
+const say = radioVoices(() => !st.muteRadio);
+const pfdCanvas = () => av && av.pfd;
+function buildCockpit(avx) {
+  const g = new THREE.Group(), dark = new THREE.MeshStandardMaterial({ color: 0x15171b, roughness: 0.8 }), trim = new THREE.MeshStandardMaterial({ color: 0x2a2e35, roughness: 0.5, metalness: 0.4 });
+  const panel = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.5, 0.12), dark); panel.position.set(0, 1.55, -2.95); panel.rotation.x = -0.25; g.add(panel);
+  const glare = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.06, 0.32), trim); glare.position.set(0, 1.84, -2.86); g.add(glare);
+  const scr = (tex, x) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.46), new THREE.MeshBasicMaterial({ map: tex, toneMapped: false })); m.position.set(x, 1.56, -2.885); m.rotation.x = -0.25; g.add(m); return m; };
+  scr(avx.pfdTex, -0.36); scr(avx.mfdTex, 0.36);
+  // canopy bow overhead and slim side frames well out of the way
+  const bow = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.05, 0.08), trim); bow.position.set(0, 2.62, -1.7); g.add(bow);
+  for (const s of [-1, 1]) { const rail = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.06, 1.6), trim); rail.position.set(0.86 * s, 1.72, -2.1); g.add(rail); }
+  const stick = new THREE.Group(); stick.position.set(-0.78, 1.2, -2.25); stick.add(new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.025, 0.22, 8), trim)); const grip = new THREE.Mesh(new THREE.CapsuleGeometry(0.035, 0.08, 4, 8), dark); grip.position.y = 0.14; stick.add(grip); g.add(stick);
+  const quad = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.1, 0.3), dark); quad.position.set(0, 1.25, -2.4); g.add(quad);
+  const lever = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.16, 0.03), new THREE.MeshStandardMaterial({ color: 0xdddddd })); lever.position.set(0, 1.36, -2.4); g.add(lever);
+  const caps = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.04, 0.04), new THREE.MeshStandardMaterial({ color: 0xd90429, emissive: 0x400000 })); caps.position.set(0, 2.4, -2.1); g.add(caps);
+  g.userData = { stick, lever };
+  return g;
+}
+const EYE = new THREE.Vector3(-0.3, 2.0, -2.05);
+function startFlight(fromId, toId, resume = null) {
+  const from = ESTATE[fromId], to = toId ? ESTATE[toId] : null, rw = runwayOf(from);
+  jet = new JetCore(); jet.msl0 = MSL0; jet.wind = { dir: (250 + Math.random() * 50) * Math.PI / 180, kt: 4 + Math.random() * 10, gust: 0.6 + Math.random() * 0.8 };
+  const fx = Math.sin(rw.heading), fz = -Math.cos(rw.heading);
+  jet.place(rw.x - fx * (rw.length / 2 - 70), rw.z - fz * (rw.length / 2 - 70), rw.heading); jet.flaps = 1;
+  if (resume) { jet.pos.fromArray(resume.pos); jet.vel.fromArray(resume.vel); Object.assign(jet, { heading: resume.heading, pitch: resume.pitch, roll: resume.roll, n1: resume.n1, throttle: resume.throttle, flaps: resume.flaps, gear: resume.gear, onGround: resume.onGround }); jet.updateQuat(); }
+  if (!jetMesh) { jetMesh = buildJet(); scene.add(jetMesh); }
+  av = new GlassAvionics(); av.unlockAudio();
+  if (cockpit) jetMesh.remove(cockpit); cockpit = buildCockpit(av); jetMesh.add(cockpit);
+  const dest = to || from, rwTo = runwayOf(dest);
+  plan = { from, to: dest, dist: Math.hypot(rwTo.x - rw.x, rwTo.z - rw.z), dir: rwTo.x >= rw.x ? 1 : -1, rwyFrom: rw, rwyTo: rwTo, local: !to };
+  atc = new ATC(plan, { callsign: CALLSIGN, say });
+  atc.onLine = (e) => { const log = $('es-radio-log'), d = document.createElement('div'); d.className = e.who; d.textContent = `${e.who === 'atc' ? atc.facility.toUpperCase() : CALLSIGN}: ${e.text}`; log.prepend(d); while (log.children.length > 6) log.lastChild.remove(); };
+  if (resume && resume.atc) { atc.phase = resume.atc.phase; atc.cleared = resume.atc.cleared; atc.freq = resume.atc.freq; atc.facility = resume.atc.facility; atc.target = resume.atc.target; atc.fieldInSight = resume.atc.fieldInSight; }
+  airborne = !jet.onGround; st.rate = 1; st.mode = 'flight'; st.capsArm = 0; me.mesh.visible = false; jetMesh.visible = true;
+  jetMesh.userData.chute.visible = jetMesh.userData.lines.visible = false;
+  $('es-hud').hidden = true; $('es-plan').hidden = true; $('es-fly').hidden = false; $('es-menu').hidden = true;
+  const cl = $('es-cluster'); cl.textContent = ''; cl.append(av.pfd, av.mfd);
+  setView(st.view);
+  if (!resume) toast(to ? `Lined up on runway ${rw.ident} at ${from.estate}. Press T to call for your clearance to ${to.estate}, then full throttle (Shift).` : `Lined up on runway ${rw.ident}. Local flight — fly the pattern and land back here.`, 7000);
+  else toast(`Back in the air, ${Math.round(Math.hypot(rwTo.x - jet.pos.x, rwTo.z - jet.pos.z) / 1852)} NM from ${dest.estate}.`, 4000);
+}
+function setView(v) { st.view = v; document.body.classList.toggle('cockpit', v === 'cockpit'); if (cockpit) cockpit.visible = v === 'cockpit'; for (const m of jetMesh?.userData.shell || []) m.visible = v !== 'cockpit'; camera.fov = v === 'cockpit' ? 72 : 60; camera.updateProjectionMatrix(); }
+const look = { yaw: 0, pitch: -0.2 };
+function flightInput() {
+  const k = (c) => !chatTyping() && keys.has(c);
+  let pitch = (k('KeyS') || k('ArrowDown') ? 1 : 0) - (k('KeyW') || k('ArrowUp') ? 1 : 0);
+  let roll = (k('KeyD') || k('ArrowRight') ? 1 : 0) - (k('KeyA') || k('ArrowLeft') ? 1 : 0);
+  let yaw = (k('KeyE') ? 1 : 0) - (k('KeyQ') ? 1 : 0);
+  pitch += -touchStick.y; roll += touchStick.x;
+  const pad = navigator.getGamepads?.()[0];
+  if (pad) { const dz = (v) => (Math.abs(v) < 0.12 ? 0 : v); roll += dz(pad.axes[0]); pitch += dz(pad.axes[1]); yaw += (pad.buttons[5]?.value || 0) - (pad.buttons[4]?.value || 0); const thr = (pad.buttons[7]?.value || 0) - (pad.buttons[6]?.value || 0); if (Math.abs(thr) > 0.05) jet.throttle = clamp(jet.throttle + thr * 0.6 / 60, 0, 1); }
+  return { pitch: clamp(pitch, -1, 1), roll: clamp(roll, -1, 1), yaw: clamp(yaw, -1, 1), brakes: k('KeyB') || k('Space') || touchHold.has('KeyB') || (pad?.buttons[1]?.pressed ?? false) };
+}
+function flyFrame(dt) {
+  const inp = flightInput();
+  if (!chatTyping()) { if (keys.has('ShiftLeft') || keys.has('ShiftRight')) jet.throttle = clamp(jet.throttle + 0.5 * dt, 0, 1); if (keys.has('ControlLeft') || keys.has('ControlRight')) jet.throttle = clamp(jet.throttle - 0.5 * dt, 0, 1); }
+  if (touchHold.has('KeyQ')) inp.yaw = -1; if (touchHold.has('KeyE')) inp.yaw = 1;
+  if (thrSlider.dragging) jet.throttle = thrSlider.value; else thrSlider.el.value = String(Math.round(jet.throttle * 100));
+  // sim rate only on autopilot, well above the ground
+  if (st.rate > 1 && (!jet.ap || jet.agl < 450 || jet.ap.mode === 'land')) { st.rate = 1; toast('Sim rate back to 1× (autopilot off, landing, or low).'); }
+  const steps = st.rate; for (let i = 0; i < steps; i++) jet.step(dt, inp);
+  if (jet.apDisc) { jet.apDisc = false; toast('Autopilot disconnected (stick input).'); }
+  if (!jet.onGround && jet.agl > 30) airborne = true;
+  // jet mesh + chute
+  jetMesh.position.set(jet.pos.x, jet.pos.y - SJ50.gearHeight, jet.pos.z); jetMesh.quaternion.copy(jet.q);
+  jetMesh.userData.gear.visible = jet.gear; jetMesh.userData.strobe.visible = Math.floor(st.t * 1.2 % 1 * 10) === 0;
+  if (jet.caps) { jetMesh.userData.chute.visible = jetMesh.userData.lines.visible = true; }
+  if (cockpit) { cockpit.userData.stick.rotation.set(-inp.pitch * 0.3, 0, -inp.roll * 0.3); cockpit.userData.lever.position.z = -2.4 - jet.throttle * 0.1; }
+  // destination, ATC, displays
+  const dest = plan.rwyTo, dist = Math.hypot(dest.x - jet.pos.x, dest.z - jet.pos.z);
+  atc.update(dt * steps, jet, dist);
+  // altitude preselect: the autopilot follows the altitude ATC assigns
+  if (jet.ap && jet.ap.mode === 'nav' && atc.target && atc.target !== st.apTarget) { st.apTarget = atc.target; jet.ap.alt = atc.target / FT - MSL0; toast(`AP: new altitude ${atc.target.toLocaleString()} ft`, 1800); }
+  const fd = flightDirector(dist);
+  st.avT = (st.avT || 0) + dt; if (st.avT > 1 / 15) { av.update(jet, { dt: st.avT, t: st.t, fd, dest: plan.to, ap: jet.ap, atc }); st.avT = 0; }
+  $('es-freq').textContent = `COM1 ${atc.freq}`; $('es-fac').textContent = atc.facility; $('b-ptt-t').textContent = atc.nextCall(jet);
+  $('b-ap').classList.toggle('on', !!jet.ap && jet.ap.mode !== 'land'); $('b-land').classList.toggle('on', !!jet.ap && jet.ap.mode === 'land');
+  $('b-ap').textContent = `AP (Z)${st.rate > 1 ? ` · ${st.rate}×` : ''}`;
+  // camera
+  if (st.view === 'cockpit') {
+    const eye = EYE.clone().applyQuaternion(jet.q).add(jetMesh.position);
+    camera.position.copy(eye);
+    const q = jet.q.clone().multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(look.pitch, look.yaw, 0, 'YXZ')));
+    camera.quaternion.copy(q);
+  } else {
+    const back = new THREE.Vector3(0, 4.2, 17).applyAxisAngle(new THREE.Vector3(0, 1, 0), -jet.heading + look.yaw);
+    const target = jetMesh.position.clone().add(back); camera.position.lerp(target, Math.min(1, dt * 4)); camera.lookAt(jetMesh.position.x, jetMesh.position.y + 1.6, jetMesh.position.z);
+  }
+  // CAPS arm timeout
+  if (st.capsArm > 0) st.capsArm -= dt;
+  // outcomes
+  if (jet.crashed && !st.ended) { st.ended = true; toast(jet.touchdown?.grade === 'GEAR UP — belly landing' ? 'Gear up! She slid to a stop on her belly. Everyone walks away.' : 'CRASH. Everyone is okay — this time.', 5000); setTimeout(() => fade(() => endFlight(plan.from.id, 'The tow truck brought you home.')), 3500); }
+  else if (jet.onGround && airborne && jet.gs < 1.2 && !st.ended) landed();
+}
+function flightDirector(dist) {
+  if (!jet || jet.onGround) return null;
+  const rw = plan.rwyTo;
+  if (atc.phase === 'approach' || atc.phase === 'ctaf' || atc.phase === 'final' || dist < 15000 || plan.local) { const g = jet.landGuidance(rw); return { hdg: g.hdg, alt: g.alt, spd: g.spd, gamma: g.path ?? undefined }; }
+  const hdg = Math.atan2(rw.x - jet.pos.x, -(rw.z - jet.pos.z)), alt = (atc.target || 3000) / FT - MSL0;
+  return { hdg, alt, spd: 280 / KT, gamma: clamp((alt - jet.pos.y) * 0.004, -0.11, 0.12) };
+}
+function onStrip(e) {
+  const rw = runwayOf(e), fx = Math.sin(rw.heading), fz = -Math.cos(rw.heading), dx = jet.pos.x - rw.x, dz = jet.pos.z - rw.z;
+  return Math.abs(dx * fx + dz * fz) < rw.length / 2 + 40 && Math.abs(dx * -fz + dz * fx) < rw.width / 2 + 25;
+}
+function landed() {
+  st.ended = true; const where = ESTATES.find(onStrip), td = jet.touchdown;
+  const grade = td ? `${td.grade} · ${Math.round(td.fpm)} fpm at ${Math.round(td.kt)} kt` : '';
+  if (jet.caps) { toast(`Down under the canopy. ${grade}`, 5000); setTimeout(() => fade(() => endFlight(nearestEstate().id, 'A crane and a flatbed brought her home.')), 3000); return; }
+  if (!where) { toast(`You put her down in a field. ${grade}. A tow is on the way.`, 5000); setTimeout(() => fade(() => endFlight(nearestEstate().id, 'Towed to the nearest strip.')), 3500); return; }
+  const owned = deeds().owned.includes(where.id);
+  toast(`Welcome to ${where.estate}. ${grade}`, 5000);
+  setTimeout(() => {
+    if (owned) fade(() => { endFlight(where.id); showChapter(where); });
+    else { endFlight(where.id, null, true); showForSale(where); }
+  }, 2600);
+}
+function nearestEstate() { return ESTATES.slice().sort((a, b) => Math.hypot(a.x - jet.pos.x, a.z - jet.pos.z) - Math.hypot(b.x - jet.pos.x, b.z - jet.pos.z))[0]; }
+function endFlight(id, msg, visitor = false) {
+  st.mode = 'estate'; st.ended = false; st.rate = 1; if (jet) jet.setAutopilot(null);
+  const b = estates[id]; jetMesh.position.set(b.parking.x, 0, b.parking.z); jetMesh.quaternion.setFromEuler(new THREE.Euler(0, -b.parking.heading, 0)); jetMesh.userData.chute.visible = jetMesh.userData.lines.visible = false; jetMesh.userData.gear.visible = true; if (cockpit) cockpit.visible = false; for (const m of jetMesh.userData.shell) m.visible = true;
+  jet = null; atc = null; plan = null; window.speechSynthesis?.cancel();
+  $('es-fly').hidden = true; $('es-hud').hidden = false; document.body.classList.remove('cockpit');
+  placeAtEstate(id, { x: b.parking.x - 12, z: b.parking.z + 14, yaw: Math.PI });
+  st.visitor = visitor; if (msg) toast(msg, 4000); autosave();
+}
+
+/* ---------------- story chapters ---------------- */
+function showChapter(e) {
+  $('es-story-kicker').textContent = `${e.city.toUpperCase()} · CHAPTER`; $('es-story-title').textContent = e.chapter.title; $('es-story-text').textContent = e.chapter.text; $('es-story').hidden = false;
+  $('es-story-go').textContent = 'Walk the grounds ▸';
+  $('es-story-go').onclick = () => { $('es-story').hidden = true; window.speechSynthesis?.cancel(); };
+  if (window.speechSynthesis && !st.muteRadio) { const u = new SpeechSynthesisUtterance(e.chapter.text); u.rate = 0.98; u.pitch = 0.92; window.speechSynthesis.cancel(); window.speechSynthesis.speak(u); }
+  patchSave((s) => { s.chapters = [...new Set([...(s.chapters || []), e.id])]; });
+}
+function showForSale(e) {
+  const cost = priceOf(e.id), d = deeds();
+  $('es-story-kicker').textContent = `${e.city.toUpperCase()} · FOR SALE`; $('es-story-title').textContent = `${e.estate} is for sale`;
+  $('es-story-text').textContent = `You landed at ${e.estate} outside ${e.city}. The deed is ${cost ? cost.toLocaleString() + ' AFK' : 'free (your first)'} — you have ${d.afk.toLocaleString()} AFK. Buy it and it's yours: the house, the garage, the horses, the strip.`;
+  $('es-story-go').textContent = d.afk >= cost ? `Buy ${e.estate} ▸` : 'Look around as a visitor ▸';
+  $('es-story-go').onclick = () => { if (d.afk >= cost) { const r = buyDeed(e.id); if (r.ok) { st.visitor = false; showChapter(e); return; } } $('es-story').hidden = true; };
+  $('es-story').hidden = false;
+}
+
+/* ---------------- flight plan panel ---------------- */
+function openPlan() {
+  const here = st.estate, d = deeds(), box = $('es-dests'); box.textContent = '';
+  $('es-cs').textContent = CALLSIGN;
+  for (const e of ESTATES) {
+    if (e.id === here) continue;
+    const owned = d.owned.includes(e.id), rw = runwayOf(e), a = runwayOf(ESTATE[here]), nm = Math.hypot(rw.x - a.x, rw.z - a.z) / 1852;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'es-btn es-dest';
+    b.innerHTML = `<b>${owned ? '✈' : '🏷'} ${e.estate} · ${e.city}</b><span>${Math.round(nm)} NM · runway ${rw.ident} · ~${Math.round(nm / 300 * 60 + 8)} min at 1× ${owned ? '' : '· for sale — land and look, buy on arrival'}</span>`;
+    b.addEventListener('click', () => startFlight(here, e.id)); box.append(b);
+  }
+  const loc = document.createElement('button'); loc.type = 'button'; loc.className = 'es-btn es-dest'; loc.innerHTML = '<b>↺ Local flight</b><span>Take off, fly around the estate, land back here</span>'; loc.addEventListener('click', () => startFlight(here, null)); box.append(loc);
+  $('es-plan').hidden = false;
+}
+$('es-plan-close').addEventListener('click', () => { $('es-plan').hidden = true; });
+
+/* ---------------- menu, deeds, continue ---------------- */
+function renderMenu() {
+  const d = deeds(), sv = loadSave(); $('es-afk').textContent = d.afk.toLocaleString();
+  const box = $('es-deeds'); box.textContent = '';
+  for (const e of ESTATES) {
+    const owned = d.owned.includes(e.id), cost = priceOf(e.id), el = document.createElement('div'); el.className = 'es-deed' + (owned ? ' owned' : ''); el.style.setProperty('--a', e.accent);
+    el.innerHTML = `<b>${e.estate}</b><small>${e.city} · runway ${runwayOf(e).ident} · ${AIRSPACE_NM} NM private airspace · ${fmtGPS(e.lon, e.lat)}</small><small>${owned ? 'YOUR ESTATE' : cost ? `${cost.toLocaleString()} AFK` : 'FREE — your first deed'}</small><div class="row"></div>`;
+    const row = el.querySelector('.row');
+    const go = document.createElement('button'); go.type = 'button'; go.className = 'es-btn' + (owned ? ' gold' : '');
+    go.textContent = owned ? 'Go home ▸' : cost === 0 ? 'Claim the deed ▸' : d.afk >= cost ? `Buy · ${cost.toLocaleString()} AFK` : `Need ${(cost - d.afk).toLocaleString()} more AFK`;
+    go.disabled = !owned && d.afk < cost;
+    go.addEventListener('click', () => {
+      if (!owned) { const r = buyDeed(e.id); if (!r.ok) { toast(`You need ${r.need} more AFK — run Truth Ave to earn it.`); return; } toast(r.reason === 'free' ? `${e.estate} is yours. Welcome home.` : `Bought ${e.estate} for ${r.cost} AFK.`); }
+      enterEstate(e.id, true);
+    });
+    row.append(go); box.append(el);
+  }
+  const last = sv.estateLast, c = $('es-continue');
+  if (last && ESTATE[last.id || last.from]) {
+    c.hidden = false;
+    c.textContent = last.mode === 'flight' ? `CONTINUE ▸ in flight to ${ESTATE[last.to]?.estate || 'home'}, ${Math.round(last.nm)} NM out` : `CONTINUE ▸ at ${ESTATE[last.id].estate}, ${ESTATE[last.id].city}`;
+  } else c.hidden = true;
+}
+$('es-continue').addEventListener('click', () => {
+  const last = loadSave().estateLast; if (!last) return;
+  $('es-menu').hidden = true;
+  if (last.mode === 'flight' && last.jet) { placeAtEstate(last.from); startFlight(last.from, last.to === last.from ? null : last.to, { ...last.jet, atc: last.atc }); }
+  else enterEstate(last.id, false, last.x !== undefined ? { x: last.x, z: last.z, yaw: last.yaw } : null);
+});
+function enterEstate(id, story, spot) {
+  $('es-menu').hidden = true; $('es-hud').hidden = false; st.mode = 'estate'; placeAtEstate(id, spot);
+  if (jetMesh) jetMesh.visible = true; else { jetMesh = buildJet(); scene.add(jetMesh); }
+  const b = estates[id]; jetMesh.position.set(b.parking.x, 0, b.parking.z); jetMesh.rotation.set(0, -b.parking.heading, 0);
+  const seen = loadSave().chapters || [];
+  if (story && !seen.includes(id)) showChapter(ESTATE[id]);
+  autosave();
+}
+function autosave() {
+  patchSave((s) => {
+    if (st.mode === 'flight' && jet && plan) s.estateLast = { mode: 'flight', from: plan.from.id, to: plan.to.id, nm: Math.hypot(plan.rwyTo.x - jet.pos.x, plan.rwyTo.z - jet.pos.z) / 1852, jet: { pos: jet.pos.toArray(), vel: jet.vel.toArray(), heading: jet.heading, pitch: jet.pitch, roll: jet.roll, n1: jet.n1, throttle: jet.throttle, flaps: jet.flaps, gear: jet.gear, onGround: jet.onGround }, atc: { phase: atc.phase, cleared: atc.cleared, freq: atc.freq, facility: atc.facility, target: atc.target, fieldInSight: atc.fieldInSight }, t: Date.now() };
+    else if (st.mode === 'estate' && st.estate) s.estateLast = { mode: 'estate', id: st.estate, x: me.x, z: me.z, yaw: me.yaw, t: Date.now() };
+  });
+}
+function openMenu() {
+  if (st.mode === 'flight') { st.paused = !st.paused; toast(st.paused ? 'Paused — Esc to resume. Your flight is saved.' : 'Resumed.'); autosave(); return; }
+  autosave(); renderMenu(); $('es-menu').hidden = !$('es-menu').hidden;
+}
+
+/* ---------------- input ---------------- */
+addEventListener('keydown', (e) => {
+  if (chatTyping()) return;
+  keys.add(e.code);
+  if (e.code === 'Escape') { openMenu(); return; }
+  if (st.mode === 'estate' && e.code === 'KeyE') use();
+  if (st.mode !== 'flight' || !jet) return;
+  if (['Space', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.code)) e.preventDefault();
+  if (e.repeat) return;
+  if (e.code === 'KeyF') { jet.flaps = (jet.flaps + 1) % 3; toast(`Flaps ${['UP', '50%', '100%'][jet.flaps]}`, 1200); }
+  if (e.code === 'KeyG') { if (jet.onGround) toast("Squat switch — the gear won't come up on the ground.", 1800); else { jet.gear = !jet.gear; toast(`Gear ${jet.gear ? 'DOWN' : 'UP'}`, 1200); } }
+  if (e.code === 'KeyT') ptt();
+  if (e.code === 'KeyZ') toggleAP();
+  if (e.code === 'KeyL') autoland();
+  if (e.code === 'KeyV') setView(st.view === 'cockpit' ? 'chase' : 'cockpit');
+  if (e.code === 'KeyM') { const r = [5, 10, 20, 40, 80, 160]; av.mapRange = r[(r.indexOf(av.mapRange) + 1) % r.length]; }
+  if (e.code === 'KeyP') caps();
+  if (e.code === 'KeyH') document.body.classList.toggle('help');
+  if (e.code === 'BracketRight' || e.code === 'Equal') simRate(2);
+  if (e.code === 'BracketLeft' || e.code === 'Minus') simRate(0.5);
+});
+addEventListener('keyup', (e) => keys.delete(e.code));
+addEventListener('blur', () => keys.clear());
+function ptt() { if (!atc) return; atc.ptt(jet); }
+function toggleAP() {
+  if (jet.ap && jet.ap.mode !== 'land') { jet.setAutopilot(null); st.rate = 1; toast('Autopilot OFF', 1400); return; }
+  const rw = plan.rwyTo, alt = (atc.target || (jet.onGround ? atc.cruiseFt : Math.max(3000, Math.round(jet.msl * FT / 500) * 500))) / FT - MSL0;
+  jet.setAutopilot(plan.local ? { mode: 'hold', hdg: jet.heading, alt: Math.max(jet.pos.y, 900 / FT), spd: 160 / KT } : { mode: 'nav', to: { x: rw.x, z: rw.z }, alt, spd: (jet.onGround ? 250 : 280) / KT });
+  toast(`Autopilot ON — ${plan.local ? 'HDG / ALT hold' : `NAV direct ${plan.to.estate}, ${Math.round((alt + MSL0) * FT / 100) * 100} ft`}. [ ] = sim rate.`, 3000);
+}
+function autoland() { if (!jet || jet.onGround) return; jet.setAutopilot({ mode: 'land', rwy: plan.rwyTo }); toast(`AUTOLAND armed — runway ${plan.rwyTo.ident} at ${plan.to.estate}. It flies the approach, lands and stops.`, 4000); }
+function caps() {
+  if (jet.caps) return;
+  if (jet.agl < 120) { toast('Too low for the parachute.', 1600); return; }
+  if (st.capsArm > 0) { jet.caps = true; jet.setAutopilot(null); toast('CAPS PULLED — the parachute is out. Hold on.', 5000); }
+  else { st.capsArm = 2.5; toast('CAPS: press P again to pull the red handle.', 2500); }
+}
+function simRate(mult) {
+  if (!jet) return; const next = clamp(Math.round(st.rate * mult), 1, 16);
+  if (next > 1 && (!jet.ap || jet.ap.mode === 'land' || jet.agl < 450)) { toast('Sim rate works on autopilot (Z), above 1,500 ft, not on approach.', 2600); return; }
+  st.rate = next; toast(`Sim rate ${st.rate}×`, 1200);
+}
+$('b-ptt').addEventListener('click', ptt); $('b-ap').addEventListener('click', () => jet && toggleAP()); $('b-land').addEventListener('click', autoland);
+$('b-view').addEventListener('click', () => setView(st.view === 'cockpit' ? 'chase' : 'cockpit')); $('b-caps').addEventListener('click', () => jet && caps());
+$('es-prompt').addEventListener('click', use);
+// mouse look (drag) — walker orbit or cockpit head
+let drag = null;
+renderer.domElement.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY, id: e.pointerId }; if (!coarse && st.mode !== 'menu') renderer.domElement.requestPointerLock?.(); av?.unlockAudio(); });
+addEventListener('pointerup', () => { drag = null; });
+addEventListener('pointermove', (e) => {
+  const locked = document.pointerLockElement === renderer.domElement; if (!locked && !drag) return;
+  const dx = locked ? e.movementX : e.clientX - drag.x, dy = locked ? e.movementY : e.clientY - drag.y; if (drag) { drag.x = e.clientX; drag.y = e.clientY; }
+  if (coarse && st.mode === 'estate' && drag && drag.x < innerWidth / 2) return; // left half = move stick on touch
+  if (st.mode === 'estate') { me.camYaw -= dx * 0.004; me.camPitch = clamp(me.camPitch + dy * 0.003, -0.2, 1.2); }
+  else if (st.mode === 'flight') { look.yaw = clamp(look.yaw - dx * 0.003, -2.4, 2.4); look.pitch = clamp(look.pitch - dy * 0.003, -0.9, 0.7); }
+});
+// touch: estate move-stick on the left half; flight stick + throttle slider + buttons
+const touchMove = { x: 0, y: 0 }, touchStick = { x: 0, y: 0 }, touchHold = new Set();
+if (coarse) {
+  let mv = null;
+  renderer.domElement.addEventListener('touchstart', (e) => { for (const t of e.changedTouches) if (st.mode === 'estate' && t.clientX < innerWidth / 2 && !mv) mv = { id: t.identifier, x: t.clientX, y: t.clientY }; }, { passive: true });
+  renderer.domElement.addEventListener('touchmove', (e) => { for (const t of e.changedTouches) if (mv && t.identifier === mv.id) { touchMove.x = clamp((t.clientX - mv.x) / 60, -1, 1); touchMove.y = clamp(-(t.clientY - mv.y) / 60, -1, 1); } }, { passive: true });
+  renderer.domElement.addEventListener('touchend', (e) => { for (const t of e.changedTouches) if (mv && t.identifier === mv.id) { mv = null; touchMove.x = touchMove.y = 0; } }, { passive: true });
+  const stick = $('t-stick'), knob = stick.querySelector('i');
+  const set = (e) => { const r = stick.getBoundingClientRect(); touchStick.x = clamp((e.clientX - r.left - r.width / 2) / (r.width / 2), -1, 1); touchStick.y = clamp((e.clientY - r.top - r.height / 2) / (r.height / 2), -1, 1); knob.style.transform = `translate(${touchStick.x * 45}px, ${touchStick.y * 45}px)`; };
+  stick.addEventListener('pointerdown', (e) => { stick.setPointerCapture(e.pointerId); set(e); });
+  stick.addEventListener('pointermove', (e) => { if (e.buttons) set(e); });
+  stick.addEventListener('pointerup', () => { touchStick.x = touchStick.y = 0; knob.style.transform = ''; });
+  document.querySelectorAll('.t-btns button').forEach((b) => {
+    if (b.dataset.hold) { b.addEventListener('pointerdown', () => touchHold.add(b.dataset.hold)); b.addEventListener('pointerup', () => touchHold.delete(b.dataset.hold)); b.addEventListener('pointerleave', () => touchHold.delete(b.dataset.hold)); }
+    if (b.dataset.k && !b.dataset.hold) b.addEventListener('click', () => dispatchEvent(new KeyboardEvent('keydown', { code: b.dataset.k })));
+  });
+}
+const thrSlider = { el: $('t-thr'), dragging: false, value: 0 };
+thrSlider.el.addEventListener('input', () => { thrSlider.dragging = true; thrSlider.value = +thrSlider.el.value / 100; });
+thrSlider.el.addEventListener('change', () => { thrSlider.dragging = false; });
+
+/* ---------------- the shared sky: other players + comms ---------------- */
+const net = { ws: null, id: null, remote: new Map(), lastSent: 0, retry: 1500 };
+function netConnect() {
+  try { net.ws = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/truth-ave/ws?city=sky'); } catch { return; }
+  net.ws.onopen = () => { net.retry = 1500; const s = loadSave(); netSend({ t: 'hello', rid: /^[a-f0-9]{24}$/.test(s.rid || '') ? s.rid : '', name: s.callsign || `Pilot ${CALLSIGN.slice(-3)}`, char: 'marcus', role: 'runner', b: false }); };
+  net.ws.onmessage = (ev) => netReceive(ev.data);
+  net.ws.onclose = () => { for (const r of net.remote.values()) scene.remove(r.mesh); net.remote.clear(); setTimeout(netConnect, net.retry = Math.min(20000, net.retry * 2)); };
+  net.ws.onerror = () => {};
+}
+const netSend = (m) => { if (net.ws && net.ws.readyState === 1) try { net.ws.send(JSON.stringify(m)); } catch { /* */ } };
+function nameTag(text) {
+  const c = document.createElement('canvas'), g = c.getContext('2d'); g.font = '700 34px system-ui'; const w = Math.ceil(g.measureText(text).width) + 28; c.width = w; c.height = 50; g.font = '700 34px system-ui';
+  g.fillStyle = 'rgba(7,8,12,.78)'; g.fillRect(0, 0, w, 50); g.fillStyle = '#38e8ff'; g.textBaseline = 'middle'; g.fillText(text, 14, 27);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthWrite: false, transparent: true })); s.scale.set(w / 110, 50 / 110, 1); return s;
+}
+function remoteMesh(r) {
+  const flying = r.k === 1, mesh = flying ? buildJet(0xe8eef5, 0x38e8ff) : buildRunner(r.char in { marcus: 1, elena: 1, devon: 1, tasha: 1 } ? r.char : 'marcus');
+  const tag = nameTag(r.name); tag.position.y = flying ? 5 : 2.25; if (flying) tag.scale.multiplyScalar(4); mesh.add(tag); mesh.userData.k = r.k; scene.add(mesh); return mesh;
+}
+function netAdd(r) { if (r.id === net.id || net.remote.has(r.id)) return; net.remote.set(r.id, { ...r, tx: r.x, ty: r.y, tz: r.z, tyaw: r.yaw, mesh: remoteMesh(r) }); }
+function netReceive(raw) {
+  let m; try { m = JSON.parse(raw); } catch { return; }
+  if (['chat', 'chat-denied', 'ping', 'voice', 'ptt', 'rtc'].includes(m.t)) { const p = net.remote.get(m.id || m.from); comms.handle(m, p ? p.mesh : null); return; }
+  if (m.t === 'welcome') { net.id = m.id; (m.runners || []).forEach(netAdd); }
+  else if (m.t === 'join') { netAdd(m.r); comms.sys(`${m.r.name} is in the sky.`); }
+  else if (m.t === 'leave') { comms.handle(m); const p = net.remote.get(m.id); if (p) { scene.remove(p.mesh); net.remote.delete(m.id); } }
+  else if (m.t === 'pos') { const p = net.remote.get(m.id); if (p) { Object.assign(p, { tx: m.x, ty: m.y, tz: m.z, tyaw: m.yaw, s: m.s }); if (p.k !== m.k) { p.k = m.k; const at = p.mesh.position.clone(); scene.remove(p.mesh); p.mesh = remoteMesh(p); p.mesh.position.copy(at); } } }
+  else if (m.t === 'name') { const p = net.remote.get(m.id); if (p) p.name = m.name; }
+}
+function netUpdate(dt) {
+  const now = performance.now() / 1000;
+  if (now - net.lastSent > 0.15 && st.mode !== 'menu') {
+    net.lastSent = now;
+    if (st.mode === 'flight' && jet) netSend({ t: 'pos', x: +jet.pos.x.toFixed(1), y: +clamp(jet.pos.y, 0, 5999).toFixed(1), z: +jet.pos.z.toFixed(1), yaw: +(((jet.heading % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI)).toFixed(3), s: +Math.min(199, jet.gs).toFixed(1), k: 1, b: false });
+    else if (st.mode === 'estate') netSend({ t: 'pos', x: +me.x.toFixed(2), y: 1.75, z: +me.z.toFixed(2), yaw: +(((me.yaw % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI)).toFixed(3), s: +me.speed.toFixed(2), k: me.horse ? 2 : 0, b: false });
+  }
+  const k = Math.min(1, dt * 6);
+  for (const p of net.remote.values()) {
+    const g = p.mesh.position, flying = p.k === 1;
+    g.x += (p.tx - g.x) * k; g.z += (p.tz - g.z) * k; g.y += ((flying ? p.ty - SJ50.gearHeight : 0) - g.y) * k;
+    const yaw = flying ? -p.tyaw : p.tyaw; let dy = wrap(yaw - p.mesh.rotation.y); p.mesh.rotation.y += dy * k;
+    if (!flying) animateHuman(p.mesh, dt, p.s || 0, 0);
+  }
+}
+const comms = createChat({
+  send: (m) => { if (!net.ws || net.ws.readyState !== 1) { if (m.t === 'chat' || m.t === 'ping') comms.sys('Offline — nobody in the sky to hear you yet.'); return; } netSend(m); },
+  myId: () => net.id, me: () => (st.mode === 'flight' && jet ? { x: jet.pos.x, z: jet.pos.z } : st.mode === 'estate' ? { x: me.x, z: me.z } : null),
+  players: () => { const m = new Map(); for (const [id, p] of net.remote) m.set(id, { name: p.name, x: p.tx, z: p.tz, voice: !!p.voice, k: p.k, mesh: p.mesh }); return m; },
+  world: 'sky', scene, title: 'pilots and neighbours', bottom: 230,
+});
+if (!params.has('offline')) netConnect();
+
+/* ---------------- GPS readout (every vehicle: the jet, you on foot or horseback) ---------------- */
+const gpsEl = document.createElement('div'); gpsEl.className = 'es-tag'; gpsEl.id = 'es-gps'; document.body.append(gpsEl);
+const credit = document.createElement('div'); credit.className = 'es-help'; credit.id = 'es-credit'; credit.textContent = IMAGERY_CREDIT; document.body.append(credit);
+function gps() {
+  const p = st.mode === 'flight' && jet ? jet.pos : st.mode === 'estate' ? { x: me.x, z: me.z } : null; if (!p) { gpsEl.hidden = true; return; }
+  const { lon, lat } = toLonLat(p.x, p.z); gpsEl.hidden = false;
+  gpsEl.textContent = `GPS ${fmtGPS(lon, lat)}${st.mode === 'flight' && jet ? ` · ${Math.round(jet.msl * FT)} FT MSL · GS ${Math.round(jet.gs * KT)} KT` : ''} · ${imagery.status}`;
+}
+
+/* ---------------- loop ---------------- */
+let last = performance.now();
+function loop(now) {
+  requestAnimationFrame(loop);
+  const dt = Math.min(0.05, (now - last) / 1000); last = now; st.t += dt;
+  if (st.mode === 'estate') walk(dt);
+  else if (st.mode === 'flight' && jet && !st.paused) flyFrame(dt);
+  else if (st.mode === 'menu') { const e = ESTATE[deeds().owned[0] || 'kc'], a = st.t * 0.05; camera.position.set(e.x + Math.sin(a) * 260, 90, e.z + Math.cos(a) * 260); camera.lookAt(e.x, 10, e.z - 60); }
+  // estates near the camera animate and draw
+  for (const b of Object.values(estates)) { const d = Math.hypot(camera.position.x - b.e.x, camera.position.z - b.e.z); b.root.visible = d < 12000; if (d < 1500) b.tick(dt, st.t); }
+  const agl = Math.max(1, camera.position.y);
+  imagery.update(dt, camera.position.x, camera.position.z, agl);
+  scene.fog.near = agl > 800 ? 8000 : 900; scene.fog.far = agl > 800 ? 160000 : 16000;
+  sun.position.set(camera.position.x + 300, camera.position.y + 600, camera.position.z + 200); sun.target.position.set(camera.position.x, Math.max(0, camera.position.y - 50), camera.position.z);
+  sun.shadow.camera.far = 1400; sun.castShadow = agl < 2000;
+  netUpdate(dt); comms.update(dt);
+  st.saveT += dt; if (st.saveT > 4) { st.saveT = 0; if (st.mode !== 'menu') autosave(); }
+  if (Math.floor(st.t * 4) !== Math.floor((st.t - dt) * 4)) gps();
+  renderer.render(scene, camera);
+}
+renderMenu();
+requestAnimationFrame(loop);
+// deep links: /estates?at=kc  (from Truth Ave's pause menu)
+const at = params.get('at');
+if (at && deeds().owned.includes(at)) enterEstate(at, true);
+addEventListener('pagehide', autosave);
+
+window.Estates = { simulate(sec) { for (let i = 0; i < sec * 60 && st.mode === 'flight' && jet && !st.ended; i++) { st.t += 1 / 60; flyFrame(1 / 60); } }, toggleAP: () => toggleAP(), autoland: () => autoland(), ptt: () => ptt(), setView: (v) => setView(v), camera, scene, renderer, st, estates, get jet() { return jet; }, get atc() { return atc; }, get av() { return av; }, startFlight, enterEstate, autosave, me, imagery, deeds, buyDeed, net, comms, toLonLat };
+void DEED_PRICE; void pfdCanvas;

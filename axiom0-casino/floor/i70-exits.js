@@ -78,3 +78,26 @@ export const BILLBOARDS = [
   'WORLD\'S LARGEST ROCKING CHAIR (ALMOST)', 'TRUCKERS WELCOME · SHOWERS · DIESEL', 'AFROKOIN ACCEPTED HERE', 'HOWARD IS WATCHING · DRIVE SAFE',
   'BLUEBACK GAMING · PLAY FREE · BLUEBACKGAMING.COM', 'PECANS · PEACHES · FIREWORKS', 'TOASTED RAVIOLI · 90 MILES', 'GOOEY BUTTER CAKE · ST. LOUIS',
 ];
+
+/**
+ * GPS along the real interstate: mile marker → latitude/longitude, from anchor points on I-70 in Missouri
+ * (state line, downtown KC, the interchanges and towns, Columbia, St. Charles, the airport, downtown St. Louis).
+ * Linear between anchors: within a kilometre or so of the real roadway.
+ */
+export const I70_GPS = [
+  [0, -94.6077, 39.1153], [2.0, -94.5850, 39.1040], [4.4, -94.5600, 39.0960], [9.0, -94.4780, 39.0550], [14.0, -94.3870, 39.0410],
+  [20.0, -94.2800, 39.0200], [28.0, -94.1300, 39.0000], [37.0, -93.9600, 38.9900], [49.0, -93.7600, 38.9850], [58.0, -93.5700, 38.9800],
+  [66.0, -93.4200, 38.9600], [78.0, -93.2000, 38.9600], [98.0, -92.8500, 38.9500], [103.0, -92.7500, 38.9500], [115.0, -92.5600, 38.9700],
+  [121.0, -92.4300, 38.9650], [126.5, -92.3300, 38.9600], [128.9, -92.2950, 38.9600], [137.0, -92.1500, 38.9550], [148.0, -91.9400, 38.9500],
+  [161.0, -91.7300, 38.9000], [175.0, -91.3100, 38.8500], [193.0, -91.1400, 38.8100], [208.0, -90.8500, 38.8100], [217.0, -90.7000, 38.7850],
+  [229.0, -90.5000, 38.7900], [235.0, -90.3700, 38.7400], [240.0, -90.2900, 38.7000], [245.0, -90.2300, 38.6600], [249.3, -90.1900, 38.6350],
+  [250.1, -90.1800, 38.6420],
+];
+export function gpsAtMile(mile) {
+  const m = Math.max(0, Math.min(I70_GPS[I70_GPS.length - 1][0], mile));
+  for (let i = 1; i < I70_GPS.length; i++) {
+    const [m1, lo1, la1] = I70_GPS[i], [m0, lo0, la0] = I70_GPS[i - 1];
+    if (m <= m1) { const f = (m - m0) / (m1 - m0 || 1); return { lon: lo0 + (lo1 - lo0) * f, lat: la0 + (la1 - la0) * f }; }
+  }
+  const [, lon, lat] = I70_GPS[I70_GPS.length - 1]; return { lon, lat };
+}
