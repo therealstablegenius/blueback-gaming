@@ -10,6 +10,8 @@
  *  ONLINE  the shared sky: other players' jets and walkers with name tags, plus COMMS (text, quick calls,
  *          pins, opt-in proximity voice) — see bb-chat.js.
  */
+import { createJukebox } from './bb-music.js';
+import { createCopilot } from './ez-copilot.js';
 import * as THREE from './three.module.js';
 import { ESTATES, ESTATE, runwayOf, deeds, buyDeed, priceOf, DEED_PRICE, CALLSIGN, toLonLat, fmtGPS, MSL0, AIRSPACE_NM } from './estates-data.js';
 import { buildEstate, buildMissouri, buildAircraft } from './estate-world.js';
@@ -22,6 +24,11 @@ import { ImageryGround, IMAGERY_CREDIT } from './geo-tiles.js';
 import { Terrain, TERRAIN_CREDIT } from './geo-terrain.js';
 import { arriveCity } from './truth-ave-travel.js';
 import { createChat, chatTyping } from './bb-chat.js';
+import { SFX, hoofInterval } from './bb-sfx.js';
+
+const sfx = new SFX();
+const ENGINE = { sj50: ['jet'], longbow: ['jet'], skylark: ['prop', { rpm: 2700, blades: 2 }], mule: ['prop', { rpm: 1700, blades: 4, turbine: true }], redtail: ['prop', { rpm: 2900, blades: 4 }] };
+addEventListener('pointerdown', () => sfx.unlock()); addEventListener('keydown', () => sfx.unlock());
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -139,6 +146,52 @@ function use() {
   if (near.kind === 'jet') { openPlan(); return; }
 }
 
+/* ---------------- sounds of the land: animals, hooves on grass or pavement, birds, wind, the chase ---------------- */
+function surfaceAt(x, z) {
+  const b = estates[st.estate]; if (!b) return 'grass'; const lx = x - b.e.x, lz = z - b.e.z;
+  const fd = Math.hypot(lx, lz - 40);
+  if ((Math.abs(lx) < 4.5 && lz > 60 && lz < 200) || (fd > 13 && fd < 23)) return 'hard';          // the drive
+  if (Math.abs(lz + 320) < 16 && Math.abs(lx) < 605) return 'hard';                                // runway
+  if (lx > 68 && lx < 192 && lz > -298 && lz < -230) return 'hard';                                // apron
+  return 'grass';
+}
+function landSounds(dt) {
+  if (!sfx.ready) return;
+  const b = estates[st.estate], lyaw = st.wagon ? st.wagon.yaw : me.camYaw;
+  st.amb = st.amb || sfx.ambience(); st.amb?.update({ speed: me.speed, vol: 1 });
+  // your horse (or the team)
+  if (me.horse || st.wagon) {
+    st.hoofT = (st.hoofT || 0) - dt;
+    const iv = hoofInterval(st.wagon ? st.wagon.v * 0.9 : me.speed);
+    if (st.hoofT <= 0 && iv < 1) { sfx.hoof(surfaceAt(me.x, me.z), st.wagon ? 0.9 : 1, (Math.random() - 0.5) * 0.2); st.hoofT = iv * (0.9 + Math.random() * 0.2); if (st.wagon) sfx.hoof(surfaceAt(me.x, me.z), 0.7, 0.3); }
+    if (me.horse && me.speed > 12 && Math.random() < dt * 0.04) sfx.snort(0.7, 0);
+  }
+  for (const h of st.pets) { h.userData.hoofT = (h.userData.hoofT || 0) - dt; const v = me.speed; if (h.userData.hoofT <= 0 && v > 0.5) { const p = SFX.place(me.x, me.z, lyaw, h.position.x, h.position.z, 30); sfx.hoof('grass', p.vol * 0.5, p.pan); h.userData.hoofT = hoofInterval(v) * 1.3; } }
+  // the animals on the grounds
+  st.animT = (st.animT || 1) - dt;
+  if (b && st.animT <= 0) {
+    st.animT = 0.7 + Math.random() * 1.8;
+    const ry = b.root.position.y, a = b.animals[Math.floor(Math.random() * b.animals.length)];
+    if (a && !a.mesh.userData.away) {
+      const ax = b.e.x + a.mesh.position.x, az = b.e.z + a.mesh.position.z, p = SFX.place(me.x, me.z, lyaw, ax, az, 80), u = a.mesh.userData;
+      if (p.vol > 0.02) {
+        if (u.kind === 'chicken') sfx.cluck(p.vol, p.pan);
+        else if (u.kind === 'sheep') { if (Math.random() < 0.45) sfx.baa(p.vol, p.pan); }
+        else if (u.kind === 'horse') { const pitch = u.breed === 'pony' || u.breed === 'mini' ? 1.45 : u.breed === 'clydesdale' ? 0.78 : 1; if (Math.random() < 0.25) sfx.whinny(p.vol, p.pan, pitch); else sfx.snort(p.vol, p.pan); }
+      }
+      void ry;
+    }
+  }
+  // songbirds out in the country
+  st.birdT = (st.birdT || 3) - dt; if (st.birdT <= 0) { st.birdT = 2 + Math.random() * 6; sfx.bird(0.6 + Math.random() * 0.4, Math.random() * 1.6 - 0.8); }
+  // the Mounted Patrol closing in
+  for (const u of patrol.units) {
+    const s = u.userData, p = SFX.place(me.x, me.z, lyaw, s.x, s.z, 320); s.hoofT = (s.hoofT || 0) - dt;
+    if (s.hoofT <= 0) { sfx.hoof('grass', p.vol, p.pan); s.hoofT = hoofInterval(s.v) * (0.9 + Math.random() * 0.2); }
+    s.whT = (s.whT ?? 3) - dt; if (p.d < 200 && s.whT <= 0) { sfx.whistle(Math.max(0.3, p.vol), p.pan); s.whT = 6 + Math.random() * 6; }
+  }
+}
+
 /* ---------------- the stable: horses, pets, the wagon, missions ---------------- */
 st.loose = []; st.pets = [];
 function toWorld(h, b) { if (h.parent === scene) return; const w = new THREE.Vector3(); h.getWorldPosition(w); b.root.remove(h); h.position.copy(w); scene.add(h); h.userData.away = true; }
@@ -223,9 +276,13 @@ function driveWagon(dt, f, r, run) {
 }
 function endWagon(msg) { if (!st.wagon) return; scene.remove(st.wagon.g); const w = st.wagon; st.wagon = null; me.x = w.x + Math.cos(w.yaw) * 2.5; me.z = w.z - Math.sin(w.yaw) * 2.5; if (msg) toast(msg); }
 // missions
+// Ezmerelda rides along on the chase and puts on the Devil's Rejects soundtrack
+let jukebox = null, ezc = null;
+const chaseMusic = () => { if (!jukebox || jukebox.off) return; const a = jukebox.play('devilsRejects', 60); if (a && ezc) { ezc.show(true); ezc.dj(a.name, true); } };
 const patrol = new MountedPatrol(scene, (x, z) => ground(x, z));
 function startMission(def) {
   if (st.mission) endMission(false, '');
+  if (def.kind === 'posse') { if (!jukebox) jukebox = createJukebox(); jukebox.warmUp(); if (!ezc) ezc = createCopilot({ name: () => { try { return JSON.parse(localStorage.getItem('bb-truth-ave-v1') || '{}').callsign || null; } catch { return null; } } }); }
   const b = estates[st.estate], tx = b.e.x + Math.sin(def.bearing) * def.dist, tz = b.e.z + Math.cos(def.bearing) * def.dist;
   const m = st.mission = { def, b, target: { x: tx, z: tz }, t: 0, markers: [], rings: [], idx: 0, lostT: 0, patrolAt: 6 };
   const put = (g, x, z) => { g.position.set(x, ground(x, z), z); scene.add(g); m.markers.push(g); return g; };
@@ -249,7 +306,7 @@ function missionFrame(dt) {
     if (d < 7) { m.rings[m.idx].visible = false; m.idx++; if (m.idx >= m.def.rings) return endMission(true, `Sprint finished in ${fmtT(m.t)}.`); m.target = { x: m.rings[m.idx].position.x, z: m.rings[m.idx].position.z }; toast(`Ring ${m.idx} ✓`, 900); }
   }
   if (m.def.kind === 'posse') {
-    if (m.t > m.patrolAt && !patrol.units.length) { patrol.spawn(me.x, me.z, me.yaw, 3); toast('MOUNTED PATROL — "Pull up and hand over that page!" Ride!', 4000); }
+    if (m.t > m.patrolAt && !patrol.units.length) { patrol.spawn(me.x, me.z, me.yaw, 3); chaseMusic(); toast('MOUNTED PATROL — "Pull up and hand over that page!" Ride!', 4000); }
     if (patrol.units.length) {
       const r = patrol.update(dt, st.t, me.x, me.z, me.speed);
       line += ` · patrol ${Math.round(r.nearest)} m`; el.classList.toggle('hot', r.nearest < 60);
@@ -264,7 +321,7 @@ function missionFrame(dt) {
 }
 function endMission(ok, msg, caught = false) {
   const m = st.mission; if (!m) return; st.mission = null;
-  for (const g of m.markers) scene.remove(g); patrol.clear(); $('es-mission').hidden = true; $('es-mission').classList.remove('hot');
+  for (const g of m.markers) scene.remove(g); patrol.clear(); if (m.def.kind === 'posse') { jukebox?.stop(); ezc?.show(false); } $('es-mission').hidden = true; $('es-mission').classList.remove('hot');
   if (st.wagon && ok) endWagon(null);
   if (ok) { const v = patchSave((s) => { s.afk = (s.afk ?? 250) + m.def.reward; if (m.def.kind === 'sprint') { s.horseBest = s.horseBest || {}; s.horseBest[m.def.id] = Math.min(s.horseBest[m.def.id] || 1e9, m.t); } }); toast(`${msg} +${m.def.reward} AFK (${v.afk.toLocaleString()} AFK).`, 5000); }
   else if (msg) toast(msg, 4500);
@@ -315,6 +372,7 @@ function startFlight(fromId, toId, resume = null) {
   jetMesh.userData.chute.visible = jetMesh.userData.lines.visible = false;
   $('es-hud').hidden = true; $('es-plan').hidden = true; $('es-fly').hidden = false; $('es-menu').hidden = true;
   const cl = $('es-cluster'); cl.textContent = ''; cl.append(av.pfd, av.mfd);
+  st.engine?.stop(); sfx.unlock(); const [ek, eo] = ENGINE[type] || ENGINE.sj50; st.engine = sfx.engine(ek, eo); st.lastTd = null;
   setView(st.view);
   if (!resume) toast(to ? `${AC.name} lined up on runway ${rw.ident} at ${from.estate}. Press T to call for your clearance to ${to.estate}, then full throttle (Shift).` : `Lined up on runway ${rw.ident}. Local flight — fly the pattern and land back here.`, 7000);
   else toast(`Back in the air, ${Math.round(Math.hypot(rwTo.x - jet.pos.x, rwTo.z - jet.pos.z) / 1852)} NM from ${dest.estate}.`, 4000);
@@ -341,6 +399,8 @@ function flyFrame(dt) {
   const steps = st.rate; for (let i = 0; i < steps; i++) jet.step(dt, inp);
   if (jet.apDisc) { jet.apDisc = false; toast('Autopilot disconnected (stick input).'); }
   if (!jet.onGround && jet.agl > 30) airborne = true;
+  st.engine?.update({ n1: jet.n1, ias: jet.ias * KT, gs: jet.gs, onGround: jet.onGround, inside: st.view === 'cockpit', vol: st.paused ? 0 : 1 });
+  if (jet.touchdown && jet.touchdown !== st.lastTd) { st.lastTd = jet.touchdown; if (jet.touchdown.ok) sfx.chirp(Math.min(1, 0.3 + jet.touchdown.fpm / 700)); }
   // jet mesh + chute
   jetMesh.position.set(jet.pos.x, jet.pos.y - jet.ac.gearHeight, jet.pos.z);
   if (jetMesh.userData.prop) jetMesh.userData.prop.rotation.z += jet.n1 * dt * 70; jetMesh.quaternion.copy(jet.q);
@@ -401,7 +461,7 @@ function endFlight(id, msg, visitor = false) {
   st.mode = 'estate'; st.ended = false; st.rate = 1; if (jet) jet.setAutopilot(null);
   const b = estates[id]; if (jetMesh) { scene.remove(jetMesh); jetMesh = null; } cockpit = null;
   for (const e of Object.values(estates)) for (const f of e.fleet) f.mesh.visible = true; // every hangar has the whole fleet
-  jet = null; atc = null; plan = null; window.speechSynthesis?.cancel();
+  jet = null; atc = null; plan = null; window.speechSynthesis?.cancel(); st.engine?.stop(); st.engine = null;
   $('es-fly').hidden = true; $('es-hud').hidden = false; document.body.classList.remove('cockpit');
   placeAtEstate(id, { x: b.parking.x - 12, z: b.parking.z + 14, yaw: Math.PI });
   st.visitor = visitor; if (msg) toast(msg, 4000); autosave();
@@ -641,7 +701,8 @@ let last = performance.now();
 function loop(now) {
   requestAnimationFrame(loop);
   const dt = Math.min(0.05, (now - last) / 1000); last = now; st.t += dt;
-  if (st.mode === 'estate') { walk(dt); missionFrame(dt); }
+  if (st.mode !== 'estate') st.amb?.update({ speed: 0, vol: 0 });
+  if (st.mode === 'estate') { walk(dt); missionFrame(dt); landSounds(dt); }
   else if (st.mode === 'flight' && jet && !st.paused) flyFrame(dt);
   else if (st.mode === 'menu') { const e = ESTATE[deeds().owned[0] || 'kc'], a = st.t * 0.05; const py = estates[e.id].pad.h ?? 0; camera.position.set(e.x + Math.sin(a) * 260, py + 90, e.z + Math.cos(a) * 260); camera.lookAt(e.x, py + 10, e.z - 60); }
   // estates near the camera animate and draw
@@ -664,5 +725,5 @@ const at = params.get('at');
 if (at && deeds().owned.includes(at)) enterEstate(at, true);
 addEventListener('pagehide', autosave);
 
-window.Estates = { simulateGround(sec) { for (let i = 0; i < sec * 30 && st.mode === 'estate'; i++) { st.t += 1 / 30; walk(1 / 30); missionFrame(1 / 30); } }, keys, startMission, openStable, mount, dismount, setPets, patrol, get mission() { return st.mission; }, terrain, ground, simulate(sec) { for (let i = 0; i < sec * 60 && st.mode === 'flight' && jet && !st.ended; i++) { st.t += 1 / 60; flyFrame(1 / 60); } }, toggleAP: () => toggleAP(), autoland: () => autoland(), ptt: () => ptt(), setView: (v) => setView(v), camera, scene, renderer, st, estates, get jet() { return jet; }, get atc() { return atc; }, get av() { return av; }, startFlight, enterEstate, autosave, me, imagery, deeds, buyDeed, net, comms, toLonLat };
+window.Estates = { sfx, get jukebox() { return jukebox; }, get ezc() { return ezc; }, simulateGround(sec) { for (let i = 0; i < sec * 30 && st.mode === 'estate'; i++) { st.t += 1 / 30; walk(1 / 30); missionFrame(1 / 30); } }, keys, startMission, openStable, mount, dismount, setPets, patrol, get mission() { return st.mission; }, terrain, ground, simulate(sec) { for (let i = 0; i < sec * 60 && st.mode === 'flight' && jet && !st.ended; i++) { st.t += 1 / 60; flyFrame(1 / 60); } }, toggleAP: () => toggleAP(), autoland: () => autoland(), ptt: () => ptt(), setView: (v) => setView(v), camera, scene, renderer, st, estates, get jet() { return jet; }, get atc() { return atc; }, get av() { return av; }, startFlight, enterEstate, autosave, me, imagery, deeds, buyDeed, net, comms, toLonLat };
 void DEED_PRICE; void pfdCanvas;

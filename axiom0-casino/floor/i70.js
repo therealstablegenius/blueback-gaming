@@ -12,6 +12,10 @@ import { EXITS, STOPS, RIVERS, BILLBOARDS, I70_LENGTH_MI, gpsAtMile } from './i7
 import { archGeometry } from './stl-landmarks.js';
 import { renderLive, regionForMile } from './live-feeds.js';
 import { GATEWAYS, CITY_ORDER, tripDir, pendingDeparture, arriveCity } from './truth-ave-travel.js';
+import { createCopilot } from './ez-copilot.js';
+import { createJukebox, pickFor, placeForMile } from './bb-music.js';
+let jukebox = null;
+const ez = createCopilot({ name: () => { try { return JSON.parse(localStorage.getItem('bb-truth-ave-v1') || '{}').callsign || null; } catch { return null; } } });
 
 const S = 55, L = I70_LENGTH_MI * S, LIMIT = 31.29 /* 70 mph */;
 let RADAR = 35.76 /* 80 mph; 75 if a city's police radioed ahead */;
@@ -330,7 +334,7 @@ function startTrip(from, to, ride = {}) {
   if (ride.heat > 0) setTimeout(() => toast(`Police radioed the Highway Patrol from ${GATEWAYS[from].name} — radar trips at 75 today.`, 4500), 6800);
 }
 function start(mode, veh) {
-  audioInit(); st.mode = mode; st.veh = veh; const M = MODES[mode];
+  audioInit(); if (!jukebox) jukebox = createJukebox(); jukebox.warmUp(); st.musicPlace = null; st.mode = mode; st.veh = veh; const M = MODES[mode];
   if (mode !== 'trip') { RADAR = 35.76; playerColor = 0xf5b942; rideIn = null; }
   st.fled = false; st.fledAny = false;
   Object.assign(st, { phase: 'drive', dir: M.dir, s: M.startMile * S, r: LANE_OUT, lv: 0, v: 0, fuel: 100, dmg: 0, time: 0, tickets: 0, crashes: 0, stops: 0, leg: 'out', carrying: null, warm: 0, chase: null, pulled: 0 });
@@ -378,12 +382,12 @@ function driveBack() {
   $('i70-end').hidden = true; toast(`Now get ${M.carry} home: Exit ${M.back}${M.kids ? '. Kids aboard — tickets and crashes cost double.' : '.'}`, 5000);
 }
 function finish(delivered) {
-  st.phase = 'end'; const M = MODES[st.mode];
+  st.phase = 'end'; jukebox?.stop(); st.musicPlace = null; const M = MODES[st.mode];
   const warm = delivered && st.warm > 0;
   showEnd(delivered ? (warm ? `HOME — ${M.timer[0]} ✓` : 'HOME (LATE)') : 'RUN OVER', `${M.label} round trip: ${fmtT(st.time)} · ${st.tickets} ticket(s) · ${st.crashes} crash(es) · ${st.stops} stop(s).${warm ? ` ${fmtT(st.warm)} to spare.` : ''}`, false);
 }
 function showEnd(title, text, canReturn) {
-  st.phase = 'end'; $('i70-end-title').textContent = title; $('i70-end-text').textContent = text;
+  st.phase = 'end'; jukebox?.stop(); st.musicPlace = null; $('i70-end-title').textContent = title; $('i70-end-text').textContent = text;
   $('i70-back').hidden = !canReturn; $('i70-end').hidden = false;
 }
 $('i70-back')?.addEventListener('click', driveBack);
@@ -543,7 +547,17 @@ function loop(now) {
   requestAnimationFrame(loop);
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
   if (st.crashCd > 0) st.crashCd -= dt;
-  if (player && (st.phase === 'drive' || st.pulled > 0)) { step(dt); hud(); }
+  if (player && (st.phase === 'drive' || st.pulled > 0)) {
+    step(dt); hud();
+    // Ezmerelda on the highway: troopers ahead, the chase, the next town, your speed
+    const m = mileOf(st.s); let tr = null;
+    for (const t of troopers) { if (t.state !== 'parked') continue; const ahead = (t.home - st.s) * st.dir / S; if (ahead > 0 && (tr === null || ahead < tr)) tr = ahead; }
+    const ns = nextStop(); ez.show(true);
+    // music by where you are on I-70: KC side, mid-Missouri, St. Louis side
+    const place = placeForMile(m);
+    if (jukebox && !jukebox.off && place !== st.musicPlace) { st.musicPlace = place; const a = jukebox.play(pickFor(place)); if (a) ez.dj(a.name); }
+    ez.highway({ dt, mile: m, dir: st.dir, mph: MPH(st.v), trooperAheadMi: tr, chased: !!st.chase, nextStop: ns ? { town: ns.t.town.split(' (')[0], mi: Math.max(0, ns.ahead) } : null });
+  } else if (st.phase === 'menu') ez.show(false);
   else if (player && st.phase !== 'menu') hud();
   if (player) { updateWorld(); cameraFollow(dt); }
   else { const t = now / 1000, s = 2 * S + t * 18; camera.position.copy(pos(s, -24, 7)); camera.lookAt(pos(s + 60, 10, 2)); st.s = s; updateWorld(); }

@@ -1,0 +1,23 @@
+/* EZMERELDA · CO-PILOT card (ez-copilot.js) — the talking map in your car */
+#ez-nav { position: fixed; left: 50%; top: 64px; transform: translateX(-50%); z-index: 40; display: flex; gap: 10px; align-items: center; width: min(520px, 92vw);
+  background: linear-gradient(135deg, rgba(36,10,46,.92), rgba(8,11,18,.92)); border: 1px solid rgba(232,121,249,.55); border-radius: 16px; padding: 8px 10px; color: #f5f3ff;
+  font: 600 13px/1.35 system-ui, sans-serif; box-shadow: 0 10px 28px rgba(0,0,0,.45); }
+#ez-nav[hidden] { display: none; }
+#ez-nav .ezn-face { flex: 0 0 auto; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; font: 800 14px Georgia, serif; color: #1a0b20;
+  background: radial-gradient(circle at 35% 30%, #fde68a, #e879f9 55%, #7e22ce); box-shadow: 0 0 0 2px rgba(255,255,255,.25); }
+#ez-nav.talk .ezn-face { animation: ezn-pulse .9s ease-out; }
+@keyframes ezn-pulse { 0% { box-shadow: 0 0 0 0 rgba(232,121,249,.8); } 100% { box-shadow: 0 0 0 16px rgba(232,121,249,0); } }
+#ez-nav .ezn-body { flex: 1; min-width: 0; }
+#ez-nav .ezn-top { display: flex; gap: 8px; align-items: baseline; }
+#ez-nav .ezn-arrow { display: inline-block; color: #38e8ff; font-size: 18px; transition: transform .25s; }
+#ez-nav .ezn-dist { font: 800 16px ui-monospace, Menlo, monospace; color: #fff; }
+#ez-nav .ezn-to { color: #e9d5ff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#ez-nav .ezn-line { color: #f0abfc; font-weight: 500; margin-top: 2px; }
+#ez-nav .ezn-mute { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.2); color: #fff; border-radius: 8px; padding: 4px 7px; cursor: pointer; }
+@media (max-width: 640px) { #ez-nav { top: 56px; font-size: 12px; } }
+/* Ezmerelda's music pick (bb-music.js Jukebox) — a small visible player, bottom left, only while music is on */
+.bb-jukebox { position: fixed; left: 12px; bottom: 12px; z-index: 39; display: none; background: rgba(8,11,18,.88); border: 1px solid rgba(232,121,249,.5); border-radius: 10px; padding: 4px; color: #f0abfc; font: 700 10px ui-monospace, Menlo, monospace; letter-spacing: .06em; }
+.bb-jukebox.on { display: block; }
+.bb-jukebox .bbj-label { display: block; margin: 0 2px 3px; max-width: 168px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bb-jukebox .bb-jukebox-frame { display: block; width: 168px; height: 95px; border: 0; border-radius: 6px; background: #000; }
+.bb-jukebox .bbj-off { position: absolute; top: 2px; right: 4px; background: none; border: 0; color: #fff; cursor: pointer; font-size: 11px; }

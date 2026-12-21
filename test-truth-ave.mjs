@@ -231,7 +231,7 @@ test('car radio only plays real YouTube links; traffic keeps right and the rail 
  assert.equal(Rd.youtubeList('https://youtube.com/playlist?list=RDEMcmqCHy0z18MfDQPGnmOuaw&playnext=1&si=x'), 'RDEMcmqCHy0z18MfDQPGnmOuaw');
  assert.equal(Rd.youtubeList('https://evil.example/playlist?list=RDEMcmqCHy0z18MfDQPGnmOuaw'), null);
  assert.equal(Rd.youtubeId('https://youtu.be/gY9wKHUYWgU?is=6WThcuFWi2BWHw9o'), 'gY9wKHUYWgU');
- const r = new Rd.CarRadio(null); assert.equal(r.setLinks(Rd.DEFAULT_CAR_RADIO), 16); assert.equal(r.sources.length, 5);
+ const r = new Rd.CarRadio(null); assert.equal(r.setLinks(Rd.DEFAULT_CAR_RADIO), 18); // 14 songs (Amy Winehouse added) + 4 playlists assert.equal(r.sources.length, 5);
  const atlas = readFileSync('axiom0-casino/floor/truth-ave-atlas.js', 'utf8');
  assert.match(atlas, /keepClear\.push\(\{ minX: RAIL\.x0, maxX: RAIL\.x1/);
  assert.match(atlas, /© OpenStreetMap contributors/);
@@ -683,4 +683,23 @@ test('the stable: breeds with real roles, the Clydesdale team, the Mounted Patro
  assert.ok(!r.caught && r.nearest > 400, 'an Arabian gets away');
  const fs = await import('node:fs'), w = fs.readFileSync('axiom0-casino/floor/estate-world.js', 'utf8');
  assert.match(w, /STABLE\.forEach/); assert.match(fs.readFileSync('axiom0-casino/floor/estates.html', 'utf8'), /id="es-stable"/);
+});
+
+test('Ezmerelda co-pilot, music by place, horse-chase soundtrack and sounds', async () => {
+ const fs = await import('node:fs');
+ const src = fs.readFileSync('axiom0-casino/floor/ez-copilot.js', 'utf8');
+ assert.doesNotMatch(src.replace(/\/\*[\s\S]*?\*\//, ''), /KITT|Knight Rider|Michael/i, 'her own character');
+ const M = await floor('bb-music.js');
+ assert.ok(['Tech N9ne', 'Rich The Factor'].includes(M.ARTISTS[M.pickFor('kc', 0)].name) && M.ARTISTS[M.pickFor('kc', 0.99)].name === 'Rich The Factor');
+ assert.equal(M.ARTISTS[M.pickFor('stl', 0)].name, 'Nelly'); assert.equal(M.ARTISTS[M.pickFor('como')].name, 'Amy Winehouse'); assert.equal(M.ARTISTS[M.pickFor('jc')].name, 'Amy Winehouse');
+ assert.equal(M.pickFor('chase'), 'devilsRejects'); assert.ok(M.ARTISTS.devilsRejects.ids.includes('MQNRKX8GwPo'));
+ assert.deepEqual([M.placeForMile(10), M.placeForMile(126), M.placeForMile(240)], ['kc', 'como', 'stl']);
+ for (const a of Object.values(M.ARTISTS)) for (const id of a.ids) assert.match(id, /^[A-Za-z0-9_-]{11}$/);
+ const R = fs.readFileSync('axiom0-casino/floor/truth-ave-radio.js', 'utf8'); assert.ok(R.includes('TJAfLE39ZZ8') && R.includes('KUmZp8pR1uc'), 'Amy Winehouse on the car radio');
+ assert.match(fs.readFileSync('axiom0-casino/floor/truth-ave.js', 'utf8'), /ezDJ\(\);/);
+ assert.match(fs.readFileSync('axiom0-casino/floor/estates.js', 'utf8'), /chaseMusic\(\)/);
+ const build = fs.readFileSync('deploy/build-casino.mjs', 'utf8');
+ for (const f of ['ez-copilot.js', 'ez-copilot.css', 'bb-sfx.js', 'bb-music.js']) assert.ok(build.includes(`'${f}'`), f);
+ for (const f of ['bb-music.js', 'ez-copilot.js', 'bb-sfx.js']) assert.doesNotMatch(fs.readFileSync('axiom0-casino/floor/' + f, 'utf8'), /createElement\('style'\)|style="/, f + ' CSP-clean');
+ assert.ok(fs.readFileSync('axiom0-casino/floor/manual.html', 'utf8').includes('Music by place'));
 });

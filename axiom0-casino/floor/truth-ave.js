@@ -43,6 +43,8 @@ import { CITY, cityText } from './truth-ave-city.js';
 import { buildCitySet } from './stl-landmarks.js';
 import { renderLive } from './live-feeds.js';
 import { createChat, chatTyping } from './bb-chat.js';
+import { createCopilot } from './ez-copilot.js';
+import { ARTISTS, pickFor } from './bb-music.js';
 import { GATEWAYS, CITY_ORDER, tripMiles, leaveCity, takeArrival } from './truth-ave-travel.js';
 import { ESTATE } from './estates-data.js';
 
@@ -215,6 +217,24 @@ const armory = new AxiomArmorySystem(scene, camera);
 armory.reserve = (save.armory.ammo ||= {});
 let toastTimer = 0;
 function toast(text) { const el = $('event-toast'); el.textContent = text; el.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(() => { el.hidden = true; }, 4200); }
+// Ezmerelda rides with you when you drive: turn-by-turn, police warnings, your name (ez-copilot.js)
+/** Ezmerelda picks the music for this city when you get in a car (at most every 3 minutes). */
+function ezDJ() {
+  if (!radio.power || radio.mutedInCar || audio.muted) return false;
+  const now = performance.now(); if (now - (state.ezDjAt ?? -1e9) < 180000) return false;
+  const a = ARTISTS[pickFor(CITY.id)]; if (!a || !radio.playArtist(a.name, a.ids)) return false;
+  state.ezDjAt = now; ez.dj(a.name); return a.name;
+}
+const ez = createCopilot({ name: () => (typeof save !== 'undefined' && save.callsign) || null });
+function streetAt(x, z) {
+  let best = null, d0 = 30;
+  for (const r of atlas.roadSegments) {
+    if (!r.streetName) continue;
+    const vx = r.x2 - r.x1, vz = r.z2 - r.z1, L = vx * vx + vz * vz || 1, u = Math.max(0, Math.min(1, ((x - r.x1) * vx + (z - r.z1) * vz) / L));
+    const d = Math.hypot(x - (r.x1 + vx * u), z - (r.z1 + vz * u)) - (r.width || 10) / 2; if (d < d0) { d0 = d; best = r.streetName; }
+  }
+  return best;
+}
 // Player chat: Enter to talk to the runners in this city (see bb-chat.js)
 const chat = createChat({
   send: (m) => { if (!net.online) { if (m.t === 'chat' || m.t === 'ping') chat.sys('Offline solo — nobody on the grid to hear you yet.'); return; } net.send(m); },
@@ -938,7 +958,7 @@ function toggleCar() {
   }
   if (!car) { audio.caption('Get right up to a car to take it (traffic stops for you).', 2500); return; }
   if (car && !car.stolen) { car.stolen = true; if (Math.random() < 0.5) police?.crime(1, 0, car.kind === 'bike' ? 'A WITNESS REPORTED A STOLEN MOTORCYCLE' : 'A WITNESS REPORTED A STOLEN CAR'); }
-  vehicles.enter(car); document.body.classList.add('driving'); if (car.kind !== 'bike') vehFX?.attach(car); v8.start(); radio.enterCar(car.mesh); if (radio.power) radio._apply(); state.firing = false; armory.viewModel.visible = false;
+  vehicles.enter(car); document.body.classList.add('driving'); if (car.kind !== 'bike') vehFX?.attach(car); v8.start(); radio.enterCar(car.mesh); if (radio.power) radio._apply(); ezDJ(); state.firing = false; armory.viewModel.visible = false;
   audio.playTone(90, 0.5, 'sawtooth', 0.08); audio.caption('DRIVING — W/S gas & brake · A/D steer · SPACE handbrake · V to get out. Tasks are done on foot.', 4000);
 }
 function equipWeapon(id) {
@@ -1783,12 +1803,16 @@ function animate() {
       vehicles.drive(dt, { throttle: forward, steer: right, handbrake: !!keys.Space }, core.spatialIndex, (traffic ? traffic.colliders : []).concat(transit ? transit.colliders : [], extra, police ? police.colliders() : []), Math.min(howard.active ? howard.dist : Infinity, state.liveHoward ? state.liveHoward.d : Infinity));
       if (vehicles.lastImpact > 12) { hurt(Math.min(30, (vehicles.lastImpact - 12) * 2)); audio.thud(); }
       if (vehicles.lastImpact > 8 && police && police.units.some((u) => Math.hypot(u.x - driving.x, u.z - driving.z) < 5.5)) police.crime(1, 1, 'RAMMED A KCPD CRUISER');
-      vehicles.lastImpact = 0;
+      state.lastImpactShown = vehicles.lastImpact > 12 ? 1 : 0; vehicles.lastImpact = 0;
       if (vehicles.stall > 0 && !state.stallNoted) { state.stallNoted = true; audio.caption("HOWARD'S 11500K FIELD KILLED YOUR ENGINE — get out and run (V).", 3500); }
       if (vehicles.stall <= 0) state.stallNoted = false;
       core.setPosition(driving.x, driving.z);
       state.carHud = v8.update(dt, state.runTime, driving.phys, vehicles.stall > 0, audio.muted || state.paused);
-    }
+      // Ezmerelda: route to the current task, watch the police
+      ez.show(true);
+      if (state.mode !== 'howard' && waypoints[state.taskIndex]) { const w = wpPos(state.taskIndex), tk = TASKS[Math.min(state.taskIndex, 8)]; ez.route({ x: w.x, z: w.z, label: cityText(tk.zone).toLowerCase().replace(/\b([a-z])/g, (m) => m.toUpperCase()) }); }
+      ez.city({ dt, x: driving.x, z: driving.z, heading: driving.yaw, speed: Math.abs(driving.v || 0), street: streetAt, police: police ? police.units.map((u) => ({ x: u.x, z: u.z })) : [], heat: police ? police.stars : 0, howardNear: vehicles.stall > 0, crashed: (state.lastImpactShown || 0) > 0 });
+    } else ez.show(false);
     const tel = driving ? core.getHyperTelemetry() : core.step(dt, {
       forward, right,
       sprint: !!(keys.ShiftLeft || keys.ShiftRight) || touchInput.sprint,
@@ -2110,4 +2134,4 @@ boot().catch((err) => {
 });
 
 // Exposed for tests and the console.
-window.TruthAve = { city: CITY.id, arrival, hitTheHighway, currentRide, get atlas() { return atlas; }, get stl() { return stlSet; }, get skyline() { return kcSkyline; }, get storefronts() { return storefronts; }, look(y, p) { yaw = y; pitch = p; }, get police() { return police; }, wpPos, hasLineOfSight, findItem, buyTactical, openGunsmith, closeGunsmith, streetBlocked, onCrewDown, useTactical, get tactical() { return tactical; }, get combat() { return combat; }, get vehicles() { return vehicles; }, hurt, toggleCar, addAmmo, get traffic() { return traffic; }, radio, cityLook, applyLight, get composer() { return composer; }, state, howard, clip, rivals, sentinels, get transit() { return transit; }, get clipPlayer() { return clipPlayer; }, TASKS, STORE_CATALOG, armory, net, AXIOM_ARMORY_CATALOG, buyArmory, equipWeapon, throwThumper, useCloak, get core() { return core; }, atlas, scene, camera, save, completeTask, triggerEnding, startRun, resetToIntro, renderer };
+window.TruthAve = { city: CITY.id, ezDJ, arrival, hitTheHighway, currentRide, get atlas() { return atlas; }, get stl() { return stlSet; }, get skyline() { return kcSkyline; }, get storefronts() { return storefronts; }, look(y, p) { yaw = y; pitch = p; }, get police() { return police; }, wpPos, hasLineOfSight, findItem, buyTactical, openGunsmith, closeGunsmith, streetBlocked, onCrewDown, useTactical, get tactical() { return tactical; }, get combat() { return combat; }, get vehicles() { return vehicles; }, hurt, toggleCar, addAmmo, get traffic() { return traffic; }, radio, cityLook, applyLight, get composer() { return composer; }, state, howard, clip, rivals, sentinels, get transit() { return transit; }, get clipPlayer() { return clipPlayer; }, TASKS, STORE_CATALOG, armory, net, AXIOM_ARMORY_CATALOG, buyArmory, equipWeapon, throwThumper, useCloak, get core() { return core; }, atlas, scene, camera, save, completeTask, triggerEnding, startRun, resetToIntro, renderer };

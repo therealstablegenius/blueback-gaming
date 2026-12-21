@@ -1,0 +1,98 @@
+/**
+ * BLUEBACK MUSIC — what's playing depends on where you are.
+ * Ezmerelda picks the artist for the place (Kansas City → Tech N9ne or Rich The Factor, St. Louis →
+ * Nelly or Zeus Rebel Waters, Columbia / Jefferson City → Amy Winehouse) and, on a horseback chase,
+ * the Devil's Rejects soundtrack. Songs are official YouTube uploads played in a youtube-nocookie player.
+ * Every id here was set by Howard or checked against an official source; nothing is guessed.
+ */
+const YT = 'https://www.youtube-nocookie.com';
+
+export const ARTISTS = Object.freeze({
+  techN9ne: { name: 'Tech N9ne', ids: ['UL0kGnOzd_4', 'WAyQE1unp7E', '79Gqv7FQVaE'], list: 'PLeKoILF7azzDxEoY_P33Q9MkdFUZtq1XZ' },
+  rich: { name: 'Rich The Factor', ids: ['9leLs9ZzsrA', 'xIGX62qrXFk', 'lVdqOmo5jPg'], list: 'PLuJocgg9WiJHRsqlQtB3xNmL6bc-ZopFg' },
+  fatTone: { name: 'Fat Tone', ids: ['gY9wKHUYWgU', '2VCStoUxBQQ', 'Hh89lPLugOk', 'qSOZeONkTw0'] },
+  popper: { name: 'The Popper', ids: ['U24Nqbh86jo', 'EfGOJcLFbyk'] },
+  nelly: { name: 'Nelly', ids: ['Y5qKNlcUwKs', 'GeZZr_p6vB8', 'RtSDWq6HsJE', 'mNaMR8AyeWc', 'BfzsMQGqrt0', 'HNGaa5Opfmc', '70o_F6Yo7ck'] },
+  zeus: { name: 'Zeus Rebel Waters', ids: ['NxNiGfPbCeg', 'd9r788ZZ678'] },
+  // Amy Winehouse — Back To Black, Rehab (official videos)
+  amy: { name: 'Amy Winehouse', ids: ['TJAfLE39ZZ8', 'KUmZp8pR1uc'] },
+  // The Devil's Rejects (2005) soundtrack — Lynyrd Skynyrd, Free Bird (official video). Plays on horseback chases.
+  devilsRejects: { name: 'The Devil\u2019s Rejects soundtrack', ids: ['MQNRKX8GwPo'] },
+});
+
+/** Who Ezmerelda puts on, by place. */
+export const PLACE_PICKS = Object.freeze({
+  kc: ['techN9ne', 'rich'], stl: ['nelly', 'zeus'], como: ['amy'], jc: ['amy'], sky: ['amy'], chase: ['devilsRejects'],
+});
+
+/** I-70 by mile marker: the KC side, the middle of the state, the St. Louis side. */
+export function placeForMile(mile) { return mile < 60 ? 'kc' : mile > 200 ? 'stl' : 'como'; }
+
+/** Pick an artist key for a place (rnd in [0,1) for tests). */
+export function pickFor(place, rnd = Math.random()) {
+  const a = PLACE_PICKS[place] || PLACE_PICKS.kc;
+  return a[Math.min(a.length - 1, Math.floor(rnd * a.length))];
+}
+
+/**
+ * A small player for pages without the car radio (Estates, I-70). Create it inside a click, so the
+ * browser lets it make sound later. If YouTube refuses to play, it says so — it never pretends.
+ */
+/** A Jukebox with its own little card (label + player + ✕). Needs ez-copilot.css on the page. */
+export function createJukebox() {
+  const box = document.createElement('div'); box.className = 'bb-jukebox'; box.dataset.real = '';
+  const label = document.createElement('span'); label.className = 'bbj-label';
+  const off = document.createElement('button'); off.type = 'button'; off.className = 'bbj-off'; off.title = 'Stop the music'; off.textContent = '✕';
+  box.append(label, off); document.body.append(box);
+  const jb = new Jukebox(box, { onState: (j) => { box.classList.toggle('on', !!j.artist); label.textContent = j.artist ? `♪ EZ PICK · ${j.label}` : ''; } });
+  off.addEventListener('click', () => { jb.stop(); jb.off = true; });
+  return jb;
+}
+
+export class Jukebox {
+  constructor(host, { onState } = {}) {
+    this.host = host; this.frame = null; this.ready = false; this.queue = []; this.artist = null; this.playing = false; this.blocked = false; this.onState = onState;
+    this.onMsg = (e) => {
+      if (e.origin !== YT || !this.frame || e.source !== this.frame.contentWindow) return;
+      let d; try { d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch { return; }
+      if (d.event === 'onReady' || d.event === 'initialDelivery') { this.ready = true; for (const [f, a] of this.queue.splice(0)) this.cmd(f, a); }
+      if (d.event === 'onError') { this.blocked = true; this.playing = false; this.onState?.(this); }
+      if (d.event === 'onStateChange' || (d.event === 'infoDelivery' && d.info && typeof d.info.playerState === 'number')) {
+        const s = d.event === 'onStateChange' ? d.info : d.info.playerState; const was = this.playing; this.playing = s === 1; if (this.playing) this.blocked = false; if (was !== this.playing) this.onState?.(this);
+      }
+    };
+    if (typeof window !== 'undefined') window.addEventListener('message', this.onMsg);
+  }
+  /** Make the player (call from a click / key press). */
+  warmUp() {
+    if (this.frame || !this.host || typeof document === 'undefined') return;
+    const f = document.createElement('iframe'); f.title = 'Music'; f.allow = 'autoplay; encrypted-media'; f.className = 'bb-jukebox-frame';
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    f.src = `${YT}/embed/${ARTISTS.amy.ids[0]}?autoplay=0&mute=1&playsinline=1&enablejsapi=1&controls=1&rel=0&origin=${encodeURIComponent(location.origin)}`;
+    f.addEventListener('load', () => {
+      clearInterval(this.hello);
+      const hi = () => f.contentWindow?.postMessage(JSON.stringify({ event: 'listening', id: 'bb-jukebox', channel: 'widget' }), YT);
+      hi(); this.hello = setInterval(() => { if (this.ready) clearInterval(this.hello); else hi(); }, 250);
+    });
+    this.host.append(f); this.frame = f;
+  }
+  cmd(func, args = []) {
+    if (!this.frame) return;
+    if (!this.ready) { this.queue.push([func, args]); return; }
+    this.frame.contentWindow?.postMessage(JSON.stringify({ event: 'command', func, args, id: 'bb-jukebox', channel: 'widget' }), YT);
+  }
+  /** Play an artist (key of ARTISTS). Returns the artist, or null. */
+  play(key, volume = 55) {
+    const a = ARTISTS[key]; if (!a) return null;
+    if (!this.frame) this.warmUp();
+    if (this.artist === key && this.playing) return a;
+    this.artist = key;
+    this.cmd('loadPlaylist', [a.ids, Math.floor(Math.random() * a.ids.length)]); this.cmd('setLoop', [true]);
+    this.cmd('unMute'); this.cmd('setVolume', [volume]); this.cmd('playVideo');
+    this.onState?.(this);
+    return a;
+  }
+  volume(v) { this.cmd('setVolume', [Math.max(0, Math.min(100, Math.round(v)))]); }
+  stop() { this.artist = null; this.cmd('pauseVideo'); this.playing = false; this.onState?.(this); }
+  get label() { const a = this.artist && ARTISTS[this.artist]; return a ? (this.blocked ? `${a.name} — YouTube won't play here` : a.name) : ''; }
+}

@@ -15,6 +15,8 @@ export const DEFAULT_CAR_RADIO = [
   'https://www.youtube.com/watch?v=U24Nqbh86jo', 'https://www.youtube.com/watch?v=EfGOJcLFbyk',
   // Rich The Factor
   'https://www.youtube.com/watch?v=9leLs9ZzsrA', 'https://www.youtube.com/watch?v=xIGX62qrXFk', 'https://www.youtube.com/watch?v=lVdqOmo5jPg',
+  // Amy Winehouse (added by Howard, Dec 2026) — Back To Black, Rehab
+  'https://www.youtube.com/watch?v=TJAfLE39ZZ8', 'https://www.youtube.com/watch?v=KUmZp8pR1uc',
   // Playlists / Mixes: Tech N9ne 5816 Forest, Rich The Factor, and the two artist Mixes
   'https://www.youtube.com/playlist?list=PLeKoILF7azzDxEoY_P33Q9MkdFUZtq1XZ',
   'https://m.youtube.com/playlist?list=PLuJocgg9WiJHRsqlQtB3xNmL6bc-ZopFg',
@@ -234,13 +236,22 @@ export class CarRadio {
     for (let b = 0; b < 14; b++) { const a = hu.on ? 0.25 + 0.75 * Math.abs(Math.sin(t * (7 + b * 1.3) + b)) : 0.08; x.fillStyle = b > 10 ? '#ff2a00' : '#00d8ff'; x.fillRect(w - 220 + b * 14, 145 - 95 * a, 9, 95 * a); }
     this.oledTex.needsUpdate = true;
   }
-  exitCar() { this.incar = false; this.forcedLocal = null; if (this.oled && this.oled.parent) this.oled.parent.remove(this.oled); this.deck.stop(); if (this.frame) { this.cmd('pauseVideo'); this.vol = 0; } this.near = false; }
+  exitCar() { this.incar = false; this.artist = null; this.forcedLocal = null; if (this.oled && this.oled.parent) this.oled.parent.remove(this.oled); this.deck.stop(); if (this.frame) { this.cmd('pauseVideo'); this.vol = 0; } this.near = false; }
+  /** Ezmerelda's pick: play one artist's songs in the cabin (her choice for where you are). */
+  playArtist(name, ids) {
+    if (!ids || !ids.length) return false;
+    if (!this.frame) this.warmUp(); if (!this.frame) return false;
+    this.power = true; this.artist = name; this.forcedLocal = null; this.fellBack = false; this.deck.stop(); this.title = '';
+    this.cmd('loadPlaylist', [ids, Math.floor(Math.random() * ids.length)]); this.cmd('setLoop', [true]); this.cmd('unMute'); this.cmd('playVideo'); this.nearFor = 0;
+    return true;
+  }
   tune(delta) {
+    this.artist = null;
     const list = this.stations(); if (!list.length) return;
     this.station = ((this.station || 0) + delta + list.length) % list.length; this.power = true; this.title = '';
     this._static(); this._apply();
   }
-  togglePower() { this.power = !this.power; if (this.power) { this._static(); this._apply(); } else { this.deck.stop(); this.cmd('pauseVideo'); } }
+  togglePower() { this.power = !this.power; this.artist = null; if (this.power) { this._static(); this._apply(); } else { this.deck.stop(); this.cmd('pauseVideo'); } }
   _apply() {
     const st = this.stations()[this.station]; if (!st) return;
     this.deck.stop();
@@ -269,7 +280,7 @@ export class CarRadio {
     const st = this.stations()[this.station || 0]; if (!st) return null;
     const local = this.forcedLocal || (st.kind === 'yt' && this.fellBack);
     const now = !this.power ? 'RADIO OFF — [R] POWER' : local ? (this.forcedLocal === 'files' && !this.deck.hasFiles ? 'NO FILES — LOAD MP3s IN THE PAUSE MENU' : (this.deck.nowPlaying || 'KC BEAT')) : (this.ytState === 1 ? (this.title || 'NOW PLAYING') : this.fellBack ? 'YOUTUBE BLOCKED — KC BEAT' : 'TUNING…');
-    return { freq: st.freq, name: st.name, now: now.toUpperCase(), on: !!this.power };
+    return { freq: st.freq, name: this.artist && !local ? `EZ PICK · ${this.artist}`.toUpperCase() : st.name, now: now.toUpperCase(), on: !!this.power };
   }
   /** Card visible while music plays, or while a tap is needed. */
   get visible() { return !!this.frame && !this.local && this.on && (this.near || this.blocked) && (this.vol > 4 || this.blocked); }
