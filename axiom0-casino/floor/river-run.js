@@ -15,6 +15,8 @@ import bargePlate from './river-plate-barge.js';
 import confluence from './river-plate-confluence.js';
 import patrolNight from './river-plate-patrol.js';
 import captain from './river-plate-captain.js';
+import partyPlate from './river-plate-party.js';
+import peacePlate from './river-plate-peace.js';
 
 const $ = (id) => document.getElementById(id);
 const CITIES = [
@@ -40,8 +42,10 @@ const S = {
 };
 const traffic = [];
 (function spawn() {
-  for (let s = 2600; s < L - 800; s += 1500 + Math.random() * 900) traffic.push({ kind: 'barge', s, lat: 0.34, len: 300, speed: -2.6 });
-  for (let i = 0; i < 14; i++) traffic.push({ kind: 'pleasure', s: 1200 + Math.random() * (L - 2400), lat: (Math.random() - 0.5) * 1.1, len: 26, speed: 9 + Math.random() * 5, ph: Math.random() * 9 });
+  for (let s = 2400; s < L - 800; s += 950 + Math.random() * 550) traffic.push({ kind: 'barge', s, lat: 0.34, len: 300, speed: -2.6 });
+  for (let i = 0; i < 26; i++) traffic.push({ kind: 'pleasure', s: 1200 + Math.random() * (L - 2400), lat: (Math.random() - 0.5) * 1.1, len: 26, speed: 9 + Math.random() * 5, ph: Math.random() * 9 });
+  for (let i = 0; i < 10; i++) traffic.push({ kind: 'party', s: 1800 + Math.random() * (L - 3600), lat: (Math.random() - 0.5) * 0.9, len: 30, speed: 6 + Math.random() * 3, ph: Math.random() * 9, cheered: false });
+  for (let i = 0; i < 12; i++) traffic.push({ kind: 'peace', s: 1500 + Math.random() * (L - 3000), lat: (i % 2 ? 1 : -1) * (1.18 + Math.random() * 0.3), len: 34, speed: 0, ph: i, blessed: false, hit: false });
   traffic.push({ kind: 'patrol', s: L * 0.45, lat: -0.3, len: 34, speed: -3.4 });
 })();
 
@@ -123,7 +127,7 @@ function renderScene() {
     vesselEl.style.left = x + '%'; vesselEl.style.bottom = (17 + p * 20) + '%';
     vesselEl.style.transform = 'translateX(-50%) scale(' + sc + ')';
     vesselEl.className = 'vessel ' + best.kind;
-    vesselKind.textContent = best.kind === 'barge' ? 'TOW — ' + Math.max(0, (bestDs / MI).toFixed(1)) + ' mi' : best.kind === 'patrol' ? 'HOWARD' : '';
+    vesselKind.textContent = best.kind === 'barge' ? 'TOW — ' + Math.max(0, (bestDs / MI).toFixed(1)) + ' mi' : best.kind === 'patrol' ? 'HOWARD' : best.kind === 'party' ? '🎉 PARTY BOAT' : best.kind === 'peace' ? '☮ RAFT-UP — PEACE' : '';
     vesselEl.style.opacity = S.fog > 0.5 && bestDs > 700 ? '0.25' : '1';
   } else vesselEl.classList.add('hidden');
   let peer = null, peerDs = 1e9;
@@ -143,7 +147,7 @@ function renderScene() {
   g.stroke(); g.lineWidth = 1;
   g.fillStyle = '#ffd970'; g.font = '8px system-ui';
   for (let i = 0; i < CITIES.length; i++) { const s = (365 - CITIES[i].mile) * MI, x = 14 + (s / L) * (gw - 28) + cx(s) * 0.028, y = 12 + (s / L) * (gh - 24); g.fillRect(x - 2, y - 2, 4, 4); g.fillText(CITIES[i].city.split(' ')[0], x + 4, y + 3); }
-  for (const t of traffic) { const x = 14 + (t.s / L) * (gw - 28) + cx(t.s) * 0.028, y = 12 + (t.s / L) * (gh - 24); g.fillStyle = t.kind === 'patrol' ? '#ff5a3c' : t.kind === 'barge' ? '#c9c2b4' : '#9fd4e8'; g.fillRect(x - 1.5, y - 1.5, 3, 3); }
+  for (const t of traffic) { const x = 14 + (t.s / L) * (gw - 28) + cx(t.s) * 0.028, y = 12 + (t.s / L) * (gh - 24); g.fillStyle = t.kind === 'patrol' ? '#ff5a3c' : t.kind === 'barge' ? '#c9c2b4' : t.kind === 'party' ? '#ff9dc4' : t.kind === 'peace' ? '#b8ffc9' : '#9fd4e8'; g.fillRect(x - 1.5, y - 1.5, 3, 3); }
   for (const p of MP.peers.values()) { const x = 14 + (p.s / L) * (gw - 28) + cx(p.s) * 0.028, y = 12 + (p.s / L) * (gh - 24); g.fillStyle = '#d4af37'; g.beginPath(); g.arc(x, y, 2.6, 0, 7); g.fill(); }
   const px = 14 + (S.s / L) * (gw - 28) + cx(S.s) * 0.028, py = 12 + (S.s / L) * (gh - 24);
   g.fillStyle = '#fff'; g.beginPath(); g.arc(px, py, 3.2, 0, 7); g.fill(); g.strokeStyle = '#d4af37'; g.beginPath(); g.arc(px, py, 5.5, 0, 7); g.stroke();
@@ -203,14 +207,22 @@ function tick(now) {
     if (!S.ground && depth < 3.5 && S.throttle > 0.05) { S.ground = true; S.damage = Math.min(100, S.damage + 9); S.throttle = 0; say('⚠ AGROUND — ' + depth.toFixed(1) + ' ft under a 3.5 ft draft. Prop\'s in the mud.'); showRefloat(250, 'prop strike'); }
     if (S.damage >= 100) return endGame(false, 'She\'s breaking up on the shoals. The river keeps what it catches.');
     S.nearBarge = 0;
+    S.nearParty = 0; S.nearPeace = 0;
     for (const t of traffic) {
-      t.s += t.speed * dt * (t.kind === 'pleasure' ? 2.1 : 1);
+      t.s += t.speed * dt * ((t.kind === 'pleasure' || t.kind === 'party') ? 2.1 : 1);
       if (t.kind === 'pleasure') t.lat += Math.sin(now / 900 + t.ph) * dt * 0.25;
+      if (t.kind === 'party') t.lat += Math.sin(now / 700 + t.ph) * dt * 0.4;
       if (t.s < -400) t.s = L + 400; if (t.s > L + 400) t.s = -400;
       const ds = t.s - S.s;
       if (Math.abs(ds) < 900 && t.kind === 'barge') S.nearBarge = 1;
+      if (Math.abs(ds) < 700 && t.kind === 'party') S.nearParty = 1;
+      if (Math.abs(ds) < 700 && t.kind === 'peace') S.nearPeace = 1;
+      // The fun: slide past a party boat close (no touch) and they cheer you on
+      if (t.kind === 'party' && !t.cheered && Math.abs(ds) < 55 && Math.abs(t.lat - S.lat) > 0.3 && Math.abs(t.lat - S.lat) < 0.85) { t.cheered = true; say(['🎉 The party boat erupts — cups up, music up: "SEND IT, CAPTAIN!"', '🎉 A girl on the party boat blows you a kiss and the whole boat cheers your line.', '🎉 Party boat horn salute — they are dancing as you slide past.'][Math.floor(Math.random() * 3)]); }
+      if (t.kind === 'peace' && !t.blessed && Math.abs(ds) < 55 && sog() < 13) { t.blessed = true; say('☮ Peace on the river — the raft-up waves you through, slow and easy.'); }
       if (!S.ground && Math.abs(ds) < (t.kind === 'barge' ? 150 : 16) && Math.abs(t.lat - S.lat) < (t.kind === 'barge' ? 0.55 : 0.26)) {
-        if (t.kind !== 'patrol') { S.damage = Math.min(100, S.damage + (t.kind === 'barge' ? 26 : 12)); S.lat += (S.lat < t.lat ? -0.55 : 0.55); S.throttle *= 0.3; charge(t.kind === 'barge' ? 400 : 150, t.kind === 'barge' ? 'You kissed a barge. The barge didn\'t notice; your hull did.' : 'Pleasure-boat crunch at the bend.'); if (S.damage >= 100) return endGame(false, 'The last crunch opened her up. Down she goes, gently, in the mud.'); }
+        if (t.kind === 'peace') { if (!t.hit) { t.hit = true; S.damage = Math.min(100, S.damage + 8); S.lat += (S.lat < t.lat ? -0.5 : 0.5); S.throttle *= 0.3; charge(100, 'You bumped the raft-up. Peace disturbed — and they have photos.'); } }
+        else if (t.kind !== 'patrol') { S.damage = Math.min(100, S.damage + (t.kind === 'barge' ? 26 : 12)); S.lat += (S.lat < t.lat ? -0.55 : 0.55); S.throttle *= 0.3; charge(t.kind === 'barge' ? 400 : 150, t.kind === 'barge' ? 'You kissed a barge. The barge didn\'t notice; your hull did.' : t.kind === 'party' ? 'You crashed the party — literally. The DJ felt that one.' : 'Pleasure-boat crunch at the bend.'); if (S.damage >= 100) return endGame(false, 'The last crunch opened her up. Down she goes, gently, in the mud.'); }
       }
       if (t.kind === 'patrol' && Math.abs(ds) < 260 && sog() > 30 && !S.patrolCD) { S.patrolCD = 20; howardStop(300, 'Full send in Howard\'s reach — 30+ knots with the patrol in sight.'); }
     }
@@ -232,7 +244,7 @@ function tick(now) {
     const ca = cityAhead();
     $('nextCity').textContent = 'Next: ' + CITIES[ca].city + ' · ' + Math.max(0, (365 - CITIES[ca].mile) - S.s / MI).toFixed(0) + ' mi' + (S.cargo ? ' · 📦' : '') + ' · Day ' + S.day + ' ' + String(Math.floor(S.hour)).padStart(2, '0') + ':00';
     plateT += dt;
-    if (plateT > 0.6) { plateT = 0; const night = S.hour < 6 || S.hour > 19.5; plate(S.nearBarge ? bargePlate : night ? patrolNight : S.s < L * 0.05 ? launch : S.s > L * 0.86 ? confluence : S.s < L * 0.12 ? marina : helm); }
+    if (plateT > 0.6) { plateT = 0; const night = S.hour < 6 || S.hour > 19.5; plate(S.nearParty ? partyPlate : S.nearPeace ? peacePlate : S.nearBarge ? bargePlate : night ? patrolNight : S.s < L * 0.05 ? launch : S.s > L * 0.86 ? confluence : S.s < L * 0.12 ? marina : helm); }
   }
   renderScene();
 }

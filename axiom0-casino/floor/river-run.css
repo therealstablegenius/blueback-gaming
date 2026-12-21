@@ -52,3 +52,8 @@
 .capname{display:block;margin:12px 0 4px;font-size:13px;color:#9fc3d8}
 .capname input{display:block;width:100%;margin-top:4px;padding:11px;border-radius:10px;border:1px solid rgba(212,175,55,.5);background:#082a40;color:#fff;font-size:16px}
 @media (max-width:640px){#crew{top:calc(118px + env(safe-area-inset-top));max-width:60vw}#hailBtn{bottom:calc(178px + env(safe-area-inset-bottom))}}
+
+#vessel.party #vesselBody{background:linear-gradient(90deg,#ff9dc4,#ffb35c,#f5d58a);height:36px}
+#vessel.party #vesselBody::after{background:#fff}
+#vessel.peace #vesselBody{background:#eef2e6;height:30px}
+#vessel.peace #vesselBody::after{background:#b8ffc9}
