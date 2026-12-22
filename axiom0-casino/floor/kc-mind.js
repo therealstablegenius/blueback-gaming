@@ -99,6 +99,8 @@ export class CitizenWorld {
     return ev;
   }
   eventsOf(id) { return this.events[id] || []; }
+  /** Remove every camera memory from this world. */
+  forgetCamera() { for (const [k, list] of Object.entries(this.events)) { this.events[k] = list.filter((e) => e.kind !== 'camera'); if (!this.events[k].length) delete this.events[k]; } this.save(); }
   knows(id, ev) { return ev.who.includes(id); }
 
   // ——— selling and moving ———

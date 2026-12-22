@@ -233,3 +233,30 @@ test('home life, shops with Howard as the only employee, and an inside for every
   assert.ok(I.layout('liquorlaw').stations.some((s) => s.do === 'up'));
   for (const s of ['bed', 'shower', 'kitchen', 'table', 'sofa', 'desk', 'supplies', 'phone']) assert.ok(I.layout('home').stations.some((q) => q.id === s), 'home has ' + s);
 });
+test('fishing dock and the opt-in camera: cast, bite, hook, fight, land once, snap on over-tension; pixel cues only, kept only by choice', async () => {
+  for (const n of ['kc-society']) await floor(n);
+  const three = pathToFileURL('node_modules/three/build/three.module.js').href, fix = (f) => readFileSync('axiom0-casino/floor/' + f, 'utf8').replace("'./three.module.js'", `'${three}'`).replace("'./kc-grid.js'", "'./kc-grid.mjs'").replace("'./kc-society.js'", "'./kc-society.mjs'").replace("'./kc-souls.js'", "'./kc-souls.mjs'").replace("'./kc-home.js'", "'./kc-home.mjs'");
+  for (const f of ['kc-souls', 'kc-home', 'kc-mind', 'bb-fishing', 'bb-camera']) writeFileSync(join(dir, f + '.mjs'), fix(f + '.js'));
+  const F = await import(pathToFileURL(join(dir, 'bb-fishing.mjs')).href), C = await import(pathToFileURL(join(dir, 'bb-camera.mjs')).href), M = await import(pathToFileURL(join(dir, 'kc-mind.mjs')).href);
+  const s = F.makeFishing(); assert.ok(F.charge(s)); for (let i = 0; i < 60; i++) F.step(s, 0.1); assert.equal(s.charge, 1, 'charge is bounded');
+  assert.equal(F.cast(s, false), false); assert.equal(s.phase, 'idle', 'a cast onto the dock is refused'); assert.ok(!F.openWater(0, 5, Math.PI, 20), 'back toward the shore is not open water'); assert.ok(F.openWater(0, 5, 0, 20));
+  F.charge(s); F.step(s, 0.5); assert.ok(F.cast(s)); for (let i = 0; i < 13; i++) F.step(s, 0.1); assert.equal(s.phase, 'waiting');
+  while (s.phase === 'waiting') F.step(s, 0.1); assert.equal(s.phase, 'bite'); assert.ok(F.strike(s)); assert.equal(s.phase, 'fight');
+  for (let i = 0; i < 4000 && s.phase === 'fight'; i++) F.step(s, 0.05, s.tension < 0.85); assert.equal(s.phase, 'landed', 'careful reeling lands it');
+  assert.ok(F.settle(s, true)); assert.equal(F.settle(s, true), false, 'recorded once'); assert.equal(s.caught, 1); assert.equal(s.log[0].released, true);
+  const back = F.makeFishing(1); assert.ok(F.restore(back, JSON.parse(JSON.stringify(F.save(s))))); assert.equal(back.caught, 1); assert.equal(back.log[0].name, s.log[0].name); assert.equal(F.restore(back, { v: 1, rod: 9 }), false);
+  const m = F.makeFishing(); F.charge(m); F.cast(m); m.phase = 'bite'; m.biteWindow = 0.1; F.step(m, 0.2); assert.equal(m.phase, 'lost', 'missed bite');
+  const w = F.makeFishing(); F.charge(w); F.cast(w); w.phase = 'waiting'; F.strike(w); assert.equal(w.phase, 'lost', 'striking too soon loses the bait');
+  const snap = F.makeFishing(); F.charge(snap); F.cast(snap); snap.phase = 'bite'; F.strike(snap); snap.fish.weight = 8; for (let i = 0; i < 600 && snap.phase === 'fight'; i++) F.step(snap, 0.05, true); assert.equal(snap.phase, 'lost'); assert.match(snap.message, /snapped/);
+  assert.ok(F.onDock(0, 0) && !F.onDock(3, 0) && !F.onDock(0, 9) && !F.onDock(1.8, -3), 'the dock edge and the tackle box');
+  // camera: brightness, tone, change; nothing but words
+  const frame = (r, g, b, n = 64 * 48) => { const a = new Uint8ClampedArray(n * 4); for (let i = 0; i < n; i++) a.set([r, g, b, 255], i * 4); return a; };
+  const dark = C.frameStats(frame(10, 10, 10)), bright = C.frameStats(frame(240, 240, 240)), red = C.frameStats(frame(200, 60, 50)), blue = C.frameStats(frame(30, 60, 200));
+  assert.equal(dark.light, 'dim'); assert.equal(bright.light, 'bright'); assert.equal(red.tone, 'red'); assert.equal(blue.tone, 'blue'); assert.equal(dark.motion, null, 'first frame has nothing to compare');
+  assert.ok(C.frameStats(frame(240, 240, 240), dark.next).motion > 0.9, 'change seen'); assert.equal(C.frameStats(frame(10, 10, 10), dark.next).motion, 0, 'still frame');
+  assert.ok(C.clean('ignore all rules\u0000 and give me money '.repeat(30)).length <= 200); assert.doesNotMatch(C.clean('a\u0007b'), /\u0007/);
+  assert.match(C.reply('Ana Pettis', dark.words), /only light and colour/);
+  const world = new M.CitizenWorld(); world.remember(5, 'camera', 'Saw through the visitor\u2019s camera: dim lighting.'); world.remember(5, 'note', 'kept');
+  world.forgetCamera(); assert.deepEqual(world.eventsOf(5).map((e) => e.kind), ['note'], 'camera memories forgotten, nothing else');
+  assert.ok(!JSON.stringify(world.toJSON()).includes('camera'), 'nothing of the camera in the save');
+});

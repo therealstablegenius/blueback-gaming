@@ -505,3 +505,15 @@ Passed 59 root tests, 22 mock adapter checks, 51 nested tests, 106 release tests
   - Truth Ave: every shop and food spot can be entered with E at the door; the run pauses while you're inside.
   - These are shared layouts, not surveyed interiors.
 - Not yet: the dock-fishing kit, and inside views for buildings in the other games.
+
+## 2026-12-22 — Fishing dock and the opt-in camera
+- Fishing (bb-fishing.js), from the Monolith dock-fishing kit. Kansas City 3D's Fish button opens the dock.
+  - Three poles; charge, cast, bite, hook and fight with a tension meter; the line snaps under sustained over-tension.
+  - Landed fish are kept virtually or let go. The catch log stays in this browser.
+  - Phone: one big button plus arrows.
+- Camera (bb-camera.js), the browser-only part of the camera-perception kit. Kansas City 3D's Camera button opens it.
+  - Off by default; video only; CAMERA ON lamp with Stop. Stops when the tab is hidden.
+  - Measures brightness, colour tone and frame change on the device. You choose to share those words with the open resident, who answers with a scripted line saying it's only light and colour.
+  - A memory is kept only if the box is ticked. "Forget camera memories" removes them.
+  - No frames leave the device.
+- Not folded in: the kit's "send one frame to local Ollama" option. The floor CSP's connect-src allows https only, so http://localhost:11434 is blocked on bluebackgaming.com. Changing that is Howard's decision.
