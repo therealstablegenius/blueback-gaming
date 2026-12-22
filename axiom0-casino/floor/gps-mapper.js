@@ -23,12 +23,15 @@ export class GPSMapper {
     return { meters: WGS84.A * c, bearing: ((Math.atan2(y, x) * WGS84.RAD2DEG) + 360) % 360 };
   }
 }
-/** Dead-reckoning tracker for a live device fix (navigator.geolocation). Used only by the optional "LIVE" readout. */
-export class LiveGPS {
-  constructor(mapper = new GPSMapper()) { this.mapper = mapper; this.fix = null; this.id = null; this.status = 'off'; }
-  start() {
-    if (!('geolocation' in navigator)) { this.status = 'unavailable'; return false; }
-    this.status = 'waiting'; this.id = navigator.geolocation.watchPosition((p) => { const c = p.coords; this.fix = { lat: c.latitude, lon: c.longitude, speed: c.speed, heading: c.heading, acc: c.accuracy, t: p.timestamp }; this.status = 'locked'; }, (e) => { this.status = 'denied: ' + e.message; }, { enableHighAccuracy: true, maximumAge: 0, timeout: 8000 }); return true;
-  }
-  stop() { if (this.id != null) navigator.geolocation.clearWatch(this.id); this.id = null; this.status = 'off'; }
+/** Endpoint interpolation is schematic, not a road-position fix or vehicle heading. */
+export function approximateLegReadout(m, distance, unit = 'mi') {
+  if (!m.from || !m.to || !(m.length > 0)) return '';
+  const f = Math.max(0, Math.min(1, distance / m.length));
+  if (f >= 1) return m.city + ' · arriving (schematic route)';
+  const [a, b] = [m.from, m.to];
+  const lat = a[0] + (b[0] - a[0]) * f, lon = a[1] + (b[1] - a[1]) * f;
+  const { bearing } = GPSMapper.downrangeAndBearing(lat, lon, b[0], b[1]);
+  const left = Math.round(m.roadKm * (1 - f) * (unit === 'km' ? 1 : 0.621371));
+  const compass = ['N','NE','E','SE','S','SW','W','NW'][Math.round(bearing / 45) % 8];
+  return m.city + ' · ~' + left + ' ' + unit + ' · destination bearing ~' + String(Math.round(bearing) % 360).padStart(3,'0') + '° ' + compass;
 }

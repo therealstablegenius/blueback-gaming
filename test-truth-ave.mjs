@@ -20,6 +20,7 @@ await floor('bullet-trivia-bank.js');
 const C = await floor('truth-ave-core.js');
 await floor('gnc-apn-guidance.js'); await floor('bb-music.js'); // the city profiles import the overseas mix
 const CITYMOD = await floor('truth-ave-city.js');
+await floor('local-city-streets.js');
 await floor('truth-ave-humans.js'); await floor('truth-ave-arsenal.js'); await floor('truth-ave-musclecar.js'); await floor('truth-ave-carphysics.js'); // modules other floor modules import
 
 test('Q64.64 fixed point round-trips positive and negative metres', () => {
@@ -1669,7 +1670,7 @@ test('London local streets share geometry with telemetry and block generation, w
  atlas.roadSegments.push({streetName:'WHITEHALL',x1:crossing.x+1,z1:crossing.z-30,x2:crossing.x+1,z2:crossing.z+30,width:14,arterial:true});
  atlas._buildLondonStreets();
  assert.equal(atlas.getPlayerLocationTelemetry(crossing.x,crossing.z).street,'WHITEHALL PLACE');
- assert.equal(atlas.londonStreetCount,277);
+ assert.ok(atlas.londonStreetCount > 277);
  for (const [lat,lon,name] of [[51.5085981,-.1262276,'DUNCANNON STREET'],[51.505154,-.1247072,'WHITEHALL COURT'],[51.5058521,-.1258807,'WHITEHALL PLACE']]) {
   const {x,z}=atlas.latLonToMeters(lat,lon);
   assert.equal(atlas.getPlayerLocationTelemetry(x,z).street,name);
@@ -1692,7 +1693,7 @@ test('London local streets share geometry with telemetry and block generation, w
  assert.equal(atlas.getPlayerLocationTelemetry(9000,9000).cross,'');
  // Each source way ID must be unique and each street must generate its pavement.
  const local=atlas.roadSegments.filter(r=>r.localOSM);
- assert.equal(new Set(local.map(r=>r.streetName)).size,45);
+ assert.ok(new Set(local.map(r=>r.streetName)).size>=115);
  assert.ok(local.every(r=>!r.arterial));
  for (const r of local) {
    const x=(r.x1+r.x2)/2,z=(r.z1+r.z2)/2;
@@ -1705,7 +1706,7 @@ test('London local streets share geometry with telemetry and block generation, w
  try {
   globalThis.fetch=async()=>({ok:true,json:async()=>({elements})});
   await assert.rejects(atlas._streamLiveOpenStreetMapData(), /too few buildings/);
-  assert.deepEqual(emitted.slice(277), ['Local control']);
+  assert.deepEqual(emitted.slice(atlas.londonStreetCount), ['Local control']);
  } finally { globalThis.fetch=saved; }
 });
 
@@ -1716,6 +1717,9 @@ test('street atlas inventory separates identities from source evidence and retai
  const keys = rows.map(row=>row.split(',')[0]);
  assert.equal(new Set(keys).size,keys.length,'no duplicated street identity');
  assert.ok(keys.length>=1453,'retain the v4 milestone evidence');
+ const counted=rows.filter(row=>!row.includes('Identity hold: coincident source geometry'));
+ assert.ok(counted.length>=1451,'exclude disputed coincident names without losing identified streets');
+ for(const key of ['stl-adell_pl','jc-w_allison_rd']) assert.ok(rows.some(row=>row.startsWith(key+',')&&row.includes('Identity hold: coincident source geometry')));
  const v4=rows.filter(row=>row.endsWith(',v4'));
  assert.equal(v4.length,127);
  const references=new Set(readFileSync(root+'overlaps.csv','utf8').trim().split('\n').slice(1).map(row=>row.split(',')[0]));
@@ -1765,4 +1769,49 @@ test('Prospect static display coachwork uses finite bounded geometry and preserv
    g.traverse(o=>{if(o.isMesh){assert.ok(o.geometry.attributes.position.array.every(Number.isFinite));assert.ok(o.geometry.attributes.normal.array.every(Number.isFinite));o.geometry.dispose();o.material.dispose();}});
  }
  assert.ok(readFileSync('deploy/build-casino.mjs','utf8').includes("'prospect-render.js'"));
+});
+
+test('offline supplemental TIGER streets in all three Missouri profiles share geometry with GPS and junctions', async () => {
+ const {localCityWays,streetKey} = await floor('local-city-streets.js');
+ const {KCMOStreetAtlasEngine} = await floor('truth-ave-atlas.js');
+ assert.equal(streetKey('West High Street'),'w high st');
+ for (const city of ['stl','como','jc']) {
+  const atlas=new KCMOStreetAtlasEngine({add(){}},{low:true});
+  atlas.geo=C.makeGeodesic(CITYMOD.CITIES[city].anchor);
+  atlas.addStreetSegment=(streetName,x1,z1,x2,z2,width,arterial)=>{
+   if (Math.hypot(x2-x1,z2-z1)>=1) atlas.roadSegments.push({streetName,x1,z1,x2,z2,width,arterial});
+  };
+  atlas._buildLocalSurfaceStreets(localCityWays[city]);
+  assert.ok(atlas.localStreetCount>100,city);
+  const [south,west,north,east]=CITYMOD.CITIES[city].osmBbox.split(',').map(Number);
+  for (const [id,name,points] of localCityWays[city]) {
+   assert.match(id,/^\d+$/);
+   assert.ok(atlas.localStreetKeys.has(streetKey(name)));
+   for (const [lon,lat] of points) assert.ok(lon>=west&&lon<=east&&lat>=south&&lat<=north,city+' '+name);
+  }
+  for (const r of atlas.roadSegments) {
+   assert.ok(r.localOSM&&!r.arterial);
+   const x=(r.x1+r.x2)/2,z=(r.z1+r.z2)/2;
+   const loc=atlas.getPlayerLocationTelemetry(x,z);
+   assert.equal(loc.street,r.streetName,city+' '+r.streetName);
+   assert.ok(atlas._onRoad(x-1,x+1,z-1,z+1));
+  }
+  assert.ok(atlas.localJunctions.length>0,city);
+  const j=atlas.localJunctions[0], loc=atlas.getPlayerLocationTelemetry(j.x,j.z);
+  assert.ok(j.names.has(loc.street));
+  assert.match(loc.cross,/ · 0 m$/);
+  const [,name,points]=localCityWays[city][0];
+  const [[lon1,lat1],[lon2,lat2]]=points;
+  const before=atlas.roadSegments.length, saved=globalThis.fetch;
+  try {
+   globalThis.fetch=async()=>({ok:true,json:async()=>({elements:[
+    {type:'node',id:1,lat:lat1,lon:lon1},{type:'node',id:2,lat:lat2,lon:lon2},
+    {type:'way',id:3,nodes:[1,2],tags:{name:name.toLowerCase().replace(/ st$/,' street'),highway:'residential'}},
+    {type:'way',id:4,nodes:[1,2],tags:{name:'Unmapped test road',highway:'residential'}}
+   ]})});
+   await assert.rejects(atlas._streamLiveOpenStreetMapData(),/too few buildings/);
+   assert.equal(atlas.roadSegments.length,before+1,'only the unmapped control is added');
+   assert.equal(atlas.roadSegments.at(-1).streetName,'Unmapped test road');
+  } finally { globalThis.fetch=saved; }
+ }
 });

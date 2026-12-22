@@ -354,3 +354,13 @@ Passed 59 root tests, 22 mock adapter checks, 51 nested tests, 106 release tests
 
 - THE LAST EXIT: Europe edition (London to Brasov, `?route=eu`) and the real-highway drives between every stop with highlight signs, live distance and heading from WGS-84 coordinates (`gps-mapper.js`). Play credits only; European stops assumed, route data is one table in `gate70-core.js`.
 - THE LAST EXIT: Britain edition (`?route=uk`): London and its orbit, Canterbury to Coventry, real roads (M25, M2, M23, A27, A36, M4, M40), Reading/Greenwich/Croydon as roadside highlights.
+
+## 2026-12-21 — cross-city street atlas v5 (local verification complete)
+- London-first offline source geometry and regression probes, then Missouri city profiles. No changes to settlement, player data, or map boundaries.
+
+- Preserved the latest graphics main build and KC source map. London 70, STL 48, Columbia 74, Jefferson City 57 newly bundled named source streets, 249 total. KC 89 source reference names rechecked, all correct and clear. Existing 45 London names remain; old v4 centerline/junction regression passed.
+- v5 catalog retains 1,453 names; 1,451 conservatively distinct after holding two coincident name records. 383 source-mapped streets, 549 short of 2,000. Per-street evidence and source IDs: docs/street-atlas/v5-samples.csv.
+- Desktop and touch Chromium each: 11,215/11,215 newly mapped centerline samples labeled correctly, zero blocked (baseline 2,423 blocked); walking/vehicle probes in four cities, GPS round-trip and HUD samples passed. Shared-vertex cross and duplicate streaming tests passed. No changes to lanes, bridge levels, or mission structures; actual surveyed offsets and physical devices remain unverified.
+- Last Exit's 24 schematic route legs now explicitly describe estimated destination bearings, not road-based positions or vehicle heading. Removed unused device GPS watcher. All 24 leg readout regression checks pass; routes, story, and approximate distances retained.
+- Sequential gates passed: root 76, mock transport adapter 22, nested 51, demo (five witnessed settlements and altered export rejected), release 108, SaaS 5, casino build, audio browser signal. No real-money or physical-device action.
+- Concurrent Prospect release was preserved by rebasing onto 501139d30fbf0347837600c78738e42397c8935e; two shared build/test files merged minimally. Rebased release suite 109 passed. Browser-tested source and emitted gameplay assets remained byte-identical.

@@ -89,7 +89,7 @@ test('a sensible driver (picks a free lane, stakes what is ahead) wins mission 1
 
 // ---- real highways, real coordinates, Europe
 writeFileSync(join(dir, 'gps.mjs'), readFileSync('axiom0-casino/floor/gps-mapper.js', 'utf8'));
-const {GPSMapper} = await import(pathToFileURL(join(dir, 'gps.mjs')).href);
+const {GPSMapper, approximateLegReadout} = await import(pathToFileURL(join(dir, 'gps.mjs')).href);
 const {ROUTES, CITY_GPS, legMission, EU_MISSIONS, US_LEGS, EU_LEGS} = await import(pathToFileURL(join(dir, 'core.mjs')).href);
 test('GPS mapper: origin is zero, east/north signs are right, distances are plausible', () => {
   const m = new GPSMapper(39.0997, -94.5786), o = m.gpsToLocal(39.0997, -94.5786); assert.ok(Math.abs(o.x) < 1e-6 && Math.abs(o.z) < 1e-6);
@@ -114,4 +114,16 @@ test('Britain: London, then the cities of its orbit, finishing at Coventry; GPS 
   const cities = ROUTES.uk.missions.map((m) => m.city).join(' '); for (const c of ['CANTERBURY', 'BRIGHTON', 'SOUTHAMPTON', 'BATH', 'BRISTOL', 'OXFORD', 'BIRMINGHAM']) assert.ok(cities.includes(c), c);
   const hl = ROUTES.uk.legs.flatMap((l) => l.hl.map((h) => h[1])).join(' '); for (const c of ['Reading', 'Greenwich', 'Croydon']) assert.ok(hl.includes(c), c);
   const d = GPSMapper.downrangeAndBearing(...CITY_GPS.uk[0], ...CITY_GPS.uk[4]); assert.ok(d.meters > 150e3 && d.meters < 185e3, 'London to Bath straight line');
+});
+
+test('all 24 highway legs use schematic destination bearings, not device GPS or vehicle heading', () => {
+ for (const route of ['us','eu','uk']) for (let i=0;i<8;i++) {
+  const m=legMission(ROUTES[route].legs[i],'ROAD',CITY_GPS[route][i],CITY_GPS[route][i+1]);
+  const start=approximateLegReadout(m,0,ROUTES[route].unit);
+  assert.match(start,/~\d+ (mi|km) · destination bearing ~\d{3}°/);
+  assert.match(approximateLegReadout(m,m.length,ROUTES[route].unit),/arriving \(schematic route\)/);
+ }
+ assert.doesNotMatch(readFileSync('axiom0-casino/floor/gps-mapper.js','utf8'),/navigator\.geolocation|watchPosition/);
+ assert.match(readFileSync('axiom0-casino/floor/gate70.html','utf8'),/schematic drives/);
+ assert.match(readFileSync('axiom0-casino/floor/gate70.js','utf8'),/approximateLegReadout\(G\.m, G\.p\.s/);
 });

@@ -1,6 +1,6 @@
-# Blueback street inventory v4 • 2026-12-21
+# Blueback street inventory v5 • 2026-12-21
 
-The five city CSVs have **1,453 distinct street identities**, 127 more than v3's 1,326. The remaining gap to 2,000 is 547. Continue toward 4,000 and successive 2,000-street milestones only within mapped playable footprints. No game boundaries were expanded. The 134 locally sourced streets are a separate measure, as are the 52 simplified labels/decks. No street is certified end to end for navigation.
+The five city CSVs retain **1,453 source-name records**. v5 counts **1,451** distinct identities (two names on identity hold), 549 short of 2,000. See the v5 section for the 383 offline source streets. The table below preserves the previous v4 milestone. Continue toward 4,000 and successive 2,000-street milestones only within mapped playable footprints. No game boundaries were expanded. The v4 batch's 134 locally sourced streets were a separate measure, as are the 52 simplified labels/decks. No street is certified end to end for navigation.
 
 | Area | Identified | Added in v4 | Offline sourced streets | Simplified links only |
 |---|---:|---:|---:|---:|
@@ -49,3 +49,42 @@ The route pass replayed the centripetal Catmull-Rom splines, sampling step, norm
 The five city frames use game metres east and south of the corresponding profile anchor. Other frames are mission-specific local game coordinates with the same squeeze as the game. overlaps.csv records reference points by source and space, including reused identities. Its rows are evidence only. Do not add them to the count.
 
 US Census Bureau TIGER/Line Roads 2025, source URLs and LINEARIDs in the tables. Missouri NAD83 coordinates are treated as approximate WGS84 at game scale. These are map references without independent municipal or field survey certification. I-70, Bullet and Estates remain separate pending route alignment. Interiors, private scenery, water, fictional road networks and board games supply no additional real street counts.
+
+## v5 — all five city profiles, 2026-12-21 CST
+
+Inventory records remain **1,453**; the conservative distinct milestone is now **1,451** (549 short of 2,000). Two prior source names are held from the count, not deleted: the full Adell Pl geometry coincides with part of Arthur Pl (St. Louis); the full W Allison Rd geometry coincides with part of Schmidt Way (Jefferson City). The overlapping names and source IDs are retained in the five CSVs pending independent municipal street-name/segment confirmation. Both paired geometries were withheld from the pavement batch. No new distinct identity is claimed by mapping an already identified name.
+
+| City | Counted identified | New offline source streets | Total offline source streets |
+|---|---:|---:|---:|
+| London |869|70|115|
+| Kansas City (incl. route overlaps)|178|0|89|
+| St. Louis|150|48|48|
+| Columbia|142|74|74|
+| Jefferson City|112|57|57|
+| Total|1451|249|383|
+
+There are 1,068 counted identities without locally bundled road geometry. The 52 existing approximate arterial/deck associations remain approximate; no city has end-to-end surveyed navigation certification.
+
+### Scope and sources
+
+Current main and live build `ec0acf1d2975265a4fb29decc8790a4aaf95faef` were checked first; the recent Paseo rendering changes are preserved. London was selected and sampled first from the same dated BBBike OSM extract and exact existing profile box, then all three Missouri city profiles were matched to 2025 U.S. Census TIGER/Line county road records (St. Louis City 29510, Boone 29019, Cole 29051). The source URLs, IDs, dates, reference coordinates and names remain in the inventory; `v5-samples.csv` links each new in-game mapping to the exact integrated source line IDs. The new source vertices are in `truth-ave-atlas.js` and `local-city-streets.js`.
+
+London candidates were wholly inside the existing map box, named public surface roads, excluding covered, tunnel, bridge, layer, private and arterial definitions. For Missouri, only previously identified named S1400 local roads fully inside the existing boxes were selected, excluding the current arterial labels, bridge/ramp names and out-of-box parts. The TIGER source lacks lane widths and levels; game width remains a 9 m approximation, and the sample checks do not certify route permissions or all grade crossings. Coincident Ross Pl/Phipps St linework is paved once, and Sullivan spelling variants share a street identity. Confirmed source-name aliases remain evidence, not added street totals.
+
+### Gameplay and local test results
+
+The retained 249-street batch contains 11,215 sampled centerline positions (five interior points per source segment). On the preceding source snapshot, all 11,215 labels were missing or incorrect, and 2,423 positions were obstructed. The candidate uses the same bundled source geometry for pavement, nearest name, shared-vertex junctions, minimap, building exclusion, and ground collision clearance. For the Missouri profiles the HUD and map now read actual simulated character/vehicle positions rather than a camera interpolation. OSM live streaming suppresses named duplicate local Missouri roads; the London source IDs retain the existing suppression. No device GPS was used.
+
+Withheld: Poplar St (Union Station shed), Cherry St (food-stop collision), E State St (existing mission landmark collider), Adell Pl/Arthur Pl and W Allison Rd/Schmidt Way (conflicting source names on coincident geometry). No mission structures were removed. Approximate arterial alignments, bridge levels, lane rules, actual buildings, intersection turn connectivity and I-70 stationing remain outstanding. The previous 332 London bridge-route obstructed samples are not represented as resolved. KC Truth Ave's existing 89 names and Paseo/She Devil overlap evidence remain intact; other driving, rail, water, private/interior and fictional spaces have no newly established real-street identities. Exact independent map checkpoint offsets, physical-device testing and live provider streaming remain unverified.
+
+### New highway spaces on main
+
+The Last Exit now has US, continental Europe and Britain routes (27 mission scenes, 24 inter-city legs). The latest code uses periodic sine bends and city-to-city coordinate interpolation, not a source-backed road polyline. It previously labeled the bearing to the next city as heading; it now labels it as an approximate destination bearing, and the intro discloses schematic compressed drives. The unused device-location tracker was removed from the game's GPS module (no prior call to start it was found). All 24 route legs retain their existing story, distances and road labels, and a pure regression covers route readouts and endpoint arrival. No new street identity is counted from these labels until an actual road footprint, source geometry and route stationing can be checked. No map expansion is implied.
+
+### Local validation
+
+The desktop and touch-emulated Chromium runs each returned 11,215/11,215 correct names, zero sampled collisions, and WGS84 round-trip error below 1e-9 degrees. The 89 KC Truth Ave identity reference positions also returned 89 correct labels and zero sampled obstructions in each mode. Walking and driving kernels advanced along four newly mapped road segments (Rushworth Street, Cerre St, Gentry Ave, N Chestnut St) with the correct street retained; each walking probe moved 15.226 m and each driving probe moved approximately 6.80 m. The previous London v4 1,225-point regression, three junctions and Doon Street motion passed on desktop and touch again. These are local simulations, not physical survey or device GPS.
+
+Sequential release gates passed: 76 root tests, 22 mock adapter checks, 51 nested tests, demo, 108 release tests, 5 SaaS tests, full casino build and browser audio signal check. Physical audio playback is not verified.
+
+The concurrent Prospect graphics release advanced main to `501139d30fbf0347837600c78738e42397c8935e` before the push. The v5 batch was reapplied to that exact snapshot. The two shared files (build asset list and release tests) were merged without replacing the new Prospect entries. All other changed files, including the gameplay browser-tested modules, were verified byte-identical to the previous tested candidate. Rebuilt gameplay assets were also byte-identical. The rebased release suite passed 109 tests.
