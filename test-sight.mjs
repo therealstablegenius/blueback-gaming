@@ -19,7 +19,7 @@ const names = (o) => o.map(([e]) => e);
 test('sitting still says nothing, even with a shaky picture', () => { let n = 1; const r = () => ((n = n * 16807 % 2147483647) / 2147483647 - 0.5); for (const hz of [4, 10, 14]) assert.deepEqual(names(watch(() => ({x: 0.5 + r() * 0.012, y: 0.35 + r() * 0.012, s: 0.3 + r() * 0.012, turn: r() * 0.2}), 60, hz)), ['arrived']); });
 test('a glimpse is nobody, a short gap is not leaving, two seconds is', () => { assert.deepEqual(names(watch((t) => (t < 0.3 ? {} : null), 5)), []); assert.deepEqual(names(watch((t) => (t > 3 && t < 4.5 ? null : {}), 8)), ['arrived']); assert.deepEqual(names(watch((t) => (t > 3 && t < 7 ? null : {}), 10)), ['arrived', 'left', 'arrived']); });
 test('a wave is back and forth; a raised or resting hand is not', () => {
-  for (const hz of [6, 10, 14]) assert.ok(names(watch((t) => (t > 2 && t < 5 ? {hand: Math.sin(t * 9) * 0.35} : {}), 7, hz)).includes('wave'), hz + ' looks a second');
+  for (const hz of [4, 6, 10, 14]) assert.ok(names(watch((t) => (t > 2 && t < 5 ? {hand: Math.sin(t * 9) * 0.35} : {}), 7, hz)).includes('wave'), hz + ' looks a second');
   assert.deepEqual(names(watch((t) => (t > 2 ? {hand: 0.1} : {}), 8)), ['arrived']); assert.deepEqual(names(watch((t) => (t > 2 ? {hand: t < 3 ? 0 : 0.5} : {}), 8)), ['arrived']); assert.equal(names(watch((t) => ({hand: Math.sin(t * 9) * 0.35}), 4)).filter((e) => e === 'wave').length, 1);
 });
 test('a hand held up in a shaky picture is not a wave', () => { let n = 9; const r = () => ((n = n * 16807 % 2147483647) / 2147483647 - 0.5); assert.deepEqual(names(watch((t) => (t > 2 ? {hand: 0.1 + r() * 0.12} : {}), 30)), ['arrived']); });

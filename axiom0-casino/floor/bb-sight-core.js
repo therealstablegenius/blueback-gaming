@@ -10,7 +10,7 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 /** Counts back-and-forth swings of one hand, measured in shoulder widths. */
 class Swing {
   constructor() { this.legs = []; this.dir = 0; this.far = 0; }
-  add(t, x, need = 0.17) {
+  add(t, x, need = 0.13) {
     if (!this.dir) { if (this.start === undefined) this.start = x; if (Math.abs(x - this.start) > need) { this.dir = Math.sign(x - this.start); this.far = x; } }
     else if ((x - this.far) * this.dir > 0) this.far = x; else if (Math.abs(x - this.far) > need) { this.dir *= -1; this.far = x; this.legs.push(t); }
     this.legs = this.legs.filter((q) => t - q < 2.2); return this.legs.length;
@@ -39,7 +39,7 @@ export class Sight {
     const low = (nose.y - B.y) / B.size; if (!this.ducked && this.held(t, 'duck', low > 0.6, 0.2)) { this.ducked = true; out.push('duck'); } if (this.ducked && low < 0.3) { this.ducked = false; out.push('stood'); }
     const both = WRISTS.every((i) => p[i].v > HAND && p[i].y < nose.y); if (!this.handsUp && this.held(t, 'up', both, 0.5)) { this.handsUp = true; out.push('hands_up'); } if (!both) this.handsUp = false;
     let raised = false; // a raised arm widens the shoulders, which is not the same as coming closer
-    WRISTS.forEach((i, h) => { const w = p[i], up = w.v > HAND && w.y < p[ELBOWS[h]].y && w.y < p[SHOULDERS[h]].y + 0.45 * size; if (!up) return this.swing[h].rest(); raised = true; if (this.swing[h].add(t, (w.x - mid.x) / size) >= 3 && !both && this.once(t, 'wave', 4)) { this.swing[h].rest(); out.push('wave'); } });
+    WRISTS.forEach((i, h) => { const w = p[i], up = w.v > HAND && w.y < p[ELBOWS[h]].y && w.y < p[SHOULDERS[h]].y + 0.45 * size; if (!up) return this.swing[h].rest(); raised = true; if (this.swing[h].add(t, (w.x - mid.x) / size) >= 2 && !both && this.once(t, 'wave', 4)) { this.swing[h].rest(); out.push('wave'); } });
     if (!this.ducked && !this.away && !raised) {
       if (this.held(t, 'near', size > B.size * 1.25, 0.4)) { B.size = size; B.y = nose.y; if (this.once(t, 'near', 6)) out.push('closer'); } else if (this.held(t, 'far', size < B.size * 0.76, 0.6)) { B.size = size; B.y = nose.y; if (this.once(t, 'far', 6)) out.push('backed_up'); }
       const lean = (nose.x - mid.x) / size; if (this.held(t, 'lean', Math.abs(lean) > 0.42, 0.35) && this.once(t, 'lean', 6)) out.push(lean > 0 ? 'lean_right' : 'lean_left');
