@@ -7,8 +7,8 @@
 <link rel="stylesheet" href="prison-werewolf.css">
 </head>
 <body>
-<div id="hud">
-  <h1>PRISON BREAKOUT — WEREWOLF KIT</h1>
+<header id="hud">
+  <h1>Prison Breakout</h1>
   <div class="badges">
     <span id="form-badge" class="badge">FORM: HUMAN</span>
     <span id="schedule-badge" class="badge">LOCKDOWN</span>
@@ -16,16 +16,36 @@
   </div>
   <div class="meter"><div class="mlabel wolf"><span>LUNAR RAGE</span><span id="rage-val">100%</span></div><div class="track"><div id="rage-fill" class="fill rage"></div></div></div>
   <div class="meter"><div class="mlabel drac"><span>BLOOD ENERGY</span><span id="blood-val">100%</span></div><div class="track"><div id="blood-fill" class="fill blood"></div></div></div>
-  <div id="controls">
+  <details id="controls"><summary>Controls</summary><div>
     <b>W A S D</b> move · <b>C</b> crouch (human)<br>
     <b>Q</b> Human ↔ Werewolf · <b>V</b> Human ↔ Afro Drac<br>
     <b>R</b> Lunar Rage · <b>F / click</b> claw-smash cell bars<br>
     <b>Shift</b> Shadow Mist Dash · <b>E</b> Hypnosis Gaze · <b>Space</b> jump / cape glide<br>
     <b>T</b> guard schedule · <b>Y</b> reset
-  </div>
+  </div></details>
   <div id="escaped">ESCAPED: <span id="esc-n">0</span> / 6</div>
-</div>
-<div id="prompt"></div>
+</header>
+<main id="stage" aria-label="Prison breakout scene"><div id="prompt" role="status"></div></main>
+<nav id="touch" aria-label="Prison breakout controls">
+  <div class="dpad" role="group" aria-label="Movement">
+    <button data-code="KeyW" aria-label="Move forward">↑</button>
+    <button data-code="KeyA" aria-label="Move left">←</button>
+    <button data-code="KeyS" aria-label="Move backward">↓</button>
+    <button data-code="KeyD" aria-label="Move right">→</button>
+  </div>
+  <div class="actions">
+    <button data-code="KeyQ" aria-label="Werewolf form">Wolf</button>
+    <button data-code="KeyV" aria-label="Afro Drac form">Drac</button>
+    <button data-code="KeyR" aria-label="Lunar rage">Rage</button>
+    <button data-code="KeyF" aria-label="Claw attack">Claw</button>
+    <button data-code="KeyC" aria-label="Crouch">Crouch</button>
+    <button data-code="KeyT" aria-label="Guard schedule">Lock</button>
+    <button data-code="ShiftLeft" aria-label="Mist dash">Mist</button>
+    <button data-code="KeyE" aria-label="Hypnosis gaze">Gaze</button>
+    <button data-code="Space" aria-label="Jump or glide">Jump</button>
+    <button data-code="KeyY" aria-label="Reset game">Reset</button>
+  </div>
+</nav>
 <script type="module" src="prison-werewolf.js"></script>
 </body>
 </html>
