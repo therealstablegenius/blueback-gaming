@@ -13,9 +13,11 @@ param adminUsername string = 'blueback'
 param registryName string
 @description('Image by digest: <registry>.azurecr.io/blueback-gaming@sha256:<64 hex>')
 param image string
-param vmSize string = 'Standard_B2s_v2'
+@description('B2ats v2 (1 GiB memory) is in the 12-month free tier. Use Standard_B2s_v2 or larger for a pilot with real players.')
+param vmSize string = 'Standard_B2ats_v2'
+@description('64 GiB Premium (P6) is the size the free tier covers.')
 @minValue(16)
-param dataDiskGiB int = 32
+param dataDiskGiB int = 64
 @description('SSH public key Azure requires for the VM. Port 22 stays closed; administer with az vm run-command.')
 param sshPublicKey string
 
@@ -129,7 +131,7 @@ resource vm 'Microsoft.Compute/virtualMachines@2024-03-01' = {
     }
     storageProfile: {
       imageReference: { publisher: 'Canonical', offer: 'ubuntu-24_04-lts', sku: 'server', version: 'latest' }
-      osDisk: { createOption: 'FromImage', deleteOption: 'Delete', managedDisk: { storageAccountType: 'StandardSSD_LRS' } }
+      osDisk: { createOption: 'FromImage', deleteOption: 'Delete', diskSizeGB: 64, managedDisk: { storageAccountType: 'Premium_LRS' } }
       dataDisks: [{ lun: 0, createOption: 'Attach', deleteOption: 'Detach', caching: 'None', managedDisk: { id: data.id } }]
     }
     networkProfile: { networkInterfaces: [{ id: nic.id }] }

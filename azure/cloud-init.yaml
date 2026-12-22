@@ -53,6 +53,9 @@ write_files:
       RestartSec=60
       [Install]
       WantedBy=multi-user.target
+swap:
+  filename: /swapfile
+  size: 2147483648
 runcmd:
   - |
     D=/dev/disk/azure/scsi1/lun0

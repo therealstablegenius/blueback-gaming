@@ -22,6 +22,13 @@ bash azure/deploy.sh azure-dev centralus
 ```
 It prints a working HTTPS address on Azure's own hostname, so no DNS change is needed to test.
 
+## Cost
+Defaults match the 12-month free allowances where one exists: one B2ats v2 server (750 hours a month),
+64 GiB Premium disks and one Standard registry. **Not free:** the public IP, key vault use, image
+builds and traffic past the allowance. Free allowances are per account, so a second environment is billed.
+Check Cost analysis the day after deploying. To stop paying for a test environment, delete its whole
+resource group, which **also deletes its ledger disk**; `az vm deallocate` pauses only the server charge.
+
 ## Release and rollback
 `deploy.sh` builds and records a new image, but cloud-init runs only on a VM's **first** boot. To move an
 existing server to a new image, change the image in `/usr/local/sbin/blueback-start` with

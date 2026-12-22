@@ -13,7 +13,7 @@ read -rp "Type $ENVIRONMENT to continue: " ok; [ "$ok" = "$ENVIRONMENT" ] || { e
 for p in Compute Network KeyVault ContainerRegistry; do az provider register -n "Microsoft.$p" --wait; done
 az group create -n "$GROUP" -l "$LOCATION" -o none
 REGISTRY="bb$(az group show -n "$GROUP" --query id -o tsv | sha256sum | cut -c1-16)"
-az acr show -n "$REGISTRY" -g "$GROUP" -o none 2>/dev/null || az acr create -n "$REGISTRY" -g "$GROUP" --sku Basic -o none
+az acr show -n "$REGISTRY" -g "$GROUP" -o none 2>/dev/null || az acr create -n "$REGISTRY" -g "$GROUP" --sku Standard -o none
 TAG=$(git rev-parse --short=12 HEAD)
 az acr build -r "$REGISTRY" -t "blueback-gaming:$TAG" -f azure/Dockerfile .
 DIGEST=$(az acr repository show -n "$REGISTRY" --image "blueback-gaming:$TAG" --query digest -o tsv)
