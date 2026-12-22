@@ -50,6 +50,11 @@ import { GATEWAYS, CITY_ORDER, tripMiles, leaveCity, takeArrival } from './truth
 import { ESTATE } from './estates-data.js';
 import { ProspectMission } from './prospect-mission.js';
 import { createKCSky } from './kc-sky.js';
+import { ProceduralVocalSynth, VOICE_PROFILES } from './truth-ave-vocal.js';
+import { SpatialVocalEmitter } from './truth-ave-spatial.js';
+import { SubtitleSyncHUD } from './truth-ave-subtitles.js';
+import { ProximityDialogueManager, DIALOGUE_PRIORITY } from './truth-ave-proximity.js';
+import { StreetConversation } from './truth-ave-voice.js';
 // London only: the Nine Nightmares and the werewolf form (no other city downloads them)
 const LDN = CITY.werewolf ? await import('./london-nightmare.js') : null;
 
@@ -2193,6 +2198,7 @@ function animate() {
   if (kcSkyline) kcSkyline.tick(camera, scene.fog.color, 1 - WINDOW_LIGHTS.value * 0.8);
   if (stlSet) stlSet.tick(camera, scene.fog.color, WINDOW_LIGHTS.value);
   londonEnvironment?.tick(camera, WINDOW_LIGHTS.value);
+  warderVoice?.tick(); talkTick?.();
   draw();
 }
 
@@ -2302,4 +2308,63 @@ boot().catch((err) => {
 });
 
 // Exposed for tests and the console.
-window.TruthAve = { city: CITY.id, get nightmare() { return nightmare; }, shiftWolf, howl, ezDJ, arrival, hitTheHighway, currentRide, get atlas() { return atlas; }, get stl() { return stlSet; }, get skyline() { return kcSkyline; }, get storefronts() { return storefronts; }, look(y, p) { yaw = y; pitch = p; }, get police() { return police; }, wpPos, hasLineOfSight, findItem, buyTactical, openGunsmith, closeGunsmith, streetBlocked, onCrewDown, useTactical, get tactical() { return tactical; }, get combat() { return combat; }, get vehicles() { return vehicles; }, hurt, toggleCar, addAmmo, get traffic() { return traffic; }, radio, cityLook, applyLight, get composer() { return composer; }, state, howard, clip, rivals, sentinels, get transit() { return transit; }, get clipPlayer() { return clipPlayer; }, TASKS, STORE_CATALOG, armory, net, AXIOM_ARMORY_CATALOG, buyArmory, equipWeapon, throwThumper, useCloak, get core() { return core; }, atlas, scene, camera, save, completeTask, triggerEnding, startRun, resetToIntro, renderer };
+// Voices that live in the street: Warders growl a warning from where they stand, and landmarks tell you about themselves as you pass.
+// Procedural formant voice (no audio files), HRTF-panned from the speaker's position, subtitles locked to the audio clock.
+const WARDER_LINES = ['Halt. Back from the wall, sir.', 'Stand clear of the Tower. Orders of the Crown.', 'That is a very large dog, sir. And it is not on a lead.', 'The ravens do not like you. Neither do I.'];
+var warderVoice = {
+  kit: null, anchor: null, last: -99, t0: performance.now(),
+  ensure() {
+    if (this.kit) return this.kit; if (!audio.ctx) return null;
+    const synth = new ProceduralVocalSynth(audio.ctx), emit = new SpatialVocalEmitter(audio.ctx, synth.analyser, { refDistance: 2.5, maxDistance: 50, reverbWet: 0.3, decaySeconds: 1.6 });
+    const hud = new SubtitleSyncHUD(audio.ctx, document.body), zones = new ProximityDialogueManager(synth, hud, emit);
+    if (CITY.id === 'ldn') { // what each landmark says as you pass it (true facts; each repeats at most every two minutes)
+      const Z = (i, speaker, lines, radius = 16) => zones.registerZone({ id: 'ldn-' + i, speaker, anchor: wpPos(i).clone ? wpPos(i).clone() : new THREE.Vector3(wpPos(i).x, 1.5, wpPos(i).z), radius, voiceProfile: VOICE_PROFILES.MYSTIC_NARRATOR, priority: DIALOGUE_PRIORITY.AMBIENT, cooldownSeconds: 120, lines });
+      Z(0, 'COVENT GARDEN', ['Covent Garden. A market, a very old piazza, and street performers who will absolutely ask for money.']);
+      Z(2, 'THE LONDON EYE', ['The London Eye. Opened for the millennium. One slow turn takes about thirty minutes.']);
+      Z(5, 'THE TOWER', ['The Tower of London. Begun after ten sixty six. Six ravens at least, or the kingdom falls.']);
+      Z(6, 'TOWER BRIDGE', ['Tower Bridge. The one that opens. London Bridge is the plain one, and it is not falling down.']);
+      Z(8, 'ELIZABETH TOWER', ['Elizabeth Tower. Three hundred and thirty four steps. The bell inside is Big Ben, and it has struck since eighteen fifty nine.'], 20);
+    }
+    return (this.kit = { synth, emit, hud, zones });
+  },
+  speak(n) {
+    const w = stlSet?.warders?.[n]; const k = this.ensure(); if (!w || !k || audio.muted || !audio.voiceOn || audio.chatLevel === 0) return;
+    const now = performance.now() / 1000; if (now - this.last < 6) return; this.last = now;
+    try {
+      if (k.synth.isSpeaking) { k.synth.stop(); k.hud.clear(); }
+      const line = WARDER_LINES[Math.floor(Math.random() * WARDER_LINES.length)];
+      this.anchor = w.core.rig.head || w.g;
+      const tm = k.synth.speakPhrase(line, VOICE_PROFILES.MYSTIC_NARRATOR); k.hud.schedulePhrase('YEOMAN WARDER', line, tm.startTime, tm.wordStep, 1.5);
+    } catch (e) { this.anchor = null; }
+  },
+  tick() {
+    const k = this.kit || (audio.ctx && (audio.chatLevel ?? 2) > 0 && CITY.id === 'ldn' && running() ? this.ensure() : null); if (!k) return;
+    const nowMs = performance.now(), dt = Math.min(0.1, (nowMs - this.t0) / 1000); this.t0 = nowMs;
+    if ((audio.chatLevel ?? 2) > 0 && !audio.chatBusy && running()) k.zones.update(dt, camera.position);
+    k.hud.update();
+    if (k.synth.isSpeaking) k.emit.update((this.anchor && k.zones.activeId == null ? this.anchor : k.zones.activeAnchor) || this.anchor || camera, camera, false); else this.anchor = null;
+  },
+};
+window.addEventListener('warder-warn', (e) => warderVoice.speak(e.detail?.n));
+
+// Talk back: hold Tab (or the on-screen button) to speak, tap Tab to type. The mic is open only while held.
+const talk = { conv: null, down: 0, key: false };
+const talkConv = () => talk.conv || (talk.conv = traffic && CITY.chatter ? new StreetConversation({ audio, traffic, city: CITY, toast }) : null);
+function talkUi(mode, src) {
+  const hud = $('talk-hud'); hud.hidden = mode === 'idle' && !src;
+  $('talk-state').textContent = mode === 'listening' ? '\u25CF LISTENING' : mode === 'thinking' ? '\u2026 THINKING' : '';
+  if (mode === 'idle') $('talk-level').style.transform = 'scaleX(0)';
+  $('talk-src').textContent = src || ''; if (src && mode === 'idle') setTimeout(() => { if ($('talk-src').textContent === src) { $('talk-src').textContent = ''; hud.hidden = !talk.conv?.holding; } }, 5000);
+}
+const talkPos = () => [camera.position.x, camera.position.z];
+function talkOpenBox() { const f = $('talk-form'); f.hidden = false; $('talk-text').value = ''; $('talk-text').focus(); }
+function talkDown(at) { const c = talkConv(); if (!c || !c.enabled || talk.down) return; talk.down = at || 1; c.holdStart(talkUi); } // `at` = the event's own timestamp, so a slow frame can't turn a tap into a hold
+function talkUp(at) { const c = talk.conv; if (!c || !talk.down) return; const held = (at || 1e9) - talk.down; talk.down = 0; if (held < 250) { c.cancel(); talkUi('idle'); talkOpenBox(); } else c.holdEnd(...talkPos(), talkUi); }
+window.addEventListener('keydown', (e) => { if (e.code === 'Tab' && CITY.chatter && running()) { e.preventDefault(); if (!e.repeat) talkDown(e.timeStamp); } });
+window.addEventListener('keyup', (e) => { if (e.code === 'Tab') { e.preventDefault(); talkUp(e.timeStamp); } });
+$('talk-text').addEventListener('keydown', (e) => { e.stopPropagation(); if (e.code === 'Escape') { $('talk-form').hidden = true; $('talk-text').blur(); } });
+$('talk-text').addEventListener('keyup', (e) => e.stopPropagation());
+$('talk-form').addEventListener('submit', (e) => { e.preventDefault(); const t = $('talk-text').value; $('talk-form').hidden = true; $('talk-text').blur(); const c = talkConv(); if (c) c.say(t, { loud: 0.4, high: 0.5, voiced: false }, ...talkPos(), talkUi); });
+{ const b = $('talk-btn'); if (CITY.chatter) { b.hidden = false; b.textContent = window.matchMedia('(pointer: coarse)').matches ? 'HOLD TO TALK' : 'TALK [HOLD TAB]'; b.addEventListener('pointerdown', (e) => { e.preventDefault(); talkDown(e.timeStamp); }); b.addEventListener('pointerup', (e) => talkUp(e.timeStamp)); b.addEventListener('pointerleave', (e) => talkUp(e.timeStamp)); } }
+var talkTick = () => { const c = talk.conv; if (c?.holding) $('talk-level').style.transform = 'scaleX(' + Math.min(1, c.mic.level * 9).toFixed(2) + ')'; };
+window.TruthAve = { city: CITY.id, get talk() { return talk; }, get nightmare() { return nightmare; }, shiftWolf, howl, ezDJ, arrival, hitTheHighway, currentRide, get atlas() { return atlas; }, get stl() { return stlSet; }, get skyline() { return kcSkyline; }, get storefronts() { return storefronts; }, look(y, p) { yaw = y; pitch = p; }, get police() { return police; }, wpPos, hasLineOfSight, findItem, buyTactical, openGunsmith, closeGunsmith, streetBlocked, onCrewDown, useTactical, get tactical() { return tactical; }, get combat() { return combat; }, get vehicles() { return vehicles; }, hurt, toggleCar, addAmmo, get traffic() { return traffic; }, radio, cityLook, applyLight, get composer() { return composer; }, state, howard, clip, rivals, sentinels, get transit() { return transit; }, get clipPlayer() { return clipPlayer; }, TASKS, STORE_CATALOG, armory, net, AXIOM_ARMORY_CATALOG, buyArmory, equipWeapon, throwThumper, useCloak, get core() { return core; }, atlas, scene, camera, save, completeTask, triggerEnding, startRun, resetToIntro, renderer };

@@ -218,6 +218,9 @@
 <div id="car-radio" aria-label="Car radio — now playing"></div>
 <div id="osm-credit" class="mono" hidden>Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></div>
 <div id="voice-caption" hidden></div>
+<div id="talk-hud" class="mono" hidden><span id="talk-state"></span><span id="talk-meter"><i id="talk-level"></i></span><span id="talk-src"></span></div>
+<form id="talk-form" hidden autocomplete="off"><input id="talk-text" type="text" maxlength="200" placeholder="Say something to the nearest pedestrian… (Enter to send, Esc to close)" aria-label="Say something to the street"></form>
+<button type="button" class="btn btn-secondary" id="talk-btn" hidden>HOLD TO TALK</button>
 <div id="event-toast" class="mono" hidden></div>
 <div id="glitch" aria-hidden="true"></div>
 <div id="flash" aria-hidden="true"></div>

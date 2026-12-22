@@ -5,9 +5,10 @@ import {readTenants,readTenantSecrets,tenantForHost,tenantObjectName,tenantOracl
 import {hostSelector,openingSelector} from './ezmerelda.ts';
 import {WorldHub} from './world.ts';
 import {TruthAveHub} from './truth-ave-hub.ts';
+import {streetTalk} from './street-talk.ts';
 import {ArenaHub} from './arena-hub.ts';
 import {ChessHall} from './chess.ts';
-type Env={OLLAMA?:Fetcher,OLLAMA_MODEL?:string,ASSETS:Fetcher,MACHINE:DurableObjectNamespace<Machine>,MODE:string,SAAS_REQUIRED?:string,TENANT_HOSTS?:string,TENANT_SECRETS?:string,ADMIN_API_KEY?:string,ORACLE_READ_KEY?:string,ORACLE_SIGNING_KEY?:string,ORACLE_PEER_WALLET_ADDRESS?:string};
+type Env={AI?:{run:(m:string,o:any)=>Promise<any>},OLLAMA?:Fetcher,OLLAMA_MODEL?:string,ASSETS:Fetcher,MACHINE:DurableObjectNamespace<Machine>,MODE:string,SAAS_REQUIRED?:string,TENANT_HOSTS?:string,TENANT_SECRETS?:string,ADMIN_API_KEY?:string,ORACLE_READ_KEY?:string,ORACLE_SIGNING_KEY?:string,ORACLE_PEER_WALLET_ADDRESS?:string};
 const ROUTES=new Set(['/health','/cabinet-settings','/progressive-display','/demo/session','/balance','/game-rules','/machine-math','/activity','/payouts','/fairness/commitment','/spin','/demo/deposit','/request-payout','/create-checkout-session','/webhook','/deposit','/live/payout','/api/oracle/events','/api/oracle/heartbeat','/api/admin/audit','/api/admin/sweep-rake','/api/admin/settings','/api/admin/status','/api/admin/fleet','/api/admin/fleet/enroll','/api/admin/fleet/command','/api/admin/fleet/report','/fleet/pair','/fleet/heartbeat','/api/stage/queue','/api/admin/stage/queue','/world/ws','/truth-ave/ws','/arena/ws','/truth-ave/opening','/limits','/reality-check']);
 export class Machine extends DurableObject<Env>{
  core:MachineCore;
@@ -67,6 +68,7 @@ export default {
     if(!tenant)return new Response('Unknown tenant',{status:421,headers:{'Cache-Control':'no-store'}});
     objectName=tenantObjectName(tenant.id);
   }
+  if(path==='/api/street-talk')return streetTalk(request,env);
   if(ROUTES.has(path)||path.startsWith('/casino/'))return env.MACHINE.get(env.MACHINE.idFromName(objectName)).fetch(request);
   if(request.method!=='GET'&&request.method!=='HEAD')return new Response('Not found',{status:404});
   if(path==='/casino-floor')return Response.redirect(new URL('/casino-floor/',request.url),308);

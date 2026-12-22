@@ -4,6 +4,7 @@
  * of London with its Yeoman Warders, Tower Bridge, St Paul's, the Shard, Shakespeare's Globe, red phone boxes.
  * Positions are real (WGS84); shapes are simplified, sizes are true to scale.
  */
+import { SilhouetteDialogueCore, STANCE_STATES } from './truth-ave-silhouette.js';
 import * as THREE from './three.module.js';
 import { labelSprite } from './truth-ave-atlas.js';
 import { worldPBR, kitOn, QUALITY_LOW } from './kc-kit.js';
@@ -184,9 +185,14 @@ export function buildLondon(atlas, set) {
     for (const [ox, oz] of [[-62, -62], [62, -62], [-62, 62], [62, 62]]) cyl(7, 7, 16, stone, w.x + ox, 8, w.z + oz, 14);
     const beef = new THREE.MeshStandardMaterial({ color: 0x1b2a5a, roughness: 0.7 }), redTrim = new THREE.MeshStandardMaterial({ color: 0xc8102e, roughness: 0.6 }), skin = new THREE.MeshStandardMaterial({ color: 0x8d5a3b, roughness: 0.8 });
     for (let k = 0; k < 6; k++) { const g = new THREE.Group(), a = (k / 6) * Math.PI * 2; g.position.set(w.x + Math.cos(a) * 38, 0, w.z + Math.sin(a) * 38);
-      const body = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.5, 1.5, 10), beef); body.position.y = 1.05; g.add(body); const belt = new THREE.Mesh(new THREE.CylinderGeometry(0.44, 0.44, 0.12, 10), redTrim); belt.position.y = 1.1; g.add(belt);
-      const head = new THREE.Mesh(new THREE.SphereGeometry(0.24, 12, 8), skin); head.position.y = 2.0; g.add(head); const hat = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.3, 0.32, 12), beef); hat.position.y = 2.32; g.add(hat);
-      W.add(g); warders.push({ g, a, r: 38, cx: w.x, cz: w.z }); }
+      // A jointed silhouette (spine, head, shoulders) so SilhouetteDialogueCore can square up to the runner; the belt is the "voice light".
+      const beltM = redTrim.clone(); beltM.emissive = new THREE.Color(0xc8102e); beltM.emissiveIntensity = 0.35;
+      const spine = new THREE.Group(); spine.position.y = 0.3; g.add(spine);
+      const body = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.5, 1.5, 10), beef); body.position.y = 0.75; spine.add(body); const belt = new THREE.Mesh(new THREE.CylinderGeometry(0.44, 0.44, 0.12, 10), beltM); belt.position.y = 0.8; spine.add(belt);
+      const headJ = new THREE.Group(); headJ.position.y = 1.7; spine.add(headJ); const head = new THREE.Mesh(new THREE.SphereGeometry(0.24, 12, 8), skin); head.position.y = 0; headJ.add(head); const hat = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.3, 0.32, 12), beef); hat.position.y = 0.32; headJ.add(hat);
+      const sh = [-1, 1].map((sx) => { const j = new THREE.Group(); j.position.set(sx * 0.5, 1.4, 0); spine.add(j); const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.09, 0.8, 8), beef); arm.position.y = -0.35; j.add(arm); return j; });
+      const core = new SilhouetteDialogueCore({ root: g, spine, head: headJ, leftShoulder: sh[0], rightShoulder: sh[1] }, beltM);
+      W.add(g); warders.push({ g, a, r: 38, cx: w.x, cz: w.z, core }); }
     sign('THE TOWER OF LONDON · 1078', '#f5d77b', w.x, 44, w.z, 60, 1.5); sign('YEOMAN WARDERS · THE BEEFEATERS', '#ff6b6b', w.x, 8, w.z + 48, 40, 0.9); }
 
   // --- Horse Guards: two mounted sentries on the Whitehall side.
@@ -218,10 +224,13 @@ export function buildLondon(atlas, set) {
   for (const n of NIGHTMARES) if (n.r < 900) { const p = M(n.lat, n.lon); atlas.keepClear.push({ x: p.x, z: p.z, r: n.kind === 'cart' ? 30 : 24 }); }
 
   const food = set.food.map((f) => { const p = M(f.lat, f.lon); shop(atlas, p, f); return { ...f, x: p.x, z: p.z, r: 11 }; });
-  let t = 0;
+  let t = 0, warderLast = -99;
   return {
     food, eye, warders,
     tick(camera, fogColor, lights) { t += 1 / 60; if (clockFace) clockFace.emissiveIntensity = .10 + .48 * lights; eye.rotation.x += (Math.PI * 2) / (30 * 60 * 60); // one turn in about 30 minutes
-      for (const w of warders) { w.a += 0.0009; w.g.position.set(w.cx + Math.cos(w.a) * w.r, 0, w.cz + Math.sin(w.a) * w.r); w.g.rotation.y = -w.a; } },
+      for (const w of warders) { w.a += 0.0009; w.g.position.set(w.cx + Math.cos(w.a) * w.r, 0, w.cz + Math.sin(w.a) * w.r);
+        const c = w.core; if (c.state === STANCE_STATES.IDLE_PATROL) { w.g.rotation.y = -w.a; c.springs.rootYaw.x = w.g.rotation.y; c.springs.rootYaw.v = 0; }
+        c.update(1 / 60, camera.position, false, 0);
+        if (c.state === STANCE_STATES.AGITATED_WARN) { if (!w.warned && t - (warderLast || -99) > 8) { w.warned = true; warderLast = t; window.dispatchEvent(new CustomEvent('warder-warn', { detail: { n: warders.indexOf(w) } })); } } else w.warned = false; } }, // within 6.5 m a Warder squares up to the runner; inside 1.6 m he leans in, chin down
   };
 }

@@ -231,10 +231,13 @@ export class AxiomAudioSystem {
   }
 
   /** A passer-by talking in the street: a quiet local voice (en-GB, or the closest match), never talking over Howard or another caption. */
-  chatter(e) {
+  /** A speaker stops mid-sentence (the runner talked over them). */
+  interrupt() { try { window.speechSynthesis.cancel(); } catch { /* */ } this.chatBusy = false; clearTimeout(this._busyT); const cap = this.captionEl || document.getElementById('voice-caption'); if (cap) cap.hidden = true; }
+  /** @param {boolean} force  speak now even if something is playing (a reply to the runner) */
+  chatter(e, force = false) {
     if (this.muted || !this.voiceOn || !('speechSynthesis' in window)) return false;
     const synth = window.speechSynthesis, cap = this.captionEl || (this.captionEl = document.getElementById('voice-caption'));
-    if (synth.speaking || (cap && !cap.hidden)) return false;
+    if (force) synth.cancel(); else if (synth.speaking || (cap && !cap.hidden)) return false;
     const vs = synth.getVoices();
     const FEM = /(hazel|susan|libby|sonia|maisie|serena|kate|fiona|emma|amy|female|zira|samantha|karen|moira|tessa|abeo|ezinne|jenny|aria)/i, MAL = /(george|ryan|thomas|daniel|oliver|arthur|male|hamed|abeo|james|alfie|guy|david|mark)/i;
     const say = (x) => {

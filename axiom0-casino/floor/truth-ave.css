@@ -466,3 +466,16 @@ body.subs-l[data-city="ldn"] #ldn-msgs.tight > #voice-caption { font-size: 13px;
 #ldn-msgs.tight > #event-toast { font-size: 10px; padding: 3px 10px; }
 
 #chat-wrap { display: block; margin-top: 8px; font-size: 11px; letter-spacing: .06em; } #chat-wrap input { vertical-align: middle; width: 120px; }
+
+/* Talk back to the street */
+.sync-sub { position: fixed; bottom: 190px; left: 50%; transform: translateX(-50%); max-width: min(720px, 92vw); padding: 10px 20px; background: rgba(8,10,14,.82); border-left: 3px solid #e63946; color: #f1faee; font: 1.05rem/1.45 monospace, sans-serif; letter-spacing: .03em; pointer-events: none; opacity: 0; transition: opacity .18s ease-out; z-index: 41; will-change: opacity; }
+.sync-sub.on { opacity: 1; }
+.sync-sub-who { color: #e63946; font-weight: bold; margin-right: 10px; text-transform: uppercase; }
+#talk-hud { position: fixed; bottom: 64px; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; align-items: center; padding: 6px 14px; background: rgba(5,6,10,.9); border: 1px solid rgba(245,185,66,.55); border-radius: 6px; color: #f8fafc; font-size: 12px; letter-spacing: .08em; z-index: 42; pointer-events: none; }
+#talk-hud[hidden], #talk-form[hidden], #talk-btn[hidden] { display: none; }
+#talk-meter { width: 90px; height: 6px; background: #1f2937; border-radius: 3px; overflow: hidden; }
+#talk-level { display: block; height: 100%; width: 100%; background: #f5b942; transform-origin: left; transform: scaleX(0); }
+#talk-src { opacity: .75; }
+#talk-form { position: fixed; bottom: 64px; left: 50%; transform: translateX(-50%); z-index: 43; width: min(520px, 90vw); }
+#talk-form input { width: 100%; box-sizing: border-box; padding: 10px 14px; background: rgba(5,6,10,.95); border: 1px solid rgba(245,185,66,.7); border-radius: 6px; color: #f8fafc; font-size: 14px; }
+#talk-btn { position: fixed; right: 14px; bottom: 150px; z-index: 42; touch-action: none; user-select: none; }

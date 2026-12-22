@@ -16,6 +16,7 @@ import { buildHuman, animateHuman } from './truth-ave-humans.js';
 import { RAIL } from './truth-ave-atlas.js';
 import { CITY } from './truth-ave-city.js';
 import { NeuroKineticAvatarEngine, EMOTION_VECTORS } from './truth-ave-neurokinetic.js';
+import { buildFace } from './truth-ave-face.js';
 import { SpeakerGestures } from './truth-ave-gestures.js';
 
 const CAR_COLORS = [0x1c1d22, 0xd9dbe0, 0x8a8f96, 0x2b3a55, 0x6b1d1d, 0x3d4a3a, 0xc7c2b6, 0x101418, 0x5b6470, 0x7a2f12, 0x2d5a8a];
@@ -201,7 +202,13 @@ export class CityTraffic {
     const ry = p.mesh.rotation.y, dx = px - p.x, dz = pz - p.z, c = Math.cos(ry), s = Math.sin(ry);
     if (talking) { this._lp.x = dx * c - dz * s; this._lp.z = dx * s + dz * c; this._lp.y = 1.65; } // the runner in the speaker's local frame
     else { this._lp.x = 0; this._lp.z = 1; this._lp.y = 1.65; p.nk.setEmotion(EMOTION_VECTORS.NEUTRAL); }
+    if (talking && this.talkMood) p.nk.setEmotion(this.talkMood);
     p.nk.update(dt, 0, this._lp, null);
+    if (talking && !p.face) { const sk = rig.head.children[0]?.material?.color?.getHex?.(); p.face = buildFace(rig, sk); p.faceBeat = this.audio?.beatSeq || 0; }
+    if (p.face) {
+      if (talking && (this.audio?.beatSeq || 0) !== p.faceBeat) { p.faceBeat = this.audio.beatSeq; p.face.word(Math.min(1, (this.audio.beatLen || 4) / 8)); }
+      p.face.update(dt, talking, this._lp, p.nk.padCurrent); // eyes follow the runner, lids blink, the mouth opens on each word
+    }
     if (rig.arms?.length === 2) { // hands: beats land on spoken words; if the voice reports no word events, a steady speech rhythm stands in
       if (!p.gest) { p.gest = new SpeakerGestures(rig.arms); p.beatSeen = this.audio?.beatSeq || 0; p.rhythm = 0; }
       const seq = this.audio?.beatSeq || 0, pad = p.nk.padCurrent;
@@ -211,7 +218,7 @@ export class CityTraffic {
       }
       p.gest.update(dt, talking, pad);
     }
-    if (!talking && Math.abs(p.nk.springs.headYaw.x) < 0.01 && Math.abs(p.nk.springs.spineYaw.x) < 0.01) { rig.head.rotation.set(0, 0, 0); rig.spine.rotation.y = 0; rig.neck.rotation.set(0, 0, 0); p.nk = null; p.gest = null; }
+    if (!talking && Math.abs(p.nk.springs.headYaw.x) < 0.01 && Math.abs(p.nk.springs.spineYaw.x) < 0.01) { rig.head.rotation.set(0, 0, 0); rig.spine.rotation.y = 0; rig.neck.rotation.set(0, 0, 0); p.nk = null; p.gest = null; if (p.face) p.face.rest(); }
   }
 
   /** Street talk: a pedestrian within earshot speaks a line from the city's chatter list (London only), never the same one twice running. */
@@ -233,7 +240,7 @@ export class CityTraffic {
     }
     const i = this.chatDeck[this.chatDeck.length - 1];
     if (this.audio.chatter(L[i])) {
-      this.talker = near; this.chatDeck.pop(); this.lastChat = i; this.chatHeard.add(key(L[i]));
+      this.talker = near; if (!near.persona) near.persona = { who: L[i].who, g: L[i].g, lang: L[i].lang, pitch: L[i].pitch }; this.talkMood = null; this.chatDeck.pop(); this.lastChat = i; this.chatHeard.add(key(L[i]));
       try { localStorage.setItem('ta-chat-heard', JSON.stringify([...this.chatHeard])); } catch {}
       this.chatCd = (16 + Math.random() * 14) * [0, 2, 1, 0.5][lv]; } else this.chatCd = 3;
   }
