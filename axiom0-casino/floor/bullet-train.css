@@ -33,3 +33,86 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #0a1018; col
 .bt-touch { position: fixed; left: 12px; bottom: 50px; z-index: 21; display: none; flex-wrap: wrap; gap: 6px; width: 260px; }
 .bt-touch button { min-width: 74px; height: 48px; border-radius: 12px; background: rgba(4,8,14,.6); border: 1px solid rgba(212,165,74,.5); color: #fff; font: 800 12px system-ui; }
 @media (pointer: coarse) { .bt-touch { display: flex; } .bt-inst { width: 210px; } .bt-big { font-size: 32px; } #bt-q-choices { grid-template-columns: 1fr; } }
+
+/* Layout follows available space instead of overlapping independent fixed panels. */
+*, *::before, *::after { box-sizing: border-box; }
+.bt-panel { max-height: 92dvh; width: min(780px, calc(100vw - 24px)); }
+button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visible { outline: 3px solid #7dd3fc; outline-offset: 2px; }
+#bt-hud { position: fixed; z-index: 20; inset: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) max(8px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left)); pointer-events: none; display: grid; grid-template: "status" auto "comms" auto "alarms" auto "dock" minmax(0,1fr) / minmax(0,1fr); gap: 6px; }
+.bt-status { grid-area: status; display: flex; justify-content: space-between; align-items: start; gap: 10px; }
+.bt-tags { display: grid; justify-items: start; gap: 4px; min-width: 0; max-width: 52%; }
+.bt-inst { position: static; flex: 0 1 280px; width: auto; min-width: 0; }
+.bt-row { gap: 5px; flex-wrap: wrap; }
+.bt-tag, .bt-board { position: static; transform: none; max-width: 100%; overflow-wrap: anywhere; }
+.bt-board { margin-top: 4px; background: transparent; padding: 4px 0 0; border: 0; }
+.bt-comms { grid-area: comms; display: flex; justify-content: space-between; align-items: flex-start; gap: 6px; min-width: 0; }
+#bt-comms #ez-nav { position: static; width: min(420px, 65%); transform: none; min-width: 0; padding: 6px 8px; box-shadow: none; }
+#bt-comms #ez-nav .ezn-face { width: 30px; height: 30px; }
+#bt-comms #ez-nav .ezn-mute, #bt-comms .bb-jukebox .bbj-off { pointer-events: auto; min-width: 44px; min-height: 44px; }
+#bt-comms .bb-jukebox { position: relative; left: auto; bottom: auto; max-width: 100%; pointer-events: auto; }
+#bt-comms .bb-jukebox .bbj-label { padding-right: 44px; max-width: 180px; white-space: normal; min-height: 44px; margin: 0; }
+#bt-comms .bb-jukebox .bbj-off { top: 0; right: 0; }
+#bt-comms .bb-jukebox-frame { width: 120px; height: 68px; max-width: 100%; }
+.bt-alarms { grid-area: alarms; min-height: 0; display: flex; flex-direction: column; align-items: center; gap: 4px; justify-content: flex-start; }
+.bt-alarm, .bt-toast { position: static; transform: none; text-align: center; max-width: 100%; font-size: 12px; padding: 5px 8px; }
+.bt-dock { grid-area: dock; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 6px; }
+.bt-quiz { position: static; transform: none; width: min(620px, 100%); padding: 8px 10px; pointer-events: auto; max-height: 46dvh; min-height: 0; flex: 0 1 auto; overflow: auto; overscroll-behavior: contain; }
+#bt-q-choices { grid-template-columns: repeat(2,minmax(0,1fr)); }
+#bt-q-choices button { min-height: 44px; overflow-wrap: anywhere; }
+.bt-touch { position: static; width: min(420px,100%); gap: 5px; flex-wrap: nowrap; flex-shrink: 0; pointer-events: auto; }
+.bt-touch button { height: auto; min-height: 44px; min-width: 44px; touch-action: none; padding: 4px; }
+.bt-touch button:active { background: #30506b; border-color: #e6c775; }
+@media (pointer: coarse), (max-width: 640px) {
+  .bt-touch { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .bt-status { gap: 5px; }
+  .bt-tags { gap: 3px; flex: 1 1 52%; max-width: 54%; }
+  .bt-inst { flex: 1 1 46%; padding: 6px; font-size: 11px; }
+  .bt-big { font-size: 26px; }
+  .bt-row span { margin-left: 0; font-size: 10px; }
+  .bt-tag { font-size: 11px; padding: 4px 5px; border-radius: 6px; }
+  #bt-comms #ez-nav { flex: 1 1 auto; width: auto; font-size: 11px; gap: 4px; }
+  #bt-comms #ez-nav .ezn-face { display: none; }
+  #bt-comms .bb-jukebox { flex: 0 0 100px; }
+  #bt-comms .bb-jukebox-frame { width: 90px; height: 51px; }
+  #bt-comms .bb-jukebox .bbj-label { font-size: 10px; padding-right: 44px; }
+  #bt-q-text { font-size: 14px; margin: 4px 0; }
+  #bt-q-choices button { font-size: 12px; padding: 5px 7px; }
+  #bt-q-fact { font-size: 12px; }
+  .bt-panel h1 { font-size: clamp(27px, 8vw, 46px); }
+}
+@media (max-height: 650px) and (max-width: 640px) {
+  #bt-comms .bb-jukebox-frame { width: 90px; height: 51px; }
+  #bt-hud { gap: 3px; }
+  .bt-quiz { max-height: 42dvh; }
+  .bt-alarms > .bt-toast { font-size: 11px; max-height: 2.8em; overflow: auto; pointer-events: auto; }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  #bt-hud { grid-template: "status dock" auto "comms dock" auto "alarms dock" minmax(0,1fr) / minmax(0, 1fr) minmax(0, 1fr); }
+  .bt-status { flex-direction: column; }
+  .bt-tags { max-width: 100%; grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .bt-inst { width: 100%; flex: 0 0 auto; }
+  .bt-dock { justify-content: flex-end; }
+  .bt-quiz { max-height: calc(100dvh - 112px); }
+  #bt-comms .bb-jukebox-frame { width: 90px; height: 51px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bt-alarm, #bt-heat.hot, #ez-nav.talk .ezn-face { animation: none !important; }
+  #ez-nav .ezn-arrow { transition: none !important; }
+}
+body > #ez-nav { box-sizing: border-box; max-width: calc(100vw - 16px); }
+
+/* The shared phone drawer keeps its ownership of gauges, messages, voice and music.
+   The quiz is an active driving task, not a drawer; keep it above the controls. */
+.ph-on #bt-hud { grid-template: "dock" minmax(0,1fr) / minmax(0,1fr); }
+.ph-on #bt-hud > :is(.bt-status,.bt-comms,.bt-alarms) { display: none; }
+.ph-on .bt-dock { justify-content: flex-end; }
+.ph-on #bt-quiz { max-height: 52dvh; }
+.ph-on #ph-sheet .ezn-mute, .ph-on #ph-sheet .bbj-off { min-width: 44px; min-height: 44px; }
+.ph-on #ph-sheet .bbj-label { padding-right: 44px; min-height: 44px; white-space: normal; }
+@media (orientation: portrait) {
+  .ph-on #ph-sheet { max-height: 35dvh; }
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .ph-on #bt-hud { grid-template: ". dock" minmax(0,1fr) / minmax(0,1fr) minmax(0,1fr); }
+  .ph-on #bt-quiz { max-height: calc(100dvh - 112px); }
+}

@@ -1,0 +1,1636 @@
+{
+  "version": "after",
+  "profile": "desktop",
+  "viewport": [
+    960,
+    540
+  ],
+  "errors": [],
+  "shader": [],
+  "missing": [],
+  "problems": [],
+  "readyMs": 5913,
+  "menu": {
+    "phase": "menu",
+    "view": "cab",
+    "s": 900,
+    "mph": 0,
+    "notch": 0,
+    "brake": 0,
+    "dir": 1,
+    "quiz": false,
+    "quizDone": false,
+    "buttons": [],
+    "panels": {
+      ".bt-inst": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-mile": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-gps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-next": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-net": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-feed": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-board": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-quiz": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#ez-nav": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-toast": [
+        0,
+        0,
+        0,
+        0
+      ],
+      ".bt-touch": [
+        0,
+        0,
+        0,
+        0
+      ],
+      ".bb-jukebox": null
+    },
+    "fog": 900,
+    "canvas": [
+      960,
+      540
+    ],
+    "docWidth": 960,
+    "render": {
+      "frame": 59,
+      "calls": 216,
+      "triangles": 181056,
+      "points": 0,
+      "lines": 0
+    },
+    "memory": {
+      "geometries": 223,
+      "textures": 10
+    },
+    "camera": [
+      -189611.61270649108,
+      60,
+      -34064.576185897924
+    ],
+    "fov": 64,
+    "cabVisible": false,
+    "leadVisible": true,
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "reduced": false
+  },
+  "menuRepeat": {
+    "phase": "menu",
+    "view": "cab",
+    "s": 900,
+    "mph": 0,
+    "notch": 0,
+    "brake": 0,
+    "dir": 1,
+    "quiz": false,
+    "quizDone": false,
+    "buttons": [],
+    "panels": {
+      ".bt-inst": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-mile": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-gps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-next": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-net": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-feed": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-board": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-quiz": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#ez-nav": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-toast": [
+        0,
+        0,
+        0,
+        0
+      ],
+      ".bt-touch": [
+        0,
+        0,
+        0,
+        0
+      ],
+      ".bb-jukebox": null
+    },
+    "fog": 900,
+    "canvas": [
+      960,
+      540
+    ],
+    "docWidth": 960,
+    "render": {
+      "frame": 62,
+      "calls": 218,
+      "triangles": 181136,
+      "points": 0,
+      "lines": 0
+    },
+    "memory": {
+      "geometries": 225,
+      "textures": 10
+    },
+    "camera": [
+      -189605.14302319172,
+      60,
+      -34061.373844233734
+    ],
+    "fov": 64,
+    "cabVisible": false,
+    "leadVisible": true,
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "reduced": false
+  },
+  "startMs": 416,
+  "launch": {
+    "phase": "run",
+    "view": "cab",
+    "s": 900,
+    "mph": 0,
+    "notch": 0,
+    "brake": 0,
+    "dir": 1,
+    "quiz": false,
+    "quizDone": false,
+    "buttons": [
+      {
+        "key": "ezn-mute",
+        "rect": [
+          375,
+          143.234375,
+          44,
+          44
+        ],
+        "hit": true,
+        "name": "Toggle Ezmerelda voice"
+      }
+    ],
+    "panels": {
+      ".bt-inst": [
+        672,
+        8,
+        280,
+        96
+      ],
+      "#bt-mile": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-gps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-next": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-net": [
+        8,
+        8,
+        65.90625,
+        28
+      ],
+      "#bt-feed": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-board": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-quiz": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#ez-nav": [
+        8,
+        110,
+        420,
+        110.484375
+      ],
+      "#bt-toast": [
+        156.1875,
+        226.484375,
+        647.609375,
+        29
+      ],
+      ".bt-touch": [
+        0,
+        0,
+        0,
+        0
+      ],
+      ".bb-jukebox": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "fog": 900,
+    "canvas": [
+      960,
+      540
+    ],
+    "docWidth": 960,
+    "render": {
+      "frame": 71,
+      "calls": 218,
+      "triangles": 181136,
+      "points": 0,
+      "lines": 0
+    },
+    "memory": {
+      "geometries": 225,
+      "textures": 10
+    },
+    "camera": [
+      -189590.7564984713,
+      60,
+      -34054.30772198454
+    ],
+    "fov": 64,
+    "cabVisible": false,
+    "leadVisible": true,
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "reduced": false
+  },
+  "movement": {
+    "phase": "run",
+    "view": "cab",
+    "s": 900.8476856054705,
+    "mph": 35.326877375031614,
+    "notch": 2,
+    "brake": 0,
+    "dir": 1,
+    "quiz": true,
+    "quizDone": true,
+    "buttons": [
+      {
+        "key": "ezn-mute",
+        "rect": [
+          375,
+          175.6875,
+          44,
+          44
+        ],
+        "hit": true,
+        "name": "Toggle Ezmerelda voice"
+      },
+      {
+        "key": "bbj-off",
+        "rect": [
+          907,
+          161,
+          44,
+          44
+        ],
+        "hit": true,
+        "name": "Stop music"
+      },
+      {
+        "key": "1  The Compromise of 1850",
+        "rect": [
+          182,
+          401.15625,
+          295,
+          44
+        ],
+        "hit": true,
+        "name": "1  The Compromise of 1850"
+      },
+      {
+        "key": "2  The Fugitive Slave Act",
+        "rect": [
+          483,
+          401.15625,
+          295,
+          44
+        ],
+        "hit": true,
+        "name": "2  The Fugitive Slave Act"
+      },
+      {
+        "key": "right",
+        "rect": [
+          182,
+          451.15625,
+          295,
+          44
+        ],
+        "hit": true,
+        "name": "3  The Missouri Compromise"
+      },
+      {
+        "key": "4  The Kansas-Nebraska Act",
+        "rect": [
+          483,
+          451.15625,
+          295,
+          44
+        ],
+        "hit": true,
+        "name": "4  The Kansas-Nebraska Act"
+      }
+    ],
+    "panels": {
+      ".bt-inst": [
+        672,
+        8,
+        280,
+        146
+      ],
+      "#bt-mile": [
+        8,
+        8,
+        202.625,
+        28
+      ],
+      "#bt-gps": [
+        8,
+        40,
+        202.625,
+        28
+      ],
+      "#bt-next": [
+        8,
+        72,
+        325.4375,
+        28
+      ],
+      "#bt-net": [
+        8,
+        104,
+        65.90625,
+        28
+      ],
+      "#bt-feed": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-board": [
+        685,
+        125,
+        254,
+        18
+      ],
+      "#bt-quiz": [
+        170,
+        336.859375,
+        620,
+        195.140625
+      ],
+      "#ez-nav": [
+        8,
+        160,
+        420,
+        75.390625
+      ],
+      "#bt-toast": [
+        247.734375,
+        288,
+        464.515625,
+        29
+      ],
+      ".bt-touch": [
+        0,
+        0,
+        0,
+        0
+      ],
+      ".bb-jukebox": [
+        762,
+        160,
+        190,
+        122
+      ]
+    },
+    "fog": 900,
+    "canvas": [
+      960,
+      540
+    ],
+    "docWidth": 960,
+    "render": {
+      "frame": 111,
+      "calls": 869,
+      "triangles": 188310,
+      "points": 0,
+      "lines": 0
+    },
+    "memory": {
+      "geometries": 993,
+      "textures": 64
+    },
+    "camera": [
+      -190124.91447761396,
+      3.7,
+      -34565.92707717128
+    ],
+    "fov": 64,
+    "cabVisible": true,
+    "leadVisible": false,
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "reduced": false
+  },
+  "cameraChange": {
+    "phase": "run",
+    "view": "chase",
+    "s": 901.6378315774989,
+    "mph": 35.3501826133867,
+    "notch": 2,
+    "brake": 0,
+    "dir": 1,
+    "quiz": true,
+    "quizDone": true,
+    "buttons": [
+      {
+        "key": "ezn-mute",
+        "rect": [
+          375,
+          175.6875,
+          44,
+          44
+        ],
+        "hit": true,
+        "name": "Toggle Ezmerelda voice"
+      },
+      {
+        "key": "bbj-off",
+        "rect": [
+          907,
+          161,
+          44,
+          44
+        ],
+        "hit": true,
+        "name": "Stop music"
+      },
+      {
+        "key": "1  The Compromise of 1850",
+        "rect": [
+          182,
+          401.15625,
+          295,
+          44
+        ],
+        "hit": true,
+        "name": "1  The Compromise of 1850"
+      },
+      {
+        "key": "2  The Fugitive Slave Act",
+        "rect": [
+          483,
+          401.15625,
+          295,
+          44
+        ],
+        "hit": true,
+        "name": "2  The Fugitive Slave Act"
+      },
+      {
+        "key": "right",
+        "rect": [
+          182,
+          451.15625,
+          295,
+          44
+        ],
+        "hit": true,
+        "name": "3  The Missouri Compromise"
+      },
+      {
+        "key": "4  The Kansas-Nebraska Act",
+        "rect": [
+          483,
+          451.15625,
+          295,
+          44
+        ],
+        "hit": true,
+        "name": "4  The Kansas-Nebraska Act"
+      }
+    ],
+    "panels": {
+      ".bt-inst": [
+        672,
+        8,
+        280,
+        146
+      ],
+      "#bt-mile": [
+        8,
+        8,
+        202.625,
+        28
+      ],
+      "#bt-gps": [
+        8,
+        40,
+        202.625,
+        28
+      ],
+      "#bt-next": [
+        8,
+        72,
+        325.4375,
+        28
+      ],
+      "#bt-net": [
+        8,
+        104,
+        65.90625,
+        28
+      ],
+      "#bt-feed": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-board": [
+        685,
+        125,
+        254,
+        18
+      ],
+      "#bt-quiz": [
+        170,
+        336.859375,
+        620,
+        195.140625
+      ],
+      "#ez-nav": [
+        8,
+        160,
+        420,
+        75.390625
+      ],
+      "#bt-toast": [
+        247.734375,
+        288,
+        464.515625,
+        29
+      ],
+      ".bt-touch": [
+        0,
+        0,
+        0,
+        0
+      ],
+      ".bb-jukebox": [
+        762,
+        160,
+        190,
+        122
+      ]
+    },
+    "fog": 900,
+    "canvas": [
+      960,
+      540
+    ],
+    "docWidth": 960,
+    "render": {
+      "frame": 112,
+      "calls": 869,
+      "triangles": 188310,
+      "points": 0,
+      "lines": 0
+    },
+    "memory": {
+      "geometries": 993,
+      "textures": 64
+    },
+    "camera": [
+      -190124.26457618517,
+      3.7,
+      -34565.4776789181
+    ],
+    "fov": 64,
+    "cabVisible": true,
+    "leadVisible": false,
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "reduced": false
+  },
+  "quiz": {
+    "phase": "run",
+    "view": "chase",
+    "s": 913.5578993902737,
+    "mph": 35.74047952700104,
+    "notch": 2,
+    "brake": 0,
+    "dir": 1,
+    "quiz": true,
+    "quizDone": false,
+    "buttons": [
+      {
+        "key": "ezn-mute",
+        "rect": [
+          375,
+          175.6875,
+          44,
+          44
+        ],
+        "hit": true,
+        "name": "Toggle Ezmerelda voice"
+      },
+      {
+        "key": "bbj-off",
+        "rect": [
+          907,
+          161,
+          44,
+          44
+        ],
+        "hit": true,
+        "name": "Stop music"
+      },
+      {
+        "key": "1  January 1, 1863",
+        "rect": [
+          182,
+          428,
+          295,
+          44
+        ],
+        "hit": true,
+        "name": "1  January 1, 1863"
+      },
+      {
+        "key": "2  December 6, 1865",
+        "rect": [
+          483,
+          428,
+          295,
+          44
+        ],
+        "hit": true,
+        "name": "2  December 6, 1865"
+      },
+      {
+        "key": "3  July 4, 1863",
+        "rect": [
+          182,
+          478,
+          295,
+          44
+        ],
+        "hit": true,
+        "name": "3  July 4, 1863"
+      },
+      {
+        "key": "4  April 9, 1865",
+        "rect": [
+          483,
+          478,
+          295,
+          44
+        ],
+        "hit": true,
+        "name": "4  April 9, 1865"
+      }
+    ],
+    "panels": {
+      ".bt-inst": [
+        672,
+        8,
+        280,
+        146
+      ],
+      "#bt-mile": [
+        8,
+        8,
+        202.625,
+        28
+      ],
+      "#bt-gps": [
+        8,
+        40,
+        202.625,
+        28
+      ],
+      "#bt-next": [
+        8,
+        72,
+        325.4375,
+        28
+      ],
+      "#bt-net": [
+        8,
+        104,
+        65.90625,
+        28
+      ],
+      "#bt-feed": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-board": [
+        685,
+        125,
+        254,
+        18
+      ],
+      "#bt-quiz": [
+        170,
+        363.703125,
+        620,
+        168.296875
+      ],
+      "#ez-nav": [
+        8,
+        160,
+        420,
+        75.390625
+      ],
+      "#bt-toast": [
+        0,
+        0,
+        0,
+        0
+      ],
+      ".bt-touch": [
+        0,
+        0,
+        0,
+        0
+      ],
+      ".bb-jukebox": [
+        762,
+        160,
+        190,
+        122
+      ]
+    },
+    "fog": 900,
+    "canvas": [
+      960,
+      540
+    ],
+    "docWidth": 960,
+    "render": {
+      "frame": 128,
+      "calls": 885,
+      "triangles": 190116,
+      "points": 0,
+      "lines": 0
+    },
+    "memory": {
+      "geometries": 994,
+      "textures": 64
+    },
+    "camera": [
+      -190184.99504829553,
+      22,
+      -34608.03057977137
+    ],
+    "fov": 64,
+    "cabVisible": false,
+    "leadVisible": true,
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "reduced": false
+  },
+  "choiceCount": 4,
+  "brakeHeld": {
+    "phase": "run",
+    "view": "chase",
+    "s": 925.0779329606247,
+    "mph": 71.11319824707275,
+    "notch": 2,
+    "brake": 0.15000000000000002,
+    "dir": 1,
+    "quiz": true,
+    "quizDone": true,
+    "buttons": [
+      {
+        "key": "ezn-mute",
+        "rect": [
+          375,
+          175.6875,
+          44,
+          44
+        ],
+        "hit": true,
+        "name": "Toggle Ezmerelda voice"
+      },
+      {
+        "key": "bbj-off",
+        "rect": [
+          907,
+          161,
+          44,
+          44
+        ],
+        "hit": true,
+        "name": "Stop music"
+      },
+      {
+        "key": "right",
+        "rect": [
+          182,
+          401.15625,
+          295,
+          44
+        ],
+        "hit": true,
+        "name": "1  January 1, 1863"
+      },
+      {
+        "key": "2  December 6, 1865",
+        "rect": [
+          483,
+          401.15625,
+          295,
+          44
+        ],
+        "hit": true,
+        "name": "2  December 6, 1865"
+      },
+      {
+        "key": "3  July 4, 1863",
+        "rect": [
+          182,
+          451.15625,
+          295,
+          44
+        ],
+        "hit": true,
+        "name": "3  July 4, 1863"
+      },
+      {
+        "key": "4  April 9, 1865",
+        "rect": [
+          483,
+          451.15625,
+          295,
+          44
+        ],
+        "hit": true,
+        "name": "4  April 9, 1865"
+      }
+    ],
+    "panels": {
+      ".bt-inst": [
+        672,
+        8,
+        280,
+        146
+      ],
+      "#bt-mile": [
+        8,
+        8,
+        202.625,
+        28
+      ],
+      "#bt-gps": [
+        8,
+        40,
+        202.625,
+        28
+      ],
+      "#bt-next": [
+        8,
+        72,
+        325.4375,
+        28
+      ],
+      "#bt-net": [
+        8,
+        104,
+        65.90625,
+        28
+      ],
+      "#bt-feed": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-board": [
+        685,
+        125,
+        254,
+        18
+      ],
+      "#bt-quiz": [
+        170,
+        336.859375,
+        620,
+        195.140625
+      ],
+      "#ez-nav": [
+        8,
+        160,
+        420,
+        75.390625
+      ],
+      "#bt-toast": [
+        244.296875,
+        288,
+        471.390625,
+        29
+      ],
+      ".bt-touch": [
+        0,
+        0,
+        0,
+        0
+      ],
+      ".bb-jukebox": [
+        762,
+        160,
+        190,
+        122
+      ]
+    },
+    "fog": 900,
+    "canvas": [
+      960,
+      540
+    ],
+    "docWidth": 960,
+    "render": {
+      "frame": 144,
+      "calls": 883,
+      "triangles": 190092,
+      "points": 0,
+      "lines": 0
+    },
+    "memory": {
+      "geometries": 994,
+      "textures": 64
+    },
+    "camera": [
+      -190175.52380807322,
+      22,
+      -34601.472617293155
+    ],
+    "fov": 64,
+    "cabVisible": false,
+    "leadVisible": true,
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "reduced": false
+  },
+  "brakeReleased": true,
+  "views": {
+    "cab": {
+      "phase": "audit",
+      "view": "cab",
+      "s": 9400,
+      "mph": 120,
+      "notch": 2,
+      "brake": 0.11079077615203338,
+      "dir": 1,
+      "quiz": false,
+      "quizDone": false,
+      "buttons": [
+        {
+          "key": "ezn-mute",
+          "rect": [
+            375,
+            175.6875,
+            44,
+            44
+          ],
+          "hit": false,
+          "name": "Toggle Ezmerelda voice"
+        },
+        {
+          "key": "bbj-off",
+          "rect": [
+            907,
+            161,
+            44,
+            44
+          ],
+          "hit": false,
+          "name": "Stop music"
+        }
+      ],
+      "panels": {
+        ".bt-inst": [
+          672,
+          8,
+          280,
+          146
+        ],
+        "#bt-mile": [
+          8,
+          8,
+          202.625,
+          28
+        ],
+        "#bt-gps": [
+          8,
+          40,
+          202.625,
+          28
+        ],
+        "#bt-next": [
+          8,
+          72,
+          325.4375,
+          28
+        ],
+        "#bt-net": [
+          8,
+          104,
+          65.90625,
+          28
+        ],
+        "#bt-feed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "#bt-board": [
+          685,
+          125,
+          254,
+          18
+        ],
+        "#bt-quiz": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "#ez-nav": [
+          8,
+          160,
+          420,
+          75.390625
+        ],
+        "#bt-toast": [
+          0,
+          0,
+          0,
+          0
+        ],
+        ".bt-touch": [
+          0,
+          0,
+          0,
+          0
+        ],
+        ".bb-jukebox": [
+          762,
+          160,
+          190,
+          122
+        ]
+      },
+      "fog": 900,
+      "canvas": [
+        960,
+        540
+      ],
+      "docWidth": 960,
+      "render": {
+        "frame": 152,
+        "calls": 674,
+        "triangles": 73078,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 1071,
+        "textures": 67
+      },
+      "camera": [
+        -182892.73227781642,
+        3.7,
+        -30186.63563004034
+      ],
+      "fov": 64,
+      "cabVisible": true,
+      "leadVisible": false,
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "reduced": false
+    },
+    "chase": {
+      "phase": "audit",
+      "view": "chase",
+      "s": 9400,
+      "mph": 120,
+      "notch": 2,
+      "brake": 0.11079077615203338,
+      "dir": 1,
+      "quiz": false,
+      "quizDone": false,
+      "buttons": [
+        {
+          "key": "ezn-mute",
+          "rect": [
+            375,
+            175.6875,
+            44,
+            44
+          ],
+          "hit": false,
+          "name": "Toggle Ezmerelda voice"
+        },
+        {
+          "key": "bbj-off",
+          "rect": [
+            907,
+            161,
+            44,
+            44
+          ],
+          "hit": false,
+          "name": "Stop music"
+        }
+      ],
+      "panels": {
+        ".bt-inst": [
+          672,
+          8,
+          280,
+          146
+        ],
+        "#bt-mile": [
+          8,
+          8,
+          202.625,
+          28
+        ],
+        "#bt-gps": [
+          8,
+          40,
+          202.625,
+          28
+        ],
+        "#bt-next": [
+          8,
+          72,
+          325.4375,
+          28
+        ],
+        "#bt-net": [
+          8,
+          104,
+          65.90625,
+          28
+        ],
+        "#bt-feed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "#bt-board": [
+          685,
+          125,
+          254,
+          18
+        ],
+        "#bt-quiz": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "#ez-nav": [
+          8,
+          160,
+          420,
+          75.390625
+        ],
+        "#bt-toast": [
+          0,
+          0,
+          0,
+          0
+        ],
+        ".bt-touch": [
+          0,
+          0,
+          0,
+          0
+        ],
+        ".bb-jukebox": [
+          762,
+          160,
+          190,
+          122
+        ]
+      },
+      "fog": 900,
+      "canvas": [
+        960,
+        540
+      ],
+      "docWidth": 960,
+      "render": {
+        "frame": 153,
+        "calls": 692,
+        "triangles": 75086,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 1071,
+        "textures": 67
+      },
+      "camera": [
+        -182962.67452268428,
+        22,
+        -30236.82409872715
+      ],
+      "fov": 64,
+      "cabVisible": false,
+      "leadVisible": true,
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "reduced": false
+    },
+    "side": {
+      "phase": "audit",
+      "view": "side",
+      "s": 9400,
+      "mph": 120,
+      "notch": 2,
+      "brake": 0.11079077615203338,
+      "dir": 1,
+      "quiz": false,
+      "quizDone": false,
+      "buttons": [
+        {
+          "key": "ezn-mute",
+          "rect": [
+            375,
+            175.6875,
+            44,
+            44
+          ],
+          "hit": false,
+          "name": "Toggle Ezmerelda voice"
+        },
+        {
+          "key": "bbj-off",
+          "rect": [
+            907,
+            161,
+            44,
+            44
+          ],
+          "hit": false,
+          "name": "Stop music"
+        }
+      ],
+      "panels": {
+        ".bt-inst": [
+          672,
+          8,
+          280,
+          146
+        ],
+        "#bt-mile": [
+          8,
+          8,
+          202.625,
+          28
+        ],
+        "#bt-gps": [
+          8,
+          40,
+          202.625,
+          28
+        ],
+        "#bt-next": [
+          8,
+          72,
+          325.4375,
+          28
+        ],
+        "#bt-net": [
+          8,
+          104,
+          65.90625,
+          28
+        ],
+        "#bt-feed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "#bt-board": [
+          685,
+          125,
+          254,
+          18
+        ],
+        "#bt-quiz": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "#ez-nav": [
+          8,
+          160,
+          420,
+          75.390625
+        ],
+        "#bt-toast": [
+          0,
+          0,
+          0,
+          0
+        ],
+        ".bt-touch": [
+          0,
+          0,
+          0,
+          0
+        ],
+        ".bb-jukebox": [
+          762,
+          160,
+          190,
+          122
+        ]
+      },
+      "fog": 900,
+      "canvas": [
+        960,
+        540
+      ],
+      "docWidth": 960,
+      "render": {
+        "frame": 154,
+        "calls": 520,
+        "triangles": 187084,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 1191,
+        "textures": 68
+      },
+      "camera": [
+        -182737.42984854523,
+        6,
+        -30132.805059779363
+      ],
+      "fov": 64,
+      "cabVisible": false,
+      "leadVisible": true,
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "reduced": false
+    },
+    "sky": {
+      "phase": "audit",
+      "view": "sky",
+      "s": 9400,
+      "mph": 120,
+      "notch": 2,
+      "brake": 0.11079077615203338,
+      "dir": 1,
+      "quiz": false,
+      "quizDone": false,
+      "buttons": [
+        {
+          "key": "ezn-mute",
+          "rect": [
+            375,
+            175.6875,
+            44,
+            44
+          ],
+          "hit": false,
+          "name": "Toggle Ezmerelda voice"
+        },
+        {
+          "key": "bbj-off",
+          "rect": [
+            907,
+            161,
+            44,
+            44
+          ],
+          "hit": false,
+          "name": "Stop music"
+        }
+      ],
+      "panels": {
+        ".bt-inst": [
+          672,
+          8,
+          280,
+          146
+        ],
+        "#bt-mile": [
+          8,
+          8,
+          202.625,
+          28
+        ],
+        "#bt-gps": [
+          8,
+          40,
+          202.625,
+          28
+        ],
+        "#bt-next": [
+          8,
+          72,
+          325.4375,
+          28
+        ],
+        "#bt-net": [
+          8,
+          104,
+          65.90625,
+          28
+        ],
+        "#bt-feed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "#bt-board": [
+          685,
+          125,
+          254,
+          18
+        ],
+        "#bt-quiz": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "#ez-nav": [
+          8,
+          160,
+          420,
+          75.390625
+        ],
+        "#bt-toast": [
+          0,
+          0,
+          0,
+          0
+        ],
+        ".bt-touch": [
+          0,
+          0,
+          0,
+          0
+        ],
+        ".bb-jukebox": [
+          762,
+          160,
+          190,
+          122
+        ]
+      },
+      "fog": 900,
+      "canvas": [
+        960,
+        540
+      ],
+      "docWidth": 960,
+      "render": {
+        "frame": 155,
+        "calls": 725,
+        "triangles": 77826,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 1202,
+        "textures": 70
+      },
+      "camera": [
+        -183117.64859294542,
+        180,
+        -30346.746969626223
+      ],
+      "fov": 64,
+      "cabVisible": false,
+      "leadVisible": true,
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "reduced": false
+    }
+  },
+  "finishedMs": {
+    "samples": [
+      16.90000000037253,
+      17.40000000037253,
+      22.09999999962747,
+      23.40000000037253,
+      39.200000000186265,
+      40,
+      40.39999999944121
+    ],
+    "p50": 23.40000000037253,
+    "p95": 40.39999999944121
+  }
+}

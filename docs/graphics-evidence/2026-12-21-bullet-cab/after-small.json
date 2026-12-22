@@ -1,0 +1,1466 @@
+{
+  "version": "after",
+  "profile": "small",
+  "viewport": [
+    320,
+    568
+  ],
+  "errors": [],
+  "shader": [],
+  "missing": [],
+  "problems": [],
+  "readyMs": 3551,
+  "menu": {
+    "phase": "menu",
+    "view": "cab",
+    "s": 900,
+    "mph": 0,
+    "notch": 0,
+    "brake": 0,
+    "dir": 1,
+    "quiz": false,
+    "quizDone": false,
+    "buttons": [],
+    "panels": {
+      ".bt-inst": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-mile": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-gps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-next": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-net": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-feed": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-board": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-quiz": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#ez-nav": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-toast": [
+        0,
+        0,
+        0,
+        0
+      ],
+      ".bt-touch": [
+        0,
+        0,
+        0,
+        0
+      ],
+      ".bb-jukebox": null
+    },
+    "fog": 900,
+    "canvas": [
+      320,
+      568
+    ],
+    "docWidth": 320,
+    "render": {
+      "frame": 66,
+      "calls": 24,
+      "triangles": 171498,
+      "points": 0,
+      "lines": 0
+    },
+    "memory": {
+      "geometries": 80,
+      "textures": 5
+    },
+    "camera": [
+      -189641.67466924762,
+      60,
+      -34079.666171495846
+    ],
+    "fov": 64,
+    "cabVisible": false,
+    "leadVisible": true,
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "reduced": true
+  },
+  "menuRepeat": {
+    "phase": "menu",
+    "view": "cab",
+    "s": 900,
+    "mph": 0,
+    "notch": 0,
+    "brake": 0,
+    "dir": 1,
+    "quiz": false,
+    "quizDone": false,
+    "buttons": [],
+    "panels": {
+      ".bt-inst": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-mile": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-gps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-next": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-net": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-feed": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-board": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-quiz": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#ez-nav": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-toast": [
+        0,
+        0,
+        0,
+        0
+      ],
+      ".bt-touch": [
+        0,
+        0,
+        0,
+        0
+      ],
+      ".bb-jukebox": null
+    },
+    "fog": 900,
+    "canvas": [
+      320,
+      568
+    ],
+    "docWidth": 320,
+    "render": {
+      "frame": 69,
+      "calls": 24,
+      "triangles": 171498,
+      "points": 0,
+      "lines": 0
+    },
+    "memory": {
+      "geometries": 80,
+      "textures": 5
+    },
+    "camera": [
+      -189641.67466924762,
+      60,
+      -34079.666171495846
+    ],
+    "fov": 64,
+    "cabVisible": false,
+    "leadVisible": true,
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "reduced": true
+  },
+  "startMs": 334,
+  "launch": {
+    "phase": "run",
+    "view": "cab",
+    "s": 900,
+    "mph": 0,
+    "notch": 0,
+    "brake": 0,
+    "dir": 1,
+    "quiz": false,
+    "quizDone": false,
+    "buttons": [
+      {
+        "key": "KeyS",
+        "rect": [
+          8,
+          467,
+          98,
+          44
+        ],
+        "hit": true,
+        "name": "Decrease throttle"
+      },
+      {
+        "key": "KeyW",
+        "rect": [
+          111,
+          467,
+          98,
+          44
+        ],
+        "hit": true,
+        "name": "Increase throttle"
+      },
+      {
+        "key": "brake",
+        "rect": [
+          214,
+          467,
+          98,
+          44
+        ],
+        "hit": true,
+        "name": "Hold service brake"
+      },
+      {
+        "key": "emerg",
+        "rect": [
+          8,
+          516,
+          98,
+          44
+        ],
+        "hit": true,
+        "name": "Hold emergency brake"
+      },
+      {
+        "key": "KeyH",
+        "rect": [
+          111,
+          516,
+          98,
+          44
+        ],
+        "hit": true,
+        "name": "Sound horn"
+      },
+      {
+        "key": "KeyV",
+        "rect": [
+          214,
+          516,
+          98,
+          44
+        ],
+        "hit": true,
+        "name": "Change camera"
+      }
+    ],
+    "panels": {
+      ".bt-inst": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-mile": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-gps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-next": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-net": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-feed": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-board": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-quiz": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#ez-nav": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-toast": [
+        0,
+        0,
+        0,
+        0
+      ],
+      ".bt-touch": [
+        8,
+        467,
+        304,
+        93
+      ],
+      ".bb-jukebox": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "fog": 900,
+    "canvas": [
+      320,
+      568
+    ],
+    "docWidth": 320,
+    "render": {
+      "frame": 76,
+      "calls": 21,
+      "triangles": 171406,
+      "points": 0,
+      "lines": 0
+    },
+    "memory": {
+      "geometries": 80,
+      "textures": 5
+    },
+    "camera": [
+      -189641.67466924762,
+      60,
+      -34079.666171495846
+    ],
+    "fov": 64,
+    "cabVisible": false,
+    "leadVisible": true,
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "reduced": true
+  },
+  "movement": {
+    "phase": "run",
+    "view": "cab",
+    "s": 900.0094854275947,
+    "mph": 35.093620523831596,
+    "notch": 2,
+    "brake": 0,
+    "dir": 1,
+    "quiz": true,
+    "quizDone": true,
+    "buttons": [
+      {
+        "key": "1  2020",
+        "rect": [
+          20,
+          331.609375,
+          137,
+          44
+        ],
+        "hit": true,
+        "name": "1  2020"
+      },
+      {
+        "key": "2  1999",
+        "rect": [
+          163,
+          331.609375,
+          137,
+          44
+        ],
+        "hit": true,
+        "name": "2  1999"
+      },
+      {
+        "key": "right",
+        "rect": [
+          20,
+          381.609375,
+          137,
+          44
+        ],
+        "hit": true,
+        "name": "3  2016"
+      },
+      {
+        "key": "4  2008",
+        "rect": [
+          163,
+          381.609375,
+          137,
+          44
+        ],
+        "hit": true,
+        "name": "4  2008"
+      },
+      {
+        "key": "KeyS",
+        "rect": [
+          8,
+          467,
+          98,
+          44
+        ],
+        "hit": true,
+        "name": "Decrease throttle"
+      },
+      {
+        "key": "KeyW",
+        "rect": [
+          111,
+          467,
+          98,
+          44
+        ],
+        "hit": true,
+        "name": "Increase throttle"
+      },
+      {
+        "key": "brake",
+        "rect": [
+          214,
+          467,
+          98,
+          44
+        ],
+        "hit": true,
+        "name": "Hold service brake"
+      },
+      {
+        "key": "emerg",
+        "rect": [
+          8,
+          516,
+          98,
+          44
+        ],
+        "hit": true,
+        "name": "Hold emergency brake"
+      },
+      {
+        "key": "KeyH",
+        "rect": [
+          111,
+          516,
+          98,
+          44
+        ],
+        "hit": true,
+        "name": "Sound horn"
+      },
+      {
+        "key": "KeyV",
+        "rect": [
+          214,
+          516,
+          98,
+          44
+        ],
+        "hit": true,
+        "name": "Change camera"
+      }
+    ],
+    "panels": {
+      ".bt-inst": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-mile": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-gps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-next": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-net": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-feed": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-board": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-quiz": [
+        8,
+        261.828125,
+        304,
+        199.171875
+      ],
+      "#ez-nav": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-toast": [
+        60,
+        8,
+        252,
+        33.59375
+      ],
+      ".bt-touch": [
+        8,
+        467,
+        304,
+        93
+      ],
+      ".bb-jukebox": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "fog": 900,
+    "canvas": [
+      320,
+      568
+    ],
+    "docWidth": 320,
+    "render": {
+      "frame": 112,
+      "calls": 832,
+      "triangles": 187526,
+      "points": 0,
+      "lines": 0
+    },
+    "memory": {
+      "geometries": 879,
+      "textures": 62
+    },
+    "camera": [
+      -190125.60390401428,
+      3.7,
+      -34566.403806420174
+    ],
+    "fov": 84.95774647887325,
+    "cabVisible": true,
+    "leadVisible": false,
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "reduced": true
+  },
+  "cameraChange": {
+    "phase": "run",
+    "view": "chase",
+    "s": 908.1352823547943,
+    "mph": 35.28714685408692,
+    "notch": 2,
+    "brake": 0,
+    "dir": 1,
+    "quiz": false,
+    "quizDone": false,
+    "buttons": [
+      {
+        "key": "KeyS",
+        "rect": [
+          8,
+          467,
+          98,
+          44
+        ],
+        "hit": true,
+        "name": "Decrease throttle"
+      },
+      {
+        "key": "KeyW",
+        "rect": [
+          111,
+          467,
+          98,
+          44
+        ],
+        "hit": true,
+        "name": "Increase throttle"
+      },
+      {
+        "key": "brake",
+        "rect": [
+          214,
+          467,
+          98,
+          44
+        ],
+        "hit": true,
+        "name": "Hold service brake"
+      },
+      {
+        "key": "emerg",
+        "rect": [
+          8,
+          516,
+          98,
+          44
+        ],
+        "hit": true,
+        "name": "Hold emergency brake"
+      },
+      {
+        "key": "KeyH",
+        "rect": [
+          111,
+          516,
+          98,
+          44
+        ],
+        "hit": true,
+        "name": "Sound horn"
+      },
+      {
+        "key": "KeyV",
+        "rect": [
+          214,
+          516,
+          98,
+          44
+        ],
+        "hit": true,
+        "name": "Change camera"
+      }
+    ],
+    "panels": {
+      ".bt-inst": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-mile": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-gps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-next": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-net": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-feed": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-board": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-quiz": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#ez-nav": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-toast": [
+        0,
+        0,
+        0,
+        0
+      ],
+      ".bt-touch": [
+        8,
+        467,
+        304,
+        93
+      ],
+      ".bb-jukebox": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "fog": 900,
+    "canvas": [
+      320,
+      568
+    ],
+    "docWidth": 320,
+    "render": {
+      "frame": 124,
+      "calls": 756,
+      "triangles": 188656,
+      "points": 0,
+      "lines": 0
+    },
+    "memory": {
+      "geometries": 880,
+      "textures": 64
+    },
+    "camera": [
+      -190189.45560104566,
+      22,
+      -34611.11412394603
+    ],
+    "fov": 64,
+    "cabVisible": false,
+    "leadVisible": true,
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "reduced": true
+  },
+  "quiz": {
+    "phase": "run",
+    "view": "chase",
+    "s": 919.5020353261326,
+    "mph": 35.64595165338304,
+    "notch": 2,
+    "brake": 0,
+    "dir": 1,
+    "quiz": true,
+    "quizDone": false,
+    "buttons": [
+      {
+        "key": "1  The Combahee",
+        "rect": [
+          20,
+          357,
+          137,
+          44
+        ],
+        "hit": true,
+        "name": "1  The Combahee"
+      },
+      {
+        "key": "2  The Savannah",
+        "rect": [
+          163,
+          357,
+          137,
+          44
+        ],
+        "hit": true,
+        "name": "2  The Savannah"
+      },
+      {
+        "key": "3  The Potomac",
+        "rect": [
+          20,
+          407,
+          137,
+          44
+        ],
+        "hit": true,
+        "name": "3  The Potomac"
+      },
+      {
+        "key": "4  The James",
+        "rect": [
+          163,
+          407,
+          137,
+          44
+        ],
+        "hit": true,
+        "name": "4  The James"
+      },
+      {
+        "key": "KeyS",
+        "rect": [
+          8,
+          467,
+          98,
+          44
+        ],
+        "hit": true,
+        "name": "Decrease throttle"
+      },
+      {
+        "key": "KeyW",
+        "rect": [
+          111,
+          467,
+          98,
+          44
+        ],
+        "hit": true,
+        "name": "Increase throttle"
+      },
+      {
+        "key": "brake",
+        "rect": [
+          214,
+          467,
+          98,
+          44
+        ],
+        "hit": true,
+        "name": "Hold service brake"
+      },
+      {
+        "key": "emerg",
+        "rect": [
+          8,
+          516,
+          98,
+          44
+        ],
+        "hit": true,
+        "name": "Hold emergency brake"
+      },
+      {
+        "key": "KeyH",
+        "rect": [
+          111,
+          516,
+          98,
+          44
+        ],
+        "hit": true,
+        "name": "Sound horn"
+      },
+      {
+        "key": "KeyV",
+        "rect": [
+          214,
+          516,
+          98,
+          44
+        ],
+        "hit": true,
+        "name": "Change camera"
+      }
+    ],
+    "panels": {
+      ".bt-inst": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-mile": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-gps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-next": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-net": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-feed": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-board": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-quiz": [
+        8,
+        287.21875,
+        304,
+        173.78125
+      ],
+      "#ez-nav": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-toast": [
+        0,
+        0,
+        0,
+        0
+      ],
+      ".bt-touch": [
+        8,
+        467,
+        304,
+        93
+      ],
+      ".bb-jukebox": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "fog": 900,
+    "canvas": [
+      320,
+      568
+    ],
+    "docWidth": 320,
+    "render": {
+      "frame": 140,
+      "calls": 754,
+      "triangles": 188632,
+      "points": 0,
+      "lines": 0
+    },
+    "memory": {
+      "geometries": 880,
+      "textures": 64
+    },
+    "camera": [
+      -190180.11089466303,
+      22,
+      -34604.6426758175
+    ],
+    "fov": 64,
+    "cabVisible": false,
+    "leadVisible": true,
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "reduced": true
+  },
+  "choiceCount": 4,
+  "brakeHeld": {
+    "phase": "run",
+    "view": "chase",
+    "s": 946.757794086381,
+    "mph": 71.04942278952055,
+    "notch": 2,
+    "brake": 0.31348049999998107,
+    "dir": 1,
+    "quiz": false,
+    "quizDone": false,
+    "buttons": [
+      {
+        "key": "KeyS",
+        "rect": [
+          8,
+          467,
+          98,
+          44
+        ],
+        "hit": true,
+        "name": "Decrease throttle"
+      },
+      {
+        "key": "KeyW",
+        "rect": [
+          111,
+          467,
+          98,
+          44
+        ],
+        "hit": true,
+        "name": "Increase throttle"
+      },
+      {
+        "key": "brake",
+        "rect": [
+          214,
+          467,
+          98,
+          44
+        ],
+        "hit": true,
+        "name": "Hold service brake"
+      },
+      {
+        "key": "emerg",
+        "rect": [
+          8,
+          516,
+          98,
+          44
+        ],
+        "hit": true,
+        "name": "Hold emergency brake"
+      },
+      {
+        "key": "KeyH",
+        "rect": [
+          111,
+          516,
+          98,
+          44
+        ],
+        "hit": true,
+        "name": "Sound horn"
+      },
+      {
+        "key": "KeyV",
+        "rect": [
+          214,
+          516,
+          98,
+          44
+        ],
+        "hit": true,
+        "name": "Change camera"
+      }
+    ],
+    "panels": {
+      ".bt-inst": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-mile": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-gps": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-next": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-net": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-feed": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-board": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-quiz": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#ez-nav": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "#bt-toast": [
+        0,
+        0,
+        0,
+        0
+      ],
+      ".bt-touch": [
+        8,
+        467,
+        304,
+        93
+      ],
+      ".bb-jukebox": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "fog": 900,
+    "canvas": [
+      320,
+      568
+    ],
+    "docWidth": 320,
+    "render": {
+      "frame": 161,
+      "calls": 751,
+      "triangles": 188606,
+      "points": 0,
+      "lines": 0
+    },
+    "memory": {
+      "geometries": 880,
+      "textures": 64
+    },
+    "camera": [
+      -190157.70481611323,
+      22,
+      -34589.123486197794
+    ],
+    "fov": 64,
+    "cabVisible": false,
+    "leadVisible": true,
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "reduced": true
+  },
+  "brakeReleased": true,
+  "drawer": {
+    "visible": true,
+    "gauge": "71",
+    "quizInDock": true,
+    "ezInDrawer": true,
+    "musicInDrawer": true
+  },
+  "views": {
+    "cab": {
+      "phase": "audit",
+      "view": "cab",
+      "s": 9400,
+      "mph": 120,
+      "notch": 2,
+      "brake": 0.016647212838363984,
+      "dir": 1,
+      "quiz": true,
+      "quizDone": false,
+      "buttons": [
+        {
+          "key": "1  Doctor",
+          "rect": [
+            20,
+            357,
+            137,
+            44
+          ],
+          "hit": false,
+          "name": "1  Doctor"
+        },
+        {
+          "key": "2  Pilot",
+          "rect": [
+            163,
+            357,
+            137,
+            44
+          ],
+          "hit": false,
+          "name": "2  Pilot"
+        },
+        {
+          "key": "3  Senator",
+          "rect": [
+            20,
+            407,
+            137,
+            44
+          ],
+          "hit": false,
+          "name": "3  Senator"
+        },
+        {
+          "key": "4  Millionaire",
+          "rect": [
+            163,
+            407,
+            137,
+            44
+          ],
+          "hit": false,
+          "name": "4  Millionaire"
+        },
+        {
+          "key": "KeyS",
+          "rect": [
+            8,
+            467,
+            98,
+            44
+          ],
+          "hit": false,
+          "name": "Decrease throttle"
+        },
+        {
+          "key": "KeyW",
+          "rect": [
+            111,
+            467,
+            98,
+            44
+          ],
+          "hit": false,
+          "name": "Increase throttle"
+        },
+        {
+          "key": "brake",
+          "rect": [
+            214,
+            467,
+            98,
+            44
+          ],
+          "hit": false,
+          "name": "Hold service brake"
+        },
+        {
+          "key": "emerg",
+          "rect": [
+            8,
+            516,
+            98,
+            44
+          ],
+          "hit": false,
+          "name": "Hold emergency brake"
+        },
+        {
+          "key": "KeyH",
+          "rect": [
+            111,
+            516,
+            98,
+            44
+          ],
+          "hit": false,
+          "name": "Sound horn"
+        },
+        {
+          "key": "KeyV",
+          "rect": [
+            214,
+            516,
+            98,
+            44
+          ],
+          "hit": false,
+          "name": "Change camera"
+        }
+      ],
+      "panels": {
+        ".bt-inst": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "#bt-mile": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "#bt-gps": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "#bt-next": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "#bt-net": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "#bt-feed": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "#bt-board": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "#bt-quiz": [
+          8,
+          287.21875,
+          304,
+          173.78125
+        ],
+        "#ez-nav": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "#bt-toast": [
+          0,
+          0,
+          0,
+          0
+        ],
+        ".bt-touch": [
+          8,
+          467,
+          304,
+          93
+        ],
+        ".bb-jukebox": [
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      "fog": 900,
+      "canvas": [
+        320,
+        568
+      ],
+      "docWidth": 320,
+      "render": {
+        "frame": 188,
+        "calls": 597,
+        "triangles": 72104,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 944,
+        "textures": 64
+      },
+      "camera": [
+        -182892.73227781642,
+        3.7,
+        -30186.63563004034
+      ],
+      "fov": 84.95774647887325,
+      "cabVisible": true,
+      "leadVisible": false,
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "reduced": true
+    }
+  },
+  "finishedMs": {
+    "samples": [
+      8.100000000558794,
+      8.600000000558794,
+      10.899999999441206,
+      12.700000000186265,
+      15.799999999813735,
+      16,
+      20.899999999441206
+    ],
+    "p50": 12.700000000186265,
+    "p95": 20.899999999441206
+  }
+}

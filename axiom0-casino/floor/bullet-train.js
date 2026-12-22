@@ -34,6 +34,7 @@ renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75)); renderer.shadowMap.ena
 $('stage').append(renderer.domElement);
 const scene = new THREE.Scene(), SKY = new THREE.Color(0x9cc4e4); scene.background = SKY; scene.fog = new THREE.Fog(SKY, 1500, 22000);
 const camera = new THREE.PerspectiveCamera(64, innerWidth / innerHeight, 0.1, 120000);
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const cab = new TrainCab(); camera.add(cab.group);
 scene.add(camera); scene.add(new THREE.HemisphereLight(0xdfeeff, 0x4a5a3a, 1.1));
 const sun = new THREE.DirectionalLight(0xfff1d6, 2.4); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -90, right: 90, top: 90, bottom: -90, near: 1, far: 900 }); scene.add(sun, sun.target);
@@ -227,6 +228,10 @@ const MISSOURI = { kc: ['techN9ne', 'rich', 'fatTone', 'popper'], mid: ['techN9n
 document.querySelectorAll('[data-dir]').forEach((b) => b.addEventListener('click', () => start(+b.dataset.dir)));
 function start(dir) {
   audioOn(); if (!jukebox) jukebox = createJukebox(); jukebox.warmUp();
+  // On phones the shared drawer owns these live nodes and its music policy; only dock on desktop.
+  if (!window.PhoneHud) $('bt-comms').append($('ez-nav'), document.querySelector('.bb-jukebox'));
+  $('ez-nav').querySelector('.ezn-mute').setAttribute('aria-label', 'Toggle Ezmerelda voice');
+  document.querySelector('.bbj-off').setAttribute('aria-label', 'Stop music');
   st.riders = [...document.querySelectorAll('.bt-rider input')].map((i, k) => ({ name: (i.value || `Rider ${k + 1}`).trim().slice(0, 18), right: 0, wrong: 0 }));
   tr = new Train(); Object.assign(st, { top: 0, phase: 'run', dir, s: dir > 0 ? STATION.kc : STATION.stl, rate: 1, turn: 0, quiz: null, lastSlot: quizSlot(), derail: null, cow: null, cowNext: rnd(150, 300), horned: -1e9, said: {}, place: null, notch: 0 });
   cars.forEach((c) => { c.visible = true; }); trackCow.visible = false;
@@ -286,8 +291,19 @@ addEventListener('keydown', (e) => {
   if (e.code === 'BracketLeft') { st.rate = Math.max(1, st.rate / 2); toast(`Time ×${st.rate}`, 1000); }
 });
 addEventListener('keyup', (e) => keys.delete(e.code)); addEventListener('blur', () => keys.clear());
-const touch = {}; document.querySelectorAll('[data-t]').forEach((b) => { const k = b.dataset.t; b.addEventListener('pointerdown', (ev) => { ev.preventDefault(); touch[k] = true; }); for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) b.addEventListener(ev, () => { touch[k] = false; }); });
-document.querySelectorAll('[data-k]').forEach((b) => b.addEventListener('click', () => dispatchEvent(new KeyboardEvent('keydown', { code: b.dataset.k }))));
+const touch = {};
+function releaseTouch() { touch.brake = touch.emerg = false; }
+addEventListener('blur', releaseTouch);
+document.addEventListener('visibilitychange', () => { if (document.hidden) releaseTouch(); });
+document.querySelectorAll('[data-t]').forEach((b) => {
+  const k = b.dataset.t;
+  b.addEventListener('pointerdown', (ev) => { ev.preventDefault(); b.setPointerCapture(ev.pointerId); touch[k] = true; });
+  for (const event of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(event, () => { touch[k] = false; });
+  b.addEventListener('keydown', (ev) => { if (ev.code === 'Space' || ev.code === 'Enter') { ev.preventDefault(); ev.stopPropagation(); touch[k] = true; } });
+  b.addEventListener('keyup', (ev) => { if (ev.code === 'Space' || ev.code === 'Enter') { ev.preventDefault(); ev.stopPropagation(); touch[k] = false; } });
+  b.addEventListener('blur', () => { touch[k] = false; });
+});
+document.querySelectorAll('[data-k]').forEach((b) => b.addEventListener('click', () => { dispatchEvent(new KeyboardEvent('keydown', { code: b.dataset.k })); dispatchEvent(new KeyboardEvent('keyup', { code: b.dataset.k })); }));
 let drag = null; renderer.domElement.addEventListener('pointerdown', (ev) => { drag = ev.clientX; }); addEventListener('pointerup', () => { drag = null; }); addEventListener('pointermove', (ev) => { if (drag === null) return; st.look -= (ev.clientX - drag) * 0.005; drag = ev.clientX; });
 
 /* ---------------- the run ---------------- */
@@ -324,7 +340,7 @@ function arrive() {
   $('bt-end-title').textContent = st.dir > 0 ? 'ST. LOUIS · GATEWAY STATION' : 'KANSAS CITY · UNION STATION';
   $('bt-end-text').textContent = `Everybody made it. ${(tr.odo / 1609).toFixed(0)} miles at up to ${Math.round(st.top || 0)} mph. +${pay} AFK (${v.afk.toLocaleString()} AFK). ${scoreLine()}`;
   { const hj = heistJob('courier'); if (hj) $('bt-end-text').textContent += ' ' + hj; }
-  $('bt-end').hidden = false; $('bt-hud').hidden = true; $('bt-quiz').hidden = true; say('Station stop. Everybody off — everybody alive.');
+  $('bt-end').hidden = false; $('bt-hud').hidden = true; $('bt-quiz').hidden = true; if (!window.PhoneHud) document.body.append($('ez-nav')); say('Station stop. Everybody off — everybody alive.');
 }
 function scoreLine() { return 'Trivia: ' + st.riders.map((r) => `${r.name} ${r.right} right, ${r.wrong} wrong`).join(' · ') + '.'; }
 function nearTown() { const m = mileAtIdx(idxAt(st.s)); let best = STOPS[0]; for (const s of STOPS) if (Math.abs(s.mile - m) < Math.abs(best.mile - m)) best = s; return best.town.split(' ·')[0].replace(/\b\w+/g, (w) => w[0] + w.slice(1).toLowerCase()); }
@@ -366,14 +382,20 @@ function loop(now) {
   if (st.derail) { const D = st.derail; D.t += dt; cars.forEach((c, k) => { const P = D.parts[k], fwd = Math.max(0, D.v - D.t * 30) * dt * Math.max(0, 1 - k * 0.05); c.position.x += Math.sin(c.rotation.y) * fwd + P.vx * dt; c.position.z += Math.cos(c.rotation.y) * fwd + P.vz * dt; c.position.y = Math.max(1.6, c.position.y + P.vy * dt); P.vy -= 9.8 * dt; if (c.position.y <= 1.61) { P.vx *= 0.9; P.vz *= 0.9; P.spin.multiplyScalar(0.9); } c.rotation.x += P.spin.x * dt; c.rotation.y += P.spin.y * dt * 0.3; c.rotation.z += P.spin.z * dt * 1.5; }); }
   else placeTrain(st.s, st.dir, st.t);
   const lead = cars[0], h = lead.rotation.y;
-  const rs = rcum[idxAt(st.phase === 'menu' ? STATION.kc + st.t * 40 : st.s)];
-  streamTraffic(dt, rs); if ((st.decoT = (st.decoT || 0) - 1) <= 0) { st.decoT = 3; streamDecor(st.phase === 'menu' ? STATION.kc + st.t * 40 : st.s); for (const c of herd) { const p = trackAt(st.s + c.ds), x = p.x + nx[p.i] * c.o, z = p.z + nz[p.i] * c.o; if (Math.abs(c.m.position.x - x) + Math.abs(c.m.position.z - z) > 4000 || !c.set) { c.set = 1; c.m.position.set(x, 0, z); c.m.rotation.y = c.yaw; } if ((c.m.position.x - lead.position.x) ** 2 + (c.m.position.z - lead.position.z) ** 2 > 5000 ** 2) { c.ds = rnd(2000, 7000) * st.dir; c.set = 0; } } }
+  const menuT = reducedMotion.matches ? 0 : st.t;
+  const rs = rcum[idxAt(st.phase === 'menu' ? STATION.kc + menuT * 40 : st.s)];
+  streamTraffic(dt, rs); if ((st.decoT = (st.decoT || 0) - 1) <= 0) { st.decoT = 3; streamDecor(st.phase === 'menu' ? STATION.kc + menuT * 40 : st.s); for (const c of herd) { const p = trackAt(st.s + c.ds), x = p.x + nx[p.i] * c.o, z = p.z + nz[p.i] * c.o; if (Math.abs(c.m.position.x - x) + Math.abs(c.m.position.z - z) > 4000 || !c.set) { c.set = 1; c.m.position.set(x, 0, z); c.m.rotation.y = c.yaw; } if ((c.m.position.x - lead.position.x) ** 2 + (c.m.position.z - lead.position.z) ** 2 > 5000 ** 2) { c.ds = rnd(2000, 7000) * st.dir; c.set = 0; } } }
   // cameras
-  if (st.phase === 'menu') { const p = trackAt(STATION.kc + 600 + st.t * 40), a = st.t * 0.06; camera.position.set(p.x + Math.sin(a) * 160, 60, p.z + Math.cos(a) * 160); camera.lookAt(p.x, 5, p.z); }
+  if (st.phase === 'menu') { const p = trackAt(STATION.kc + 600 + menuT * 40), a = menuT * 0.06; camera.position.set(p.x + Math.sin(a) * 160, 60, p.z + Math.cos(a) * 160); camera.lookAt(p.x, 5, p.z); }
   else if (st.view === 'cab' && !st.derail) { camera.position.set(lead.position.x + Math.sin(h) * (CAR_L / 2 + 3), 3.7, lead.position.z + Math.cos(h) * (CAR_L / 2 + 4)); camera.rotation.set(-0.1, h + Math.PI + st.look, THREE.MathUtils.degToRad(tr.tilt) * 0.5, 'YXZ'); }
   else if (st.view === 'chase') { const hh = h + st.look, tgt = V3(lead.position.x - Math.sin(hh) * 70, 22, lead.position.z - Math.cos(hh) * 70); camera.position.copy(tgt); camera.lookAt(lead.position.x + Math.sin(h) * 60, 3, lead.position.z + Math.cos(h) * 60); }
   else if (st.view === 'sky') { camera.position.set(lead.position.x - Math.sin(h) * 260, 180, lead.position.z - Math.cos(h) * 260); camera.lookAt(lead.position.x + Math.sin(h) * 200, 0, lead.position.z + Math.cos(h) * 200); }
   else { if (!st.sideAt || Math.hypot(st.sideAt.x - lead.position.x, st.sideAt.z - lead.position.z) > 900) { const p = trackAt(st.s + st.dir * Math.min(700, 40 + tr.v * 2.5)); st.sideAt = V3(p.x + nx[p.i] * 45, 6, p.z + nz[p.i] * 45); } camera.position.copy(st.sideAt); camera.lookAt(lead.position.x, 3, lead.position.z); }
+  // Portrait cab framing: retain horizontal instrument visibility without stretching
+  // the metre-scale cockpit or changing the other three camera perspectives.
+  const cabFov = st.phase !== 'menu' && st.view === 'cab' && !st.derail && camera.aspect < 1
+    ? Math.min(90, 64 + (1 - camera.aspect) * 48) : 64;
+  if (camera.fov !== cabFov) { camera.fov = cabFov; camera.updateProjectionMatrix(); }
   ground.position.set(Math.round(camera.position.x / 1000) * 1000, -0.6, Math.round(camera.position.z / 1000) * 1000);
   sun.position.set(lead.position.x + 150, 320, lead.position.z + 100); sun.target.position.copy(lead.position);
   imagery.update(dt, camera.position.x, camera.position.z, Math.max(30, camera.position.y));

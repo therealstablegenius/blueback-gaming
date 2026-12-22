@@ -1,0 +1,381 @@
+Full build and regular test suites at synced parent 76d6faa (candidate train/phone HUD patch):
+
+--- build ---
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> axiom-vlt@4.0.0 build:casino
+> node deploy/build-casino.mjs
+
+Built full casino: /workspace/scratch/0e4cfd8c1c80/bullet-cab-work/dist-casino
+Floor uses existing checked-in Blueback opening; separate HRM cut not in source.
+
+--- unit ---
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> axiom-vlt@4.0.0 test
+> node --test test-tables.mjs tests.mjs test-slot-receipts.mjs test-parlor.mjs && node peer-pay.cjs --self-test
+
+✔ every parlor game finishes, solo and two-player, and never shows hidden cards (777.49374ms)
+✔ spades: follow suit, spades stay closed until broken, nil and bags score (1.178525ms)
+✔ bid whist: the dealer is stuck when everyone passes, and the kitty is a book (0.681055ms)
+✔ hold’em: best five of seven, fold hands the pot over (4.582022ms)
+✔ video poker pays 9/6 Jacks or Better; low pairs pay nothing (0.74399ms)
+✔ three card poker: straight beats flush; dealer must reach queen-high (0.440804ms)
+✔ pai gow: a foul is refused; the house way keeps a valid split (144.382367ms)
+✔ bingo lines and trucker calls (1.119326ms)
+✔ Root three variants: actual receipt renderer displays honest settled values and clears old results (42.368601ms)
+✔ Blueback five themes: actual receipt renderer displays honest settled values and clears old results (2.156896ms)
+✔ Orbital Slots: actual receipt renderer displays honest settled values and clears old results (2.603921ms)
+✔ Oracle Classic: actual receipt renderer displays honest settled values and clears old results (5.944506ms)
+✔ all interfaces use actual completed settlement, not animation or gross return (6.85501ms)
+✔ poker kickers, wheel, full house and straight flush (7.030906ms)
+✔ baccarat natural and banker three vs player third card eight (21.642237ms)
+✔ ten two-seat rooms over HTTP with retries, private hands and reconnect (5111.774285ms)
+✔ Ezmerelda accepts only a style choice and defaults locally on model errors (6.357017ms)
+✔ solo tables: the house takes seat two in all ten games, keeps its cards private and cannot sign in (3174.204813ms)
+✔ no sign-in wall: a guest seat in one call, solo vs the labeled AI house, open tables public, guest can claim a name (201.924682ms)
+✔ three game formats, reel weights and exact math (1.987921ms)
+✔ classic 10x only when all 3 special symbols align (0.696472ms)
+✔ HMAC outcomes deterministic and seed commitment correct (68.531719ms)
+✔ Peer hosted checkout validates an authorized intent, live disabled by default (1.482158ms)
+✔ full authenticated machine flow and accounting (623.993513ms)
+✔ admin settings, fleet pairing, telemetry, OTA and protected fairness (797.005658ms)
+✔ casino lobby: all ten two-seat game modes, account isolation, room joining, redaction and idempotency (480.70581ms)
+✔ table rules: blackjack values, Tunk spreads, Pitty Pat matching, craps contract + odds settlement and field (1.790127ms)
+✔ Blueback Royale is offered once to cabinets that predate it; an operator who turns it off keeps it off (6.860875ms)
+✔ responsible play is enforced by the server: daily loss cap (lower now, raise in 24 h), reality check every 30 min, spin-rate cap (218.853511ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9400.422557
+PASS: 22 Peer Pay adapter checks (mock transport; zero real transfers).
+
+--- release ---
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> axiom-vlt@4.0.0 test:release
+> node --test --test-concurrency=1 test-full-casino.mjs test-oracle-world.mjs test-chess.mjs test-truth-ave.mjs
+
+✔ a visitor table seats two players, validates every move and keeps Fischer clocks (14.872047ms)
+✔ tables survive a restart, a reconnecting player resumes with the private token, and clocks flag (2.037035ms)
+✔ draws by agreement need both players; a player who leaves mid-game resigns (0.734849ms)
+✔ chess messages ride the presence socket and are rate limited (3.055592ms)
+✔ the four immortal games replay legally to checkmate and their turning points are the famous moves (52.292101ms)
+✔ every fallback Gauntlet puzzle is legal and its solution mates (3.750931ms)
+✔ the opening book is built from legal lines and names the opening (43.452885ms)
+✔ mind space finds pins, forks, x-rays and batteries; outposts are pawn-proof (3.280642ms)
+✔ flow, multipliers, overdrive and ranks (1.329827ms)
+✔ Howard talks trash without crossing lines; every paragraph fits the subtitles (0.939317ms)
+✔ broadcast PGN parsing: round ids, games, clocks and the LIVE / EXPLORE timeline (2.208363ms)
+✔ policies: the floor and the Stockfish worker may compile WebAssembly, nothing may eval (0.403879ms)
+✔ the build ships the chess modules, Stockfish with its GPL licence, and chess.js (1196.366737ms)
+✔ the AFROTRON promo ships web-sized and is mounted in the world (763.094123ms)
+✔ full casino build contains real media, game links, all cabinets and 3D portals (1.753486ms)
+✔ scope CSP only to pages requiring the existing 3D or standalone rendering (0.566946ms)
+✔ staged site preview serves all game URLs and the actual backend (94.060093ms)
+✔ served voice controls, captions and hashes belong to the stamped casino build (229.550915ms)
+✔ Genesis Rotation is seeded with every band and no invented links (1.64336ms)
+✔ stage queue accepts https links only and validates every field (1.107472ms)
+✔ stage queue persists, versions, and keeps the current track unless told otherwise (1.383879ms)
+✔ presence shares only clean names and short clean chat (0.650021ms)
+✔ every Ezmerelda Oracle reading passes her guardrail and fits the panel (7.059956ms)
+✔ floor policy allows the stage streams and queue sync, nothing else new (0.313072ms)
+✔ the build ships the Oracle world modules, bloom and HLS (1368.027933ms)
+✔ presence hub relays only validated position, emotes and chat, and announces leaving (1.333383ms)
+✔ Live & Local presets are the TV Lounge sources: KCMO Channel 2 first (0.655089ms)
+✔ server and admin-panel preset lists are identical (0.499574ms)
+✔ Q64.64 fixed point round-trips positive and negative metres (1.947911ms)
+✔ WGS84 projection anchors Independence & The Paseo at the origin and places Home NE of it (0.203567ms)
+✔ spatial hash returns each collider once even when it spans many cells (0.603101ms)
+✔ the runner core is deterministic, blocked by walls, lands on roofs and mantles low ledges (63.953297ms)
+✔ Howard's singularity field: tether drains only when he is awake and close; resistance slows it (36.364586ms)
+✔ blackbody colour runs amber at 3200K to violet-white at 11500K (0.52325ms)
+✔ armory: swept hits cannot tunnel at Mach 4; Coil Lance strips the shield; catalog matches the spec (3.95505ms)
+✔ live runner grid relays clean positions, keeps world presence separate and checks rescue range (24.453488ms)
+✔ Truth Ave is served under the floor policy and linked from the Oracle 3D world (1.485452ms)
+✔ the build ships every Truth Ave module beside the shared three.module.js (2.500815ms)
+✔ Soul-Ledger persists binds, the auction refunds the losing side, and only one player can be Howard (64.718762ms)
+✔ streetcars and buses are moving platforms: runners ride their roofs and get pushed clear (7.025945ms)
+✔ clip recorder keeps 20 s and centres the window on the closest brush with Howard (2.090946ms)
+✔ the real Kansas City sun: noon due south in December, golden hour at sunset, night after dark (1.118558ms)
+✔ car radio only plays real YouTube links; traffic keeps right and the rail line stays clear (3.131766ms)
+✔ street combat: crews miss more at range, at speed and against cars; guns run dry without reserve ammo (1.966438ms)
+✔ stolen cars: drive forward, bounce off buildings, and parked cars stay clear of the city blocks (104.958839ms)
+✔ PC movement (EngineFeelCore): no catapult — walk/sprint settle to target speed, air speed never builds up, jump 8.6 m/s, momentum slide decays (29.309839ms)
+✔ Killa City Arena hub: waves, validated hits + kill credit, ledger, extraction checks, PvP armor, rate limits (51.911281ms)
+✔ Howard openings: a different dark opening every start; Ezmerelda (Ollama) only picks an index among approved lines (10.776225ms)
+✔ Killa City Arena page: client layout matches the server arena blocks (0.736993ms)
+✔ opening shuffle remembers each mode when browser storage rejects access (0.385322ms)
+✔ Hallway V2: flagship + 100 interchangeable scenes, five themed doors, door art and scene files present (2.156435ms)
+✔ Truth Ave v2 kit: City Hall skyline + PBR materials ship as scenery only; Howard keeps his procedural face and mole (3.268683ms)
+✔ KC storefronts: seven brand storefronts reserve real-arterial lots, face the street, solid only behind the awning (2.052597ms)
+✔ Everything on by default on every device; ?quality=low and ?kit=off / ?kit-off= switch pieces off (13.494609ms)
+✔ Truth Ave city surfaces: world-space zip brick/limestone/dark brick on buildings, wet asphalt + sidewalk, windows kept (2.127381ms)
+✔ Missouri cities: KC unchanged; St. Louis, Columbia and Jefferson City profiles are complete and routed (5.616678ms)
+✔ I-70 across Missouri: real exit list, town stops, missions, troopers, live feeds link out (2.208113ms)
+✔ Truth Ave street bikes and fists: parked bikes steal on V, punches drop people and draw heat (12.576382ms)
+✔ hallway v3: three zones, chess on the games wall, Missouri cities as plaques under Truth Ave (1.323217ms)
+✔ I-70 is the transportation layer: leave a city, drive, roll into the next in the same ride (3.63731ms)
+✔ comms: channels, whispers, pins, voice signalling — same city only, filtered, nothing about AFK (1.348485ms)
+✔ Blueback Estates: deeds, true-scale GPS, the jet takes off, cruises and autolands on the strip (558.040026ms)
+✔ I-70 GPS follows the real interstate, and the manual covers every game and the rules (1.333814ms)
+✔ real place names stay real in other cities (highway, live feeds, chat are never rewritten) (0.624132ms)
+✔ the hangar: every aircraft takes off, cruises near its book speed and autolands on the 1,200 m strip (1905.94604ms)
+✔ real Missouri terrain: Terrarium elevation decodes, estates sit level on their real ground, the land rolls beyond (5.902077ms)
+✔ the stable: breeds with real roles, the Clydesdale team, the Mounted Patrol and three missions (162.117802ms)
+✔ Ezmerelda co-pilot, music by place, horse-chase soundtrack and sounds (3.854567ms)
+✔ farm life: twice-daily checks, the field, member alerts; Air Patrol; the Ledger Run (122.911763ms)
+✔ Ozark Deep: decompression model, the cave, the town, wildlife, wiring and the diving pack (366.603366ms)
+✔ Truth Ave is Kansas City only: St. Louis, Columbia and Jefferson City are the Ledger games (2.593334ms)
+✔ Sky Run: paramotor launch, glide, fuel, tricks, GPX, the two food runs and the Air Patrol helicopter (42.026371ms)
+✔ Start Yo Diesel: Truck It Up! rules match the board (all 288 moves), a full game, the truck, the page (19.568871ms)
+✔ River Run: the speedboat, the river towns and miles, the budget, the Great Loop, the page (3.502836ms)
+✔ River Run art never covers active play; menu and results keep their artwork (3.629527ms)
+✔ Show-Me Bullet: 600 mph rules, heat, wrong answers surge it, cows, the trivia bank, the train room on the hub, the page (13.28035ms)
+✔ Show-Me Bullet original cab and responsive training controls are shipped with unchanged train core (2.367413ms)
+✔ Sky Run wing upgrade: brake surge, ground effect and the flare, the two-body roll, the procedural wing ships (1.846236ms)
+✔ Ranch raids: the hub runs the fight — owner online or away, hits, deeds change hands, the loser's toll reaches the winner (3.983631ms)
+✔ Ranch raids: the rules on the device — deed lost and the ranch starts over, toll, gun from the Truth Ave armory (1.158348ms)
+✔ Blueback Heist: prep jobs from the other games, what they buy, the door hack, the split, crews and Howard's shared shield on the hub, the page (6.043971ms)
+✔ Inside the house: four floors, the switchback stairs both ways, the walls, MF DOOM on every TV (official uploads), the TV picture fit (8.292003ms)
+✔ PROSPECT: the garage, ranks, street jobs in the Truth Ave streets, world jobs from every game, the warehouse, crews on the hub, the page (3.63839ms)
+✔ PASEO: the real route, Howard and his lines, the fight, the mansion one-on-one and the babies, the pay, KC time and weather, the page (6.345666ms)
+✔ SHE DEVIL (game 18): six missions on six kinds of wheels and wings, her hex, the wife, the exes, the brothers, KCPD, 18 gems, the story, the score, the page (4.708886ms)
+✔ The Kansas City Werewolf: London is a complete, routed, left-hand city with its set pieces (1.124687ms)
+✔ London: all nine nightmares can be won, are optional, and carry their rewards to the Beast (35.116143ms)
+✔ Movement record: skipped steps are counted, the hash covers the whole state, and SHA-256 seals chain in order (104.389381ms)
+✔ Run record: every 3D game counts cut time, hashes full-precision state and seals it (6.458907ms)
+✔ London plays the same at 30, 60 and 144 frames a second (25.425198ms)
+✔ London: a guided raven catches a runner who jogs straight, and a late sidestep usually beats it (12.207933ms)
+✔ London: the wolf shifts, burns rage, howls and turns back; only London loads it (1.97486ms)
+✔ London: the moon rises with the stages, is full at Stage 5, turns the wolf and keeps wolves out of cars (1.181052ms)
+✔ London and every overseas game play the overseas mix, artists in turn (0.690021ms)
+✔ Truth Ave privacy policy: public page, short link, and linked inside the game (0.399914ms)
+✔ every live game has its own privacy policy, reachable and linked (5.223943ms)
+✔ London original asset preview streams 16 verified model payloads and both texture tiers, on in London with an off switch (13.179148ms)
+✔ Phones: only the controller stays on screen; every read-out pulls up from one drawer (3.300261ms)
+✔ Show-Me Bullet: every moment on the clock has a question (1.409948ms)
+ℹ tests 99
+ℹ suites 0
+ℹ pass 99
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9822.674166
+
+--- saas ---
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> axiom-vlt@4.0.0 test:saas
+> node --test test-saas.mjs
+
+✔ trusted host registry rejects wildcard, aliases, malformed input and cross-tenant key reuse (1.780577ms)
+✔ AWS adapter isolates sessions, rooms, admin, Oracle, cache and persisted ledgers (1304.898901ms)
+✔ managed SaaS disables unaudited Ollama, keeps public asset cache scoped and gates voice by proof (750.966437ms)
+✔ AWS pilot has encrypted retained storage, private compute, scoped TLS and single writer (9.792258ms)
+✔ ALB append mode uses only the controlled last IP for rate limits (1000.599105ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3400.81
+
+Final sync to 2fa63da (includes upstream Oracle drawer closure and Pitty Pat fix; no changes to those from this graphics patch):
+
+--- build ---
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> axiom-vlt@4.0.0 build:casino
+> node deploy/build-casino.mjs
+
+Built full casino: /workspace/scratch/0e4cfd8c1c80/bullet-cab-work/dist-casino
+Floor uses existing checked-in Blueback opening; separate HRM cut not in source.
+
+--- unit ---
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> axiom-vlt@4.0.0 test
+> node --test test-tables.mjs tests.mjs test-slot-receipts.mjs test-parlor.mjs && node peer-pay.cjs --self-test
+
+✔ every parlor game finishes, solo and two-player, and never shows hidden cards (332.241323ms)
+✔ spades: follow suit, spades stay closed until broken, nil and bags score (1.675766ms)
+✔ bid whist: the dealer is stuck when everyone passes, and the kitty is a book (0.420734ms)
+✔ hold’em: best five of seven, fold hands the pot over (0.783952ms)
+✔ video poker pays 9/6 Jacks or Better; low pairs pay nothing (0.899857ms)
+✔ three card poker: straight beats flush; dealer must reach queen-high (0.443959ms)
+✔ pai gow: a foul is refused; the house way keeps a valid split (85.797104ms)
+✔ bingo lines and trucker calls (1.211487ms)
+✔ Root three variants: actual receipt renderer displays honest settled values and clears old results (23.932969ms)
+✔ Blueback five themes: actual receipt renderer displays honest settled values and clears old results (2.828163ms)
+✔ Orbital Slots: actual receipt renderer displays honest settled values and clears old results (1.480392ms)
+✔ Oracle Classic: actual receipt renderer displays honest settled values and clears old results (2.281079ms)
+✔ all interfaces use actual completed settlement, not animation or gross return (12.763547ms)
+✔ poker kickers, wheel, full house and straight flush (1.285337ms)
+✔ baccarat natural and banker three vs player third card eight (0.815489ms)
+✔ Pitty Pat resolves an impossible match without recycling forever (0.913627ms)
+✔ Pitty Pat keeps a possible match in the recycle pile playable (1.925533ms)
+✔ ten two-seat rooms over HTTP with retries, private hands and reconnect (4074.078822ms)
+✔ Ezmerelda accepts only a style choice and defaults locally on model errors (2.170062ms)
+✔ solo tables: the house takes seat two in all ten games, keeps its cards private and cannot sign in (729.649293ms)
+✔ no sign-in wall: a guest seat in one call, solo vs the labeled AI house, open tables public, guest can claim a name (127.80475ms)
+✔ three game formats, reel weights and exact math (1.326109ms)
+✔ classic 10x only when all 3 special symbols align (0.523058ms)
+✔ HMAC outcomes deterministic and seed commitment correct (42.749607ms)
+✔ Peer hosted checkout validates an authorized intent, live disabled by default (1.393301ms)
+✔ full authenticated machine flow and accounting (386.93692ms)
+✔ admin settings, fleet pairing, telemetry, OTA and protected fairness (377.115937ms)
+✔ casino lobby: all ten two-seat game modes, account isolation, room joining, redaction and idempotency (694.573132ms)
+✔ table rules: blackjack values, Tunk spreads, Pitty Pat matching, craps contract + odds settlement and field (1.992685ms)
+✔ Blueback Royale is offered once to cabinets that predate it; an operator who turns it off keeps it off (15.27611ms)
+✔ responsible play is enforced by the server: daily loss cap (lower now, raise in 24 h), reality check every 30 min, spin-rate cap (220.483863ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5252.692159
+PASS: 22 Peer Pay adapter checks (mock transport; zero real transfers).
+
+--- release ---
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> axiom-vlt@4.0.0 test:release
+> node --test --test-concurrency=1 test-full-casino.mjs test-oracle-world.mjs test-chess.mjs test-truth-ave.mjs
+
+✔ a visitor table seats two players, validates every move and keeps Fischer clocks (34.54331ms)
+✔ tables survive a restart, a reconnecting player resumes with the private token, and clocks flag (3.479638ms)
+✔ draws by agreement need both players; a player who leaves mid-game resigns (1.483588ms)
+✔ chess messages ride the presence socket and are rate limited (7.400141ms)
+✔ the four immortal games replay legally to checkmate and their turning points are the famous moves (133.934276ms)
+✔ every fallback Gauntlet puzzle is legal and its solution mates (3.559379ms)
+✔ the opening book is built from legal lines and names the opening (33.798826ms)
+✔ mind space finds pins, forks, x-rays and batteries; outposts are pawn-proof (2.839533ms)
+✔ flow, multipliers, overdrive and ranks (1.168002ms)
+✔ Howard talks trash without crossing lines; every paragraph fits the subtitles (0.770362ms)
+✔ broadcast PGN parsing: round ids, games, clocks and the LIVE / EXPLORE timeline (2.047478ms)
+✔ policies: the floor and the Stockfish worker may compile WebAssembly, nothing may eval (0.383499ms)
+✔ the build ships the chess modules, Stockfish with its GPL licence, and chess.js (767.549001ms)
+✔ the AFROTRON promo ships web-sized and is mounted in the world (632.74264ms)
+✔ full casino build contains real media, game links, all cabinets and 3D portals (2.182792ms)
+✔ scope CSP only to pages requiring the existing 3D or standalone rendering (4.478525ms)
+✔ staged site preview serves all game URLs and the actual backend (206.57009ms)
+✔ served voice controls, captions and hashes belong to the stamped casino build (110.164114ms)
+✔ Genesis Rotation is seeded with every band and no invented links (2.536656ms)
+✔ stage queue accepts https links only and validates every field (1.507574ms)
+✔ stage queue persists, versions, and keeps the current track unless told otherwise (1.974708ms)
+✔ presence shares only clean names and short clean chat (0.833187ms)
+✔ every Ezmerelda Oracle reading passes her guardrail and fits the panel (8.551908ms)
+✔ floor policy allows the stage streams and queue sync, nothing else new (0.831104ms)
+✔ the build ships the Oracle world modules, bloom and HLS (940.251056ms)
+✔ presence hub relays only validated position, emotes and chat, and announces leaving (1.2132ms)
+✔ Live & Local presets are the TV Lounge sources: KCMO Channel 2 first (2.553ms)
+✔ server and admin-panel preset lists are identical (1.252158ms)
+✔ Q64.64 fixed point round-trips positive and negative metres (2.593662ms)
+✔ WGS84 projection anchors Independence & The Paseo at the origin and places Home NE of it (0.250118ms)
+✔ spatial hash returns each collider once even when it spans many cells (0.703721ms)
+✔ the runner core is deterministic, blocked by walls, lands on roofs and mantles low ledges (55.161096ms)
+✔ Howard's singularity field: tether drains only when he is awake and close; resistance slows it (12.233831ms)
+✔ blackbody colour runs amber at 3200K to violet-white at 11500K (0.340484ms)
+✔ armory: swept hits cannot tunnel at Mach 4; Coil Lance strips the shield; catalog matches the spec (3.001797ms)
+✔ live runner grid relays clean positions, keeps world presence separate and checks rescue range (29.483297ms)
+✔ Truth Ave is served under the floor policy and linked from the Oracle 3D world (1.278789ms)
+✔ the build ships every Truth Ave module beside the shared three.module.js (23.488126ms)
+✔ Soul-Ledger persists binds, the auction refunds the losing side, and only one player can be Howard (100.54103ms)
+✔ streetcars and buses are moving platforms: runners ride their roofs and get pushed clear (7.347692ms)
+✔ clip recorder keeps 20 s and centres the window on the closest brush with Howard (2.548023ms)
+✔ the real Kansas City sun: noon due south in December, golden hour at sunset, night after dark (1.708507ms)
+✔ car radio only plays real YouTube links; traffic keeps right and the rail line stays clear (3.561171ms)
+✔ street combat: crews miss more at range, at speed and against cars; guns run dry without reserve ammo (2.389815ms)
+✔ stolen cars: drive forward, bounce off buildings, and parked cars stay clear of the city blocks (68.742539ms)
+✔ PC movement (EngineFeelCore): no catapult — walk/sprint settle to target speed, air speed never builds up, jump 8.6 m/s, momentum slide decays (33.119001ms)
+✔ Killa City Arena hub: waves, validated hits + kill credit, ledger, extraction checks, PvP armor, rate limits (47.650799ms)
+✔ Howard openings: a different dark opening every start; Ezmerelda (Ollama) only picks an index among approved lines (10.594729ms)
+✔ Killa City Arena page: client layout matches the server arena blocks (0.858114ms)
+✔ opening shuffle remembers each mode when browser storage rejects access (0.534776ms)
+✔ Hallway V2: flagship + 100 interchangeable scenes, five themed doors, door art and scene files present (1.334733ms)
+✔ Truth Ave v2 kit: City Hall skyline + PBR materials ship as scenery only; Howard keeps his procedural face and mole (0.990283ms)
+✔ KC storefronts: seven brand storefronts reserve real-arterial lots, face the street, solid only behind the awning (11.561909ms)
+✔ Everything on by default on every device; ?quality=low and ?kit=off / ?kit-off= switch pieces off (2.451758ms)
+✔ Truth Ave city surfaces: world-space zip brick/limestone/dark brick on buildings, wet asphalt + sidewalk, windows kept (1.071616ms)
+✔ Missouri cities: KC unchanged; St. Louis, Columbia and Jefferson City profiles are complete and routed (1.591069ms)
+✔ I-70 across Missouri: real exit list, town stops, missions, troopers, live feeds link out (2.147929ms)
+✔ Truth Ave street bikes and fists: parked bikes steal on V, punches drop people and draw heat (0.794528ms)
+✔ hallway v3: three zones, chess on the games wall, Missouri cities as plaques under Truth Ave (0.665574ms)
+✔ I-70 is the transportation layer: leave a city, drive, roll into the next in the same ride (2.619921ms)
+✔ comms: channels, whispers, pins, voice signalling — same city only, filtered, nothing about AFK (1.493372ms)
+✔ Blueback Estates: deeds, true-scale GPS, the jet takes off, cruises and autolands on the strip (421.557938ms)
+✔ I-70 GPS follows the real interstate, and the manual covers every game and the rules (1.493783ms)
+✔ real place names stay real in other cities (highway, live feeds, chat are never rewritten) (0.866807ms)
+✔ the hangar: every aircraft takes off, cruises near its book speed and autolands on the 1,200 m strip (2040.088875ms)
+✔ real Missouri terrain: Terrarium elevation decodes, estates sit level on their real ground, the land rolls beyond (7.427432ms)
+✔ the stable: breeds with real roles, the Clydesdale team, the Mounted Patrol and three missions (138.604333ms)
+✔ Ezmerelda co-pilot, music by place, horse-chase soundtrack and sounds (2.24743ms)
+✔ farm life: twice-daily checks, the field, member alerts; Air Patrol; the Ledger Run (52.53218ms)
+✔ Ozark Deep: decompression model, the cave, the town, wildlife, wiring and the diving pack (159.128107ms)
+✔ Truth Ave is Kansas City only: St. Louis, Columbia and Jefferson City are the Ledger games (1.441645ms)
+✔ Sky Run: paramotor launch, glide, fuel, tricks, GPX, the two food runs and the Air Patrol helicopter (28.537732ms)
+✔ Start Yo Diesel: Truck It Up! rules match the board (all 288 moves), a full game, the truck, the page (19.094028ms)
+✔ River Run: the speedboat, the river towns and miles, the budget, the Great Loop, the page (23.064566ms)
+✔ River Run art never covers active play; menu and results keep their artwork (2.485199ms)
+✔ Show-Me Bullet: 600 mph rules, heat, wrong answers surge it, cows, the trivia bank, the train room on the hub, the page (34.296026ms)
+✔ Show-Me Bullet original cab and responsive training controls are shipped with unchanged train core (6.548748ms)
+✔ Sky Run wing upgrade: brake surge, ground effect and the flare, the two-body roll, the procedural wing ships (2.159217ms)
+✔ Ranch raids: the hub runs the fight — owner online or away, hits, deeds change hands, the loser's toll reaches the winner (8.004933ms)
+✔ Ranch raids: the rules on the device — deed lost and the ranch starts over, toll, gun from the Truth Ave armory (6.181594ms)
+✔ Blueback Heist: prep jobs from the other games, what they buy, the door hack, the split, crews and Howard's shared shield on the hub, the page (35.334762ms)
+✔ Inside the house: four floors, the switchback stairs both ways, the walls, MF DOOM on every TV (official uploads), the TV picture fit (10.366756ms)
+✔ PROSPECT: the garage, ranks, street jobs in the Truth Ave streets, world jobs from every game, the warehouse, crews on the hub, the page (12.78984ms)
+✔ PASEO: the real route, Howard and his lines, the fight, the mansion one-on-one and the babies, the pay, KC time and weather, the page (10.889905ms)
+✔ SHE DEVIL (game 18): six missions on six kinds of wheels and wings, her hex, the wife, the exes, the brothers, KCPD, 18 gems, the story, the score, the page (12.756389ms)
+✔ The Kansas City Werewolf: London is a complete, routed, left-hand city with its set pieces (1.567965ms)
+✔ London: all nine nightmares can be won, are optional, and carry their rewards to the Beast (77.62716ms)
+✔ Movement record: skipped steps are counted, the hash covers the whole state, and SHA-256 seals chain in order (255.759344ms)
+✔ Run record: every 3D game counts cut time, hashes full-precision state and seals it (33.739097ms)
+✔ London plays the same at 30, 60 and 144 frames a second (81.882398ms)
+✔ London: a guided raven catches a runner who jogs straight, and a late sidestep usually beats it (28.434095ms)
+✔ London: the wolf shifts, burns rage, howls and turns back; only London loads it (1.774767ms)
+✔ London: the moon rises with the stages, is full at Stage 5, turns the wolf and keeps wolves out of cars (1.748056ms)
+✔ London and every overseas game play the overseas mix, artists in turn (0.737202ms)
+✔ Truth Ave privacy policy: public page, short link, and linked inside the game (0.567506ms)
+✔ every live game has its own privacy policy, reachable and linked (11.066642ms)
+✔ London original asset preview streams 16 verified model payloads and both texture tiers, on in London with an off switch (19.858912ms)
+✔ Phones: only the controller stays on screen; every read-out pulls up from one drawer (3.329131ms)
+✔ Show-Me Bullet: every moment on the clock has a question (1.736399ms)
+ℹ tests 99
+ℹ suites 0
+ℹ pass 99
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9753.209424
+
+--- saas ---
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> axiom-vlt@4.0.0 test:saas
+> node --test test-saas.mjs
+
+✔ trusted host registry rejects wildcard, aliases, malformed input and cross-tenant key reuse (2.31411ms)
+✔ AWS adapter isolates sessions, rooms, admin, Oracle, cache and persisted ledgers (1274.939581ms)
+✔ managed SaaS disables unaudited Ollama, keeps public asset cache scoped and gates voice by proof (661.769486ms)
+✔ AWS pilot has encrypted retained storage, private compute, scoped TLS and single writer (1.924853ms)
+✔ ALB append mode uses only the controlled last IP for rate limits (758.937917ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3019.662137

@@ -940,6 +940,23 @@ test('Show-Me Bullet: 600 mph rules, heat, wrong answers surge it, cows, the tri
  assert.match(fs.readFileSync('axiom0-casino/floor/index.html', 'utf8'), /wc-train" href="\/train"/); assert.ok(fs.readFileSync('axiom0-casino/floor/manual.html', 'utf8').includes('id="bullet-train"'));
 });
 
+test('Show-Me Bullet original cab and responsive training controls are shipped with unchanged train core', async () => {
+ const fs = await import('node:fs');
+ const read = f => fs.readFileSync('axiom0-casino/floor/' + f, 'utf8');
+ const html = read('bullet-train.html'), css = read('bullet-train.css'), js = read('bullet-train.js'), cab = read('bullet-cab.js');
+ assert.match(html, /class="bt-touch" role="group" aria-label="Train controls"/);
+ for (const label of ['Decrease throttle','Increase throttle','Hold service brake','Hold emergency brake','Sound horn','Change camera']) assert.ok(html.includes('aria-label="' + label + '"'));
+ assert.match(html, /class="bt-dock">\s*<div id="bt-quiz"[\s\S]+class="bt-touch"/);
+ for (const id of ['bt-hud','bt-quiz','bt-q-choices','bt-atp','bt-cow','bt-over','bt-board','bt-toast','bt-comms']) assert.equal(html.split('id="' + id + '"').length, 2, id);
+ assert.match(css, /min-height: 44px/); assert.match(css, /prefers-reduced-motion: reduce/);
+ assert.match(js, /lostpointercapture/); assert.match(js, /visibilitychange/);
+ assert.match(js, /document.body.append\(\$\('ez-nav'\)\); say\('Station stop/);
+ assert.match(cab, /new THREE.ExtrudeGeometry/); assert.match(cab, /new THREE.DataTexture/); assert.match(cab, /batchStaticCab\(this.group\)/); assert.match(js, /camera.fov !== cabFov/); assert.match(cab, /roughnessMap/);
+ assert.match(cab, /this.reducedMotion.matches/); assert.match(cab, /this.levers.master.rotation.x = -t.notch/);
+ const H = await floor('phone-hud.js'); for (const path of ['/train','/bullet-train','/show-me-bullet','/casino-floor/bullet-train.html']) assert.equal(H.pageKey(path),'bullet-train');
+ assert.match(js, /if \(!window.PhoneHud\) \$\('bt-comms'\).append/);
+});
+
 test('Sky Run wing upgrade: brake surge, ground effect and the flare, the two-body roll, the procedural wing ships', async () => {
  const fs = await import('node:fs');
  const P = await floor('paramotor-core.js');

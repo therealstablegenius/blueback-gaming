@@ -23,19 +23,29 @@
   <p class="bt-fine"><span id="bt-best"></span> Right answers pay +2 AFK. Bring them in alive for +400 AFK plus 10 per right answer. <span id="bt-credit"></span> <a href="/casino-floor/">Hallway</a> · <a href="/manual#bullet-train">Manual</a> · <a href="/privacy/show-me-bullet">Privacy</a></p>
 </div>
 <div id="bt-hud" hidden>
-  <div class="bt-inst">
-    <div class="bt-row"><b id="bt-mph" class="bt-big">0</b><small>MPH</small><span id="bt-limit"></span></div>
-    <div id="bt-thr"></div>
-    <div id="bt-heat"><span id="bt-heat-txt"></span><progress id="bt-heat-bar" max="100" value="0"></progress></div>
+  <div class="bt-status">
+    <div class="bt-tags">
+      <div id="bt-mile" class="bt-tag bt-mile"></div><div id="bt-gps" class="bt-tag bt-gps"></div><div id="bt-next" class="bt-tag bt-next"></div>
+      <div id="bt-net" class="bt-tag bt-net"></div><div id="bt-feed" class="bt-tag bt-feed"></div>
+    </div>
+    <div class="bt-inst">
+      <div class="bt-row"><b id="bt-mph" class="bt-big">0</b><small>MPH</small><span id="bt-limit"></span></div>
+      <div id="bt-thr"></div>
+      <div id="bt-heat"><span id="bt-heat-txt"></span><progress aria-label="Motor heat" id="bt-heat-bar" max="100" value="0"></progress></div>
+      <div id="bt-board" class="bt-tag bt-board"></div>
+    </div>
   </div>
-  <div id="bt-mile" class="bt-tag bt-mile"></div><div id="bt-gps" class="bt-tag bt-gps"></div><div id="bt-next" class="bt-tag bt-next"></div>
-  <div id="bt-net" class="bt-tag bt-net"></div><div id="bt-feed" class="bt-tag bt-feed"></div><div id="bt-board" class="bt-tag bt-board"></div>
-  <div id="bt-over" class="bt-alarm" hidden></div><div id="bt-atp" class="bt-alarm atp" hidden>ATP · BRAKE NOW</div><div id="bt-cow" class="bt-alarm cow" hidden></div>
-  <div class="bt-touch" aria-hidden="true"><button type="button" data-k="KeyS">− NOTCH</button><button type="button" data-k="KeyW">+ NOTCH</button><button type="button" data-t="brake">BRAKE</button><button type="button" data-t="emerg">EMERG</button><button type="button" data-k="KeyH">HORN</button><button type="button" data-k="KeyV">CAM</button></div>
+  <div id="bt-comms" class="bt-comms"></div>
+  <div class="bt-alarms">
+    <div id="bt-over" class="bt-alarm" hidden></div><div id="bt-atp" class="bt-alarm atp" hidden>ATP · BRAKE NOW</div><div id="bt-cow" class="bt-alarm cow" hidden></div>
+    <div id="bt-toast" class="bt-toast" role="status" hidden></div>
+  </div>
+  <div class="bt-dock">
+    <div id="bt-quiz" class="bt-quiz" hidden><div class="bt-q-head"><span id="bt-q-who"></span><span id="bt-q-time"></span></div><p id="bt-q-text"></p><div id="bt-q-choices"></div><p id="bt-q-fact"></p></div>
+    <div class="bt-touch" role="group" aria-label="Train controls"><button type="button" data-k="KeyS" aria-label="Decrease throttle">− NOTCH</button><button type="button" data-k="KeyW" aria-label="Increase throttle">+ NOTCH</button><button type="button" data-t="brake" aria-label="Hold service brake">BRAKE</button><button type="button" data-t="emerg" aria-label="Hold emergency brake">EMERG</button><button type="button" data-k="KeyH" aria-label="Sound horn">HORN</button><button type="button" data-k="KeyV" aria-label="Change camera">CAM</button></div>
+  </div>
 </div>
-<div id="bt-quiz" class="bt-quiz" hidden><div class="bt-q-head"><span id="bt-q-who"></span><span id="bt-q-time"></span></div><p id="bt-q-text"></p><div id="bt-q-choices"></div><p id="bt-q-fact"></p></div>
 <div id="bt-end" class="bt-panel" hidden><h2 id="bt-end-title"></h2><p id="bt-end-text"></p><button type="button" id="bt-again" class="bt-btn gold">Ride again ▸</button></div>
-<div id="bt-toast" class="bt-toast" role="status" hidden></div>
 <script type="module" src="bullet-train.js"></script>
 <script type="module" src="phone-hud.js"></script>
 </body>
