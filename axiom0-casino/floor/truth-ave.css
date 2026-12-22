@@ -506,9 +506,10 @@ body:not([data-wolf]):has(#combat-hud[hidden]) .center-top > #combat-top { displ
 body[data-city="kc"] #kc-source { color: #aec2d6; font-size: 10px; }
 body[data-city="kc"] #ph-sheet .telemetry-box { font-size: 12px; line-height: 1.55; }
 body[data-city="kc"] #ph-sheet .telemetry-box [hidden] { display: none !important; }
-body[data-city="kc"]:not(.ph-on) .task-box { max-width: 32vw; }
+body:not(.ph-on):not([data-wolf]) .task-box { max-width: 32vw; }
+@media (max-height: 640px) { body:not(.ph-on):not([data-wolf]) .task-box, body:not(.ph-on):not([data-wolf]) .task-box * { font-size: 11px; line-height: 1.35; } } /* short windows: the task list ends above the story caption */
 body[data-city="kc"]:not(.ph-on) #weapon-panel { bottom: 34px; }
-body[data-city="kc"]:not(.ph-on) #event-toast { top: 25vh; max-width: 30vw; }
+body:not(.ph-on):not([data-wolf]) #event-toast { top: 25vh; max-width: 30vw; }
 @media (min-width: 960px) {
   /* Missouri cities: the story caption takes the gap between the health panel and the map */
   body:not(.ph-on):not([data-wolf]) #voice-caption { left: 386px; right: 228px; transform: none; box-sizing: border-box; width: auto; max-width: 680px; margin-inline: auto; bottom: 114px; line-height: 1.35; padding: 8px 14px; }
