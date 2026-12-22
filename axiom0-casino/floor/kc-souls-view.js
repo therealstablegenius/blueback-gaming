@@ -30,7 +30,8 @@ export class SoulsView {
     this.bodies = im(body, new THREE.MeshStandardMaterial({ roughness: 0.7 })); this.heads = im(head, new THREE.MeshStandardMaterial({ roughness: 0.6 }));
     for (let i = 0; i < this.max; i++) { this.bodies.setColorAt(i, new THREE.Color(0xffffff)); this.heads.setColorAt(i, new THREE.Color(0xffffff)); }
     this.halo = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.05, 8, 28), new THREE.MeshBasicMaterial({ color: 0xffd77a })); this.halo.rotation.x = Math.PI / 2; this.halo.visible = false;
-    this.group = new THREE.Group(); this.group.add(this.bodies, this.heads, this.halo); scene.add(this.group); this.panel();
+    this.arm = new THREE.Mesh(new THREE.CapsuleGeometry(0.05, 0.55, 3, 8).translate(0, 0.33, 0), new THREE.MeshStandardMaterial({ roughness: 0.7 })); this.arm.visible = false; this.doing = null; this.aloud = false; // one raised arm, for whoever is waving back
+    this.group = new THREE.Group(); this.group.add(this.bodies, this.heads, this.halo, this.arm); scene.add(this.group); this.panel();
   }
   /** Residents of the map squares that are loaded, worked out once per square. */
   people(x, z, reach) {
@@ -55,10 +56,13 @@ export class SoulsView {
       if (this.seek !== null) { const f = this.people(me.x, me.z, 600).find((q) => q.id === this.seek); if (f) { this.say(`${soul(f.id).name} lives on the ${f.home.block}. Look for the gold halo.`); this.sel = f.id; this.focus = f; this.seek = null; this.render(); } }
     }
     const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), V = new THREE.Vector3(), Y = new THREE.Vector3(0, 1, 0), S = new THREE.Vector3(), c = new THREE.Color();
-    let n = 0; this.where = []; this.halo.visible = false;
+    let n = 0; this.where = []; this.halo.visible = this.arm.visible = false; if (this.doing && this.t > this.doing.until) this.doing = null; const A = this.doing, k = A ? Math.min(1, (this.t - A.from) * 5, (A.until - this.t) * 4) : 0;
     for (const e of this.near) {
       const q = this.spot(e.p, e.s, e.now), g = this.ground(q.x, q.z); if (g === null) continue;
-      Q.setFromAxisAngle(Y, Math.atan2(me.x - q.x, me.z - q.z) + (this.gaze?.get(e.s.id) || 0)); // NPC Vision can turn a head M.compose(V.set(q.x, g, q.z), Q, S.setScalar(e.s.look.height)); this.bodies.setMatrixAt(n, M); this.heads.setMatrixAt(n, M);
+      // NPC Vision can turn a head (gaze)
+      const yaw = Math.atan2(me.x - q.x, me.z - q.z), mine = A?.id === e.s.id; Q.setFromAxisAngle(Y, yaw + (this.gaze?.get(e.s.id) || 0)); S.setScalar(e.s.look.height); if (mine && A.kind === 'duck') S.y *= 1 - 0.38 * k; if (mine && A.kind === 'lean') Q.multiply(new THREE.Quaternion().setFromAxisAngle(V.set(1, 0, 0), 0.24 * k)); M.compose(V.set(q.x, g, q.z), Q, S);
+      if (mine && A.kind === 'wave') { const a = this.arm, h = e.s.look.height; a.visible = true; a.material.color.setHex(SKIN[e.s.look.skin]); a.position.set(q.x + Math.cos(yaw) * 0.24 * h, g + 1.3 * h, q.z - Math.sin(yaw) * 0.24 * h); a.rotation.set(0, yaw, -0.3 - Math.sin(this.t * 9) * 0.35, 'YXZ'); a.scale.setScalar(h * k); }
+      this.bodies.setMatrixAt(n, M); this.heads.setMatrixAt(n, M);
       if (this.paint?.[n] !== e.s.id) { this.bodies.setColorAt(n, c.setHex(TOP[e.s.look.top])); this.heads.setColorAt(n, c.setHex(SKIN[e.s.look.skin])); (this.paint ||= [])[n] = e.s.id; this.bodies.instanceColor.needsUpdate = this.heads.instanceColor.needsUpdate = true; }
       if (e.s.id === this.sel) { this.halo.visible = true; this.halo.position.set(q.x, g + 1.95 * e.s.look.height + 0.18 + Math.sin(this.t * 3) * 0.05, q.z); }
       this.where[n++] = e.s.id;
@@ -67,6 +71,8 @@ export class SoulsView {
     if (this.open && this.t - (this.drawn || 0) > 2 && !this.el.contains(document.activeElement)) this.render();
   }
   countPlaced() { let n = 0; for (const e of this.city.live.values()) if (e.tile?.souls) n += e.tile.souls.length; return n; }
+  /** Somebody answers you with their body: wave, duck or lean, for a few seconds. */
+  act(id, kind, s) { this.doing = { id, kind, from: this.t, until: this.t + s }; }
   /** Click: was it one of the 50,000? */
   pick(ray) { const h = ray.intersectObjects([this.bodies, this.heads], false)[0]; if (!h || this.where[h.instanceId] === undefined) return false; this.select(this.where[h.instanceId]); return true; }
   select(id) { if (this.sel !== id) this.chat = []; this.sel = id; this.tab = 'person'; if (!this.book.of(id).length) this.book.add(id, `We met on day ${this.day}.`, this.day); if (this.world.visited(id) === 'kept') this.chat.push({ from: 'them', text: 'You came back like you said. That means something.', scripted: true }); this.toggle(true); }
@@ -111,12 +117,12 @@ export class SoulsView {
       if (f.dataset.kind === 'find') { this.found = find(q); this.render(); return; }
       const s = soul(this.sel); if (!s) return; this.chat.push({ from: 'you', text: q }); this.render(); const mem = [...this.book.of(s.id), ...this.world.eventsOf(s.id).slice(-3)], h = this.homeOf(s.id);
       let text = null; try {
-        const r = await fetch('/api/street-talk', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ city: 'kc', scene: 'soul', utterance: q, history: this.chat.slice(-5, -1),
-          persona: { who: s.name, lang: 'en-US', age: s.age, job: s.job, temperament: describe(s), values: s.values, from: s.from, moment: s.moment, dream: s.dream, block: h?.home.block || '', oracle: s.oracle.stance, asOracle: this.oracle, memories: mem.slice(-3).map((m) => m.text) } }) });
+        const r = await fetch('/api/street-talk', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ city: 'kc', scene: 'soul', utterance: q, history: this.chat.filter((m) => !m.local).slice(-5, -1).map(({ from, text }) => ({ from, text })), // local: about the camera, so it stays here
+          persona: { who: s.name, lang: 'en-US', age: s.age, job: s.job, temperament: describe(s), values: s.values, from: s.from, moment: s.moment, dream: s.dream, block: h?.home.block || '', oracle: s.oracle.stance, asOracle: this.oracle, memories: mem.filter((m) => m.kind !== 'camera').slice(-3).map((m) => m.text) } }) });
         const j = await r.json(); if (j.ok && j.text) text = j.text;
       } catch { /* offline: scripted line below */ }
       this.chat.push(text ? { from: 'them', text } : { from: 'them', text: this.world.explain(s.id, q) && /why|plan|remember|happen|promise|move|sell|house|home/i.test(q) ? this.world.explain(s.id, q) : line(s, q, this.oracle, mem), scripted: true });
-      this.book.add(s.id, (this.oracle ? 'The Oracle said: ' : 'You said: ') + q.slice(0, 100), this.day); this.render();
+      this.book.add(s.id, (this.oracle ? 'The Oracle said: ' : 'You said: ') + q.slice(0, 100), this.day); this.render(); if (this.aloud) { this.aloud = false; this.voice(s, this.chat.at(-1).text); }
     });
   }
   homeHtml(s, h) {

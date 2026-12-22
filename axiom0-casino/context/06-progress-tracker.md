@@ -543,3 +543,14 @@ Passed 59 root tests, 22 mock adapter checks, 51 nested tests, 106 release tests
   - Meets by itself every game morning at 10:00, or via Convene now. The chair opens, the clerk reads the item, 4–5 members debate from district focus and temper, then the real roll-call vote.
   - Passed items wait on the Mayor's desk (Sign / Veto, then an override vote).
 - The courtroom visual test now opens in `?manual` mode.
+
+## 2026-12-22 — Seen, heard and remembered (DRAFT, not released)
+- Branch `game/kc3d-npc-reactions`. The Howard Mall and Kansas City 3D can use the player's camera in the browser, off until the player turns it on. Microphone is a separate choice (hold to talk, or V).
+  - Camera frames are read in `vision/worker.js` on the player's device. The worker's own policy lets it reach this site only. MediaPipe is pinned at 0.10.21 because 1.5.0 contains a logging address.
+  - Mall: Howard's head follows the player; wave, lean, duck and hands up are answered; dark dims the mall; leaving stops the concourse. Every store is still Howard, and he remembers. Nobody answers after nine receipts.
+  - Kansas City 3D: the nearest resident responds and tells one other. A dark room turns the street to night.
+  - Notes are text in localStorage `bb-seen-v1`, 90 days, cleared by "Forget me". No face recognition.
+- A Reactions button shows the eight states live. The NPC Vision switch moves the same cards; its lines, and any saved camera note, stay out of the AI request.
+- Fixed: a comment in `kc-souls-view.js` (26829ab) had commented out the code that places residents, so none stood on the street. A test now covers it.
+- Not tested: a real webcam, Safari, iPhone, or live microphone speech. Hands up and ducking were tested with made-up joint data, not footage. A machine without a graphics card missed waves while drawing 3D.
+- Not included: Ezmerelda looking and listening.

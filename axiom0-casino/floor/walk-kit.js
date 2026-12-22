@@ -12,7 +12,7 @@ export function walker(canvas, { fov = 68, far = 260, onUse = () => {}, onTap = 
   if (!has3D()) { document.getElementById('intro')?.remove(); throw Error('no WebGL2 here'); }
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: !LOW, powerPreference: 'high-performance' }); renderer.setPixelRatio(Math.min(devicePixelRatio, LOW ? 1.25 : 1.75)); renderer.toneMapping = THREE.ACESFilmicToneMapping;
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(fov, 1, 0.08, far); camera.rotation.order = 'YXZ';
-  const eye = { x: 0, y: 1.7, z: 0, yaw: 0, pitch: 0, dx: 0, dz: -1, speed: 0, bob: 0 }, keys = new Set(), W = { renderer, scene, camera, eye, keys, held: false, hold: false };
+  const eye = { x: 0, y: 1.7, z: 0, yaw: 0, pitch: 0, dx: 0, dz: -1, speed: 0, bob: 0 }, keys = new Set(), W = { renderer, scene, camera, eye, keys, held: false, hold: false, off: { x: 0, y: 0, z: 0 } };
   addEventListener('keydown', (e) => { if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return; if (e.code === 'KeyE' && !e.repeat) onUse(); if (/^(Arrow|Space)/.test(e.code) && e.target.tagName !== 'BUTTON') e.preventDefault(); keys.add(e.code); });
   addEventListener('keyup', (e) => keys.delete(e.code)); addEventListener('blur', () => keys.clear());
   for (const b of document.querySelectorAll('[data-k]')) { b.addEventListener('pointerdown', (e) => { e.preventDefault(); keys.add(b.dataset.k); }); for (const n of ['pointerup', 'pointercancel', 'pointerleave']) b.addEventListener(n, () => keys.delete(b.dataset.k)); }
@@ -25,7 +25,7 @@ export function walker(canvas, { fov = 68, far = 260, onUse = () => {}, onTap = 
     const dt = Math.min(0.05, (now - last) / 1000); last = now; const f = (keys.has('KeyW') || keys.has('ArrowUp') ? 1 : 0) - (keys.has('KeyS') || keys.has('ArrowDown') ? 1 : 0), s = (keys.has('KeyD') ? 1 : 0) - (keys.has('KeyA') ? 1 : 0); eye.yaw += ((keys.has('ArrowLeft') ? 1 : 0) - (keys.has('ArrowRight') ? 1 : 0)) * dt * 1.9;
     eye.dx = -Math.sin(eye.yaw); eye.dz = -Math.cos(eye.yaw); const L = Math.hypot(f, s) || 1, v = W.held ? 0 : (keys.has('ShiftLeft') || keys.has('ShiftRight') ? 8.4 : 4.2) / L, mx = (eye.dx * f - eye.dz * s) * v * dt, mz = (eye.dz * f + eye.dx * s) * v * dt;
     frame(dt, now / 1000, mx, mz); if (!STILL && (mx || mz)) eye.bob += Math.hypot(mx, mz) * 2.1;
-    camera.position.set(eye.x, eye.y + (STILL ? 0 : Math.sin(eye.bob * 2) * 0.018), eye.z); camera.rotation.set(eye.pitch, eye.yaw, 0);
+    camera.position.set(eye.x + W.off.x, eye.y + W.off.y + (STILL ? 0 : Math.sin(eye.bob * 2) * 0.018), eye.z + W.off.z); camera.rotation.set(eye.pitch, eye.yaw, 0);
     const pr = renderer.getPixelRatio(); if (camera.aspect !== innerWidth / innerHeight || renderer.domElement.width !== Math.floor(innerWidth * pr)) { camera.aspect = innerWidth / innerHeight; camera.fov = innerWidth < innerHeight ? fov + 12 : fov; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight, false); }
     if (!W.hold) renderer.render(scene, camera); requestAnimationFrame(tick); }; requestAnimationFrame(tick); };
   return W;

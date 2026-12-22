@@ -2,7 +2,8 @@
  * THE HOWARD MALL — rules and words, no drawing. Four levels, four hundred stores, one employee.
  * Nine receipts, nine true lessons about how a mind can be led. Each receipt changes the building in the way it just
  * described. Every receipt is for $0.41. Add them up and you know which unit is empty.
- * Nothing here is for sale, nothing is saved, and there is no way to lose.
+ * Nothing here is for sale and there is no way to lose. The visit isn't saved. If the player turns on the camera and leaves
+ * "Remember me here" ticked, short notes stay on their device (bb-sense-core.js).
  */
 export const LEVELS = 4, PER_SIDE = 50, PITCH = 8, UNITS = LEVELS * PER_SIDE * 2, LENGTH = PER_SIDE * PITCH, HALF = 8, DEEP = 17, COUNTER = 13.6, LAST_UNIT = 369;
 /** Unit number (0–399) ↔ level, side and place. Even numbers on the left as you walk in. */

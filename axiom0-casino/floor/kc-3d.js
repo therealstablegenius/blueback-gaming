@@ -16,6 +16,8 @@ import { openInside, Inside } from './bb-interior.js';
 import { openDock, Dock } from './bb-fishing.js';
 import { cameraPanel, reply as camReply } from './bb-camera.js';
 import { npcVision } from './bb-npc-vision.js';
+import { reactionPanel } from './kc-reactions.js';
+import { kcSees } from './kc-sees.js';
 import { ROUTINES } from './kc-home.js';
 import { soul, whereNow } from './kc-souls.js';
 import { buildCraft, DuctedCraft } from './aero-vehicles.js';
@@ -143,15 +145,26 @@ $('dash-btn').addEventListener('click', () => dash.toggle());
 $('garage').addEventListener('click', () => { drive.choose(drive.pick + 1); $('garage').textContent = GARAGE[drive.pick].name; if (cam.mode !== 'drive') setMode('drive'); });
 $('souls-btn').addEventListener('click', () => { souls.toggle(); if (souls.open) dash.toggle(false); });
 $('dash-btn').addEventListener('click', () => { if (dash.open) souls.toggle(false); });
-const cam2 = cameraPanel({ target: () => (souls.sel !== null ? { id: souls.sel, name: soul(souls.sel).name } : null),
-  share: (id, words, keep) => { if (keep) souls.world.remember(id, 'camera', 'Saw through the visitor\u2019s camera: ' + words + '.'); if (souls.sel === id) { souls.chat.push({ from: 'them', text: camReply(soul(id).name, words), scripted: true }); souls.render(); } },
+const cam2 = cameraPanel({ more: { label: 'Let them see and hear you', open: () => sees.sense.open() }, target: () => (souls.sel !== null ? { id: souls.sel, name: soul(souls.sel).name } : null),
+  share: (id, words, keep) => { reacts.camera(id, words); if (keep) souls.world.remember(id, 'camera', 'Saw through the visitor\u2019s camera: ' + words + '.'); if (souls.sel === id) { souls.chat.push({ from: 'them', text: camReply(soul(id).name, words), scripted: true, local: true }); souls.render(); } },
   forget: () => souls.world.forgetCamera() });
+/* ——— How the residents near you are reacting ——— */
+const phone = matchMedia('(max-width: 720px)');
+const reacts = reactionPanel({ cameraOn: () => cam2.on, seen: () => sees.sense.here, onOpen: (id) => { souls.select(id); dash.toggle(false); if (phone.matches) reacts.toggle(false); },
+  info: (id) => { const s = soul(id), now = whereNow(s, souls.hour); return { name: s.name, trust: souls.world.trust[id] ?? 0.5, doing: now === 'home' ? 'at home' : now }; },
+  source: () => ({ open: souls.open ? souls.sel : null, walking: cam.mode === 'walk', trust: (id) => souls.world.trust[id] ?? 0.5, near: souls.near.slice(0, 12).map((e) => { const q = souls.spot(e.p, e.s, e.now); return { id: e.s.id, d: Math.hypot(q.x - souls.me.x, q.z - souls.me.z) }; }) }),
+  onToggle: (on) => { $('react-btn').setAttribute('aria-pressed', on); if (on) { $('card').hidden = true; if (phone.matches) { souls.toggle(false); dash.toggle(false); } } } });
+$('react-btn').addEventListener('click', () => reacts.toggle());
+const sees = kcSees({ souls, reacts, Inside, Dock, say: (t) => say(t), getTime: () => time, setTime, mode: () => cam.mode }); Inside.body = sees.body;
+for (const id of ['souls-btn', 'dash-btn']) $(id).addEventListener('click', () => { if (phone.matches && (souls.open || dash.open)) reacts.toggle(false); });
+souls.el.addEventListener('submit', (e) => { if (e.target.dataset.kind !== 'find' && souls.sel !== null) reacts.spoke(souls.sel); });
 $('cam-btn').addEventListener('click', () => cam2.open());
 const FEEL = { greeting: 'waves', engaged: 'listens', curious: 'leans in', wary: 'steps back', startled: 'jumps', farewell: 'waves goodbye', bored: 'sighs', idle: 'settles' };
 const vision = npcVision({ say, nearest: () => souls.near.map((e) => e.s.id), look: (id, turn) => { (souls.gaze ||= new Map()).set(id, turn ? -turn[0] * 0.6 : 0); }, act: (id, r) => {
   if (r.sync) return; // a page joining late just learns where everyone stands
+  reacts.script(id, r.state);
   const name = soul(id).name; if (!souls.open) souls.sel = id; // the gold halo shows who is reacting
-  if (r.line) { say(`${name} ${FEEL[r.state]}: \u201c${r.line}\u201d (NPC Vision)`); if (souls.sel === id && souls.open) { souls.chat.push({ from: 'them', text: r.line + ' (NPC Vision)', scripted: true }); souls.render(); } }
+  if (r.line) { say(`${name} ${FEEL[r.state]}: \u201c${r.line}\u201d (NPC Vision)`); if (souls.sel === id && souls.open) { souls.chat.push({ from: 'them', text: r.line + ' (NPC Vision)', scripted: true, local: true }); souls.render(); } }
 } });
 $('npcv-btn').addEventListener('click', () => { const on = vision.toggle(); $('npcv-btn').setAttribute('aria-pressed', on); if (!on) souls.gaze?.clear(); });
 $('fish-btn').addEventListener('click', () => openDock({ title: 'Kansas City', say, onExit: (s) => say(`Back from the dock. ${s.caught} caught so far, best ${s.best.toFixed(2)} kg.`) }));
@@ -266,7 +279,7 @@ function frame(now) {
   }
   const x = cam.x, z = cam.z; city.update(x, z);
   const me = cam.mode === 'walk' || cam.mode === 'drive' ? { x: cam.px, z: cam.pz, low: true } : cam.mode === 'fly' ? { x: craft.x, z: craft.z, low: craft.y - floorY < 18 } : { x: cam.x, z: cam.z, low: false };
-  dash.update(dt, me); souls.update(dt, me); shops.update(dt, me); traffic.group.visible = cam.mode !== 'orbit' || cam.dist < 600; if (traffic.group.visible) traffic.update(dt, me);
+  dash.update(dt, me); souls.update(dt, me); reacts.update(dt); const drop = sees.update(dt, still); if (cam.mode === 'walk') camera.position.y -= drop; shops.update(dt, me); traffic.group.visible = cam.mode !== 'orbit' || cam.dist < 600; if (traffic.group.visible) traffic.update(dt, me);
   people.mesh.visible = cam.mode !== 'orbit' || cam.dist < 320; if (people.mesh.visible) people.update(dt, x, z);
   const reach = (city.ring + 0.5) * 435; scene.fog.near = reach * 0.62 + (cam.mode === 'orbit' ? cam.dist * 0.7 : 0); scene.fog.far = reach * 1.02 + (cam.mode === 'orbit' ? cam.dist * 0.7 : 0);
   const y = ground(x, z) ?? cam.y, [ax, ay, az] = sun.userData.at, gx = Math.round(x / 8) * 8, gz = Math.round(z / 8) * 8; sun.target.position.set(gx, y, gz); sun.position.set(gx + ax, y + ay, gz + az);
@@ -277,7 +290,7 @@ function frame(now) {
   if (!window.KC3D.hold) renderer.render(scene, camera);
   requestAnimationFrame(frame);
 }
-window.KC3D = { vision, cam2, openDock, Dock, shops, enter, enterNear, Inside, dash, traffic, souls, drive, people, craft, ship, city, cam, camera, go, setMode, setTime, scene, renderer, ground, pick, hold: false };
+window.KC3D = { vision, sees, cam2, reacts, openDock, Dock, shops, enter, enterNear, Inside, dash, traffic, souls, drive, people, craft, ship, city, cam, camera, go, setMode, setTime, scene, renderer, ground, pick, hold: false };
 const m = /^(-?\d+\.\d+),(-?\d+\.\d+)$/.exec(params.get('at') || '');
 if (m && onGrid(tileAt(+m[1], +m[2]).c, tileAt(+m[1], +m[2]).r)) go(+m[1], +m[2], 'Your spot'); else go(DISTRICTS[0].lat, DISTRICTS[0].lon, DISTRICTS[0].name);
 requestAnimationFrame(frame);

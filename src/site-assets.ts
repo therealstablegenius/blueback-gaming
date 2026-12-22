@@ -56,6 +56,8 @@ export function sitePagePolicy(path: string): string | undefined {
   if(path==='/casino-floor/truth-ave.html'||path==='/casino-floor/truth-ave-store.html'||path==='/casino-floor/truth-ave-store-ldn.html'||path==='/casino-floor/killa-city.html'||path==='/casino-floor/truthave.html'||path==='/casino-floor/truth-ave-privacy.html'||path==='/casino-floor/truth-ave-terms.html'||path==='/casino-floor/gate70.html'||path==='/casino-floor/cave-kit.html'||path==='/casino-floor/prison-sim.html'||path==='/casino-floor/cave-world.html'||path==='/casino-floor/prison-werewolf.html'||path==='/casino-floor/crossing.html'||path==='/casino-floor/underground.html'||path==='/casino-floor/courtroom.html'||path==='/casino-floor/dungeon-chamber.html'||path==='/casino-floor/i70.html')return FLOOR;
   // Stockfish runs as a dedicated worker; workers take their own CSP and need WebAssembly compilation.
   if(path==='/casino-floor/stockfish-19-lite-single.js')return SF_WORKER;
+  // Camera frames are only ever read in this worker, and it can reach this site and nothing else.
+  if(path==='/casino-floor/vision/worker.js')return SF_WORKER;
   if(path==='/slots.html')return CABINET.replace('connect-src http: https:',"connect-src 'none'");
   if(path==='/orbital.html')return CABINET.replace('connect-src http: https:','connect-src \'none\'');
   return undefined; // retain standard Worker/API policy on all other routes

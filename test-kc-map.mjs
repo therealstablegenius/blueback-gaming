@@ -302,3 +302,21 @@ test('Kansas City court: cases from real ties, jurors with no tie, damages paid 
   const step = () => { if (k < 3) { const n = k++; sp2.stop(); sp2.say({ who: 'J', text: 'line ' + n }, step); } }; step(); for (let i = 0; i < 20 && t2.length; i++) t2.shift()();
   assert.deepEqual(seen2, ['line 0', 'line 1', 'line 2'], 'each line shown, none skipped'); assert.deepEqual(SP.voiceFor('Dee'), SP.voiceFor('Dee')); assert.notDeepEqual(SP.voiceFor('Dee'), SP.voiceFor('Marcus'));
 });
+test('NPC reactions: every state from what the game knows, shared camera words only, one card list of real residents', async () => {
+  writeFileSync(join(dir, 'kc-reactions.mjs'), readFileSync('axiom0-casino/floor/kc-reactions.js', 'utf8'));
+  const { Reactions, STATES, HOLD } = await import(pathToFileURL(join(dir, 'kc-reactions.mjs')).href);
+  const log = [], R = new Reactions((r) => log.push(r)), run = (s, o = {}) => { let out; for (let i = 0; i < s * 10; i++) out = R.update(0.1, o); return out; }, near = [{ id: 7, d: 30 }, { id: 8, d: 12 }];
+  assert.deepEqual(run(1, { near }).map((m) => m.id), [8, 7], 'nearest first'); assert.equal(R.of(7).state, 'idle'); run(26, { near }); assert.equal(R.of(7).state, 'bored');
+  run(0.2, { near, open: 7 }); assert.equal(R.of(7).state, 'greeting'); assert.equal(R.of(8).state, 'bored', 'only the one you opened reacts'); run(4, { near, open: 7 }); assert.equal(R.of(7).state, 'engaged');
+  R.camera(7, 'dim light, blue tones, and little frame change'); assert.equal(R.of(7).state, 'curious'); assert.equal(R.of(8).state, 'bored', 'nobody else sees the camera');
+  R.camera(7, 'bright light, blue tones, and a lot of frame change'); assert.equal(R.of(7).state, 'startled', 'a stronger reaction interrupts'); assert.equal(R.spoke(7), false, 'a weaker one does not');
+  run(3, { near, open: 7 }); assert.equal(R.of(7).state, 'engaged'); R.camera(7, 'dim light, blue tones, and little frame change'); assert.match(R.of(7).why, /from bright to dim/);
+  run(4, { near, open: 7 }); run(0.2, { near }); assert.equal(R.of(7).state, 'farewell'); run(4, { near }); assert.equal(R.of(7).state, 'idle');
+  const by = (d, t) => ({ near: [{ id: 8, d }], walking: true, trust: () => t }); run(0.2, by(3, 0.3)); assert.equal(R.of(8).state, 'wary'); run(4, by(6, 0.3)); assert.equal(R.of(8).state, 'engaged', 'still beside them'); run(0.2, by(12, 0.3)); assert.equal(R.of(8).state, 'farewell');
+  run(4, by(12, 0.9)); run(0.2, by(3, 0.9)); assert.equal(R.of(8).state, 'greeting', 'someone who trusts you is glad to see you'); run(4, by(3, 0.9)); run(0.2, { near: [{ id: 8, d: 3 }] }); assert.equal(R.of(8).state, 'farewell', 'flying off counts as leaving');
+  assert.deepEqual(new Set(log.flatMap((r) => [r.from, r.to])), new Set(Object.keys(STATES)), 'all eight states reached'); assert.ok(Object.keys(HOLD).every((s) => STATES[s]));
+  assert.equal(R.script(8, 'startled'), true, 'the NPC Vision script moves the same card'); assert.equal(R.of(8).state, 'startled'); assert.equal(R.script(8, 'bored'), false);
+  assert.match(readFileSync('axiom0-casino/floor/kc-souls-view.js', 'utf8'), /^(?!.*\/\/.*setMatrixAt).*bodies\.setMatrixAt/m, 'residents are placed, not commented out');
+  assert.equal(R.update(0.1, { near: Array.from({ length: 12 }, (_, i) => ({ id: 100 + i, d: i })) }).length, 4, 'at most four cards'); run(31); assert.equal(R.who.size, 0, 'forgets people you left behind');
+  assert.doesNotMatch(readFileSync('axiom0-casino/floor/kc-reactions.js', 'utf8'), /getUserMedia|fetch\(|localStorage|WebSocket|innerHTML/, 'no camera, network, storage or raw HTML of its own');
+});
