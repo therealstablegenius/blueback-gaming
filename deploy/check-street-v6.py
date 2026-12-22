@@ -1,4 +1,4 @@
-"""v8 full source-centerline and London crossing regression, public coordinates only.
+"""v9 full source-centerline and London crossing regression, public coordinates only.
 Run after npm run build:casino. No production gameplay, device GPS or network.
 """
 import csv
@@ -72,6 +72,21 @@ def test_city(browser, origin, city, mobile):
     assert all(r['delta']<1e-9 for r in result)
     print(city,'touch' if mobile else 'desktop',len(result),'samples',correct,'labels',blocked,'blocked',flush=True)
     assert correct==len(result) and blocked==0,(city,[r for r in result if r['name']!=r['street'] or r['blocked']][:10])
+    # The source street asset is a real Three.js texture/mesh in the world,
+    # dynamically placed at the same centerline coordinates used by telemetry.
+    sign_result=p.evaluate("""()=>{const t=TruthAve,a=t.atlas;
+      const cells=[...a.streetSignCells.values()];
+      const candidates=cells.flatMap(c=>[...c.values()]);
+      const candidate=candidates.find(q=>a.getPlayerLocationTelemetry(q.x,q.z).street.toUpperCase()===q.name);
+      if(!candidate) return null;
+      a.lastSignPoint=null;a.updateStreetSigns(candidate.x,candidate.z);
+      const visible=a.streetSignPool.filter(q=>q.sprite.visible);
+      return {count:candidates.length,visible:visible.length,limit:a.low?8:14,
+        exact:visible.every(q=>a.getPlayerLocationTelemetry(q.sprite.position.x,q.sprite.position.z).street.toUpperCase()===q.sprite.userData.streetName),
+        found:visible.some(q=>q.sprite.userData.streetName===candidate.name&&q.tex.image.width===512&&q.tex.image.height===128)};
+    }""")
+    assert sign_result and sign_result['count']>0 and sign_result['found'] and sign_result['exact'] and 0<sign_result['visible']<=sign_result['limit'],(city,sign_result)
+    print(city,'source 3D street signs',sign_result,flush=True)
     storefront=p.evaluate("""()=>{const t=TruthAve,a=t.atlas,c=t.core,g=a.burningSpear;
       const row=c.spatialIndex.queryRadius(g.x,g.z,100,[]).filter(r=>r.tag==='SPEAR_ROW');
       return {count:row.length,road:row.some(r=>a._onRoad(r.minX,r.maxX,r.minZ,r.maxZ)),

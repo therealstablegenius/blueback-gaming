@@ -578,6 +578,21 @@ const londonWays = [
   [585785134,"OLD COMPTON STREET",[[-0.13,51.5136813],[-0.1299958,51.513683],[-0.1296301,51.5138281]]],
   [1480464223,"OLD COMPTON STREET",[[-0.129577,51.5138492],[-0.1295547,51.513858],[-0.1295151,51.513868]]],
   [1480464224,"OLD COMPTON STREET",[[-0.1296301,51.5138281],[-0.129577,51.5138492]]],
+  // v9 bounded named source road ways, OSM 2026-12; game widths approximate.
+  [4260217,"GREAT TOWER STREET",[[-0.0825901,51.5104162],[-0.0824797,51.5103758],[-0.0819441,51.5101736],[-0.0817797,51.5101138],[-0.0816006,51.5100474],[-0.0814266,51.5099848],[-0.0813091,51.5099407],[-0.0809954,51.509827]]],
+  [4260219,"GREAT TOWER STREET",[[-0.0809954,51.509827],[-0.0808762,51.5098152]]],
+  [156043621,"TOWER HILL",[[-0.0740597,51.5095075],[-0.0742082,51.5096319],[-0.0742814,51.50969]]],
+  [156043637,"TOWER HILL",[[-0.0742814,51.50969],[-0.0744475,51.5098115],[-0.074493,51.5098468],[-0.074518,51.5098713],[-0.0745358,51.5099262]]],
+  [156052883,"TOWER HILL",[[-0.0738374,51.5093077],[-0.0739024,51.5093693],[-0.0739619,51.5094202],[-0.0740597,51.5095075]]],
+  [237742800,"TOWER HILL",[[-0.0739209,51.5095914],[-0.0738391,51.5095224],[-0.073805,51.5094908],[-0.0737508,51.5094421]]],
+  [331462786,"GREAT TOWER STREET",[[-0.0806363,51.5097256],[-0.0805255,51.5096858],[-0.0804651,51.5096639],[-0.0804125,51.5096449],[-0.0803405,51.5096189],[-0.080304,51.5095763]]],
+  [406473901,"TOWER HILL",[[-0.0745358,51.5099262],[-0.0743695,51.5099015],[-0.0742934,51.5098836],[-0.0742265,51.5098569],[-0.0741547,51.5098115],[-0.0741084,51.5097848],[-0.0740552,51.5097416]]],
+  [407832816,"TOWER HILL",[[-0.0750903,51.5098178],[-0.0751986,51.5097857],[-0.0754708,51.5097071],[-0.0755089,51.5096959],[-0.0757167,51.509645],[-0.0760093,51.5095815],[-0.0762529,51.5095455],[-0.0765981,51.5095087],[-0.0766775,51.5095012],[-0.0767188,51.5094975],[-0.0768298,51.5094897],[-0.0773141,51.5094561],[-0.0777496,51.5094354],[-0.0778619,51.5094354],[-0.0779467,51.5094393],[-0.0780771,51.5094586],[-0.0781597,51.5094755],[-0.0782422,51.5094924],[-0.078406,51.5095237]]],
+  [407832818,"TOWER HILL",[[-0.0750903,51.5098178],[-0.0750431,51.5098658]]],
+  [409901907,"GREAT TOWER STREET",[[-0.080304,51.5095763],[-0.0802501,51.5095569]]],
+  [746481029,"GREAT TOWER STREET",[[-0.0802501,51.5095569],[-0.080121,51.5095088]]],
+  [908250898,"TOWER HILL",[[-0.0740552,51.5097416],[-0.0739427,51.5096152],[-0.0739209,51.5095914]]],
+  [1131266895,"GREAT TOWER STREET",[[-0.0808762,51.5098152],[-0.0806363,51.5097256]]],
 ];
 const londonWayIds = new Set([...londonWays,...sourceLondonCrossings].map(([id]) => id));
 
@@ -723,20 +738,11 @@ export class KCMOStreetAtlasEngine {
     this._roadB = { road: new MergeBuilder(), center: new MergeBuilder(), walk: new MergeBuilder(), dash: new MergeBuilder() };
     if (this.kcMap) {
       for (const path of this.kcMap.paths) {
-        let nextSign = 100;
         for (const r of path.segments) {
           if (r.duplicate) continue;
           this.addStreetSegment(r.streetName, r.x1, r.z1, r.x2, r.z2, path.width, path.arterial);
-          if (!path.arterial) continue;
-          const dx = r.x2 - r.x1, dz = r.z2 - r.z1, length = Math.hypot(dx, dz);
-          while (nextSign < length) {
-            const sign = labelSprite(r.streetName, '#9fe8ff', 48, 1.2);
-            const offset = path.width / 2 + 2;
-            sign.position.set(r.x1 + (dx * nextSign - dz * offset) / length, 6.5, r.z1 + (dz * nextSign + dx * offset) / length);
-            this.worldGroup.add(sign);
-            nextSign += 300;
-          }
-          nextSign -= length;
+          const road = this.roadSegments.at(-1);
+          if (road) road.localOSM = true; // same source-backed segment for sign, map and geometry
         }
       }
     } else this._buildCoreKCMOArterials();
@@ -759,6 +765,7 @@ export class KCMOStreetAtlasEngine {
     add(this._roadB.road, this.mats.asphalt); add(this._roadB.walk, this.mats.sidewalk);
     add(this._roadB.center, this.mats.laneMarking); add(this._roadB.dash, this.mats.laneWhite);
     this._buildStreetLamps();
+    this._buildStreetSignIndex();
     onProgress('City online.');
     return { colliders: this.colliders, waypoints: this._waypoints, roadSegments: this.roadSegments };
   }
@@ -867,7 +874,7 @@ export class KCMOStreetAtlasEngine {
       const len = Math.hypot(p2.x - p1.x, p2.z - p1.z), n = Math.floor(len / 300);
       for (let i = 1; i <= n; i++) {
         const t = i / (n + 1), x = p1.x + (p2.x - p1.x) * t, z = p1.z + (p2.z - p1.z) * t;
-        const sign = labelSprite(road.name, '#9fe8ff', 48, 1.2); sign.position.set(x + (p1.x === p2.x ? road.width / 2 + 2 : 0), 6.5, z + (p1.z === p2.z ? road.width / 2 + 2 : 0));
+        const sign = labelSprite('APPROX · ' + road.name, '#ffcf8e', 48, 1.2); sign.position.set(x + (p1.x === p2.x ? road.width / 2 + 2 : 0), 6.5, z + (p1.z === p2.z ? road.width / 2 + 2 : 0));
         this.worldGroup.add(sign);
       }
       void mid;
@@ -897,6 +904,71 @@ export class KCMOStreetAtlasEngine {
       for (const side of [-1, 1]) place(B.walk, new THREE.BoxGeometry(walk, 0.16, length), side * (width / 2 + walk / 2), 0.08, 0);
     }
     this.roadSegments.push({ streetName, x1, z1, x2, z2, width, arterial });
+  }
+
+  /** Source-backed in-world wayfinding plaques, not replicas of surveyed street furniture.
+   *  Each candidate is an actual road-centerline position; select one per name/cell.
+   *  Only the nearby 8/14 plaques allocate textures, even as the atlas grows. */
+  _buildStreetSignIndex() {
+    const cells = new Map();
+    for (const r of this.roadSegments) {
+      if (!(r.localOSM || r.namedLiveSource) || !r.streetName) continue;
+      const length = Math.hypot(r.x2-r.x1,r.z2-r.z1);
+      if (length < .01) continue;
+      const count = Math.max(1,Math.ceil(length/60));
+      for (let i=0;i<count;i++) {
+        const t=(i+.5)/count, x=r.x1+(r.x2-r.x1)*t, z=r.z1+(r.z2-r.z1)*t;
+        const cell=Math.floor(x/80)+':'+Math.floor(z/80), name=r.streetName.toUpperCase();
+        if(!cells.has(cell)) cells.set(cell,new Map());
+        const names=cells.get(cell), prior=names.get(name);
+        if(!prior || length>prior.length) names.set(name,{name,x,z,length});
+      }
+    }
+    this.streetSignCells=cells;
+    this.streetSignPool=[];
+    this.lastSignPoint=null;
+  }
+
+  updateStreetSigns(x,z) {
+    if(!this.streetSignCells || !Number.isFinite(x) || !Number.isFinite(z)) return;
+    if(this.lastSignPoint && Math.hypot(x-this.lastSignPoint.x,z-this.lastSignPoint.z)<8) return;
+    this.lastSignPoint={x,z};
+    const nearby=new Map(), cx=Math.floor(x/80),cz=Math.floor(z/80), limit=this.low?8:14;
+    for(let ix=cx-2;ix<=cx+2;ix++) for(let iz=cz-2;iz<=cz+2;iz++) {
+      const cell=this.streetSignCells.get(ix+':'+iz);
+      if(!cell) continue;
+      for(const sign of cell.values()) {
+        const distance=Math.hypot(sign.x-x,sign.z-z), prior=nearby.get(sign.name);
+        if(distance>125 || (prior && prior.distance<=distance)) continue;
+        // Never display an overlapping road's label as if it were the active road.
+        if(this.getPlayerLocationTelemetry(sign.x,sign.z).street.toUpperCase()!==sign.name) continue;
+        nearby.set(sign.name,{...sign,distance});
+      }
+    }
+    const selected=[...nearby.values()].sort((a,b)=>a.distance-b.distance).slice(0,limit);
+    while(this.streetSignPool.length<selected.length) {
+      const canvas=document.createElement('canvas');canvas.width=512;canvas.height=128;
+      const tex=new THREE.CanvasTexture(canvas);tex.colorSpace=THREE.SRGBColorSpace;
+      const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,fog:true,depthWrite:false,toneMapped:false}));
+      sprite.name='SOURCE_STREET_SIGN';sprite.visible=false;this.worldGroup.add(sprite);
+      this.streetSignPool.push({sprite,canvas,tex});
+    }
+    for(let i=0;i<this.streetSignPool.length;i++) {
+      const entry=this.streetSignPool[i], sign=selected[i], sp=entry.sprite;
+      sp.visible=!!sign;
+      if(!sign) continue;
+      if(sp.userData.streetName!==sign.name) {
+        const c=entry.canvas.getContext('2d');
+        c.clearRect(0,0,512,128);c.fillStyle='#123247';c.fillRect(0,0,512,128);
+        c.strokeStyle='#d9eef8';c.lineWidth=5;c.strokeRect(5,5,502,118);
+        c.fillStyle='#f1f9ff';c.font='bold 54px system-ui,sans-serif';c.textAlign='center';c.textBaseline='middle';
+        c.fillText(sign.name,256,64,476);
+        entry.tex.needsUpdate=true;
+        sp.userData.streetName=sign.name;
+      }
+      sp.position.set(sign.x,4.4,sign.z);
+      sp.scale.set(5.6,1.4,1);
+    }
   }
 
   _buildStreetLamps() {
@@ -1225,7 +1297,11 @@ export class KCMOStreetAtlasEngine {
         if (this.kcMap || (this.londonStreetCount && londonWayIds.has(el.id)) || (!this.londonStreetCount && this.localStreetKeys?.has(streetKey(tags.name || ''))) || CITY.arterialOSM.test(tags.name || '')) continue; // arterials already paved
         for (let i = 0; i < el.nodes.length - 1; i++) {
           const n1 = nodes.get(el.nodes[i]), n2 = nodes.get(el.nodes[i + 1]);
-          if (n1 && n2) { const p1 = this.latLonToMeters(n1.lat, n1.lon), p2 = this.latLonToMeters(n2.lat, n2.lon); this.addStreetSegment(tags.name || CITY.short + ' LOCAL STREET', p1.x, p1.z, p2.x, p2.z, 9); }
+          if (n1 && n2) { const p1 = this.latLonToMeters(n1.lat, n1.lon), p2 = this.latLonToMeters(n2.lat, n2.lon);
+            const before = this.roadSegments.length;
+            this.addStreetSegment(tags.name || CITY.short + ' LOCAL STREET', p1.x, p1.z, p2.x, p2.z, 9);
+            if (tags.name && this.roadSegments.length > before) this.roadSegments.at(-1).namedLiveSource = true;
+          }
         }
       } else if (tags.building && count < cap) {
         const pts = el.nodes.map((id) => nodes.get(id)).filter(Boolean).map((n) => this.latLonToMeters(n.lat, n.lon));

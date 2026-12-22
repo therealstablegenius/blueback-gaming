@@ -1,6 +1,6 @@
-# Blueback street inventory v8 • 2026-12-22
+# Blueback street inventory v9 • 2026-12-22
 
-The five city CSVs retain **1,473 source-name records**. v8 counts **1,471 distinct identities**, with two disputed names on hold, 529 short of 2,000. 668 identities now have bundled source geometry. The v8 section records the new evidence and limits; prior milestones remain below. No boundaries were expanded. No street is certified for end-to-end routing.
+The five city CSVs retain **1,473 source-name records**. v9 counts **1,471 distinct identities**, with two disputed names on hold, 529 short of 2,000. **679** identities now have bundled source geometry (+11 mapped, no new identity). All prior evidence remains. No boundaries were expanded. No street is certified for end-to-end routing.
 
 Historical v4 snapshot:
 
@@ -172,3 +172,40 @@ Independent [v8-os-checkpoints.csv](v8-os-checkpoints.csv): all 490 midpoints of
 The concurrent Underground hub/cave-mouth release 9d3d52da64bddf9aa2375b4a6a3aa97ad667dc8e was merged without changing its cave interaction or source files. The new hub is not a public real street; no player physical GPS, transactions or production gameplay used. Remaining needs: survey/source-grade elevation and lane rules, actual Thames outline, independent walking/driving route checkpoints, simulated boundary crossings/reconnects, other schematic arterial corrections, I-70 and Last Exit route stationing, and any future genuinely georeferenced playable spaces.
 
 Sequential tests on the rebased release snapshot passed: 106 root tests, 22 mock Peer Pay adapter checks (zero real transfers), 51 nested tests, 112 release tests, 5 SaaS tests, disposable demo, casino build and local browser audio (signal only). Full local map regression passed per desktop and touch mode: London 13,720, KC 89, St. Louis 6,665, Columbia 6,785 and Jefferson City 3,645, total 30,904 with exact expected labels, no sample obstruction and round-trip error below 1e-9 degrees. The 1,817 original seven crossing coordinates remain unobstructed; actual simulated walk and vehicle kernels exercised six named road bridges, retaining their labels, plus each Missouri surface-profile movement probe. Source-defined connector names at the three new bridge approaches have shared-node regressions. These are local browser checks, not physical-device or field verification.
+
+
+## v9 — visible streets and source-backed corridor corrections, 2026-12-22 CST
+
+| City/game space | Distinct identified | New identities | Locally source-mapped | Not locally source-mapped |
+|---|---:|---:|---:|---:|
+| London |884|0|257|627|
+| Kansas City Truth Ave/Prospect and route overlaps |178|0|89|89|
+| St. Louis |153|0|111|42|
+| Columbia |144|0|129|15|
+| Jefferson City |112|0|93|19|
+| Total |1471|0|679|792|
+
+**529** additional, distinct source-backed street identities are needed for the current 2,000 target. No count padding from road segments, separate signs, aliases, underground interiors, or additional scene associations. Both previous disputed identity records remain excluded. The five city CSVs, overlaps.csv (evidence only) and previous milestone evidence are retained.
+
+### Confirmed street-name defect and asset repair
+
+Howard reported street names weren't updated. The previous build drew street signs on only the original simplified arterials and a few KC main roads; most source-backed local roads had correct GPS/HUD but no 3D street-name plaque. All five city profiles now draw source-aligned world-space signs using the exact rendered road name and centerline candidate, including bridges, Kansas City local roads and newly imported named live surface roads. The sign index selects by nearby 80 m cells, validates name at its location against the same HUD lookup, and uses an 8/14-sprite reusable texture pool; no thousands of textures are allocated. The original schematic profile signage is explicitly labeled APPROX. The copilot now uses the same source-backed location readout in all mapped cities. Signs are designed wayfinding assets, not copies or surveyed positions of actual municipal sign furniture. The visible road/landmark art is still procedural in many locations.
+
+The 86 clipped source ways replace seven isolated straight profile groups:
+- London: Great Tower Street and Tower Hill, separate names at their true modeled positions near Tower Bridge.
+- St. Louis: North Jefferson Avenue and Chouteau Avenue.
+- Columbia: East and West Ash Street; North and South 9th Street.
+- Jefferson City: Broadway Street and East/West Capitol Avenue.
+- KC: existing 89 source names preserved; visible signs extended to the complete local source layer.
+
+Each way's OSM ID, URL, date, bounded reference coordinates and local asset are in [v9-source-ways.csv](v9-source-ways.csv); the per-name baseline sample evidence is in [v9-samples.csv](v9-samples.csv). London data is from the cached BBBike 2026-12-19 extract; US source paths use the dated complete Geofabrik 2026-12-21 Missouri OSM extract documented in v7. © OpenStreetMap contributors under ODbL 1.0. Existing 2025 TIGER/Line records remain as evidence; this batch does not overwrite those source IDs. Independently matched all 55 clipped London segment midpoints to same-name October 2026 OS Open Roads RoadLinks ([v9-os-checkpoints.csv](v9-os-checkpoints.csv)): Great Tower Street median 2.037 m, maximum 4.172 m; Tower Hill median 1.853 m, maximum 13.419 m. Contains Ordnance Survey data © Crown copyright and database right 2026. These are map-to-map offsets, not field survey or physical GPS accuracy.
+
+A broader diagnostic tested source replacements for all qualifying remaining named arterial groups. London Strand/Fleet/Cannon and Whitehall/Parliament were locally passable, but held because currently hard-coded mission/transit routes still use schematic paths. Other transit/patrol-bound groups were also withheld rather than strand buses or missions on removed streets. Market Street has a remaining OLD_COURTHOUSE obstruction; grade-separated or access-controlled Southwark Street, St Katharine's Way, STL Broadway/Cass/riverfront, Columbia Elm and JC High/Dunklin/McCarty portions are not flattened. N College Avenue had no qualifying matching way. Existing ordinary traffic remains on the retained arterial network; new source roads are not yet certified for autonomous lanes, one-ways, full bus paths, intersections, or route stationing.
+
+### Verification and newly discovered spaces
+
+Before the retained batch, only 75/2,515 new sample positions had the expected road name, and 353 were obstructed. Desktop and touch browser regressions each returned 33,419/33,419 exact centerline/reference labels, zero sample collisions, sub-1e-9-degree WGS84 round-trip error, and the previous 1,817 bridge points remained unobstructed. Six real road bridges and the Missouri city movement probes retained their street names during simulated walking/driving. Tested the generated Three.js sign textures, their source-position labels and bounded pool in all five cities in desktop and touch modes. A separate desktop diagnostic confirmed at least one valid sign candidate for every one of the 679 locally mapped identities (London 257, KC 89, STL 111, Columbia 129, JC 93); visual screenshots included Tower Hill desktop/touch, E 18th St KC, Chouteau Ave, East Ash St and East Capitol Ave. Phone-emulated signs are visible but opening narration can temporarily overlap one; hardware/device display and full frame-rate benchmarks not established.
+
+Reviewed current route table and new games in main at 7c78054371dc and the tracker-only 3c1ab424d6b1 change. Read-only GET checks on 24 playable routes returned HTTP 200: the five city profiles, Prospect, Paseo, She Devil, I-70, Last Exit, Heist, Estates, Bullet train, Diesel, Dive, Paramotor, Underground, Courtroom, Dungeon, Prison Sim, Prison Werewolf, Cave Kit, Cave World, and Crossing. The new Underground, courtroom, dungeon, prison and cave spaces use fictional interior/local axes; Crossing uses marine geometry, not mapped public streets. Route GETs are availability only, not gameplay certification. Existing Paseo, She Devil and Prospect associations remain; Last Exit, I-70, Bullet and other schematic driving/terrain spaces still need source-matched footprints, routing and stationing before adding street identities. No fabricated street counts from new games. Burning Spear relocation work is separately queued by Howard, preserved, and not attempted here. No player physical location, transaction or production gameplay used.
+
+Release gates on the candidate: 106 root tests plus 22 mock peer adapter checks (no real transfers), 51 nested tests, sandbox demo with 5 settlements and tampered export refused, 113 release tests, 5 SaaS tests, full casino build, and browser audio check (signal only; physical speakers not verified). The only concurrent main change was the two queue entries in the tracker; they are retained unchanged.

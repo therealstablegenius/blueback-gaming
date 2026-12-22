@@ -1883,7 +1883,7 @@ test('mapped Thames crossings use local source ways without a broad river openin
  a.addStreetSegment=(streetName,x1,z1,x2,z2,width,arterial)=>a.roadSegments.push({streetName,x1,z1,x2,z2,width,arterial});
  a._buildLondonStreets();
  assert.equal(CITYMOD.CITIES.ldn.arterials.some(r=>r.name.includes('WATERLOO BRIDGE')),false);
- assert.deepEqual(CITYMOD.CITIES.ldn.arterials.filter(r=>r.sourceReplaced).map(r=>r.name),['WESTMINSTER BRIDGE RD','LONDON BRIDGE · KING WILLIAM ST']);
+ assert.deepEqual(CITYMOD.CITIES.ldn.arterials.filter(r=>r.sourceReplaced).map(r=>r.name),['WESTMINSTER BRIDGE RD','LONDON BRIDGE · KING WILLIAM ST','GREAT TOWER ST · TOWER HILL']);
  for(const names of [['BLACKFRIARS BRIDGE','BLACKFRIARS ROAD'],['LONDON BRIDGE','KING WILLIAM STREET'],['WESTMINSTER BRIDGE','BRIDGE STREET']]) assert.ok(a.localJunctions.some(j=>names.every(n=>j.names.has(n))),names.join('/'));
  assert.equal(new Set(sourceLondonCrossings.map(r=>r[0])).size,sourceLondonCrossings.length);
  const names=new Set(sourceLondonCrossings.map(r=>r[1]));
@@ -1906,4 +1906,25 @@ test('mapped Thames crossings use local source ways without a broad river openin
  for(let x=-45;x<=45;x+=2) assert.equal(blocked(x,x),false);
  assert.ok(blocked(-40,40)&&blocked(40,-40),'non-crossing river stays solid');
  assert.ok(remainder.every(r=>r.tag==='RIVER_THAMES'&&r.maxY===6));
+});
+
+
+test('source street sign index uses real centerlines, not combined profile labels', async () => {
+ const {KCMOStreetAtlasEngine} = await floor('truth-ave-atlas.js');
+ const a=new KCMOStreetAtlasEngine({add(){}},{low:true});
+ a.roadSegments=[
+   {streetName:'TOWER HILL',x1:0,z1:0,x2:190,z2:40,width:9,localOSM:true},
+   {streetName:'GREAT TOWER STREET',x1:0,z1:40,x2:60,z2:90,width:9,localOSM:true},
+   {streetName:'GREAT TOWER ST · TOWER HILL',x1:0,z1:70,x2:190,z2:70,width:16,arterial:true},
+   {streetName:'Live Named Street',x1:50,z1:90,x2:70,z2:100,width:9,namedLiveSource:true}
+ ];
+ a._buildStreetSignIndex();
+ const signs=[...a.streetSignCells.values()].flatMap(c=>[...c.values()]);
+ assert.deepEqual([...new Set(signs.map(c=>c.name))].sort(),['GREAT TOWER STREET','LIVE NAMED STREET','TOWER HILL']);
+ for(const p of signs) {
+   const r=a.roadSegments.find(r=>r.streetName.toUpperCase()===p.name);
+   const dx=r.x2-r.x1,dz=r.z2-r.z1;
+   assert.ok(Math.abs((p.x-r.x1)*dz-(p.z-r.z1)*dx)<1e-8);
+ }
+ assert.equal(a.streetSignPool.length,0,'textures allocated only when near the player');
 });

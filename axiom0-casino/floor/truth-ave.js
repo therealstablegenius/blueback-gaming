@@ -261,7 +261,7 @@ function ezDJ() {
 }
 const ez = createCopilot({ name: () => (typeof save !== 'undefined' && save.callsign) || null });
 function streetAt(x, z) {
-  if (atlas.kcMap || atlas.bridgeDecks) {
+  if (atlas.kcMap || atlas.localStreetCount || atlas.bridgeDecks) {
     const { street } = atlas.getPlayerLocationTelemetry(x, z);
     return street === 'OFF STREET' || street === CITY.grid ? null : street;
   }
@@ -1872,6 +1872,7 @@ function updateHUD() {
 function locationReadout(pose) {
   const point = (atlas.kcMap || atlas.localStreetCount) ? (vehicles?.driving || core) : pose;
   const loc = atlas.getPlayerLocationTelemetry(point.x, point.z);
+  atlas.updateStreetSigns(point.x, point.z);
   state.street = loc.street;
   $('hud-street').textContent = loc.street;
   $('hud-gps').textContent = `${loc.lat}°N, ${Math.abs(loc.lon).toFixed(6)}°W`;
