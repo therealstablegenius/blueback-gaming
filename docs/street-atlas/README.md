@@ -1,6 +1,6 @@
-# Blueback street inventory v9 • 2026-12-22
+# Blueback street inventory v10 • 2026-12-22
 
-The five city CSVs retain **1,473 source-name records**. v9 counts **1,471 distinct identities**, with two disputed names on hold, 529 short of 2,000. **679** identities now have bundled source geometry (+11 mapped, no new identity). All prior evidence remains. No boundaries were expanded. No street is certified for end-to-end routing.
+The five city CSVs retain **1,481 source-name records**. v10 counts **1,479 distinct identities**, with two disputed names on hold, 521 short of 2,000. **680** identities now have bundled source geometry (+1 mapped and +8 independently corroborated London identities). All prior evidence remains. No boundaries were expanded. No street is certified for end-to-end routing.
 
 Historical v4 snapshot:
 
@@ -209,3 +209,22 @@ Before the retained batch, only 75/2,515 new sample positions had the expected r
 Reviewed current route table and new games in main at 7c78054371dc and the tracker-only 3c1ab424d6b1 change. Read-only GET checks on 24 playable routes returned HTTP 200: the five city profiles, Prospect, Paseo, She Devil, I-70, Last Exit, Heist, Estates, Bullet train, Diesel, Dive, Paramotor, Underground, Courtroom, Dungeon, Prison Sim, Prison Werewolf, Cave Kit, Cave World, and Crossing. The new Underground, courtroom, dungeon, prison and cave spaces use fictional interior/local axes; Crossing uses marine geometry, not mapped public streets. Route GETs are availability only, not gameplay certification. Existing Paseo, She Devil and Prospect associations remain; Last Exit, I-70, Bullet and other schematic driving/terrain spaces still need source-matched footprints, routing and stationing before adding street identities. No fabricated street counts from new games. Burning Spear relocation work is separately queued by Howard, preserved, and not attempted here. No player physical location, transaction or production gameplay used.
 
 Release gates on the candidate: 106 root tests plus 22 mock peer adapter checks (no real transfers), 51 nested tests, sandbox demo with 5 settlements and tampered export refused, 113 release tests, 5 SaaS tests, full casino build, and browser audio check (signal only; physical speakers not verified). The only concurrent main change was the two queue entries in the tracker; they are retained unchanged.
+
+## v10 — official London identity review and Savoy Row geometry, 2026-12-22 CST
+
+| City/game space | Distinct identified | New identities | Locally source-mapped | Not locally source-mapped |
+|---|---:|---:|---:|---:|
+| London |892|8|258|634|
+| Kansas City Truth Ave/Prospect and route overlaps |178|0|89|89|
+| St. Louis |153|0|111|42|
+| Columbia |144|0|129|15|
+| Jefferson City |112|0|93|19|
+| Total |1479|8|680|799|
+
+**521** additional distinct source-backed identities remain to the current 2,000 milestone. The eight additions are Royal Oak Yard, Woolyard, King's Head Yard, Amen Court, Dunster Court, Savoy Row, Hungerford Lane and Treasury Passage. Each intersects the unchanged playable London boundary in the October 2026 OS Open Roads TQ data and has separate official local-government or Parliamentary identity evidence. Exact authority URLs, dates, OS RoadLink IDs and reference coordinates are in [v10-identifications.csv](v10-identifications.csv); the identity rows and WGS84/game reference coordinates are in [ldn.csv](ldn.csv) and [overlaps.csv](overlaps.csv). The two disputed pre-v10 identities remain excluded.
+
+Only Savoy Row is classified as a Local Road by OS and appears in Westminster's traffic-sensitive street list, so it alone receives bundled surface geometry in this batch. The other seven OS links are Restricted Local Access Roads; Amen Court is documented as a private enclave and the Parliamentary Treasury Passage record states no public right of way. They remain identified-only. The game does not infer access, walking, driving, lanes or turn permission from a name. Live London import now suppresses same-name duplicates as well as identical source IDs when a local source line is bundled.
+
+Savoy Row uses two OS RoadLink segments and the same WGS84-to-local transformation as the HUD, GPS marker, collision clearance and street-sign candidate. Its 10 five-point source samples returned 10 correct names and zero obstructions in desktop and touch Chromium. The wider regression returned 33,429/33,429 correct centerline/reference labels and zero obstructions per mode; all 1,817 retained London crossing checkpoints remained clear. Simulated walking and driving preserved the six tested bridge names and the Missouri movement probes. The width and flat elevation are modeling approximations. [v10-samples.csv](v10-samples.csv) records the new road result. Contains Ordnance Survey data © Crown copyright and database right 2026 under the OS OpenData Licence. No player location, device GPS, production gameplay, field survey or routing certification was used.
+
+The batch was based on `ac7f2deefe26c661c6c62ce9fdb1645e76dfdd4e`, preserving the concurrent courtroom architecture/accessibility release. The courtroom is an interior fictional game coordinate space and adds no qualifying public street footprint. Sequential gates passed: 110 repository tests plus 22 mock Peer Pay checks, 51 nested casino tests, five-settlement/tamper-refusal demo, 113 release tests, 5 SaaS tests, casino build and browser audio signals. Physical playback was not tested.

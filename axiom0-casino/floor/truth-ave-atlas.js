@@ -23,6 +23,10 @@ import { sourceLondonCrossings } from './london-crossings.js';
 // https://www.openstreetmap.org/copyright • IDs link to /way/{id}.
 // These local streets supply no traffic lanes or implied turn permissions.
 const londonWays = [
+  // OS Open Roads October 2026, OpenData Licence. Named local road only.
+  // Contains OS data © Crown copyright and database right 2026.
+  // The game width is approximate; this supplies no lane, turn or access permission.
+  ["os:F03CC91A-8AD4-4EAB-BE88-820498852258","SAVOY ROW",[[-0.1195271,51.51084582],[-0.1198264,51.5107517],[-0.12012571,51.51065758]]],
   [4256797,"WHITEHALL PLACE",[[-0.1267073,51.5056213],[-0.1266372,51.5056415],[-0.1265849,51.505656],[-0.1258807,51.5058521]]],
   [145344750,"WHITEHALL COURT",[[-0.1243271,51.506257],[-0.1242934,51.506201],[-0.1242942,51.5061678],[-0.1244532,51.5057737],[-0.1245387,51.5055651],[-0.1247072,51.505154]]],
   [145344751,"WHITEHALL PLACE",[[-0.1236176,51.5064451],[-0.1235166,51.5064727],[-0.1234518,51.5065156],[-0.1233986,51.5066038],[-0.1233955,51.5066106],[-0.1233891,51.5066246],[-0.1233767,51.506652]]],
@@ -1300,7 +1304,7 @@ export class KCMOStreetAtlasEngine {
         if (!/^(residential|secondary|tertiary|primary|unclassified)$/.test(tags.highway)
           || ['no','private','customers'].includes(tags.access)
           || ['bridge','tunnel','covered','layer','area'].some(k=>tags[k] && tags[k]!=='no' && tags[k]!=='0')) continue;
-        if (this.kcMap || (this.londonStreetCount && londonWayIds.has(el.id)) || (!this.londonStreetCount && this.localStreetKeys?.has(streetKey(tags.name || ''))) || CITY.arterialOSM.test(tags.name || '')) continue; // arterials already paved
+        if (this.kcMap || (this.londonStreetCount && (londonWayIds.has(el.id) || this.localStreetKeys?.has(streetKey(tags.name || '')))) || (!this.londonStreetCount && this.localStreetKeys?.has(streetKey(tags.name || ''))) || CITY.arterialOSM.test(tags.name || '')) continue; // local/source streets and arterials already paved
         for (let i = 0; i < el.nodes.length - 1; i++) {
           const n1 = nodes.get(el.nodes[i]), n2 = nodes.get(el.nodes[i + 1]);
           if (n1 && n2) { const p1 = this.latLonToMeters(n1.lat, n1.lon), p2 = this.latLonToMeters(n2.lat, n2.lon);

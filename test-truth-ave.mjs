@@ -1723,8 +1723,8 @@ test('London local streets share geometry with telemetry and block generation, w
  atlas.roadSegments.push({streetName:'WHITEHALL',x1:crossing.x+1,z1:crossing.z-30,x2:crossing.x+1,z2:crossing.z+30,width:14,arterial:true});
  atlas._buildLondonStreets();
  assert.equal(atlas.getPlayerLocationTelemetry(crossing.x,crossing.z).street,'WHITEHALL PLACE');
- assert.ok(atlas.londonStreetCount > 277);
- for (const [lat,lon,name] of [[51.5085981,-.1262276,'DUNCANNON STREET'],[51.505154,-.1247072,'WHITEHALL COURT'],[51.5058521,-.1258807,'WHITEHALL PLACE']]) {
+ assert.ok(atlas.londonStreetCount > 278);
+ for (const [lat,lon,name] of [[51.5085981,-.1262276,'DUNCANNON STREET'],[51.505154,-.1247072,'WHITEHALL COURT'],[51.5058521,-.1258807,'WHITEHALL PLACE'],[51.5107517,-.1198264,'SAVOY ROW']]) {
   const {x,z}=atlas.latLonToMeters(lat,lon);
   assert.equal(atlas.getPlayerLocationTelemetry(x,z).street,name);
   assert.ok(atlas._onRoad(x-1,x+1,z-1,z+1));
@@ -1754,6 +1754,7 @@ test('London local streets share geometry with telemetry and block generation, w
  }
  const elements = [{type:'node',id:1,lat:51.5085736,lon:-.1271796},{type:'node',id:2,lat:51.5085981,lon:-.1262276},
   {type:'way',id:437201225,nodes:[1,2],tags:{name:'Duncannon Street',highway:'tertiary'}},
+  {type:'way',id:900,nodes:[1,2],tags:{name:'Savoy Row',highway:'residential'}},
   {type:'way',id:901,nodes:[1,2],tags:{name:'Local control',highway:'residential'}},
   {type:'way',id:902,nodes:[1,2],tags:{name:'Elevated control',highway:'primary',bridge:'yes',layer:'1'}},
   {type:'way',id:903,nodes:[1,2],tags:{name:'Private control',highway:'residential',access:'private'}},
@@ -1778,13 +1779,19 @@ test('street atlas inventory separates identities from source evidence and retai
  for(const key of ['stl-adell_pl','jc-w_allison_rd']) assert.ok(rows.some(row=>row.startsWith(key+',')&&row.includes('Identity hold: coincident source geometry')));
  const v8=rows.filter(row=>row.endsWith(',v8'));
  assert.equal(v8.length,7);
- assert.ok(counted.length>=1471);
+ const v10=rows.filter(row=>row.endsWith(',v10'));
+ assert.equal(v10.length,8);
+ assert.ok(counted.length>=1479);
  const v4=rows.filter(row=>row.endsWith(',v4'));
  assert.equal(v4.length,127);
  const references=new Set(readFileSync(root+'overlaps.csv','utf8').trim().split('\n').slice(1).map(row=>row.split(',')[0]));
  for(const row of [...v4,...v8]){
   assert.match(row,/https:\/\/www\.openstreetmap\.org\/way\/\d+,2026-12-19T00:00:00Z,/);
   assert.ok(references.has(row.split(',')[0]),'new identity has an overlap witness');
+ }
+ for(const row of v10){
+  assert.match(row,/https:\/\/api\.os\.uk\/downloads\/v1\/products\/OpenRoads\/downloads,2026-10-26,/);
+  assert.ok(references.has(row.split(',')[0]),'v10 identity has an OS overlap witness');
  }
 });
 
