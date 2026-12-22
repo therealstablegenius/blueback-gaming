@@ -10,7 +10,7 @@
 import * as THREE from './three.module.js';
 import { EXITS, STOPS, RIVERS, BILLBOARDS, I70_LENGTH_MI, gpsAtMile } from './i70-exits.js';
 import { gamePointAtMile, gameTangentAtMile } from './i70-route.js';
-import { boardAt, gantryAt, layoutTowns, markerAt, roadGap, treesAt } from './i70-scenery.js';
+import { boardAt, gantryAt, layoutTowns, markerAt, treesAt } from './i70-scenery.js';
 import { archGeometry } from './stl-landmarks.js';
 import { renderLive, regionForMile } from './live-feeds.js';
 import { AERO, buildAero, aeroModel } from './aero-vehicles.js';
@@ -613,7 +613,7 @@ async function loadKit() {
     gfx.tier = pickTier({ quality, coarse, width: innerWidth, cores: navigator.hardwareConcurrency || 0, memory: navigator.deviceMemory ?? null, saveData: !!navigator.connection?.saveData, maxTexture: renderer.capabilities.maxTextureSize, gpu: String(gl.getParameter(ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER)) });
     if (gfx.tier !== 'high') return;
     gfx.state = 'loading';
-    const k = await loadRoadKit({ THREE, renderer, scene, camera, NIGHT, pos, center, roadGap, length: L, scale: S, rivers: RIVERS, legacy: { roads, ground, postMat, panels: [...gantries, ...markers.map((m) => ({ g: m.g, panel: m.plate }))] } });
+    const k = await loadRoadKit({ THREE, renderer, scene, camera, NIGHT, pos, center, length: L, scale: S, rivers: RIVERS, legacy: { roads, ground, postMat, panels: [...gantries, ...markers.map((m) => ({ g: m.g, panel: m.plate }))] } });
     try { k.apply(); k.update(st, player); const ready = renderer.compileAsync(scene, camera); k.revert(); await ready; k.apply(); } // shaders compile off to the side, then one switch
     catch (e) { k.dispose(); throw e; }
     watch = slowWatch(); kit = k; gfx.state = 'high';

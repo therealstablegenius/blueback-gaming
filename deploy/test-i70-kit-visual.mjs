@@ -39,8 +39,8 @@ const settle=page=>page.evaluate(()=>new Promise(done=>{const P=WebGL2RenderingC
 const pose=async(page,at,veh='car')=>{const [s,dir]=Array.isArray(at)?at:[at,1],mode=dir<0?'gates':'open'; await page.evaluate(({s,veh,mode})=>{window.__seed(42);I70.start(mode,veh);if(s!==null)I70.st.s=s;I70.step(1/60);I70.st.phase='paused';},{s,veh,mode});await settle(page);return page.evaluate(()=>({s:I70.st.s,r:I70.st.r,traffic:I70.traffic.map(c=>[c.s,c.r,c.dir,c.on])}));};
 try{
  if(want('shots')){
-  // [road metres, direction]: three towns and the Benton curve in Kansas City, each both ways, plus the place it was reported
-  const poses=process.env.POSES?JSON.parse(process.env.POSES):{'reported-east':[3300,1],'concordia-east':[3190,1],'concordia-west':[3310,-1],'columbia-east':[6930,1],'columbia-west':[7050,-1],'wentzville-east':[11370,1],'wentzville-west':[11485,-1],'benton-curve-east':[196,1],'benton-curve-west':[262,-1],'st-louis-east':[13650,1]};
+  // [road metres, direction]: three towns and the Benton curve in Kansas City, each both ways, the place it was reported, both start lines, and the downtown loop westbound
+  const poses=process.env.POSES?JSON.parse(process.env.POSES):{'reported-east':[3300,1],'concordia-east':[3190,1],'concordia-west':[3310,-1],'columbia-east':[6930,1],'columbia-west':[7050,-1],'wentzville-east':[11370,1],'wentzville-west':[11485,-1],'benton-curve-east':[196,1],'benton-curve-west':[262,-1],'st-louis-east':[13650,1],'start-east':[110,1],'start-west':[13744.5,-1],'loop-west':[140,-1]};
   for(const night of [false,true])for(const [name,size] of [['desktop',DESK],['mobile',PHONE]]){
    const seen={};
    for(const v of ['before','after']){

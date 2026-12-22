@@ -56,7 +56,7 @@ function patch(material, key, head, colour, vertHead = '', vert = '') {
   material.customProgramCacheKey = () => key;
 }
 
-export async function loadRoadKit({ THREE, renderer, scene, camera, NIGHT, pos, center, roadGap, length, scale, rivers, legacy, base = new URL('./', import.meta.url) }) {
+export async function loadRoadKit({ THREE, renderer, scene, camera, NIGHT, pos, center, length, scale, rivers, legacy, base = new URL('./', import.meta.url) }) {
   const url = (k) => new URL(KIT_FILES[k], base).href;
   const { GLTFLoader, MeshoptDecoder } = await import('./i70-kit-loaders.js');
   const gltf = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder), tex = new THREE.TextureLoader();
@@ -125,19 +125,13 @@ export async function loadRoadKit({ THREE, renderer, scene, camera, NIGHT, pos, 
   const railNear = railSet(A.rail, NEAR * 2, skin), railFar = railSet(A.railFar, FAR * 2, skin);
   const onBridge = (s) => rivers.some((r) => Math.abs(r.mile * scale - s) < 64);
   const m4 = new THREE.Matrix4(), a3 = new THREE.Vector3(), b3 = new THREE.Vector3(), ax = new THREE.Vector3(), az = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0);
-  let railAt = null; const railClear = new Map(); // on the inside of a sharp bend the rail line folds back over itself and the lanes: leave those panels out
-  function railStands(k, side) {
-    const id = k * side + (side > 0 ? 0 : 0.5); let ok = railClear.get(id);
-    if (ok === undefined) { ok = true; for (const f of [0, 0.5, 1]) { a3.copy(pos(k * RAIL, side * (P.rail + 0.4), 0, v3)).lerp(pos((k + 1) * RAIL, side * (P.rail + 0.4), 0, v3), f); if (roadGap(a3.x, a3.z) < (f === 0.5 ? P.outer + 0.6 : P.rail - 0.6)) ok = false; } railClear.set(id, ok); }
-    return ok;
-  }
+  let railAt = null;
   function updateRail(s, dir) {
     const at = Math.round(s / RAIL / 4) * 4, key = at * dir; if (key === railAt) return; railAt = key;
     let near = 0, far = 0; const lo = dir > 0 ? at - 12 : at - 170, hi = dir > 0 ? at + 170 : at + 12, mid = at + dir * 6; // 45 m behind, 650 m ahead
     for (let k = lo; k < hi; k++) {
       if (k * RAIL < -150 || k * RAIL > length + 60 || onBridge(k * RAIL)) continue;
       for (const side of [1, -1]) {
-        if (!railStands(k, side)) continue;
         pos(k * RAIL, side * (P.rail + 0.4), 0, a3); pos((k + 1) * RAIL, side * (P.rail + 0.4), 0, b3); if (side > 0) { v3.copy(a3); a3.copy(b3); b3.copy(v3); } // panel runs +X with its face to the road
         ax.subVectors(b3, a3); az.crossVectors(ax, UP).normalize(); ax.divideScalar(RAIL); m4.makeBasis(ax, UP, az).setPosition(a3.x, -0.04, a3.z);
         if (Math.abs(k - mid) < NEAR / 2 && near < NEAR * 2) { for (const im of railNear) im.setMatrixAt(near, m4); near++; } else if (far < FAR * 2) { for (const im of railFar) im.setMatrixAt(far, m4); far++; }
@@ -165,10 +159,9 @@ export async function loadRoadKit({ THREE, renderer, scene, camera, NIGHT, pos, 
   function verge(s0, s1, rows, o) {
     const p = [], n = [], uv = [], kd = [], idx = [], ux = Math.floor(o.x / 2) * 2, uz = Math.floor(o.z / 2) * 2;
     for (const side of [1, -1]) for (const [d0, d1] of VERGE) {
-      const first = p.length / 3, open = [];
-      for (let i = 0; i <= rows; i++) { open[i] = true; for (const d of [d0, d1]) { pos(s0 + (s1 - s0) * i / rows, side * d, -0.045, c3); p.push(c3.x - o.x, c3.y, c3.z - o.z); n.push(0, 1, 0); uv.push((c3.x - ux) / 2, (uz - c3.z) / 2); kd.push(side * d); if (d0 > P.inner && roadGap(c3.x, c3.z) < d - 0.4) open[i] = false; } }
-      for (let i = 0; i < rows; i++) { if (!open[i] || !open[i + 1]) continue; // on the inside of a sharp bend the edge folds back over the lanes
-        const q = first + i * 2; side > 0 ? idx.push(q, q + 1, q + 2, q + 1, q + 3, q + 2) : idx.push(q, q + 2, q + 1, q + 1, q + 2, q + 3); }
+      const first = p.length / 3;
+      for (let i = 0; i <= rows; i++) for (const d of [d0, d1]) { pos(s0 + (s1 - s0) * i / rows, side * d, -0.045, c3); p.push(c3.x - o.x, c3.y, c3.z - o.z); n.push(0, 1, 0); uv.push((c3.x - ux) / 2, (uz - c3.z) / 2); kd.push(side * d); }
+      for (let i = 0; i < rows; i++) { const q = first + i * 2; side > 0 ? idx.push(q, q + 1, q + 2, q + 1, q + 3, q + 2) : idx.push(q, q + 2, q + 1, q + 1, q + 2, q + 3); }
     }
     const g = new THREE.BufferGeometry(); for (const [k, a, size] of [['position', p, 3], ['normal', n, 3], ['uv', uv, 2], ['kitD', kd, 1]]) g.setAttribute(k, new THREE.Float32BufferAttribute(a, size)); g.setIndex(idx);
     const m = new THREE.Mesh(g, vergeMat); m.position.copy(o); m.renderOrder = 0.5; return m; // after the road, before the turf

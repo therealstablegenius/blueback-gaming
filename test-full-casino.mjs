@@ -105,6 +105,18 @@ test('I-70 road kit ships only its own small files, keeps the lines where the ga
  {const w=K.slowWatch(),again=K.slowWatch();for(let i=0;i<4;i++){assert.equal(w.frame(2),false);again.frame(2);}w.skipNext();assert.equal(w.frame(2),false,'skipped');assert.equal(again.frame(2),true);assert.equal(w.frame(2),true,'counting resumes');}
  const src=readFileSync('axiom0-casino/floor/i70-kit.js','utf8');assert.doesNotMatch(src,/\bst\.\w+\s*(=(?!=)|[-+*/]=|\+\+|--)/);assert.doesNotMatch(src,/Math\.random|fetch\(|localStorage/);
 });
+test('I-70 never folds: every bend is wider than the road, both ways, and no stretch comes near another',async()=>{
+ const dir=mkdtempSync(join(tmpdir(),'i70-')),file=join(dir,'i70-route.mjs');writeFileSync(file,readFileSync('axiom0-casino/floor/i70-route.js','utf8'));const R=await import(pathToFileURL(file).href),S=55,L=250.06*S,RAIL=22.4,STEP=.5,road=[];
+ for(let s=-200;s<=L+200;s+=STEP){const p=R.gamePointAtMile(s/S,S),t=R.gameTangentAtMile(s/S,S);assert.ok(Math.abs(Math.hypot(t.x,t.z)-1)<1e-12);road.push([p.x,p.z,t.x,t.z]);}
+ assert.ok(R.MIN_RADIUS>=RAIL+5);let tightest=Infinity,length=0;const cells=new Map(),cell=(x,z)=>Math.floor(x/30)*1e5+Math.floor(z/30);
+ road.forEach((p,i)=>{const k=cell(p[0],p[1]);(cells.get(k)??cells.set(k,[]).get(k)).push(p);if(!i)return;const q=road[i-1],ds=Math.hypot(p[0]-q[0],p[1]-q[1]);tightest=Math.min(tightest,ds/Math.abs(Math.asin(q[2]*p[3]-q[3]*p[2])));assert.ok(ds>STEP*.8&&ds<STEP*1.01,'metres stay metres at '+(i*STEP-200));length+=ds;
+  assert.ok((p[0]-q[0])*p[2]+(p[1]-q[1])*p[3]>ds*.999,'the road points where it goes');});
+ assert.ok(tightest>=R.MIN_RADIUS-.2,'tightest bend '+tightest.toFixed(1)+' m');assert.ok(Math.abs(length/(L+400)-.9966)<.002,String(length/(L+400)));
+ // lanes, shoulders and rails, eastbound (+) and westbound (-): each point is nearest to its own bit of centreline, and each edge always moves forward
+ for(const d of [7.5,14.9,17.5,RAIL,-7.5,-14.9,-17.5,-RAIL])road.forEach(([x,z,tx,tz],i)=>{const ex=x-tz*d,ez=z+tx*d;let near=Infinity;for(const a of [-30,0,30])for(const b of [-30,0,30])for(const p of cells.get(cell(ex+a,ez+b))??[])near=Math.min(near,Math.hypot(p[0]-ex,p[1]-ez));
+  assert.ok(near>Math.abs(d)-.05,`mile ${((i*STEP-200)/S).toFixed(2)}: ${d} m out is ${near.toFixed(1)} m from another stretch`);
+  if(i){const q=road[i-1];assert.ok((ex-q[0]+q[3]*d)*tx+(ez-q[1]-q[2]*d)*tz>0,'edge '+d+' runs backwards');}});
+});
 test('I-70 scenery stands clear of the whole route at every town, both ways, and the kit keeps no road of its own',async()=>{
  const dir=mkdtempSync(join(tmpdir(),'i70-')),floor='axiom0-casino/floor/';for(const f of ['i70-route','i70-exits','i70-scenery'])writeFileSync(join(dir,f+'.mjs'),readFileSync(floor+f+'.js','utf8').replace(/'\.\/(i70-[\w-]+)\.js'/g,"'./$1.mjs'"));
  const load=f=>import(pathToFileURL(join(dir,f+'.mjs')).href),R=await load('i70-route'),X=await load('i70-exits'),C=await load('i70-scenery'),S=55,L=X.I70_LENGTH_MI;
@@ -127,10 +139,10 @@ test('I-70 scenery stands clear of the whole route at every town, both ways, and
  // gantries and mile markers: never in a lane, and only moved for that
  const lane=p=>{const m=away(p.x,p.z);return m>C.LANES[0]+.1&&m<C.LANES[1]-.1;},moved=[];
  for(const [mile,exit] of X.EXITS)for(const dir of [1,-1]){const s=C.gantryAt(mile,dir),off=Math.abs(s-(mile-dir*.35)*S);assert.ok(!C.gantryPosts(s,dir).some(lane),'gantry '+exit);assert.ok(off<9);if(off>1e-6)moved.push(exit+dir);}
- assert.ok(moved.length<8,moved.join());
+ assert.deepEqual(moved,[]);
  for(let m=1;m<=L;m++)for(const dir of [1,-1]){const d=C.markerAt(m,dir),p=R.gamePointAtMile(m,S),q=R.gameTangentAtMile(m,S);assert.ok(!lane({x:p.x-q.z*dir*d,z:p.z+q.x*dir*d}),'mile marker '+m*dir);}
  // the kit and the game follow pos(); no second copy of any road curve
  for(const f of ['i70-kit.js','i70.js']){const src=readFileSync(floor+f,'utf8');assert.ok(!/curveD|(sin|cos)\(\s*(w|vKitW|s|x)(\.x)?\s*\//.test(src),f);}
- const kit=readFileSync(floor+'i70-kit.js','utf8');assert.ok(!/\/\s*(950|2600|410)\b|i70-route|gamePointAtMile/.test(kit));assert.match(kit,/attribute float kitD/);
+ const kit=readFileSync(floor+'i70-kit.js','utf8');assert.ok(!/\/\s*(950|2600|410)\b|i70-route|gamePointAtMile/.test(kit));assert.match(kit,/attribute float kitD/);assert.ok(!/roadGap|railStands/.test(kit),'no rail or gravel is left out any more');
  const game=readFileSync(floor+'i70.js','utf8');for(const call of ['layoutTowns(STOPS, standing)','boardAt(m,','boardAt(pb.mile','treesAt(k)','gantryAt(mile, dir)','markerAt(m, dir)'])assert.ok(game.includes(call),call);
 });

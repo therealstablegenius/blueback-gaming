@@ -1,6 +1,6 @@
 /**
  * I-70 SCENERY — where roadside things stand, measured against the whole route rather than one point of it.
- * At 55 m to the mile the real bends are tight and the road can come back past its own scenery, so "70 m to the right
+ * At 55 m to the mile even the eased bends are tight and the road can come back past its own scenery, so "70 m to the right
  * at this milepost" says little about the nearest lane. Pure layout: no three.js, no drive state, used at every quality level.
  */
 import { I70_ROUTE, gamePointAtMile, gameTangentAtMile } from './i70-route.js';
@@ -9,11 +9,11 @@ const S = 55; // metres to the mile, as in i70.js
 export const LANES = [7.5, 14.9], PAVEMENT = [6.5, 17.5]; // each carriageway, metres either side of the centreline
 export const RAIL_BACK = 22.4, CLEAR = 26.5;             // back of the guardrail; nearest a building or board may come
 
-/* ---- distance to the centreline: route segments in 60 m cells */
+/* ---- distance to the drawn centreline: 2.75 m chords in 60 m cells */
 const CELL = 60, cells = new Map(), key = (i, j) => i * 100003 + j;
 {
   const first = I70_ROUTE[0][0], last = I70_ROUTE[I70_ROUTE.length - 1][0]; // the road is drawn a little past both ends
-  const v = [first - 12, ...I70_ROUTE.map((r) => r[0]), last + 12].map((m) => gamePointAtMile(m, S));
+  const v = [first - 12]; for (let m = first; m < last; m += 0.05) v.push(m); v.push(last, last + 12); v.forEach((m, i) => { v[i] = gamePointAtMile(m, S); });
   for (let i = 0; i + 1 < v.length; i++) {
     const a = v[i], b = v[i + 1], seg = [a.x, a.z, b.x, b.z], c = (n) => Math.floor(n / CELL);
     for (let x = c(Math.min(a.x, b.x)); x <= c(Math.max(a.x, b.x)); x++) for (let z = c(Math.min(a.z, b.z)); z <= c(Math.max(a.z, b.z)); z++) { const k = key(x, z); cells.has(k) ? cells.get(k).push(seg) : cells.set(k, [seg]); }
