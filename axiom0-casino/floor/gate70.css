@@ -37,3 +37,6 @@ i u.gold { background: #f5b942; } i u.red { background: #ff3a3a; }
 .g-touch [data-k=holy] { right: 158px; bottom: 80px; } .g-touch [data-k=nitro] { right: 158px; bottom: 18px; }
 
 .g-routes { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin: 12px 0 0; } .g-m.on { border-color: #f5b942; box-shadow: 0 0 0 1px #f5b942 inset; }
+.g-qh { margin: 18px 0 6px; font-size: 13px; letter-spacing: .12em; color: #f5b942; } .g-m.sin { border-left: 4px solid #d94a3a; } .g-m.virtue { border-left: 4px solid #f5d27a; } .g-m.sin em { color: #ff8a78; } .g-m.virtue em { color: #f5d27a; }
+.g-m.house { border-left: 4px solid #8a5cff; } .g-m.house em { color: #b79cff; } .g-file { display: inline-block; margin: 10px 0 0; padding: 8px 12px; border: 1px dashed #8a5cff; color: #cdbbff; cursor: pointer; font-size: 12px; letter-spacing: .08em; }
+.g-m.hangar { border-left: 4px solid #3aa0ff; } .g-m.hangar em { color: #8cc8ff; } .g-fly { position: fixed; left: 12px; right: 12px; bottom: 12px; display: grid; gap: 4px; padding: 10px 14px; background: rgba(8, 12, 20, .72); border: 1px solid #2a3a55; border-radius: 8px; color: #e8f0ff; font: 600 14px ui-monospace, monospace; } .g-fly small { opacity: .7; font-weight: 400; }

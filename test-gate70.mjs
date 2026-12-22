@@ -127,3 +127,24 @@ test('all 24 highway legs use schematic destination bearings, not device GPS or 
  assert.match(readFileSync('axiom0-casino/floor/gate70.html','utf8'),/schematic drives/);
  assert.match(readFileSync('axiom0-casino/floor/gate70.js','utf8'),/approximateLegReadout\(G\.m, G\.p\.s/);
 });
+
+const {UK_QUESTS} = await import(pathToFileURL(join(dir, 'core.mjs')).href);
+test('fourteen seals: seven sins, seven virtues, one per city, each with a lesson, hell and heaven', () => {
+  assert.equal(UK_QUESTS.length, 14); assert.equal(UK_QUESTS.filter((q) => q.kind === 'sin').length, 7); assert.equal(UK_QUESTS.filter((q) => q.kind === 'virtue').length, 7);
+  assert.equal(new Set(UK_QUESTS.map((q) => q.city)).size, 14);
+  const want = ['LONDON', 'OXFORD', 'CAMBRIDGE', 'COVENTRY', 'SOUTHAMPTON', 'MILTON KEYNES', 'BRIGHTON & HOVE', 'CANTERBURY', 'ST ALBANS', 'BIRMINGHAM', 'BATH', 'BRISTOL', 'LEICESTER', 'READING']; for (const c of want) assert.ok(UK_QUESTS.some((q) => q.city === c), c);
+  const sins = ['GREED', 'PRIDE', 'ENVY', 'WRATH', 'GLUTTONY', 'SLOTH', 'LUST'], vir = ['HUMILITY', 'CHASTITY', 'CHARITY', 'TEMPERANCE', 'PATIENCE', 'DILIGENCE', 'KINDNESS'];
+  for (const s of sins) assert.ok(UK_QUESTS.some((q) => q.kind === 'sin' && q.name === s), s); for (const v of vir) assert.ok(UK_QUESTS.some((q) => q.kind === 'virtue' && q.name === v), v);
+  for (const q of UK_QUESTS) { assert.ok(q.lesson && q.hell && q.heaven && q.outro && q.intro.length >= 2, q.id); for (const t of [q.lesson, q.hell, q.heaven, q.outro, ...q.intro.map((x) => x[1])]) assert.ok(t.length < 330); assert.ok(['boss', 'reach', 'hold', 'escort', 'kills'].includes(q.goal)); if (q.goal === 'kills') assert.ok(q.n > 0); }
+});
+test('every side quest runs 90 seconds without NaN and can end', () => {
+  UK_QUESTS.forEach((q, i) => { const g = new Gate70({rng: seeded(i + 21), mission: 0, def: q});
+    for (let t = 0; t < 60 * 90 && !g.over; t++) { g.update(1 / 60, {steer: Math.sin(t / 70), gas: 1, brake: 0, nitro: 0, stake: t % 30 === 0, horn: t % 400 === 0, holy: false}); assert.ok(Number.isFinite(g.p.s) && Number.isFinite(g.p.d), q.id); } });
+});
+
+const {HOUSES} = await import(pathToFileURL(join(dir, 'core.mjs')).href);
+test('howard\'s nine houses: nine, each a different beat and a playable mission with a machine line and a seed', () => {
+  assert.equal(HOUSES.length, 9); assert.equal(new Set(HOUSES.map((h) => h.beat)).size, 9); assert.equal(HOUSES[8].goal, 'boss');
+  for (const h of HOUSES) { assert.ok(h.machine && h.seed && h.outro && h.intro.length >= 2, h.id); for (const t of [h.machine, h.seed, h.outro, ...h.intro.map((x) => x[1])]) assert.ok(t.length < 400); }
+  HOUSES.forEach((q, i) => { const g = new Gate70({rng: seeded(i + 40), mission: 0, def: q}); for (let t = 0; t < 60 * 90 && !g.over; t++) { g.update(1 / 60, {steer: Math.sin(t / 80), gas: 1, brake: 0, nitro: 0, stake: t % 30 === 0, horn: t % 300 === 0, holy: false}); assert.ok(Number.isFinite(g.p.s), q.id); } });
+});

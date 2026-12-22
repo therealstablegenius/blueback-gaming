@@ -1,0 +1,12 @@
+/** Farm scenery shared by the road game and the hangar flight: barns, silos, tractors, combines, bales, windmills. */
+import * as THREE from './three.module.js';
+export const mat = (c, r = 0.9) => new THREE.MeshStandardMaterial({ color: c, roughness: r });
+export const box = (w, h, d, m, x, y, z) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); return o; };
+function barn(g, r) { const red = mat(0x8a1f1a), white = mat(0xe8e4d8), roof = mat(0x3a3a40); g.add(box(18, 9, 28, red, 0, 4.5, 0)); const rf = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 10, 7, 4, 1), roof); rf.rotation.y = Math.PI / 4; rf.scale.set(1, 1, 1.5); rf.position.y = 12; g.add(rf); g.add(box(7, 6, 0.3, white, 0, 3, 14.2)); }
+function silo(g) { const m = mat(0xb8bcc4, 0.4); const s = new THREE.Mesh(new THREE.CylinderGeometry(4, 4, 24, 14), m); s.position.y = 12; g.add(s); const d = new THREE.Mesh(new THREE.SphereGeometry(4, 12, 6, 0, Math.PI * 2, 0, Math.PI / 2), m); d.position.y = 24; g.add(d); }
+function tractor(g, c = 0x2d6a2e) { const m = mat(c, 0.6), black = mat(0x151515); g.add(box(1.6, 1.3, 3, m, 0, 1.4, 0)); g.add(box(1.4, 1.2, 1.4, m, 0, 2.5, 0.5)); for (const [x, z, r] of [[-1, -0.9, 1.0], [1, -0.9, 1.0], [-1, 1.2, 0.55], [1, 1.2, 0.55]]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 0.6, 12), black); w.rotation.z = Math.PI / 2; w.position.set(x * 1.0, r, z); g.add(w); } }
+function combine(g) { const y = mat(0xd8a21a, 0.6), black = mat(0x151515); g.add(box(3.4, 3, 8, y, 0, 2.6, 0)); g.add(box(11, 1, 1.6, y, 0, 1.2, -5)); g.add(box(1.8, 1.6, 2.4, mat(0x9ad0ee, 0.1), 0, 4.8, -2.4)); for (const x of [-1.5, 1.5]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(1.2, 1.2, 0.9, 12), black); w.rotation.z = Math.PI / 2; w.position.set(x, 1.2, -1.5); g.add(w); } }
+function bale(g) { const m = mat(0xc9a64a); for (let i = 0; i < 4; i++) { const b = new THREE.Mesh(new THREE.CylinderGeometry(1, 1, 1.5, 12), m); b.rotation.z = Math.PI / 2; b.position.set((i % 2) * 2.2, 1, Math.floor(i / 2) * 1.8); g.add(b); } }
+function windmill(g) { const m = mat(0xcfd2d8, 0.5); g.add(box(0.5, 14, 0.5, m, 0, 7, 0)); for (let i = 0; i < 4; i++) { const b = box(0.3, 5, 0.1, m, 0, 0, 0); b.position.set(0, 14, 0.4); b.rotation.z = i * Math.PI / 2; b.geometry.translate(0, 2.5, 0); g.add(b); } }
+export function farmPiece(g, which) { [barn, silo, tractor, combine, bale, windmill][which % 6](g); return g; }
+
