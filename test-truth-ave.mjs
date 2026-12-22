@@ -22,6 +22,7 @@ await floor('gnc-apn-guidance.js'); await floor('bb-music.js'); // the city prof
 await floor('bb-store.js'); const CITYMOD = await floor('truth-ave-city.js');
 await floor('local-city-streets.js'); await floor('london-crossings.js');
 await floor('truth-ave-humans.js'); await floor('estate-equine.js'); await floor('truth-ave-arsenal.js'); await floor('truth-ave-musclecar.js'); await floor('truth-ave-carphysics.js'); // modules other floor modules import
+await floor('i70-route.js');
 
 test('Q64.64 fixed point round-trips positive and negative metres', () => {
  for (const v of [0, 1.75, -0.25, 285.4368, -622.1, 1743.25, -1e-6]) assert.ok(Math.abs(C.Q64.toFloat(C.Q64.fromFloat(v)) - v) < 1e-9, String(v));
@@ -609,13 +610,18 @@ test('Blueback Estates: deeds, true-scale GPS, the jet takes off, cruises and au
  assert.match(fs.readFileSync('axiom0-casino/floor/truth-ave.js', 'utf8'), /t\.id === 8 && ESTATE\[CITY\.id\]/);
 });
 
-test('I-70 GPS follows the real interstate, and the manual covers every game and the rules', async () => {
+test('I-70 GPS and rendered centerline share the measured MoDOT route, and the manual covers every game and the rules', async () => {
  const fs = await import('node:fs');
  const X = await floor('i70-exits.js');
+ const R = await floor('i70-route.js');
+ assert.equal(R.I70_ROUTE_SOURCE.authority, 'Missouri Department of Transportation');
+ assert.equal(R.I70_ROUTE_SOURCE.eastboundTravelwayId, 19); assert.equal(R.I70_ROUTE_SOURCE.westboundTravelwayId, 3506);
+ assert.equal(R.I70_ROUTE.length, 1002); assert.equal(R.I70_ROUTE.at(-1)[0], 250.06);
  const a = X.gpsAtMile(0), b = X.gpsAtMile(126.5), c = X.gpsAtMile(249.3);
- assert.ok(Math.abs(a.lon + 94.6) < 0.02 && Math.abs(a.lat - 39.11) < 0.02, 'Kansas state line');
- assert.ok(Math.abs(b.lon + 92.33) < 0.02, 'Columbia at exit 126'); assert.ok(Math.abs(c.lon + 90.19) < 0.02 && Math.abs(c.lat - 38.635) < 0.02, 'downtown St. Louis');
+ assert.ok(Math.abs(a.lon + 94.6074) < 0.0001 && Math.abs(a.lat - 39.1089) < 0.0001, 'Kansas state line');
+ assert.ok(Math.abs(b.lon + 92.327) < 0.01, 'Columbia at exit 126'); assert.ok(Math.abs(c.lon + 90.19) < 0.02 && Math.abs(c.lat - 38.635) < 0.02, 'downtown St. Louis');
  for (let m = 1; m < 250; m += 7) assert.ok(X.gpsAtMile(m).lon > X.gpsAtMile(m - 1).lon - 0.01, 'eastbound the whole way');
+ for (const m of [0, 3.39, 114.71, 126.5, 230.13, 250.06]) { const p=R.gamePointAtMile(m), g=X.gpsAtMile(m); assert.ok(Math.abs(p.lon-g.lon)<1e-12&&Math.abs(p.lat-g.lat)<1e-12,m); const t=R.gameTangentAtMile(m); assert.ok(Math.abs(Math.hypot(t.x,t.z)-1)<1e-12,m); }
  const man = fs.readFileSync('axiom0-casino/floor/manual.html', 'utf8');
  for (const k of ['Truth Ave', 'Kansas City', 'St. Louis', 'Columbia', 'Jefferson City', 'I-70', 'Blueback Estates', 'Killa City', 'Pinnacle Chess', 'Oracle City', 'Blackjack', 'Craps', 'Dominoes', 'Comms', 'You can', "You can't", 'play credits', 'simulated', 'Left Alt', 'CONTINUE'])
   assert.ok(man.includes(k), 'manual mentions ' + k);
@@ -1769,7 +1775,7 @@ test('London local streets share geometry with telemetry and block generation, w
 
 test('street atlas inventory separates identities from source evidence and retains the v4 batch', () => {
  const root = 'docs/street-atlas/';
- const rows = ['ldn','kc','stl','como','jc'].flatMap(city =>
+ const rows = ['ldn','kc','stl','como','jc','i70'].flatMap(city =>
    readFileSync(root+city+'.csv','utf8').trim().split('\n').slice(1));
  const keys = rows.map(row=>row.split(',')[0]);
  assert.equal(new Set(keys).size,keys.length,'no duplicated street identity');
@@ -1785,7 +1791,9 @@ test('street atlas inventory separates identities from source evidence and retai
  assert.equal(v11.length,4);
  const v12=rows.filter(row=>row.endsWith(',v12'));
  assert.equal(v12.length,2);
- assert.ok(counted.length>=1485);
+ const v13=rows.filter(row=>row.endsWith(',v13'));
+ assert.equal(v13.length,1); assert.match(v13[0],/Missouri,Interstate 70,I-70 Across Missouri,MoDOT TRAVELWAY_ID 19,https:\/\/mapping\.modot\.org\/arcgis\/rest\/services\/BaseMap\/RoadsDynamic\/MapServer\/1,2026-12-22,/);
+ assert.ok(counted.length>=1486);
  const v4=rows.filter(row=>row.endsWith(',v4'));
  assert.equal(v4.length,127);
  const references=new Set(readFileSync(root+'overlaps.csv','utf8').trim().split('\n').slice(1).map(row=>row.split(',')[0]));

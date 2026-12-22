@@ -9,6 +9,7 @@
  */
 import * as THREE from './three.module.js';
 import { EXITS, STOPS, RIVERS, BILLBOARDS, I70_LENGTH_MI, gpsAtMile } from './i70-exits.js';
+import { gamePointAtMile, gameTangentAtMile } from './i70-route.js';
 import { archGeometry } from './stl-landmarks.js';
 import { renderLive, regionForMile } from './live-feeds.js';
 import { GATEWAYS, CITY_ORDER, CITY_GAME, tripDir, pendingDeparture, arriveCity } from './truth-ave-travel.js';
@@ -28,11 +29,12 @@ const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
 const coarse = matchMedia('(pointer: coarse)').matches;
 
-/* ---------------- road geometry: s = metres from the Kansas line, d = metres right of the centreline (eastbound) */
-const curve = (s) => 70 * Math.sin(s / 950) + 40 * Math.sin(s / 2600 + 1.3) + 18 * Math.sin(s / 410 + 0.4);
-const curveD = (s) => 70 / 950 * Math.cos(s / 950) + 40 / 2600 * Math.cos(s / 2600 + 1.3) + 18 / 410 * Math.cos(s / 410 + 0.4);
-function frame(s) { const dz = curveD(s), n = Math.hypot(1, dz); return { t: new THREE.Vector3(1 / n, 0, dz / n), r: new THREE.Vector3(-dz / n, 0, 1 / n) }; }
-function pos(s, d, y = 0, out = new THREE.Vector3()) { const f = frame(s); return out.set(s, y, curve(s)).addScaledVector(f.r, d); }
+/* ---------------- road geometry: s = compressed route metres from the Kansas line; d = metres right of the MoDOT centerline */
+const center = (s) => gamePointAtMile(s / S, S);
+const curve = (s) => center(s).z; // compatibility for the optional road kit
+function frame(s) { const q = gameTangentAtMile(s / S, S), t = new THREE.Vector3(q.x, 0, q.z); return { t, r: new THREE.Vector3(-q.z, 0, q.x) }; }
+const curveD = (s) => { const t = frame(s).t; return t.z / (Math.abs(t.x) > 1e-6 ? t.x : (t.x < 0 ? -1e-6 : 1e-6)); };
+function pos(s, d, y = 0, out = new THREE.Vector3()) { const c = center(s), f = frame(s); return out.set(c.x, y, c.z).addScaledVector(f.r, d); }
 const MED = 6.5, EDGE = 17.5, LANE_IN = 9.35, LANE_OUT = 13.05;
 
 /* ---------------- renderer / scene */
@@ -531,7 +533,7 @@ function hud() {
   const m = mileOf(st.s), n = nextExit(), stop = nextStop();
   $('i70-dir').textContent = st.dir > 0 ? 'I-70 EAST' : 'I-70 WEST';
   $('i70-mile').textContent = `MILE ${m.toFixed(1)}`;
-  { const g = gpsAtMile(m); const el = $('i70-gps'); if (el) el.textContent = `GPS ${g.lat.toFixed(5)}°N ${Math.abs(g.lon).toFixed(5)}°W`; }
+  { const g = gpsAtMile(m); const el = $('i70-gps'); if (el) el.textContent = `GPS · MoDOT ${g.lat.toFixed(5)}°N ${Math.abs(g.lon).toFixed(5)}°W`; }
   $('i70-next').textContent = n ? `NEXT EXIT ${n.e[1]} · ${n.e[2]} · ${n.ahead.toFixed(1)} MI` : 'END OF I-70 IN MISSOURI';
   $('i70-stopnext').textContent = stop ? `★ ${stop.t.town} · EXIT ${stop.t.exit} · ${Math.max(0, stop.ahead).toFixed(1)} MI${stop.ahead < 0.45 ? ' — PRESS E / TAP EXIT' : ''}` : '';
   $('i70-speed').textContent = Math.round(MPH(st.v)); $('i70-speed').classList.toggle('fast', st.v > RADAR);
@@ -547,8 +549,8 @@ function updateWorld() {
   for (const k of markers) { const v = near(k.s, 900); if (v && !k.plate.material.map) { k.plate.material.map = markerTexture(k.m); k.plate.material.needsUpdate = true; } k.g.visible = v; }
   for (const b of boards) b.g.visible = near(b.s, 1500);
   updateTrees(st.s);
-  ground.position.set(st.s, -0.05, curve(st.s));
-  sun.position.set(st.s - 300, 500, curve(st.s) + 200); sun.target.position.set(st.s, 0, curve(st.s));
+  const c = center(st.s); ground.position.set(c.x, -0.05, c.z);
+  sun.position.set(c.x - 300, 500, c.z + 200); sun.target.position.set(c.x, 0, c.z);
 }
 function cameraFollow(dt) {
   const f = frame(st.s).t.clone().multiplyScalar(st.dir), bike = st.veh === 'bike';
@@ -606,7 +608,7 @@ async function loadKit() {
     gfx.tier = pickTier({ quality, coarse, width: innerWidth, cores: navigator.hardwareConcurrency || 0, memory: navigator.deviceMemory ?? null, saveData: !!navigator.connection?.saveData, maxTexture: renderer.capabilities.maxTextureSize, gpu: String(gl.getParameter(ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER)) });
     if (gfx.tier !== 'high') return;
     gfx.state = 'loading';
-    const k = await loadRoadKit({ THREE, renderer, scene, camera, NIGHT, pos, curve, length: L, scale: S, rivers: RIVERS, legacy: { roads, ground, postMat, panels: [...gantries, ...markers.map((m) => ({ g: m.g, panel: m.plate }))] } });
+    const k = await loadRoadKit({ THREE, renderer, scene, camera, NIGHT, pos, center, length: L, scale: S, rivers: RIVERS, legacy: { roads, ground, postMat, panels: [...gantries, ...markers.map((m) => ({ g: m.g, panel: m.plate }))] } });
     try { k.apply(); k.update(st, player); const ready = renderer.compileAsync(scene, camera); k.revert(); await ready; k.apply(); } // shaders compile off to the side, then one switch
     catch (e) { k.dispose(); throw e; }
     watch = slowWatch(); kit = k; gfx.state = 'high';

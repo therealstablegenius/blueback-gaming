@@ -31,8 +31,18 @@
 </div>
   <div id="d3">
     <div id="gl"></div>
-    <div id="d3hud"><span>Drag to look · hold SWIM to kick</span><span id="d3gauges"><b id="d3depth">0 ft</b> · <b id="d3air">100%</b> · <b id="d3dots">○○○○○○○○</b></span><button id="d3exit" class="d3btn">✕ Story mode</button></div>
-    <div id="d3banner"></div>
+    <div id="d3hud">
+      <div id="d3gauges">
+        <span>Depth <b id="d3depth">0 ft</b></span>
+        <span>Air <b id="d3air">100%</b></span>
+        <span>Ciphers <b id="d3dots">0 / 8</b></span>
+        <span>Health <b id="d3health">100%</b></span>
+      </div>
+      <button id="d3exit" class="d3btn">Story mode</button>
+      <span id="d3hint">Drag to look · WASD · R rise · F sink / crouch</span>
+    </div>
+    <p id="d3status" role="status" aria-live="polite"></p>
+    <div id="d3banner" role="dialog" aria-label="Dive result"></div>
     <div id="d3ctl">
       <button id="d3up" class="d3pad">▲ Rise</button>
       <button id="d3fwd" class="d3pad big">SWIM ▸</button>

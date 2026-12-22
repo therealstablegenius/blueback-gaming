@@ -2,6 +2,12 @@
 
 Source of truth. Update at every milestone.
 
+## 2026-12-22 — street atlas v13 / MoDOT I-70 centerline (verified release candidate)
+- Replaced I-70's hand-entered GPS anchors and synthetic sine road with one offline centerline derived from the two measured MoDOT IS 70 travelways. The road, GPS readout, vehicle frame, collisions and optional high-detail road kit now use the same route while the existing 250.06-mile progression, exits, transitions, missions and play-credit state remain unchanged.
+- Inventory: 1,488 source-name records, 1,486 counted identities after the two retained disputed-name holds, 684 locally source-mapped identities, 514 short of 2,000. Interstate 70 is one new identity and is not multiplied by carriageway, segment, city, sign or exit.
+- Desktop/touch route probes matched 10/10 MoDOT checkpoints and advanced with actual keyboard/touch throttle. Low-detail fallback passed; high-detail kit loaded 35 road chunks, 38 near rails and 326 far rails. The full five-city regression returned 33,709/33,709 exact labels, zero sampled obstructions per mode and all 1,817 London crossing checkpoints clear.
+- Based on current main `d00e5b3eb0984313d7e9b9afe243ef6a0045e004`, retaining the Store and Sunken Town releases. Sequential gates passed: 110 root + 22 mock Peer Pay, 116 release, 5 SaaS, build, audio signal, 51 nested and five-settlement/tamper-refusal demo. No production gameplay, transaction, player/device location, field survey, physical playback or routing certification.
+
 ## 2026-12-22 — street atlas v12 (verified release candidate)
 - London-first authority review added Station Approach and Pear Place inside the unchanged playable boundary. Station Approach received four bounded OS Open Roads centerlines; Pear Place remains identification-only because OS classifies it as restricted local access. Total: 1,485 distinct identities, 683 locally source-mapped, 515 short of 2,000. Missouri inventories and unrelated game systems are unchanged.
 - Rebased onto the concurrent Crossing release `bcd7217a4853666b915064f065acfadb8ab997fc`. Desktop and touch each passed 33,709 exact source/reference labels with zero obstructions and sub-1e-9-degree coordinate round trip. All 1,817 London crossing checkpoints remained clear; the six bridge and four Missouri walking/driving probes retained exact names. The new Station Approach centerlines contributed 155 exact, clear samples per mode.

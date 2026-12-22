@@ -1,6 +1,6 @@
-# Blueback street inventory v12 • 2026-12-22
+# Blueback street inventory v13 • 2026-12-22
 
-The five city CSVs retain **1,487 source-name records**. v12 counts **1,485 distinct identities**, with two disputed names on hold, 515 short of 2,000. **683** identities now have bundled source geometry (+1 mapped and +2 independently corroborated London identities in v12). All prior evidence remains. No boundaries were expanded. No street is certified for end-to-end routing.
+The five city CSVs plus the new I-70 route inventory retain **1,488 source-name records**. v13 counts **1,486 distinct identities**, with two disputed names on hold, 514 short of 2,000. **684** identities now have bundled source geometry (+1 source-aligned Interstate 70 identity in v13). All prior evidence remains. No playable boundary was expanded. The I-70 game now shares one offline MoDOT centerline between its road, GPS readout, marker and movement frame; no other street is certified for end-to-end routing.
 
 Historical v4 snapshot:
 
@@ -266,3 +266,27 @@ Pear Place is OS Restricted Local Access Road and remains identified-only. No pu
 Before integration, the 155 five-point source-segment samples showed 35 obstructions and only neighboring or fallback names. After integration, desktop and touch Chromium each returned **155/155** exact Station Approach labels, zero sample obstructions and WGS84 round-trip error below 1e-9 degrees; see [v12-samples.csv](v12-samples.csv). The full retained regression returned **33,709/33,709** exact source/reference labels with zero obstructions per mode; all 1,817 London crossing checkpoints remained clear, and the six bridge plus four Missouri walking/driving probes retained exact names.
 
 The batch was rebased onto the concurrent Crossing release `bcd7217a4853666b915064f065acfadb8ab997fc`; that marine game adds no qualifying public-street footprint. Sequential gates passed: 110 root tests plus 22 mock Peer Pay checks, 113 release tests, 5 SaaS tests, full casino build, browser audio signals, 51 nested casino tests, and the disposable five-settlement/tamper-refusal demo. No player physical location, device GPS, production gameplay, field survey, transaction, physical playback, lane/access certification or end-to-end routing claim was used.
+
+## v13 — measured MoDOT I-70 centerline, 2026-12-22 CST
+
+| City/game space | Distinct identified | New identities | Locally source-mapped | Not locally source-mapped |
+|---|---:|---:|---:|---:|
+| London |898|0|261|637|
+| Kansas City Truth Ave/Prospect and route overlaps |178|0|89|89|
+| St. Louis |153|0|111|42|
+| Columbia |144|0|129|15|
+| Jefferson City |112|0|93|19|
+| I-70 Across Missouri |1|1|1|0|
+| Total |1486|1|684|802|
+
+**514** additional distinct source-backed identities remain to the current 2,000 milestone. Interstate 70 is counted once, not once per carriageway, exit, sign, segment, city association or game mile. The existing five-city inventory is unchanged. Other routes and newly discovered fictional/interior, rail, marine and schematic driving spaces remain excluded until their playable footprints share verified public-road geometry.
+
+The prior I-70 implementation rendered a synthetic sine curve and displayed five-decimal GPS coordinates from 30 hand-entered anchors with a stated uncertainty of roughly one kilometre. The v13 offline asset is generated from the Missouri Department of Transportation public WGS84 IS layer: eastbound object 388508 / travelway 19 and westbound object 387973 / travelway 3506. It samples both M-enabled travelways at the same normalized game mile and uses their mean as the road centerline. The game's existing 250.06-mile progression, exits, lanes, collisions, city transitions, missions, scoring, audio, play-credit state and optional high-graphics road kit are preserved. The exact inventory row and reference coordinate are in [i70.csv](i70.csv); the generated route and reproducible builder are `axiom0-casino/floor/i70-route.js` and `tools/street-atlas/build-i70-route.py`.
+
+MoDOT source layer: [BaseMap RoadsDynamic / IS](https://mapping.modot.org/arcgis/rest/services/BaseMap/RoadsDynamic/MapServer/1), retrieved 2026-12-22. The service reports WGS84 polylines with M measures; v13 contains 1,002 quarter-mile center samples, not the provider's full vertex set. The runtime extrapolates only for decorative scene content immediately beyond the two route endpoints. Coordinates are map references, not a field survey, device-GPS test, legal lane model or guarantee of current construction geometry.
+
+Verification on the `d00e5b3eb0984313d7e9b9afe243ef6a0045e004` main snapshot passed. Desktop and touch Chromium each matched all ten retained I-70 checkpoints to the bundled MoDOT coordinates and rendered centerline, advanced through actual keyboard/touch throttle input, and completed without page errors. The low-tier procedural road and high-tier road kit both followed the same centerline; the high-tier probe loaded 35 road chunks, 38 near guardrails and 326 far guardrails. Existing exit, city-transition and game-state regressions remained green.
+
+The unchanged five-city atlas also passed its full retained regression in desktop and touch modes: London 14,285, Kansas City 89, St. Louis 7,475, Columbia 7,400 and Jefferson City 4,460, totaling **33,709/33,709** exact labels with zero sampled obstructions per mode. All 1,817 London crossing checkpoints remained clear, the six London bridge movement probes retained their names, and the Missouri movement probes retained Cerre St, Gentry Ave and Riviera St.
+
+Sequential release gates passed: 110 root tests plus 22 mock Peer Pay checks (zero real transfers), 116 release tests, 5 SaaS tests, full casino build, browser audio signals, 51 nested casino tests, and the disposable five-settlement/tamper-refusal demo. No production gameplay, transaction, player/device location, field survey, physical playback, legal lane/access certification or end-to-end navigation claim was used.
