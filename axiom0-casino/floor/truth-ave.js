@@ -52,6 +52,7 @@ import { ARTISTS, pickFor } from './bb-music.js';
 import { GATEWAYS, CITY_ORDER, tripMiles, leaveCity, takeArrival } from './truth-ave-travel.js';
 import { ESTATE } from './estates-data.js';
 import { ProspectMission } from './prospect-mission.js';
+import { LiveCity, StreetFurniture, kcMaterials, DISTRICTS, findPlace, tileAt, inCore, onGrid, KC_CREDIT } from './kc-live.js';
 import { createKCSky } from './kc-sky.js';
 import { ProceduralVocalSynth, VOICE_PROFILES } from './truth-ave-vocal.js';
 import { SpatialVocalEmitter } from './truth-ave-spatial.js';
@@ -104,6 +105,66 @@ function buildHighway() { // called once the save has loaded (it shows your esta
     a.addEventListener('click', () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch { /* */ } });
     box.append(a);
   }
+}
+/* The rest of Kansas City: every street, building and address outside the mission map, loaded around you (kc-live.js). */
+let liveFurniture = null, riding = false;
+let dropIn = (() => { const m = /^(-?\d+\.\d+),(-?\d+\.\d+)$/.exec(params.get('at') || ''); if (!m || CITY.id !== 'kc') return null; const t = tileAt(+m[1], +m[2]); return onGrid(t.c, t.r) ? { lat: +m[1], lon: +m[2] } : null; })();
+function startLiveCity() {
+  if (params.get('live') === '0') return;
+  const hall = atlas.latLonToMeters(39.0997, -94.5786);
+  const live = new LiveCity(scene, atlas.geo, {
+    materials: kcMaterials(WINDOW_LIGHTS), ring: LOW ? 1 : 2, skip: inCore, shadows: !LOW, detail: !LOW,
+    omit: (b) => kcSkyline && Math.hypot(b.x - hall.x, b.z - hall.z) < 45, // our City Hall model stands here
+    onTile: (t) => {
+      for (const s of t.streets) for (let i = 1; i < s.pts.length; i++) atlas.roadSegments.push({ streetName: s.name.toUpperCase(), x1: s.pts[i - 1].x, z1: s.pts[i - 1].z, x2: s.pts[i].x, z2: s.pts[i].z, width: s.width, arterial: s.arterial, localOSM: true, live: t });
+      for (const c of t.colliders) { c.live = t; atlas.colliders.push(c); core?.addCollider(c); }
+    },
+    offTile: (t) => {
+      for (let i = atlas.roadSegments.length - 1; i >= 0; i--) if (atlas.roadSegments[i].live === t) atlas.roadSegments.splice(i, 1);
+      atlas.colliders = atlas.colliders.filter((c) => c.live !== t); core?.spatialIndex.removeWhere((c) => c.live === t);
+    },
+  });
+  live.inMission = (x, z) => { const t = live.tileOf(x, z); return inCore(t.c, t.r); };
+  atlas.liveCity = live; liveFurniture = new StreetFurniture(scene, live, LOW ? { corners: 3, numbers: 8 } : {});
+  atlas.federalBuildings = async () => { // OpenStreetMap is down: raise the mission map from FEMA/ORNL outlines instead
+    const jobs = []; for (let c = 44; c <= 47; c++) for (let r = 67; r <= 73; r++) jobs.push(live.store.load(c, r));
+    const got = await Promise.race([Promise.all(jobs), new Promise((_, no) => setTimeout(() => no(Error('slow')), 20000))]);
+    return got.flatMap((t) => (t ? t.buildings : []));
+  };
+  buildDistrictPanel();
+}
+function buildDistrictPanel() {
+  const box = $('kc-go'); box.hidden = false;
+  box.innerHTML = '<h3>Go anywhere in Kansas City</h3><form><input name="q" maxlength="100" autocomplete="off" placeholder="2701 Prospect Ave, or 39th & Main" aria-label="Address or corner"><button>Go</button></form><div class="kc-found kc-places" hidden></div><div class="kc-places kc-list"></div><p class="web-only"><a href="/kc-3d">See the whole city on the 3D map</a></p><p role="status"></p><p class="fine"></p>';
+  const say = (t) => { box.querySelector('[role=status]').textContent = t; }, found = box.querySelector('.kc-found');
+  const button = (label, lat, lon) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.addEventListener('click', () => rideTo(lat, lon, label, say)); return b; };
+  box.querySelector('.kc-list').append(...DISTRICTS.map((d) => button(d.name, d.lat, d.lon)));
+  box.querySelector('form').addEventListener('submit', async (e) => {
+    e.preventDefault(); const q = e.target.q.value.trim(); if (!q) return; say('Looking up ' + q + '…'); found.hidden = true;
+    try { const hits = await findPlace(q); if (!hits.length) return say('No match. Try a street number and name, or a corner like 39th & Main.'); if (hits.length === 1) return rideTo(hits[0].lat, hits[0].lon, hits[0].label, say); found.replaceChildren(...hits.map((h) => button(h.label, h.lat, h.lon))); found.hidden = false; say('Pick one:'); } catch (err) { say(err.message); }
+  });
+  box.querySelector('.fine').textContent = KC_CREDIT + '. Roofs, porches, colors and street widths are ours.';
+}
+/** Ride to a real place. Never a shortcut through the nine tasks: inside the mission map it only takes you home. */
+async function rideTo(lat, lon, label, say = toast) {
+  const live = atlas.liveCity, t = tileAt(lat, lon);
+  if (!live || !core || state.phase !== 'running') return say('Start a run first.');
+  if (riding) return;
+  if (howard.active) return say('Howard is awake. Lose him first.');
+  if (police?.heat > 0) return say('Police are on you. Lose them first.');
+  if (state.inTruth || state.truthOpen) return say('The Fold is open. Finish it first.');
+  if (!onGrid(t.c, t.r)) return say('That is outside the Kansas City map.');
+  let p;
+  if (inCore(t.c, t.r)) {
+    if (live.inMission(core.x, core.z)) return say(label + ' is in the mission map. Walk or drive there.');
+    const h = wpPos(0); p = { x: h.x, z: h.z + 5, yaw: 0 }; label = 'the safe house. ' + label + ' is a drive from here';
+  } else { riding = true; say('Loading ' + label + '…'); try { p = await live.arrive(lat, lon); } catch (err) { return say(err.message); } finally { riding = false; } if (state.phase !== 'running') return; }
+  const d = vehicles?.driving;
+  if (d) { d.x = p.x; d.z = p.z; d.v = 0; d.yaw = p.yaw + Math.PI; }
+  core.setPosition(p.x, p.z); yaw = p.yaw; pitch = 0; live.update(p.x, p.z);
+  if (!d && vehicles && !vehicles.cars.some((v) => Math.hypot(v.x - p.x, v.z - p.z) < 80)) vehicles.add(p.x + 3.2, p.z + 2, p.yaw + Math.PI, 0x8a1f2b, 'car');
+  logEvent('RIDE', { lat: +lat.toFixed(5), lon: +lon.toFixed(5) });
+  say('You are at ' + label + '.'); if (say !== toast) togglePause(false); toast('You are at ' + label + (p.street ? ' on ' + p.street : '') + '.');
 }
 function applyArrival() {
   if (!arrival || arrival.used || state.mode === 'howard' || !vehicles) return;
@@ -1304,6 +1365,7 @@ function startRun(mode = 'runner') {
   net.connect({ rid: save.rid, name: save.callsign || (mode === 'howard' ? 'Howard' : RUNNERS[state.character].name), character: state.character, role: mode, bound: mode === 'runner' && save.soul === 'bound', boundAt: save.boundAt || 0 });
   if (state.boundStart) net.event('sentinel');
   applyArrival();
+  if (dropIn && mode !== 'howard') { const d = dropIn; dropIn = null; rideTo(d.lat, d.lon, 'your spot on the map'); }
 }
 
 function resetToIntro() {
@@ -1882,6 +1944,7 @@ function locationReadout(pose) {
   for (const q of atlas.pois || []) { const d = Math.hypot(q.x - point.x, q.z - point.z); if (d < nearD) { nearD = d; nearPoi = q; } }
   const street = nearPoi && loc.street === 'OFF STREET' ? 'AT ' + nearPoi.name.toUpperCase() : loc.street;
   state.street = loc.street;
+  $('kc-address').hidden = !loc.address; $('kc-address').textContent = loc.address ? 'NEAREST ADDRESS · ' + loc.address.toUpperCase() : '';
   $('hud-street').textContent = street;
   const latN = Number(loc.lat), lonN = Number(loc.lon);
   $('hud-gps').textContent = `${Math.abs(latN).toFixed(6)}°${latN >= 0 ? 'N' : 'S'}, ${Math.abs(lonN).toFixed(6)}°${lonN >= 0 ? 'E' : 'W'}`;
@@ -2022,6 +2085,10 @@ function animate() {
     $('car-radio').classList.toggle('on', radio.visible);
     $('car-radio').classList.toggle('tap', radio.blocked && radio.on);
     if (radio.fellBack && !state.radioNoted) { state.radioNoted = true; toast(`Car radio: YouTube won't play these songs outside YouTube — playing ${radio.deck.hasFiles ? 'your files' : 'the built-in KC beat'}. Load your own MP3s in the pause menu (P).`); }
+  }
+  if (atlas.liveCity && core && state.phase === 'running') {
+    const p = vehicles?.driving || core; atlas.liveCity.update(p.x, p.z); liveFurniture.update(p.x, p.z);
+    const g = atlas.groundMesh; if (Math.hypot(p.x - g.position.x, p.z - g.position.z) > 900) g.position.set(Math.round(p.x / 100) * 100, 0, Math.round(p.z / 100) * 100);
   }
   if (atlas.fountainWater) atlas.fountainWater.material.emissiveIntensity = 0.5 + Math.sin(t * 2) * 0.15;
 
@@ -2332,6 +2399,7 @@ async function boot() {
     const { makeKCMap } = await import('./kc-streets.js');
     atlas.kcMap = makeKCMap(atlas.geo);
     $('kc-source').hidden = false;
+    startLiveCity();
     // Keep the controller drawer in charge of phone layout.
     if (!document.body.classList.contains('ph-on')) {
       document.querySelector('.center-top').prepend($('combat-top'));
@@ -2380,6 +2448,7 @@ async function boot() {
       composer.addPass(new fx.OutputPass());
     } catch { composer = null; }
   }
+  if (atlas.liveCity) Object.assign(atlas.liveCity.materials, { road: atlas.mats.asphalt, walk: atlas.mats.sidewalk, line: atlas.mats.laneMarking, brick: atlas.mats.brickBuilding, stone: atlas.mats.limestoneBuilding, glass: atlas.mats.glassTower });
   buildPods(); buildDecoys(); buildSentinels(); buildLineup();
   transit = new TransitSystem(scene, atlas.kcMap?.lanes);
   traffic = new CityTraffic(scene, atlas.roadSegments, { low: LOW, audio, lanes: atlas.kcMap?.lanes });
@@ -2398,7 +2467,7 @@ async function boot() {
   if (atlas.osmStatus === 'live' || atlas.londonStreetCount) $('osm-credit').hidden = false;
   if (atlas.localStreetCount && CITY.id !== 'ldn') $('kc-credit').textContent = 'Local streets · US Census TIGER/Line 2025' + (CITY.id === 'stl' ? ' and © OpenStreetMap contributors' : '') + '. Simplified arterials remain approximate. Live buildings and businesses · © OpenStreetMap contributors. Weather · Open-Meteo.';
   const src = atlas.kcMap
-    ? 'US Census TIGER/Line 2025 · ' + atlas.kcMap.count + ' streets · ' + (atlas.osmStatus === 'live' ? 'OpenStreetMap buildings' : 'simulated buildings')
+    ? 'US Census TIGER/Line 2025 · ' + atlas.kcMap.count + ' streets · ' + (atlas.osmStatus === 'live' ? 'OpenStreetMap buildings' : atlas.osmStatus === 'federal' ? 'FEMA/ORNL buildings' : 'simulated buildings')
     : atlas.localStreetCount ? (CITY.id === 'ldn' ? 'locally bundled OpenStreetMap streets' : CITY.id === 'stl' ? 'local TIGER/Line and OpenStreetMap streets' : 'local US Census TIGER/Line streets') + ' · approximate arterials · ' + (atlas.osmStatus === 'live' ? 'OpenStreetMap buildings' : 'simulated buildings')
     : atlas.osmStatus === 'live' ? `live OpenStreetMap (${atlas.osmCount} buildings)` : 'offline KC block grid (OpenStreetMap unreachable)';
   const sunNote = { day: 'daylight', golden: 'golden hour', night: 'night' }[state.lightPhase] || '';

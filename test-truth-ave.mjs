@@ -107,7 +107,7 @@ test('live runner grid relays clean positions, keeps world presence separate and
  w.att = {id: 'world', name: 'Visitor'}; // an Oracle-world peer: not part of this hub
  const hub = new TruthAveHub({acceptWebSocket() {}, getWebSockets: (tag) => (tag === 'truth' ? [a, b] : [w])});
  assert.equal(hub.runners().length, 2);
- await hub.message(a, JSON.stringify({t: 'pos', x: 4000, y: 1, z: 0, yaw: 0, s: 1, k: 1})); // off the grid
+ await hub.message(a, JSON.stringify({t: 'pos', x: 40000, y: 1, z: 0, yaw: 0, s: 1, k: 1})); // off the Kansas City map
  assert.equal(b.sent.length, 0);
  await hub.message(a, JSON.stringify({t: 'pos', x: 101, y: 1.75, z: 100, yaw: 0.5, s: 9.5, k: 3, b: false}));
  assert.equal(b.sent.at(-1).t, 'pos'); assert.equal(b.sent.at(-1).k, 3);

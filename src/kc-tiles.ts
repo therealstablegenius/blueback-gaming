@@ -1,0 +1,154 @@
+// Kansas City, street by street: one small JSON tile per ~440 m square, built from public federal data and cached,
+// so every player shares one fetch instead of each browser querying the source.
+//   streets    U.S. Census Bureau TIGERweb (public domain)
+//   buildings  FEMA / Oak Ridge National Laboratory, USA Structures (CC BY 4.0): outline, measured height, use
+//   addresses  U.S. DOT National Address Database (public domain): number, street, ZIP. No names, no owners, no parcels.
+// Search uses the Census geocoder. Searches are never logged or stored here.
+// Coordinates are whole millionths of a degree from the tile's south-west corner.
+export const GRID = Object.freeze({lat0: 38.82, lon0: -94.784, dLat: 0.004, dLon: 0.005, rows: 145, cols: 88}); // same numbers as floor/kc-grid.js (tested)
+const TIGER = 'https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Transportation/MapServer';
+const FEMA = 'https://services2.arcgis.com/FiaPA4ga0iQKduv3/arcgis/rest/services/USA_Structures_View/FeatureServer/0/query';
+const NAD = 'https://services.arcgis.com/xOi1kZaI0eWDREZv/ArcGIS/rest/services/Address_Points_from_National_Address_Database_view/FeatureServer/0/query';
+const GEOCODER = 'https://geocoding.geo.census.gov/geocoder/locations/onelineaddress';
+const WEEK = 604800;
+type Fetch = (url: string, init?: any) => Promise<Response>;
+type Box = [number, number, number, number]; // west, south, east, north
+export const tileBox = (c: number, r: number): Box => [GRID.lon0 + c * GRID.dLon, GRID.lat0 + r * GRID.dLat, GRID.lon0 + (c + 1) * GRID.dLon, GRID.lat0 + (r + 1) * GRID.dLat];
+
+async function ask(f: Fetch, url: string, params: Record<string, string>, ms = 20000) {
+  const ctl = new AbortController(), t = setTimeout(() => ctl.abort(), ms);
+  try {
+    const res = await f(url + '?' + new URLSearchParams(params), {signal: ctl.signal, headers: {Accept: 'application/json'}});
+    if (!res.ok) throw Error('source HTTP ' + res.status);
+    const d: any = await res.json();
+    if (d?.error) throw Error('source error ' + (d.error.code || ''));
+    return d;
+  } finally { clearTimeout(t); }
+}
+/** Every feature touching a box. No resultRecordCount: paging makes these nationwide layers sort and time out. */
+async function features(f: Fetch, url: string, box: Box, fields: string, depth = 0): Promise<any[]> {
+  const d = await ask(f, url, {where: '1=1', geometry: box.map((n) => n.toFixed(6)).join(','), geometryType: 'esriGeometryEnvelope', inSR: '4326',
+    spatialRel: 'esriSpatialRelIntersects', outSR: '4326', outFields: fields, geometryPrecision: '6', f: 'json'});
+  if (!Array.isArray(d.features)) throw Error('source sent no features');
+  if (!d.exceededTransferLimit) return d.features;
+  if (depth >= 3) throw Error('too many features in one square');
+  const [w, s, e, n] = box, x = (w + e) / 2, y = (s + n) / 2; // too dense for one answer: split in four
+  return (await Promise.all(([[w, s, x, y], [x, s, e, y], [w, y, x, n], [x, y, e, n]] as Box[]).map((b) => features(f, url, b, fields, depth + 1)))).flat();
+}
+const ROAD: Record<string, number> = {S1100: 1, S1200: 2, S1400: 3, S1630: 4, S1640: 5, S1730: 5, S1740: 5, S1780: 5}; // paths, stairs and bike trails are left out
+const SHORT: Record<string, string> = {North: 'N', South: 'S', East: 'E', West: 'W', Northeast: 'NE', Northwest: 'NW', Southeast: 'SE', Southwest: 'SW',
+  Avenue: 'Ave', Street: 'St', Boulevard: 'Blvd', Road: 'Rd', Drive: 'Dr', Place: 'Pl', Court: 'Ct', Terrace: 'Ter', Lane: 'Ln', Parkway: 'Pkwy', Trafficway: 'Trfy', Circle: 'Cir', Highway: 'Hwy', Square: 'Sq', Trail: 'Trl'};
+const title = (s: string) => s.toLowerCase().replace(/(^|[\s'-])([a-z])/g, (_, a, b) => a + b.toUpperCase());
+
+/** Clip a line to the box: a list of pieces, so neighbouring tiles meet at the edge and never draw a street twice. */
+export function clipLine(line: number[][], [w, s, e, n]: Box): number[][][] {
+  const out: number[][][] = []; let cur: number[][] = [];
+  for (let i = 1; i < line.length; i++) {
+    const [x1, y1] = line[i - 1], [x2, y2] = line[i], dx = x2 - x1, dy = y2 - y1; let a = 0, b = 1, ok = true;
+    for (const [p, q] of [[-dx, x1 - w], [dx, e - x1], [-dy, y1 - s], [dy, n - y1]]) {
+      if (p === 0) { if (q < 0) ok = false; } else { const t = q / p; if (p < 0) a = Math.max(a, t); else b = Math.min(b, t); }
+    }
+    if (!ok || a >= b) { if (cur.length > 1) out.push(cur); cur = []; continue; }
+    const A = [x1 + dx * a, y1 + dy * a], B = [x1 + dx * b, y1 + dy * b];
+    if (!cur.length || a > 0) { if (cur.length > 1) out.push(cur); cur = [A]; }
+    cur.push(B); if (b < 1) { out.push(cur); cur = []; }
+  }
+  if (cur.length > 1) out.push(cur);
+  return out;
+}
+const ringArea = (r: number[][]) => { let a = 0; for (let i = 0, j = r.length - 1; i < r.length; j = i++) a += r[j][0] * r[i][1] - r[i][0] * r[j][1]; return a / 2; };
+
+export async function buildTile(c: number, r: number, f: Fetch) {
+  const box = tileBox(c, r), [w, s, e, n] = box, inside = (x: number, y: number) => x >= w && x < e && y >= s && y < n;
+  const q = (x: number, y: number) => [Math.round((x - w) * 1e6), Math.round((y - s) * 1e6)];
+  const [roads, homes, points] = await Promise.allSettled([
+    Promise.all([2, 6, 8].map((l) => features(f, `${TIGER}/${l}/query`, box, 'NAME,MTFCC,OID'))).then((a) => a.flat()),
+    features(f, FEMA, box, 'OCC_CLS,PRIM_OCC,HEIGHT'),
+    features(f, NAD, box, 'Add_Number,AddNum_Suf,St_PreDir,St_Name,St_PosTyp,Zip_Code'),
+  ]);
+  const t: any = {v: 1, c, r, s: [], b: [], a: [], n: [], missing: []};
+  if (roads.status === 'fulfilled') {
+    const seen = new Set();
+    for (const {attributes: a, geometry: g} of roads.value) {
+      const k = ROAD[a?.MTFCC]; if (!k || !g?.paths || seen.has(a.OID)) continue; seen.add(a.OID);
+      for (const path of g.paths) for (const piece of clipLine(path, box)) t.s.push([String(a.NAME || '').replace(/^I- /, 'I-').slice(0, 60), k, piece.flatMap(([x, y]) => q(x, y))]);
+    }
+  } else t.missing.push('streets');
+  if (homes.status === 'fulfilled') for (const {attributes: a, geometry: g} of homes.value) {
+    if (!g?.rings?.length) continue; const sign = Math.sign(ringArea(g.rings[0]));
+    for (const ring of g.rings) {
+      if (ring.length < 4 || Math.sign(ringArea(ring)) !== sign) continue; // holes turn the other way
+      const p = ring.slice(0, -1), mx = p.reduce((m: number, v: number[]) => m + v[0], 0) / p.length, my = p.reduce((m: number, v: number[]) => m + v[1], 0) / p.length;
+      if (inside(mx, my)) t.b.push([a.HEIGHT > 0 ? Math.round(a.HEIGHT * 10) : 0, a.OCC_CLS === 'Residential' ? (/Multi/.test(a.PRIM_OCC) ? 2 : 1) : a.OCC_CLS === 'Industrial' ? 4 : a.OCC_CLS === 'Commercial' ? 3 : 5, p.flatMap(([x, y]: number[]) => q(x, y))]);
+    }
+  } else t.missing.push('buildings');
+  if (points.status === 'fulfilled') {
+    const names = new Map<string, number>(), seen = new Set();
+    for (const {attributes: a, geometry: g} of points.value) {
+      if (!g || !(a.Add_Number > 0) || !a.St_Name || !inside(g.x, g.y)) continue;
+      const street = [SHORT[a.St_PreDir] || a.St_PreDir, title(String(a.St_Name)), SHORT[a.St_PosTyp] || a.St_PosTyp].filter(Boolean).join(' ').slice(0, 60);
+      const num = a.Add_Number + (a.AddNum_Suf ? String(a.AddNum_Suf).trim().slice(0, 6) : ''), [x, y] = q(g.x, g.y), key = num + '|' + street + '|' + x + '|' + y;
+      if (seen.has(key)) continue; seen.add(key);
+      if (!names.has(street)) names.set(street, t.n.push(street) - 1);
+      t.a.push([num, names.get(street), x, y, /^\d{5}/.test(a.Zip_Code || '') ? +a.Zip_Code.slice(0, 5) : 0]);
+    }
+  } else t.missing.push('addresses');
+  return t;
+}
+
+/** "2701 Prospect Ave" → the Census geocoder. "27th & Prospect" → a corner the two streets share. */
+export async function findPlace(raw: string, f: Fetch) {
+  const text = String(raw || '').replace(/[^\p{L}\p{N} .,&/'#-]/gu, ' ').replace(/\s+/g, ' ').trim().slice(0, 100);
+  const inKC = (x: number, y: number) => x >= GRID.lon0 && x < GRID.lon0 + GRID.cols * GRID.dLon && y >= GRID.lat0 && y < GRID.lat0 + GRID.rows * GRID.dLat;
+  const corner = text.split(/\s*(?:&|\/|\band\b|\bat\b)\s*/i).filter(Boolean);
+  if (corner.length === 2 && !/^\d+\s+\D/.test(corner[0])) {
+    const base = corner.map((s) => s.replace(/,.*$/, '').replace(/^(n|s|e|w|north|south|east|west|the)\.?\s+/i, '').replace(/\s+(st|street|ave|avenue|blvd|boulevard|rd|road|dr|drive|pl|place|ter|terrace|ct|court|ln|lane|pkwy|parkway|trfy|trafficway)\.?$/i, '').replace(/[^\p{L}\p{N} -]/gu, '').toUpperCase().trim());
+    if (base.every(Boolean)) {
+      const d = await ask(f, `${TIGER}/8/query`, {where: `UPPER(BASENAME) IN ('${base[0]}','${base[1]}')`, geometry: [GRID.lon0, GRID.lat0, GRID.lon0 + GRID.cols * GRID.dLon, GRID.lat0 + GRID.rows * GRID.dLat].map((v) => v.toFixed(4)).join(','),
+        geometryType: 'esriGeometryEnvelope', inSR: '4326', outSR: '4326', outFields: 'NAME,BASENAME', geometryPrecision: '6', f: 'json'});
+      const first = new Map<string, string>(), hits: any[] = [], had = new Set();
+      for (const x of d.features || []) if (x.attributes.BASENAME.toUpperCase() === base[0]) for (const p of x.geometry.paths) for (const v of p) first.set(v.join(), x.attributes.NAME);
+      for (const x of d.features || []) if (x.attributes.BASENAME.toUpperCase() === base[1]) for (const p of x.geometry.paths) for (const v of p) {
+        const a = first.get(v.join()), label = a + ' & ' + x.attributes.NAME; if (a && inKC(v[0], v[1]) && !had.has(label)) { had.add(label); hits.push({label, lon: v[0], lat: v[1], kind: 'corner'}); }
+      }
+      return hits.slice(0, 6);
+    }
+  }
+  if (!/^\d/.test(text)) return [];
+  const d = await ask(f, GEOCODER, {address: /,/.test(text) ? text : text + ', Kansas City, MO', benchmark: 'Public_AR_Current', format: 'json'}, 12000);
+  return (d.result?.addressMatches || []).filter((m: any) => inKC(m.coordinates.x, m.coordinates.y)).slice(0, 6)
+    .map((m: any) => ({label: title(m.matchedAddress).replace(/, Mo,/, ', MO'), lon: +m.coordinates.x.toFixed(6), lat: +m.coordinates.y.toFixed(6), kind: 'address'}));
+}
+
+const pending = new Map<string, Promise<any>>();
+const hits = new Map<string, number[]>();
+function busy(ip: string, now = Date.now()) { // searches only: 30 a minute each
+  const a = (hits.get(ip) || []).filter((t) => now - t < 60000); a.push(now); hits.set(ip, a); if (hits.size > 5000) hits.clear(); return a.length > 30;
+}
+const json = (body: any, status = 200, cache = 'no-store') => new Response(JSON.stringify(body), {status, headers: {'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': cache, 'X-Content-Type-Options': 'nosniff'}});
+
+/** GET /api/kc/tile/:col/:row and POST /api/kc/find {q}. Returns null for any other path. */
+export async function kcMap(request: Request, opt: {fetch?: Fetch, cache?: any, waitUntil?: (p: Promise<any>) => void} = {}): Promise<Response | null> {
+  const url = new URL(request.url), f: Fetch = opt.fetch || ((u, i) => fetch(u, i));
+  if (!url.pathname.startsWith('/api/kc/')) return null;
+  if (url.pathname === '/api/kc/find') {
+    if (request.method !== 'POST') return json({error: 'method'}, 405);
+    if (busy(request.headers.get('CF-Connecting-IP') || 'local')) return json({error: 'slow down'}, 429);
+    const text = await request.text(); if (text.length > 400) return json({error: 'too long'}, 413);
+    let q = ''; try { q = JSON.parse(text).q; } catch { return json({error: 'bad request'}, 400); }
+    try { return json({places: await findPlace(q, f)}); } catch { return json({error: 'search source unavailable'}, 502); }
+  }
+  const m = /^\/api\/kc\/tile\/(\d{1,3})\/(\d{1,3})$/.exec(url.pathname);
+  if (!m || +m[1] >= GRID.cols || +m[2] >= GRID.rows) return json({error: 'outside the Kansas City grid'}, 404);
+  if (request.method !== 'GET') return json({error: 'method'}, 405);
+  const key = `${url.origin}/api/kc/tile/${+m[1]}/${+m[2]}?v=1`, saved = await opt.cache?.match(key);
+  if (saved) return saved;
+  let job = pending.get(key);
+  if (!job) { job = buildTile(+m[1], +m[2], f).finally(() => pending.delete(key)); pending.set(key, job); }
+  const tile = await job;
+  if (tile.missing.length === 3) return json({error: 'map sources unavailable'}, 502);
+  if (tile.missing.length) return json(tile, 200, 'public, max-age=60'); // a source was down: try again soon, never keep a half tile
+  const res = json(tile, 200, 'public, max-age=' + WEEK);
+  if (opt.cache) { const put = opt.cache.put(key, res.clone()).catch(() => {}); opt.waitUntil ? opt.waitUntil(put) : await put; }
+  return res;
+}

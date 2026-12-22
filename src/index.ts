@@ -6,6 +6,7 @@ import {hostSelector,openingSelector} from './ezmerelda.ts';
 import {WorldHub} from './world.ts';
 import {TruthAveHub} from './truth-ave-hub.ts';
 import {streetTalk} from './street-talk.ts';
+import {kcMap} from './kc-tiles.ts';
 import {ArenaHub} from './arena-hub.ts';
 import {ChessHall} from './chess.ts';
 type Env={AI?:{run:(m:string,o:any)=>Promise<any>},OLLAMA?:Fetcher,OLLAMA_MODEL?:string,ASSETS:Fetcher,MACHINE:DurableObjectNamespace<Machine>,MODE:string,SAAS_REQUIRED?:string,TENANT_HOSTS?:string,TENANT_SECRETS?:string,ADMIN_API_KEY?:string,ORACLE_READ_KEY?:string,ORACLE_SIGNING_KEY?:string,ORACLE_PEER_WALLET_ADDRESS?:string};
@@ -56,7 +57,7 @@ export class Machine extends DurableObject<Env>{
  async alarm(){this.core.settleDue();if(this.core.pending())await this.ctx.storage.setAlarm(Date.now()+5000);}
 }
 export default {
- async fetch(request:Request,env:Env){
+ async fetch(request:Request,env:Env,ctx?:ExecutionContext){
   if(env.MODE!=='DEMO_ONLY')return new Response('Live mode is disabled',{status:503});
   if(env.SAAS_REQUIRED==='true'&&!env.TENANT_HOSTS)return new Response('Tenant configuration unavailable',{status:503,headers:{'Cache-Control':'no-store'}});
   const url=new URL(request.url),path=url.pathname;
@@ -69,6 +70,7 @@ export default {
     objectName=tenantObjectName(tenant.id);
   }
   if(path==='/api/street-talk')return streetTalk(request,env);
+  if(path.startsWith('/api/kc/'))return (await kcMap(request,{cache:(caches as any).default,waitUntil:ctx&&((p)=>ctx.waitUntil(p))}))!;
   if(ROUTES.has(path)||path.startsWith('/casino/'))return env.MACHINE.get(env.MACHINE.idFromName(objectName)).fetch(request);
   if(request.method!=='GET'&&request.method!=='HEAD')return new Response('Not found',{status:404});
   if(path==='/casino-floor')return Response.redirect(new URL('/casino-floor/',request.url),308);

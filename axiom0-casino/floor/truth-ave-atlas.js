@@ -768,8 +768,9 @@ export class KCMOStreetAtlasEngine {
       onProgress('Streaming real Kansas City buildings from OpenStreetMap…');
       try { await this._streamLiveOpenStreetMapData(); this.osmStatus = 'live'; }
       catch (err) {
-        console.warn('[KCMOStreetAtlas] Live OSM unreachable, using the deterministic KC East Side block generator.', err);
-        this.osmStatus = 'offline'; this._buildDeterministicKCMOBlocks();
+        // OpenStreetMap down: real FEMA/ORNL outlines next (Kansas City), then the block generator.
+        try { if (!this.federalBuildings) throw err; await this._raiseFederalBuildings(await this.federalBuildings()); this.osmStatus = 'federal'; }
+        catch { console.warn('[KCMOStreetAtlas] No live building source, using the deterministic KC East Side block generator.', err); this.osmStatus = 'offline'; this._buildDeterministicKCMOBlocks(); }
       }
     } else { this.osmStatus = 'offline'; this._buildDeterministicKCMOBlocks(); }
 
@@ -816,7 +817,7 @@ export class KCMOStreetAtlasEngine {
   _buildTerrainBase() {
     const ground = new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000, 1, 1), this.mats.parkGrass);
     ground.rotation.x = -Math.PI / 2; ground.position.set(CITY.ground[0], 0, CITY.ground[1]);
-    this.worldGroup.add(ground);
+    this.worldGroup.add(ground); this.groundMesh = ground;
   }
 
   _buildLondonStreets() {
@@ -1331,6 +1332,13 @@ export class KCMOStreetAtlasEngine {
     this.osmCount = count;
   }
 
+  _raiseFederalBuildings(list) {
+    const bricks = new MergeBuilder(), stone = new MergeBuilder(), glass = new MergeBuilder(); let count = 0;
+    for (const b of list) if (count < (this.low ? 1400 : 3200) && this._extrudeOSMBuilding(b.pts, { building: b.kind === 1 ? 'house' : 'yes', height: b.h || '' }, { bricks, stone, glass })) count++;
+    if (count < 20) throw new Error('too few buildings (' + count + ')');
+    for (const [b, m] of [[bricks, this.mats.brickBuilding], [stone, this.mats.limestoneBuilding], [glass, this.mats.glassTower]]) { const mesh = b.build(m); if (mesh) this.worldGroup.add(mesh); }
+    this.osmCount = count;
+  }
   _extrudeOSMBuilding(pts, tags, builders) {
     let minX = Infinity, maxX = -Infinity, minZ = Infinity, maxZ = -Infinity;
     for (const p of pts) { minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x); minZ = Math.min(minZ, p.z); maxZ = Math.max(maxZ, p.z); }
@@ -1420,8 +1428,8 @@ export class KCMOStreetAtlasEngine {
     if (this.kcMap) {
       const t = this.truthAve;
       const location = t?.open && Math.abs(px - t.x) < 6 && pz < t.southZ && pz > t.northZ
-        ? { street: 'TRUTH AVE', cross: '' } : this.kcMap.locate(px, pz);
-      return { ...location, lat: gps.lat.toFixed(6), lon: gps.lon.toFixed(6), friction: this.weatherState.surfaceFriction };
+        ? { street: 'TRUTH AVE', cross: '' } : this.liveCity && !this.liveCity.inMission(px, pz) ? this.liveCity.locate(px, pz) : this.kcMap.locate(px, pz);
+      return { address: this.liveCity?.addresses(px, pz)[0]?.text || '', ...location, lat: gps.lat.toFixed(6), lon: gps.lon.toFixed(6), friction: this.weatherState.surfaceFriction };
     }
     const deck = this.bridgeDecks?.find(d => !d.source && px >= d.minX && px <= d.maxX && pz >= d.minZ && pz <= d.maxZ);
     if (deck) return { street: deck.name, lat: gps.lat.toFixed(6), lon: gps.lon.toFixed(6), friction: this.weatherState.surfaceFriction };
