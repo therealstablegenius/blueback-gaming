@@ -48,15 +48,15 @@ export function slowWatch(limit = 1 / 28, span = 6) {
 const NOISE = `varying vec3 vKitW;
 float kitH(vec2 p){ vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
 float kitN(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f); return mix(mix(kitH(i), kitH(i+vec2(1,0)), f.x), mix(kitH(i+vec2(0,1)), kitH(i+vec2(1,1)), f.x), f.y); }\n`;
-function patch(material, key, head, colour) {
+function patch(material, key, head, colour, vertHead = '', vert = '') {
   material.onBeforeCompile = (s) => {
-    s.vertexShader = 'varying vec3 vKitW;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vKitW = (modelMatrix * vec4(position, 1.)).xyz;');
+    s.vertexShader = 'varying vec3 vKitW;\n' + vertHead + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vKitW = (modelMatrix * vec4(position, 1.)).xyz;' + vert);
     s.fragmentShader = NOISE + head + s.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n' + colour);
   };
   material.customProgramCacheKey = () => key;
 }
 
-export async function loadRoadKit({ THREE, renderer, scene, camera, NIGHT, pos, center, length, scale, rivers, legacy, base = new URL('./', import.meta.url) }) {
+export async function loadRoadKit({ THREE, renderer, scene, camera, NIGHT, pos, center, roadGap, length, scale, rivers, legacy, base = new URL('./', import.meta.url) }) {
   const url = (k) => new URL(KIT_FILES[k], base).href;
   const { GLTFLoader, MeshoptDecoder } = await import('./i70-kit-loaders.js');
   const gltf = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder), tex = new THREE.TextureLoader();
@@ -100,6 +100,7 @@ export async function loadRoadKit({ THREE, renderer, scene, camera, NIGHT, pos, 
     const strips = LINES.map(([d, col]) => [d - HALF, d + HALF, 0.0225, 0.0225, col / 4 + 0.03, (col + 1) / 4 - 0.03, 0, s0, s1, P.dashLen]);
     for (let s = Math.ceil(s0 / P.dashCycle - 1e-6) * P.dashCycle; s < s1 - 0.01; s += P.dashCycle) strips.push([P.dash - HALF, P.dash + HALF, 0.0225, 0.0225, 0.03, 0.22, 0, s, s + P.dashLen, P.dashLen]);
     for (const side of [1, -1]) g.add(build(side, s0, s1, 16, SURFACE, asphalt, o), build(side, s0, s1, 16, strips, paint, o));
+    g.add(verge(s0, s1, 16, o));
     group.add(g); return g;
   }
   const dropChunk = (g) => { group.remove(g); g.children.forEach((m) => m.geometry.dispose()); };
@@ -124,13 +125,19 @@ export async function loadRoadKit({ THREE, renderer, scene, camera, NIGHT, pos, 
   const railNear = railSet(A.rail, NEAR * 2, skin), railFar = railSet(A.railFar, FAR * 2, skin);
   const onBridge = (s) => rivers.some((r) => Math.abs(r.mile * scale - s) < 64);
   const m4 = new THREE.Matrix4(), a3 = new THREE.Vector3(), b3 = new THREE.Vector3(), ax = new THREE.Vector3(), az = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0);
-  let railAt = null;
+  let railAt = null; const railClear = new Map(); // on the inside of a sharp bend the rail line folds back over itself and the lanes: leave those panels out
+  function railStands(k, side) {
+    const id = k * side + (side > 0 ? 0 : 0.5); let ok = railClear.get(id);
+    if (ok === undefined) { ok = true; for (const f of [0, 0.5, 1]) { a3.copy(pos(k * RAIL, side * (P.rail + 0.4), 0, v3)).lerp(pos((k + 1) * RAIL, side * (P.rail + 0.4), 0, v3), f); if (roadGap(a3.x, a3.z) < (f === 0.5 ? P.outer + 0.6 : P.rail - 0.6)) ok = false; } railClear.set(id, ok); }
+    return ok;
+  }
   function updateRail(s, dir) {
     const at = Math.round(s / RAIL / 4) * 4, key = at * dir; if (key === railAt) return; railAt = key;
     let near = 0, far = 0; const lo = dir > 0 ? at - 12 : at - 170, hi = dir > 0 ? at + 170 : at + 12, mid = at + dir * 6; // 45 m behind, 650 m ahead
     for (let k = lo; k < hi; k++) {
       if (k * RAIL < -150 || k * RAIL > length + 60 || onBridge(k * RAIL)) continue;
       for (const side of [1, -1]) {
+        if (!railStands(k, side)) continue;
         pos(k * RAIL, side * (P.rail + 0.4), 0, a3); pos((k + 1) * RAIL, side * (P.rail + 0.4), 0, b3); if (side > 0) { v3.copy(a3); a3.copy(b3); b3.copy(v3); } // panel runs +X with its face to the road
         ax.subVectors(b3, a3); az.crossVectors(ax, UP).normalize(); ax.divideScalar(RAIL); m4.makeBasis(ax, UP, az).setPosition(a3.x, -0.04, a3.z);
         if (Math.abs(k - mid) < NEAR / 2 && near < NEAR * 2) { for (const im of railNear) im.setMatrixAt(near, m4); near++; } else if (far < FAR * 2) { for (const im of railFar) im.setMatrixAt(far, m4); far++; }
@@ -139,16 +146,33 @@ export async function loadRoadKit({ THREE, renderer, scene, camera, NIGHT, pos, 
     for (const im of railNear) { im.count = near; im.instanceMatrix.needsUpdate = true; } for (const im of railFar) { im.count = far; im.instanceMatrix.needsUpdate = true; }
   }
 
-  /* ---- right-of-way grass, locked to the world while its plane follows the car; dirt and gravel at the pavement edge */
+  /* ---- right-of-way grass, locked to the world while its plane follows the car */
   for (const t of [A.grass, A.grassN]) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = aniso; } A.grass.colorSpace = THREE.SRGBColorSpace;
   const grassGeo = new THREE.PlaneGeometry(6000, 6000, 48, 48); { const p = grassGeo.attributes.position, u = grassGeo.attributes.uv; for (let i = 0; i < p.count; i++) u.setXY(i, p.getX(i) / 2, p.getY(i) / 2); }
   const grassMat = new THREE.MeshLambertMaterial({ map: A.grass, normalMap: A.grassN }); grassMat.color.setScalar(NIGHT ? 0.85 : 1.35); grassMat.normalScale.setScalar(0.8);
-  patch(grassMat, 'i70-grass', '', `{ vec2 w = vKitW.xz; vec3 wide = texture2D(map, w * .083).rgb; float m = kitN(w / 41.) * .6 + kitN(w / 7.) * .4;
-   vec3 g = mix(diffuseColor.rgb, diffuse * wide, .4); g *= mix(vec3(.72, .80, .66), vec3(1.30, 1.18, .98), m);
-   float dz = 70./950.*cos(w.x/950.) + 40./2600.*cos(w.x/2600.+1.3) + 18./410.*cos(w.x/410.+.4), c = 70.*sin(w.x/950.) + 40.*sin(w.x/2600.+1.3) + 18.*sin(w.x/410.+.4);
-   float d = abs(w.y - c) / sqrt(1. + dz*dz), edge = min(abs(d - 6.3), abs(d - 17.8)); diffuseColor.rgb = g;
-   if (edge < 1.8) { edge += (kitN(w * 1.7) - .5) * .8; diffuseColor.rgb = mix(diffuse * vec3(.17, .15, .12) * mix(.6, 1.35, kitN(w * 23.)), g, smoothstep(.25, 1.25, edge)); } }`);
+  const TURF = `vec2 w = vKitW.xz; vec3 wide = texture2D(map, w * .083).rgb; float m = kitN(w / 41.) * .6 + kitN(w / 7.) * .4;
+   vec3 g = mix(diffuseColor.rgb, diffuse * wide, .4); g *= mix(vec3(.72, .80, .66), vec3(1.30, 1.18, .98), m); diffuseColor.rgb = g;`;
+  patch(grassMat, 'i70-grass', '', `{ ${TURF} }`);
   const grass = new THREE.Mesh(grassGeo, grassMat); grass.rotation.x = -Math.PI / 2; grass.renderOrder = 1; /* after the road, so covered ground is never shaded */ group.add(grass); owned.push(grassGeo, grassMat);
+
+  /* ---- dirt and gravel at the pavement edges: strips of the same grass swept with each road chunk. Their outer borders are plain
+   * turf, so they melt into the plane below; kitD is metres right of the centreline, straight from the sweep. */
+  const own = (t) => { const c = t.clone(); c.offset.set(0, 0); c.needsUpdate = true; owned.push(c); return c; }; // the plane's offsets slide with the car
+  const vergeMat = new THREE.MeshLambertMaterial({ map: own(A.grass), normalMap: own(A.grassN), polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }); vergeMat.color.copy(grassMat.color); vergeMat.normalScale.copy(grassMat.normalScale); owned.push(vergeMat);
+  patch(vergeMat, 'i70-verge', 'varying float vKitD;\n', `{ ${TURF} float d = abs(vKitD), edge = min(abs(d - 6.3), abs(d - 17.8)) + (kitN(w * 1.7) - .5) * .8;
+   diffuseColor.rgb = mix(diffuse * vec3(.17, .15, .12) * mix(.6, 1.35, kitN(w * 23.)), g, smoothstep(.25, 1.25, edge)); }`, 'attribute float kitD; varying float vKitD;\n', ' vKitD = kitD;');
+  const VERGE = [[P.inner - 2.2, P.inner + 0.3], [P.outer - 0.2, P.outer + 2.3]], c3 = new THREE.Vector3();
+  function verge(s0, s1, rows, o) {
+    const p = [], n = [], uv = [], kd = [], idx = [], ux = Math.floor(o.x / 2) * 2, uz = Math.floor(o.z / 2) * 2;
+    for (const side of [1, -1]) for (const [d0, d1] of VERGE) {
+      const first = p.length / 3, open = [];
+      for (let i = 0; i <= rows; i++) { open[i] = true; for (const d of [d0, d1]) { pos(s0 + (s1 - s0) * i / rows, side * d, -0.045, c3); p.push(c3.x - o.x, c3.y, c3.z - o.z); n.push(0, 1, 0); uv.push((c3.x - ux) / 2, (uz - c3.z) / 2); kd.push(side * d); if (d0 > P.inner && roadGap(c3.x, c3.z) < d - 0.4) open[i] = false; } }
+      for (let i = 0; i < rows; i++) { if (!open[i] || !open[i + 1]) continue; // on the inside of a sharp bend the edge folds back over the lanes
+        const q = first + i * 2; side > 0 ? idx.push(q, q + 1, q + 2, q + 1, q + 3, q + 2) : idx.push(q, q + 2, q + 1, q + 1, q + 2, q + 3); }
+    }
+    const g = new THREE.BufferGeometry(); for (const [k, a, size] of [['position', p, 3], ['normal', n, 3], ['uv', uv, 2], ['kitD', kd, 1]]) g.setAttribute(k, new THREE.Float32BufferAttribute(a, size)); g.setIndex(idx);
+    const m = new THREE.Mesh(g, vergeMat); m.position.copy(o); m.renderOrder = 0.5; return m; // after the road, before the turf
+  }
 
   /* ---- advance guide sign, eastbound: one mile (55 m here) before Exit 4B, the second Kansas City exit */
   const sign = A.sign.scene, SIGN_S = (4.42 - 1) * scale; { const a = pos(SIGN_S, P.rail + 4.1, -0.05, new THREE.Vector3()), b = pos(SIGN_S - 1, P.rail + 4.1, 0, new THREE.Vector3()); sign.position.copy(a); sign.rotation.y = Math.atan2(b.x - a.x, b.z - a.z) - 0.05; }

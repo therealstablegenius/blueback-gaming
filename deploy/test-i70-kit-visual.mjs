@@ -1,13 +1,14 @@
 /** I-70 road kit: matched before/after shots, input, fallback and frame-time samples on local builds. Never touches the live site.
  *  BASELINE_DIR=<dist-casino of main>  PLAYWRIGHT_MODULE=<path>  CHROMIUM_EXECUTABLE_PATH=<path>  node deploy/test-i70-kit-visual.mjs
- *  The pages are served with the production CSP and are not modified. ONLY=shots|input|fallback|tiers|auto|frames runs one part. */
+ *  The pages are served with the production CSP and are not modified. ONLY=shots|trace|input|fallback|tiers|auto|frames runs one part.
+ *  trace: the same seed and inputs in both builds must give the same drive, to the last bit. */
 import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {localServer,openStore} from '../local.mjs';
 import {MachineCore} from '../src/machine.ts';
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE||'playwright');
-const out=resolve(process.env.EVIDENCE_DIR||'docs/graphics-evidence/2026-12-22-i70-road-kit');await mkdir(out,{recursive:true});
+const out=resolve(process.env.EVIDENCE_DIR||'docs/graphics-evidence/2026-12-22-i70-scenery-clearance');await mkdir(out,{recursive:true});
 const only=process.env.ONLY?.split(','),want=p=>!only||only.includes(p);
 const servers={};
 for(const [v,dir] of [['before',process.env.BASELINE_DIR],['after','dist-casino']]){assert.ok(dir,'BASELINE_DIR');const s=localServer(new MachineCore(openStore()),{assetsDir:resolve(dir)});await new Promise(r=>s.listen(0,'127.0.0.1',r));servers[v]={s,origin:'http://127.0.0.1:'+s.address().port};}
@@ -30,22 +31,50 @@ async function open(version,{night=false,size=DESK,query='',block=null,gpu=null}
 }
 const kitReady=p=>p.waitForFunction(()=>I70.gfx.state==='high',null,{timeout:120000});
 const clean=l=>{assert.deepEqual(l.errors,[]);assert.deepEqual(l.shader,[]);assert.deepEqual(l.csp,[]);assert.deepEqual(l.missing,[]);};
+// The chase camera eases after the car at most 0.05 s of travel per frame, so after a jump it needs about 3 s of that to arrive.
+// Nothing is drawn while it catches up; then a few real frames are.
+const settle=page=>page.evaluate(()=>new Promise(done=>{const P=WebGL2RenderingContext.prototype,names=['drawElements','drawArrays','drawElementsInstanced','drawArraysInstanced'],own=names.map(k=>P[k]);for(const k of names)P[k]=()=>{};
+ let l=performance.now(),t=0,n=4;const f=now=>{t+=Math.min(.05,Math.max(0,now-l)/1000);l=now;if(t<4)return requestAnimationFrame(f);names.forEach((k,i)=>{P[k]=own[i];});--n?requestAnimationFrame(f):done();};requestAnimationFrame(f);}));
 // Same seed, same start, same pose, clock stopped: traffic and camera are identical in both builds.
-const pose=async(page,s,veh='car',mode='open')=>{await page.evaluate(({s,veh,mode})=>{window.__seed(42);I70.start(mode,veh);if(s!==null)I70.st.s=s;I70.step(1/60);I70.st.phase='paused';},{s,veh,mode});await page.evaluate(()=>new Promise(done=>{let n=45;const f=()=>--n?requestAnimationFrame(f):done();f();}));return page.evaluate(()=>({s:I70.st.s,r:I70.st.r,traffic:I70.traffic.map(c=>[c.s,c.r,c.dir,c.on])}));};
+const pose=async(page,at,veh='car')=>{const [s,dir]=Array.isArray(at)?at:[at,1],mode=dir<0?'gates':'open'; await page.evaluate(({s,veh,mode})=>{window.__seed(42);I70.start(mode,veh);if(s!==null)I70.st.s=s;I70.step(1/60);I70.st.phase='paused';},{s,veh,mode});await settle(page);return page.evaluate(()=>({s:I70.st.s,r:I70.st.r,traffic:I70.traffic.map(c=>[c.s,c.r,c.dir,c.on])}));};
 try{
  if(want('shots')){
-  const poses=JSON.parse(process.env.POSES||'{"spawn":null,"sign":150,"rural":3300}');
+  // [road metres, direction]: three towns and the Benton curve in Kansas City, each both ways, plus the place it was reported
+  const poses=process.env.POSES?JSON.parse(process.env.POSES):{'reported-east':[3300,1],'concordia-east':[3190,1],'concordia-west':[3310,-1],'columbia-east':[6930,1],'columbia-west':[7050,-1],'wentzville-east':[11370,1],'wentzville-west':[11485,-1],'benton-curve-east':[196,1],'benton-curve-west':[262,-1],'st-louis-east':[13650,1]};
   for(const night of [false,true])for(const [name,size] of [['desktop',DESK],['mobile',PHONE]]){
    const seen={};
    for(const v of ['before','after']){
     if(process.env.VERSION&&process.env.VERSION!==v)continue;
     const {ctx,page,log}=await open(v,{night,size,query:'&quality=high'});
-    if(v==='after'&&name==='desktop')await kitReady(page);else await page.waitForTimeout(3500);
-    for(const [k,s] of Object.entries(poses)){if(name==='mobile'&&k!=='spawn')continue;const state=await pose(page,s);await page.screenshot({path:`${out}/${v}-${name}-${night?'night':'day'}-${k}.jpg`,type:'jpeg',quality:86,timeout:90000});if(seen[k])assert.deepEqual(state,seen[k],'same traffic and pose');seen[k]=state;}
+    if(name==='desktop')await kitReady(page);else await page.waitForTimeout(3500);
+    for(const [k,s] of Object.entries(poses)){const state=await pose(page,s);await page.screenshot({path:`${out}/${v}-${name}-${night?'night':'day'}-${k}.jpg`,type:'jpeg',quality:86,timeout:90000});if(seen[k])assert.deepEqual(state,seen[k],'same traffic and pose');seen[k]=state;}
     if(v==='after')(report.shots??={})[`${name}-${night?'night':'day'}`]={kitFiles:log.kit.length,bytes:log.bytes,info:await page.evaluate(()=>I70.kit?.info()??null)};
     if(name==='mobile')assert.deepEqual(log.kit,[],'phones download no kit files');
     clean(log);await ctx.close();
    }}
+ }
+ if(want('trace')){
+  const drives={};
+  for(const v of ['before','after']){
+   const {ctx,page,log}=await open(v);
+   drives[v]=await page.evaluate(()=>{
+    const out=[],key=(t,c)=>dispatchEvent(new KeyboardEvent(t,{code:c}));
+    for(const [mode,veh,seed] of [['castle','car',7],['gates','car',8],['open','bike',9],['gates','bike',10],['open','dually',11]]){
+     window.__seed(seed);I70.start(mode,veh);const rows=[],exits=[],seen=new Set();let steer=null;
+     for(let i=0;i<24000;i++){
+      if(i%240===0){if(steer)key('keyup',steer);steer=[null,'KeyA',null,'KeyD','KeyD'][(i/240)%5];if(steer)key('keydown',steer);}
+      if(i%1500===0)key('keydown','KeyW');if(i%1500===1200)key('keyup','KeyW');
+      I70.step(1/60);
+      const r=I70.st.r;I70.tryExit();if(I70.st.phase==='stop'){const t=document.getElementById('i70-stop-title').textContent;if(seen.has(t)){I70.st.phase='drive';I70.st.stops--;}else{seen.add(t);exits.push([i,t,I70.st.s]);[...document.querySelectorAll('#i70-stop-actions button')].filter(b=>/Fill up|Back on I-70/.test(b.textContent)).forEach(b=>b.click());}}
+      if(I70.st.phase!=='drive')break;
+      if(i%20===0)rows.push([i,I70.st.s,I70.st.r,I70.st.v,I70.st.lv,I70.st.fuel,I70.st.dmg,I70.st.time,I70.st.tickets,I70.st.crashes,r,...I70.traffic.flatMap(c=>[c.s,c.r,c.v,c.dir,c.on]),...I70.troopers.flatMap(t=>[t.s,t.r,t.v,t.state])]);
+     }
+     for(const c of ['KeyW','KeyA','KeyD'])key('keyup',c);const s=I70.st;out.push({mode,veh,rows,exits,end:{s:s.s,time:s.time,stops:s.stops,tickets:s.tickets,crashes:s.crashes,dmg:s.dmg,fuel:s.fuel}});I70.st.phase='paused';
+    }
+    return out;});
+   clean(log);await ctx.close();
+  }
+  drives.before.forEach((b,i)=>{const a=drives.after[i];assert.deepEqual(a,b,b.mode+' '+b.veh+': same drive');(report.trace??=[]).push({drive:b.mode+' '+b.veh,samples:b.rows.length,valuesCompared:b.rows.length*b.rows[0].length,identical:true,exits:b.exits.map(e=>e[1]),...b.end});});
  }
  if(want('input')){
   for(const [name,size] of [['desktop',DESK],['mobile',PHONE]])for(const night of [false,true]){
@@ -93,12 +122,12 @@ try{
    await page.waitForFunction(()=>I70.gfx.state==='too slow',null,{timeout:90000});const seconds=+((Date.now()-t)/1000).toFixed(1),dropped=await gfx(page);
    assert.deepEqual(dropped,{tier:'high',state:'too slow',error:null,kit:false,saved:'low'});await drives(page);const originalMs=await median(page);
    const file=`${out}/auto-too-slow-desktop-night-spawn.jpg`;await pose(page,null);await page.screenshot({path:file,type:'jpeg',quality:86,timeout:90000});const now=await scene(page);
-   const b=await open('before',{night:true,gpu:GPU});await pose(b.page,null);const was=await scene(b.page);await b.ctx.close();
+   const b=await open('after',{night:true,gpu:GPU,query:'&quality=low'});await pose(b.page,null);const was=await scene(b.page);await b.ctx.close();
    const blank=await browser.newPage(),changed=await blank.evaluate(async([a,b])=>{const px=async s=>{const i=new Image();i.src='data:image/jpeg;base64,'+s;await i.decode();const c=document.createElement('canvas');c.width=i.width;c.height=i.height;const x=c.getContext('2d');x.drawImage(i,0,0);return x.getImageData(0,0,c.width,c.height).data;},A=await px(a),B=await px(b);let n=0;for(let i=0;i<A.length;i+=4)if(Math.max(Math.abs(A[i]-B[i]),Math.abs(A[i+1]-B[i+1]),Math.abs(A[i+2]-B[i+2]))>24)n++;return n/(A.length/4);},[now.toString('base64'),was.toString('base64')]);await blank.close();
    assert.ok(changed<.001,'original look is back, changed '+changed);
    const before=log.kit.length;await page.reload({waitUntil:'load'});await page.waitForFunction(()=>window.I70,null,{timeout:60000});await page.waitForTimeout(6000);const reloaded=await gfx(page);
    assert.deepEqual(reloaded,{tier:'low',state:'original',error:null,kit:false,saved:'low'});assert.deepEqual(log.kit.slice(before).filter(f=>f!=='i70-kit.js'),[]);await page.evaluate(()=>I70.start('open','car'));await drives(page);clean(log);assert.deepEqual(log.warnings,[]);
-   auto.sustained={picked,kitMs,seconds,dropped,originalMs,changedFromMain:changed,reloaded};await ctx.close();
+   auto.sustained={picked,kitMs,seconds,dropped,originalMs,changedFromLowQuality:changed,reloaded};await ctx.close();
   }
   { // one stall. The software renderer can't hold 28 fps while drawing the kit, so drawing is switched off here (the kit, its
     // watch and the page's real frame clock keep running); then the main thread blocks once for 4 s
@@ -113,7 +142,7 @@ try{
  }
  if(want('frames')){
   for(const night of [false,true])for(const v of ['before','after','before','after']){
-   const {ctx,page,log}=await open(v,{night,query:'&quality=high'});if(v==='after')await kitReady(page);else await page.waitForTimeout(3500);
+   const {ctx,page,log}=await open(v,{night,query:'&quality=high'});await kitReady(page);
    await page.evaluate(()=>{window.__seed(42);I70.start('open','car');});await page.keyboard.down('KeyW');await page.waitForTimeout(2000);
    const ms=await page.evaluate(()=>new Promise(done=>{const a=[];let l=performance.now();const f=n=>{a.push(n-l);l=n;a.length<60?requestAnimationFrame(f):done(a.slice(2));};requestAnimationFrame(f);}));await page.keyboard.up('KeyW');
    ms.sort((a,b)=>a-b);(((report.frames??={})[night?'night':'day']??={})[v]??=[]).push({median:+ms[ms.length>>1].toFixed(1),p95:+ms[Math.floor(ms.length*.95)].toFixed(1),n:ms.length});clean(log);await ctx.close();
