@@ -365,3 +365,12 @@ Passed 59 root tests, 22 mock adapter checks, 51 nested tests, 106 release tests
 - Sequential gates passed: root 76, mock transport adapter 22, nested 51, demo (five witnessed settlements and altered export rejected), release 108, SaaS 5, casino build, audio browser signal. No real-money or physical-device action.
 - Concurrent Prospect release was preserved by rebasing onto 501139d30fbf0347837600c78738e42397c8935e; two shared build/test files merged minimally. Rebased release suite 109 passed. Browser-tested source and emitted gameplay assets remained byte-identical.
 - THE LAST EXIT: 14 side quests (7 sins, 7 virtues, one per UK city), Howard's Nine Houses on 27th Street with original synthesised beats (or the player's own track), rivers and hills, farm scenery at the houses, and THE HANGAR free flight on the estates flight core. No third-party music is shipped.
+
+## 2026-12-21 — QUEUE (open, not started; Howard said stay open for now)
+- The Last Exit: real elevation on the road (hills are recycled scenery today, not real terrain).
+- The Last Exit: live-GPS tracking (removed in favour of the schematic readout; revisit only with an honest, opt-in design).
+- The Last Exit: engine "action" ideas, jumps and new enemy types.
+- "Adventure": the 14 side quests and the nine houses stand in for it; nothing extra is planned.
+- Underground (Kansas City Truth Ave): core + tests written locally (underground-core.js, test-underground.mjs, 6 pass); page, 3D expedition, Burning Spear door, YouTube soundtrack still in progress.
+- Underground: roster, Court (judge Howard, 7 court staff, jury of 12) and five Execution Rooms (guillotine, gallows hall, ice chamber, the plunge, ledger pit) are in underground-core.js with tests; the guillotine prop is underground-guillotine.js (stylised, mannequin on screen). Page and room scenes still to build.
+- 2026-12-22: Underground rules shipped (underground-core.js, 20 tests): world, council, court, roster, six execution rooms, 11 cave hazards, spy gadgets. Prop modules added as files (guillotine, bull, pit, snare, lasers, gadgets, ice, cave, bats, crawl, flood, eels) plus the orbit bay stage. Playable prototype at /cave-kit (rappel, forced crawl, flooded pocket). The /underground page, Burning Spear door and YouTube soundtrack are still to build.
