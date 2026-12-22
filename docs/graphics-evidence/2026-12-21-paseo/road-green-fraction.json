@@ -1,0 +1,26 @@
+{
+  "profile": "desktop 960x540 DPR1 day, fixture pose s=150m",
+  "crop_xyxy": [
+    300,
+    350,
+    670,
+    460
+  ],
+  "rule": "green > 1.12 * red and green > 1.2 * blue, 8-bit JPEG RGB",
+  "before": {
+    "greenFraction": 1.0,
+    "meanRGB": [
+      41.57159705159705,
+      49.57159705159705,
+      26.571597051597053
+    ]
+  },
+  "after": {
+    "greenFraction": 0.0008353808353808354,
+    "meanRGB": [
+      50.51911547911548,
+      48.627149877149876,
+      42.624570024570026
+    ]
+  }
+}

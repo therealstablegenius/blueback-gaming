@@ -1198,6 +1198,30 @@ test('PROSPECT: the garage, ranks, street jobs in the Truth Ave streets, world j
  assert.match(fs.readFileSync('axiom0-casino/floor/index.html', 'utf8'), /wc-prospect" href="\/prospect"/); assert.ok(fs.readFileSync('axiom0-casino/floor/manual.html', 'utf8').includes('id="prospect"'));
 });
 
+test('Paseo visual batches preserve transforms, independent culling bounds, and facade UV scale tiers', async () => {
+ const V=await floor('paseo-render.js'), T=await import(three);
+ const items=[{s:0,x:0},{s:319.99,x:319.99},{s:320,x:320},{s:640,x:640},{s:650,x:650}];
+ assert.deepEqual(V.routeBands(items).map(b=>b.length),[2,1,2]);
+ assert.deepEqual(V.routeBands(items).flat(),items);
+ const parent=new T.Group(), geom=new T.BoxGeometry(1,1,1), mat=new T.MeshStandardMaterial();
+ V.roadsideInstances(parent,geom,mat,items,(b,d)=>{d.position.set(b.x,2,0);d.scale.set(2,4,1);},{castShadow:true,receiveShadow:true});
+ assert.equal(parent.children.length,3); const x=[];
+ for(const mesh of parent.children){assert.ok(mesh.boundingSphere&&mesh.boundingSphere.radius<165);assert.equal(mesh.geometry,geom);assert.equal(mesh.material,mat);assert.ok(mesh.castShadow&&mesh.receiveShadow);
+  for(let i=0;i<mesh.count;i++){const m=new T.Matrix4();mesh.getMatrixAt(i,m);x.push(m.elements[12]);assert.equal(m.elements[13],2);assert.equal(m.elements[0],2);assert.equal(m.elements[5],4);}
+ }
+ assert.deepEqual(x.map(v=>Math.round(v*100)),items.map(v=>Math.round(v.x*100)));
+ assert.deepEqual([6,14,26.9,27,70].map(V.paseoFacadeTier),[0,1,1,2,2]);
+ for(let tier=0;tier<3;tier++){const g=V.paseoFacadeGeometry(tier),uv=g.attributes.uv;assert.equal(g.index.count,36);
+  for(let face=0;face<6;face++){const t=(face===2||face===3)?3:tier, x=t%2*.5,y=(1-Math.floor(t/2))*.5;
+   for(let i=face*4;i<face*4+4;i++){assert.ok(uv.getX(i)>x&&uv.getX(i)<x+.5);assert.ok(uv.getY(i)>y&&uv.getY(i)<y+.5);}
+  }g.dispose();
+ }
+ const crown=V.paseoCrownGeometry();assert.equal(crown.attributes.position.count,240);assert.ok(crown.boundingSphere.radius<2.7);crown.dispose();geom.dispose();mat.dispose();
+ const source=readFileSync('axiom0-casino/floor/paseo.js','utf8');assert.match(source,/grass\.material\.depthWrite = false; grass\.renderOrder = -2/);assert.match(source,/ribbon\(d \+ 0\.1, d - 0\.1/);
+ assert.ok(readFileSync('deploy/build-casino.mjs','utf8').includes("'paseo-render.js'"));
+ assert.match(readFileSync('axiom0-casino/floor/paseo.html','utf8'),/role="group" aria-label="Driving controls"/);
+});
+
 test('PASEO: the real route, Howard and his lines, the fight, the mansion one-on-one and the babies, the pay, KC time and weather, the page', async () => {
  const fs = await import('node:fs');
  const P = await floor('paseo-core.js'), K = await floor('kc-sky.js');
