@@ -1,6 +1,6 @@
-# Blueback street inventory v10 • 2026-12-22
+# Blueback street inventory v11 • 2026-12-22
 
-The five city CSVs retain **1,481 source-name records**. v10 counts **1,479 distinct identities**, with two disputed names on hold, 521 short of 2,000. **680** identities now have bundled source geometry (+1 mapped and +8 independently corroborated London identities). All prior evidence remains. No boundaries were expanded. No street is certified for end-to-end routing.
+The five city CSVs retain **1,485 source-name records**. v11 counts **1,483 distinct identities**, with two disputed names on hold, 517 short of 2,000. **682** identities now have bundled source geometry (+2 mapped and +4 independently corroborated London identities in v11). All prior evidence remains. No boundaries were expanded. No street is certified for end-to-end routing.
 
 Historical v4 snapshot:
 
@@ -228,3 +228,22 @@ Only Savoy Row is classified as a Local Road by OS and appears in Westminster's 
 Savoy Row uses two OS RoadLink segments and the same WGS84-to-local transformation as the HUD, GPS marker, collision clearance and street-sign candidate. Its 10 five-point source samples returned 10 correct names and zero obstructions in desktop and touch Chromium. The wider regression returned 33,429/33,429 correct centerline/reference labels and zero obstructions per mode; all 1,817 retained London crossing checkpoints remained clear. Simulated walking and driving preserved the six tested bridge names and the Missouri movement probes. The width and flat elevation are modeling approximations. [v10-samples.csv](v10-samples.csv) records the new road result. Contains Ordnance Survey data © Crown copyright and database right 2026 under the OS OpenData Licence. No player location, device GPS, production gameplay, field survey or routing certification was used.
 
 The batch was based on `ac7f2deefe26c661c6c62ce9fdb1645e76dfdd4e`, preserving the concurrent courtroom architecture/accessibility release. The courtroom is an interior fictional game coordinate space and adds no qualifying public street footprint. Sequential gates passed: 110 repository tests plus 22 mock Peer Pay checks, 51 nested casino tests, five-settlement/tamper-refusal demo, 113 release tests, 5 SaaS tests, casino build and browser audio signals. Physical playback was not tested.
+
+## v11 — deduplicated OS review and official London display names, 2026-12-22 CST
+
+| City/game space | Distinct identified | New identities | Locally source-mapped | Not locally source-mapped |
+|---|---:|---:|---:|---:|
+| London |896|4|260|636|
+| Kansas City Truth Ave/Prospect and route overlaps |178|0|89|89|
+| St. Louis |153|0|111|42|
+| Columbia |144|0|129|15|
+| Jefferson City |112|0|93|19|
+| Total |1483|4|682|801|
+
+**517** additional distinct source-backed identities remain to the current 2,000 milestone. The four new names are Abingdon Street, Gatehouse Square, King James Court and Whitehall Gardens. St Mary Axe and White's Grounds were initially flagged by OS as unmatched but were correctly deduplicated against the existing Saint Mary Axe and Whites Grounds records. St Mary Axe, White's Grounds, Dibdin Row and King's Bench Street now use authority-backed display spellings while preserving former source spellings as aliases. Exact authority URLs, dates, OS RoadLink IDs, source spellings and WGS84/game reference coordinates are in [v11-identifications.csv](v11-identifications.csv), [ldn.csv](ldn.csv) and [overlaps.csv](overlaps.csv).
+
+Abingdon Street is a Westminster traffic-sensitive road and receives clipped OS A-road geometry inside the unchanged playable box. White's Grounds was already identified and now receives three OS Local Road links. Gatehouse Square is an OS Restricted Local Access Road associated with a Southwark housing square; King James Court is a Southwark-listed private secondary access road; Whitehall Gardens is a Westminster public garden. Those three remain identity-only and are not paved, routed or presented as public vehicular streets. St Mary Axe keeps its existing OSM surface geometry; only its visible/HUD spelling changed. No access, lane, turn or whole-route permission is inferred.
+
+Desktop and touch Chromium each returned **33,554/33,554** exact source/reference labels, zero sample obstructions and WGS84 round-trip error below 1e-9 degrees. The changed London centerlines contributed 250 samples: Abingdon Street 45, White's Grounds 80, St Mary Axe 75, Dibdin Row 30 and King's Bench Street 20, all exact and clear in both modes; see [v11-samples.csv](v11-samples.csv). All 1,817 retained London crossing checkpoints stayed clear, six named bridge walking/driving probes retained their names, and Missouri movement probes passed. The displayed surface width and flat elevation remain modeling approximations. No player physical location, production gameplay, field survey, real transaction or routing certification was used.
+
+The batch was rebased onto `1d252082eaa45d18a0423566736ab62466e6b297`, preserving the concurrent Prison Simulator graphics/input release. The prison is a fictional interior and adds no qualifying public street footprint. Sequential gates passed: 110 root tests plus 22 mock Peer Pay checks, 51 nested casino tests, five-settlement/tamper-refusal demo, 113 release tests, 5 SaaS tests, casino build, browser map regression and browser audio signals. Physical speakers were not tested. Public deployment verification is recorded in the progress tracker after the guarded release.

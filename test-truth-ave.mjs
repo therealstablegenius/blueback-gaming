@@ -1723,8 +1723,8 @@ test('London local streets share geometry with telemetry and block generation, w
  atlas.roadSegments.push({streetName:'WHITEHALL',x1:crossing.x+1,z1:crossing.z-30,x2:crossing.x+1,z2:crossing.z+30,width:14,arterial:true});
  atlas._buildLondonStreets();
  assert.equal(atlas.getPlayerLocationTelemetry(crossing.x,crossing.z).street,'WHITEHALL PLACE');
- assert.ok(atlas.londonStreetCount > 278);
- for (const [lat,lon,name] of [[51.5085981,-.1262276,'DUNCANNON STREET'],[51.505154,-.1247072,'WHITEHALL COURT'],[51.5058521,-.1258807,'WHITEHALL PLACE'],[51.5107517,-.1198264,'SAVOY ROW']]) {
+ assert.ok(atlas.londonStreetCount > 310);
+ for (const [lat,lon,name] of [[51.5085981,-.1262276,'DUNCANNON STREET'],[51.505154,-.1247072,'WHITEHALL COURT'],[51.5058521,-.1258807,'WHITEHALL PLACE'],[51.5107517,-.1198264,'SAVOY ROW'],[51.49916376145619,-.126030655889122,'ABINGDON STREET'],[51.51382846832794,-.08137656295821,'ST MARY AXE'],[51.50116531665116,-.080487797962214,"WHITE'S GROUNDS"],[51.4988851,-.1085926,'DIBDIN ROW'],[51.5016709,-.1016933,"KING'S BENCH STREET"]]) {
   const {x,z}=atlas.latLonToMeters(lat,lon);
   assert.equal(atlas.getPlayerLocationTelemetry(x,z).street,name);
   assert.ok(atlas._onRoad(x-1,x+1,z-1,z+1));
@@ -1746,7 +1746,7 @@ test('London local streets share geometry with telemetry and block generation, w
  assert.equal(atlas.getPlayerLocationTelemetry(9000,9000).cross,'');
  // Each source way ID must be unique and each street must generate its pavement.
  const local=atlas.roadSegments.filter(r=>r.localOSM);
- assert.ok(new Set(local.map(r=>r.streetName)).size>=115);
+ assert.ok(new Set(local.map(r=>r.streetName)).size>=118);
  assert.ok(local.every(r=>!r.arterial));
  for (const r of local) {
    const x=(r.x1+r.x2)/2,z=(r.z1+r.z2)/2;
@@ -1781,7 +1781,9 @@ test('street atlas inventory separates identities from source evidence and retai
  assert.equal(v8.length,7);
  const v10=rows.filter(row=>row.endsWith(',v10'));
  assert.equal(v10.length,8);
- assert.ok(counted.length>=1479);
+ const v11=rows.filter(row=>row.endsWith(',v11'));
+ assert.equal(v11.length,4);
+ assert.ok(counted.length>=1483);
  const v4=rows.filter(row=>row.endsWith(',v4'));
  assert.equal(v4.length,127);
  const references=new Set(readFileSync(root+'overlaps.csv','utf8').trim().split('\n').slice(1).map(row=>row.split(',')[0]));
@@ -1793,6 +1795,12 @@ test('street atlas inventory separates identities from source evidence and retai
   assert.match(row,/https:\/\/api\.os\.uk\/downloads\/v1\/products\/OpenRoads\/downloads,2026-10-26,/);
   assert.ok(references.has(row.split(',')[0]),'v10 identity has an OS overlap witness');
  }
+ for(const row of v11){
+  assert.match(row,/https:\/\/api\.os\.uk\/downloads\/v1\/products\/OpenRoads\/downloads,2026-10-26,/);
+  assert.ok(references.has(row.split(',')[0]),'v11 identity has an OS overlap witness');
+ }
+ assert.ok(rows.some(row=>row.startsWith('ldn-dibdin_row,London,Dibdin Row,')&&row.includes('Dibden Row | Dibdin Row')));
+ assert.ok(rows.some(row=>row.startsWith("ldn-kings_bench_st,London,King's Bench Street,")&&row.includes("Kings Bench Street | King's Bench Street")));
 });
 
 test('Prospect static display coachwork uses finite bounded geometry and preserves garage slot identities', async () => {
