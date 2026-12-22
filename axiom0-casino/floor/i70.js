@@ -61,6 +61,7 @@ function roadTexture() {
   const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; t.colorSpace = THREE.SRGBColorSpace; return t;
 }
 const asphalt = new THREE.MeshStandardMaterial({ map: roadTexture(), roughness: NIGHT ? 0.55 : 0.85, side: THREE.DoubleSide });
+const roads = []; // the original ribbons; the high-graphics road kit hides them once it has loaded
 function buildRoad() {
   const step = 6, n = Math.ceil((L + 400) / step), p = new THREE.Vector3();
   for (const side of [1, -1]) {
@@ -73,7 +74,7 @@ function buildRoad() {
       if (i < n) { const a = i * 2; side > 0 ? idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3) : idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
     }
     const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(verts, 3)); geo.setAttribute('uv', new THREE.BufferAttribute(uvs, 2)); geo.setIndex(idx); geo.computeVertexNormals();
-    scene.add(new THREE.Mesh(geo, asphalt));
+    const ribbon = new THREE.Mesh(geo, asphalt); scene.add(ribbon); roads.push(ribbon);
   }
 }
 buildRoad();
@@ -101,7 +102,7 @@ for (const [mile, exit, dest] of signExits) for (const dir of [1, -1]) {
   const back = panel.clone(); back.material = new THREE.MeshStandardMaterial({ color: 0x5a6068 }); back.rotation.y = Math.PI; back.position.z = -0.05; g.add(back);
   for (const x of [-5.6, 5.6]) { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.22, 8.8, 8), postMat); p.position.set(x, 4.4, 0); g.add(p); }
   const beam = new THREE.Mesh(new THREE.BoxGeometry(11.5, 0.3, 0.3), postMat); beam.position.set(0, 8.9, 0); g.add(beam);
-  pos(s, dir * 12, 0, g.position); orient(g, s, -dir); g.visible = false; scene.add(g); gantries.push({ g, s });
+  pos(s, dir * 12, 0, g.position); orient(g, s, -dir); g.visible = false; scene.add(g); gantries.push({ g, s, panel });
 }
 // Mile markers: a small green post every mile, both directions
 const markers = [];
@@ -579,10 +580,38 @@ function loop(now) {
   else if (player && st.phase !== 'menu') hud();
   if (player) { updateWorld(); cameraFollow(dt); }
   else { const t = now / 1000, s = 2 * S + t * 18; camera.position.copy(pos(s, -24, 7)); camera.lookAt(pos(s + 60, 10, 2)); st.s = s; updateWorld(); }
+  if (kit) kitFrame(raw);
   renderer.render(scene, camera);
 }
 const kcSky = createKCSky(THREE, { scene, camera, selfTick: true, mode: 'weather' }); // real Kansas City time and weather (kc-sky.js)
 window.__kcSky = kcSky;
 requestAnimationFrame(loop);
+
+/* ---------------- high graphics: the photoreal road kit (i70-kit.js). Looks only; it reads st and never writes it.
+ * Desktops that can take it load it when the page is idle. Phones, slow machines and any failed file keep the look above. */
+let kit = null; const gfx = { tier: 'low', state: 'original', error: null };
+const slow = { t: 0, n: 0 }; // sustained frame time after the switch
+function dropKit(why, error = null) { gfx.state = why; gfx.error = error && String(error.message || error); const k = kit; kit = null; try { k?.dispose(); } catch { /* the original look is already back */ } }
+function kitFrame(raw) {
+  try { kit.update(st, player); } catch (e) { console.warn('I-70 road kit stopped; original look restored.', e.message); return dropKit('failed', e); }
+  if (params.get('quality') === 'high' || document.hidden || raw > 0.5) return;
+  slow.t += raw; slow.n++; // under 28 frames a second across 6 seconds: go back to the original look for this visit
+  if (slow.t > 6) { if (slow.t / slow.n > 1 / 28) { try { sessionStorage.setItem('bb-i70-gfx', 'low'); } catch { /* */ } dropKit('too slow'); } slow.t = slow.n = 0; }
+}
+async function loadKit() {
+  if (coarse || params.has('touch') || params.get('quality') === 'low') return;
+  try {
+    let quality = params.get('quality'); try { quality ??= sessionStorage.getItem('bb-i70-gfx'); } catch { /* */ }
+    const { pickTier, loadRoadKit } = await import('./i70-kit.js'), gl = renderer.getContext(), ext = gl.getExtension('WEBGL_debug_renderer_info');
+    gfx.tier = pickTier({ quality, coarse, width: innerWidth, cores: navigator.hardwareConcurrency || 0, memory: navigator.deviceMemory ?? null, saveData: !!navigator.connection?.saveData, maxTexture: renderer.capabilities.maxTextureSize, gpu: String(gl.getParameter(ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER)) });
+    if (gfx.tier !== 'high') return;
+    gfx.state = 'loading';
+    const k = await loadRoadKit({ THREE, renderer, scene, camera, NIGHT, pos, curve, length: L, scale: S, rivers: RIVERS, legacy: { roads, ground, postMat, panels: [...gantries, ...markers.map((m) => ({ g: m.g, panel: m.plate }))] } });
+    try { k.apply(); k.update(st, player); const ready = renderer.compileAsync(scene, camera); k.revert(); await ready; k.apply(); } // shaders compile off to the side, then one switch
+    catch (e) { k.dispose(); throw e; }
+    kit = k; gfx.state = 'high';
+  } catch (e) { console.warn('I-70 road kit unavailable; original look kept.', e.message); dropKit('failed', e); }
+}
+{ const idle = () => (window.requestIdleCallback ? requestIdleCallback(loadKit, { timeout: 2500 }) : setTimeout(loadKit, 400)); document.readyState === 'complete' ? idle() : addEventListener('load', idle, { once: true }); }
 if (coarse || params.has('touch')) document.body.classList.add('touch');
-window.I70 = { gpsAtMile, st, start, startTrip, rideOut, get radar() { return RADAR; }, MODES, tryExit, openStop, troopers, traffic, frame, pos, S, step: (dt) => step(dt), STOPS, EXITS };
+window.I70 = { gfx, get kit() { return kit; }, gpsAtMile, st, start, startTrip, rideOut, get radar() { return RADAR; }, MODES, tryExit, openStop, troopers, traffic, frame, pos, S, step: (dt) => step(dt), STOPS, EXITS };
