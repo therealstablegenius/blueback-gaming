@@ -98,6 +98,58 @@ function buildEnvironment() {
   const glow = new THREE.Mesh(new THREE.BoxGeometry(120, 2.5, 1), cool); glow.position.set(0, 3, -55); env.add(glow);
   scene.environment = pm.fromScene(env, 0.02).texture; pm.dispose();
 }
+/* Original masonry facades for the tall blocks (default tier): brick courses and mortar, stone floor bands and
+ * sills, recessed windows whose glass reflects the PMREM street environment, and only the lit panes glow.
+ * One shared atlas tile = 4 bays x 4 floors (16 m x 14 m); UVs are written in metres so every face keeps real scale.
+ * A private seeded generator: the arena's Math.random sequence (spawns, bots) is untouched. Scenery only. */
+function masonryFacade() {
+  let seed = 0x4b43ac1d; const rnd = () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296);
+  const N = matchMedia('(pointer: coarse)').matches ? 512 : 1024, k = N / 1024, TW = 16, TH = 14;
+  const mk = () => { const c = document.createElement('canvas'); c.width = c.height = N; return [c, c.getContext('2d')]; };
+  const [ca, a] = mk(), [ce, e] = mk(), [cr, r] = mk(), [cb, b] = mk();
+  // base: brick field with per-brick tone, mortar lines
+  const bh = 14 * k, bw = 34 * k; a.fillStyle = '#3a2a24'; a.fillRect(0, 0, N, N); r.fillStyle = '#d8d8d8'; r.fillRect(0, 0, N, N); b.fillStyle = '#9a9a9a'; b.fillRect(0, 0, N, N);
+  e.fillStyle = '#000'; e.fillRect(0, 0, N, N);
+  for (let y = 0, row = 0; y < N; y += bh, row++) for (let x = -(row % 2) * bw / 2; x < N; x += bw) {
+    const t = rnd(), v = 0.75 + rnd() * 0.35; a.fillStyle = `rgb(${Math.round((t < 0.15 ? 96 : 118) * v)},${Math.round((t < 0.15 ? 68 : 62) * v)},${Math.round((t < 0.15 ? 56 : 48) * v)})`;
+    a.fillRect(x + 1.5 * k, y + 1.5 * k, bw - 3 * k, bh - 3 * k); b.fillStyle = '#c8c8c8'; b.fillRect(x + 1.5 * k, y + 1.5 * k, bw - 3 * k, bh - 3 * k);
+  }
+  const bay = N / 4, fl = N / 4; // 4 m bays, 3.5 m floors
+  for (let f = 0; f < 4; f++) {
+    const fy = f * fl;
+    // limestone floor band + cornice line at each floor
+    a.fillStyle = '#6d665c'; a.fillRect(0, fy, N, 10 * k); b.fillStyle = '#e6e6e6'; b.fillRect(0, fy, N, 10 * k); r.fillStyle = '#c4c4c4'; r.fillRect(0, fy, N, 10 * k);
+    for (let i = 0; i < 4; i++) {
+      const wx = i * bay + bay * 0.22, wy = fy + fl * 0.24, ww = bay * 0.56, wh = fl * 0.56;
+      // lintel + sill (stone), reveal (recess), frame, glass with mullion
+      a.fillStyle = '#7a7266'; a.fillRect(wx - 5 * k, wy - 9 * k, ww + 10 * k, 8 * k); a.fillRect(wx - 7 * k, wy + wh + 1 * k, ww + 14 * k, 7 * k);
+      b.fillStyle = '#f0f0f0'; b.fillRect(wx - 5 * k, wy - 9 * k, ww + 10 * k, 8 * k); b.fillRect(wx - 7 * k, wy + wh + 1 * k, ww + 14 * k, 7 * k);
+      a.fillStyle = '#1b1614'; a.fillRect(wx, wy, ww, wh); b.fillStyle = '#303030'; b.fillRect(wx, wy, ww, wh);
+      const lit = rnd() < 0.46, warm = rnd() < 0.72, shade = rnd();
+      const gx = wx + 4 * k, gy = wy + 4 * k, gw = ww - 8 * k, gh = wh - 8 * k;
+      a.fillStyle = '#2b2f33'; a.fillRect(wx + 2 * k, wy + 2 * k, ww - 4 * k, wh - 4 * k); // frame
+      const glass = a.createLinearGradient(gx, gy, gx + gw, gy + gh); glass.addColorStop(0, '#1a2430'); glass.addColorStop(1, '#0a0e14'); a.fillStyle = glass; a.fillRect(gx, gy, gw, gh);
+      r.fillStyle = '#141414'; r.fillRect(gx, gy, gw, gh); b.fillStyle = '#262626'; b.fillRect(gx, gy, gw, gh);
+      if (lit) { // interior glow, blinds pulled to a random height, warm or cool
+        const g = e.createLinearGradient(0, gy, 0, gy + gh); const c0 = warm ? '255,196,120' : '150,205,255';
+        g.addColorStop(0, `rgba(${c0},.35)`); g.addColorStop(0.5, `rgba(${c0},.95)`); g.addColorStop(1, `rgba(${c0},.7)`); e.fillStyle = g; e.fillRect(gx, gy, gw, gh);
+        e.fillStyle = 'rgba(0,0,0,.55)'; for (let s = 0; s < gh * shade * 0.7; s += 3 * k) e.fillRect(gx, gy + s, gw, 1.5 * k);
+      }
+      a.fillStyle = '#2b2f33'; a.fillRect(gx + gw / 2 - 1.5 * k, gy, 3 * k, gh); e.fillStyle = '#000'; e.fillRect(gx + gw / 2 - 1.5 * k, gy, 3 * k, gh); // mullion
+    }
+  }
+  // grime: darker streaks running down from each sill
+  a.globalAlpha = 0.18; for (let i = 0; i < 70; i++) { const x = rnd() * N, y = rnd() * N, l = 30 * k + rnd() * 120 * k; const g = a.createLinearGradient(0, y, 0, y + l); g.addColorStop(0, '#000'); g.addColorStop(1, 'rgba(0,0,0,0)'); a.fillStyle = g; a.fillRect(x, y, 6 * k + rnd() * 16 * k, l); } a.globalAlpha = 1;
+  const tex = (c, srgb) => { const t = new THREE.CanvasTexture(c); t.colorSpace = srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); return t; };
+  const side = new THREE.MeshStandardMaterial({ map: tex(ca, true), emissive: 0xffffff, emissiveMap: tex(ce, true), emissiveIntensity: 1.25, roughness: 1, roughnessMap: tex(cr, false), bumpMap: tex(cb, false), bumpScale: 2.2, metalness: 0.04, envMapIntensity: 1.1 });
+  const roof = new THREE.MeshStandardMaterial({ color: 0x24262b, roughness: 0.92, metalness: 0.05 });
+  const geometry = (w, h, d) => { // metre UVs per face: x/z faces span their own width, v starts at the street
+    const g = new THREE.BoxGeometry(w, h, d), uv = g.attributes.uv, n = g.attributes.normal, p = g.attributes.position;
+    for (let i = 0; i < uv.count; i++) { const nx = Math.abs(n.getX(i)), ny = Math.abs(n.getY(i)); if (ny > 0.5) continue; const along = nx > 0.5 ? p.getZ(i) * Math.sign(n.getX(i)) : -p.getX(i) * Math.sign(n.getZ(i)); uv.setXY(i, (along + (nx > 0.5 ? d : w) / 2) / TW, (p.getY(i) + h / 2) / TH); }
+    return g;
+  };
+  return { geometry, materials: [side, side, roof, roof, side, side] };
+}
 function buildArena() {
   const colliders = [];
   const S = ARENA_HALF * 2 + 8;
@@ -124,9 +176,11 @@ function buildArena() {
   const bodyMat = new THREE.MeshStandardMaterial({ color: 0x2a2e38, roughness: 0.8, metalness: 0.2, emissive: 0xffffff, emissiveMap: winTex, emissiveIntensity: 0.9, map: winTex });
   const coverMat = new THREE.MeshStandardMaterial({ color: 0x4a4f58, roughness: 0.55, metalness: 0.35 });
   const trimMat = new THREE.MeshStandardMaterial({ color: 0x00f0ff, emissive: 0x00f0ff, emissiveIntensity: 2.2, toneMapped: false });
+  const facade = !LOW && kitOn('facades') ? masonryFacade() : null; // ?quality=low or ?kit-off=facades keeps the old window boxes
   for (const [x, z, w, d, h] of ARENA_LAYOUT) {
-    const tall = h >= 4, m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), tall ? bodyMat.clone() : coverMat);
-    if (tall) { m.material.map = winTex.clone(); m.material.emissiveMap = m.material.map; m.material.map.repeat.set(w / 8, h / 8); m.material.map.needsUpdate = true; }
+    const tall = h >= 4, m = new THREE.Mesh(tall && facade ? facade.geometry(w, h, d) : new THREE.BoxGeometry(w, h, d), tall ? (facade ? facade.materials : bodyMat.clone()) : coverMat);
+    if (tall && !facade) { m.material.map = winTex.clone(); m.material.emissiveMap = m.material.map; m.material.map.repeat.set(w / 8, h / 8); m.material.map.needsUpdate = true; }
+    if (tall && facade) m.name = 'kc-facade';
     m.position.set(x, h / 2, z); m.castShadow = m.receiveShadow = !LOW; scene.add(m);
     if (tall) { const t = new THREE.Mesh(new THREE.BoxGeometry(w + 0.1, 0.12, d + 0.1), trimMat); t.position.set(x, h + 0.06, z); scene.add(t); }
     else { const t = new THREE.Mesh(new THREE.BoxGeometry(w + 0.04, 0.05, d + 0.04), trimMat); t.position.set(x, h + 0.02, z); scene.add(t); }

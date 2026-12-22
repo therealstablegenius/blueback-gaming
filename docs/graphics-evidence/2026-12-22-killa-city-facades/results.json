@@ -1,0 +1,92 @@
+[
+ {
+  "tag": "before-desktop",
+  "facades": 0,
+  "raf": 1.8,
+  "moved": 1.23,
+  "inputOk": true,
+  "errs": [],
+  "shader": [],
+  "bytes": 4019131,
+  "files": [
+   "before-desktop-north.png",
+   "before-desktop-south.png",
+   "before-desktop-west.png"
+  ]
+ },
+ {
+  "tag": "before-mobile",
+  "facades": 0,
+  "raf": 4,
+  "moved": 10.64,
+  "inputOk": true,
+  "errs": [],
+  "shader": [],
+  "bytes": 4019131,
+  "files": [
+   "before-mobile-north.png",
+   "before-mobile-south.png",
+   "before-mobile-west.png"
+  ]
+ },
+ {
+  "tag": "before-desktop-low",
+  "facades": 0,
+  "raf": 2.5,
+  "moved": 2.62,
+  "inputOk": true,
+  "errs": [],
+  "shader": [],
+  "bytes": 3996503,
+  "files": [
+   "before-desktop-low-north.png",
+   "before-desktop-low-south.png",
+   "before-desktop-low-west.png"
+  ]
+ },
+ {
+  "tag": "after-desktop",
+  "facades": 5,
+  "raf": 1.5,
+  "moved": 1.11,
+  "inputOk": true,
+  "errs": [],
+  "shader": [],
+  "bytes": 4024798,
+  "files": [
+   "after-desktop-north.png",
+   "after-desktop-south.png",
+   "after-desktop-west.png"
+  ]
+ },
+ {
+  "tag": "after-mobile",
+  "facades": 5,
+  "raf": 3.7,
+  "moved": 10.64,
+  "inputOk": true,
+  "errs": [],
+  "shader": [],
+  "bytes": 4024798,
+  "files": [
+   "after-mobile-north.png",
+   "after-mobile-south.png",
+   "after-mobile-west.png"
+  ]
+ },
+ {
+  "tag": "after-desktop-low",
+  "facades": 0,
+  "raf": 2.3,
+  "moved": 2.94,
+  "inputOk": true,
+  "errs": [],
+  "shader": [],
+  "bytes": 4002170,
+  "files": [
+   "after-desktop-low-north.png",
+   "after-desktop-low-south.png",
+   "after-desktop-low-west.png"
+  ]
+ }
+]
