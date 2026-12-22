@@ -153,6 +153,8 @@ test('I-70 scenery stands clear of the whole route at every town, both ways, and
  const lane=p=>{const m=away(p.x,p.z);return m>C.LANES[0]+.1&&m<C.LANES[1]-.1;},moved=[];
  for(const [mile,exit] of X.EXITS)for(const dir of [1,-1]){const s=C.gantryAt(mile,dir),off=Math.abs(s-(mile-dir*.35)*S);assert.ok(!C.gantryPosts(s,dir).some(lane),'gantry '+exit);assert.ok(off<9);if(off>1e-6)moved.push(exit+dir);}
  assert.deepEqual(moved,[]);
+ // which exits get a sign: the rule in i70.js, run as written. All stops keep theirs, no two stand closer than 0.45 mi, the exit list is untouched
+ {const src=readFileSync(floor+'i70.js','utf8'),rule=src.match(/const signExits = \[\]; let lastMile = -9;\nfor \(const e of EXITS\).*/)[0],signs=Function('EXITS','STOPS',rule+';return signExits;')(X.EXITS,X.STOPS);assert.ok(X.STOPS.every(t=>signs.some(e=>e[1]===t.exit)));signs.forEach((e,i)=>{if(i)assert.ok(e[0]-signs[i-1][0]>=.449,signs[i-1][1]+' and '+e[1]);});assert.equal(X.EXITS.length,108);assert.equal(signs.length,98);}
  for(let m=1;m<=L;m++)for(const dir of [1,-1]){const d=C.markerAt(m,dir),p=R.gamePointAtMile(m,S),q=R.gameTangentAtMile(m,S);assert.ok(!lane({x:p.x-q.z*dir*d,z:p.z+q.x*dir*d}),'mile marker '+m*dir);}
  // the kit and the game follow pos(); no second copy of any road curve
  for(const f of ['i70-kit.js','i70.js']){const src=readFileSync(floor+f,'utf8');assert.ok(!/curveD|(sin|cos)\(\s*(w|vKitW|s|x)(\.x)?\s*\//.test(src),f);}

@@ -95,9 +95,9 @@ function textCanvas(lines, w, h, bg, fg, border) {
 const postMat = new THREE.MeshStandardMaterial({ color: 0x9aa1a8, metalness: 0.6, roughness: 0.45 });
 function orient(obj, s, dir) { const f = frame(s).t; obj.rotation.y = Math.atan2(f.x * dir, f.z * dir); }
 
-// Exit gantries over the lanes (built for exits that aren't crowded together, plus every town stop)
+// Exit gantries over the lanes: every town stop, plus exits at least 0.45 mi (25 m here) from the last sign and from any stop's sign
 const signExits = []; let lastMile = -9;
-for (const e of EXITS) { const stop = STOPS.find((t) => t.exit === e[1]); if (stop || e[0] - lastMile >= 0.45) { signExits.push(e); lastMile = e[0]; } }
+for (const e of EXITS) { const stop = STOPS.find((t) => t.exit === e[1]), room = e[0] - lastMile >= 0.45 && !STOPS.some((t) => Math.abs(t.mile - e[0]) < 0.45); if (stop || room) { signExits.push(e); lastMile = e[0]; } }
 const gantries = [];
 for (const [mile, exit, dest] of signExits) for (const dir of [1, -1]) {
   const s = gantryAt(mile, dir), g = new THREE.Group();
