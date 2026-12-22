@@ -1,6 +1,6 @@
 /** I-70 road kit: matched before/after shots, input, fallback and frame-time samples on local builds. Never touches the live site.
  *  BASELINE_DIR=<dist-casino of main>  PLAYWRIGHT_MODULE=<path>  CHROMIUM_EXECUTABLE_PATH=<path>  node deploy/test-i70-kit-visual.mjs
- *  The pages are served with the production CSP and are not modified. ONLY=shots|trace|input|fallback|tiers|auto|frames runs one part.
+ *  The pages are served with the production CSP and are not modified. ONLY=shots|trace|cost|input|fallback|tiers|auto|frames runs one part; LOOKS=desktop-day,mobile-night picks looks for shots.
  *  trace: the same seed and inputs in both builds must give the same drive, to the last bit. */
 import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
@@ -8,7 +8,7 @@ import {resolve} from 'node:path';
 import {localServer,openStore} from '../local.mjs';
 import {MachineCore} from '../src/machine.ts';
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE||'playwright');
-const out=resolve(process.env.EVIDENCE_DIR||'docs/graphics-evidence/2026-12-22-i70-scenery-clearance');await mkdir(out,{recursive:true});
+const out=resolve(process.env.EVIDENCE_DIR||'docs/graphics-evidence/2026-12-22-i70-town-buildings');await mkdir(out,{recursive:true});
 const only=process.env.ONLY?.split(','),want=p=>!only||only.includes(p);
 const servers={};
 for(const [v,dir] of [['before',process.env.BASELINE_DIR],['after','dist-casino']]){assert.ok(dir,'BASELINE_DIR');const s=localServer(new MachineCore(openStore()),{assetsDir:resolve(dir)});await new Promise(r=>s.listen(0,'127.0.0.1',r));servers[v]={s,origin:'http://127.0.0.1:'+s.address().port};}
@@ -29,6 +29,8 @@ async function open(version,{night=false,size=DESK,query='',block=null,gpu=null}
  await page.waitForFunction(()=>window.I70,null,{timeout:60000});
  return {ctx,page,log};
 }
+// [road metres, direction]: Kansas City, Concordia, Columbia, Wentzville and St. Louis, both ways
+const POSES=process.env.POSES?JSON.parse(process.env.POSES):{'kc-east':[125,1],'kc-west':[300,-1],'concordia-east':[3170,1],'concordia-west':[3290,-1],'columbia-east':[6905,1],'columbia-west':[7030,-1],'wentzville-east':[11395,1],'wentzville-west':[11520,-1],'st-louis-east':[13540,1],'st-louis-west':[13690,-1]};
 const kitReady=p=>p.waitForFunction(()=>I70.gfx.state==='high',null,{timeout:120000});
 const clean=l=>{assert.deepEqual(l.errors,[]);assert.deepEqual(l.shader,[]);assert.deepEqual(l.csp,[]);assert.deepEqual(l.missing,[]);};
 // The chase camera eases after the car at most 0.05 s of travel per frame, so after a jump it needs about 3 s of that to arrive.
@@ -40,10 +42,9 @@ const settle=page=>page.evaluate(()=>new Promise(done=>{const P=WebGL2RenderingC
 const pose=async(page,at,veh='car')=>{const [s,dir]=Array.isArray(at)?at:[at,1],mode=dir<0?'gates':'open'; await page.evaluate(({s,veh,mode})=>{window.__seed(42);I70.start(mode,veh);if(s!==null){I70.st.s=s;for(const c of I70.traffic)if(Math.abs(c.s-s)<50)c.s+=100;}I70.step(1/60);I70.st.phase='paused';},{s,veh,mode});await settle(page);return page.evaluate(()=>({s:I70.st.s,r:I70.st.r,traffic:I70.traffic.map(c=>[c.s,c.r,c.dir,c.on])}));};
 try{
  if(want('shots')){
-  // [road metres, direction]: three towns and the Benton curve in Kansas City, each both ways, the place it was reported, both start lines, and the downtown loop westbound
-  const poses=process.env.POSES?JSON.parse(process.env.POSES):{'reported-east':[3300,1],'concordia-east':[3190,1],'concordia-west':[3310,-1],'columbia-east':[6930,1],'columbia-west':[7050,-1],'wentzville-east':[11370,1],'wentzville-west':[11485,-1],'benton-curve-east':[196,1],'benton-curve-west':[262,-1],'st-louis-east':[13650,1],'start-east':[110,1],'start-west':[13744.5,-1],'loop-west':[140,-1]};
+  const poses=POSES;
   for(const night of [false,true])for(const [name,size] of [['desktop',DESK],['mobile',PHONE]]){
-   const seen={};
+   const seen={};if(process.env.LOOKS&&!process.env.LOOKS.split(',').includes(name+'-'+(night?'night':'day')))continue;
    for(const v of ['before','after']){
     if(process.env.VERSION&&process.env.VERSION!==v)continue;
     const {ctx,page,log}=await open(v,{night,size,query:'&quality=high'});
@@ -53,6 +54,17 @@ try{
     if(name==='mobile')assert.deepEqual(log.kit,[],'phones download no kit files');
     clean(log);await ctx.close();
    }}
+ }
+ if(want('cost')){
+  // what the graphics card is asked to draw in one frame at each pose: counted at the WebGL calls, so both builds are measured alike
+  for(const [name,size,query] of [['desktop high',DESK,'&quality=high'],['desktop low',DESK,'&quality=low'],['phone',PHONE,'']])for(const v of ['before','after']){
+   const {ctx,page,log}=await open(v,{size,query,night:true});if(name==='desktop high')await kitReady(page);const rows={};
+   for(const [k,at] of Object.entries(POSES)){await pose(page,at);rows[k]=await page.evaluate(()=>new Promise(done=>{const P=WebGL2RenderingContext.prototype,own={},n={calls:0,triangles:0},tri=(mode,c,i=1)=>{n.calls++;if(mode===4)n.triangles+=c/3*i;};for(const [f,g] of [['drawElements',(m,c)=>tri(m,c)],['drawArrays',(m,a,c)=>tri(m,c)],['drawElementsInstanced',(m,c,t,o,i)=>tri(m,c,i)],['drawArraysInstanced',(m,a,c,i)=>tri(m,c,i)]]){own[f]=P[f];P[f]=function(...q){g(...q);return own[f].apply(this,q);};}
+    let k=0;const f=()=>{if(++k===1){n.calls=n.triangles=0;}else if(k===2){Object.assign(P,own);return done({calls:n.calls,triangles:Math.round(n.triangles)});}requestAnimationFrame(f);};requestAnimationFrame(f);}));}
+   ((report.cost??={})[name]??={})[v]=rows;clean(log);
+   if(v==='after'&&name!=='desktop high')(report.setup??={})[name]=await page.evaluate(async small=>{const T=await import('./three.module.js'),C=await import('./i70-scenery.js'),B=await import('./i70-buildings.js'),t0=performance.now(),sites=C.layoutTowns(I70.STOPS,[]),t1=performance.now(),b=B.createTownBuildings({THREE:T,NIGHT:true,sites,stops:I70.STOPS,groups:sites.map(()=>new T.Group()),small}),t2=performance.now(),i=b.material.map.image;return {layoutMs:Math.round(t1-t0),buildMs:Math.round(t2-t1),sheet:i.width+'x'+i.height};},name==='phone');
+   await ctx.close();
+  }
  }
  if(want('trace')){
   const drives={};
@@ -107,10 +119,10 @@ try{
    (report.fallback??={})[f]=r.error;await ctx.close();
   }
   // a kit that breaks mid-drive also hands back the original look
-  const {ctx,page,log}=await open('after',{query:'&quality=high'});await kitReady(page);await page.evaluate(()=>{I70.start('open','car');I70.kit.update=()=>{throw new Error('forced');};});await page.waitForFunction(()=>I70.gfx.state==='failed'&&I70.kit===null);await page.waitForTimeout(1500);assert.deepEqual(log.errors,[]);assert.deepEqual(log.shader,[]);report.fallback['mid-drive']='reverted';await ctx.close();
+  const {ctx,page,log}=await open('after',{query:'&quality=high'});await kitReady(page);await page.evaluate(()=>{I70.start('open','car');I70.kit.update=()=>{throw new Error('forced');};});assert.equal(await page.evaluate(()=>I70.townBuildings.detail),true);await page.waitForFunction(()=>I70.gfx.state==='failed'&&I70.kit===null&&!I70.townBuildings.detail);await page.waitForTimeout(1500);assert.deepEqual(log.errors,[]);assert.deepEqual(log.shader,[]);report.fallback['mid-drive']='reverted';await ctx.close();
  }
  if(want('tiers')){
-  for(const [k,o] of Object.entries({'software GPU, automatic':{},'quality=low':{query:'&quality=low'},'phone, quality=high':{size:PHONE,query:'&quality=high'}})){const {ctx,page,log}=await open('after',o);await page.waitForTimeout(5000);const r=await page.evaluate(()=>({...I70.gfx}));assert.equal(r.tier,'low');assert.equal(log.kit.filter(f=>f!=='i70-kit.js').length,0);clean(log);(report.tiers??={})[k]={...r,files:log.kit};await ctx.close();}
+  for(const [k,o] of Object.entries({'software GPU, automatic':{},'quality=low':{query:'&quality=low'},'phone, quality=high':{size:PHONE,query:'&quality=high'}})){const {ctx,page,log}=await open('after',o);await page.waitForTimeout(5000);const r=await page.evaluate(()=>({...I70.gfx,fullBuildings:I70.townBuildings.detail}));assert.equal(r.tier,'low');assert.equal(r.fullBuildings,false);assert.equal(log.kit.filter(f=>f!=='i70-kit.js').length,0);clean(log);(report.tiers??={})[k]={...r,files:log.kit};await ctx.close();}
  }
  if(want('auto')){
   const GPU='ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Direct3D11 vs_5_0 ps_5_0, D3D11)',auto={},gfx=p=>p.evaluate(()=>({...I70.gfx,kit:!!I70.kit,saved:sessionStorage.getItem('bb-i70-gfx')}));
