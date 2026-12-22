@@ -32,9 +32,8 @@ const coarse = matchMedia('(pointer: coarse)').matches;
 
 /* ---------------- road geometry: s = compressed route metres from the Kansas line; d = metres right of the MoDOT centerline */
 const center = (s) => gamePointAtMile(s / S, S);
-const curve = (s) => center(s).z; // compatibility for the optional road kit
 function frame(s) { const q = gameTangentAtMile(s / S, S), t = new THREE.Vector3(q.x, 0, q.z); return { t, r: new THREE.Vector3(-q.z, 0, q.x) }; }
-const curveD = (s) => { const t = frame(s).t; return t.z / (Math.abs(t.x) > 1e-6 ? t.x : (t.x < 0 ? -1e-6 : 1e-6)); };
+const heading = (s) => { const t = frame(s).t; return Math.atan2(t.z, t.x); }; // angle of the road from +x (east) toward +z (south)
 function pos(s, d, y = 0, out = new THREE.Vector3()) { const c = center(s), f = frame(s); return out.set(c.x, y, c.z).addScaledVector(f.r, d); }
 const MED = 6.5, EDGE = 17.5, LANE_IN = 9.35, LANE_OUT = 13.05;
 
@@ -138,7 +137,7 @@ const towns = STOPS.map((t) => {
 for (const r of RIVERS) {
   const s = r.mile * S, w = 120;
   const water = new THREE.Mesh(new THREE.PlaneGeometry(w, 2400), new THREE.MeshStandardMaterial({ color: 0x4b5a52, roughness: 0.15, metalness: 0.2 }));
-  water.rotation.x = -Math.PI / 2; pos(s, 0, -0.01, water.position); water.rotation.z = Math.atan2(curveD(s), 1); scene.add(water);
+  water.rotation.x = -Math.PI / 2; pos(s, 0, -0.01, water.position); water.rotation.z = -heading(s); scene.add(water);
   for (const side of [1, -1]) for (let k = -5; k <= 5; k++) { const truss = new THREE.Mesh(new THREE.BoxGeometry(11, 4, 0.3), new THREE.MeshStandardMaterial({ color: 0x3f6f8f, metalness: 0.6, roughness: 0.4 })); pos(s + k * 11, side * (EDGE + 0.4), 2, truss.position); orient(truss, s, 1); truss.rotation.y += Math.PI / 2; scene.add(truss); }
   const sign = new THREE.Sprite(new THREE.SpriteMaterial({ map: textCanvas([[r.name, 40, 48, '#ffffff']], 512, 96, 'rgba(15,40,70,0.85)', '#fff'), fog: true })); sign.scale.set(18, 3.4, 1); pos(s - 70, 22, 6, sign.position); scene.add(sign);
 }
@@ -197,7 +196,7 @@ function updateTrees(s) {
   [[40, -140, 22, 120], [90, -180, 18, 80], [140, -150, 26, 160], [200, -210, 20, 95], [260, -160, 16, 70], [120, -260, 30, 130]].forEach(([s, d, w, h]) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, w), glass); pos(s, d, h / 2, b.position); scene.add(b); });
   const kc = new THREE.Sprite(new THREE.SpriteMaterial({ map: textCanvas([['KANSAS CITY', 64, 64, '#f5b942']], 512, 128, 'rgba(10,12,20,0.7)', '#f5b942'), fog: false })); kc.scale.set(40, 10, 1); pos(150, -160, 175, kc.position); scene.add(kc);
   const { geometry } = archGeometry(120), arch = new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({ color: 0xdfe5ec, metalness: 0.8, roughness: 0.25, emissive: NIGHT ? 0x2a2a30 : 0, fog: false }));
-  pos(L + 420, 160, 0, arch.position); arch.rotation.y = Math.PI / 2 + Math.atan2(curveD(L), 1); scene.add(arch);
+  pos(L + 420, 160, 0, arch.position); arch.rotation.y = Math.PI / 2 - heading(L); scene.add(arch);
   const stl = new THREE.Sprite(new THREE.SpriteMaterial({ map: textCanvas([['ST. LOUIS', 64, 64, '#9fe8ff']], 512, 128, 'rgba(10,12,20,0.7)', '#9fe8ff'), fog: false })); stl.scale.set(40, 10, 1); pos(L + 380, 60, 215, stl.position); scene.add(stl);
   const miss = new THREE.Mesh(new THREE.PlaneGeometry(260, 3000), new THREE.MeshStandardMaterial({ color: 0x46564e, roughness: 0.15, metalness: 0.2 })); miss.rotation.x = -Math.PI / 2; pos(L + 150, 0, -0.01, miss.position); scene.add(miss);
 }

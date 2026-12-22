@@ -113,7 +113,8 @@ def render(data: dict, retrieved: str) -> str:
             "  return { mile, lon: a[1] + (b[1] - a[1]) * f, lat: a[2] + (b[2] - a[2]) * f };",
             "}",
             "const ORIGIN = I70_ROUTE[0], LAT_MI = 69.0, LON_MI = 69.172 * Math.cos(ORIGIN[2] * Math.PI / 180);",
-            "export function gamePointAtMile(mile, scale = 55) { const p = routeAtMile(mile); return { ...p, x: (p.lon - ORIGIN[1]) * LON_MI * scale, z: (p.lat - ORIGIN[2]) * LAT_MI * scale }; }",
+            "/** East is +x and north is -z (y up), so right of the direction of travel is the real right-hand side. */",
+            "export function gamePointAtMile(mile, scale = 55) { const p = routeAtMile(mile); return { ...p, x: (p.lon - ORIGIN[1]) * LON_MI * scale, z: (ORIGIN[2] - p.lat) * LAT_MI * scale }; }",
             "export function gameTangentAtMile(mile, scale = 55) { const a = gamePointAtMile(mile - 0.02, scale), b = gamePointAtMile(mile + 0.02, scale), dx = b.x - a.x, dz = b.z - a.z, n = Math.hypot(dx, dz) || 1; return { x: dx / n, z: dz / n }; }",
             "",
         ]

@@ -622,6 +622,13 @@ test('I-70 GPS and rendered centerline share the measured MoDOT route, and the m
  assert.ok(Math.abs(b.lon + 92.327) < 0.01, 'Columbia at exit 126'); assert.ok(Math.abs(c.lon + 90.19) < 0.02 && Math.abs(c.lat - 38.635) < 0.02, 'downtown St. Louis');
  for (let m = 1; m < 250; m += 7) assert.ok(X.gpsAtMile(m).lon > X.gpsAtMile(m - 1).lon - 0.01, 'eastbound the whole way');
  for (const m of [0, 3.39, 114.71, 126.5, 230.13, 250.06]) { const p=R.gamePointAtMile(m), g=X.gpsAtMile(m); assert.ok(Math.abs(p.lon-g.lon)<1e-12&&Math.abs(p.lat-g.lat)<1e-12,m); const t=R.gameTangentAtMile(m); assert.ok(Math.abs(Math.hypot(t.x,t.z)-1)<1e-12,m); }
+ // the road turns the way the real one does: compass bearings from the GPS against what the driver sees
+ const rad = Math.PI / 180, bearing = (m) => { const p = X.gpsAtMile(m - 0.001), q = X.gpsAtMile(m + 0.001), d = (q.lon - p.lon) * rad; return Math.atan2(Math.sin(d) * Math.cos(q.lat * rad), Math.cos(p.lat * rad) * Math.sin(q.lat * rad) - Math.sin(p.lat * rad) * Math.cos(q.lat * rad) * Math.cos(d)) / rad; };
+ const real = (m0, m1) => (bearing(m1) - bearing(m0) + 540) % 360 - 180;
+ const seen = (m0, m1) => { const p = R.gameTangentAtMile(m0), q = R.gameTangentAtMile(m1); return Math.atan2(q.z * p.x - q.x * p.z, q.x * p.x + q.z * p.z) / rad; }; // + = to the driver's right (forward x up)
+ for (const [name, m0, m1, turn] of [['downtown KC loop turns south', 1.6, 2.35, 83], ['Benton curve turns south', 3.7, 4.4, 92], ['Stadium approach turns back east', 5.6, 6.1, -53], ['Wentzville', 208.6, 208.9, 32], ['Stan Musial bridge turns east', 249.4, 249.65, -74]]) { assert.ok(Math.abs(real(m0, m1) - turn) < 2, name); assert.ok(Math.abs(seen(m0, m1) - turn) < 2, name + ', as driven'); }
+ let bends = 0; for (let m = 0.375; m < 249.6; m += 0.25) { const t = real(m, m + 0.25); if (Math.abs(t) > 2) { bends++; assert.equal(Math.sign(seen(m, m + 0.25)), Math.sign(t), 'bend at mile ' + (m + 0.125)); } } assert.ok(bends > 200);
+ { const p = R.gamePointAtMile(2), q = R.gamePointAtMile(4.5); assert.ok(q.lat < p.lat && q.z > p.z && q.lon > p.lon && q.x > p.x, 'south is +z, east is +x'); }
  const man = fs.readFileSync('axiom0-casino/floor/manual.html', 'utf8');
  for (const k of ['Truth Ave', 'Kansas City', 'St. Louis', 'Columbia', 'Jefferson City', 'I-70', 'Blueback Estates', 'Killa City', 'Pinnacle Chess', 'Oracle City', 'Blackjack', 'Craps', 'Dominoes', 'Comms', 'You can', "You can't", 'play credits', 'simulated', 'Left Alt', 'CONTINUE'])
   assert.ok(man.includes(k), 'manual mentions ' + k);
