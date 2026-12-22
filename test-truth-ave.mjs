@@ -1443,9 +1443,10 @@ test('London original asset preview streams 16 verified model payloads and both 
  const code=readFileSync('axiom0-casino/floor/truth-ave.js','utf8');
  assert.match(code,/CITY\.id === 'ldn' && params\.get\('london-assets'\) !== '0'/);
  assert.match(code,/if \(LONDON_ASSET_PREVIEW\) \{\s*import\('\.\/london-environment\.js'\)/);
+});
 test('Phones: only the controller stays on screen; every read-out pulls up from one drawer', async () => {
  const fs = await import('node:fs'), F = 'axiom0-casino/floor/', H = await floor('phone-hud.js');
- const later = ['.rf-bars', '.rf-status', '#es-gps', '#es-farm', '#es-credit', '#es-chase']; // estates.js makes these as you play
+ const later = ['.rf-bars', '.rf-status', '#es-gps', '#es-farm', '#es-credit', '#es-chase', '#nightmare']; // estates.js and London's nightmare panel makes these as you play
  for (const [page, cfg] of Object.entries(H.SCREENS)) {
   const html = fs.readFileSync(F + page + '.html', 'utf8'); assert.match(html, /src="phone-hud\.js"/, page); assert.match(html, /href="phone-hud\.css"/, page);
   assert.ok(html.indexOf('phone-hud.js') > html.indexOf(page === 'index' ? 'src="walk.js"' : `${page}.js"`), page + ': loads after its game');

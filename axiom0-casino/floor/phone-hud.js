@@ -8,7 +8,7 @@
 // live: selectors that mean "you are playing" (any visible). panels: [label, selectors] or [label, null, button to press].
 // msgs: short messages. alerts: warnings that make ☰ pulse while they are up.
 export const SCREENS = Object.freeze({
-  'truth-ave': { live: ['#touch'], panels: [['MAP', '#minimap,#compass'], ['TASKS', '.task-box'], ['HEALTH', '.bars'], ['GEAR', '#weapon-panel,#tac-belt,#combat-top,#killfeed'], ['INFO', '#entity-alert,.telemetry-box,#osm-credit']],
+  'truth-ave': { live: ['#touch'], panels: [['MAP', '#minimap,#compass'], ['TASKS', '.task-box,#nightmare'], ['HEALTH', '.bars'], ['GEAR', '#weapon-panel,#tac-belt,#combat-top,#killfeed'], ['INFO', '#entity-alert,.telemetry-box,#osm-credit']],
     msgs: '#voice-caption,#event-toast', alerts: '#entity-alert' },
   'killa-city': { live: ['#touch'], panels: [['HEALTH', '#kc-vitals'], ['GEAR', '#weapon-panel,#tac-belt'], ['MISSION', '#kc-extract,#combat-top,#killfeed'], ['BOARD', '#kc-leaderboard']], msgs: '#kc-banner,#voice-caption,#event-toast', alerts: '#kc-boss' },
   i70: { live: ['#i70-hud'], panels: [['SPEED', '.i70-dash'], ['TRIP', '.i70-left,.i70-top'], ['LIVE', null, '#i70-live-btn']], msgs: '#i70-toast', alerts: '' },
@@ -26,6 +26,8 @@ export const SCREENS = Object.freeze({
 });
 // On every game page that has them.
 const SHARED = [['EZ', '#ez-nav'], ['MUSIC', '#car-radio,.bb-jukebox'], ['WEATHER', '.bb-kcsky'], ['COMMS', null, '#bb-chat-btn']];
+// The controller on each page: messages keep above these.
+const CONTROLS = '#touch .touch-buttons,#touch .stick,.walk-controls,[class$="-touch"] button,.t-btns,.t-stick,.stick';
 // Menus, stores, endings: the drawer steps aside while one of these is open.
 const COVERS = '.modal,.overlay-screen,.kc-screen,.i70-panel,.es-panel,.rf-panel,.dv-panel,.pm-panel,.rr-panel,.bt-panel,.sd-panel,.hx-panel,.pd-panel,.pr-panel,.pr-cam,.ow-panel,.sd-call,.sd-page,.i70-pulled';
 
@@ -81,6 +83,13 @@ export function mountPhoneHud(cfg, page = '') {
     const live = !covered && cfg.live.some((q) => shown(document.querySelector(q)));
     if (root.hidden === live) { root.hidden = !live; if (!live) showTabs(false); }
     msgs.hidden = !live && !cfg.live.some((q) => shown(document.querySelector(q)));
+    // Messages stop above the controller, never on it: a long one steps its type down, then scrolls out of sight.
+    if (!msgs.hidden) {
+      let floor = innerHeight; const top = msgs.getBoundingClientRect().top;
+      for (const e of document.querySelectorAll(CONTROLS)) { if (!shown(e) || root.contains(e)) continue; const r = e.getBoundingClientRect(); if (r.width && r.top > top) floor = Math.min(floor, r.top); }
+      msgs.style.maxHeight = Math.max(40, Math.round(floor - top - 8)) + 'px';
+      msgs.classList.remove('tight'); if (msgs.scrollHeight > msgs.clientHeight + 1) msgs.classList.add('tight');
+    }
     const warn = !!cfg.alerts && [...document.querySelectorAll(cfg.alerts)].some((e) => !e.hidden && !e.classList.contains('hidden'));
     menuBtn.classList.toggle('warn', warn && !open);
     if (!tabs.hidden) refresh();

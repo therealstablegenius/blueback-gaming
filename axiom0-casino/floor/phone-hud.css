@@ -35,6 +35,11 @@
   body.ph-on:not(.kc-touch) #touch #stick-knob { left: calc(50% - 25px); top: calc(50% - 25px); }
   body.ph-on:not(.kc-touch) #touch .touch-buttons { right: 8px; grid-template-columns: repeat(4, 54px); gap: 6px; }
 }
+/* London folds its panels to one line on phones; in the drawer they open in full */
+#ph-sheet :is(.task-box, .telemetry-box, #entity-alert) > *, #ph-sheet #task-list > * { display: block !important; }
+#ph-sheet .ldn-chip::after, #ph-sheet .ldn-chip > *::after, #ph-sheet .hash-line::after, #ph-sheet .receipt-line::before { content: none !important; display: none !important; }
+#ph-sheet .bars .receipt-line { font-size: 9px; }
+#ph-msgs.tight > * { font-size: 10.5px !important; line-height: 1.3 !important; }
 /* keyboard help and titles have no job on a phone */
 .ph-on :is(.es-help, #es-flyhelp, .dv-help, .pm-help, .rr-help, .sd-help, .hx-help, .pd-help, .pr-help, .ow-title, #i70-live-btn, #bb-chat-btn) { display: none !important; }
 .ph-on #bb-chat:not(.open) .feed { display: none; }
