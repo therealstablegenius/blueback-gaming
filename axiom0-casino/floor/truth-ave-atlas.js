@@ -16,6 +16,23 @@ import * as THREE from './three.module.js';
 import { makeGeodesic } from './truth-ave-core.js';
 import { CITY } from './truth-ave-city.js';
 
+// Surface ways only. Coordinates are [longitude, latitude], in source order.
+// © OpenStreetMap contributors, ODbL 1.0, BBBike London 2026-12-19.
+// https://www.openstreetmap.org/copyright • IDs link to /way/{id}.
+// These local streets supply no traffic lanes or implied turn permissions.
+const londonWays = [
+  [4256797,"WHITEHALL PLACE",[[-0.1267073,51.5056213],[-0.1266372,51.5056415],[-0.1265849,51.505656],[-0.1258807,51.5058521]]],
+  [145344750,"WHITEHALL COURT",[[-0.1243271,51.506257],[-0.1242934,51.506201],[-0.1242942,51.5061678],[-0.1244532,51.5057737],[-0.1245387,51.5055651],[-0.1247072,51.505154]]],
+  [145344751,"WHITEHALL PLACE",[[-0.1236176,51.5064451],[-0.1235166,51.5064727],[-0.1234518,51.5065156],[-0.1233986,51.5066038],[-0.1233955,51.5066106],[-0.1233891,51.5066246],[-0.1233767,51.506652]]],
+  [145344753,"WHITEHALL COURT",[[-0.1247072,51.505154],[-0.1247409,51.5050965],[-0.1247842,51.5050232],[-0.1248356,51.5049348]]],
+  [230502391,"WHITEHALL PLACE",[[-0.1254971,51.5059575],[-0.1243271,51.506257],[-0.1236408,51.5064389],[-0.1236176,51.5064451]]],
+  [332620705,"WHITEHALL PLACE",[[-0.1258807,51.5058521],[-0.1254971,51.5059575]]],
+  [437201225,"DUNCANNON STREET",[[-0.1271796,51.5085736],[-0.1270214,51.5085703],[-0.1269206,51.5085713],[-0.1267589,51.5085899],[-0.1263032,51.5085928],[-0.1262276,51.5085981]]],
+  [497441317,"DUNCANNON STREET",[[-0.1262276,51.5085981],[-0.1260618,51.5086094],[-0.1259487,51.5086118],[-0.1256001,51.5086138],[-0.1255508,51.5086193],[-0.1254902,51.5086259]]],
+  [1263687028,"WHITEHALL PLACE",[[-0.1268388,51.5055901],[-0.1267073,51.5056213]]],
+];
+const londonWayIds = new Set(londonWays.map(([id]) => id));
+
 export const KCMO_ORIGIN = { lat: CITY.anchor.lat, lon: CITY.anchor.lon, elevationM: CITY.anchor.alt };
 
 // City profile (truth-ave-city.js): Kansas City by default, St. Louis on st-louis.html. Real-world mission
@@ -175,6 +192,7 @@ export class KCMOStreetAtlasEngine {
         }
       }
     } else this._buildCoreKCMOArterials();
+    if (CITY.id === 'ldn') this._buildLondonStreets();
     this._buildLandmarks();
     this._buildTruthAveCorridor();
     for (const w of this._waypoints) this.keepClear.push({ x: w.worldPos.x, z: w.worldPos.z, r: 10 });
@@ -207,7 +225,7 @@ export class KCMOStreetAtlasEngine {
   }
   _onRoad(minX, maxX, minZ, maxZ) {
     for (const r of this.roadSegments) {
-      if (this.kcMap) {
+      if (this.kcMap || r.localOSM) {
         // Separating axes of the building footprint and a buffered line.
         const pad = r.width / 2 + (r.arterial ? 3.6 : 1.5);
         if (Math.max(r.x1,r.x2)+pad < minX || Math.min(r.x1,r.x2)-pad > maxX ||
@@ -231,6 +249,21 @@ export class KCMOStreetAtlasEngine {
     const ground = new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000, 1, 1), this.mats.parkGrass);
     ground.rotation.x = -Math.PI / 2; ground.position.set(CITY.ground[0], 0, CITY.ground[1]);
     this.worldGroup.add(ground);
+  }
+
+  _buildLondonStreets() {
+    const start = this.roadSegments.length;
+    for (const [, name, points] of londonWays) {
+      let prev;
+      for (const [lon, lat] of points) {
+        const p = this.latLonToMeters(lat, lon);
+        if (prev) this.addStreetSegment(name, prev.x, prev.z, p.x, p.z, 9, false);
+        prev = p;
+      }
+    }
+    // Reserve the same road footprints for local and streamed buildings.
+    this.londonStreetCount = this.roadSegments.length - start;
+    for (let i = start; i < this.roadSegments.length; i++) this.roadSegments[i].localOSM = true;
   }
 
   _buildCoreKCMOArterials() {
@@ -510,7 +543,7 @@ export class KCMOStreetAtlasEngine {
       if (el.type !== 'way' || !el.nodes || el.nodes.length < 2) continue;
       const tags = el.tags || {};
       if (tags.highway) {
-        if (this.kcMap || CITY.arterialOSM.test(tags.name || '')) continue; // arterials already paved
+        if (this.kcMap || (this.londonStreetCount && londonWayIds.has(el.id)) || CITY.arterialOSM.test(tags.name || '')) continue; // arterials already paved
         for (let i = 0; i < el.nodes.length - 1; i++) {
           const n1 = nodes.get(el.nodes[i]), n2 = nodes.get(el.nodes[i + 1]);
           if (n1 && n2) { const p1 = this.latLonToMeters(n1.lat, n1.lon), p2 = this.latLonToMeters(n2.lat, n2.lon); this.addStreetSegment(tags.name || CITY.short + ' LOCAL STREET', p1.x, p1.z, p2.x, p2.z, 9); }
@@ -623,7 +656,9 @@ export class KCMOStreetAtlasEngine {
     for (const r of this.roadSegments) {
       const dx = r.x2 - r.x1, dz = r.z2 - r.z1, L2 = dx * dx + dz * dz || 1;
       const t = Math.max(0, Math.min(1, ((px - r.x1) * dx + (pz - r.z1) * dz) / L2));
-      const d = Math.hypot(px - (r.x1 + dx * t), pz - (r.z1 + dz * t)) - (r.arterial ? 4 : 0);
+      const distance = Math.hypot(px - (r.x1 + dx * t), pz - (r.z1 + dz * t));
+      // An approximate arterial should not win over the center of a mapped street.
+      const d = distance - (r.localOSM && distance < r.width / 2 ? r.width / 2 : r.arterial ? 4 : 0);
       if (d < best) { best = d; street = r.streetName; }
     }
     if (this.truthAve?.open && Math.abs(px - this.truthAve.x) < 6 && pz < this.truthAve.southZ && pz > this.truthAve.northZ) street = 'TRUTH AVE';

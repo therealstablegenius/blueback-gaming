@@ -330,3 +330,9 @@ KC • The old six lines misplaced Independence and The Paseo by about 659 m and
 Local checks • 89/89 representative KC labels matched. Desktop and emulated mobile walked, drove, turned and displayed the correct three sampled intersections. Coordinate round trips passed across 1,191 reference points. Only KC has this offline centerline layer. No device location, production gameplay, live map availability, surveyed lane accuracy or full-route certification is implied.
 
 Release checks • 54 root, 22 mock adapter, 51 nested, 103 release and 5 SaaS checks passed. Local demo witnessed five settlements and rejected the altered export. The casino build and Chromium audio signals passed. Physical sound remains untested.
+
+## December 21, 2026 — London street fallback and route inventory (tested locally)
+
+Three London streets now load locally from nine OSM ways. Before the fix, generated buildings obstructed 172/320 samples. Desktop and touch simulation now show 0/320 blocked and 319 exact names with one shared junction. The regression test covers cross-street precedence, road clearance and no duplicate paving. See docs/street-atlas for source dates, limits and 135 newly identified names.
+
+Passed 59 root tests plus 22 mock adapter checks, 51 nested, 104 release, 5 SaaS, the casino build and local Chromium signal checks. The demo witnessed five settlements and rejected a modified export. No physical sound, lane accuracy or end-to-end street certification is claimed.

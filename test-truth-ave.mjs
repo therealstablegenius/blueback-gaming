@@ -1600,3 +1600,34 @@ test('London keeps distinct approach streets when filtering duplicate OSM arteri
   assert.equal(filter.test(name), true, name);
  }
 });
+
+test('London local streets share geometry with telemetry and block generation, without double paving', async () => {
+ const {KCMOStreetAtlasEngine} = await floor('truth-ave-atlas.js');
+ const atlas = new KCMOStreetAtlasEngine({add(){}}, {low:true});
+ atlas.geo = C.makeGeodesic(CITYMOD.CITIES.ldn.anchor);
+ const emitted = [];
+ atlas.addStreetSegment = (streetName,x1,z1,x2,z2,width,arterial) => {
+  emitted.push(streetName);
+  atlas.roadSegments.push({streetName,x1,z1,x2,z2,width,arterial});
+ };
+ const crossing=atlas.latLonToMeters(51.5056415,-.1266372);
+ atlas.roadSegments.push({streetName:'WHITEHALL',x1:crossing.x+1,z1:crossing.z-30,x2:crossing.x+1,z2:crossing.z+30,width:14,arterial:true});
+ atlas._buildLondonStreets();
+ assert.equal(atlas.getPlayerLocationTelemetry(crossing.x,crossing.z).street,'WHITEHALL PLACE');
+ assert.equal(atlas.londonStreetCount,32);
+ for (const [lat,lon,name] of [[51.5085981,-.1262276,'DUNCANNON STREET'],[51.505154,-.1247072,'WHITEHALL COURT'],[51.5058521,-.1258807,'WHITEHALL PLACE']]) {
+  const {x,z}=atlas.latLonToMeters(lat,lon);
+  assert.equal(atlas.getPlayerLocationTelemetry(x,z).street,name);
+  assert.ok(atlas._onRoad(x-1,x+1,z-1,z+1));
+ }
+ assert.ok(!atlas._onRoad(9000,9000,9002,9002));
+ const elements = [{type:'node',id:1,lat:51.5085736,lon:-.1271796},{type:'node',id:2,lat:51.5085981,lon:-.1262276},
+  {type:'way',id:437201225,nodes:[1,2],tags:{name:'Duncannon Street',highway:'tertiary'}},
+  {type:'way',id:901,nodes:[1,2],tags:{name:'Local control',highway:'residential'}}];
+ const saved=globalThis.fetch;
+ try {
+  globalThis.fetch=async()=>({ok:true,json:async()=>({elements})});
+  await assert.rejects(atlas._streamLiveOpenStreetMapData(), /too few buildings/);
+  assert.deepEqual(emitted.slice(32), ['Local control']);
+ } finally { globalThis.fetch=saved; }
+});

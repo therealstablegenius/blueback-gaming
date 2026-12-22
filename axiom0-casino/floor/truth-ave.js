@@ -2361,7 +2361,7 @@ async function boot() {
   $('radio-links').value = (save.radioLinks || []).join('\n');
   if (live) atlas.loadBusinesses(LOW ? 90 : 240).then((n) => { if (n) { $('osm-credit').hidden = false; toast(`${n} real Kansas City businesses on the map (OpenStreetMap).`); } }).catch(() => {});
   state.phase = 'intro';
-  if (atlas.osmStatus === 'live') $('osm-credit').hidden = false;
+  if (atlas.osmStatus === 'live' || atlas.londonStreetCount) $('osm-credit').hidden = false;
   const src = atlas.kcMap
     ? 'US Census TIGER/Line 2025 · ' + atlas.kcMap.count + ' streets · ' + (atlas.osmStatus === 'live' ? 'OpenStreetMap buildings' : 'simulated buildings')
     : atlas.osmStatus === 'live' ? `live OpenStreetMap (${atlas.osmCount} buildings)` : 'offline KC block grid (OpenStreetMap unreachable)';

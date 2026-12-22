@@ -1,0 +1,262 @@
+street_key,source_id,source_name,space,kind,lat,lon,game_x,game_z
+ldn-blue_lion_pl,39348703,Blue Lion Place,Kansas City Werewolf in London,service,51.49867359,-0.0817108,3199.94,970.883
+ldn-blue_lion_pl,1231880454,Blue Lion Place,Kansas City Werewolf in London,service,51.49861155,-0.08232285,3157.445,977.785
+ldn-braidwood_st,50338653,Braidwood Street,Kansas City Werewolf in London,service,51.50436261,-0.08199195,3180.42,337.934
+ldn-bursar_st,30791192,Bursar Street,Kansas City Werewolf in London,service,51.50400947,-0.08210901,3172.292,377.223
+ldn-cab_rd,24377928,Cab Road,Kansas City Werewolf in London,service,51.5036661,-0.11241169,1068.399,415.426
+ldn-cab_rd,151846615,Cab Road,Kansas City Werewolf in London,service,51.50408337,-0.11436301,932.92,369.002
+ldn-cab_rd,184842977,Cab Road,Kansas City Werewolf in London,service,51.50345981,-0.1118182,1109.605,438.378
+ldn-cab_rd,307619436,Cab Road,Kansas City Werewolf in London,service,51.50392181,-0.11376018,974.775,386.977
+ldn-cab_rd,409026346,Cab Road,Kansas City Werewolf in London,service,51.50381255,-0.11324585,1010.484,399.132
+ldn-cab_rd,409026347,Cab Road,Kansas City Werewolf in London,service,51.50374153,-0.11287519,1036.219,407.034
+ldn-cab_rd,1038778580,Cab Road,Kansas City Werewolf in London,service,51.50329043,-0.11156439,1127.226,457.223
+ldn-cab_rd,1038778581,Cab Road,Kansas City Werewolf in London,service,51.5030063,-0.11119174,1153.1,488.834
+ldn-cab_rd,1566883112,Cab Road,Kansas City Werewolf in London,service,51.5035543,-0.1120392,1094.261,427.865
+ldn-canon_row,4259628,Canon Row,Kansas City Werewolf in London,service,51.50108992,-0.12548337,160.842,702.047
+ldn-canon_row,31130153,Canon Row,Kansas City Werewolf in London,service,51.50191215,-0.12544045,163.822,610.567
+ldn-carmarthen_pl,30791197,Carmarthen Place,Kansas City Werewolf in London,service,51.50145411,-0.08254921,3141.729,661.528
+ldn-coach_house_mews,35160735,Coach House Mews,Kansas City Werewolf in London,service,51.4986514,-0.0836168,3067.607,973.352
+ldn-counter_st,23000218,Counter Street,Kansas City Werewolf in London,service,51.50538249,-0.08412265,3032.486,224.464
+ldn-dunsterville_way,101694592,Dunsterville Way,Kansas City Werewolf in London,service,51.50018575,-0.08594693,2905.828,802.643
+ldn-elim_st,25961669,Elim Street,Kansas City Werewolf in London,service,51.49856001,-0.08580013,2916.02,983.519
+ldn-embankment_pl,140340864,Embankment Place,Kansas City Werewolf in London,service,51.50674083,-0.12314397,323.265,73.338
+ldn-embankment_pl,140340865,Embankment Place,Kansas City Werewolf in London,service,51.50707445,-0.1228881,341.03,36.22
+ldn-fyefoot_ln,190663418,Fyefoot Lane,Kansas City Werewolf in London,footway,51.51166325,-0.09625845,2189.907,-474.321
+ldn-grindal_st,25214355,Grindal Street,Kansas City Werewolf in London,service,51.50070836,-0.11284434,1038.36,744.498
+ldn-hamlet_way,101694689,Hamlet Way,Kansas City Werewolf in London,service,51.5011099,-0.08704508,2829.585,699.824
+ldn-hays_ln,23000217,Hay's Lane,Kansas City Werewolf in London,service,51.50569397,-0.08442207,3011.698,189.809
+ldn-hays_ln,23000219,Hay's Lane,Kansas City Werewolf in London,service,51.50539757,-0.08482455,2983.754,222.787
+ldn-heneage_ln,36918243,Heneage Lane,Kansas City Werewolf in London,footway,51.51434077,-0.07885728,3398.058,-772.216
+ldn-heneage_ln,36918244,Heneage Lane,Kansas City Werewolf in London,service,51.51415138,-0.07898423,3389.243,-751.145
+ldn-holmes_ter,23486791,Holmes Terrace,Kansas City Werewolf in London,service,51.5025569,-0.11092686,1171.49,538.833
+ldn-honey_ln,539989785,Honey Lane,Kansas City Werewolf in London,footway,51.5141116,-0.0930404,2413.334,-746.719
+ldn-inner_temple_ln,128461606,Inner Temple Lane,Kansas City Werewolf in London,footway,51.51342538,-0.11079248,1180.819,-670.372
+ldn-ivybridge_ln,68807975,Ivybridge Lane,Kansas City Werewolf in London,service,51.50915654,-0.12121089,457.477,-195.429
+ldn-kings_pl,4255698,King's Place,Kansas City Werewolf in London,service,51.4993667,-0.0963777,2181.628,893.768
+ldn-laundry_rd,1083731968,Laundry Road,Kansas City Werewolf in London,service,51.50249225,-0.12393325,268.466,546.027
+ldn-leadenhall_pl,4719875,Leadenhall Place,Kansas City Werewolf in London,service,51.51258468,-0.08271575,3130.167,-576.837
+ldn-lewisham_st,4259364,Lewisham Street,Kansas City Werewolf in London,footway,51.50066734,-0.12983353,-141.186,749.062
+ldn-lower_rd,287072658,Lower Road,Kansas City Werewolf in London,service,51.50278222,-0.11066936,1189.368,513.765
+ldn-lower_rd,621237652,Lower Road,Kansas City Werewolf in London,service,51.50263628,-0.11091099,1172.592,530.002
+ldn-lower_robert_st,100619426,Lower Robert Street,Kansas City Werewolf in London,service,51.50871625,-0.12267667,355.709,-146.443
+ldn-lower_robert_st,100619431,Lower Robert Street,Kansas City Werewolf in London,service,51.50881765,-0.12296739,335.525,-157.725
+ldn-maltings_pl,38281576,Maltings Place,Kansas City Werewolf in London,service,51.50089353,-0.07871993,3407.593,723.897
+ldn-maltings_pl,1535889340,Maltings Place,Kansas City Werewolf in London,service,51.50091575,-0.07897925,3389.589,721.425
+ldn-montreal_pl,25712484,Montreal Place,Kansas City Werewolf in London,service,51.51208887,-0.11784438,691.212,-521.674
+ldn-oxford_drive,969135068,Oxford Drive,Kansas City Werewolf in London,service,51.5040771,-0.0829912,3111.042,369.699
+ldn-porlock_way,101694693,Porlock Way,Kansas City Werewolf in London,service,51.50025854,-0.08638912,2875.127,794.545
+ldn-princes_mews,118705210,Prince's Mews,Kansas City Werewolf in London,service,51.50077852,-0.12852042,-50.018,736.692
+ldn-rangoon_st,116420244,Rangoon Street,Kansas City Werewolf in London,service,51.51219333,-0.0769554,3530.104,-533.296
+ldn-richmond_ter,230500147,Richmond Terrace,Kansas City Werewolf in London,service,51.50315371,-0.12590044,131.885,472.434
+ldn-risborough_st,4255182,Risborough Street,Kansas City Werewolf in London,service,51.50325946,-0.10001177,1929.316,460.668
+ldn-robinson_rd,94831184,Robinson Road,Kansas City Werewolf in London,service,51.50682927,-0.10399857,1652.516,63.498
+ldn-robinson_rd,94831185,Robinson Road,Kansas City Werewolf in London,service,51.50652685,-0.1038035,1666.059,97.145
+ldn-royal_exchange_ave,4231083,Royal Exchange Avenue,Kansas City Werewolf in London,footway,51.51384342,-0.08629159,2881.898,-716.882
+ldn-sermon_ln,4256526,Sermon Lane,Kansas City Werewolf in London,footway,51.51258588,-0.09831666,2047.007,-576.97
+ldn-ship_and_mermaid_row,35426032,Ship and Mermaid Row,Kansas City Werewolf in London,service,51.50172658,-0.08519976,2957.704,631.213
+ldn-st_brides_ave,4253272,St. Bride's Avenue,Kansas City Werewolf in London,footway,51.51398154,-0.10564345,1538.313,-732.249
+ldn-st_brides_ave,4253274,St. Bride's Avenue,Kansas City Werewolf in London,footway,51.5140498,-0.10572663,1532.538,-739.843
+ldn-st_brides_ave,1526056251,St. Bride's Avenue,Kansas City Werewolf in London,footway,51.5137776,-0.1059853,1514.579,-709.559
+ldn-stainer_st,563654022,Stainer Street,Kansas City Werewolf in London,footway,51.50455694,-0.0853752,2945.523,316.313
+ldn-stew_ln,3978953,Stew Lane,Kansas City Werewolf in London,footway,51.5106127,-0.0959118,2213.974,-357.438
+ldn-stonecutters_ln,1239184610,Stonecutters Lane,Kansas City Werewolf in London,footway,51.50668858,-0.09210763,2478.095,79.151
+ldn-trio_pl,24396779,Trio Place,Kansas City Werewolf in London,service,51.49929366,-0.09513179,2268.13,901.895
+ldn-vine_ln,32738926,Vine Lane,Kansas City Werewolf in London,service,51.50383444,-0.08037749,3292.51,396.697
+ldn-water_st,576992785,Water Street,Kansas City Werewolf in London,service,51.51167689,-0.1134977,992.998,-475.838
+ldn-weavers_ln,24379458,Weavers Lane,Kansas City Werewolf in London,service,51.50394071,-0.0793921,3360.925,384.874
+kc-baltimore_ave,1106087330965,Baltimore Ave,Date Night on the Paseo / pnl,route overlap,39.05203286,-94.58707329,-546.143,1645.325
+kc-broadway_blvd,1108312029713,Broadway Blvd,She Devil / car,route overlap,39.05585447,-94.59081709,-871.456,1299.209
+kc-broadway_blvd,1106087324189,Broadway St,She Devil / car,route overlap,39.05585447,-94.59081709,-871.456,1299.209
+kc-broadway_blvd,110381515115,Broadway St,Date Night on the Paseo / pnl,route overlap,39.04140539,-94.59157735,-662.872,2000.241
+kc-brookwood_ave,110381519232,Brookwood Ave,Date Night on the Paseo / paseo,route overlap,39.03254431,-94.56458046,36.789,2296.165
+kc-brush_creek_blvd,1106087404135,Brush Creek Blvd,Date Night on the Paseo / plaza,route overlap,39.04209212,-94.5863759,-528.069,1977.306
+kc-central_st,110381510836,Central St,Date Night on the Paseo / plaza,route overlap,39.04163149,-94.5905085,-635.171,1992.689
+kc-cherry_st,110381506507,Cherry St,She Devil / car,route overlap,39.09114289,-94.57666931,-443.614,-75.699
+kc-citadel_dr,110381511061,Citadel Dr,Date Night on the Paseo / paseo,route overlap,39.01338433,-94.56458413,36.694,2936.032
+kc-e_11th_st,110381487362,E 11 St,Date Night on the Paseo / paseo,route overlap,39.10055002,-94.56574694,6.558,25.046
+kc-e_11th_st,1106087326800,E 11th St,Date Night on the Paseo / paseo,route overlap,39.10055002,-94.56574694,6.558,25.046
+kc-e_12th_st,1106087445597,E 12 St,Date Night on the Paseo / paseo,route overlap,39.09934445,-94.56605652,-1.465,65.308
+kc-e_12th_st,1106087320078,E 12th St,Date Night on the Paseo / paseo,route overlap,39.09934445,-94.56605652,-1.465,65.308
+kc-e_13th_st,110381487599,E 13 St,Date Night on the Paseo / paseo,route overlap,39.09800272,-94.56602323,-0.602,110.116
+kc-e_13th_st,110381497019,E 13th St,Date Night on the Paseo / paseo,route overlap,39.09800272,-94.56602323,-0.602,110.116
+kc-e_14th_st,110381487711,E 14 St,Date Night on the Paseo / paseo,route overlap,39.09663984,-94.56602182,-0.565,155.631
+kc-e_14th_st,1103690212053,E 14 St,Date Night on the Paseo / pnl,route overlap,39.09721084,-94.5829272,-438.691,136.562
+kc-e_14th_st,110381497083,E 14th St,Date Night on the Paseo / paseo,route overlap,39.09663984,-94.56602182,-0.565,155.631
+kc-e_14th_st,1103690206582,E 14th St,Date Night on the Paseo / pnl,route overlap,39.09721084,-94.5829272,-438.691,136.562
+kc-e_17th_st,110381488017,E 17 St,Date Night on the Paseo / paseo,route overlap,39.09289447,-94.56601978,-0.513,280.711
+kc-e_17th_st,110381497263,E 17th St,Date Night on the Paseo / paseo,route overlap,39.09289447,-94.56601978,-0.513,280.711
+kc-e_18th_st,110381488106,E 18 St,Date Night on the Paseo / paseo,route overlap,39.09125404,-94.56605336,-1.383,335.495
+kc-e_18th_st,1106087320090,E 18th St,Date Night on the Paseo / paseo,route overlap,39.09125404,-94.56605336,-1.383,335.495
+kc-e_22nd_st,1105285708917,E 22nd St,Date Night on the Paseo / paseo,route overlap,39.0860042,-94.56604825,-1.25,510.819
+kc-e_24th_ter,110381497572,E 24th Ter,Date Night on the Paseo / paseo,route overlap,39.08230562,-94.56589532,2.713,634.336
+kc-e_25th_st,1108297134431,E 25th St,Date Night on the Paseo / paseo,route overlap,39.08116202,-94.56575299,6.402,672.528
+kc-e_27th_ter,110381489091,E 27 Ter,Date Night on the Paseo / paseo,route overlap,39.07682383,-94.56602676,-0.694,817.406
+kc-e_27th_ter,110381497722,E 27th Ter,Date Night on the Paseo / paseo,route overlap,39.07682383,-94.56602676,-0.694,817.406
+kc-e_28th_st,110381489189,E 28 St,Date Night on the Paseo / paseo,route overlap,39.07593114,-94.56588595,2.956,847.219
+kc-e_28th_st,110381497761,E 28th St,Date Night on the Paseo / paseo,route overlap,39.07593114,-94.56588595,2.956,847.219
+kc-e_28th_st,110381497785,E 28th St S,Date Night on the Paseo / paseo,route overlap,39.07593114,-94.56588595,2.956,847.219
+kc-e_31st_st,1106087452510,E 31 St,Date Night on the Paseo / paseo,route overlap,39.07031271,-94.5658093,4.942,1034.851
+kc-e_31st_st,1106087323999,E 31st St S,Date Night on the Paseo / paseo,route overlap,39.07031271,-94.5658093,4.942,1034.851
+kc-e_33rd_st,1106087451051,E 33 St,Date Night on the Paseo / paseo,route overlap,39.06667011,-94.56552387,12.34,1156.5
+kc-e_33rd_st,1106087324013,E 33rd St,Date Night on the Paseo / paseo,route overlap,39.06667011,-94.56552387,12.34,1156.5
+kc-e_35th_st,1106092829882,E 35 St,Date Night on the Paseo / paseo,route overlap,39.06305077,-94.56566683,8.635,1277.371
+kc-e_35th_st,1106087328365,E 35th St,Date Night on the Paseo / paseo,route overlap,39.06305077,-94.56566683,8.635,1277.371
+kc-e_37th_st,1106092830035,E 37 St,Date Night on the Paseo / paseo,route overlap,39.05943677,-94.56535306,16.766,1398.064
+kc-e_37th_st,1106087322695,E 37th St,Date Night on the Paseo / paseo,route overlap,39.05943677,-94.56535306,16.766,1398.064
+kc-e_38th_st,110381490074,E 38 St,Date Night on the Paseo / paseo,route overlap,39.05700166,-94.56515532,21.891,1479.387
+kc-e_38th_st,110381498277,E 38th St,Date Night on the Paseo / paseo,route overlap,39.05700166,-94.56515532,21.891,1479.387
+kc-e_40th_st,110381490259,E 40 St,Date Night on the Paseo / paseo,route overlap,39.05404229,-94.56513311,22.467,1578.218
+kc-e_40th_st,110381498381,E 40th St,Date Night on the Paseo / paseo,route overlap,39.05404229,-94.56513311,22.467,1578.218
+kc-e_42nd_st,1106087445618,E 42 St,Date Night on the Paseo / paseo,route overlap,39.05045017,-94.56503275,25.068,1698.181
+kc-e_42nd_st,1106087325805,E 42nd St,Date Night on the Paseo / paseo,route overlap,39.05045017,-94.56503275,25.068,1698.181
+kc-e_44th_st,110381490576,E 44 St,Date Night on the Paseo / paseo,route overlap,39.04682963,-94.56493442,27.616,1819.093
+kc-e_44th_st,110381498591,E 44th St,Date Night on the Paseo / paseo,route overlap,39.04682963,-94.56493442,27.616,1819.093
+kc-e_45th_st,1106092826403,E 45 St,Date Night on the Paseo / paseo,route overlap,39.04500892,-94.56496452,26.836,1879.897
+kc-e_45th_st,1106087323597,E 45th St,Date Night on the Paseo / paseo,route overlap,39.04500892,-94.56496452,26.836,1879.897
+kc-e_49th_ter,110381490937,E 49 Ter,Date Night on the Paseo / plaza,route overlap,39.0371868,-94.57172269,-148.311,2141.124
+kc-e_49th_st,1108310724200,E 49th St,Date Night on the Paseo / plaza,route overlap,39.03793951,-94.57163231,-145.969,2115.987
+kc-e_49th_ter,110381498824,E 49th Ter,Date Night on the Paseo / plaza,route overlap,39.0371868,-94.57172269,-148.311,2141.124
+kc-e_50th_st,1106087450657,E 50 St,Date Night on the Paseo / paseo,route overlap,39.03596138,-94.5647089,33.461,2182.049
+kc-e_50th_ter,110381491041,E 50 Ter,Date Night on the Paseo / paseo,route overlap,39.03505631,-94.56481528,30.704,2212.274
+kc-e_50th_st,1106087323618,E 50th St,Date Night on the Paseo / paseo,route overlap,39.03596138,-94.5647089,33.461,2182.049
+kc-e_50th_ter,110381498873,E 50th Ter,Date Night on the Paseo / paseo,route overlap,39.03505631,-94.56481528,30.704,2212.274
+kc-e_51st_st,1106087450654,E 51 St,Date Night on the Paseo / paseo,route overlap,39.03417367,-94.56487309,29.205,2241.751
+kc-e_51st_st,1106087450654,E 51 St,Date Night on the Paseo / plaza,route overlap,39.03442475,-94.57224183,-161.765,2233.366
+kc-e_51st_st,1106087318752,E 51st St,Date Night on the Paseo / paseo,route overlap,39.03417367,-94.56487309,29.205,2241.751
+kc-e_51st_st,1106087318752,E 51st St,Date Night on the Paseo / plaza,route overlap,39.03442475,-94.57224183,-161.765,2233.366
+kc-e_52nd_st,110381491183,E 52 St,Date Night on the Paseo / paseo,route overlap,39.0323298,-94.56460464,36.163,2303.329
+kc-e_52nd_st,110381498944,E 52nd St,Date Night on the Paseo / paseo,route overlap,39.0323298,-94.56460464,36.163,2303.329
+kc-e_53rd_st,110381491269,E 53 St,Date Night on the Paseo / paseo,route overlap,39.03050233,-94.56432649,43.371,2364.359
+kc-e_53rd_st,110381498990,E 53rd St,Date Night on the Paseo / paseo,route overlap,39.03050233,-94.56432649,43.371,2364.359
+kc-e_54th_st,110381491339,E 54 St,Date Night on the Paseo / paseo,route overlap,39.02864971,-94.56398831,52.136,2426.229
+kc-e_54th_st,110381491339,E 54 St,Date Night on the Paseo / plaza,route overlap,39.02893441,-94.57207492,-157.44,2416.721
+kc-e_54th_st,110381499029,E 54th St,Date Night on the Paseo / paseo,route overlap,39.02864971,-94.56398831,52.136,2426.229
+kc-e_54th_st,110381499029,E 54th St,Date Night on the Paseo / plaza,route overlap,39.02893441,-94.57207492,-157.44,2416.721
+kc-e_55th_st,110381491410,E 55 St,Date Night on the Paseo / paseo,route overlap,39.02684883,-94.56417721,47.24,2486.371
+kc-e_55th_st,110381499068,E 55th St,Date Night on the Paseo / paseo,route overlap,39.02684883,-94.56417721,47.24,2486.371
+kc-e_56th_st,110381491451,E 56 St,Date Night on the Paseo / paseo,route overlap,39.02501293,-94.56379012,57.272,2547.683
+kc-e_56th_st,110381499092,E 56th St,Date Night on the Paseo / paseo,route overlap,39.02501293,-94.56379012,57.272,2547.683
+kc-e_57th_st,110381491508,E 57 St,Date Night on the Paseo / paseo,route overlap,39.0232054,-94.56366901,60.411,2608.047
+kc-e_57th_st,110381499123,E 57th St,Date Night on the Paseo / paseo,route overlap,39.0232054,-94.56366901,60.411,2608.047
+kc-e_58th_st,110381491583,E 58 St,Date Night on the Paseo / paseo,route overlap,39.02139551,-94.56347297,65.491,2668.49
+kc-e_58th_st,110381491583,E 58 St,Date Night on the Paseo / plaza,route overlap,39.02168944,-94.57182068,-150.851,2658.674
+kc-e_58th_st,110381499154,E 58th St,Date Night on the Paseo / paseo,route overlap,39.02139551,-94.56347297,65.491,2668.49
+kc-e_58th_st,110381499154,E 58th St,Date Night on the Paseo / plaza,route overlap,39.02168944,-94.57182068,-150.851,2658.674
+kc-e_59th_st,1106087438743,E 59 St,Date Night on the Paseo / plaza,route overlap,39.01987043,-94.57169241,-147.527,2719.422
+kc-e_59th_ter,110381491681,E 59 Ter,Date Night on the Paseo / paseo,route overlap,39.01871445,-94.56352518,64.138,2758.027
+kc-e_59th_ter,110381491683,E 59 Ter,Date Night on the Paseo / plaza,route overlap,39.01903371,-94.57163321,-145.992,2747.365
+kc-e_59th_st,1106087325812,E 59th St,Date Night on the Paseo / plaza,route overlap,39.01987043,-94.57169241,-147.527,2719.422
+kc-e_59th_ter,110381499203,E 59th Ter,Date Night on the Paseo / paseo,route overlap,39.01871445,-94.56352518,64.138,2758.027
+kc-e_59th_ter,110381499205,E 59th Ter,Date Night on the Paseo / plaza,route overlap,39.01903371,-94.57163321,-145.992,2747.365
+kc-e_60th_st,110381491724,E 60 St,Date Night on the Paseo / plaza,route overlap,39.0181918,-94.57145336,-141.331,2775.481
+kc-e_60th_st,110381491731,E 60 St,Date Night on the Paseo / paseo,route overlap,39.01796259,-94.56340931,67.141,2783.136
+kc-e_60th_ter,11012815110522,E 60 Ter,Date Night on the Paseo / paseo,route overlap,39.01720609,-94.56317321,73.26,2808.4
+kc-e_60th_st,110381499222,E 60th St,Date Night on the Paseo / plaza,route overlap,39.0181918,-94.57145336,-141.331,2775.481
+kc-e_60th_st,110381499228,E 60th St,Date Night on the Paseo / paseo,route overlap,39.01796259,-94.56340931,67.141,2783.136
+kc-e_60th_ter,1108310724373,E 60th Ter,Date Night on the Paseo / paseo,route overlap,39.01720609,-94.56317321,73.26,2808.4
+kc-e_61st_st,110381491811,E 61 St,Date Night on the Paseo / plaza,route overlap,39.01651943,-94.57156937,-144.338,2831.332
+kc-e_61st_st,110381491815,E 61 St,Date Night on the Paseo / paseo,route overlap,39.01596987,-94.56270949,85.278,2849.685
+kc-e_61st_ter,110381491844,E 61 Ter,Date Night on the Paseo / paseo,route overlap,39.01512119,-94.5627807,83.433,2878.028
+kc-e_61st_st,110381499256,E 61st St,Date Night on the Paseo / plaza,route overlap,39.01651943,-94.57156937,-144.338,2831.332
+kc-e_61st_st,110381499264,E 61st St,Date Night on the Paseo / paseo,route overlap,39.01596987,-94.56270949,85.278,2849.685
+kc-e_61st_ter,110381499276,E 61st Ter,Date Night on the Paseo / paseo,route overlap,39.01512119,-94.5627807,83.433,2878.028
+kc-e_62nd_st,110381491884,E 62 St,Date Night on the Paseo / plaza,route overlap,39.01483574,-94.57119052,-134.519,2887.561
+kc-e_62nd_ter,110381491918,E 62 Ter,Date Night on the Paseo / plaza,route overlap,39.01405764,-94.57109544,-132.055,2913.546
+kc-e_62nd_st,110381499290,E 62nd St,Date Night on the Paseo / plaza,route overlap,39.01483574,-94.57119052,-134.519,2887.561
+kc-e_62nd_ter,110381499307,E 62nd Ter,Date Night on the Paseo / plaza,route overlap,39.01405764,-94.57109544,-132.055,2913.546
+kc-e_63rd_st,110381491949,E 63 St,Date Night on the Paseo / plaza,route overlap,39.01309161,-94.57052174,-117.187,2945.807
+kc-e_63rd_st,1104470070337,E 63rd St,Date Night on the Paseo / plaza,route overlap,39.01309161,-94.57052174,-117.187,2945.807
+kc-emanuel_cleaver_ii_blvd,1104474629192,Emanuel Cleaver II Blvd,Date Night on the Paseo / paseo,route overlap,39.0425966,-94.56496468,26.832,1960.459
+kc-flora_ave,110381503652,Flora Ave,Date Night on the Paseo / paseo,route overlap,39.06814074,-94.56559881,10.397,1107.386
+kc-forest_ave,110381507047,Forest Ave,She Devil / car,route overlap,39.09101478,-94.56897749,-211.006,-70.708
+kc-genessee_st,110381516200,Genessee St,She Devil / bike,route overlap,39.09741565,-94.6048338,-373.176,-1718.834
+kc-grove_st,110381503876,Grove St,She Devil / car,route overlap,39.09022478,-94.56558568,-108.434,-39.927
+kc-hickory_st,110381512307,Hickory St,She Devil / bike,route overlap,39.09839502,-94.60156241,-274.195,-1756.992
+kc-highland_ave,110381516503,Highland Ave,She Devil / car,route overlap,39.08922304,-94.56223743,-7.18,-0.898
+kc-locust_st,110381508058,Locust St,She Devil / car,route overlap,39.09102271,-94.57783031,-478.724,-71.016
+kc-lydia_ave,110381504283,Lydia Ave,She Devil / car,route overlap,39.09038411,-94.56638684,-132.662,-46.135
+kc-mcgee_st,110381508310,Mc Gee St,Date Night on the Paseo / plaza,route overlap,39.04079148,-94.58371485,-459.105,2020.743
+kc-memorial_dr,110381517058,Memorial Dr,Date Night on the Paseo / pnl,route overlap,39.07731535,-94.58565192,-509.306,800.991
+kc-nichols_rd,110381513204,Nichols Rd,Date Night on the Paseo / plaza,route overlap,39.04133403,-94.59111538,-650.899,2002.624
+kc-nichols_rd,110381513204,Nichols Rd,Date Night on the Paseo / pnl,route overlap,39.04128177,-94.59145797,-659.778,2004.369
+kc-oak_st,110381496631,Oak St,Date Night on the Paseo / plaza,route overlap,39.04061426,-94.58237175,-424.296,2026.661
+kc-the_paseo,1108310723748,Paseo Blvd,She Devil / car,route overlap,39.08999463,-94.56450795,-75.843,-30.96
+kc-the_paseo,1108310723745,Paseo Blvd,Date Night on the Paseo / paseo,route overlap,39.01294916,-94.56999624,-103.568,2950.565
+kc-penn_valley_dr,110381524114,Penn Valley Dr,She Devil / bike,route overlap,39.07784092,-94.59172586,23.423,-956.163
+kc-rockhill_rd,110381517807,Rockhill Rd,Date Night on the Paseo / plaza,route overlap,39.03993236,-94.57843741,-322.332,2049.434
+kc-rockhill_rd,110381517811,Rockhill Rd,Date Night on the Paseo / plaza,route overlap,39.03997856,-94.57855641,-325.416,2047.891
+kc-rockhurst_rd,1106087328423,Rockhurst Rd,Date Night on the Paseo / plaza,route overlap,39.03279682,-94.57213101,-158.894,2287.732
+kc-swope_pkwy,110381505548,Swope Pkwy,Date Night on the Paseo / paseo,route overlap,39.04123161,-94.56497921,26.455,2006.044
+kc-the_paseo,1108310724345,The Paseo,She Devil / car,route overlap,39.08999463,-94.56450795,-75.843,-30.96
+kc-tracy_ave,110381505639,Tracy Ave,She Devil / car,route overlap,39.09088159,-94.5676486,-170.819,-65.518
+kc-troost_ave,110381509740,Troost Ave,Date Night on the Paseo / plaza,route overlap,39.0399701,-94.57304415,-182.559,2048.173
+kc-troost_ave,110381509740,Troost Ave,She Devil / car,route overlap,39.09118278,-94.57028192,-250.453,-77.253
+kc-troost_lake_dr,110381524451,Troost Lake Dr,Date Night on the Paseo / paseo,route overlap,39.07456211,-94.56574584,6.587,892.939
+kc-valentine_rd,110381521265,Valentine Rd,She Devil / bike,route overlap,39.06130176,-94.59168805,24.567,-311.765
+kc-vine_st,110381501601,Vine St,She Devil / car,route overlap,39.08965727,-94.56343508,-43.398,-17.816
+kc-volker_blvd,110381509936,Volker Blvd,Date Night on the Paseo / plaza,route overlap,39.0382473,-94.57171323,-148.066,2105.708
+kc-volker_blvd,110381509937,Volker Blvd,Date Night on the Paseo / plaza,route overlap,39.038323,-94.57178964,-150.046,2103.18
+kc-w_14th_st,110381487764,W 14 St,She Devil / truck,route overlap,39.09816192,-94.60578594,12.52,-45.271
+kc-w_16th_st,110381487964,W 16 St,She Devil / bike,route overlap,39.09558291,-94.59543552,-88.818,-1647.427
+kc-w_16th_st,110381497226,W 16th St,She Devil / bike,route overlap,39.09558291,-94.59543552,-88.818,-1647.427
+kc-w_17th_st,1106087451055,W 17 St,She Devil / bike,route overlap,39.09303488,-94.5936954,-36.168,-1548.15
+kc-w_17th_st,110381488069,W 17 St,Date Night on the Paseo / pnl,route overlap,39.09346018,-94.58424417,-472.822,261.819
+kc-w_17th_st,1106087323976,W 17th St,She Devil / bike,route overlap,39.09303488,-94.5936954,-36.168,-1548.15
+kc-w_17th_st,110381497293,W 17th St,Date Night on the Paseo / pnl,route overlap,39.09346018,-94.58424417,-472.822,261.819
+kc-w_18th_st,110381488147,W 18 St,Date Night on the Paseo / pnl,route overlap,39.09180812,-94.58436651,-475.993,316.991
+kc-w_18th_st,110381488144,W 18 St,She Devil / bike,route overlap,39.09118628,-94.59287394,-11.314,-1476.125
+kc-w_18th_st,110381497346,W 18th St,She Devil / bike,route overlap,39.09118628,-94.59287394,-11.314,-1476.125
+kc-w_18th_st,110381497348,W 18th St,Date Night on the Paseo / pnl,route overlap,39.09180812,-94.58436651,-475.993,316.991
+kc-w_20th_st,110381488612,W 20 St,Date Night on the Paseo / pnl,route overlap,39.0891244,-94.58463475,-482.945,406.616
+kc-w_20th_st,110381488611,W 20 St,She Devil / bike,route overlap,39.08936381,-94.59222312,8.377,-1405.118
+kc-w_20th_st,110381497433,W 20th St,She Devil / bike,route overlap,39.08936381,-94.59222312,8.377,-1405.118
+kc-w_20th_st,110381497434,W 20th St,Date Night on the Paseo / pnl,route overlap,39.0891244,-94.58463475,-482.945,406.616
+kc-w_25th_st,110381488991,W 25 St,She Devil / bike,route overlap,39.0822021,-94.59170915,23.928,-1126.084
+kc-w_25th_st,110381497646,W 25th St,She Devil / bike,route overlap,39.0822021,-94.59170915,23.928,-1126.084
+kc-w_26th_st,110381489061,W 26 St,She Devil / bike,route overlap,39.08032617,-94.59187172,19.009,-1052.994
+kc-w_26th_st,1106087322673,W 26th St,She Devil / bike,route overlap,39.08032617,-94.59187172,19.009,-1052.994
+kc-w_29th_st,1105299654292,W 29th St,Date Night on the Paseo / pnl,route overlap,39.07392515,-94.58579512,-513.018,914.211
+kc-w_31st_ter,110381489533,W 31 Ter,She Devil / car,route overlap,39.06983328,-94.58619372,-731.641,754.566
+kc-w_31st_ter,110381497971,W 31st Ter,She Devil / car,route overlap,39.06983328,-94.58619372,-731.641,754.566
+kc-w_34th_st,110381489749,W 34 St,Date Night on the Paseo / pnl,route overlap,39.06555979,-94.58639125,-528.467,1193.58
+kc-w_34th_st,110381489749,W 34 St,She Devil / car,route overlap,39.0655681,-94.58667064,-746.064,920.746
+kc-w_34th_st,110381489751,W 34 St,She Devil / bike,route overlap,39.06667509,-94.59139287,33.498,-521.12
+kc-w_34th_ter,110381489762,W 34 Ter,She Devil / bike,route overlap,39.06532782,-94.59149938,30.275,-468.628
+kc-w_34th_st,110381498091,W 34th St,She Devil / bike,route overlap,39.06667509,-94.59139287,33.498,-521.12
+kc-w_34th_st,110381498089,W 34th St,Date Night on the Paseo / pnl,route overlap,39.06555979,-94.58639125,-528.467,1193.58
+kc-w_34th_st,110381498089,W 34th St,She Devil / car,route overlap,39.0655681,-94.58667064,-746.064,920.746
+kc-w_34th_ter,110381498096,W 34th Ter,She Devil / bike,route overlap,39.06532782,-94.59149938,30.275,-468.628
+kc-w_36th_st,110381489936,W 36 St,Date Night on the Paseo / pnl,route overlap,39.06200999,-94.58658461,-533.478,1312.129
+kc-w_36th_st,110381489936,W 36 St,She Devil / car,route overlap,39.06204316,-94.58748345,-770.644,1058.085
+kc-w_36th_st,110381498199,W 36th St,Date Night on the Paseo / pnl,route overlap,39.06200999,-94.58658461,-533.478,1312.129
+kc-w_36th_st,110381498199,W 36th St,She Devil / car,route overlap,39.06204316,-94.58748345,-770.644,1058.085
+kc-w_37th_st,110381490046,W 37 St,Date Night on the Paseo / pnl,route overlap,39.06020871,-94.58663772,-534.855,1372.285
+kc-w_37th_st,110381490046,W 37 St,She Devil / car,route overlap,39.06026464,-94.58810759,-789.518,1127.38
+kc-w_37th_st,110381498255,W 37th St,Date Night on the Paseo / pnl,route overlap,39.06020871,-94.58663772,-534.855,1372.285
+kc-w_37th_st,110381498255,W 37th St,She Devil / car,route overlap,39.06026464,-94.58810759,-789.518,1127.38
+kc-w_38th_st,110381490131,W 38 St,She Devil / bike,route overlap,39.05799373,-94.59200395,15.009,-182.877
+kc-w_38th_st,110381490132,W 38 St,She Devil / car,route overlap,39.05850278,-94.58910685,-819.737,1196.025
+kc-w_38th_st,110381498308,W 38th St,She Devil / bike,route overlap,39.05799373,-94.59200395,15.009,-182.877
+kc-w_38th_st,110381498309,W 38th St,She Devil / car,route overlap,39.05850278,-94.58910685,-819.737,1196.025
+kc-w_39th_st,1106087449255,W 39 St,She Devil / car,route overlap,39.05672428,-94.59025264,-854.387,1265.319
+kc-w_39th_ter,110381490201,W 39 Ter,She Devil / car,route overlap,39.05583738,-94.59079826,-870.887,1299.874
+kc-w_39th_st,1106087318709,W 39th St,She Devil / car,route overlap,39.05672428,-94.59025264,-854.387,1265.319
+kc-w_39th_ter,110381498363,W 39th Ter,She Devil / car,route overlap,39.05583738,-94.59079826,-870.887,1299.874
+kc-w_40th_way,110381490349,W 40 Way,Date Night on the Paseo / pnl,route overlap,39.05303176,-94.58698322,-543.809,1611.966
+kc-w_40th_way,110381498433,W 40th Way,Date Night on the Paseo / pnl,route overlap,39.05303176,-94.58698322,-543.809,1611.966
+kc-w_41st_st,110381490423,W 41 St,Date Night on the Paseo / pnl,route overlap,39.05188467,-94.58710694,-547.015,1650.274
+kc-w_41st_st,1108310723730,W 41st St,Date Night on the Paseo / pnl,route overlap,39.05188467,-94.58710694,-547.015,1650.274
+kc-w_44th_st,110381490618,W 44 St,Date Night on the Paseo / pnl,route overlap,39.04803335,-94.58717448,-548.766,1778.893
+kc-w_44th_st,110381498611,W 44th St,Date Night on the Paseo / pnl,route overlap,39.04803335,-94.58717448,-548.766,1778.893
+kc-w_9th_st,110381486940,W 9 St,She Devil / truck,route overlap,39.10430819,-94.6027438,104.507,-284.742
+kc-w_9th_st,110381495992,W 9th St,She Devil / truck,route overlap,39.10430819,-94.6027438,104.507,-284.742
+kc-w_armour_blvd,110381506051,W Armour Blvd,Date Night on the Paseo / pnl,route overlap,39.06381729,-94.58650774,-531.486,1251.773
+kc-w_linwood_blvd,110381512800,W Linwood Blvd,Date Night on the Paseo / pnl,route overlap,39.06816963,-94.58614278,-522.028,1106.422
+kc-w_linwood_blvd,110381512800,W Linwood Blvd,She Devil / car,route overlap,39.06813043,-94.58631613,-735.343,820.913
+kc-w_pershing_rd,110381517488,W Pershing Rd,Date Night on the Paseo / pnl,route overlap,39.08382306,-94.58497109,-491.662,583.66
+kc-w_pershing_rd,110381517488,W Pershing Rd,She Devil / car,route overlap,39.08371747,-94.5853827,-707.115,213.61
+kc-washington_st,110381523133,Washington St,She Devil / car,route overlap,39.05482884,-94.59154944,-893.603,1339.169
+kc-westport_rd,1106087449246,Westport Rd,Date Night on the Paseo / pnl,route overlap,39.05504056,-94.58684166,-540.14,1544.88
+kc-wyandotte_st,110381521479,Wyandotte St,Date Night on the Paseo / plaza,route overlap,39.04210689,-94.58918683,-600.918,1976.813
+kc-wyandotte_st,110381521479,Wyandotte St,Date Night on the Paseo / pnl,route overlap,39.04179733,-94.58910116,-598.698,1987.151
+kc-wyoming_st,110381514639,Wyoming St,She Devil / bike,route overlap,39.09775935,-94.60363053,-336.769,-1732.225
