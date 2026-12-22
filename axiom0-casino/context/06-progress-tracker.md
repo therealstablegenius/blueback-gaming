@@ -506,6 +506,13 @@ Passed 59 root tests, 22 mock adapter checks, 51 nested tests, 106 release tests
   - These are shared layouts, not surveyed interiors.
 - Not yet: the dock-fishing kit, and inside views for buildings in the other games.
 
+## 2026-12-22 — Howard can see you in the mall (opt-in camera)
+- The Howard Mall's "Let him see you" button (key C). He notices you arrive, leave, wave, lean, duck, put your hands up, come close and look away, answers in scripted lines, turns his head to you, and copies the wave, duck, lean and hands. While you look away the mall treats you as not looking: signs, crowd and Howard may change.
+- bb-sight-core.js: rules and lines, no drawing (test-sight.mjs). bb-sight.js: camera and stop rules. bb-sight-worker.js: body tracking off the main thread. Any game can use them.
+- Off by default; video only; self-view and red stop button stay up; stops when the tab is hidden. Nothing is sent or saved. A four-fact note is kept on the device only if the player ticks the box.
+- The mall page and the worker have their own policy: connect-src 'self'. @mediapipe/tasks-vision is pinned to 0.10.21 because later versions send usage logs to Google; the build refuses one that does.
+- Browser check: deploy/test-sight-visual.mjs with a clip standing in for the camera.
+
 ## 2026-12-22 — Fishing dock and the opt-in camera
 - Fishing (bb-fishing.js), from the Monolith dock-fishing kit. Kansas City 3D's Fish button opens the dock.
   - Three poles; charge, cast, bite, hook and fight with a tension meter; the line snaps under sustained over-tension.

@@ -3,6 +3,8 @@ import { THREE, walker, board, fit, boxes, LOW, STILL } from './walk-kit.js';
 import * as M from './howard-mall-core.js';
 import { HowardShift, inView } from './howard-shift.js';
 import { Crowd } from './kc-people.js';
+import { Eyes, canSee } from './bb-sight.js';
+import { Sight, HowardSees, tidy } from './bb-sight-core.js';
 import { buildHoward, animateHuman } from './truth-ave-humans.js';
 
 const $ = (id) => document.getElementById(id), visit = new M.Visit(), g = { on: false, level: 0, turnedAt: Date.now(), page: 14, near: null, dark: 0, lastDir: -1, frozen: new Map(), t: 0 };
@@ -31,6 +33,31 @@ const roof = new THREE.Mesh(new THREE.PlaneGeometry(17, len + 10), std(0xb3a48c,
 const doorway = new THREE.Group(); { const glow = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 3), new THREE.MeshBasicMaterial({ color: 0xf4fbff, fog: false })); glow.position.y = 1.5; doorway.add(glow, boxes([[0, 1.5, 0.03, 0.08, 3, 0.08], [-2.2, 1.5, 0.03, 0.1, 3, 0.1], [2.2, 1.5, 0.03, 0.1, 3, 0.1], [0, 3, 0.03, 4.5, 0.12, 0.1]], brass)); doorway.position.z = 4.97; doorway.rotation.y = Math.PI; scene.add(doorway); }
 for (const z of [2.4, -len - 2.4]) for (const s of [-1, 1]) { const m = new THREE.Mesh(new THREE.BoxGeometry(0.2, 2.6, 2.2), brass); m.position.set(s * 7.96, 1.3, z); scene.add(m); }
 
+/* ---------------- your camera, only if you turn it on: he sees your shape, and it stays on your device ---------------- */
+let sight = new Sight(), sees = null; const NOTE = 'howardMall.seen', act = { kind: '', t: 0, side: 1 };
+const memo = { get() { try { return tidy(JSON.parse(localStorage.getItem(NOTE))); } catch { return null; } }, set(m) { try { m ? localStorage.setItem(NOTE, JSON.stringify(m)) : localStorage.removeItem(NOTE); } catch { /* private window */ } } };
+let remember = !!memo.get();
+const eyes = new Eyes($('self'), {
+  onState: (s) => { $('self').hidden = s === 'asking'; document.body.classList.toggle('seen', s !== 'asking'); $('eye').classList.add('on'); $('eye').textContent = 'Camera on: stop' + (LOW ? '' : ' (C)'); const p = $('eye-s'); if (p) p.textContent = { asking: 'Your browser is asking. It\u2019s your call.', loading: 'He\u2019s opening his eyes. The first time takes a moment.', seeing: 'He can see you now.' }[s]; if (s === 'seeing' && $('eye-go')) { $('eye-go').textContent = 'Keep walking'; $('eye-go').onclick = shut; $('eye-go').disabled = false; } },
+  onPose: (t, points, aspect) => { const h = sees.hear(t, sight.see(t, points, aspect), { free: g.on && !W.held }); if (!h) return; if (h.act === 'looked_away') signAt = null; act.kind = h.act; act.t = 0; if (h.line) say('\u201c' + h.line + '\u201d', 6); if (remember) memo.set(sees.note()); },
+  onStop: (text) => { sight = new Sight(); $('self').hidden = true; document.body.classList.remove('seen'); $('eye').classList.remove('on'); $('eye').textContent = 'Let him see you'; if ($('eye-s') && !$('panel').hidden) { $('eye-s').textContent = text; const b = $('eye-go'); b.textContent = 'Turn on the camera'; b.disabled = false; b.onclick = lookAtMe; } else if (text && g.on) say(text, 5); },
+});
+function lookAtMe() { sees = new HowardSees(remember ? memo.get() : null); $('eye-go').disabled = true; eyes.start(); }
+function eyePanel() {
+  if (eyes.busy) return eyes.stop('Camera off.'); $('panel-t').textContent = 'Let him see you'; const P = (t, id) => { const p = document.createElement('p'); p.textContent = t; if (id) p.id = id; return p; }, l = document.createElement('label'), c = document.createElement('input'), r = document.createElement('div'), go = btn('Turn on the camera', lookAtMe, 'go'); go.id = 'eye-go'; r.className = 'row'; c.type = 'checkbox'; c.checked = remember; c.addEventListener('change', () => { remember = c.checked; if (!remember) memo.set(null); else if (eyes.on && sees?.met) memo.set(sees.note()); }); l.append(c, 'Let him remember you next time. This keeps a small note on this device: when you came, and whether you waved or hid. Untick it to erase the note.'); r.append(go); if (!canSee()) { go.disabled = true; }
+  const s = P(canSee() ? '' : 'This browser can\u2019t share a camera with the game.', 'eye-s'); s.setAttribute('role', 'status'); $('panel-b').replaceChildren(P('With your camera on, Howard can tell when you\u2019re there, when you look away, and when you wave, lean, duck or put your hands up.'), P('Nobody is really watching. Your device works it out from the shape of your body, then drops the picture. No picture is saved or sent, there is no sound, and he can\u2019t tell who you are. The small picture and the red button stay up the whole time it\u2019s on. Press the red button' + (LOW ? '' : ', or C on the keyboard,') + ' to stop.'), l, s, r); $('panel-x').hidden = false; open('panel');
+}
+$('eye').addEventListener('click', eyePanel); addEventListener('keydown', (e) => { if (e.code === 'KeyC' && !e.repeat && g.on && !e.ctrlKey && !e.metaKey && !e.altKey && (eyes.busy || !W.held)) eyePanel(); }); // the mouse is captured while you walk, so stopping needs a key
+/** His body answers yours, on top of the usual animation. */
+function mirrorYou(dt) {
+  const r = howard.userData.rig; act.t += dt; if (!sight.here && act.kind !== 'left') return 0; if (sight.here) { r.neck.rotation.y += sight.x * 0.6; r.neck.rotation.x -= sight.y * 0.22; }
+  const ease = (long) => Math.min(1, act.t * 3.5) * Math.min(1, Math.max(0, (long - act.t) * 3)), k = act.kind;
+  if (k === 'wave') { const e = ease(3), A = r.arms[1]; A.sh.rotation.z += A.side * 1.35 * e; A.elbow.rotation.z = A.side * (1.35 + (STILL ? 0 : Math.sin(act.t * 9) * 0.32)) * e; A.elbow.rotation.x *= 1 - e; } else for (const A of r.arms) A.elbow.rotation.z = 0;
+  if (sight.handsUp) for (const A of r.arms) { A.sh.rotation.z += A.side * 2.5 * Math.min(1, act.t * 3); }
+  r.spine.rotation.z = k.startsWith('lean_') ? (k === 'lean_right' ? -0.22 : 0.22) * ease(2.6) : 0; if (k === 'closer') r.spine.rotation.x += 0.2 * ease(2.6);
+  return sight.ducked ? Math.min(1, act.t * 2.5) : 0;
+}
+
 /* ---------------- signs: a small pool that follows you ---------------- */
 const signs = Array.from({ length: LOW ? 14 : 26 }, () => { const k = board(512, 96), m = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 0.86), new THREE.MeshBasicMaterial({ map: k.t })); scene.add(m); return { ...k, m, text: null }; });
 const numbers = Array.from({ length: signs.length }, () => { const k = board(128, 64), m = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 0.3), new THREE.MeshBasicMaterial({ map: k.t })); scene.add(m); return { ...k, m, text: null }; });
@@ -40,7 +67,7 @@ function drawSigns(force) {
   const near = units.map((u) => ({ u, d: Math.abs(u.z - eye.z) })).sort((a, b) => a.d - b.d).slice(0, signs.length);
   // a sign changes its words only while you aren't looking at it
   const spare = signs.map((_, i) => i).filter((i) => !near.some((q) => q.u.n === signs[i].n)); for (const { u } of near) {
-    let i = signs.findIndex((s) => s.n === u.n); const fresh = i < 0; if (fresh) i = spare.shift(); if (i === undefined) break; const s = signs[i], q = numbers[i], word = M.signOf(u.n, visit.stage); if (!fresh && s.text === word) continue; if (!fresh && !force && inView(eye, { x: u.side * 8, z: u.z }, 0.8, 45)) continue;
+    let i = signs.findIndex((s) => s.n === u.n); const fresh = i < 0; if (fresh) i = spare.shift(); if (i === undefined) break; const s = signs[i], q = numbers[i], word = M.signOf(u.n, visit.stage); if (!fresh && s.text === word) continue; if (!fresh && !force && !sight.away && inView(eye, { x: u.side * 8, z: u.z }, 0.8, 45)) continue;
     const kind = M.kindOf(u.n), hex = '#' + (kind ? kind.color : 0x15121c).toString(16).padStart(6, '0'); s.n = u.n; s.text = word; s.g.fillStyle = word === 'HOWARD' ? '#1c1030' : hex; s.g.fillRect(0, 0, 512, 96); s.g.fillStyle = word === 'HOWARD' ? '#f5b942' : '#fff6e2'; s.g.textAlign = 'center'; s.g.textBaseline = 'middle'; fit(s.g, word, 256, 51, 480, 50); s.t.needsUpdate = true;
     s.m.position.set(u.side * 7.97, 3.5, u.z); s.m.rotation.y = -u.side * Math.PI / 2; q.g.fillStyle = '#17131f'; q.g.fillRect(0, 0, 128, 64); q.g.fillStyle = '#f3eee2'; q.g.textAlign = 'center'; q.g.textBaseline = 'middle'; q.g.font = '700 44px Georgia, serif'; q.g.fillText(u.label, 64, 35); q.t.needsUpdate = true; q.m.position.set(u.side * 7.97, 2.2, u.z + 2.6); q.m.rotation.y = -u.side * Math.PI / 2;
   }
@@ -54,7 +81,7 @@ const N = LOW ? 46 : 130, crowd = new Crowd(scene, N), folk = Array.from({ lengt
 function dressAll() { const u = visit.stage >= 8 ? { top: 0x4b1d78, leg: 0xc79a2e } : null; folk.forEach((f, i) => crowd.dress(i, f, u)); crowd.dressed(N); clothes = !!u; } folk.forEach((f) => { f.z = f.z0; f.yaw = f.dir > 0 ? 0 : Math.PI; }); dressAll();
 function moveFolk(dt) {
   if (visit.stage >= 8 && !clothes) dressAll(); const still = visit.stage >= 6;
-  folk.forEach((f, i) => { const seen = inView(eye, f, 0.9, 80); let stride = 1;
+  folk.forEach((f, i) => { const seen = !sight.away && inView(eye, f, 0.9, 80); let stride = 1;
     if (still) { stride = 0; if (!seen) { f.yaw = Math.atan2(eye.x - f.x, eye.z - f.z); const d = Math.hypot(eye.x - f.x, eye.z - f.z); if (d > 6 && d < 45 && visit.stage < 9) f.z += Math.sign(eye.z - f.z) * dt * 0.7; } }
     else { const v = f.pace * dt; f.z += f.dir * v; f.walked += v; f.yaw = f.dir > 0 ? 0 : Math.PI; if (f.z > 1 || f.z < -len) { f.dir *= -1; } }
     const dx = f.x - eye.x, dz = f.z - eye.z, d = Math.hypot(dx, dz), push = d < 1.7 ? (1.7 - d) : 0; crowd.place(i, f, f.x + (d > 0.01 ? dx / d * push : push), 0, f.z + (d > 0.01 ? dz / d * push : 0), f.yaw, f.walked, stride); }); crowd.placed();
@@ -91,7 +118,7 @@ restock(); drawSigns(true);
 W.run((dt, t, mx, mz) => {
   if (g.on && !W.held) { const p = M.step(eye.x, eye.z, eye.x + mx, eye.z + mz); eye.x = p.x; eye.z = p.z; visit.time += dt; if (g.wasZ !== undefined && Math.sign(eye.dz) !== Math.sign(g.lastDir) && Math.abs(eye.dz) > 0.6) { visit.turned++; g.lastDir = Math.sign(eye.dz); } g.wasZ = eye.z; }
   const inside = M.storeAt(eye.x, eye.z, g.level), abreast = M.storeAt(Math.sign(eye.x || 1) * 9, Math.min(-0.1, eye.z), g.level); if (abreast !== null && g.on) visit.passed.add(abreast);
-  const h = shift.update(dt, eye, visit.empty || !!visit.over), u = h.at >= 0 ? units[h.at] : null; howard.visible = !!u && h.up > 0.01; if (u) { const S = shift.stations[h.at], face = Math.atan2(-u.side, 0), want = Math.atan2(eye.x - S.x, eye.z - S.z), d = Math.atan2(Math.sin(want - face), Math.cos(want - face)), e = h.up * h.up * (3 - 2 * h.up); howard.position.set(S.x, -1.95 * (1 - e), S.z); howard.rotation.y = face + Math.max(-0.9, Math.min(0.9, d)); animateHuman(howard, STILL ? 0 : dt, 0, visit.stage / 12); }
+  const h = shift.update(dt, sight.away ? { x: eye.x, z: eye.z, dx: 0, dz: 0 } : eye, visit.empty || !!visit.over), u = h.at >= 0 ? units[h.at] : null; howard.visible = !!u && h.up > 0.01; if (u) { const S = shift.stations[h.at], face = Math.atan2(-u.side, 0), want = Math.atan2(eye.x - S.x, eye.z - S.z), d = Math.atan2(Math.sin(want - face), Math.cos(want - face)), e = h.up * h.up * (3 - 2 * h.up); howard.position.set(S.x, -1.95 * (1 - e), S.z); howard.rotation.y = face + Math.max(-0.9, Math.min(0.9, d)); animateHuman(howard, STILL ? 0 : dt, 0, visit.stage / 12); howard.position.y -= mirrorYou(dt) * 0.75; }
   moveFolk(dt); drawSigns(); music();
   // the light leaves from the far ends first
   const s = visit.stage, want = s >= 9 ? 0.9 : s >= 7 ? 0.8 : s * 0.045; g.dark += (want - g.dark) * Math.min(1, dt * 0.5); scene.fog.color.copy(FOG).lerp(NIGHT, g.dark); scene.fog.near = 26 - g.dark * 20; scene.fog.far = 120 - g.dark * 82; hemi.intensity = 1.5 - g.dark * 1.25; sun.intensity = 0.9 * (1 - g.dark); lampM.color.setHex(0xfff2d4).multiplyScalar(1 - g.dark * 0.78); roof.material.emissive.setHex(0x4a4032).multiplyScalar(1 - g.dark);
@@ -105,4 +132,4 @@ W.run((dt, t, mx, mz) => {
   if (g.on && !W.held && (g.page -= dt) < 0) { say(visit.empty ? '\u201cUnit three sixty-nine. The register is open.\u201d' : '\u201c' + M.PAGES[(visit.stage * 2 + Math.floor(t / 40)) % M.PAGES.length] + '\u201d', 6); g.page = 32 + (t * 7) % 16; if (au && au.c.state === 'running') { tone(523, au.c.currentTime, 0.8, 0.5); tone(392, au.c.currentTime + 0.35, 1.2, 0.5); } }
   if (sayT > 0 && (sayT -= dt) <= 0) $('say').textContent = '';
 });
-window.HowardMall = { visit, g, eye, W, shift: () => shift, use, units: () => units, howard, folk, setLevel: (i) => { lift(); $('panel-b').querySelectorAll('button')[i].click(); } };
+window.HowardMall = { eyes, sight: () => sight, act, visit, g, eye, W, shift: () => shift, use, units: () => units, howard, folk, setLevel: (i) => { lift(); $('panel-b').querySelectorAll('button')[i].click(); } };

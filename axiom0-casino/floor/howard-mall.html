@@ -4,13 +4,13 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Howard Mall | Blueback Gaming</title>
 <meta name="description" content="Four hundred stores and one employee. A walking psychological horror game with nine true lessons about attention and memory.">
-<link rel="stylesheet" href="./walk-kit.css">
+<link rel="stylesheet" href="./walk-kit.css"><link rel="stylesheet" href="./bb-sight.css">
 </head>
 <body>
 <canvas id="view" aria-label="The Howard Mall, first-person 3D view"></canvas>
 <div id="hud" hidden><b id="clock">9:00</b><span id="where"></span><span id="count"></span></div>
-<div id="tools" hidden><button id="slips">Receipts</button><button id="lift">Elevator</button><button id="sound" aria-pressed="false">Sound off</button><a class="b" href="/causeway">Leave</a></div>
-<section id="intro" class="card mid"><h1>The Howard Mall</h1><p>Four levels. Four hundred stores. Howard works here.</p><p>Collect nine receipts from nine different kinds of store. Each one comes with something true about how a mind gets led.</p><p>This one is psychological: unease, no gore, no jump scares, no flashing lights. You can leave at any time.</p><div class="row"><button id="enter" class="go">Go in</button><a class="b" href="/causeway">Back to the causeway</a></div><p class="keys">WASD to walk, mouse to look, Shift to hurry, E to talk. <a class="fine" href="/privacy/howard-mall">Privacy</a></p></section>
+<div id="tools" hidden><button id="slips">Receipts</button><button id="lift">Elevator</button><button id="eye">Let him see you</button><button id="sound" aria-pressed="false">Sound off</button><a class="b" href="/causeway">Leave</a><video id="self" hidden muted playsinline aria-label="What Howard sees: your camera"></video></div>
+<section id="intro" class="card mid"><h1>The Howard Mall</h1><p>Four levels. Four hundred stores. Howard works here.</p><p>Collect nine receipts from nine different kinds of store. Each one comes with something true about how a mind gets led.</p><p>This one is psychological: unease, no gore, no jump scares, no flashing lights. You can leave at any time.</p><p>Inside, there is a button that lets Howard see you through your camera. It stays off unless you turn it on, and you don’t need it.</p><div class="row"><button id="enter" class="go">Go in</button><a class="b" href="/causeway">Back to the causeway</a></div><p class="keys">WASD to walk, mouse to look, Shift to hurry, E to talk, C for the camera. <a class="fine" href="/privacy/howard-mall">Privacy</a></p></section>
 <section id="talk" class="card low" hidden aria-live="polite"><p id="line"></p><div id="slip"></div><div class="row" id="acts"></div></section>
 <section id="panel" class="card mid" hidden><h2 id="panel-t"></h2><div id="panel-b"></div><div class="row"><button id="panel-x">Close</button></div></section>
 <div id="pad"><button data-k="KeyW" aria-label="Forward">▲</button><button data-k="KeyA" aria-label="Left">◀</button><button data-k="KeyS" aria-label="Back">▼</button><button data-k="KeyD" aria-label="Right">▶</button></div>
