@@ -1826,7 +1826,7 @@ test('mapped Waterloo and Southwark crossings use local source ways without a br
  assert.equal(CITYMOD.CITIES.ldn.arterials.some(r=>r.name.includes('WATERLOO BRIDGE')),false);
  assert.equal(new Set(sourceLondonCrossings.map(r=>r[0])).size,sourceLondonCrossings.length);
  const names=new Set(sourceLondonCrossings.map(r=>r[1]));
- assert.deepEqual([...names].sort(),['LANCASTER PLACE','QUEEN STREET PLACE','SOUTHWARK BRIDGE','SOUTHWARK BRIDGE ROAD','WATERLOO BRIDGE']);
+ assert.deepEqual([...names].sort(),['LANCASTER PLACE','QUEEN STREET PLACE','SOUTHWARK BRIDGE','SOUTHWARK BRIDGE ROAD','TOWER BRIDGE','TOWER BRIDGE APPROACH','TOWER BRIDGE ROAD','WATERLOO BRIDGE']);
  for(const [,name,width,points] of sourceLondonCrossings) {
   for(let i=1;i<points.length;i++) {
    const p=a.latLonToMeters(points[i-1][1],points[i-1][0]),q=a.latLonToMeters(points[i][1],points[i][0]);

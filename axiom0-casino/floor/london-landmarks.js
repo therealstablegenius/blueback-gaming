@@ -100,7 +100,7 @@ export function buildLondon(atlas, set) {
   const water = new THREE.MeshStandardMaterial({ color: 0x3d4a48, roughness: 0.12, metalness: 0.2, envMapIntensity: 1.2 });
   const bridgePts = BRIDGES.map((b) => ({ ...b, p: M(b.lat, b.lon) }));
   const deckLength = RIVER_W + 60;
-  const sourceNames = new Set(['WATERLOO BRIDGE','SOUTHWARK BRIDGE']);
+  const sourceNames = new Set(['WATERLOO BRIDGE','SOUTHWARK BRIDGE','TOWER BRIDGE']);
   const legacyBridges = bridgePts.filter(b => !sourceNames.has(b.name));
   atlas.bridgeDecks = legacyBridges.map(b => deckBounds(b, deckLength));
   const sourceDeckMat = new THREE.MeshStandardMaterial({color:0x3a3d42,roughness:0.8});
@@ -163,7 +163,7 @@ export function buildLondon(atlas, set) {
     const point=sourceLondonCrossings.filter(r=>r[1]===b.name && r[2]>9).flatMap(r=>r[3]).reduce((best,p)=> {
       const q=M(p[1],p[0]); return !best || Math.hypot(q.x-b.p.x,q.z-b.p.z)<Math.hypot(best.x-b.p.x,best.z-b.p.z)?q:best;
     },null);
-    if (point) sign(b.name,'#f5b942',point.x,9,point.z,44,1);
+    if (point && !b.tower) sign(b.name,'#f5b942',point.x,9,point.z,44,1);
   }
 
   // --- London Bridge: granite piers with lamp standards and a plaque, so it reads as a landmark, not a plain deck.
@@ -180,11 +180,30 @@ export function buildLondon(atlas, set) {
     atlas.keepClear.push({ x: p.x, z: p.z, r: 8 }); return { ...s, x: p.x, z: p.z }; });
 
   // --- Tower Bridge: two Gothic towers, high walkways, blue suspension chains.
-  { const tb = bridgePts.find((b) => b.tower).p, blue = new THREE.MeshStandardMaterial({ color: 0x5b8fc7, roughness: 0.45, metalness: 0.4 });
-    for (const s of [-1, 1]) { const z = tb.z + s * 61; for (const px of [-1, 1]) { box(8, 44, 18, stone, tb.x + px * 15, 22, z); atlas.addCollider({ minX: tb.x + px * 15 - 4, maxX: tb.x + px * 15 + 4, minZ: z - 9, maxZ: z + 9, maxY: 44, tag: 'TOWER_BRIDGE_PIER' }); cyl(0.1, 2.6, 20, stone, tb.x + px * 15, 54, z, 4); } box(38, 14, 18, stone, tb.x, 37, z); box(20, 10, 14, stone, tb.x, 49, z); }
-    for (const dx of [-5, 5]) box(3, 4, 104, blue, tb.x + dx, 44, tb.z);
-    for (const s of [-1, 1]) { const ch = box(1.2, 1.2, 90, blue, tb.x, 30, tb.z + s * 115); ch.rotation.x = s * 0.42; }
-    sign('TOWER BRIDGE · 1894', '#9fd0ff', tb.x, 66, tb.z, 56, 1.4); }
+  { const blue = new THREE.MeshStandardMaterial({ color: 0x5b8fc7, roughness: 0.45, metalness: 0.4 });
+    // The two short building_passage ways locate the tower openings. Use the
+    // actual road tangent to orient the original Gothic towers and collision piers.
+    const passages=sourceLondonCrossings.filter(r=>[153173956,153173957].includes(r[0]));
+    const towers=passages.map(([, , ,points])=>{
+      const a=M(points[0][1],points[0][0]), b=M(points.at(-1)[1],points.at(-1)[0]);
+      return {x:(a.x+b.x)/2,z:(a.z+b.z)/2,yaw:Math.atan2(b.x-a.x,b.z-a.z)};
+    });
+    const tb={x:(towers[0].x+towers[1].x)/2,z:(towers[0].z+towers[1].z)/2,yaw:towers[0].yaw};
+    const oriented=(w,h,d,mat,x,y,z,yaw)=>{const mesh=box(w,h,d,mat,x,y,z);mesh.rotation.y=yaw;return mesh;};
+    for(const t of towers) {
+      for(const side of [-1,1]) {
+        const x=t.x+side*15*Math.cos(t.yaw),z=t.z-side*15*Math.sin(t.yaw);
+        oriented(8,44,18,stone,x,22,z,t.yaw);
+        const hw=4*Math.abs(Math.cos(t.yaw))+9*Math.abs(Math.sin(t.yaw)),hd=4*Math.abs(Math.sin(t.yaw))+9*Math.abs(Math.cos(t.yaw));
+        atlas.addCollider({minX:x-hw,maxX:x+hw,minZ:z-hd,maxZ:z+hd,maxY:44,tag:'TOWER_BRIDGE_PIER'});
+        cyl(.1,2.6,20,stone,x,54,z,4);
+      }
+      oriented(38,14,18,stone,t.x,37,t.z,t.yaw);oriented(20,10,14,stone,t.x,49,t.z,t.yaw);
+    }
+    const span=Math.hypot(towers[1].x-towers[0].x,towers[1].z-towers[0].z);
+    for(const dx of [-5,5]) oriented(3,4,span,blue,tb.x+dx*Math.cos(tb.yaw),44,tb.z-dx*Math.sin(tb.yaw),tb.yaw);
+    for(const side of [-1,1]) {const ch=oriented(1.2,1.2,90,blue,tb.x+side*115*Math.sin(tb.yaw),30,tb.z+side*115*Math.cos(tb.yaw),tb.yaw);ch.rotation.x=side*.42;}
+    sign('TOWER BRIDGE · 1894','#9fd0ff',tb.x,66,tb.z,56,1.4); }
 
   // --- Palace of Westminster, Elizabeth Tower (Big Ben) and Victoria Tower.
   let clockFace;

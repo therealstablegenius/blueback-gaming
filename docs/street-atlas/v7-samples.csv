@@ -1,0 +1,4 @@
+city,street_key,street,source_ids,samples,status
+ldn,ldn-tower_bridge,Tower Bridge,24951423 | 97440715 | 153173956 | 153173957 | 153173958 | 153173959,50,Clipped offline source centerlines; flat game elevation
+ldn,ldn-tower_bridge_rd,Tower Bridge Road,51979800 | 52066806 | 60273940 | 61995638 | 244641195 | 444829918 | 537868877 | 670612944 | 670613147 | 687867571 | 687867573 | 687867574 | 687867575 | 687867576 | 687867577 | 697659444 | 697659447 | 971902660 | 971902661 | 971902662 | 971954889 | 1069542858 | 1069976324 | 1263993681 | 1336818432 | 1379400804,370,Clipped offline source centerlines; flat game elevation
+ldn,ldn-tower_bridge_approach,Tower Bridge Approach,156043630 | 156052877 | 206416997 | 237742801 | 245601870 | 971616048 | 971616053 | 1193723213,125,Clipped offline source centerlines; flat game elevation

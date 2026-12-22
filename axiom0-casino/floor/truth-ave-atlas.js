@@ -976,20 +976,40 @@ export class KCMOStreetAtlasEngine {
       for (const dx of this.kcMap ? [-100,-70] : [-100, -70, 30, 62]) this._box(v.x + dx, 0, v.z + 22, 26, 9 + (Math.abs(dx) % 5), 14, this.mats.brickBuilding, true, '18TH_VINE');
       // The Burning Spear (motorcycle club & daiquiri bar) and ALL of Howard's businesses in bright lights — in every city.
       {
+        // The fictional shop row must not occupy a verified road ribbon.
+        const footprints = [[-20,-22,24],[-44,-22,20],[4,-22,20],[-44,22,20],[-20,22,24],[4,22,20],[-32,0,2]];
+        const [south,west,north,east]=CITY.osmBbox.split(',').map(Number);
+        const a=this.latLonToMeters(north,west), b=this.latLonToMeters(south,east);
+        const within=(x0,x1,z0,z1)=>x0>=a.x&&x1<=b.x&&z0>=a.z&&z1<=b.z;
+        const clearRow=(dx,dz,strict)=>footprints.every(([x,z,w])=>{
+          const x0=v.x+dx+x-w/2,x1=x0+w,z0=v.z+dz+z-7,z1=z0+14;
+          return within(x0,x1,z0,z1)&&!this._onRoad(x0,x1,z0,z1)&&(!strict||this._clear(x0,x1,z0,z1));
+        });
+        // Keep the existing scene arrangement wherever its actual footprints
+        // already avoid source roads. Otherwise choose the closest clear lot.
+        let offset={dx:0,dz:0};
+        if (!clearRow(0,0,false)) {
+          const choices=[];
+          for(let dx=-160;dx<=160;dx+=4)for(let dz=-160;dz<=160;dz+=4)
+            if(Math.hypot(dx,dz)<=160)choices.push({dx,dz});
+          choices.sort((a,b)=>a.dx*a.dx+a.dz*a.dz-b.dx*b.dx-b.dz*b.dz||a.dx-b.dx||a.dz-b.dz);
+          offset=choices.find(({dx,dz})=>clearRow(dx,dz,true))||offset;
+        }
+        const site={x:v.x+offset.dx,z:v.z+offset.dz};
         const neon = (hex) => new THREE.MeshBasicMaterial({ color: hex });
         const shop = (dx, dz, w, label, css, hex, tint) => {
           const m = new THREE.MeshStandardMaterial({ color: tint, roughness: 0.8 });
-          this._box(v.x + dx, 0, v.z + dz, w, 9, 14, m, true, 'SPEAR_ROW');
-          const face = v.z + dz + (dz < 0 ? 7.2 : -7.2);
-          const strip = new THREE.Mesh(new THREE.BoxGeometry(w - 1, 1.1, 0.3), neon(hex)); strip.position.set(v.x + dx, 8.2, face); this.worldGroup.add(strip);
-          const sp = labelSprite(label, css, Math.max(18, w), 1.3); sp.position.set(v.x + dx, 10.8, face); this.worldGroup.add(sp);
+          this._box(site.x + dx, 0, site.z + dz, w, 9, 14, m, true, 'SPEAR_ROW');
+          const face = site.z + dz + (dz < 0 ? 7.2 : -7.2);
+          const strip = new THREE.Mesh(new THREE.BoxGeometry(w - 1, 1.1, 0.3), neon(hex)); strip.position.set(site.x + dx, 8.2, face); this.worldGroup.add(strip);
+          const sp = labelSprite(label, css, Math.max(18, w), 1.3); sp.position.set(site.x + dx, 10.8, face); this.worldGroup.add(sp);
         };
         // The Burning Spear — motorcycle club & daiquiri bar
         const brick = new THREE.MeshStandardMaterial({ color: 0x3a1d14, roughness: 0.85 });
-        this._box(v.x - 20, 0, v.z - 22, 24, 11, 14, brick, true, 'SPEAR_ROW');
-        const flame = new THREE.Mesh(new THREE.BoxGeometry(22, 1.4, 0.3), neon(0xff5a00)); flame.position.set(v.x - 20, 10, v.z - 14.7); this.worldGroup.add(flame);
-        const spear = labelSprite('THE BURNING SPEAR · MOTORCYCLE CLUB & DAIQUIRI BAR', '#ffb347', 34, 1.8); spear.position.set(v.x - 20, 13.4, v.z - 14.4); this.worldGroup.add(spear);
-        const glow = new THREE.PointLight(0xff7a2a, 7, 30); glow.position.set(v.x - 20, 4, v.z - 12); this.worldGroup.add(glow);
+        this._box(site.x - 20, 0, site.z - 22, 24, 11, 14, brick, true, 'SPEAR_ROW');
+        const flame = new THREE.Mesh(new THREE.BoxGeometry(22, 1.4, 0.3), neon(0xff5a00)); flame.position.set(site.x - 20, 10, site.z - 14.7); this.worldGroup.add(flame);
+        const spear = labelSprite('THE BURNING SPEAR · MOTORCYCLE CLUB & DAIQUIRI BAR', '#ffb347', 34, 1.8); spear.position.set(site.x - 20, 13.4, site.z - 14.4); this.worldGroup.add(spear);
+        const glow = new THREE.PointLight(0xff7a2a, 7, 30); glow.position.set(site.x - 20, 4, site.z - 12); this.worldGroup.add(glow);
         // Howard's businesses on both sides of the street
         shop(-44, -22, 20, 'MY GIFTED HANDS CATERING', '#ffe08a', 0xffd24a, 0x5b3a22);
         shop(4, -22, 20, 'BUILT BY RICE', '#9dff8a', 0x44ff66, 0x2f4a34);
@@ -997,7 +1017,7 @@ export class KCMOStreetAtlasEngine {
         shop(-20, 22, 24, 'BLUEBACK RADIO · HOWARD RICE MEDIA', '#7ad9ff', 0x2fd0ff, 0x23364a);
         shop(4, 22, 20, 'MANDINGO FOUNDRY', '#ffa94d', 0xff8a1f, 0x4a2a1a);
         // Neon pylon: the rest of the family of businesses, stacked and lit
-        const pylon = new THREE.Group(); pylon.position.set(v.x - 32, 0, v.z);
+        const pylon = new THREE.Group(); pylon.position.set(site.x - 32, 0, site.z);
         const pole = new THREE.Mesh(new THREE.BoxGeometry(1, 20, 1), new THREE.MeshStandardMaterial({ color: 0x111111 })); pole.position.y = 10; pylon.add(pole);
         [['HIDDEN HANDS · BEACONS', '#c4b5fd', 0x9b7bff], ['BLUEBACK WORLD NEWS', '#fda4af', 0xff5f7e], ['DREAMCATCHERS M.C.', '#fde68a', 0xffd23f], ['TRUCK IT UP!', '#86efac', 0x2fe36b], ['HOWARD RICE ENTERPRISES', '#ffffff', 0xffffff]].forEach(([t, css, hex], i) => {
           const bar = new THREE.Mesh(new THREE.BoxGeometry(11, 1.2, 0.5), neon(hex)); bar.position.set(0, 18 - i * 3, 0.7); pylon.add(bar);
@@ -1005,9 +1025,9 @@ export class KCMOStreetAtlasEngine {
         });
         this.worldGroup.add(pylon);
         const doorMat = new THREE.MeshStandardMaterial({ color: 0x0b0b0b, emissive: 0xff5a00, emissiveIntensity: 0.8 });
-        const tunnel = new THREE.Mesh(new THREE.BoxGeometry(3.2, 3.6, 0.4), doorMat); tunnel.position.set(v.x - 8.5, 1.8, v.z - 14.7); this.worldGroup.add(tunnel);
-        const tl = labelSprite('TUNNEL · UNDERGROUND', '#ff7a2a', 12, 0.9); tl.position.set(v.x - 8.5, 4.6, v.z - 14.6); this.worldGroup.add(tl);
-        this.burningSpear = { x: v.x - 8.5, z: v.z - 12.5 };
+        const tunnel = new THREE.Mesh(new THREE.BoxGeometry(3.2, 3.6, 0.4), doorMat); tunnel.position.set(site.x - 8.5, 1.8, site.z - 14.7); this.worldGroup.add(tunnel);
+        const tl = labelSprite('TUNNEL · UNDERGROUND', '#ff7a2a', 12, 0.9); tl.position.set(site.x - 8.5, 4.6, site.z - 14.6); this.worldGroup.add(tl);
+        this.burningSpear = { x: site.x - 8.5, z: site.z - 12.5 };
       }
       const radio = new THREE.Mesh(new THREE.BoxGeometry(0.7, 1.4, 0.5), new THREE.MeshStandardMaterial({ color: 0x2a1a10, emissive: 0xff7ad9, emissiveIntensity: 0.35, roughness: 0.5 }));
       radio.position.set(v.x + 1.6, 0.7, v.z); this.worldGroup.add(radio);
@@ -1027,11 +1047,23 @@ export class KCMOStreetAtlasEngine {
     // 7. Prospect & Truman relay spire.
     {
       const s = P(7);
+      // London’s relay marker is fictional scenery. Keep the mission anchor,
+      // move only the decorative spire off the mapped Tower Bridge road.
+      let x=s.x+16,z=s.z-16;
+      if(CITY.id==='ldn'&&this._onRoad(x-2,x+2,z-2,z+2)) {
+        const candidates=[];
+        for(let dx=-160;dx<=160;dx+=4)for(let dz=-160;dz<=160;dz+=4)
+          if(Math.hypot(dx,dz)<=160)candidates.push({dx,dz});
+        candidates.sort((a,b)=>a.dx*a.dx+a.dz*a.dz-b.dx*b.dx-b.dz*b.dz||a.dx-b.dx||a.dz-b.dz);
+        const offset=candidates.find(({dx,dz})=>!this._onRoad(x+dx-2,x+dx+2,z+dz-2,z+dz+2)
+          && this._clear(x+dx-2,x+dx+2,z+dz-2,z+dz+2));
+        if(offset){x+=offset.dx;z+=offset.dz;}
+      }
       const spire = new THREE.Mesh(new THREE.CylinderGeometry(0.6, 2.2, 46, 6), new THREE.MeshStandardMaterial({ color: 0x0d0f16, roughness: 0.3, metalness: 0.9, emissive: 0x581c87, emissiveIntensity: 0.4 }));
-      spire.position.set(s.x + 16, 23, s.z - 16); this.worldGroup.add(spire); this.spire = spire;
-      this.addCollider({ minX: s.x + 14, maxX: s.x + 18, minZ: s.z - 18, maxZ: s.z - 14, maxY: 46, tag: 'RELAY_SPIRE' });
-      this.keepClear.push({ minX: s.x + 8, maxX: s.x + 24, minZ: s.z - 24, maxZ: s.z - 8 });
-      const sign = labelSprite(CITY.labels.spire, '#d8b4fe', 56, 1.3); sign.position.set(s.x + 16, 49, s.z - 16); this.worldGroup.add(sign);
+      spire.position.set(x, 23, z); this.worldGroup.add(spire); this.spire = spire;
+      this.addCollider({ minX: x-2, maxX: x+2, minZ: z-2, maxZ: z+2, maxY: 46, tag: 'RELAY_SPIRE' });
+      this.keepClear.push({ minX: x-8, maxX: x+8, minZ: z-8, maxZ: z+8 });
+      const sign = labelSprite(CITY.labels.spire, '#d8b4fe', 56, 1.3); sign.position.set(x, 49, z); this.worldGroup.add(sign);
     }
   }
 

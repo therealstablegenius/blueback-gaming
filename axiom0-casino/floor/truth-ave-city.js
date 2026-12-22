@@ -599,9 +599,7 @@ const LDN = makeCity({
     { name: 'SOUTHWARK ST · THE CUT', lat1: 51.5048, lon1: -0.1150, lat2: 51.5048, lon2: -0.0890, width: 16 },
     { name: 'LONDON BRIDGE · KING WILLIAM ST', lat1: 51.5125, lon1: -0.0877, lat2: 51.5030, lon2: -0.0877, width: 18 },
     { name: 'GREAT TOWER ST · TOWER HILL', lat1: 51.5098, lon1: -0.0877, lat2: 51.5098, lon2: -0.0725, width: 16 },
-    { name: 'TOWER BRIDGE', lat1: 51.5068, lon1: -0.0754, lat2: 51.5010, lon2: -0.0754, width: 18 },
     { name: 'ST KATHARINE WAY', lat1: 51.5068, lon1: -0.0760, lat2: 51.5068, lon2: -0.0725, width: 14 },
-    { name: 'TOWER BRIDGE APPROACH', lat1: 51.5100, lon1: -0.0727, lat2: 51.5068, lon2: -0.0727, width: 14 },
   ],
   // Match complete names. Duncannon Street is not Cannon Street. Keep Strand
   // Underpass out of the flat road layer until it supports separate levels.

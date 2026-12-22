@@ -1,4 +1,4 @@
-"""v6 full source-centerline and London crossing regression, public coordinates only.
+"""v7 full source-centerline and London crossing regression, public coordinates only.
 Run after npm run build:casino. No production gameplay, device GPS or network.
 """
 import csv
@@ -22,7 +22,7 @@ ways = {'ldn': parse(london)+crossings}
 local = (FLOOR/'local-city-streets.js').read_text()
 for city in ('stl','como','jc'):
     ways[city] = parse(local.split('  '+city+': [\n')[1].split('\n  ],')[0])+parse(local.split('localCityWays.'+city+'.push(\n')[1].split('\n);')[0])
-assert len({name for _,name,_ in crossings})==5
+assert len({name for _,name,_ in crossings})==8
 
 PROBE = """pts=>{const t=TruthAve,a=t.atlas,c=t.core;
 return pts.map(([name,id,lon,lat])=>{
@@ -72,6 +72,11 @@ def test_city(browser, origin, city, mobile):
     assert all(r['delta']<1e-9 for r in result)
     print(city,'touch' if mobile else 'desktop',len(result),'samples',correct,'labels',blocked,'blocked',flush=True)
     assert correct==len(result) and blocked==0,(city,[r for r in result if r['name']!=r['street'] or r['blocked']][:10])
+    storefront=p.evaluate("""()=>{const t=TruthAve,a=t.atlas,c=t.core,g=a.burningSpear;
+      const row=c.spatialIndex.queryRadius(g.x,g.z,100,[]).filter(r=>r.tag==='SPEAR_ROW');
+      return {count:row.length,road:row.some(r=>a._onRoad(r.minX,r.maxX,r.minZ,r.maxZ)),
+      blocked:!!c._hitsHorizontal(g.x,g.z,1.8,c.spatialIndex.queryRadius(g.x,g.z,4,[]))}}""")
+    assert storefront=={'count':6,'road':False,'blocked':False},(city,storefront)
     if city != 'kc':
         # Confirm exact simulated HUD position after a known source point and use the real motion kernels.
         name,ident,lon,lat=pts[len(pts)//2]
@@ -85,14 +90,14 @@ def test_city(browser, origin, city, mobile):
         print(city,'movement',moved,flush=True)
         if city=='ldn':
             # Repeat the original seven-crossing OSM coordinates. Do not turn
-            # the 23 still-blocked Tower Bridge points into verified coverage.
+            # obstruction-free samples into surveyed coverage.
             bridge_pts=[[r['street'].upper(),r['source_way_id'],float(r['longitude']),float(r['latitude'])] for r in csv.DictReader(open(ROOT/'docs/street-atlas/v6-bridge-points.csv'))]
             assert len(bridge_pts)==1817
             crossing_result=p.evaluate(PROBE,bridge_pts)
             remaining=[r for r in crossing_result if r['blocked']]
-            assert len(remaining)<=23 and all(r['name']=='TOWER BRIDGE' for r in remaining),remaining[:10]
+            assert not remaining,remaining[:10]
             print('Seven London crossings:',len(crossing_result),'source points;',len(remaining),'remaining Tower Bridge obstructions',flush=True)
-            for bridge_name in ('WATERLOO BRIDGE','SOUTHWARK BRIDGE'):
+            for bridge_name in ('WATERLOO BRIDGE','SOUTHWARK BRIDGE','TOWER BRIDGE'):
                 long_way=max([(name,a,b) for _,name,pp in crossings if name==bridge_name for a,b in zip(pp,pp[1:])],key=lambda q:((q[1][0]-q[2][0])*.7)**2+(q[1][1]-q[2][1])**2)
                 moved=p.evaluate(MOVE,long_way)
                 assert moved['walked']>1 and moved['driven']>1 and moved['walkStreet']==moved['driveStreet']==bridge_name,moved
