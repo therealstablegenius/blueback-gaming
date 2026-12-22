@@ -235,15 +235,19 @@ export class AxiomAudioSystem {
     if (this.muted || !this.voiceOn || !('speechSynthesis' in window)) return false;
     const synth = window.speechSynthesis, cap = this.captionEl || (this.captionEl = document.getElementById('voice-caption'));
     if (synth.speaking || (cap && !cap.hidden)) return false;
-    const vs = synth.getVoices(), want = (e.lang || 'en-GB').toLowerCase();
-    const FEM = /(hazel|susan|libby|sonia|maisie|serena|kate|fiona|emma|amy|female|zira|samantha|karen|moira|tessa|abeo|ezinne|jenny|aria)/i, MAL = /(george|ryan|thomas|daniel|oliver|arthur|male|hamed|abeo|guy|davis|ryan|brian|alex)/i;
-    const pool = (lang) => vs.filter((v) => v.lang.replace('_', '-').toLowerCase().startsWith(lang));
-    let c = pool(want); if (!c.length) c = pool('en-gb'); if (!c.length) c = pool('en');
-    const g = e.g === 'f' ? FEM : MAL, v = c.find((x) => g.test(x.name)) || c[0] || null;
-    this.caption(e.who + ': \u201c' + e.say + '\u201d', Math.max(5000, e.say.length * 75));
-    const u = new SpeechSynthesisUtterance(e.say);
-    u.pitch = e.pitch || 1; u.rate = 1.02; u.volume = 0.8; if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-GB';
-    synth.speak(u); return true;
+    const vs = synth.getVoices();
+    const FEM = /(hazel|susan|libby|sonia|maisie|serena|kate|fiona|emma|amy|female|zira|samantha|karen|moira|tessa|abeo|ezinne|jenny|aria)/i, MAL = /(george|ryan|thomas|daniel|oliver|arthur|male|hamed|abeo|james|alfie|guy|david|mark)/i;
+    const say = (x) => {
+      const want = (x.lang || 'en-GB').toLowerCase(), pool = (lang) => vs.filter((v) => v.lang.replace('_', '-').toLowerCase().startsWith(lang));
+      let c = pool(want); if (!c.length) c = pool('en-gb'); if (!c.length) c = pool('en');
+      const g = x.g === 'f' ? FEM : MAL, v = c.find((y) => g.test(y.name)) || c[0] || null;
+      this.caption(x.who + ': \u201c' + x.say + '\u201d', Math.max(5000, x.say.length * 75));
+      const u = new SpeechSynthesisUtterance(x.say);
+      u.pitch = x.pitch || 1; u.rate = 1.02; u.volume = 0.8; if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-GB';
+      if (x === e && e.reply) u.onend = () => setTimeout(() => { if (!this.muted && this.voiceOn && this.chatLevel !== 0) say(e.reply); }, 450);
+      synth.speak(u);
+    };
+    say(e); return true;
   }
 
   caption(text, ms = 9000) {

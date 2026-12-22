@@ -192,8 +192,13 @@ export class CityTraffic {
     this.chatCd = (this.chatCd ?? 6) - dt; if (this.chatCd > 0) return;
     const near = this.people.find((p) => p.on && !p.down && p.flee <= 0 && Math.hypot(p.x - px, p.z - pz) < 9 && Math.hypot(p.x - px, p.z - pz) > 2);
     if (!near) return;
-    let i = Math.floor(Math.random() * L.length); if (i === this.lastChat) i = (i + 1) % L.length;
-    if (this.audio.chatter(L[i])) { this.lastChat = i; this.chatCd = (16 + Math.random() * 14) * [0, 2, 1, 0.5][lv]; } else this.chatCd = 3;
+    if (!this.chatDeck || !this.chatDeck.length) {
+      const d = L.map((_, k) => k); for (let k = d.length - 1; k > 0; k--) { const r = Math.floor(Math.random() * (k + 1)); [d[k], d[r]] = [d[r], d[k]]; }
+      if (d[d.length - 1] === this.lastChat && d.length > 1) d.unshift(d.pop()); // the next pick is d.pop(): never the line just heard
+      this.chatDeck = d;
+    }
+    const i = this.chatDeck[this.chatDeck.length - 1];
+    if (this.audio.chatter(L[i])) { this.chatDeck.pop(); this.lastChat = i; this.chatCd = (16 + Math.random() * 14) * [0, 2, 1, 0.5][lv]; } else this.chatCd = 3;
   }
 
   /* ---------- airplanes ---------- */
