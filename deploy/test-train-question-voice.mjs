@@ -30,7 +30,8 @@ try {
      let body=await readFile(resolve('dist-casino/casino-floor/bullet-train.js'),'utf8');
      assert.ok(body.includes('function loop(now) {\n  requestAnimationFrame(loop);'));
      body=body.replace('function loop(now) {\n  requestAnimationFrame(loop);','function loop(now) {\n  if(!window.__freezeTrain)requestAnimationFrame(loop);');
-     body+='\nwindow.__voiceFixture={quiz:()=>{st.quiz=null;st.lastSlot=-1;quizFrame()},expire:()=>{st.quiz.t0=performance.now()-16000;quizFrame()},warn:()=>say("Curve board: slow down now."),globalMute:()=>ez.setMuted(true),voice:()=>({active:quizVoice.active,ducked,status:quizVoice.status,autoVoice}),finish:()=>window.speechSynthesis.finish()};';
+     body=body.replace('const slot = quizSlot();','const slot = window.__testQuizSlot ?? quizSlot();');
+     body+='\nwindow.__voiceFixture={quiz:(slot)=>{st.quiz=null;window.__testQuizSlot=slot??((window.__testQuizSlot??quizSlot())+1);quizFrame()},expire:()=>{st.quiz.t0=performance.now()-16000;quizFrame()},warn:()=>say("Curve board: slow down now."),globalMute:()=>ez.setMuted(true),voice:()=>({active:quizVoice.active,ducked,status:quizVoice.status,autoVoice}),finish:()=>window.speechSynthesis.finish()};';
      return route.fulfill({contentType:'text/javascript',body});
    }
    return route.continue();
@@ -47,7 +48,7 @@ try {
    const Q=BulletTrain.st.quiz, expected=Q?Q.text+' '+Q.choices.map((c,i)=>['One','Two','Three','Four'][i]+'. '+c+'.').join(' '):null;
    const rect=el=>{const r=el.getBoundingClientRect();return [r.x,r.y,r.width,r.height]};
    const hit=el=>{const [x,y,w,h]=rect(el),target=document.elementFromPoint(x+w/2,y+h/2);return !!target&&(target===el||el.contains(target))};
-   return {expected, t0:Q?.t0,done:Q?.done,correct:Q?.answer,right:Q?.rider.right,last:__speechCalls.filter(c=>c.type==='speak').at(-1),spoken:__speechCalls.filter(c=>c.type==='speak').length,cancels:__speechCalls.filter(c=>c.type==='cancel').length,voice:__voiceFixture.voice(),status:document.querySelector('#bt-q-voice-status').textContent,quizRect:rect(document.querySelector('#bt-quiz')),targets:[...document.querySelectorAll('#bt-q-replay,#bt-q-voice,.bt-touch button')].filter(el=>el.getBoundingClientRect().width>0).map(el=>({name:el.id||el.textContent,hit:hit(el),rect:rect(el)}))};
+   return {expected, id:Q?.id, slot:Q?.slot, t0:Q?.t0,done:Q?.done,correct:Q?.answer,right:Q?.rider.right,last:__speechCalls.filter(c=>c.type==='speak').at(-1),spoken:__speechCalls.filter(c=>c.type==='speak').length,cancels:__speechCalls.filter(c=>c.type==='cancel').length,voice:__voiceFixture.voice(),status:document.querySelector('#bt-q-voice-status').textContent,quizRect:rect(document.querySelector('#bt-quiz')),targets:[...document.querySelectorAll('#bt-q-replay,#bt-q-voice,.bt-touch button')].filter(el=>el.getBoundingClientRect().width>0).map(el=>({name:el.id||el.textContent,hit:hit(el),rect:rect(el)}))};
  });
  await trigger(); const first=await state();assert.equal(first.last.text,first.expected);assert.ok(first.voice.active&&first.voice.ducked);assert.equal(first.voice.status,'reading');assert.equal(first.last.voice,'Samantha test double');
  assert.ok(first.quizRect[0]>=0&&first.quizRect[0]+first.quizRect[2]<=width+1);
@@ -63,6 +64,11 @@ try {
  await page.locator('#bt-q-replay').click();await page.locator('#bt-q-choices button').nth(first.correct).click();let answered=await state();assert.equal(answered.done,true);assert.equal(answered.right,1);assert.equal(answered.voice.active,false);assert.equal(answered.voice.ducked,false);
  await trigger();assert.equal((await state()).voice.active,true);await page.evaluate(()=>__voiceFixture.expire());const expired=await state();assert.equal(expired.done,true);assert.equal(expired.voice.active,false);assert.equal(expired.voice.ducked,false);
  await trigger();await page.locator('#bt-q-voice').click();const off=await state();await trigger();const next=await state();assert.equal(next.spoken,off.spoken);assert.equal(next.voice.active,false);
+ assert.equal(new Set([first.id,expired.id,off.id,next.id]).size,4,'distinct questions across four slots');
+ await page.evaluate(slot=>__voiceFixture.quiz(slot+1000),first.slot);
+ assert.equal((await state()).id,undefined,'used question is skipped when the clock cycles');
+ await page.evaluate(slot=>__voiceFixture.quiz(slot),first.slot);
+ assert.equal((await state()).id,undefined,'used question is skipped after clock rollback');
  assert.deepEqual(errors,[]);assert.deepEqual(missing,[]);
  console.log(JSON.stringify({profile,viewport:[width,height],first,replayPreservedTimer:replay.t0===first.t0,warningPriority:true,correctAnswer:true,expiryStopsNarration:true,mutePersists:true,errors,missing}));
 } finally {await ctx.close();await browser.close();local.close();}

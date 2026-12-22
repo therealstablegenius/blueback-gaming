@@ -7,6 +7,8 @@
  *  Everyone riding online at the same time gets the same question at the same moment (the question comes from the
  *  clock), so riders can race each other without the server picking anything.
  */
+import { EXTRA_QUESTIONS } from './bullet-trivia-bank.js';
+
 export const MPH = 2.23694, FT = 3.28084;
 export const V_DESIGN = 600 / MPH;          // 268.2 m/s
 export const V_FATAL = 650 / MPH;           // instant derail
@@ -69,7 +71,37 @@ export function cowOutcome(mph, hornedWithin) { if (mph <= COW_SAFE_MPH) return 
 
 /** Which question the clock is on (the same for everyone riding at that moment). */
 export function quizSlot(now = Date.now()) { return Math.floor(now / QUIZ_MS); }
-export function questionFor(slot, bank = QUESTIONS) { let h = (slot ^ 0x9e3779b9) >>> 0; h = Math.imul(h ^ (h >>> 16), 0x45d9f3b) >>> 0; h = Math.imul(h ^ (h >>> 16), 0x45d9f3b) >>> 0; return ((h ^ (h >>> 16)) >>> 0) % bank.length; }
+// Fixed deterministic permutation: unlike hashing each slot modulo the bank size,
+// every consecutive bank.length slots contain every question exactly once.
+// Use the same order across cycle boundaries to avoid boundary repeats.
+const questionOrders = new Map();
+function questionOrder(length) {
+  if (!questionOrders.has(length)) {
+    const order = Array.from({ length }, (_, i) => i);
+    let state = (0x3c6ef372 ^ length) >>> 0;
+    for (let i = length - 1; i > 0; i--) {
+      state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+      const j = Math.floor(state / 0x100000000 * (i + 1));
+      [order[i], order[j]] = [order[j], order[i]];
+    }
+    questionOrders.set(length, order);
+  }
+  return questionOrders.get(length);
+}
+export function questionFor(slot, bank = QUESTIONS) {
+  const n = bank.length;
+  if (!n || !Number.isSafeInteger(slot)) return null;
+  return questionOrder(n)[((slot % n) + n) % n];
+}
+/** Reserve a question when it is shown, not when answered. Skipped or repeated
+ * clock slots never replace a question with a different one for online riders.
+ * Once all questions have been shown, this ride receives no further questions. */
+export function nextRideQuestion(slot, seen, bank = QUESTIONS) {
+  const id = questionFor(slot, bank);
+  if (id === null || seen.has(id)) return null;
+  seen.add(id);
+  return id;
+}
 
 /** Black history and Kansas City trivia: [category, question, [four choices], index of the answer, fact]. */
 export const QUESTIONS = Object.freeze([
@@ -139,6 +171,7 @@ export const QUESTIONS = Object.freeze([
   ['black', 'The \u201cKing of Ragtime,\u201d Scott Joplin, made his name in which Missouri town?', ['Sedalia', 'Joplin', 'Hannibal', 'Rolla'], 0, 'His Maple Leaf Rag is named for Sedalia\u2019s Maple Leaf Club.'],
   ['black', 'The Tuskegee Airmen were the first Black ___ in the U.S. Army Air Forces.', ['Military pilots', 'Generals', 'Paratroopers', 'Astronauts'], 0, 'They trained at Tuskegee, Alabama, in World War II.'],
   ['black', 'Lewis Latimer drafted the patent drawings for which inventor\u2019s telephone?', ['Alexander Graham Bell', 'Thomas Edison', 'Nikola Tesla', 'Elisha Gray'], 0, 'Latimer also improved the carbon filament for light bulbs.'],
+  ...EXTRA_QUESTIONS,
 ]);
 
 /** Shuffle a question's choices for display (the answer moves with them). */

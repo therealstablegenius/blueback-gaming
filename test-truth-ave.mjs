@@ -16,6 +16,7 @@ async function floor(name) {
  writeFileSync(join(dir, name.replace(/\.js$/, '.mjs')), src);
  return import(pathToFileURL(join(dir, name.replace(/\.js$/, '.mjs'))).href);
 }
+await floor('bullet-trivia-bank.js');
 const C = await floor('truth-ave-core.js');
 await floor('gnc-apn-guidance.js'); await floor('bb-music.js'); // the city profiles import the overseas mix
 const CITYMOD = await floor('truth-ave-city.js');
@@ -920,7 +921,7 @@ test('Show-Me Bullet: 600 mph rules, heat, wrong answers surge it, cows, the tri
  assert.equal(B.cowOutcome(90, false), 'safe'); assert.equal(B.cowOutcome(250, true), 'scared'); assert.equal(B.cowOutcome(250, false), 'hit'); assert.equal(B.cowOutcome(450, true), 'hit');
  assert.ok(B.brakingDistance(268, 125) > 10000 && B.brakingDistance(100, 120) === 0);
  // trivia: both categories, four distinct choices, the clock picks the same question for everyone
- assert.ok(B.QUESTIONS.length >= 60); for (const cat of ['kc', 'black']) assert.ok(B.QUESTIONS.filter((q) => q[0] === cat).length >= 30);
+ assert.equal(B.QUESTIONS.length, 1000); for (const cat of ['kc', 'black']) assert.ok(B.QUESTIONS.filter((q) => q[0] === cat).length >= 30);
  for (const q of B.QUESTIONS) { assert.equal(q[2].length, 4); assert.equal(new Set(q[2]).size, 4, q[1]); assert.ok(q[3] >= 0 && q[3] < 4 && q[4]); }
  assert.equal(B.questionFor(B.quizSlot(1_800_000_000_000)), B.questionFor(B.quizSlot(1_800_000_000_000 + 1000)));
  const sh = B.shuffled(B.QUESTIONS[0], () => 0.3); assert.equal(sh.choices[sh.answer], B.QUESTIONS[0][2][B.QUESTIONS[0][3]]);
@@ -936,7 +937,7 @@ test('Show-Me Bullet: 600 mph rules, heat, wrong answers surge it, cows, the tri
  // the page
  const html = fs.readFileSync('axiom0-casino/floor/bullet-train.html', 'utf8'); assert.doesNotMatch(html, /<style|style="/); assert.match(html, /SHOW-ME BULLET/);
  const site = fs.readFileSync('src/site-assets.ts', 'utf8'); for (const r of ['/train', '/bullet-train']) assert.ok(site.includes(`'${r}':'/casino-floor/bullet-train.html'`), r); assert.match(site, /bullet-train\.html'\)return ESTATES/);
- const build = fs.readFileSync('deploy/build-casino.mjs', 'utf8'); for (const f of ['bullet-train.html', 'bullet-train.js', 'bullet-train.css', 'bullet-train-core.js', 'bullet-cab.js']) assert.ok(build.includes(`'${f}'`), f);
+ const build = fs.readFileSync('deploy/build-casino.mjs', 'utf8'); for (const f of ['bullet-train.html', 'bullet-train.js', 'bullet-train.css', 'bullet-train-core.js', 'bullet-trivia-bank.js', 'bullet-cab.js']) assert.ok(build.includes(`'${f}'`), f);
  assert.match(fs.readFileSync('axiom0-casino/floor/index.html', 'utf8'), /wc-train" href="\/train"/); assert.ok(fs.readFileSync('axiom0-casino/floor/manual.html', 'utf8').includes('id="bullet-train"'));
 });
 
@@ -1458,9 +1459,32 @@ test('Phones: only the controller stays on screen; every read-out pulls up from 
  assert.equal(H.isPhone(win(true, 390, 844)), true); assert.equal(H.isPhone(win(true, 844, 390)), true); assert.equal(H.isPhone(win(true, 1024, 768)), false); assert.equal(H.isPhone(win(false, 390, 844)), false);
  const build = fs.readFileSync('deploy/build-casino.mjs', 'utf8'); for (const f of ['phone-hud.js', 'phone-hud.css']) assert.ok(build.includes(`'${f}'`), f);
 });
-test('Show-Me Bullet: every moment on the clock has a question', async () => {
+test('Show-Me Bullet: all 1,000 unique prompts rotate without repeats, including cycle boundaries, skipped slots and clock rollback', async () => {
  const B = await floor('bullet-train-core.js'); const s = B.quizSlot();
- for (let i = s; i < s + 5000; i++) assert.ok(B.QUESTIONS[B.questionFor(i)], 'slot ' + i);
+ assert.equal(B.QUESTIONS.length, 1000);
+ const norm = text => text.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+ assert.equal(new Set(B.QUESTIONS.map(q => norm(q[1]))).size, 1000);
+ assert.equal(B.QUESTIONS.filter(q=>q[0]==='kc').length,300);
+ assert.equal(B.QUESTIONS.filter(q=>q[0]==='black').length,700);
+ for (const q of B.QUESTIONS.slice(64)) assert.match(q[5], /^https:\/\/(www\.wikidata\.org\/wiki\/Q\d+|history\.house\.gov\/People\/Detail\/\d+|vincentarelbundock\.github\.io\/Rdatasets\/doc\/Lahman\/(?:Teams|Managers)\.html)$/);
+ for (const q of B.QUESTIONS) {
+   assert.ok(['kc','black'].includes(q[0])); assert.equal(new Set(q[2].map(norm)).size, 4);
+   assert.ok(Number.isInteger(q[3]) && q[3] >= 0 && q[3] < 4 && q[4].trim());
+ }
+ for (const start of [s, -27, 997, 1000, 2001]) {
+   const seen = new Set();
+   for (let i = start; i < start + 1000; i++) {
+     const id = B.nextRideQuestion(i, seen);
+     assert.notEqual(id, null); assert.ok(B.QUESTIONS[id], 'slot ' + i);
+     assert.equal(B.nextRideQuestion(i, seen), null, 'cannot reissue already displayed question');
+   }
+   assert.equal(seen.size, 1000);
+   for (let i = start + 1000; i < start + 3000; i++) assert.equal(B.nextRideQuestion(i, seen), null);
+ }
+ const seen = new Set(), a = B.nextRideQuestion(s, seen), b = B.nextRideQuestion(s+91, seen);
+ assert.notEqual(a, b); assert.equal(B.nextRideQuestion(s, seen), null); assert.equal(B.nextRideQuestion(s+1000, seen), null);
+ assert.equal(B.nextRideQuestion(s, new Set()), a, 'new ride resets seen questions');
+ assert.equal(B.questionFor(0, []), null); assert.equal(B.questionFor(NaN), null);
 });
 
 test('Show-Me Bullet narration reads the visible shuffled choices, never the correction, and cancels stale prompts', async () => {

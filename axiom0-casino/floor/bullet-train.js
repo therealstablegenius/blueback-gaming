@@ -8,7 +8,7 @@
  * Play credits (AFK) only.
  */
 import * as THREE from './three.module.js';
-import { Train, MPH, FT, V_DESIGN, OVERSPEED_S, QUESTIONS, QUIZ_MS, ANSWER_S, curveLimit, curveFatal, cowOutcome, quizSlot, questionFor, shuffled, HORN_RANGE, brakingDistance } from './bullet-train-core.js';
+import { Train, MPH, FT, V_DESIGN, OVERSPEED_S, QUESTIONS, QUIZ_MS, ANSWER_S, curveLimit, curveFatal, cowOutcome, quizSlot, nextRideQuestion, shuffled, HORN_RANGE, brakingDistance } from './bullet-train-core.js';
 import { TrainCab } from './bullet-cab.js';
 import { geo, toLonLat, fmtGPS, CITIES } from './estates-data.js';
 import { I70_GPS, EXITS, STOPS, RIVERS, BILLBOARDS } from './i70-exits.js';
@@ -212,7 +212,7 @@ function chime(ok) { if (!audio.ac) return; const ac = audio.ac, t = ac.currentT
 
 /* ---------------- state ---------------- */
 let tr = new Train();
-const st = { phase: 'menu', dir: 1, s: STATION.kc, view: 'cab', rate: 1, t: 0, riders: [], turn: 0, quiz: null, lastSlot: -1, derail: null, cow: null, cowNext: 120, horned: -1e9, said: {}, place: null, notch: 0, look: 0, online: { ws: null, id: null, names: new Map(), feed: [] }, scores: new Map() };
+const st = { phase: 'menu', dir: 1, s: STATION.kc, view: 'cab', rate: 1, t: 0, riders: [], turn: 0, quiz: null, seenQuestions: new Set(), lastSlot: -1, derail: null, cow: null, cowNext: 120, horned: -1e9, said: {}, place: null, notch: 0, look: 0, online: { ws: null, id: null, names: new Map(), feed: [] }, scores: new Map() };
 const keys = new Set();
 const VOICE_KEY = 'bb-bullet-quiz-voice';
 let autoVoice = true;
@@ -278,7 +278,7 @@ function start(dir) {
   quizVoice.stop(); $('bt-quiz').hidden = true;
   audioOn(); if (!jukebox) jukebox = createJukebox(); jukebox.warmUp();
   st.riders = [...document.querySelectorAll('.bt-rider input')].map((i, k) => ({ name: (i.value || `Rider ${k + 1}`).trim().slice(0, 18), right: 0, wrong: 0 }));
-  tr = new Train(); Object.assign(st, { top: 0, phase: 'run', dir, s: dir > 0 ? STATION.kc : STATION.stl, rate: 1, turn: 0, quiz: null, lastSlot: quizSlot(), derail: null, cow: null, cowNext: rnd(150, 300), horned: -1e9, said: {}, place: null, notch: 0 });
+  tr = new Train(); Object.assign(st, { top: 0, phase: 'run', dir, s: dir > 0 ? STATION.kc : STATION.stl, rate: 1, turn: 0, quiz: null, seenQuestions: new Set(), lastSlot: quizSlot(), derail: null, cow: null, cowNext: rnd(150, 300), horned: -1e9, said: {}, place: null, notch: 0 });
   cars.forEach((c) => { c.visible = true; }); trackCow.visible = false;
   $('bt-menu').hidden = true; $('bt-end').hidden = true; $('bt-hud').hidden = false;
   if ($('bt-online').checked) connect(); else disconnect();
@@ -306,8 +306,16 @@ function sendQuiz(slot, ok) { const o = st.online; if (o.ws && o.ws.readyState =
 function quizFrame() {
   const slot = quizSlot();
   if (!st.quiz && slot !== st.lastSlot && st.phase === 'run') {
-    st.lastSlot = slot; const rider = st.riders[st.turn % st.riders.length], qq = shuffled(QUESTIONS[questionFor(slot)]);
-    st.quiz = { ...qq, slot, rider, t0: performance.now() };
+    st.lastSlot = slot;
+    const id = nextRideQuestion(slot, st.seenQuestions);
+    if (id === null) {
+      if (st.seenQuestions.size === QUESTIONS.length && !st.said.quizExhausted) {
+        st.said.quizExhausted = true; toast('All 1,000 questions have been used on this ride. Keep driving!', 6000);
+      }
+      return;
+    }
+    const rider = st.riders[st.turn % st.riders.length], qq = shuffled(QUESTIONS[id]);
+    st.quiz = { ...qq, id, slot, rider, t0: performance.now() };
     $('bt-q-who').textContent = `${rider.name.toUpperCase()} · ${qq.cat === 'kc' ? 'KANSAS CITY' : 'BLACK HISTORY'}`; $('bt-q-text').textContent = qq.text; $('bt-q-fact').textContent = '';
     const box = $('bt-q-choices'); box.textContent = ''; qq.choices.forEach((c, k) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = `${k + 1}  ${c}`; b.addEventListener('click', () => answer(k)); box.append(b); });
     $('bt-quiz').hidden = false; $('bt-quiz').classList.remove('done');
