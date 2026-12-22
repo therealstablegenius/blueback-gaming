@@ -60,6 +60,40 @@ export function buildBike(color = 0xb02222) {
   Object.assign(g.userData, { wheels, tailMat, bike: true, body, spin });
   return g;
 }
+
+/** A Life Guard's horse: capsule body, four hinged legs, neck, head, mane and tail, a red saddle blanket and a hidden rider. */
+export function buildHorse(color = 0x1d1713) {
+  const g = new THREE.Group();
+  const hide = new THREE.MeshStandardMaterial({ color, roughness: 0.55 });
+  const dark = new THREE.MeshStandardMaterial({ color: 0x0d0a08, roughness: 0.7 });
+  const blanket = new THREE.MeshStandardMaterial({ color: 0x9e1b22, roughness: 0.7 });
+  const coat = new THREE.MeshStandardMaterial({ color: 0x1b2a55, roughness: 0.6 });
+  const brass = new THREE.MeshStandardMaterial({ color: 0xd8b04a, roughness: 0.3, metalness: 0.8 });
+  const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.46, 1.25, 4, 10), hide); body.rotation.x = Math.PI / 2; body.position.y = 1.45; g.add(body);
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.3, 0.95, 8), hide); neck.position.set(0, 1.95, 0.95); neck.rotation.x = 0.55; g.add(neck);
+  const head = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.3, 0.7), hide); head.position.set(0, 2.2, 1.4); head.rotation.x = 0.35; g.add(head);
+  for (const x of [-0.1, 0.1]) { const ear = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.16, 6), hide); ear.position.set(x, 2.45, 1.2); g.add(ear); }
+  const mane = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.7, 0.7), dark); mane.position.set(0, 2.2, 0.8); mane.rotation.x = 0.55; g.add(mane);
+  const tail = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.03, 0.9, 6), dark); tail.position.set(0, 1.35, -1.25); tail.rotation.x = -0.35; g.add(tail);
+  const sad = new THREE.Mesh(new THREE.BoxGeometry(0.95, 0.12, 0.8), blanket); sad.position.set(0, 1.93, 0.05); g.add(sad);
+  const legs = [];
+  for (const [x, z] of [[-0.24, 0.72], [0.24, 0.72], [-0.24, -0.72], [0.24, -0.72]]) {
+    const pivot = new THREE.Group(); pivot.position.set(x, 1.2, z);
+    const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.06, 1.2, 6), hide); leg.position.y = -0.6; pivot.add(leg);
+    const hoof = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.09, 0.1, 6), dark); hoof.position.y = -1.18; pivot.add(hoof);
+    g.add(pivot); legs.push(pivot);
+  }
+  const rider = new THREE.Group(); rider.visible = false; rider.position.set(0, 2.0, 0.05);
+  const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.28, 0.85, 10), coat); torso.position.y = 0.5; rider.add(torso);
+  const helm = new THREE.Mesh(new THREE.SphereGeometry(0.2, 10, 8), brass); helm.position.y = 1.08; rider.add(helm);
+  g.add(rider);
+  g.traverse((o) => { if (o.isMesh) o.castShadow = true; });
+  g.userData.wheels = []; g.userData.legs = legs; g.userData.rider = rider; g.userData.horse = true;
+  return g;
+}
+export const HORSE_COLORS = [0x1d1713, 0x6b4a2f, 0xb9b2a6];
+const HORSE_TOP = 14; // m/s: a gallop
+export const gaitName = (v) => { const a = Math.abs(v); return a < 0.5 ? 'STANDING' : a < 3 ? 'WALK' : a < 7 ? 'TROT' : a < 11 ? 'CANTER' : 'GALLOP'; };
 const BIKE_COLORS = [0xb02222, 0x111111, 0xf5b942, 0x2d5a8a, 0xd9dbe0];
 
 export class VehicleSystem {
@@ -74,9 +108,9 @@ export class VehicleSystem {
   }
   add(x, z, yaw, color, kind = 'car') {
     // procedural PBR muscle car (clearcoat) or street bike, both driven by the 6-DOF aerospace vehicle core
-    const bike = kind === 'bike';
-    const mesh = bike ? buildBike(color) : createProceduralMuscleCar({ paintColor: color }).root; mesh.position.set(x, 0.023, z); mesh.rotation.y = yaw; this.scene.add(mesh);
-    const car = { mesh, x, z, yaw, v: 0, kind, color, hw: bike ? 0.4 : 0.95, hl: bike ? 1.15 : 2.3, collider: { minX: 0, maxX: 0, minZ: 0, maxZ: 0, maxY: 1.8, vx: 0, vz: 0, tag: 'PARKED' } };
+    const bike = kind === 'bike', horse = kind === 'horse';
+    const mesh = horse ? buildHorse(color) : bike ? buildBike(color) : createProceduralMuscleCar({ paintColor: color }).root; mesh.position.set(x, horse ? 0 : 0.023, z); mesh.rotation.y = yaw; this.scene.add(mesh);
+    const car = { mesh, x, z, yaw, v: 0, kind, color, hw: horse ? 0.5 : bike ? 0.4 : 0.95, hl: horse ? 1.3 : bike ? 1.15 : 2.3, ridden: 0, phase: 0, collider: { minX: 0, maxX: 0, minZ: 0, maxZ: 0, maxY: 1.8, vx: 0, vz: 0, tag: 'PARKED' } };
     this.updateCollider(car); this.cars.push(car); return car;
   }
   updateCollider(car) {
@@ -88,19 +122,45 @@ export class VehicleSystem {
   nearest(px, pz, r = 3.4) { let best = null, d0 = r; for (const c of this.cars) { const d = Math.hypot(c.x - px, c.z - pz); if (d < d0) { d0 = d; best = c; } } return best; }
   enter(car) {
     this.driving = car; car.v = 0; this.stall = 0;
+    if (car.kind === 'horse') { car.mesh.userData.rider.visible = true; return; } // a horse has no engine core
     car.phys = new AerospaceVehicleCore({ hardpoints: CAR_HARDPOINTS }); car.phys.setPose(car.x, car.z, car.yaw);
   }
   /** Returns a safe spot beside the driver's door. */
   exit(isFree) {
     const car = this.driving; if (!car) return null;
     this.driving = null; car.v = 0; this.updateCollider(car);
+    if (car.kind === 'horse') { car.mesh.userData.rider.visible = false; for (const l of car.mesh.userData.legs) l.rotation.x = 0; }
     const lx = Math.cos(car.yaw), lz = -Math.sin(car.yaw);
     for (const side of [1, -1]) { const x = car.x + lx * 2.3 * side, z = car.z + lz * 2.3 * side; if (isFree(x, z)) return { x, z }; }
     return { x: car.x - Math.sin(car.yaw) * 3.6, z: car.z - Math.cos(car.yaw) * 3.6 };
   }
+  /** A horse: simple gaits (walk to gallop), turns even when slow, stops dead at walls, legs swing with speed. */
+  rideHorse(dt, input, spatialIndex, dynamic) {
+    const car = this.driving, th = input.throttle;
+    const target = th > 0 ? HORSE_TOP * Math.min(1, th) : th < 0 ? -2 : 0;
+    car.v += (target - car.v) * Math.min(1, dt * (Math.abs(target) > Math.abs(car.v) ? 1.5 : 3.5));
+    if (Math.abs(car.v) < 0.05 && target === 0) car.v = 0;
+    car.yaw -= input.steer * dt * 1.7 * Math.min(1, 0.35 + Math.abs(car.v) / 5) / (1 + Math.max(0, Math.abs(car.v) - 6) * 0.09);
+    const ox = car.x, oz = car.z, nx = ox + Math.sin(car.yaw) * car.v * dt, nz = oz + Math.cos(car.yaw) * car.v * dt;
+    const sg = Math.sign(car.v || 1), fx = nx + Math.sin(car.yaw) * car.hl * sg, fz = nz + Math.cos(car.yaw) * car.hl * sg;
+    const list = spatialIndex.queryRadius(nx, nz, 8, this._near).concat(dynamic, this.colliders());
+    let hit = false;
+    for (const c of list) {
+      if (c === car.collider) continue;
+      for (const p of [[fx, fz], [nx, nz]]) if (p[0] > c.minX - 0.5 && p[0] < c.maxX + 0.5 && p[1] > c.minZ - 0.5 && p[1] < c.maxZ + 0.5 && (c.maxY || 20) > 0.4) hit = true;
+      if (hit) break;
+    }
+    if (hit) { this.lastImpact = Math.abs(car.v) * 0.7; car.v = -car.v * 0.15; } else { car.x = nx; car.z = nz; car.ridden += Math.abs(car.v) * dt; }
+    car.phase += Math.abs(car.v) * dt * 1.25;
+    const u = car.mesh.userData, amp = Math.min(0.85, Math.abs(car.v) / 9), bob = Math.abs(car.v) > 0.5 ? Math.abs(Math.sin(car.phase)) * 0.07 * Math.min(1, Math.abs(car.v) / 8) : 0;
+    u.legs.forEach((l, i) => { l.rotation.x = Math.sin(car.phase + (i === 0 || i === 3 ? 0 : Math.PI)) * amp; });
+    car.mesh.position.set(car.x, bob, car.z); car.mesh.rotation.y = car.yaw;
+    this.updateCollider(car);
+  }
   /** input {throttle,-1..1 steer, handbrake}; obstacles(x,z,r) → collider list; howardDist */
   drive(dt, input, spatialIndex, dynamic, howardDist) {
     const car = this.driving; if (!car) return;
+    if (car.kind === 'horse') return this.rideHorse(dt, input, spatialIndex, dynamic);
     // Howard's field: inside 15 m for 1.5 s and the engine dies for 4 s.
     this.field = howardDist < 15 ? this.field + dt : 0;
     if (this.field > 1.5 && this.stall <= 0) this.stall = 4;

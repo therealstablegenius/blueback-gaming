@@ -23,7 +23,7 @@ import { CityLook, createAsphaltTextures } from './truth-ave-realism.js';
 import { CityTraffic } from './truth-ave-traffic.js';
 import { CarRadio, DEFAULT_CAR_RADIO } from './truth-ave-radio.js';
 import { StreetCombat } from './truth-ave-combat.js';
-import { VehicleSystem } from './truth-ave-vehicle.js';
+import { VehicleSystem, gaitName, HORSE_COLORS } from './truth-ave-vehicle.js';
 import { ARSENAL_WEAPONS, ATTACHMENTS, SLOTS, fitFor, effectiveStats, buildGunModel } from './truth-ave-arsenal.js';
 import { TacticalSystem, TACTICAL_CATALOG, TACTICAL_ORDER } from './truth-ave-tactical.js';
 import { bounty } from './truth-ave-combat.js';
@@ -929,8 +929,8 @@ function updateCombatHud(force = false) {
   document.querySelectorAll('#touch .tac-btn').forEach((b) => { b.hidden = !tactical || !tactical.owned.includes(b.dataset.t); });
   const w = armory.equippedWeapon;
   if (state.carHud && vehicles && vehicles.driving) {
-    const ch = state.carHud; $('wp-name').textContent = vehicles.stall > 0 ? 'ENGINE DEAD — HOWARD' : vehicles.driving.kind === 'bike' ? 'STREET BIKE' : 'MUSCLE INTERCEPTOR';
-    $('wp-ammo').className = ''; $('wp-ammo').textContent = `${ch.mph} MPH`; const hu = radio.headUnit(); $('wp-atts').textContent = `GEAR ${ch.gear} · ${ch.rpm} RPM${hu ? ` · ♪ ${hu.freq} ${hu.name}: ${hu.now}` : ''} · [R] radio [ / ] tune`;
+    const ch = state.carHud; $('wp-name').textContent = vehicles.stall > 0 ? 'ENGINE DEAD — HOWARD' : vehicles.driving.kind === 'horse' ? "GUARD'S HORSE" : vehicles.driving.kind === 'bike' ? 'STREET BIKE' : 'MUSCLE INTERCEPTOR';
+    $('wp-ammo').className = ''; $('wp-ammo').textContent = `${ch.mph} MPH`; const hu = radio.headUnit(); $('wp-atts').textContent = vehicles.driving.kind === 'horse' ? `${ch.gear} · W gallop · S rein back · V dismount` : `GEAR ${ch.gear} · ${ch.rpm} RPM${hu ? ` · ♪ ${hu.freq} ${hu.name}: ${hu.now}` : ''} · [R] radio [ / ] tune`;
     return;
   }
   $('wp-name').textContent = w ? w.name.split(' (')[0].toUpperCase() : 'UNARMED';
@@ -1023,11 +1023,12 @@ $('gs-refill').addEventListener('click', () => {
 function toggleCar() {
   if (!running() || !vehicles || state.mode === 'howard') return;
   if (!vehicles.driving && nightmare && nightmare.lycan.on) { // London: paws can't work a gearstick
-    toast('WOLVES CAN\'T DRIVE · turn back first (' + (touchInput.active ? 'WOLF' : 'F') + ')'); audio.caption('No car will take a wolf. Turn back into a man to drive.', 2500); return;
+    toast('WOLVES CAN\'T DRIVE OR RIDE · turn back first (' + (touchInput.active ? 'WOLF' : 'F') + ')'); audio.caption('No car will take a wolf. Turn back into a man to drive.', 2500); return;
   }
   if (vehicles.driving) {
+    const wasHorse = vehicles.driving.kind === 'horse';
     const spot = vehicles.exit((x, z) => !core._hitsHorizontal(x, z, core.y, core.spatialIndex.queryRadius(x, z, 4, [])));
-    core.setPosition(spot.x, spot.z); yaw = vehicles.cars.length ? yaw : yaw; document.body.classList.remove('driving'); vehFX?.detach(); v8.stop(); radio.exitCar(); state.carHud = null;
+    core.setPosition(spot.x, spot.z); yaw = vehicles.cars.length ? yaw : yaw; document.body.classList.remove('driving'); if (!wasHorse) { vehFX?.detach(); v8.stop(); radio.exitCar(); } state.carHud = null;
     armory.viewModel.visible = true; audio.thud(); return;
   }
   let car = vehicles.nearest(core.x, core.z);
@@ -1044,8 +1045,10 @@ function toggleCar() {
     }
   }
   if (!car) { audio.caption('Get right up to a car to take it (traffic stops for you).', 2500); return; }
-  if (car && !car.stolen) { car.stolen = true; if (Math.random() < 0.5) police?.crime(1, 0, car.kind === 'bike' ? 'A WITNESS REPORTED A STOLEN MOTORCYCLE' : 'A WITNESS REPORTED A STOLEN CAR'); }
-  vehicles.enter(car); document.body.classList.add('driving'); if (car.kind !== 'bike') vehFX?.attach(car); v8.start(); radio.enterCar(car.mesh); if (radio.power) radio._apply(); ezDJ(); state.firing = false; armory.viewModel.visible = false;
+  if (car && !car.stolen) { car.stolen = true; if (Math.random() < 0.5) police?.crime(1, 0, car.kind === 'horse' ? 'A GUARD REPORTED A STOLEN HORSE' : car.kind === 'bike' ? 'A WITNESS REPORTED A STOLEN MOTORCYCLE' : 'A WITNESS REPORTED A STOLEN CAR'); }
+  vehicles.enter(car); document.body.classList.add('driving'); state.firing = false; armory.viewModel.visible = false;
+  if (car.kind === 'horse') { audio.playTone(180, 0.25, 'triangle', 0.06); audio.caption('MOUNTED — W to gallop · S to rein back · A/D steer · V to dismount.', 4000); return; }
+  if (car.kind !== 'bike') vehFX?.attach(car); v8.start(); radio.enterCar(car.mesh); if (radio.power) radio._apply(); ezDJ();
   audio.playTone(90, 0.5, 'sawtooth', 0.08); audio.caption('DRIVING — W/S gas & brake · A/D steer · SPACE handbrake · V to get out. Tasks are done on foot.', 4000);
 }
 function equipWeapon(id) {
@@ -1317,6 +1320,7 @@ function updateTasks(dt, pose) {
   prompt.hidden = true; prog.hidden = true;
   if (!t) return;
   if (t.id === 9 && !state.inTruth) return; // Node Nine only inside the fold
+  if (t.horse) return; // a horse task is done mounted: see updateHorseTask
   const { inside } = nearTask(t, state.taskIndex, pose);
   const interact = !!keys.KeyE || touchInput.interact;
   const need = holdTime(t);
@@ -1361,6 +1365,20 @@ function updateTasks(dt, pose) {
   }
   showProgress(state.progress);
   if (state.progress >= 1) completeTask();
+}
+/** London Task 2: walk up to a Life Guard's horse at Horse Guards, press V, and ride 60 m. Runs mounted or on foot. */
+function updateHorseTask(dt) {
+  const t = TASKS[state.taskIndex]; if (!t || !t.horse || !vehicles) return;
+  const prompt = $('prompt'), d = vehicles.driving, w = wpPos(state.taskIndex), near = Math.hypot(core.x - w.x, core.z - w.z);
+  if (d && d.kind === 'horse' && d.guard) {
+    state.horseM = (state.horseM || 0) + Math.abs(d.v) * dt;
+    const left = Math.max(0, Math.ceil(60 - state.horseM));
+    prompt.hidden = false; prompt.textContent = left > 0 ? `GALLOP! RIDE THE GUARD'S HORSE CLEAR · ${left} m TO GO` : 'CLEAN GETAWAY';
+    showProgress(state.horseM / 60);
+    if (state.horseM >= 60) { state.horseM = 0; $('progress').hidden = true; audio.caption("You stole a Life Guard's horse and rode it clear. Whitehall will be talking about this for years.", 4500); completeTask(); }
+  } else if (near < 45) {
+    prompt.hidden = false; prompt.textContent = (state.horseM || 0) > 0 ? `GET BACK ON A GUARD'S HORSE (V) · ${Math.ceil(60 - state.horseM)} m LEFT` : `STEAL A GUARD'S HORSE · walk up to a horse and press [V]${touchInput.active ? ' (CAR button)' : ''}`;
+  }
 }
 function showProgress(p) { $('progress').hidden = false; $('progress-fill').style.width = Math.min(100, p * 100) + '%'; }
 function openTuner() { state.tunerOpen = true; $('tuner').hidden = false; $('tuner-dial').value = Math.round(state.tunerFreq * 10); $('tuner-freq').textContent = state.tunerFreq.toFixed(1); }
@@ -1872,7 +1890,7 @@ function animate() {
     const threat = state.mode === 'howard' && live ? { x: core.x, z: core.z } : combat && combat.gunfireNear() && live ? { x: core.x, z: core.z } : (vehicles && vehicles.driving && Math.abs(vehicles.driving.v) > 6) ? { x: vehicles.driving.x, z: vehicles.driving.z } : howard.active ? { x: howard.x, z: howard.z } : null;
     const near = traffic.update(dt, px, pz, threat);
     if (live) core.dynamic = (transit ? transit.colliders.concat(near) : near).concat(vehicles ? vehicles.colliders() : [], tactical ? tactical.colliders : [], police ? police.colliders() : []);
-    if (vehicles && vehicles.driving && state.phase === 'running') radio.updateInCar(dt, Math.abs(vehicles.driving.v), audio.muted || state.paused || radio.mutedInCar);
+    if (vehicles && vehicles.driving && vehicles.driving.kind !== 'horse' && state.phase === 'running') radio.updateInCar(dt, Math.abs(vehicles.driving.v), audio.muted || state.paused || radio.mutedInCar);
     else radio.update(dt, traffic.nearestRadio(px, pz), audio.muted || state.paused || state.phase !== 'running');
     $('car-radio').classList.toggle('on', radio.visible);
     $('car-radio').classList.toggle('tap', radio.blocked && radio.on);
@@ -1906,7 +1924,7 @@ function animate() {
       if (vehicles.stall > 0 && !state.stallNoted) { state.stallNoted = true; audio.caption("HOWARD'S 11500K FIELD KILLED YOUR ENGINE — get out and run (V).", 3500); }
       if (vehicles.stall <= 0) state.stallNoted = false;
       core.setPosition(driving.x, driving.z);
-      state.carHud = v8.update(dt, state.runTime, driving.phys, vehicles.stall > 0, audio.muted || state.paused);
+      state.carHud = driving.kind === 'horse' ? { mph: Math.round(Math.abs(driving.v) * 2.237), gear: gaitName(driving.v), rpm: '' } : v8.update(dt, state.runTime, driving.phys, vehicles.stall > 0, audio.muted || state.paused);
       // Ezmerelda: route to the current task, watch the police
       ez.show(true);
       if (state.mode !== 'howard' && waypoints[state.taskIndex]) { const w = wpPos(state.taskIndex), tk = TASKS[Math.min(state.taskIndex, 8)]; ez.route({ x: w.x, z: w.z, label: cityText(tk.zone).toLowerCase().replace(/\b([a-z])/g, (m) => m.toUpperCase()) }); }
@@ -1959,8 +1977,9 @@ function animate() {
     if (driving) {
       $('prompt').hidden = true; $('progress').hidden = true;
       const t = TASKS[state.taskIndex];
-      if (t && Math.hypot(core.x - wpPos(state.taskIndex).x, core.z - wpPos(state.taskIndex).z) < 25) { $('prompt').hidden = false; $('prompt').textContent = 'GET OUT [V] — TASKS ARE DONE ON FOOT'; }
+      if (t && !t.horse && Math.hypot(core.x - wpPos(state.taskIndex).x, core.z - wpPos(state.taskIndex).z) < 25) { $('prompt').hidden = false; $('prompt').textContent = 'GET OUT [V] — TASKS ARE DONE ON FOOT'; }
     } else updateTasks(dt, pose);
+    updateHorseTask(dt);
     if (nightmare) { updateNightmare(dt, !!driving); if (state.phase !== 'running') { draw(); return; } }
     updateTruthAve(dt, pose);
     if (state.phase !== 'running') { draw(); return; }
@@ -2218,6 +2237,9 @@ async function boot() {
   police = new PoliceSystem(scene, { audio, low: LOW });
   vehFX = new VehicleFX(scene, LOW);
   vehicles = new VehicleSystem(scene);
+  if (CITY.id === 'ldn' && waypoints[1]) { // the Life Guard's horses stand beside the Horse Guards waypoint, ready to be stolen (V)
+    const hw = wpPos(1); HORSE_COLORS.forEach((c, k) => { const h = vehicles.add(hw.x - 5, hw.z + (k - 1) * 4.2, Math.PI / 2 + (k - 1) * 0.25, c, 'horse'); h.guard = true; });
+  }
   radio.setLinks([...(CITY.radio || DEFAULT_CAR_RADIO), ...(save.radioLinks || [])]);
   $('radio-links').value = (save.radioLinks || []).join('\n');
   if (live) atlas.loadBusinesses(LOW ? 90 : 240).then((n) => { if (n) { $('osm-credit').hidden = false; toast(`${n} real Kansas City businesses on the map (OpenStreetMap).`); } }).catch(() => {});

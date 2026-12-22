@@ -15,6 +15,7 @@ import * as THREE from './three.module.js';
 import { buildHuman, animateHuman } from './truth-ave-humans.js';
 import { RAIL } from './truth-ave-atlas.js';
 import { CITY } from './truth-ave-city.js';
+import { NeuroKineticAvatarEngine, EMOTION_VECTORS } from './truth-ave-neurokinetic.js';
 
 const CAR_COLORS = [0x1c1d22, 0xd9dbe0, 0x8a8f96, 0x2b3a55, 0x6b1d1d, 0x3d4a3a, 0xc7c2b6, 0x101418, 0x5b6470, 0x7a2f12, 0x2d5a8a];
 const SKIN = [0x3b2219, 0x4a2e22, 0x5a3727, 0x6b4430, 0x8a5a3c, 0x9a6b4c, 0xb98a68, 0xd6a88a, 0xe8c4a8];
@@ -140,7 +141,7 @@ export class CityTraffic {
 
   /* ---------- people ---------- */
   buildPeople(n) {
-    this.people = [];
+    this.people = []; this._lp = { x: 0, y: 1.65, z: 1 };
     for (let i = 0; i < n; i++) {
       const h = 1.55 + Math.random() * 0.35;
       const mesh = buildHuman({ height: h, build: pick(['lean', 'sturdy', 'lanky', 'strong']), skin: pick(SKIN), top: pick(CLOTH), jacket: pick(CLOTH), legs: pick(CLOTH), shoes: pick(CLOTH), hair: Math.random() < 0.7 ? pick([0x120d0a, 0x241812, 0x3b2a1a, 0x6b5a48]) : null });
@@ -175,15 +176,32 @@ export class CityTraffic {
         p.vx = l.alongZ ? 0 : d * p.speed; p.vz = l.alongZ ? d * p.speed : 0; p.on = true; p.mesh.visible = true; p.flee = 0; p.down = 0; p.mesh.rotation.x = 0;
       }
       let vx = p.vx, vz = p.vz, sp = p.speed, stress = 0;
+      const talking = p === this.talker && this.audio?.chatBusy && !threat && p.flee <= 0;
+      if (talking) { vx = 0; vz = 0; sp = 0; }
       if (threat) {
         const dx = p.x - threat.x, dz = p.z - threat.z, d = Math.hypot(dx, dz);
         if (d < 25) { p.flee = 3; vx = dx / d * 5.2; vz = dz / d * 5.2; sp = 5.2; stress = 1; }
       }
       if (p.flee > 0 && sp < 5) { p.flee -= dt; if (!threat) { const n = Math.hypot(vx, vz) || 1; vx = vx / n * 4.6; vz = vz / n * 4.6; sp = 4.6; stress = 1; } }
       p.x += vx * dt; p.z += vz * dt;
-      p.mesh.position.set(p.x, 0, p.z); p.mesh.rotation.y = Math.atan2(vx, vz);
+      p.mesh.position.set(p.x, 0, p.z);
+      if (talking) p.mesh.rotation.y = Math.atan2(px - p.x, pz - p.z); else p.mesh.rotation.y = Math.atan2(vx, vz); // a speaker stops and faces the runner
       animateHuman(p.mesh, dt, sp, stress, { lookBack: stress > 0 });
+      this.talkHead(p, dt, talking, px, pz);
     }
+  }
+
+  /** The speaker's body: breathing, a turn shared across spine, neck and head, and an emotion-driven tilt; eased back to neutral afterwards. */
+  talkHead(p, dt, talking, px, pz) {
+    const rig = p.mesh.userData.rig;
+    if (!rig?.head) return;
+    if (talking && !p.nk) { p.nk = new NeuroKineticAvatarEngine({ spine: rig.spine, chest: rig.chestJ, neck: rig.neck, head: rig.head }, null); p.nk.setEmotion(EMOTION_VECTORS.ENGAGED); }
+    if (!p.nk) return;
+    const ry = p.mesh.rotation.y, dx = px - p.x, dz = pz - p.z, c = Math.cos(ry), s = Math.sin(ry);
+    if (talking) { this._lp.x = dx * c - dz * s; this._lp.z = dx * s + dz * c; this._lp.y = 1.65; } // the runner in the speaker's local frame
+    else { this._lp.x = 0; this._lp.z = 1; this._lp.y = 1.65; p.nk.setEmotion(EMOTION_VECTORS.NEUTRAL); }
+    p.nk.update(dt, 0, this._lp, null);
+    if (!talking && Math.abs(p.nk.springs.headYaw.x) < 0.01 && Math.abs(p.nk.springs.spineYaw.x) < 0.01) { rig.head.rotation.set(0, 0, 0); rig.spine.rotation.y = 0; rig.neck.rotation.set(0, 0, 0); p.nk = null; }
   }
 
   /** Street talk: a pedestrian within earshot speaks a line from the city's chatter list (London only), never the same one twice running. */
@@ -205,7 +223,7 @@ export class CityTraffic {
     }
     const i = this.chatDeck[this.chatDeck.length - 1];
     if (this.audio.chatter(L[i])) {
-      this.chatDeck.pop(); this.lastChat = i; this.chatHeard.add(key(L[i]));
+      this.talker = near; this.chatDeck.pop(); this.lastChat = i; this.chatHeard.add(key(L[i]));
       try { localStorage.setItem('ta-chat-heard', JSON.stringify([...this.chatHeard])); } catch {}
       this.chatCd = (16 + Math.random() * 14) * [0, 2, 1, 0.5][lv]; } else this.chatCd = 3;
   }
