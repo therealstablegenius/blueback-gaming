@@ -1,26 +1,28 @@
 /**
  * Truth Ave — city profiles. The same game (9 tasks, the Fold, Howard) runs on more than one real city.
- *   kc  — Kansas City, MO (the original; every value here is the one the game always used)
+ *   kc  — Kansas City, MO (Census centerlines and game landmarks)
  *   stl — St. Louis, MO: Washington Ave & Tucker, the Gateway Arch, Kiener Plaza, Laclede's Landing,
  *         North Broadway, Union Station, Busch Stadium, City Hall, the Old Courthouse, and parody food spots
  * The city comes from window.__TA_CITY (st-louis.html sets it) or ?city=stl; anything else is Kansas City.
- * Street lines are straight approximations of the real streets; buildings stream from OpenStreetMap when online.
+ * Outside the KC layer, street lines are straight approximations of the real streets; buildings stream from OpenStreetMap when online.
  */
 import { makeGeodesic, KCMO_GEODESIC_ANCHOR } from './truth-ave-core.js';
 import { overseasLinks } from './bb-music.js';
 
+// Keep the original local origin (lat: 39.1068, lon: -94.5558) for saves and peers.
+// KC street junctions use TIGER/Line 2025. The safe house, Fold and mission props are fictional.
 const KC = {
   id: 'kc', name: 'Kansas City', short: 'KC', grid: 'KCMO GRID', police: 'KCPD', title: 'KANSAS CITY: TRUTH AVE RELAY', game: 'Truth Ave',
   anchor: KCMO_GEODESIC_ANCHOR,
   landmarks: [
-    { id: 1, name: 'HOME SAFE HOUSE (NORTHEAST)', lat: 39.1082, lon: -94.5525, task: '1. Sync Q32.32 Safe House Deck' },
-    { id: 2, name: 'INDEPENDENCE AVE & THE PASEO', lat: 39.1068, lon: -94.5558, task: '2. Inject Telemetry at Independence Pod' },
-    { id: 3, name: 'CLIFF DRIVE SCENIC OVERLOOK', lat: 39.1124, lon: -94.5510, task: '3. Align Cliff Drive Signal Dish' },
-    { id: 4, name: 'THE PASEO & 12TH ST FOUNTAIN', lat: 39.0989, lon: -94.5561, task: '4. Cool Core in The Paseo Fountain' },
-    { id: 5, name: '18TH & VINE JAZZ DISTRICT', lat: 39.0912, lon: -94.5554, task: '5. Match Live 18th & Vine Radio' },
-    { id: 6, name: 'PROSPECT AVE & 18TH ST CORRIDOR', lat: 39.0911, lon: -94.5508, task: '6. Recover Prospect Ave Dead-Drop' },
-    { id: 7, name: 'PROSPECT & TRUMAN RELAY SPIRE', lat: 39.0956, lon: -94.5507, task: '7. Survive 11500K Singularity Hold' },
-    { id: 8, name: 'TRUTH AVE QUANTUM FOLD PORTAL', lat: 39.1025, lon: -94.5532, task: '8. Manifest Truth Ave Gate' },
+    { id: 1, name: 'HOME SAFE HOUSE (NORTHEAST)', lat: 39.1082, lon: -94.55232, task: '1. Sync Q32.32 Safe House Deck' },
+    { id: 2, name: 'INDEPENDENCE AVE & THE PASEO', lat: 39.106769, lon: -94.563426, task: '2. Inject Telemetry at Independence Pod' },
+    { id: 3, name: 'CLIFF DRIVE SCENIC OVERLOOK', lat: 39.114343, lon: -94.557939, task: '3. Align Cliff Drive Signal Dish' },
+    { id: 4, name: 'THE PASEO & 12TH ST FOUNTAIN', lat: 39.099255, lon: -94.563540, task: '4. Cool Core in The Paseo Fountain' },
+    { id: 5, name: '18TH & VINE JAZZ DISTRICT', lat: 39.091232, lon: -94.563359, task: '5. Match Live 18th & Vine Radio' },
+    { id: 6, name: 'PROSPECT AVE & 18TH ST CORRIDOR', lat: 39.090807, lon: -94.551811, task: '6. Recover Prospect Ave Dead-Drop' },
+    { id: 7, name: 'PROSPECT & TRUMAN RELAY SPIRE', lat: 39.094790, lon: -94.551611, task: '7. Survive 11500K Singularity Hold' },
+    { id: 8, name: 'TRUTH AVE QUANTUM FOLD PORTAL', lat: 39.10229, lon: -94.5532, task: '8. Manifest Truth Ave Gate' },
     { id: 9, name: 'CORE INVERSION NODE (TRUTH AVE)', lat: 39.1048, lon: -94.5532, task: '9. Sever Soul-Ledger Inside Fold' },
   ],
   arterials: [
@@ -32,11 +34,11 @@ const KC = {
     { name: 'CLIFF DRIVE', lat1: 39.1124, lon1: -94.5620, lat2: 39.1124, lon2: -94.5420, width: 12 },
   ],
   arterialOSM: /independence avenue|the paseo|prospect avenue|truman road|east 18th street|cliff drive/i,
-  truth: { lat1: 39.1025, lat2: 39.1065, lon: -94.5532, width: 10 },
+  truth: { lat1: 39.10229, lat2: 39.1065, lon: -94.5532, width: 10 },
   rail: { z: -712, x0: -1400, x1: 1800 },
-  parked: [[276, -142, 0], [16, 22, 0], [-14, 860, Math.PI], [70, 1722.5, Math.PI / 2], [446, 1270, 0], [212, 498, Math.PI / 2]],
+  parked: [[287, -143, 0], [-540, 18, Math.PI / 2], [-656, 805, Math.PI], [-555, 1729, Math.PI / 2], [356, 1280, 0], [195, 43, Math.PI / 2]],
   osmBbox: '39.0880,-94.5640,39.1160,-94.5440',
-  offline: [39.0880, -94.5600, 39.1140, -94.5460],
+  offline: [39.0880, -94.5640, 39.1160, -94.5440],
   ground: [200, 700],
   sentinels: [
     { a: [-120, 6], b: [200, 6], base: 'marcus' },
@@ -602,7 +604,9 @@ const LDN = makeCity({
     { name: 'ST KATHARINE WAY', lat1: 51.5068, lon1: -0.0760, lat2: 51.5068, lon2: -0.0725, width: 14 },
     { name: 'TOWER BRIDGE APPROACH', lat1: 51.5100, lon1: -0.0727, lat2: 51.5068, lon2: -0.0727, width: 14 },
   ],
-  arterialOSM: /strand|fleet street|cannon street|westminster bridge|whitehall|parliament street|lancaster place|waterloo bridge|southwark street|the cut|london bridge|king william street|great tower street|tower hill|tower bridge|st katharine/i,
+  // Match complete names. Duncannon Street is not Cannon Street. Keep Strand
+  // Underpass out of the flat road layer until it supports separate levels.
+  arterialOSM: /^(?:strand(?: underpass)?|fleet street|cannon street|westminster bridge(?: road)?|whitehall|parliament street|lancaster place|waterloo bridge|southwark street|the cut|london bridge|king william street|great tower street|tower hill|tower bridge(?: approach)?|st katharine(?:'s)? way)$/i,
   truth: { lat1: 51.5003, lat2: 51.5040, lon: -0.1275, width: 10 },
   railLat: 51.5030, railLon: [-0.1150, -0.0890],
   osmBbox: '51.4985,-0.1300,51.5145,-0.0725',

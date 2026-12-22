@@ -18,7 +18,7 @@ export const STOREFRONTS = Object.freeze([
   { file: 'gem_theatre', road: 'E 18TH ST', lon: -94.5628, side: 'N', size: [17.7, 12.6, 7.0, 8] },
   { file: 'jazz_museum_district', road: 'E 18TH ST', lon: -94.5628, side: 'S', size: [17.7, 12.6, 7.0, 8] },
   { file: 'ruby_jeans_juicery', road: 'E 18TH ST', lon: -94.5603, side: 'S', size: [14.7, 13.4, 8.3, 4.7] },
-  { file: 'arthur_bryants', road: 'E 18TH ST', lon: -94.5576, side: 'N', size: [17.7, 11.6, 6.5, 4.7] },
+  { file: 'arthur_bryants', road: 'E 18TH ST', lon: -94.5579, side: 'N', size: [17.7, 11.6, 6.5, 4.7] },
   { file: 'hilaal_halal_market', road: 'INDEPENDENCE AVE', lon: -94.5602, side: 'N', size: [13.7, 11.6, 6.5, 4.7] },
   { file: 'mercado_fresco', road: 'INDEPENDENCE AVE', lon: -94.5640, side: 'S', size: [17.7, 13.6, 7.5, 4.7] },
   { file: 'united_market', road: 'INDEPENDENCE AVE', lon: -94.5505, side: 'N', size: [23.7, 14.6, 8.0, 4.7] },
@@ -28,6 +28,8 @@ const SIDEWALK = 3.6, AWNING = 1.5;
 function lotFor(atlas, s) {
   const road = ROAD(s.road); if (!road) return null;
   const c = atlas.latLonToMeters(road.lat1, s.lon);
+  const lane = atlas.kcMap?.lanes.find(l => l.name === s.road);
+  if (lane) c.z = lane.sample(c.x, 0).z;
   const n = s.side === 'N' ? -1 : 1;            // outward normal in z (north is -z)
   const [w, d, front] = s.size, near = road.width / 2 + SIDEWALK;
   const z0 = c.z + n * near, z1 = c.z + n * (near + d + 1);

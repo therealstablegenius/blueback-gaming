@@ -6,6 +6,7 @@
  */
 import { SilhouetteDialogueCore, STANCE_STATES } from './truth-ave-silhouette.js';
 import * as THREE from './three.module.js';
+import { deckBounds, clearDecks } from './london-crossings.js';
 import { labelSprite } from './truth-ave-atlas.js';
 import { worldPBR, kitOn, QUALITY_LOW } from './kc-kit.js';
 import { shop } from './stl-landmarks.js';
@@ -98,6 +99,12 @@ export function buildLondon(atlas, set) {
   // --- The Thames: water quads along the centreline; walls except where a bridge crosses.
   const water = new THREE.MeshStandardMaterial({ color: 0x3d4a48, roughness: 0.12, metalness: 0.2, envMapIntensity: 1.2 });
   const bridgePts = BRIDGES.map((b) => ({ ...b, p: M(b.lat, b.lon) }));
+  const deckLength = RIVER_W + 60;
+  atlas.bridgeDecks = bridgePts.map(b => deckBounds(b, deckLength));
+  // Reserve the complete deck and both landings before either building generator runs.
+  for (const d of atlas.bridgeDecks) atlas.keepClear.push({
+    minX:d.minX-4, maxX:d.maxX+4, minZ:d.minZ-4, maxZ:d.maxZ+4
+  });
   for (let i = 0; i < THAMES.length - 1; i++) {
     const a = M(...THAMES[i]), b = M(...THAMES[i + 1]), dx = b.x - a.x, dz = b.z - a.z, len = Math.hypot(dx, dz);
     const q = new THREE.Mesh(new THREE.PlaneGeometry(RIVER_W, len + RIVER_W * 0.5), water); q.rotation.x = -Math.PI / 2; q.rotation.z = -Math.atan2(dx, dz);
@@ -109,14 +116,15 @@ export function buildLondon(atlas, set) {
       const t = (k + 0.5) / steps, cx = a.x + dx * t, cz = a.z + dz * t;
       if (bridgePts.some((bp) => Math.hypot(bp.p.x - cx, bp.p.z - cz) < 30)) continue;
       const hw = Math.abs(dx) > Math.abs(dz) ? 22 : RIVER_W / 2 - 8, hd = Math.abs(dx) > Math.abs(dz) ? RIVER_W / 2 - 8 : 22;
-      atlas.addCollider({ minX: cx - hw, maxX: cx + hw, minZ: cz - hd, maxZ: cz + hd, maxY: 6, tag: 'RIVER_THAMES' });
+      const wall = { minX: cx - hw, maxX: cx + hw, minZ: cz - hd, maxZ: cz + hd, maxY: 6, tag: 'RIVER_THAMES' };
+      for (const piece of clearDecks(wall, atlas.bridgeDecks)) atlas.addCollider(piece);
     }
   }
   sign('RIVER THAMES', '#9fe8ff', M(51.5094, -0.1010).x, 6, M(51.5094, -0.1010).z, 64, 1.6);
 
   // --- Bridges: road decks at street level so you can drive or run across.
   for (const b of bridgePts) {
-    const len = RIVER_W + 60, w = b.foot ? 6 : 22, deck = b.along === 'x' ? box(len, 0.4, w, new THREE.MeshStandardMaterial({ color: 0x3a3d42, roughness: 0.8 }), b.p.x, 0.12, b.p.z) : box(w, 0.4, len, new THREE.MeshStandardMaterial({ color: 0x3a3d42, roughness: 0.8 }), b.p.x, 0.12, b.p.z);
+    const len = deckLength, w = b.foot ? 6 : 22, deck = b.along === 'x' ? box(len, 0.4, w, new THREE.MeshStandardMaterial({ color: 0x3a3d42, roughness: 0.8 }), b.p.x, 0.12, b.p.z) : box(w, 0.4, len, new THREE.MeshStandardMaterial({ color: 0x3a3d42, roughness: 0.8 }), b.p.x, 0.12, b.p.z);
     deck.receiveShadow = true; deck.castShadow = false;
     const rail = new THREE.MeshStandardMaterial({ color: b.color, roughness: 0.5, metalness: 0.3 });
     for (const s of [-1, 1]) b.along === 'x' ? box(len, 1.1, 0.4, rail, b.p.x, 0.85, b.p.z + s * w / 2) : box(0.4, 1.1, len, rail, b.p.x + s * w / 2, 0.85, b.p.z);

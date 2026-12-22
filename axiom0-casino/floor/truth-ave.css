@@ -322,17 +322,17 @@ body:not([data-phase="running"]) #bb-chat, body:not([data-phase="running"]) #bb-
 .photo-hero[hidden] { display: none; }
 
 
-/* London-only launch: short/mobile screens scroll from the actual top;
+/* London and Kansas City launch: short/mobile screens scroll from the actual top;
    preserve the whole original 3:1 establishing plate and all actions. */
-body[data-city="ldn"] #intro-screen {
+body:is([data-city="ldn"], [data-city="kc"]) #intro-screen {
   justify-content: safe center; padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
   touch-action: pan-y;
 }
-body[data-city="ldn"] #intro-screen > * { flex-shrink: 0; min-width: 0; max-width: 100%; }
-body[data-city="ldn"] #photo-truth-hero { width: min(100%, 980px, 90vh); height: auto; max-height: none; object-fit: contain; }
-body[data-city="ldn"] #intro-screen :is(.story-intro,.subtitle) { max-width: min(760px, 100%); }
-body[data-city="ldn"] #intro-screen h1 { overflow-wrap: anywhere; }
-body[data-city="ldn"] #intro-screen .btn:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
+body:is([data-city="ldn"], [data-city="kc"]) #intro-screen > * { flex-shrink: 0; min-width: 0; max-width: 100%; }
+body:is([data-city="ldn"], [data-city="kc"]) #photo-truth-hero { width: min(100%, 980px, 90vh); height: auto; max-height: none; object-fit: contain; }
+body:is([data-city="ldn"], [data-city="kc"]) #intro-screen :is(.story-intro,.subtitle) { max-width: min(760px, 100%); }
+body:is([data-city="ldn"], [data-city="kc"]) #intro-screen h1 { overflow-wrap: anywhere; }
+body:is([data-city="ldn"], [data-city="kc"]) #intro-screen .btn:focus-visible { outline: 3px solid var(--cyan); outline-offset: 2px; }
 
 body[data-city="ldn"] #london-keyart-caption { margin: -8px auto 12px; }
 
@@ -479,3 +479,26 @@ body.subs-l[data-city="ldn"] #ldn-msgs.tight > #voice-caption { font-size: 13px;
 #talk-form { position: fixed; bottom: 64px; left: 50%; transform: translateX(-50%); z-index: 43; width: min(520px, 90vw); }
 #talk-form input { width: 100%; box-sizing: border-box; padding: 10px 14px; background: rgba(5,6,10,.95); border: 1px solid rgba(245,185,66,.7); border-radius: 6px; color: #f8fafc; font-size: 14px; }
 #talk-btn { position: fixed; right: 14px; bottom: 150px; z-index: 42; touch-action: none; user-select: none; }
+
+/* Truth Ave uses its own district art and the existing controller-only phone drawer. */
+#kc-districts { display: grid; grid-template-columns: 1fr 1.35fr 1fr; width: min(960px, 100%); gap: 4px;
+  border-radius: 14px; overflow: hidden; background: #171b28; box-shadow: 0 12px 36px #0009; }
+#kc-districts img { width: 100%; height: clamp(118px, 28vh, 300px); object-fit: cover; object-position: center 48%; }
+#kc-districts ~ #photo-truth-hero { display: none; }
+#kc-districts + p { margin: 8px 0 18px; line-height: 1.55; color: #b9c7d6; }
+body[data-city="kc"] #intro-screen .btn { min-height: 48px; max-width: calc(100% - 12px); }
+body[data-city="kc"] #intro-screen input { max-width: 100%; }
+body[data-city="kc"] .telemetry-box div { white-space: normal; overflow-wrap: anywhere; overflow: visible; }
+body[data-city="kc"] .center-top > #combat-top { position: static; transform: none; flex-wrap: wrap; justify-content: center; }
+body[data-city="kc"]:has(#combat-hud[hidden]) .center-top > #combat-top { display: none; }
+body[data-city="kc"] #kc-source { color: #aec2d6; font-size: 10px; }
+body[data-city="kc"] #ph-sheet .telemetry-box { font-size: 12px; line-height: 1.55; }
+body[data-city="kc"] #ph-sheet .telemetry-box [hidden] { display: none !important; }
+body[data-city="kc"]:not(.ph-on) .task-box { max-width: 32vw; }
+body[data-city="kc"]:not(.ph-on) #weapon-panel { bottom: 34px; }
+body[data-city="kc"]:not(.ph-on) #event-toast { top: 25vh; max-width: 30vw; }
+@media (min-width: 960px) {
+  body[data-city="kc"]:not(.ph-on) #voice-caption { width: min(680px, calc(100vw - 732px)); max-width: none; bottom: 136px; }
+  body[data-city="kc"]:not(.ph-on) #bb-chat-btn { bottom: max(var(--bbc-bottom), 290px); }
+}
+body[data-city="kc"]:not(.ph-on) #ez-nav { top: 112px; max-width: 36vw; }

@@ -28,7 +28,7 @@ export const SEAL_TICKS = SUBTICKS_HZ;  // one sealed block a second
 export const TICK_BYTES = 144;          // tick, position x/y/z and velocity x/y/z (128-bit each), 5 float64
 export const EYE = 1.75;
 
-// WGS84 ellipsoid (geodesic anchor: Independence Ave & The Paseo, KCMO)
+// WGS84 ellipsoid (legacy game origin, KCMO)
 const WGS84_A = 6378137.0;
 const WGS84_F = 1.0 / 298.257223563;
 const WGS84_E2 = WGS84_F * (2.0 - WGS84_F);

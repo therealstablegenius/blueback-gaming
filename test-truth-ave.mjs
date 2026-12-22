@@ -267,7 +267,7 @@ test('stolen cars: drive forward, bounce off buildings, and parked cars stay cle
  assert.ok(car.z > -30, 'car never passes through the wall');
  assert.ok(car.z < -5, 'car actually drove');
  assert.ok(At.PARKED_SPOTS.length >= 6);
- assert.ok(At.PARKED_SPOTS.some(([x, z]) => x === 70 && z === 1722.5), '18th & Vine car moved out of the building');
+ assert.ok(At.PARKED_SPOTS.some(([x, z]) => x === -555 && z === 1729), '18th & Vine car moved out of the building');
 });
 
 test('PC movement (EngineFeelCore): no catapult — walk/sprint settle to target speed, air speed never builds up, jump 8.6 m/s, momentum slide decays', async () => {
@@ -1498,4 +1498,81 @@ test('Show-Me Bullet narration reads the visible shuffled choices, never the cor
  assert.match(readFileSync('deploy/build-casino.mjs','utf8'),/'bullet-quiz-voice.js'/);
  assert.ok(states.some(s=>s.active&&s.status==='reading'));
  const stalled=V.createQuizVoice({synth:{speak(){},cancel(){}},Utterance,startTimeoutMs:5}); assert.equal(stalled.read(q),true); await new Promise(r=>setTimeout(r,20)); assert.equal(stalled.status,'error'); assert.equal(stalled.active,false);
+});
+
+test('KC local atlas uses the same named junctions for GPS, Prospect routes and tasks', async () => {
+ await floor('kc-centerlines.js');
+ const {makeKCMap} = await floor('kc-streets.js'), geo = C.makeGeodesic(), kc = makeKCMap(geo);
+ const {STREET_JOBS} = await floor('prospect-core.js');
+ assert.equal(kc.count, 89);
+ assert.equal(kc.paths.filter(p => p.name === 'Cliff Dr').length, 2, 'separate pieces at the map edge');
+ assert.equal(kc.locate(5500, -2200).street, 'OFF STREET');
+ for (const [i, lat, lon, first, second] of [
+  [1,39.106769,-94.563426,'INDEPENDENCE AVE','THE PASEO'],
+  [3,39.099255,-94.563540,'THE PASEO','E 12TH ST'],
+  [4,39.091232,-94.563359,'E 18TH ST','VINE ST'],
+  [5,39.090807,-94.551811,'PROSPECT AVE','E 18TH ST'],
+  [6,39.094790,-94.551611,'PROSPECT AVE','E TRUMAN RD']
+ ]) {
+  const t = CITYMOD.CITIES.kc.landmarks[i], p = geo.toMeters(t.lat,t.lon), q = geo.toMeters(lat,lon);
+  assert.ok(Math.hypot(p.x-q.x,p.z-q.z)<0.2);
+  const here = kc.locate(p.x,p.z);
+  assert.deepEqual([here.street,here.cross.split(' · ')[0]].sort(), [first,second].sort());
+  assert.ok(STREET_JOBS.some(j => j.steps.some(s => s.lat === lat && s.lon === lon)));
+ }
+ for (const lane of kc.lanes) for (let s = lane.lo; s <= lane.hi; s += 5) {
+  const p = lane.sample(s), gps = geo.toLatLon(p.x,p.z), round = geo.toMeters(gps.lat,gps.lon);
+  assert.ok(Math.hypot(round.x-p.x,round.z-p.z)<0.001);
+  assert.ok(Math.abs(Math.hypot(p.dx,p.dz)-1)<1e-8);
+ }
+});
+
+test('KC offline mesh, safe parking, lamps, sidewalks, mission clearance and fictional Fold', async () => {
+ const {KCMOStreetAtlasEngine, PARKED_SPOTS} = await floor('truth-ave-atlas.js');
+ const {makeKCMap} = await floor('kc-streets.js');
+ const a = new KCMOStreetAtlasEngine({add(){}}, {low:true});
+ a.kcMap = makeKCMap(a.geo);
+ const ctx = { measureText:()=>({width:100}), fillRect(){}, strokeRect(){}, fillText(){} };
+ const old = globalThis.document;
+ try {
+  globalThis.document = {createElement:()=>({getContext:()=>ctx})};
+  await a.buildKansasCity(false);
+ } finally { if (old === undefined) delete globalThis.document; else globalThis.document = old; }
+ assert.equal(new Set(a.roadSegments.map(r=>r.streetName)).size,89);
+ assert.ok(a.streetLamps.length && a.streetLamps.every(p => Number.isFinite(p.x+p.z)));
+ const clear = (x,z,r) => !a.colliders.some(c => x+r >= c.minX && x-r <= c.maxX && z+r >= c.minZ && z-r <= c.maxZ);
+ for (const [x,z] of PARKED_SPOTS) assert.ok(clear(x,z,2.4), 'parked inside structure '+[x,z]);
+ for (const w of a._waypoints) if (!w.y) assert.ok(clear(w.worldPos.x,w.worldPos.z,0.42), w.name);
+ for (const lane of a.kcMap.lanes) for (let s = lane.lo; s <= lane.hi; s += 2) {
+  const {x,z} = lane.sample(s);
+  assert.ok(clear(x,z,1.1), lane.name+' blocked at '+[x,z]);
+ }
+ const t = a.truthAve, z = (t.northZ+t.southZ)/2;
+ assert.notEqual(a.getPlayerLocationTelemetry(t.x,z).street, 'TRUTH AVE');
+ a.openTruthAve();
+ assert.equal(a.getPlayerLocationTelemetry(t.x,z).street, 'TRUTH AVE');
+});
+
+test('London deck cuts clear the full crossing without deleting adjacent river walls', async () => {
+ const {clearDecks, deckBounds} = await floor('london-crossings.js');
+ const wall = {minX:-20,maxX:20,minZ:-70,maxZ:70,maxY:6,tag:'RIVER_THAMES'};
+ for (const along of ['x','z']) for (const foot of [false,true]) {
+  const deck = deckBounds({p:{x:0,z:0},along,foot},280);
+  const rest = clearDecks(wall,[deck]);
+  for (let x=-19.5; x<20; x++) for (let z=-69.5; z<70; z++) {
+   const blocked = rest.some(r=>x>r.minX&&x<r.maxX&&z>r.minZ&&z<r.maxZ);
+   assert.equal(blocked, Math.abs(along==='x'?z:x) > (foot?3:11));
+  }
+  assert.ok(rest.every(r=>r.tag===wall.tag&&r.maxY===6));
+ }
+});
+
+test('London keeps distinct approach streets when filtering duplicate OSM arterial names', () => {
+ const filter = CITYMOD.CITIES.ldn.arterialOSM;
+ for (const name of ['Duncannon Street', 'London Bridge Street', 'Whitehall Place', 'Whitehall Court', 'Tower Bridge Road']) {
+  assert.equal(filter.test(name), false, name);
+ }
+ for (const name of ['Cannon Street', 'LONDON BRIDGE', 'Whitehall', 'Tower Bridge', 'Tower Bridge Approach', 'Westminster Bridge Road', 'Strand Underpass']) {
+  assert.equal(filter.test(name), true, name);
+ }
 });

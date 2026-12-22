@@ -28,8 +28,8 @@ export const TRAIN = { z: RAIL.z, x0: RAIL.x0, x1: RAIL.x1, speed: 14, cars: 26,
 export class CityTraffic {
   constructor(scene, roadSegments, opts = {}) {
     this.scene = scene; this.low = !!opts.low; this.audio = opts.audio || null; this.t = 0;
-    this.lanes = [];
-    for (const r of roadSegments) {
+    this.lanes = opts.lanes || [];
+    if (!opts.lanes) for (const r of roadSegments) {
       if (!r.arterial) continue;
       const alongZ = r.x1 === r.x2, off = (r.width / 2 - 2.4) * (CITY.leftHand ? -1 : 1); // London drives on the left
       const lo = alongZ ? Math.min(r.z1, r.z2) : Math.min(r.x1, r.x2), hi = alongZ ? Math.max(r.z1, r.z2) : Math.max(r.x1, r.x2);
@@ -66,6 +66,11 @@ export class CityTraffic {
     this._m = new THREE.Matrix4(); this._q = new THREE.Quaternion(); this._p = new THREE.Vector3(); this._s = new THREE.Vector3(1, 1, 1); this._hide = new THREE.Matrix4().makeScale(0, 0, 0);
   }
   density() { return 0.55 + 0.45 * Math.sin(this.t / 70) * Math.sin(this.t / 23 + 1); } // rush hours and lulls
+  nearLane(l, x, z, range) {
+    if (!l.sample) return (l.alongZ ? Math.abs(l.fixed - x) : Math.abs(l.fixed - z)) < range;
+    const pt = l.sample(l.alongZ ? z : x);
+    return Math.hypot(pt.x - x, pt.z - z) < range;
+  }
   updateCars(dt, px, pz) {
     const want = Math.max(0.35, this.density());
     for (const car of this.cars) {
@@ -73,7 +78,7 @@ export class CityTraffic {
         car.wait -= dt;
         if (car.wait > 0 || Math.random() > want) { if (car.wait <= 0) car.wait = 2 + Math.random() * 8; this.setCar(car, null); continue; }
         // Spawn on a lane that passes near the runner, upstream of them, out of sight.
-        const near = this.lanes.filter((l) => (l.alongZ ? Math.abs(l.fixed - px) : Math.abs(l.fixed - pz)) < 260);
+        const near = this.lanes.filter((l) => this.nearLane(l, px, pz, 260));
         if (!near.length) { car.wait = 3; this.setCar(car, null); continue; }
         const l = pick(near), along = l.alongZ ? pz : px;
         car.lane = l; car.s = THREE.MathUtils.clamp(along - l.dir * (140 + Math.random() * 120), l.lo, l.hi);
@@ -82,7 +87,8 @@ export class CityTraffic {
       const l = car.lane;
       // Brake for the runner (or another car) in the lane ahead.
       const ahead = this.cars.find((o) => o !== car && o.on && o.lane === l && (o.s - car.s) * l.dir > 0 && (o.s - car.s) * l.dir < 9);
-      const rLat = l.alongZ ? Math.abs(px - l.fixed) : Math.abs(pz - l.fixed), rAhead = ((l.alongZ ? pz : px) - car.s) * l.dir;
+      const pt = l.sample?.(l.alongZ ? pz : px);
+      const rLat = l.alongZ ? Math.abs(px - (pt?.x ?? l.fixed)) : Math.abs(pz - (pt?.z ?? l.fixed)), rAhead = ((l.alongZ ? pz : px) - car.s) * l.dir;
       const block = ahead || (rLat < 1.6 && rAhead > 0 && rAhead < 14);
       car.v += ((block ? 0 : car.vmax) - car.v) * Math.min(1, dt * (block ? 4 : 0.8));
       car.s += l.dir * car.v * dt;
@@ -94,14 +100,16 @@ export class CityTraffic {
   setCar(car, l) {
     const i = car.i;
     if (!l) { for (const m of [this.carBody, this.carCabin, this.carHead, this.carTail]) m.setMatrixAt(i, this._hide); car.c.minX = car.c.maxX = 1e9; return; }
-    const x = l.alongZ ? l.fixed : car.s, z = l.alongZ ? car.s : l.fixed;
-    const yaw = l.alongZ ? (l.dir > 0 ? 0 : Math.PI) : (l.dir > 0 ? Math.PI / 2 : -Math.PI / 2);
+    const { x, z, dx, dz } = l.sample?.(car.s) || {
+      x: l.alongZ ? l.fixed : car.s, z: l.alongZ ? car.s : l.fixed, dx: +!l.alongZ, dz: +l.alongZ
+    };
+    const yaw = car.yaw = Math.atan2(dx * l.dir, dz * l.dir);
     this._q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), yaw); this._p.set(x, 0, z);
     this._m.compose(this._p, this._q, this._s);
     for (const m of [this.carBody, this.carCabin, this.carHead, this.carTail]) m.setMatrixAt(i, this._m);
-    const hw = l.alongZ ? 0.95 : 2.3, hl = l.alongZ ? 2.3 : 0.95, c = car.c;
+    const hw = Math.abs(dx)*2.3 + Math.abs(dz)*0.95, hl = Math.abs(dz)*2.3 + Math.abs(dx)*0.95, c = car.c;
     c.minX = x - hw; c.maxX = x + hw; c.minZ = z - hl; c.maxZ = z + hl;
-    c.vx = l.alongZ ? 0 : l.dir * car.v; c.vz = l.alongZ ? l.dir * car.v : 0;
+    c.vx = dx * l.dir * car.v; c.vz = dz * l.dir * car.v;
   }
 
   /* ---------- freight train under the bluffs ---------- */
@@ -169,13 +177,14 @@ export class CityTraffic {
       }
       if (!p.on || Math.hypot(p.x - px, p.z - pz) > 190) {
         // Respawn on a sidewalk 40–150 m from the runner, walking along it.
-        const near = this.lanes.filter((l) => (l.alongZ ? Math.abs(l.fixed - px) : Math.abs(l.fixed - pz)) < 150);
+        const near = this.lanes.filter((l) => this.nearLane(l, px, pz, 150));
         if (!near.length) { p.on = false; p.mesh.visible = false; continue; }
         const l = pick(near), side = l.dir > 0 ? -1 : 1, walk = l.fixed + side * 5.2;
         const along = (l.alongZ ? pz : px) + (Math.random() < 0.5 ? -1 : 1) * (40 + Math.random() * 110);
         const s = THREE.MathUtils.clamp(along, l.lo, l.hi), d = Math.random() < 0.5 ? 1 : -1;
-        p.x = l.alongZ ? walk : s; p.z = l.alongZ ? s : walk;
-        p.vx = l.alongZ ? 0 : d * p.speed; p.vz = l.alongZ ? d * p.speed : 0; p.on = true; p.mesh.visible = true; p.flee = 0; p.down = 0; p.mesh.rotation.x = 0;
+        const pt = l.sample?.(s, l.dir * (l.width / 2 + 1.6));
+        p.x = pt?.x ?? (l.alongZ ? walk : s); p.z = pt?.z ?? (l.alongZ ? s : walk);
+        p.vx = (pt?.dx ?? +!l.alongZ) * d * p.speed; p.vz = (pt?.dz ?? +l.alongZ) * d * p.speed; p.on = true; p.mesh.visible = true; p.flee = 0; p.down = 0; p.mesh.rotation.x = 0;
       }
       let vx = p.vx, vz = p.vz, sp = p.speed, stress = 0;
       const talking = p === this.talker && this.audio?.chatBusy && !threat && p.flee <= 0;

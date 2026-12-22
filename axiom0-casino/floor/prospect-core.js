@@ -23,10 +23,10 @@ export function rankOf(rep = 0) { let r = RANKS[0]; for (const k of RANKS) if (r
 
 // Kansas City points inside the Truth Ave streets (all real places)
 const P = {
-  vine: { lat: 39.0912, lon: -94.5554, label: '18th & Vine' }, prospect18: { lat: 39.0911, lon: -94.5508, label: 'Prospect & 18th' },
-  truman: { lat: 39.0956, lon: -94.5507, label: 'Prospect & Truman' }, paseo12: { lat: 39.0989, lon: -94.5561, label: 'The Paseo & 12th · the fountain' },
-  indep: { lat: 39.1068, lon: -94.5558, label: 'Independence Ave & The Paseo' }, cliff: { lat: 39.1124, lon: -94.551, label: 'Cliff Drive overlook' },
-  ne: { lat: 39.1082, lon: -94.5525, label: 'The Northeast' }, prospect9: { lat: 39.1005, lon: -94.5508, label: 'Prospect & 9th' }, prospect15: { lat: 39.0940, lon: -94.5508, label: 'Prospect & 15th' },
+  vine: { lat: 39.091232, lon: -94.563359, label: '18th & Vine' }, prospect18: { lat: 39.090807, lon: -94.551811, label: 'Prospect & 18th' },
+  truman: { lat: 39.094790, lon: -94.551611, label: 'Prospect & Truman' }, paseo12: { lat: 39.099255, lon: -94.563540, label: 'The Paseo & 12th · the fountain' },
+  indep: { lat: 39.106769, lon: -94.563426, label: 'Independence Ave & The Paseo' }, cliff: { lat: 39.114343, lon: -94.557939, label: 'Cliff Drive overlook' },
+  ne: { lat: 39.1082, lon: -94.55232, label: 'The Northeast' }, prospect9: { lat: 39.102471, lon: -94.551213, label: 'Prospect & 9th' }, prospect16: { lat: 39.093574, lon: -94.551672, label: 'Prospect & 16th' },
 };
 /** Street jobs, played in the Truth Ave streets with the car you took. step: reach a point, raise heat, or lose it. */
 export const STREET_JOBS = Object.freeze([
@@ -34,8 +34,8 @@ export const STREET_JOBS = Object.freeze([
     steps: [{ type: 'reach', ...P.vine, say: 'Package in the trunk.' }, { type: 'reach', ...P.indep, say: 'Delivered.' }] },
   { id: 'collect', name: 'THE COLLECTION', rank: 0, time: 360, pay: 220, rep: 90, brief: 'Three stops to collect from: the Paseo fountain, Prospect & Truman, the Cliff Drive overlook.',
     steps: [{ type: 'reach', ...P.paseo12 }, { type: 'reach', ...P.truman }, { type: 'reach', ...P.cliff }] },
-  { id: 'sprint', name: 'PROSPECT SPRINT', rank: 1, time: 150, pay: 260, rep: 110, brief: 'A street race up the Prospect corridor: 18th, 15th, Truman, 9th, then Independence Ave. Every checkpoint, no excuses.',
-    steps: [{ type: 'reach', ...P.prospect18 }, { type: 'reach', ...P.prospect15 }, { type: 'reach', ...P.truman }, { type: 'reach', ...P.prospect9 }, { type: 'reach', ...P.indep }] },
+  { id: 'sprint', name: 'PROSPECT SPRINT', rank: 1, time: 150, pay: 260, rep: 110, brief: 'A street race up the Prospect corridor: 18th, 16th, Truman, 9th, then Independence Ave. Every checkpoint, no excuses.',
+    steps: [{ type: 'reach', ...P.prospect18 }, { type: 'reach', ...P.prospect16 }, { type: 'reach', ...P.truman }, { type: 'reach', ...P.prospect9 }, { type: 'reach', ...P.indep }] },
   { id: 'getaway', name: 'THE GETAWAY', rank: 1, time: 360, pay: 400, rep: 160, brief: 'Grab the bag at Prospect & 18th. KCPD will be on you the second you do. Lose every star, then bring it to the Northeast.',
     steps: [{ type: 'reach', ...P.prospect18, say: 'Got the bag — here they come.' }, { type: 'heat', stars: 3 }, { type: 'lose' }, { type: 'reach', ...P.ne }] },
   { id: 'cliff', name: 'CLIFF DRIVE AFTER DARK', rank: 2, time: 200, pay: 380, rep: 150, brief: 'Meet the buyer at the Cliff Drive overlook by way of the fountain and the Northeast. Two stars on you from the start.',

@@ -39,7 +39,7 @@ import { AxiomNetClient } from './truth-ave-net.js';
 import { TransitSystem } from './truth-ave-transit.js';
 import { ApexSwarmCognition, SwarmWallCollider } from './truth-ave-swarm.js';
 import { ClipRecorder, ClipPlayer, pickMime } from './truth-ave-clip.js';
-import { skylineLandmark, kitOn, QUALITY_LOW, worldPBR } from './kc-kit.js';
+import { paseoFountain, skylineLandmark, kitOn, QUALITY_LOW, worldPBR } from './kc-kit.js';
 import { reserveStorefronts, placeStorefronts } from './kc-storefronts.js';
 import { CITY, cityText } from './truth-ave-city.js';
 import { buildCitySet } from './stl-landmarks.js';
@@ -112,8 +112,27 @@ function applyArrival() {
   if (arrival.heat > 0) police?.crime(arrival.heat, 0, 'HIGHWAY PATROL RADIOED AHEAD');
   toast(`Off I-70 at Exit ${arrival.via} — welcome to ${CITY.name}.${arrival.hp < 100 ? ` (${arrival.hp}% health)` : ''}${arrival.heat > 0 ? ' The Highway Patrol called ahead.' : ''} Pause (P) → THE HIGHWAY to drive on.`);
 }
-// Other cities (St. Louis): every on-screen string, now and later, gets the city's wording; the story intro
-// goes on the start screen.
+if (CITY.id === 'kc') {
+  document.body.dataset.city = 'kc';
+  document.querySelector('.intro-kicker').textContent = 'KANSAS CITY, MISSOURI  /  EAST SIDE  /  09 TASKS';
+  $('kc-credit').textContent = 'Street geometry · U.S. Census Bureau TIGER/Line 2025. Live buildings and businesses · © OpenStreetMap contributors. Weather · Open-Meteo.';
+  if (params.get('photo') !== 'off') {
+    const art = document.createElement('div');
+    art.id = 'kc-districts';
+    for (const id of [1, 5, 8]) {
+      const img = document.createElement('img');
+      img.alt = ''; img.src = './truthave-d' + id + '.webp'; art.append(img);
+    }
+    Promise.all([...art.children].map(img => img.decode())).then(() => {
+      const hero = $('photo-truth-hero');
+      hero.before(art);
+      const note = document.createElement('p'); note.className = 'mono fine';
+      note.textContent = 'NORTHEAST  /  18TH & VINE  /  CITY HALL  ·  CONCEPT ART';
+      art.after(note);
+    }).catch(() => {}); // retain the original highway plate
+  }
+}
+// Other cities localise the HUD and add their own story.
 if (CITY.text.length) {
   document.title = CITY.title + ' // BLUEBACK 3D ENGINE';
   document.body.dataset.city = CITY.id;
@@ -242,6 +261,10 @@ function ezDJ() {
 }
 const ez = createCopilot({ name: () => (typeof save !== 'undefined' && save.callsign) || null });
 function streetAt(x, z) {
+  if (atlas.kcMap || atlas.bridgeDecks) {
+    const { street } = atlas.getPlayerLocationTelemetry(x, z);
+    return street === 'OFF STREET' || street === CITY.grid ? null : street;
+  }
   let best = null, d0 = 30;
   for (const r of atlas.roadSegments) {
     if (!r.streetName) continue;
@@ -333,6 +356,16 @@ function buildPods() {
   TASKS.forEach((t, i) => {
     const mat = new THREE.MeshStandardMaterial({ color: i === 8 ? 0xd8b4fe : 0xf5b942, emissive: i === 8 ? 0x9333ea : 0xd97706, emissiveIntensity: 0.9, roughness: 0.2, metalness: 0.8 });
     const mesh = new THREE.Mesh(podGeo, mat);
+    if (atlas.kcMap) {
+      // The active core glows through a ribbed metal shroud.
+      const shell = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.64, 1.55, 12), atlas.mats.metal);
+      mesh.add(shell);
+      const band = new THREE.Mesh(new THREE.TorusGeometry(0.61, 0.045, 6, 24), atlas.mats.laneMarking);
+      band.rotation.x = Math.PI / 2;
+      for (const y of [-1.16, -0.78, 0.78, 1.16]) {
+        const rim = band.clone(); rim.position.y = y; mesh.add(rim);
+      }
+    }
     const p = wpPos(i);
     mesh.position.set(p.x, p.y + 1.2, p.z);
     if (i === 8) mesh.visible = false;
@@ -1041,8 +1074,8 @@ function toggleCar() {
   if (!car && traffic) { // pull a stopped/slow car out of traffic
     const tc = traffic.cars.find((c) => c.on && c.v < 3 && Math.hypot((c.c.minX + c.c.maxX) / 2 - core.x, (c.c.minZ + c.c.maxZ) / 2 - core.z) < 3.6);
     if (tc) {
-      const x = (tc.c.minX + tc.c.maxX) / 2, z = (tc.c.minZ + tc.c.maxZ) / 2, l = tc.lane;
-      const cyaw = l.alongZ ? (l.dir > 0 ? 0 : Math.PI) : (l.dir > 0 ? Math.PI / 2 : -Math.PI / 2);
+      const x = (tc.c.minX + tc.c.maxX) / 2, z = (tc.c.minZ + tc.c.maxZ) / 2;
+      const cyaw = tc.yaw;
       const col = new THREE.Color(); traffic.carBody.getColorAt(tc.i, col);
       tc.on = false; tc.wait = 30; traffic.setCar(tc, null);
       car = vehicles.add(x, z, cyaw, col.getHex()); car.stolen = true;
@@ -1826,23 +1859,41 @@ function updateHUD() {
   if (howard.shieldOff > 0) parts.push('HOWARD SHIELD DOWN');
   $('hud-weapon').textContent = parts.join(' · ');
 }
+function locationReadout(pose) {
+  const point = atlas.kcMap ? (vehicles?.driving || core) : pose;
+  const loc = atlas.getPlayerLocationTelemetry(point.x, point.z);
+  state.street = loc.street;
+  $('hud-street').textContent = loc.street;
+  $('hud-gps').textContent = `${loc.lat}°N, ${Math.abs(loc.lon).toFixed(6)}°W`;
+  if (atlas.kcMap) {
+    $('kc-cross').hidden = !loc.cross;
+    $('kc-cross').textContent = loc.cross ? 'NEAREST CROSS ST · ' + loc.cross : '';
+  }
+}
 const mapCtx = $('minimap').getContext('2d');
 let mapFrame = 0;
+function mapHeading() { return atlas.kcMap && vehicles?.driving ? vehicles.driving.yaw + Math.PI : yaw; }
 function drawMinimap(pose) {
   if (++mapFrame % 3) return;
   const c = mapCtx, W = 200, R = 100, scale = 0.25; // 1 px = 4 m
   c.clearRect(0, 0, W, W); c.save();
   c.beginPath(); c.arc(R, R, R, 0, Math.PI * 2); c.clip();
   c.fillStyle = 'rgba(5,6,10,.9)'; c.fillRect(0, 0, W, W);
-  c.translate(R, R); c.rotate(yaw);
-  const px = pose.x, pz = pose.z;
+  c.translate(R, R); c.rotate(mapHeading());
+  const point = atlas.kcMap ? (vehicles?.driving || core) : pose;
+  const px = point.x, pz = point.z;
   const toMap = (x, z) => [(x - px) * scale, (z - pz) * scale];
   for (const r of atlas.roadSegments) {
-    const mx = (r.x1 + r.x2) / 2, mz = (r.z1 + r.z2) / 2;
-    if (!r.arterial && Math.abs(mx - px) > 450 && Math.abs(mz - pz) > 450) continue;
+    if (Math.max(r.x1,r.x2) < px-420 || Math.min(r.x1,r.x2) > px+420 ||
+        Math.max(r.z1,r.z2) < pz-420 || Math.min(r.z1,r.z2) > pz+420) continue;
     const [ax, az] = toMap(r.x1, r.z1), [bx, bz] = toMap(r.x2, r.z2);
     c.strokeStyle = r.arterial ? 'rgba(245,185,66,.55)' : 'rgba(148,163,184,.28)'; c.lineWidth = r.arterial ? Math.max(2, r.width * scale) : 1.2;
     c.beginPath(); c.moveTo(ax, az); c.lineTo(bx, bz); c.stroke();
+  }
+  for (const d of atlas.bridgeDecks || []) {
+    const [x, z] = toMap(d.minX, d.minZ);
+    c.fillStyle = '#b1cddd';
+    c.fillRect(x,z,(d.maxX-d.minX)*scale,(d.maxZ-d.minZ)*scale);
   }
   const T = atlas.truthAve;
   if (T.open) { const [ax, az] = toMap(T.x, T.southZ), [bx, bz] = toMap(T.x, T.northZ); c.strokeStyle = '#d8b4fe'; c.lineWidth = 3; c.beginPath(); c.moveTo(ax, az); c.lineTo(bx, bz); c.stroke(); }
@@ -1874,7 +1925,7 @@ function updateCompass(pose) {
   const t = currentTarget(); if (!t) return;
   const dx = t.x - pose.x, dz = t.z - pose.z, d = Math.hypot(dx, dz);
   const bearing = Math.atan2(dx, -dz);                     // world bearing, 0 = north (-z)
-  const rel = bearing + yaw;
+  const rel = bearing + mapHeading();
   $('compass-arrow').style.transform = `rotate(${rel}rad)`;
   const label = state.truthTraversed ? 'HOME DOOR' : state.taskIndex >= 9 ? 'TRUTH AVE EXIT' : `TASK ${state.taskIndex + 1}`;
   $('compass-text').textContent = `${label} · ${d.toFixed(0)} m ${DIRS[(Math.round(((bearing + Math.PI * 2) % (Math.PI * 2)) / (Math.PI / 4))) % 8]}`;
@@ -1944,7 +1995,7 @@ function animate() {
 
   if (state.phase === 'intro' || state.phase === 'loading') {
     if (waypoints.length) {
-      const h = wpPos(0); if (!(CITY.id === 'ldn' && reducedMotion)) introAngle += dt * 0.12;
+      const h = wpPos(0); if (!(['kc','ldn'].includes(CITY.id) && reducedMotion)) introAngle += dt * 0.12;
       const sw = Math.sin(introAngle) * 0.9;
       camera.position.set(h.x + Math.sin(sw) * 9, 2.6, h.z + 8 + Math.cos(sw) * 9);
       camera.lookAt(h.x, 1.4, h.z + 8);
@@ -2011,7 +2062,7 @@ function animate() {
       $('stamina-fill').style.width = (tel.biometrics.stamina / tel.biometrics.staminaMax * 100) + '%';
       $('stamina-val').textContent = Math.round(tel.biometrics.stamina / tel.biometrics.staminaMax * 100) + '%';
       hudTimer -= dt;
-      if (hudTimer <= 0) { hudTimer = 0.2; const loc = atlas.getPlayerLocationTelemetry(pose.x, pose.z); state.street = loc.street; $('hud-street').textContent = loc.street; $('hud-gps').textContent = `${loc.lat}°N, ${Math.abs(loc.lon).toFixed(6)}°W`; $('hud-zone').textContent = 'HOWARD HUNT'; $('hud-howard-dist').textContent = 'YOU ARE HOWARD'; }
+      if (hudTimer <= 0) { hudTimer = 0.2; locationReadout(pose); $('hud-zone').textContent = 'HOWARD HUNT'; $('hud-howard-dist').textContent = 'YOU ARE HOWARD'; }
       drawMinimap(pose);
       draw(); return;
     }
@@ -2184,9 +2235,7 @@ function animate() {
     hudTimer -= dt;
     if (hudTimer <= 0) {
       hudTimer = 0.2;
-      const loc = atlas.getPlayerLocationTelemetry(pose.x, pose.z);
-      $('hud-street').textContent = loc.street; state.street = loc.street;
-      $('hud-gps').textContent = `${loc.lat}°N, ${Math.abs(loc.lon).toFixed(6)}°W`;
+      locationReadout(pose);
       let hd = howard.active ? `${howard.dist.toFixed(1)} m` : 'DORMANT';
       if (state.liveHoward) hd += ` · LIVE HOWARD ${state.liveHoward.d.toFixed(0)} m`;
       if (howard.active && state.character === 'devon' && !howard.los && howard.dist < 60) hd += ' · SUB-BASS: BEHIND WALL';
@@ -2235,6 +2284,15 @@ async function boot() {
   animate();
   const status = (s) => { $('load-status').textContent = s; };
   const live = params.get('osm') !== '0';
+  if (CITY.id === 'kc') {
+    const { makeKCMap } = await import('./kc-streets.js');
+    atlas.kcMap = makeKCMap(atlas.geo);
+    $('kc-source').hidden = false;
+    // Keep the controller drawer in charge of phone layout.
+    if (!document.body.classList.contains('ph-on')) {
+      document.querySelector('.center-top').prepend($('combat-top'));
+    }
+  }
   if (CITY.set) stlSet = buildCitySet(atlas, CITY.set); // the Arch, Old Courthouse, Busch, City Hall, Union Station, food spots
   const lots = CITY.kit && kitOn('storefronts') ? reserveStorefronts(atlas) : []; // 18th & Vine row + Independence Ave markets keep their lots
   const [city, weather] = await Promise.all([
@@ -2242,6 +2300,10 @@ async function boot() {
     atlas.syncLiveKCMOWeather(),
   ]);
   waypoints = city.waypoints; baseColliders = city.colliders.slice();
+  if (atlas.kcMap && kitOn('fountain')) {
+    const fountain = wpPos(3);
+    paseoFountain(scene, fountain.x, fountain.z, 6, atlas.fountainParts).catch(() => {});
+  }
   storefronts = placeStorefronts(atlas, scene, lots, (c) => { if (core) core.addCollider(c); });
   // Task 8's pod stands in the mouth between the two storefronts, just south of the arch.
   waypoints[7].worldPos = { x: atlas.truthAve.x, z: atlas.truthAve.southZ + 4 };
@@ -2275,8 +2337,8 @@ async function boot() {
     } catch { composer = null; }
   }
   buildPods(); buildDecoys(); buildSentinels(); buildLineup();
-  transit = new TransitSystem(scene);
-  traffic = new CityTraffic(scene, atlas.roadSegments, { low: LOW, audio });
+  transit = new TransitSystem(scene, atlas.kcMap?.lanes);
+  traffic = new CityTraffic(scene, atlas.roadSegments, { low: LOW, audio, lanes: atlas.kcMap?.lanes });
   combat = new StreetCombat(scene, { audio, low: LOW });
   tactical = new TacticalSystem(scene, { audio });
   police = new PoliceSystem(scene, { audio, low: LOW });
@@ -2290,7 +2352,9 @@ async function boot() {
   if (live) atlas.loadBusinesses(LOW ? 90 : 240).then((n) => { if (n) { $('osm-credit').hidden = false; toast(`${n} real Kansas City businesses on the map (OpenStreetMap).`); } }).catch(() => {});
   state.phase = 'intro';
   if (atlas.osmStatus === 'live') $('osm-credit').hidden = false;
-  const src = atlas.osmStatus === 'live' ? `live OpenStreetMap (${atlas.osmCount} buildings)` : 'offline KC block grid (OpenStreetMap unreachable)';
+  const src = atlas.kcMap
+    ? 'US Census TIGER/Line 2025 · ' + atlas.kcMap.count + ' streets · ' + (atlas.osmStatus === 'live' ? 'OpenStreetMap buildings' : 'simulated buildings')
+    : atlas.osmStatus === 'live' ? `live OpenStreetMap (${atlas.osmCount} buildings)` : 'offline KC block grid (OpenStreetMap unreachable)';
   const sunNote = { day: 'daylight', golden: 'golden hour', night: 'night' }[state.lightPhase] || '';
   const wx = weather.source === 'live' ? (weather.isRaining ? 'RAIN — wet asphalt, longer slides' : 'dry') : 'weather offline';
   status(`Kansas City mapped from ${src} · live KC weather: ${wx} · KC sun right now: ${sunNote}.`);

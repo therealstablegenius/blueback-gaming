@@ -8,10 +8,10 @@
 import * as THREE from './three.module.js';
 import { CITY } from './truth-ave-city.js';
 
-// Routes in local metres (Independence & The Paseo = origin). Lanes sit inside the paved arterials.
+// Routes in local metres (legacy game origin). Lanes sit inside the paved arterials.
 const KC_TRANSIT_ROUTES = [
-  { id: 'max-n', label: 'RIDEKC PROSPECT MAX', kind: 'bus', axis: 'z', lane: 428.5, from: 10, to: 1730, speed: 9, phase: 0.0, stops: [0, 470, 880, 1240, 1730] },
-  { id: 'max-s', label: 'RIDEKC PROSPECT MAX', kind: 'bus', axis: 'z', lane: 436.5, from: 1730, to: 10, speed: 9, phase: 0.45, stops: [0, 470, 880, 1240, 1730] },
+  { id: 'max-n', label: 'RIDEKC PROSPECT MAX', kind: 'bus', axis: 'z', lane: 428.5, from: 68, to: 1730, speed: 9, phase: 0.0, stops: [68, 480, 870, 1340, 1730] },
+  { id: 'max-s', label: 'RIDEKC PROSPECT MAX', kind: 'bus', axis: 'z', lane: 436.5, from: 1730, to: 68, speed: 9, phase: 0.45, stops: [68, 480, 870, 1340, 1730] },
   { id: 'truman', label: 'RIDEKC 25 TRUMAN', kind: 'bus', axis: 'x', lane: 1247, from: -200, to: 560, speed: 8, phase: 0.2, stops: [0, 300, 441] },
   { id: 'streetcar', label: 'KC STREETCAR · GAME LINE', kind: 'streetcar', axis: 'x', lane: -4, from: -180, to: 520, speed: 7.5, phase: 0.6, stops: [0, 160, 330] },
 ];
@@ -40,15 +40,17 @@ function vehicleMesh(r) {
 }
 
 export class TransitSystem {
-  constructor(scene) {
+  constructor(scene, lanes) {
     this.scene = scene; this.vehicles = []; this.colliders = [];
     for (const r of TRANSIT_ROUTES) {
+      const name = r.id === 'truman' ? 'E TRUMAN RD' : r.id === 'streetcar' ? 'INDEPENDENCE AVE' : 'PROSPECT AVE';
+      const lane = lanes?.find(l => l.name === name && l.dir === Math.sign(r.to - r.from));
       const mesh = vehicleMesh(r); scene.add(mesh);
       const d = DIMS[r.kind];
       const c = { minX: 0, maxX: 0, minZ: 0, maxZ: 0, maxY: d.h, vx: 0, vz: 0, tag: r.label, transit: true };
       this.colliders.push(c);
       const len = Math.abs(r.to - r.from);
-      this.vehicles.push({ r, mesh, c, d, pos: r.from + Math.sign(r.to - r.from) * len * r.phase, dir: Math.sign(r.to - r.from), dwell: 0, lastStop: null });
+      this.vehicles.push({ r, lane, mesh, c, d, pos: r.from + Math.sign(r.to - r.from) * len * r.phase, dir: Math.sign(r.to - r.from), dwell: 0, lastStop: null });
     }
   }
   update(dt) {
@@ -66,11 +68,14 @@ export class TransitSystem {
       if (v.pos > hi) { v.pos = hi; v.dir = -1; v.lastStop = null; }
       if (v.pos < lo) { v.pos = lo; v.dir = 1; v.lastStop = null; }
       const along = r.axis === 'z';
-      const x = along ? r.lane : v.pos, z = along ? v.pos : r.lane;
+      const pt = v.lane?.sample(v.pos);
+      const x = pt?.x ?? (along ? r.lane : v.pos), z = pt?.z ?? (along ? v.pos : r.lane);
+      if (pt) v.mesh.rotation.y = Math.atan2(pt.dx, pt.dz) - (along ? 0 : Math.PI / 2);
       v.mesh.position.set(x, 0, z);
-      const hw = (along ? d.w : d.l) / 2, hl = (along ? d.l : d.w) / 2;
+      const dx = pt?.dx ?? +!along, dz = pt?.dz ?? +along;
+      const hw = (Math.abs(dx)*d.l + Math.abs(dz)*d.w)/2, hl = (Math.abs(dz)*d.l + Math.abs(dx)*d.w)/2;
       c.minX = x - hw; c.maxX = x + hw; c.minZ = z - hl; c.maxZ = z + hl;
-      c.vx = along ? 0 : v.dir * speed; c.vz = along ? v.dir * speed : 0;
+      c.vx = dx * v.dir * speed; c.vz = dz * v.dir * speed;
     }
   }
 }

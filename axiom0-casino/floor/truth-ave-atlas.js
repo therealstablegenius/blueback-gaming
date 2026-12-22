@@ -1,10 +1,10 @@
 /**
  * BLUEBACK 3D ENGINE // KCMO STREET ATLAS & GEOSPATIAL WORLD ENGINE v3.0
  * True metric geodesic projection (WGS84 -> local tangent plane, 1 unit = 1 m)
- * anchored at Independence Ave & The Paseo (39.1068° N, 94.5558° W).
+ * anchored at the original game origin (39.1068° N, 94.5558° W).
  *  - Real KC arterials: Independence Ave, The Paseo, Prospect Ave, Truman Rd,
  *    E 18th St (18th & Vine), Cliff Drive — curbs, sidewalks, lane paint, streetlights
- *  - Live OpenStreetMap Overpass buildings + streets, with a deterministic
+ *  - Bundled KC TIGER/Line streets and live OpenStreetMap buildings, with a deterministic
  *    brick/limestone East Side block generator when offline
  *  - Landmarks: Home safe house, Cliff Drive bluff, Paseo fountain, 18th & Vine
  *    marquee, Prospect storefronts + shuttered bodega, Prospect & Truman relay spire
@@ -156,7 +156,25 @@ export class KCMOStreetAtlasEngine {
     this._buildTerrainBase();
     onProgress('Paving Independence Ave, The Paseo, Prospect, Truman Rd, 18th St and Cliff Drive…');
     this._roadB = { road: new MergeBuilder(), center: new MergeBuilder(), walk: new MergeBuilder(), dash: new MergeBuilder() };
-    this._buildCoreKCMOArterials();
+    if (this.kcMap) {
+      for (const path of this.kcMap.paths) {
+        let nextSign = 100;
+        for (const r of path.segments) {
+          if (r.duplicate) continue;
+          this.addStreetSegment(r.streetName, r.x1, r.z1, r.x2, r.z2, path.width, path.arterial);
+          if (!path.arterial) continue;
+          const dx = r.x2 - r.x1, dz = r.z2 - r.z1, length = Math.hypot(dx, dz);
+          while (nextSign < length) {
+            const sign = labelSprite(r.streetName, '#9fe8ff', 48, 1.2);
+            const offset = path.width / 2 + 2;
+            sign.position.set(r.x1 + (dx * nextSign - dz * offset) / length, 6.5, r.z1 + (dz * nextSign + dx * offset) / length);
+            this.worldGroup.add(sign);
+            nextSign += 300;
+          }
+          nextSign -= length;
+        }
+      }
+    } else this._buildCoreKCMOArterials();
     this._buildLandmarks();
     this._buildTruthAveCorridor();
     for (const w of this._waypoints) this.keepClear.push({ x: w.worldPos.x, z: w.worldPos.z, r: 10 });
@@ -189,6 +207,16 @@ export class KCMOStreetAtlasEngine {
   }
   _onRoad(minX, maxX, minZ, maxZ) {
     for (const r of this.roadSegments) {
+      if (this.kcMap) {
+        // Separating axes of the building footprint and a buffered line.
+        const pad = r.width / 2 + (r.arterial ? 3.6 : 1.5);
+        if (Math.max(r.x1,r.x2)+pad < minX || Math.min(r.x1,r.x2)-pad > maxX ||
+            Math.max(r.z1,r.z2)+pad < minZ || Math.min(r.z1,r.z2)-pad > maxZ) continue;
+        const dx = r.x2-r.x1, dz = r.z2-r.z1;
+        if (Math.abs((minX+maxX-2*r.x1)*dz - (minZ+maxZ-2*r.z1)*dx) <=
+            (maxX-minX+2*pad)*Math.abs(dz) + (maxZ-minZ+2*pad)*Math.abs(dx)) return true;
+        continue;
+      }
       if (!r.arterial) continue;
       const half = r.width / 2 + 3.6;
       const rminX = Math.min(r.x1, r.x2) - (r.x1 === r.x2 ? half : 0), rmaxX = Math.max(r.x1, r.x2) + (r.x1 === r.x2 ? half : 0);
@@ -224,7 +252,7 @@ export class KCMOStreetAtlasEngine {
   /** Asphalt roadbed, gold Axiom centreline, white lane dashes and curbed sidewalks. Merged at build time. */
   addStreetSegment(streetName, x1, z1, x2, z2, width = 14, arterial = false) {
     const dx = x2 - x1, dz = z2 - z1, length = Math.hypot(dx, dz);
-    if (length < 1) return;
+    if (length < (this.kcMap ? 0.01 : 1)) return;
     const midX = (x1 + x2) / 2, midZ = (z1 + z2) / 2, angle = Math.atan2(dx, dz);
     const m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler();
     const place = (b, geo, ox, oy, oz, rx = 0, worldUV = 0) => {
@@ -234,7 +262,7 @@ export class KCMOStreetAtlasEngine {
       b.add(geo, m, worldUV);
     };
     const B = this._roadB;
-    place(B.road, new THREE.PlaneGeometry(width, length), 0, arterial ? 0.03 : 0.025, 0, -Math.PI / 2, 14);
+    place(B.road, new THREE.PlaneGeometry(width, length + (this.kcMap ? 1 : 0)), 0, arterial ? 0.03 : 0.025, 0, -Math.PI / 2, 14);
     if (arterial) {
       place(B.center, new THREE.PlaneGeometry(0.28, length), 0, 0.045, 0, -Math.PI / 2);
       for (const lane of [-width / 4, width / 4]) {
@@ -251,6 +279,7 @@ export class KCMOStreetAtlasEngine {
     for (const r of this.roadSegments) {
       if (!r.arterial) continue;
       const len = Math.hypot(r.x2 - r.x1, r.z2 - r.z1), n = Math.floor(len / (this.low ? 60 : 36));
+      if (!n) continue;
       const px = -(r.z2 - r.z1) / len, pz = (r.x2 - r.x1) / len;
       for (let i = 0; i <= n; i++) {
         const t = i / n, side = i % 2 ? 1 : -1, off = r.width / 2 + 1.2;
@@ -307,6 +336,29 @@ export class KCMOStreetAtlasEngine {
       door.position.set(h.x, 1.2, h.z - 8.4); this.worldGroup.add(door); this.homeDoor = door;
       const frame = new THREE.Mesh(new THREE.BoxGeometry(1.8, 2.8, 0.14), this.mats.laneMarking); frame.position.set(h.x, 1.4, h.z - 8.52); this.worldGroup.add(frame);
       const sign = labelSprite(CITY.labels.home, '#f5b942', 56, 1.1); sign.position.set(h.x, 9.4, h.z - 8); this.worldGroup.add(sign);
+      if (this.kcMap) {
+        // Architectural trim, recessed panes and porch light in three batched draws.
+        const trim = new MergeBuilder(), panes = new MergeBuilder(), porch = new MergeBuilder();
+        const box = (batch,x,y,z,w,height,depth) => batch.add(new THREE.BoxGeometry(w,height,depth),
+          new THREE.Matrix4().makeTranslation(h.x+x,y,h.z+z));
+        for (const x of [-5,-2.6,2.6,5]) for (const y of [1.9,5.4]) {
+          box(trim,x,y,-8.43,1.7,2.15,0.18);
+          box(panes,x,y,-8.32,1.46,1.91,0.08);
+          box(trim,x,y,-8.24,0.08,2,0.1);
+          box(trim,x,y,-8.24,1.52,0.08,0.1);
+          box(trim,x,y-1.12,-8.33,1.9,0.14,0.46);
+        }
+        for (const x of [-1.7,1.7]) box(trim,x,1.6,-6.4,0.19,3.2,0.19);
+        box(trim,0,3.22,-7.41,4.4,0.26,2.78);
+        box(trim,0,7.6,-8.45,14.5,0.42,0.6);
+        box(porch,0,2.98,-7.5,0.55,0.15,0.55);
+        box(trim,0,0.045,-4.2,3.6,0.09,8.5);
+        this.worldGroup.add(trim.build(this.mats.limestone),
+          panes.build(new THREE.MeshBasicMaterial({color:0xffbd76})),
+          porch.build(new THREE.MeshBasicMaterial({color:0xfff1ce})));
+        const light = new THREE.PointLight(0xffbe7a, 25, 8);
+        light.position.set(h.x,2.7,h.z-7.2); this.worldGroup.add(light);
+      }
       this.homeDoorPos = { x: h.x, z: h.z - 7.4 };
     }
     // 3. Cliff Drive bluff: limestone terraces climbing north of the road to the signal-dish ledge.
@@ -329,25 +381,28 @@ export class KCMOStreetAtlasEngine {
     // 4. The Paseo fountain: stone basin you can vault into.
     {
       const f = P(4);
+      if (this.kcMap) { f.x += 23; f.z -= 21; this.keepClear.push({ ...f, r: 10 }); }
       const rim = new THREE.Mesh(new THREE.CylinderGeometry(6, 6.4, 0.8, 40, 1, true), this.mats.limestone); rim.position.set(f.x, 0.4, f.z); this.worldGroup.add(rim);
       const water = new THREE.Mesh(new THREE.CircleGeometry(5.9, 40), this.mats.water); water.rotation.x = -Math.PI / 2; water.position.set(f.x, 0.55, f.z); this.worldGroup.add(water);
       const tier = new THREE.Mesh(new THREE.CylinderGeometry(1.6, 2.2, 1.4, 24), this.mats.limestone); tier.position.set(f.x + 3, 0.7, f.z); this.worldGroup.add(tier);
-      this.fountainWater = water;
+      this.fountainWater = water; this.fountainParts = [rim, tier];
       // Low rim only: the basin floor is walkable at street level.
       for (const [dx, dz, w, d] of [[0, -6, 12.8, 0.8], [0, 6, 12.8, 0.8], [-6, 0, 0.8, 12.8], [6, 0, 0.8, 12.8]]) this.addCollider({ minX: f.x + dx - w / 2, maxX: f.x + dx + w / 2, minZ: f.z + dz - d / 2, maxZ: f.z + dz + d / 2, maxY: 0.8, tag: 'FOUNTAIN', noGrapple: true });
     }
     // 5. 18th & Vine marquee + jazz-district brick fronts.
     {
       const v = P(5);
+      if (this.kcMap) { v.x += 12; v.z += 10; }
       const marquee = labelSprite(CITY.labels.marquee, '#ff7ad9', 72, 1.6); marquee.position.set(v.x + 30, 11, v.z - 14); this.worldGroup.add(marquee);
-      for (const dx of [-100, -70, 30, 62]) this._box(v.x + dx, 0, v.z - 22, 26, 10 + (Math.abs(dx) % 7), 14, this.mats.brickBuilding, true, '18TH_VINE');
-      for (const dx of [-100, -70, 30, 62]) this._box(v.x + dx, 0, v.z + 22, 26, 9 + (Math.abs(dx) % 5), 14, this.mats.brickBuilding, true, '18TH_VINE');
+      for (const dx of this.kcMap ? [-100,-70] : [-100, -70, 30, 62]) this._box(v.x + dx, 0, v.z - 22, 26, 10 + (Math.abs(dx) % 7), 14, this.mats.brickBuilding, true, '18TH_VINE');
+      for (const dx of this.kcMap ? [-100,-70] : [-100, -70, 30, 62]) this._box(v.x + dx, 0, v.z + 22, 26, 9 + (Math.abs(dx) % 5), 14, this.mats.brickBuilding, true, '18TH_VINE');
       const radio = new THREE.Mesh(new THREE.BoxGeometry(0.7, 1.4, 0.5), new THREE.MeshStandardMaterial({ color: 0x2a1a10, emissive: 0xff7ad9, emissiveIntensity: 0.35, roughness: 0.5 }));
       radio.position.set(v.x + 1.6, 0.7, v.z); this.worldGroup.add(radio);
     }
     // 6. Prospect storefront row with a shuttered bodega; the dead-drop sits in the gap behind.
     {
       const p = P(6);
+      if (this.kcMap) p.z += 6;
       const shutter = new THREE.MeshStandardMaterial({ color: 0x4a4e56, roughness: 0.55, metalness: 0.7 });
       // South of 18th St along the east curb of Prospect: bodega, the dead-drop alley, then the store row.
       this._box(p.x + 19, 0, p.z + 8, 12, 6, 8, shutter, true, 'BODEGA');
@@ -433,7 +488,8 @@ export class KCMOStreetAtlasEngine {
   /** Live OpenStreetMap buildings and streets across the mission corridor. */
   async _streamLiveOpenStreetMapData() {
     const bbox = CITY.osmBbox;
-    const query = `[out:json][timeout:20][bbox:${bbox}];(way["building"];way["highway"~"residential|secondary|tertiary|primary|unclassified"];);out body;>;out skel qt;`;
+    const roads = this.kcMap ? '' : 'way["highway"~"residential|secondary|tertiary|primary|unclassified"];';
+    const query = `[out:json][timeout:20][bbox:${bbox}];(way["building"];${roads});out body;>;out skel qt;`;
     // Main Overpass server, then a public mirror, before the offline grid.
     let data, lastErr;
     for (const host of OVERPASS_HOSTS) {
@@ -454,7 +510,7 @@ export class KCMOStreetAtlasEngine {
       if (el.type !== 'way' || !el.nodes || el.nodes.length < 2) continue;
       const tags = el.tags || {};
       if (tags.highway) {
-        if (CITY.arterialOSM.test(tags.name || '')) continue; // arterials already paved
+        if (this.kcMap || CITY.arterialOSM.test(tags.name || '')) continue; // arterials already paved
         for (let i = 0; i < el.nodes.length - 1; i++) {
           const n1 = nodes.get(el.nodes[i]), n2 = nodes.get(el.nodes[i + 1]);
           if (n1 && n2) { const p1 = this.latLonToMeters(n1.lat, n1.lon), p2 = this.latLonToMeters(n2.lat, n2.lon); this.addStreetSegment(tags.name || CITY.short + ' LOCAL STREET', p1.x, p1.z, p2.x, p2.z, 9); }
@@ -538,7 +594,8 @@ export class KCMOStreetAtlasEngine {
       const p = this.latLonToMeters(lat, lon);
       this.businesses.push({ name: String(t.name).slice(0, 40), kind: kind(t), x: p.x, z: p.z });
     }
-    this.businesses.sort((a, b) => this._routeDist(a) - this._routeDist(b));
+    for (const place of this.businesses) place.routeDistance = this._routeDist(place);
+    this.businesses.sort((a, b) => a.routeDistance - b.routeDistance);
     this.businesses = this.businesses.slice(0, max);
     for (const b of this.businesses) {
       const sign = labelSprite(b.name.toUpperCase(), colors[b.kind], 44, 0.95); sign.position.set(b.x, 4.6, b.z);
@@ -547,11 +604,21 @@ export class KCMOStreetAtlasEngine {
     }
     return this.businesses.length;
   }
-  _routeDist(b) { let d = Infinity; for (const w of this._waypoints || []) d = Math.min(d, Math.hypot(b.x - w.worldPos.x, b.z - w.worldPos.z)); for (const r of this.roadSegments) if (r.arterial) { const along = r.x1 === r.x2; d = Math.min(d, along ? Math.abs(b.x - r.x1) : Math.abs(b.z - r.z1)); } return d; }
+  _routeDist(b) { let d = Infinity; for (const w of this._waypoints || []) d = Math.min(d, Math.hypot(b.x - w.worldPos.x, b.z - w.worldPos.z)); for (const r of this.roadSegments) if (r.arterial) { const dx = r.x2 - r.x1, dz = r.z2 - r.z1;
+    const u = Math.max(0, Math.min(1, ((b.x-r.x1)*dx + (b.z-r.z1)*dz)/(dx*dx + dz*dz)));
+    d = Math.min(d, Math.hypot(b.x-r.x1-u*dx, b.z-r.z1-u*dz)); } return d; }
 
   /** Nearest street (true point-to-segment distance) and live GPS for the HUD. */
   getPlayerLocationTelemetry(px, pz) {
     const gps = this.metersToLatLon(px, pz);
+    if (this.kcMap) {
+      const t = this.truthAve;
+      const location = t?.open && Math.abs(px - t.x) < 6 && pz < t.southZ && pz > t.northZ
+        ? { street: 'TRUTH AVE', cross: '' } : this.kcMap.locate(px, pz);
+      return { ...location, lat: gps.lat.toFixed(6), lon: gps.lon.toFixed(6), friction: this.weatherState.surfaceFriction };
+    }
+    const deck = this.bridgeDecks?.find(d => px >= d.minX && px <= d.maxX && pz >= d.minZ && pz <= d.maxZ);
+    if (deck) return { street: deck.name, lat: gps.lat.toFixed(6), lon: gps.lon.toFixed(6), friction: this.weatherState.surfaceFriction };
     let best = Infinity, street = 'EAST SIDE GRID';
     for (const r of this.roadSegments) {
       const dx = r.x2 - r.x1, dz = r.z2 - r.z1, L2 = dx * dx + dz * dz || 1;
@@ -560,7 +627,7 @@ export class KCMOStreetAtlasEngine {
       if (d < best) { best = d; street = r.streetName; }
     }
     if (this.truthAve?.open && Math.abs(px - this.truthAve.x) < 6 && pz < this.truthAve.southZ && pz > this.truthAve.northZ) street = 'TRUTH AVE';
-    return { street: best < 40 ? street : 'EAST SIDE GRID', lat: gps.lat.toFixed(6), lon: gps.lon.toFixed(6), friction: this.weatherState.surfaceFriction };
+    return { street: best < 40 ? street : CITY.grid, lat: gps.lat.toFixed(6), lon: gps.lon.toFixed(6), friction: this.weatherState.surfaceFriction };
   }
 
   /** Live Kansas City weather (Open-Meteo): rain → wet asphalt, day/night sky. */
