@@ -58,3 +58,9 @@ test('tidy trims quotes, markers and runaway replies', () => {
   assert.ok(tidy('Sentence one. '.repeat(40)).length <= 300);
   assert.equal(tidy(undefined), '');
 });
+test('Kansas City Dash: a made-up neighbour, warm and short, never asked for real addresses', () => {
+  const m = buildMessages({city: 'kc', scene: 'dash', persona: {who: 'Keisha Brooks', trait: 'Hustler', work: ['My Gifted Hands Catering', 'The Burning Spear'], tired: 80, hungry: 20}, utterance: 'long day?'});
+  assert.match(m[0].content, /fictional neighbour in Kansas City/); assert.match(m[0].content, /My Gifted Hands Catering by day, and The Burning Spear/); assert.match(m[0].content, /worn out/);
+  assert.match(m[0].content, /never give real addresses/); assert.doesNotMatch(m[0].content, /werewolf/); assert.equal(m.at(-1).content, '<<<long day?>>>');
+  const sneaky = buildMessages({city: 'kc', scene: 'dash', persona: {who: 'X', work: ['<script>', 'a'.repeat(300)]}, utterance: 'hi'}); assert.doesNotMatch(sneaky[0].content, /<script>|a{41}/);
+});

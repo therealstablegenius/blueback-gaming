@@ -178,7 +178,12 @@ export function buildGeometry(tile, { height = () => 0, triangulate, detail = tr
     const rise = gable ? Math.min(3.2, Math.max(1.1, box.W * 0.72), top * 0.45) : 0, eave = Math.max(2.4, top - rise);
     const wall = house ? (seed2 > 0.72 ? 'brick' : 'siding') : top > 32 ? 'glass' : b.kind === 4 || seed > 0.45 ? 'brick' : 'stone';
     const col = wall === 'siding' ? SIDING[Math.floor(seed * SIDING.length)] : NONE, roof = SHINGLE[Math.floor(seed2 * SHINGLE.length)];
-    for (let i = 0; i < p.length; i++) { const a = p[i], c = p[(i + 1) % p.length], len = Math.hypot(c.x - a.x, c.z - a.z), n = [(c.z - a.z) / len, 0, -(c.x - a.x) / len]; quad(wall, [a.x, base, a.z], [c.x, base, c.z], [c.x, g + eave, c.z], [a.x, g + eave, a.z], n, col); }
+    // Houses stand on a limestone foundation. About a third of the frame houses are Kansas City shirtwaists: a stone or brick
+    // first storey under a frame second storey (ours: which houses, and the split height).
+    const shirt = house && wall === 'siding' && seed2 > 0.42 && eave > 4.8, split = shirt ? 3.1 : house ? Math.min(0.85, eave * 0.2) : 0, low = shirt && seed > 0.5 ? 'brick' : 'stone';
+    for (let i = 0; i < p.length; i++) { const a = p[i], c = p[(i + 1) % p.length], len = Math.hypot(c.x - a.x, c.z - a.z), n = [(c.z - a.z) / len, 0, -(c.x - a.x) / len];
+      if (split) quad(low, [a.x, base, a.z], [c.x, base, c.z], [c.x, g + split, c.z], [a.x, g + split, a.z], n, NONE);
+      quad(wall, [a.x, split ? g + split : base, a.z], [c.x, split ? g + split : base, c.z], [c.x, g + eave, c.z], [a.x, g + eave, a.z], n, col); }
     if (gable) {
       const { ux, uz } = box, vx = -uz, vz = ux, at = (a, c, y) => [box.x + ux * a + vx * c, g + y, box.z + uz * a + vz * c], o = 0.45, lo = eave - o * rise / box.W, hi = eave + rise, l = box.L + o, w = box.W + o, m = Math.hypot(rise, box.W);
       for (const s of [-1, 1]) quad('roof', at(-l, s * w, lo), at(l, s * w, lo), at(l, 0, hi), at(-l, 0, hi), [vx * s * rise / m, box.W / m, vz * s * rise / m], roof);
@@ -201,7 +206,48 @@ export function buildGeometry(tile, { height = () => 0, triangulate, detail = tr
     } else if (triangulate) for (const [i, j, k] of triangulate(p)) tri('flat', [p[i].x, g + top, p[i].z], [p[j].x, g + top, p[j].z], [p[k].x, g + top, p[k].z], UP, house ? roof : ROOF);
     for (const c of solidBoxes(p, top)) { c.minY = g; colliders.push(c); }
   }
+  if (detail) streetLife(tile, { height, quad, tri, colliders });
   return { layers, colliders };
+}
+
+const LEAF = [0x2f5a2c, 0x3b6b33, 0x4a7a3a, 0x2c4f34, 0x56803f].map(rgb), BARK = rgb(0x4a3a2c);
+/**
+ * Street trees and streetlamps along the real streets (ours: kinds, spacing and sizes; nothing here is surveyed).
+ * Trees stand in the front strip beyond the sidewalk, lamps on the curb strip, both clear of corners, driveways we can see
+ * (buildings) and other streets. Same street, same trees, for every player.
+ */
+export function streetLife(tile, { height, quad, tri, colliders }) {
+  const corners = streetCorners(tile.streets), boxes = tile.buildings.map((b) => { let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity; for (const v of b.pts) { x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); z0 = Math.min(z0, v.z); z1 = Math.max(z1, v.z); } return { p: b.pts, x0, x1, z0, z1 }; });
+  const free = (x, z, r, own) => !corners.some((c) => Math.hypot(c.x - x, c.z - z) < 12) && !boxes.some((b) => x > b.x0 - r && x < b.x1 + r && z > b.z0 - r && z < b.z1 + r && (inPoly(b.p, x, z) || edgeDist(b.p, x, z) < r))
+    && !tile.streets.some((s) => { const n = nearestOnStreets([s], x, z); return n && n.d < s.width / 2 + (s === own ? 0.3 : 1); });
+  const ring = (cx, y0, cz, r, h, sides, k, col, cap) => { // an upright prism
+    for (let i = 0; i < sides; i++) { const a = i / sides * Math.PI * 2, b = (i + 1) / sides * Math.PI * 2, m = (a + b) / 2, P = (q, y) => [cx + Math.cos(q) * r, y, cz + Math.sin(q) * r];
+      quad(k, P(a, y0), P(b, y0), P(b, y0 + h), P(a, y0 + h), [Math.cos(m), 0, Math.sin(m)], col); if (cap) tri(k, [cx, y0 + h, cz], P(a, y0 + h), P(b, y0 + h), [0, 1, 0], col); }
+  };
+  const crown = (cx, cy, cz, r, ry, col) => { // a low-poly ellipsoid
+    const LA = 4, LO = 7, V = (i, j) => { const t = i / LA * Math.PI, f = j / LO * Math.PI * 2; return [cx + Math.sin(t) * Math.cos(f) * r, cy + Math.cos(t) * ry, cz + Math.sin(t) * Math.sin(f) * r]; };
+    const N = (v) => { const x = (v[0] - cx) / r, y = (v[1] - cy) / ry, z = (v[2] - cz) / r, l = Math.hypot(x, y, z) || 1; return [x / l, y / l, z / l]; };
+    for (let i = 0; i < LA; i++) for (let j = 0; j < LO; j++) { const a = V(i, j), b = V(i, j + 1), c = V(i + 1, j + 1), d = V(i + 1, j), n = N([(a[0] + c[0]) / 2, (a[1] + c[1]) / 2, (a[2] + c[2]) / 2]); if (i === 0) tri('leaf', a, c, d, n, col); else if (i === LA - 1) tri('leaf', a, b, d, n, col); else quad('leaf', a, b, c, d, n, col); }
+  };
+  const along = (s, step, phase, fn) => { let d = phase; for (let i = 1; i < s.pts.length; i++) { const a = s.pts[i - 1], b = s.pts[i], L = Math.hypot(b.x - a.x, b.z - a.z); if (L < 0.01) continue; const ux = (b.x - a.x) / L, uz = (b.z - a.z) / L; for (; d < L; d += step) fn(a.x + ux * d, a.z + uz * d, ux, uz); d -= L; } };
+  let trees = 0, lamps = 0;
+  for (const s of tile.streets) {
+    if (s.cls > 3) continue;
+    const big = s.arterial, seed = hash(s.pts[0].x, s.pts[0].z);
+    along(s, big ? 21 : 13, 4 + seed * 8, (x, z, ux, uz) => { for (const side of [-1, 1]) {
+      const o = s.width / 2 + 3.4, tx = x - uz * o * side, tz = z + ux * o * side, h = hash(tx, tz); if (h < (big ? 0.2 : 0.32) || !free(tx, tz, 1.6)) continue;
+      const k = 0.8 + hash(tz, tx) * 0.55, g = height(tx, tz); ring(tx, g - 0.3, tz, 0.17 * k, 2.6 * k, 6, 'trim', BARK); crown(tx, g + 4.4 * k, tz, 2.3 * k, 2.1 * k, LEAF[Math.floor(h * LEAF.length)]);
+      colliders.push({ minX: tx - 0.3, maxX: tx + 0.3, minZ: tz - 0.3, maxZ: tz + 0.3, minY: g, maxY: g + 3, tree: true }); trees++; } });
+    along(s, big ? 31 : 52, 9 + seed * 12, (x, z, ux, uz) => { for (const side of big ? [-1, 1] : [1]) {
+      const o = s.width / 2 + 0.55, lx = x - uz * o * side, lz = z + ux * o * side; if (!free(lx, lz, 0.8, s)) continue;
+      const g = height(lx, lz), H = big ? 8 : 6.6, ax = uz * side, az = -ux * side; ring(lx, g - 0.3, lz, 0.09, H + 0.3, 5, 'pole', NONE, true);
+      const hx = lx + ax * 1.5, hz = lz + az * 1.5, w = 0.5, d = 0.18, P = (i, j, y) => [hx + ax * i * w - az * j * d, g + y, hz + az * i * w + ax * j * d];
+      quad('pole', [lx, g + H - 0.05, lz], [lx + ax * 1.3, g + H - 0.05, lz + az * 1.3], [lx + ax * 1.3, g + H + 0.05, lz + az * 1.3], [lx, g + H + 0.05, lz], [-az, 0, ax], NONE);
+      quad('pole', P(-1, -1, H + 0.12), P(1, -1, H + 0.12), P(1, 1, H + 0.12), P(-1, 1, H + 0.12), [0, 1, 0], NONE); quad('lamp', P(-1, -1, H - 0.08), P(1, -1, H - 0.08), P(1, 1, H - 0.08), P(-1, 1, H - 0.08), [0, -1, 0], NONE);
+      for (const q of [-1, 1]) { quad('pole', P(q, -1, H - 0.08), P(q, 1, H - 0.08), P(q, 1, H + 0.12), P(q, -1, H + 0.12), [ax * q, 0, az * q], NONE); quad('pole', P(-1, q, H - 0.08), P(1, q, H - 0.08), P(1, q, H + 0.12), P(-1, q, H + 0.12), [-az * q, 0, ax * q], NONE); }
+      colliders.push({ minX: lx - 0.15, maxX: lx + 0.15, minZ: lz - 0.15, maxZ: lz + 0.15, minY: g, maxY: g + H, tree: true }); lamps++; } });
+  }
+  tile.life = { trees, lamps };
 }
 
 /** Corners where two named streets share a point, with each street's direction there. */

@@ -35,3 +35,19 @@ footer a { color: #f5b942; } #keys { color: #eef2f8; margin-right: 8px; }
 }
 #flight { font-size: 17px; font-variant-numeric: tabular-nums; } #flight[hidden], #pad [hidden] { display: none; }
 #pad .air { font-weight: 700; font-size: 13px; }
+
+/* Kansas City Dash (kc-dash.js) */
+#dash { position: fixed; right: 12px; top: calc(12px + env(safe-area-inset-top)); width: 340px; max-height: calc(100dvh - 190px); overflow: auto; overscroll-behavior: contain; z-index: 3; padding: 12px; background: rgba(11, 15, 24, .95); border: 1px solid #f5b942; border-radius: 12px; font-size: 13.5px; }
+#dash .dh { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; } #dash .dh b { font-size: 17px; color: #f5b942; } #dash .dh span { color: #b8c2d1; } #dash .cr { margin-left: auto; color: #7ee2a8; font-weight: 650; }
+#dash .dh button { min-height: 36px; padding: 2px 11px; font-size: 18px; }
+#dash h3 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: #b8c2d1; margin: 12px 0 6px; }
+#dash .run, #dash .who, #dash .o { border: 1px solid #343d4d; border-radius: 9px; padding: 9px; margin-bottom: 7px; background: #121826; }
+#dash .run { border-color: #f5b942; } #dash small { color: #b8c2d1; } #dash .note { color: #b8c2d1; font-size: 12px; margin: 6px 0; }
+#dash .o button, #dash .run button { margin-top: 6px; min-height: 36px; padding: 6px 11px; }
+#dash .bars { display: grid; gap: 3px; margin: 7px 0; } #dash .bar { display: grid; grid-template-columns: 70px 1fr; align-items: center; gap: 6px; font-size: 11.5px; } #dash .bar i { font-style: normal; color: #b8c2d1; }
+#dash .bar s { display: block; height: 6px; border-radius: 3px; background: #2a3142; overflow: hidden; } #dash .bar b { display: block; height: 100%; background: #f5b942; }
+#dash .chat p { margin: 4px 0; padding: 5px 8px; border-radius: 8px; background: #1b2333; } #dash .chat p.you { background: #2a2312; text-align: right; }
+#dash form { display: flex; gap: 6px; margin: 6px 0; } #dash form input { flex: 1; min-width: 0; font: inherit; font-size: 16px; padding: 7px 9px; color: #eef2f8; background: #05080e; border: 1px solid #4b5566; border-radius: 8px; }
+#dash .people { display: flex; flex-wrap: wrap; gap: 5px; } #dash .people button { min-height: 36px; padding: 5px 10px; }
+#dash ul { margin: 0; padding-left: 18px; color: #c9d2de; font-size: 12.5px; } #dash .main { width: 100%; margin-top: 8px; }
+@media (max-width: 720px) { #dash { left: 8px; right: 8px; width: auto; top: auto; bottom: 166px; max-height: 52dvh; } }

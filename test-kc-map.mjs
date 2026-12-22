@@ -77,3 +77,24 @@ test('a house at every address: real 27th & Prospect points with no outline get 
   const again = G.decodeTile({...real, missing: ['buildings']}, M); assert.equal(G.fillAddresses(again), 0, 'no guessing when the outlines did not load');
   const {layers} = G.buildGeometry(t, {triangulate: (p) => p.slice(2).map((_, i) => [0, i + 1, i + 2])}); assert.ok(layers.roof.pos.length > 0);
 });
+test('street trees and lamps line the real streets, clear of the roads, corners and buildings', () => {
+  const t = G.decodeTile(real, M); G.fillAddresses(t); const {layers, colliders} = G.buildGeometry(t, {triangulate: (p) => p.slice(2).map((_, i) => [0, i + 1, i + 2])});
+  assert.ok(t.life.trees > 20 && t.life.lamps > 10, JSON.stringify(t.life)); assert.ok(layers.leaf.pos.length && layers.lamp.pos.length && layers.pole.pos.length);
+  for (const c of colliders.filter((q) => q.tree)) { const x = (c.minX + c.maxX) / 2, z = (c.minZ + c.maxZ) / 2, s = G.nearestOnStreets(t.streets, x, z); assert.ok(s.d > s.street.width / 2, 'off the roadway'); }
+  assert.ok(layers.stone.pos.length > 0, 'limestone foundations');
+});
+test('Kansas City Dash: neighbours order, you deliver, they remember; homes by block, never by house number', async () => {
+  const D = await floor('kc-society'), t = G.decodeTile(real, M); t.corners = G.streetCorners(t.streets);
+  const homes = t.addresses.slice(0, 8).map((a, i) => ({x: a.x, z: a.z, ax: 1, az: 0, block: Math.floor(parseInt(a.num) / 100) * 100 + ' block of ' + a.street, street: a.street}));
+  const shops = [0, 1, 2].map((i) => ({x: i * 30, z: 0, ax: 1, az: 0, street: 'Prospect Ave'})), world = {homes, shops, commons: {x: 0, z: 40, ax: 1, az: 0, label: 'the corner of Prospect Ave & E 27th St'}};
+  const S = new D.Society(world, null, 7); assert.equal(S.citizens.length, 8); assert.equal(S.shops[0].name, 'My Gifted Hands Catering');
+  for (const c of S.citizens) { assert.match(c.home.block, /^\d+00 block of /); c.hunger = 90; c.wallet = 100; }
+  S.tick(1); assert.ok(S.orders.length > 0, 'hungry neighbours order'); const o = S.orders[0];
+  assert.ok(S.accept(o.id)); assert.equal(S.accept(S.orders[1]?.id), null, 'one run at a time');
+  assert.equal(S.arrive(9999, 9999), null); const from = S.shops[o.from]; assert.ok(S.arrive(from.x, from.z).picked);
+  const before = S.credits, who = S.citizens[o.who]; assert.ok(S.arrive(o.to.x, o.to.z).delivered); assert.equal(S.credits, before + o.pay); assert.ok(who.hunger < 60 && who.trust > 40 && !who.order);
+  assert.equal(S.hire(who), false, 'trust first'); who.trust = 80; S.credits = 100; assert.ok(S.hire(who)); assert.equal(D.shiftAt(16, who), 'fleet');
+  const copy = new D.Society(world, JSON.parse(JSON.stringify(S.save()))); assert.equal(copy.citizens[who.id].fleet, true); assert.equal(copy.credits, S.credits);
+  assert.ok(S.talk(S.citizens[1]).length > 5); for (const f of S.feed) assert.doesNotMatch(f.text, /\b\d{3,5} (?!block)[A-Z]/, 'no house numbers in the feed');
+  for (let i = 0; i < 2000; i++) S.tick(1); assert.ok(S.day > 1 && S.orders.length <= 6);
+});

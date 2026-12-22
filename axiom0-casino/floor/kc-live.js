@@ -25,11 +25,16 @@ export function windowed(mat, night, { w = 2.6, h = 2.9, base = 0.9, lap = false
   mat.customProgramCacheKey = () => 'kc-win-' + w + h + base + lap;
   return mat;
 }
+/** A lamp lens: a soft warm glow by day, bright after dark. */
+export function glow(mat, night) {
+  mat.onBeforeCompile = (sh) => { sh.uniforms.uNight = night; sh.fragmentShader = 'uniform float uNight;\n' + sh.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\n totalEmissiveRadiance += vec3(1., .78, .46) * (.15 + 2.6 * uNight);'); };
+  mat.customProgramCacheKey = () => 'kc-lamp'; return mat;
+}
 export function kcMaterials(night, own = {}) {
   const std = (color, roughness = 0.88, more = {}) => new THREE.MeshStandardMaterial({ color, roughness, metalness: 0.02, ...more });
   return { road: std(0x2b2e34), walk: std(0x85888d), line: new THREE.MeshBasicMaterial({ color: 0xd9a441 }), white: std(0xe8eaec),
     siding: windowed(std(0xffffff, 0.8, { vertexColors: true }), night, { lap: true }), roof: std(0xffffff, 0.92, { vertexColors: true }), trim: std(0xffffff, 0.9, { vertexColors: true }), flat: std(0xffffff, 0.95, { vertexColors: true }),
-    brick: windowed(std(0x7a4636), night), stone: windowed(std(0x9a948a), night, { w: 3.4, h: 3.6 }), glass: windowed(std(0x4a5d70, 0.35, { metalness: 0.35 }), night, { w: 2.2, h: 3.7 }), ...own };
+    brick: windowed(std(0x7a4636), night), leaf: std(0xffffff, 0.9, { vertexColors: true }), pole: std(0x3d434b, 0.45, { metalness: 0.6 }), lamp: glow(new THREE.MeshStandardMaterial({ color: 0xfff1d6, roughness: 0.4 }), night), stone: windowed(std(0x9a948a), night, { w: 3.4, h: 3.6 }), glass: windowed(std(0x4a5d70, 0.35, { metalness: 0.35 }), night, { w: 2.2, h: 3.7 }), ...own };
 }
 function mesh(layer, mat) {
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(layer.pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(layer.nor, 3));
