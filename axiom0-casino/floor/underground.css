@@ -17,3 +17,33 @@ canvas{display:block}
 .cells{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin:6px 0 10px}
 .cell{background:#1c1109;border:1px solid #3a2616;color:#7a6650;font-size:10px;text-align:center;padding:5px 0;border-radius:3px;cursor:pointer}
 .cell.held{background:#7a2a1a;color:#fff;border-color:#ff7a4a}
+/* Scene-independent input and readable narrow-screen layout. */
+*{box-sizing:border-box}
+canvas{position:fixed;inset:0;touch-action:none;outline-offset:-3px}
+#top{align-items:center;gap:9px;padding:6px 9px;background:#15100cd9;border:1px solid #5b4b3d;border-radius:7px}
+#place{color:#ffd1a1;letter-spacing:1px}#city,#clock{color:#dfd2c3}
+#tabs{top:58px;max-width:calc(100vw - 24px)}
+.tab{background:#211914ec;color:#f2e6d8;border-color:#775c42}
+.tab:hover,.tab.on{background:#5a3823}
+#panel{top:100px;width:min(520px,calc(100vw - 24px));max-height:min(62vh,calc(100dvh - 155px))}
+#panel .dim{color:#c9b9a7}
+#talk{width:min(640px,calc(100vw - 24px));max-height:65dvh;overflow:auto}
+#talk-in{min-width:0}
+button,a,input{font:inherit;touch-action:manipulation}
+:focus-visible{outline:3px solid #ffe1a1;outline-offset:2px}
+#help{font-size:12px;line-height:1.4;color:#eadbc8;text-shadow:0 1px 3px #000;padding:0 8px}
+#moves,.touch-help{display:none}
+.touch .desktop-help{display:none}.touch .touch-help{display:inline}
+.touch #moves{position:absolute;bottom:max(37px,env(safe-area-inset-bottom));left:max(12px,env(safe-area-inset-left));display:grid;grid-template-columns:repeat(3,48px);gap:5px;z-index:5;pointer-events:none}
+#moves button{width:48px;height:48px;border:1px solid #a18c72;border-radius:7px;background:#2b2018dc;color:#fff;font-size:19px;touch-action:none;pointer-events:auto;user-select:none}
+#moves button:first-child{grid-column:2}#moves button:nth-child(2){grid-column:1}#moves button:active{background:#745336}
+.touch .tab,.touch #panel a.go,.touch #talk-row button{min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:650px){
+ #top{top:8px;left:8px;right:8px;flex-wrap:wrap;gap:5px 8px;padding:6px 7px}
+ #place{font-size:13px;flex:1}#city{order:3;width:100%;font-size:11px}#clock{font-size:11px;padding:3px 5px}
+ #tabs{top:72px;left:8px;right:8px;max-width:none;gap:4px;display:grid;grid-template-columns:repeat(3,1fr)}
+ .tab{justify-content:center;font-size:11px;padding:5px}
+ #panel{top:172px;left:8px;width:calc(100vw - 16px);max-height:calc(100dvh - 222px)}
+ #talk{bottom:35px;padding:10px;width:calc(100vw - 16px)}#talk-text{font-size:13px}
+ #help{font-size:10px;bottom:6px}
+}

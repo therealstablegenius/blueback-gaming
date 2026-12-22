@@ -8,10 +8,11 @@
 </head>
 <body>
 <div id="top"><b id="place">THE BURNING SPEAR</b><span id="city"></span><span id="clock"></span></div>
-<div id="tabs"></div>
+<nav id="tabs" aria-label="Underground information"></nav>
 <div id="panel" hidden></div>
-<div id="talk" hidden><div id="talk-name"></div><div id="talk-text"></div><div id="talk-row"><input id="talk-in" placeholder="Ask about the ledger, the council, the jail…" autocomplete="off"><button id="talk-go">Ask</button><button id="talk-x">Close</button></div></div>
-<div id="help">Drag to look · click a patron to talk · click a glowing door to go through · Fiction, play credits only</div>
+<div id="talk" role="dialog" aria-labelledby="talk-name" hidden><div id="talk-name"></div><div id="talk-text"></div><div id="talk-row"><input aria-label="Question for the patron" id="talk-in" placeholder="Ask about the ledger, the council, the jail…" autocomplete="off"><button id="talk-go">Ask</button><button id="talk-x">Close</button></div></div>
+<div id="moves" aria-label="Movement controls"><button data-move="w" aria-label="Move forward">↑</button><button data-move="a" aria-label="Move left">←</button><button data-move="s" aria-label="Move backward">↓</button><button data-move="d" aria-label="Move right">→</button></div>
+<div id="help"><span class="desktop-help">W A S D move · drag or arrows to look · </span><span class="touch-help">Hold arrows to move · drag to look · </span>select a patron or door · Fiction, play credits only</div>
 <script type="module" src="underground.js"></script>
 </body>
 </html>
