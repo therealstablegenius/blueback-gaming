@@ -23,13 +23,19 @@ export function tileCorners(x, y, z) {
   return [geo(w, n), geo(e, n), geo(w, s), geo(e, s)];
 }
 
+/** Where tile x/y/z sits inside its ancestor at zoom pz: the ancestor's address and the UV window to show. */
+export function tileCrop(x, y, z, pz) {
+  const n = 2 ** (z - pz), px = Math.floor(x / n), py = Math.floor(y / n);
+  return { x: px, y: py, repeat: 1 / n, u: (x - px * n) / n, v: 1 - (y - py * n + 1) / n };
+}
+
 // zoom, ring radius in tiles, height (finer on top), only when the camera is below this height AGL (m)
 const LEVELS = [
   { z: 9, r: 2, y: -0.40, below: Infinity },
   { z: 11, r: 2, y: -0.30, below: 20000 },
   { z: 13, r: 2, y: -0.20, below: 6000 },
   { z: 15, r: 2, y: -0.10, below: 1500 },
-  { z: 17, r: 1, y: -0.05, below: 300 },
+  { z: 16, r: 1, y: -0.05, below: 300 }, // the service has no photos past z16
 ];
 
 const SEG = 16;
@@ -60,10 +66,16 @@ export class ImageryGround {
     const m = new THREE.Mesh(g, mat); m.receiveShadow = true; m.renderOrder = -10 + lv.z; m.visible = !!this.fallback || !this.enabled;
     const t = { mesh: m, z, used: 0, lv, corners: tileCorners(x, y, z), ver: -1 };
     this.drape(t);
-    if (this.enabled) this.loader.load(this.url.replace('{z}', z).replace('{y}', y).replace('{x}', x), (tex) => {
-      tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = this.maxAniso; tex.generateMipmaps = true;
-      mat.map = tex; mat.needsUpdate = true; m.visible = true; this.loaded++;
-    }, undefined, () => { this.failures++; });
+    // A photo the service doesn't have is cut from the next coarser one, so farmland never covers a real photo.
+    const load = (pz) => {
+      const c = tileCrop(x, y, z, pz);
+      this.loader.load(this.url.replace('{z}', pz).replace('{y}', c.y).replace('{x}', c.x), (tex) => {
+        tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = this.maxAniso; tex.generateMipmaps = true;
+        tex.repeat.set(c.repeat, c.repeat); tex.offset.set(c.u, c.v);
+        mat.map = tex; mat.needsUpdate = true; m.visible = true; this.loaded++;
+      }, undefined, () => { this.failures++; if (pz > z - 3 && pz > LEVELS[0].z) load(pz - 1); });
+    };
+    if (this.enabled) load(z);
     this.scene.add(m); return t;
   }
   /** Call ~every frame with the camera's world position and height above ground. */
