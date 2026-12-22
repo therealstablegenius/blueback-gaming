@@ -1,0 +1,17 @@
+body{margin:0;overflow:hidden;font-family:'Segoe UI',sans-serif;background:#1a1a1a}
+#cam-bar{position:absolute;top:15px;left:15px;z-index:10;display:flex;gap:6px;flex-wrap:wrap}
+.cam-btn{background:rgba(44,30,22,.85);color:#d8cfc0;border:1px solid #8c6239;padding:6px 12px;cursor:pointer;border-radius:4px;font-size:12px}
+.cam-btn:hover{background:#4a3325}
+#cred{position:absolute;top:15px;right:15px;z-index:10;background:rgba(20,16,14,.9);border:1px solid #8c6239;color:#f4ece1;padding:6px 12px;border-radius:6px;font-size:13px}
+#dialogue-hud{position:absolute;bottom:25px;left:50%;transform:translateX(-50%);width:80%;max-width:780px;background:rgba(20,16,14,.92);border:2px solid #8c6239;border-radius:8px;padding:18px 24px;color:#f4ece1;box-shadow:0 10px 30px rgba(0,0,0,.7);z-index:10}
+#hud-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;border-bottom:1px solid #4a3325;padding-bottom:8px}
+#speaker-name{font-weight:700;font-size:16px;color:#d4af37;text-transform:uppercase;letter-spacing:1px}
+#fsm-state{font-size:12px;color:#a89984;background:#2c1e16;padding:3px 8px;border-radius:4px}
+#dialogue-text{font-size:17px;line-height:1.5;min-height:52px;margin-bottom:16px}
+#controls-row{display:flex;justify-content:flex-end;gap:12px}
+.action-btn{padding:10px 20px;border:0;border-radius:4px;font-weight:700;cursor:pointer;font-size:14px}
+#btn-next{background:#2a4d69;color:#fff}#btn-next:hover{background:#3b698f}
+#btn-object{background:#9e2a2b;color:#fff;letter-spacing:.5px}#btn-object:hover{background:#c13537}
+#btn-object:disabled{background:#4a3325;color:#777;cursor:not-allowed}
+#objection-banner{position:absolute;top:35%;left:50%;transform:translate(-50%,-50%) scale(.8);font-size:64px;font-weight:900;color:#ff3b30;text-shadow:0 4px 20px rgba(0,0,0,.9);letter-spacing:4px;pointer-events:none;opacity:0;transition:all .2s ease-out;z-index:20}
+#objection-banner.show{opacity:1;transform:translate(-50%,-50%) scale(1.05)}

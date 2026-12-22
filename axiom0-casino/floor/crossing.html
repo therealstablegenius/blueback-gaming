@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>THE LONG SWIM — Channel Crossing &amp; the SS Blueback // BLUEBACK</title>
+<link rel="stylesheet" href="crossing.css">
+</head>
+<body>
+<div id="hud" class="hidden">
+  <div class="row"><b>THE LONG SWIM</b><span id="km">0.0 / 33.8 km</span></div>
+  <div class="bars">
+    <label>STAMINA<i><u id="b-st"></u></i></label>
+    <label>WARMTH<i><u id="b-wa"></u></i></label>
+    <label>HEALTH<i><u id="b-he"></u></i></label>
+    <label>AIR<i><u id="b-ai"></u></i></label>
+  </div>
+  <div class="row small"><span id="feeds">Feeds: 6</span><span id="tide"></span><span id="beat-state">Beat: off (B)</span></div>
+  <div id="log"></div>
+</div>
+<div id="prompt" class="hidden"></div>
+<div id="fact" class="hidden"><b id="fact-t"></b><p id="fact-x"></p></div>
+<div id="compass" class="hidden"><span id="cmp"></span></div>
+
+<div id="menu" class="panel center">
+  <h1>THE LONG SWIM</h1>
+  <h2>Channel crossing · SS Blueback hip-hop cruise · 33.8 km to France</h2>
+  <p>Swim the English Channel in trunks and a cap. Dodge sharks, jellyfish, gators (pure fiction) and ferries. Halfway-ish you will find the <b>SS Blueback</b> — 300 cabins, three theaters, a comedy club, a gym with a 500 lb challenge, buffet, and Howard's suite. Stay as long as you like, then dive off the stern and finish the swim. Facts about real Channel swimming pop up along the way.</p>
+  <p class="keys"><b>W</b> stroke · <b>A / D</b> steer (the tide pushes you sideways — aim for the green beacon) · <b>Shift</b> sprint · <b>Space</b> dive under boats · <b>F</b> feed from pilot boat · <b>E</b> board the ship · <b>B</b> original beat</p>
+  <p class="note">Music note: no commercial recordings are shipped. The ship's screens play the YouTube links <i>you</i> paste in (with search links to find them). The beat in the water is an original synth loop.</p>
+  <button id="start">START SWIMMING</button>
+</div>
+<div id="end" class="panel center hidden"><h1 id="end-t"></h1><p id="end-x"></p><button id="again">SWIM AGAIN</button></div>
+
+<div id="ship" class="panel hidden">
+  <div class="shiphead"><b>SS BLUEBACK</b><span id="clock"></span><span id="aboard-stats"></span><button id="leave">DIVE OFF THE STERN &amp; KEEP SWIMMING</button></div>
+  <div id="tabs"></div>
+  <div id="room"></div>
+</div>
+<script type="module" src="crossing.js"></script>
+</body>
+</html>

@@ -974,6 +974,25 @@ export class KCMOStreetAtlasEngine {
       const marquee = labelSprite(CITY.labels.marquee, '#ff7ad9', 72, 1.6); marquee.position.set(v.x + 30, 11, v.z - 14); this.worldGroup.add(marquee);
       for (const dx of this.kcMap ? [-100,-70] : [-100, -70, 30, 62]) this._box(v.x + dx, 0, v.z - 22, 26, 10 + (Math.abs(dx) % 7), 14, this.mats.brickBuilding, true, '18TH_VINE');
       for (const dx of this.kcMap ? [-100,-70] : [-100, -70, 30, 62]) this._box(v.x + dx, 0, v.z + 22, 26, 9 + (Math.abs(dx) % 5), 14, this.mats.brickBuilding, true, '18TH_VINE');
+      // The Burning Spear (cigar bar) and the same row of Howard's businesses next door — in every city.
+      {
+        const brick = new THREE.MeshStandardMaterial({ color: 0x3a1d14, roughness: 0.85 });
+        const shop = (dx, dz, w, label, col, tint) => {
+          const m = new THREE.MeshStandardMaterial({ color: tint, roughness: 0.8 });
+          this._box(v.x + dx, 0, v.z + dz, w, 9, 14, m, true, 'SPEAR_ROW');
+          const sp = labelSprite(label, col, 18, 1.1); sp.position.set(v.x + dx, 10.6, v.z + dz + (dz < 0 ? 7.4 : -7.4)); this.worldGroup.add(sp);
+        };
+        this._box(v.x - 20, 0, v.z - 22, 24, 11, 14, brick, true, 'SPEAR_ROW');
+        const spear = labelSprite('THE BURNING SPEAR · CIGAR BAR', '#ff8a3d', 28, 1.5); spear.position.set(v.x - 20, 12.8, v.z - 14.4); this.worldGroup.add(spear);
+        const glow = new THREE.PointLight(0xff7a2a, 6, 26); glow.position.set(v.x - 20, 3, v.z - 12); this.worldGroup.add(glow);
+        shop(-44, -22, 20, 'MY GIFTED HANDS CATERING', '#ffd27a', 0x5b3a22);
+        shop(4, -22, 20, 'BUILT BY RICE', '#9be58a', 0x2f4a34);
+        shop(-20, 22, 24, 'BLUEBACK RADIO · HOWARD RICE MEDIA', '#7ad9ff', 0x23364a);
+        const doorMat = new THREE.MeshStandardMaterial({ color: 0x0b0b0b, emissive: 0xff5a00, emissiveIntensity: 0.6 });
+        const tunnel = new THREE.Mesh(new THREE.BoxGeometry(3.2, 3.6, 0.4), doorMat); tunnel.position.set(v.x - 8.5, 1.8, v.z - 14.7); this.worldGroup.add(tunnel);
+        const tl = labelSprite('TUNNEL · UNDERGROUND', '#ff5a00', 12, 0.9); tl.position.set(v.x - 8.5, 4.6, v.z - 14.6); this.worldGroup.add(tl);
+        this.burningSpear = { x: v.x - 8.5, z: v.z - 12.5 };
+      }
       const radio = new THREE.Mesh(new THREE.BoxGeometry(0.7, 1.4, 0.5), new THREE.MeshStandardMaterial({ color: 0x2a1a10, emissive: 0xff7ad9, emissiveIntensity: 0.35, roughness: 0.5 }));
       radio.position.set(v.x + 1.6, 0.7, v.z); this.worldGroup.add(radio);
     }

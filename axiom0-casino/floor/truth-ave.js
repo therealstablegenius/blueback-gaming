@@ -2195,6 +2195,12 @@ function animate() {
       if (cap) { $('prompt').hidden = false; $('prompt').textContent = `PRESS [E] — BREAK ${cap.name.toUpperCase()}'S HASH-CHAIN (CO-OP SOUL RESCUE)`; if (ePressed) net.rescue(cap.id); }
     }
 
+    // The Burning Spear tunnel door (same spot in every city's entertainment district)
+    if (atlas.burningSpear && $('prompt').hidden && Math.hypot(core.x - atlas.burningSpear.x, core.z - atlas.burningSpear.z) < 4.5) {
+      $('prompt').hidden = false; $('prompt').textContent = 'PRESS [E] — ENTER THE BURNING SPEAR TUNNEL (UNDERGROUND)';
+      if (ePressed) location.href = '/cave-kit';
+    }
+
     // Active-task beacon
     const tgt = currentTarget();
     if (tgt) {

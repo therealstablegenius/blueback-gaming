@@ -1,0 +1,8 @@
+*{box-sizing:border-box;margin:0;padding:0}
+body{overflow:hidden;background:#070606;font-family:system-ui,sans-serif;color:#e2e8f0}
+#hud{position:fixed;top:16px;left:16px;z-index:10;background:rgba(14,12,11,.88);border:1px solid #44403c;padding:14px 18px;border-radius:10px;max-width:330px;backdrop-filter:blur(4px)}
+#hud h1{font-size:14px;letter-spacing:.06em;color:#f59e0b;margin-bottom:6px}
+#quest-badge{display:inline-block;padding:3px 9px;border-radius:4px;font-size:11px;font-weight:700;background:#292524;color:#fbbf24;margin-bottom:8px}
+#quest-badge.done{color:#4ade80}
+#controls{font-size:12px;line-height:1.55;color:#d6d3d1}
+#prompt{position:fixed;top:50%;left:50%;transform:translate(-50%,-150%);background:rgba(20,17,15,.94);border:1px solid #f59e0b;color:#fde68a;padding:8px 16px;border-radius:999px;font-size:13px;font-weight:700;display:none;z-index:10}
