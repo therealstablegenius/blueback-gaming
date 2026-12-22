@@ -14,18 +14,19 @@ const LIVERY = [0xf5b942, 0x1d3f8f, 0xf5f5f7]; // Blueback gold, blue and white 
 export class ProceduralParagliderAsset {
   constructor(options = {}) {
     this.span = options.span || 11.8; this.centerChord = options.chord || 2.65; this.cellCount = options.cells || 38;
-    this.lineLength = options.lineLength || 7.2; this.archRadius = options.archRadius || 6.8;
+    this.low = options.detail === 'low'; this.lineLength = options.lineLength || 7.2; this.archRadius = options.archRadius || 6.8;
     this.root = new THREE.Group(); this.canopyGroup = new THREE.Group(); this.linesGroup = new THREE.Group(); this.harnessGroup = new THREE.Group();
     this.root.add(this.canopyGroup, this.linesGroup, this.harnessGroup);
     this.wingGeometry = null; this.basePositions = null; this.t = 0;
     this._initMaterials(); this._buildCanopy(); this._buildLineCascade(); if (options.pod !== false) this._buildPodHarness();
   }
   _initMaterials() {
-    const size = 512, c = document.createElement('canvas'); c.width = c.height = size; const x = c.getContext('2d');
+    const size = this.low ? 128 : 512, c = document.createElement('canvas'); c.width = c.height = size; const x = c.getContext('2d');
     x.fillStyle = '#8080ff'; x.fillRect(0, 0, size, size); x.strokeStyle = '#9898ff'; x.lineWidth = 2;
     for (let i = 0; i <= size; i += 16) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i, size); x.stroke(); x.beginPath(); x.moveTo(0, i); x.lineTo(size, i); x.stroke(); }
     const ripstop = new THREE.CanvasTexture(c); ripstop.wrapS = ripstop.wrapT = THREE.RepeatWrapping; ripstop.repeat.set(24, 8);
     this.canopyMaterial = new THREE.MeshPhysicalMaterial({ color: 0xffffff, vertexColors: true, roughness: 0.38, metalness: 0.02, normalMap: ripstop, normalScale: new THREE.Vector2(0.35, 0.35), sheen: 0.65, sheenRoughness: 0.4, sheenColor: new THREE.Color(0xffaa77), side: THREE.DoubleSide });
+    if (this.low) { this.canopyMaterial.dispose(); ripstop.dispose(); this.canopyMaterial = new THREE.MeshStandardMaterial({color:0xffffff,vertexColors:true,roughness:.48,metalness:.02,side:THREE.DoubleSide}); }
     this.lineMaterial = new THREE.LineBasicMaterial({ color: 0xd8e0e8, transparent: true, opacity: 0.78 });
     this.brakeLineMaterial = new THREE.LineBasicMaterial({ color: 0xff2a2a, transparent: true, opacity: 0.85 });
     this.carbonMaterial = new THREE.MeshStandardMaterial({ color: 0x16181d, roughness: 0.25, metalness: 0.6 });
@@ -40,7 +41,7 @@ export class ProceduralParagliderAsset {
   }
   _arc(v) { const a = v * (this.span / (2 * this.archRadius)); return { x: Math.sin(a) * this.archRadius, drop: (Math.cos(a) - 1) * this.archRadius, sweep: Math.abs(v) ** 2.2 * 0.85 }; }
   _buildCanopy() {
-    const spanSegments = this.cellCount * 4, chordSegments = 28, positions = [], uvs = [], colors = [], indices = [], chordPos = [], spanPos = [];
+    const spanSegments = this.cellCount * (this.low ? 2 : 4), chordSegments = this.low ? 14 : 28, positions = [], uvs = [], colors = [], indices = [], chordPos = [], spanPos = [];
     for (let surf = 0; surf < 2; surf++) {
       const upper = surf === 0, base = positions.length / 3;
       for (let i = 0; i <= spanSegments; i++) {
@@ -61,12 +62,12 @@ export class ProceduralParagliderAsset {
     }
     const g = this.wingGeometry = new THREE.BufferGeometry();
     g.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2)); g.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
-    g.setIndex(indices); g.computeVertexNormals();
+    g.setIndex(indices); g.computeVertexNormals(); g.computeBoundingSphere(); g.boundingSphere.radius += .55; g.attributes.position.setUsage(THREE.DynamicDrawUsage);
     this.basePositions = new Float32Array(positions); this.chordPos = new Float32Array(chordPos); this.spanPos = new Float32Array(spanPos);
     const m = new THREE.Mesh(g, this.canopyMaterial); m.castShadow = true; m.receiveShadow = true; this.canopyGroup.add(m); this.canopy = m;
   }
   _buildLineCascade() {
-    const stations = [0.12, 0.36, 0.62, 0.98], ribs = 14, main = [], brake = [];
+    const stations = [0.12, 0.36, 0.62, 0.98], ribs = 14, main = [], brake = [], anchors = [[],[]];
     for (const side of [-1, 1]) {
       const carabiner = new THREE.Vector3(side * 0.24, 0.45, 0);
       for (let r = 1; r <= ribs; r++) {
@@ -74,11 +75,15 @@ export class ProceduralParagliderAsset {
         stations.forEach((u, k) => {
           const f = this._sampleAirfoil(u, v, 0), at = new THREE.Vector3(arc.x, this.lineLength + arc.drop + f.lowerY, f.x + arc.sweep);
           const mid = new THREE.Vector3().lerpVectors(carabiner, at, 0.62); mid.z += (u - 0.4) * 0.18; // the cascade splits about two-thirds of the way up
-          const out = k === 3 ? brake : main; out.push(carabiner.x, carabiner.y, carabiner.z, mid.x, mid.y, mid.z, mid.x, mid.y, mid.z, at.x, at.y, at.z);
+          const out = k === 3 ? brake : main; anchors[k === 3 ? 1 : 0].push({u,v,mid,at}); out.push(carabiner.x, carabiner.y, carabiner.z, mid.x, mid.y, mid.z, mid.x, mid.y, mid.z, at.x, at.y, at.z);
         });
       }
     }
-    for (const [arr, mat] of [[main, this.lineMaterial], [brake, this.brakeLineMaterial]]) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(arr, 3)); this.linesGroup.add(new THREE.LineSegments(g, mat)); }
+    this.lineAnchors = [];
+    for (const [i,[arr, mat]] of [[main,this.lineMaterial],[brake,this.brakeLineMaterial]].entries()) {
+      const g = new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(arr,3).setUsage(THREE.DynamicDrawUsage));g.computeBoundingSphere();g.boundingSphere.radius+=.55;
+      this.linesGroup.add(new THREE.LineSegments(g,mat));this.lineAnchors.push({geometry:g,anchors:anchors[i]});
+    }
   }
   _buildPodHarness() {
     const pod = new THREE.Mesh(new THREE.CapsuleGeometry(0.28, 1.35, 12, 24), this.carbonMaterial); pod.geometry.rotateX(Math.PI * 0.44); pod.position.set(0, 0.05, 0.15);
@@ -86,14 +91,25 @@ export class ProceduralParagliderAsset {
     this.harnessGroup.add(pod, helmet);
   }
   /** Brakes pull the trailing edge down (each side), the speed bar twists the leading edge down, and the wing breathes. */
-  updateAeroelasticDeformation(leftBrake, rightBrake, speedbar, dynamicPressure) {
-    this.t += 1; const pos = this.wingGeometry.attributes.position.array, base = this.basePositions;
+  updateAeroelasticDeformation(leftBrake, rightBrake, speedbar, dynamicPressure, elapsed = 1/30, still = false) {
+    if (!still) this.t += elapsed * 30;
+    const phase = still ? 0 : Math.sin(dynamicPressure*.05+this.t*.07)*.008;
+    const displacement=[0,0];
+    const def = (u,v) => {
+      const brakeDef = u > .72 ? (v < 0 ? leftBrake : rightBrake)*Math.min(1,Math.abs(v)*1.4)*(((u-.72)/.28)**1.6)*.42 : 0;
+      displacement[0]=-brakeDef+(u<.35 ? -speedbar*(.35-u)*.25 : 0)+phase*(1-Math.abs(v));displacement[1]=-brakeDef*.35;return displacement;
+    }; const pos = this.wingGeometry.attributes.position.array, base = this.basePositions;
     for (let i = 0, n = base.length / 3; i < n; i++) {
       const k = i * 3, u = this.chordPos[i], v = this.spanPos[i];
-      let brakeDef = 0;
-      if (u > 0.72) { const lever = ((u - 0.72) / 0.28) ** 1.6, side = v < 0 ? leftBrake : rightBrake; brakeDef = side * Math.min(1, Math.abs(v) * 1.4) * lever * 0.42; }
-      const twist = u < 0.35 ? -speedbar * (0.35 - u) * 0.25 : 0, breath = Math.sin(dynamicPressure * 0.05 + this.t * 0.07) * 0.008 * (1 - Math.abs(v));
-      pos[k + 1] = base[k + 1] - brakeDef + twist + breath; pos[k + 2] = base[k + 2] - brakeDef * 0.35; // the trailing edge (behind, +z here) curls down and forward (toward −z)
+      const [dy,dz] = def(u,v);
+      pos[k+1]=base[k+1]+dy;pos[k+2]=base[k+2]+dz;
+    }
+    // The visible line endpoints and their cascade junctions follow the same airfoil displacement.
+    for(const {geometry,anchors} of this.lineAnchors){
+      const p=geometry.attributes.position;
+      anchors.forEach(({u,v,mid,at},i)=>{const [dy,dz]=def(u,v);const k=i*4;
+        p.setXYZ(k+1,mid.x,mid.y+dy*.62,mid.z+dz*.62);p.setXYZ(k+2,mid.x,mid.y+dy*.62,mid.z+dz*.62);p.setXYZ(k+3,at.x,at.y+dy,at.z+dz);
+      });p.needsUpdate=true;
     }
     this.wingGeometry.attributes.position.needsUpdate = true; this.wingGeometry.computeVertexNormals();
   }
