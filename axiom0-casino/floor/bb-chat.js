@@ -5,7 +5,7 @@
  *           Channels: ALL (everyone in this city / the sky) · NEAR (players around you) · /w Name … whisper · /r reply.
  *  QUICK    One-tap callouts ("On my way", "Follow me", "Howard's close!" …).
  *  PINS     📍 HERE · ⚠ DANGER · 🤝 MEET · 🆘 HELP drop a beam at your spot for everyone in the city.
- *  PLAYERS  👥 list: whisper, mute; 🎙 shows who has voice on and who is talking.
+ *  PLAYERS  👥 list: whisper, mute, report; 🎙 shows who has voice on and who is talking.
  *  VOICE    Opt-in, push-to-talk (hold Left Alt or the 🎙 button), proximity: voices fade with distance
  *           (in the sky, pilots within radio range). Audio goes player to player (WebRTC); the server only
  *           relays the hand-shake. Off by default; your mic is never live unless you hold the button.
@@ -13,6 +13,7 @@
  *  Mute is per player for this visit. The server filters text and keeps nothing.
  */
 import * as THREE from './three.module.js';
+import { openReport } from './bb-report.js';
 
 const VOICE_KEY = 'bb-chat-voice';
 const ICE = [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }];
@@ -72,6 +73,8 @@ export function createChat(opts = {}) {
     while (feed.children.length > 40) feed.firstChild.remove();
     setTimeout(() => { if (!box.classList.contains('open')) d.style.opacity = '0'; }, 15000);
   }
+  const said = new Map(); // each player's last few lines, kept on this device only, to fill in a report
+  function report(id) { openReport({ game: document.title, who: nameOf(id), lines: said.get(id) || [] }); mute(id); sys('Muted. Your email app has a report ready: add what happened and send it.'); }
   const sys = (text) => line('', text, 'sys');
   function mute(id) { muted.add(id); voice.mutePeer(id); sys(`Muted ${nameOf(id)} for this visit.`); renderWho(); }
   function open() { box.classList.add('open'); feed.querySelectorAll('.ln').forEach((d) => { d.style.opacity = ''; }); if (document.pointerLockElement) document.exitPointerLock?.(); renderWho(); setTimeout(() => input.focus(), 0); }
@@ -105,7 +108,8 @@ export function createChat(opts = {}) {
       const r = document.createElement('div'), n = document.createElement('span'); n.textContent = `${p.voice ? '🎙 ' : ''}${p.name}${muted.has(id) ? ' (muted)' : ''}`;
       const w = document.createElement('button'); w.textContent = 'Whisper'; w.addEventListener('click', () => { input.value = `/w ${p.name} `; input.focus(); });
       const m = document.createElement('button'); m.textContent = muted.has(id) ? 'Muted' : 'Mute'; m.disabled = muted.has(id); m.addEventListener('click', () => mute(id));
-      r.append(n, w, m); who.append(r);
+      const rp = document.createElement('button'); rp.textContent = 'Report'; rp.addEventListener('click', () => report(id));
+      r.append(n, w, m, rp); who.append(r);
     }
   }
 
@@ -145,6 +149,7 @@ export function createChat(opts = {}) {
     handle(m, mesh) {
       if (m.t === 'chat') {
         if (muted.has(m.id)) return true;
+        said.set(m.id, [...(said.get(m.id) || []), m.text].slice(-5));
         if (m.ch === 'w') lastWhisper = m.id;
         line(m.name, m.text, m.ch === 'w' ? 'w' : m.ch === 'near' ? 'near' : '', m.id, m.ch === 'w' ? 'WHISPER' : m.ch === 'near' ? 'NEAR' : '');
         const flying = world === 'sky' && players().get(m.id)?.k === 1;

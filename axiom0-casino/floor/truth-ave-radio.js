@@ -5,6 +5,7 @@
  * Howard) plus any the player pastes in the pause menu. No link, no music — nothing is guessed.
  */
 import * as THREE from './three.module.js';
+import { STORE } from './bb-store.js';
 // Set by Howard (Dec 2026): KC rap for the cruising cars — Fat Tone, Rich The Factor, Tech N9ne, The Popper.
 export const DEFAULT_CAR_RADIO = [
   // Fat Tone
@@ -135,6 +136,7 @@ export class CarRadio {
     if (typeof window !== 'undefined') window.addEventListener('message', this.onMsg);
   }
   setLinks(links) {
+    if (STORE) { this.source = this.deck.hasFiles ? 'files' : 'beat'; return 0; } // store edition: your own files or the built-in beat
     const ids = [...new Set(links.map(youtubeId).filter(Boolean))];
     const lists = [...new Set(links.filter((l) => !youtubeId(l)).map(youtubeList).filter(Boolean))];
     if (ids.join() === this.ids.join() && lists.join() === this.lists.join()) return ids.length + lists.length;

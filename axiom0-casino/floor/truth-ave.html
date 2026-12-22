@@ -54,7 +54,7 @@
     <button type="button" class="btn btn-secondary" id="btn-howard">PLAY AS HOWARD · 300 AFK · 15-MIN HUNT</button>
     <button type="button" class="btn btn-secondary" id="btn-play-intro-audio">PREVIEW OPENING AUDIO</button>
     <button type="button" class="btn btn-secondary" id="btn-settings-intro">SETTINGS · CONTROLS</button>
-    <a class="btn btn-secondary" href="/casino-floor/#/walk">← BACK TO THE ORACLE 3D</a>
+    <a class="btn btn-secondary web-only" href="/casino-floor/#/walk">← BACK TO THE ORACLE 3D</a>
   </div>
   <div class="mono fine" id="legal-line">By playing, you agree to the <a href="/casino-floor/truth-ave-terms.html">Terms of Service</a> and <a href="/casino-floor/truth-ave-privacy.html">Privacy Policy</a>.</div>
   <div class="mono load-status" id="load-status" role="status">Loading the KCMO street atlas…</div>
@@ -109,19 +109,20 @@
       <button type="button" class="btn btn-secondary" id="btn-clear-voice" aria-pressed="true">CLEAR VOICE: ON</button>
       <p id="audio-note" class="mono audio-note">Software EQ + limiter. Not a hardware DAC.</p>
       <button type="button" class="btn btn-secondary" id="btn-radio-toggle">CAR RADIO: ON</button>
+      <button type="button" class="btn btn-secondary" id="btn-report">REPORT A PROBLEM OR AN AI REPLY</button>
       <button type="button" class="btn btn-secondary" id="btn-settings">SETTINGS · DIFFICULTY · CONTROLS · SUBTITLES</button>
-      <label class="mono radio-label" for="radio-links">CAR RADIO — paste YouTube links (one per line); cruising cars play them as they ride by</label>
+      <label class="mono radio-label web-only" for="radio-links">CAR RADIO — paste YouTube links (one per line); cruising cars play them as they ride by</label>
       <textarea id="radio-links" rows="3" spellcheck="false" placeholder="https://www.youtube.com/watch?v=…"></textarea>
       <button type="button" class="btn btn-secondary" id="btn-radio-save">SAVE RADIO LINKS</button>
       <label class="mono radio-label" for="radio-source">RADIO SOURCE</label>
       <select id="radio-source" class="mono">
-        <option value="auto">YouTube links (falls back to your files or the KC beat)</option>
+        <option class="web-only" value="auto">YouTube links (falls back to your files or the KC beat)</option>
         <option value="files">My own MP3 / WAV files</option>
         <option value="beat">Built-in KC beat</option>
       </select>
       <label class="btn btn-secondary file-btn">LOAD MY MP3s / WAVs<input type="file" id="radio-files" accept="audio/*" multiple></label>
       <span class="mono fine" id="radio-note"></span>
-      <a class="btn btn-secondary" href="/casino-floor/#/walk">STOP · BACK TO THE ORACLE 3D</a>
+      <a class="btn btn-secondary web-only" href="/casino-floor/#/walk">STOP · BACK TO THE ORACLE 3D</a>
     </div>
   </div>
 </div>
@@ -138,7 +139,7 @@
     <button type="button" class="btn" id="btn-run-again">RUN AGAIN</button>
     <button type="button" class="btn btn-secondary" id="btn-clip">EXPORT CLIP (9:16 VIDEO)</button>
     <button type="button" class="btn btn-secondary" id="btn-replay-ending">REPLAY ENDING AUDIO</button>
-    <a class="btn btn-secondary" href="/casino-floor/#/walk">BACK TO THE ORACLE 3D</a>
+    <a class="btn btn-secondary web-only" href="/casino-floor/#/walk">BACK TO THE ORACLE 3D</a>
   </div>
 </div>
 

@@ -31,7 +31,7 @@ const CONTROLS = '#touch .touch-buttons,#touch .stick,.walk-controls,[class$="-t
 // Menus, stores, endings: the drawer steps aside while one of these is open.
 const COVERS = '.modal,.overlay-screen,.kc-screen,.i70-panel,.es-panel,.rf-panel,.dv-panel,.pm-panel,.rr-panel,.bt-panel,.sd-panel,.hx-panel,.pd-panel,.pr-panel,.pr-cam,.ow-panel,.sd-call,.sd-page,.i70-pulled';
 
-export function pageKey(path) { const m = /([a-z0-9-]+)\.html$/.exec(path || ''); return m ? m[1] : 'index'; }
+export function pageKey(path) { const m = /([a-z0-9-]+)\.html$/.exec(path || ''); return m ? m[1].replace(/-store(-\w+)?$/, '') : 'index'; }
 export function isPhone(w) { return (w.matchMedia('(pointer: coarse)').matches || new URLSearchParams(w.location.search).has('touch')) && Math.min(w.innerWidth, w.innerHeight) <= 600; }
 
 const YT = 'https://www.youtube-nocookie.com';

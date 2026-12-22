@@ -19,7 +19,7 @@ async function floor(name) {
 await floor('bullet-trivia-bank.js');
 const C = await floor('truth-ave-core.js');
 await floor('gnc-apn-guidance.js'); await floor('bb-music.js'); // the city profiles import the overseas mix
-const CITYMOD = await floor('truth-ave-city.js');
+await floor('bb-store.js'); const CITYMOD = await floor('truth-ave-city.js');
 await floor('local-city-streets.js'); await floor('london-crossings.js');
 await floor('truth-ave-humans.js'); await floor('estate-equine.js'); await floor('truth-ave-arsenal.js'); await floor('truth-ave-musclecar.js'); await floor('truth-ave-carphysics.js'); // modules other floor modules import
 
@@ -1955,4 +1955,19 @@ test('Start Yo Diesel installs as its own app and its offline worker stays insid
  for (const i of m.icons) { const b = fs.readFileSync(F + i.src.split('/').pop()); assert.equal(`${b.readUInt32BE(16)}x${b.readUInt32BE(20)}`, i.sizes); }
  assert.ok(m.icons.some((i) => i.purpose === 'maskable')); assert.match(fs.readFileSync(F + 'diesel-pwa.js', 'utf8'), /scope: '\/casino-floor\/diesel\.html'/);
  assert.match(sw, /startsWith\('diesel-'\)/); assert.doesNotMatch(sw, /axiom-shell/);
+});
+
+test('store editions: own app identity, no storefronts, songs or casino doors, and one-tap reporting', async () => {
+ const { STORE_PAGES, manifestFor } = await import('./deploy/store-pages.mjs'), F = 'axiom0-casino/floor/', read = (f) => readFileSync(F + f, 'utf8');
+ assert.equal(new Set(STORE_PAGES.map((g) => manifestFor(g).id)).size, 2);
+ for (const g of STORE_PAGES) {
+  const m = manifestFor(g); assert.equal(m.scope, m.start_url); assert.equal(sitePagePolicy(m.scope), sitePagePolicy('/casino-floor/truth-ave.html'));
+  for (const i of m.icons) { const b = readFileSync(F + i.src.split('/').pop()); assert.equal(`${b.readUInt32BE(16)}x${b.readUInt32BE(20)}`, i.sizes); }
+ }
+ const html = read('truth-ave.html'); for (const a of html.match(/<a [^>]*casino-floor\/#[^>]*>/g)) assert.match(a, /web-only/);
+ assert.match(read('kc-kit.js'), /STORE && piece === 'storefronts'/); assert.match(read('truth-ave-radio.js'), /if \(STORE\)/);
+ const R = await floor('bb-report.js'), u = new URL(R.reportLink({ game: 'Truth Ave', who: 'Bad & Co', lines: ['a', 'b', 'c', 'd', 'e', 'f\nBcc: x'] }));
+ assert.equal(u.protocol + u.pathname, 'mailto:therealhowardrice@gmail.com'); assert.deepEqual([...u.searchParams.keys()], ['subject', 'body']); assert.ok(u.searchParams.get('body').includes('Bad & Co')); assert.ok(!u.searchParams.get('body').includes('> a\r'));
+ const P = await import('./src/site-assets.ts'); assert.ok(P.sitePagePolicy('/casino-floor/truth-ave-store-ldn.html'));
+ assert.match(read('phone-hud.js'), /-store/); assert.doesNotMatch(read('game-sw.js'), /axiom-shell/);
 });

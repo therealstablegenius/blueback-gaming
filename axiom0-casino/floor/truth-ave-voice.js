@@ -143,6 +143,7 @@ export class StreetConversation {
     } catch { /* offline, blocked or timed out: fall back, honestly */ }
     if (!reply) reply = SCRIPTED[this.n++ % SCRIPTED.length];
     p.hist.push({ from: 'you', text }, { from: 'them', text: reply }); if (p.hist.length > 8) p.hist.splice(0, 2);
+    if (live) this.aiLines = [...(this.aiLines || []), `Me: ${text}`, `${who.who} (AI): ${reply}`].slice(-6);
     this.source = live ? 'AI · LIVE' : 'SCRIPTED · AI OFFLINE';
     // the speaker's emotion answers the way you sounded: shouting startles, a soft voice draws sympathy
     this.traffic.talkMood = prosody.loud > 0.7 ? EMOTION_VECTORS.SURPRISED : (prosody.loud < 0.2 && prosody.voiced ? EMOTION_VECTORS.EMPATHETIC : EMOTION_VECTORS.ENGAGED);

@@ -8,6 +8,7 @@
  * Everything here is scenery: no colliders, no gameplay state, nothing that can stop a game from starting.
  */
 import * as THREE from './three.module.js';
+import { STORE } from './bb-store.js';
 
 /** Test switches. Everything is on by default on every device. Turn pieces off from the URL:
  *  ?kit=off                         → all v2 kit visuals off (the games look as they did before the kit)
@@ -15,7 +16,7 @@ import * as THREE from './three.module.js';
  *  ?quality=low                     → the old low-power mode (fewer lights, no bloom/shadows) */
 const Q = typeof location !== 'undefined' ? new URLSearchParams(location.search) : new URLSearchParams();
 const OFF = new Set((Q.get('kit-off') || '').toLowerCase().split(',').map((x) => x.trim()).filter(Boolean));
-export function kitOn(piece) { return Q.get('kit') !== 'off' && !OFF.has(piece); }
+export function kitOn(piece) { return Q.get('kit') !== 'off' && !OFF.has(piece) && !(STORE && piece === 'storefronts'); }
 export const QUALITY_LOW = Q.get('quality') === 'low';
 
 export const KIT_MATERIALS = Object.freeze({

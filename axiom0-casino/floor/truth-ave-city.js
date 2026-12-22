@@ -6,6 +6,7 @@
  * The city comes from window.__TA_CITY (st-louis.html sets it) or ?city=stl; anything else is Kansas City.
  * Outside the KC layer, street lines are straight approximations of the real streets; buildings stream from OpenStreetMap when online.
  */
+import { STORE_CITY } from './bb-store.js';
 import { makeGeodesic, KCMO_GEODESIC_ANCHOR } from './truth-ave-core.js';
 import { overseasLinks } from './bb-music.js';
 
@@ -689,7 +690,7 @@ function pick() {
   try {
     const w = typeof window !== 'undefined' ? window : {};
     const q = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('city') : null;
-    const id = String(w.__TA_CITY || q || 'kc').toLowerCase();
+    const id = String(w.__TA_CITY || q || STORE_CITY || 'kc').toLowerCase();
     return CITIES[id] || KC;
   } catch { return KC; }
 }

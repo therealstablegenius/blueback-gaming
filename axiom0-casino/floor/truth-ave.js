@@ -45,6 +45,8 @@ import { CITY, cityText } from './truth-ave-city.js';
 import { buildCitySet } from './stl-landmarks.js';
 import { renderLive } from './live-feeds.js';
 import { createChat, chatTyping } from './bb-chat.js';
+import { STORE } from './bb-store.js';
+import { openReport } from './bb-report.js';
 import { createCopilot } from './ez-copilot.js';
 import { ARTISTS, pickFor } from './bb-music.js';
 import { GATEWAYS, CITY_ORDER, tripMiles, leaveCity, takeArrival } from './truth-ave-travel.js';
@@ -189,7 +191,7 @@ if (CITY.story) {
 
 // Each city edition is its own game with its own privacy policy (deploy/policies.mjs); the Terms page is Truth Ave's.
 const CITY_POLICY = { stl: 'river-ledger', como: 'ash-ledger', jc: 'walls-ledger', ldn: 'werewolf-in-london' }[CITY.id];
-if (CITY_POLICY) { const line = document.getElementById('legal-line'), a = document.createElement('a'); a.href = '/privacy/' + CITY_POLICY; a.textContent = 'Privacy Policy'; if (line) line.replaceChildren(CITY.game + ' ', a); }
+if (CITY_POLICY) { const line = document.getElementById('legal-line'), a = document.createElement('a'), t = document.createElement('a'); a.href = '/privacy/' + CITY_POLICY; a.textContent = 'Privacy Policy'; t.href = '/casino-floor/truth-ave-terms.html'; t.textContent = 'Terms of Service'; if (line) line.replaceChildren(CITY.game + ' ', t, ' · ', a); }
 const SAVE_KEY = 'bb-truth-ave-v1';
 function loadSave() {
   const base = { afk: 250, soul: 'free', owned: {}, jammers: 0, runs: 0, escapes: 0, freeEscapes: 0, best: 0, callsign: '', armory: { owned: [], thumper: 0, syringe: 0, coolant: 0, equipped: null, ammo: {}, armor: 0, medkits: 0 } };
@@ -2217,7 +2219,7 @@ function animate() {
     // The Burning Spear tunnel door (same spot in every city's entertainment district)
     if (atlas.burningSpear && $('prompt').hidden && Math.hypot(core.x - atlas.burningSpear.x, core.z - atlas.burningSpear.z) < 4.5) {
       $('prompt').hidden = false; $('prompt').textContent = 'PRESS [E] — ENTER THE CAVE — THE UNDERGROUND BELOW THE BURNING SPEAR';
-      if (ePressed) location.href = '/underground?city=' + encodeURIComponent(new URLSearchParams(location.search).get('city') || 'kc');
+      if (ePressed) location.href = '/underground?city=' + encodeURIComponent(CITY.id);
     }
 
     // The Blueback Casino door (every city): walk in and play every Blueback game.
@@ -2463,6 +2465,11 @@ window.addEventListener('warder-warn', (e) => warderVoice.speak(e.detail?.n));
 
 // Talk back: hold Tab (or the on-screen button) to speak, tap Tab to type. The mic is open only while held.
 const talk = { conv: null, down: 0, key: false };
+$('btn-report').addEventListener('click', () => openReport({ game: CITY.game || 'Truth Ave', about: 'a problem or an AI reply', lines: talk.conv?.aiLines || [] }));
+if (STORE) { // same game, minus the YouTube songs and the doors into the casino
+  for (const e of document.querySelectorAll('.web-only')) e.remove();
+  $('radio-links').hidden = $('btn-radio-save').hidden = true;
+}
 const talkConv = () => talk.conv || (talk.conv = traffic && CITY.chatter ? new StreetConversation({ audio, traffic, city: CITY, toast }) : null);
 function talkUi(mode, src) {
   const hud = $('talk-hud'); hud.hidden = mode === 'idle' && !src;
