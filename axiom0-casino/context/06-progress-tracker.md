@@ -548,3 +548,9 @@ Passed 59 root tests, 22 mock adapter checks, 51 nested tests, 106 release tests
 - `/ales-circle` (`/ales`): Howard's cosmic-horror script as a playable game, eight chapters, five vehicles, two endings. Rules and words: ales-core.js (test-ales.mjs). Models: ales-models.js. Full playthrough: deploy/test-ales-visual.mjs.
 - story-kit.js holds what story games share: sky, weather, ground, trees, water, tune, engine, talk and choices, cameras, saves, frame loop.
 - The draft's line crediting real authors was left out. The verse and Carcosa are from Chambers, 1895, and are credited on the end screen.
+
+## 2026-12-22 — Badly Broken
+- `/badly-broken`: Howard's crime script, six chapters, ten cue modules, 1,000 cues (badly-core.js, test-badly.mjs), four endings set by heat, trust, paranoia, money and empire. Playthrough: deploy/test-badly-visual.mjs.
+- The cook is three gauges and a fly. No real method is described, and a test keeps it that way.
+- Changed from the draft because they belong to a well-known show: the partner's name (now Cody), the RV model, the plates, and three quoted lines.
+- noir-models.js: the RV inside and out, with a working mirror, for this and Black Salt.
