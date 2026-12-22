@@ -65,3 +65,15 @@ test('search: address, corner, bad input and quotes', async () => {
   await S.findPlace("27th' OR 1=1-- & Prospect", f); const q = new URL(asked.at(-1)).searchParams.get('where'); assert.equal((q.match(/'/g) || []).length, 4, 'typed quotes never reach the query: ' + q);
   assert.equal((await get('/api/kc/find', {}, {method: 'POST', body: '{'})).status, 400); assert.equal((await get('/api/kc/find')).status, 405);
 });
+test('a house at every address: real 27th & Prospect points with no outline get one, facing their street, off the road and clear of other buildings', async () => {
+  const t = G.decodeTile(real, M), before = t.buildings.length, n = G.fillAddresses(t), made = t.buildings.filter((b) => b.made);
+  assert.ok(n > 0 && made.length === n && t.buildings.length === before + n, 'houses added: ' + n);
+  const inP = (p, x, z) => { let k = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i].z > z) !== (p[j].z > z) && x < p[j].x + (z - p[j].z) / (p[i].z - p[j].z) * (p[i].x - p[j].x)) k = !k; return k; };
+  for (const a of t.addresses) assert.ok(t.buildings.some((b) => inP(b.pts, a.x, a.z) || b.pts.some((v) => Math.hypot(v.x - a.x, v.z - a.z) < 14)), 'building at ' + a.num + ' ' + a.street);
+  for (const b of made) {
+    for (const v of b.pts) { const s = G.nearestOnStreets(t.streets, v.x, v.z); assert.ok(!s || s.d >= s.street.width / 2 + 1.5, 'off the road'); }
+    for (const o of t.buildings) if (o !== b) assert.ok(!o.pts.some((v) => inP(b.pts, v.x, v.z)) && !b.pts.some((v) => inP(o.pts, v.x, v.z)), 'clear of other buildings');
+  }
+  const again = G.decodeTile({...real, missing: ['buildings']}, M); assert.equal(G.fillAddresses(again), 0, 'no guessing when the outlines did not load');
+  const {layers} = G.buildGeometry(t, {triangulate: (p) => p.slice(2).map((_, i) => [0, i + 1, i + 2])}); assert.ok(layers.roof.pos.length > 0);
+});

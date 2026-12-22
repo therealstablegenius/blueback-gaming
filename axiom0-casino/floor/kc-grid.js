@@ -2,7 +2,8 @@
  * Kansas City by the block — tile grid, real districts and the geometry of real buildings. No DOM, no Three.js.
  * Tiles come from /api/kc/tile (src/kc-tiles.ts): Census streets, FEMA/ORNL building outlines and heights, DOT addresses.
  * REAL: where every street runs, each building's outline, position, use and measured height, and the address points.
- * OURS: street widths, wall materials and colours, roof pitch, porches and chimneys.
+ * OURS: street widths, wall materials and colours, roof pitch, porches and chimneys, and a plain house at every address point
+ *   that has no building outline (Howard, 2026-12-22: "put houses at every address"). Those are marked made: true; a vacant lot reads the same.
  */
 export const GRID = Object.freeze({ lat0: 38.82, lon0: -94.784, dLat: 0.004, dLon: 0.005, rows: 145, cols: 88 });
 /** Truth Ave's own hand-built mission map. It sits exactly on tile edges, so the live city starts where it stops. */
@@ -36,6 +37,48 @@ export function decodeTile(t, toMeters) {
   return { c: t.c, r: t.r, missing: t.missing || [], origin: at(GRID.dLon * 5e5, GRID.dLat * 5e5), streets,
     buildings: t.b.map(([h, kind, a]) => ({ h: h / 10, kind, pts: line(a) })),
     addresses: t.a.map(([num, s, x, y, zip]) => ({ num: String(num), street: t.n[s], zip, ...at(x, y) })) };
+}
+const inPoly = (p, x, z) => { let k = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i].z > z) !== (p[j].z > z) && x < p[j].x + (z - p[j].z) / (p[i].z - p[j].z) * (p[i].x - p[j].x)) k = !k; return k; };
+const edgeDist = (p, x, z) => { let d = Infinity; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const a = p[j], b = p[i], dx = b.x - a.x, dz = b.z - a.z, L2 = dx * dx + dz * dz || 1, t = Math.max(0, Math.min(1, ((x - a.x) * dx + (z - a.z) * dz) / L2)); d = Math.min(d, Math.hypot(x - a.x - dx * t, z - a.z - dz * t)); } return d; };
+const overlap = (P, Q) => { // two convex outlines, separating axis
+  for (const R of [P, Q]) for (let i = 0; i < R.length; i++) { const a = R[i], b = R[(i + 1) % R.length], nx = b.z - a.z, nz = a.x - b.x; let p0 = Infinity, p1 = -Infinity, q0 = Infinity, q1 = -Infinity;
+    for (const v of P) { const d = v.x * nx + v.z * nz; p0 = Math.min(p0, d); p1 = Math.max(p1, d); } for (const v of Q) { const d = v.x * nx + v.z * nz; q0 = Math.min(q0, d); q1 = Math.max(q1, d); }
+    if (p1 < q0 || q1 < p0) return false; }
+  return true;
+};
+/**
+ * A house at every address. Where the DOT has an address point and FEMA/ORNL has no outline within a few metres, stand a plain
+ * house there, facing the street the address is on, set back past the sidewalk. Never on a street, never into another building.
+ * Several numbers at one point become one small apartment house. Only when both sources loaded, so a gap is a real gap.
+ */
+export function fillAddresses(tile, { reach = 4, yard = 3.5 } = {}) {
+  if (tile.missing.includes('buildings') || tile.missing.includes('addresses')) return 0;
+  const cell = 32, cells = new Map(), key = (i, j) => i + ':' + j, bound = (p) => { let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity; for (const v of p) { x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); z0 = Math.min(z0, v.z); z1 = Math.max(z1, v.z); } return { x0, x1, z0, z1 }; };
+  const put = (b) => { const o = bound(b.pts); b.bb = o; for (let i = Math.floor(o.x0 / cell); i <= Math.floor(o.x1 / cell); i++) for (let j = Math.floor(o.z0 / cell); j <= Math.floor(o.z1 / cell); j++) (cells.get(key(i, j)) || cells.set(key(i, j), []).get(key(i, j))).push(b); };
+  const around = (x, z, r) => { const out = new Set(); for (let i = Math.floor((x - r) / cell); i <= Math.floor((x + r) / cell); i++) for (let j = Math.floor((z - r) / cell); j <= Math.floor((z + r) / cell); j++) for (const b of cells.get(key(i, j)) || []) out.add(b); return out; };
+  for (const b of tile.buildings) put(b);
+  const roads = tile.streets.filter((s) => s.cls <= 5), local = tile.streets.filter((s) => s.cls >= 2 && s.cls <= 3), groups = new Map();
+  for (const a of tile.addresses) { const k = a.x.toFixed(1) + ',' + a.z.toFixed(1), g = groups.get(k); if (g) g.n++; else groups.set(k, { x: a.x, z: a.z, street: a.street, n: 1 }); }
+  const clear = (pts) => { // off every street and sidewalk, and clear of every building
+    for (const v of [...pts, { x: (pts[0].x + pts[2].x) / 2, z: (pts[0].z + pts[2].z) / 2 }]) { const s = nearestOnStreets(roads, v.x, v.z); if (s && s.d < s.street.width / 2 + (s.street.cls === 3 ? 3.2 : 1.5)) return false; }
+    const o = bound(pts); for (const b of around((o.x0 + o.x1) / 2, (o.z0 + o.z1) / 2, 40)) if (!(b.bb.x1 < o.x0 - 0.6 || b.bb.x0 > o.x1 + 0.6 || b.bb.z1 < o.z0 - 0.6 || b.bb.z0 > o.z1 + 0.6) && (b.made ? overlap(pts, b.pts) : b.pts.some((v) => inPoly(pts, v.x, v.z)) || pts.some((v) => inPoly(b.pts, v.x, v.z) || edgeDist(b.pts, v.x, v.z) < 0.6))) return false;
+    return true;
+  };
+  let added = 0;
+  for (const g of groups.values()) {
+    if ([...around(g.x, g.z, reach + 2)].some((b) => inPoly(b.pts, g.x, g.z) || edgeDist(b.pts, g.x, g.z) < reach)) continue; // its building is already there
+    const own = local.filter((s) => s.name === g.street), s = nearestOnStreets(own.length ? own : local, g.x, g.z); if (!s || s.d > 75) continue;
+    let nx = (g.x - s.x) / (s.d || 1), nz = (g.z - s.z) / (s.d || 1); if (s.d < 0.5) { nx = -s.dz; nz = s.dx; }
+    const ux = -nz, uz = nx, multi = g.n >= 3;
+    for (const k of [1, 0.78, 0.6]) {
+      const w = (multi ? 6.5 : 4.2) * k, d = (multi ? 8.5 : 5.6) * k, back = Math.max(s.d, s.street.width / 2 + 2.7 + yard + d);
+      const cx = s.x + nx * back, cz = s.z + nz * back, pts = [[-w, -d], [w, -d], [w, d], [-w, d]].map(([a, b]) => ({ x: cx + ux * a + nx * b, z: cz + uz * a + nz * b }));
+      if (!clear(pts)) continue;
+      const b = { h: 0, kind: multi ? 2 : 1, pts, made: true }; tile.buildings.push(b); put(b); added++; break;
+    }
+  }
+  for (const b of tile.buildings) delete b.bb;
+  return added;
 }
 export const area = (p) => { let a = 0; for (let i = 0, j = p.length - 1; i < p.length; j = i++) a += p[j].x * p[i].z - p[i].x * p[j].z; return a / 2; };
 /** Smallest rectangle around an outline: centre, long axis u, short axis v, half sizes. */
@@ -197,7 +240,7 @@ export class TileStore {
       const q = this.queue.shift(); this.active++;
       (async () => {
         let t = null;
-        try { const res = await this.fetcher(this.base + q.c + '/' + q.r); if (!res.ok) throw Error('HTTP ' + res.status); const raw = await res.json(); if (raw.v !== 1) throw Error('tile version'); t = decodeTile(raw, this.toMeters); t.index = addressIndex(t.addresses); this.tiles.set(q.k, t); if (this.tiles.size > this.keep) this.tiles.delete(this.tiles.keys().next().value); }
+        try { const res = await this.fetcher(this.base + q.c + '/' + q.r); if (!res.ok) throw Error('HTTP ' + res.status); const raw = await res.json(); if (raw.v !== 1) throw Error('tile version'); t = decodeTile(raw, this.toMeters); t.made = fillAddresses(t); t.index = addressIndex(t.addresses); this.tiles.set(q.k, t); if (this.tiles.size > this.keep) this.tiles.delete(this.tiles.keys().next().value); }
         catch { this.rest.set(q.k, Date.now() + 30000); }
         this.jobs.delete(q.k); this.active--; q.done(t); this.pump();
       })();
