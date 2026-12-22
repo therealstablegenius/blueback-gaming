@@ -51,7 +51,8 @@ scene.add(new THREE.HemisphereLight(NIGHT ? 0x9aacc8 : 0xdfefff, NIGHT ? 0x41465
 const sun = new THREE.DirectionalLight(NIGHT ? 0xb5c6e5 : 0xfff2d8, NIGHT ? 0.55 : 2.0); sun.position.set(-300, 500, 200); scene.add(sun); scene.add(sun.target);
 
 /* ---------------- ground + road */
-const ground = new THREE.Mesh(new THREE.PlaneGeometry(6000, 6000), new THREE.MeshStandardMaterial({ color: NIGHT ? 0x1c2a18 : 0x5d7a3a, roughness: 1 }));
+// The ground is cut into 125 m squares: as two 6 km triangles its depth was so coarse that it could draw over the road.
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(6000, 6000, 48, 48), new THREE.MeshStandardMaterial({ color: NIGHT ? 0x1c2a18 : 0x5d7a3a, roughness: 1 }));
 ground.rotation.x = -Math.PI / 2; ground.position.y = -0.05; scene.add(ground);
 function roadTexture() {
   const c = document.createElement('canvas'); c.width = 256; c.height = 512; const g = c.getContext('2d');
