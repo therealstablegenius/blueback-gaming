@@ -105,8 +105,32 @@ function blocked(x, z) {
   if (Math.hypot(lx, lz - 40) < b.fountR) return true;
   return b.blocks.some(([x0, z0, x1, z1]) => lx > x0 && lx < x1 && lz > z0 && lz < z1);
 }
+/* ---------------- desktop: captured walk, run and idle with planted feet for your own body (kc3d/human-motion.js).
+ * Looks only: it poses the joints after the game has moved you. Phones, slow machines and any failed file keep the original motion. */
+let motion = null, motionWatch = null; const gfx = { tier: 'low', state: 'original', error: null };
+function dropMotion(why, error = null) { gfx.state = why; gfx.error = error && String(error.message || error); const m = motion; motion = null; try { m?.rest(); } catch { /* the original motion carries on */ } }
+function moveBody(dt) { try { motion.update(dt); } catch (e) { console.warn('Body motion stopped; original motion restored.', e.message); dropMotion('failed', e); } }
+function watchBody(raw) { // raw is the real frame time; only dt is capped
+  if (params.get('quality') === 'high' || !motionWatch.frame(raw)) return;
+  try { sessionStorage.setItem('bb-estates-motion', 'low'); } catch { /* */ } dropMotion('too slow'); // for the rest of this visit
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) motionWatch?.skipNext(); });
+async function loadBodyMotion() {
+  if (coarse || params.get('quality') === 'low') return;
+  try {
+    let quality = params.get('quality'); try { quality ??= sessionStorage.getItem('bb-estates-motion'); } catch { /* */ }
+    if (quality === 'low' || !await me.mesh.userData.humanReady) return; // the motion needs the skinned body
+    const { pickTier, slowWatch } = await import('./i70-kit.js'), gl = renderer.getContext(), ext = gl.getExtension('WEBGL_debug_renderer_info');
+    gfx.tier = pickTier({ quality, coarse, width: innerWidth, cores: navigator.hardwareConcurrency || 0, memory: navigator.deviceMemory ?? null, saveData: !!navigator.connection?.saveData, maxTexture: renderer.capabilities.maxTextureSize, gpu: String(gl.getParameter(ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER)) });
+    if (gfx.tier !== 'high') return;
+    gfx.state = 'loading'; const kit = await import('./kc3d/human-motion.js'), m = kit.createMotion({ mesh: me.mesh, motion: await kit.loadMotion(), ground });
+    motionWatch = slowWatch(); motion = m; gfx.state = 'high';
+  } catch (e) { console.warn('Body motion unavailable; original motion kept.', e.message); dropMotion('failed', e); }
+}
+{ const idle = () => (window.requestIdleCallback ? requestIdleCallback(loadBodyMotion, { timeout: 2500 }) : setTimeout(loadBodyMotion, 400)); document.readyState === 'complete' ? idle() : addEventListener('load', idle, { once: true }); }
 function walk(dt) {
   const b = estates[st.estate]; if (!b) return;
+  if (motion && (me.horse || st.wagon || st.tractor || fight.active)) motion.rest(); // riding, driving and aiming keep their own poses
   let f = 0, r = 0; if (!chatTyping()) { if (keys.has('KeyW') || keys.has('ArrowUp')) f += 1; if (keys.has('KeyS') || keys.has('ArrowDown')) f -= 1; if (keys.has('KeyD') || keys.has('ArrowRight')) r += 1; if (keys.has('KeyA') || keys.has('ArrowLeft')) r -= 1; }
   f += touchMove.y; r += touchMove.x;
   const run = keys.has('ShiftLeft') || keys.has('ShiftRight'), mag = Math.min(1, Math.hypot(f, r));
@@ -126,7 +150,7 @@ function walk(dt) {
   if (me.horse) {
     me.horse.position.set(me.x, gy, me.z); me.horse.rotation.y = me.yaw; gait(me.horse, st.t, me.speed);
     animateHuman(me.mesh, dt, 0, 0); poseMountedRider(me.mesh, me.horse, me.speed);
-  } else { me.mesh.position.set(me.x, gy, me.z); me.mesh.rotation.y = me.yaw; animateHuman(me.mesh, dt, me.speed, 0); }
+  } else { me.mesh.position.set(me.x, gy, me.z); me.mesh.rotation.y = me.yaw; animateHuman(me.mesh, dt, me.speed, 0); if (motion && !fight.active) moveBody(dt); }
   // camera: third person, orbit with the mouse
   const back = me.horse ? 8 : 5.5, h = me.horse ? 3.6 : 2.6;
   camera.position.set(me.x - Math.sin(me.camYaw) * back * Math.cos(me.camPitch), gy + h + Math.sin(me.camPitch) * back, me.z - Math.cos(me.camYaw) * back * Math.cos(me.camPitch));
@@ -1043,7 +1067,7 @@ function loop(now) {
   const raw = (now - last) / 1000, dt = Math.min(0.05, raw); last = now; record.frame(raw, dt); st.t += dt;
   if (st.mode !== 'estate') { st.amb?.update({ speed: 0, vol: 0 }); farmEl.hidden = true; }
   if (st.mode === 'house') houseFrame(dt);
-  if (st.mode === 'estate') { walk(dt); fight.update(dt); raidFrame(dt); missionFrame(dt); storyFrame(dt); beatFrame(dt); landSounds(dt); st.farmT = (st.farmT || 0) - dt; if (st.farmT <= 0) { st.farmT = 1.5; farmHud(); } }
+  if (st.mode === 'estate') { walk(dt); if (motion?.live) watchBody(raw); fight.update(dt); raidFrame(dt); missionFrame(dt); storyFrame(dt); beatFrame(dt); landSounds(dt); st.farmT = (st.farmT || 0) - dt; if (st.farmT <= 0) { st.farmT = 1.5; farmHud(); } }
   else if (st.mode === 'flight' && jet && !st.paused) flyFrame(dt);
   else if (st.mode === 'menu') { const e = ESTATE[deeds().owned[0] || 'kc'], a = st.t * 0.05; const py = estates[e.id].pad.h ?? 0; camera.position.set(e.x + Math.sin(a) * 260, py + 90, e.z + Math.cos(a) * 260); camera.lookAt(e.x, py + 10, e.z - 60); }
   // estates near the camera animate and draw
@@ -1068,5 +1092,5 @@ const at = params.get('at');
 if (at && deeds().owned.includes(at)) enterEstate(at, true);
 addEventListener('pagehide', autosave);
 
-window.Estates = { hs, enterHouse, leaveHouse, houseUse, houseStepFn: houseStep, fight, raid, raidReceive, netSent: [], enterEstate, get st() { return st; }, get me() { return me; }, airPatrol, startStory, storyArrive: (id) => storyArrive(ESTATE[id]), get story() { return st.story; }, beat, startTractor: () => startTractor(estates[st.estate]), endTractor, paintField, farmHud, sfx, get jukebox() { return jukebox; }, get ezc() { return ezc; }, simulateGround(sec) { for (let i = 0; i < sec * 30 && st.mode === 'estate'; i++) { st.t += 1 / 30; walk(1 / 30); missionFrame(1 / 30); } }, keys, startMission, openStable, mount, dismount, setPets, patrol, get mission() { return st.mission; }, terrain, ground, simulate(sec) { for (let i = 0; i < sec * 60 && st.mode === 'flight' && jet && !st.ended; i++) { st.t += 1 / 60; flyFrame(1 / 60); } }, toggleAP: () => toggleAP(), autoland: () => autoland(), ptt: () => ptt(), setView: (v) => setView(v), camera, scene, renderer, st, estates, get jet() { return jet; }, get atc() { return atc; }, get av() { return av; }, startFlight, enterEstate, autosave, me, imagery, deeds, buyDeed, net, comms, toLonLat };
+window.Estates = { gfx, get motion() { return motion; }, hs, enterHouse, leaveHouse, houseUse, houseStepFn: houseStep, fight, raid, raidReceive, netSent: [], enterEstate, get st() { return st; }, get me() { return me; }, airPatrol, startStory, storyArrive: (id) => storyArrive(ESTATE[id]), get story() { return st.story; }, beat, startTractor: () => startTractor(estates[st.estate]), endTractor, paintField, farmHud, sfx, get jukebox() { return jukebox; }, get ezc() { return ezc; }, simulateGround(sec) { for (let i = 0; i < sec * 30 && st.mode === 'estate'; i++) { st.t += 1 / 30; walk(1 / 30); missionFrame(1 / 30); } }, keys, startMission, openStable, mount, dismount, setPets, patrol, get mission() { return st.mission; }, terrain, ground, simulate(sec) { for (let i = 0; i < sec * 60 && st.mode === 'flight' && jet && !st.ended; i++) { st.t += 1 / 60; flyFrame(1 / 60); } }, toggleAP: () => toggleAP(), autoland: () => autoland(), ptt: () => ptt(), setView: (v) => setView(v), camera, scene, renderer, st, estates, get jet() { return jet; }, get atc() { return atc; }, get av() { return av; }, startFlight, enterEstate, autosave, me, imagery, deeds, buyDeed, net, comms, toLonLat };
 void DEED_PRICE; void pfdCanvas;

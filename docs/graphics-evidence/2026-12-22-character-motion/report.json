@@ -1,0 +1,345 @@
+{
+ "frames": {
+  "before": [
+   {
+    "software_render_median_ms": 316.7,
+    "p95_ms": 1283.3,
+    "game_step_ms": 0.017
+   },
+   {
+    "software_render_median_ms": 316.7,
+    "p95_ms": 1249.9,
+    "game_step_ms": 0.022
+   }
+  ],
+  "after": [
+   {
+    "software_render_median_ms": 316.7,
+    "p95_ms": 383.3,
+    "game_step_ms": 0.058
+   },
+   {
+    "software_render_median_ms": 316.7,
+    "p95_ms": 433.3,
+    "game_step_ms": 0.072
+   }
+  ]
+ },
+ "download": {
+  "files": [
+   "human-motion.js",
+   "human_motion.json"
+  ],
+  "uncompressedBytes": 65628
+ },
+ "sliding": {
+  "walk": {
+   "before": {
+    "travel_m": 16.58,
+    "slid_m": 33.167,
+    "slide_cm_per_m": 200,
+    "slide_speed_while_down": 2.369,
+    "share_of_contact_standing_still": 0,
+    "worst_m_s": 4.99,
+    "deepest_cm": -2.2,
+    "frames_both_feet_up": 0
+   },
+   "after": {
+    "travel_m": 16.58,
+    "slid_m": 5.649,
+    "slide_cm_per_m": 34.1,
+    "slide_speed_while_down": 0.591,
+    "share_of_contact_standing_still": 0.79,
+    "worst_m_s": 6.34,
+    "deepest_cm": 0,
+    "frames_both_feet_up": 0
+   },
+   "same_path": true
+  },
+  "run": {
+   "before": {
+    "travel_m": 20.4,
+    "slid_m": 11.837,
+    "slide_cm_per_m": 58,
+    "slide_speed_while_down": 4.553,
+    "share_of_contact_standing_still": 0.04,
+    "worst_m_s": 13.59,
+    "deepest_cm": -2.2,
+    "frames_both_feet_up": 0.43
+   },
+   "after": {
+    "travel_m": 20.4,
+    "slid_m": 3.433,
+    "slide_cm_per_m": 16.8,
+    "slide_speed_while_down": 1.157,
+    "share_of_contact_standing_still": 0.67,
+    "worst_m_s": 10.87,
+    "deepest_cm": 0,
+    "frames_both_feet_up": 0.25
+   },
+   "same_path": true
+  },
+  "stand still": {
+   "before": {
+    "travel_m": 0,
+    "slid_m": 0,
+    "slide_cm_per_m": 0,
+    "slide_speed_while_down": 0,
+    "share_of_contact_standing_still": 1,
+    "worst_m_s": 0,
+    "deepest_cm": -0.9,
+    "frames_both_feet_up": 0
+   },
+   "after": {
+    "travel_m": 0,
+    "slid_m": 0.001,
+    "slide_cm_per_m": 11,
+    "slide_speed_while_down": 0,
+    "share_of_contact_standing_still": 1,
+    "worst_m_s": 0,
+    "deepest_cm": 0,
+    "frames_both_feet_up": 0
+   },
+   "same_path": true
+  },
+  "start and stop": {
+   "before": {
+    "travel_m": 11.24,
+    "slid_m": 17.358,
+    "slide_cm_per_m": 154.4,
+    "slide_speed_while_down": 1.302,
+    "share_of_contact_standing_still": 0.44,
+    "worst_m_s": 13.37,
+    "deepest_cm": -2.2,
+    "frames_both_feet_up": 0.05
+   },
+   "after": {
+    "travel_m": 11.24,
+    "slid_m": 4.804,
+    "slide_cm_per_m": 42.7,
+    "slide_speed_while_down": 0.448,
+    "share_of_contact_standing_still": 0.79,
+    "worst_m_s": 9.99,
+    "deepest_cm": 0,
+    "frames_both_feet_up": 0.03
+   },
+   "same_path": true
+  },
+  "turning walk": {
+   "before": {
+    "travel_m": 11.78,
+    "slid_m": 23.485,
+    "slide_cm_per_m": 199.4,
+    "slide_speed_while_down": 2.349,
+    "share_of_contact_standing_still": 0.01,
+    "worst_m_s": 5.09,
+    "deepest_cm": -2.2,
+    "frames_both_feet_up": 0
+   },
+   "after": {
+    "travel_m": 11.78,
+    "slid_m": 4.012,
+    "slide_cm_per_m": 34.1,
+    "slide_speed_while_down": 0.587,
+    "share_of_contact_standing_still": 0.79,
+    "worst_m_s": 6.3,
+    "deepest_cm": 0,
+    "frames_both_feet_up": 0
+   },
+   "same_path": true
+  },
+  "turning run": {
+   "before": {
+    "travel_m": 27,
+    "slid_m": 15.114,
+    "slide_cm_per_m": 56,
+    "slide_speed_while_down": 4.627,
+    "share_of_contact_standing_still": 0.06,
+    "worst_m_s": 13.69,
+    "deepest_cm": -2.2,
+    "frames_both_feet_up": 0.45
+   },
+   "after": {
+    "travel_m": 27,
+    "slid_m": 3.092,
+    "slide_cm_per_m": 11.5,
+    "slide_speed_while_down": 0.851,
+    "share_of_contact_standing_still": 0.72,
+    "worst_m_s": 9.99,
+    "deepest_cm": 0,
+    "frames_both_feet_up": 0.3
+   },
+   "same_path": true
+  },
+  "about turn": {
+   "before": {
+    "travel_m": 10.58,
+    "slid_m": 21.952,
+    "slide_cm_per_m": 207.5,
+    "slide_speed_while_down": 2.439,
+    "share_of_contact_standing_still": 0.01,
+    "worst_m_s": 9.52,
+    "deepest_cm": -2.2,
+    "frames_both_feet_up": 0
+   },
+   "after": {
+    "travel_m": 10.58,
+    "slid_m": 3.61,
+    "slide_cm_per_m": 34.1,
+    "slide_speed_while_down": 0.63,
+    "share_of_contact_standing_still": 0.75,
+    "worst_m_s": 6.35,
+    "deepest_cm": 0,
+    "frames_both_feet_up": 0.07
+   },
+   "same_path": true
+  },
+  "side steps": {
+   "before": {
+    "travel_m": 7.19,
+    "slid_m": 15.809,
+    "slide_cm_per_m": 219.7,
+    "slide_speed_while_down": 1.976,
+    "share_of_contact_standing_still": 0.17,
+    "worst_m_s": 10.43,
+    "deepest_cm": -2.2,
+    "frames_both_feet_up": 0
+   },
+   "after": {
+    "travel_m": 7.19,
+    "slid_m": 3.353,
+    "slide_cm_per_m": 46.6,
+    "slide_speed_while_down": 0.671,
+    "share_of_contact_standing_still": 0.77,
+    "worst_m_s": 14.39,
+    "deepest_cm": 0,
+    "frames_both_feet_up": 0.04
+   },
+   "same_path": true
+  }
+ },
+ "modes": {
+  "on horseback": {
+   "largestJointDifferenceFromMain": 0
+  },
+  "raid stance": {
+   "largestJointDifferenceFromMain": 0
+  }
+ },
+ "input": {
+  "keyboard": {
+   "start": {
+    "x": -169740.10459785265,
+    "z": -24347.802111212633,
+    "speed": 0,
+    "yaw": 3.141592653589793,
+    "motion": true,
+    "walking": false
+   },
+   "walk": {
+    "x": -169740.10459785265,
+    "z": -24349.902122181105,
+    "speed": 2.3998537536623976,
+    "yaw": 3.141592653589793,
+    "motion": true,
+    "walking": true
+   },
+   "run": {
+    "x": -169740.10459785265,
+    "z": -24351.150338304116,
+    "speed": 5.2911392287993815,
+    "yaw": 3.141592653589793,
+    "motion": true,
+    "walking": true
+   },
+   "end": {
+    "x": -169739.8819216214,
+    "z": -24351.617994467524,
+    "speed": 0.009388261803793117,
+    "yaw": 1.82212373908208,
+    "motion": true,
+    "walking": false
+   }
+  },
+  "touch": {
+   "start": {
+    "x": -169740.10459785265,
+    "z": -24347.802111212633,
+    "speed": 0,
+    "yaw": 3.141592653589793,
+    "motion": false,
+    "walking": false
+   },
+   "walk": {
+    "x": -169740.10459785265,
+    "z": -24349.30225226812,
+    "speed": 2.398119260061696,
+    "yaw": 3.141592653589793,
+    "motion": false,
+    "walking": false
+   },
+   "tier": "low",
+   "newFiles": 0
+  }
+ },
+ "fallback": {
+  "human_motion.json": {
+   "tier": "high",
+   "state": "failed",
+   "error": "human_motion.json: 404"
+  },
+  "human-motion.js": {
+   "tier": "high",
+   "state": "failed",
+   "error": "Failed to fetch dynamically imported module: http://127.0.0.1:42309/casino-floor/kc3d/human-motion.js"
+  },
+  "i70-kit.js": {
+   "tier": "low",
+   "state": "failed",
+   "error": "Failed to fetch dynamically imported module: http://127.0.0.1:42309/casino-floor/i70-kit.js"
+  },
+  "human_marcus.glb.gz": {
+   "tier": "low",
+   "state": "original",
+   "error": null
+  },
+  "stops mid-game": "original motion restored"
+ },
+ "tiers": {
+  "software GPU, automatic": {
+   "tier": "low",
+   "state": "original",
+   "error": null,
+   "on": false,
+   "files": [
+    "i70-kit.js"
+   ]
+  },
+  "quality=low": {
+   "tier": "low",
+   "state": "original",
+   "error": null,
+   "on": false,
+   "files": []
+  },
+  "phone, quality=high": {
+   "tier": "low",
+   "state": "original",
+   "error": null,
+   "on": false,
+   "files": []
+  },
+  "skinned bodies off": {
+   "tier": "low",
+   "state": "original",
+   "error": null,
+   "on": false,
+   "files": []
+  }
+ },
+ "auto": {
+  "secondsToDrop": 6.3,
+  "saved": "low",
+  "afterReload": "original, no motion files"
+ }
+}
