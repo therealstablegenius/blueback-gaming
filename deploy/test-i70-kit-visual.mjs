@@ -119,7 +119,7 @@ try{
    (report.fallback??={})[f]=r.error;await ctx.close();
   }
   // a kit that breaks mid-drive also hands back the original look
-  const {ctx,page,log}=await open('after',{query:'&quality=high'});await kitReady(page);await page.evaluate(()=>{I70.start('open','car');I70.kit.update=()=>{throw new Error('forced');};});assert.equal(await page.evaluate(()=>I70.townBuildings.detail),true);await page.waitForFunction(()=>I70.gfx.state==='failed'&&I70.kit===null&&!I70.townBuildings.detail);await page.waitForTimeout(1500);assert.deepEqual(log.errors,[]);assert.deepEqual(log.shader,[]);report.fallback['mid-drive']='reverted';await ctx.close();
+  const {ctx,page,log}=await open('after',{query:'&quality=high'});await kitReady(page);assert.equal(await page.evaluate(()=>{const detail=I70.townBuildings.detail;I70.start('open','car');I70.kit.update=()=>{throw new Error('forced');};return detail;}),true);await page.waitForFunction(()=>I70.gfx.state==='failed'&&I70.kit===null&&!I70.townBuildings.detail);await page.waitForTimeout(1500);assert.deepEqual(log.errors,[]);assert.deepEqual(log.shader,[]);report.fallback['mid-drive']='reverted';await ctx.close();
  }
  if(want('tiers')){
   for(const [k,o] of Object.entries({'software GPU, automatic':{},'quality=low':{query:'&quality=low'},'phone, quality=high':{size:PHONE,query:'&quality=high'}})){const {ctx,page,log}=await open('after',o);await page.waitForTimeout(5000);const r=await page.evaluate(()=>({...I70.gfx,fullBuildings:I70.townBuildings.detail}));assert.equal(r.tier,'low');assert.equal(r.fullBuildings,false);assert.equal(log.kit.filter(f=>f!=='i70-kit.js').length,0);clean(log);(report.tiers??={})[k]={...r,files:log.kit};await ctx.close();}
