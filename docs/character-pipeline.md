@@ -17,6 +17,14 @@ blender -b --factory-startup --python-exit-code 1 --python tools/characters/buil
 python3 tools/characters/paint_humans.py --mh $D --out $F
 ```
 
+Body motion (needs only Python, numpy and scipy):
+
+```
+python3 tools/characters/retarget_motion.py --fetch --bvh /tmp/cmu --body axiom0-casino/floor/kc3d/human_marcus.glb.gz --out axiom0-casino/floor/kc3d/human_motion.json
+```
+
+`kc3d/human-motion.js` plays that file: `createMotion({ mesh, motion, ground })`, then `update(dt)` after the game has placed the body, and `rest()` before any other pose. It poses joints and never moves the body. The clips are motion capture; starts, stops, turns, foot planting and leaning are computed.
+
 Rig (AXIOM bone names): `hips spine chest neck head jaw eyeL eyeR` and `upperArm foreArm hand upperLeg lowerLeg foot` + `L`/`R`. Metres, Y up, facing +Z, soles on y = 0. Rest pose: standing, arms hanging. Fingers are posed but not boned yet.
 
 | Tier | What a player gets |
@@ -31,7 +39,7 @@ Bodies: `marcus`, `devon`, `elena`, `tasha` (the runners), `strong` (officers, c
 | Area | Status | Next step |
 |---|---|---|
 | Base humans | **Live 2026-12-21**: six bodies in every game that uses `buildHuman` | Howard on this rig, keeping his exact face, mole and suit; then Ezmerelda; finger bones; long hair |
-| Animation | Procedural gait drives the new bodies; hands trail, no foot contact | Retarget CMU mocap walk/run/idle to this rig, then foot IK. **Suggested next run** |
+| Animation | **Estates player on foot (desktop), 2026-12-22**: captured CMU walk, run and idle with planted feet and leg IK. Every other figure and game keeps the procedural gait | Truth Ave's player and nearby walkers on the same player, then a toe joint, captured turns and stops, and hands |
 | Faces | Blinks, small eye movements, slight smile on the closest detail level | Jaw + viseme shapes, offline lip sync from the existing voice files |
 | Animals | Estate horse work is on `graphics/estates-mounted-rig-20261221` and `graphics/estate-horse-gait-20261221` (issue #25) | Review and land one of the two; seat a skinned rider with rein and stirrup IK |
 | Werewolf | Not started | Original rigged wolf with fur shells, then the Stage 5 change in London |

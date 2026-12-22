@@ -23,6 +23,7 @@ Rubric (0–4 in each dimension): 0 = unavailable/broken, 1 = primitive prototyp
 | Ash Ledger (Columbia) | Source/door listed. | U/U/U/U/U/U/U/U/U | Verify architecture, streets and lighting. |
 | Walls Ledger (Jefferson City) | Source/door listed. | U/U/U/U/U/U/U/U/U | Verify Capitol, bluffs, street and interior materials. |
 | Estates — horses, mounted rider and wagon | Live-matched source baseline; local paired original equine and seated rider candidate (2026-12-22 below). | 2/2/1/2/1/2/2/U/2 (candidate) | P1 fur and skin maps, rig/skin polish, stable hoof contact on uneven terrain, physical lighting and actual-device pacing. |
+| Estates — player on foot, desktop | Captured walk, run and standing with planted feet, compared with main (2026-12-22 below). | 2/2/1/2/2/2/U/U/2 | P1 toe joint, captured starts, stops and turns, and hands; then Truth Ave on the same player. |
 | Estates — remaining house, ranch, farm, jet, air patrol | Source/door listed; four house floors recently added. | U/U/U/U/U/U/U/U/U | Verify each indoor/outdoor subscene, cockpit and locomotion. |
 | Ozark Deep | Live-matched original; controlled lake, boat, drowned town, cave and controls candidate (2026-12-22 below). | 2/2/2/1/2/2/2/U/2 (candidate) | P1 continuous wildlife anatomy/rigs, detailed environments and scene-correct light transport; physical-device budget. |
 | Sunken Town | Separate 390 ft first-person Three.js dive plus unchanged photo-plate story; live-matched source and paired five-layout browser study below. | 2/2/2/2/2/2/2/U/2 (candidate) | P1 original sculpted/skinned fauna, articulated and continuous motion, surveyed-scale environment detail, physical HDR/IBL/GI and hardware performance. |
@@ -799,3 +800,37 @@ High/normal-motion desktop: 207.6 ms same-buffer and 166.3 ms actual 816×459 (s
 **Before/after screenshot evidence** (left/right, same staged camera, original CSS resolution; JPEG composite, no synthetic concept art): [compact town](graphics-evidence/2026-12-22-sunken-town/compact-town-pair.jpg) · [desktop bank](graphics-evidence/2026-12-22-sunken-town/desktop-bank-pair.jpg) · [desktop cave](graphics-evidence/2026-12-22-sunken-town/desktop-cave-pair.jpg) · [desktop church](graphics-evidence/2026-12-22-sunken-town/desktop-church-pair.jpg) · [desktop mouth](graphics-evidence/2026-12-22-sunken-town/desktop-mouth-pair.jpg) · [desktop town](graphics-evidence/2026-12-22-sunken-town/desktop-town-pair.jpg) · [landscape cave](graphics-evidence/2026-12-22-sunken-town/landscape-cave-pair.jpg) · [mobile cave](graphics-evidence/2026-12-22-sunken-town/mobile-cave-pair.jpg) · [mobile town](graphics-evidence/2026-12-22-sunken-town/mobile-town-pair.jpg) · [wide town](graphics-evidence/2026-12-22-sunken-town/wide-town-pair.jpg). [Explicit high bank](graphics-evidence/2026-12-22-sunken-town/high-bank.jpg).
 
 **Release gate.** Final full static build and `npm run verify:saas`: 110 main node tests, 22 mock Peer Pay adapter checks (zero real transfers), 51 casino tests, 116 release tests, 5 SaaS tests = 304 passing checks. Sandbox demo's intentionally tampered receipt rejected as expected. [Regression log](graphics-evidence/2026-12-22-sunken-town/regression.txt). Isolated candidate must be synced against current main, and released only through existing main-triggered Cloudflare workflow with exact-parent lease; verify live build stamp, four normalized/byte-matched assets and unchanged audio fingerprint and smoke test after deployment.
+
+## 2026-12-22 CST — Estates: captured walk, run and standing for the player on foot
+
+**Scope.** Browser evidence compares this branch with main `1b8b41d9a80e`. Main has since changed only Sunken Town and I-70; the tier functions reused here did not change. One figure in one game: your own body, on foot, in Blueback Estates on desktop. The camera stays behind it and it walks at 2.4 m/s and runs at 5.5 m/s, so the old sliding was easy to see. Other players, riding, the wagon, tractor, raids and flight, and every other game on this rig, keep their current motion. Presentation only: the motion reads where the game put the body and poses joints; it never moves the body. Travel paths were identical in both builds (asserted).
+
+**What is captured and what is computed.** Walk, run and standing are motion capture from the CMU database (takes 07_12, 16_45 and 113_21), retargeted to this rig ([licence](graphics-asset-licenses.md)). The takes were edited: looped, planted feet held still, a few centimetres of swing clearance added, and the standing actor's wide head turns cut to a third and hips raised about 2 cm to stop a crouch. Starts, stops, turns, foot planting, slope following and leaning are computed in the browser, not captured. The motion before this was a sine-wave gait with no foot contact.
+
+**Foot sliding.** Same scripted inputs and sampler in both builds. A foot counts as down when the lower end of its sole is within 3 cm of the ground.
+
+| Script | Slid per metre travelled, before → after | Share of contact time standing still, before → after |
+|---|---:|---:|
+| Walk | 200 → 34.1 cm | 0% → 79% |
+| Run | 58 → 16.8 cm | 4% → 67% |
+| Start and stop | 154.4 → 42.7 cm | 44% → 79% |
+| Turning walk | 199.4 → 34.1 cm | 1% → 79% |
+| Turning run | 56 → 11.5 cm | 6% → 72% |
+| About turn | 207.5 → 34.1 cm | 1% → 75% |
+| Side steps | 219.7 → 46.6 cm | 17% → 77% |
+
+The figure after is not zero because a swinging foot also passes within 3 cm of the ground. In a walk cycle checked frame by frame, planted feet held to a few millimetres; the other scripts were not broken down that way. Soles sank up to 2.2 cm into the ground before and 0 after.
+
+**Tiers.** Uses the I-70 kit's tier check and slow-machine watch. `?quality=high|low` overrides on desktop. Phones return before any request. With a desktop GPU name stubbed over the software renderer, the original motion came back by itself after about six seconds of slow frames, and a reload stayed on it. The watch cannot tell why frames are slow, so a machine that runs Estates under 28 fps for other reasons also gets the original motion.
+
+**Download.** 65,628 bytes for two files (about 26 KB gzipped), plus the 20.4 KB tier module, after the body has loaded. Phones: none.
+
+**Scores M/G/L/A/C/I/UI/P/R (0–4/U), desktop on foot:** 2/2/1/1/2/2/U/U/U → 2/2/1/2/2/2/U/U/2. Only motion and regression evidence changed; M, G, L, C and I carry over from the 2026-12-21 street-character review and were not rescored. Animation is 2, not 3: the shoe has no toe joint, hands do not move, turns and stops are computed, and the trailing leg in the run looks long and straight, as it does in the take. The walk, stops, turns and standing are clearly better. The run is better in the arms, lean and foot contact, but by less.
+
+**Frame time.** 1280×720, walking, ANGLE SwiftShader software renderer, two runs each: median 316.7 ms before and after. The game step alone took 0.017–0.022 ms before and 0.058–0.072 ms after. No hardware frame rate was measured.
+
+**Checks.** Production CSP, `?offline&noimagery&flat`. Keyboard walk, run, stop and turn passed on desktop; touch walking passed at 390×844 with none of the new files requested. Blocking the motion file, its module, the tier module or the body, and forcing an error mid-game, each left the original motion working. Horseback and raid poses match main exactly. No page, shader or CSP errors. Not tested: wagon driving, live multiplayer, physical phones, real GPUs. The tractor was only started and stopped.
+
+**Evidence.** Clips, before on the left: [side view](graphics-evidence/2026-12-22-character-motion/before-after-side.mp4), [game camera](graphics-evidence/2026-12-22-character-motion/before-after-game.mp4). Strips: walk [before](graphics-evidence/2026-12-22-character-motion/strip-walk-before.jpg) → [after](graphics-evidence/2026-12-22-character-motion/strip-walk-after.jpg); run [before](graphics-evidence/2026-12-22-character-motion/strip-run-before.jpg) → [after](graphics-evidence/2026-12-22-character-motion/strip-run-after.jpg); start and stop [before](graphics-evidence/2026-12-22-character-motion/strip-start-stop-before.jpg) → [after](graphics-evidence/2026-12-22-character-motion/strip-start-stop-after.jpg); turn [before](graphics-evidence/2026-12-22-character-motion/strip-turn-before.jpg) → [after](graphics-evidence/2026-12-22-character-motion/strip-turn-after.jpg); ten seconds of standing [before](graphics-evidence/2026-12-22-character-motion/strip-stand-before.jpg) → [after](graphics-evidence/2026-12-22-character-motion/strip-stand-after.jpg); [phone](graphics-evidence/2026-12-22-character-motion/phone-after.jpg); [numbers](graphics-evidence/2026-12-22-character-motion/report.json). Made by `deploy/test-character-motion-visual.mjs` (manual, not a CI gate).
+
+**Next.** Truth Ave's player on the same motion, then a toe joint, captured turns and stops, and hands.
