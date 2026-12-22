@@ -15,6 +15,7 @@ import { ShopsView, assignShops } from './kc-shops.js';
 import { openInside, Inside } from './bb-interior.js';
 import { openDock, Dock } from './bb-fishing.js';
 import { cameraPanel, reply as camReply } from './bb-camera.js';
+import { npcVision } from './bb-npc-vision.js';
 import { ROUTINES } from './kc-home.js';
 import { soul, whereNow } from './kc-souls.js';
 import { buildCraft, DuctedCraft } from './aero-vehicles.js';
@@ -146,6 +147,12 @@ const cam2 = cameraPanel({ target: () => (souls.sel !== null ? { id: souls.sel, 
   share: (id, words, keep) => { if (keep) souls.world.remember(id, 'camera', 'Saw through the visitor\u2019s camera: ' + words + '.'); if (souls.sel === id) { souls.chat.push({ from: 'them', text: camReply(soul(id).name, words), scripted: true }); souls.render(); } },
   forget: () => souls.world.forgetCamera() });
 $('cam-btn').addEventListener('click', () => cam2.open());
+const FEEL = { greeting: 'waves', engaged: 'listens', curious: 'leans in', wary: 'steps back', startled: 'jumps', farewell: 'waves goodbye', bored: 'sighs', idle: 'settles' };
+const vision = npcVision({ say, nearest: () => souls.near.map((e) => e.s.id), act: (id, r) => {
+  const name = soul(id).name; if (!souls.open) souls.sel = id; // the gold halo shows who is reacting
+  if (r.line) { say(`${name} ${FEEL[r.state]}: \u201c${r.line}\u201d (NPC Vision)`); if (souls.sel === id && souls.open) { souls.chat.push({ from: 'them', text: r.line + ' (NPC Vision)', scripted: true }); souls.render(); } }
+} });
+$('npcv-btn').addEventListener('click', () => { const on = vision.toggle(); $('npcv-btn').setAttribute('aria-pressed', on); });
 $('fish-btn').addEventListener('click', () => openDock({ title: 'Kansas City', say, onExit: (s) => say(`Back from the dock. ${s.caught} caught so far, best ${s.best.toFixed(2)} kg.`) }));
 $('in-btn').addEventListener('click', () => (cam.mode === 'orbit' ? say('Walk or drive up to a building first, or tap a building and press Go inside.') : enterNear()));
 $('photo').addEventListener('click', () => { photos = !photos; $('photo').setAttribute('aria-pressed', photos); scene.traverse((o) => { if (o.userData.ground) shade(o); }); });
@@ -269,7 +276,7 @@ function frame(now) {
   if (!window.KC3D.hold) renderer.render(scene, camera);
   requestAnimationFrame(frame);
 }
-window.KC3D = { cam2, openDock, Dock, shops, enter, enterNear, Inside, dash, traffic, souls, drive, people, craft, ship, city, cam, camera, go, setMode, setTime, scene, renderer, ground, pick, hold: false };
+window.KC3D = { vision, cam2, openDock, Dock, shops, enter, enterNear, Inside, dash, traffic, souls, drive, people, craft, ship, city, cam, camera, go, setMode, setTime, scene, renderer, ground, pick, hold: false };
 const m = /^(-?\d+\.\d+),(-?\d+\.\d+)$/.exec(params.get('at') || '');
 if (m && onGrid(tileAt(+m[1], +m[2]).c, tileAt(+m[1], +m[2]).r)) go(+m[1], +m[2], 'Your spot'); else go(DISTRICTS[0].lat, DISTRICTS[0].lon, DISTRICTS[0].name);
 requestAnimationFrame(frame);
