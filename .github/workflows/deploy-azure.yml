@@ -43,6 +43,19 @@ jobs:
           docker stop check
           test "$(docker inspect -f '{{.State.ExitCode}}' check)" = 0
           docker image inspect -f 'Image size: {{.Size}} bytes' blueback:check
+      - name: Build the radio and listen to it
+        run: |
+          python3 -m unittest discover -s azure/radio -p 'test_*.py'
+          docker build -f azure/radio/Dockerfile -t radio:check .
+          mkdir -p media/kc && docker run --rm -u 0 -v "$PWD/media:/m" radio:check ffmpeg -loglevel error -f lavfi -i sine=frequency=440:duration=60 -metadata title="Test tone" /m/kc/tone.mp3
+          docker network create air
+          docker run -d --name icecast --network air --read-only --tmpfs /tmp --cap-drop ALL -e SOURCE_PASSWORD=test-source -e ADMIN_PASSWORD=test-admin -p 127.0.0.1:8000:8000 radio:check sh /opt/radio/icecast.sh
+          docker run -d --name autodj --network air --read-only --tmpfs /tmp --cap-drop ALL -v "$PWD/media:/media:ro" -v station:/state -e BLUEBACK_ICECAST_URL=icecast://source:test-source@icecast:8000/live.mp3 radio:check
+          sleep 25
+          curl -s --max-time 15 http://127.0.0.1:8000/live.mp3 -o air.mp3 || true
+          docker exec autodj cat /state/status.json
+          docker run --rm -v "$PWD/air.mp3:/air.mp3:ro" radio:check ffmpeg -hide_banner -i /air.mp3 -af volumedetect -f null - 2>&1 | tee level.txt | grep -E "Duration|_volume"
+          python3 -c "import re;v=float(re.search(r'mean_volume: (-?[\d.]+)',open('level.txt').read())[1]);assert v>-40,f'stream is silent: {v}'"
 
   deploy:
     needs: check
@@ -57,13 +70,17 @@ jobs:
       url: https://${{ vars.AZURE_HOST }}
     env:
       IMAGE: ${{ vars.AZURE_REGISTRY }}/blueback-gaming:${{ github.sha }}
+      RADIO_IMAGE: ${{ vars.AZURE_REGISTRY }}/blueback-radio:${{ github.sha }}
+      STORAGE: ${{ vars.AZURE_STORAGE }}
       REGISTRY: ${{ vars.AZURE_REGISTRY }}
       PUBLIC_HOST: ${{ vars.AZURE_HOST }}
       GROUP: ${{ vars.AZURE_RESOURCE_GROUP }}
     steps:
       - uses: actions/checkout@v4
       - name: Build
-        run: docker build -f azure/Dockerfile -t "$IMAGE" .
+        run: |
+          docker build -f azure/Dockerfile -t "$IMAGE" .
+          docker build -f azure/radio/Dockerfile -t "$RADIO_IMAGE" .
       - uses: azure/login@v2
         with:
           client-id: ${{ vars.AZURE_CLIENT_ID }}
@@ -73,11 +90,13 @@ jobs:
         run: |
           az acr login --name "${REGISTRY%%.*}"
           docker push "$IMAGE"
+          docker push "$RADIO_IMAGE"
       - name: Start on the VM
         run: |
-          { echo '#!/bin/bash'; for v in IMAGE REGISTRY PUBLIC_HOST; do printf '%s=%q\n' "$v" "${!v}"; done; tail -n +2 azure/vm-deploy.sh; } > /tmp/deploy.sh
+          { echo '#!/bin/bash'; for v in IMAGE RADIO_IMAGE STORAGE REGISTRY PUBLIC_HOST; do printf '%s=%q\n' "$v" "${!v}"; done; tail -n +2 azure/vm-deploy.sh; } > /tmp/deploy.sh
           az vm run-command invoke -g "$GROUP" -n blueback-vm --command-id RunShellScript --scripts @/tmp/deploy.sh --query 'value[0].message' -o tsv | tee /tmp/out.txt
           grep -q BLUEBACK_DEPLOY_OK /tmp/out.txt
+          grep -q BLUEBACK_RADIO_OK /tmp/out.txt || echo '::warning::The casino is up, but Blueback Radio did not start.'
       - name: Check the live site
         run: |
           for path in / /casino-floor/ /casino-floor/truth-ave.html /health; do

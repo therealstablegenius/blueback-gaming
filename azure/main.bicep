@@ -14,6 +14,7 @@ var suffix = uniqueString(resourceGroup().id)
 var roles = {
   acrPull: '7f951dda-4ed3-4680-a7ca-43fe172d538d'
   acrPush: '8311e382-0749-4cb8-b61a-304f252e45ec'
+  blobReader: '2a2b9908-6ea1-4ae2-8e65-a410df84e7d1'
   vmContributor: '9980e02c-c2be-4d73-94e8-173b1dc7cf3c'
 }
 
@@ -22,6 +23,20 @@ resource registry 'Microsoft.ContainerRegistry/registries@2023-07-01' = {
   location: location
   sku: { name: 'Standard' }
   properties: { adminUserEnabled: false }
+}
+
+// Blueback Radio's music library. Private; the VM can only read it.
+resource storage 'Microsoft.Storage/storageAccounts@2023-05-01' = {
+  name: 'bluebk${suffix}'
+  location: location
+  sku: { name: 'Standard_LRS' }
+  kind: 'StorageV2'
+  properties: { allowBlobPublicAccess: false, minimumTlsVersion: 'TLS1_2', supportsHttpsTrafficOnly: true }
+  resource blobs 'blobServices' = {
+    name: 'default'
+    properties: { deleteRetentionPolicy: { enabled: true, days: 7 } }
+    resource radio 'containers' = { name: 'radio' }
+  }
 }
 
 resource nsg 'Microsoft.Network/networkSecurityGroups@2024-05-01' = {
@@ -135,6 +150,15 @@ resource vmPull 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
     roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', roles.acrPull)
   }
 }
+resource vmMusic 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
+  scope: storage
+  name: guid(storage.id, vm.id, roles.blobReader)
+  properties: {
+    principalId: vm.identity.principalId
+    principalType: 'ServicePrincipal'
+    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', roles.blobReader)
+  }
+}
 resource deployPush 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
   scope: registry
   name: guid(registry.id, deployer.id, roles.acrPush)
@@ -160,3 +184,4 @@ output AZURE_SUBSCRIPTION_ID string = subscription().subscriptionId
 output AZURE_RESOURCE_GROUP string = resourceGroup().name
 output AZURE_REGISTRY string = registry.properties.loginServer
 output AZURE_HOST string = ip.properties.dnsSettings.fqdn
+output AZURE_STORAGE string = storage.name
