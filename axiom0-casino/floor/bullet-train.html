@@ -18,6 +18,7 @@
   <p><b>Trivia every 30 seconds: Black history and Kansas City.</b> Every wrong or missed answer surges the train +35 mph, adds heat, and raises the throttle floor so it won't slow down as easily. Right answers cool it down and lower the floor.</p>
   <div class="bt-riders-box"><b>Riders on this device</b> (take turns answering)<div id="bt-riders"></div><button type="button" id="bt-add" class="bt-btn small">+ Add a rider</button></div>
   <label class="bt-check"><input type="checkbox" id="bt-online" checked> Ride with everyone online. Same question at the same time, and you see who gets it right.</label>
+  <label class="bt-check"><input type="checkbox" id="bt-quiz-auto" checked> Ezmerelda reads trivia questions and choices aloud.</label><p id="bt-voice-help" class="bt-fine" hidden></p>
   <div><button type="button" class="bt-btn gold" data-dir="1">KANSAS CITY → ST. LOUIS ▸</button><button type="button" class="bt-btn gold" data-dir="-1">ST. LOUIS → KANSAS CITY ▸</button></div>
   <details class="bt-keys"><summary>Controls</summary><p><b>W / S</b> throttle up / down a notch · <b>Space</b> brake (hold) · <b>X</b> emergency brake (hold; heats the brakes) · <b>H</b> horn · <b>1–4</b> answer · <b>V</b> camera (cab, chase, trackside, sky) · <b>[ ]</b> speed up time · drag to look around</p></details>
   <p class="bt-fine"><span id="bt-best"></span> Right answers pay +2 AFK. Bring them in alive for +400 AFK plus 10 per right answer. <span id="bt-credit"></span> <a href="/casino-floor/">Hallway</a> · <a href="/manual#bullet-train">Manual</a> · <a href="/privacy/show-me-bullet">Privacy</a></p>
@@ -33,7 +34,7 @@
   <div id="bt-over" class="bt-alarm" hidden></div><div id="bt-atp" class="bt-alarm atp" hidden>ATP · BRAKE NOW</div><div id="bt-cow" class="bt-alarm cow" hidden></div>
   <div class="bt-touch" aria-hidden="true"><button type="button" data-k="KeyS">− NOTCH</button><button type="button" data-k="KeyW">+ NOTCH</button><button type="button" data-t="brake">BRAKE</button><button type="button" data-t="emerg">EMERG</button><button type="button" data-k="KeyH">HORN</button><button type="button" data-k="KeyV">CAM</button></div>
 </div>
-<div id="bt-quiz" class="bt-quiz" hidden><div class="bt-q-head"><span id="bt-q-who"></span><span id="bt-q-time"></span></div><p id="bt-q-text"></p><div id="bt-q-choices"></div><p id="bt-q-fact"></p></div>
+<div id="bt-quiz" class="bt-quiz" hidden><div class="bt-q-head"><span id="bt-q-who"></span><span id="bt-q-time"></span></div><p id="bt-q-text"></p><div class="bt-q-voice"><button type="button" id="bt-q-replay">Read aloud</button><button type="button" id="bt-q-voice" aria-pressed="true">Trivia voice: On</button><span id="bt-q-voice-status" role="status"></span></div><div id="bt-q-choices"></div><p id="bt-q-fact"></p></div>
 <div id="bt-end" class="bt-panel" hidden><h2 id="bt-end-title"></h2><p id="bt-end-text"></p><button type="button" id="bt-again" class="bt-btn gold">Ride again ▸</button></div>
 <div id="bt-toast" class="bt-toast" role="status" hidden></div>
 <script type="module" src="bullet-train.js"></script>

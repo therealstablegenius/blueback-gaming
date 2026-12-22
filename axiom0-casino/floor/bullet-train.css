@@ -33,3 +33,21 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #0a1018; col
 .bt-touch { position: fixed; left: 12px; bottom: 50px; z-index: 21; display: none; flex-wrap: wrap; gap: 6px; width: 260px; }
 .bt-touch button { min-width: 74px; height: 48px; border-radius: 12px; background: rgba(4,8,14,.6); border: 1px solid rgba(212,165,74,.5); color: #fff; font: 800 12px system-ui; }
 @media (pointer: coarse) { .bt-touch { display: flex; } .bt-inst { width: 210px; } .bt-big { font-size: 32px; } #bt-q-choices { grid-template-columns: 1fr; } }
+
+/* Trivia audio controls: keep the read/replay controls and the driving buttons accessible. */
+.bt-panel { box-sizing: border-box; width: min(780px, calc(100vw - 16px)); }
+.bt-quiz { box-sizing: border-box; width: min(620px, calc(100vw - 16px)); max-height: calc(100dvh - 76px); overflow: auto; overscroll-behavior: contain; touch-action: pan-y; }
+.bt-q-voice { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 6px 0 8px; }
+.bt-q-voice button { min-height: 44px; padding: 6px 10px; color: #eef4f8; background: #172638; border: 1px solid #6b8cab; border-radius: 8px; font: 600 13px system-ui; cursor: pointer; }
+.bt-q-voice button[aria-pressed="true"] { border-color: var(--gold); color: #ffe1a0; }
+.bt-q-voice button:disabled { opacity: .55; cursor: default; }
+#bt-q-voice-status { color: #cbd5e1; font-size: 12px; flex: 1 1 125px; }
+#bt-q-voice-status:empty { display: none; }
+.bt-q-voice button:focus-visible, #bt-q-choices button:focus-visible { outline: 3px solid var(--ice); outline-offset: 2px; }
+@media (pointer: coarse) {
+  .bt-quiz { bottom: 160px; max-height: calc(100dvh - 270px); padding: 8px 10px; }
+  #bt-q-choices button { min-height: 44px; }
+}
+@media (pointer: coarse) and (orientation: landscape) {
+  .bt-quiz { left: auto; right: 8px; transform: none; width: min(480px, calc(100vw - 284px)); bottom: 8px; max-height: calc(100dvh - 118px); }
+}

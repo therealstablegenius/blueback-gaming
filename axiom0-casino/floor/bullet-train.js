@@ -14,6 +14,7 @@ import { geo, toLonLat, fmtGPS, CITIES } from './estates-data.js';
 import { I70_GPS, EXITS, STOPS, RIVERS, BILLBOARDS } from './i70-exits.js';
 import { ImageryGround, IMAGERY_CREDIT } from './geo-tiles.js';
 import { createCopilot } from './ez-copilot.js';
+import { createQuizVoice } from './bullet-quiz-voice.js';
 import { createJukebox } from './bb-music.js';
 import { heistJob } from './heist-hook.js';
 import { createKCSky } from './kc-sky.js';
@@ -202,10 +203,10 @@ function audioOn() {
     Object.assign(audio, { ac, master, whine, wg, wind: ng, bp, tick, tg });
   } catch { audio.ac = null; }
 }
-function audioFrame() { if (!audio.ac) return; const r = tr.v / V_DESIGN, now = audio.ac.currentTime, kmh = tr.v * 3.6;
+function audioFrame() { if (!audio.ac) return; const r = tr.v / V_DESIGN, now = audio.ac.currentTime, kmh = tr.v * 3.6, bed = quizVoice.active ? .22 : 1;
   // traction inverter: asynchronous PWM steps through gears up to 90 km/h, then rises smoothly with speed
   const fw = kmh < 90 ? 260 + Math.floor(kmh / 15) * 110 + (kmh % 15) * 9 : 90 + 900 * r * (0.6 + 0.4 * tr.throttle); audio.whine.frequency.setTargetAtTime(fw, now, kmh < 90 ? 0.03 : 0.2);
-  if (audio.tick) { audio.tick.frequency.setTargetAtTime(Math.max(1, tr.v / 0.6), now, 0.1); audio.tg.gain.setTargetAtTime(st.phase === 'run' && tr.v > 1 ? 0.025 * Math.min(1, r * 3) : 0, now, 0.3); } audio.wg.gain.setTargetAtTime(st.phase === 'run' ? 0.03 + 0.05 * tr.throttle : 0, now, 0.3); audio.wind.gain.setTargetAtTime(st.phase === 'run' ? 0.25 * r * r * (st.view === 'cab' ? 0.5 : 1) : 0, now, 0.4); audio.bp.frequency.setTargetAtTime(300 + 900 * r, now, 0.3); }
+  if (audio.tick) { audio.tick.frequency.setTargetAtTime(Math.max(1, tr.v / 0.6), now, 0.1); audio.tg.gain.setTargetAtTime(st.phase === 'run' && tr.v > 1 ? 0.025 * Math.min(1, r * 3) * bed : 0, now, 0.3); } audio.wg.gain.setTargetAtTime(st.phase === 'run' ? (0.03 + 0.05 * tr.throttle) * bed : 0, now, 0.3); audio.wind.gain.setTargetAtTime(st.phase === 'run' ? 0.25 * r * r * (st.view === 'cab' ? 0.5 : 1) * bed : 0, now, 0.4); audio.bp.frequency.setTargetAtTime(300 + 900 * r, now, 0.3); }
 function horn() { if (!audio.ac) return; const ac = audio.ac, t = ac.currentTime, g = ac.createGain(); g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.22, t + 0.05); g.gain.setValueAtTime(0.22, t + 1.1); g.gain.linearRampToValueAtTime(0, t + 1.3); g.connect(audio.master); for (const f of [311, 370, 466]) { const o = ac.createOscillator(); o.type = 'sawtooth'; o.frequency.value = f; o.connect(g); o.start(t); o.stop(t + 1.35); } }
 function chime(ok) { if (!audio.ac) return; const ac = audio.ac, t = ac.currentTime; (ok ? [660, 880] : [330, 247]).forEach((f, k) => { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = f; g.gain.setValueAtTime(0.15, t + k * 0.14); g.gain.exponentialRampToValueAtTime(0.001, t + k * 0.14 + 0.35); o.connect(g).connect(audio.master); o.start(t + k * 0.14); o.stop(t + k * 0.14 + 0.4); }); }
 
@@ -213,9 +214,57 @@ function chime(ok) { if (!audio.ac) return; const ac = audio.ac, t = ac.currentT
 let tr = new Train();
 const st = { phase: 'menu', dir: 1, s: STATION.kc, view: 'cab', rate: 1, t: 0, riders: [], turn: 0, quiz: null, lastSlot: -1, derail: null, cow: null, cowNext: 120, horned: -1e9, said: {}, place: null, notch: 0, look: 0, online: { ws: null, id: null, names: new Map(), feed: [] }, scores: new Map() };
 const keys = new Set();
-const ez = createCopilot({ name: () => loadSave().callsign || null });
-let jukebox = null;
-const say = (text) => { ez.show(true); ez.say(text, {}, 0, true); };
+const VOICE_KEY = 'bb-bullet-quiz-voice';
+let autoVoice = true;
+try { autoVoice = localStorage.getItem(VOICE_KEY) !== '0'; } catch { /* storage unavailable */ }
+let jukebox = null, ducked = false;
+const ez = createCopilot({ name: () => loadSave().callsign || null, onMute: (muted) => {
+  if (muted) quizVoice.stop('muted');
+  paintQuizVoice();
+} });
+const quizVoice = createQuizVoice({ synth: window.speechSynthesis, Utterance: window.SpeechSynthesisUtterance,
+  voice: () => ez.voice, allowed: () => autoVoice && !ez.muted && !document.hidden,
+  onState: ({active}) => {
+    if (active !== ducked) { ducked = active; if (jukebox?.artist) jukebox.volume(active ? 12 : 45); }
+    paintQuizVoice();
+  }
+});
+function paintQuizVoice() {
+  const available = quizVoice.available, open = st.phase === 'run' && !!st.quiz && !st.quiz.done;
+  $('bt-quiz-auto').checked = autoVoice;
+  $('bt-quiz-auto').disabled = !available;
+  $('bt-q-replay').disabled = !available || !open;
+  $('bt-q-voice').disabled = !available;
+  $('bt-q-voice').textContent = `Trivia voice: ${autoVoice && !ez.muted ? 'On' : 'Off'}`;
+  $('bt-q-voice').setAttribute('aria-pressed', String(available && autoVoice && !ez.muted));
+  $('bt-voice-help').hidden = available;
+  $('bt-voice-help').textContent = available ? '' : 'This browser has no speech synthesis. Questions remain readable.';
+  $('bt-q-voice-status').textContent = !available ? 'Speech unavailable on this browser.' : !autoVoice || ez.muted ? 'Voice off. Tap Read aloud to enable.' :
+    quizVoice.status === 'reading' ? 'Ezmerelda is reading.' : quizVoice.status === 'requested' ? 'Voice requested…' :
+    quizVoice.status === 'error' ? 'Voice could not play. Tap Read aloud to retry.' :
+    quizVoice.status === 'interrupted' ? 'Announcement interrupted. Tap Read aloud to replay.' : '';
+}
+function setAutoVoice(value) {
+  autoVoice = !!value; try { localStorage.setItem(VOICE_KEY, autoVoice ? '1' : '0'); } catch { /* storage unavailable */ }
+  if (!autoVoice) quizVoice.stop('muted');
+  paintQuizVoice();
+}
+function readCurrentQuiz({ explicit = false } = {}) {
+  if (st.phase !== 'run' || !st.quiz || st.quiz.done) return false;
+  if (explicit) { setAutoVoice(true); if (ez.muted) ez.setMuted(false); }
+  return quizVoice.read(st.quiz);
+}
+$('bt-quiz-auto').addEventListener('change', () => setAutoVoice($('bt-quiz-auto').checked));
+$('bt-q-replay').addEventListener('click', () => readCurrentQuiz({ explicit: true }));
+$('bt-q-voice').addEventListener('click', () => {
+  if (autoVoice && !ez.muted) setAutoVoice(false);
+  else { setAutoVoice(true); if (ez.muted) ez.setMuted(false); readCurrentQuiz(); }
+});
+addEventListener('pagehide', () => quizVoice.stop());
+document.addEventListener('visibilitychange', () => { if (document.hidden) quizVoice.stop('interrupted'); });
+paintQuizVoice();
+// Operational train warnings take precedence over the optional question narration.
+const say = (text) => { if (quizVoice.active) quizVoice.stop('interrupted'); ez.show(true); ez.say(text, {}, 0, true); };
 const MISSOURI = { kc: ['techN9ne', 'rich', 'fatTone', 'popper'], mid: ['techN9ne', 'nelly', 'rich', 'zeus', 'fatTone', 'popper'], stl: ['nelly', 'zeus'] };
 
 /* ---------------- menu ---------------- */
@@ -226,6 +275,7 @@ const MISSOURI = { kc: ['techN9ne', 'rich', 'fatTone', 'popper'], mid: ['techN9n
 }
 document.querySelectorAll('[data-dir]').forEach((b) => b.addEventListener('click', () => start(+b.dataset.dir)));
 function start(dir) {
+  quizVoice.stop(); $('bt-quiz').hidden = true;
   audioOn(); if (!jukebox) jukebox = createJukebox(); jukebox.warmUp();
   st.riders = [...document.querySelectorAll('.bt-rider input')].map((i, k) => ({ name: (i.value || `Rider ${k + 1}`).trim().slice(0, 18), right: 0, wrong: 0 }));
   tr = new Train(); Object.assign(st, { top: 0, phase: 'run', dir, s: dir > 0 ? STATION.kc : STATION.stl, rate: 1, turn: 0, quiz: null, lastSlot: quizSlot(), derail: null, cow: null, cowNext: rnd(150, 300), horned: -1e9, said: {}, place: null, notch: 0 });
@@ -261,11 +311,12 @@ function quizFrame() {
     $('bt-q-who').textContent = `${rider.name.toUpperCase()} · ${qq.cat === 'kc' ? 'KANSAS CITY' : 'BLACK HISTORY'}`; $('bt-q-text').textContent = qq.text; $('bt-q-fact').textContent = '';
     const box = $('bt-q-choices'); box.textContent = ''; qq.choices.forEach((c, k) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = `${k + 1}  ${c}`; b.addEventListener('click', () => answer(k)); box.append(b); });
     $('bt-quiz').hidden = false; $('bt-quiz').classList.remove('done');
+    paintQuizVoice(); readCurrentQuiz();
   }
   if (st.quiz && !st.quiz.done) { const left = ANSWER_S - (performance.now() - st.quiz.t0) / 1000; $('bt-q-time').textContent = `${Math.max(0, Math.ceil(left))}s`; if (left <= 0) answer(-1); }
 }
 function answer(k) {
-  const Q = st.quiz; if (!Q || Q.done) return; Q.done = true; const ok = k === Q.answer, r = Q.rider;
+  const Q = st.quiz; if (!Q || Q.done) return; Q.done = true; quizVoice.stop(); const ok = k === Q.answer, r = Q.rider;
   [...$('bt-q-choices').children].forEach((b, i) => { b.disabled = true; b.classList.toggle('right', i === Q.answer); b.classList.toggle('wrong', i === k && !ok); });
   $('bt-q-fact').textContent = (ok ? 'Right! ' : k < 0 ? 'Time! ' : 'Wrong. ') + Q.fact; $('bt-quiz').classList.add('done'); chime(ok);
   if (ok) { r.right++; tr.rightAnswer(); patchSave((s) => { s.afk = (s.afk ?? 250) + 2; }); }
@@ -310,7 +361,7 @@ function step(dt) {
   void was;
 }
 function derail(why) {
-  if (st.phase !== 'run') return; record.end('derailed'); st.phase = 'derail'; st.derail = { why, t: 0, v: tr.v, parts: cars.map((c, k) => ({ vx: rnd(-1, 1) * (8 + k), vy: rnd(4, 10), vz: rnd(-3, 3), spin: V3(rnd(-1, 1), rnd(-2, 2), rnd(-1, 1)) })) };
+  if (st.phase !== 'run') return; record.end('derailed'); st.phase = 'derail'; quizVoice.stop(); st.derail = { why, t: 0, v: tr.v, parts: cars.map((c, k) => ({ vx: rnd(-1, 1) * (8 + k), vy: rnd(4, 10), vz: rnd(-3, 3), spin: V3(rnd(-1, 1), rnd(-2, 2), rnd(-1, 1)) })) };
   if (st.cow) { trackCow.visible = false; st.cow = null; }
   const R = { curve: `Too fast for the curve: ${Math.round(tr.mph)} mph where the line was posted ${Math.round(limit[idxAt(st.s)] * MPH)}.`, overspeed: `Over 600 mph too long: ${Math.round(tr.mph)} mph.`, heat: 'The motors overheated at 100% and the train came apart.', cow: `Hit a cow at ${Math.round(tr.mph)} mph.`, buffer: `Ran out of track at ${Math.round(tr.mph)} mph.` }[why];
   jukebox?.stop(); say('Oh no. No, no, no—'); st.view = 'side';
@@ -318,7 +369,7 @@ function derail(why) {
   setTimeout(() => { $('bt-end-title').textContent = 'DERAILED'; $('bt-end-text').textContent = `${R} The Show-Me Bullet left the rails at mile ${Math.round(mileAtIdx(idxAt(st.s)))} near ${nearTown()}. Everybody aboard died. ${scoreLine()}`; $('bt-end').hidden = false; $('bt-hud').hidden = true; $('bt-quiz').hidden = true; ez.show(false); }, 3500);
 }
 function arrive() {
-  if (st.phase !== 'run') return; record.end('arrived'); st.phase = 'end'; jukebox?.stop();
+  if (st.phase !== 'run') return; record.end('arrived'); st.phase = 'end'; quizVoice.stop(); jukebox?.stop();
   const right = st.riders.reduce((a, r) => a + r.right, 0), pay = 400 + right * 10;
   const v = patchSave((s) => { s.afk = (s.afk ?? 250) + pay; s.bulletTrain = s.bulletTrain || {}; s.bulletTrain.runs = (s.bulletTrain.runs || 0) + 1; s.bulletTrain.done = (s.bulletTrain.done || 0) + 1; s.bulletTrain.best = Math.max(s.bulletTrain.best || 0, right); });
   $('bt-end-title').textContent = st.dir > 0 ? 'ST. LOUIS · GATEWAY STATION' : 'KANSAS CITY · UNION STATION';
@@ -355,7 +406,7 @@ function hud() {
   if (nc && nc.d < 9000 && tr.v > nc.v + 5 && !st.said['c' + Math.round(nc.v)]) { st.said['c' + Math.round(nc.v)] = true; say(`Curve board: ${Math.round(nc.v * MPH)} in ${(nc.d / 1609).toFixed(0)} miles. Start slowing down now.`); }
   if (tr.heat > 82 && !st.said.hot) { st.said.hot = true; say('Heat\'s past eighty. Back it off and let her cool, or we burn.'); } if (tr.heat < 60) st.said.hot = false;
   if (tr.mph > 590 && !st.said.fast) { st.said.fast = true; say('Five-ninety. Six hundred is the line. Over it for four seconds and we\'re done.'); } if (tr.mph < 560) st.said.fast = false;
-  if (st.phase === 'run' && jukebox && !jukebox.off) { const place = mile < 50 ? 'kc' : mile > 200 ? 'stl' : 'mid'; if (place !== st.place) { st.place = place; const list = MISSOURI[place], pick = list[Math.floor(Math.random() * list.length)], a = jukebox.play(pick, 45); if (a) ez.dj(a.name); } }
+  if (st.phase === 'run' && jukebox && !jukebox.off) { const place = mile < 50 ? 'kc' : mile > 200 ? 'stl' : 'mid'; if (place !== st.place) { st.place = place; const list = MISSOURI[place], pick = list[Math.floor(Math.random() * list.length)], a = jukebox.play(pick, quizVoice.active ? 12 : 45); if (a && !quizVoice.active) ez.dj(a.name); } }
 }
 
 /* ---------------- render ---------------- */

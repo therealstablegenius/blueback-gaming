@@ -1462,3 +1462,40 @@ test('Show-Me Bullet: every moment on the clock has a question', async () => {
  const B = await floor('bullet-train-core.js'); const s = B.quizSlot();
  for (let i = s; i < s + 5000; i++) assert.ok(B.QUESTIONS[B.questionFor(i)], 'slot ' + i);
 });
+
+test('Show-Me Bullet narration reads the visible shuffled choices, never the correction, and cancels stale prompts', async () => {
+ const V = await floor('bullet-quiz-voice.js');
+ const B = await floor('bullet-train-core.js');
+ const q = B.shuffled(B.QUESTIONS[0], () => 0.2);
+ const text = V.formatQuizSpeech(q);
+ assert.equal(text, `${q.text} One. ${q.choices[0]}. Two. ${q.choices[1]}. Three. ${q.choices[2]}. Four. ${q.choices[3]}.`);
+ assert.ok(!text.includes(q.fact));
+ for (const raw of B.QUESTIONS) {
+   const shown = B.shuffled(raw, () => 0.45), spoken = V.formatQuizSpeech(shown);
+   assert.ok(spoken.startsWith(shown.text)); for (let i = 0; i < 4; i++) assert.ok(spoken.includes(`${['One','Two','Three','Four'][i]}. ${shown.choices[i]}.`));
+ }
+ const utterances = [], states = []; let cancelled = 0, allowed = true;
+ class Utterance { constructor(text) { this.text = text; } }
+ const synth = {speak(u) { utterances.push(u); }, cancel() { cancelled++; }};
+ const selected = {name:'Samantha',lang:'en-US'};
+ const voice = V.createQuizVoice({synth,Utterance,voice:()=>selected,allowed:()=>allowed,onState:s=>states.push(s)});
+ assert.equal(voice.available,true);
+ assert.equal(voice.read(q),true); assert.ok(voice.active); assert.equal(voice.status,'requested'); assert.equal(utterances[0].text,text); assert.equal(utterances[0].voice,selected);
+ utterances[0].onstart(); assert.equal(voice.status,'reading');
+ assert.equal(voice.read(q),true); assert.ok(cancelled>=2);
+ utterances[0].onerror(); assert.ok(voice.active); assert.equal(voice.status,'requested','stale callback ignored');
+ utterances[1].onstart(); utterances[1].onend(); assert.equal(voice.active,false); assert.equal(voice.status,'ready');
+ voice.read(q); voice.stop('interrupted'); assert.equal(voice.active,false); assert.equal(voice.status,'interrupted');
+ utterances[2].onend(); assert.equal(voice.status,'interrupted');
+ allowed=false; assert.equal(voice.read(q),false); assert.equal(utterances.length,3); assert.equal(voice.status,'muted');
+ allowed=true; voice.read(q); utterances.at(-1).onerror(); assert.equal(voice.status,'error'); assert.equal(voice.active,false);
+ const noSpeech=V.createQuizVoice({}); assert.equal(noSpeech.available,false); assert.equal(noSpeech.read(q),false);
+ const fails=V.createQuizVoice({synth:{speak(){throw new Error('blocked')},cancel(){}},Utterance}); assert.equal(fails.read(q),false); assert.equal(fails.status,'error');
+ assert.equal(B.ANSWER_S,15); assert.equal(B.QUIZ_MS,30000);
+ const html=readFileSync('axiom0-casino/floor/bullet-train.html','utf8');
+ const js=readFileSync('axiom0-casino/floor/bullet-train.js','utf8');
+ assert.match(html,/id="bt-q-replay"/); assert.match(html,/id="bt-quiz-auto" checked/); assert.match(js,/paintQuizVoice\(\); readCurrentQuiz\(\)/); assert.match(js,/Q.done = true; quizVoice.stop\(\)/);
+ assert.match(readFileSync('deploy/build-casino.mjs','utf8'),/'bullet-quiz-voice.js'/);
+ assert.ok(states.some(s=>s.active&&s.status==='reading'));
+ const stalled=V.createQuizVoice({synth:{speak(){},cancel(){}},Utterance,startTimeoutMs:5}); assert.equal(stalled.read(q),true); await new Promise(r=>setTimeout(r,20)); assert.equal(stalled.status,'error'); assert.equal(stalled.active,false);
+});
