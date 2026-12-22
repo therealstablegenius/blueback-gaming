@@ -19,6 +19,7 @@ import { createCopilot } from './ez-copilot.js';
 import * as THREE from './three.module.js';
 import { ESTATES, ESTATE, runwayOf, deeds, buyDeed, priceOf, DEED_PRICE, CALLSIGN, toLonLat, fmtGPS, MSL0, AIRSPACE_NM } from './estates-data.js';
 import { buildEstate, buildMissouri, buildAircraft } from './estate-world.js';
+import { poseMountedRider, poseWagonRider, resetSeatedRider, saddleHorse, releaseEquine } from './estate-equine.js';
 import { BREEDS, HORSE_MISSIONS, gait, buildTeam, buildMarker, MountedPatrol, buildHorseBreed, PatrolBeat, BEAT_ROUTE } from './estate-horses.js';
 import { buildRunner, animateHuman } from './truth-ave-humans.js';
 import { JetCore, KT, FT, AIRCRAFT } from './jet-core.js';
@@ -123,9 +124,8 @@ function walk(dt) {
   }
   const gy = ground(me.x, me.z);
   if (me.horse) {
-    const sc = BREEDS[me.horse.userData.breed].scale;
     me.horse.position.set(me.x, gy, me.z); me.horse.rotation.y = me.yaw; gait(me.horse, st.t, me.speed);
-    me.mesh.position.set(me.x, gy + 1.35 * sc, me.z); me.mesh.rotation.y = me.yaw; animateHuman(me.mesh, dt, 0, 0);
+    animateHuman(me.mesh, dt, 0, 0); poseMountedRider(me.mesh, me.horse, me.speed);
   } else { me.mesh.position.set(me.x, gy, me.z); me.mesh.rotation.y = me.yaw; animateHuman(me.mesh, dt, me.speed, 0); }
   // camera: third person, orbit with the mouse
   const back = me.horse ? 8 : 5.5, h = me.horse ? 3.6 : 2.6;
@@ -227,14 +227,14 @@ st.loose = []; st.pets = [];
 function toWorld(h, b) { if (h.parent === scene) return; const w = new THREE.Vector3(); h.getWorldPosition(w); b.root.remove(h); h.position.copy(w); scene.add(h); h.userData.away = true; }
 function toHome(h, b) { if (h.parent === b.root) return; scene.remove(h); h.position.set(h.position.x - b.e.x, 0, h.position.z - b.e.z); b.root.add(h); h.userData.away = false; h.userData.ridden = false; h.userData.walking = false; h.userData.wait = 3; }
 function mount(h, b) {
-  if (b) toWorld(h, b); h.userData.ridden = true; me.horse = h; me.speed = 0;
+  if (b) toWorld(h, b); h.userData.ridden = true; me.horse = h; me.speed = 0; saddleHorse(h,true);
   me.x = h.position.x; me.z = h.position.z; me.yaw = h.rotation.y; me.camYaw = me.yaw;
   const br = BREEDS[h.userData.breed];
   toast(`Up on ${h.userData.name === br.name ? 'the ' + br.name : h.userData.name}. Shift to ${br.role === 'pull' ? 'get her moving' : 'gallop'} (${Math.round(br.gallop * 2.237)} mph), E to get down. Ride anywhere — the land is real.`, 4500);
 }
 function nearestOwnEstate(x, z) { let best = null, d0 = 1e12; for (const b of Object.values(estates)) { const d = Math.hypot(x - b.e.x, z - b.e.z); if (d < d0) { d0 = d; best = b; } } return { b: best, d: d0 }; }
 function dismount() {
-  const h = me.horse; if (!h) return; me.horse = null; me.speed = 0; h.userData.ridden = false;
+  const h = me.horse; if (!h) return; me.horse = null; me.speed = 0; h.userData.ridden = false; saddleHorse(h,false); resetSeatedRider(me.mesh);
   const { b, d } = nearestOwnEstate(h.position.x, h.position.z);
   if (b && d < 400 && b.horses.includes(h)) { toHome(h, b); toast(`${h.userData.name} trots back to the paddock.`); }
   else { st.loose.push(h); toast(`You left ${h.userData.name} here. Come back and press E to ride again.`, 3500); }
@@ -302,12 +302,12 @@ function driveWagon(dt, f, r, run) {
   for (const h of w.g.userData.horses) gait(h, st.t, w.v * 1.2);
   for (const wh of w.g.userData.wheels) wh.rotation.x += w.v * dt / 0.55;
   const seat = w.g.userData.bench.clone().applyEuler(w.g.rotation).add(w.g.position);
-  me.x = w.x; me.z = w.z; me.yaw = w.yaw; me.mesh.position.copy(seat); me.mesh.rotation.y = w.yaw; animateHuman(me.mesh, dt, 0, 0);
+  me.x = w.x; me.z = w.z; me.yaw = w.yaw; animateHuman(me.mesh, dt, 0, 0); poseWagonRider(me.mesh, seat, w.yaw);
   me.camYaw += wrap(w.yaw - me.camYaw) * Math.min(1, dt * 1.5);
   camera.position.set(w.x - Math.sin(me.camYaw) * 13, gy + 6 + me.camPitch * 6, w.z - Math.cos(me.camYaw) * 13); camera.lookAt(w.x, gy + 2, w.z);
   me.speed = w.v;
 }
-function endWagon(msg) { if (!st.wagon) return; scene.remove(st.wagon.g); const w = st.wagon; st.wagon = null; me.x = w.x + Math.cos(w.yaw) * 2.5; me.z = w.z - Math.sin(w.yaw) * 2.5; if (msg) toast(msg); }
+function endWagon(msg) { if (!st.wagon) return; scene.remove(st.wagon.g); const w = st.wagon; for (const h of w.g.userData.horses) releaseEquine(h); st.wagon = null; resetSeatedRider(me.mesh); me.x = w.x + Math.cos(w.yaw) * 2.5; me.z = w.z - Math.sin(w.yaw) * 2.5; if (msg) toast(msg); }
 // ---- farm: twice-daily checks and the tractor ----
 function checkNote(r) {
   const h = farmHalf();
@@ -833,7 +833,10 @@ if (coarse) {
   let mv = null;
   renderer.domElement.addEventListener('touchstart', (e) => { for (const t of e.changedTouches) if ((st.mode === 'estate' || st.mode === 'house') && t.clientX < innerWidth / 2 && !mv) mv = { id: t.identifier, x: t.clientX, y: t.clientY }; }, { passive: true });
   renderer.domElement.addEventListener('touchmove', (e) => { for (const t of e.changedTouches) if (mv && t.identifier === mv.id) { touchMove.x = clamp((t.clientX - mv.x) / 60, -1, 1); touchMove.y = clamp(-(t.clientY - mv.y) / 60, -1, 1); } }, { passive: true });
-  renderer.domElement.addEventListener('touchend', (e) => { for (const t of e.changedTouches) if (mv && t.identifier === mv.id) { mv = null; touchMove.x = touchMove.y = 0; } }, { passive: true });
+  const releaseMove = (e) => { for (const t of e.changedTouches) if (mv && t.identifier === mv.id) { mv = null; touchMove.x = touchMove.y = 0; } };
+  renderer.domElement.addEventListener('touchend', releaseMove, { passive: true });
+  renderer.domElement.addEventListener('touchcancel', releaseMove, { passive: true });
+  addEventListener('blur', () => { mv = null; touchMove.x = touchMove.y = 0; });
   const stick = $('t-stick'), knob = stick.querySelector('i');
   const set = (e) => { const r = stick.getBoundingClientRect(); touchStick.x = clamp((e.clientX - r.left - r.width / 2) / (r.width / 2), -1, 1); touchStick.y = clamp((e.clientY - r.top - r.height / 2) / (r.height / 2), -1, 1); knob.style.transform = `translate(${touchStick.x * 45}px, ${touchStick.y * 45}px)`; };
   stick.addEventListener('pointerdown', (e) => { stick.setPointerCapture(e.pointerId); set(e); });

@@ -21,7 +21,7 @@ const C = await floor('truth-ave-core.js');
 await floor('gnc-apn-guidance.js'); await floor('bb-music.js'); // the city profiles import the overseas mix
 const CITYMOD = await floor('truth-ave-city.js');
 await floor('local-city-streets.js'); await floor('london-crossings.js');
-await floor('truth-ave-humans.js'); await floor('truth-ave-arsenal.js'); await floor('truth-ave-musclecar.js'); await floor('truth-ave-carphysics.js'); // modules other floor modules import
+await floor('truth-ave-humans.js'); await floor('estate-equine.js'); await floor('truth-ave-arsenal.js'); await floor('truth-ave-musclecar.js'); await floor('truth-ave-carphysics.js'); // modules other floor modules import
 
 test('Q64.64 fixed point round-trips positive and negative metres', () => {
  for (const v of [0, 1.75, -0.25, 285.4368, -622.1, 1743.25, -1e-6]) assert.ok(Math.abs(C.Q64.toFloat(C.Q64.fromFloat(v)) - v) < 1e-9, String(v));
@@ -688,6 +688,59 @@ test('the stable: breeds with real roles, the Clydesdale team, the Mounted Patro
  assert.match(w, /STABLE\.forEach/); assert.match(fs.readFileSync('axiom0-casino/floor/estates.html', 'utf8'), /id="es-stable"/);
 });
 
+test('equine rig: shared geometry, valid skin and four independent joint chains on each breed', async () => {
+ const H=await floor('estate-horses.js'),E=await floor('estate-equine.js'),T=await import(three);
+ for(const [id,b] of Object.entries(H.BREEDS)){
+  const hi=E.createEquine(id,b,{low:false}),same=E.createEquine(id,b,{low:false}),lo=E.createEquine(id,b,{low:true});
+  const a=hi.getObjectByName('equine-body'),c=same.getObjectByName('equine-body'),l=lo.getObjectByName('equine-body');
+  assert.equal(a.geometry,c.geometry);assert.notEqual(a.skeleton,c.skeleton);
+  const far=hi.getObjectByName('equine-body-low'),cam=new T.PerspectiveCamera();assert.equal(far.skeleton,a.skeleton);
+  cam.position.set(0,2,8);cam.updateMatrixWorld();hi.updateMatrixWorld();hi.userData.lod.update(cam);assert.equal(a.visible,true);assert.equal(far.visible,false);
+  cam.position.z=80;cam.updateMatrixWorld();hi.userData.lod.update(cam);assert.equal(a.visible,false);assert.equal(far.visible,true);
+  assert.ok(l.geometry.index.count<a.geometry.index.count);
+  assert.equal(hi.scale.x,b.scale);assert.equal(hi.userData.shape.legs.length,4);
+  for(const g of [a.geometry,l.geometry]){
+   assert.ok(g.attributes.position.array.every(Number.isFinite)&&g.attributes.normal.array.every(Number.isFinite));
+   assert.ok(g.index.array.every(i=>i<g.attributes.position.count));
+   assert.ok(g.attributes.skinIndex.array.every(i=>i<a.skeleton.bones.length));
+   for(let i=0;i<g.attributes.skinWeight.count;i++){const {skinWeight:w}=g.attributes;assert.ok(Math.abs(w.getX(i)+w.getY(i)+w.getZ(i)+w.getW(i)-1)<1e-5);}
+  }
+  E.animateEquine(hi,0,0);hi.updateMatrixWorld(true);
+  for(const leg of hi.userData.shape.legs){
+   const bones=hi.userData.bones,point=bones[leg.foot].getWorldPosition(new T.Vector3());
+   assert.ok(Math.abs(point.y-.135*b.scale)<.035,'idle hoof height '+id);
+  }
+  let maxLift=0,minY=10,poseChange=false;
+  for(let i=0;i<180;i++){
+   E.animateEquine(hi,i/60,i<60?2:i<120?6:16);hi.updateMatrixWorld(true);
+   for(const leg of hi.userData.shape.legs){
+    const bs=[leg.upper,leg.middle,leg.lower,leg.foot].map(j=>hi.userData.bones[j]);
+    const pts=bs.map(b=>b.position);assert.ok(pts.every(v=>[v.x,v.y,v.z].every(Number.isFinite)));
+    for(const [k,len] of [leg.l1,leg.l2,leg.l3].entries())assert.ok(Math.abs(pts[k].distanceTo(pts[k+1])-len)<.002,'segment length');
+    maxLift=Math.max(maxLift,pts[3].y);minY=Math.min(minY,pts[3].y);
+    poseChange ||= bs[1].quaternion.angleTo(new T.Quaternion())>.25;
+   }
+  }
+  assert.ok(maxLift>.25&&minY>.08&&poseChange,'articulated, no foot below floor '+id);
+  a.skeleton.computeBoneTexture();E.releaseEquine(hi);assert.equal(a.skeleton.boneTexture,null);assert.equal(c.geometry,a.geometry);
+ }
+});
+test('mounted human pelvis and boots fit saddle for every rideable breed; release restores walking pose', async () => {
+ const H=await floor('estate-horses.js'),E=await floor('estate-equine.js'),{buildRunner}=await floor('truth-ave-humans.js'),T=await import(three);
+ for(const [id,b] of Object.entries(H.BREEDS).filter(([,b])=>b.role!=='pet')){
+  const root=new T.Group(),h=H.buildHorseBreed(id),r=buildRunner('marcus');root.add(h,r);root.position.set(-121000,24,83000);root.rotation.y=.83;
+  E.animateEquine(h,0,0);E.poseMountedRider(r,h,0);root.updateMatrixWorld(true);
+  const rig=r.userData.rig,wp=o=>h.worldToLocal(o.getWorldPosition(new T.Vector3()));
+  const pelvis=wp(rig.hips),feet=rig.legs.map(l=>wp(l.ankle)),knees=rig.legs.map(l=>wp(l.knee));
+  assert.ok(pelvis.y>1.92&&pelvis.y<2.08,id);
+  assert.ok(feet[0].x<-.33&&feet[1].x>.33,id+' boots astride');
+  assert.ok(knees.every(k=>k.z>.1),id+' bent knees');
+  assert.ok(h.userData.tack.saddle.visible);
+  E.saddleHorse(h,false);E.resetSeatedRider(r);
+  assert.equal(h.userData.tack.saddle.visible,false);assert.ok(rig.legs.every(l=>Math.abs(l.hip.rotation.z)<1e-6));
+ }
+ const g=H.buildTeam();assert.equal(g.userData.horses.length,2);assert.equal(g.userData.wheels.length,4);
+});
 test('Ezmerelda co-pilot, music by place, horse-chase soundtrack and sounds', async () => {
  const fs = await import('node:fs');
  const src = fs.readFileSync('axiom0-casino/floor/ez-copilot.js', 'utf8');
