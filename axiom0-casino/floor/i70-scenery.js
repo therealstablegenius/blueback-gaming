@@ -64,7 +64,22 @@ export function boardAt(mile, side, d, w) {
   return { s, side, off: d, footprint: f };
 }
 
-/** Water tower and six buildings per town. A building that would come too close to any stretch of road, or to something
+/* ---- towns: what stands at each stop. Sizes are whole plots, metres along the road x metres deep: building, canopy, signs, parked
+ * cars and paving all stay inside, so the plot is what has to be clear. */
+export const PLOTS = Object.freeze({ store: [26, 19], loft: [24, 17], ware: [28, 21], gas: [27, 23], motel: [33, 17], diner: [22, 17], elev: [25, 17] });
+const SUBURB = new Set(['12', '20', '126', '128A', '208', '217', '222', '228', '235C']);
+/** Four plots along the road, then two behind them beside the water tower. */
+export function townPlan(stop, i) {
+  if (stop.city === 'kc' || stop.city === 'stl') return i % 2 ? ['gas', 'store', 'diner', 'store', 'loft', 'loft'] : ['store', 'diner', 'store', 'gas', 'loft', 'loft'];
+  const front = [['gas', 'diner', 'store', 'motel'], ['motel', 'gas', 'store', 'diner'], ['store', 'motel', 'gas', 'diner'], ['diner', 'store', 'motel', 'gas']][i % 4];
+  return [...front, ...(SUBURB.has(stop.exit) ? ['ware', 'store'] : i % 2 ? ['elev', 'ware'] : ['ware', 'elev'])];
+}
+/** Water the towns keep out of: `half` metres either side of the crossing at road metre s, in strips along the river. */
+export function riverStrips(s, half) {
+  const out = [], yaw = yawAt(s, 1); for (let d = -300; d <= 300; d += 40) out.push({ ...at(s, d), yaw, w: 40, d: half * 2 }); return out;
+}
+
+/** Water tower and six plots per town, fronts to the road. A plot that would come too close to any stretch of road, or to something
  *  already standing, takes the shortest move that clears it. `taken` = footprints to stay out of. */
 export function layoutTowns(stops, taken = []) {
   const towns = stops.map((t) => {
@@ -72,21 +87,28 @@ export function layoutTowns(stops, taken = []) {
     for (; off < 130; off += 1) { tower = { ...at(s, side * off), yaw, w: 10, d: 10 }; if (footprintGap(tower) >= CLEAR) break; }
     return { s, side, off, yaw, tower, buildings: [] };
   });
-  const standing = [...taken, ...towns.map((t) => t.tower)], moves = [];
+  const standing = [...taken, ...towns.map((t) => t.tower)], moves = [], size = (f) => Math.hypot(f.w, f.d) / 2;
   for (let x = -100; x <= 100; x += 2) for (let z = -100; z <= 100; z += 2) moves.push([x, z, Math.hypot(x, z)]);
   moves.sort((a, b) => a[2] - b[2]);
-  for (const t of towns) for (let k = 0; k < 6; k++) {
-    const w = 10 + (k * 7) % 12, h = 5 + (k * 5) % 9, lx = -40 + k * 18, lz = 26 + (k % 2) * 16;
-    let spot = null;
-    for (const [mx, mz, moved] of moves) {
-      const [x, z] = spin(t.yaw, lx + mx, lz + mz), f = { x: t.tower.x + x, z: t.tower.z + z, yaw: t.yaw, w, d: 12 };
-      if (roadGap(f.x, f.z) < CLEAR + 6 || standing.some((o) => Math.hypot(o.x - f.x, o.z - f.z) < 60 && touching(f, o, 2)) || footprintGap(f) < CLEAR) continue;
-      spot = { x: lx + mx, z: lz + mz, moved, f }; break;
+  // in the town's own frame +x points at the road and +z along it; the front of a plot (its +z) is turned to face the road
+  const NEAREST = CLEAR + 0.05; // the chords above cut a tight bend by up to 4 cm
+  const clear = (f) => roadGap(f.x, f.z) >= NEAREST + f.d / 2 && !standing.some((o) => Math.hypot(o.x - f.x, o.z - f.z) < size(o) + size(f) + 3 && touching(f, o, 3)) && footprintGap(f) >= NEAREST;
+  const place = (t, x, z, w, d) => { const [dx, dz] = spin(t.yaw, x, z); return { x: t.tower.x + dx, z: t.tower.z + dz, yaw: t.yaw + Math.PI / 2, w, d }; };
+  towns.forEach((t, i) => {
+    const plan = townPlan(stops[i], i), front = plan.slice(0, 4), run = front.reduce((n, k) => n + PLOTS[k][0] + 5, -5); let along = -run / 2;
+    const slots = plan.map((type, k) => { const [w, d] = PLOTS[type]; if (k > 3) return { type, w, d, x: 0, z: (k === 4 ? -1 : 1) * (w / 2 + 10) }; const z = along + w / 2; along += w + 5; return { type, w, d, x: t.off - 31 - d / 2, z }; });
+    // slide the whole street along the road if that leaves more of it standing where it was planned (rivers, bends, boards)
+    let shift = 0, best = -1; for (let n = 0; n <= 90 && best < slots.length; n += 5) for (const z of n ? [n, -n] : [0]) { const ok = slots.filter((q) => clear(place(t, q.x, q.z + z, q.w, q.d))).length; if (ok > best) { best = ok; shift = z; } }
+    for (const q of slots) for (const [mx, mz, moved] of moves) {
+      const x = q.x + mx, z = q.z + shift + mz, f = place(t, x, z, q.w, q.d); if (!clear(f)) continue;
+      standing.push(f); t.buildings.push({ type: q.type, x, z, w: q.w, d: q.d, moved, footprint: f }); break; // nowhere to stand: better missing than on the road
     }
-    if (!spot) continue; // nowhere to stand: better missing than on the road
-    standing.push(spot.f); t.buildings.push({ x: spot.x, z: spot.z, w, h, moved: spot.moved, footprint: spot.f });
-  }
+  });
   return towns;
+}
+/** Is a tree clear of every town plot? */
+export function treeStands(tree, towns) {
+  const r = 2.4 * tree.size; return !towns.some((t) => Math.hypot(t.tower.x - tree.x, t.tower.z - tree.z) < 220 && t.buildings.some(({ footprint: f }) => { const [x, z] = spin(-f.yaw, tree.x - f.x, tree.z - f.z); return Math.abs(x) < f.w / 2 + r && Math.abs(z) < f.d / 2 + r; }));
 }
 
 /** The ten trees of one 40 m stretch, minus any that would reach the guardrail. */

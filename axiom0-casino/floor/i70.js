@@ -10,7 +10,8 @@
 import * as THREE from './three.module.js';
 import { EXITS, STOPS, RIVERS, BILLBOARDS, I70_LENGTH_MI, gpsAtMile } from './i70-exits.js';
 import { gamePointAtMile, gameTangentAtMile } from './i70-route.js';
-import { boardAt, gantryAt, layoutTowns, markerAt, treesAt } from './i70-scenery.js';
+import { boardAt, gantryAt, layoutTowns, markerAt, riverStrips, treeStands, treesAt } from './i70-scenery.js';
+import { createTownBuildings } from './i70-buildings.js';
 import { archGeometry } from './stl-landmarks.js';
 import { renderLive, regionForMile } from './live-feeds.js';
 import { AERO, buildAero, aeroModel } from './aero-vehicles.js';
@@ -94,9 +95,9 @@ function textCanvas(lines, w, h, bg, fg, border) {
 const postMat = new THREE.MeshStandardMaterial({ color: 0x9aa1a8, metalness: 0.6, roughness: 0.45 });
 function orient(obj, s, dir) { const f = frame(s).t; obj.rotation.y = Math.atan2(f.x * dir, f.z * dir); }
 
-// Exit gantries over the lanes (built for exits that aren't crowded together, plus every town stop)
+// Exit gantries over the lanes: every town stop, plus exits at least 0.45 mi (25 m here) from the last sign and from any stop's sign
 const signExits = []; let lastMile = -9;
-for (const e of EXITS) { const stop = STOPS.find((t) => t.exit === e[1]); if (stop || e[0] - lastMile >= 0.45) { signExits.push(e); lastMile = e[0]; } }
+for (const e of EXITS) { const stop = STOPS.find((t) => t.exit === e[1]), room = e[0] - lastMile >= 0.45 && !STOPS.some((t) => Math.abs(t.mile - e[0]) < 0.45); if (stop || room) { signExits.push(e); lastMile = e[0]; } }
 const gantries = [];
 for (const [mile, exit, dest] of signExits) for (const dir of [1, -1]) {
   const s = gantryAt(mile, dir), g = new THREE.Group();
@@ -162,20 +163,21 @@ try {
     }
   }
 } catch { /* decoration only */ }
-// Towns: water tower with the town name + a few buildings at each stop, clear of every stretch of road, the boards and the kit's guide sign
-const brickMat = new THREE.MeshStandardMaterial({ color: 0x8a4a3a, roughness: 0.9 }), metalMat = new THREE.MeshStandardMaterial({ color: 0xbfc6cc, metalness: 0.5, roughness: 0.4 });
+// Towns: water tower with the town name + six buildings (i70-buildings.js) at each stop, clear of every stretch of road, the water, the boards and the kit's guide sign
+const metalMat = new THREE.MeshStandardMaterial({ color: 0xbfc6cc, metalness: 0.5, roughness: 0.4 });
 standing.push({ ...pos((4.42 - 1) * S, 26.1), yaw: 0, w: 8, d: 8 });
+for (const r of RIVERS) standing.push(...riverStrips(r.mile * S, 60)); standing.push(...riverStrips(L + 150, 130));
 const sites = layoutTowns(STOPS, standing);
 const towns = STOPS.map((t, i) => {
-  const { s, side, off, buildings } = sites[i], g = new THREE.Group();
+  const { s, side, off } = sites[i], g = new THREE.Group();
   const tank = new THREE.Mesh(new THREE.SphereGeometry(5, 18, 12), metalMat); tank.position.y = 24; g.add(tank);
   for (let k = 0; k < 4; k++) { const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 21, 6), metalMat); const a = k * Math.PI / 2 + 0.785; leg.position.set(Math.cos(a) * 3.2, 10.5, Math.sin(a) * 3.2); g.add(leg); }
   const name = new THREE.Sprite(new THREE.SpriteMaterial({ map: textCanvas([[t.town.split(' (')[0].split(' · ')[0], 64, 64, '#12305a']], 512, 128, 'rgba(255,255,255,0.92)', '#12305a'), fog: true }));
   name.scale.set(16, 4, 1); name.position.y = 24; g.add(name);
-  for (const { x, z, w, h } of buildings) { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, 12), brickMat); b.position.set(x, h / 2, z); g.add(b); }
   pos(s, side * off, 0, g.position); orient(g, s, side); scene.add(g);
   return { ...t, s, g };
 });
+const townBuildings = createTownBuildings({ THREE, NIGHT, sites, stops: STOPS, groups: towns.map((t) => t.g), small: coarse || params.has('touch'), anisotropy: Math.min(8, renderer.capabilities.getMaxAnisotropy()) });
 // Trees: one instanced forest that follows you
 const TREES = 700, treeGeo = new THREE.ConeGeometry(2.4, 7, 6); treeGeo.translate(0, 3.5, 0);
 const trees = new THREE.InstancedMesh(treeGeo, new THREE.MeshStandardMaterial({ color: NIGHT ? 0x16301a : 0x2f5a2a, roughness: 1 }), TREES); scene.add(trees);
@@ -186,7 +188,7 @@ function updateTrees(s) {
   const m = new THREE.Matrix4(), p = new THREE.Vector3(), q = new THREE.Quaternion(), sc = new THREE.Vector3();
   let n = 0;
   for (let k = tile - 35; k <= tile + 35; k++) {
-    if (!grove.has(k)) grove.set(k, treesAt(k));
+    if (!grove.has(k)) grove.set(k, treesAt(k).filter((t) => treeStands(t, sites)));
     for (const t of grove.get(k)) { if (n >= TREES) break; m.compose(p.set(t.x, 0, t.z), q, sc.setScalar(t.size)); trees.setMatrixAt(n++, m); }
   }
   trees.count = n; trees.instanceMatrix.needsUpdate = true;
@@ -553,7 +555,7 @@ function updateWorld() {
   for (const g of gantries) g.g.visible = near(g.s, 1400);
   for (const k of markers) { const v = near(k.s, 900); if (v && !k.plate.material.map) { k.plate.material.map = markerTexture(k.m); k.plate.material.needsUpdate = true; } k.g.visible = v; }
   for (const b of boards) b.g.visible = near(b.s, 1500);
-  updateTrees(st.s);
+  updateTrees(st.s); townBuildings.update(center(st.s));
   const c = center(st.s); ground.position.set(c.x, -0.05, c.z);
   sun.position.set(c.x - 300, 500, c.z + 200); sun.target.position.set(c.x, 0, c.z);
 }
@@ -598,7 +600,7 @@ requestAnimationFrame(loop);
  * Desktops that can take it load it when the page is idle. Phones, slow machines and any failed file keep the look above. */
 let kit = null; const gfx = { tier: 'low', state: 'original', error: null };
 let watch = null; // slowWatch: sustained slow frames after the switch
-function dropKit(why, error = null) { gfx.state = why; gfx.error = error && String(error.message || error); const k = kit; kit = null; try { k?.dispose(); } catch { /* the original look is already back */ } }
+function dropKit(why, error = null) { gfx.state = why; gfx.error = error && String(error.message || error); const k = kit; kit = null; townBuildings.setDetail(false); try { k?.dispose(); } catch { /* the original look is already back */ } }
 function kitFrame(raw) {
   try { kit.update(st, player); } catch (e) { console.warn('I-70 road kit stopped; original look restored.', e.message); return dropKit('failed', e); }
   if (params.get('quality') === 'high' || !watch.frame(raw)) return; // raw is the real frame time; only dt is capped
@@ -616,9 +618,9 @@ async function loadKit() {
     const k = await loadRoadKit({ THREE, renderer, scene, camera, NIGHT, pos, center, length: L, scale: S, rivers: RIVERS, legacy: { roads, ground, postMat, panels: [...gantries, ...markers.map((m) => ({ g: m.g, panel: m.plate }))] } });
     try { k.apply(); k.update(st, player); const ready = renderer.compileAsync(scene, camera); k.revert(); await ready; k.apply(); } // shaders compile off to the side, then one switch
     catch (e) { k.dispose(); throw e; }
-    watch = slowWatch(); kit = k; gfx.state = 'high';
+    watch = slowWatch(); kit = k; gfx.state = 'high'; townBuildings.setDetail(true);
   } catch (e) { console.warn('I-70 road kit unavailable; original look kept.', e.message); dropKit('failed', e); }
 }
 { const idle = () => (window.requestIdleCallback ? requestIdleCallback(loadKit, { timeout: 2500 }) : setTimeout(loadKit, 400)); document.readyState === 'complete' ? idle() : addEventListener('load', idle, { once: true }); }
 if (coarse || params.has('touch')) document.body.classList.add('touch');
-window.I70 = { towns, gfx, get kit() { return kit; }, gpsAtMile, st, start, startTrip, rideOut, get radar() { return RADAR; }, MODES, tryExit, openStop, troopers, traffic, frame, pos, S, step: (dt) => step(dt), STOPS, EXITS };
+window.I70 = { towns, townBuildings, gfx, get kit() { return kit; }, gpsAtMile, st, start, startTrip, rideOut, get radar() { return RADAR; }, MODES, tryExit, openStop, troopers, traffic, frame, pos, S, step: (dt) => step(dt), STOPS, EXITS };
