@@ -13,7 +13,7 @@ const only=process.env.ONLY?.split(','),want=p=>!only||only.includes(p);
 const servers={};
 for(const [v,dir] of [['before',process.env.BASELINE_DIR],['after','dist-casino']]){assert.ok(dir,'BASELINE_DIR');const s=localServer(new MachineCore(openStore()),{assetsDir:resolve(dir)});await new Promise(r=>s.listen(0,'127.0.0.1',r));servers[v]={s,origin:'http://127.0.0.1:'+s.address().port};}
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE_PATH||undefined,headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
-const DESK=[1280,720,false],PHONE=[390,844,true],report={};
+const DESK=[1280,720,false],PHONE=[390,844,true],WIDE=[844,390,true],report={};
 async function open(version,{night=false,size=DESK,query='',block=null,gpu=null}={}){
  const [width,height,mobile]=size,{origin}=servers[version];
  const ctx=await browser.newContext({viewport:{width,height},deviceScaleFactor:1,isMobile:mobile,hasTouch:mobile,reducedMotion:'reduce',serviceWorkers:'block'});
@@ -43,7 +43,7 @@ const pose=async(page,at,veh='car')=>{const [s,dir]=Array.isArray(at)?at:[at,1],
 try{
  if(want('shots')){
   const poses=POSES;
-  for(const night of [false,true])for(const [name,size] of [['desktop',DESK],['mobile',PHONE]]){
+  for(const night of [false,true])for(const [name,size] of [['desktop',DESK],['mobile',PHONE],['sideways',WIDE]]){
    const seen={};if(process.env.LOOKS&&!process.env.LOOKS.split(',').includes(name+'-'+(night?'night':'day')))continue;
    for(const v of ['before','after']){
     if(process.env.VERSION&&process.env.VERSION!==v)continue;
@@ -51,7 +51,7 @@ try{
     if(name==='desktop')await kitReady(page);else await page.waitForTimeout(3500);
     for(const [k,s] of Object.entries(poses)){const state=await pose(page,s);await page.screenshot({path:`${out}/${v}-${name}-${night?'night':'day'}-${k}.jpg`,type:'jpeg',quality:86,timeout:90000});if(seen[k])assert.deepEqual(state,seen[k],'same traffic and pose');seen[k]=state;}
     if(v==='after')(report.shots??={})[`${name}-${night?'night':'day'}`]={kitFiles:log.kit.length,bytes:log.bytes,info:await page.evaluate(()=>I70.kit?.info()??null)};
-    if(name==='mobile')assert.deepEqual(log.kit,[],'phones download no kit files');
+    if(name!=='desktop')assert.deepEqual(log.kit,[],'phones download no kit files');
     clean(log);await ctx.close();
    }}
  }
