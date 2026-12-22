@@ -43,3 +43,6 @@ body.sd-help .sd-help { display: block; }
 .sd-touch button { min-width: 58px; height: 50px; border-radius: 12px; background: rgba(6,12,18,.65); border: 1px solid rgba(245,185,66,.5); color: #fff; font: 800 12px system-ui; }
 @media (pointer: coarse) { .sd-touch { display: flex; } .sd-side { width: 180px; } #sd-board { width: 180px; height: 180px; } .sd-cluster { bottom: 70px; } }
 @media (max-width: 700px) { .sd-boardart { display: none; } }
+
+/* Installed as its own app: this is a board game, so it doesn't link out to the casino floor. */
+@media (display-mode: standalone), (display-mode: fullscreen) { a[href="/casino-floor/"] { display: none; } }

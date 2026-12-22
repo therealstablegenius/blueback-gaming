@@ -14,6 +14,7 @@ var suffix = uniqueString(resourceGroup().id)
 var roles = {
   acrPull: '7f951dda-4ed3-4680-a7ca-43fe172d538d'
   acrPush: '8311e382-0749-4cb8-b61a-304f252e45ec'
+  blobContributor: 'ba92f5b4-2d11-453d-a403-e96b0029c9fe'
   blobReader: '2a2b9908-6ea1-4ae2-8e65-a410df84e7d1'
   vmContributor: '9980e02c-c2be-4d73-94e8-173b1dc7cf3c'
 }
@@ -25,7 +26,8 @@ resource registry 'Microsoft.ContainerRegistry/registries@2023-07-01' = {
   properties: { adminUserEnabled: false }
 }
 
-// Blueback Radio's music library. Private; the VM can only read it.
+// Private storage: Blueback Radio's music (the VM can only read it) and nightly
+// ledger backups, so a lost server never means lost records.
 resource storage 'Microsoft.Storage/storageAccounts@2023-05-01' = {
   name: 'bluebk${suffix}'
   location: location
@@ -36,6 +38,24 @@ resource storage 'Microsoft.Storage/storageAccounts@2023-05-01' = {
     name: 'default'
     properties: { deleteRetentionPolicy: { enabled: true, days: 7 } }
     resource radio 'containers' = { name: 'radio' }
+    resource backups 'containers' = { name: 'backups' }
+  }
+  resource expire 'managementPolicies' = {
+    name: 'default'
+    properties: {
+      policy: {
+        rules: [
+          {
+            name: 'backups-30-days'
+            type: 'Lifecycle'
+            definition: {
+              filters: { blobTypes: ['blockBlob'], prefixMatch: ['backups/'] }
+              actions: { baseBlob: { delete: { daysAfterModificationGreaterThan: 30 } } }
+            }
+          }
+        ]
+      }
+    }
   }
 }
 
@@ -151,12 +171,21 @@ resource vmPull 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
   }
 }
 resource vmMusic 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
-  scope: storage
-  name: guid(storage.id, vm.id, roles.blobReader)
+  scope: storage::blobs::radio
+  name: guid(storage::blobs::radio.id, vm.id, roles.blobReader)
   properties: {
     principalId: vm.identity.principalId
     principalType: 'ServicePrincipal'
     roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', roles.blobReader)
+  }
+}
+resource vmBackups 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
+  scope: storage::blobs::backups
+  name: guid(storage::blobs::backups.id, vm.id, roles.blobContributor)
+  properties: {
+    principalId: vm.identity.principalId
+    principalType: 'ServicePrincipal'
+    roleDefinitionId: subscriptionResourceId('Microsoft.Authorization/roleDefinitions', roles.blobContributor)
   }
 }
 resource deployPush 'Microsoft.Authorization/roleAssignments@2022-04-01' = {

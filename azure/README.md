@@ -7,29 +7,29 @@ is copied from or shared with bluebackgaming.com.
 
 ## Set it up once
 
-1. In [Azure Cloud Shell](https://shell.azure.com) (Bash), signed in to the
-   subscription you want billed:
+Open [Azure Cloud Shell](https://portal.azure.com/?feature.azureconsole.shell=bash#cloudshell)
+signed in to the account you want billed, and paste:
 
-   ```bash
-   git clone --depth 1 https://github.com/therealstablegenius/blueback-gaming
-   bash blueback-gaming/azure/setup.sh
-   ```
+```bash
+git clone --depth 1 https://github.com/therealstablegenius/blueback-gaming blueback-azure
+bash blueback-azure/azure/setup.sh
+```
 
-   Azure sells out of small VMs in some regions. If it refuses, rerun with
-   another: `LOCATION=eastus2 bash blueback-gaming/azure/setup.sh`
-2. Save the seven printed values as repository **variables** (Settings > Secrets
-   and variables > Actions > Variables). They are IDs, not passwords.
-3. Run **Deploy casino to Azure** from the Actions tab. After that, every push
-   to `main` deploys to Azure as well as Cloudflare.
+It asks you to type `yes` before creating anything and to sign in to GitHub
+once. It then finds a region with the server in stock, builds everything, sets a
+$50 monthly budget with email alerts, saves the settings to this repository and
+starts the first deploy. It is safe to run again.
 
-The address is the `AZURE_HOST` value, over HTTPS.
+A budget **alerts**; it does not stop charges. After setup, every push to `main`
+deploys to Azure as well as Cloudflare. Options: `LOCATION`, `VM_SIZE`, `BUDGET`,
+`ALERT_EMAIL`, for example `BUDGET=75 bash blueback-azure/azure/setup.sh`.
 
 ## What it creates
 
 Everything is in the `blueback-gaming` resource group: a `B2ats_v2` Linux VM,
 two 64 GB disks (system and ledger), a static IP, private music storage, a private image registry, and
 a sign-in for GitHub that has no stored password. Only ports 80 and 443 are
-open. These are billable. Set a budget alert in Cost Management.
+open. These are billable.
 
 Delete the resource group to stop all charges. That also deletes the ledger.
 
@@ -51,9 +51,10 @@ az vm run-command invoke -g blueback-gaming -n blueback-vm --command-id RunShell
 
 - **Admin keys** are generated on the VM at first deploy, in
   `/srv/blueback/config/app.env`. They are never in Git or in the deploy log.
-- **Backups**: before each deploy and nightly, kept 7 days in
-  `/srv/blueback/data/backups`. They are on the same disk as the ledger, so also
-  turn on Azure Backup or disk snapshots before the records matter.
+- **Backups**: before each deploy and nightly. Seven days stay on the server and
+  30 days in the private `backups` storage container. To restore, stop the `app`
+  service, copy a backup over `/srv/blueback/data/blueback.sqlite`, delete the
+  `-wal` and `-shm` files beside it, and start `app` again.
 - **Bad release**: a version that fails its health check is replaced by the
   previous one, and the deploy is marked failed.
 

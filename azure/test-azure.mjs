@@ -62,6 +62,20 @@ test('casino accounts and game records survive a restart, and back up',async()=>
   assert.equal((await call(app,'/casino/me',{cookie})).status,200);
   assert.equal((await call(app,'/casino/rooms',{method:'POST',cookie,body:{game:'dominoes',key:crypto.randomUUID()}})).status,201);
   process.env.DATA_DIR=dataDir;await import('./backup.mjs');
-  assert.ok(fs.readdirSync(path.join(dataDir,'backups')).some(f=>f.endsWith('-blueback.sqlite')));
+  const copy=fs.readdirSync(path.join(dataDir,'backups')).find(f=>f.endsWith('-blueback.sqlite'));assert.ok(copy);
+  // A backup is only real if the casino runs from it.
+  const restored=fs.mkdtempSync(path.join(os.tmpdir(),'blueback-restore-'));fs.copyFileSync(path.join(dataDir,'backups',copy),path.join(restored,'blueback.sqlite'));
+  const again=createAzureApp({registry:JSON.stringify({[host]:'blueback'}),dataDir:restored,assetsDir:out});await new Promise(r=>again.server.listen(0,'127.0.0.1',r));
+  try{assert.equal((await call(again,'/casino/me',{cookie})).status,200);}finally{await again.close();}
  }finally{await app.close();}
+});
+test('backups are copied to storage as the server, and a refusal is reported',async()=>{
+ const {upload}=await import('./backup.mjs'),file=path.join(dataDir,'blueback.sqlite'),seen={};let allow=true;
+ const cloud=http.createServer((q,r)=>{if(q.url.startsWith('/token')){assert.equal(q.headers.metadata,'true');r.end('{"access_token":"t"}');return;}const b=[];q.on('data',x=>b.push(x));q.on('end',()=>{Object.assign(seen,{url:q.url,auth:q.headers.authorization,type:q.headers['x-ms-blob-type'],body:Buffer.concat(b)});r.writeHead(allow?201:403);r.end();});});
+ await new Promise(r=>cloud.listen(0,'127.0.0.1',r));const at='http://127.0.0.1:'+cloud.address().port;
+ try{
+  await upload(file,'2026-12-22-blueback.sqlite',{base:at+'/backups',imds:at+'/token'});
+  assert.equal(seen.url,'/backups/2026-12-22-blueback.sqlite');assert.equal(seen.auth,'Bearer t');assert.equal(seen.type,'BlockBlob');assert.ok(seen.body.equals(fs.readFileSync(file)));
+  allow=false;await assert.rejects(upload(file,'x.sqlite',{base:at+'/backups',imds:at+'/token'}),/403/);
+ }finally{cloud.close();}
 });
