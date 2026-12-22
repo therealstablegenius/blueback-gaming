@@ -10,6 +10,7 @@
 import * as THREE from './three.module.js';
 import { EXITS, STOPS, RIVERS, BILLBOARDS, I70_LENGTH_MI, gpsAtMile } from './i70-exits.js';
 import { gamePointAtMile, gameTangentAtMile } from './i70-route.js';
+import { boardAt, gantryAt, layoutTowns, markerAt, roadGap, treesAt } from './i70-scenery.js';
 import { archGeometry } from './stl-landmarks.js';
 import { renderLive, regionForMile } from './live-feeds.js';
 import { AERO, buildAero, aeroModel } from './aero-vehicles.js';
@@ -97,7 +98,7 @@ const signExits = []; let lastMile = -9;
 for (const e of EXITS) { const stop = STOPS.find((t) => t.exit === e[1]); if (stop || e[0] - lastMile >= 0.45) { signExits.push(e); lastMile = e[0]; } }
 const gantries = [];
 for (const [mile, exit, dest] of signExits) for (const dir of [1, -1]) {
-  const s = mile * S - dir * 0.35 * S, g = new THREE.Group();
+  const s = gantryAt(mile, dir), g = new THREE.Group();
   const stop = STOPS.find((t) => t.exit === exit);
   const panel = new THREE.Mesh(new THREE.PlaneGeometry(9, 3.2), new THREE.MeshBasicMaterial({ map: textCanvas([[`EXIT ${exit}`, 40, 34, '#ffffff'], [dest, 44, 92], [stop ? '★ STOP: ' + stop.town : (dir > 0 ? 'I-70 EAST' : 'I-70 WEST'), 30, 150, stop ? '#ffe28a' : '#d8f0dc']], 512, 182, '#0b6b3a', '#ffffff', '#ffffff'), fog: true }));
   panel.position.set(0, 7.2, 0); g.add(panel);
@@ -112,27 +113,11 @@ for (let m = 1; m <= Math.floor(I70_LENGTH_MI); m++) for (const dir of [1, -1]) 
   const s = m * S, g = new THREE.Group();
   const plate = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 1.5), new THREE.MeshBasicMaterial({ map: null, fog: true })); plate.position.y = 1.9; g.add(plate);
   const post = new THREE.Mesh(new THREE.BoxGeometry(0.08, 1.4, 0.08), postMat); post.position.y = 0.7; g.add(post);
-  pos(s, dir * 18.6, 0, g.position); orient(g, s, -dir); g.visible = false; scene.add(g); markers.push({ g, plate, s, m });
+  pos(s, dir * markerAt(m, dir), 0, g.position); orient(g, s, -dir); g.visible = false; scene.add(g); markers.push({ g, plate, s, m });
 }
 const markerTex = new Map();
 const markerTexture = (m) => { if (!markerTex.has(m)) markerTex.set(m, textCanvas([['MILE', 22, 34], [String(m), 54, 92]], 96, 160, '#0b6b3a', '#ffffff', '#ffffff')); return markerTex.get(m); };
 
-// Towns: water tower with the town name + a few buildings at each stop
-const brickMat = new THREE.MeshStandardMaterial({ color: 0x8a4a3a, roughness: 0.9 }), metalMat = new THREE.MeshStandardMaterial({ color: 0xbfc6cc, metalness: 0.5, roughness: 0.4 });
-const offAt = new THREE.Vector3();
-function offRoad(o, s, need) { o.getWorldPosition(offAt); for (let q = Math.max(0, s - 320); q <= Math.min(L, s + 320); q += 4) { const c = center(q); if (Math.hypot(c.x - offAt.x, c.z - offAt.z) < need) return false; } return true; }
-const towns = STOPS.map((t) => {
-  const s = t.mile * S, g = new THREE.Group(), side = t.city === 'kc' || t.city === 'stl' ? 1 : (Math.round(t.mile) % 2 ? 1 : -1);
-  const tank = new THREE.Mesh(new THREE.SphereGeometry(5, 18, 12), metalMat); tank.position.y = 24; g.add(tank);
-  for (let k = 0; k < 4; k++) { const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 21, 6), metalMat); const a = k * Math.PI / 2 + 0.785; leg.position.set(Math.cos(a) * 3.2, 10.5, Math.sin(a) * 3.2); g.add(leg); }
-  const name = new THREE.Sprite(new THREE.SpriteMaterial({ map: textCanvas([[t.town.split(' (')[0].split(' · ')[0], 64, 64, '#12305a']], 512, 128, 'rgba(255,255,255,0.92)', '#12305a'), fog: true }));
-  name.scale.set(16, 4, 1); name.position.y = 24; g.add(name);
-  for (let k = 0; k < 6; k++) { const w = 10 + (k * 7) % 12, h = 5 + (k * 5) % 9; const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, 12), brickMat); b.position.set(-40 + k * 18, h / 2, 26 + (k % 2) * 16); g.add(b); }
-  pos(s, side * 70, 0, g.position); orient(g, s, side); scene.add(g); g.updateMatrixWorld(true);
-  // The surveyed route bends through the cities: a building that would stand on either roadway goes to the far side of the lot, or is left out.
-  for (const b of [...g.children]) { if (!b.isMesh || b.material !== brickMat) continue; const { width, depth } = b.geometry.parameters, need = EDGE + Math.hypot(width, depth) / 2 + 5; if (offRoad(b, s, need)) continue; b.position.z = -b.position.z; b.updateMatrixWorld(true); if (!offRoad(b, s, need)) g.remove(b); }
-  return { ...t, s, g };
-});
 // Rivers + bridges
 for (const r of RIVERS) {
   const s = r.mile * S, w = 120;
@@ -142,13 +127,13 @@ for (const r of RIVERS) {
   const sign = new THREE.Sprite(new THREE.SpriteMaterial({ map: textCanvas([[r.name, 40, 48, '#ffffff']], 512, 96, 'rgba(15,40,70,0.85)', '#fff'), fog: true })); sign.scale.set(18, 3.4, 1); pos(s - 70, 22, 6, sign.position); scene.add(sign);
 }
 // Billboards every ~3 miles, alternating sides
-const boards = [];
+const boards = [], standing = []; // standing: footprints the towns keep out of
 for (let m = 4, i = 0; m < I70_LENGTH_MI - 2; m += 2.9, i++) {
-  const s = m * S, side = i % 2 ? 1 : -1, g = new THREE.Group();
+  const { s, side, off, footprint } = boardAt(m, i % 2 ? 1 : -1, 34, 14), g = new THREE.Group(); standing.push(footprint);
   const face = new THREE.Mesh(new THREE.PlaneGeometry(14, 4.6), new THREE.MeshStandardMaterial({ map: textCanvas([[BILLBOARDS[i % BILLBOARDS.length], 46, 72]], 512, 168, ['#f5b942', '#111827', '#b91c1c', '#0f766e'][i % 4], i % 4 === 0 ? '#111' : '#fff', null), emissive: 0xffffff, emissiveIntensity: NIGHT ? 0.25 : 0, emissiveMap: null }));
   face.material.emissiveMap = face.material.map; face.position.y = 7; g.add(face);
   for (const x of [-4, 4]) { const p = new THREE.Mesh(new THREE.BoxGeometry(0.3, 7, 0.3), new THREE.MeshStandardMaterial({ color: 0x5b4636 })); p.position.set(x, 3.5, -0.2); g.add(p); }
-  pos(s, side * 34, 0, g.position); orient(g, s, side > 0 ? -1 : 1); g.rotation.y += side * 0.5; g.visible = false; scene.add(g); boards.push({ g, s });
+  pos(s, side * off, 0, g.position); orient(g, s, side > 0 ? -1 : 1); g.rotation.y += side * 0.5; g.visible = false; scene.add(g); boards.push({ g, s });
 }
 // Photoreal roadside boards (spec 10 follow-on, Howard 2026-12-20: "put it in the game, make it look real").
 // Real photographs on big boards at real miles, riding the same boards[] visibility system as the
@@ -164,11 +149,11 @@ try {
       { mile: 193, side: 1, mod: './photo-i70-weigh.js' },     // Warrenton weigh station
     ];
     for (const pb of PHOTO_BOARDS) {
-      const s = pb.mile * S, g = new THREE.Group();
+      const { s, off, footprint } = boardAt(pb.mile, pb.side, 36, 17), g = new THREE.Group(); standing.push(footprint);
       const mt = new THREE.MeshStandardMaterial({ color: 0x191512, roughness: 0.55, emissive: 0xffffff, emissiveIntensity: NIGHT ? 0.18 : 0 });
       const face = new THREE.Mesh(new THREE.PlaneGeometry(17, 9.56), mt); face.position.y = 8.4; g.add(face);
       for (const x of [-6, 6]) { const p = new THREE.Mesh(new THREE.BoxGeometry(0.35, 8.4, 0.35), new THREE.MeshStandardMaterial({ color: 0x4a3826 })); p.position.set(x, 4.2, -0.25); g.add(p); }
-      pos(s, pb.side * 36, 0, g.position); orient(g, s, pb.side > 0 ? -1 : 1); g.rotation.y += pb.side * 0.5; g.visible = false; scene.add(g); boards.push({ g, s });
+      pos(s, pb.side * off, 0, g.position); orient(g, s, pb.side > 0 ? -1 : 1); g.rotation.y += pb.side * 0.5; g.visible = false; scene.add(g); boards.push({ g, s });
       import(pb.mod).then((m) => {
         if (typeof m.default !== 'string') return;
         new THREE.TextureLoader().load(m.default, (t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; mt.map = t; mt.emissiveMap = t; mt.color.set(0xffffff); mt.needsUpdate = true; });
@@ -176,18 +161,32 @@ try {
     }
   }
 } catch { /* decoration only */ }
+// Towns: water tower with the town name + a few buildings at each stop, clear of every stretch of road, the boards and the kit's guide sign
+const brickMat = new THREE.MeshStandardMaterial({ color: 0x8a4a3a, roughness: 0.9 }), metalMat = new THREE.MeshStandardMaterial({ color: 0xbfc6cc, metalness: 0.5, roughness: 0.4 });
+standing.push({ ...pos((4.42 - 1) * S, 26.1), yaw: 0, w: 8, d: 8 });
+const sites = layoutTowns(STOPS, standing);
+const towns = STOPS.map((t, i) => {
+  const { s, side, off, buildings } = sites[i], g = new THREE.Group();
+  const tank = new THREE.Mesh(new THREE.SphereGeometry(5, 18, 12), metalMat); tank.position.y = 24; g.add(tank);
+  for (let k = 0; k < 4; k++) { const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 21, 6), metalMat); const a = k * Math.PI / 2 + 0.785; leg.position.set(Math.cos(a) * 3.2, 10.5, Math.sin(a) * 3.2); g.add(leg); }
+  const name = new THREE.Sprite(new THREE.SpriteMaterial({ map: textCanvas([[t.town.split(' (')[0].split(' · ')[0], 64, 64, '#12305a']], 512, 128, 'rgba(255,255,255,0.92)', '#12305a'), fog: true }));
+  name.scale.set(16, 4, 1); name.position.y = 24; g.add(name);
+  for (const { x, z, w, h } of buildings) { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, 12), brickMat); b.position.set(x, h / 2, z); g.add(b); }
+  pos(s, side * off, 0, g.position); orient(g, s, side); scene.add(g);
+  return { ...t, s, g };
+});
 // Trees: one instanced forest that follows you
 const TREES = 700, treeGeo = new THREE.ConeGeometry(2.4, 7, 6); treeGeo.translate(0, 3.5, 0);
 const trees = new THREE.InstancedMesh(treeGeo, new THREE.MeshStandardMaterial({ color: NIGHT ? 0x16301a : 0x2f5a2a, roughness: 1 }), TREES); scene.add(trees);
+const grove = new Map(); // trees of each 40 m stretch, worked out once
 let treeTile = -1;
 function updateTrees(s) {
   const tile = Math.floor(s / 40); if (tile === treeTile) return; treeTile = tile;
   const m = new THREE.Matrix4(), p = new THREE.Vector3(), q = new THREE.Quaternion(), sc = new THREE.Vector3();
   let n = 0;
-  for (let k = tile - 35; k <= tile + 35 && n < TREES; k++) for (let j = 0; j < 10 && n < TREES; j++) {
-    const h = Math.abs(Math.sin(k * 12.9898 + j * 78.233) * 43758.5453) % 1, h2 = Math.abs(Math.sin(k * 3.7 + j * 9.1) * 1234.5) % 1;
-    const d = (h < 0.5 ? -1 : 1) * (28 + h2 * 160); if (Math.abs(d) < 26) continue;
-    pos(k * 40 + h2 * 40, d, 0, p); const k2 = 0.7 + h * 0.9; sc.set(k2, k2, k2); m.compose(p, q, sc); trees.setMatrixAt(n++, m);
+  for (let k = tile - 35; k <= tile + 35; k++) {
+    if (!grove.has(k)) grove.set(k, treesAt(k));
+    for (const t of grove.get(k)) { if (n >= TREES) break; m.compose(p.set(t.x, 0, t.z), q, sc.setScalar(t.size)); trees.setMatrixAt(n++, m); }
   }
   trees.count = n; trees.instanceMatrix.needsUpdate = true;
 }
@@ -613,7 +612,7 @@ async function loadKit() {
     gfx.tier = pickTier({ quality, coarse, width: innerWidth, cores: navigator.hardwareConcurrency || 0, memory: navigator.deviceMemory ?? null, saveData: !!navigator.connection?.saveData, maxTexture: renderer.capabilities.maxTextureSize, gpu: String(gl.getParameter(ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER)) });
     if (gfx.tier !== 'high') return;
     gfx.state = 'loading';
-    const k = await loadRoadKit({ THREE, renderer, scene, camera, NIGHT, pos, center, length: L, scale: S, rivers: RIVERS, legacy: { roads, ground, postMat, panels: [...gantries, ...markers.map((m) => ({ g: m.g, panel: m.plate }))] } });
+    const k = await loadRoadKit({ THREE, renderer, scene, camera, NIGHT, pos, center, roadGap, length: L, scale: S, rivers: RIVERS, legacy: { roads, ground, postMat, panels: [...gantries, ...markers.map((m) => ({ g: m.g, panel: m.plate }))] } });
     try { k.apply(); k.update(st, player); const ready = renderer.compileAsync(scene, camera); k.revert(); await ready; k.apply(); } // shaders compile off to the side, then one switch
     catch (e) { k.dispose(); throw e; }
     watch = slowWatch(); kit = k; gfx.state = 'high';
