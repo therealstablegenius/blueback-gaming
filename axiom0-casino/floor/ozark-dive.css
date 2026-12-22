@@ -2,7 +2,7 @@
 :root { --gold: #f5b942; --cyan: #5eead4; }
 html, body { margin: 0; height: 100%; overflow: hidden; background: #02080a; color: #e8f4f2; font: 500 14px/1.45 system-ui, -apple-system, Segoe UI, sans-serif; }
 #dv-canvas { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; touch-action: none; }
-.dv-panel { position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 30; width: min(720px, 92vw); max-height: 88vh; overflow: auto; background: rgba(2,14,16,.86); border: 1px solid rgba(94,234,212,.45); border-radius: 18px; padding: 22px 26px; box-shadow: 0 20px 60px rgba(0,0,0,.6); backdrop-filter: blur(6px); }
+.dv-panel { box-sizing: border-box; position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 30; width: min(720px, 92vw); max-height: 88vh; overflow: auto; background: rgba(2,14,16,.86); border: 1px solid rgba(94,234,212,.45); border-radius: 18px; padding: 22px 26px; box-shadow: 0 20px 60px rgba(0,0,0,.6); backdrop-filter: blur(6px); }
 .dv-panel[hidden], #dv-hud[hidden], .dv-tag[hidden], .dv-caption[hidden], .dv-toast[hidden] { display: none; }
 .dv-kicker { font: 700 11px ui-monospace, Menlo, monospace; letter-spacing: .14em; color: var(--cyan); }
 .dv-title h1 { margin: 6px 0 8px; font: 800 52px/1 Georgia, serif; letter-spacing: .04em; color: #fff; text-shadow: 0 0 30px rgba(94,234,212,.35); }
@@ -45,3 +45,43 @@ body.dv-diving .dv-photo-bg { display: none; }
 @keyframes dv-card { 0% { opacity: 0; } 10% { opacity: 1; } 85% { opacity: 1; } 100% { opacity: 0; } }
 .dv-end-photo { width: 100%; border-radius: 10px; margin-bottom: 10px; aspect-ratio: 16/9; object-fit: cover; }
 .dv-end-photo[hidden] { display: none; }
+
+/* Keep status colors and text; avoid ancillary flashes/fades for reduced motion. */
+@media (prefers-reduced-motion: reduce) {
+  #dv-deco.violate, #dv-rate.fast, .dv-card, .dv-hurt.on { animation: none; }
+}
+
+/* Keep gauges, voice and touch controls out of each other's way in portrait.
+   The 3D canvas remains the original swim/look surface. */
+.dv-touch button { touch-action: none; }
+.dv-touch button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+@media (pointer: coarse) {
+  #dv-hud:not([hidden]) {
+    position: fixed; inset: max(8px, env(safe-area-inset-top)) max(8px, env(safe-area-inset-right)) auto max(8px, env(safe-area-inset-left));
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 4px; z-index: 20; pointer-events: none;
+  }
+  .dv-computer { position: static; grid-column: 1 / -1; grid-row: 2; width: auto; padding: 6px 10px; }
+  .dv-big { font-size: 26px; }
+  .dv-tag { position: static; min-width: 0; padding: 4px 6px; font-size: 10px; overflow-wrap: anywhere; }
+  #dv-gps { grid-column: 1 / -1; grid-row: 1; }
+  #dv-loot { grid-column: 1; grid-row: 3; }
+  #dv-guide { grid-column: 2; grid-row: 3; }
+  body.dv-diving #ez-nav { box-sizing: border-box; top: calc(max(8px, env(safe-area-inset-top)) + 162px); width: calc(100vw - 16px); max-width: 520px; }
+  .dv-touch {
+    left: max(8px, env(safe-area-inset-left)); right: max(8px, env(safe-area-inset-right)); bottom: max(8px, env(safe-area-inset-bottom));
+    justify-content: center; gap: 6px; pointer-events: auto;
+  }
+  .dv-touch button { width: clamp(44px, 15vw, 58px); height: 52px; flex: 0 0 auto; }
+  .dv-toast { bottom: calc(max(8px, env(safe-area-inset-bottom)) + 63px); box-sizing: border-box; width: max-content; max-width: calc(100vw - 20px); pointer-events: none; }
+  .dv-card { bottom: calc(max(8px, env(safe-area-inset-bottom)) + 102px); pointer-events: none; }
+  .dv-caption { bottom: calc(max(8px, env(safe-area-inset-bottom)) + 118px); pointer-events: none; }
+}
+@media (pointer: coarse) and (orientation: landscape) {
+  #dv-hud:not([hidden]) { grid-template-columns: minmax(160px, 1fr) minmax(200px, 1fr); }
+  .dv-computer { grid-column: 2; grid-row: 1 / span 2; justify-self: end; width: 220px; }
+  #dv-gps { grid-column: 1; grid-row: 1; }
+  #dv-loot { grid-column: 1; grid-row: 2; }
+  #dv-guide { grid-column: 1; grid-row: 3; }
+  body.dv-diving #ez-nav { top: 110px; max-width: min(380px, 50vw); }
+}

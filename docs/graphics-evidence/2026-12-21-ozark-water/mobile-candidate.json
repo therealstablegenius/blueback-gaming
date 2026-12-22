@@ -1,0 +1,521 @@
+[
+  {
+    "tag": "after-mobile",
+    "readyMs": 2882,
+    "startMs": 3397,
+    "start": {
+      "pos": [
+        37,
+        0.2,
+        241
+      ],
+      "phase": "dive",
+      "light": false,
+      "gas": 9967.277666666669,
+      "treasure": 0,
+      "ciphers": 0,
+      "canvas": [
+        390,
+        844
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "docWidth": 390,
+      "buttons": [
+        {
+          "k": "Space",
+          "rect": [
+            38,
+            784,
+            58,
+            52
+          ],
+          "hit": true
+        },
+        {
+          "k": "KeyC",
+          "rect": [
+            102,
+            784,
+            58,
+            52
+          ],
+          "hit": true
+        },
+        {
+          "k": "KeyF",
+          "rect": [
+            166,
+            784,
+            58,
+            52
+          ],
+          "hit": true
+        },
+        {
+          "k": "KeyE",
+          "rect": [
+            230,
+            784,
+            58,
+            52
+          ],
+          "hit": true
+        },
+        {
+          "k": "ShiftLeft",
+          "rect": [
+            294,
+            784,
+            58,
+            52
+          ],
+          "hit": true
+        }
+      ],
+      "render": {
+        "frame": 19,
+        "calls": 641,
+        "triangles": 285808,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 560,
+        "textures": 83
+      },
+      "composer": false,
+      "under": 0,
+      "waveTime": 0,
+      "caustic": 1,
+      "waterLow": true,
+      "beamAngle": 1.5707963267948966,
+      "rayPos": [
+        40,
+        0,
+        250
+      ],
+      "rayVisible": false,
+      "beamVisible": false,
+      "reduced": true,
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    "moved": {
+      "pos": [
+        37,
+        -2.217627367181975,
+        241
+      ],
+      "phase": "dive",
+      "light": true,
+      "gas": 9949.958248294313,
+      "treasure": 0,
+      "ciphers": 0,
+      "canvas": [
+        390,
+        844
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "docWidth": 390,
+      "buttons": [
+        {
+          "k": "Space",
+          "rect": [
+            38,
+            784,
+            58,
+            52
+          ],
+          "hit": true
+        },
+        {
+          "k": "KeyC",
+          "rect": [
+            102,
+            784,
+            58,
+            52
+          ],
+          "hit": true
+        },
+        {
+          "k": "KeyF",
+          "rect": [
+            166,
+            784,
+            58,
+            52
+          ],
+          "hit": true
+        },
+        {
+          "k": "KeyE",
+          "rect": [
+            230,
+            784,
+            58,
+            52
+          ],
+          "hit": true
+        },
+        {
+          "k": "ShiftLeft",
+          "rect": [
+            294,
+            784,
+            58,
+            52
+          ],
+          "hit": true
+        }
+      ],
+      "render": {
+        "frame": 135,
+        "calls": 660,
+        "triangles": 285636,
+        "points": 1600,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 564,
+        "textures": 83
+      },
+      "composer": false,
+      "under": 1,
+      "waveTime": 0,
+      "caustic": 1,
+      "waterLow": true,
+      "beamAngle": 1.5707963267948966,
+      "rayPos": [
+        40,
+        0,
+        250
+      ],
+      "rayVisible": true,
+      "beamVisible": true,
+      "reduced": true,
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    "samples": {
+      "surface": {
+        "pos": [
+          37,
+          0.2,
+          241
+        ],
+        "phase": "audit",
+        "light": false,
+        "gas": 9946.71480626042,
+        "treasure": 0,
+        "ciphers": 0,
+        "canvas": [
+          390,
+          844
+        ],
+        "viewport": [
+          390,
+          844
+        ],
+        "docWidth": 390,
+        "buttons": [
+          {
+            "k": "Space",
+            "rect": [
+              38,
+              784,
+              58,
+              52
+            ],
+            "hit": false
+          },
+          {
+            "k": "KeyC",
+            "rect": [
+              102,
+              784,
+              58,
+              52
+            ],
+            "hit": false
+          },
+          {
+            "k": "KeyF",
+            "rect": [
+              166,
+              784,
+              58,
+              52
+            ],
+            "hit": false
+          },
+          {
+            "k": "KeyE",
+            "rect": [
+              230,
+              784,
+              58,
+              52
+            ],
+            "hit": false
+          },
+          {
+            "k": "ShiftLeft",
+            "rect": [
+              294,
+              784,
+              58,
+              52
+            ],
+            "hit": false
+          }
+        ],
+        "render": {
+          "frame": 154,
+          "calls": 643,
+          "triangles": 285820,
+          "points": 0,
+          "lines": 0
+        },
+        "memory": {
+          "geometries": 564,
+          "textures": 83
+        },
+        "composer": false,
+        "under": 0,
+        "waveTime": 0,
+        "caustic": 1,
+        "waterLow": true,
+        "beamAngle": 1.5707963267948966,
+        "rayPos": [
+          40,
+          0,
+          250
+        ],
+        "rayVisible": false,
+        "beamVisible": false,
+        "reduced": true,
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "frameMs": {
+          "p50": 33.30000000000291,
+          "p95": 866.6000000000058,
+          "max": 1583.300000000003,
+          "n": 35
+        }
+      },
+      "shallows": {
+        "pos": [
+          36,
+          -5,
+          242
+        ],
+        "phase": "audit",
+        "light": false,
+        "gas": 9946.71480626042,
+        "treasure": 0,
+        "ciphers": 0,
+        "canvas": [
+          390,
+          844
+        ],
+        "viewport": [
+          390,
+          844
+        ],
+        "docWidth": 390,
+        "buttons": [
+          {
+            "k": "Space",
+            "rect": [
+              38,
+              784,
+              58,
+              52
+            ],
+            "hit": false
+          },
+          {
+            "k": "KeyC",
+            "rect": [
+              102,
+              784,
+              58,
+              52
+            ],
+            "hit": false
+          },
+          {
+            "k": "KeyF",
+            "rect": [
+              166,
+              784,
+              58,
+              52
+            ],
+            "hit": false
+          },
+          {
+            "k": "KeyE",
+            "rect": [
+              230,
+              784,
+              58,
+              52
+            ],
+            "hit": false
+          },
+          {
+            "k": "ShiftLeft",
+            "rect": [
+              294,
+              784,
+              58,
+              52
+            ],
+            "hit": false
+          }
+        ],
+        "render": {
+          "frame": 191,
+          "calls": 648,
+          "triangles": 284772,
+          "points": 1600,
+          "lines": 0
+        },
+        "memory": {
+          "geometries": 576,
+          "textures": 85
+        },
+        "composer": false,
+        "under": 1,
+        "waveTime": 0,
+        "caustic": 1,
+        "waterLow": true,
+        "beamAngle": 1.5707963267948966,
+        "rayPos": [
+          40,
+          0,
+          250
+        ],
+        "rayVisible": true,
+        "beamVisible": false,
+        "reduced": true,
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "frameMs": {
+          "p50": 33.39999999999418,
+          "p95": 1399.9000000000233,
+          "max": 2249.9000000000233,
+          "n": 35
+        }
+      },
+      "snell": {
+        "pos": [
+          36,
+          -3,
+          240
+        ],
+        "phase": "audit",
+        "light": false,
+        "gas": 9946.71480626042,
+        "treasure": 0,
+        "ciphers": 0,
+        "canvas": [
+          390,
+          844
+        ],
+        "viewport": [
+          390,
+          844
+        ],
+        "docWidth": 390,
+        "buttons": [
+          {
+            "k": "Space",
+            "rect": [
+              38,
+              784,
+              58,
+              52
+            ],
+            "hit": false
+          },
+          {
+            "k": "KeyC",
+            "rect": [
+              102,
+              784,
+              58,
+              52
+            ],
+            "hit": false
+          },
+          {
+            "k": "KeyF",
+            "rect": [
+              166,
+              784,
+              58,
+              52
+            ],
+            "hit": false
+          },
+          {
+            "k": "KeyE",
+            "rect": [
+              230,
+              784,
+              58,
+              52
+            ],
+            "hit": false
+          },
+          {
+            "k": "ShiftLeft",
+            "rect": [
+              294,
+              784,
+              58,
+              52
+            ],
+            "hit": false
+          }
+        ],
+        "render": {
+          "frame": 228,
+          "calls": 23,
+          "triangles": 222024,
+          "points": 0,
+          "lines": 0
+        },
+        "memory": {
+          "geometries": 576,
+          "textures": 85
+        },
+        "composer": false,
+        "under": 1,
+        "waveTime": 0,
+        "caustic": 1,
+        "waterLow": true,
+        "beamAngle": 1.5707963267948966,
+        "rayPos": [
+          40,
+          0,
+          250
+        ],
+        "rayVisible": true,
+        "beamVisible": false,
+        "reduced": true,
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "frameMs": null
+      }
+    },
+    "errors": [],
+    "shader": [],
+    "missing": [],
+    "interactionErrors": []
+  }
+]

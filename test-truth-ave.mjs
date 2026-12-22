@@ -782,6 +782,28 @@ test('Ozark Deep: decompression model, the cave, the town, wildlife, wiring and 
  for (const f of ['photo-dive-surface.js', 'photo-dive-town.js', 'photo-dive-cave.js', 'photo-dive-chamber.js']) { assert.ok(build.includes(`'${f}'`), f); assert.match(fs.readFileSync('axiom0-casino/floor/' + f, 'utf8').slice(0, 400), /export default 'data:image\/webp;base64,/); }
 });
 
+test('Ozark Deep optics retain depth fade, low detail and reduced-motion path', async () => {
+ const fs = await import('node:fs');
+ const src = fs.readFileSync('axiom0-casino/floor/ozark-dive.js', 'utf8');
+ const css = fs.readFileSync('axiom0-casino/floor/ozark-dive.css', 'utf8');
+ // Browser shader compilation and input are exercised by deploy/test-ozark-water-visual.mjs.
+ assert.match(src, /fresnel\(cosI,1\.0,1\.333\)/);
+ assert.match(src, /fresnel\(cosI,1\.333,1\.0\)/);
+ assert.match(src, /if\(sinT2 >= 1\.0\) return 1\.0;/);
+ assert.match(src, /refract\(-v,facing,1\.333\)/);
+ assert.match(src, /exp\(-vec3\(0\.24,0\.105,0\.14\)\*distanceToSurface\)/);
+ assert.match(src, /#ifndef BB_WATER_LOW/);
+ assert.match(src, /replace\('#include <opaque_fragment>'/);
+ assert.match(src, /bbFade = exp\(-bbDepth/);
+ assert.match(src, /causticU\.uSurf\.value = caveIn \? 0 : 1/);
+ assert.match(src, /surfU\.uTime\.value = motionPreference\.matches \? 0 : st\.t/);
+ assert.match(src, /beam\.rotation\.x = Math\.PI \/ 2/);
+ assert.match(src, /exp\(-distanceToSurface\/21\.0\)/);
+ assert.match(src, /opacity\*taper\*facing/);
+ assert.match(fs.readFileSync('axiom0-casino/floor/ozark-dive.html', 'utf8'), /role="group" aria-label="Dive controls"/);
+ assert.match(css, /@media \(prefers-reduced-motion: reduce\)[\s\S]*animation: none/);
+});
+
 test('Truth Ave is Kansas City only: St. Louis, Columbia and Jefferson City are the Ledger games', async () => {
  const fs = await import('node:fs');
  const C = fs.readFileSync('axiom0-casino/floor/truth-ave-city.js', 'utf8');

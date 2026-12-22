@@ -40,8 +40,24 @@ Object.assign(sun.shadow.camera, { left: -80, right: 80, top: 80, bottom: -80, n
 const lamp = new THREE.SpotLight(0xf4f8ff, 0, 50, 0.42, 0.7, 1.15);
 const fill = new THREE.PointLight(0xbfd8ff, 0, 14, 1.4); camera.add(fill); // light scattered back off the silt around you lamp.castShadow = true; lamp.shadow.mapSize.set(1024, 1024); lamp.shadow.camera.near = 0.3;
 camera.add(lamp); lamp.position.set(0.25, -0.2, 0); lamp.target.position.set(0, 0, -10); camera.add(lamp.target); scene.add(camera);
-const beam = new THREE.Mesh(new THREE.ConeGeometry(4.2, 22, 24, 1, true), new THREE.MeshBasicMaterial({ color: 0xbfd8ff, transparent: true, opacity: 0.045, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, fog: false }));
-beam.rotation.x = -Math.PI / 2; beam.position.set(0.25, -0.2, -11.2); beam.visible = false; camera.add(beam);
+// A subtle, tapered scatter proxy, not a full volume: fade both ends and the
+// grazing silhouette so that the cone never reads as a solid object.
+const beamU = { opacity: { value: 0.025 }, tint: { value: new THREE.Color(0xbfd8ff) } };
+const beam = new THREE.Mesh(new THREE.ConeGeometry(4.2, 22, 24, 1, true), new THREE.ShaderMaterial({
+  uniforms: beamU, transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, fog: false,
+  vertexShader: `varying float vAlong; varying vec3 vView; varying vec3 vNormal;
+    void main(){ vec4 p=modelViewMatrix*vec4(position,1.0); vAlong=position.y/22.0+0.5;
+      vView=-p.xyz; vNormal=normalMatrix*normal; gl_Position=projectionMatrix*p; }`,
+  fragmentShader: `uniform float opacity; uniform vec3 tint; varying float vAlong; varying vec3 vView; varying vec3 vNormal;
+    void main(){ float taper=smoothstep(0.0,0.42,vAlong)*(1.0-smoothstep(0.88,1.0,vAlong));
+      float facing=smoothstep(0.0,0.24,abs(dot(normalize(vView),normalize(vNormal))));
+      gl_FragColor=vec4(tint,opacity*taper*facing);
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
+    }`
+}));
+// ConeGeometry's tip points +Y; rotate its tip toward the lamp, not away.
+beam.rotation.x = Math.PI / 2; beam.position.set(0.25, -0.2, -11.2); beam.visible = false; camera.add(beam);
 
 /* ---------------- textures ---------------- */
 function canvasTex(w, h, draw, srgb = true, rep = [1, 1]) {
@@ -55,14 +71,29 @@ const plankTex = canvasTex(256, 256, (x, w, h) => { x.fillStyle = '#5a4a36'; x.f
 const glyphTex = canvasTex(256, 256, (x, w, h) => { x.fillStyle = '#000'; x.fillRect(0, 0, w, h); x.strokeStyle = '#ffd56a'; x.lineWidth = 10; x.beginPath(); x.arc(128, 128, 96, 0, 7); x.stroke(); x.font = 'bold 120px Georgia'; x.fillStyle = '#ffe9a8'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('⟁', 128, 136); });
 
 /* ---------------- the lake: bottom, caustics, surface, bluff, sky ---------------- */
+// Original bounded, projected caustic approximation. Inject into linear light
+// before tone mapping and fog; receiver depth (not camera depth) controls the fade.
 const causticChunk = `
-  float bbC(vec2 p, float t){ float c = 0.0; for(int i=0;i<3;i++){ p += vec2(sin(p.y*1.7+t*0.9), cos(p.x*1.3-t*0.8)); c += 0.33/(0.12+abs(sin(p.x+t)*cos(p.y-t*0.7))); } return c; }`;
+  float bbRidge(float phase) {
+    float width = max(0.12, 1.45 * fwidth(phase));
+    return 1.0 - smoothstep(0.04, width + 0.12, abs(sin(phase)));
+  }
+  float bbCaustic(vec2 p, float t) {
+    p += 0.30 * vec2(sin(p.y*1.3 + t*0.55), cos(p.x*1.1 - t*0.48));
+    float a = bbRidge(p.x*1.4 + p.y*0.6 + sin(p.y*0.91-t*0.41));
+    float b = bbRidge(p.y*1.6 - p.x*0.5 + cos(p.x*1.16+t*0.34));
+    return clamp(0.42*(a+b) + 0.34*a*b, 0.0, 1.0);
+  }`;
 function caustics(mat) {
   mat.onBeforeCompile = (sh) => {
     sh.uniforms.uTime = causticU.uTime; sh.uniforms.uSurf = causticU.uSurf;
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vW;').replace('#include <worldpos_vertex>', '#include <worldpos_vertex>\nvW = (modelMatrix * vec4(transformed,1.0)).xyz;');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vW; uniform float uTime; uniform float uSurf;' + causticChunk)
-      .replace('#include <dithering_fragment>', '#include <dithering_fragment>\n float cd = clamp(1.0 + vW.y/55.0, 0.0, 1.0) * uSurf; gl_FragColor.rgb += vec3(0.55,0.75,0.7) * pow(bbC(vW.xz*0.22, uTime*0.6)*0.18, 4.0) * cd * 0.14;');
+      .replace('#include <opaque_fragment>', `float bbDepth = max(0.0, -vW.y);
+        float bbFade = exp(-bbDepth * 0.13) * (1.0 - smoothstep(24.0, 38.0, bbDepth)) * step(vW.y, 0.0) * uSurf;
+        float bbLight = bbCaustic(vW.xz*0.85, uTime) * bbFade;
+        outgoingLight += diffuseColor.rgb * vec3(0.78,1.0,0.88) * bbLight * 1.35;
+        #include <opaque_fragment>`);
   };
   return mat;
 }
@@ -86,27 +117,91 @@ const at = (m, x, y, z) => { m.position.set(x, y, z); return m; };
   for (let i = 0; i < 70; i++) { const x = rnd(-300, 300), z = rnd(-380, 290); q.setFromEuler(e.set(0, rnd(0, 6), rnd(-0.1, 0.1))); m4.compose(new THREE.Vector3(x, bottomY(x, z) + 0.3, z), q, new THREE.Vector3(1, 1, 1)); logs.setMatrixAt(i, m4); }
   scene.add(logs);
 }
-// the water surface: seen from above (sky reflection, sun glitter) and from below (Snell's window)
-const surfU = { uTime: { value: 0 }, uUnder: { value: 0 }, uSun: { value: new THREE.Vector3(0.25, 0.9, 0.35).normalize() } };
+// Shared analytic sky radiance, no cube camera/SSR or scene-color sampling.
+// Optical model approximates water Fresnel, Snell's window, and RGB Beer-Lambert
+// attenuation. It is not a volume simulation or actual shoreline reflection.
+const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+const waterLow = params.get('quality') === 'low' || matchMedia('(pointer: coarse)').matches;
+const surfU = { uTime: { value: 0 }, uUnder: { value: 0 }, uSun: { value: new THREE.Vector3(80, 300, 140).normalize() } };
+const lakeSky = `
+  vec3 lakeSky(vec3 d, vec3 sunDir) {
+    float h = clamp(d.y, 0.0, 1.0);
+    vec3 horizon = vec3(0.56,0.72,0.80), zenith = vec3(0.075,0.265,0.58);
+    vec3 sky = mix(horizon, zenith, pow(h,0.42));
+    float s = max(dot(d,sunDir),0.0);
+    return sky + vec3(1.0,0.71,0.40)*(0.12*pow(s,10.0) + 1.9*pow(s,420.0));
+  }`;
 const surface = new THREE.Mesh(new THREE.PlaneGeometry(2400, 2400, 1, 1).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({
-  uniforms: surfU, transparent: true, side: THREE.DoubleSide, depthWrite: false,
+  uniforms: surfU, defines: waterLow ? { BB_WATER_LOW: 1 } : {}, transparent: true, side: THREE.DoubleSide, depthWrite: false,
   vertexShader: 'varying vec3 vW; void main(){ vec4 w = modelMatrix*vec4(position,1.0); vW = w.xyz; gl_Position = projectionMatrix*viewMatrix*w; }',
   fragmentShader: `varying vec3 vW; uniform float uTime; uniform float uUnder; uniform vec3 uSun;
-    vec3 nrm(vec2 p){ float t=uTime; vec2 g = vec2(0.0);
-      g += vec2(cos(p.x*0.21+t*0.9), sin(p.y*0.17+t*0.7))*0.35; g += vec2(cos(p.x*0.63-p.y*0.4+t*1.7), sin(p.y*0.71+p.x*0.3+t*1.4))*0.18;
-      g += vec2(sin(p.x*1.9+p.y*1.3+t*2.7), cos(p.y*2.1-p.x*0.9+t*2.3))*0.07; return normalize(vec3(-g.x, 6.0, -g.y)); }
-    void main(){ vec3 n = nrm(vW.xz); vec3 v = normalize(cameraPosition - vW);
-      if (uUnder < 0.5) { float fr = pow(1.0 - max(dot(n, v), 0.0), 4.0); vec3 sky = mix(vec3(0.55,0.72,0.86), vec3(0.83,0.9,0.97), fr);
-        vec3 deep = vec3(0.04,0.16,0.14); vec3 col = mix(deep, sky, 0.18 + 0.75*fr);
-        vec3 h = normalize(uSun + v); col += vec3(1.0,0.95,0.85) * pow(max(dot(n,h),0.0), 380.0) * 3.0;
-        float d = length(cameraPosition.xz - vW.xz); gl_FragColor = vec4(col, mix(0.94, 1.0, clamp(d/40.0,0.0,1.0))); }
-      else { float up = clamp(dot(-v, vec3(0.0,1.0,0.0)), 0.0, 1.0); float win = smoothstep(0.62, 0.72, up);
-        vec3 col = mix(vec3(0.05,0.18,0.16), vec3(0.7,0.85,0.85), win) + vec3(0.6,0.7,0.6)*pow(max(dot(n, vec3(0.0,1.0,0.0)),0.0),40.0)*win*0.2;
-        float fd = exp(-max(0.0, -cameraPosition.y) / 14.0); gl_FragColor = vec4(col * fd + vec3(0.03,0.09,0.08) * (1.0 - fd), 0.95 * fd); } }`,
+    ${lakeSky}
+    // Directional analytic surface slopes; pixel footprint attenuates unresolved waves.
+    vec2 wave(vec2 p, vec2 direction, float frequency, float slope, float speed) {
+      float phase = dot(p, direction)*frequency + uTime*speed;
+      float visibleWave = 1.0 - smoothstep(0.75,2.9,fwidth(phase));
+      return direction * (cos(phase)*slope*visibleWave);
+    }
+    vec3 nrm(vec2 p) {
+      vec2 g = wave(p,vec2(0.88,0.475),1.5,0.10,1.30)
+             + wave(p,vec2(-0.51,0.86),2.75,0.075,1.95)
+             + wave(p,vec2(0.17,0.985),5.6,0.051,3.1);
+      #ifndef BB_WATER_LOW
+        g += wave(p,vec2(0.95,-0.31),9.3,0.036,4.5)
+           + wave(p,vec2(-0.71,-0.71),15.1,0.025,5.8);
+      #endif
+      return normalize(vec3(-g.x,1.0,-g.y));
+    }
+    float fresnel(float cosI, float etaI, float etaT) {
+      float sinT2 = (etaI/etaT)*(etaI/etaT)*max(0.0,1.0-cosI*cosI);
+      if(sinT2 >= 1.0) return 1.0;
+      float cosT = sqrt(max(0.0,1.0-sinT2));
+      float rs = (etaI*cosI-etaT*cosT)/max(0.0001,etaI*cosI+etaT*cosT);
+      float rp = (etaT*cosI-etaI*cosT)/max(0.0001,etaT*cosI+etaI*cosT);
+      return clamp(0.5*(rs*rs+rp*rp),0.0,1.0);
+    }
+    void main(){
+      vec3 n = nrm(vW.xz), v = normalize(cameraPosition-vW);
+      vec3 water = vec3(0.012,0.055,0.045);
+      float distanceToSurface = length(cameraPosition-vW);
+      vec3 col;
+      if(uUnder < 0.5) {
+        float cosI = clamp(dot(n,v),0.0,1.0);
+        float f = fresnel(cosI,1.0,1.333);
+        vec3 reflection = reflect(-v,n);
+        vec3 sky = lakeSky(reflection,uSun);
+        // Broaden unresolved highlights with distance; only analytic sky is reflected.
+        vec3 h = normalize(uSun+v);
+        float gloss = mix(140.0,34.0,clamp(distanceToSurface/150.0,0.0,1.0));
+        float sparkle = pow(max(dot(n,h),0.0),gloss)*0.72;
+        col = mix(water,sky,f) + vec3(1.0,0.86,0.65)*sparkle*f;
+        // A tiny shallow-water transmission contribution, never ghost distant geometry.
+        gl_FragColor = vec4(col,mix(0.90,1.0,smoothstep(1.0,25.0,distanceToSurface)));
+      } else {
+        vec3 facing = -n;
+        float cosI = clamp(dot(facing,v),0.0,1.0);
+        float f = fresnel(cosI,1.333,1.0);
+        vec3 through = refract(-v,facing,1.333);
+        vec3 transmitted = vec3(0.0);
+        if(f < 0.9999) transmitted = lakeSky(through,uSun);
+        // Outside Snell's window, total internal reflection of the modeled water
+        // color. No claim of actual scene reflection.
+        vec3 scatter = vec3(0.009,0.040,0.033);
+        vec3 transmittance = exp(-vec3(0.24,0.105,0.14)*distanceToSurface);
+        col = mix(transmitted,water,f)*transmittance + scatter*(1.0-transmittance);
+        // Ambient water radiance itself fades away at the deepest levels.
+        col *= exp(-max(0.0,-cameraPosition.y-8.0)/24.0);
+        // At long optical path lengths the distant surface loses contrast into
+        // lake haze rather than forming a dark, hard-edged ceiling.
+        gl_FragColor = vec4(col, exp(-distanceToSurface/21.0));
+      }
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
+    }`,
 }));
 surface.renderOrder = 2; scene.add(surface);
 // god rays from the surface
-const rays = new THREE.Group(); scene.add(rays);
+const rays = new THREE.Group(); rays.position.set(BOAT.x, 0, BOAT.z); scene.add(rays);
 for (let i = 0; i < 14; i++) { const r = new THREE.Mesh(new THREE.CylinderGeometry(rnd(0.6, 2), rnd(2, 5), 60, 10, 1, true), new THREE.MeshBasicMaterial({ color: 0xcfe8d8, transparent: true, opacity: 0.035, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, fog: false })); r.position.set(rnd(-30, 30), -30, rnd(-30, 30)); r.rotation.set(rnd(-0.18, 0.18), 0, rnd(-0.18, 0.18)); rays.add(r); }
 // the bluff: limestone face at the north end; the cave mesh covers a window in it
 const bluffMat = new THREE.MeshStandardMaterial({ color: 0x9a9282, roughness: 0.95 }); pbr(bluffMat, 'limestone', [24, 6], { metalness: 0, tint: 0xa8a090 });
@@ -124,8 +219,14 @@ for (let i = 0; i < 70; i++) { const a = i / 70 * Math.PI * 2, r = 560 + rnd(0, 
   const shoreBank = new THREE.Mesh(new THREE.PlaneGeometry(900, 60).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0x6a5e44, roughness: 1 })); shoreBank.position.set(0, 1.2, 330); scene.add(shoreBank);
 }
 const skyDome = new THREE.Mesh(new THREE.SphereGeometry(2600, 24, 12), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false, fog: false,
+  uniforms: { uSun: surfU.uSun },
   vertexShader: 'varying vec3 vP; void main(){ vP = position; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
-  fragmentShader: 'varying vec3 vP; void main(){ float h = normalize(vP).y; vec3 c = mix(vec3(0.78,0.86,0.92), vec3(0.32,0.56,0.84), clamp(h*1.6,0.0,1.0)); gl_FragColor = vec4(c,1.0); }' }));
+  fragmentShader: `varying vec3 vP; uniform vec3 uSun; ${lakeSky}
+    void main(){
+      gl_FragColor=vec4(lakeSky(normalize(vP),uSun),1.0);
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
+    }` }));
 scene.add(skyDome);
 // the dive boat, its ladder, the descent line down to the town and the deco line with its hang bottles
 const boat = new THREE.Group(); {
@@ -454,11 +555,11 @@ function loop(now) {
   if (st.phase === 'dive') {
     swim(dt); caveEvents(dt); hud(dt);
     if (diver.bent && st.phase === 'dive') end('bent'); else if (diver.gasL <= 0 && pos.y < -1.5) end('gas');
-  } else if (st.phase === 'title') { st.yaw += dt * 0.05; pos.set(BOAT.x - 20 + Math.sin(st.t * 0.1) * 6, -6, BOAT.z - 30); st.pitch = -0.15; }
+  } else if (st.phase === 'title') { if (!motionPreference.matches) st.yaw += dt * 0.05; pos.set(BOAT.x - 20 + Math.sin((motionPreference.matches ? 0 : st.t) * 0.1) * 6, -6, BOAT.z - 30); st.pitch = -0.15; }
   // camera
   narcFx = diver.narcosis();
-  camera.position.copy(pos); if (shake > 0) { shake = Math.max(0, shake - dt); camera.position.x += rnd(-0.08, 0.08) * shake; camera.position.y += rnd(-0.08, 0.08) * shake; }
-  camera.rotation.set(st.pitch + Math.sin(st.t * 0.9) * 0.01 * narcFx, st.yaw, Math.sin(st.t * 0.6) * 0.04 * narcFx, 'YXZ');
+  camera.position.copy(pos); if (shake > 0) { shake = Math.max(0, shake - dt); const sx = rnd(-0.08, 0.08) * shake, sy = rnd(-0.08, 0.08) * shake; if (!motionPreference.matches) { camera.position.x += sx; camera.position.y += sy; } }
+  camera.rotation.set(st.pitch + (motionPreference.matches ? 0 : Math.sin(st.t * 0.9) * 0.01 * narcFx), st.yaw, motionPreference.matches ? 0 : Math.sin(st.t * 0.6) * 0.04 * narcFx, 'YXZ');
   // light and water colour by depth: green near the top, black down deep, nothing in the cave but your lamp
   const depth = Math.max(0, -camera.position.y), under = camera.position.y < 0, caveIn = inCave([camera.position.x, camera.position.y, camera.position.z]);
   const sunK = caveIn ? 0 : Math.exp(-depth / 22);
@@ -467,10 +568,10 @@ function loop(now) {
     hemi.intensity = 0.15 + 0.8 * sunK; sun.intensity = 2.6 * sunK; renderer.toneMappingExposure = 1.05 + (1 - sunK) * 0.35;
     if (audio.lp) audio.lp.frequency.value = 900;
   } else { scene.fog.color.set(0xb8cfe0); scene.background = SKY; scene.fog.density = 0.0012; hemi.intensity = 0.9; sun.intensity = 2.6; renderer.toneMappingExposure = 1.0; if (audio.lp) audio.lp.frequency.value = 9000; }
-  surfU.uUnder.value = under ? 1 : 0; surfU.uTime.value = st.t; causticU.uTime.value = st.t; causticU.uSurf.value = sunK;
-  lamp.intensity = st.light ? (under ? 55 : 0) : 0; fill.intensity = st.light && under ? (caveIn ? 5 : 2.5) : 0; beam.visible = st.light && under; beam.material.opacity = caveIn ? 0.018 : 0.03;
+  surfU.uUnder.value = under ? 1 : 0; surfU.uTime.value = motionPreference.matches ? 0 : st.t; causticU.uTime.value = surfU.uTime.value; causticU.uSurf.value = caveIn ? 0 : 1;
+  lamp.intensity = st.light ? (under ? 55 : 0) : 0; fill.intensity = st.light && under ? (caveIn ? 5 : 2.5) : 0; beam.visible = st.light && under; beamU.opacity.value = caveIn ? 0.016 : 0.024;
   sun.position.set(camera.position.x + 80, 300, camera.position.z + 140); sun.target.position.set(camera.position.x, camera.position.y - 20, camera.position.z);
-  rays.position.set(camera.position.x, 0, camera.position.z); rays.visible = under && depth < 40 && !caveIn; for (const r of rays.children) r.material.opacity = 0.018 * Math.exp(-depth / 18);
+  rays.visible = under && depth < 40 && !caveIn && Math.hypot(camera.position.x - BOAT.x, camera.position.z - BOAT.z) < 65; for (const r of rays.children) r.material.opacity = 0.018 * Math.exp(-depth / 18);
   skyDome.position.copy(camera.position); skyDome.visible = !under;
   // particles follow you
   for (let i = 0; i < SNOW; i++) { const k = i * 3; snowPos[k + 1] -= dt * 0.02; for (let a = 0; a < 3; a++) { const c = camera.position.getComponent(a); if (snowPos[k + a] < c - 15) snowPos[k + a] += 30; if (snowPos[k + a] > c + 15) snowPos[k + a] -= 30; } }
