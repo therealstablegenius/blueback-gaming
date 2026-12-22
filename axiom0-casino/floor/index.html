@@ -282,11 +282,14 @@
       </span>
     </div>
     <h2 class="dom-title">Dominoes</h2>
-    <p class="dom-rules">Standard double-six · 7 tiles each · match either open end · draw if stuck · lowest pips wins a blocked board. Play credits pride only — not playing for cash. Your opponent is Ezmerelda, the house AI — no fake people at this table.</p>
+    <div class="dom-modes" role="group" aria-label="Dominoes game"><button type="button" class="ghost on" id="domModeClassic" aria-pressed="true">Classic block</button><button type="button" class="ghost" id="domModeFives" aria-pressed="false">All Fives · 4-way spinner</button></div>
+    <p class="dom-rules" id="domRules">Standard double-six · 7 tiles each · match either open end · draw if stuck · lowest pips wins a blocked board. Play credits pride only — not playing for cash. Your opponent is Ezmerelda, the house AI — no fake people at this table.</p>
     <p class="ezmerelda dom-ez-line"><span class="ez-name">Ezmerelda</span> <span id="domEz"></span></p>
     <p class="dom-status" id="domStatus" aria-live="polite"></p>
+    <p class="dom-score" id="domScore" hidden></p>
     <p class="dom-ends" id="domEnds"></p>
     <div class="pause-host"><div class="dom-board" id="domBoard" aria-label="Domino board"></div><div class="pause-veil" id="domVeil" hidden><b>PAUSED</b><p>Ezmerelda is holding the table. Nothing moves until you resume.</p><button type="button" class="spin small" id="domResume">Resume</button></div></div>
+    <div class="dom-armpick" id="domArmPick" hidden></div>
     <div class="dom-endpick" id="domEndPick" hidden>
       <button type="button" id="domLeft">Play left end</button>
       <button type="button" id="domRight">Play right end</button>
@@ -539,6 +542,7 @@
 <script src="dealer-portrait.js"></script>
 <script src="ez-checkin.js"></script>
 <script type="module" src="bb-notify.js"></script>
+<script src="dominoes-allfives.js"></script>
 <script src="dominoes.js"></script>
 <script src="rooms.js"></script>
 <script src="opening.js"></script>

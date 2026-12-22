@@ -1256,3 +1256,22 @@ body[data-room="tv"][data-view="room"] .tv-guide {
   .hallway-shortcuts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
   .hallway-shortcuts .room-tab { min-width: 0; padding: 6px 4px; }
 }
+
+/* Dominoes · All Fives (4-way spinner) */
+.dom-modes { display: flex; gap: 8px; justify-content: center; margin: 4px 0 8px; flex-wrap: wrap; }
+.dom-modes button.on { border-color: #ffd166; color: #ffd166; }
+.dom-score { text-align: center; font-weight: 800; color: #ffd166; margin: 2px 0; }
+.dom-score[hidden], .dom-armpick[hidden] { display: none; }
+.dom-armpick { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 10px; }
+.dom-armpick button { min-height: 52px; padding: 8px 18px; font-weight: 800; }
+.dom-board.fives { display: block; overflow: auto; max-height: 420px; text-align: center; }
+.dom-grid { position: relative; margin: 0 auto; }
+.dom-ftile { position: absolute; display: flex; align-items: stretch; box-sizing: border-box; background: linear-gradient(180deg, #fffdf4, #efe6cf); border: 2px solid #8a7a52; border-radius: 6px; box-shadow: 0 2px 5px rgba(0,0,0,.4); }
+.dom-ftile.vert { flex-direction: column; }
+.dom-ftile.double { outline: 2px solid #ffd166; }
+.dom-fhalf { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); padding: 1px; }
+.dom-fhalf i { display: block; width: 100%; height: 100%; }
+.dom-fhalf i.on::after { content: ''; display: block; width: 55%; aspect-ratio: 1; margin: 22% auto; border-radius: 50%; background: #191c28; }
+.dom-fdiv { flex: 0 0 2px; background: #8a7a52; }
+.dom-gridwrap { margin: 0 auto; position: relative; overflow: hidden; }
+.dom-grid { transform-origin: top left; }
