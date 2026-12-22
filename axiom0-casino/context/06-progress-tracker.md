@@ -543,3 +543,8 @@ Passed 59 root tests, 22 mock adapter checks, 51 nested tests, 106 release tests
   - Meets by itself every game morning at 10:00, or via Convene now. The chair opens, the clerk reads the item, 4–5 members debate from district focus and temper, then the real roll-call vote.
   - Passed items wait on the Mayor's desk (Sign / Veto, then an override vote).
 - The courtroom visual test now opens in `?manual` mode.
+
+## 2026-12-22 — Ales Circle
+- `/ales-circle` (`/ales`): Howard's cosmic-horror script as a playable game, eight chapters, five vehicles, two endings. Rules and words: ales-core.js (test-ales.mjs). Models: ales-models.js. Full playthrough: deploy/test-ales-visual.mjs.
+- story-kit.js holds what story games share: sky, weather, ground, trees, water, tune, engine, talk and choices, cameras, saves, frame loop.
+- The draft's line crediting real authors was left out. The verse and Carcosa are from Chambers, 1895, and are credited on the end screen.
