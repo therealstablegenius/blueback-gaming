@@ -505,3 +505,24 @@ Passed 59 root tests, 22 mock adapter checks, 51 nested tests, 106 release tests
   - Truth Ave: every shop and food spot can be entered with E at the door; the run pauses while you're inside.
   - These are shared layouts, not surveyed interiors.
 - Not yet: the dock-fishing kit, and inside views for buildings in the other games.
+
+## 2026-12-22 — Fishing dock and the opt-in camera
+- Fishing (bb-fishing.js), from the Monolith dock-fishing kit. Kansas City 3D's Fish button opens the dock.
+  - Three poles; charge, cast, bite, hook and fight with a tension meter; the line snaps under sustained over-tension.
+  - Landed fish are kept virtually or let go. The catch log stays in this browser.
+  - Phone: one big button plus arrows.
+- Camera (bb-camera.js), the browser-only part of the camera-perception kit. Kansas City 3D's Camera button opens it.
+  - Off by default; video only; CAMERA ON lamp with Stop. Stops when the tab is hidden.
+  - Measures brightness, colour tone and frame change on the device. You choose to share those words with the open resident, who answers with a scripted line saying it's only light and colour.
+  - A memory is kept only if the box is ticked. "Forget camera memories" removes them.
+  - No frames leave the device.
+- Not folded in: the kit's "send one frame to local Ollama" option. The floor CSP's connect-src allows https only, so http://localhost:11434 is blocked on bluebackgaming.com. Changing that is Howard's decision.
+
+## 2026-12-22 — NPC Vision link and the sample reactions panel
+- Kansas City 3D's NPC Vision switch connects to Howard's npc_vision.py on his own computer (ws://localhost:8765).
+  - Off by default, with an NPC VISION ON lamp. It never reconnects by itself.
+  - Characters in the script's cast are played by the nearest residents. They show its lines as plain text and turn their heads to npc_look.
+  - A late join syncs states without replaying old lines.
+  - Run: `python npc_vision.py --ws --allow-origin https://bluebackgaming.com`.
+- The Kansas City 3D page policy (KC3D in src/site-assets.ts) is ESTATES plus ws://localhost:8765 and ws://127.0.0.1:8765. Howard approved this on 2026-12-22. No other page changed.
+- /npc-reactions: the script's reaction panel as a recorded sample visit, served under the floor CSP (no inline scripts). The exporter's hidden inline-edit script is removed. For a live view: `python npc_vision.py --panel` locally.

@@ -4,6 +4,7 @@ export const SITE_REDIRECTS: Record<string,string> = {
   '/truth-ave':'/casino-floor/truth-ave.html','/truth-ave/':'/casino-floor/truth-ave.html','/casino-floor/truth-ave':'/casino-floor/truth-ave.html',
   '/truth-ave/terms':'/casino-floor/truth-ave-terms.html','/truth-ave-terms':'/casino-floor/truth-ave-terms.html',
   '/truth-ave/privacy':'/casino-floor/truth-ave-privacy.html','/truth-ave-privacy':'/casino-floor/truth-ave-privacy.html','/privacy/truth-ave':'/casino-floor/truth-ave-privacy.html',
+  '/npc-reactions':'/casino-floor/npc-reactions.html','/npc-reactions/':'/casino-floor/npc-reactions.html',
   '/kc-3d':'/casino-floor/kc-3d.html','/kc-3d/':'/casino-floor/kc-3d.html','/kansas-city':'/casino-floor/kc-3d.html','/kc-map':'/casino-floor/kc-3d.html',
   '/truthave':'/casino-floor/truthave.html','/truthave/':'/casino-floor/truthave.html','/play/truth-ave':'/casino-floor/truth-ave.html',
   '/killa-city':'/casino-floor/killa-city.html','/killa-city/':'/casino-floor/killa-city.html','/casino-floor/killa-city':'/casino-floor/killa-city.html',
@@ -34,8 +35,12 @@ const CABINET = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsa
 const SF_WORKER = "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; base-uri 'none'";
 // Blueback Estates: the floor policy plus USGS National Map aerial imagery (public domain) under the jet.
 const ESTATES = FLOOR.replace("img-src 'self' data: blob:", "img-src 'self' data: blob: https://basemap.nationalmap.gov https://s3.amazonaws.com");
+// Kansas City 3D may also talk to npc_vision.py on the player's own computer (Howard approved 2026-12-22). Nothing else.
+const KC3D = ESTATES.replace("connect-src 'self' https: blob:", "connect-src 'self' https: blob: ws://localhost:8765 ws://127.0.0.1:8765");
 export function sitePagePolicy(path: string): string | undefined {
-  if(path==='/casino-floor/kc-3d.html'||path==='/casino-floor/estates.html'||path==='/casino-floor/paramotor.html')return ESTATES;
+  if(path==='/casino-floor/kc-3d.html')return KC3D;
+  if(path==='/casino-floor/npc-reactions.html')return FLOOR;
+  if(path==='/casino-floor/estates.html'||path==='/casino-floor/paramotor.html')return ESTATES;
   if(path==='/casino-floor/manual.html'||path==='/casino-floor/causeway.html'||path==='/casino-floor/howard-mall.html'||path==='/casino-floor/drag.html'||path==='/casino-floor/fleet.html')return FLOOR;
   if(path==='/casino-floor/ozark-dive.html')return FLOOR;
   if(path==='/casino-floor/sunken-town.html')return FLOOR;

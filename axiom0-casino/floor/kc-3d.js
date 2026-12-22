@@ -13,6 +13,9 @@ import { SoulsView } from './kc-souls-view.js';
 import { Drive, GARAGE } from './kc-drive.js';
 import { ShopsView, assignShops } from './kc-shops.js';
 import { openInside, Inside } from './bb-interior.js';
+import { openDock, Dock } from './bb-fishing.js';
+import { cameraPanel, reply as camReply } from './bb-camera.js';
+import { npcVision } from './bb-npc-vision.js';
 import { ROUTINES } from './kc-home.js';
 import { soul, whereNow } from './kc-souls.js';
 import { buildCraft, DuctedCraft } from './aero-vehicles.js';
@@ -140,11 +143,23 @@ $('dash-btn').addEventListener('click', () => dash.toggle());
 $('garage').addEventListener('click', () => { drive.choose(drive.pick + 1); $('garage').textContent = GARAGE[drive.pick].name; if (cam.mode !== 'drive') setMode('drive'); });
 $('souls-btn').addEventListener('click', () => { souls.toggle(); if (souls.open) dash.toggle(false); });
 $('dash-btn').addEventListener('click', () => { if (dash.open) souls.toggle(false); });
+const cam2 = cameraPanel({ target: () => (souls.sel !== null ? { id: souls.sel, name: soul(souls.sel).name } : null),
+  share: (id, words, keep) => { if (keep) souls.world.remember(id, 'camera', 'Saw through the visitor\u2019s camera: ' + words + '.'); if (souls.sel === id) { souls.chat.push({ from: 'them', text: camReply(soul(id).name, words), scripted: true }); souls.render(); } },
+  forget: () => souls.world.forgetCamera() });
+$('cam-btn').addEventListener('click', () => cam2.open());
+const FEEL = { greeting: 'waves', engaged: 'listens', curious: 'leans in', wary: 'steps back', startled: 'jumps', farewell: 'waves goodbye', bored: 'sighs', idle: 'settles' };
+const vision = npcVision({ say, nearest: () => souls.near.map((e) => e.s.id), look: (id, turn) => { (souls.gaze ||= new Map()).set(id, turn ? -turn[0] * 0.6 : 0); }, act: (id, r) => {
+  if (r.sync) return; // a page joining late just learns where everyone stands
+  const name = soul(id).name; if (!souls.open) souls.sel = id; // the gold halo shows who is reacting
+  if (r.line) { say(`${name} ${FEEL[r.state]}: \u201c${r.line}\u201d (NPC Vision)`); if (souls.sel === id && souls.open) { souls.chat.push({ from: 'them', text: r.line + ' (NPC Vision)', scripted: true }); souls.render(); } }
+} });
+$('npcv-btn').addEventListener('click', () => { const on = vision.toggle(); $('npcv-btn').setAttribute('aria-pressed', on); if (!on) souls.gaze?.clear(); });
+$('fish-btn').addEventListener('click', () => openDock({ title: 'Kansas City', say, onExit: (s) => say(`Back from the dock. ${s.caught} caught so far, best ${s.best.toFixed(2)} kg.`) }));
 $('in-btn').addEventListener('click', () => (cam.mode === 'orbit' ? say('Walk or drive up to a building first, or tap a building and press Go inside.') : enterNear()));
 $('photo').addEventListener('click', () => { photos = !photos; $('photo').setAttribute('aria-pressed', photos); scene.traverse((o) => { if (o.userData.ground) shade(o); }); });
 $('card-x').addEventListener('click', () => { $('card').hidden = true; });
 $('credit').textContent = KC_CREDIT + ' · Hills and photos: USGS. Roofs, porches, colors and street widths are ours.';
-addEventListener('keydown', (e) => { if (Inside.active || /^(INPUT|TEXTAREA)$/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return; if (e.code === 'KeyE' && cam.mode !== 'orbit') { enterNear(); return; } keys.add(e.code); if (e.code === 'KeyF') setMode(cam.mode === 'fly' ? 'orbit' : 'fly'); if (e.code === 'KeyT') setTime(time + 1); const n = /^Digit([1-9])$/.exec(e.code); if (n) { const d = DISTRICTS[n[1] - 1]; go(d.lat, d.lon, d.name); } if (e.code === 'Space' && e.target.tagName !== 'BUTTON') e.preventDefault(); });
+addEventListener('keydown', (e) => { if (Inside.active || Dock.active || /^(INPUT|TEXTAREA)$/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return; if (e.code === 'KeyE' && cam.mode !== 'orbit') { enterNear(); return; } keys.add(e.code); if (e.code === 'KeyF') setMode(cam.mode === 'fly' ? 'orbit' : 'fly'); if (e.code === 'KeyT') setTime(time + 1); const n = /^Digit([1-9])$/.exec(e.code); if (n) { const d = DISTRICTS[n[1] - 1]; go(d.lat, d.lon, d.name); } if (e.code === 'Space' && e.target.tagName !== 'BUTTON') e.preventDefault(); });
 addEventListener('keyup', (e) => keys.delete(e.code)); addEventListener('blur', () => keys.clear());
 for (const b of document.querySelectorAll('[data-k]')) { b.addEventListener('pointerdown', (e) => { e.preventDefault(); keys.add(b.dataset.k); }); for (const n of ['pointerup', 'pointercancel', 'pointerleave']) b.addEventListener(n, () => keys.delete(b.dataset.k)); }
 const V = $('view'), fingers = new Map(); let moved = 0;
@@ -217,7 +232,7 @@ function drawRadar(x, z, yaw) {
 }
 let last = performance.now(), hud = 0;
 function frame(now) {
-  if (Inside.active) { last = now; keys.clear(); requestAnimationFrame(frame); return; } // inside a building: the city waits
+  if (Inside.active || Dock.active) { last = now; keys.clear(); requestAnimationFrame(frame); return; } // inside a building: the city waits
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
   const f = (keys.has('KeyW') || keys.has('ArrowUp') ? 1 : 0) - (keys.has('KeyS') || keys.has('ArrowDown') ? 1 : 0), s = (keys.has('KeyD') || keys.has('ArrowRight') ? 1 : 0) - (keys.has('KeyA') || keys.has('ArrowLeft') ? 1 : 0), fast = keys.has('ShiftLeft') || keys.has('ShiftRight'), sn = Math.sin(cam.yaw), cs = Math.cos(cam.yaw);
   if (cam.mode === 'orbit') {
@@ -262,7 +277,7 @@ function frame(now) {
   if (!window.KC3D.hold) renderer.render(scene, camera);
   requestAnimationFrame(frame);
 }
-window.KC3D = { shops, enter, enterNear, Inside, dash, traffic, souls, drive, people, craft, ship, city, cam, camera, go, setMode, setTime, scene, renderer, ground, pick, hold: false };
+window.KC3D = { vision, cam2, openDock, Dock, shops, enter, enterNear, Inside, dash, traffic, souls, drive, people, craft, ship, city, cam, camera, go, setMode, setTime, scene, renderer, ground, pick, hold: false };
 const m = /^(-?\d+\.\d+),(-?\d+\.\d+)$/.exec(params.get('at') || '');
 if (m && onGrid(tileAt(+m[1], +m[2]).c, tileAt(+m[1], +m[2]).r)) go(+m[1], +m[2], 'Your spot'); else go(DISTRICTS[0].lat, DISTRICTS[0].lon, DISTRICTS[0].name);
 requestAnimationFrame(frame);

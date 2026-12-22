@@ -58,7 +58,7 @@ export class SoulsView {
     let n = 0; this.where = []; this.halo.visible = false;
     for (const e of this.near) {
       const q = this.spot(e.p, e.s, e.now), g = this.ground(q.x, q.z); if (g === null) continue;
-      Q.setFromAxisAngle(Y, Math.atan2(me.x - q.x, me.z - q.z)); M.compose(V.set(q.x, g, q.z), Q, S.setScalar(e.s.look.height)); this.bodies.setMatrixAt(n, M); this.heads.setMatrixAt(n, M);
+      Q.setFromAxisAngle(Y, Math.atan2(me.x - q.x, me.z - q.z) + (this.gaze?.get(e.s.id) || 0)); // NPC Vision can turn a head M.compose(V.set(q.x, g, q.z), Q, S.setScalar(e.s.look.height)); this.bodies.setMatrixAt(n, M); this.heads.setMatrixAt(n, M);
       if (this.paint?.[n] !== e.s.id) { this.bodies.setColorAt(n, c.setHex(TOP[e.s.look.top])); this.heads.setColorAt(n, c.setHex(SKIN[e.s.look.skin])); (this.paint ||= [])[n] = e.s.id; this.bodies.instanceColor.needsUpdate = this.heads.instanceColor.needsUpdate = true; }
       if (e.s.id === this.sel) { this.halo.visible = true; this.halo.position.set(q.x, g + 1.95 * e.s.look.height + 0.18 + Math.sin(this.t * 3) * 0.05, q.z); }
       this.where[n++] = e.s.id;
