@@ -596,7 +596,6 @@ const LDN = makeCity({
     { name: 'STRAND · FLEET ST · CANNON ST', lat1: 51.5112, lon1: -0.1268, lat2: 51.5112, lon2: -0.0790, width: 18 },
     { name: 'WESTMINSTER BRIDGE RD', lat1: 51.5009, lon1: -0.1290, lat2: 51.5009, lon2: -0.1120, width: 20 },
     { name: 'WHITEHALL · PARLIAMENT ST', lat1: 51.5080, lon1: -0.1266, lat2: 51.5000, lon2: -0.1266, width: 20 },
-    { name: 'WATERLOO BRIDGE · LANCASTER PL', lat1: 51.5128, lon1: -0.1178, lat2: 51.5040, lon2: -0.1178, width: 18 },
     { name: 'SOUTHWARK ST · THE CUT', lat1: 51.5048, lon1: -0.1150, lat2: 51.5048, lon2: -0.0890, width: 16 },
     { name: 'LONDON BRIDGE · KING WILLIAM ST', lat1: 51.5125, lon1: -0.0877, lat2: 51.5030, lon2: -0.0877, width: 18 },
     { name: 'GREAT TOWER ST · TOWER HILL', lat1: 51.5098, lon1: -0.0877, lat2: 51.5098, lon2: -0.0725, width: 16 },

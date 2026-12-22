@@ -1897,10 +1897,11 @@ function drawMinimap(pose) {
     if (Math.max(r.x1,r.x2) < px-420 || Math.min(r.x1,r.x2) > px+420 ||
         Math.max(r.z1,r.z2) < pz-420 || Math.min(r.z1,r.z2) > pz+420) continue;
     const [ax, az] = toMap(r.x1, r.z1), [bx, bz] = toMap(r.x2, r.z2);
-    c.strokeStyle = r.arterial ? 'rgba(245,185,66,.55)' : 'rgba(148,163,184,.28)'; c.lineWidth = r.arterial ? Math.max(2, r.width * scale) : 1.2;
+    c.strokeStyle = r.sourceBridge ? '#b1cddd' : r.arterial ? 'rgba(245,185,66,.55)' : 'rgba(148,163,184,.28)'; c.lineWidth = r.sourceBridge || r.arterial ? Math.max(2, r.width * scale) : 1.2;
     c.beginPath(); c.moveTo(ax, az); c.lineTo(bx, bz); c.stroke();
   }
   for (const d of atlas.bridgeDecks || []) {
+    if (d.source) continue; // drawn with the road's actual line above
     const [x, z] = toMap(d.minX, d.minZ);
     c.fillStyle = '#b1cddd';
     c.fillRect(x,z,(d.maxX-d.minX)*scale,(d.maxZ-d.minZ)*scale);

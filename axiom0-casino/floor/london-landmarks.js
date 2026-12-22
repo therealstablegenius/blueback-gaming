@@ -6,7 +6,7 @@
  */
 import { SilhouetteDialogueCore, STANCE_STATES } from './truth-ave-silhouette.js';
 import * as THREE from './three.module.js';
-import { deckBounds, clearDecks } from './london-crossings.js';
+import { deckBounds, clearDecks, sourceLondonCrossings, sourceDeckBoxes } from './london-crossings.js';
 import { labelSprite } from './truth-ave-atlas.js';
 import { worldPBR, kitOn, QUALITY_LOW } from './kc-kit.js';
 import { shop } from './stl-landmarks.js';
@@ -100,7 +100,35 @@ export function buildLondon(atlas, set) {
   const water = new THREE.MeshStandardMaterial({ color: 0x3d4a48, roughness: 0.12, metalness: 0.2, envMapIntensity: 1.2 });
   const bridgePts = BRIDGES.map((b) => ({ ...b, p: M(b.lat, b.lon) }));
   const deckLength = RIVER_W + 60;
-  atlas.bridgeDecks = bridgePts.map(b => deckBounds(b, deckLength));
+  const sourceNames = new Set(['WATERLOO BRIDGE','SOUTHWARK BRIDGE']);
+  const legacyBridges = bridgePts.filter(b => !sourceNames.has(b.name));
+  atlas.bridgeDecks = legacyBridges.map(b => deckBounds(b, deckLength));
+  const sourceDeckMat = new THREE.MeshStandardMaterial({color:0x3a3d42,roughness:0.8});
+  const sourceRails = new Map(bridgePts.filter(b=>sourceNames.has(b.name)).map(b=>[b.name,new THREE.MeshStandardMaterial({color:b.color,roughness:.5,metalness:.3})]));
+  // Roadways on the mapped structures are flattened to game level, not surveyed elevations.
+  for (const [,name,width,points] of sourceLondonCrossings) {
+    for (let i=1;i<points.length;i++) {
+      const a=M(points[i-1][1],points[i-1][0]), b=M(points[i][1],points[i][0]);
+      const len=Math.hypot(b.x-a.x,b.z-a.z);
+      if (len<1) continue;
+      // The schematic water band also overlaps a short real ground approach at
+      // Queen Street Place. Preserve its narrow source footprint, not a wider bank cut.
+      const deck=box(width,width>9?.4:.03,len+1,sourceDeckMat,(a.x+b.x)/2,width>9?.12:.055,(a.z+b.z)/2);
+      deck.rotation.y=Math.atan2(b.x-a.x,b.z-a.z);
+      deck.receiveShadow=true;deck.castShadow=false;
+      if (width>9 && sourceRails.has(name)) {
+        // Waterloo's mapped road ways are directed carriageways. Rail only
+        // their outer (left) edges; Southwark's single centreline has both sides.
+        const yaw=deck.rotation.y, sides=name==='WATERLOO BRIDGE'?[1]:[-1,1];
+        for(const side of sides) {
+          const off=side*width/2;
+          const rail=box(.4,1.1,len,sourceRails.get(name),deck.position.x+Math.cos(yaw)*off,.85,deck.position.z-Math.sin(yaw)*off);
+          rail.rotation.y=yaw;
+        }
+      }
+      atlas.bridgeDecks.push(...sourceDeckBoxes(a,b,width,name));
+    }
+  }
   // Reserve the complete deck and both landings before either building generator runs.
   for (const d of atlas.bridgeDecks) atlas.keepClear.push({
     minX:d.minX-4, maxX:d.maxX+4, minZ:d.minZ-4, maxZ:d.maxZ+4
@@ -114,7 +142,7 @@ export function buildLondon(atlas, set) {
     const steps = Math.ceil(len / 40);
     for (let k = 0; k < steps; k++) {
       const t = (k + 0.5) / steps, cx = a.x + dx * t, cz = a.z + dz * t;
-      if (bridgePts.some((bp) => Math.hypot(bp.p.x - cx, bp.p.z - cz) < 30)) continue;
+      if (legacyBridges.some((bp) => Math.hypot(bp.p.x - cx, bp.p.z - cz) < 30)) continue;
       const hw = Math.abs(dx) > Math.abs(dz) ? 22 : RIVER_W / 2 - 8, hd = Math.abs(dx) > Math.abs(dz) ? RIVER_W / 2 - 8 : 22;
       const wall = { minX: cx - hw, maxX: cx + hw, minZ: cz - hd, maxZ: cz + hd, maxY: 6, tag: 'RIVER_THAMES' };
       for (const piece of clearDecks(wall, atlas.bridgeDecks)) atlas.addCollider(piece);
@@ -123,12 +151,19 @@ export function buildLondon(atlas, set) {
   sign('RIVER THAMES', '#9fe8ff', M(51.5094, -0.1010).x, 6, M(51.5094, -0.1010).z, 64, 1.6);
 
   // --- Bridges: road decks at street level so you can drive or run across.
-  for (const b of bridgePts) {
+  for (const b of legacyBridges) {
     const len = deckLength, w = b.foot ? 6 : 22, deck = b.along === 'x' ? box(len, 0.4, w, new THREE.MeshStandardMaterial({ color: 0x3a3d42, roughness: 0.8 }), b.p.x, 0.12, b.p.z) : box(w, 0.4, len, new THREE.MeshStandardMaterial({ color: 0x3a3d42, roughness: 0.8 }), b.p.x, 0.12, b.p.z);
     deck.receiveShadow = true; deck.castShadow = false;
     const rail = new THREE.MeshStandardMaterial({ color: b.color, roughness: 0.5, metalness: 0.3 });
     for (const s of [-1, 1]) b.along === 'x' ? box(len, 1.1, 0.4, rail, b.p.x, 0.85, b.p.z + s * w / 2) : box(0.4, 1.1, len, rail, b.p.x + s * w / 2, 0.85, b.p.z);
     if (!b.tower) sign(b.name, '#f5b942', b.p.x, 9, b.p.z, 44, 1.0);
+  }
+
+  for (const b of bridgePts.filter(b=>sourceNames.has(b.name))) {
+    const point=sourceLondonCrossings.filter(r=>r[1]===b.name && r[2]>9).flatMap(r=>r[3]).reduce((best,p)=> {
+      const q=M(p[1],p[0]); return !best || Math.hypot(q.x-b.p.x,q.z-b.p.z)<Math.hypot(best.x-b.p.x,best.z-b.p.z)?q:best;
+    },null);
+    if (point) sign(b.name,'#f5b942',point.x,9,point.z,44,1);
   }
 
   // --- London Bridge: granite piers with lamp standards and a plaque, so it reads as a landmark, not a plain deck.

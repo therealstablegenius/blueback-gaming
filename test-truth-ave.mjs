@@ -20,7 +20,7 @@ await floor('bullet-trivia-bank.js');
 const C = await floor('truth-ave-core.js');
 await floor('gnc-apn-guidance.js'); await floor('bb-music.js'); // the city profiles import the overseas mix
 const CITYMOD = await floor('truth-ave-city.js');
-await floor('local-city-streets.js');
+await floor('local-city-streets.js'); await floor('london-crossings.js');
 await floor('truth-ave-humans.js'); await floor('truth-ave-arsenal.js'); await floor('truth-ave-musclecar.js'); await floor('truth-ave-carphysics.js'); // modules other floor modules import
 
 test('Q64.64 fixed point round-trips positive and negative metres', () => {
@@ -1814,4 +1814,35 @@ test('offline supplemental TIGER streets in all three Missouri profiles share ge
    assert.equal(atlas.roadSegments.at(-1).streetName,'Unmapped test road');
   } finally { globalThis.fetch=saved; }
  }
+});
+
+test('mapped Waterloo and Southwark crossings use local source ways without a broad river opening', async () => {
+ const {sourceLondonCrossings,sourceDeckBoxes,clearDecks}=await floor('london-crossings.js');
+ const {KCMOStreetAtlasEngine}=await floor('truth-ave-atlas.js');
+ const a=new KCMOStreetAtlasEngine({add(){}},{low:true});
+ a.geo=C.makeGeodesic(CITYMOD.CITIES.ldn.anchor);
+ a.addStreetSegment=(streetName,x1,z1,x2,z2,width,arterial)=>a.roadSegments.push({streetName,x1,z1,x2,z2,width,arterial});
+ a._buildLondonStreets();
+ assert.equal(CITYMOD.CITIES.ldn.arterials.some(r=>r.name.includes('WATERLOO BRIDGE')),false);
+ assert.equal(new Set(sourceLondonCrossings.map(r=>r[0])).size,sourceLondonCrossings.length);
+ const names=new Set(sourceLondonCrossings.map(r=>r[1]));
+ assert.deepEqual([...names].sort(),['LANCASTER PLACE','QUEEN STREET PLACE','SOUTHWARK BRIDGE','SOUTHWARK BRIDGE ROAD','WATERLOO BRIDGE']);
+ for(const [,name,width,points] of sourceLondonCrossings) {
+  for(let i=1;i<points.length;i++) {
+   const p=a.latLonToMeters(points[i-1][1],points[i-1][0]),q=a.latLonToMeters(points[i][1],points[i][0]);
+   if(Math.hypot(q.x-p.x,q.z-p.z)<1) continue;
+   const x=(p.x+q.x)/2,z=(p.z+q.z)/2,loc=a.getPlayerLocationTelemetry(x,z);
+   assert.equal(loc.street,name);
+   assert.ok(a._onRoad(x-.5,x+.5,z-.5,z+.5));
+   const cuts=sourceDeckBoxes(p,q,width,name);
+   assert.ok(cuts.some(r=>x>=r.minX&&x<=r.maxX&&z>=r.minZ&&z<=r.maxZ));
+  }
+ }
+ const wall={minX:-90,maxX:90,minZ:-90,maxZ:90,maxY:6,tag:'RIVER_THAMES'};
+ const cuts=sourceDeckBoxes({x:-50,z:-50},{x:50,z:50},12,'WATERLOO BRIDGE');
+ const remainder=clearDecks(wall,cuts);
+ const blocked=(x,z)=>remainder.some(w=>x>w.minX&&x<w.maxX&&z>w.minZ&&z<w.maxZ);
+ for(let x=-45;x<=45;x+=2) assert.equal(blocked(x,x),false);
+ assert.ok(blocked(-40,40)&&blocked(40,-40),'non-crossing river stays solid');
+ assert.ok(remainder.every(r=>r.tag==='RIVER_THAMES'&&r.maxY===6));
 });
