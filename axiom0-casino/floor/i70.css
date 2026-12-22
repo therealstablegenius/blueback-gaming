@@ -60,3 +60,15 @@ body.touch .i70-dash { bottom: auto; top: 120px; transform: scale(.8); transform
 /* Photorealistic art layer (specs/10) — decoration only, hidden until loaded */
 .photo-hero { width: 100%; height: auto; max-height: 34vh; object-fit: cover; display: block; border-radius: 14px; margin: 0 0 14px; box-shadow: 0 10px 32px rgba(0,0,0,.45); }
 .photo-hero[hidden] { display: none; }
+
+/* Ezmerelda and her music player stay clear of the trip read-out, the messages and the speedometer.
+   Phones keep their own message strip and drawer (phone-hud.js). */
+body:not(.ph-on) .i70-toast { top: 146px; }
+body:not(.ph-on) #ez-nav { left: 14px; top: 216px; transform: none; box-sizing: border-box; width: min(420px, calc(100vw - 28px)); }
+body:not(.ph-on):not(.touch) .i70-dash { bottom: 42px; } /* above the time and weather line */
+body:not(.ph-on) .bb-jukebox { left: 14px; bottom: 150px; }
+body.touch:not(.ph-on) .i70-dash { top: 146px; }
+body.touch:not(.ph-on) .i70-toast { top: 232px; }
+body.touch:not(.ph-on) #ez-nav { top: 322px; }
+body.touch:not(.ph-on) .bb-jukebox { bottom: 230px; } /* clear of the steering buttons */
+@media (max-width: 960px) { body:not(.ph-on) .i70-top { left: auto; right: 112px; transform: none; text-align: right; } }
