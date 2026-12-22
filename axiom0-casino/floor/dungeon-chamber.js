@@ -74,7 +74,7 @@ addEventListener('keydown', (e) => {
   if (e.code === 'KeyF') { st.wolf = !st.wolf; ambientLight.color.setHex(st.wolf ? 0x7f1d1d : 0x3b3532); ambientLight.intensity = st.wolf ? 1.8 : 1.0; ledger.material.emissiveIntensity = st.wolf ? 2.5 : 0.9; }
   if (e.code === 'KeyE' && player.position.distanceTo(maiden.position) < 3.4) {
     if (!st.open) { st.open = true; ledgerLight.intensity = 3.5; }
-    else if (!st.claimed) { st.claimed = true; ledger.visible = false; ledgerLight.intensity = 0; badge.textContent = 'LEDGER CLAIMED! EXIT GATE OPEN'; badge.className = 'done'; }
+    else if (!st.claimed) { st.claimed = true; ledger.visible = false; ledgerLight.intensity = 0; badge.textContent = 'LEDGER CLAIMED! EXIT GATE OPEN — WALK THROUGH IT'; badge.className = 'done'; }
   }
 });
 addEventListener('keyup', (e) => { keys[e.code] = false; });
@@ -86,6 +86,7 @@ function step(dt) {
   if (mv.lengthSq() > 0) { mv.normalize(); player.position.addScaledVector(mv, sp * dt); player.rotation.y = Math.atan2(mv.x, mv.z); }
   player.position.x = THREE.MathUtils.clamp(player.position.x, -7.8, 7.8);
   player.position.z = THREE.MathUtils.clamp(player.position.z, st.claimed ? -23 : -18.8, 10.8);
+  if (st.claimed && player.position.z < -22.5 && !st.leaving) { st.leaving = true; badge.textContent = 'LEAVING THE DUNGEON…'; setTimeout(() => { location.href = '/underground'; }, 700); }
   const near = player.position.distanceTo(maiden.position) < 3.4 && !st.claimed;
   promptEl.style.display = near ? 'block' : 'none';
   if (near) promptEl.textContent = !st.open ? 'Press [E] to creak open the iron cabinet' : 'Press [E] to claim the Oracle Ledger';

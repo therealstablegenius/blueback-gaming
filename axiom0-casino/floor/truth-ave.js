@@ -1985,6 +1985,7 @@ function tuneResolution(frameMs) {
 let prospectJob = null;
 const kcSky = createKCSky(THREE, { scene, camera, selfTick: true, mode: 'weather' }); // real Kansas City time and weather (kc-sky.js): Truth Ave keeps its own real sun; this adds the falling rain/snow and the strip
 window.__kcSky = kcSky;
+window.__ta = { get atlas() { return atlas; }, get core() { return core; }, get waypoints() { return waypoints; } };
 function animate() {
   requestAnimationFrame(animate);
   const raw = clock.getDelta(), dt = Math.min(raw, 0.05), t = clock.elapsedTime;
