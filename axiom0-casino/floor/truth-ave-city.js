@@ -202,6 +202,16 @@ const STL = {
       { kind: 'custard', name: 'CONCRETE CORNER', sub: 'FROZEN CUSTARD · UPSIDE-DOWN SHAKES', eat: 'a frozen custard concrete', heal: 30, lat: 38.6216, lon: -90.2020 },
       { kind: 'bbq', name: 'SOULARD SMOKE', sub: 'PORK STEAKS · ST. LOUIS-CUT RIBS', eat: 'a pork steak', heal: 45, lat: 38.6290, lon: -90.1950 },
       { kind: 'cake', name: 'GOOEY BUTTER BAKERY', sub: 'GOOEY BUTTER CAKE · T-RAVS', eat: 'toasted ravioli (T-ravs)', heal: 30, lat: 38.6330, lon: -90.2060 },
+      { kind: 'wok', name: 'JADE DRAGON', sub: 'ST. PAUL SANDWICH · CRAB RANGOON', eat: 'crab rangoon and a St. Paul sandwich', heal: 40, lat: 38.6380, lon: -90.2040 },
+      { kind: 'wok', name: 'LUCKY HOUSE', sub: 'EGG FOO YOUNG · CHOP SUEY · CARRY OUT', eat: 'egg foo young with brown gravy', heal: 35, lat: 38.6442, lon: -90.2005 },
+      { kind: 'donut', name: 'GLAZED & CONFUSED', sub: 'JELLY INJECTIONS · FILLED TO ORDER', eat: 'a jelly injection (a jelly donut, filled while you wait)', heal: 25, lat: 38.6305, lon: -90.21435 },
+    ],
+    // Not food: walk up and Howard, the only employee, has a word. Same Howard at every counter in the state.
+    shops: [
+      { kind: 'gas', name: "HOWARD'S GAS & GO", sub: 'UNLEADED · DIESEL · COLD DRINKS', howard: 'Pump 2 sticks. I pump it for you. I also run the register. And the car wash.', lat: 38.6345, lon: -90.2150 },
+      { kind: 'corner', name: 'CORNER STOP', sub: 'SNACKS · LOTTO · OPEN LATE', howard: "Chips are on aisle one. There is only aisle one. I'm the manager of aisle one.", lat: 38.6395, lon: -90.2080 },
+      { kind: 'liquorlaw', name: 'BOTTOMS UP LIQUOR', sub: 'BEER · WINE · SPIRITS', upstairs: 'SPLIT DECISION · DIVORCE LAW · 2ND FL', howard: 'Downstairs I sell the bottle. Upstairs I file the papers. Same guy, same stairs, free consultation.', lat: 38.6365, lon: -90.1985 },
+      { kind: 'clinic', name: 'NEW YOU GLP-1 CLINIC', sub: 'WEEKLY SHOTS · NEXT TO THE DONUTS', howard: 'I run the clinic and the donut shop next door. Business is good on both sides of the wall.', lat: 38.6305, lon: -90.2160 },
     ],
     river: { bankLon: -90.1820, widthM: 620, eads: { lat: 38.6311 }, boat: { lat: 38.6262 } },
     landing: { lat: 38.6311, lon: -90.1856 },
@@ -333,6 +343,11 @@ const COMO = makeCity({
       { kind: 'bbq', name: 'BACK-ROOM BURGERS', sub: 'POOL TABLES · CASH ONLY', eat: 'a back-room burger', heal: 40, lat: 38.9525, lon: -92.3300 },
       { kind: 'cake', name: 'HOLE TRUTH DONUTS', sub: 'DOUGHNUTS · LATE NIGHT', eat: 'a fresh doughnut', heal: 25, lat: 38.9535, lon: -92.3240 },
     ],
+    shops: [
+      { kind: 'gas', name: "HOWARD'S GAS & GO", sub: 'UNLEADED · DIESEL · COLD DRINKS', howard: 'Same Howard as St. Louis. I drive fast between stations.', lat: 38.9560, lon: -92.3310 },
+      { kind: 'corner', name: 'CAMPUS CORNER STOP', sub: 'RAMEN · ENERGY DRINKS · OPEN LATE', howard: 'Finals week, I sell coffee by the gallon. I also ring it up. Only one of me.', lat: 38.9490, lon: -92.3220 },
+      { kind: 'liquor', name: 'TIGER SPIRITS', sub: 'BEER · WINE · ID REQUIRED', howard: 'I card everybody. Even me.', lat: 38.9545, lon: -92.3200 },
+    ],
   },
 });
 
@@ -429,6 +444,11 @@ const JC = makeCity({
       { kind: 'custard', name: 'CENTRAL CREAMERY', sub: 'ICE CREAM · MALTS · SINCE THE OLD DAYS', eat: 'a malt', heal: 30, lat: 38.5745, lon: -92.1690 },
       { kind: 'bbq', name: 'THE WALLS TAPHOUSE', sub: 'SMOKED CATFISH · RIB TIPS', eat: 'a plate of rib tips', heal: 40, lat: 38.5762, lon: -92.1600 },
       { kind: 'pizza', name: 'STATEHOUSE SLICE', sub: 'BY THE SLICE · LATE SESSION', eat: 'a statehouse slice', heal: 35, lat: 38.5762, lon: -92.1690 },
+    ],
+    shops: [
+      { kind: 'gas', name: "HOWARD'S GAS & GO", sub: 'UNLEADED · DIESEL · COLD DRINKS', howard: 'Capitol traffic all session. I pump, I ring, I squeegee.', lat: 38.5735, lon: -92.1650 },
+      { kind: 'corner', name: 'CAPITOL CORNER STOP', sub: 'SNACKS · LOTTO · PAPERS', howard: 'Every lawmaker buys gum here. I sell all of it myself.', lat: 38.5770, lon: -92.1720 },
+      { kind: 'liquorlaw', name: 'LAST CALL LIQUOR', sub: 'BEER · WINE · SPIRITS', upstairs: 'UNCONTESTED · DIVORCE LAW · 2ND FL', howard: 'Liquor on the ground floor, lawyer up top. I do both shifts.', lat: 38.5750, lon: -92.1580 },
     ],
   },
 });

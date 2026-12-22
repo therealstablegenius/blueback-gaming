@@ -7,6 +7,7 @@
  */
 import * as THREE from './three.module.js';
 import { tileSW } from './kc-grid.js';
+import { CitizenWorld, isFocal, focalIds, homeValue, clock, km } from './kc-mind.js';
 import { POP, soul, story, ties, settle, households, whereNow, line, describe, find, blockOf, TILES, MemoryBook, ORACLE } from './kc-souls.js';
 
 const KEY = 'kc-souls-v1', SKIN = [0x3b2417, 0x4d2f1f, 0x64402a, 0x7d5236, 0x9a6b48, 0xb98a63, 0xd3a681, 0xe6c0a0];
@@ -14,13 +15,16 @@ const TOP = [0x23395b, 0x8c2f39, 0xe9e5db, 0x2f5d50, 0xd9a441, 0x5b3a78, 0x1f6f8
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch { return null; } };
 const store = (v) => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch { /* private mode: no memories kept */ } };
-const MAX = 220;
+const MAX = 220, WKEY = 'kc-world-v1';
+const loadW = () => { try { return JSON.parse(localStorage.getItem(WKEY) || 'null'); } catch { return null; } };
+const storeW = (v) => { try { localStorage.setItem(WKEY, JSON.stringify(v)); } catch { /* private mode: the world resets on reload */ } };
+const money = (n) => '$' + Math.round(n).toLocaleString();
 
 export class SoulsView {
   /** ground(x,z) → height or null; say(text); goTo(lat, lon, label) loads a place on the map. */
-  constructor(scene, city, { ground, say, goTo, low = false }) {
-    Object.assign(this, { scene, city, ground, say, goTo }); this.max = low ? 90 : MAX; this.book = new MemoryBook(load, store);
-    this.hour = new Date().getHours() + new Date().getMinutes() / 60; this.day = 1; this.t = 0; this.age = 9; this.near = []; this.where = []; this.sel = null; this.chat = []; this.tab = 'person'; this.oracle = false; this.seek = null;
+  constructor(scene, city, { ground, say, goTo, low = false, enter = null }) {
+    Object.assign(this, { scene, city, ground, say, goTo, enter }); this.max = low ? 90 : MAX; this.book = new MemoryBook(load, store);
+    this.world = new CitizenWorld(loadW, storeW, new Date().getHours() * 60 + new Date().getMinutes()); this.hour = this.world.hour; this.day = this.world.day; this.saved = 0; this.focal = -1; this.t = 0; this.age = 9; this.near = []; this.where = []; this.sel = null; this.chat = []; this.tab = 'person'; this.oracle = false; this.seek = null;
     const body = new THREE.CapsuleGeometry(0.24, 0.95, 3, 8); body.translate(0, 0.85, 0); const head = new THREE.SphereGeometry(0.15, 10, 8); head.translate(0, 1.68, 0);
     const im = (g, m) => { const k = new THREE.InstancedMesh(g, m, this.max); k.count = 0; k.instanceMatrix.setUsage(THREE.DynamicDrawUsage); return k; };
     this.bodies = im(body, new THREE.MeshStandardMaterial({ roughness: 0.7 })); this.heads = im(head, new THREE.MeshStandardMaterial({ roughness: 0.6 }));
@@ -31,7 +35,7 @@ export class SoulsView {
   /** Residents of the map squares that are loaded, worked out once per square. */
   people(x, z, reach) {
     const out = [];
-    for (const t of this.city.near(x, z, reach)) { if (!t.souls) { t.souls = settle(t); t.houses = households(t.souls); } for (const p of t.souls) out.push({ ...p, house: t.houses.get(p.id) }); }
+    for (const t of this.city.near(x, z, reach)) { if (!t.souls) { t.souls = settle(t, this.world.residents(t.c + ',' + t.r)); t.houses = households(t.souls); } for (const p of t.souls) out.push({ ...p, house: t.houses.get(p.id) }); }
     return out;
   }
   /** Where someone stands right now, if they're outside: the porch, or a stroll along their block. */
@@ -43,7 +47,7 @@ export class SoulsView {
   }
   /** me: { x, z, low }; dt in seconds. One game hour passes every real minute. */
   update(dt, me) {
-    if (!me) return; this.t += dt; this.hour += dt / 60; if (this.hour >= 24) { this.hour -= 24; this.day++; } this.age += dt;
+    if (!me) return; this.me = me; this.t += dt; this.world.advance(dt); this.hour = this.world.hour; this.day = this.world.day; this.age += dt; if (this.t - this.saved > 15) { this.saved = this.t; this.world.save(); }
     if (this.age > 1.2) {
       this.age = 0; const list = [];
       for (const p of this.people(me.x, me.z, 180)) { const s = soul(p.id), now = whereNow(s, this.hour); if (now !== 'home' && now !== 'out on the block') continue; const q = this.spot(p, s, now), d = Math.hypot(q.x - me.x, q.z - me.z); if (d < 170) list.push({ p, s, now, d }); }
@@ -65,11 +69,20 @@ export class SoulsView {
   countPlaced() { let n = 0; for (const e of this.city.live.values()) if (e.tile?.souls) n += e.tile.souls.length; return n; }
   /** Click: was it one of the 50,000? */
   pick(ray) { const h = ray.intersectObjects([this.bodies, this.heads], false)[0]; if (!h || this.where[h.instanceId] === undefined) return false; this.select(this.where[h.instanceId]); return true; }
-  select(id) { if (this.sel !== id) this.chat = []; this.sel = id; this.tab = 'person'; if (!this.book.of(id).length) this.book.add(id, `We met on day ${this.day}.`, this.day); this.toggle(true); }
+  select(id) { if (this.sel !== id) this.chat = []; this.sel = id; this.tab = 'person'; if (!this.book.of(id).length) this.book.add(id, `We met on day ${this.day}.`, this.day); if (this.world.visited(id) === 'kept') this.chat.push({ from: 'them', text: 'You came back like you said. That means something.', scripted: true }); this.toggle(true); }
+  /** The map square you're standing on. */
+  here() { if (!this.me) return null; const t = this.city.tileOf(this.me.x, this.me.z); return t.c + ',' + t.r; }
+  /** Sell up and move the selected household to where you are standing. */
+  moveHere(id) {
+    const to = this.here(), h = this.homeOf(id); if (!to) return; const r = this.world.move(id, to, h?.house || [id], 'the Oracle showed them a new block');
+    if (!r.ok) { this.say(`${soul(id).name} can't move: ${r.why}.`); return; }
+    for (const e of this.city.live.values()) if (e.tile) { delete e.tile.souls; delete e.tile.houses; } this.age = 9;
+    this.say(`${soul(id).name} ${r.sell ? 'sold the house for ' + money(r.sell) : 'gave up the lease'} and moved here${r.people.length > 1 ? ' with ' + (r.people.length - 1) + ' more' : ''}: ${r.buy ? 'bought for ' + money(r.price) : 'renting'}. Play money only.`);
+  }
   homeOf(id) { for (const e of this.city.live.values()) for (const p of e.tile?.souls || []) if (p.id === id) return { home: p.home, house: e.tile.houses.get(id) }; return null; }
   /** Load the block where someone lives. */
   visit(id) {
-    const k = TILES[Math.floor(id / 160)]; if (!k) return; const [c, r] = k.split(',').map(Number), sw = tileSW(c, r), s = soul(id);
+    const k = this.world.tileOf(id); if (!k) return; const [c, r] = k.split(',').map(Number), sw = tileSW(c, r), s = soul(id);
     this.seek = id; this.say(`Going to ${s.name}…`); this.goTo(sw.lat + 0.002, sw.lon + 0.0025, s.name + '\u2019s neighbourhood');
   }
   voice(s, text) {
@@ -86,20 +99,36 @@ export class SoulsView {
       else if (k === 'visit') this.visit(+v);
       else if (k === 'bless' && s) { const n = this.book.bless(s.id, this.day); this.chat.push({ from: 'them', text: s.oracle.stance === 'skeptic' ? `...Huh. I felt that. Don't tell anybody.` : `I felt that, Howard. Thank you.`, scripted: true }); this.say(`You blessed ${s.name}${n > 1 ? ' again (' + n + ')' : ''}.`); }
       else if (k === 'oracle') this.oracle = !this.oracle;
+      else if (k === 'move' && s) this.moveHere(s.id);
+      else if (k === 'inside' && s && this.enter) { this.toggle(false); this.enter(s.id); return; }
+      else if (k === 'promise' && s) { const r = this.world.promise(s.id, 30); this.say(r.ok ? `You promised ${s.name} you'd come back within 30 game minutes (by ${clock(r.due)}).` : r.why); }
+      else if (k === 'ask' && s) { const t = this.world.explain(s.id, v) || line(s, v, this.oracle, this.book.of(s.id)); this.chat.push({ from: 'you', text: { why: 'Why are you doing that?', plans: 'What are your plans?', memories: 'What happened lately?', promise: 'About my promise…', house: 'How about your house?' }[v] || v }, { from: 'them', text: t, scripted: true }); }
+      else if (k === 'next') { this.focal = (this.focal + 1) % 100; this.select(focalIds()[this.focal]); }
       this.render();
     });
     el.addEventListener('submit', async (e) => {
       e.preventDefault(); const f = e.target, q = f.q.value.trim(); if (!q) return; f.q.value = '';
       if (f.dataset.kind === 'find') { this.found = find(q); this.render(); return; }
-      const s = soul(this.sel); if (!s) return; this.chat.push({ from: 'you', text: q }); this.render(); const mem = this.book.of(s.id), h = this.homeOf(s.id);
+      const s = soul(this.sel); if (!s) return; this.chat.push({ from: 'you', text: q }); this.render(); const mem = [...this.book.of(s.id), ...this.world.eventsOf(s.id).slice(-3)], h = this.homeOf(s.id);
       let text = null; try {
         const r = await fetch('/api/street-talk', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ city: 'kc', scene: 'soul', utterance: q, history: this.chat.slice(-5, -1),
           persona: { who: s.name, lang: 'en-US', age: s.age, job: s.job, temperament: describe(s), values: s.values, from: s.from, moment: s.moment, dream: s.dream, block: h?.home.block || '', oracle: s.oracle.stance, asOracle: this.oracle, memories: mem.slice(-3).map((m) => m.text) } }) });
         const j = await r.json(); if (j.ok && j.text) text = j.text;
       } catch { /* offline: scripted line below */ }
-      this.chat.push(text ? { from: 'them', text } : { from: 'them', text: line(s, q, this.oracle, mem), scripted: true });
+      this.chat.push(text ? { from: 'them', text } : { from: 'them', text: this.world.explain(s.id, q) && /why|plan|remember|happen|promise|move|sell|house|home/i.test(q) ? this.world.explain(s.id, q) : line(s, q, this.oracle, mem), scripted: true });
       this.book.add(s.id, (this.oracle ? 'The Oracle said: ' : 'You said: ') + q.slice(0, 100), this.day); this.render();
     });
+  }
+  homeHtml(s, h) {
+    const w = this.world, here = this.here(), own = w.ownsHome(s.id), q = here && here !== w.tileOf(s.id) ? w.quote(s.id, here) : null, ask = ['why', 'plans', 'memories', 'promise', 'house'];
+    return `<h3>Home</h3><p>${own ? 'Owns their house, worth about ' + money(homeValue(w.tileOf(s.id))) : 'Rents'} · ${money(w.balance(s.id))} saved · trusts you ${Math.round((w.trust[s.id] ?? 0.5) * 100)}%</p>
+      ${q ? `<button class="main" data-do="move">${own ? 'Sell and move' : 'Move'} here</button> <small>${own ? 'sells for ' + money(q.sell) + ', ' : ''}${q.buy ? 'buys here for ' + money(q.price) : 'rents here (' + money(q.deposit) + ' deposit)'}</small>` : '<p class="note">To move them, search any address or fly anywhere on the map, then open them again.</p>'}
+      <p class="note">Play money inside the game. Never real, never paid out.</p>
+      <div class="people">${ask.map((a) => `<button data-do="ask:${a}">${a[0].toUpperCase() + a.slice(1)}?</button>`).join('')}<button data-do="promise">Promise to come back</button>${this.enter ? '<button data-do="inside">Go inside their home</button>' : ''}</div>`;
+  }
+  mindHtml(s) {
+    const m = this.world.minds[s.id], p = this.world.plan(s.id), pr = this.world.promises[s.id];
+    return `<h3>Mind <small>(one of the 100)</small></h3><p><b>${esc(m.action)}</b>: ${esc(m.reason)}.<br>Goal: ${esc(m.goal)}. ${p.mode === 'none' ? '' : `Leaves ${clock(p.leave)} for a ${clock(p.start)} start${m.buffer ? ` (${m.buffer} min early)` : ''}.`}<br>Trusts the ${esc(p.line)} bus ${Math.round(p.rel * 100)}%.${pr && !pr.done ? ` Waiting on your promise until ${clock(pr.due)}.` : ''}</p>`;
   }
   toggle(on = !this.open) { this.open = on; this.el.hidden = !on; document.getElementById('souls-btn')?.setAttribute('aria-pressed', on); if (on) this.render(); }
   render() {
@@ -111,6 +140,8 @@ export class SoulsView {
         <button class="main" data-do="oracle" aria-pressed="${this.oracle}">${this.oracle ? 'Speaking as the Oracle' : 'Speak as the Oracle'}</button>
         <form data-kind="find"><input name="q" maxlength="40" placeholder="Find anyone: a name or a number 0–49999" aria-label="Find a resident"><button>Find</button></form>
         ${(this.found || []).map((f) => `<div class="o"><b>${esc(f.name)}</b> <small>#${f.id} · ${f.age} · ${esc(f.job)}</small><br><button data-do="who:${f.id}">Open their soul</button> <button data-do="visit:${f.id}">Go to their block</button></div>`).join('') || (this.found ? '<p class="note">No one by that name.</p>' : '')}
+        <button data-do="next">Meet the next of the 100 deeper minds</button>
+        <h3>Who moved lately</h3><ul>${this.world.log.slice(-6).reverse().map((m) => `<li><button data-do="who:${m.id}">${esc(m.name)}</button> <small>day ${m.day} · ${m.bought ? 'bought' : 'rents'}${m.people > 1 ? ' · household of ' + m.people : ''} · ${Math.round(km(m.from, m.to) * 10) / 10} km</small></li>`).join('') || '<li>No one yet.</li>'}</ul>
         <p class="note">Each soul feels its own way about you: devoted, grateful, curious, skeptical, or too busy to say.</p>`;
     } else if (s) {
       const now = whereNow(s, this.hour), tie = ties(s.id, h?.house || []), mem = this.book.of(s.id);
@@ -119,6 +150,7 @@ export class SoulsView {
         <div class="chat">${this.chat.slice(-4).map((m) => `<p class="${m.from}">${esc(m.text)}${m.scripted ? ' <small>(scripted)</small>' : ''}</p>`).join('')}</div>
         <form><input name="q" maxlength="200" placeholder="${this.oracle ? 'Speak as the Oracle' : 'Say something to ' + esc(s.name.split(' ')[0])}" aria-label="Message"><button>Send</button></form>
         <button data-do="hear">Hear them</button> <button data-do="bless">Bless</button></div>
+        ${this.homeHtml(s, h)}${isFocal(s.id) ? this.mindHtml(s) : ''}
         <h3>Their people</h3><div class="people">${tie.map((t) => `<button data-do="who:${t.id}" title="${esc(t.kind)}">${esc(soul(t.id).name.split(' ')[0])} <small>${esc(t.kind)}</small></button>`).join('')}</div>
         <h3>What they remember about you</h3><ul>${mem.slice(-5).map((m) => `<li>${esc(m.text)}</li>`).join('') || '<li>Nothing yet.</li>'}</ul>`;
     } else body = `<p>Click anyone on a porch or walking their block to meet them. Or open <b>The Oracle</b> to find anyone among the ${POP.toLocaleString()}.</p>`;
