@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdtempSync, readFileSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
-import {join} from 'node:path';
+import {join,resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
 // Floor modules are browser ES modules inside a CommonJS package: load a copy as .mjs.
 const dir = mkdtempSync(join(tmpdir(), 'g70-'));
@@ -147,4 +147,46 @@ test('howard\'s nine houses: nine, each a different beat and a playable mission 
   assert.equal(HOUSES.length, 9); assert.equal(new Set(HOUSES.map((h) => h.beat)).size, 9); assert.equal(HOUSES[8].goal, 'boss');
   for (const h of HOUSES) { assert.ok(h.machine && h.seed && h.outro && h.intro.length >= 2, h.id); for (const t of [h.machine, h.seed, h.outro, ...h.intro.map((x) => x[1])]) assert.ok(t.length < 400); }
   HOUSES.forEach((q, i) => { const g = new Gate70({rng: seeded(i + 40), mission: 0, def: q}); for (let t = 0; t < 60 * 90 && !g.over; t++) { g.update(1 / 60, {steer: Math.sin(t / 80), gas: 1, brake: 0, nitro: 0, stake: t % 30 === 0, horn: t % 300 === 0, holy: false}); assert.ok(Number.isFinite(g.p.s), q.id); } });
+});
+
+
+// Rendering helpers must preserve lane centres and original actor dimensions.
+const threeURL=pathToFileURL(resolve('node_modules/three/build/three.module.js')).href;
+for(const name of ['prospect-render','gate70-render']){
+ const source=readFileSync('axiom0-casino/floor/'+name+'.js','utf8').replace('./three.module.js',threeURL).replace('./prospect-render.js','./prospect-render.mjs');
+ writeFileSync(join(dir,name+'.mjs'),source);
+}
+const art=await import(pathToFileURL(join(dir,'gate70-render.mjs')).href);
+const {Box3}=await import(threeURL);
+test('authored roadway paint preserves the four core lane centres',()=>{
+ const {ROAD_HALF,ROAD_TILE,roadMarkPixels}=art;
+ assert.equal(ROAD_HALF,7.4);assert.equal(ROAD_TILE,12);
+ for(const size of [512,1024]){
+  const m=roadMarkPixels(size,size),metres=p=>p/size*2*ROAD_HALF-ROAD_HALF;
+  const edges=m.dash.map(metres);
+  for(let i=0;i<3;i++)assert.ok(Math.abs(edges[i]-(LANES[i]+LANES[i+1])/2)<.03);
+  assert.ok(Math.abs(m.solid[0]/size*2*ROAD_HALF-.22)<.03);
+  assert.ok(m.width>=2&&m.segment===size/4);
+ }
+});
+test('original scenery mesh normals are finite and indices valid; low tier reduces triangles',()=>{
+ const pairs=[[art.ridgeGeometry(18,6),art.ridgeGeometry(12,4)],[art.pineGeometry(false),art.pineGeometry(true)]];
+ for(const [high,low] of pairs){
+  assert.ok(low.index.count<high.index.count);
+  for(const g of [high,low]){
+   assert.ok(g.attributes.position.array.every(Number.isFinite));
+   assert.ok(g.attributes.normal.array.every(Number.isFinite));
+   assert.ok(g.index.array.every(i=>i<g.attributes.position.count));
+   assert.ok(g.boundingSphere.radius>0);
+   g.dispose();
+  }
+ }
+});
+test('road coachwork keeps intended length and grounded, finite geometry',()=>{
+ for(const [kind,len] of [['coupe',4.6],['suv',5.4],['van',6.1]]){
+  const g=art.roadCoach(0x993333,len,true,null,{kind,stripe:kind==='coupe'});
+  const b=new Box3().setFromObject(g);assert.ok(Math.abs(b.max.z-b.min.z-len)<.7);
+  assert.ok(b.min.y>-.3&&b.min.y<.35&&b.max.y<3.3);
+  g.traverse(o=>{if(o.isMesh){assert.ok(o.geometry.attributes.position.array.every(Number.isFinite));o.geometry.dispose();o.material.dispose();}});
+ }
 });

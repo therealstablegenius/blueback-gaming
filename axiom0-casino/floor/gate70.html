@@ -42,11 +42,12 @@
   </div>
   <div class="g-obj"><span id="h-obj"></span><i><u id="b-prog"></u></i></div>
   <div class="g-ammo"><span id="h-stakes"></span><span id="h-horn"></span><span id="h-holy"></span><span id="h-con"></span></div>
-  <div id="g-say" class="g-say" hidden><b></b><span></span></div>
+  <div id="g-say" class="g-say" role="status" hidden><b></b><span></span></div>
   <div id="g-speed" class="g-speed"></div>
-  <div id="g-touch" class="g-touch" hidden>
-    <button data-k="left">◀</button><button data-k="right">▶</button><button data-k="brake">BRAKE</button><button data-k="gas">GAS</button>
-    <button data-k="stake">STAKE</button><button data-k="horn">HORN</button><button data-k="holy">HOLY</button><button data-k="nitro">NITRO</button>
+  <button id="g-pause" class="g-btn g-pause" type="button" aria-pressed="false">PAUSE</button>
+  <div id="g-touch" class="g-touch" role="group" aria-label="Driving controls" hidden>
+    <button type="button" aria-label="Steer left" data-k="left">◀</button><button type="button" aria-label="Steer right" data-k="right">▶</button><button type="button" data-k="brake">BRAKE</button><button type="button" data-k="gas">GAS</button>
+    <button type="button" data-k="stake">STAKE</button><button type="button" data-k="horn">HORN</button><button type="button" data-k="holy">HOLY</button><button type="button" data-k="nitro">NITRO</button>
   </div>
 </div>
 <script type="module" src="gate70.js"></script>
