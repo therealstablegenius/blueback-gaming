@@ -132,3 +132,13 @@ test('sump currents and eels: a current pushes a plain swimmer back, a sprint br
   const b = mk(); for (let i = 0; i < 60; i++) b.update(1 / 30, { fwd: 1, lamp: 'red', sprint: true }); assert.ok(b.s > 15, 'sprint breaks through ' + b.s);
   const E = new U.CaveEel({ s: 5, x: 0 }); let shocks = 0; for (let i = 0; i < 400; i++) E.update(0.02, { s: 5 + Math.cos(E.t * 1.4) * 1.8, x: Math.sin(E.t * 1.4) * 1.2 }, () => shocks++); assert.ok(shocks >= 2);
 });
+test('the Council meets and speaks by itself: real debate from focus and temper, the real roll call, the Mayor still decides', async () => {
+  const { World, councilSession, COUNCIL } = await import(pathToFileURL(join(dir, 'core.mjs')).href);
+  const w = new World(7), r = councilSession(w, 'curfew');
+  assert.equal(r.bill.kind, 'curfew'); assert.ok(r.lines.length >= 8); assert.equal(r.lines[0].role, 'CHAIR');
+  const names = new Set(COUNCIL.map((c) => c.name)), spoke = r.lines.filter((l) => names.has(l.who)); assert.ok(spoke.length >= 4, 'members debate');
+  for (const l of spoke) { const c = COUNCIL.find((x) => x.name === l.who), pro = c.focus.includes('safety'), con = ['arts', 'commerce'].some((t) => c.focus.includes(t)) && !pro; if (con) assert.match(l.text, /no|not|down/i, l.who + ' against'); }
+  assert.ok(r.bill.votes.length === 12 && ['passed', 'failed'].includes(r.bill.status), 'the vote is the real vote');
+  assert.match(r.lines.at(-1).text, new RegExp(`${r.bill.yes} yes, ${r.bill.no} no`)); assert.notEqual(r.bill.status, 'law', 'only the Mayor signs');
+  const again = councilSession(w); assert.notEqual(again.bill.kind, r.bill.status === 'passed' ? 'curfew' : '__', 'a passed item is not brought back');
+});

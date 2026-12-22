@@ -59,3 +59,29 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #0a1018; col
   /* the time and weather line owns the bottom middle */
   .bt-board { left: auto; right: 12px; transform: none; max-width: calc(50vw - 230px); }
 }
+
+/* Train-only safe areas: keep actual emergency controls reachable while trivia is open. */
+.bt-panel{max-height:calc(100dvh - 18px)}
+.bt-panel .bt-btn,.bt-rider input,.bt-rider button,#bt-q-choices button{min-height:44px;box-sizing:border-box}
+.bt-rider button{min-width:44px}
+.bt-btn:focus-visible,.bt-touch button:focus-visible,.bt-rider button:focus-visible{outline:3px solid var(--ice);outline-offset:2px}
+.bt-touch button{touch-action:none;user-select:none}
+.bt-touch button:active{background:#6b4c19;border-color:#fff0b3}
+.bt-q-head{gap:12px}
+@media(pointer:coarse){
+  .bt-touch{box-sizing:border-box;left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));width:auto;bottom:max(10px,env(safe-area-inset-bottom));display:grid;grid-template-columns:repeat(3,minmax(44px,1fr));gap:5px;padding:6px;background:#08131dbb;border-radius:12px}
+  .bt-touch button{width:100%;min-width:44px;min-height:44px;height:48px}
+  .bt-quiz{bottom:max(132px,calc(env(safe-area-inset-bottom) + 122px));max-height:calc(100dvh - 190px);padding:8px 10px}
+  .bt-panel{padding:14px}.bt-panel h1{font-size:clamp(25px,7vw,42px)}
+  .bt-rider input{min-width:0;max-width:calc(100vw - 120px)}
+  #ph[data-page="bullet-train"] #ph-away{z-index:100;background:#10222e;border-radius:10px}
+  #ph[data-page="bullet-train"] #ph-sheet .bt-inst{width:100%!important}
+}
+@media(pointer:coarse) and (orientation:landscape){
+  .bt-touch{grid-template-columns:repeat(6,minmax(44px,1fr));padding:4px;gap:4px}
+  .bt-touch button{height:44px}
+  .bt-quiz{left:50%;right:auto;transform:translateX(-50%);width:min(530px,calc(100vw - 16px));bottom:max(66px,calc(env(safe-area-inset-bottom) + 62px));max-height:calc(100dvh - 114px)}
+  #bt-q-choices{grid-template-columns:1fr 1fr}
+  #ph[data-page="bullet-train"] #ph-sheet{max-height:calc(100dvh - 132px);max-width:min(65vw,380px)}
+}
+@media(prefers-reduced-motion:reduce){.bt-alarm,#bt-heat.hot,#ph[data-page="bullet-train"] #ph-menu.warn{animation:none}}

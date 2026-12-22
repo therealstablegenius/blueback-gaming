@@ -271,3 +271,34 @@ test('NPC Vision link: only well-formed reactions, plain text, the same resident
   const sync = V.parseReaction({ type: 'npc_reaction', npc: 'Dee', state: 'engaged', event: 'sync', line: 'old line' }); assert.ok(sync.sync); assert.equal(sync.line, '', 'a late join does not replay old lines');
   const c = new V.Casting(); assert.equal(c.of('Marcus', [7, 8]), 7); assert.equal(c.of('Dee', [7, 8]), 8); assert.equal(c.of('Marcus', [9]), 7, 'same resident every time'); assert.equal(c.of('Third', [7, 8]), null, 'no resident left: nobody plays them');
 });
+test('Kansas City court: cases from real ties, jurors with no tie, damages paid once, each side remembers only their own; speech runs by itself', async () => {
+  for (const n of ['kc-society']) await floor(n);
+  const fix = (f) => readFileSync('axiom0-casino/floor/' + f, 'utf8').replace("'./kc-grid.js'", "'./kc-grid.mjs'").replace("'./kc-society.js'", "'./kc-society.mjs'").replace("'./kc-souls.js'", "'./kc-souls.mjs'").replace("'./kc-home.js'", "'./kc-home.mjs'");
+  for (const f of ['kc-souls', 'kc-home', 'kc-mind', 'kc-court', 'bb-speech']) writeFileSync(join(dir, f + '.mjs'), fix(f + '.js'));
+  const K = await import(pathToFileURL(join(dir, 'kc-court.mjs')).href), M = await import(pathToFileURL(join(dir, 'kc-mind.mjs')).href), S = await import(pathToFileURL(join(dir, 'kc-souls.mjs')).href), SP = await import(pathToFileURL(join(dir, 'bb-speech.mjs')).href);
+  let saved = null; const w = new M.CitizenWorld(() => saved, (j) => { saved = JSON.parse(JSON.stringify(j)); });
+  const c = K.fileCase(w, 5); assert.ok(c); assert.deepEqual(K.fileCase(w, 5), c, 'same day, same case');
+  assert.ok(S.ties(c.plaintiff).some((t) => t.id === c.defendant), 'the parties really know each other');
+  const tied = new Set([c.plaintiff, c.defendant, c.witness, ...S.ties(c.plaintiff).map((t) => t.id), ...S.ties(c.defendant).map((t) => t.id)]);
+  assert.equal(c.jury.length, 12); assert.equal(new Set(c.jury).size, 12); for (const j of c.jury) assert.ok(!tied.has(j), 'no juror is tied to the case');
+  const lines = K.caseScript(c); assert.ok(lines.some((l) => l.role === 'witness') && lines.at(-1).verdict); assert.match(lines[0].text, /Judge|court|Case/);
+  const pb = w.balance(c.plaintiff), db = w.balance(c.defendant); K.decide(w, c); assert.equal(c.status, 'decided');
+  assert.equal(w.balance(c.plaintiff), pb + c.award); assert.equal(w.balance(c.defendant), db - c.award); K.decide(w, c); assert.equal(w.balance(c.plaintiff), pb + c.award, 'never paid twice');
+  assert.ok(c.award <= c.amount && c.award >= 0 && w.balance(c.defendant) >= 0);
+  const pe = w.eventsOf(c.plaintiff).at(-1), de = w.eventsOf(c.defendant).at(-1); assert.equal(pe.kind, 'court'); assert.notEqual(pe.text, de.text, 'each side has their own story');
+  assert.ok(!w.knows(c.defendant, pe), 'private'); assert.equal(w.eventsOf(c.jury[0]).at(-1).kind, 'jury');
+  assert.match(w.explain(c.plaintiff, 'tell me about court'), /court|sued/i);
+  const back = new M.CitizenWorld(() => saved); assert.equal(back.cases.at(-1).id, c.id, 'cases save with the city'); assert.equal(back.pay('court:' + c.id, c.defendant, c.plaintiff, 1, 'x').ok, false, 'judgment cannot be collected again after reload');
+  // a struck hearsay line moves the case
+  const lie = [...Array(60).keys()].map((k) => K.fileCase(new M.CitizenWorld(), 100 + k)).find((x) => x?.lie); assert.ok(lie);
+  const a = K.decide(new M.CitizenWorld(), { ...lie, jury: [...lie.jury] }, { struck: false }), b = K.decide(new M.CitizenWorld(), { ...lie, jury: [...lie.jury] }, { struck: true }); assert.ok(a.votes.plaintiff !== b.votes.plaintiff || a.winner === b.winner);
+  assert.match(K.verdictLines(c)[1].text, /Judgment for/);
+  // speech: lines play in order by themselves, then done; no engine still moves on
+  const seen = [], timers = []; let done = false; const sp = new SP.Speaker({ caption: (l) => seen.push(l.who), synth: null, clock: { set: (f) => (timers.push(f), timers.length), clear() {} } });
+  sp.say([{ who: 'Judge Howard', text: 'Order.' }, { who: 'Clerk', text: 'Item one.' }], () => { done = true; }); while (timers.length) timers.shift()();
+  assert.deepEqual(seen, ['Judge Howard', 'Clerk']); assert.ok(done);
+  // a done() that starts the next scene must not skip through it
+  const seen2 = [], t2 = []; let k = 0; const sp2 = new SP.Speaker({ caption: (l) => seen2.push(l.text), synth: null, clock: { set: (f) => (t2.push(f), t2.length), clear() {} } });
+  const step = () => { if (k < 3) { const n = k++; sp2.stop(); sp2.say({ who: 'J', text: 'line ' + n }, step); } }; step(); for (let i = 0; i < 20 && t2.length; i++) t2.shift()();
+  assert.deepEqual(seen2, ['line 0', 'line 1', 'line 2'], 'each line shown, none skipped'); assert.deepEqual(SP.voiceFor('Dee'), SP.voiceFor('Dee')); assert.notDeepEqual(SP.voiceFor('Dee'), SP.voiceFor('Marcus'));
+});

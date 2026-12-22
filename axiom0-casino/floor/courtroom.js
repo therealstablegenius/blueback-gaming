@@ -1,6 +1,9 @@
 // COURTROOM — 3D courtroom + dialogue/objection FSM. Fiction; scripted, no LLM connected. Play credits only.
 import * as THREE from './three.module.js';
 import { sentence, OFFENCES } from './underground-store.js';
+import { Speaker } from './bb-speech.js';
+import { CitizenWorld } from './kc-mind.js';
+import { fileCase, caseScript, decide, verdictLines } from './kc-court.js';
 
 // Original courtroom art; dimensions in metres. No external meshes, photographs or licensing.
 const $ = (id) => document.getElementById(id);
@@ -250,31 +253,43 @@ const bar = $('cam-bar');
 Object.keys(presets).forEach((k) => { const b = document.createElement('button'); b.className = 'cam-btn'; b.dataset.camera=k; b.setAttribute('aria-pressed','false'); b.textContent = k[0].toUpperCase() + k.slice(1); b.addEventListener('click', () => setCam(k)); bar.appendChild(b); });
 
 const script = [
-  { state: 'OPENING', speaker: 'judge', name: 'Hon. Judge Vance', cam: 'judge', canObject: false, text: 'Court is now in session. Prosecution, you may proceed with your witness examination.' },
-  { state: 'EXAMINATION', speaker: 'prosecution', name: 'Prosecutor Miller', cam: 'prosecution', canObject: false, text: 'Mr. Vance, please tell the court what you saw outside the warehouse at midnight.' },
+  { state: 'OPENING', speaker: 'judge', name: 'Hon. Judge Vance', cam: 'judge', canObject: false, text: 'Court is now in session. Prosecution, you may proceed with your witness examination.', alt: ['Be seated. This court is in session. Prosecution, call your witness.', 'Order. We are on the record. Prosecution, proceed.'] },
+  { state: 'EXAMINATION', speaker: 'prosecution', name: 'Prosecutor Miller', cam: 'prosecution', canObject: false, text: 'Mr. Vance, please tell the court what you saw outside the warehouse at midnight.', alt: ['Mr. Vance, in your own words: what happened at the warehouse that night?', 'Walk the jury through midnight at the warehouse, Mr. Vance.'] },
   { state: 'TESTIMONY', speaker: 'witness', name: 'Witness (Marcus Vance)', cam: 'witness', canObject: true, isContradiction: false, text: 'I was walking my dog across the street when I heard glass shattering near the loading dock.' },
   { state: 'TESTIMONY', speaker: 'witness', name: 'Witness (Marcus Vance)', cam: 'witness', canObject: true, isContradiction: true, objectionReason: 'Hearsay & contradiction! Flight logs prove the witness was out of state that night.', text: 'And my neighbor told me the defendant was definitely holding a crowbar by the gate!' },
-  { state: 'CLOSING_EXAM', speaker: 'prosecution', name: 'Prosecutor Miller', cam: 'prosecution', canObject: false, text: 'No further questions for this witness, Your Honor.' },
-  { state: 'VERDICT_DELIBERATION', speaker: 'jury', name: 'Jury Foreperson', cam: 'jury', canObject: false, text: 'We have weighed the testimony and objections carefully, Your Honor. We are ready.' }
+  { state: 'CLOSING_EXAM', speaker: 'prosecution', name: 'Prosecutor Miller', cam: 'prosecution', canObject: false, text: 'No further questions for this witness, Your Honor.', alt: ['That is all for this witness, Your Honor.', 'Nothing further. The witness may step down.'] },
+  { state: 'VERDICT_DELIBERATION', speaker: 'jury', name: 'Jury Foreperson', cam: 'jury', canObject: false, text: 'We have weighed the testimony and objections carefully, Your Honor. We are ready.', alt: ['Your Honor, the jury has reached a decision.', 'We have talked it through, Your Honor. We are ready to be heard.'] }
 ];
 class TrialFSM {
   constructor(s) { this.script = s; this.index = 0; this.state = 'IDLE'; this.speaker = null; this.sub = []; this.cred = 0; this.render(s[0]); }
-  render(n) { this.speaker = n.speaker; this.state = n.state; setCam(n.cam, !!n.instantCut); $('speaker-name').textContent = n.name; $('fsm-state').textContent = 'STATE: ' + n.state; $('dialogue-text').textContent = n.text; $('btn-object').disabled = !n.canObject; }
-  next() { if (this.sub.length) { this.render(this.sub.shift()); return; } this.index = (this.index + 1) % this.script.length; this.render(this.script[this.index]); }
+  render(n) { if (n.kcVerdict && this.onVerdict && !n.text) this.onVerdict(n); this.line = n.alt && Math.random() < 0.67 ? [n.text, ...n.alt][Math.floor(Math.random() * (n.alt.length + 1))] : n.text; this.speaker = n.speaker; this.state = n.state; setCam(n.cam, !!n.instantCut); $('speaker-name').textContent = n.name; $('fsm-state').textContent = 'STATE: ' + n.state; $('dialogue-text').textContent = this.line; this.onLine?.(n, this.line); $('btn-object').disabled = !n.canObject; }
+  next() { if (this.sub.length) { this.render(this.sub.shift()); return; } if (this.kc && this.index >= this.script.length - 1) { this.onEnd?.(); return; } this.index = (this.index + 1) % this.script.length; this.render(this.script[this.index]); }
   object() {
     const n = this.script[this.index];
     if (!n.canObject || this.state === 'OBJECTION_INTERRUPT' || this.sub.length) return;
     shake = quiet ? 0 : 0.12; const ban = $('objection-banner'); ban.classList.add('show'); setTimeout(() => ban.classList.remove('show'), 1100);
-    const win = !!n.isContradiction; this.cred += win ? 1 : -1; $('cred-n').textContent = this.cred;
+    const win = !!n.isContradiction; if (win) this.struck = true; this.cred += win ? 1 : -1; $('cred-n').textContent = this.cred;
     this.sub = [
       { state: 'OBJECTION_INTERRUPT', speaker: 'defense', name: 'Defense Counsel (You)', cam: 'defense', instantCut: true, canObject: false, text: win ? 'Objection! ' + n.objectionReason : 'Objection! Relevance, Your Honor!' },
-      win ? { state: 'RULING_SUSTAINED', speaker: 'judge', name: 'Hon. Judge Vance', cam: 'judge', canObject: false, text: 'Sustained! The witness’s hearsay is stricken from the record. Jury, disregard that.' }
-          : { state: 'RULING_OVERRULED', speaker: 'judge', name: 'Hon. Judge Vance', cam: 'judge', canObject: false, text: 'Overruled. The witness is establishing timeline context. Proceed, Mr. Vance.' }
+      win ? { state: 'RULING_SUSTAINED', speaker: 'judge', name: this.kc ? 'Judge Howard' : 'Hon. Judge Vance', cam: 'judge', canObject: false, text: 'Sustained! The witness’s hearsay is stricken from the record. Jury, disregard that.' }
+          : { state: 'RULING_OVERRULED', speaker: 'judge', name: this.kc ? 'Judge Howard' : 'Hon. Judge Vance', cam: 'judge', canObject: false, text: this.kc ? 'Overruled. The witness may continue.' : 'Overruled. The witness is establishing timeline context. Proceed, Mr. Vance.' }
     ];
     this.next();
   }
 }
+/* Autonomous speech: the court speaks for itself, each person in their own voice, and moves on when they finish. */
+const voice = new Speaker();
+let auto = !params.has('manual');
+const speakNow = (n, text) => { voice.stop(); if (auto) voice.say({ who: n.name, text }, () => fsm.next()); else if (voice.sound) voice.say({ who: n.name, text }); };
+TrialFSM.prototype.onLine = function (n, text) { speakNow(n, text); };
 const fsm = new TrialFSM(script);
+{
+  const mk = (t, label) => { const b = document.createElement('button'); b.className = 'cam-btn'; b.textContent = t; b.setAttribute('aria-pressed', 'false'); b.title = label; return b; };
+  const autoB = mk(auto ? 'Auto: on' : 'Auto: off', 'The trial runs by itself'), soundB = mk('Sound: off', 'Hear them speak');
+  autoB.setAttribute('aria-pressed', String(auto)); autoB.addEventListener('click', () => { auto = !auto; autoB.textContent = auto ? 'Auto: on' : 'Auto: off'; autoB.setAttribute('aria-pressed', String(auto)); if (auto) speakNow(fsm.script[fsm.index], fsm.line); else voice.stop(); });
+  soundB.addEventListener('click', () => { const on = voice.setSound(!voice.sound); soundB.textContent = on ? 'Sound: on' : 'speechSynthesis' in globalThis ? 'Sound: off' : 'No voice here'; soundB.setAttribute('aria-pressed', String(on)); speakNow(fsm.script[fsm.index], fsm.line); });
+  $('court-tools').prepend(autoB, soundB);
+}
 $('btn-next').addEventListener('click', () => fsm.next());
 $('btn-object').addEventListener('click', () => fsm.object());
 addEventListener('keydown',(e)=>{
@@ -310,5 +325,26 @@ function animate(){
  renderer.render(scene,camera);
 }
 addEventListener('resize',resize);new ResizeObserver(resize).observe(stage);resize();
-window.COURT={fsm,setCam,actors};
+/* The Kansas City docket: real cases between the 50,000, decided here and remembered back in their city. */
+const WKEY = 'kc-world-v1';
+const kcWorld = () => new CitizenWorld(() => { try { return JSON.parse(localStorage.getItem(WKEY) || 'null'); } catch { return null; } }, (v) => { try { localStorage.setItem(WKEY, JSON.stringify(v)); } catch { /* private mode: this session only */ } }, new Date().getHours() * 60);
+const toNode = (l) => ({ state: l.verdict ? 'VERDICT' : { judge: 'BENCH', witness: 'TESTIMONY', jury: 'VERDICT' }[l.role] || 'ARGUMENT', speaker: l.role === 'defense' ? 'defendant' : l.role, name: l.name, cam: l.role, canObject: l.role === 'witness', isContradiction: !!l.lie, objectionReason: l.objection?.replace(/^Objection! /, ''), text: l.text, kcVerdict: !!l.verdict });
+let docketWorld = null, docketTimer = 0;
+const docketOut = document.createElement('div'); docketOut.id = 'docket-out'; docketOut.setAttribute('role', 'status');
+function openDocket() {
+  clearTimeout(docketTimer); docketWorld = kcWorld(); const c = fileCase(docketWorld, docketWorld.day * 100 + docketWorld.cases.length + 1);
+  if (!c) { docketOut.textContent = 'No case on the docket today.'; return; }
+  fsm.kc = c; fsm.struck = false; fsm.sub = []; fsm.index = 0; fsm.script = caseScript(c).map(toNode);
+  fsm.onVerdict = (n) => { decide(docketWorld, c, { struck: fsm.struck }); const [fore, judge] = verdictLines(c); n.text = fore.text; fsm.script.push(toNode(judge)); };
+  fsm.onEnd = () => { docketOut.textContent = `Case ${c.id} decided: ${c.winner === 'plaintiff' ? 'plaintiff' : 'defendant'} wins, ${c.votes.plaintiff} to ${c.votes.defendant}. Everyone in it will remember, back in Kansas City.`; if (auto) docketTimer = setTimeout(openDocket, 7000); };
+  docketOut.textContent = `Now hearing ${c.id}: ${c.title}.`; fsm.render(fsm.script[0]);
+}
+{
+  const b = document.createElement('button'); b.className = 'cam-btn'; b.textContent = 'Kansas City docket'; b.title = 'Real cases between the 50,000 residents';
+  const classic = document.createElement('button'); classic.className = 'cam-btn'; classic.textContent = 'Classic trial';
+  b.addEventListener('click', openDocket); classic.addEventListener('click', () => { clearTimeout(docketTimer); fsm.kc = null; fsm.onEnd = fsm.onVerdict = null; fsm.script = script; fsm.index = 0; fsm.sub = []; docketOut.textContent = ''; fsm.render(script[0]); });
+  $('court-tools').append(b, classic, docketOut);
+  if (params.get('docket') === 'kc') openDocket();
+}
+window.COURT={fsm,setCam,actors,voice,openDocket,get world(){return docketWorld;},get auto(){return auto;}};
 animate();

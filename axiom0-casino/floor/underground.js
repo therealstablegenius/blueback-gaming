@@ -2,7 +2,8 @@
 // Fiction; scripted agents, no LLM connected. Play credits only. Pure rules live in underground-core.js.
 import * as THREE from './three.module.js';
 import { loadWorld, cells } from './underground-store.js';
-import { World, PLACES, LEVELS, COUNCIL, NIGHTLIFE, MANOR, APEX, roster } from './underground-core.js';
+import { World, PLACES, LEVELS, COUNCIL, NIGHTLIFE, MANOR, APEX, roster, councilSession } from './underground-core.js';
+import { Speaker } from './bb-speech.js';
 
 const $ = (id) => document.getElementById(id);
 const CITIES = { kc: 'Kansas City', stl: 'St. Louis', como: 'Columbia', jc: 'Jefferson City', ldn: 'London' };
@@ -252,7 +253,14 @@ function panel(name) {
   const p = $('panel'); p.replaceChildren(); p.hidden = false; document.querySelectorAll('.tab').forEach(t=>{const on=t.dataset.t===name;t.classList.toggle('on',on);t.setAttribute('aria-expanded',String(on));});
   p.append(el('h3', '', name.toUpperCase()));
   if (name === 'Doors') { for (const d of DOORS) { const a = el('a', 'go', d.name); a.href = d.url; p.append(a); } const up = el('a', 'go', 'BACK UP TO THE STREET'); up.href = upDoor.userData.door.url; p.append(up); }
-  if (name === 'Council') { p.append(el('div', 'dim', 'The Mayor and the 12-seat Council. Fictional members.')); for (const c of COUNCIL) { const r = el('div', 'row'); r.append(el('b', '', c.name), el('span', 'dim', ' · District ' + c.district + ' · ' + c.focus.join(', ') + ' · ' + c.temper)); p.append(r); } }
+  if (name === 'Council') { p.append(el('div', 'dim', 'The Mayor and the 12-seat Council. Fictional members. The Council meets by itself every morning at 10:00; you, the Mayor, sign or veto what passes.'));
+    const row = el('div', 'row'), conv = el('button', 'go', session ? 'IN SESSION…' : 'CONVENE THE COUNCIL NOW'), snd = el('button', 'go', speech.sound ? 'SOUND: ON' : 'SOUND: OFF'); conv.disabled = !!session;
+    conv.onclick = () => convene(); snd.onclick = () => { speech.setSound(!speech.sound); panel('Council'); }; row.append(conv, snd); p.append(row);
+    for (const b of [...world.council.bills].reverse().slice(0, 6)) { const r = el('div', 'row'); r.append(el('b', '', `#${b.id} ${b.title}`), el('span', 'dim', ` · ${b.status.toUpperCase()}${b.votes ? ` · ${b.yes}–${b.no}` : ''}`));
+      if (b.status === 'passed') { const sg = el('button', 'go', 'SIGN'), vt = el('button', 'go', 'VETO'); sg.onclick = () => { world.council.mayor(b, 'sign'); speech.say({ who: 'CITY CLERK', text: `The Mayor has signed item ${b.id}. It is law.` }); panel('Council'); }; vt.onclick = () => { world.council.mayor(b, 'veto'); speech.say({ who: 'CITY CLERK', text: `The Mayor has vetoed item ${b.id}.` }); panel('Council'); }; r.append(sg, vt); }
+      if (b.status === 'vetoed') { const ov = el('button', 'go', 'OVERRIDE VOTE'); ov.onclick = () => { world.council.override(b); speech.say({ who: 'COUNCIL CHAIR', text: b.status === 'law' ? `The veto is overridden, ${b.yes} votes. Item ${b.id} is law.` : `The override fails. The veto stands.` }); panel('Council'); }; r.append(ov); }
+      p.append(r); }
+    p.append(el('div', 'dim', 'Members')); for (const c of COUNCIL) { const r = el('div', 'row'); r.append(el('b', '', c.name), el('span', 'dim', ' · District ' + c.district + ' · ' + c.focus.join(', ') + ' · ' + c.temper)); p.append(r); } }
   if (name === 'Roster') {
     const C = cells(); const grid = (label, arr) => { p.append(el('div', 'dim', label + ' · ' + arr.filter(Boolean).length + ' of ' + arr.length + ' cells held')); const g = el('div', 'cells'); arr.forEach((o, i) => { const c = el('div', o ? 'cell held' : 'cell', String(i + 1)); c.title = o ? `${o.name} · ${o.offence.name} · ${o.daysLeft} days left` : 'Empty'; c.addEventListener('click', () => { const info = $('cellinfo'); if (info) info.textContent = o ? `${label} cell ${i + 1}: ${o.name}, ${o.offence.name}, ${o.sentenced ?? '?'} day sentence, ${o.daysLeft} left` : `${label} cell ${i + 1}: empty`; }); g.append(c); }); p.append(g); };
     grid('JAIL', C.jail); grid('PRISON', C.prison); p.append(el('div', 'row dim', 'Tap a cell for who and why.')); const ci = el('div', 'row'); ci.id = 'cellinfo'; p.append(ci);
@@ -264,12 +272,24 @@ function panel(name) {
 }
 for (const t of TABS) { const b = el('button', 'tab', t); b.dataset.t = t; b.setAttribute('aria-controls','panel'); b.setAttribute('aria-expanded','false'); b.onclick = () => { if ($('panel').hidden || !b.classList.contains('on')) panel(t); else { $('panel').hidden = true; b.classList.remove('on'); b.setAttribute('aria-expanded','false'); } }; $('tabs').append(b); }
 
+/* ---------------- the Council speaks for itself: captions always, voices once you turn sound on */
+const cap = el('div', '', ''); cap.setAttribute('role', 'status'); cap.setAttribute('aria-live', 'polite'); cap.hidden = true;
+Object.assign(cap.style, { position: 'fixed', left: '50%', bottom: '96px', transform: 'translateX(-50%)', width: 'min(640px, 92vw)', background: 'rgba(14,16,22,.9)', color: '#f2ede3', border: '1px solid #d9a441', borderRadius: '10px', padding: '10px 14px', font: '15px system-ui, sans-serif', zIndex: '20' });
+document.body.append(cap);
+const speech = new Speaker({ caption: (l) => { cap.hidden = false; cap.textContent = ''; const b = el('b', '', l.who + ': '); cap.append(el('div', 'dim', 'COUNCIL CHAMBER · LIVE'), b, document.createTextNode(l.text)); } });
+let session = null, lastSessionDay = 0;
+function convene(kind = null) {
+  if (session) return; lastSessionDay = world.day; session = councilSession(world, kind);
+  speech.say(session.lines.map((l) => ({ who: l.who, text: l.text })), () => { const b = session.bill; session = null; cap.hidden = true; if (b.status === 'passed') speech.say({ who: 'CITY CLERK', text: `Item ${b.id} is on the Mayor's desk. Open the Council tab to sign or veto.` }, () => { cap.hidden = true; }); if (!$('panel').hidden && document.querySelector('.tab.on')?.dataset.t === 'Council') panel('Council'); });
+  if (!$('panel').hidden && document.querySelector('.tab.on')?.dataset.t === 'Council') panel('Council');
+}
+
 /* ---------------- loop: the world clock runs 1 game minute per 0.25 s */
 let acc = 0, last = performance.now(), lastHour = world.hour;
 function loop(now) {
   const dt = (now - last) / 1000; last = now; acc += dt;
   while (acc >= 0.25) { acc -= 0.25; world.tick(1); }
-  if (world.hour !== lastHour) { lastHour = world.hour; rebuild(); }
+  if (world.hour !== lastHour) { lastHour = world.hour; rebuild(); if (world.hour === 10 && lastSessionDay !== world.day) convene(); }
   $('clock').textContent = 'Day ' + world.day + ' · ' + world.clock;
   const frameDt=Math.min(.05,Math.max(0,dt)),active=new Set([...keys,...touchKeys.values()]);
   for(const k of ['w','a','s','d'])if(active.has(k))step(k,3.5*frameDt);
@@ -286,4 +306,4 @@ function loop(now) {
 }
 requestAnimationFrame(loop);
 addEventListener('resize',()=>{camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();resize();});
-window.UG = { world, DOORS, openTalk, panel, camera };
+window.UG = { world, DOORS, openTalk, panel, camera, convene, speech, get session() { return session; } };

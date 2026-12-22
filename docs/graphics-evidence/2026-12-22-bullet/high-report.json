@@ -1,0 +1,228 @@
+[
+  {
+    "profile": "desktop",
+    "version": "after",
+    "quality": "high",
+    "motion": "normal",
+    "fixedBuffer": true,
+    "ready": 4373,
+    "boot": 7007,
+    "metrics": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "buffer": [
+        960,
+        640
+      ],
+      "viewport": [
+        960,
+        640
+      ],
+      "dpr": 1,
+      "aa": true,
+      "shadow": true,
+      "fov": 64
+    },
+    "probes": {
+      "station": {
+        "samples": [
+          2044.5999999996275,
+          3111,
+          2633.9000000003725
+        ],
+        "calls": 1067,
+        "triangles": 522870,
+        "geometries": 1138,
+        "textures": 38,
+        "camera": [
+          -190006.84816769417,
+          4.25,
+          -34182.72777904153
+        ],
+        "shadow": true,
+        "fov": 64,
+        "median": 2633.9000000003725
+      },
+      "cab": {
+        "samples": [
+          2559.7999999988824,
+          2627.699999999255,
+          2860.5
+        ],
+        "calls": 1026,
+        "triangles": 492878,
+        "geometries": 1434,
+        "textures": 47,
+        "camera": [
+          -178596.1876579118,
+          4.25,
+          -27618.436860148835
+        ],
+        "shadow": true,
+        "fov": 64,
+        "median": 2627.699999999255
+      },
+      "chase": {
+        "samples": [
+          1721.0999999996275,
+          1622,
+          1455.4000000003725
+        ],
+        "calls": 1119,
+        "triangles": 529240,
+        "geometries": 1450,
+        "textures": 48,
+        "camera": [
+          -178684.60606165024,
+          22,
+          -27650.063563744785
+        ],
+        "shadow": true,
+        "fov": 64,
+        "median": 1622
+      },
+      "side": {
+        "samples": [
+          392.69999999925494,
+          311.19999999925494,
+          504.19999999925494
+        ],
+        "calls": 272,
+        "triangles": 166604,
+        "geometries": 1483,
+        "textures": 48,
+        "camera": [
+          -178568.02524091076,
+          6,
+          -27660.961544757996
+        ],
+        "shadow": true,
+        "fov": 64,
+        "median": 392.69999999925494
+      },
+      "sky": {
+        "samples": [
+          2535,
+          2304.39999999851,
+          2501.4000000003725
+        ],
+        "calls": 1206,
+        "triangles": 534946,
+        "geometries": 1483,
+        "textures": 48,
+        "camera": [
+          -178869.6504975168,
+          180,
+          -27653.878895293066
+        ],
+        "shadow": true,
+        "fov": 64,
+        "median": 2501.4000000003725
+      },
+      "west-cab": {
+        "samples": [
+          2234.4000000003725,
+          2465.5,
+          3058
+        ],
+        "calls": 627,
+        "triangles": 481886,
+        "geometries": 1994,
+        "textures": 64,
+        "camera": [
+          181653.28343939985,
+          4.25,
+          8703.681963619376
+        ],
+        "shadow": true,
+        "fov": 64,
+        "median": 2465.5
+      }
+    },
+    "controls": [
+      {
+        "id": "KeyS",
+        "w": 0,
+        "h": 0,
+        "inside": true,
+        "hit": false,
+        "label": "Decrease throttle notch"
+      },
+      {
+        "id": "KeyW",
+        "w": 0,
+        "h": 0,
+        "inside": true,
+        "hit": false,
+        "label": "Increase throttle notch"
+      },
+      {
+        "id": "brake",
+        "w": 0,
+        "h": 0,
+        "inside": true,
+        "hit": false,
+        "label": "Hold service brake"
+      },
+      {
+        "id": "emerg",
+        "w": 0,
+        "h": 0,
+        "inside": true,
+        "hit": false,
+        "label": "Hold emergency brake"
+      },
+      {
+        "id": "KeyH",
+        "w": 0,
+        "h": 0,
+        "inside": true,
+        "hit": false,
+        "label": "Sound horn"
+      },
+      {
+        "id": "KeyV",
+        "w": 0,
+        "h": 0,
+        "inside": true,
+        "hit": false,
+        "label": "Switch camera"
+      }
+    ],
+    "before": {
+      "s": 15900,
+      "v": 0
+    },
+    "after": {
+      "s": 15906.480688538843,
+      "v": 2.934120961102546,
+      "heat": 22.000000000001258,
+      "notch": 5
+    },
+    "braked": {
+      "v": 1.88292383739229,
+      "brake": 0.9612404689154856
+    },
+    "quiz": {
+      "id": 593,
+      "text": "Who is credited as an author of \u201cBlack Bottom Saints\u201d?",
+      "choices": [
+        "Douglas Turner Ward",
+        "Faith Ringgold",
+        "Alice Randall",
+        "Julius Lester"
+      ],
+      "answer": 2,
+      "seen": 1
+    },
+    "answered": {
+      "done": true,
+      "right": 1,
+      "wrong": 0,
+      "credits": 252,
+      "seen": 1
+    },
+    "errors": [],
+    "warnings": [],
+    "missing": []
+  }
+]

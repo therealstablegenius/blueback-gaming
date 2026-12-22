@@ -59,13 +59,14 @@ export class CitizenWorld {
     this.minds = ok ? d.minds || {} : {};        // focal id → mind
     this.trust = ok ? d.trust || {} : {};        // id → 0..1, their trust in you
     this.promises = ok ? d.promises || {} : {};  // id → { due, day, text, made }
-    this.homes = ok ? d.homes || {} : {};        // id → home state, for focal citizens and homes you have visited
+    this.homes = ok ? d.homes || {} : {};
+    this.cases = ok ? d.cases || [] : [];       // the last 50 small-claims cases        // id → home state, for focal citizens and homes you have visited
     this.n = ok ? d.n || 0 : 0; this.lastReflect = ok ? d.lastReflect ?? this.minute : this.minute; this.log = ok ? d.log || [] : [];
     for (const id of focalIds()) { this.minds[id] ||= this.newMind(id); this.home(id); }
   }
   get day() { return Math.floor(this.minute / 1440) + 1; }
   get hour() { return (this.minute % 1440) / 60; }
-  toJSON() { return { v: VERSION, minute: this.minute, moves: this.moves, cash: this.cash, applied: [...this.applied].slice(-2000), ledger: this.ledger, events: this.events, minds: this.minds, trust: this.trust, promises: this.promises, homes: this.homes, n: this.n, lastReflect: this.lastReflect, log: this.log }; }
+  toJSON() { return { v: VERSION, minute: this.minute, moves: this.moves, cash: this.cash, applied: [...this.applied].slice(-2000), ledger: this.ledger, events: this.events, minds: this.minds, trust: this.trust, promises: this.promises, homes: this.homes, cases: this.cases, n: this.n, lastReflect: this.lastReflect, log: this.log }; }
   save() { try { this.store(this.toJSON()); } catch { /* storage full or blocked: keep playing */ } }
 
   // ——— where people live ———
@@ -221,6 +222,7 @@ export class CitizenWorld {
   explain(id, topic = '') {
     const s = soul(id); if (!s) return ''; const q = String(topic).toLowerCase(), ev = this.eventsOf(id), m = this.minds[id], pr = this.promises[id], t = this.trust[id] ?? 0.5;
     const mv = ev.filter((e) => e.kind === 'move').at(-1);
+    const ct = ev.filter((e) => e.kind === 'court' || e.kind === 'jury').at(-1); if (/court|case|jury|sue|judge|trial/.test(q)) return ct ? ct.text : "I've never been to court. Never want to.";
     if (/move|sell|house|home|live/.test(q)) return mv ? mv.text : this.ownsHome(id) ? `I own my place. It would sell for about $${Math.round(homeValue(this.tileOf(id)) * 0.94).toLocaleString()} (play money).` : `I rent. I've got $${this.balance(id).toLocaleString()} saved, play money.`;
     if (/promise/.test(q)) return pr ? `You promised to ${pr.text}. ${pr.done === 'kept' ? 'And you did.' : pr.done === 'broken' ? "You didn't." : 'Still waiting.'} I trust you ${t > 0.66 ? 'a lot' : t < 0.34 ? 'not much' : 'some'}.` : 'You haven\'t promised me anything.';
     if (/remember|memor|happen/.test(q)) return ev.length ? ev.slice(-3).map((e) => `Day ${e.day}: ${e.text}`).join(' ') : 'Nothing much has happened to me yet.';

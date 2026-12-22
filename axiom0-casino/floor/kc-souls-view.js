@@ -102,7 +102,7 @@ export class SoulsView {
       else if (k === 'move' && s) this.moveHere(s.id);
       else if (k === 'inside' && s && this.enter) { this.toggle(false); this.enter(s.id); return; }
       else if (k === 'promise' && s) { const r = this.world.promise(s.id, 30); this.say(r.ok ? `You promised ${s.name} you'd come back within 30 game minutes (by ${clock(r.due)}).` : r.why); }
-      else if (k === 'ask' && s) { const t = this.world.explain(s.id, v) || line(s, v, this.oracle, this.book.of(s.id)); this.chat.push({ from: 'you', text: { why: 'Why are you doing that?', plans: 'What are your plans?', memories: 'What happened lately?', promise: 'About my promise…', house: 'How about your house?' }[v] || v }, { from: 'them', text: t, scripted: true }); }
+      else if (k === 'ask' && s) { const t = this.world.explain(s.id, v) || line(s, v, this.oracle, this.book.of(s.id)); this.chat.push({ from: 'you', text: { why: 'Why are you doing that?', plans: 'What are your plans?', memories: 'What happened lately?', promise: 'About my promise…', house: 'How about your house?', court: 'Ever been to court?' }[v] || v }, { from: 'them', text: t, scripted: true }); }
       else if (k === 'next') { this.focal = (this.focal + 1) % 100; this.select(focalIds()[this.focal]); }
       this.render();
     });
@@ -120,7 +120,7 @@ export class SoulsView {
     });
   }
   homeHtml(s, h) {
-    const w = this.world, here = this.here(), own = w.ownsHome(s.id), q = here && here !== w.tileOf(s.id) ? w.quote(s.id, here) : null, ask = ['why', 'plans', 'memories', 'promise', 'house'];
+    const w = this.world, here = this.here(), own = w.ownsHome(s.id), q = here && here !== w.tileOf(s.id) ? w.quote(s.id, here) : null, ask = ['why', 'plans', 'memories', 'promise', 'house', 'court'];
     return `<h3>Home</h3><p>${own ? 'Owns their house, worth about ' + money(homeValue(w.tileOf(s.id))) : 'Rents'} · ${money(w.balance(s.id))} saved · trusts you ${Math.round((w.trust[s.id] ?? 0.5) * 100)}%</p>
       ${q ? `<button class="main" data-do="move">${own ? 'Sell and move' : 'Move'} here</button> <small>${own ? 'sells for ' + money(q.sell) + ', ' : ''}${q.buy ? 'buys here for ' + money(q.price) : 'rents here (' + money(q.deposit) + ' deposit)'}</small>` : '<p class="note">To move them, search any address or fly anywhere on the map, then open them again.</p>'}
       <p class="note">Play money inside the game. Never real, never paid out.</p>
