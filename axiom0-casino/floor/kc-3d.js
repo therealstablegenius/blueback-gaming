@@ -53,8 +53,9 @@ async function prepare(tile) {
   const mat = new THREE.MeshStandardMaterial({ color: 0x5f6b4e, roughness: 1 }); tile.ground = new THREE.Mesh(g, mat); tile.ground.receiveShadow = !LOW; tile.ground.userData = { own: true, ground: true };
   drape(tile.ground, sw); // the photo arrives when it arrives
 }
+// The photo service has nothing past zoom 16, so every quality level asks for 16.
 async function drape(ground, sw) {
-  const z = LOW ? 16 : 17, S = LOW ? 512 : 1024, a = merc(sw.lat + GRID.dLat, sw.lon, z), b = merc(sw.lat, sw.lon + GRID.dLon, z), c = document.createElement('canvas'); c.width = c.height = S; const g = c.getContext('2d'), jobs = []; let any = 0;
+  const z = 16, S = LOW ? 512 : 1024, a = merc(sw.lat + GRID.dLat, sw.lon, z), b = merc(sw.lat, sw.lon + GRID.dLon, z), c = document.createElement('canvas'); c.width = c.height = S; const g = c.getContext('2d'), jobs = []; let any = 0;
   for (let x = Math.floor(a.x); x <= Math.floor(b.x); x++) for (let y = Math.floor(a.y); y <= Math.floor(b.y); y++) jobs.push(picture(IMAGERY_URL.replace('{z}', z).replace('{y}', y).replace('{x}', x)).then((img) => { if (!img) return; any++; const kx = S / (b.x - a.x), ky = S / (b.y - a.y); g.drawImage(img, (x - a.x) * kx, (y - a.y) * ky, kx + 0.7, ky + 0.7); }));
   await Promise.all(jobs); if (any < jobs.length) return; // a photo with holes is worse than plain ground
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; ground.userData.photo = t; shade(ground);
