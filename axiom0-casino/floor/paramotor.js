@@ -349,6 +349,7 @@ function loop(now) {
   else { const back = new THREE.Vector3(Math.sin(-st.look.yaw) * 0, 0, 0); void back; const yaw = pm.hdg + st.look.yaw, d = 18; const target = new THREE.Vector3(p.x - Math.sin(yaw) * d, p.y + 7 + st.look.pitch * 12, p.z + Math.cos(yaw) * d); if (camera.position.distanceTo(target) > 120) camera.position.copy(target); else camera.position.lerp(target, Math.min(1, dt * 3)); const gy = ground(camera.position.x, camera.position.z) + 1.5; if (camera.position.y < gy) camera.position.y = gy; camera.lookAt(p.x, p.y + 4, p.z); }
   // world streaming, light, sky
   const agl = Math.max(1, camera.position.y - ground(camera.position.x, camera.position.z));
+  missouri.overKC(terrain, camera.position.x, camera.position.z, agl, params.get('quality') === 'low');
   st.terrT = (st.terrT || 0) + dt; if (st.terrT > 1) { st.terrT = 0; terrain.around(camera.position.x, camera.position.z, agl > 2000 ? 2 : 1); if (terrainDirty) { terrainDirty = false; missouri.reground(terrain); for (const k of markers) k.m.position.y = ground(k.p.x, k.p.z); } }
   imagery.update(dt, camera.position.x, camera.position.z, agl);
   sun.position.set(camera.position.x + 200, camera.position.y + 500, camera.position.z + 150); sun.target.position.set(p.x, p.y, p.z);

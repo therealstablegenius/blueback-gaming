@@ -33,3 +33,5 @@ footer a { color: #f5b942; } #keys { color: #eef2f8; margin-right: 8px; }
   #tools { left: 12px; right: 12px; justify-content: space-between; } #tools button { padding: 8px 9px; flex: 1; }
   #card { bottom: 166px; right: 12px; width: auto; z-index: 2; } #pad { bottom: 172px; } #keys { display: none; } footer { white-space: normal; font-size: 10.5px; max-height: 38px; }
 }
+#flight { font-size: 17px; font-variant-numeric: tabular-nums; } #flight[hidden], #pad [hidden] { display: none; }
+#pad .air { font-weight: 700; font-size: 13px; }

@@ -1,10 +1,12 @@
 /* Shared vehicle models for the Blueback road games (Paseo, She Devil): coupe, fastback, suv, bike, semi, bus,
- * pickup, boat, plane. Each returns a THREE.Group facing +z with userData { L, W, seat, driver, lights, kind }. */
+ * pickup, boat, plane, plus the space-program garage (aero-vehicles.js) by model name. Each returns a THREE.Group facing +z with userData { L, W, seat, driver, lights, kind }. */
 import * as THREE from './three.module.js';
+import { buildAero, aeroModel } from './aero-vehicles.js';
 const M = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.7, ...o });
 const box = (g, w, h, d, m, x, y, z) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, y, z); b.castShadow = b.receiveShadow = true; g.add(b); return b; };
 const cyl = (g, r0, r1, h, m, x, y, z, seg = 16) => { const c = new THREE.Mesh(new THREE.CylinderGeometry(r0, r1, h, seg), m); c.position.set(x, y, z); c.castShadow = true; g.add(c); return c; };
 export function makeVehicle(kind, color = 0x888888, trim = 0xd4a54a) {
+  if (aeroModel(kind)) return buildAero(kind, color === 0x888888 ? undefined : color);
   const g = new THREE.Group(), paint = M(color, { metalness: 0.7, roughness: 0.28 }), glass = M(0x0b1220, { metalness: 0.5, roughness: 0.1 }), tire = M(0x111111, { roughness: 0.9 });
   const lights = []; const head = () => new THREE.MeshStandardMaterial({ color: 0xfff6dc, emissive: 0xfff6dc, emissiveIntensity: 0.2 }), tail = () => new THREE.MeshStandardMaterial({ color: 0x7f1d1d, emissive: 0xff2020, emissiveIntensity: 0.2 });
   const wheel = (x, z, r = 0.36, w = 0.28) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, w, 16), tire); m.rotation.z = Math.PI / 2; m.position.set(x, r, z); m.castShadow = true; g.add(m); return m; };

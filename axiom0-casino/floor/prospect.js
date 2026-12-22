@@ -16,6 +16,7 @@ import { buildOutside } from './prospect-outside.js';
 import { buildCoachwork, brickUV } from './prospect-render.js';
 import { CREW_RE, crewCode } from './heist-core.js';
 import { arriveCity } from './truth-ave-travel.js';
+import { buildAero } from './aero-vehicles.js';
 import { buildRunner, animateHuman } from './truth-ave-humans.js';
 import { createCopilot } from './ez-copilot.js';
 import { createJukebox } from './bb-music.js';
@@ -123,6 +124,7 @@ const hall = new THREE.Group(), garageShadows = []; scene.add(hall);
 }
 /* ---------------- the cars ---------------- */
 function buildRide(car) {
+  if (car.model) return buildAero(car.model);
   const g = buildCoachwork(car,{low:coarse});
   if (car.kind === 'van') for (const sx of [-1, 1]) {
     const lv = label('PROSPECT', 4.4, 0.7, '#' + car.trim.toString(16).padStart(6, '0'));
@@ -257,7 +259,7 @@ function rollOut(id) {
   const car = CARS.find((c) => c.id === $('pr-car').value) || CARS[0], job = STREET_JOBS.find((j) => j.id === id);
   let ok = false; patchSave((s) => { ok = !!startStreetJob(s, id, car.id); }); if (!ok) { toast('That job is above your rank.'); return; }
   toast(`Rolling out in the ${car.name}: ${job.name}. Start a run in Truth Ave and your car is waiting.`, 5000);
-  setTimeout(() => arriveCity('kc', { veh: car.drive, color: car.color, hp: 100, heat: 0 }), 900);
+  setTimeout(() => arriveCity('kc', { veh: car.drive, model: car.model, color: car.color, hp: 100, heat: 0 }), 900);
 }
 
 /* ---------------- the crew: same warehouse, together ---------------- */

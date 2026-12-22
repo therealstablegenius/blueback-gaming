@@ -10,6 +10,9 @@ import { rayAABB } from './truth-ave-core.js';
 import { PARKED_SPOTS } from './truth-ave-atlas.js';
 import { createProceduralMuscleCar, CAR_HARDPOINTS } from './truth-ave-musclecar.js';
 import { AerospaceVehicleCore } from './truth-ave-carphysics.js';
+import { AERO, aeroModel, buildAero } from './aero-vehicles.js';
+/** Parked spot number → a vehicle from the space-program garage. */
+export const AERO_SPOTS = { 1: 'orbiter', 3: 'crewcab', 5: 'valkyrie', 6: 'dually', 8: 'interceptor' };
 
 export function buildCar(color = 0x2b3a55) {
   const g = new THREE.Group();
@@ -96,39 +99,48 @@ const HORSE_TOP = 14; // m/s: a gallop
 export const gaitName = (v) => { const a = Math.abs(v); return a < 0.5 ? 'STANDING' : a < 3 ? 'WALK' : a < 7 ? 'TROT' : a < 11 ? 'CANTER' : 'GALLOP'; };
 const BIKE_COLORS = [0xb02222, 0x111111, 0xf5b942, 0x2d5a8a, 0xd9dbe0];
 
+const wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 export class VehicleSystem {
   constructor(scene) {
     this.scene = scene; this.cars = []; this.driving = null; this.stall = 0; this.field = 0;
     // Every third parked spot is a motorcycle, parked beside the curb; both steal the same way (V).
     PARKED_SPOTS.forEach(([x, z, yaw], i) => {
-      if (i % 3 === 2) this.add(x, z, yaw, BIKE_COLORS[(i / 3 | 0) % BIKE_COLORS.length], 'bike');
+      if (AERO_SPOTS[i]) this.add(x, z, yaw, undefined, AERO[AERO_SPOTS[i]].family, AERO_SPOTS[i]);
+      else if (i % 3 === 2) this.add(x, z, yaw, BIKE_COLORS[(i / 3 | 0) % BIKE_COLORS.length], 'bike');
       else this.add(x, z, yaw, [0x6b1d1d, 0x2b3a55, 0xd9dbe0, 0x3d4a3a, 0x8a8f96, 0x101418][this.cars.length % 6]);
     });
     this._near = [];
   }
-  add(x, z, yaw, color, kind = 'car') {
+  add(x, z, yaw, color, kind = 'car', model = null) {
+    const spec = aeroModel(model); if (spec) { kind = spec.family; color = Number.isFinite(color) ? color : spec.color; }
     // procedural PBR muscle car (clearcoat) or street bike, both driven by the 6-DOF aerospace vehicle core
     const bike = kind === 'bike', horse = kind === 'horse';
-    const mesh = horse ? buildHorse(color) : bike ? buildBike(color) : createProceduralMuscleCar({ paintColor: color }).root; mesh.position.set(x, horse ? 0 : 0.023, z); mesh.rotation.y = yaw; this.scene.add(mesh);
-    const car = { mesh, x, z, yaw, v: 0, kind, color, hw: horse ? 0.5 : bike ? 0.4 : 0.95, hl: horse ? 1.3 : bike ? 1.15 : 2.3, ridden: 0, phase: 0, collider: { minX: 0, maxX: 0, minZ: 0, maxZ: 0, maxY: 1.8, vx: 0, vz: 0, tag: 'PARKED' } };
+    const mesh = spec ? buildAero(model, color) : horse ? buildHorse(color) : bike ? buildBike(color) : createProceduralMuscleCar({ paintColor: color }).root; mesh.position.set(x, horse ? 0 : 0.023, z); mesh.rotation.y = yaw; this.scene.add(mesh);
+    const car = { mesh, x, z, yaw, v: 0, kind, model: spec ? model : null, color, hw: spec ? spec.W / 2 : horse ? 0.5 : bike ? 0.4 : 0.95, hl: spec ? spec.L / 2 : horse ? 1.3 : bike ? 1.15 : 2.3, ridden: 0, phase: 0, collider: { minX: 0, maxX: 0, minZ: 0, maxZ: 0, maxY: 1.8, vx: 0, vz: 0, tag: 'PARKED' } };
     this.updateCollider(car); this.cars.push(car); return car;
   }
   updateCollider(car) {
     const c = Math.abs(Math.cos(car.yaw)), s = Math.abs(Math.sin(car.yaw)), hx = car.hw * c + car.hl * s, hz = car.hw * s + car.hl * c;
     Object.assign(car.collider, { minX: car.x - hx, maxX: car.x + hx, minZ: car.z - hz, maxZ: car.z + hz, vx: Math.sin(car.yaw) * car.v, vz: Math.cos(car.yaw) * car.v });
   }
+  /** Call every frame: canopies and tailgates move, thrusters burn out and brakes cool on the ones you left. */
+  idle(dt) { for (const c of this.cars) if (c.model && c !== this.driving && c.shutIn !== undefined && c.shutIn > -3) { c.shutIn -= dt; if (c.shutIn < 0) c.mesh.userData.aero.opened = false; c.mesh.userData.aero.update(dt, {}); } }
+  remove(car) { this.cars = this.cars.filter((c) => c !== car); this.scene.remove(car.mesh); car.mesh.traverse((o) => o.isMesh && o.geometry.dispose()); }
+  /** Move a car somewhere else in one go (the ride panel). */
+  place(car, x, z, yaw) { Object.assign(car, { x, z, yaw, v: 0, yaw0: yaw }); car.phys?.setPose(x, z, yaw); car.mesh.position.set(x, 0.023, z); car.mesh.rotation.set(0, yaw, 0); this.updateCollider(car); }
   /** Parked/abandoned cars are solid to a runner on foot. */
   colliders() { return this.cars.filter((c) => c !== this.driving).map((c) => c.collider); }
   nearest(px, pz, r = 3.4) { let best = null, d0 = r; for (const c of this.cars) { const d = Math.hypot(c.x - px, c.z - pz); if (d < d0) { d0 = d; best = c; } } return best; }
   enter(car) {
     this.driving = car; car.v = 0; this.stall = 0;
     if (car.kind === 'horse') { car.mesh.userData.rider.visible = true; return; } // a horse has no engine core
-    car.phys = new AerospaceVehicleCore({ hardpoints: CAR_HARDPOINTS }); car.phys.setPose(car.x, car.z, car.yaw);
+    const spec = aeroModel(car.model); if (spec) car.mesh.userData.aero.opened = false;
+    car.phys = new AerospaceVehicleCore({ hardpoints: CAR_HARDPOINTS, ...(spec ? { topSpeed: spec.top, engineTorque: spec.pull } : {}) }); car.phys.setPose(car.x, car.z, car.yaw);
   }
   /** Returns a safe spot beside the driver's door. */
   exit(isFree) {
     const car = this.driving; if (!car) return null;
-    this.driving = null; car.v = 0; this.updateCollider(car);
+    this.driving = null; car.v = 0; this.updateCollider(car); if (car.model) { car.mesh.userData.aero.opened = true; car.shutIn = 6; } // canopy up, tailgate down
     if (car.kind === 'horse') { car.mesh.userData.rider.visible = false; for (const l of car.mesh.userData.legs) l.rotation.x = 0; }
     const lx = Math.cos(car.yaw), lz = -Math.sin(car.yaw);
     for (const side of [1, -1]) { const x = car.x + lx * 2.3 * side, z = car.z + lz * 2.3 * side; if (isFree(x, z)) return { x, z }; }
@@ -168,6 +180,8 @@ export class VehicleSystem {
     const P = car.phys || (this.enter(car), car.phys), vLong = P.forwardSpeed;
     // W: throttle (or brake when rolling backwards); S: brake, then reverse once stopped
     const f = this.stall > 0 ? Math.min(0, input.throttle) : input.throttle;
+    const spec = aeroModel(car.model), boost = !!(spec && input.boost && f > 0 && vLong > 3); // SHIFT: thrusters
+    if (spec) { P.topSpeed = spec.top * (boost ? 1.12 : 1); P.engineTorque = spec.pull * (boost ? spec.thrust : 1); }
     P.controls.throttle = f > 0 ? (vLong < -1 ? 0 : f) : (f < 0 && vLong < 1 ? f * 0.6 : 0);
     P.controls.brake = f < 0 && vLong >= 1 ? -f : f > 0 && vLong < -1 ? f : 0;
     P.controls.steer = -input.steer; P.controls.handbrake = input.handbrake ? 1 : 0;
@@ -185,7 +199,9 @@ export class VehicleSystem {
     if (hit) { this.lastImpact = Math.abs(P.forwardSpeed); P.bounce(px, pz); }
     car.x = P.x; car.z = P.z; car.yaw = P.yaw; car.v = P.forwardSpeed;
     P.syncThreeMesh(car.mesh, car.mesh.userData.wheels);
-    if (car.kind === 'bike') { // lean into the turn, spin the two real wheels
+    if (spec) car.mesh.userData.aero.update(dt, { v: car.v, steer: P.wheels[0][0], brake: Math.max(P.controls.brake, P.controls.handbrake), boost, ridden: true, turn: dt > 0 ? wrap(car.yaw - (car.yaw0 ?? car.yaw)) / dt : 0 });
+    car.yaw0 = car.yaw;
+    if (car.kind === 'bike' && !spec) { // lean into the turn, spin the two real wheels
       const u = car.mesh.userData, lean = THREE.MathUtils.clamp(input.steer * Math.min(1, Math.abs(car.v) / 12) * 0.42, -0.42, 0.42);
       u.body.rotation.z += (lean - u.body.rotation.z) * Math.min(1, dt * 6);
       for (const h of u.spin) h.rotation.x += car.v * dt / 0.34;

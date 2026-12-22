@@ -54,6 +54,7 @@ import { ESTATE } from './estates-data.js';
 import { ProspectMission } from './prospect-mission.js';
 import { LiveCity, StreetFurniture, kcMaterials, DISTRICTS, findPlace, tileAt, inCore, onGrid, KC_CREDIT } from './kc-live.js';
 import { createKCSky } from './kc-sky.js';
+import { AERO, aeroModel } from './aero-models.js';
 import { ProceduralVocalSynth, VOICE_PROFILES } from './truth-ave-vocal.js';
 import { SpatialVocalEmitter } from './truth-ave-spatial.js';
 import { SubtitleSyncHUD } from './truth-ave-subtitles.js';
@@ -76,7 +77,7 @@ renderLive(document.getElementById('live-feeds'), CITY.id, CITY.name.toUpperCase
 const arrival = takeArrival(CITY.id); // you drove in from I-70: same ride, same health, same heat
 function currentRide() {
   const d = vehicles && vehicles.driving;
-  return { veh: d ? d.kind : 'car', color: d && d.color, hp: state.phase === 'running' ? state.health : 100, heat: police ? police.heat : 0 };
+  return { ...(d && d.model ? { model: d.model } : {}), veh: d ? d.kind : 'car', color: d && d.color, hp: state.phase === 'running' ? state.health : 100, heat: police ? police.heat : 0 };
 }
 function hitTheHighway(to) {
   const ride = currentRide();
@@ -107,7 +108,7 @@ function buildHighway() { // called once the save has loaded (it shows your esta
   }
 }
 /* The rest of Kansas City: every street, building and address outside the mission map, loaded around you (kc-live.js). */
-let liveFurniture = null, riding = false;
+let liveFurniture = null, riding = false, liveRide = null, liveModel = aeroModel(params.get('ride')) ? params.get('ride') : null;
 let dropIn = (() => { const m = /^(-?\d+\.\d+),(-?\d+\.\d+)$/.exec(params.get('at') || ''); if (!m || CITY.id !== 'kc') return null; const t = tileAt(+m[1], +m[2]); return onGrid(t.c, t.r) ? { lat: +m[1], lon: +m[2] } : null; })();
 function startLiveCity() {
   if (params.get('live') === '0') return;
@@ -143,6 +144,7 @@ function buildDistrictPanel() {
     e.preventDefault(); const q = e.target.q.value.trim(); if (!q) return; say('Looking up ' + q + '…'); found.hidden = true;
     try { const hits = await findPlace(q); if (!hits.length) return say('No match. Try a street number and name, or a corner like 39th & Main.'); if (hits.length === 1) return rideTo(hits[0].lat, hits[0].lon, hits[0].label, say); found.replaceChildren(...hits.map((h) => button(h.label, h.lat, h.lon))); found.hidden = false; say('Pick one:'); } catch (err) { say(err.message); }
   });
+  const pick = document.createElement('label'); pick.className = 'kc-ride'; pick.textContent = 'Arrive in '; const sel = document.createElement('select'); sel.append(new Option('Muscle car', ''), ...Object.values(AERO).map((a) => new Option(a.name, a.id))); sel.value = liveModel || ''; sel.addEventListener('change', () => { liveModel = sel.value || null; }); pick.append(sel); box.querySelector('form').after(pick);
   box.querySelector('.fine').textContent = KC_CREDIT + '. Roofs, porches, colors and street widths are ours.';
 }
 /** Ride to a real place. Never a shortcut through the nine tasks: inside the mission map it only takes you home. */
@@ -160,9 +162,12 @@ async function rideTo(lat, lon, label, say = toast) {
     const h = wpPos(0); p = { x: h.x, z: h.z + 5, yaw: 0 }; label = 'the safe house. ' + label + ' is a drive from here';
   } else { riding = true; say('Loading ' + label + '…'); try { p = await live.arrive(lat, lon); } catch (err) { return say(err.message); } finally { riding = false; } if (state.phase !== 'running') return; }
   const d = vehicles?.driving;
-  if (d) { d.x = p.x; d.z = p.z; d.v = 0; d.yaw = p.yaw + Math.PI; }
+  if (d) vehicles.place(d, p.x, p.z, p.yaw + Math.PI);
   core.setPosition(p.x, p.z); yaw = p.yaw; pitch = 0; live.update(p.x, p.z);
-  if (!d && vehicles && !vehicles.cars.some((v) => Math.hypot(v.x - p.x, v.z - p.z) < 80)) vehicles.add(p.x + 3.2, p.z + 2, p.yaw + Math.PI, 0x8a1f2b, 'car');
+  if (!d && vehicles) { // the ride you picked is waiting; one at a time, so streets don't fill up with them
+    if (liveRide && vehicles.cars.includes(liveRide) && liveRide !== vehicles.driving) vehicles.remove(liveRide);
+    liveRide = vehicles.add(p.x + 3.2, p.z + 2, p.yaw + Math.PI, liveModel ? undefined : 0x8a1f2b, 'car', liveModel); liveRide.stolen = true;
+  }
   logEvent('RIDE', { lat: +lat.toFixed(5), lon: +lon.toFixed(5) });
   say('You are at ' + label + '.'); if (say !== toast) togglePause(false); toast('You are at ' + label + (p.street ? ' on ' + p.street : '') + '.');
 }
@@ -171,7 +176,7 @@ function applyArrival() {
   arrival.used = true;
   state.health = arrival.hp;
   const x = core.x + 2.6, z = core.z;
-  const car = vehicles.add(x, z, yaw + Math.PI, arrival.color, arrival.veh); car.stolen = true;
+  const car = vehicles.add(x, z, yaw + Math.PI, arrival.color, arrival.veh, arrival.model); car.stolen = true;
   toggleCar();
   if (arrival.heat > 0) police?.crime(arrival.heat, 0, 'HIGHWAY PATROL RADIOED AHEAD');
   toast(`Off I-70 at Exit ${arrival.via} — welcome to ${CITY.name}.${arrival.hp < 100 ? ` (${arrival.hp}% health)` : ''}${arrival.heat > 0 ? ' The Highway Patrol called ahead.' : ''} Pause (P) → THE HIGHWAY to drive on.`);
@@ -1043,7 +1048,7 @@ function updateCombatHud(force = false) {
   document.querySelectorAll('#touch .tac-btn').forEach((b) => { b.hidden = !tactical || !tactical.owned.includes(b.dataset.t); });
   const w = armory.equippedWeapon;
   if (state.carHud && vehicles && vehicles.driving) {
-    const ch = state.carHud; $('wp-name').textContent = vehicles.stall > 0 ? 'ENGINE DEAD — HOWARD' : vehicles.driving.kind === 'horse' ? "GUARD'S HORSE" : vehicles.driving.kind === 'bike' ? 'STREET BIKE' : 'MUSCLE INTERCEPTOR';
+    const ch = state.carHud; $('wp-name').textContent = vehicles.stall > 0 ? 'ENGINE DEAD — HOWARD' : vehicles.driving.model ? AERO[vehicles.driving.model].short : vehicles.driving.kind === 'horse' ? "GUARD'S HORSE" : vehicles.driving.kind === 'bike' ? 'STREET BIKE' : 'MUSCLE INTERCEPTOR';
     $('wp-ammo').className = ''; $('wp-ammo').textContent = `${ch.mph} MPH`; const hu = radio.headUnit(); $('wp-atts').textContent = vehicles.driving.kind === 'horse' ? `${ch.gear} · W gallop · S rein back · V dismount` : `GEAR ${ch.gear} · ${ch.rpm} RPM${hu ? ` · ♪ ${hu.freq} ${hu.name}: ${hu.now}` : ''} · [R] radio [ / ] tune`;
     return;
   }
@@ -1163,7 +1168,7 @@ function toggleCar() {
   vehicles.enter(car); document.body.classList.add('driving'); state.firing = false; armory.viewModel.visible = false;
   if (car.kind === 'horse') { audio.playTone(180, 0.25, 'triangle', 0.06); audio.caption('MOUNTED — W to gallop · S to rein back · A/D steer · V to dismount.', 4000); return; }
   if (car.kind !== 'bike') vehFX?.attach(car); v8.start(); radio.enterCar(car.mesh); if (radio.power) radio._apply(); ezDJ();
-  audio.playTone(90, 0.5, 'sawtooth', 0.08); audio.caption('DRIVING — W/S gas & brake · A/D steer · SPACE handbrake · V to get out. Tasks are done on foot.', 4000);
+  audio.playTone(90, 0.5, 'sawtooth', 0.08); audio.caption('DRIVING — W/S gas & brake · A/D steer · SPACE handbrake' + (car.model ? ' · SHIFT thrusters' : '') + ' · V to get out. Tasks are done on foot.', 4000);
 }
 function equipWeapon(id) {
   const item = ALL_WEAPONS.find((i) => i.id === id);
@@ -2108,10 +2113,10 @@ function animate() {
     const arrows = !state.tunerOpen; // arrow keys tune the dish while the tuner is open
     const forward = pad.x || pad.y ? pad.y : touchInput.active ? touchInput.y : (keys.KeyW || (arrows && keys.ArrowUp) ? 1 : 0) - (keys.KeyS || (arrows && keys.ArrowDown) ? 1 : 0);
     const right = pad.x || pad.y ? pad.x : touchInput.active ? touchInput.x : (keys.KeyD || (arrows && keys.ArrowRight) ? 1 : 0) - (keys.KeyA || (arrows && keys.ArrowLeft) ? 1 : 0);
-    const driving = vehicles && vehicles.driving;
+    const driving = vehicles && vehicles.driving; vehicles?.idle(dt);
     if (driving) {
       const T = atlas.truthAve, extra = T.open ? [{ minX: T.x - 5.6, maxX: T.x + 5.6, minZ: T.northZ - 2, maxZ: T.southZ + 2, maxY: 8 }] : [];
-      vehicles.drive(dt, { throttle: forward, steer: right, handbrake: !!keys.Space }, core.spatialIndex, (traffic ? traffic.colliders : []).concat(transit ? transit.colliders : [], extra, police ? police.colliders() : []), Math.min(howard.active ? howard.dist : Infinity, state.liveHoward ? state.liveHoward.d : Infinity));
+      vehicles.drive(dt, { throttle: forward, steer: right, handbrake: !!keys.Space, boost: !!(keys.ShiftLeft || keys.ShiftRight) || touchInput.sprint }, core.spatialIndex, (traffic ? traffic.colliders : []).concat(transit ? transit.colliders : [], extra, police ? police.colliders() : []), Math.min(howard.active ? howard.dist : Infinity, state.liveHoward ? state.liveHoward.d : Infinity));
       if (vehicles.lastImpact > 12) { hurt(Math.min(30, (vehicles.lastImpact - 12) * 2)); audio.thud(); }
       if (vehicles.lastImpact > 8 && police && police.units.some((u) => Math.hypot(u.x - driving.x, u.z - driving.z) < 5.5)) police.crime(1, 1, 'RAMMED A KCPD CRUISER');
       state.lastImpactShown = vehicles.lastImpact > 12 ? 1 : 0; vehicles.lastImpact = 0;

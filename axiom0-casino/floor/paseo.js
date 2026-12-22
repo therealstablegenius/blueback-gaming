@@ -194,10 +194,11 @@ const save0 = loadSave();
 let RIDE = rideById(params.get('ride') || paseoOf(save0).ride || (save0.prospect && save0.prospect.car) || '280zx');
 const her = () => buildHuman({ height: 1.68, build: 'lean', skin: 0x8a5a3c, top: 0x9f1239, jacket: 0x9f1239, legs: 0x9f1239, shoes: 0x111111, hair: 0x120d0a });
 const HER_NAME = 'Simone';
+const aeroIn = { gas: false, brake: false };
 const you = { s: 4, d: 4.2, rel: 0, v: 0, car: null, driverMan: null, date: null, crash: 0 };
 function buildYourRide() {
   if (you.car) scene.remove(you.car);
-  you.car = makeVehicle(RIDE.kind, RIDE.color, RIDE.trim || 0xd4a54a); scene.add(you.car); vehicles.push({ g: you.car, lights: you.car.userData.lights });
+  you.car = makeVehicle(RIDE.model || RIDE.kind, RIDE.color, RIDE.trim || 0xd4a54a); scene.add(you.car); vehicles.push({ g: you.car, lights: you.car.userData.lights });
   you.driverMan = buildRunner('marcus'); seatIn(you.car, you.driverMan, 'driver', 0.92); you.date = her(); seatIn(you.car, you.date, 'seat', 0.92); nightLights();
 }
 const howard = { s: -260, d: 0, v: 0, car: makeVehicle('coupe', 0x0b0b0e, 0xd4a54a), man: buildHoward(), lean: 0 };
@@ -338,6 +339,7 @@ function loop(now) {
   if (run.mode === 'drive') {
     const gas = (keys.has('KeyW') || keys.has('ArrowUp') ? 1 : 0) + tbtn.gas, brake = (keys.has('KeyS') || keys.has('ArrowDown') || keys.has('Space') ? 1 : 0) + tbtn.brake;
     const steer = ((keys.has('KeyD') || keys.has('ArrowRight') ? 1 : 0) + tbtn.right) - ((keys.has('KeyA') || keys.has('ArrowLeft') ? 1 : 0) + tbtn.left);
+    aeroIn.gas = !!gas; aeroIn.brake = !!brake;
     if (gas) you.v += RIDE.acc * (1 - you.v / RIDE.top) * dt; if (brake) you.v -= (you.v > 0.5 ? 16 : 4) * dt; if (!gas && !brake) you.v -= (0.6 + you.v * 0.012) * dt;
     you.v = clamp(you.v, -4, RIDE.top);
     you.rel += steer * RIDE.grip * dt * clamp(Math.abs(you.v) / 10, 0.25, 1.1); if (!steer) you.rel *= 1 - Math.min(1, dt * 1.6);
@@ -347,7 +349,8 @@ function loop(now) {
     you.s = clamp(you.s, 0, TOTAL - 2);
   }
   placeVehicle(you.car, you.s, you.d, you.rel);
-  if (RIDE.kind === 'bike') you.car.rotation.z = -you.rel * 0.6;
+  if (you.car.userData.aero) you.car.userData.aero.update(dt, { v: you.v, steer: -you.rel * 0.5, brake: aeroIn.brake ? 1 : 0, boost: aeroIn.gas && you.v > RIDE.top * 0.7, ridden: true, turn: -you.rel * 8.8 / Math.max(6, Math.abs(you.v)) });
+  else if (RIDE.kind === 'bike') you.car.rotation.z = -you.rel * 0.6;
   // traffic (and crashes)
   for (const c of traffic) {
     c.s += c.v * c.dir * dt;

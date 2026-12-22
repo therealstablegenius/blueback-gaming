@@ -12,6 +12,7 @@ import { EXITS, STOPS, RIVERS, BILLBOARDS, I70_LENGTH_MI, gpsAtMile } from './i7
 import { gamePointAtMile, gameTangentAtMile } from './i70-route.js';
 import { archGeometry } from './stl-landmarks.js';
 import { renderLive, regionForMile } from './live-feeds.js';
+import { AERO, buildAero, aeroModel } from './aero-vehicles.js';
 import { GATEWAYS, CITY_ORDER, CITY_GAME, tripDir, pendingDeparture, arriveCity } from './truth-ave-travel.js';
 import { createCopilot } from './ez-copilot.js';
 import { createJukebox, pickFor, placeForMile } from './bb-music.js';
@@ -342,22 +343,22 @@ function tripMode(from, to) {
     intro: `I-70 ${dir > 0 ? 'EAST' : 'WEST'} out of ${g0.name}. ${g1.name} is Exit ${g1.exit}${g1.spur ? `, then ${g1.spur}` : ''} — ★ STOP signs mark it. ${Math.round(Math.abs(g1.mile - g0.mile))} miles; stops for ${TRIP_FOOD[to] ? 'gas and food' : 'gas'} on the way.` };
 }
 let playerColor = 0xf5b942, rideIn = null;
-function rideOut() { return { veh: st.veh, color: playerColor, hp: Math.max(25, Math.round(100 - st.dmg)), heat: st.fled ? 1 : 0 }; }
+function rideOut() { return { veh: st.veh, ...(st.model ? { model: st.model } : {}), color: playerColor, hp: Math.max(25, Math.round(100 - st.dmg)), heat: st.fled ? 1 : 0 }; }
 function startTrip(from, to, ride = {}) {
   MODES.trip = tripMode(from, to); rideIn = ride;
   playerColor = Number.isFinite(ride.color) ? ride.color : 0xf5b942;
   RADAR = ride.heat > 0 ? 33.53 /* 75 mph */ : 35.76;
-  start('trip', ride.veh === 'bike' ? 'bike' : 'car');
+  start('trip', aeroModel(ride.model) ? ride.model : ride.veh === 'bike' ? 'bike' : 'car');
   if (Number.isFinite(ride.hp)) st.dmg = Math.max(0, Math.min(70, 100 - ride.hp));
   if (ride.heat > 0) setTimeout(() => toast(`Police radioed the Highway Patrol from ${GATEWAYS[from].name} — radar trips at 75 today.`, 4500), 6800);
 }
 function start(mode, veh) {
-  audioInit(); if (!jukebox) jukebox = createJukebox(); jukebox.warmUp(); st.musicPlace = null; st.mode = mode; st.veh = veh; const M = MODES[mode];
+  audioInit(); if (!jukebox) jukebox = createJukebox(); jukebox.warmUp(); st.musicPlace = null; st.mode = mode; st.model = aeroModel(veh) ? veh : null; veh = st.veh = st.model ? AERO[veh].family : veh; const M = MODES[mode];
   if (mode !== 'trip') { RADAR = 35.76; playerColor = 0xf5b942; rideIn = null; }
   st.fled = false; st.fledAny = false;
   Object.assign(st, { phase: 'drive', dir: M.dir, s: M.startMile * S, r: LANE_OUT, lv: 0, v: 0, fuel: 100, dmg: 0, time: 0, tickets: 0, crashes: 0, stops: 0, leg: 'out', carrying: null, warm: 0, chase: null, pulled: 0 });
   if (player) scene.remove(player);
-  player = veh === 'bike' ? makeBike(playerColor) : makeCar(playerColor);
+  player = st.model ? buildAero(st.model, rideIn ? playerColor : undefined) : veh === 'bike' ? makeBike(playerColor) : makeCar(playerColor);
   if (NIGHT) addPlayerHeadlamp(player, veh === 'bike');
   scene.add(player);
   traffic.forEach((c) => spawn(c, st.s, false)); troopers.forEach((t) => Object.assign(t, { s: t.home, v: 0, state: 'parked' }));
@@ -392,7 +393,7 @@ function openStop(t) {
 }
 function arrive(goal) {
   const M = MODES[st.mode]; st.carrying = M.carry; beep(880, 0.15); beep(1320, 0.2);
-  const tOut = st.time, key = st.mode + '-' + st.veh;
+  const tOut = st.time, key = st.mode + '-' + (st.model || st.veh);
   st.best[key] = Math.min(st.best[key] || 1e9, tOut); try { localStorage.setItem('bb-i70-best', JSON.stringify(st.best)); } catch { /* */ }
   $('i70-stop').hidden = true;
   showEnd(M.arrive, `${M.label} — first leg: ${fmtT(tOut)} · ${st.tickets} ticket${st.tickets === 1 ? '' : 's'} · ${st.crashes} crash${st.crashes === 1 ? '' : 'es'} · ${st.stops} stop${st.stops === 1 ? '' : 's'}. You've got ${M.carry}. ${M.kids ? 'The handoff went fine — car seats buckled in.' : ''}`, true);
@@ -443,7 +444,7 @@ function endChase() { if (!st.chase) return; const t = st.chase; t.state = 'retu
 const tmp = new THREE.Vector3(), camPos = new THREE.Vector3(), camLook = new THREE.Vector3();
 let radarBeep = 0;
 function step(dt) {
-  const V = VEH[st.veh], inp = input();
+  const V = st.model ? AERO[st.model].road : VEH[st.veh], inp = input();
   if (st.pulled > 0) { st.pulled -= dt; st.v = Math.max(0, st.v - 25 * dt); if (st.pulled <= 0) { $('i70-pulled').hidden = true; } }
   else {
     const top = st.fuel > 0 ? V.top : 6;
@@ -511,11 +512,12 @@ function step(dt) {
   // place the player
   pos(st.s, pd, 0, player.position);
   const f = frame(st.s).t; const yaw = Math.atan2(f.x * st.dir, f.z * st.dir) - Math.atan2(st.lv, Math.max(st.v, 4)) * 1;
-  player.rotation.set(0, yaw, st.veh === 'bike' ? -st.lv * 0.09 : 0);
+  if (st.model) { player.rotation.set(0, yaw, 0); player.userData.aero.update(dt, { v: st.v, steer: -st.lv * 0.03, brake: st.v < (st.lastV ?? 0) - 6 * dt ? 1 : 0, boost: st.v > 47, ridden: true, turn: -st.lv * 1.1 / Math.max(st.v, 8) }); st.lastV = st.v; }
+  else player.rotation.set(0, yaw, st.veh === 'bike' ? -st.lv * 0.09 : 0);
   if (st.msgT > 0 && (st.msgT -= dt) <= 0) $('i70-toast').hidden = true;
 }
 function crash(c) {
-  const V = VEH[st.veh]; if (st.crashCd > 0) return; st.crashCd = 1.2;
+  const V = st.model ? AERO[st.model].road : VEH[st.veh]; if (st.crashCd > 0) return; st.crashCd = 1.2;
   st.v *= V.crashKeep; st.lv = (st.r > c.r ? 1 : -1) * 6; st.dmg += V.dmg; st.crashes++; beep(120, 0.3, 0.12);
   c.v *= 0.6; c.r += st.r > c.r ? -1.5 : 1.5;
   if (st.dmg >= 100) { st.time += 30; st.dmg = 40; st.v = 0; toast(st.veh === 'bike' ? 'You laid it down. Tow truck and road rash: +30 s.' : 'Totaled. Tow truck to the shoulder: +30 s.', 4200); }

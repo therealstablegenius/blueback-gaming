@@ -22,7 +22,7 @@ await floor('gnc-apn-guidance.js'); await floor('bb-music.js'); // the city prof
 await floor('bb-store.js'); const CITYMOD = await floor('truth-ave-city.js');
 await floor('local-city-streets.js'); await floor('london-crossings.js');
 await floor('truth-ave-humans.js'); await floor('estate-equine.js'); await floor('truth-ave-arsenal.js'); await floor('truth-ave-musclecar.js'); await floor('truth-ave-carphysics.js'); // modules other floor modules import
-await floor('i70-route.js');
+await floor('i70-route.js'); await floor('aero-models.js'); await floor('aero-vehicles.js'); await floor('kc-grid.js'); await floor('kc-live.js');
 
 test('Q64.64 fixed point round-trips positive and negative metres', () => {
  for (const v of [0, 1.75, -0.25, 285.4368, -622.1, 1743.25, -1e-6]) assert.ok(Math.abs(C.Q64.toFloat(C.Q64.fromFloat(v)) - v) < 1e-9, String(v));
@@ -1305,7 +1305,7 @@ test('PASEO: the real route, Howard and his lines, the fight, the mansion one-on
  assert.equal(P.releaseQuality(0.82), 1); assert.equal(P.releaseQuality(0.3), 0); assert.equal(P.shotPoints(7), 2); assert.equal(P.shotPoints(3), 1); assert.equal(P.HOOPS.toWin, 7);
  assert.equal(P.babyName(1), 'Paseo Rice'); assert.equal(P.babyName(17), 'Paseo 2 Rice');
  // the rides, the traffic mix: cars, bikes, semis, buses
- assert.deepEqual(P.RIDES.map((r) => r.kind).sort(), ['bike', 'coupe', 'fastback', 'semi', 'suv']); assert.equal(P.trafficKind(0.99), 'bus'); assert.equal(P.trafficKind(0.7), 'bike');
+ assert.deepEqual(P.RIDES.filter((r) => !r.model).map((r) => r.kind).sort(), ['bike', 'coupe', 'fastback', 'semi', 'suv']); assert.equal(P.RIDES.filter((r) => r.model).length, 5); assert.equal(P.trafficKind(0.99), 'bus'); assert.equal(P.trafficKind(0.7), 'bike');
  // the pay and the Prospect credit
  assert.equal(P.datePay({ finished: true, fightsWon: 2, peakSwoon: 40 }), 700); assert.equal(P.datePay({ finished: false }), 0);
  assert.ok((await floor('prospect-core.js')).WORLD_JOBS.some((j) => j.id === 'date' && j.href === '/paseo'));
