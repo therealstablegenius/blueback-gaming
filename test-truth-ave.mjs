@@ -1571,7 +1571,7 @@ test('London original asset preview streams 16 verified model payloads and both 
 });
 test('Phones: only the controller stays on screen; every read-out pulls up from one drawer', async () => {
  const fs = await import('node:fs'), F = 'axiom0-casino/floor/', H = await floor('phone-hud.js');
- const later = ['.rf-bars', '.rf-status', '#es-gps', '#es-farm', '#es-credit', '#es-chase', '#nightmare']; // estates.js and London's nightmare panel makes these as you play
+ const later = ['.rf-bars', '.rf-status', '#es-gps', '#es-farm', '#es-credit', '#es-chase', '#nightmare', '.sync-sub']; // the games make these as you play
  for (const [page, cfg] of Object.entries(H.SCREENS)) {
   const html = fs.readFileSync(F + page + '.html', 'utf8'); assert.match(html, /src="phone-hud\.js"/, page); assert.match(html, /href="phone-hud\.css"/, page);
   assert.ok(html.indexOf('phone-hud.js') > html.indexOf(page === 'index' ? 'src="walk.js"' : `${page}.js"`), page + ': loads after its game');
@@ -2000,4 +2000,11 @@ test('store editions: own app identity, no storefronts, songs or casino doors, a
  assert.equal(u.protocol + u.pathname, 'mailto:therealhowardrice@gmail.com'); assert.deepEqual([...u.searchParams.keys()], ['subject', 'body']); assert.ok(u.searchParams.get('body').includes('Bad & Co')); assert.ok(!u.searchParams.get('body').includes('> a\r'));
  const P = await import('./src/site-assets.ts'); assert.ok(P.sitePagePolicy('/casino-floor/truth-ave-store-ldn.html'));
  assert.match(read('phone-hud.js'), /-store/); assert.doesNotMatch(read('game-sw.js'), /axiom-shell/);
+});
+test('On-screen text: every werewolf city shares one HUD layout, and street talk never covers it', async () => {
+ const { readFileSync: read } = await import('node:fs'), F = 'axiom0-casino/floor/', css = read(F + 'truth-ave.css', 'utf8'), js = read(F + 'truth-ave.js', 'utf8'), wolf = read(F + 'london-nightmare.js', 'utf8');
+ assert.match(js, /if \(CITY\.werewolf\) document\.body\.dataset\.wolf = ''/); assert.match(js, /if \(!CITY\.werewolf && CITY\.id !== 'kc'\)/, 'only one script places COMMS');
+ assert.ok(!css.includes('[data-city="ldn"]'), 'layout rules reach the whole tour, not London alone');
+ assert.match(wolf, /q\('body > \.sync-sub'\); if \(talk\) msgs\.append\(talk\)/); assert.match(css, /#ldn-msgs > \.sync-sub \{ position: static/);
+ assert.match(css, /body\.ph-on #talk-btn \{ left: 8px; right: auto/, 'the phone talk button stays off the action buttons');
 });

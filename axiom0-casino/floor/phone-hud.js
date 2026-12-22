@@ -9,7 +9,7 @@
 // msgs: short messages. alerts: warnings that make ☰ pulse while they are up.
 export const SCREENS = Object.freeze({
   'truth-ave': { live: ['#touch'], panels: [['MAP', '#minimap,#compass'], ['TASKS', '.task-box,#nightmare'], ['HEALTH', '.bars'], ['GEAR', '#weapon-panel,#tac-belt,#combat-top,#killfeed'], ['INFO', '#entity-alert,.telemetry-box,#osm-credit']],
-    msgs: '#voice-caption,#event-toast', alerts: '#entity-alert' },
+    msgs: '#voice-caption,#event-toast,.sync-sub,#talk-hud', alerts: '#entity-alert' },
   'killa-city': { live: ['#touch'], panels: [['HEALTH', '#kc-vitals'], ['GEAR', '#weapon-panel,#tac-belt'], ['MISSION', '#kc-extract,#combat-top,#killfeed'], ['BOARD', '#kc-leaderboard']], msgs: '#kc-banner,#voice-caption,#event-toast', alerts: '#kc-boss' },
   i70: { live: ['#i70-hud'], panels: [['SPEED', '.i70-dash'], ['TRIP', '.i70-left,.i70-top'], ['LIVE', null, '#i70-live-btn']], msgs: '#i70-toast', alerts: '' },
   estates: { live: ['#es-hud', '#es-fly'], panels: [['GAUGES', '#es-cluster'], ['RADIO', '#es-radio'], ['PLACE', '#es-where,#es-gps,#es-farm,#es-credit'], ['MISSION', '#es-mission,#es-chase'], ['HEALTH', '.rf-bars']], msgs: '#es-toast,.rf-status', alerts: '#es-chase' },
