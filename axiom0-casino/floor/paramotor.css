@@ -38,3 +38,26 @@ body.pm-help .pm-help { display: block; }
 .pm-touch { position: fixed; right: 12px; bottom: 12px; z-index: 21; display: none; flex-wrap: wrap; gap: 6px; width: 330px; justify-content: flex-end; }
 .pm-touch button { min-width: 62px; height: 46px; border-radius: 12px; background: rgba(6,10,18,.65); border: 1px solid rgba(56,189,248,.5); color: #fff; font: 700 11px system-ui; }
 @media (pointer: coarse) { .pm-touch { display: flex; } .pm-inst { width: 230px; font-size: 11px; } #pm-map { width: 230px; height: 123px; top: 170px; } }
+
+/* Flight controls: safe-area spacing, visible focus, and a compact grid on touch devices. */
+.pm-panel { box-sizing: border-box; max-height: 90dvh; }
+.pm-btn:focus-visible,.pm-touch button:focus-visible,.pm-keys summary:focus-visible { outline: 2px solid #f5b942; outline-offset: 2px; }
+.pm-touch button { touch-action: none; user-select: none; min-width: 44px; min-height: 44px; padding: 0 4px; box-sizing: border-box; }
+.pm-touch button:active { background: rgba(30,70,105,.94); border-color: #f5b942; }
+@media (pointer: coarse) {
+  .pm-touch { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); width: min(380px,calc(100vw - 16px)); right: 8px; bottom: max(12px,env(safe-area-inset-bottom)); gap: 4px; }
+  .pm-touch button { font-size: 10px; width: 100%; height: 44px; }
+  .pm-panel { padding: 16px; }
+  .pm-panel h1 { font-size: clamp(32px,10vw,50px); }
+  .pm-toast, .pm-ground { box-sizing:border-box; width:min(90vw,640px); }
+}
+@media (pointer: coarse) and (orientation: landscape) {
+  .pm-touch { grid-template-columns: repeat(6,minmax(0,1fr)); width: min(480px,calc(100vw - 16px)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #pm-fuel.low,.pm-chase.hot { animation:none; }
+}
+
+@media (pointer: fine) {
+  .pm-credit { max-width: min(35vw,460px); text-align: right; line-height: 1.15; }
+}

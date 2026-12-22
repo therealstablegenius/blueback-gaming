@@ -194,7 +194,7 @@ const you = { s: 3, d: 0, rel: 0, v: 0, h: 0, obj: null, rider: null, duck: fals
 function setMode(mode) {
   if (you.obj) scene.remove(you.obj); you.mode = mode;
   if (mode === 'foot') { you.obj = buildRunner('marcus'); you.rider = you.obj; }
-  else { const kind = { car: 'fastback', bike: 'bike', truck: 'pickup', boat: 'boat', plane: 'plane' }[mode]; you.obj = makeVehicle(kind, { car: 0xb91c1c, bike: 0x1e3a8a, truck: 0x334155, boat: 0xf8fafc, plane: 0xfacc15 }[mode]); you.rider = buildRunner('marcus'); const p = you.obj.userData.driver; you.rider.position.copy(p); you.rider.position.y -= 0.8; you.rider.scale.setScalar(0.92); you.obj.add(you.rider); }
+  else { const kind = { car: 'fastback', bike: 'interceptor', truck: 'crewcab', boat: 'boat', plane: 'plane' }[mode]; you.obj = makeVehicle(kind, { car: 0xb91c1c, bike: 0x1e3a8a, truck: 0x475569, boat: 0xf8fafc, plane: 0xfacc15 }[mode]); you.rider = buildRunner('marcus'); const p = you.obj.userData.driver; you.rider.position.copy(p); you.rider.position.y -= 0.8; you.rider.scale.setScalar(0.92); you.obj.add(you.rider); }
   scene.add(you.obj);
 }
 
@@ -376,7 +376,7 @@ function loop(now) {
     wisps.forEach((w, i) => { w.visible = fx.wisps; if (w.visible) { const s = clamp(you.s + 14 + i * 9, 0, W.L - 1); pose(s, Math.sin(tt + i) * W.half * 0.3, w.position); w.position.y = (you.mode === 'plane' ? you.h : 1.4) + Math.sin(tt * 3 + i) * 0.4; } });
   }
   // place you
-  if (W.group) { placeObj(you.obj, you.s, you.d, you.rel, you.h); if (you.mode === 'bike') you.obj.rotation.z = -you.rel * 0.6; if (you.mode === 'plane') { you.obj.rotation.z = -you.rel * 0.9; you.obj.rotation.x = 0; if (you.obj.userData.prop) you.obj.userData.prop.rotation.z += dt * (10 + you.v); } if (you.mode === 'boat') { you.obj.position.y = 0.05 + Math.sin(tt * 2) * 0.08; you.obj.rotation.z = Math.sin(tt * 1.3) * 0.04 - you.rel * 0.25; } if (you.mode === 'foot') animateHuman(you.obj, dt, Math.abs(you.v), run.hex / 100); else { animateHuman(you.rider, dt, 0, 0); you.rider.position.y = you.obj.userData.driver.y - 0.8 - (you.duck ? 0.45 : 0); } }
+  if (W.group) { placeObj(you.obj, you.s, you.d, you.rel, you.h); if (you.obj.userData.aero) you.obj.userData.aero.update(dt, { v: you.v, steer: -you.rel * 0.5, ridden: true, turn: -you.rel * 8.8 / Math.max(6, Math.abs(you.v)) }); if (you.mode === 'plane') { you.obj.rotation.z = -you.rel * 0.9; you.obj.rotation.x = 0; if (you.obj.userData.prop) you.obj.userData.prop.rotation.z += dt * (10 + you.v); } if (you.mode === 'boat') { you.obj.position.y = 0.05 + Math.sin(tt * 2) * 0.08; you.obj.rotation.z = Math.sin(tt * 1.3) * 0.04 - you.rel * 0.25; } if (you.mode === 'foot') animateHuman(you.obj, dt, Math.abs(you.v), run.hex / 100); else { animateHuman(you.rider, dt, 0, 0); you.rider.position.y = you.obj.userData.driver.y - 0.8 - (you.duck ? 0.45 : 0); } }
   // lights at night follow you
   if (night && W.lamps.length) { let i0 = 0; for (let i = 0; i < W.lamps.length; i++) if (W.lamps[i].distanceTo(you.obj.position) < 40) { i0 = i; break; } lampPool.forEach((l, j) => { const p = W.lamps[Math.min(W.lamps.length - 1, i0 + j)]; l.position.set(p.x, 6.8, p.z); l.intensity = 60; }); } else lampPool.forEach((l) => { l.intensity = 0; });
   // the camera

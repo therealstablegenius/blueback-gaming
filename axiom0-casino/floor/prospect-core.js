@@ -7,6 +7,7 @@
  *  PROSPECT to BOSS and opens bigger jobs. Crews of up to five share the warehouse under a code.
  *  AFK are Blueback test tokens: no real money.
  */
+import { AERO } from './aero-models.js';
 export const SAVE_KEY = 'bb-truth-ave-v1';
 /** The garage. Howard's own cars, then the crew vans. */
 export const CARS = Object.freeze([
@@ -15,6 +16,7 @@ export const CARS = Object.freeze([
   { id: 'escalade', name: '2007 Cadillac Escalade ESV', note: 'The mobile broadcast rig', kind: 'suv', color: 0x111114, trim: 0xc0c6cc, drive: 'car' },
   { id: 'van1', name: 'Crew Van 1 · Sprinter', note: 'PROSPECT livery, room for the whole crew', kind: 'van', color: 0x16181d, trim: 0xd4a54a, drive: 'car' },
   { id: 'van2', name: 'Crew Van 2 · Sprinter', note: 'The equipment van', kind: 'van', color: 0xe5e7eb, trim: 0x16181d, drive: 'car' },
+  ...['orbiter', 'dually', 'valkyrie'].map((id) => ({ id, name: AERO[id].name, note: AERO[id].note, kind: 'aero', model: id, color: AERO[id].color, trim: AERO[id].trim, drive: AERO[id].family })),
 ]);
 export const RANKS = Object.freeze([
   { name: 'PROSPECT', rep: 0 }, { name: 'RUNNER', rep: 300 }, { name: 'ASSOCIATE', rep: 900 }, { name: 'LIEUTENANT', rep: 2000 }, { name: 'BOSS', rep: 4000 },
@@ -111,7 +113,7 @@ export const WAREHOUSE = Object.freeze({
   ],
   // interior walls [x0, z0, x1, z1] with doorway gaps
   walls: [[12, -18, 12, -9], [12, -5, 12, 9], [12, 13, 12, 18], [12, 0, 18, 0], [22, 0, 32, 0], [-8, 4, -4, 4], [4, 4, 12, 4]],
-  carSlots: [{ x: -27, z: -12 }, { x: -27, z: -2 }, { x: -27, z: 8 }, { x: -15, z: -12 }, { x: -15, z: 2 }],
+  carSlots: [{ x: -27, z: -12 }, { x: -27, z: -2 }, { x: -27, z: 8 }, { x: -15, z: -12 }, { x: -15, z: 2 }, { x: -21, z: -12 }, { x: -21, z: 8 }, { x: -15, z: 12 }],
   spawn: { x: -4, z: 9 },
 });
 export function roomAt(x, z) { return WAREHOUSE.rooms.find((r) => x >= r.x0 && x <= r.x1 && z >= r.z0 && z <= r.z1) || null; }

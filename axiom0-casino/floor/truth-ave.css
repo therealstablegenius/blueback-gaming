@@ -504,3 +504,18 @@ body[data-city="kc"]:not(.ph-on) #event-toast { top: 25vh; max-width: 30vw; }
 body[data-city="kc"]:not(.ph-on) #ez-nav { top: 112px; max-width: 36vw; }
 #bass-wrap { display: block; margin-top: 8px; font-size: 11px; letter-spacing: .06em; } #bass-wrap input { vertical-align: middle; width: 120px; }
 .audio-note { font-size: 10px; opacity: .7; margin: 4px 0; }
+
+/* Kansas City districts and address search (pause menu) */
+.kc-go { margin: 12px 0 4px; text-align: left; }
+.kc-go h3 { margin: 0 0 6px; color: #f5b942; font-size: 14px; letter-spacing: 0; }
+.kc-go form { display: flex; gap: 6px; }
+.kc-go input { flex: 1; min-width: 0; padding: 10px 12px; font-size: 16px; color: #eef2f8; background: #0b0f18; border: 1px solid #4b5566; border-radius: 8px; }
+.kc-go button { padding: 9px 12px; font-size: 13px; color: #eef2f8; background: #161d2b; border: 1px solid #4b5566; border-radius: 8px; cursor: pointer; }
+.kc-go button:hover, .kc-go button:focus-visible, .kc-go input:focus-visible { border-color: #f5b942; outline: 2px solid #f5b942; outline-offset: 1px; }
+.kc-go .kc-places { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 6px; margin-top: 8px; }
+.kc-go .kc-places button { text-align: left; }
+.kc-go p { margin: 8px 0 0; color: #a8b3c4; font-size: 12px; line-height: 1.45; }
+.kc-go a { color: #93c5fd; }
+body:has(#pause-modal:not(.hidden)) #voice-caption { visibility: hidden; } /* the pause menu is for reading */
+
+#kc-go .kc-ride{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:14px}#kc-go .kc-ride select{min-height:44px;flex:1;font:inherit;padding:6px 8px;border-radius:6px;background:#12161f;color:#fff;border:1px solid #566074}

@@ -18,6 +18,7 @@ import { createQuizVoice } from './bullet-quiz-voice.js';
 import { createJukebox } from './bb-music.js';
 import { heistJob } from './heist-hook.js';
 import { createKCSky } from './kc-sky.js';
+import { buildAero, AERO_IDS } from './aero-vehicles.js';
 import { createRecord } from './run-record.js';
 const record = createRecord({ game: 'Show Me Bullet', state: () => [{ phase: st.phase, dir: st.dir, s: st.s, rate: st.rate, turn: st.turn, notch: st.notch, horned: st.horned, riders: st.riders.length }, tr], playing: () => st.phase === 'run' }); // counted time, full-state hash, SHA-256 seals
 
@@ -161,7 +162,7 @@ function buildVehicle(type) {
   const L = type === 'car' ? 1.4 : type === 'semi' ? 7 : 5.5; for (const z of [-L, L]) for (const sd of [-1, 1]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.45, 0.3, 10), tire); w.rotation.z = Math.PI / 2; w.position.set(sd * 1.1, 0.45, z); g.add(w); }
   g.traverse((o) => { if (o.isMesh) o.castShadow = true; }); return g;
 }
-const traffic = Array.from({ length: 70 }, (_, k) => { const type = k % 7 === 0 ? 'bus' : k % 3 === 0 ? 'semi' : 'car', m = buildVehicle(type); scene.add(m); const dir = k % 2 ? 1 : -1; return { m, type, dir, lane: rnd(0, 1) < 0.5 ? 0 : 1, s: 0, v: (type === 'car' ? rnd(68, 80) : rnd(62, 70)) / MPH, init: false }; });
+const traffic = Array.from({ length: 70 }, (_, k) => { const type = k % 7 === 0 ? 'bus' : k % 3 === 0 ? 'semi' : 'car', m = k % 14 === 1 ? buildAero(AERO_IDS[(k - 1) / 14]) : buildVehicle(type); scene.add(m); const dir = k % 2 ? 1 : -1; return { m, type, dir, lane: rnd(0, 1) < 0.5 ? 0 : 1, s: 0, v: (type === 'car' ? rnd(68, 80) : rnd(62, 70)) / MPH, init: false }; });
 function streamTraffic(dt, rs) {
   for (const c of traffic) {
     if (!c.init || Math.abs(c.s - rs) > 5000) { c.s = rs + rnd(-1500, 5000); c.init = true; }

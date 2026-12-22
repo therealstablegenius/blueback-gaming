@@ -9,6 +9,7 @@
  * Coordinates below are hall-local metres; the front door is at +z.
  */
 import * as THREE from './three.module.js';
+import { HowardShift } from './howard-shift.js';
 
 export const HALL = { x0: -30, x1: 30, z0: -44, z1: 24, h: 9 };
 const DIVIDER_Z = -12, ARCH = 6, DOOR = 3.6, DOOR_H = 4.6;
@@ -17,6 +18,7 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matc
 let root, opts;
 let ezmerelda, tvScreen, roulette, meterBars = [];
 const dealers = [];
+let shift = null;
 const obstacles = []; // {x, z, r} hall-local circles
 const portals = [];
 /* ---------- canvas surfaces: paint, carpet, marble, wood ---------- */
@@ -716,7 +718,7 @@ function buildExterior() {
   const marquee = textSprite('BLUEBACK CASINO', '#ffd28a', 60, 12);
   marquee.material.toneMapped = false; marquee.material.color.setScalar(1.6);
   marquee.position.set(0, h - .9, Z1 + .4); root.add(marquee);
-  const sub = textSprite('HOWARD DEALS · EZMERELDA HOSTS', '#9fe8bb', 34, 7);
+  const sub = textSprite('EVERY TABLE · ONE DEALER', '#9fe8bb', 34, 7);
   sub.position.set(0, DOOR_H + 1.35, Z1 + 4.15); root.add(sub);
   const lamp = new THREE.PointLight(0xffc878, 40, 18, 1.6); lamp.position.set(0, DOOR_H - .2, Z1 + 3); root.add(lamp);
 }
@@ -784,15 +786,18 @@ let lastEzAsk = -1e9;
 
 // p = visitor position in hall-local metres. Returns true while inside.
 export function updateCasinoHall(t, dt, p) {
+  // One employee: he deals whichever table you are at, and the others wait (howard-shift.js).
+  const heading = p.yaw === undefined ? null : { x: p.x, z: p.z, dx: -Math.sin(p.yaw), dz: -Math.cos(p.yaw) };
+  if (heading) { shift ||= new HowardShift(dealers.map((d) => d.userData), { reach: 7, far: 26 }); const on = shift.update(dt, heading, !hallInside(p)); dealers.forEach((d, i) => { d.visible = i === on.at && on.up > 0.01; d.userData.sink = i === on.at ? -2.3 * (1 - on.up) : 0; }); }
   for (const d of dealers) {
-    const { face, x, z, phase } = d.userData;
+    const { face, x, z, phase, sink = 0 } = d.userData;
     const want = Math.atan2(p.x - x, p.z - z);
     let delta = want - face;
     delta = Math.atan2(Math.sin(delta), Math.cos(delta));
     const near = Math.hypot(p.x - x, p.z - z) < 12;
     const target = face + (near ? Math.max(-1.1, Math.min(1.1, delta)) : 0);
     d.rotation.y += (target - d.rotation.y) * Math.min(1, dt * 3);
-    if (!reducedMotion) d.position.y = Math.sin(t * 1.3 + phase) * 0.012;
+    d.position.y = sink + (reducedMotion ? 0 : Math.sin(t * 1.3 + phase) * 0.012);
   }
   if (!reducedMotion) {
     const loop = 90, phase = (t % loop) / loop, n = ezStops.length - 1;

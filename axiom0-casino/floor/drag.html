@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Drag Howard Against the World | Blueback Gaming</title>
+<meta name="description" content="A quarter-mile drag race around the world, with Howard waiting at the end. Race the ladder, a friend on the same keyboard, or a friend anywhere by link.">
+<link rel="stylesheet" href="./walk-kit.css"><link rel="stylesheet" href="./drag.css">
+</head>
+<body>
+<canvas id="view" aria-label="Drag strip"></canvas>
+<div id="dash" hidden><div id="tach"><i id="needle"></i><i id="zone"></i></div><b id="mph">0 mph</b><span id="gear">Gear 1</span><span id="burst">Thrusters ready</span></div>
+<div id="tree" hidden aria-hidden="true"><i></i><i></i><i></i><i class="g"></i></div>
+<div id="btns" hidden><button id="b-burst">Thrusters</button><button id="b-go" class="go">GO</button></div>
+<section id="menu" class="card mid"><h1>Drag Howard Against the World</h1><p id="who"></p><div id="pick" class="row" role="group" aria-label="Your ride"></div><div class="row acts"><button id="race" class="go">Race</button><button id="two">Two players, one keyboard</button><a class="b" href="/causeway">Causeway</a></div><p class="keys">Space or GO: leave on green, then shift near the top of the dial. B or Thrusters: one burst. Second player: Enter and P. <a class="fine" href="/privacy/drag-howard">Privacy</a></p></section>
+<section id="end" class="card mid" hidden><h1 id="end-t"></h1><p id="end-b"></p><p id="fact"></p><div class="row acts"><button id="next" class="go">Next</button><button id="share">Copy a link to race this run</button><button id="back">Change ride</button></div><p id="shared" role="status"></p></section>
+<p id="say" role="status"></p>
+<script type="module" src="./drag.js"></script>
+</body>
+</html>

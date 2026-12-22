@@ -36,11 +36,12 @@ import { nextOpening } from './truth-ave-openings.js';
 import { loadSettings, applySubtitles, installRemap, GamepadInput, renderSettings, diff } from './game-input.js';
 import { AXIOM_ARMORY_CATALOG, AxiomArmorySystem, SHIELD_KNOCKBACK, SHIELD_STUN } from './truth-ave-armory.js';
 import { AxiomNetClient } from './truth-ave-net.js';
+import { playfab } from './bb-playfab.js';
 import { TransitSystem } from './truth-ave-transit.js';
 import { ApexSwarmCognition, SwarmWallCollider } from './truth-ave-swarm.js';
 import { ClipRecorder, ClipPlayer, pickMime } from './truth-ave-clip.js';
 import { paseoFountain, skylineLandmark, kitOn, QUALITY_LOW, worldPBR } from './kc-kit.js';
-import { reserveStorefronts, placeStorefronts } from './kc-storefronts.js';
+import { reserveStorefronts, placeStorefronts, StoreClerk } from './kc-storefronts.js';
 import { CITY, cityText } from './truth-ave-city.js';
 import { buildCitySet } from './stl-landmarks.js';
 import { renderLive } from './live-feeds.js';
@@ -52,7 +53,10 @@ import { ARTISTS, pickFor } from './bb-music.js';
 import { GATEWAYS, CITY_ORDER, tripMiles, leaveCity, takeArrival } from './truth-ave-travel.js';
 import { ESTATE } from './estates-data.js';
 import { ProspectMission } from './prospect-mission.js';
+import { LiveCity, StreetFurniture, kcMaterials, DISTRICTS, findPlace, tileAt, inCore, onGrid, KC_CREDIT } from './kc-live.js';
 import { createKCSky } from './kc-sky.js';
+import { AERO, aeroModel } from './aero-models.js';
+import { StreetPeople } from './kc-people.js';
 import { ProceduralVocalSynth, VOICE_PROFILES } from './truth-ave-vocal.js';
 import { SpatialVocalEmitter } from './truth-ave-spatial.js';
 import { SubtitleSyncHUD } from './truth-ave-subtitles.js';
@@ -75,7 +79,7 @@ renderLive(document.getElementById('live-feeds'), CITY.id, CITY.name.toUpperCase
 const arrival = takeArrival(CITY.id); // you drove in from I-70: same ride, same health, same heat
 function currentRide() {
   const d = vehicles && vehicles.driving;
-  return { veh: d ? d.kind : 'car', color: d && d.color, hp: state.phase === 'running' ? state.health : 100, heat: police ? police.heat : 0 };
+  return { ...(d && d.model ? { model: d.model } : {}), veh: d ? d.kind : 'car', color: d && d.color, hp: state.phase === 'running' ? state.health : 100, heat: police ? police.heat : 0 };
 }
 function hitTheHighway(to) {
   const ride = currentRide();
@@ -105,12 +109,76 @@ function buildHighway() { // called once the save has loaded (it shows your esta
     box.append(a);
   }
 }
+/* The rest of Kansas City: every street, building and address outside the mission map, loaded around you (kc-live.js). */
+let liveFurniture = null, livePeople = null, riding = false, liveRide = null, liveModel = aeroModel(params.get('ride')) ? params.get('ride') : null;
+let dropIn = (() => { const m = /^(-?\d+\.\d+),(-?\d+\.\d+)$/.exec(params.get('at') || ''); if (!m || CITY.id !== 'kc') return null; const t = tileAt(+m[1], +m[2]); return onGrid(t.c, t.r) ? { lat: +m[1], lon: +m[2] } : null; })();
+function startLiveCity() {
+  if (params.get('live') === '0') return;
+  const hall = atlas.latLonToMeters(39.0997, -94.5786);
+  const live = new LiveCity(scene, atlas.geo, {
+    materials: kcMaterials(WINDOW_LIGHTS), ring: LOW ? 1 : 2, skip: inCore, shadows: !LOW, detail: !LOW,
+    omit: (b) => kcSkyline && Math.hypot(b.x - hall.x, b.z - hall.z) < 45, // our City Hall model stands here
+    onTile: (t) => {
+      for (const s of t.streets) for (let i = 1; i < s.pts.length; i++) atlas.roadSegments.push({ streetName: s.name.toUpperCase(), x1: s.pts[i - 1].x, z1: s.pts[i - 1].z, x2: s.pts[i].x, z2: s.pts[i].z, width: s.width, arterial: s.arterial, localOSM: true, live: t });
+      for (const c of t.colliders) { c.live = t; atlas.colliders.push(c); core?.addCollider(c); }
+    },
+    offTile: (t) => {
+      for (let i = atlas.roadSegments.length - 1; i >= 0; i--) if (atlas.roadSegments[i].live === t) atlas.roadSegments.splice(i, 1);
+      atlas.colliders = atlas.colliders.filter((c) => c.live !== t); core?.spatialIndex.removeWhere((c) => c.live === t);
+    },
+  });
+  live.inMission = (x, z) => { const t = live.tileOf(x, z); return inCore(t.c, t.r); };
+  atlas.liveCity = live; liveFurniture = new StreetFurniture(scene, live, LOW ? { corners: 3, numbers: 8 } : {}); livePeople = new StreetPeople(scene, live, { max: LOW ? 60 : 220, reach: LOW ? 90 : 130 });
+  atlas.federalBuildings = async () => { // OpenStreetMap is down: raise the mission map from FEMA/ORNL outlines instead
+    const jobs = []; for (let c = 44; c <= 47; c++) for (let r = 67; r <= 73; r++) jobs.push(live.store.load(c, r));
+    const got = await Promise.race([Promise.all(jobs), new Promise((_, no) => setTimeout(() => no(Error('slow')), 20000))]);
+    return got.flatMap((t) => (t ? t.buildings : []));
+  };
+  buildDistrictPanel();
+}
+function buildDistrictPanel() {
+  const box = $('kc-go'); box.hidden = false;
+  box.innerHTML = '<h3>Go anywhere in Kansas City</h3><form><input name="q" maxlength="100" autocomplete="off" placeholder="2701 Prospect Ave, or 39th & Main" aria-label="Address or corner"><button>Go</button></form><div class="kc-found kc-places" hidden></div><div class="kc-places kc-list"></div><p class="web-only"><a href="/kc-3d">See the whole city on the 3D map</a></p><p role="status"></p><p class="fine"></p>';
+  const say = (t) => { box.querySelector('[role=status]').textContent = t; }, found = box.querySelector('.kc-found');
+  const button = (label, lat, lon) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.addEventListener('click', () => rideTo(lat, lon, label, say)); return b; };
+  box.querySelector('.kc-list').append(...DISTRICTS.map((d) => button(d.name, d.lat, d.lon)));
+  box.querySelector('form').addEventListener('submit', async (e) => {
+    e.preventDefault(); const q = e.target.q.value.trim(); if (!q) return; say('Looking up ' + q + '…'); found.hidden = true;
+    try { const hits = await findPlace(q); if (!hits.length) return say('No match. Try a street number and name, or a corner like 39th & Main.'); if (hits.length === 1) return rideTo(hits[0].lat, hits[0].lon, hits[0].label, say); found.replaceChildren(...hits.map((h) => button(h.label, h.lat, h.lon))); found.hidden = false; say('Pick one:'); } catch (err) { say(err.message); }
+  });
+  const pick = document.createElement('label'); pick.className = 'kc-ride'; pick.textContent = 'Arrive in '; const sel = document.createElement('select'); sel.append(new Option('Muscle car', ''), ...Object.values(AERO).map((a) => new Option(a.name, a.id))); sel.value = liveModel || ''; sel.addEventListener('change', () => { liveModel = sel.value || null; }); pick.append(sel); box.querySelector('form').after(pick);
+  box.querySelector('.fine').textContent = KC_CREDIT + '. Roofs, porches, colors and street widths are ours.';
+}
+/** Ride to a real place. Never a shortcut through the nine tasks: inside the mission map it only takes you home. */
+async function rideTo(lat, lon, label, say = toast) {
+  const live = atlas.liveCity, t = tileAt(lat, lon);
+  if (!live || !core || state.phase !== 'running') return say('Start a run first.');
+  if (riding) return;
+  if (howard.active) return say('Howard is awake. Lose him first.');
+  if (police?.heat > 0) return say('Police are on you. Lose them first.');
+  if (state.inTruth || state.truthOpen) return say('The Fold is open. Finish it first.');
+  if (!onGrid(t.c, t.r)) return say('That is outside the Kansas City map.');
+  let p;
+  if (inCore(t.c, t.r)) {
+    if (live.inMission(core.x, core.z)) return say(label + ' is in the mission map. Walk or drive there.');
+    const h = wpPos(0); p = { x: h.x, z: h.z + 5, yaw: 0 }; label = 'the safe house. ' + label + ' is a drive from here';
+  } else { riding = true; say('Loading ' + label + '…'); try { p = await live.arrive(lat, lon); } catch (err) { return say(err.message); } finally { riding = false; } if (state.phase !== 'running') return; }
+  const d = vehicles?.driving;
+  if (d) vehicles.place(d, p.x, p.z, p.along ?? p.yaw + Math.PI); // cars point down the street, not at the house
+  core.setPosition(p.x, p.z); yaw = p.yaw; pitch = 0; live.update(p.x, p.z);
+  if (!d && vehicles) { // the ride you picked is waiting; one at a time, so streets don't fill up with them
+    if (liveRide && vehicles.cars.includes(liveRide) && liveRide !== vehicles.driving) vehicles.remove(liveRide);
+    liveRide = vehicles.add(p.x + Math.cos(p.yaw) * 2.8, p.z - Math.sin(p.yaw) * 2.8, p.along ?? p.yaw + Math.PI, liveModel ? undefined : 0x8a1f2b, 'car', liveModel); liveRide.stolen = true;
+  }
+  logEvent('RIDE', { lat: +lat.toFixed(5), lon: +lon.toFixed(5) });
+  say('You are at ' + label + '.'); if (say !== toast) togglePause(false); toast('You are at ' + label + (p.street ? ' on ' + p.street : '') + '.');
+}
 function applyArrival() {
   if (!arrival || arrival.used || state.mode === 'howard' || !vehicles) return;
   arrival.used = true;
   state.health = arrival.hp;
   const x = core.x + 2.6, z = core.z;
-  const car = vehicles.add(x, z, yaw + Math.PI, arrival.color, arrival.veh); car.stolen = true;
+  const car = vehicles.add(x, z, yaw + Math.PI, arrival.color, arrival.veh, arrival.model); car.stolen = true;
   toggleCar();
   if (arrival.heat > 0) police?.crime(arrival.heat, 0, 'HIGHWAY PATROL RADIOED AHEAD');
   toast(`Off I-70 at Exit ${arrival.via} — welcome to ${CITY.name}.${arrival.hp < 100 ? ` (${arrival.hp}% health)` : ''}${arrival.heat > 0 ? ' The Highway Patrol called ahead.' : ''} Pause (P) → THE HIGHWAY to drive on.`);
@@ -190,7 +258,7 @@ if (CITY.story) {
 }
 
 // Each city edition is its own game with its own privacy policy (deploy/policies.mjs); the Terms page is Truth Ave's.
-const CITY_POLICY = { stl: 'river-ledger', como: 'ash-ledger', jc: 'walls-ledger', ldn: 'werewolf-in-london' }[CITY.id];
+const CITY_POLICY = { stl: 'river-ledger', como: 'ash-ledger', jc: 'walls-ledger', ldn: 'werewolf-in-london', dxb: 'werewolf-in-dubai', cpt: 'werewolf-in-cape-town', tyo: 'werewolf-in-tokyo', anc: 'werewolf-in-anchorage' }[CITY.id];
 if (CITY_POLICY) { const line = document.getElementById('legal-line'), a = document.createElement('a'), t = document.createElement('a'); a.href = '/privacy/' + CITY_POLICY; a.textContent = 'Privacy Policy'; t.href = '/casino-floor/truth-ave-terms.html'; t.textContent = 'Terms of Service'; if (line) line.replaceChildren(CITY.game + ' ', t, ' · ', a); }
 const SAVE_KEY = 'bb-truth-ave-v1';
 function loadSave() {
@@ -201,7 +269,9 @@ const save = loadSave();
 if (!/^[a-f0-9]{24}$/.test(save.rid || '')) save.rid = [...crypto.getRandomValues(new Uint8Array(12))].map((b) => b.toString(16).padStart(2, '0')).join('');
 buildHighway();
 function setSoul(v, at = Date.now()) { if (save.soul !== v) { save.soul = v; save.boundAt = at; } }
-function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch { /* private mode: progress lasts this visit */ } renderAfk(); }
+function persist() { save._at = Date.now(); try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch { /* private mode: progress lasts this visit */ } playfab.push(SAVE_KEY, save); renderAfk(); }
+// PlayFab cloud save (Azure): the newer of the local and cloud copies wins. Off until a Title ID is set in bb-playfab.js.
+if (playfab.enabled) playfab.sync(SAVE_KEY, save).then((best) => { if (best !== save) { Object.assign(save, best); try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch { /* */ } renderAfk(); } });
 /** One wallet, one number: every AFK readout (HUD, combat bar, store, Gunsmith) shows the same balance, same format. */
 const fmtAfk = (n) => Math.floor(Number(n) || 0).toLocaleString('en-US');
 let shownAfk = null;
@@ -310,7 +380,7 @@ const net = new AxiomNetClient(scene, {
   onRescuer: (name) => { save.afk += 250; state.earned += 250; persist(); audio.chord(700); audio.caption(`CO-OP RESCUE: you freed ${name}. +250 AFK rescue bounty.`, 5000); updateHUD(); },
 });
 const seals = new SealChain(); // SHA-256 seal over every tick of a run, one block a second
-let core = null, waypoints = [], baseColliders = [], storefronts = [];
+let core = null, waypoints = [], baseColliders = [], storefronts = [], storeClerk = null;
 const state = {
   phase: 'loading', paused: false, character: 'marcus', taskIndex: 0, progress: 0, fragments: 0,
   truthOpen: false, inTruth: false, truthEnteredAt: 0, truthTraversed: false, soulSevered: false,
@@ -826,7 +896,7 @@ function updateNightmare(dt, driving) {
     else if (e.t === 'win') {
       save.afk += e.s.reward; state.earned += e.s.reward; persist(); L.gain(e.s.id === 1 ? 100 : 25); state.health = Math.min(100, state.health + 25); audio.chord(660); flash(0.4);
       audio.speak(e.s.win); toast(`NIGHTMARE ${e.s.id}/9 SURVIVED · +${e.s.reward} AFK${e.s.item ? ' · ' + e.s.item : ''}`); logEvent('NIGHTMARE_DONE', { id: e.s.id }); updateHUD();
-      setTimeout(() => { if (running() && !run.active) audio.caption('TRUE LONDON — ' + e.s.fact, 9000); }, Math.max(6000, e.s.win.length * 75 + 500));
+      setTimeout(() => { if (running() && !run.active) audio.caption('TRUE ' + CITY.name.toUpperCase() + ' — ' + e.s.fact, 9000); }, Math.max(6000, e.s.win.length * 75 + 500));
       if (e.s.id === 1) setTimeout(() => { if (running()) toast('Your claws are out. Press F to turn into the wolf.'); }, 4600);
     } else if (e.t === 'lose') { audio.speak(e.s.lose); audio.thud(); } else if (e.t === 'leave') audio.caption('The nightmare folds shut behind you. It will keep.', 3000);
     else if (e.t === 'hurt') hurt(e.n * diff(settings).dmg, e); else if (e.t === 'warp') core.setPosition(e.x, e.z);
@@ -982,7 +1052,7 @@ function updateCombatHud(force = false) {
   document.querySelectorAll('#touch .tac-btn').forEach((b) => { b.hidden = !tactical || !tactical.owned.includes(b.dataset.t); });
   const w = armory.equippedWeapon;
   if (state.carHud && vehicles && vehicles.driving) {
-    const ch = state.carHud; $('wp-name').textContent = vehicles.stall > 0 ? 'ENGINE DEAD — HOWARD' : vehicles.driving.kind === 'horse' ? "GUARD'S HORSE" : vehicles.driving.kind === 'bike' ? 'STREET BIKE' : 'MUSCLE INTERCEPTOR';
+    const ch = state.carHud; $('wp-name').textContent = vehicles.stall > 0 ? 'ENGINE DEAD — HOWARD' : vehicles.driving.model ? AERO[vehicles.driving.model].short : vehicles.driving.kind === 'horse' ? "GUARD'S HORSE" : vehicles.driving.kind === 'bike' ? 'STREET BIKE' : 'MUSCLE INTERCEPTOR';
     $('wp-ammo').className = ''; $('wp-ammo').textContent = `${ch.mph} MPH`; const hu = radio.headUnit(); $('wp-atts').textContent = vehicles.driving.kind === 'horse' ? `${ch.gear} · W gallop · S rein back · V dismount` : `GEAR ${ch.gear} · ${ch.rpm} RPM${hu ? ` · ♪ ${hu.freq} ${hu.name}: ${hu.now}` : ''} · [R] radio [ / ] tune`;
     return;
   }
@@ -1102,7 +1172,7 @@ function toggleCar() {
   vehicles.enter(car); document.body.classList.add('driving'); state.firing = false; armory.viewModel.visible = false;
   if (car.kind === 'horse') { audio.playTone(180, 0.25, 'triangle', 0.06); audio.caption('MOUNTED — W to gallop · S to rein back · A/D steer · V to dismount.', 4000); return; }
   if (car.kind !== 'bike') vehFX?.attach(car); v8.start(); radio.enterCar(car.mesh); if (radio.power) radio._apply(); ezDJ();
-  audio.playTone(90, 0.5, 'sawtooth', 0.08); audio.caption('DRIVING — W/S gas & brake · A/D steer · SPACE handbrake · V to get out. Tasks are done on foot.', 4000);
+  audio.playTone(90, 0.5, 'sawtooth', 0.08); audio.caption('DRIVING — W/S gas & brake · A/D steer · SPACE handbrake' + (car.model ? ' · SHIFT thrusters' : '') + ' · V to get out. Tasks are done on foot.', 4000);
 }
 function equipWeapon(id) {
   const item = ALL_WEAPONS.find((i) => i.id === id);
@@ -1304,6 +1374,7 @@ function startRun(mode = 'runner') {
   net.connect({ rid: save.rid, name: save.callsign || (mode === 'howard' ? 'Howard' : RUNNERS[state.character].name), character: state.character, role: mode, bound: mode === 'runner' && save.soul === 'bound', boundAt: save.boundAt || 0 });
   if (state.boundStart) net.event('sentinel');
   applyArrival();
+  if (dropIn && mode !== 'howard') { const d = dropIn; dropIn = null; rideTo(d.lat, d.lon, 'your spot on the map'); }
 }
 
 function resetToIntro() {
@@ -1818,6 +1889,7 @@ async function triggerEnding(type) {
     title.textContent = 'YOU BELONG TO HOWARD FOREVER'; script = SCENE_SCRIPTS.captured;
     setSoul('bound'); flash(1); net.event('claimed', 0, state.capturedBy || undefined);
   }
+  if (type === 'winWithSoul' || type === 'winWithoutSoul') { playfab.stat('best_time_' + CITY.id, Math.round(state.runTime * 1000)); playfab.event('run_won', { city: CITY.id, soul: type === 'winWithSoul', seconds: Math.round(state.runTime) }); }
   if (type === 'winWithSoul' || type === 'winWithoutSoul') { save.best = save.best ? Math.min(save.best, state.runTime) : state.runTime; if (CITY.id === 'ldn') save.london = { ...(save.london || {}), best: save.london?.best ? Math.min(save.london.best, state.runTime) : state.runTime }; }
   persist();
   if (nightmare && type === 'winWithSoul') { const n = nightmare.run.done.size; if (nightmare.run.whole) { title.textContent = 'HOME, WHOLE, WITH THE WOLF ON YOUR SIDE'; script += ' ' + CITY.story.winWhole; } tag.textContent += ` // NIGHTMARES ${n}/9`; }
@@ -1882,6 +1954,7 @@ function locationReadout(pose) {
   for (const q of atlas.pois || []) { const d = Math.hypot(q.x - point.x, q.z - point.z); if (d < nearD) { nearD = d; nearPoi = q; } }
   const street = nearPoi && loc.street === 'OFF STREET' ? 'AT ' + nearPoi.name.toUpperCase() : loc.street;
   state.street = loc.street;
+  $('kc-address').hidden = !loc.address; $('kc-address').textContent = loc.address ? 'NEAREST ADDRESS · ' + loc.address.toUpperCase() : '';
   $('hud-street').textContent = street;
   const latN = Number(loc.lat), lonN = Number(loc.lon);
   $('hud-gps').textContent = `${Math.abs(latN).toFixed(6)}°${latN >= 0 ? 'N' : 'S'}, ${Math.abs(lonN).toFixed(6)}°${lonN >= 0 ? 'E' : 'W'}`;
@@ -2023,6 +2096,10 @@ function animate() {
     $('car-radio').classList.toggle('tap', radio.blocked && radio.on);
     if (radio.fellBack && !state.radioNoted) { state.radioNoted = true; toast(`Car radio: YouTube won't play these songs outside YouTube — playing ${radio.deck.hasFiles ? 'your files' : 'the built-in KC beat'}. Load your own MP3s in the pause menu (P).`); }
   }
+  if (atlas.liveCity && core && state.phase === 'running') {
+    const p = vehicles?.driving || core; atlas.liveCity.update(p.x, p.z); liveFurniture.update(p.x, p.z); livePeople.update(dt, p.x, p.z);
+    const g = atlas.groundMesh; if (Math.hypot(p.x - g.position.x, p.z - g.position.z) > 900) g.position.set(Math.round(p.x / 100) * 100, 0, Math.round(p.z / 100) * 100);
+  }
   if (atlas.fountainWater) atlas.fountainWater.material.emissiveIntensity = 0.5 + Math.sin(t * 2) * 0.15;
 
   if (state.phase === 'intro' || state.phase === 'loading') {
@@ -2041,10 +2118,10 @@ function animate() {
     const arrows = !state.tunerOpen; // arrow keys tune the dish while the tuner is open
     const forward = pad.x || pad.y ? pad.y : touchInput.active ? touchInput.y : (keys.KeyW || (arrows && keys.ArrowUp) ? 1 : 0) - (keys.KeyS || (arrows && keys.ArrowDown) ? 1 : 0);
     const right = pad.x || pad.y ? pad.x : touchInput.active ? touchInput.x : (keys.KeyD || (arrows && keys.ArrowRight) ? 1 : 0) - (keys.KeyA || (arrows && keys.ArrowLeft) ? 1 : 0);
-    const driving = vehicles && vehicles.driving;
+    const driving = vehicles && vehicles.driving; vehicles?.idle(dt); storeClerk?.update(dt, { x: core.x, z: core.z, dx: -Math.sin(yaw), dz: -Math.cos(yaw) }, howard.active || state.mode === 'howard');
     if (driving) {
       const T = atlas.truthAve, extra = T.open ? [{ minX: T.x - 5.6, maxX: T.x + 5.6, minZ: T.northZ - 2, maxZ: T.southZ + 2, maxY: 8 }] : [];
-      vehicles.drive(dt, { throttle: forward, steer: right, handbrake: !!keys.Space }, core.spatialIndex, (traffic ? traffic.colliders : []).concat(transit ? transit.colliders : [], extra, police ? police.colliders() : []), Math.min(howard.active ? howard.dist : Infinity, state.liveHoward ? state.liveHoward.d : Infinity));
+      vehicles.drive(dt, { throttle: forward, steer: right, handbrake: !!keys.Space, boost: !!(keys.ShiftLeft || keys.ShiftRight) || touchInput.sprint }, core.spatialIndex, (traffic ? traffic.colliders : []).concat(transit ? transit.colliders : [], extra, police ? police.colliders() : []), Math.min(howard.active ? howard.dist : Infinity, state.liveHoward ? state.liveHoward.d : Infinity));
       if (vehicles.lastImpact > 12) { hurt(Math.min(30, (vehicles.lastImpact - 12) * 2)); audio.thud(); }
       if (vehicles.lastImpact > 8 && police && police.units.some((u) => Math.hypot(u.x - driving.x, u.z - driving.z) < 5.5)) police.crime(1, 1, 'RAMMED A KCPD CRUISER');
       state.lastImpactShown = vehicles.lastImpact > 12 ? 1 : 0; vehicles.lastImpact = 0;
@@ -2332,6 +2409,7 @@ async function boot() {
     const { makeKCMap } = await import('./kc-streets.js');
     atlas.kcMap = makeKCMap(atlas.geo);
     $('kc-source').hidden = false;
+    startLiveCity();
     // Keep the controller drawer in charge of phone layout.
     if (!document.body.classList.contains('ph-on')) {
       document.querySelector('.center-top').prepend($('combat-top'));
@@ -2348,7 +2426,7 @@ async function boot() {
     const fountain = wpPos(3);
     paseoFountain(scene, fountain.x, fountain.z, 6, atlas.fountainParts).catch(() => {});
   }
-  storefronts = placeStorefronts(atlas, scene, lots, (c) => { if (core) core.addCollider(c); });
+  storefronts = placeStorefronts(atlas, scene, lots, (c) => { if (core) core.addCollider(c); }); if (storefronts.length) storeClerk = new StoreClerk(scene, storefronts, { build: buildHoward, say: (t) => audio.caption(t, 4200) });
   // Task 8's pod stands in the mouth between the two storefronts, just south of the arch.
   waypoints[7].worldPos = { x: atlas.truthAve.x, z: atlas.truthAve.southZ + 4 };
   waypoints[8].worldPos = { x: atlas.truthAve.x, z: waypoints[8].worldPos.z };
@@ -2380,6 +2458,7 @@ async function boot() {
       composer.addPass(new fx.OutputPass());
     } catch { composer = null; }
   }
+  if (atlas.liveCity) Object.assign(atlas.liveCity.materials, { road: atlas.mats.asphalt, walk: atlas.mats.sidewalk, line: atlas.mats.laneMarking, brick: atlas.mats.brickBuilding, stone: atlas.mats.limestoneBuilding, glass: atlas.mats.glassTower });
   buildPods(); buildDecoys(); buildSentinels(); buildLineup();
   transit = new TransitSystem(scene, atlas.kcMap?.lanes);
   traffic = new CityTraffic(scene, atlas.roadSegments, { low: LOW, audio, lanes: atlas.kcMap?.lanes });
@@ -2398,7 +2477,7 @@ async function boot() {
   if (atlas.osmStatus === 'live' || atlas.londonStreetCount) $('osm-credit').hidden = false;
   if (atlas.localStreetCount && CITY.id !== 'ldn') $('kc-credit').textContent = 'Local streets · US Census TIGER/Line 2025' + (CITY.id === 'stl' ? ' and © OpenStreetMap contributors' : '') + '. Simplified arterials remain approximate. Live buildings and businesses · © OpenStreetMap contributors. Weather · Open-Meteo.';
   const src = atlas.kcMap
-    ? 'US Census TIGER/Line 2025 · ' + atlas.kcMap.count + ' streets · ' + (atlas.osmStatus === 'live' ? 'OpenStreetMap buildings' : 'simulated buildings')
+    ? 'US Census TIGER/Line 2025 · ' + atlas.kcMap.count + ' streets · ' + (atlas.osmStatus === 'live' ? 'OpenStreetMap buildings' : atlas.osmStatus === 'federal' ? 'FEMA/ORNL buildings' : 'simulated buildings')
     : atlas.localStreetCount ? (CITY.id === 'ldn' ? 'locally bundled OpenStreetMap streets' : CITY.id === 'stl' ? 'local TIGER/Line and OpenStreetMap streets' : 'local US Census TIGER/Line streets') + ' · approximate arterials · ' + (atlas.osmStatus === 'live' ? 'OpenStreetMap buildings' : 'simulated buildings')
     : atlas.osmStatus === 'live' ? `live OpenStreetMap (${atlas.osmCount} buildings)` : 'offline KC block grid (OpenStreetMap unreachable)';
   const sunNote = { day: 'daylight', golden: 'golden hour', night: 'night' }[state.lightPhase] || '';
@@ -2505,4 +2584,4 @@ var tubeTick = (() => {
   };
 })();
 var talkTick = () => { const c = talk.conv; if (c?.holding) $('talk-level').style.transform = 'scaleX(' + Math.min(1, c.mic.level * 9).toFixed(2) + ')'; };
-window.TruthAve = { city: CITY.id, get talk() { return talk; }, get tubes() { return stlSet?.tubes; }, get nightmare() { return nightmare; }, shiftWolf, howl, ezDJ, arrival, hitTheHighway, currentRide, get atlas() { return atlas; }, get stl() { return stlSet; }, get skyline() { return kcSkyline; }, get storefronts() { return storefronts; }, look(y, p) { yaw = y; pitch = p; }, get police() { return police; }, wpPos, hasLineOfSight, findItem, buyTactical, openGunsmith, closeGunsmith, streetBlocked, onCrewDown, useTactical, get tactical() { return tactical; }, get combat() { return combat; }, get vehicles() { return vehicles; }, hurt, toggleCar, addAmmo, get traffic() { return traffic; }, radio, cityLook, applyLight, get composer() { return composer; }, state, howard, clip, rivals, sentinels, get transit() { return transit; }, get clipPlayer() { return clipPlayer; }, TASKS, STORE_CATALOG, armory, net, AXIOM_ARMORY_CATALOG, buyArmory, equipWeapon, throwThumper, useCloak, get core() { return core; }, atlas, scene, camera, save, completeTask, triggerEnding, startRun, resetToIntro, renderer };
+window.TruthAve = { city: CITY.id, get talk() { return talk; }, get tubes() { return stlSet?.tubes; }, get nightmare() { return nightmare; }, shiftWolf, howl, ezDJ, arrival, get people() { return livePeople; }, get clerk() { return storeClerk; }, get vehicles() { return vehicles; }, hitTheHighway, currentRide, get atlas() { return atlas; }, get stl() { return stlSet; }, get skyline() { return kcSkyline; }, get storefronts() { return storefronts; }, look(y, p) { yaw = y; pitch = p; }, get police() { return police; }, wpPos, hasLineOfSight, findItem, buyTactical, openGunsmith, closeGunsmith, streetBlocked, onCrewDown, useTactical, get tactical() { return tactical; }, get combat() { return combat; }, get vehicles() { return vehicles; }, hurt, toggleCar, addAmmo, get traffic() { return traffic; }, radio, cityLook, applyLight, get composer() { return composer; }, state, howard, clip, rivals, sentinels, get transit() { return transit; }, get clipPlayer() { return clipPlayer; }, TASKS, STORE_CATALOG, armory, net, AXIOM_ARMORY_CATALOG, buyArmory, equipWeapon, throwThumper, useCloak, get core() { return core; }, atlas, scene, camera, save, completeTask, triggerEnding, startRun, resetToIntro, renderer };

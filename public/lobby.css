@@ -32,3 +32,10 @@
 .invite-list strong{display:block;color:#fff;font-size:1.05rem}.invite-list span{display:block;margin-top:4px;color:#c9c2d6;font-size:.94rem}
 .invite-close{max-width:760px;margin-top:28px}.invite-close .gold-button{display:inline-block;margin-top:8px}
 @media(max-width:820px){.invite{padding:45px 5%}}
+
+/* every door in the universe */
+.universe{padding:clamp(40px,7vw,84px) clamp(18px,5vw,72px);background:#120a24}
+.universe-head{max-width:680px;margin-bottom:34px}.universe-head h2{margin:0 0 8px}.universe-head p{margin:0 0 18px}
+.universe-spans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:30px 40px}
+.universe h3{margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid #6d5b34;font-size:17px;color:#ffd98a}
+.universe ul{list-style:none;margin:0;padding:0}.universe li{margin:0 0 12px}.universe li a{display:inline-block;padding:2px 0;color:#fff6e2;font-weight:700;text-decoration-color:#b48c3a;text-underline-offset:4px}.universe li a:hover{color:#ffd98a}.universe li span{display:block;color:#cfc6dc;font-size:15px;line-height:1.4}

@@ -1,0 +1,204 @@
+/**
+ * Kansas City in 3D — the real city as a map you can orbit, fly and walk. Same squares as Truth Ave (kc-live.js), with
+ * real hills (USGS 3DEP via AWS Terrain Tiles) and USGS aerial photos on the ground. Click a building for its address.
+ */
+import * as THREE from './three.module.js';
+import { makeGeodesic } from './truth-ave-core.js';
+import { TERRAIN_URL, decodeTerrarium } from './geo-terrain.js';
+import { IMAGERY_URL } from './geo-tiles.js';
+import { StreetPeople } from './kc-people.js';
+import { buildCraft, DuctedCraft } from './aero-vehicles.js';
+import { GRID, tileSW, area, nearestOnStreets } from './kc-grid.js';
+import { LiveCity, StreetFurniture, kcMaterials, DISTRICTS, findPlace, tileAt, onGrid, KC_CREDIT } from './kc-live.js';
+
+const $ = (id) => document.getElementById(id), params = new URLSearchParams(location.search);
+const LOW = params.get('quality') === 'low' || matchMedia('(pointer: coarse)').matches, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const geo = makeGeodesic(), BASE = 225; // metres above sea level at y = 0, about the Missouri River
+const renderer = new THREE.WebGLRenderer({ canvas: $('view'), antialias: !LOW, logarithmicDepthBuffer: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, LOW ? 1.25 : 1.75)); renderer.toneMapping = THREE.ACESFilmicToneMapping;
+const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(55, 1, 0.3, 9000); camera.rotation.order = 'YXZ';
+scene.fog = new THREE.Fog(0xffffff, 500, 1500); scene.background = new THREE.Color();
+const hemi = new THREE.HemisphereLight(0xffffff, 0x4c4a42, 1), sun = new THREE.DirectionalLight(0xffffff, 2); scene.add(hemi, sun, sun.target);
+const night = { value: 0 };
+if (!LOW) { renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); const c = sun.shadow.camera; c.left = c.bottom = -420; c.right = c.top = 420; c.near = 10; c.far = 2200; sun.shadow.normalBias = 0.5; sun.shadow.bias = -0.0004; }
+const TIMES = [['Day', 0xa9c4dc, 0xffffff, 2.6, 1.5, [500, 800, 350], 0], ['Golden hour', 0xe0b48c, 0xffc98f, 2.7, 1.1, [-750, 260, 260], 0.35], ['Dusk', 0x4b4a68, 0xe08a6a, 0.9, 0.8, [-800, 120, 200], 0.9], ['Night', 0x0a1020, 0x8fa8d8, 0.4, 0.42, [-300, 700, -300], 1]];
+let time = 0;
+function setTime(i) { time = i % TIMES.length; const [name, sky, light, power, fill, at, n] = TIMES[time]; $('time').textContent = name; scene.background.set(sky); scene.fog.color.set(sky); sun.color.set(light); sun.intensity = power; hemi.intensity = fill; sun.userData.at = at; night.value = n; }
+setTime(0);
+
+/* ---------------- hills and aerial photos ---------------- */
+const merc = (lat, lon, z) => { const n = 2 ** z, r = lat * Math.PI / 180; return { x: (lon + 180) / 360 * n, y: (1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * n }; };
+const picture = (url) => new Promise((ok) => { const i = new Image(); i.crossOrigin = 'anonymous'; i.decoding = 'async'; const t = setTimeout(() => ok(null), 12000); i.onload = () => { clearTimeout(t); ok(i); }; i.onerror = () => { clearTimeout(t); ok(null); }; i.src = url; });
+const dem = new Map(), Z = 14; let flatGround = false;
+function demTile(x, y) {
+  const k = x + ',' + y; if (dem.has(k)) return dem.get(k);
+  const p = picture(TERRAIN_URL.replace('{z}', Z).replace('{x}', x).replace('{y}', y)).then((img) => { if (!img) return null; try { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0); const d = g.getImageData(0, 0, 256, 256).data, h = new Float32Array(65536); for (let i = 0; i < 65536; i++) h[i] = decodeTerrarium(d[i * 4], d[i * 4 + 1], d[i * 4 + 2]); return h; } catch { return null; } });
+  dem.set(k, p); return p;
+}
+const N = 30, UP = new Float32Array((N + 1) ** 2 * 3).map((_, i) => (i % 3 === 1 ? 1 : 0));
+let photos = true;
+async function prepare(tile) {
+  const sw = tileSW(tile.c, tile.r), a = merc(sw.lat + GRID.dLat, sw.lon, Z), b = merc(sw.lat, sw.lon + GRID.dLon, Z), need = new Map();
+  for (let x = Math.floor(a.x); x <= Math.floor(b.x + 0.01); x++) for (let y = Math.floor(a.y); y <= Math.floor(b.y + 0.01); y++) need.set(x + ',' + y, await demTile(x, y));
+  const px = (X, Y) => { const h = need.get(Math.floor(X / 256) + ',' + Math.floor(Y / 256)); return h ? h[(Y & 255) * 256 + (X & 255)] : null; };
+  const at = (lat, lon) => { const m = merc(lat, lon, Z), X = m.x * 256 - 0.5, Y = m.y * 256 - 0.5, i = Math.floor(X), j = Math.floor(Y), u = X - i, v = Y - j, q = [px(i, j), px(i + 1, j), px(i, j + 1), px(i + 1, j + 1)], ok = q.find((n) => n !== null); if (ok === undefined) return null; const [p, r, s, t] = q.map((n) => n ?? ok); return (p * (1 - u) + r * u) * (1 - v) + (s * (1 - u) + t * u) * v; };
+  const H = new Float32Array((N + 1) ** 2), pos = [], uv = [], idx = []; let got = false;
+  for (let j = 0; j <= N; j++) for (let i = 0; i <= N; i++) { const lat = sw.lat + GRID.dLat * j / N, lon = sw.lon + GRID.dLon * i / N, h = at(lat, lon); if (h !== null) got = true; const y = H[j * (N + 1) + i] = h === null ? 45 : h - BASE, p = geo.toMeters(lat, lon); pos.push(p.x - tile.origin.x, y, p.z - tile.origin.z); uv.push(i / N, j / N); }
+  if (!got) flatGround = true;
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const k = j * (N + 1) + i; idx.push(k, k + 1, k + N + 1, k + 1, k + N + 2, k + N + 1); }
+  const p0 = geo.toMeters(sw.lat, sw.lon), p1 = geo.toMeters(sw.lat + GRID.dLat, sw.lon + GRID.dLon);
+  tile.height = (x, z) => { const u = Math.max(0, Math.min(N - 1e-6, (x - p0.x) / (p1.x - p0.x) * N)), v = Math.max(0, Math.min(N - 1e-6, (z - p0.z) / (p1.z - p0.z) * N)), i = Math.floor(u), j = Math.floor(v), k = j * (N + 1) + i, f = u - i, g = v - j; return f + g < 1 ? H[k] + f * (H[k + 1] - H[k]) + g * (H[k + N + 1] - H[k]) : H[k + N + 2] + (1 - f) * (H[k + N + 1] - H[k + N + 2]) + (1 - g) * (H[k + 1] - H[k + N + 2]); }; // the same triangles we draw
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
+  const mat = new THREE.MeshStandardMaterial({ color: 0x5f6b4e, roughness: 1 }); tile.ground = new THREE.Mesh(g, mat); tile.ground.receiveShadow = !LOW; tile.ground.userData = { own: true, ground: true };
+  drape(tile.ground, sw); // the photo arrives when it arrives
+}
+async function drape(ground, sw) {
+  const z = LOW ? 16 : 17, S = LOW ? 512 : 1024, a = merc(sw.lat + GRID.dLat, sw.lon, z), b = merc(sw.lat, sw.lon + GRID.dLon, z), c = document.createElement('canvas'); c.width = c.height = S; const g = c.getContext('2d'), jobs = []; let any = 0;
+  for (let x = Math.floor(a.x); x <= Math.floor(b.x); x++) for (let y = Math.floor(a.y); y <= Math.floor(b.y); y++) jobs.push(picture(IMAGERY_URL.replace('{z}', z).replace('{y}', y).replace('{x}', x)).then((img) => { if (!img) return; any++; const kx = S / (b.x - a.x), ky = S / (b.y - a.y); g.drawImage(img, (x - a.x) * kx, (y - a.y) * ky, kx + 0.7, ky + 0.7); }));
+  await Promise.all(jobs); if (any < jobs.length) return; // a photo with holes is worse than plain ground
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; ground.userData.photo = t; shade(ground);
+}
+function shade(ground) { const m = ground.material, on = photos && ground.userData.photo; m.map = on ? ground.userData.photo : null; m.color.set(on ? 0xffffff : 0x5f6b4e); m.needsUpdate = true; }
+
+/* ---------------- city ---------------- */
+const materials = kcMaterials(night, { line: new THREE.MeshStandardMaterial({ color: 0xd9a441, roughness: 0.8 }) }); for (const k of ['road', 'walk', 'line', 'white']) { materials[k].polygonOffset = true; materials[k].polygonOffsetFactor = materials[k].polygonOffsetUnits = k === 'road' ? -2 : k === 'walk' ? -1 : -4; }
+const city = new LiveCity(scene, geo, { materials, ring: LOW ? 2 : 3, prepare, shadows: !LOW, detail: true, step: 14, lift: 0.22 });
+const ground = (x, z) => { const t = city.tileOf(x, z), e = city.live.get(t.c + ',' + t.r); return e?.tile.height ? e.tile.height(x, z) : null; };
+const furniture = new StreetFurniture(scene, city, { corners: LOW ? 4 : 8, numbers: LOW ? 10 : 26, height: (x, z) => ground(x, z) ?? 0 });
+
+const people = new StreetPeople(scene, city, { max: LOW ? 70 : 260, reach: LOW ? 100 : 170, height: (x, z) => ground(x, z) ?? cam.y, step: 0.21 });
+const cam = { mode: 'orbit', x: 0, z: 0, y: 45, dist: 420, yaw: 0.5, pitch: 0.75, px: 0, py: 120, pz: 0, vy: 0 };
+// The Apex 300: Fly mode pilots it from behind. It lands on streets, yards and roofs, and buildings stop it.
+const ship = buildCraft(), craft = new DuctedCraft(), look = { yaw: 0, pitch: 0 }; ship.visible = false; scene.add(ship); if (!LOW) ship.traverse((o) => { if (o.isMesh) o.castShadow = !o.material.transparent; });
+let floorY = 0;
+const solids = (x, z, r) => city.near(x, z, r).flatMap((t) => t.colliders || []).filter((c) => x > c.minX - r && x < c.maxX + r && z > c.minZ - r && z < c.maxZ + r);
+const landing = (x, z) => { let g = ground(x, z); if (g === null) g = floorY; for (const c of solids(x, z, 0.5)) if (c.maxY <= craft.y + 1.2) g = Math.max(g, c.maxY); return g; }; // street, or the roof under you
+const wall = (x, y, z) => solids(x, z, 1.9).some((c) => y - 0.9 < c.maxY - 0.4 && y > (c.minY ?? 0) - 2);
+function board(x, z, yaw, up) { floorY = ground(x, z) ?? cam.y; Object.assign(craft, new DuctedCraft(x, floorY + up, z, yaw)); craft.landed = false; look.yaw = 0; look.pitch = 0; }
+const names = Array.from({ length: LOW ? 9 : 16 }, () => { const c = document.createElement('canvas'); c.width = 512; c.height = 72; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false, sizeAttenuation: false, fog: false })); s.scale.set(0.21, 0.0295, 1); s.renderOrder = 9; s.visible = false; scene.add(s); return { c, t, s, text: '' }; });
+function streetNames() {
+  const on = cam.mode !== 'walk' && cam.dist < 1100, x = cam.x, z = cam.z, best = new Map();
+  if (on) for (const t of city.near(x, z, Math.min(420, cam.dist * 0.8))) for (const s of t.streets) if (s.cls <= 3) { const n = nearestOnStreets([s], x, z), o = best.get(s.name); if (n && n.d < cam.dist * 0.75 && (!o || n.d < o.d)) best.set(s.name, { ...n, big: s.arterial }); }
+  const used = [], list = [];
+  for (const [text, n] of [...best].sort((a, b) => b[1].big - a[1].big || a[1].d - b[1].d)) { // slide along the street until the label has room
+    for (const k of [0, 60, -60, 120, -120]) { const q = { x: n.x + n.dx * k * cam.dist / 420, z: n.z + n.dz * k * cam.dist / 420 }; if (used.every((u) => Math.abs(u.x - q.x) + Math.abs(u.z - q.z) * 2 > cam.dist * 0.24)) { used.push(q); list.push({ text, ...q }); break; } }
+    if (list.length === names.length) break;
+  }
+  names.forEach((p, i) => { const n = list[i]; p.s.visible = !!n; if (!n) return; p.s.position.set(n.x, (ground(n.x, n.z) ?? cam.y) + 9, n.z); if (p.text === n.text) return; p.text = n.text; const c = p.c.getContext('2d'); c.clearRect(0, 0, 512, 72); c.font = '650 40px system-ui, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineWidth = 9; c.lineJoin = 'round'; c.strokeStyle = 'rgba(11,15,24,.92)'; c.strokeText(n.text, 256, 38, 490); c.fillStyle = '#fff'; c.fillText(n.text, 256, 38, 490); p.t.needsUpdate = true; });
+}
+
+/* ---------------- getting around ---------------- */
+const V3 = new THREE.Vector3(), keys = new Set(), say = (t) => { $('say').textContent = t; };
+function setMode(m) {
+  if (m === cam.mode) return; const from = cam.mode; cam.mode = m;
+  for (const b of document.querySelectorAll('[data-mode]')) b.setAttribute('aria-pressed', b.dataset.mode === m);
+  if (m === 'orbit') { cam.x = cam.px; cam.z = cam.pz; cam.dist = 260; cam.pitch = 0.75; }
+  else {
+    if (from === 'orbit') { cam.px = cam.x; cam.pz = cam.z; }
+    if (m === 'walk') { const n = nearestOnStreets(city.near(cam.px, cam.pz, 250).flatMap((t) => t.streets.filter((s) => s.cls === 3)), cam.px, cam.pz); if (n) { cam.px = n.x; cam.pz = n.z; if (from === 'orbit') cam.yaw = Math.atan2(-n.dx, -n.dz); } cam.pitch = 0; cam.vy = 0; cam.py = (ground(cam.px, cam.pz) ?? cam.y) + 1.75; }
+    else { cam.pitch = -0.3; board(cam.px, cam.pz, cam.yaw + Math.PI, from === 'walk' ? 30 : 110); }
+  }
+  ship.visible = m === 'fly'; $('flight').hidden = m !== 'fly'; for (const b of document.querySelectorAll('#pad .air')) b.hidden = m !== 'fly';
+  $('pad').hidden = !(LOW && m !== 'orbit');
+  $('keys').textContent = m === 'orbit' ? 'Drag to move · scroll to zoom · right-drag to turn · click a building' : m === 'fly' ? 'W/S thrust · A/D turn · Q/E slide · Space up · C down and land · Shift jets (300 mph) · drag to look around' : 'WASD to walk · drag to look · Shift to run · Space to jump';
+}
+async function go(lat, lon, label) {
+  const t = tileAt(lat, lon); if (!onGrid(t.c, t.r)) return say('That is outside the Kansas City map.');
+  say('Loading ' + label + '…'); $('card').hidden = true; const p = geo.toMeters(lat, lon);
+  cam.x = cam.px = p.x; cam.z = cam.pz = p.z; if (cam.mode === 'orbit') cam.dist = Math.min(cam.dist, 420); city.at = null;
+  const tile = await city.store.load(t.c, t.r); if (!tile) return say(label + ' did not load. Check your connection and try again.');
+  history.replaceState(null, '', '?at=' + lat.toFixed(5) + ',' + lon.toFixed(5));
+  const wait = () => { const y = ground(p.x, p.z); if (y === null) return cam.x === p.x || cam.px === p.x ? setTimeout(wait, 120) : 0; cam.y = y; if (cam.mode === 'walk') cam.py = y + 1.75; else if (cam.mode === 'fly') board(p.x, p.z, craft.yaw, 90); say(label + (flatGround ? ' · hills unavailable right now' : '') + (tile.missing.length ? ' · no ' + tile.missing.join(' or ') + ' right now' : '')); }; wait();
+}
+for (const [i, d] of DISTRICTS.entries()) { const b = document.createElement('button'); b.textContent = d.name; b.addEventListener('click', () => go(d.lat, d.lon, d.name)); b.dataset.i = i; $('places').append(b); }
+$('find').addEventListener('submit', async (e) => {
+  e.preventDefault(); const q = e.target.q.value.trim(); if (!q) return; $('found').hidden = true; say('Looking up ' + q + '…');
+  try { const hits = await findPlace(q); if (!hits.length) return say('No match. Try a street number and name, or a corner like 39th & Main.'); if (hits.length === 1) { await go(hits[0].lat, hits[0].lon, hits[0].label); return; }
+    $('found').replaceChildren(...hits.map((h) => { const b = document.createElement('button'); b.textContent = h.label; b.addEventListener('click', () => { $('found').hidden = true; go(h.lat, h.lon, h.label); }); return b; })); $('found').hidden = false; say('Pick one:'); } catch (err) { say(err.message); }
+});
+for (const b of document.querySelectorAll('[data-mode]')) b.addEventListener('click', () => setMode(b.dataset.mode));
+$('time').addEventListener('click', () => setTime(time + 1));
+$('photo').addEventListener('click', () => { photos = !photos; $('photo').setAttribute('aria-pressed', photos); scene.traverse((o) => { if (o.userData.ground) shade(o); }); });
+$('card-x').addEventListener('click', () => { $('card').hidden = true; });
+$('credit').textContent = KC_CREDIT + ' · Hills and photos: USGS. Roofs, porches, colors and street widths are ours.';
+addEventListener('keydown', (e) => { if (/^(INPUT|TEXTAREA)$/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return; keys.add(e.code); if (e.code === 'KeyF') setMode(cam.mode === 'fly' ? 'orbit' : 'fly'); if (e.code === 'KeyT') setTime(time + 1); const n = /^Digit([1-9])$/.exec(e.code); if (n) { const d = DISTRICTS[n[1] - 1]; go(d.lat, d.lon, d.name); } if (e.code === 'Space' && e.target.tagName !== 'BUTTON') e.preventDefault(); });
+addEventListener('keyup', (e) => keys.delete(e.code)); addEventListener('blur', () => keys.clear());
+for (const b of document.querySelectorAll('[data-k]')) { b.addEventListener('pointerdown', (e) => { e.preventDefault(); keys.add(b.dataset.k); }); for (const n of ['pointerup', 'pointercancel', 'pointerleave']) b.addEventListener(n, () => keys.delete(b.dataset.k)); }
+const V = $('view'), fingers = new Map(); let moved = 0;
+V.addEventListener('contextmenu', (e) => e.preventDefault());
+V.addEventListener('pointerdown', (e) => { V.setPointerCapture(e.pointerId); fingers.set(e.pointerId, { x: e.clientX, y: e.clientY, b: e.button }); if (fingers.size === 1) moved = 0; document.activeElement?.blur?.(); });
+V.addEventListener('pointermove', (e) => {
+  const f = fingers.get(e.pointerId); if (!f) return; const dx = e.clientX - f.x, dy = e.clientY - f.y; moved += Math.abs(dx) + Math.abs(dy);
+  if (cam.mode === 'fly') { look.yaw -= dx * 0.005; look.pitch = Math.max(-0.5, Math.min(1.1, look.pitch + dy * 0.004)); look.t = performance.now(); }
+  else if (cam.mode !== 'orbit') { cam.yaw -= dx * 0.004; cam.pitch = Math.max(-1.5, Math.min(1.5, cam.pitch - dy * 0.004)); }
+  else if (fingers.size === 2) { const o = [...fingers].find(([id]) => id !== e.pointerId)[1], was = Math.hypot(f.x - o.x, f.y - o.y), is = Math.hypot(e.clientX - o.x, e.clientY - o.y); if (was > 10 && is > 10) zoom(was / is); cam.yaw -= (Math.atan2(e.clientY - o.y, e.clientX - o.x) - Math.atan2(f.y - o.y, f.x - o.x)); cam.pitch = Math.max(0.12, Math.min(1.5, cam.pitch + dy * 0.0025)); }
+  else if (f.b === 2 || e.shiftKey) { cam.yaw -= dx * 0.005; cam.pitch = Math.max(0.12, Math.min(1.5, cam.pitch + dy * 0.005)); }
+  else { const k = cam.dist * 1.04 / innerHeight, s = Math.sin(cam.yaw), c = Math.cos(cam.yaw), fy = dy * k / Math.max(0.35, Math.sin(cam.pitch)); cam.x -= dx * k * c + fy * s; cam.z -= -dx * k * s + fy * c; }
+  f.x = e.clientX; f.y = e.clientY;
+});
+for (const n of ['pointerup', 'pointercancel']) V.addEventListener(n, (e) => { const one = fingers.size === 1; fingers.delete(e.pointerId); if (n === 'pointerup' && one && moved < 6 && e.button === 0) pick(e.clientX, e.clientY); });
+const zoom = (k) => { cam.dist = Math.max(22, Math.min(1500, cam.dist * k)); };
+V.addEventListener('wheel', (e) => { e.preventDefault(); if (cam.mode === 'orbit') zoom(Math.exp(e.deltaY * (e.deltaMode ? 0.03 : 0.0012))); }, { passive: false });
+const ray = new THREE.Raycaster(), USE = ['', 'House', 'Apartments or multi-family', 'Business', 'Industrial', 'Public or other'];
+const holds = (p, x, z) => { let on = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i].z > z) !== (p[j].z > z) && x < (p[j].x - p[i].x) * (z - p[i].z) / (p[j].z - p[i].z) + p[i].x) on = !on; return on; };
+function pick(px, py) {
+  ray.setFromCamera(new THREE.Vector2(px / innerWidth * 2 - 1, 1 - py / innerHeight * 2), camera); const h = ray.intersectObject(city.group, true)[0]; if (!h) return;
+  const n = h.face.normal, q = { x: h.point.x - n.x * 0.4, z: h.point.z - n.z * 0.4 }, tiles = city.near(q.x, q.z, 60), b = tiles.flatMap((t) => t.buildings).find((v) => holds(v.pts, q.x, q.z));
+  let c = q; if (b) c = { x: b.pts.reduce((a, v) => a + v.x, 0) / b.pts.length, z: b.pts.reduce((a, v) => a + v.z, 0) / b.pts.length };
+  const near = city.addresses(c.x, c.z, 60), a = (b && near.find((v) => holds(b.pts, v.x, v.z))) || near[0], g = geo.toLatLon(q.x, q.z), spot = city.locate(q.x, q.z);
+  $('card-title').textContent = a ? (a.d < 25 ? '' : 'Near ') + a.text : spot.street === 'OFF STREET' ? 'No address on file here' : 'On ' + (tiles.flatMap((t) => t.streets).find((s) => s.name.toUpperCase() === spot.street)?.name || 'this street');
+  $('card-text').textContent = [b && USE[b.kind], b && (b.h ? Math.round(b.h * 3.281) + ' ft tall' : 'height not measured'), b && Math.round(Math.abs(area(b.pts)) * 10.764).toLocaleString() + ' sq ft footprint', a?.zip && 'ZIP ' + a.zip].filter(Boolean).join(' · ') || 'Street level';
+  $('drop').href = '/truth-ave?at=' + g.lat.toFixed(6) + ',' + g.lon.toFixed(6); $('card').hidden = false;
+}
+
+/* ---------------- frame ---------------- */
+const radar = $('radar').getContext('2d');
+function drawRadar(x, z, yaw) {
+  const c = radar, R = 160, k = 0.42; c.clearRect(0, 0, 320, 320); c.save(); c.beginPath(); c.arc(R, R, R - 2, 0, 7); c.clip(); c.translate(R, R); c.rotate(yaw);
+  for (const t of city.near(x, z, 380)) { c.fillStyle = '#3c4658'; for (const b of t.buildings) { if (Math.abs(b.pts[0].x - x) > 420 || Math.abs(b.pts[0].z - z) > 420) continue; c.beginPath(); b.pts.forEach((p, i) => c[i ? 'lineTo' : 'moveTo']((p.x - x) * k, (p.z - z) * k)); c.fill(); }
+    for (const s of t.streets) { c.strokeStyle = s.arterial ? '#f5b942' : '#8995a8'; c.lineWidth = s.arterial ? 4 : 1.6; c.beginPath(); s.pts.forEach((p, i) => c[i ? 'lineTo' : 'moveTo']((p.x - x) * k, (p.z - z) * k)); c.stroke(); } }
+  c.restore(); c.fillStyle = '#fff'; c.beginPath(); c.moveTo(R, R - 13); c.lineTo(R + 9, R + 10); c.lineTo(R, R + 5); c.lineTo(R - 9, R + 10); c.fill();
+  c.fillStyle = '#fff'; c.font = '700 22px system-ui'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('N', R + Math.sin(yaw) * (R - 18), R - Math.cos(yaw) * (R - 18));
+}
+let last = performance.now(), hud = 0;
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  const f = (keys.has('KeyW') || keys.has('ArrowUp') ? 1 : 0) - (keys.has('KeyS') || keys.has('ArrowDown') ? 1 : 0), s = (keys.has('KeyD') || keys.has('ArrowRight') ? 1 : 0) - (keys.has('KeyA') || keys.has('ArrowLeft') ? 1 : 0), fast = keys.has('ShiftLeft') || keys.has('ShiftRight'), sn = Math.sin(cam.yaw), cs = Math.cos(cam.yaw);
+  if (cam.mode === 'orbit') {
+    const v = cam.dist * dt * (fast ? 1.6 : 0.8); cam.x += (-sn * f + cs * s) * v; cam.z += (-cs * f - sn * s) * v;
+    const g = ground(cam.x, cam.z); if (g !== null) cam.y += (g - cam.y) * (still ? 1 : Math.min(1, dt * 5));
+    camera.position.set(cam.x + sn * Math.cos(cam.pitch) * cam.dist, cam.y + Math.sin(cam.pitch) * cam.dist, cam.z + cs * Math.cos(cam.pitch) * cam.dist);
+    const under = ground(camera.position.x, camera.position.z); if (under !== null) camera.position.y = Math.max(camera.position.y, under + 3);
+    camera.lookAt(cam.x, cam.y + 4, cam.z);
+  } else {
+    if (cam.mode === 'fly') {
+      const g = ground(craft.x, craft.z), up = (keys.has('Space') ? 1 : 0) - (keys.has('KeyC') ? 1 : 0); if (g !== null) floorY = g;
+      craft.step(dt, { ahead: f, turn: -s, side: (keys.has('KeyE') ? 1 : 0) - (keys.has('KeyQ') ? 1 : 0), up: up > 0 && craft.y > floorY + 900 ? 0 : up, jets: fast }, landing, wall);
+      const t = tileAt(...Object.values(geo.toLatLon(craft.x, craft.z)).slice(0, 2)); if (!onGrid(t.c, t.r)) { craft.x = cam.px; craft.z = cam.pz; craft.vx *= -0.3; craft.vz *= -0.3; say('That is the edge of the Kansas City map.'); }
+      ship.userData.aero.update(dt, craft); if (!fingers.size && now - (look.t || 0) > 1200) { look.yaw *= 1 - Math.min(1, dt * 2); look.pitch *= 1 - Math.min(1, dt * 2); }
+      cam.px = craft.x; cam.pz = craft.z; cam.yaw = craft.yaw + Math.PI + look.yaw;
+      const p = 0.24 + look.pitch, d = 13 + craft.speed * 0.045, k = Math.cos(p) * d, want = V3.set(craft.x + Math.sin(cam.yaw) * k, craft.y + 1.6 + Math.sin(p) * d, craft.z + Math.cos(cam.yaw) * k), low = ground(want.x, want.z); if (low !== null) want.y = Math.max(want.y, low + 1);
+      camera.position.copy(want); camera.lookAt(craft.x, craft.y + 2, craft.z); cam.x = craft.x; cam.z = craft.z; cam.py = want.y;
+    }
+    else {
+      const L = Math.hypot(f, s) || 1, v = (fast ? 9 : 3.6) * dt / L; let x = cam.px + (-sn * f + cs * s) * v, z = cam.pz + (-cs * f - sn * s) * v; const R = 0.45;
+      for (const t of city.near(x, z, 30)) for (const c of t.colliders || []) { const qx = Math.max(c.minX, Math.min(x, c.maxX)), qz = Math.max(c.minZ, Math.min(z, c.maxZ)), ex = x - qx, ez = z - qz, d = Math.hypot(ex, ez); if (d < R) { if (d > 1e-4) { x += ex / d * (R - d); z += ez / d * (R - d); } else { x = cam.px; z = cam.pz; } } }
+      cam.px = x; cam.pz = z; const g = (ground(x, z) ?? cam.py - 1.75) + 1.75; if (keys.has('Space') && cam.py <= g + 0.02) cam.vy = 4.6; cam.vy -= 14 * dt; cam.py += cam.vy * dt; if (cam.py <= g || (cam.vy <= 0 && cam.py - g < 0.35)) { cam.py = g; cam.vy = 0; }
+    }
+    if (cam.mode === 'walk') { camera.position.set(cam.px, cam.py, cam.pz); camera.rotation.set(cam.pitch, cam.yaw, 0); cam.x = cam.px; cam.z = cam.pz; }
+  }
+  const x = cam.x, z = cam.z; city.update(x, z);
+  people.mesh.visible = cam.mode !== 'orbit' || cam.dist < 320; if (people.mesh.visible) people.update(dt, x, z);
+  const reach = (city.ring + 0.5) * 435; scene.fog.near = reach * 0.62 + (cam.mode === 'orbit' ? cam.dist * 0.7 : 0); scene.fog.far = reach * 1.02 + (cam.mode === 'orbit' ? cam.dist * 0.7 : 0);
+  const y = ground(x, z) ?? cam.y, [ax, ay, az] = sun.userData.at, gx = Math.round(x / 8) * 8, gz = Math.round(z / 8) * 8; sun.target.position.set(gx, y, gz); sun.position.set(gx + ax, y + ay, gz + az);
+  if (now - hud > 220) { hud = now; furniture.update(x, z, cam.mode !== 'walk'); streetNames(); furniture.group.visible = cam.mode !== 'orbit' || cam.dist < 190;
+    const w = city.locate(x, z), g = geo.toLatLon(x, z); if (cam.mode === 'fly') $('flight').textContent = craft.landed ? 'Landed · Space to lift off' : `${Math.round(craft.speed * 2.237)} mph · ${Math.max(0, Math.round((craft.y - floorY) * 3.281)).toLocaleString()} ft up${craft.jets ? ' · jets' : ''}`; $('street').textContent = w.street === 'OFF STREET' ? 'Off street' : w.street; $('cross').textContent = w.cross && 'Next corner: ' + w.cross; $('address').textContent = w.address && 'Near ' + w.address; $('gps').textContent = `${g.lat.toFixed(5)}, ${g.lon.toFixed(5)} · ${Math.round((y + BASE) * 3.281).toLocaleString()} ft`; if (!LOW) drawRadar(x, z, cam.yaw); }
+  const fov = cam.mode === 'fly' && !still ? 55 + craft.speed * 0.13 : 55; if (Math.abs(camera.fov - fov) > 0.05) { camera.fov += (fov - camera.fov) * Math.min(1, dt * 3); camera.updateProjectionMatrix(); }
+  if (camera.aspect !== innerWidth / innerHeight || renderer.domElement.width !== Math.floor(innerWidth * renderer.getPixelRatio())) { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight, false); }
+  if (!window.KC3D.hold) renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+window.KC3D = { people, craft, ship, city, cam, camera, go, setMode, setTime, scene, renderer, ground, pick, hold: false };
+const m = /^(-?\d+\.\d+),(-?\d+\.\d+)$/.exec(params.get('at') || '');
+if (m && onGrid(tileAt(+m[1], +m[2]).c, tileAt(+m[1], +m[2]).r)) go(+m[1], +m[2], 'Your spot'); else go(DISTRICTS[0].lat, DISTRICTS[0].lon, DISTRICTS[0].name);
+requestAnimationFrame(frame);

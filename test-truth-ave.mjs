@@ -19,10 +19,10 @@ async function floor(name) {
 await floor('bullet-trivia-bank.js');
 const C = await floor('truth-ave-core.js');
 await floor('gnc-apn-guidance.js'); await floor('bb-music.js'); // the city profiles import the overseas mix
-await floor('bb-store.js'); const CITYMOD = await floor('truth-ave-city.js');
+await floor('bb-store.js'); await floor('werewolf-tour.js'); const CITYMOD = await floor('truth-ave-city.js');
 await floor('local-city-streets.js'); await floor('london-crossings.js');
 await floor('truth-ave-humans.js'); await floor('estate-equine.js'); await floor('truth-ave-arsenal.js'); await floor('truth-ave-musclecar.js'); await floor('truth-ave-carphysics.js'); // modules other floor modules import
-await floor('i70-route.js');
+await floor('i70-route.js'); await floor('aero-models.js'); await floor('aero-vehicles.js'); await floor('kc-grid.js'); await floor('kc-live.js'); await floor('kc-people.js'); await floor('howard-shift.js');
 
 test('Q64.64 fixed point round-trips positive and negative metres', () => {
  for (const v of [0, 1.75, -0.25, 285.4368, -622.1, 1743.25, -1e-6]) assert.ok(Math.abs(C.Q64.toFloat(C.Q64.fromFloat(v)) - v) < 1e-9, String(v));
@@ -108,7 +108,7 @@ test('live runner grid relays clean positions, keeps world presence separate and
  w.att = {id: 'world', name: 'Visitor'}; // an Oracle-world peer: not part of this hub
  const hub = new TruthAveHub({acceptWebSocket() {}, getWebSockets: (tag) => (tag === 'truth' ? [a, b] : [w])});
  assert.equal(hub.runners().length, 2);
- await hub.message(a, JSON.stringify({t: 'pos', x: 4000, y: 1, z: 0, yaw: 0, s: 1, k: 1})); // off the grid
+ await hub.message(a, JSON.stringify({t: 'pos', x: 40000, y: 1, z: 0, yaw: 0, s: 1, k: 1})); // off the Kansas City map
  assert.equal(b.sent.length, 0);
  await hub.message(a, JSON.stringify({t: 'pos', x: 101, y: 1.75, z: 100, yaw: 0.5, s: 9.5, k: 3, b: false}));
  assert.equal(b.sent.at(-1).t, 'pos'); assert.equal(b.sent.at(-1).k, 3);
@@ -1305,7 +1305,7 @@ test('PASEO: the real route, Howard and his lines, the fight, the mansion one-on
  assert.equal(P.releaseQuality(0.82), 1); assert.equal(P.releaseQuality(0.3), 0); assert.equal(P.shotPoints(7), 2); assert.equal(P.shotPoints(3), 1); assert.equal(P.HOOPS.toWin, 7);
  assert.equal(P.babyName(1), 'Paseo Rice'); assert.equal(P.babyName(17), 'Paseo 2 Rice');
  // the rides, the traffic mix: cars, bikes, semis, buses
- assert.deepEqual(P.RIDES.map((r) => r.kind).sort(), ['bike', 'coupe', 'fastback', 'semi', 'suv']); assert.equal(P.trafficKind(0.99), 'bus'); assert.equal(P.trafficKind(0.7), 'bike');
+ assert.deepEqual(P.RIDES.filter((r) => !r.model).map((r) => r.kind).sort(), ['bike', 'coupe', 'fastback', 'semi', 'suv']); assert.equal(P.RIDES.filter((r) => r.model).length, 5); assert.equal(P.trafficKind(0.99), 'bus'); assert.equal(P.trafficKind(0.7), 'bike');
  // the pay and the Prospect credit
  assert.equal(P.datePay({ finished: true, fightsWon: 2, peakSwoon: 40 }), 700); assert.equal(P.datePay({ finished: false }), 0);
  assert.ok((await floor('prospect-core.js')).WORLD_JOBS.some((j) => j.id === 'date' && j.href === '/paseo'));
@@ -1488,12 +1488,12 @@ test('London: a guided raven catches a runner who jogs straight, and a late side
  assert.equal(rate(() => 0), 100); assert.ok(rate(() => 7.5) > 70, 'jogging straight is not safe'); assert.ok(rate((d, s) => { if (d < 3.6) s.go = 1; return s.go ? 13 * s.dir : 0; }) < 40, 'a sidestep is');
  assert.ok(readFileSync('deploy/build-casino.mjs', 'utf8').includes("'gnc-apn-guidance.js'"));
 });
-test('London: the wolf shifts, burns rage, howls and turns back; only London loads it', async () => {
+test('London: the wolf shifts, burns rage, howls and turns back; only the werewolf cities load it', async () => {
  const { LycanForm, LYCAN } = await floor('london-nightmare-core.js'), w = new LycanForm();
  assert.equal(w.toggle(), 'low'); w.gain(50); assert.equal(w.howl(), false); assert.equal(w.toggle(), 'wolf'); assert.equal(w.howl(), true); assert.equal(w.rage, 75 - LYCAN.howlCost); assert.equal(w.howl(), false, 'one howl at a time');
  let back = false; for (let i = 0; i < 1200 && !back; i++) back = w.update(1 / 60); assert.ok(back && !w.on && w.rage === 0); assert.equal(w.toggle(), 'low');
  const js = readFileSync('axiom0-casino/floor/truth-ave.js', 'utf8'); assert.match(js, /CITY\.werewolf \? await import\('\.\/london-nightmare\.js'\) : null/);
- assert.equal(Object.values(CITYMOD.CITIES).filter((c) => c.werewolf).length, 1); const b = readFileSync('deploy/build-casino.mjs', 'utf8'); for (const f of ['london-nightmare.js', 'london-nightmare-core.js']) assert.ok(b.includes(`'${f}'`), f);
+ assert.deepEqual(Object.values(CITYMOD.CITIES).filter((c) => c.werewolf).map((c) => c.id), ['ldn', 'dxb', 'cpt', 'tyo', 'anc'], 'London and the tour cities; never the Missouri games'); const b = readFileSync('deploy/build-casino.mjs', 'utf8'); for (const f of ['london-nightmare.js', 'london-nightmare-core.js']) assert.ok(b.includes(`'${f}'`), f);
 });
 test('London: the moon rises with the stages, is full at Stage 5, turns the wolf and keeps wolves out of cars', async () => {
  const { MOON, moonAt } = await floor('london-nightmare-core.js');

@@ -10,6 +10,7 @@
  * its lot simply stays an empty lot — no invisible walls.
  */
 import { landmark } from './kc-kit.js';
+import { HowardShift } from './howard-shift.js';
 import { ARTERIALS } from './truth-ave-atlas.js';
 
 const ROAD = (name) => ARTERIALS.find((r) => r.name.startsWith(name));
@@ -76,3 +77,21 @@ export function placeStorefronts(atlas, scene, lots, addCollider) {
   }
   return placed;
 }
+
+/**
+ * Howard is the only employee in every store. There is one of him, so he stands at the door of whichever store you walk
+ * up to, and he is never seen changing doors. When he wakes up to hunt you, nobody is minding any of them.
+ */
+export class StoreClerk {
+  constructor(scene, lots, { build, say }) {
+    this.lots = lots; this.say = say; this.shift = new HowardShift(lots.map((l) => ({ x: l.x + Math.min(3.2, l.s.size[0] * 0.2), z: l.roadZ + l.n * (l.near + 0.7), n: l.n })), { reach: 13, far: 42 });
+    this.man = build(); const h = this.man.userData.howard; if (h) { h.halo.visible = h.aura.visible = false; h.glow.intensity = 0; } this.man.visible = false; scene.add(this.man); this.met = 0; this.last = -1; this.quiet = 0;
+  }
+  update(dt, eye, away) {
+    const S = this.shift.stations; this.quiet -= dt; if (!S.some((q) => Math.hypot(q.x - eye.x, q.z - eye.z) < 60)) { this.man.visible = false; return; }
+    const o = this.shift.update(dt, eye, away), q = S[o.at]; this.man.visible = !!q && o.up > 0.98; if (!q) { const near = S.findIndex((v) => Math.hypot(v.x - eye.x, v.z - eye.z) < 5); if (away && near >= 0 && this.quiet < 0) { this.quiet = 25; this.say('The door is propped open. Nobody is minding the store. He is out looking for you.'); } return; }
+    this.man.position.set(q.x, 0, q.z); this.man.rotation.y = Math.atan2(eye.x - q.x, eye.z - q.z);
+    if (Math.hypot(q.x - eye.x, q.z - eye.z) < 5 && (this.last !== o.at || this.quiet < 0)) { if (this.last !== o.at) this.met++; this.last = o.at; this.quiet = 40; this.say('HOWARD: ' + CLERK[Math.min(CLERK.length - 1, this.met - 1)]); }
+  }
+}
+export const CLERK = Object.freeze(['Come on in. I just opened.', 'Same clerk. I walk fast.', 'You were going to ask if I have a brother. No.', 'Everybody on this street comes to me for something. Now you do.', 'You keep checking the other doors. I was at the other doors.', 'Nobody else works here. Nobody else ever applied.', 'You live here now too. You just haven\u2019t picked a house.']);

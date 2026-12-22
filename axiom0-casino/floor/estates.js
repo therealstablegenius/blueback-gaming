@@ -175,7 +175,7 @@ function interactions(b) {
 }
 function use() {
   const b = estates[st.estate]; if (!near || !b) return;
-  if (near.kind === 'garage') { autosave(); toast(`Pulling out of the garage — next stop, ${b.e.city}.`); setTimeout(() => arriveCity(b.e.id, { veh: near.veh, color: near.color, hp: 100, heat: 0 }), 700); return; }
+  if (near.kind === 'garage') { autosave(); toast(`Pulling out of the garage — next stop, ${b.e.city}.`); setTimeout(() => arriveCity(b.e.id, { veh: near.veh, model: near.model, color: near.color, hp: 100, heat: 0 }), 700); return; }
   if (near.kind === 'horse' && !me.horse) {
     const here = new THREE.Vector3(me.x - b.e.x, 0, me.z - b.e.z);
     const h = b.horses.filter((x) => !x.userData.away && BREEDS[x.userData.breed].role !== 'pet').sort((a, c) => a.position.distanceTo(here) - c.position.distanceTo(here))[0];
@@ -1075,6 +1075,7 @@ function loop(now) {
   const agl = Math.max(1, camera.position.y - ground(camera.position.x, camera.position.z));
   st.terrT = (st.terrT || 0) + dt; if (st.terrT > 1) { st.terrT = 0; terrain.around(camera.position.x, camera.position.z, agl > 3000 ? 2 : 1); if (terrainDirty) { terrainDirty = false; missouri.reground(terrain); } }
   imagery.update(dt, camera.position.x, camera.position.z, agl);
+  missouri.overKC(terrain, camera.position.x, camera.position.z, agl, params.get('quality') === 'low');
   scene.fog.near = agl > 800 ? 8000 : 900; scene.fog.far = agl > 800 ? 160000 : 16000;
   sun.position.set(camera.position.x + 300, camera.position.y + 600, camera.position.z + 200); sun.target.position.set(camera.position.x, Math.max(0, camera.position.y - 50), camera.position.z);
   sun.shadow.camera.far = 1400; sun.castShadow = agl < 2000;

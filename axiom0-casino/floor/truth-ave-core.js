@@ -106,6 +106,8 @@ export class SpatialManifoldIndex {
     this.query = 0;
   }
   clear() { this.head.fill(-1); this.entries = 0; this.colliders.length = 0; }
+  /** Forget colliders that match, e.g. a district left behind. */
+  removeWhere(gone) { const keep = this.colliders.filter((c) => !gone(c)); if (keep.length === this.colliders.length) return; this.clear(); this.stamp.fill(0); this.query = 0; for (const c of keep) this.insert(c); }
   _hash(cx, cz) { return (Math.imul(cx, 73856093) ^ Math.imul(cz, 19349663)) & (this.tableSize - 1); }
   insert(aabb) {
     const id = this.colliders.length;

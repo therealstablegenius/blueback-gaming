@@ -15,7 +15,7 @@ Status: **concept assets ready for integration** (v0.1.0, 2026-12-20). Photoreal
 
 Hashes: `ASSET_MANIFEST.json` — verify with `node test/verify-pack.mjs`.
 Route data (8 segments, KC → St. Louis, ~250 Missouri miles): `data/i70-route-missouri.json`.
-Note: concept art signage includes real carrier names from generation — swap to Truth Logistics / Blueback livery before public release.
+Signage is clean: real carrier, truck stop and store names that came out of image generation were replaced on 2026-12-22 with Truth Logistics, Blueback Freight, Truth Ave and generic fuel / truck-stop signs. Missouri place names, highway signs and the Highway Patrol stay, since they are public places and agencies.
 
 ## Integration
 

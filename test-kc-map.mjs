@@ -1,0 +1,67 @@
+// Kansas City by the block: the tile service, the geometry, collisions and address search, on real 27th & Prospect records.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync, writeFileSync, mkdtempSync} from 'node:fs';
+import {join} from 'node:path';
+import {tmpdir} from 'node:os';
+import {pathToFileURL} from 'node:url';
+import * as S from './src/kc-tiles.ts';
+import {fakeSources, asked} from './deploy/kc-fixture.mjs';
+const dir = mkdtempSync(join(tmpdir(), 'kc-'));
+const floor = async (n) => { writeFileSync(join(dir, n + '.mjs'), readFileSync(`axiom0-casino/floor/${n}.js`, 'utf8')); return import(pathToFileURL(join(dir, n + '.mjs')).href); };
+const G = await floor('kc-grid'), C = await floor('truth-ave-core'), geo = C.makeGeodesic(), M = (a, b) => geo.toMeters(a, b);
+const {c, r} = G.tileAt(39.0768, -94.5522), real = await S.buildTile(c, r, fakeSources({onlyReal: true})), tile = G.decodeTile(real, M);
+const get = (path, opt = {}, init) => S.kcMap(new Request('https://x.test' + path, init), {fetch: fakeSources(), ...opt});
+
+test('server and page share one grid, and the mission map sits exactly on its edges', () => {
+  assert.deepEqual({...S.GRID}, {...G.GRID}); const K = G.CORE, a = G.tileSW(K.c0, K.r0), b = G.tileSW(K.c1 + 1, K.r1 + 1);
+  for (const [x, y] of [[a.lat, 39.088], [a.lon, -94.564], [b.lat, 39.116], [b.lon, -94.544]]) assert.ok(Math.abs(x - y) < 1e-9);
+  for (const d of G.DISTRICTS) { const t = G.tileAt(d.lat, d.lon); assert.ok(G.onGrid(t.c, t.r), d.name); }
+});
+test('real 27th & Prospect records become streets, buildings and addresses in the right place', () => {
+  assert.deepEqual(new Set(tile.streets.map((s) => s.name)), new Set(['Prospect Ave', 'Lockridge Ave', 'E 27th St', 'Montgall Ave']));
+  const p = M(39.076773, -94.552274), near = G.addressIndex(tile.addresses).near(p.x, p.z, 5)[0];
+  assert.equal(near.text, '2701–2705 Prospect Ave'); assert.equal(near.zip, 64128);
+  const corner = G.streetCorners(tile.streets).find((q) => q.arms.some((a) => a.name === 'Prospect Ave') && q.arms.some((a) => a.name === 'E 27th St')), at = M(39.077094, -94.55248);
+  assert.ok(corner && Math.hypot(corner.x - at.x, corner.z - at.z) < 0.2, 'the real corner'); assert.equal(G.hundredBlock(G.addressIndex(tile.addresses), 'Prospect Ave', corner.x, corner.z), '2700');
+});
+test('no owner, person or parcel field is ever requested', () => { for (const u of asked) assert.ok(!/owner|parcel|name=|FULLNAME|OWN/i.test(decodeURIComponent(u).replace(/St_Name|BASENAME|NAME,MTFCC/g, '')), u); });
+test('streets cut at tile edges meet with no gap or overlap', () => {
+  const line = [[-94.7, 39.0], [-94.55, 39.05], [-94.4, 39.0]]; let sum = 0; const len = (p) => p.slice(1).reduce((a, v, i) => a + Math.hypot(v[0] - p[i][0], v[1] - p[i][1]), 0);
+  for (let i = 0; i < S.GRID.cols; i++) for (let j = 40; j < 62; j++) for (const p of S.clipLine(line, S.tileBox(i, j))) sum += len(p);
+  assert.ok(Math.abs(sum - len(line)) < 1e-9, String(sum - len(line)));
+});
+test('geometry: finite, unit normals, faces wound outward, porches and roofs on houses', () => {
+  const {layers, colliders} = G.buildGeometry(tile, {triangulate: (p) => p.slice(2).map((_, i) => [0, i + 1, i + 2])});
+  for (const k of ['road', 'line', 'walk', 'white', 'roof', 'trim', 'flat']) assert.ok(layers[k]?.pos.length, k);
+  for (const l of Object.values(layers)) { assert.equal(l.pos.length, l.nor.length); assert.equal(l.pos.length, l.col.length); for (let i = 0; i < l.pos.length; i += 9) { const [a, b, d] = [0, 3, 6].map((o) => l.pos.slice(i + o, i + o + 3)), n = l.nor.slice(i, i + 3), u = b.map((v, q) => v - a[q]), v = d.map((w, q) => w - a[q]), x = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]; assert.ok(l.pos.slice(i, i + 9).every(Number.isFinite)); assert.ok(Math.abs(Math.hypot(...n) - 1) < 1e-6); assert.ok(x[0] * n[0] + x[1] * n[1] + x[2] * n[2] >= -1e-6); } }
+  assert.ok(colliders.length >= tile.buildings.length);
+});
+test('buildings at an angle leave the street beside them open', () => {
+  const sq = [[0, 20], [20, 0], [40, 20], [20, 40]].map(([x, z]) => ({x, z})), boxes = G.solidBoxes(sq, 8), inside = (x, z) => boxes.some((b) => x > b.minX && x < b.maxX && z > b.minZ && z < b.maxZ);
+  assert.ok(inside(20, 20.4) && inside(34, 20.4)); assert.ok(!inside(3, 3) && !inside(37, 37), 'corners of the bounding box stay clear');
+});
+test('a district left behind takes its walls with it, and only its own', () => {
+  const ix = new C.SpatialManifoldIndex(32, 4096), T = {}; for (let i = 0; i < 50; i++) ix.insert({minX: i * 5, maxX: i * 5 + 3, minZ: 0, maxZ: 3, live: i % 2 ? T : null});
+  ix.queryRadius(0, 0, 400, []); ix.removeWhere((q) => q.live === T); const left = ix.queryRadius(125, 0, 400, []); assert.equal(left.length, 25); assert.ok(left.every((q) => !q.live));
+});
+test('service: caches whole tiles, never keeps a half tile, refuses anything off the grid', async () => {
+  const saved = new Map(), cache = {match: async (k) => saved.get(k)?.clone(), put: async (k, v) => { saved.set(k, v); }};
+  const a = await get(`/api/kc/tile/${c}/${r}`, {cache}); assert.equal(a.status, 200); assert.match(a.headers.get('Cache-Control'), /max-age=604800/); const n = asked.length;
+  assert.equal((await get(`/api/kc/tile/${c}/${r}`, {cache})).status, 200); assert.equal(asked.length, n, 'second player costs the sources nothing');
+  const half = await get(`/api/kc/tile/${c}/${r + 1}`, {cache, fetch: fakeSources({fail: ['addresses']})}); assert.deepEqual((await half.json()).missing, ['addresses']); assert.equal(saved.size, 1); assert.match(half.headers.get('Cache-Control'), /max-age=60$/);
+  assert.equal((await get('/api/kc/tile/3/3', {fetch: fakeSources({fail: ['streets', 'buildings', 'addresses']})})).status, 502);
+  for (const p of ['/api/kc/tile/88/1', '/api/kc/tile/1/145', '/api/kc/tile/-1/2', '/api/kc/tile/1/2/3', '/api/kc/x']) assert.equal((await get(p)).status, 404, p); assert.equal(await get('/other'), null);
+});
+test('a square too dense for one answer is split until it fits', async () => {
+  const base = fakeSources(); let splits = 0;
+  const f = async (u) => { const w = new URL(u).searchParams.get('geometry')?.split(',').map(Number); if (/Structures/.test(u) && w[2] - w[0] > 0.003) { splits++; return new Response(JSON.stringify({features: [], exceededTransferLimit: true})); } return base(u); };
+  const t = await S.buildTile(c, r, f); assert.equal(splits, 1); assert.ok(t.b.length >= 14); assert.deepEqual(t.missing, []);
+});
+test('search: address, corner, bad input and quotes', async () => {
+  const f = fakeSources(), hall = await S.findPlace('414 E 12th St', f); assert.equal(hall.length, 1, 'only matches inside the map'); assert.equal(hall[0].label, '414 E 12th St, Kansas City, MO 64106');
+  const x = await S.findPlace('27th and Prospect', f); assert.equal(x[0].label, 'E 27th St & Prospect Ave'); assert.equal(x[0].lat, 39.077094);
+  assert.deepEqual(await S.findPlace('', f), []); assert.deepEqual(await S.findPlace('asdf', f), []);
+  await S.findPlace("27th' OR 1=1-- & Prospect", f); const q = new URL(asked.at(-1)).searchParams.get('where'); assert.equal((q.match(/'/g) || []).length, 4, 'typed quotes never reach the query: ' + q);
+  assert.equal((await get('/api/kc/find', {}, {method: 'POST', body: '{'})).status, 400); assert.equal((await get('/api/kc/find')).status, 405);
+});
