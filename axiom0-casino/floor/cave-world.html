@@ -7,10 +7,15 @@
 <link rel="stylesheet" href="cave-world.css">
 </head>
 <body>
-<div id="hud"><h1>THE CATHEDRAL CAVE</h1><div id="place">ENTRY PASSAGE</div><div id="mode">FLYING</div><br>
-<b>Click</b> to look · <b>W A S D</b> move · <b>Space</b> up · <b>C</b> down · <b>Shift</b> fast<br><b>G</b> walk / fly · <b>1-6</b> jump to a chamber</div>
-<div id="tele"></div>
-<div id="click">CLICK TO ENTER THE CAVE</div>
+<div id="hud"><h1>The Cathedral Cave</h1><div id="place" aria-live="polite">ENTRY PASSAGE</div>
+<div class="hud-line"><span id="mode">FLYING</span><button id="walk-toggle" type="button" aria-pressed="false">Walk / fly</button><a href="/underground">Exit cave</a></div>
+<p class="desktop-help">Drag or use arrows to look · W A S D move · Space up · C down · Shift fast · G walk / fly · 1–6 chambers. <button type="button" id="lock-look">Lock mouse</button> (Esc to release).</p><p class="touch-help">Drag to look. Hold controls to move.</p></div>
+<details id="tele" open><summary>Chambers</summary><div id="stops"></div></details>
+<button id="click" type="button">Enter the cave</button>
+<div id="touch-controls" aria-label="Cave movement controls">
+ <div class="pad"><button data-key="KeyW" aria-label="Forward">↑</button><button data-key="KeyA" aria-label="Move left">←</button><button data-key="KeyS" aria-label="Back">↓</button><button data-key="KeyD" aria-label="Move right">→</button></div>
+ <div class="height-pad"><button data-key="Space" aria-label="Ascend or jump">Up</button><button data-key="KeyC" aria-label="Descend">Down</button><button data-key="ShiftLeft" aria-label="Move faster">Fast</button></div>
+</div>
 <script type="module" src="cave-world-page.js"></script>
 </body>
 </html>
