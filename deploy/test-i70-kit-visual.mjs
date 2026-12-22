@@ -36,7 +36,8 @@ const clean=l=>{assert.deepEqual(l.errors,[]);assert.deepEqual(l.shader,[]);asse
 const settle=page=>page.evaluate(()=>new Promise(done=>{const P=WebGL2RenderingContext.prototype,names=['drawElements','drawArrays','drawElementsInstanced','drawArraysInstanced'],own=names.map(k=>P[k]);for(const k of names)P[k]=()=>{};
  let l=performance.now(),t=0,n=4;const f=now=>{t+=Math.min(.05,Math.max(0,now-l)/1000);l=now;if(t<4)return requestAnimationFrame(f);names.forEach((k,i)=>{P[k]=own[i];});--n?requestAnimationFrame(f):done();};requestAnimationFrame(f);}));
 // Same seed, same start, same pose, clock stopped: traffic and camera are identical in both builds.
-const pose=async(page,at,veh='car')=>{const [s,dir]=Array.isArray(at)?at:[at,1],mode=dir<0?'gates':'open'; await page.evaluate(({s,veh,mode})=>{window.__seed(42);I70.start(mode,veh);if(s!==null)I70.st.s=s;I70.step(1/60);I70.st.phase='paused';},{s,veh,mode});await settle(page);return page.evaluate(()=>({s:I70.st.s,r:I70.st.r,traffic:I70.traffic.map(c=>[c.s,c.r,c.dir,c.on])}));};
+// Traffic within 50 m of the chosen spot is moved 100 m on, in both builds, so a truck can't hide the road.
+const pose=async(page,at,veh='car')=>{const [s,dir]=Array.isArray(at)?at:[at,1],mode=dir<0?'gates':'open'; await page.evaluate(({s,veh,mode})=>{window.__seed(42);I70.start(mode,veh);if(s!==null){I70.st.s=s;for(const c of I70.traffic)if(Math.abs(c.s-s)<50)c.s+=100;}I70.step(1/60);I70.st.phase='paused';},{s,veh,mode});await settle(page);return page.evaluate(()=>({s:I70.st.s,r:I70.st.r,traffic:I70.traffic.map(c=>[c.s,c.r,c.dir,c.on])}));};
 try{
  if(want('shots')){
   // [road metres, direction]: three towns and the Benton curve in Kansas City, each both ways, the place it was reported, both start lines, and the downtown loop westbound

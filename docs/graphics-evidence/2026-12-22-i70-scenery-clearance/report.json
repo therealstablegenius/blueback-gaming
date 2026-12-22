@@ -2,11 +2,11 @@
  "shots": {
   "desktop-day": {
    "kitFiles": 8,
-   "bytes": 2646377,
+   "bytes": 2645975,
    "info": {
     "chunks": 22,
-    "railNear": 34,
-    "railFar": 62,
+    "railNear": 38,
+    "railFar": 136,
     "signGlow": 0.28
    }
   },
@@ -17,12 +17,12 @@
   },
   "desktop-night": {
    "kitFiles": 9,
-   "bytes": 2676687,
+   "bytes": 2676285,
    "info": {
     "chunks": 22,
-    "railNear": 34,
-    "railFar": 62,
-    "signGlow": 0
+    "railNear": 38,
+    "railFar": 136,
+    "signGlow": 0.35
    }
   },
   "mobile-night": {
@@ -139,9 +139,9 @@
     "phase": "drive"
    },
    "brake": {
-    "s": 123.9970823925418,
-    "v": 10.72407403945004,
-    "r": 12.281607847182407,
+    "s": 123.45073442568062,
+    "v": 11.734044486104986,
+    "r": 12.343763681023615,
     "phase": "drive"
    },
    "tier": "high"
@@ -154,21 +154,21 @@
     "phase": "drive"
    },
    "gas": {
-    "s": 118.03913560442591,
-    "v": 12.928752966500385,
+    "s": 118.25802436766182,
+    "v": 13.095748742687254,
     "r": 13.05,
     "phase": "drive"
    },
    "steer": {
-    "s": 121.89634287433483,
-    "v": 15.517908549598971,
-    "r": 12.428624258591839,
+    "s": 121.89790458344845,
+    "v": 15.51819925092308,
+    "r": 12.466918739239429,
     "phase": "drive"
    },
    "brake": {
-    "s": 123.96380763147097,
-    "v": 12.917291555505077,
-    "r": 12.128700396516338,
+    "s": 123.96541278306985,
+    "v": 12.917580653360048,
+    "r": 12.172720868191144,
     "phase": "drive"
    },
    "tier": "high"
@@ -181,21 +181,21 @@
     "phase": "drive"
    },
    "gas": {
-    "s": 118.56485003942538,
-    "v": 11.667130665311609,
+    "s": 118.16973041204929,
+    "v": 11.413531926309027,
     "r": 13.05,
     "phase": "drive"
    },
    "steer": {
-    "s": 124.14087266622813,
-    "v": 14.708936267185123,
-    "r": 12.433118540611273,
+    "s": 123.6421798757786,
+    "v": 14.473478726950118,
+    "r": 12.455475421920411,
     "phase": "drive"
    },
    "brake": {
-    "s": 128.58561820849732,
-    "v": 13.331719933351435,
-    "r": 11.795186628063691,
+    "s": 127.73722226451123,
+    "v": 12.98684471699342,
+    "r": 11.889475818055615,
     "phase": "drive"
    },
    "tier": "low"
@@ -208,36 +208,36 @@
     "phase": "drive"
    },
    "gas": {
-    "s": 118.2533910854323,
-    "v": 13.094345025471677,
+    "s": 118.02454988713127,
+    "v": 12.927040233383698,
     "r": 13.05,
     "phase": "drive"
    },
    "steer": {
-    "s": 123.51474211592483,
-    "v": 16.450177371035245,
-    "r": 12.427987024399823,
+    "s": 123.22809030770853,
+    "v": 16.293981158247455,
+    "r": 12.43494969243152,
     "phase": "drive"
    },
    "brake": {
-    "s": 129.06128477770662,
-    "v": 14.994344368295552,
-    "r": 11.535274728884415,
+    "s": 128.95584573014827,
+    "v": 14.555075286708863,
+    "r": 11.540717708396501,
     "phase": "drive"
    },
    "tier": "low"
   }
  },
  "fallback": {
-  "i70-kit-road.glb": "i70-kit-road.glb: fetch for \"http://127.0.0.1:43141/casino-floor/i70-kit-road.glb\" responded with 404: Not Found",
-  "i70-kit-guardrail.glb": "i70-kit-guardrail.glb: fetch for \"http://127.0.0.1:43141/casino-floor/i70-kit-guardrail.glb\" responded with 404: Not Found",
-  "i70-kit-guardrail-lod1.glb": "i70-kit-guardrail-lod1.glb: fetch for \"http://127.0.0.1:43141/casino-floor/i70-kit-guardrail-lod1.glb\" responded with 404: Not Found",
-  "i70-kit-sign-kc.glb": "i70-kit-sign-kc.glb: fetch for \"http://127.0.0.1:43141/casino-floor/i70-kit-sign-kc.glb\" responded with 404: Not Found",
+  "i70-kit-road.glb": "i70-kit-road.glb: fetch for \"http://127.0.0.1:43577/casino-floor/i70-kit-road.glb\" responded with 404: Not Found",
+  "i70-kit-guardrail.glb": "i70-kit-guardrail.glb: fetch for \"http://127.0.0.1:43577/casino-floor/i70-kit-guardrail.glb\" responded with 404: Not Found",
+  "i70-kit-guardrail-lod1.glb": "i70-kit-guardrail-lod1.glb: fetch for \"http://127.0.0.1:43577/casino-floor/i70-kit-guardrail-lod1.glb\" responded with 404: Not Found",
+  "i70-kit-sign-kc.glb": "i70-kit-sign-kc.glb: fetch for \"http://127.0.0.1:43577/casino-floor/i70-kit-sign-kc.glb\" responded with 404: Not Found",
   "i70-kit-grass-base.webp": "i70-kit-grass-base.webp: failed to load",
   "i70-kit-grass-normal.webp": "i70-kit-grass-normal.webp: failed to load",
   "i70-kit-night-env.webp": "i70-kit-night-env.webp: failed to load",
-  "i70-kit-loaders.js": "Failed to fetch dynamically imported module: http://127.0.0.1:43141/casino-floor/i70-kit-loaders.js",
-  "i70-kit.js": "Failed to fetch dynamically imported module: http://127.0.0.1:43141/casino-floor/i70-kit.js",
+  "i70-kit-loaders.js": "Failed to fetch dynamically imported module: http://127.0.0.1:43577/casino-floor/i70-kit-loaders.js",
+  "i70-kit.js": "Failed to fetch dynamically imported module: http://127.0.0.1:43577/casino-floor/i70-kit.js",
   "mid-drive": "reverted"
  },
  "tiers": {
@@ -271,8 +271,8 @@
     "kit": true,
     "saved": null
    },
-   "kitMs": 800,
-   "seconds": 12.8,
+   "kitMs": 866.7,
+   "seconds": 10.3,
    "dropped": {
     "tier": "high",
     "state": "too slow",
@@ -280,8 +280,8 @@
     "kit": false,
     "saved": "low"
    },
-   "originalMs": 233.4,
-   "changedFromLowQuality": 0.00005750868055555555,
+   "originalMs": 133.3,
+   "changedFromLowQuality": 0.000006510416666666667,
    "reloaded": {
     "tier": "low",
     "state": "original",
@@ -307,25 +307,25 @@
   "day": {
    "before": [
     {
-     "median": 1249.9,
-     "p95": 2533.2,
+     "median": 833.3,
+     "p95": 1016.7,
      "n": 58
     },
     {
-     "median": 1283.3,
-     "p95": 2416.6,
+     "median": 833.3,
+     "p95": 1000,
      "n": 58
     }
    ],
    "after": [
     {
-     "median": 783.2,
-     "p95": 1583.4,
+     "median": 716.6,
+     "p95": 866.6,
      "n": 58
     },
     {
-     "median": 833.4,
-     "p95": 1349.8,
+     "median": 716.7,
+     "p95": 850,
      "n": 58
     }
    ]
@@ -333,25 +333,25 @@
   "night": {
    "before": [
     {
-     "median": 1399.9,
-     "p95": 2449.9,
+     "median": 933.2,
+     "p95": 1066.7,
      "n": 58
     },
     {
-     "median": 1383.2,
-     "p95": 1700,
+     "median": 916.7,
+     "p95": 1099.9,
      "n": 58
     }
    ],
    "after": [
     {
-     "median": 950,
-     "p95": 1683.2,
+     "median": 816.6,
+     "p95": 966.6,
      "n": 58
     },
     {
-     "median": 983.2,
-     "p95": 1916.5,
+     "median": 949.9,
+     "p95": 1433.2,
      "n": 58
     }
    ]
