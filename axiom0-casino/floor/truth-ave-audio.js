@@ -244,6 +244,7 @@ export class AxiomAudioSystem {
       this.caption(x.who + ': \u201c' + x.say + '\u201d', Math.max(5000, x.say.length * 75));
       const u = new SpeechSynthesisUtterance(x.say);
       u.pitch = x.pitch || 1; u.rate = 1.02; u.volume = 0.8; if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-GB';
+      u.onboundary = (ev) => { if (ev.name === 'word' || ev.name === undefined) { this.beatSeq = (this.beatSeq || 0) + 1; this.beatLen = ev.charLength || 4; } }; // each spoken word drives a hand beat
       if (x === e && e.reply) u.onend = () => setTimeout(() => { if (!this.muted && this.voiceOn && this.chatLevel !== 0) say(e.reply); else this.chatBusy = false; }, 450);
       else u.onend = u.onerror = () => { this.chatBusy = false; };
       synth.speak(u);

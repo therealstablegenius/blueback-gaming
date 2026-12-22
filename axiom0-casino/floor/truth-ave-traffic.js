@@ -16,6 +16,7 @@ import { buildHuman, animateHuman } from './truth-ave-humans.js';
 import { RAIL } from './truth-ave-atlas.js';
 import { CITY } from './truth-ave-city.js';
 import { NeuroKineticAvatarEngine, EMOTION_VECTORS } from './truth-ave-neurokinetic.js';
+import { SpeakerGestures } from './truth-ave-gestures.js';
 
 const CAR_COLORS = [0x1c1d22, 0xd9dbe0, 0x8a8f96, 0x2b3a55, 0x6b1d1d, 0x3d4a3a, 0xc7c2b6, 0x101418, 0x5b6470, 0x7a2f12, 0x2d5a8a];
 const SKIN = [0x3b2219, 0x4a2e22, 0x5a3727, 0x6b4430, 0x8a5a3c, 0x9a6b4c, 0xb98a68, 0xd6a88a, 0xe8c4a8];
@@ -201,7 +202,16 @@ export class CityTraffic {
     if (talking) { this._lp.x = dx * c - dz * s; this._lp.z = dx * s + dz * c; this._lp.y = 1.65; } // the runner in the speaker's local frame
     else { this._lp.x = 0; this._lp.z = 1; this._lp.y = 1.65; p.nk.setEmotion(EMOTION_VECTORS.NEUTRAL); }
     p.nk.update(dt, 0, this._lp, null);
-    if (!talking && Math.abs(p.nk.springs.headYaw.x) < 0.01 && Math.abs(p.nk.springs.spineYaw.x) < 0.01) { rig.head.rotation.set(0, 0, 0); rig.spine.rotation.y = 0; rig.neck.rotation.set(0, 0, 0); p.nk = null; }
+    if (rig.arms?.length === 2) { // hands: beats land on spoken words; if the voice reports no word events, a steady speech rhythm stands in
+      if (!p.gest) { p.gest = new SpeakerGestures(rig.arms); p.beatSeen = this.audio?.beatSeq || 0; p.rhythm = 0; }
+      const seq = this.audio?.beatSeq || 0, pad = p.nk.padCurrent;
+      if (talking) {
+        if (seq !== p.beatSeen) { p.beatSeen = seq; p.rhythm = 0; if ((this.audio.beatLen || 4) >= 4) p.gest.beat(0.6 + Math.min(0.4, (this.audio.beatLen || 4) / 12), pad); }
+        else if ((p.rhythm += dt) > 0.7) { p.rhythm = 0; p.gest.beat(0.7, pad); }
+      }
+      p.gest.update(dt, talking, pad);
+    }
+    if (!talking && Math.abs(p.nk.springs.headYaw.x) < 0.01 && Math.abs(p.nk.springs.spineYaw.x) < 0.01) { rig.head.rotation.set(0, 0, 0); rig.spine.rotation.y = 0; rig.neck.rotation.set(0, 0, 0); p.nk = null; p.gest = null; }
   }
 
   /** Street talk: a pedestrian within earshot speaks a line from the city's chatter list (London only), never the same one twice running. */
