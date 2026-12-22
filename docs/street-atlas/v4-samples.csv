@@ -1,0 +1,43 @@
+street,baseline_desktop_samples,baseline_desktop_correct_street,baseline_desktop_blocked,candidate_desktop_samples,candidate_desktop_correct_street,candidate_desktop_blocked,candidate_touch_samples,candidate_touch_correct_street,candidate_touch_blocked
+Alaska Street,25,0,15,25,25,0,25,25,0
+Archie Street,35,0,2,35,35,0,35,35,0
+Ayres Street,60,0,18,60,60,0,60,60,0
+Boss Street,20,0,8,20,20,0,20,20,0
+Burdett Street,5,0,2,5,5,0,5,5,0
+Caleb Street,30,0,20,30,30,0,30,30,0
+Cole Street,30,0,13,30,30,0,30,30,0
+College Street,55,0,0,55,55,0,55,55,0
+Coxson Way,25,0,2,25,25,0,25,25,0
+Crosswall,45,0,25,45,45,0,45,45,0
+Doon Street,15,0,6,15,15,0,15,15,0
+Dorrit Street,5,0,3,5,5,0,5,5,0
+Essex Street,20,0,4,20,20,0,20,20,0
+Exton Street,30,0,5,30,30,0,30,30,0
+Flat Iron Square,20,0,9,20,20,0,20,20,0
+Gardner's Lane,25,0,0,25,25,0,25,25,0
+Great Trinity Lane,25,0,18,25,25,0,25,25,0
+Greenham Close,20,0,9,20,20,0,20,20,0
+Horselydown Lane,30,0,5,30,30,0,30,30,0
+Hulme Place,10,0,3,10,10,0,10,10,0
+India Street,25,0,6,25,25,0,25,25,0
+Johanna Street,10,0,1,10,10,0,10,10,0
+Launcelot Street,20,0,9,20,20,0,20,20,0
+Little Essex Street,15,0,2,15,15,0,15,15,0
+Lloyd's Avenue,55,0,27,55,55,0,55,55,0
+Mitre Street,50,0,15,50,50,0,50,50,0
+Murphy Street,45,0,11,45,45,0,45,45,0
+Nebraska Street,25,0,8,25,25,0,25,25,0
+Pancras Lane,25,0,19,25,25,0,25,25,0
+Pepys Street,30,0,15,30,30,0,30,30,0
+Perkins Square,15,0,7,15,15,0,15,15,0
+Pope Street,40,0,15,40,40,0,40,40,0
+Potters Fields,25,0,13,25,25,0,25,25,0
+Rose Alley,5,0,2,5,5,0,5,5,0
+Sanctuary Street,95,0,15,95,95,0,95,95,0
+Secker Street,55,0,0,55,55,0,55,55,0
+Silvester Street,20,0,6,20,20,0,20,20,0
+St Clare Street,30,0,0,30,30,0,30,30,0
+Thrale Street,20,0,1,20,20,0,20,20,0
+Three Oak Lane,30,0,1,30,30,0,30,30,0
+Vine Yard,40,0,21,40,40,0,40,40,0
+Weller Street,20,0,6,20,20,0,20,20,0

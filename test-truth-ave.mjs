@@ -1645,13 +1645,35 @@ test('London local streets share geometry with telemetry and block generation, w
  atlas.roadSegments.push({streetName:'WHITEHALL',x1:crossing.x+1,z1:crossing.z-30,x2:crossing.x+1,z2:crossing.z+30,width:14,arterial:true});
  atlas._buildLondonStreets();
  assert.equal(atlas.getPlayerLocationTelemetry(crossing.x,crossing.z).street,'WHITEHALL PLACE');
- assert.equal(atlas.londonStreetCount,32);
+ assert.equal(atlas.londonStreetCount,277);
  for (const [lat,lon,name] of [[51.5085981,-.1262276,'DUNCANNON STREET'],[51.505154,-.1247072,'WHITEHALL COURT'],[51.5058521,-.1258807,'WHITEHALL PLACE']]) {
   const {x,z}=atlas.latLonToMeters(lat,lon);
   assert.equal(atlas.getPlayerLocationTelemetry(x,z).street,name);
   assert.ok(atlas._onRoad(x-1,x+1,z-1,z+1));
  }
  assert.ok(!atlas._onRoad(9000,9000,9002,9002));
+ // Three new junctions from shared source vertices. No synthetic crossing.
+ for (const [lon,lat,names] of [
+   [-.1128241,51.5126298,['LITTLE ESSEX STREET','ESSEX STREET']],
+   [-.1111303,51.504274,['EXTON STREET','SECKER STREET']],
+   [-.0948705,51.5013866,['VINE YARD','SANCTUARY STREET']],
+ ]) {
+   const {x,z}=atlas.latLonToMeters(lat,lon);
+   const result=atlas.getPlayerLocationTelemetry(x,z);
+   assert.ok(names.includes(result.street));
+   assert.equal(result.cross,names.find(n=>n!==result.street)+' · 0 m');
+   assert.equal(Number(result.lat).toFixed(6),lat.toFixed(6));
+   assert.equal(Number(result.lon).toFixed(6),lon.toFixed(6));
+ }
+ assert.equal(atlas.getPlayerLocationTelemetry(9000,9000).cross,'');
+ // Each source way ID must be unique and each street must generate its pavement.
+ const local=atlas.roadSegments.filter(r=>r.localOSM);
+ assert.equal(new Set(local.map(r=>r.streetName)).size,45);
+ assert.ok(local.every(r=>!r.arterial));
+ for (const r of local) {
+   const x=(r.x1+r.x2)/2,z=(r.z1+r.z2)/2;
+   assert.ok(atlas._onRoad(x-.5,x+.5,z-.5,z+.5),r.streetName);
+ }
  const elements = [{type:'node',id:1,lat:51.5085736,lon:-.1271796},{type:'node',id:2,lat:51.5085981,lon:-.1262276},
   {type:'way',id:437201225,nodes:[1,2],tags:{name:'Duncannon Street',highway:'tertiary'}},
   {type:'way',id:901,nodes:[1,2],tags:{name:'Local control',highway:'residential'}}];
@@ -1659,6 +1681,22 @@ test('London local streets share geometry with telemetry and block generation, w
  try {
   globalThis.fetch=async()=>({ok:true,json:async()=>({elements})});
   await assert.rejects(atlas._streamLiveOpenStreetMapData(), /too few buildings/);
-  assert.deepEqual(emitted.slice(32), ['Local control']);
+  assert.deepEqual(emitted.slice(277), ['Local control']);
  } finally { globalThis.fetch=saved; }
+});
+
+test('street atlas inventory separates identities from source evidence and retains the v4 batch', () => {
+ const root = 'docs/street-atlas/';
+ const rows = ['ldn','kc','stl','como','jc'].flatMap(city =>
+   readFileSync(root+city+'.csv','utf8').trim().split('\n').slice(1));
+ const keys = rows.map(row=>row.split(',')[0]);
+ assert.equal(new Set(keys).size,keys.length,'no duplicated street identity');
+ assert.ok(keys.length>=1453,'retain the v4 milestone evidence');
+ const v4=rows.filter(row=>row.endsWith(',v4'));
+ assert.equal(v4.length,127);
+ const references=new Set(readFileSync(root+'overlaps.csv','utf8').trim().split('\n').slice(1).map(row=>row.split(',')[0]));
+ for(const row of v4){
+  assert.match(row,/https:\/\/www\.openstreetmap\.org\/way\/\d+,2026-12-19T00:00:00Z,/);
+  assert.ok(references.has(row.split(',')[0]),'new identity has an overlap witness');
+ }
 });

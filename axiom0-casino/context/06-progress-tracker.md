@@ -336,3 +336,11 @@ Release checks • 54 root, 22 mock adapter, 51 nested, 103 release and 5 SaaS c
 Three London streets now load locally from nine OSM ways. Before the fix, generated buildings obstructed 172/320 samples. Desktop and touch simulation now show 0/320 blocked and 319 exact names with one shared junction. The regression test covers cross-street precedence, road clearance and no duplicate paving. See docs/street-atlas for source dates, limits and 135 newly identified names.
 
 Passed 59 root tests plus 22 mock adapter checks, 51 nested, 104 release, 5 SaaS, the casino build and local Chromium signal checks. The demo witnessed five settlements and rejected a modified export. No physical sound, lane accuracy or end-to-end street certification is claimed.
+
+## December 21, 2026 — street atlas v4 (tested locally)
+
+Inventory: 1,453 unique named street identities, 127 new public London walking/access street references, 547 short of 2,000. All previous records remain, five Missouri aliases are verified coincident, and source IDs/coordinates remain in docs/street-atlas. The 127 new names are identification only, not new rendered roads.
+
+London: 42 earlier identified streets now use 64 surface ways (245 source segments); 45 London names and 134 combined offline sourced names. The retained batch had 367/1,225 obstructed and 0/1,225 exact street labels before; after, desktop and touch Chromium agree on all 1,225 names, GPS conversion, and zero collisions. Three shared-vertex nearest-street HUDs passed; simulated Doon Street movement advanced 15.226 m walking and 6.806 m driving. Queenhithe failed two positions and was not bundled. Real bridge alignment, exact widths, lane permissions and full-route navigation remain unverified.
+
+Release gates: 59 root, 22 mock adapter, 51 nested, 106 release, 5 SaaS tests, 5 witnessed demo settlements and modified export SILENT; casino build, local audio signals and the new London browser probe passed. Physical speaker playback is not proven. All tests used disposable data.

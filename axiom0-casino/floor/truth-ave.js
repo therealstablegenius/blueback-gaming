@@ -1870,19 +1870,19 @@ function updateHUD() {
   $('hud-weapon').textContent = parts.join(' · ');
 }
 function locationReadout(pose) {
-  const point = atlas.kcMap ? (vehicles?.driving || core) : pose;
+  const point = (atlas.kcMap || CITY.id === 'ldn') ? (vehicles?.driving || core) : pose;
   const loc = atlas.getPlayerLocationTelemetry(point.x, point.z);
   state.street = loc.street;
   $('hud-street').textContent = loc.street;
   $('hud-gps').textContent = `${loc.lat}°N, ${Math.abs(loc.lon).toFixed(6)}°W`;
-  if (atlas.kcMap) {
+  if (atlas.kcMap || CITY.id === 'ldn') {
     $('kc-cross').hidden = !loc.cross;
     $('kc-cross').textContent = loc.cross ? 'NEAREST CROSS ST · ' + loc.cross : '';
   }
 }
 const mapCtx = $('minimap').getContext('2d');
 let mapFrame = 0;
-function mapHeading() { return atlas.kcMap && vehicles?.driving ? vehicles.driving.yaw + Math.PI : yaw; }
+function mapHeading() { return (atlas.kcMap || CITY.id === 'ldn') && vehicles?.driving ? vehicles.driving.yaw + Math.PI : yaw; }
 function drawMinimap(pose) {
   if (++mapFrame % 3) return;
   const c = mapCtx, W = 200, R = 100, scale = 0.25; // 1 px = 4 m
@@ -1890,7 +1890,7 @@ function drawMinimap(pose) {
   c.beginPath(); c.arc(R, R, R, 0, Math.PI * 2); c.clip();
   c.fillStyle = 'rgba(5,6,10,.9)'; c.fillRect(0, 0, W, W);
   c.translate(R, R); c.rotate(mapHeading());
-  const point = atlas.kcMap ? (vehicles?.driving || core) : pose;
+  const point = (atlas.kcMap || CITY.id === 'ldn') ? (vehicles?.driving || core) : pose;
   const px = point.x, pz = point.z;
   const toMap = (x, z) => [(x - px) * scale, (z - pz) * scale];
   for (const r of atlas.roadSegments) {
