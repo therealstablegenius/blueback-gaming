@@ -80,9 +80,9 @@ export class PoliceSystem {
     for (let i = 0; i < 2; i++) {
       const mesh = buildHuman(officerLook()), r = mesh.userData.rig;
       const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.115 * r.s, 0.12 * r.s, 0.07 * r.s, 14), new THREE.MeshStandardMaterial({ color: 0x0f1626 }));
-      cap.position.set(0, 0.13 * r.s, 0); r.head.add(cap);
+      cap.position.set(0, 0.13 * r.s, 0); cap.name = 'police-cap'; r.head.add(cap);
       const badge = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.06, 0.01), new THREE.MeshStandardMaterial({ color: 0xd4af37, metalness: 0.9, roughness: 0.3 }));
-      badge.position.set(-0.08, 0.12, 0.16); r.chestJ.add(badge);
+      badge.position.set(-0.08, 0.12, 0.16); badge.name = 'police-badge'; r.chestJ.add(badge);
       const side = i ? 1 : -1, x = u.x + Math.cos(u.yaw) * 1.4 * side, z = u.z - Math.sin(u.yaw) * 1.4 * side;
       mesh.position.set(x, 0, z); this.scene.add(mesh);
       u.officers.push({ mesh, x, z, taserCd: 1.5 + Math.random() * 2 });

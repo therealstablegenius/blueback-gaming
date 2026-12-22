@@ -11,6 +11,20 @@
  */
 import * as THREE from './three.module.js';
 
+/** Skinned bodies (kc3d/humans.js) replace the primitive figure on high/ultra. Phones and ?quality=low keep the
+ *  primitives; ?quality=high turns the bodies on for a phone, ?kit=off or ?kit-off=humans turns them off anywhere (same switches as kc-kit.js; read here so this module stays standalone). */
+const Q = new URLSearchParams(typeof location === 'undefined' ? '' : location.search), TIER = Q.get('quality');
+const KIT = Q.get('kit') !== 'off' && !(Q.get('kit-off') || '').toLowerCase().split(',').some((x) => x.trim() === 'humans');
+const SKINNED = typeof document !== 'undefined' && KIT && TIER !== 'low'
+  && (TIER === 'high' || TIER === 'ultra' || !matchMedia('(pointer: coarse)').matches);
+let humansKit = null, humansWarned = false;
+function upgrade(root, opts, primitives) {
+  humansKit = humansKit || import('./kc3d/humans.js');
+  root.userData.humanReady = humansKit.then((m) => m.upgradeHuman(root, opts, primitives)).catch((e) => {
+    if (!humansWarned) { humansWarned = true; console.warn('Skinned humans unavailable, keeping the light figures:', e?.message || e); } return false;
+  });
+}
+
 export const RUNNERS = {
   marcus: {
     name: 'MARCUS VANCE', age: 28, role: 'NORTHEAST COURIER', height: 1.80, build: 'lean',
@@ -110,17 +124,20 @@ export function buildHuman(opts) {
     legs.push({ hip, knee, ankle, side: sx });
   }
 
+  // Everything built so far is the body; accessories below (and any a game adds) stay on the joints.
+  const primitives = []; root.traverse((o) => { if (o.isMesh) primitives.push(o); });
+
   // Wardrobe details
   if (opts.extra === 'bag') {
-    const strap = new THREE.Mesh(new THREE.TorusGeometry(0.2 * s, 0.012 * s, 6, 24), cloth(0x6f6450, 0.88)); strap.rotation.set(0, Math.PI / 2, 0.75); strap.position.y = 0.15 * s; chestJ.add(strap);
-    const bag = new THREE.Mesh(new THREE.BoxGeometry(0.26 * s, 0.2 * s, 0.08 * s), cloth(0x7a6d52, 0.88)); bag.position.set(0.16 * s, -0.05 * s, -0.12 * s); hips.add(bag);
+    const strap = new THREE.Mesh(new THREE.TorusGeometry(0.2 * s, 0.012 * s, 6, 24), cloth(0x6f6450, 0.88)); strap.rotation.set(0, Math.PI / 2, 0.75); strap.position.y = 0.15 * s; strap.name = 'bag-strap'; chestJ.add(strap);
+    const bag = new THREE.Mesh(new THREE.BoxGeometry(0.26 * s, 0.2 * s, 0.08 * s), cloth(0x7a6d52, 0.88)); bag.position.set(0.16 * s, -0.05 * s, -0.12 * s); bag.name = 'bag'; hips.add(bag);
   } else if (opts.extra === 'beanie') {
-    const beanie = new THREE.Mesh(new THREE.SphereGeometry(0.115 * s, 16, 10, 0, Math.PI * 2, 0, Math.PI * 0.5), cloth(0x6b2f2f, 0.88)); beanie.position.y = 0.12 * s; head.add(beanie);
+    const beanie = new THREE.Mesh(new THREE.SphereGeometry(0.115 * s, 16, 10, 0, Math.PI * 2, 0, Math.PI * 0.5), cloth(0x6b2f2f, 0.88)); beanie.position.y = 0.12 * s; beanie.name = 'beanie'; head.add(beanie);
     const braid = limb(0.02 * s, 0.014 * s, 0.22 * s, cloth(opts.hair || 0x241812, 0.9)); braid.position.set(0, 0.12 * s, -0.1 * s); braid.rotation.x = 0.25; head.add(braid);
-    const belt = new THREE.Mesh(new THREE.TorusGeometry(0.17 * s * bulk, 0.025 * s, 6, 24), cloth(0x5b4630, 0.7)); belt.rotation.x = Math.PI / 2; belt.position.y = 0.02 * s; hips.add(belt);
+    const belt = new THREE.Mesh(new THREE.TorusGeometry(0.17 * s * bulk, 0.025 * s, 6, 24), cloth(0x5b4630, 0.7)); belt.rotation.x = Math.PI / 2; belt.position.y = 0.02 * s; belt.name = 'tool-belt'; hips.add(belt);
     const scope = new THREE.Mesh(new THREE.BoxGeometry(0.1 * s, 0.07 * s, 0.05 * s), new THREE.MeshStandardMaterial({ color: 0x22313a, emissive: 0x38e8ff, emissiveIntensity: 0.35, roughness: 0.4 })); scope.position.set(-0.16 * s, 0, 0.08 * s); hips.add(scope);
   } else if (opts.extra === 'headphones') {
-    const band = new THREE.Mesh(new THREE.TorusGeometry(0.075 * s, 0.012 * s, 6, 20, Math.PI), cloth(0x1b1b1e, 0.5)); band.position.set(0, -0.02 * s, 0.02 * s); band.rotation.x = Math.PI / 2 + 0.3; neck.add(band);
+    const band = new THREE.Mesh(new THREE.TorusGeometry(0.075 * s, 0.012 * s, 6, 20, Math.PI), cloth(0x1b1b1e, 0.5)); band.position.set(0, -0.02 * s, 0.02 * s); band.rotation.x = Math.PI / 2 + 0.3; band.name = 'phones-band'; neck.add(band);
     for (const sx of [-1, 1]) { const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.035 * s, 0.035 * s, 0.03 * s, 12), cloth(0x1b1b1e, 0.5)); cup.rotation.z = Math.PI / 2; cup.position.set(sx * 0.075 * s, -0.02 * s, 0.03 * s); neck.add(cup); }
     const an = new THREE.Mesh(new THREE.BoxGeometry(0.06 * s, 0.1 * s, 0.03 * s), new THREE.MeshStandardMaterial({ color: 0x202024, emissive: 0xf5b942, emissiveIntensity: 0.4 })); an.position.set(0.17 * s, 0, 0.06 * s); hips.add(an);
   } else if (opts.extra === 'kit') {
@@ -129,6 +146,7 @@ export function buildHuman(opts) {
   }
 
   root.userData.rig = { hips, spine, chestJ, neck, head, arms, legs, s, bulk, phase: Math.random() * 6, breath: 0, glance: 0 };
+  if (SKINNED && !opts.face) upgrade(root, opts, primitives); // Howard keeps his own model and face
   return root;
 }
 
@@ -161,7 +179,7 @@ export function animateHuman(root, dt, speed, stress = 0, opts = {}) {
   });
   // Body: bounce, forward lean, hunch under pressure, breathing chest.
   const bounce = idle ? Math.sin(r.breath) * 0.004 : Math.abs(Math.cos(p)) * 0.05 * amp * r.s;
-  r.hips.position.y = 0.98 * r.s + bounce - run * 0.03 * r.s;
+  r.hips.position.y = (r.hipY ?? 0.98 * r.s) + bounce - run * 0.03 * r.s;
   r.hips.rotation.y = idle ? 0 : sw * 0.12 * amp;
   r.spine.rotation.x = run * 0.22 + stress * 0.12 + (opts.stumble || 0) * 0.4;
   r.chestJ.rotation.y = idle ? 0 : -sw * 0.16 * amp;
@@ -171,6 +189,17 @@ export function animateHuman(root, dt, speed, stress = 0, opts = {}) {
   r.glance += (want - r.glance) * Math.min(1, dt * 9);
   r.neck.rotation.y = r.glance;
   r.neck.rotation.x = -run * 0.15;
+  if (r.body) animateFace(r, dt, idle, run);
+}
+
+/** Skinned bodies only: blinks, small eye movements, and hands that trail the forearm. */
+function animateFace(r, dt, idle, run) {
+  r.blink -= dt; if (r.blink < -0.16) r.blink = 2.2 + 1.9 * (1 + Math.sin(r.breath * 7.3 + r.phase));
+  const shut = r.blink < 0 ? Math.sin(Math.min(1, -r.blink / 0.16) * Math.PI) : 0;
+  if (r.face?.morphTargetInfluences) { r.face.morphTargetInfluences[0] = shut; r.face.morphTargetInfluences[1] = idle ? 0.12 + 0.1 * Math.sin(r.breath * 0.21) : 0; }
+  const look = Math.sin(Math.floor(r.breath * 0.55) * 12.9898) * 0.16, tilt = Math.sin(Math.floor(r.breath * 0.4) * 78.233) * 0.05;
+  for (const e of r.eyes) { e.rotation.y += (look + r.glance * 0.2 - e.rotation.y) * Math.min(1, dt * 26); e.rotation.x += (tilt - e.rotation.x) * Math.min(1, dt * 26); }
+  r.hands.forEach((h, i) => { h.rotation.x = idle ? 0 : Math.sin(r.phase + (i ? 0 : Math.PI) - 0.7) * 0.18 * (0.4 + run); });
 }
 
 /** Howard's face: his photo clipped into an oval, mapped onto the front of the head. */

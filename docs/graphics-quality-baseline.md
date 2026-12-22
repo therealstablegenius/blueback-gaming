@@ -310,3 +310,23 @@ Boat (Mission 5) and plane (Mission 6) smoke after the change render normally, n
 **Honest limits.** Software renderer only; fps numbers are SwiftShader, not hardware. Not yet re-checked on a physical phone/GPU or the live cloud-Chrome profile that first saw it. Matched poses are set by moving the player on the route; camera follow lerps at low software fps so framing differs slightly within pairs.
 
 **Scores (She Devil street).** M/G/L/A/C/I/UI/P/R 2/2/1/1/1/2/2/U/U → 2/2/1/1/1/2/2/U/**2** (regression: a measured, repeatable visual defect fixed with paired evidence). **Next target:** I-70 hero — integrate the staged I-70 photoreal roadway kit (asphalt PBR, markings, guardrail, night HDRI) on the high tier.
+
+### 2026-12-21 — Skinned base humans replace the shape figures (character realism, first pass)
+
+**Change (rendering only).** `buildHuman()` still builds its joints, and every game still poses them the same way. On desktop, or with `?quality=high`/`ultra`, a skinned body now loads onto those joints: six anatomical bodies with faces, tailored clothes, layered hair, painted skin and eyes, three detail levels, blinks and small eye movements. Truth Ave, London, the Arena, the Paseo, She Devil, Estates, Heist, Prospect and Paramotor share this code. Phones, `?quality=low`, `?kit-off=humans` and any failed download keep the previous figures. Howard keeps his current model. Pipeline and backlog: [character-pipeline.md](character-pipeline.md).
+
+| Check (Chromium, SwiftShader software renderer) | Before | After |
+|---|---:|---:|
+| Page, shader or missing-file errors, 4 games × 1280×720 and 390×844 | 0 | 0 |
+| Keyboard W (desktop) / touch (phone) moves the player: Truth Ave, She Devil, Estates | pass / pass | pass / pass |
+| New files requested by phones | – | 0 |
+| Six figures in the studio at the nearest detail level: draw calls / triangles, shadows included | 267 / 33,458 | 63 / 283,436 |
+| Extra download, desktop, only the bodies a game uses | – | 0.8–0.9 MB per body + 0.4 MB shared textures (5.5 MB if all six appear) |
+
+`npm test`, `test:release` and `test:saas` pass. The paired test is `deploy/test-humans-visual.mjs` (manual, not a CI gate). Paseo was checked in its fight pose without an input measurement. Start-screen smoke on desktop: Prospect and Paramotor loaded bodies without errors; London, the Arena and Heist opened without errors, but no body loaded within the 9-second look, so their figures were not seen. Studio pairs stack before over after.
+
+Evidence (`graphics-evidence/2026-12-21-base-humans/`): She Devil in play [before](graphics-evidence/2026-12-21-base-humans/shedevil-desktop-before.jpg) · [after](graphics-evidence/2026-12-21-base-humans/shedevil-desktop-after.jpg); Truth Ave line-up, menu hidden [before](graphics-evidence/2026-12-21-base-humans/truthave-desktop-before-lineup.jpg) · [after](graphics-evidence/2026-12-21-base-humans/truthave-desktop-after-lineup.jpg); Paseo fight [before](graphics-evidence/2026-12-21-base-humans/paseo-desktop-before.jpg) · [after](graphics-evidence/2026-12-21-base-humans/paseo-desktop-after.jpg); phone [before](graphics-evidence/2026-12-21-base-humans/shedevil-phone-before.jpg) · [after](graphics-evidence/2026-12-21-base-humans/shedevil-phone-after.jpg). Studio pairs (neutral test page, not a game): [faces](graphics-evidence/2026-12-21-base-humans/studio-faces-pair.jpg) · [standing](graphics-evidence/2026-12-21-base-humans/studio-idle-pair.jpg) · [running](graphics-evidence/2026-12-21-base-humans/studio-run-pair.jpg). Raw checks: [results.json](graphics-evidence/2026-12-21-base-humans/results.json).
+
+**Honest limits.** Triangles rise about eightfold up close, and in the software renderer the player covered less ground per second on desktop after the change, so the bodies do cost frame time there; the cost on a real GPU is unmeasured (issue #24). This is far from the MetaHuman reference: hairlines are a clean edge, eyes and brows look painted, hands stay open while running, the gait is still procedural, there is no lip sync, and cloth is skinned rather than simulated (a small fold sticks out at Elena's hip in a run). Next to them, Howard's older model now looks dated.
+
+**Scores (street characters, desktop tier).** M/G/L/A/C/I/UI/P/R 1/1/1/1/1/2/2/U/U → 2/2/1/1/2/2/2/U/U. Phones unchanged. **Next target:** mocap walk/run/idle with foot contact on this rig, then Howard.
