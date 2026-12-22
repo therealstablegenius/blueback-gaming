@@ -105,6 +105,16 @@ test('I-70 road kit ships only its own small files, keeps the lines where the ga
  {const w=K.slowWatch(),again=K.slowWatch();for(let i=0;i<4;i++){assert.equal(w.frame(2),false);again.frame(2);}w.skipNext();assert.equal(w.frame(2),false,'skipped');assert.equal(again.frame(2),true);assert.equal(w.frame(2),true,'counting resumes');}
  const src=readFileSync('axiom0-casino/floor/i70-kit.js','utf8');assert.doesNotMatch(src,/\bst\.\w+\s*(=(?!=)|[-+*/]=|\+\+|--)/);assert.doesNotMatch(src,/Math\.random|fetch\(|localStorage/);
 });
+test('I-70 player car: same box as the block car, same numbers dealt to the drive, looks only',async()=>{
+ const floor='axiom0-casino/floor/',src=readFileSync(floor+'i70-car.js','utf8'),C=await import('data:text/javascript;base64,'+Buffer.from(src).toString('base64'));
+ for(const detail of [false,true]){const b=C.buildBody(detail),w=C.buildWheel(detail);let n=w.triangles*4;assert.deepEqual(Object.keys(b).sort(),['glass','head','paint','plate','tail','trim']);assert.deepEqual(C.buildBody(detail),b,'same car every time');
+  for(const p of [...Object.values(b),w]){n+=p.triangles;assert.ok([p.position,p.normal,p.color,p.uv].every(a=>a.every(Number.isFinite)));for(let i=0;i<p.position.length;i+=3)if(p!==w)assert.ok(Math.abs(p.position[i])<=C.BOX.x&&p.position[i+1]>=0&&p.position[i+1]<=C.BOX.y&&Math.abs(p.position[i+2])<=C.BOX.z,'inside the old box');}
+  let out=0,r=0;for(let i=0;i<w.position.length;i+=3){out=Math.max(out,Math.abs(w.position[i]));r=Math.max(r,Math.hypot(w.position[i+1],w.position[i+2]));}assert.ok(C.WHEELS.x+out<=C.BOX.x);assert.ok(Math.abs(r-C.WHEELS.r)<1e-9,'tyres touch the road');assert.ok(n<(detail?6500:3600),'triangles '+n);}
+ assert.doesNotMatch(src,/Math\.random|fetch\(|localStorage|\bst\.|import /);
+ // three.js takes numbers from Math.random for every object it makes: the block car is still made, and dressing it makes nothing
+ const game=readFileSync(floor+'i70.js','utf8');assert.match(game,/: makeCar\(playerColor\);[\s\S]{0,260}playerCar\.dress\(player, playerColor\);/);assert.equal(game.match(/createPlayerCar\(/g).length,1);
+ assert.doesNotMatch(src.match(/dress\(group, color\) \{.*/)[0],/new THREE/);assert.doesNotMatch(src.match(/update\(dt, v, steer = 0\) \{[\s\S]*?\n    \}/)[0],/new THREE/);
+});
 test('I-70 never folds: every bend is wider than the road, both ways, and no stretch comes near another',async()=>{
  const dir=mkdtempSync(join(tmpdir(),'i70-')),file=join(dir,'i70-route.mjs');writeFileSync(file,readFileSync('axiom0-casino/floor/i70-route.js','utf8'));const R=await import(pathToFileURL(file).href),S=55,L=250.06*S,RAIL=22.4,STEP=.5,road=[];
  for(let s=-200;s<=L+200;s+=STEP){const p=R.gamePointAtMile(s/S,S),t=R.gameTangentAtMile(s/S,S);assert.ok(Math.abs(Math.hypot(t.x,t.z)-1)<1e-12);road.push([p.x,p.z,t.x,t.z]);}

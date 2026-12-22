@@ -12,6 +12,7 @@ import { EXITS, STOPS, RIVERS, BILLBOARDS, I70_LENGTH_MI, gpsAtMile } from './i7
 import { gamePointAtMile, gameTangentAtMile } from './i70-route.js';
 import { boardAt, gantryAt, layoutTowns, markerAt, riverStrips, treeStands, treesAt } from './i70-scenery.js';
 import { createTownBuildings } from './i70-buildings.js';
+import { createPlayerCar } from './i70-car.js';
 import { archGeometry } from './stl-landmarks.js';
 import { renderLive, regionForMile } from './live-feeds.js';
 import { AERO, buildAero, aeroModel } from './aero-vehicles.js';
@@ -254,6 +255,7 @@ function makeBike(color) {
   lights(g, -1.1, 1.05, 0.05, 0.9);
   return g;
 }
+const playerCar = createPlayerCar({ THREE, NIGHT }); // the muscle car's looks (i70-car.js), made once here
 
 /* ---------------- state */
 const stopAt = (exit) => STOPS.find((t) => t.exit === exit);
@@ -364,6 +366,8 @@ function start(mode, veh) {
   Object.assign(st, { phase: 'drive', dir: M.dir, s: M.startMile * S, r: LANE_OUT, lv: 0, v: 0, fuel: 100, dmg: 0, time: 0, tickets: 0, crashes: 0, stops: 0, leg: 'out', carrying: null, warm: 0, chase: null, pulled: 0 });
   if (player) scene.remove(player);
   player = st.model ? buildAero(st.model, rideIn ? playerColor : undefined) : veh === 'bike' ? makeBike(playerColor) : makeCar(playerColor);
+  // The block car is still made first: every three.js object takes numbers from Math.random, so skipping it would deal different traffic.
+  if (!st.model && veh === 'car') playerCar.dress(player, playerColor);
   if (NIGHT) addPlayerHeadlamp(player, veh === 'bike');
   scene.add(player);
   traffic.forEach((c) => spawn(c, st.s, false)); troopers.forEach((t) => Object.assign(t, { s: t.home, v: 0, state: 'parked' }));
@@ -519,6 +523,7 @@ function step(dt) {
   const f = frame(st.s).t; const yaw = Math.atan2(f.x * st.dir, f.z * st.dir) - Math.atan2(st.lv, Math.max(st.v, 4)) * 1;
   if (st.model) { player.rotation.set(0, yaw, 0); player.userData.aero.update(dt, { v: st.v, steer: -st.lv * 0.03, brake: st.v < (st.lastV ?? 0) - 6 * dt ? 1 : 0, boost: st.v > 47, ridden: true, turn: -st.lv * 1.1 / Math.max(st.v, 8) }); st.lastV = st.v; }
   else player.rotation.set(0, yaw, st.veh === 'bike' ? -st.lv * 0.09 : 0);
+  if (!st.model && st.veh === 'car') playerCar.update(dt, st.v, -st.lv * 0.06);
   if (st.msgT > 0 && (st.msgT -= dt) <= 0) $('i70-toast').hidden = true;
 }
 function crash(c) {
@@ -600,7 +605,7 @@ requestAnimationFrame(loop);
  * Desktops that can take it load it when the page is idle. Phones, slow machines and any failed file keep the look above. */
 let kit = null; const gfx = { tier: 'low', state: 'original', error: null };
 let watch = null; // slowWatch: sustained slow frames after the switch
-function dropKit(why, error = null) { gfx.state = why; gfx.error = error && String(error.message || error); const k = kit; kit = null; townBuildings.setDetail(false); try { k?.dispose(); } catch { /* the original look is already back */ } }
+function dropKit(why, error = null) { gfx.state = why; gfx.error = error && String(error.message || error); const k = kit; kit = null; townBuildings.setDetail(false); playerCar.setDetail(false); try { k?.dispose(); } catch { /* the original look is already back */ } }
 function kitFrame(raw) {
   try { kit.update(st, player); } catch (e) { console.warn('I-70 road kit stopped; original look restored.', e.message); return dropKit('failed', e); }
   if (params.get('quality') === 'high' || !watch.frame(raw)) return; // raw is the real frame time; only dt is capped
@@ -618,9 +623,9 @@ async function loadKit() {
     const k = await loadRoadKit({ THREE, renderer, scene, camera, NIGHT, pos, center, length: L, scale: S, rivers: RIVERS, legacy: { roads, ground, postMat, panels: [...gantries, ...markers.map((m) => ({ g: m.g, panel: m.plate }))] } });
     try { k.apply(); k.update(st, player); const ready = renderer.compileAsync(scene, camera); k.revert(); await ready; k.apply(); } // shaders compile off to the side, then one switch
     catch (e) { k.dispose(); throw e; }
-    watch = slowWatch(); kit = k; gfx.state = 'high'; townBuildings.setDetail(true);
+    watch = slowWatch(); kit = k; gfx.state = 'high'; townBuildings.setDetail(true); playerCar.setDetail(true);
   } catch (e) { console.warn('I-70 road kit unavailable; original look kept.', e.message); dropKit('failed', e); }
 }
 { const idle = () => (window.requestIdleCallback ? requestIdleCallback(loadKit, { timeout: 2500 }) : setTimeout(loadKit, 400)); document.readyState === 'complete' ? idle() : addEventListener('load', idle, { once: true }); }
 if (coarse || params.has('touch')) document.body.classList.add('touch');
-window.I70 = { towns, townBuildings, gfx, get kit() { return kit; }, gpsAtMile, st, start, startTrip, rideOut, get radar() { return RADAR; }, MODES, tryExit, openStop, troopers, traffic, frame, pos, S, step: (dt) => step(dt), STOPS, EXITS };
+window.I70 = { towns, townBuildings, playerCar, gfx, get kit() { return kit; }, gpsAtMile, st, start, startTrip, rideOut, get radar() { return RADAR; }, MODES, tryExit, openStop, troopers, traffic, frame, pos, S, step: (dt) => step(dt), STOPS, EXITS };
