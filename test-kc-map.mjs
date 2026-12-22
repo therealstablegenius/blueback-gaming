@@ -94,7 +94,7 @@ test('traffic drives the real streets: right-hand lane, turns at corners, keeps 
   assert.ok(tr.cars.length >= 10 && tr.body.count === tr.cars.length, 'cars on the road: ' + tr.cars.length); assert.equal(tr.vans, 2, 'hired drivers out as vans');
   for (const c of tr.cars) { assert.ok(Number.isFinite(c.x + c.z + c.yaw)); const n = G.nearestOnStreets([c.street], c.x, c.z); assert.ok(n.d < c.street.width / 2 && n.d > 0.5, 'in a lane, off the centre line'); }
   for (const a of tr.cars) for (const b of tr.cars) if (a !== b) assert.ok(Math.hypot(a.x - b.x, a.z - b.z) > 2.5 || a.street !== b.street, 'no two cars in one spot');
-  const c = tr.cars[0]; me.x = c.x + Math.sin(c.yaw) * 7; me.z = c.z + Math.cos(c.yaw) * 7; me.low = true; for (let i = 0; i < 40; i++) tr.update(1 / 20, me); assert.ok(c.v < 0.5, 'stops for you: ' + c.v);
+  const c = tr.cars[0]; me.low = true; for (let i = 0; i < 40; i++) { me.x = c.x + Math.sin(c.yaw) * 7; me.z = c.z + Math.cos(c.yaw) * 7; tr.update(1 / 20, me); } assert.ok(c.v < 0.5, 'stops for you: ' + c.v);
   assert.equal(tr.beamMat.opacity, 0); night.value = 1; tr.update(1 / 20, me); assert.ok(tr.beamMat.opacity > 0.1 && tr.headMat.color.r > 0.9, 'headlights on after dark');
   vans = 0; tr.update(1 / 20, me); assert.equal(tr.vans, 0);
 });
