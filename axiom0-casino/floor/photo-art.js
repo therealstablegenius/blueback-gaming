@@ -25,6 +25,8 @@
           if (caption) caption.hidden = false;
           return;
         }
+        // The werewolf tour cities have no Missouri highway in them: no hero photo until each has its own art.
+        if (['dxb', 'cpt', 'tyo', 'anc'].includes((params.get('city') || document.querySelector('meta[name="bb-store"]')?.content || '').toLowerCase())) return;
         const mod = await import(img.dataset.photo);
         if (typeof mod.default === 'string' && mod.default.startsWith('data:image/')) {
           img.src = mod.default;
