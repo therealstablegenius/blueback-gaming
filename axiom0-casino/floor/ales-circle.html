@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ales Circle | Blueback Gaming</title>
+<meta name="description" content="Your brother is missing, the ale tastes like iron and October, and every vehicle in town remembers something. A 3D cosmic horror game.">
+<link rel="stylesheet" href="./walk-kit.css"><link rel="stylesheet" href="./ales-circle.css">
+</head>
+<body>
+<canvas id="view" aria-label="Ales Circle, 3D view"></canvas><div id="veil"></div>
+<div id="hud" hidden><b id="act"></b><span id="goal" role="status"></span></div>
+<div id="tools" hidden><button id="sound" aria-pressed="false">Sound off</button><a class="b" href="/causeway">Leave</a></div>
+<section id="intro" class="card mid"><h1>Ales Circle</h1><p>Your brother Marcus went to film the standing stones. He left a voice memo and a bicycle.</p><p>Drive, ride, float and fly. Every vehicle here has one rule that ordinary vehicles don’t.</p><p>This is cosmic horror: dread, a few disturbing sights, no gore, no jump scares, no flashing lights. It takes about 20 minutes and saves your place on this device.</p><div class="row"><button id="enter" class="go">Drive in</button><button id="resume" hidden></button><a class="b" href="/causeway">Causeway</a></div><p class="keys">WASD to move, mouse or drag to look, E to use. <a class="fine" href="/privacy/ales-circle">Privacy</a></p></section>
+<section id="talk" class="card low" hidden aria-live="polite"><p id="who"></p><p id="line"></p><div class="row" id="picks"></div></section>
+<figure id="clip" hidden><canvas id="clip-c" width="360" height="240"></canvas><figcaption id="clip-t"></figcaption></figure>
+<section id="convoy" hidden aria-label="The convoy"><div id="rows"></div><div id="blur"><i></i></div><p id="blur-t">Overlap</p></section>
+<section id="end" class="card mid" hidden><h2 id="end-t"></h2><p id="end-b"></p><div class="row"><a class="b go" href="/causeway">To the causeway</a><button id="again">Start over</button></div><p class="keys">Story by Howard Rice. The verse and the name Carcosa are from Robert W. Chambers, 1895.</p></section>
+<div id="pad"><button data-k="KeyW" aria-label="Forward">▲</button><button data-k="KeyA" aria-label="Left">◀</button><button data-k="KeyS" aria-label="Back or brake">▼</button><button data-k="KeyD" aria-label="Right">▶</button></div>
+<button id="use">USE</button><div id="extra"></div>
+<p id="say" role="status"></p><p id="hint"></p>
+<script type="module" src="./ales-circle.js"></script>
+</body>
+</html>

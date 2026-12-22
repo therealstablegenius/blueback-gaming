@@ -1045,7 +1045,7 @@ export class KCMOStreetAtlasEngine {
       const door = new THREE.Mesh(new THREE.BoxGeometry(1.4, 2.4, 0.2), new THREE.MeshStandardMaterial({ color: 0x3a2412, roughness: 0.6, emissive: 0xf5b942, emissiveIntensity: 0.15 }));
       door.position.set(h.x, 1.2, h.z - 8.4); this.worldGroup.add(door); this.homeDoor = door;
       const frame = new THREE.Mesh(new THREE.BoxGeometry(1.8, 2.8, 0.14), this.mats.laneMarking); frame.position.set(h.x, 1.4, h.z - 8.52); this.worldGroup.add(frame);
-      const sign = labelSprite(CITY.labels.home, '#f5b942', 56, 1.1); sign.position.set(h.x, 9.4, h.z - 8); this.worldGroup.add(sign);
+      const sign = labelSprite(CITY.labels.home, '#f5b942', 56, 1.1); sign.position.set(h.x, CITY.werewolf ? 4.3 : 5.2, h.z - 8); this.worldGroup.add(sign); // low enough to read from the start spot, under the HUD strip and the werewolf nightmare panel
       if (this.kcMap) {
         // Architectural trim, recessed panes and porch light in three batched draws.
         const trim = new MergeBuilder(), panes = new MergeBuilder(), porch = new MergeBuilder();

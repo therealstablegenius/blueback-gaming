@@ -33,6 +33,7 @@ export const GAMES=[
  g('howard-mall','The Howard Mall','/mall',''),
  g('causeway','The Chroma Toxic Causeway','/causeway',''),
  g('drag-howard','Drag Howard Against the World','/drag','link','duel'),
+ g('ales-circle','Ales Circle','/ales-circle','saves'),
  g('gulf-fleet','Gulf Fleet','/fleet',''),
  g('underground','The Underground','/underground',''),
  g('courtroom','Courtroom','/courtroom',''),

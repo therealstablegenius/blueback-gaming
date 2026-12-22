@@ -1,0 +1,30 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {copyFileSync, mkdtempSync, writeFileSync} from 'node:fs'; import {tmpdir} from 'node:os'; import {join} from 'node:path'; import {pathToFileURL} from 'node:url';
+const dir = mkdtempSync(join(tmpdir(), 'ales-')); writeFileSync(join(dir, 'package.json'), '{"type":"module"}'); copyFileSync('axiom0-casino/floor/ales-core.js', join(dir, 'c.js')); const C = await import(pathToFileURL(join(dir, 'c.js')).href), dt = 1 / 30;
+const rnd = (s) => () => { s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+
+test('wheels: they go, stop, and stay on the road', () => { const w = new C.Wheels({half: 6}); for (let i = 0; i < 300; i++) w.step(dt, 1, i % 90 < 45 ? 1 : -1).keep(dt); assert.ok(w.z < -100 && Math.abs(w.x) <= 6); for (let i = 0; i < 300; i++) w.step(dt, -1, 0); assert.equal(w.v, 0); });
+test('the horse walks only toward places you have seen, and its shadow leaves if you force it', () => {
+  const h = new C.Horse(); let r; for (let i = 0; i < 150; i++) { r = h.step(dt, C.facing(h.x, h.z, C.PLACES[0].x, C.PLACES[0].z), true); assert.equal(r.state, 'refuses'); } assert.equal(h.shadow, false); assert.ok(Math.hypot(h.x + 7, h.z + 17) < 0.01, 'not one step');
+  const g = new C.Horse(), order = []; g.see('marker'); assert.equal(g.step(dt, Math.PI, true).state, 'refuses', 'not toward the road'); for (let i = 0; i < 6000 && order.length < 3; i++) { const p = C.PLACES[order.length]; g.see(p.id); const a = g.step(dt, C.facing(g.x, g.z, p.x, p.z), true).arrived; if (a) order.push(a); } assert.deepEqual(order, ['marker', 'steeple', 'landing']); g.see('moon'); assert.equal(g.seen.size, 3);
+});
+test('the ferry: the surface goes nowhere, steering inverts below, and the dock is there only when you look away', () => {
+  const f = new C.Ferry(); for (let i = 0; i < 3000; i++) assert.equal(f.step(dt, 1, 0, 0).docked, false); assert.ok(f.z > -48); f.flip(); const y = f.yaw; f.step(dt, 0, 1, 0); assert.ok(f.yaw < y);
+  const steer = (look) => { const q = new C.Ferry(); q.flip(); for (let i = 0; i < 9000; i++) { const aim = C.facing(q.x, q.z, q.dock.x, q.dock.z), r = q.step(dt, 0, -Math.sign(C.turnTo(q.yaw, aim)), look(aim)); if (r.docked) return q; } return null; };
+  assert.ok(steer((aim) => aim + Math.PI), 'looking away you arrive'); assert.equal(steer((aim) => aim), null, 'watching it you never do');
+});
+test('the loop never ends until both wrong things are hit, and it can always be broken', () => {
+  const drive = (aim) => { const l = new C.Loop(), w = new C.Wheels({half: 14, top: 24}), hits = []; for (let i = 0; i < 30 * 240 && !l.open; i++) { const pz = w.z, next = aim(l, w), want = next === null ? 0 : next; w.step(dt, w.v < 17 ? 1 : 0, Math.sign(-(want - w.x)) * Math.min(1, Math.abs(want - w.x))).keep(dt, 14); const s = l.step(w, pz); if (s) hits.push(s.id); } return {l, hits}; };
+  const lost = drive(() => 0); assert.equal(lost.l.open, false); assert.ok(lost.l.laps > 5); assert.deepEqual(lost.hits, []);
+  const next = (l, w, ok) => { const s = l.on.filter((q) => ok(q) && !l.hit.has(q.id) && q.z < w.z && q.z > w.z - 70)[0]; return s ? s.side * 8.6 : null; };
+  assert.deepEqual(drive((l, w) => next(l, w, (q) => q.wrong)).hits, ['carcosa', 'mirror']); const all = drive((l, w) => next(l, w, () => true)); assert.ok(all.l.open && all.hits.length > 2, 'hitting ordinary signs costs nothing');
+});
+test('the helicopter reaches the mouth, and nothing else is it', () => { const c = new C.Copter(); let ok = false; for (let i = 0; i < 9000 && !ok; i++) ok = c.step(dt, c.y > 60 ? 1 : 0, Math.sign(C.turnTo(c.yaw, C.facing(c.x, c.z, C.MOUTH.x, C.MOUTH.z))) * 0.6, Math.sign(C.MOUTH.y - c.y)); assert.ok(ok); const low = new C.Copter(); for (let i = 0; i < 2000; i++) assert.equal(low.step(dt, 1, 0, 0.1 * (low.y < 8)), false); });
+/** A patient player: fixes trouble first, then brings the slowest arrival forward and holds the early ones back. */
+function convoy(seed, wits = 0.35) { const c = new C.Convoy(rnd(seed)); let think = 0, go = 0, merged = 0; for (let i = 0; i < 30 * 400; i++) { think -= dt; if (think <= 0) { think = wits; const bad = c.v.findIndex((q) => q.bad > 0.4); if (bad >= 0) { c.pick(bad); go = 0; c.mind(); } else { const eta = Math.max(12, ...c.v.map((q) => Math.max(0, q.d - 5) / (q.top * 0.55))), want = (q) => (q.d < 8 ? 0.6 : Math.max(0.6, (q.d - 4) / eta)); let k = 0, w = 0; c.v.forEach((q, j) => { const e = Math.abs(q.speed - want(q)); if (e > w) { w = e; k = j; } }); if (w > 0.25) { c.pick(k); go = Math.sign(want(c.v[k]) - c.v[k].speed); } else go = 0; } } const ev = c.step(dt, go); if (Math.abs(c.v[c.sel].speed) < 0.6 && go < 0) go = 0; if (ev.some((e) => e.merged)) { merged++; return {t: c.t, merged}; } if (c.cut()) return {t: c.t, merged, rounds: c.v.reduce((n, q) => n + q.rounds, 0)}; } return {t: Infinity, merged}; }
+test('the convoy can be won by a person with ordinary hands, and lost by one who walks away', () => {
+  for (const wits of [0.35, 0.8, 1.2]) { const r = Array.from({length: 60}, (_, s) => convoy(s + 1, wits)), won = r.filter((q) => q.t < 400 && !q.merged); console.log(`# convoy, a decision every ${wits}s: ${won.length}/60, ${Math.round(won.reduce((n, q) => n + q.t, 0) / won.length)}s`); assert.ok(won.length >= 57, wits + ': ' + won.length); }
+  const idle = new C.Convoy(rnd(3)); let merged = false; for (let i = 0; i < 30 * 200 && !merged; i++) merged = idle.step(dt, 0).some((e) => e.merged); assert.ok(merged); assert.equal(new C.Convoy().cut(), false);
+});
+test('the words: everybody named is in the script, nothing is left blank, and old saves are safe', () => { for (const [k, v] of Object.entries(C.SCRIPT)) for (const l of [v].flat()) { const t = Array.isArray(l) ? l[1] : l; assert.ok(!t || t.length < 230, k); } for (const v of [null, -1, 99, 1.5, '3']) assert.equal(C.checkpoint(v), 0); assert.equal(C.checkpoint(4), 4); assert.doesNotMatch(JSON.stringify([C.SCRIPT, C.ENDINGS]), /undefined|Rhimes|King in/); });

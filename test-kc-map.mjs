@@ -302,3 +302,8 @@ test('Kansas City court: cases from real ties, jurors with no tie, damages paid 
   const step = () => { if (k < 3) { const n = k++; sp2.stop(); sp2.say({ who: 'J', text: 'line ' + n }, step); } }; step(); for (let i = 0; i < 20 && t2.length; i++) t2.shift()();
   assert.deepEqual(seen2, ['line 0', 'line 1', 'line 2'], 'each line shown, none skipped'); assert.deepEqual(SP.voiceFor('Dee'), SP.voiceFor('Dee')); assert.notDeepEqual(SP.voiceFor('Dee'), SP.voiceFor('Marcus'));
 });
+
+test('Kansas City 3D: no note in the residents\u2019 code swallows the code after it', () => {
+  for (const f of ['kc-souls-view.js', 'kc-souls.js', 'kc-people.js']) for (const [i, l] of readFileSync('axiom0-casino/floor/' + f, 'utf8').split('\n').entries()) { const m = /[;)}]\s*\/\/(.*)$/.exec(l); if (m && !/https?:$/.test(l.slice(0, m.index + 1))) assert.doesNotMatch(m[1], /\w+\.\w+\([^)]*\).*;/, `${f}:${i + 1}`); }
+  const s = readFileSync('axiom0-casino/floor/kc-souls-view.js', 'utf8').replace(/\/\/.*$/gm, ''); assert.match(s, /this\.bodies\.setMatrixAt\(n, M\); this\.heads\.setMatrixAt\(n, M\)/);
+});
