@@ -37,7 +37,7 @@ export class SpatialVocalEmitter {
         sourceOutputNode.disconnect();
         sourceOutputNode.connect(this.airFilter);
         this.airFilter.connect(this.panner);
-        this.panner.connect(this.ctx.destination);
+        this.panner.connect(this.ctx.axiomMaster ? this.ctx.axiomMaster.input : this.ctx.destination);
 
         this.panner.connect(this.reverbSend);
         this.reverbSend.connect(this.reverbInput);
@@ -70,7 +70,7 @@ export class SpatialVocalEmitter {
 
         this.reverbInput = this.ctx.createConvolver();
         this.reverbInput.buffer = impulse;
-        this.reverbInput.connect(this.ctx.destination);
+        this.reverbInput.connect(this.ctx.axiomMaster ? this.ctx.axiomMaster.input : this.ctx.destination);
     }
 
     /**

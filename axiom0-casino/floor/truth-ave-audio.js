@@ -1,3 +1,4 @@
+import { createContext, createMasterChain } from './truth-ave-master.js';
 /**
  * Truth Ave Relay — Web Audio engine and scene narration.
  * Sub-bass proximity hum locked to the fixed-point clock (louder 20 m → 8 m → 0 m),
@@ -63,8 +64,8 @@ export class AxiomAudioSystem {
     if (!this.ctx) {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return;
-      this.ctx = new AC();
-      this.master = this.ctx.createGain(); this.master.gain.value = 0.9; this.master.connect(this.ctx.destination);
+      this.ctx = createContext(AC); this.chain = createMasterChain(this.ctx); // software EQ + limiter, see truth-ave-master.js
+      this.master = this.ctx.createGain(); this.master.gain.value = 0.9; this.master.connect(this.chain.input); queueMicrotask(() => { try { window.dispatchEvent(new Event('ta-audio-ready')); } catch { /* */ } });
       this._startAmbientPulse(); this._startCollapse();
       this._pickVoice();
       if (window.speechSynthesis) window.speechSynthesis.onvoiceschanged = () => this._pickVoice();
@@ -271,7 +272,7 @@ export class AxiomAudioSystem {
     if (!this.voiceOn || this.muted || !('speechSynthesis' in window)) return;
     const synth = window.speechSynthesis, token = (this._speakToken = (this._speakToken || 0) + 1);
     synth.cancel();
-    const duck = (on) => { if (this.master && this.ctx && !this.muted) this.master.gain.setTargetAtTime(on ? 0.38 : 0.9, this.ctx.currentTime, on ? 0.12 : 0.6); };
+    const duck = (on) => { this.chain?.duckBass(on, 'speech'); if (this.master && this.ctx && !this.muted) this.master.gain.setTargetAtTime(on ? 0.38 : 0.9, this.ctx.currentTime, on ? 0.12 : 0.6); };
     const go = () => {
       if (token !== this._speakToken) return;
       if (!this.voice) this._pickVoice();

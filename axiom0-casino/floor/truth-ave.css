@@ -502,3 +502,5 @@ body[data-city="kc"]:not(.ph-on) #event-toast { top: 25vh; max-width: 30vw; }
   body[data-city="kc"]:not(.ph-on) #bb-chat-btn { bottom: max(var(--bbc-bottom), 290px); }
 }
 body[data-city="kc"]:not(.ph-on) #ez-nav { top: 112px; max-width: 36vw; }
+#bass-wrap { display: block; margin-top: 8px; font-size: 11px; letter-spacing: .06em; } #bass-wrap input { vertical-align: middle; width: 120px; }
+.audio-note { font-size: 10px; opacity: .7; margin: 4px 0; }

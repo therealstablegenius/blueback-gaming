@@ -6,7 +6,7 @@
  */
 
 export const VOICE_PROFILES = Object.freeze({
-    BEAST_GROWL: {
+    BEAST_GROWL: { growl: true,
         baseFreq: 58.0,       // Deep sub-bass glottal rumble (Hz)
         subOctaveMix: 0.65,   // Heavy chest resonance
         gritAmount: 45.0,     // FM throat rattle depth
@@ -31,8 +31,8 @@ export const VOICE_PROFILES = Object.freeze({
         pitchDrop: 0.95
     },
     // Character voices from the unified dialogue bundle (formants supplied: the paste had them blank).
-    HOWARD_BOSS:     { baseFreq: 54.0,  subOctaveMix: 0.78, gritAmount: 38.0, formants: [270, 740, 1850], syllableRate: 5.2,  pitchDrop: 0.70, distortion: 34.0, qFactor: 5.0 },
-    LONDON_WEREWOLF: { baseFreq: 68.0,  subOctaveMix: 0.55, gritAmount: 72.0, formants: [300, 800, 2000], syllableRate: 9.2,  pitchDrop: 0.84, distortion: 52.0, qFactor: 6.8 },
+    HOWARD_BOSS:     { growl: true, baseFreq: 54.0,  subOctaveMix: 0.78, gritAmount: 38.0, formants: [270, 740, 1850], syllableRate: 5.2,  pitchDrop: 0.70, distortion: 34.0, qFactor: 5.0 },
+    LONDON_WEREWOLF: { growl: true, baseFreq: 68.0,  subOctaveMix: 0.55, gritAmount: 72.0, formants: [300, 800, 2000], syllableRate: 9.2,  pitchDrop: 0.84, distortion: 52.0, qFactor: 6.8 },
     KC_STREET_RUNNER:{ baseFreq: 118.0, subOctaveMix: 0.22, gritAmount: 14.0, formants: [560, 1300, 2500], syllableRate: 11.5, pitchDrop: 0.92, distortion: 16.0, qFactor: 5.5 },
     DISPATCH_RADIO:  { baseFreq: 152.0, subOctaveMix: 0.05, gritAmount: 26.0, formants: [650, 1500, 2700], syllableRate: 13.0, pitchDrop: 0.96, distortion: 42.0, qFactor: 8.5 },
     FOLD_WHISPER:    { baseFreq: 86.0,  subOctaveMix: 0.45, gritAmount: 8.0,  formants: [450, 1000, 2300], syllableRate: 6.0,  pitchDrop: 1.08, distortion: 10.0, qFactor: 9.5 }
@@ -51,7 +51,8 @@ export class ProceduralVocalSynth {
         this.freqData = new Uint8Array(this.analyser.frequencyBinCount);
 
         this.masterGain.connect(this.analyser);
-        this.analyser.connect(this.ctx.destination);
+        this.analyser.connect(this.ctx.axiomMaster ? this.ctx.axiomMaster.input : this.ctx.destination);
+        if (this.ctx.axiomMaster) this.masterGain.connect(this.ctx.axiomMaster.growlIn); // growl enhancer tap (gated by setGrowl)
 
         // Pre-build soft-clipping waveshaper curve for throat grit / saturation
         this.shaper = this.ctx.createWaveShaper();
@@ -181,12 +182,14 @@ export class ProceduralVocalSynth {
         subOsc.stop(stopTime);
         gritOsc.stop(stopTime);
 
+        const M = this.ctx.axiomMaster, growly = !!(profile.growl || profile.baseFreq < 100);
+        if (M) { M.setGrowl(growly ? 1 : 0); if (!growly) { M.duckBass(true, 'synth'); this._ducked = true; } }
         this.isSpeaking = true;
         this.activeNodes = [glottalOsc, subOsc, gritOsc, cadenceGain];
         this.timing = { startTime: now, wordStep };
 
         glottalOsc.onended = () => {
-            this.isSpeaking = false;
+            this.isSpeaking = false; this._release();
             if (onComplete) onComplete();
         };
         return this.timing; // { startTime, wordStep } for SubtitleSyncHUD
@@ -195,7 +198,10 @@ export class ProceduralVocalSynth {
     /**
      * Immediately cut active vocal synthesis (e.g., when player skips dialogue or leaves radius)
      */
+    _release() { const M = this.ctx.axiomMaster; if (M) { M.setGrowl(0); if (this._ducked) { M.duckBass(false, 'synth'); this._ducked = false; } } }
+
     stop() {
+        this._release();
         const now = this.ctx.currentTime;
         this.activeNodes.forEach((node) => {
             try {

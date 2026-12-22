@@ -641,6 +641,16 @@ $('btn-voice').addEventListener('click', (e) => { audio.voiceOn = !audio.voiceOn
     const set = (n) => { lv = n; range.value = String(n); val.textContent = NAMES[n]; audio.chatLevel = n; if (n === 0) window.speechSynthesis?.cancel(); try { localStorage.setItem('ta-chat-level', String(n)); } catch { /* */ } };
     range.addEventListener('input', () => set(parseInt(range.value, 10))); set(lv);
   } }
+// Master audio controls: BASS (0-100, default 60) and CLEAR VOICE. Remembered on this device. Applied when the audio engine starts.
+{ const range = $('bass-level'), val = $('bass-val'), cv = $('btn-clear-voice'), note = $('audio-note');
+  let bass = 60, clear = true;
+  try { const b = parseInt(localStorage.getItem('ta-bass'), 10); if (b >= 0 && b <= 100) bass = b; if (localStorage.getItem('ta-clear-voice') === '0') clear = false; } catch { /* */ }
+  const apply = () => { const c = audio.chain; if (c) { c.setBass(bass); c.setClearVoice(clear); if (note) note.textContent = c.label(); } };
+  const setBass = (n) => { bass = n; range.value = String(n); val.textContent = n + '%'; try { localStorage.setItem('ta-bass', String(n)); } catch { /* */ } apply(); };
+  const setClear = (on) => { clear = on; cv.textContent = 'CLEAR VOICE: ' + (on ? 'ON' : 'OFF'); cv.setAttribute('aria-pressed', String(on)); try { localStorage.setItem('ta-clear-voice', on ? '1' : '0'); } catch { /* */ } apply(); };
+  range.addEventListener('input', () => setBass(parseInt(range.value, 10))); cv.addEventListener('click', () => setClear(!clear));
+  range.value = String(bass); val.textContent = bass + '%'; cv.textContent = 'CLEAR VOICE: ' + (clear ? 'ON' : 'OFF'); cv.setAttribute('aria-pressed', String(clear));
+  window.addEventListener('ta-audio-ready', apply); audio.applyMaster = apply; }
 $('btn-close-store').addEventListener('click', toggleStore);
 $('btn-radio-save').addEventListener('click', () => {
   const links = $('radio-links').value.split(/\s+/).filter(Boolean).slice(0, 25);
