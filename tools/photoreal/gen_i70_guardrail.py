@@ -73,7 +73,8 @@ def wbeam_profile(samples):
     nrm = np.stack([-dz, np.ones_like(dz)], -1); nrm /= np.linalg.norm(nrm, axis=1, keepdims=True)
     front = np.stack([ys, zc], -1) + nrm * T / 2
     back = np.stack([ys, zc], -1) - nrm * T / 2
-    return [tuple(p) for p in front] + [tuple(p) for p in back[::-1]], zc
+    # traced back(-Z) ascending then front(+Z) descending so extrude_x normals face outward
+    return [tuple(p) for p in back] + [tuple(p) for p in front[::-1]], zc
 
 
 def ibeam(m, x, z, y0, y1, d=0.148, bf=0.100, tf=0.0049, tw=0.0058):
