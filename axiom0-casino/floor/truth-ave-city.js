@@ -617,7 +617,7 @@ const LDN = makeCity({
     { zone: 'THE TOWER', title: '6. Slip Past the Beefeaters at the Tower of London' },
     { zone: 'TOWER BRIDGE', title: '7. Hold Tower Bridge Until the Moon Breaks Through' },
     { zone: 'THE FOLD', title: '8. Open the Fold on Parliament Street' },
-    { zone: 'BIG BEN', title: '9. CURSE BREAKER: Climb Elizabeth Tower and Ring Big Ben' },
+    { zone: 'BIG BEN', title: '9. CURSE BREAKER: Climb Elizabeth Tower and Ring Big Ben', bell: true },
   ],
   story: {
     title: 'KANSAS\u00a0CITY WEREWOLF IN LONDON',

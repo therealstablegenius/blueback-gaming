@@ -1324,6 +1324,7 @@ function updateTasks(dt, pose) {
   const { inside } = nearTask(t, state.taskIndex, pose);
   const interact = !!keys.KeyE || touchInput.interact;
   const need = holdTime(t);
+  if (t.bell) { updateBell(dt, inside, interact); return; } // London Task 9: climb the tower, then ring the bell
   if (t.tuner) {
     $('tuner').hidden = !(inside && state.tunerOpen);
     if (inside && !state.tunerOpen) { prompt.hidden = false; prompt.textContent = 'PRESS [E] — OPEN THE 18TH & VINE TRANSCEIVER'; if (interact) openTuner(); }
@@ -1365,6 +1366,38 @@ function updateTasks(dt, pose) {
   }
   showProgress(state.progress);
   if (state.progress >= 1) completeTask();
+}
+/** London Task 9: Elizabeth Tower. Hold E to climb the 334 steps (the camera rises with you), then press E to ring Big Ben nine times. */
+const BELL_STEPS = 334, BELL_WORDS = ['ONE', 'TWO', 'THREE', 'FOUR', 'FIVE', 'SIX', 'SEVEN', 'EIGHT', 'NINE'];
+function bellStrike(n) {
+  audio.playTone(82.4, 3.4, 'sine', 0.36); audio.playTone(164.8, 2.6, 'sine', 0.18); audio.playTone(247.2, 1.9, 'triangle', 0.08); audio.playTone(329.6, 1.3, 'sine', 0.05);
+  flash(n === 8 ? 1 : 0.3); audio.caption(BELL_WORDS[n] + (n === 8 ? '. THE NINE POINTS MEET.' : '.'), n === 8 ? 3500 : 1400);
+}
+function updateBell(dt, inside, interact) {
+  const prompt = $('prompt'), b = state.bell || (state.bell = { steps: 0, ringing: false, rung: 0, t: 0 });
+  if (b.ringing) {
+    b.t += dt; prompt.hidden = false; prompt.textContent = `BIG BEN · ${Math.min(9, b.rung)}/9`;
+    while (b.rung < 9 && b.t >= b.rung * 1.7) { bellStrike(b.rung); b.rung++; }
+    if (b.rung >= 9 && b.t > 9 * 1.7 + 1.2) {
+      state.bell = null; state.climbLift = 0; state.bellRung = true;
+      save.london = { ...(save.london || {}), bell: true, curse: 'broken', rungAt: Date.now() }; persist();
+      audio.speak('The ninth stroke is struck. The triangle opens, the six faces fall quiet, and the curse lets go of your name. Walk out of the Fold, wolf. You are only a man.');
+      completeTask();
+    }
+    return;
+  }
+  if (!inside && b.steps <= 0) { state.climbLift = 0; return; }
+  if (inside && b.steps >= BELL_STEPS) {
+    prompt.hidden = false; prompt.textContent = 'PRESS [E] — RING BIG BEN'; state.climbLift = 61;
+    if (interact) { b.ringing = true; b.t = 0; b.rung = 0; }
+    return;
+  }
+  const before = Math.floor(b.steps / 6);
+  if (inside && interact) b.steps = Math.min(BELL_STEPS, b.steps + dt * 26); else b.steps = Math.max(0, b.steps - dt * (inside ? 10 : 30)); // let go and you slide back down
+  if (Math.floor(b.steps / 6) > before) audio.playTone(180 + (b.steps % 50), 0.04, 'square', 0.025); // footsteps on stone
+  state.climbLift = b.steps / BELL_STEPS * 61;
+  prompt.hidden = !inside; prompt.textContent = `HOLD [E] — CLIMB ELIZABETH TOWER · STEP ${Math.floor(b.steps)}/${BELL_STEPS}`;
+  showProgress(b.steps / BELL_STEPS);
 }
 /** London Task 2: walk up to a Life Guard's horse at Horse Guards, press V, and ride 60 m. Runs mounted or on foot. */
 function updateHorseTask(dt) {
@@ -1727,7 +1760,7 @@ async function triggerEnding(type) {
     title.textContent = 'YOU BELONG TO HOWARD FOREVER'; script = SCENE_SCRIPTS.captured;
     setSoul('bound'); flash(1); net.event('claimed', 0, state.capturedBy || undefined);
   }
-  if (type === 'winWithSoul' || type === 'winWithoutSoul') save.best = save.best ? Math.min(save.best, state.runTime) : state.runTime;
+  if (type === 'winWithSoul' || type === 'winWithoutSoul') { save.best = save.best ? Math.min(save.best, state.runTime) : state.runTime; if (CITY.id === 'ldn') save.london = { ...(save.london || {}), best: save.london?.best ? Math.min(save.london.best, state.runTime) : state.runTime }; }
   persist();
   if (nightmare && type === 'winWithSoul') { const n = nightmare.run.done.size; if (nightmare.run.whole) { title.textContent = 'HOME, WHOLE, WITH THE WOLF ON YOUR SIDE'; script += ' ' + CITY.story.winWhole; } tag.textContent += ` // NIGHTMARES ${n}/9`; }
   copy.textContent = (type === 'captured' ? '“' + SCENE_SCRIPTS.capturedLine + '” — Howard\n\n' : '') + script;
@@ -1767,7 +1800,7 @@ function updateHUD() {
   $('hud-zone').textContent = state.truthTraversed ? 'HOME — SAFE HOUSE DOOR' : t.zone;
   $('hud-kelvin').textContent = state.taskIndex >= 9 ? 'SOUL UNBOUND' : t.kelvin;
   renderAfk();
-  $('hud-soul').textContent = state.soulSevered ? 'SEVERED (FREE)' : save.soul === 'bound' ? 'BOUND TO HOWARD' : (howard.active ? 'TETHERED TO HOWARD' : 'UNSEALED');
+  $('hud-soul').textContent = (CITY.id === 'ldn' && save.london?.bell ? 'CURSE: BROKEN · ' : '') + (state.soulSevered ? 'SEVERED (FREE)' : save.soul === 'bound' ? 'BOUND TO HOWARD' : (howard.active ? 'TETHERED TO HOWARD' : 'UNSEALED'));
   const gear = STORE_CATALOG.filter((i) => i.kind === 'permanent' && owned(i.id)).map((i) => i.name);
   $('hud-gear').textContent = gear.join(', ') || 'STANDARD DECK';
   $('hud-items').textContent = `DECOY BEACONS ${state.decoys} [${LDN ? ',' : 'F'}] · JAMMERS ${save.jammers} [G]`;
@@ -1951,7 +1984,7 @@ function animate() {
       void look;
       const f = 70 + Math.min(14, Math.abs(driving.v) * 0.4); if (Math.abs(camera.fov - f) > 0.05) { camera.fov += (f - camera.fov) * Math.min(1, dt * 4); camera.updateProjectionMatrix(); }
     } else {
-      camera.position.set(pose.x, pose.y - state.stumble, pose.z);
+      camera.position.set(pose.x, pose.y - state.stumble + (state.climbLift || 0), pose.z); // the tower climb lifts the view
       camera.rotation.set(pose.pitch - state.stumble * 0.5, pose.yaw, pose.roll);
       // ADS zoom: blend the runner FOV toward the optic's zoom
       const zf = armory.stats ? armory.stats.zoomFov : 62, tf = pose.fov + (nightmare && nightmare.lycan.on && !reducedMotion ? LDN.LYCAN.fov : 0) + (zf - pose.fov) * armory.ads;
