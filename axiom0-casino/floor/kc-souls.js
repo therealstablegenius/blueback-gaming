@@ -97,8 +97,8 @@ export function ties(id, household = []) {
  * Where a map square's residents live: its real houses (homes and small apartments), in a fixed order, residents dealt
  * out one per house in turn so each house holds a household. Returns [{ id, home }] with home = { x, z, ax, az, block, street }.
  */
-export function settle(tile) {
-  const range = blockOf(tile.c, tile.r); if (!range) return [];
+export function settle(tile, ids = null) {
+  const range = blockOf(tile.c, tile.r); if (!ids && !range) return []; if (ids && !ids.length) return [];
   const local = tile.streets.filter((s) => s.cls >= 2 && s.cls <= 3); if (!local.length) return [];
   const houses = [], seen = new Set();
   for (const a of tile.addresses) {
@@ -109,7 +109,8 @@ export function settle(tile) {
     houses.push({ key, x: n.x + (a.x - n.x) * k, z: n.z + (a.z - n.z) * k, ax: n.dx, az: n.dz, street: a.street, block: Math.floor(num / 100) * 100 + ' block of ' + a.street });
   }
   houses.sort((p, q) => (p.key < q.key ? -1 : p.key > q.key ? 1 : 0)); if (!houses.length) return [];
-  const out = []; for (let id = range[0]; id < range[1]; id++) { const h = houses[(id - range[0]) % houses.length]; out.push({ id, home: (({ key, ...rest }) => rest)(h) }); }
+  const list = ids || Array.from({ length: range[1] - range[0] }, (_, i) => range[0] + i), out = [];
+  list.forEach((id, k) => { const h = houses[k % houses.length]; out.push({ id, home: (({ key, ...rest }) => rest)(h) }); });
   return out;
 }
 /** Everyone under the same roof, from settle()'s list. */

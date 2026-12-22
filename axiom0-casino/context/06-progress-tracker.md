@@ -483,3 +483,25 @@ Passed 59 root tests, 22 mock adapter checks, 51 nested tests, 106 release tests
 - Three city buses run the main streets only, pausing at a stop every few blocks.
 - Drive mode: pick a garage car (Apex GT, Vanta R, Crown Executive, Prospect Hauler; names are made up), W/S gas and brake, A/D steer, chase camera, stops at walls and behind traffic. Works on desktop and phone.
 - From the monolith/transit kits, folded in: signals, buses, drivable cars. Not yet: the WGS-84 globe, GeoJSON import and tile streaming.
+
+## 2026-12-22 — Residents move house, Citizen Mind, shops, and going inside buildings
+- The 50,000 can sell (or end a lease) and move with their household to any square of the Kansas City map. Prices and savings are play money only. Every sale and purchase is recorded once by transaction id, so nothing is spent twice. Moves, money, minds, promises and homes save in this browser (kc-world-v1).
+- Citizen Mind (kc-mind.js), from the Monolith v1 kit, on the 100 focal residents (every 500th):
+  - Choosing bus or walking, using how much they trust each line.
+  - Leaving the stop after waiting past their patience, then avoiding that line.
+  - Leaving 5 minutes earlier after setbacks, each setback counted once, up to 45 minutes.
+  - Promises kept or broken by what the player actually does.
+  - 32 private events each.
+  - Moving closer to work after repeated late days.
+  - Rule-based "why / plans / memories / promise / house" answers.
+- Home life (kc-home.js), from the Homes kit:
+  - Six stable traits per resident.
+  - Routines change needs: sleep, shower, cook (uses a pantry portion), eat, clean, relax, hobby, call, budget (reads savings, moves no money).
+  - Suggestions wait while the resident is out.
+  - No utility outages yet: there is no power grid in this world.
+- Shops (kc-shops.js on real commercial buildings; stl-landmarks.js plus the Truth Ave St. Louis, Columbia and Jefferson City sets): gas stations, corner stores, liquor stores, a liquor store with a divorce lawyer upstairs, a GLP-1 clinic with a donut shop next door selling jelly injections (jelly donuts), and more Chinese restaurants in St. Louis. Howard is the only employee of all of them.
+- Going inside (bb-interior.js): one shared inside view.
+  - Kansas City 3D: every building can be entered with E, Go in, or the building card's Go inside. Homes show the resident only when their day says they're home.
+  - Truth Ave: every shop and food spot can be entered with E at the door; the run pauses while you're inside.
+  - These are shared layouts, not surveyed interiors.
+- Not yet: the dock-fishing kit, and inside views for buildings in the other games.

@@ -52,6 +52,12 @@ export function shop(atlas, p, f) {
     custard: { body: 0xeeeae2, trim: 0xd62e2e, sign: '#ff3b3b', w: 10, h: 4.6, d: 9 },
     bbq: { body: 0x3b2418, trim: 0xb8642a, sign: '#ff9a3c', w: 14, h: 5, d: 12 },
     cake: { body: 0xf2d3c4, trim: 0x8a5a44, sign: '#ffb3c7', w: 11, h: 5, d: 10 },
+    gas: { body: 0xe8e4da, trim: 0x1f6f8b, sign: '#7fd6ff', w: 10, h: 4.4, d: 9 },
+    corner: { body: 0x6b5a44, trim: 0x2f8a4e, sign: '#7dff9c', w: 9, h: 4.6, d: 10 },
+    liquor: { body: 0x2b2440, trim: 0xb33a6a, sign: '#ff6fb0', w: 10, h: 4.8, d: 10 },
+    liquorlaw: { body: 0x5a3a2a, trim: 0xb33a6a, sign: '#ff6fb0', w: 11, h: 8.6, d: 11 },
+    clinic: { body: 0xeef4f4, trim: 0x2a9d8f, sign: '#5ef2d6', w: 12, h: 4.8, d: 11 },
+    donut: { body: 0xf6c6d8, trim: 0x8a4b2d, sign: '#ff9ac2', w: 10, h: 4.6, d: 10 },
   }[f.kind] || { body: 0x555555, trim: 0xffffff, sign: '#ffffff', w: 12, h: 5, d: 12 };
   const body = new THREE.MeshStandardMaterial({ color: STYLE.body, roughness: 0.75 });
   const trim = new THREE.MeshStandardMaterial({ color: STYLE.trim, roughness: 0.5, emissive: STYLE.trim, emissiveIntensity: 0.08 });
@@ -61,7 +67,15 @@ export function shop(atlas, p, f) {
   if (f.kind === 'castle') { // crenellations + corner turrets
     for (let i = -2; i <= 2; i++) for (const s of [-1, 1]) add(new THREE.BoxGeometry(1.2, 1.2, 0.6), trim, i * 2.6, STYLE.h + 1.1, s * STYLE.d / 2);
     for (const sx of [-1, 1]) for (const sz of [-1, 1]) add(new THREE.CylinderGeometry(1, 1, STYLE.h + 2.4, 10), body, sx * STYLE.w / 2, (STYLE.h + 2.4) / 2, sz * STYLE.d / 2);
-  } else if (f.kind === 'wok') add(new THREE.ConeGeometry(STYLE.w * 0.78, 3.2, 4), trim, 0, STYLE.h + 2, 0).rotation.y = Math.PI / 4;
+  } else if (f.kind === 'gas') { // canopy over the pumps out front
+    add(new THREE.BoxGeometry(STYLE.w + 4, 0.6, 7), new THREE.MeshStandardMaterial({ color: STYLE.trim, emissive: 0xffffff, emissiveIntensity: 0.12 }), 0, 5.4, STYLE.d / 2 + 5);
+    for (const sx of [-1, 1]) { add(new THREE.CylinderGeometry(0.22, 0.22, 5.2, 8), body, sx * (STYLE.w / 2), 2.6, STYLE.d / 2 + 5); add(new THREE.BoxGeometry(0.8, 1.6, 0.6), new THREE.MeshStandardMaterial({ color: 0xd62e2e, roughness: 0.5 }), sx * 2.6, 0.8, STYLE.d / 2 + 5); }
+  } else if (f.kind === 'liquorlaw') { // second floor: the lawyer's windows over the shop
+    add(new THREE.BoxGeometry(STYLE.w + 0.2, 0.3, STYLE.d + 0.2), trim, 0, 4.4, 0); add(new THREE.BoxGeometry(STYLE.w - 1, 0.4, 2), trim, 0, 3.2, STYLE.d / 2 + 1);
+    for (const i of [-1, 0, 1]) add(new THREE.BoxGeometry(2, 2.2, 0.1), new THREE.MeshStandardMaterial({ color: 0xffe9b0, emissive: 0xffd27a, emissiveIntensity: 0.35 }), i * 3.2, 6.4, STYLE.d / 2 + 0.06);
+    const law = labelSprite(f.upstairs || 'DIVORCE LAW · 2ND FLOOR', '#e8edf5', 34, 0.85); law.position.set(p.x, 7.9, p.z + STYLE.d / 2 + 0.3); W.add(law);
+  } else if (f.kind === 'donut') { add(new THREE.TorusGeometry(2.2, 0.9, 12, 24), new THREE.MeshStandardMaterial({ color: 0xd9a066, roughness: 0.6 }), 0, STYLE.h + 2.6, 0); add(new THREE.BoxGeometry(STYLE.w - 1, 0.4, 2), trim, 0, 3.2, STYLE.d / 2 + 1); }
+  else if (f.kind === 'wok') add(new THREE.ConeGeometry(STYLE.w * 0.78, 3.2, 4), trim, 0, STYLE.h + 2, 0).rotation.y = Math.PI / 4;
   else if (f.kind === 'bbq') add(new THREE.CylinderGeometry(0.6, 0.7, 6, 10), new THREE.MeshStandardMaterial({ color: 0x2a2a2a, metalness: 0.6, roughness: 0.5 }), STYLE.w / 2 - 1.5, STYLE.h + 3, -STYLE.d / 2 + 1.5);
   else if (f.kind === 'custard') for (let i = -2; i <= 2; i++) add(new THREE.BoxGeometry(STYLE.w / 5 - 0.1, 0.9, 1.6), i % 2 ? trim : body, i * STYLE.w / 5, 3.1, STYLE.d / 2 + 0.8);
   else add(new THREE.BoxGeometry(STYLE.w - 1, 0.4, 2), trim, 0, 3.2, STYLE.d / 2 + 1); // awning
@@ -138,7 +152,7 @@ export function buildStLouis(atlas, set) {
     const sign = labelSprite('UNION STATION', '#f5b942', 56, 1.2); sign.position.set(u.x, 27, u.z - 13); W.add(sign);
   }
 
-  const food = set.food.map((f) => { const p = M(f); shop(atlas, p, f); return { ...f, x: p.x, z: p.z, r: 11 }; });
+  const food = set.food.map((f) => { const p = M(f); shop(atlas, p, f); return { ...f, x: p.x, z: p.z, r: 11 }; }); const shops = (set.shops || []).map((f) => { const p = M(f); shop(atlas, p, f); return { ...f, x: p.x, z: p.z, r: 11 }; });
 
   // --- The Mississippi: hard east boundary, levee cobbles, Eads Bridge, a docked riverboat
   const rv = set.river, bank = M({ lat: set.arch.lat, lon: rv.bankLon }).x;
@@ -217,7 +231,7 @@ export function buildStLouis(atlas, set) {
     steel.color.setScalar(1 - h * 0.6);
   }
   tick({ position: new THREE.Vector3(0, 1.7, 0) }, null, 0);
-  return { arch, archGroup, tick, food, bank };
+  return { arch, archGroup, tick, food, shops, bank };
 }
 function LOWSEG() { return 180; }
 
@@ -245,8 +259,8 @@ export function buildColumbia(atlas, set) {
     dome(W, white, j.x, 26, j.z, 6.2, 1.4); col(W, white, j.x, j.z, 40, 0.6).position.y = 34;
     const sign = labelSprite('JESSE HALL', '#f5b942', 44, 1); sign.position.set(j.x, 22, j.z - 13); W.add(sign);
   }
-  const food = set.food.map((f) => { const p = M(f); shop(atlas, p, f); return { ...f, x: p.x, z: p.z, r: 11 }; });
-  return { food, tick() {} };
+  const food = set.food.map((f) => { const p = M(f); shop(atlas, p, f); return { ...f, x: p.x, z: p.z, r: 11 }; }); const shops = (set.shops || []).map((f) => { const p = M(f); shop(atlas, p, f); return { ...f, x: p.x, z: p.z, r: 11 }; });
+  return { food, shops, tick() {} };
 }
 
 export function buildJeffCity(atlas, set) {
@@ -310,8 +324,8 @@ export function buildJeffCity(atlas, set) {
     const s = labelSprite(r.name, '#9fe8ff', 64, 1.6); s.position.set(xm, 6, bank - 30); W.add(s);
     const sb = labelSprite(r.bridgeName, '#f5b942', 48, 1.1); sb.position.set(bx, 27, bank - 20); W.add(sb);
   }
-  const food = set.food.map((f) => { const p = M(f); shop(atlas, p, f); return { ...f, x: p.x, z: p.z, r: 11 }; });
-  return { food, tick() {} };
+  const food = set.food.map((f) => { const p = M(f); shop(atlas, p, f); return { ...f, x: p.x, z: p.z, r: 11 }; }); const shops = (set.shops || []).map((f) => { const p = M(f); shop(atlas, p, f); return { ...f, x: p.x, z: p.z, r: 11 }; });
+  return { food, shops, tick() {} };
 }
 
 /** Builds whichever city's set pieces the profile names. */

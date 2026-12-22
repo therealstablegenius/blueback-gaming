@@ -151,3 +151,85 @@ test('Kansas City Dash: neighbours order, you deliver, they remember; homes by b
   assert.ok(S.talk(S.citizens[1]).length > 5); for (const f of S.feed) assert.doesNotMatch(f.text, /\b\d{3,5} (?!block)[A-Z]/, 'no house numbers in the feed');
   for (let i = 0; i < 2000; i++) S.tick(1); assert.ok(S.day > 1 && S.orders.length <= 6);
 });
+test('citizen mind: sell and move anywhere, money spent once, commuters replan and leave earlier, promises kept or broken, private bounded memory, save and load', async () => {
+  for (const n of ['kc-society']) await floor(n);
+  writeFileSync(join(dir, 'kc-souls.mjs'), readFileSync('axiom0-casino/floor/kc-souls.js', 'utf8').replace("'./kc-grid.js'", "'./kc-grid.mjs'").replace("'./kc-society.js'", "'./kc-society.mjs'"));
+  writeFileSync(join(dir, 'kc-home.mjs'), readFileSync('axiom0-casino/floor/kc-home.js', 'utf8').replace("'./kc-souls.js'", "'./kc-souls.mjs'"));
+  writeFileSync(join(dir, 'kc-mind.mjs'), readFileSync('axiom0-casino/floor/kc-mind.js', 'utf8').replace("'./kc-grid.js'", "'./kc-grid.mjs'").replace("'./kc-souls.js'", "'./kc-souls.mjs'").replace("'./kc-home.js'", "'./kc-home.mjs'"));
+  const M = await import(pathToFileURL(join(dir, 'kc-mind.mjs')).href), K = await import(pathToFileURL(join(dir, 'kc-souls.mjs')).href);
+  assert.equal(M.focalIds().length, 100); assert.ok(M.isFocal(0) && M.isFocal(49500) && !M.isFocal(1));
+  let saved = null; const w = new M.CitizenWorld(() => saved, (j) => { saved = JSON.parse(JSON.stringify(j)); });
+  // moving: a far square on the map, with the household; residents lists follow
+  const far = ['10,120', '12,118', '8,121', '11,125', '14,119', '9,117'].sort((a, b) => M.homeValue(a) - M.homeValue(b))[0];
+  const owner = [...Array(4000).keys()].find((i) => M.owns(K.soul(i)) && M.birthTile(i) !== far && M.savings(K.soul(i)) + M.homeValue(M.birthTile(i)) * 0.94 > M.homeValue(far)); assert.ok(owner !== undefined);
+  const from = M.birthTile(owner), mate = owner + 1 < 160 ? owner + 1 : owner - 1, cash0 = w.balance(owner);
+  const r = w.move(owner, far, [owner, mate], 'wanted to live north'); assert.ok(r.ok, r.why); assert.ok(r.buy, 'enough to buy');
+  assert.equal(w.tileOf(owner), far); assert.equal(w.tileOf(mate), far, 'household moves too');
+  assert.ok(w.residents(far).includes(owner) && !w.residents(from).includes(owner) && w.residents(from).length === 158);
+  assert.equal(w.balance(owner), cash0 + r.sell - r.price, 'sale credited once, price paid once');
+  assert.equal(w.move(owner, far).ok, false, 'already there'); assert.equal(w.move(owner, '999,999').ok, false, 'off the map');
+  // no double spending: same transaction id twice, or more than they have
+  const b0 = w.balance(5); assert.ok(w.pay('t1', 5, null, 100, 'x').ok); assert.equal(w.pay('t1', 5, null, 100, 'x').ok, false); assert.equal(w.balance(5), b0 - 100);
+  assert.equal(w.pay('t2', 5, null, 1e12, 'x').ok, false); assert.equal(w.balance(5), b0 - 100);
+  // renters who can't cover a house rent instead
+  const renter = [...Array(400).keys()].find((i) => !M.owns(K.soul(i)) && M.savings(K.soul(i)) < M.homeValue('40,60') && M.savings(K.soul(i)) > 2000);
+  const rr = w.move(renter, '40,60'); assert.ok(rr.ok && !rr.buy && !w.ownsHome(renter));
+  // private memory: only the people in it know
+  const ev = w.eventsOf(owner).at(-1); assert.ok(w.knows(mate, ev) && !w.knows(7, ev)); assert.equal(w.eventsOf(7).filter((e) => e.kind === 'move').length, 0);
+  for (let i = 0; i < 60; i++) w.remember(9, 'note', 'n' + i); assert.equal(w.eventsOf(9).length, M.MAX_EVENTS, 'bounded');
+  // a commuter on a bad line: waits past patience, gives up, avoids the line, later leaves earlier; setbacks count once
+  const id = M.focalIds().find((i) => { const p = w.plan(i); return p.mode === 'bus'; }); assert.ok(id !== undefined, 'some focal citizen takes the bus');
+  const line = w.plan(id).line; let badDay = 1; while (M.busWait(line, badDay) <= w.minds[id].patience) badDay++;
+  w.minute = (badDay - 1) * 1440 + 5 * 60; const before = w.plan(id).leave; w.commute(id);
+  assert.ok(w.minds[id].avoid && w.minds[id].belief[line] < 0.75, 'trusts the line less and avoids it'); assert.equal(w.plan(id).mode, 'walk', 'replans to walk');
+  assert.ok(w.reflect(id)); assert.equal(w.minds[id].buffer, 5); assert.equal(w.reflect(id), false, 'the same setback is not counted twice');
+  assert.ok(w.plan(id).leave < before, 'leaves earlier now'); assert.match(w.explain(id, 'why'), /gave up|walk/); assert.match(w.explain(id, 'plans'), /early/);
+  // promises
+  w.minute += 10; assert.ok(w.promise(42).ok); assert.equal(w.promise(42).ok, false, 'one a day'); w.advance(5); assert.equal(w.visited(42), 'kept'); assert.ok(w.trust[42] > 0.5);
+  assert.ok(w.promise(43, 30).ok); w.advance(60); assert.equal(w.promises[43].done, 'broken'); assert.ok(w.trust[43] < 0.5); assert.match(w.explain(43, 'promise'), /didn't/);
+  assert.match(w.explain(owner, 'house'), /Sold the house/);
+  // save and load: the promise, the move, the money and the mind come back
+  assert.ok(w.promise(44, 120).ok); w.save(); const back = new M.CitizenWorld(() => saved);
+  assert.equal(back.tileOf(owner), far); assert.equal(back.balance(owner), w.balance(owner)); assert.equal(back.promises[44].due, w.promises[44].due);
+  assert.equal(back.minds[id].buffer, 5); assert.equal(back.pay('t1', 5, null, 100, 'x').ok, false, 'spent stays spent after reload');
+  // a long run stays sane
+  back.advance(14 * 1440); for (const f of M.focalIds()) { assert.ok(back.eventsOf(f).length <= M.MAX_EVENTS); assert.ok(back.minds[f].buffer <= 45); } for (const v of Object.values(back.cash)) assert.ok(v >= 0, 'no one goes below zero');
+  assert.ok(Object.values(back.minds).some((m) => m.adapt > 0), 'some commuters adapted');
+});
+test('home life, shops with Howard as the only employee, and an inside for every building', async () => {
+  for (const n of ['kc-society']) await floor(n);
+  const three = pathToFileURL('node_modules/three/build/three.module.js').href, fix = (f) => readFileSync('axiom0-casino/floor/' + f, 'utf8').replace("'./three.module.js'", `'${three}'`).replace("'./kc-grid.js'", "'./kc-grid.mjs'").replace("'./kc-society.js'", "'./kc-society.mjs'").replace("'./kc-souls.js'", "'./kc-souls.mjs'").replace("'./kc-home.js'", "'./kc-home.mjs'");
+  for (const f of ['kc-souls', 'kc-home', 'kc-mind', 'kc-shops', 'bb-interior']) writeFileSync(join(dir, f + '.mjs'), fix(f + '.js'));
+  const H = await import(pathToFileURL(join(dir, 'kc-home.mjs')).href), M = await import(pathToFileURL(join(dir, 'kc-mind.mjs')).href), SH = await import(pathToFileURL(join(dir, 'kc-shops.mjs')).href), I = await import(pathToFileURL(join(dir, 'bb-interior.mjs')).href);
+  assert.deepEqual(H.traits(77), H.traits(77), 'traits stable');
+  // personality changes the choice under the same needs
+  let neat = -1, messy = -1; for (let id = 0; id < 5000 && (neat < 0 || messy < 0); id++) { const t = H.traits(id); if (t.orderliness > 85 && neat < 0) neat = id; if (t.orderliness < 15 && t.creativity < 50 && messy < 0) messy = id; }
+  const same = () => ({ ...H.fresh(0), hygiene: 55, clean: 90, social: 90, comfort: 40, hunger: 20, energy: 80 });
+  assert.equal(H.choose(neat, same(), 14), 'shower'); assert.equal(H.choose(messy, same(), 14), 'relax');
+  // cooking uses a portion and makes a meal; eating uses the meal
+  const h = H.fresh(1); h.pantry = 1; H.finish(1, h, 'cook'); assert.deepEqual([h.pantry, h.meals], [0, 1]); h.hunger = 80; H.finish(1, h, 'eat'); assert.equal(h.meals, 0); assert.ok(h.hunger < 30);
+  assert.match(H.finish(1, h, 'cook'), /empty/); assert.ok(H.finish(1, { ...H.fresh(1) }, 'budget', 5000).includes('$5,000'), 'budget reads the wallet');
+  // suggestions wait while they're out; nobody is pulled home
+  const w = new M.CitizenWorld(); const K = await import(pathToFileURL(join(dir, 'kc-souls.mjs')).href);
+  let id = 0; for (; id < 3000; id++) if (K.soul(id).job !== 'retired' && K.whereNow(K.soul(id), 11) === 'at work') break;
+  w.minute = 11 * 60; const r = w.suggest(id, 'clean'); assert.ok(r.ok && !r.now && /wait/.test(r.text)); assert.equal(w.home(id).queue[0], 'clean');
+  w.advance(60); assert.equal(w.home(id).queue[0], 'clean', 'still waiting while at work'); assert.equal(w.home(id).routine, 'away');
+  w.advance(10 * 60); assert.ok(!w.home(id).queue.includes('clean'), 'done once home');
+  const back = new M.CitizenWorld(() => JSON.parse(JSON.stringify(w.toJSON()))); assert.deepEqual(back.home(id), w.home(id), 'homes survive save and load');
+  assert.ok(M.focalIds().some((f) => w.eventsOf(f).some((e) => e.kind === 'home')), 'focal minds record home life');
+  // shops: same building, same shop, every time; the clinic always has the donut shop next door; Howard runs them all
+  const b = (x, z, h = 8) => ({ kind: 3, h, pts: [{ x: x - 8, z: z - 8 }, { x: x + 8, z: z - 8 }, { x: x + 8, z: z + 8 }, { x: x - 8, z: z + 8 }] });
+  const tile = () => ({ c: 1, r: 1, streets: [{ name: 'Prospect Ave', cls: 3, width: 14, pts: [{ x: -400, z: 0 }, { x: 400, z: 0 }] }], buildings: Array.from({ length: 60 }, (_, i) => b(-380 + i * 13, i % 2 ? 26 : -26)) });
+  const A = SH.assignShops(tile()), B = SH.assignShops(tile()); assert.ok(A.length > 5); assert.deepEqual(A.map((s) => s.name + s.x), B.map((s) => s.name + s.x));
+  for (const s of A) { assert.ok(s.howard && SH.KINDS[s.kind]); if (s.kind === 'clinic') assert.ok(A.some((o) => o.kind === 'donut' && Math.hypot(o.x - s.x, o.z - s.z) < 45), 'donut shop next to the clinic'); }
+  assert.match(SH.KINDS.donut.sub, /JELLY INJECTIONS/); assert.match(SH.KINDS.liquorlaw.upstairs, /DIVORCE LAW/);
+  // every kind of building has an inside with a way out, reachable stations, and Howard wherever there's work
+  for (const k of ['home', 'gas', 'corner', 'liquor', 'liquorlaw', 'clinic', 'donut', 'chinese', 'other']) {
+    const L = I.layout(k); assert.ok(L.stations.some((s) => s.do === 'exit'), k + ' has a door');
+    for (const s of L.stations) { assert.ok(Math.abs(s.x) < L.size[0] / 2 && Math.abs(s.z) < L.size[1] / 2, k + ' ' + s.id + ' inside'); for (const f of L.furniture.filter((f) => f.solid)) assert.ok(!(Math.abs(s.x - f.x) < f.w / 2 && Math.abs(s.z - f.z) < f.d / 2), `${k} ${s.id} not inside furniture`); }
+    assert.equal(!!L.howard, k !== 'home', k + ': Howard behind the counter (not in people\u2019s homes)');
+  }
+  const up = I.layout('liquorlaw', 1); assert.ok(up.stations.some((s) => s.do === 'down') && up.stations.some((s) => s.do === 'consult') && up.howard, 'the lawyer upstairs is Howard too');
+  assert.ok(I.layout('liquorlaw').stations.some((s) => s.do === 'up'));
+  for (const s of ['bed', 'shower', 'kitchen', 'table', 'sofa', 'desk', 'supplies', 'phone']) assert.ok(I.layout('home').stations.some((q) => q.id === s), 'home has ' + s);
+});

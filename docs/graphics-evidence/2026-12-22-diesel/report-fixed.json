@@ -1,0 +1,144 @@
+[
+  {
+    "profile": "desktop",
+    "version": "after",
+    "fixedBuffer": true,
+    "quality": "auto",
+    "motion": "reduce",
+    "ready": 1788,
+    "boot": 2364,
+    "metrics": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "buffer": [
+        960,
+        640
+      ],
+      "viewport": [
+        960,
+        640
+      ],
+      "dpr": 1,
+      "aa": true,
+      "shadow": false
+    },
+    "initial": {
+      "x": -1723.007343518857,
+      "z": -1773.6970597110767,
+      "hdg": 2.070595158047816,
+      "v": 0,
+      "cost": 50000,
+      "target": 6,
+      "controls": []
+    },
+    "rolled": "You rolled 6 and 6.",
+    "selected": "6 stops to Chicago (#7). Rail freight pays $80,000.",
+    "moved": {
+      "x": -1715.8605987814356,
+      "z": -1777.5994775819254,
+      "v": 4.156831982207089,
+      "spin": 3.09281690525156
+    },
+    "settlement": {
+      "dock": {
+        "stage": "dock",
+        "target": 6,
+        "door": true,
+        "cash": 50000
+      },
+      "question": "You expect 450 miles and want $3 per mile. The broker offers $1,200. How much more do you ask for?",
+      "correct": "$150",
+      "freightCash": 130000,
+      "finalCash": 140000
+    },
+    "probes": {
+      "board": {
+        "samples": [
+          167,
+          194.8999999994412,
+          216.29999999981374,
+          361.40000000037253
+        ],
+        "calls": 914,
+        "triangles": 106214,
+        "camera": [
+          0,
+          2300,
+          2600
+        ],
+        "shadow": false,
+        "median": 216.29999999981374
+      },
+      "chase": {
+        "samples": [
+          372.70000000018626,
+          191.29999999981374,
+          362.09999999962747,
+          316.29999999981374
+        ],
+        "calls": 341,
+        "triangles": 78486,
+        "camera": [
+          -1754.4478140920496,
+          11,
+          -1764.5048450630059
+        ],
+        "shadow": true,
+        "median": 362.09999999962747
+      },
+      "cab": {
+        "samples": [
+          339,
+          235.90000000037253,
+          236.09999999962747,
+          344.5
+        ],
+        "calls": 249,
+        "triangles": 70776,
+        "camera": [
+          -1722.4884214793476,
+          3.45,
+          -1773.330972403305
+        ],
+        "shadow": true,
+        "median": 339
+      },
+      "dock": {
+        "samples": [
+          115.29999999981374,
+          126.6000000005588,
+          100.70000000018626,
+          206.79999999981374
+        ],
+        "calls": 91,
+        "triangles": 71068,
+        "camera": [
+          -1727.1982606940408,
+          36,
+          -1771.4086457994886
+        ],
+        "shadow": true,
+        "median": 126.6000000005588
+      },
+      "arrival": {
+        "samples": [
+          107.70000000018626,
+          123.79999999981374,
+          186.5,
+          156.59999999962747
+        ],
+        "calls": 101,
+        "triangles": 71188,
+        "camera": [
+          1870.5515790928878,
+          36,
+          -1870.5515790928878
+        ],
+        "shadow": true,
+        "median": 156.59999999962747
+      }
+    },
+    "errors": [],
+    "warnings": [],
+    "missing": []
+  }
+]

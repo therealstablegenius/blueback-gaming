@@ -1,0 +1,1480 @@
+[
+  {
+    "profile": "desktop",
+    "version": "before",
+    "fixedBuffer": false,
+    "quality": "auto",
+    "motion": "reduce",
+    "ready": 1562,
+    "boot": 1953,
+    "metrics": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "buffer": [
+        960,
+        640
+      ],
+      "viewport": [
+        960,
+        640
+      ],
+      "dpr": 1,
+      "aa": true,
+      "shadow": true
+    },
+    "initial": {
+      "x": -1723.007343518857,
+      "z": -1773.6970597110767,
+      "hdg": 2.070595158047816,
+      "v": 0,
+      "cost": 50000,
+      "target": 6,
+      "controls": []
+    },
+    "rolled": "You rolled 6 and 6.",
+    "selected": "6 stops to Chicago (#7). Rail freight pays $80,000.",
+    "moved": {
+      "x": -1715.8605987814356,
+      "z": -1777.5994775819254,
+      "v": 4.156831982207089,
+      "spin": 7.516410009414148
+    },
+    "settlement": {
+      "dock": {
+        "stage": "dock",
+        "target": 6,
+        "door": true,
+        "cash": 50000
+      },
+      "question": "You expect 450 miles and want $3 per mile. The broker offers $1,200. How much more do you ask for?",
+      "correct": "$150",
+      "freightCash": 130000,
+      "finalCash": 140000
+    },
+    "probes": {
+      "board": {
+        "samples": [
+          135.59999999962747,
+          146.5,
+          133.20000000018626,
+          210.79999999981374
+        ],
+        "calls": 858,
+        "triangles": 84726,
+        "camera": [
+          -7.019991470775753,
+          2300,
+          2599.990523005757
+        ],
+        "shadow": true,
+        "median": 146.5
+      },
+      "chase": {
+        "samples": [
+          328.29999999981374,
+          337,
+          323.6000000005588,
+          241.70000000018626
+        ],
+        "calls": 300,
+        "triangles": 71048,
+        "camera": [
+          -1752.8484291641437,
+          10,
+          -1757.4025941625948
+        ],
+        "shadow": true,
+        "median": 328.29999999981374
+      },
+      "cab": {
+        "samples": [
+          346.69999999925494,
+          322.6000000005588,
+          431.09999999962747,
+          293.79999999981374
+        ],
+        "calls": 252,
+        "triangles": 68906,
+        "camera": [
+          -1721.8421151372575,
+          3.3,
+          -1773.6497013040564
+        ],
+        "shadow": true,
+        "median": 346.69999999925494
+      },
+      "dock": {
+        "samples": [
+          248.1000000005588,
+          242.70000000018626,
+          190.5,
+          173.1000000005588
+        ],
+        "calls": 77,
+        "triangles": 65696,
+        "camera": [
+          -1727.1982606940408,
+          36,
+          -1771.4086457994886
+        ],
+        "shadow": true,
+        "median": 242.70000000018626
+      },
+      "arrival": {
+        "samples": [
+          284.29999999981374,
+          300.1000000005588,
+          217.20000000018626,
+          294.8999999994412
+        ],
+        "calls": 87,
+        "triangles": 65816,
+        "camera": [
+          1870.5515790928878,
+          36,
+          -1870.5515790928878
+        ],
+        "shadow": true,
+        "median": 294.8999999994412
+      }
+    },
+    "errors": [],
+    "warnings": [],
+    "missing": []
+  },
+  {
+    "profile": "desktop",
+    "version": "after",
+    "fixedBuffer": false,
+    "quality": "auto",
+    "motion": "reduce",
+    "ready": 1015,
+    "boot": 1461,
+    "metrics": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "buffer": [
+        720,
+        480
+      ],
+      "viewport": [
+        960,
+        640
+      ],
+      "dpr": 1,
+      "aa": true,
+      "shadow": false
+    },
+    "initial": {
+      "x": -1723.007343518857,
+      "z": -1773.6970597110767,
+      "hdg": 2.070595158047816,
+      "v": 0,
+      "cost": 50000,
+      "target": 6,
+      "controls": []
+    },
+    "rolled": "You rolled 6 and 6.",
+    "selected": "6 stops to Chicago (#7). Rail freight pays $80,000.",
+    "moved": {
+      "x": -1715.8605987814356,
+      "z": -1777.5994775819254,
+      "v": 4.156831982207089,
+      "spin": 3.09281690525156
+    },
+    "settlement": {
+      "dock": {
+        "stage": "dock",
+        "target": 6,
+        "door": true,
+        "cash": 50000
+      },
+      "question": "You expect 450 miles and want $3 per mile. The broker offers $1,200. How much more do you ask for?",
+      "correct": "$150",
+      "freightCash": 130000,
+      "finalCash": 140000
+    },
+    "probes": {
+      "board": {
+        "samples": [
+          94.29999999981374,
+          182.3999999994412,
+          130.20000000018626,
+          95.5
+        ],
+        "calls": 914,
+        "triangles": 106214,
+        "camera": [
+          0,
+          2300,
+          2600
+        ],
+        "shadow": false,
+        "median": 130.20000000018626
+      },
+      "chase": {
+        "samples": [
+          124.09999999962747,
+          201.19999999925494,
+          150.29999999981374,
+          102.6000000005588
+        ],
+        "calls": 341,
+        "triangles": 78486,
+        "camera": [
+          -1754.4478140920496,
+          11,
+          -1764.5048450630059
+        ],
+        "shadow": true,
+        "median": 150.29999999981374
+      },
+      "cab": {
+        "samples": [
+          165.90000000037253,
+          118.8999999994412,
+          122.5,
+          120.6000000005588
+        ],
+        "calls": 249,
+        "triangles": 70776,
+        "camera": [
+          -1722.4884214793476,
+          3.45,
+          -1773.330972403305
+        ],
+        "shadow": true,
+        "median": 122.5
+      },
+      "dock": {
+        "samples": [
+          137.40000000037253,
+          234.5,
+          136.19999999925494,
+          104.6000000005588
+        ],
+        "calls": 91,
+        "triangles": 71068,
+        "camera": [
+          -1727.1982606940408,
+          36,
+          -1771.4086457994886
+        ],
+        "shadow": true,
+        "median": 137.40000000037253
+      },
+      "arrival": {
+        "samples": [
+          88.20000000018626,
+          204.59999999962747,
+          106,
+          105
+        ],
+        "calls": 101,
+        "triangles": 71188,
+        "camera": [
+          1870.5515790928878,
+          36,
+          -1870.5515790928878
+        ],
+        "shadow": true,
+        "median": 106
+      }
+    },
+    "errors": [],
+    "warnings": [],
+    "missing": []
+  },
+  {
+    "profile": "mobile",
+    "version": "before",
+    "fixedBuffer": false,
+    "quality": "auto",
+    "motion": "reduce",
+    "ready": 998,
+    "boot": 1196,
+    "metrics": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "buffer": [
+        390,
+        844
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "aa": true,
+      "shadow": true
+    },
+    "initial": {
+      "x": -1723.007343518857,
+      "z": -1773.6970597110767,
+      "hdg": 2.070595158047816,
+      "v": 0,
+      "cost": 50000,
+      "target": 6,
+      "controls": [
+        {
+          "id": "left",
+          "w": 58,
+          "h": 50,
+          "inside": true,
+          "hit": true
+        },
+        {
+          "id": "right",
+          "w": 58,
+          "h": 50,
+          "inside": true,
+          "hit": true
+        },
+        {
+          "id": "brake",
+          "w": 58,
+          "h": 50,
+          "inside": true,
+          "hit": true
+        },
+        {
+          "id": "gas",
+          "w": 58,
+          "h": 50,
+          "inside": true,
+          "hit": true
+        },
+        {
+          "id": "KeyR",
+          "w": 58,
+          "h": 50,
+          "inside": true,
+          "hit": true
+        },
+        {
+          "id": "KeyJ",
+          "w": 58,
+          "h": 50,
+          "inside": true,
+          "hit": true
+        },
+        {
+          "id": "KeyY",
+          "w": 58,
+          "h": 50,
+          "inside": true,
+          "hit": true
+        },
+        {
+          "id": "KeyV",
+          "w": 58,
+          "h": 50,
+          "inside": true,
+          "hit": true
+        }
+      ]
+    },
+    "rolled": "You rolled 6 and 6.",
+    "selected": "6 stops to Chicago (#7). Rail freight pays $80,000.",
+    "moved": {
+      "x": -1715.8605987814356,
+      "z": -1777.5994775819254,
+      "v": 4.156831982207089,
+      "spin": 7.516410009414148
+    },
+    "settlement": {
+      "dock": {
+        "stage": "dock",
+        "target": 6,
+        "door": true,
+        "cash": 50000
+      },
+      "question": "You expect 450 miles and want $3 per mile. The broker offers $1,200. How much more do you ask for?",
+      "correct": "$150",
+      "freightCash": 130000,
+      "finalCash": 140000
+    },
+    "probes": {
+      "board": {
+        "samples": [
+          77.29999999981374,
+          74.5,
+          71.09999999962747,
+          71.40000000037253
+        ],
+        "calls": 175,
+        "triangles": 68132,
+        "camera": [
+          17.14687570169273,
+          2300,
+          2599.9434579724366
+        ],
+        "shadow": true,
+        "median": 74.5
+      },
+      "chase": {
+        "samples": [
+          179.59999999962747,
+          121.30000000074506,
+          119.90000000037253,
+          133.5
+        ],
+        "calls": 112,
+        "triangles": 65986,
+        "camera": [
+          -1752.8484291641437,
+          10,
+          -1757.4025941625948
+        ],
+        "shadow": true,
+        "median": 133.5
+      },
+      "cab": {
+        "samples": [
+          132.69999999925494,
+          125.3999999994412,
+          129.30000000074506,
+          126.69999999925494
+        ],
+        "calls": 62,
+        "triangles": 63830,
+        "camera": [
+          -1721.8421151372575,
+          3.3,
+          -1773.6497013040564
+        ],
+        "shadow": true,
+        "median": 129.30000000074506
+      },
+      "dock": {
+        "samples": [
+          131.29999999981374,
+          105.20000000018626,
+          108.20000000018626,
+          111.09999999962747
+        ],
+        "calls": 74,
+        "triangles": 65690,
+        "camera": [
+          -1727.1982606940408,
+          36,
+          -1771.4086457994886
+        ],
+        "shadow": true,
+        "median": 111.09999999962747
+      },
+      "arrival": {
+        "samples": [
+          153.59999999962747,
+          131.6000000005588,
+          170.29999999981374,
+          107.40000000037253
+        ],
+        "calls": 80,
+        "triangles": 65762,
+        "camera": [
+          1870.5515790928878,
+          36,
+          -1870.5515790928878
+        ],
+        "shadow": true,
+        "median": 153.59999999962747
+      }
+    },
+    "errors": [],
+    "warnings": [],
+    "missing": []
+  },
+  {
+    "profile": "mobile",
+    "version": "after",
+    "fixedBuffer": false,
+    "quality": "auto",
+    "motion": "reduce",
+    "ready": 936,
+    "boot": 1405,
+    "metrics": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "buffer": [
+        292,
+        633
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 1,
+      "aa": false,
+      "shadow": false
+    },
+    "initial": {
+      "x": -1723.007343518857,
+      "z": -1773.6970597110767,
+      "hdg": 2.070595158047816,
+      "v": 0,
+      "cost": 50000,
+      "target": 6,
+      "controls": [
+        {
+          "id": "left",
+          "w": 86,
+          "h": 48,
+          "inside": true,
+          "hit": true
+        },
+        {
+          "id": "right",
+          "w": 86,
+          "h": 48,
+          "inside": true,
+          "hit": true
+        },
+        {
+          "id": "brake",
+          "w": 86,
+          "h": 48,
+          "inside": true,
+          "hit": true
+        },
+        {
+          "id": "gas",
+          "w": 86,
+          "h": 48,
+          "inside": true,
+          "hit": true
+        },
+        {
+          "id": "KeyR",
+          "w": 86,
+          "h": 48,
+          "inside": true,
+          "hit": true
+        },
+        {
+          "id": "KeyJ",
+          "w": 86,
+          "h": 48,
+          "inside": true,
+          "hit": true
+        },
+        {
+          "id": "KeyY",
+          "w": 86,
+          "h": 48,
+          "inside": true,
+          "hit": true
+        },
+        {
+          "id": "KeyV",
+          "w": 86,
+          "h": 48,
+          "inside": true,
+          "hit": true
+        }
+      ]
+    },
+    "rolled": "You rolled 6 and 6.",
+    "selected": "6 stops to Chicago (#7). Rail freight pays $80,000.",
+    "moved": {
+      "x": -1715.8605987814356,
+      "z": -1777.5994775819254,
+      "v": 4.156831982207089,
+      "spin": 3.09281690525156
+    },
+    "settlement": {
+      "dock": {
+        "stage": "dock",
+        "target": 6,
+        "door": true,
+        "cash": 50000
+      },
+      "question": "You expect 450 miles and want $3 per mile. The broker offers $1,200. How much more do you ask for?",
+      "correct": "$150",
+      "freightCash": 130000,
+      "finalCash": 140000
+    },
+    "probes": {
+      "board": {
+        "samples": [
+          42,
+          44.799999999813735,
+          48.39999999944121,
+          45.700000000186265
+        ],
+        "calls": 175,
+        "triangles": 68132,
+        "camera": [
+          0,
+          2300,
+          2600
+        ],
+        "shadow": false,
+        "median": 45.700000000186265
+      },
+      "chase": {
+        "samples": [
+          55.60000000055879,
+          60.5,
+          114.5,
+          100
+        ],
+        "calls": 131,
+        "triangles": 71408,
+        "camera": [
+          -1761.9456625370492,
+          13,
+          -1755.2835507560326
+        ],
+        "shadow": true,
+        "median": 100
+      },
+      "cab": {
+        "samples": [
+          81.5,
+          85.8999999994412,
+          69.79999999981374,
+          86.80000000074506
+        ],
+        "calls": 60,
+        "triangles": 65702,
+        "camera": [
+          -1722.4884214793476,
+          3.45,
+          -1773.330972403305
+        ],
+        "shadow": true,
+        "median": 85.8999999994412
+      },
+      "dock": {
+        "samples": [
+          66.90000000037253,
+          59.200000000186265,
+          70,
+          63.59999999962747
+        ],
+        "calls": 88,
+        "triangles": 71062,
+        "camera": [
+          -1727.1982606940408,
+          36,
+          -1771.4086457994886
+        ],
+        "shadow": true,
+        "median": 66.90000000037253
+      },
+      "arrival": {
+        "samples": [
+          82.30000000074506,
+          88.5,
+          89.1000000005588,
+          65.70000000018626
+        ],
+        "calls": 94,
+        "triangles": 71134,
+        "camera": [
+          1870.5515790928878,
+          36,
+          -1870.5515790928878
+        ],
+        "shadow": true,
+        "median": 88.5
+      }
+    },
+    "errors": [],
+    "warnings": [],
+    "missing": []
+  },
+  {
+    "profile": "compact",
+    "version": "before",
+    "fixedBuffer": false,
+    "quality": "auto",
+    "motion": "reduce",
+    "ready": 891,
+    "boot": 1298,
+    "metrics": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "buffer": [
+        560,
+        994
+      ],
+      "viewport": [
+        320,
+        568
+      ],
+      "dpr": 2,
+      "aa": true,
+      "shadow": true
+    },
+    "initial": {
+      "x": -1723.007343518857,
+      "z": -1773.6970597110767,
+      "hdg": 2.070595158047816,
+      "v": 0,
+      "cost": 50000,
+      "target": 6,
+      "controls": [
+        {
+          "id": "left",
+          "w": 58,
+          "h": 50,
+          "inside": true,
+          "hit": true
+        },
+        {
+          "id": "right",
+          "w": 58,
+          "h": 50,
+          "inside": true,
+          "hit": true
+        },
+        {
+          "id": "brake",
+          "w": 58,
+          "h": 50,
+          "inside": true,
+          "hit": true
+        },
+        {
+          "id": "gas",
+          "w": 58,
+          "h": 50,
+          "inside": true,
+          "hit": true
+        },
+        {
+          "id": "KeyR",
+          "w": 58,
+          "h": 50,
+          "inside": true,
+          "hit": true
+        },
+        {
+          "id": "KeyJ",
+          "w": 58,
+          "h": 50,
+          "inside": true,
+          "hit": true
+        },
+        {
+          "id": "KeyY",
+          "w": 58,
+          "h": 50,
+          "inside": true,
+          "hit": true
+        },
+        {
+          "id": "KeyV",
+          "w": 58,
+          "h": 50,
+          "inside": true,
+          "hit": true
+        }
+      ]
+    },
+    "rolled": "You rolled 6 and 6.",
+    "selected": "6 stops to Chicago (#7). Rail freight pays $80,000.",
+    "moved": {
+      "x": -1715.8605987814356,
+      "z": -1777.5994775819254,
+      "v": 4.156831982207089,
+      "spin": 7.516410009414148
+    },
+    "settlement": {
+      "dock": {
+        "stage": "dock",
+        "target": 6,
+        "door": true,
+        "cash": 50000
+      },
+      "question": "You expect 450 miles and want $3 per mile. The broker offers $1,200. How much more do you ask for?",
+      "correct": "$150",
+      "freightCash": 130000,
+      "finalCash": 140000
+    },
+    "probes": {
+      "board": {
+        "samples": [
+          165.3999999994412,
+          117.20000000018626,
+          97.5,
+          99.29999999981374
+        ],
+        "calls": 188,
+        "triangles": 68218,
+        "camera": [
+          22.74528987077712,
+          2300,
+          2599.900508055778
+        ],
+        "shadow": true,
+        "median": 117.20000000018626
+      },
+      "chase": {
+        "samples": [
+          241.09999999962747,
+          190.20000000018626,
+          182.79999999981374,
+          209.59999999962747
+        ],
+        "calls": 118,
+        "triangles": 66038,
+        "camera": [
+          -1752.8484291641437,
+          10,
+          -1757.4025941625948
+        ],
+        "shadow": true,
+        "median": 209.59999999962747
+      },
+      "cab": {
+        "samples": [
+          376.70000000018626,
+          278.90000000037253,
+          226.29999999981374,
+          198
+        ],
+        "calls": 66,
+        "triangles": 63858,
+        "camera": [
+          -1721.8421151372575,
+          3.3,
+          -1773.6497013040564
+        ],
+        "shadow": true,
+        "median": 278.90000000037253
+      },
+      "dock": {
+        "samples": [
+          193.29999999981374,
+          165.8999999994412,
+          156.79999999981374,
+          242.30000000074506
+        ],
+        "calls": 74,
+        "triangles": 65690,
+        "camera": [
+          -1727.1982606940408,
+          36,
+          -1771.4086457994886
+        ],
+        "shadow": true,
+        "median": 193.29999999981374
+      },
+      "arrival": {
+        "samples": [
+          229.20000000018626,
+          214.79999999981374,
+          147.79999999981374,
+          152.29999999981374
+        ],
+        "calls": 80,
+        "triangles": 65762,
+        "camera": [
+          1870.5515790928878,
+          36,
+          -1870.5515790928878
+        ],
+        "shadow": true,
+        "median": 214.79999999981374
+      }
+    },
+    "errors": [],
+    "warnings": [],
+    "missing": []
+  },
+  {
+    "profile": "compact",
+    "version": "after",
+    "fixedBuffer": false,
+    "quality": "auto",
+    "motion": "reduce",
+    "ready": 778,
+    "boot": 1192,
+    "metrics": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "buffer": [
+        240,
+        426
+      ],
+      "viewport": [
+        320,
+        568
+      ],
+      "dpr": 2,
+      "aa": false,
+      "shadow": false
+    },
+    "initial": {
+      "x": -1723.007343518857,
+      "z": -1773.6970597110767,
+      "hdg": 2.070595158047816,
+      "v": 0,
+      "cost": 50000,
+      "target": 6,
+      "controls": [
+        {
+          "id": "left",
+          "w": 68.5,
+          "h": 48,
+          "inside": true,
+          "hit": true
+        },
+        {
+          "id": "right",
+          "w": 68.5,
+          "h": 48,
+          "inside": true,
+          "hit": true
+        },
+        {
+          "id": "brake",
+          "w": 68.5,
+          "h": 48,
+          "inside": true,
+          "hit": true
+        },
+        {
+          "id": "gas",
+          "w": 68.5,
+          "h": 48,
+          "inside": true,
+          "hit": true
+        },
+        {
+          "id": "KeyR",
+          "w": 68.5,
+          "h": 48,
+          "inside": true,
+          "hit": true
+        },
+        {
+          "id": "KeyJ",
+          "w": 68.5,
+          "h": 48,
+          "inside": true,
+          "hit": true
+        },
+        {
+          "id": "KeyY",
+          "w": 68.5,
+          "h": 48,
+          "inside": true,
+          "hit": true
+        },
+        {
+          "id": "KeyV",
+          "w": 68.5,
+          "h": 48,
+          "inside": true,
+          "hit": true
+        }
+      ]
+    },
+    "rolled": "You rolled 6 and 6.",
+    "selected": "6 stops to Chicago (#7). Rail freight pays $80,000.",
+    "moved": {
+      "x": -1715.8605987814356,
+      "z": -1777.5994775819254,
+      "v": 4.156831982207089,
+      "spin": 3.09281690525156
+    },
+    "settlement": {
+      "dock": {
+        "stage": "dock",
+        "target": 6,
+        "door": true,
+        "cash": 50000
+      },
+      "question": "You expect 450 miles and want $3 per mile. The broker offers $1,200. How much more do you ask for?",
+      "correct": "$150",
+      "freightCash": 130000,
+      "finalCash": 140000
+    },
+    "probes": {
+      "board": {
+        "samples": [
+          63.80000000074506,
+          49.39999999944121,
+          101.69999999925494,
+          47.700000000186265
+        ],
+        "calls": 189,
+        "triangles": 68220,
+        "camera": [
+          0,
+          2300,
+          2600
+        ],
+        "shadow": false,
+        "median": 63.80000000074506
+      },
+      "chase": {
+        "samples": [
+          62,
+          47.60000000055879,
+          54,
+          77.29999999981374
+        ],
+        "calls": 153,
+        "triangles": 71572,
+        "camera": [
+          -1761.9456625370492,
+          13,
+          -1755.2835507560326
+        ],
+        "shadow": true,
+        "median": 62
+      },
+      "cab": {
+        "samples": [
+          56.89999999944121,
+          94,
+          67.29999999981374,
+          153.29999999981374
+        ],
+        "calls": 64,
+        "triangles": 65730,
+        "camera": [
+          -1722.4884214793476,
+          3.45,
+          -1773.330972403305
+        ],
+        "shadow": true,
+        "median": 94
+      },
+      "dock": {
+        "samples": [
+          169.6000000005588,
+          85.29999999981374,
+          58.89999999944121,
+          61.700000000186265
+        ],
+        "calls": 88,
+        "triangles": 71062,
+        "camera": [
+          -1727.1982606940408,
+          36,
+          -1771.4086457994886
+        ],
+        "shadow": true,
+        "median": 85.29999999981374
+      },
+      "arrival": {
+        "samples": [
+          53.5,
+          38.5,
+          34.60000000055879,
+          34.299999999813735
+        ],
+        "calls": 94,
+        "triangles": 71134,
+        "camera": [
+          1870.5515790928878,
+          36,
+          -1870.5515790928878
+        ],
+        "shadow": true,
+        "median": 38.5
+      }
+    },
+    "errors": [],
+    "warnings": [],
+    "missing": []
+  },
+  {
+    "profile": "landscape",
+    "version": "before",
+    "fixedBuffer": false,
+    "quality": "auto",
+    "motion": "reduce",
+    "ready": 976,
+    "boot": 1394,
+    "metrics": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "buffer": [
+        568,
+        320
+      ],
+      "viewport": [
+        568,
+        320
+      ],
+      "dpr": 1,
+      "aa": true,
+      "shadow": true
+    },
+    "initial": {
+      "x": -1723.007343518857,
+      "z": -1773.6970597110767,
+      "hdg": 2.070595158047816,
+      "v": 0,
+      "cost": 50000,
+      "target": 6,
+      "controls": [
+        {
+          "id": "left",
+          "w": 58,
+          "h": 50,
+          "inside": true,
+          "hit": true
+        },
+        {
+          "id": "right",
+          "w": 58,
+          "h": 50,
+          "inside": true,
+          "hit": true
+        },
+        {
+          "id": "brake",
+          "w": 58,
+          "h": 50,
+          "inside": true,
+          "hit": true
+        },
+        {
+          "id": "gas",
+          "w": 58,
+          "h": 50,
+          "inside": true,
+          "hit": true
+        },
+        {
+          "id": "KeyR",
+          "w": 58,
+          "h": 50,
+          "inside": true,
+          "hit": true
+        },
+        {
+          "id": "KeyJ",
+          "w": 58,
+          "h": 50,
+          "inside": true,
+          "hit": true
+        },
+        {
+          "id": "KeyY",
+          "w": 58,
+          "h": 50,
+          "inside": true,
+          "hit": true
+        },
+        {
+          "id": "KeyV",
+          "w": 58,
+          "h": 50,
+          "inside": true,
+          "hit": true
+        }
+      ]
+    },
+    "rolled": "You rolled 6 and 6.",
+    "selected": "6 stops to Chicago (#7). Rail freight pays $80,000.",
+    "moved": {
+      "x": -1715.8605987814356,
+      "z": -1777.5994775819254,
+      "v": 4.156831982207089,
+      "spin": 7.516410009414148
+    },
+    "settlement": {
+      "dock": {
+        "stage": "dock",
+        "target": 6,
+        "door": true,
+        "cash": 50000
+      },
+      "question": "You expect 450 miles and want $3 per mile. The broker offers $1,200. How much more do you ask for?",
+      "correct": "$150",
+      "freightCash": 130000,
+      "finalCash": 140000
+    },
+    "probes": {
+      "board": {
+        "samples": [
+          84.59999999962747,
+          86.20000000018626,
+          134.59999999962747,
+          188.30000000074506
+        ],
+        "calls": 865,
+        "triangles": 84736,
+        "camera": [
+          25.49259152749404,
+          2300,
+          2599.87502156877
+        ],
+        "shadow": true,
+        "median": 134.59999999962747
+      },
+      "chase": {
+        "samples": [
+          89,
+          98,
+          119.3999999994412,
+          99.70000000018626
+        ],
+        "calls": 318,
+        "triangles": 72632,
+        "camera": [
+          -1752.8484291641437,
+          10,
+          -1757.4025941625948
+        ],
+        "shadow": true,
+        "median": 99.70000000018626
+      },
+      "cab": {
+        "samples": [
+          103.90000000037253,
+          162,
+          195.29999999981374,
+          174.8999999994412
+        ],
+        "calls": 272,
+        "triangles": 70780,
+        "camera": [
+          -1721.8421151372575,
+          3.3,
+          -1773.6497013040564
+        ],
+        "shadow": true,
+        "median": 174.8999999994412
+      },
+      "dock": {
+        "samples": [
+          74.29999999981374,
+          90.19999999925494,
+          122.20000000018626,
+          106.6000000005588
+        ],
+        "calls": 77,
+        "triangles": 65696,
+        "camera": [
+          -1727.1982606940408,
+          36,
+          -1771.4086457994886
+        ],
+        "shadow": true,
+        "median": 106.6000000005588
+      },
+      "arrival": {
+        "samples": [
+          70.20000000018626,
+          75.8999999994412,
+          74.1000000005588,
+          81.30000000074506
+        ],
+        "calls": 89,
+        "triangles": 65840,
+        "camera": [
+          1870.5515790928878,
+          36,
+          -1870.5515790928878
+        ],
+        "shadow": true,
+        "median": 75.8999999994412
+      }
+    },
+    "errors": [],
+    "warnings": [],
+    "missing": []
+  },
+  {
+    "profile": "landscape",
+    "version": "after",
+    "fixedBuffer": false,
+    "quality": "auto",
+    "motion": "reduce",
+    "ready": 868,
+    "boot": 1492,
+    "metrics": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "buffer": [
+        426,
+        240
+      ],
+      "viewport": [
+        568,
+        320
+      ],
+      "dpr": 1,
+      "aa": false,
+      "shadow": false
+    },
+    "initial": {
+      "x": -1723.007343518857,
+      "z": -1773.6970597110767,
+      "hdg": 2.070595158047816,
+      "v": 0,
+      "cost": 50000,
+      "target": 6,
+      "controls": [
+        {
+          "id": "left",
+          "w": 64.5,
+          "h": 44,
+          "inside": true,
+          "hit": true
+        },
+        {
+          "id": "right",
+          "w": 64.5,
+          "h": 44,
+          "inside": true,
+          "hit": true
+        },
+        {
+          "id": "brake",
+          "w": 64.5,
+          "h": 44,
+          "inside": true,
+          "hit": true
+        },
+        {
+          "id": "gas",
+          "w": 64.5,
+          "h": 44,
+          "inside": true,
+          "hit": true
+        },
+        {
+          "id": "KeyR",
+          "w": 64.5,
+          "h": 44,
+          "inside": true,
+          "hit": true
+        },
+        {
+          "id": "KeyJ",
+          "w": 64.5,
+          "h": 44,
+          "inside": true,
+          "hit": true
+        },
+        {
+          "id": "KeyY",
+          "w": 64.5,
+          "h": 44,
+          "inside": true,
+          "hit": true
+        },
+        {
+          "id": "KeyV",
+          "w": 64.5,
+          "h": 44,
+          "inside": true,
+          "hit": true
+        }
+      ]
+    },
+    "rolled": "You rolled 6 and 6.",
+    "selected": "6 stops to Chicago (#7). Rail freight pays $80,000.",
+    "moved": {
+      "x": -1715.8605987814356,
+      "z": -1777.5994775819254,
+      "v": 4.156831982207089,
+      "spin": 3.09281690525156
+    },
+    "settlement": {
+      "dock": {
+        "stage": "dock",
+        "target": 6,
+        "door": true,
+        "cash": 50000
+      },
+      "question": "You expect 450 miles and want $3 per mile. The broker offers $1,200. How much more do you ask for?",
+      "correct": "$150",
+      "freightCash": 130000,
+      "finalCash": 140000
+    },
+    "probes": {
+      "board": {
+        "samples": [
+          56.60000000055879,
+          48,
+          49.40000000037253,
+          63.799999999813735
+        ],
+        "calls": 920,
+        "triangles": 106224,
+        "camera": [
+          0,
+          2300,
+          2600
+        ],
+        "shadow": false,
+        "median": 56.60000000055879
+      },
+      "chase": {
+        "samples": [
+          63.799999999813735,
+          47,
+          53.10000000055879,
+          49.299999999813735
+        ],
+        "calls": 344,
+        "triangles": 78492,
+        "camera": [
+          -1756.5207830901584,
+          13,
+          -1759.9548121474236
+        ],
+        "shadow": true,
+        "median": 53.10000000055879
+      },
+      "cab": {
+        "samples": [
+          76.70000000018626,
+          51.5,
+          44.299999999813735,
+          48.59999999962747
+        ],
+        "calls": 269,
+        "triangles": 72640,
+        "camera": [
+          -1722.4884214793476,
+          3.45,
+          -1773.330972403305
+        ],
+        "shadow": true,
+        "median": 51.5
+      },
+      "dock": {
+        "samples": [
+          37.5,
+          31.59999999962747,
+          35.80000000074506,
+          34.799999999813735
+        ],
+        "calls": 91,
+        "triangles": 71068,
+        "camera": [
+          -1727.1982606940408,
+          36,
+          -1771.4086457994886
+        ],
+        "shadow": true,
+        "median": 35.80000000074506
+      },
+      "arrival": {
+        "samples": [
+          68.30000000074506,
+          49.59999999962747,
+          52.299999999813735,
+          48.299999999813735
+        ],
+        "calls": 103,
+        "triangles": 71212,
+        "camera": [
+          1870.5515790928878,
+          36,
+          -1870.5515790928878
+        ],
+        "shadow": true,
+        "median": 52.299999999813735
+      }
+    },
+    "errors": [],
+    "warnings": [],
+    "missing": []
+  }
+]
