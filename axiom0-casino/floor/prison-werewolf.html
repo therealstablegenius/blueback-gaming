@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PRISON BREAKOUT // WEREWOLF + AFRO DRAC // BLUEBACK</title>
+<link rel="stylesheet" href="prison-werewolf.css">
+</head>
+<body>
+<div id="hud">
+  <h1>PRISON BREAKOUT — WEREWOLF KIT</h1>
+  <div class="badges">
+    <span id="form-badge" class="badge">FORM: HUMAN</span>
+    <span id="schedule-badge" class="badge">LOCKDOWN</span>
+    <span id="alert-badge" class="badge ok">UNDETECTED</span>
+  </div>
+  <div class="meter"><div class="mlabel wolf"><span>LUNAR RAGE</span><span id="rage-val">100%</span></div><div class="track"><div id="rage-fill" class="fill rage"></div></div></div>
+  <div class="meter"><div class="mlabel drac"><span>BLOOD ENERGY</span><span id="blood-val">100%</span></div><div class="track"><div id="blood-fill" class="fill blood"></div></div></div>
+  <div id="controls">
+    <b>W A S D</b> move · <b>C</b> crouch (human)<br>
+    <b>Q</b> Human ↔ Werewolf · <b>V</b> Human ↔ Afro Drac<br>
+    <b>R</b> Lunar Rage · <b>F / click</b> claw-smash cell bars<br>
+    <b>Shift</b> Shadow Mist Dash · <b>E</b> Hypnosis Gaze · <b>Space</b> jump / cape glide<br>
+    <b>T</b> guard schedule · <b>Y</b> reset
+  </div>
+  <div id="escaped">ESCAPED: <span id="esc-n">0</span> / 6</div>
+</div>
+<div id="prompt"></div>
+<script type="module" src="prison-werewolf.js"></script>
+</body>
+</html>

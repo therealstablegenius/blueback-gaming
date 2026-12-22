@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PRISON BLOCK SIMULATION // BLUEBACK</title>
+<link rel="stylesheet" href="prison-sim.css">
+</head>
+<body>
+<div id="hud">
+  <h1>PRISON BLOCK SIMULATION</h1>
+  <div><span id="schedule-badge">SCHEDULE: YARD / UNLOCK</span><span id="alert-badge">STATUS: UNDETECTED</span></div>
+  <div id="controls">
+    <b>W A S D</b> — Move<br>
+    <b>Shift</b> — Sprint<br>
+    <b>C</b> — Crouch Stealth (shrinks guard cone)<br>
+    <b>E</b> — Hack / Toggle nearest cell door<br>
+    <b>T</b> — Force guard schedule (unlock / lockdown)
+  </div>
+</div>
+<div id="prompt">Press [E] to Override Cell Lock</div>
+<script type="module" src="prison-sim.js"></script>
+</body>
+</html>
