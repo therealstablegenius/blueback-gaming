@@ -2,11 +2,11 @@
 // Props only; nobody is shown in them. Fiction, play credits only.
 import * as THREE from './three.module.js';
 const $ = (id) => document.getElementById(id);
-const scene = new THREE.Scene(); scene.background = new THREE.Color(0x090706); scene.fog = new THREE.FogExp2(0x090706, 0.032);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x090706); scene.fog = new THREE.FogExp2(0x090706, 0.016);
 const camera = new THREE.PerspectiveCamera(62, innerWidth / innerHeight, 0.1, 120);
 const renderer = new THREE.WebGLRenderer({ antialias: true }); renderer.setSize(innerWidth, innerHeight); renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 document.body.prepend(renderer.domElement);
-const ambientLight = new THREE.AmbientLight(0x3b3532, 1.0); scene.add(ambientLight);
+const ambientLight = new THREE.AmbientLight(0x6a5f58, 2.4); scene.add(ambientLight);
 
 const stoneMat = new THREE.MeshStandardMaterial({ color: 0x2c2927, roughness: 0.92 }), floorMat = new THREE.MeshStandardMaterial({ color: 0x1c1917, roughness: 0.88 });
 const darkWoodMat = new THREE.MeshStandardMaterial({ color: 0x3b2618, roughness: 0.9 }), ironMat = new THREE.MeshStandardMaterial({ color: 0x2f3237, metalness: 0.8, roughness: 0.45 });
@@ -27,7 +27,7 @@ const torches = [], flameMat = new THREE.MeshBasicMaterial({ color: 0xff9900 });
   const s = new THREE.Group(); s.position.set(x, 3.1, z + 0.6);
   const st = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.03, 0.65, 6), darkWoodMat); st.rotation.z = x < 0 ? -0.35 : 0.35; s.add(st);
   const fl = new THREE.Mesh(new THREE.ConeGeometry(0.14, 0.35, 7), flameMat); fl.position.set(x < 0 ? 0.14 : -0.14, 0.38, 0); s.add(fl);
-  const li = new THREE.PointLight(0xff7b00, 3.8, 14); li.position.set(x < 0 ? 0.45 : -0.45, 0.45, 0); s.add(li);
+  const li = new THREE.PointLight(0xff7b00, 5.5, 18); li.position.set(x < 0 ? 0.45 : -0.45, 0.45, 0); s.add(li);
   scene.add(s); torches.push({ flame: fl, light: li, phase: Math.random() * 10 });
 }));
 
@@ -48,6 +48,8 @@ const spikeGeo = new THREE.ConeGeometry(0.03, 0.25, 5); spikeGeo.rotateX(-Math.P
 for (let y = -0.8; y <= 0.8; y += 0.4) { const a = new THREE.Mesh(spikeGeo, steelMat); a.position.set(0.3, y, -0.14); leftDoor.add(a); const b = new THREE.Mesh(spikeGeo, steelMat); b.position.set(-0.3, y, -0.14); rightDoor.add(b); }
 maiden.add(leftDoor, rightDoor);
 const ledger = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.48, 0.08), new THREE.MeshStandardMaterial({ color: 0xfbbf24, emissive: 0xd97706, emissiveIntensity: 0.9 })); ledger.position.set(0, 1.25, 0.05); maiden.add(ledger);
+const exitLight = new THREE.PointLight(0xfff0c0, 0, 30); exitLight.position.set(0, 3.4, -19); scene.add(exitLight);
+const exitGlow = new THREE.Mesh(new THREE.PlaneGeometry(6, 4.4), new THREE.MeshBasicMaterial({ color: 0xffe9b0 })); exitGlow.position.set(0, 2.2, -23.4); exitGlow.visible = false; scene.add(exitGlow);
 const ledgerLight = new THREE.PointLight(0xfbbf24, 0, 6); ledgerLight.position.set(0, 1.3, 0.4); maiden.add(ledgerLight); scene.add(maiden);
 
 const cages = [];
@@ -65,16 +67,16 @@ const plank = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.48, 0.12), darkWoodMat
 
 const player = new THREE.Group(); player.position.set(0, 0, 8.5);
 const pb = new THREE.Mesh(new THREE.CapsuleGeometry(0.32, 0.9, 6, 10), new THREE.MeshStandardMaterial({ color: 0x475569, roughness: 0.6 })); pb.position.y = 0.8; player.add(pb);
-const lantern = new THREE.PointLight(0xfef3c7, 2.4, 10); lantern.position.set(0, 1.5, 0.4); player.add(lantern); scene.add(player);
+const lantern = new THREE.PointLight(0xfef3c7, 7, 22); lantern.position.set(0, 1.5, 0.4); player.add(lantern); scene.add(player);
 
 const st = { open: false, claimed: false, wolf: false, t: 0 };
 const badge = $('quest-badge'), promptEl = $('prompt'), keys = {};
 addEventListener('keydown', (e) => {
   keys[e.code] = true;
-  if (e.code === 'KeyF') { st.wolf = !st.wolf; ambientLight.color.setHex(st.wolf ? 0x7f1d1d : 0x3b3532); ambientLight.intensity = st.wolf ? 1.8 : 1.0; ledger.material.emissiveIntensity = st.wolf ? 2.5 : 0.9; }
+  if (e.code === 'KeyF') { st.wolf = !st.wolf; ambientLight.color.setHex(st.wolf ? 0x9f2a2a : 0x6a5f58); ambientLight.intensity = st.wolf ? 2.8 : 2.4; ledger.material.emissiveIntensity = st.wolf ? 2.5 : 0.9; }
   if (e.code === 'KeyE' && player.position.distanceTo(maiden.position) < 3.4) {
     if (!st.open) { st.open = true; ledgerLight.intensity = 3.5; }
-    else if (!st.claimed) { st.claimed = true; ledger.visible = false; ledgerLight.intensity = 0; badge.textContent = 'LEDGER CLAIMED! EXIT GATE OPEN — WALK THROUGH IT'; badge.className = 'done'; }
+    else if (!st.claimed) { st.claimed = true; ledger.visible = false; ledgerLight.intensity = 0; exitLight.intensity = 40; exitGlow.visible = true; badge.textContent = 'LEDGER CLAIMED! EXIT GATE OPEN — WALK THROUGH IT'; badge.className = 'done'; }
   }
 });
 addEventListener('keyup', (e) => { keys[e.code] = false; });
