@@ -403,3 +403,5 @@ Passed 59 root tests, 22 mock adapter checks, 51 nested tests, 106 release tests
 - **Underground/prison wiring:** hub Roster as a live view of the cells (not a text list); a courtroom sentence sends the person to a numbered cell in /prison-sim; walkable execution rooms (rules exist in underground-core.js `ExecutionRooms`, no rooms yet); phone and touch testing of /prison-sim and /prison-werewolf.
 - **Living cities:** every apartment filled with a family (tenants, children, pets), and people on the streets in real life, 24/7, in all five cities.
 - **Casinos:** every casino a building you walk into, playing every Blueback game.
+- **Spear at the corner (KC):** move the Burning Spear, cave mouth and neon business row onto 18th & Vine beside the American Jazz Museum (museum is about 85 m away now because the street-clearing rule shifts the row; the task-5 marker also sits about 120 m west of the museum). Needs an override of that rule for Kansas City.
+- **Order Howard was offered:** living cities, walkable casinos, Spear at the corner, prison wiring. All four queued, none started.
