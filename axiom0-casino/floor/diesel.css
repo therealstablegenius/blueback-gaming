@@ -46,3 +46,36 @@ body.sd-help .sd-help { display: block; }
 
 /* Installed as its own app: this is a board game, so it doesn't link out to the casino floor. */
 @media (display-mode: standalone), (display-mode: fullscreen) { a[href="/casino-floor/"] { display: none; } }
+
+/* Diesel-only responsive controls; native drawer owns readouts on phones. */
+.sd-panel{box-sizing:border-box;width:min(868px,calc(100vw - 24px));max-height:calc(100dvh - 24px)}
+.sd-seat input[type=text]{min-width:0}
+.sd-seat select{min-width:0;max-width:116px}
+.sd-panel :is(button,select,input[type=text]){min-height:44px;box-sizing:border-box}
+.sd-seat input[type=checkbox]{width:24px;height:24px;flex:0 0 24px}
+.sd-touch button{touch-action:none;user-select:none;min-width:44px;min-height:44px}
+.sd-touch button:active{background:#75511b;border-color:#fff0b3}
+:is(.sd-panel,.sd-touch,.sd-roll) :is(button,select,input):focus-visible,.sd-roll:focus-visible{outline:2px solid #fff5bc;outline-offset:2px}
+@media (pointer:coarse){
+  .sd-panel{padding:14px;max-height:calc(100dvh - 24px)}
+  .sd-panel h1{font-size:clamp(25px,7vw,40px)}
+  .sd-seat{gap:5px}
+  .sd-opts{gap:8px;display:grid}
+  .sd-opts select{max-width:100%}
+  .sd-touch{left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));bottom:max(10px,env(safe-area-inset-bottom));width:auto;display:grid;grid-template-columns:repeat(4,minmax(44px,1fr));gap:6px;padding:6px;background:#07111cba;border-radius:12px;z-index:25}
+  .sd-touch button{height:48px}
+  .sd-roll{bottom:max(34px,env(safe-area-inset-bottom));min-width:180px;max-width:calc(100vw - 24px)}
+  .sd-broker{bottom:12px}
+  .bb-kcsky{max-width:calc(100vw - 24px);overflow:hidden;text-overflow:ellipsis}
+  body:has(#sd-drivehud:not([hidden])) .bb-kcsky{display:none}
+}
+@media (pointer:coarse) and (orientation:landscape){
+  .sd-touch{grid-template-columns:repeat(8,minmax(44px,1fr));padding:4px;gap:4px}
+  .sd-touch button{height:44px}
+}
+/* Keep the truck drawer's close control above its adopted instrument panel. */
+#ph[data-page="diesel"] #ph-away{z-index:100;background:#10222e;border-radius:10px}
+#ph[data-page="diesel"] #ph-sheet .sd-cluster{flex-wrap:wrap;gap:8px;padding:8px}
+@media(pointer:coarse) and (orientation:landscape){
+  #ph[data-page="diesel"] #ph-sheet{max-height:calc(100dvh - 132px);max-width:min(62vw,360px)}
+}
