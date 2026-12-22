@@ -24,6 +24,12 @@ export const BRIDGES = [
   { name: 'TOWER BRIDGE', lat: 51.5057, lon: -0.0754, along: 'z', color: 0x5b8fc7, tower: true },
 ];
 const RIVER_W = 220;
+/** Tube stations for the fast ride. unlock = the 0-based task index you must have reached to ride there. */
+export const TUBES = [
+  { name: 'COVENT GARDEN', lat: 51.51295, lon: -0.12435, unlock: 0 },
+  { name: 'WESTMINSTER', lat: 51.50125, lon: -0.12545, unlock: 7 },
+  { name: 'TOWER HILL', lat: 51.50985, lon: -0.07665, unlock: 5 },
+];
 
 // Original procedural clock artwork. Reference the real public landmark's restored
 // opal glass, deep blue ironwork and gilt (UK Parliament, 2019); no photographic
@@ -116,6 +122,19 @@ export function buildLondon(atlas, set) {
     for (const s of [-1, 1]) b.along === 'x' ? box(len, 1.1, 0.4, rail, b.p.x, 0.85, b.p.z + s * w / 2) : box(0.4, 1.1, len, rail, b.p.x + s * w / 2, 0.85, b.p.z);
     if (!b.tower) sign(b.name, '#f5b942', b.p.x, 9, b.p.z, 44, 1.0);
   }
+
+  // --- London Bridge: granite piers with lamp standards and a plaque, so it reads as a landmark, not a plain deck.
+  { const lb = bridgePts.find((b) => b.name === 'LONDON BRIDGE').p, granite = new THREE.MeshStandardMaterial({ color: 0x8d9094, roughness: 0.9 }), lampM = new THREE.MeshStandardMaterial({ color: 0xffe2a0, emissive: 0xffc860, emissiveIntensity: 0.9 });
+    for (const dz of [-70, -23, 23, 70]) for (const sx of [-1, 1]) {
+      box(2.2, 3.4, 2.2, granite, lb.x + sx * 11.6, 1.7, lb.z + dz); box(1.4, 0.5, 1.4, granite, lb.x + sx * 11.6, 3.7, lb.z + dz);
+      box(0.18, 4.6, 0.18, granite, lb.x + sx * 11.6, 5.7, lb.z + dz); box(0.6, 0.6, 0.6, lampM, lb.x + sx * 11.6, 8.3, lb.z + dz);
+    }
+    sign('Not the nursery rhyme one. The 1973 bridge. The old one is in Arizona.', '#ffd38a', lb.x, 5.2, lb.z, 30, 0.8); }
+
+  // --- Tube stations (roundel at street level). The game lets you ride only to a stage you have already reached.
+  const tubes = TUBES.map((s) => { const p = M(s.lat, s.lon), ring = new THREE.Mesh(new THREE.TorusGeometry(1.6, 0.28, 8, 28), new THREE.MeshStandardMaterial({ color: 0xdc241f, emissive: 0x7a1010, emissiveIntensity: 0.8 })); ring.position.set(p.x, 3.2, p.z); W.add(ring);
+    box(4.6, 0.5, 0.3, new THREE.MeshStandardMaterial({ color: 0x1c4f9c, emissive: 0x0b2a5c, emissiveIntensity: 0.7 }), p.x, 3.2, p.z); sign(s.name + ' · UNDERGROUND', '#9fe8ff', p.x, 5.6, p.z, 34, 0.9);
+    atlas.keepClear.push({ x: p.x, z: p.z, r: 8 }); return { ...s, x: p.x, z: p.z }; });
 
   // --- Tower Bridge: two Gothic towers, high walkways, blue suspension chains.
   { const tb = bridgePts.find((b) => b.tower).p, blue = new THREE.MeshStandardMaterial({ color: 0x5b8fc7, roughness: 0.45, metalness: 0.4 });
@@ -226,7 +245,7 @@ export function buildLondon(atlas, set) {
   const food = set.food.map((f) => { const p = M(f.lat, f.lon); shop(atlas, p, f); return { ...f, x: p.x, z: p.z, r: 11 }; });
   let t = 0, warderLast = -99;
   return {
-    food, eye, warders,
+    food, eye, warders, tubes,
     tick(camera, fogColor, lights) { t += 1 / 60; if (clockFace) clockFace.emissiveIntensity = .10 + .48 * lights; eye.rotation.x += (Math.PI * 2) / (30 * 60 * 60); // one turn in about 30 minutes
       for (const w of warders) { w.a += 0.0009; w.g.position.set(w.cx + Math.cos(w.a) * w.r, 0, w.cz + Math.sin(w.a) * w.r);
         const c = w.core; if (c.state === STANCE_STATES.IDLE_PATROL) { w.g.rotation.y = -w.a; c.springs.rootYaw.x = w.g.rotation.y; c.springs.rootYaw.v = 0; }

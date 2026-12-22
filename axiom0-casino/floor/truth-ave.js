@@ -37,6 +37,7 @@ import { loadSettings, applySubtitles, installRemap, GamepadInput, renderSetting
 import { AXIOM_ARMORY_CATALOG, AxiomArmorySystem, SHIELD_KNOCKBACK, SHIELD_STUN } from './truth-ave-armory.js';
 import { AxiomNetClient } from './truth-ave-net.js';
 import { TransitSystem } from './truth-ave-transit.js';
+import { ApexSwarmCognition, SwarmWallCollider } from './truth-ave-swarm.js';
 import { ClipRecorder, ClipPlayer, pickMime } from './truth-ave-clip.js';
 import { skylineLandmark, kitOn, QUALITY_LOW, worldPBR } from './kc-kit.js';
 import { reserveStorefronts, placeStorefronts } from './kc-storefronts.js';
@@ -1637,11 +1638,15 @@ function updateHoward(dt, pose) {
   }
 }
 
+const swarm = new ApexSwarmCognition(), swarmNear = [];
 function updateSentinels(dt) {
+  const hunters = howard.active && !armory.cloaked ? sentinels.filter((q) => q.stun <= 0 && Math.hypot(core.x - q.x, core.z - q.z) < 22) : [];
+  const aims = hunters.length ? swarm.aims(hunters, { x: core.x, z: core.z }, dt) : [];
   for (const s of sentinels) {
     const d = Math.hypot(core.x - s.x, core.z - s.z);
     let tx, tz, speed;
-    if (howard.active && d < 22 && s.stun <= 0 && !armory.cloaked) { tx = core.x; tz = core.z; speed = 5.2; }
+    const hi = hunters.indexOf(s);
+    if (hi >= 0) { const a = aims[hi]; tx = a.x; tz = a.z; speed = 5.2; }
     else {
       const [ax, az] = s.dir > 0 ? s.route.b : s.route.a; tx = ax; tz = az; speed = 2.2;
       if (Math.hypot(ax - s.x, az - s.z) < 2) s.dir *= -1;
@@ -1649,6 +1654,7 @@ function updateSentinels(dt) {
     if (s.stun > 0) { s.stun -= dt; speed = 0; }
     const dx = tx - s.x, dz = tz - s.z, L = Math.hypot(dx, dz) || 1;
     s.x += dx / L * speed * dt; s.z += dz / L * speed * dt;
+    if (speed > 0) { SwarmWallCollider.resolve(s, 0.45, core.spatialIndex.queryRadius(s.x, s.z, 4, swarmNear)); }
     s.mesh.position.set(s.x, 0, s.z); s.mesh.rotation.y = Math.atan2(dx, dz);
     animateHuman(s.mesh, dt, speed, 0.4);
     if (howard.active && d < 1.8 && s.stun <= 0 && !armory.cloaked) {
@@ -2198,7 +2204,7 @@ function animate() {
   if (kcSkyline) kcSkyline.tick(camera, scene.fog.color, 1 - WINDOW_LIGHTS.value * 0.8);
   if (stlSet) stlSet.tick(camera, scene.fog.color, WINDOW_LIGHTS.value);
   londonEnvironment?.tick(camera, WINDOW_LIGHTS.value);
-  warderVoice?.tick(); talkTick?.();
+  warderVoice?.tick(); talkTick?.(); tubeTick?.();
   draw();
 }
 
@@ -2366,5 +2372,22 @@ $('talk-text').addEventListener('keydown', (e) => { e.stopPropagation(); if (e.c
 $('talk-text').addEventListener('keyup', (e) => e.stopPropagation());
 $('talk-form').addEventListener('submit', (e) => { e.preventDefault(); const t = $('talk-text').value; $('talk-form').hidden = true; $('talk-text').blur(); const c = talkConv(); if (c) c.say(t, { loud: 0.4, high: 0.5, voiced: false }, ...talkPos(), talkUi); });
 { const b = $('talk-btn'); if (CITY.chatter) { b.hidden = false; b.textContent = window.matchMedia('(pointer: coarse)').matches ? 'HOLD TO TALK' : 'TALK [HOLD TAB]'; b.addEventListener('pointerdown', (e) => { e.preventDefault(); talkDown(e.timeStamp); }); b.addEventListener('pointerup', (e) => talkUp(e.timeStamp)); b.addEventListener('pointerleave', (e) => talkUp(e.timeStamp)); } }
+/** London Tube shortcut: hold E at a roundel to ride to another station you have already reached in the story. */
+var tubeTick = (() => {
+  let hold = 0, last = performance.now(), cool = 0, hint = 0;
+  return () => {
+    const now = performance.now(), dt = Math.min(0.1, (now - last) / 1000); last = now;
+    const st = stlSet?.tubes; if (!st || !running() || state.inTruth || state.mode === 'howard' || vehicles?.driving) { hold = 0; return; }
+    cool -= dt; hint -= dt;
+    const here = st.find((s) => Math.hypot(s.x - core.x, s.z - core.z) < 4.5); if (!here || cool > 0 || nightmare?.run.active) { hold = 0; return; }
+    const open = st.filter((s) => s !== here && state.taskIndex >= s.unlock);
+    if (!open.length) { if (hint <= 0) { hint = 12; audio.caption(`${here.name}. Nowhere to ride yet. Reach another station's stage first.`, 4000); } hold = 0; return; }
+    const dest = open.reduce((a, b) => (Math.hypot(b.x - here.x, b.z - here.z) > Math.hypot(a.x - here.x, a.z - here.z) ? b : a));
+    if (hint <= 0) { hint = 12; audio.caption(`${here.name}. Hold [E] to ride to ${dest.name}.`, 4000); }
+    if (!keys.KeyE) { hold = 0; return; }
+    hold += dt; if (hold < 1.0) return;
+    hold = 0; cool = 6; flash(1); core.setPosition(dest.x + 3, dest.z + 3); audio.thud(); audio.caption(`Mind the gap. ${dest.name}.`, 3500); logEvent('TUBE_RIDE', { from: here.name, to: dest.name });
+  };
+})();
 var talkTick = () => { const c = talk.conv; if (c?.holding) $('talk-level').style.transform = 'scaleX(' + Math.min(1, c.mic.level * 9).toFixed(2) + ')'; };
-window.TruthAve = { city: CITY.id, get talk() { return talk; }, get nightmare() { return nightmare; }, shiftWolf, howl, ezDJ, arrival, hitTheHighway, currentRide, get atlas() { return atlas; }, get stl() { return stlSet; }, get skyline() { return kcSkyline; }, get storefronts() { return storefronts; }, look(y, p) { yaw = y; pitch = p; }, get police() { return police; }, wpPos, hasLineOfSight, findItem, buyTactical, openGunsmith, closeGunsmith, streetBlocked, onCrewDown, useTactical, get tactical() { return tactical; }, get combat() { return combat; }, get vehicles() { return vehicles; }, hurt, toggleCar, addAmmo, get traffic() { return traffic; }, radio, cityLook, applyLight, get composer() { return composer; }, state, howard, clip, rivals, sentinels, get transit() { return transit; }, get clipPlayer() { return clipPlayer; }, TASKS, STORE_CATALOG, armory, net, AXIOM_ARMORY_CATALOG, buyArmory, equipWeapon, throwThumper, useCloak, get core() { return core; }, atlas, scene, camera, save, completeTask, triggerEnding, startRun, resetToIntro, renderer };
+window.TruthAve = { city: CITY.id, get talk() { return talk; }, get tubes() { return stlSet?.tubes; }, get nightmare() { return nightmare; }, shiftWolf, howl, ezDJ, arrival, hitTheHighway, currentRide, get atlas() { return atlas; }, get stl() { return stlSet; }, get skyline() { return kcSkyline; }, get storefronts() { return storefronts; }, look(y, p) { yaw = y; pitch = p; }, get police() { return police; }, wpPos, hasLineOfSight, findItem, buyTactical, openGunsmith, closeGunsmith, streetBlocked, onCrewDown, useTactical, get tactical() { return tactical; }, get combat() { return combat; }, get vehicles() { return vehicles; }, hurt, toggleCar, addAmmo, get traffic() { return traffic; }, radio, cityLook, applyLight, get composer() { return composer; }, state, howard, clip, rivals, sentinels, get transit() { return transit; }, get clipPlayer() { return clipPlayer; }, TASKS, STORE_CATALOG, armory, net, AXIOM_ARMORY_CATALOG, buyArmory, equipWeapon, throwThumper, useCloak, get core() { return core; }, atlas, scene, camera, save, completeTask, triggerEnding, startRun, resetToIntro, renderer };
