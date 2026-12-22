@@ -6,3 +6,10 @@
 #blur { height: 8px; margin-top: 8px; background: #1b1626; border-radius: 4px; overflow: hidden; } #blur i { display: block; height: 100%; width: 100%; background: #d8b01f; transform: scaleX(0); transform-origin: left; } #blur-t { font-size: 13px; margin: 3px 0 0; text-shadow: 0 1px 3px #000; }
 #end { background: #07060cf5; } @media (pointer: coarse) { #talk { bottom: calc(190px + env(safe-area-inset-bottom)); } #talk:not([hidden]) ~ #hint { display: none; } } @media (max-width: 600px) { #rows button { min-height: 44px; padding: 4px 10px; } #hint { max-width: 58vw; } }
 #convoy:not([hidden]) ~ #say { top: auto; bottom: 34%; } @media (max-width: 600px) { #convoy { top: calc(136px + env(safe-area-inset-top)); } }
+
+/* Dialogue takes precedence over driving while paused on short landscape screens.
+   Keep the card and its scrollable choices below the HUD instead of clipping offscreen. */
+@media (pointer: coarse) and (max-height: 420px) {
+  #talk { bottom: max(12px, env(safe-area-inset-bottom)); width: min(360px, calc(100vw - 24px)); max-height: calc(100dvh - 94px - env(safe-area-inset-bottom)); padding: 12px 14px; }
+}
+@media (prefers-reduced-motion: reduce) { #veil { transition: none; } }

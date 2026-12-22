@@ -1,5 +1,5 @@
 /** ALES CIRCLE — things to look at. Every vehicle points down −z, like the camera. All of it is made here; no downloads. */
-import { THREE, board } from './walk-kit.js';
+import { THREE, board, LOW } from './walk-kit.js';
 import { buildHuman } from './truth-ave-humans.js';
 const V = THREE.Vector3, std = (color, roughness = 0.7, more = {}) => new THREE.MeshStandardMaterial({ color, roughness, ...more });
 const M = { black: std(0x14151a, 0.6), rubber: std(0x111114, 0.92), chrome: std(0xb9bcc4, 0.25, { metalness: 0.8 }), glass: std(0x1a2530, 0.12, { metalness: 0.35 }), wood: std(0x4a3524, 0.85), bone: std(0xe6dcc4, 0.55), rust: std(0x6e3b22, 0.9), hide: std(0x241a17, 0.62), rope: std(0x8b7a58, 0.95) };
@@ -16,11 +16,103 @@ function lights(g, x, y, front, back, reach = 70) { for (const s of [-1, 1]) { p
   const c = new THREE.Mesh(q, new THREE.MeshBasicMaterial({ vertexColors: true, transparent: true, opacity: 0.14, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending, fog: false })); c.rotation.x = Math.PI / 2; c.position.set(0, y - 0.2, front - 7.5); g.add(c); g.userData.beam = c; }
 const rolling = (g, list, r) => { g.userData.roll = (d) => { for (const w of list) w.rotation.x -= d / r; }; };
 
-export function panelTruck(color = 0x37505a) {
-  const g = new THREE.Group(), paint = std(color, 0.42, { metalness: 0.25 }); g.add(side([[-2.5, 0.55], [-2.55, 1.05], [-2.3, 1.28, -2.55, 1.25], [-1.3, 1.38], [-0.85, 2.02, -1.2, 1.9], [-0.4, 2.12, -0.65, 2.1], [2.2, 2.12], [2.5, 1.8, 2.5, 2.1], [2.5, 0.55]], 1.9, paint));
+// Ales-only, deterministic hand-authored wet surfaces. No remote assets or gameplay RNG.
+let wetSky, contact; const asphalts = new Map(), roadMaterials = new Map();
+function nightProbe() {
+  if (!wetSky) {
+    const c = document.createElement('canvas'); c.width = 128; c.height = 64;
+    const k = c.getContext('2d'), im = k.createImageData(c.width, c.height);
+    for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) {
+      const h = y / 63, dusk = Math.exp(-(((h - 0.48) / 0.23) ** 2)), cloud = 0.65 + 0.35 * Math.cos(x / 128 * Math.PI * 4 + h * 7), moon = Math.exp(-(((x - 104) / 10) ** 2) - ((y - 17) / 7) ** 2), i = (y * 128 + x) * 4;
+      im.data.set([12 + 36 * dusk * cloud + 90 * moon, 15 + 43 * dusk * cloud + 107 * moon, 23 + 52 * dusk * cloud + 142 * moon, 255], i);
+    }
+    k.putImageData(im, 0, 0);
+    wetSky = new THREE.CanvasTexture(c); wetSky.mapping = THREE.EquirectangularReflectionMapping; wetSky.colorSpace = THREE.SRGBColorSpace;
+  }
+  return wetSky;
+}
+function raster(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return [c, c.getContext('2d')]; }
+function mapTexture(c, srgb) {
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = LOW ? 2 : 8;
+  if (srgb) t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+/** 8 x 14 metre tile, existing lane markings and road elevation retained.
+ * Aggregate, worn edge paint and damp wheel paths are distinct from water films.
+ * Roughness is linear (green channel), asphalt/paint are dielectrics. */
+function wetAsphalt(detail) {
+  if (asphalts.has(detail)) return asphalts.get(detail);
+  const w = LOW ? 256 : 512, h = LOW ? 448 : 896, [a, ak] = raster(w, h), [r, rk] = raster(w, h), [b, bk] = raster(w, h);
+  const al = ak.createImageData(w, h), rough = rk.createImageData(w, h), relief = detail ? bk.createImageData(w, h) : null;
+  const tracks = Array.from({length:w}, (_,x) => Math.max(...[.15,.36,.64,.85].map(k=>Math.exp(-(((x/w-k)/.062)**2)))));
+  let seed = 84917; const random = () => ((seed = Math.imul(seed, 1664525) + 1013904223 | 0) >>> 0) / 4294967296;
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const u = x / w, v = y / h, e = random(), f = random(), i = (y * w + x) * 4;
+    const broad = Math.sin(6.283 * (2 * v + 3 * u)) * Math.cos(6.283 * (3 * v - 2 * u));
+    const track = tracks[x];
+    const wet = Math.max(0, Math.min(1, .43 + broad * .34 + track * .3));
+    const aggregate = (e - .5) * 24 + (f > .94 ? 19 : 0), shade = 49 + aggregate - wet * 14 + broad * 5;
+    const mark = ((u > 124 / 256 && u < 132 / 256 && v < 240 / 512) || (u > 8 / 256 && u < 13 / 256) || (u > 243 / 256 && u < 248 / 256)) && f > .035;
+    const center = u > .45 && u < .55;
+    al.data.set(mark ? (center ? [176 + aggregate, 151 + aggregate, 72 + aggregate, 255] : [167 + aggregate, 169 + aggregate, 163 + aggregate, 255]) : [shade, shade + 2, shade + 4, 255], i);
+    const q = mark ? 110 + aggregate * .7 : 190 - wet * 119 + aggregate * 1.1, z = mark ? 145 + aggregate : 115 + aggregate * 2;
+    rough.data.set([q, q, q, 255], i); if (relief) relief.data.set([z, z, z, 255], i);
+  }
+  ak.putImageData(al, 0, 0); rk.putImageData(rough, 0, 0); if (relief) bk.putImageData(relief, 0, 0);
+  const t = { map: mapTexture(a, true), roughnessMap: mapTexture(r, false), bumpMap: detail ? mapTexture(b, false) : null }; asphalts.set(detail, t); return t;
+}
+export function wetRoad(from, to, wide = 8, detail = false) {
+  const len = from - to, t = wetAsphalt(detail), local = {}, key = len + ':' + detail;
+  let material = roadMaterials.get(key);
+  if (!material) {
+  // Per-mesh repeat objects; image data are shared across preview and playable chapter.
+  for (const [key, tex] of Object.entries(t)) if (tex) { const c = tex.clone(); c.repeat.set(1, len / 14); c.needsUpdate = true; local[key] = c; }
+  material = std(0xffffff, 1, { ...local, bumpScale: .017, metalness: 0, ...(detail ? { envMap: nightProbe(), envMapIntensity: .65 } : {}) }); roadMaterials.set(key, material);
+  }
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(wide, len), material);
+  m.rotation.x = -Math.PI / 2; m.position.set(0, .02, (from + to) / 2); return m;
+}
+// Compact material batches: no 40 extra per-part draw calls for hinges and trim.
+function boxes(g, mat, list) {
+  const ps = [], ns = [], us = [];
+  for (const [x,y,z,w,h,d] of list) {
+    const geo = box(w,h,d).translate(x,y,z), q = geo.toNonIndexed();
+    ps.push(...q.attributes.position.array); ns.push(...q.attributes.normal.array); us.push(...q.attributes.uv.array); geo.dispose(); q.dispose();
+  }
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position',new THREE.Float32BufferAttribute(ps,3)); geo.setAttribute('normal',new THREE.Float32BufferAttribute(ns,3)); geo.setAttribute('uv',new THREE.Float32BufferAttribute(us,2)); return put(g,geo,mat);
+}
+function rearPanel(g, x, paint) {
+  const s = new THREE.Shape(), w=.79, h=1.15, r=.10;
+  s.moveTo(-w/2+r,-h/2); s.lineTo(w/2-r,-h/2); s.quadraticCurveTo(w/2,-h/2,w/2,-h/2+r); s.lineTo(w/2,h/2-r); s.quadraticCurveTo(w/2,h/2,w/2-r,h/2); s.lineTo(-w/2+r,h/2); s.quadraticCurveTo(-w/2,h/2,-w/2,h/2-r); s.lineTo(-w/2,-h/2+r); s.quadraticCurveTo(-w/2,-h/2,-w/2+r,-h/2);
+  return put(g,new THREE.ExtrudeGeometry(s,{depth:.025,bevelEnabled:true,bevelSize:.024,bevelThickness:.016,bevelSegments:2,curveSegments:5}),paint,x,1.22,2.59);
+}
+function truckContact(g) {
+  if (!contact) {
+    const [c,k] = raster(64,64), grd = k.createRadialGradient(32,32,5,32,32,31);
+    grd.addColorStop(0,'rgba(0,0,0,.72)'); grd.addColorStop(.5,'rgba(0,0,0,.50)'); grd.addColorStop(1,'rgba(0,0,0,0)'); k.fillStyle=grd; k.fillRect(0,0,64,64); contact=new THREE.CanvasTexture(c);
+  }
+  const m = put(g,new THREE.PlaneGeometry(2.9,5.9),new THREE.MeshBasicMaterial({map:contact,transparent:true,depthWrite:false}),0,.034,0,-Math.PI/2); m.renderOrder=1;
+}
+
+export function panelTruck(color = 0x37505a, {wet = false} = {}) {
+  const g = new THREE.Group(), paint = std(color, 0.46, { metalness: 0.12, ...(LOW || !wet ? {} : { envMap: nightProbe(), envMapIntensity: 1.1 }) }); g.add(side([[-2.5, 0.55], [-2.55, 1.05], [-2.3, 1.28, -2.55, 1.25], [-1.3, 1.38], [-0.85, 2.02, -1.2, 1.9], [-0.4, 2.12, -0.65, 2.1], [2.2, 2.12], [2.5, 1.8, 2.5, 2.1], [2.5, 0.55]], 1.9, paint));
   const ws = side([[-1.33, 1.42], [-0.96, 1.96], [-0.86, 1.98], [-1.16, 1.42]], 1.56, M.glass, 0.02); g.add(ws); for (const s of [-1, 1]) { put(g, box(0.03, 0.46, 0.7), M.glass, s * 0.955, 1.7, -0.55); const f = side([[-2.35, 0.5], [-2.3, 0.95, -2.42, 0.85], [-1.75, 1.08, -2.0, 1.08], [-1.1, 0.5, -1.15, 0.95]], 0.34, paint, 0.08); f.position.x = s * 0.95; g.add(f); const q = f.clone(); q.position.z = 3.35; g.add(q); put(g, box(0.05, 0.05, 0.16), M.chrome, s * 0.98, 1.3, -0.35); }
   for (let i = 0; i < 6; i++) put(g, box(1.1, 0.035, 0.04), M.chrome, 0, 0.72 + i * 0.085, -2.6); put(g, box(2.0, 0.14, 0.16), M.chrome, 0, 0.5, -2.68); put(g, box(2.0, 0.14, 0.14), M.chrome, 0, 0.5, 2.6); put(g, box(0.03, 1.2, 0.02), M.black, 0, 1.3, 2.6);
-  const w = [[-0.88, -1.72], [0.88, -1.72], [-0.88, 1.63], [0.88, 1.63]].map(([x, z]) => { const q = wheel(0.4, 0.26); q.position.set(x, 0.4, z); g.add(q); return q; }); lights(g, 0.7, 0.98, -2.62, 2.61); rolling(g, w, 0.4); return g;
+  const w = [[-0.88, -1.72], [0.88, -1.72], [-0.88, 1.63], [0.88, 1.63]].map(([x, z]) => { const q = wheel(0.4, 0.26); q.position.set(x, 0.4, z); g.add(q); return q; }); lights(g, 0.7, 0.98, -2.62, 2.61);
+  const enamel = std(color, .37, { metalness: .1, ...(LOW || !wet ? {} : { envMap: nightProbe(), envMapIntensity: 1.15 }) }), gasket = std(0x191d20,.86), trim = std(0x92979a,.51,{metalness:.43}), lamp = std(0x9b1714,.28,{emissive:0xb01812,emissiveIntensity:.65}), reflector=std(0xc37824,.52,{emissive:0x632608,emissiveIntensity:.25});
+  const dark = [], steel = [], lenses = [], reflectors = [], ribs = [];
+  for (const s of [-1,1]) {
+    rearPanel(g,s*.425,enamel);
+    dark.push([s*.425,1.22,2.593,.84,1.21,.024],[s*.77,.86,2.64,.25,.31,.07],[s*.39,.55,2.69,.54,.075,.10],[s*.99,.7,.25,.04,.10,2.6],[s*1.005,1.71,-.55,.036,.43,.75]);
+    steel.push([s*.80,1.61,2.665,.12,.075,.065],[s*.80,1.08,2.665,.12,.075,.065],[s*.15,1.28,2.665,.16,.041,.052],[s*1.02,1.68,-.96,.06,.07,.24],[s*1.10,1.70,-1.08,.11,.17,.20]);
+    lenses.push([s*.77,.92,2.687,.19,.15,.035]); reflectors.push([s*.77,.78,2.687,.19,.069,.035]);
+    // Raised pressed ribs on the rear cargo door, not just painted lines.
+    for (let i=0;i<2;i++) ribs.push([s*.425,1.48-i*.16,2.638,.54,.024,.018]);
+  }
+  boxes(g,gasket,dark); boxes(g,trim,steel); boxes(g,enamel,ribs); boxes(g,lamp,lenses); boxes(g,reflector,reflectors);
+  boxes(g,gasket,[[0,.66,2.60,.46,.16,.07],[0,.5,2.685,1.82,.055,.07]]);
+  const {g:pk,t:pt}=board(128,48); pk.fillStyle='#baada0';pk.fillRect(0,0,128,48);pk.fillStyle='#292e32';pk.font='bold 24px monospace';pk.textAlign='center';pk.fillText('AC 072',64,30);pk.fillRect(5,5,3,3);pk.fillRect(120,5,3,3);
+  put(g,new THREE.PlaneGeometry(.39,.146),std(0xffffff,.76,{map:pt}),0,.66,2.642);
+  truckContact(g); rolling(g, w, 0.4); return g;
 }
 export function pickup(color = 0x7a4429, on = true) {
   const g = new THREE.Group(), paint = std(color, 0.88), c = document.createElement('canvas'); c.width = c.height = 128; const k = c.getContext('2d'); k.fillStyle = '#' + color.toString(16).padStart(6, '0'); k.fillRect(0, 0, 128, 128); for (let i = 0; i < 240; i++) { k.fillStyle = ['#4b2413', '#8e5a35', '#35524f', '#2b1a12'][i % 4] + '88'; k.beginPath(); k.arc((i * 67) % 128, (i * 41) % 128, 1 + (i * 7) % 9, 0, 7); k.fill(); } paint.map = new THREE.CanvasTexture(c); paint.map.colorSpace = THREE.SRGBColorSpace; paint.map.wrapS = paint.map.wrapT = THREE.RepeatWrapping; paint.color.setHex(0xffffff);

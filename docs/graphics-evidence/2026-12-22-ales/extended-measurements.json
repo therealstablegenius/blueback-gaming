@@ -1,0 +1,228 @@
+{
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "browser": "158.0.8127.0",
+  "method": "three synchronized render + gl.finish + 1 pixel readback samples; not FPS; controlled stage pose; actual buffer; separate real pointer/keyboard input test with rendering paused",
+  "results": [
+    {
+      "profile": "low",
+      "version": "before",
+      "readyMs": 737,
+      "arrival": {
+        "instanceCells": 0,
+        "visibleCells": 0,
+        "sceneryInstances": 0,
+        "samples": [
+          137.5,
+          106.30000000074506,
+          99.80000000074506
+        ],
+        "buffer": [
+          960,
+          640
+        ],
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "calls": 77,
+        "triangles": 61870,
+        "textures": 1,
+        "geometries": 74,
+        "aa": false,
+        "position": [
+          0,
+          3.1,
+          3.4000000000000004
+        ],
+        "quat": [
+          -0.059964006479444595,
+          0,
+          0,
+          0.9982005399352042
+        ],
+        "time": 1.946127999998509
+      },
+      "surface": {
+        "found": true,
+        "metalness": 0.15,
+        "albedo": 256,
+        "bump": false,
+        "rough": false,
+        "probe": false,
+        "colorspace": "srgb",
+        "repeat": [
+          1,
+          111.42857142857143
+        ]
+      },
+      "checks": {
+        "reducedMotion": true,
+        "keyboardRelease": true,
+        "driveMetres": 1.0873248478710922,
+        "memo": "“Marcus said the stones were singing again. He said the ale tasted like iron and October. Then the memo cuts off in the middle of a word.”",
+        "layout": {
+          "hud": true,
+          "tools": true,
+          "talk": true
+        },
+        "dialogueAdvance": true,
+        "audioToggle": "false",
+        "actTwo": true,
+        "extendedStop": {
+          "chapter": 1,
+          "z": -431.7587964008713,
+          "v": 20.782831190424403,
+          "held": false,
+          "talk": false,
+          "line": "You put it in the back, next to the cameras. The truck gets quieter with it inside.",
+          "goal": "Follow the river path to the stones"
+        },
+        "convoySelected": 2,
+        "convoy": {
+          "instanceCells": 0,
+          "visibleCells": 0,
+          "sceneryInstances": 0,
+          "samples": [
+            247.30000000074506,
+            121.59999999776483,
+            151.80000000074506
+          ],
+          "buffer": [
+            960,
+            640
+          ],
+          "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "calls": 317,
+          "triangles": 67176,
+          "textures": 1,
+          "geometries": 304,
+          "aa": false,
+          "position": [
+            83.22592803891709,
+            4.2,
+            -176.01102992628404
+          ],
+          "quat": [
+            0,
+            0.9717813041397039,
+            0,
+            0.2358836512447107
+          ],
+          "time": 2.328059999999253
+        }
+      },
+      "errors": [],
+      "warnings": [],
+      "failed": [],
+      "external": []
+    },
+    {
+      "profile": "low",
+      "version": "after",
+      "readyMs": 832,
+      "arrival": {
+        "instanceCells": 27,
+        "visibleCells": 12,
+        "sceneryInstances": 845,
+        "samples": [
+          121.69999999925494,
+          85.80000000074506,
+          101.09999999776483
+        ],
+        "buffer": [
+          960,
+          640
+        ],
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "calls": 95,
+        "triangles": 40614,
+        "textures": 5,
+        "geometries": 83,
+        "aa": false,
+        "position": [
+          0,
+          3.1,
+          3.4000000000000004
+        ],
+        "quat": [
+          -0.059964006479444595,
+          0,
+          0,
+          0.9982005399352042
+        ],
+        "time": 1.8219999999985097
+      },
+      "surface": {
+        "found": true,
+        "metalness": 0,
+        "albedo": 256,
+        "bump": false,
+        "rough": true,
+        "probe": false,
+        "colorspace": "srgb",
+        "roughSpace": "",
+        "repeat": [
+          1,
+          111.42857142857143
+        ]
+      },
+      "checks": {
+        "reducedMotion": true,
+        "keyboardRelease": true,
+        "driveMetres": 1.0877921935624446,
+        "memo": "“Marcus said the stones were singing again. He said the ale tasted like iron and October. Then the memo cuts off in the middle of a word.”",
+        "layout": {
+          "hud": true,
+          "tools": true,
+          "talk": true
+        },
+        "dialogueAdvance": true,
+        "audioToggle": "false",
+        "actTwo": true,
+        "extendedStop": {
+          "chapter": 1,
+          "z": -431.77888827112844,
+          "v": 20.783157537803795,
+          "held": false,
+          "talk": false,
+          "line": "You put it in the back, next to the cameras. The truck gets quieter with it inside.",
+          "goal": "Follow the river path to the stones"
+        },
+        "convoySelected": 2,
+        "convoy": {
+          "instanceCells": 0,
+          "visibleCells": 0,
+          "sceneryInstances": 0,
+          "samples": [
+            194.30000000074506,
+            167.89999999850988,
+            187.39999999850988
+          ],
+          "buffer": [
+            960,
+            640
+          ],
+          "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+          "calls": 327,
+          "triangles": 68108,
+          "textures": 5,
+          "geometries": 313,
+          "aa": false,
+          "position": [
+            83.02744226420606,
+            4.2,
+            -175.8982741021029
+          ],
+          "quat": [
+            0,
+            0.9723740012217087,
+            0,
+            0.23342836534595476
+          ],
+          "time": 2.5131260000014874
+        }
+      },
+      "errors": [],
+      "warnings": [],
+      "failed": [],
+      "external": []
+    }
+  ]
+}

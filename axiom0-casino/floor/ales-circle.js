@@ -4,16 +4,49 @@ import { animateHuman } from './truth-ave-humans.js';
 import * as C from './ales-core.js';
 import * as O from './ales-models.js';
 const S = C.SCRIPT;
+// Only select the costly bump/probe path by default on an identifiable non-software
+// renderer; an explicit high preset remains available for comparison on desktop.
+const wetDetail = (() => {
+  if (LOW) return false;
+  if (new URLSearchParams(location.search).get('quality') === 'high') return true;
+  try {
+    const gl = W.renderer.getContext(), info = gl.getExtension('WEBGL_debug_renderer_info');
+    const name = info && gl.getParameter(info.UNMASKED_RENDERER_WEBGL);
+    return !!name && !/swiftshader|llvmpipe|softpipe|software|microsoft basic render/i.test(name);
+  } catch { return false; }
+})();
 
 /* ---------------- the chapters ---------------- */
 const people = []; const cast = (who, x, z, yaw, over) => { const h = O.person(who, over); at(h, x, 0, z, yaw + Math.PI); people.push(h); return h; }, faceYou = (h) => { h.rotation.y = Math.atan2(eye.x - h.position.x, eye.z - h.position.z); };
 const act = (i, sub) => { $('act').textContent = `${['Act I', 'Act II', 'Act II', 'Act III', 'Act III', 'Act III', 'Act IV', 'Act IV'][i]} \u00b7 ${C.CHAPTERS[i]}`; goal(sub); };
 const CH = [];
 
+// Split the existing roadside scatter into 60m cells, preserving every transform and
+// seed. The arrival's FogExp2 density .015 makes distant meshes indistinguishable
+// from fog at 240m; cull past that range, including a conservative 20m bounds margin.
+function arrivalCells(mesh) {
+  const cells = new Map(), matrix = new THREE.Matrix4(), group = new THREE.Group();
+  for (let i = 0; i < mesh.count; i++) {
+    mesh.getMatrixAt(i, matrix); const z = Math.floor(matrix.elements[14] / 60);
+    if (!cells.has(z)) cells.set(z, []); cells.get(z).push(matrix.clone());
+  }
+  for (const [z, items] of cells) {
+    const part = new THREE.InstancedMesh(mesh.geometry, mesh.material, items.length);
+    items.forEach((m, i) => part.setMatrixAt(i, m)); part.computeBoundingSphere(); part.userData.arrivalCell = z; group.add(part);
+  }
+  mesh.dispose(); return group;
+}
+function arrivalCull(group, z) {
+  for (const cell of group.children) {
+    const k = cell.userData.arrivalCell * 60;
+    cell.visible = z >= k - 260 && z <= k + 60 + 260;
+  }
+}
 CH[0] = async () => { // the road in
-  act(0, 'Drive into town'); weather(NIGHT, true); rain.visible = true; const truck = O.panelTruck(), bike = O.bicycle(), w = g.w = new C.Wheels({ z: 0, v: 9, half: 3.1, top: 21 }); let bz = -300, spin = true; bike.rotation.set(0, 0.7, Math.PI / 2 - 0.05); bike.position.set(0.4, 0.05, bz);
-  stage(road(60, -1500), posts(60, -900, 4.8), woods(150, beside(40, -760, 9, 60)), grass(2200, beside(30, -700, 4.6, 16)), truck, bike); g.fresh = true; g.look = 0; let stop = false;
-  g.mode = { update(dt) { const room = w.z - bz - 9, hold = stop || (spin && room < 9); if (spin && room < 0 && !stop) { w.v = 0; stop = true; } inTruck(truck, w, dt, 3.1, hold ? { go: -1 } : {}); chase({ ...w, yaw: w.yaw * 0.6, v: w.v }, 8.4, 3.1, dt); if (spin) bike.userData.crank.rotation.x -= dt * 1.4; } };
+  act(0, 'Drive into town'); weather(NIGHT, true); rain.visible = !STILL; const truck = O.panelTruck(undefined, {wet: wetDetail}), bike = O.bicycle(), w = g.w = new C.Wheels({ z: 0, v: 9, half: 3.1, top: 21 }); let bz = -300, spin = true; bike.rotation.set(0, 0.7, Math.PI / 2 - 0.05); bike.position.set(0.4, 0.05, bz);
+  const trees = arrivalCells(woods(150, beside(40, -760, 9, 60))), grasses = arrivalCells(grass(2200, beside(30, -700, 4.6, 16)));
+  arrivalCull(trees, w.z); arrivalCull(grasses, w.z); stage(O.wetRoad(60, -1500, 8, wetDetail), posts(60, -900, 4.8), trees, grasses, truck, bike); g.fresh = true; g.look = 0; let stop = false;
+  g.mode = { update(dt) { const room = w.z - bz - 9, hold = stop || (spin && room < 9); if (spin && room < 0 && !stop) { w.v = 0; stop = true; } inTruck(truck, w, dt, 3.1, hold ? { go: -1 } : {}); chase({ ...w, yaw: w.yaw * 0.6, v: w.v }, 8.4, 3.1, dt); arrivalCull(trees, eye.z); arrivalCull(grasses, eye.z); if (spin) bike.userData.crank.rotation.x -= dt * 1.4; } };
   await fade(async () => {}); if (!g.auto) say(LOW ? 'Hold ▲ to drive. ◀ ▶ to steer.' : 'W to drive. A and D to steer.', 6); await until(() => w.z < -34); await talk(S.memo); say('It is raining. The windshield is dry.', 5);
   for (let first = true; ; first = false) {
     await until(() => stop); await talk(first ? S.bike : S.bikeAgain); const c = await ask('', first ? 'It\u2019s your brother\u2019s.' : 'It is still your brother\u2019s.', ['Take the bicycle', 'Leave it']); if (c === 0) { spin = false; bike.visible = false; await talk(S.bikeTake); break; }
@@ -94,5 +127,5 @@ CH[7] = async () => { // all of them at once
 };
 function finish(k) { const e = C.ENDINGS[k]; ending({ title: '\u201c' + e.title + '\u201d', text: e.text }, G.memo, k === 'brother' && g.june === 0 ? ' She is looking up for both of you.' : ''); }
 
-const G = start({ key: 'ales.chapter', chapters: CH, names: C.CHAPTERS, each: () => { people.length = 0; rain.visible = false; }, preview() { const t = O.panelTruck(); at(t, 1.2, 0, -7, 0.5); stage(road(80, -500), woods(110, beside(40, -260, 9, 50)), grass(1600, beside(20, -90, 4.6, 14)), t); stand(-1.6, 1, 0.02, 1.7); weather(NIGHT, true); rain.visible = true; } });
+const G = start({ key: 'ales.chapter', chapters: CH, names: C.CHAPTERS, each: () => { people.length = 0; rain.visible = false; }, preview() { const t = O.panelTruck(undefined, {wet: wetDetail}); at(t, 1.2, 0, -7, 0.5); stage(O.wetRoad(80, -500, 8, wetDetail), woods(110, beside(40, -260, 9, 50)), grass(1600, beside(20, -90, 4.6, 14)), t); stand(-1.6, 1, 0.02, 1.7); weather(NIGHT, true); rain.visible = !STILL; } });
 window.Ales = { g, W, C, eye, keys, play: G.play, finish };
