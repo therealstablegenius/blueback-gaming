@@ -35,6 +35,33 @@ test('planted feet stand still at a walk and a run, at 60 and 20 frames a second
 test('feet stay on the ground, not under it, level or sloping', () => {
   for (const ground of [() => 0, (x, z) => z * .12]) drive([[2, 2.4], [1, 0], [2, 5.5, .8], [1.5, 0]], { ground, each: (leg, on, d, h) => { assert.ok(h > -.02, `under the ground by ${h}`); if (on) assert.ok(h < .05, `planted but ${h} up`); } });
 });
+// Knee bend in degrees through one running cycle of the captured take (CMU 16_45), 24 even steps from left heel strike, measured on the BVH itself.
+const CAPTURED_KNEE = { L: [35, 44, 47, 45, 42, 35, 28, 23, 24, 18, 28, 43, 60, 75, 89, 98, 99, 94, 83, 68, 51, 36, 30, 30], R: [69, 85, 99, 106, 106, 99, 87, 70, 50, 39, 24, 21, 32, 46, 51, 50, 46, 38, 29, 17, 8, 17, 33, 50] };
+function knees(speed) { // the same 24 steps from the figure, running steadily
+  const mesh = figure(), m = createMotion({ mesh, motion, ground: () => 0 }), at = [[], []], w = (o) => o.getWorldPosition(new THREE.Vector3()); let z = 0;
+  for (let i = 0; i < 900; i++) { z += speed / 240; mesh.position.set(0, 0, z); m.update(1 / 240); if (i < 400) continue; mesh.updateMatrixWorld(true); const f = m.phase * 24, n = Math.round(f) % 24, off = Math.abs(f - Math.round(f));
+    m.legs.forEach((l, k) => { if (!at[k][n] || off < at[k][n].off) at[k][n] = { off, deg: w(l.knee).sub(w(l.hip)).angleTo(w(l.ankle).sub(w(l.knee))) * 180 / Math.PI }; }); }
+  return { R: at[0].map((x) => x.deg), L: at[1].map((x) => x.deg) };
+}
+test('running knees bend as the captured knees did, and the trailing leg folds instead of staying straight', () => {
+  for (const speed of [4.3, 5.5]) { const got = knees(speed); for (const side of ['L', 'R']) {
+    const g = got[side], c = CAPTURED_KNEE[side], name = `${speed} m/s ${side}: ${g.map((x) => x.toFixed(0)).join(' ')}`; assert.equal(g.length, 24);
+    assert.ok(Math.sqrt(g.reduce((a, x, i) => a + (x - c[i]) ** 2, 0) / 24) < 12, 'far from the capture, ' + name);
+    assert.ok(g.filter((x) => x < 15).length <= 4, 'straight for too long, ' + name);
+    assert.ok(Math.max(...g.map((x, i) => Math.abs(x - g[(i + 23) % 24]))) < 32, 'snaps, ' + name); assert.ok(Math.max(...g) > 90, 'heel does not come up, ' + name);
+  } }
+});
+test('a running foot does not skim the ground while it swings', () => {
+  for (const speed of [4.3, 5.5]) { let slid = 0; const { me } = drive([[6, speed]], { each: (leg, on, d, h) => { if (h < .03) slid += d; } }); assert.ok(slid / Math.hypot(me.x, me.z) < .16, `${speed} m/s: ${(slid / Math.hypot(me.x, me.z) * 100).toFixed(1)} cm per metre`); }
+});
+test('the running shoe never turns round, and its ankle stays within reach of the leg', () => {
+  const run = file().clips.run, [SOLE, HEEL, BALL] = file().sole, leg = .4214 + .4697;
+  for (const side of ['L', 'R']) { const f = run.feet[side]; for (let i = 0; i < run.frames; i++) {
+    assert.ok(Math.abs(f.yaw[i]) < .6, `${side} shoe turned ${(f.yaw[i] * 180 / Math.PI).toFixed(0)} degrees at ${i}`);
+    const p = f.pitch[i], piv = p > 0 ? BALL : HEEL, c = Math.cos(f.yaw[i]), az = f.z[i] * run.stride + piv + c * (SOLE * Math.sin(p) - piv * Math.cos(p)), ay = f.y[i] + piv * Math.sin(p) + SOLE * Math.cos(p);
+    const far = Math.hypot(az - run.hip[i * 3 + 2], ay - (1.008 - .02 + run.hip[i * 3 + 1])) / leg; assert.ok(far < 1.05, `${side} ankle at ${far.toFixed(2)} leg lengths at ${i}`);
+  } }
+});
 test('after a stop both feet settle and then nothing slides', () => {
   let last = 0; const { m } = drive([[1.7, 2.4], [1.6, 0], [2, 0]], { each: (leg, on, d) => { last = Math.max(last * .9, d); } });
   assert.equal(m.going, false); assert.ok(m.legs.every((l) => l.on)); assert.ok(last < .001, String(last));

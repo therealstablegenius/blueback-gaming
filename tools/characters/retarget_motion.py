@@ -108,10 +108,17 @@ def yaw_of(rot): f = rot.apply([0, 0, 1.]); return np.arctan2(f[..., 0], f[..., 
 
 
 
+def foot_angles(rot, flat):
+    """Pitch and yaw of a foot about its own sideways axis. In a run the heel swings up until the foot is past vertical, where
+    pitch_of folds back and yaw_of jumps half a turn; that put the ankle out of the leg's reach. These two stay smooth."""
+    side = rot.apply([1., 0, 0]); yaw = np.arctan2(-side[:, 2], side[:, 0]); f = (R.from_euler('y', -yaw[:, None]) * rot).apply([0, 0, 1.])
+    return np.unwrap(np.arctan2(-f[:, 1], f[:, 2])) - flat, yaw
+
+
 def flat_pitch(toe_h, foot): return float(np.median(pitch_of(foot)[toe_h < np.percentile(toe_h, 20)]))  # the foot's own angle when its toe rests on the ground
 
 
-def gait(path, body, N, contact_h, contact_v):
+def gait(path, body, N, contact_h, contact_v, angles=lambda rot, flat: (pitch_of(rot) - flat, yaw_of(rot))):
     dt, G, P, tp = load(path); leg = np.linalg.norm(tp['LeftLeg'] - tp['LeftUpLeg']) + np.linalg.norm(tp['LeftFoot'] - tp['LeftLeg'])
     mine = body['upperLegL'][1] - body['footL'][1]; k = mine / leg; hip = P['Hips']; n = len(hip)
     X = np.concatenate([P[j] - hip for j in ('LeftFoot', 'RightFoot', 'LeftLeg', 'RightLeg', 'LeftHand', 'RightHand')], 1)
@@ -125,7 +132,7 @@ def gait(path, body, N, contact_h, contact_v):
         F = loop_rot(heading * G[S + 'Foot'], i0, T, N); raw_a, raw_t = turn(P[S + 'Foot']), turn(P[S + 'ToeBase'])
         A = loop_pos(raw_a - turn(hip), i0, T, N) + H; toe = loop_pos(raw_t - turn(hip), i0, T, N) + H  # looped, moving with the body
         # the sole as a stiff plate under the ankle: its lowest end is the point that can touch the ground
-        flat = flat_pitch(raw_t[:, 1] - floor, heading * G[S + 'Foot']); pit = pitch_of(F) - flat; piv = np.where(pit > 0, BALL, HEEL)
+        flat = flat_pitch(raw_t[:, 1] - floor, heading * G[S + 'Foot']); pit = angles(F, flat)[0]; piv = np.where(pit > 0, BALL, HEEL)
         low = A[:, 1] - piv * np.sin(pit) - .0969 * np.cos(pit); low -= np.percentile(low, 8); fwd = A[:, 2] + piv * np.cos(pit) - .0969 * np.sin(pit)
         # speed of each end over the ground; a planted end hardly moves
         d = lambda v: (np.roll(v, -1) - np.roll(v, 1)) * N / (2 * T * dt); ends = [np.abs(d(A[:, 2] + q * np.cos(pit) - .0969 * np.sin(pit)) + speed) for q in (HEEL, BALL)]; ground_v = np.where(pit > 0, ends[1], ends[0])
@@ -142,7 +149,7 @@ def gait(path, body, N, contact_h, contact_v):
     out = dict(stride=round(float(stride), 4), speed=round(float(speed), 4), seconds=round(T * dt, 4), hip=[], feet={}, frames=N, take_frames=[int(i0), int(i0 + T)])
     for s, f in feet.items():
         F = R.from_quat(roll(f['F'].as_quat())); A = roll(f['A']); a = (f['a'] - p0) % N; m = f['m']; idx = (a + np.arange(m)) % N
-        pit = pitch_of(F) - f['flat']; yaw = yaw_of(F); yaw_plant = np.median(yaw[idx])
+        pit, yaw = angles(F, f['flat']); yaw_plant = np.median(yaw[idx])
         # the point of the sole that is on the ground, then where the ankle would be if the foot were flat there
         piv = np.where(pit > 0, BALL, HEEL); sole = -.0969
         cz = piv * np.cos(pit) + sole * np.sin(pit); low = -piv * np.sin(pit) + sole * np.cos(pit)  # pivot relative to the ankle: forward, up
@@ -192,7 +199,7 @@ if __name__ == '__main__':
         files[n] = os.path.join(o.bvh, take + '.bvh')
         if o.fetch: os.makedirs(o.bvh, exist_ok=True); urllib.request.urlretrieve(RAW + folder + '/' + take + '.bvh', files[n])
     B = rest(o.body); clips = {}
-    for n, args in (('walk', (48, .04, .35)), ('run', (48, .05, .35))):
+    for n, args in (('walk', (48, .04, .35)), ('run', (48, .05, .35, foot_angles))):
         clip, W = gait(files[n], B, *args); W = level(W, {'walk': {'hips': .04, 'spine': .05, 'chest': .06, 'neck': .06, 'head': .02}, 'run': {'hips': .10, 'spine': .16, 'chest': .19, 'neck': .10, 'head': .03}}[n]); clips[n] = {**clip, 'q': pack(locals_(W)), 'take': TAKES[n][1]}
     clip, W = idle(files['idle'], B, 9, 10); W = level(calm(W, ('neck', 'head'), .33), {'hips': 0, 'spine': .01, 'chest': .02, 'neck': .05, 'head': .02}); clips['idle'] = {**clip, 'q': pack(locals_(W)), 'take': TAKES['idle'][1]}
     json.dump({'about': 'Motion data from mocap.cs.cmu.edu (CMU Graphics Lab Motion Capture Database, NSF EIA-0196217), BVH conversion by Bruce Hahne; retargeted by tools/characters/retarget_motion.py. May be used in products and redistributed; may not be resold as data.', 'joints': list(JOINTS), 'sole': [round(float(B['footL'][1]), 4), HEEL, BALL], 'clips': clips}, open(o.out, 'w'), separators=(',', ':'))

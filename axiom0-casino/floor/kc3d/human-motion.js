@@ -31,18 +31,23 @@ const at = (a, n, t) => { const f = mod1(t) * n, i = Math.floor(f) % n; return m
 const _qa = new Q(), _qb = new Q();
 function quatAt(a, n, t, out) { const f = mod1(t) * n, i = Math.floor(f) % n; return out.fromArray(a, i * 4).slerp(_qb.fromArray(a, ((i + 1) % n) * 4), f - Math.floor(f)); }
 
+const CLEAR = 0.04, LAND = 0.06; // m, and share of the swing, for a running foot coming down
 /** Where a foot is in its cycle at phase p, with walk and run lined up so both plant and lift together. r = share of run. */
 export function footAt(motion, side, p, r, stride, out = {}) {
   const w = motion.clips.walk, n = motion.clips.run, a = w.feet[side], b = n.feet[side];
-  const start = mix(a.plant[0], b.plant[0], r), dur = mix(a.plant[1], b.plant[1], r), u = mod1(p - start), down = u < dur, s = down ? u / dur : (u - dur) / (1 - dur);
+  const clip = mix(w.stride, n.stride, r), k = Math.min(clip, stride);
+  // strides longer than the captured one: a walk spreads its feet further apart, a run spends the extra distance in the air, so
+  // the foot is down for less of the cycle and the leg never has to reach further than it did in the capture
+  const span = mix(stride, k, r), share = mix(a.plant[1], b.plant[1], r), dur = share * (span / stride), start = mix(a.plant[0], b.plant[0], r) + (share - dur) / 2;
+  const u = mod1(p - start), down = u < dur, s = down ? u / dur : (u - dur) / (1 - dur);
   const ta = a.plant[0] + (down ? s * a.plant[1] : a.plant[1] + s * (1 - a.plant[1])), tb = b.plant[0] + (down ? s * b.plant[1] : b.plant[1] + s * (1 - b.plant[1]));
   const get = (k) => mix(at(a[k], w.frames, ta), at(b[k], n.frames, tb), r);
-  out.u = u; out.dur = dur; out.down = down; out.swing = down ? 0 : s; out.x = get('x'); out.y = down ? 0 : get('y'); out.pitch = get('pitch'); out.yaw = get('yaw');
-  // planted: exactly one stride back per cycle, so a foot that is down stands still while the body passes over it
-  const za = at(a.z, w.frames, a.plant[0]), zb = at(b.z, n.frames, b.plant[0]); const plantZ = mix(za, zb, r), clip = mix(w.stride, n.stride, r), k = Math.min(clip, stride);
-  // swinging: strides longer than the captured one only move the two ends apart, so the knee still folds and the foot still
-  // slows before it lands as they did in the capture
-  if (down) out.z = (plantZ - u) * stride; else out.z = get('z') * k + (stride - k) * (s < 0.5 ? (plantZ - dur) * (1 - 2 * s) ** 2 : plantZ * ease((s - 0.5) / 0.35));
+  out.u = u; out.dur = dur; out.down = down; out.swing = down ? 0 : s; out.x = get('x'); out.y = down ? 0 : Math.max(get('y'), Math.min(1, 2 * r) * CLEAR * ease((s - 0.4) / 0.3) * ease((1 - s) / LAND)); // a running foot stays clear until just before it lands, or it would skim the ground at full speed
+  out.pitch = get('pitch'); out.yaw = get('yaw');
+  // planted: slides back exactly as fast as the body moves on, so a foot that is down stands still
+  const plantZ = mix(at(a.z, w.frames, a.plant[0]), at(b.z, n.frames, b.plant[0]), r);
+  // swinging: any spread left over only moves the two ends apart, so the knee still folds and the foot still slows before it lands
+  if (down) out.z = plantZ * span - u * stride; else out.z = get('z') * k + (span - k) * (s < 0.5 ? (plantZ - share) * (1 - 2 * s) ** 2 : plantZ * ease((s - 0.5) / 0.35));
   return out;
 }
 
@@ -123,10 +128,11 @@ export function createMotion({ mesh, motion, ground }) {
     return out.set(bc * dx - bs * dz, (gy - mesh.position.y + n.y) / k + h, bs * dx + bc * dz);
   }
 
-  function solve(b, dt) {
+  function solve(b, dt, r) { // r = share of run
+    const reach = mix(0.998, 0.992, r), air = mix(0.998, 0.997, r); // a running leg is never quite straight, and in a run the pelvis gives for a swinging leg too
     const hips = rig.hips; hips.quaternion.copy(_h.setFromEuler(new THREE.Euler(lean.x * 0.5, 0, lean.z))).multiply(pose[0]); hip.x -= Math.sin(lean.z) * restHips.y; hip.z += Math.sin(lean.x) * 0.12;
     hips.position.set(restHips.x + hip.x, restHips.y + hip.y, restHips.z + hip.z);
-    let need = 0; for (const leg of legs) { ankleOf(leg, b, leg.a ??= new V()); _p.copy(leg.hip.position).applyQuaternion(hips.quaternion).add(hips.position); const L = (leg.l1 + leg.l2) * 0.998, flat = Math.hypot(leg.a.x - _p.x, leg.a.z - _p.z); if (leg.on || leg.step) need = Math.max(need, _p.y - leg.a.y - Math.sqrt(Math.max(0, L * L - flat * flat))); }
+    let need = 0; for (const leg of legs) { ankleOf(leg, b, leg.a ??= new V()); _p.copy(leg.hip.position).applyQuaternion(hips.quaternion).add(hips.position); const L = (leg.l1 + leg.l2) * (leg.on || leg.step ? reach : air), flat = Math.hypot(leg.a.x - _p.x, leg.a.z - _p.z); need = Math.max(need, (_p.y - leg.a.y - Math.sqrt(Math.max(0, L * L - flat * flat))) * (leg.on || leg.step ? 1 : r)); }
     need = Math.min(need, 0.2); drop = need > drop ? need : mix(drop, need, near(10, dt)); hips.position.y -= drop;
     for (const [i, part] of parts.entries()) if (i > 0 && i < 9) part.quaternion.copy(pose[i]);
     rig.spine.quaternion.premultiply(_qa.setFromAxisAngle(RIGHT, lean.x * 0.5)); rig.neck.quaternion.premultiply(_qa.setFromEuler(new THREE.Euler(-lean.x * 0.7, 0, -lean.z * 0.7)));
@@ -156,7 +162,7 @@ export function createMotion({ mesh, motion, ground }) {
       const h = (c, n, t, k) => { const f = mod1(t) * n, i = Math.floor(f) % n; return mix(c[i * 3 + k], c[((i + 1) % n) * 3 + k], f - Math.floor(f)); };
       hip.fromArray([0, 1, 2].map((k) => mix(h(idle.hip, idle.frames, ti, k) * (k === 0 ? 0.5 : 1), mix(h(walk.hip, walk.frames, phase, k), h(run.hip, run.frames, phase, k), p.r), g)));
       const turn = wrap(b.yaw - last.yaw) / dt, side = going ? clamp(-speed * turn / 9.8 * 0.5, -0.2, 0.2) : 0, push = clamp((speed - was) / dt * 0.02, -0.13, 0.13); lean.z = mix(lean.z, side, near(7, dt)); lean.x = mix(lean.x, push, near(7, dt));
-      solve(b, dt); Object.assign(last, b);
+      solve(b, dt, p.r); Object.assign(last, b);
     },
     /** Puts every joint back to rest, so the original motion (which only sets some of them) can carry on. Safe to call every frame. */
     rest() { if (!live) return; live = false; for (const o of all) o.quaternion.identity(); rig.hips.position.copy(restHips); },

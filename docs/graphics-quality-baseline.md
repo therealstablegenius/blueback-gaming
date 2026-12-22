@@ -23,7 +23,7 @@ Rubric (0–4 in each dimension): 0 = unavailable/broken, 1 = primitive prototyp
 | Ash Ledger (Columbia) | Source/door listed. | U/U/U/U/U/U/U/U/U | Verify architecture, streets and lighting. |
 | Walls Ledger (Jefferson City) | Source/door listed. | U/U/U/U/U/U/U/U/U | Verify Capitol, bluffs, street and interior materials. |
 | Estates — horses, mounted rider and wagon | Live-matched source baseline; local paired original equine and seated rider candidate (2026-12-22 below). | 2/2/1/2/1/2/2/U/2 (candidate) | P1 fur and skin maps, rig/skin polish, stable hoof contact on uneven terrain, physical lighting and actual-device pacing. |
-| Estates — player on foot, desktop | Captured walk, run and standing with planted feet, compared with main (2026-12-22 below). | 2/2/1/2/2/2/U/U/2 | P1 toe joint, captured starts, stops and turns, and hands; then Truth Ave on the same player. |
+| Estates — player on foot, desktop | Captured walk, run and standing with planted feet; the run's knee now folds as captured (2026-12-22 sections below). | 2/2/1/2/2/2/U/U/2 | P1 toe joint, captured starts, stops and turns, and hands; then Truth Ave on the same player. |
 | Estates — remaining house, ranch, farm, jet, air patrol | Source/door listed; four house floors recently added. | U/U/U/U/U/U/U/U/U | Verify each indoor/outdoor subscene, cockpit and locomotion. |
 | Ozark Deep | Live-matched original; controlled lake, boat, drowned town, cave and controls candidate (2026-12-22 below). | 2/2/2/1/2/2/2/U/2 (candidate) | P1 continuous wildlife anatomy/rigs, detailed environments and scene-correct light transport; physical-device budget. |
 | Sunken Town | Separate 390 ft first-person Three.js dive plus unchanged photo-plate story; live-matched source and paired five-layout browser study below. | 2/2/2/2/2/2/2/U/2 (candidate) | P1 original sculpted/skinned fauna, articulated and continuous motion, surveyed-scale environment detail, physical HDR/IBL/GI and hardware performance. |
@@ -825,7 +825,7 @@ The figure after is not zero because a swinging foot also passes within 3 cm of 
 
 **Download.** 65,628 bytes for two files (about 26 KB gzipped), plus the 20.4 KB tier module, after the body has loaded. Phones: none.
 
-**Scores M/G/L/A/C/I/UI/P/R (0–4/U), desktop on foot:** 2/2/1/1/2/2/U/U/U → 2/2/1/2/2/2/U/U/2. Only motion and regression evidence changed; M, G, L, C and I carry over from the 2026-12-21 street-character review and were not rescored. Animation is 2, not 3: the shoe has no toe joint, hands do not move, turns and stops are computed, and the trailing leg in the run looks long and straight, as it does in the take. The walk, stops, turns and standing are clearly better. The run is better in the arms, lean and foot contact, but by less.
+**Scores M/G/L/A/C/I/UI/P/R (0–4/U), desktop on foot:** 2/2/1/1/2/2/U/U/U → 2/2/1/2/2/2/U/U/2. Only motion and regression evidence changed; M, G, L, C and I carry over from the 2026-12-21 street-character review and were not rescored. Animation is 2, not 3: the shoe has no toe joint, hands do not move, turns and stops are computed, and the trailing leg in the run looks long and straight. (Correction: this first said the take did the same. It does not; it was a retargeting error, fixed in the next section.) The walk, stops, turns and standing are clearly better. The run is better in the arms, lean and foot contact, but by less.
 
 **Frame time.** 1280×720, walking, ANGLE SwiftShader software renderer, two runs each: median 316.7 ms before and after. The game step alone took 0.017–0.022 ms before and 0.058–0.072 ms after. No hardware frame rate was measured.
 
@@ -869,3 +869,39 @@ Live Classic 777 and the current base source `25268f8d9e788dc2804aad33536c241993
 Priorities next: P1 unmeasured vehicles/cities, Train/Show-Me Bullet, Truck It Up and Pinnacle Chess; separately review card/dominoes/other table components, rotate among weakest prior characters/environment. For cabinet, P2 original full cabinet geometry, reference-calibrated material and optical assembly, genuinely continuous accurate reel motion, sharper compact presentation and real named desktop/mobile GPU testing. Do not infer other games improved from this cabinet-only change.
 
 **Synchronization:** main Drag Howard multiplayer/mobile lane update `2df4edc57fa439bbe55007648dfb0502cb3b220c` preserved; all candidate artifact hashes matched after full rebuild, current 329 Node tests + 22 mock-only adapter checks passed; exact prior 2 marker tests, desktop/mobile re-smoke passed. See [synced release evidence](graphics-evidence/2026-12-22-cabinet/README.md#synchronization-before-release).
+
+## 2026-12-22 CST — Estates: the run's trailing leg folds
+
+**Scope.** Compared with main `25268f8`. Only the run of the player on foot changes. Walk and standing data are identical, and joint angles at walking speed match main to rounding error. Travel paths are identical (asserted). Desktop only, with the same tiers, fallbacks, take and licence as the section above.
+
+**Cause.** Not the take: the captured knees bend 16–107° through the cycle. The retargeting tool measured the shoe's pitch and heading in a way that breaks once the heel swings up past vertical. The heading jumped by up to 163°, so the ankle was placed up to about 25 cm too far back, out of the leg's reach, and the two-bone solve held the knee at 4° for up to a third of the cycle. It happened at the take's own speed too, so stretching the stride to game speed was not the main cause.
+
+**Fix.** The run's shoe is measured about its own sideways axis, which has no such jump. Two smaller changes in the player: a stride longer than the captured one is now spent in the air, not in extra leg reach, and the front foot stays 4 cm clear until just before it lands. Stride length and cadence at 5.5 m/s are unchanged (3.36 m, 195 steps a minute; the take is 3.05 m and 169 at 4.3 m/s).
+
+**Knee angle against the capture.** Full run, 5.5 m/s, 48 points through the cycle ([chart](graphics-evidence/2026-12-22-character-run/knee-angle.png), [data](graphics-evidence/2026-12-22-character-run/knee-angles.json)).
+
+| | Left, main → now | Right, main → now |
+|---|---:|---:|
+| Typical error (RMS) | 30.9° → 8.5° | 25.4° → 6.3° |
+| Worst error | 89° → 17° | 65° → 16° |
+| Share of cycle under 15° (capture: left 0%, right 6%) | 33% → 6% | 40% → 6% |
+
+**Foot sliding.** Same scripts and 3 cm contact rule as above, both builds on captured motion.
+
+| Script | Slid per metre, main → now | Contact time standing still, main → now |
+|---|---:|---:|
+| Walk | 34.1 → 34.1 cm | 79% → 79% |
+| Run | 16.8 → 10.4 cm | 67% → 77% |
+| Start and stop | 42.7 → 44.6 cm | 79% → 79% |
+| Turning walk | 34.1 → 34.1 cm | 79% → 79% |
+| Turning run | 11.5 → 9.4 cm | 72% → 75% |
+| About turn | 34.1 → 34.1 cm | 75% → 75% |
+| Side steps | 46.6 → 46.6 cm | 77% → 77% |
+
+The run figure depends on the contact height, because the new clearance is just above 3 cm. In a separate check without a browser, a 5 cm rule gave 36.5 → 37.3 cm. Planted feet hold equally well in both builds. The walk's remaining slide was left alone to avoid risking the walk.
+
+**Cost.** 66,386 bytes for the two files, 758 more than before. Software renderer, on a machine shared with another browser job: median frame 450–550 ms on main, 517–533 ms now, two runs each. The spread is noise, so it shows no measurable slowdown and says nothing about a real graphics card.
+
+**Scores.** Animation stays 2/4: the run is clearly better, but there is still no toe joint, hands do not move, and turns and stops are computed. Other scores are unchanged.
+
+**Evidence.** Clips, before on the left, normal speed: [side view](graphics-evidence/2026-12-22-character-run/before-after-side.mp4), [game camera](graphics-evidence/2026-12-22-character-run/before-after-game.mp4). Run [before](graphics-evidence/2026-12-22-character-run/strip-run-before.jpg) → [after](graphics-evidence/2026-12-22-character-run/strip-run-after.jpg); walk [before](graphics-evidence/2026-12-22-character-run/strip-walk-before.jpg) → [after](graphics-evidence/2026-12-22-character-run/strip-walk-after.jpg); start and stop [before](graphics-evidence/2026-12-22-character-run/strip-start-stop-before.jpg) → [after](graphics-evidence/2026-12-22-character-run/strip-start-stop-after.jpg); turn [before](graphics-evidence/2026-12-22-character-run/strip-turn-before.jpg) → [after](graphics-evidence/2026-12-22-character-run/strip-turn-after.jpg); standing [before](graphics-evidence/2026-12-22-character-run/strip-stand-before.jpg) → [after](graphics-evidence/2026-12-22-character-run/strip-stand-after.jpg); [phone](graphics-evidence/2026-12-22-character-run/phone-after.jpg); [numbers](graphics-evidence/2026-12-22-character-run/report.json). Not tested: real GPUs, physical phones, live multiplayer, wagon driving.
