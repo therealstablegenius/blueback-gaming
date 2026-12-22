@@ -1724,3 +1724,45 @@ test('street atlas inventory separates identities from source evidence and retai
   assert.ok(references.has(row.split(',')[0]),'new identity has an overlap witness');
  }
 });
+
+test('Prospect static display coachwork uses finite bounded geometry and preserves garage slot identities', async () => {
+ const {COACH,coachShell,buildCoachwork,brickUV}=await floor('prospect-render.js');
+ const {CARS,WAREHOUSE}=await floor('prospect-core.js');
+ const THREE=await import(three);
+ assert.equal(CARS.length,WAREHOUSE.carSlots.length);
+ const brick=brickUV(new THREE.BoxGeometry(64,9,.5),64,9,.5);
+ const uv=brick.attributes.uv,n=brick.attributes.normal;
+ for(let i=0;i<uv.count;i++){
+   assert.ok(uv.getX(i)<=(Math.abs(n.getX(i))>.5?.5:64)/1.92+.0001);
+   assert.ok(uv.getY(i)<=(Math.abs(n.getY(i))>.5?.5:9)/1.28+.0001);
+ }
+ brick.dispose();
+ for(const [name,p] of Object.entries(COACH)){
+   const shell=coachShell(p),a=shell.attributes.position;
+   assert.ok(a.count>80,name);assert.ok(a.array.every(Number.isFinite));
+   assert.ok(shell.attributes.normal.array.every(Number.isFinite));
+   assert.ok(shell.index.array.every(i=>i<a.count));
+   const b=shell.boundingBox;assert.ok(b.min.y>=0 && b.min.z>=p.sections[0][0]-.001);
+   assert.ok(b.max.z<=p.sections.at(-1)[0]+.001);
+   for(const [z,r] of p.axles){
+     // At wheel centre the shoulder skirt must clear the tire.
+     const nearest=[];for(let i=0;i<a.count;i++)if(Math.abs(a.getZ(i)-z)<.0001)nearest.push(a.getY(i));
+     // Profile includes both wheel positions either as a section or an arch sample.
+     assert.ok(nearest.length>=10,name);assert.ok(Math.min(...nearest)>r*1.6,name);
+   }
+   shell.dispose();
+ }
+ for(const car of CARS){
+   const g=buildCoachwork(car),b=new THREE.Box3().setFromObject(g),size=b.getSize(new THREE.Vector3());
+   assert.ok(size.x>1.6&&size.x<2.55,car.id);assert.ok(size.z>4&&size.z<7.4,car.id);
+   assert.ok(size.y>1&&size.y<2.9,car.id);assert.ok(b.min.y>=-.001,car.id);
+   assert.ok(g.children.length<=10,car.id+' should batch draw meshes');
+   const low=buildCoachwork(car,{low:true});
+   const triangles=o=>o.children.reduce((n,m)=>n+m.geometry.index.count/3,0);
+   assert.ok(triangles(low)<triangles(g)*.8,car.id+' mobile geometry must cut triangles');
+   const lb=new THREE.Box3().setFromObject(low);assert.ok(lb.getSize(new THREE.Vector3()).distanceTo(size)<.06);
+   low.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose();}});
+   g.traverse(o=>{if(o.isMesh){assert.ok(o.geometry.attributes.position.array.every(Number.isFinite));assert.ok(o.geometry.attributes.normal.array.every(Number.isFinite));o.geometry.dispose();o.material.dispose();}});
+ }
+ assert.ok(readFileSync('deploy/build-casino.mjs','utf8').includes("'prospect-render.js'"));
+});

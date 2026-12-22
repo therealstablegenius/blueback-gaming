@@ -83,14 +83,27 @@ export function buildOutside() {
   // the four cameras
   const cams = SECURITY_CAMS.map((c) => { const cam = new THREE.PerspectiveCamera(64, 16 / 9, 0.1, 400); cam.position.set(...c.pos); cam.lookAt(...c.look); return { ...c, cam }; });
 
-  let lastLight = -1, hours = kcHours();
+  // Cache both appearances for each facade with its original repeat settings.
+  // Swapping Texture objects avoids mutating a GPU texture's immutable storage.
+  const frontMaps = fronts.map(m => {
+    const day = m.map, night = nightWin.clone();
+    night.repeat.copy(day.repeat); night.needsUpdate = true;
+    return { m, day, night };
+  });
+  let lastLight = -1, hours = kcHours(), windowsLit = false;
   function setLight(h) {
     const d = daylight(h), night = 1 - d;
     sky.setRGB(0.04 + 0.52 * d, 0.06 + 0.66 * d, 0.12 + 0.74 * d); scene.fog.color.copy(sky);
     sun.intensity = 2.4 * d; hemi.intensity = 0.18 + 0.8 * d; const a = (h - 6) / 12 * Math.PI; sun.position.set(-Math.cos(a) * 90, 20 + Math.sin(Math.max(0, a)) * 80, 40);
     for (const p of packs) p.intensity = 38 * night; for (const { l, head } of lamps) { l.intensity = 60 * night; head.material.emissiveIntensity = 2.5 * night; }
     headM.emissiveIntensity = 0.1 + 3 * night; tailM.emissiveIntensity = 0.2 + 2 * night;
-    for (const m of fronts) { const r = m.map.repeat.clone(); m.map = (night > 0.5 ? nightWin : dayWin).clone(); m.map.repeat.copy(r); m.map.needsUpdate = true; m.emissive = new THREE.Color(night > 0.5 ? 0x3a2a10 : 0); m.needsUpdate = true; }
+    const lit = night > 0.5;
+    if (lit !== windowsLit) {
+      windowsLit = lit;
+      // Reuse each facade's two stable texture objects. The shader already
+      // has a map in either state, so there is no material recompile.
+      for (const {m, day, night} of frontMaps) { m.map = lit ? night : day; m.emissive.setHex(lit ? 0x3a2a10 : 0); }
+    }
   }
   setLight(hours);
 
