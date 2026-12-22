@@ -44,6 +44,7 @@ import { paseoFountain, skylineLandmark, kitOn, QUALITY_LOW, worldPBR } from './
 import { reserveStorefronts, placeStorefronts, StoreClerk } from './kc-storefronts.js';
 import { CITY, cityText } from './truth-ave-city.js';
 import { buildCitySet } from './stl-landmarks.js';
+import { openInside } from './bb-interior.js';
 import { renderLive } from './live-feeds.js';
 import { createChat, chatTyping } from './bb-chat.js';
 import { STORE } from './bb-store.js';
@@ -2204,6 +2205,13 @@ function animate() {
       state.foodUsed[f.name] = true;
       state.health = Math.min(100, state.health + f.heal); audio.chord(540); toast(`${f.name}: ${f.eat} — +${f.heal} health.`); updateHUD();
     }
+    // The shops: gas, corner store, liquor (a divorce lawyer upstairs), the GLP-1 clinic. Howard is the only employee.
+    if (stlSet?.shops && core) for (const f of stlSet.shops) { if (state.foodUsed['shop:' + f.name] || Math.hypot(core.x - f.x, core.z - f.z) > f.r) continue; state.foodUsed['shop:' + f.name] = true; toast(`${f.name} · HOWARD: ${f.howard} (E to go in)`); }
+    // Every shop and food spot can be entered on foot: E at the door. The run waits while you're inside.
+    { const e = !!keys.KeyE || touchInput.interact, edgeE = e && !state.doorPrev; state.doorPrev = e;
+      if (edgeE && stlSet && core && !driving) { const all = [...(stlSet.shops || []), ...(stlSet.food || [])], f = all.find((q) => Math.hypot(core.x - q.x, core.z - q.z) < q.r + 2);
+        if (f) { state.paused = true; document.exitPointerLock?.(); openInside({ kind: f.kind === 'wok' ? 'chinese' : f.howard ? f.kind : f.kind === 'donut' ? 'donut' : 'food', name: f.name, sub: f.sub, upstairs: f.upstairs, howard: f.howard || `${f.eat[0].toUpperCase() + f.eat.slice(1)}, coming up. I cook it, I serve it, I wash the plate.`, items: f.eat ? [[f.eat, 0]] : null },
+          { onExit: () => { state.paused = false; if (state.phase === 'running' && !touchInput.active) lockMouse(); } }); } } }
     // Street combat: Syndicate crews, pickups, health
     if (combat) {
       const cr = combat.update(dt, { px: core.x, py: pose.y, pz: core.z, yaw: driving ? driving.yaw + Math.PI : yaw, speed: tel.biometrics.speedMps + (driving ? Math.abs(driving.v) : 0), inCar: !!driving,
