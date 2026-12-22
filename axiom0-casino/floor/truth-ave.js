@@ -190,7 +190,7 @@ if (CITY.story) {
 }
 
 // Each city edition is its own game with its own privacy policy (deploy/policies.mjs); the Terms page is Truth Ave's.
-const CITY_POLICY = { stl: 'river-ledger', como: 'ash-ledger', jc: 'walls-ledger', ldn: 'werewolf-in-london' }[CITY.id];
+const CITY_POLICY = { stl: 'river-ledger', como: 'ash-ledger', jc: 'walls-ledger', ldn: 'werewolf-in-london', dxb: 'werewolf-in-dubai', cpt: 'werewolf-in-cape-town', tyo: 'werewolf-in-tokyo', anc: 'werewolf-in-anchorage' }[CITY.id];
 if (CITY_POLICY) { const line = document.getElementById('legal-line'), a = document.createElement('a'), t = document.createElement('a'); a.href = '/privacy/' + CITY_POLICY; a.textContent = 'Privacy Policy'; t.href = '/casino-floor/truth-ave-terms.html'; t.textContent = 'Terms of Service'; if (line) line.replaceChildren(CITY.game + ' ', t, ' · ', a); }
 const SAVE_KEY = 'bb-truth-ave-v1';
 function loadSave() {
@@ -826,7 +826,7 @@ function updateNightmare(dt, driving) {
     else if (e.t === 'win') {
       save.afk += e.s.reward; state.earned += e.s.reward; persist(); L.gain(e.s.id === 1 ? 100 : 25); state.health = Math.min(100, state.health + 25); audio.chord(660); flash(0.4);
       audio.speak(e.s.win); toast(`NIGHTMARE ${e.s.id}/9 SURVIVED · +${e.s.reward} AFK${e.s.item ? ' · ' + e.s.item : ''}`); logEvent('NIGHTMARE_DONE', { id: e.s.id }); updateHUD();
-      setTimeout(() => { if (running() && !run.active) audio.caption('TRUE LONDON — ' + e.s.fact, 9000); }, Math.max(6000, e.s.win.length * 75 + 500));
+      setTimeout(() => { if (running() && !run.active) audio.caption('TRUE ' + CITY.name.toUpperCase() + ' — ' + e.s.fact, 9000); }, Math.max(6000, e.s.win.length * 75 + 500));
       if (e.s.id === 1) setTimeout(() => { if (running()) toast('Your claws are out. Press F to turn into the wolf.'); }, 4600);
     } else if (e.t === 'lose') { audio.speak(e.s.lose); audio.thud(); } else if (e.t === 'leave') audio.caption('The nightmare folds shut behind you. It will keep.', 3000);
     else if (e.t === 'hurt') hurt(e.n * diff(settings).dmg, e); else if (e.t === 'warp') core.setPosition(e.x, e.z);

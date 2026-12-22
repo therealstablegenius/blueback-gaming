@@ -19,7 +19,7 @@ async function floor(name) {
 await floor('bullet-trivia-bank.js');
 const C = await floor('truth-ave-core.js');
 await floor('gnc-apn-guidance.js'); await floor('bb-music.js'); // the city profiles import the overseas mix
-await floor('bb-store.js'); const CITYMOD = await floor('truth-ave-city.js');
+await floor('bb-store.js'); await floor('werewolf-tour.js'); const CITYMOD = await floor('truth-ave-city.js');
 await floor('local-city-streets.js'); await floor('london-crossings.js');
 await floor('truth-ave-humans.js'); await floor('estate-equine.js'); await floor('truth-ave-arsenal.js'); await floor('truth-ave-musclecar.js'); await floor('truth-ave-carphysics.js'); // modules other floor modules import
 await floor('i70-route.js');
@@ -1488,12 +1488,12 @@ test('London: a guided raven catches a runner who jogs straight, and a late side
  assert.equal(rate(() => 0), 100); assert.ok(rate(() => 7.5) > 70, 'jogging straight is not safe'); assert.ok(rate((d, s) => { if (d < 3.6) s.go = 1; return s.go ? 13 * s.dir : 0; }) < 40, 'a sidestep is');
  assert.ok(readFileSync('deploy/build-casino.mjs', 'utf8').includes("'gnc-apn-guidance.js'"));
 });
-test('London: the wolf shifts, burns rage, howls and turns back; only London loads it', async () => {
+test('London: the wolf shifts, burns rage, howls and turns back; only the werewolf cities load it', async () => {
  const { LycanForm, LYCAN } = await floor('london-nightmare-core.js'), w = new LycanForm();
  assert.equal(w.toggle(), 'low'); w.gain(50); assert.equal(w.howl(), false); assert.equal(w.toggle(), 'wolf'); assert.equal(w.howl(), true); assert.equal(w.rage, 75 - LYCAN.howlCost); assert.equal(w.howl(), false, 'one howl at a time');
  let back = false; for (let i = 0; i < 1200 && !back; i++) back = w.update(1 / 60); assert.ok(back && !w.on && w.rage === 0); assert.equal(w.toggle(), 'low');
  const js = readFileSync('axiom0-casino/floor/truth-ave.js', 'utf8'); assert.match(js, /CITY\.werewolf \? await import\('\.\/london-nightmare\.js'\) : null/);
- assert.equal(Object.values(CITYMOD.CITIES).filter((c) => c.werewolf).length, 1); const b = readFileSync('deploy/build-casino.mjs', 'utf8'); for (const f of ['london-nightmare.js', 'london-nightmare-core.js']) assert.ok(b.includes(`'${f}'`), f);
+ assert.deepEqual(Object.values(CITYMOD.CITIES).filter((c) => c.werewolf).map((c) => c.id), ['ldn', 'dxb', 'cpt', 'tyo', 'anc'], 'London and the tour cities; never the Missouri games'); const b = readFileSync('deploy/build-casino.mjs', 'utf8'); for (const f of ['london-nightmare.js', 'london-nightmare-core.js']) assert.ok(b.includes(`'${f}'`), f);
 });
 test('London: the moon rises with the stages, is full at Stage 5, turns the wolf and keeps wolves out of cars', async () => {
  const { MOON, moonAt } = await floor('london-nightmare-core.js');
