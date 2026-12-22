@@ -1,5 +1,6 @@
 // COURTROOM — 3D courtroom + dialogue/objection FSM. Fiction; scripted, no LLM connected. Play credits only.
 import * as THREE from './three.module.js';
+import { sentence, OFFENCES } from './underground-store.js';
 
 const $ = (id) => document.getElementById(id);
 const scene = new THREE.Scene();
@@ -83,6 +84,17 @@ $('btn-next').addEventListener('click', () => fsm.next());
 $('btn-object').addEventListener('click', () => fsm.object());
 addEventListener('keydown', (e) => { if (e.code === 'Space' || e.code === 'Enter') { fsm.next(); e.preventDefault(); } if (e.code === 'KeyO') fsm.object(); });
 
+/* Howard is judge, jury and executioner: pass sentence and the person is sent to a real cell. */
+{
+  const box = document.createElement('div'); box.id = 'sentence-panel';
+  const mk = (tag, txt) => { const n = document.createElement(tag); if (txt) n.textContent = txt; return n; };
+  const name = mk('input'); name.placeholder = 'Defendant name'; name.value = 'Marcus Vance';
+  const off = mk('select'); for (const o of OFFENCES) { const op = mk('option', o.name); op.value = o.id; off.append(op); }
+  const days = mk('input'); days.type = 'number'; days.min = 1; days.max = 720; days.value = 30;
+  const go = mk('button', 'PASS SENTENCE'), out = mk('div'); out.id = 'sentence-out';
+  go.addEventListener('click', () => { const r = sentence(name.value, off.value, Number(days.value) || 1); out.textContent = r.ok ? `${name.value}: ${r.days} days, ${r.offence}. Sent to the ${r.facility}, cell ${r.cell}.` : r.reason; if (r.ok) { const a = mk('a', 'See the cell in the Prison'); a.href = '/prison-sim'; out.append(' ', a); } });
+  box.append(mk('b', 'SENTENCING'), name, off, mk('span', 'days'), days, go, out); document.body.append(box);
+}
 const clock = new THREE.Clock();
 function animate() {
   requestAnimationFrame(animate);

@@ -54,6 +54,7 @@ import { createKCSky } from './kc-sky.js';
 import { ProceduralVocalSynth, VOICE_PROFILES } from './truth-ave-vocal.js';
 import { SpatialVocalEmitter } from './truth-ave-spatial.js';
 import { SubtitleSyncHUD } from './truth-ave-subtitles.js';
+import { CityLife } from './city-life.js';
 import { ProximityDialogueManager, DIALOGUE_PRIORITY } from './truth-ave-proximity.js';
 import { StreetConversation } from './truth-ave-voice.js';
 // London only: the Nine Nightmares and the werewolf form (no other city downloads them)
@@ -243,6 +244,7 @@ const singularity = new THREE.PointLight(0xd8b4fe, 0, 260, 1.2); scene.add(singu
    ========================================================================== */
 const audio = new AxiomAudioSystem();
 const atlas = new KCMOStreetAtlasEngine(scene, { low: LOW, londonAssetPreview: LONDON_ASSET_PREVIEW });
+const cityLife = new CityLife(scene, atlas, { seed: 11 + (CITY.id || 'kc').length * 7, apartments: 600 });
 // Truth Ave v2 kit: Kansas City City Hall on the western skyline, at its real bearing (414 E 12th St), held on the
 // horizon past 1.3 km. Scenery only — no collider, never blocks the run if it fails to load.
 let kcSkyline = null, stlSet = null, londonEnvironment = null;
@@ -1873,12 +1875,18 @@ function locationReadout(pose) {
   const point = (atlas.kcMap || atlas.localStreetCount) ? (vehicles?.driving || core) : pose;
   const loc = atlas.getPlayerLocationTelemetry(point.x, point.z);
   atlas.updateStreetSigns(point.x, point.z);
+  // Name the place when you are standing in one of the district's lots (the streets there are shared with the shops).
+  let nearPoi = null, nearD = 38;
+  for (const q of atlas.pois || []) { const d = Math.hypot(q.x - point.x, q.z - point.z); if (d < nearD) { nearD = d; nearPoi = q; } }
+  const street = nearPoi && loc.street === 'OFF STREET' ? 'AT ' + nearPoi.name.toUpperCase() : loc.street;
   state.street = loc.street;
-  $('hud-street').textContent = loc.street;
-  $('hud-gps').textContent = `${loc.lat}°N, ${Math.abs(loc.lon).toFixed(6)}°W`;
+  $('hud-street').textContent = street;
+  const latN = Number(loc.lat), lonN = Number(loc.lon);
+  $('hud-gps').textContent = `${Math.abs(latN).toFixed(6)}°${latN >= 0 ? 'N' : 'S'}, ${Math.abs(lonN).toFixed(6)}°${lonN >= 0 ? 'E' : 'W'}`;
   if (atlas.kcMap || atlas.localStreetCount) {
-    $('kc-cross').hidden = !loc.cross;
-    $('kc-cross').textContent = loc.cross ? 'NEAREST CROSS ST · ' + loc.cross : '';
+    const crossTxt = loc.cross ? 'NEAREST CROSS ST · ' + loc.cross : nearPoi ? 'NEAR · ' + nearPoi.name.toUpperCase() + ' · ' + Math.round(nearD) + ' m' : '';
+    $('kc-cross').hidden = !crossTxt;
+    $('kc-cross').textContent = crossTxt;
   }
 }
 const mapCtx = $('minimap').getContext('2d');
@@ -1995,6 +2003,7 @@ function animate() {
   if (state.phase === 'replay' && clipPlayer) { clipPlayer.step(dt); return; }
   podMeshes.forEach((m, i) => { m.rotation.y += dt * (i === 8 ? 3.5 : 1.5); });
   if (transit && !(state.phase === 'running' && state.paused)) transit.update(dt);
+  if (state.phase === 'running' && core && !state.paused) { const pp = (vehicles && vehicles.driving) || core; const dn = new Date(); cityLife.update(dt, pp.x, pp.z, dn.getHours(), dn.getDay() === 0 || dn.getDay() === 6); const lf = $('life-line'); if (lf) lf.textContent = cityLife.near ? cityLife.near.text : cityLife.line(); }
   // PROSPECT: a street job from the warehouse on Prospect Ave (Kansas City only)
   if (CITY.id === 'kc' && state.phase === 'running' && core && state.mode !== 'howard') {
     if (prospectJob === null) prospectJob = new ProspectMission({ scene, atlas, save, persist, toast, caption: (text, ms) => audio.caption(text, ms), police: () => police });
@@ -2209,6 +2218,12 @@ function animate() {
     if (atlas.burningSpear && $('prompt').hidden && Math.hypot(core.x - atlas.burningSpear.x, core.z - atlas.burningSpear.z) < 4.5) {
       $('prompt').hidden = false; $('prompt').textContent = 'PRESS [E] — ENTER THE CAVE — THE UNDERGROUND BELOW THE BURNING SPEAR';
       if (ePressed) location.href = '/underground?city=' + encodeURIComponent(new URLSearchParams(location.search).get('city') || 'kc');
+    }
+
+    // The Blueback Casino door (every city): walk in and play every Blueback game.
+    if (atlas.casinoDoor && $('prompt').hidden && Math.hypot(core.x - atlas.casinoDoor.x, core.z - atlas.casinoDoor.z) < 4.5) {
+      $('prompt').hidden = false; $('prompt').textContent = 'PRESS [E] — ENTER THE BLUEBACK CASINO · ALL GAMES';
+      if (ePressed) location.href = '/casino-floor/index.html';
     }
 
     // Active-task beacon

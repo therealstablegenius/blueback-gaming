@@ -13,3 +13,7 @@ canvas{display:block}
 #talk-name{color:#ffb15c;font-weight:700;letter-spacing:1px;text-transform:uppercase;font-size:13px}#talk-text{margin:8px 0;min-height:44px;font-size:15px;line-height:1.45}
 #talk-row{display:flex;gap:6px}#talk-in{flex:1;background:#1c1109;color:#f4ece1;border:1px solid #6b3a14;padding:7px;border-radius:4px}#talk-row button{background:#6b3a14;color:#fff;border:0;padding:7px 12px;border-radius:4px;cursor:pointer}
 #help{position:absolute;bottom:12px;left:0;right:0;text-align:center;color:#a8957d;font-size:12px;z-index:4;pointer-events:none}
+
+.cells{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin:6px 0 10px}
+.cell{background:#1c1109;border:1px solid #3a2616;color:#7a6650;font-size:10px;text-align:center;padding:5px 0;border-radius:3px;cursor:pointer}
+.cell.held{background:#7a2a1a;color:#fff;border-color:#ff7a4a}

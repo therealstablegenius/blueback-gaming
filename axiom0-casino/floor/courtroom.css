@@ -15,3 +15,9 @@ body{margin:0;overflow:hidden;font-family:'Segoe UI',sans-serif;background:#1a1a
 #btn-object:disabled{background:#4a3325;color:#777;cursor:not-allowed}
 #objection-banner{position:absolute;top:35%;left:50%;transform:translate(-50%,-50%) scale(.8);font-size:64px;font-weight:900;color:#ff3b30;text-shadow:0 4px 20px rgba(0,0,0,.9);letter-spacing:4px;pointer-events:none;opacity:0;transition:all .2s ease-out;z-index:20}
 #objection-banner.show{opacity:1;transform:translate(-50%,-50%) scale(1.05)}
+
+#sentence-panel{position:absolute;top:60px;right:15px;z-index:10;width:250px;background:rgba(20,16,14,.92);border:1px solid #8c6239;color:#f4ece1;padding:10px 12px;border-radius:6px;font-size:12px;display:flex;flex-direction:column;gap:6px}
+#sentence-panel input,#sentence-panel select{background:#2c1e16;color:#f4ece1;border:1px solid #8c6239;padding:5px;border-radius:4px}
+#sentence-panel button{background:#8c3a2a;color:#fff;border:0;padding:7px;border-radius:4px;font-weight:700;cursor:pointer}
+#sentence-out{color:#ffd9a0;line-height:1.4}
+#sentence-out a{color:#ff9a3c}

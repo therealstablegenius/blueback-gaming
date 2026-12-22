@@ -1,13 +1,14 @@
 // THE UNDERGROUND HUB — the Burning Spear (motorcycle club & daiquiri bar) and the doors below it.
 // Fiction; scripted agents, no LLM connected. Play credits only. Pure rules live in underground-core.js.
 import * as THREE from './three.module.js';
+import { loadWorld, cells } from './underground-store.js';
 import { World, PLACES, LEVELS, COUNCIL, NIGHTLIFE, MANOR, APEX, roster } from './underground-core.js';
 
 const $ = (id) => document.getElementById(id);
 const CITIES = { kc: 'Kansas City', stl: 'St. Louis', como: 'Columbia', jc: 'Jefferson City', ldn: 'London' };
 const cityKey = new URLSearchParams(location.search).get('city') || 'kc';
 $('city').textContent = (CITIES[cityKey] || 'Kansas City') + ' · beneath the marquee district';
-const world = new World(7); world.place();
+const world = loadWorld();
 
 /* ---------------- 3D bar */
 const scene = new THREE.Scene(); scene.background = new THREE.Color(0x0a0604); scene.fog = new THREE.FogExp2(0x0a0604, 0.045);
@@ -99,6 +100,10 @@ function panel(name) {
   p.append(el('h3', '', name.toUpperCase()));
   if (name === 'Doors') { for (const d of DOORS) { const a = el('a', 'go', d.name); a.href = d.url; p.append(a); } const up = el('a', 'go', 'BACK UP TO THE STREET'); up.href = upDoor.userData.door.url; p.append(up); }
   if (name === 'Council') { p.append(el('div', 'dim', 'The Mayor and the 12-seat Council. Fictional members.')); for (const c of COUNCIL) { const r = el('div', 'row'); r.append(el('b', '', c.name), el('span', 'dim', ' · District ' + c.district + ' · ' + c.focus.join(', ') + ' · ' + c.temper)); p.append(r); } }
+  if (name === 'Roster') {
+    const C = cells(); const grid = (label, arr) => { p.append(el('div', 'dim', label + ' · ' + arr.filter(Boolean).length + ' of ' + arr.length + ' cells held')); const g = el('div', 'cells'); arr.forEach((o, i) => { const c = el('div', o ? 'cell held' : 'cell', String(i + 1)); c.title = o ? `${o.name} · ${o.offence.name} · ${o.daysLeft} days left` : 'Empty'; c.addEventListener('click', () => { const info = $('cellinfo'); if (info) info.textContent = o ? `${label} cell ${i + 1}: ${o.name}, ${o.offence.name}, ${o.sentenced ?? '?'} day sentence, ${o.daysLeft} left` : `${label} cell ${i + 1}: empty`; }); g.append(c); }); p.append(g); };
+    grid('JAIL', C.jail); grid('PRISON', C.prison); p.append(el('div', 'row dim', 'Tap a cell for who and why.')); const ci = el('div', 'row'); ci.id = 'cellinfo'; p.append(ci);
+  }
   if (name === 'Roster') { const R = roster(world); p.append(el('div', 'dim', `Held: ${R.jail} in the jail, ${R.prison} in the prison. Who, why and how long.`)); for (const r of R.rows) { const row = el('div', 'row'); row.append(el('b', '', r.name), el('span', 'dim', ` · ${r.facility} cell ${r.cell} · ${r.why} · ${r.sentenceDays == null ? 'no sentence yet' : r.sentenceDays + ' days'} · ${r.daysLeft} left`)); p.append(row); } const a = el('a', 'go', 'Take a case to the Courtroom'); a.href = '/courtroom'; p.append(a); }
   if (name === 'Nightlife') for (const n of NIGHTLIFE) { const r = el('div', 'row'); r.append(el('b', '', n.id === 'bar' ? 'Burning Spear' : n.name), el('div', 'dim', n.id === 'bar' ? 'A motorcycle club and daiquiri bar with a long walnut counter, neon over the shelves and a jazz piano nobody admits to hiring.' : n.what)); p.append(r); }
   if (name === 'Depth') for (const l of LEVELS) { const r = el('div', 'row'); r.append(el('b', '', `L${l.n} · ${l.name.replace('CIGAR BAR', 'MOTORCYCLE CLUB & DAIQUIRI BAR')}`), el('span', 'dim', ` · ${l.ft} ft · ${l.role}`)); p.append(r); }

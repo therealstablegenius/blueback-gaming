@@ -1100,10 +1100,12 @@ export class KCMOStreetAtlasEngine {
         const [south,west,north,east]=CITY.osmBbox.split(',').map(Number);
         const a=this.latLonToMeters(north,west), b=this.latLonToMeters(south,east);
         const within=(x0,x1,z0,z1)=>x0>=a.x&&x1<=b.x&&z0>=a.z&&z1<=b.z;
+        const base = this.kcMap ? this.latLonToMeters(39.0912832, -94.5619851) : v;
         const clearRow=(dx,dz,strict)=>footprints.every(([x,z,w])=>{
-          const x0=v.x+dx+x-w/2,x1=x0+w,z0=v.z+dz+z-7,z1=z0+14;
+          const x0=base.x+dx+x-w/2,x1=x0+w,z0=base.z+dz+z-7,z1=z0+14;
           return within(x0,x1,z0,z1)&&!this._onRoad(x0,x1,z0,z1)&&(!strict||this._clear(x0,x1,z0,z1));
         });
+        // Kansas City: anchor the row to the American Jazz Museum so the Spear sits on 18th & Vine itself.
         // Keep the existing scene arrangement wherever its actual footprints
         // already avoid source roads. Otherwise choose the closest clear lot.
         let offset={dx:0,dz:0};
@@ -1114,7 +1116,7 @@ export class KCMOStreetAtlasEngine {
           choices.sort((a,b)=>a.dx*a.dx+a.dz*a.dz-b.dx*b.dx-b.dz*b.dz||a.dx-b.dx||a.dz-b.dz);
           offset=choices.find(({dx,dz})=>clearRow(dx,dz,true))||offset;
         }
-        const site={x:v.x+offset.dx,z:v.z+offset.dz};
+        const site={x:base.x+offset.dx,z:base.z+offset.dz};
         const neon = (hex) => new THREE.MeshBasicMaterial({ color: hex });
         const shop = (dx, dz, w, label, css, hex, tint) => {
           const m = new THREE.MeshStandardMaterial({ color: tint, roughness: 0.8 });
@@ -1129,6 +1131,9 @@ export class KCMOStreetAtlasEngine {
         const flame = new THREE.Mesh(new THREE.BoxGeometry(22, 1.4, 0.3), neon(0xff5a00)); flame.position.set(site.x - 20, 10, site.z - 14.7); this.worldGroup.add(flame);
         const spear = labelSprite('THE BURNING SPEAR · MOTORCYCLE CLUB & DAIQUIRI BAR', '#ffb347', 34, 1.8); spear.position.set(site.x - 20, 13.4, site.z - 14.4); this.worldGroup.add(spear);
         const glow = new THREE.PointLight(0xff7a2a, 7, 30); glow.position.set(site.x - 20, 4, site.z - 12); this.worldGroup.add(glow);
+        { const cd = new THREE.Mesh(new THREE.BoxGeometry(4.2, 4.4, 0.4), new THREE.MeshBasicMaterial({ color: 0xff3fc8 })); cd.position.set(site.x - 44, 2.2, site.z + 22 - 7.4); this.worldGroup.add(cd);
+          const cl = labelSprite('ENTER · PLAY ALL BLUEBACK GAMES', '#ffffff', 16, 1); cl.position.set(site.x - 44, 5.4, site.z + 22 - 7.6); this.worldGroup.add(cl);
+          this.casinoDoor = { x: site.x - 44, z: site.z + 22 - 9.5 }; }
         // Howard's businesses on both sides of the street
         shop(-44, -22, 20, 'MY GIFTED HANDS CATERING', '#ffe08a', 0xffd24a, 0x5b3a22);
         shop(4, -22, 20, 'BUILT BY RICE', '#9dff8a', 0x44ff66, 0x2f4a34);
@@ -1163,6 +1168,7 @@ export class KCMOStreetAtlasEngine {
           { x: site.x + 4, z: site.z + 14, name: 'Mandingo Foundry', color: '#ff8a1f' },
           { x: site.x - 32, z: site.z, name: 'Neon pylon', color: '#c4b5fd' },
         ];
+        if (this.kcMap) { const m = this.latLonToMeters(39.0912832, -94.5619851); this.pois.push({ x: m.x, z: m.z, name: 'American Jazz Museum', color: '#ffd9a0' }); }
       }
       const radio = new THREE.Mesh(new THREE.BoxGeometry(0.7, 1.4, 0.5), new THREE.MeshStandardMaterial({ color: 0x2a1a10, emissive: 0xff7ad9, emissiveIntensity: 0.35, roughness: 0.5 }));
       radio.position.set(v.x + 1.6, 0.7, v.z); this.worldGroup.add(radio);

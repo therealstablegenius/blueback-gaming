@@ -1,5 +1,6 @@
 // Prison block simulation: cell doors, guard AI on a lock/unlock schedule, prisoner AI, and a stealth player. Reconstructed from a pasted prototype (template literals repaired, three.js import pointed at the shared module). Fiction; the Underground's jail and prison use the same layout language.
 import * as THREE from './three.module.js';
+import { cells as storeCells } from './underground-store.js';
 
     // ==========================================
     // 1. SCENE, RENDERER & LIGHTING
@@ -176,6 +177,17 @@ import * as THREE from './three.module.js';
       });
     });
 
+    // Name the prisoners from the shared justice store (what the courtroom sentenced) and list them on the board.
+    {
+      const held = storeCells().prison.filter(Boolean).slice(0, prisoners.length), board = document.createElement('div'); board.id = 'inmate-board';
+      const ttl = document.createElement('b'); ttl.textContent = 'PRISON ROSTER'; board.append(ttl);
+      held.forEach((o, i) => {
+        const row = document.createElement('div'); row.textContent = `Cell ${i + 1} (prison cell ${o.cell}): ${o.name} · ${o.offence.name} · ${o.daysLeft} days left`; board.append(row);
+        const c = document.createElement('canvas'); c.width = 256; c.height = 48; const g = c.getContext('2d'); g.fillStyle = 'rgba(0,0,0,.65)'; g.fillRect(0, 0, 256, 48); g.fillStyle = '#ffd9a0'; g.font = 'bold 22px sans-serif'; g.textAlign = 'center'; g.fillText(o.name, 128, 32);
+        const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true })); sp.scale.set(2.4, 0.45, 1); sp.position.y = 2.2; prisoners[i].mesh.add(sp);
+      });
+      document.body.append(board);
+    }
     function pickNextPrisonerTarget(p) {
       if (p.homeCell.locked) {
         // Stay inside home cell and pace near bunk or bars
