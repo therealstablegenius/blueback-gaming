@@ -37,6 +37,25 @@ test('geometry: finite, unit normals, faces wound outward, porches and roofs on 
   for (const l of Object.values(layers)) { assert.equal(l.pos.length, l.nor.length); assert.equal(l.pos.length, l.col.length); for (let i = 0; i < l.pos.length; i += 9) { const [a, b, d] = [0, 3, 6].map((o) => l.pos.slice(i + o, i + o + 3)), n = l.nor.slice(i, i + 3), u = b.map((v, q) => v - a[q]), v = d.map((w, q) => w - a[q]), x = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]; assert.ok(l.pos.slice(i, i + 9).every(Number.isFinite)); assert.ok(Math.abs(Math.hypot(...n) - 1) < 1e-6); assert.ok(x[0] * n[0] + x[1] * n[1] + x[2] * n[2] >= -1e-6); } }
   assert.ok(colliders.length >= tile.buildings.length);
 });
+test('map-only foliage and lamp detail preserves every original building, road and collision', () => {
+  const opt = {height: () => 45, triangulate: p => p.slice(2).map((_, i) => [0, i + 1, i + 2]), step: 14, lift: .22};
+  const before = G.buildGeometry(tile, opt);
+  for (const mapFoliage of [1,2]) {
+    const after = G.buildGeometry(tile, {...opt,mapFoliage});
+    assert.deepEqual(after.colliders,before.colliders);
+    for (const k of Object.keys(before.layers)) if (k !== 'leaf' && k !== 'pole') assert.deepEqual(after.layers[k],before.layers[k],k);
+    assert.ok(after.layers.leaf.pos.length>=before.layers.leaf.pos.length);
+    assert.notDeepEqual(after.layers.leaf.nor,before.layers.leaf.nor);
+    if(mapFoliage===1)assert.equal(after.layers.leaf.pos.length,before.layers.leaf.pos.length);
+    assert.ok(after.layers.pole.pos.length>before.layers.pole.pos.length);
+    for (const k of ['leaf','pole']) {
+      const l=after.layers[k];
+      assert.equal(l.pos.length,l.nor.length);
+      for(let i=0;i<l.nor.length;i+=3) assert.ok(Math.abs(Math.hypot(l.nor[i],l.nor[i+1],l.nor[i+2])-1)<1e-6);
+    }
+  }
+  assert.deepEqual(G.buildGeometry(tile,opt),before);
+});
 test('buildings at an angle leave the street beside them open', () => {
   const sq = [[0, 20], [20, 0], [40, 20], [20, 40]].map(([x, z]) => ({x, z})), boxes = G.solidBoxes(sq, 8), inside = (x, z) => boxes.some((b) => x > b.minX && x < b.maxX && z > b.minZ && z < b.maxZ);
   assert.ok(inside(20, 20.4) && inside(34, 20.4)); assert.ok(!inside(3, 3) && !inside(37, 37), 'corners of the bounding box stay clear');

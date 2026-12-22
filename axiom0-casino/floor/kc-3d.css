@@ -68,3 +68,58 @@ footer a { color: #f5b942; } #keys { color: #eef2f8; margin-right: 8px; }
 @media (max-width: 720px) { #souls { left: 8px; right: 8px; width: auto; top: auto; bottom: 166px; max-height: 52dvh; } }
 #souls .tabs { display: flex; gap: 6px; margin-bottom: 8px; } #souls .tabs button { flex: 1; min-height: 36px; } #souls .tabs button[aria-pressed="true"], #souls .main[aria-pressed="true"] { background: #f5b942; color: #111; }
 #souls .people small { color: #b8c2d1; font-size: 11px; } #souls .who p { margin: 7px 0; line-height: 1.45; }
+
+/* Keep travel modes visible; secondary actions and destinations scroll independently.
+   Use the physical safe areas, leaving the canvas clear for dragging and pinch zoom. */
+:root { --bottom-safe: env(safe-area-inset-bottom, 0px); --hud-base: calc(154px + var(--bottom-safe)); }
+#tools { left: max(12px, env(safe-area-inset-left)); right: max(12px, env(safe-area-inset-right)); bottom: calc(92px + var(--bottom-safe)); display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; gap: 7px; z-index: 1; }
+.kc-modes, .kc-actions, .kc-view { display: flex; gap: 5px; min-width: 0; }
+.kc-modes { border-right: 1px solid #414c5b; padding-right: 7px; }
+.kc-actions { overflow-x: auto; padding: 0 3px 3px; scrollbar-width: thin; scrollbar-color: #8292aa #151b27; overscroll-behavior-x: contain; }
+#tools button { flex: none; white-space: nowrap; min-height: 44px; }
+#tools button:focus-visible { outline-offset: -3px; }
+#places { bottom: calc(40px + var(--bottom-safe)); }
+footer { bottom: calc(7px + var(--bottom-safe)); max-height: 31px; overflow: auto; scrollbar-width: thin; white-space: nowrap; text-overflow: clip; }
+#pad { bottom: var(--hud-base); grid-template-columns: repeat(3, 52px); z-index: 1; }
+#pad button { padding: 4px; }
+#card { bottom: var(--hud-base); z-index: 2; max-height: 55vh; overflow: auto; }
+#radar[hidden] { display: none; }
+@media (max-width: 720px) {
+  :root { --hud-base: calc(204px + var(--bottom-safe)); }
+  #tools { grid-template-columns: minmax(0,1fr) auto; padding: 5px; gap: 3px; bottom: calc(82px + var(--bottom-safe)); }
+  .kc-modes { grid-column: 1 / -1; border: 0; padding: 0; display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); }
+  #tools .kc-modes button { min-width: 0; padding: 7px 3px; }
+  #tools .kc-actions button, #tools .kc-view button { flex: none; font-size: 13px; padding: 6px 10px; }
+  #pad { grid-template-columns: repeat(3, 44px); gap: 4px; left: max(10px,env(safe-area-inset-left)); }
+  #pad button { height: 44px; min-height: 44px; font-size: 12px; }
+  #pad .air { font-size: 10px; }
+  #where { bottom: var(--hud-base); width: min(140px, 43vw); right: max(10px,env(safe-area-inset-right)); font-size: 11.5px; overflow-wrap: anywhere; }
+  #where #street, #flight { font-size: 13px; }
+  #gps { font-size: 10.5px; }
+  #dash,#souls { bottom: var(--hud-base); }
+  #places { bottom: calc(34px + var(--bottom-safe)); padding: 4px 10px; }
+  #places button { white-space: nowrap; min-height: 36px; padding: 6px 10px; font-size: 13px; }
+  footer { white-space: nowrap; max-height: 29px; }
+  header { max-height: 46dvh; overflow-y: auto; }
+}
+@media (max-height: 480px) and (min-width: 480px) {
+  :root { --hud-base: calc(125px + var(--bottom-safe)); }
+  header { top: calc(6px + env(safe-area-inset-top)); width: min(310px,54vw); right: auto; max-height: 32dvh; padding: 6px; }
+  header h1 { margin-bottom: 4px; } header #say { margin-top: 4px; }
+  #tools { grid-template-columns: auto minmax(0,1fr) auto; bottom: calc(70px + var(--bottom-safe)); }
+  #tools .kc-modes { grid-column: auto; display: flex; }
+  #tools .kc-modes button, #tools .kc-view button { padding: 5px 6px; font-size: 12px; }
+  #tools button { min-height: 38px; }
+  #places { bottom: calc(30px + var(--bottom-safe)); }
+  #where { top: calc(8px + env(safe-area-inset-top)); bottom: auto; width: 133px; }
+  #radar { display: none; }
+  #pad { bottom: var(--hud-base); grid-template-columns: repeat(4,40px); gap: 3px; }
+  #pad button { height: 40px; min-height: 40px; }
+  #pad button:first-child, #pad button:nth-child(2) { grid-column: auto; }
+  #card { max-width: min(300px,60vw); bottom: var(--hud-base); }
+  #dash,#souls { bottom: var(--hud-base); max-height: 46dvh; }
+}
+
+#tools .kc-view #time { max-width: 110px; overflow: hidden; text-overflow: ellipsis; }
+
+#view:focus-visible { outline-offset: -3px; }

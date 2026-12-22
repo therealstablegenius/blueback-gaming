@@ -20,12 +20,23 @@ import { ROUTINES } from './kc-home.js';
 import { soul, whereNow } from './kc-souls.js';
 import { buildCraft, DuctedCraft } from './aero-vehicles.js';
 import { GRID, tileSW, area, nearestOnStreets } from './kc-grid.js';
+import { mapMaterials, mapSurfaceUV, createSurfaceLOD } from './kc-map-materials.js';
 import { LiveCity, StreetFurniture, kcMaterials, DISTRICTS, findPlace, tileAt, onGrid, KC_CREDIT } from './kc-live.js';
 
 const $ = (id) => document.getElementById(id), params = new URLSearchParams(location.search);
-const LOW = params.get('quality') === 'low' || matchMedia('(pointer: coarse)').matches, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const touch = matchMedia('(pointer: coarse)').matches, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const geo = makeGeodesic(), BASE = 225; // metres above sea level at y = 0, about the Missouri River
-if (!document.createElement('canvas').getContext('webgl2')) { $('say').textContent = 'This browser can\u2019t show 3D right now. Turn on hardware acceleration in its settings, or try another browser.'; throw Error('no WebGL2 here'); }
+// Use the existing disposable capability probe before choosing the renderer's AA and tile budget.
+function qualityProbe() {
+  const gl = document.createElement('canvas').getContext('webgl2');
+  if (!gl) { $('say').textContent = 'This browser can\u2019t show 3D right now. Turn on hardware acceleration in its settings, or try another browser.'; throw Error('no WebGL2 here'); }
+  try {
+    const ext=gl.getExtension('WEBGL_debug_renderer_info');
+    const name=gl.getParameter(ext?ext.UNMASKED_RENDERER_WEBGL:gl.RENDERER)||'';
+    return /swiftshader|llvmpipe|softpipe|software rasterizer|microsoft basic render/i.test(name);
+  } finally { gl.getExtension('WEBGL_lose_context')?.loseContext(); }
+}
+const software=qualityProbe(), LOW=params.get('quality')==='low'||touch||(params.get('quality')!=='high'&&software);
 const renderer = new THREE.WebGLRenderer({ canvas: $('view'), antialias: !LOW, logarithmicDepthBuffer: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, LOW ? 1.25 : 1.75)); renderer.toneMapping = THREE.ACESFilmicToneMapping;
 const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(55, 1, 0.3, 9000); camera.rotation.order = 'YXZ';
@@ -34,9 +45,25 @@ const hemi = new THREE.HemisphereLight(0xffffff, 0x4c4a42, 1), sun = new THREE.D
 const night = { value: 0 };
 if (!LOW) { renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); const c = sun.shadow.camera; c.left = c.bottom = -420; c.right = c.top = 420; c.near = 10; c.far = 2200; sun.shadow.normalBias = 0.5; sun.shadow.bias = -0.0004; }
 const TIMES = [['Day', 0xa9c4dc, 0xffffff, 2.6, 1.5, [500, 800, 350], 0], ['Golden hour', 0xe0b48c, 0xffc98f, 2.7, 1.1, [-750, 260, 260], 0.35], ['Dusk', 0x4b4a68, 0xe08a6a, 0.9, 0.8, [-800, 120, 200], 0.9], ['Night', 0x0a1020, 0x8fa8d8, 0.4, 0.42, [-300, 700, -300], 1]];
+// Procedural horizon-to-zenith atmosphere (not a captured HDRI or GI solution).
+const zenith = [0x477bb1, 0x7589ad, 0x253654, 0x050b20], skies = [];
+function skyTexture(i, horizon) {
+  if (skies[i]) return skies[i];
+  const w = 256, h = 128, data = new Uint8Array(w*h*4), a = new THREE.Color(horizon), b = new THREE.Color(zenith[i]), c = new THREE.Color();
+  for (let y = 0; y < h; y++) {
+    const u = (y + 0.5) / h, v = Math.sin((u - .5) * Math.PI);
+    c.copy(a).lerp(b, Math.pow(Math.max(0,v),.55));
+    if (v < 0) c.multiplyScalar(1 + v*.28);
+    for (let x = 0; x < w; x++) data.set([Math.round(c.r*255),Math.round(c.g*255),Math.round(c.b*255),255],(y*w+x)*4);
+  }
+  const t = new THREE.DataTexture(data,w,h); t.mapping = THREE.EquirectangularReflectionMapping;
+  t.colorSpace = THREE.NoColorSpace; t.magFilter = t.minFilter = THREE.LinearFilter; t.needsUpdate = true;
+  return skies[i] = t;
+}
 let time = 0;
-function setTime(i) { time = i % TIMES.length; const [name, sky, light, power, fill, at, n] = TIMES[time]; $('time').textContent = name; scene.background.set(sky); scene.fog.color.set(sky); sun.color.set(light); sun.intensity = power; hemi.intensity = fill; sun.userData.at = at; night.value = n; }
+function setTime(i) { time = i % TIMES.length; const [name, sky, light, power, fill, at, n] = TIMES[time]; $('time').textContent = name; $('time').setAttribute('aria-label', 'Time of day: ' + name + '. Change time'); if (LOW) scene.background.set(sky); else scene.background = skyTexture(time, sky); scene.fog.color.set(sky); sun.color.set(light); sun.intensity = power; hemi.color.set([0xe4efff, 0xd8dff0, 0x99adc8, 0x7e96bf][time]); hemi.intensity = fill; sun.userData.at = at; night.value = n; }
 setTime(0);
+$('radar').hidden = LOW;
 
 /* ---------------- hills and aerial photos ---------------- */
 const merc = (lat, lon, z) => { const n = 2 ** z, r = lat * Math.PI / 180; return { x: (lon + 180) / 360 * n, y: (1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * n }; };
@@ -68,15 +95,30 @@ async function prepare(tile) {
 async function drape(ground, sw) {
   const z = 16, S = LOW ? 512 : 1024, a = merc(sw.lat + GRID.dLat, sw.lon, z), b = merc(sw.lat, sw.lon + GRID.dLon, z), c = document.createElement('canvas'); c.width = c.height = S; const g = c.getContext('2d'), jobs = []; let any = 0;
   for (let x = Math.floor(a.x); x <= Math.floor(b.x); x++) for (let y = Math.floor(a.y); y <= Math.floor(b.y); y++) jobs.push(picture(IMAGERY_URL.replace('{z}', z).replace('{y}', y).replace('{x}', x)).then((img) => { if (!img) return; any++; const kx = S / (b.x - a.x), ky = S / (b.y - a.y); g.drawImage(img, (x - a.x) * kx, (y - a.y) * ky, kx + 0.7, ky + 0.7); }));
-  await Promise.all(jobs); if (any < jobs.length) return; // a photo with holes is worse than plain ground
+  await Promise.all(jobs); if (ground.userData.disposed || any < jobs.length) return; // a photo with holes is worse than plain ground
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; ground.userData.photo = t; shade(ground);
 }
 function shade(ground) { const m = ground.material, on = photos && ground.userData.photo; m.map = on ? ground.userData.photo : null; m.color.set(on ? 0xffffff : 0x5f6b4e); m.needsUpdate = true; }
 
 /* ---------------- city ---------------- */
-const materials = kcMaterials(night, { line: new THREE.MeshStandardMaterial({ color: 0xd9a441, roughness: 0.8 }) }); for (const k of ['road', 'walk', 'line', 'white']) { materials[k].polygonOffset = true; materials[k].polygonOffsetFactor = materials[k].polygonOffsetUnits = k === 'road' ? -2 : k === 'walk' ? -1 : -4; }
-const city = new LiveCity(scene, geo, { materials, ring: LOW ? 2 : 3, prepare, shadows: !LOW, detail: true, step: 14, lift: 0.22 });
+const materials = mapMaterials(kcMaterials(night, { line: new THREE.MeshStandardMaterial({ color: 0xd9a441, roughness: 0.8 }) }), { low: LOW, anisotropy: renderer.capabilities.getMaxAnisotropy() }); for (const k of ['road', 'walk', 'line', 'white']) { materials[k].polygonOffset = true; materials[k].polygonOffsetFactor = materials[k].polygonOffsetUnits = k === 'road' ? -2 : k === 'walk' ? -1 : -4; }
+const city = new LiveCity(scene, geo, { materials, ring: LOW ? 2 : 3, prepare, shadows: !LOW, detail: true, step: 14, lift: 0.22, surfaceUV: (l, k, o) => materials[k].map ? mapSurfaceUV(l, k, o) : null, mapFoliage: LOW ? 1 : 2 });
 const ground = (x, z) => { const t = city.tileOf(x, z), e = city.live.get(t.c + ',' + t.r); return e?.tile.height ? e.tile.height(x, z) : null; };
+const setSurfaceLOD = createSurfaceLOD(materials);
+function updateSurfaceLOD() {
+  // Tiles are about 435 × 445 m here; conservative half-span keeps detail
+  // on the near side of neighbouring tiles. Hysteresis avoids edge thrashing.
+  const above = Math.max(0, camera.position.y - (ground(camera.position.x, camera.position.z) ?? cam.y));
+  const range = LOW ? 100 : 180;
+  for (const {tile,group} of city.live.values()) {
+    if (!group) continue;
+    const dx = Math.max(0, Math.abs(camera.position.x-tile.origin.x)-230);
+    const dz = Math.max(0, Math.abs(camera.position.z-tile.origin.z)-230);
+    const near = Math.hypot(dx,dz,above) < range + (group.userData.surfaceDetail ? 35 : 0);
+    setSurfaceLOD(group, near);
+  }
+}
+
 const furniture = new StreetFurniture(scene, city, { corners: LOW ? 4 : 8, numbers: LOW ? 10 : 26, height: (x, z) => ground(x, z) ?? 0 });
 
 const people = new StreetPeople(scene, city, { max: LOW ? 70 : 260, reach: LOW ? 100 : 170, height: (x, z) => ground(x, z) ?? cam.y, step: 0.21 });
@@ -107,9 +149,9 @@ function streetNames() {
 }
 
 /* ---------------- getting around ---------------- */
-const V3 = new THREE.Vector3(), keys = new Set(), say = (t) => { $('say').textContent = t; };
+const V3 = new THREE.Vector3(), keys = new Set(), touchKeys = new Map(), pressed = k => { if (keys.has(k)) return true; for (const code of touchKeys.values()) if (code === k) return true; return false; }, say = (t) => { $('say').textContent = t; };
 function setMode(m) {
-  if (m === cam.mode) return; const from = cam.mode; cam.mode = m;
+  if (m === cam.mode) return; const from = cam.mode; cam.mode = m; touchKeys.clear();
   for (const b of document.querySelectorAll('[data-mode]')) b.setAttribute('aria-pressed', b.dataset.mode === m);
   if (m === 'orbit') { drive.leave(); cam.x = cam.px; cam.z = cam.pz; cam.dist = 260; cam.pitch = 0.75; }
   else {
@@ -119,7 +161,11 @@ function setMode(m) {
     if (m === 'walk') { const n = nearestOnStreets(city.near(cam.px, cam.pz, 250).flatMap((t) => t.streets.filter((s) => s.cls === 3)), cam.px, cam.pz); if (n) { cam.px = n.x; cam.pz = n.z; if (from === 'orbit') cam.yaw = Math.atan2(-n.dx, -n.dz); } cam.pitch = 0; cam.vy = 0; cam.py = (ground(cam.px, cam.pz) ?? cam.y) + 1.75; }
     else if (m === 'fly') { cam.pitch = -0.3; board(cam.px, cam.pz, cam.yaw + Math.PI, from === 'walk' ? 30 : 110); }
   }
-  ship.visible = m === 'fly'; $('flight').hidden = m !== 'fly'; for (const b of document.querySelectorAll('#pad .air')) b.hidden = m !== 'fly';
+  ship.visible = m === 'fly'; $('flight').hidden = m !== 'fly'; for (const b of document.querySelectorAll('#pad [data-for]')) b.hidden = !b.dataset.for.split(' ').includes(m);
+  const action = document.querySelector('#pad [data-k=Space]');
+  action.textContent = m === 'drive' ? 'BRAKE' : m === 'walk' ? 'JUMP' : 'UP';
+  action.setAttribute('aria-label', m === 'drive' ? 'Hand brake' : m === 'walk' ? 'Jump' : 'Up');
+  const speed = document.querySelector('#pad [data-k=ShiftLeft]'); speed.textContent = m === 'walk' ? 'RUN' : 'JET'; speed.setAttribute('aria-label', m === 'walk' ? 'Run' : 'Jets');
   $('pad').hidden = !(LOW && m !== 'orbit');
   $('keys').textContent = m === 'drive' ? 'W/S gas and brake · A/D steer · Space hand brake · tap the car name for another car' : m === 'orbit' ? 'Drag to move · scroll to zoom · right-drag to turn · click a building' : m === 'fly' ? 'W/S thrust · A/D turn · Q/E slide · Space up · C down and land · Shift jets (300 mph) · drag to look around' : 'WASD to walk · drag to look · Shift to run · Space to jump';
 }
@@ -128,7 +174,7 @@ async function go(lat, lon, label) {
   say('Loading ' + label + '…'); $('card').hidden = true; const p = geo.toMeters(lat, lon);
   cam.x = cam.px = p.x; cam.z = cam.pz = p.z; if (cam.mode === 'orbit') cam.dist = Math.min(cam.dist, 420); city.at = null;
   const tile = await city.store.load(t.c, t.r); if (!tile) return say(label + ' did not load. Check your connection and try again.');
-  history.replaceState(null, '', '?at=' + lat.toFixed(5) + ',' + lon.toFixed(5));
+  const next = new URL(location.href); next.searchParams.set('at', lat.toFixed(5) + ',' + lon.toFixed(5)); history.replaceState(null, '', next.pathname + next.search + next.hash);
   const wait = () => { const y = ground(p.x, p.z); if (y === null) return cam.x === p.x || cam.px === p.x ? setTimeout(wait, 120) : 0; cam.y = y; if (cam.mode === 'walk') cam.py = y + 1.75; else if (cam.mode === 'fly') board(p.x, p.z, craft.yaw, 90); say(label + (flatGround ? ' · hills unavailable right now' : '') + (tile.missing.length ? ' · no ' + tile.missing.join(' or ') + ' right now' : '')); }; wait();
 }
 for (const [i, d] of DISTRICTS.entries()) { const b = document.createElement('button'); b.textContent = d.name; b.addEventListener('click', () => go(d.lat, d.lon, d.name)); b.dataset.i = i; $('places').append(b); }
@@ -137,7 +183,9 @@ $('find').addEventListener('submit', async (e) => {
   try { const hits = await findPlace(q); if (!hits.length) return say('No match. Try a street number and name, or a corner like 39th & Main.'); if (hits.length === 1) { await go(hits[0].lat, hits[0].lon, hits[0].label); return; }
     $('found').replaceChildren(...hits.map((h) => { const b = document.createElement('button'); b.textContent = h.label; b.addEventListener('click', () => { $('found').hidden = true; go(h.lat, h.lon, h.label); }); return b; })); $('found').hidden = false; say('Pick one:'); } catch (err) { say(err.message); }
 });
-for (const b of document.querySelectorAll('[data-mode]')) b.addEventListener('click', () => setMode(b.dataset.mode));
+for (const b of document.querySelectorAll('[data-mode]')) b.addEventListener('click', (e) => { setMode(b.dataset.mode); if(e.detail) $('view').focus({preventScroll:true}); });
+// Keyboard traversal must reveal the focused action inside the horizontal strip.
+document.querySelector('.kc-actions').addEventListener('focusin', (e) => { if (e.target.tagName === 'BUTTON') e.target.scrollIntoView({ block: 'nearest', inline: 'nearest' }); });
 $('time').addEventListener('click', () => setTime(time + 1));
 $('dash-btn').addEventListener('click', () => dash.toggle());
 $('garage').addEventListener('click', () => { drive.choose(drive.pick + 1); $('garage').textContent = GARAGE[drive.pick].name; if (cam.mode !== 'drive') setMode('drive'); });
@@ -159,9 +207,14 @@ $('in-btn').addEventListener('click', () => (cam.mode === 'orbit' ? say('Walk or
 $('photo').addEventListener('click', () => { photos = !photos; $('photo').setAttribute('aria-pressed', photos); scene.traverse((o) => { if (o.userData.ground) shade(o); }); });
 $('card-x').addEventListener('click', () => { $('card').hidden = true; });
 $('credit').textContent = KC_CREDIT + ' · Hills and photos: USGS. Roofs, porches, colors and street widths are ours.';
-addEventListener('keydown', (e) => { if (Inside.active || Dock.active || /^(INPUT|TEXTAREA)$/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return; if (e.code === 'KeyE' && cam.mode !== 'orbit') { enterNear(); return; } keys.add(e.code); if (e.code === 'KeyF') setMode(cam.mode === 'fly' ? 'orbit' : 'fly'); if (e.code === 'KeyT') setTime(time + 1); const n = /^Digit([1-9])$/.exec(e.code); if (n) { const d = DISTRICTS[n[1] - 1]; go(d.lat, d.lon, d.name); } if (e.code === 'Space' && e.target.tagName !== 'BUTTON') e.preventDefault(); });
-addEventListener('keyup', (e) => keys.delete(e.code)); addEventListener('blur', () => keys.clear());
-for (const b of document.querySelectorAll('[data-k]')) { b.addEventListener('pointerdown', (e) => { e.preventDefault(); keys.add(b.dataset.k); }); for (const n of ['pointerup', 'pointercancel', 'pointerleave']) b.addEventListener(n, () => keys.delete(b.dataset.k)); }
+addEventListener('keydown', (e) => { if (Inside.active || Dock.active || /^(INPUT|TEXTAREA)$/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return; if (e.target.closest?.('.kc-actions') && /^(ArrowLeft|ArrowRight)$/.test(e.code)) return; if (e.code === 'Space' && e.target.tagName === 'BUTTON') return; if (e.code === 'KeyE' && cam.mode !== 'orbit') { enterNear(); return; } keys.add(e.code); if (e.code === 'KeyF') setMode(cam.mode === 'fly' ? 'orbit' : 'fly'); if (e.code === 'KeyT') setTime(time + 1); const n = /^Digit([1-9])$/.exec(e.code); if (n) { const d = DISTRICTS[n[1] - 1]; go(d.lat, d.lon, d.name); } if (e.code === 'Space' && e.target.tagName !== 'BUTTON') e.preventDefault(); });
+addEventListener('keyup', (e) => keys.delete(e.code));
+const clearInput = () => { keys.clear(); touchKeys.clear(); };
+addEventListener('blur', clearInput); document.addEventListener('visibilitychange', () => { if (document.hidden) clearInput(); });
+for (const b of document.querySelectorAll('[data-k]')) {
+  b.addEventListener('pointerdown', (e) => { if (e.button !== 0) return; e.preventDefault(); b.setPointerCapture(e.pointerId); touchKeys.set(e.pointerId, b.dataset.k); });
+  for (const n of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(n, (e) => touchKeys.delete(e.pointerId));
+}
 const V = $('view'), fingers = new Map(); let moved = 0;
 V.addEventListener('contextmenu', (e) => e.preventDefault());
 V.addEventListener('pointerdown', (e) => { V.setPointerCapture(e.pointerId); fingers.set(e.pointerId, { x: e.clientX, y: e.clientY, b: e.button }); if (fingers.size === 1) moved = 0; document.activeElement?.blur?.(); });
@@ -232,9 +285,9 @@ function drawRadar(x, z, yaw) {
 }
 let last = performance.now(), hud = 0;
 function frame(now) {
-  if (Inside.active || Dock.active) { last = now; keys.clear(); requestAnimationFrame(frame); return; } // inside a building: the city waits
+  if (Inside.active || Dock.active) { last = now; clearInput(); requestAnimationFrame(frame); return; } // inside a building: the city waits
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
-  const f = (keys.has('KeyW') || keys.has('ArrowUp') ? 1 : 0) - (keys.has('KeyS') || keys.has('ArrowDown') ? 1 : 0), s = (keys.has('KeyD') || keys.has('ArrowRight') ? 1 : 0) - (keys.has('KeyA') || keys.has('ArrowLeft') ? 1 : 0), fast = keys.has('ShiftLeft') || keys.has('ShiftRight'), sn = Math.sin(cam.yaw), cs = Math.cos(cam.yaw);
+  const f = (pressed('KeyW') || pressed('ArrowUp') ? 1 : 0) - (pressed('KeyS') || pressed('ArrowDown') ? 1 : 0), s = (pressed('KeyD') || pressed('ArrowRight') ? 1 : 0) - (pressed('KeyA') || pressed('ArrowLeft') ? 1 : 0), fast = pressed('ShiftLeft') || pressed('ShiftRight'), sn = Math.sin(cam.yaw), cs = Math.cos(cam.yaw);
   if (cam.mode === 'orbit') {
     const v = cam.dist * dt * (fast ? 1.6 : 0.8); cam.x += (-sn * f + cs * s) * v; cam.z += (-cs * f - sn * s) * v;
     const g = ground(cam.x, cam.z); if (g !== null) cam.y += (g - cam.y) * (still ? 1 : Math.min(1, dt * 5));
@@ -243,14 +296,14 @@ function frame(now) {
     camera.lookAt(cam.x, cam.y + 4, cam.z);
   } else {
     if (cam.mode === 'drive') {
-      const d = drive.update(dt, { ahead: f, turn: -s, brake: keys.has('Space') }); cam.px = d.x; cam.pz = d.z;
+      const d = drive.update(dt, { ahead: f, turn: -s, brake: pressed('Space') }); cam.px = d.x; cam.pz = d.z;
       const t = tileAt(...Object.values(geo.toLatLon(d.x, d.z)).slice(0, 2)); if (!onGrid(t.c, t.r)) { d.v = 0; say('That is the edge of the Kansas City map.'); }
       const yaw = d.yaw + Math.PI + look.yaw, g = ground(d.x, d.z) ?? cam.py, want = V3.set(d.x + Math.sin(yaw) * 9, g + 3.6, d.z + Math.cos(yaw) * 9), low = ground(want.x, want.z); if (low !== null) want.y = Math.max(want.y, low + 1.5);
       camera.position.lerp(want, Math.min(1, dt * 6)); camera.lookAt(d.x, g + 1.4, d.z); cam.x = d.x; cam.z = d.z; cam.yaw = yaw; cam.py = g + 1.75;
     }
     else if (cam.mode === 'fly') {
-      const g = ground(craft.x, craft.z), up = (keys.has('Space') ? 1 : 0) - (keys.has('KeyC') ? 1 : 0); if (g !== null) floorY = g;
-      craft.step(dt, { ahead: f, turn: -s, side: (keys.has('KeyE') ? 1 : 0) - (keys.has('KeyQ') ? 1 : 0), up: up > 0 && craft.y > floorY + 900 ? 0 : up, jets: fast }, landing, wall);
+      const g = ground(craft.x, craft.z), up = (pressed('Space') ? 1 : 0) - (pressed('KeyC') ? 1 : 0); if (g !== null) floorY = g;
+      craft.step(dt, { ahead: f, turn: -s, side: (pressed('KeyE') ? 1 : 0) - (pressed('KeyQ') ? 1 : 0), up: up > 0 && craft.y > floorY + 900 ? 0 : up, jets: fast }, landing, wall);
       const t = tileAt(...Object.values(geo.toLatLon(craft.x, craft.z)).slice(0, 2)); if (!onGrid(t.c, t.r)) { craft.x = cam.px; craft.z = cam.pz; craft.vx *= -0.3; craft.vz *= -0.3; say('That is the edge of the Kansas City map.'); }
       ship.userData.aero.update(dt, craft); if (!fingers.size && now - (look.t || 0) > 1200) { look.yaw *= 1 - Math.min(1, dt * 2); look.pitch *= 1 - Math.min(1, dt * 2); }
       cam.px = craft.x; cam.pz = craft.z; cam.yaw = craft.yaw + Math.PI + look.yaw;
@@ -260,11 +313,11 @@ function frame(now) {
     else {
       const L = Math.hypot(f, s) || 1, v = (fast ? 9 : 3.6) * dt / L; let x = cam.px + (-sn * f + cs * s) * v, z = cam.pz + (-cs * f - sn * s) * v; const R = 0.45;
       for (const t of city.near(x, z, 30)) for (const c of t.colliders || []) { const qx = Math.max(c.minX, Math.min(x, c.maxX)), qz = Math.max(c.minZ, Math.min(z, c.maxZ)), ex = x - qx, ez = z - qz, d = Math.hypot(ex, ez); if (d < R) { if (d > 1e-4) { x += ex / d * (R - d); z += ez / d * (R - d); } else { x = cam.px; z = cam.pz; } } }
-      cam.px = x; cam.pz = z; const g = (ground(x, z) ?? cam.py - 1.75) + 1.75; if (keys.has('Space') && cam.py <= g + 0.02) cam.vy = 4.6; cam.vy -= 14 * dt; cam.py += cam.vy * dt; if (cam.py <= g || (cam.vy <= 0 && cam.py - g < 0.35)) { cam.py = g; cam.vy = 0; }
+      cam.px = x; cam.pz = z; const g = (ground(x, z) ?? cam.py - 1.75) + 1.75; if (pressed('Space') && cam.py <= g + 0.02) cam.vy = 4.6; cam.vy -= 14 * dt; cam.py += cam.vy * dt; if (cam.py <= g || (cam.vy <= 0 && cam.py - g < 0.35)) { cam.py = g; cam.vy = 0; }
     }
     if (cam.mode === 'walk') { camera.position.set(cam.px, cam.py, cam.pz); camera.rotation.set(cam.pitch, cam.yaw, 0); cam.x = cam.px; cam.z = cam.pz; }
   }
-  const x = cam.x, z = cam.z; city.update(x, z);
+  const x = cam.x, z = cam.z; city.update(x, z); updateSurfaceLOD();
   const me = cam.mode === 'walk' || cam.mode === 'drive' ? { x: cam.px, z: cam.pz, low: true } : cam.mode === 'fly' ? { x: craft.x, z: craft.z, low: craft.y - floorY < 18 } : { x: cam.x, z: cam.z, low: false };
   dash.update(dt, me); souls.update(dt, me); shops.update(dt, me); traffic.group.visible = cam.mode !== 'orbit' || cam.dist < 600; if (traffic.group.visible) traffic.update(dt, me);
   people.mesh.visible = cam.mode !== 'orbit' || cam.dist < 320; if (people.mesh.visible) people.update(dt, x, z);

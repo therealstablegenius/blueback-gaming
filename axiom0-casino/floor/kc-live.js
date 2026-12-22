@@ -36,10 +36,10 @@ export function kcMaterials(night, own = {}) {
     siding: windowed(std(0xffffff, 0.8, { vertexColors: true }), night, { lap: true }), roof: std(0xffffff, 0.92, { vertexColors: true }), trim: std(0xffffff, 0.9, { vertexColors: true }), flat: std(0xffffff, 0.95, { vertexColors: true }),
     brick: windowed(std(0x7a4636), night), leaf: std(0xffffff, 0.9, { vertexColors: true }), pole: std(0x3d434b, 0.45, { metalness: 0.6 }), lamp: glow(new THREE.MeshStandardMaterial({ color: 0xfff1d6, roughness: 0.4 }), night), stone: windowed(std(0x9a948a), night, { w: 3.4, h: 3.6 }), glass: windowed(std(0x4a5d70, 0.35, { metalness: 0.35 }), night, { w: 2.2, h: 3.7 }), ...own };
 }
-function mesh(layer, mat) {
+function mesh(layer, mat, uv) {
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(layer.pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(layer.nor, 3));
   if (mat.vertexColors) g.setAttribute('color', new THREE.Float32BufferAttribute(layer.col, 3));
-  g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(layer.pos.length / 3 * 2), 2)); g.computeBoundingSphere();
+  g.setAttribute('uv', new THREE.BufferAttribute(uv || new Float32Array(layer.pos.length / 3 * 2), 2)); g.computeBoundingSphere();
   return new THREE.Mesh(g, mat);
 }
 
@@ -48,8 +48,8 @@ export class LiveCity {
    * geo: makeGeodesic(...). skip(c, r): squares whose geometry already exists (their addresses still load).
    * onTile(tile)/offTile(tile): the game adds and removes roads and collisions. prepare(tile): async work first (hills).
    */
-  constructor(parent, geo, { materials, ring = 2, skip = () => false, onTile, offTile, prepare, shadows = false, detail = true, step, lift, omit, store } = {}) {
-    Object.assign(this, { geo, materials, ring, skip, onTile, offTile, prepare, shadows, detail, step, lift, omit });
+  constructor(parent, geo, { materials, ring = 2, skip = () => false, onTile, offTile, prepare, shadows = false, detail = true, step, lift, omit, store, surfaceUV, mapFoliage } = {}) {
+    Object.assign(this, { geo, materials, ring, skip, onTile, offTile, prepare, shadows, detail, step, lift, omit, surfaceUV, mapFoliage });
     this.group = new THREE.Group(); this.group.name = 'KC_LIVE_DISTRICTS'; parent.add(this.group);
     this.store = store || new TileStore((lat, lon) => geo.toMeters(lat, lon), { keep: (2 * ring + 1) ** 2 * 3 });
     this.live = new Map(); this.want = new Map(); this.ready = []; this.at = null; this.count = { buildings: 0, addresses: 0, streets: 0 };
@@ -69,17 +69,17 @@ export class LiveCity {
   build(tile, key = tile.c + ',' + tile.r) {
     const e = { tile, group: null };
     if (!this.skip(tile.c, tile.r)) {
-      const built = buildGeometry(tile, { height: tile.height, triangulate, detail: this.detail, step: this.step, lift: this.lift, omit: this.omit });
+      const built = buildGeometry(tile, { height: tile.height, triangulate, detail: this.detail, step: this.step, lift: this.lift, omit: this.omit, mapFoliage: this.mapFoliage });
       tile.colliders = built.colliders; tile.corners = streetCorners(tile.streets);
       e.group = new THREE.Group(); e.group.position.set(tile.origin.x, 0, tile.origin.z);
-      for (const [k, l] of Object.entries(built.layers)) { const m = mesh(l, this.materials[k]); const flat = k === 'road' || k === 'walk' || k === 'line' || k === 'white'; m.receiveShadow = this.shadows; m.castShadow = this.shadows && !flat; if (tile.height && flat) m.renderOrder = 1; e.group.add(m); }
+      for (const [k, l] of Object.entries(built.layers)) { const m = mesh(l, this.materials[k], this.surfaceUV?.(l, k, tile.origin)); const flat = k === 'road' || k === 'walk' || k === 'line' || k === 'white'; m.receiveShadow = this.shadows; m.castShadow = this.shadows && !flat; if (tile.height && flat) m.renderOrder = 1; e.group.add(m); }
       if (tile.ground) e.group.add(tile.ground);
       this.group.add(e.group); this.onTile?.(tile);
     }
     this.live.set(key, e); this.tally();
     if (tile.missing.length) { this.store.tiles.delete(key); this.store.rest.set(key, Date.now() + 60000); } // half a square: ask again when we come back
   }
-  drop(key, e) { this.live.delete(key); if (e.group) { this.group.remove(e.group); e.group.traverse((o) => { if (o.isMesh) { o.geometry.dispose(); if (o.userData.own) { o.material.map?.dispose(); o.material.dispose(); } } }); e.tile.ground = null; e.tile.prepared = false; this.offTile?.(e.tile); } this.tally(); }
+  drop(key, e) { this.live.delete(key); if (e.group) { this.group.remove(e.group); e.group.traverse((o) => { if (o.isMesh) { o.geometry.dispose(); if (o.userData.own) { o.userData.disposed = true; const photo = o.userData.photo; photo?.dispose(); if (o.material.map !== photo) o.material.map?.dispose(); o.userData.photo = null; o.material.dispose(); } } }); e.tile.ground = null; e.tile.prepared = false; this.offTile?.(e.tile); } this.tally(); }
   tally() { const c = this.count = { buildings: 0, addresses: 0, streets: 0 }, names = new Set(); for (const { tile } of this.live.values()) { c.buildings += tile.buildings.length; c.addresses += tile.addresses.length; for (const s of tile.streets) if (s.cls <= 3) names.add(s.name); } c.streets = names.size; }
   near(x, z, reach) { const out = [], a = this.tileOf(x - reach, z + reach), b = this.tileOf(x + reach, z - reach); for (let c = a.c; c <= b.c; c++) for (let r = a.r; r <= b.r; r++) { const e = this.live.get(c + ',' + r); if (e) out.push(e.tile); } return out; }
   addresses(x, z, r = 45) { return this.near(x, z, r).flatMap((t) => t.index.near(x, z, r)).sort((a, b) => a.d - b.d); }
