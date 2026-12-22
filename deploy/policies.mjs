@@ -3,7 +3,7 @@
 // Truth Ave's own page is hand-written: axiom0-casino/floor/truth-ave-privacy.html
 import {mkdirSync,writeFileSync,cpSync} from 'node:fs';
 import {join} from 'node:path';
-export const EFFECTIVE='December 21, 2026',EMAIL='therealhowardrice@gmail.com';
+export const EFFECTIVE='December 22, 2026',EMAIL='therealhowardrice@gmail.com';
 const CITY='grid chat voice member youtube weather osm links';
 const g=(slug,name,play,facts,where)=>({slug,name,play,facts:facts.split(' ').filter(Boolean),where});
 const table=(slug,name)=>g(slug,name,'/room?game='+slug,'account',"in Blueback Gaming's game rooms");
@@ -30,7 +30,7 @@ export const GAMES=[
  g('ozark-deep','Ozark Deep','/dive','member'),
  g('sunken-town','The Sunken Town','/casino-floor/sunken-town.html',''),
  g('kansas-city-3d','Kansas City in 3D','/kc-3d','find usgs'),
- g('howard-mall','The Howard Mall','/mall',''),
+ g('howard-mall','The Howard Mall','/mall','camera'),
  g('causeway','The Chroma Toxic Causeway','/causeway',''),
  g('drag-howard','Drag Howard Against the World','/drag','link','duel'),
  g('gulf-fleet','Gulf Fleet','/fleet',''),
@@ -123,9 +123,12 @@ export function policyHtml(x){
 <h2>The short version</h2>
 ${li([(has('account')?"You can play as a guest. We don't ask":"You can play without an account. We don't ask")+' for your real name, email, phone number or location.',"We don't show ads, use analytics trackers or sell your data.",...(social?['Playing online lets other players see the name you choose and what you do in the game.']:[]),'There are no real-money purchases or payouts. Credits in this game are for play only and have no cash value.'])}
 <h2>What stays on your device</h2>
-<p>${has('account')?'Your browser or app keeps a sign-in cookie so you stay seated at your tables, along with your sound settings.':has('cabinet')?'Your browser or app keeps a session cookie and your display and sound settings.':has('local')?'Spins and credits are worked out on your device and are not sent to us. The game may save small settings there.':x.facts.length?'Your progress, play credits and settings are saved on your device.':'The game runs on your device. It does not send your play to us.'}</p>
+<p>${has('account')?'Your browser or app keeps a sign-in cookie so you stay seated at your tables, along with your sound settings.':has('cabinet')?'Your browser or app keeps a session cookie and your display and sound settings.':has('local')?'Spins and credits are worked out on your device and are not sent to us. The game may save small settings there.':has('camera')?'The game runs on your device. It does not send your play to us.':x.facts.length?'Your progress, play credits and settings are saved on your device.':'The game runs on your device. It does not send your play to us.'}</p>
 ${receives.length?`<h2>What our server receives</h2>\n${li(receives)}${social?"\n<p>Please don't use your real name or share personal details in names or messages. Other players can see them.</p>":''}\n`:''}${has('voice')?`<h2>Voice chat and your microphone</h2>
 <p>Voice chat is off until you turn it on and allow microphone access. Your voice is sent only while you hold the talk button. It goes directly to nearby players and is not recorded or stored by us. Because voice connects players directly, other players in voice chat may be able to see your IP address. You can leave voice off and still play.</p>
+`:''}${has('camera')?`<h2>Your camera</h2>
+<p>The camera is off until you turn it on in the game and allow it in your browser. You can play without it. While it is on, your device works out where your head, shoulders and hands are, so that a character can react when you wave, lean, duck, look away or leave. Each picture is dropped as soon as it is measured. No picture, video or body measurement is saved or sent to us or anyone else. There is no sound, and the game cannot tell who you are. The camera stops when you press stop, leave the tab or close the page.</p>
+<p>If you tick the box that lets the character remember you, the game keeps a small note on your device: when you last came, how many times, and whether you waved or hid. Unticking the box erases it.</p>
 `:''}${has('alerts')?`<h2>Notifications</h2>
 <p>If you allow alerts, the game can show reminders about your estates. They are made on your device from your saved game. You can turn them off in your device settings.</p>
 `:''}<h2>Other companies involved</h2>

@@ -37,11 +37,15 @@ const SF_WORKER = "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; con
 const ESTATES = FLOOR.replace("img-src 'self' data: blob:", "img-src 'self' data: blob: https://basemap.nationalmap.gov https://s3.amazonaws.com");
 // Kansas City 3D may also talk to npc_vision.py on the player's own computer (Howard approved 2026-12-22). Nothing else.
 const KC3D = ESTATES.replace("connect-src 'self' https: blob:", "connect-src 'self' https: blob: ws://localhost:8765 ws://127.0.0.1:8765");
+// The Howard Mall can use the player's camera, so the page and its camera worker may talk to this site and nowhere else.
+const MALL = "default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors 'none'";
 export function sitePagePolicy(path: string): string | undefined {
+  if(path==='/casino-floor/howard-mall.html')return MALL;
+  if(path==='/casino-floor/bb-sight-worker.js')return SF_WORKER;
   if(path==='/casino-floor/kc-3d.html')return KC3D;
   if(path==='/casino-floor/npc-reactions.html')return FLOOR;
   if(path==='/casino-floor/estates.html'||path==='/casino-floor/paramotor.html')return ESTATES;
-  if(path==='/casino-floor/manual.html'||path==='/casino-floor/causeway.html'||path==='/casino-floor/howard-mall.html'||path==='/casino-floor/drag.html'||path==='/casino-floor/fleet.html')return FLOOR;
+  if(path==='/casino-floor/manual.html'||path==='/casino-floor/causeway.html'||path==='/casino-floor/drag.html'||path==='/casino-floor/fleet.html')return FLOOR;
   if(path==='/casino-floor/ozark-dive.html')return FLOOR;
   if(path==='/casino-floor/sunken-town.html')return FLOOR;
   if(path==='/casino-floor/diesel.html')return FLOOR;
