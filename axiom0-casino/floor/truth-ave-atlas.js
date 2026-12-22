@@ -1025,8 +1025,15 @@ export class KCMOStreetAtlasEngine {
         });
         this.worldGroup.add(pylon);
         const doorMat = new THREE.MeshStandardMaterial({ color: 0x0b0b0b, emissive: 0xff5a00, emissiveIntensity: 0.8 });
-        const tunnel = new THREE.Mesh(new THREE.BoxGeometry(3.2, 3.6, 0.4), doorMat); tunnel.position.set(site.x - 8.5, 1.8, site.z - 14.7); this.worldGroup.add(tunnel);
-        const tl = labelSprite('TUNNEL · UNDERGROUND', '#ff7a2a', 12, 0.9); tl.position.set(site.x - 8.5, 4.6, site.z - 14.6); this.worldGroup.add(tl);
+        // The cave mouth: a rock arch around a glowing black opening, in every city.
+        const rock = new THREE.MeshStandardMaterial({ color: 0x3b332d, roughness: 1 });
+        const cx = site.x - 8.5, cz = site.z - 14.9;
+        [[-2.6, 2.4, 1.6], [2.6, 2.4, 1.6], [-1.6, 4.6, 1.4], [1.6, 4.6, 1.4], [0, 5.2, 1.5], [-3.4, 0.9, 1.4], [3.4, 0.9, 1.4]].forEach(([dx, y, r], i) => {
+          const m = new THREE.Mesh(new THREE.DodecahedronGeometry(r, 0), rock); m.position.set(cx + dx, y, cz); m.rotation.set(i, i * 1.7, i * 0.6); this.worldGroup.add(m);
+        });
+        const hole = new THREE.Mesh(new THREE.BoxGeometry(3.4, 3.8, 0.5), doorMat); hole.position.set(cx, 1.9, cz + 0.4); this.worldGroup.add(hole);
+        const cglow = new THREE.PointLight(0xff5a00, 6, 18); cglow.position.set(cx, 2, cz + 3); this.worldGroup.add(cglow);
+        const tl = labelSprite('THE CAVE · UNDERGROUND', '#ff7a2a', 14, 1); tl.position.set(cx, 7.4, cz + 1.2); this.worldGroup.add(tl);
         this.burningSpear = { x: site.x - 8.5, z: site.z - 12.5 };
         this.pois = [
           { x: site.x - 8.5, z: site.z - 12.5, name: 'BURNING SPEAR', color: '#ff7a2a', big: true },

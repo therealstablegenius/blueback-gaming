@@ -2205,8 +2205,8 @@ function animate() {
 
     // The Burning Spear tunnel door (same spot in every city's entertainment district)
     if (atlas.burningSpear && $('prompt').hidden && Math.hypot(core.x - atlas.burningSpear.x, core.z - atlas.burningSpear.z) < 4.5) {
-      $('prompt').hidden = false; $('prompt').textContent = 'PRESS [E] — ENTER THE BURNING SPEAR TUNNEL (UNDERGROUND)';
-      if (ePressed) location.href = '/cave-kit';
+      $('prompt').hidden = false; $('prompt').textContent = 'PRESS [E] — ENTER THE CAVE — THE UNDERGROUND BELOW THE BURNING SPEAR';
+      if (ePressed) location.href = '/underground?city=' + encodeURIComponent(new URLSearchParams(location.search).get('city') || 'kc');
     }
 
     // Active-task beacon

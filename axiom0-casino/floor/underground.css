@@ -1,0 +1,15 @@
+body{margin:0;overflow:hidden;font-family:'Segoe UI',sans-serif;background:#0a0604;color:#f4ece1}
+canvas{display:block}
+#top{position:absolute;top:12px;left:12px;right:12px;display:flex;gap:14px;align-items:baseline;z-index:5;pointer-events:none}
+#place{color:#ff9a3c;letter-spacing:2px;font-size:15px}#city,#clock{color:#c9b8a0;font-size:13px}#clock{margin-left:auto;background:rgba(20,12,8,.85);border:1px solid #8c5a2b;padding:3px 10px;border-radius:5px}
+#tabs{position:absolute;top:44px;left:12px;display:flex;gap:6px;flex-wrap:wrap;z-index:5;max-width:92vw}
+.tab{background:rgba(30,18,10,.9);color:#e8d6bf;border:1px solid #8c5a2b;padding:6px 11px;border-radius:5px;cursor:pointer;font-size:12px}
+.tab:hover,.tab.on{background:#6b3a14}
+#panel{position:absolute;top:84px;left:12px;width:min(520px,92vw);max-height:62vh;overflow:auto;background:rgba(14,9,6,.94);border:1px solid #8c5a2b;border-radius:8px;padding:12px 14px;z-index:6;font-size:13px;line-height:1.45}
+#panel h3{margin:0 0 8px;color:#ff9a3c;font-size:14px;letter-spacing:1px}
+#panel .row{border-bottom:1px solid #2c1c10;padding:4px 0}#panel .row b{color:#ffd9a0}#panel .dim{color:#a8957d}
+#panel a.go{display:inline-block;margin:3px 6px 3px 0;padding:6px 12px;background:#6b3a14;color:#fff;border-radius:5px;text-decoration:none}
+#talk{position:absolute;left:50%;bottom:50px;transform:translateX(-50%);width:min(640px,92vw);background:rgba(14,9,6,.95);border:2px solid #8c5a2b;border-radius:8px;padding:12px 16px;z-index:7}
+#talk-name{color:#ffb15c;font-weight:700;letter-spacing:1px;text-transform:uppercase;font-size:13px}#talk-text{margin:8px 0;min-height:44px;font-size:15px;line-height:1.45}
+#talk-row{display:flex;gap:6px}#talk-in{flex:1;background:#1c1109;color:#f4ece1;border:1px solid #6b3a14;padding:7px;border-radius:4px}#talk-row button{background:#6b3a14;color:#fff;border:0;padding:7px 12px;border-radius:4px;cursor:pointer}
+#help{position:absolute;bottom:12px;left:0;right:0;text-align:center;color:#a8957d;font-size:12px;z-index:4;pointer-events:none}
