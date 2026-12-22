@@ -1,0 +1,274 @@
+{
+ "shots": {
+  "desktop-day": {
+   "kitFiles": 8,
+   "bytes": 2643758,
+   "info": {
+    "chunks": 35,
+    "railNear": 38,
+    "railFar": 326,
+    "signGlow": 0.28
+   }
+  },
+  "mobile-day": {
+   "kitFiles": 0,
+   "bytes": 0,
+   "info": null
+  },
+  "desktop-night": {
+   "kitFiles": 9,
+   "bytes": 2674068,
+   "info": {
+    "chunks": 35,
+    "railNear": 38,
+    "railFar": 326,
+    "signGlow": 0
+   }
+  },
+  "mobile-night": {
+   "kitFiles": 0,
+   "bytes": 0,
+   "info": null
+  }
+ },
+ "input": {
+  "desktop-day-car": {
+   "start": {
+    "s": 110,
+    "v": 0,
+    "r": 13.05,
+    "phase": "drive"
+   },
+   "gas": {
+    "s": 118.17475049299858,
+    "v": 11.414742361609504,
+    "r": 13.05,
+    "phase": "drive"
+   },
+   "steer": {
+    "s": 121.99178105013512,
+    "v": 13.641569560232963,
+    "r": 12.519159327085108,
+    "phase": "drive"
+   },
+   "brake": {
+    "s": 123.2038074062042,
+    "v": 11.613733920527636,
+    "r": 12.350613912986036,
+    "phase": "drive"
+   },
+   "tier": "high"
+  },
+  "desktop-night-bike": {
+   "start": {
+    "s": 110,
+    "v": 0,
+    "r": 13.05,
+    "phase": "drive"
+   },
+   "gas": {
+    "s": 118.25802436766182,
+    "v": 13.095748742687254,
+    "r": 13.05,
+    "phase": "drive"
+   },
+   "steer": {
+    "s": 121.89790458344845,
+    "v": 15.51819925092308,
+    "r": 12.466918739239429,
+    "phase": "drive"
+   },
+   "brake": {
+    "s": 123.96541278306985,
+    "v": 12.917580653360048,
+    "r": 12.172720868191144,
+    "phase": "drive"
+   },
+   "tier": "high"
+  },
+  "mobile-day-car": {
+   "start": {
+    "s": 110,
+    "v": 0,
+    "r": 13.05,
+    "phase": "drive"
+   },
+   "gas": {
+    "s": 118.17187156221529,
+    "v": 11.413765908161938,
+    "r": 13.05,
+    "phase": "drive"
+   },
+   "steer": {
+    "s": 123.4004069306351,
+    "v": 14.355923521073162,
+    "r": 12.495872961871527,
+    "phase": "drive"
+   },
+   "brake": {
+    "s": 127.74134993347604,
+    "v": 12.987758345257683,
+    "r": 11.881573578249798,
+    "phase": "drive"
+   },
+   "tier": "low"
+  },
+  "mobile-night-bike": {
+   "start": {
+    "s": 110,
+    "v": 0,
+    "r": 13.05,
+    "phase": "drive"
+   },
+   "gas": {
+    "s": 118.24635318232363,
+    "v": 13.093506351700293,
+    "r": 13.05,
+    "phase": "drive"
+   },
+   "steer": {
+    "s": 123.78360256580804,
+    "v": 16.603560493082615,
+    "r": 12.374925869460489,
+    "phase": "drive"
+   },
+   "brake": {
+    "s": 129.6184384845013,
+    "v": 14.853149482651146,
+    "r": 11.454291565094367,
+    "phase": "drive"
+   },
+   "tier": "low"
+  }
+ },
+ "fallback": {
+  "i70-kit-road.glb": "i70-kit-road.glb: fetch for \"http://127.0.0.1:40837/casino-floor/i70-kit-road.glb\" responded with 404: Not Found",
+  "i70-kit-guardrail.glb": "i70-kit-guardrail.glb: fetch for \"http://127.0.0.1:40837/casino-floor/i70-kit-guardrail.glb\" responded with 404: Not Found",
+  "i70-kit-guardrail-lod1.glb": "i70-kit-guardrail-lod1.glb: fetch for \"http://127.0.0.1:40837/casino-floor/i70-kit-guardrail-lod1.glb\" responded with 404: Not Found",
+  "i70-kit-sign-kc.glb": "i70-kit-sign-kc.glb: fetch for \"http://127.0.0.1:40837/casino-floor/i70-kit-sign-kc.glb\" responded with 404: Not Found",
+  "i70-kit-grass-base.webp": "i70-kit-grass-base.webp: failed to load",
+  "i70-kit-grass-normal.webp": "i70-kit-grass-normal.webp: failed to load",
+  "i70-kit-night-env.webp": "i70-kit-night-env.webp: failed to load",
+  "i70-kit-loaders.js": "Failed to fetch dynamically imported module: http://127.0.0.1:40837/casino-floor/i70-kit-loaders.js",
+  "i70-kit.js": "Failed to fetch dynamically imported module: http://127.0.0.1:40837/casino-floor/i70-kit.js",
+  "mid-drive": "reverted"
+ },
+ "tiers": {
+  "software GPU, automatic": {
+   "tier": "low",
+   "state": "original",
+   "error": null,
+   "files": [
+    "i70-kit.js"
+   ]
+  },
+  "quality=low": {
+   "tier": "low",
+   "state": "original",
+   "error": null,
+   "files": []
+  },
+  "phone, quality=high": {
+   "tier": "low",
+   "state": "original",
+   "error": null,
+   "files": []
+  }
+ },
+ "auto": {
+  "sustained": {
+   "picked": {
+    "tier": "high",
+    "state": "high",
+    "error": null,
+    "kit": true,
+    "saved": null
+   },
+   "kitMs": 749.9,
+   "seconds": 9,
+   "dropped": {
+    "tier": "high",
+    "state": "too slow",
+    "error": null,
+    "kit": false,
+    "saved": "low"
+   },
+   "originalMs": 116.6,
+   "changedFromMain": 0,
+   "reloaded": {
+    "tier": "low",
+    "state": "original",
+    "error": null,
+    "kit": false,
+    "saved": "low"
+   }
+  },
+  "stall": {
+   "quickMs": 16.7,
+   "stallMs": 4000,
+   "sixteenSecondsLater": {
+    "tier": "high",
+    "state": "high",
+    "error": null,
+    "kit": true,
+    "saved": null
+   },
+   "thenSustained": "too slow"
+  }
+ },
+ "frames": {
+  "day": {
+   "before": [
+    {
+     "median": 100,
+     "p95": 183.4,
+     "n": 58
+    },
+    {
+     "median": 100,
+     "p95": 150.1,
+     "n": 58
+    }
+   ],
+   "after": [
+    {
+     "median": 633.3,
+     "p95": 749.9,
+     "n": 58
+    },
+    {
+     "median": 633.4,
+     "p95": 733.4,
+     "n": 58
+    }
+   ]
+  },
+  "night": {
+   "before": [
+    {
+     "median": 116.6,
+     "p95": 200,
+     "n": 58
+    },
+    {
+     "median": 116.6,
+     "p95": 200,
+     "n": 58
+    }
+   ],
+   "after": [
+    {
+     "median": 716.6,
+     "p95": 833.2,
+     "n": 58
+    },
+    {
+     "median": 716.7,
+     "p95": 833.3,
+     "n": 58
+    }
+   ]
+  }
+ },
+ "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+}
