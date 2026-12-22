@@ -1916,6 +1916,14 @@ function drawMinimap(pose) {
   for (const d of decoyPickups) if (!d.taken) dot(d.mesh.position.x, d.mesh.position.z, '#38e8ff', 2.5);
   for (const r of rivals) dot(r.x, r.z, r.bound ? '#a78bfa' : '#f4f6fb', 2.5);
   for (const s of sentinels) if (Math.hypot(s.x - px, s.z - pz) < 80) dot(s.x, s.z, '#a78bfa', 3);
+  waypoints.forEach((w, i) => { if (i >= state.taskIndex && i < 9) dot(w.worldPos.x, w.worldPos.z, '#f5b942', 3); });
+  const spearPos = atlas.burningSpear;
+  for (const q of atlas.pois || []) if (q.big || Math.hypot(q.x - px, q.z - pz) < 260) dot(q.x, q.z, q.color, q.big ? 6 : 3, !!q.big);
+  if (spearPos) {
+    const sd = Math.hypot(spearPos.x - px, spearPos.z - pz);
+    c.save(); c.setTransform(1, 0, 0, 1, 0, 0); c.font = 'bold 10px sans-serif'; c.textAlign = 'center';
+    c.fillStyle = '#ff7a2a'; c.fillText('SPEAR ' + (sd > 1000 ? (sd / 1000).toFixed(1) + ' km' : Math.round(sd) + ' m'), R, W - 8); c.restore();
+  }
   const tgt = currentTarget();
   if (tgt && state.mode !== 'howard') dot(tgt.x, tgt.z, '#f5b942', 5, true);
   const nm = nightmare && state.mode !== 'howard' && !nightmare.run.active && nightmare.run.next(state.taskIndex); if (nm) dot(nm.x, nm.z, '#c084fc', 5, true);

@@ -1028,6 +1028,15 @@ export class KCMOStreetAtlasEngine {
         const tunnel = new THREE.Mesh(new THREE.BoxGeometry(3.2, 3.6, 0.4), doorMat); tunnel.position.set(site.x - 8.5, 1.8, site.z - 14.7); this.worldGroup.add(tunnel);
         const tl = labelSprite('TUNNEL · UNDERGROUND', '#ff7a2a', 12, 0.9); tl.position.set(site.x - 8.5, 4.6, site.z - 14.6); this.worldGroup.add(tl);
         this.burningSpear = { x: site.x - 8.5, z: site.z - 12.5 };
+        this.pois = [
+          { x: site.x - 8.5, z: site.z - 12.5, name: 'BURNING SPEAR', color: '#ff7a2a', big: true },
+          { x: site.x - 44, z: site.z - 14, name: 'Gifted Hands', color: '#ffd24a' },
+          { x: site.x + 4, z: site.z - 14, name: 'Built By Rice', color: '#44ff66' },
+          { x: site.x - 44, z: site.z + 14, name: 'Blueback Casino', color: '#ff3fc8' },
+          { x: site.x - 20, z: site.z + 14, name: 'Blueback Radio', color: '#2fd0ff' },
+          { x: site.x + 4, z: site.z + 14, name: 'Mandingo Foundry', color: '#ff8a1f' },
+          { x: site.x - 32, z: site.z, name: 'Neon pylon', color: '#c4b5fd' },
+        ];
       }
       const radio = new THREE.Mesh(new THREE.BoxGeometry(0.7, 1.4, 0.5), new THREE.MeshStandardMaterial({ color: 0x2a1a10, emissive: 0xff7ad9, emissiveIntensity: 0.35, roughness: 0.5 }));
       radio.position.set(v.x + 1.6, 0.7, v.z); this.worldGroup.add(radio);
