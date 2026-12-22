@@ -30,7 +30,7 @@ jobs:
           npm test
           npm run test:azure
       - name: Validate infrastructure
-        run: az bicep build --file azure/main.bicep --stdout > /dev/null
+        run: for f in main budget; do az bicep build --file azure/$f.bicep --stdout > /dev/null; done
       - name: Build and smoke-test the container
         run: |
           docker build -f azure/Dockerfile -t blueback:check .

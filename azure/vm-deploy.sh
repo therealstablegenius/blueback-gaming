@@ -44,6 +44,7 @@ services:
     env_file: [app.env]
     environment:
       TENANT_HOSTS: '{"${PUBLIC_HOST}":"blueback"}'
+      STORAGE_ACCOUNT: ${STORAGE}
     volumes: ["../data:/data"]
     restart: unless-stopped
     read_only: true

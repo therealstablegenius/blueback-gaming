@@ -320,7 +320,7 @@ function gameOver() {
   const w = table.winner; st.phase = 'over'; renderBoardPanel(); $('sd-turn').textContent = `${w.name} WINS`;
   const human = !w.ai; if (human) patchSave((sv) => { sv.afk = (sv.afk ?? 250) + 500; sv.diesel = sv.diesel || {}; sv.diesel.wins = (sv.diesel.wins || 0) + 1; });
   $('sd-over-title').textContent = `${w.name.toUpperCase()} WINS THE MILLION-DOLLAR FREIGHT RUN`;
-  $('sd-over-text').textContent = `${w.name} ended a turn with ${money(w.cash)}.${human ? ' +500 AFK to your Blueback save.' : ''} Final: ${table.drivers.map((d) => `${d.name} ${money(d.cash)}`).join(' · ')}.`;
+  $('sd-over-text').textContent = `${w.name} ended a turn with ${money(w.cash)}.${human ? ' +500 play credits.' : ''} Final: ${table.drivers.map((d) => `${d.name} ${money(d.cash)}`).join(' · ')}.`;
   $('sd-over').hidden = false; speak(`${w.name} wins the million dollar freight run.`);
 }
 $('sd-again').addEventListener('click', () => { $('sd-over').hidden = true; $('sd-hud').hidden = true; $('sd-setup').hidden = false; st.phase = 'setup'; setupMenu(); });
