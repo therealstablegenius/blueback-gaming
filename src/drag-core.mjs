@@ -35,3 +35,27 @@ export const pack = (r) => [r.car.id, r.left.toFixed(3), r.time.toFixed(3)].join
 export function unpack(text) { const m = /^([a-z]{3,12})_(\d\.\d{3})_(\d{1,2}\.\d{3})$/.exec(text || ''); if (!m || !CARS.some((c) => c.id === m[1])) return null; const left = +m[2], time = +m[3]; return time < 5 || time > 40 || left > 3 ? null : { car: m[1], left, time }; }
 /** Replays a packed run: the same car, eased so it crosses the line exactly when the real one did. */
 export function ghostAt(g, t) { const u = Math.max(0, t - g.left) / g.time; return QUARTER * (u <= 1 ? u ** 1.62 : 1 + (u - 1) * 1.62); }
+
+/* ---------------- live racing: a run is its button presses ---------------- */
+export const HZ = 240, KINDS = ['go', 'shift', 'fire'], EARLIEST = -384; // 1.6 s before green: the first moment a car can move
+/** The same presses at the same ticks give the same run on both screens and on the server. */
+export class Run {
+  constructor(car, events = []) { this.car = car; this.events = []; this.restart(); for (const [k, n] of events) this.hear(k, n); }
+  restart() { this.racer = new Racer(carById(this.car)); this.n = EARLIEST; this.next = 0; }
+  /** Your own press: runs up to that tick, tries it, and keeps it only if the car accepted it. */
+  press(k, tick) {
+    tick = Math.max(EARLIEST, this.n, Math.floor(tick)); this.advance(tick); const r = this.racer; if (this.next < this.events.length) return null; let took;
+    if (k === 'go') { took = r.left === null; r.go(tick / HZ); } else if (k === 'shift') took = r.shift(); else { took = r.left !== null && r.time === null && r.burst > 0 && !r.burning; if (took) r.fire(); }
+    if (!took) return null; this.events.push([k, tick]); this.next = this.events.length; return { k, n: tick, took };
+  }
+  /** Somebody else's press, which may arrive after we have already drawn past it: then the run is replayed. */
+  hear(k, tick) { this.events.push([k, tick]); if (tick < this.n) { const to = this.n; this.restart(); this.advance(to); } }
+  advance(to) {
+    const r = this.racer; for (; this.n < to; this.n++) {
+      while (this.next < this.events.length && this.events[this.next][1] <= this.n) { const [k, n] = this.events[this.next++]; if (k === 'go') r.go(n / HZ); else if (k === 'shift') r.shift(); else r.fire(); }
+      if (r.left !== null) r.step(1 / HZ, (this.n + 1) / HZ);
+    } return r;
+  }
+}
+/** From my side. A dead heat is a dead heat. */
+export function verdict(a, b) { if (!a) return b ? 'lose' : 'tie'; if (!b) return 'win'; if ((a.left < 0) === (b.left < 0) && (a.left < 0 ? a.left === b.left : a.left + a.time === b.left + b.time)) return 'tie'; return result(a, b); }

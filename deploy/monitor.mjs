@@ -34,7 +34,7 @@ await check('APIs', '/health', () => get('/health', { json: (j) => (j.ok === tru
 await check('APIs', 'Howard opening picker', () => get('/truth-ave/opening?n=64', { json: (j) => (Number.isInteger(j.pick) && j.pick >= -1 && j.pick < 64 ? null : 'bad pick') }));
 await check('APIs', 'Stage queue', () => get('/api/stage/queue', { json: (j) => (j && typeof j === 'object' ? null : 'not an object') }));
 // WebSocket hubs: a plain GET must be refused with 426 (route alive + Durable Object reachable, no ghost player)
-for (const hub of ['/world/ws', '/truth-ave/ws', '/arena/ws']) await check('Live hubs', hub, () => get(hub, { expect: 426 }));
+for (const hub of ['/world/ws', '/truth-ave/ws', '/arena/ws', '/drag/ws']) await check('Live hubs', hub, () => get(hub, { expect: 426 }));
 if (DEEP) {
   await check('Live hubs', 'Arena handshake (WELCOME)', () => new Promise((resolve) => {
     const ws = new WebSocket(BASE.replace(/^http/, 'ws') + '/arena/ws', { headers: { Origin: BASE } });

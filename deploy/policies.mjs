@@ -32,7 +32,7 @@ export const GAMES=[
  g('kansas-city-3d','Kansas City in 3D','/kc-3d','find usgs'),
  g('howard-mall','The Howard Mall','/mall',''),
  g('causeway','The Chroma Toxic Causeway','/causeway',''),
- g('drag-howard','Drag Howard Against the World','/drag','link'),
+ g('drag-howard','Drag Howard Against the World','/drag','link','duel'),
  g('gulf-fleet','Gulf Fleet','/fleet',''),
  g('underground','The Underground','/underground',''),
  g('courtroom','Courtroom','/courtroom',''),
@@ -71,6 +71,7 @@ const RECEIVES={
  member:'<strong>Blueback Gaming sign-in:</strong> if you are already signed in to Blueback Gaming on the same device, the game reads your username so it can greet you.',
 };
 RECEIVES.find='<strong>Address search:</strong> when you search for an address or corner, our server passes the words you typed to the U.S. Census Bureau\'s address finder to get a map position. We don\'t save your searches.';
+RECEIVES.duel='<strong>Live races:</strong> the name you type, your car and the moments you press go, shift and nitrous. The person you race sees them. We don\'t save races.';
 RECEIVES.link='<strong>Race links:</strong> a link you choose to share holds only the car, your reaction time and your run time.';
 const COMPANIES={
  youtube:'<strong>YouTube (Google)</strong> plays music or video in the game, using its privacy-enhanced player. YouTube may collect information about what you play.',
@@ -88,13 +89,13 @@ export function policyHtml(x){
  const receives=[];
  if(has('grid'))receives.push(RECEIVES.grid);
  if(city)receives.push(RECEIVES.city);
- for(const k of ['deeds','crew','crewchat','arena','riders','presence','chess','account','cabinet','find','link'])if(has(k))receives.push(RECEIVES[k]);
+ for(const k of ['deeds','crew','crewchat','arena','riders','presence','chess','account','cabinet','find','duel','link'])if(has(k))receives.push(RECEIVES[k]);
  if(has('grid')&&!has('crew'))receives.push(RECEIVES.pos);
  if(has('chat'))receives.push(RECEIVES.chat);
  if(has('grid'))receives.push(RECEIVES.cloud);
  if(has('member'))receives.push(RECEIVES.member);
  const companies=['<strong>Cloudflare</strong> hosts the game'+(has('grid')||has('arena')||has('account')||has('cabinet')||has('chess')?' and stores the records described above for us.':'.'),...Object.keys(COMPANIES).filter(k=>has(k)||(k==='playfab'&&has('grid'))).map(k=>COMPANIES[k])];
- const social=['grid','arena','riders','presence','account'].some(has),runner=has('grid')?'rid':has('arena')?'arena':'';
+ const social=['grid','arena','riders','presence','account','duel'].some(has),runner=has('grid')?'rid':has('arena')?'arena':'';
  const mail='<a href="mailto:'+EMAIL+'">'+EMAIL+'</a>',subj=x.name.replace(/&.*?;/g,'')+' data deletion';
  const li=a=>'<ul>\n'+a.map(t=>'<li>'+t+'</li>').join('\n')+'\n</ul>';
  const del=[];

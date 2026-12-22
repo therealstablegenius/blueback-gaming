@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { SITE_REDIRECTS, siteAssetPath } from './src/site-assets.ts';
 const dir = mkdtempSync(join(tmpdir(), 'uni-')); process.on('exit', () => rmSync(dir, { recursive: true, force: true })); for (const f of readdirSync('axiom0-casino/floor')) if (f.endsWith('.js')) copyFileSync('axiom0-casino/floor/' + f, join(dir, f)); writeFileSync(join(dir, 'package.json'), '{"type":"module"}');
-const floor = (f) => import(pathToFileURL(join(dir, f)).href), U = await floor('universe.js'), M = await floor('howard-mall-core.js'), S = await floor('howard-shift.js'), D = await floor('drag-core.js'), F = await floor('fleet-core.js');
+const floor = (f) => import(pathToFileURL(join(dir, f)).href), U = await floor('universe.js'), M = await floor('howard-mall-core.js'), S = await floor('howard-shift.js'), D = await import('./src/drag-core.mjs'), F = await floor('fleet-core.js');
 const rnd = (s) => () => { s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 
 test('every door in the universe opens onto a page the build ships, and the lobby and hallway have it too', () => {
