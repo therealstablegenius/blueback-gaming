@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>THE LAST EXIT · I-70 UNDEAD // BLUEBACK</title>
+<meta name="description" content="Howard drives nine missions from 27th Street in Kansas City to the Baltimore harbor to stop Dracula opening the gate to hell. Funny, fast, dark, and the clean kind. Free in your browser, play credits only.">
+<link rel="stylesheet" href="gate70.css">
+</head>
+<body>
+<div id="stage"></div>
+<div id="g-vig" class="g-vig"></div><div id="g-dark" class="g-dark"></div>
+
+<div id="g-menu" class="g-panel">
+  <div class="g-kicker">BLUEBACK · AN I-70 STORY IN NINE MISSIONS</div>
+  <h1>THE LAST EXIT <span>I-70 UNDEAD</span></h1>
+  <p class="g-sub">Howard. A muscle car. A CB radio and Big Mama Odessa on the other end. Nine stops from 27th Street to the Baltimore harbor to stop the Count opening the gate under the Demeter. Stake what is dead, spare what is living. It is the good clean kind of dark.</p>
+  <div id="g-list" class="g-list" role="group" aria-label="Missions"></div>
+  <p class="g-fine">W/↑ gas · S/↓ brake · A D / ← → steer · Space stake · Q horn (clears bats, stuns the dead) · E holy slick (behind you) · Shift nitro · P pause. Touch buttons appear on phones. Hit a civilian and Odessa notices: three and the run is over. Play credits only, no real money, nothing redeemable. All characters are original; Dracula is public domain.</p>
+  <p class="g-fine">Influences, for the shape and the mood only (all lines are new): Poe, Hodgson, Clark Ashton Smith, Frank Belknap Long, Fracassi, Barron, Cutter, Langan, Kiernan, Sánchez Piñol, with a dry Vonnegut aside and a Shonda cliffhanger at the end of each stage.</p>
+</div>
+
+<div id="g-card" class="g-panel" hidden>
+  <div class="g-kicker" id="c-kick"></div><h2 id="c-title"></h2>
+  <div id="c-body" class="g-body"></div>
+  <button type="button" id="c-go" class="g-btn primary">GO ▸</button> <button type="button" id="c-menu" class="g-btn">MISSIONS</button>
+</div>
+
+<div id="g-hud" hidden>
+  <div class="g-top"><b id="h-title"></b><span id="h-city"></span></div>
+  <div class="g-bars">
+    <label>CAR<i><u id="b-hp"></u></i></label><label>NITRO<i><u id="b-ni" class="gold"></u></i></label>
+    <label id="l-gate" hidden>THE GATE<i><u id="b-gate" class="red"></u></i></label><label id="l-boss" hidden>THE COUNT<i><u id="b-boss" class="red"></u></i></label>
+  </div>
+  <div class="g-obj"><span id="h-obj"></span><i><u id="b-prog"></u></i></div>
+  <div class="g-ammo"><span id="h-stakes"></span><span id="h-horn"></span><span id="h-holy"></span><span id="h-con"></span></div>
+  <div id="g-say" class="g-say" hidden><b></b><span></span></div>
+  <div id="g-speed" class="g-speed"></div>
+  <div id="g-touch" class="g-touch" hidden>
+    <button data-k="left">◀</button><button data-k="right">▶</button><button data-k="brake">BRAKE</button><button data-k="gas">GAS</button>
+    <button data-k="stake">STAKE</button><button data-k="horn">HORN</button><button data-k="holy">HOLY</button><button data-k="nitro">NITRO</button>
+  </div>
+</div>
+<script type="module" src="gate70.js"></script>
+</body>
+</html>
