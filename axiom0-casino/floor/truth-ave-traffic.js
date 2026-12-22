@@ -192,13 +192,22 @@ export class CityTraffic {
     this.chatCd = (this.chatCd ?? 6) - dt; if (this.chatCd > 0) return;
     const near = this.people.find((p) => p.on && !p.down && p.flee <= 0 && Math.hypot(p.x - px, p.z - pz) < 9 && Math.hypot(p.x - px, p.z - pz) > 2);
     if (!near) return;
+    // Never the same line twice: every line heard is remembered across visits (keyed by its own text), and the
+    // deck is shuffled from the lines not yet heard. Only when all of them have been heard does a new round begin.
+    const key = (e) => { let h = 0; for (const ch of e.say) h = (h * 31 + ch.charCodeAt(0)) | 0; return (h >>> 0).toString(36); };
+    if (!this.chatHeard) { try { this.chatHeard = new Set(JSON.parse(localStorage.getItem('ta-chat-heard') || '[]')); } catch { this.chatHeard = new Set(); } }
     if (!this.chatDeck || !this.chatDeck.length) {
-      const d = L.map((_, k) => k); for (let k = d.length - 1; k > 0; k--) { const r = Math.floor(Math.random() * (k + 1)); [d[k], d[r]] = [d[r], d[k]]; }
-      if (d[d.length - 1] === this.lastChat && d.length > 1) d.unshift(d.pop()); // the next pick is d.pop(): never the line just heard
+      let d = L.map((_, k) => k).filter((k) => !this.chatHeard.has(key(L[k])));
+      if (!d.length) { this.chatHeard.clear(); try { localStorage.removeItem('ta-chat-heard'); } catch {} d = L.map((_, k) => k); }
+      for (let k = d.length - 1; k > 0; k--) { const r = Math.floor(Math.random() * (k + 1)); [d[k], d[r]] = [d[r], d[k]]; }
+      if (d.length > 1 && d[d.length - 1] === this.lastChat) d.unshift(d.pop()); // the next pick is d.pop()
       this.chatDeck = d;
     }
     const i = this.chatDeck[this.chatDeck.length - 1];
-    if (this.audio.chatter(L[i])) { this.chatDeck.pop(); this.lastChat = i; this.chatCd = (16 + Math.random() * 14) * [0, 2, 1, 0.5][lv]; } else this.chatCd = 3;
+    if (this.audio.chatter(L[i])) {
+      this.chatDeck.pop(); this.lastChat = i; this.chatHeard.add(key(L[i]));
+      try { localStorage.setItem('ta-chat-heard', JSON.stringify([...this.chatHeard])); } catch {}
+      this.chatCd = (16 + Math.random() * 14) * [0, 2, 1, 0.5][lv]; } else this.chatCd = 3;
   }
 
   /* ---------- airplanes ---------- */
