@@ -163,11 +163,11 @@ async function rideTo(lat, lon, label, say = toast) {
     const h = wpPos(0); p = { x: h.x, z: h.z + 5, yaw: 0 }; label = 'the safe house. ' + label + ' is a drive from here';
   } else { riding = true; say('Loading ' + label + '…'); try { p = await live.arrive(lat, lon); } catch (err) { return say(err.message); } finally { riding = false; } if (state.phase !== 'running') return; }
   const d = vehicles?.driving;
-  if (d) vehicles.place(d, p.x, p.z, p.yaw + Math.PI);
+  if (d) vehicles.place(d, p.x, p.z, p.along ?? p.yaw + Math.PI); // cars point down the street, not at the house
   core.setPosition(p.x, p.z); yaw = p.yaw; pitch = 0; live.update(p.x, p.z);
   if (!d && vehicles) { // the ride you picked is waiting; one at a time, so streets don't fill up with them
     if (liveRide && vehicles.cars.includes(liveRide) && liveRide !== vehicles.driving) vehicles.remove(liveRide);
-    liveRide = vehicles.add(p.x + Math.cos(p.yaw) * 2.8, p.z - Math.sin(p.yaw) * 2.8, p.yaw + Math.PI, liveModel ? undefined : 0x8a1f2b, 'car', liveModel); liveRide.stolen = true;
+    liveRide = vehicles.add(p.x + Math.cos(p.yaw) * 2.8, p.z - Math.sin(p.yaw) * 2.8, p.along ?? p.yaw + Math.PI, liveModel ? undefined : 0x8a1f2b, 'car', liveModel); liveRide.stolen = true;
   }
   logEvent('RIDE', { lat: +lat.toFixed(5), lon: +lon.toFixed(5) });
   say('You are at ' + label + '.'); if (say !== toast) togglePause(false); toast('You are at ' + label + (p.street ? ' on ' + p.street : '') + '.');

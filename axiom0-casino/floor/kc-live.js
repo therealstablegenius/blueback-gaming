@@ -92,7 +92,7 @@ export class LiveCity {
     if (!tile) throw Error('That part of the map did not load. Check your connection and try again.');
     let s = nearestOnStreets(tile.streets.filter((q) => q.cls === 3 || q.cls === 2), p.x, p.z);
     if (!s) for (const q of ringTiles(t.c, t.r, 1).slice(1)) { tile = await this.store.load(q.c, q.r); s = tile && nearestOnStreets(tile.streets.filter((v) => v.cls <= 3), p.x, p.z); if (s) break; }
-    return { x: s ? s.x : p.x, z: s ? s.z : p.z, yaw: s ? Math.atan2(-(p.x - s.x) || -s.dx, -(p.z - s.z) || -s.dz) : 0, street: s?.street.name || '' };
+    return { x: s ? s.x : p.x, z: s ? s.z : p.z, yaw: s ? Math.atan2(-(p.x - s.x) || -s.dx, -(p.z - s.z) || -s.dz) : 0, along: s ? Math.atan2(s.dx, s.dz) : 0, street: s?.street.name || '' };
   }
 }
 
