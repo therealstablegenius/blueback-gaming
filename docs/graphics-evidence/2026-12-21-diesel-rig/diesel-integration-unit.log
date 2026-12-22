@@ -1,0 +1,53 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> axiom-vlt@4.0.0 test
+> node --test test-tables.mjs tests.mjs test-slot-receipts.mjs test-parlor.mjs test-street-talk.mjs && node peer-pay.cjs --self-test
+
+✔ every parlor game finishes, solo and two-player, and never shows hidden cards (320.952264ms)
+✔ spades: follow suit, spades stay closed until broken, nil and bags score (1.16801ms)
+✔ bid whist: the dealer is stuck when everyone passes, and the kitty is a book (0.481106ms)
+✔ hold’em: best five of seven, fold hands the pot over (0.542428ms)
+✔ video poker pays 9/6 Jacks or Better; low pairs pay nothing (0.613956ms)
+✔ three card poker: straight beats flush; dealer must reach queen-high (0.499413ms)
+✔ pai gow: a foul is refused; the house way keeps a valid split (66.003502ms)
+✔ bingo lines and trucker calls (1.583997ms)
+✔ Root three variants: actual receipt renderer displays honest settled values and clears old results (90.675942ms)
+✔ Blueback five themes: actual receipt renderer displays honest settled values and clears old results (8.713975ms)
+✔ Orbital Slots: actual receipt renderer displays honest settled values and clears old results (3.046683ms)
+✔ Oracle Classic: actual receipt renderer displays honest settled values and clears old results (1.449675ms)
+✔ all interfaces use actual completed settlement, not animation or gross return (17.165245ms)
+✔ replies in character through the AI binding and reports its source (9.595034ms)
+✔ no AI binding: says so (503) and never invents a reply (0.846846ms)
+✔ a failing model is a 502, not a fake line (0.905695ms)
+✔ the runner's words are fenced as data and cannot change the role (0.28523ms)
+✔ input limits and validation (5.714484ms)
+✔ same-origin only (0.381155ms)
+✔ rate limit: 14 a minute per address (0.163276ms)
+✔ tidy trims quotes, markers and runaway replies (0.732554ms)
+✔ poker kickers, wheel, full house and straight flush (6.678326ms)
+✔ baccarat natural and banker three vs player third card eight (1.136103ms)
+✔ Pitty Pat resolves an impossible match without recycling forever (4.377349ms)
+✔ Pitty Pat keeps a possible match in the recycle pile playable (7.144109ms)
+✔ ten two-seat rooms over HTTP with retries, private hands and reconnect (7782.300764ms)
+✔ Ezmerelda accepts only a style choice and defaults locally on model errors (3.012361ms)
+✔ solo tables: the house takes seat two in all ten games, keeps its cards private and cannot sign in (2169.562643ms)
+✔ no sign-in wall: a guest seat in one call, solo vs the labeled AI house, open tables public, guest can claim a name (392.968185ms)
+✔ three game formats, reel weights and exact math (1.715496ms)
+✔ classic 10x only when all 3 special symbols align (0.567505ms)
+✔ HMAC outcomes deterministic and seed commitment correct (95.2123ms)
+✔ Peer hosted checkout validates an authorized intent, live disabled by default (1.242663ms)
+✔ full authenticated machine flow and accounting (654.440105ms)
+✔ admin settings, fleet pairing, telemetry, OTA and protected fairness (641.462201ms)
+✔ casino lobby: all ten two-seat game modes, account isolation, room joining, redaction and idempotency (679.289742ms)
+✔ table rules: blackjack values, Tunk spreads, Pitty Pat matching, craps contract + odds settlement and field (1.740664ms)
+✔ Blueback Royale is offered once to cabinets that predate it; an operator who turns it off keeps it off (7.228295ms)
+✔ responsible play is enforced by the server: daily loss cap (lower now, raise in 24 h), reality check every 30 min, spin-rate cap (249.996518ms)
+ℹ tests 39
+ℹ suites 0
+ℹ pass 39
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 11211.519128
+PASS: 22 Peer Pay adapter checks (mock transport; zero real transfers).

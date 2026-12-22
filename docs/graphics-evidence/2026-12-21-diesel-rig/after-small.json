@@ -1,0 +1,1668 @@
+{
+  "version": "after",
+  "profile": "small",
+  "viewport": [
+    320,
+    568
+  ],
+  "dpr": 1,
+  "browser": "158.0.8127.0",
+  "host": {
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "platform": "linux",
+    "arch": "x64"
+  },
+  "errors": [],
+  "shader": [],
+  "missing": [],
+  "problems": [],
+  "sourceSHA256": {
+    "diesel.html": "571fc78066b4cf124b1afd9d965a80352b7758debecbf2534feb0278e3e4b22d",
+    "diesel.css": "c733ca49c2cfcd3c7976e620d8244243fb17a34c54bf7b87f4642149ea564f6d",
+    "diesel.js": "271f6d2322feca6303e090b1532bf0f97ed450245de9d52f6723782f33e640d5"
+  },
+  "readyMs": 1756,
+  "menu": {
+    "phase": "setup",
+    "view": "table",
+    "touch": {},
+    "buttons": [
+      {
+        "key": "sd-start",
+        "rect": [
+          21,
+          695.671875,
+          174.015625,
+          42
+        ],
+        "hit": false,
+        "name": "START YO DIESEL ▸"
+      }
+    ],
+    "setup": [
+      8,
+      28.40625,
+      304,
+      511.1875
+    ],
+    "board": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "canvas": [
+      320,
+      568
+    ],
+    "docWidth": 320,
+    "render": {
+      "frame": 6,
+      "calls": 194,
+      "triangles": 68230,
+      "points": 0,
+      "lines": 0
+    },
+    "memory": {
+      "geometries": 183,
+      "textures": 52
+    },
+    "camera": [
+      0,
+      2300,
+      2600
+    ],
+    "fov": 60,
+    "truckCount": 0,
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "reduced": true
+  },
+  "menuRepeat": {
+    "phase": "setup",
+    "view": "table",
+    "touch": {},
+    "buttons": [
+      {
+        "key": "sd-start",
+        "rect": [
+          21,
+          695.671875,
+          174.015625,
+          42
+        ],
+        "hit": false,
+        "name": "START YO DIESEL ▸"
+      }
+    ],
+    "setup": [
+      8,
+      28.40625,
+      304,
+      511.1875
+    ],
+    "board": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "canvas": [
+      320,
+      568
+    ],
+    "docWidth": 320,
+    "render": {
+      "frame": 28,
+      "calls": 194,
+      "triangles": 68230,
+      "points": 0,
+      "lines": 0
+    },
+    "memory": {
+      "geometries": 183,
+      "textures": 52
+    },
+    "camera": [
+      0,
+      2300,
+      2600
+    ],
+    "fov": 60,
+    "truckCount": 0,
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "reduced": true
+  },
+  "startMs": 699,
+  "table": {
+    "phase": "table",
+    "view": "table",
+    "tablePhase": "roll",
+    "v": 0,
+    "steer": 0,
+    "brake": 0,
+    "throttle": 0,
+    "x": -1902.5304832720494,
+    "z": -1845.9619407771256,
+    "touch": {},
+    "buttons": [
+      {
+        "key": "sd-roll",
+        "rect": [
+          80,
+          444,
+          160,
+          84
+        ],
+        "hit": true,
+        "name": "🎲 ROLL (Space)"
+      },
+      {
+        "key": "ph-menu",
+        "rect": [
+          8,
+          8,
+          44,
+          44
+        ],
+        "hit": true,
+        "name": "Screens: map, health and more"
+      }
+    ],
+    "setup": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "board": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "canvas": [
+      320,
+      568
+    ],
+    "docWidth": 320,
+    "render": {
+      "frame": 50,
+      "calls": 194,
+      "triangles": 68230,
+      "points": 0,
+      "lines": 0
+    },
+    "memory": {
+      "geometries": 183,
+      "textures": 53
+    },
+    "camera": [
+      0,
+      2300,
+      2600
+    ],
+    "fov": 60,
+    "truckCount": 4,
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "reduced": true
+  },
+  "broker": {
+    "phase": "table",
+    "view": "table",
+    "tablePhase": "move",
+    "v": 0,
+    "steer": 0,
+    "brake": 0,
+    "throttle": 0,
+    "x": -1902.5304832720494,
+    "z": -1845.9619407771256,
+    "touch": {},
+    "buttons": [
+      {
+        "key": "6 stops to Chicago (#7). Rail freight pays $80,000.",
+        "rect": [
+          21,
+          381,
+          278,
+          62
+        ],
+        "hit": true,
+        "name": "6 stops to Chicago (#7). Rail freight pays $80,000."
+      },
+      {
+        "key": "12 stops to Go to Jail (#13). Move to Jail, stop 19. Miss your next turn. No GO payday.",
+        "rect": [
+          21,
+          451,
+          278,
+          81
+        ],
+        "hit": true,
+        "name": "12 stops to Go to Jail (#13). Move to Jail, stop 19. Miss your next turn. No GO payday."
+      }
+    ],
+    "setup": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "board": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "canvas": [
+      320,
+      568
+    ],
+    "docWidth": 320,
+    "render": {
+      "frame": 111,
+      "calls": 194,
+      "triangles": 68230,
+      "points": 0,
+      "lines": 0
+    },
+    "memory": {
+      "geometries": 183,
+      "textures": 53
+    },
+    "camera": [
+      0,
+      2300,
+      2600
+    ],
+    "fov": 60,
+    "truckCount": 4,
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "reduced": true
+  },
+  "drive": {
+    "phase": "drive",
+    "view": "chase",
+    "tablePhase": "move",
+    "v": 0,
+    "steer": 0,
+    "brake": 0,
+    "throttle": 0,
+    "x": -1723.007343518857,
+    "z": -1773.6970597110767,
+    "touch": {},
+    "buttons": [
+      {
+        "key": "left",
+        "rect": [
+          8,
+          454,
+          71.5,
+          50
+        ],
+        "hit": true,
+        "name": "Steer left"
+      },
+      {
+        "key": "right",
+        "rect": [
+          85.5,
+          454,
+          71.5,
+          50
+        ],
+        "hit": true,
+        "name": "Steer right"
+      },
+      {
+        "key": "brake",
+        "rect": [
+          163,
+          454,
+          71.5,
+          50
+        ],
+        "hit": true,
+        "name": "Brake"
+      },
+      {
+        "key": "gas",
+        "rect": [
+          240.5,
+          454,
+          71.5,
+          50
+        ],
+        "hit": true,
+        "name": "Accelerate"
+      },
+      {
+        "key": "KeyR",
+        "rect": [
+          8,
+          510,
+          71.5,
+          50
+        ],
+        "hit": true,
+        "name": "Reverse gear"
+      },
+      {
+        "key": "KeyJ",
+        "rect": [
+          85.5,
+          510,
+          71.5,
+          50
+        ],
+        "hit": true,
+        "name": "Highway autopilot"
+      },
+      {
+        "key": "KeyY",
+        "rect": [
+          163,
+          510,
+          71.5,
+          50
+        ],
+        "hit": true,
+        "name": "Yard dog assistance"
+      },
+      {
+        "key": "KeyV",
+        "rect": [
+          240.5,
+          510,
+          71.5,
+          50
+        ],
+        "hit": true,
+        "name": "Change camera"
+      }
+    ],
+    "setup": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "board": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "canvas": [
+      320,
+      568
+    ],
+    "docWidth": 320,
+    "render": {
+      "frame": 134,
+      "calls": 194,
+      "triangles": 68230,
+      "points": 0,
+      "lines": 0
+    },
+    "memory": {
+      "geometries": 183,
+      "textures": 53
+    },
+    "camera": [
+      0,
+      2300,
+      2600
+    ],
+    "fov": 60,
+    "truckCount": 4,
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "reduced": true
+  },
+  "movement": {
+    "phase": "drive",
+    "view": "chase",
+    "tablePhase": "move",
+    "v": 0.4478015748260645,
+    "steer": 0,
+    "brake": 0,
+    "throttle": 1,
+    "x": -1722.9778665572146,
+    "z": -1773.713155349877,
+    "touch": {
+      "gas": true
+    },
+    "buttons": [
+      {
+        "key": "left",
+        "rect": [
+          8,
+          454,
+          71.5,
+          50
+        ],
+        "hit": true,
+        "name": "Steer left"
+      },
+      {
+        "key": "right",
+        "rect": [
+          85.5,
+          454,
+          71.5,
+          50
+        ],
+        "hit": true,
+        "name": "Steer right"
+      },
+      {
+        "key": "brake",
+        "rect": [
+          163,
+          454,
+          71.5,
+          50
+        ],
+        "hit": true,
+        "name": "Brake"
+      },
+      {
+        "key": "gas",
+        "rect": [
+          240.5,
+          454,
+          71.5,
+          50
+        ],
+        "hit": true,
+        "name": "Accelerate"
+      },
+      {
+        "key": "KeyR",
+        "rect": [
+          8,
+          510,
+          71.5,
+          50
+        ],
+        "hit": true,
+        "name": "Reverse gear"
+      },
+      {
+        "key": "KeyJ",
+        "rect": [
+          85.5,
+          510,
+          71.5,
+          50
+        ],
+        "hit": true,
+        "name": "Highway autopilot"
+      },
+      {
+        "key": "KeyY",
+        "rect": [
+          163,
+          510,
+          71.5,
+          50
+        ],
+        "hit": true,
+        "name": "Yard dog assistance"
+      },
+      {
+        "key": "KeyV",
+        "rect": [
+          240.5,
+          510,
+          71.5,
+          50
+        ],
+        "hit": true,
+        "name": "Change camera"
+      },
+      {
+        "key": "ph-menu",
+        "rect": [
+          8,
+          8,
+          44,
+          44
+        ],
+        "hit": true,
+        "name": "Screens: map, health and more"
+      }
+    ],
+    "setup": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "board": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "canvas": [
+      320,
+      568
+    ],
+    "docWidth": 320,
+    "render": {
+      "frame": 160,
+      "calls": 124,
+      "triangles": 70968,
+      "points": 0,
+      "lines": 0
+    },
+    "memory": {
+      "geometries": 223,
+      "textures": 54
+    },
+    "camera": [
+      -1752.8427548482528,
+      10,
+      -1757.405692573487
+    ],
+    "fov": 60,
+    "truckCount": 4,
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "reduced": true
+  },
+  "cam": {
+    "phase": "drive",
+    "view": "cab",
+    "tablePhase": "move",
+    "v": 0.8742955088670625,
+    "steer": 0,
+    "brake": 0,
+    "throttle": 0,
+    "x": -1722.6505564972597,
+    "z": -1773.8918801643492,
+    "touch": {
+      "gas": false
+    },
+    "buttons": [
+      {
+        "key": "left",
+        "rect": [
+          8,
+          454,
+          71.5,
+          50
+        ],
+        "hit": true,
+        "name": "Steer left"
+      },
+      {
+        "key": "right",
+        "rect": [
+          85.5,
+          454,
+          71.5,
+          50
+        ],
+        "hit": true,
+        "name": "Steer right"
+      },
+      {
+        "key": "brake",
+        "rect": [
+          163,
+          454,
+          71.5,
+          50
+        ],
+        "hit": true,
+        "name": "Brake"
+      },
+      {
+        "key": "gas",
+        "rect": [
+          240.5,
+          454,
+          71.5,
+          50
+        ],
+        "hit": true,
+        "name": "Accelerate"
+      },
+      {
+        "key": "KeyR",
+        "rect": [
+          8,
+          510,
+          71.5,
+          50
+        ],
+        "hit": true,
+        "name": "Reverse gear"
+      },
+      {
+        "key": "KeyJ",
+        "rect": [
+          85.5,
+          510,
+          71.5,
+          50
+        ],
+        "hit": true,
+        "name": "Highway autopilot"
+      },
+      {
+        "key": "KeyY",
+        "rect": [
+          163,
+          510,
+          71.5,
+          50
+        ],
+        "hit": true,
+        "name": "Yard dog assistance"
+      },
+      {
+        "key": "KeyV",
+        "rect": [
+          240.5,
+          510,
+          71.5,
+          50
+        ],
+        "hit": true,
+        "name": "Change camera"
+      },
+      {
+        "key": "ph-menu",
+        "rect": [
+          8,
+          8,
+          44,
+          44
+        ],
+        "hit": true,
+        "name": "Screens: map, health and more"
+      }
+    ],
+    "setup": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "board": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "canvas": [
+      320,
+      568
+    ],
+    "docWidth": 320,
+    "render": {
+      "frame": 170,
+      "calls": 124,
+      "triangles": 70968,
+      "points": 0,
+      "lines": 0
+    },
+    "memory": {
+      "geometries": 223,
+      "textures": 54
+    },
+    "camera": [
+      -1752.663797665945,
+      10,
+      -1757.5034105880536
+    ],
+    "fov": 60,
+    "truckCount": 4,
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "reduced": true
+  },
+  "brakeHeld": {
+    "phase": "drive",
+    "view": "cab",
+    "tablePhase": "move",
+    "v": 0.7654362505121858,
+    "steer": 0,
+    "brake": 1,
+    "throttle": 0,
+    "x": -1721.7965683417099,
+    "z": -1774.3581929769866,
+    "touch": {
+      "gas": false,
+      "brake": true
+    },
+    "buttons": [
+      {
+        "key": "left",
+        "rect": [
+          8,
+          454,
+          71.5,
+          50
+        ],
+        "hit": true,
+        "name": "Steer left"
+      },
+      {
+        "key": "right",
+        "rect": [
+          85.5,
+          454,
+          71.5,
+          50
+        ],
+        "hit": true,
+        "name": "Steer right"
+      },
+      {
+        "key": "brake",
+        "rect": [
+          163,
+          454,
+          71.5,
+          50
+        ],
+        "hit": true,
+        "name": "Brake"
+      },
+      {
+        "key": "gas",
+        "rect": [
+          240.5,
+          454,
+          71.5,
+          50
+        ],
+        "hit": true,
+        "name": "Accelerate"
+      },
+      {
+        "key": "KeyR",
+        "rect": [
+          8,
+          510,
+          71.5,
+          50
+        ],
+        "hit": true,
+        "name": "Reverse gear"
+      },
+      {
+        "key": "KeyJ",
+        "rect": [
+          85.5,
+          510,
+          71.5,
+          50
+        ],
+        "hit": true,
+        "name": "Highway autopilot"
+      },
+      {
+        "key": "KeyY",
+        "rect": [
+          163,
+          510,
+          71.5,
+          50
+        ],
+        "hit": true,
+        "name": "Yard dog assistance"
+      },
+      {
+        "key": "KeyV",
+        "rect": [
+          240.5,
+          510,
+          71.5,
+          50
+        ],
+        "hit": true,
+        "name": "Change camera"
+      },
+      {
+        "key": "ph-menu",
+        "rect": [
+          8,
+          8,
+          44,
+          44
+        ],
+        "hit": true,
+        "name": "Screens: map, health and more"
+      }
+    ],
+    "setup": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "board": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "canvas": [
+      320,
+      568
+    ],
+    "docWidth": 320,
+    "render": {
+      "frame": 197,
+      "calls": 143,
+      "triangles": 71084,
+      "points": 0,
+      "lines": 0
+    },
+    "memory": {
+      "geometries": 229,
+      "textures": 55
+    },
+    "camera": [
+      -1721.1930545134335,
+      3.5,
+      -1774.0041152184656
+    ],
+    "fov": 78.77464788732394,
+    "truckCount": 4,
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "reduced": true
+  },
+  "brakeReleased": true,
+  "drawer": {
+    "visible": true,
+    "speed": "2"
+  },
+  "blurReleased": true,
+  "raf": {
+    "samples": [
+      316.59999999999854,
+      300.09999999999854,
+      116.59999999999854,
+      150,
+      499.90000000000146,
+      116.70000000000437,
+      700,
+      466.59999999999854,
+      333.40000000000146,
+      183.29999999999563,
+      583.4000000000015,
+      50,
+      166.59999999999854,
+      166.70000000000437,
+      66.59999999999854,
+      416.6999999999971,
+      383.3000000000029,
+      366.59999999999854,
+      416.6999999999971,
+      16.700000000004366,
+      383.1999999999971,
+      300.09999999999854,
+      416.6000000000058,
+      566.5999999999913,
+      583.4000000000087,
+      233.3000000000029,
+      366.59999999999127,
+      366.6999999999971,
+      466.70000000001164,
+      66.59999999999127,
+      250,
+      666.6000000000058,
+      400,
+      116.59999999999127,
+      1033.4000000000087,
+      899.8999999999942,
+      500,
+      883.3000000000029,
+      566.6999999999971,
+      749.9000000000087
+    ],
+    "p50": 366.6999999999971,
+    "p95": 883.3000000000029,
+    "max": 1033.4000000000087
+  },
+  "views": {
+    "hero": {
+      "phase": "audit",
+      "view": "chase",
+      "tablePhase": "move",
+      "v": 0,
+      "steer": 0,
+      "brake": 0,
+      "throttle": 0,
+      "x": -1170.7804792553106,
+      "z": -1794.5,
+      "touch": {
+        "gas": false,
+        "brake": false,
+        "right": false
+      },
+      "buttons": [
+        {
+          "key": "left",
+          "rect": [
+            8,
+            454,
+            71.5,
+            50
+          ],
+          "hit": false,
+          "name": "Steer left"
+        },
+        {
+          "key": "right",
+          "rect": [
+            85.5,
+            454,
+            71.5,
+            50
+          ],
+          "hit": false,
+          "name": "Steer right"
+        },
+        {
+          "key": "brake",
+          "rect": [
+            163,
+            454,
+            71.5,
+            50
+          ],
+          "hit": false,
+          "name": "Brake"
+        },
+        {
+          "key": "gas",
+          "rect": [
+            240.5,
+            454,
+            71.5,
+            50
+          ],
+          "hit": false,
+          "name": "Accelerate"
+        },
+        {
+          "key": "KeyR",
+          "rect": [
+            8,
+            510,
+            71.5,
+            50
+          ],
+          "hit": false,
+          "name": "Reverse gear"
+        },
+        {
+          "key": "KeyJ",
+          "rect": [
+            85.5,
+            510,
+            71.5,
+            50
+          ],
+          "hit": false,
+          "name": "Highway autopilot"
+        },
+        {
+          "key": "KeyY",
+          "rect": [
+            163,
+            510,
+            71.5,
+            50
+          ],
+          "hit": false,
+          "name": "Yard dog assistance"
+        },
+        {
+          "key": "KeyV",
+          "rect": [
+            240.5,
+            510,
+            71.5,
+            50
+          ],
+          "hit": false,
+          "name": "Change camera"
+        }
+      ],
+      "setup": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "board": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "canvas": [
+        320,
+        568
+      ],
+      "docWidth": 320,
+      "render": {
+        "frame": 273,
+        "calls": 114,
+        "triangles": 69964,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 355,
+        "textures": 79
+      },
+      "camera": [
+        -1159.7804792553106,
+        5.5,
+        -1804.5
+      ],
+      "fov": 60,
+      "truckCount": 4,
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "reduced": true
+    },
+    "rear": {
+      "phase": "audit",
+      "view": "chase",
+      "tablePhase": "move",
+      "v": 0,
+      "steer": 0,
+      "brake": 0,
+      "throttle": 0,
+      "x": -1170.7804792553106,
+      "z": -1794.5,
+      "touch": {
+        "gas": false,
+        "brake": false,
+        "right": false
+      },
+      "buttons": [
+        {
+          "key": "left",
+          "rect": [
+            8,
+            454,
+            71.5,
+            50
+          ],
+          "hit": false,
+          "name": "Steer left"
+        },
+        {
+          "key": "right",
+          "rect": [
+            85.5,
+            454,
+            71.5,
+            50
+          ],
+          "hit": false,
+          "name": "Steer right"
+        },
+        {
+          "key": "brake",
+          "rect": [
+            163,
+            454,
+            71.5,
+            50
+          ],
+          "hit": false,
+          "name": "Brake"
+        },
+        {
+          "key": "gas",
+          "rect": [
+            240.5,
+            454,
+            71.5,
+            50
+          ],
+          "hit": false,
+          "name": "Accelerate"
+        },
+        {
+          "key": "KeyR",
+          "rect": [
+            8,
+            510,
+            71.5,
+            50
+          ],
+          "hit": false,
+          "name": "Reverse gear"
+        },
+        {
+          "key": "KeyJ",
+          "rect": [
+            85.5,
+            510,
+            71.5,
+            50
+          ],
+          "hit": false,
+          "name": "Highway autopilot"
+        },
+        {
+          "key": "KeyY",
+          "rect": [
+            163,
+            510,
+            71.5,
+            50
+          ],
+          "hit": false,
+          "name": "Yard dog assistance"
+        },
+        {
+          "key": "KeyV",
+          "rect": [
+            240.5,
+            510,
+            71.5,
+            50
+          ],
+          "hit": false,
+          "name": "Change camera"
+        }
+      ],
+      "setup": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "board": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "canvas": [
+        320,
+        568
+      ],
+      "docWidth": 320,
+      "render": {
+        "frame": 275,
+        "calls": 199,
+        "triangles": 70812,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 496,
+        "textures": 109
+      },
+      "camera": [
+        -1193.7804792553106,
+        5.5,
+        -1804.5
+      ],
+      "fov": 60,
+      "truckCount": 4,
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "reduced": true
+    },
+    "cab": {
+      "phase": "audit",
+      "view": "cab",
+      "tablePhase": "move",
+      "v": 0,
+      "steer": 0,
+      "brake": 0,
+      "throttle": 0,
+      "x": -1170.7804792553106,
+      "z": -1794.5,
+      "touch": {
+        "gas": false,
+        "brake": false,
+        "right": false
+      },
+      "buttons": [
+        {
+          "key": "left",
+          "rect": [
+            8,
+            454,
+            71.5,
+            50
+          ],
+          "hit": false,
+          "name": "Steer left"
+        },
+        {
+          "key": "right",
+          "rect": [
+            85.5,
+            454,
+            71.5,
+            50
+          ],
+          "hit": false,
+          "name": "Steer right"
+        },
+        {
+          "key": "brake",
+          "rect": [
+            163,
+            454,
+            71.5,
+            50
+          ],
+          "hit": false,
+          "name": "Brake"
+        },
+        {
+          "key": "gas",
+          "rect": [
+            240.5,
+            454,
+            71.5,
+            50
+          ],
+          "hit": false,
+          "name": "Accelerate"
+        },
+        {
+          "key": "KeyR",
+          "rect": [
+            8,
+            510,
+            71.5,
+            50
+          ],
+          "hit": false,
+          "name": "Reverse gear"
+        },
+        {
+          "key": "KeyJ",
+          "rect": [
+            85.5,
+            510,
+            71.5,
+            50
+          ],
+          "hit": false,
+          "name": "Highway autopilot"
+        },
+        {
+          "key": "KeyY",
+          "rect": [
+            163,
+            510,
+            71.5,
+            50
+          ],
+          "hit": false,
+          "name": "Yard dog assistance"
+        },
+        {
+          "key": "KeyV",
+          "rect": [
+            240.5,
+            510,
+            71.5,
+            50
+          ],
+          "hit": false,
+          "name": "Change camera"
+        }
+      ],
+      "setup": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "board": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "canvas": [
+        320,
+        568
+      ],
+      "docWidth": 320,
+      "render": {
+        "frame": 276,
+        "calls": 246,
+        "triangles": 73852,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 515,
+        "textures": 110
+      },
+      "camera": [
+        -1170.4204792553107,
+        3.5,
+        -1793.9
+      ],
+      "fov": 78.77464788732394,
+      "truckCount": 4,
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "reduced": true
+    },
+    "chase": {
+      "phase": "audit",
+      "view": "chase",
+      "tablePhase": "move",
+      "v": 0,
+      "steer": 0,
+      "brake": 0,
+      "throttle": 0,
+      "x": -1170.7804792553106,
+      "z": -1794.5,
+      "touch": {
+        "gas": false,
+        "brake": false,
+        "right": false
+      },
+      "buttons": [
+        {
+          "key": "left",
+          "rect": [
+            8,
+            454,
+            71.5,
+            50
+          ],
+          "hit": false,
+          "name": "Steer left"
+        },
+        {
+          "key": "right",
+          "rect": [
+            85.5,
+            454,
+            71.5,
+            50
+          ],
+          "hit": false,
+          "name": "Steer right"
+        },
+        {
+          "key": "brake",
+          "rect": [
+            163,
+            454,
+            71.5,
+            50
+          ],
+          "hit": false,
+          "name": "Brake"
+        },
+        {
+          "key": "gas",
+          "rect": [
+            240.5,
+            454,
+            71.5,
+            50
+          ],
+          "hit": false,
+          "name": "Accelerate"
+        },
+        {
+          "key": "KeyR",
+          "rect": [
+            8,
+            510,
+            71.5,
+            50
+          ],
+          "hit": false,
+          "name": "Reverse gear"
+        },
+        {
+          "key": "KeyJ",
+          "rect": [
+            85.5,
+            510,
+            71.5,
+            50
+          ],
+          "hit": false,
+          "name": "Highway autopilot"
+        },
+        {
+          "key": "KeyY",
+          "rect": [
+            163,
+            510,
+            71.5,
+            50
+          ],
+          "hit": false,
+          "name": "Yard dog assistance"
+        },
+        {
+          "key": "KeyV",
+          "rect": [
+            240.5,
+            510,
+            71.5,
+            50
+          ],
+          "hit": false,
+          "name": "Change camera"
+        }
+      ],
+      "setup": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "board": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "canvas": [
+        320,
+        568
+      ],
+      "docWidth": 320,
+      "render": {
+        "frame": 277,
+        "calls": 265,
+        "triangles": 76238,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 515,
+        "textures": 110
+      },
+      "camera": [
+        -1204.7804792553106,
+        10,
+        -1794.5
+      ],
+      "fov": 60,
+      "truckCount": 4,
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "reduced": true
+    },
+    "dock": {
+      "phase": "audit",
+      "view": "dock",
+      "tablePhase": "move",
+      "v": 0,
+      "steer": 0,
+      "brake": 0,
+      "throttle": 0,
+      "x": -1170.7804792553106,
+      "z": -1794.5,
+      "touch": {
+        "gas": false,
+        "brake": false,
+        "right": false
+      },
+      "buttons": [
+        {
+          "key": "left",
+          "rect": [
+            8,
+            454,
+            71.5,
+            50
+          ],
+          "hit": false,
+          "name": "Steer left"
+        },
+        {
+          "key": "right",
+          "rect": [
+            85.5,
+            454,
+            71.5,
+            50
+          ],
+          "hit": false,
+          "name": "Steer right"
+        },
+        {
+          "key": "brake",
+          "rect": [
+            163,
+            454,
+            71.5,
+            50
+          ],
+          "hit": false,
+          "name": "Brake"
+        },
+        {
+          "key": "gas",
+          "rect": [
+            240.5,
+            454,
+            71.5,
+            50
+          ],
+          "hit": false,
+          "name": "Accelerate"
+        },
+        {
+          "key": "KeyR",
+          "rect": [
+            8,
+            510,
+            71.5,
+            50
+          ],
+          "hit": false,
+          "name": "Reverse gear"
+        },
+        {
+          "key": "KeyJ",
+          "rect": [
+            85.5,
+            510,
+            71.5,
+            50
+          ],
+          "hit": false,
+          "name": "Highway autopilot"
+        },
+        {
+          "key": "KeyY",
+          "rect": [
+            163,
+            510,
+            71.5,
+            50
+          ],
+          "hit": false,
+          "name": "Yard dog assistance"
+        },
+        {
+          "key": "KeyV",
+          "rect": [
+            240.5,
+            510,
+            71.5,
+            50
+          ],
+          "hit": false,
+          "name": "Change camera"
+        }
+      ],
+      "setup": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "board": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "canvas": [
+        320,
+        568
+      ],
+      "docWidth": 320,
+      "render": {
+        "frame": 278,
+        "calls": 74,
+        "triangles": 70608,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 515,
+        "textures": 110
+      },
+      "camera": [
+        -1175.5554792553107,
+        36,
+        -1794.5
+      ],
+      "fov": 60,
+      "truckCount": 4,
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "reduced": true
+    }
+  },
+  "finishedMs": {
+    "samples": [
+      3.799999998882413,
+      4.599999999627471,
+      5.400000000372529,
+      6.599999999627471,
+      7.400000000372529,
+      8.5,
+      12.200000001117587
+    ],
+    "p50": 6.599999999627471,
+    "p95": 12.200000001117587
+  },
+  "wheels": {
+    "30": 0.3812133092304715,
+    "60": 0.38121330923046814,
+    "reverse": 0.6933059511566364,
+    "steer": 0.25,
+    "nested": true
+  }
+}

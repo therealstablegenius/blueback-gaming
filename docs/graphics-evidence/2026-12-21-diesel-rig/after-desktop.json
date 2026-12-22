@@ -1,0 +1,791 @@
+{
+  "version": "after",
+  "profile": "desktop",
+  "viewport": [
+    960,
+    540
+  ],
+  "dpr": 1,
+  "browser": "158.0.8127.0",
+  "host": {
+    "cpu": "AMD EPYC 9V74 80-Core Processor",
+    "platform": "linux",
+    "arch": "x64"
+  },
+  "errors": [],
+  "shader": [],
+  "missing": [],
+  "problems": [],
+  "sourceSHA256": {
+    "diesel.html": "571fc78066b4cf124b1afd9d965a80352b7758debecbf2534feb0278e3e4b22d",
+    "diesel.css": "c733ca49c2cfcd3c7976e620d8244243fb17a34c54bf7b87f4642149ea564f6d",
+    "diesel.js": "271f6d2322feca6303e090b1532bf0f97ed450245de9d52f6723782f33e640d5"
+  },
+  "readyMs": 1523,
+  "menu": {
+    "phase": "setup",
+    "view": "table",
+    "touch": {},
+    "buttons": [
+      {
+        "key": "sd-start",
+        "rect": [
+          95,
+          557,
+          174.015625,
+          42
+        ],
+        "hit": false,
+        "name": "START YO DIESEL ▸"
+      }
+    ],
+    "setup": [
+      70,
+      27,
+      820,
+      486
+    ],
+    "board": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "canvas": [
+      960,
+      540
+    ],
+    "docWidth": 960,
+    "render": {
+      "frame": 6,
+      "calls": 610,
+      "triangles": 75364,
+      "points": 0,
+      "lines": 36
+    },
+    "memory": {
+      "geometries": 602,
+      "textures": 131
+    },
+    "camera": [
+      -29.691354617062277,
+      2300,
+      2599.8304605225712
+    ],
+    "fov": 60,
+    "truckCount": 0,
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "reduced": false
+  },
+  "menuRepeat": {
+    "phase": "setup",
+    "view": "table",
+    "touch": {},
+    "buttons": [
+      {
+        "key": "sd-start",
+        "rect": [
+          95,
+          557,
+          174.015625,
+          42
+        ],
+        "hit": false,
+        "name": "START YO DIESEL ▸"
+      }
+    ],
+    "setup": [
+      70,
+      27,
+      820,
+      486
+    ],
+    "board": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "canvas": [
+      960,
+      540
+    ],
+    "docWidth": 960,
+    "render": {
+      "frame": 29,
+      "calls": 609,
+      "triangles": 75338,
+      "points": 0,
+      "lines": 108
+    },
+    "memory": {
+      "geometries": 604,
+      "textures": 131
+    },
+    "camera": [
+      65.63002836899443,
+      2300,
+      2599.1715409676763
+    ],
+    "fov": 60,
+    "truckCount": 0,
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "reduced": false
+  },
+  "startMs": 1821,
+  "table": {
+    "phase": "table",
+    "view": "table",
+    "tablePhase": "roll",
+    "v": 0,
+    "steer": 0,
+    "brake": 0,
+    "throttle": 0,
+    "x": -1902.5304832720494,
+    "z": -1845.9619407771256,
+    "touch": {},
+    "buttons": [
+      {
+        "key": "sd-roll",
+        "rect": [
+          371.7265625,
+          443,
+          216.546875,
+          57
+        ],
+        "hit": true,
+        "name": "🎲 ROLL (Space)"
+      }
+    ],
+    "setup": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "board": [
+      648,
+      12,
+      300,
+      300
+    ],
+    "canvas": [
+      960,
+      540
+    ],
+    "docWidth": 960,
+    "render": {
+      "frame": 51,
+      "calls": 865,
+      "triangles": 104386,
+      "points": 0,
+      "lines": 108
+    },
+    "memory": {
+      "geometries": 731,
+      "textures": 137
+    },
+    "camera": [
+      106.77796160254766,
+      2300,
+      2597.8064721830233
+    ],
+    "fov": 60,
+    "truckCount": 4,
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "reduced": false
+  },
+  "broker": {
+    "phase": "table",
+    "view": "table",
+    "tablePhase": "move",
+    "v": 0,
+    "steer": 0,
+    "brake": 0,
+    "throttle": 0,
+    "x": -1902.5304832720494,
+    "z": -1845.9619407771256,
+    "touch": {},
+    "buttons": [
+      {
+        "key": "6 stops to Chicago (#7). Rail freight pays $80,000.",
+        "rect": [
+          185,
+          386,
+          590,
+          43
+        ],
+        "hit": true,
+        "name": "6 stops to Chicago (#7). Rail freight pays $80,000."
+      },
+      {
+        "key": "12 stops to Go to Jail (#13). Move to Jail, stop 19. Miss your next turn. No GO payday.",
+        "rect": [
+          185,
+          437,
+          590,
+          62
+        ],
+        "hit": true,
+        "name": "12 stops to Go to Jail (#13). Move to Jail, stop 19. Miss your next turn. No GO payday."
+      }
+    ],
+    "setup": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "board": [
+      648,
+      12,
+      300,
+      300
+    ],
+    "canvas": [
+      960,
+      540
+    ],
+    "docWidth": 960,
+    "render": {
+      "frame": 107,
+      "calls": 900,
+      "triangles": 104766,
+      "points": 0,
+      "lines": 108
+    },
+    "memory": {
+      "geometries": 774,
+      "textures": 149
+    },
+    "camera": [
+      440.5019118625647,
+      2300,
+      2562.412547901962
+    ],
+    "fov": 60,
+    "truckCount": 4,
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "reduced": false
+  },
+  "drive": {
+    "phase": "drive",
+    "view": "chase",
+    "tablePhase": "move",
+    "v": 0,
+    "steer": 0,
+    "brake": 0,
+    "throttle": 0,
+    "x": -1723.007343518857,
+    "z": -1773.6970597110767,
+    "touch": {},
+    "buttons": [],
+    "setup": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "board": [
+      648,
+      12,
+      300,
+      300
+    ],
+    "canvas": [
+      960,
+      540
+    ],
+    "docWidth": 960,
+    "render": {
+      "frame": 123,
+      "calls": 900,
+      "triangles": 104776,
+      "points": 0,
+      "lines": 108
+    },
+    "memory": {
+      "geometries": 777,
+      "textures": 149
+    },
+    "camera": [
+      540.4953459292158,
+      2300,
+      2543.19971316231
+    ],
+    "fov": 60,
+    "truckCount": 4,
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "reduced": false
+  },
+  "movement": {
+    "phase": "drive",
+    "view": "chase",
+    "tablePhase": "move",
+    "v": 0.4478015748260645,
+    "steer": 0,
+    "brake": 0,
+    "throttle": 1,
+    "x": -1722.9778665572146,
+    "z": -1773.713155349877,
+    "touch": {},
+    "buttons": [],
+    "setup": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "board": [
+      648,
+      12,
+      300,
+      300
+    ],
+    "canvas": [
+      960,
+      540
+    ],
+    "docWidth": 960,
+    "render": {
+      "frame": 148,
+      "calls": 324,
+      "triangles": 77286,
+      "points": 0,
+      "lines": 0
+    },
+    "memory": {
+      "geometries": 779,
+      "textures": 149
+    },
+    "camera": [
+      -1752.8427548482528,
+      10,
+      -1757.405692573487
+    ],
+    "fov": 60,
+    "truckCount": 4,
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "reduced": false
+  },
+  "cam": {
+    "phase": "drive",
+    "view": "cab",
+    "tablePhase": "move",
+    "v": 0.6717009085698977,
+    "steer": 0,
+    "brake": 0,
+    "throttle": 1,
+    "x": -1722.9483896684783,
+    "z": -1773.7292509488677,
+    "touch": {},
+    "buttons": [],
+    "setup": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "board": [
+      648,
+      12,
+      300,
+      300
+    ],
+    "canvas": [
+      960,
+      540
+    ],
+    "docWidth": 960,
+    "render": {
+      "frame": 149,
+      "calls": 324,
+      "triangles": 77286,
+      "points": 0,
+      "lines": 0
+    },
+    "memory": {
+      "geometries": 779,
+      "textures": 149
+    },
+    "camera": [
+      -1752.8347629180796,
+      10,
+      -1757.4100564975217
+    ],
+    "fov": 60,
+    "truckCount": 4,
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "reduced": false
+  },
+  "brakeHeld": {
+    "phase": "drive",
+    "view": "cab",
+    "tablePhase": "move",
+    "v": 0.5735263189556294,
+    "steer": 0,
+    "brake": 1,
+    "throttle": 0,
+    "x": -1722.3896728455052,
+    "z": -1774.0343334157567,
+    "touch": {},
+    "buttons": [],
+    "setup": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "board": [
+      648,
+      12,
+      300,
+      300
+    ],
+    "canvas": [
+      960,
+      540
+    ],
+    "docWidth": 960,
+    "render": {
+      "frame": 171,
+      "calls": 280,
+      "triangles": 73754,
+      "points": 0,
+      "lines": 0
+    },
+    "memory": {
+      "geometries": 779,
+      "textures": 149
+    },
+    "camera": [
+      -1721.7861590172288,
+      3.5,
+      -1773.6802556572356
+    ],
+    "fov": 60,
+    "truckCount": 4,
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "reduced": false
+  },
+  "brakeReleased": true,
+  "raf": {
+    "samples": [
+      233.29999999999563,
+      583.3000000000029,
+      33.30000000000291,
+      450,
+      383.29999999999563,
+      16.700000000004366,
+      383.29999999999563,
+      66.70000000000437,
+      516.5999999999985,
+      350,
+      16.69999999999709,
+      366.59999999999854,
+      83.30000000000291,
+      483.40000000000146,
+      383.29999999999563,
+      599.9000000000015,
+      500,
+      16.700000000004366,
+      416.6999999999971,
+      1449.9000000000015,
+      500,
+      16.599999999998545,
+      900,
+      650,
+      316.59999999999854,
+      100,
+      483.3000000000029,
+      866.6999999999971,
+      683.2000000000044,
+      466.79999999999563,
+      499.90000000000146,
+      1000,
+      566.5999999999985,
+      400,
+      483.3000000000029,
+      50,
+      1199.9000000000015,
+      1266.5999999999913,
+      66.80000000000291,
+      1033.300000000003
+    ],
+    "p50": 450,
+    "p95": 1199.9000000000015,
+    "max": 1449.9000000000015
+  },
+  "views": {
+    "hero": {
+      "phase": "audit",
+      "view": "chase",
+      "tablePhase": "move",
+      "v": 0,
+      "steer": 0,
+      "brake": 0,
+      "throttle": 0,
+      "x": -1170.7804792553106,
+      "z": -1794.5,
+      "touch": {},
+      "buttons": [],
+      "setup": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "board": [
+        648,
+        12,
+        300,
+        300
+      ],
+      "canvas": [
+        960,
+        540
+      ],
+      "docWidth": 960,
+      "render": {
+        "frame": 217,
+        "calls": 384,
+        "triangles": 87108,
+        "points": 0,
+        "lines": 108
+      },
+      "memory": {
+        "geometries": 791,
+        "textures": 149
+      },
+      "camera": [
+        -1159.7804792553106,
+        5.5,
+        -1804.5
+      ],
+      "fov": 60,
+      "truckCount": 4,
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "reduced": false
+    },
+    "rear": {
+      "phase": "audit",
+      "view": "chase",
+      "tablePhase": "move",
+      "v": 0,
+      "steer": 0,
+      "brake": 0,
+      "throttle": 0,
+      "x": -1170.7804792553106,
+      "z": -1794.5,
+      "touch": {},
+      "buttons": [],
+      "setup": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "board": [
+        648,
+        12,
+        300,
+        300
+      ],
+      "canvas": [
+        960,
+        540
+      ],
+      "docWidth": 960,
+      "render": {
+        "frame": 219,
+        "calls": 467,
+        "triangles": 79152,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 870,
+        "textures": 162
+      },
+      "camera": [
+        -1193.7804792553106,
+        5.5,
+        -1804.5
+      ],
+      "fov": 60,
+      "truckCount": 4,
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "reduced": false
+    },
+    "cab": {
+      "phase": "audit",
+      "view": "cab",
+      "tablePhase": "move",
+      "v": 0,
+      "steer": 0,
+      "brake": 0,
+      "throttle": 0,
+      "x": -1170.7804792553106,
+      "z": -1794.5,
+      "touch": {},
+      "buttons": [],
+      "setup": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "board": [
+        648,
+        12,
+        300,
+        300
+      ],
+      "canvas": [
+        960,
+        540
+      ],
+      "docWidth": 960,
+      "render": {
+        "frame": 220,
+        "calls": 347,
+        "triangles": 74516,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 870,
+        "textures": 162
+      },
+      "camera": [
+        -1170.4204792553107,
+        3.5,
+        -1793.9
+      ],
+      "fov": 60,
+      "truckCount": 4,
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "reduced": false
+    },
+    "chase": {
+      "phase": "audit",
+      "view": "chase",
+      "tablePhase": "move",
+      "v": 0,
+      "steer": 0,
+      "brake": 0,
+      "throttle": 0,
+      "x": -1170.7804792553106,
+      "z": -1794.5,
+      "touch": {},
+      "buttons": [],
+      "setup": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "board": [
+        648,
+        12,
+        300,
+        300
+      ],
+      "canvas": [
+        960,
+        540
+      ],
+      "docWidth": 960,
+      "render": {
+        "frame": 221,
+        "calls": 396,
+        "triangles": 78610,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 870,
+        "textures": 162
+      },
+      "camera": [
+        -1204.7804792553106,
+        10,
+        -1794.5
+      ],
+      "fov": 60,
+      "truckCount": 4,
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "reduced": false
+    },
+    "dock": {
+      "phase": "audit",
+      "view": "dock",
+      "tablePhase": "move",
+      "v": 0,
+      "steer": 0,
+      "brake": 0,
+      "throttle": 0,
+      "x": -1170.7804792553106,
+      "z": -1794.5,
+      "touch": {},
+      "buttons": [],
+      "setup": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "board": [
+        648,
+        12,
+        300,
+        300
+      ],
+      "canvas": [
+        960,
+        540
+      ],
+      "docWidth": 960,
+      "render": {
+        "frame": 222,
+        "calls": 74,
+        "triangles": 70608,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 870,
+        "textures": 162
+      },
+      "camera": [
+        -1175.5554792553107,
+        36,
+        -1794.5
+      ],
+      "fov": 60,
+      "truckCount": 4,
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "reduced": false
+    }
+  },
+  "finishedMs": {
+    "samples": [
+      4.200000001117587,
+      5.099999999627471,
+      6,
+      7.400000000372529,
+      13.199999999254942,
+      35.40000000037253,
+      39.59999999962747
+    ],
+    "p50": 7.400000000372529,
+    "p95": 39.59999999962747
+  },
+  "wheels": {
+    "30": 0.3812133092304726,
+    "60": 0.38121330923046814,
+    "reverse": 0.693305951156636,
+    "steer": 0.25,
+    "nested": true
+  }
+}

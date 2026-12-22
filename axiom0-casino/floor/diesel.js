@@ -14,6 +14,7 @@ const record = createRecord({ game: 'Start Yo Diesel', state: () => [{ phase: st
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
+const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const SAVE_KEY = 'bb-truth-ave-v1';
 const loadSave = () => { try { return JSON.parse(localStorage.getItem(SAVE_KEY) || '{}'); } catch { return {}; } };
 const patchSave = (fn) => { const v = loadSave(); fn(v); try { localStorage.setItem(SAVE_KEY, JSON.stringify(v)); } catch { /* */ } return v; };
@@ -152,39 +153,200 @@ function liveryTex(color, name) {
     x.fillStyle = '#12202c'; x.font = 'bold 92px Arial Black, Arial'; x.fillText('TRUCK IT UP!', 40, 128); x.font = 'bold 40px Arial'; x.fillStyle = '#b8860b'; x.fillText('START YO DIESEL · ' + name.toUpperCase(), 44, 182);
   });
 }
+// Original vehicle-specific analytic reflection probe, not a scene-wide light source.
+// Bounded 128×64 LDR source; one PMREM shared by the fleet, with direct-light fallback.
+let rigProbe;
+function reflectionProbe() {
+  if (rigProbe !== undefined) return rigProbe;
+  rigProbe = null;
+  const pixels = new Uint8Array(128 * 64 * 4);
+  for (let y = 0; y < 64; y++) for (let x = 0; x < 128; x++) {
+    const el = -Math.cos((y + .5) * Math.PI / 64); // equirectangular v=0 is the lower hemisphere
+    const horizon = Math.exp(-Math.abs(el) * 5), cloud = Math.max(0, Math.cos(x / 128 * 4 * Math.PI - .5)) * horizon;
+    const rgb = el > 0 ? [50 + 115 * horizon + 28 * cloud, 90 + 90 * horizon + 28 * cloud, 150 + 53 * horizon + 28 * cloud] : [27 + 65 * horizon, 32 + 65 * horizon, 24 + 65 * horizon];
+    pixels.set([...rgb.map(v => Math.round(clamp(v, 0, 255))), 255], (y * 128 + x) * 4);
+  }
+  const source = new THREE.DataTexture(pixels, 128, 64); source.colorSpace = THREE.SRGBColorSpace;
+  source.mapping = THREE.EquirectangularReflectionMapping; source.needsUpdate = true;
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  try { rigProbe = pmrem.fromEquirectangular(source).texture; }
+  catch { /* WebGL fallback: direct lights still work. */ }
+  finally { source.dispose(); pmrem.dispose(); }
+  return rigProbe;
+}
+const vehicleMaterials = [];
+function vehicleMaterial(color, props = {}, physical = false) {
+  const mat = physical ? new THREE.MeshPhysicalMaterial({color, ...props}) : M(color, props);
+  const probe = reflectionProbe();
+  if (probe) { mat.envMap = probe; mat.envMapIntensity = .6; vehicleMaterials.push(mat); }
+  return mat;
+}
+// A beveled solid with radiused corners and real normals, not painted highlights.
+function roundedPanel(w, h, d, radius, material, x = 0, y = 0, z = 0) {
+  const r = Math.min(radius, w * .22, h * .22, d * .22);
+  const s = new THREE.Shape(), a = w / 2 - r, b = h / 2 - r;
+  s.moveTo(-a, -b); s.lineTo(a, -b); s.lineTo(a, b); s.lineTo(-a, b); s.closePath();
+  const geo = new THREE.ExtrudeGeometry(s, {depth:d - 2*r, bevelEnabled:true, bevelThickness:r, bevelSize:r, bevelSegments:2, steps:1, curveSegments:1});
+  geo.translate(0, 0, -(d - 2*r)/2);
+  const m = new THREE.Mesh(geo, material); m.position.set(x,y,z); m.castShadow = m.receiveShadow = true; return m;
+}
+// Batch opaque fixed parts by material. Keep windows, lights, steering and rolling parts separate.
+function batchRigShell(group) {
+  const bins = new Map();
+  for (const m of [...group.children]) {
+    if (!m.isMesh || Array.isArray(m.material) || m.material.transparent || m.userData.dynamic) continue;
+    if (!bins.has(m.material)) bins.set(m.material, []);
+    bins.get(m.material).push(m);
+  }
+  for (const [material, meshes] of bins) {
+    if (meshes.length < 2) continue;
+    const pos = [], norm = [], uv = [];
+    for (const m of meshes) {
+      m.updateMatrix();
+      const geo = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry.clone();
+      geo.applyMatrix4(m.matrix);
+      for (const [key, result] of [['position',pos],['normal',norm],['uv',uv]]) for (const value of geo.attributes[key].array) result.push(value);
+      geo.dispose(); m.geometry.dispose(); group.remove(m);
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3)); geo.setAttribute('normal',new THREE.Float32BufferAttribute(norm,3)); geo.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+    geo.computeBoundingSphere();
+    const mesh = new THREE.Mesh(geo, material); mesh.castShadow = mesh.receiveShadow = !material.isMeshBasicMaterial; group.add(mesh);
+  }
+}
 function buildRig(color, name) {
   const rig = new THREE.Group(), tractor = new THREE.Group(), trailer = new THREE.Group(); rig.add(tractor, trailer);
-  const paint = M(color, { metalness: 0.45, roughness: 0.25 }), chrome = M(0xdfe3e8, { metalness: 1, roughness: 0.12 }), black = M(0x16181b, { roughness: 0.6 }), glass = M(0x0c1420, { metalness: 0.9, roughness: 0.05 });
-  // tractor (forward = +z): long conventional hood, cab, sleeper, chrome stacks, tanks, steps
-  tractor.add(box(2.5, 0.35, 7.6, black, 0, 0.95, -0.4));
-  tractor.add(box(2.3, 1.5, 2.4, paint, 0, 1.95, 2.65)); const hoodTop = box(2.2, 0.25, 2.3, paint, 0, 2.75, 2.55); hoodTop.rotation.x = 0.08; tractor.add(hoodTop);
-  tractor.add(box(1.7, 1.45, 0.12, chrome, 0, 1.95, 3.88)); for (let k = 0; k < 9; k++) tractor.add(box(1.6, 0.04, 0.05, black, 0, 1.35 + k * 0.15, 3.95));
-  tractor.add(box(2.5, 0.35, 0.35, chrome, 0, 0.9, 4.05));
-  tractor.add(box(2.48, 2.3, 1.9, paint, 0, 2.75, 0.55)); tractor.add(box(2.3, 0.95, 0.06, glass, 0, 3.15, 1.52));
-  for (const s of [-1, 1]) { tractor.add(box(0.06, 0.8, 1.0, glass, s * 1.25, 3.15, 0.75)); tractor.add(box(0.12, 0.7, 0.3, chrome, s * 1.4, 3.1, 1.55)); }
-  tractor.add(box(2.48, 3.0, 2.0, paint, 0, 3.1, -1.4)); tractor.add(box(2.5, 0.6, 2.2, paint, 0, 4.4, -0.3));
-  for (const s of [-1, 1]) { const st = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, 3.6, 12), chrome); st.position.set(s * 1.32, 3.6, -2.55); tractor.add(st); const tank = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, 1.6, 16), chrome); tank.rotation.x = Math.PI / 2; tank.position.set(s * 1.25, 0.95, 0.2); tractor.add(tank); }
-  tractor.add(box(2.3, 0.2, 1.6, M(0x3a3d42, { metalness: 0.6 }), 0, 1.3, -3.4)); // fifth wheel
-  const wheels = [], wheelG = new THREE.CylinderGeometry(0.52, 0.52, 0.32, 18), rimM = chrome, tyreM = M(0x0e0e0e, { roughness: 0.95 });
-  const wheel = (parent, x, z, dual) => { const w = new THREE.Group(); const t = new THREE.Mesh(wheelG, tyreM); t.rotation.z = Math.PI / 2; w.add(t); const r = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 0.34, 12), rimM); r.rotation.z = Math.PI / 2; w.add(r); if (dual) { const t2 = t.clone(); t2.position.x = -0.34 * Math.sign(x); w.add(t2); } w.position.set(x, 0.52, z); parent.add(w); wheels.push(w); t.castShadow = true; return w; };
-  const steerL = wheel(tractor, -1.18, 3.0), steerR = wheel(tractor, 1.18, 3.0);
-  for (const z of [-2.7, -4.0]) for (const s of [-1, 1]) wheel(tractor, s * 1.05, z, true);
-  // trailer: 53 ft box hanging off the kingpin (trailer local: kingpin at z=0, rear at z=−16.15)
-  const liv = liveryTex(color, name), sideM = new THREE.MeshStandardMaterial({ map: liv, roughness: 0.5, metalness: 0.1 }), white = M(0xf0f0ee, { roughness: 0.5 });
-  const body = new THREE.Mesh(new THREE.BoxGeometry(2.6, 3.0, 16.0), [sideM, sideM, white, white, white, M(0xc8ccd2, { metalness: 0.5 })]); body.position.set(0, 2.85, -8.0); body.castShadow = true; trailer.add(body);
-  trailer.add(box(2.5, 0.25, 16, black, 0, 1.25, -8)); trailer.add(box(0.2, 1, 0.2, metalM, -0.9, 0.7, -3)); trailer.add(box(0.2, 1, 0.2, metalM, 0.9, 0.7, -3));
-  for (const z of [-13.6, -14.9]) for (const s of [-1, 1]) wheel(trailer, s * 1.05, z, true);
-  const tail = [-1, 1].map((s) => box(0.3, 0.15, 0.05, new THREE.MeshBasicMaterial({ color: 0xff2020 }), s * 1.05, 1.5, -16.05)); tail.forEach((t) => trailer.add(t));
-  rig.userData = { tractor, trailer, wheels, steerL, steerR, tail };
-  rig.traverse((o) => { if (o.isMesh) o.castShadow = true; });
+  const paint = vehicleMaterial(color, {metalness:.12,roughness:.35,clearcoat:.7,clearcoatRoughness:.26}, true);
+  const chrome = vehicleMaterial(0xc1c9cf,{metalness:.85,roughness:.32});
+  const black = M(0x24282c,{roughness:.65}), rubber = M(0x151719,{roughness:.88});
+  const glass = vehicleMaterial(0x9ebccd,{metalness:.08,roughness:.15,transparent:true,opacity:.16,depthWrite:false,side:THREE.DoubleSide});
+  const trim = M(0x373b3f,{roughness:.68}), warm = new THREE.MeshBasicMaterial({color:0xffecd2}), amber = new THREE.MeshBasicMaterial({color:0xffb844});
+  const add = (p,w,h,d,m,x,y,z) => { const part=box(w,h,d,m,x,y,z); if(m.isMeshBasicMaterial)part.castShadow=part.receiveShadow=false;p.add(part); };
+  const panel = (p,w,h,d,r,m,x,y,z) => p.add(roundedPanel(w,h,d,r,m,x,y,z));
+  const cylinder = (parent, radius, depth, material, x,y,z,axis='y',segments=20) => {
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(radius,radius,depth,segments),material);
+    m.position.set(x,y,z); if(axis==='z')m.rotation.x=Math.PI/2; if(axis==='x')m.rotation.z=Math.PI/2; m.castShadow=m.receiveShadow=true;parent.add(m);return m;
+  };
+  // Separate frame, hood and cab shell. The driver sits inside an actual window opening.
+  add(tractor,1.6,.3,9.6,black,0,.9,-.8);
+  panel(tractor,2.18,1.23,2.34,.11,paint,0,2.02,2.72);
+  panel(tractor,1.95,1.35,.19,.035,chrome,0,1.97,3.91);
+  add(tractor,1.76,1.14,.1,black,0,1.97,4.03);
+  for(let k=0;k<9;k++)add(tractor,1.74,.045,.055,chrome,0,1.45+k*.13,4.095);
+  panel(tractor,2.59,.24,.38,.045,chrome,0,.92,4.03);
+  panel(tractor,2.45,1.35,1.9,.11,paint,0,2.015,.55);
+  panel(tractor,2.49,2.6,2.13,.12,paint,0,2.91,-1.48);
+  panel(tractor,2.48,.27,2.1,.1,paint,0,4.02,.55);
+  // Windshield gasket and split glazing; no solid box behind the glass.
+  add(tractor,2.4,.1,.12,black,0,2.75,1.51);
+  add(tractor,2.4,.1,.12,black,0,3.88,1.51);
+  add(tractor,.055,1.08,.1,black,0,3.315,1.52);
+  for(const s of [-1,1]){
+    add(tractor,.14,1.18,.16,paint,s*1.16,3.31,1.48);
+    add(tractor,.12,1.14,.14,paint,s*1.16,3.31,-.37);
+    add(tractor,.12,.1,1.8,black,s*1.18,3.87,.55);
+    add(tractor,.12,.08,1.8,black,s*1.18,2.76,.55);
+    const wind=new THREE.Mesh(new THREE.PlaneGeometry(1.06,1.05),glass);wind.position.set(s*.57,3.315,1.50);tractor.add(wind);
+    const side=new THREE.Mesh(new THREE.PlaneGeometry(1.65,1.05),glass);side.position.set(s*1.19,3.315,.55);side.rotation.y=s*Math.PI/2;tractor.add(side);
+    // Fenders, sealed-beam lamp pockets, running boards, handles, mirrors, stacks, tanks.
+    panel(tractor,.46,.35,.82,.1,paint,s*1.15,1.32,3.02);
+    panel(tractor,.42,.28,.14,.025,black,s*1.0,1.52,3.96);
+    add(tractor,.33,.19,.07,warm,s*1.0,1.52,4.05);
+    add(tractor,.14,.1,.07,amber,s*1.15,1.77,3.98);
+    add(tractor,.34,.12,1.61,black,s*1.22,1.08,.48);
+    add(tractor,.42,.10,1.34,chrome,s*1.36,.83,.48);
+    for(let j=0;j<6;j++)add(tractor,.39,.025,.055,trim,s*1.36,.895,.01+j*.18);
+    add(tractor,.045,.06,.26,chrome,s*1.24,2.52,.14);
+    add(tractor,.37,.07,.08,chrome,s*1.37,3.49,1.20);
+    panel(tractor,.12,.64,.28,.025,black,s*1.60,3.28,1.22);
+    add(tractor,.035,.53,.22,chrome,s*1.66,3.28,1.22);
+    cylinder(tractor,.36,1.55,chrome,s*1.17,1.12,-.42,'z');
+    for(const z of [-.92,.04])cylinder(tractor,.374,.075,black,s*1.17,1.12,z,'z');
+    cylinder(tractor,.105,3.15,chrome,s*1.31,2.97,-1.98,'y');
+    cylinder(tractor,.122,.16,black,s*1.31,4.61,-1.98,'y');
+    add(tractor,.18,.12,.1,amber,s*.9,4.17,1.51);
+  }
+  // Readable cockpit silhouette; gameplay instrumentation remains in the original HUD.
+  const dash=vehicleMaterial(0x42474b,{roughness:.78});
+  panel(tractor,2.23,.22,.56,.055,dash,0,2.79,1.21);
+  panel(tractor,.90,.31,.18,.035,trim,-.59,2.96,1.24);
+  // Physical vent slots and rocker controls; do not duplicate the live speed readout.
+  for(const x of [-.98,.26,.72]){
+    add(tractor,.27,.13,.04,black,x,2.88,.919);
+    for(let j=0;j<4;j++)add(tractor,.25,.012,.035,chrome,x,2.836+j*.026,.892);
+  }
+  for(let j=0;j<5;j++)add(tractor,.047,.07,.04,black,.14+j*.10,2.76,.92);
+  const column=new THREE.Group(),wheelDash=new THREE.Group();column.position.set(-.59,2.84,1.03);column.rotation.x=-.49;column.add(wheelDash);tractor.add(column);
+  const steering=new THREE.Mesh(new THREE.TorusGeometry(.25,.038,12,32),dash);wheelDash.add(steering);
+  add(wheelDash,.42,.05,.055,trim,0,0,0);add(wheelDash,.07,.19,.055,trim,0,-.1,0);
+  panel(wheelDash,.19,.14,.075,.02,dash,0,0,-.015);
+  add(tractor,.54,.16,.57,trim,-.62,2.1,.25);
+  add(tractor,.54,.7,.14,trim,-.62,2.55,-.08);
+  // Visual hitch at the exact simulated kingpin. No changes to core vehicle physics.
+  panel(tractor,1.65,.22,1.55,.045,chrome,0,1.2,-RIG.kingpinBack);
+  for(const s of [-1,1])add(tractor,.32,.38,.07,rubber,s*1.16,.88,-4.4);
+  const wheels=[], tyreGeo=new THREE.CylinderGeometry(RIG.tireR,RIG.tireR,.30,24), rimGeo=new THREE.CylinderGeometry(.33,.33,.34,20), hubGeo=new THREE.CylinderGeometry(.135,.135,.39,16);
+  // The two identical rubber tyres share one mesh on each dual-wheel axle.
+  const dualTyres=new Map();
+  for(const side of [-1,1]){
+    const a=tyreGeo.toNonIndexed();a.rotateZ(Math.PI/2);
+    const b=a.clone().translate(-.32*side,0,0), merged=new THREE.BufferGeometry();
+    for(const key of ['position','normal','uv']){
+      const attr=a.attributes[key],values=new Float32Array(attr.array.length*2);
+      values.set(attr.array);values.set(b.attributes[key].array,attr.array.length);
+      merged.setAttribute(key,new THREE.BufferAttribute(values,attr.itemSize));
+    }
+    merged.computeBoundingSphere();a.dispose();b.dispose();dualTyres.set(side,merged);
+  }
+  function wheel(parent,x,z,dual) {
+    const pivot=new THREE.Group(), roll=new THREE.Group();pivot.position.set(x,RIG.tireR,z);pivot.userData.roll=roll;pivot.add(roll);parent.add(pivot);
+    const make=(geometry,material,offset)=>{const m=new THREE.Mesh(geometry,material);m.rotation.z=Math.PI/2;m.position.x=offset;m.castShadow=true;roll.add(m);};
+    if(dual){const pair=new THREE.Mesh(dualTyres.get(Math.sign(x)),rubber);pair.castShadow=true;roll.add(pair);}else make(tyreGeo,rubber,0);
+    make(rimGeo,chrome,0);make(hubGeo,trim,0);
+    wheels.push(pivot);return pivot;
+  }
+  const steerL=wheel(tractor,-1.18,3,false),steerR=wheel(tractor,1.18,3,false);
+  for(const z of [-2.7,-4])for(const s of [-1,1])wheel(tractor,s*1.11,z,true);
+  // Box trailer, original livery, rear door hardware and real tandem axle placement.
+  const liv=liveryTex(color,name),sideM=new THREE.MeshStandardMaterial({map:liv,roughness:.62,metalness:.1}),white=M(0xe4e3de,{roughness:.65}),door=vehicleMaterial(0xafb4b7,{metalness:.48,roughness:.43});
+  const redReflector=M(0xb72c37,{roughness:.34}),len=RIG.trailerLen, body=new THREE.Mesh(new THREE.BoxGeometry(2.58,3,len-.15),[sideM,sideM,white,white,white,door]);body.position.set(0,2.85,-(len-.15)/2);body.castShadow=body.receiveShadow=true;trailer.add(body);
+  add(trailer,2.47,.22,len-.12,black,0,1.26,-(len-.12)/2);
+  for(const s of [-1,1]){
+    add(trailer,.06,.12,len,chrome,s*1.3,1.43,-len/2);add(trailer,.06,.075,len,chrome,s*1.3,4.36,-len/2);
+    add(trailer,.085,3.03,.085,chrome,s*1.27,2.85,-len);
+    add(trailer,.13,.85,.13,chrome,s*.87,.78,-3);add(trailer,.34,.09,.27,trim,s*.87,.39,-3);
+    add(trailer,.34,.42,.075,rubber,s*1.1,.77,-RIG.trailerAxleBack-1.28);
+    for(let j=0;j<8;j++)add(trailer,.018,.07,.66,j%2?white:redReflector,s*1.315,1.46,-1.3-j*1.8);
+    add(trailer,1.19,2.82,.08,door,s*.63,2.84,-len);
+    for(const x of [.35,1.0]){cylinder(trailer,.032,2.65,chrome,s*x,2.88,-len-.08);add(trailer,.23,.065,.1,chrome,s*x,1.9,-len-.13);}
+    for(let j=0;j<3;j++)add(trailer,.22,.12,.07,trim,s*1.21,1.6+j*1.15,-len-.07);
+  }
+  add(trailer,2.57,.12,.09,chrome,0,4.34,-len);add(trailer,2.48,.15,.09,chrome,0,1.42,-len);add(trailer,2.5,.17,.17,chrome,0,.67,-len-.05);
+  add(trailer,2.44,.064,.035,white,0,.68,-len-.15);
+  for(const z of [-RIG.trailerAxleBack+.65,-RIG.trailerAxleBack-.65])for(const s of [-1,1])wheel(trailer,s*1.11,z,true);
+  const tail=[-1,1].map(s=>box(.25,.16,.05,new THREE.MeshBasicMaterial({color:0xff2020}),s*1.05,1.40,-len-.11));tail.forEach(m=>{m.castShadow=false;m.userData.dynamic=true;trailer.add(m);});
+  batchRigShell(tractor);batchRigShell(trailer);
+  rig.userData={tractor,trailer,wheels,steerL,steerR,tail,wheelDash};
   return rig;
 }
-function poseRig(rig, t) {
-  const u = rig.userData; u.tractor.position.set(t.x, 0.3, t.z); u.tractor.rotation.y = t.hdg;
-  const r = t.trailerRear(); u.trailer.position.set(r.kx, 0.3, r.kz); u.trailer.rotation.y = t.trailerHdg;
-  for (const w of u.wheels) w.children[0].rotation.x += 0; // the tyres turn via the group below
-  u.spin = (u.spin || 0) + t.v * 0.016 / 0.52; for (const w of u.wheels) w.rotation.x = u.spin;
-  u.steerL.rotation.y = u.steerR.rotation.y = t.steer; u.tail.forEach((m) => m.material.color.set(t.brake > 0.1 ? 0xff3030 : 0x801010));
+function poseRig(rig,t) {
+  const u=rig.userData;u.tractor.position.set(t.x,.3,t.z);u.tractor.rotation.y=t.hdg;
+  const r=t.trailerRear();u.trailer.position.set(r.kx,.3,r.kz);u.trailer.rotation.y=t.trailerHdg;
+  u.steerL.rotation.y=u.steerR.rotation.y=t.steer;
+  u.wheelDash.rotation.z=-t.steer*3.5;
+  // Steer about the vertical pivot; roll about the axle by measured contact travel.
+  // Park/teleport updates reset the location without artificially spinning the wheels.
+  for(const w of u.wheels){
+    const h=w.parent.rotation.y,c=Math.cos(h),s=Math.sin(h);
+    const x=w.parent.position.x+c*w.position.x+s*w.position.z,z=w.parent.position.z-s*w.position.x+c*w.position.z;
+    const prev=w.userData.contact,angle=h+w.rotation.y;
+    if(prev && Math.abs(t.v)>.001 && Math.hypot(x-prev.x,z-prev.z)<100){
+      const travel=(x-prev.x)*Math.sin(angle)+(z-prev.z)*Math.cos(angle);
+      w.userData.roll.rotation.x=wrap(w.userData.roll.rotation.x+travel/RIG.tireR);
+    }
+    w.userData.contact={x,z};
+  }
+  u.tail.forEach(m=>m.material.color.set(t.brake>.1?0xff3030:0x801010));
 }
 
 /* ---------------- dice ---------------- */
@@ -196,7 +358,7 @@ let diceAnim = null;
 function rollDice(vals, done) { diceAnim = { t: 0, vals, done, spin: dice.map(() => new THREE.Vector3(rnd(6, 12), rnd(6, 12), rnd(6, 12))) }; }
 function diceFrame(dt) {
   if (!diceAnim) return; const a = diceAnim; a.t += dt; const f = Math.min(1, a.t / 1.5);
-  dice.forEach((d, k) => { d.position.y = 32 + Math.abs(Math.sin(f * Math.PI * 3)) * 140 * (1 - f); if (f < 1) d.rotation.set(d.rotation.x + a.spin[k].x * dt * (1 - f), d.rotation.y + a.spin[k].y * dt * (1 - f), d.rotation.z + a.spin[k].z * dt * (1 - f)); else { d.rotation.copy(FACE_UP[a.vals[k]]); d.rotation.y += k * 0.4; } });
+  dice.forEach((d, k) => { d.position.y = reducedMotion.matches ? 32 : 32 + Math.abs(Math.sin(f * Math.PI * 3)) * 140 * (1 - f); if (f < 1 && !reducedMotion.matches) d.rotation.set(d.rotation.x + a.spin[k].x * dt * (1 - f), d.rotation.y + a.spin[k].y * dt * (1 - f), d.rotation.z + a.spin[k].z * dt * (1 - f)); else { d.rotation.copy(FACE_UP[a.vals[k]]); d.rotation.y += k * 0.4; } });
   if (f >= 1) { diceAnim = null; setTimeout(a.done, 350); }
 }
 
@@ -407,9 +569,22 @@ addEventListener('keydown', (e) => {
   if (e.code === 'KeyP') t.park = !t.park;
   if (e.code === 'KeyH') document.body.classList.toggle('sd-help');
 });
-addEventListener('keyup', (e) => keys.delete(e.code)); addEventListener('blur', () => keys.clear());
-st.touch = {}; document.querySelectorAll('[data-t]').forEach((b) => { const k = b.dataset.t; b.addEventListener('pointerdown', (e) => { e.preventDefault(); st.touch[k] = true; }); for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) b.addEventListener(ev, () => { st.touch[k] = false; }); });
-document.querySelectorAll('[data-k]').forEach((b) => b.addEventListener('click', () => dispatchEvent(new KeyboardEvent('keydown', { code: b.dataset.k }))));
+addEventListener('keyup', (e) => keys.delete(e.code));
+st.touch = {};
+const held = new Map();
+const clearHeld = () => { keys.clear(); held.clear(); for (const k of Object.keys(st.touch)) st.touch[k] = false; };
+addEventListener('blur', clearHeld);
+document.addEventListener('visibilitychange', () => { if (document.hidden) clearHeld(); });
+document.querySelectorAll('[data-t]').forEach(b => {
+  const k = b.dataset.t;
+  const release = e => { if (held.get(k) === e.pointerId) { held.delete(k); st.touch[k] = false; } };
+  b.addEventListener('pointerdown', e => { if (e.button !== 0 || held.has(k)) return; e.preventDefault(); held.set(k,e.pointerId); b.setPointerCapture(e.pointerId); st.touch[k] = true; });
+  for (const ev of ['pointerup','pointercancel','lostpointercapture']) b.addEventListener(ev,release);
+});
+document.querySelectorAll('[data-k]').forEach(b => b.addEventListener('click', () => {
+  dispatchEvent(new KeyboardEvent('keydown',{code:b.dataset.k}));
+  dispatchEvent(new KeyboardEvent('keyup',{code:b.dataset.k}));
+}));
 let drag = null; renderer.domElement.addEventListener('pointerdown', (e) => { drag = e.clientX; }); addEventListener('pointerup', () => { drag = null; }); addEventListener('pointermove', (e) => { if (drag === null) return; st.look -= (e.clientX - drag) * 0.005; drag = e.clientX; });
 
 /* ---------------- the board panel: tokens on the real board art ---------------- */
@@ -429,18 +604,21 @@ const rain = new THREE.Points(new THREE.BufferGeometry().setAttribute('position'
 function loop(now) {
   requestAnimationFrame(loop); const raw = (now - last) / 1000, dt = Math.min(0.05, raw); last = now; record.frame(raw, dt); st.t += dt;
   diceFrame(dt); if (st.phase === 'auto') autoFrame(dt); if (st.phase === 'drive') driveFrame(dt);
-  for (const d of depots) for (const l of d.lights || []) l.material.color.set(Math.floor(st.t * 4) % 2 ? 0xff2a2a : 0x2a5aff);
+  for (const d of depots) for (const l of d.lights || []) l.material.color.set(reducedMotion.matches || Math.floor(st.t * 4) % 2 ? 0xff2a2a : 0x2a5aff);
   const D = st.drive, k = D ? D.k : st.follow ?? 0, t = trucks[k];
-  if (st.cam === 'table' || !t) { const a = st.t * 0.05 + st.look; camera.position.set(Math.sin(a) * 2600, 2300, Math.cos(a) * 2600); camera.lookAt(0, 0, 0); }
-  else if (st.cam === 'cab') { camera.position.set(t.x + Math.sin(t.hdg) * 1.0 - Math.cos(t.hdg) * 0.6, 3.3, t.z + Math.cos(t.hdg) * 1.0 + Math.sin(t.hdg) * 0.6); camera.rotation.set(0, t.hdg + Math.PI + st.look, 0, 'YXZ'); }
+  if (st.cam === 'table' || !t) { const a = (reducedMotion.matches ? 0 : st.t * 0.05) + st.look; camera.position.set(Math.sin(a) * 2600, 2300, Math.cos(a) * 2600); camera.lookAt(0, 0, 0); }
+  else if (st.cam === 'cab') { camera.position.set(t.x + Math.sin(t.hdg) * .36 - Math.cos(t.hdg) * 0.6, 3.5, t.z + Math.cos(t.hdg) * .36 + Math.sin(t.hdg) * 0.6); camera.rotation.set(0, t.hdg + Math.PI + st.look, 0, 'YXZ'); }
   else if (st.cam === 'dock') { const r = t.trailerRear(); camera.position.set((t.x + r.x) / 2 + Math.sin(t.hdg) * 6, 36, (t.z + r.z) / 2 + Math.cos(t.hdg) * 6); camera.lookAt((t.x + r.x) / 2, 0, (t.z + r.z) / 2); }
   else { const h = t.trailerHdg + st.look, target = new THREE.Vector3(t.x - Math.sin(h) * 34, 10, t.z - Math.cos(h) * 34); if (camera.position.distanceTo(target) > 200) camera.position.copy(target); else camera.position.lerp(target, Math.min(1, dt * 3)); camera.lookAt(t.x + Math.sin(t.hdg) * 8, 2.5, t.z + Math.cos(t.hdg) * 8); }
   if (st.cam === 'table') { scene.fog.near = 3000; scene.fog.far = 14000; if (camera.near !== 20) { camera.near = 20; camera.updateProjectionMatrix(); } } else { scene.fog.near = 400; scene.fog.far = 5200; if (camera.near !== 0.3) { camera.near = 0.3; camera.updateProjectionMatrix(); } }
+  const fov = st.cam === 'cab' ? Math.min(83, 60 + Math.max(0, 1-camera.aspect)*43) : 60;
+  if (camera.fov !== fov) { camera.fov = fov; camera.updateProjectionMatrix(); }
   // storm weather near the storm stops
   const storm = t && st.cam !== 'table' && depots.some((d) => d.storm && Math.hypot(d.lotC.x - t.x, d.lotC.z - t.z) < 500);
   rain.visible = !!storm; if (storm) { rain.position.copy(camera.position); const p = rain.geometry.attributes.position; for (let i = 0; i < p.count; i++) { let y = p.getY(i) - dt * 30; if (y < -20) y = 30; p.setY(i, y); } p.needsUpdate = true; }
   if (storm) { scene.background.set(0x5a6470); hemi.intensity = 0.55; sun.intensity = 0.6; } else if (st.wasStorm) kcSky.refresh(); st.wasStorm = !!storm; // a stop's storm, else the real KC sky
   const fx = t && st.cam !== 'table' ? t : { x: 0, z: 0 }; sun.position.set(fx.x + 120, 300, fx.z + 80); sun.target.position.set(fx.x, 0, fx.z);
+  for(const mat of vehicleMaterials) mat.envMapIntensity = .08 + .7 * clamp(sun.intensity / 2.5,0,1);
   soundFrame(D ? t : null);
   renderer.render(scene, camera);
 }

@@ -1,0 +1,13 @@
+2026-12-21 20:47 CST / 2026-12-22 02:47 UTC
+Live https://bluebackgaming.com/build.json: commit 2fa63dabd47564ac89d318701409732a2501e147 (also reconfirmed approximately 21:00 CST), build timestamp 2026-12-22T02:41:59.920Z.
+Live HTTP asset SHA-256 matched the fetched main source exactly:
+phone-hud.js 2ff67287a9bb5bfd059b5a5bea2b0f4849899d8fe06d9761a831f0aaadd14e4c
+diesel.css 13d868f9001995f27629e9f121d4c876fd4ef2d4a461f75475be2ab4d709e01b
+diesel-core.js e5d95448c777922e223cb765b60e736a2cd2adad68d6afe56a1eff9763741530
+diesel.js 3ef595dbdcc84431ca61b7a1b83887c712b597c54110185a555fd3adcaf02f61
+diesel.html 035dbe8ab109c703475a748295892a96492d7f5804ddbb5d137a06c7f5f3239d
+truck-it-up-board.webp 47732bf2720bae754bdf6addaad31d7d031acb95640bc1b2a3ad08b3acd811c6
+The live interactive browser navigation to /start-yo-diesel?sky=day&wx=clear timed out; retry to recover the browser tab also timed out. No direct production scene screenshot or gameplay session was obtained. The paired screenshots are of the local full build with the above production-matching diesel baseline files, not production browser captures.
+
+2026-12-21 21:06 CST / 2026-12-22 03:06 UTC
+Build advanced normally to c9639194eecb56c954cfae38aeae0ed645df6aef (builtAt 2026-12-22T03:02:51.499Z). Re-fetched all six production files and compared to this new main commit; each SHA-256 remains exactly as listed above. No candidate vehicle asset was deployed.

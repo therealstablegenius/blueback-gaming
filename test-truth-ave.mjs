@@ -1462,3 +1462,24 @@ test('Show-Me Bullet: every moment on the clock has a question', async () => {
  const B = await floor('bullet-train-core.js'); const s = B.quizSlot();
  for (let i = s; i < s + 5000; i++) assert.ok(B.QUESTIONS[B.questionFor(i)], 'slot ' + i);
 });
+
+test('Start Yo Diesel vehicle visuals keep simulation dimensions and separate rolling/steering axes', async () => {
+ const fs = await import('node:fs');
+ const js = fs.readFileSync('axiom0-casino/floor/diesel.js','utf8');
+ const html = fs.readFileSync('axiom0-casino/floor/diesel.html','utf8');
+ const css = fs.readFileSync('axiom0-casino/floor/diesel.css','utf8');
+ assert.match(js,/PlaneGeometry\(1\.06,1\.05\),glass/);
+ assert.match(js,/\.position\.set\(x,RIG\.tireR,z\)/);
+ assert.match(js,/w\.userData\.roll\.rotation\.x=wrap\(w\.userData\.roll\.rotation\.x\+travel\/RIG\.tireR\)/);
+ assert.match(js,/u\.steerL\.rotation\.y=u\.steerR\.rotation\.y=t\.steer/);
+ assert.match(js,/RIG\.trailerAxleBack\+\.65,-RIG\.trailerAxleBack-\.65/);
+ assert.match(js,/PMREMGenerator/);
+ assert.match(js,/reducedMotion\.matches \? 0 : st\.t \* 0\.05/);
+ assert.match(js,/lostpointercapture/);
+ assert.match(js,/visibilitychange/);
+ assert.doesNotMatch(js,/t\.v \* 0\.016/);
+ assert.match(html,/role="group" aria-label="Driving controls"/);
+ assert.match(html,/data-k="KeyV" aria-label="Change camera"/);
+ assert.match(css,/minmax\(44px,1fr\)/);
+ assert.match(css,/:focus-visible/);
+});

@@ -1,0 +1,7 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> axiom-vlt@4.0.0 build:casino
+> node deploy/build-casino.mjs
+
+Built full casino: /workspace/scratch/0e4cfd8c1c80/diesel-integration-work/dist-casino
+Floor uses existing checked-in Blueback opening; separate HRM cut not in source.

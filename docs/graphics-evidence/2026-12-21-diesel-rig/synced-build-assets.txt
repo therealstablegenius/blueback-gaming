@@ -1,0 +1,15 @@
+Rebase source parent: c9639194eecb56c954cfae38aeae0ed645df6aef
+Fresh full casino build in separate integration worktree, after rebase. All checks passed, 39/39 core/unit, 22/22 Peer Pay mock transport, 99/99 release, 5/5 SaaS.
+Compared actual freshly built files byte-for-byte to the inspected candidate build:
+IDENTICAL diesel.js
+IDENTICAL diesel.css
+IDENTICAL diesel.html
+IDENTICAL diesel-core.js
+IDENTICAL kc-kit.js
+IDENTICAL kc-sky.js
+IDENTICAL run-record.js
+IDENTICAL phone-hud.js
+IDENTICAL phone-hud.css
+IDENTICAL three.module.js
+IDENTICAL truck-it-up-board.webp
+The upstream commit shipped unrelated street-talk and voice changes. This candidate's diff against its new parent does not modify those, any game core, or the backend.
