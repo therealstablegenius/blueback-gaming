@@ -98,14 +98,20 @@ test('GPS mapper: origin is zero, east/north signs are right, distances are plau
   const l = GPSMapper.downrangeAndBearing(...CITY_GPS.eu[0], ...CITY_GPS.eu[1]); assert.ok(l.meters > 330e3 && l.meters < 360e3, 'London to Paris');
 });
 test('both routes: nine missions, eight real-highway legs, nine coordinates, highlights inside each leg', () => {
-  for (const k of ['us', 'eu']) { const R = ROUTES[k]; assert.equal(R.missions.length, 9); assert.equal(R.legs.length, 8); assert.equal(CITY_GPS[k].length, 9);
-    R.legs.forEach((lg, i) => { assert.ok(lg.hwy && lg.hl.length >= 3); const lm = legMission(lg, 'ROAD', CITY_GPS[k][i], CITY_GPS[k][i + 1]); assert.ok(lm.highlights.every((h) => h.s > 0 && h.s < lm.length)); assert.ok(lm.roadKm > 50); }); }
+  for (const k of ['us', 'eu', 'uk']) { const R = ROUTES[k]; assert.equal(R.missions.length, 9); assert.equal(R.legs.length, 8); assert.equal(CITY_GPS[k].length, 9);
+    R.legs.forEach((lg, i) => { assert.ok(lg.hwy && lg.hl.length >= 3); const lm = legMission(lg, 'ROAD', CITY_GPS[k][i], CITY_GPS[k][i + 1]); assert.ok(lm.highlights.every((h) => h.s > 0 && h.s < lm.length)); assert.ok(lm.roadKm > 15); }); }
   assert.equal(EU_MISSIONS[8].goal, 'boss'); assert.equal(US_LEGS.length, EU_LEGS.length);
 });
 test('Europe missions and every leg play without NaN, and a leg can be driven to its end', () => {
-  const sets = [...ROUTES.eu.missions.map((m) => m), ...ROUTES.eu.legs.map((l) => legMission(l)), ...ROUTES.us.legs.map((l) => legMission(l))];
+  const sets = [...ROUTES.eu.missions, ...ROUTES.uk.missions, ...ROUTES.eu.legs.map((l) => legMission(l)), ...ROUTES.uk.legs.map((l) => legMission(l)), ...ROUTES.us.legs.map((l) => legMission(l))];
   sets.forEach((def, idx) => { const g = new Gate70({rng: seeded(idx + 3), mission: 0, def, set: ROUTES.eu.missions});
     for (let t = 0; t < 60 * 60 && !g.over; t++) { g.update(1 / 60, {steer: Math.sin(t / 90), gas: 1, brake: 0, nitro: 0, stake: t % 40 === 0, horn: false, holy: false}); assert.ok(Number.isFinite(g.p.s) && Number.isFinite(g.p.d)); } });
   const leg = legMission(US_LEGS[0]); const g = new Gate70({rng: seeded(9), mission: 0, def: leg}); let wins = 0;
   for (let t = 0; t < 60 * 120 && !g.over; t++) g.update(1 / 60, {steer: 0, gas: 1, brake: 0, nitro: 0, stake: false, horn: false, holy: false}); assert.ok(g.won || g.over);
+});
+test('Britain: London, then the cities of its orbit, finishing at Coventry; GPS legs are sane', () => {
+  assert.equal(ROUTES.uk.missions[0].city, 'LONDON'); assert.equal(ROUTES.uk.missions[8].city, 'COVENTRY');
+  const cities = ROUTES.uk.missions.map((m) => m.city).join(' '); for (const c of ['CANTERBURY', 'BRIGHTON', 'SOUTHAMPTON', 'BATH', 'BRISTOL', 'OXFORD', 'BIRMINGHAM']) assert.ok(cities.includes(c), c);
+  const hl = ROUTES.uk.legs.flatMap((l) => l.hl.map((h) => h[1])).join(' '); for (const c of ['Reading', 'Greenwich', 'Croydon']) assert.ok(hl.includes(c), c);
+  const d = GPSMapper.downrangeAndBearing(...CITY_GPS.uk[0], ...CITY_GPS.uk[4]); assert.ok(d.meters > 150e3 && d.meters < 185e3, 'London to Bath straight line');
 });

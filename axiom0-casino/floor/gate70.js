@@ -26,7 +26,7 @@ const head = new THREE.SpotLight(0xfff0cc, 3.5, 160, 0.5, 0.5, 1); scene.add(hea
 const bend = (s, k) => k * (16 * Math.sin(2 * Math.PI * s / PERIOD) + 9 * Math.sin(2 * Math.PI * 3 * s / PERIOD + 1));
 const bendD = (s, k) => k * (16 * 2 * Math.PI / PERIOD * Math.cos(2 * Math.PI * s / PERIOD) + 9 * 6 * Math.PI / PERIOD * Math.cos(2 * Math.PI * 3 * s / PERIOD + 1));
 const BEND_K = [1, 0.5, 1.2, 0.6, 0.25, 0.7, 0.2, 0.8, 1];
-let K = 1, mission = 0, G = null, camS = 0, route = params.get('route') === 'eu' ? 'eu' : 'us', signs = [], legMode = false;
+let K = 1, mission = 0, G = null, camS = 0, route = ['eu', 'uk'].includes(params.get('route')) ? params.get('route') : 'us', signs = [], legMode = false;
 const live = new LiveGPS(), compass = (b) => ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][Math.round(b / 45) % 8];
 const SET = () => ROUTES[route].missions, key = (id) => (route === 'us' ? id : route + id);
 const wx = (s, d) => d + bend(s, K), wz = (s) => -s;
@@ -186,7 +186,7 @@ function startLeg(i) { // the real highway between mission i and i+1
 let legIdx = 0;
 function legHud() {
   const m = G.m, a = m.from, b = m.to; if (!a || !b) return; const f = Math.min(1, G.p.s / m.length), lat = a[0] + (b[0] - a[0]) * f, lon = a[1] + (b[1] - a[1]) * f;
-  const r = GPSMapper.downrangeAndBearing(lat, lon, b[0], b[1]), unit = route === 'us' ? 'mi' : 'km', left = Math.round(m.roadKm * (1 - f) * (route === 'us' ? 0.621371 : 1));
+  const r = GPSMapper.downrangeAndBearing(lat, lon, b[0], b[1]), unit = route === 'eu' ? 'km' : 'mi', left = Math.round(m.roadKm * (1 - f) * (route === 'eu' ? 1 : 0.621371));
   $('h-city').textContent = m.city + ' · ' + left + ' ' + unit + ' to go · heading ' + String(Math.round(r.bearing)).padStart(3, '0') + '° ' + compass(r.bearing);
 }
 function signTex(text) { const c = document.createElement('canvas'); c.width = 512; c.height = 128; const g = c.getContext('2d'); g.fillStyle = '#0b5d2a'; g.fillRect(0, 0, 512, 128); g.strokeStyle = '#fff'; g.lineWidth = 6; g.strokeRect(6, 6, 500, 116); g.fillStyle = '#fff'; g.font = 'bold 38px sans-serif'; g.textAlign = 'center'; g.fillText('HIGHLIGHT', 256, 44); g.font = 'bold 34px sans-serif'; g.fillText(text.length > 26 ? text.slice(0, 25) + '…' : text, 256, 94); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
