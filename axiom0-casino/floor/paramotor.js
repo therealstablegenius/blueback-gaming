@@ -32,28 +32,168 @@ const clamp = THREE.MathUtils.clamp;
 const toast = (msg, ms = 3800) => { const el = $('pm-toast'); el.textContent = msg; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { el.hidden = true; }, ms); };
 
 /* ---------------- renderer, sky, real Missouri ---------------- */
+const lowGraphics = params.get('quality') === 'low' || matchMedia('(pointer: coarse)').matches;
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const renderer = new THREE.WebGLRenderer({ antialias: true, logarithmicDepthBuffer: true, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.setPixelRatio(Math.min(devicePixelRatio, lowGraphics ? 1 : 2)); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
 $('stage').append(renderer.domElement);
 const scene = new THREE.Scene(), SKY = new THREE.Color(0x9cc4e4); scene.background = SKY; scene.fog = new THREE.Fog(SKY, 900, 16000);
 const camera = new THREE.PerspectiveCamera(62, innerWidth / innerHeight, 0.1, 400000);
 scene.add(new THREE.HemisphereLight(0xdfeeff, 0x4a5a3a, 1.1));
-const sun = new THREE.DirectionalLight(0xfff1d6, 2.4); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
+const sun = new THREE.DirectionalLight(0xfff1d6, 2.4); sun.castShadow = true; sun.shadow.mapSize.set(lowGraphics ? 1024 : 2048, lowGraphics ? 1024 : 2048);
 Object.assign(sun.shadow.camera, { left: -60, right: 60, top: 60, bottom: -60, near: 1, far: 900 }); sun.shadow.bias = -0.0004; scene.add(sun, sun.target);
 const resize = () => { renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); };
 addEventListener('resize', resize); resize();
 const terrain = new Terrain({ enabled: !params.has('flat') });
-const missouri = buildMissouri(scene, { terrain: terrain.enabled });
+// An original aerial fallback mosaic in approximately 4 km repeat tiles.
+// Agricultural parcels, irregular hedgerows and muted soil/vegetation color;
+// never presented as real aerial data. A local PRNG cannot alter gameplay RNG.
+function makeAerialFallback() {
+  const size=lowGraphics?1024:2048, canvas=document.createElement('canvas'); canvas.width=canvas.height=size;
+  const g=canvas.getContext('2d'), scale=size/1024;
+  g.scale(scale,scale);
+  let seed=0x9e3779b9; const next=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+  const palette=['#61714b','#697750','#746d4b','#8b7d56','#81754e','#536746','#60694b','#928566','#6e7759','#73664d','#7a8152'];
+  g.fillStyle='#566047';g.fillRect(0,0,1024,1024);
+  const rows=[0,154,340,493,710,878,1024];
+  for(let r=0;r<rows.length-1;r++){
+    let x=0; const y0=rows[r], y1=rows[r+1];
+    while(x<1024){
+      const width=Math.min(1024-x,100+next()*150);
+      const inset=2.1+next()*2.2, lean=(next()-.5)*15;
+      const edge=x+width, left=x+inset, right=edge-inset;
+      const pts=[[left,y0+inset],[right,y0+inset],[right+lean,y1-inset],[left+lean,y1-inset]];
+      g.save();g.beginPath();for(let i=0;i<pts.length;i++)i?g.lineTo(...pts[i]):g.moveTo(...pts[i]);g.closePath();g.clip();
+      g.fillStyle=palette[Math.floor(next()*palette.length)];g.fillRect(x-18,y0,width+36,y1-y0);
+      // Low-contrast crop row structure plus multi-scale irregular variation.
+      const pitch=3.3+next()*3.7;g.strokeStyle='rgba(34,43,29,.10)';g.lineWidth=.55;
+      g.beginPath();for(let k=x-24;k<edge+28;k+=pitch){g.moveTo(k,y0);g.lineTo(k+lean,y1);}g.stroke();
+      for(let n=0;n<23;n++){const cx=x+next()*width,cy=y0+next()*(y1-y0),rad=12+next()*34;
+        const grad=g.createRadialGradient(cx,cy,0,cx,cy,rad);
+        grad.addColorStop(0,next()>.5?'rgba(172,153,94,.16)':'rgba(36,48,30,.15)');grad.addColorStop(1,'rgba(110,115,78,0)');
+        g.fillStyle=grad;g.fillRect(cx-rad,cy-rad,rad*2,rad*2);
+      }
+      g.restore();
+      // Parcel tracks and a handful of compact roadside hedge/tree canopies.
+      g.strokeStyle='rgba(147,135,101,.46)';g.lineWidth=1.4;g.beginPath();g.moveTo(edge,y0);g.lineTo(edge+lean,y1);g.stroke();
+      if(next()>.35)for(let n=0;n<Math.ceil((y1-y0)/10);n++){
+        const yy=y0+5+n*10,xx=edge+lean*(yy-y0)/(y1-y0)+(next()-.5)*2.5;
+        g.fillStyle=palette[Math.floor(next()*4)];g.beginPath();g.ellipse(xx,yy,1.8+next()*2.1,2+next()*2.2,0,0,Math.PI*2);g.fill();
+      }
+      x=edge;
+    }
+    g.fillStyle='#7b7457';g.fillRect(0,y1-1.2,1024,2.4);
+  }
+  // Tile borders share the same narrow track, suppressing visible hard seams.
+  g.strokeStyle='#74735b';g.lineWidth=2;g.strokeRect(0,0,1024,1024);
+  const t=new THREE.CanvasTexture(canvas);t.colorSpace=THREE.SRGBColorSpace;t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(225,130);
+  t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy());return t;
+}
+const missouri = buildMissouri(scene, { terrain: terrain.enabled, farmTexture:makeAerialFallback() });
 const fallbackTex = missouri.farm.clone(); fallbackTex.repeat.set(10, 10); fallbackTex.needsUpdate = true;
 const imagery = new ImageryGround(scene, { enabled: !params.has('noimagery'), terrain, fallback: terrain.enabled ? fallbackTex : null, anisotropy: renderer.capabilities.getMaxAnisotropy() });
-const estates = Object.fromEntries(ESTATES.map((e) => { const b = buildEstate(e, { low: true }); scene.add(b.root); b.pad = terrain.addPad(e.x, e.z - 170, 900, 700); terrain.load(e.lon, e.lat, 12); return [e.id, b]; }));
+// Original seamless mown-grass surface: muted leaf/soil tones, subtle broad
+// mowing bands and independent blade-scale height. No external asset or RNG.
+function makeFlightLawn() {
+  const size = lowGraphics ? 512 : 1024, hash = (x, y) => {
+    let n = Math.imul(x + 0x632be59b, 0x9e3779b1) ^ Math.imul(y + 0x85157af5, 0x85ebca6b);
+    n ^= n >>> 16; n = Math.imul(n, 0x7feb352d); n ^= n >>> 15;
+    return (n >>> 0) / 4294967295;
+  };
+  const fade = t => t*t*(3-2*t);
+  function periodic(u, v, count) {
+    const x=u*count, y=v*count, i=Math.floor(x), j=Math.floor(y), a=fade(x-i), b=fade(y-j);
+    const x0=i%count, x1=(i+1)%count, y0=j%count, y1=(j+1)%count;
+    return (hash(x0,y0)*(1-a)+hash(x1,y0)*a)*(1-b)+(hash(x0,y1)*(1-a)+hash(x1,y1)*a)*b;
+  }
+  const color=new Uint8Array(size*size*4), height=lowGraphics?null:new Uint8Array(size*size*4);
+  for(let y=0;y<size;y++) for(let x=0;x<size;x++){
+    const u=x/size,v=y/size, q=periodic(u,v,7), m=periodic(u,v,43), f=periodic(u,v,173), grain=hash(x,y);
+    const dry=THREE.MathUtils.smoothstep(q*0.67+m*0.33,0.57,0.84);
+    const mow=1+0.045*Math.cos(v*Math.PI*8);
+    const detail=(m-.5)*18+(f-.5)*28+(grain-.5)*17;
+    const k=(y*size+x)*4;
+    color[k]=Math.round((79+dry*35+detail)*mow); color[k+1]=Math.round((100+dry*12+detail)*mow);
+    color[k+2]=Math.round((48+dry*10+detail*.65)*mow); color[k+3]=255;
+    const h=Math.round(128+(f-.5)*66+(grain-.5)*35);
+    if(height){height[k]=height[k+1]=height[k+2]=h; height[k+3]=255;}
+  }
+  function texture(data,srgb) {
+    const t=new THREE.DataTexture(data,size,size,THREE.RGBAFormat);
+    t.colorSpace=srgb?THREE.SRGBColorSpace:THREE.NoColorSpace; t.wrapS=t.wrapT=THREE.RepeatWrapping;
+    t.repeat.set(12,12); t.magFilter=THREE.LinearFilter; t.minFilter=THREE.LinearMipmapLinearFilter;
+    t.generateMipmaps=true; t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy()); t.needsUpdate=true; return t;
+  }
+  return new THREE.MeshStandardMaterial({map:texture(color,true),bumpMap:lowGraphics?null:texture(height,false),bumpScale:0.045,roughness:0.95});
+}
+const lawnMaterial = makeFlightLawn();
+const estates = Object.fromEntries(ESTATES.map((e) => { const b = buildEstate(e, { low: true, lawnMaterial }); scene.add(b.root); b.pad = terrain.addPad(e.x, e.z - 170, 900, 700); terrain.load(e.lon, e.lat, 12); return [e.id, b]; }));
 const ground = (x, z) => terrain.height(x, z);
 let terrainDirty = true; terrain.onChange(() => { terrainDirty = true; });
-// clouds: soft cumulus over the thermals
-const cloudMat = new THREE.MeshLambertMaterial({ color: 0xffffff, transparent: true, opacity: 0.85 });
+// Cloud clusters share geometry and issue one instanced submission per group.
+// Retain the original placement formulas and dimensions; fade grazing edges
+// instead of showing opaque hard sphere silhouettes. These are mesh impostors,
+// not volumetric/ray-marched clouds.
+const cloudMat = new THREE.MeshLambertMaterial({ color: 0xf6f7fa, emissive: 0xb9cce1, emissiveIntensity: 0.42, transparent: true, opacity: 0.87, depthWrite: false });
+cloudMat.onBeforeCompile = sh => {
+  sh.fragmentShader = sh.fragmentShader.replace('#include <opaque_fragment>', `
+    diffuseColor.a *= smoothstep(0.0,0.82,max(0.0,dot(normalize(vViewPosition),normal)));
+    #include <opaque_fragment>`);
+};
+const cloudGeo = new THREE.SphereGeometry(1, lowGraphics ? 10 : 16, lowGraphics ? 8 : 12);
 const clouds = new THREE.Group(); scene.add(clouds);
-for (let i = 0; i < 140; i++) { const c = new THREE.Group(); for (let k = 0; k < 5; k++) { const s = new THREE.Mesh(new THREE.SphereGeometry(80 + Math.random() * 90, 10, 8), cloudMat); s.position.set((Math.random() - 0.5) * 300, Math.random() * 50, (Math.random() - 0.5) * 200); s.scale.y = 0.55; c.add(s); } const p = geo(-94.6 + Math.random() * 4.5, 38.5 + Math.random() * 0.8); c.position.set(p.x, 1500 + Math.random() * 500, p.z); clouds.add(c); }
+const cloudMatrix = new THREE.Matrix4(), cloudQ = new THREE.Quaternion(), cloudP = new THREE.Vector3(), cloudS = new THREE.Vector3();
+for(let i=0;i<140;i++){
+  const c = new THREE.InstancedMesh(cloudGeo,cloudMat,5);
+  for(let k=0;k<5;k++){
+    const radius = 80 + Math.random()*90;
+    cloudP.set((Math.random()-.5)*300,Math.random()*50,(Math.random()-.5)*200);
+    cloudS.set(radius,radius*.55,radius); cloudMatrix.compose(cloudP,cloudQ,cloudS); c.setMatrixAt(k,cloudMatrix);
+  }
+  const p=geo(-94.6+Math.random()*4.5,38.5+Math.random()*.8); c.position.set(p.x,1500+Math.random()*500,p.z);
+  c.instanceMatrix.needsUpdate=true; c.computeBoundingSphere(); clouds.add(c);
+}
+// Analytic sky gradient, shares horizon radiance with the existing real-weather
+// fog color; visual aerial perspective, not an atmosphere transport simulation.
+const flightSkyU = { haze: {value: SKY.clone()}, daylight: {value:1}, clarity:{value:1} };
+const flightSky = new THREE.Mesh(new THREE.SphereGeometry(90000,32,16), new THREE.ShaderMaterial({
+  uniforms:flightSkyU, side:THREE.BackSide, depthWrite:false, fog:false, toneMapped:false,
+  vertexShader:`varying vec3 vSkyDir;
+    #include <common>
+    #include <logdepthbuf_pars_vertex>
+    void main(){vSkyDir=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);
+      #include <logdepthbuf_vertex>
+    }`,
+  fragmentShader:`varying vec3 vSkyDir; uniform vec3 haze; uniform float daylight; uniform float clarity;
+    #include <common>
+    #include <logdepthbuf_pars_fragment>
+    void main(){
+      #include <logdepthbuf_fragment>
+      vec3 d=normalize(vSkyDir); float up=pow(max(0.0,d.y),0.48);
+      vec3 zenith=mix(haze*vec3(0.52,0.67,0.93),haze*vec3(0.78,0.86,0.99),1.0-clarity);
+      vec3 col=mix(haze,zenith,up*(0.55+0.45*daylight));
+      float mu=max(0.0,dot(d,normalize(vec3(200.0,500.0,150.0))));
+      col += vec3(1.0,0.75,0.42)*pow(mu,48.0)*0.17*daylight*clarity;
+      gl_FragColor=vec4(col,1.0);
+      #include <colorspace_fragment>
+    }`
+}));
+flightSky.frustumCulled=false; flightSky.renderOrder=-1000; scene.add(flightSky);
+// Flight visibility uses distance in metres; the original street-level KC sky
+// fog (900m clear) otherwise hides the terrain even on a clear day. Weather
+// kinds retain different visibility; this is representative, not measured meteo.
+function updateFlightAtmosphere(agl, look) {
+  const range={clear:16000,partly:13000,cloudy:7500,fog:900,rain:3000,snow:2400,storm:1400}[look.kind] ?? 16000;
+  const clear=look.kind==='clear'||look.kind==='partly';
+  const heightFactor=clear?1+Math.min(0.6,agl/2000):1;
+  const far=range*heightFactor*(lowGraphics?0.75:1);
+  scene.fog.near=far*(clear?0.09:0.035); scene.fog.far=far;
+  flightSky.position.copy(camera.position); flightSkyU.haze.value.copy(scene.fog.color);
+  flightSkyU.daylight.value=look.daylight; flightSkyU.clarity.value={clear:1,partly:.75,cloudy:.22,fog:.05,rain:.12,snow:.18,storm:.05}[look.kind] ?? 1;
+  clouds.visible=look.kind==='clear'||look.kind==='partly'||look.kind==='cloudy';
+  cloudMat.emissiveIntensity=0.42*look.daylight;
+}
 
 /* ---------------- the rig: wing, lines, pilot, paramotor ---------------- */
 function buildRig() {
@@ -64,10 +204,22 @@ function buildRig() {
   asset.root.rotation.y = Math.PI; asset.root.position.y = 1.1; asset.harnessGroup.children[1].visible = false; // the pilot wears his own helmet
   wingG.add(asset.canopyGroup, asset.linesGroup); asset.canopyGroup.rotation.y = asset.linesGroup.rotation.y = Math.PI; asset.canopyGroup.position.y = asset.linesGroup.position.y = 1.1;
   asset.harnessGroup.rotation.y = Math.PI; asset.harnessGroup.position.y = 1.1; rig.add(asset.harnessGroup);
+  asset.brakeLineMaterial.color.setHex(0xa7463b); asset.brakeLineMaterial.opacity=0.76;
   // the pilot in a harness with the paramotor on his back
   const pilot = buildHuman({ height: 1.78, build: 'strong', skin: 0x6b4430, top: 0x1d3f8f, jacket: 0x1d3f8f, legs: 0x1b1d22, shoes: 0x111111, hair: 0x120d0a });
   pilot.rotation.x = 0.35; pilot.position.set(0, -0.05, 0); rig.add(pilot);
-  const helmet = new THREE.Mesh(new THREE.SphereGeometry(0.15, 12, 10), new THREE.MeshStandardMaterial({ color: 0xf5b942, roughness: 0.3, metalness: 0.2 })); helmet.position.set(0, 1.72, 0.1); rig.add(helmet);
+  // Original open-face helmet shell, attached to the head joint (including
+  // the shared skinned-model upgrade) so it follows the pilot's motion.
+  const helmet = new THREE.Group(); helmet.position.set(0,0.10,0);
+  const shell = new THREE.Mesh(new THREE.SphereGeometry(0.153,24,14,0,Math.PI*2,0,Math.PI*0.64),
+    new THREE.MeshPhysicalMaterial({color:0xf5b942,roughness:0.32,metalness:0.08,clearcoat:0.45,clearcoatRoughness:0.23,side:THREE.DoubleSide}));
+  helmet.add(shell);
+  const pads = new THREE.MeshStandardMaterial({color:0x20252a,roughness:0.88});
+  for(const side of [-1,1]){
+    const ear=new THREE.Mesh(new THREE.SphereGeometry(0.061,12,8),pads); ear.scale.set(0.42,1.15,0.95); ear.position.set(side*0.139,-0.025,0.005);helmet.add(ear);
+    const strap=new THREE.Mesh(new THREE.CapsuleGeometry(0.012,0.12,4,8),pads);strap.position.set(side*0.091,-0.09,0.034);strap.rotation.z=side*-0.57;helmet.add(strap);
+  }
+  pilot.userData.rig.head.add(helmet);
   const pm = new THREE.Group(); pm.position.set(0, 1.0, -0.55); rig.add(pm);
   const frameM = new THREE.MeshStandardMaterial({ color: 0x9aa1a9, metalness: 0.8, roughness: 0.3 });
   const cage = new THREE.Mesh(new THREE.TorusGeometry(0.66, 0.02, 6, 48), frameM); pm.add(cage);
@@ -78,7 +230,7 @@ function buildRig() {
   for (const s of [-1, 1]) { const b = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.6, 0.015), new THREE.MeshStandardMaterial({ color: 0x3a2a1a, roughness: 0.4 })); b.position.y = s * 0.3; prop.add(b); }
   const blur = new THREE.Mesh(new THREE.CircleGeometry(0.62, 32), new THREE.MeshBasicMaterial({ color: 0x888888, transparent: true, opacity: 0.12, side: THREE.DoubleSide, depthWrite: false })); blur.position.z = 0.08; pm.add(blur);
   const reserve = new THREE.Mesh(new THREE.SphereGeometry(3.6, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0xff3a2a, side: THREE.DoubleSide, roughness: 0.6 })); reserve.position.y = 9; reserve.visible = false; rig.add(reserve);
-  rig.userData = { wingG, pilot, prop, blur, reserve, asset };
+  rig.userData = { wingG, pilot, helmet, prop, blur, reserve, asset, seatBlend:0 };
   rig.traverse((o) => { if (o.isMesh) o.castShadow = true; });
   return rig;
 }
@@ -119,6 +271,9 @@ const st = { phase: 'menu', mission: null, view: 'chase', rate: 1, t: 0, track: 
 const keys = new Set();
 const sfx = new SFX(); let engine = null;
 const ez = createCopilot({ name: () => loadSave().callsign || null });
+// Keep the original live voice card (including its mute listener) within the
+// status flow instead of positioning it over the flight instruments.
+$('pm-status').append($('ez-nav'));
 let jukebox = null;
 const patrol = new AirPatrol(scene, buildHeli);
 const nearestEstate = () => ESTATES.slice().sort((a, b) => Math.hypot(a.x - pm.pos.x, a.z - pm.pos.z) - Math.hypot(b.x - pm.pos.x, b.z - pm.pos.z))[0];
@@ -151,12 +306,34 @@ const fmtTime = (s) => `${Math.floor(s / 3600)}h ${String(Math.floor(s / 60) % 6
 
 function startMission(id) {
   const m = MISSIONS[id], from = m.from();
-  sfx.unlock(); varioOn(); if (!jukebox) jukebox = createJukebox(); jukebox.warmUp();
+  sfx.unlock(); varioOn();
+  if (!jukebox) {
+    jukebox = createJukebox();
+    // Preserve the original player and stop handler. Its compact label is
+    // a real toggle, so the player cannot cover flight controls uninvited.
+    const host=jukebox.host, toggle=document.createElement('button');
+    toggle.type='button'; toggle.className='pm-music-toggle';
+    toggle.setAttribute('aria-label','Show or hide music player');
+    toggle.setAttribute('aria-expanded','false');
+    toggle.setAttribute('aria-controls','pm-music-frame');
+    toggle.append(host.querySelector('.bbj-label')); host.prepend(toggle);
+    toggle.addEventListener('click',()=>{
+      const open=host.classList.toggle('pm-music-open');
+      toggle.setAttribute('aria-expanded',String(open));
+    });
+    host.querySelector('.bbj-off').addEventListener('click',()=>{
+      host.classList.remove('pm-music-open');toggle.setAttribute('aria-expanded','false');
+    });
+    $('pm-map-column').append(host);
+  }
+  jukebox.warmUp();
+  if(jukebox.frame)jukebox.frame.id='pm-music-frame';
   pm = new Paramotor(ground); terrain.load(toLonLat(from.x, from.z).lon, toLonLat(from.x, from.z).lat, 12);
   pm.place(from.x, from.z, from.hdg); pm.throttle = 0; pm.wind.dir = Math.PI * 1.5 + (Math.random() - 0.5) * 0.6; pm.wind.ms = 2 + Math.random() * 4;
   Object.assign(st, { phase: 'fly', mission: m, rate: 1, track: [], dist: 0, startT: 0, cityT: 0, patrolDone: false, said: {}, musicAt: null, lastLand: null });
   patrol.stop(); engine?.stop(); engine = sfx.engine('prop', { rpm: 7200, blades: 2 });
-  $('pm-menu').hidden = true; $('pm-hud').hidden = false; $('pm-end').hidden = true;
+  $('pm-menu').hidden = true; $('pm-hud').hidden = false; $('pm-end').hidden = true; document.body.classList.add('pm-flying'); document.querySelector('.pm-messages').append($('pm-toast'));
+  const pauseButton=$('pm-pause'); if(pauseButton) { pauseButton.setAttribute('aria-pressed','false'); pauseButton.textContent='PAUSE'; }
   drawTrail(true);
   toast(`${m.name}: ${from.name}. Hold W to run and bring the wing up, Shift for power, then off you go. Wind from the ${compass(pm.wind.dir)} at ${Math.round(pm.wind.ms * MPH)} mph.`, 8000);
   say(m.to ? `${ez.name}, ${m.to === CASTLE ? 'two hundred forty miles to sliders' : 'barbecue in Kansas City'}. Fuel stops are the green markers along I-70. Keep it low near the cities — the Air Patrol flies a helicopter.` : `Free flight, ${ez.name}. Find a thermal, throw some tricks. Keys 1 through 8.`);
@@ -166,7 +343,10 @@ const compass = (a) => ['north', 'northeast', 'east', 'southeast', 'south', 'sou
 /* ---------------- input ---------------- */
 addEventListener('keydown', (e) => {
   if (e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return;
-  keys.add(e.code); if (st.phase !== 'fly') return;
+  if (e.repeat && (e.code === 'Escape' || e.code === 'KeyP')) return;
+  keys.add(e.code);
+  if (st.phase === 'paused' && (e.code === 'Escape' || e.code === 'KeyP')) { pause(); return; }
+  if (st.phase !== 'fly') return;
   if (/^Digit[1-8]$/.test(e.code)) { const t = trickByKey(e.code.slice(5)); const r = pm.startTrick(t.id); if (!r.ok && r.why !== 'busy') toast(r.why, 2500); else if (r.ok) { st.rate = 1; toast(`${t.name}!`, 1200); } }
   if (e.code === 'KeyR') { if (pm.deployReserve()) { toast('RESERVE OUT. Hang on — it\u2019s a hard landing under round canopy.', 4000); say('Reserve is out. Feet and knees together.'); } }
   if (e.code === 'KeyM') { pm.motor = !pm.motor; toast(pm.motor ? 'Motor on.' : 'Motor off — you\u2019re a glider now.', 1600); }
@@ -199,7 +379,7 @@ function simRate(m) {
   if (next > 1 && (pm.onGround || pm.agl < 120 || pm.trick || patrol.on)) { toast('Sim rate works cruising above 400 ft, not in a trick or a chase.', 2400); return; }
   st.rate = next; toast(`Sim rate ${st.rate}×`, 1000);
 }
-function pause() { if (st.phase === 'fly') { st.phase = 'paused'; toast('Paused — P or Esc to fly on.', 99999); } else if (st.phase === 'paused') { st.phase = 'fly'; $('pm-toast').hidden = true; } }
+function pause() { if (st.phase === 'fly') { st.phase = 'paused'; toast('Paused — P or Esc to fly on.', 99999); } else if (st.phase === 'paused') { st.phase = 'fly'; $('pm-toast').hidden = true; } const b=$('pm-pause'); if(b) { b.setAttribute('aria-pressed',String(st.phase==='paused')); b.textContent=st.phase==='paused'?'RESUME':'PAUSE'; } }
 
 /* ---------------- the flight frame ---------------- */
 function flyFrame(dt) {
@@ -270,7 +450,7 @@ function fuelAndTalk() {
 }
 function musicFrame() { if (!jukebox || jukebox.off || pm.onGround || patrol.on) return; const near = nearestEstate().id; if (near !== st.musicAt) { st.musicAt = near; const a = jukebox.play(pickFor(near), 45); if (a) ez.dj(a.name); } }
 function end(kind) {
-  if (st.phase === 'end') return; record.end(kind); st.phase = 'end'; engine?.stop(); engine = null; patrol.stop(); jukebox?.stop(); if (vario.gain) vario.gain.gain.value = 0;
+  if (st.phase === 'end') return; record.end(kind); st.phase = 'end'; document.body.classList.remove('pm-flying'); if(jukebox){jukebox.host.classList.remove('pm-music-open');jukebox.host.querySelector('.pm-music-toggle')?.setAttribute('aria-expanded','false');} $('pm-toast').hidden=true; document.body.append($('pm-toast')); engine?.stop(); engine = null; patrol.stop(); jukebox?.stop(); if (vario.gain) vario.gain.gain.value = 0;
   const m = st.mission, tricks = pm.score, pay = kind === 'arrive' ? m.pay + Math.round(tricks / 5) : kind === 'crash' || kind === 'busted' ? 0 : Math.round(tricks / 5);
   const v = patchSave((s) => {
     s.afk = (s.afk ?? 250) + pay; s.skyRun = s.skyRun || { best: {}, tricks: 0 }; s.skyRun.tricks = (s.skyRun.tricks || 0) + tricks;
@@ -341,23 +521,45 @@ function loop(now) {
   rig.rotation.order = 'YXZ'; rig.rotation.x = (pm.swing || 0) + (pm.pitch2 || 0); rig.rotation.z = (pm.bank) * 0.9 + (pm.roll2 || 0); rig.rotation.y = Math.PI - pm.hdg + (pm.yaw2 || 0);
   ud.prop.rotation.z += pm.rpm / 60 * Math.PI * 2 * dt; ud.blur.visible = pm.rpm > 1500; ud.reserve.visible = pm.reserve;
   animateHuman(ud.pilot, dt, pm.onGround ? pm.runV : 0, 0);
+  // Running uses the original locomotion. In flight ease into a seated
+  // harness pose, with knees bent and hands raised toward the risers. Brake
+  // inputs lower the corresponding hand. No flight forces or state modified.
+  ud.seatBlend=THREE.MathUtils.lerp(ud.seatBlend,pm.onGround?0:1,1-Math.exp(-dt*6));
+  const seated=ud.seatBlend, human=ud.pilot.userData.rig;
+  ud.pilot.rotation.x=THREE.MathUtils.lerp(0.24,-0.12,seated);
+  for(const L of human.legs){
+    L.hip.rotation.x=THREE.MathUtils.lerp(L.hip.rotation.x,-1.14,seated);
+    L.hip.rotation.z=L.side*0.17*seated;
+    L.knee.rotation.x=THREE.MathUtils.lerp(L.knee.rotation.x,1.44,seated);
+    L.ankle.rotation.x=THREE.MathUtils.lerp(L.ankle.rotation.x,-0.18,seated);
+  }
+  for(const A of human.arms){
+    const brake=A.side<0?(st.inp?.bl||0):(st.inp?.br||0);
+    A.sh.rotation.x=THREE.MathUtils.lerp(A.sh.rotation.x,-0.52,seated);
+    A.sh.rotation.z=THREE.MathUtils.lerp(A.sh.rotation.z,A.side*0.66,seated);
+    A.elbow.rotation.x=THREE.MathUtils.lerp(A.elbow.rotation.x,-1.92+brake*0.75,seated);
+  }
+  // A first-person camera must not intersect the player's own head/helmet.
+  // The rig/canopy still render; the full pilot is retained in external views.
+  ud.pilot.visible=st.phase==='menu'||st.view!=='pilot';
   // camera
   const fwd = new THREE.Vector3(Math.sin(pm.hdg), 0, -Math.cos(pm.hdg));
-  if (st.phase === 'menu') { const e = ESTATE.kc, a = st.t * 0.04, py = estates.kc.pad.h ?? 0; camera.position.set(e.x + Math.sin(a) * 600, py + 260, e.z + Math.cos(a) * 600); camera.lookAt(e.x, py + 40, e.z); }
+  if (st.phase === 'menu') { const e = ESTATE.kc, a = reducedMotion.matches ? 0 : st.t * 0.04, py = estates.kc.pad.h ?? 0; camera.position.set(e.x + Math.sin(a) * 600, py + 260, e.z + Math.cos(a) * 600); camera.lookAt(e.x, py + 40, e.z); }
   else if (st.view === 'pilot') { camera.position.set(p.x + fwd.x * 0.3, p.y + 1.75, p.z + fwd.z * 0.3); const q = new THREE.Euler(st.look.pitch + 0.05, -pm.hdg + st.look.yaw, -pm.bank * 0.4, 'YXZ'); camera.quaternion.setFromEuler(q); }
   else if (st.view === 'side') { const s = new THREE.Vector3(-fwd.z, 0, fwd.x); camera.position.set(p.x + s.x * 22 + fwd.x * 6, p.y + 5, p.z + s.z * 22 + fwd.z * 6); camera.lookAt(p.x, p.y + 4, p.z); }
   else { const back = new THREE.Vector3(Math.sin(-st.look.yaw) * 0, 0, 0); void back; const yaw = pm.hdg + st.look.yaw, d = 18; const target = new THREE.Vector3(p.x - Math.sin(yaw) * d, p.y + 7 + st.look.pitch * 12, p.z + Math.cos(yaw) * d); if (camera.position.distanceTo(target) > 120) camera.position.copy(target); else camera.position.lerp(target, Math.min(1, dt * 3)); const gy = ground(camera.position.x, camera.position.z) + 1.5; if (camera.position.y < gy) camera.position.y = gy; camera.lookAt(p.x, p.y + 4, p.z); }
   // world streaming, light, sky
   const agl = Math.max(1, camera.position.y - ground(camera.position.x, camera.position.z));
-  st.terrT = (st.terrT || 0) + dt; if (st.terrT > 1) { st.terrT = 0; terrain.around(camera.position.x, camera.position.z, agl > 2000 ? 2 : 1); if (terrainDirty) { terrainDirty = false; missouri.reground(terrain); for (const k of markers) k.m.position.y = ground(k.p.x, k.p.z); } }
+  updateFlightAtmosphere(agl,kcSky.state);
+  st.terrT = (st.terrT || 0) + dt; if (st.terrT > 1) { st.terrT = 0; $('pm-credit').textContent = imagery.loaded ? `${IMAGERY_CREDIT} / procedural fallback · ${terrain.tiles.size ? TERRAIN_CREDIT : 'flat elevation fallback'}` : `Procedural imagery fallback · ${terrain.tiles.size ? TERRAIN_CREDIT : 'flat elevation fallback'}`; terrain.around(camera.position.x, camera.position.z, agl > 2000 ? 2 : 1); if (terrainDirty) { terrainDirty = false; missouri.reground(terrain); for (const k of markers) k.m.position.y = ground(k.p.x, k.p.z); } }
   imagery.update(dt, camera.position.x, camera.position.z, agl);
   sun.position.set(camera.position.x + 200, camera.position.y + 500, camera.position.z + 150); sun.target.position.set(p.x, p.y, p.z);
   for (const b of Object.values(estates)) { const d = Math.hypot(camera.position.x - b.e.x, camera.position.z - b.e.z); b.root.visible = d < 9000; b.root.position.y = b.pad.h ?? 0; if (d < 1500) b.tick(dt, st.t); }
   if (st.phase === 'fly' || st.phase === 'paused') { st.hudT = (st.hudT || 0) - dt; if (st.hudT <= 0) { st.hudT = 0.15; hud(); drawMap(); } }
   renderer.render(scene, camera);
 }
-const kcSky = createKCSky(THREE, { scene, camera, selfTick: true }); // real Kansas City time and weather (kc-sky.js)
+const kcSky = createKCSky(THREE, { scene, camera, selfTick: true, fogDistance: false }); // real Kansas City time and weather (kc-sky.js)
 window.__kcSky = kcSky;
 renderMenu(); requestAnimationFrame(loop);
-$('pm-credit').textContent = `${IMAGERY_CREDIT} · ${TERRAIN_CREDIT}`;
+$('pm-credit').textContent = 'Procedural imagery fallback · flat elevation fallback';
 window.SkyRun = { st, get pm() { return pm; }, startMission, keys, patrol, MISSIONS, CASTLE, BBQ, FUEL, flyFrame, end, simulate(sec) { for (let i = 0; i < sec * 20 && st.phase === 'fly'; i++) flyFrame(0.05); }, camera, scene, thermalAt };

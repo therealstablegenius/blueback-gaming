@@ -1,0 +1,2582 @@
+[
+  {
+    "tag": "after-mobile",
+    "readyMs": 3499,
+    "startMs": 1737,
+    "menu": {
+      "phase": "menu",
+      "view": "chase",
+      "pos": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "agl": 0,
+      "throttle": 0,
+      "inflate": 0,
+      "score": 0,
+      "runV": 0,
+      "flightTime": 0,
+      "onGround": true,
+      "canvas": [
+        390,
+        844
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "docWidth": 390,
+      "buttons": [
+        {
+          "k": "pm-gpx2",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hit": false,
+          "name": "⤓ GPX"
+        },
+        {
+          "k": "pm-quit",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hit": false,
+          "name": "End flight"
+        },
+        {
+          "k": "KeyA",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hit": false,
+          "name": "Hold left brake"
+        },
+        {
+          "k": "KeyS",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hit": false,
+          "name": "Hold both brakes to flare"
+        },
+        {
+          "k": "KeyD",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hit": false,
+          "name": "Hold right brake"
+        },
+        {
+          "k": "KeyW",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hit": false,
+          "name": "Hold run or speed bar"
+        },
+        {
+          "k": "ShiftLeft",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hit": false,
+          "name": "Increase throttle"
+        },
+        {
+          "k": "ControlLeft",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hit": false,
+          "name": "Decrease throttle"
+        },
+        {
+          "k": "Digit1",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hit": false,
+          "name": "WINGOVER"
+        },
+        {
+          "k": "Digit3",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hit": false,
+          "name": "SAT"
+        },
+        {
+          "k": "KeyR",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hit": false,
+          "name": "RESERVE"
+        },
+        {
+          "k": "KeyV",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hit": false,
+          "name": "VIEW"
+        },
+        {
+          "k": "Enter",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hit": false,
+          "name": "LAUNCH"
+        },
+        {
+          "k": "KeyP",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hit": false,
+          "name": "PAUSE"
+        }
+      ],
+      "panels": {
+        ".pm-inst": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "#pm-map": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "#pm-gps": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "#pm-nav": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "#pm-score": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "#pm-ground": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "#pm-toast": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "#ez-nav": [
+          0,
+          0,
+          0,
+          0
+        ],
+        ".pm-touch": [
+          0,
+          0,
+          0,
+          0
+        ],
+        ".pm-bar": [
+          0,
+          0,
+          0,
+          0
+        ],
+        ".bb-kcsky": [
+          34.703125,
+          815,
+          320.59375,
+          21
+        ]
+      },
+      "render": {
+        "frame": 23,
+        "calls": 1425,
+        "triangles": 88398,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 1169,
+        "textures": 15
+      },
+      "camera": [
+        -169740.10459785265,
+        260,
+        -23822.802111212633
+      ],
+      "fog": {
+        "near": 1220.3999999999999,
+        "far": 13560
+      },
+      "cloudMeshes": 140,
+      "cloudGeometries": 1,
+      "seatBlend": 0,
+      "pilotVisible": true,
+      "hipAngle": 0,
+      "kneeAngle": 0.03,
+      "bank": 0,
+      "reduced": true,
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    "menuRepeat": {
+      "phase": "menu",
+      "view": "chase",
+      "pos": {
+        "x": 0,
+        "y": 0,
+        "z": 0
+      },
+      "agl": 0,
+      "throttle": 0,
+      "inflate": 0,
+      "score": 0,
+      "runV": 0,
+      "flightTime": 0,
+      "onGround": true,
+      "canvas": [
+        390,
+        844
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "docWidth": 390,
+      "buttons": [
+        {
+          "k": "pm-gpx2",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hit": false,
+          "name": "⤓ GPX"
+        },
+        {
+          "k": "pm-quit",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hit": false,
+          "name": "End flight"
+        },
+        {
+          "k": "KeyA",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hit": false,
+          "name": "Hold left brake"
+        },
+        {
+          "k": "KeyS",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hit": false,
+          "name": "Hold both brakes to flare"
+        },
+        {
+          "k": "KeyD",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hit": false,
+          "name": "Hold right brake"
+        },
+        {
+          "k": "KeyW",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hit": false,
+          "name": "Hold run or speed bar"
+        },
+        {
+          "k": "ShiftLeft",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hit": false,
+          "name": "Increase throttle"
+        },
+        {
+          "k": "ControlLeft",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hit": false,
+          "name": "Decrease throttle"
+        },
+        {
+          "k": "Digit1",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hit": false,
+          "name": "WINGOVER"
+        },
+        {
+          "k": "Digit3",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hit": false,
+          "name": "SAT"
+        },
+        {
+          "k": "KeyR",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hit": false,
+          "name": "RESERVE"
+        },
+        {
+          "k": "KeyV",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hit": false,
+          "name": "VIEW"
+        },
+        {
+          "k": "Enter",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hit": false,
+          "name": "LAUNCH"
+        },
+        {
+          "k": "KeyP",
+          "rect": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "hit": false,
+          "name": "PAUSE"
+        }
+      ],
+      "panels": {
+        ".pm-inst": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "#pm-map": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "#pm-gps": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "#pm-nav": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "#pm-score": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "#pm-ground": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "#pm-toast": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "#ez-nav": [
+          0,
+          0,
+          0,
+          0
+        ],
+        ".pm-touch": [
+          0,
+          0,
+          0,
+          0
+        ],
+        ".pm-bar": [
+          0,
+          0,
+          0,
+          0
+        ],
+        ".bb-kcsky": [
+          34.703125,
+          815,
+          320.59375,
+          21
+        ]
+      },
+      "render": {
+        "frame": 27,
+        "calls": 1425,
+        "triangles": 88398,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 1169,
+        "textures": 15
+      },
+      "camera": [
+        -169740.10459785265,
+        260,
+        -23822.802111212633
+      ],
+      "fog": {
+        "near": 1220.3999999999999,
+        "far": 13560
+      },
+      "cloudMeshes": 140,
+      "cloudGeometries": 1,
+      "seatBlend": 0,
+      "pilotVisible": true,
+      "hipAngle": 0,
+      "kneeAngle": 0.03,
+      "bank": 0,
+      "reduced": true,
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    "start": {
+      "phase": "fly",
+      "view": "chase",
+      "pos": {
+        "x": -169740.10459785265,
+        "y": 0,
+        "z": -24192.802111212633
+      },
+      "agl": 0,
+      "throttle": 0,
+      "inflate": 0,
+      "score": 0,
+      "runV": 0,
+      "flightTime": 0.1,
+      "mission": "free",
+      "onGround": true,
+      "canvas": [
+        390,
+        844
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "docWidth": 390,
+      "buttons": [
+        {
+          "k": "pm-gpx2",
+          "rect": [
+            7,
+            611,
+            186,
+            44
+          ],
+          "hit": true,
+          "name": "⤓ GPX"
+        },
+        {
+          "k": "pm-quit",
+          "rect": [
+            197,
+            611,
+            186,
+            44
+          ],
+          "hit": true,
+          "name": "End flight"
+        },
+        {
+          "k": "KeyA",
+          "rect": [
+            7,
+            659,
+            91,
+            44
+          ],
+          "hit": true,
+          "name": "Hold left brake"
+        },
+        {
+          "k": "KeyS",
+          "rect": [
+            102,
+            659,
+            91,
+            44
+          ],
+          "hit": true,
+          "name": "Hold both brakes to flare"
+        },
+        {
+          "k": "KeyD",
+          "rect": [
+            197,
+            659,
+            91,
+            44
+          ],
+          "hit": true,
+          "name": "Hold right brake"
+        },
+        {
+          "k": "KeyW",
+          "rect": [
+            292,
+            659,
+            91,
+            44
+          ],
+          "hit": true,
+          "name": "Hold run or speed bar"
+        },
+        {
+          "k": "ShiftLeft",
+          "rect": [
+            7,
+            707,
+            91,
+            44
+          ],
+          "hit": true,
+          "name": "Increase throttle"
+        },
+        {
+          "k": "ControlLeft",
+          "rect": [
+            102,
+            707,
+            91,
+            44
+          ],
+          "hit": true,
+          "name": "Decrease throttle"
+        },
+        {
+          "k": "Digit1",
+          "rect": [
+            197,
+            707,
+            91,
+            44
+          ],
+          "hit": true,
+          "name": "WINGOVER"
+        },
+        {
+          "k": "Digit3",
+          "rect": [
+            292,
+            707,
+            91,
+            44
+          ],
+          "hit": true,
+          "name": "SAT"
+        },
+        {
+          "k": "KeyR",
+          "rect": [
+            7,
+            755,
+            91,
+            44
+          ],
+          "hit": true,
+          "name": "RESERVE"
+        },
+        {
+          "k": "KeyV",
+          "rect": [
+            102,
+            755,
+            91,
+            44
+          ],
+          "hit": true,
+          "name": "VIEW"
+        },
+        {
+          "k": "Enter",
+          "rect": [
+            197,
+            755,
+            91,
+            44
+          ],
+          "hit": true,
+          "name": "LAUNCH"
+        },
+        {
+          "k": "KeyP",
+          "rect": [
+            292,
+            755,
+            91,
+            44
+          ],
+          "hit": true,
+          "name": "PAUSE"
+        }
+      ],
+      "panels": {
+        ".pm-inst": [
+          7,
+          7,
+          204.421875,
+          119
+        ],
+        "#pm-map": [
+          215.421875,
+          7,
+          167.578125,
+          89.375
+        ],
+        "#pm-gps": [
+          7,
+          130,
+          307.015625,
+          21
+        ],
+        "#pm-nav": [
+          7,
+          155,
+          174.515625,
+          21
+        ],
+        "#pm-score": [
+          328.84375,
+          155,
+          54.15625,
+          21
+        ],
+        "#pm-ground": [
+          7,
+          521.8125,
+          376,
+          40.59375
+        ],
+        "#pm-toast": [
+          7,
+          566.40625,
+          376,
+          40.59375
+        ],
+        "#ez-nav": [
+          7,
+          180,
+          376,
+          67.984375
+        ],
+        ".pm-touch": [
+          7,
+          659,
+          376,
+          140
+        ],
+        ".pm-bar": [
+          7,
+          611,
+          376,
+          44
+        ],
+        ".bb-kcsky": [
+          34.703125,
+          808,
+          320.59375,
+          21
+        ]
+      },
+      "render": {
+        "frame": 36,
+        "calls": 76,
+        "triangles": 29782,
+        "points": 0,
+        "lines": 224
+      },
+      "memory": {
+        "geometries": 1238,
+        "textures": 16
+      },
+      "camera": [
+        -169722.10459785265,
+        7,
+        -24192.802111212633
+      ],
+      "fog": {
+        "near": 1083.7800000000002,
+        "far": 12042.000000000002
+      },
+      "cloudMeshes": 140,
+      "cloudGeometries": 1,
+      "seatBlend": 0,
+      "pilotVisible": true,
+      "hipAngle": 0,
+      "kneeAngle": 0.03,
+      "bank": 0,
+      "reduced": true,
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    "heldSnapshot": {
+      "phase": "fly",
+      "view": "chase",
+      "pos": {
+        "x": -169744.19121639704,
+        "y": 0.33178084189197116,
+        "z": -24192.8077760424
+      },
+      "agl": 0.33178084189197116,
+      "throttle": 1,
+      "inflate": 1,
+      "score": 0,
+      "runV": 4.0706600000000055,
+      "flightTime": 2.900199999999999,
+      "mission": "free",
+      "onGround": false,
+      "canvas": [
+        390,
+        844
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "docWidth": 390,
+      "buttons": [
+        {
+          "k": "pm-gpx2",
+          "rect": [
+            7,
+            611,
+            186,
+            44
+          ],
+          "hit": true,
+          "name": "⤓ GPX"
+        },
+        {
+          "k": "pm-quit",
+          "rect": [
+            197,
+            611,
+            186,
+            44
+          ],
+          "hit": true,
+          "name": "End flight"
+        },
+        {
+          "k": "KeyA",
+          "rect": [
+            7,
+            659,
+            91,
+            44
+          ],
+          "hit": true,
+          "name": "Hold left brake"
+        },
+        {
+          "k": "KeyS",
+          "rect": [
+            102,
+            659,
+            91,
+            44
+          ],
+          "hit": true,
+          "name": "Hold both brakes to flare"
+        },
+        {
+          "k": "KeyD",
+          "rect": [
+            197,
+            659,
+            91,
+            44
+          ],
+          "hit": true,
+          "name": "Hold right brake"
+        },
+        {
+          "k": "KeyW",
+          "rect": [
+            292,
+            659,
+            91,
+            44
+          ],
+          "hit": true,
+          "name": "Hold run or speed bar"
+        },
+        {
+          "k": "ShiftLeft",
+          "rect": [
+            7,
+            707,
+            91,
+            44
+          ],
+          "hit": true,
+          "name": "Increase throttle"
+        },
+        {
+          "k": "ControlLeft",
+          "rect": [
+            102,
+            707,
+            91,
+            44
+          ],
+          "hit": true,
+          "name": "Decrease throttle"
+        },
+        {
+          "k": "Digit1",
+          "rect": [
+            197,
+            707,
+            91,
+            44
+          ],
+          "hit": true,
+          "name": "WINGOVER"
+        },
+        {
+          "k": "Digit3",
+          "rect": [
+            292,
+            707,
+            91,
+            44
+          ],
+          "hit": true,
+          "name": "SAT"
+        },
+        {
+          "k": "KeyR",
+          "rect": [
+            7,
+            755,
+            91,
+            44
+          ],
+          "hit": true,
+          "name": "RESERVE"
+        },
+        {
+          "k": "KeyV",
+          "rect": [
+            102,
+            755,
+            91,
+            44
+          ],
+          "hit": true,
+          "name": "VIEW"
+        },
+        {
+          "k": "Enter",
+          "rect": [
+            197,
+            755,
+            91,
+            44
+          ],
+          "hit": true,
+          "name": "LAUNCH"
+        },
+        {
+          "k": "KeyP",
+          "rect": [
+            292,
+            755,
+            91,
+            44
+          ],
+          "hit": true,
+          "name": "PAUSE"
+        }
+      ],
+      "panels": {
+        ".pm-inst": [
+          7,
+          7,
+          204.421875,
+          119
+        ],
+        "#pm-map": [
+          215.421875,
+          7,
+          167.578125,
+          89.375
+        ],
+        "#pm-gps": [
+          7,
+          150.375,
+          307.015625,
+          21
+        ],
+        "#pm-nav": [
+          7,
+          175.375,
+          174.515625,
+          21
+        ],
+        "#pm-score": [
+          328.84375,
+          175.375,
+          54.15625,
+          21
+        ],
+        "#pm-ground": [
+          7,
+          566.40625,
+          376,
+          40.59375
+        ],
+        "#pm-toast": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "#ez-nav": [
+          7,
+          200.375,
+          376,
+          67.984375
+        ],
+        ".pm-touch": [
+          7,
+          659,
+          376,
+          140
+        ],
+        ".pm-bar": [
+          7,
+          611,
+          376,
+          44
+        ],
+        ".bb-kcsky": [
+          34.703125,
+          808,
+          320.59375,
+          21
+        ]
+      },
+      "render": {
+        "frame": 101,
+        "calls": 78,
+        "triangles": 29846,
+        "points": 0,
+        "lines": 225
+      },
+      "memory": {
+        "geometries": 1239,
+        "textures": 16
+      },
+      "camera": [
+        -169725.1651770846,
+        7.088017126283796,
+        -24192.802960937097
+      ],
+      "fog": {
+        "near": 1083.8275292481933,
+        "far": 12042.528102757704
+      },
+      "cloudMeshes": 140,
+      "cloudGeometries": 1,
+      "seatBlend": 0.45118836390597356,
+      "pilotVisible": true,
+      "hipAngle": -0.5143547348528098,
+      "kneeAngle": 0.6661755931074227,
+      "bank": 0,
+      "reduced": true,
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    "turnSnapshot": {
+      "phase": "fly",
+      "view": "chase",
+      "pos": {
+        "x": -169746.07694491572,
+        "y": 0.6175477895420936,
+        "z": -24192.839855223476
+      },
+      "agl": 0.6175477895420936,
+      "throttle": 1,
+      "inflate": 1,
+      "score": 0,
+      "runV": 4.0706600000000055,
+      "flightTime": 3.2500999999999993,
+      "mission": "free",
+      "onGround": false,
+      "canvas": [
+        390,
+        844
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "docWidth": 390,
+      "buttons": [
+        {
+          "k": "pm-gpx2",
+          "rect": [
+            7,
+            611,
+            186,
+            44
+          ],
+          "hit": true,
+          "name": "⤓ GPX"
+        },
+        {
+          "k": "pm-quit",
+          "rect": [
+            197,
+            611,
+            186,
+            44
+          ],
+          "hit": true,
+          "name": "End flight"
+        },
+        {
+          "k": "KeyA",
+          "rect": [
+            7,
+            659,
+            91,
+            44
+          ],
+          "hit": true,
+          "name": "Hold left brake"
+        },
+        {
+          "k": "KeyS",
+          "rect": [
+            102,
+            659,
+            91,
+            44
+          ],
+          "hit": true,
+          "name": "Hold both brakes to flare"
+        },
+        {
+          "k": "KeyD",
+          "rect": [
+            197,
+            659,
+            91,
+            44
+          ],
+          "hit": true,
+          "name": "Hold right brake"
+        },
+        {
+          "k": "KeyW",
+          "rect": [
+            292,
+            659,
+            91,
+            44
+          ],
+          "hit": true,
+          "name": "Hold run or speed bar"
+        },
+        {
+          "k": "ShiftLeft",
+          "rect": [
+            7,
+            707,
+            91,
+            44
+          ],
+          "hit": true,
+          "name": "Increase throttle"
+        },
+        {
+          "k": "ControlLeft",
+          "rect": [
+            102,
+            707,
+            91,
+            44
+          ],
+          "hit": true,
+          "name": "Decrease throttle"
+        },
+        {
+          "k": "Digit1",
+          "rect": [
+            197,
+            707,
+            91,
+            44
+          ],
+          "hit": true,
+          "name": "WINGOVER"
+        },
+        {
+          "k": "Digit3",
+          "rect": [
+            292,
+            707,
+            91,
+            44
+          ],
+          "hit": true,
+          "name": "SAT"
+        },
+        {
+          "k": "KeyR",
+          "rect": [
+            7,
+            755,
+            91,
+            44
+          ],
+          "hit": true,
+          "name": "RESERVE"
+        },
+        {
+          "k": "KeyV",
+          "rect": [
+            102,
+            755,
+            91,
+            44
+          ],
+          "hit": true,
+          "name": "VIEW"
+        },
+        {
+          "k": "Enter",
+          "rect": [
+            197,
+            755,
+            91,
+            44
+          ],
+          "hit": true,
+          "name": "LAUNCH"
+        },
+        {
+          "k": "KeyP",
+          "rect": [
+            292,
+            755,
+            91,
+            44
+          ],
+          "hit": true,
+          "name": "PAUSE"
+        }
+      ],
+      "panels": {
+        ".pm-inst": [
+          7,
+          7,
+          204.421875,
+          119
+        ],
+        "#pm-map": [
+          215.421875,
+          7,
+          167.578125,
+          89.375
+        ],
+        "#pm-gps": [
+          7,
+          150.375,
+          307.015625,
+          21
+        ],
+        "#pm-nav": [
+          7,
+          175.375,
+          174.515625,
+          21
+        ],
+        "#pm-score": [
+          328.84375,
+          175.375,
+          54.15625,
+          21
+        ],
+        "#pm-ground": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "#pm-toast": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "#ez-nav": [
+          7,
+          200.375,
+          376,
+          67.984375
+        ],
+        ".pm-touch": [
+          7,
+          659,
+          376,
+          140
+        ],
+        ".pm-bar": [
+          7,
+          611,
+          376,
+          44
+        ],
+        ".bb-kcsky": [
+          34.703125,
+          808,
+          320.59375,
+          21
+        ]
+      },
+      "render": {
+        "frame": 109,
+        "calls": 78,
+        "triangles": 29846,
+        "points": 0,
+        "lines": 225
+      },
+      "memory": {
+        "geometries": 1239,
+        "textures": 16
+      },
+      "camera": [
+        -169726.68085721007,
+        7.3741260821886145,
+        -24192.859027978433
+      ],
+      "fog": {
+        "near": 1083.982028084382,
+        "far": 12044.244756493132
+      },
+      "cloudMeshes": 140,
+      "cloudGeometries": 1,
+      "seatBlend": 0.932754151853195,
+      "pilotVisible": true,
+      "hipAngle": -1.0633397331126422,
+      "kneeAngle": 1.345183354113005,
+      "bank": -0.13880925,
+      "reduced": true,
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    "moved": {
+      "phase": "fly",
+      "view": "pilot",
+      "pos": {
+        "x": -169749.95532009925,
+        "y": 1.3479625418806755,
+        "z": -24192.3363258984
+      },
+      "agl": 1.3479625418806755,
+      "throttle": 1,
+      "inflate": 1,
+      "score": 0,
+      "runV": 4.0706600000000055,
+      "flightTime": 3.8834,
+      "mission": "free",
+      "onGround": false,
+      "canvas": [
+        390,
+        844
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "docWidth": 390,
+      "buttons": [
+        {
+          "k": "pm-gpx2",
+          "rect": [
+            7,
+            611,
+            186,
+            44
+          ],
+          "hit": true,
+          "name": "⤓ GPX"
+        },
+        {
+          "k": "pm-quit",
+          "rect": [
+            197,
+            611,
+            186,
+            44
+          ],
+          "hit": true,
+          "name": "End flight"
+        },
+        {
+          "k": "KeyA",
+          "rect": [
+            7,
+            659,
+            91,
+            44
+          ],
+          "hit": true,
+          "name": "Hold left brake"
+        },
+        {
+          "k": "KeyS",
+          "rect": [
+            102,
+            659,
+            91,
+            44
+          ],
+          "hit": true,
+          "name": "Hold both brakes to flare"
+        },
+        {
+          "k": "KeyD",
+          "rect": [
+            197,
+            659,
+            91,
+            44
+          ],
+          "hit": true,
+          "name": "Hold right brake"
+        },
+        {
+          "k": "KeyW",
+          "rect": [
+            292,
+            659,
+            91,
+            44
+          ],
+          "hit": true,
+          "name": "Hold run or speed bar"
+        },
+        {
+          "k": "ShiftLeft",
+          "rect": [
+            7,
+            707,
+            91,
+            44
+          ],
+          "hit": true,
+          "name": "Increase throttle"
+        },
+        {
+          "k": "ControlLeft",
+          "rect": [
+            102,
+            707,
+            91,
+            44
+          ],
+          "hit": true,
+          "name": "Decrease throttle"
+        },
+        {
+          "k": "Digit1",
+          "rect": [
+            197,
+            707,
+            91,
+            44
+          ],
+          "hit": true,
+          "name": "WINGOVER"
+        },
+        {
+          "k": "Digit3",
+          "rect": [
+            292,
+            707,
+            91,
+            44
+          ],
+          "hit": true,
+          "name": "SAT"
+        },
+        {
+          "k": "KeyR",
+          "rect": [
+            7,
+            755,
+            91,
+            44
+          ],
+          "hit": true,
+          "name": "RESERVE"
+        },
+        {
+          "k": "KeyV",
+          "rect": [
+            102,
+            755,
+            91,
+            44
+          ],
+          "hit": true,
+          "name": "VIEW"
+        },
+        {
+          "k": "Enter",
+          "rect": [
+            197,
+            755,
+            91,
+            44
+          ],
+          "hit": true,
+          "name": "LAUNCH"
+        },
+        {
+          "k": "KeyP",
+          "rect": [
+            292,
+            755,
+            91,
+            44
+          ],
+          "hit": true,
+          "name": "PAUSE"
+        }
+      ],
+      "panels": {
+        ".pm-inst": [
+          7,
+          7,
+          204.421875,
+          119
+        ],
+        "#pm-map": [
+          215.421875,
+          7,
+          167.578125,
+          89.375
+        ],
+        "#pm-gps": [
+          7,
+          150.375,
+          307.015625,
+          21
+        ],
+        "#pm-nav": [
+          7,
+          175.375,
+          174.515625,
+          21
+        ],
+        "#pm-score": [
+          328.84375,
+          175.375,
+          54.15625,
+          21
+        ],
+        "#pm-ground": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "#pm-toast": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "#ez-nav": [
+          7,
+          200.375,
+          376,
+          67.984375
+        ],
+        ".pm-touch": [
+          7,
+          659,
+          376,
+          140
+        ],
+        ".pm-bar": [
+          7,
+          611,
+          376,
+          44
+        ],
+        ".bb-kcsky": [
+          34.703125,
+          808,
+          320.59375,
+          21
+        ]
+      },
+      "render": {
+        "frame": 128,
+        "calls": 14,
+        "triangles": 22008,
+        "points": 0,
+        "lines": 225
+      },
+      "memory": {
+        "geometries": 1239,
+        "textures": 16
+      },
+      "camera": [
+        -169750.25247660276,
+        3.0979625418806753,
+        -24192.295118952163
+      ],
+      "fog": {
+        "near": 1081.6728997726157,
+        "far": 12018.587775251286
+      },
+      "cloudMeshes": 140,
+      "cloudGeometries": 1,
+      "seatBlend": 0.9994462515302279,
+      "pilotVisible": false,
+      "hipAngle": -1.1393687267444597,
+      "kneeAngle": 1.4392192146576215,
+      "bank": -0.12248845466282854,
+      "reduced": true,
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    "samples": {
+      "chase": {
+        "phase": "audit",
+        "view": "chase",
+        "pos": {
+          "x": -169740.10459785265,
+          "y": 300,
+          "z": -24192.802111212633
+        },
+        "agl": 300,
+        "throttle": 1,
+        "inflate": 1,
+        "score": 0,
+        "runV": 4.0706600000000055,
+        "flightTime": 5.049900000000011,
+        "mission": "free",
+        "onGround": false,
+        "canvas": [
+          390,
+          844
+        ],
+        "viewport": [
+          390,
+          844
+        ],
+        "docWidth": 390,
+        "buttons": [
+          {
+            "k": "pm-gpx2",
+            "rect": [
+              7,
+              611,
+              186,
+              44
+            ],
+            "hit": false,
+            "name": "⤓ GPX"
+          },
+          {
+            "k": "pm-quit",
+            "rect": [
+              197,
+              611,
+              186,
+              44
+            ],
+            "hit": false,
+            "name": "End flight"
+          },
+          {
+            "k": "KeyA",
+            "rect": [
+              7,
+              659,
+              91,
+              44
+            ],
+            "hit": false,
+            "name": "Hold left brake"
+          },
+          {
+            "k": "KeyS",
+            "rect": [
+              102,
+              659,
+              91,
+              44
+            ],
+            "hit": false,
+            "name": "Hold both brakes to flare"
+          },
+          {
+            "k": "KeyD",
+            "rect": [
+              197,
+              659,
+              91,
+              44
+            ],
+            "hit": false,
+            "name": "Hold right brake"
+          },
+          {
+            "k": "KeyW",
+            "rect": [
+              292,
+              659,
+              91,
+              44
+            ],
+            "hit": false,
+            "name": "Hold run or speed bar"
+          },
+          {
+            "k": "ShiftLeft",
+            "rect": [
+              7,
+              707,
+              91,
+              44
+            ],
+            "hit": false,
+            "name": "Increase throttle"
+          },
+          {
+            "k": "ControlLeft",
+            "rect": [
+              102,
+              707,
+              91,
+              44
+            ],
+            "hit": false,
+            "name": "Decrease throttle"
+          },
+          {
+            "k": "Digit1",
+            "rect": [
+              197,
+              707,
+              91,
+              44
+            ],
+            "hit": false,
+            "name": "WINGOVER"
+          },
+          {
+            "k": "Digit3",
+            "rect": [
+              292,
+              707,
+              91,
+              44
+            ],
+            "hit": false,
+            "name": "SAT"
+          },
+          {
+            "k": "KeyR",
+            "rect": [
+              7,
+              755,
+              91,
+              44
+            ],
+            "hit": false,
+            "name": "RESERVE"
+          },
+          {
+            "k": "KeyV",
+            "rect": [
+              102,
+              755,
+              91,
+              44
+            ],
+            "hit": false,
+            "name": "VIEW"
+          },
+          {
+            "k": "Enter",
+            "rect": [
+              197,
+              755,
+              91,
+              44
+            ],
+            "hit": false,
+            "name": "LAUNCH"
+          },
+          {
+            "k": "KeyP",
+            "rect": [
+              292,
+              755,
+              91,
+              44
+            ],
+            "hit": false,
+            "name": "PAUSE"
+          }
+        ],
+        "panels": {
+          ".pm-inst": [
+            7,
+            7,
+            204.421875,
+            119
+          ],
+          "#pm-map": [
+            215.421875,
+            7,
+            167.578125,
+            89.375
+          ],
+          "#pm-gps": [
+            7,
+            150.375,
+            307.015625,
+            21
+          ],
+          "#pm-nav": [
+            7,
+            175.375,
+            174.515625,
+            21
+          ],
+          "#pm-score": [
+            328.84375,
+            175.375,
+            54.15625,
+            21
+          ],
+          "#pm-ground": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "#pm-toast": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "#ez-nav": [
+            7,
+            200.375,
+            376,
+            67.984375
+          ],
+          ".pm-touch": [
+            7,
+            659,
+            376,
+            140
+          ],
+          ".pm-bar": [
+            7,
+            611,
+            376,
+            44
+          ],
+          ".bb-kcsky": [
+            34.703125,
+            808,
+            320.59375,
+            21
+          ]
+        },
+        "render": {
+          "frame": 155,
+          "calls": 72,
+          "triangles": 29522,
+          "points": 0,
+          "lines": 226
+        },
+        "memory": {
+          "geometries": 1239,
+          "textures": 16
+        },
+        "camera": [
+          -169722.10459785265,
+          307,
+          -24192.802111212633
+        ],
+        "fog": {
+          "near": 1245.78,
+          "far": 13842
+        },
+        "cloudMeshes": 140,
+        "cloudGeometries": 1,
+        "seatBlend": 1,
+        "pilotVisible": true,
+        "hipAngle": -1.14,
+        "kneeAngle": 1.44,
+        "bank": 0,
+        "reduced": true,
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "frameMs": {
+          "p50": 16.60000000000582,
+          "p95": 16.80000000000291,
+          "max": 16.80000000000291,
+          "n": 25
+        },
+        "finishedMs": {
+          "p50": 8.149999999906868,
+          "p95": 24.199999999254942,
+          "max": 24.199999999254942,
+          "n": 12
+        }
+      },
+      "pilot": {
+        "phase": "audit",
+        "view": "pilot",
+        "pos": {
+          "x": -169740.10459785265,
+          "y": 300,
+          "z": -24192.802111212633
+        },
+        "agl": 300,
+        "throttle": 1,
+        "inflate": 1,
+        "score": 0,
+        "runV": 4.0706600000000055,
+        "flightTime": 5.049900000000011,
+        "mission": "free",
+        "onGround": false,
+        "canvas": [
+          390,
+          844
+        ],
+        "viewport": [
+          390,
+          844
+        ],
+        "docWidth": 390,
+        "buttons": [
+          {
+            "k": "pm-gpx2",
+            "rect": [
+              7,
+              611,
+              186,
+              44
+            ],
+            "hit": false,
+            "name": "⤓ GPX"
+          },
+          {
+            "k": "pm-quit",
+            "rect": [
+              197,
+              611,
+              186,
+              44
+            ],
+            "hit": false,
+            "name": "End flight"
+          },
+          {
+            "k": "KeyA",
+            "rect": [
+              7,
+              659,
+              91,
+              44
+            ],
+            "hit": false,
+            "name": "Hold left brake"
+          },
+          {
+            "k": "KeyS",
+            "rect": [
+              102,
+              659,
+              91,
+              44
+            ],
+            "hit": false,
+            "name": "Hold both brakes to flare"
+          },
+          {
+            "k": "KeyD",
+            "rect": [
+              197,
+              659,
+              91,
+              44
+            ],
+            "hit": false,
+            "name": "Hold right brake"
+          },
+          {
+            "k": "KeyW",
+            "rect": [
+              292,
+              659,
+              91,
+              44
+            ],
+            "hit": false,
+            "name": "Hold run or speed bar"
+          },
+          {
+            "k": "ShiftLeft",
+            "rect": [
+              7,
+              707,
+              91,
+              44
+            ],
+            "hit": false,
+            "name": "Increase throttle"
+          },
+          {
+            "k": "ControlLeft",
+            "rect": [
+              102,
+              707,
+              91,
+              44
+            ],
+            "hit": false,
+            "name": "Decrease throttle"
+          },
+          {
+            "k": "Digit1",
+            "rect": [
+              197,
+              707,
+              91,
+              44
+            ],
+            "hit": false,
+            "name": "WINGOVER"
+          },
+          {
+            "k": "Digit3",
+            "rect": [
+              292,
+              707,
+              91,
+              44
+            ],
+            "hit": false,
+            "name": "SAT"
+          },
+          {
+            "k": "KeyR",
+            "rect": [
+              7,
+              755,
+              91,
+              44
+            ],
+            "hit": false,
+            "name": "RESERVE"
+          },
+          {
+            "k": "KeyV",
+            "rect": [
+              102,
+              755,
+              91,
+              44
+            ],
+            "hit": false,
+            "name": "VIEW"
+          },
+          {
+            "k": "Enter",
+            "rect": [
+              197,
+              755,
+              91,
+              44
+            ],
+            "hit": false,
+            "name": "LAUNCH"
+          },
+          {
+            "k": "KeyP",
+            "rect": [
+              292,
+              755,
+              91,
+              44
+            ],
+            "hit": false,
+            "name": "PAUSE"
+          }
+        ],
+        "panels": {
+          ".pm-inst": [
+            7,
+            7,
+            204.421875,
+            119
+          ],
+          "#pm-map": [
+            215.421875,
+            7,
+            167.578125,
+            89.375
+          ],
+          "#pm-gps": [
+            7,
+            150.375,
+            307.015625,
+            21
+          ],
+          "#pm-nav": [
+            7,
+            175.375,
+            174.515625,
+            21
+          ],
+          "#pm-score": [
+            328.84375,
+            175.375,
+            54.15625,
+            21
+          ],
+          "#pm-ground": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "#pm-toast": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "#ez-nav": [
+            7,
+            200.375,
+            376,
+            67.984375
+          ],
+          ".pm-touch": [
+            7,
+            659,
+            376,
+            140
+          ],
+          ".pm-bar": [
+            7,
+            611,
+            376,
+            44
+          ],
+          ".bb-kcsky": [
+            34.703125,
+            808,
+            320.59375,
+            21
+          ]
+        },
+        "render": {
+          "frame": 194,
+          "calls": 12,
+          "triangles": 21900,
+          "points": 0,
+          "lines": 226
+        },
+        "memory": {
+          "geometries": 1239,
+          "textures": 16
+        },
+        "camera": [
+          -169740.40459785264,
+          301.75,
+          -24192.802111212633
+        ],
+        "fog": {
+          "near": 1242.945,
+          "far": 13810.5
+        },
+        "cloudMeshes": 140,
+        "cloudGeometries": 1,
+        "seatBlend": 1,
+        "pilotVisible": false,
+        "hipAngle": -1.14,
+        "kneeAngle": 1.44,
+        "bank": 0,
+        "reduced": true,
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "frameMs": null,
+        "finishedMs": null
+      },
+      "side": {
+        "phase": "audit",
+        "view": "side",
+        "pos": {
+          "x": -169740.10459785265,
+          "y": 300,
+          "z": -24192.802111212633
+        },
+        "agl": 300,
+        "throttle": 1,
+        "inflate": 1,
+        "score": 0,
+        "runV": 4.0706600000000055,
+        "flightTime": 5.049900000000011,
+        "mission": "free",
+        "onGround": false,
+        "canvas": [
+          390,
+          844
+        ],
+        "viewport": [
+          390,
+          844
+        ],
+        "docWidth": 390,
+        "buttons": [
+          {
+            "k": "pm-gpx2",
+            "rect": [
+              7,
+              611,
+              186,
+              44
+            ],
+            "hit": false,
+            "name": "⤓ GPX"
+          },
+          {
+            "k": "pm-quit",
+            "rect": [
+              197,
+              611,
+              186,
+              44
+            ],
+            "hit": false,
+            "name": "End flight"
+          },
+          {
+            "k": "KeyA",
+            "rect": [
+              7,
+              659,
+              91,
+              44
+            ],
+            "hit": false,
+            "name": "Hold left brake"
+          },
+          {
+            "k": "KeyS",
+            "rect": [
+              102,
+              659,
+              91,
+              44
+            ],
+            "hit": false,
+            "name": "Hold both brakes to flare"
+          },
+          {
+            "k": "KeyD",
+            "rect": [
+              197,
+              659,
+              91,
+              44
+            ],
+            "hit": false,
+            "name": "Hold right brake"
+          },
+          {
+            "k": "KeyW",
+            "rect": [
+              292,
+              659,
+              91,
+              44
+            ],
+            "hit": false,
+            "name": "Hold run or speed bar"
+          },
+          {
+            "k": "ShiftLeft",
+            "rect": [
+              7,
+              707,
+              91,
+              44
+            ],
+            "hit": false,
+            "name": "Increase throttle"
+          },
+          {
+            "k": "ControlLeft",
+            "rect": [
+              102,
+              707,
+              91,
+              44
+            ],
+            "hit": false,
+            "name": "Decrease throttle"
+          },
+          {
+            "k": "Digit1",
+            "rect": [
+              197,
+              707,
+              91,
+              44
+            ],
+            "hit": false,
+            "name": "WINGOVER"
+          },
+          {
+            "k": "Digit3",
+            "rect": [
+              292,
+              707,
+              91,
+              44
+            ],
+            "hit": false,
+            "name": "SAT"
+          },
+          {
+            "k": "KeyR",
+            "rect": [
+              7,
+              755,
+              91,
+              44
+            ],
+            "hit": false,
+            "name": "RESERVE"
+          },
+          {
+            "k": "KeyV",
+            "rect": [
+              102,
+              755,
+              91,
+              44
+            ],
+            "hit": false,
+            "name": "VIEW"
+          },
+          {
+            "k": "Enter",
+            "rect": [
+              197,
+              755,
+              91,
+              44
+            ],
+            "hit": false,
+            "name": "LAUNCH"
+          },
+          {
+            "k": "KeyP",
+            "rect": [
+              292,
+              755,
+              91,
+              44
+            ],
+            "hit": false,
+            "name": "PAUSE"
+          }
+        ],
+        "panels": {
+          ".pm-inst": [
+            7,
+            7,
+            204.421875,
+            119
+          ],
+          "#pm-map": [
+            215.421875,
+            7,
+            167.578125,
+            89.375
+          ],
+          "#pm-gps": [
+            7,
+            150.375,
+            307.015625,
+            21
+          ],
+          "#pm-nav": [
+            7,
+            175.375,
+            174.515625,
+            21
+          ],
+          "#pm-score": [
+            328.84375,
+            175.375,
+            54.15625,
+            21
+          ],
+          "#pm-ground": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "#pm-toast": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "#ez-nav": [
+            7,
+            200.375,
+            376,
+            67.984375
+          ],
+          ".pm-touch": [
+            7,
+            659,
+            376,
+            140
+          ],
+          ".pm-bar": [
+            7,
+            611,
+            376,
+            44
+          ],
+          ".bb-kcsky": [
+            34.703125,
+            808,
+            320.59375,
+            21
+          ]
+        },
+        "render": {
+          "frame": 195,
+          "calls": 74,
+          "triangles": 31620,
+          "points": 0,
+          "lines": 226
+        },
+        "memory": {
+          "geometries": 1239,
+          "textures": 16
+        },
+        "camera": [
+          -169746.10459785265,
+          305,
+          -24214.802111212633
+        ],
+        "fog": {
+          "near": 1244.7,
+          "far": 13830
+        },
+        "cloudMeshes": 140,
+        "cloudGeometries": 1,
+        "seatBlend": 1,
+        "pilotVisible": true,
+        "hipAngle": -1.14,
+        "kneeAngle": 1.44,
+        "bank": 0,
+        "reduced": true,
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "frameMs": null,
+        "finishedMs": null
+      }
+    },
+    "errors": [],
+    "shader": [],
+    "missing": [],
+    "interactionErrors": [],
+    "weatherRanges": {
+      "clear": {
+        "near": 1242.945,
+        "far": 13810.5,
+        "clouds": true
+      },
+      "partly": {
+        "near": 1009.8928125000001,
+        "far": 11221.031250000002,
+        "clouds": true
+      },
+      "cloudy": {
+        "near": 196.87500000000003,
+        "far": 5625,
+        "clouds": true
+      },
+      "fog": {
+        "near": 23.625000000000004,
+        "far": 675,
+        "clouds": false
+      },
+      "rain": {
+        "near": 78.75000000000001,
+        "far": 2250,
+        "clouds": false
+      },
+      "snow": {
+        "near": 63.00000000000001,
+        "far": 1800,
+        "clouds": false
+      },
+      "storm": {
+        "near": 36.75,
+        "far": 1050,
+        "clouds": false
+      }
+    },
+    "endCheck": {
+      "zeroPoints": true,
+      "gpxStatus": "Fly a little first — the track is empty.",
+      "returnedToMenu": true,
+      "muteToggleRestored": true,
+      "musicToggleAndStop": true
+    }
+  }
+]

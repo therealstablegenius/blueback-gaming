@@ -1444,3 +1444,23 @@ test('London original asset preview streams 16 verified model payloads and both 
  assert.match(code,/CITY\.id === 'ldn' && params\.get\('london-assets'\) !== '0'/);
  assert.match(code,/if \(LONDON_ASSET_PREVIEW\) \{\s*import\('\.\/london-environment\.js'\)/);
 });
+
+test('Sky Run presentation: flight weather, shared meshes, bounded quality tiers and pause controls', async () => {
+ const fs = await import('node:fs');
+ const G=fs.readFileSync('axiom0-casino/floor/paramotor.js','utf8');
+ const W=fs.readFileSync('axiom0-casino/floor/estate-world.js','utf8');
+ const H=fs.readFileSync('axiom0-casino/floor/paramotor.html','utf8');
+ const C=fs.readFileSync('axiom0-casino/floor/paramotor.css','utf8');
+ assert.match(G,/fogDistance:\s*false/); assert.match(G,/updateFlightAtmosphere\(/);
+ assert.match(G,/new THREE\.InstancedMesh\(cloudGeo,cloudMat,5\)/);
+ assert.match(G,/lowGraphics \? 1024 : 2048/);
+ assert.match(W,/opts\.farmTexture \|\| canvasTex/);
+ assert.match(W,/opts\.lawnMaterial \|\| new THREE\.MeshStandardMaterial/);
+ assert.match(G,/st\.phase === 'paused' && \(e\.code === 'Escape' \|\| e\.code === 'KeyP'\)/);
+ assert.match(G,/L\.hip\.rotation\.z=L\.side\*0\.17\*seated/);
+ assert.match(H,/data-k="KeyP"[^>]*id="pm-pause"[^>]*aria-pressed="false"/);
+ assert.match(C,/prefers-reduced-motion: reduce/);
+ assert.match(C,/orientation: landscape/);
+ assert.match(G,/toggle.setAttribute\('aria-expanded','false'\)/);
+ assert.match(C,/pm-music-open \.bb-jukebox-frame/);
+});

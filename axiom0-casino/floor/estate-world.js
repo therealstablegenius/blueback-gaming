@@ -286,8 +286,8 @@ export function buildEstate(e, opts = {}) {
   const animals = [], interact = [], slots = [];
 
   // ground: lawn with mower stripes, driveway, the fountain court
-  const lawnTex = canvasTex(256, 256, (c, W, H) => { for (let i = 0; i < 8; i++) { c.fillStyle = i % 2 ? '#3f7a34' : '#4a8a3c'; c.fillRect(0, i * H / 8, W, H / 8); } }, [12, 12]);
-  const lawn = new THREE.Mesh(new THREE.PlaneGeometry(520, 420), new THREE.MeshStandardMaterial({ map: lawnTex, roughness: 0.95 })); lawn.rotation.x = -Math.PI / 2; lawn.position.set(0, 0.03, 40); lawn.receiveShadow = true; local.add(lawn);
+  const lawnTex = opts.lawnMaterial ? null : canvasTex(256, 256, (c, W, H) => { for (let i = 0; i < 8; i++) { c.fillStyle = i % 2 ? '#3f7a34' : '#4a8a3c'; c.fillRect(0, i * H / 8, W, H / 8); } }, [12, 12]);
+  const lawn = new THREE.Mesh(new THREE.PlaneGeometry(520, 420), opts.lawnMaterial || new THREE.MeshStandardMaterial({ map: lawnTex, roughness: 0.95 })); lawn.rotation.x = -Math.PI / 2; lawn.position.set(0, 0.03, 40); lawn.receiveShadow = true; local.add(lawn);
   const drive = M(0xcfc6b4, { roughness: 0.9 });
   const ring = new THREE.Mesh(new THREE.RingGeometry(14, 22, 40), drive); ring.rotation.x = -Math.PI / 2; ring.position.set(0, 0.06, 40); local.add(ring);
   const lane = box(8, 0.05, 140, drive, 0, 0.06, 128); local.add(lane);
@@ -442,7 +442,7 @@ function ribbon(points, width, mat, y) {
 }
 export function buildMissouri(scene, opts = {}) {
   // Fallback ground for the whole state (true scale); real aerial imagery streams on top of it (geo-tiles.js).
-  const farm = canvasTex(1024, 1024, (c, W, H) => {
+  const farm = opts.farmTexture || canvasTex(1024, 1024, (c, W, H) => {
     const cols = ['#5d7d3a', '#6f8a44', '#8a8a4a', '#a39a5c', '#4f6e34', '#7a9150', '#93884e', '#5b7a42'];
     for (let y = 0; y < H; y += 64) for (let x = 0; x < W; x += 64) { c.fillStyle = cols[(x * 7 + y * 13 + (x * y) % 5) % cols.length]; c.fillRect(x, y, 64, 64); c.fillStyle = 'rgba(0,0,0,.05)'; for (let r = 0; r < 64; r += 4) c.fillRect(x, y + r, 64, 1); }
     c.strokeStyle = 'rgba(40,40,30,.35)'; c.lineWidth = 2; for (let i = 0; i <= W; i += 64) { c.beginPath(); c.moveTo(i, 0); c.lineTo(i, H); c.moveTo(0, i); c.lineTo(W, i); c.stroke(); }
