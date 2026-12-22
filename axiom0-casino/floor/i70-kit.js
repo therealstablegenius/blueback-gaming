@@ -56,7 +56,7 @@ function patch(material, key, head, colour) {
   material.customProgramCacheKey = () => key;
 }
 
-export async function loadRoadKit({ THREE, renderer, scene, camera, NIGHT, pos, curve, length, scale, rivers, legacy, base = new URL('./', import.meta.url) }) {
+export async function loadRoadKit({ THREE, renderer, scene, camera, NIGHT, pos, center, length, scale, rivers, legacy, base = new URL('./', import.meta.url) }) {
   const url = (k) => new URL(KIT_FILES[k], base).href;
   const { GLTFLoader, MeshoptDecoder } = await import('./i70-kit-loaders.js');
   const gltf = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder), tex = new THREE.TextureLoader();
@@ -203,7 +203,7 @@ export async function loadRoadKit({ THREE, renderer, scene, camera, NIGHT, pos, 
   }
   function update(st, player) {
     updateRoad(st.s); updateRail(st.s, player ? st.dir : 1); updateSigns(player);
-    const gz = curve(st.s); grass.position.set(st.s, -0.05, gz); const ox = (st.s / 2) % 1, oy = (-gz / 2) % 1; A.grass.offset.set(ox, oy); A.grassN.offset.set(ox, oy);
+    const c = center(st.s); grass.position.set(c.x, -0.05, c.z); const ox = (c.x / 2) % 1, oy = (-c.z / 2) % 1; A.grass.offset.set(ox, oy); A.grassN.offset.set(ox, oy);
     sky.position.copy(camera.position);
   }
   function dispose() { if (on) revert(); scene.remove(group); for (const g of chunks.values()) dropChunk(g); chunks.clear(); for (const o of owned) o.isTexture || o.scene ? bin(o) : o.dispose?.(); }
