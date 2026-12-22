@@ -86,3 +86,26 @@ test('a sensible driver (picks a free lane, stakes what is ahead) wins mission 1
   }
   assert.ok(wins >= 4, 'wins ' + wins + ' of 5');
 });
+
+// ---- real highways, real coordinates, Europe
+writeFileSync(join(dir, 'gps.mjs'), readFileSync('axiom0-casino/floor/gps-mapper.js', 'utf8'));
+const {GPSMapper} = await import(pathToFileURL(join(dir, 'gps.mjs')).href);
+const {ROUTES, CITY_GPS, legMission, EU_MISSIONS, US_LEGS, EU_LEGS} = await import(pathToFileURL(join(dir, 'core.mjs')).href);
+test('GPS mapper: origin is zero, east/north signs are right, distances are plausible', () => {
+  const m = new GPSMapper(39.0997, -94.5786), o = m.gpsToLocal(39.0997, -94.5786); assert.ok(Math.abs(o.x) < 1e-6 && Math.abs(o.z) < 1e-6);
+  const e = m.gpsToLocal(39.0997, -94.5, 0); assert.ok(e.x > 5000 && e.x < 8000); const n = m.gpsToLocal(39.2, -94.5786, 0); assert.ok(n.z < -10000);
+  const d = GPSMapper.downrangeAndBearing(...CITY_GPS.us[0], ...CITY_GPS.us[1]); assert.ok(d.meters > 350e3 && d.meters < 420e3, 'KC to St. Louis straight line'); assert.ok(d.bearing > 85 && d.bearing < 105);
+  const l = GPSMapper.downrangeAndBearing(...CITY_GPS.eu[0], ...CITY_GPS.eu[1]); assert.ok(l.meters > 330e3 && l.meters < 360e3, 'London to Paris');
+});
+test('both routes: nine missions, eight real-highway legs, nine coordinates, highlights inside each leg', () => {
+  for (const k of ['us', 'eu']) { const R = ROUTES[k]; assert.equal(R.missions.length, 9); assert.equal(R.legs.length, 8); assert.equal(CITY_GPS[k].length, 9);
+    R.legs.forEach((lg, i) => { assert.ok(lg.hwy && lg.hl.length >= 3); const lm = legMission(lg, 'ROAD', CITY_GPS[k][i], CITY_GPS[k][i + 1]); assert.ok(lm.highlights.every((h) => h.s > 0 && h.s < lm.length)); assert.ok(lm.roadKm > 50); }); }
+  assert.equal(EU_MISSIONS[8].goal, 'boss'); assert.equal(US_LEGS.length, EU_LEGS.length);
+});
+test('Europe missions and every leg play without NaN, and a leg can be driven to its end', () => {
+  const sets = [...ROUTES.eu.missions.map((m) => m), ...ROUTES.eu.legs.map((l) => legMission(l)), ...ROUTES.us.legs.map((l) => legMission(l))];
+  sets.forEach((def, idx) => { const g = new Gate70({rng: seeded(idx + 3), mission: 0, def, set: ROUTES.eu.missions});
+    for (let t = 0; t < 60 * 60 && !g.over; t++) { g.update(1 / 60, {steer: Math.sin(t / 90), gas: 1, brake: 0, nitro: 0, stake: t % 40 === 0, horn: false, holy: false}); assert.ok(Number.isFinite(g.p.s) && Number.isFinite(g.p.d)); } });
+  const leg = legMission(US_LEGS[0]); const g = new Gate70({rng: seeded(9), mission: 0, def: leg}); let wins = 0;
+  for (let t = 0; t < 60 * 120 && !g.over; t++) g.update(1 / 60, {steer: 0, gas: 1, brake: 0, nitro: 0, stake: false, horn: false, holy: false}); assert.ok(g.won || g.over);
+});

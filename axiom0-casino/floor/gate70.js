@@ -3,7 +3,8 @@
  * World: x = lateral (road centre bends with `bend(s)`), z = -s, so forward is -z.
  */
 import * as THREE from './three.module.js';
-import { Gate70, MISSIONS, LANES, PERIOD, grade } from './gate70-core.js';
+import { Gate70, ROUTES, CITY_GPS, legMission, PERIOD, grade } from './gate70-core.js';
+import { GPSMapper, LiveGPS } from './gps-mapper.js';
 
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
@@ -25,7 +26,9 @@ const head = new THREE.SpotLight(0xfff0cc, 3.5, 160, 0.5, 0.5, 1); scene.add(hea
 const bend = (s, k) => k * (16 * Math.sin(2 * Math.PI * s / PERIOD) + 9 * Math.sin(2 * Math.PI * 3 * s / PERIOD + 1));
 const bendD = (s, k) => k * (16 * 2 * Math.PI / PERIOD * Math.cos(2 * Math.PI * s / PERIOD) + 9 * 6 * Math.PI / PERIOD * Math.cos(2 * Math.PI * 3 * s / PERIOD + 1));
 const BEND_K = [1, 0.5, 1.2, 0.6, 0.25, 0.7, 0.2, 0.8, 1];
-let K = 1, mission = 0, G = null, camS = 0;
+let K = 1, mission = 0, G = null, camS = 0, route = params.get('route') === 'eu' ? 'eu' : 'us', signs = [], legMode = false;
+const live = new LiveGPS(), compass = (b) => ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'][Math.round(b / 45) % 8];
+const SET = () => ROUTES[route].missions, key = (id) => (route === 'us' ? id : route + id);
 const wx = (s, d) => d + bend(s, K), wz = (s) => -s;
 
 /* ---------------- road ribbon (re-laid every frame around the player) */
@@ -142,10 +145,11 @@ let stakeHeld = 0;
 /* ---------------- flow: menu → briefing → drive → debrief */
 const menu = $('g-menu'), card = $('g-card'), hud = $('g-hud'); let phase = 'menu', paused = false, last = 0, shake = 0, flashT = 0, endTimer = 0, bg = null;
 function renderMenu() {
+  document.querySelectorAll('.g-routes .g-m').forEach((b) => { b.classList.toggle('on', b.dataset.route === route); b.onclick = () => { route = b.dataset.route; renderMenu(); setWorld(SET()[0]); }; });
   const list = $('g-list'); list.textContent = '';
-  MISSIONS.forEach((m, i) => {
-    const open = i === 0 || prog.stars[i] || params.get('unlock') === '1', b = document.createElement('button'); b.type = 'button'; b.className = 'g-m'; b.disabled = !open;
-    const st = prog.stars[i + 1] || 0; const em = document.createElement('em'); em.textContent = st ? '★'.repeat(st) : (open ? '' : 'LOCKED');
+  SET().forEach((m, i) => {
+    const open = i === 0 || prog.stars[key(i)] || params.get('unlock') === '1', b = document.createElement('button'); b.type = 'button'; b.className = 'g-m'; b.disabled = !open;
+    const st = prog.stars[key(i + 1)] || 0; const em = document.createElement('em'); em.textContent = st ? '★'.repeat(st) : (open ? '' : 'LOCKED');
     const t = document.createElement('b'); t.textContent = m.id + '. ' + m.title; const s = document.createElement('small'); s.textContent = m.city + ' · ' + m.place;
     b.append(em, t, s); b.addEventListener('click', () => { audioStart(); briefing(i); }); list.appendChild(b);
   });
@@ -157,33 +161,46 @@ function showCard(kick, title, nodes, go, goLabel = 'GO ▸') {
 }
 function toMenu() { phase = 'menu'; card.hidden = true; hud.hidden = true; menu.hidden = false; renderMenu(); speechSynthesis?.cancel?.(); }
 function briefing(i) {
-  mission = i; const m = MISSIONS[i]; phase = 'brief'; setWorld(i);
+  mission = i; legMode = false; const m = SET()[i]; phase = 'brief'; setWorld(m);
   const nodes = m.intro.map(([w, t]) => para(w, t)); const cue = document.createElement('p'); cue.className = 'g-fine'; cue.textContent = 'Stage mood: ' + m.cue + '.'; nodes.push(cue);
   showCard('MISSION ' + m.id + ' OF 9 · ' + m.city, m.title, nodes, () => start(i), 'HIT THE ROAD ▸');
   if (m.intro[0]) speak(m.intro[0][0], m.intro[0][1]);
 }
-function setWorld(i) {
-  const m = MISSIONS[i]; K = BEND_K[i]; scene.background = new THREE.Color(m.sky); scene.fog = new THREE.Fog(m.fog, m.fogThick ? 12 : 60, m.fogThick ? 90 : m.dark ? 150 : 420);
+const PROPS_US = [null, 'tree', 'tree', 'pylon', 'corn', 'lamp', 'lamp', 'lamp', 'cross', 'pylon'];
+function setWorld(m) {
+  K = m.leg ? 0.8 : BEND_K[(m.id | 0) - 1] ?? 1; scene.background = new THREE.Color(m.sky); scene.fog = new THREE.Fog(m.fog, m.fogThick ? 12 : 60, m.fogThick ? 90 : m.dark ? 150 : 420);
   ground.material.color.setHex(m.ground); ground.material.color.multiplyScalar(2.2); hemi.intensity = m.dark ? 0.35 : 1.5; moon.intensity = m.dark ? 0.1 : 1.1;
-  const kind = [null, 'tree', 'tree', 'pylon', 'corn', 'lamp', 'lamp', 'lamp', 'cross', 'pylon'][m.id]; buildProps(m.dark ? 'lamp' : kind); if (ceil) { scene.remove(ceil); ceil = null; } if (m.dark) buildTunnel();
-  scene.remove(headLamp);
+  const kind = m.leg ? 'tree' : (m.props || PROPS_US[m.id | 0] || 'tree'); buildProps(m.dark ? 'lamp' : kind); if (ceil) { scene.remove(ceil); ceil = null; } if (m.dark) buildTunnel();
+  scene.remove(headLamp); for (const sg of signs) scene.remove(sg); signs = [];
 }
-function start(i) {
-  mission = i; G = new Gate70({ rng: Math.random, mission: i, carry: { hp: 100, stakes: 6 } }); phase = 'drive'; paused = false; camS = 0;
-  setWorld(i); card.hidden = true; menu.hidden = true; hud.hidden = false; $('g-touch').hidden = !coarse; $('l-gate').hidden = $('l-boss').hidden = G.m.goal !== 'boss';
-  $('h-title').textContent = G.m.id + '. ' + G.m.title; $('h-city').textContent = G.m.city; for (const [, mesh] of meshes) scene.remove(mesh); meshes.clear();
+function start(i, def) {
+  mission = i; G = new Gate70({ rng: Math.random, mission: i, carry: { hp: 100, stakes: 6 }, def: def || null, set: SET() }); phase = 'drive'; paused = false; camS = 0;
+  setWorld(G.m); if (def && def.highlights) def.highlights.forEach((h) => addSign(h.s, h.name)); card.hidden = true; menu.hidden = true; hud.hidden = false; $('g-touch').hidden = !coarse; $('l-gate').hidden = $('l-boss').hidden = G.m.goal !== 'boss';
+  $('h-title').textContent = G.m.leg ? G.m.title : G.m.id + '. ' + G.m.title; $('h-city').textContent = G.m.city; for (const [, mesh] of meshes) scene.remove(mesh); meshes.clear();
   if (playerMesh) scene.remove(playerMesh); playerMesh = build('player'); scene.add(playerMesh); scene.add(headLamp);
-  for (const l of G.m.intro) say(l[0], l[1], true); last = performance.now(); audioStart();
+  for (const l of G.m.intro) say(l[0], l[1], true); if (G.m.leg) say('ROAD', G.m.place + ' · ' + G.m.title.split(' · ')[1], true); last = performance.now(); audioStart();
 }
+function startLeg(i) { // the real highway between mission i and i+1
+  const R = ROUTES[route], pts = CITY_GPS[route]; legMode = true; const m = legMission(R.legs[i], 'ROAD', pts[i], pts[i + 1]); m.id = 'L' + (i + 1); legIdx = i; start(i, m);
+}
+let legIdx = 0;
+function legHud() {
+  const m = G.m, a = m.from, b = m.to; if (!a || !b) return; const f = Math.min(1, G.p.s / m.length), lat = a[0] + (b[0] - a[0]) * f, lon = a[1] + (b[1] - a[1]) * f;
+  const r = GPSMapper.downrangeAndBearing(lat, lon, b[0], b[1]), unit = route === 'us' ? 'mi' : 'km', left = Math.round(m.roadKm * (1 - f) * (route === 'us' ? 0.621371 : 1));
+  $('h-city').textContent = m.city + ' · ' + left + ' ' + unit + ' to go · heading ' + String(Math.round(r.bearing)).padStart(3, '0') + '° ' + compass(r.bearing);
+}
+function signTex(text) { const c = document.createElement('canvas'); c.width = 512; c.height = 128; const g = c.getContext('2d'); g.fillStyle = '#0b5d2a'; g.fillRect(0, 0, 512, 128); g.strokeStyle = '#fff'; g.lineWidth = 6; g.strokeRect(6, 6, 500, 116); g.fillStyle = '#fff'; g.font = 'bold 38px sans-serif'; g.textAlign = 'center'; g.fillText('HIGHLIGHT', 256, 44); g.font = 'bold 34px sans-serif'; g.fillText(text.length > 26 ? text.slice(0, 25) + '…' : text, 256, 94); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; }
+function addSign(s, name) { const m = new THREE.Mesh(new THREE.PlaneGeometry(12, 3), new THREE.MeshBasicMaterial({ map: signTex(name), fog: true })); const post = new THREE.Mesh(new THREE.BoxGeometry(0.2, 4.5, 0.2), mats.steel); const g = new THREE.Group(); m.position.y = 6.5; post.position.y = 3; g.add(m, post); g.position.set(wx(s, 10.5), 0, wz(s)); g.rotation.y = 0.0; g.userData.s = s; scene.add(g); signs.push(g); }
 function say(who, text, quiet) { const el = $('g-say'); el.hidden = false; el.querySelector('b').textContent = who; el.querySelector('span').textContent = text; clearTimeout(say.t); say.t = setTimeout(() => { el.hidden = true; }, 5200 + text.length * 40); if (!quiet) speak(who, text); }
 function togglePause() { if (phase !== 'drive') return; paused = !paused; say('PAUSED', paused ? 'P to resume.' : '', true); if (!paused) $('g-say').hidden = true; }
 function finish() {
   phase = 'end'; const m = G.m, won = G.won; ac && engG && (engG.gain.value = 0);
+  if (m.leg) { if (won) { sfx.win(); briefing(legIdx + 1); } else showCard('ROAD CLOSED', m.title, [para('ODESSA', G.why || 'Try that stretch again, baby.')], () => startLeg(legIdx), 'DRIVE IT AGAIN ▸'); return; }
   if (won) { const st = grade(G); prog.stars[m.id] = Math.max(prog.stars[m.id] || 0, st); prog.best = prog.best || {}; save(prog); sfx.win(); }
   const nodes = []; if (won) { nodes.push(para('ODESSA', m.outro)); const tw = document.createElement('p'); tw.className = 'twist'; tw.textContent = m.twist; nodes.push(tw); }
   else nodes.push(para('ODESSA', G.why || 'Try it again, baby.'));
   const stats = document.createElement('p'); stats.className = 'g-fine'; stats.textContent = `Kills ${G.kills} · innocents hit ${G.innocents} · car ${Math.round(G.p.hp)}% · score ${Math.max(0, Math.round(G.score))}` + (won ? ' · ' + '★'.repeat(grade(G)) : ''); nodes.push(stats);
-  const next = won && mission < 8; showCard(won ? 'MISSION COMPLETE' : 'MISSION FAILED', m.title, nodes, () => (next ? briefing(mission + 1) : won ? toMenu() : briefing(mission)), next ? 'NEXT MISSION ▸' : won ? 'MISSIONS' : 'TRY AGAIN ▸');
+  const next = won && mission < 8; showCard(won ? 'MISSION COMPLETE' : 'MISSION FAILED', m.title, nodes, () => (next ? startLeg(mission) : won ? toMenu() : briefing(mission)), next ? 'DRIVE ON ' + (ROUTES[route].legs[mission].hwy.split(',')[0]) + ' ▸' : won ? 'MISSIONS' : 'TRY AGAIN ▸');
   if (won) speak('ODESSA', m.outro);
 }
 
@@ -212,6 +229,7 @@ function syncMeshes() {
   for (const q of G.pools) { const m = new THREE.Mesh(new THREE.CircleGeometry(2.6, 16), new THREE.MeshBasicMaterial({ color: 0x9fe8ff, transparent: true, opacity: 0.5 })); m.rotation.x = -Math.PI / 2; m.position.set(wx(q.s, q.d), 0.04, wz(q.s)); scene.add(m); poolMeshes.push(m); }
 }
 function frame(now) {
+  if (G && phase === 'drive' && G.m.leg) legHud();
   requestAnimationFrame(frame);
   const dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now;
   if (phase === 'drive' && G && !paused) {
@@ -245,5 +263,5 @@ function updateHud() {
 }
 function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); }
 addEventListener('resize', resize); resize();
-window.GATE70 = { get g() { return G; }, get phase() { return phase; }, start, briefing, toMenu, get K() { return K; } };
+window.GATE70 = { get g() { return G; }, get phase() { return phase; }, start, startLeg, briefing, toMenu, get K() { return K; } };
 renderMenu(); setWorld(0); requestAnimationFrame(frame);

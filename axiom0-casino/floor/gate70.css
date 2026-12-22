@@ -35,3 +35,5 @@ i u.gold { background: #f5b942; } i u.red { background: #ff3a3a; }
 .g-touch [data-k=left] { left: 10px; bottom: 80px; } .g-touch [data-k=right] { left: 84px; bottom: 80px; } .g-touch [data-k=brake] { left: 10px; bottom: 18px; width: 140px; }
 .g-touch [data-k=gas] { right: 10px; bottom: 18px; width: 140px; } .g-touch [data-k=stake] { right: 10px; bottom: 80px; } .g-touch [data-k=horn] { right: 84px; bottom: 80px; }
 .g-touch [data-k=holy] { right: 158px; bottom: 80px; } .g-touch [data-k=nitro] { right: 158px; bottom: 18px; }
+
+.g-routes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0 0; } .g-m.on { border-color: #f5b942; box-shadow: 0 0 0 1px #f5b942 inset; }

@@ -90,8 +90,8 @@ const STAKES_MAX = 8, HORN_CD = 7, HOLY_CHARGES = 3;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
 export class Gate70 {
-  constructor({ rng = Math.random, mission = 0, carry = {} } = {}) {
-    this.rng = rng; this.mi = mission; this.m = MISSIONS[mission];
+  constructor({ rng = Math.random, mission = 0, carry = {}, def = null, set = MISSIONS } = {}) {
+    this.rng = rng; this.mi = mission; this.m = def || set[mission];
     this.reset(carry);
   }
   reset(carry = {}) {
@@ -272,3 +272,99 @@ export class Gate70 {
 /** Stars for a won mission: hp left, innocents spared and speed. */
 export function grade(g) { let s = 1; if (g.p.hp >= 50) s++; if (g.innocents === 0) s++; return s; }
 export function runBriefing(i) { const m = MISSIONS[i]; return { city: m.city, title: m.title, place: m.place, cue: m.cue, intro: m.intro, outro: m.outro, twist: m.twist }; }
+
+/* ===================== THE DRIVE BETWEEN STOPS =====================
+ * A leg is the real road from one stop to the next. `miles`/`km` are approximate road distances; the game compresses the drive
+ * to a couple of minutes. Highlights are well-known sights along the way, shown as roadside signs and captions, no enemies.
+ * at = how far along the leg (0..1) the sight appears. */
+export const US_LEGS = [
+  { from: 'KANSAS CITY, MO', to: 'ST. LOUIS, MO', hwy: 'I-70 EAST', miles: 250, hl: [[0.06, 'Truman Sports Complex', 'Arrowhead and Kauffman, side by side, on the Kansas City stretch of I-70.'], [0.4, 'Columbia', 'The University of Missouri town, roughly the halfway mark.'], [0.55, 'Missouri River', 'The interstate crosses the river near Rocheport; the Katy Trail runs along it.'], [0.95, 'The Gateway Arch', 'At 630 feet it is the tallest man-made monument in the United States.']] },
+  { from: 'ST. LOUIS, MO', to: 'INDIANAPOLIS, IN', hwy: 'I-70 EAST', miles: 240, hl: [[0.1, 'The Mississippi River', 'I-70 crosses into Illinois on the Stan Musial Veterans Memorial Bridge.'], [0.55, 'Effingham, IL', 'The 198-foot Cross at the Crossroads stands at the I-57 and I-70 junction.'], [0.8, 'Terre Haute, IN', 'The Wabash River town, a few miles over the Indiana line.']] },
+  { from: 'INDIANAPOLIS, IN', to: 'COLUMBUS, OH', hwy: 'I-70 EAST', miles: 175, hl: [[0.2, 'Richmond, IN', 'Near the Ohio line, where the National Road ran before the interstate.'], [0.55, 'Dayton, OH', 'The Wright brothers\u2019 hometown, a short hop off the interstate.'], [0.8, 'Springfield, OH', 'The last big town before Columbus.']] },
+  { from: 'COLUMBUS, OH', to: 'WHEELING, WV', hwy: 'I-70 EAST', miles: 125, hl: [[0.3, 'Zanesville, OH', 'Home of the Y-Bridge, a bridge shaped like the letter Y.'], [0.6, 'Cambridge, OH', 'Where I-70 meets I-77 in the hills of eastern Ohio.'], [0.95, 'Wheeling', 'The Wheeling Suspension Bridge, from 1849, once the longest in the world.']] },
+  { from: 'WHEELING, WV', to: 'PITTSBURGH, PA', hwy: 'I-70 EAST TO I-79 NORTH', miles: 60, hl: [[0.2, 'The Wheeling Tunnel', 'I-70 goes under Wheeling Hill, then crosses the Ohio River.'], [0.5, 'Washington, PA', 'Where I-70 and I-79 meet, and you turn north.'], [0.9, 'Pittsburgh', 'The city of three rivers and more than four hundred bridges.']] },
+  { from: 'PITTSBURGH, PA', to: 'BREEZEWOOD, PA', hwy: 'I-76 PENNSYLVANIA TURNPIKE EAST', miles: 100, hl: [[0.2, 'Allegheny Mountain tunnels', 'The Turnpike runs through several mountain tunnels in the Alleghenies.'], [0.6, 'Somerset County', 'Rolling ridgeline and the first of the long grades.'], [0.95, 'Breezewood', 'A famous one-mile stretch of gas stations and motels linking the Turnpike to I-70.']] },
+  { from: 'BREEZEWOOD, PA', to: 'GETTYSBURG, PA', hwy: 'I-70 EAST, I-81 NORTH, US-30 (LINCOLN HIGHWAY)', miles: 70, hl: [[0.3, 'Hancock, MD', 'The narrowest point of Maryland, a mile or two wide.'], [0.65, 'Chambersburg, PA', 'A Cumberland Valley town on the Lincoln Highway.'], [0.95, 'Gettysburg', 'The 1863 battlefield, now a national park.']] },
+  { from: 'GETTYSBURG, PA', to: 'BALTIMORE, MD', hwy: 'US-15 SOUTH, I-70 EAST, I-695', miles: 60, hl: [[0.4, 'Frederick, MD', 'A historic town where I-70 and US-15 meet.'], [0.75, 'The Baltimore Beltway', 'I-695 rings the city.'], [0.98, 'The Inner Harbor', 'Where the road ends and the water begins.']] },
+];
+export const EU_LEGS = [
+  { from: 'LONDON', to: 'PARIS', hwy: 'M20, EUROTUNNEL, A26 / A1', km: 465, hl: [[0.2, 'The Eurotunnel', 'The Channel Tunnel between Folkestone and Calais, a car-carrying train under the sea.'], [0.7, 'Northern France', 'Flat fields, wind farms and war cemeteries beside the autoroute.'], [0.97, 'Paris', 'The Périphérique, the ring road that circles the city.']] },
+  { from: 'PARIS', to: 'BRUSSELS', hwy: 'A1 / E15, THEN E19', km: 300, hl: [[0.2, 'Stade de France', 'Saint-Denis, right beside the A1 as you leave Paris.'], [0.55, 'Lille', 'The last big French city before the Belgian border.'], [0.95, 'Brussels', 'The Atomium, built for the 1958 World\u2019s Fair.']] },
+  { from: 'BRUSSELS', to: 'AMSTERDAM', hwy: 'E19 NORTH', km: 210, hl: [[0.3, 'Antwerp', 'One of the biggest ports in Europe.'], [0.65, 'Breda', 'A Dutch garrison town near the border.'], [0.95, 'Amsterdam', 'Canals, bikes and the A10 ring road.']] },
+  { from: 'AMSTERDAM', to: 'BERLIN', hwy: 'A1 / E30, THEN A2', km: 660, hl: [[0.25, 'Dutch\u2013German border', 'No border post any more, just a sign.'], [0.55, 'Hannover', 'Where the A2 autobahn carries on east.'], [0.95, 'Berlin', 'The Brandenburg Gate and the A100 city ring.']] },
+  { from: 'BERLIN', to: 'PRAGUE', hwy: 'A13, A4 / E55', km: 350, hl: [[0.3, 'Dresden', 'The Elbe city rebuilt after the Second World War.'], [0.6, 'The Czech border', 'The road changes name to D8 near Ústí.'], [0.95, 'Prague', 'Castle on the hill, clocks in the square.']] },
+  { from: 'PRAGUE', to: 'VIENNA', hwy: 'D1 / E50, D2 / E65, A5', km: 330, hl: [[0.4, 'Brno', 'The Czech Republic\u2019s second city.'], [0.7, 'The Austrian border', 'Vineyards and wind turbines on the Pannonian plain.'], [0.95, 'Vienna', 'The Ringstrasse and the Danube.']] },
+  { from: 'VIENNA', to: 'BUDAPEST', hwy: 'A4 / M1 / E60', km: 245, hl: [[0.3, 'Neusiedler See', 'A lake that straddles the Austria\u2013Hungary border.'], [0.6, 'Győr', 'A Hungarian city between Vienna and Budapest.'], [0.95, 'Budapest', 'The Danube, the Chain Bridge and the thermal baths.']] },
+  { from: 'BUDAPEST', to: 'BRAȘOV', hwy: 'M4 / M35 / E60 into Romania, then DN1', km: 790, hl: [[0.3, 'Debrecen', 'Eastern Hungary on the way to the border.'], [0.6, 'Cluj-Napoca', 'The Transylvanian capital.'], [0.9, 'The Carpathians', 'Forest and passes between Cluj and Brașov.'], [0.98, 'Bran Castle', 'Often called Dracula\u2019s Castle, near Brașov.']] },
+];
+
+export const CITY_GPS = {
+  us: [[39.0997, -94.5786], [38.627, -90.1994], [39.7684, -86.1581], [39.9612, -82.9988], [40.064, -80.7209], [40.4406, -79.9959], [39.9976, -78.2392], [39.8309, -77.2311], [39.2904, -76.6122]],
+  eu: [[51.5074, -0.1278], [48.8566, 2.3522], [50.8503, 4.3517], [52.3676, 4.9041], [52.52, 13.405], [50.0755, 14.4378], [48.2082, 16.3738], [47.4979, 19.0402], [45.6427, 25.5887]],
+};
+/** A leg as a playable stretch: no monsters, a little traffic, the highlights as radio lines. */
+export function legMission(leg, label = 'ROAD', from = null, to = null) {
+  const dist = leg.miles ? leg.miles + ' mi' : leg.km + ' km';
+  return { id: 'L', city: leg.from + ' \u2192 ' + leg.to, place: leg.hwy, title: leg.hwy + ' \u00b7 ' + dist, cue: 'the drive', goal: 'reach', length: 2800, leg: true,
+    sky: 0x14213a, fog: 0x2b3f63, ground: 0x1d2f1a, limit: 160, spawn: [['civilian', 3, 5, 5]], intro: [], lines: leg.hl.map(([at, name, note]) => [Math.round(at * 2600), label, name.toUpperCase() + ' \u2014 ' + note]),
+    highlights: leg.hl.map(([at, name]) => ({ s: Math.round(at * 2600), name })), from, to, roadKm: leg.km || Math.round(leg.miles * 1.609), outro: '', twist: '' };
+}
+
+/* ===================== EUROPE ===================== */
+export const EU_MISSIONS = [
+  { id: 1, city: 'LONDON', place: 'The Embankment', title: 'THE FOG HAS A DOORMAN', cue: 'Poe: the message in the bottle', goal: 'kills', n: 6, length: 3200, sky: 0x1a1830, fog: 0x2e2c44, ground: 0x1a2418, limit: 150, props: 'lamp',
+    spawn: [['thrall', 4.5, 7, 3], ['civilian', 3, 5, 4]],
+    intro: [['HOWARD', "London, which drives on the wrong side and is very sure it is the right one. The fog has a doorman and the doorman has a hearse."], ['ODESSA', "I have it on the CB, baby. Mind the cabbies, they have seen worse than you."]],
+    lines: [[300, 'ODESSA', "Stakes on the spacebar. In England it is called a wooden peg, and they apologise first."], [1500, 'HOWARD', "Every bus in London is on a mission. I have never felt so seen."], [2600, 'ODESSA', "Six and the river goes quiet. Do not run over the man with the umbrella."]],
+    outro: "Six hearses and a very polite tow truck. The Thames takes a long breath. A postcard on your wiper has a Paris postmark and a handwriting you know.",
+    twist: "It is addressed to you, and it is dated tomorrow." },
+  { id: 2, city: 'PARIS', place: 'The Périphérique', title: 'THE CATACOMBS WORK NIGHTS', cue: 'Clark Ashton Smith: a doomed procession', goal: 'escort', length: 3800, sky: 0x201830, fog: 0x3a2c50, ground: 0x1c241c, limit: 170, props: 'lamp',
+    spawn: [['thrall', 4, 6.5, 3], ['wolf', 9, 14, 2], ['civilian', 3, 5, 4]], ally: { name: 'THE WEDDING CORTEGE', hp: 60 },
+    intro: [['HOWARD', "A wedding party of forty is circling the ring road and the bride would like to arrive alive. Underneath us, six million skulls are listening."], ['ODESSA', "Keep the white bus whole, baby. The groom is somebody's nephew."]],
+    lines: [[600, 'ODESSA', "Paris drives like a negotiation. You have to want it more than the other car."], [2100, 'HOWARD', "The wolf is wearing a tiny scarf. This is a city."], [3300, 'ODESSA', "Almost at the church. Do not look at the bell tower."]],
+    outro: "The cortege rolls into the church and the bride throws her bouquet at a hearse. It lands. The hearse stops, embarrassed.",
+    twist: "The bouquet was black. The ribbon is a train ticket to Brussels." },
+  { id: 3, city: 'BRUSSELS', place: 'The ring road', title: 'THE ATOMIUM IS NOT HUMMING', cue: 'Frank Belknap Long: the black dead thing', goal: 'reach', length: 5200, sky: 0x201018, fog: 0x3a1c28, ground: 0x241a1a, limit: 160, laps: 3, props: 'pylon',
+    spawn: [['hearse', 6, 9, 2], ['thrall', 3.5, 5.5, 4], ['bat', 11, 16, 1]],
+    intro: [['HOWARD', "Three laps of a ring road in a city that invented the waffle and the committee. Both are chasing me."], ['ODESSA', "The metal balls on the horizon are not decoration. Stay on the road, baby."]],
+    lines: [[900, 'ODESSA', "Nitro on Shift. It runs out and then it is just you and your decisions."], [2800, 'HOWARD', "Lap two. There is a chocolate shop open at midnight and I am being very strong."], [4400, 'ODESSA', "Last lap. The balls are humming now. I told you."]],
+    outro: "The third lap closes and the Atomium goes dark all at once, like somebody caught it at a bad moment.",
+    twist: "Your lap times are printed on a waffle. Your name is already spelled right." },
+  { id: 4, city: 'AMSTERDAM', place: 'The ring and the canals', title: 'THE BIKE LANE OF THE DAMNED', cue: 'Laird Barron: noir over cold water', goal: 'kills', n: 10, length: 4400, sky: 0x10181e, fog: 0x1c2c36, ground: 0x1e2c1a, limit: 160, props: 'tree',
+    spawn: [['wolf', 3.5, 6, 4], ['thrall', 6, 9, 2], ['civilian', 2.5, 4, 5]],
+    intro: [['HOWARD', "Eight hundred thousand bicycles and the dead have learned to ride. Nothing frightens a Dutchman. This is why I trust him."], ['ODESSA', "Plenty of cyclists out there, baby. Every one of them gets home tonight."]],
+    lines: [[800, 'HOWARD', "I have been passed by a man carrying a refrigerator on a bicycle. I have never been so humbled."], [2400, 'ODESSA', "The wolves are the ones in the wrong lane. You will know."], [3800, 'HOWARD', "Ten. Nobody ran over a tulip. I am a gentleman."]],
+    outro: "Ten wolves in the canal and the cyclists applaud with their bells. One bell rings a half-second late.",
+    twist: "It is the bell of a bicycle nobody has ridden since 1944." },
+  { id: 5, city: 'BERLIN', place: 'The Autobahn', title: 'THE VOICE ON THE AUTOBAHN', cue: 'William Hope Hodgson: the voice in the night', goal: 'reach', length: 3600, sky: 0x1c2228, fog: 0x4a5258, ground: 0x1f2a22, limit: 220, fogThick: true, props: 'lamp',
+    spawn: [['thrall', 4, 6, 3], ['civilian', 4, 6, 3], ['bat', 10, 14, 1]],
+    intro: [['HOWARD', "No speed limit and fog. Germany is trusting me with a lot. I would like it to know I will use it all."], ['ODESSA', "Listen, baby. The horn lights them. Something on this road keeps asking for a ride."]],
+    lines: [[600, 'VOICE', "Hello? The lane is long. I have been standing a long time. Would you be so kind?"], [1900, 'HOWARD', "Everything I know about ghosts I learned from men who said they would pay me Friday."], [3000, 'VOICE', "Please. I was a passenger. I do not think I was ever a driver."]],
+    outro: "You come out of the fog like a coin out of a sleeve. The voice thanks you politely, and keeps thanking you for a mile too long.",
+    twist: "It is on the CB. It has been on the CB since London." },
+  { id: 6, city: 'PRAGUE', place: 'The tunnel complex', title: 'TUNNEL OF A THOUSAND CLOCKS', cue: 'Nick Cutter: pressure and dark', goal: 'reach', length: 4200, sky: 0x06070a, fog: 0x0a0c10, ground: 0x0e0e10, limit: 140, dark: true,
+    spawn: [['bat', 6, 9, 2], ['thrall', 4, 6, 3], ['hearse', 11, 15, 1]],
+    intro: [['HOWARD', "A mile of tunnel and every clock in Prague is ticking in it. I can hear them. I did not know a clock could sound like a held breath."], ['ODESSA', "Headlights are all you have, baby. Bats eat the dark. Keep your horn warm."]],
+    lines: [[700, 'ODESSA', "If the lights go, count to four and steer by the lane lights."], [2300, 'HOWARD', "I am almost sure that wall was farther away a second ago."], [3600, 'ODESSA', "Almost out. Do not say it out loud."]],
+    outro: "Daylight, or what is left. The castle sits over the river with all its windows lit like a ship about to leave.",
+    twist: "The engine has been running quieter for twelve miles. It is the only thing still on your side." },
+  { id: 7, city: 'VIENNA', place: 'The Ringstrasse', title: 'THE BALL THAT NEVER ENDS', cue: 'Albert Sánchez Piñol: the nightly siege', goal: 'hold', seconds: 75, length: 2400, loop: true, sky: 0x1a0c14, fog: 0x2e1622, ground: 0x241818, limit: 130, props: 'lamp',
+    spawn: [['thrall', 2.5, 4, 5], ['wolf', 5, 8, 3], ['bat', 9, 13, 1]],
+    intro: [['HOWARD', "There is a waltz coming out of every building on the Ring. Nobody is dancing it. The waltz is dancing us."], ['ODESSA', "You hold the Ring till dawn, baby. Seventy-five seconds. They do not knock, they cut in."]],
+    lines: [[0, 'ODESSA', "You are not trying to win. You are trying to still be here."], [30, 'HOWARD', "The cafe on the corner says it has been open since 1783 and I do not doubt it."], [60, 'ODESSA', "Fifteen more. Hold the floor."]],
+    outro: "Dawn arrives in white gloves. The waltz stops in the middle of a bar and you can hear a dozen people exhale.",
+    twist: "A dance card on your dashboard has a last name written in your hand: yours, forty years from now." },
+  { id: 8, city: 'BUDAPEST', place: 'The Danube embankment', title: 'THE QUIET BATHS', cue: 'Caitlín R. Kiernan: the grief that stays', goal: 'escort', length: 4000, sky: 0x141a22, fog: 0x2a323c, ground: 0x2a3220, limit: 150, props: 'lamp',
+    spawn: [['thrall', 4, 6.5, 3], ['wolf', 7, 11, 2], ['civilian', 4, 6, 3]], ally: { name: 'THE BATHHOUSE BUS', hp: 70 },
+    intro: [['HOWARD', "Forty people who came to sit in warm water and talk about chess. The river does not care. The river is attending."], ['ODESSA', "Be gentle with the ones who are only trying to be remembered, Howard."]],
+    lines: [[600, 'ODESSA', "That one is not a man. That is what is left of a man's good manners."], [2200, 'HOWARD', "The Danube is the color of coffee and I am the only one in a hurry."], [3500, 'ODESSA', "Past the old bridge and we are done. Mind the lions."]],
+    outro: "The bus pulls clear and the river goes still, which is the saddest sound a river can make. The postcard on the windshield smells of pine and cold iron.",
+    twist: "It says: BRASOV. BRING A COAT. THE MOUNTAINS ARE COLD AND I AM PUNCTUAL." },
+  { id: 9, city: 'BRAȘOV, ROMANIA', place: 'The road to Bran', title: 'THE GATE IS IN THE CARPATHIANS', cue: 'Fracassi, Langan and Poe: the tide comes in wrong', goal: 'boss', length: 5200, sky: 0x0a1018, fog: 0x1a2a38, ground: 0x10181c, limit: 200, boss: { name: 'THE COUNT', hp: 44 }, props: 'tree',
+    spawn: [['thrall', 4, 6, 3], ['hearse', 9, 13, 2], ['bat', 8, 12, 2], ['wolf', 8, 12, 2]],
+    intro: [['HOWARD', "A castle on a rock, lit like a birthday cake in a bad dream. The gate to hell opens under the courtyard and every hearse in Europe is on this road."], ['ODESSA', "Stop the Count before the moon clears the ridge, Howard. Put a stake where his heart would be and come home."]],
+    lines: [[400, 'COUNT', "Mr. Howard. You have driven a very long way to be early."], [2000, 'HOWARD', "I do not have people. I have a block."], [3600, 'COUNT', "Then I will take the block last."], [4600, 'ODESSA', "Stakes, Howard. Every one of them."]],
+    outro: "He goes down with the courtesy of a man leaving a long dinner. The gate shuts like a book. The moon clears the ridge and finds nothing at all to complain about.",
+    twist: "A porch light goes on in Kansas City. It was never off. It was only waiting for you." },
+];
+export const ROUTES = { us: { name: 'AMERICA · I-70', missions: MISSIONS, legs: US_LEGS, unit: 'mi' }, eu: { name: 'EUROPE · THE OLD ROAD', missions: EU_MISSIONS, legs: EU_LEGS, unit: 'km' } };

@@ -351,3 +351,5 @@ Sound and Voice replayed the preceding result after a refused claim and after a 
 
 Passed 59 root tests, 22 mock adapter checks, 51 nested tests, 106 release tests and 5 SaaS tests. The demo witnessed five settlements and rejected the altered export. The casino build and local Chromium audio checks passed, including all 16 ELI pads. Device playback and external streams remain unverified.
 - 2026-12-21 (THE LAST EXIT · I-70 UNDEAD): new standalone nine-mission game (`/last-exit`). Pure rules/story in `floor/gate70-core.js` (stakes, horn, holy slick, nitro, conscience meter for civilians, escort/hold/boss goals, seeded rng); three.js drive in `floor/gate70.js`. Play credits only; original characters (Dracula is public domain); writer influences credited as mood only, no copied text. Tests: `test-gate70.mjs` (13 incl. all-mission fuzz and a winnable-mission-1 driver).
+
+- THE LAST EXIT: Europe edition (London to Brasov, `?route=eu`) and the real-highway drives between every stop with highlight signs, live distance and heading from WGS-84 coordinates (`gps-mapper.js`). Play credits only; European stops assumed, route data is one table in `gate70-core.js`.
