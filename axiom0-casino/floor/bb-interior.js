@@ -56,6 +56,7 @@ function howardFigure() {
   const head = new THREE.Mesh(new THREE.SphereGeometry(0.17, 16, 12), skin); head.position.y = 1.72; g.add(head);
   const mole = new THREE.Mesh(new THREE.SphereGeometry(0.018, 8, 6), new THREE.MeshStandardMaterial({ color: 0x1a0f0a })); mole.position.set(-0.075, 1.7, 0.145); g.add(mole); // his right cheek, facing you
   const tag = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.08, 0.02), new THREE.MeshStandardMaterial({ color: 0xd9a441, emissive: 0xd9a441, emissiveIntensity: 0.4 })); tag.position.set(0.12, 1.25, 0.27); g.add(tag);
+  const arm = new THREE.Group(), sleeve = new THREE.Mesh(new THREE.CapsuleGeometry(0.055, 0.5, 4, 8), body.material), hand = new THREE.Mesh(new THREE.SphereGeometry(0.07, 10, 8), skin); sleeve.position.y = 0.28; hand.position.y = 0.62; arm.add(sleeve, hand); arm.position.set(0.27, 1.35, 0.02); arm.visible = false; g.add(arm); g.userData.arm = arm; // raised only to wave back
   g.userData.howard = true; return g;
 }
 function residentFigure(look = {}) {
@@ -80,8 +81,8 @@ export function openInside(b, { use = () => null, onExit = () => {} } = {}) {
   const btn = (t, k) => { const e = mk('button', { height: '48px', borderRadius: '10px', border: '1px solid #39404d', background: 'rgba(20,24,32,.9)', color: '#e8edf5', font: 'bold 15px system-ui' }, t); e.addEventListener('pointerdown', (ev) => { ev.preventDefault(); if (k === 'e') act(); else if (k === 'esc') close(); else keys.add(k); }); e.addEventListener('pointerup', () => keys.delete(k)); e.addEventListener('pointerleave', () => keys.delete(k)); return e; };
   pad.append(mk('span'), btn('▲', 'w'), btn('E', 'e'), btn('◀', 'a'), btn('▼', 's'), btn('▶', 'd'), mk('span'), mk('span'), btn('Exit', 'esc')); root.append(pad); document.body.append(root);
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(70, 1, 0.05, 80); scene.background = new THREE.Color(0x151820);
-  scene.add(new THREE.HemisphereLight(0xfff4e0, 0x404858, 1.2)); const lamp = new THREE.PointLight(0xfff0d0, 18, 30); lamp.position.set(0, 2.7, 0); scene.add(lamp);
-  let room = null, stations = [], howard = null, res = null, me = { x: 0, z: 0, yaw: 0, pitch: 0 }, solid = [];
+  const fill = new THREE.HemisphereLight(0xfff4e0, 0x404858, 1.2); scene.add(fill); const lamp = new THREE.PointLight(0xfff0d0, 18, 30); lamp.position.set(0, 2.7, 0); scene.add(lamp);
+  let room = null, stations = [], howard = null, res = null, me = { x: 0, z: 0, yaw: 0, pitch: 0 }, solid = []; const seen = { drop: 0, x: 0, lean: 0, bow: 0, down: 0, wave: 0, duck: 0 }, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function build() {
     if (room) scene.remove(room); room = new THREE.Group(); scene.add(room); const [w, d] = L.size, H = 2.9; solid = [];
     const floorM = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshStandardMaterial({ color: b.kind === 'home' ? 0x8a6a4a : 0x6f7480, roughness: 0.85 })); floorM.rotation.x = -Math.PI / 2; room.add(floorM);
@@ -121,14 +122,17 @@ export function openInside(b, { use = () => null, onExit = () => {} } = {}) {
     const free = (x, z) => Math.abs(x) < w / 2 - 0.3 && Math.abs(z) < d / 2 - 0.3 && !solid.some((r) => x > r.x0 && x < r.x1 && z > r.z0 && z < r.z1);
     if (free(nx, me.z)) me.x = nx; if (free(me.x, nz)) me.z = nz;
     for (const s of stations) s.m.position.y = 0.04 + Math.sin(t * 3 + s.x) * 0.02;
-    if (howard) howard.rotation.y = Math.atan2(me.x - howard.position.x, me.z - howard.position.z); if (res) res.rotation.y = Math.atan2(me.x - res.position.x, me.z - res.position.z);
-    cam.position.set(me.x, 1.62, me.z); cam.rotation.set(me.pitch, me.yaw, 0, 'YXZ');
+    const B = Inside.body?.() || { drop: 0, lean: 0, x: 0, dark: false }, to = (k, v, r) => { seen[k] += (v - seen[k]) * Math.min(1, dt * r); }; to('drop', still ? 0 : B.drop, 7); to('x', still ? 0 : B.x, 6); to('lean', still ? 0 : B.lean, 4); to('bow', B.lean, 3); lamp.intensity += ((B.dark ? 2.5 : 18) - lamp.intensity) * Math.min(1, dt * 2); fill.intensity += ((B.dark ? 0.22 : 1.2) - fill.intensity) * Math.min(1, dt * 2);
+    seen.wave = Math.max(0, seen.wave - dt); seen.duck = Math.max(0, seen.duck - dt); to('down', seen.duck > 0 ? 1 : 0, seen.duck > 0 ? 9 : 3); const px = me.x + Math.cos(me.yaw) * seen.x * 0.7, pz = me.z - Math.sin(me.yaw) * seen.x * 0.7; // where you really are, not just where you stand
+    if (howard) { howard.rotation.set(seen.bow * 0.22, Math.atan2(px - howard.position.x, pz - howard.position.z), 0, 'YXZ'); howard.position.y = -seen.down * 0.75; const a = howard.userData.arm; a.visible = seen.wave > 0; a.rotation.z = -0.35 + (still ? 0 : Math.sin(t * 9) * 0.35); } if (res) res.rotation.y = Math.atan2(me.x - res.position.x, me.z - res.position.z);
+    cam.position.set(me.x - Math.sin(me.yaw) * seen.lean * 0.3, 1.62 - seen.drop, me.z - Math.cos(me.yaw) * seen.lean * 0.3); cam.rotation.set(me.pitch, me.yaw, 0, 'YXZ');
     const W = root.clientWidth, H = root.clientHeight; if (renderer.domElement.width !== Math.floor(W * renderer.getPixelRatio())) { renderer.setSize(W, H, false); cam.aspect = W / H; cam.updateProjectionMatrix(); }
     renderer.render(scene, cam);
   }
   function close() { cancelAnimationFrame(raf); removeEventListener('keydown', kd, true); removeEventListener('keyup', ku, true); removeEventListener('pointermove', pm); removeEventListener('pointerup', pu); renderer.dispose(); root.remove(); Inside.active = null; onExit(); }
   build(); raf = requestAnimationFrame(frame);
-  const ctl = { close, root, get me() { return me; }, get floor() { return floor; }, act, stations: () => stations, building: b, refresh(nb) { Object.assign(b, nb); build(); } };
+  const ctl = { close, root, get me() { return me; }, get floor() { return floor; }, act, says(t) { line.textContent = t; }, does(k) { seen[k] = 2.5; }, howard: () => howard, stations: () => stations, building: b, refresh(nb) { Object.assign(b, nb); build(); } };
   Inside.active = ctl; return ctl;
 }
-export const Inside = { active: null };
+/** body: set by a page that lets characters see the player (kc-sees.js); the room asks it every frame. */
+export const Inside = { active: null, body: null };

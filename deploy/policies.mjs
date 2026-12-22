@@ -29,8 +29,8 @@ export const GAMES=[
  g('she-devil','She Devil','/she-devil','weather'),
  g('ozark-deep','Ozark Deep','/dive','member'),
  g('sunken-town','The Sunken Town','/casino-floor/sunken-town.html',''),
- g('kansas-city-3d','Kansas City in 3D','/kc-3d','find usgs'),
- g('howard-mall','The Howard Mall','/mall',''),
+ g('kansas-city-3d','Kansas City in 3D','/kc-3d','find usgs sense soultalk'),
+ g('howard-mall','The Howard Mall','/mall','sense'),
  g('causeway','The Chroma Toxic Causeway','/causeway',''),
  g('drag-howard','Drag Howard Against the World','/drag','link','duel'),
  g('gulf-fleet','Gulf Fleet','/fleet',''),
@@ -71,6 +71,7 @@ const RECEIVES={
  member:'<strong>Blueback Gaming sign-in:</strong> if you are already signed in to Blueback Gaming on the same device, the game reads your username so it can greet you.',
 };
 RECEIVES.find='<strong>Address search:</strong> when you search for an address or corner, our server passes the words you typed to the U.S. Census Bureau\'s address finder to get a map position. We don\'t save your searches.';
+RECEIVES.soultalk='<strong>Talking to residents:</strong> the words you type or say to a resident are sent to our server, where an AI model on Cloudflare writes their answer. We don\'t save them.';
 RECEIVES.duel='<strong>Live races:</strong> the name you type, your car and the moments you press go, shift and nitrous. The person you race sees them. We don\'t save races.';
 RECEIVES.link='<strong>Race links:</strong> a link you choose to share holds only the car, your reaction time and your run time.';
 const COMPANIES={
@@ -89,7 +90,7 @@ export function policyHtml(x){
  const receives=[];
  if(has('grid'))receives.push(RECEIVES.grid);
  if(city)receives.push(RECEIVES.city);
- for(const k of ['deeds','crew','crewchat','arena','riders','presence','chess','account','cabinet','find','duel','link'])if(has(k))receives.push(RECEIVES[k]);
+ for(const k of ['deeds','crew','crewchat','arena','riders','presence','chess','account','cabinet','find','soultalk','duel','link'])if(has(k))receives.push(RECEIVES[k]);
  if(has('grid')&&!has('crew'))receives.push(RECEIVES.pos);
  if(has('chat'))receives.push(RECEIVES.chat);
  if(has('grid'))receives.push(RECEIVES.cloud);
@@ -118,7 +119,7 @@ export function policyHtml(x){
 <header><a href="/">BLUEBACK GAMING</a><a href="/privacy">All game policies</a></header>
 <main>
 <h1>${x.name} Privacy Policy</h1>
-<p class="date">Effective ${EFFECTIVE}</p>
+<p class="date">Effective ${has('sense')?'December 22, 2026':EFFECTIVE}</p>
 <p>This policy covers the game ${x.name}${x.where?' '+x.where:''}, in the app and on bluebackgaming.com. The game is published by Howard Rice, doing business as Blueback Gaming, in Kansas City, Missouri. Privacy questions go to ${mail}.</p>
 <h2>The short version</h2>
 ${li([(has('account')?"You can play as a guest. We don't ask":"You can play without an account. We don't ask")+' for your real name, email, phone number or location.',"We don't show ads, use analytics trackers or sell your data.",...(social?['Playing online lets other players see the name you choose and what you do in the game.']:[]),'There are no real-money purchases or payouts. Credits in this game are for play only and have no cash value.'])}
@@ -126,6 +127,11 @@ ${li([(has('account')?"You can play as a guest. We don't ask":"You can play with
 <p>${has('account')?'Your browser or app keeps a sign-in cookie so you stay seated at your tables, along with your sound settings.':has('cabinet')?'Your browser or app keeps a session cookie and your display and sound settings.':has('local')?'Spins and credits are worked out on your device and are not sent to us. The game may save small settings there.':x.facts.length?'Your progress, play credits and settings are saved on your device.':'The game runs on your device. It does not send your play to us.'}</p>
 ${receives.length?`<h2>What our server receives</h2>\n${li(receives)}${social?"\n<p>Please don't use your real name or share personal details in names or messages. Other players can see them.</p>":''}\n`:''}${has('voice')?`<h2>Voice chat and your microphone</h2>
 <p>Voice chat is off until you turn it on and allow microphone access. Your voice is sent only while you hold the talk button. It goes directly to nearby players and is not recorded or stored by us. Because voice connects players directly, other players in voice chat may be able to see your IP address. You can leave voice off and still play.</p>
+`:''}${has('sense')?`<h2>Your camera and microphone</h2>
+<p>Both are off until you turn them on. You can play without either. A sign stays on screen with a Stop button while the camera is on, and it stops when you leave or hide the page.</p>
+<p><strong>Camera:</strong> pictures are read on your device to find where your head, shoulders and hands are, how bright the room is, and everyday things such as a cup or a dog. The pictures are not saved and never leave your device. The game does not recognize faces or work out who you are.</p>
+<p><strong>Notes characters keep:</strong> if you leave \u201cRemember me here\u201d ticked, short notes are kept on your device: when you visited, things that were with you, and gestures such as a wave. Characters in Kansas City in 3D and The Howard Mall share them. They are never sent to us. They are dropped after 90 days, and \u201cForget me\u201d clears them at once. Anyone else who plays on the same device may hear them.</p>
+<p><strong>Microphone:</strong> open only while you hold the talk button. We do not record or receive the sound. Your browser turns speech into text. Some browsers do that on your device; others send the sound to the browser\u2019s own speech service, such as Google\u2019s or Apple\u2019s, under that company\u2019s policy. The game tells you which before you talk.</p>
 `:''}${has('alerts')?`<h2>Notifications</h2>
 <p>If you allow alerts, the game can show reminders about your estates. They are made on your device from your saved game. You can turn them off in your device settings.</p>
 `:''}<h2>Other companies involved</h2>

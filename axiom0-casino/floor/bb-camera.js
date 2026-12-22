@@ -29,7 +29,7 @@ const css = (el, o) => { Object.assign(el.style, o); return el; }, mk = (t, o = 
  * A camera panel. target() → { id, name } of the resident you have open, or null. share(id, words, remember) hands the
  * words to the game. forget() removes camera memories. Returns { open, stop }.
  */
-export function cameraPanel({ target = () => null, share = () => {}, forget = () => {} } = {}) {
+export function cameraPanel({ target = () => null, share = () => {}, forget = () => {}, more = null } = {}) {
   let stream = null, epoch = 0, pending = false, stats = null, prev = null, lastShare = 0, lastKey = '', timer = 0;
   const box = mk('section', { position: 'fixed', left: '50%', top: '60px', transform: 'translateX(-50%)', width: 'min(380px, 94vw)', maxHeight: '80vh', overflow: 'auto', zIndex: '58', background: 'rgba(8,24,39,.95)', color: '#dce7f1', font: '13px system-ui, sans-serif', border: '1px solid #33586c', borderRadius: '12px', padding: '14px' });
   box.setAttribute('aria-label', 'Your camera'); box.hidden = true;
@@ -41,6 +41,7 @@ export function cameraPanel({ target = () => null, share = () => {}, forget = ()
   const [autoL, auto] = chk('Share changes automatically, at most every 10 seconds'), [memL, mem] = chk('Let them keep it as a memory (text only)'), answer = mk('p', { color: '#ffda8d', margin: '8px 0' }, 'Nothing shared yet.'), forgetB = b('Forget camera memories'); forgetB.style.width = '100%';
   box.append(mk('b', { fontSize: '15px' }, 'Your camera'), status, video, row, who, meas, shareB, autoL, memL, answer, forgetB,
     mk('p', { fontSize: '11px', color: '#8fa8ba' }, 'Measured on this device only: brightness, colour tone and how much the picture changed. No microphone, no recording, no faces or identity, nothing uploaded. Moving the camera or changing the light also counts as change. Keep other people and private papers out of view.'));
+  if (more) { const m = b(more.label); css(m, { width: '100%', marginTop: '8px', background: '#3a2c10', borderColor: '#f5b942' }); m.onclick = () => { close.click(); more.open(); }; status.after(m); } // the other camera feature, with its own choice
   const lamp = mk('div', { position: 'fixed', top: '10px', left: '50%', transform: 'translateX(-50%)', zIndex: '59', background: '#102b32', border: '1px solid #6d7f8e', borderRadius: '10px', padding: '6px 10px', color: '#dce7f1', font: '12px system-ui' }); lamp.hidden = true;
   const lampText = mk('span', {}, 'CAMERA OFF'), lampStop = mk('button', { marginLeft: '8px', padding: '3px 8px', font: 'inherit' }, 'Stop'); lamp.append(lampText, lampStop); document.body.append(box, lamp);
   const sample = document.createElement('canvas'); sample.width = 64; sample.height = 48; const g = sample.getContext('2d', { willReadFrequently: true });

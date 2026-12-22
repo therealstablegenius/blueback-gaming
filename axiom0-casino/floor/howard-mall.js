@@ -4,6 +4,7 @@ import * as M from './howard-mall-core.js';
 import { HowardShift, inView } from './howard-shift.js';
 import { Crowd } from './kc-people.js';
 import { buildHoward, animateHuman } from './truth-ave-humans.js';
+import { howardSees } from './howard-sees.js';
 
 const $ = (id) => document.getElementById(id), visit = new M.Visit(), g = { on: false, level: 0, turnedAt: Date.now(), page: 14, near: null, dark: 0, lastDir: -1, frozen: new Map(), t: 0 };
 const W = walker($('view'), { far: 190, onUse: () => use(), onTap: () => { if (g.on && !W.held) use(); } }), { scene, eye } = W; eye.z = 2.5;
@@ -53,9 +54,10 @@ let shift = null; const floorPlan = () => { shift = new HowardShift(units.map((u
 const N = LOW ? 46 : 130, crowd = new Crowd(scene, N), folk = Array.from({ length: N }, (_, i) => ({ s: (i * 2654435761 + 9) >>> 0, x: ((i * 37) % 100 / 100 - 0.5) * 11, z0: -((i * 61.8) % len), pace: 0.8 + (i * 13 % 10) / 18, dir: i % 2 ? 1 : -1, z: 0, yaw: 0, walked: 0 })); let clothes = null;
 function dressAll() { const u = visit.stage >= 8 ? { top: 0x4b1d78, leg: 0xc79a2e } : null; folk.forEach((f, i) => crowd.dress(i, f, u)); crowd.dressed(N); clothes = !!u; } folk.forEach((f) => { f.z = f.z0; f.yaw = f.dir > 0 ? 0 : Math.PI; }); dressAll();
 function moveFolk(dt) {
-  if (visit.stage >= 8 && !clothes) dressAll(); const still = visit.stage >= 6;
+  if (visit.stage >= 8 && !clothes) dressAll(); const still = visit.stage >= 6, wait = sees.away; // you got up: they stop and look at where you were
   folk.forEach((f, i) => { const seen = inView(eye, f, 0.9, 80); let stride = 1;
-    if (still) { stride = 0; if (!seen) { f.yaw = Math.atan2(eye.x - f.x, eye.z - f.z); const d = Math.hypot(eye.x - f.x, eye.z - f.z); if (d > 6 && d < 45 && visit.stage < 9) f.z += Math.sign(eye.z - f.z) * dt * 0.7; } }
+    if (wait) { stride = 0; f.yaw = Math.atan2(eye.x - f.x, eye.z - f.z); }
+    else if (still) { stride = 0; if (!seen) { f.yaw = Math.atan2(eye.x - f.x, eye.z - f.z); const d = Math.hypot(eye.x - f.x, eye.z - f.z); if (d > 6 && d < 45 && visit.stage < 9) f.z += Math.sign(eye.z - f.z) * dt * 0.7; } }
     else { const v = f.pace * dt; f.z += f.dir * v; f.walked += v; f.yaw = f.dir > 0 ? 0 : Math.PI; if (f.z > 1 || f.z < -len) { f.dir *= -1; } }
     const dx = f.x - eye.x, dz = f.z - eye.z, d = Math.hypot(dx, dz), push = d < 1.7 ? (1.7 - d) : 0; crowd.place(i, f, f.x + (d > 0.01 ? dx / d * push : push), 0, f.z + (d > 0.01 ? dz / d * push : 0), f.yaw, f.walked, stride); }); crowd.placed();
 }
@@ -67,14 +69,15 @@ function music() { if (!au || au.c.state !== 'running') return; const s = visit.
 
 /* ---------------- talking, receipts, elevator ---------------- */
 let sayT = 0; const say = (t, s = 4.5) => { $('say').textContent = t; sayT = s; }, open = (id) => { W.held = true; $(id).hidden = false; document.exitPointerLock?.(); $(id).querySelector('button')?.focus({ preventScroll: true }); }, shut = () => { for (const id of ['talk', 'panel']) $(id).hidden = true; W.held = false; W.keys.clear(); W.lock(); };
+const sees = howardSees({ W, eye, g, visit, howard, say, STILL, LOW }); $('eyes').addEventListener('click', () => sees.sense.open()); $('eyes-first').addEventListener('click', () => sees.sense.open());
 const btn = (t, f, c = '') => { const b = document.createElement('button'); b.textContent = t; b.className = c; b.addEventListener('click', f); return b; };
 const slip = (r, open9) => { const d = document.createElement('div'); d.className = 'slip'; d.innerHTML = '<div><b>THE HOWARD MALL</b><span></span></div><div><span>CLERK</span><span>HOWARD</span></div><div><span>TOTAL</span><span></span></div><h2></h2><span class="l"></span>'; const s = d.querySelectorAll('span'); s[0].textContent = 'UNIT ' + r.unit; s[4].textContent = r.total; d.querySelector('h2').textContent = r.title; d.querySelector('.l').textContent = r.lesson; return d; };
 const kept = [];
 function use() {
   if (!g.on || W.held || !g.near) return; const n = g.near;
-  if (n.kind === 'lift') return lift(); if (n.kind === 'door') { location.assign('/causeway'); return; } if (n.kind === 'folk') return say('\u201c' + M.residentLine(n.f.s, visit.stage) + '\u201d', 5);
+  if (n.kind === 'lift') return lift(); if (n.kind === 'door') { location.assign('/causeway'); return; } if (n.kind === 'folk') { g.asked = (g.asked || 0) + 1; return say('\u201c' + ((g.asked % 2 && sees.gossip(g.asked >> 1)) || M.residentLine(n.f.s, visit.stage)) + '\u201d', 6); }
   if (n.kind === 'last') { $('line').textContent = 'There is a bell on the counter, and a name tag with nothing on it.'; $('slip').replaceChildren(); $('acts').replaceChildren(btn('Put on the tag', () => finish('stay')), btn('Leave it on the counter', () => finish('leave'), 'go')); return open('talk'); }
-  const t = visit.talk(n.unit.n); if (!t) return; $('line').textContent = '\u201c' + t.line + '\u201d'; $('slip').replaceChildren(); const acts = $('acts');
+  const t = visit.talk(n.unit.n); if (!t) return; const again = sees.counter(n.unit.n); $('line').textContent = '\u201c' + (again ? again + ' ' : '') + t.line + '\u201d'; $('slip').replaceChildren(); const acts = $('acts');
   if (t.receipt) { kept.push(t.receipt); acts.replaceChildren(btn('Take the receipt', () => { $('line').textContent = '\u201c' + t.second + '\u201d'; $('slip').replaceChildren(slip(t.receipt)); acts.replaceChildren(btn('Keep walking', () => { shut(); turn(t.turn); }, 'go')); acts.firstChild.focus(); }, 'go')); } else acts.replaceChildren(btn('Keep walking', shut, 'go')); open('talk');
 }
 function turn(text) { g.turnedAt = Date.now(); say(text, 7); if (visit.stage === 1) doorway.scale.setScalar(0.5); if (visit.stage === 7) doorway.visible = false; if (visit.empty) g.page = 60; signAt = null; status(); }
@@ -91,10 +94,10 @@ restock(); drawSigns(true);
 W.run((dt, t, mx, mz) => {
   if (g.on && !W.held) { const p = M.step(eye.x, eye.z, eye.x + mx, eye.z + mz); eye.x = p.x; eye.z = p.z; visit.time += dt; if (g.wasZ !== undefined && Math.sign(eye.dz) !== Math.sign(g.lastDir) && Math.abs(eye.dz) > 0.6) { visit.turned++; g.lastDir = Math.sign(eye.dz); } g.wasZ = eye.z; }
   const inside = M.storeAt(eye.x, eye.z, g.level), abreast = M.storeAt(Math.sign(eye.x || 1) * 9, Math.min(-0.1, eye.z), g.level); if (abreast !== null && g.on) visit.passed.add(abreast);
-  const h = shift.update(dt, eye, visit.empty || !!visit.over), u = h.at >= 0 ? units[h.at] : null; howard.visible = !!u && h.up > 0.01; if (u) { const S = shift.stations[h.at], face = Math.atan2(-u.side, 0), want = Math.atan2(eye.x - S.x, eye.z - S.z), d = Math.atan2(Math.sin(want - face), Math.cos(want - face)), e = h.up * h.up * (3 - 2 * h.up); howard.position.set(S.x, -1.95 * (1 - e), S.z); howard.rotation.y = face + Math.max(-0.9, Math.min(0.9, d)); animateHuman(howard, STILL ? 0 : dt, 0, visit.stage / 12); }
-  moveFolk(dt); drawSigns(); music();
+  const h = shift.update(dt, eye, visit.empty || !!visit.over), u = h.at >= 0 ? units[h.at] : null; howard.visible = !!u && h.up > 0.01; if (u) { const S = shift.stations[h.at], face = Math.atan2(-u.side, 0), want = Math.atan2(eye.x - S.x, eye.z - S.z), d = Math.atan2(Math.sin(want - face), Math.cos(want - face)), e = h.up * h.up * (3 - 2 * h.up); howard.position.set(S.x, -1.95 * (1 - e), S.z); howard.rotation.y = face + Math.max(-0.9, Math.min(0.9, d)); animateHuman(howard, STILL ? 0 : dt, 0, visit.stage / 12); sees.pose(dt, t, S); }
+  sees.view(dt); sees.passing(folk); moveFolk(dt); drawSigns(); music();
   // the light leaves from the far ends first
-  const s = visit.stage, want = s >= 9 ? 0.9 : s >= 7 ? 0.8 : s * 0.045; g.dark += (want - g.dark) * Math.min(1, dt * 0.5); scene.fog.color.copy(FOG).lerp(NIGHT, g.dark); scene.fog.near = 26 - g.dark * 20; scene.fog.far = 120 - g.dark * 82; hemi.intensity = 1.5 - g.dark * 1.25; sun.intensity = 0.9 * (1 - g.dark); lampM.color.setHex(0xfff2d4).multiplyScalar(1 - g.dark * 0.78); roof.material.emissive.setHex(0x4a4032).multiplyScalar(1 - g.dark);
+  const s = visit.stage, want = Math.max(s >= 9 ? 0.9 : s >= 7 ? 0.8 : s * 0.045, sees.S.dark * 0.8); g.dark += (want - g.dark) * Math.min(1, dt * (sees.S.dark ? 1.6 : 0.5)); // your room is dark, so this one is scene.fog.color.copy(FOG).lerp(NIGHT, g.dark); scene.fog.near = 26 - g.dark * 20; scene.fog.far = 120 - g.dark * 82; hemi.intensity = 1.5 - g.dark * 1.25; sun.intensity = 0.9 * (1 - g.dark); lampM.color.setHex(0xfff2d4).multiplyScalar(1 - g.dark * 0.78); roof.material.emissive.setHex(0x4a4032).multiplyScalar(1 - g.dark);
   const lit = s >= 9 && g.level === 3 ? units[69] : inside !== null ? units[inside % 100] : u; if (lit) { shopLight.position.x = lit.side * 11.5; shopLight.position.z = lit.z; }
   // what is within reach
   g.near = null; if (g.on) { if (inside !== null) { const n = M.unit(inside), d = Math.hypot(eye.x - n.x, eye.z - n.z); if (inside === M.LAST_UNIT && visit.empty) { if (d < 3.4) g.near = { kind: 'last', unit: n }; } else if (u && u.n === inside && h.up > 0.85 && d < 3.6) g.near = { kind: 'clerk', unit: n }; }
@@ -105,4 +108,4 @@ W.run((dt, t, mx, mz) => {
   if (g.on && !W.held && (g.page -= dt) < 0) { say(visit.empty ? '\u201cUnit three sixty-nine. The register is open.\u201d' : '\u201c' + M.PAGES[(visit.stage * 2 + Math.floor(t / 40)) % M.PAGES.length] + '\u201d', 6); g.page = 32 + (t * 7) % 16; if (au && au.c.state === 'running') { tone(523, au.c.currentTime, 0.8, 0.5); tone(392, au.c.currentTime + 0.35, 1.2, 0.5); } }
   if (sayT > 0 && (sayT -= dt) <= 0) $('say').textContent = '';
 });
-window.HowardMall = { visit, g, eye, W, shift: () => shift, use, units: () => units, howard, folk, setLevel: (i) => { lift(); $('panel-b').querySelectorAll('button')[i].click(); } };
+window.HowardMall = { sees, visit, g, eye, W, shift: () => shift, use, units: () => units, howard, folk, setLevel: (i) => { lift(); $('panel-b').querySelectorAll('button')[i].click(); } };

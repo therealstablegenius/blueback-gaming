@@ -14,7 +14,7 @@ import { EMOTION_VECTORS } from './truth-ave-neurokinetic.js';
 const clamp01 = (x) => Math.max(0, Math.min(1, x));
 
 export class PlayerMic {
-  constructor() { this.stream = null; this.ctx = null; this.an = null; this.timer = 0; this.rec = null; this.live = false; this.onVoice = null; this.level = 0; this._reset(); }
+  constructor() { this.stream = null; this.ctx = null; this.an = null; this.timer = 0; this.rec = null; this.live = false; this.onVoice = null; this.level = 0; this.lang = 'en-GB'; this.onDevice = false; this._reset(); }
   static get supported() { return !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia); }
   static get hasSpeechToText() { return !!(window.SpeechRecognition || window.webkitSpeechRecognition); }
   _reset() { this.text = ''; this.voiced = false; this.rmsSum = 0; this.n = 0; this.peak = 0; this.pitchSum = 0; this.pitchN = 0; }
@@ -33,7 +33,7 @@ export class PlayerMic {
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (SR) {
       try {
-        this.rec = new SR(); this.rec.lang = 'en-GB'; this.rec.interimResults = true; this.rec.continuous = true;
+        this.rec = new SR(); this.rec.lang = this.lang; if (this.onDevice) this.rec.processLocally = true; this.rec.interimResults = true; this.rec.continuous = true;
         this.rec.onresult = (e) => { let t = ''; for (const r of e.results) t += r[0].transcript; this.text = t.trim(); };
         this.rec.onerror = () => {}; this.rec.start();
       } catch { this.rec = null; }
