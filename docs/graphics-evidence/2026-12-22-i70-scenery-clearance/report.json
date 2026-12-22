@@ -1,0 +1,361 @@
+{
+ "shots": {
+  "desktop-day": {
+   "kitFiles": 8,
+   "bytes": 2646377,
+   "info": {
+    "chunks": 22,
+    "railNear": 34,
+    "railFar": 62,
+    "signGlow": 0.28
+   }
+  },
+  "mobile-day": {
+   "kitFiles": 0,
+   "bytes": 0,
+   "info": null
+  },
+  "desktop-night": {
+   "kitFiles": 9,
+   "bytes": 2676687,
+   "info": {
+    "chunks": 22,
+    "railNear": 34,
+    "railFar": 62,
+    "signGlow": 0
+   }
+  },
+  "mobile-night": {
+   "kitFiles": 0,
+   "bytes": 0,
+   "info": null
+  }
+ },
+ "trace": [
+  {
+   "drive": "castle car",
+   "samples": 1200,
+   "valuesCompared": 294000,
+   "identical": true,
+   "exits": [
+    "EXIT 3A · KANSAS CITY",
+    "EXIT 4B · KANSAS CITY · 18TH ST"
+   ],
+   "s": 240.22521253743497,
+   "time": 411.9999999999492,
+   "stops": 2,
+   "tickets": 0,
+   "crashes": 0,
+   "dmg": 0,
+   "fuel": 99.835772358754
+  },
+  {
+   "drive": "gates car",
+   "samples": 1200,
+   "valuesCompared": 294000,
+   "identical": true,
+   "exits": [
+    "EXIT 249B · ST. LOUIS (DOWNTOWN)",
+    "EXIT 247 · ST. LOUIS · GRAND BLVD"
+   ],
+   "s": 13600.274258236032,
+   "time": 411.99999999994924,
+   "stops": 2,
+   "tickets": 0,
+   "crashes": 0,
+   "dmg": 0,
+   "fuel": 99.83890276861247
+  },
+  {
+   "drive": "open bike",
+   "samples": 1200,
+   "valuesCompared": 294000,
+   "identical": true,
+   "exits": [
+    "EXIT 3A · KANSAS CITY",
+    "EXIT 20 · BLUE SPRINGS"
+   ],
+   "s": 1121.8987944529501,
+   "time": 411.99999999995043,
+   "stops": 2,
+   "tickets": 0,
+   "crashes": 0,
+   "dmg": 0,
+   "fuel": 99.81178235696832
+  },
+  {
+   "drive": "gates bike",
+   "samples": 1200,
+   "valuesCompared": 294000,
+   "identical": true,
+   "exits": [
+    "EXIT 249B · ST. LOUIS (DOWNTOWN)",
+    "EXIT 235C · LAMBERT AIRPORT"
+   ],
+   "s": 12902.53685364127,
+   "time": 411.99999999994924,
+   "stops": 2,
+   "tickets": 0,
+   "crashes": 0,
+   "dmg": 0,
+   "fuel": 99.3411116257416
+  },
+  {
+   "drive": "open dually",
+   "samples": 1200,
+   "valuesCompared": 294000,
+   "identical": true,
+   "exits": [
+    "EXIT 3A · KANSAS CITY",
+    "EXIT 4B · KANSAS CITY · 18TH ST"
+   ],
+   "s": 230.774374225914,
+   "time": 411.9999999999594,
+   "stops": 2,
+   "tickets": 0,
+   "crashes": 0,
+   "dmg": 0,
+   "fuel": 99.9069037245274
+  }
+ ],
+ "input": {
+  "desktop-day-car": {
+   "start": {
+    "s": 110,
+    "v": 0,
+    "r": 13.05,
+    "phase": "drive"
+   },
+   "gas": {
+    "s": 118.37259058950401,
+    "v": 11.542142606057082,
+    "r": 13.05,
+    "phase": "drive"
+   },
+   "steer": {
+    "s": 122.22666705995685,
+    "v": 13.762289623784504,
+    "r": 12.513896374082067,
+    "phase": "drive"
+   },
+   "brake": {
+    "s": 123.9970823925418,
+    "v": 10.72407403945004,
+    "r": 12.281607847182407,
+    "phase": "drive"
+   },
+   "tier": "high"
+  },
+  "desktop-night-bike": {
+   "start": {
+    "s": 110,
+    "v": 0,
+    "r": 13.05,
+    "phase": "drive"
+   },
+   "gas": {
+    "s": 118.03913560442591,
+    "v": 12.928752966500385,
+    "r": 13.05,
+    "phase": "drive"
+   },
+   "steer": {
+    "s": 121.89634287433483,
+    "v": 15.517908549598971,
+    "r": 12.428624258591839,
+    "phase": "drive"
+   },
+   "brake": {
+    "s": 123.96380763147097,
+    "v": 12.917291555505077,
+    "r": 12.128700396516338,
+    "phase": "drive"
+   },
+   "tier": "high"
+  },
+  "mobile-day-car": {
+   "start": {
+    "s": 110,
+    "v": 0,
+    "r": 13.05,
+    "phase": "drive"
+   },
+   "gas": {
+    "s": 118.56485003942538,
+    "v": 11.667130665311609,
+    "r": 13.05,
+    "phase": "drive"
+   },
+   "steer": {
+    "s": 124.14087266622813,
+    "v": 14.708936267185123,
+    "r": 12.433118540611273,
+    "phase": "drive"
+   },
+   "brake": {
+    "s": 128.58561820849732,
+    "v": 13.331719933351435,
+    "r": 11.795186628063691,
+    "phase": "drive"
+   },
+   "tier": "low"
+  },
+  "mobile-night-bike": {
+   "start": {
+    "s": 110,
+    "v": 0,
+    "r": 13.05,
+    "phase": "drive"
+   },
+   "gas": {
+    "s": 118.2533910854323,
+    "v": 13.094345025471677,
+    "r": 13.05,
+    "phase": "drive"
+   },
+   "steer": {
+    "s": 123.51474211592483,
+    "v": 16.450177371035245,
+    "r": 12.427987024399823,
+    "phase": "drive"
+   },
+   "brake": {
+    "s": 129.06128477770662,
+    "v": 14.994344368295552,
+    "r": 11.535274728884415,
+    "phase": "drive"
+   },
+   "tier": "low"
+  }
+ },
+ "fallback": {
+  "i70-kit-road.glb": "i70-kit-road.glb: fetch for \"http://127.0.0.1:43141/casino-floor/i70-kit-road.glb\" responded with 404: Not Found",
+  "i70-kit-guardrail.glb": "i70-kit-guardrail.glb: fetch for \"http://127.0.0.1:43141/casino-floor/i70-kit-guardrail.glb\" responded with 404: Not Found",
+  "i70-kit-guardrail-lod1.glb": "i70-kit-guardrail-lod1.glb: fetch for \"http://127.0.0.1:43141/casino-floor/i70-kit-guardrail-lod1.glb\" responded with 404: Not Found",
+  "i70-kit-sign-kc.glb": "i70-kit-sign-kc.glb: fetch for \"http://127.0.0.1:43141/casino-floor/i70-kit-sign-kc.glb\" responded with 404: Not Found",
+  "i70-kit-grass-base.webp": "i70-kit-grass-base.webp: failed to load",
+  "i70-kit-grass-normal.webp": "i70-kit-grass-normal.webp: failed to load",
+  "i70-kit-night-env.webp": "i70-kit-night-env.webp: failed to load",
+  "i70-kit-loaders.js": "Failed to fetch dynamically imported module: http://127.0.0.1:43141/casino-floor/i70-kit-loaders.js",
+  "i70-kit.js": "Failed to fetch dynamically imported module: http://127.0.0.1:43141/casino-floor/i70-kit.js",
+  "mid-drive": "reverted"
+ },
+ "tiers": {
+  "software GPU, automatic": {
+   "tier": "low",
+   "state": "original",
+   "error": null,
+   "files": [
+    "i70-kit.js"
+   ]
+  },
+  "quality=low": {
+   "tier": "low",
+   "state": "original",
+   "error": null,
+   "files": []
+  },
+  "phone, quality=high": {
+   "tier": "low",
+   "state": "original",
+   "error": null,
+   "files": []
+  }
+ },
+ "auto": {
+  "sustained": {
+   "picked": {
+    "tier": "high",
+    "state": "high",
+    "error": null,
+    "kit": true,
+    "saved": null
+   },
+   "kitMs": 800,
+   "seconds": 12.8,
+   "dropped": {
+    "tier": "high",
+    "state": "too slow",
+    "error": null,
+    "kit": false,
+    "saved": "low"
+   },
+   "originalMs": 233.4,
+   "changedFromLowQuality": 0.00005750868055555555,
+   "reloaded": {
+    "tier": "low",
+    "state": "original",
+    "error": null,
+    "kit": false,
+    "saved": "low"
+   }
+  },
+  "stall": {
+   "quickMs": 16.7,
+   "stallMs": 4000,
+   "sixteenSecondsLater": {
+    "tier": "high",
+    "state": "high",
+    "error": null,
+    "kit": true,
+    "saved": null
+   },
+   "thenSustained": "too slow"
+  }
+ },
+ "frames": {
+  "day": {
+   "before": [
+    {
+     "median": 1249.9,
+     "p95": 2533.2,
+     "n": 58
+    },
+    {
+     "median": 1283.3,
+     "p95": 2416.6,
+     "n": 58
+    }
+   ],
+   "after": [
+    {
+     "median": 783.2,
+     "p95": 1583.4,
+     "n": 58
+    },
+    {
+     "median": 833.4,
+     "p95": 1349.8,
+     "n": 58
+    }
+   ]
+  },
+  "night": {
+   "before": [
+    {
+     "median": 1399.9,
+     "p95": 2449.9,
+     "n": 58
+    },
+    {
+     "median": 1383.2,
+     "p95": 1700,
+     "n": 58
+    }
+   ],
+   "after": [
+    {
+     "median": 950,
+     "p95": 1683.2,
+     "n": 58
+    },
+    {
+     "median": 983.2,
+     "p95": 1916.5,
+     "n": 58
+    }
+   ]
+  }
+ },
+ "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+}
