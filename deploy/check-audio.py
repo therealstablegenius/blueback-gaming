@@ -69,6 +69,33 @@ def check_result_replay(browser, origin):
     print("Classic 777 · verified result, no stale replay after proof mismatch")
 
 
+def check_machine_switch(browser, origin):
+    if not origin.startswith("http://127.0.0.1:"):
+        raise RuntimeError("Local preview required")
+    page = browser.new_page(viewport={"width": 390, "height": 844}, has_touch=True,
+                            is_mobile=True, service_workers="block", reduced_motion="reduce")
+    page.route("**/*", lambda r: r.continue_() if r.request.url.startswith(origin + "/") else r.abort())
+    page.goto(origin + "/cabinet?mode=classic")
+    expect(page.locator("#spin-status")).to_contain_text("Ready.")
+    switch = page.get_by_label("Switch machine")
+    for game, award, caption, payout, matches in [
+        ("classic", "10×", "3 BONUS 7s · 250× + POOL", "250×", "3 of a kind"),
+        ("single", "400×", "5 WILDS PER LINE", "35 / 120 / 400×", "3 / 4 / 5 matches"),
+        ("five", "400×", "5 WILDS PER LINE", "35 / 120 / 400×", "3 / 4 / 5 matches"),
+        ("royale", "500×", "3 WILDS PER LINE", "500×", "3 of a kind"),
+        ("classic", "10×", "3 BONUS 7s · 250× + POOL", "250×", "3 of a kind"),
+    ]:
+        switch.select_option(game)
+        expect(page.locator("#game-select")).to_have_value(game)
+        expect(page.locator("#bonus-display")).to_have_text(award)
+        expect(page.locator("#bonus-caption")).to_have_text(caption)
+        expect(page.locator("#paytable-grid > div").first.locator("b")).to_have_text(payout)
+        expect(page.locator("#paytable-grid > div").first.locator("small")).to_have_text(matches)
+        expect(page.locator("#receipt-kind")).to_have_text("No spin recorded")
+    page.close()
+    print("Cabinet · all four machine selections show matching banner and paytable")
+
+
 def check_floor_replay(browser, origin):
     """Use only the disposable browser floor and its real settlement gate."""
     if not origin.startswith("http://127.0.0.1:"):
@@ -124,6 +151,7 @@ def check_floor_replay(browser, origin):
 
 
 def check(browser, origin):
+    check_machine_switch(browser, origin)
     check_result_replay(browser, origin)
     check_floor_replay(browser, origin)
     page = browser.new_page(viewport={"width": 390, "height": 844}, has_touch=True,
