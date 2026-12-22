@@ -95,12 +95,18 @@ export async function loadRoadKit({ THREE, renderer, scene, camera, NIGHT, pos, 
     const m = new THREE.Mesh(g, material); m.position.copy(origin); return m;
   }
   const chunks = new Map(), REACH = Math.ceil(1600 / CHUNK);
+  // 6 m rows on straight road, 1.5 m rows where any two rows differ by more than 2 degrees, so tight bends have no corners in their lines
+  function rowsFor(s0) {
+    const across = (i) => pos(s0 + i * STEP, 1).sub(pos(s0 + i * STEP, 0)); let a = across(0), b;
+    for (let i = 1; i <= 16; i++, a = b) { b = across(i); if (Math.abs(a.x * b.z - a.z * b.x) > 0.035) return 64; }
+    return 16;
+  }
   function makeChunk(k) {
-    const g = new THREE.Group(), s0 = k * CHUNK, s1 = s0 + CHUNK, o = pos(s0, 0, 0, new THREE.Vector3());
+    const g = new THREE.Group(), s0 = k * CHUNK, s1 = s0 + CHUNK, rows = rowsFor(s0), o = pos(s0, 0, 0, new THREE.Vector3());
     const strips = LINES.map(([d, col]) => [d - HALF, d + HALF, 0.0225, 0.0225, col / 4 + 0.03, (col + 1) / 4 - 0.03, 0, s0, s1, P.dashLen]);
     for (let s = Math.ceil(s0 / P.dashCycle - 1e-6) * P.dashCycle; s < s1 - 0.01; s += P.dashCycle) strips.push([P.dash - HALF, P.dash + HALF, 0.0225, 0.0225, 0.03, 0.22, 0, s, s + P.dashLen, P.dashLen]);
-    for (const side of [1, -1]) g.add(build(side, s0, s1, 16, SURFACE, asphalt, o), build(side, s0, s1, 16, strips, paint, o));
-    g.add(verge(s0, s1, 16, o));
+    for (const side of [1, -1]) g.add(build(side, s0, s1, rows, SURFACE, asphalt, o), build(side, s0, s1, rows, strips, paint, o));
+    g.add(verge(s0, s1, rows, o));
     group.add(g); return g;
   }
   const dropChunk = (g) => { group.remove(g); g.children.forEach((m) => m.geometry.dispose()); };

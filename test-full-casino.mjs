@@ -143,6 +143,6 @@ test('I-70 scenery stands clear of the whole route at every town, both ways, and
  for(let m=1;m<=L;m++)for(const dir of [1,-1]){const d=C.markerAt(m,dir),p=R.gamePointAtMile(m,S),q=R.gameTangentAtMile(m,S);assert.ok(!lane({x:p.x-q.z*dir*d,z:p.z+q.x*dir*d}),'mile marker '+m*dir);}
  // the kit and the game follow pos(); no second copy of any road curve
  for(const f of ['i70-kit.js','i70.js']){const src=readFileSync(floor+f,'utf8');assert.ok(!/curveD|(sin|cos)\(\s*(w|vKitW|s|x)(\.x)?\s*\//.test(src),f);}
- const kit=readFileSync(floor+'i70-kit.js','utf8');assert.ok(!/\/\s*(950|2600|410)\b|i70-route|gamePointAtMile/.test(kit));assert.match(kit,/attribute float kitD/);assert.ok(!/roadGap|railStands/.test(kit),'no rail or gravel is left out any more');
+ const kit=readFileSync(floor+'i70-kit.js','utf8');assert.ok(!/\/\s*(950|2600|410)\b|i70-route|gamePointAtMile/.test(kit));assert.match(kit,/attribute float kitD/);assert.ok(!/roadGap|railStands/.test(kit),'no rail or gravel is left out any more');assert.match(kit,/> 0\.035\) return 64/);assert.match(readFileSync(floor+'i70.js','utf8'),/const step = 2,/);
  const game=readFileSync(floor+'i70.js','utf8');for(const call of ['layoutTowns(STOPS, standing)','boardAt(m,','boardAt(pb.mile','treesAt(k)','gantryAt(mile, dir)','markerAt(m, dir)'])assert.ok(game.includes(call),call);
 });

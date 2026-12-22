@@ -67,7 +67,7 @@ function roadTexture() {
 const asphalt = new THREE.MeshStandardMaterial({ map: roadTexture(), roughness: NIGHT ? 0.55 : 0.85, side: THREE.DoubleSide });
 const roads = []; // the original ribbons; the high-graphics road kit hides them once it has loaded
 function buildRoad() {
-  const step = 6, n = Math.ceil((L + 400) / step), p = new THREE.Vector3();
+  const step = 2, n = Math.ceil((L + 400) / step), p = new THREE.Vector3();
   for (const side of [1, -1]) {
     const verts = new Float32Array((n + 1) * 2 * 3), uvs = new Float32Array((n + 1) * 2 * 2), idx = [];
     for (let i = 0; i <= n; i++) {
