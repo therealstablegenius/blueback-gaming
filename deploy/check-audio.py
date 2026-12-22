@@ -69,8 +69,63 @@ def check_result_replay(browser, origin):
     print("Classic 777 · verified result, no stale replay after proof mismatch")
 
 
+def check_floor_replay(browser, origin):
+    """Use only the disposable browser floor and its real settlement gate."""
+    if not origin.startswith("http://127.0.0.1:"):
+        raise RuntimeError("Local preview required")
+    page = browser.new_page(viewport={"width": 390, "height": 844}, has_touch=True,
+                            is_mobile=True, service_workers="block", reduced_motion="reduce")
+    page.route("**/*", lambda r: r.continue_() if r.request.url.startswith(origin + "/") else r.abort())
+    page.goto(origin + "/casino-floor/#/floor", wait_until="domcontentloaded")
+    # This room embeds the clips. Observe requests to the actual local bank.
+    page.evaluate("""() => {
+        window.resultClips = [];
+        window.BluebackClips = new Proxy(window.BluebackClips, {
+            get(bank, key) {
+                if (['win','push','partial','loss'].includes(key)) resultClips.push(key);
+                return bank[key];
+            }
+        });
+    }""")
+
+    def settled():
+        page.evaluate("window.resultClips = []")
+        page.tap("#spinBtn")
+        expect(page.locator("#proofSettle")).to_contain_text("paid")
+        page.wait_for_function("resultClips.length === 1")
+        page.evaluate("window.resultClips = []")
+
+    def replay_check(label):
+        for selector in ("#soundBtn", "#orioleVoice"):
+            page.tap(selector)
+            page.tap(selector)
+            expect(page.locator(selector)).to_have_attribute("aria-pressed", "true")
+        clips = page.evaluate("resultClips")
+        if clips:
+            raise RuntimeError(f"Stale floor result after {label}: {clips}")
+
+    settled()
+    page.tap("#leaveBtn")
+    page.tap("#newSessionBtn")
+    expect(page.locator("#receipt-kind")).to_have_text("No spin recorded")
+    replay_check("session reset")
+    settled()
+    # Give the original verifier an impossible claim. Never override its decision.
+    page.evaluate("""() => {
+        const proto = Axiom0Floor.CasinoFloor.prototype;
+        const settle = proto.revealAndSettle;
+        proto.revealAndSettle = function(id) { return settle.call(this, id, {payout: -1}); };
+    }""")
+    page.tap("#spinBtn")
+    expect(page.locator("#proofSettle")).to_contain_text("REFUSED")
+    replay_check("refusal")
+    page.close()
+    print("Oriole Classic · settled narration, no stale replay after reset or refusal")
+
+
 def check(browser, origin):
     check_result_replay(browser, origin)
+    check_floor_replay(browser, origin)
     page = browser.new_page(viewport={"width": 390, "height": 844}, has_touch=True,
                             is_mobile=True, service_workers="block")
     page.set_default_timeout(12000)

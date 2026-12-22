@@ -118,6 +118,7 @@
   }
 
   function newSession() {
+    if (floor) BBAudio.speak(''); // Discard the preceding session's replayable result.
     renderReceipt();
     floor = new F.CasinoFloor({ startingBalance: START_BALANCE });
     spins = 0;
@@ -167,6 +168,8 @@
       return;
     }
     spinning = true;
+    // Stop and forget the last line before commit. Only a settlement can replace it.
+    BBAudio.speak('');
     $('spinBtn').disabled = true;
     document.querySelectorAll('.chip').forEach((chip) => { chip.disabled = true; });
     const seq = ++ezSeq;

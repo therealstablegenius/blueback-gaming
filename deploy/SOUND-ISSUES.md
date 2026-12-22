@@ -131,3 +131,11 @@ At 390 × 844 on 779b9f684ac8, the 3D audio check timed out tapping the hidden S
 The phone drawer now puts a Close help or Close decks button inside each panel. It uses the existing toggle and returns focus to it. Desktop controls are unchanged. After building, run python deploy/check-audio.py to open both panels through the drawer, close them, return to Sound and check master mute, promo mute, reactivation and hallway exit. This exercises local Chromium with touch emulation. Actual phone speakers and external streams require separate checks.
 
 The nested floor test also failed on an obsolete “Demo pads only” string. Its remaining expectations referenced a room-owned AudioContext, an old Three.js version in a comment and an outdated script policy. The test now checks the demo disclosure and pad label, shared mixer activation, actual local Three.js import and package pin, and current script directive. No site policy or asset permissions changed.
+
+## December 21, 2026 — Oriole Classic replayed an earlier result after refusal or reset
+
+In a disposable touch Chromium session on source 8cac35131274, a settled push played a 2.125-second result clip. The next spin supplied a deliberately invalid payout claim to the original local verifier. The gate refused it. Toggling Sound and then Voice each started the previous clip again. The same clip replayed in a new session while its receipt said “No spin recorded”. The earlier Classic 777 repair covered the separate cabinet page.
+
+The browser floor now clears the mixer's saved line before a new commitment and when replacing an existing session. A settled spin can supply a fresh line. The settlement gate, receipt history, payout rules and session balances are unchanged.
+
+After building, run `python deploy/check-audio.py`. The loopback test observes the embedded result clips, requires a settled result on either side of a session reset, then checks both controls after the reset and after a genuine refusal. Its pre-fix run requested the old push clip twice on reset. Only the isolated browser session receives the invalid claim. No production play is required. This checks clip selection in Chromium. Physical playback, iPhone silent mode and third-party TV availability remain separate checks.

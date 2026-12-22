@@ -344,3 +344,9 @@ Inventory: 1,453 unique named street identities, 127 new public London walking/a
 London: 42 earlier identified streets now use 64 surface ways (245 source segments); 45 London names and 134 combined offline sourced names. The retained batch had 367/1,225 obstructed and 0/1,225 exact street labels before; after, desktop and touch Chromium agree on all 1,225 names, GPS conversion, and zero collisions. Three shared-vertex nearest-street HUDs passed; simulated Doon Street movement advanced 15.226 m walking and 6.806 m driving. Queenhithe failed two positions and was not bundled. Real bridge alignment, exact widths, lane permissions and full-route navigation remain unverified.
 
 Release gates: 59 root, 22 mock adapter, 51 nested, 106 release, 5 SaaS tests, 5 witnessed demo settlements and modified export SILENT; casino build, local audio signals and the new London browser probe passed. Physical speaker playback is not proven. All tests used disposable data.
+
+## December 21, 2026 — Oriole Classic result replay (tested locally)
+
+Sound and Voice replayed the preceding result after a refused claim and after a new session. Clear the saved line before commit and on session replacement. The local loopback regression now requires fresh settled narration and no stale clip access on either path. See deploy/SOUND-ISSUES.md.
+
+Passed 59 root tests, 22 mock adapter checks, 51 nested tests, 106 release tests and 5 SaaS tests. The demo witnessed five settlements and rejected the altered export. The casino build and local Chromium audio checks passed, including all 16 ELI pads. Device playback and external streams remain unverified.
