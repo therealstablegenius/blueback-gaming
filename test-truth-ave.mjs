@@ -1724,7 +1724,7 @@ test('London local streets share geometry with telemetry and block generation, w
  atlas._buildLondonStreets();
  assert.equal(atlas.getPlayerLocationTelemetry(crossing.x,crossing.z).street,'WHITEHALL PLACE');
  assert.ok(atlas.londonStreetCount > 310);
- for (const [lat,lon,name] of [[51.5085981,-.1262276,'DUNCANNON STREET'],[51.505154,-.1247072,'WHITEHALL COURT'],[51.5058521,-.1258807,'WHITEHALL PLACE'],[51.5107517,-.1198264,'SAVOY ROW'],[51.49916376145619,-.126030655889122,'ABINGDON STREET'],[51.51382846832794,-.08137656295821,'ST MARY AXE'],[51.50116531665116,-.080487797962214,"WHITE'S GROUNDS"],[51.4988851,-.1085926,'DIBDIN ROW'],[51.5016709,-.1016933,"KING'S BENCH STREET"]]) {
+ for (const [lat,lon,name] of [[51.5085981,-.1262276,'DUNCANNON STREET'],[51.505154,-.1247072,'WHITEHALL COURT'],[51.5058521,-.1258807,'WHITEHALL PLACE'],[51.5107517,-.1198264,'SAVOY ROW'],[51.49916376145619,-.126030655889122,'ABINGDON STREET'],[51.50357927364386,-.11210273020411,'STATION APPROACH'],[51.51382846832794,-.08137656295821,'ST MARY AXE'],[51.50116531665116,-.080487797962214,"WHITE'S GROUNDS"],[51.4988851,-.1085926,'DIBDIN ROW'],[51.5016709,-.1016933,"KING'S BENCH STREET"]]) {
   const {x,z}=atlas.latLonToMeters(lat,lon);
   assert.equal(atlas.getPlayerLocationTelemetry(x,z).street,name);
   assert.ok(atlas._onRoad(x-1,x+1,z-1,z+1));
@@ -1783,7 +1783,9 @@ test('street atlas inventory separates identities from source evidence and retai
  assert.equal(v10.length,8);
  const v11=rows.filter(row=>row.endsWith(',v11'));
  assert.equal(v11.length,4);
- assert.ok(counted.length>=1483);
+ const v12=rows.filter(row=>row.endsWith(',v12'));
+ assert.equal(v12.length,2);
+ assert.ok(counted.length>=1485);
  const v4=rows.filter(row=>row.endsWith(',v4'));
  assert.equal(v4.length,127);
  const references=new Set(readFileSync(root+'overlaps.csv','utf8').trim().split('\n').slice(1).map(row=>row.split(',')[0]));
@@ -1798,6 +1800,10 @@ test('street atlas inventory separates identities from source evidence and retai
  for(const row of v11){
   assert.match(row,/https:\/\/api\.os\.uk\/downloads\/v1\/products\/OpenRoads\/downloads,2026-10-26,/);
   assert.ok(references.has(row.split(',')[0]),'v11 identity has an OS overlap witness');
+ }
+ for(const row of v12){
+  assert.match(row,/https:\/\/api\.os\.uk\/downloads\/v1\/products\/OpenRoads\/downloads,2026-10-26,/);
+  assert.ok(references.has(row.split(',')[0]),'v12 identity has an OS overlap witness');
  }
  assert.ok(rows.some(row=>row.startsWith('ldn-dibdin_row,London,Dibdin Row,')&&row.includes('Dibden Row | Dibdin Row')));
  assert.ok(rows.some(row=>row.startsWith("ldn-kings_bench_st,London,King's Bench Street,")&&row.includes("Kings Bench Street | King's Bench Street")));

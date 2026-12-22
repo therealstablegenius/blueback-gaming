@@ -1,0 +1,2 @@
+city,street_key,street,source_ids,samples,candidate_correct,candidate_blocked,status
+ldn,ldn-station_approach,Station Approach,F627A417-C96B-4F64-B579-0BF216E3A731 | D4768678-CBEA-402F-AD81-254A75643F88 | 9069A18E-FA83-4F76-844C-C872E838B9BF | F53C8A04-5FFB-4C2E-87CB-9261B8339D5F,155,155,0,OS Open Roads local-access centerlines; flat game elevation and approximate width

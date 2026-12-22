@@ -1,6 +1,6 @@
-# Blueback street inventory v11 • 2026-12-22
+# Blueback street inventory v12 • 2026-12-22
 
-The five city CSVs retain **1,485 source-name records**. v11 counts **1,483 distinct identities**, with two disputed names on hold, 517 short of 2,000. **682** identities now have bundled source geometry (+2 mapped and +4 independently corroborated London identities in v11). All prior evidence remains. No boundaries were expanded. No street is certified for end-to-end routing.
+The five city CSVs retain **1,487 source-name records**. v12 counts **1,485 distinct identities**, with two disputed names on hold, 515 short of 2,000. **683** identities now have bundled source geometry (+1 mapped and +2 independently corroborated London identities in v12). All prior evidence remains. No boundaries were expanded. No street is certified for end-to-end routing.
 
 Historical v4 snapshot:
 
@@ -247,3 +247,22 @@ Abingdon Street is a Westminster traffic-sensitive road and receives clipped OS 
 Desktop and touch Chromium each returned **33,554/33,554** exact source/reference labels, zero sample obstructions and WGS84 round-trip error below 1e-9 degrees. The changed London centerlines contributed 250 samples: Abingdon Street 45, White's Grounds 80, St Mary Axe 75, Dibdin Row 30 and King's Bench Street 20, all exact and clear in both modes; see [v11-samples.csv](v11-samples.csv). All 1,817 retained London crossing checkpoints stayed clear, six named bridge walking/driving probes retained their names, and Missouri movement probes passed. The displayed surface width and flat elevation remain modeling approximations. No player physical location, production gameplay, field survey, real transaction or routing certification was used.
 
 The batch was rebased onto `1d252082eaa45d18a0423566736ab62466e6b297`, preserving the concurrent Prison Simulator graphics/input release. The prison is a fictional interior and adds no qualifying public street footprint. Sequential gates passed: 110 root tests plus 22 mock Peer Pay checks, 51 nested casino tests, five-settlement/tamper-refusal demo, 113 release tests, 5 SaaS tests, casino build, browser map regression and browser audio signals. Physical speakers were not tested. Public deployment verification is recorded in the progress tracker after the guarded release.
+
+## v12 — Waterloo Station Approach and Pear Place, 2026-12-22 CST
+
+| City/game space | Distinct identified | New identities | Locally source-mapped | Not locally source-mapped |
+|---|---:|---:|---:|---:|
+| London |898|2|261|637|
+| Kansas City Truth Ave/Prospect and route overlaps |178|0|89|89|
+| St. Louis |153|0|111|42|
+| Columbia |144|0|129|15|
+| Jefferson City |112|0|93|19|
+| Total |1485|2|683|802|
+
+**515** additional distinct source-backed identities remain to the current 2,000 milestone. Pear Place and Station Approach are separately listed by current public-authority records and intersect the unchanged playable London boundary in the October 2026 OS Open Roads TQ data. They are distinct from Pearman Street and from the existing Station Approach Road inventory entry. Exact authority URLs, OS RoadLink IDs, source dates and WGS84/game reference coordinates are in [v12-identifications.csv](v12-identifications.csv), [ldn.csv](ldn.csv) and [overlaps.csv](overlaps.csv).
+
+Pear Place is OS Restricted Local Access Road and remains identified-only. No public access or driving permission is inferred. Lambeth's Waterloo Station Masterplan identifies Station Approach as a vehicular route used by buses, taxis, private hire and service vehicles. Four OS Local Access Road links now provide its source centerline for pavement, HUD name, GPS marker, minimap, street-sign candidates and collision/building clearance. The displayed width and flat elevation are modeling approximations; lane count, flow direction, turn permissions and whole-route public access remain unverified.
+
+Before integration, the 155 five-point source-segment samples showed 35 obstructions and only neighboring or fallback names. After integration, desktop and touch Chromium each returned **155/155** exact Station Approach labels, zero sample obstructions and WGS84 round-trip error below 1e-9 degrees; see [v12-samples.csv](v12-samples.csv). The full retained regression returned **33,709/33,709** exact source/reference labels with zero obstructions per mode; all 1,817 London crossing checkpoints remained clear, and the six bridge plus four Missouri walking/driving probes retained exact names.
+
+The batch was rebased onto the concurrent Crossing release `bcd7217a4853666b915064f065acfadb8ab997fc`; that marine game adds no qualifying public-street footprint. Sequential gates passed: 110 root tests plus 22 mock Peer Pay checks, 113 release tests, 5 SaaS tests, full casino build, browser audio signals, 51 nested casino tests, and the disposable five-settlement/tamper-refusal demo. No player physical location, device GPS, production gameplay, field survey, transaction, physical playback, lane/access certification or end-to-end routing claim was used.

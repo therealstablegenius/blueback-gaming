@@ -2,6 +2,11 @@
 
 Source of truth. Update at every milestone.
 
+## 2026-12-22 — street atlas v12 (verified release candidate)
+- London-first authority review added Station Approach and Pear Place inside the unchanged playable boundary. Station Approach received four bounded OS Open Roads centerlines; Pear Place remains identification-only because OS classifies it as restricted local access. Total: 1,485 distinct identities, 683 locally source-mapped, 515 short of 2,000. Missouri inventories and unrelated game systems are unchanged.
+- Rebased onto the concurrent Crossing release `bcd7217a4853666b915064f065acfadb8ab997fc`. Desktop and touch each passed 33,709 exact source/reference labels with zero obstructions and sub-1e-9-degree coordinate round trip. All 1,817 London crossing checkpoints remained clear; the six bridge and four Missouri walking/driving probes retained exact names. The new Station Approach centerlines contributed 155 exact, clear samples per mode.
+- Sequential gates passed: 110 root tests plus 22 mock Peer Pay checks, 113 release tests, 5 SaaS tests, full casino build, browser audio signal checks, 51 nested casino tests, and the disposable five-settlement/tamper-refusal demo. No device GPS, field survey, production gameplay, transaction, physical playback, lane/access certification or end-to-end routing claim.
+
 ## Current phase / active unit
 
 Phase: 777 play mode declutter (Howard 2026-12-18 03:49 CST: standard 777 slot, remove everything else while playing, same wall, game is the attraction). Math unchanged (classic seven/bell/bar/cherry/lemon already; exact RTP 93.74% enumerated), presentation reskinned; play mode hides masthead/host/graph/dealer/evidence/math/nav, proof behind menu, Oriole mini indicator stays, exit to hallway obvious. **Active unit: specs/03-rack-slots.md
