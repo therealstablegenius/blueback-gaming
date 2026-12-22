@@ -168,6 +168,32 @@ export const OFFENCES = [
   { id: 'assault', name: 'Assault', tier: 'felony', days: [30, 365] }, { id: 'fraud', name: 'Fraud against the Concourse', tier: 'felony', days: [30, 240] },
   { id: 'arson', name: 'Arson in a cavern', tier: 'felony', days: [90, 720] }, { id: 'disturb', name: 'Disturbing the peace', tier: 'misdemeanor', days: [1, 5] },
 ];
+/**
+ * A Council session that runs by itself: the chair opens, the clerk reads the bill, members debate in their own voice
+ * (their district focus decides the side, their temper decides how they say it), the roll is called and the vote is the
+ * real Council vote. Signing or vetoing stays with the Mayor. Returns { bill, lines: [{ who, text, role }] }.
+ */
+export function councilSession(w, kind = null) {
+  const open = Object.keys(BILL_KINDS).filter((k) => !w.council.bills.some((b) => b.kind === k && ['law', 'passed'].includes(b.status)));
+  kind = kind || open[Math.floor(w.rng() * open.length)] || Object.keys(BILL_KINDS)[0]; const bill = w.council.propose(kind); const k = BILL_KINDS[kind], lines = [];
+  const say = (who, text, role = 'COUNCIL') => lines.push({ who, text, role });
+  say('COUNCIL CHAIR', `The Council will come to order. Day ${w.day}. Madam Clerk, the item.`, 'CHAIR');
+  say('CITY CLERK', `Item ${bill.id}: ${k.title}. Speaks to ${k.tags.join(' and ')}.`, 'CLERK');
+  const members = w.council.members().map((m) => ({ m, c: COUNCIL.find((x) => x.id === m.id) })), side = ({ c }) => k.tags.filter((t) => c.focus.includes(t)).length - k.against.filter((t) => c.focus.includes(t)).length;
+  const speakers = [...members].sort((a, b) => Math.abs(side(b)) - Math.abs(side(a)) || a.c.district - b.c.district).slice(0, 4 + Math.floor(w.rng() * 2));
+  const PRO = { bold: (t) => `District ${t.d} wants this, and so do I. ${t.why}. Let's stop talking and pass it.`, stern: (t) => `I have read every line. ${t.why}. It is sound, and I will vote for it.`, warm: (t) => `I hear from neighbors about this every week. ${t.why}. I'm a yes, with my whole heart.`, dry: (t) => `Against my better instincts, the numbers work. ${t.why}. Yes.` };
+  const CON = { bold: (t) => `Not in District ${t.d}. ${t.why}. Vote it down.`, stern: (t) => `This goes too far. ${t.why}. I will be voting no.`, warm: (t) => `I want to get there, I do. But ${t.why.toLowerCase()}. Not like this.`, dry: (t) => `Somebody has to say it. ${t.why}. No.` };
+  const WHY = { safety: 'People need to feel safe walking home', commerce: 'It keeps the doors open and the registers ringing', arts: 'It keeps the music and the rooms alive', fairness: 'It treats people fairly, and that matters most', health: 'It keeps people well', budget: 'We can pay for it without borrowing' };
+  const AGAINST = { safety: 'It leaves people less safe', commerce: 'It costs the businesses that carry this city', arts: 'It shuts down the rooms and the music', fairness: 'It is not fair to the people it lands on', health: 'It puts people at risk', budget: 'We cannot afford it' };
+  for (const sp of speakers) { const v = side(sp), t = { d: sp.c.district }; t.why = v >= 0 ? WHY[k.tags.find((x) => sp.c.focus.includes(x)) || k.tags[0]] : AGAINST[k.against.find((x) => sp.c.focus.includes(x)) || k.against[0] || 'budget']; say(sp.m.name, (v >= 0 ? PRO : CON)[sp.c.temper](t)); }
+  say('COUNCIL CHAIR', 'Hearing no further debate, the clerk will call the roll.', 'CHAIR');
+  w.council.vote(bill);
+  say('CITY CLERK', bill.votes.map((v) => `${v.name.split(' ').slice(-1)[0]}, ${v.v.toLowerCase()}`).join('. ') + '.', 'CLERK');
+  say('COUNCIL CHAIR', `The vote is ${bill.yes} yes, ${bill.no} no. The item ${bill.status === 'passed' ? 'passes and goes to the Mayor' : 'fails'}. We are adjourned.`, 'CHAIR');
+  for (const sp of speakers) w.remember(sp.m.id, { type: 'law', text: `I spoke ${side(sp) >= 0 ? 'for' : 'against'} "${k.title}" in session.`, about: kind, w: 0.6 });
+  return { bill, lines };
+}
+
 export class Justice {
   constructor(world) { this.w = world; this.people = []; this.alerts = []; this.cellsJail = 24; this.cellsPrison = 40; this.n = 0; this.seed(); }
   seed() { const rows = [['Anton Fell', 'harass'], ['Kiki Brandt', 'spam'], ['Bo Whitaker', 'dox'], ['Sade Moreau', 'impersonate'], ['Lionel Pace', 'trespass'], ['Marcus Teague', 'theft'], ['Dana Quill', 'fraud'], ['Terrence Holloway', 'assault'], ['Wren Castillo', 'arson'], ['Hal Dunmore', 'disturb']];

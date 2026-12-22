@@ -526,3 +526,20 @@ Passed 59 root tests, 22 mock adapter checks, 51 nested tests, 106 release tests
   - Run: `python npc_vision.py --ws --allow-origin https://bluebackgaming.com`.
 - The Kansas City 3D page policy (KC3D in src/site-assets.ts) is ESTATES plus ws://localhost:8765 and ws://127.0.0.1:8765. Howard approved this on 2026-12-22. No other page changed.
 - /npc-reactions: the script's reaction panel as a recorded sample visit, served under the floor CSP (no inline scripts). The exporter's hidden inline-edit script is removed. For a live view: `python npc_vision.py --panel` locally.
+
+## 2026-12-22 — Autonomous speech: Courtroom and City Council; real court for the 50,000
+- bb-speech.js: a shared Speaker.
+  - Lines play one after another by themselves, each name with its own browser voice, with captions.
+  - Captions run on a reading-time clock until the player turns sound on, or where there's no speech engine.
+- Courtroom:
+  - Auto mode (default; `?manual` turns it off) speaks every line and moves on by itself. Wording varies between loops. Objection still works.
+  - The new "Kansas City docket" (kc-court.js, `/courtroom?docket=kc`) tries small-claims cases between real residents from their ties: loan, fence, car repair, dog, party, mower. The witness knows both parties; 12 jurors come from the 50,000 with no tie to the case; Judge Howard presides.
+  - The verdict is real in kc-world-v1:
+    - Damages move in play money once, by case id.
+    - Each party keeps only their own private memory; jurors remember serving.
+    - Cases save with the city, and residents answer "court?" in Kansas City 3D.
+  - An objection that strikes the witness's hearsay changes the jury's odds.
+- Underground City Council (councilSession in underground-core.js):
+  - Meets by itself every game morning at 10:00, or via Convene now. The chair opens, the clerk reads the item, 4–5 members debate from district focus and temper, then the real roll-call vote.
+  - Passed items wait on the Mayor's desk (Sign / Veto, then an override vote).
+- The courtroom visual test now opens in `?manual` mode.

@@ -36,7 +36,7 @@ try{for(const profile of process.env.PROFILE?[process.env.PROFILE]:Object.keys(p
     if(version==='before'&&['courtroom.html','courtroom.css'].includes(f))return route.fulfill({contentType:f.endsWith('.html')?'text/html':'text/css',body:await readFile(resolve(base,f),'utf8')});
     return route.continue();
    });
-   const t0=Date.now();await page.goto(origin+'/casino-floor/courtroom.html'+(process.env.QUALITY?'?quality='+process.env.QUALITY:''),{waitUntil:'domcontentloaded',...opts});
+   const t0=Date.now();await page.goto(origin+'/casino-floor/courtroom.html?manual'+(process.env.QUALITY?'&quality='+process.env.QUALITY:''),{waitUntil:'domcontentloaded',...opts});
    await page.waitForFunction(()=>window.COURT&&window.__cv,null,opts);const readyMs=Date.now()-t0;
    await page.evaluate(()=>{__cv.setCam('judge',true);});
    await page.waitForTimeout(180);
