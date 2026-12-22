@@ -36,6 +36,7 @@ import { nextOpening } from './truth-ave-openings.js';
 import { loadSettings, applySubtitles, installRemap, GamepadInput, renderSettings, diff } from './game-input.js';
 import { AXIOM_ARMORY_CATALOG, AxiomArmorySystem, SHIELD_KNOCKBACK, SHIELD_STUN } from './truth-ave-armory.js';
 import { AxiomNetClient } from './truth-ave-net.js';
+import { playfab } from './bb-playfab.js';
 import { TransitSystem } from './truth-ave-transit.js';
 import { ApexSwarmCognition, SwarmWallCollider } from './truth-ave-swarm.js';
 import { ClipRecorder, ClipPlayer, pickMime } from './truth-ave-clip.js';
@@ -257,7 +258,7 @@ if (CITY.story) {
 }
 
 // Each city edition is its own game with its own privacy policy (deploy/policies.mjs); the Terms page is Truth Ave's.
-const CITY_POLICY = { stl: 'river-ledger', como: 'ash-ledger', jc: 'walls-ledger', ldn: 'werewolf-in-london' }[CITY.id];
+const CITY_POLICY = { stl: 'river-ledger', como: 'ash-ledger', jc: 'walls-ledger', ldn: 'werewolf-in-london', dxb: 'werewolf-in-dubai', cpt: 'werewolf-in-cape-town', tyo: 'werewolf-in-tokyo', anc: 'werewolf-in-anchorage' }[CITY.id];
 if (CITY_POLICY) { const line = document.getElementById('legal-line'), a = document.createElement('a'), t = document.createElement('a'); a.href = '/privacy/' + CITY_POLICY; a.textContent = 'Privacy Policy'; t.href = '/casino-floor/truth-ave-terms.html'; t.textContent = 'Terms of Service'; if (line) line.replaceChildren(CITY.game + ' ', t, ' · ', a); }
 const SAVE_KEY = 'bb-truth-ave-v1';
 function loadSave() {
@@ -268,7 +269,9 @@ const save = loadSave();
 if (!/^[a-f0-9]{24}$/.test(save.rid || '')) save.rid = [...crypto.getRandomValues(new Uint8Array(12))].map((b) => b.toString(16).padStart(2, '0')).join('');
 buildHighway();
 function setSoul(v, at = Date.now()) { if (save.soul !== v) { save.soul = v; save.boundAt = at; } }
-function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch { /* private mode: progress lasts this visit */ } renderAfk(); }
+function persist() { save._at = Date.now(); try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch { /* private mode: progress lasts this visit */ } playfab.push(SAVE_KEY, save); renderAfk(); }
+// PlayFab cloud save (Azure): the newer of the local and cloud copies wins. Off until a Title ID is set in bb-playfab.js.
+if (playfab.enabled) playfab.sync(SAVE_KEY, save).then((best) => { if (best !== save) { Object.assign(save, best); try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch { /* */ } renderAfk(); } });
 /** One wallet, one number: every AFK readout (HUD, combat bar, store, Gunsmith) shows the same balance, same format. */
 const fmtAfk = (n) => Math.floor(Number(n) || 0).toLocaleString('en-US');
 let shownAfk = null;
@@ -893,7 +896,7 @@ function updateNightmare(dt, driving) {
     else if (e.t === 'win') {
       save.afk += e.s.reward; state.earned += e.s.reward; persist(); L.gain(e.s.id === 1 ? 100 : 25); state.health = Math.min(100, state.health + 25); audio.chord(660); flash(0.4);
       audio.speak(e.s.win); toast(`NIGHTMARE ${e.s.id}/9 SURVIVED · +${e.s.reward} AFK${e.s.item ? ' · ' + e.s.item : ''}`); logEvent('NIGHTMARE_DONE', { id: e.s.id }); updateHUD();
-      setTimeout(() => { if (running() && !run.active) audio.caption('TRUE LONDON — ' + e.s.fact, 9000); }, Math.max(6000, e.s.win.length * 75 + 500));
+      setTimeout(() => { if (running() && !run.active) audio.caption('TRUE ' + CITY.name.toUpperCase() + ' — ' + e.s.fact, 9000); }, Math.max(6000, e.s.win.length * 75 + 500));
       if (e.s.id === 1) setTimeout(() => { if (running()) toast('Your claws are out. Press F to turn into the wolf.'); }, 4600);
     } else if (e.t === 'lose') { audio.speak(e.s.lose); audio.thud(); } else if (e.t === 'leave') audio.caption('The nightmare folds shut behind you. It will keep.', 3000);
     else if (e.t === 'hurt') hurt(e.n * diff(settings).dmg, e); else if (e.t === 'warp') core.setPosition(e.x, e.z);
@@ -1886,6 +1889,7 @@ async function triggerEnding(type) {
     title.textContent = 'YOU BELONG TO HOWARD FOREVER'; script = SCENE_SCRIPTS.captured;
     setSoul('bound'); flash(1); net.event('claimed', 0, state.capturedBy || undefined);
   }
+  if (type === 'winWithSoul' || type === 'winWithoutSoul') { playfab.stat('best_time_' + CITY.id, Math.round(state.runTime * 1000)); playfab.event('run_won', { city: CITY.id, soul: type === 'winWithSoul', seconds: Math.round(state.runTime) }); }
   if (type === 'winWithSoul' || type === 'winWithoutSoul') { save.best = save.best ? Math.min(save.best, state.runTime) : state.runTime; if (CITY.id === 'ldn') save.london = { ...(save.london || {}), best: save.london?.best ? Math.min(save.london.best, state.runTime) : state.runTime }; }
   persist();
   if (nightmare && type === 'winWithSoul') { const n = nightmare.run.done.size; if (nightmare.run.whole) { title.textContent = 'HOME, WHOLE, WITH THE WOLF ON YOUR SIDE'; script += ' ' + CITY.story.winWhole; } tag.textContent += ` // NIGHTMARES ${n}/9`; }

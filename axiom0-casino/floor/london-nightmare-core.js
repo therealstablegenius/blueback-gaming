@@ -75,6 +75,13 @@ export const NIGHTMARES = [
     fact: "Big Ben cracked in 1859, a few months after it first rang. They turned the bell and fitted a lighter hammer, and it has struck with a slightly odd note ever since." },
 ];
 
+/** London's nine, or another city's: same rules and rewards, that city's places and words (merged by id). */
+export function cityNightmares(overrides) {
+  if (!overrides) return NIGHTMARES;
+  const by = new Map(overrides.map((o) => [o.id, o]));
+  return NIGHTMARES.map((n) => ({ ...n, ...(by.get(n.id) || {}) }));
+}
+
 /** A raven's dive: fast, but it can only turn so hard, so a late sidestep beats it and running straight doesn't. */
 export const RAVEN = Object.freeze({ speed: 12, turn: 22, dive: 2.6 });
 export function flyRaven(f, p, dt, k = 1) {
@@ -88,9 +95,9 @@ export function flyRaven(f, p, dt, k = 1) {
 
 export class NightmareRun {
   /** toMeters(lat, lon) → {x, z}; fold = {x, southZ} (southZ is the Fold's mouth, north is -z). */
-  constructor(toMeters, fold, rng = Math.random) {
+  constructor(toMeters, fold, rng = Math.random, overrides = null) {
     this.rng = rng; this.fold = fold;
-    this.scenes = NIGHTMARES.map((n) => {
+    this.scenes = cityNightmares(overrides).map((n) => {
       const p = toMeters(n.lat, n.lon);
       if (n.kind === 'bridge') return { ...n, x: p.x, z: p.z - 134, cz: p.z };
       if (n.kind === 'beast') return { ...n, x: fold.x, z: fold.southZ - 4 };

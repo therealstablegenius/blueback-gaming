@@ -9,6 +9,7 @@
 import { STORE_CITY } from './bb-store.js';
 import { makeGeodesic, KCMO_GEODESIC_ANCHOR } from './truth-ave-core.js';
 import { overseasLinks } from './bb-music.js';
+import { tourCities } from './werewolf-tour.js';
 
 // Keep the original local origin (lat: 39.1068, lon: -94.5558) for saves and peers.
 // KC street junctions use TIGER/Line 2025. The safe house, Fold and mission props are fictional.
@@ -685,7 +686,8 @@ const LDN = makeCity({
 // London buses keep left too: swap the paired bus lanes onto the other side of the road.
 { const [a, b] = LDN.transit; [a.lane, b.lane] = [b.lane, a.lane]; for (const t of LDN.transit.slice(2)) t.lane -= 8; }
 
-export const CITIES = Object.freeze({ kc: KC, stl: STL, como: COMO, jc: JC, ldn: LDN });
+const TOUR = tourCities(makeCity, overseasLinks); // Dubai, then the World Tour: Cape Town, Tokyo, Anchorage (werewolf-tour.js)
+export const CITIES = Object.freeze({ kc: KC, stl: STL, como: COMO, jc: JC, ldn: LDN, ...TOUR });
 function pick() {
   try {
     const w = typeof window !== 'undefined' ? window : {};

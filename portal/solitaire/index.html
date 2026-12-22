@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Silver Solitaire</title>
+<meta name="description" content="Classic Klondike solitaire by Blueback Gaming. Draw one or draw three, undo, hints and auto-finish.">
+<!--PLATFORM_SDK-->
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div class="brand">Silver <b>Solitaire</b></div>
+    <div class="stats">
+      <span><small>Score</small><b id="score">0</b></span>
+      <span><small>Moves</small><b id="moves">0</b></span>
+      <span><small>Time</small><b id="time">0:00</b></span>
+    </div>
+    <nav>
+      <button id="btn-new" title="New game (N)">New</button>
+      <button id="btn-undo" title="Undo (Ctrl+Z)">Undo</button>
+      <button id="btn-hint" title="Hint (H)">Hint</button>
+      <button id="btn-draw" title="Cards drawn from the stock, used from the next game">Draw 1</button>
+      <button id="btn-sound" title="Sound" aria-pressed="true">Sound</button>
+    </nav>
+  </header>
+  <main id="board" aria-label="Solitaire table"></main>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <div id="overlay" hidden>
+    <div class="panel">
+      <h2>You won!</h2>
+      <div class="result"><span>Time <b id="r-time"></b></span><span>Moves <b id="r-moves"></b></span><span>Score <b id="r-score"></b></span></div>
+      <p id="r-best"></p>
+      <button id="btn-again">Play again</button>
+    </div>
+  </div>
+  <div id="splash"><div><h1>Silver <b>Solitaire</b></h1><p>Blueback Gaming</p><div class="bar"><i id="load"></i></div></div></div>
+</div>
+<script type="module" src="game.js"></script>
+</body>
+</html>

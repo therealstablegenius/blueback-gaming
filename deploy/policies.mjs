@@ -12,6 +12,10 @@ export const GAMES=[
  g('ash-ledger','The Ash Ledger','/columbia',CITY),
  g('walls-ledger','The Walls Ledger','/jefferson-city',CITY),
  g('werewolf-in-london','Kansas City Werewolf in London','/london',CITY),
+ g('werewolf-in-dubai','Kansas City Werewolf in Dubai','/dubai',CITY),
+ g('werewolf-in-cape-town','Kansas City Werewolf in Cape Town','/cape-town',CITY),
+ g('werewolf-in-tokyo','Kansas City Werewolf in Tokyo','/tokyo',CITY),
+ g('werewolf-in-anchorage','Kansas City Werewolf in Anchorage','/anchorage',CITY),
  g('killa-city','Killa City Arena','/killa-city','arena youtube weather'),
  g('blueback-estates','Blueback Estates','/estates','grid deeds chat voice member alerts youtube weather osm usgs'),
  g('blueback-heist','Blueback Heist','/heist','grid crew member youtube'),
@@ -63,6 +67,7 @@ const RECEIVES={
  chess:'<strong>Online chess tables:</strong> your display name, seat and moves. These are kept with the table until another game replaces them, and visitors can watch.',
  account:'<strong>Guest seat or account:</strong> a guest seat gets a random name. If you make an account, we save your username and a scrambled (hashed) version of your passphrase. We never store the passphrase itself, and we don\'t ask for an email.</li>\n<li><strong>Your tables:</strong> the games you join, your moves and results. The other player at your table sees your username, and open tables are listed publicly.</li>\n<li><strong>Abuse limits:</strong> a scrambled version of your IP address, kept briefly to block too many sign-in attempts.',
  cabinet:'<strong>Practice session:</strong> a random player ID, your practice credits, spins, limits and simulated payouts. We save these so results can be checked for fairness.</li>\n<li><strong>Abuse limits:</strong> a scrambled version of your IP address, kept briefly to stop too many new sessions.',
+ cloud:'<strong>Cloud save:</strong> a random player code, your saved game progress (play credits, unlocks, best times) and game events such as runs won, with no name, email or location. We save this so your progress can come back on another device. Best times go on public leaderboards under your callsign.',
  member:'<strong>Blueback Gaming sign-in:</strong> if you are already signed in to Blueback Gaming on the same device, the game reads your username so it can greet you.',
 };
 RECEIVES.find='<strong>Address search:</strong> when you search for an address or corner, our server passes the words you typed to the U.S. Census Bureau\'s address finder to get a map position. We don\'t save your searches.';
@@ -74,6 +79,7 @@ const COMPANIES={
  osm:"<strong>OpenStreetMap's Overpass services</strong> supply map data for the game's streets.",
  usgs:'<strong>The U.S. Geological Survey and Amazon Web Services</strong> supply aerial images and terrain for the game map.',
  lichess:'<strong>Lichess</strong> supplies puzzles, opening and endgame data, and live broadcasts. It may receive the chess position on your board.',
+ playfab:'<strong>Microsoft Azure PlayFab</strong> stores cloud saves, leaderboards and game events for us.',
  stage:"<strong>Kansas City's public meeting video service (Granicus)</strong> and other video hosts supply some of the programs on the casino's screens.",
 };
 export function policyHtml(x){
@@ -85,8 +91,9 @@ export function policyHtml(x){
  for(const k of ['deeds','crew','crewchat','arena','riders','presence','chess','account','cabinet','find','link'])if(has(k))receives.push(RECEIVES[k]);
  if(has('grid')&&!has('crew'))receives.push(RECEIVES.pos);
  if(has('chat'))receives.push(RECEIVES.chat);
+ if(has('grid'))receives.push(RECEIVES.cloud);
  if(has('member'))receives.push(RECEIVES.member);
- const companies=['<strong>Cloudflare</strong> hosts the game'+(has('grid')||has('arena')||has('account')||has('cabinet')||has('chess')?' and stores the records described above for us.':'.'),...Object.keys(COMPANIES).filter(has).map(k=>COMPANIES[k])];
+ const companies=['<strong>Cloudflare</strong> hosts the game'+(has('grid')||has('arena')||has('account')||has('cabinet')||has('chess')?' and stores the records described above for us.':'.'),...Object.keys(COMPANIES).filter(k=>has(k)||(k==='playfab'&&has('grid'))).map(k=>COMPANIES[k])];
  const social=['grid','arena','riders','presence','account'].some(has),runner=has('grid')?'rid':has('arena')?'arena':'';
  const mail='<a href="mailto:'+EMAIL+'">'+EMAIL+'</a>',subj=x.name.replace(/&.*?;/g,'')+' data deletion';
  const li=a=>'<ul>\n'+a.map(t=>'<li>'+t+'</li>').join('\n')+'\n</ul>';
