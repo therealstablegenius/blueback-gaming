@@ -9,6 +9,7 @@ import { IMAGERY_URL } from './geo-tiles.js';
 import { StreetPeople } from './kc-people.js';
 import { Dash } from './kc-dash.js';
 import { Traffic } from './kc-traffic.js';
+import { SoulsView } from './kc-souls-view.js';
 import { buildCraft, DuctedCraft } from './aero-vehicles.js';
 import { GRID, tileSW, area, nearestOnStreets } from './kc-grid.js';
 import { LiveCity, StreetFurniture, kcMaterials, DISTRICTS, findPlace, tileAt, onGrid, KC_CREDIT } from './kc-live.js';
@@ -73,6 +74,7 @@ const furniture = new StreetFurniture(scene, city, { corners: LOW ? 4 : 8, numbe
 const people = new StreetPeople(scene, city, { max: LOW ? 70 : 260, reach: LOW ? 100 : 170, height: (x, z) => ground(x, z) ?? cam.y, step: 0.21 });
 const dash = new Dash(scene, city, { ground: (x, z) => ground(x, z), say: (t) => say(t) });
 const traffic = new Traffic(scene, city, { max: LOW ? 16 : 40, reach: LOW ? 180 : 260, height: (x, z) => ground(x, z), night, fleet: () => dash.society?.citizens.filter((c) => c.at === 'fleet').length || 0 });
+const souls = new SoulsView(scene, city, { ground: (x, z) => ground(x, z), say: (t) => say(t), goTo: (lat, lon, label) => go(lat, lon, label), low: LOW });
 const cam = { mode: 'orbit', x: 0, z: 0, y: 45, dist: 420, yaw: 0.5, pitch: 0.75, px: 0, py: 120, pz: 0, vy: 0 };
 // The Apex 300: Fly mode pilots it from behind. It lands on streets, yards and roofs, and buildings stop it.
 const ship = buildCraft(), craft = new DuctedCraft(), look = { yaw: 0, pitch: 0 }; ship.visible = false; scene.add(ship); if (!LOW) ship.traverse((o) => { if (o.isMesh) o.castShadow = !o.material.transparent; });
@@ -125,6 +127,8 @@ $('find').addEventListener('submit', async (e) => {
 for (const b of document.querySelectorAll('[data-mode]')) b.addEventListener('click', () => setMode(b.dataset.mode));
 $('time').addEventListener('click', () => setTime(time + 1));
 $('dash-btn').addEventListener('click', () => dash.toggle());
+$('souls-btn').addEventListener('click', () => { souls.toggle(); if (souls.open) dash.toggle(false); });
+$('dash-btn').addEventListener('click', () => { if (dash.open) souls.toggle(false); });
 $('photo').addEventListener('click', () => { photos = !photos; $('photo').setAttribute('aria-pressed', photos); scene.traverse((o) => { if (o.userData.ground) shade(o); }); });
 $('card-x').addEventListener('click', () => { $('card').hidden = true; });
 $('credit').textContent = KC_CREDIT + ' · Hills and photos: USGS. Roofs, porches, colors and street widths are ours.';
@@ -149,7 +153,7 @@ V.addEventListener('wheel', (e) => { e.preventDefault(); if (cam.mode === 'orbit
 const ray = new THREE.Raycaster(), USE = ['', 'House', 'Apartments or multi-family', 'Business', 'Industrial', 'Public or other'];
 const holds = (p, x, z) => { let on = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i].z > z) !== (p[j].z > z) && x < (p[j].x - p[i].x) * (z - p[i].z) / (p[j].z - p[i].z) + p[i].x) on = !on; return on; };
 function pick(px, py) {
-  ray.setFromCamera(new THREE.Vector2(px / innerWidth * 2 - 1, 1 - py / innerHeight * 2), camera); if (dash.pick(ray)) return; const h = ray.intersectObject(city.group, true)[0]; if (!h) return;
+  ray.setFromCamera(new THREE.Vector2(px / innerWidth * 2 - 1, 1 - py / innerHeight * 2), camera); if (dash.pick(ray) || souls.pick(ray)) return; const h = ray.intersectObject(city.group, true)[0]; if (!h) return;
   const n = h.face.normal, q = { x: h.point.x - n.x * 0.4, z: h.point.z - n.z * 0.4 }, tiles = city.near(q.x, q.z, 60), b = tiles.flatMap((t) => t.buildings).find((v) => holds(v.pts, q.x, q.z));
   let c = q; if (b) c = { x: b.pts.reduce((a, v) => a + v.x, 0) / b.pts.length, z: b.pts.reduce((a, v) => a + v.z, 0) / b.pts.length };
   const near = city.addresses(c.x, c.z, 60), a = (b && near.find((v) => holds(b.pts, v.x, v.z))) || near[0], g = geo.toLatLon(q.x, q.z), spot = city.locate(q.x, q.z);
@@ -196,7 +200,7 @@ function frame(now) {
   }
   const x = cam.x, z = cam.z; city.update(x, z);
   const me = cam.mode === 'walk' ? { x: cam.px, z: cam.pz, low: true } : cam.mode === 'fly' ? { x: craft.x, z: craft.z, low: craft.y - floorY < 18 } : { x: cam.x, z: cam.z, low: false };
-  dash.update(dt, me); traffic.group.visible = cam.mode !== 'orbit' || cam.dist < 600; if (traffic.group.visible) traffic.update(dt, me);
+  dash.update(dt, me); souls.update(dt, me); traffic.group.visible = cam.mode !== 'orbit' || cam.dist < 600; if (traffic.group.visible) traffic.update(dt, me);
   people.mesh.visible = cam.mode !== 'orbit' || cam.dist < 320; if (people.mesh.visible) people.update(dt, x, z);
   const reach = (city.ring + 0.5) * 435; scene.fog.near = reach * 0.62 + (cam.mode === 'orbit' ? cam.dist * 0.7 : 0); scene.fog.far = reach * 1.02 + (cam.mode === 'orbit' ? cam.dist * 0.7 : 0);
   const y = ground(x, z) ?? cam.y, [ax, ay, az] = sun.userData.at, gx = Math.round(x / 8) * 8, gz = Math.round(z / 8) * 8; sun.target.position.set(gx, y, gz); sun.position.set(gx + ax, y + ay, gz + az);
@@ -207,7 +211,7 @@ function frame(now) {
   if (!window.KC3D.hold) renderer.render(scene, camera);
   requestAnimationFrame(frame);
 }
-window.KC3D = { dash, traffic, people, craft, ship, city, cam, camera, go, setMode, setTime, scene, renderer, ground, pick, hold: false };
+window.KC3D = { dash, traffic, souls, people, craft, ship, city, cam, camera, go, setMode, setTime, scene, renderer, ground, pick, hold: false };
 const m = /^(-?\d+\.\d+),(-?\d+\.\d+)$/.exec(params.get('at') || '');
 if (m && onGrid(tileAt(+m[1], +m[2]).c, tileAt(+m[1], +m[2]).r)) go(+m[1], +m[2], 'Your spot'); else go(DISTRICTS[0].lat, DISTRICTS[0].lon, DISTRICTS[0].name);
 requestAnimationFrame(frame);

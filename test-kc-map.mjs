@@ -98,6 +98,27 @@ test('traffic drives the real streets: right-hand lane, turns at corners, keeps 
   assert.equal(tr.beamMat.opacity, 0); night.value = 1; tr.update(1 / 20, me); assert.ok(tr.beamMat.opacity > 0.1 && tr.headMat.color.r > 0.9, 'headlights on after dark');
   vans = 0; tr.update(1 / 20, me); assert.equal(tr.vans, 0);
 });
+test('the 50,000: every one a lasting soul on a real block, ties both ways, homes by block, Howard the Oracle in every story', async () => {
+  for (const n of ['kc-society']) await floor(n);
+  writeFileSync(join(dir, 'kc-souls.mjs'), readFileSync('axiom0-casino/floor/kc-souls.js', 'utf8').replace("'./kc-grid.js'", "'./kc-grid.mjs'").replace("'./kc-society.js'", "'./kc-society.mjs'"));
+  const K = await import(pathToFileURL(join(dir, 'kc-souls.mjs')).href);
+  assert.equal(K.POP, 50000); assert.equal(K.TILES.length, Math.ceil(50000 / K.PER_TILE)); assert.equal(new Set(K.TILES).size, K.TILES.length);
+  const {c, r} = G.tileAt(39.0768, -94.5522); assert.deepEqual(K.blockOf(c, r), [0, K.PER_TILE], '27th & Prospect is home to the first 160');
+  let total = 0; for (const k of K.TILES) { const [a, b] = k.split(',').map(Number), [s0, s1] = K.blockOf(a, b); total += s1 - s0; } assert.equal(total, 50000, 'every resident has a square');
+  assert.deepEqual(K.soul(4321), K.soul(4321), 'same number, same person'); assert.equal(K.soul(50000), null); assert.equal(K.soul(-1), null);
+  const names = new Set(); for (let i = 0; i < 2000; i++) { const s = K.soul(i); names.add(s.name); assert.ok(s.age >= 19 && s.age <= 88, 'adults only'); assert.ok(s.voice.pitch >= 0.82 && s.voice.pitch <= 1.24); assert.ok(s.oracle.line.includes('Oracle') || s.oracle.line.includes('Howard')); }
+  assert.ok(names.size > 1000, 'plenty of different names: ' + names.size);
+  for (const id of [0, 159, 777, 49999]) for (const t of K.ties(id)) if (['friend', 'rival', 'sibling across town'].includes(t.kind)) assert.ok(K.ties(t.id).some((u) => u.id === id && u.kind === t.kind), t.kind + ' both ways ' + id + '→' + t.id);
+  const t = G.decodeTile(real, M); t.c = c; t.r = r; const people = K.settle(t); assert.equal(people.length, K.PER_TILE, 'all 160 have a home');
+  const homes = new Set(people.map((p) => p.home.block)); assert.ok(homes.size >= 1); for (const p of people) { assert.match(p.home.block, /^\d+00 block of /); const n = G.nearestOnStreets(t.streets, p.home.x, p.home.z); assert.ok(n.d > n.street.width / 2, 'on the walk, off the road'); }
+  const house = K.households(people), mine = house.get(people[0].id); assert.ok(mine.includes(people[0].id)); assert.ok(K.ties(people[0].id, mine).length >= 5);
+  const st = K.story(K.soul(people[0].id), people[0].home); assert.match(st, /Howard, the Oracle/); assert.doesNotMatch(st, /\b\d{3,5} (?!block)[A-Z]/, 'no house numbers');
+  for (const a of ['devoted', 'grateful', 'curious', 'skeptic', 'busy']) { let id = 0; while (K.soul(id).oracle.stance !== a) id++; assert.ok(K.line(K.soul(id), 'hi', true).length > 10, 'each stance greets the Oracle'); }
+  assert.ok(['home', 'out on the block', 'at work', 'asleep'].includes(K.whereNow(K.soul(5), 13)));
+  let saved = null; const book = new K.MemoryBook(() => null, (v) => (saved = v)); for (let i = 0; i < 320; i++) book.add(i, 'met on the corner'); for (let i = 0; i < 12; i++) book.add(319, 'talk ' + i);
+  assert.equal(Object.keys(saved.met).length, 300); assert.equal(book.of(319).length, 8); assert.equal(book.bless(319), 1); assert.match(book.of(319).at(-1).text, /Oracle blessed/);
+  assert.equal(K.find('12345')[0].id, 12345); const who = K.soul(9876).name.split(' ')[1]; assert.ok(K.find(who).every((s) => s.name.includes(who)));
+});
 test('Kansas City Dash: neighbours order, you deliver, they remember; homes by block, never by house number', async () => {
   const D = await floor('kc-society'), t = G.decodeTile(real, M); t.corners = G.streetCorners(t.streets);
   const homes = t.addresses.slice(0, 8).map((a, i) => ({x: a.x, z: a.z, ax: 1, az: 0, block: Math.floor(parseInt(a.num) / 100) * 100 + ' block of ' + a.street, street: a.street}));

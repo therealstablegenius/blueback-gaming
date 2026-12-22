@@ -64,3 +64,10 @@ test('Kansas City Dash: a made-up neighbour, warm and short, never asked for rea
   assert.match(m[0].content, /never give real addresses/); assert.doesNotMatch(m[0].content, /werewolf/); assert.equal(m.at(-1).content, '<<<long day?>>>');
   const sneaky = buildMessages({city: 'kc', scene: 'dash', persona: {who: 'X', work: ['<script>', 'a'.repeat(300)]}, utterance: 'hi'}); assert.doesNotMatch(sneaky[0].content, /<script>|a{41}/);
 });
+test('the 50,000: a soul with a story who knows Howard the Oracle made the city, and knows when he is talking', () => {
+  const base = {city: 'kc', scene: 'soul', utterance: 'who made you?', persona: {who: 'Pearl Gaines', age: 71, job: 'retired', temperament: 'warm, funny', values: ['faith', 'family'], from: 'Memphis', moment: 'cooked for the whole street after the ice storm', dream: 'start a church choir', block: '2700 block of Prospect Ave', oracle: 'devoted', memories: ['We met on day 1.']}};
+  const m = buildMessages(base); assert.match(m[0].content, /Howard, the Oracle, created the city/); assert.match(m[0].content, /revere/); assert.match(m[0].content, /Pearl Gaines", 71/); assert.match(m[0].content, /visitor/);
+  assert.match(m[0].content, /Never claim to be a real person or to be conscious/); assert.equal(m.at(-1).content, '<<<who made you?>>>');
+  const god = buildMessages({...base, persona: {...base.persona, asOracle: true, oracle: 'skeptic'}}); assert.match(god[0].content, /IS Howard, the Oracle/); assert.match(god[0].content, /doubt him/);
+  const sneaky = buildMessages({...base, persona: {...base.persona, age: 5, oracle: 'evil', job: '<script>' + 'a'.repeat(300)}}); assert.match(sneaky[0].content, /", 19,/, 'adults only'); assert.doesNotMatch(sneaky[0].content, /<script>|a{61}/); assert.match(sneaky[0].content, /questions for him/);
+});
