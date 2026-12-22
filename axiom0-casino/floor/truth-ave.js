@@ -595,6 +595,13 @@ $('ta-settings-close').addEventListener('click', closeSettings);
 $('btn-restart').addEventListener('click', () => { $('pause-modal').classList.add('hidden'); state.paused = false; resetToIntro(); });
 $('btn-sound').addEventListener('click', (e) => { audio.setMuted(!audio.muted); e.target.textContent = 'SOUND: ' + (audio.muted ? 'OFF' : 'ON'); });
 $('btn-voice').addEventListener('click', (e) => { audio.voiceOn = !audio.voiceOn; if (!audio.voiceOn) window.speechSynthesis?.cancel(); e.target.textContent = "HOWARD'S VOICE: " + (audio.voiceOn ? 'ON' : 'OFF'); });
+// Street talk slider (cities with a chatter list, i.e. London): 0 off, 1 quiet, 2 normal, 3 busy. Remembered on this device.
+{ const wrap = $('chat-wrap'), range = $('chat-level'), val = $('chat-val'), NAMES = ['OFF', 'QUIET', 'NORMAL', 'BUSY'];
+  if (wrap && CITY.chatter) {
+    wrap.hidden = false; let lv = 2; try { const v = parseInt(localStorage.getItem('ta-chat-level'), 10); if (v >= 0 && v <= 3) lv = v; } catch { /* */ }
+    const set = (n) => { lv = n; range.value = String(n); val.textContent = NAMES[n]; audio.chatLevel = n; if (n === 0) window.speechSynthesis?.cancel(); try { localStorage.setItem('ta-chat-level', String(n)); } catch { /* */ } };
+    range.addEventListener('input', () => set(parseInt(range.value, 10))); set(lv);
+  } }
 $('btn-close-store').addEventListener('click', toggleStore);
 $('btn-radio-save').addEventListener('click', () => {
   const links = $('radio-links').value.split(/\s+/).filter(Boolean).slice(0, 25);

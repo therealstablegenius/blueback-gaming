@@ -230,6 +230,22 @@ export class AxiomAudioSystem {
     for (const f of [5200, 7400]) { const o = c.createOscillator(), g = c.createGain(); o.frequency.value = f * (0.95 + Math.random() * 0.1); g.gain.setValueAtTime(0.025, t); g.gain.exponentialRampToValueAtTime(0.0005, t + 0.09); o.connect(g); g.connect(this.master); o.start(t); o.stop(t + 0.1); }
   }
 
+  /** A passer-by talking in the street: a quiet local voice (en-GB, or the closest match), never talking over Howard or another caption. */
+  chatter(e) {
+    if (this.muted || !this.voiceOn || !('speechSynthesis' in window)) return false;
+    const synth = window.speechSynthesis, cap = this.captionEl || (this.captionEl = document.getElementById('voice-caption'));
+    if (synth.speaking || (cap && !cap.hidden)) return false;
+    const vs = synth.getVoices(), want = (e.lang || 'en-GB').toLowerCase();
+    const FEM = /(hazel|susan|libby|sonia|maisie|serena|kate|fiona|emma|amy|female|zira|samantha|karen|moira|tessa|abeo|ezinne|jenny|aria)/i, MAL = /(george|ryan|thomas|daniel|oliver|arthur|male|hamed|abeo|guy|davis|ryan|brian|alex)/i;
+    const pool = (lang) => vs.filter((v) => v.lang.replace('_', '-').toLowerCase().startsWith(lang));
+    let c = pool(want); if (!c.length) c = pool('en-gb'); if (!c.length) c = pool('en');
+    const g = e.g === 'f' ? FEM : MAL, v = c.find((x) => g.test(x.name)) || c[0] || null;
+    this.caption(e.who + ': \u201c' + e.say + '\u201d', Math.max(5000, e.say.length * 75));
+    const u = new SpeechSynthesisUtterance(e.say);
+    u.pitch = e.pitch || 1; u.rate = 1.02; u.volume = 0.8; if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-GB';
+    synth.speak(u); return true;
+  }
+
   caption(text, ms = 9000) {
     const el = this.captionEl || (this.captionEl = document.getElementById('voice-caption'));
     if (!el) return;

@@ -432,8 +432,29 @@ const JC = makeCity({
 
 // London: the Kansas City Werewolf's first city outside Missouri. Westminster to the Tower of London.
 // Traffic drives on the left. Stage facts are real; buildings stream from OpenStreetMap when online.
+// London street talk (heard from pedestrians near you). Light dialect, dark jokes aimed at the weather, the queue and the curse. Facts are real.
+// g = voice gender, lang = preferred voice locale (falls back to en-GB), pitch tunes the timbre.
+const LDN_CHATTER = [
+  { who: 'Cockney geezer', g: 'm', lang: 'en-GB', pitch: 0.9, say: "I'm Hank Marvin, me. That's Cockney for starving. Hank Marvin, starvin'. Fish and chips off the Thames Chippy, and I'm not sharing." },
+  { who: 'Cockney geezer', g: 'm', lang: 'en-GB', pitch: 0.9, say: "You look Hank Marvin, mate. Get a Sunday roast down you. The Yorkshire pudding is the whole point, and the wolf can have the gravy." },
+  { who: 'Nigerian-British auntie', g: 'f', lang: 'en-NG', pitch: 1.0, say: "In this country we queue for everything, even the apocalypse. Stand behind me, wolf, and take your turn." },
+  { who: 'Nigerian-British auntie', g: 'f', lang: 'en-NG', pitch: 1.0, say: "Cuppa first, panic second. That is how Britain survived the Blitz. Well, tea, and the RAF." },
+  { who: 'Jamaican-British man', g: 'm', lang: 'en-GB', pitch: 0.85, say: "Mi love the pie and mash down at Tower Hill. The liquor is only parsley sauce, you know. Green. Don't ask what's in the fog." },
+  { who: 'Jamaican-British man', g: 'm', lang: 'en-GB', pitch: 0.85, say: "Chicken and chips, that's the proper late-night food. The wolf is welcome, if he pays." },
+  { who: 'Ghanaian-British woman', g: 'f', lang: 'en-GB', pitch: 1.05, say: "Keep left, love. We drive on the left, walk on the left, and apologise to lampposts when we hit them." },
+  { who: 'Ghanaian-British woman', g: 'f', lang: 'en-GB', pitch: 1.05, say: "A and E is a four hour wait. For a werewolf bite it's six hours and a leaflet." },
+  { who: 'Scottish woman', g: 'f', lang: 'en-GB', pitch: 1.1, say: "A wee scone with clotted cream at the Whitehall Tea Room. Cream first or jam first? That is how wars start in Devon and Cornwall." },
+  { who: 'Cockney geezer', g: 'm', lang: 'en-GB', pitch: 0.9, say: "Seventy years, the Queen. Elizabeth the Second, never missed a cup of tea. God rest her. Now it is King Charles, and the Life Guards are still out on their horses." },
+  { who: 'Londoner', g: 'm', lang: 'en-GB', pitch: 0.95, say: "Fog off the Thames. Last time it was this thick was the Great Smog of nineteen fifty two. Thousands died. That was coal. This one has teeth." },
+  { who: 'Londoner', g: 'm', lang: 'en-GB', pitch: 0.95, say: "Tube's stopped again. Mind the gap, mind the wolf, mind your own business. That's the whole tradition." },
+  { who: 'Londoner', g: 'f', lang: 'en-GB', pitch: 1.0, say: "Pie and mash, jellied eels, a pint. A dinner for kings and the damned." },
+  { who: 'Londoner', g: 'm', lang: 'en-GB', pitch: 0.95, say: "Most British police don't carry guns, you know. So the wolf only has a truncheon to worry about. And the Met's tea break." },
+  { who: 'Londoner', g: 'm', lang: 'en-GB', pitch: 0.95, say: "The Beefeaters at the Tower are Yeoman Warders. About thirty seven of them. Keep at least six ravens, or the kingdom falls. No pressure." },
+  { who: 'Londoner', g: 'f', lang: 'en-GB', pitch: 1.0, say: "Big Ben is the bell, not the tower. The tower is Elizabeth Tower. People get it wrong, and then the wolf gets them." },
+  { who: 'Londoner', g: 'f', lang: 'en-GB', pitch: 1.0, say: "Milk after the tea, or I will haunt you. Bank holiday, rain, and now a werewolf. Typical." },
+];
 const LDN = makeCity({
-  id: 'ldn', name: 'London', short: 'LDN', grid: 'LONDON GRID', police: 'MET POLICE', title: 'KANSAS\u00a0CITY WEREWOLF IN LONDON', game: 'Kansas\u00a0City Werewolf in London', bus: 'LONDON BUS', leftHand: true, werewolf: true,
+  id: 'ldn', name: 'London', short: 'LDN', grid: 'LONDON GRID', police: 'MET POLICE', title: 'KANSAS\u00a0CITY WEREWOLF IN LONDON', game: 'Kansas\u00a0City Werewolf in London', bus: 'LONDON BUS', leftHand: true, werewolf: true, chatter: LDN_CHATTER,
   radio: overseasLinks(), // Howard's overseas mix (bb-music.js): every London and overseas game plays it
   anchor: Object.freeze({ lat: 51.5074, lon: -0.1278, alt: 20.0 }), // Charing Cross
   landmarks: [

@@ -186,6 +186,16 @@ export class CityTraffic {
     }
   }
 
+  /** Street talk: a pedestrian within earshot speaks a line from the city's chatter list (London only), never the same one twice running. */
+  updateChatter(dt, px, pz) {
+    const L = CITY.chatter, lv = this.audio?.chatLevel ?? 2; if (!L || !L.length || !this.audio?.chatter || lv <= 0) return;
+    this.chatCd = (this.chatCd ?? 6) - dt; if (this.chatCd > 0) return;
+    const near = this.people.find((p) => p.on && !p.down && p.flee <= 0 && Math.hypot(p.x - px, p.z - pz) < 9 && Math.hypot(p.x - px, p.z - pz) > 2);
+    if (!near) return;
+    let i = Math.floor(Math.random() * L.length); if (i === this.lastChat) i = (i + 1) % L.length;
+    if (this.audio.chatter(L[i])) { this.lastChat = i; this.chatCd = (16 + Math.random() * 14) * [0, 2, 1, 0.5][lv]; } else this.chatCd = 3;
+  }
+
   /* ---------- airplanes ---------- */
   buildPlanes(n) {
     this.planes = [];
@@ -233,7 +243,7 @@ export class CityTraffic {
   /** Per frame. Returns the moving obstacles near the runner (cars + train) for the physics core. */
   update(dt, px, pz, threat) {
     this.t += dt;
-    this.updateCars(dt, px, pz); this.updateTrain(dt, px, pz); this.updatePeople(dt, px, pz, threat); this.updatePlanes(dt, px, pz);
+    this.updateCars(dt, px, pz); this.updateTrain(dt, px, pz); this.updatePeople(dt, px, pz, threat); this.updateChatter(dt, px, pz); this.updatePlanes(dt, px, pz);
     this.colliders.length = 0;
     for (const car of this.cars) if (car.on && Math.abs(car.c.minX - px) < 50 && Math.abs(car.c.minZ - pz) < 50) this.colliders.push(car.c);
     if (this.train.on && Math.abs(TRAIN.z - pz) < 60) this.colliders.push(this.trainCollider);

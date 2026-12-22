@@ -464,3 +464,5 @@ body[data-city="ldn"] #ldn-msgs.tight > #voice-caption { line-height: 1.25; padd
 body.subs-s[data-city="ldn"] #ldn-msgs.tight > #voice-caption, body.subs-m[data-city="ldn"] #ldn-msgs.tight > #voice-caption { font-size: 10px; }
 body.subs-l[data-city="ldn"] #ldn-msgs.tight > #voice-caption { font-size: 13px; } body.subs-xl[data-city="ldn"] #ldn-msgs.tight > #voice-caption { font-size: 16px; }
 #ldn-msgs.tight > #event-toast { font-size: 10px; padding: 3px 10px; }
+
+#chat-wrap { display: block; margin-top: 8px; font-size: 11px; letter-spacing: .06em; } #chat-wrap input { vertical-align: middle; width: 120px; }
