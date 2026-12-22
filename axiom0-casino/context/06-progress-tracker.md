@@ -554,3 +554,10 @@ Passed 59 root tests, 22 mock adapter checks, 51 nested tests, 106 release tests
 - The cook is three gauges and a fly. No real method is described, and a test keeps it that way.
 - Changed from the draft because they belong to a well-known show: the partner's name (now Cody), the RV model, the plates, and three quoted lines.
 - noir-models.js: the RV inside and out, with a working mirror, for this and Black Salt.
+
+## 2026-12-22 — Black Salt, a trilogy
+- `/black-salt`, `/black-salt-2`, `/black-salt-3`: one page (black-salt.html?part=), four chapters and three endings each. Rules and words: salt-core.js (test-salt.mjs). Playthroughs: deploy/test-salt-visual.mjs (PART, PICK, LAST).
+- The watcher (salt-core.js Watcher): lines that answer what the player really did: waiting, skipping, leaving the tab, checking the mirror, muting, the hour. Never a claim the page can't back up. Spoken only by an on-device voice, and only with sound on.
+- Camera: opt-in, from bb-sight.js, with its own worker. The page and worker may connect to this site only. @mediapipe/tasks-vision is pinned to 0.10.21; the build refuses a version that reports usage.
+- What the partner loses is his laugh and his voice, not body parts. The thing on the river is invented, and the game says it isn't Vodou.
+- STILL OPEN: the camera in the Howard Mall and Kansas City 3D. Two drafts exist, #65 and #67. Merge one, not both.

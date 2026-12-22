@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Black Salt | Blueback Gaming</title>
+<meta name="description" content="Black Salt, a trilogy: a man, an RV, a debt on the Missouri River, and a voice that notices what you do. Psychological horror in 3D.">
+<link rel="stylesheet" href="./walk-kit.css"><link rel="stylesheet" href="./ales-circle.css"><link rel="stylesheet" href="./black-salt.css"><link rel="stylesheet" href="./bb-sight.css">
+</head>
+<body>
+<canvas id="view" aria-label="Black Salt, 3D view"></canvas><div id="veil"></div>
+<div id="hud" hidden><b id="act"></b><span id="goal" role="status"></span></div>
+<div id="tools" hidden><button id="eye">Let it see you</button><button id="sound" aria-pressed="false">Sound off</button><a class="b" href="/causeway">Leave</a><video id="self" hidden muted playsinline aria-label="What it sees: your camera"></video></div>
+<section id="panel" class="card mid" hidden><h2>Let it see you</h2><p>With your camera on, the voice can tell when you’re there, when you look away, and when you wave, lean, duck or put your hands up. The thing in the RV moves while you aren’t looking.</p><p>Nobody is really watching. Your device works it out from the shape of your body, then drops the picture. No picture is saved or sent, there is no sound, and it can’t tell who you are. The small picture and the red button stay up the whole time it’s on. Press the red button, or C on a keyboard, to stop.</p><p id="eye-s" role="status"></p><div class="row"><button id="eye-go" class="go">Turn on the camera</button><button id="panel-x">Close</button></div></section>
+<section id="intro" class="card mid"><p id="series">Black Salt, part <span id="part-n"></span> of 3</p><h1 id="title"></h1><p id="blurb"></p><p>For adults: psychological horror, drugs, menace and people being lost a piece at a time. No gore, no jump scares, no flashing lights. The voice comments on what you really do on this page: when you wait, look back, leave the tab, or what time it is. It is a game, and nobody is watching.</p><div class="row"><button id="enter" class="go">Begin</button><button id="resume" hidden></button></div><p class="row" id="parts"></p><p class="keys">WASD to move, mouse or drag to look, E to use. <a class="fine" href="/privacy/black-salt">Privacy</a> <a class="fine" href="/causeway">Causeway</a></p></section>
+<section id="talk" class="card low" hidden aria-live="polite"><p id="who"></p><p id="line"></p><div class="row" id="picks"></div></section>
+<figure id="clip" hidden><canvas id="clip-c" width="360" height="240"></canvas><figcaption id="clip-t"></figcaption></figure>
+<section id="convoy" hidden aria-label="Gauges"><div id="rows"></div><div id="blur"><i></i></div><p id="blur-t">Overlap</p></section>
+<section id="end" class="card mid" hidden><h2 id="end-t"></h2><p id="end-b"></p><div class="row"><a class="b go" href="/causeway">To the causeway</a><button id="again">Start over</button></div><p class="row" id="onward"></p><p class="keys">Story by Howard Rice. The thing on the river is invented. It isn’t Vodou or anybody’s faith.</p></section>
+<div id="dark"></div><div id="pad"><button data-k="KeyW" aria-label="Forward">▲</button><button data-k="KeyA" aria-label="Left">◀</button><button data-k="KeyS" aria-label="Back or brake">▼</button><button data-k="KeyD" aria-label="Right">▶</button></div>
+<button id="use">USE</button><div id="extra"></div>
+<p id="say" role="status"></p><p id="hint"></p>
+<script type="module" src="./black-salt.js"></script>
+</body>
+</html>
