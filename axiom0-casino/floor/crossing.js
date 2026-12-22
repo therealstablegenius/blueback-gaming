@@ -6,87 +6,199 @@ import * as C from './crossing-core.js';
 const $ = (id) => document.getElementById(id);
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 
-// ---------- scene
-const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x8fb4cc);
-scene.fog = new THREE.Fog(0x8fb4cc, 60, 520);
-const camera = new THREE.PerspectiveCamera(65, innerWidth / innerHeight, 0.2, 900);
-const renderer = new THREE.WebGLRenderer({ antialias: true });
-renderer.setSize(innerWidth, innerHeight); renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-document.body.prepend(renderer.domElement);
-scene.add(new THREE.HemisphereLight(0xcfe8ff, 0x1d4a5c, 1.15));
-const sun = new THREE.DirectionalLight(0xfff1d0, 1.5); sun.position.set(80, 120, 40); scene.add(sun);
+// ---------- scene: original maritime kit; simulation coordinates untouched
+const scene = new THREE.Scene(), skyColor = new THREE.Color(0x9aafbc), deepColor = new THREE.Color(0x164b58);
+scene.background = skyColor.clone(); scene.fog = new THREE.Fog(skyColor, 70, 520);
+const stage = $('stage'), quality = new URLSearchParams(location.search).get('quality') || 'auto';
+const high = quality === 'high', low = quality === 'low' || (!high && matchMedia('(pointer:coarse)').matches);
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const camera = new THREE.PerspectiveCamera(65, 1, 0.12, 900);
+const renderer = new THREE.WebGLRenderer({ antialias: high, powerPreference:'high-performance' });
+renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.12;
+stage.appendChild(renderer.domElement); renderer.domElement.setAttribute('aria-label','Three-dimensional open-water crossing');
+const gl=renderer.getContext(), debug=gl.getExtension('WEBGL_debug_renderer_info');
+const software=debug&&/swiftshader|llvmpipe|software rasterizer/i.test(gl.getParameter(debug.UNMASKED_RENDERER_WEBGL)||'');
+let scale=!high&&software?.78:1;
+function resize(){
+  const w=Math.max(1,stage.clientWidth),h=Math.max(1,stage.clientHeight);
+  camera.aspect=w/h;camera.fov=THREE.MathUtils.clamp(THREE.MathUtils.radToDeg(2*Math.atan(Math.tan(Math.PI*32.5/180)*Math.max(1,.85/camera.aspect))),60,83);camera.updateProjectionMatrix();
+  renderer.setPixelRatio(scale*Math.min(devicePixelRatio,low?1:1.4,Math.sqrt(1920*1080/(w*h))));renderer.setSize(w,h,false);
+}
+resize();new ResizeObserver(resize).observe(stage);addEventListener('resize',resize);
+let lastFrame=0,slow=0,good=0,frames=0;
+function adapt(now){if(!high&&quality==='auto'&&lastFrame&&now-lastFrame<500){const dt=now-lastFrame;if(dt>37){slow++;good=0;}else if(dt<21){good++;slow=Math.max(0,slow-1);}else{slow=Math.max(0,slow-1);good=0;}
+  if(++frames%30===0){if(slow>=20&&scale>.7){scale=Math.max(.7,scale*.86);resize();slow=0;}else if(good>=120&&!software&&scale<1){scale=Math.min(1,scale*1.08);resize();good=0;}}}lastFrame=now;}
+const sunDir=new THREE.Vector3(-.4,.55,-.75).normalize();
+scene.add(new THREE.HemisphereLight(0xc5e4f2,0x526b73,1.6));
+const sun = new THREE.DirectionalLight(0xffe8c7, 2.3); sun.position.copy(sunDir).multiplyScalar(100); scene.add(sun);
+const mat=(c,rough=.85,extra={})=>high?new THREE.MeshStandardMaterial({color:c,roughness:rough,...extra}):new THREE.MeshLambertMaterial({color:c,...Object.fromEntries(Object.entries(extra).filter(([k])=>['map','side','vertexColors','emissive','emissiveIntensity','transparent','opacity'].includes(k)))});
+// Authored synthetic radiance, not a captured HDRI. High tier supplies a sky-lit
+// PBR approximation; default tiers avoid extra environment preprocessing.
+if(high){const w=128,h=64,a=new Float32Array(w*h*4);for(let y=0;y<h;y++)for(let x=0;x<w;x++){const phi=x/w*Math.PI*2,theta=y/h*Math.PI,yy=Math.cos(theta),xx=Math.sin(theta)*Math.cos(phi),zz=Math.sin(theta)*Math.sin(phi);const sky=Math.max(0,yy),sp=Math.pow(Math.max(0,xx*sunDir.x+yy*sunDir.y+zz*sunDir.z),450)*14,i=(y*w+x)*4;a[i]=.26+sky*.26+sp;a[i+1]=.38+sky*.40+sp*.87;a[i+2]=.44+sky*.67+sp*.67;a[i+3]=1;}const env=new THREE.DataTexture(a,w,h,THREE.RGBAFormat,THREE.FloatType);env.mapping=THREE.EquirectangularReflectionMapping;env.colorSpace=THREE.LinearSRGBColorSpace;env.needsUpdate=true;scene.environment=env;scene.environmentIntensity=.75;}
+const skyMat = new THREE.ShaderMaterial({side:THREE.BackSide,depthWrite:false,depthTest:false,uniforms:{sunDir:{value:sunDir}},vertexShader:`varying vec3 vDir;void main(){vDir=position;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+fragmentShader:`varying vec3 vDir;uniform vec3 sunDir;
+float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float noise(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
+void main(){vec3 d=normalize(vDir);float h=max(d.y,0.);vec3 c=mix(vec3(.34,.45,.52),vec3(.10,.28,.45),pow(h,.55));
+float p=max(0.,dot(d,sunDir));c+=vec3(1.,.75,.42)*(.17*pow(p,30.)+3.*smoothstep(.99935,.9998,p));
+vec2 uv=d.xz/max(.18,h)*2.3;float cloud=noise(uv)*.57+noise(uv*2.17)*.29+noise(uv*4.43)*.14;
+float bank=smoothstep(.43,.70,cloud)*smoothstep(.015,.17,h)*(1.-smoothstep(.62,.94,h));
+c=mix(c,vec3(.61,.64,.65),bank*.58);gl_FragColor=vec4(c,1.);
+#include <tonemapping_fragment>
+#include <colorspace_fragment>
+}`});
+const sky=new THREE.Mesh(new THREE.SphereGeometry(760,low?20:32,low?8:16),skyMat);sky.frustumCulled=false;sky.renderOrder=-100;scene.add(sky);
 
-const SEG = 64, SIZE = 700;
-const waterGeo = new THREE.PlaneGeometry(SIZE, SIZE, SEG, SEG); waterGeo.rotateX(-Math.PI / 2);
-const water = new THREE.Mesh(waterGeo, new THREE.MeshStandardMaterial({ color: 0x1f6b86, roughness: 0.35, metalness: 0.15, transparent: true, opacity: 0.94 }));
-scene.add(water);
-const wpos = waterGeo.attributes.position, wbase = Float32Array.from(wpos.array);
-function waves(t, cx, cz) {
-  water.position.set(Math.round(cx / 10) * 10, 0, Math.round(cz / 10) * 10);
-  for (let i = 0; i < wpos.count; i++) {
-    const x = wbase[i * 3] + water.position.x, z = wbase[i * 3 + 2] + water.position.z;
-    wpos.array[i * 3 + 1] = Math.sin(x * 0.07 + t * 1.3) * 0.35 + Math.cos(z * 0.05 + t * 0.9) * 0.3;
+// Analytic moving swell and wind-ripple normal, Fresnel sky approximation and
+// sun glint. No rendered scene reflection or real refraction is claimed.
+const SIZE=900, SEG=high?72:low?32:48;
+const waterGeo=new THREE.PlaneGeometry(SIZE,SIZE,SEG,SEG); waterGeo.rotateX(-Math.PI/2);
+const oceanMat=new THREE.ShaderMaterial({side:THREE.DoubleSide,uniforms:{time:{value:0},sunDir:{value:sunDir},under:{value:0}},
+vertexShader:`uniform float time;varying vec3 vW;void main(){vec4 w=modelMatrix*vec4(position,1.);w.y=.21*sin(w.x*.085+w.z*.035+time*1.2)+.16*cos(w.z*.073-w.x*.024+time*.9);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`,
+fragmentShader:`uniform float time,under;uniform vec3 sunDir;varying vec3 vW;
+void main(){vec2 p=vW.xz;vec3 V=normalize(cameraPosition-vW);float dist=length(cameraPosition-vW);
+float a=p.x*.085+p.y*.035+time*1.2,b=p.y*.073-p.x*.024+time*.9;
+// Phase-warped, nonparallel ripples. Screen-space attenuation suppresses
+// repetitive high-frequency aliasing at grazing angles.
+float war=.82*sin(dot(p,vec2(.18,-.23))+time*.31)+.51*cos(dot(p,vec2(.31,.12))-time*.62);
+float c=dot(p,vec2(1.48,.83))+time*1.55+war,d=dot(p,vec2(-.93,1.84))-time*1.1-war;
+float e=dot(p,vec2(2.86,-1.67))+time*1.28+war*.73;
+float detail=(1.-smoothstep(12.,78.,dist))*(1.-smoothstep(.42,1.8,max(fwidth(c),fwidth(d))));
+float fine=detail*(1.-smoothstep(.36,1.2,fwidth(e)));
+float nx=-.021*cos(a)+.011*sin(b)+detail*(.13*sin(c)-.074*cos(d))+fine*.036*sin(e);
+float nz=-.009*cos(a)+.023*sin(b)+detail*(.072*sin(c)+.14*cos(d))-fine*.021*sin(e);
+vec3 N=normalize(vec3(nx,1.,nz));
+float fr=.025+.975*pow(1.-clamp(abs(dot(V,N)),0.,1.),5.);float spec=pow(max(0.,dot(reflect(-sunDir,N),V)),82.)*.43;
+// Broad wave shading, instead of a repeating bright grid on the surface.
+float crest=(sin(c)*.006+cos(d)*.006)*detail;
+vec3 water=vec3(.016,.068,.083)+vec3(.012,.038,.041)*(.5+.29*sin(a)+.19*cos(b))+crest;
+vec3 reflected=mix(vec3(.19,.33,.43),vec3(.32,.42,.49),fr);
+vec3 result=mix(water,reflected,fr)+vec3(1.,.81,.55)*spec;
+if(under>.5)result=mix(vec3(.014,.085,.109),vec3(.10,.26,.29),.31+.14*(sin(c)+cos(d))*detail+.2*fr);
+result=mix(result,under>.5?vec3(.025,.12,.15):vec3(.34,.45,.52),smoothstep(125.,450.,dist));
+gl_FragColor=vec4(result,1.);
+#include <tonemapping_fragment>
+#include <colorspace_fragment>
+}`});
+const water=new THREE.Mesh(waterGeo,oceanMat);scene.add(water);water.frustumCulled=false;
+function waves(t,cx,cz,under){water.position.set(Math.round(cx/10)*10,0,Math.round(cz/10)*10);oceanMat.uniforms.time.value=motion.matches?0:t;oceanMat.uniforms.under.value=under?1:0;}
+const seabed = new THREE.Mesh(new THREE.PlaneGeometry(SIZE*2,SIZE*2).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({color:0x153e49}));seabed.position.y=-14;scene.add(seabed);
+
+// Coast silhouettes: preserve original landing line and extent while replacing
+// a single rectangular wall with continuous eroded chalk strata.
+function coast(zEnd,dir) {
+  const g=new THREE.Group(),land=new THREE.Mesh(new THREE.BoxGeometry(2400,4,300),mat(0x617b42));land.position.set(0,1,zEnd+dir*150);g.add(land);
+  const beach=new THREE.Mesh(new THREE.BoxGeometry(2400,.85,40),mat(0xbcad87));beach.position.set(0,.22,zEnd-dir*10);g.add(beach);
+  const p=[],col=[],idx=[],n=160,levels=9;
+  for(let i=0;i<=n;i++){
+    const x=-1200+2400*i/n, peak=17+4*Math.sin(x*.017)+3*Math.cos(x*.049);
+    for(let j=0;j<levels;j++){const cap=j>=levels-2,v=Math.min(1,j/(levels-3)),z=zEnd+dir*(2+v*12+2*Math.sin(x*.035+j*.61)+1.2*Math.cos(x*.068-j*.9)+(cap?(j-levels+3)*30:0));p.push(x,.7+peak*v-(cap?(j-levels+3)*3:0),z);
+      const tone=.72+.12*Math.sin(x*.17+j*2.1)+.10*Math.cos(x*.027-j*.8),shade=cap?.85:tone;const c=new THREE.Color(cap?0x63774b:0xe1d9c3).multiplyScalar(shade);col.push(c.r,c.g,c.b);}
   }
-  wpos.needsUpdate = true; waterGeo.computeVertexNormals();
+  for(let i=0;i<n;i++)for(let j=0;j<levels-1;j++){const a=i*levels+j,b=a+levels;idx.push(a,b,a+1,b,b+1,a+1);}
+  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(p,3));geo.setAttribute('color',new THREE.Float32BufferAttribute(col,3));geo.setIndex(idx);geo.computeVertexNormals();g.add(new THREE.Mesh(geo,mat(0xffffff,.95,{vertexColors:true,side:THREE.DoubleSide})));scene.add(g);
 }
-const seabed = new THREE.Mesh(new THREE.PlaneGeometry(SIZE * 2, SIZE * 2).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x0b2f3d })); seabed.position.y = -14; scene.add(seabed);
+coast(60,1);coast(-C.COURSE_U,-1);
+const beacon = new THREE.Mesh(new THREE.CylinderGeometry(1.2,1.2,120,10),new THREE.MeshBasicMaterial({color:0x22ff88,transparent:true,opacity:.55}));beacon.position.set(0,60,-C.COURSE_U);scene.add(beacon);
 
-// coasts
-const mat = (c) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.95 });
-function coast(zEnd, dir, cliffs) {
-  const g = new THREE.Group();
-  const land = new THREE.Mesh(new THREE.BoxGeometry(2400, 6, 300), mat(0x4c7a3a)); land.position.set(0, 1, zEnd + dir * 150); g.add(land);
-  if (cliffs) { const c = new THREE.Mesh(new THREE.BoxGeometry(2400, 26, 40), mat(0xf1efe6)); c.position.set(0, 10, zEnd + dir * 20); g.add(c); }
-  const beach = new THREE.Mesh(new THREE.BoxGeometry(2400, 1, 40), mat(0xdccc9a)); beach.position.set(0, 0.6, zEnd + dir * -10); g.add(beach);
-  scene.add(g);
+// Original lofted ships: rounded keel, tapered bow, deck bulwarks, individual
+// window openings, balconies, lifeboats and handrails. Shared geometry/materials.
+const boxGeo=new THREE.BoxGeometry(1,1,1),sphereGeo=new THREE.SphereGeometry(1,high?16:10,high?10:7),coneGeo=new THREE.ConeGeometry(1,1,high?16:10);
+const navy=mat(0x162d42,.52,{metalness:.15}),red=mat(0x9d2d33,.65),white=mat(0xdfe4e1,.66),glass=mat(0x263b49,.26,{metalness:.25}),wood=mat(0x947f65,.88),steel=mat(0xadb7bb,.36,{metalness:.65}),orange=mat(0xd16b2e,.75),dark=mat(0x253039,.9);
+function part(g,geo,m,x,y,z,sx,sy,sz){const a=new THREE.Mesh(geo,m);a.position.set(x,y,z);a.scale.set(sx,sy,sz);g.add(a);return a;}
+function pivot(g,x,y,z){const p=new THREE.Group();p.position.set(x,y,z);g.add(p);return p;}
+function loft(beam,length,depth,deck,paint=[0x203850,0xb84b40,0xd6dfe1]){
+ const p=[],col=[],idx=[],n=high?24:16,section=[[0,-1],[.62,-.83],[.92,-.34],[1,.0],[1,.22],[.98,.84],[.96,1],[0,1],[-.96,1],[-.98,.84],[-1,.22],[-1,0],[-.92,-.34],[-.62,-.83],[0,-1]];
+ for(let i=0;i<=n;i++){const u=i/n,z=(u-.5)*length;const w=Math.max(.025,Math.min(1,Math.pow(Math.min(1,u/.28),.58),Math.pow(Math.min(1,(1-u)/.15),.43)));
+  for(const [x,y] of section){p.push(x*beam*.5*w,y<0?y*depth:y*deck,z);const c=new THREE.Color(y<0?paint[1]:y<.23?paint[1]:y<.85?paint[0]:paint[2]);col.push(c.r,c.g,c.b);}
+ }
+ const m=section.length;for(let i=0;i<n;i++)for(let j=0;j<m-1;j++){let a=i*m+j,b=a+m;idx.push(a,b,a+1,b,b+1,a+1);}
+ const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(p,3));geo.setAttribute('color',new THREE.Float32BufferAttribute(col,3));geo.setIndex(idx);geo.computeVertexNormals();return geo;
 }
-coast(60, 1, true);                     // England (start, behind us)
-coast(-C.COURSE_U, -1, true);           // France (finish) — z negative = ahead
-const beacon = new THREE.Mesh(new THREE.CylinderGeometry(1.2, 1.2, 120, 10), new THREE.MeshBasicMaterial({ color: 0x22ff88, transparent: true, opacity: 0.55 }));
-beacon.position.set(0, 60, -C.COURSE_U); scene.add(beacon);
-
-// the ship
-const ship = new THREE.Group();
-const hull = new THREE.Mesh(new THREE.BoxGeometry(34, 9, 150), mat(0x0f2c4a)); hull.position.y = 3; ship.add(hull);
-const stripe = new THREE.Mesh(new THREE.BoxGeometry(34.2, 1.4, 150.2), mat(0xe11d48)); stripe.position.y = 6; ship.add(stripe);
-for (let i = 0; i < 9; i++) {
-  const deck = new THREE.Mesh(new THREE.BoxGeometry(30 - i * 1.2, 3.4, 130 - i * 6), new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.6 }));
-  deck.position.set(0, 9 + i * 3.5, -4); ship.add(deck);
-  const win = new THREE.Mesh(new THREE.BoxGeometry(30.4 - i * 1.2, 0.9, 126 - i * 6), new THREE.MeshBasicMaterial({ color: 0xffd98a }));
-  win.position.set(0, 9.6 + i * 3.5, -4); ship.add(win);
+const hullMat=mat(0xffffff,.55,{vertexColors:true,side:THREE.DoubleSide,metalness:.15});
+const ship=new THREE.Group();
+ship.add(new THREE.Mesh(loft(34,150,3.2,8),hullMat));
+const batches=new Map(),dummy=new THREE.Object3D();
+function batchBox(m,x,y,z,sx,sy,sz){if(!batches.has(m))batches.set(m,[]);batches.get(m).push([x,y,z,sx,sy,sz]);}
+for(let i=0;i<9;i++){
+ const w=30-i*1.3,len=126-i*7,y=9.6+i*3.5,z=3+i*.5;
+ batchBox(white,0,y,z,w,3.1,len);
+ batchBox(wood,0,y+1.66,z,w+.6,.23,len+1.1);
+ for(const side of [-1,1]){
+  // Repeated geometry is instanced; real separating mullions remain visible.
+  const count=low?22:30;for(let j=0;j<count;j++){const pz=z-len*.465+j*len*.93/(count-1);
+    batchBox(glass,side*(w*.5+.035),y+.15,pz,.12,1.38,len*.70/count);
+  }
+  batchBox(steel,side*(w*.5+.32),y+2.28,z,.09,.09,len*.98);
+  for(let j=0;j<12;j++)batchBox(steel,side*(w*.5+.32),y+1.97,z-len*.45+j*len*.9/11,.08,.75,.08);
+  if(i===1)for(let j=0;j<7;j++){const pz=z-len*.37+j*len*.74/6;batchBox(orange,side*(w*.5+.4),y+.2,pz,2,1.15,7.2);batchBox(white,side*(w*.5+.4),y+.96,pz,2.1,.36,6.2);}
+ }
+ // front bridge / stern windows
+ for(let j=0;j<6;j++){const px=(j-2.5)*w*.12;batchBox(glass,px,y+.22,z-len*.5-.045,w*.095,1.3,.12);}
 }
-[[-6, 0], [6, 0]].forEach(([fx]) => { const f = new THREE.Mesh(new THREE.CylinderGeometry(3, 3.6, 16, 14), mat(0xe11d48)); f.position.set(fx, 48, -10); ship.add(f); });
-const shipLight = new THREE.PointLight(0xffd98a, 6, 220); shipLight.position.set(0, 30, 0); ship.add(shipLight);
-ship.position.set(C.SHIP_SIDE_X - 17, 0, -C.SHIP_U); scene.add(ship);
-const ladder = new THREE.Mesh(new THREE.BoxGeometry(1.6, 8, 0.4), mat(0xfbbf24)); ladder.position.set(C.SHIP_SIDE_X, 4, -C.SHIP_U); ladder.rotation.y = Math.PI / 2; scene.add(ladder);
+for(const [m,rows] of batches){const mesh=new THREE.InstancedMesh(boxGeo,m,rows.length);rows.forEach(([x,y,z,sx,sy,sz],i)=>{dummy.position.set(x,y,z);dummy.scale.set(sx,sy,sz);dummy.rotation.set(0,0,0);dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix);});mesh.computeBoundingSphere();ship.add(mesh);}
+for(const x of [-6,6]){part(ship,new THREE.CylinderGeometry(2.7,3.5,9,16),red,x,43.5,10,1,1,1);part(ship,new THREE.CylinderGeometry(2.72,2.75,1.8,16),dark,x,48.7,10,1,1,1);}
+part(ship,boxGeo,steel,0,41,-29,.28,10,.28);part(ship,boxGeo,white,0,45,-29,6,.2,.2);
+part(ship,sphereGeo,white,0,48,-29,1.2,1.15,1.2);
+ship.position.set(C.SHIP_SIDE_X-17,0,-C.SHIP_U);scene.add(ship);
+const ladder=new THREE.Group();ladder.position.set(C.SHIP_SIDE_X,0,-C.SHIP_U);
+for(const z of [-.72,.72])part(ladder,boxGeo,steel,0,4,z,.11,8,.11);
+for(let i=0;i<17;i++)part(ladder,boxGeo,orange,0,.2+i*.46,0,.14,.10,1.55);
+scene.add(ladder);
 
-// swimmer
-const swimmer = new THREE.Group();
-const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.28, 0.9, 4, 8), new THREE.MeshStandardMaterial({ color: 0xd6a57c })); body.rotation.x = Math.PI / 2; swimmer.add(body);
-const cap = new THREE.Mesh(new THREE.SphereGeometry(0.26, 10, 10), new THREE.MeshStandardMaterial({ color: 0xfbbf24 })); cap.position.set(0, 0.04, -0.7); swimmer.add(cap);
-const armL = new THREE.Mesh(new THREE.CapsuleGeometry(0.08, 0.7, 3, 6), body.material), armR = armL.clone(); armL.position.set(-0.4, 0.1, -0.3); armR.position.set(0.4, 0.1, -0.3); swimmer.add(armL, armR);
+// Swimmer: original segmented anatomical approximation with shoulder, elbow,
+// hip and knee articulation. Visual-only root orientation, no changes to core.
+const swimmer=new THREE.Group(),skin=mat(0xb37a51,.8),trunks=mat(0x21354e,.9),capMat=mat(0xe1a929,.5),goggles=mat(0x1d3645,.22,{metalness:.35});
+const trunk=pivot(swimmer,0,.12,0);
+part(trunk,sphereGeo,skin,0,0,-.10,.33,.21,.49);
+part(trunk,sphereGeo,trunks,0,-.015,.38,.26,.18,.28);
+const head=pivot(trunk,0,.035,-.54);
+part(head,sphereGeo,skin,0,.01,-.13,.19,.19,.26);
+part(head,sphereGeo,capMat,0,.075,-.09,.198,.151,.245);
+for(const x of [-.084,.084])part(head,sphereGeo,goggles,x,.003,-.33,.075,.065,.045);
+part(head,boxGeo,dark,0,.03,-.18,.35,.045,.07);
+const arms=[],legs=[];
+for(const side of [-1,1]){
+ const shoulder=pivot(trunk,side*.29,.03,-.31),elbow=pivot(shoulder,0,0,.44);
+ part(shoulder,sphereGeo,skin,0,0,.21,.096,.094,.28);part(elbow,sphereGeo,skin,0,0,.17,.071,.072,.23);part(elbow,sphereGeo,skin,0,0,.42,.076,.047,.13);arms.push({shoulder,elbow});
+ const hip=pivot(trunk,side*.135,-.025,.54),knee=pivot(hip,0,0,.42);
+ part(hip,sphereGeo,skin,0,0,.20,.105,.10,.27);part(knee,sphereGeo,skin,0,0,.17,.075,.075,.23);part(knee,sphereGeo,skin,0,-.02,.41,.076,.048,.15);legs.push({hip,knee});
+}
+const swimRig={trunk,head,arms,legs,phase:0};
+function poseSwimmer(dt,stroke,sprint,dive,steer){
+ const r=swimRig,active=stroke>0;r.phase+=dt*(active?(sprint?9.2:6.4):1.5);trunk.rotation.z=motion.matches?0:active?.24*Math.sin(r.phase):0;
+ head.rotation.y=motion.matches?0:active?.15*Math.sin(r.phase):0;
+ for(let i=0;i<2;i++){const p=r.phase+i*Math.PI,side=i?1:-1,{shoulder,elbow}=arms[i],{hip,knee}=legs[i];
+   shoulder.rotation.x=active?-Math.PI/2+Math.sin(p)*1.52:dive?.45:.25;shoulder.rotation.y=side*(active?.20+.17*Math.cos(p):.65);elbow.rotation.x=active?-.65-.50*Math.max(0,Math.sin(p)):-.5;
+   hip.rotation.x=(active?.22:.06)*Math.sin(p*1.6);knee.rotation.x=-.30-.24*Math.max(0,Math.sin(p*1.6));
+ }
+ swimmer.rotation.y=THREE.MathUtils.lerp(swimmer.rotation.y,-steer*.26,Math.min(1,dt*6));swimmer.rotation.x=THREE.MathUtils.lerp(swimmer.rotation.x,dive?-.12:0,Math.min(1,dt*6));
+}
 scene.add(swimmer);
-const pilot = new THREE.Group();
-const pb = new THREE.Mesh(new THREE.BoxGeometry(3, 1.6, 8), mat(0xf8fafc)); pb.position.y = 0.8; pilot.add(pb);
-const pc = new THREE.Mesh(new THREE.BoxGeometry(2, 1.4, 2.5), mat(0x0e7490)); pc.position.set(0, 2.2, 1); pilot.add(pc); scene.add(pilot);
+const pilot=new THREE.Group();
+pilot.add(new THREE.Mesh(loft(3,8,1.0,1.45,[0xd8e1de,0x29526c,0xe8e3d2]),hullMat));
+part(pilot,boxGeo,white,0,2.03,.8,2.1,1.35,2.6);
+part(pilot,boxGeo,glass,0,2.2,-.55,1.85,.75,.09);
+for(const x of [-1.08,1.08])part(pilot,boxGeo,glass,x,2.2,.7,.08,.75,1.95);
+part(pilot,boxGeo,white,0,2.78,.75,2.35,.15,2.9);
+part(pilot,boxGeo,steel,0,3.28,.8,.07,1.05,.07);part(pilot,boxGeo,orange,0,1.50,3,.8,.3,.55);
+scene.add(pilot);
 
-// hazards
-let swim, hazMeshes = [];
-function hazardMesh(h) {
-  const g = new THREE.Group();
-  if (h.kind === 'shark') { const f = new THREE.Mesh(new THREE.ConeGeometry(0.7, 2.2, 4), mat(0x546e7a)); f.position.y = 1; f.rotation.y = Math.PI / 4; g.add(f); const b = new THREE.Mesh(new THREE.CapsuleGeometry(0.6, 3.2, 4, 8), mat(0x37474f)); b.rotation.x = Math.PI / 2; b.position.y = -0.3; g.add(b); }
-  else if (h.kind === 'gator') { const b = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.7, 6), mat(0x2f5d2a)); b.position.y = 0.1; g.add(b); [-0.4, 0.4].forEach((x) => { const e = new THREE.Mesh(new THREE.SphereGeometry(0.16, 6, 6), new THREE.MeshBasicMaterial({ color: 0xffe14d })); e.position.set(x, 0.55, -2.6); g.add(e); }); }
-  else if (h.kind === 'jelly') { const d = new THREE.Mesh(new THREE.SphereGeometry(1.1, 10, 8, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xf0abfc, transparent: true, opacity: 0.65 })); g.add(d); for (let i = 0; i < 5; i++) { const t = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 2.4, 4), new THREE.MeshBasicMaterial({ color: 0xe879f9 })); t.position.set(Math.cos(i * 1.26) * 0.6, -1.1, Math.sin(i * 1.26) * 0.6); g.add(t); } }
-  else { const hu = new THREE.Mesh(new THREE.BoxGeometry(h.len, 3.4, 5), mat(h.lane ? 0x7f1d1d : 0x1e3a8a)); hu.position.y = 1.2; g.add(hu); const sup = new THREE.Mesh(new THREE.BoxGeometry(h.len * 0.35, 3, 4), mat(0xf1f5f9)); sup.position.set(0, 4, 0); g.add(sup); }
-  g.position.set(h.x, 0, -h.d); scene.add(g); return g;
+// Reuse hazard geometry/materials across resets. More readable silhouettes,
+// original collision envelopes and motion from crossing-core remain unchanged.
+const sharkMat=mat(0x52686b,.70),gatorMat=mat(0x52623c,.91),eyeMat=new THREE.MeshBasicMaterial({color:0xffdf75}),jellyMat=new THREE.MeshBasicMaterial({color:0xd4a1c7,transparent:true,opacity:.76}),tentacleMat=new THREE.MeshBasicMaterial({color:0xa675ad,transparent:true,opacity:.68});
+const finGeo=new THREE.BufferGeometry();finGeo.setAttribute('position',new THREE.Float32BufferAttribute([0,0,-.65,0,1.15,.10,0,0,.85,0,0,.85,0,1.15,.10,0,0,-.65],3));finGeo.computeVertexNormals();
+const finMat=mat(0x536a6b,.76,{side:THREE.DoubleSide}),tentGeo=new THREE.CylinderGeometry(.035,.021,2,5),ferryGeo=loft(5,12,.9,2.3,[0x466b7c,0xa1483a,0xd7d9d5]);
+let swim,hazMeshes=[];
+function hazardMesh(h){
+ const g=new THREE.Group();
+ if(h.kind==='shark'){part(g,sphereGeo,sharkMat,0,-.30,0,.62,.49,2.15);part(g,finGeo,finMat,0,.08,.06,1,1,1);part(g,finGeo,finMat,0,-.26,2.02,1,.9,.74);const f=part(g,finGeo,finMat,.45,-.25,.3,1,.9,.6);f.rotation.z=-Math.PI/2;const f2=part(g,finGeo,finMat,-.45,-.25,.3,1,.9,.6);f2.rotation.z=Math.PI/2;}
+ else if(h.kind==='gator'){part(g,sphereGeo,gatorMat,0,.13,.25,.71,.33,1.76);part(g,sphereGeo,gatorMat,0,.17,-1.52,.47,.26,.93);part(g,sphereGeo,gatorMat,0,.05,2.38,.37,.19,1.45);for(const x of [-.38,.38]){part(g,sphereGeo,gatorMat,x,.36,-1.85,.21,.19,.30);part(g,sphereGeo,eyeMat,x,.49,-2.02,.08,.055,.06);}}
+ else if(h.kind==='jelly'){part(g,sphereGeo,jellyMat,0,.14,0,1.02,.58,1.02);for(let i=0;i<5;i++){const a=i*Math.PI*2/5;part(g,tentGeo,tentacleMat,Math.cos(a)*.6,-.96,Math.sin(a)*.6,1,1,1);}}
+ else {const hu=new THREE.Mesh(ferryGeo,hullMat);hu.rotation.y=Math.PI/2;hu.scale.z=h.len/12;g.add(hu);part(g,boxGeo,h.lane?red:white,0,3.0,0,h.len*.43,1.8,3.6);part(g,boxGeo,glass,0,3.35,0,h.len*.45,.65,3.65);}
+ g.position.set(h.x,0,-h.d);g.visible=false;scene.add(g);return g;
 }
-function resetWorld() {
-  hazMeshes.forEach((m) => scene.remove(m));
-  swim = new C.Swim(Math.floor(Math.random() * 9999) + 1);
-  hazMeshes = swim.hazards.map(hazardMesh);
-  shipT = 0;
-}
+function resetWorld(){hazMeshes.forEach(m=>scene.remove(m));swim=new C.Swim(Math.floor(Math.random()*9999)+1);hazMeshes=swim.hazards.map(hazardMesh);shipT=0;}
 
 // ---------- audio: original synth beat (no recordings)
 let actx = null, beatOn = false, beatTimer = 0, step = 0;
@@ -113,22 +225,30 @@ function toggleBeat() {
 let mode = 'menu', shipT = 0, shipBase = 9, crowdCache = null;
 const passengers = C.makePassengers(7, 600);
 const lifts = new C.LiftChallenge();
-const keys = {};
-addEventListener('keydown', (e) => {
-  if (/INPUT|TEXTAREA/.test(document.activeElement && document.activeElement.tagName)) return;
-  keys[e.code] = true;
-  if (mode === 'swim') {
-    if (e.code === 'KeyB') toggleBeat();
-    if (e.code === 'KeyE' && swim.nearShip()) boardShip();
-    if (e.code === 'KeyF') keys.feed = true;
-  }
-  if (mode === 'ship' && e.code === 'Space' && liftCtl.active) { liftCtl.press(); e.preventDefault(); }
-  if (e.code === 'Space') e.preventDefault();
+const keys={},held=new Set(),pointers=new Map();
+const supported=new Set(['KeyW','KeyA','KeyD','ArrowUp','ArrowLeft','ArrowRight','ShiftLeft','ShiftRight','Space','KeyB','KeyE','KeyF']);
+function sync(code){keys[code]=held.has(code)||[...pointers.values()].includes(code);document.querySelectorAll('[data-key="'+code+'"]').forEach(b=>b.setAttribute('aria-pressed',String(!!keys[code])));}
+function action(code){if(mode==='swim'){if(code==='KeyB')toggleBeat();if(code==='KeyE'&&swim.nearShip())boardShip();if(code==='KeyF')keys.feed=true;}
+ if(mode==='ship'&&code==='Space'&&liftCtl.active)liftCtl.press();}
+addEventListener('keydown',e=>{
+ if(e.target.closest?.('input,textarea,select')||(e.code==='Space'&&e.target.closest?.('button,summary,a')))return;
+ if(!supported.has(e.code))return;
+ if(mode!=='swim'&&!(mode==='ship'&&e.code==='Space'))return;
+ e.preventDefault();const was=!!keys[e.code];held.add(e.code);sync(e.code);if(!was)action(e.code);
 });
-addEventListener('keyup', (e) => { keys[e.code] = false; });
-addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
-
-function hudShow(on) { ['hud', 'compass'].forEach((i) => $(i).classList.toggle('hidden', !on)); }
+addEventListener('keyup',e=>{held.delete(e.code);sync(e.code);});
+function clearKeys(){held.clear();pointers.clear();for(const code of supported)sync(code);keys.feed=false;}
+addEventListener('blur',clearKeys);document.addEventListener('visibilitychange',()=>{if(document.hidden)clearKeys();});
+for(const b of document.querySelectorAll('[data-key]')){
+ const code=b.dataset.key;
+ if(['KeyE','KeyB','KeyF'].includes(code)){b.addEventListener('click',()=>action(code));continue;}
+ b.addEventListener('pointerdown',e=>{e.preventDefault();if(e.pointerType==='mouse'&&e.button!==0)return;pointers.set(e.pointerId,code);b.setPointerCapture(e.pointerId);sync(code);});
+ const release=e=>{pointers.delete(e.pointerId);sync(code);};for(const type of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(type,release);
+ // Keyboard and assistive-technology clicks on hold buttons use the existing keys.
+ b.addEventListener('keydown',e=>{if(e.code==='Space'||e.code==='Enter'){e.preventDefault();held.add(code);sync(code);}});
+ b.addEventListener('keyup',e=>{if(e.code==='Space'||e.code==='Enter'){e.preventDefault();held.delete(code);sync(code);}});
+}
+function hudShow(on) { ['hud','compass','touch','swim-help'].forEach(i=>$(i).classList.toggle('hidden',!on));if(!on)clearKeys();resize(); }
 $('start').onclick = () => { $('menu').classList.add('hidden'); resetWorld(); mode = 'swim'; hudShow(true); };
 $('again').onclick = () => { $('end').classList.add('hidden'); resetWorld(); mode = 'swim'; hudShow(true); };
 $('leave').onclick = () => { $('ship').classList.add('hidden'); liftCtl.stop(); mode = 'swim'; hudShow(true); swim.d = C.SHIP_U + 34; swim.x = C.SHIP_SIDE_X + 10; swim.say('You dive off the stern and swim on.'); };
@@ -251,7 +371,10 @@ function endGame(win) {
 }
 function frame() {
   requestAnimationFrame(frame);
-  const dt = Math.min(clock.getDelta(), 0.05); tt += dt;
+  adapt(performance.now());
+  simulateFrame(Math.min(clock.getDelta(),.05));
+}
+function simulateFrame(dt){tt+=dt;
   if (mode === 'ship') { shipT += dt; if (Math.floor(shipT * 2) % 20 === 0) statsLine(); }
   if (mode === 'swim') {
     const stroke = (keys.KeyW || keys.ArrowUp) ? 1 : 0, steer = (keys.KeyD || keys.ArrowRight ? 1 : 0) - (keys.KeyA || keys.ArrowLeft ? 1 : 0);
@@ -262,17 +385,20 @@ function frame() {
     $('km').textContent = (swim.d * C.UNIT_M / 1000).toFixed(1) + ' / ' + C.COURSE_KM + ' km'; $('feeds').textContent = 'Feeds: ' + swim.feeds + (swim.feedCd > 0 ? ' (wait)' : ' (F)');
     $('tide').textContent = 'Drift ' + (swim.x >= 0 ? 'E ' : 'W ') + Math.abs(Math.round(swim.x)) + ' u'; $('log').textContent = swim.log.length ? swim.log[swim.log.length - 1].m : '';
     $('cmp').textContent = 'Beacon: ' + (Math.abs(swim.x) < 25 ? 'dead ahead' : swim.x > 0 ? '◀ steer left' : 'steer right ▶');
-    const near = swim.nearShip(); $('prompt').classList.toggle('hidden', !near); if (near) $('prompt').textContent = 'Press E — climb the pilot ladder & board the SS Blueback';
-    swimmer.position.set(swim.x, swim.diving ? -1.6 : 0.1, -swim.d); swimmer.rotation.z = Math.sin(tt * 6) * 0.08;
-    armL.rotation.x = Math.sin(tt * 8) * 1.4; armR.rotation.x = -Math.sin(tt * 8) * 1.4;
-    pilot.position.set(swim.x + 7, 0, -swim.d + 4);
-    swim.hazards.forEach((h, i) => { const m = hazMeshes[i]; m.position.set(h.x, h.kind === 'jelly' ? -0.2 + Math.sin(tt * 2 + i) * 0.3 : 0, -h.d); m.visible = Math.abs(h.d - swim.d) < 300; if (h.kind === 'boat') m.rotation.y = h.vx > 0 ? 0 : 0; if (h.kind === 'shark' || h.kind === 'gator') m.rotation.y = Math.atan2(-h.vx, -h.vd) + Math.PI; });
+    const near = swim.nearShip(); $('prompt').classList.toggle('hidden', !near); if (near) $('prompt').textContent = 'E / Board — climb the pilot ladder';
+    $('board').disabled=!near;
+    swimmer.position.set(swim.x,swim.diving?-1.6:.22,-swim.d);
+    poseSwimmer(dt,stroke,keys.ShiftLeft||keys.ShiftRight,swim.diving,steer);
+    pilot.position.set(swim.x+7,motion.matches?0:.08*Math.sin(tt*1.2),-swim.d+4);pilot.rotation.z=motion.matches?0:.025*Math.sin(tt*1.1);
+    swim.hazards.forEach((h, i) => { const m = hazMeshes[i]; m.position.set(h.x, h.kind === 'jelly' ? -.12+(motion.matches?0:Math.sin(tt*2+i)*.18) : 0, -h.d); m.visible = Math.abs(h.d - swim.d) < 300; if (h.kind === 'boat') m.rotation.y = h.vx > 0 ? 0 : 0; if (h.kind === 'shark' || h.kind === 'gator') m.rotation.y = Math.atan2(-h.vx, -h.vd) + Math.PI; });
   }
   if (factTimer > 0) { factTimer -= dt; if (factTimer <= 0) $('fact').classList.add('hidden'); }
-  const px = swimmer.position.x, pz = swimmer.position.z;
-  camera.position.lerp(new THREE.Vector3(px, 3.6, pz + 9), Math.min(1, 6 * dt)); camera.lookAt(px, 0.6, pz - 14);
-  waves(tt, px, pz); seabed.position.x = px; seabed.position.z = pz;
-  renderer.render(scene, camera);
+  const px=swimmer.position.x,pz=swimmer.position.z,under=mode==='swim'&&swim.diving;
+  const target=new THREE.Vector3(px+.55,under?-2.75:2.5,pz+(under?5.4:6.8)),look=new THREE.Vector3(px,under?-1.65:.48,pz-7);
+  if(motion.matches||camera.position.distanceTo(target)>25||camera.userData.under!==under)camera.position.copy(target);else camera.position.lerp(target,Math.min(1,6*dt));
+  camera.userData.under=under;camera.lookAt(look);sky.position.copy(camera.position);sky.visible=!under;scene.background.copy(under?deepColor:skyColor);scene.fog.color.copy(under?deepColor:skyColor);scene.fog.near=under?4:70;scene.fog.far=under?58:520;
+  waves(tt,px,pz,under);seabed.position.x=px;seabed.position.z=pz;
+  renderer.render(scene,camera);
 }
 resetWorld(); frame();
 window.CROSS = { get swim() { return swim; }, C, boardShip, openRoom, lifts, setMode(m) { mode = m; } };

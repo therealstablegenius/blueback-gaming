@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="crossing.css">
 </head>
 <body>
-<div id="hud" class="hidden">
+<header id="hud" class="hidden">
   <div class="row"><b>THE LONG SWIM</b><span id="km">0.0 / 33.8 km</span></div>
   <div class="bars">
     <label>STAMINA<i><u id="b-st"></u></i></label>
@@ -16,11 +16,18 @@
     <label>AIR<i><u id="b-ai"></u></i></label>
   </div>
   <div class="row small"><span id="feeds">Feeds: 6</span><span id="tide"></span><span id="beat-state">Beat: off (B)</span></div>
-  <div id="log"></div>
-</div>
-<div id="prompt" class="hidden"></div>
+  <div id="log" role="status"></div>
+</header>
+<main id="stage" aria-label="Channel crossing scene">
+<div id="prompt" class="hidden" role="status"></div>
 <div id="fact" class="hidden"><b id="fact-t"></b><p id="fact-x"></p></div>
 <div id="compass" class="hidden"><span id="cmp"></span></div>
+<details id="swim-help" class="hidden"><summary>Controls</summary><p>W / ↑ stroke · A/D or ←/→ steer · Shift sprint · Space dive · F feed · E board · B beat</p></details>
+</main>
+<nav id="touch" class="hidden" aria-label="Swimming controls">
+ <div class="direction"><button data-key="KeyW" aria-label="Stroke forward" aria-pressed="false">Stroke</button><button data-key="KeyA" aria-label="Steer left" aria-pressed="false">←</button><button data-key="KeyD" aria-label="Steer right" aria-pressed="false">→</button></div>
+ <div class="actions"><button data-key="ShiftLeft" aria-label="Sprint" aria-pressed="false">Sprint</button><button data-key="Space" aria-label="Dive underwater" aria-pressed="false">Dive</button><button data-key="KeyF" aria-label="Feed from pilot boat">Feed</button><button data-key="KeyE" id="board" aria-label="Board SS Blueback" disabled>Board</button><button data-key="KeyB" aria-label="Toggle original beat">Beat</button></div>
+</nav>
 
 <div id="menu" class="panel center">
   <h1>THE LONG SWIM</h1>
