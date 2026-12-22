@@ -2,6 +2,10 @@
 
 Source of truth. Update at every milestone.
 
+## 2026-12-22 — Unit 11 Azure foundation (In Progress, branch azure/foundation, not deployed)
+- Added azure/ (server, multiplayer bridge, container, Bicep, deploy script). The four live hubs run unchanged on Node; the AWS container never served them. Container servers now also serve London 3D models and textures.
+- Not verified: Docker build and any run in a real Azure subscription. No resources created; live Worker unchanged.
+
 ## 2026-12-22 — street atlas v12 (verified release candidate)
 - London-first authority review added Station Approach and Pear Place inside the unchanged playable boundary. Station Approach received four bounded OS Open Roads centerlines; Pear Place remains identification-only because OS classifies it as restricted local access. Total: 1,485 distinct identities, 683 locally source-mapped, 515 short of 2,000. Missouri inventories and unrelated game systems are unchanged.
 - Rebased onto the concurrent Crossing release `bcd7217a4853666b915064f065acfadb8ab997fc`. Desktop and touch each passed 33,709 exact source/reference labels with zero obstructions and sub-1e-9-degree coordinate round trip. All 1,817 London crossing checkpoints remained clear; the six bridge and four Missouri walking/driving probes retained exact names. The new Station Approach centerlines contributed 155 exact, clear samples per mode.

@@ -44,6 +44,6 @@ export function tenantObjectName(id:string):string{
   return id==='blueback'?'axiom-demo-v2':'tenant-v1:'+id;
 }
 export function tenantOracleAccount(id:string,deployment='cloudflare'):string{
-  if(!ID.test(id)||!['cloudflare','aws-dev','aws-pilot'].includes(deployment))throw Error('Invalid tenant deployment identity');
+  if(!ID.test(id)||!['cloudflare','aws-dev','aws-pilot','azure-dev','azure-pilot'].includes(deployment))throw Error('Invalid tenant deployment identity');
   return deployment==='cloudflare'&&id==='blueback'?'blueback-gaming:peer-progressive:demo-v1':'blueback-gaming:'+deployment+':'+id+':peer-progressive:demo-v1';
 }

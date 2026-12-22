@@ -1,0 +1,66 @@
+#cloud-config
+package_update: true
+packages: [docker.io, jq, curl]
+write_files:
+  - path: /etc/blueback/Caddyfile
+    content: |
+      __HOST__ {
+        encode zstd gzip
+        reverse_proxy app:3000
+      }
+  - path: /usr/local/sbin/blueback-start
+    permissions: '0700'
+    content: |
+      #!/bin/bash
+      # Pull the approved image and start the game. Safe to run again after a reboot.
+      set -euo pipefail
+      # Never let the ledger land on the disposable OS disk.
+      mountpoint -q /mnt/blueback || { echo 'Data disk is not mounted; refusing to start' >&2; exit 1; }
+      install -d -m 700 -o 1000 -g 1000 /mnt/blueback/data
+      install -d -m 700 /mnt/blueback/caddy /run/blueback
+      token() { curl -sf --retry 10 --retry-all-errors -H Metadata:true "http://169.254.169.254/metadata/identity/oauth2/token?api-version=2018-02-01&resource=$1" | jq -er .access_token; }
+      umask 077
+      T=$(token https%3A%2F%2Fvault.azure.net)
+      curl -sf --retry 20 --retry-delay 15 --retry-all-errors -H "Authorization: Bearer $T" '__VAULT__secrets/runtime-config?api-version=7.4' | jq -er .value > /run/blueback/config.json
+      chown 1000:1000 /run/blueback/config.json
+      A=$(token https%3A%2F%2Fmanagement.azure.com%2F)
+      R=$(curl -sf --retry 20 --retry-delay 15 --retry-all-errors --data-urlencode grant_type=access_token --data-urlencode service=__REGISTRY__ --data-urlencode "access_token=$A" https://__REGISTRY__/oauth2/exchange | jq -er .refresh_token)
+      echo "$R" | docker login __REGISTRY__ -u 00000000-0000-0000-0000-000000000000 --password-stdin
+      docker pull '__IMAGE__'
+      docker network inspect blueback >/dev/null 2>&1 || docker network create blueback
+      docker rm -f edge >/dev/null 2>&1 || true
+      # Give the ledger time to checkpoint; only one writer may ever run.
+      docker stop -t 30 app >/dev/null 2>&1 || true
+      docker rm app >/dev/null 2>&1 || true
+      docker run -d --name app --network blueback --restart on-failure --read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges \
+        -e DEPLOYMENT_ID=__DEPLOYMENT__ -e TRUST_PROXY=true -e RUNTIME_CONFIG_FILE=/run/config.json \
+        -v /mnt/blueback/data:/var/lib/blueback -v /run/blueback/config.json:/run/config.json:ro '__IMAGE__'
+      docker run -d --name edge --network blueback --restart on-failure -p 80:80 -p 443:443 \
+        -v /etc/blueback/Caddyfile:/etc/caddy/Caddyfile:ro -v /mnt/blueback/caddy:/data caddy:2
+      docker logout __REGISTRY__
+  - path: /etc/systemd/system/blueback.service
+    content: |
+      [Unit]
+      Description=Blueback Gaming
+      After=docker.service network-online.target mnt-blueback.mount
+      Requires=docker.service
+      Wants=network-online.target
+      [Service]
+      Type=oneshot
+      RemainAfterExit=yes
+      ExecStart=/usr/local/sbin/blueback-start
+      Restart=on-failure
+      RestartSec=60
+      [Install]
+      WantedBy=multi-user.target
+runcmd:
+  - |
+    D=/dev/disk/azure/scsi1/lun0
+    for i in $(seq 60); do [ -e $D ] && break; sleep 5; done
+    # Format only a blank disk, so reattaching an existing ledger never erases it.
+    blkid $D || mkfs.ext4 -L blueback $D
+    mkdir -p /mnt/blueback
+    grep -q LABEL=blueback /etc/fstab || echo 'LABEL=blueback /mnt/blueback ext4 defaults,nofail 0 2' >> /etc/fstab
+    systemctl daemon-reload && mount -a
+  - systemctl enable --now docker
+  - systemctl enable --now --no-block blueback.service
