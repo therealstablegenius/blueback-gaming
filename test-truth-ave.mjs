@@ -1949,3 +1949,10 @@ test('source street sign index uses real centerlines, not combined profile label
  }
  assert.equal(a.streetSignPool.length,0,'textures allocated only when near the player');
 });
+test('Start Yo Diesel installs as its own app and its offline worker stays inside its own page', async () => {
+ const fs = await import('node:fs'), F = 'axiom0-casino/floor/', m = JSON.parse(fs.readFileSync(F + 'diesel.webmanifest', 'utf8')), sw = fs.readFileSync(F + 'diesel-sw.js', 'utf8');
+ assert.equal(m.scope, '/casino-floor/diesel.html'); assert.equal(m.start_url, m.scope);
+ for (const i of m.icons) { const b = fs.readFileSync(F + i.src.split('/').pop()); assert.equal(`${b.readUInt32BE(16)}x${b.readUInt32BE(20)}`, i.sizes); }
+ assert.ok(m.icons.some((i) => i.purpose === 'maskable')); assert.match(fs.readFileSync(F + 'diesel-pwa.js', 'utf8'), /scope: '\/casino-floor\/diesel\.html'/);
+ assert.match(sw, /startsWith\('diesel-'\)/); assert.doesNotMatch(sw, /axiom-shell/);
+});
