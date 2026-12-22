@@ -25,6 +25,20 @@ export const GAMES=[
  g('she-devil','She Devil','/she-devil','weather'),
  g('ozark-deep','Ozark Deep','/dive','member'),
  g('sunken-town','The Sunken Town','/casino-floor/sunken-town.html',''),
+ g('kansas-city-3d','Kansas City in 3D','/kc-3d','find usgs'),
+ g('howard-mall','The Howard Mall','/mall',''),
+ g('causeway','The Chroma Toxic Causeway','/causeway',''),
+ g('drag-howard','Drag Howard Against the World','/drag','link'),
+ g('gulf-fleet','Gulf Fleet','/fleet',''),
+ g('underground','The Underground','/underground',''),
+ g('courtroom','Courtroom','/courtroom',''),
+ g('dungeon','Dungeon Chamber','/dungeon',''),
+ g('prison-block','Prison Block','/prison-sim',''),
+ g('prison-breakout','Prison Breakout','/prison-werewolf',''),
+ g('last-exit','The Last Exit','/last-exit',''),
+ g('cathedrals','Cave World: The Cathedrals','/cave-world',''),
+ g('cave-expedition','Cave Expedition','/cave-kit',''),
+ g('long-swim','The Long Swim','/crossing','youtube'),
  g('pinnacle-chess','The Pinnacle Game (Pinnacle Chess)','/casino-floor/#/chess','presence chess lichess member'),
  g('casino-floor','Blueback Casino Floor','/casino-floor/','presence member alerts youtube stage'),
  g('blueback-royale','AXIOM VLT Cabinet and Blueback Royale','/cabinet','cabinet'),
@@ -51,6 +65,8 @@ const RECEIVES={
  cabinet:'<strong>Practice session:</strong> a random player ID, your practice credits, spins, limits and simulated payouts. We save these so results can be checked for fairness.</li>\n<li><strong>Abuse limits:</strong> a scrambled version of your IP address, kept briefly to stop too many new sessions.',
  member:'<strong>Blueback Gaming sign-in:</strong> if you are already signed in to Blueback Gaming on the same device, the game reads your username so it can greet you.',
 };
+RECEIVES.find='<strong>Address search:</strong> when you search for an address or corner, our server passes the words you typed to the U.S. Census Bureau\'s address finder to get a map position. We don\'t save your searches.';
+RECEIVES.link='<strong>Race links:</strong> a link you choose to share holds only the car, your reaction time and your run time.';
 const COMPANIES={
  youtube:'<strong>YouTube (Google)</strong> plays music or video in the game, using its privacy-enhanced player. YouTube may collect information about what you play.',
  voice:"<strong>Google</strong> connection servers help players' devices find each other when voice chat is on.",
@@ -66,7 +82,7 @@ export function policyHtml(x){
  const receives=[];
  if(has('grid'))receives.push(RECEIVES.grid);
  if(city)receives.push(RECEIVES.city);
- for(const k of ['deeds','crew','crewchat','arena','riders','presence','chess','account','cabinet'])if(has(k))receives.push(RECEIVES[k]);
+ for(const k of ['deeds','crew','crewchat','arena','riders','presence','chess','account','cabinet','find','link'])if(has(k))receives.push(RECEIVES[k]);
  if(has('grid')&&!has('crew'))receives.push(RECEIVES.pos);
  if(has('chat'))receives.push(RECEIVES.chat);
  if(has('member'))receives.push(RECEIVES.member);

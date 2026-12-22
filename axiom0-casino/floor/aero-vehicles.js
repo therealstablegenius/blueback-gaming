@@ -189,7 +189,7 @@ export function buildAero(id, color) {
   };
   aero.update(1);
   const seats = { orbiter: [0.32, 0.5, -0.1], crewcab: [0.42, 0.95, 0.05], dually: [0.42, 0.95, 0.05], valkyrie: [0, 0.62, -0.5], interceptor: [0, 0.62, -0.5] }[id], driver = R.bike ? new THREE.Vector3(0, 0.5, -0.1) : new THREE.Vector3(seats[0], seats[1], seats[2]);
-  root.userData = { L: spec.L, W: spec.W, seat: R.bike ? new THREE.Vector3(...seats) : new THREE.Vector3(-seats[0], seats[1], seats[2]), driver, lights, kind: spec.family, model: id, body, tailMat: m.tail, wheels: [], aero };
+  root.userData = { L: spec.L, W: spec.W, seat: R.bike ? new THREE.Vector3(...seats) : new THREE.Vector3(-seats[0], seats[1], seats[2]), driver, lights, kind: spec.family, model: id, body, tailMat: m.tail, wheels: [0, 1, 2, 3].map(() => { const o = new THREE.Object3D(); root.add(o); return o; }), aero }; // markers the physics core places; tire smoke starts there
   return root;
 }
 

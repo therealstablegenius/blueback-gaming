@@ -445,7 +445,7 @@ function animate() {
 
   // World + characters.
   world.update(t, dt, sig);
-  const camLocalHall = hallGroup.worldToLocal(camera.position.clone());
+  const camLocalHall = hallGroup.worldToLocal(camera.position.clone()); camLocalHall.yaw = yaw - HALL_PLACE.rot;
   const insideHall = hallInside(camLocalHall); insideHallNow = insideHall;
   if (insideHall || camera.position.distanceTo(hallGroup.position) < 90) updateCasinoHall(t, dt, camLocalHall);
   sanctum.update(t, dt, camera, sig);

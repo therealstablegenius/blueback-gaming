@@ -36,7 +36,7 @@ test('Truth Ave: the garage is on the street, drives, boosts and gets out of the
   const none = { queryRadius: (x, z, r, out) => { out.length = 0; return out; } }, top = {};
   vs.cars = [];
   for (const id of M.AERO_IDS) for (const boost of [false, true]) {
-    const car = vs.add(0, 0, 0, undefined, 'car', id); assert.equal(car.kind, M.AERO[id].family); vs.enter(car);
+    const car = vs.add(0, 0, 0, undefined, 'car', id); assert.equal(car.kind, M.AERO[id].family); assert.equal(car.mesh.userData.wheels.length, 4, 'tire smoke needs four wheel spots'); assert.ok(car.mesh.userData.tailMat); vs.enter(car);
     for (let i = 0; i < 60 * 30; i++) vs.drive(1 / 60, { throttle: 1, steer: 0, handbrake: false, boost }, none, [], Infinity);
     top[id + (boost ? '+' : '')] = car.v; assert.ok(Number.isFinite(car.v) && car.v > 25, id + ' ' + car.v); assert.ok(car.v < M.AERO[id].top * 1.2, id + ' stays under its governor: ' + car.v);
     for (let i = 0; i < 60 * 3; i++) vs.drive(1 / 60, { throttle: 0.4, steer: 1, handbrake: false }, none, [], Infinity);
@@ -54,4 +54,13 @@ test('every model is finite, sits on the road and is about its stated size', asy
     const s = b.getSize(new THREE.Vector3()); assert.ok(b.min.y > -0.05 && b.min.y < 0.06, id + ' bottom ' + b.min.y); assert.ok(Math.abs(s.z - g.userData.L) < 0.45, id + ' length ' + s.z); assert.ok(n < 45, id + ' draws ' + n);
     assert.ok(g.userData.seat || id === 'craft');
   }
+});
+
+test('people keep to the sidewalk, are the same for everyone, and thin out at night', async () => {
+  const P = await floor('kc-people.js'), mk = () => ({ name: 'Prospect Ave', cls: 3, width: 14, arterial: true, pts: [{ x: 0, z: 0 }, { x: 0, z: 200 }, { x: 60, z: 380 }] });
+  const a = mk(), b = mk(), who = P.regulars(a, '1,2'), twin = P.regulars(b, '1,2'); assert.ok(who.length >= 9);
+  for (const t of [0, 1, 777.7, 1.8e9]) who.forEach((w, i) => { const p = P.walkerAt(a, w, t, {}), q = P.walkerAt(b, twin[i], t, {}); assert.deepEqual(p, q); let d = 1e9; for (let k = 1; k < a.pts.length; k++) { const A = a.pts[k - 1], B = a.pts[k], L2 = (B.x - A.x) ** 2 + (B.z - A.z) ** 2, u = Math.max(0, Math.min(1, ((p.x - A.x) * (B.x - A.x) + (p.z - A.z) * (B.z - A.z)) / L2)); d = Math.min(d, Math.hypot(p.x - A.x - (B.x - A.x) * u, p.z - A.z - (B.z - A.z) * u)); } assert.ok(d > 7.4 && d < 9.6, 'on the walk: ' + d); });
+  const w = who[0], p0 = P.walkerAt(a, w, 100, {}), p1 = P.walkerAt(a, w, 101, {}), step = Math.hypot(p1.x - p0.x, p1.z - p0.z); assert.ok(step > 0.9 && step < 1.8 || step > 5, 'walking pace ' + step);
+  assert.equal(P.regulars({ name: 'I-70', cls: 1, width: 20, pts: a.pts }).length, 0, 'nobody walks on the interstate'); assert.ok(P.outNow(3) < P.outNow(12)); assert.ok(P.kcHour() >= 0 && P.kcHour() < 24);
+  const scene = { add() {} }, tile = { c: 1, r: 2, colliders: [], streets: [mk()] }, S = new P.StreetPeople(scene, { near: () => [tile] }, { max: 8, reach: 400, clock: () => 50, hour: () => 12 }); S.update(0.016, 0, 100); assert.equal(S.mesh.count, 8); assert.ok(S.mesh.instanceMatrix.array.every(Number.isFinite));
 });

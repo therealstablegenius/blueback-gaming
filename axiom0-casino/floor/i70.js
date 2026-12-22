@@ -120,6 +120,8 @@ const markerTexture = (m) => { if (!markerTex.has(m)) markerTex.set(m, textCanva
 
 // Towns: water tower with the town name + a few buildings at each stop
 const brickMat = new THREE.MeshStandardMaterial({ color: 0x8a4a3a, roughness: 0.9 }), metalMat = new THREE.MeshStandardMaterial({ color: 0xbfc6cc, metalness: 0.5, roughness: 0.4 });
+const offAt = new THREE.Vector3();
+function offRoad(o, s, need) { o.getWorldPosition(offAt); for (let q = Math.max(0, s - 320); q <= Math.min(L, s + 320); q += 4) { const c = center(q); if (Math.hypot(c.x - offAt.x, c.z - offAt.z) < need) return false; } return true; }
 const towns = STOPS.map((t) => {
   const s = t.mile * S, g = new THREE.Group(), side = t.city === 'kc' || t.city === 'stl' ? 1 : (Math.round(t.mile) % 2 ? 1 : -1);
   const tank = new THREE.Mesh(new THREE.SphereGeometry(5, 18, 12), metalMat); tank.position.y = 24; g.add(tank);
@@ -127,7 +129,9 @@ const towns = STOPS.map((t) => {
   const name = new THREE.Sprite(new THREE.SpriteMaterial({ map: textCanvas([[t.town.split(' (')[0].split(' · ')[0], 64, 64, '#12305a']], 512, 128, 'rgba(255,255,255,0.92)', '#12305a'), fog: true }));
   name.scale.set(16, 4, 1); name.position.y = 24; g.add(name);
   for (let k = 0; k < 6; k++) { const w = 10 + (k * 7) % 12, h = 5 + (k * 5) % 9; const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, 12), brickMat); b.position.set(-40 + k * 18, h / 2, 26 + (k % 2) * 16); g.add(b); }
-  pos(s, side * 70, 0, g.position); orient(g, s, side); scene.add(g);
+  pos(s, side * 70, 0, g.position); orient(g, s, side); scene.add(g); g.updateMatrixWorld(true);
+  // The surveyed route bends through the cities: a building that would stand on either roadway goes to the far side of the lot, or is left out.
+  for (const b of [...g.children]) { if (!b.isMesh || b.material !== brickMat) continue; const { width, depth } = b.geometry.parameters, need = EDGE + Math.hypot(width, depth) / 2 + 5; if (offRoad(b, s, need)) continue; b.position.z = -b.position.z; b.updateMatrixWorld(true); if (!offRoad(b, s, need)) g.remove(b); }
   return { ...t, s, g };
 });
 // Rivers + bridges
@@ -618,4 +622,4 @@ async function loadKit() {
 }
 { const idle = () => (window.requestIdleCallback ? requestIdleCallback(loadKit, { timeout: 2500 }) : setTimeout(loadKit, 400)); document.readyState === 'complete' ? idle() : addEventListener('load', idle, { once: true }); }
 if (coarse || params.has('touch')) document.body.classList.add('touch');
-window.I70 = { gfx, get kit() { return kit; }, gpsAtMile, st, start, startTrip, rideOut, get radar() { return RADAR; }, MODES, tryExit, openStop, troopers, traffic, frame, pos, S, step: (dt) => step(dt), STOPS, EXITS };
+window.I70 = { towns, gfx, get kit() { return kit; }, gpsAtMile, st, start, startTrip, rideOut, get radar() { return RADAR; }, MODES, tryExit, openStop, troopers, traffic, frame, pos, S, step: (dt) => step(dt), STOPS, EXITS };

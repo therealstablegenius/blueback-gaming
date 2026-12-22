@@ -12,7 +12,7 @@ import { createProceduralMuscleCar, CAR_HARDPOINTS } from './truth-ave-musclecar
 import { AerospaceVehicleCore } from './truth-ave-carphysics.js';
 import { AERO, aeroModel, buildAero } from './aero-vehicles.js';
 /** Parked spot number → a vehicle from the space-program garage. */
-export const AERO_SPOTS = { 1: 'orbiter', 3: 'crewcab', 5: 'valkyrie', 6: 'dually', 8: 'interceptor' };
+export const AERO_SPOTS = { 1: 'orbiter', 3: 'crewcab', 4: 'dually', 5: 'valkyrie', 8: 'interceptor' };
 
 export function buildCar(color = 0x2b3a55) {
   const g = new THREE.Group();

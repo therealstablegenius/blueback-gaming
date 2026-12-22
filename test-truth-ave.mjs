@@ -22,7 +22,7 @@ await floor('gnc-apn-guidance.js'); await floor('bb-music.js'); // the city prof
 await floor('bb-store.js'); const CITYMOD = await floor('truth-ave-city.js');
 await floor('local-city-streets.js'); await floor('london-crossings.js');
 await floor('truth-ave-humans.js'); await floor('estate-equine.js'); await floor('truth-ave-arsenal.js'); await floor('truth-ave-musclecar.js'); await floor('truth-ave-carphysics.js'); // modules other floor modules import
-await floor('i70-route.js'); await floor('aero-models.js'); await floor('aero-vehicles.js'); await floor('kc-grid.js'); await floor('kc-live.js');
+await floor('i70-route.js'); await floor('aero-models.js'); await floor('aero-vehicles.js'); await floor('kc-grid.js'); await floor('kc-live.js'); await floor('kc-people.js'); await floor('howard-shift.js');
 
 test('Q64.64 fixed point round-trips positive and negative metres', () => {
  for (const v of [0, 1.75, -0.25, 285.4368, -622.1, 1743.25, -1e-6]) assert.ok(Math.abs(C.Q64.toFloat(C.Q64.fromFloat(v)) - v) < 1e-9, String(v));

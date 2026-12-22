@@ -40,7 +40,7 @@ import { TransitSystem } from './truth-ave-transit.js';
 import { ApexSwarmCognition, SwarmWallCollider } from './truth-ave-swarm.js';
 import { ClipRecorder, ClipPlayer, pickMime } from './truth-ave-clip.js';
 import { paseoFountain, skylineLandmark, kitOn, QUALITY_LOW, worldPBR } from './kc-kit.js';
-import { reserveStorefronts, placeStorefronts } from './kc-storefronts.js';
+import { reserveStorefronts, placeStorefronts, StoreClerk } from './kc-storefronts.js';
 import { CITY, cityText } from './truth-ave-city.js';
 import { buildCitySet } from './stl-landmarks.js';
 import { renderLive } from './live-feeds.js';
@@ -55,6 +55,7 @@ import { ProspectMission } from './prospect-mission.js';
 import { LiveCity, StreetFurniture, kcMaterials, DISTRICTS, findPlace, tileAt, inCore, onGrid, KC_CREDIT } from './kc-live.js';
 import { createKCSky } from './kc-sky.js';
 import { AERO, aeroModel } from './aero-models.js';
+import { StreetPeople } from './kc-people.js';
 import { ProceduralVocalSynth, VOICE_PROFILES } from './truth-ave-vocal.js';
 import { SpatialVocalEmitter } from './truth-ave-spatial.js';
 import { SubtitleSyncHUD } from './truth-ave-subtitles.js';
@@ -108,7 +109,7 @@ function buildHighway() { // called once the save has loaded (it shows your esta
   }
 }
 /* The rest of Kansas City: every street, building and address outside the mission map, loaded around you (kc-live.js). */
-let liveFurniture = null, riding = false, liveRide = null, liveModel = aeroModel(params.get('ride')) ? params.get('ride') : null;
+let liveFurniture = null, livePeople = null, riding = false, liveRide = null, liveModel = aeroModel(params.get('ride')) ? params.get('ride') : null;
 let dropIn = (() => { const m = /^(-?\d+\.\d+),(-?\d+\.\d+)$/.exec(params.get('at') || ''); if (!m || CITY.id !== 'kc') return null; const t = tileAt(+m[1], +m[2]); return onGrid(t.c, t.r) ? { lat: +m[1], lon: +m[2] } : null; })();
 function startLiveCity() {
   if (params.get('live') === '0') return;
@@ -126,7 +127,7 @@ function startLiveCity() {
     },
   });
   live.inMission = (x, z) => { const t = live.tileOf(x, z); return inCore(t.c, t.r); };
-  atlas.liveCity = live; liveFurniture = new StreetFurniture(scene, live, LOW ? { corners: 3, numbers: 8 } : {});
+  atlas.liveCity = live; liveFurniture = new StreetFurniture(scene, live, LOW ? { corners: 3, numbers: 8 } : {}); livePeople = new StreetPeople(scene, live, { max: LOW ? 60 : 220, reach: LOW ? 90 : 130 });
   atlas.federalBuildings = async () => { // OpenStreetMap is down: raise the mission map from FEMA/ORNL outlines instead
     const jobs = []; for (let c = 44; c <= 47; c++) for (let r = 67; r <= 73; r++) jobs.push(live.store.load(c, r));
     const got = await Promise.race([Promise.all(jobs), new Promise((_, no) => setTimeout(() => no(Error('slow')), 20000))]);
@@ -166,7 +167,7 @@ async function rideTo(lat, lon, label, say = toast) {
   core.setPosition(p.x, p.z); yaw = p.yaw; pitch = 0; live.update(p.x, p.z);
   if (!d && vehicles) { // the ride you picked is waiting; one at a time, so streets don't fill up with them
     if (liveRide && vehicles.cars.includes(liveRide) && liveRide !== vehicles.driving) vehicles.remove(liveRide);
-    liveRide = vehicles.add(p.x + 3.2, p.z + 2, p.yaw + Math.PI, liveModel ? undefined : 0x8a1f2b, 'car', liveModel); liveRide.stolen = true;
+    liveRide = vehicles.add(p.x + Math.cos(p.yaw) * 2.8, p.z - Math.sin(p.yaw) * 2.8, p.yaw + Math.PI, liveModel ? undefined : 0x8a1f2b, 'car', liveModel); liveRide.stolen = true;
   }
   logEvent('RIDE', { lat: +lat.toFixed(5), lon: +lon.toFixed(5) });
   say('You are at ' + label + '.'); if (say !== toast) togglePause(false); toast('You are at ' + label + (p.street ? ' on ' + p.street : '') + '.');
@@ -376,7 +377,7 @@ const net = new AxiomNetClient(scene, {
   onRescuer: (name) => { save.afk += 250; state.earned += 250; persist(); audio.chord(700); audio.caption(`CO-OP RESCUE: you freed ${name}. +250 AFK rescue bounty.`, 5000); updateHUD(); },
 });
 const seals = new SealChain(); // SHA-256 seal over every tick of a run, one block a second
-let core = null, waypoints = [], baseColliders = [], storefronts = [];
+let core = null, waypoints = [], baseColliders = [], storefronts = [], storeClerk = null;
 const state = {
   phase: 'loading', paused: false, character: 'marcus', taskIndex: 0, progress: 0, fragments: 0,
   truthOpen: false, inTruth: false, truthEnteredAt: 0, truthTraversed: false, soulSevered: false,
@@ -2092,7 +2093,7 @@ function animate() {
     if (radio.fellBack && !state.radioNoted) { state.radioNoted = true; toast(`Car radio: YouTube won't play these songs outside YouTube — playing ${radio.deck.hasFiles ? 'your files' : 'the built-in KC beat'}. Load your own MP3s in the pause menu (P).`); }
   }
   if (atlas.liveCity && core && state.phase === 'running') {
-    const p = vehicles?.driving || core; atlas.liveCity.update(p.x, p.z); liveFurniture.update(p.x, p.z);
+    const p = vehicles?.driving || core; atlas.liveCity.update(p.x, p.z); liveFurniture.update(p.x, p.z); livePeople.update(dt, p.x, p.z);
     const g = atlas.groundMesh; if (Math.hypot(p.x - g.position.x, p.z - g.position.z) > 900) g.position.set(Math.round(p.x / 100) * 100, 0, Math.round(p.z / 100) * 100);
   }
   if (atlas.fountainWater) atlas.fountainWater.material.emissiveIntensity = 0.5 + Math.sin(t * 2) * 0.15;
@@ -2113,7 +2114,7 @@ function animate() {
     const arrows = !state.tunerOpen; // arrow keys tune the dish while the tuner is open
     const forward = pad.x || pad.y ? pad.y : touchInput.active ? touchInput.y : (keys.KeyW || (arrows && keys.ArrowUp) ? 1 : 0) - (keys.KeyS || (arrows && keys.ArrowDown) ? 1 : 0);
     const right = pad.x || pad.y ? pad.x : touchInput.active ? touchInput.x : (keys.KeyD || (arrows && keys.ArrowRight) ? 1 : 0) - (keys.KeyA || (arrows && keys.ArrowLeft) ? 1 : 0);
-    const driving = vehicles && vehicles.driving; vehicles?.idle(dt);
+    const driving = vehicles && vehicles.driving; vehicles?.idle(dt); storeClerk?.update(dt, { x: core.x, z: core.z, dx: -Math.sin(yaw), dz: -Math.cos(yaw) }, howard.active || state.mode === 'howard');
     if (driving) {
       const T = atlas.truthAve, extra = T.open ? [{ minX: T.x - 5.6, maxX: T.x + 5.6, minZ: T.northZ - 2, maxZ: T.southZ + 2, maxY: 8 }] : [];
       vehicles.drive(dt, { throttle: forward, steer: right, handbrake: !!keys.Space, boost: !!(keys.ShiftLeft || keys.ShiftRight) || touchInput.sprint }, core.spatialIndex, (traffic ? traffic.colliders : []).concat(transit ? transit.colliders : [], extra, police ? police.colliders() : []), Math.min(howard.active ? howard.dist : Infinity, state.liveHoward ? state.liveHoward.d : Infinity));
@@ -2421,7 +2422,7 @@ async function boot() {
     const fountain = wpPos(3);
     paseoFountain(scene, fountain.x, fountain.z, 6, atlas.fountainParts).catch(() => {});
   }
-  storefronts = placeStorefronts(atlas, scene, lots, (c) => { if (core) core.addCollider(c); });
+  storefronts = placeStorefronts(atlas, scene, lots, (c) => { if (core) core.addCollider(c); }); if (storefronts.length) storeClerk = new StoreClerk(scene, storefronts, { build: buildHoward, say: (t) => audio.caption(t, 4200) });
   // Task 8's pod stands in the mouth between the two storefronts, just south of the arch.
   waypoints[7].worldPos = { x: atlas.truthAve.x, z: atlas.truthAve.southZ + 4 };
   waypoints[8].worldPos = { x: atlas.truthAve.x, z: waypoints[8].worldPos.z };
@@ -2579,4 +2580,4 @@ var tubeTick = (() => {
   };
 })();
 var talkTick = () => { const c = talk.conv; if (c?.holding) $('talk-level').style.transform = 'scaleX(' + Math.min(1, c.mic.level * 9).toFixed(2) + ')'; };
-window.TruthAve = { city: CITY.id, get talk() { return talk; }, get tubes() { return stlSet?.tubes; }, get nightmare() { return nightmare; }, shiftWolf, howl, ezDJ, arrival, hitTheHighway, currentRide, get atlas() { return atlas; }, get stl() { return stlSet; }, get skyline() { return kcSkyline; }, get storefronts() { return storefronts; }, look(y, p) { yaw = y; pitch = p; }, get police() { return police; }, wpPos, hasLineOfSight, findItem, buyTactical, openGunsmith, closeGunsmith, streetBlocked, onCrewDown, useTactical, get tactical() { return tactical; }, get combat() { return combat; }, get vehicles() { return vehicles; }, hurt, toggleCar, addAmmo, get traffic() { return traffic; }, radio, cityLook, applyLight, get composer() { return composer; }, state, howard, clip, rivals, sentinels, get transit() { return transit; }, get clipPlayer() { return clipPlayer; }, TASKS, STORE_CATALOG, armory, net, AXIOM_ARMORY_CATALOG, buyArmory, equipWeapon, throwThumper, useCloak, get core() { return core; }, atlas, scene, camera, save, completeTask, triggerEnding, startRun, resetToIntro, renderer };
+window.TruthAve = { city: CITY.id, get talk() { return talk; }, get tubes() { return stlSet?.tubes; }, get nightmare() { return nightmare; }, shiftWolf, howl, ezDJ, arrival, get people() { return livePeople; }, get clerk() { return storeClerk; }, get vehicles() { return vehicles; }, hitTheHighway, currentRide, get atlas() { return atlas; }, get stl() { return stlSet; }, get skyline() { return kcSkyline; }, get storefronts() { return storefronts; }, look(y, p) { yaw = y; pitch = p; }, get police() { return police; }, wpPos, hasLineOfSight, findItem, buyTactical, openGunsmith, closeGunsmith, streetBlocked, onCrewDown, useTactical, get tactical() { return tactical; }, get combat() { return combat; }, get vehicles() { return vehicles; }, hurt, toggleCar, addAmmo, get traffic() { return traffic; }, radio, cityLook, applyLight, get composer() { return composer; }, state, howard, clip, rivals, sentinels, get transit() { return transit; }, get clipPlayer() { return clipPlayer; }, TASKS, STORE_CATALOG, armory, net, AXIOM_ARMORY_CATALOG, buyArmory, equipWeapon, throwThumper, useCloak, get core() { return core; }, atlas, scene, camera, save, completeTask, triggerEnding, startRun, resetToIntro, renderer };

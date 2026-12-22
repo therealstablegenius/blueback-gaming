@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gulf Fleet | Blueback Gaming</title>
+<meta name="description" content="Five cruise ships a side in the Gulf. Play Howard, or a friend on the same screen.">
+<link rel="stylesheet" href="./walk-kit.css"><link rel="stylesheet" href="./fleet.css">
+</head>
+<body>
+<canvas id="view" aria-hidden="true"></canvas>
+<main id="game"><header><h1>Gulf Fleet</h1><p id="msg" role="status"></p><div class="row"><button id="new">New game</button><button id="two">Two players</button><a class="b" href="/causeway">Causeway</a></div></header>
+<div id="boards"><section><h2 id="t-foe">Howard’s water</h2><div id="foe" class="grid" role="grid" aria-label="Water you fire on"></div></section><section><h2 id="t-me">Your water</h2><div id="me" class="grid" role="grid" aria-label="Your ships"></div><div class="row" id="setup"><button id="shuffle">Shuffle ships</button><button id="sail" class="go">Set sail</button></div></section></div><p id="fact"></p><p class="foot"><a class="fine" href="/privacy/gulf-fleet">Privacy</a></p></main>
+<section id="pass" class="card mid" hidden><h2 id="pass-t"></h2><p>Hand over the screen, then press ready.</p><button id="ready" class="go">Ready</button></section>
+<script type="module" src="./fleet.js"></script>
+</body>
+</html>
