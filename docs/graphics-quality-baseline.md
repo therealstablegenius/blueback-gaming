@@ -843,3 +843,27 @@ Live/source baseline `1d635cc23e965f2efd5c5d87ffbee375ef389622` matched all six 
 Measured side draw calls desktop 120→52, triangles 36,975→34,783; mobile 92→85, triangles 30,888→16,892. Synchronous median actual-buffer software renderer desktop 165.5→87.1 ms, mobile 72.4→49.1 ms; default terrain pipelines external-offline/cloudy/high 445.3→426.8 ms. These are noisy staged software-render observations, not FPS, and camera framing/quality differs. Confirmed real takeoff input keyboard and simultaneous touch, pause+resume, cancel, view switching, 12/12 ≥44 px hit-tested controls at 390×844, 320×568 and 568×320, map drawer, explicit high/normal motion and reduced-motion presets. Build + 292 existing Node tests plus existing peer-pay self test/demo pass. No game-core, audio, auth, betting, wallet, backend or street geography changes. No physical GPU, live external imagery validation, new costs or unsupported quality claims.
 
 **M/G/L/A/C/I/UI/P/R (0–4/U):** 1/1/1/1/1/1/2/U/U → 2/2/2/2/2/2/2/U/2 candidate. 2 remains coherent stylized/preproduction; not AAA photorealism. The terrain backdrop, anatomy, lighting and hardware performance still need substantial work. Priority rotate next to standalone 777/table-room components and remaining unmeasured high-traffic games (Truck It Up, Show-Me Bullet, Pinnacle Chess), then revisit the weakest established areas. Preserve the existing full inventory and re-check new routes on current main each cycle.
+
+## December 22, 2026 CST — Standalone 777 cabinet rotation and inventory refresh
+
+Live Classic 777 and the current base source `25268f8d9e788dc2804aad33536c241993af0543` matched. The standalone cabinet now has real continuous-radius reel surfaces and normals, original printed symbol artwork, recessed/enamel window, gasket, metal rails, and a read-only presentation of existing projected matched cells. Four standalone cabinet modes, not the Oracle floor props or separate Orbital. Low uses simpler shading and lower resolution, high PBR uses neutral synthetic environment probe (not real HDRI/GI). Existing discrete stop animation and outcome projection remain; 44px nav/stepper targets, keyboard/touch, WebGL context recovery and reduced motion tested. No game logic, payout, wallet, RNG, auth, backend or audio changes; no new cost. [Paired screenshots, benchmark, provenance, raw measurements, test logs and remaining gaps](graphics-evidence/2026-12-22-cabinet/README.md).
+
+**M/G/L/A/C/I/UI/P/R (0–4/U):** 1/1/1/U/1/2/2/U/U → 2/2/2/U/2/2/2/U/2 (candidate; character N/A, motion remains discrete; P unverified on physical hardware). Scores are qualitative: 2 = coherent stylized/preproduction, not AAA. Software median staged Classic draw desktop 64.3→61.8ms; emulated portrait 19.7→13.3ms, compact 36.3→10.7ms, landscape 16.7→10.1ms, smaller actual render buffers. Explicit high same buffer 133.7ms; slower on SwiftShader, software auto low. Desktop draw count 9→8, low triangles 3720→1346. These are synchronized software draw+readback measurements, not FPS; low compact print clarity is a remaining tradeoff, and testing on real devices remains essential. 323 existing Node checks, 22 mock-only adapter checks, 2 marker tests, 9 cabinet browser scenarios, 3 existing table regression profiles passed. No live odds/balances/wagers exercised.
+
+**New inventory (latest main source and HTTP routes, not rendered/played in this rotation):** all scores U/U/U/U/U/U/U/U/U. Source navigation and routes discovered; each listed URL returned HTTP 200, not proof of functioning 3D gameplay.
+
+| Experience | Route | Next evidence/backlog |
+|---|---|---|
+| Chroma Toxic Causeway | /causeway | P1 inspect geometry, lighting, controls, motion/accessibility, hardware. |
+| Kansas City in 3D | /kc-3d | P1 test actual USGS/OSM tiles vs fallback, urban detail and streaming memory; coordinate street worker. |
+| Howard Mall | /mall | P1 inspect interior scale, signage, actor rig, lighting and doors. |
+| Drag Howard | /drag | P1 inspect vehicle materials, movement/cameras, frame cost and controls. |
+| Gulf Fleet | /fleet | P1 naval assets, water, motion and simulation feedback. |
+| Werewolf Dubai | /dubai | P1 separate city configuration, launch/actual imagery, character/architecture and fallback. |
+| Werewolf Cape Town | /cape-town | P1 separate city configuration, navigation and terrain/fallback. |
+| Werewolf Tokyo | /tokyo | P1 separate city configuration, scene scale and signage, navigation. |
+| Werewolf Anchorage | /anchorage | P1 separate city configuration, weather/terrain, navigation. |
+| Werewolf catalogue | /werewolf | Inventory/door verification separately from playable cities. |
+| Solitaire web edition | /portal/solitaire | Source discovered, 3D classification and live route not verified. |
+
+Priorities next: P1 unmeasured vehicles/cities, Train/Show-Me Bullet, Truck It Up and Pinnacle Chess; separately review card/dominoes/other table components, rotate among weakest prior characters/environment. For cabinet, P2 original full cabinet geometry, reference-calibrated material and optical assembly, genuinely continuous accurate reel motion, sharper compact presentation and real named desktop/mobile GPU testing. Do not infer other games improved from this cabinet-only change.

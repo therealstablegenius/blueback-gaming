@@ -58,3 +58,9 @@ body:not(.rendered) .stage{visibility:hidden}
 #ez-lobby{margin-top:12px;color:#ffddb1}
 #ez-chat{color:#ffcf9b;white-space:nowrap}
 .bb-build{display:block;width:fit-content;margin:14px auto;color:#d9be8b;font:12px system-ui;padding:8px;text-decoration:underline;text-underline-offset:3px}
+
+/* Cabinet-only optical assembly, neutral borders and accessible touch targets. */
+body:has(#reels) .canvas-frame{background:#151314;border-color:#866d4d;box-shadow:inset 0 0 0 3px #312b27,inset 0 10px 24px #0009,0 1px 0 #a8947038}
+body:has(#reels) .deck :is(button,select){min-height:44px;min-width:44px}
+body:has(#reels) .deck :is(button,select,a):focus-visible,body:has(#reels) .controls :is(button,input):focus-visible{outline:2px solid #e5d3a2;outline-offset:2px}
+body:has(#reels) .stepper button{flex:0 0 44px}
