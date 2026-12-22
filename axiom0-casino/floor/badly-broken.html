@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Badly Broken | Blueback Gaming</title>
+<meta name="description" content="Two men, one dying RV and every camera from here to the bridge. A Missouri crime story in 3D.">
+<link rel="stylesheet" href="./walk-kit.css"><link rel="stylesheet" href="./ales-circle.css"><link rel="stylesheet" href="./badly-broken.css">
+</head>
+<body>
+<canvas id="view" aria-label="Badly Broken, 3D view"></canvas><div id="veil"></div>
+<div id="hud" hidden><b id="act"></b><span id="goal" role="status"></span></div>
+<div id="tools" hidden><button id="sound" aria-pressed="false">Sound off</button><a class="b" href="/causeway">Leave</a></div>
+<section id="intro" class="card mid"><h1>Badly Broken</h1><p>Ray cooks. Cody drives. The RV does neither very well, and everybody from Kansas City to the river already knows its plate.</p><p>What you do changes the heat, the money and whether Cody still trusts you. There are four ways it ends.</p><p>For adults: drugs, crime and strong tension. No gore, and nobody is taught how to make anything. About 20 minutes. It saves your place on this device.</p><div class="row"><button id="enter" class="go">Start the generator</button><button id="resume" hidden></button><a class="b" href="/causeway">Causeway</a></div><p class="keys">WASD to move, mouse or drag to look, E to use. <a class="fine" href="/privacy/badly-broken">Privacy</a></p></section>
+<section id="talk" class="card low" hidden aria-live="polite"><p id="who"></p><p id="line"></p><div class="row" id="picks"></div></section>
+<figure id="clip" hidden><canvas id="clip-c" width="360" height="240"></canvas><figcaption id="clip-t"></figcaption></figure>
+<section id="convoy" hidden aria-label="Gauges"><div id="rows"></div><div id="blur"><i></i></div><p id="blur-t">Overlap</p></section>
+<section id="end" class="card mid" hidden><h2 id="end-t"></h2><p id="end-b"></p><div class="row"><a class="b go" href="/causeway">To the causeway</a><button id="again">Start over</button></div><p class="keys">Story by Howard Rice.</p></section>
+<div id="pad"><button data-k="KeyW" aria-label="Forward">▲</button><button data-k="KeyA" aria-label="Left">◀</button><button data-k="KeyS" aria-label="Back or brake">▼</button><button data-k="KeyD" aria-label="Right">▶</button></div>
+<button id="use">USE</button><div id="extra"></div>
+<p id="cue" role="status"></p><p id="say" role="status"></p><p id="hint"></p>
+<script type="module" src="./badly-broken.js"></script>
+</body>
+</html>

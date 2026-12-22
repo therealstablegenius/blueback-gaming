@@ -126,15 +126,15 @@ const TRIM = rgb(0xd9d6cf), STONE = rgb(0x6b665e), CHIM = rgb(0x7c3d2a), ROOF = 
  * Tile → triangles, grouped by material. Positions are relative to tile.origin, which keeps them sharp 20 km from the
  * map's anchor. `height(x, z)` is the ground (flat by default); `triangulate(points)` returns index triples for flat roofs.
  */
-export function buildGeometry(tile, { height = () => 0, triangulate, detail = true, step = Infinity, lift = 0.025, omit = null } = {}) {
+export function buildGeometry(tile, { height = () => 0, triangulate, detail = true, step = Infinity, lift = 0.025, omit = null, mapFoliage = 0 } = {}) {
   const layers = {}, O = tile.origin, colliders = [];
   const L = (k) => layers[k] || (layers[k] = { pos: [], nor: [], col: [] });
-  const tri = (k, a, b, c, n, col = NONE) => { // winding follows the normal, so no face is ever inside out
+  const tri = (k, a, b, c, n, col = NONE, smooth = null) => { // winding follows the normal, so no face is ever inside out
     const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
     if ((uy * vz - uz * vy) * n[0] + (uz * vx - ux * vz) * n[1] + (ux * vy - uy * vx) * n[2] < 0) [b, c] = [c, b];
-    const l = L(k); for (const p of [a, b, c]) { l.pos.push(p[0] - O.x, p[1], p[2] - O.z); l.nor.push(n[0], n[1], n[2]); l.col.push(col[0], col[1], col[2]); }
+    const l = L(k); for (const p of [a, b, c]) { l.pos.push(p[0] - O.x, p[1], p[2] - O.z); l.nor.push(...(smooth ? smooth(p) : n)); l.col.push(col[0], col[1], col[2]); }
   };
-  const quad = (k, a, b, c, d, n, col) => { tri(k, a, b, c, n, col); tri(k, a, c, d, n, col); };
+  const quad = (k, a, b, c, d, n, col, smooth = null) => { tri(k, a, b, c, n, col, smooth); tri(k, a, c, d, n, col, smooth); };
   const UP = [0, 1, 0];
   const ribbon = (k, a, b, off, w, y, ext = 0) => {
     const dx = b.x - a.x, dz = b.z - a.z, len = Math.hypot(dx, dz); if (len < 0.05) return;
@@ -206,7 +206,7 @@ export function buildGeometry(tile, { height = () => 0, triangulate, detail = tr
     } else if (triangulate) for (const [i, j, k] of triangulate(p)) tri('flat', [p[i].x, g + top, p[i].z], [p[j].x, g + top, p[j].z], [p[k].x, g + top, p[k].z], UP, house ? roof : ROOF);
     for (const c of solidBoxes(p, top)) { c.minY = g; colliders.push(c); }
   }
-  if (detail) streetLife(tile, { height, quad, tri, colliders });
+  if (detail) streetLife(tile, { height, quad, tri, colliders, mapFoliage });
   return { layers, colliders };
 }
 
@@ -216,7 +216,7 @@ const LEAF = [0x2f5a2c, 0x3b6b33, 0x4a7a3a, 0x2c4f34, 0x56803f].map(rgb), BARK =
  * Trees stand in the front strip beyond the sidewalk, lamps on the curb strip, both clear of corners, driveways we can see
  * (buildings) and other streets. Same street, same trees, for every player.
  */
-export function streetLife(tile, { height, quad, tri, colliders }) {
+export function streetLife(tile, { height, quad, tri, colliders, mapFoliage = 0 }) {
   const corners = streetCorners(tile.streets), boxes = tile.buildings.map((b) => { let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity; for (const v of b.pts) { x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); z0 = Math.min(z0, v.z); z1 = Math.max(z1, v.z); } return { p: b.pts, x0, x1, z0, z1 }; });
   const free = (x, z, r, own) => !corners.some((c) => Math.hypot(c.x - x, c.z - z) < 12) && !boxes.some((b) => x > b.x0 - r && x < b.x1 + r && z > b.z0 - r && z < b.z1 + r && (inPoly(b.p, x, z) || edgeDist(b.p, x, z) < r))
     && !tile.streets.some((s) => { const n = nearestOnStreets([s], x, z); return n && n.d < s.width / 2 + (s === own ? 0.3 : 1); });
@@ -225,9 +225,12 @@ export function streetLife(tile, { height, quad, tri, colliders }) {
       quad(k, P(a, y0), P(b, y0), P(b, y0 + h), P(a, y0 + h), [Math.cos(m), 0, Math.sin(m)], col); if (cap) tri(k, [cx, y0 + h, cz], P(a, y0 + h), P(b, y0 + h), [0, 1, 0], col); }
   };
   const crown = (cx, cy, cz, r, ry, col) => { // a low-poly ellipsoid
-    const LA = 4, LO = 7, V = (i, j) => { const t = i / LA * Math.PI, f = j / LO * Math.PI * 2; return [cx + Math.sin(t) * Math.cos(f) * r, cy + Math.cos(t) * ry, cz + Math.sin(t) * Math.sin(f) * r]; };
+    const LA = 4, LO = 7, phase = hash(cx, cz) * Math.PI * 2;
+    const V = (i, j) => { const t = i / LA * Math.PI, f = j / LO * Math.PI * 2, st = Math.sin(t);
+      const lobes = mapFoliage ? 1 + st * (0.12 * Math.sin(f * 3 + phase) + 0.1 * Math.cos(f * 5 + t * 3 + phase)) : 1;
+      return [cx + st * Math.cos(f) * r * lobes, cy + Math.cos(t) * ry, cz + st * Math.sin(f) * r * lobes]; };
     const N = (v) => { const x = (v[0] - cx) / r, y = (v[1] - cy) / ry, z = (v[2] - cz) / r, l = Math.hypot(x, y, z) || 1; return [x / l, y / l, z / l]; };
-    for (let i = 0; i < LA; i++) for (let j = 0; j < LO; j++) { const a = V(i, j), b = V(i, j + 1), c = V(i + 1, j + 1), d = V(i + 1, j), n = N([(a[0] + c[0]) / 2, (a[1] + c[1]) / 2, (a[2] + c[2]) / 2]); if (i === 0) tri('leaf', a, c, d, n, col); else if (i === LA - 1) tri('leaf', a, b, d, n, col); else quad('leaf', a, b, c, d, n, col); }
+    for (let i = 0; i < LA; i++) for (let j = 0; j < LO; j++) { const a = V(i, j), b = V(i, j + 1), c = V(i + 1, j + 1), d = V(i + 1, j), n = N([(a[0] + c[0]) / 2, (a[1] + c[1]) / 2, (a[2] + c[2]) / 2]); const smooth = mapFoliage ? N : null; if (i === 0) tri('leaf', a, c, d, n, col, smooth); else if (i === LA - 1) tri('leaf', a, b, d, n, col, smooth); else quad('leaf', a, b, c, d, n, col, smooth); }
   };
   const along = (s, step, phase, fn) => { let d = phase; for (let i = 1; i < s.pts.length; i++) { const a = s.pts[i - 1], b = s.pts[i], L = Math.hypot(b.x - a.x, b.z - a.z); if (L < 0.01) continue; const ux = (b.x - a.x) / L, uz = (b.z - a.z) / L; for (; d < L; d += step) fn(a.x + ux * d, a.z + uz * d, ux, uz); d -= L; } };
   let trees = 0, lamps = 0;
@@ -242,7 +245,13 @@ export function streetLife(tile, { height, quad, tri, colliders }) {
       const o = s.width / 2 + 0.55, lx = x - uz * o * side, lz = z + ux * o * side; if (!free(lx, lz, 0.8, s)) continue;
       const g = height(lx, lz), H = big ? 8 : 6.6, ax = uz * side, az = -ux * side; ring(lx, g - 0.3, lz, 0.09, H + 0.3, 5, 'pole', NONE, true);
       const hx = lx + ax * 1.5, hz = lz + az * 1.5, w = 0.5, d = 0.18, P = (i, j, y) => [hx + ax * i * w - az * j * d, g + y, hz + az * i * w + ax * j * d];
-      quad('pole', [lx, g + H - 0.05, lz], [lx + ax * 1.3, g + H - 0.05, lz + az * 1.3], [lx + ax * 1.3, g + H + 0.05, lz + az * 1.3], [lx, g + H + 0.05, lz], [-az, 0, ax], NONE);
+      if (mapFoliage === 2) {
+        const A = (u,v,y) => [lx + ax*u - az*v, g+H+y, lz+az*u+ax*v], D=.045, L=1.25;
+        for (const q of [-1,1]) { quad('pole', A(0,q*D,-D), A(L,q*D,-D), A(L,q*D,D), A(0,q*D,D), [-az*q,0,ax*q], NONE);
+          quad('pole', A(0,-D,q*D), A(L,-D,q*D), A(L,D,q*D), A(0,D,q*D), [0,q,0], NONE); }
+      } else { quad('pole', [lx, g + H - 0.05, lz], [lx + ax * 1.3, g + H - 0.05, lz + az * 1.3], [lx + ax * 1.3, g + H + 0.05, lz + az * 1.3], [lx, g + H + 0.05, lz], [-az, 0, ax], NONE);
+        if (mapFoliage) quad('pole', [lx, g + H - 0.05, lz], [lx + ax * 1.3, g + H - 0.05, lz + az * 1.3], [lx + ax * 1.3, g + H + 0.05, lz + az * 1.3], [lx, g + H + 0.05, lz], [az, 0, -ax], NONE);
+      }
       quad('pole', P(-1, -1, H + 0.12), P(1, -1, H + 0.12), P(1, 1, H + 0.12), P(-1, 1, H + 0.12), [0, 1, 0], NONE); quad('lamp', P(-1, -1, H - 0.08), P(1, -1, H - 0.08), P(1, 1, H - 0.08), P(-1, 1, H - 0.08), [0, -1, 0], NONE);
       for (const q of [-1, 1]) { quad('pole', P(q, -1, H - 0.08), P(q, 1, H - 0.08), P(q, 1, H + 0.12), P(q, -1, H + 0.12), [ax * q, 0, az * q], NONE); quad('pole', P(-1, q, H - 0.08), P(1, q, H - 0.08), P(1, q, H + 0.12), P(-1, q, H + 0.12), [-az * q, 0, ax * q], NONE); }
       colliders.push({ minX: lx - 0.15, maxX: lx + 0.15, minZ: lz - 0.15, maxZ: lz + 0.15, minY: g, maxY: g + H, tree: true }); lamps++; } });
