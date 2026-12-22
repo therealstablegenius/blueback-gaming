@@ -199,7 +199,7 @@ export function londonHud() {
   const vis = (e) => !!e && e.isConnected && e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden';
   const rect = (e) => (vis(e) ? e.getBoundingClientRect() : null);
   const fit = () => {
-    const W = innerWidth, H = innerHeight, br = rect(bars);
+    const W = innerWidth, H = innerHeight, br = rect(bars), talk = q('body > .sync-sub'); if (talk) msgs.append(talk); // street talk shares the lane (the phone HUD keeps its own strip)
     if (br) root.style.setProperty('--bbc-bottom', Math.round(H - br.top + 2) + 'px');
     let L = 8, R = W - 8;
     if (!phone.matches) { L = Math.max(rect(q('.telemetry-box'))?.right || 0, br?.right || 0) + 10; R = (rect(q('.task-box'))?.left ?? W) - 10; }

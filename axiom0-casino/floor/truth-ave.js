@@ -206,7 +206,7 @@ if (CITY.id === 'kc') {
 // Other cities localise the HUD and add their own story.
 if (CITY.text.length) {
   document.title = CITY.title + ' // BLUEBACK 3D ENGINE';
-  document.body.dataset.city = CITY.id;
+  document.body.dataset.city = CITY.id; if (CITY.werewolf) document.body.dataset.wolf = ''; // every werewolf city shares London's HUD layout
   // Real-world names (THE HIGHWAY destinations, live feeds, other players' chat) are marked data-real and never rewritten.
   const fix = (n) => { if (n.parentElement && n.parentElement.closest('[data-real]')) return; const t = n.nodeValue, r = cityText(t); if (r !== t) n.nodeValue = r; };
   const walk = (root) => { const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); let n; while ((n = w.nextNode())) fix(n); };
@@ -352,6 +352,11 @@ const chat = createChat({
   send: (m) => { if (!net.online) { if (m.t === 'chat' || m.t === 'ping') chat.sys('Offline solo — nobody on the grid to hear you yet.'); return; } net.send(m); },
   myId: () => net.id, me: () => (core ? { x: core.x, z: core.z } : null), players: () => net.players(), world: 'city', scene, title: 'runners', bottom: 300,
 });
+// COMMS rides just above the health panel, whatever height that panel is (the werewolf cities and Kansas City place their own)
+if (!CITY.werewolf && CITY.id !== 'kc') {
+  const bars = document.querySelector('.bars'), place = () => { const r = bars.getBoundingClientRect(); if (r.height && !document.body.classList.contains('ph-on')) document.documentElement.style.setProperty('--bbc-bottom', Math.round(innerHeight - r.top + 44) + 'px'); };
+  if (bars) { new ResizeObserver(place).observe(bars); addEventListener('resize', place); }
+}
 const net = new AxiomNetClient(scene, {
   onStatus: (st) => { $('hud-net').textContent = st; },
   onCount: (n) => { $('hud-runners').textContent = n; },
@@ -2410,10 +2415,10 @@ async function boot() {
     atlas.kcMap = makeKCMap(atlas.geo);
     $('kc-source').hidden = false;
     startLiveCity();
-    // Keep the controller drawer in charge of phone layout.
-    if (!document.body.classList.contains('ph-on')) {
-      document.querySelector('.center-top').prepend($('combat-top'));
-    }
+  }
+  // The wave strip leads the centre column (the werewolf layout moves its own). Keep the controller drawer in charge of phones.
+  if (!CITY.werewolf && !document.body.classList.contains('ph-on')) {
+    document.querySelector('.center-top').prepend($('combat-top'));
   }
   if (CITY.set) stlSet = buildCitySet(atlas, CITY.set); // the Arch, Old Courthouse, Busch, City Hall, Union Station, food spots
   const lots = CITY.kit && kitOn('storefronts') ? reserveStorefronts(atlas) : []; // 18th & Vine row + Independence Ave markets keep their lots

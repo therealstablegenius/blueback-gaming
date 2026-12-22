@@ -51,3 +51,11 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #0a1018; col
 @media (pointer: coarse) and (orientation: landscape) {
   .bt-quiz { left: auto; right: 8px; transform: none; width: min(480px, calc(100vw - 284px)); bottom: 8px; max-height: calc(100dvh - 118px); }
 }
+
+/* Ezmerelda's card fits between the trip read-outs and the speed panel instead of over them.
+   Phones keep their own message strip (phone-hud.js). */
+@media (pointer: fine) {
+  body:not(.ph-on) #ez-nav { left: auto; right: 330px; top: 12px; transform: none; box-sizing: border-box; width: min(520px, max(300px, calc(100vw - 680px))); }
+  /* the time and weather line owns the bottom middle */
+  .bt-board { left: auto; right: 12px; transform: none; max-width: calc(50vw - 230px); }
+}

@@ -61,3 +61,14 @@ body.pm-help .pm-help { display: block; }
 @media (pointer: fine) {
   .pm-credit { max-width: min(35vw,460px); text-align: right; line-height: 1.15; }
 }
+
+/* Ezmerelda's card sits under the left-hand read-outs, clear of the gauges and the route map at any window width.
+   Phones keep their own message strip (phone-hud.js). */
+body:not(.ph-on) #ez-nav { left: 12px; top: 122px; transform: none; box-sizing: border-box; width: min(520px, calc(100vw - 336px)); }
+body:not(.ph-on) .pm-chase { top: 232px; }
+body:not(.ph-on) .pm-radio { top: 270px; max-width: calc(100vw - 660px); }
+/* The launch prompt stacks above the mission message, however many lines that message takes. */
+@media (pointer: fine) {
+  .pm-toast { bottom: 40px; }
+  .pm-ground { bottom: 128px; box-sizing: border-box; max-width: min(640px, 90vw); }
+}
