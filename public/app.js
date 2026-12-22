@@ -59,7 +59,7 @@ function selectGame(game){S.game=game;const r=rule();if(!r)return;$('game-select
  S.lines=[];S.last=null;renderReceipt();$('last-win').textContent='0';msg('spin-status','Game selected. Spin to receive a verified outcome.');msg('proof-status','The server commits to a seed before the client supplies its seed.');$('proof-data').textContent='No spin recorded for this selection.';draw(S.grid);update();}
 const canvas=$('reels'),ctx=canvas.getContext('2d');
 function draw(grid,winning=[]){
- if(!grid)return;window.stageFrame?.({game:S.game,grid,spinning:grid!==S.grid,winning});const rect=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2),w=Math.max(1,Math.floor(rect.width*dpr)),h=Math.max(1,Math.floor(rect.height*dpr));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
+ if(!grid)return;window.stageFrame?.({game:S.game,grid,spinning:grid!==S.grid,winning,paylines:rule()?.lines});const rect=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2),w=Math.max(1,Math.floor(rect.width*dpr)),h=Math.max(1,Math.floor(rect.height*dpr));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;}
  const cols=grid.length,rows=grid[0].length,cw=w/cols,rh=h/rows,theme=document.body.dataset.theme||'midnight',glow={midnight:'#f6cc76',gold:'#ffdc94',emerald:'#82efb4',neon:'#efacff'}[theme];
  ctx.clearRect(0,0,w,h);ctx.fillStyle='#080e19';ctx.fillRect(0,0,w,h);
  for(let c=0;c<cols;c++)for(let r=0;r<rows;r++){

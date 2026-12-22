@@ -4,6 +4,7 @@ import * as T from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {AxiomHyperEngine} from './AxiomHyperEngine.js';
 import {AxiomRenderEngine} from './AxiomRenderEngine.js';
+import {createCabinetReels} from './cabinet-reels.js';
 const wheel=[0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26];
 const tau=Math.PI*2;
 function texture(key,draw,cache){
@@ -87,6 +88,24 @@ window.mountBlueback=host=>{
  engine.controls.enabled=false;renderer.domElement.style.touchAction='pan-y';renderer.shadowMap.enabled=false;
  scene.background=new T.Color(0x100a0b);scene.fog=null;
  const cache=new Map(),group=new T.Group();scene.add(group);
+ // The machine has its own read-only renderer; shared table game geometry is unchanged.
+ let cabinet=null;
+ if(host.closest('.canvas-frame')){
+  const coarse=matchMedia('(pointer: coarse)').matches,gl=renderer.getContext(),ext=gl.getExtension('WEBGL_debug_renderer_info');
+  const software=ext&&/swiftshader|llvmpipe|software/i.test(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL));
+  const requested=new URLSearchParams(location.search).get('quality');
+  const detail=requested==='high'||(requested!=='low'&&!coarse&&!software);
+  // A modest lower-cost fallback for software GPUs/touch. The print still
+  // responds to the existing scene lights, using diffuse instead of full PBR.
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,detail ? 1.5 : software ? .85 : 1));
+  renderer.toneMappingExposure=.84;
+  const lights=scene.children.filter(o=>o.isDirectionalLight);
+  if(lights[0]){lights[0].intensity=1.0;lights[0].position.set(-1.5,4,4)}
+  if(lights[1]){lights[1].intensity=.22;lights[1].color.setHex(0xffe7c5)}
+  // Low-detail Lambert ink needs diffuse fill because it has no IBL.
+  if(!detail)scene.add(new T.AmbientLight(0xfff4e0,1.65));
+  cabinet=createCabinetReels(group,{detail});
+ }
  const metal=new T.MeshStandardMaterial({color:0xf1ae48,roughness:.23,metalness:.92});
  const dark=new T.MeshStandardMaterial({color:0x380711,roughness:.29,metalness:.45});
  const ivory=new T.MeshStandardMaterial({color:0xf9e6bc,roughness:.28});
@@ -110,6 +129,7 @@ window.mountBlueback=host=>{
  let key='',objects=[],spin=null,began=0,raf=0,width=5,height=2,rotor=null,endAngle=0,priorRound=-1;
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
  function render(now){
+  if(cabinet&&renderer.getContext().isContextLost())return;
   const angle=hyper._stepDeterministicPhysics(now);
   if(spin){
    const t=reduce.matches?1:Math.min(1,Math.max(0,(now-began)/850));
@@ -122,12 +142,13 @@ window.mountBlueback=host=>{
  }
  function resize(){
   const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;
-  renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=30;
-  camera.position.set(0,0,Math.max(width/camera.aspect,height)/.5359+.36);
+  renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=cabinet?16:30;
+  camera.position.set(0,0,Math.max((cabinet?.width||width)/camera.aspect,cabinet?.height||height)/(cabinet?2*Math.tan(camera.fov*Math.PI/360):.5359)+.36);
   camera.lookAt(0,0,0);camera.updateProjectionMatrix();
  }
  const observer=new ResizeObserver(()=>{resize();if(!spin)render(performance.now())});observer.observe(host);
  renderer.domElement.addEventListener('webglcontextlost',()=>{document.body.classList.remove('rendered');cancelAnimationFrame(raf)});
+ if(cabinet)renderer.domElement.addEventListener('webglcontextrestored',()=>requestAnimationFrame(()=>{if(key&&!renderer.getContext().isContextLost()){render(performance.now());document.body.classList.add('rendered')}}));
  const ray=new T.Raycaster();
  renderer.domElement.addEventListener('click',e=>{
   const rect=renderer.domElement.getBoundingClientRect();
@@ -215,7 +236,8 @@ window.mountBlueback=host=>{
    mesh(new T.PlaneGeometry(w*.87,h*.95),mat,0,0,dice?.278:.062,o);
   })
  }
- return ({game,grid,room,selection,spinning})=>{
+ return ({game,grid,room,selection,spinning,winning,paylines})=>{
+  if(cabinet){cabinet.update({grid,spinning,winning,paylines});if(!key){key='cabinet';resize()}if(renderer.getContext().isContextLost())return false;render(performance.now());return;}
   const p=room?.seat,s=room?.state;
   if(game==='slots')grid=s?.last[p]?.grid||[['SEVEN'],['BAR'],['CHERRY']];
   const next=game+':'+(grid?grid.length:JSON.stringify([room?.id,room?.version,selection]));
