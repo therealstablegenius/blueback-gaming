@@ -36,6 +36,7 @@ import { nextOpening } from './truth-ave-openings.js';
 import { loadSettings, applySubtitles, installRemap, GamepadInput, renderSettings, diff } from './game-input.js';
 import { AXIOM_ARMORY_CATALOG, AxiomArmorySystem, SHIELD_KNOCKBACK, SHIELD_STUN } from './truth-ave-armory.js';
 import { AxiomNetClient } from './truth-ave-net.js';
+import { playfab } from './bb-playfab.js';
 import { TransitSystem } from './truth-ave-transit.js';
 import { ApexSwarmCognition, SwarmWallCollider } from './truth-ave-swarm.js';
 import { ClipRecorder, ClipPlayer, pickMime } from './truth-ave-clip.js';
@@ -201,7 +202,9 @@ const save = loadSave();
 if (!/^[a-f0-9]{24}$/.test(save.rid || '')) save.rid = [...crypto.getRandomValues(new Uint8Array(12))].map((b) => b.toString(16).padStart(2, '0')).join('');
 buildHighway();
 function setSoul(v, at = Date.now()) { if (save.soul !== v) { save.soul = v; save.boundAt = at; } }
-function persist() { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch { /* private mode: progress lasts this visit */ } renderAfk(); }
+function persist() { save._at = Date.now(); try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch { /* private mode: progress lasts this visit */ } playfab.push(SAVE_KEY, save); renderAfk(); }
+// PlayFab cloud save (Azure): the newer of the local and cloud copies wins. Off until a Title ID is set in bb-playfab.js.
+if (playfab.enabled) playfab.sync(SAVE_KEY, save).then((best) => { if (best !== save) { Object.assign(save, best); try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch { /* */ } renderAfk(); } });
 /** One wallet, one number: every AFK readout (HUD, combat bar, store, Gunsmith) shows the same balance, same format. */
 const fmtAfk = (n) => Math.floor(Number(n) || 0).toLocaleString('en-US');
 let shownAfk = null;
@@ -1818,6 +1821,7 @@ async function triggerEnding(type) {
     title.textContent = 'YOU BELONG TO HOWARD FOREVER'; script = SCENE_SCRIPTS.captured;
     setSoul('bound'); flash(1); net.event('claimed', 0, state.capturedBy || undefined);
   }
+  if (type === 'winWithSoul' || type === 'winWithoutSoul') { playfab.stat('best_time_' + CITY.id, Math.round(state.runTime * 1000)); playfab.event('run_won', { city: CITY.id, soul: type === 'winWithSoul', seconds: Math.round(state.runTime) }); }
   if (type === 'winWithSoul' || type === 'winWithoutSoul') { save.best = save.best ? Math.min(save.best, state.runTime) : state.runTime; if (CITY.id === 'ldn') save.london = { ...(save.london || {}), best: save.london?.best ? Math.min(save.london.best, state.runTime) : state.runTime }; }
   persist();
   if (nightmare && type === 'winWithSoul') { const n = nightmare.run.done.size; if (nightmare.run.whole) { title.textContent = 'HOME, WHOLE, WITH THE WOLF ON YOUR SIDE'; script += ' ' + CITY.story.winWhole; } tag.textContent += ` // NIGHTMARES ${n}/9`; }
