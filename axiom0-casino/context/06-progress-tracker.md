@@ -2,6 +2,17 @@
 
 Source of truth. Update at every milestone.
 
+## 2026-12-22 — street atlas v14 / KC live districts (release candidate)
+
+- Inventory: 5,484 source-name records, 5,482 counted identities after the two retained disputed-name holds. The 2,000 and 4,000 milestones are passed; the rolling target is now 6,000 with 518 remaining.
+- Current per-space counts: London 904, Kansas City 4,168, St. Louis 153, Columbia 144, Jefferson City 112 and I-70 Across Missouri 1. v14 adds 3,990 exact TIGERweb identities inside the fixed Kansas City game grid and Census Kansas City, Missouri boundary, plus six conservative London identities with local-authority evidence.
+- Geometry status: 684 counted identities retain bundled/offline source geometry. All 4,168 counted KC identities have live source mapping; after the 89-identity bundled overlap, 4,763 total identities have bundled or live geometry. The 4,079 KC live-only identities are provider-dependent and gameplay-unverified.
+- Evidence: `docs/street-atlas/v14-kc-live.csv` records TIGER layer/OID, WGS84 reference, MTFCC and all district associations for every reviewed live name. `v14-kc-additions.csv` is the exact new KC set. `v14-london-identifications.csv` records the six London authority sources. The extractor is `tools/street-atlas/build-kc-live-inventory.mjs`.
+- Read-only production sample: public build `63965916fe00` returned all 12 spatially distributed KC additions with their exact street segment and recorded source; reference-to-rendered-centerline offsets were 0.000–0.069 metres. This is server geometry evidence only, not device GPS or a field survey.
+- Boundaries and holds: no game boundary was expanded. Census incorporated-place GEOID 2938000 excludes Kansas City, Kansas and makes West Bottoms reviewable without crossing the state line. Thirteen route/generic controls and three aliases remain evidence-only. The Low Line, Bazalgette Embankment and St Bride Street are withheld from the count because current evidence is respectively a network brand, a public-space polygon and an area rather than a clipped centerline. Footways/private roads are identification only; no driving permission inferred.
+- Privacy and safety: no player or device location, production movement, payment, odds or player data. All movement and provider-failure checks remain isolated local fixtures with simulated public coordinates.
+- Combined release gates after rebasing onto `63965916fe00`: 147 root + 22 mock Peer Pay, 126 release, 5 SaaS, casino build, browser audio/UI signals, 51 nested casino tests and disposable five-settlement/tamper-refusal demo all pass. Browser signal is not physical speaker proof.
+
 ## 2026-12-22 — street atlas v13 / MoDOT I-70 centerline (verified release candidate)
 - Replaced I-70's hand-entered GPS anchors and synthetic sine road with one offline centerline derived from the two measured MoDOT IS 70 travelways. The road, GPS readout, vehicle frame, collisions and optional high-detail road kit now use the same route while the existing 250.06-mile progression, exits, transitions, missions and play-credit state remain unchanged.
 - Inventory: 1,488 source-name records, 1,486 counted identities after the two retained disputed-name holds, 684 locally source-mapped identities, 514 short of 2,000. Interstate 70 is one new identity and is not multiplied by carriageway, segment, city, sign or exit.

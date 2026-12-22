@@ -1793,7 +1793,12 @@ test('street atlas inventory separates identities from source evidence and retai
  assert.equal(v12.length,2);
  const v13=rows.filter(row=>row.endsWith(',v13'));
  assert.equal(v13.length,1); assert.match(v13[0],/Missouri,Interstate 70,I-70 Across Missouri,MoDOT TRAVELWAY_ID 19,https:\/\/mapping\.modot\.org\/arcgis\/rest\/services\/BaseMap\/RoadsDynamic\/MapServer\/1,2026-12-22,/);
- assert.ok(counted.length>=1486);
+ const v14=rows.filter(row=>row.endsWith(',v14'));
+ assert.equal(v14.length,3996,'3,990 KC live-grid identities plus six conservative London identities');
+ assert.equal(v14.filter(row=>row.startsWith('kc-')).length,3990);
+ assert.equal(v14.filter(row=>row.startsWith('ldn-')).length,6);
+ assert.ok(v14.filter(row=>row.startsWith('kc-')).every(row=>row.includes('https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Transportation/MapServer/')));
+ assert.ok(counted.length>=5482);
  const v4=rows.filter(row=>row.endsWith(',v4'));
  assert.equal(v4.length,127);
  const references=new Set(readFileSync(root+'overlaps.csv','utf8').trim().split('\n').slice(1).map(row=>row.split(',')[0]));
@@ -1813,6 +1818,14 @@ test('street atlas inventory separates identities from source evidence and retai
   assert.match(row,/https:\/\/api\.os\.uk\/downloads\/v1\/products\/OpenRoads\/downloads,2026-10-26,/);
   assert.ok(references.has(row.split(',')[0]),'v12 identity has an OS overlap witness');
  }
+ const live=readFileSync(root+'v14-kc-live.csv','utf8').trim().split('\n').slice(1);
+ const additions=readFileSync(root+'v14-kc-additions.csv','utf8').trim().split('\n').slice(1);
+ const london=readFileSync(root+'v14-london-identifications.csv','utf8').trim().split('\n').slice(1);
+ assert.equal(live.length,4259); assert.equal(additions.length,3990); assert.equal(london.length,6);
+ assert.ok(live.every(row=>row.includes('Positive-length source overlap inside Census Kansas City city boundary and fixed playable grid')));
+ assert.ok(live.some(row=>row.includes('Kansas City 3D / West Bottoms')),'municipal clipping keeps the Missouri side of West Bottoms');
+ const liveKeys=new Set(live.map(row=>row.split(',')[0]));
+ for(const row of additions) assert.ok(liveKeys.has(row.split(',')[0]),'KC v14 identity has current TIGERweb overlap evidence');
  assert.ok(rows.some(row=>row.startsWith('ldn-dibdin_row,London,Dibdin Row,')&&row.includes('Dibden Row | Dibdin Row')));
  assert.ok(rows.some(row=>row.startsWith("ldn-kings_bench_st,London,King's Bench Street,")&&row.includes("Kings Bench Street | King's Bench Street")));
 });
