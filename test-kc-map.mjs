@@ -267,5 +267,7 @@ test('NPC Vision link: only well-formed reactions, plain text, the same resident
   assert.deepEqual([ok.npc, ok.state, ok.line, ok.look_at], ['Marcus', 'greeting', 'Oh, hello.', [0.5, 0.4]]);
   for (const bad of ['nope', '{}', JSON.stringify({ type: 'npc_reaction', npc: 'Dee', state: 'dance' }), JSON.stringify({ type: 'command', npc: 'Dee', state: 'idle' }), JSON.stringify({ type: 'npc_reaction', npc: '', state: 'idle' })]) assert.equal(V.parseReaction(bad), null);
   const long = V.parseReaction({ type: 'npc_reaction', npc: 'Dee', state: 'wary', line: '<b>x</b>\u0000'.repeat(100), look_at: [5, -1] }); assert.ok(long.line.length <= 200 && !/\u0000/.test(long.line)); assert.equal(long.look_at, null);
+  assert.deepEqual(V.parseLook({ type: 'npc_look', npc: 'Dee', turn: [0.4, -0.2] }), { npc: 'Dee', turn: [0.4, -0.2] }); assert.equal(V.parseLook({ type: 'npc_look', npc: 'Dee', turn: [9, 0] }).turn, null, 'turn out of range is ignored');
+  const sync = V.parseReaction({ type: 'npc_reaction', npc: 'Dee', state: 'engaged', event: 'sync', line: 'old line' }); assert.ok(sync.sync); assert.equal(sync.line, '', 'a late join does not replay old lines');
   const c = new V.Casting(); assert.equal(c.of('Marcus', [7, 8]), 7); assert.equal(c.of('Dee', [7, 8]), 8); assert.equal(c.of('Marcus', [9]), 7, 'same resident every time'); assert.equal(c.of('Third', [7, 8]), null, 'no resident left: nobody plays them');
 });

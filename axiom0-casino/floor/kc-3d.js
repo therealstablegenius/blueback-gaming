@@ -148,11 +148,12 @@ const cam2 = cameraPanel({ target: () => (souls.sel !== null ? { id: souls.sel, 
   forget: () => souls.world.forgetCamera() });
 $('cam-btn').addEventListener('click', () => cam2.open());
 const FEEL = { greeting: 'waves', engaged: 'listens', curious: 'leans in', wary: 'steps back', startled: 'jumps', farewell: 'waves goodbye', bored: 'sighs', idle: 'settles' };
-const vision = npcVision({ say, nearest: () => souls.near.map((e) => e.s.id), act: (id, r) => {
+const vision = npcVision({ say, nearest: () => souls.near.map((e) => e.s.id), look: (id, turn) => { (souls.gaze ||= new Map()).set(id, turn ? -turn[0] * 0.6 : 0); }, act: (id, r) => {
+  if (r.sync) return; // a page joining late just learns where everyone stands
   const name = soul(id).name; if (!souls.open) souls.sel = id; // the gold halo shows who is reacting
   if (r.line) { say(`${name} ${FEEL[r.state]}: \u201c${r.line}\u201d (NPC Vision)`); if (souls.sel === id && souls.open) { souls.chat.push({ from: 'them', text: r.line + ' (NPC Vision)', scripted: true }); souls.render(); } }
 } });
-$('npcv-btn').addEventListener('click', () => { const on = vision.toggle(); $('npcv-btn').setAttribute('aria-pressed', on); });
+$('npcv-btn').addEventListener('click', () => { const on = vision.toggle(); $('npcv-btn').setAttribute('aria-pressed', on); if (!on) souls.gaze?.clear(); });
 $('fish-btn').addEventListener('click', () => openDock({ title: 'Kansas City', say, onExit: (s) => say(`Back from the dock. ${s.caught} caught so far, best ${s.best.toFixed(2)} kg.`) }));
 $('in-btn').addEventListener('click', () => (cam.mode === 'orbit' ? say('Walk or drive up to a building first, or tap a building and press Go inside.') : enterNear()));
 $('photo').addEventListener('click', () => { photos = !photos; $('photo').setAttribute('aria-pressed', photos); scene.traverse((o) => { if (o.userData.ground) shade(o); }); });
