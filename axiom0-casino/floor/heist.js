@@ -9,6 +9,7 @@
  *  Howard keeps his mole on the right side of his face. AFK are Blueback test tokens: no real money.
  */
 import * as THREE from './three.module.js';
+import { heistDoorGeometry, heistIngotGeometry } from './heist-surfaces.js';
 import { JOBS, NEED_JOBS, SAVE_KEY, newHeist, readiness, finaleSetup, share, crewCode, CREW_RE, DoorHack, GLYPHS, VAULT, walkable, GOLD_STACKS, GOLD_EACH, HOWARD_LINES } from './heist-core.js';
 import { StreetCombat, BOT_ARCHETYPES } from './truth-ave-combat.js';
 import { buildHoward, buildRunner, animateHuman } from './truth-ave-humans.js';
@@ -28,6 +29,7 @@ const patchSave = (fn) => { const v = loadSave(); fn(v); try { localStorage.setI
 const clamp = THREE.MathUtils.clamp, rnd = (a, b) => a + Math.random() * (b - a);
 const toast = (msg, ms = 3800) => { const el = $('hx-toast'); el.textContent = msg; el.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => { el.hidden = true; }, ms); };
 const coarse = matchMedia('(pointer: coarse)').matches || params.has('touch');
+const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
 
 /* ================= THE PLAN (the heist board) ================= */
 const crew = { ws: null, id: null, code: '', members: new Map(), jobs: new Map(), loot: new Map(), boss: null };
@@ -83,24 +85,28 @@ function crewMsg(m) {
 
 /* ================= THE JOB (the vault, in 3D) ================= */
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75)); renderer.shadowMap.enabled = true; renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1;
+renderer.setPixelRatio(Math.min(devicePixelRatio, coarse ? 1.25 : 1.75)); renderer.shadowMap.enabled = true; renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1;
 $('stage').append(renderer.domElement);
 const scene = new THREE.Scene(); scene.background = new THREE.Color(0x07080c); scene.fog = new THREE.Fog(0x07080c, 25, 90);
 const camera = new THREE.PerspectiveCamera(72, innerWidth / innerHeight, 0.05, 300); scene.add(camera); camera.add(new THREE.PointLight(0xffffff, 0.6, 6)); // a little light on your gun
 const resize = () => { renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); };
 addEventListener('resize', resize); resize();
 scene.add(new THREE.HemisphereLight(0x9fb4d6, 0x1a1410, 0.55));
-function canvasTex(w, h, draw, rep = [1, 1]) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep[0], rep[1]); t.anisotropy = 8; return t; }
+function canvasTex(w, h, draw, rep = [1, 1]) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep[0], rep[1]); t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy()); return t; }
 const M = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.7, ...o });
 const box = (w, h, d, m, x = 0, y = 0, z = 0) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, y, z); b.castShadow = b.receiveShadow = true; scene.add(b); return b; };
 // materials: checker terrazzo, marble walls, brass, the vault's steel and gold
-const floorTex = canvasTex(512, 512, (x, w, h) => { for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) { x.fillStyle = (i + j) % 2 ? '#1c1d22' : '#d9d4c7'; x.fillRect(i * 64, j * 64, 64, 64); } for (let k = 0; k < 4000; k++) { x.fillStyle = `rgba(0,0,0,${Math.random() * 0.12})`; x.fillRect(Math.random() * w, Math.random() * h, 2, 2); } }, [12, 22]);
-const marble = canvasTex(512, 512, (x, w, h) => { x.fillStyle = '#2b2620'; x.fillRect(0, 0, w, h); for (let k = 0; k < 60; k++) { x.strokeStyle = `rgba(212,165,74,${0.08 + Math.random() * 0.15})`; x.lineWidth = 1 + Math.random() * 2; x.beginPath(); x.moveTo(Math.random() * w, 0); for (let y = 0; y < h; y += 32) x.lineTo(Math.random() * w, y); x.stroke(); } }, [4, 1]);
-const wallM = new THREE.MeshStandardMaterial({ map: marble, roughness: 0.35, metalness: 0.1 }), brass = M(0xd4a54a, { metalness: 0.9, roughness: 0.25 }), steel = M(0x8a929c, { metalness: 0.9, roughness: 0.25 }), goldM = M(0xffc94a, { metalness: 1, roughness: 0.2, emissive: 0x3a2a00 });
+// Use direct lighting on all surfaces by default; the full HDR probe/normal-map experiment failed the software frame-time gate.
+const floorTex = canvasTex(512, 512, (x, w, h) => { for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) { x.fillStyle = (i + j) % 2 ? '#3c3b40' : '#bcb5a7'; x.fillRect(i * 64, j * 64, 64, 64); } for (let k = 0; k < 4000; k++) { x.fillStyle = `rgba(0,0,0,${Math.random() * 0.12})`; x.fillRect(Math.random() * w, Math.random() * h, 2, 2); } }, [8, 20]);
+const marble = canvasTex(512, 512, (x, w, h) => { x.fillStyle = '#60564b'; x.fillRect(0, 0, w, h); for (let k = 0; k < 60; k++) { x.strokeStyle = `rgba(177,168,150,${0.04 + Math.random() * 0.13})`; x.lineWidth = .5 + Math.random() * 1.3; x.beginPath(); let vx = Math.random() * w; x.moveTo(vx, 0); for (let y = 0; y < h; y += 32) { vx += (Math.random() - .43) * 48; x.lineTo(vx, y); } x.stroke(); } }, [4, 1]);
+const wallM = new THREE.MeshStandardMaterial({ map: marble, roughness: .46, metalness: 0 });
+const brass = M(0xd4a54a, { metalness: .45, roughness: .35 });
+const steel = M(0x9098a3, { metalness: .32, roughness: .55, emissive: 0x212832 });
+const goldM = M(0xffc94a, { metalness: .55, roughness: .36, emissive: 0x241400 });
 {
   const V = VAULT;
-  const fl = new THREE.Mesh(new THREE.PlaneGeometry(40, 100), new THREE.MeshStandardMaterial({ map: floorTex, roughness: 0.25, metalness: 0.2 })); fl.rotation.x = -Math.PI / 2; fl.position.set(0, 0, 40); fl.receiveShadow = true; scene.add(fl);
-  const ceil = new THREE.Mesh(new THREE.PlaneGeometry(40, 100), M(0x15161b)); ceil.rotation.x = Math.PI / 2; ceil.position.set(0, 5.2, 40); scene.add(ceil);
+  const fl = new THREE.Mesh(new THREE.PlaneGeometry(40, 100), new THREE.MeshStandardMaterial({ map: floorTex, roughness: .85, metalness: 0 })); fl.rotation.x = -Math.PI / 2; fl.position.set(0, 0, 40); fl.receiveShadow = true; scene.add(fl);
+  const ceil = new THREE.Mesh(new THREE.PlaneGeometry(40, 100), M(0x5c5b60, { roughness: .94 })); ceil.rotation.x = Math.PI / 2; ceil.position.set(0, 5.2, 40); scene.add(ceil);
   // hall walls
   box(0.6, 5.2, V.hall.z1 - V.hall.z0, wallM, V.hall.x0, 2.6, (V.hall.z0 + V.hall.z1) / 2); box(0.6, 5.2, V.hall.z1 - V.hall.z0, wallM, V.hall.x1, 2.6, (V.hall.z0 + V.hall.z1) / 2);
   box((V.hall.x1 - V.hall.x0 - 7) / 2, 5.2, 0.6, wallM, V.hall.x0 + (V.hall.x1 - V.hall.x0 - 7) / 4, 2.6, V.hall.z0); box((V.hall.x1 - V.hall.x0 - 7) / 2, 5.2, 0.6, wallM, V.hall.x1 - (V.hall.x1 - V.hall.x0 - 7) / 4, 2.6, V.hall.z0);
@@ -118,20 +124,20 @@ const wallM = new THREE.MeshStandardMaterial({ map: marble, roughness: 0.35, met
   box(V.vault.x1 - V.vault.x0, 5.2, 0.6, steel, 0, 2.6, V.vault.z1);
   box((V.vault.x1 - V.vault.x0 - 5.2) / 2, 5.2, 0.6, steel, V.vault.x0 + (V.vault.x1 - V.vault.x0 - 5.2) / 4, 2.6, V.vault.z0); box((V.vault.x1 - V.vault.x0 - 5.2) / 2, 5.2, 0.6, steel, V.vault.x1 - (V.vault.x1 - V.vault.x0 - 5.2) / 4, 2.6, V.vault.z0);
   // safe-deposit walls
-  const boxTex = canvasTex(256, 256, (x, w, h) => { x.fillStyle = '#6b7280'; x.fillRect(0, 0, w, h); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { x.fillStyle = '#9ca3af'; x.fillRect(i * 64 + 3, j * 64 + 3, 58, 58); x.fillStyle = '#d4a54a'; x.fillRect(i * 64 + 26, j * 64 + 28, 12, 6); } }, [6, 2]);
-  for (const sd of [-1, 1]) { const w = new THREE.Mesh(new THREE.PlaneGeometry(24, 4.4), new THREE.MeshStandardMaterial({ map: boxTex, metalness: 0.7, roughness: 0.35 })); w.position.set(sd * (V.vault.x1 - 0.35), 2.3, (V.vault.z0 + V.vault.z1) / 2); w.rotation.y = -sd * Math.PI / 2; scene.add(w); }
+  const boxTex = canvasTex(256, 256, (x, w, h) => { x.fillStyle = '#33383e'; x.fillRect(0, 0, w, h); for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { const xx=i*64, yy=j*64; x.fillStyle='#67717b'; x.fillRect(xx+3,yy+3,58,58); x.fillStyle='#9ca3af'; x.fillRect(xx+5,yy+5,54,54); x.fillStyle='#717982'; x.fillRect(xx+5,yy+58,54,1); x.fillStyle='#444b52'; x.fillRect(xx+23,yy+29,18,8); x.fillStyle='#bba375'; x.fillRect(xx+24,yy+27,16,6); } }, [6, 2]);
+  for (const sd of [-1, 1]) { const w = new THREE.Mesh(new THREE.PlaneGeometry(24, 4.4), new THREE.MeshStandardMaterial({ map: boxTex, metalness: .25, roughness: .62 })); w.position.set(sd * (V.vault.x1 - 0.35), 2.3, (V.vault.z0 + V.vault.z1) / 2); w.rotation.y = -sd * Math.PI / 2; scene.add(w); }
   // lights: fluorescent strips in the hall, gold light in the vault
-  for (let z = 10; z < 46; z += 9) { const l = new THREE.PointLight(0xe8f0ff, 7, 18, 1.6); l.position.set(0, 4.8, z); scene.add(l); box(0.3, 0.06, 3, new THREE.MeshBasicMaterial({ color: 0xffffff }), 0, 5.15, z); }
-  for (const z of [58, 70]) { const l = new THREE.PointLight(0xffc35a, 10, 22, 1.5); l.position.set(0, 4.5, z); l.castShadow = z === 58; scene.add(l); }
+  for (let z = 10; z < 46; z += 9) { const l = new THREE.PointLight(0xe8f0ff, 7, 18, 1.6); l.position.set(0, 4.8, z); scene.add(l); box(.36, .07, 3, new THREE.MeshBasicMaterial({ color: 0xffffff }), 0, 5.15, z); }
+  for (const z of [58, 70]) { const l = new THREE.PointLight(0xffc35a, 10, 22, 1.5); l.position.set(0, 4.5, z); l.castShadow = z === 58; scene.add(l); const luminaire = box(.48, .08, 3.6, new THREE.MeshBasicMaterial({ color: 0xffe4bb }), 0, 5.14, z); luminaire.castShadow = luminaire.receiveShadow = false; }
   // the ledger: Howard's book on a pedestal at the back of the vault
   box(1.2, 1.1, 0.9, brass, 0, 0.55, 77); const book = box(0.9, 0.14, 0.65, M(0x3b0a0a, { emissive: 0x2a0000 }), 0, 1.18, 77); book.rotation.y = 0.2;
 }
 // the vault door: a round steel door on a hinge
-const door = new THREE.Group(); { const disc = new THREE.Mesh(new THREE.CylinderGeometry(VAULT.door.r, VAULT.door.r, 0.9, 48), steel); disc.rotation.x = Math.PI / 2; disc.castShadow = true; door.add(disc); for (let k = 0; k < 8; k++) { const bolt = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 1.1, 10), brass); const a = k / 8 * Math.PI * 2; bolt.position.set(Math.cos(a) * 2.6, Math.sin(a) * 2.6, 0); bolt.rotation.x = Math.PI / 2; door.add(bolt); } const wheel = new THREE.Mesh(new THREE.TorusGeometry(0.9, 0.08, 8, 32), brass); wheel.position.z = -0.5; door.add(wheel); for (let k = 0; k < 4; k++) { const sp = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.08, 0.08), brass); sp.rotation.z = k * Math.PI / 4; sp.position.z = -0.5; door.add(sp); } }
+const door = new THREE.Group(); { const disc = new THREE.Mesh(heistDoorGeometry(VAULT.door.r), steel); disc.rotation.x = Math.PI / 2; disc.castShadow = true; door.add(disc); const faceRim = new THREE.Mesh(new THREE.RingGeometry(VAULT.door.r - .215, VAULT.door.r - .145, 48), brass); faceRim.position.z = -.455; faceRim.rotation.y = Math.PI; door.add(faceRim); for (let k = 0; k < 8; k++) { const bolt = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 1.1, 10), brass); const a = k / 8 * Math.PI * 2; bolt.position.set(Math.cos(a) * 2.6, Math.sin(a) * 2.6, 0); bolt.rotation.x = Math.PI / 2; door.add(bolt); } const wheel = new THREE.Mesh(new THREE.TorusGeometry(0.9, 0.08, 8, 32), brass); wheel.position.z = -0.5; door.add(wheel); for (let k = 0; k < 4; k++) { const sp = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.08, 0.08), brass); sp.rotation.z = k * Math.PI / 4; sp.position.z = -0.5; door.add(sp); } }
 const doorPivot = new THREE.Group(); doorPivot.position.set(-VAULT.door.r, 2.6, VAULT.door.z); door.position.set(VAULT.door.r, 0, 0); doorPivot.add(door); scene.add(doorPivot);
 // gold: stacks of bars on pallets
-const stacks = [];
-for (let k = 0; k < GOLD_STACKS; k++) { const g = new THREE.Group(), x = (k % 4 - 1.5) * 5, z = 60 + Math.floor(k / 4) * 6; g.add(new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.15, 1), M(0x4b3621))); for (let i = 0; i < 12; i++) { const bar = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.12, 0.18), goldM); bar.position.set((i % 3 - 1) * 0.38, 0.14 + Math.floor(i / 6) * 0.13, (Math.floor(i / 3) % 2 - 0.5) * 0.4); bar.castShadow = true; g.add(bar); } g.position.set(x, 0, z); scene.add(g); stacks.push({ g, x, z, taken: false }); }
+const stacks = [], ingotGeometry = heistIngotGeometry(), palletGeometry = new THREE.BoxGeometry(1.4, .15, 1), palletMaterial = M(0x4b3621);
+for (let k = 0; k < GOLD_STACKS; k++) { const g = new THREE.Group(), x = (k % 4 - 1.5) * 5, z = 60 + Math.floor(k / 4) * 6; g.add(new THREE.Mesh(palletGeometry, palletMaterial)); const bars = new THREE.InstancedMesh(ingotGeometry, goldM, 12); const transform = new THREE.Matrix4(); for (let i = 0; i < 12; i++) { transform.makeTranslation((i % 3 - 1) * 0.38, 0.14 + Math.floor(i / 6) * 0.13, (Math.floor(i / 3) % 2 - 0.5) * 0.4); bars.setMatrixAt(i, transform); } bars.instanceMatrix.needsUpdate = true; bars.computeBoundingSphere(); bars.castShadow = true; g.add(bars); g.position.set(x, 0, z); scene.add(g); stacks.push({ g, x, z, taken: false }); }
 const remotes = new Map();
 
 /* ---------------- you: first person with the Truth Ave gun ---------------- */
@@ -183,7 +189,8 @@ addEventListener('mousemove', (e) => { if (st.phase !== 'job' || !document.point
 const touch = { move: null, look: null, mx: 0, mz: 0 };
 renderer.domElement.addEventListener('touchstart', (e) => { for (const t of e.changedTouches) { if (t.clientX < innerWidth / 2 && !touch.move) touch.move = { id: t.identifier, x: t.clientX, y: t.clientY }; else if (!touch.look) touch.look = { id: t.identifier, x: t.clientX, y: t.clientY }; } }, { passive: true });
 renderer.domElement.addEventListener('touchmove', (e) => { for (const t of e.changedTouches) { if (touch.move && t.identifier === touch.move.id) { touch.mx = clamp((t.clientX - touch.move.x) / 60, -1, 1); touch.mz = clamp((touch.move.y - t.clientY) / 60, -1, 1); } if (touch.look && t.identifier === touch.look.id) { me.yaw -= (t.clientX - touch.look.x) * 0.006; me.pitch = clamp(me.pitch - (t.clientY - touch.look.y) * 0.006, -1.2, 1.2); touch.look.x = t.clientX; touch.look.y = t.clientY; } } }, { passive: true });
-renderer.domElement.addEventListener('touchend', (e) => { for (const t of e.changedTouches) { if (touch.move && t.identifier === touch.move.id) { touch.move = null; touch.mx = touch.mz = 0; } if (touch.look && t.identifier === touch.look.id) touch.look = null; } }, { passive: true });
+const releaseTouch = (e) => { for (const t of e.changedTouches) { if (touch.move && t.identifier === touch.move.id) { touch.move = null; touch.mx = touch.mz = 0; } if (touch.look && t.identifier === touch.look.id) touch.look = null; } };
+for (const event of ['touchend', 'touchcancel']) renderer.domElement.addEventListener(event, releaseTouch, { passive: true });
 $('hx-t-fire').addEventListener('pointerdown', (e) => { e.preventDefault(); st.trigger = true; }); for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) $('hx-t-fire').addEventListener(ev, () => { st.trigger = false; });
 $('hx-t-use').addEventListener('click', () => use()); $('hx-t-reload').addEventListener('click', () => reload());
 for (let k = 0; k < GLYPHS.length; k++) { const b = document.createElement('button'); b.type = 'button'; b.textContent = `${k + 1} ${GLYPHS[k]}`; b.addEventListener('click', () => hackPress(k)); $('hx-hack-keys').append(b); }
@@ -246,7 +253,7 @@ function jobFrame(dt) {
   let f = (keys.has('KeyW') || keys.has('ArrowUp') ? 1 : 0) - (keys.has('KeyS') || keys.has('ArrowDown') ? 1 : 0) + touch.mz, r = (keys.has('KeyD') || keys.has('ArrowRight') ? 1 : 0) - (keys.has('KeyA') || keys.has('ArrowLeft') ? 1 : 0) + touch.mx;
   const run = keys.has('ShiftLeft') || keys.has('ShiftRight'), sp = (run ? 6.5 : 3.8) * (stats.moveMult || 1), len = Math.hypot(f, r) || 1;
   if (Math.abs(f) + Math.abs(r) > 0.05 && me.hp > 0) { const fx = -Math.sin(me.yaw), fz = -Math.cos(me.yaw), rx = Math.cos(me.yaw), rz = -Math.sin(me.yaw); const vx = (fx * f + rx * r) / len * sp * dt, vz = (fz * f + rz * r) / len * sp * dt; if (walkable(me.x + vx, me.z, st.door)) me.x += vx; if (walkable(me.x, me.z + vz, st.door)) me.z += vz; }
-  camera.position.set(me.x, 1.65 + Math.sin(st.t * 9) * 0.02 * Math.min(1, Math.abs(f) + Math.abs(r)), me.z); camera.rotation.set(me.pitch, me.yaw, 0, 'YXZ');
+  camera.position.set(me.x, 1.65 + (motionPreference.matches ? 0 : Math.sin(st.t * 9) * 0.02 * Math.min(1, Math.abs(f) + Math.abs(r))), me.z); camera.rotation.set(me.pitch, me.yaw, 0, 'YXZ');
   // the door swings open
   if (st.door && doorPivot.rotation.y > -1.7) doorPivot.rotation.y -= dt * 0.6;
   // gun
@@ -285,7 +292,7 @@ let last = performance.now();
 function loop(now) {
   requestAnimationFrame(loop); const raw = (now - last) / 1000, dt = Math.min(0.05, raw); last = now; record.frame(raw, dt);
   if (st.phase === 'job') jobFrame(dt);
-  else { st.t += dt; const a = st.t * 0.1; camera.position.set(Math.sin(a) * 6, 2.4, 30 + Math.cos(a) * 10); camera.lookAt(0, 2.2, 55); }
+  else { st.t += dt; const a = motionPreference.matches ? 0 : st.t * 0.1; camera.position.set(Math.sin(a) * 6, 2.4, 30 + Math.cos(a) * 10); camera.lookAt(0, 2.2, 55); }
   renderer.render(scene, camera);
 }
 requestAnimationFrame(loop);
