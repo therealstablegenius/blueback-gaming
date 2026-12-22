@@ -10,6 +10,7 @@ import { StreetPeople } from './kc-people.js';
 import { Dash } from './kc-dash.js';
 import { Traffic } from './kc-traffic.js';
 import { SoulsView } from './kc-souls-view.js';
+import { Drive, GARAGE } from './kc-drive.js';
 import { buildCraft, DuctedCraft } from './aero-vehicles.js';
 import { GRID, tileSW, area, nearestOnStreets } from './kc-grid.js';
 import { LiveCity, StreetFurniture, kcMaterials, DISTRICTS, findPlace, tileAt, onGrid, KC_CREDIT } from './kc-live.js';
@@ -75,6 +76,8 @@ const people = new StreetPeople(scene, city, { max: LOW ? 70 : 260, reach: LOW ?
 const dash = new Dash(scene, city, { ground: (x, z) => ground(x, z), say: (t) => say(t) });
 const traffic = new Traffic(scene, city, { max: LOW ? 16 : 40, reach: LOW ? 180 : 260, height: (x, z) => ground(x, z), night, fleet: () => dash.society?.citizens.filter((c) => c.at === 'fleet').length || 0 });
 const souls = new SoulsView(scene, city, { ground: (x, z) => ground(x, z), say: (t) => say(t), goTo: (lat, lon, label) => go(lat, lon, label), low: LOW });
+const blocked = (x, z, R) => { for (const t of city.near(x, z, 30)) for (const c of t.colliders || []) { const qx = Math.max(c.minX, Math.min(x, c.maxX)), qz = Math.max(c.minZ, Math.min(z, c.maxZ)); if (Math.hypot(x - qx, z - qz) < R) return true; } return false; };
+const drive = new Drive(scene, { ground: (x, z) => ground(x, z), blocked, cars: () => traffic.cars });
 const cam = { mode: 'orbit', x: 0, z: 0, y: 45, dist: 420, yaw: 0.5, pitch: 0.75, px: 0, py: 120, pz: 0, vy: 0 };
 // The Apex 300: Fly mode pilots it from behind. It lands on streets, yards and roofs, and buildings stop it.
 const ship = buildCraft(), craft = new DuctedCraft(), look = { yaw: 0, pitch: 0 }; ship.visible = false; scene.add(ship); if (!LOW) ship.traverse((o) => { if (o.isMesh) o.castShadow = !o.material.transparent; });
@@ -100,15 +103,17 @@ const V3 = new THREE.Vector3(), keys = new Set(), say = (t) => { $('say').textCo
 function setMode(m) {
   if (m === cam.mode) return; const from = cam.mode; cam.mode = m;
   for (const b of document.querySelectorAll('[data-mode]')) b.setAttribute('aria-pressed', b.dataset.mode === m);
-  if (m === 'orbit') { cam.x = cam.px; cam.z = cam.pz; cam.dist = 260; cam.pitch = 0.75; }
+  if (m === 'orbit') { drive.leave(); cam.x = cam.px; cam.z = cam.pz; cam.dist = 260; cam.pitch = 0.75; }
   else {
     if (from === 'orbit') { cam.px = cam.x; cam.pz = cam.z; }
+    if (m === 'drive') { const n = nearestOnStreets(city.near(cam.px, cam.pz, 300).flatMap((t) => t.streets.filter((q) => q.cls <= 4)), cam.px, cam.pz); const x = n ? n.x - n.dz * n.street.width / 4 : cam.px, z = n ? n.z + n.dx * n.street.width / 4 : cam.pz; drive.enter(x, z, n ? Math.atan2(n.dx, n.dz) : cam.yaw + Math.PI); say(`Driving the ${GARAGE[drive.pick].name}. W/S gas and brake, A/D steer, Space hand brake.`); }
+    else drive.leave();
     if (m === 'walk') { const n = nearestOnStreets(city.near(cam.px, cam.pz, 250).flatMap((t) => t.streets.filter((s) => s.cls === 3)), cam.px, cam.pz); if (n) { cam.px = n.x; cam.pz = n.z; if (from === 'orbit') cam.yaw = Math.atan2(-n.dx, -n.dz); } cam.pitch = 0; cam.vy = 0; cam.py = (ground(cam.px, cam.pz) ?? cam.y) + 1.75; }
-    else { cam.pitch = -0.3; board(cam.px, cam.pz, cam.yaw + Math.PI, from === 'walk' ? 30 : 110); }
+    else if (m === 'fly') { cam.pitch = -0.3; board(cam.px, cam.pz, cam.yaw + Math.PI, from === 'walk' ? 30 : 110); }
   }
   ship.visible = m === 'fly'; $('flight').hidden = m !== 'fly'; for (const b of document.querySelectorAll('#pad .air')) b.hidden = m !== 'fly';
   $('pad').hidden = !(LOW && m !== 'orbit');
-  $('keys').textContent = m === 'orbit' ? 'Drag to move · scroll to zoom · right-drag to turn · click a building' : m === 'fly' ? 'W/S thrust · A/D turn · Q/E slide · Space up · C down and land · Shift jets (300 mph) · drag to look around' : 'WASD to walk · drag to look · Shift to run · Space to jump';
+  $('keys').textContent = m === 'drive' ? 'W/S gas and brake · A/D steer · Space hand brake · tap the car name for another car' : m === 'orbit' ? 'Drag to move · scroll to zoom · right-drag to turn · click a building' : m === 'fly' ? 'W/S thrust · A/D turn · Q/E slide · Space up · C down and land · Shift jets (300 mph) · drag to look around' : 'WASD to walk · drag to look · Shift to run · Space to jump';
 }
 async function go(lat, lon, label) {
   const t = tileAt(lat, lon); if (!onGrid(t.c, t.r)) return say('That is outside the Kansas City map.');
@@ -127,6 +132,7 @@ $('find').addEventListener('submit', async (e) => {
 for (const b of document.querySelectorAll('[data-mode]')) b.addEventListener('click', () => setMode(b.dataset.mode));
 $('time').addEventListener('click', () => setTime(time + 1));
 $('dash-btn').addEventListener('click', () => dash.toggle());
+$('garage').addEventListener('click', () => { drive.choose(drive.pick + 1); $('garage').textContent = GARAGE[drive.pick].name; if (cam.mode !== 'drive') setMode('drive'); });
 $('souls-btn').addEventListener('click', () => { souls.toggle(); if (souls.open) dash.toggle(false); });
 $('dash-btn').addEventListener('click', () => { if (dash.open) souls.toggle(false); });
 $('photo').addEventListener('click', () => { photos = !photos; $('photo').setAttribute('aria-pressed', photos); scene.traverse((o) => { if (o.userData.ground) shade(o); }); });
@@ -182,7 +188,13 @@ function frame(now) {
     const under = ground(camera.position.x, camera.position.z); if (under !== null) camera.position.y = Math.max(camera.position.y, under + 3);
     camera.lookAt(cam.x, cam.y + 4, cam.z);
   } else {
-    if (cam.mode === 'fly') {
+    if (cam.mode === 'drive') {
+      const d = drive.update(dt, { ahead: f, turn: -s, brake: keys.has('Space') }); cam.px = d.x; cam.pz = d.z;
+      const t = tileAt(...Object.values(geo.toLatLon(d.x, d.z)).slice(0, 2)); if (!onGrid(t.c, t.r)) { d.v = 0; say('That is the edge of the Kansas City map.'); }
+      const yaw = d.yaw + Math.PI + look.yaw, g = ground(d.x, d.z) ?? cam.py, want = V3.set(d.x + Math.sin(yaw) * 9, g + 3.6, d.z + Math.cos(yaw) * 9), low = ground(want.x, want.z); if (low !== null) want.y = Math.max(want.y, low + 1.5);
+      camera.position.lerp(want, Math.min(1, dt * 6)); camera.lookAt(d.x, g + 1.4, d.z); cam.x = d.x; cam.z = d.z; cam.yaw = yaw; cam.py = g + 1.75;
+    }
+    else if (cam.mode === 'fly') {
       const g = ground(craft.x, craft.z), up = (keys.has('Space') ? 1 : 0) - (keys.has('KeyC') ? 1 : 0); if (g !== null) floorY = g;
       craft.step(dt, { ahead: f, turn: -s, side: (keys.has('KeyE') ? 1 : 0) - (keys.has('KeyQ') ? 1 : 0), up: up > 0 && craft.y > floorY + 900 ? 0 : up, jets: fast }, landing, wall);
       const t = tileAt(...Object.values(geo.toLatLon(craft.x, craft.z)).slice(0, 2)); if (!onGrid(t.c, t.r)) { craft.x = cam.px; craft.z = cam.pz; craft.vx *= -0.3; craft.vz *= -0.3; say('That is the edge of the Kansas City map.'); }
@@ -199,7 +211,7 @@ function frame(now) {
     if (cam.mode === 'walk') { camera.position.set(cam.px, cam.py, cam.pz); camera.rotation.set(cam.pitch, cam.yaw, 0); cam.x = cam.px; cam.z = cam.pz; }
   }
   const x = cam.x, z = cam.z; city.update(x, z);
-  const me = cam.mode === 'walk' ? { x: cam.px, z: cam.pz, low: true } : cam.mode === 'fly' ? { x: craft.x, z: craft.z, low: craft.y - floorY < 18 } : { x: cam.x, z: cam.z, low: false };
+  const me = cam.mode === 'walk' || cam.mode === 'drive' ? { x: cam.px, z: cam.pz, low: true } : cam.mode === 'fly' ? { x: craft.x, z: craft.z, low: craft.y - floorY < 18 } : { x: cam.x, z: cam.z, low: false };
   dash.update(dt, me); souls.update(dt, me); traffic.group.visible = cam.mode !== 'orbit' || cam.dist < 600; if (traffic.group.visible) traffic.update(dt, me);
   people.mesh.visible = cam.mode !== 'orbit' || cam.dist < 320; if (people.mesh.visible) people.update(dt, x, z);
   const reach = (city.ring + 0.5) * 435; scene.fog.near = reach * 0.62 + (cam.mode === 'orbit' ? cam.dist * 0.7 : 0); scene.fog.far = reach * 1.02 + (cam.mode === 'orbit' ? cam.dist * 0.7 : 0);
@@ -211,7 +223,7 @@ function frame(now) {
   if (!window.KC3D.hold) renderer.render(scene, camera);
   requestAnimationFrame(frame);
 }
-window.KC3D = { dash, traffic, souls, people, craft, ship, city, cam, camera, go, setMode, setTime, scene, renderer, ground, pick, hold: false };
+window.KC3D = { dash, traffic, souls, drive, people, craft, ship, city, cam, camera, go, setMode, setTime, scene, renderer, ground, pick, hold: false };
 const m = /^(-?\d+\.\d+),(-?\d+\.\d+)$/.exec(params.get('at') || '');
 if (m && onGrid(tileAt(+m[1], +m[2]).c, tileAt(+m[1], +m[2]).r)) go(+m[1], +m[2], 'Your spot'); else go(DISTRICTS[0].lat, DISTRICTS[0].lon, DISTRICTS[0].name);
 requestAnimationFrame(frame);

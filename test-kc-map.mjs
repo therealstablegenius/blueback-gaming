@@ -84,7 +84,7 @@ test('street trees and lamps line the real streets, clear of the roads, corners 
   assert.ok(layers.stone.pos.length > 0, 'limestone foundations');
 });
 test('traffic drives the real streets: right-hand lane, turns at corners, keeps a gap, stops for you, headlights at night, your vans in the mix', async () => {
-  writeFileSync(join(dir, 'kc-traffic.mjs'), readFileSync('axiom0-casino/floor/kc-traffic.js', 'utf8').replace('./three.module.js', pathToFileURL('node_modules/three/build/three.module.js').href));
+  writeFileSync(join(dir, 'kc-traffic.mjs'), readFileSync('axiom0-casino/floor/kc-traffic.js', 'utf8').replace('./three.module.js', pathToFileURL('node_modules/three/build/three.module.js').href).replace("'./kc-grid.js'", "'./kc-grid.mjs'"));
   const T = await import(pathToFileURL(join(dir, 'kc-traffic.mjs')).href), THREE = await import('three'), t = G.decodeTile(real, M);
   const roads = t.streets.filter(T.drivable); assert.ok(roads.length >= 4);
   const s = roads.find((q) => T.nextStreets(roads, q.pts.at(-1), q).length); assert.ok(s, 'streets meet at corners'); for (const o of T.nextStreets(roads, s.pts.at(-1), s)) assert.ok(Math.hypot(o.pts[0].x - s.pts.at(-1).x, o.pts[0].z - s.pts.at(-1).z) < 3, 'the next street starts where this one ends');
@@ -97,6 +97,23 @@ test('traffic drives the real streets: right-hand lane, turns at corners, keeps 
   const c = tr.cars[0]; me.low = true; for (let i = 0; i < 40; i++) { me.x = c.x + Math.sin(c.yaw) * 7; me.z = c.z + Math.cos(c.yaw) * 7; tr.update(1 / 20, me); } assert.ok(c.v < 0.5, 'stops for you: ' + c.v);
   assert.equal(tr.beamMat.opacity, 0); night.value = 1; tr.update(1 / 20, me); assert.ok(tr.beamMat.opacity > 0.1 && tr.headMat.color.r > 0.9, 'headlights on after dark');
   vans = 0; tr.update(1 / 20, me); assert.equal(tr.vans, 0);
+  // traffic lights: the two streets take turns, with an all-red gap, and a car stops at its red
+  const L = T.signals(t.streets); assert.ok(L.length >= 1, 'a light where Prospect meets another street'); const k = L[0], [a, b] = k.names;
+  assert.ok(T.green(k, a, 5) && !T.green(k, b, 5)); assert.ok(!T.green(k, a, 14) && !T.green(k, b, 14), 'all red'); assert.ok(!T.green(k, a, 20) && T.green(k, b, 20)); assert.ok(T.green(k, 'Elsewhere St', 14), 'other streets unaffected');
+  for (let i = 0; i < 2000; i++) tr.update(1 / 10, {x: me.x, z: me.z, low: false}); assert.ok(tr.cars.some((c) => c.red), 'cars have met a red light'); assert.ok(tr.signal.count >= 1, "lights drawn");
+  // buses on the main streets, stopping every few blocks
+  const buses = tr.cars.filter((c) => c.bus); assert.ok(buses.length >= 1, 'a bus is running'); assert.ok(buses.every((c) => c.street.arterial)); assert.ok(buses.some((c) => (c.stops || 0) > 0), 'buses pause at stops');
+});
+test('driving: the garage cars accelerate, steer, brake, and stop at walls and traffic', async () => {
+  const D = await import(pathToFileURL(join(dir, 'kc-drive-logic.mjs')).href).catch(async () => { writeFileSync(join(dir, 'kc-drive-logic.mjs'), readFileSync('axiom0-casino/floor/kc-drive.js', 'utf8').replace(/^import .*$/gm, '').replace('makeVehicle(', '(() => ({ position: { set() {} }, rotation: {} }))(')); return import(pathToFileURL(join(dir, 'kc-drive-logic.mjs')).href); });
+  assert.equal(D.GARAGE.length, 4); for (const g of D.GARAGE) assert.ok(!/Ferrari|Porsche|Lamborghini|Tesla|Ford|Chevy|Dodge/i.test(g.name), 'made-up names');
+  let c = {x: 0, z: 0, yaw: 0, v: 0}; const gt = D.GARAGE[0]; for (let i = 0; i < 60; i++) c = D.stepCar(c, gt, 0.05, {ahead: 1}); assert.ok(c.v > 8 && c.z > 5 && Math.abs(c.x) < 1e-6, 'straight ahead: ' + c.v);
+  const turned = D.stepCar(c, gt, 0.5, {ahead: 1, turn: 1}); assert.ok(turned.yaw > 0.05, 'steers');
+  let b = c; for (let i = 0; i < 40; i++) b = D.stepCar(b, gt, 0.05, {ahead: -1}); assert.ok(b.v < c.v - 5, 'brakes');
+  for (let i = 0; i < 400; i++) c = D.stepCar(c, gt, 0.05, {ahead: 1}); assert.ok(c.v <= gt.top + 1e-9, 'top speed');
+  const scene = {add() {}, remove() {}}; let wall = false; const d = new D.Drive(scene, {ground: () => 0, blocked: (x, z) => wall && z > 2, cars: () => []});
+  d.enter(0, 0, 0); for (let i = 0; i < 40; i++) d.update(0.05, {ahead: 1}); assert.ok(d.state.z > 2); wall = true; d.enter(0, 0, 0); for (let i = 0; i < 80; i++) d.update(0.05, {ahead: 1}); assert.ok(d.state.z <= 2 && d.state.v === 0, 'stopped by the wall');
+  const d2 = new D.Drive(scene, {ground: () => 0, blocked: () => false, cars: () => [{x: 0, z: 6}]}); d2.enter(0, 0, 0); for (let i = 0; i < 80; i++) d2.update(0.05, {ahead: 1}); assert.ok(d2.state.z < 3, 'stops behind traffic: ' + d2.state.z);
 });
 test('the 50,000: every one a lasting soul on a real block, ties both ways, homes by block, Howard the Oracle in every story', async () => {
   for (const n of ['kc-society']) await floor(n);
