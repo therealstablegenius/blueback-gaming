@@ -2,7 +2,7 @@
 import os
 from pathlib import Path
 import subprocess
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 SERVER = """
@@ -30,7 +30,47 @@ AudioNode.prototype.connect = function(target, ...args) {
 """
 
 
+def check_result_replay(browser, origin):
+    # Only use the temporary loopback demo. Alter the second response in this page.
+    if not origin.startswith("http://127.0.0.1:"):
+        raise RuntimeError("Local preview required")
+    page = browser.new_page(has_touch=True, service_workers="block", reduced_motion="reduce")
+    page.set_default_timeout(15000)
+    page.route("**/*", lambda r: r.continue_() if r.request.url.startswith(origin + "/") else r.abort())
+    outcomes = []
+    clips = {origin + "/voice/" + name + ".mp3" for name in ("win", "push", "partial", "loss")}
+    page.on("request", lambda request: outcomes.append(request.url) if request.url in clips else None)
+    page.goto(origin + "/cabinet?mode=classic")
+    spin = page.locator("#spin-button")
+    with page.expect_request(lambda request: request.url in clips):
+        spin.tap()
+    expect(page.locator("#proof-status")).to_contain_text("Verified")
+    outcomes.clear()
+
+    def mismatch(route):
+        response = route.fetch()
+        data = response.json()
+        data["proof"]["nonce"] = -1
+        route.fulfill(response=response, json=data)
+
+    page.route(origin + "/spin", mismatch, times=1)
+    spin.tap()
+    expect(page.locator("#proof-status")).to_contain_text("Proof mismatch")
+    for selector in ("#voice", "#cab-host"):
+        button = page.locator(selector)
+        button.tap()
+        expect(button).to_have_attribute("aria-pressed", "false")
+        button.tap()
+        expect(button).to_have_attribute("aria-pressed", "true")
+    page.wait_for_timeout(400)
+    if outcomes:
+        raise RuntimeError(f"Result narration after rejected receipt: {outcomes}")
+    page.close()
+    print("Classic 777 · verified result, no stale replay after proof mismatch")
+
+
 def check(browser, origin):
+    check_result_replay(browser, origin)
     page = browser.new_page(viewport={"width": 390, "height": 844}, has_touch=True,
                             is_mobile=True, service_workers="block")
     page.set_default_timeout(12000)

@@ -115,3 +115,11 @@ On c50b08ea0193, a local two-tab check enabled world sound and tapped Stop on th
 The world now mutes its Three.js audio, stage, chess and promo on master mute, when hidden or on room exit. During testing, stopping chess speech replaced the world mute with a slower fade and left a measurable signal after 1.2 seconds. Chess now adjusts the world mix only while sound is on. Only the explicit world sound control can re-enable a muted master from the walkthrough. Deck effects and questions respect the saved setting. Turning master sound back on elsewhere does not restart world sound.
 
 The browser check uses the local low-quality 3D view, blocks external streams, disables hallway narration for the signal measurement and checks master mute, promo state, sound restore and hash navigation. The old code failed the master mute assertion. WebGL is needed for this check. Browser measurements cannot verify external streams or physical speaker output.
+
+## December 21, 2026 — stale cabinet result after a rejected receipt
+
+On build 4aa7f667e884, a verified Classic 777 spin played the loss clip. In a disposable local demo, changing the next response’s proof nonce caused the expected mismatch warning. The cabinet skipped the announcement, but toggling master sound and then Voice requested the earlier loss clip twice. The mixer had stopped playback but retained the previous line for replay.
+
+The cabinet now clears that line when a spin or retry starts. A verified result can still supply a new announcement. Receipt verification, game rules and settlement are unchanged.
+
+After building, run `python deploy/check-audio.py`. Its loopback test requires a result clip for the first verified spin and rejects any result clip request for the mismatched spin or either sound toggle. The test changes only a local browser response. It cannot confirm physical speaker output or iPhone silent-switch behavior.
