@@ -100,7 +100,7 @@ export function buildLondon(atlas, set) {
   const water = new THREE.MeshStandardMaterial({ color: 0x3d4a48, roughness: 0.12, metalness: 0.2, envMapIntensity: 1.2 });
   const bridgePts = BRIDGES.map((b) => ({ ...b, p: M(b.lat, b.lon) }));
   const deckLength = RIVER_W + 60;
-  const sourceNames = new Set(['WATERLOO BRIDGE','SOUTHWARK BRIDGE','TOWER BRIDGE']);
+  const sourceNames = new Set(['WATERLOO BRIDGE','SOUTHWARK BRIDGE','TOWER BRIDGE','BLACKFRIARS BRIDGE','LONDON BRIDGE','WESTMINSTER BRIDGE']);
   const legacyBridges = bridgePts.filter(b => !sourceNames.has(b.name));
   atlas.bridgeDecks = legacyBridges.map(b => deckBounds(b, deckLength));
   const sourceDeckMat = new THREE.MeshStandardMaterial({color:0x3a3d42,roughness:0.8});
@@ -167,12 +167,17 @@ export function buildLondon(atlas, set) {
   }
 
   // --- London Bridge: granite piers with lamp standards and a plaque, so it reads as a landmark, not a plain deck.
-  { const lb = bridgePts.find((b) => b.name === 'LONDON BRIDGE').p, granite = new THREE.MeshStandardMaterial({ color: 0x8d9094, roughness: 0.9 }), lampM = new THREE.MeshStandardMaterial({ color: 0xffe2a0, emissive: 0xffc860, emissiveIntensity: 0.9 });
-    for (const dz of [-70, -23, 23, 70]) for (const sx of [-1, 1]) {
-      box(2.2, 3.4, 2.2, granite, lb.x + sx * 11.6, 1.7, lb.z + dz); box(1.4, 0.5, 1.4, granite, lb.x + sx * 11.6, 3.7, lb.z + dz);
-      box(0.18, 4.6, 0.18, granite, lb.x + sx * 11.6, 5.7, lb.z + dz); box(0.6, 0.6, 0.6, lampM, lb.x + sx * 11.6, 8.3, lb.z + dz);
+  { const granite = new THREE.MeshStandardMaterial({ color: 0x8d9094, roughness: 0.9 }), lampM = new THREE.MeshStandardMaterial({ color: 0xffe2a0, emissive: 0xffc860, emissiveIntensity: 0.9 });
+    const rows=sourceLondonCrossings.filter(r=>r[1]==='LONDON BRIDGE'&&r[2]>9);
+    const points=rows.flatMap(r=>r[3].map(([lon,lat])=>M(lat,lon)));
+    const south=points.reduce((a,b)=>a.z>b.z?a:b), north=points.reduce((a,b)=>a.z<b.z?a:b);
+    const dx=north.x-south.x,dz=north.z-south.z,len=Math.hypot(dx,dz),ux=dx/len,uz=dz/len;
+    for(const fraction of [.18,.39,.61,.82]) for(const side of [-1,1]) {
+      const x=south.x+dx*fraction+side*uz*13,z=south.z+dz*fraction-side*ux*13;
+      box(2.2,3.4,2.2,granite,x,1.7,z);box(1.4,.5,1.4,granite,x,3.7,z);
+      box(.18,4.6,.18,granite,x,5.7,z);box(.6,.6,.6,lampM,x,8.3,z);
     }
-    sign('Not the nursery rhyme one. The 1973 bridge. The old one is in Arizona.', '#ffd38a', lb.x, 5.2, lb.z, 30, 0.8); }
+    sign('Not the nursery rhyme one. The 1973 bridge. The old one is in Arizona.','#ffd38a',(south.x+north.x)/2,5.2,(south.z+north.z)/2,30,.8); }
 
   // --- Tube stations (roundel at street level). The game lets you ride only to a stage you have already reached.
   const tubes = TUBES.map((s) => { const p = M(s.lat, s.lon), ring = new THREE.Mesh(new THREE.TorusGeometry(1.6, 0.28, 8, 28), new THREE.MeshStandardMaterial({ color: 0xdc241f, emissive: 0x7a1010, emissiveIntensity: 0.8 })); ring.position.set(p.x, 3.2, p.z); W.add(ring);

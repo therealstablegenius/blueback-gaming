@@ -1,4 +1,4 @@
-"""v7 full source-centerline and London crossing regression, public coordinates only.
+"""v8 full source-centerline and London crossing regression, public coordinates only.
 Run after npm run build:casino. No production gameplay, device GPS or network.
 """
 import csv
@@ -22,7 +22,7 @@ ways = {'ldn': parse(london)+crossings}
 local = (FLOOR/'local-city-streets.js').read_text()
 for city in ('stl','como','jc'):
     ways[city] = parse(local.split('  '+city+': [\n')[1].split('\n  ],')[0])+parse(local.split('localCityWays.'+city+'.push(\n')[1].split('\n);')[0])
-assert len({name for _,name,_ in crossings})==8
+assert len({name for _,name,_ in crossings})==17
 
 PROBE = """pts=>{const t=TruthAve,a=t.atlas,c=t.core;
 return pts.map(([name,id,lon,lat])=>{
@@ -96,8 +96,8 @@ def test_city(browser, origin, city, mobile):
             crossing_result=p.evaluate(PROBE,bridge_pts)
             remaining=[r for r in crossing_result if r['blocked']]
             assert not remaining,remaining[:10]
-            print('Seven London crossings:',len(crossing_result),'source points;',len(remaining),'remaining Tower Bridge obstructions',flush=True)
-            for bridge_name in ('WATERLOO BRIDGE','SOUTHWARK BRIDGE','TOWER BRIDGE'):
+            print('Seven London crossings:',len(crossing_result),'source points;',len(remaining),'remaining obstructions',flush=True)
+            for bridge_name in ('WATERLOO BRIDGE','SOUTHWARK BRIDGE','TOWER BRIDGE','BLACKFRIARS BRIDGE','LONDON BRIDGE','WESTMINSTER BRIDGE'):
                 long_way=max([(name,a,b) for _,name,pp in crossings if name==bridge_name for a,b in zip(pp,pp[1:])],key=lambda q:((q[1][0]-q[2][0])*.7)**2+(q[1][1]-q[2][1])**2)
                 moved=p.evaluate(MOVE,long_way)
                 assert moved['walked']>1 and moved['driven']>1 and moved['walkStreet']==moved['driveStreet']==bridge_name,moved

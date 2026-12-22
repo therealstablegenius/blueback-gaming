@@ -1754,7 +1754,10 @@ test('London local streets share geometry with telemetry and block generation, w
  }
  const elements = [{type:'node',id:1,lat:51.5085736,lon:-.1271796},{type:'node',id:2,lat:51.5085981,lon:-.1262276},
   {type:'way',id:437201225,nodes:[1,2],tags:{name:'Duncannon Street',highway:'tertiary'}},
-  {type:'way',id:901,nodes:[1,2],tags:{name:'Local control',highway:'residential'}}];
+  {type:'way',id:901,nodes:[1,2],tags:{name:'Local control',highway:'residential'}},
+  {type:'way',id:902,nodes:[1,2],tags:{name:'Elevated control',highway:'primary',bridge:'yes',layer:'1'}},
+  {type:'way',id:903,nodes:[1,2],tags:{name:'Private control',highway:'residential',access:'private'}},
+  {type:'way',id:904,nodes:[1,2],tags:{name:'Ramp control',highway:'primary_link'}}];
  const saved=globalThis.fetch;
  try {
   globalThis.fetch=async()=>({ok:true,json:async()=>({elements})});
@@ -1773,10 +1776,13 @@ test('street atlas inventory separates identities from source evidence and retai
  const counted=rows.filter(row=>!row.includes('Identity hold: coincident source geometry'));
  assert.ok(counted.length>=1451,'exclude disputed coincident names without losing identified streets');
  for(const key of ['stl-adell_pl','jc-w_allison_rd']) assert.ok(rows.some(row=>row.startsWith(key+',')&&row.includes('Identity hold: coincident source geometry')));
+ const v8=rows.filter(row=>row.endsWith(',v8'));
+ assert.equal(v8.length,7);
+ assert.ok(counted.length>=1471);
  const v4=rows.filter(row=>row.endsWith(',v4'));
  assert.equal(v4.length,127);
  const references=new Set(readFileSync(root+'overlaps.csv','utf8').trim().split('\n').slice(1).map(row=>row.split(',')[0]));
- for(const row of v4){
+ for(const row of [...v4,...v8]){
   assert.match(row,/https:\/\/www\.openstreetmap\.org\/way\/\d+,2026-12-19T00:00:00Z,/);
   assert.ok(references.has(row.split(',')[0]),'new identity has an overlap witness');
  }
@@ -1838,7 +1844,7 @@ test('offline supplemental TIGER streets in all three Missouri profiles share ge
   assert.ok(atlas.localStreetCount>100,city);
   const [south,west,north,east]=CITYMOD.CITIES[city].osmBbox.split(',').map(Number);
   for (const [id,name,points] of localCityWays[city]) {
-   assert.match(id,/^\d+$/);
+   assert.match(id,/^(?:osm:)?\d+$/);
    assert.ok(atlas.localStreetKeys.has(streetKey(name)));
    for (const [lon,lat] of points) assert.ok(lon>=west&&lon<=east&&lat>=south&&lat<=north,city+' '+name);
   }
@@ -1869,7 +1875,7 @@ test('offline supplemental TIGER streets in all three Missouri profiles share ge
  }
 });
 
-test('mapped Waterloo and Southwark crossings use local source ways without a broad river opening', async () => {
+test('mapped Thames crossings use local source ways without a broad river opening', async () => {
  const {sourceLondonCrossings,sourceDeckBoxes,clearDecks}=await floor('london-crossings.js');
  const {KCMOStreetAtlasEngine}=await floor('truth-ave-atlas.js');
  const a=new KCMOStreetAtlasEngine({add(){}},{low:true});
@@ -1877,9 +1883,11 @@ test('mapped Waterloo and Southwark crossings use local source ways without a br
  a.addStreetSegment=(streetName,x1,z1,x2,z2,width,arterial)=>a.roadSegments.push({streetName,x1,z1,x2,z2,width,arterial});
  a._buildLondonStreets();
  assert.equal(CITYMOD.CITIES.ldn.arterials.some(r=>r.name.includes('WATERLOO BRIDGE')),false);
+ assert.deepEqual(CITYMOD.CITIES.ldn.arterials.filter(r=>r.sourceReplaced).map(r=>r.name),['WESTMINSTER BRIDGE RD','LONDON BRIDGE · KING WILLIAM ST']);
+ for(const names of [['BLACKFRIARS BRIDGE','BLACKFRIARS ROAD'],['LONDON BRIDGE','KING WILLIAM STREET'],['WESTMINSTER BRIDGE','BRIDGE STREET']]) assert.ok(a.localJunctions.some(j=>names.every(n=>j.names.has(n))),names.join('/'));
  assert.equal(new Set(sourceLondonCrossings.map(r=>r[0])).size,sourceLondonCrossings.length);
  const names=new Set(sourceLondonCrossings.map(r=>r[1]));
- assert.deepEqual([...names].sort(),['LANCASTER PLACE','QUEEN STREET PLACE','SOUTHWARK BRIDGE','SOUTHWARK BRIDGE ROAD','TOWER BRIDGE','TOWER BRIDGE APPROACH','TOWER BRIDGE ROAD','WATERLOO BRIDGE']);
+ assert.deepEqual([...names].sort(),["BLACKFRIARS BRIDGE","BLACKFRIARS ROAD","BOROUGH HIGH STREET","BRIDGE STREET","KING WILLIAM STREET","LANCASTER PLACE","LONDON BRIDGE","NEW BRIDGE STREET","QUEEN STREET PLACE","SOUTHWARK BRIDGE","SOUTHWARK BRIDGE ROAD","TOWER BRIDGE","TOWER BRIDGE APPROACH","TOWER BRIDGE ROAD","WATERLOO BRIDGE","WESTMINSTER BRIDGE","WESTMINSTER BRIDGE ROAD"]);
  for(const [,name,width,points] of sourceLondonCrossings) {
   for(let i=1;i<points.length;i++) {
    const p=a.latLonToMeters(points[i-1][1],points[i-1][0]),q=a.latLonToMeters(points[i][1],points[i][0]);

@@ -548,6 +548,36 @@ const londonWays = [
   [188224444,"THREE OAK LANE",[[-0.0757469,51.5012837],[-0.0756989,51.5013206],[-0.07568,51.5013349],[-0.0756524,51.5013577],[-0.0755512,51.5014409],[-0.0754695,51.5015272],[-0.0750992,51.5020152]]],
   [4255647,"VINE YARD",[[-0.0948705,51.5013866],[-0.0948235,51.5013768],[-0.0947825,51.5013683],[-0.0945797,51.5012945],[-0.0945425,51.50126],[-0.0945178,51.5012293],[-0.0944801,51.5012184],[-0.0942863,51.5011458],[-0.0943759,51.5010259]]],
   [75592615,"WELLER STREET",[[-0.0961482,51.5020279],[-0.0961539,51.5020138],[-0.096437,51.5016562],[-0.0965951,51.5014436],[-0.0966134,51.5014153]]],
+  // v8 bounded London public surface roads.
+  [145640235,"NORTH TENTER STREET",[[-0.0725963,51.5128949],[-0.0725,51.5129122]]],
+  [49796160,"PALL MALL EAST",[[-0.1292633,51.5082922],[-0.1292084,51.5082955],[-0.1291767,51.5082967],[-0.12915,51.5082956],[-0.1291225,51.5082926],[-0.129091,51.5082847],[-0.1290407,51.5082631]]],
+  [498958810,"PALL MALL EAST",[[-0.1297655,51.5081584],[-0.1296224,51.5082099],[-0.1294629,51.5082629],[-0.1293399,51.5082858],[-0.1292633,51.5082922]]],
+  [603198589,"PALL MALL EAST",[[-0.13,51.5080689],[-0.1297655,51.5081584]]],
+  [4260284,"MONMOUTH STREET",[[-0.1271565,51.5129287],[-0.1271136,51.513263],[-0.1270788,51.5134487],[-0.1270758,51.5134705],[-0.127046,51.5136288],[-0.1270267,51.5137099]]],
+  [827528607,"MONMOUTH STREET",[[-0.1268907,51.5145],[-0.1269242,51.514284],[-0.1269805,51.5139191],[-0.1269927,51.5138324]]],
+  [4260285,"TOWER STREET",[[-0.1281211,51.5134843],[-0.1275677,51.5131158],[-0.1273023,51.5129488]]],
+  [1040089762,"TOWER STREET",[[-0.1281571,51.513576],[-0.128164,51.5135541],[-0.1281624,51.5135351],[-0.1281527,51.513514],[-0.1281211,51.5134843]]],
+  [1586470367,"TOWER STREET",[[-0.1273023,51.5129488],[-0.1272862,51.5129387],[-0.1272424,51.5129329],[-0.1272132,51.5129291],[-0.1271565,51.5129287]]],
+  [155450998,"SEVEN DIALS",[[-0.1269927,51.5138324],[-0.1269718,51.51383],[-0.1269522,51.5138248],[-0.1269348,51.5138172],[-0.1269113,51.5137982],[-0.1269009,51.5137751],[-0.1269054,51.5137512],[-0.1269245,51.5137298],[-0.1269555,51.5137146],[-0.1269904,51.5137082],[-0.1270267,51.5137099]]],
+  [731207297,"SEVEN DIALS",[[-0.1270267,51.5137099],[-0.1270579,51.5137189],[-0.1270825,51.5137339],[-0.1270974,51.5137531],[-0.1271002,51.5137792],[-0.1270856,51.5138036],[-0.1270611,51.5138202],[-0.1270287,51.5138302],[-0.1269927,51.5138324]]],
+  [4356104,"WHITCOMB STREET",[[-0.1297655,51.5081584],[-0.1298221,51.508221],[-0.13,51.5084122]]],
+  [366570229,"ROTARY STREET",[[-0.1036381,51.4987851],[-0.1036231,51.4987414],[-0.1036154,51.4987191],[-0.1036028,51.4986907],[-0.1035517,51.498628],[-0.1035079,51.4985887],[-0.1033982,51.4985]]],
+  [4992946,"LITCHFIELD STREET",[[-0.1286509,51.512791],[-0.1279321,51.5127395],[-0.1278754,51.5127359]]],
+  [1499496107,"LITCHFIELD STREET",[[-0.1288433,51.5127893],[-0.1287806,51.5127953],[-0.1287555,51.5127964],[-0.128719,51.5127955],[-0.1286509,51.512791]]],
+  [1499496108,"LITCHFIELD STREET",[[-0.1278754,51.5127359],[-0.1278308,51.5127327],[-0.1278169,51.5127342],[-0.1277614,51.5127487]]],
+  [4360035,"ORANGE STREET",[[-0.1299537,51.5094801],[-0.1299029,51.5094752],[-0.1295722,51.5095271],[-0.1295054,51.5095319],[-0.129134,51.5095335],[-0.1289009,51.5095396],[-0.1285771,51.5095379],[-0.1285036,51.5095488],[-0.1284657,51.5095684],[-0.1284546,51.5095876]]],
+  [659406290,"ORANGE STREET",[[-0.13,51.5094741],[-0.1299537,51.5094801]]],
+  [4258925,"ST. GILES PASSAGE",[[-0.1281086,51.5145],[-0.1278811,51.5143428],[-0.1278622,51.5143332],[-0.1278025,51.5142998]]],
+  [1323879685,"NEW COMPTON STREET",[[-0.1282274,51.5145],[-0.1284865,51.5142995],[-0.1285162,51.5142765]]],
+  [4376566,"MOOR STREET",[[-0.13,51.513502],[-0.1298782,51.5134944],[-0.1295854,51.5134799]]],
+  [237084255,"MOOR STREET",[[-0.1294312,51.5134709],[-0.1293978,51.5134764],[-0.1293697,51.513482],[-0.1293489,51.5134862]]],
+  [559766160,"MOOR STREET",[[-0.1295564,51.5134779],[-0.1294312,51.5134709]]],
+  [1264956297,"MOOR STREET",[[-0.1293489,51.5134862],[-0.1292654,51.5135046]]],
+  [1264956298,"MOOR STREET",[[-0.1295854,51.5134799],[-0.1295564,51.5134779]]],
+  [4082567,"ROMILLY STREET",[[-0.1295854,51.5134799],[-0.1295903,51.5134417],[-0.1295961,51.5133959],[-0.1296021,51.5133864],[-0.129614,51.5133725],[-0.1296347,51.5133625],[-0.1296698,51.5133498],[-0.129824,51.513294],[-0.13,51.5132267]]],
+  [585785134,"OLD COMPTON STREET",[[-0.13,51.5136813],[-0.1299958,51.513683],[-0.1296301,51.5138281]]],
+  [1480464223,"OLD COMPTON STREET",[[-0.129577,51.5138492],[-0.1295547,51.513858],[-0.1295151,51.513868]]],
+  [1480464224,"OLD COMPTON STREET",[[-0.1296301,51.5138281],[-0.129577,51.5138492]]],
 ];
 const londonWayIds = new Set([...londonWays,...sourceLondonCrossings].map(([id]) => id));
 
@@ -784,6 +814,22 @@ export class KCMOStreetAtlasEngine {
     }
     this.localStreetCount+=this.roadSegments.length-beforeCrossings;
     this.londonStreetCount = this.localStreetCount;
+    // Exact shared source endpoints, including bridge-to-approach name changes.
+    // Never infer a junction merely because projected lines intersect.
+    const endpointNames = new Map();
+    for (const [,name,points] of [...londonWays,...sourceLondonCrossings.map(([id,n,w,p])=>[id,n,p])]) {
+      for (const [lon,lat] of [points[0],points.at(-1)]) {
+        const key=lon+','+lat;
+        if(!endpointNames.has(key)) endpointNames.set(key,{...this.latLonToMeters(lat,lon),names:new Set()});
+        endpointNames.get(key).names.add(name);
+      }
+    }
+    const junctions = new Map(this.localJunctions.map(j=>[j.x+','+j.z,j]));
+    for (const j of endpointNames.values()) if(j.names.size>1) {
+      const key=j.x+','+j.z, prior=junctions.get(key);
+      if(prior) for(const name of j.names) prior.names.add(name); else junctions.set(key,j);
+    }
+    this.localJunctions = [...junctions.values()];
     this.londonJunctions = this.localJunctions;
   }
 
@@ -813,6 +859,7 @@ export class KCMOStreetAtlasEngine {
 
   _buildCoreKCMOArterials() {
     for (const road of ARTERIALS) {
+      if (road.sourceReplaced) continue; // profile references retained for existing mission paths
       const p1 = this.latLonToMeters(road.lat1, road.lon1), p2 = this.latLonToMeters(road.lat2, road.lon2);
       this.addStreetSegment(road.name, p1.x, p1.z, p2.x, p2.z, road.width, true);
       const mid = { x: (p1.x + p2.x) / 2, z: (p1.z + p2.z) / 2 };
@@ -1149,7 +1196,7 @@ export class KCMOStreetAtlasEngine {
   /** Live OpenStreetMap buildings and streets across the mission corridor. */
   async _streamLiveOpenStreetMapData() {
     const bbox = CITY.osmBbox;
-    const roads = this.kcMap ? '' : 'way["highway"~"residential|secondary|tertiary|primary|unclassified"];';
+    const roads = this.kcMap ? '' : 'way["highway"~"^(residential|secondary|tertiary|primary|unclassified)$"];';
     const query = `[out:json][timeout:20][bbox:${bbox}];(way["building"];${roads});out body;>;out skel qt;`;
     // Main Overpass server, then a public mirror, before the offline grid.
     let data, lastErr;
@@ -1171,6 +1218,10 @@ export class KCMOStreetAtlasEngine {
       if (el.type !== 'way' || !el.nodes || el.nodes.length < 2) continue;
       const tags = el.tags || {};
       if (tags.highway) {
+        // This flat surface layer cannot model independent levels or restricted ways.
+        if (!/^(residential|secondary|tertiary|primary|unclassified)$/.test(tags.highway)
+          || ['no','private','customers'].includes(tags.access)
+          || ['bridge','tunnel','covered','layer','area'].some(k=>tags[k] && tags[k]!=='no' && tags[k]!=='0')) continue;
         if (this.kcMap || (this.londonStreetCount && londonWayIds.has(el.id)) || (!this.londonStreetCount && this.localStreetKeys?.has(streetKey(tags.name || ''))) || CITY.arterialOSM.test(tags.name || '')) continue; // arterials already paved
         for (let i = 0; i < el.nodes.length - 1; i++) {
           const n1 = nodes.get(el.nodes[i]), n2 = nodes.get(el.nodes[i + 1]);
