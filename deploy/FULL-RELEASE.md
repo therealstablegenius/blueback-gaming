@@ -65,3 +65,11 @@ The test now sets up the isolated in-memory guard row at 98 and 99 credits of ne
 At 320 × 640 the ambience picker wrapped to 102 CSS pixels. Its Ez picks button intercepted the center of Pinnacle Chess and the picker intercepted I-70. At 568 × 320 the picker also overlapped the upper doors. The mobile layout now keeps the buttons on one row, lets the collection selector shrink and reserves 320 pixels of corridor height. In local Chromium the picker measured 48 pixels high with clearance at both sizes.
 
 Run the existing audio check after building. It now checks all ten hallway entrances with Playwright trial taps at 320 × 640, 568 × 320 and 390 × 844. These check hit targets without entering games. Physical phone playback and external TV streams remain separate checks.
+
+## December 21, 2026 — Pitty Pat could recycle forever
+
+The two-seat HTTP test reached 300 moves with an active table on 779b9f684ac8. A local replay of the same move strategy reproduced a blocked deal. One hand held three twos and the other held the fourth. All 48 other cards could circulate indefinitely without a match.
+
+On a legal request to turn a card, Pitty Pat now checks whether any rank in either hand occurs in the stock or discard pile, including the upcard that can later recycle. When no match is possible the existing fewest-cards rule applies. This works on the next turn in an already blocked room. It does not cap normal games or change shuffling, player visibility, or other games.
+
+Run npm test for both seat orders and a playable recycle. The blocked fixture failed before the change. Disposable local solo and two-seat HTTP checks also verified the result, duplicate request, private hands and reconnect. A separate 10,000-deal simulation finished all games including two blocked deals. This is a sample of one move policy. No production games were played.

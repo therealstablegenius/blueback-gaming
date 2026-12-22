@@ -123,3 +123,11 @@ On build 4aa7f667e884, a verified Classic 777 spin played the loss clip. In a di
 The cabinet now clears that line when a spin or retry starts. A verified result can still supply a new announcement. Receipt verification, game rules and settlement are unchanged.
 
 After building, run `python deploy/check-audio.py`. Its loopback test requires a result clip for the first verified spin and rejects any result clip request for the mismatched spin or either sound toggle. The test changes only a local browser response. It cannot confirm physical speaker output or iPhone silent-switch behavior.
+
+## December 21, 2026 — returning to Sound from Help and Decks on phones
+
+At 390 × 844 on 779b9f684ac8, the 3D audio check timed out tapping the hidden Sound button. Sound worked under MENU, but opening Help or Spin the decks hid the drawer containing the only panel toggles. Neither panel had its own close button. Players lost access to Sound and Leave.
+
+The phone drawer now puts a Close help or Close decks button inside each panel. It uses the existing toggle and returns focus to it. Desktop controls are unchanged. After building, run python deploy/check-audio.py to open both panels through the drawer, close them, return to Sound and check master mute, promo mute, reactivation and hallway exit. This exercises local Chromium with touch emulation. Actual phone speakers and external streams require separate checks.
+
+The nested floor test also failed on an obsolete “Demo pads only” string. Its remaining expectations referenced a room-owned AudioContext, an old Three.js version in a comment and an outdated script policy. The test now checks the demo disclosure and pad label, shared mixer activation, actual local Three.js import and package pin, and current script directive. No site policy or asset permissions changed.

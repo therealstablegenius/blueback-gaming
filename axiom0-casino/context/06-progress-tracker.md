@@ -311,3 +311,9 @@ Unit 03 per Howard's spec; it stays a recorded guardrail in
 - Routing: /london, /ldn → truth-ave.html?city=ldn; /werewolf → werewolf.html (hub card: London live; Dubai and World Tour marked "in the workshop", no dead links). Lobby tile "The Kansas City Werewolf". Multiplayer hub: 'ldn' added to TRUTH_CITIES so London players never share KC's coordinate space.
 - Not yet built (named plainly): riding the stolen horse, the paraglider, trucks as drivable vehicles, Beefeaters that react to the player, a real bell-ringing climb; Dubai; World Tour. In the offline sandbox OSM was unreachable, so London was checked on the generated block fallback; live OSM is untested from here.
 - Tests: truth-ave 57 (new London test); root 29; release 85; SaaS 5.
+
+## December 21, 2026 — casino regression audit
+
+Local verification complete. Pitty Pat uses the existing fewest-cards fallback when neither stock nor recycle can match either hand. The phone walkthrough has Close help and Close decks controls that return to the drawer. The floor test now checks the current demo disclosure, mixer and bundled Three.js. See deploy/FULL-RELEASE.md and deploy/SOUND-ISSUES.md for reproduction and limits.
+
+The nested casino suite passed 51/51. The local demo witnessed five settlements and rejected a modified export. The root suite passed 31/31 plus 22 mock adapter checks, release 98/98 and SaaS 5/5. The build and Chromium signal check passed on the repair candidate. Physical phone playback remains unverified.

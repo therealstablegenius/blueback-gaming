@@ -200,10 +200,24 @@ def check(browser, origin):
     page.evaluate("localStorage.setItem('blueback-host-v1', 'off')")
     page.goto(origin + "/casino-floor/?quality=low#/walk", wait_until="domcontentloaded")
     page.wait_for_function("!!window.Axiom0Walk?.debug?.chess")
+
+    def screen(label):
+        page.tap("#ph-menu")
+        page.locator("#ph-tabs").get_by_role("button", name=label, exact=True).tap()
+
+    screen("MENU")
     page.tap("#owSound")
+    page.tap("#owHelp")
+    page.get_by_role("button", name="Close help", exact=True).tap()
+    expect(page.locator("#owHelp")).to_have_attribute("aria-expanded", "false")
+    screen("DO")
     page.tap("#owDecks")
     # Stopping a deck leaves a vinyl loop, which must respect master mute.
     page.tap("#owDeckStop")
+    page.get_by_role("button", name="Close decks", exact=True).tap()
+    expect(page.locator("#owDecks")).to_have_attribute("aria-expanded", "false")
+    screen("MENU")
+    expect(page.locator("#owSound")).to_be_visible()
     page.evaluate("Axiom0Walk.debug.promo.toggleSound()")
     if page.evaluate("Axiom0Walk.debug.promo.video.muted") or page.get_attribute("#owSound", "aria-pressed") != "true":
         raise RuntimeError("3D audio controls did not activate")

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {GAMES,pokerScore,puntoBanco,botAction,botCanAct} from './src/table-games.ts';
+import {GAMES,action,pack,playerView,pokerScore,puntoBanco,botAction,botCanAct} from './src/table-games.ts';
 import {MachineCore} from './src/machine.ts';
 import {openStore,localServer} from './local.mjs';
 test('poker kickers, wheel, full house and straight flush',()=>{
@@ -11,6 +11,32 @@ test('poker kickers, wheel, full house and straight flush',()=>{
 test('baccarat natural and banker three vs player third card eight',()=>{
  assert.deepEqual(puntoBanco([0,6,0,0]).totals,[8,2]);
  const b=puntoBanco([7,1,0,0,0]);assert.equal(b.banker.length,2);assert.equal(b.player.length,3)
+});
+test('Pitty Pat resolves an impossible match without recycling forever',()=>{
+ // Both hands together hold all four twos. No remaining card can match.
+ const rest=pack().filter(c=>c%13!==1);
+ for(const hands of [[[27,40,1],[14]],[[14],[27,40,1]]]){
+  const s={game:'pitty-pat',hands,stock:rest.slice(0,29),discard:rest.slice(29),phase:'draw',turn:0,finished:false};
+  action(s,0,{type:'turn'});
+  assert.equal(s.finished,true);
+  for(const p of [0,1]){
+   const view=playerView(s,p);
+   assert.equal(view.winner,hands[0].length===1?0:1);
+   assert.equal(view.hands,undefined);
+  }
+  assert.throws(()=>action(s,0,{type:'turn'}),/Game finished/);
+ }
+});
+test('Pitty Pat keeps a possible match in the recycle pile playable',()=>{
+ // Only seat two can match a recycled card. The stock and upcard cannot help.
+ const discard=pack().filter(c=>![1,14,27,2,0].includes(c));
+ const s={game:'pitty-pat',hands:[[1,14,27],[2]],stock:[0],discard:[...discard],phase:'draw',turn:0,finished:false};
+ action(s,0,{type:'turn'});
+ assert.equal(s.finished,false);
+ assert.equal(s.turn,1);
+ action(s,1,{type:'turn'});
+ assert.equal(s.finished,false);
+ assert.equal(s.stock.length,discard.length-1);
 });
 test('ten two-seat rooms over HTTP with retries, private hands and reconnect',async t=>{
  t.mock.timers.enable({apis:['Date'],now:Date.now()});

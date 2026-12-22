@@ -27,7 +27,25 @@ function tunk(s:any,p:number,a:any){requireTurn(s,p);const h=s.hands[p];if(a.typ
  if(a.type==='discard'){s.discard.push(h.splice(idx(a.index,h.length),1)[0]);if(!h.length){finish(s,p,'Tunk! All cards played.');return}s.turn=seat(p);s.phase='draw';s.message='Next player draws or drops.';return}throw new RuleError('Unknown Tunk action')}
 function pitty(s:any,p:number,a:any){requireTurn(s,p);const h=s.hands[p],top=s.discard.at(-1);if(a.type==='pair'){rule(s.phase!=='finish-pair','Discard a second card first');const c=h[idx(a.index,h.length)];rule(top!==undefined&&matchRank(c,top),'Match the upcard rank');s.discard.push(h.splice(a.index,1)[0]);if(!h.length){finish(s,p,'Pitty Pat! Hand empty.');return}s.phase='finish-pair';s.message='Discard any second card.';return}
  if(a.type==='discard'){rule(s.phase==='finish-pair','Match the upcard first');s.discard.push(h.splice(idx(a.index,h.length),1)[0]);if(!h.length){finish(s,p,'Pitty Pat! Hand empty.');return}s.turn=seat(p);s.phase='draw';s.message='Match the upcard or turn a new card.';return}
- if(a.type==='turn'){rule(s.phase==='draw'&&!h.some((c:number)=>matchRank(c,top)),'Play an available matching rank first');const c=drawPile(s);if(c===undefined){const v=s.hands.map((x:any[])=>x.length);finish(s,v[0]===v[1]?null:v[0]<v[1]?0:1,'Stock exhausted. Fewest cards wins.');return}s.discard.push(c);if(h.some((x:number)=>matchRank(x,c))){s.phase='match-new';s.message='New upcard matches your hand.'}else{s.turn=seat(p);s.phase='draw';s.message='No match. Turn passes.'}return}throw new RuleError('Unknown Pitty Pat action')}
+ if(a.type==='turn'){
+  rule(s.phase==='draw'&&!h.some((c:number)=>matchRank(c,top)),'Play an available matching rank first');
+  // Recycling cannot help if every copy of every held rank is in the two hands.
+  // Include the upcard because it can enter a future recycle.
+  const held=new Set(s.hands.flat().map(rank));
+  const playable=(card:number)=>held.has(rank(card));
+  const c=s.stock.some(playable)||s.discard.some(playable)?drawPile(s):undefined;
+  if(c===undefined){
+   const v=s.hands.map((x:any[])=>x.length);
+   finish(s,v[0]===v[1]?null:v[0]<v[1]?0:1,'No matches left. Fewest cards wins.');
+   return
+  }
+  s.discard.push(c);
+  if(h.some((x:number)=>matchRank(x,c))){s.phase='match-new';s.message='New upcard matches your hand.'}
+  else{s.turn=seat(p);s.phase='draw';s.message='No match. Turn passes.'}
+  return
+ }
+ throw new RuleError('Unknown Pitty Pat action')
+}
 export function blackjackValue(cards:number[]){let total=points(cards);const aces=cards.filter(c=>rank(c)===1).length;const soft=aces>0&&total+10<=21;return {total:total+(soft?10:0),soft,natural:cards.length===2&&total+(soft?10:0)===21}}
 function blackjackStart(){const stock=shuffle(pack()),hands=[stock.splice(0,2),stock.splice(0,2)],dealer=stock.splice(0,2);const s:any={game:'blackjack',stock,hands,dealer,turn:0,stakes:[10,10],results:[null,null],finished:false,stood:[false,false],message:'Hit, stand or double. Dealer stands on soft 17.'};for(let p=0;p<2;p++)if(blackjackValue(hands[p]).natural)s.stood[p]=true;if(blackjackValue(dealer).natural||s.stood.every(Boolean))blackjackSettle(s);else s.turn=s.stood[0]?1:0;return s}
 function blackjackSettle(s:any){while(blackjackValue(s.dealer).total<17&&!s.hands.every((h:number[])=>blackjackValue(h).total>21))s.dealer.push(s.stock.pop());const d=blackjackValue(s.dealer);s.results=s.hands.map((h:number[],p:number)=>{const v=blackjackValue(h),stake=s.stakes[p];return v.total>21?-stake:d.natural?(v.natural?0:-stake):v.natural?stake*1.5:d.total>21||v.total>d.total?stake:v.total===d.total?0:-stake});finish(s,s.results[0]===s.results[1]?null:s.results[0]>s.results[1]?0:1,'Dealer settled both hands; higher net points wins.')}

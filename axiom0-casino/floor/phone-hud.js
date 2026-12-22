@@ -94,6 +94,22 @@ export function mountPhoneHud(cfg, page = '') {
     menuBtn.classList.toggle('warn', warn && !open);
     if (!tabs.hidden) refresh();
   }
+  // The drawer hides its own toggles while a world panel is open.
+  if (page === 'index') {
+    for (const id of ['owDecks', 'owHelp']) {
+      const toggle = document.getElementById(id), panel = document.getElementById(id + 'Panel');
+      if (!toggle || !panel) continue;
+      const close = make('button', '', 'ow-btn ow-close');
+      close.type = 'button';
+      close.textContent = id === 'owDecks' ? 'Close decks' : 'Close help';
+      close.addEventListener('click', () => {
+        toggle.click();
+        tick();
+        toggle.focus();
+      });
+      panel.prepend(close);
+    }
+  }
   tick(); setInterval(tick, 300);
   return { pull, slots, get open() { return open && open.label; } };
 }
