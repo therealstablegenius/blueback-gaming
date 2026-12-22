@@ -481,6 +481,8 @@ body.subs-l[data-wolf] #ldn-msgs.tight > #voice-caption { font-size: 13px; } bod
 #talk-form { position: fixed; bottom: 64px; left: 50%; transform: translateX(-50%); z-index: 43; width: min(520px, 90vw); }
 #talk-form input { width: 100%; box-sizing: border-box; padding: 10px 14px; background: rgba(5,6,10,.95); border: 1px solid rgba(245,185,66,.7); border-radius: 6px; color: #f8fafc; font-size: 14px; }
 #talk-btn { position: fixed; right: 14px; bottom: 150px; z-index: 42; touch-action: none; user-select: none; }
+/* Taller windows show the whole map in the corner, so the talk button sits above it. */
+@media (min-height: 620px) { #talk-btn { bottom: 228px; } }
 /* On a phone the talk button sits over the stick, never over the action buttons; street talk joins the message strip. */
 body.ph-on #talk-btn { left: 8px; right: auto; bottom: 166px; width: 132px; max-width: calc(100vw - 254px); min-height: 44px; padding: 6px 4px; font-size: 11px; }
 #ph-msgs > .sync-sub:not(.on), #ldn-msgs > .sync-sub:not(.on) { display: none !important; }
