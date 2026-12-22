@@ -474,3 +474,4 @@ Passed 59 root tests, 22 mock adapter checks, 51 nested tests, 106 release tests
 - Kansas City Dash: 12 made-up neighbours who work, eat and sleep on a clock, place delivery orders from storefronts of Howard's businesses on real commercial buildings, can be hired to drive, and save to the browser. Play credits only.
 - Typed chat goes to /api/street-talk (scene "dash"); when the model is unreachable the line is labelled "(scripted)", never shown as live.
 - Not yet: street traffic and headlights, visible fleet vans, walk-in store, synthesized audio.
+- Traffic on the real streets (kc-traffic.js): cars follow the TIGER street lines in the right-hand lane, turn where streets cross, keep a gap, stop for you, headlights and tail lights after dark; hired Dash drivers out on a route show as white vans.

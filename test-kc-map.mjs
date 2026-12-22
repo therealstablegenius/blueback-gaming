@@ -83,6 +83,21 @@ test('street trees and lamps line the real streets, clear of the roads, corners 
   for (const c of colliders.filter((q) => q.tree)) { const x = (c.minX + c.maxX) / 2, z = (c.minZ + c.maxZ) / 2, s = G.nearestOnStreets(t.streets, x, z); assert.ok(s.d > s.street.width / 2, 'off the roadway'); }
   assert.ok(layers.stone.pos.length > 0, 'limestone foundations');
 });
+test('traffic drives the real streets: right-hand lane, turns at corners, keeps a gap, stops for you, headlights at night, your vans in the mix', async () => {
+  writeFileSync(join(dir, 'kc-traffic.mjs'), readFileSync('axiom0-casino/floor/kc-traffic.js', 'utf8').replace('./three.module.js', pathToFileURL('node_modules/three/build/three.module.js').href));
+  const T = await import(pathToFileURL(join(dir, 'kc-traffic.mjs')).href), THREE = await import('three'), t = G.decodeTile(real, M);
+  const roads = t.streets.filter(T.drivable); assert.ok(roads.length >= 4);
+  const s = roads.find((q) => T.nextStreets(roads, q.pts.at(-1), q).length); assert.ok(s, 'streets meet at corners'); for (const o of T.nextStreets(roads, s.pts.at(-1), s)) assert.ok(Math.hypot(o.pts[0].x - s.pts.at(-1).x, o.pts[0].z - s.pts.at(-1).z) < 3, 'the next street starts where this one ends');
+  const night = {value: 0}, live = new Map([['0,0', {tile: t}]]), scene = new THREE.Scene(); let vans = 2;
+  const tr = new T.Traffic(scene, {live}, {max: 20, reach: 300, height: () => 0, night, fleet: () => vans}), me = {x: s.pts[0].x, z: s.pts[0].z, low: false};
+  for (let i = 0; i < 600; i++) tr.update(1 / 20, me);
+  assert.ok(tr.cars.length >= 10 && tr.body.count === tr.cars.length, 'cars on the road: ' + tr.cars.length); assert.equal(tr.vans, 2, 'hired drivers out as vans');
+  for (const c of tr.cars) { assert.ok(Number.isFinite(c.x + c.z + c.yaw)); const n = G.nearestOnStreets([c.street], c.x, c.z); assert.ok(n.d < c.street.width / 2 && n.d > 0.5, 'in a lane, off the centre line'); }
+  for (const a of tr.cars) for (const b of tr.cars) if (a !== b) assert.ok(Math.hypot(a.x - b.x, a.z - b.z) > 2.5 || a.street !== b.street, 'no two cars in one spot');
+  const c = tr.cars[0]; me.x = c.x + Math.sin(c.yaw) * 7; me.z = c.z + Math.cos(c.yaw) * 7; me.low = true; for (let i = 0; i < 40; i++) tr.update(1 / 20, me); assert.ok(c.v < 0.5, 'stops for you: ' + c.v);
+  assert.equal(tr.beamMat.opacity, 0); night.value = 1; tr.update(1 / 20, me); assert.ok(tr.beamMat.opacity > 0.1 && tr.headMat.color.r > 0.9, 'headlights on after dark');
+  vans = 0; tr.update(1 / 20, me); assert.equal(tr.vans, 0);
+});
 test('Kansas City Dash: neighbours order, you deliver, they remember; homes by block, never by house number', async () => {
   const D = await floor('kc-society'), t = G.decodeTile(real, M); t.corners = G.streetCorners(t.streets);
   const homes = t.addresses.slice(0, 8).map((a, i) => ({x: a.x, z: a.z, ax: 1, az: 0, block: Math.floor(parseInt(a.num) / 100) * 100 + ' block of ' + a.street, street: a.street}));
