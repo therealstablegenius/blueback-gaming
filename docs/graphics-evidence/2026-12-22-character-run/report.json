@@ -1,0 +1,345 @@
+{
+ "sliding": {
+  "walk": {
+   "before": {
+    "travel_m": 16.58,
+    "slid_m": 5.649,
+    "slide_cm_per_m": 34.1,
+    "slide_speed_while_down": 0.591,
+    "share_of_contact_standing_still": 0.79,
+    "worst_m_s": 6.34,
+    "deepest_cm": 0,
+    "frames_both_feet_up": 0
+   },
+   "after": {
+    "travel_m": 16.58,
+    "slid_m": 5.649,
+    "slide_cm_per_m": 34.1,
+    "slide_speed_while_down": 0.591,
+    "share_of_contact_standing_still": 0.79,
+    "worst_m_s": 6.34,
+    "deepest_cm": 0,
+    "frames_both_feet_up": 0
+   },
+   "same_path": true
+  },
+  "run": {
+   "before": {
+    "travel_m": 20.4,
+    "slid_m": 3.433,
+    "slide_cm_per_m": 16.8,
+    "slide_speed_while_down": 1.157,
+    "share_of_contact_standing_still": 0.67,
+    "worst_m_s": 10.87,
+    "deepest_cm": 0,
+    "frames_both_feet_up": 0.25
+   },
+   "after": {
+    "travel_m": 20.4,
+    "slid_m": 2.119,
+    "slide_cm_per_m": 10.4,
+    "slide_speed_while_down": 0.706,
+    "share_of_contact_standing_still": 0.77,
+    "worst_m_s": 9.99,
+    "deepest_cm": 0,
+    "frames_both_feet_up": 0.25
+   },
+   "same_path": true
+  },
+  "stand still": {
+   "before": {
+    "travel_m": 0,
+    "slid_m": 0.002,
+    "slide_cm_per_m": 15.4,
+    "slide_speed_while_down": 0,
+    "share_of_contact_standing_still": 1,
+    "worst_m_s": 0,
+    "deepest_cm": 0,
+    "frames_both_feet_up": 0
+   },
+   "after": {
+    "travel_m": 0,
+    "slid_m": 0.002,
+    "slide_cm_per_m": 15.4,
+    "slide_speed_while_down": 0,
+    "share_of_contact_standing_still": 1,
+    "worst_m_s": 0,
+    "deepest_cm": 0,
+    "frames_both_feet_up": 0
+   },
+   "same_path": true
+  },
+  "start and stop": {
+   "before": {
+    "travel_m": 11.24,
+    "slid_m": 4.804,
+    "slide_cm_per_m": 42.7,
+    "slide_speed_while_down": 0.448,
+    "share_of_contact_standing_still": 0.79,
+    "worst_m_s": 9.99,
+    "deepest_cm": 0,
+    "frames_both_feet_up": 0.03
+   },
+   "after": {
+    "travel_m": 11.24,
+    "slid_m": 5.02,
+    "slide_cm_per_m": 44.6,
+    "slide_speed_while_down": 0.463,
+    "share_of_contact_standing_still": 0.79,
+    "worst_m_s": 11.6,
+    "deepest_cm": 0,
+    "frames_both_feet_up": 0.03
+   },
+   "same_path": true
+  },
+  "turning walk": {
+   "before": {
+    "travel_m": 11.78,
+    "slid_m": 4.012,
+    "slide_cm_per_m": 34.1,
+    "slide_speed_while_down": 0.587,
+    "share_of_contact_standing_still": 0.79,
+    "worst_m_s": 6.3,
+    "deepest_cm": 0,
+    "frames_both_feet_up": 0
+   },
+   "after": {
+    "travel_m": 11.78,
+    "slid_m": 4.012,
+    "slide_cm_per_m": 34.1,
+    "slide_speed_while_down": 0.587,
+    "share_of_contact_standing_still": 0.79,
+    "worst_m_s": 6.3,
+    "deepest_cm": 0,
+    "frames_both_feet_up": 0
+   },
+   "same_path": true
+  },
+  "turning run": {
+   "before": {
+    "travel_m": 27,
+    "slid_m": 3.092,
+    "slide_cm_per_m": 11.5,
+    "slide_speed_while_down": 0.851,
+    "share_of_contact_standing_still": 0.72,
+    "worst_m_s": 9.99,
+    "deepest_cm": 0,
+    "frames_both_feet_up": 0.3
+   },
+   "after": {
+    "travel_m": 27,
+    "slid_m": 2.538,
+    "slide_cm_per_m": 9.4,
+    "slide_speed_while_down": 0.656,
+    "share_of_contact_standing_still": 0.75,
+    "worst_m_s": 9.99,
+    "deepest_cm": 0,
+    "frames_both_feet_up": 0.25
+   },
+   "same_path": true
+  },
+  "about turn": {
+   "before": {
+    "travel_m": 10.58,
+    "slid_m": 3.61,
+    "slide_cm_per_m": 34.1,
+    "slide_speed_while_down": 0.63,
+    "share_of_contact_standing_still": 0.75,
+    "worst_m_s": 6.35,
+    "deepest_cm": 0,
+    "frames_both_feet_up": 0.07
+   },
+   "after": {
+    "travel_m": 10.58,
+    "slid_m": 3.61,
+    "slide_cm_per_m": 34.1,
+    "slide_speed_while_down": 0.63,
+    "share_of_contact_standing_still": 0.75,
+    "worst_m_s": 6.35,
+    "deepest_cm": 0,
+    "frames_both_feet_up": 0.07
+   },
+   "same_path": true
+  },
+  "side steps": {
+   "before": {
+    "travel_m": 7.19,
+    "slid_m": 3.353,
+    "slide_cm_per_m": 46.6,
+    "slide_speed_while_down": 0.671,
+    "share_of_contact_standing_still": 0.77,
+    "worst_m_s": 14.39,
+    "deepest_cm": 0,
+    "frames_both_feet_up": 0.04
+   },
+   "after": {
+    "travel_m": 7.19,
+    "slid_m": 3.353,
+    "slide_cm_per_m": 46.6,
+    "slide_speed_while_down": 0.671,
+    "share_of_contact_standing_still": 0.77,
+    "worst_m_s": 14.39,
+    "deepest_cm": 0,
+    "frames_both_feet_up": 0.04
+   },
+   "same_path": true
+  }
+ },
+ "modes": {
+  "on horseback": {
+   "largestJointDifferenceFromMain": 0
+  },
+  "raid stance": {
+   "largestJointDifferenceFromMain": 0
+  }
+ },
+ "input": {
+  "keyboard": {
+   "start": {
+    "x": -169740.10459785265,
+    "z": -24347.802111212633,
+    "speed": 0,
+    "yaw": 3.141592653589793,
+    "motion": true,
+    "walking": false
+   },
+   "walk": {
+    "x": -169740.10459785265,
+    "z": -24349.85136731142,
+    "speed": 2.3998211894778914,
+    "yaw": 3.141592653589793,
+    "motion": true,
+    "walking": true
+   },
+   "run": {
+    "x": -169740.10459785265,
+    "z": -24351.011934143455,
+    "speed": 5.258930095693801,
+    "yaw": 3.141592653589793,
+    "motion": true,
+    "walking": true
+   },
+   "end": {
+    "x": -169739.8828840225,
+    "z": -24351.47791118161,
+    "speed": 0.009356823567558258,
+    "yaw": 1.82212373908208,
+    "motion": true,
+    "walking": false
+   }
+  },
+  "touch": {
+   "start": {
+    "x": -169740.10459785265,
+    "z": -24347.802111212633,
+    "speed": 0,
+    "yaw": 3.141592653589793,
+    "motion": false,
+    "walking": false
+   },
+   "walk": {
+    "x": -169740.10459785265,
+    "z": -24349.421669143852,
+    "speed": 2.398804618546644,
+    "yaw": 3.141592653589793,
+    "motion": false,
+    "walking": false
+   },
+   "tier": "low",
+   "newFiles": 0
+  }
+ },
+ "fallback": {
+  "human_motion.json": {
+   "tier": "high",
+   "state": "failed",
+   "error": "human_motion.json: 404"
+  },
+  "human-motion.js": {
+   "tier": "high",
+   "state": "failed",
+   "error": "Failed to fetch dynamically imported module: http://127.0.0.1:41343/casino-floor/kc3d/human-motion.js"
+  },
+  "i70-kit.js": {
+   "tier": "low",
+   "state": "failed",
+   "error": "Failed to fetch dynamically imported module: http://127.0.0.1:41343/casino-floor/i70-kit.js"
+  },
+  "human_marcus.glb.gz": {
+   "tier": "low",
+   "state": "original",
+   "error": null
+  },
+  "stops mid-game": "original motion restored"
+ },
+ "tiers": {
+  "software GPU, automatic": {
+   "tier": "low",
+   "state": "original",
+   "error": null,
+   "on": false,
+   "files": [
+    "i70-kit.js"
+   ]
+  },
+  "quality=low": {
+   "tier": "low",
+   "state": "original",
+   "error": null,
+   "on": false,
+   "files": []
+  },
+  "phone, quality=high": {
+   "tier": "low",
+   "state": "original",
+   "error": null,
+   "on": false,
+   "files": []
+  },
+  "skinned bodies off": {
+   "tier": "low",
+   "state": "original",
+   "error": null,
+   "on": false,
+   "files": []
+  }
+ },
+ "auto": {
+  "secondsToDrop": 5.8,
+  "saved": "low",
+  "afterReload": "original, no motion files"
+ },
+ "frames": {
+  "before": [
+   {
+    "software_render_median_ms": 549.9,
+    "p95_ms": 750,
+    "game_step_ms": 0.189
+   },
+   {
+    "software_render_median_ms": 450,
+    "p95_ms": 599.9,
+    "game_step_ms": 0.099
+   }
+  ],
+  "after": [
+   {
+    "software_render_median_ms": 533.3,
+    "p95_ms": 666.6,
+    "game_step_ms": 0.081
+   },
+   {
+    "software_render_median_ms": 516.6,
+    "p95_ms": 1000,
+    "game_step_ms": 0.062
+   }
+  ]
+ },
+ "download": {
+  "files": [
+   "human-motion.js",
+   "human_motion.json"
+  ],
+  "uncompressedBytes": 66386
+ }
+}
