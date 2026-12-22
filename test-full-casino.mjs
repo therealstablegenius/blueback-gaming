@@ -95,5 +95,11 @@ test('I-70 road kit ships only its own small files, keeps the lines where the ga
  for(const low of [{coarse:true,quality:'high'},{touch:true,quality:'high'},{quality:'low'},{saveData:true},{width:800},{cores:2},{memory:2},{maxTexture:4096},{gpu:'Google SwiftShader'}])assert.equal(K.pickTier({...pc,...low}),'low',JSON.stringify(low));
  assert.equal(K.pickTier({...pc,gpu:'SwiftShader',quality:'high'}),'high');
  assert.ok(K.retroGlow(40,0,1)>.99);assert.ok(Math.abs(K.retroGlow(40,1,1)-.35)<1e-9);assert.equal(K.retroGlow(40,0,-1),0);assert.ok(K.retroGlow(300,0,1)<K.retroGlow(100,0,1));
+ // sustained slow frames trip the fallback at any speed; a lone stall or the gap after a hidden tab does not
+ const runs=(w,list)=>list.findIndex(x=>w.frame(x))+1,many=(n,x)=>Array(n).fill(x);
+ for(const x of [.05,.3,.7,1.5,4]){const n=runs(K.slowWatch(),many(400,x));assert.ok(n>0&&n*x<=Math.max(5*x,6+2*x)+1e-6,x+' s frames: '+n);}
+ for(const stall of [.6,3,60])for(const at of [0,5,300])assert.equal(runs(K.slowWatch(),[...many(at,1/60),stall,...many(2000,1/60)]),0,'stall '+stall);
+ assert.equal(runs(K.slowWatch(),many(2000,1/30)),0,'30 fps stays');
+ {const w=K.slowWatch(),again=K.slowWatch();for(let i=0;i<4;i++){assert.equal(w.frame(2),false);again.frame(2);}w.skipNext();assert.equal(w.frame(2),false,'skipped');assert.equal(again.frame(2),true);assert.equal(w.frame(2),true,'counting resumes');}
  const src=readFileSync('axiom0-casino/floor/i70-kit.js','utf8');assert.doesNotMatch(src,/\bst\.\w+\s*(=(?!=)|[-+*/]=|\+\+|--)/);assert.doesNotMatch(src,/Math\.random|fetch\(|localStorage/);
 });

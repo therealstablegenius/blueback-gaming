@@ -27,6 +27,23 @@ export function retroGlow(dist, offAxis, facing) {
   return 0.35 + 0.65 * (1 - smooth(0.1, 0.6, offAxis)) * smooth(0, 0.5, facing) * Math.min(1, 75 / Math.max(dist, 1));
 }
 
+/** Watches real frame times (seconds, never clamped) and says when a machine is too slow for the kit: more than half the
+ *  frames under 28 a second, judged once at least 5 frames and 6 seconds have passed not counting the longest frame.
+ *  Any frame counts however slow, but one long stall can neither fill the window nor decide it. */
+export function slowWatch(limit = 1 / 28, span = 6) {
+  let times = [], total = 0, longest = 0, skip = false;
+  return {
+    skipNext() { skip = true; }, // the gap while the page was hidden is not a frame
+    frame(raw) {
+      if (skip) { skip = false; return false; }
+      times.push(raw); total += raw; longest = Math.max(longest, raw);
+      if (times.length < 5 || total - longest < span) return false;
+      const middle = times.sort((a, b) => a - b)[times.length >> 1]; times = []; total = longest = 0;
+      return middle > limit;
+    },
+  };
+}
+
 /* GLSL shared by asphalt and grass: world position plus a cheap value noise to break up tile repeats. */
 const NOISE = `varying vec3 vKitW;
 float kitH(vec2 p){ vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }

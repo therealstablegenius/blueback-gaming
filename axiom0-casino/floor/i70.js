@@ -590,26 +590,26 @@ requestAnimationFrame(loop);
 /* ---------------- high graphics: the photoreal road kit (i70-kit.js). Looks only; it reads st and never writes it.
  * Desktops that can take it load it when the page is idle. Phones, slow machines and any failed file keep the look above. */
 let kit = null; const gfx = { tier: 'low', state: 'original', error: null };
-const slow = { t: 0, n: 0 }; // sustained frame time after the switch
+let watch = null; // slowWatch: sustained slow frames after the switch
 function dropKit(why, error = null) { gfx.state = why; gfx.error = error && String(error.message || error); const k = kit; kit = null; try { k?.dispose(); } catch { /* the original look is already back */ } }
 function kitFrame(raw) {
   try { kit.update(st, player); } catch (e) { console.warn('I-70 road kit stopped; original look restored.', e.message); return dropKit('failed', e); }
-  if (params.get('quality') === 'high' || document.hidden || raw > 0.5) return;
-  slow.t += raw; slow.n++; // under 28 frames a second across 6 seconds: go back to the original look for this visit
-  if (slow.t > 6) { if (slow.t / slow.n > 1 / 28) { try { sessionStorage.setItem('bb-i70-gfx', 'low'); } catch { /* */ } dropKit('too slow'); } slow.t = slow.n = 0; }
+  if (params.get('quality') === 'high' || !watch.frame(raw)) return; // raw is the real frame time; only dt is capped
+  try { sessionStorage.setItem('bb-i70-gfx', 'low'); } catch { /* */ } dropKit('too slow'); // for the rest of this visit
 }
+document.addEventListener('visibilitychange', () => { if (!document.hidden) watch?.skipNext(); });
 async function loadKit() {
   if (coarse || params.has('touch') || params.get('quality') === 'low') return;
   try {
     let quality = params.get('quality'); try { quality ??= sessionStorage.getItem('bb-i70-gfx'); } catch { /* */ }
-    const { pickTier, loadRoadKit } = await import('./i70-kit.js'), gl = renderer.getContext(), ext = gl.getExtension('WEBGL_debug_renderer_info');
+    const { pickTier, loadRoadKit, slowWatch } = await import('./i70-kit.js'), gl = renderer.getContext(), ext = gl.getExtension('WEBGL_debug_renderer_info');
     gfx.tier = pickTier({ quality, coarse, width: innerWidth, cores: navigator.hardwareConcurrency || 0, memory: navigator.deviceMemory ?? null, saveData: !!navigator.connection?.saveData, maxTexture: renderer.capabilities.maxTextureSize, gpu: String(gl.getParameter(ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER)) });
     if (gfx.tier !== 'high') return;
     gfx.state = 'loading';
     const k = await loadRoadKit({ THREE, renderer, scene, camera, NIGHT, pos, curve, length: L, scale: S, rivers: RIVERS, legacy: { roads, ground, postMat, panels: [...gantries, ...markers.map((m) => ({ g: m.g, panel: m.plate }))] } });
     try { k.apply(); k.update(st, player); const ready = renderer.compileAsync(scene, camera); k.revert(); await ready; k.apply(); } // shaders compile off to the side, then one switch
     catch (e) { k.dispose(); throw e; }
-    kit = k; gfx.state = 'high';
+    watch = slowWatch(); kit = k; gfx.state = 'high';
   } catch (e) { console.warn('I-70 road kit unavailable; original look kept.', e.message); dropKit('failed', e); }
 }
 { const idle = () => (window.requestIdleCallback ? requestIdleCallback(loadKit, { timeout: 2500 }) : setTimeout(loadKit, 400)); document.readyState === 'complete' ? idle() : addEventListener('load', idle, { once: true }); }
