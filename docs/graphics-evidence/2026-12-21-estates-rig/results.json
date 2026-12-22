@@ -1,0 +1,512 @@
+[
+  {
+    "version": "before",
+    "profile": "desktop",
+    "stage": "isolated model",
+    "idle": {
+      "render": {
+        "frame": 1,
+        "calls": 60,
+        "triangles": 7456,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 60,
+        "textures": 1
+      },
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "canvas": [
+        960,
+        540
+      ],
+      "reduced": true,
+      "hip": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "riderY": 1.323,
+      "rig": 0
+    },
+    "gait": {
+      "render": {
+        "frame": 31,
+        "calls": 60,
+        "triangles": 7456,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 60,
+        "textures": 1
+      },
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "canvas": [
+        960,
+        540
+      ],
+      "reduced": true,
+      "hip": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "riderY": 1.323,
+      "rig": 0
+    },
+    "frameMs": {
+      "p50": 16.699999999999818,
+      "p95": 16.700000000000273,
+      "max": 16.800000000000182,
+      "samples": 40
+    }
+  },
+  {
+    "version": "after",
+    "profile": "desktop",
+    "stage": "isolated model",
+    "idle": {
+      "render": {
+        "frame": 1,
+        "calls": 88,
+        "triangles": 10724,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 88,
+        "textures": 1
+      },
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "canvas": [
+        960,
+        540
+      ],
+      "reduced": true,
+      "hip": [
+        [
+          -0.7798007408001332,
+          0.21766979407413173,
+          -0.5197644524907378
+        ],
+        [
+          -0.7798007408001332,
+          -0.21766979407413173,
+          0.5197644524907378
+        ]
+      ],
+      "riderY": 1.069725842696629,
+      "rig": 4
+    },
+    "gait": {
+      "render": {
+        "frame": 31,
+        "calls": 88,
+        "triangles": 10724,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 88,
+        "textures": 1
+      },
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "canvas": [
+        960,
+        540
+      ],
+      "reduced": true,
+      "hip": [
+        [
+          -0.7798007408001332,
+          0.21766979407413173,
+          -0.5197644524907378
+        ],
+        [
+          -0.7798007408001332,
+          -0.21766979407413173,
+          0.5197644524907378
+        ]
+      ],
+      "riderY": 1.069725842696629,
+      "rig": 4
+    },
+    "frameMs": {
+      "p50": 16.699999999999818,
+      "p95": 16.700000000000273,
+      "max": 33.40000000000009,
+      "samples": 40
+    }
+  },
+  {
+    "version": "before",
+    "profile": "mobile",
+    "stage": "isolated model",
+    "idle": {
+      "render": {
+        "frame": 1,
+        "calls": 60,
+        "triangles": 7456,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 60,
+        "textures": 1
+      },
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "canvas": [
+        390,
+        844
+      ],
+      "reduced": true,
+      "hip": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "riderY": 1.323,
+      "rig": 0
+    },
+    "gait": {
+      "render": {
+        "frame": 31,
+        "calls": 60,
+        "triangles": 7456,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 60,
+        "textures": 1
+      },
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "canvas": [
+        390,
+        844
+      ],
+      "reduced": true,
+      "hip": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "riderY": 1.323,
+      "rig": 0
+    },
+    "frameMs": {
+      "p50": 16.699999999999818,
+      "p95": 16.800000000000182,
+      "max": 50.100000000000364,
+      "samples": 40
+    }
+  },
+  {
+    "version": "after",
+    "profile": "mobile",
+    "stage": "isolated model",
+    "idle": {
+      "render": {
+        "frame": 1,
+        "calls": 86,
+        "triangles": 10388,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 88,
+        "textures": 1
+      },
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "canvas": [
+        390,
+        844
+      ],
+      "reduced": true,
+      "hip": [
+        [
+          -0.7798007408001332,
+          0.21766979407413173,
+          -0.5197644524907378
+        ],
+        [
+          -0.7798007408001332,
+          -0.21766979407413173,
+          0.5197644524907378
+        ]
+      ],
+      "riderY": 1.069725842696629,
+      "rig": 4
+    },
+    "gait": {
+      "render": {
+        "frame": 31,
+        "calls": 86,
+        "triangles": 10388,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 88,
+        "textures": 1
+      },
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "canvas": [
+        390,
+        844
+      ],
+      "reduced": true,
+      "hip": [
+        [
+          -0.7798007408001332,
+          0.21766979407413173,
+          -0.5197644524907378
+        ],
+        [
+          -0.7798007408001332,
+          -0.21766979407413173,
+          0.5197644524907378
+        ]
+      ],
+      "riderY": 1.069725842696629,
+      "rig": 4
+    },
+    "frameMs": {
+      "p50": 16.699999999999818,
+      "p95": 16.700000000000273,
+      "max": 16.799999999999955,
+      "samples": 40
+    }
+  },
+  {
+    "profile": "desktop",
+    "stage": "actual game, offline flat low quality",
+    "start": {
+      "x": -169658.23651646645,
+      "z": -24347.07739920053,
+      "speed": 0,
+      "mode": "estate",
+      "horse": "arabian",
+      "saddle": true,
+      "leg": [
+        -0.7698783172609284,
+        0.21918987182488353,
+        -0.5303902034375941
+      ],
+      "render": {
+        "frame": 18,
+        "calls": 639,
+        "triangles": 47356,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 1498,
+        "textures": 14
+      },
+      "canvas": [
+        960,
+        540
+      ],
+      "viewport": [
+        960,
+        540
+      ],
+      "docWidth": 960
+    },
+    "moved": {
+      "x": -169658.2652686829,
+      "z": -24347.216014485053,
+      "speed": 1.705799999999991,
+      "mode": "estate",
+      "horse": "arabian",
+      "saddle": true,
+      "leg": [
+        -0.7698783172609284,
+        0.21918987182488353,
+        -0.5303902034375941
+      ],
+      "render": {
+        "frame": 22,
+        "calls": 639,
+        "triangles": 47356,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 1498,
+        "textures": 14
+      },
+      "canvas": [
+        960,
+        540
+      ],
+      "viewport": [
+        960,
+        540
+      ],
+      "docWidth": 960
+    },
+    "dismounted": {
+      "x": -169659.7329237242,
+      "z": -24347.39851328958,
+      "speed": 0,
+      "mode": "estate",
+      "leg": [
+        0,
+        0,
+        0
+      ],
+      "render": {
+        "frame": 34,
+        "calls": 638,
+        "triangles": 47276,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 1498,
+        "textures": 14
+      },
+      "canvas": [
+        960,
+        540
+      ],
+      "viewport": [
+        960,
+        540
+      ],
+      "docWidth": 960
+    }
+  },
+  {
+    "profile": "mobile",
+    "stage": "actual game, offline flat low quality",
+    "start": {
+      "x": -169658.23651646645,
+      "z": -24347.07739920053,
+      "speed": 0,
+      "mode": "estate",
+      "horse": "arabian",
+      "saddle": true,
+      "leg": [
+        -0.7698783172609284,
+        0.21918987182488353,
+        -0.5303902034375941
+      ],
+      "render": {
+        "frame": 22,
+        "calls": 208,
+        "triangles": 21826,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 1294,
+        "textures": 7
+      },
+      "canvas": [
+        390,
+        844
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "docWidth": 390
+    },
+    "moved": {
+      "x": -169658.30583062797,
+      "z": -24347.41156481982,
+      "speed": 2.5601562500000004,
+      "mode": "estate",
+      "horse": "arabian",
+      "saddle": true,
+      "leg": [
+        -0.7698783172609284,
+        0.21918987182488353,
+        -0.5303902034375941
+      ],
+      "render": {
+        "frame": 31,
+        "calls": 208,
+        "triangles": 21826,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 1294,
+        "textures": 7
+      },
+      "canvas": [
+        390,
+        844
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "docWidth": 390
+    },
+    "dismounted": {
+      "x": -169659.84032230848,
+      "z": -24347.91628503557,
+      "speed": 0,
+      "mode": "estate",
+      "leg": [
+        0,
+        0,
+        0
+      ],
+      "render": {
+        "frame": 49,
+        "calls": 193,
+        "triangles": 20022,
+        "points": 0,
+        "lines": 0
+      },
+      "memory": {
+        "geometries": 1294,
+        "textures": 7
+      },
+      "canvas": [
+        390,
+        844
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "docWidth": 390
+    }
+  }
+]

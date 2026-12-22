@@ -8,7 +8,7 @@
  *  Riders, the team, the wagon and the patrol all stand on the real ground (height(x, z)).
  */
 import * as THREE from './three.module.js';
-import { buildHuman, animateHuman } from './truth-ave-humans.js';
+import { buildHuman } from './truth-ave-humans.js';
 
 const M = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.6, ...o });
 const cyl = (r1, r2, h, mat, x = 0, y = 0, z = 0, seg = 10) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(r1, r2, h, seg), mat); m.position.set(x, y, z); m.castShadow = true; return m; };
@@ -28,36 +28,166 @@ export const BREEDS = Object.freeze({
 export const PET_NAMES = { pony: 'Biscuit', mini: 'Pepper' };
 export const STABLE = ['arabian', 'arabianWhite', 'thoroughbred', 'quarter', 'clydesdale', 'clydesdale', 'pony', 'mini'];
 
+// Original procedural mesh rig; dimensions in unscaled horse-local metres.
+const UPPER = 0.64, LOWER = 0.64, ANKLE_Y = 0.07, HIP_Y = 1.3;
+const SEAT_Y = 1.98, SEAT_Z = -0.12;
+const oval = (mat, x, y, z, sx, sy, sz) => {
+  const m = new THREE.Mesh(new THREE.SphereGeometry(1, 12, 8), mat);
+  m.position.set(x, y, z); m.scale.set(sx, sy, sz); return m;
+};
+const motionPreference = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : null;
+const offsetsWalk = [0.25, 0.75, 0, 0.5], offsetsTrot = [0, 0.5, 0.5, 0], offsetsFast = [0.50, 0.65, 0.15, 0];
+const cycleMix = (a, b, k) => a + ((((b - a + 1.5) % 1) - 0.5) * k);
+const mix = THREE.MathUtils.lerp;
+
+function makeSaddle() {
+  const saddle = new THREE.Group(), leather = M(0x382117, { roughness: 0.72 }), pad = M(0x343d42, { roughness: 0.96 }), steel = M(0x88827a, { metalness: 0.75, roughness: 0.35 });
+  saddle.add(oval(pad, 0, 1.85, SEAT_Z, 0.48, 0.12, 0.55));
+  saddle.add(oval(leather, 0, 1.94, SEAT_Z, 0.31, 0.04, 0.42));
+  saddle.add(oval(leather, 0, 1.96, SEAT_Z - 0.36, 0.26, 0.10, 0.12));
+  saddle.add(oval(leather, 0, 1.96, SEAT_Z + 0.34, 0.22, 0.09, 0.12));
+  const stirrups = [-1, 1].map((side) => {
+    const strap = box(0.025, 1, 0.075, leather);
+    const loop = new THREE.Mesh(new THREE.TorusGeometry(0.112, 0.014, 6, 16), steel);
+    loop.rotation.y = Math.PI / 2; loop.scale.set(1.2, 0.8, 1);
+    saddle.add(strap, loop); return { strap, loop, side };
+  });
+  saddle.visible = false; saddle.userData.stirrups = stirrups;
+  return saddle;
+}
+
 export function buildHorseBreed(breed) {
   const b = BREEDS[breed], g = new THREE.Group(), coat = M(b.coat, { roughness: 0.5 }), dark = M(b.mane), legs = [];
   const white = M(0xf1ede4, { roughness: 0.9 });
-  const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.42, 1.3, 6, 12), coat); body.rotation.x = Math.PI / 2; body.position.y = 1.45; g.add(body);
-  const neck = new THREE.Mesh(new THREE.CapsuleGeometry(0.22, 0.75, 4, 10), coat); neck.position.set(0, 1.95, 0.85); neck.rotation.x = -0.75; g.add(neck);
+  const body = oval(coat, 0, 1.45, -0.06, 0.42, 0.43, 0.95);
+  g.add(body, oval(coat, 0, 1.46, 0.60, 0.35, 0.48, 0.40), oval(coat, 0, 1.49, -0.64, 0.39, 0.44, 0.43));
+  // A broad chest narrows toward the poll; the forward neck tilt actually meets
+  // the head (the previous rearward tilt left a visibly broken silhouette).
+  const neck = cyl(0.155, 0.30, 0.98, coat, 0, 1.96, 0.89, 16);
+  neck.rotation.x = 0.70; g.add(neck);
   const head = new THREE.Group(); head.position.set(0, 2.32, 1.2);
-  const skull = new THREE.Mesh(new THREE.CapsuleGeometry(0.15, 0.5, 4, 10), coat); skull.rotation.x = Math.PI / 2 + 0.55; skull.position.z = 0.18; head.add(skull);
+  const skull = oval(coat, 0, -0.025, 0.15, 0.155, 0.18, 0.32); skull.rotation.x = 0.50; head.add(skull);
   if (b.blaze) { const bl = box(0.06, 0.04, 0.5, white, 0, 0.1, 0.25); bl.rotation.x = 0.55; head.add(bl); }
   for (const s of [-1, 1]) { const ear = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.16, 6), coat); ear.position.set(0.08 * s, 0.2, -0.02); head.add(ear); }
-  g.add(head);
-  const mane = box(0.08, 0.16, 0.85, dark, 0, 2.18, 0.72); mane.rotation.x = -0.75; g.add(mane);
-  const tail = new THREE.Mesh(new THREE.CapsuleGeometry(0.07, 0.75, 4, 8), dark); tail.position.set(0, 1.25, -1.15); tail.rotation.x = 0.5; g.add(tail);
-  for (const [x, z] of [[-0.24, 0.62], [0.24, 0.62], [-0.24, -0.62], [0.24, -0.62]]) {
-    const hip = new THREE.Group(); hip.position.set(x, 1.3, z);
-    hip.add(cyl(0.08, 0.06, 1.28, coat, 0, -0.64, 0, 8));
-    if (b.feathers) hip.add(cyl(0.12, 0.16, 0.42, white, 0, -1.05, 0, 10)); // the Clydesdale's white feathered legs
-    hip.add(cyl(0.08, 0.09, 0.1, M(0x1a1410), 0, -1.25, 0, 8));
-    g.add(hip); legs.push(hip);
+  const eyeMat = M(0x17100c, { roughness: 0.24 }), muzzleMat = M(0x302824, { roughness: 0.82 });
+  head.add(oval(coat, 0, 0.11, 0.06, 0.16, 0.16, 0.21));
+  head.add(oval(b.blaze || breed === 'arabianWhite' ? white : muzzleMat, 0, -0.16, 0.38, 0.145, 0.115, 0.15));
+  for (const side of [-1, 1]) {
+    head.add(oval(eyeMat, side * 0.145, 0.08, 0.13, 0.024, 0.032, 0.035));
+    head.add(oval(eyeMat, side * 0.106, -0.13, 0.46, 0.024, 0.022, 0.032));
   }
+  g.add(head);
+  const mane = oval(dark, 0, 2.11, 0.70, 0.065, 0.49, 0.105); mane.rotation.x = 0.70; g.add(mane);
+  const tail = new THREE.Mesh(new THREE.CapsuleGeometry(0.07, 0.75, 4, 8), dark); tail.position.set(0, 1.25, -1.15); tail.rotation.x = 0.5; g.add(tail);
+  const legRig = [], hoofMat = M(0x25201c, { roughness: 0.83 });
+  for (const [x, z] of [[-0.24, 0.62], [0.24, 0.62], [-0.24, -0.62], [0.24, -0.62]]) {
+    const hind = z < 0, hip = new THREE.Group(); hip.position.set(x, HIP_Y, z);
+    // Tapered upper limb and narrower cannon bone; rear muscle volume differs from the foreleg.
+    hip.add(oval(coat, 0, -0.07, 0, hind ? 0.17 : 0.135, 0.30, hind ? 0.23 : 0.16));
+    hip.add(cyl(hind ? 0.12 : 0.095, 0.069, UPPER, coat, 0, -UPPER / 2, 0, 10));
+    const knee = new THREE.Group(); knee.position.y = -UPPER; hip.add(knee);
+    knee.add(oval(coat, 0, 0, 0, 0.075, 0.092, 0.079));
+    knee.add(cyl(0.059, 0.043, LOWER, coat, 0, -LOWER / 2, 0, 10));
+    if (b.feathers) knee.add(cyl(0.085, 0.14, 0.34, white, 0, -LOWER + 0.17, 0, 10));
+    const hoof = new THREE.Group(); hoof.position.y = -LOWER; knee.add(hoof);
+    hoof.add(cyl(0.064, 0.087, 0.105, hoofMat, 0, -0.0175, 0.024, 10));
+    g.add(hip); legs.push(hip); legRig.push({ hip, knee, hoof, hind, side: Math.sign(x) });
+  }
+  const saddle = b.role !== 'pet' ? makeSaddle() : null;
+  if (saddle) g.add(saddle);
   g.scale.setScalar(b.scale);
   g.traverse((o) => { if (o.isMesh) o.castShadow = true; });
-  g.userData = { legs, head, kind: 'horse', breed, speed: b.walk * 0.35, name: PET_NAMES[breed] || b.name };
+  g.userData = { legs, legRig, head, tail, saddle, kind: 'horse', breed, speed: b.walk * 0.35, name: PET_NAMES[breed] || b.name };
+  gait(g, 0, 0);
   return g;
 }
 
-/** Leg swing for a horse moving at `speed` m/s (trot and gallop cadence). */
+/** Two-link sagittal IK. The stance hoof is held on the local ground plane;
+ * the opposite bend direction gives the front carpus and rear hock distinct silhouettes. */
+function placeHoof(l, z, y) {
+  const d = clamp(Math.hypot(z, y), 0.03, UPPER + LOWER - 0.00001);
+  const bend = (l.hind ? -1 : 1) * Math.acos(clamp((d * d - UPPER * UPPER - LOWER * LOWER) / (2 * UPPER * LOWER), -1, 1));
+  l.hip.rotation.x = Math.atan2(-z, -y) - Math.atan2(LOWER * Math.sin(bend), UPPER + LOWER * Math.cos(bend));
+  l.knee.rotation.x = bend;
+  l.hoof.rotation.x = -l.hip.rotation.x - bend;
+}
+
+/** Four-beat walk, diagonal trot and staggered fast gait. Phase is accumulated
+ * rather than multiplied by a changing cadence, avoiding animation jumps on acceleration.
+ * This is local procedural locomotion, not motion capture or terrain-aware hoof IK. */
 export function gait(h, t, speed) {
-  const u = h.userData, f = speed > 10 ? 12 : speed > 4 ? 9 : 6, amp = speed > 0.2 ? clamp(0.35 + speed * 0.025, 0.35, 0.7) : 0;
-  u.legs.forEach((l, i) => { l.rotation.x = Math.sin(t * f + (i % 2 ? Math.PI : 0) + (i > 1 ? Math.PI / 2 : 0)) * amp; });
-  u.head.rotation.x = speed > 10 ? -0.15 : 0;
+  const u = h.userData, v = Math.max(0, speed);
+  const trot = clamp((v - 2.8) / 2.8, 0, 1), fast = clamp((v - 7) / 4, 0, 1);
+  const hz = mix(mix(1.05, 1.8, trot), 2.45, fast);
+  const dt = clamp(t - (u.gaitTime ?? t), 0, 0.1);
+  u.gaitTime = t; u.gaitPhase = ((u.gaitPhase ?? 0) + dt * hz) % 1;
+  const activity = clamp(v / 1.2, 0, 1);
+  const stance = mix(mix(0.66, 0.54, trot), 0.43, fast);
+  const stride = activity * mix(0.21, 0.30, Math.min(1, v / 10));
+  const lift = activity * mix(0.08, 0.34, Math.min(1, v / 15));
+  u.legRig.forEach((l, i) => {
+    const offset = cycleMix(cycleMix(offsetsWalk[i], offsetsTrot[i], trot), offsetsFast[i], fast);
+    const phase = (u.gaitPhase + offset + 1) % 1;
+    const swing = phase > stance, p = swing ? (phase - stance) / (1 - stance) : phase / stance;
+    const z = swing ? mix(-stride, stride, p * p * (3 - 2 * p)) : mix(stride, -stride, p);
+    const y = ANKLE_Y - HIP_Y + (swing ? lift * Math.sin(Math.PI * p) ** 2 : 0);
+    placeHoof(l, z, y);
+  });
+  const bob = motionPreference?.matches ? 0 : Math.sin(u.gaitPhase * 2 * Math.PI) * activity;
+  u.head.rotation.x = -0.12 * fast + 0.037 * bob;
+  u.tail.rotation.z = 0.11 * bob;
+}
+
+// Reusable scratch space: no per-frame vector/geometry allocation.
+const seat = new THREE.Vector3(), q = new THREE.Quaternion(), qParent = new THREE.Quaternion();
+const down = new THREE.Vector3(0, -1, 0), target = new THREE.Vector3(), axis = new THREE.Vector3(), bend = new THREE.Vector3(), kneeAt = new THREE.Vector3(), upperDir = new THREE.Vector3(), lowerDir = new THREE.Vector3(), inv = new THREE.Quaternion();
+/** Seat the pelvis on the saddle; solve both legs towards adjustable stirrups.
+ * Only the visual rig is changed, independently of the player/horse gameplay coordinates. */
+export function seatMountedRider(rider, horse, speed = 0) {
+  const r = rider.userData.rig, saddle = horse.userData.saddle;
+  if (!r || !saddle) return;
+  const sc = horse.scale.x, running = clamp(speed / 15, 0, 1);
+  saddle.visible = true;
+  // The pelvis lower edge, rather than the avatar's feet, contacts the seat.
+  r.hips.position.y = 0.98 * r.s; r.hips.rotation.set(0, 0, 0);
+  const pelvisY = SEAT_Y + 0.119 * r.s * r.bulk / sc;
+  horse.localToWorld(seat.set(0, pelvisY, SEAT_Z));
+  if (rider.parent) rider.parent.worldToLocal(seat);
+  rider.position.copy(seat); rider.position.y -= r.hips.position.y;
+  horse.getWorldQuaternion(q);
+  if (rider.parent) { rider.parent.getWorldQuaternion(qParent); q.premultiply(qParent.invert()); }
+  rider.quaternion.copy(q);
+  r.spine.rotation.set(0.08 + 0.19 * running, 0, 0); r.chestJ.rotation.set(0, 0, 0); r.chestJ.scale.setScalar(1);
+  r.neck.rotation.set(-0.05 - 0.11 * running, 0, 0);
+  r.arms.forEach((A) => { A.sh.rotation.set(-0.75, 0, A.side * 0.10); A.elbow.rotation.set(-0.75, 0, 0); });
+  r.legs.forEach((L, i) => {
+    const side = L.side, a = 0.44 * r.s, b = 0.45 * r.s;
+    // Target boot at the horse flank. The knee projects forward in its bending plane.
+    target.set(side * 0.49 * sc, -0.58 * r.s, 0.035 * r.s).sub(L.hip.position);
+    const dist = clamp(target.length(), 0.05, a + b - 0.001);
+    axis.copy(target).normalize(); target.copy(axis).multiplyScalar(dist);
+    const along = (a * a - b * b + dist * dist) / (2 * dist);
+    bend.set(side * 0.18, 0, 1); bend.addScaledVector(axis, -bend.dot(axis)).normalize();
+    kneeAt.copy(axis).multiplyScalar(along).addScaledVector(bend, Math.sqrt(Math.max(0, a * a - along * along)));
+    upperDir.copy(kneeAt).normalize(); lowerDir.copy(target).sub(kneeAt).normalize();
+    L.hip.quaternion.setFromUnitVectors(down, upperDir);
+    inv.copy(L.hip.quaternion).invert();
+    L.knee.quaternion.setFromUnitVectors(down, lowerDir.applyQuaternion(inv));
+    L.ankle.quaternion.copy(L.hip.quaternion).multiply(L.knee.quaternion).invert();
+    const { strap, loop } = saddle.userData.stirrups[i];
+    target.add(L.hip.position);
+    const stirrupY = pelvisY + (target.y - 0.045 * r.s) / sc;
+    loop.position.set(target.x / sc, stirrupY, SEAT_Z + (target.z + 0.06 * r.s) / sc);
+    strap.position.set(loop.position.x, (1.91 + stirrupY) / 2, loop.position.z);
+    strap.scale.y = Math.max(0.05, 1.91 - stirrupY);
+  });
+}
+
+export function releaseMountedRider(rider, horse) {
+  if (horse?.userData.saddle) horse.userData.saddle.visible = false;
+  const r = rider.userData.rig; if (!r) return;
+  r.legs.forEach((L) => { L.hip.rotation.set(0, 0, 0); L.knee.rotation.set(0, 0, 0); L.ankle.rotation.set(0, 0, 0); });
+  r.arms.forEach((A) => { A.sh.rotation.set(0, 0, 0); A.elbow.rotation.set(0, 0, 0); });
 }
 
 /** The hay wagon: bed, four wheels, the driver's bench, a load of hay; hitched to a pair of Clydesdales. */
@@ -83,10 +213,10 @@ export function buildMountedOfficer() {
   h.traverse((o) => { if (o.isMesh && o.material.color && o.material.color.getHex() === 0x8a4a22) o.material = M(0x1b1714, { roughness: 0.5 }); });
   g.add(h);
   const rider = buildHuman({ height: 1.8, build: 'strong', skin: 0x6b4430, top: 0x1d2a44, jacket: 0x1d2a44, legs: 0x0f172a, shoes: 0x0a0a0a, hair: 0x120d0a });
-  rider.position.set(0, 1.35, 0.05); g.add(rider);
-  const hat = cyl(0.17, 0.2, 0.14, M(0x0f172a), 0, 3.25, 0.05, 12); g.add(hat);
-  const badge = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 6), new THREE.MeshBasicMaterial({ color: 0xf5d58a })); badge.position.set(0, 2.75, 0.3); g.add(badge);
-  const light = new THREE.Mesh(new THREE.SphereGeometry(0.09, 8, 6), new THREE.MeshBasicMaterial({ color: 0x3b82f6 })); light.position.set(0.25, 2.4, -0.1); g.add(light);
+  g.add(rider); seatMountedRider(rider, h);
+  const hat = cyl(0.17, 0.2, 0.14, M(0x0f172a), 0, 0.23, 0, 12); rider.userData.rig.head.add(hat);
+  const badge = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 6), new THREE.MeshBasicMaterial({ color: 0xf5d58a })); badge.position.set(0.1, 0.17, 0.14); rider.userData.rig.chestJ.add(badge);
+  const light = new THREE.Mesh(new THREE.SphereGeometry(0.09, 8, 6), new THREE.MeshBasicMaterial({ color: 0x3b82f6 })); light.position.set(0.25, 0.12, -0.1); rider.userData.rig.chestJ.add(light);
   g.userData = { horse: h, rider, light, x: 0, z: 0, yaw: 0, v: 0 };
   return g;
 }
@@ -127,7 +257,7 @@ export class MountedPatrol {
       const target = d < 6 ? Math.min(s.top, pSpeed + 0.5) : s.top; s.v += clamp(target - s.v, -6 * dt, 4 * dt);
       s.x += Math.sin(s.yaw) * s.v * dt; s.z += Math.cos(s.yaw) * s.v * dt;
       u.position.set(s.x, this.ground(s.x, s.z), s.z); u.rotation.y = s.yaw;
-      gait(s.horse || u.userData.horse, t, s.v); animateHuman(u.userData.rider, dt, 0, 0.4);
+      gait(s.horse, t, s.v); seatMountedRider(s.rider, s.horse, s.v);
       u.userData.light.visible = Math.floor(t * 4) % 2 === 0;
       if (d < 4.5) alongside = true;
     }
@@ -164,7 +294,7 @@ export class PatrolBeat {
       s.yaw += wrap(Math.atan2(dx, dz) - s.yaw) * Math.min(1, dt * 1.5);
       s.x += Math.sin(s.yaw) * s.v * dt; s.z += Math.cos(s.yaw) * s.v * dt;
       u.position.set(s.x, this.ground(s.x, s.z), s.z); u.rotation.y = s.yaw;
-      gait(s.horse, t, s.v); animateHuman(s.rider, dt, 0, 0);
+      gait(s.horse, t, s.v); seatMountedRider(s.rider, s.horse, s.v);
       if (Math.hypot(px - s.x, pz - s.z) < r && t - s.greeted > 60) { s.greeted = t; near = u; }
     }
     return near;

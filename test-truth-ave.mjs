@@ -686,6 +686,51 @@ test('the stable: breeds with real roles, the Clydesdale team, the Mounted Patro
  assert.match(w, /STABLE\.forEach/); assert.match(fs.readFileSync('axiom0-casino/floor/estates.html', 'utf8'), /id="es-stable"/);
 });
 
+test('Estates horse gait keeps stance hooves level and mounted riders sit, then reset on dismount', async () => {
+ const H = await floor('estate-horses.js'), human = await floor('truth-ave-humans.js'), T = await import(three);
+ const scene = new T.Group(), pos = new T.Vector3();
+ for (const [breed, def] of Object.entries(H.BREEDS)) {
+   const horse = H.buildHorseBreed(breed); scene.add(horse);
+   assert.equal(horse.userData.legRig.length, 4);
+   let lift = 0, planted = 0;
+   for (let frame = 0; frame < 180; frame++) {
+     H.gait(horse, frame / 60, frame < 40 ? 0 : (frame < 100 ? def.walk : def.gallop));
+     for (const l of horse.userData.legRig) {
+       l.hoof.getWorldPosition(pos);
+       const local = horse.worldToLocal(pos);
+       assert.ok(local.y >= 0.0699, breed + ' hoof penetrates ground');
+       assert.ok(Math.abs(local.x - l.hip.position.x) < 1e-6);
+       assert.ok(Number.isFinite(l.knee.rotation.x) && Math.abs(l.knee.rotation.x) > 0.01);
+       assert.ok(l.hind ? l.knee.rotation.x < 0 : l.knee.rotation.x > 0);
+       if (Math.abs(local.y - 0.07) < 1e-5) planted++;
+       lift = Math.max(lift, local.y - 0.07);
+     }
+   }
+   assert.ok(lift > 0.07 && planted > 150, breed + ' stance and swing');
+   if (def.role === 'pet') { assert.equal(horse.userData.saddle, null); continue; }
+   const rider = human.buildHuman({height:1.8, build:'strong'}); scene.add(rider);
+   horse.position.set(14, 3, -27); horse.rotation.y = 1.25;
+   H.seatMountedRider(rider, horse, def.gallop);
+   const r = rider.userData.rig;
+   assert.ok(horse.userData.saddle.visible);
+   r.hips.getWorldPosition(pos); horse.worldToLocal(pos);
+   assert.ok(Math.abs(pos.y - (1.98 + 0.119 * r.s * r.bulk / def.scale)) < 1e-5);
+   for (const [i, l] of r.legs.entries()) {
+     l.ankle.getWorldPosition(pos); horse.worldToLocal(pos);
+     const loop = horse.userData.saddle.userData.stirrups[i].loop.position;
+     assert.ok(Math.abs(pos.x-loop.x) < 1e-5 && Math.abs(pos.y-loop.y-0.045*r.s/def.scale) < 1e-5);
+     assert.ok(Math.abs(pos.x) > 0.42, breed + ' feet straddle horse');
+   }
+   H.releaseMountedRider(rider, horse); human.animateHuman(rider, 1/60, 2);
+   assert.ok(!horse.userData.saddle.visible);
+   for (const l of r.legs) assert.ok(Math.abs(l.hip.rotation.z) < 1e-8 && Math.abs(l.knee.rotation.z) < 1e-8);
+ }
+ const officer = H.buildMountedOfficer(); officer.position.set(-2, 5, 3); officer.rotation.y = -2;
+ H.seatMountedRider(officer.userData.rider, officer.userData.horse, 5);
+ officer.userData.rider.userData.rig.hips.getWorldPosition(pos); officer.userData.horse.worldToLocal(pos);
+ assert.ok(pos.y > 2.05 && pos.y < 2.2, 'parented officer remains seated after world transform');
+});
+
 test('Ezmerelda co-pilot, music by place, horse-chase soundtrack and sounds', async () => {
  const fs = await import('node:fs');
  const src = fs.readFileSync('axiom0-casino/floor/ez-copilot.js', 'utf8');

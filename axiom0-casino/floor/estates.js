@@ -19,7 +19,7 @@ import { createCopilot } from './ez-copilot.js';
 import * as THREE from './three.module.js';
 import { ESTATES, ESTATE, runwayOf, deeds, buyDeed, priceOf, DEED_PRICE, CALLSIGN, toLonLat, fmtGPS, MSL0, AIRSPACE_NM } from './estates-data.js';
 import { buildEstate, buildMissouri, buildAircraft } from './estate-world.js';
-import { BREEDS, HORSE_MISSIONS, gait, buildTeam, buildMarker, MountedPatrol, buildHorseBreed, PatrolBeat, BEAT_ROUTE } from './estate-horses.js';
+import { BREEDS, HORSE_MISSIONS, gait, buildTeam, buildMarker, MountedPatrol, buildHorseBreed, PatrolBeat, BEAT_ROUTE, seatMountedRider, releaseMountedRider } from './estate-horses.js';
 import { buildRunner, animateHuman } from './truth-ave-humans.js';
 import { JetCore, KT, FT, AIRCRAFT } from './jet-core.js';
 import { GlassAvionics } from './jet-avionics.js';
@@ -123,9 +123,8 @@ function walk(dt) {
   }
   const gy = ground(me.x, me.z);
   if (me.horse) {
-    const sc = BREEDS[me.horse.userData.breed].scale;
     me.horse.position.set(me.x, gy, me.z); me.horse.rotation.y = me.yaw; gait(me.horse, st.t, me.speed);
-    me.mesh.position.set(me.x, gy + 1.35 * sc, me.z); me.mesh.rotation.y = me.yaw; animateHuman(me.mesh, dt, 0, 0);
+    seatMountedRider(me.mesh, me.horse, me.speed);
   } else { me.mesh.position.set(me.x, gy, me.z); me.mesh.rotation.y = me.yaw; animateHuman(me.mesh, dt, me.speed, 0); }
   // camera: third person, orbit with the mouse
   const back = me.horse ? 8 : 5.5, h = me.horse ? 3.6 : 2.6;
@@ -234,7 +233,7 @@ function mount(h, b) {
 }
 function nearestOwnEstate(x, z) { let best = null, d0 = 1e12; for (const b of Object.values(estates)) { const d = Math.hypot(x - b.e.x, z - b.e.z); if (d < d0) { d0 = d; best = b; } } return { b: best, d: d0 }; }
 function dismount() {
-  const h = me.horse; if (!h) return; me.horse = null; me.speed = 0; h.userData.ridden = false;
+  const h = me.horse; if (!h) return; me.horse = null; me.speed = 0; h.userData.ridden = false; releaseMountedRider(me.mesh, h);
   const { b, d } = nearestOwnEstate(h.position.x, h.position.z);
   if (b && d < 400 && b.horses.includes(h)) { toHome(h, b); toast(`${h.userData.name} trots back to the paddock.`); }
   else { st.loose.push(h); toast(`You left ${h.userData.name} here. Come back and press E to ride again.`, 3500); }
