@@ -48,6 +48,7 @@ Intended primary domain: **https://bluebackgaming.com** (DNS/TLS activation and 
 
 - [Cloudflare SaaS rollout notes](deploy/CLOUDFLARE-SAAS.md)
 - [AWS EC2 + persistent SQLite container](deploy/aws/README.md)
+- [Azure VM, with live multiplayer](azure/README.md)
 
 Use exactly one authority for a given ledger. Neither service has been deployed
 by this release.

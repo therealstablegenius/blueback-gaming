@@ -7,15 +7,15 @@ import {readTenants,readTenantSecrets,tenantForHost,tenantOracleAccount} from '.
 import {localServer,openStore} from '../local.mjs';
 
 export function createAwsApp({registry,secrets,dataDir,assetsDir,deployment,autoSettle=true,trustAlb=false}){
- if(!['aws-dev','aws-pilot'].includes(deployment))throw Error('Explicit AWS deployment identifier required');
+ if(!['aws-dev','aws-pilot','azure-pilot'].includes(deployment))throw Error('Explicit deployment identifier required');
  const tenants=readTenants(registry),keys=readTenantSecrets(secrets,tenants);
  fs.mkdirSync(dataDir,{recursive:true,mode:0o700});
- const data=fs.realpathSync(dataDir),cores=new Map(),stores=[];
+ const data=fs.realpathSync(dataDir),cores=new Map(),stores=[],storeById=new Map();
  try{
   for(const t of tenants.values()){
    const filename=path.join(data,t.id+'.sqlite');
    if(fs.existsSync(filename)&&(!fs.lstatSync(filename).isFile()||fs.lstatSync(filename).isSymbolicLink()))throw Error('Unsafe tenant DB path');
-   const store=openStore(filename);stores.push(store);
+   const store=openStore(filename);stores.push(store);storeById.set(t.id,store);
    const k=keys.get(t.id);
    const core=new MachineCore(store,k?.adminKey,{readKey:k?.oracleReadKey,signingKey:k?.oracleSigningKey,account:tenantOracleAccount(t.id,deployment)});
    if(process.env.OLLAMA_MODEL)core.casino.welcome=hostSelector({fetch},process.env.OLLAMA_MODEL);
@@ -34,7 +34,7 @@ export function createAwsApp({registry,secrets,dataDir,assetsDir,deployment,auto
   if(server.listening){server.closeIdleConnections();await new Promise((resolve,reject)=>server.close(e=>e?reject(e):resolve()));}
   for(const store of stores){try{store.db.exec('PRAGMA wal_checkpoint(TRUNCATE)')}finally{store.db.close()}}
  };
- return {server,close};
+ return {server,close,tenants,storeById};
 }
 if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  if(process.env.MODE!=='DEMO_ONLY')throw Error('Only DEMO_ONLY mode is supported');

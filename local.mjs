@@ -22,15 +22,16 @@ export function localServer(core,options={}){
   for(const name of fs.readdirSync(path.join(root,'casino-floor'))){
     if(fs.statSync(path.join(root,'casino-floor',name)).isFile())assets['/casino-floor/'+name]='casino-floor/'+name;
   }
-  for(const sub of ['hall','kc3d']){const dir=path.join(root,'casino-floor',sub);if(fs.existsSync(dir))for(const name of fs.readdirSync(dir))assets['/casino-floor/'+sub+'/'+name]='casino-floor/'+sub+'/'+name;}
+  // Every built subfolder (hall, kc3d, london3d/models, ...), so a new 3D asset folder is never left out.
+  for(const e of fs.readdirSync(path.join(root,'casino-floor'),{recursive:true,withFileTypes:true}))if(e.isFile()){const rel=path.relative(root,path.join(e.parentPath,e.name)).split(path.sep).join('/');assets['/'+rel]=rel;}
   assets['/casino-floor/']='casino-floor/index.html';
   const policies=path.join(root,'privacy');if(fs.existsSync(policies)){for(const name of fs.readdirSync(policies)){assets['/privacy/'+name]='privacy/'+name;if(name.endsWith('.html'))assets['/privacy/'+name.slice(0,-5)]='privacy/'+name;}assets['/privacy']=assets['/privacy/']='privacy/index.html';}
-  for(const f of ['build.json','verify-audio.html','verify-audio.js','verify-audio.css'])assets['/'+f]=f;
+  for(const f of ['THREE-LICENSE.txt','build.json','verify-audio.html','verify-audio.js','verify-audio.css'])if(fs.existsSync(path.join(root,f)))assets['/'+f]=f;
   assets['/ez-asides.js']='ez-asides.js';
   assets['/slots.html']='slots.html';assets['/orbital.html']='orbital.html';
  }
  if(fs.existsSync(path.join(root,'voice')))for(const file of fs.readdirSync(path.join(root,'voice')))if(/^[a-z-]+\.mp3$/.test(file))assets['/voice/'+file]='voice/'+file;
- const types={'.json':'application/json','.mp3':'audio/mpeg','.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.mp4':'video/mp4','.webmanifest':'application/manifest+json','.wasm':'application/wasm','.txt':'text/plain; charset=utf-8','.glb':'model/gltf-binary','.gz':'application/gzip'};
+ const types={'.json':'application/json','.mp3':'audio/mpeg','.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.mp4':'video/mp4','.webmanifest':'application/manifest+json','.wasm':'application/wasm','.txt':'text/plain; charset=utf-8','.glb':'model/gltf-binary','.gz':'application/gzip','.md':'text/markdown; charset=utf-8'};
  return http.createServer(async(req,res)=>{
   try{
    if(options.resolveTenant&&req.url==='/_ready'&&req.method==='GET'){res.writeHead(200,{'Content-Type':'text/plain','Cache-Control':'no-store'});res.end('ready');return;}

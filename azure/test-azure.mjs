@@ -1,0 +1,67 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import http from 'node:http';
+import {WebSocket} from 'ws';
+import {buildCasino} from '../deploy/build-casino.mjs';
+import {SITE_REDIRECTS} from '../src/site-assets.ts';
+import {createAzureApp} from './server.mjs';
+const host='games.example.test',origin='https://'+host,{out}=buildCasino();
+const dataDir=fs.mkdtempSync(path.join(os.tmpdir(),'blueback-azure-'));
+const start=async()=>{const app=createAzureApp({registry:JSON.stringify({[host]:'blueback'}),dataDir,assetsDir:out});await new Promise(r=>app.server.listen(0,'127.0.0.1',r));return app;};
+const call=(app,url,{method='GET',body,cookie}={})=>new Promise((ok,no)=>{const data=body&&JSON.stringify(body);const q=http.request({host:'127.0.0.1',port:app.server.address().port,path:url,method,headers:{Host:host,Origin:origin,...(data?{'Content-Type':'application/json','Content-Length':Buffer.byteLength(data)}:{}),...(cookie?{Cookie:cookie}:{})}},r=>{const b=[];r.on('data',x=>b.push(x));r.on('end',()=>ok({status:r.statusCode,headers:r.headers,body:Buffer.concat(b)}));});q.on('error',no);q.end(data);});
+function join(app,route,o=origin,h=host){
+ const ws=new WebSocket('ws://127.0.0.1:'+app.server.address().port+route,{origin:o,headers:{Host:h}}),seen=[],waits=[];
+ ws.on('message',d=>{seen.push(JSON.parse(d));for(const w of [...waits])w();});
+ return {ws,say:m=>ws.send(JSON.stringify(m)),refused:()=>new Promise((ok,no)=>{ws.on('unexpected-response',(_,r)=>{ok(r.statusCode);ws.terminate();});ws.on('open',()=>no(Error('should be refused')));ws.on('error',()=>{});}),
+  until:f=>new Promise((ok,no)=>{const t=setTimeout(()=>no(Error('timed out; saw '+seen.map(m=>m.t||m.type))),5000),check=()=>{const m=seen.find(f);if(m){clearTimeout(t);waits.splice(waits.indexOf(check),1);ok(m);}};waits.push(check);check();})};
+}
+test('every built file and every short game link is served',async()=>{
+ const app=await start();
+ try{
+  for(const e of fs.readdirSync(out,{recursive:true,withFileTypes:true}))if(e.isFile()){
+   const rel='/'+path.relative(out,path.join(e.parentPath,e.name)),r=await call(app,encodeURI(rel));
+   assert.equal(r.status,200,rel);assert.ok(r.headers['content-type']&&r.headers['content-type']!=='undefined',rel+' type');
+   assert.equal(r.body.length,fs.statSync(path.join(out,rel)).size,rel);
+  }
+  for(const from of Object.keys(SITE_REDIRECTS)){const r=await call(app,from);assert.equal(r.status,308,from);assert.equal((await call(app,r.headers.location.split('?')[0])).status,200,from);}
+  assert.equal((await call(app,'/api/street-talk',{method:'POST',body:{utterance:'hi'}})).status,503);
+ }finally{await app.close();}
+});
+test('two players see each other in Truth Ave, the Oracle world and the arena',async()=>{
+ const app=await start();
+ try{
+  for(const [route,key,welcome,arrive] of [['/truth-ave/ws','t','welcome','join'],['/world/ws','t','welcome','join'],['/arena/ws','type','WELCOME','PLAYER_JOINED']]){
+   const a=join(app,route);const hi=await a.until(m=>m[key]===welcome);
+   const b=join(app,route);const hey=await b.until(m=>m[key]===welcome);
+   assert.notEqual(hi.id,hey.id);assert.equal((hey.runners||hey.peers||hey.players.filter(p=>p.id!==hey.id))[0].id,hi.id);
+   await a.until(m=>m[key]===arrive);
+   if(key==='t'){b.say({t:'pos',x:12,y:1.7,z:-9,yaw:1,s:3,k:0,m:'walk'});const p=await a.until(m=>m.t==='pos');assert.equal(p.id,hey.id);assert.equal(p.x,12);}
+   else await a.until(m=>m.type==='WAVE_STARTED'||m.type==='STATE'||m.type==='SNAPSHOT'||/STATE|TICK|SNAP|SYNC/.test(m.type));
+   b.ws.close();await a.until(m=>/^leave$|PLAYER_LEFT/.test(m[key]));a.ws.close();
+  }
+ }finally{await app.close();}
+});
+test('sockets from another site, host or path are refused',async()=>{
+ const app=await start();
+ try{
+  assert.equal(await join(app,'/truth-ave/ws','https://evil.example').refused(),403);
+  assert.equal(await join(app,'/truth-ave/ws',origin,'other.example.test').refused(),421);
+  assert.equal(await join(app,'/nope').refused(),404);
+ }finally{await app.close();}
+});
+test('casino accounts and game records survive a restart, and back up',async()=>{
+ let app=await start();const user={username:'azure_player',password:'local-only-long-testing-password'};
+ const made=await call(app,'/casino/register',{method:'POST',body:user});assert.equal(made.status,201);
+ const cookie=made.headers['set-cookie'][0].split(';')[0];
+ const a=join(app,'/truth-ave/ws');await a.until(m=>m.t==='welcome');await app.close();
+ app=await start();
+ try{
+  assert.equal((await call(app,'/casino/me',{cookie})).status,200);
+  assert.equal((await call(app,'/casino/rooms',{method:'POST',cookie,body:{game:'dominoes',key:crypto.randomUUID()}})).status,201);
+  process.env.DATA_DIR=dataDir;await import('./backup.mjs');
+  assert.ok(fs.readdirSync(path.join(dataDir,'backups')).some(f=>f.endsWith('-blueback.sqlite')));
+ }finally{await app.close();}
+});
