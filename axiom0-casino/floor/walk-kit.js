@@ -2,7 +2,14 @@
 import * as THREE from './three.module.js';
 export const params = new URLSearchParams(location.search);
 export const LOW = params.get('quality') === 'low' || matchMedia('(pointer: coarse)').matches, STILL = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/** False where the browser can't draw 3D. Says so on the page, so nobody is left looking at a blank screen. */
+export function has3D(tell = true) {
+  let ok = false; try { ok = !!document.createElement('canvas').getContext('webgl2'); } catch { /* blocked */ }
+  if (!ok && tell) { const p = document.createElement('section'), t = document.createElement('p'), a = document.createElement('a'); p.className = 'card mid'; t.textContent = 'This browser can\u2019t show 3D right now. Turn on hardware acceleration in its settings, or open this page in another browser.'; a.className = 'b'; a.href = '/#universe'; a.textContent = 'All games'; p.append(t, a); document.body.append(p); }
+  return ok;
+}
 export function walker(canvas, { fov = 68, far = 260, onUse = () => {}, onTap = () => {} } = {}) {
+  if (!has3D()) { document.getElementById('intro')?.remove(); throw Error('no WebGL2 here'); }
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: !LOW, powerPreference: 'high-performance' }); renderer.setPixelRatio(Math.min(devicePixelRatio, LOW ? 1.25 : 1.75)); renderer.toneMapping = THREE.ACESFilmicToneMapping;
   const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(fov, 1, 0.08, far); camera.rotation.order = 'YXZ';
   const eye = { x: 0, y: 1.7, z: 0, yaw: 0, pitch: 0, dx: 0, dz: -1, speed: 0, bob: 0 }, keys = new Set(), W = { renderer, scene, camera, eye, keys, held: false, hold: false };

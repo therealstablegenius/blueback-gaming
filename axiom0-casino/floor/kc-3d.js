@@ -14,6 +14,7 @@ import { LiveCity, StreetFurniture, kcMaterials, DISTRICTS, findPlace, tileAt, o
 const $ = (id) => document.getElementById(id), params = new URLSearchParams(location.search);
 const LOW = params.get('quality') === 'low' || matchMedia('(pointer: coarse)').matches, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const geo = makeGeodesic(), BASE = 225; // metres above sea level at y = 0, about the Missouri River
+if (!document.createElement('canvas').getContext('webgl2')) { $('say').textContent = 'This browser can\u2019t show 3D right now. Turn on hardware acceleration in its settings, or try another browser.'; throw Error('no WebGL2 here'); }
 const renderer = new THREE.WebGLRenderer({ canvas: $('view'), antialias: !LOW, logarithmicDepthBuffer: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, LOW ? 1.25 : 1.75)); renderer.toneMapping = THREE.ACESFilmicToneMapping;
 const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(55, 1, 0.3, 9000); camera.rotation.order = 'YXZ';

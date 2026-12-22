@@ -1,11 +1,14 @@
 /** THE CHROMA TOXIC CAUSEWAY — three ribbons braided around one bridge, with a door to every game on it (universe.js). */
-import { THREE, walker, board, fit, boxes, LOW, STILL } from './walk-kit.js';
+import { THREE, has3D, walker, board, fit, boxes, LOW, STILL } from './walk-kit.js';
 import { SPANS, DOORS } from './universe.js';
 import { HowardShift } from './howard-shift.js';
 import { Crowd } from './kc-people.js';
 import { buildHoward, animateHuman } from './truth-ave-humans.js';
 const $ = (id) => document.getElementById(id), GAP = 6.5, HEAD = 16, END = HEAD + Math.ceil(DOORS.length / 2) * GAP * 2 + SPANS.length * 8 + 14;
 export const bend = (s) => Math.sin(s / 46) * 13 + Math.sin(s / 21) * 3.4, tilt = (s) => Math.atan(Math.cos(s / 46) * 13 / 46 + Math.cos(s / 21) * 3.4 / 21);
+// the plain list first: it works without 3D
+$('panel-b').append(...SPANS.map((sp) => { const box = document.createElement('div'), h = document.createElement('h3'), ul = document.createElement('ul'); h.textContent = sp.name; ul.className = 'doors'; ul.append(...sp.doors.map((d) => { const li = document.createElement('li'), a = document.createElement('a'), i = document.createElement('small'); a.href = d.href; a.textContent = d.name; i.textContent = d.line; li.append(a, i); return li; })); box.append(h, ul); return box; }));
+if (!has3D(false)) { $('intro').remove(); $('panel').hidden = false; $('panel-x').hidden = true; throw Error('no WebGL2 here: showing the list of doors'); }
 let on = false, near = null, going = false; const W = walker($('view'), { far: 420, onUse: () => enter(), onTap: (p) => tap(p) }), { scene, eye } = W; eye.x = bend(2); eye.z = -2; eye.yaw = 0;
 const uT = { value: 0 }; scene.fog = new THREE.Fog(0x120a24, 30, 170); scene.add(new THREE.HemisphereLight(0xc9b6ff, 0x3b1140, 1.7)); const torch = new THREE.PointLight(0xffe2ae, 14, 15, 1.5); scene.add(torch);
 { // the sky: oil on water
@@ -32,7 +35,6 @@ const TOLLS = ['Toll\u2019s already paid. You paid it at the last one.', 'I also
 const N = LOW ? 18 : 44, crowd = new Crowd(scene, N), folk = Array.from({ length: N }, (_, i) => ({ s: (i * 2654435761 + 5) >>> 0, q: (i * 61.8) % END, off: ((i * 37 % 100) / 100 - 0.5) * 6, dir: i % 2 ? 1 : -1, v: 0.8 + (i * 13 % 10) / 16, w: 0 })); folk.forEach((f, i) => crowd.dress(i, f)); crowd.dressed(N);
 function enter(d = near) { if (!d || going || !on) return; going = true; $('hint').textContent = 'Opening ' + d.name + '…'; document.exitPointerLock?.(); setTimeout(() => location.assign(d.href), STILL ? 0 : 420); }
 const ray = new THREE.Raycaster(); function tap(p) { if (!on) return; ray.setFromCamera(p, W.camera); const h = ray.intersectObjects(pick, false)[0]; if (h && h.distance < 26) enter(h.object.userData.door); }
-$('panel-b').append(...SPANS.map((sp) => { const box = document.createElement('div'), h = document.createElement('h3'), ul = document.createElement('ul'); h.textContent = sp.name; ul.className = 'doors'; ul.append(...sp.doors.map((d) => { const li = document.createElement('li'), a = document.createElement('a'), i = document.createElement('small'); a.href = d.href; a.textContent = d.name; i.textContent = d.line; li.append(a, i); return li; })); box.append(h, ul); return box; }));
 const panel = (v) => { $('panel').hidden = !v; W.held = v; if (v) document.exitPointerLock?.(); }; $('all').addEventListener('click', () => panel(true)); $('list').addEventListener('click', () => { start(); panel(true); }); $('panel-x').addEventListener('click', () => panel(false)); addEventListener('keydown', (e) => { if (e.code === 'Escape' && !$('panel').hidden) panel(false); });
 function start() { $('intro').hidden = true; $('hud').hidden = false; on = true; } $('enter').addEventListener('click', () => { start(); W.lock(); }); $('use').addEventListener('click', () => enter());
 let sayT = 0; W.held = false;

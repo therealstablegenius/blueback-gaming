@@ -1,5 +1,5 @@
 /** DRAG HOWARD AGAINST THE WORLD — the strip. The race itself is drag-core.js. */
-import { THREE, board, boxes, LOW, STILL } from './walk-kit.js';
+import { THREE, has3D, board, boxes, LOW, STILL } from './walk-kit.js';
 import * as D from './drag-core.js';
 import { buildAero } from './aero-vehicles.js';
 import { makeVehicle } from './kc-vehicles.js';
@@ -7,6 +7,7 @@ import { buildHoward, animateHuman } from './truth-ave-humans.js';
 import { Crowd } from './kc-people.js';
 const $ = (id) => document.getElementById(id), P = new URLSearchParams(location.search), rival = D.unpack(P.get('vs')); let save = {}; try { save = JSON.parse(localStorage.getItem('bb-drag') || '{}') || {}; } catch { save = {}; }
 let rung = Math.max(0, Math.min(D.LADDER.length - 1, save.rung | 0)), mine = D.carById(save.car).id, best = save.best && typeof save.best === 'object' ? save.best : {}, mode = rival ? 'link' : 'ladder', race = null; const keep = () => { try { localStorage.setItem('bb-drag', JSON.stringify({ rung, car: mine, best })); } catch { /* not saved */ } };
+if (!has3D()) { $('menu').remove(); throw Error('no WebGL2 here'); }
 const R = new THREE.WebGLRenderer({ canvas: $('view'), antialias: !LOW }); R.setPixelRatio(Math.min(devicePixelRatio, LOW ? 1.25 : 1.75)); R.toneMapping = THREE.ACESFilmicToneMapping; if (!LOW) { R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; }
 const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(56, 1, 0.1, 900), SKY = [0x2a1d4a, 0x3a2a5e, 0xb5532d, 0x4a5a70, 0x101230, 0x1f5b4c, 0xd28a4a, 0x0a0614]; scene.background = new THREE.Color(); scene.fog = new THREE.Fog(0, 90, 620);
 const hemi = new THREE.HemisphereLight(0xf1eaff, 0x6a5b66, 2.3), key = new THREE.DirectionalLight(0xfff0d8, 2.2); key.castShadow = !LOW; key.shadow.mapSize.set(1024, 1024); Object.assign(key.shadow.camera, { left: -9, right: 9, top: 12, bottom: -12, far: 60 }); scene.add(hemi, key, key.target);
