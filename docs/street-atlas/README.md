@@ -2,6 +2,10 @@
 
 The five city CSVs plus the I-70 route inventory retain **5,484 source-name records**. v14 counts **5,482 distinct identities**, with two disputed names still on hold. The 2,000 and 4,000 milestones are passed; the next rolling milestone is 6,000, with **518** remaining. **684** identities retain bundled source geometry. The Kansas City live-grid system source-maps all 4,168 counted Kansas City identities at runtime; after removing its 89-identity overlap with the bundled set, **4,763** counted identities have bundled or live source geometry in gameplay. The 4,079 KC live-only identities depend on TIGERweb availability and have not received the retained local browser suite; a separate read-only production spot check covered 12 spatially distributed additions. All prior evidence remains. No approved playable boundary was expanded and no player/device location was read.
 
+**Correction, 2026-12-22:** the first v13 conversion mapped latitude to +z. With east as +x and y up, +z is south, so every I-70 bend was drawn as its mirror image. `gamePointAtMile` and its generator now use north = -z, and the `game_z_m` values in `i70.csv` and `v13-route-checkpoints.csv` have the opposite sign. Longitudes, latitudes, mileposts and distances are unchanged.
+
+**Drawn curve, 2026-12-22:** a mile of I-70 is drawn as 55 m, which made the sharpest real bends tighter than the road is wide, so the lanes folded. The drawn centreline is now eased to a 28 m minimum radius (the rail ends at 22.4 m). The same turns, in the same order and direction, are spread over a longer stretch. It leaves the map position by at most 30.4 game metres (mile 249.94) and the map heading by at most 45.2° (mile 2.0). `game_x_m` / `game_z_m` in `i70.csv` and `v13-route-checkpoints.csv` are the drawn positions; the checkpoints keep the converted map position in `map_x_m` / `map_z_m`. The GPS readout, mileposts, longitudes and latitudes stay on the MoDOT line.
+
 Historical v4 snapshot:
 
 | Area | Identified | Added in v4 | Offline sourced streets | Simplified links only |

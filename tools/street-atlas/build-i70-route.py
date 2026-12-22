@@ -47,6 +47,48 @@ def measured_path(feature: dict) -> list[list[float]]:
     return points
 
 
+# Hand-written tail of the module: map coordinates, and the eased road the game draws.
+DRAWN_ROAD = r"""/** Where a mile really is, in game metres: east is +x and north is -z (y up), so right of the direction of travel is the real right-hand side. */
+export function mapPointAtMile(mile, scale = 55) { const p = routeAtMile(mile); return { ...p, x: (p.lon - ORIGIN[1]) * LON_MI * scale, z: (ORIGIN[2] - p.lat) * LAT_MI * scale }; }
+
+/* The DRAWN road. At 55 m to the mile the real bends are tighter than the road is wide, so its inside lanes would fold over
+ * each other. Turning sharper than MIN_RADIUS is passed on evenly to the road just before and after it: the same turn, centred
+ * on the same place, over a longer stretch. Every quarter mile keeps its drawn length, so miles, exits and speeds are untouched.
+ * The GPS reads routeAtMile, never this. */
+export const MIN_RADIUS = 28; // metres at 55 to the mile; the back of the guardrail is 22.4 from the centreline
+const DRAWN = 55, CELLS = 16, STEP = DRAWN / 4 / CELLS, SOFT = 3; // 16 cells to each quarter-mile sample; the ends of a bend ease over 7 cells
+const drawn = (() => {
+  const v = I70_ROUTE.map((r) => mapPointAtMile(r[0], DRAWN)), n = LAST * CELLS, dir = [], len = [];
+  for (let i = 0; i < LAST; i++) { const dx = v[i + 1].x - v[i].x, dz = v[i + 1].z - v[i].z; dir.push(Math.atan2(dz, dx)); len.push(Math.hypot(dx, dz) / ((v[i + 1].mile - v[i].mile) * DRAWN) * STEP); }
+  const step = (i) => len[Math.max(0, Math.min(LAST - 1, Math.floor(i / CELLS)))], turn = new Float64Array(n + 1), cap = turn.map((_, i) => Math.min(step(i - SOFT - 1), step(i + SOFT)) / MIN_RADIUS);
+  for (let i = 1; i < LAST; i++) { const d = dir[i] - dir[i - 1]; turn[i * CELLS] = Math.atan2(Math.sin(d), Math.cos(d)); }
+  const over = (i) => Math.abs(turn[i]) - cap[i] > 1e-7;
+  for (let again = true; again;) { // each bend is worked in its own window, which grows only as far as the turn has to spread
+    again = false;
+    for (let i = 1; i < n; i++) if (over(i)) {
+      again = true;
+      for (let lo = i, hi = i, busy = true; busy;) { busy = false; for (let j = lo; j <= hi; j++) if (over(j)) { const e = turn[j] - Math.sign(turn[j]) * cap[j]; turn[j] -= e; turn[j - 1] += e / 2; turn[j + 1] += e / 2; busy = true; if (j === lo && lo > 1) lo--; if (j === hi && hi < n - 1) hi++; } }
+    }
+  }
+  const x = new Float64Array(n + 1), z = new Float64Array(n + 1), h = new Float64Array(n + 1); let head = dir[0];
+  for (let i = 0; i <= n; i++) {
+    let t = 0; for (let j = -SOFT; j <= SOFT; j++) t += turn[i + j] ?? 0; t /= 2 * SOFT + 1; h[i] = head + t / 2; head += t;
+    if (i < n) { x[i + 1] = x[i] + Math.cos(head) * step(i); z[i + 1] = z[i] + Math.sin(head) * step(i); }
+  }
+  return { x, z, h, n, before: len[0] / STEP, after: len[LAST - 1] / STEP };
+})();
+function drawnAt(mile) {
+  const { x, z, h, n, before, after } = drawn, u = mile * DRAWN / STEP, i = Math.max(0, Math.min(n - 1, Math.floor(u))), f = u - i;
+  if (u < 0) return { x: x[0] + Math.cos(h[0]) * u * STEP * before, z: z[0] + Math.sin(h[0]) * u * STEP * before, h: h[0] };
+  if (u > n) { const m = (u - n) * STEP * after; return { x: x[n] + Math.cos(h[n]) * m, z: z[n] + Math.sin(h[n]) * m, h: h[n] }; }
+  return { x: x[i] + (x[i + 1] - x[i]) * f, z: z[i] + (z[i + 1] - z[i]) * f, h: h[i] + (h[i + 1] - h[i]) * f };
+}
+/** The road as drawn. lat and lon stay the real MoDOT ones for that mile. */
+export function gamePointAtMile(mile, scale = 55) { const p = drawnAt(mile), k = scale / DRAWN; return { ...routeAtMile(mile), x: p.x * k, z: p.z * k }; }
+export function gameTangentAtMile(mile) { const { h } = drawnAt(mile); return { x: Math.cos(h), z: Math.sin(h) }; }
+"""
+
+
 def at_measure(points: list[list[float]], measure: float) -> tuple[float, float]:
     measures = [point[2] for point in points]
     index = bisect.bisect_left(measures, measure)
@@ -113,12 +155,9 @@ def render(data: dict, retrieved: str) -> str:
             "  return { mile, lon: a[1] + (b[1] - a[1]) * f, lat: a[2] + (b[2] - a[2]) * f };",
             "}",
             "const ORIGIN = I70_ROUTE[0], LAT_MI = 69.0, LON_MI = 69.172 * Math.cos(ORIGIN[2] * Math.PI / 180);",
-            "export function gamePointAtMile(mile, scale = 55) { const p = routeAtMile(mile); return { ...p, x: (p.lon - ORIGIN[1]) * LON_MI * scale, z: (p.lat - ORIGIN[2]) * LAT_MI * scale }; }",
-            "export function gameTangentAtMile(mile, scale = 55) { const a = gamePointAtMile(mile - 0.02, scale), b = gamePointAtMile(mile + 0.02, scale), dx = b.x - a.x, dz = b.z - a.z, n = Math.hypot(dx, dz) || 1; return { x: dx / n, z: dz / n }; }",
-            "",
         ]
     )
-    return "\n".join(lines)
+    return "\n".join(lines) + "\n" + DRAWN_ROAD
 
 
 def main() -> None:
