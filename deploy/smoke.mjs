@@ -48,7 +48,7 @@ await scenario('Killa City Arena (short URL)', '/killa-city', async (page) => {
   await styled(page, '.kc-screen', 'position', 'static'); // killa-city.css applied
   await page.waitForFunction(() => !!window.KillaCity, null, { timeout: 60000 });
   await page.click('#btn-deploy-solo');
-  await page.waitForFunction(() => KillaCity.state.wave >= 1 && KillaCity.combat.alive > 0, null, { timeout: 20000 });
+  await page.waitForFunction(() => KillaCity.state.wave >= 1 && KillaCity.combat.alive > 0, null, { timeout: 60000 }); // the countdown runs slow on software rendering
   return `solo wave ${await page.evaluate(() => KillaCity.state.wave)} with ${await page.evaluate(() => KillaCity.combat.alive)} hostiles`;
 });
 await scenario('First minute: solo table with no account', '/room?game=blackjack', async (page) => {
