@@ -1870,6 +1870,33 @@ test('London v4 browser probe stops before later street batches', () => {
  assert.match(readFileSync('deploy/check-london-streets.py','utf8'), /v8 bounded London public surface roads/);
 });
 
+test('London v16 bundles only reviewed non-area surface service roads from the v15 evidence', () => {
+ const source=readFileSync('axiom0-casino/floor/truth-ave-atlas.js','utf8');
+ const batch=source.split('// v16 reviewed public surface centerlines from the v15 identity batch.\n')[1]
+   .split('];\nconst londonWayIds',1)[0];
+ const ways=batch.split('\n').filter(line=>line.trim().startsWith('[')).map(line=>JSON.parse(line.trim().replace(/,$/,'')));
+ assert.equal(ways.length,17);
+ assert.equal(new Set(ways.map(way=>way[0])).size,17,'source way IDs are not duplicated');
+ const names=new Set(ways.map(way=>way[1]));
+ assert.deepEqual([...names].sort(),['BRICK COURT','DOBY COURT','FRENCH ORDINARY COURT',"KING'S BENCH WALK",'NEW PALACE YARD','PEABODY SQUARE','ROCHESTER WALK',"VINTNER'S COURT",'WEBBER ROW ESTATE']);
+ const evidence=readFileSync('docs/street-atlas/v16-london-geometry.csv','utf8').trim().split('\n').slice(1);
+ assert.equal(evidence.length,17);
+ assert.ok(evidence.every(row=>row.includes(',service,')&&row.includes('https://www.openstreetmap.org/way/')));
+ assert.ok(evidence.every(row=>row.includes(',2026-12-22T18:11:06Z,')));
+ const v15=new Set(readFileSync('docs/street-atlas/v15-additions.csv','utf8').trim().split('\n').slice(1).map(row=>row.split(',')[0]));
+ const inventory=readFileSync('docs/street-atlas/ldn.csv','utf8').trim().split('\n').slice(1);
+ for(const row of evidence){
+  const key=row.split(',')[0];
+  assert.ok(v15.has(key),key+' remains a carried-forward v15 identity');
+  assert.ok(inventory.some(item=>item.startsWith(key+',')&&item.includes('Bundled OSM public surface centerline')),key);
+ }
+ for(const [,name,points] of ways){
+  assert.ok(points.length>1,name);
+  for(const [lon,lat] of points) assert.ok(lon>=-.13&&lon<=-.0725&&lat>=51.4985&&lat<=51.5145,name);
+ }
+ assert.match(readFileSync('deploy/check-london-v16-streets.py','utf8'),/assert len\(points\) == 300/);
+});
+
 test('Columbia Tiger Spirits stays clear of the source-mapped Melbourne Street lane', () => {
  const city=CITYMOD.CITIES.como, shop=city.set.shops.find(item=>item.name==='TIGER SPIRITS');
  const geo=C.makeGeodesic(city.anchor), p=geo.toMeters(shop.lat,shop.lon);
