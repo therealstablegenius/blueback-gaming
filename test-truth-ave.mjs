@@ -1797,11 +1797,15 @@ test('London local streets share geometry with telemetry and block generation, w
   assert.ok(atlas._onRoad(x-1,x+1,z-1,z+1));
  }
  assert.ok(!atlas._onRoad(9000,9000,9002,9002));
- // Three new junctions from shared source vertices. No synthetic crossing.
+ // Shared source vertices on local streets and bridge approaches.
  for (const [lon,lat,names] of [
    [-.1128241,51.5126298,['LITTLE ESSEX STREET','ESSEX STREET']],
    [-.1111303,51.504274,['EXTON STREET','SECKER STREET']],
    [-.0948705,51.5013866,['VINE YARD','SANCTUARY STREET']],
+   [-.1041938,51.5120375,['WATERGATE','NEW BRIDGE STREET']],
+   [-.0895457,51.5051977,['BEDALE STREET','BOROUGH HIGH STREET']],
+   [-.1045713,51.5022339,['BOUNDARY ROW','BLACKFRIARS ROAD']],
+   [-.0950812,51.5001711,['HULME PLACE','BOROUGH HIGH STREET']],
  ]) {
    const {x,z}=atlas.latLonToMeters(lat,lon);
    const result=atlas.getPlayerLocationTelemetry(x,z);

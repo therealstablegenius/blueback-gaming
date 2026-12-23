@@ -4,6 +4,7 @@ Uses public simulated WGS84 positions, blocks external requests and never
 reads a player/device location. Passing does not establish field access,
 surveyed width/elevation, bicycle permission or physical-device behavior.
 """
+import csv
 import json
 import math
 import os
@@ -11,7 +12,7 @@ from pathlib import Path
 import runpy
 import subprocess
 from playwright.sync_api import sync_playwright
-from browser_probe import enter_truth_preview
+from browser_probe import enter_truth_preview, wait_for_probe
 
 ROOT = Path(__file__).resolve().parents[1]
 SERVER = runpy.run_path(str(ROOT / "deploy/check-audio.py"))["SERVER"]
@@ -35,6 +36,30 @@ for ident, name, _width, coordinates in ways:
             points.append([name, ident, lon_a+(lon_b-lon_a)*fraction,
                            lat_a+(lat_b-lat_a)*fraction])
 assert len(points) == 70
+
+with (ROOT / "docs/street-atlas/v24-london-junctions.csv").open() as evidence:
+    approaches = list(csv.DictReader(evidence))
+assert len(approaches) == 4
+
+
+def check_approach_readout(page):
+    for row in approaches:
+        lat, lon = float(row["latitude"]), float(row["longitude"])
+        names = [row["side_street"].upper(), row["through_street"].upper()]
+        page.evaluate("""([lat, lon]) => {
+          const { atlas, core } = TruthAve;
+          const { x, z } = atlas.latLonToMeters(lat, lon);
+          core.setPosition(x, z);
+        }""", [lat, lon])
+        expected_gps = f"{lat:.6f}°N, {-lon:.6f}°W"
+        wait_for_probe(page, """([names, gps]) => {
+          const street = document.querySelector('#hud-street').textContent;
+          const other = names.find(name => name !== street);
+          return names.includes(street)
+            && document.querySelector('#hud-gps').textContent === gps
+            && document.querySelector('#kc-cross').textContent
+               === 'NEAREST CROSS ST · ' + other + ' · 0 m';
+        }""", arg=[names, expected_gps], timeout=10_000)
 
 
 def check(browser, origin, mobile):
@@ -79,6 +104,7 @@ def check(browser, origin, mobile):
       return {name,moved:Math.hypot(c.x-x,c.z-z),street:m.getPlayerLocationTelemetry(c.x,c.z).street};
     })""", [[name, pair[1]] for name, pair in longest.items()])
     assert all(item["moved"] > 1 and item["street"] == item["name"] for item in movements), movements
+    check_approach_readout(page)
     assert page.evaluate("""()=>{
       const a=TruthAve.atlas;
       return !a.bridgeDecks.some(d=>d.name==='MILLENNIUM BRIDGE · FOOT ONLY') &&
@@ -91,7 +117,8 @@ def check(browser, origin, mobile):
     assert page.locator("#osm-credit").is_visible()
     assert not errors, errors
     print(("touch" if mobile else "desktop"),
-          f"{len(points)}/{len(points)} bridge samples; zero collisions", movements, flush=True)
+          f"{len(points)}/{len(points)} bridge samples; zero collisions;"
+          f" {len(approaches)}/{len(approaches)} approach HUD/GPS junctions", movements, flush=True)
     context.close()
 
 
