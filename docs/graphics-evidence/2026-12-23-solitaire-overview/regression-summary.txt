@@ -1,0 +1,31 @@
+solitaire-reg-blackjack.log exit 0
+solitaire-reg-domino.log exit 0
+solitaire-reg-roulette.log exit 0
+solitaire-reg-cabinet.log exit 0
+ℹ tests 239
+ℹ pass 239
+ℹ fail 0
+ℹ tests 51
+ℹ pass 51
+ℹ fail 0
+ℹ tests 150
+ℹ pass 150
+ℹ fail 0
+ℹ tests 5
+ℹ pass 5
+ℹ fail 0
+✔ public overview keeps stock, waste, four foundations and all seven column positions (2.206681ms)
+✔ no invalid or hidden card values escape the public projection (0.327745ms)
+✔ batched rounded geometry provides finite matching positions/normals/UVs/colors (1.395336ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 231.392297
+6c2941ce7902eeba56be029ca519b10b85a28e60c8b2a5b35944e456017e5edf  ../solitaire-base-1347/blueback3d.js
+52428f5338a2e7dff7d9aa46d3cb4c16fbfca6d983a3148cf58a5c8e532dcc0a  dist-casino/blueback3d.js
+b448cff4d452f8d782428b3a663bac1b6cfe809231ce983d6fae6af69c2899f9  ../solitaire-base-1347/room.css
+88c8bad796ac9853c8a7c7ebef195f20790bcd9c756efd0724a144d76b94a017  dist-casino/room.css

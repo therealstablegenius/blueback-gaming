@@ -7,6 +7,7 @@ import {AxiomRenderEngine} from './AxiomRenderEngine.js';
 import {createCabinetReels} from './cabinet-reels.js';
 import {buildRouletteWheel} from './roulette-wheel.js';
 import {createDieGeometry} from './dice-model.js';
+import {solitaireOverview,paintSolitaireAtlas,paintSolitaireFelt,solitaireMeshData} from './solitaire-overview.js';
 const wheel=[0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26];
 const tau=Math.PI*2;
 function texture(key,draw,cache){
@@ -188,7 +189,27 @@ window.mountBlueback=host=>{
   rotor=buildRouletteWheel({mesh,group,pbrArt,art,metal,ivory,wheel,number:n,compact:rouletteCompact()});
   endAngle=wheel.indexOf(n??0)*tau/37;rotor.rotation.z=endAngle;
  }
+ // This secondary view displays only the authoritative public top cards.
+ // The existing semantic DOM board remains the sole interactive solitaire UI.
+ let solCanvas,solTexture,solMaterial,solAtlasKey,solUV;
+ function solitaireStage(s){
+  const {preview,slots}=solitaireOverview(s?s.board||{}:undefined);
+  box(5.4,2.07,.22,metal,0,0,-.32);
+  const surface=(qualityHigh?pbrArt:art)('solitaire-felt-v2:'+preview,c=>paintSolitaireFelt(c,preview),.92);
+  mesh(new T.PlaneGeometry(5.26,1.98),surface,0,0,-.19);
+  const atlasKey=JSON.stringify(slots.map(x=>x.value));
+  if(!solCanvas){
+   solCanvas=document.createElement('canvas');solCanvas.width=qualityHigh?832:416;solCanvas.height=qualityHigh?1280:640;
+   solTexture=new T.CanvasTexture(solCanvas);solTexture.colorSpace=T.SRGBColorSpace;solTexture.generateMipmaps=false;solTexture.minFilter=T.LinearFilter;
+   solMaterial=qualityHigh?new T.MeshStandardMaterial({map:solTexture,vertexColors:true,metalness:0,roughness:.74}):new T.MeshBasicMaterial({map:solTexture,vertexColors:true,toneMapped:false});
+  }
+  if(atlasKey!==solAtlasKey){solUV=paintSolitaireAtlas(solCanvas.getContext('2d'),slots);solTexture.needsUpdate=true;solAtlasKey=atlasKey;}
+  const data=solitaireMeshData(slots,solUV),geo=new T.BufferGeometry();
+  for(const [name,value,size] of [['position',data.positions,3],['normal',data.normals,3],['uv',data.texcoords,2],['color',data.colors,3]])geo.setAttribute(name,new T.Float32BufferAttribute(value,size));
+  mesh(geo,solMaterial);
+ }
  function table(game,s,p,selection){
+  if(game==='solitaire')return solitaireStage(s);
   box(5.4,2.07,.22,metal,0,0,-.32);
   // Compact tier uses a neutral authored diffuse baize approximation; the
   // full tier shades the same weave under the existing environment.
@@ -221,7 +242,6 @@ window.mountBlueback=host=>{
   if(game==='craps'&&!qualityHigh)group.add(new T.HemisphereLight(0xfff3e0,0x8e7774,1.3));
   const tiles=game==='dominoes',dice=game==='craps';
   const values=dice?(s?s.dice||[1,1]:[5,3]):tiles?s?.hand||[[6,6],[5,3],[4,1],[2,2],[6,3]]:
-   game==='solitaire'?s?.board?.tableau.map(t=>t.cards.at(-1)).filter(v=>v!=null)||[0,12,24,36]:
    game==='baccarat'&&s?[...(s.player||[]),...(s.banker||[])]:s?.hand||s?.hands?.[p]||[0,25,37,49,9];
   const w=Math.min(dice?1.15:tiles?.71:.88,4.95/values.length),h=dice?w:tiles?w*1.92:w*1.55;
   values.forEach((v,i)=>{
@@ -269,7 +289,7 @@ window.mountBlueback=host=>{
   // repeated on the next real roll still gets the existing settle window.
   const dice=game==='craps',diceRolled=dice&&room?.id===lastDiceRoom&&s?.rolls>lastDiceRoll;
   const next=game+':'+(grid?grid.length:dice?JSON.stringify([room?.id,s?.rolls,s?.dice]):JSON.stringify([room?.id,room?.version,selection]));
-  if(next!==key){clear();key=next;resize();if(!grid){table(game,s,p,selection);if(dice?diceRolled:s&&!selection?.length)animate(dice?'dice':'deal')}}
+  if(next!==key){clear();key=next;resize();if(!grid){table(game,s,p,selection);if(dice?diceRolled:game!=='solitaire'&&s&&!selection?.length)animate(dice?'dice':'deal')}}
   lastDiceRoom=dice?room?.id:null;lastDiceRoll=dice?(s?.rolls??0):0;
   if(grid){
    reels(grid);

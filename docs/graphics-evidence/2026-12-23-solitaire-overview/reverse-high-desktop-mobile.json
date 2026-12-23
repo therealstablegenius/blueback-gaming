@@ -1,0 +1,746 @@
+[
+  {
+    "profile": "high",
+    "version": "before",
+    "ready": 450,
+    "stats": {
+      "viewport": [
+        960,
+        540
+      ],
+      "buffer": [
+        960,
+        151
+      ],
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "scrollWidth": 960,
+      "stageAria": "true",
+      "targets": [
+        [
+          78,
+          28
+        ],
+        [
+          78,
+          28
+        ],
+        [
+          78,
+          28
+        ],
+        [
+          78,
+          28
+        ],
+        [
+          78,
+          28
+        ],
+        [
+          78,
+          28
+        ],
+        [
+          78,
+          28
+        ]
+      ],
+      "card": [
+        76,
+        66
+      ],
+      "rankPx": 10.8,
+      "rankDirection": "column",
+      "boardHeight": 319,
+      "controls": [
+        "focus",
+        "table-audio",
+        "voice",
+        "ez-chat"
+      ],
+      "motion": true
+    },
+    "occlusion": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1724.25,
+      4536.25
+    ],
+    "actionMs": 94,
+    "waste": "10 of diamonds",
+    "animation": {
+      "initial": 12,
+      "additional": 0
+    },
+    "perf": {
+      "durations": [
+        23,
+        29.5,
+        24.699999999254942,
+        29.199999999254942,
+        39.600000001490116,
+        37.5,
+        45.899999998509884
+      ],
+      "counts": [
+        [
+          12,
+          3540
+        ],
+        [
+          12,
+          3540
+        ],
+        [
+          12,
+          3540
+        ],
+        [
+          12,
+          3540
+        ],
+        [
+          12,
+          3540
+        ],
+        [
+          12,
+          3540
+        ],
+        [
+          12,
+          3540
+        ]
+      ],
+      "buffer": [
+        960,
+        151
+      ]
+    },
+    "errors": [],
+    "missing": []
+  },
+  {
+    "profile": "high",
+    "version": "after",
+    "ready": 906,
+    "stats": {
+      "viewport": [
+        960,
+        540
+      ],
+      "buffer": [
+        960,
+        151
+      ],
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "scrollWidth": 960,
+      "stageAria": "true",
+      "targets": [
+        [
+          78,
+          28
+        ],
+        [
+          78,
+          28
+        ],
+        [
+          78,
+          28
+        ],
+        [
+          78,
+          28
+        ],
+        [
+          78,
+          28
+        ],
+        [
+          78,
+          28
+        ],
+        [
+          78,
+          28
+        ]
+      ],
+      "card": [
+        76,
+        66
+      ],
+      "rankPx": 12,
+      "rankDirection": "row",
+      "boardHeight": 319,
+      "controls": [
+        "focus",
+        "table-audio",
+        "voice",
+        "ez-chat"
+      ],
+      "motion": true
+    },
+    "occlusion": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "actionMs": 61,
+    "waste": "2 of hearts",
+    "animation": {
+      "initial": 3,
+      "additional": 0
+    },
+    "perf": {
+      "durations": [
+        26.100000001490116,
+        19.599999997764826,
+        23.5,
+        20.699999999254942,
+        20.899999998509884,
+        20.900000002235174,
+        24.099999997764826
+      ],
+      "counts": [
+        [
+          3,
+          1022
+        ],
+        [
+          3,
+          1022
+        ],
+        [
+          3,
+          1022
+        ],
+        [
+          3,
+          1022
+        ],
+        [
+          3,
+          1022
+        ],
+        [
+          3,
+          1022
+        ],
+        [
+          3,
+          1022
+        ]
+      ],
+      "buffer": [
+        960,
+        151
+      ]
+    },
+    "errors": [],
+    "missing": []
+  },
+  {
+    "profile": "desktop",
+    "version": "before",
+    "ready": 795,
+    "stats": {
+      "viewport": [
+        1363,
+        936
+      ],
+      "buffer": [
+        980,
+        262
+      ],
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "scrollWidth": 1363,
+      "stageAria": "true",
+      "targets": [
+        [
+          78,
+          28
+        ],
+        [
+          78,
+          28
+        ],
+        [
+          78,
+          28
+        ],
+        [
+          78,
+          28
+        ],
+        [
+          78,
+          28
+        ],
+        [
+          78,
+          28
+        ],
+        [
+          78,
+          28
+        ]
+      ],
+      "card": [
+        76,
+        66
+      ],
+      "rankPx": 10.8,
+      "rankDirection": "column",
+      "boardHeight": 319,
+      "controls": [
+        "focus",
+        "table-audio",
+        "voice",
+        "ez-chat"
+      ],
+      "motion": false
+    },
+    "occlusion": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1715.9375,
+      4527.9375
+    ],
+    "actionMs": 139,
+    "waste": "7 of diamonds",
+    "animation": {
+      "initial": 12,
+      "additional": 36
+    },
+    "perf": {
+      "durations": [
+        60.600000001490116,
+        68.39999999850988,
+        72.20000000298023,
+        70.79999999701977,
+        72.10000000149012,
+        62.30000000074506,
+        66
+      ],
+      "counts": [
+        [
+          12,
+          3540
+        ],
+        [
+          12,
+          3540
+        ],
+        [
+          12,
+          3540
+        ],
+        [
+          12,
+          3540
+        ],
+        [
+          12,
+          3540
+        ],
+        [
+          12,
+          3540
+        ],
+        [
+          12,
+          3540
+        ]
+      ],
+      "buffer": [
+        980,
+        262
+      ]
+    },
+    "errors": [],
+    "missing": []
+  },
+  {
+    "profile": "desktop",
+    "version": "after",
+    "ready": 456,
+    "stats": {
+      "viewport": [
+        1363,
+        936
+      ],
+      "buffer": [
+        980,
+        262
+      ],
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "scrollWidth": 1363,
+      "stageAria": "true",
+      "targets": [
+        [
+          78,
+          28
+        ],
+        [
+          78,
+          28
+        ],
+        [
+          78,
+          28
+        ],
+        [
+          78,
+          28
+        ],
+        [
+          78,
+          28
+        ],
+        [
+          78,
+          28
+        ],
+        [
+          78,
+          28
+        ]
+      ],
+      "card": [
+        76,
+        66
+      ],
+      "rankPx": 12,
+      "rankDirection": "row",
+      "boardHeight": 319,
+      "controls": [
+        "focus",
+        "table-audio",
+        "voice",
+        "ez-chat"
+      ],
+      "motion": false
+    },
+    "occlusion": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "actionMs": 95,
+    "waste": "5 of clubs",
+    "animation": {
+      "initial": 3,
+      "additional": 0
+    },
+    "perf": {
+      "durations": [
+        41.399999998509884,
+        43.399999998509884,
+        33,
+        33.5,
+        35.5,
+        39.79999999701977,
+        46
+      ],
+      "counts": [
+        [
+          3,
+          1022
+        ],
+        [
+          3,
+          1022
+        ],
+        [
+          3,
+          1022
+        ],
+        [
+          3,
+          1022
+        ],
+        [
+          3,
+          1022
+        ],
+        [
+          3,
+          1022
+        ],
+        [
+          3,
+          1022
+        ]
+      ],
+      "buffer": [
+        980,
+        262
+      ]
+    },
+    "errors": [],
+    "missing": []
+  },
+  {
+    "profile": "mobile",
+    "version": "before",
+    "ready": 569,
+    "stats": {
+      "viewport": [
+        390,
+        844
+      ],
+      "buffer": [
+        390,
+        144
+      ],
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "scrollWidth": 390,
+      "stageAria": "true",
+      "targets": [
+        [
+          47.765625,
+          28
+        ],
+        [
+          47.765625,
+          28
+        ],
+        [
+          47.78125,
+          28
+        ],
+        [
+          47.765625,
+          28
+        ],
+        [
+          47.78125,
+          28
+        ],
+        [
+          47.765625,
+          28
+        ],
+        [
+          47.765625,
+          28
+        ]
+      ],
+      "card": [
+        47.765625,
+        48
+      ],
+      "rankPx": 7.8,
+      "rankDirection": "column",
+      "boardHeight": 229,
+      "controls": [
+        "focus",
+        "table-audio",
+        "voice",
+        "ez-chat"
+      ],
+      "motion": true
+    },
+    "occlusion": [
+      0,
+      0,
+      0,
+      0,
+      1041.48193359375,
+      2235.281982421875,
+      2292.75
+    ],
+    "actionMs": 281,
+    "waste": "Queen of diamonds",
+    "animation": {
+      "initial": 12,
+      "additional": 0
+    },
+    "perf": {
+      "durations": [
+        60.29999999701977,
+        82.5,
+        96.80000000074506,
+        164.59999999776483,
+        68.10000000149012,
+        95.29999999701977,
+        157.70000000298023
+      ],
+      "counts": [
+        [
+          12,
+          3540
+        ],
+        [
+          12,
+          3540
+        ],
+        [
+          12,
+          3540
+        ],
+        [
+          12,
+          3540
+        ],
+        [
+          12,
+          3540
+        ],
+        [
+          12,
+          3540
+        ],
+        [
+          12,
+          3540
+        ]
+      ],
+      "buffer": [
+        390,
+        144
+      ]
+    },
+    "errors": [],
+    "missing": []
+  },
+  {
+    "profile": "mobile",
+    "version": "after",
+    "ready": 506,
+    "stats": {
+      "viewport": [
+        390,
+        844
+      ],
+      "buffer": [
+        390,
+        144
+      ],
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "scrollWidth": 390,
+      "stageAria": "true",
+      "targets": [
+        [
+          47.765625,
+          30
+        ],
+        [
+          47.765625,
+          30
+        ],
+        [
+          47.78125,
+          30
+        ],
+        [
+          47.765625,
+          30
+        ],
+        [
+          47.78125,
+          30
+        ],
+        [
+          47.765625,
+          30
+        ],
+        [
+          47.765625,
+          30
+        ]
+      ],
+      "card": [
+        47.765625,
+        48
+      ],
+      "rankPx": 11,
+      "rankDirection": "row",
+      "boardHeight": 231,
+      "controls": [
+        "focus",
+        "table-audio",
+        "voice",
+        "ez-chat"
+      ],
+      "motion": true
+    },
+    "occlusion": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "actionMs": 252,
+    "waste": "7 of spades",
+    "animation": {
+      "initial": 3,
+      "additional": 0
+    },
+    "perf": {
+      "durations": [
+        41.69999999925494,
+        33.69999999925494,
+        36.19999999925494,
+        34,
+        28.300000000745058,
+        26.5,
+        29
+      ],
+      "counts": [
+        [
+          3,
+          1022
+        ],
+        [
+          3,
+          1022
+        ],
+        [
+          3,
+          1022
+        ],
+        [
+          3,
+          1022
+        ],
+        [
+          3,
+          1022
+        ],
+        [
+          3,
+          1022
+        ],
+        [
+          3,
+          1022
+        ]
+      ],
+      "buffer": [
+        390,
+        144
+      ]
+    },
+    "errors": [],
+    "missing": []
+  }
+]
