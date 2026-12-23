@@ -1,3 +1,5 @@
 #series { color: #cfc6b4; font-size: 14px; margin-bottom: 4px; } #say.it { font: italic 600 20px/1.4 Georgia, serif; color: #f4d9c8; background: #14070ae8; } #dark { position: fixed; inset: 0; z-index: 1; pointer-events: none; background: radial-gradient(ellipse at center, #0000 52%, #000c); }
 #onward a, #parts a { text-decoration: none; } #panel { z-index: 8; } .seen #say { top: 34%; } #convoy { display: none; } @media (pointer: coarse) { #tools { max-width: 60vw; } }
 @media (max-height: 480px) { #say { max-width: calc(100vw - 350px); } }
+/* Reserve disjoint top lanes for objective and sound/privacy controls on narrow screens. */
+@media (max-width: 740px) { #hud { max-width: calc(44vw - 16px); padding: 8px 10px; overflow-wrap: anywhere; } #tools { max-width: calc(56vw - 12px); } }

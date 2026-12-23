@@ -1,0 +1,95 @@
+{
+  "method": "actual local built page preview and first dialogue; pointer lock stub, no camera, no production",
+  "results": [
+    {
+      "profile": "desktop",
+      "name": "salt2",
+      "goal": "The field",
+      "line": "The same soybean field. The wound has closed. The skin around it is the color of a bruise that never yellows. Cody won’t look at his own hands.",
+      "preview": {
+        "batches": 20,
+        "calls": 219
+      },
+      "camera": 0,
+      "errors": [],
+      "shader": [],
+      "failed": [],
+      "external": []
+    },
+    {
+      "profile": "desktop",
+      "name": "salt3",
+      "goal": "The loop mile",
+      "line": "The RV is moving. The speedometer reads 47. It has read 47 for the last eleven minutes.",
+      "preview": {
+        "batches": 20,
+        "calls": 219
+      },
+      "camera": 0,
+      "errors": [],
+      "shader": [],
+      "failed": [],
+      "external": []
+    },
+    {
+      "profile": "desktop",
+      "name": "badly1",
+      "goal": "Keep the batch alive",
+      "line": "Night. A gravel turnaround in Callaway County. The generator is running and there are tarps over the windows. Cody is outside, watching the tree line.",
+      "preview": {
+        "batches": 20,
+        "calls": 51
+      },
+      "camera": 0,
+      "errors": [],
+      "shader": [],
+      "failed": [],
+      "external": []
+    },
+    {
+      "profile": "portrait",
+      "name": "salt2",
+      "goal": "The field",
+      "line": "The same soybean field. The wound has closed. The skin around it is the color of a bruise that never yellows. Cody won’t look at his own hands.",
+      "preview": {
+        "batches": 20,
+        "calls": 205
+      },
+      "camera": 0,
+      "errors": [],
+      "shader": [],
+      "failed": [],
+      "external": []
+    },
+    {
+      "profile": "portrait",
+      "name": "salt3",
+      "goal": "The loop mile",
+      "line": "The RV is moving. The speedometer reads 47. It has read 47 for the last eleven minutes.",
+      "preview": {
+        "batches": 20,
+        "calls": 205
+      },
+      "camera": 0,
+      "errors": [],
+      "shader": [],
+      "failed": [],
+      "external": []
+    },
+    {
+      "profile": "portrait",
+      "name": "badly1",
+      "goal": "Keep the batch alive",
+      "line": "Night. A gravel turnaround in Callaway County. The generator is running and there are tarps over the windows. Cody is outside, watching the tree line.",
+      "preview": {
+        "batches": 20,
+        "calls": 37
+      },
+      "camera": 0,
+      "errors": [],
+      "shader": [],
+      "failed": [],
+      "external": []
+    }
+  ]
+}

@@ -1,0 +1,1339 @@
+{
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "browser": "Chromium /tmp/chromium",
+  "method": "actual isolated local build; three synchronized renders after warmup, gl.finish and 1px readback; full scene not FPS; camera fixture and local pickup positioning identified; no camera permission or production state",
+  "results": [
+    {
+      "profile": "desktop",
+      "version": "before",
+      "readyMs": 1035,
+      "field": {
+        "totalCells": 0,
+        "visibleCells": 0,
+        "cellInstances": 0,
+        "samples": [
+          223.40000000223517,
+          194.10000000149012,
+          210.89999999850988
+        ],
+        "buffer": [
+          960,
+          640
+        ],
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "calls": 72,
+        "triangles": 139600,
+        "textures": 1,
+        "geometries": 240,
+        "aa": true,
+        "position": [
+          6.5,
+          1.62,
+          8.5
+        ],
+        "quat": [
+          0,
+          0.27154693695611287,
+          0,
+          0.962425197628238
+        ],
+        "time": 1.6015999999985109,
+        "raf": [
+          99.89999999999964,
+          200,
+          200,
+          250,
+          16.700000000000728,
+          500,
+          333.1999999999998,
+          383.3000000000002,
+          16.699999999999818,
+          716.6999999999998,
+          16.600000000000364,
+          166.6999999999989
+        ]
+      },
+      "layout": {
+        "hud": true,
+        "tools": true,
+        "talk": true,
+        "hudToolsOverlap": false
+      },
+      "dialogue": "A soybean field outside Sikeston. Cody is in the back, bandaged, breathing wrong. You’re on the phone with a number Lena swore she’d never give you.",
+      "moved": 0.769440000000016,
+      "rvContract": {
+        "start": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "finish": [
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "lamps": 0,
+        "batches": 0,
+        "textured": 0,
+        "wheelPositions": [
+          [
+            -0.98,
+            0.42,
+            -2.7
+          ],
+          [
+            0.98,
+            0.42,
+            -2.7
+          ],
+          [
+            -0.98,
+            0.42,
+            2.1
+          ],
+          [
+            0.98,
+            0.42,
+            2.1
+          ]
+        ]
+      },
+      "pickup": true,
+      "cameraRequests": 0,
+      "soundToggle": true,
+      "chase": {
+        "totalCells": 0,
+        "visibleCells": 0,
+        "cellInstances": 0,
+        "samples": [
+          389,
+          416.3999999985099,
+          466.80000000074506
+        ],
+        "buffer": [
+          960,
+          640
+        ],
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "calls": 195,
+        "triangles": 199890,
+        "textures": 4,
+        "geometries": 189,
+        "aa": true,
+        "position": [
+          1.6,
+          4.6,
+          -2.5
+        ],
+        "quat": [
+          -0.03998933418663416,
+          0,
+          0,
+          0.9992001066609779
+        ],
+        "time": 8.6575920000008,
+        "raf": [
+          33.29999999999927,
+          300,
+          33.399999999999636,
+          383.3000000000011,
+          400,
+          16.600000000000364,
+          116.69999999999891,
+          416.60000000000036,
+          616.7000000000007,
+          533.2999999999993,
+          66.70000000000073,
+          500
+        ]
+      },
+      "badlyDrive": 1.058962339336695,
+      "errors": [],
+      "shader": [],
+      "failed": [],
+      "external": []
+    },
+    {
+      "profile": "desktop",
+      "version": "after",
+      "readyMs": 967,
+      "field": {
+        "totalCells": 42,
+        "visibleCells": 42,
+        "cellInstances": 2650,
+        "samples": [
+          224.40000000223517,
+          247.10000000149012,
+          267.6000000014901
+        ],
+        "buffer": [
+          960,
+          640
+        ],
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "calls": 75,
+        "triangles": 101906,
+        "textures": 4,
+        "geometries": 224,
+        "aa": true,
+        "position": [
+          6.5,
+          1.62,
+          8.5
+        ],
+        "quat": [
+          0,
+          0.27154693695611287,
+          0,
+          0.962425197628238
+        ],
+        "time": 1.5338999999992555,
+        "raf": [
+          216.60000000000036,
+          300,
+          300,
+          399.89999999999964,
+          166.8000000000011,
+          116.59999999999854,
+          333.3000000000011,
+          500,
+          33.29999999999927,
+          416.7000000000007,
+          533.1999999999989,
+          150
+        ]
+      },
+      "layout": {
+        "hud": true,
+        "tools": true,
+        "talk": true,
+        "hudToolsOverlap": false
+      },
+      "dialogue": "A soybean field outside Sikeston. Cody is in the back, bandaged, breathing wrong. You’re on the phone with a number Lena swore she’d never give you.",
+      "moved": 0.7698600000000116,
+      "rvContract": {
+        "start": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "finish": [
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "lamps": 0,
+        "batches": 17,
+        "textured": 2,
+        "wheelPositions": [
+          [
+            -1.045,
+            0.42,
+            -2.7
+          ],
+          [
+            1.045,
+            0.42,
+            -2.7
+          ],
+          [
+            -1.045,
+            0.42,
+            2.1
+          ],
+          [
+            1.045,
+            0.42,
+            2.1
+          ]
+        ]
+      },
+      "pickup": true,
+      "cameraRequests": 0,
+      "soundToggle": true,
+      "chase": {
+        "totalCells": 41,
+        "visibleCells": 14,
+        "cellInstances": 2340,
+        "samples": [
+          301.29999999701977,
+          373.70000000298023,
+          316.4000000022352
+        ],
+        "buffer": [
+          960,
+          640
+        ],
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "calls": 192,
+        "triangles": 113404,
+        "textures": 7,
+        "geometries": 173,
+        "aa": true,
+        "position": [
+          1.6,
+          4.6,
+          -2.5
+        ],
+        "quat": [
+          -0.03998933418663416,
+          0,
+          0,
+          0.9992001066609779
+        ],
+        "time": 8.672892000000022,
+        "raf": [
+          183.39999999999964,
+          383.3000000000011,
+          83.29999999999927,
+          333.39999999999964,
+          16.700000000000728,
+          399.89999999999964,
+          399.89999999999964,
+          333.39999999999964,
+          400,
+          350,
+          383.3000000000011,
+          166.60000000000036
+        ]
+      },
+      "badlyDrive": 1.0593299638847995,
+      "errors": [],
+      "shader": [],
+      "failed": [],
+      "external": []
+    },
+    {
+      "profile": "mobile",
+      "version": "before",
+      "readyMs": 871,
+      "field": {
+        "totalCells": 0,
+        "visibleCells": 0,
+        "cellInstances": 0,
+        "samples": [
+          87.5,
+          51.69999999925494,
+          49.69999999925494
+        ],
+        "buffer": [
+          487,
+          1055
+        ],
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "calls": 69,
+        "triangles": 47084,
+        "textures": 1,
+        "geometries": 69,
+        "aa": false,
+        "position": [
+          6.5,
+          1.62,
+          8.5
+        ],
+        "quat": [
+          0,
+          0.27154693695611287,
+          0,
+          0.962425197628238
+        ],
+        "time": 1.594899999997019,
+        "raf": [
+          83.30000000000018,
+          83.40000000000009,
+          116.59999999999991,
+          66.79999999999973,
+          149.90000000000055,
+          83.39999999999964,
+          16.600000000000364,
+          100,
+          183.29999999999927,
+          200,
+          133.40000000000055,
+          83.19999999999982
+        ]
+      },
+      "layout": {
+        "hud": true,
+        "tools": true,
+        "talk": true,
+        "hudToolsOverlap": true
+      },
+      "dialogue": "A soybean field outside Sikeston. Cody is in the back, bandaged, breathing wrong. You’re on the phone with a number Lena swore she’d never give you.",
+      "moved": 0.839999999999998,
+      "rvContract": {
+        "start": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "finish": [
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "lamps": 0,
+        "batches": 0,
+        "textured": 0,
+        "wheelPositions": [
+          [
+            -0.98,
+            0.42,
+            -2.7
+          ],
+          [
+            0.98,
+            0.42,
+            -2.7
+          ],
+          [
+            -0.98,
+            0.42,
+            2.1
+          ],
+          [
+            0.98,
+            0.42,
+            2.1
+          ]
+        ]
+      },
+      "pickup": true,
+      "cameraRequests": 0,
+      "soundToggle": true,
+      "chase": {
+        "totalCells": 0,
+        "visibleCells": 0,
+        "cellInstances": 0,
+        "samples": [
+          298.1000000014901,
+          126.59999999776483,
+          149
+        ],
+        "buffer": [
+          487,
+          1055
+        ],
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "calls": 195,
+        "triangles": 72090,
+        "textures": 4,
+        "geometries": 189,
+        "aa": false,
+        "position": [
+          1.6,
+          4.6,
+          0.625
+        ],
+        "quat": [
+          -0.03998933418663416,
+          0,
+          0,
+          0.9992001066609779
+        ],
+        "time": 8.005286000000021,
+        "raf": [
+          133.39999999999964,
+          133.30000000000018,
+          50.100000000000364,
+          66.60000000000036,
+          100,
+          116.59999999999854,
+          66.70000000000073,
+          83.29999999999927,
+          100,
+          83.40000000000146,
+          33.29999999999927,
+          50
+        ]
+      },
+      "badlyDrive": 1.2973208537902607,
+      "errors": [],
+      "shader": [],
+      "failed": [],
+      "external": []
+    },
+    {
+      "profile": "mobile",
+      "version": "after",
+      "readyMs": 920,
+      "field": {
+        "totalCells": 37,
+        "visibleCells": 37,
+        "cellInstances": 935,
+        "samples": [
+          75.39999999850988,
+          76,
+          70.39999999850988
+        ],
+        "buffer": [
+          487,
+          1055
+        ],
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "calls": 64,
+        "triangles": 37852,
+        "textures": 2,
+        "geometries": 53,
+        "aa": false,
+        "position": [
+          6.5,
+          1.62,
+          8.5
+        ],
+        "quat": [
+          0,
+          0.27154693695611287,
+          0,
+          0.962425197628238
+        ],
+        "time": 1.0716,
+        "raf": [
+          83.29999999999973,
+          66.60000000000036,
+          66.59999999999991,
+          50.09999999999991,
+          149.9000000000001,
+          33.40000000000009,
+          50,
+          83.29999999999973,
+          100.09999999999991,
+          133.19999999999982,
+          83.40000000000055,
+          16.699999999999818
+        ]
+      },
+      "layout": {
+        "hud": true,
+        "tools": true,
+        "talk": true,
+        "hudToolsOverlap": false
+      },
+      "dialogue": "A soybean field outside Sikeston. Cody is in the back, bandaged, breathing wrong. You’re on the phone with a number Lena swore she’d never give you.",
+      "moved": 0.8395799999999967,
+      "rvContract": {
+        "start": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "finish": [
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "lamps": 0,
+        "batches": 17,
+        "textured": 2,
+        "wheelPositions": [
+          [
+            -1.045,
+            0.42,
+            -2.7
+          ],
+          [
+            1.045,
+            0.42,
+            -2.7
+          ],
+          [
+            -1.045,
+            0.42,
+            2.1
+          ],
+          [
+            1.045,
+            0.42,
+            2.1
+          ]
+        ]
+      },
+      "pickup": true,
+      "cameraRequests": 0,
+      "soundToggle": true,
+      "chase": {
+        "totalCells": 41,
+        "visibleCells": 14,
+        "cellInstances": 840,
+        "samples": [
+          187.80000000074506,
+          131,
+          161.19999999925494
+        ],
+        "buffer": [
+          487,
+          1055
+        ],
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "calls": 190,
+        "triangles": 53392,
+        "textures": 6,
+        "geometries": 173,
+        "aa": false,
+        "position": [
+          1.6,
+          4.6,
+          0.625
+        ],
+        "quat": [
+          -0.03998933418663416,
+          0,
+          0,
+          0.9992001066609779
+        ],
+        "time": 9.3622559999985,
+        "raf": [
+          33.399999999999636,
+          49.899999999999636,
+          216.70000000000073,
+          16.699999999999818,
+          116.59999999999945,
+          100,
+          133.39999999999964,
+          16.700000000000728,
+          133.29999999999927,
+          50,
+          116.60000000000036,
+          116.70000000000073
+        ]
+      },
+      "badlyDrive": 1.3667866474563972,
+      "errors": [],
+      "shader": [],
+      "failed": [],
+      "external": []
+    },
+    {
+      "profile": "compact",
+      "version": "before",
+      "readyMs": 862,
+      "field": {
+        "totalCells": 0,
+        "visibleCells": 0,
+        "cellInstances": 0,
+        "samples": [
+          64.60000000149012,
+          68,
+          54.599999997764826
+        ],
+        "buffer": [
+          320,
+          568
+        ],
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "calls": 69,
+        "triangles": 47084,
+        "textures": 1,
+        "geometries": 69,
+        "aa": false,
+        "position": [
+          6.5,
+          1.62,
+          8.5
+        ],
+        "quat": [
+          0,
+          0.27154693695611287,
+          0,
+          0.962425197628238
+        ],
+        "time": 1.134399999999255,
+        "raf": [
+          16.59999999999991,
+          16.700000000000273,
+          16.699999999999818,
+          16.699999999999818,
+          16.600000000000364,
+          16.699999999999818,
+          16.59999999999991,
+          16.700000000000273,
+          33.399999999999636,
+          49.90000000000009,
+          66.70000000000027,
+          183.29999999999973
+        ]
+      },
+      "layout": {
+        "hud": true,
+        "tools": true,
+        "talk": true,
+        "hudToolsOverlap": true
+      },
+      "dialogue": "A soybean field outside Sikeston. Cody is in the back, bandaged, breathing wrong. You’re on the phone with a number Lena swore she’d never give you.",
+      "moved": 0.8399999999999984,
+      "rvContract": {
+        "start": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "finish": [
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "lamps": 0,
+        "batches": 0,
+        "textured": 0,
+        "wheelPositions": [
+          [
+            -0.98,
+            0.42,
+            -2.7
+          ],
+          [
+            0.98,
+            0.42,
+            -2.7
+          ],
+          [
+            -0.98,
+            0.42,
+            2.1
+          ],
+          [
+            0.98,
+            0.42,
+            2.1
+          ]
+        ]
+      },
+      "pickup": true,
+      "cameraRequests": 0,
+      "soundToggle": true,
+      "errors": [],
+      "shader": [],
+      "failed": [],
+      "external": []
+    },
+    {
+      "profile": "compact",
+      "version": "after",
+      "readyMs": 921,
+      "field": {
+        "totalCells": 37,
+        "visibleCells": 37,
+        "cellInstances": 935,
+        "samples": [
+          35.900000002235174,
+          61.79999999701977,
+          68.70000000298023
+        ],
+        "buffer": [
+          320,
+          568
+        ],
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "calls": 65,
+        "triangles": 37854,
+        "textures": 3,
+        "geometries": 54,
+        "aa": false,
+        "position": [
+          6.5,
+          1.62,
+          8.5
+        ],
+        "quat": [
+          0,
+          0.27154693695611287,
+          0,
+          0.962425197628238
+        ],
+        "time": 1.0193619999992551,
+        "raf": [
+          16.59999999999991,
+          16.800000000000182,
+          16.59999999999991,
+          16.699999999999818,
+          16.59999999999991,
+          16.700000000000273,
+          16.699999999999818,
+          16.59999999999991,
+          16.700000000000273,
+          16.59999999999991,
+          16.800000000000182,
+          16.59999999999991
+        ]
+      },
+      "layout": {
+        "hud": true,
+        "tools": true,
+        "talk": true,
+        "hudToolsOverlap": false
+      },
+      "dialogue": "A soybean field outside Sikeston. Cody is in the back, bandaged, breathing wrong. You’re on the phone with a number Lena swore she’d never give you.",
+      "moved": 0.8395799999999987,
+      "rvContract": {
+        "start": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "finish": [
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "lamps": 0,
+        "batches": 17,
+        "textured": 2,
+        "wheelPositions": [
+          [
+            -1.045,
+            0.42,
+            -2.7
+          ],
+          [
+            1.045,
+            0.42,
+            -2.7
+          ],
+          [
+            -1.045,
+            0.42,
+            2.1
+          ],
+          [
+            1.045,
+            0.42,
+            2.1
+          ]
+        ]
+      },
+      "pickup": true,
+      "cameraRequests": 0,
+      "soundToggle": true,
+      "errors": [],
+      "shader": [],
+      "failed": [],
+      "external": []
+    },
+    {
+      "profile": "landscape",
+      "version": "before",
+      "readyMs": 715,
+      "field": {
+        "totalCells": 0,
+        "visibleCells": 0,
+        "cellInstances": 0,
+        "samples": [
+          45.80000000074506,
+          34.19999999925494,
+          64.09999999776483
+        ],
+        "buffer": [
+          568,
+          320
+        ],
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "calls": 72,
+        "triangles": 47140,
+        "textures": 1,
+        "geometries": 72,
+        "aa": false,
+        "position": [
+          6.5,
+          1.62,
+          8.5
+        ],
+        "quat": [
+          0,
+          0.27154693695611287,
+          0,
+          0.962425197628238
+        ],
+        "time": 1.1028999999985099,
+        "raf": [
+          16.59999999999991,
+          16.699999999999818,
+          16.700000000000273,
+          16.59999999999991,
+          16.59999999999991,
+          16.699999999999818,
+          16.800000000000182,
+          16.5,
+          16.699999999999818,
+          16.700000000000273,
+          16.59999999999991,
+          16.699999999999818
+        ]
+      },
+      "layout": {
+        "hud": true,
+        "tools": true,
+        "talk": true,
+        "hudToolsOverlap": false
+      },
+      "dialogue": "A soybean field outside Sikeston. Cody is in the back, bandaged, breathing wrong. You’re on the phone with a number Lena swore she’d never give you.",
+      "moved": 0.839999999999998,
+      "rvContract": {
+        "start": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "finish": [
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "lamps": 0,
+        "batches": 0,
+        "textured": 0,
+        "wheelPositions": [
+          [
+            -0.98,
+            0.42,
+            -2.7
+          ],
+          [
+            0.98,
+            0.42,
+            -2.7
+          ],
+          [
+            -0.98,
+            0.42,
+            2.1
+          ],
+          [
+            0.98,
+            0.42,
+            2.1
+          ]
+        ]
+      },
+      "pickup": true,
+      "cameraRequests": 0,
+      "soundToggle": true,
+      "errors": [],
+      "shader": [],
+      "failed": [],
+      "external": []
+    },
+    {
+      "profile": "landscape",
+      "version": "after",
+      "readyMs": 1333,
+      "field": {
+        "totalCells": 37,
+        "visibleCells": 37,
+        "cellInstances": 935,
+        "samples": [
+          34.599999997764826,
+          72.40000000223517,
+          45.599999997764826
+        ],
+        "buffer": [
+          568,
+          320
+        ],
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "calls": 73,
+        "triangles": 40166,
+        "textures": 3,
+        "geometries": 56,
+        "aa": false,
+        "position": [
+          6.5,
+          1.62,
+          8.5
+        ],
+        "quat": [
+          0,
+          0.27154693695611287,
+          0,
+          0.962425197628238
+        ],
+        "time": 1.0085000000007454,
+        "raf": [
+          16.699999999999818,
+          16.600000000000364,
+          16.699999999999818,
+          16.699999999999818,
+          16.600000000000364,
+          16.699999999999818,
+          16.699999999999818,
+          33.30000000000018,
+          16.699999999999818,
+          16.600000000000364,
+          16.699999999999818,
+          16.699999999999818
+        ]
+      },
+      "layout": {
+        "hud": true,
+        "tools": true,
+        "talk": true,
+        "hudToolsOverlap": false
+      },
+      "dialogue": "A soybean field outside Sikeston. Cody is in the back, bandaged, breathing wrong. You’re on the phone with a number Lena swore she’d never give you.",
+      "moved": 0.8395799999999987,
+      "rvContract": {
+        "start": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "finish": [
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "lamps": 0,
+        "batches": 17,
+        "textured": 2,
+        "wheelPositions": [
+          [
+            -1.045,
+            0.42,
+            -2.7
+          ],
+          [
+            1.045,
+            0.42,
+            -2.7
+          ],
+          [
+            -1.045,
+            0.42,
+            2.1
+          ],
+          [
+            1.045,
+            0.42,
+            2.1
+          ]
+        ]
+      },
+      "pickup": true,
+      "cameraRequests": 0,
+      "soundToggle": true,
+      "errors": [],
+      "shader": [],
+      "failed": [],
+      "external": []
+    },
+    {
+      "profile": "low",
+      "version": "before",
+      "readyMs": 850,
+      "field": {
+        "totalCells": 0,
+        "visibleCells": 0,
+        "cellInstances": 0,
+        "samples": [
+          140.89999999850988,
+          75.60000000149012,
+          83.89999999850988
+        ],
+        "buffer": [
+          960,
+          640
+        ],
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "calls": 72,
+        "triangles": 47140,
+        "textures": 1,
+        "geometries": 72,
+        "aa": false,
+        "position": [
+          6.5,
+          1.62,
+          8.5
+        ],
+        "quat": [
+          0,
+          0.27154693695611287,
+          0,
+          0.962425197628238
+        ],
+        "time": 1.0993000000000002,
+        "raf": [
+          83.19999999999982,
+          16.800000000000182,
+          199.90000000000055,
+          150,
+          283.39999999999964,
+          16.600000000000364,
+          100,
+          116.69999999999982,
+          83.19999999999982,
+          16.800000000000182,
+          150,
+          116.69999999999982
+        ]
+      },
+      "layout": {
+        "hud": true,
+        "tools": true,
+        "talk": true,
+        "hudToolsOverlap": false
+      },
+      "dialogue": "A soybean field outside Sikeston. Cody is in the back, bandaged, breathing wrong. You’re on the phone with a number Lena swore she’d never give you.",
+      "moved": 0.7698600000000101,
+      "rvContract": {
+        "start": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "finish": [
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "lamps": 0,
+        "batches": 0,
+        "textured": 0,
+        "wheelPositions": [
+          [
+            -0.98,
+            0.42,
+            -2.7
+          ],
+          [
+            0.98,
+            0.42,
+            -2.7
+          ],
+          [
+            -0.98,
+            0.42,
+            2.1
+          ],
+          [
+            0.98,
+            0.42,
+            2.1
+          ]
+        ]
+      },
+      "pickup": true,
+      "cameraRequests": 0,
+      "soundToggle": true,
+      "chase": {
+        "totalCells": 0,
+        "visibleCells": 0,
+        "cellInstances": 0,
+        "samples": [
+          179.39999999850988,
+          143.30000000074506,
+          185
+        ],
+        "buffer": [
+          960,
+          640
+        ],
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "calls": 195,
+        "triangles": 72090,
+        "textures": 4,
+        "geometries": 189,
+        "aa": false,
+        "position": [
+          1.6,
+          4.6,
+          -2.5
+        ],
+        "quat": [
+          -0.03998933418663416,
+          0,
+          0,
+          0.9992001066609779
+        ],
+        "time": 8.337089999997822,
+        "raf": [
+          116.70000000000073,
+          33.29999999999927,
+          100,
+          183.39999999999964,
+          100,
+          133.3000000000011,
+          133.29999999999927,
+          33.29999999999927,
+          133.40000000000146,
+          150,
+          133.1999999999989,
+          116.80000000000109
+        ]
+      },
+      "badlyDrive": 1.1187901847738857,
+      "errors": [],
+      "shader": [],
+      "failed": [],
+      "external": []
+    },
+    {
+      "profile": "low",
+      "version": "after",
+      "readyMs": 1780,
+      "field": {
+        "totalCells": 37,
+        "visibleCells": 37,
+        "cellInstances": 935,
+        "samples": [
+          333.9000000022352,
+          158.39999999850988,
+          168.40000000223517
+        ],
+        "buffer": [
+          960,
+          640
+        ],
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "calls": 72,
+        "triangles": 39926,
+        "textures": 3,
+        "geometries": 56,
+        "aa": false,
+        "position": [
+          6.5,
+          1.62,
+          8.5
+        ],
+        "quat": [
+          0,
+          0.27154693695611287,
+          0,
+          0.962425197628238
+        ],
+        "time": 0.8633999999985101,
+        "raf": [
+          83.19999999999982,
+          83.30000000000018,
+          66.80000000000018,
+          16.599999999999454,
+          133.40000000000055,
+          233.30000000000018,
+          166.59999999999945,
+          216.69999999999982,
+          116.70000000000073,
+          16.599999999999454,
+          116.69999999999982,
+          16.700000000000728
+        ]
+      },
+      "layout": {
+        "hud": true,
+        "tools": true,
+        "talk": true,
+        "hudToolsOverlap": false
+      },
+      "dialogue": "A soybean field outside Sikeston. Cody is in the back, bandaged, breathing wrong. You’re on the phone with a number Lena swore she’d never give you.",
+      "moved": 0.7694400000000003,
+      "rvContract": {
+        "start": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "finish": [
+          -1,
+          -1,
+          -1,
+          -1
+        ],
+        "lamps": 0,
+        "batches": 17,
+        "textured": 2,
+        "wheelPositions": [
+          [
+            -1.045,
+            0.42,
+            -2.7
+          ],
+          [
+            1.045,
+            0.42,
+            -2.7
+          ],
+          [
+            -1.045,
+            0.42,
+            2.1
+          ],
+          [
+            1.045,
+            0.42,
+            2.1
+          ]
+        ]
+      },
+      "pickup": true,
+      "cameraRequests": 0,
+      "soundToggle": true,
+      "chase": {
+        "totalCells": 41,
+        "visibleCells": 14,
+        "cellInstances": 840,
+        "samples": [
+          124,
+          108,
+          141.79999999701977
+        ],
+        "buffer": [
+          960,
+          640
+        ],
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "calls": 190,
+        "triangles": 53392,
+        "textures": 6,
+        "geometries": 173,
+        "aa": false,
+        "position": [
+          1.6,
+          4.6,
+          -2.5
+        ],
+        "quat": [
+          -0.03998933418663416,
+          0,
+          0,
+          0.9992001066609779
+        ],
+        "time": 7.920490000000779,
+        "raf": [
+          100,
+          16.600000000000364,
+          200,
+          33.30000000000018,
+          100,
+          150.09999999999945,
+          150,
+          83.30000000000018,
+          33.30000000000018,
+          83.29999999999927,
+          100,
+          50.100000000000364
+        ]
+      },
+      "badlyDrive": 1.1176519319088527,
+      "errors": [],
+      "shader": [],
+      "failed": [],
+      "external": []
+    }
+  ]
+}
