@@ -623,7 +623,9 @@ Passed 59 root tests, 22 mock adapter checks, 51 nested tests, 106 release tests
 - Howard's four-game, 36-chapter saga, built on Infinite Queen's framework, first person, at `/heavell`. Chapters 4 to 9 show "Not made yet". Rules: `heavell-core.js`; look: `heavell-kit.js`; page: `heavell.js`; words: `heavell-lines.js`; recordings: `heavell-voice/` (Kokoro; reword a line and it must be recorded again, the test checks).
 - The first wish can be refused: chains over the gaps then carry him instead of the second jump. His endings need a no-wish path, so keep one in every chapter.
 - The Nave: twelve Ash Wardens, then Satan in three phases. Its number of shadows in phase three comes from the debts in the saved ledger.
-- `heavell-dread.js`: twelve of the hundred elements in Howard's codex, by his numbers. 51, 55 and 56 are covered elsewhere. The other 85 belong to later chapters.
+- `heavell-dread.js`: thirteen of the hundred elements in Howard's codex, by his numbers. 51, 55 and 56 are covered elsewhere. The other 84 belong to later chapters.
 - Held for later games: his Descent simulation (four trapped souls), full gravity turning, realm doors, the four endings. The ledger is saved on the device, not hash-chained.
 - Chapter 3 is "Eleven Minutes Inside", and no names or passages from published novels are used. Reference pictures were not used as files; three carry stock watermarks.
 - Ezmerelda's and AXIOM0's lines are written and recorded, not a live model. Not measured: real phones, frame rate, how the voices sound to a listener.
+- Later the same day: from his AtmosphericDreadEngine, dread that climbs with time and debt, its pulse, 24 eyes over the Nave and pairs of them in the Veil's windows, and living stone in the Nave. From his prologue: the clock, three knocks and the door that opens on the Veil, and the left hand that goes cold after a wish. His 36-chapter script is in `context/heavell-bible.md`.
+- His `soul_ledger_sync.js` is not used: it has no sign-in, so anyone could write to anyone's ledger. Saving across games should go through the site's own member accounts.
