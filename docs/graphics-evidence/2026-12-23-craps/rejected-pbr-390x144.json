@@ -1,0 +1,216 @@
+{
+  "method": "two equal same-document canvases, 4 warmup pairs, 24 alternating readback pairs",
+  "beforeBuffer": [
+    390,
+    144
+  ],
+  "afterBuffer": [
+    390,
+    144
+  ],
+  "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "data": [
+    {
+      "order": [
+        "before",
+        "after"
+      ],
+      "before": 17.799999997019768,
+      "after": 22.400000005960464
+    },
+    {
+      "order": [
+        "after",
+        "before"
+      ],
+      "after": 31,
+      "before": 19.400000005960464
+    },
+    {
+      "order": [
+        "before",
+        "after"
+      ],
+      "before": 21.700000002980232,
+      "after": 20.19999999552965
+    },
+    {
+      "order": [
+        "after",
+        "before"
+      ],
+      "after": 21.100000001490116,
+      "before": 14.600000001490116
+    },
+    {
+      "order": [
+        "before",
+        "after"
+      ],
+      "before": 29.69999999552965,
+      "after": 26.100000001490116
+    },
+    {
+      "order": [
+        "after",
+        "before"
+      ],
+      "after": 71.60000000149012,
+      "before": 115.60000000149012
+    },
+    {
+      "order": [
+        "before",
+        "after"
+      ],
+      "before": 34.20000000298023,
+      "after": 39.599999994039536
+    },
+    {
+      "order": [
+        "after",
+        "before"
+      ],
+      "after": 40.399999998509884,
+      "before": 26.399999998509884
+    },
+    {
+      "order": [
+        "before",
+        "after"
+      ],
+      "before": 45.100000001490116,
+      "after": 31.600000001490116
+    },
+    {
+      "order": [
+        "after",
+        "before"
+      ],
+      "after": 36,
+      "before": 19.600000001490116
+    },
+    {
+      "order": [
+        "before",
+        "after"
+      ],
+      "before": 25.899999998509884,
+      "after": 27.799999997019768
+    },
+    {
+      "order": [
+        "after",
+        "before"
+      ],
+      "after": 44.399999998509884,
+      "before": 37.79999999701977
+    },
+    {
+      "order": [
+        "before",
+        "after"
+      ],
+      "before": 19.299999997019768,
+      "after": 22.899999998509884
+    },
+    {
+      "order": [
+        "after",
+        "before"
+      ],
+      "after": 53.70000000298023,
+      "before": 17.5
+    },
+    {
+      "order": [
+        "before",
+        "after"
+      ],
+      "before": 17.799999997019768,
+      "after": 18
+    },
+    {
+      "order": [
+        "after",
+        "before"
+      ],
+      "after": 31.69999999552965,
+      "before": 28.600000001490116
+    },
+    {
+      "order": [
+        "before",
+        "after"
+      ],
+      "before": 18.5,
+      "after": 30.100000001490116
+    },
+    {
+      "order": [
+        "after",
+        "before"
+      ],
+      "after": 25.5,
+      "before": 16.399999998509884
+    },
+    {
+      "order": [
+        "before",
+        "after"
+      ],
+      "before": 16.80000000447035,
+      "after": 17.899999998509884
+    },
+    {
+      "order": [
+        "after",
+        "before"
+      ],
+      "after": 31,
+      "before": 19.400000005960464
+    },
+    {
+      "order": [
+        "before",
+        "after"
+      ],
+      "before": 27.700000002980232,
+      "after": 27.599999994039536
+    },
+    {
+      "order": [
+        "after",
+        "before"
+      ],
+      "after": 32.900000005960464,
+      "before": 16.5
+    },
+    {
+      "order": [
+        "before",
+        "after"
+      ],
+      "before": 21,
+      "after": 34.899999998509884
+    },
+    {
+      "order": [
+        "after",
+        "before"
+      ],
+      "after": 52.80000000447035,
+      "before": 25.799999997019768
+    }
+  ],
+  "median": [
+    20.300000000745058,
+    31
+  ],
+  "p95": [
+    45.100000001490116,
+    53.70000000298023
+  ],
+  "pairedMedianDifference": 5.949999995529652,
+  "errors": []
+}

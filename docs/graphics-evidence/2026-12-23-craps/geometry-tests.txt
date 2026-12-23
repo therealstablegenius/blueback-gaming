@@ -1,0 +1,25 @@
+✔ no markers in a preview, while spinning, or without server coordinates (0.943195ms)
+✔ only the projected matching cells, and de-duplicate overlapping lines (1.01242ms)
+✔ true recessed faces, proper cube topology and main result 1 (compact) (109.218384ms)
+✔ true recessed faces, proper cube topology and main result 2 (compact) (30.073081ms)
+✔ true recessed faces, proper cube topology and main result 3 (compact) (20.331612ms)
+✔ true recessed faces, proper cube topology and main result 4 (compact) (20.49833ms)
+✔ true recessed faces, proper cube topology and main result 5 (compact) (21.812467ms)
+✔ true recessed faces, proper cube topology and main result 6 (compact) (49.946798ms)
+✔ true recessed faces, proper cube topology and main result 1 (high) (66.381326ms)
+✔ true recessed faces, proper cube topology and main result 2 (high) (50.275069ms)
+✔ true recessed faces, proper cube topology and main result 3 (high) (46.718447ms)
+✔ true recessed faces, proper cube topology and main result 4 (high) (59.563127ms)
+✔ true recessed faces, proper cube topology and main result 5 (high) (37.481162ms)
+✔ true recessed faces, proper cube topology and main result 6 (high) (35.877754ms)
+✔ reject non-die input instead of silently inventing a result (0.826509ms)
+✔ all 37 sectors are equal, unique, correctly colored and tied to the same settled projection angle (50.457954ms)
+✔ both geometry tiers remain finite, batched and lower-cost; preview has no result marker (22.836164ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 842.316989
