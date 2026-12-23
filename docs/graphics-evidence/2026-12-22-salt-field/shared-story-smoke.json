@@ -1,0 +1,231 @@
+{
+  "method": "actual local built page preview and first dialogue; pointer lock stub, no camera, no production",
+  "results": [
+    {
+      "profile": "desktop",
+      "name": "salt1",
+      "goal": "Four things",
+      "line": "A soybean field outside Sikeston. Cody is in the back, bandaged, breathing wrong. You’re on the phone with a number Lena swore she’d never give you.",
+      "preview": {
+        "batches": 3,
+        "calls": 234
+      },
+      "camera": 0,
+      "errors": [],
+      "shader": [],
+      "failed": [],
+      "external": []
+    },
+    {
+      "profile": "desktop",
+      "name": "salt2",
+      "goal": "The field",
+      "line": "The same soybean field. The wound has closed. The skin around it is the color of a bruise that never yellows. Cody won’t look at his own hands.",
+      "preview": {
+        "batches": 3,
+        "calls": 234
+      },
+      "camera": 0,
+      "errors": [],
+      "shader": [],
+      "failed": [],
+      "external": []
+    },
+    {
+      "profile": "desktop",
+      "name": "salt3",
+      "goal": "The loop mile",
+      "line": "The RV is moving. The speedometer reads 47. It has read 47 for the last eleven minutes.",
+      "preview": {
+        "batches": 3,
+        "calls": 234
+      },
+      "camera": 0,
+      "errors": [],
+      "shader": [],
+      "failed": [],
+      "external": []
+    },
+    {
+      "profile": "desktop",
+      "name": "badly1",
+      "goal": "Keep the batch alive",
+      "line": "Night. A gravel turnaround in Callaway County. The generator is running and there are tarps over the windows. Cody is outside, watching the tree line.",
+      "preview": {
+        "batches": 3,
+        "calls": 66
+      },
+      "camera": 0,
+      "errors": [],
+      "shader": [],
+      "failed": [],
+      "external": [],
+      "contract": {
+        "same": true,
+        "cells": 41,
+        "views": [
+          {
+            "z": 0,
+            "visible": 6,
+            "unsafe": 0
+          },
+          {
+            "z": -240,
+            "visible": 10,
+            "unsafe": 0
+          },
+          {
+            "z": -760,
+            "visible": 11,
+            "unsafe": 0
+          },
+          {
+            "z": -1080,
+            "visible": 11,
+            "unsafe": 0
+          }
+        ],
+        "low": false,
+        "bounds": [
+          [
+            -1.4950000047683716,
+            1.3113021835042815e-8,
+            -4.25
+          ],
+          [
+            1.4950000047683716,
+            3.75,
+            4.349999904632568
+          ]
+        ],
+        "oldBounds": [
+          [
+            -1.2149999996647238,
+            -0.005623208284378067,
+            -4.249999999403953
+          ],
+          [
+            1.245000000372529,
+            3.7500000059604646,
+            4.350000011920929
+          ]
+        ],
+        "invalid": 0,
+        "meshes": 26
+      }
+    },
+    {
+      "profile": "portrait",
+      "name": "salt1",
+      "goal": "Four things",
+      "line": "A soybean field outside Sikeston. Cody is in the back, bandaged, breathing wrong. You’re on the phone with a number Lena swore she’d never give you.",
+      "preview": {
+        "batches": 3,
+        "calls": 232
+      },
+      "camera": 0,
+      "errors": [],
+      "shader": [],
+      "failed": [],
+      "external": []
+    },
+    {
+      "profile": "portrait",
+      "name": "salt2",
+      "goal": "The field",
+      "line": "The same soybean field. The wound has closed. The skin around it is the color of a bruise that never yellows. Cody won’t look at his own hands.",
+      "preview": {
+        "batches": 3,
+        "calls": 232
+      },
+      "camera": 0,
+      "errors": [],
+      "shader": [],
+      "failed": [],
+      "external": []
+    },
+    {
+      "profile": "portrait",
+      "name": "salt3",
+      "goal": "The loop mile",
+      "line": "The RV is moving. The speedometer reads 47. It has read 47 for the last eleven minutes.",
+      "preview": {
+        "batches": 3,
+        "calls": 232
+      },
+      "camera": 0,
+      "errors": [],
+      "shader": [],
+      "failed": [],
+      "external": []
+    },
+    {
+      "profile": "portrait",
+      "name": "badly1",
+      "goal": "Keep the batch alive",
+      "line": "Night. A gravel turnaround in Callaway County. The generator is running and there are tarps over the windows. Cody is outside, watching the tree line.",
+      "preview": {
+        "batches": 3,
+        "calls": 57
+      },
+      "camera": 0,
+      "errors": [],
+      "shader": [],
+      "failed": [],
+      "external": [],
+      "contract": {
+        "same": true,
+        "cells": 41,
+        "views": [
+          {
+            "z": 0,
+            "visible": 6,
+            "unsafe": 0
+          },
+          {
+            "z": -240,
+            "visible": 10,
+            "unsafe": 0
+          },
+          {
+            "z": -760,
+            "visible": 11,
+            "unsafe": 0
+          },
+          {
+            "z": -1080,
+            "visible": 11,
+            "unsafe": 0
+          }
+        ],
+        "low": true,
+        "bounds": [
+          [
+            -1.4950000047683716,
+            1.3113021779531664e-8,
+            -4.25
+          ],
+          [
+            1.4950000047683716,
+            3.75,
+            4.349999904632568
+          ]
+        ],
+        "oldBounds": [
+          [
+            -1.2149999996647238,
+            -0.005623208284378067,
+            -4.249999999403953
+          ],
+          [
+            1.245000000372529,
+            3.7500000059604646,
+            4.350000011920929
+          ]
+        ],
+        "invalid": 0,
+        "meshes": 26
+      }
+    }
+  ]
+}

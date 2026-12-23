@@ -1,0 +1,137 @@
+{
+  "method": "five warmups, twelve synchronized render + finish + 1px readback samples, two independent contexts per version in ABBA order (ORDER allows BAAB repeats); virtual software renderer only; opening measured with intentionally 200ms-throttled RAF callbacks before probe",
+  "results": [
+    {
+      "profile": "desktop",
+      "version": "after",
+      "openingMs": 1822,
+      "samples": [
+        400.29999999701977,
+        340.8999999985099,
+        248.5,
+        393.20000000298023,
+        375,
+        273.1000000014901,
+        547.7999999970198,
+        619.1999999955297,
+        272.80000000447035,
+        277.19999999552965,
+        361.80000000447035,
+        457.3999999985099
+      ],
+      "cropCount": 2600,
+      "cropTriangles": 15,
+      "transformHash": 3289777364,
+      "buffer": [
+        960,
+        640
+      ],
+      "triangles": 116200,
+      "calls": 72,
+      "position": [
+        6.5,
+        1.62,
+        8.5
+      ]
+    },
+    {
+      "profile": "desktop",
+      "version": "before",
+      "openingMs": 4205,
+      "samples": [
+        496.5,
+        543,
+        620.2000000029802,
+        460,
+        464.79999999701977,
+        536,
+        462,
+        445,
+        350.79999999701977,
+        442.5,
+        382.6000000014901,
+        524.5
+      ],
+      "cropCount": 2600,
+      "cropTriangles": 24,
+      "transformHash": 3289777364,
+      "buffer": [
+        960,
+        640
+      ],
+      "triangles": 139600,
+      "calls": 72,
+      "position": [
+        6.5,
+        1.62,
+        8.5
+      ]
+    },
+    {
+      "profile": "desktop",
+      "version": "before",
+      "openingMs": 10081,
+      "samples": [
+        346.5,
+        302.69999999552965,
+        394.40000000596046,
+        396.8999999985099,
+        456,
+        303.3999999985099,
+        349.8999999985099,
+        388.70000000298023,
+        450.6000000014901,
+        326.6000000014901,
+        431.6000000014901,
+        346.19999999552965
+      ],
+      "cropCount": 2600,
+      "cropTriangles": 24,
+      "transformHash": 3289777364,
+      "buffer": [
+        960,
+        640
+      ],
+      "triangles": 139600,
+      "calls": 72,
+      "position": [
+        6.5,
+        1.62,
+        8.5
+      ]
+    },
+    {
+      "profile": "desktop",
+      "version": "after",
+      "openingMs": 5514,
+      "samples": [
+        405.90000000596046,
+        465.5,
+        291.6000000014901,
+        248.20000000298023,
+        441.79999999701977,
+        515.3000000044703,
+        322.69999999552965,
+        423,
+        414,
+        311.80000000447035,
+        297.19999999552965,
+        391.20000000298023
+      ],
+      "cropCount": 2600,
+      "cropTriangles": 15,
+      "transformHash": 3289777364,
+      "buffer": [
+        960,
+        640
+      ],
+      "triangles": 116200,
+      "calls": 72,
+      "position": [
+        6.5,
+        1.62,
+        8.5
+      ]
+    }
+  ]
+}
