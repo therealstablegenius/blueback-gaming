@@ -8,6 +8,7 @@ from pathlib import Path
 import runpy
 import subprocess
 from playwright.sync_api import sync_playwright
+from browser_probe import enter_truth_preview, wait_for_probe
 
 ROOT = Path(__file__).resolve().parents[1]
 FLOOR = ROOT / 'axiom0-casino/floor'
@@ -20,7 +21,11 @@ def parse(batch):
 ways = {'ldn': parse(london)}
 for city in ('stl','como','jc'):
     ways[city] = parse(local.split('  '+city+': [\n')[1].split('\n  ],')[0])
-expected = {'ldn':70,'stl':48,'como':74,'jc':57}
+anchorage = json.loads((ROOT / 'docs/street-atlas/sources/anchorage-tiger2026.geojson').read_text())
+ways['anc'] = [(f['properties']['LINEARID'], f['properties']['FULLNAME'].upper(),
+                f['geometry']['coordinates']) for f in anchorage['features']
+               if f['properties']['LINEARID'] in ('11050888938', '11050888940')]
+expected = {'ldn':70,'stl':48,'como':74,'jc':57,'anc':2}
 for city, batch in ways.items():
     assert len({name for _,name,_ in batch}) == expected[city], city
 
@@ -53,8 +58,7 @@ def test_city(browser, origin, city, mobile):
     p.goto(origin+'/casino-floor/truth-ave.html?city='+city+'&quality=low&osm=0'+('&touch=1' if mobile else ''),wait_until='domcontentloaded')
     start=p.locator('#btn-start:enabled');start.wait_for()
     p.evaluate('TruthAve.renderer.setPixelRatio(.3);TruthAve.renderer.setSize(innerWidth,innerHeight)')
-    (start.tap if mobile else start.click)()
-    p.wait_for_function("TruthAve.state.phase==='running'")
+    enter_truth_preview(p, start, mobile)
     if city=='kc':
         # All 89 existing Truth Ave centerline identity reference points.
         rows=[r for r in csv.DictReader(open(ROOT/'docs/street-atlas/kc.csv')) if r['mapping'].startswith('Local TIGER')]
@@ -73,7 +77,7 @@ def test_city(browser, origin, city, mobile):
         # Confirm exact simulated HUD position after a known source point and use the real motion kernels.
         name,ident,lon,lat=pts[len(pts)//2]
         p.evaluate("""([lon,lat])=>{const t=TruthAve,g=t.atlas.latLonToMeters(lat,lon);t.core.setPosition(g.x,g.z)}""",[lon,lat])
-        p.wait_for_function("""([lat,lon])=>document.querySelector('#hud-gps').textContent===lat.toFixed(6)+'°N, '+Math.abs(lon).toFixed(6)+'°W'""",arg=[lat,lon])
+        wait_for_probe(p, """([lat,lon])=>document.querySelector('#hud-gps').textContent===lat.toFixed(6)+'°N, '+Math.abs(lon).toFixed(6)+'°W'""",arg=[lat,lon])
         assert p.locator('#hud-street').text_content()==name
         long_way=max([(name,a,b) for _,name,pp in batch for a,b in zip(pp,pp[1:])],
                      key=lambda q:((q[1][0]-q[2][0])*.7)**2+(q[1][1]-q[2][1])**2)
@@ -81,6 +85,24 @@ def test_city(browser, origin, city, mobile):
         assert moved['walked']>1 and moved['driven']>1 and moved['walkStreet']==moved['driveStreet']==moved['name'],(city,moved)
         print(city,'movement',moved,flush=True)
         assert p.locator('#kc-credit').count()==1
+    if city == 'anc':
+        shared = batch[0][2][0]
+        assert shared == batch[1][2][0]
+        handoff = p.evaluate("""([lon,lat])=>{
+          const {atlas,core,vehicles}=TruthAve;
+          const {x,z}=atlas.latLonToMeters(lat,lon);
+          const street=(px,pz)=>atlas.getPlayerLocationTelemetry(px,pz).street;
+          const start=x-3, yaw=Math.PI/2;
+          core.dynamic=[];core.setPosition(start,z);core.yaw=yaw+Math.PI;
+          for(let i=0;i<120;i++)core.step(1/60,{forward:1,right:0},null);
+          const car=vehicles.add(start,z,yaw,0xff0000);vehicles.enter(car);
+          for(let i=0;i<120;i++)vehicles.drive(1/60,{throttle:1,steer:0,handbrake:false},
+            core.spatialIndex,[],Infinity);
+          return [street(start,z),street(core.x,core.z),street(car.x,car.z)];
+        }""", shared)
+        assert handoff == ['W 9TH AVE', 'E 9TH AVE', 'E 9TH AVE'], handoff
+        assert 'TIGER/Line 2026' in p.locator('#kc-credit').text_content()
+        print('anc', 'walk and drive W 9th Ave → E 9th Ave', flush=True)
     assert not errors,errors
     c.close()
 
@@ -92,7 +114,7 @@ if __name__=='__main__':
             with sync_playwright() as pw:
                 b=pw.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH'),args=['--enable-unsafe-swiftshader'])
                 for mobile in (False,True):
-                    for city in ('ldn','kc','stl','como','jc'):
+                    for city in ('ldn','kc','stl','como','jc','anc'):
                         test_city(b,origin,city,mobile)
                 b.close()
         finally: server.terminate()

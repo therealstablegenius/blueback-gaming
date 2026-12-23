@@ -1,6 +1,79 @@
-# Blueback street inventory v18 • 2026-12-23
+# Blueback street inventory v23 • 2026-12-23
 
-The five city CSVs plus the I-70 route inventory retain **5,566 source-name records**. v18 still counts **5,564 distinct identities**, with two disputed names on hold. The 2,000 and 4,000 milestones are passed; the next rolling milestone is 6,000, with **436** remaining. **730** identities now retain bundled source geometry. The Kansas City live-grid system source-maps all 4,168 counted Kansas City identities at runtime; after removing its 89-identity overlap with the bundled set, **4,809** counted identities have bundled or live source geometry in gameplay. The 4,079 KC live-only identities depend on TIGERweb availability and have not received the retained local browser suite; a separate read-only production spot check covered 12 spatially distributed additions. Forty-six of the 82 v15 identities are now locally gameplay-verified; 36 remain identification-only and gameplay-unverified. All prior evidence remains. No approved playable boundary was expanded and no player/device location was read.
+The ten area and route CSVs contain **6,074 rows and 6,067 distinct identities** after seven holds. This adds 503 identities to the 5,564 on v18 and crosses the 6,000 milestone. The next milestone is **8,000**, with **1,933** remaining. There are **732** identities with bundled source geometry and **4,811** with bundled or Kansas City live source geometry after deduplicating the 89 names common to both. The remaining **1,256** have identification evidence without verified source geometry in the game. `overlaps.csv` and the version-specific evidence tables never add to these totals.
+
+| Playable area | Identified | Bundled geometry | Live source geometry |
+|---|---:|---:|---:|
+| [London](ldn.csv) | 976 | 307 | — |
+| [Kansas City](kc.csv), including Truth Ave and Kansas City in 3D | 4,168 | 89 | 4,168 |
+| [St. Louis](stl.csv), including The River Ledger and Nights 1–3 | 159 | 111 | — |
+| [Columbia](como.csv) | 149 | 129 | — |
+| [Jefferson City](jc.csv) | 115 | 93 | — |
+| [I-70 Across Missouri](i70.csv) | 1 | 1 | — |
+| [Anchorage](anc.csv) | 61 | 2 | — |
+| [Cape Town](cpt.csv) | 223 | 0 | Pending |
+| [Dubai](dxb.csv) | 132 | 0 | Pending |
+| [Tokyo](tyo.csv) | 83 | 0 | Pending |
+
+The 732 bundled identities have retained local sample coverage. The 5,335 identities without equivalent local gameplay coverage consist of 4,079 Kansas City live-only identities and 1,256 identification-only identities. The retained Kansas City public spot check covered 12 live-only references. Sample coverage does not establish whole-street, grade, width, lane or field accuracy.
+
+### v23 — St. Louis Compton and Carter approaches
+
+London remained first. Golden Jubilee and Millennium each retained their route labels and collision clearance in the desktop and touch probes. The Tanner Hill approach remains a source hold pending independent identification.
+
+[The Night 2–3 evidence table](v23-stl-nights.csv) matches 22 current-version [OpenStreetMap ways](sources/stl-night23-osm-2026-12-23.json) and 13 independent [2026 TIGER/Line features](sources/stl-night23-tiger2026.geojson) to the existing stage corridors. Four identities qualify: South Compton Avenue, Carter Avenue, Peck Street and North Grand Boulevard. Market and Spruce gain Night 2 associations under their existing keys. Obear Avenue crosses at station 221.1 m, 15.6 m past the rooftop boundary, so it remains background evidence. I-64's two carriageways cross underneath Compton at 60.3 and 97.1 m and are evidence only. The railyard and park interior add no streets.
+
+The game now places the Compton market and Spruce signs at source stations 0 and 116.6 m. In Night 3, Peck is at 0.9 m and North Grand at 105.3 m. The North Grand sign moves 16.9 m and the ground road moves 6.3 m along the stage. The premature Obear sign is removed. The seven reference points agree with the independent TIGER crossing lines within 4 m. The rendered streets remain stylized. The source contributes longitudinal reference positions without changing deck gaps, roof play, scaffold collision, mission triggers, lanes or navigation. The four additions are identification-only and unverified as complete playable street geometry. St. Louis remains at 111 bundled identities and the total mapped count remains 4,811. Night 2 has three counted associations and Night 3 has three. The [station regression](../../test-stl-nights.mjs) checks the retained source geometry and stage references.
+
+The Episode 5 Raytown Road corridor and Episode 6 have source storylines in the repository. These episode scripts have no shipped playable route in this batch, so no additional space association is counted. The Mandingo Freeway figure-eight remains fictional. No map boundary changed.
+
+### v22 — Anchorage directional continuity and the overseas tour
+
+London stayed first. The 59-way hold review and Golden Jubilee and Millennium bridge checks passed again. The newer worldwide map cache supplied a separate overlap check. Of 43 normalized Whitechapel-cache names inside London's playable box, 42 join existing London identities. The remaining [Tanner Hill approach record](v22-london-approaches.csv) matches an exact current OpenStreetMap slip-road line and connects to Tower Hill at both endpoints. An independent official street identity remains unconfirmed, so the label is outside the count.
+
+The Anchorage offline game omitted both halves of 9th Avenue. The profile already suppressed the straight schematic and the live street filter excluded the street. At 340 source sample points the baseline returned zero exact names and three collision hits. The existing surface builder now uses the two retained [Anchorage TIGER/Line 2026 centerlines](sources/anchorage-tiger2026.geojson), LINEARIDs 11050888938 and 11050888940. Their shared endpoint at 61.213624, −149.883286 marks the W 9th Ave to E 9th Ave name change. Desktop and touch-emulated Chromium each returned 340 of 340 exact HUD names, zero sampled collisions and a WGS84 round trip below 1e-9 degrees. The two directionals remain separate identities. The game uses a 9 m modeled surface and shows its 2026 source credit. Width, lanes, access, level and physical-device behavior remain unverified.
+
+[Cape Town](sources/cpt-v22.json), [Dubai](sources/dxb-v22.json) and [Tokyo](sources/tyo-v22.json) add 438 identification-only identities from 3,193 named source ways. Six bounded OpenStreetMap API tiles supplied current per-way IDs, geometry, version and date. Cape Town also uses the dated OpenStreetMap-derived map-worker snapshot for overlap evidence. The extracts include source URLs and input checksums and clip the retained centerlines to the existing city profiles. Overlapping ways, linguistic aliases, off-map segments and repeated source IDs never increase the identity count. Cape Town's Heerengracht suffix variants share one identity. Lower Street and Sachs Street remain on hold because their retained centerlines coincide with Cullinan Street and Upper Bloem Street, respectively. The upper and lower Financial Center Road features share one inventory identity, with both level-tagged sources retained. No geometry for these three cities was promoted to gameplay. Rerun [the v22 validator](../../tools/street-atlas/build-tour-v22.py) with Python to reproduce each CSV from its checked-in clipped extract.
+
+The global map-worker catalogue remains a source cache for possible future game spaces. Its city previews outside the verified playable bounds do not count. Fictional routes, landmark interiors and games without an established world-to-map frame remain outside the total. This release uses public reference coordinates and simulated game positions.
+
+## v21 summary
+
+The six city CSVs plus the I-70 route inventory retain **5,630 rows**, including five identity holds. v21 counts **5,625 distinct identities**, up 61 from v20, with **375** remaining to the 6,000 milestone. **730** identities retain bundled gameplay geometry. Kansas City source-maps 4,168 counted identities through its live grid when available. After removing the 89-identity overlap, **4,809** have bundled or live source geometry in gameplay. The 4,079 KC live-only identities depend on TIGERweb and have not received the retained local browser suite. A separate read-only production spot check covered 12 spatially distributed additions. Forty-six of the 82 v15 identities are locally gameplay-verified. The 61 Anchorage additions are identification-only, so the mapped and gameplay-verified counts do not increase. No playable boundary was expanded and no player/device location was read.
+
+## v21 — Anchorage playable-boundary inventory, 2026-12-23 CST
+
+London remained first. The 59-way London hold review and the two newly bundled pedestrian crossings were rechecked. This batch carries the St. Louis Night 1 correction forward and adds the first bounded inventory for [Kansas City Werewolf in Anchorage](https://bluebackgaming.com/anchorage). [anc.csv](anc.csv) records 61 street identities and three holds. The public-domain [U.S. Census TIGER/Line 2026 Municipality of Anchorage roads](https://www2.census.gov/geo/tiger/TIGER2026/ROADS/tl_2026_02020_roads.zip), released October 14, 2026, supplied 100 named source features clipped to the existing Anchorage profile (61.2110 to 61.2250 latitude and −149.9100 to −149.8680 longitude). [The clipped extract](sources/anchorage-tiger2026.geojson) retains the source lines and their LINEARIDs. The downloaded ZIP SHA-256 is `18941416f7d7d705f1610ffc8b0a343f99d2b10acf186ad4063acdc1f103ff13`.
+
+Identification requires at least one metre of interior centerline. East and west street names retain their directionals. The exact duplicate `Whitney Rd` geometry is retained as evidence for `W Whitney Rd`. Three source labels remain on hold: the generic `Bridge`, `AK Rte 1` (one coincident E 6th Ave segment and unresolved names on the other pieces), and `Small Boat Launch Rd` (service road near the boundary with access unverified). Street rows include source coordinates and their reference position in the game's frame. They do not certify rendered roads, grades, lane permissions or gameplay. To reproduce, run [build-anchorage-v21.mjs](../../tools/street-atlas/build-anchorage-v21.mjs) with the original ZIP and GDAL, or run it without arguments to validate the tracked extract and CSV.
+
+| Playable area | Identified | Bundled geometry | Live geometry |
+|---|---:|---:|---:|
+| London | 976 | 307 | — |
+| Kansas City, including Truth Ave and Kansas City in 3D | 4,168 | 89 | 4,168 |
+| St. Louis, including The River Ledger and Night 1 | 155 | 111 | — |
+| Columbia | 149 | 129 | — |
+| Jefferson City | 115 | 93 | — |
+| I-70 | 1 | 1 | — |
+| Anchorage | 61 | 0 | Not verified |
+
+Dubai, Cape Town and Tokyo also have playable georeferenced profiles. The bounded Overpass extraction returned an HTTP error. Their inventory counts remain pending usable geometry and deduplication. The district centers in `maps/places.json` are map-source requests. Entries without confirmed playable overlap are outside the totals. The scripted Mandingo Freeway and the latest *In the Margin* mountain scenes remain outside the real-street count where no evidence-backed street mapping exists.
+
+## v20 — St. Louis Night 1 cross-street correction, 2026-12-23 CST
+
+London was checked first and its v19 source/hold set remained unchanged. Main then introduced a newly playable real-world exterior, **Show Me the Dark: Night 1**, on North Sixth Street from St. Charles Street past Locust Street to Olive Street. All four names were already counted in the St. Louis inventory, so v20 adds the new game-space associations without counting them again. Fictional Mandingo Freeway roads in the concurrently added *In the Margin* space remain not applicable to the real-street total.
+
+The checked-in [TIGER/Line source extract](sources/stl-night1-tiger2025.geojson) retains the seven 2025 St. Louis City road records used for N 6th, St Charles, Locust and Olive. [v20-stl-night1.csv](v20-stl-night1.csv) records each atlas identity, source IDs/URL/date, reference coordinate, mapping and limitation. The Night 1 street origin at scene z = 0 projects 0.5 m from N 6th source LINEARID 1103689925780. Along that source line, Locust is 107.3 m south of the origin and Olive is 196.0 m south. The player spawns 9 m north of the origin, at z = 9. The stage previously placed the crossings at 99 m and 189 m from the origin, giving offsets of 8.3 m and 7.0 m. The road gaps, signs, Railway Exchange block, facade, collision walls, exit and mission path now use the source-derived spacing. The retained TIGER St Charles feature ends 106.7 m east of N 6th. Continuous St Charles geometry remains unverified.
+
+Counts remain unchanged: London 976 identified / 307 bundled, Kansas City 4,168 / 89 bundled / 4,168 live, St. Louis 155 / 111, Columbia 149 / 129, Jefferson City 115 / 93 and I-70 1 / 1. Overall, 5,564 distinct identities remain identified, 730 have bundled geometry, 4,809 have bundled-or-live geometry after deduplication and 436 remain to 6,000. The correction uses public source coordinates and disposable simulation only; width, grade, lane rules, access, field offsets, physical devices and full cross-street geometry remain unverified.
+
+## v19 — London final-hold source review, 2026-12-23 CST
+
+London remained first. The final 26 identification-only identities from the v15 London cohort were re-fetched from the read-only OpenStreetMap API as a complete, versioned 59-way source snapshot. [v19-london-holds.csv](v19-london-holds.csv) now records every source ID and URL, per-way OSM timestamp/version, class and level tags, reference coordinate, point count, exact hold reason, in-game mapping and verification status. The retained [source snapshot](sources/london-v19-ways-2026-12-23.json) includes the exact current node geometry, ODbL licence marker and attribution. [fetch-london-v19-source.mjs](../../tools/street-atlas/fetch-london-v19-source.mjs) performs serialized, delayed, retrying API reads; [build-london-v19-review.mjs](../../tools/street-atlas/build-london-v19-review.mjs) validates the exact 26-identity/59-way cohort and reproduces the inventory wording.
+
+The review replaces the misleading generic phrase “street-like centerline” with the actual reason each identity is not rendered: eight are pedestrian area polygons, six are covered or grade-separated ways, four are covered/building passages, one is steps-only, and seven retain the prior scene-collision hold on their outdoor surface portions. The area polygons are not drawn as perimeter roads; stairs, tunnels, bridges, covered passages and nonzero layers are not flattened into the ground plane. The collision-held paths remain absent rather than removing or moving unrelated mission scenery without a separately verified repair.
+
+This is an evidence and inventory-accuracy correction, not a gameplay-geometry release. Counts therefore remain unchanged: London 976 identified / 307 bundled, Kansas City 4,168 identified / 89 bundled / 4,168 live, St. Louis 155 / 111, Columbia 149 / 129, Jefferson City 115 / 93 and I-70 1 / 1. Across all spaces, 5,564 distinct identities remain identified, 730 have bundled geometry and 4,809 have bundled-or-live geometry after deduplicating the 89-name Kansas City overlap; 436 remain to 6,000. The 26 reviewed identities remain gameplay-unverified. No physical GPS, player location, field survey, access/right-of-way, elevation, device or whole-route claim is made.
 
 ## v18 — Golden Jubilee and Millennium pedestrian bridges, 2026-12-23 CST
 

@@ -11,6 +11,7 @@ import runpy
 import subprocess
 import time
 from playwright.sync_api import sync_playwright
+from browser_probe import wait_for_probe
 
 ROOT = Path(__file__).resolve().parents[1]
 SERVER = runpy.run_path(str(ROOT / "deploy/check-audio.py"))["SERVER"]
@@ -34,7 +35,7 @@ def check(browser, origin, mobile):
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.set_default_timeout(90000)
     page.goto(origin + "/casino-floor/i70.html?night=0&quality=low" + ("&touch=1" if mobile else ""), wait_until="load")
-    page.wait_for_function("window.I70 && I70.gfx.tier === 'low'")
+    wait_for_probe(page, "window.I70 && I70.gfx.tier === 'low'")
     result = page.evaluate(
         """points => points.map(p => {
           const gps=I70.gpsAtMile(p.mile), q=I70.pos(p.mile*I70.S,0), t=I70.frame(p.mile*I70.S).t;
@@ -55,20 +56,20 @@ def check(browser, origin, mobile):
     (vehicle.tap if mobile else vehicle.click)()
     go = page.locator("#i70-go")
     (go.tap if mobile else go.click)()
-    page.wait_for_function("I70.st.phase === 'drive'")
+    wait_for_probe(page, "I70.st.phase === 'drive'")
     page.evaluate("I70.st.s=126.5*I70.S")
-    page.wait_for_function("document.querySelector('#i70-gps').textContent.includes('MoDOT 38.96911°N 92.33455°W')")
+    wait_for_probe(page, "document.querySelector('#i70-gps').textContent.includes('MoDOT 38.96911°N 92.33455°W')")
     start = page.evaluate("I70.st.s")
     if mobile:
         box = page.locator("#t-gas").bounding_box()
         page.touchscreen.tap(box["x"] + box["width"] / 2, box["y"] + box["height"] / 2)
         # Tap starts the hold handler; use the control's pointer events for a sustained local drive.
         page.dispatch_event("#t-gas", "pointerdown", {"pointerId": 1, "pointerType": "touch", "isPrimary": True})
-        page.wait_for_function("s => I70.st.s > s + 3", arg=start)
+        wait_for_probe(page, "s => I70.st.s > s + 3", arg=start)
         page.dispatch_event("#t-gas", "pointerup", {"pointerId": 1, "pointerType": "touch", "isPrimary": True})
     else:
         page.keyboard.down("KeyW")
-        page.wait_for_function("s => I70.st.s > s + 3", arg=start)
+        wait_for_probe(page, "s => I70.st.s > s + 3", arg=start)
         page.keyboard.up("KeyW")
     end = page.evaluate("I70.st.s")
     assert end > start + 3

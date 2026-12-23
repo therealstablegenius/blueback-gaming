@@ -36,7 +36,85 @@ test('the streets are the real ones, and as long as they really are', () => {
 });
 test('the trains: they come when they come, they hit hard, and they hit everybody', () => { const g = new C.Saga(N.NIGHTS[1]); g.next(); const w = g.play, q = w.trains[0]; w.foes = w.foes.slice(0, 1); const f = w.foes[0]; let n = 0; while (!w.on(q, 0) && n++ < 4000) g.step(dt, {f: 0, s: 0, yaw: 0}); Object.assign(w.p, {x: 0, y: 0, z: q.z}); Object.assign(f, {x: -2, z: q.z, y: 0}); const hp = g.hp; g.step(dt, {f: 0, s: 0, yaw: 0}); assert.ok(g.hp <= hp - 40); assert.ok(Math.abs(w.p.z - q.z) > 2); assert.ok(f.hp <= 0); });
 test('the picture: it does what he did, and it only hurts him if he waits for it', () => { const g = new C.Saga(N.NIGHTS[2]); const w = g.play; w.foes = []; w.wardens = []; w.copy(); const c = w.copies[0]; Object.assign(w.p, {x: 0, y: 0, z: 6}); for (let i = 0; i < 150; i++) g.step(dt, {f: 1, s: 0, yaw: 0}); assert.ok(c.here || c.broken <= 0); const hp = g.hp; for (let i = 0; i < 400 && g.hp === hp; i++) g.step(dt, {f: 0, s: 0, yaw: 0}); assert.ok(g.hp < hp, 'it reaches him when he stops'); assert.ok(c.broken > 0); });
+test('Night 1 cross streets use retained TIGER distances and inventory associations', () => {
+  const source = JSON.parse(readFileSync(new URL('./docs/street-atlas/sources/stl-night1-tiger2025.geojson', import.meta.url), 'utf8'));
+  assert.equal(source.features.length, 7);
+  const six = source.features.find((f) => f.properties.LINEARID === N.SIXTH.source)?.geometry.coordinates;
+  assert.ok(six?.length > 10);
+  const R = 6371008.8, rad = (n) => n * Math.PI / 180, metres = (a, b) => Math.hypot(rad(b[0] - a[0]) * Math.cos(rad((a[1] + b[1]) / 2)), rad(b[1] - a[1])) * R;
+  const nearest = (target) => { let best = {d: Infinity, s: 0}, s = 0; for (let i = 1; i < six.length; i++) { const a = six[i - 1], b = six[i], lat = (a[1] + b[1] + target[1]) / 3, c = Math.cos(rad(lat)), ax = rad(a[0]) * c * R, ay = rad(a[1]) * R, bx = rad(b[0]) * c * R, by = rad(b[1]) * R, tx = rad(target[0]) * c * R, ty = rad(target[1]) * R, dx = bx - ax, dy = by - ay, t = Math.max(0, Math.min(1, ((tx - ax) * dx + (ty - ay) * dy) / (dx * dx + dy * dy))), p = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], d = metres(p, target), at = s + metres(a, p); if (d < best.d) best = {d, s: at}; s += metres(a, b); } return best; };
+  const start = nearest(N.SIXTH.from); assert.ok(start.d < 0.6, `stage start offset ${start.d.toFixed(2)} m`);
+  const cross = (name) => { let best = {d: Infinity}; for (const f of source.features.filter((q) => q.properties.FULLNAME === name)) for (const p of f.geometry.coordinates) { const n = nearest(p); if (n.d < best.d) best = n; } return best; };
+  const locust = cross('Locust St'), olive = cross('Olive St'), charles = cross('St Charles St');
+  assert.ok(locust.d < 0.01 && olive.d < 0.01);
+  assert.ok(Math.abs(start.s - locust.s - N.SIXTH.marks['LOCUST ST']) < 0.15);
+  assert.ok(Math.abs(start.s - olive.s - N.SIXTH.marks['OLIVE ST']) < 0.15);
+  assert.ok(charles.d > 106 && charles.d < 108, `retained St Charles source gap ${charles.d.toFixed(1)} m`);
+  const inventory = readFileSync(new URL('./docs/street-atlas/stl.csv', import.meta.url), 'utf8').split('\n').filter((row) => /^stl-(?:n_6th_st|locust_st|olive_st|st_charles_st),/.test(row));
+  assert.equal(inventory.length, 4); for (const row of inventory) assert.match(row, /Show Me the Dark: Night 1/);
+});
 test('the wax: still while you look, on you when you don\u2019t, and the sword only buys time', () => {
   const g = new C.Saga(N.NIGHTS[0]); g.next(); const w = g.play, d = w.dolls[0]; w.wardens = []; w.dolls = [d]; Object.assign(w.p, {x: -9, y: 0, z: -4 + 1.2}); Object.assign(w.p, {x: -4, z: -11}); const yaw = Math.atan2(-(d.x + 4), -(d.z + 11)), x0 = d.x; for (let i = 0; i < 90; i++) g.step(dt, {f: 0, s: 0, yaw, half: 0.9}); assert.equal(d.x, x0); assert.ok(d.awake); const hp = g.hp; for (let i = 0; i < 240 && g.hp === hp; i++) g.step(dt, {f: 0, s: 0, yaw: yaw + Math.PI, half: 0.9}); assert.ok(g.hp < hp); d.broken = 0; Object.assign(d, {x: w.p.x - 1.6, z: w.p.z}); g.step(dt, {f: 0, s: 0, yaw, half: 0.9, fire: true}); assert.ok(d.broken > 0); d.broken = dt / 2; for (let i = 0; i < 10; i++) g.step(dt, {f: 0, s: 0, yaw, half: 0.9}); assert.equal(d.x, d.home.x);
 });
 test('every line has its recording', () => { const n = Object.keys(V.files); assert.ok(n.length > 25); for (const t of N.LINES) assert.ok(t[1]); if (process.env.RECORDING) return; const dir = new URL('./axiom0-casino/floor/stl-voice/', import.meta.url); assert.deepEqual(n.filter((f) => !existsSync(new URL(f + '.mp3', dir))), []); assert.equal(readdirSync(dir).filter((f) => f.endsWith('.mp3')).length, n.length); });
+
+test('Compton and Carter street markers match connected OSM source stations', () => {
+  const read = (file) => JSON.parse(readFileSync(new URL('./docs/street-atlas/sources/' + file, import.meta.url), 'utf8'));
+  const { ways } = read('stl-night23-osm-2026-12-23.json');
+  const tiger = read('stl-night23-tiger2026.geojson').features;
+  const scale = 111320 * Math.cos(38.65 * Math.PI / 180);
+  const project = ([lon, lat]) => [lon * scale, lat * 110990];
+  const near = (line, coordinate) => {
+    const [x, y] = project(coordinate);
+    let best = { distance: Infinity }, along = 0;
+    for (let i = 1; i < line.length; i++) {
+      const [ax, ay] = project(line[i - 1]), [bx, by] = project(line[i]);
+      const dx = bx - ax, dy = by - ay, len = Math.hypot(dx, dy);
+      if (!len) continue;
+      const t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / len ** 2));
+      const distance = Math.hypot(x - ax - t * dx, y - ay - t * dy);
+      if (distance < best.distance) best = { distance, station: along + t * len };
+      along += len;
+    }
+    return best;
+  };
+  const joinWays = (ids, reverseStart = false) => {
+    const first = ways[ids[0]].line.slice();
+    const line = reverseStart ? first.reverse() : first;
+    for (const id of ids.slice(1)) {
+      const next = ways[id].line.slice();
+      if (String(next.at(-1)) === String(line.at(-1))) next.reverse();
+      assert.deepEqual(next[0], line.at(-1), `Way ${id} disconnected`);
+      line.push(...next.slice(1));
+    }
+    return line;
+  };
+  const compton = joinWays([1370958808, 625012080, 28656114, 28656115, 624289405, 151147589], true);
+  const carter = joinWays([909958118, 707239566, 707239565, 6417228, 707239567]);
+  const check = (stage, line, name, point, wayId, tigerId) => {
+    const origin = near(line, stage.from), hit = near(line, point);
+    assert.ok(origin.distance < 2 && hit.distance < 0.02, name);
+    assert.ok(Math.abs(hit.station - origin.station - stage.marks[name]) < 0.15, name);
+    assert.ok(near(ways[wayId].line, point).distance < 0.02, name);
+    const independent = tiger.find((f) => f.properties.LINEARID === tigerId).geometry.coordinates;
+    assert.ok(near(independent, point).distance < 4.1, `TIGER centerline disagrees for ${name}`);
+  };
+  check(N.COMPTON, compton, 'MARKET ST', [-90.2272834, 38.6310354], 836091104, '1105046637988');
+  check(N.COMPTON, compton, 'SPRUCE ST', [-90.2276334, 38.6300211], 6409689, '110451966643');
+  check(N.COMPTON, compton, 'I-64 NORTH CARRIAGEWAY', [-90.22746472945, 38.6305108088], 118575697, '11040500349467');
+  check(N.COMPTON, compton, 'I-64 SOUTH CARRIAGEWAY', [-90.22757330009, 38.63019075099], 649845592, '11040260857477');
+  check(N.CARTER, carter, 'PECK ST', [-90.2108366, 38.6676188], 6423758, '110451963638');
+  check(N.CARTER, carter, 'N GRAND BLVD', [-90.2117039, 38.6682237], 624281516, '110451964204');
+  check(N.CARTER, carter, 'OBEAR AVE', [-90.212867, 38.6687329], 6425802, '110451964609');
+  assert.equal(ways[28656114].tags.bridge, 'yes');
+  assert.equal(ways[28656114].tags.layer, '1');
+  assert.ok(N.CARTER.marks['OBEAR AVE'] > 205.5);
+  assert.ok(-N.NIGHTS[2].stages[0].exit[2] < N.CARTER.marks['OBEAR AVE']);
+  assert.equal(N.NIGHTS[1].stages[0].streetReference, N.COMPTON);
+  assert.equal(N.NIGHTS[2].stages[0].streetReference, N.CARTER);
+  const inventory = readFileSync(new URL('./docs/street-atlas/stl.csv', import.meta.url), 'utf8');
+  const newRows = inventory.trim().split('\n').filter((r) => r.endsWith(',v23'));
+  assert.equal(newRows.length, 4);
+  assert.ok(newRows.every((r) => /,Identified only,/.test(r)));
+  assert.doesNotMatch(inventory, /^stl-(obear_ave|i_64),/m);
+});

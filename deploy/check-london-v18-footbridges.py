@@ -11,6 +11,7 @@ from pathlib import Path
 import runpy
 import subprocess
 from playwright.sync_api import sync_playwright
+from browser_probe import enter_truth_preview
 
 ROOT = Path(__file__).resolve().parents[1]
 SERVER = runpy.run_path(str(ROOT / "deploy/check-audio.py"))["SERVER"]
@@ -51,8 +52,7 @@ def check(browser, origin, mobile):
     start = page.locator("#btn-start:enabled")
     start.wait_for()
     page.evaluate("TruthAve.renderer.setPixelRatio(.3);TruthAve.renderer.setSize(innerWidth,innerHeight)")
-    (start.tap if mobile else start.click)()
-    page.wait_for_function("TruthAve.state.phase==='running'")
+    enter_truth_preview(page, start, mobile)
     result = page.evaluate("""pts => pts.map(([name,id,lon,lat]) => {
       const t=TruthAve,a=t.atlas,c=t.core,{x,z}=a.latLonToMeters(lat,lon),
         location=a.getPlayerLocationTelemetry(x,z),near=c.spatialIndex.queryRadius(x,z,4,[]),
