@@ -1,0 +1,1398 @@
+[
+  {
+    "profile": "desktop",
+    "version": "before",
+    "readyMs": 13629,
+    "metres": 0.45663643466991743,
+    "initial": {
+      "osm": "offline",
+      "task": 0,
+      "credits": 250,
+      "health": 100,
+      "warders": 6,
+      "roads": 3009,
+      "roadHash": "9f0a02beba70dba72554c5112724b11d453c0e28383f5ede14c9cfb86563bd11",
+      "colliderCount": 2831,
+      "colliderHash": "9ba970906ec0cd0734205f92140f34c53dac2eafead16a711f3c6e715ba6eb6a",
+      "deckCount": 2784,
+      "deckHash": "f75013981a09c17d27f8081f7246318764a5c1a23ff43c340f2a07768c75c90f"
+    },
+    "setup": {
+      "views": {
+        "tower": [
+          3542.519885896552,
+          29,
+          159.84818322579457,
+          3642.519885896552,
+          28,
+          204.84818322579457
+        ],
+        "towerClose": [
+          3613.5476329725657,
+          16,
+          141.7089494595991,
+          3658.5476329725657,
+          26,
+          166.7089494595991
+        ],
+        "footbridge": [
+          2032.5053020640933,
+          2.9,
+          -244.2687985244726,
+          2031.9105742868664,
+          1.4,
+          -268.3147191529492
+        ],
+        "westminster": [
+          461.85159606866193,
+          2.9,
+          730.968521217016,
+          486.0907092915523,
+          1.4,
+          726.0222711052744
+        ]
+      },
+      "details": [],
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "resolution": [
+        960,
+        540
+      ],
+      "composer": true,
+      "coarse": false,
+      "reduced": true
+    },
+    "poses": {
+      "towerClose": [
+        {
+          "ms": 902.6000000014901,
+          "calls": 227,
+          "triangles": 119202,
+          "geometries": 1183,
+          "textures": 81
+        },
+        {
+          "ms": 885,
+          "calls": 227,
+          "triangles": 119202,
+          "geometries": 1183,
+          "textures": 81
+        },
+        {
+          "ms": 604.1999999992549,
+          "calls": 227,
+          "triangles": 119202,
+          "geometries": 1183,
+          "textures": 81
+        }
+      ],
+      "footbridge": [
+        {
+          "ms": 1365.800000000745,
+          "calls": 116,
+          "triangles": 110324,
+          "geometries": 1245,
+          "textures": 86
+        },
+        {
+          "ms": 1115.300000000745,
+          "calls": 116,
+          "triangles": 110324,
+          "geometries": 1245,
+          "textures": 87
+        },
+        {
+          "ms": 1111.199999999255,
+          "calls": 116,
+          "triangles": 110324,
+          "geometries": 1245,
+          "textures": 87
+        }
+      ]
+    },
+    "errors": [],
+    "shader": [],
+    "missing": []
+  },
+  {
+    "profile": "desktop",
+    "version": "after",
+    "readyMs": 18366,
+    "metres": 0.6018898863485447,
+    "initial": {
+      "osm": "offline",
+      "task": 0,
+      "credits": 250,
+      "health": 100,
+      "warders": 6,
+      "roads": 3009,
+      "roadHash": "9f0a02beba70dba72554c5112724b11d453c0e28383f5ede14c9cfb86563bd11",
+      "colliderCount": 2831,
+      "colliderHash": "9ba970906ec0cd0734205f92140f34c53dac2eafead16a711f3c6e715ba6eb6a",
+      "deckCount": 2784,
+      "deckHash": "f75013981a09c17d27f8081f7246318764a5c1a23ff43c340f2a07768c75c90f"
+    },
+    "setup": {
+      "views": {
+        "tower": [
+          3542.519885896552,
+          29,
+          159.84818322579457,
+          3642.519885896552,
+          28,
+          204.84818322579457
+        ],
+        "towerClose": [
+          3613.5476329725657,
+          16,
+          141.7089494595991,
+          3658.5476329725657,
+          26,
+          166.7089494595991
+        ],
+        "footbridge": [
+          2032.5053020640933,
+          2.9,
+          -244.2687985244726,
+          2031.9105742868664,
+          1.4,
+          -268.3147191529492
+        ],
+        "westminster": [
+          461.85159606866193,
+          2.9,
+          730.968521217016,
+          486.0907092915523,
+          1.4,
+          726.0222711052744
+        ]
+      },
+      "details": [
+        {
+          "name": "london-source-deck:14:-2",
+          "count": 8,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:14:-1",
+          "count": 7,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:5:1",
+          "count": 12,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:14:0",
+          "count": 5,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:6:1",
+          "count": 6,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:4:-1",
+          "count": 2,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:3:-3",
+          "count": 15,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:4:-2",
+          "count": 5,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:4:-3",
+          "count": 3,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:5:0",
+          "count": 9,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:15:-3",
+          "count": 14,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:14:-3",
+          "count": 1,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:23:0",
+          "count": 12,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:22:0",
+          "count": 1,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:21:3",
+          "count": 30,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:22:3",
+          "count": 4,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:21:4",
+          "count": 11,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:22:1",
+          "count": 7,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:23:-1",
+          "count": 7,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:23:-2",
+          "count": 8,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:22:2",
+          "count": 13,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:21:5",
+          "count": 6,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:21:6",
+          "count": 3,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:17:0",
+          "count": 26,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:10:-5",
+          "count": 9,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:10:5",
+          "count": 16,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:17:-2",
+          "count": 18,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:17:-1",
+          "count": 2,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:4:4",
+          "count": 44,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:3:4",
+          "count": 10,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:17:-3",
+          "count": 20,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:10:-3",
+          "count": 25,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:6:5",
+          "count": 13,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:5:5",
+          "count": 16,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:16:1",
+          "count": 33,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:16:2",
+          "count": 3,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:15:2",
+          "count": 14,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:1:4",
+          "count": 15,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:10:0",
+          "count": 20,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:10:-1",
+          "count": 21,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:10:-4",
+          "count": 24,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:13:5",
+          "count": 10,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:10:1",
+          "count": 9,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:5:4",
+          "count": 22,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:14:4",
+          "count": 17,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:14:5",
+          "count": 4,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:15:4",
+          "count": 9,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:2:4",
+          "count": 4,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:10:-2",
+          "count": 4,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:9:6",
+          "count": 19,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:7:6",
+          "count": 3,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:17:1",
+          "count": 1,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:10:2",
+          "count": 10,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:10:3",
+          "count": 5,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:15:3",
+          "count": 17,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:10:4",
+          "count": 8,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:9:5",
+          "count": 1,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:0:4",
+          "count": 5,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:6:6",
+          "count": 4,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:8:6",
+          "count": 4,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:3:0",
+          "count": 2,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:2:0",
+          "count": 1,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:4:1",
+          "count": 2,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:12:-1",
+          "count": 7,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:12:-2",
+          "count": 1,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:12:-3",
+          "count": 1,
+          "finite": true
+        },
+        {
+          "name": "london-source-parapet:14:-2",
+          "count": 215,
+          "finite": true
+        },
+        {
+          "name": "london-source-parapet:14:-1",
+          "count": 209,
+          "finite": true
+        },
+        {
+          "name": "london-source-parapet:4:-1",
+          "count": 3,
+          "finite": true
+        },
+        {
+          "name": "london-source-parapet:4:-2",
+          "count": 12,
+          "finite": true
+        },
+        {
+          "name": "london-source-parapet:5:-1",
+          "count": 3,
+          "finite": true
+        },
+        {
+          "name": "london-source-parapet:5:0",
+          "count": 27,
+          "finite": true
+        },
+        {
+          "name": "london-source-parapet:5:1",
+          "count": 6,
+          "finite": true
+        },
+        {
+          "name": "london-source-parapet:23:0",
+          "count": 125,
+          "finite": true
+        },
+        {
+          "name": "london-source-parapet:22:0",
+          "count": 92,
+          "finite": true
+        },
+        {
+          "name": "london-source-parapet:22:1",
+          "count": 368,
+          "finite": true
+        },
+        {
+          "name": "london-source-parapet:22:2",
+          "count": 69,
+          "finite": true
+        },
+        {
+          "name": "london-source-parapet:17:-2",
+          "count": 6,
+          "finite": true
+        },
+        {
+          "name": "london-source-parapet:17:-1",
+          "count": 12,
+          "finite": true
+        },
+        {
+          "name": "london-source-parapet:17:0",
+          "count": 60,
+          "finite": true
+        },
+        {
+          "name": "london-source-parapet:10:-3",
+          "count": 78,
+          "finite": true
+        },
+        {
+          "name": "london-source-parapet:10:-2",
+          "count": 24,
+          "finite": true
+        },
+        {
+          "name": "london-source-parapet:10:-1",
+          "count": 18,
+          "finite": true
+        },
+        {
+          "name": "london-source-parapet:2:4",
+          "count": 318,
+          "finite": true
+        },
+        {
+          "name": "london-source-parapet:3:4",
+          "count": 113,
+          "finite": true
+        },
+        {
+          "name": "london-source-parapet:1:4",
+          "count": 55,
+          "finite": true
+        },
+        {
+          "name": "london-source-parapet:3:0",
+          "count": 391,
+          "finite": true
+        },
+        {
+          "name": "london-source-parapet:4:1",
+          "count": 121,
+          "finite": true
+        },
+        {
+          "name": "london-source-parapet:3:1",
+          "count": 271,
+          "finite": true
+        },
+        {
+          "name": "london-source-parapet:2:0",
+          "count": 431,
+          "finite": true
+        },
+        {
+          "name": "london-source-parapet:12:-1",
+          "count": 302,
+          "finite": true
+        },
+        {
+          "name": "london-source-parapet:12:-2",
+          "count": 300,
+          "finite": true
+        },
+        {
+          "name": "london-source-parapet:12:-3",
+          "count": 164,
+          "finite": true
+        },
+        {
+          "name": "london-tower-bridge-coursework",
+          "count": 56,
+          "finite": true
+        },
+        {
+          "name": "london-tower-bridge-lancets",
+          "count": 160,
+          "finite": true
+        }
+      ],
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "resolution": [
+        960,
+        540
+      ],
+      "composer": true,
+      "coarse": false,
+      "reduced": true
+    },
+    "poses": {
+      "towerClose": [
+        {
+          "ms": 1331.4000000022352,
+          "calls": 170,
+          "triangles": 138186,
+          "geometries": 1144,
+          "textures": 74
+        },
+        {
+          "ms": 760.5999999977648,
+          "calls": 170,
+          "triangles": 138186,
+          "geometries": 1144,
+          "textures": 74
+        },
+        {
+          "ms": 746.3000000007451,
+          "calls": 170,
+          "triangles": 138186,
+          "geometries": 1144,
+          "textures": 74
+        }
+      ],
+      "footbridge": [
+        {
+          "ms": 1118.300000000745,
+          "calls": 83,
+          "triangles": 125072,
+          "geometries": 1167,
+          "textures": 80
+        },
+        {
+          "ms": 1558.699999999255,
+          "calls": 83,
+          "triangles": 125072,
+          "geometries": 1167,
+          "textures": 80
+        },
+        {
+          "ms": 1004.1999999992549,
+          "calls": 83,
+          "triangles": 125072,
+          "geometries": 1167,
+          "textures": 80
+        }
+      ]
+    },
+    "errors": [],
+    "shader": [],
+    "missing": []
+  },
+  {
+    "profile": "mobile",
+    "version": "before",
+    "readyMs": 12305,
+    "metres": 1.1928739349675652,
+    "initial": {
+      "osm": "offline",
+      "task": 0,
+      "credits": 250,
+      "health": 100,
+      "warders": 6,
+      "roads": 3009,
+      "roadHash": "9f0a02beba70dba72554c5112724b11d453c0e28383f5ede14c9cfb86563bd11",
+      "colliderCount": 2831,
+      "colliderHash": "9ba970906ec0cd0734205f92140f34c53dac2eafead16a711f3c6e715ba6eb6a",
+      "deckCount": 2784,
+      "deckHash": "f75013981a09c17d27f8081f7246318764a5c1a23ff43c340f2a07768c75c90f"
+    },
+    "setup": {
+      "views": {
+        "tower": [
+          3542.519885896552,
+          29,
+          159.84818322579457,
+          3642.519885896552,
+          28,
+          204.84818322579457
+        ],
+        "towerClose": [
+          3613.5476329725657,
+          16,
+          141.7089494595991,
+          3658.5476329725657,
+          26,
+          166.7089494595991
+        ],
+        "footbridge": [
+          2032.5053020640933,
+          2.9,
+          -244.2687985244726,
+          2031.9105742868664,
+          1.4,
+          -268.3147191529492
+        ],
+        "westminster": [
+          461.85159606866193,
+          2.9,
+          730.968521217016,
+          486.0907092915523,
+          1.4,
+          726.0222711052744
+        ]
+      },
+      "details": [],
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "resolution": [
+        390,
+        844
+      ],
+      "composer": true,
+      "coarse": true,
+      "reduced": true
+    },
+    "poses": {
+      "towerClose": [
+        {
+          "ms": 745.8000000007451,
+          "calls": 215,
+          "triangles": 118980,
+          "geometries": 1082,
+          "textures": 38
+        },
+        {
+          "ms": 420.3999999985099,
+          "calls": 215,
+          "triangles": 118980,
+          "geometries": 1082,
+          "textures": 38
+        },
+        {
+          "ms": 695.3999999985099,
+          "calls": 215,
+          "triangles": 118980,
+          "geometries": 1082,
+          "textures": 38
+        }
+      ],
+      "footbridge": [
+        {
+          "ms": 844.8000000007451,
+          "calls": 99,
+          "triangles": 110140,
+          "geometries": 1128,
+          "textures": 42
+        },
+        {
+          "ms": 684.5,
+          "calls": 99,
+          "triangles": 110140,
+          "geometries": 1128,
+          "textures": 42
+        },
+        {
+          "ms": 1253.4000000022352,
+          "calls": 99,
+          "triangles": 110140,
+          "geometries": 1128,
+          "textures": 42
+        }
+      ]
+    },
+    "errors": [],
+    "shader": [],
+    "missing": []
+  },
+  {
+    "profile": "mobile",
+    "version": "after",
+    "readyMs": 14894,
+    "metres": 1.3530398684657143,
+    "initial": {
+      "osm": "offline",
+      "task": 0,
+      "credits": 250,
+      "health": 100,
+      "warders": 6,
+      "roads": 3009,
+      "roadHash": "9f0a02beba70dba72554c5112724b11d453c0e28383f5ede14c9cfb86563bd11",
+      "colliderCount": 2831,
+      "colliderHash": "9ba970906ec0cd0734205f92140f34c53dac2eafead16a711f3c6e715ba6eb6a",
+      "deckCount": 2784,
+      "deckHash": "f75013981a09c17d27f8081f7246318764a5c1a23ff43c340f2a07768c75c90f"
+    },
+    "setup": {
+      "views": {
+        "tower": [
+          3542.519885896552,
+          29,
+          159.84818322579457,
+          3642.519885896552,
+          28,
+          204.84818322579457
+        ],
+        "towerClose": [
+          3613.5476329725657,
+          16,
+          141.7089494595991,
+          3658.5476329725657,
+          26,
+          166.7089494595991
+        ],
+        "footbridge": [
+          2032.5053020640933,
+          2.9,
+          -244.2687985244726,
+          2031.9105742868664,
+          1.4,
+          -268.3147191529492
+        ],
+        "westminster": [
+          461.85159606866193,
+          2.9,
+          730.968521217016,
+          486.0907092915523,
+          1.4,
+          726.0222711052744
+        ]
+      },
+      "details": [],
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "resolution": [
+        390,
+        844
+      ],
+      "composer": true,
+      "coarse": true,
+      "reduced": true
+    },
+    "poses": {
+      "towerClose": [
+        {
+          "ms": 632.8999999985099,
+          "calls": 215,
+          "triangles": 118980,
+          "geometries": 1083,
+          "textures": 38
+        },
+        {
+          "ms": 572.8000000007451,
+          "calls": 215,
+          "triangles": 118980,
+          "geometries": 1083,
+          "textures": 38
+        },
+        {
+          "ms": 543.2999999970198,
+          "calls": 215,
+          "triangles": 118980,
+          "geometries": 1083,
+          "textures": 38
+        }
+      ],
+      "footbridge": [
+        {
+          "ms": 656.6000000014901,
+          "calls": 99,
+          "triangles": 110140,
+          "geometries": 1129,
+          "textures": 42
+        },
+        {
+          "ms": 468,
+          "calls": 99,
+          "triangles": 110140,
+          "geometries": 1129,
+          "textures": 42
+        },
+        {
+          "ms": 813,
+          "calls": 99,
+          "triangles": 110140,
+          "geometries": 1129,
+          "textures": 42
+        }
+      ]
+    },
+    "errors": [],
+    "shader": [],
+    "missing": []
+  },
+  {
+    "profile": "landscape",
+    "version": "before",
+    "readyMs": 19721,
+    "metres": 1.0392716434184308,
+    "initial": {
+      "osm": "offline",
+      "task": 0,
+      "credits": 250,
+      "health": 100,
+      "warders": 6,
+      "roads": 3009,
+      "roadHash": "9f0a02beba70dba72554c5112724b11d453c0e28383f5ede14c9cfb86563bd11",
+      "colliderCount": 2831,
+      "colliderHash": "9ba970906ec0cd0734205f92140f34c53dac2eafead16a711f3c6e715ba6eb6a",
+      "deckCount": 2784,
+      "deckHash": "f75013981a09c17d27f8081f7246318764a5c1a23ff43c340f2a07768c75c90f"
+    },
+    "setup": {
+      "views": {
+        "tower": [
+          3542.519885896552,
+          29,
+          159.84818322579457,
+          3642.519885896552,
+          28,
+          204.84818322579457
+        ],
+        "towerClose": [
+          3613.5476329725657,
+          16,
+          141.7089494595991,
+          3658.5476329725657,
+          26,
+          166.7089494595991
+        ],
+        "footbridge": [
+          2032.5053020640933,
+          2.9,
+          -244.2687985244726,
+          2031.9105742868664,
+          1.4,
+          -268.3147191529492
+        ],
+        "westminster": [
+          461.85159606866193,
+          2.9,
+          730.968521217016,
+          486.0907092915523,
+          1.4,
+          726.0222711052744
+        ]
+      },
+      "details": [],
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "resolution": [
+        568,
+        320
+      ],
+      "composer": true,
+      "coarse": true,
+      "reduced": true
+    },
+    "poses": {
+      "towerClose": [
+        {
+          "ms": 249.5,
+          "calls": 227,
+          "triangles": 119202,
+          "geometries": 1130,
+          "textures": 57
+        },
+        {
+          "ms": 202.89999999850988,
+          "calls": 227,
+          "triangles": 119202,
+          "geometries": 1130,
+          "textures": 57
+        },
+        {
+          "ms": 282.30000000074506,
+          "calls": 227,
+          "triangles": 119202,
+          "geometries": 1130,
+          "textures": 57
+        }
+      ],
+      "footbridge": [
+        {
+          "ms": 1092.3999999985099,
+          "calls": 116,
+          "triangles": 110324,
+          "geometries": 1192,
+          "textures": 62
+        },
+        {
+          "ms": 334.5,
+          "calls": 116,
+          "triangles": 110324,
+          "geometries": 1192,
+          "textures": 62
+        },
+        {
+          "ms": 405.5,
+          "calls": 116,
+          "triangles": 110324,
+          "geometries": 1192,
+          "textures": 62
+        }
+      ]
+    },
+    "errors": [],
+    "shader": [],
+    "missing": []
+  },
+  {
+    "profile": "landscape",
+    "version": "after",
+    "readyMs": 11688,
+    "metres": 1.1928739349675652,
+    "initial": {
+      "osm": "offline",
+      "task": 0,
+      "credits": 250,
+      "health": 100,
+      "warders": 6,
+      "roads": 3009,
+      "roadHash": "9f0a02beba70dba72554c5112724b11d453c0e28383f5ede14c9cfb86563bd11",
+      "colliderCount": 2831,
+      "colliderHash": "9ba970906ec0cd0734205f92140f34c53dac2eafead16a711f3c6e715ba6eb6a",
+      "deckCount": 2784,
+      "deckHash": "f75013981a09c17d27f8081f7246318764a5c1a23ff43c340f2a07768c75c90f"
+    },
+    "setup": {
+      "views": {
+        "tower": [
+          3542.519885896552,
+          29,
+          159.84818322579457,
+          3642.519885896552,
+          28,
+          204.84818322579457
+        ],
+        "towerClose": [
+          3613.5476329725657,
+          16,
+          141.7089494595991,
+          3658.5476329725657,
+          26,
+          166.7089494595991
+        ],
+        "footbridge": [
+          2032.5053020640933,
+          2.9,
+          -244.2687985244726,
+          2031.9105742868664,
+          1.4,
+          -268.3147191529492
+        ],
+        "westminster": [
+          461.85159606866193,
+          2.9,
+          730.968521217016,
+          486.0907092915523,
+          1.4,
+          726.0222711052744
+        ]
+      },
+      "details": [],
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "resolution": [
+        568,
+        320
+      ],
+      "composer": true,
+      "coarse": true,
+      "reduced": true
+    },
+    "poses": {
+      "towerClose": [
+        {
+          "ms": 190.89999999850988,
+          "calls": 227,
+          "triangles": 119202,
+          "geometries": 1131,
+          "textures": 57
+        },
+        {
+          "ms": 238.90000000223517,
+          "calls": 227,
+          "triangles": 119202,
+          "geometries": 1131,
+          "textures": 57
+        },
+        {
+          "ms": 321.0999999977648,
+          "calls": 227,
+          "triangles": 119202,
+          "geometries": 1131,
+          "textures": 57
+        }
+      ],
+      "footbridge": [
+        {
+          "ms": 552.7000000029802,
+          "calls": 116,
+          "triangles": 110324,
+          "geometries": 1193,
+          "textures": 62
+        },
+        {
+          "ms": 604.5,
+          "calls": 116,
+          "triangles": 110324,
+          "geometries": 1193,
+          "textures": 62
+        },
+        {
+          "ms": 423,
+          "calls": 116,
+          "triangles": 110324,
+          "geometries": 1193,
+          "textures": 62
+        }
+      ]
+    },
+    "errors": [],
+    "shader": [],
+    "missing": []
+  },
+  {
+    "profile": "low",
+    "version": "before",
+    "readyMs": 7291,
+    "metres": 2.8111305269198397,
+    "initial": {
+      "osm": "offline",
+      "task": 0,
+      "credits": 250,
+      "health": 100,
+      "warders": 6,
+      "roads": 3009,
+      "roadHash": "9f0a02beba70dba72554c5112724b11d453c0e28383f5ede14c9cfb86563bd11",
+      "colliderCount": 2831,
+      "colliderHash": "9ba970906ec0cd0734205f92140f34c53dac2eafead16a711f3c6e715ba6eb6a",
+      "deckCount": 2784,
+      "deckHash": "f75013981a09c17d27f8081f7246318764a5c1a23ff43c340f2a07768c75c90f"
+    },
+    "setup": {
+      "views": {
+        "tower": [
+          3542.519885896552,
+          29,
+          159.84818322579457,
+          3642.519885896552,
+          28,
+          204.84818322579457
+        ],
+        "towerClose": [
+          3613.5476329725657,
+          16,
+          141.7089494595991,
+          3658.5476329725657,
+          26,
+          166.7089494595991
+        ],
+        "footbridge": [
+          2032.5053020640933,
+          2.9,
+          -244.2687985244726,
+          2031.9105742868664,
+          1.4,
+          -268.3147191529492
+        ],
+        "westminster": [
+          461.85159606866193,
+          2.9,
+          730.968521217016,
+          486.0907092915523,
+          1.4,
+          726.0222711052744
+        ]
+      },
+      "details": [],
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "resolution": [
+        960,
+        540
+      ],
+      "composer": false,
+      "coarse": false,
+      "reduced": true
+    },
+    "poses": {
+      "towerClose": [
+        {
+          "ms": 507.69999999925494,
+          "calls": 49,
+          "triangles": 46540,
+          "geometries": 349,
+          "textures": 43
+        },
+        {
+          "ms": 509.1000000014901,
+          "calls": 49,
+          "triangles": 46540,
+          "geometries": 349,
+          "textures": 43
+        },
+        {
+          "ms": 303.20000000298023,
+          "calls": 49,
+          "triangles": 46540,
+          "geometries": 349,
+          "textures": 43
+        }
+      ],
+      "footbridge": [
+        {
+          "ms": 637.7999999970198,
+          "calls": 56,
+          "triangles": 47978,
+          "geometries": 384,
+          "textures": 47
+        },
+        {
+          "ms": 562.8999999985099,
+          "calls": 56,
+          "triangles": 47978,
+          "geometries": 384,
+          "textures": 47
+        },
+        {
+          "ms": 575.6000000014901,
+          "calls": 56,
+          "triangles": 47978,
+          "geometries": 384,
+          "textures": 47
+        }
+      ]
+    },
+    "errors": [],
+    "shader": [],
+    "missing": []
+  },
+  {
+    "profile": "low",
+    "version": "after",
+    "readyMs": 8747,
+    "metres": 0.45663643466991743,
+    "initial": {
+      "osm": "offline",
+      "task": 0,
+      "credits": 250,
+      "health": 100,
+      "warders": 6,
+      "roads": 3009,
+      "roadHash": "9f0a02beba70dba72554c5112724b11d453c0e28383f5ede14c9cfb86563bd11",
+      "colliderCount": 2831,
+      "colliderHash": "9ba970906ec0cd0734205f92140f34c53dac2eafead16a711f3c6e715ba6eb6a",
+      "deckCount": 2784,
+      "deckHash": "f75013981a09c17d27f8081f7246318764a5c1a23ff43c340f2a07768c75c90f"
+    },
+    "setup": {
+      "views": {
+        "tower": [
+          3542.519885896552,
+          29,
+          159.84818322579457,
+          3642.519885896552,
+          28,
+          204.84818322579457
+        ],
+        "towerClose": [
+          3613.5476329725657,
+          16,
+          141.7089494595991,
+          3658.5476329725657,
+          26,
+          166.7089494595991
+        ],
+        "footbridge": [
+          2032.5053020640933,
+          2.9,
+          -244.2687985244726,
+          2031.9105742868664,
+          1.4,
+          -268.3147191529492
+        ],
+        "westminster": [
+          461.85159606866193,
+          2.9,
+          730.968521217016,
+          486.0907092915523,
+          1.4,
+          726.0222711052744
+        ]
+      },
+      "details": [],
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "resolution": [
+        960,
+        540
+      ],
+      "composer": false,
+      "coarse": false,
+      "reduced": true
+    },
+    "poses": {
+      "towerClose": [
+        {
+          "ms": 284.80000000074506,
+          "calls": 49,
+          "triangles": 46540,
+          "geometries": 349,
+          "textures": 43
+        },
+        {
+          "ms": 295.1000000014901,
+          "calls": 49,
+          "triangles": 46540,
+          "geometries": 349,
+          "textures": 43
+        },
+        {
+          "ms": 618.3000000007451,
+          "calls": 49,
+          "triangles": 46540,
+          "geometries": 349,
+          "textures": 43
+        }
+      ],
+      "footbridge": [
+        {
+          "ms": 480.0999999977648,
+          "calls": 56,
+          "triangles": 47978,
+          "geometries": 384,
+          "textures": 47
+        },
+        {
+          "ms": 599.1000000014901,
+          "calls": 56,
+          "triangles": 47978,
+          "geometries": 384,
+          "textures": 47
+        },
+        {
+          "ms": 823.5999999977648,
+          "calls": 56,
+          "triangles": 47978,
+          "geometries": 384,
+          "textures": 47
+        }
+      ]
+    },
+    "errors": [],
+    "shader": [],
+    "missing": []
+  }
+]

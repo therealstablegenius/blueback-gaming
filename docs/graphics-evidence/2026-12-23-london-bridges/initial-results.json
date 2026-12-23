@@ -1,0 +1,800 @@
+[
+  {
+    "profile": "desktop",
+    "version": "before",
+    "readyMs": 14107,
+    "metres": 0.45663643466991743,
+    "initial": {
+      "osm": "offline",
+      "task": 0,
+      "credits": 250,
+      "health": 100,
+      "warders": 6,
+      "roads": 3009,
+      "roadHash": "9f0a02beba70dba72554c5112724b11d453c0e28383f5ede14c9cfb86563bd11",
+      "colliderCount": 2831,
+      "colliderHash": "9ba970906ec0cd0734205f92140f34c53dac2eafead16a711f3c6e715ba6eb6a",
+      "deckCount": 2784,
+      "deckHash": "f75013981a09c17d27f8081f7246318764a5c1a23ff43c340f2a07768c75c90f"
+    },
+    "setup": {
+      "views": {
+        "tower": [
+          3542.519885896552,
+          29,
+          159.84818322579457,
+          3642.519885896552,
+          28,
+          204.84818322579457
+        ],
+        "towerClose": [
+          3613.5476329725657,
+          16,
+          141.7089494595991,
+          3658.5476329725657,
+          26,
+          166.7089494595991
+        ],
+        "footbridge": [
+          2032.5053020640933,
+          2.9,
+          -244.2687985244726,
+          2031.9105742868664,
+          1.4,
+          -268.3147191529492
+        ],
+        "westminster": [
+          461.85159606866193,
+          2.9,
+          730.968521217016,
+          486.0907092915523,
+          1.4,
+          726.0222711052744
+        ]
+      },
+      "details": [],
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "resolution": [
+        960,
+        540
+      ],
+      "composer": true,
+      "coarse": false,
+      "reduced": true
+    },
+    "poses": {
+      "tower": [
+        {
+          "ms": 1243.699999999255,
+          "calls": 1,
+          "triangles": 1,
+          "geometries": 1069,
+          "textures": 76
+        },
+        {
+          "ms": 712.6000000014901,
+          "calls": 1,
+          "triangles": 1,
+          "geometries": 1069,
+          "textures": 76
+        },
+        {
+          "ms": 712.8000000007451,
+          "calls": 1,
+          "triangles": 1,
+          "geometries": 1069,
+          "textures": 76
+        }
+      ],
+      "towerClose": [
+        {
+          "ms": 595.1000000014901,
+          "calls": 1,
+          "triangles": 1,
+          "geometries": 1069,
+          "textures": 76
+        },
+        {
+          "ms": 780.3000000007451,
+          "calls": 1,
+          "triangles": 1,
+          "geometries": 1069,
+          "textures": 76
+        },
+        {
+          "ms": 746.5,
+          "calls": 1,
+          "triangles": 1,
+          "geometries": 1069,
+          "textures": 76
+        }
+      ],
+      "footbridge": [
+        {
+          "ms": 1100.2000000029802,
+          "calls": 1,
+          "triangles": 1,
+          "geometries": 1108,
+          "textures": 81
+        },
+        {
+          "ms": 698.3000000007451,
+          "calls": 1,
+          "triangles": 1,
+          "geometries": 1108,
+          "textures": 81
+        },
+        {
+          "ms": 1176.800000000745,
+          "calls": 1,
+          "triangles": 1,
+          "geometries": 1108,
+          "textures": 81
+        }
+      ],
+      "westminster": [
+        {
+          "ms": 1732.9000000022352,
+          "calls": 1,
+          "triangles": 1,
+          "geometries": 1495,
+          "textures": 90
+        },
+        {
+          "ms": 1254.300000000745,
+          "calls": 1,
+          "triangles": 1,
+          "geometries": 1495,
+          "textures": 90
+        },
+        {
+          "ms": 953.1999999992549,
+          "calls": 1,
+          "triangles": 1,
+          "geometries": 1495,
+          "textures": 90
+        }
+      ]
+    },
+    "errors": [],
+    "shader": [],
+    "missing": []
+  },
+  {
+    "profile": "desktop",
+    "version": "after",
+    "readyMs": 19049,
+    "metres": 0.45663643466991743,
+    "initial": {
+      "osm": "offline",
+      "task": 0,
+      "credits": 250,
+      "health": 100,
+      "warders": 6,
+      "roads": 3009,
+      "roadHash": "9f0a02beba70dba72554c5112724b11d453c0e28383f5ede14c9cfb86563bd11",
+      "colliderCount": 2831,
+      "colliderHash": "9ba970906ec0cd0734205f92140f34c53dac2eafead16a711f3c6e715ba6eb6a",
+      "deckCount": 2784,
+      "deckHash": "f75013981a09c17d27f8081f7246318764a5c1a23ff43c340f2a07768c75c90f"
+    },
+    "setup": {
+      "views": {
+        "tower": [
+          3542.519885896552,
+          29,
+          159.84818322579457,
+          3642.519885896552,
+          28,
+          204.84818322579457
+        ],
+        "towerClose": [
+          3613.5476329725657,
+          16,
+          141.7089494595991,
+          3658.5476329725657,
+          26,
+          166.7089494595991
+        ],
+        "footbridge": [
+          2032.5053020640933,
+          2.9,
+          -244.2687985244726,
+          2031.9105742868664,
+          1.4,
+          -268.3147191529492
+        ],
+        "westminster": [
+          461.85159606866193,
+          2.9,
+          730.968521217016,
+          486.0907092915523,
+          1.4,
+          726.0222711052744
+        ]
+      },
+      "details": [
+        {
+          "name": "london-source-deck:14:-2",
+          "count": 8,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:14:-1",
+          "count": 7,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:5:1",
+          "count": 12,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:14:0",
+          "count": 5,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:6:1",
+          "count": 6,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:4:-1",
+          "count": 2,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:3:-3",
+          "count": 15,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:4:-2",
+          "count": 5,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:4:-3",
+          "count": 3,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:5:0",
+          "count": 9,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:15:-3",
+          "count": 14,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:14:-3",
+          "count": 1,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:23:0",
+          "count": 12,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:22:0",
+          "count": 1,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:21:3",
+          "count": 30,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:22:3",
+          "count": 4,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:21:4",
+          "count": 11,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:22:1",
+          "count": 7,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:23:-1",
+          "count": 7,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:23:-2",
+          "count": 8,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:22:2",
+          "count": 13,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:21:5",
+          "count": 6,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:21:6",
+          "count": 3,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:17:0",
+          "count": 26,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:10:-5",
+          "count": 9,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:10:5",
+          "count": 16,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:17:-2",
+          "count": 18,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:17:-1",
+          "count": 2,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:4:4",
+          "count": 44,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:3:4",
+          "count": 10,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:17:-3",
+          "count": 20,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:10:-3",
+          "count": 25,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:6:5",
+          "count": 13,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:5:5",
+          "count": 16,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:16:1",
+          "count": 33,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:16:2",
+          "count": 3,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:15:2",
+          "count": 14,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:1:4",
+          "count": 15,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:10:0",
+          "count": 20,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:10:-1",
+          "count": 21,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:10:-4",
+          "count": 24,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:13:5",
+          "count": 10,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:10:1",
+          "count": 9,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:5:4",
+          "count": 22,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:14:4",
+          "count": 17,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:14:5",
+          "count": 4,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:15:4",
+          "count": 9,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:2:4",
+          "count": 4,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:10:-2",
+          "count": 4,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:9:6",
+          "count": 19,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:7:6",
+          "count": 3,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:17:1",
+          "count": 1,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:10:2",
+          "count": 10,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:10:3",
+          "count": 5,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:15:3",
+          "count": 17,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:10:4",
+          "count": 8,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:9:5",
+          "count": 1,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:0:4",
+          "count": 5,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:6:6",
+          "count": 4,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:8:6",
+          "count": 4,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:3:0",
+          "count": 2,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:2:0",
+          "count": 1,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:4:1",
+          "count": 2,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:12:-1",
+          "count": 7,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:12:-2",
+          "count": 1,
+          "finite": true
+        },
+        {
+          "name": "london-source-deck:12:-3",
+          "count": 1,
+          "finite": true
+        },
+        {
+          "name": "london-source-parapet:14:-2",
+          "count": 215,
+          "finite": true
+        },
+        {
+          "name": "london-source-parapet:14:-1",
+          "count": 209,
+          "finite": true
+        },
+        {
+          "name": "london-source-parapet:4:-1",
+          "count": 3,
+          "finite": true
+        },
+        {
+          "name": "london-source-parapet:4:-2",
+          "count": 12,
+          "finite": true
+        },
+        {
+          "name": "london-source-parapet:5:-1",
+          "count": 3,
+          "finite": true
+        },
+        {
+          "name": "london-source-parapet:5:0",
+          "count": 27,
+          "finite": true
+        },
+        {
+          "name": "london-source-parapet:5:1",
+          "count": 6,
+          "finite": true
+        },
+        {
+          "name": "london-source-parapet:23:0",
+          "count": 125,
+          "finite": true
+        },
+        {
+          "name": "london-source-parapet:22:0",
+          "count": 92,
+          "finite": true
+        },
+        {
+          "name": "london-source-parapet:22:1",
+          "count": 368,
+          "finite": true
+        },
+        {
+          "name": "london-source-parapet:22:2",
+          "count": 69,
+          "finite": true
+        },
+        {
+          "name": "london-source-parapet:17:-2",
+          "count": 6,
+          "finite": true
+        },
+        {
+          "name": "london-source-parapet:17:-1",
+          "count": 12,
+          "finite": true
+        },
+        {
+          "name": "london-source-parapet:17:0",
+          "count": 60,
+          "finite": true
+        },
+        {
+          "name": "london-source-parapet:10:-3",
+          "count": 78,
+          "finite": true
+        },
+        {
+          "name": "london-source-parapet:10:-2",
+          "count": 24,
+          "finite": true
+        },
+        {
+          "name": "london-source-parapet:10:-1",
+          "count": 18,
+          "finite": true
+        },
+        {
+          "name": "london-source-parapet:2:4",
+          "count": 318,
+          "finite": true
+        },
+        {
+          "name": "london-source-parapet:3:4",
+          "count": 113,
+          "finite": true
+        },
+        {
+          "name": "london-source-parapet:1:4",
+          "count": 55,
+          "finite": true
+        },
+        {
+          "name": "london-source-parapet:3:0",
+          "count": 391,
+          "finite": true
+        },
+        {
+          "name": "london-source-parapet:4:1",
+          "count": 121,
+          "finite": true
+        },
+        {
+          "name": "london-source-parapet:3:1",
+          "count": 271,
+          "finite": true
+        },
+        {
+          "name": "london-source-parapet:2:0",
+          "count": 431,
+          "finite": true
+        },
+        {
+          "name": "london-source-parapet:12:-1",
+          "count": 302,
+          "finite": true
+        },
+        {
+          "name": "london-source-parapet:12:-2",
+          "count": 300,
+          "finite": true
+        },
+        {
+          "name": "london-source-parapet:12:-3",
+          "count": 164,
+          "finite": true
+        },
+        {
+          "name": "london-tower-bridge-coursework",
+          "count": 56,
+          "finite": true
+        },
+        {
+          "name": "london-tower-bridge-lancets",
+          "count": 160,
+          "finite": true
+        }
+      ],
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "resolution": [
+        960,
+        540
+      ],
+      "composer": true,
+      "coarse": false,
+      "reduced": true
+    },
+    "poses": {
+      "tower": [
+        {
+          "ms": 991.3000000007451,
+          "calls": 1,
+          "triangles": 1,
+          "geometries": 1095,
+          "textures": 77
+        },
+        {
+          "ms": 798.5,
+          "calls": 1,
+          "triangles": 1,
+          "geometries": 1095,
+          "textures": 77
+        },
+        {
+          "ms": 890.5,
+          "calls": 1,
+          "triangles": 1,
+          "geometries": 1095,
+          "textures": 77
+        }
+      ],
+      "towerClose": [
+        {
+          "ms": 719.7999999970198,
+          "calls": 1,
+          "triangles": 1,
+          "geometries": 1095,
+          "textures": 77
+        },
+        {
+          "ms": 554,
+          "calls": 1,
+          "triangles": 1,
+          "geometries": 1095,
+          "textures": 77
+        },
+        {
+          "ms": 794.4000000022352,
+          "calls": 1,
+          "triangles": 1,
+          "geometries": 1095,
+          "textures": 77
+        }
+      ],
+      "footbridge": [
+        {
+          "ms": 1314.800000000745,
+          "calls": 1,
+          "triangles": 1,
+          "geometries": 1116,
+          "textures": 82
+        },
+        {
+          "ms": 1089.8999999985099,
+          "calls": 1,
+          "triangles": 1,
+          "geometries": 1116,
+          "textures": 82
+        },
+        {
+          "ms": 1678.199999999255,
+          "calls": 1,
+          "triangles": 1,
+          "geometries": 1116,
+          "textures": 82
+        }
+      ],
+      "westminster": [
+        {
+          "ms": 1188.300000000745,
+          "calls": 1,
+          "triangles": 1,
+          "geometries": 1150,
+          "textures": 91
+        },
+        {
+          "ms": 1103.2000000029802,
+          "calls": 1,
+          "triangles": 1,
+          "geometries": 1150,
+          "textures": 91
+        },
+        {
+          "ms": 1075.199999999255,
+          "calls": 1,
+          "triangles": 1,
+          "geometries": 1150,
+          "textures": 91
+        }
+      ]
+    },
+    "errors": [],
+    "shader": [],
+    "missing": []
+  }
+]

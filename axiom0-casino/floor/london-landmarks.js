@@ -106,6 +106,36 @@ export function buildLondon(atlas, set) {
   atlas.bridgeDecks = legacyBridges.map(b => deckBounds(b, deckLength));
   const sourceDeckMat = new THREE.MeshStandardMaterial({color:0x3a3d42,roughness:0.8});
   const sourceRails = new Map(bridgePts.filter(b=>sourceNames.has(b.name)).map(b=>[b.name,new THREE.MeshStandardMaterial({color:b.color,roughness:.5,metalness:.3})]));
+  // Desktop composition only. Preserve the original compact/mobile silhouettes
+  // and every sourced deck extent and clearance box. Group by 160m cell so
+  // spatial culling does not submit miles of unseen bridge at once.
+  const bridgeDetail = !QUALITY_LOW && !atlas.low && !globalThis.matchMedia?.('(pointer: coarse)')?.matches;
+  const bridgeBatches = new Map(), sharedBridgeBox = bridgeDetail ? new THREE.BoxGeometry(1,1,1) : null;
+  const placeBridge = (mat,x,y,z,w,h,d,yaw,kind,shadow) => {
+    let cells=bridgeBatches.get(mat);
+    if(!cells)bridgeBatches.set(mat,cells=new Map());
+    const key=kind+':'+Math.floor(x/160)+':'+Math.floor(z/160);
+    let cell=cells.get(key);
+    if(!cell)cells.set(key,cell={kind,shadow,parts:[],origin:{x:Math.floor(x/160)*160,z:Math.floor(z/160)*160}});
+    cell.parts.push([x-cell.origin.x,y,z-cell.origin.z,w,h,d,yaw]);
+  };
+  // An original architectural interpretation, not a surveyed reconstruction.
+  // Iron railings retain their existing envelope but now admit views of the water.
+  const openRails=new Set(['GOLDEN JUBILEE BRIDGES','MILLENNIUM BRIDGE','TOWER BRIDGE','WESTMINSTER BRIDGE','SOUTHWARK BRIDGE']);
+  const railProfile=(mat,name,x,z,yaw,len)=>{
+    const put=(offset,y,w,h,d)=>placeBridge(mat,x+Math.sin(yaw)*offset,y,z+Math.cos(yaw)*offset,w,h,d,yaw,'parapet',true);
+    if(openRails.has(name)){
+      put(0,.41,.40,.22,len);
+      put(0,1.34,.24,.12,len);
+      put(0,.75,.10,.065,len);
+      const count=Math.max(1,Math.ceil(len/1.1));
+      for(let j=0;j<count;j++)put((j+.5)*len/count-len/2,.91,j%4===0?.15:.07,.80,Math.min(.14,len/count*.5));
+    }else{
+      put(0,.80,.30,1.0,len);
+      put(0,1.35,.40,.10,len);
+      put(0,.37,.40,.14,len);
+    }
+  };
   // Roadways on the mapped structures are flattened to game level, not surveyed elevations.
   for (const row of [...sourceLondonCrossings,...sourceLondonFootbridges]) {
     const [,name,width,points]=row, footbridge=sourceLondonFootbridges.includes(row);
@@ -115,21 +145,29 @@ export function buildLondon(atlas, set) {
       if (len<1) continue;
       // The schematic water band also overlaps a short real ground approach at
       // Queen Street Place. Preserve its narrow source footprint, not a wider bank cut.
-      const deck=box(width,width>9?.4:.03,len+1,sourceDeckMat,(a.x+b.x)/2,width>9?.12:.055,(a.z+b.z)/2);
-      deck.rotation.y=Math.atan2(b.x-a.x,b.z-a.z);
-      deck.receiveShadow=true;deck.castShadow=false;
+      const x=(a.x+b.x)/2,z=(a.z+b.z)/2,yaw=Math.atan2(b.x-a.x,b.z-a.z);
+      if(bridgeDetail)placeBridge(sourceDeckMat,x,width>9?.12:.055,z,width,width>9?.4:.03,len+1,yaw,'deck',false);
+      else {
+        const deck=box(width,width>9?.4:.03,len+1,sourceDeckMat,x,width>9?.12:.055,z);
+        deck.rotation.y=yaw;deck.receiveShadow=true;deck.castShadow=false;
+      }
       if ((width>9 || footbridge) && sourceRails.has(name)) {
         // Waterloo's mapped road ways are directed carriageways. Rail only
         // their outer (left) edges; Southwark's single centreline has both sides.
-        const yaw=deck.rotation.y, sides=name==='WATERLOO BRIDGE'?[1]:[-1,1];
+        const sides=name==='WATERLOO BRIDGE'?[1]:[-1,1];
         for(const side of sides) {
-          const off=side*width/2;
-          const rail=box(.4,1.1,len,sourceRails.get(name),deck.position.x+Math.cos(yaw)*off,.85,deck.position.z-Math.sin(yaw)*off);
-          rail.rotation.y=yaw;
+          const off=side*width/2,rx=x+Math.cos(yaw)*off,rz=z-Math.sin(yaw)*off;
+          if(bridgeDetail)railProfile(sourceRails.get(name),name,rx,rz,yaw,len);
+          else { const rail=box(.4,1.1,len,sourceRails.get(name),rx,.85,rz);rail.rotation.y=yaw; }
         }
       }
       atlas.bridgeDecks.push(...sourceDeckBoxes(a,b,width,name));
     }
+  }
+  for(const [mat,cells] of bridgeBatches)for(const [key,cell] of cells){
+    const mesh=instanceParts(W,'london-source-'+key,sharedBridgeBox,mat,cell.parts,cell.origin);
+    mesh.castShadow=cell.shadow;
+    mesh.userData.sourceBridgeVisual=true;
   }
   // Reserve the complete deck and both landings before either building generator runs.
   for (const d of atlas.bridgeDecks) atlas.keepClear.push({
@@ -197,15 +235,46 @@ export function buildLondon(atlas, set) {
     });
     const tb={x:(towers[0].x+towers[1].x)/2,z:(towers[0].z+towers[1].z)/2,yaw:towers[0].yaw};
     const oriented=(w,h,d,mat,x,y,z,yaw)=>{const mesh=box(w,h,d,mat,x,y,z);mesh.rotation.y=yaw;return mesh;};
+    const towerTrim = [], towerWindows = [], towerRoof = bridgeDetail ? new THREE.MeshStandardMaterial({color:0x454c51,roughness:.73,metalness:.03}) : null;
+    const addFace=(list,x,z,yaw,fx,fz,y,w,h,d,angle=0)=>{
+      const c=Math.cos(yaw),s=Math.sin(yaw);
+      list.push([x-tb.x+fx*c+fz*s,y,z-tb.z-fx*s+fz*c,w,h,d,yaw+angle]);
+    };
     for(const t of towers) {
       for(const side of [-1,1]) {
         const x=t.x+side*15*Math.cos(t.yaw),z=t.z-side*15*Math.sin(t.yaw);
         oriented(8,44,18,stone,x,22,z,t.yaw);
         const hw=4*Math.abs(Math.cos(t.yaw))+9*Math.abs(Math.sin(t.yaw)),hd=4*Math.abs(Math.sin(t.yaw))+9*Math.abs(Math.cos(t.yaw));
         atlas.addCollider({minX:x-hw,maxX:x+hw,minZ:z-hd,maxZ:z+hd,maxY:44,tag:'TOWER_BRIDGE_PIER'});
-        cyl(.1,2.6,20,stone,x,54,z,4);
+        cyl(.1,2.6,20,bridgeDetail?towerRoof:stone,x,54,z,4);
+        if(bridgeDetail){
+          // Slightly raised courses, buttresses and deep-tone lancets, kept
+          // to the existing pier envelope plus a shallow visual skin.
+          for(const y of [3.0,12,23,34,43.4]){
+            addFace(towerTrim,x,z,t.yaw,0,0,y,8.12,.25,18.12);
+          }
+          for(const face of [-1,1]){
+            for(const fz of [-7.8,7.8])addFace(towerTrim,x,z,t.yaw,face*4.022,fz,20, .10,39,.42);
+            for(const fx of [-3.35,3.35])addFace(towerTrim,x,z,t.yaw,fx,face*9.022,20,.42,39,.1);
+            for(const y of [8,18,29,39]){
+              for(const fz of [-4.5,0,4.5])addFace(towerWindows,x,z,t.yaw,face*4.065,fz,y,1.0,3.3,1,face*Math.PI/2);
+              for(const fx of [-1.75,1.75])addFace(towerWindows,x,z,t.yaw,fx,face*9.065,y,.85,3.0,1,face>0?0:Math.PI);
+            }
+          }
+          // Turret collar and roof base are distinct geometry.
+          addFace(towerTrim,x,z,t.yaw,0,0,44.1,5.5,.6,5.5);
+        }
       }
       oriented(38,14,18,stone,t.x,37,t.z,t.yaw);oriented(20,10,14,stone,t.x,49,t.z,t.yaw);
+    }
+    if(bridgeDetail){
+      const trimMat=new THREE.MeshStandardMaterial({color:0xc5b796,roughness:.91,metalness:0});
+      const recessMat=new THREE.MeshStandardMaterial({color:0x28323a,roughness:.78,metalness:.08,side:THREE.DoubleSide});
+      const lancet=new THREE.Shape();
+      lancet.moveTo(-.5,-.5);lancet.lineTo(.5,-.5);lancet.lineTo(.5,.09);
+      lancet.quadraticCurveTo(.45,.31,0,.5);lancet.quadraticCurveTo(-.45,.31,-.5,.09);lancet.closePath();
+      instanceParts(W,'london-tower-bridge-coursework',new THREE.BoxGeometry(1,1,1),trimMat,towerTrim,tb);
+      instanceParts(W,'london-tower-bridge-lancets',new THREE.ShapeGeometry(lancet,4),recessMat,towerWindows,tb);
     }
     const span=Math.hypot(towers[1].x-towers[0].x,towers[1].z-towers[0].z);
     for(const dx of [-5,5]) oriented(3,4,span,blue,tb.x+dx*Math.cos(tb.yaw),44,tb.z-dx*Math.sin(tb.yaw),tb.yaw);
