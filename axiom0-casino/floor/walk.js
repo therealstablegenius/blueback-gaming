@@ -410,7 +410,7 @@ function animate() {
     camera.position.lerpVectors(flight.from, flight.to, e * .92); camera.lookAt(flight.to);
     if (k >= 1) { const href = flight.href; flight = null; resetAfterTravel(); window.location.assign(href); }
   } else if (chess && chess.active) {
-    const pose = chess.cameraPose(), k = Math.min(1, dt * 3.2);
+    const pose = chess.cameraPose(), k = reducedMotion ? 1 : Math.min(1, dt * 3.2);
     chessCam.pos.lerp(pose.pos, k); chessCam.target.lerp(pose.target, k);
     camera.position.copy(chessCam.pos); camera.up.set(Math.sin(pose.roll || 0), Math.cos(pose.roll || 0), 0); camera.lookAt(chessCam.target); camera.up.set(0, 1, 0);
   } else if (mode.kind === 'orbit') {
@@ -532,7 +532,7 @@ function wireInput() {
     const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName);
     if (e.shiftKey && (e.key === 'A' || e.key === 'a') && !typing) { e.preventDefault(); admin.toggle(); return; }
     if (typing) return;
-    if (chess?.active && chess.key(e)) return;
+    if (chess?.active) { chess.key(e); return; }
     const k = e.key.toLowerCase();
     if ((k === 'enter' || k === 'e') && !e.repeat) { if (!clickAt(mode.kind === 'walk' ? aimNDC : pointer)) enterPortal(mode.kind === 'walk' ? aimNDC : pointer); return; }
     if (k === 'm' && !e.repeat) { setMode(mode.kind === 'walk' ? 'orbit' : 'walk'); return; }

@@ -1,0 +1,301 @@
+{
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "browser": "/tmp/chromium",
+  "method": "arena fixture isolated actual module, 3 warmups + 5 synchronized render/gl.finish/readPixels probes; actual full built app for UI/interaction, local only",
+  "results": [
+    {
+      "kind": "arena",
+      "profile": "desktop",
+      "version": "before",
+      "buildMs": 76.90000000223517,
+      "buffer": [
+        960,
+        640
+      ],
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "player": {
+        "samples": [
+          205.69999999925494,
+          145.39999999850988,
+          189.09999999776483,
+          209.10000000149012,
+          223.60000000149012
+        ],
+        "triangles": 34442,
+        "calls": 47,
+        "textures": 3,
+        "geometries": 17
+      },
+      "top": {
+        "samples": [
+          256.80000000074506,
+          226.20000000298023,
+          214.19999999925494,
+          252,
+          398.6000000014901
+        ],
+        "triangles": 34442,
+        "calls": 47,
+        "textures": 3,
+        "geometries": 17
+      },
+      "checks": {
+        "ep": true,
+        "castle": true,
+        "promotion": true,
+        "simplified": true,
+        "boardCount": 32,
+        "finite": true,
+        "picked": "e1"
+      },
+      "errors": [],
+      "shader": [],
+      "local404": []
+    },
+    {
+      "kind": "arena",
+      "profile": "desktop",
+      "version": "after",
+      "buildMs": 157.90000000223517,
+      "buffer": [
+        960,
+        640
+      ],
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "player": {
+        "samples": [
+          161.19999999925494,
+          228,
+          108.90000000223517,
+          230.5,
+          217.89999999850988
+        ],
+        "triangles": 33386,
+        "calls": 48,
+        "textures": 6,
+        "geometries": 18
+      },
+      "top": {
+        "samples": [
+          124.5,
+          142.09999999776483,
+          331.5,
+          100.5,
+          269.19999999925494
+        ],
+        "triangles": 33386,
+        "calls": 48,
+        "textures": 6,
+        "geometries": 18
+      },
+      "checks": {
+        "ep": true,
+        "castle": true,
+        "promotion": true,
+        "simplified": true,
+        "boardCount": 32,
+        "finite": true,
+        "picked": "e1"
+      },
+      "errors": [],
+      "shader": [],
+      "local404": []
+    },
+    {
+      "kind": "arena",
+      "profile": "portrait",
+      "version": "before",
+      "buildMs": 73.39999999850988,
+      "buffer": [
+        390,
+        844
+      ],
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "player": {
+        "samples": [
+          157.59999999776483,
+          277,
+          325.0999999977648,
+          228.10000000149012,
+          252.30000000074506
+        ],
+        "triangles": 34442,
+        "calls": 47,
+        "textures": 3,
+        "geometries": 17
+      },
+      "top": {
+        "samples": [
+          195.39999999850988,
+          150.79999999701977,
+          118.40000000223517,
+          142.09999999776483,
+          138.90000000223517
+        ],
+        "triangles": 34442,
+        "calls": 47,
+        "textures": 3,
+        "geometries": 17
+      },
+      "checks": {
+        "ep": true,
+        "castle": true,
+        "promotion": true,
+        "simplified": true,
+        "boardCount": 32,
+        "finite": true,
+        "picked": "e1"
+      },
+      "errors": [],
+      "shader": [],
+      "local404": []
+    },
+    {
+      "kind": "arena",
+      "profile": "portrait",
+      "version": "after",
+      "buildMs": 248,
+      "buffer": [
+        390,
+        844
+      ],
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "player": {
+        "samples": [
+          351.30000000074506,
+          250.19999999925494,
+          200.19999999925494,
+          223.89999999850988,
+          261.20000000298023
+        ],
+        "triangles": 33386,
+        "calls": 48,
+        "textures": 6,
+        "geometries": 18
+      },
+      "top": {
+        "samples": [
+          85.09999999776483,
+          114.09999999776483,
+          72.30000000074506,
+          76.39999999850988,
+          159.19999999925494
+        ],
+        "triangles": 33386,
+        "calls": 48,
+        "textures": 6,
+        "geometries": 18
+      },
+      "checks": {
+        "ep": true,
+        "castle": true,
+        "promotion": true,
+        "simplified": true,
+        "boardCount": 32,
+        "finite": true,
+        "picked": "e1"
+      },
+      "errors": [],
+      "shader": [],
+      "local404": []
+    },
+    {
+      "kind": "arena",
+      "profile": "low",
+      "version": "before",
+      "buildMs": 161.10000000149012,
+      "buffer": [
+        960,
+        640
+      ],
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "player": {
+        "samples": [
+          192.89999999850988,
+          165.19999999925494,
+          87.39999999850988,
+          100.20000000298023,
+          142.40000000223517
+        ],
+        "triangles": 34442,
+        "calls": 47,
+        "textures": 3,
+        "geometries": 17
+      },
+      "top": {
+        "samples": [
+          109.60000000149012,
+          167,
+          88.89999999850988,
+          81.19999999925494,
+          75.70000000298023
+        ],
+        "triangles": 34442,
+        "calls": 47,
+        "textures": 3,
+        "geometries": 17
+      },
+      "checks": {
+        "ep": true,
+        "castle": true,
+        "promotion": true,
+        "simplified": true,
+        "boardCount": 32,
+        "finite": true,
+        "picked": "e1"
+      },
+      "errors": [],
+      "shader": [],
+      "local404": []
+    },
+    {
+      "kind": "arena",
+      "profile": "low",
+      "version": "after",
+      "buildMs": 87.19999999925494,
+      "buffer": [
+        960,
+        640
+      ],
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "player": {
+        "samples": [
+          85.89999999850988,
+          88.30000000074506,
+          71.40000000223517,
+          40.100000001490116,
+          56.599999997764826
+        ],
+        "triangles": 23066,
+        "calls": 48,
+        "textures": 6,
+        "geometries": 18
+      },
+      "top": {
+        "samples": [
+          61.69999999925494,
+          56,
+          40.80000000074506,
+          38.30000000074506,
+          48.80000000074506
+        ],
+        "triangles": 23066,
+        "calls": 48,
+        "textures": 6,
+        "geometries": 18
+      },
+      "checks": {
+        "ep": true,
+        "castle": true,
+        "promotion": true,
+        "simplified": true,
+        "boardCount": 32,
+        "finite": true,
+        "picked": "e1"
+      },
+      "errors": [],
+      "shader": [],
+      "local404": []
+    }
+  ]
+}

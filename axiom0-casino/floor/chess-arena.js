@@ -1,9 +1,9 @@
 // GrandioseChessStage — the board that floats above the Sanctum.
-//  · Board shader: obsidian & bone squares with gold inlay; Tab overlays both sides' control
+//  · Board shader: obsidian & bone squares with gold inlay; T overlays both sides' control
 //    (gold vs violet heat), pawn-proof outposts, last move, legal targets, premoves and a
 //    pulsing ring around a king in check.
 //  · Kintsugi pieces: lathe-turned ivory (Gold) and obsidian glass, cracked and mended with
-//    gold veins (MeshStandardMaterial + onBeforeCompile Voronoi seams that glow with flow).
+//    gold veins (MeshStandardMaterial + onBeforeCompile baked seam projection that glow with flow).
 //  · TactileJuice: spring-driven moves with a lift arc and landing squash, capture shatter
 //    (instanced shards + gold dust), 45 ms hit-stop and trauma camera shake.
 //  · GrandmasterMindSpace filaments (PIN / FORK / XRAY_DEFENSE / BATTERY) and SovereignChronicle
@@ -20,82 +20,135 @@ const GOLD = new THREE.Color(1, .74, .3);
 const FIL_COLOURS = { PIN: new THREE.Color(1, .3, .55), FORK: new THREE.Color(.3, .95, 1), XRAY_DEFENSE: new THREE.Color(1, .8, .35), BATTERY: new THREE.Color(.45, 1, .55) };
 
 /* ---------------- piece geometry ---------------- */
-function lathe(points, seg = 40) { return new THREE.LatheGeometry(points.map(([r, y]) => new THREE.Vector2(r, y)), seg); }
-const BASE = [[0, 0], [.36, 0], [.38, .04], [.36, .08], [.3, .1], [.31, .14], [.26, .17]];
-function pieceGeometry(type) {
-  switch (type) {
-    case 'p': return lathe([...BASE, [.16, .22], [.12, .34], [.15, .38], [.1, .4], [.16, .46], [.17, .52], [.14, .58], [.07, .61], [0, .62]]);
-    case 'r': return lathe([...BASE, [.22, .22], [.2, .52], [.27, .56], [.28, .7], [.2, .7], [.2, .64], [0, .64]], 8);
-    case 'b': return lathe([...BASE, [.17, .24], [.11, .44], [.18, .48], [.1, .52], [.17, .62], [.18, .72], [.12, .82], [.06, .86], [.08, .9], [0, .93]]);
-    case 'q': return lathe([...BASE, [.2, .24], [.12, .52], [.2, .58], [.12, .64], [.18, .8], [.25, .92], [.16, .95], [.1, .98], [.07, 1.03], [0, 1.05]], 24);
+// Original turned stone set; keep each footprint inside its own 1-unit square.
+// Profile beads and eased fillets catch real highlights rather than emissive stripes.
+function lathe(points, seg = 32) { return new THREE.LatheGeometry(points.map(([r, y]) => new THREE.Vector2(r, y)), seg); }
+const BASE = [[0,0],[.32,0],[.372,.035],[.362,.071],[.297,.104],[.297,.122],[.325,.154],[.252,.19]];
+function pieceGeometry(type, low) {
+  const seg=low?16:24, turn=p=>lathe([...BASE,...p],seg);
+  const ball=(r,y,x=0,z=0)=>{const g=new THREE.SphereGeometry(r,low?8:10,low?5:7);g.translate(x,y,z);return g;};
+  switch(type){
+    case 'p': return turn([[.17,.21],[.135,.34],[.194,.384],[.194,.405],[.113,.433],[.16,.483],[.171,.535],[.145,.59],[.09,.622],[0,.636]]);
+    case 'r': {
+      const body=turn([[.23,.21],[.21,.27],[.192,.51],[.222,.53],[.275,.555],[.279,.58],[.265,.609],[.268,.635],[.201,.635],[.197,.606],[0,.606]]);
+      const parts=[body];
+      for(let i=0;i<6;i++){const ang=i*Math.PI/3, g=new THREE.BoxGeometry(.135,.105,.113);g.rotateY(-ang);g.translate(Math.cos(ang)*.222,.677,Math.sin(ang)*.222);parts.push(g);}
+      return merge(parts);
+    }
+    case 'b': return turn([[.184,.23],[.13,.41],[.126,.45],[.22,.473],[.221,.493],[.18,.517],[.107,.537],[.167,.568],[.183,.63],[.167,.714],[.108,.79],[.038,.862],[.049,.88],[.04,.906],[0,.921]]);
+    case 'q': {
+      const parts=[turn([[.204,.24],[.152,.30],[.122,.54],[.15,.58],[.22,.60],[.221,.622],[.166,.648],[.139,.677],[.18,.78],[.25,.873],[.247,.905],[.192,.919],[.16,.875],[.111,.853],[.087,.919],[.073,.971],[0,.985]])];
+      for(let i=0;i<6;i++){const a=i*Math.PI/3;parts.push(ball(.045,.929,.222*Math.cos(a),.222*Math.sin(a)));}
+      parts.push(ball(.065,1.014));return merge(parts);
+    }
     case 'k': {
-      const body = lathe([...BASE, [.21, .24], [.13, .56], [.22, .62], [.13, .68], [.19, .86], [.22, .96], [.1, .98], [0, 1]]);
-      const crossV = new THREE.BoxGeometry(.06, .26, .06); crossV.translate(0, 1.11, 0);
-      const crossH = new THREE.BoxGeometry(.2, .06, .06); crossH.translate(0, 1.13, 0);
-      return merge([body, crossV, crossH]);
+      const body=turn([[.21,.24],[.145,.30],[.128,.55],[.16,.60],[.231,.62],[.23,.648],[.171,.672],[.135,.70],[.181,.815],[.212,.883],[.22,.93],[.18,.965],[.11,.985],[.077,1.013],[0,1.02]]);
+      const crossV=new THREE.BoxGeometry(.075,.245,.074);crossV.translate(0,1.13,0);
+      const crossH=new THREE.BoxGeometry(.23,.075,.074);crossH.translate(0,1.15,0);
+      return merge([body,crossV,crossH]);
     }
     case 'n': {
-      const body = lathe([...BASE, [.22, .22], [.16, .3], [0, .3]]);
-      const s = new THREE.Shape();
-      [[-.18, 0], [.2, 0], [.22, .18], [.14, .36], [.2, .52], [.26, .6], [.16, .66], [.02, .7], [-.12, .66], [-.24, .5], [-.3, .38], [-.26, .3], [-.12, .36], [-.04, .3], [-.16, .12]].forEach(([x, y], i) => (i ? s.lineTo(x, y) : s.moveTo(x, y)));
-      const head = new THREE.ExtrudeGeometry(s, { depth: .2, bevelEnabled: true, bevelThickness: .04, bevelSize: .03, bevelSegments: 2, curveSegments: 6 });
-      head.translate(0, .28, -.1); head.rotateY(Math.PI / 2);
-      return merge([body, head]);
+      const body=turn([[.225,.213],[.195,.243],[.19,.275],[.16,.303],[0,.303]]);
+      // Curved equine silhouette: arched crest, ears, cheek, muzzle and throat.
+      const s=new THREE.Shape();s.moveTo(-.205,0);s.lineTo(.19,0);s.bezierCurveTo(.255,.12,.26,.265,.18,.41);
+      s.bezierCurveTo(.135,.53,.103,.64,.033,.685);s.lineTo(.04,.755);s.lineTo(-.045,.703);s.lineTo(-.125,.747);s.lineTo(-.137,.641);
+      s.bezierCurveTo(-.23,.61,-.215,.535,-.302,.455);s.bezierCurveTo(-.345,.417,-.337,.37,-.286,.35);
+      s.lineTo(-.207,.362);s.bezierCurveTo(-.175,.395,-.13,.423,-.081,.405);s.bezierCurveTo(-.06,.366,-.111,.275,-.18,.204);s.lineTo(-.205,0);s.closePath();
+      const head=new THREE.ExtrudeGeometry(s,{depth:.18,bevelEnabled:true,bevelThickness:.047,bevelSize:.035,bevelSegments:1,curveSegments:low?3:5});
+      head.translate(0,.266,-.09);
+      // Near-side cheek bosses make the wood/stone carving read in profile.
+      const cheeks=[-.123,.123].map(z=>{const g=new THREE.SphereGeometry(.045,10,6);g.scale(1,.72,.42);g.translate(-.098,.835,z);return g;});
+      head.rotateY(Math.PI*.24);cheeks.forEach(g=>g.rotateY(Math.PI*.24));
+      return merge([body,head,...cheeks]);
     }
   }
 }
 function merge(geos) {
-  // Minimal merge (position + normal) so the knight and king are one draw each.
-  const parts = geos.map((g) => g.index ? g.toNonIndexed() : g);
-  let n = 0; parts.forEach((g) => { n += g.attributes.position.count; });
-  const pos = new Float32Array(n * 3), nor = new Float32Array(n * 3); let o = 0;
-  for (const g of parts) { g.computeVertexNormals(); pos.set(g.attributes.position.array, o * 3); nor.set(g.attributes.normal.array, o * 3); o += g.attributes.position.count; }
-  const out = new THREE.BufferGeometry(); out.setAttribute('position', new THREE.BufferAttribute(pos, 3)); out.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
-  return out;
+  // Preserve the lathe's smooth normals; recomputing normals after de-indexing
+  // made the old knight/king faceted. Temporary source geometry is never rendered.
+  const parts=geos.map(g=>g.index?g.toNonIndexed():g);
+  const n=parts.reduce((a,g)=>a+g.attributes.position.count,0),pos=new Float32Array(n*3),nor=new Float32Array(n*3);
+  let o=0;for(const g of parts){pos.set(g.attributes.position.array,o*3);nor.set(g.attributes.normal.array,o*3);o+=g.attributes.position.count;}
+  for(const g of new Set([...geos,...parts]))g.dispose();
+  const out=new THREE.BufferGeometry();out.setAttribute('position',new THREE.BufferAttribute(pos,3));out.setAttribute('normal',new THREE.BufferAttribute(nor,3));return out;
 }
 
-/* ---------------- kintsugi material ---------------- */
-function kintsugi(base, { rough, metal, shared }) {
-  const m = new THREE.MeshStandardMaterial({ color: base, roughness: rough, metalness: metal });
-  m.onBeforeCompile = (sh) => {
-    sh.uniforms.uTime = shared.uTime; sh.uniforms.uFlow = shared.uFlow;
-    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vKPos;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvKPos = position;');
-    sh.fragmentShader = sh.fragmentShader.replace('#include <common>', `#include <common>
-varying vec3 vKPos; uniform float uTime; uniform float uFlow; float kVein;
-vec3 kHash(vec3 p){ p = vec3(dot(p,vec3(127.1,311.7,74.7)), dot(p,vec3(269.5,183.3,246.1)), dot(p,vec3(113.5,271.9,124.6))); return fract(sin(p)*43758.5453); }
-float kSeams(vec3 p){ vec3 i=floor(p), f=fract(p); float d1=8., d2=8.;
-  for(int x=-1;x<=1;x++) for(int y=-1;y<=1;y++) for(int z=-1;z<=1;z++){ vec3 g=vec3(x,y,z); vec3 r=g+kHash(i+g)-f; float d=dot(r,r); if(d<d1){d2=d1;d1=d;} else if(d<d2) d2=d; }
-  return sqrt(d2)-sqrt(d1); }`)
-      .replace('#include <color_fragment>', `#include <color_fragment>
-kVein = 1.0 - smoothstep(0.0, 0.05, kSeams(vKPos * 3.4 + vec3(0.0, 1.7, 0.0)));
-diffuseColor.rgb = mix(diffuseColor.rgb, vec3(1.0, 0.72, 0.28), kVein);`)
-      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(roughnessFactor, 0.18, kVein);')
-      .replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\nmetalnessFactor = mix(metalnessFactor, 1.0, kVein);')
-      .replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += vec3(1.0, 0.62, 0.2) * kVein * (0.18 + 1.6 * uFlow * (0.6 + 0.4 * sin(uTime * 3.0 + vKPos.y * 9.0)));');
+/* ---------------- baked original seam map ---------------- */
+// Deterministic original fracture field, baked once and shared by the six
+// silhouettes. One object-space projected 2D lookup (not volumetric texture,
+// ray tracing or a physical fracture simulation). Linear data with mipmaps.
+function seamMap(low) {
+  const size=low?256:512,data=new Uint8Array(size*size);
+  const n=5,pitch=n+2,sites=new Float32Array(pitch*pitch*2);
+  let state=0x93f57acd;const rand=()=>((state=(Math.imul(state,1664525)+1013904223)>>>0)/4294967296);
+  for(let y=-1;y<=n;y++)for(let x=-1;x<=n;x++){
+    const i=((y+1)*pitch+x+1)*2;sites[i]=x+.15+.7*rand();sites[i+1]=y+.15+.7*rand();
+  }
+  for(let y=0;y<size;y++)for(let x=0;x<size;x++){
+    const px=(x+.5)*n/size,py=(y+.5)*n/size;
+    const ix=Math.floor(px),iy=Math.floor(py);let d1=100,d2=100;
+    for(let j=iy-1;j<=iy+1;j++)for(let i=ix-1;i<=ix+1;i++){
+      const k=((j+1)*pitch+i+1)*2,dx=px-sites[k],dy=py-sites[k+1],d=dx*dx+dy*dy;
+      if(d<d1){d2=d1;d1=d;}else if(d<d2)d2=d;
+    }
+    const v=Math.max(0,1-(Math.sqrt(d2)-Math.sqrt(d1))/.045);data[y*size+x]=Math.round(v*v*255);
+  }
+  const t=new THREE.DataTexture(data,size,size,THREE.RedFormat,THREE.UnsignedByteType);
+  t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;t.generateMipmaps=true;t.unpackAlignment=1;t.needsUpdate=true;return t;
+}
+function kintsugi(base,{rough,shared,seams}) {
+  const m=new THREE.MeshStandardMaterial({color:base,roughness:rough,metalness:0,envMapIntensity:.78});
+  m.onBeforeCompile=sh=>{
+    sh.uniforms.uTime=shared.uTime;sh.uniforms.uFlow=shared.uFlow;sh.uniforms.uSeam={value:seams};
+    sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vKPos;').replace('#include <begin_vertex>','#include <begin_vertex>\nvKPos = position;');
+    sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vKPos; uniform float uTime; uniform float uFlow; uniform sampler2D uSeam; float kVein;')
+      .replace('#include <color_fragment>',`#include <color_fragment>
+vec2 suv=vec2((vKPos.x+vKPos.z*.48)/1.17+.5,(vKPos.y+vKPos.z*.26+.13)/1.48);
+kVein=clamp(texture2D(uSeam,suv).r*1.25,0.0,1.0);
+diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.68,.38,.08),kVein);`)
+      .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=mix(roughnessFactor,.32,kVein);')
+      .replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\nmetalnessFactor=mix(metalnessFactor,.92,kVein);')
+      .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance += vec3(.7,.38,.09)*kVein*(.012+.14*uFlow*(.7+.3*sin(uTime*2.0+vKPos.y*4.0)));');
   };
-  m.customProgramCacheKey = () => 'kintsugi';
+  m.customProgramCacheKey=()=> 'pinnacle-seam-map-v2';
   return m;
+}
+
+// Small repeatable, mipmapped original stone field: multiple mineral scales and
+// irregular veins. Board's tactical marks remain in the existing overlay shader.
+function stoneField(low) {
+  const size=low?256:512,data=new Uint8Array(size*size*4);let seed=0x254f81;
+  const rand=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+  const grids=[4,12,32,96].map(n=>({n,a:Float32Array.from({length:n*n},rand)}));
+  const sample=(g,x,y)=>{const xx=x*g.n,yy=y*g.n,i=Math.floor(xx),j=Math.floor(yy),u=xx-i,v=yy-j,f=u*u*(3-2*u),h=v*v*(3-2*v);
+    const at=(a,b)=>g.a[((b+g.n)%g.n)*g.n+(a+g.n)%g.n];return (at(i,j)*(1-f)+at(i+1,j)*f)*(1-h)+(at(i,j+1)*(1-f)+at(i+1,j+1)*f)*h;};
+  for(let j=0;j<size;j++)for(let i=0;i<size;i++){
+    const x=i/size,y=j/size,n=sample(grids[0],x,y),m=sample(grids[1],x,y),f=sample(grids[2],x,y),g=sample(grids[3],x,y);
+    const v=.035*Math.abs(Math.sin((x+y)*Math.PI*6+5*n+2*m));const vein=Math.max(0,1-v/.006);
+    const off=(j*size+i)*4;data[off]=Math.round(255*(.42*n+.28*m+.20*f+.10*g));data[off+1]=Math.round(255*vein);data[off+2]=Math.round(g*255);data[off+3]=255;
+  }
+  const t=new THREE.DataTexture(data,size,size);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.minFilter=THREE.LinearMipmapLinearFilter;t.magFilter=THREE.LinearFilter;t.generateMipmaps=true;t.needsUpdate=true;return t;
 }
 
 /* ---------------- board shader ---------------- */
 const boardVert = 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }';
 const boardFrag = `
 varying vec2 vUv;
-uniform sampler2D uControl; uniform sampler2D uMarks;
+uniform sampler2D uControl; uniform sampler2D uMarks; uniform sampler2D uStone;
 uniform vec4 uLast; uniform vec3 uCheck; uniform vec2 uSel; uniform vec2 uHover;
 uniform float uOverlay; uniform float uTime; uniform float uFlow; uniform float uFlip;
-float h21(vec2 p){ return fract(sin(dot(p, vec2(41.3, 289.1))) * 45758.5); }
-float vnoise(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.-2.*f); return mix(mix(h21(i),h21(i+vec2(1,0)),f.x), mix(h21(i+vec2(0,1)),h21(i+vec2(1,1)),f.x), f.y); }
 bool same(vec2 a, vec2 b){ return abs(a.x-b.x) < .5 && abs(a.y-b.y) < .5; }
 void main(){
   vec2 g = vUv * 8.0, cell = floor(g), f = fract(g);
   float lightSq = mod(cell.x + cell.y, 2.0);
-  float marble = vnoise(g * 3.0 + vnoise(g * 9.0) * 2.0);
-  vec3 dark = mix(vec3(.02,.018,.04), vec3(.07,.05,.12), marble);
-  vec3 bone = mix(vec3(.36,.29,.2), vec3(.5,.42,.3), marble);
-  vec3 col = mix(dark, bone, lightSq);
-  float edge = min(min(f.x, 1. - f.x), min(f.y, 1. - f.y));
-  col += vec3(1., .72, .28) * smoothstep(.035, .0, edge) * (.16 + .4 * uFlow);
+  vec3 field=texture2D(uStone,g*.63).rgb;
+  vec3 dark=mix(vec3(.045,.052,.064),vec3(.13,.15,.18),field.r)+field.g*.024;
+  vec3 bone=mix(vec3(.42,.34,.24),vec3(.68,.58,.43),field.r)+field.g*.038;
+  vec3 col=mix(dark,bone,lightSq);
+  float edge=min(min(f.x,1.-f.x),min(f.y,1.-f.y));
+  // A fine grout line and restrained brass inlay, never a luminous grid.
+  col=mix(col,col*.64,1.-smoothstep(.004,.016,edge));
+  col+=vec3(.25,.14,.035)*(1.-smoothstep(.008,.018,edge))*(.5+.3*uFlow);
   vec2 uvc = (cell + .5) / 8.0;
   vec4 ctl = texture2D(uControl, uvc), mk = texture2D(uMarks, uvc);
   // Control heat: gold for Gold's attacks, violet for Obsidian's; contested squares are hatched.
@@ -127,6 +180,7 @@ void main(){
 
 /* ---------------- the stage ---------------- */
 export function buildArena(scene, { LOW = false } = {}) {
+  const reduced=globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches??false;
   const root = new THREE.Group(); root.position.set(ARENA.x, ARENA.y, ARENA.z); scene.add(root);
   const shared = { uTime: { value: 0 }, uFlow: { value: 0 } };
 
@@ -138,7 +192,7 @@ export function buildArena(scene, { LOW = false } = {}) {
   const beamMat = new THREE.MeshBasicMaterial({ color: 0xffc060, transparent: true, opacity: .07, blending: THREE.AdditiveBlending, depthWrite: false });
   for (let i = 0; i < 4; i++) { const b = new THREE.Mesh(new THREE.CylinderGeometry(.08, .5, ARENA.y - 4, 8, 1, true), beamMat); const a = i * Math.PI / 2 + Math.PI / 4; b.position.set(Math.cos(a) * 6.4, -(ARENA.y - 4) / 2 - .5, Math.sin(a) * 6.4); root.add(b); }
   const glow = new THREE.PointLight(0xffe0b0, 14, 18, 1.6); glow.position.set(0, 6, 2); root.add(glow);
-  const key = new THREE.DirectionalLight(0xfff2dc, .75); key.position.set(4, 10, 6); key.target = platform; root.add(key);
+  const key = new THREE.DirectionalLight(0xfff2dc, .92); key.position.set(4, 10, 6); key.target = platform; root.add(key);
 
   // Frame with coordinates.
   const fc = document.createElement('canvas'); fc.width = fc.height = 1024;
@@ -163,7 +217,7 @@ export function buildArena(scene, { LOW = false } = {}) {
   const ctlData = new Uint8Array(64 * 4), markData = new Uint8Array(64 * 4);
   const ctlTex = new THREE.DataTexture(ctlData, 8, 8, THREE.RGBAFormat); ctlTex.needsUpdate = true;
   const markTex = new THREE.DataTexture(markData, 8, 8, THREE.RGBAFormat); markTex.needsUpdate = true;
-  const U = { uControl: { value: ctlTex }, uMarks: { value: markTex }, uLast: { value: new THREE.Vector4(-9, -9, -9, -9) }, uCheck: { value: new THREE.Vector3(-9, -9, 0) },
+  const U = { uControl: { value: ctlTex }, uMarks: { value: markTex }, uStone: { value: stoneField(LOW) }, uLast: { value: new THREE.Vector4(-9, -9, -9, -9) }, uCheck: { value: new THREE.Vector3(-9, -9, 0) },
     uSel: { value: new THREE.Vector2(-9, -9) }, uHover: { value: new THREE.Vector2(-9, -9) }, uOverlay: { value: 0 }, uTime: shared.uTime, uFlow: shared.uFlow, uFlip: { value: 0 } };
   const boardGeo = new THREE.PlaneGeometry(8, 8); boardGeo.rotateX(-Math.PI / 2);
   const board = new THREE.Mesh(boardGeo, new THREE.ShaderMaterial({ uniforms: U, vertexShader: boardVert, fragmentShader: boardFrag }));
@@ -181,10 +235,18 @@ export function buildArena(scene, { LOW = false } = {}) {
   monolith.position.set(5.2, 4.2, 0); root.add(monolith);
 
   /* ---------- pieces ---------- */
-  const geos = {}; for (const t of 'pnbrqk') geos[t] = pieceGeometry(t);
-  const mats = { w: kintsugi(0xb9ab90, { rough: .42, metal: .05, shared }), b: kintsugi(0x0c0b12, { rough: .12, metal: .35, shared }) };
+  const geos={};for(const t of 'pnbrqk')geos[t]=pieceGeometry(t,LOW);
+  const seams=seamMap(LOW),mats={w:kintsugi(0xbfad91,{rough:.42,shared,seams}),b:kintsugi(0x485160,{rough:.32,shared,seams})};
   const pieceGroup = new THREE.Group(); root.add(pieceGroup);
   let pieces = [];
+  const shadowCanvas=document.createElement('canvas');shadowCanvas.width=shadowCanvas.height=64;
+  const sg=shadowCanvas.getContext('2d'),rg=sg.createRadialGradient(32,32,5,32,32,31);
+  rg.addColorStop(0,'rgba(0,0,0,0.75)');rg.addColorStop(.55,'rgba(0,0,0,.44)');rg.addColorStop(1,'rgba(0,0,0,0)');sg.fillStyle=rg;sg.fillRect(0,0,64,64);
+  const shadowTexture=new THREE.CanvasTexture(shadowCanvas);
+  const shadowGeo=new THREE.PlaneGeometry(1.12,1.12);shadowGeo.rotateX(-Math.PI/2);
+  const shadows=new THREE.InstancedMesh(shadowGeo,new THREE.MeshBasicMaterial({map:shadowTexture,transparent:true,depthWrite:false,opacity:.76,polygonOffset:true,polygonOffsetFactor:-1}),32);
+  shadows.count=0;shadows.frustumCulled=false;shadows.instanceMatrix.setUsage(THREE.DynamicDrawUsage);root.add(shadows);
+  const shadowMatrix=new THREE.Matrix4();
   function spawn(type, color, square, rise = true) {
     const m = new THREE.Mesh(geos[type], mats[color]); m.castShadow = false;
     const [x, z] = squareXZ(square);
@@ -240,6 +302,7 @@ export function buildArena(scene, { LOW = false } = {}) {
   const tmpM = new THREE.Matrix4(), tmpQ = new THREE.Quaternion(), tmpE = new THREE.Euler(), tmpS = new THREE.Vector3();
   const shardCol = { w: new THREE.Color(0xe8dcc2), b: new THREE.Color(0x15131c) };
   function shatter(p) {
+    if(reduced)return;
     const n = Math.min(48, SHARDS), at = p.mesh.position;
     for (let i = 0; i < n; i++) {
       const k = shardHead++ % SHARDS, a = Math.random() * Math.PI * 2, up = 1.5 + Math.random() * 3.5, out = 1 + Math.random() * 2.6;
@@ -252,7 +315,7 @@ export function buildArena(scene, { LOW = false } = {}) {
   }
 
   /* ---------- juice: hit-stop + trauma ---------- */
-  const juice = { frozenUntil: 0, trauma: 0, hitstop(ms) { this.frozenUntil = Math.max(this.frozenUntil, performance.now() + ms); }, addTrauma(k) { this.trauma = Math.min(1, this.trauma + k); } };
+  const juice = { frozenUntil: 0, trauma: 0, hitstop(ms) { if(reduced)return;this.frozenUntil = Math.max(this.frozenUntil, performance.now() + ms); }, addTrauma(k) { if(reduced)return;this.trauma = Math.min(1, this.trauma + k); } };
 
   /* ---------- filaments, PV holograms, arrows ---------- */
   const filGroup = new THREE.Group(); root.add(filGroup);
@@ -267,7 +330,7 @@ export function buildArena(scene, { LOW = false } = {}) {
   const flowMat = (colour, opacity = .9) => new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
     uniforms: { uC: { value: colour }, uTime: shared.uTime, uO: { value: opacity } }, vertexShader: boardVert,
     fragmentShader: 'varying vec2 vUv; uniform vec3 uC; uniform float uTime; uniform float uO; void main(){ float d = fract(vUv.x * 6. - uTime * 1.4); float a = (.35 + .65 * smoothstep(.0,.15,d) * smoothstep(.6,.3,d)) * uO; gl_FragColor = vec4(uC * 2.2, a); }' });
-  function clearGroup(g) { for (const c of [...g.children]) { g.remove(c); c.geometry?.dispose?.(); if (c.material && !c.material.userData.keep) c.material.dispose?.(); } }
+  function clearGroup(g) { for (const c of [...g.children]) { g.remove(c); if(!c.userData.sharedGeometry)c.geometry?.dispose?.(); if (c.material && !c.material.userData.keep) c.material.dispose?.(); } }
   function arcPoints(path, height) {
     const pts = path.map((s) => { const [x, z] = squareXZ(s); return new THREE.Vector3(x, TOP + height, z); });
     const out = [pts[0]];
@@ -297,7 +360,7 @@ export function buildArena(scene, { LOW = false } = {}) {
       const fade = 1 - i * .16, colour = mv.color === 'w' ? GOLD : new THREE.Color(.6, .48, 1);
       const curve = new THREE.QuadraticBezierCurve3(...(() => { const [ax, az] = squareXZ(mv.from), [bx, bz] = squareXZ(mv.to); return [new THREE.Vector3(ax, TOP + .15, az), new THREE.Vector3((ax + bx) / 2, TOP + 1 + i * .25, (az + bz) / 2), new THREE.Vector3(bx, TOP + .15, bz)]; })());
       pvGroup.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 24, .025, 5, false), flowMat(colour, .8 * fade)));
-      const ghost = new THREE.Mesh(geos[mv.promotion || mv.piece], ghostMat[mv.color]); const [x, z] = squareXZ(mv.to); ghost.position.set(x, TOP + .02, z); ghost.scale.setScalar(.92); pvGroup.add(ghost);
+      const ghost = new THREE.Mesh(geos[mv.promotion || mv.piece], ghostMat[mv.color]); const [x, z] = squareXZ(mv.to); ghost.position.set(x, TOP + .02, z); ghost.scale.setScalar(.92);ghost.userData.sharedGeometry=true;pvGroup.add(ghost);
       const n = new THREE.Sprite(new THREE.SpriteMaterial({ map: label(String(i + 1), colour), transparent: true, depthWrite: false })); n.position.set(x, TOP + 1.35, z); n.scale.set(1.1, .28, 1); pvGroup.add(n);
     });
   }
@@ -355,9 +418,9 @@ export function buildArena(scene, { LOW = false } = {}) {
   }
 
   /* ---------- camera rigs + director ---------- */
-  const director = { enabled: true, shot: null };
+  const director = { enabled: !reduced, shot: null };
   function cue(kind, square) {
-    if (!director.enabled || !square) return;
+    if (reduced || !director.enabled || !square) return;
     const dur = kind === 'mate' ? 3.2 : kind === 'check' ? 1.3 : 1.5;
     director.shot = { kind, square, t: 0, dur, a0: Math.random() * Math.PI * 2 };
     if (kind === 'mate') juice.addTrauma(1);
@@ -386,7 +449,7 @@ export function buildArena(scene, { LOW = false } = {}) {
   /* ---------- frame ---------- */
   const K = 140, C = 2 * Math.sqrt(K) * .8;
   function update(t, dtRaw) {
-    shared.uTime.value = t;
+    shared.uTime.value = reduced?0:t;
     const frozen = performance.now() < juice.frozenUntil, dt = frozen ? 0 : dtRaw;
     juice.trauma = Math.max(0, juice.trauma - dtRaw * 1.5);
     if (director.shot) { director.shot.t += dt; if (director.shot.t >= director.shot.dur) director.shot = null; }
@@ -394,16 +457,19 @@ export function buildArena(scene, { LOW = false } = {}) {
     evalU.uW.value += (evalGoal.w - evalU.uW.value) * Math.min(1, dtRaw * 3); evalU.uD.value += (evalGoal.d - evalU.uD.value) * Math.min(1, dtRaw * 3);
     for (const p of pieces) {
       const dx = p.target.x - p.pos.x, dz = p.target.z - p.pos.z, far = Math.hypot(dx, dz);
-      const liftY = p.lifted ? .45 : far > .04 ? Math.min(1.1, .25 + far * .22) : 0;
+      const liftY = p.lifted ? (reduced?.08:.45) : !reduced&&far > .04 ? Math.min(1.1, .25 + far * .22) : 0;
       const ty = p.target.y + liftY;
       // Critically-damped-ish springs per axis.
       p.vel.x += (dx * K - p.vel.x * C) * dt; p.vel.z += (dz * K - p.vel.z * C) * dt; p.vel.y += ((ty - p.pos.y) * K - p.vel.y * C) * dt;
-      p.pos.addScaledVector(p.vel, dt);
+      if(reduced){p.pos.set(p.target.x,ty,p.target.z);p.vel.set(0,0,0);p.squash=0;p.moving=false;}else p.pos.addScaledVector(p.vel, dt);
       if (p.moving && far < .04 && Math.abs(p.pos.y - p.target.y) < .03) { p.moving = false; p.squash = 1; }
       p.squash = Math.max(0, p.squash - dt * 5);
       const sq = Math.sin(p.squash * Math.PI) * .16;
       p.mesh.position.copy(p.pos); p.mesh.scale.set(1 + sq * .6, 1 - sq, 1 + sq * .6);
     }
+    let shCount=0;
+    for(const p of pieces){const lift=Math.max(0,p.pos.y-TOP),scale=1+Math.min(.35,lift*.2);shadowMatrix.makeScale(scale,1,scale);shadowMatrix.setPosition(p.pos.x,TOP+.006,p.pos.z);shadows.setMatrixAt(shCount++,shadowMatrix);}
+    shadows.count=shCount;shadows.instanceMatrix.needsUpdate=true;
     let alive = 0;
     for (let k = 0; k < SHARDS; k++) {
       const s = shards[k]; if (!s || s.life <= 0) continue;
@@ -419,11 +485,11 @@ export function buildArena(scene, { LOW = false } = {}) {
       for (let i = 0; i < 240; i++) { dustVel[i * 3 + 1] -= 2.5 * dt; for (let a = 0; a < 3; a++) dustPos[i * 3 + a] += dustVel[i * 3 + a] * dt; }
       dustGeo.attributes.position.needsUpdate = true;
     }
-    rimMat.color.copy(GOLD).multiplyScalar(1.1 + shared.uFlow.value * 2.5 + Math.sin(t * 2) * .2);
+    rimMat.color.copy(GOLD).multiplyScalar(1.1 + shared.uFlow.value * 2.5 + (reduced?0:Math.sin(t * 2) * .2));
     filGroup.visible = filGroup.children.length > 0;
   }
 
   function setOrientation(side) { drawFrame(side === 'b'); }
-  return { root, board, monolith, juice, director, pieces: () => pieces, setPosition, pieceAt, lift, squareFromRay, setControl, setMarks, setLast, setCheck, setSelect, setHover, overlay,
+  return { root, board, monolith, juice, director, reducedMotion:reduced, pieces: () => pieces, setPosition, pieceAt, lift, squareFromRay, setControl, setMarks, setLast, setCheck, setSelect, setHover, overlay,
     setEval, setFlow, setFilaments, setPV, setArrows, cue, cameraPose, update, setOrientation, shatter: (square) => { const p = pieceAt(square); if (p) shatter(p); } };
 }
