@@ -106,9 +106,10 @@ export function layoutTowns(stops, taken = []) {
   });
   return towns;
 }
-/** Is a tree clear of every town plot? */
-export function treeStands(tree, towns) {
-  const r = 2.4 * tree.size; return !towns.some((t) => Math.hypot(t.tower.x - tree.x, t.tower.z - tree.z) < 220 && t.buildings.some(({ footprint: f }) => { const [x, z] = spin(-f.yaw, tree.x - f.x, tree.z - f.z); return Math.abs(x) < f.w / 2 + r && Math.abs(z) < f.d / 2 + r; }));
+/** Is a tree clear of every town plot and water tower, and of whatever else is `taken`: boards, rivers, the kit's sign? */
+export function treeStands(tree, towns, taken = []) {
+  const r = 2.4 * tree.size, reaches = (f) => { const [x, z] = spin(-f.yaw, tree.x - f.x, tree.z - f.z); return Math.abs(x) < f.w / 2 + r && Math.abs(z) < f.d / 2 + r; };
+  return !taken.some(reaches) && !towns.some((t) => Math.hypot(t.tower.x - tree.x, t.tower.z - tree.z) < 220 && (reaches(t.tower) || t.buildings.some((b) => reaches(b.footprint))));
 }
 
 /** One tree stood squarely in front of the Kansas City shops; it grows behind them instead: 'stretch:tree' -> [road metre, metres right]. */

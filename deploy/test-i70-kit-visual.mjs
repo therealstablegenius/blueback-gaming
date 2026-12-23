@@ -8,7 +8,7 @@ import {resolve} from 'node:path';
 import {localServer,openStore} from '../local.mjs';
 import {MachineCore} from '../src/machine.ts';
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE||'playwright');
-const out=resolve(process.env.EVIDENCE_DIR||'docs/graphics-evidence/2026-12-22-i70-town-buildings');await mkdir(out,{recursive:true});
+const out=resolve(process.env.EVIDENCE_DIR||'docs/graphics-evidence/2026-12-22-i70-car-trees-towers');await mkdir(out,{recursive:true});
 const only=process.env.ONLY?.split(','),want=p=>!only||only.includes(p);
 const servers={};
 for(const [v,dir] of [['before',process.env.BASELINE_DIR],['after','dist-casino']]){assert.ok(dir,'BASELINE_DIR');const s=localServer(new MachineCore(openStore()),{assetsDir:resolve(dir)});await new Promise(r=>s.listen(0,'127.0.0.1',r));servers[v]={s,origin:'http://127.0.0.1:'+s.address().port};}
@@ -30,7 +30,7 @@ async function open(version,{night=false,size=DESK,query='',block=null,gpu=null}
  return {ctx,page,log};
 }
 // [road metres, direction]: Kansas City, Concordia, Columbia, Wentzville and St. Louis, both ways
-const POSES=process.env.POSES?JSON.parse(process.env.POSES):{'kc-east':[125,1],'kc-west':[300,-1],'concordia-east':[3170,1],'concordia-west':[3290,-1],'columbia-east':[6905,1],'columbia-west':[7030,-1],'wentzville-east':[11395,1],'wentzville-west':[11520,-1],'st-louis-east':[13540,1],'st-louis-west':[13690,-1]};
+const POSES=process.env.POSES?JSON.parse(process.env.POSES):{'kc-east':[125,1],'kc-west':[300,-1],'concordia-east':[3170,1],'concordia-west':[3290,-1],'columbia-east':[6905,1],'columbia-west':[7030,-1],'country-east':[4700,1],'wentzville-east':[11395,1],'wentzville-west':[11520,-1],'st-louis-east':[13540,1],'st-louis-west':[13690,-1]};
 const kitReady=p=>p.waitForFunction(()=>I70.gfx.state==='high',null,{timeout:120000});
 const clean=l=>{assert.deepEqual(l.errors,[]);assert.deepEqual(l.shader,[]);assert.deepEqual(l.csp,[]);assert.deepEqual(l.missing,[]);};
 // The chase camera eases after the car at most 0.05 s of travel per frame, so after a jump it needs about 3 s of that to arrive.
@@ -62,7 +62,7 @@ try{
    for(const [k,at] of Object.entries(POSES)){await pose(page,at);rows[k]=await page.evaluate(()=>new Promise(done=>{const P=WebGL2RenderingContext.prototype,own={},n={calls:0,triangles:0},tri=(mode,c,i=1)=>{n.calls++;if(mode===4)n.triangles+=c/3*i;};for(const [f,g] of [['drawElements',(m,c)=>tri(m,c)],['drawArrays',(m,a,c)=>tri(m,c)],['drawElementsInstanced',(m,c,t,o,i)=>tri(m,c,i)],['drawArraysInstanced',(m,a,c,i)=>tri(m,c,i)]]){own[f]=P[f];P[f]=function(...q){g(...q);return own[f].apply(this,q);};}
     let k=0;const f=()=>{if(++k===1){n.calls=n.triangles=0;}else if(k===2){Object.assign(P,own);return done({calls:n.calls,triangles:Math.round(n.triangles)});}requestAnimationFrame(f);};requestAnimationFrame(f);}));}
    ((report.cost??={})[name]??={})[v]=rows;clean(log);
-   if(v==='after'&&name!=='desktop high')(report.setup??={})[name]=await page.evaluate(async small=>{const T=await import('./three.module.js'),C=await import('./i70-scenery.js'),B=await import('./i70-buildings.js'),t0=performance.now(),sites=C.layoutTowns(I70.STOPS,[]),t1=performance.now(),b=B.createTownBuildings({THREE:T,NIGHT:true,sites,stops:I70.STOPS,groups:sites.map(()=>new T.Group()),small}),t2=performance.now(),i=b.material.map.image;return {layoutMs:Math.round(t1-t0),buildMs:Math.round(t2-t1),sheet:i.width+'x'+i.height};},name==='phone');
+   if(v==='after'&&name!=='desktop high')(report.setup??={})[name]=await page.evaluate(async small=>{const T=await import('./three.module.js'),C=await import('./i70-scenery.js'),B=await import('./i70-buildings.js'),t0=performance.now(),sites=C.layoutTowns(I70.STOPS,[]),t1=performance.now(),b=B.createTownBuildings({THREE:T,NIGHT:true,sites,stops:I70.STOPS,groups:sites.map(()=>new T.Group()),small}),t2=performance.now(),i=b.material.map.image,g=()=>I70.STOPS.map(()=>new T.Group()),ms=async(f,run)=>{const m=await import('./i70-'+f+'.js'),t=performance.now();run(m);return Math.round(performance.now()-t);};return {layoutMs:Math.round(t1-t0),buildMs:Math.round(t2-t1),carMs:await ms('car',m=>m.createPlayerCar({THREE:T,NIGHT:true})),treesMs:await ms('trees',m=>m.createTrees({THREE:T,scene:new T.Group(),small,max:700})),towersMs:await ms('towers',m=>m.createTowers({THREE:T,NIGHT:true,stops:I70.STOPS,groups:g(),small})),sheet:i.width+'x'+i.height};},name==='phone');
    await ctx.close();
   }
  }
@@ -119,10 +119,10 @@ try{
    (report.fallback??={})[f]=r.error;await ctx.close();
   }
   // a kit that breaks mid-drive also hands back the original look
-  const {ctx,page,log}=await open('after',{query:'&quality=high'});await kitReady(page);assert.equal(await page.evaluate(()=>{const detail=I70.townBuildings.detail;I70.start('open','car');I70.kit.update=()=>{throw new Error('forced');};return detail;}),true);await page.waitForFunction(()=>I70.gfx.state==='failed'&&I70.kit===null&&!I70.townBuildings.detail);await page.waitForTimeout(1500);assert.deepEqual(log.errors,[]);assert.deepEqual(log.shader,[]);report.fallback['mid-drive']='reverted';await ctx.close();
+  const {ctx,page,log}=await open('after',{query:'&quality=high'});await kitReady(page);assert.equal(await page.evaluate(()=>{const detail=['townBuildings','playerCar','trees','towers'].every(k=>I70[k].detail);I70.start('open','car');I70.kit.update=()=>{throw new Error('forced');};return detail;}),true);await page.waitForFunction(()=>I70.gfx.state==='failed'&&I70.kit===null&&['townBuildings','playerCar','trees','towers'].every(k=>!I70[k].detail));await page.waitForTimeout(1500);assert.deepEqual(log.errors,[]);assert.deepEqual(log.shader,[]);report.fallback['mid-drive']='reverted';await ctx.close();
  }
  if(want('tiers')){
-  for(const [k,o] of Object.entries({'software GPU, automatic':{},'quality=low':{query:'&quality=low'},'phone, quality=high':{size:PHONE,query:'&quality=high'}})){const {ctx,page,log}=await open('after',o);await page.waitForTimeout(5000);const r=await page.evaluate(()=>({...I70.gfx,fullBuildings:I70.townBuildings.detail}));assert.equal(r.tier,'low');assert.equal(r.fullBuildings,false);assert.equal(log.kit.filter(f=>f!=='i70-kit.js').length,0);clean(log);(report.tiers??={})[k]={...r,files:log.kit};await ctx.close();}
+  for(const [k,o] of Object.entries({'software GPU, automatic':{},'quality=low':{query:'&quality=low'},'phone, quality=high':{size:PHONE,query:'&quality=high'}})){const {ctx,page,log}=await open('after',o);await page.waitForTimeout(5000);const r=await page.evaluate(()=>({...I70.gfx,fullBuildings:['townBuildings','playerCar','trees','towers'].some(k=>I70[k].detail)}));assert.equal(r.tier,'low');assert.equal(r.fullBuildings,false);assert.equal(log.kit.filter(f=>f!=='i70-kit.js').length,0);clean(log);(report.tiers??={})[k]={...r,files:log.kit};await ctx.close();}
  }
  if(want('auto')){
   const GPU='ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Direct3D11 vs_5_0 ps_5_0, D3D11)',auto={},gfx=p=>p.evaluate(()=>({...I70.gfx,kit:!!I70.kit,saved:sessionStorage.getItem('bb-i70-gfx')}));
