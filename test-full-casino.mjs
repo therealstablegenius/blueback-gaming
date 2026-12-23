@@ -105,6 +105,8 @@ test('I-70 road kit ships only its own small files, keeps the lines where the ga
  {const w=K.slowWatch(),again=K.slowWatch();for(let i=0;i<4;i++){assert.equal(w.frame(2),false);again.frame(2);}w.skipNext();assert.equal(w.frame(2),false,'skipped');assert.equal(again.frame(2),true);assert.equal(w.frame(2),true,'counting resumes');}
  const src=readFileSync('axiom0-casino/floor/i70-kit.js','utf8');assert.doesNotMatch(src,/\bst\.\w+\s*(=(?!=)|[-+*/]=|\+\+|--)/);assert.doesNotMatch(src,/Math\.random|fetch\(|localStorage/);
 });
+// the I-70 parts that import each other, as plain modules: the first one named is returned
+async function loadI70(...names){const dir=mkdtempSync(join(tmpdir(),'i70-'));for(const f of names)writeFileSync(join(dir,f+'.mjs'),readFileSync(`axiom0-casino/floor/${f}.js`,'utf8').replace(/'\.\/(i70-[\w-]+)\.js'/g,"'./$1.mjs'"));return import(pathToFileURL(join(dir,names[0]+'.mjs')).href);}
 test('I-70 player car: same box as the block car, same numbers dealt to the drive, looks only',async()=>{
  const floor='axiom0-casino/floor/',src=readFileSync(floor+'i70-car.js','utf8'),C=await import('data:text/javascript;base64,'+Buffer.from(src).toString('base64'));
  for(const detail of [false,true]){const b=C.buildBody(detail),w=C.buildWheel(detail);let n=w.triangles*4;assert.deepEqual(Object.keys(b).sort(),['glass','head','paint','plate','tail','trim']);assert.deepEqual(C.buildBody(detail),b,'same car every time');
@@ -114,6 +116,16 @@ test('I-70 player car: same box as the block car, same numbers dealt to the driv
  // three.js takes numbers from Math.random for every object it makes: the block car is still made, and dressing it makes nothing
  const game=readFileSync(floor+'i70.js','utf8');assert.match(game,/: makeCar\(playerColor\);[\s\S]{0,260}playerCar\.dress\(player, playerColor\);/);assert.equal(game.match(/createPlayerCar\(/g).length,1);
  assert.doesNotMatch(src.match(/dress\(group, color\) \{.*/)[0],/new THREE/);assert.doesNotMatch(src.match(/update\(dt, v, steer = 0\) \{[\s\S]*?\n    \}/)[0],/new THREE/);
+});
+test('I-70 motorcycle and rider: no taller or longer than the block bike, same numbers dealt to the drive, looks only',async()=>{
+ const floor='axiom0-casino/floor/',src=readFileSync(floor+'i70-bike.js','utf8'),shop=readFileSync(floor+'i70-vehicle.js','utf8'),{buildBike,BOX,TYRE}=await loadI70('i70-bike','i70-car','i70-vehicle');
+ for(const detail of [false,true]){const b=buildBike(detail);assert.deepEqual(buildBike(detail),b,'same bike every time');assert.ok(b.triangles<(detail?7000:3500),'triangles '+b.triangles);let low=9,gold=0;
+  for(const k of ['position','normal','color','kind','axle'])assert.ok(b[k].every(Number.isFinite),k);
+  for(let i=0,v=0;i<b.position.length;i+=3,v++){const [x,y,z]=b.position.slice(i,i+3);low=Math.min(low,y);if(y>1.6&&b.color[i]>.9&&b.color[i+1]<.5)gold++;assert.ok(Math.abs(x)<=BOX.x&&y>=-1e-9&&y<=BOX.y&&Math.abs(z)<=BOX.z,'inside the box');if(b.axle[v*2])assert.ok(b.axle[v*2]===TYRE.r&&Math.hypot(y-TYRE.r,z-b.axle[v*2+1])<=TYRE.r+1e-9,'only wheels turn');}
+  assert.ok(low<.03,'tyres touch the road');assert.ok(gold>100,'the helmet is gold');}
+ assert.ok(BOX.y<=2.06&&BOX.z<=1.19);for(const s of [src,shop])assert.doesNotMatch(s,/Math\.random|fetch\(|localStorage|\bst\./);
+ const game=readFileSync(floor+'i70.js','utf8');assert.match(game,/makeBike\(playerColor\) : makeCar\(playerColor\);[\s\S]{0,420}playerBike\.dress\(player, playerColor\);/);assert.equal(game.match(/createPlayerBike\(/g).length,1);assert.match(game,/st\.veh === 'bike' \? -st\.lv \* 0\.09 : 0\)/,'same lean');
+ assert.doesNotMatch(src.match(/dress\(group, color\) \{.*/)[0],/new THREE|clone\(\)\.uuid/);assert.doesNotMatch(src.match(/update\(dt, v\) \{.*/)[0],/new THREE/);
 });
 test('I-70 never folds: every bend is wider than the road, both ways, and no stretch comes near another',async()=>{
  const dir=mkdtempSync(join(tmpdir(),'i70-')),file=join(dir,'i70-route.mjs');writeFileSync(file,readFileSync('axiom0-casino/floor/i70-route.js','utf8'));const R=await import(pathToFileURL(file).href),S=55,L=250.06*S,RAIL=22.4,STEP=.5,road=[];
@@ -186,5 +198,5 @@ test('I-70 scenery stands clear of the whole route at every town, both ways, and
  for(const f of ['i70-kit.js','i70.js']){const src=readFileSync(floor+f,'utf8');assert.ok(!/curveD|(sin|cos)\(\s*(w|vKitW|s|x)(\.x)?\s*\//.test(src),f);}
  const kit=readFileSync(floor+'i70-kit.js','utf8');assert.ok(!/\/\s*(950|2600|410)\b|i70-route|gamePointAtMile/.test(kit));assert.match(kit,/attribute float kitD/);assert.ok(!/roadGap|railStands/.test(kit),'no rail or gravel is left out any more');assert.match(kit,/> 0\.035\) return 64/);assert.match(readFileSync(floor+'i70.js','utf8'),/const step = 2,/);
  const game=readFileSync(floor+'i70.js','utf8');for(const call of ['layoutTowns(STOPS, standing)','standing.push(...riverStrips(r.mile * S, 60))','treeStands(t, sites, standing)','boardAt(m,','boardAt(pb.mile','treesAt(k)','gantryAt(mile, dir)','markerAt(m, dir)','createTowers({','createTrees({'])assert.ok(game.includes(call),call);
- assert.match(game,/kit = k; gfx\.state = 'high'; townBuildings\.setDetail\(true\)/);assert.match(game,/kit = null; townBuildings\.setDetail\(false\); playerCar\.setDetail\(false\); trees\.setDetail\(false\); towers\.setDetail\(false\)/);assert.ok(!/ConeGeometry\(2\.4|SphereGeometry\(5, 18/.test(game),'no cones, no ball towers');assert.ok(!/brickMat/.test(game),'no plain blocks left');
+ assert.match(game,/kit = k; gfx\.state = 'high'; townBuildings\.setDetail\(true\)/);assert.match(game,/kit = null; townBuildings\.setDetail\(false\); playerCar\.setDetail\(false\); playerBike\.setDetail\(false\); trees\.setDetail\(false\); towers\.setDetail\(false\)/);assert.ok(!/ConeGeometry\(2\.4|SphereGeometry\(5, 18/.test(game),'no cones, no ball towers');assert.ok(!/brickMat/.test(game),'no plain blocks left');
 });
