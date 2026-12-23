@@ -20,7 +20,7 @@ export const SETS = { sky: { fog: 0x141c34, near: 160, far: 900, sky: [0x060914,
 /** Tiles: one instanced batch per look, plus edge trim so blocks read as cut stone. */
 class Tiles {
   constructor(group, solids, low) {
-    this.solids = solids; this.sets = []; const by = {}; solids.forEach((s, i) => (by[s.look] ||= []).push(i)); const box = new THREE.BoxGeometry(1, 1, 1);
+    this.solids = solids; this.sets = []; const by = {}; solids.forEach((s, i) => s.car || (by[s.look] ||= []).push(i)); const box = new THREE.BoxGeometry(1, 1, 1);
     for (const [look, ids] of Object.entries(by)) { const [color, pbr, tile, tint, rough] = LOOKS[look] || LOOKS.stone, m = M(color, rough || 0.88), t = new THREE.InstancedMesh(box, m, ids.length); if (pbr) worldPBR(m, pbr, { tile, tint, normal: 1.1, ...(rough ? { ao: 0.4 } : {}) }); if (look === 'ruin' || look === 'crack') mossy(m, look === 'crack' ? 0.35 : 0.75); t.castShadow = t.receiveShadow = true; t.frustumCulled = false; group.add(t); this.sets.push({ t, ids }); }
     if (!low) { const trims = solids.filter((s) => ['rock', 'temple', 'ruin', 'crack', 'deco', 'wet', 'brick'].includes(s.look) && !s.door && s.x1 - s.x0 < 40), cap = new THREE.InstancedMesh(box, M(0xb8a888, 0.9), trims.length); if (trims.length) { worldPBR(cap.material, 'limestone', { tile: 1.4, tint: 0xcdbd9c }); trims.forEach((s, i) => { O.position.set((s.x0 + s.x1) / 2, s.y1 - 0.06, (s.z0 + s.z1) / 2); O.rotation.set(0, 0, 0); O.scale.set(s.x1 - s.x0 + 0.1, 0.115, s.z1 - s.z0 + 0.1); O.updateMatrix(); cap.setMatrixAt(i, O.matrix); }); cap.receiveShadow = true; cap.frustumCulled = false; group.add(cap); this.cap = cap; this.trims = trims; } }
     this.update(0, true);

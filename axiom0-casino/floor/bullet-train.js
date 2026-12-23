@@ -19,6 +19,7 @@ import { createQuizVoice } from './bullet-quiz-voice.js';
 import { createJukebox } from './bb-music.js';
 import { heistJob } from './heist-hook.js';
 import { createKCSky } from './kc-sky.js';
+import { pickEveryday, solo } from './motor-pool.js';
 import { buildAero, AERO_IDS } from './aero-vehicles.js';
 import { createRecord } from './run-record.js';
 const record = createRecord({ game: 'Show Me Bullet', state: () => [{ phase: st.phase, dir: st.dir, s: st.s, rate: st.rate, turn: st.turn, notch: st.notch, horned: st.horned, riders: st.riders.length }, tr], playing: () => st.phase === 'run' }); // counted time, full-state hash, SHA-256 seals
@@ -196,12 +197,9 @@ const trackCow = buildCow(0x1a1a1a); trackCow.visible = false; scene.add(trackCo
 const CAR_COLORS = [0xb91c1c, 0xf5f5f4, 0x1e293b, 0x64748b, 0x0f766e, 0x1d4ed8, 0x111111, 0xa16207, 0x9ca3af];
 let dressed = 0;
 function buildVehicle(type) {
-  const g = new THREE.Group(), glass = M(0x14202c, { metalness: 0.8, roughness: 0.1 }), tire = M(0x111111);
-  if (type === 'car') { const c = M(CAR_COLORS[Math.floor(Math.random() * CAR_COLORS.length)], { metalness: 0.6, roughness: 0.3 }); g.add(box(1.8, 0.8, 4.5, c, 0, 0.75, 0)); g.add(box(1.6, 0.6, 2.4, glass, 0, 1.45, -0.2)); }
-  else if (type === 'semi') { const c = M(CAR_COLORS[Math.floor(Math.random() * CAR_COLORS.length)], { metalness: 0.5, roughness: 0.35 }); g.add(box(2.5, 2.9, 3, c, 0, 1.9, 7.2)); g.add(box(2.4, 1, 0.1, glass, 0, 2.6, 8.72)); g.add(box(2.6, 3.4, 14.6, M(0xe5e7eb, { roughness: 0.5 }), 0, 2.25, -2)); }
-  else { const c = M(Math.random() < 0.5 ? 0x1d4ed8 : 0xf8fafc, { metalness: 0.4, roughness: 0.35 }); g.add(box(2.55, 3.3, 13.5, c, 0, 2.05, 0)); g.add(box(2.58, 1, 12, glass, 0, 2.6, 0)); }
-  const L = type === 'car' ? 1.4 : type === 'semi' ? 7 : 5.5; for (const z of [-L, L]) for (const sd of [-1, 1]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.45, 0.3, 10), tire); w.rotation.z = Math.PI / 2; w.position.set(sd * 1.1, 0.45, z); g.add(w); }
-  g.traverse((o) => { if (o.isMesh) o.castShadow = true; }); if (type === 'bus' || (type === 'semi' && dressed++ % 2 === 0)) dress(g, type === 'bus' ? { w: 6.6, half: 1.3, y: 1.35, k: dressed } : { w: 11.5, half: 1.31, y: 2.35, z: -2, k: dressed }); return g;
+  const kind = type === 'semi' ? ['semi', 'semi', 'tanker', 'haytruck'][Math.floor(Math.random() * 4)] : type === 'bus' ? 'coach' : pickEveryday(), g = solo(kind, type === 'bus' ? (Math.random() < 0.5 ? 0x1d4ed8 : 0xf8fafc) : CAR_COLORS[Math.floor(Math.random() * CAR_COLORS.length)], { detail: false });
+  if (type === 'bus') dress(g, { w: 3, half: 1.31, y: 0.8, z: 0.6, k: dressed++ }); else if (kind === 'semi' && dressed++ % 2 === 0) dress(g, { w: 11.5, half: 1.285, y: 2.7, z: -2.4, k: dressed });
+  return g;
 }
 const traffic = Array.from({ length: 70 }, (_, k) => { const type = k % 7 === 0 ? 'bus' : k % 3 === 0 ? 'semi' : 'car', m = k % 14 === 1 ? buildAero(AERO_IDS[(k - 1) / 14]) : buildVehicle(type); scene.add(m); const dir = k % 2 ? 1 : -1; return { m, type, dir, lane: rnd(0, 1) < 0.5 ? 0 : 1, s: 0, v: (type === 'car' ? rnd(68, 80) : rnd(62, 70)) / MPH, init: false }; });
 function streamTraffic(dt, rs) {

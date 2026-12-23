@@ -13,17 +13,18 @@ export const CAR = Object.freeze({ x: 1.09, z: 2.335 }), TRUCK = Object.freeze({
 const BLACK = [0.02, 0.021, 0.024], SEAM = [0.008, 0.008, 0.01], STEEL = [0.5, 0.51, 0.53], ALLOY = [0.36, 0.37, 0.39], WHITE = [0.8, 0.82, 0.84], GOLD = [0.75, 0.42, 0.06], AMBER = [0.75, 0.28, 0.02], WELL = [0.006, 0.006, 0.007], clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 
 /** z runs from the tail (-) to the nose (+). roof = height of the cabin along the car; panes = side windows; bed = open load bed. */
-const BODIES = {
+export const BODIES = {
   sedan: { half: [[-2.28, 0.79], [-1.7, 0.88], [0, 0.9], [1.5, 0.89], [2.28, 0.76]], belt: [[-2.28, 0.86], [-1.4, 0.92], [0.6, 0.88], [1.5, 0.82], [2.28, 0.66]], roof: [[-1.78, 0.9], [-1.05, 1.36], [-0.35, 1.45], [0.2, 1.42], [1.1, 0.87]], back: [-1.7, -1.05], front: [0.24, 1.04], panes: [[-1.22, -0.42], [-0.33, 0.78]], axles: [1.4, -1.36], r: 0.335, sill: 0.22, lean: 0.17, doors: [0.72, -0.37, -1.2], tail: 'bar' },
   suv: { half: [[-2.28, 0.84], [-1.7, 0.91], [0, 0.93], [1.5, 0.92], [2.28, 0.8]], belt: [[-2.28, 1.0], [0.6, 0.99], [1.5, 0.94], [2.28, 0.8]], roof: [[-2.2, 1.0], [-2.02, 1.52], [-1.75, 1.69], [-0.6, 1.73], [0.2, 1.69], [1.12, 0.99]], back: [-2.17, -1.92], front: [0.26, 1.06], panes: [[-1.86, -1.28], [-1.2, -0.36], [-0.28, 0.8]], axles: [1.4, -1.38], r: 0.375, sill: 0.3, lean: 0.12, doors: [0.76, -0.32, -1.24], tail: 'post', rails: [-1.75, 0.0, 1.75] },
   pickup: { half: [[-2.29, 0.9], [-1.7, 0.93], [0, 0.93], [1.5, 0.93], [2.29, 0.84]], belt: [[-2.29, 1.03], [0.7, 1.03], [1.6, 1.0], [2.29, 0.9]], roof: [[-0.84, 1.03], [-0.76, 1.6], [-0.55, 1.74], [0.0, 1.77], [0.38, 1.72], [1.08, 1.04]], back: [-0.82, -0.72], front: [0.42, 1.03], panes: [[-0.62, -0.12], [-0.05, 0.78]], axles: [1.45, -1.4], r: 0.4, sill: 0.34, lean: 0.12, doors: [0.78, -0.08, -0.66], tail: 'post', bed: [-2.2, -0.9] },
   van: { half: [[-2.28, 0.85], [-1.7, 0.92], [0, 0.94], [1.5, 0.91], [2.28, 0.76]], belt: [[-2.28, 0.98], [0.9, 0.96], [1.7, 0.86], [2.28, 0.68]], roof: [[-2.22, 0.98], [-2.08, 1.5], [-1.85, 1.7], [-0.6, 1.77], [0.4, 1.72], [1.62, 0.92]], back: [-2.19, -1.98], front: [0.48, 1.55], panes: [[-1.9, -1.08], [-1.0, -0.06], [0.04, 1.12]], axles: [1.42, -1.36], r: 0.345, sill: 0.25, lean: 0.13, doors: [1.1, 0.0, -1.04], tail: 'post' },
 };
 export const KINDS = Object.freeze(Object.keys(BODIES));
+/** kind: a name above, or a shape of your own in the same form (motor-pool.js); more(tools) adds parts to it. */
 /** A car: detail false for phones and the middle distance, true for a desktop close up. patrol = the trooper's version of the saloon. */
 export function buildCar(kind, detail, patrol = false) {
-  const B = BODIES[kind], q = new Shop(), HALF = curve(B.half), BELT = curve(B.belt), ROOF = curve(B.roof), zN = B.half.at(-1)[0], zT = B.half[0][0], arch = B.r + 0.055, seg = detail ? 12 : 6, mirror = ([x, y, z]) => [-x, y, z];
-  const bend = (x, z) => z > 1.5 ? z - 0.15 * (x / 0.9) ** 2 * ((z - 1.5) / 0.78) : z < -1.7 ? z + 0.07 * (x / 0.9) ** 2 * ((-1.7 - z) / 0.58) : z;
+  const B = typeof kind === 'string' ? BODIES[kind] : kind, q = new Shop(), HALF = curve(B.half), BELT = curve(B.belt), ROOF = curve(B.roof), zN = B.half.at(-1)[0], zT = B.half[0][0], arch = B.r + 0.055, seg = detail ? 12 : 6, mirror = ([x, y, z]) => [-x, y, z];
+  const zF = zN - 0.78, zR = zT + 0.58, bend = (x, z) => z > zF ? z - 0.15 * (x / 0.9) ** 2 * ((z - zF) / 0.78) : z < zR ? z + 0.07 * (x / 0.9) ** 2 * ((zR - z) / 0.58) : z;
   const under = (z) => { let y = B.sill; for (const c of B.axles) { const d = Math.abs(z - c); if (d <= arch + 1e-6) y = Math.max(y, B.r + Math.sqrt(Math.max(0, arch * arch - d * d))); } return y; };
   const inBed = (z) => B.bed && z >= B.bed[0] && z <= B.bed[1];
   const section = (z) => { const w = HALF(z), s = BELT(z), b = under(z), up = (y, i) => Math.max(y, b + i * 0.01), end = clamp((Math.abs(z) - (zN - 0.09)) / 0.09) ** 2 * 0.04; return [[w - 0.045, b], [w - 0.01, up(B.sill + 0.1, 1)], [w, up((B.sill + s) / 2 + 0.03, 2)], [w - 0.018, up(s - 0.13, 3)], [w - 0.05, up(s - 0.03, 4)], ...(inBed(z) ? [[w - 0.09, s], [w - 0.15, s - 0.005], [w - 0.16, 0.62], [0, 0.62]] : [[w - 0.1, s], [w * 0.62, s + 0.03], [w * 0.3, s + 0.042], [0, s + 0.046]])].map(([x, y], i) => [Math.max(0, x - (i < 8 ? end : 0)), i > 4 && !inBed(z) ? y - end : y]); };
@@ -32,7 +33,7 @@ export function buildCar(kind, detail, patrol = false) {
   for (const c of B.axles) { for (let i = 0; i <= seg; i++) zs.add(+(c + Math.cos(i / seg * Math.PI) * arch).toFixed(4)); zs.add(c + arch + 0.004); zs.add(c - arch - 0.004); }
   const order = [...zs].sort((a, b) => a - b), rows = order.map((z) => section(z).map(([x, y]) => [x, y, bend(x, z)])), shade = (y) => { const v = 0.55 + 0.45 * clamp((y - B.sill) / 0.4); return [v, v, v]; };
   for (let i = 0; i + 1 < rows.length; i++) for (let j = 0; j < 8; j++) {
-    const a = rows[i + 1][j], b = rows[i][j], c = rows[i][j + 1], d = rows[i + 1][j + 1], z = (order[i] + order[i + 1]) / 2, liner = j > 5 && inBed(z) || j > 5 && B.bed && (order[i] === B.bed[1] || order[i + 1] === B.bed[0]), door = patrol && z > -0.36 && z < 0.71 && j > 0 && j < 5, mat = liner ? 'trim' : door ? 'gloss' : 'paint', col = (p) => liner ? BLACK : shade(p[1]).map((v, k) => door ? v * WHITE[k] : v);
+    const a = rows[i + 1][j], b = rows[i][j], c = rows[i][j + 1], d = rows[i + 1][j + 1], z = (order[i] + order[i + 1]) / 2, under1 = B.open && j > 4 && z > B.roof[0][0] && z < B.front[1], liner = under1 || j > 5 && inBed(z) || j > 5 && B.bed && (order[i] === B.bed[1] || order[i + 1] === B.bed[0]), door = patrol && z > -0.36 && z < 0.71 && j > 0 && j < 5, mat = liner ? 'trim' : door ? 'gloss' : 'paint', col = (p) => liner ? BLACK : shade(p[1]).map((v, k) => door ? v * WHITE[k] : v);
     for (const [w, x, y, t] of [[a, b, c, d], [mirror(b), mirror(a), mirror(d), mirror(c)]]) { q.tri(mat, w, x, y, col(w), col(x), col(y)); q.tri(mat, w, y, t, col(w), col(y), col(t)); }
   }
   for (const [row, front] of [[rows[0], false], [rows.at(-1), true]]) for (let j = 0; j < 8; j++) for (let k = -2; k < 2; k++) { const P = (p, t) => [p[0] * t, p[1], bend(p[0] * t, front ? zN : zT)], v = [P(row[j], k / 2), P(row[j], (k + 1) / 2), P(row[j + 1], (k + 1) / 2), P(row[j + 1], k / 2)]; q.quad('paint', ...(front ? v : [v[1], v[0], v[3], v[2]]), shade(row[j][1]), shade(row[j + 1][1])); }
@@ -42,11 +43,11 @@ export function buildCar(kind, detail, patrol = false) {
   /** a strip laid on the nose or tail, following its curve */
   const panel = (mat, front, x0, x1, y0, y1, out, col, top = col, n = 3) => { const z = (x) => bend(x, front ? zN : zT) + (front ? out : -out); for (let i = 0; i < n; i++) { const a = lerp(x0, x1, i / n), b = lerp(x0, x1, (i + 1) / n), v = [[a, y0, z(a)], [b, y0, z(b)], [b, y1, z(b)], [a, y1, z(a)]]; q.quad(mat, ...(front ? v : [v[1], v[0], v[3], v[2]]), col, top); } }, both = (mat, front, x0, x1, ...r) => { panel(mat, front, x0, x1, ...r); panel(mat, front, -x1, -x0, ...r); };
   const nose = BELT(zN), wN = HALF(zN) - 0.06, end = BELT(zT), wT = HALF(zT) - 0.05, g0 = nose - 0.26, g1 = nose - 0.09;
-  panel('trim', true, -wN * 0.62, wN * 0.62, g0, g1, 0.008, WELL, BLACK, 4); for (let i = 1; i < (detail ? 4 : 2); i++) panel('steel', true, -wN * 0.6, wN * 0.6, lerp(g0, g1, i / (detail ? 4 : 2)) - 0.008, lerp(g0, g1, i / (detail ? 4 : 2)) + 0.008, 0.016, kind === 'pickup' ? STEEL : [0.12, 0.12, 0.13], undefined, 4);
+  panel('trim', true, -wN * 0.62, wN * 0.62, g0, g1, 0.008, WELL, BLACK, 4); for (let i = 1; i < (detail ? 4 : 2); i++) panel('steel', true, -wN * 0.6, wN * 0.6, lerp(g0, g1, i / (detail ? 4 : 2)) - 0.008, lerp(g0, g1, i / (detail ? 4 : 2)) + 0.008, 0.016, B.bed ? STEEL : [0.12, 0.12, 0.13], undefined, 4);
   both('head', true, wN * 0.66, wN, g0 + 0.03, g1 + 0.01, 0.014, [0.9, 0.92, 0.95]); panel('trim', true, -wN * 0.8, wN * 0.8, B.sill + 0.04, B.sill + 0.15, 0.01, BLACK, BLACK, 4); panel('trim', true, -0.16, 0.16, B.sill + 0.17, B.sill + 0.26, 0.018, [0.6, 0.63, 0.66], undefined, 1);
-  if (kind === 'pickup') { panel('steel', true, -wN - 0.02, wN + 0.02, B.sill + 0.02, B.sill + 0.17, 0.035, STEEL, undefined, 5); panel('steel', false, -wT - 0.02, wT + 0.02, B.sill + 0.08, B.sill + 0.22, 0.035, STEEL, undefined, 5); }
+  if (B.bed) { panel('steel', true, -wN - 0.02, wN + 0.02, B.sill + 0.02, B.sill + 0.17, 0.035, STEEL, undefined, 5); panel('steel', false, -wT - 0.02, wT + 0.02, B.sill + 0.08, B.sill + 0.22, 0.035, STEEL, undefined, 5); }
   if (B.tail === 'bar') { both('tail', false, wT * 0.48, wT, end - 0.2, end - 0.07, 0.012, [0.34, 0.012, 0.012]); if (!patrol) panel('trim', false, -wT * 0.46, wT * 0.46, end - 0.1, end - 0.07, 0.01, STEEL, undefined, 2); } else both('tail', false, wT - 0.15, wT, end - 0.36, end - 0.03, 0.014, [0.34, 0.012, 0.012], undefined, 1);
-  panel('trim', false, -0.17, 0.17, end - 0.33, end - 0.235, 0.014, [0.6, 0.63, 0.66], undefined, 1); if (kind !== 'pickup') panel('trim', false, -wT * 0.9, wT * 0.9, B.sill + 0.03, B.sill + 0.17, 0.012, BLACK, BLACK, 4);
+  panel('trim', false, -0.17, 0.17, end - 0.33, end - 0.235, 0.014, [0.6, 0.63, 0.66], undefined, 1); if (!B.bed) panel('trim', false, -wT * 0.9, wT * 0.9, B.sill + 0.03, B.sill + 0.17, 0.012, BLACK, BLACK, 4);
 
   // cabin: one skin split into roof, pillars and glass
   const cuts = new Set([...B.roof.map((k) => k[0]), ...B.back, ...B.front, ...B.panes.flat()]); if (detail) { const [a, b] = B.front; for (const t of [0.25, 0.5, 0.75]) cuts.add(lerp(a, b, t)); cuts.add(lerp(...B.back, 0.5)); }
@@ -54,8 +55,9 @@ export function buildCar(kind, detail, patrol = false) {
   const within = (a, b, [x, y]) => a >= x - 1e-6 && b <= y + 1e-6;
   for (let i = 0; i + 1 < cab.length; i++) for (let j = 0; j < 6; j++) {
     const a = cab[i + 1][j], b = cab[i][j], c = cab[i][j + 1], d = cab[i + 1][j + 1], z0 = zr[i], z1 = zr[i + 1], pane = j === 1 && B.panes.some((p) => within(z0, z1, p)), screen = j > 3 && (within(z0, z1, B.front) || within(z0, z1, B.back)), pillar = j === 1 || j === 0;
-    const mat = pane || screen ? 'glass' : pillar && !patrol && kind !== 'pickup' ? 'trim' : patrol ? 'gloss' : 'paint', col = (p) => { if (mat === 'glass') { const k = clamp((p[1] - 0.9) / 0.7); return [lerp(0.018, 0.07, k), lerp(0.023, 0.09, k), lerp(0.028, 0.11, k)]; } return mat === 'trim' ? BLACK : patrol ? WHITE : [0.95, 0.95, 0.95]; };
-    for (const [w, x, y, t] of [[a, b, c, d], [mirror(b), mirror(a), mirror(d), mirror(c)]]) { q.tri(mat, w, x, y, col(w), col(x), col(y)); q.tri(mat, w, y, t, col(w), col(y), col(t)); }
+    if (B.open && pane && within(z0, z1, B.panes.at(-1))) continue; // window down
+    const mat = pane || screen ? 'glass' : pillar && !patrol && !B.bed && !B.solid ? 'trim' : patrol ? 'gloss' : 'paint', col = (p) => { if (mat === 'glass') { const k = clamp((p[1] - 0.9) / 0.7); return [lerp(0.018, 0.07, k), lerp(0.023, 0.09, k), lerp(0.028, 0.11, k)]; } return mat === 'trim' ? BLACK : patrol ? WHITE : [0.95, 0.95, 0.95]; };
+    for (const [w, x, y, t] of [[a, b, c, d], [mirror(b), mirror(a), mirror(d), mirror(c)]]) { q.tri(mat, w, x, y, col(w), col(x), col(y)); q.tri(mat, w, y, t, col(w), col(y), col(t)); if (B.open) { q.tri('trim', w, y, x, BLACK, BLACK, BLACK); q.tri('trim', w, t, y, BLACK, BLACK, BLACK); } }
   }
   const skin = (z, y, out = 0.005) => { const s = section(z); let i = 0; while (i < 4 && y > s[i + 1][1]) i++; const t = clamp((y - s[i][1]) / (s[i + 1][1] - s[i][1] || 1)); return [lerp(s[i][0], s[i + 1][0], t) + out, y, z]; }, line = (z0, z1, y0, y1, col, mat = 'trim', n = 1) => { for (let i = 0; i < n; i++) { const a = lerp(y0, y1, i / n), b = lerp(y0, y1, (i + 1) / n); q.pair(mat, skin(z1, a), skin(z0, a), skin(z0, b), skin(z1, b), col); } };
   const mz = B.front[1] - 0.22, my = BELT(mz), mw = HALF(mz); for (const s of [-1, 1]) q.bar(patrol ? 'gloss' : 'paint', 0.075, my + 0.02, my + 0.13, mz - 0.05, mz + 0.05, 0.02, patrol ? WHITE : [0.9, 0.9, 0.9], s * (mw + 0.005));
@@ -65,6 +67,7 @@ export function buildCar(kind, detail, patrol = false) {
     q.bar('trim', 0.6, 1.462, 1.5, -0.2, 0.08, 0.01, BLACK, 0); for (const [mat, x, c] of [['red', -0.38, [0.3, 0.004, 0.004]], ['blue', 0.38, [0.004, 0.02, 0.32]]]) { q.bar(mat, 0.28, 1.5, 1.68, -0.22, 0.1, 0.035, c, x); panel(mat, true, x < 0 ? -0.34 : 0.14, x < 0 ? -0.14 : 0.34, g0 + 0.05, g1 - 0.03, 0.03, c, undefined, 1); panel(mat, false, x < 0 ? -0.36 : 0.16, x < 0 ? -0.16 : 0.36, end - 0.055, end - 0.015, 0.012, c, undefined, 1); } q.bar('trim', 0.1, 1.5, 1.66, -0.2, 0.08, 0.02, [0.55, 0.56, 0.58]);
     line(0.72, 1.0, 0.62, 0.66, GOLD, 'gloss'); line(-1.0, -0.37, 0.62, 0.66, GOLD, 'gloss'); for (const s of [-1, 1]) q.bar('trim', 0.03, 0.3, 0.72, zN + 0.005, zN + 0.045, 0.008, BLACK, s * 0.26); q.bar('trim', 0.36, 0.5, 0.55, zN + 0.01, zN + 0.05, 0.01, BLACK);
   }
+  B.more?.({ q, panel, both, line, BELT, HALF, ROOF, zN, zT, detail });
   return q.finish();
 }
 /** Where the patrol car's lettering goes: four corners and the slice of the sheet (0 door, 1 boot). */

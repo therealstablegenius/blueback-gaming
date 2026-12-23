@@ -4,6 +4,7 @@
  * eight golden ciphers to open the gate, get out past the things that live in the dark, and decompress
  * all the way up. Play credits (AFK) only.
  */
+import { solo } from './motor-pool.js';
 import * as THREE from './three.module.js';
 import { Diver, FT, TIME_X, STOP_X, GASES, MAX_ASCENT, pAmb } from './dive-physics.js';
 import { LAKE, gpsOf, bottomY, CLIFF_Z, BOAT, CAVE_NODES, CHAMBERS, CIPHERS, GATE, gatePoint, caveSDF, inCave, CAVE_FACE, CAVE_RECT, buildCaveGeometry, TOWN, TOWN_Y, TREASURE, townWalls, MONSTER_LINES, MONSTER_HOMES } from './dive-world.js';
@@ -275,9 +276,7 @@ TOWN.forEach(([name, x, z, w, d, h, kind, intact]) => {
 });
 { // main street: the old road, a Model A, the water tower, the town sign
   // main street: the old road has long since silted over
-  const car = new THREE.Group(), cm = new THREE.MeshStandardMaterial({ color: 0x1b1d1f, roughness: 0.7, metalness: 0.4 });
-  car.add(at(new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.9, 3.8), cm), 0, 1, 0)); car.add(at(new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.9, 1.7), cm), 0, 1.8, 0.3));
-  for (const [sx, sz] of [[-0.9, -1.3], [0.9, -1.3], [-0.9, 1.3], [0.9, 1.3]]) { const wh = new THREE.Mesh(new THREE.TorusGeometry(0.38, 0.09, 8, 14), cm); wh.rotation.y = Math.PI / 2; wh.position.set(sx, 0.45, sz); car.add(wh); }
+  const cm = new THREE.MeshStandardMaterial({ color: 0x1b1d1f, roughness: 0.7, metalness: 0.4 }), car = solo('antique', 0x2a2c28, { detail: false, shadow: false });
   car.position.set(3, TOWN_Y, 12); car.rotation.set(0.04, 0.3, 0.06); scene.add(car);
   const tower = new THREE.Group(); for (const [sx, sz] of [[-2, -2], [2, -2], [-2, 2], [2, 2]]) { const l = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 14, 6), cm); l.position.set(sx, 7, sz); tower.add(l); }
   const tank = new THREE.Mesh(new THREE.CylinderGeometry(3.4, 3.4, 5, 16), new THREE.MeshStandardMaterial({ color: 0x6a5a4a, roughness: 0.8, metalness: 0.3 })); tank.position.y = 16; tower.add(tank); tower.position.set(-60, TOWN_Y, -100); scene.add(tower);

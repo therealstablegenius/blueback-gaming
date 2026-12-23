@@ -2,6 +2,7 @@
  * THE LAST EXIT · I-70 UNDEAD — the 3D drive. Rules live in gate70-core.js; this file draws, listens and plays sound.
  * World: x = lateral (road centre bends with `bend(s)`), z = -s, so forward is -z.
  */
+import { pickEveryday, solo } from './motor-pool.js';
 import * as THREE from './three.module.js';
 import { Gate70, ROUTES, HOUSES, CITY_GPS, legMission, PERIOD, grade } from './gate70-core.js';
 import { approximateLegReadout } from './gps-mapper.js';
@@ -114,21 +115,16 @@ function buildTunnel() { // roof slab, follows the player; lamps overhead
 const paint = (c, m = 0.5, r = 0.4) => new THREE.MeshStandardMaterial({ color: c, metalness: m, roughness: r });
 const glow = (c) => new THREE.MeshStandardMaterial({ color: 0x110000, emissive: c, emissiveIntensity: 2 });
 const wheelGeo = new THREE.CylinderGeometry(0.4, 0.4, 0.3, 12); wheelGeo.rotateZ(Math.PI / 2);
-function carBody(color, len = 4.6, h = 0.7, cab = true) {
-  const g = new THREE.Group(); const b = new THREE.Mesh(new THREE.BoxGeometry(1.9, h, len), paint(color)); b.position.y = 0.65; g.add(b);
-  if (cab) { const c = new THREE.Mesh(new THREE.BoxGeometry(1.65, 0.6, len * 0.5), paint(0x111318, 0.2, 0.2)); c.position.set(0, 1.25, -len * 0.04); g.add(c); }
-  for (const [x, z] of [[-0.95, len * 0.32], [0.95, len * 0.32], [-0.95, -len * 0.32], [0.95, -len * 0.32]]) { const w = new THREE.Mesh(wheelGeo, paint(0x0a0a0a, 0.1, 0.9)); w.position.set(x, 0.4, z); g.add(w); }
-  const tl = glow(0xff1010); for (const x of [-0.7, 0.7]) { const t = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.18, 0.1), tl); t.position.set(x, 0.8, len / 2); g.add(t); }
-  return g;
-}
+/** A pool vehicle turned to face -z, which is ahead in this game. */
+const parked = (kind, color, k = 1) => { const g = new THREE.Group(), v = solo(kind, color, { detail: false }); v.rotation.y = Math.PI; v.scale.setScalar(k); g.add(v); return g; };
 function build(kind) {
   const g = new THREE.Group();
-  if (kind === 'player') { const c = carBody(0xb4121a, 4.7); const st = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.05, 4.7), paint(0xffffff, 0.2, 0.3)); st.position.set(0, 1.01, 0); c.add(st); g.add(c); }
-  else if (kind === 'thrall') { const c = carBody(0x2c3a30, 4.4); const eye = glow(0x66ff66); for (const x of [-0.6, 0.6]) { const e = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.14, 0.08), eye); e.position.set(x, 0.8, -2.22); c.add(e); } g.add(c); }
-  else if (kind === 'hearse') { const c = carBody(0x0b0b10, 5.8, 0.9); const r = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.9, 3.4), paint(0x16161c, 0.3, 0.3)); r.position.set(0, 1.3, 0.6); c.add(r); const e = glow(0xff2020); for (const x of [-0.6, 0.6]) { const m = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.14, 0.08), e); m.position.set(x, 0.85, -2.92); c.add(m); } g.add(c); }
-  else if (kind === 'civilian') { const cols = [0x3a68a8, 0xd0d0c8, 0xd0a030, 0x60a060, 0xa05050]; g.add(carBody(cols[Math.floor(Math.random() * cols.length)], 4.3)); }
-  else if (kind === 'ally') { const b = new THREE.Mesh(new THREE.BoxGeometry(2.5, 2.8, 9), paint(0xe8e2c8, 0.2, 0.5)); b.position.y = 2; g.add(b); const s = new THREE.Mesh(new THREE.BoxGeometry(2.55, 0.5, 8), glow(0x3a9aff)); s.position.y = 2.3; s.scale.set(1.001, 0.4, 1); g.add(s); for (const [x, z] of [[-1.2, 3], [1.2, 3], [-1.2, -3], [1.2, -3]]) { const w = new THREE.Mesh(wheelGeo, paint(0x0a0a0a)); w.position.set(x, 0.5, z); g.add(w); } }
-  else if (kind === 'boss') { const c = carBody(0x050509, 8, 1.2); const r = new THREE.Mesh(new THREE.BoxGeometry(2.1, 1.4, 5), paint(0x120912, 0.4, 0.2)); r.position.set(0, 1.9, 0.8); c.add(r); const e = glow(0xff0000); for (const x of [-0.8, 0.8]) { const m = new THREE.Mesh(new THREE.SphereGeometry(0.22, 8, 8), e); m.position.set(x, 1.1, -4.05); c.add(m); } const cape = new THREE.Mesh(new THREE.BoxGeometry(2.4, 2.4, 0.2), paint(0x300010, 0.1, 0.8)); cape.position.set(0, 2.6, 3.2); cape.rotation.x = -0.3; c.add(cape); g.add(c); g.scale.set(1.1, 1.1, 1.1); }
+  if (kind === 'player') { g.add(parked('coupe', 0xb4121a)); }
+  else if (kind === 'thrall') { const c = parked('sedan', 0x2c3a30); const eye = glow(0x66ff66); for (const x of [-0.6, 0.6]) { const e = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.14, 0.08), eye); e.position.set(x, 0.56, -2.47); c.add(e); } g.add(c); }
+  else if (kind === 'hearse') { const c = parked('hearse', 0x0b0b10); const e = glow(0xff2020); for (const x of [-0.6, 0.6]) { const m = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.14, 0.08), e); m.position.set(x, 0.85, -2.92); c.add(m); } g.add(c); }
+  else if (kind === 'civilian') { const cols = [0x3a68a8, 0xd0d0c8, 0xd0a030, 0x60a060, 0xa05050]; g.add(parked(pickEveryday(), cols[Math.floor(Math.random() * cols.length)])); }
+  else if (kind === 'ally') { g.add(parked('bus', 0xe8e2c8, 0.78)); const s = new THREE.Mesh(new THREE.BoxGeometry(2.55, 0.5, 8), glow(0x3a9aff)); s.position.y = 2.3; s.scale.set(1.001, 0.4, 1); g.add(s); for (const [x, z] of [[-1.2, 3], [1.2, 3], [-1.2, -3], [1.2, -3]]) { const w = new THREE.Mesh(wheelGeo, paint(0x0a0a0a)); w.position.set(x, 0.5, z); g.add(w); } }
+  else if (kind === 'boss') { const c = parked('hearse', 0x050509, 1.35); const e = glow(0xff0000); for (const x of [-0.8, 0.8]) { const m = new THREE.Mesh(new THREE.SphereGeometry(0.22, 8, 8), e); m.position.set(x, 1.1, -4.05); c.add(m); } const cape = new THREE.Mesh(new THREE.BoxGeometry(2.4, 2.4, 0.2), paint(0x300010, 0.1, 0.8)); cape.position.set(0, 2.6, 3.2); cape.rotation.x = -0.3; c.add(cape); g.add(c); g.scale.set(1.1, 1.1, 1.1); }
   else if (kind === 'wolf') { const b = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.8, 1.9), paint(0x15110f, 0.0, 0.9)); b.position.y = 0.75; const h = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.6, 0.7), paint(0x15110f, 0, 0.9)); h.position.set(0, 1.1, -1.2); const e = glow(0xffcc00); for (const x of [-0.18, 0.18]) { const m = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.08, 0.06), e); m.position.set(x, 1.2, -1.56); g.add(m); } g.add(b, h); }
   else if (kind === 'bat') { const b = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.3, 0.6), paint(0x08060a, 0, 1)); const wm = paint(0x0a0810, 0, 1); const l = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.05, 0.6), wm), r = l.clone(); l.position.x = -0.9; r.position.x = 0.9; g.add(b, l, r); g.userData.w = [l, r]; g.position.y = 2; }
   else if (kind === 'garlic') { const b = new THREE.Mesh(new THREE.BoxGeometry(1.2, 1.0, 1.2), glow(0xeeeeaa)); b.position.y = 1; g.add(b); const l = new THREE.PointLight(0xffffaa, 3, 14); l.position.y = 2; g.add(l); }

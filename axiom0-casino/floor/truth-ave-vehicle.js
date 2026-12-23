@@ -11,58 +11,24 @@ import { PARKED_SPOTS } from './truth-ave-atlas.js';
 import { createProceduralMuscleCar, CAR_HARDPOINTS } from './truth-ave-musclecar.js';
 import { AerospaceVehicleCore } from './truth-ave-carphysics.js';
 import { AERO, aeroModel, buildAero } from './aero-vehicles.js';
+import { sizeOf, solo } from './motor-pool.js';
 /** Parked spot number → a vehicle from the space-program garage. */
 export const AERO_SPOTS = { 1: 'orbiter', 3: 'crewcab', 4: 'dually', 5: 'valkyrie', 8: 'interceptor' };
 
-export function buildCar(color = 0x2b3a55) {
-  const g = new THREE.Group();
-  const paint = new THREE.MeshStandardMaterial({ color, roughness: 0.3, metalness: 0.65 });
-  const glass = new THREE.MeshStandardMaterial({ color: 0x0c1118, roughness: 0.06, metalness: 0.6 });
-  const body = new THREE.Mesh(new THREE.BoxGeometry(1.84, 0.82, 4.5), paint); body.position.y = 0.72;
-  const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.62, 0.66, 2.3), glass); cabin.position.set(0, 1.45, -0.2);
-  g.add(body, cabin);
-  const tire = new THREE.MeshStandardMaterial({ color: 0x111111, roughness: 0.9 });
-  const wheels = [];
-  for (const [x, z] of [[-0.92, 1.45], [0.92, 1.45], [-0.92, -1.45], [0.92, -1.45]]) {
-    const w = new THREE.Mesh(new THREE.CylinderGeometry(0.36, 0.36, 0.26, 14), tire); w.rotation.z = Math.PI / 2; w.position.set(x, 0.36, z); g.add(w); wheels.push(w);
-  }
-  const head = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.12, 0.06), new THREE.MeshBasicMaterial({ color: 0xfff3d6 })); head.position.set(0, 0.85, 2.26);
-  const tail = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.12, 0.06), new THREE.MeshBasicMaterial({ color: 0xff2a2a })); tail.position.set(0, 0.85, -2.26);
-  g.add(head, tail);
-  g.traverse((o) => { if (o.isMesh) o.castShadow = true; });
-  g.userData.wheels = wheels;
-  return g;
-}
-
 export { PARKED_SPOTS };
 
-/** Street bike: same 6-DOF core underneath, two visible wheels, leans into turns. */
+/** Street bike: same 6-DOF core underneath, a real-looking twin on two wheels (motor-pool.js) that leans into turns. */
 export function buildBike(color = 0xb02222) {
-  const g = new THREE.Group(), body = new THREE.Group(); g.add(body);
-  const paint = new THREE.MeshStandardMaterial({ color, roughness: 0.28, metalness: 0.6 });
-  const dark = new THREE.MeshStandardMaterial({ color: 0x16181c, roughness: 0.5, metalness: 0.7 });
-  const chrome = new THREE.MeshStandardMaterial({ color: 0xcfd3d8, roughness: 0.15, metalness: 1 });
-  const tire = new THREE.MeshStandardMaterial({ color: 0x0d0d0d, roughness: 0.9 });
-  const tank = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.34, 0.9), paint); tank.position.set(0, 0.98, 0.2);
-  const seat = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.12, 0.7), dark); seat.position.set(0, 1.0, -0.45);
-  const frame = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.32, 1.4), dark); frame.position.set(0, 0.66, -0.05);
-  const engine = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.36, 0.5), chrome); engine.position.set(0, 0.55, 0.1);
-  const fork = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.9, 8), chrome); fork.position.set(0, 0.78, 0.86); fork.rotation.x = -0.4;
-  const bars = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, 0.7, 8), chrome); bars.rotation.z = Math.PI / 2; bars.position.set(0, 1.2, 0.68);
-  const pipe = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.06, 0.9, 8), chrome); pipe.rotation.x = Math.PI / 2; pipe.position.set(0.22, 0.42, -0.5);
-  body.add(tank, seat, frame, engine, fork, bars, pipe);
-  const spin = [];
-  for (const z of [1.02, -0.88]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.34, 0.14, 18), tire); w.rotation.z = Math.PI / 2; const hub = new THREE.Group(); hub.position.set(0, 0.34, z); hub.add(w); body.add(hub); spin.push(hub); }
-  const head = new THREE.Mesh(new THREE.SphereGeometry(0.1, 10, 8), new THREE.MeshBasicMaterial({ color: 0xfff3d6 })); head.position.set(0, 1.05, 1.0);
-  const tailMat = new THREE.MeshStandardMaterial({ color: 0x400000, emissive: 0xff2020, emissiveIntensity: 2.5 });
-  const tail = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.06, 0.04), tailMat); tail.position.set(0, 0.98, -0.82);
-  body.add(head, tail);
-  g.traverse((o) => { if (o.isMesh) o.castShadow = true; });
-  // The physics core positions four hardpoint wheels; a bike keeps them as invisible markers.
+  const g = new THREE.Group(), body = solo('roadster', color, { shadow: false }); g.add(body);
+  // The physics core positions four hardpoint wheels; a bike keeps them as invisible markers. Its own wheels turn by themselves.
   const wheels = [0, 1, 2, 3].map(() => { const m = new THREE.Object3D(); g.add(m); return m; });
-  Object.assign(g.userData, { wheels, tailMat, bike: true, body, spin });
+  Object.assign(g.userData, { wheels, tailMat: brakes(body), bike: true, body, spin: [] });
   return g;
 }
+/** The game turns brake lamps up through a material; a pool vehicle has a switch. */
+const brakes = (v) => ({ set emissiveIntensity(x) { v.userData.brake(x > 4); }, get emissiveIntensity() { return 2.5; } });
+/** The very car you pulled out of traffic: a sedan, a pickup, a van. */
+export function buildEveryday(kind, color) { const g = solo(kind, color), { L } = g.userData, wheels = [[0.82, L * 0.3], [-0.82, L * 0.3], [0.82, -L * 0.29], [-0.82, -L * 0.29]].map(() => { const m = new THREE.Object3D(); g.add(m); return m; }); Object.assign(g.userData, { wheels, tailMat: brakes(g) }); return g; }
 
 /** A Life Guard's horse: capsule body, four hinged legs, neck, head, mane and tail, a red saddle blanket and a hidden rider. */
 export function buildHorse(color = 0x1d1713) {
@@ -111,12 +77,12 @@ export class VehicleSystem {
     });
     this._near = [];
   }
-  add(x, z, yaw, color, kind = 'car', model = null) {
+  add(x, z, yaw, color, kind = 'car', model = null, look = null) {
     const spec = aeroModel(model); if (spec) { kind = spec.family; color = Number.isFinite(color) ? color : spec.color; }
     // procedural PBR muscle car (clearcoat) or street bike, both driven by the 6-DOF aerospace vehicle core
     const bike = kind === 'bike', horse = kind === 'horse';
-    const mesh = spec ? buildAero(model, color) : horse ? buildHorse(color) : bike ? buildBike(color) : createProceduralMuscleCar({ paintColor: color }).root; mesh.position.set(x, horse ? 0 : 0.023, z); mesh.rotation.y = yaw; this.scene.add(mesh);
-    const car = { mesh, x, z, yaw, v: 0, kind, model: spec ? model : null, color, hw: spec ? spec.W / 2 : horse ? 0.5 : bike ? 0.4 : 0.95, hl: spec ? spec.L / 2 : horse ? 1.3 : bike ? 1.15 : 2.3, ridden: 0, phase: 0, collider: { minX: 0, maxX: 0, minZ: 0, maxZ: 0, maxY: 1.8, vx: 0, vz: 0, tag: 'PARKED' } };
+    const mesh = spec ? buildAero(model, color) : horse ? buildHorse(color) : bike ? buildBike(color) : look ? buildEveryday(look, color) : createProceduralMuscleCar({ paintColor: color }).root; mesh.position.set(x, horse ? 0 : 0.023, z); mesh.rotation.y = yaw; this.scene.add(mesh);
+    const car = { mesh, x, z, yaw, v: 0, kind, model: spec ? model : null, color, hw: spec ? spec.W / 2 : horse ? 0.5 : bike ? 0.4 : 0.95, hl: spec ? spec.L / 2 : horse ? 1.3 : bike ? 1.15 : look ? sizeOf(look).L / 2 : 2.3, ridden: 0, phase: 0, collider: { minX: 0, maxX: 0, minZ: 0, maxZ: 0, maxY: 1.8, vx: 0, vz: 0, tag: 'PARKED' } };
     this.updateCollider(car); this.cars.push(car); return car;
   }
   updateCollider(car) {

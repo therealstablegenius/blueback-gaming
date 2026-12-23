@@ -1,7 +1,7 @@
 // Kansas City by the block: the tile service, the geometry, collisions and address search, on real 27th & Prospect records.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync, writeFileSync, mkdtempSync} from 'node:fs';
+import {existsSync, mkdirSync, readFileSync, writeFileSync, mkdtempSync} from 'node:fs';
 import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {pathToFileURL} from 'node:url';
@@ -103,19 +103,20 @@ test('street trees and lamps line the real streets, clear of the roads, corners 
   assert.ok(layers.stone.pos.length > 0, 'limestone foundations');
 });
 test('traffic drives the real streets: right-hand lane, turns at corners, keeps a gap, stops for you, headlights at night, your vans in the mix', async () => {
-  writeFileSync(join(dir, 'kc-traffic.mjs'), readFileSync('axiom0-casino/floor/kc-traffic.js', 'utf8').replace('./three.module.js', pathToFileURL('node_modules/three/build/three.module.js').href).replace("'./kc-grid.js'", "'./kc-grid.mjs'").replace("'./bb-campaign.js'", "'./bb-campaign.mjs'"));
+  writeFileSync(join(dir, 'kc-traffic.mjs'), readFileSync('axiom0-casino/floor/kc-traffic.js', 'utf8').replace('./three.module.js', pathToFileURL('node_modules/three/build/three.module.js').href).replace("'./kc-grid.js'", "'./kc-grid.mjs'").replace("'./bb-campaign.js'", "'./bb-campaign.mjs'").replace("'./motor-pool.js'", "'./pool/motor-pool.js'"));
+  mkdirSync(join(dir, 'pool'), {recursive: true}); writeFileSync(join(dir, 'pool/package.json'), '{"type":"module"}'); for (const n of ['motor-pool', 'i70-fleet', 'i70-bike', 'i70-vehicle', 'i70-car', 'i70-light', 'i70-truck']) if (existsSync(`axiom0-casino/floor/${n}.js`)) writeFileSync(join(dir, `pool/${n}.js`), readFileSync(`axiom0-casino/floor/${n}.js`, 'utf8').replace('./three.module.js', pathToFileURL('node_modules/three/build/three.module.js').href));
   writeFileSync(join(dir, 'bb-campaign.mjs'), readFileSync('axiom0-casino/floor/bb-campaign.js', 'utf8').replace('./three.module.js', pathToFileURL('node_modules/three/build/three.module.js').href));
-  const T = await import(pathToFileURL(join(dir, 'kc-traffic.mjs')).href), THREE = await import('three'), t = G.decodeTile(real, M);
+  const T = await import(pathToFileURL(join(dir, 'kc-traffic.mjs')).href), Pool = await import(pathToFileURL(join(dir, 'pool/motor-pool.js')).href), THREE = await import('three'), t = G.decodeTile(real, M);
   const roads = t.streets.filter(T.drivable); assert.ok(roads.length >= 4);
   const s = roads.find((q) => T.nextStreets(roads, q.pts.at(-1), q).length); assert.ok(s, 'streets meet at corners'); for (const o of T.nextStreets(roads, s.pts.at(-1), s)) assert.ok(Math.hypot(o.pts[0].x - s.pts.at(-1).x, o.pts[0].z - s.pts.at(-1).z) < 3, 'the next street starts where this one ends');
   const night = {value: 0}, live = new Map([['0,0', {tile: t}]]), scene = new THREE.Scene(); let vans = 2;
   const tr = new T.Traffic(scene, {live}, {max: 20, reach: 300, height: () => 0, night, fleet: () => vans}), me = {x: s.pts[0].x, z: s.pts[0].z, low: false};
   for (let i = 0; i < 600; i++) tr.update(1 / 20, me);
-  assert.ok(tr.cars.length >= 10 && tr.body.count === tr.cars.length, 'cars on the road: ' + tr.cars.length); assert.equal(tr.vans, 2, 'hired drivers out as vans');
+  assert.ok(tr.cars.length >= 10 && [...tr.pools.values()].reduce((n, p) => n + p.used, 0) === tr.cars.length, 'cars on the road: ' + tr.cars.length); assert.equal(tr.vans, 2, 'hired drivers out as vans');
   for (const c of tr.cars) { assert.ok(Number.isFinite(c.x + c.z + c.yaw)); const n = G.nearestOnStreets([c.street], c.x, c.z); assert.ok(n.d < c.street.width / 2 && n.d > 0.5, 'in a lane, off the centre line'); }
   for (const a of tr.cars) for (const b of tr.cars) if (a !== b) assert.ok(Math.hypot(a.x - b.x, a.z - b.z) > 2.5 || a.street !== b.street, 'no two cars in one spot');
   const c = tr.cars[0]; me.low = true; for (let i = 0; i < 40; i++) { me.x = c.x + Math.sin(c.yaw) * 7; me.z = c.z + Math.cos(c.yaw) * 7; tr.update(1 / 20, me); } assert.ok(c.v < 0.5, 'stops for you: ' + c.v);
-  assert.equal(tr.beamMat.opacity, 0); night.value = 1; tr.update(1 / 20, me); assert.ok(tr.beamMat.opacity > 0.1 && tr.headMat.color.r > 0.9, 'headlights on after dark');
+  assert.equal(tr.beamMat.opacity, 0); night.value = 1; tr.update(1 / 20, me); assert.ok(tr.beamMat.opacity > 0.1 && Pool.dusk.at() === 1, 'headlights on after dark');
   vans = 0; tr.update(1 / 20, me); assert.equal(tr.vans, 0);
   // traffic lights: the two streets take turns, with an all-red gap, and a car stops at its red
   const L = T.signals(t.streets); assert.ok(L.length >= 1, 'a light where Prospect meets another street'); const k = L[0], [a, b] = k.names;
@@ -124,8 +125,8 @@ test('traffic drives the real streets: right-hand lane, turns at corners, keeps 
   // buses on the main streets, stopping every few blocks
   const buses = tr.cars.filter((c) => c.bus); assert.ok(buses.length >= 1, 'a bus is running'); assert.ok(buses.every((c) => c.street.arterial)); assert.ok(buses.some((c) => (c.stops || 0) > 0), 'buses pause at stops');
   // box trucks and motorcycles in the mix; every bus and truck carries a campaign banner
-  tr.cars.filter((c) => !c.bus).forEach((c, i) => { c.kind = ['truck', 'bike', 'car'][i % 3]; }); tr.update(0, me); const n = (k) => tr.cars.filter((c) => c.kind === k).length;
-  assert.ok(n('truck') && n('bike')); assert.equal(tr.truck.count, n('truck')); assert.equal(tr.bike.count, n('bike')); assert.equal(tr.biker.count, n('bike')); assert.equal(tr.ads[0].count + tr.ads[1].count, n('truck') + n('bus'));
+  tr.cars.filter((c) => !c.bus).forEach((c, i) => { c.kind = ['truck', 'bike', 'car'][i % 3]; c.look = null; }); tr.update(0, me); const n = (k) => tr.cars.filter((c) => c.kind === k).length;
+  assert.ok(n('truck') && n('bike')); const shown = (...ks) => ks.reduce((q, k) => q + (tr.pools.get(k)?.used || 0), 0); assert.equal(shown('boxtruck', 'semishort', 'tanker'), n('truck')); assert.equal(shown('bike'), n('bike')); assert.equal(shown('bus'), n('bus')); assert.equal(tr.ads[0].count + tr.ads[1].count, n('truck') + n('bus') - shown('tanker'));
 });
 test('driving: the garage cars accelerate, steer, brake, and stop at walls and traffic', async () => {
   const D = await import(pathToFileURL(join(dir, 'kc-drive-logic.mjs')).href).catch(async () => { writeFileSync(join(dir, 'kc-drive-logic.mjs'), readFileSync('axiom0-casino/floor/kc-drive.js', 'utf8').replace(/^import .*$/gm, '').replace('makeVehicle(', '(() => ({ position: { set() {} }, rotation: {} }))(')); return import(pathToFileURL(join(dir, 'kc-drive-logic.mjs')).href); });

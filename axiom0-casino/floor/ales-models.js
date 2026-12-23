@@ -1,4 +1,5 @@
 /** ALES CIRCLE — things to look at. Every vehicle points down −z, like the camera. All of it is made here; no downloads. */
+import { solo } from './motor-pool.js';
 import { THREE, board, LOW } from './walk-kit.js';
 import { buildHuman } from './truth-ave-humans.js';
 const V = THREE.Vector3, std = (color, roughness = 0.7, more = {}) => new THREE.MeshStandardMaterial({ color, roughness, ...more });
@@ -114,14 +115,10 @@ export function panelTruck(color = 0x37505a, {wet = false} = {}) {
   put(g,new THREE.PlaneGeometry(.39,.146),std(0xffffff,.76,{map:pt}),0,.66,2.642);
   truckContact(g); rolling(g, w, 0.4); return g;
 }
-export function pickup(color = 0x7a4429, on = true) {
-  const g = new THREE.Group(), paint = std(color, 0.88), c = document.createElement('canvas'); c.width = c.height = 128; const k = c.getContext('2d'); k.fillStyle = '#' + color.toString(16).padStart(6, '0'); k.fillRect(0, 0, 128, 128); for (let i = 0; i < 240; i++) { k.fillStyle = ['#4b2413', '#8e5a35', '#35524f', '#2b1a12'][i % 4] + '88'; k.beginPath(); k.arc((i * 67) % 128, (i * 41) % 128, 1 + (i * 7) % 9, 0, 7); k.fill(); } paint.map = new THREE.CanvasTexture(c); paint.map.colorSpace = THREE.SRGBColorSpace; paint.map.wrapS = paint.map.wrapT = THREE.RepeatWrapping; paint.color.setHex(0xffffff);
-  g.add(side([[-2.55, 0.6], [-2.6, 1.08], [-2.4, 1.2, -2.6, 1.2], [-1.15, 1.26], [-0.75, 1.86, -0.95, 1.8], [0.35, 1.9, -0.2, 1.93], [0.5, 1.75, 0.5, 1.9], [0.55, 0.6]], 1.86, paint)); g.add(side([[-1.12, 1.3], [-0.8, 1.8], [-0.7, 1.82], [-0.98, 1.3]], 1.56, M.glass, 0.02)); put(g, box(1.4, 0.4, 0.03), M.glass, 0, 1.55, 0.56);
-  for (const s of [-1, 1]) { put(g, box(0.1, 0.62, 2.1), paint, s * 0.88, 0.92, 1.6); put(g, box(0.03, 0.42, 0.75), M.glass, s * 0.94, 1.56, -0.2); const f = side([[-2.45, 0.55], [-2.4, 1.0, -2.5, 0.9], [-1.8, 1.1, -2.1, 1.12], [-1.15, 0.55, -1.2, 1.0]], 0.3, paint, 0.07); f.position.x = s * 0.94; g.add(f); const q = f.clone(); q.position.z = 3.5; g.add(q); } put(g, box(1.7, 0.08, 2.1), M.rust, 0, 0.72, 1.6); put(g, box(1.76, 0.6, 0.08), paint, 0, 0.92, 2.64); put(g, box(1.9, 0.13, 0.13), M.rust, 0, 0.55, -2.66);
-  for (let i = 0; i < 5; i++) put(g, box(1.2, 0.03, 0.03), M.rust, 0, 0.78 + i * 0.08, -2.63);
-  const w = [[-0.86, -1.8], [0.86, -1.8], [-0.86, 1.7], [0.86, 1.7]].map(([x, z]) => { const q = wheel(0.42, 0.25); q.position.set(x, 0.42, z); g.add(q); return q; }); if (on) lights(g, 0.68, 0.98, -2.66, 2.69, 90); else for (const s of [-1, 1]) put(g, cyl(0.13, 0.15, 0.1, 16), lampMat, s * 0.68, 0.98, -2.66, Math.PI / 2); rolling(g, w, 0.42); return g;
-}
-export function sedan(color = 0x2b2f3c) { const g = new THREE.Group(), p = std(color, 0.35, { metalness: 0.3 }); g.add(side([[-2.4, 0.45], [-2.45, 0.8], [-2.2, 0.95, -2.45, 0.92], [-1.0, 1.02], [2.3, 1.0], [2.45, 0.8, 2.45, 1.0], [2.4, 0.45]], 1.8, p)); g.add(side([[-0.95, 1.0], [-0.35, 1.46, -0.6, 1.42], [0.95, 1.46], [1.6, 1.0, 1.4, 1.4]], 1.5, M.glass, 0.05)); put(g, box(1.42, 0.06, 1.2), p, 0, 1.49, 0.3); for (const s of [-1, 1]) put(g, cyl(0.12, 0.13, 0.08, 14), lampMat, s * 0.65, 0.76, -2.46, Math.PI / 2); for (const [x, z] of [[-0.82, -1.5], [0.82, -1.5], [-0.82, 1.5], [0.82, 1.5]]) { const q = wheel(0.34, 0.22); q.position.set(x, 0.34, z); g.add(q); } return g; }
+/** Everyday vehicles from the motor pool, turned to face -z like everything else in these stories. roll is theirs already. */
+const poolCar = (kind, color, zf, on, power) => { const g = new THREE.Group(), v = solo(kind, color, { detail: !LOW }); v.rotation.y = Math.PI; g.add(v); if (on) lights(g, 0.7, 0.86, -zf - 0.03, zf + 0.03, power); g.userData.roll = () => {}; g.userData.pool = v; return g; };
+export const pickup = (color = 0x7a4429, on = true) => poolCar('pickup', color, 2.94, on, 90);
+export const sedan = (color = 0x2b2f3c) => poolCar('sedan', color, 2.44, false);
 
 export function bicycle(bone = false) {
   const g = new THREE.Group(), f = bone ? M.bone : std(0x2f5148, 0.4, { metalness: 0.4 }), spoke = bone ? M.bone : M.chrome, w = [-0.52, 0.52].map((z) => { const q = new THREE.Group(); q.position.set(0, 0.34, z); put(q, new THREE.TorusGeometry(0.32, 0.02, 8, 30), bone ? M.bone : M.rubber, 0, 0, 0, 0, Math.PI / 2); for (let i = 0; i < 9; i++) { const a = i / 9 * Math.PI; rod(q, [0, Math.cos(a) * 0.31, Math.sin(a) * 0.31], [0, -Math.cos(a) * 0.31, -Math.sin(a) * 0.31], 0.004, spoke); } g.add(q); return q; });

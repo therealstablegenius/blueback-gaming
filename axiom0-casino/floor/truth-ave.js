@@ -1188,9 +1188,9 @@ function toggleCar() {
     if (tc) {
       const x = (tc.c.minX + tc.c.maxX) / 2, z = (tc.c.minZ + tc.c.maxZ) / 2;
       const cyaw = tc.yaw;
-      const col = new THREE.Color(); traffic.carBody.getColorAt(tc.i, col);
+      
       tc.on = false; tc.wait = 30; traffic.setCar(tc, null);
-      car = vehicles.add(x, z, cyaw, col.getHex()); car.stolen = true;
+      car = vehicles.add(x, z, cyaw, tc.paint, 'car', null, tc.look); car.stolen = true;
       audio.caption('You pulled the driver out and took the car.', 2500);
       police?.crime(1, police.heat > 0 ? 1 : 0, 'CARJACKING ON A KC STREET');
     }

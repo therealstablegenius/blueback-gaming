@@ -20,7 +20,8 @@ import { createJukebox } from './bb-music.js';
 import { createKCSky } from './kc-sky.js';
 import { creditWorldJob, SAVE_KEY } from './prospect-core.js';
 import { createMansion } from './paseo-mansion.js';
-import { makeVehicle } from './kc-vehicles.js';
+import { makeVehicle, seated } from './kc-vehicles.js';
+import { pickEveryday } from './motor-pool.js';
 import { createVoices } from './voices.js';
 import { createRecord } from './run-record.js';
 const record = createRecord({ game: 'Date Night on the Paseo', state: () => [run, { s: you.s, d: you.d, rel: you.rel, v: you.v, crash: you.crash }], playing: () => run.mode !== 'intro' && run.mode !== 'end' }); // counted time, full-state hash, SHA-256 seals
@@ -199,18 +200,18 @@ const aeroIn = { gas: false, brake: false };
 const you = { s: 4, d: 4.2, rel: 0, v: 0, car: null, driverMan: null, date: null, crash: 0 };
 function buildYourRide() {
   if (you.car) scene.remove(you.car);
-  you.car = makeVehicle(RIDE.model || RIDE.kind, RIDE.color, RIDE.trim || 0xd4a54a); scene.add(you.car); vehicles.push({ g: you.car, lights: you.car.userData.lights });
+  you.car = makeVehicle(RIDE.model || RIDE.kind, RIDE.color, RIDE.trim || 0xd4a54a, { open: true }); scene.add(you.car); vehicles.push({ g: you.car, lights: you.car.userData.lights });
   you.driverMan = buildRunner('marcus'); seatIn(you.car, you.driverMan, 'driver', 0.92); you.date = her(); seatIn(you.car, you.date, 'seat', 0.92); nightLights();
 }
-const howard = { s: -260, d: 0, v: 0, car: makeVehicle('coupe', 0x0b0b0e, 0xd4a54a), man: buildHoward(), lean: 0 };
+const howard = { s: -260, d: 0, v: 0, car: makeVehicle('coupe', 0x0b0b0e, 0xd4a54a, { open: true }), man: buildHoward(), lean: 0 };
 seatIn(howard.car, howard.man, 'driver', 0.92); scene.add(howard.car); vehicles.push({ g: howard.car, lights: howard.car.userData.lights });
 { const end = (NS - 1) * STEP; for (let s = 90, k = 0; s < end - 60; s += 260, k++) { const side = k % 2 ? 1 : -1, g = lm(s, side, HALF + 3.1), b = campaignSign({ kind: k % 4 === 1 ? 'screen' : 'board', w: 4.4, up: s < STOPS[0] ? 6.9 : 4.6, k, both: true }); b.rotation.y = side * -0.95; g.add(b); } campaign.camera = camera; } // campaign boards along the drive
-{ const plate = sign('SECTION8', 0.9, 0.22, '#111', '#f5f5f5', 'monospace'); plate.position.set(0, 0.55, -2.32); plate.rotation.y = Math.PI; howard.car.add(plate); }
+{ const plate = sign('SECTION8', 0.9, 0.22, '#111', '#f5f5f5', 'monospace'); plate.position.set(0, 0.6, -2.525); plate.rotation.y = Math.PI; howard.car.add(plate); }
 
 // traffic: both directions, the mix from paseo-core (cars, bikes, semis, city buses)
 const traffic = [];
 const carColors = [0x111827, 0xe5e7eb, 0x7f1d1d, 0x1e3a8a, 0x6b7280, 0x14532d, 0xa16207, 0x334155, 0x581c87];
-for (let k = 0; k < 26; k++) { const kind = trafficKind(Math.random()), vk = kind === 'car' ? ['coupe', 'fastback', 'suv'][k % 3] : kind; const g = makeVehicle(vk, carColors[k % carColors.length]); scene.add(g); vehicles.push({ g, lights: g.userData.lights }); const dir = k % 3 === 0 ? -1 : 1; traffic.push({ g, dir, s: 60 + k * 70, d: dir > 0 ? (k % 2 ? 2.0 : 5.9) : (k % 2 ? -2.0 : -5.9), v: (vk === 'semi' || vk === 'bus' ? 12 : vk === 'bike' ? 19 : 15) + Math.random() * 4, L: g.userData.L, W: g.userData.W }); }
+for (let k = 0; k < 26; k++) { const kind = trafficKind(Math.random()), vk = kind === 'car' ? pickEveryday((k * 0.381) % 1) : kind; const g = makeVehicle(vk, carColors[k % carColors.length], undefined, { detail: !coarse }); scene.add(g); vehicles.push({ g, lights: g.userData.lights }); const dir = k % 3 === 0 ? -1 : 1; traffic.push({ g, dir, s: 60 + k * 70, d: dir > 0 ? (k % 2 ? 2.0 : 5.9) : (k % 2 ? -2.0 : -5.9), v: (vk === 'semi' || vk === 'bus' ? 12 : vk === 'bike' ? 19 : 15) + Math.random() * 4, L: g.userData.L, W: g.userData.W }); }
 
 /* ---------------- the HUD ---------------- */
 const run = { leg: 0, mode: 'intro', stopT: 0, swoon: { swoon: 0 }, peak: 0, fightsWon: 0, started: 0, capT: 0, stolenT: 0 };
@@ -397,6 +398,7 @@ function loop(now) {
   sun.position.set(camera.position.x - 120, 260, camera.position.z + 80); sun.target.position.copy(you.car.position);
   // the people in the cars
   animateHuman(you.driverMan, dt, 0, 0); animateHuman(you.date, dt, 0, Math.min(1, run.swoon.swoon / 100)); animateHuman(howard.man, dt, 0, 0);
+  { const bike = RIDE.kind === 'bike'; seated(you.driverMan, { driving: true, bike }); seated(you.date, { bike }); seated(howard.man, { driving: true }); if (howard.stolenDate) seated(howard.stolenDate); }
   // HUD
   if ((hudT -= dt) <= 0) {
     hudT = 0.1; const n = noteAt(you.s), ll = toLatLon(you.car.position.x, you.car.position.z), hll = toLatLon(howard.car.position.x, howard.car.position.z);

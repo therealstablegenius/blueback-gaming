@@ -4,7 +4,7 @@
  * y = 0; userData.aero.update(dt, { v }) keeps wheels and feet moving.
  */
 import * as THREE from './three.module.js';
-import { buildCoachwork } from './prospect-render.js';
+import { solo } from './motor-pool.js';
 import { createProceduralMuscleCar } from './truth-ave-musclecar.js';
 import { ProceduralParagliderAsset } from './paraglider-asset.js';
 
@@ -44,7 +44,7 @@ export function rideMesh(id, { low = false, seed = 3 } = {}) {
   let g;
   if (id === 'cycle' || id === 'recumbent') return pedals(id, seed); if (id === 'glide') return glider(low, seed);
   if (id === 'challenger') { g = createProceduralMuscleCar({ paintColor: 0x4c1d95 }).root; g.userData = { L: 5, W: 1.95, driver: V().set(-0.42, 0.42, -0.2), seat: V().set(0.42, 0.42, -0.2) }; }
-  else { const [kind, color, trim, y] = { '280zx': ['fastback', 0xb91c1c, 0xe5e7eb, 0.42], transam: ['coupe', 0x0b0b0e, 0xd4a54a, 0.45], escalade: ['suv', 0x111114, 0xc0c6cc, 1] }[id]; g = buildCoachwork({ kind, color, trim }, { low }); g.userData = { ...g.userData, L: 5, W: 1.9, driver: V().set(-0.4, y, -0.35), seat: V().set(0.4, y, -0.35) }; }
+  else { const [kind, color, x, y, z] = { '280zx': ['fastback-open', 0xb91c1c, -0.36, 0.36, -0.15], transam: ['coupe-open', 0x0b0b0e, -0.38, 0.36, -0.15], escalade: ['bigsuv-open', 0x111114, -0.45, 0.98, 0.4] }[id]; g = solo(kind, color, { detail: !low }); Object.assign(g.userData, { driver: V().set(x, y, z), seat: V().set(-x, y, z) }); }
   return g;
 }
 /** Head and shoulders of somebody sitting in a car. who: 'driver' or 'seat'. */

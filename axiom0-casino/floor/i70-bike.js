@@ -10,7 +10,7 @@ export const BOX = Object.freeze({ x: 0.4, y: 2.06, z: 1.19 });
 export const TYRE = Object.freeze({ r: 0.335, front: 0.8, rear: -0.77 });
 const BLACK = [0.02, 0.021, 0.024], DARK = [0.045, 0.047, 0.052], STEEL = [0.5, 0.51, 0.53], CAST = [0.16, 0.165, 0.175], JACKET = [0.026, 0.028, 0.034], JEANS = [0.022, 0.026, 0.038], GLOVE = [0.012, 0.012, 0.013], GOLD = [0.913, 0.485, 0.054], PIPING = [0.34, 0.35, 0.36];
 
-export function buildBike(detail) {
+export function buildBike(detail, rider = true) {
   const q = new Shop(), n = detail ? 10 : 6, W = detail ? 30 : 16, R = TYRE.r, oval = (y, z, w, h, k, low = 1) => Array.from({ length: k }, (_, i) => { const a = (i + 0.5) / k * Math.PI * 2, c = Math.cos(a), s = Math.sin(a); return [Math.sign(c) * Math.abs(c) ** 0.8 * w, y + (s < 0 ? s * low : s) * h, z]; });
   // wheels, discs, fork, swinging arm
   q.wheel({ x: 0, y: R, z: TYRE.front, r: R, w: 0.12, rim: 0.225, open: true, hub: CAST }, W); q.wheel({ x: 0, y: R, z: TYRE.rear, r: R, w: 0.17, rim: 0.22, open: true, hub: CAST }, W);
@@ -42,19 +42,20 @@ export function buildBike(detail) {
   q.tube('trim', [[0, 0.93, 0.44, 0.06], [0, 0.93, 0.5, 0.095], [0, 0.93, 0.59, 0.105]], detail ? 18 : 10, BLACK); q.tube('steel', [[0, 0.93, 0.585, 0.108], [0, 0.93, 0.605, 0.104]], detail ? 18 : 10, STEEL); q.tube('head', [[0, 0.93, 0.6, 0.092], [0, 0.93, 0.615, 0.08]], detail ? 18 : 10, [1, 0.97, 0.88]);
   q.sides((s) => { q.tube('trim', [[s * 0.055, 1.06, 0.42, 0.042], [s * 0.055, 1.1, 0.4, 0.046]], detail ? 14 : 7, BLACK); q.tube('trim', [[s * 0.27, 1.12, 0.3, 0.008], [s * 0.31, 1.24, 0.3, 0.008]], 5, BLACK); q.tube('trim', [[s * 0.325, 1.27, 0.315, 0.056, 0.04], [s * 0.325, 1.27, 0.295, 0.056, 0.04]], detail ? 12 : 6, BLACK); q.tube('glass', [[s * 0.325, 1.27, 0.2955, 0.048, 0.033], [s * 0.325, 1.27, 0.2935, 0.048, 0.033]], detail ? 12 : 6, [0.2, 0.26, 0.32]); q.tube('steel', [[s * 0.22, 1.1, 0.35, 0.007], [s * 0.35, 1.085, 0.32, 0.007]], 4, STEEL); });
 
+  if (!rider) return q.finish();
   // the rider: hips, a back that leans in, shoulders; arms to the bars, legs to the pegs
   const B = detail ? 16 : 10, back = [[0.86, -0.3, 0.155, 0.13], [0.98, -0.29, 0.155, 0.12], [1.1, -0.25, 0.15, 0.112], [1.24, -0.19, 0.175, 0.12], [1.36, -0.125, 0.2, 0.125], [1.44, -0.08, 0.2, 0.115], [1.51, -0.035, 0.15, 0.09], [1.57, 0.0, 0.08, 0.072]];
-  const body = back.map(([y, z, rx, rz]) => Array.from({ length: B }, (_, i) => { const a = (i + 0.5) / B * Math.PI * 2, c = Math.cos(a), s = Math.sin(a); return [Math.sign(c) * Math.abs(c) ** 0.85 * rx, y - s * rz * 0.35, z + Math.sign(s) * Math.abs(s) ** 0.9 * rz]; }));
+  const body = back.map(([y, z, rx, rz]) => [0.86 + (y - 0.86) * 0.82, z, rx, rz]).map(([y, z, rx, rz]) => Array.from({ length: B }, (_, i) => { const a = (i + 0.5) / B * Math.PI * 2, c = Math.cos(a), s = Math.sin(a); return [Math.sign(c) * Math.abs(c) ** 0.85 * rx, y - s * rz * 0.35, z + Math.sign(s) * Math.abs(s) ** 0.9 * rz]; }));
   q.loft('cloth', body, JACKET, true, (i) => i === 0 ? ['cloth', JEANS] : i === 4 ? ['trim', PIPING] : null); // a grey reflective band across the shoulders
   q.sides((s) => {
-    q.tube('cloth', [[s * 0.15, 1.45, -0.075, 0.07], [s * 0.225, 1.42, -0.055, 0.076], [s * 0.285, 1.27, 0.03, 0.058], [s * 0.315, 1.18, 0.09, 0.054], [s * 0.318, 1.14, 0.18, 0.047], [s * 0.31, 1.12, 0.235, 0.042]], n, JACKET);
+    q.tube('cloth', [[s * 0.15, 1.33, -0.075, 0.07], [s * 0.225, 1.305, -0.055, 0.076], [s * 0.285, 1.21, 0.03, 0.058], [s * 0.315, 1.18, 0.09, 0.054], [s * 0.318, 1.14, 0.18, 0.047], [s * 0.31, 1.12, 0.235, 0.042]], n, JACKET);
     q.tube('trim', [[s * 0.309, 1.13, 0.19, 0.05], [s * 0.309, 1.12, 0.245, 0.044]], n, GLOVE); q.tube('trim', [[s * 0.262, 1.118, 0.285, 0.046], [s * 0.3, 1.115, 0.28, 0.052], [s * 0.352, 1.105, 0.27, 0.044]], n, GLOVE); // cuff, fist on the grip
     q.tube('cloth', [[s * 0.085, 0.92, -0.3, 0.1], [s * 0.15, 0.9, -0.13, 0.092], [s * 0.215, 0.845, 0.1, 0.073], [s * 0.225, 0.8, 0.165, 0.067], [s * 0.225, 0.72, 0.15, 0.064], [s * 0.22, 0.52, 0.01, 0.052]], n, JEANS);
     q.tube('trim', [[s * 0.22, 0.6, 0.065, 0.06], [s * 0.22, 0.43, -0.05, 0.05], [s * 0.22, 0.39, -0.055, 0.052]], n, BLACK); q.tube('trim', [[s * 0.22, 0.39, -0.12, 0.042, 0.03], [s * 0.22, 0.39, -0.02, 0.05, 0.036], [s * 0.222, 0.385, 0.09, 0.047, 0.032], [s * 0.222, 0.38, 0.13, 0.03, 0.02]], n, BLACK); // boot
   });
-  q.tube('cloth', [[0, 1.52, -0.02, 0.07], [0, 1.64, 0.03, 0.062]], n, GLOVE);
+  q.tube('cloth', [[0, 1.4, -0.02, 0.07], [0, 1.5, 0.03, 0.062]], n, GLOVE);
   // full-face helmet: gold shell, dark visor, black edge
-  { const across = detail ? 24 : 12, up = detail ? 14 : 8, C = [0, 1.79, 0.065], ring = (k) => { const e = lerp(-0.92, Math.PI / 2 - 0.06, k / up); return Array.from({ length: across }, (_, i) => { const a = i / across * Math.PI * 2, c = Math.cos(e), z = Math.cos(a) * c, chin = z > 0 && e < 0.1 ? 1.1 : 1; return [C[0] + Math.sin(a) * c * 0.15, C[1] + Math.sin(e) * (e < 0 ? 0.178 : 0.158), C[2] + z * 0.178 * chin]; }); };
+  { const across = detail ? 24 : 12, up = detail ? 14 : 8, C = [0, 1.64, 0.065], ring = (k) => { const e = lerp(-0.92, Math.PI / 2 - 0.06, k / up); return Array.from({ length: across }, (_, i) => { const a = i / across * Math.PI * 2, c = Math.cos(e), z = Math.cos(a) * c, chin = z > 0 && e < 0.1 ? 1.1 : 1; return [C[0] + Math.sin(a) * c * 0.15, C[1] + Math.sin(e) * (e < 0 ? 0.178 : 0.158), C[2] + z * 0.178 * chin]; }); };
     q.loft('gloss', Array.from({ length: up + 1 }, (_, k) => ring(k)), GOLD, true, (k, i) => { const a = (i + 0.5) / across * 2, side = Math.min(a, 2 - a), e = lerp(-0.92, Math.PI / 2 - 0.06, (k + 0.5) / up); return k === 0 ? ['trim', BLACK] : side < 0.4 && e > -0.22 && e < 0.42 ? ['glass', [0.012, 0.015, 0.02]] : null; }); }
   return q.finish();
 }

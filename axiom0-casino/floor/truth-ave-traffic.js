@@ -15,6 +15,7 @@ import * as THREE from './three.module.js';
 import { buildHuman, animateHuman } from './truth-ave-humans.js';
 import { RAIL } from './truth-ave-atlas.js';
 import { CITY } from './truth-ave-city.js';
+import { Pool, pickEveryday, sizeOf } from './motor-pool.js';
 import { NeuroKineticAvatarEngine, EMOTION_VECTORS } from './truth-ave-neurokinetic.js';
 import { buildFace } from './truth-ave-face.js';
 import { SpeakerGestures } from './truth-ave-gestures.js';
@@ -47,22 +48,15 @@ export class CityTraffic {
 
   /* ---------- cars ---------- */
   buildCars(n) {
-    const body = new THREE.BoxGeometry(1.84, 0.82, 4.5); body.translate(0, 0.72, 0);
-    const cabin = new THREE.BoxGeometry(1.62, 0.66, 2.3); cabin.translate(0, 1.45, -0.2);
-    const lamp = new THREE.BoxGeometry(1.5, 0.12, 0.06); lamp.translate(0, 0.85, 2.26);
-    const tail = lamp.clone(); tail.translate(0, 0, -4.52);
-    this.carBody = new THREE.InstancedMesh(body, new THREE.MeshStandardMaterial({ roughness: 0.32, metalness: 0.65 }), n);
-    this.carCabin = new THREE.InstancedMesh(cabin, new THREE.MeshStandardMaterial({ color: 0x0c1118, roughness: 0.08, metalness: 0.6 }), n);
-    this.carHead = new THREE.InstancedMesh(lamp, new THREE.MeshBasicMaterial({ color: 0xfff3d6 }), n);
-    this.carTail = new THREE.InstancedMesh(tail, new THREE.MeshBasicMaterial({ color: 0xff2a2a }), n);
-    for (const m of [this.carBody, this.carCabin, this.carHead, this.carTail]) { m.frustumCulled = false; m.castShadow = !this.low; this.scene.add(m); }
+    // the mix people really drive here, each kind in one draw
+    this.fleet = new Map(); const looks = Array.from({ length: n }, (_, i) => (i % 7 === 3 ? 'coupe' : pickEveryday((i * 0.61803) % 1)));
+    for (const k of new Set(looks)) { const p = new Pool(this.scene, k, looks.filter((q) => q === k).length, { detail: !this.low, shadows: !this.low }); p.used = 0; this.fleet.set(k, p); }
     this.cars = [];
     for (let i = 0; i < n; i++) {
       const radio = i % 7 === 3; // a few cruisers ride slow with the system up (candy paint)
-      this.carBody.setColorAt(i, new THREE.Color(radio ? pick([0x5b1a7a, 0x8a1022, 0xb8860b, 0x0e4d6b]) : pick(CAR_COLORS)));
-      this.cars.push({ i, radio, color: null, on: false, wait: Math.random() * 5, lane: null, s: 0, v: 0, vmax: radio ? 6.5 + Math.random() * 2 : 11 + Math.random() * 6, c: { minX: 0, maxX: 0, minZ: 0, maxZ: 0, maxY: 1.8, vx: 0, vz: 0, tag: 'CAR' } });
+      const look = looks[i], pool = this.fleet.get(look), slot = pool.used++, paint = look === 'taxi' ? 0xe0a010 : look === 'cargo' ? 0xe9e9e6 : radio ? pick([0x5b1a7a, 0x8a1022, 0xb8860b, 0x0e4d6b]) : pick(CAR_COLORS), size = sizeOf(look); pool.paint(slot, paint);
+      this.cars.push({ i, look, pool, slot, paint, half: size.L / 2, wide: Math.min(1.05, size.W / 2), radio, color: null, on: false, wait: Math.random() * 5, lane: null, s: 0, v: 0, vmax: radio ? 6.5 + Math.random() * 2 : 11 + Math.random() * 6, c: { minX: 0, maxX: 0, minZ: 0, maxZ: 0, maxY: 1.8, vx: 0, vz: 0, tag: 'CAR' } });
     }
-    this.carBody.instanceColor.needsUpdate = true;
     this._m = new THREE.Matrix4(); this._q = new THREE.Quaternion(); this._p = new THREE.Vector3(); this._s = new THREE.Vector3(1, 1, 1); this._hide = new THREE.Matrix4().makeScale(0, 0, 0);
   }
   density() { return 0.55 + 0.45 * Math.sin(this.t / 70) * Math.sin(this.t / 23 + 1); } // rush hours and lulls
@@ -72,6 +66,7 @@ export class CityTraffic {
     return Math.hypot(pt.x - x, pt.z - z) < range;
   }
   updateCars(dt, px, pz) {
+    this.dt = dt;
     const want = Math.max(0.35, this.density());
     for (const car of this.cars) {
       if (!car.on) {
@@ -95,19 +90,19 @@ export class CityTraffic {
       if (car.s < l.lo || car.s > l.hi || Math.abs(car.s - (l.alongZ ? pz : px)) > 420) { car.on = false; car.wait = 1 + Math.random() * 10; this.setCar(car, null); continue; }
       this.setCar(car, l);
     }
-    for (const m of [this.carBody, this.carCabin, this.carHead, this.carTail]) m.instanceMatrix.needsUpdate = true;
+    for (const p of this.fleet.values()) p.done(p.used);
   }
   setCar(car, l) {
     const i = car.i;
-    if (!l) { for (const m of [this.carBody, this.carCabin, this.carHead, this.carTail]) m.setMatrixAt(i, this._hide); car.c.minX = car.c.maxX = 1e9; return; }
+    if (!l) { car.pool.put(car.slot, this._hide); car.c.minX = car.c.maxX = 1e9; return; }
     const { x, z, dx, dz } = l.sample?.(car.s) || {
       x: l.alongZ ? l.fixed : car.s, z: l.alongZ ? car.s : l.fixed, dx: +!l.alongZ, dz: +l.alongZ
     };
     const yaw = car.yaw = Math.atan2(dx * l.dir, dz * l.dir);
     this._q.setFromAxisAngle(new THREE.Vector3(0, 1, 0), yaw); this._p.set(x, 0, z);
     this._m.compose(this._p, this._q, this._s);
-    for (const m of [this.carBody, this.carCabin, this.carHead, this.carTail]) m.setMatrixAt(i, this._m);
-    const hw = Math.abs(dx)*2.3 + Math.abs(dz)*0.95, hl = Math.abs(dz)*2.3 + Math.abs(dx)*0.95, c = car.c;
+    car.pool.put(car.slot, this._m, { go: car.v * (this.dt || 0), brake: car.v < car.was - 0.02 || car.v < 0.3 ? 1.4 : 0 }); car.was = car.v;
+    const hw = Math.abs(dx) * car.half + Math.abs(dz) * car.wide, hl = Math.abs(dz) * car.half + Math.abs(dx) * car.wide, c = car.c;
     c.minX = x - hw; c.maxX = x + hw; c.minZ = z - hl; c.maxZ = z + hl;
     c.vx = dx * l.dir * car.v; c.vz = dz * l.dir * car.v;
   }
@@ -118,12 +113,9 @@ export class CityTraffic {
     const ballast = new THREE.Mesh(new THREE.BoxGeometry(len, 0.3, 4.2), new THREE.MeshStandardMaterial({ color: 0x4a4640, roughness: 0.95 }));
     ballast.position.set((T.x0 + T.x1) / 2, 0.15, T.z); ballast.receiveShadow = true; this.scene.add(ballast);
     for (const dz of [-0.72, 0.72]) { const rail = new THREE.Mesh(new THREE.BoxGeometry(len, 0.16, 0.08), new THREE.MeshStandardMaterial({ color: 0x8a8f96, roughness: 0.3, metalness: 0.9 })); rail.position.set((T.x0 + T.x1) / 2, 0.38, T.z + dz); this.scene.add(rail); }
-    const car = new THREE.BoxGeometry(T.carLen, 3.6, 3.0); car.translate(0, 2.3, 0);
-    this.trainCars = new THREE.InstancedMesh(car, new THREE.MeshStandardMaterial({ roughness: 0.7, metalness: 0.3 }), T.cars);
-    this.trainCars.frustumCulled = false; this.trainCars.castShadow = !this.low;
-    const colors = [0x6b2f12, 0x2b3a55, 0x3d4a3a, 0x5b6470, 0x7a6d52, 0x4a2e22];
-    for (let i = 0; i < T.cars; i++) this.trainCars.setColorAt(i, new THREE.Color(i === 0 ? 0xd9a520 : pick(colors)));
-    this.scene.add(this.trainCars);
+    // two engines, then a mixed freight: boxcars, covered hoppers and tank cars (motor-pool.js)
+    const colors = { loco: [0xd9a520], boxcar: [0x6b2f12, 0x2b3a55, 0x4a2e22, 0x7a6d52], hopper: [0x9a9c9e, 0x8a8577], tankcar: [0x17181b, 0xc9cac6] }, kinds = Array.from({ length: T.cars }, (_, i) => (i < 2 ? 'loco' : ['boxcar', 'hopper', 'boxcar', 'tankcar', 'hopper'][(i * 7 + (i >> 2)) % 5]));
+    this.freight = kinds.map((k, i) => { this.rail ||= new Map(); if (!this.rail.has(k)) { const p = new Pool(this.scene, k, kinds.filter((q) => q === k).length, { detail: false, shadows: !this.low }); p.used = 0; this.rail.set(k, p); } const pool = this.rail.get(k), slot = pool.used++; pool.paint(slot, pick(colors[k])); return { pool, slot }; });
     this.train = { on: false, wait: 40 + Math.random() * 60, x: 0, dir: 1, horned: false };
     this.trainCollider = { minX: 1e9, maxX: 1e9, minZ: T.z - 1.6, maxZ: T.z + 1.6, maxY: 4.1, vx: 0, vz: 0, tag: 'TRAIN' };
     this.setTrain();
@@ -131,10 +123,10 @@ export class CityTraffic {
   setTrain() {
     const T = TRAIN, tr = this.train, m = this._m || new THREE.Matrix4();
     for (let i = 0; i < T.cars; i++) {
-      if (!tr.on) { m.makeScale(0, 0, 0); this.trainCars.setMatrixAt(i, m); continue; }
-      m.makeTranslation(tr.x - tr.dir * i * (T.carLen + T.gap), 0, T.z); this.trainCars.setMatrixAt(i, m);
+      const f = this.freight[i]; if (!tr.on) { m.makeScale(0, 0, 0); f.pool.put(f.slot, m); continue; }
+      m.makeRotationY(tr.dir * (i === 1 ? -1 : 1) * Math.PI / 2).setPosition(tr.x - tr.dir * i * (T.carLen + T.gap), 0.46, T.z); f.pool.put(f.slot, m, { go: (i === 1 ? -1 : 1) * T.speed * (this.dt || 0) });
     }
-    this.trainCars.instanceMatrix.needsUpdate = true;
+    for (const p of this.rail.values()) p.done(p.used);
     const tail = tr.x - tr.dir * (T.cars - 1) * (T.carLen + T.gap);
     if (tr.on) { this.trainCollider.minX = Math.min(tr.x, tail) - T.carLen / 2; this.trainCollider.maxX = Math.max(tr.x, tail) + T.carLen / 2; this.trainCollider.vx = tr.dir * T.speed; }
     else { this.trainCollider.minX = this.trainCollider.maxX = 1e9; this.trainCollider.vx = 0; }
