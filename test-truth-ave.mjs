@@ -13,7 +13,9 @@ import {sitePagePolicy, siteAssetPath, siteRedirect } from './src/site-assets.ts
 const dir = mkdtempSync(join(tmpdir(), 'ta-'));
 const three = pathToFileURL(resolve('node_modules/three/build/three.module.js')).href;
 async function floor(name) {
- const src = readFileSync(join('axiom0-casino/floor', name), 'utf8').replaceAll("'./three.module.js'", `'${three}'`).replace(/from '\.\/([\w-]+)\.js'/g, (m, n) => `from './${n}.mjs'`);
+ const src = readFileSync(join('axiom0-casino/floor', name), 'utf8')
+   .replaceAll("'../../truth-ave-episodes/", "'" + pathToFileURL(resolve('truth-ave-episodes')).href + '/')
+   .replaceAll("'./three.module.js'", `'${three}'`).replace(/from '\.\/([\w-]+)\.js'/g, (m, n) => `from './${n}.mjs'`);
  writeFileSync(join(dir, name.replace(/\.js$/, '.mjs')), src);
  return import(pathToFileURL(join(dir, name.replace(/\.js$/, '.mjs'))).href);
 }
@@ -1270,14 +1272,41 @@ test('Inside the house: four floors, the switchback stairs both ways, the walls,
  assert.ok(fs.readFileSync('deploy/build-casino.mjs', 'utf8').includes("'estate-house.js'")); assert.ok(fs.readFileSync('axiom0-casino/floor/manual.html', 'utf8').includes('id="house"'));
 });
 
+test('PROSPECT: seven Truth Ave episodes follow the legacy jobs and complete on the KC grid', async () => {
+ const P = await floor('prospect-core.js'), { tileAt, onGrid } = await floor('kc-grid.js');
+ const codes = P.STREET_JOBS.map(j => j.crewCode || j.id);
+ assert.equal(new Set(codes).size, P.STREET_JOBS.length);
+ for (const id of codes) assert.match(id, /^[a-z0-9]{2,16}$/);
+ const episodes = P.STREET_JOBS.slice(6, 13);
+ assert.deepEqual(episodes.map(j => j.id), ['ep001-last-intake', 'ep002-closed-loop', 'ep003-dead-wire',
+   'ep004-unlit-mile', 'ep005-uncollected', 'ep006-uncovered', 'ep007-undelivered']);
+ const history = { prospect: { done: { drop: 1 }, rep: 60 }, afk: 400 };
+ for (const job of episodes) {
+   assert.equal(job.steps.length, 5);
+   for (const step of job.steps) {
+     const { c, r } = tileAt(step.lat, step.lon);
+     assert.ok(step.type === 'reach' && onGrid(c, r), job.name + ' / ' + step.label);
+   }
+   const save = structuredClone(history);
+   assert.ok(P.startStreetJob(save, job.id, 'van1'));
+   assert.equal(P.pendingStreetJob(save).id, job.id);
+   P.finishStreetJob(save, true);
+   assert.equal(save.afk, history.afk + job.pay);
+   assert.equal(save.prospect.rep, history.prospect.rep + job.rep);
+   assert.deepEqual(save.prospect.done, { drop: 1, [job.id]: 1 });
+   assert.equal(P.pendingStreetJob(save), null);
+ }
+});
+
 test('PROSPECT: the garage, ranks, street jobs in the Truth Ave streets, world jobs from every game, the warehouse, crews on the hub, the page', async () => {
  const fs = await import('node:fs');
  const P = await floor('prospect-core.js');
  assert.deepEqual(P.CARS.slice(0, 3).map((c) => c.id), ['transam', '280zx', 'escalade']); assert.equal(P.CARS.filter((c) => c.kind === 'van').length, 2);
  assert.equal(P.rankOf(0).name, 'PROSPECT'); assert.equal(P.rankOf(950).name, 'ASSOCIATE'); assert.equal(P.rankOf(99999).name, 'BOSS'); assert.equal(P.rankOf(250).toNext, 50);
- // every street stop is inside the Truth Ave Kansas City streets
+ // The six original jobs still work in the offline streets. Episodes use the wider live KC grid.
+ assert.deepEqual(P.STREET_JOBS.slice(0, 6).map(j => j.id), ['drop', 'collect', 'sprint', 'getaway', 'cliff', 'kingpin']);
  const CITY = (await floor('truth-ave-city.js')).CITIES.kc, [la0, lo0, la1, lo1] = CITY.offline;
- for (const j of P.STREET_JOBS) for (const s of j.steps) if (s.type === 'reach') assert.ok(s.lat >= la0 - 0.002 && s.lat <= la1 + 0.002 && s.lon >= lo0 - 0.002 && s.lon <= lo1 + 0.002, `${j.id} ${s.label}`);
+ for (const j of P.STREET_JOBS.slice(0, 6)) for (const s of j.steps) if (s.type === 'reach') assert.ok(s.lat >= la0 - 0.002 && s.lat <= la1 + 0.002 && s.lon >= lo0 - 0.002 && s.lon <= lo1 + 0.002, `${j.id} ${s.label}`);
  // a street job: start it, finish it, get paid and ranked; locked jobs stay locked
  const save = { afk: 100 }; assert.equal(P.startStreetJob(save, 'kingpin', 'transam'), null, 'rank first');
  assert.ok(P.startStreetJob(save, 'drop', 'escalade')); assert.equal(P.pendingStreetJob(save).car, 'escalade');

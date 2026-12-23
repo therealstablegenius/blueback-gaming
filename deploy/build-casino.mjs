@@ -45,6 +45,9 @@ export function buildCasino(out=join(repo,'dist-casino')) {
   const target=join(out,'casino-floor');mkdirSync(target);
   cpSync(join(repo,'node_modules/three/build/three.module.js'),join(target,'three.module.js'));
   for(const name of floorFiles)cpSync(join(floor,name),join(target,name));
+  // Ship the seven Truth Ave episodes in the same job list as the original six.
+  buildSync({entryPoints:[join(floor,'prospect-core.js')],bundle:true,format:'esm',target:'es2022',
+    charset:'utf8',external:['./aero-models.js'],outfile:join(target,'prospect-core.js')});
   cpSync(join(repo,'src/drag-core.mjs'),join(target,'drag-core.js')); // the drag server judges races with these same rules
   cpSync(join(floor,'tour-voice'),join(target,'tour-voice'),{recursive:true}); // Ezmerelda's recorded lines
   cpSync(join(floor,'queen-voice'),join(target,'queen-voice'),{recursive:true}); // Queen Arrion's
