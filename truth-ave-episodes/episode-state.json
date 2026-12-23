@@ -1,1 +1,63 @@
-{"darknessLevel":1,"history":[{"date":"2026-12-23","episode":1,"status":"built, not shipped","title":"THE LAST INTAKE"}],"lastEpisode":{"blocker":"An execution-risk security check on a tool result containing repo file content barred running/building/deploying that repo content in this run, so the GitHub push and Cloudflare Worker deploy were not attempted. Episode is saved locally ready to register in prospect-core.js STREET_JOBS pattern / Truth Ave mission list on a cleared run.","darknessLevel":1,"episode":1,"file":"episode-001-the-last-intake.js","id":"ep001-last-intake","liveCheck":"bluebackgaming.com fetched 2026-12-23 17:42 UTC — Grand Lobby live, Truth Ave listed; new episode NOT present (not shipped)","newsHook":{"source":"City of Kansas City (kcmo.gov) news releases, Dec 15, 2026","stories":["Kansas City is Prepared for Winter Weather","2026 Cold-Weather Shelter Activation / Zero KC Extreme Weather Plan"]},"skillsExercised":["pathfinder","endurance","raider"],"status":"built, not shipped","streetsUsed":["18th & Vine","Prospect Ave & E 31st St","Independence Ave & Virginia Ave","Independence Ave & The Paseo","Prospect Ave & E Meyer Blvd"],"syntaxCheck":"node --check passed; module import test passed (5 steps, registerEpisode idempotent)","title":"THE LAST INTAKE"},"nextEpisode":2,"usedHooks":["Zero KC cold-weather shelter activation / winter weather preparedness (Dec 15, 2026, kcmo.gov)"],"usedStreets":["18th & Vine","Prospect Ave & E 31st St","Independence Ave & Virginia Ave","Independence Ave & The Paseo","Prospect Ave & E Meyer Blvd"]}
+{
+  "darknessLevel": 2,
+  "history": [
+    {
+      "date": "2026-12-23",
+      "episode": 1,
+      "status": "built, not shipped",
+      "title": "THE LAST INTAKE"
+    },
+    {
+      "date": "2026-12-23",
+      "episode": 2,
+      "status": "built, not shipped",
+      "title": "THE CLOSED LOOP"
+    }
+  ],
+  "lastEpisode": {
+    "blocker": "GitHub connector WRITE calls (push_files x2, create_or_update_file x1) each terminated the exec session mid-call; after every attempt the repo was re-checked and episode-002 was verified ABSENT from truth-ave-episodes/ (only episode-001 and the old 1574-byte state remain), so no partial push landed. Live deploy also not attempted: local blueback-gaming-live checkout is behind remote main (remote moved to 95fc0d4 at 2026-12-23 18:02 UTC with parallel work), so a wrangler deploy from the stale checkout would risk snapshot-replacing newer live work, which the task forbids. Episode 2 is finished and syntax-checked locally, ready to push on a cleared run. Live page fetched 2026-12-23 17:42 UTC: Grand Lobby live, Truth Ave listed, Episode 2 NOT present.",
+    "darknessLevel": 2,
+    "episode": 2,
+    "file": "episode-002-the-closed-loop.js",
+    "id": "ep002-closed-loop",
+    "liveCheck": "bluebackgaming.com fetched 2026-12-23 17:42 UTC \u2014 Grand Lobby live, Truth Ave listed; new episode NOT present (not deployed)",
+    "newsHook": {
+      "source": "City of Kansas City (kcmo.gov) news release, Nov 30, 2026",
+      "stories": [
+        "Roy Blunt Luminary Park Construction Begins December 2, 2026 \u2014 I-670 closed I-35 to U.S. 71 through September 2028; Truman Road closed Broadway Blvd to Baltimore Ave"
+      ]
+    },
+    "skillsExercised": [
+      "pathfinder",
+      "crag",
+      "aero"
+    ],
+    "status": "built, not shipped",
+    "streetsUsed": [
+      "River Market \u00b7 5th St & Walnut St",
+      "Truman Rd & Broadway Blvd",
+      "Main St & Pershing Rd \u00b7 Union Station",
+      "Westport Rd & Broadway Blvd",
+      "Troost Ave & E Linwood Blvd"
+    ],
+    "syntaxCheck": "node --check passed; module import test passed (5 steps, registerEpisode idempotent, awards raider/crag/pathfinder/aero)",
+    "title": "THE CLOSED LOOP"
+  },
+  "nextEpisode": 3,
+  "usedHooks": [
+    "Zero KC cold-weather shelter activation / winter weather preparedness (Dec 15, 2026, kcmo.gov)",
+    "Roy Blunt Luminary Park / I-670 south loop closure Dec 2, 2026 through Sep 2028 (Nov 30, 2026, kcmo.gov)"
+  ],
+  "usedStreets": [
+    "18th & Vine",
+    "Prospect Ave & E 31st St",
+    "Independence Ave & Virginia Ave",
+    "Independence Ave & The Paseo",
+    "Prospect Ave & E Meyer Blvd",
+    "River Market \u00b7 5th St & Walnut St",
+    "Truman Rd & Broadway Blvd",
+    "Main St & Pershing Rd \u00b7 Union Station",
+    "Westport Rd & Broadway Blvd",
+    "Troost Ave & E Linwood Blvd"
+  ]
+}
