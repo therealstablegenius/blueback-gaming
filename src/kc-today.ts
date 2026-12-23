@@ -17,7 +17,7 @@ export function headlines(xml: string, source: string, now = Date.now()) {
   for (const [, item] of xml.matchAll(/<item[\s>]([\s\S]*?)<\/item>/g)) {
     const get = (t: string) => clean(new RegExp(`<${t}[^>]*>([\\s\\S]*?)</${t}>`).exec(item)?.[1] || '');
     const title = get('title'), url = get('link') || get('guid'), at = Date.parse(get('pubDate')), about = get('description').slice(0, 400);
-    if (!title || title.length > 160 || !/^https:\/\//.test(url) || !(now - at < 3 * 864e5) || LEAVE_OUT.test(title) || LEAVE_OUT.test(about)) continue;
+    if (!title || title.length > 160 || !/^https:\/\//.test(url) || !(at <= now && now - at < 3 * 864e5) || LEAVE_OUT.test(title) || LEAVE_OUT.test(about)) continue;
     out.push({title, url, source, at: new Date(at).toISOString()});
   }
   return out;
@@ -58,7 +58,7 @@ const JOBS: [string, RegExp | null, string, string, string][] = [
   ['water', /water main|boil (water )?(order|advisory)|water (service|outage|pressure)/i, 'Water jugs', 'Fill a jug', 'jugs filled'],
   ['roads', /pothole|resurfac|repav|road (work|closure)|\bbridge|sidewalk/i, 'Fix the street', 'Fill a pothole', 'potholes filled'],
   ['transit', /streetcar|bus (route|service)|\bride ?kc\b|transit|airport/i, 'Route signs', 'Put up a route sign', 'signs up'],
-  ['food', /food (pantry|bank|drive)|grocer|\bmeals?\b|harvesters|restaurant|barbecue|bbq/i, 'Pantry run', 'Drop off a box', 'boxes dropped'],
+  ['food', /food (pantry|bank|drive)|grocer|supermarket|\bmeals?\b|harvesters|restaurant|barbecue|bbq/i, 'Pantry run', 'Drop off a box', 'boxes dropped'],
   ['game', /chiefs|royals|sporting kc|kc current|mavericks|arrowhead|stadium|playoff|world cup/i, 'Watch party', 'Set up a table', 'tables set'],
   ['school', /school|student|teacher|librar|college|university/i, 'Book drive', 'Leave a box of books', 'boxes left'],
   ['trees', /\btrees?\b|\bparks?\b|garden|trail|zoo/i, 'Plant the block', 'Plant a tree', 'trees planted'],
@@ -79,7 +79,7 @@ export function job(weather: any, alerts: any[], news: any[]) {
     if ((weather.gust || 0) >= 38) return pick('wind', `${up}Gusts to ${weather.gust} mph.`, NWS);
   }
   for (const n of news) for (const [id, re] of JOBS) if (re?.test(n.title)) return pick(id, n.title, n);
-  return pick('block', 'A quiet day. Somebody should still check.', {source: 'Blueback Gaming', url: 'https://bluebackgaming.com/'});
+  return pick('block', 'No matching headline or weather job was available. This is a fictional neighborhood check.', {source: 'Blueback Gaming', url: 'https://bluebackgaming.com/'});
 }
 
 const F = (c: any) => (c === null || c === undefined ? null : Math.round(c * 9 / 5 + 32)), mph = (k: any) => (k === null || k === undefined ? null : Math.round(k * 0.621371));

@@ -25,6 +25,7 @@ test('downtown reading, estimated snow on the ground, alerts and a snow job', as
   assert.deepEqual(d.alerts.map((a) => a.event), ['Winter Weather Advisory']); assert.equal(d.job.id, 'snow'); assert.match(d.job.why, /by estimate/); assert.deepEqual(d.missing, []); assert.ok(!web.agent.includes('@'), 'no personal address goes out');
 });
 test('crime, deaths, politics and stale stories never become play', async () => {
+  assert.equal(T.headlines(item('New library opens', '', -1), 'X', NOW).length, 0, 'future-dated reports are not current');
   const h = T.headlines(RSS, 'X', NOW); assert.deepEqual(h.map((n) => n.title), ['Library adds Sunday hours']);
   for (const t of ['Police investigate fire', 'Missing boy found', 'Senator visits KC', 'Homicides fall', 'A new crime lab opens', 'County arson task force']) assert.equal(T.headlines(item(t), 'X', NOW).length, 0, t);
   assert.equal(T.headlines(item('Royals &amp; Chiefs &#38; more').replace('https:', 'javascript:'), 'X', NOW).length, 0);
@@ -73,4 +74,51 @@ test('polling the stage and balance writes nothing to the database, and is still
   const core = new MachineCore(spy, 'k'.repeat(32)), get = () => core.fetch(new Request('https://x.test/api/stage/queue', {headers: {'CF-Connecting-IP': '192.0.2.7'}})); writes.length = 0;
   for (let i = 0; i < 90; i++) assert.equal((await get()).status, 200); assert.deepEqual(writes, []); assert.equal((await get()).status, 429);
   core.limit('arcade-auth-name:a', 6); assert.ok(writes.length, 'sign-in limits still go in the database');
+});
+
+test('Episode 7 keeps five sourced shared street vertices and the original job contract', async () => {
+  const E = await import('./truth-ave-episodes/episode-007-the-undelivered.js');
+  const evidence = JSON.parse(readFileSync('truth-ave-episodes/sources/episode-007-tiger2026.json', 'utf8'));
+  assert.equal(E.EPISODE_JOB.steps.length, 5);
+  assert.equal(E.EPISODE_JOB.time, 600); assert.equal(E.EPISODE_JOB.pay, 300); assert.equal(E.EPISODE_JOB.rep, 150);
+  for (const [i, step] of E.EPISODE_JOB.steps.entries()) {
+    const p = evidence.points[i];
+    assert.equal(step.label, p.label); assert.equal(step.lat, p.lat); assert.equal(step.lon, p.lon);
+    assert.equal(p.ways.length, 2); assert.notEqual(p.ways[0].linearId, p.ways[1].linearId);
+    for (const way of p.ways) {
+      assert.ok(way.coordinates.some(([x, y]) => x === p.lon && y === p.lat), way.name);
+      assert.match(way.linearId, /^\d+$/);
+    }
+    assert.ok(step.say.includes('fictional'), 'NPC dialogue must not impersonate an actual resident');
+  }
+  assert.ok(E.EPISODE_JOB.steps.some(s => s.label === 'Cherry St & E 20th St'));
+  assert.ok(E.EPISODE.newsHook.sources.length >= 2);
+  assert.equal(E.registerEpisode(E.registerEpisode([])).length, 1);
+});
+test('news in both KC games shows dates and source gaps, and separates reporting from invented jobs', async () => {
+  const d = await T.today(web(['news']), NOW);
+  d.news = [
+    {title: 'Local library extends hours', source: 'Example local paper', url: 'https://news.test/library', at: new Date(NOW - 3600000).toISOString()},
+    {title: 'Future report', source: 'Example', url: 'https://news.test/future', at: new Date(NOW + 1).toISOString()},
+    {title: 'Unsafe link', source: 'Example', url: 'javascript:alert(1)', at: new Date(NOW).toISOString()},
+  ];
+  const make = (tag, text = '') => ({tag, textContent: text, children: [], append(...children) { this.children.push(...children); }});
+  const saved = globalThis.document;
+  globalThis.document = {createElement: tag => make(tag), createTextNode: s => s};
+  const walk = x => typeof x === 'string' ? [x] : [x.textContent, ...x.children.flatMap(walk)];
+  try {
+    const card = J.todayCard(d, {now: NOW + 600000});
+    const text = walk(card).join(' ');
+    assert.match(text, /fictional game job/); assert.match(text, /Recent local headlines/);
+    assert.match(text, /Local library extends hours/); assert.match(text, /Example local paper/);
+    assert.match(text, /cached/); assert.match(text, /Unavailable sources/);
+    assert.doesNotMatch(text, /Future report|Unsafe link/);
+    assert.doesNotMatch(walk(J.todayCard(d, {now: NOW, showJob: false})).join(' '), /fictional game job/);
+    assert.match(walk(J.todayCard(d, {now: NOW + 3600000})).join(' '), /reports unavailable/);
+    assert.match(walk(J.todayCard(null, {now: NOW})).join(' '), /reports unavailable/);
+  } finally { globalThis.document = saved; }
+  const html = readFileSync(F + 'kc-3d.html', 'utf8'), code = readFileSync(F + 'kc-3d.js', 'utf8');
+  assert.match(html, /id="city-news-btn"/); assert.match(html, /<dialog id="city-news"/);
+  assert.match(code, /todayCard\(reading, { showJob: false }\)/);
+  assert.match(code, /city-news'\)\.open \|\| Inside.active/);
 });

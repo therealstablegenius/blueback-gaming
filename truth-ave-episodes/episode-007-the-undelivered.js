@@ -2,29 +2,26 @@
  * TRUTH AVE — KANSAS CITY · EPISODE 7: THE UNDELIVERED
  * Darkness Level 7
  *
- * Inspired by (fictionalized, no real persons): City of Kansas City news
- * release, Dec 15, 2026 (kcmo.gov) — "Health Dept. Acts on Medicaid
- * Changes": with new Medicaid requirements taking effect January 1, 2027,
- * the Kansas City Health Department formed an HR1 Policy Changes Planning
- * and Information Work Group, pointed residents to KCMO.gov/medicaid, and
- * held a Trusted Messengers Training at the Health Department on
- * December 12 to help residents understand new community-engagement
- * requirements and eligibility reviews moving to every six months, so
- * nobody loses coverage for missing a notice they never understood.
- * All characters, the messenger, the undelivered packet, and the Ledger
- * pressure over Hospital Hill are fictional. Streets are real.
+ * Inspired by verified local reporting from December 21, 2026 (The Beacon
+ * and The Community Voice) about the Kansas City response to upcoming
+ * Medicaid changes, including the December 12 Trusted Messengers training.
+ * January 1 is a rule-change date, not a universal individual deadline.
+ * Characters, packet, conversations, Ledger pressure and winter night are
+ * fictional; no actual household, clinic, case record or eligibility is used.
+ * Street points are shared 2026 Census TIGER/Line centerline vertices;
+ * see sources/episode-007-tiger2026.json. Script only, not gameplay-certified.
  *
  * Pattern: follows prospect-core.js STREET_JOBS — steps are reach / heat / lose,
  * points carry real lat/lon for the existing atlas latLonToMeters conversion.
  * Play credits only. No real money, crypto, or payment code. No campaign content.
  *
  * Skills (In the Margin -> Truth Ave KC adaptation):
- *  - crag       Crag & Ironcraft      -> Ironwork on the clinic gate and notice-board frames
+ *  - crag       Crag & Ironcraft      -> Notice-board materials and winter safety observations
  *  - aero       Aero-Thermal Flight   -> Cold gusts funnelling down the Troost corridor
  *  - endurance  High-Altitude Endurance -> The long night messenger run on foot
  *  - pathfinder Pathfinder & Survey   -> Surveying the delivery route against the real blocks
- *  - raider     Raider                -> Rooftop/ledge movement + relic lore of KC history
- *  - blade      Blade                 -> Night patrol: melee defense on foot, never firearms-first
+ *  - raider     Raider                -> Route observations + lore of KC history
+ *  - blade      Blade                 -> De-escalation on the public footpath
  */
 
 export const EPISODE = Object.freeze({
@@ -34,33 +31,38 @@ export const EPISODE = Object.freeze({
   darknessLevel: 7,
   darkness: Object.freeze({
     nightShare: 0.94,
-    weather: 'deep winter night, blowing snow left from the day storm, streetlights haloed in ice fog, mail slots frozen, breath fog on every porch',
-    stakes: 'Carry a fictional trusted messenger\u2019s last packet of plain-language Medicaid change notices from the Health Department corridor on Troost to five stops around Hospital Hill before the January 1 rules take effect, hand-delivering each one and reading the deadline aloud — because a notice nobody receives is a deadline nobody can meet.',
+    weather: 'scripted winter night: snowbanks at the curb, cold breath, patchy wet asphalt, amber streetlight reflections; weather is dramatic staging',
+    stakes: 'Carry a fictional trusted messenger\u2019s last packet of plain-language Medicaid change notices from the Health Department corridor on Troost to five fictional meeting points around Hospital Hill. Explain that changes begin January 1 and each household must check its own notice. No paperwork or personal information is collected.',
     paranormal: 'Ledger pressure: every undelivered notice in the packet gains a line in the margin overnight. Seven lines now — the seventh is addressed, in handwriting like frost, to a house the route has never listed.',
   }),
   newsHook: Object.freeze({
-    source: 'City of Kansas City (kcmo.gov) news release, Dec 15, 2026 — Health Dept. Acts on Medicaid Changes; KCTV5 coverage of Missouri Medicaid changes starting Jan. 1 carried in local reporting',
-    stories: ['Kansas City Health Department acting ahead of new Medicaid requirements taking effect January 1, 2027 — HR1 Policy Changes Planning and Information Work Group, KCMO.gov/medicaid information, Trusted Messengers Training held at the Health Department December 12, eligibility reviews moving to every six months for the adult expansion group'],
-    fictionalized: 'No real person is depicted. The messenger, the packet, and the five stops are invented; only the civic situation — a health department racing a January 1 rule change so residents do not lose coverage over a missed or misunderstood notice — is drawn from the news.',
+    source: 'The Beacon and The Community Voice, December 21, 2026',
+    sources: Object.freeze([
+      { publisher: 'The Beacon', date: '2026-12-21', url: 'https://thebeaconnews.org/stories/2026/12/21/kansas-city-leaders-worry-that-people-will-lose-medicaid-next-year/' },
+      { publisher: 'The Community Voice', date: '2026-12-21', url: 'https://www.communityvoiceks.com/2026/12/21/medicaid-snap-changes-stay-covered-kc/' },
+      { publisher: 'Kansas City Health Department', url: 'https://www.kcmo.gov/city-hall/departments/health/medicaid-changes' },
+    ]),
+    stories: ['Local health organizations prepared trusted messengers ahead of January 2027 Medicaid changes. Reporting describes changes to community engagement and eligibility reviews for some beneficiaries. Individual renewal dates and eligibility vary.'],
+    fictionalized: 'The story, locations of interactions, dialogue and characters are fictional. No real person, household or clinic is identified. Players are referred to official public information rather than offered eligibility advice.',
   }),
-  skillsExercised: Object.freeze(['pathfinder', 'blade', 'endurance']),
+  skillsExercised: Object.freeze(['pathfinder', 'blade', 'raider', 'crag', 'endurance']),
   skills: Object.freeze({
     pathfinder: { name: 'Pathfinder & Survey', cityUse: 'Route survey at 24th & Troost: read the delivery packet against the real blocks before the ice fog thickens and the porch lights go out.' },
     blade: { name: 'Blade', cityUse: 'Night-patrol stance on the Forest Ave leg: keep the packet dry and the street calm, defense only, winnable without fighting.' },
-    endurance: { name: 'High-Altitude Endurance', cityUse: 'The long run south on Troost carrying the packet against the corridor wind: on-foot legs drain slower while the deadline clock runs.' },
-    crag: { name: 'Crag & Ironcraft', cityUse: 'Gate ironwork at Holmes: climb the clinic gate frame and free a frozen notice-board latch by hand so the last posting can go up.' },
-    aero: { name: 'Aero-Thermal Flight', cityUse: 'Corridor-gust hop over the 22nd Street service cut when the wind funnels between the hospital towers.' },
-    raider: { name: 'Raider', cityUse: 'Ledge pass at Cherry plus relic lore: Hospital Hill\u2019s wards stood here long before the packet — the route card keeps an older column for the buildings that served this hill first.' },
+    endurance: { name: 'High-Altitude Endurance', cityUse: 'The southbound leg of Troost: account for winter walking time.' },
+    crag: { name: 'Crag & Ironcraft', cityUse: 'Notice-board ironwork at the fictional Holmes meeting point: observe weathering from the public street.' },
+    aero: { name: 'Aero-Thermal Flight', cityUse: 'Read the wind on the Cherry Street approach; the mission does not require climbing or entering hospital property.' },
+    raider: { name: 'Raider', cityUse: 'At Cherry and 20th, read the story card about Hospital Hill. Keep the route on public streets.' },
   }),
 });
 
-// Real Kansas City points (lat/lon), all new this episode — none repeat Episodes 1–6.
+// Shared TIGER/Line centerline vertices; source evidence in sources/episode-007-tiger2026.json.
 const P = {
-  troost24th: { lat: 39.085500, lon: -94.571500, label: 'Troost Ave & E 24th St' },
-  forest24th: { lat: 39.085500, lon: -94.567800, label: 'Forest Ave & E 24th St' },
-  holmes25th: { lat: 39.084200, lon: -94.576800, label: 'Holmes St & E 25th St' },
-  cherry22nd: { lat: 39.088300, lon: -94.578300, label: 'Cherry St & E 22nd St' },
-  troost27th: { lat: 39.081200, lon: -94.571500, label: 'Troost Ave & E 27th St' },
+  troost24th: { lat: 39.083677, lon: -94.570650, label: 'Troost Ave & E 24th St' },
+  forest24th: { lat: 39.083633, lon: -94.569341, label: 'Forest Ave & E 24th St' },
+  cherry20th: { lat: 39.088810, lon: -94.576821, label: 'Cherry St & E 20th St' },
+  holmes25th: { lat: 39.081530, lon: -94.575987, label: 'Holmes St & E 25th St' },
+  troost27th: { lat: 39.077726, lon: -94.570970, label: 'Troost Ave & E 27th St' },
 };
 
 export const EPISODE_JOB = Object.freeze({
@@ -71,20 +73,17 @@ export const EPISODE_JOB = Object.freeze({
   pay: 300, // play credits / AFK test tokens only, as in prospect-core.js
   rep: 150,
   brief:
-    'New Medicaid rules land January 1 — new reporting, reviews every six ' +
-    'months — and the Health Department has been training trusted messengers ' +
-    'so nobody loses coverage over a notice they never saw. One messenger\u2019s ' +
-    'last packet never went out: five plain-language notices, still sealed, ' +
-    'still warm from the copier. Start at Troost and 24th, walk the packet ' +
-    'through Hospital Hill — Forest, Holmes, Cherry — and finish at 27th ' +
-    'and Troost, reading every deadline aloud at every door, before the ' +
-    'seventh line in the margin delivers itself.',
+    'December 2026. Local health groups have trained trusted messengers ahead of the January Medicaid changes. ' +
+    'A fictional volunteer has five stops left around Hospital Hill. Meet Nia at Troost and 24th; ' +
+    'carry public information cards to Forest, Cherry and Holmes, then close the route at Troost and 27th. ' +
+    'Each person must confirm their own renewal date through official channels. Stay on public streets. ' +
+    'The seventh line in the packet is the Ledger’s fiction, and it is yours to investigate.',
   steps: Object.freeze([
-    { type: 'reach', ...P.troost24th, say: 'Troost and 24th, outside the Health Department corridor. Survey the packet against the real blocks: five notices, five stops, one week of rules left. The top envelope is already heavier than paper should be.', skill: 'pathfinder', xp: 35 },
-    { type: 'reach', ...P.forest24th, say: 'Forest and 24th. Night-patrol stance, packet inside your coat against the blowing snow. You read the first deadline aloud to an empty porch — January 1, reviews every six months — and somewhere a porch light that was off comes on.', skill: 'blade', xp: 35 },
-    { type: 'reach', ...P.holmes25th, say: 'The clinic notice board at Holmes and 25th is latched frozen, last posting space empty. Up the gate frame, free the latch by hand, link by link, and pin the third notice where the whole hill can read it. The margin adds its seventh line — addressed, not signed.', skill: 'crag', xp: 40 },
-    { type: 'reach', ...P.cherry22nd, say: 'Ledge pass over the service cut at Cherry and 22nd. Below you, the older hill: wards and clinics that served these blocks before any packet existed. The route card has a column for them. The seventh line now has a street number — this street\u2019s.', skill: 'raider', xp: 40 },
-    { type: 'reach', ...P.troost27th, say: '27th and Troost. Last notice delivered by hand, deadline read aloud, receipt signed in your own handwriting — not frost. The seventh line stays addressed to a house that does not exist yet. Yet is doing a lot of work in that sentence. You walk home the long way, checking every porch.', skill: 'endurance', xp: 40 },
+    { type: 'reach', ...P.troost24th, say: 'Nia, fictional volunteer: Five meeting points. Keep the envelopes dry. The new rules start January 1; that is not everybody’s renewal date. Nobody asks for a name, case number or document tonight.', skill: 'pathfinder', xp: 35 },
+    { type: 'reach', ...P.forest24th, say: 'Calvin, fictional neighbor: My notice is hard to follow. Nia: Keep it private. Check your own date with Missouri DSS or the Health Department. Take this public information card. The margin gains another line.', skill: 'blade', xp: 35 },
+    { type: 'reach', ...P.cherry20th, say: 'Ruth, fictional courier: Cherry and 20th. The hill looks different from the map at night. Stay on the public sidewalk; no shortcuts through hospital grounds. The packet now carries a seventh line that was never printed.', skill: 'raider', xp: 40 },
+    { type: 'reach', ...P.holmes25th, say: 'Marlon, fictional volunteer: You made it to Holmes and 25th. Leave a public resource card with me. No personal papers, no eligibility promises. The Ledger’s fictional seventh line is addressed to tomorrow.', skill: 'crag', xp: 40 },
+    { type: 'reach', ...P.troost27th, say: 'Nia: Last stop. Five fictional meeting points completed. Keep your own renewal date and use the city’s official information. The seventh line is still blank. We close the route and walk back by the public streets.', skill: 'endurance', xp: 40 },
   ]),
 });
 

@@ -1,5 +1,9 @@
 # 06 — Progress Tracker
 
+## 2026-12-23 — Kansas City news realism (in review)
+
+- See [Episode 7 geography and civic-news review](../../truth-ave-episodes/sources/episode-007-review.md). Five source-supported centerline checkpoints, fictional dialogue grounded in linked local reporting, and recent public reports exposed by the two KC games. The Episode 7 mission is still unregistered pending full streamed-road gameplay verification. No economy changes.
+
 ## 2026-12-23 — street atlas v24 / London bridge approach junctions
 
 - [Street atlas v24](../../docs/street-atlas/README.md) carries forward 6,067 identities and corrects four London nearest-cross-street lookups. Eight current OpenStreetMap ways share four source nodes at the side streets and through approaches. The offline HUD uses the shared nodes at their actual WGS84 coordinates.
