@@ -1,7 +1,7 @@
 /**
  * Troy Robertson and Team Honk, on the corner: him with his sign, a crowd around him, and a billboard behind playing his
  * videos. Two real corners only: 35th & Prospect from 8 to 4, 51st & Prospect from 4 to midnight, Kansas City time; the
- * rest of the night he is home and the corner is empty. That is the game's schedule, not a claim about where he is.
+ * rest of the night he is home. His billboard at 35th & Prospect stays up and playing around the clock. That is the game's schedule, not a claim about where he is.
  * Used by Kansas City in 3D and Truth Ave. No other sign shares his corner. ON = false takes all of it down.
  */
 import * as THREE from './three.module.js';
@@ -10,10 +10,14 @@ import { walkerMesh } from './kc-rides.js';
 const SHOP = typeof document !== 'undefined' && !!document.querySelector('meta[name="bb-store"]'); // app-store editions leave it out, like the campaign signs
 export const ON = !SHOP, VIDEOS = ['7nFrM4F_hs4', 'nP2UM7Ooszc', 'yQI3trYT5Lg'], CROWD = 14, NEAR = 70;
 /** Corner positions: 3500 and 5100 Prospect from the Census address search, moved to the nearest mapped corner. */
-export const CORNERS = [{ name: '35th & Prospect', lat: 39.062572, lon: -94.55328, from: 8, to: 16 }, { name: '51st & Prospect', lat: 39.033704, lon: -94.554811, from: 16, to: 24 }];
+export const CORNERS = [{ name: '35th & Prospect', lat: 39.062572, lon: -94.55328, from: 8, to: 16, always: true }, { name: '51st & Prospect', lat: 39.033704, lon: -94.554811, from: 16, to: 24 }];
 const clock = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', hour: 'numeric', hourCycle: 'h23' });
 /** Where he is at this moment, or null when he has gone home. */
 export function onCorner(now = Date.now()) { const h = +clock.format(now) % 24; return CORNERS.find((c) => h >= c.from && h < c.to) || null; }
+/** The corner to build for someone standing at x, z: where he is now, or 35th & Prospect, whose billboard never goes dark. */
+export function cornerNear(toMeters, x, z, now = Date.now(), reach = 420) { const here = onCorner(now); return CORNERS.filter((c) => c === here || c.always).map((c) => { const p = toMeters(c.lat, c.lon); return { c, staffed: c === here, d: Math.hypot(p.x - x, p.z - z) }; }).filter((q) => q.d < reach).sort((a, b) => a.d - b.d)[0] || null; }
+/** Where to find him when he isn't at this corner. */
+export const whereIsHe = (now = Date.now()) => (onCorner(now) ? `Troy is at ${onCorner(now).name} right now` : 'Troy is back at 8 AM');
 const YT = 'https://www.youtube-nocookie.com', W = 7.2, H = W * 9 / 16, PW = 640, PH = 360;
 const canvas = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d')); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
 /** CSS matrix3d that lays a w × h box onto four screen points (top left, top right, bottom right, bottom left). */
@@ -33,7 +37,7 @@ export class HonkCorner {
     const b = this.board = new THREE.Group(), pole = M(0x3d434b, 0.45); for (const e of [-1, 1]) { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 5, 10), pole); p.position.set(e * W * 0.32, 2.5, -0.25); b.add(p); } const back = new THREE.Mesh(new THREE.BoxGeometry(W + 0.5, H + 1.5, 0.3), M(0x15171b)); back.position.set(0, 5 + H / 2, -0.2); b.add(back);
     const head = new THREE.Mesh(new THREE.PlaneGeometry(W, 0.85), new THREE.MeshBasicMaterial({ map: canvas(1024, 120, (g) => { g.fillStyle = '#c8202c'; g.fillRect(0, 0, 1024, 120); g.fillStyle = '#fff'; g.font = '900 72px system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('TROY ROBERTSON \u00b7 TEAM HONK', 512, 64, 980); }) })); head.position.set(0, 5 + H + 0.15, 0); b.add(head);
     this.screen = new THREE.Mesh(new THREE.PlaneGeometry(W, H), new THREE.MeshBasicMaterial({ map: canvas(640, 360, (g) => { g.fillStyle = '#10203a'; g.fillRect(0, 0, 640, 360); g.fillStyle = '#fff'; g.font = '800 58px system-ui, sans-serif'; g.textAlign = 'center'; g.fillText('HONK FOR CHANGE', 320, 170, 600); g.font = '500 30px system-ui, sans-serif'; g.fillText('Come closer to watch', 320, 230); }) })); this.screen.position.set(0, 4.62 + H / 2, 0); b.add(this.screen); this.group.add(b);
-    const box = this.box = document.createElement('div'); box.id = 'honk-tv'; box.hidden = true; const bar = this.bar = document.createElement('div'); bar.id = 'honk-bar'; bar.hidden = true; const btn = (t, f) => { const q = document.createElement('button'); q.type = 'button'; q.textContent = t; q.addEventListener('click', f); bar.append(q); return q; }; btn('Honk', () => this.honk()); this.snd = btn('Video sound on', () => { this.loud = !this.loud; this.cmd(this.loud ? 'unMute' : 'mute'); this.snd.textContent = this.loud ? 'Video sound off' : 'Video sound on'; }); btn('Next video', () => this.cmd('nextVideo')); this.view.after(box); document.body.append(bar); // the player sits on the 3D picture, under every button
+    const box = this.box = document.createElement('div'); box.id = 'honk-tv'; box.hidden = true; const bar = this.bar = document.createElement('div'); bar.id = 'honk-bar'; bar.hidden = true; const btn = (t, f) => { const q = document.createElement('button'); q.type = 'button'; q.textContent = t; q.addEventListener('click', f); bar.append(q); return q; }; this.note = document.createElement('p'); this.note.hidden = true; bar.append(this.note); btn('Honk', () => this.honk()); this.snd = btn('Video sound on', () => { this.loud = !this.loud; this.cmd(this.loud ? 'unMute' : 'mute'); this.cmd('playVideo'); this.snd.textContent = this.loud ? 'Video sound off' : 'Video sound on'; }); btn('Next video', () => { this.cmd('nextVideo'); this.cmd('playVideo'); }); this.view.after(box); document.body.append(bar); // the player sits on the 3D picture, under every button
   }
   cmd(func, args = []) { this.frame?.contentWindow?.postMessage(JSON.stringify({ event: 'command', func, args, id: 'honk' }), YT); }
   /** The crowd answers a honk. */
@@ -49,7 +53,7 @@ export class HonkCorner {
   }
   hide() { this.group.visible = false; this.where = null; if (this.box) { this.box.hidden = this.bar.hidden = true; this.frame?.remove(); this.frame = null; this.loud = false; this.snd.textContent = 'Video sound on'; } }
   update(dt, x, z) {
-    if (!ON) return; this.age += dt; if (this.age > 1) { this.age = 0; const c = onCorner(this.now()), p = c && this.geo.toMeters(c.lat, c.lon), here = p && Math.hypot(p.x - x, p.z - z) < 420 ? c : null; if (!here) { if (this.where) this.hide(); } else if (this.where !== here) { this.hide(); if (this.place(here)) { this.where = here; this.group.visible = true; } } }
+    if (!ON) return; this.age += dt; if (this.age > 1) { this.age = 0; const q = cornerNear((a, b) => this.geo.toMeters(a, b), x, z, this.now()), here = q?.c || null; if (q && this.man) { this.man.visible = this.sign.visible = q.staffed; for (const g of this.crowd) g.visible = q.staffed; this.note.hidden = q.staffed; this.note.textContent = whereIsHe(this.now()); } if (!here) { if (this.where) this.hide(); } else if (this.where !== here) { this.hide(); if (this.place(here)) { this.where = here; this.group.visible = true; this.age = 9; } } }
     if (!this.where) return; const b = this.at; for (const q of this.signs?.pool || []) if (q.g.visible && Math.hypot(q.g.position.x - b.x, q.g.position.z - b.z) < 45) q.g.visible = false;
     const d = Math.hypot(b.x - x, b.z - z); this.cheer = Math.max(0, this.cheer - dt); this.t = (this.t || 0) + dt; if (d < 160) { animateHuman(this.man, dt, 0, 0); const wave = Math.sin(this.t * 2.4), f = 0.42; this.sign.position.set(b.x + Math.sin(b.yaw) * f, this.man.position.y + 1.18 + wave * 0.04, b.z + Math.cos(b.yaw) * f); this.sign.rotation.z = wave * 0.05; for (const a of this.man.userData.rig.arms) { a.sh.rotation.set(-0.75, 0, a.side * 0.35); a.elbow.rotation.x = -0.75; } for (const g of this.crowd) g.position.y = g.userData.y + (this.cheer ? Math.abs(Math.sin(this.t * 7 + g.userData.n)) * 0.22 : 0); }
     this.tv(d);
@@ -57,7 +61,7 @@ export class HonkCorner {
   /** Lays the YouTube player over the board while you can see it; the 3D screen itself shows a card. */
   tv(d) {
     this.bar.hidden = d > NEAR; let ok = d < NEAR; const pts = []; if (ok) { this.camera.updateMatrixWorld(); this.board.updateMatrixWorld(true); this.v.setFromMatrixPosition(this.camera.matrixWorld); if (this.board.worldToLocal(this.v).z < 1) ok = false; for (const [px, py] of [[-W / 2, H / 2], [W / 2, H / 2], [W / 2, -H / 2], [-W / 2, -H / 2]]) { this.v.set(px, py, 0.02).applyMatrix4(this.screen.matrixWorld).project(this.camera); if (this.v.z > 1 || Math.abs(this.v.x) > 3 || Math.abs(this.v.y) > 3) ok = false; pts.push({ x: (this.v.x + 1) / 2 * innerWidth, y: (1 - this.v.y) / 2 * innerHeight }); } }
-    this.box.hidden = !ok; if (!ok) return; if (!this.frame) { const f = this.frame = document.createElement('iframe'); f.title = 'Troy Robertson and Team Honk on YouTube'; f.allow = 'autoplay; encrypted-media'; f.referrerPolicy = 'strict-origin-when-cross-origin'; f.src = `${YT}/embed/${VIDEOS[0]}?autoplay=1&mute=1&loop=1&playlist=${VIDEOS.slice(1).concat(VIDEOS[0]).join(',')}&controls=0&playsinline=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`; this.box.append(f); }
+    this.box.hidden = !ok; if (!ok) return; if (!this.frame) { const f = this.frame = document.createElement('iframe'); f.title = 'Troy Robertson and Team Honk on YouTube'; f.allow = 'autoplay; encrypted-media'; f.referrerPolicy = 'strict-origin-when-cross-origin'; f.src = `${YT}/embed/${VIDEOS[0]}?autoplay=1&mute=1&loop=1&playlist=${VIDEOS.slice(1).concat(VIDEOS[0]).join(',')}&controls=0&playsinline=1&rel=0&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`; this.box.append(f); f.addEventListener('load', () => { for (const t of [300, 1200, 3000, 6000]) setTimeout(() => { if (this.frame !== f) return; f.contentWindow?.postMessage(JSON.stringify({ event: 'listening', id: 'honk', channel: 'widget' }), YT); this.cmd('playVideo'); }, t); }); }
     this.box.style.transform = onto(PW, PH, pts);
   }
 }

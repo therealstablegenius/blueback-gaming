@@ -10,7 +10,7 @@ export const GRID = Object.freeze({ lat0: 38.82, lon0: -94.784, dLat: 0.004, dLo
 export const CORE = Object.freeze({ c0: 44, c1: 47, r0: 67, r1: 73 });
 export const inCore = (c, r) => c >= CORE.c0 && c <= CORE.c1 && r >= CORE.r0 && r <= CORE.r1;
 export const DISTRICTS = Object.freeze([
-  ['18th-vine', '18th & Vine', 39.091232, -94.563359], ['27th-prospect', '27th & Prospect', 39.077094, -94.55248],
+  ['18th-vine', '18th & Vine', 39.091232, -94.563359], ['27th-prospect', '27th & Prospect', 39.077094, -94.55248], ['35th-prospect', '35th & Prospect', 39.06262, -94.55324],
   ['ivanhoe', 'Ivanhoe', 39.0585, -94.559], ['oak-park', 'Oak Park', 39.055, -94.543], ['blue-hills', 'Blue Hills', 39.029, -94.556],
   ['northeast', 'Historic Northeast', 39.111, -94.54], ['city-hall', 'Downtown · City Hall', 39.0998, -94.5783], ['river-market', 'River Market', 39.109, -94.582],
   ['westport', 'Westport', 39.054, -94.594], ['plaza', 'Country Club Plaza', 39.042, -94.593], ['crossroads', 'Crossroads', 39.0912, -94.5815],
