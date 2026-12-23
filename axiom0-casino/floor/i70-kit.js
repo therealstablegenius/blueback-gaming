@@ -92,7 +92,7 @@ export async function loadRoadKit({ THREE, renderer, scene, camera, NIGHT, pos, 
       for (let i = 0; i < count; i++) { const q = first + i * 2; side > 0 ? idx.push(q, q + 1, q + 2, q + 1, q + 3, q + 2) : idx.push(q, q + 2, q + 1, q + 1, q + 2, q + 3); }
     }
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(n, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx);
-    const m = new THREE.Mesh(g, material); m.position.copy(origin); return m;
+    const m = new THREE.Mesh(g, material); m.position.copy(origin); m.receiveShadow = true; return m;
   }
   const chunks = new Map(), REACH = Math.ceil(1600 / CHUNK);
   // 6 m rows on straight road, 1.5 m rows where any two rows differ by more than 2 degrees, so tight bends have no corners in their lines
@@ -124,7 +124,7 @@ export async function loadRoadKit({ THREE, renderer, scene, camera, NIGHT, pos, 
       for (const name of ['position', 'normal']) { const a = geo.attributes[name], f = new Float32Array(a.count * 3); for (let i = 0; i < a.count; i++) { f[i * 3] = a.getX(i); f[i * 3 + 1] = a.getY(i); f[i * 3 + 2] = a.getZ(i); } geo.setAttribute(name, new THREE.BufferAttribute(f, 3)); }
       if (geo.attributes.uv.isInterleavedBufferAttribute) { const a = geo.attributes.uv, f = new Float32Array(a.count * 2); for (let i = 0; i < a.count; i++) { f[i * 2] = a.getX(i); f[i * 2 + 1] = a.getY(i); } geo.setAttribute('uv', new THREE.BufferAttribute(f, 2)); }
       geo.applyMatrix4(m.matrixWorld);
-      const im = new THREE.InstancedMesh(geo, skin.get(m.material.name), count); im.frustumCulled = false; group.add(im); owned.push(im); return im;
+      const im = new THREE.InstancedMesh(geo, skin.get(m.material.name), count); im.frustumCulled = false; im.receiveShadow = im.castShadow = true; group.add(im); owned.push(im); return im;
     });
   }
   const skin = new Map(mats(A.rail).map((m) => [m.name, tune(m)]));
@@ -134,16 +134,17 @@ export async function loadRoadKit({ THREE, renderer, scene, camera, NIGHT, pos, 
   let railAt = null;
   function updateRail(s, dir) {
     const at = Math.round(s / RAIL / 4) * 4, key = at * dir; if (key === railAt) return; railAt = key;
-    let near = 0, far = 0; const lo = dir > 0 ? at - 12 : at - 170, hi = dir > 0 ? at + 170 : at + 12, mid = at + dir * 6; // 45 m behind, 650 m ahead
-    for (let k = lo; k < hi; k++) {
+    let near = 0, far = 0, cast = 0; const lo = dir > 0 ? at - 12 : at - 170, hi = dir > 0 ? at + 170 : at + 12, mid = at + dir * 6; // 45 m behind, 650 m ahead
+    for (let n = 0; n < hi - lo; n++) { // nearest first, so the ones past the reach of the sun's shadows can be left out of them
+      const k = dir > 0 ? lo + n : hi - 1 - n;
       if (k * RAIL < -150 || k * RAIL > length + 60 || onBridge(k * RAIL)) continue;
       for (const side of [1, -1]) {
         pos(k * RAIL, side * (P.rail + 0.4), 0, a3); pos((k + 1) * RAIL, side * (P.rail + 0.4), 0, b3); if (side > 0) { v3.copy(a3); a3.copy(b3); b3.copy(v3); } // panel runs +X with its face to the road
         ax.subVectors(b3, a3); az.crossVectors(ax, UP).normalize(); ax.divideScalar(RAIL); m4.makeBasis(ax, UP, az).setPosition(a3.x, -0.04, a3.z);
-        if (Math.abs(k - mid) < NEAR / 2 && near < NEAR * 2) { for (const im of railNear) im.setMatrixAt(near, m4); near++; } else if (far < FAR * 2) { for (const im of railFar) im.setMatrixAt(far, m4); far++; }
+        if (Math.abs(k - mid) < NEAR / 2 && near < NEAR * 2) { for (const im of railNear) im.setMatrixAt(near, m4); near++; } else if (far < FAR * 2) { for (const im of railFar) im.setMatrixAt(far, m4); far++; if (n * RAIL < 190) cast = far; }
       }
     }
-    for (const im of railNear) { im.count = near; im.instanceMatrix.needsUpdate = true; } for (const im of railFar) { im.count = far; im.instanceMatrix.needsUpdate = true; }
+    for (const im of railNear) { im.count = near; im.instanceMatrix.needsUpdate = true; } for (const im of railFar) { im.count = far; im.instanceMatrix.needsUpdate = true; im.onBeforeShadow = () => { im.count = cast; }; im.onAfterShadow = () => { im.count = far; }; }
   }
 
   /* ---- right-of-way grass, locked to the world while its plane follows the car */
@@ -153,7 +154,7 @@ export async function loadRoadKit({ THREE, renderer, scene, camera, NIGHT, pos, 
   const TURF = `vec2 w = vKitW.xz; vec3 wide = texture2D(map, w * .083).rgb; float m = kitN(w / 41.) * .6 + kitN(w / 7.) * .4;
    vec3 g = mix(diffuseColor.rgb, diffuse * wide, .4); g *= mix(vec3(.72, .80, .66), vec3(1.30, 1.18, .98), m); diffuseColor.rgb = g;`;
   patch(grassMat, 'i70-grass', '', `{ ${TURF} }`);
-  const grass = new THREE.Mesh(grassGeo, grassMat); grass.rotation.x = -Math.PI / 2; grass.renderOrder = 1; /* after the road, so covered ground is never shaded */ group.add(grass); owned.push(grassGeo, grassMat);
+  const grass = new THREE.Mesh(grassGeo, grassMat); grass.rotation.x = -Math.PI / 2; grass.receiveShadow = true; grass.renderOrder = 1; /* after the road, so covered ground is never shaded */ group.add(grass); owned.push(grassGeo, grassMat);
 
   /* ---- dirt and gravel at the pavement edges: strips of the same grass swept with each road chunk. Their outer borders are plain
    * turf, so they melt into the plane below; kitD is metres right of the centreline, straight from the sweep. */
@@ -170,13 +171,13 @@ export async function loadRoadKit({ THREE, renderer, scene, camera, NIGHT, pos, 
       for (let i = 0; i < rows; i++) { const q = first + i * 2; side > 0 ? idx.push(q, q + 1, q + 2, q + 1, q + 3, q + 2) : idx.push(q, q + 2, q + 1, q + 1, q + 2, q + 3); }
     }
     const g = new THREE.BufferGeometry(); for (const [k, a, size] of [['position', p, 3], ['normal', n, 3], ['uv', uv, 2], ['kitD', kd, 1]]) g.setAttribute(k, new THREE.Float32BufferAttribute(a, size)); g.setIndex(idx);
-    const m = new THREE.Mesh(g, vergeMat); m.position.copy(o); m.renderOrder = 0.5; return m; // after the road, before the turf
+    const m = new THREE.Mesh(g, vergeMat); m.position.copy(o); m.receiveShadow = true; m.renderOrder = 0.5; return m; // after the road, before the turf
   }
 
   /* ---- advance guide sign, eastbound: one mile (55 m here) before Exit 4B, the second Kansas City exit */
   const sign = A.sign.scene, SIGN_S = (4.42 - 1) * scale; { const a = pos(SIGN_S, P.rail + 4.1, -0.05, new THREE.Vector3()), b = pos(SIGN_S - 1, P.rail + 4.1, 0, new THREE.Vector3()); sign.position.copy(a); sign.rotation.y = Math.atan2(b.x - a.x, b.z - a.z) - 0.05; }
   const signFace = mats(A.sign).find((m) => /sheeting/i.test(m.name)); if (!signFace) throw new Error('sign face material missing');
-  mats(A.sign).forEach(tune); signFace.emissive.set(0xffffff); signFace.emissiveMap = signFace.map; signFace.emissiveIntensity = 0; group.add(sign);
+  mats(A.sign).forEach(tune); signFace.emissive.set(0xffffff); signFace.emissiveMap = signFace.map; signFace.emissiveIntensity = 0; sign.traverse((m) => { if (m.isMesh) m.castShadow = m.receiveShadow = true; }); group.add(sign);
   const steel = [...skin.values()].find((m) => /galvanized/i.test(m.name)).clone(); owned.push(steel);
 
   /* ---- the game's own exit gantries and mile markers get the same sheeting and the kit's steel (materials only) */
@@ -184,7 +185,7 @@ export async function loadRoadKit({ THREE, renderer, scene, camera, NIGHT, pos, 
   for (const { g, panel } of legacy.panels) retro.push({ mesh: panel, group: g, old: panel.material, mat: null });
   const posts = []; for (const { g } of legacy.panels) g.traverse((m) => { if (m.isMesh && m.material === legacy.postMat) posts.push(m); });
   let on = false;
-  function sheeting(r) { if (!r.old.map) return null; const m = new THREE.MeshStandardMaterial({ map: r.old.map, emissive: 0xffffff, emissiveMap: r.old.map, emissiveIntensity: 0.25, roughness: 0.55 }); owned.push(m); return m; }
+  function sheeting(r) { if (!r.old.map) return null; const m = new THREE.MeshStandardMaterial({ map: r.old.map, emissive: 0xffffff, emissiveMap: r.old.map, emissiveIntensity: 0.25, roughness: 0.55, shadowSide: THREE.DoubleSide }); owned.push(m); return m; }
   const eye = new THREE.Vector3(), fwd = new THREE.Vector3(), to = new THREE.Vector3(), face = new THREE.Vector3(), signs = [{ mesh: sign, group: sign, mat: signFace, y: 3.8 }];
   function updateSigns(player) {
     if (player) { eye.copy(player.position).setY(0.75); fwd.set(0, 0, 1).applyQuaternion(player.quaternion); } else { eye.copy(camera.position); camera.getWorldDirection(fwd); }

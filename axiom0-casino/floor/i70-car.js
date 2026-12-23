@@ -143,7 +143,7 @@ export function createPlayerCar({ THREE, NIGHT }) {
   function pose() { const w = (detail ? full : light).userData.wheels; [[-1, WHEELS.front], [1, WHEELS.front], [-1, WHEELS.rear], [1, WHEELS.rear]].forEach(([s, z], i) => { e.set(s * roll, (z > 0 ? turn : 0) + (s < 0 ? Math.PI : 0), 0); w.setMatrixAt(i, m4.compose(p.set(s * WHEELS.x, WHEELS.r, z), qn.setFromEuler(e), one)); }); w.instanceMatrix.needsUpdate = true; }
   pose();
   return {
-    root, materials, get sky() { return env; }, get detail() { return detail; },
+    root, materials, shadow, get sky() { return env; }, get detail() { return detail; },
     dress(group, color) { group.clear(); paint.color.set(color); last = 0; group.add(root); return group; },
     setDetail(on) {
       if (on === detail) return; if (on && !full) { full = make(true); env = sky(); root.add(full); }

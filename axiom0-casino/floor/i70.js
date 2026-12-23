@@ -16,6 +16,7 @@ import { createTownBuildings } from './i70-buildings.js';
 import { createPlayerCar } from './i70-car.js';
 import { createPlayerBike } from './i70-bike.js';
 import { createFleet } from './i70-fleet.js';
+import { SHADOW, createSunShadow, shades } from './i70-sun.js';
 import { createTrees } from './i70-trees.js';
 import { createTowers } from './i70-towers.js';
 import { archGeometry } from './stl-landmarks.js';
@@ -56,6 +57,7 @@ const SKY = new THREE.Color(NIGHT ? 0x0b1020 : 0x9cc4e4); scene.background = SKY
 // Diffuse moon/sky and ground bounce: retain night contrast without crushing dark surfaces.
 scene.add(new THREE.HemisphereLight(NIGHT ? 0x9aacc8 : 0xdfefff, NIGHT ? 0x414650 : 0x56603a, NIGHT ? 0.85 : 1.1));
 const sun = new THREE.DirectionalLight(NIGHT ? 0xb5c6e5 : 0xfff2d8, NIGHT ? 0.55 : 2.0); sun.position.set(-300, 500, 200); scene.add(sun); scene.add(sun.target);
+const sunShadow = createSunShadow({ THREE, renderer, sun }); // off until the high-graphics look is on, by day (loadKit)
 
 /* ---------------- ground + road */
 // The ground is cut into 125 m squares: as two 6 km triangles its depth was so coarse that it could draw over the road.
@@ -317,7 +319,7 @@ function spawn(c, ps, far) {
 }
 const TROOPER_MILES = [9.5, 23, 41.5, 56, 72.5, 90.5, 108, 121.5, 137.5, 152, 168.5, 186, 201.5, 215.5, 233.5, 243.5];
 const troopers = TROOPER_MILES.map((m, i) => { const mesh = makeTrooper(); scene.add(mesh); return { mesh, home: m * S, s: m * S, r: 3.6, dir: i % 2 ? 1 : -1, v: 0, state: 'parked' }; });
-const fleet = createFleet({ THREE, NIGHT, scene, traffic, troopers, colors: COLORS }); // what they look like (i70-fleet.js)
+const fleet = createFleet({ THREE, NIGHT, scene, traffic, troopers, colors: COLORS, sun: sunShadow }); // what they look like (i70-fleet.js)
 scene.onBeforeRender = (_r, _s, cam) => fleet.update(cam); // whatever camera draws, just before it draws
 
 /* ---------------- audio: engine, radar detector, siren */
@@ -566,6 +568,8 @@ function updateWorld() {
   updateTrees(st.s); townBuildings.update(center(st.s));
   const c = center(st.s); ground.position.set(c.x, -0.05, c.z);
   sun.position.set(c.x - 300, 500, c.z + 200); sun.target.position.set(c.x, 0, c.z);
+  if (sunShadow.on) sunShadow.update(pos(st.s + (player ? st.dir : 1) * SHADOW.ahead, 0));
+  playerCar.shadow.visible = playerBike.shadow.visible = !(player && sunShadow.covers(player.position)); // one shadow each, never two
 }
 function cameraFollow(dt) {
   const f = frame(st.s).t.clone().multiplyScalar(st.dir), bike = st.veh === 'bike';
@@ -606,12 +610,13 @@ requestAnimationFrame(loop);
 
 /* ---------------- high graphics: the photoreal road kit (i70-kit.js). Looks only; it reads st and never writes it.
  * Desktops that can take it load it when the page is idle. Phones, slow machines and any failed file keep the look above. */
-let kit = null; const gfx = { tier: 'low', state: 'original', error: null };
+let kit = null; const gfx = { tier: 'low', state: 'original', error: null, shadows: 'off' };
 let watch = null; // slowWatch: sustained slow frames after the switch
-function dropKit(why, error = null) { gfx.state = why; gfx.error = error && String(error.message || error); const k = kit; kit = null; townBuildings.setDetail(false); playerCar.setDetail(false); playerBike.setDetail(false); fleet.setDetail(false); trees.setDetail(false); towers.setDetail(false); try { k?.dispose(); } catch { /* the original look is already back */ } }
+function dropKit(why, error = null) { gfx.state = why; gfx.error = error && String(error.message || error); const k = kit; kit = null; townBuildings.setDetail(false); playerCar.setDetail(false); playerBike.setDetail(false); fleet.setDetail(false); trees.setDetail(false); towers.setDetail(false); sunShadow.set(false); try { k?.dispose(); } catch { /* the original look is already back */ } }
 function kitFrame(raw) {
   try { kit.update(st, player); } catch (e) { console.warn('I-70 road kit stopped; original look restored.', e.message); return dropKit('failed', e); }
   if (params.get('quality') === 'high' || !watch.frame(raw)) return; // raw is the real frame time; only dt is capped
+  if (sunShadow.on) { sunShadow.set(false); gfx.shadows = 'too slow'; watch.skipNext(); try { sessionStorage.setItem('bb-i70-sun', 'off'); } catch { /* */ } return; } // first the shadows go, and only then the rest
   try { sessionStorage.setItem('bb-i70-gfx', 'low'); } catch { /* */ } dropKit('too slow'); // for the rest of this visit
 }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) watch?.skipNext(); });
@@ -624,11 +629,13 @@ async function loadKit() {
     if (gfx.tier !== 'high') return;
     gfx.state = 'loading';
     const k = await loadRoadKit({ THREE, renderer, scene, camera, NIGHT, pos, center, length: L, scale: S, rivers: RIVERS, legacy: { roads, ground, postMat, panels: [...gantries, ...markers.map((m) => ({ g: m.g, panel: m.plate }))] } });
-    try { k.apply(); k.update(st, player); const ready = renderer.compileAsync(scene, camera); k.revert(); await ready; k.apply(); } // shaders compile off to the side, then one switch
+    let casts = !NIGHT && params.get('shadows') !== 'off'; try { casts &&= sessionStorage.getItem('bb-i70-sun') !== 'off'; } catch { /* */ } if (casts) for (const o of [...gantries, ...markers, ...boards]) shades(o.g);
+    try { k.apply(); k.update(st, player); sunShadow.set(casts); const ready = renderer.compileAsync(scene, camera); k.revert(); sunShadow.set(false); await ready; k.apply(); } // shaders compile off to the side, then one switch
     catch (e) { k.dispose(); throw e; }
     watch = slowWatch(); kit = k; gfx.state = 'high'; townBuildings.setDetail(true); playerCar.setDetail(true); playerBike.setDetail(true, playerCar.sky); fleet.setDetail(true, playerCar.sky); trees.setDetail(true); towers.setDetail(true);
+    if (casts) { shades(playerCar.root, { open: true }); shades(playerBike.root, { open: true }); sunShadow.set(true); gfx.shadows = 'on'; }
   } catch (e) { console.warn('I-70 road kit unavailable; original look kept.', e.message); dropKit('failed', e); }
 }
 { const idle = () => (window.requestIdleCallback ? requestIdleCallback(loadKit, { timeout: 2500 }) : setTimeout(loadKit, 400)); document.readyState === 'complete' ? idle() : addEventListener('load', idle, { once: true }); }
 if (coarse || params.has('touch')) document.body.classList.add('touch');
-window.I70 = { towns, townBuildings, playerCar, playerBike, fleet, trees, towers, gfx, get kit() { return kit; }, gpsAtMile, st, start, startTrip, rideOut, get radar() { return RADAR; }, MODES, tryExit, openStop, troopers, traffic, frame, pos, S, step: (dt) => step(dt), STOPS, EXITS };
+window.I70 = { towns, townBuildings, playerCar, playerBike, fleet, trees, towers, gfx, sunShadow, get kit() { return kit; }, gpsAtMile, st, start, startTrip, rideOut, get radar() { return RADAR; }, MODES, tryExit, openStop, troopers, traffic, frame, pos, S, step: (dt) => step(dt), STOPS, EXITS };

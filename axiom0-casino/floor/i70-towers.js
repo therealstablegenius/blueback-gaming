@@ -81,6 +81,6 @@ export function createTowers({ THREE, NIGHT, stops, groups, small, anisotropy = 
   const sheet = towerSheet(stops), map = new THREE.CanvasTexture(paintSheet(sheet, small ? 0.5 : 0.75)); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = anisotropy;
   const material = new THREE.MeshStandardMaterial({ map, vertexColors: true, roughness: 0.5, metalness: 0.05 });
   const shape = (i, detail) => { const d = buildTower(stops[i], i, sheet, detail, NIGHT), g = new THREE.BufferGeometry(); for (const [k, n] of [['position', 3], ['normal', 3], ['uv', 2], ['color', 3]]) g.setAttribute(k, new THREE.Float32BufferAttribute(d[k], n)); g.setIndex(d.index); return g; };
-  const light = stops.map((_, i) => shape(i, false)), full = [], meshes = groups.map((g, i) => { const m = new THREE.Mesh(light[i], material); m.name = 'i70-tower-' + stops[i].exit; g.add(m); return m; }); let detail = false;
+  const light = stops.map((_, i) => shape(i, false)), full = [], meshes = groups.map((g, i) => { const m = new THREE.Mesh(light[i], material); m.name = 'i70-tower-' + stops[i].exit; m.castShadow = m.receiveShadow = true; g.add(m); return m; }); let detail = false;
   return { meshes, material, get detail() { return detail; }, setDetail(on) { if (on === detail) return; detail = on; meshes.forEach((m, i) => { m.geometry = on ? (full[i] ??= shape(i, true)) : light[i]; }); } };
 }

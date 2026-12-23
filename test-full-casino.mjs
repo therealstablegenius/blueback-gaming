@@ -140,6 +140,19 @@ test('I-70 traffic and trooper cars: the old lengths and widths, no random numbe
  const game=readFileSync(floor+'i70.js','utf8');for(const line of ["for (let i = 0; i < 34; i++) { const semi = i % 4 === 0,","len: semi ? 15 : 4.6, dir: i % 2 ? 1 : -1, r: 0, s: 0, v: 0, on: false","c.dir = Math.random() < 0.55 ? st.dir : -st.dir; c.r = Math.random() < 0.6 ? LANE_OUT : LANE_IN; if (c.semi) c.r = LANE_OUT;","c.v = c.semi ? 24 + Math.random() * 4 : 27 + Math.random() * 7;","(st.veh === 'bike' ? 1.5 : 1.95) && Math.abs(c.s - st.s) < c.len / 2 + 2.3) crash(c);","bar.red.emissiveIntensity = flash * 3; bar.blue.emissiveIntensity = (1 - flash) * (t.state === 'chase' ? 3 : 0);","scene.onBeforeRender = (_r, _s, cam) => fleet.update(cam);"])assert.ok(game.includes(line),line);
  assert.ok(!/highway patrol|state patrol|missouri/i.test(src.replace(/\/\*[\s\S]*?\*\//g,'')),'no real agency on the cars');
 });
+test('I-70 sun shadows: they stand still as the car moves, fade before the edge, stay with the desktop day look and never touch the drive',async()=>{
+ const floor='axiom0-casino/floor/',src=readFileSync(floor+'i70-sun.js','utf8'),S=await import('data:text/javascript;base64,'+Buffer.from(src).toString('base64')),A=S.sunAxes([-300,500,200]),dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],step=S.SHADOW.half*2/S.SHADOW.size;
+ for(const [a,b,v] of [['x','x',1],['y','y',1],['z','z',1],['x','y',0],['x','z',0],['y','z',0]])assert.ok(Math.abs(dot(A[a],A[b])-v)<1e-12);
+ // wherever the car is, the map has moved by whole shadow pixels, and never far from where it was asked to be
+ for(let i=0;i<4000;i++){const p=[i*1.37,0,-i*.61],c=S.snapped(p,A);for(const k of ['x','y']){const n=dot(c,A[k])/step;assert.ok(Math.abs(n-Math.round(n))<1e-5);assert.ok(Math.abs(dot(c,A[k])-dot(p,A[k]))<=step/2+1e-9);}}
+ for(const [f,want] of [['i70.js',"shades(playerCar.root, { open: true }); shades(playerBike.root, { open: true })"],['i70-fleet.js','plain = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide })']])assert.ok(readFileSync(floor+f,'utf8').includes(want),'vehicles have no floor, so both sides must stop the light: '+f);
+ assert.equal(S.strength([0,0,0],[0,0,0],A),1);assert.equal(S.strength([200,0,0],[0,0,0],A),0);assert.ok(S.SHADOW.fade<1);
+ // the car itself and everything for 100 m ahead is in full shadow strength, whichever way the road runs
+ for(let a=0;a<360;a+=5)for(const [ahead,least] of [[-S.SHADOW.ahead,.95],[0,1],[50,.95]]){const r=a*Math.PI/180;assert.ok(S.strength([Math.cos(r)*ahead,0,Math.sin(r)*ahead],[0,0,0],A)>=least,a+' '+ahead);}
+ assert.doesNotMatch(src,/Math\.random|fetch\(|localStorage|\bst\.|import /);
+ const game=readFileSync(floor+'i70.js','utf8');assert.match(game,/let casts = !NIGHT && params\.get\('shadows'\) !== 'off'/);assert.equal(game.match(/sunShadow\.set\((true|casts)\)/g).length,2,'only the high look turns them on');assert.match(game,/sun\.position\.set\(c\.x - 300, 500, c\.z \+ 200\)/,'same sun');
+ assert.match(game,/playerCar\.shadow\.visible = playerBike\.shadow\.visible = !\(player && sunShadow\.covers\(player\.position\)\)/);assert.match(readFileSync(floor+'i70-fleet.js','utf8'),/if \(d < 260 && !real\)/,'one shadow each');
+});
 test('I-70 never folds: every bend is wider than the road, both ways, and no stretch comes near another',async()=>{
  const dir=mkdtempSync(join(tmpdir(),'i70-')),file=join(dir,'i70-route.mjs');writeFileSync(file,readFileSync('axiom0-casino/floor/i70-route.js','utf8'));const R=await import(pathToFileURL(file).href),S=55,L=250.06*S,RAIL=22.4,STEP=.5,road=[];
  for(let s=-200;s<=L+200;s+=STEP){const p=R.gamePointAtMile(s/S,S),t=R.gameTangentAtMile(s/S,S);assert.ok(Math.abs(Math.hypot(t.x,t.z)-1)<1e-12);road.push([p.x,p.z,t.x,t.z]);}
