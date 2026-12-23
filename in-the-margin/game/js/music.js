@@ -5,12 +5,15 @@
 // songs stream from official YouTube uploads in a small visible card, and if
 // YouTube refuses to play, the card says so — it never pretends.
 // Tap ♪ MUSIC to start; tap again while it plays to move to the next artist;
-// the card's ✕ stops it. The full bench: Tech N9ne, Rich The Factor, Fat Tone,
-// The Popper, The P.A.S.E.O., Nelly, Zeus Rebel Waters, E-40, Lil Boosie, UGK,
-// Too $hort, Amy Winehouse, and the Devil's Rejects soundtrack.
+// the card's ✕ stops it. The rotation opens with Howard's Kansas City Top 10
+// (2026-12-23), in his order: Tech N9ne, Fat Tone, Rich The Factor, Ron Ron,
+// Janelle Monáe, Krizz Kaliko, CES Cru, Joey Cool, Mac Lethal, KC Young Boss —
+// then the rest of the Troost bench: The Popper, The P.A.S.E.O., Nelly, Zeus
+// Rebel Waters, E-40, Lil Boosie, UGK, Too $hort, Amy Winehouse, and the
+// Devil's Rejects soundtrack.
 import { createJukebox, ARTISTS, pickFor } from "./bb-music.js";
 
-const ORDER = ["techN9ne", "rich", "fatTone", "popper", "paseo", "nelly", "zeus", "e40", "boosie", "ugk", "tooShort", "amy", "devilsRejects"]
+const ORDER = ["techN9ne", "fatTone", "rich", "ronRon", "janelle", "krizz", "cesCru", "joeyCool", "macLethal", "kcYoungBoss", "popper", "paseo", "nelly", "zeus", "e40", "boosie", "ugk", "tooShort", "amy", "devilsRejects"]
   .filter((k) => ARTISTS[k]);
 
 let jb = null;

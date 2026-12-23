@@ -25,6 +25,23 @@ export const ARTISTS = Object.freeze({
   amy: { name: 'Amy Winehouse', ids: ['TJAfLE39ZZ8', 'KUmZp8pR1uc'] },
   // The Devil's Rejects (2005) soundtrack — Lynyrd Skynyrd, Free Bird (official video). Plays on horseback chases.
   devilsRejects: { name: 'The Devil\u2019s Rejects soundtrack', ids: ['MQNRKX8GwPo'] },
+  // KC TOP 10 UPDATE (Howard's lineup, 2026-12-23). Every id below was checked against an official
+  // source on 2026-12-23 (Strange Music's own uploads, the artist's channel, or label/press embeds) —
+  // the module's rule stands: nothing guessed.
+  // Ron Ron — "Hey Honey" / "Throwbacc" (2009), his own video, the one The Pitch wrote up.
+  ronRon: { name: 'Ron Ron', ids: ['YH0DzQABHIc'] },
+  // Janelle Monáe — Tightrope (feat. Big Boi), official music video (WMG).
+  janelle: { name: 'Janelle Monáe', ids: ['pwnefUaKCbc'] },
+  // Krizz Kaliko — Way Out, Stay Alive (Strange Music official videos).
+  krizz: { name: 'Krizz Kaliko', ids: ['KYQG-q6_ra8', 'WMvewdbYIVI'] },
+  // CES Cru — When Worlds Collide, Juice (feat. Tech N9ne) (Strange Music official videos).
+  cesCru: { name: 'CES Cru', ids: ['4lzF4KKrbPQ', 'XUYVxtW-77g'] },
+  // Joey Cool — Kingdom (feat. Tech N9ne), Great Time (Strange Music official videos).
+  joeyCool: { name: 'Joey Cool', ids: ['0uKD5ekQbiI', 'PDTGXJ2YvP4'] },
+  // Mac Lethal — Fire Breather (official video).
+  macLethal: { name: 'Mac Lethal', ids: ['hiV-EQ9u_mg'] },
+  // KC Young Boss — Like Mike, Kc 2 Step (his channel's official videos).
+  kcYoungBoss: { name: 'KC Young Boss', ids: ['w21hr4yiyoM', 'b7MLOFTYhz4'] },
 });
 
 /** London and everywhere overseas (Dubai, the World Tour): Howard's list plus artists in the same vein. */
@@ -38,7 +55,7 @@ export function overseasLinks() {
 
 /** Who Ezmerelda puts on, by place. */
 export const PLACE_PICKS = Object.freeze({
-  kc: ['techN9ne', 'rich'], stl: ['nelly', 'zeus'], como: ['amy'], jc: ['amy'], sky: ['amy'], chase: ['devilsRejects'],
+  kc: ['techN9ne', 'fatTone', 'rich', 'ronRon', 'janelle', 'krizz', 'cesCru', 'joeyCool', 'macLethal', 'kcYoungBoss'], stl: ['nelly', 'zeus'], como: ['amy'], jc: ['amy'], sky: ['amy'], chase: ['devilsRejects'],
   ldn: OVERSEAS, dxb: OVERSEAS, tour: OVERSEAS, overseas: OVERSEAS,
 });
 
