@@ -782,7 +782,10 @@ export class KCMOStreetAtlasEngine {
     this._buildTruthAveCorridor();
     for (const w of this._waypoints) this.keepClear.push({ x: w.worldPos.x, z: w.worldPos.z, r: 10 });
 
-    if (useLiveOSM) {
+    let real = 0;
+    if (this.realHouses) { onProgress('Raising the real houses, block by block\u2026'); try { real = await this.realHouses(); } catch (err) { console.warn('[KCMOStreetAtlas] Real houses did not load; using the older buildings.', err.message); } }
+    if (real) { this.osmStatus = 'houses'; this.osmCount = real; }
+    else if (useLiveOSM) {
       onProgress('Streaming real Kansas City buildings from OpenStreetMap…');
       try { await this._streamLiveOpenStreetMapData(); this.osmStatus = 'live'; }
       catch (err) {
@@ -961,6 +964,7 @@ export class KCMOStreetAtlasEngine {
   }
 
   updateStreetSigns(x,z) {
+    if (this.osmStatus === 'houses') return; // the real corners have their own street blades
     if(!this.streetSignCells || !Number.isFinite(x) || !Number.isFinite(z)) return;
     if(this.lastSignPoint && Math.hypot(x-this.lastSignPoint.x,z-this.lastSignPoint.z)<8) return;
     this.lastSignPoint={x,z};

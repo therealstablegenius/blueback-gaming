@@ -39,9 +39,9 @@ await scenario('Truth Ave (short URL)', '/truth-ave', async (page) => {
   await page.click('#btn-start');
   await page.waitForFunction(() => TruthAve.state.phase === 'running', null, { timeout: 15000 });
   await page.waitForTimeout(2500);
-  const s = await page.evaluate(() => ({ phase: TruthAve.state.phase, tick: TruthAve.core.tick }));
+  const s = await page.evaluate(() => { const a = TruthAve.atlas, c = TruthAve.core; return { phase: TruthAve.state.phase, tick: c.tick, city: a.osmStatus, count: a.osmCount, walls: a.colliders.length, near: (a.liveCity?.addresses(c.x, c.z, 90) || []).slice(0, 3).map((q) => q.text).join(', ') }; });
   if (!(s.tick > 0)) throw Error('physics never ticked');
-  return `running, ${s.tick} physics ticks`;
+  return `running, ${s.tick} physics ticks; city: ${s.city}, ${s.count} buildings, ${s.walls} walls; near the start: ${s.near || 'no address yet'}`;
 });
 await scenario('Killa City Arena (short URL)', '/killa-city', async (page) => {
   await page.waitForURL(/\/casino-floor\/killa-city\.html/, { timeout: 15000 });

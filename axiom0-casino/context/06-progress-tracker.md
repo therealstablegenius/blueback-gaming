@@ -599,3 +599,8 @@ Passed 59 root tests, 22 mock adapter checks, 51 nested tests, 106 release tests
 - Same evening he directed: his Starliner-25 as the bus, reservations, tours every hour on the hour, Ezmerelda as narrator with real audio, arrival notices, and promoting Howard Rice on the tour. Built. Paid homes/farms and ad sales are not built; see `docs/history-tour.md`.
 - STILL OPEN: places with no position yet (`at: null`), a check on real phones.
 - Also built: `/book-tour` booking form, and Troy Robertson with Team Honk at 35th & Prospect (`kc-honk.js`, `deploy/test-honk-visual.mjs`); Howard reported Troy's verbal permission on 2026-12-22.
+## 2026-12-22 — Truth Ave: real houses and addresses in the mission map
+- Howard directed: real streets, houses and addresses from the 3D map in Truth Ave, and still alter reality.
+- Streets there were already Census lines. Now the mission map (28 squares) also stands on the same FEMA/ORNL outlines, houses and DOT addresses as `/kc-3d`: `missionBuildings` in `kc-grid.js` leaves out only what a road or a hand-made place covers; `atlas.realHouses` in `truth-ave.js`. If any square fails to load, the older OpenStreetMap/FEMA boxes come back.
+- Altered reality: real buildings bend as Howard gets within 85 m and inside Truth Ave (`bend` in `kc-live.js`). Feet stay put, so walls still match. Off with reduced motion.
+- Truth Ave itself, the Burning Spear row, the safe house, the Prospect stores and the relay spire are still invented places on the real map.

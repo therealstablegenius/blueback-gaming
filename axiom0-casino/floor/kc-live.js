@@ -48,8 +48,8 @@ export class LiveCity {
    * geo: makeGeodesic(...). skip(c, r): squares whose geometry already exists (their addresses still load).
    * onTile(tile)/offTile(tile): the game adds and removes roads and collisions. prepare(tile): async work first (hills).
    */
-  constructor(parent, geo, { materials, ring = 2, skip = () => false, onTile, offTile, prepare, shadows = false, detail = true, step, lift, omit, store, surfaceUV, mapFoliage } = {}) {
-    Object.assign(this, { geo, materials, ring, skip, onTile, offTile, prepare, shadows, detail, step, lift, omit, surfaceUV, mapFoliage });
+  constructor(parent, geo, { materials, ring = 2, skip = () => false, onTile, offTile, prepare, shadows = false, detail = true, step, lift, omit, store, surfaceUV, mapFoliage, options = () => null } = {}) {
+    this.options = options; Object.assign(this, { geo, materials, ring, skip, onTile, offTile, prepare, shadows, detail, step, lift, omit, surfaceUV, mapFoliage });
     this.group = new THREE.Group(); this.group.name = 'KC_LIVE_DISTRICTS'; parent.add(this.group);
     this.store = store || new TileStore((lat, lon) => geo.toMeters(lat, lon), { keep: (2 * ring + 1) ** 2 * 3 });
     this.live = new Map(); this.want = new Map(); this.ready = []; this.at = null; this.count = { buildings: 0, addresses: 0, streets: 0 };
@@ -69,7 +69,7 @@ export class LiveCity {
   build(tile, key = tile.c + ',' + tile.r) {
     const e = { tile, group: null };
     if (!this.skip(tile.c, tile.r)) {
-      const built = buildGeometry(tile, { height: tile.height, triangulate, detail: this.detail, step: this.step, lift: this.lift, omit: this.omit, mapFoliage: this.mapFoliage });
+      const built = buildGeometry(tile, { height: tile.height, triangulate, detail: this.detail, step: this.step, lift: this.lift, omit: this.omit, mapFoliage: this.mapFoliage, ...this.options(tile) });
       tile.colliders = built.colliders; tile.corners = streetCorners(tile.streets);
       e.group = new THREE.Group(); e.group.position.set(tile.origin.x, 0, tile.origin.z);
       for (const [k, l] of Object.entries(built.layers)) { const m = mesh(l, this.materials[k], this.surfaceUV?.(l, k, tile.origin)); const flat = k === 'road' || k === 'walk' || k === 'line' || k === 'white'; m.receiveShadow = this.shadows; m.castShadow = this.shadows && !flat; if (tile.height && flat) m.renderOrder = 1; e.group.add(m); }
@@ -99,6 +99,13 @@ export class LiveCity {
     if (!s) for (const q of ringTiles(t.c, t.r, 1).slice(1)) { tile = await this.store.load(q.c, q.r); s = tile && nearestOnStreets(tile.streets.filter((v) => v.cls <= 3), p.x, p.z); if (s) break; }
     return { x: s ? s.x : p.x, z: s ? s.z : p.z, yaw: s ? Math.atan2(-(p.x - s.x) || -s.dx, -(p.z - s.z) || -s.dz) : 0, along: s ? Math.atan2(s.dx, s.dz) : 0, street: s?.street.name || '' };
   }
+}
+
+/** Makes real buildings lean and ripple when amount rises above 0. Feet stay put, so walls and collisions still agree. */
+export function bend(mat, u) {
+  if (!mat || mat.userData.bends) return; mat.userData.bends = true; const was = mat.onBeforeCompile, key = mat.customProgramCacheKey.bind(mat);
+  mat.onBeforeCompile = (sh, r) => { was?.call(mat, sh, r); sh.uniforms.uBend = u.amount; sh.uniforms.uBendT = u.time; sh.vertexShader = 'uniform float uBend; uniform float uBendT;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n { float bY = clamp(position.y, 0., 9.); vec3 bW = (modelMatrix * vec4(position, 1.)).xyz; transformed.xz += uBend * bY * vec2(sin(bW.y * .55 + bW.z * .06 + uBendT * 1.7), cos(bW.y * .5 + bW.x * .06 + uBendT * 1.3)) * .15; }'); };
+  mat.customProgramCacheKey = () => key() + '|bend'; mat.needsUpdate = true;
 }
 
 /** Green street blades at real corners and house numbers at real address points. A fixed pool: textures never pile up. */

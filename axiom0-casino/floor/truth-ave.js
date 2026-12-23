@@ -57,7 +57,8 @@ import { ARTISTS, pickFor } from './bb-music.js';
 import { GATEWAYS, CITY_ORDER, tripMiles, leaveCity, takeArrival } from './truth-ave-travel.js';
 import { ESTATE } from './estates-data.js';
 import { ProspectMission } from './prospect-mission.js';
-import { LiveCity, StreetFurniture, kcMaterials, DISTRICTS, findPlace, tileAt, inCore, onGrid, KC_CREDIT } from './kc-live.js';
+import { missionBuildings } from './kc-grid.js';
+import { LiveCity, StreetFurniture, bend, kcMaterials, DISTRICTS, findPlace, tileAt, inCore, onGrid, KC_CREDIT } from './kc-live.js';
 import { createKCSky } from './kc-sky.js';
 import { AERO, aeroModel } from './aero-models.js';
 import { StreetPeople } from './kc-people.js';
@@ -116,13 +117,16 @@ function buildHighway() { // called once the save has loaded (it shows your esta
 /* The rest of Kansas City: every street, building and address outside the mission map, loaded around you (kc-live.js). */
 let liveFurniture = null, livePeople = null, liveSigns, liveHonk = null, riding = false, liveRide = null, liveModel = aeroModel(params.get('ride')) ? params.get('ride') : null;
 let dropIn = (() => { const m = /^(-?\d+\.\d+),(-?\d+\.\d+)$/.exec(params.get('at') || ''); if (!m || CITY.id !== 'kc') return null; const t = tileAt(+m[1], +m[2]); return onGrid(t.c, t.r) ? { lat: +m[1], lon: +m[2] } : null; })();
+const BEND = { amount: { value: 0 }, time: { value: 0 } };
 function startLiveCity() {
   if (params.get('live') === '0') return;
   const hall = atlas.latLonToMeters(39.0997, -94.5786);
   const live = new LiveCity(scene, atlas.geo, {
-    materials: kcMaterials(WINDOW_LIGHTS), ring: LOW ? 1 : 2, skip: inCore, shadows: !LOW, detail: !LOW,
+    materials: kcMaterials(WINDOW_LIGHTS), ring: LOW ? 1 : 2, skip: (c, r) => inCore(c, r) && !live.real, shadows: !LOW, detail: !LOW,
     omit: (b) => kcSkyline && Math.hypot(b.x - hall.x, b.z - hall.z) < 45, // our City Hall model stands here
+    options: (t) => (inCore(t.c, t.r) ? { roads: false, open: (x, z) => atlas._clear(x - 2, x + 2, z - 2, z + 2) && !live.landmarks.some((w) => x + 1.5 > w.minX && x - 1.5 < w.maxX && z + 1.5 > w.minZ && z - 1.5 < w.maxZ) } : null),
     onTile: (t) => {
+      if (inCore(t.c, t.r)) { t.signs = []; for (const c of t.colliders) if (c.tree) { c.live = t; atlas.colliders.push(c); core?.addCollider(c); } return; } // the mission map paves its own roads, and its walls are always up
       for (const s of t.streets) for (let i = 1; i < s.pts.length; i++) atlas.roadSegments.push({ streetName: s.name.toUpperCase(), x1: s.pts[i - 1].x, z1: s.pts[i - 1].z, x2: s.pts[i].x, z2: s.pts[i].z, width: s.width, arterial: s.arterial, localOSM: true, live: t });
       for (const c of t.colliders) { c.live = t; atlas.colliders.push(c); core?.addCollider(c); }
     },
@@ -131,6 +135,14 @@ function startLiveCity() {
       atlas.colliders = atlas.colliders.filter((c) => c.live !== t); core?.spatialIndex.removeWhere((c) => c.live === t);
     },
   });
+  /** Real houses for the mission map: every outline and address there, minus what a road or a landmark already covers. */
+  atlas.realHouses = async () => {
+    const jobs = []; for (let c = 44; c <= 47; c++) for (let r = 67; r <= 73; r++) jobs.push([c, r]); live.store.keep += jobs.length;
+    const got = (await Promise.race([Promise.all(jobs.map(([c, r]) => live.store.load(c, r))), new Promise((_, no) => setTimeout(() => no(Error('slow')), 25000))])).filter((t) => t && !t.missing.length);
+    if (got.length < jobs.length) throw Error(got.length + ' of ' + jobs.length + ' map squares'); live.landmarks = atlas.colliders.slice();
+    const { keep, boxes } = missionBuildings(got, atlas.roadSegments, { clear: (...b) => atlas._clear(...b), walls: live.landmarks }); let n = 0; for (const [t, list] of keep) n += list.length; if (n < 200) throw Error('only ' + n + ' buildings');
+    for (const [t, list] of keep) t.buildings = list; for (const b of boxes) atlas.addCollider({ ...b, tag: 'KC_HOUSE' }); live.mission = got; live.bend = BEND; live.real = true; return n; // held, so the squares are never fetched twice
+  };
   live.inMission = (x, z) => { const t = live.tileOf(x, z); return inCore(t.c, t.r); };
   atlas.liveCity = live; liveFurniture = new StreetFurniture(scene, live, LOW ? { corners: 3, numbers: 8 } : {}); livePeople = new StreetPeople(scene, live, { max: LOW ? 60 : 220, reach: LOW ? 90 : 130 }); liveSigns = new CitySigns(scene, live, { ground: () => 0, camera, low: LOW }); liveHonk = new HonkCorner(scene, camera, { canvas: renderer.domElement, geo: atlas.geo, near: (x, z, r) => live.near(x, z, r), ground: () => 0, signs: liveSigns });
   atlas.federalBuildings = async () => { // OpenStreetMap is down: raise the mission map from FEMA/ORNL outlines instead
@@ -2115,6 +2127,10 @@ function animate() {
     const p = vehicles?.driving || core; atlas.liveCity.update(p.x, p.z); liveFurniture.update(p.x, p.z); livePeople.update(dt, p.x, p.z); liveSigns.update(dt, p.x, p.z); liveHonk.update(dt, p.x, p.z);
     const g = atlas.groundMesh; if (Math.hypot(p.x - g.position.x, p.z - g.position.z) > 900) g.position.set(Math.round(p.x / 100) * 100, 0, Math.round(p.z / 100) * 100);
   }
+  if (atlas.liveCity?.real) {
+    if (state.phase !== 'running') atlas.liveCity.update(camera.position.x, camera.position.z);
+    const near = howard.active ? Math.max(0, 1 - howard.dist / 85) : 0, want = reducedMotion ? 0 : Math.max(near, state.inTruth ? 0.8 : 0); BEND.amount.value += (want - BEND.amount.value) * Math.min(1, dt * 1.5); BEND.time.value += dt; // the real city bends when he is near
+  }
   if (atlas.fountainWater) atlas.fountainWater.material.emissiveIntensity = 0.5 + Math.sin(t * 2) * 0.15;
 
   if (state.phase === 'intro' || state.phase === 'loading') {
@@ -2481,6 +2497,7 @@ async function boot() {
     } catch { composer = null; }
   }
   if (atlas.liveCity) Object.assign(atlas.liveCity.materials, { road: atlas.mats.asphalt, walk: atlas.mats.sidewalk, line: atlas.mats.laneMarking, brick: atlas.mats.brickBuilding, stone: atlas.mats.limestoneBuilding, glass: atlas.mats.glassTower });
+  if (atlas.liveCity) for (const k of ['siding', 'roof', 'trim', 'flat', 'brick', 'stone']) bend(atlas.liveCity.materials[k], BEND);
   buildPods(); buildDecoys(); buildSentinels(); buildLineup();
   // Campaign billboards and screens beside the main streets, where nothing else stands (bb-campaign.js).
   place(scene, camera, roadside(atlas.roadSegments.filter((r) => r.arterial && !r.live), { every: LOW ? 260 : 170, max: LOW ? 14 : 36, off: 7, w: 7.5, up: 5.4, far: LOW ? 260 : 420,
@@ -2502,8 +2519,8 @@ async function boot() {
   if (atlas.osmStatus === 'live' || atlas.londonStreetCount) $('osm-credit').hidden = false;
   if (atlas.localStreetCount && CITY.id !== 'ldn') $('kc-credit').textContent = 'Local streets · US Census TIGER/Line 2025' + (CITY.id === 'stl' ? ' and © OpenStreetMap contributors' : '') + '. Simplified arterials remain approximate. Live buildings and businesses · © OpenStreetMap contributors. Weather · Open-Meteo.';
   const src = atlas.kcMap
-    ? 'US Census TIGER/Line 2025 · ' + atlas.kcMap.count + ' streets · ' + (atlas.osmStatus === 'live' ? 'OpenStreetMap buildings' : atlas.osmStatus === 'federal' ? 'FEMA/ORNL buildings' : 'simulated buildings')
-    : atlas.localStreetCount ? (CITY.id === 'ldn' ? 'locally bundled OpenStreetMap streets' : CITY.id === 'stl' ? 'local TIGER/Line and OpenStreetMap streets' : 'local US Census TIGER/Line streets') + ' · approximate arterials · ' + (atlas.osmStatus === 'live' ? 'OpenStreetMap buildings' : 'simulated buildings')
+    ? 'US Census TIGER/Line 2025 · ' + atlas.kcMap.count + ' streets · ' + (atlas.osmStatus === 'houses' ? 'FEMA/ORNL houses at DOT addresses' : atlas.osmStatus === 'live' ? 'OpenStreetMap buildings' : atlas.osmStatus === 'federal' ? 'FEMA/ORNL buildings' : 'simulated buildings')
+    : atlas.localStreetCount ? (CITY.id === 'ldn' ? 'locally bundled OpenStreetMap streets' : CITY.id === 'stl' ? 'local TIGER/Line and OpenStreetMap streets' : 'local US Census TIGER/Line streets') + ' · approximate arterials · ' + (atlas.osmStatus === 'houses' ? 'FEMA/ORNL houses at DOT addresses' : atlas.osmStatus === 'live' ? 'OpenStreetMap buildings' : 'simulated buildings')
     : atlas.osmStatus === 'live' ? `live OpenStreetMap (${atlas.osmCount} buildings)` : 'offline KC block grid (OpenStreetMap unreachable)';
   const sunNote = { day: 'daylight', golden: 'golden hour', night: 'night' }[state.lightPhase] || '';
   const wx = weather.source === 'live' ? (weather.isRaining ? 'RAIN — wet asphalt, longer slides' : 'dry') : 'weather offline';

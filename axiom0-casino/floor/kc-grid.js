@@ -108,6 +108,22 @@ export function solidBoxes(p, maxY) {
   }
   return out;
 }
+/**
+ * Which real buildings can stand inside Truth Ave's mission map: clear of the roads as the game paves them, of the hand-made
+ * places (`clear(minX, maxX, minZ, maxZ)`) and of walls already there. Returns { keep, boxes } with the walls to collide with.
+ */
+export function missionBuildings(tiles, roads, { clear = () => true, walls = [] } = {}) {
+  const C = 40, cells = new Map(), key = (x, z) => Math.floor(x / C) + ':' + Math.floor(z / C); for (const r of roads) { const n = Math.max(1, Math.ceil(Math.hypot(r.x2 - r.x1, r.z2 - r.z1) / 20)); for (let i = 0; i <= n; i++) { const k = key(r.x1 + (r.x2 - r.x1) * i / n, r.z1 + (r.z2 - r.z1) * i / n), l = cells.get(k) || cells.set(k, new Set()).get(k); l.add(r); } }
+  const onRoad = (x, z) => { for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const r of cells.get(key(x + i * C, z + j * C)) || []) { const dx = r.x2 - r.x1, dz = r.z2 - r.z1, t = Math.max(0, Math.min(1, ((x - r.x1) * dx + (z - r.z1) * dz) / (dx * dx + dz * dz || 1))); if (Math.hypot(x - r.x1 - dx * t, z - r.z1 - dz * t) < r.width / 2 + (r.arterial ? 3.3 : 0.6)) return true; } return false; };
+  const keep = new Map(), boxes = [];
+  for (const t of tiles) keep.set(t, t.buildings.filter((b) => {
+    const p = b.pts; let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity; for (const v of p) { x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); z0 = Math.min(z0, v.z); z1 = Math.max(z1, v.z); }
+    if (!clear(x0, x1, z0, z1) || walls.some((w) => x1 > w.minX && x0 < w.maxX && z1 > w.minZ && z0 < w.maxZ)) return false;
+    for (let i = 0; i < p.length; i++) { const a = p[i], c = p[(i + 1) % p.length], n = Math.max(1, Math.ceil(Math.hypot(c.x - a.x, c.z - a.z) / 3)); for (let k = 0; k < n; k++) if (onRoad(a.x + (c.x - a.x) * k / n, a.z + (c.z - a.z) * k / n)) return false; }
+    if (Math.abs(area(p)) >= 12) for (const q of solidBoxes(p, b.h || 6)) boxes.push(q); return true;
+  }));
+  return { keep, boxes };
+}
 export function nearestOnStreets(streets, x, z) {
   let best = null;
   for (const s of streets) for (let i = 1; i < s.pts.length; i++) {
@@ -126,7 +142,7 @@ const TRIM = rgb(0xd9d6cf), STONE = rgb(0x6b665e), CHIM = rgb(0x7c3d2a), ROOF = 
  * Tile → triangles, grouped by material. Positions are relative to tile.origin, which keeps them sharp 20 km from the
  * map's anchor. `height(x, z)` is the ground (flat by default); `triangulate(points)` returns index triples for flat roofs.
  */
-export function buildGeometry(tile, { height = () => 0, triangulate, detail = true, step = Infinity, lift = 0.025, omit = null, mapFoliage = 0 } = {}) {
+export function buildGeometry(tile, { height = () => 0, triangulate, detail = true, step = Infinity, lift = 0.025, omit = null, mapFoliage = 0, roads = true, open = null } = {}) {
   const layers = {}, O = tile.origin, colliders = [];
   const L = (k) => layers[k] || (layers[k] = { pos: [], nor: [], col: [] });
   const tri = (k, a, b, c, n, col = NONE, smooth = null) => { // winding follows the normal, so no face is ever inside out
@@ -145,7 +161,7 @@ export function buildGeometry(tile, { height = () => 0, triangulate, detail = tr
       if (prev) quad(k, prev[0], prev[1], r, l, UP); prev = [l, r];
     }
   };
-  for (const s of tile.streets) {
+  if (roads) for (const s of tile.streets) { // roads: false where the game paves its own
     const w = s.width, y = lift + (s.arterial ? 0.006 : 0);
     for (let i = 1; i < s.pts.length; i++) {
       const a = s.pts[i - 1], b = s.pts[i]; ribbon('road', a, b, 0, w, y);
@@ -158,7 +174,7 @@ export function buildGeometry(tile, { height = () => 0, triangulate, detail = tr
       if (s.cls === 3) for (const side of [-1, 1]) ribbon('walk', a, b, side * (w / 2 + 1.9), 1.6, y - 0.012); // drawn under the roadway, so corners stay open
     }
   }
-  if (detail) for (const c of streetCorners(tile.streets)) { // crosswalks where a main street meets another
+  if (detail && roads) for (const c of streetCorners(tile.streets)) { // crosswalks where a main street meets another
     if (!c.arms.some((a) => a.arterial)) continue;
     for (const a of c.arms) {
       const others = c.arms.filter((o) => o.name !== a.name); if (!others.length) continue;
@@ -206,7 +222,7 @@ export function buildGeometry(tile, { height = () => 0, triangulate, detail = tr
     } else if (triangulate) for (const [i, j, k] of triangulate(p)) tri('flat', [p[i].x, g + top, p[i].z], [p[j].x, g + top, p[j].z], [p[k].x, g + top, p[k].z], UP, house ? roof : ROOF);
     for (const c of solidBoxes(p, top)) { c.minY = g; colliders.push(c); }
   }
-  if (detail) streetLife(tile, { height, quad, tri, colliders, mapFoliage });
+  if (detail) streetLife(tile, { height, quad, tri, colliders, mapFoliage, open, lamps: roads });
   return { layers, colliders };
 }
 
@@ -216,9 +232,9 @@ const LEAF = [0x2f5a2c, 0x3b6b33, 0x4a7a3a, 0x2c4f34, 0x56803f].map(rgb), BARK =
  * Trees stand in the front strip beyond the sidewalk, lamps on the curb strip, both clear of corners, driveways we can see
  * (buildings) and other streets. Same street, same trees, for every player.
  */
-export function streetLife(tile, { height, quad, tri, colliders, mapFoliage = 0 }) {
+export function streetLife(tile, { height, quad, tri, colliders, mapFoliage = 0, open = null, lamps: mainLamps = true }) {
   const corners = streetCorners(tile.streets), boxes = tile.buildings.map((b) => { let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity; for (const v of b.pts) { x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); z0 = Math.min(z0, v.z); z1 = Math.max(z1, v.z); } return { p: b.pts, x0, x1, z0, z1 }; });
-  const free = (x, z, r, own) => !corners.some((c) => Math.hypot(c.x - x, c.z - z) < 12) && !boxes.some((b) => x > b.x0 - r && x < b.x1 + r && z > b.z0 - r && z < b.z1 + r && (inPoly(b.p, x, z) || edgeDist(b.p, x, z) < r))
+  const free = (x, z, r, own) => (!open || open(x, z)) && !corners.some((c) => Math.hypot(c.x - x, c.z - z) < 12) && !boxes.some((b) => x > b.x0 - r && x < b.x1 + r && z > b.z0 - r && z < b.z1 + r && (inPoly(b.p, x, z) || edgeDist(b.p, x, z) < r))
     && !tile.streets.some((s) => { const n = nearestOnStreets([s], x, z); return n && n.d < s.width / 2 + (s === own ? 0.3 : 1); });
   const ring = (cx, y0, cz, r, h, sides, k, col, cap) => { // an upright prism
     for (let i = 0; i < sides; i++) { const a = i / sides * Math.PI * 2, b = (i + 1) / sides * Math.PI * 2, m = (a + b) / 2, P = (q, y) => [cx + Math.cos(q) * r, y, cz + Math.sin(q) * r];
@@ -241,7 +257,7 @@ export function streetLife(tile, { height, quad, tri, colliders, mapFoliage = 0 
       const o = s.width / 2 + 3.4, tx = x - uz * o * side, tz = z + ux * o * side, h = hash(tx, tz); if (h < (big ? 0.2 : 0.32) || !free(tx, tz, 1.6)) continue;
       const k = 0.8 + hash(tz, tx) * 0.55, g = height(tx, tz); ring(tx, g - 0.3, tz, 0.17 * k, 2.6 * k, 6, 'trim', BARK); crown(tx, g + 4.4 * k, tz, 2.3 * k, 2.1 * k, LEAF[Math.floor(h * LEAF.length)]);
       colliders.push({ minX: tx - 0.3, maxX: tx + 0.3, minZ: tz - 0.3, maxZ: tz + 0.3, minY: g, maxY: g + 3, tree: true }); trees++; } });
-    along(s, big ? 31 : 52, 9 + seed * 12, (x, z, ux, uz) => { for (const side of big ? [-1, 1] : [1]) {
+    if (mainLamps || !big) along(s, big ? 31 : 52, 9 + seed * 12, (x, z, ux, uz) => { for (const side of big ? [-1, 1] : [1]) {
       const o = s.width / 2 + 0.55, lx = x - uz * o * side, lz = z + ux * o * side; if (!free(lx, lz, 0.8, s)) continue;
       const g = height(lx, lz), H = big ? 8 : 6.6, ax = uz * side, az = -ux * side; ring(lx, g - 0.3, lz, 0.09, H + 0.3, 5, 'pole', NONE, true);
       const hx = lx + ax * 1.5, hz = lz + az * 1.5, w = 0.5, d = 0.18, P = (i, j, y) => [hx + ax * i * w - az * j * d, g + y, hz + az * i * w + ax * j * d];
