@@ -24,6 +24,7 @@ import { CitySigns } from './kc-signs.js';
 import { DistrictPanel } from './kc-third.js';
 import { Player } from './bb-player.js';
 import { Tour } from './kc-tour.js';
+import { HonkCorner } from './kc-honk.js';
 import { mapMaterials, mapSurfaceUV, createSurfaceLOD } from './kc-map-materials.js';
 import { LiveCity, StreetFurniture, kcMaterials, DISTRICTS, findPlace, tileAt, onGrid, KC_CREDIT } from './kc-live.js';
 
@@ -131,6 +132,7 @@ const traffic = new Traffic(scene, city, { max: LOW ? 16 : 40, reach: LOW ? 180 
 const shops = new ShopsView(scene, city, { ground: (x, z) => ground(x, z) });
 const souls = new SoulsView(scene, city, { ground: (x, z) => ground(x, z), say: (t) => say(t), goTo: (lat, lon, label) => go(lat, lon, label), low: LOW, enter: (id) => enterHome(id) });
 const signs = new CitySigns(scene, city, { ground: (x, z) => ground(x, z), camera, low: LOW });
+const honk = new HonkCorner(scene, camera, { canvas: renderer.domElement, geo, near: (x, z, r) => city.near(x, z, r), ground: (x, z) => ground(x, z), signs });
 const third = new DistrictPanel(document.getElementById('third'), { scene, geo, ground: (x, z) => ground(x, z), go: (lat, lon, label) => go(lat, lon, label), low: LOW, where: () => geo.toLatLon(cam.x, cam.z), base: () => cam.y });
 const player = new Player(document.getElementById('player'));
 const blocked = (x, z, R) => { for (const t of city.near(x, z, 30)) for (const c of t.colliders || []) { const qx = Math.max(c.minX, Math.min(x, c.maxX)), qz = Math.max(c.minZ, Math.min(z, c.maxZ)); if (Math.hypot(x - qx, z - qz) < R) return true; } return false; };
@@ -198,7 +200,7 @@ $('time').addEventListener('click', () => setTime(time + 1));
 $('dash-btn').addEventListener('click', () => dash.toggle());
 // The 3rd District tab, the music player, Dash and People share the same corner: opening one closes the others.
 $('third-btn').addEventListener('click', () => { third.show(); if (third.open) { dash.toggle(false); souls.toggle(false); player.show(false); } });
-$('tour-btn').addEventListener('click', () => tour.show()); tour.onShow = (on) => { $('tour-btn').setAttribute('aria-pressed', on); if (on) { dash.toggle(false); souls.toggle(false); third.show(false); player.show(false); $('card').hidden = true; } }; tour.onCar = () => { $('garage').textContent = GARAGE[drive.pick].name; };
+$('tour-btn').addEventListener('click', () => tour.show()); tour.onShow = (on) => { $('tour-btn').setAttribute('aria-pressed', on); if (on) { dash.toggle(false); souls.toggle(false); third.show(false); player.show(false); $('card').hidden = true; } }; tour.onCount = (n) => { $('tour-btn').textContent = n > 1 ? `History Tour \u00b7 ${n} here` : 'History Tour'; }; tour.duck = (on) => { if (player.on) player.cmd('setVolume', [on ? Math.round(player.volume * 0.25) : player.volume]); }; tour.onCar = () => { $('garage').textContent = GARAGE[drive.pick].name; };
 $('third-btn').addEventListener('click', () => { if (third.open) tour.show(false); }); $('music-btn').addEventListener('click', () => { if (!$('player').hidden) tour.show(false); });
 $('music-btn').addEventListener('click', () => { player.show(); if (!$('player').hidden) { dash.toggle(false); souls.toggle(false); third.show(false); } });
 player.onShow = (on) => $('music-btn').setAttribute('aria-pressed', on); player.onState = (p) => { $('music-btn').textContent = p.on ? '\u266a Music' : 'Music'; }; third.onShow = (on) => $('third-btn').setAttribute('aria-pressed', on);
@@ -338,8 +340,7 @@ function frame(now) {
   const me = cam.mode === 'ride' ? { x: cam.px, z: cam.pz, low: false } : cam.mode === 'walk' || cam.mode === 'drive' ? { x: cam.px, z: cam.pz, low: true } : cam.mode === 'fly' ? { x: craft.x, z: craft.z, low: craft.y - floorY < 18 } : { x: cam.x, z: cam.z, low: false };
   dash.update(dt, me); souls.update(dt, me); shops.update(dt, me); traffic.group.visible = cam.mode !== 'orbit' || cam.dist < 600; if (traffic.group.visible) traffic.update(dt, me);
   people.mesh.visible = cam.mode !== 'orbit' || cam.dist < 320; if (people.mesh.visible) people.update(dt, x, z);
-  tour.update(dt, { x: me.x, z: me.z, y: cam.mode === 'orbit' ? cam.y : cam.py }, ridden ? ridden.yaw : cam.yaw); const quiet = tour.mode === 'bus' || !!tour.here; for (const k of traffic.ads) k.visible = !quiet; // the history bus rides past no campaign signs
-  signs.group.visible = !quiet && (cam.mode !== 'orbit' || cam.dist < 900); if (signs.group.visible) signs.update(dt, x, z); third.update(dt);
+  tour.update(dt, { x: me.x, z: me.z, y: cam.mode === 'orbit' ? cam.y : cam.py }, ridden ? ridden.yaw : cam.yaw);   signs.group.visible = cam.mode !== 'orbit' || cam.dist < 900; if (signs.group.visible) signs.update(dt, x, z); honk.update(dt, x, z); third.update(dt);
   const reach = (city.ring + 0.5) * 435; scene.fog.near = reach * 0.62 + (cam.mode === 'orbit' ? cam.dist * 0.7 : 0); scene.fog.far = reach * 1.02 + (cam.mode === 'orbit' ? cam.dist * 0.7 : 0);
   const y = ground(x, z) ?? cam.y, [ax, ay, az] = sun.userData.at, gx = Math.round(x / 8) * 8, gz = Math.round(z / 8) * 8; sun.target.position.set(gx, y, gz); sun.position.set(gx + ax, y + ay, gz + az);
   if (now - hud > 220) { hud = now; furniture.update(x, z, cam.mode !== 'walk'); streetNames(); furniture.group.visible = cam.mode !== 'orbit' || cam.dist < 190;
@@ -349,7 +350,7 @@ function frame(now) {
   if (!window.KC3D.hold) renderer.render(scene, camera);
   requestAnimationFrame(frame);
 }
-window.KC3D = { tour, signs, third, player, vision, cam2, openDock, Dock, shops, enter, enterNear, Inside, dash, traffic, souls, drive, people, craft, ship, city, cam, camera, go, setMode, setTime, scene, renderer, ground, pick, hold: false };
+window.KC3D = { honk, tour, signs, third, player, vision, cam2, openDock, Dock, shops, enter, enterNear, Inside, dash, traffic, souls, drive, people, craft, ship, city, cam, camera, go, setMode, setTime, scene, renderer, ground, pick, hold: false };
 const m = /^(-?\d+\.\d+),(-?\d+\.\d+)$/.exec(params.get('at') || '');
 if (m && onGrid(tileAt(+m[1], +m[2]).c, tileAt(+m[1], +m[2]).r)) go(+m[1], +m[2], 'Your spot'); else go(DISTRICTS[0].lat, DISTRICTS[0].lon, DISTRICTS[0].name);
 if (params.get('tab') === '3rd-district') $('third-btn').click(); if (params.get('tab') === 'tour') $('tour-btn').click();

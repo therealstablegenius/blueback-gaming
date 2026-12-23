@@ -149,3 +149,6 @@ footer { bottom: calc(7px + var(--bottom-safe)); max-height: 31px; overflow: aut
 @media (max-width: 1100px) { #tour-hud { top: calc(150px + env(safe-area-inset-top)); max-width: calc(100vw - 24px); } }
 @media (max-width: 720px) { #tour { left: 8px; right: 8px; width: auto; top: auto; bottom: var(--hud-base); max-height: 56dvh; } #tour-hud { font-size: 12.5px; min-width: 0; width: calc(100vw - 16px); padding: 6px; gap: 5px; } #tour-hud button { padding: 5px 8px; } #tour-hud .wide { display: none; } #tour-cap { bottom: calc(var(--hud-base) + 8px); font-size: 14.5px; z-index: 4; max-height: 30dvh; overflow: auto; } }
 @media (max-height: 480px) and (min-width: 480px) { #tour { max-height: calc(100dvh - 20px); z-index: 5; } #tour-hud { top: calc(6px + env(safe-area-inset-top)); left: auto; right: 150px; transform: none; max-width: 40vw; } #tour-cap { bottom: var(--hud-base); font-size: 13.5px; } }
+#tour .tr-x label { display: block; margin-top: 8px; } #tour .tr-x input { display: block; width: 100%; accent-color: #38bdf8; min-height: 28px; } #tour .tr-x p { color: #c9d2de; margin-bottom: 8px; overflow-wrap: anywhere; } #tour-hud .hot { border-color: #38bdf8; }
+#tour .tr-t { flex-wrap: wrap; } #tour .tr-k { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 6px; }
+@media (min-width: 1101px) { #tour-hud { max-width: 640px; } }

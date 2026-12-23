@@ -1,0 +1,10 @@
+* { box-sizing: border-box; } body { margin: 0; background: #0b0f18; color: #eef2f8; font: 17px/1.5 system-ui, sans-serif; }
+main { max-width: 1080px; margin: 0 auto; padding: 32px 20px; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(300px, 1fr); gap: 36px; align-items: start; }
+h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.1; margin: 0 0 12px; text-wrap: balance; } h2 { font-size: 22px; margin: 22px 0 8px; } .lead { font-size: 19px; color: #d5dde9; margin: 0 0 18px; } img { width: 100%; height: auto; display: block; border-radius: 10px; }
+.form { background: #131a28; border: 1px solid #2c3850; border-radius: 12px; padding: 20px; position: sticky; top: 20px; } .form h2 { margin-top: 0; } label { display: block; margin: 12px 0 5px; }
+input, select, button, .btn { font: inherit; min-height: 46px; border-radius: 8px; } input, select { width: 100%; padding: 8px 12px; color: #eef2f8; background: #05080e; border: 1px solid #55617a; } button, .btn { display: inline-flex; align-items: center; justify-content: center; padding: 8px 16px; color: #eef2f8; background: #1d2638; border: 1px solid #55617a; cursor: pointer; text-decoration: none; }
+#go { width: 100%; margin-top: 16px; background: #f5b942; border-color: #f5b942; color: #14100a; font-weight: 700; } button:disabled { opacity: .55; cursor: default; } :focus-visible { outline: 3px solid #38bdf8; outline-offset: 2px; }
+#msg { min-height: 26px; margin: 10px 0 0; color: #f5b942; } .small { font-size: 14px; color: #b8c2d1; } .share, .row { display: flex; flex-wrap: wrap; gap: 8px; } .seat { border-top: 1px solid #2c3850; padding: 12px 0; } .seat b { display: block; margin-bottom: 8px; }
+footer { max-width: 1080px; margin: 0 auto; padding: 0 20px 32px; font-size: 14px; color: #b8c2d1; } a { color: #8fd3ff; }
+.jump { display: none; }
+@media (max-width: 820px) { .jump { display: flex; margin: 0 0 18px; background: #f5b942; border-color: #f5b942; color: #14100a; font-weight: 700; } main { grid-template-columns: minmax(0, 1fr); padding-top: 22px; gap: 22px; } .form { position: static; } }

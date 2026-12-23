@@ -60,7 +60,7 @@ export class Machine extends DurableObject<Env>{
  dragHub?:DragHub;
  drag(){return this.dragHub??=new DragHub(this.ctx as any);}
  tourHub?:TourHub;
- tour(){return this.tourHub??=new TourHub(this.ctx as any);}
+ tour(){return this.tourHub??=new TourHub(this.ctx as any,this.store);}
  isTour(ws:WebSocket){try{return (ws as any).deserializeAttachment()?.hub==='tour'}catch{return false}}
  isDrag(ws:WebSocket){try{return (ws as any).deserializeAttachment()?.hub==='drag'}catch{return false}}
  async webSocketMessage(ws:WebSocket,message:string|ArrayBuffer){if(this.isTour(ws))return this.tour().message(ws,message);if(this.isDrag(ws))return this.drag().message(ws,message);if(this.isArena(ws)){const a=this.arena();a.start();a.message(ws,message);}else if(this.isTruth(ws))await this.truthAve().message(ws,message);else this.world().message(ws,message);}
