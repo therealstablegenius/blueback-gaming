@@ -31,7 +31,20 @@ const len = M.LENGTH, mid = -len / 2;
     c.restore();
   }
   k.t.wrapS=k.t.wrapT=THREE.RepeatWrapping; k.t.repeat.set(10,(len+10)/1.6);
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(16,len+10),std(0xffffff,0.48,{map:k.t})); floor.rotation.x=-Math.PI/2; floor.position.z=mid; scene.add(floor);
+  // Baked diffuse-illumination approximation: the continuous cove lights illuminate
+  // the central concourse more than the recessed edge below each mezzanine.
+  // The lateral occlusion gradient uses eight cross-section strips (16 triangles),
+  // rather than a densely tessellated floor or another shader/texture pass.
+  const floorGeo = new THREE.PlaneGeometry(16,len+10,8,1);
+  const p = floorGeo.attributes.position, shades = new Float32Array(p.count*3);
+  for(let i=0;i<p.count;i++) {
+    const x=Math.abs(p.getX(i));
+    const edge=THREE.MathUtils.smoothstep(x,4.7,8);
+    const v=1-.23*edge;
+    shades.set([v,v,v],i*3);
+  }
+  floorGeo.setAttribute('color',new THREE.BufferAttribute(shades,3));
+  const floor = new THREE.Mesh(floorGeo,std(0xffffff,0.48,{map:k.t,vertexColors:true})); floor.rotation.x=-Math.PI/2; floor.position.z=mid; scene.add(floor);
   // Inlaid stone and brass expansion strips, flush with the concourse; no collision changes.
   const edge=std(0x494b48,.67), inlay=std(0xaa8c55,.42,{metalness:.25});
   for(const side of [-1,1]) for(const [x,w,mat] of [[7.1,.42,edge],[6.86,.035,inlay],[7.34,.035,inlay]]) {
@@ -39,11 +52,24 @@ const len = M.LENGTH, mid = -len / 2;
   }
   for (const s of [-1, 1]) { const f = new THREE.Mesh(new THREE.PlaneGeometry(9, len), std(0x4d3f36, 0.7)); f.rotation.x = -Math.PI / 2; f.position.set(s * 12.5, 0.002, mid); scene.add(f); const c2 = new THREE.Mesh(new THREE.PlaneGeometry(9, len), std(0x8d8274)); c2.rotation.x = Math.PI / 2; c2.position.set(s * 12.5, 3.7, mid); scene.add(c2); }
 }
+const fine = item => Object.assign(item,{fine:true});
 const wall = std(0xd7d0c1, .88), brass = std(0xb99352, 0.42, { metalness: 0.3 }), dark = std(0x403934, 0.65), lampM = new THREE.MeshBasicMaterial({ color: 0xfff2d4 }), A = [], B = [], C = [], L = [], G = [], S1 = [], P = [], stoneBase=[], plaster=[], fascia=[], fixture=[];
 for (let i = 0; i < M.PER_SIDE; i++) for (const s of [-1, 1]) {
   const z = -(i * M.PITCH + M.PITCH / 2), x = s * 8.15; A.push([x, 1.5, z - 3.05, 0.3, 3, 1.9], [x, 1.5, z + 3.05, 0.3, 3, 1.9], [x, 3.55, z, 0.3, 1.1, 8], [s * 12.5, 1.85, z - 4, 9, 3.7, 0.16], [s * 17, 1.85, z, 0.16, 3.7, 8]);
   B.push([x - s * 0.05, 1.5, z - 2.06, 0.42, 3, 0.09], [x - s * 0.05, 1.5, z + 2.06, 0.42, 3, 0.09], [x - s * 0.05, 3.02, z, 0.42, 0.09, 4.2], [s * M.COUNTER, 1.1, z, 0.85, 0.06, 3.3]); C.push([s * M.COUNTER, 0.54, z, 0.7, 1.08, 3.1], [s * (M.COUNTER + 0.05), 1.27, z + 1.0, 0.4, 0.3, 0.42]); L.push([s * 11, 3.66, z, 0.5, 0.05, 3.4]);
   for (const e of [-1, 1]) for (let r = 0; r < 3; r++) { S1.push([s * 11, 0.55 + r * 0.7, z + e * 3.7, 3.6, 0.05, 0.42]); for (let q = 0; q < 6; q++) { const h = 0.16 + ((i * 7 + q * 5 + r * 3) % 6) * 0.05; P.push([s * (9.5 + q * 0.6), 0.58 + r * 0.7 + h / 2, z + e * 3.7, 0.3 + (q % 3) * 0.06, h, 0.26, 0xffffff]); } }
+  // Actual shelf construction, not floating boards: side-wall backing, shelf
+  // edge profile and base cabinet are within the existing wall/collision envelope.
+  // Reuse existing batches/materials and retain every merchandise transform.
+  for(const e of [-1,1]) {
+    C.push([s*11,1.37,z+e*3.93,3.68,2.42,.09],
+           [s*11,.23,z+e*3.70,3.68,.46,.46]);
+    if(!LOW) for(let r=0;r<3;r++) B.push(fine([s*11,.545+r*.7,z+e*3.45,3.62,.045,.035]));
+  }
+  // Recessed shadow reveal and a narrow metal border outside the existing
+  // 4.6 x .86 sign face; the sign's words and view-dependent swaps are untouched.
+  if(!LOW) for(const e of [-1,1]) B.push(fine([s*7.925,3.5,z+e*2.34,.09,.94,.045]),
+                                 fine([s*7.925,3.5+e*.45,z,.09,.045,4.7]));
   // Real-scale jambs, raised stone plinths, counter toe-kicks and an upper cornice.
   for (const end of [-1,1]) {
     stoneBase.push([s*7.975,.18,z+end*3.05,.10,.36,1.88]);
@@ -61,8 +87,14 @@ const cells=[], boxGeo=new THREE.BoxGeometry(1,1,1);
 function cellBoxes(list,mat) {
   const bins=new Map(), index=[];
   list.forEach((item,i)=>{const key=Math.floor(item[2]/32);if(!bins.has(key))bins.set(key,[]);bins.get(key).push([item,i]);});
-  for(const entries of bins.values()){
+  for(const [key,entries] of bins){
+    // Sub-pixel metal profiles are a near-only detail tier. Keep the same
+    // draw batches by storing optional instances last, not in new meshes.
+    // The full bounding sphere stays conservative when a cell drops details.
+    entries.sort((a,b)=>Number(!!a[0].fine)-Number(!!b[0].fine));
     const mesh=boxes(entries.map(e=>e[0]),mat,boxGeo); mesh.frustumCulled=true;mesh.computeBoundingSphere();
+    const base=entries.filter(e=>!e[0].fine).length;
+    if(base<entries.length)mesh.userData.mallDetail={base,full:entries.length,min:key*32,max:(key+1)*32};
     scene.add(mesh);cells.push(mesh);entries.forEach((e,j)=>index[e[1]]=[mesh,j]);
   }
   return {setColorAt(i,color){const [m,j]=index[i];m.setColorAt(j,color);}, flush(){for(const m of new Set(index.map(e=>e[0]))) m.instanceColor.needsUpdate=true;}};
@@ -77,6 +109,8 @@ function cullCells() {
   for(const m of cells){const b=m.boundingSphere;
     const depth=((b.center.x-eye.x)*eye.dx+(b.center.z-eye.z)*eye.dz)*co+(b.center.y-eye.y)*si;
     m.visible=depth<=scene.fog.far+b.radius+4;
+    const d=m.userData.mallDetail;
+    if(d)m.count=Math.max(d.min-eye.z,eye.z-d.max,0)<24?d.full:d.base;
   }
 }
 for (const z of [5, -len - 5]) { const w = new THREE.Mesh(new THREE.BoxGeometry(17, 10, 0.3), wall); w.position.set(0, 5, z + Math.sign(z + 100) * 0.15); scene.add(w); }
@@ -104,24 +138,71 @@ const TINT = new THREE.Color(); function restock() { let i = 0; for (let k = 0; 
 /* ---------------- Howard, and the people who live here ---------------- */
 const howard = buildHoward(); { const h = howard.userData.howard; h.halo.visible = h.aura.visible = false; h.glow.intensity = 0; h.suit.emissiveIntensity = 0.05; const k = board(256, 80); k.g.fillStyle = '#f4eedd'; k.g.fillRect(0, 0, 256, 80); k.g.fillStyle = '#17131f'; k.g.textAlign = 'center'; k.g.textBaseline = 'middle'; k.g.font = '700 50px Georgia, serif'; k.g.fillText('HOWARD', 128, 43); const tag = new THREE.Mesh(new THREE.PlaneGeometry(0.2, 0.063), new THREE.MeshBasicMaterial({ map: k.t })); tag.position.set(0.12, 0.22, 0.235); howard.userData.rig.chestJ.add(tag); howard.visible = false; scene.add(howard); }
 let shift = null; const floorPlan = () => { shift = new HowardShift(units.map((u) => ({ x: u.side * (M.COUNTER + 0.95), z: u.z })), { reach: 10, far: 13 }); }; floorPlan();
-const N = LOW ? 46 : 130, crowd = new Crowd(scene, N), folk = Array.from({ length: N }, (_, i) => ({ s: (i * 2654435761 + 9) >>> 0, x: ((i * 37) % 100 / 100 - 0.5) * 11, z0: -((i * 61.8) % len), pace: 0.8 + (i * 13 % 10) / 18, dir: i % 2 ? 1 : -1, z: 0, yaw: 0, walked: 0 })); let clothes = null, uniform = null; const slots = new Int16Array(N);
-function dressAll() { uniform = visit.stage >= 8 ? { top: 0x4b1d78, leg: 0xc79a2e } : null; folk.forEach((f, i) => { crowd.dress(i,f,uniform);slots[i]=i; }); crowd.dressed(N); clothes = !!uniform; } folk.forEach((f) => { f.z = f.z0; f.yaw = f.dir > 0 ? 0 : Math.PI; }); dressAll();
+const N = LOW ? 46 : 130, crowd = new Crowd(scene, N), crowdFar = new Crowd(scene, N, {cheap:true}), folk = Array.from({ length: N }, (_, i) => ({ s: (i * 2654435761 + 9) >>> 0, x: ((i * 37) % 100 / 100 - 0.5) * 11, z0: -((i * 61.8) % len), pace: 0.8 + (i * 13 % 10) / 18, dir: i % 2 ? 1 : -1, z: 0, yaw: 0, walked: 0 })); let clothes = null, uniform = null; const slots = new Int16Array(N), farSlots = new Int16Array(N), lod = new Uint8Array(N);
+crowd.mesh.name='MALL_CROWD_NEAR';crowdFar.mesh.name='MALL_CROWD_FAR';
+function dressAll() { uniform = visit.stage >= 8 ? { top: 0x4b1d78, leg: 0xc79a2e } : null; folk.forEach((f, i) => { crowd.dress(i,f,uniform);slots[i]=i; }); crowd.dressed(N); farSlots.fill(-1); crowdFar.mesh.count=0; clothes = !!uniform; } folk.forEach((f) => { f.z = f.z0; f.yaw = f.dir > 0 ? 0 : Math.PI; }); dressAll();
+// Original 64px radial opacity atlas, one instanced plane per drawn shopper.
+// Soft grounding only: this represents local occlusion under the body, not
+// skeletal foot locking, directional cast shadows or a real shadow solver.
+const contact = (() => {
+  const c=document.createElement('canvas'); c.width=c.height=64;
+  const ink=c.getContext('2d'), gradient=ink.createRadialGradient(32,32,0,32,32,32);
+  gradient.addColorStop(0,'rgba(255,255,255,.74)');
+  gradient.addColorStop(.38,'rgba(255,255,255,.46)');
+  gradient.addColorStop(.72,'rgba(255,255,255,.12)');
+  gradient.addColorStop(1,'rgba(255,255,255,0)');
+  ink.fillStyle=gradient; ink.fillRect(0,0,64,64);
+  const geo=new THREE.PlaneGeometry(1,1);geo.rotateX(-Math.PI/2);
+  const mat=new THREE.MeshBasicMaterial({color:0x28231e,map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false,opacity:.72});
+  const mesh=new THREE.InstancedMesh(geo,mat,N);mesh.name='MALL_SHOPPER_CONTACT';mesh.frustumCulled=false;
+  mesh.count=0;mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);scene.add(mesh);
+  return mesh;
+})();
+const contactDummy=new THREE.Object3D();
 function moveFolk(dt) {
   if (visit.stage >= 8 && !clothes) dressAll(); const still = visit.stage >= 6;
   // Keep the entire population and all story decisions ticking. Compact only the draw
   // list when a body is behind the eye or fully fogged, retaining each seed's clothing
   // and gait. The 3m margin is larger than the body and camera bob.
-  let drawn=0, redress=false;const co=Math.cos(eye.pitch),si=Math.sin(eye.pitch);
+  let drawn=0, nearN=0, farN=0, redress=false, redressFar=false;const co=Math.cos(eye.pitch),si=Math.sin(eye.pitch);
+  // The walker uses 68° vertical FOV, widened to 80° in portrait. Skip only
+  // bodies fully outside the perspective side planes. A 3m sphere is larger
+  // than the full animated body and its contact patch, including camera bob.
+  // Compute against this frame's eye and current viewport, even during resize.
+  const tanV=Math.tan(THREE.MathUtils.degToRad((innerWidth<innerHeight?80:68)/2));
+  const tanH=tanV*innerWidth/innerHeight, marginH=3*Math.hypot(1,tanH), marginV=3*Math.hypot(1,tanV);
   folk.forEach((f, i) => { const seen = inView(eye, f, 0.9, 80); let stride = 1;
     if (still) { stride = 0; if (!seen) { f.yaw = Math.atan2(eye.x - f.x, eye.z - f.z); const d = Math.hypot(eye.x - f.x, eye.z - f.z); if (d > 6 && d < 45 && visit.stage < 9) f.z += Math.sign(eye.z - f.z) * dt * 0.7; } }
     else { const v = f.pace * dt; f.z += f.dir * v; f.walked += v; f.yaw = f.dir > 0 ? 0 : Math.PI; if (f.z > 1 || f.z < -len) { f.dir *= -1; } }
     const dx = f.x - eye.x, dz = f.z - eye.z, d = Math.hypot(dx, dz), push = d < 1.7 ? (1.7 - d) : 0;
     const x=f.x + (d > 0.01 ? dx / d * push : push), z=f.z + (d > 0.01 ? dz / d * push : 0);
-    const depth=((x-eye.x)*eye.dx+(z-eye.z)*eye.dz)*co+(.9-eye.y)*si;
+    const along=(x-eye.x)*eye.dx+(z-eye.z)*eye.dz, rise=.9-eye.y;
+    const depth=along*co+rise*si;
     if(depth < -3 || depth > scene.fog.far+3) return;
-    if(slots[drawn]!==i){crowd.dress(drawn,f,uniform);slots[drawn]=i;redress=true;}
-    crowd.place(drawn++,f,x,0,z,f.yaw,f.walked,stride);
-  }); if(redress) crowd.dressed(drawn); else crowd.mesh.count=drawn; crowd.placed();
+    const right=-(x-eye.x)*eye.dz+(z-eye.z)*eye.dx, up=rise*co-along*si;
+    if(Math.abs(right)>depth*tanH+marginH || Math.abs(up)>depth*tanV+marginV) return;
+    // Same original close body. Far crowd retains proportions, pivot positions,
+    // palette and gait but uses fewer radial vertices. Hysteresis prevents
+    // a shopper oscillating across the distance boundary on consecutive frames.
+    const cutoff=LOW?24:32;
+    const useFar=d>(lod[i]?cutoff-2:cutoff+2);
+    lod[i]=Number(useFar);
+    if(useFar){
+      if(farSlots[farN]!==i){crowdFar.dress(farN,f,uniform);farSlots[farN]=i;redressFar=true;}
+      crowdFar.place(farN++,f,x,0,z,f.yaw,f.walked,stride);
+    }else{
+      if(slots[nearN]!==i){crowd.dress(nearN,f,uniform);slots[nearN]=i;redress=true;}
+      crowd.place(nearN++,f,x,0,z,f.yaw,f.walked,stride);
+    }
+    contactDummy.position.set(x,.009,z);
+    contactDummy.rotation.y=f.yaw;
+    contactDummy.scale.set(.78*f.tall,1,.96*f.tall);
+    contactDummy.updateMatrix();contact.setMatrixAt(drawn++,contactDummy.matrix);
+  });
+  if(redress) crowd.dressed(nearN); else crowd.mesh.count=nearN; crowd.placed();
+  if(redressFar) crowdFar.dressed(farN); else crowdFar.mesh.count=farN; crowdFar.placed();
+  crowdFar.mesh.visible=farN>0;
+  contact.count=drawn;contact.instanceMatrix.needsUpdate=true;
 }
 
 /* ---------------- sound: one slow tune that comes apart ---------------- */
@@ -159,6 +240,7 @@ W.run((dt, t, mx, mz) => {
   moveFolk(dt); drawSigns(); music();
   // the light leaves from the far ends first
   const s = visit.stage, want = s >= 9 ? 0.9 : s >= 7 ? 0.8 : s * 0.045; g.dark += (want - g.dark) * Math.min(1, dt * 0.5); scene.fog.color.copy(FOG).lerp(NIGHT, g.dark); scene.fog.near = 26 - g.dark * 20; scene.fog.far = 120 - g.dark * 82; hemi.intensity = 1.5 - g.dark * 1.25; sun.intensity = 0.9 * (1 - g.dark); lampM.color.setHex(0xfff2d4).multiplyScalar(1 - g.dark * 0.78); roof.material.emissive.setHex(0x4a4032).multiplyScalar(1 - g.dark);
+  contact.material.opacity=.72*(1-g.dark*.78);
   cullCells();
   const lit = s >= 9 && g.level === 3 ? units[69] : inside !== null ? units[inside % 100] : u; if (lit) { shopLight.position.x = lit.side * 11.5; shopLight.position.z = lit.z; }
   // what is within reach

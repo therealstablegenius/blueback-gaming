@@ -1,0 +1,24 @@
+ℹ tests 226
+ℹ pass 226
+ℹ fail 0
+ℹ duration_ms 11119.490194
+PASS: 22 Peer Pay adapter checks (mock transport; zero real transfers).
+ℹ tests 51
+ℹ pass 51
+ℹ fail 0
+ℹ duration_ms 3973.546881
+Oriole witness over 16 exported records (5 settlements, final balance 1170): SINGS
+Same export with one payout quietly raised by 500: Oracle is SILENT
+ℹ tests 143
+ℹ pass 143
+ℹ fail 0
+ℹ duration_ms 24519.791
+ℹ tests 5
+ℹ pass 5
+ℹ fail 0
+ℹ duration_ms 4031.949075
+> axiom-vlt@4.0.0 build:casino
+> node deploy/build-casino.mjs
+
+Built full casino: /workspace/scratch/5726710a39b3/mall-run/dist-casino
+Floor uses existing checked-in Blueback opening; separate HRM cut not in source.

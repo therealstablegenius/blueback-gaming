@@ -1,0 +1,606 @@
+{
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "method": "test-only geometry/material/visibility restoration in candidate page; actual full-parent page counters independently checked; alternating ABBA BAAB, warm draw then blocking readback, not FPS",
+  "result": [
+    {
+      "profile": "desktop",
+      "name": "concourse",
+      "buffer": [
+        960,
+        640
+      ],
+      "parent": [
+        596.4000000003725,
+        504.19999999925494,
+        631.7000000011176,
+        410.09999999962747
+      ],
+      "candidate": [
+        485.5,
+        596,
+        360.69999999925494,
+        367.5
+      ],
+      "stats": {
+        "parent": {
+          "triangles": 108336,
+          "calls": 122
+        },
+        "candidate": {
+          "triangles": 111308,
+          "calls": 123
+        }
+      }
+    },
+    {
+      "profile": "desktop",
+      "name": "storefront",
+      "buffer": [
+        960,
+        640
+      ],
+      "parent": [
+        246.09999999962747,
+        161.39999999850988,
+        94.09999999962747,
+        89.69999999925494
+      ],
+      "candidate": [
+        114.20000000111759,
+        81.90000000037253,
+        62.19999999925494,
+        133.09999999962747
+      ],
+      "stats": {
+        "parent": {
+          "triangles": 130818,
+          "calls": 33
+        },
+        "candidate": {
+          "triangles": 10706,
+          "calls": 34
+        }
+      }
+    },
+    {
+      "profile": "desktop",
+      "name": "store",
+      "buffer": [
+        960,
+        640
+      ],
+      "parent": [
+        47,
+        42,
+        51,
+        39.40000000037253
+      ],
+      "candidate": [
+        109.70000000111759,
+        40.09999999962747,
+        56.59999999962747,
+        71.59999999962747
+      ],
+      "stats": {
+        "parent": {
+          "triangles": 6888,
+          "calls": 24
+        },
+        "candidate": {
+          "triangles": 8246,
+          "calls": 24
+        }
+      }
+    },
+    {
+      "profile": "desktop",
+      "name": "farEnd",
+      "buffer": [
+        960,
+        640
+      ],
+      "parent": [
+        331.09999999962747,
+        292.80000000074506,
+        217.19999999925494,
+        307.2000000011176
+      ],
+      "candidate": [
+        338,
+        284.2000000011176,
+        310.5,
+        315.69999999925494
+      ],
+      "stats": {
+        "parent": {
+          "triangles": 102936,
+          "calls": 122
+        },
+        "candidate": {
+          "triangles": 106194,
+          "calls": 123
+        }
+      }
+    },
+    {
+      "profile": "mobile",
+      "name": "concourse",
+      "buffer": [
+        487,
+        1055
+      ],
+      "parent": [
+        354.80000000074506,
+        528.4000000003725,
+        1014.5,
+        409.40000000037253
+      ],
+      "candidate": [
+        298.90000000037253,
+        194.5,
+        696.4000000003725,
+        529.8000000007451
+      ],
+      "stats": {
+        "parent": {
+          "triangles": 60830,
+          "calls": 94
+        },
+        "candidate": {
+          "triangles": 60892,
+          "calls": 95
+        }
+      }
+    },
+    {
+      "profile": "mobile",
+      "name": "storefront",
+      "buffer": [
+        487,
+        1055
+      ],
+      "parent": [
+        258.7000000011176,
+        80.30000000074506,
+        136.09999999962747,
+        61.79999999888241
+      ],
+      "candidate": [
+        98.40000000037253,
+        136.69999999925494,
+        51.100000001490116,
+        82.29999999888241
+      ],
+      "stats": {
+        "parent": {
+          "triangles": 50604,
+          "calls": 28
+        },
+        "candidate": {
+          "triangles": 9248,
+          "calls": 29
+        }
+      }
+    },
+    {
+      "profile": "mobile",
+      "name": "store",
+      "buffer": [
+        487,
+        1055
+      ],
+      "parent": [
+        42.09999999962747,
+        61.100000001490116,
+        45.30000000074506,
+        43.40000000037253
+      ],
+      "candidate": [
+        35.40000000037253,
+        40,
+        59.30000000074506,
+        30.40000000037253
+      ],
+      "stats": {
+        "parent": {
+          "triangles": 6888,
+          "calls": 24
+        },
+        "candidate": {
+          "triangles": 7286,
+          "calls": 24
+        }
+      }
+    },
+    {
+      "profile": "mobile",
+      "name": "farEnd",
+      "buffer": [
+        487,
+        1055
+      ],
+      "parent": [
+        157.5,
+        321.2000000011176,
+        128.09999999962747,
+        174.09999999962747
+      ],
+      "candidate": [
+        302.09999999962747,
+        351,
+        223,
+        264.19999999925494
+      ],
+      "stats": {
+        "parent": {
+          "triangles": 55426,
+          "calls": 92
+        },
+        "candidate": {
+          "triangles": 57194,
+          "calls": 93
+        }
+      }
+    },
+    {
+      "profile": "compact",
+      "name": "concourse",
+      "buffer": [
+        320,
+        568
+      ],
+      "parent": [
+        420.09999999962747,
+        220.09999999962747,
+        251.69999999925494,
+        128.80000000074506
+      ],
+      "candidate": [
+        346.30000000074506,
+        521.9000000003725,
+        378,
+        120.5
+      ],
+      "stats": {
+        "parent": {
+          "triangles": 60830,
+          "calls": 94
+        },
+        "candidate": {
+          "triangles": 60892,
+          "calls": 95
+        }
+      }
+    },
+    {
+      "profile": "compact",
+      "name": "storefront",
+      "buffer": [
+        320,
+        568
+      ],
+      "parent": [
+        114.89999999850988,
+        91.29999999888241,
+        36.29999999888241,
+        44.59999999962747
+      ],
+      "candidate": [
+        36.5,
+        44.90000000037253,
+        36.29999999888241,
+        78.90000000037253
+      ],
+      "stats": {
+        "parent": {
+          "triangles": 50606,
+          "calls": 29
+        },
+        "candidate": {
+          "triangles": 9250,
+          "calls": 30
+        }
+      }
+    },
+    {
+      "profile": "compact",
+      "name": "store",
+      "buffer": [
+        320,
+        568
+      ],
+      "parent": [
+        18.90000000037253,
+        16,
+        57.90000000037253,
+        16.90000000037253
+      ],
+      "candidate": [
+        19.299999998882413,
+        23.299999998882413,
+        18.300000000745058,
+        36.69999999925494
+      ],
+      "stats": {
+        "parent": {
+          "triangles": 6888,
+          "calls": 24
+        },
+        "candidate": {
+          "triangles": 7286,
+          "calls": 24
+        }
+      }
+    },
+    {
+      "profile": "compact",
+      "name": "farEnd",
+      "buffer": [
+        320,
+        568
+      ],
+      "parent": [
+        109.30000000074506,
+        175.09999999962747,
+        117.09999999962747,
+        95.09999999962747
+      ],
+      "candidate": [
+        142.69999999925494,
+        97.40000000037253,
+        136.2000000011176,
+        76.30000000074506
+      ],
+      "stats": {
+        "parent": {
+          "triangles": 55430,
+          "calls": 94
+        },
+        "candidate": {
+          "triangles": 57198,
+          "calls": 95
+        }
+      }
+    },
+    {
+      "profile": "landscape",
+      "name": "concourse",
+      "buffer": [
+        568,
+        320
+      ],
+      "parent": [
+        118.09999999962747,
+        134.40000000037253,
+        113.5,
+        82.59999999962747
+      ],
+      "candidate": [
+        101.59999999962747,
+        137.59999999962747,
+        252.60000000149012,
+        111.09999999962747
+      ],
+      "stats": {
+        "parent": {
+          "triangles": 60838,
+          "calls": 98
+        },
+        "candidate": {
+          "triangles": 62800,
+          "calls": 99
+        }
+      }
+    },
+    {
+      "profile": "landscape",
+      "name": "storefront",
+      "buffer": [
+        568,
+        320
+      ],
+      "parent": [
+        26.09999999962747,
+        46.80000000074506,
+        37.20000000111759,
+        32.5
+      ],
+      "candidate": [
+        18.59999999962747,
+        45,
+        37.80000000074506,
+        60.59999999962747
+      ],
+      "stats": {
+        "parent": {
+          "triangles": 51102,
+          "calls": 33
+        },
+        "candidate": {
+          "triangles": 9746,
+          "calls": 34
+        }
+      }
+    },
+    {
+      "profile": "landscape",
+      "name": "store",
+      "buffer": [
+        568,
+        320
+      ],
+      "parent": [
+        10.900000000372529,
+        10.199999999254942,
+        18.59999999962747,
+        11.199999999254942
+      ],
+      "candidate": [
+        18.59999999962747,
+        10.199999999254942,
+        18.09999999962747,
+        10.299999998882413
+      ],
+      "stats": {
+        "parent": {
+          "triangles": 6888,
+          "calls": 24
+        },
+        "candidate": {
+          "triangles": 7286,
+          "calls": 24
+        }
+      }
+    },
+    {
+      "profile": "landscape",
+      "name": "farEnd",
+      "buffer": [
+        568,
+        320
+      ],
+      "parent": [
+        121.5,
+        87.30000000074506,
+        86.90000000037253,
+        62
+      ],
+      "candidate": [
+        88.30000000074506,
+        111.09999999962747,
+        48.19999999925494,
+        76.70000000111759
+      ],
+      "stats": {
+        "parent": {
+          "triangles": 55438,
+          "calls": 98
+        },
+        "candidate": {
+          "triangles": 57206,
+          "calls": 99
+        }
+      }
+    },
+    {
+      "profile": "low",
+      "name": "concourse",
+      "buffer": [
+        960,
+        640
+      ],
+      "parent": [
+        210.90000000037253,
+        409.8999999985099,
+        355,
+        247.19999999925494
+      ],
+      "candidate": [
+        606,
+        352,
+        761.3000000007451,
+        152
+      ],
+      "stats": {
+        "parent": {
+          "triangles": 60838,
+          "calls": 98
+        },
+        "candidate": {
+          "triangles": 62800,
+          "calls": 99
+        }
+      }
+    },
+    {
+      "profile": "low",
+      "name": "storefront",
+      "buffer": [
+        960,
+        640
+      ],
+      "parent": [
+        76.5,
+        147.19999999925494,
+        128,
+        80.40000000037253
+      ],
+      "candidate": [
+        130.09999999962747,
+        50.09999999962747,
+        69.79999999888241,
+        83.5
+      ],
+      "stats": {
+        "parent": {
+          "triangles": 51102,
+          "calls": 33
+        },
+        "candidate": {
+          "triangles": 9746,
+          "calls": 34
+        }
+      }
+    },
+    {
+      "profile": "low",
+      "name": "store",
+      "buffer": [
+        960,
+        640
+      ],
+      "parent": [
+        32.80000000074506,
+        38.09999999962747,
+        23.59999999962747,
+        33
+      ],
+      "candidate": [
+        33.79999999888241,
+        34.399999998509884,
+        43.5,
+        56.69999999925494
+      ],
+      "stats": {
+        "parent": {
+          "triangles": 6888,
+          "calls": 24
+        },
+        "candidate": {
+          "triangles": 7286,
+          "calls": 24
+        }
+      }
+    },
+    {
+      "profile": "low",
+      "name": "farEnd",
+      "buffer": [
+        960,
+        640
+      ],
+      "parent": [
+        277.5,
+        379.40000000037253,
+        330.3999999985099,
+        370.80000000074506
+      ],
+      "candidate": [
+        235.5,
+        401.30000000074506,
+        363.6000000014901,
+        307.40000000037253
+      ],
+      "stats": {
+        "parent": {
+          "triangles": 55438,
+          "calls": 98
+        },
+        "candidate": {
+          "triangles": 57206,
+          "calls": 99
+        }
+      }
+    }
+  ]
+}
