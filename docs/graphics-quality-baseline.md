@@ -1387,3 +1387,31 @@ Mean draw calls 90 → 38 desktop and 58 → 30 phone; triangles 76,955 → 86,7
 Not tested: real graphics cards, physical phones, frame rate, and a real live snowfall (the weather report was replaced by a test one). I-70 has only a day look and a night look, which switch at 6:30 PM and 6:30 AM; there is no dusk look, so the 6:20 PM check shows the ordinary day picture.
 
 **Next target.** Soft snowflakes, snow on vehicles and signs, and a real dusk.
+
+## December 23, 2026 CST — I-70 snow, round two
+
+[Matched pictures, cost and limits](graphics-evidence/2026-12-23-i70-snow-round2/README.md). Soft round flakes you drive through, low ploughed banks, snow on vehicles, rails and signs, a readable trip panel, and shader building spread out when snow starts. Clear weather and driving are unchanged: scripted drives match main exactly in clear weather and in snow.
+
+| Mean of 17 fixed spots at night, main → branch | Draw calls | Triangles |
+|---|---:|---:|
+| Desktop high, clear | 308 → 308 | 157,979 → 157,979 |
+| Desktop low, clear | 225 → 225 | 65,126 → 65,126 |
+| Phone, clear | 166 → 166 | 58,803 → 58,803 |
+| Desktop high, snow | 309 → 310 | 157,979 → 161,819 |
+| Desktop low, snow | 226 → 227 | 65,126 → 68,966 |
+| Phone, snow | 167 → 168 | 58,803 → 62,643 |
+
+**Scores M/G/L/A/C/I/UI/P/R (0–4/U), desktop high tier:** 2/2/2/U/1/1/2/U/2. UI goes from 1 to 2 because the trip lines now read against any sky. The snow is clearly better, but everything except the banks is still flat, so nothing else earns a whole point.
+
+**What still looks fake.**
+
+- The banks are a smooth low ridge with painted-on clods. The car and traffic pass through them without a mark, spray or bump, and they do not open at exits.
+- Only the banks have depth. Snow everywhere else is still a change of colour, and traffic never changes the wheel tracks. Light flurries and a heavy fall look the same.
+- Snow on vehicles is flat white paint on upward-facing panels: no thickness, none blowing off at speed, and every vehicle carries much the same. No spray behind trucks.
+- Flakes do not streak at speed, and each is a plain soft dot. At night they are faint, most of all on a phone, so the fall looks lighter than the same weather by day. They catch the headlight beam only faintly.
+- Snow on signs is a thin ragged line along the top edge, hard to see from a distance.
+- The St. Louis river stays dark open water, and desktop still shows a dark, warm band at the night horizon where a snowy sky would glow.
+
+Not tested: real graphics cards, physical phones, frame rate, a real live snowfall (the weather report was replaced by a test one), and the shader wait on real drivers, which can be much longer or shorter than here.
+
+**Next target.** Spray and tracks that follow the traffic, and a real dusk.

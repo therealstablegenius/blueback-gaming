@@ -185,8 +185,9 @@ export async function loadRoadKit({ THREE, renderer, scene, camera, NIGHT, turf 
   const retro = []; // { mesh, group, old, mat }
   for (const { g, panel } of legacy.panels) retro.push({ mesh: panel, group: g, old: panel.material, mat: null });
   const posts = []; for (const { g } of legacy.panels) g.traverse((m) => { if (m.isMesh && m.material === legacy.postMat) posts.push(m); });
+  const surfaces = { road: [asphalt], paint: [paint], field: [grassMat, vergeMat], rail: [...skin.values()], post: [steel], sign: [], onSheet: null }; // for i70-snow.js; onSheet hears of sign faces made later
   let on = false;
-  function sheeting(r) { if (!r.old.map) return null; const m = new THREE.MeshStandardMaterial({ map: r.old.map, emissive: 0xffffff, emissiveMap: r.old.map, emissiveIntensity: 0.25, roughness: 0.55, shadowSide: THREE.DoubleSide }); owned.push(m); return m; }
+  function sheeting(r) { if (!r.old.map) return null; const m = new THREE.MeshStandardMaterial({ map: r.old.map, emissive: 0xffffff, emissiveMap: r.old.map, emissiveIntensity: 0.25, roughness: 0.55, shadowSide: THREE.DoubleSide }); owned.push(m); surfaces.sign.push(m); surfaces.onSheet?.(m); return m; }
   const eye = new THREE.Vector3(), fwd = new THREE.Vector3(), to = new THREE.Vector3(), face = new THREE.Vector3(), signs = [{ mesh: sign, group: sign, mat: signFace, y: 3.8 }];
   function updateSigns(player) {
     if (player) { eye.copy(player.position).setY(0.75); fwd.set(0, 0, 1).applyQuaternion(player.quaternion); } else { eye.copy(camera.position); camera.getWorldDirection(fwd); }
@@ -233,5 +234,5 @@ export async function loadRoadKit({ THREE, renderer, scene, camera, NIGHT, turf 
   }
   function dispose() { if (on) revert(); scene.remove(group); for (const g of chunks.values()) dropChunk(g); chunks.clear(); for (const o of owned) o.isTexture || o.scene ? bin(o) : o.dispose?.(); }
   scene.add(group); group.visible = false;
-  return { group, apply, revert, update, dispose, get on() { return on; }, surfaces: { road: [asphalt], paint: [paint], field: [grassMat, vergeMat], roof: [...skin.values()] }, zenith: sky.material.uniforms.zenith.value, info: () => ({ chunks: chunks.size, railNear: railNear[0].count, railFar: railFar[0].count, signGlow: signFace.emissiveIntensity }) };
+  return { group, apply, revert, update, dispose, get on() { return on; }, surfaces, zenith: sky.material.uniforms.zenith.value, info: () => ({ chunks: chunks.size, railNear: railNear[0].count, railFar: railFar[0].count, signGlow: signFace.emissiveIntensity }) };
 }

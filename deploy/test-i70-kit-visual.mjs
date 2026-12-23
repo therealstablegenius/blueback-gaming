@@ -1,9 +1,10 @@
 /** I-70 road kit: matched before/after shots, input, fallback and frame-time samples on local builds. Never touches the live site.
  *  BASELINE_DIR=<dist-casino of main>  PLAYWRIGHT_MODULE=<path>  CHROMIUM_EXECUTABLE_PATH=<path>  node deploy/test-i70-kit-visual.mjs
- *  The pages are served with the production CSP and are not modified. ONLY=shots|seasons|snow|trace|cost|shadows|brakes|input|fallback|tiers|auto|frames runs one part; LOOKS=desktop-day,mobile-night picks looks for shots.
+ *  The pages are served with the production CSP and are not modified. ONLY=shots|seasons|snow|trace|cost|hitch|shadows|brakes|input|fallback|tiers|auto|frames runs one part; LOOKS=desktop-day,mobile-night picks looks for shots.
  *  brakes: at night, vehicles ahead that slow down light up and the steady ones do not; two pictures.
  *  seasons: the Kansas City date picks the season, ?season= forces one, and the traffic dealt is the same in all four; one picture each on desktop and phone.
  *  snow: only a report of snow brings it, half a thaw, and the plain look when the kit breaks. WX=snow runs shots, trace or cost in snow; SMOOTH=0 without antialiasing; AT=<ISO time> sets the clock.
+ *  hitch: the longest frame when snow is first reported in the middle of a drive, in both builds.
  *  shadows: daytime cost with the sun's shadows on and off, and proof that they stand still while the car moves (that one page is served with its renderer exposed).
  *  trace: the same seed and inputs in both builds must give the same drive, to the last bit. */
 import assert from 'node:assert/strict';
@@ -26,7 +27,7 @@ async function open(version,{night=false,size=DESK,query='',block=null,gpu=null,
  page.on('console',m=>{const t=m.text();if(/Content Security Policy/i.test(t))log.csp.push(t.slice(0,300));else if(/shader error|WebGLProgram|VALIDATE_STATUS|GL_INVALID|INVALID_/i.test(t))log.shader.push(t.slice(0,300));else if(/road kit/i.test(t))log.warnings.push(t.slice(0,300));});
  page.on('response',async r=>{const u=new URL(r.url());if(u.origin!==origin)return;const f=u.pathname.split('/').pop();if(r.status()>=400&&/\.(js|css|html|webp|glb)$/.test(f)&&!block)log.missing.push(r.status()+' '+f);if(/^i70-kit/.test(f)){log.kit.push(f);log.bytes+=Number(r.headers()['content-length']||0);}});
  await ctx.addInitScript(({t})=>{window.__seed=n=>{Math.random=()=>((n=(Math.imul(n,1664525)+1013904223)>>>0)/4294967296);};window.__seed(1970);window.__bbTime=t;document.addEventListener('securitypolicyviolation',e=>console.error('Content Security Policy '+e.violatedDirective+' '+e.blockedURI));},{t:at||(night?'2026-12-22T05:00:00Z':'2026-12-21T18:00:00Z')});
- if(store)await ctx.addInitScript(s=>localStorage.setItem('bb-kc-weather-v1',JSON.stringify({...s,at:Date.now()})),store[0]);
+ if(store)await ctx.addInitScript(s=>localStorage.setItem('bb-kc-weather-v2',JSON.stringify({...s,at:Date.now()})),store[0]);
  if(!smooth)await ctx.addInitScript(()=>{const get=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(k,o){return get.call(this,k,/webgl/.test(k)?{...o,antialias:false}:o);};});
  // a capable desktop as the page sees it; drawing still runs on the software renderer
  if(gpu)await ctx.addInitScript(gpu=>{for(const C of [WebGLRenderingContext,WebGL2RenderingContext]){const get=C.prototype.getParameter;C.prototype.getParameter=function(p){return p===37446?gpu:get.call(this,p);};}for(const [k,v] of [['hardwareConcurrency',8],['deviceMemory',8]])Object.defineProperty(Navigator.prototype,k,{get:()=>v,configurable:true});},gpu);
@@ -54,7 +55,7 @@ const NEAR=[[1,13,7.5,1],[2,22,14.9,1],[3,31,7.5,1],[0,44,14.9,1],[6,58,7.5,1],[
 const pose=async(page,at,veh='car')=>{const [s,dir,scene,ride]=Array.isArray(at)?at:[at,1],mode=dir<0?'gates':'open'; await page.evaluate(({s,veh,mode,scene,near})=>{window.__seed(42);I70.start(mode,veh);if(s!==null){I70.st.s=s;for(const c of I70.traffic)if(Math.abs(c.s-s)<50)c.s+=100;}
  if(scene==='traffic')for(const [i,ahead,r,d] of near)Object.assign(I70.traffic[i],{s:s+ahead,r,dir:d,on:true}),I70.traffic[i].mesh.visible=true;
  if(scene==='chase'){const t=I70.troopers[2];Object.assign(t,{s:s+17,r:8.5,state:'chase',v:30,close:0});}
- I70.step(1/60);I70.st.phase='paused';},{s,veh:ride||veh,mode,scene,near:NEAR});await settle(page);return page.evaluate(()=>({s:I70.st.s,r:I70.st.r,traffic:I70.traffic.map(c=>[c.s,c.r,c.dir,c.on])}));};
+ I70.step(1/60);I70.st.phase='paused';},{s,veh:ride||veh,mode,scene,near:NEAR});if(process.env.WX==='snow')await page.waitForFunction(()=>I70.snow.cover===1,null,{timeout:120000});await settle(page);return page.evaluate(()=>({s:I70.st.s,r:I70.st.r,traffic:I70.traffic.map(c=>[c.s,c.r,c.dir,c.on])}));};
 try{
  if(want('shots')){
   const poses=POSES;
@@ -96,6 +97,14 @@ try{
  if(want('seasons'))for(const [name,size,query] of [['desktop',DESK,'&quality=high'],['phone',PHONE,'']]){
   let same=null;for(const force of [null,'spring','summer','fall','winter']){const {ctx,page,log}=await open('after',{size,query:query+(force?'&season='+force:'')});if(name==='desktop'){await kitReady(page);await drawn(page);}assert.equal(await page.evaluate(()=>I70.season),force??'winter');
    const state=await pose(page,[4700,1]);if(same)assert.deepEqual(state,same,'the season never touches the traffic');same=state;if(force)await page.screenshot({path:`${out}/season-${name}-${force}.jpg`,type:'jpeg',quality:86,timeout:90000});((report.seasons??={})[name]??={})[force??'by date, Dec 21']=await page.evaluate(()=>I70.season);clean(log);await ctx.close();}
+ }
+ if(want('hitch')){report.hitch={}; // the draw calls themselves do nothing here: on the software renderer they would drown the wait for shaders. gl: time inside shader calls in the worst frame
+  for(const [look,size,query,night] of [['desktop high, day',[320,180,false],'&quality=high',false],['desktop high, night',[320,180,false],'&quality=high',true],['phone, day',[195,422,true],'',false]])for(const version of ['before','after']){
+   const {ctx,page,log}=await open(version,{wx:'',size,query,night});if(!look.startsWith('phone'))await kitReady(page);await drawn(page);
+   const r=await page.evaluate(async()=>{const longest=ms=>new Promise(done=>{let l=performance.now(),max=0,n=0,over=0,worst=0,programs=0,most=0;gl=linked=0;const end=l+ms,f=now=>{max=Math.max(max,now-l);if(now-l>50)over++;worst=Math.max(worst,gl);most=Math.max(most,linked);programs+=linked;gl=linked=0;n++;l=now;now<end?requestAnimationFrame(f):done({longest:Math.round(max),over50:over,mean:Math.round(ms/n*10)/10,gl:Math.round(worst),programs,mostInOneFrame:most});};requestAnimationFrame(f);});
+    const P=WebGL2RenderingContext.prototype;let gl=0,linked=0;for(const k of ['drawElements','drawArrays','drawElementsInstanced','drawArraysInstanced'])P[k]=()=>{};for(const k of ['compileShader','linkProgram','getProgramParameter','getProgramInfoLog','getShaderInfoLog','getActiveUniform','getActiveAttrib','getUniformLocation','getAttribLocation']){const own=P[k];P[k]=function(...a){const t=performance.now();if(k==='linkProgram')linked++;try{return own.apply(this,a);}finally{gl+=performance.now()-t;}};}
+    window.__seed(42);I70.start('open','car');await longest(3000);const plain=await longest(4000);const t=performance.now();__kcSky.state.weather={ok:true,kind:'snow',tempF:28};__kcSky.refresh();let shown=null;const watch=setInterval(()=>{if(I70.snow.active&&shown===null)shown=Math.round(performance.now()-t);},20);const snow=await longest(15000);clearInterval(watch);return {plain,snow,shown,cover:I70.snow.cover};});
+   assert.ok(r.shown!==null&&r.cover>0,look+' '+version+' '+JSON.stringify(r));report.hitch[look+', '+version]=r;console.log(look,version,JSON.stringify(r));clean(log);await ctx.close();}
  }
  if(want('snow')){
   const has=p=>p.evaluate(()=>({active:I70.snow.active,cover:I70.snow.cover,season:I70.season,label:document.querySelector('.bb-kcsky')?.textContent??''})),wait=(p,on)=>on?p.waitForFunction(()=>I70.snow.cover===1,null,{timeout:60000}):p.waitForTimeout(4000);report.snow={};
