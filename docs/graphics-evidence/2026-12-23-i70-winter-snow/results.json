@@ -1,0 +1,1846 @@
+{
+ "cost clear": {
+  "desktop high": {
+   "before": {
+    "kc-east": {
+     "calls": 221,
+     "triangles": 183090
+    },
+    "kc-west": {
+     "calls": 180,
+     "triangles": 140920
+    },
+    "kc-skyline": {
+     "calls": 238,
+     "triangles": 164800
+    },
+    "concordia-east": {
+     "calls": 298,
+     "triangles": 152368
+    },
+    "concordia-west": {
+     "calls": 311,
+     "triangles": 155276
+    },
+    "columbia-east": {
+     "calls": 324,
+     "triangles": 163684
+    },
+    "columbia-west": {
+     "calls": 367,
+     "triangles": 151726
+    },
+    "country-east": {
+     "calls": 312,
+     "triangles": 139920
+    },
+    "wentzville-east": {
+     "calls": 444,
+     "triangles": 175348
+    },
+    "wentzville-west": {
+     "calls": 329,
+     "triangles": 175454
+    },
+    "st-louis-east": {
+     "calls": 117,
+     "triangles": 110830
+    },
+    "st-louis-west": {
+     "calls": 486,
+     "triangles": 190292
+    },
+    "traffic": {
+     "calls": 331,
+     "triangles": 172246
+    },
+    "trooper-parked": {
+     "calls": 311,
+     "triangles": 157514
+    },
+    "trooper-chase": {
+     "calls": 311,
+     "triangles": 158466
+    },
+    "bike": {
+     "calls": 317,
+     "triangles": 154032
+    },
+    "bike-traffic": {
+     "calls": 343,
+     "triangles": 180362
+    }
+   },
+   "after": {
+    "kc-east": {
+     "calls": 221,
+     "triangles": 179418
+    },
+    "kc-west": {
+     "calls": 180,
+     "triangles": 139048
+    },
+    "kc-skyline": {
+     "calls": 238,
+     "triangles": 161704
+    },
+    "concordia-east": {
+     "calls": 298,
+     "triangles": 150352
+    },
+    "concordia-west": {
+     "calls": 311,
+     "triangles": 153116
+    },
+    "columbia-east": {
+     "calls": 324,
+     "triangles": 161308
+    },
+    "columbia-west": {
+     "calls": 367,
+     "triangles": 149350
+    },
+    "country-east": {
+     "calls": 312,
+     "triangles": 137760
+    },
+    "wentzville-east": {
+     "calls": 444,
+     "triangles": 172972
+    },
+    "wentzville-west": {
+     "calls": 329,
+     "triangles": 173150
+    },
+    "st-louis-east": {
+     "calls": 117,
+     "triangles": 108382
+    },
+    "st-louis-west": {
+     "calls": 486,
+     "triangles": 188420
+    },
+    "traffic": {
+     "calls": 331,
+     "triangles": 170086
+    },
+    "trooper-parked": {
+     "calls": 311,
+     "triangles": 155282
+    },
+    "trooper-chase": {
+     "calls": 311,
+     "triangles": 155658
+    },
+    "bike": {
+     "calls": 317,
+     "triangles": 151872
+    },
+    "bike-traffic": {
+     "calls": 343,
+     "triangles": 177770
+    }
+   }
+  },
+  "desktop low": {
+   "before": {
+    "kc-east": {
+     "calls": 175,
+     "triangles": 83688
+    },
+    "kc-west": {
+     "calls": 136,
+     "triangles": 69242
+    },
+    "kc-skyline": {
+     "calls": 189,
+     "triangles": 74084
+    },
+    "concordia-east": {
+     "calls": 204,
+     "triangles": 55910
+    },
+    "concordia-west": {
+     "calls": 217,
+     "triangles": 56498
+    },
+    "columbia-east": {
+     "calls": 230,
+     "triangles": 54836
+    },
+    "columbia-west": {
+     "calls": 273,
+     "triangles": 60004
+    },
+    "country-east": {
+     "calls": 218,
+     "triangles": 56448
+    },
+    "wentzville-east": {
+     "calls": 350,
+     "triangles": 65352
+    },
+    "wentzville-west": {
+     "calls": 235,
+     "triangles": 56296
+    },
+    "st-louis-east": {
+     "calls": 83,
+     "triangles": 49242
+    },
+    "st-louis-west": {
+     "calls": 390,
+     "triangles": 77182
+    },
+    "traffic": {
+     "calls": 231,
+     "triangles": 81550
+    },
+    "trooper-parked": {
+     "calls": 215,
+     "triangles": 58542
+    },
+    "trooper-chase": {
+     "calls": 215,
+     "triangles": 58264
+    },
+    "bike": {
+     "calls": 220,
+     "triangles": 66436
+    },
+    "bike-traffic": {
+     "calls": 240,
+     "triangles": 83566
+    }
+   },
+   "after": {
+    "kc-east": {
+     "calls": 175,
+     "triangles": 83688
+    },
+    "kc-west": {
+     "calls": 136,
+     "triangles": 69242
+    },
+    "kc-skyline": {
+     "calls": 189,
+     "triangles": 74084
+    },
+    "concordia-east": {
+     "calls": 204,
+     "triangles": 55910
+    },
+    "concordia-west": {
+     "calls": 217,
+     "triangles": 56498
+    },
+    "columbia-east": {
+     "calls": 230,
+     "triangles": 54836
+    },
+    "columbia-west": {
+     "calls": 273,
+     "triangles": 60004
+    },
+    "country-east": {
+     "calls": 218,
+     "triangles": 56448
+    },
+    "wentzville-east": {
+     "calls": 350,
+     "triangles": 65352
+    },
+    "wentzville-west": {
+     "calls": 235,
+     "triangles": 56296
+    },
+    "st-louis-east": {
+     "calls": 83,
+     "triangles": 49242
+    },
+    "st-louis-west": {
+     "calls": 390,
+     "triangles": 77182
+    },
+    "traffic": {
+     "calls": 231,
+     "triangles": 81550
+    },
+    "trooper-parked": {
+     "calls": 215,
+     "triangles": 58542
+    },
+    "trooper-chase": {
+     "calls": 215,
+     "triangles": 58264
+    },
+    "bike": {
+     "calls": 220,
+     "triangles": 66436
+    },
+    "bike-traffic": {
+     "calls": 240,
+     "triangles": 83566
+    }
+   }
+  },
+  "phone": {
+   "before": {
+    "kc-east": {
+     "calls": 37,
+     "triangles": 59270
+    },
+    "kc-west": {
+     "calls": 74,
+     "triangles": 55990
+    },
+    "kc-skyline": {
+     "calls": 165,
+     "triangles": 66064
+    },
+    "concordia-east": {
+     "calls": 198,
+     "triangles": 54898
+    },
+    "concordia-west": {
+     "calls": 211,
+     "triangles": 55506
+    },
+    "columbia-east": {
+     "calls": 49,
+     "triangles": 44772
+    },
+    "columbia-west": {
+     "calls": 131,
+     "triangles": 56020
+    },
+    "country-east": {
+     "calls": 214,
+     "triangles": 56420
+    },
+    "wentzville-east": {
+     "calls": 325,
+     "triangles": 63698
+    },
+    "wentzville-west": {
+     "calls": 219,
+     "triangles": 52476
+    },
+    "st-louis-east": {
+     "calls": 44,
+     "triangles": 45260
+    },
+    "st-louis-west": {
+     "calls": 66,
+     "triangles": 51826
+    },
+    "traffic": {
+     "calls": 225,
+     "triangles": 77306
+    },
+    "trooper-parked": {
+     "calls": 211,
+     "triangles": 58458
+    },
+    "trooper-chase": {
+     "calls": 203,
+     "triangles": 58130
+    },
+    "bike": {
+     "calls": 216,
+     "triangles": 64212
+    },
+    "bike-traffic": {
+     "calls": 238,
+     "triangles": 79340
+    }
+   },
+   "after": {
+    "kc-east": {
+     "calls": 37,
+     "triangles": 59270
+    },
+    "kc-west": {
+     "calls": 74,
+     "triangles": 55990
+    },
+    "kc-skyline": {
+     "calls": 165,
+     "triangles": 66064
+    },
+    "concordia-east": {
+     "calls": 198,
+     "triangles": 54898
+    },
+    "concordia-west": {
+     "calls": 211,
+     "triangles": 55506
+    },
+    "columbia-east": {
+     "calls": 49,
+     "triangles": 44772
+    },
+    "columbia-west": {
+     "calls": 131,
+     "triangles": 56020
+    },
+    "country-east": {
+     "calls": 214,
+     "triangles": 56420
+    },
+    "wentzville-east": {
+     "calls": 325,
+     "triangles": 63698
+    },
+    "wentzville-west": {
+     "calls": 219,
+     "triangles": 52476
+    },
+    "st-louis-east": {
+     "calls": 44,
+     "triangles": 45260
+    },
+    "st-louis-west": {
+     "calls": 66,
+     "triangles": 51826
+    },
+    "traffic": {
+     "calls": 225,
+     "triangles": 77306
+    },
+    "trooper-parked": {
+     "calls": 211,
+     "triangles": 58458
+    },
+    "trooper-chase": {
+     "calls": 203,
+     "triangles": 58130
+    },
+    "bike": {
+     "calls": 216,
+     "triangles": 64212
+    },
+    "bike-traffic": {
+     "calls": 238,
+     "triangles": 79340
+    }
+   }
+  }
+ },
+ "cost snow": {
+  "desktop high": {
+   "before": {
+    "kc-east": {
+     "calls": 222,
+     "triangles": 183090
+    },
+    "kc-west": {
+     "calls": 181,
+     "triangles": 140920
+    },
+    "kc-skyline": {
+     "calls": 239,
+     "triangles": 164800
+    },
+    "concordia-east": {
+     "calls": 299,
+     "triangles": 152368
+    },
+    "concordia-west": {
+     "calls": 312,
+     "triangles": 155276
+    },
+    "columbia-east": {
+     "calls": 325,
+     "triangles": 163684
+    },
+    "columbia-west": {
+     "calls": 368,
+     "triangles": 151726
+    },
+    "country-east": {
+     "calls": 313,
+     "triangles": 139920
+    },
+    "wentzville-east": {
+     "calls": 445,
+     "triangles": 175348
+    },
+    "wentzville-west": {
+     "calls": 330,
+     "triangles": 175454
+    },
+    "st-louis-east": {
+     "calls": 118,
+     "triangles": 110830
+    },
+    "st-louis-west": {
+     "calls": 487,
+     "triangles": 190292
+    },
+    "traffic": {
+     "calls": 332,
+     "triangles": 172246
+    },
+    "trooper-parked": {
+     "calls": 312,
+     "triangles": 157514
+    },
+    "trooper-chase": {
+     "calls": 312,
+     "triangles": 158466
+    },
+    "bike": {
+     "calls": 318,
+     "triangles": 154032
+    },
+    "bike-traffic": {
+     "calls": 344,
+     "triangles": 180362
+    }
+   },
+   "after": {
+    "kc-east": {
+     "calls": 222,
+     "triangles": 179418
+    },
+    "kc-west": {
+     "calls": 181,
+     "triangles": 139048
+    },
+    "kc-skyline": {
+     "calls": 239,
+     "triangles": 161704
+    },
+    "concordia-east": {
+     "calls": 299,
+     "triangles": 150352
+    },
+    "concordia-west": {
+     "calls": 312,
+     "triangles": 153116
+    },
+    "columbia-east": {
+     "calls": 325,
+     "triangles": 161308
+    },
+    "columbia-west": {
+     "calls": 368,
+     "triangles": 149350
+    },
+    "country-east": {
+     "calls": 313,
+     "triangles": 137760
+    },
+    "wentzville-east": {
+     "calls": 445,
+     "triangles": 172972
+    },
+    "wentzville-west": {
+     "calls": 330,
+     "triangles": 173150
+    },
+    "st-louis-east": {
+     "calls": 118,
+     "triangles": 108382
+    },
+    "st-louis-west": {
+     "calls": 487,
+     "triangles": 188420
+    },
+    "traffic": {
+     "calls": 332,
+     "triangles": 170086
+    },
+    "trooper-parked": {
+     "calls": 312,
+     "triangles": 155282
+    },
+    "trooper-chase": {
+     "calls": 312,
+     "triangles": 155658
+    },
+    "bike": {
+     "calls": 318,
+     "triangles": 151872
+    },
+    "bike-traffic": {
+     "calls": 344,
+     "triangles": 177770
+    }
+   }
+  },
+  "desktop low": {
+   "before": {
+    "kc-east": {
+     "calls": 176,
+     "triangles": 83688
+    },
+    "kc-west": {
+     "calls": 137,
+     "triangles": 69242
+    },
+    "kc-skyline": {
+     "calls": 190,
+     "triangles": 74084
+    },
+    "concordia-east": {
+     "calls": 205,
+     "triangles": 55910
+    },
+    "concordia-west": {
+     "calls": 218,
+     "triangles": 56498
+    },
+    "columbia-east": {
+     "calls": 231,
+     "triangles": 54836
+    },
+    "columbia-west": {
+     "calls": 274,
+     "triangles": 60004
+    },
+    "country-east": {
+     "calls": 219,
+     "triangles": 56448
+    },
+    "wentzville-east": {
+     "calls": 351,
+     "triangles": 65352
+    },
+    "wentzville-west": {
+     "calls": 236,
+     "triangles": 56296
+    },
+    "st-louis-east": {
+     "calls": 84,
+     "triangles": 49242
+    },
+    "st-louis-west": {
+     "calls": 391,
+     "triangles": 77182
+    },
+    "traffic": {
+     "calls": 232,
+     "triangles": 81550
+    },
+    "trooper-parked": {
+     "calls": 216,
+     "triangles": 58542
+    },
+    "trooper-chase": {
+     "calls": 216,
+     "triangles": 58264
+    },
+    "bike": {
+     "calls": 221,
+     "triangles": 66436
+    },
+    "bike-traffic": {
+     "calls": 241,
+     "triangles": 83566
+    }
+   },
+   "after": {
+    "kc-east": {
+     "calls": 176,
+     "triangles": 83688
+    },
+    "kc-west": {
+     "calls": 137,
+     "triangles": 69242
+    },
+    "kc-skyline": {
+     "calls": 190,
+     "triangles": 74084
+    },
+    "concordia-east": {
+     "calls": 205,
+     "triangles": 55910
+    },
+    "concordia-west": {
+     "calls": 218,
+     "triangles": 56498
+    },
+    "columbia-east": {
+     "calls": 231,
+     "triangles": 54836
+    },
+    "columbia-west": {
+     "calls": 274,
+     "triangles": 60004
+    },
+    "country-east": {
+     "calls": 219,
+     "triangles": 56448
+    },
+    "wentzville-east": {
+     "calls": 351,
+     "triangles": 65352
+    },
+    "wentzville-west": {
+     "calls": 236,
+     "triangles": 56296
+    },
+    "st-louis-east": {
+     "calls": 84,
+     "triangles": 49242
+    },
+    "st-louis-west": {
+     "calls": 391,
+     "triangles": 77182
+    },
+    "traffic": {
+     "calls": 232,
+     "triangles": 81550
+    },
+    "trooper-parked": {
+     "calls": 216,
+     "triangles": 58542
+    },
+    "trooper-chase": {
+     "calls": 216,
+     "triangles": 58264
+    },
+    "bike": {
+     "calls": 221,
+     "triangles": 66436
+    },
+    "bike-traffic": {
+     "calls": 241,
+     "triangles": 83566
+    }
+   }
+  },
+  "phone": {
+   "before": {
+    "kc-east": {
+     "calls": 38,
+     "triangles": 59270
+    },
+    "kc-west": {
+     "calls": 75,
+     "triangles": 55990
+    },
+    "kc-skyline": {
+     "calls": 166,
+     "triangles": 66064
+    },
+    "concordia-east": {
+     "calls": 199,
+     "triangles": 54898
+    },
+    "concordia-west": {
+     "calls": 212,
+     "triangles": 55506
+    },
+    "columbia-east": {
+     "calls": 50,
+     "triangles": 44772
+    },
+    "columbia-west": {
+     "calls": 132,
+     "triangles": 56020
+    },
+    "country-east": {
+     "calls": 215,
+     "triangles": 56420
+    },
+    "wentzville-east": {
+     "calls": 326,
+     "triangles": 63698
+    },
+    "wentzville-west": {
+     "calls": 220,
+     "triangles": 52476
+    },
+    "st-louis-east": {
+     "calls": 45,
+     "triangles": 45260
+    },
+    "st-louis-west": {
+     "calls": 67,
+     "triangles": 51826
+    },
+    "traffic": {
+     "calls": 226,
+     "triangles": 77306
+    },
+    "trooper-parked": {
+     "calls": 212,
+     "triangles": 58458
+    },
+    "trooper-chase": {
+     "calls": 204,
+     "triangles": 58130
+    },
+    "bike": {
+     "calls": 217,
+     "triangles": 64212
+    },
+    "bike-traffic": {
+     "calls": 239,
+     "triangles": 79340
+    }
+   },
+   "after": {
+    "kc-east": {
+     "calls": 38,
+     "triangles": 59270
+    },
+    "kc-west": {
+     "calls": 75,
+     "triangles": 55990
+    },
+    "kc-skyline": {
+     "calls": 166,
+     "triangles": 66064
+    },
+    "concordia-east": {
+     "calls": 199,
+     "triangles": 54898
+    },
+    "concordia-west": {
+     "calls": 212,
+     "triangles": 55506
+    },
+    "columbia-east": {
+     "calls": 50,
+     "triangles": 44772
+    },
+    "columbia-west": {
+     "calls": 132,
+     "triangles": 56020
+    },
+    "country-east": {
+     "calls": 215,
+     "triangles": 56420
+    },
+    "wentzville-east": {
+     "calls": 326,
+     "triangles": 63698
+    },
+    "wentzville-west": {
+     "calls": 220,
+     "triangles": 52476
+    },
+    "st-louis-east": {
+     "calls": 45,
+     "triangles": 45260
+    },
+    "st-louis-west": {
+     "calls": 67,
+     "triangles": 51826
+    },
+    "traffic": {
+     "calls": 226,
+     "triangles": 77306
+    },
+    "trooper-parked": {
+     "calls": 212,
+     "triangles": 58458
+    },
+    "trooper-chase": {
+     "calls": 204,
+     "triangles": 58130
+    },
+    "bike": {
+     "calls": 217,
+     "triangles": 64212
+    },
+    "bike-traffic": {
+     "calls": 239,
+     "triangles": 79340
+    }
+   }
+  }
+ },
+ "shadows": {
+  "shadows": {
+   "day": {
+    "kc-east": {
+     "main": {
+      "calls": 290,
+      "triangles": 277462,
+      "ms": 817
+     },
+     "off": {
+      "calls": 205,
+      "triangles": 173084,
+      "ms": 683
+     },
+     "on": {
+      "calls": 290,
+      "triangles": 270118,
+      "ms": 783
+     }
+    },
+    "kc-west": {
+     "main": {
+      "calls": 254,
+      "triangles": 223208,
+      "ms": 817
+     },
+     "off": {
+      "calls": 165,
+      "triangles": 138514,
+      "ms": 700
+     },
+     "on": {
+      "calls": 254,
+      "triangles": 219464,
+      "ms": 817
+     }
+    },
+    "kc-skyline": {
+     "main": {
+      "calls": 302,
+      "triangles": 244110,
+      "ms": 800
+     },
+     "off": {
+      "calls": 223,
+      "triangles": 156140,
+      "ms": 667
+     },
+     "on": {
+      "calls": 302,
+      "triangles": 237918,
+      "ms": 800
+     }
+    },
+    "concordia-east": {
+     "main": {
+      "calls": 328,
+      "triangles": 222914,
+      "ms": 867
+     },
+     "off": {
+      "calls": 284,
+      "triangles": 150032,
+      "ms": 717
+     },
+     "on": {
+      "calls": 328,
+      "triangles": 218882,
+      "ms": 867
+     }
+    },
+    "concordia-west": {
+     "main": {
+      "calls": 337,
+      "triangles": 225780,
+      "ms": 817
+     },
+     "off": {
+      "calls": 295,
+      "triangles": 152792,
+      "ms": 700
+     },
+     "on": {
+      "calls": 337,
+      "triangles": 221460,
+      "ms": 850
+     }
+    },
+    "columbia-east": {
+     "main": {
+      "calls": 382,
+      "triangles": 236264,
+      "ms": 850
+     },
+     "off": {
+      "calls": 310,
+      "triangles": 160972,
+      "ms": 783
+     },
+     "on": {
+      "calls": 382,
+      "triangles": 231512,
+      "ms": 850
+     }
+    },
+    "columbia-west": {
+     "main": {
+      "calls": 426,
+      "triangles": 224462,
+      "ms": 783
+     },
+     "off": {
+      "calls": 349,
+      "triangles": 148918,
+      "ms": 700
+     },
+     "on": {
+      "calls": 426,
+      "triangles": 219710,
+      "ms": 783
+     }
+    },
+    "country-east": {
+     "main": {
+      "calls": 339,
+      "triangles": 201650,
+      "ms": 733
+     },
+     "off": {
+      "calls": 298,
+      "triangles": 137440,
+      "ms": 667
+     },
+     "on": {
+      "calls": 339,
+      "triangles": 197330,
+      "ms": 733
+     }
+    },
+    "wentzville-east": {
+     "main": {
+      "calls": 495,
+      "triangles": 248810,
+      "ms": 867
+     },
+     "off": {
+      "calls": 422,
+      "triangles": 172404,
+      "ms": 767
+     },
+     "on": {
+      "calls": 495,
+      "triangles": 244058,
+      "ms": 867
+     }
+    },
+    "wentzville-west": {
+     "main": {
+      "calls": 389,
+      "triangles": 248254,
+      "ms": 867
+     },
+     "off": {
+      "calls": 315,
+      "triangles": 172822,
+      "ms": 767
+     },
+     "on": {
+      "calls": 389,
+      "triangles": 243646,
+      "ms": 883
+     }
+    },
+    "st-louis-east": {
+     "main": {
+      "calls": 168,
+      "triangles": 184560,
+      "ms": 783
+     },
+     "off": {
+      "calls": 107,
+      "triangles": 108214,
+      "ms": 683
+     },
+     "on": {
+      "calls": 168,
+      "triangles": 179664,
+      "ms": 817
+     }
+    },
+    "st-louis-west": {
+     "main": {
+      "calls": 522,
+      "triangles": 267210,
+      "ms": 883
+     },
+     "off": {
+      "calls": 460,
+      "triangles": 183382,
+      "ms": 767
+     },
+     "on": {
+      "calls": 522,
+      "triangles": 263466,
+      "ms": 900
+     }
+    },
+    "traffic": {
+     "main": {
+      "calls": 361,
+      "triangles": 258710,
+      "ms": 817
+     },
+     "off": {
+      "calls": 314,
+      "triangles": 169606,
+      "ms": 683
+     },
+     "on": {
+      "calls": 361,
+      "triangles": 254390,
+      "ms": 800
+     }
+    },
+    "trooper-parked": {
+     "main": {
+      "calls": 344,
+      "triangles": 221474,
+      "ms": 800
+     },
+     "off": {
+      "calls": 294,
+      "triangles": 154850,
+      "ms": 717
+     },
+     "on": {
+      "calls": 344,
+      "triangles": 217010,
+      "ms": 817
+     }
+    },
+    "trooper-chase": {
+     "main": {
+      "calls": 332,
+      "triangles": 226430,
+      "ms": 800
+     },
+     "off": {
+      "calls": 294,
+      "triangles": 155322,
+      "ms": 700
+     },
+     "on": {
+      "calls": 332,
+      "triangles": 220814,
+      "ms": 800
+     }
+    },
+    "bike": {
+     "main": {
+      "calls": 339,
+      "triangles": 225422,
+      "ms": 750
+     },
+     "off": {
+      "calls": 300,
+      "triangles": 150660,
+      "ms": 700
+     },
+     "on": {
+      "calls": 339,
+      "triangles": 221102,
+      "ms": 783
+     }
+    },
+    "bike-traffic": {
+     "main": {
+      "calls": 370,
+      "triangles": 275056,
+      "ms": 833
+     },
+     "off": {
+      "calls": 326,
+      "triangles": 177290,
+      "ms": 733
+     },
+     "on": {
+      "calls": 370,
+      "triangles": 269872,
+      "ms": 833
+     }
+    }
+   },
+   "still": {
+    "kc": {
+     "worst": {
+      "changed": 2.170138888888889e-05,
+      "most": 29
+     },
+     "pixelsInShadow": 0.07236545138888889
+    },
+    "columbia": {
+     "worst": {
+      "changed": 7.595486111111111e-06,
+      "most": 13
+     },
+     "pixelsInShadow": 0.014458550347222222
+    },
+    "country": {
+     "worst": {
+      "changed": 4.6657986111111113e-05,
+      "most": 13
+     },
+     "pixelsInShadow": 0.006024305555555555
+    }
+   }
+  }
+ },
+ "drives clear": {
+  "trace": [
+   {
+    "drive": "castle car",
+    "chasedSteps": 0,
+    "samples": 1200,
+    "valuesCompared": 294000,
+    "identical": true,
+    "exits": [
+     "EXIT 3A \u00b7 KANSAS CITY",
+     "EXIT 4B \u00b7 KANSAS CITY \u00b7 18TH ST"
+    ],
+    "s": 240.22521253743497,
+    "time": 411.9999999999492,
+    "stops": 2,
+    "tickets": 0,
+    "crashes": 0,
+    "dmg": 0,
+    "fuel": 99.835772358754
+   },
+   {
+    "drive": "gates car",
+    "chasedSteps": 0,
+    "samples": 1200,
+    "valuesCompared": 294000,
+    "identical": true,
+    "exits": [
+     "EXIT 249B \u00b7 ST. LOUIS (DOWNTOWN)",
+     "EXIT 247 \u00b7 ST. LOUIS \u00b7 GRAND BLVD"
+    ],
+    "s": 13600.274258236032,
+    "time": 411.99999999994924,
+    "stops": 2,
+    "tickets": 0,
+    "crashes": 0,
+    "dmg": 0,
+    "fuel": 99.83890276861247
+   },
+   {
+    "drive": "open bike",
+    "chasedSteps": 0,
+    "samples": 1200,
+    "valuesCompared": 294000,
+    "identical": true,
+    "exits": [
+     "EXIT 3A \u00b7 KANSAS CITY",
+     "EXIT 20 \u00b7 BLUE SPRINGS"
+    ],
+    "s": 1121.8987944529501,
+    "time": 411.99999999995043,
+    "stops": 2,
+    "tickets": 0,
+    "crashes": 0,
+    "dmg": 0,
+    "fuel": 99.81178235696832
+   },
+   {
+    "drive": "gates bike",
+    "chasedSteps": 0,
+    "samples": 1200,
+    "valuesCompared": 294000,
+    "identical": true,
+    "exits": [
+     "EXIT 249B \u00b7 ST. LOUIS (DOWNTOWN)",
+     "EXIT 235C \u00b7 LAMBERT AIRPORT"
+    ],
+    "s": 12902.53685364127,
+    "time": 411.99999999994924,
+    "stops": 2,
+    "tickets": 0,
+    "crashes": 0,
+    "dmg": 0,
+    "fuel": 99.3411116257416
+   },
+   {
+    "drive": "open dually",
+    "chasedSteps": 0,
+    "samples": 1200,
+    "valuesCompared": 294000,
+    "identical": true,
+    "exits": [
+     "EXIT 3A \u00b7 KANSAS CITY",
+     "EXIT 4B \u00b7 KANSAS CITY \u00b7 18TH ST"
+    ],
+    "s": 230.774374225914,
+    "time": 411.9999999999594,
+    "stops": 2,
+    "tickets": 0,
+    "crashes": 0,
+    "dmg": 0,
+    "fuel": 99.9069037245274
+   },
+   {
+    "drive": "open car flat out",
+    "chasedSteps": 5271,
+    "samples": 1200,
+    "valuesCompared": 294000,
+    "identical": true,
+    "exits": [],
+    "s": 10831.122115151264,
+    "time": 699.9999999998121,
+    "stops": 0,
+    "tickets": 6,
+    "crashes": 23,
+    "dmg": 58,
+    "fuel": 0
+   },
+   {
+    "drive": "gates bike flat out",
+    "chasedSteps": 6009,
+    "samples": 1200,
+    "valuesCompared": 294000,
+    "identical": true,
+    "exits": [],
+    "s": 3110.094278805805,
+    "time": 619.9999999998187,
+    "stops": 0,
+    "tickets": 4,
+    "crashes": 9,
+    "dmg": 40,
+    "fuel": 0
+   }
+  ],
+  "traceNote": "flat-out drives: 5271 steps chased, 6 tickets, 23 crashes; 6009 steps chased, 4 tickets, 9 crashes",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+ },
+ "drives snow": {
+  "trace": [
+   {
+    "drive": "castle car",
+    "chasedSteps": 0,
+    "samples": 1200,
+    "valuesCompared": 294000,
+    "identical": true,
+    "exits": [
+     "EXIT 3A \u00b7 KANSAS CITY",
+     "EXIT 4B \u00b7 KANSAS CITY \u00b7 18TH ST"
+    ],
+    "s": 240.22521253743497,
+    "time": 411.9999999999492,
+    "stops": 2,
+    "tickets": 0,
+    "crashes": 0,
+    "dmg": 0,
+    "fuel": 99.835772358754
+   },
+   {
+    "drive": "gates car",
+    "chasedSteps": 0,
+    "samples": 1200,
+    "valuesCompared": 294000,
+    "identical": true,
+    "exits": [
+     "EXIT 249B \u00b7 ST. LOUIS (DOWNTOWN)",
+     "EXIT 247 \u00b7 ST. LOUIS \u00b7 GRAND BLVD"
+    ],
+    "s": 13600.274258236032,
+    "time": 411.99999999994924,
+    "stops": 2,
+    "tickets": 0,
+    "crashes": 0,
+    "dmg": 0,
+    "fuel": 99.83890276861247
+   },
+   {
+    "drive": "open bike",
+    "chasedSteps": 0,
+    "samples": 1200,
+    "valuesCompared": 294000,
+    "identical": true,
+    "exits": [
+     "EXIT 3A \u00b7 KANSAS CITY",
+     "EXIT 20 \u00b7 BLUE SPRINGS"
+    ],
+    "s": 1121.8987944529501,
+    "time": 411.99999999995043,
+    "stops": 2,
+    "tickets": 0,
+    "crashes": 0,
+    "dmg": 0,
+    "fuel": 99.81178235696832
+   },
+   {
+    "drive": "gates bike",
+    "chasedSteps": 0,
+    "samples": 1200,
+    "valuesCompared": 294000,
+    "identical": true,
+    "exits": [
+     "EXIT 249B \u00b7 ST. LOUIS (DOWNTOWN)",
+     "EXIT 235C \u00b7 LAMBERT AIRPORT"
+    ],
+    "s": 12902.53685364127,
+    "time": 411.99999999994924,
+    "stops": 2,
+    "tickets": 0,
+    "crashes": 0,
+    "dmg": 0,
+    "fuel": 99.3411116257416
+   },
+   {
+    "drive": "open dually",
+    "chasedSteps": 0,
+    "samples": 1200,
+    "valuesCompared": 294000,
+    "identical": true,
+    "exits": [
+     "EXIT 3A \u00b7 KANSAS CITY",
+     "EXIT 4B \u00b7 KANSAS CITY \u00b7 18TH ST"
+    ],
+    "s": 230.774374225914,
+    "time": 411.9999999999594,
+    "stops": 2,
+    "tickets": 0,
+    "crashes": 0,
+    "dmg": 0,
+    "fuel": 99.9069037245274
+   },
+   {
+    "drive": "open car flat out",
+    "chasedSteps": 5271,
+    "samples": 1200,
+    "valuesCompared": 294000,
+    "identical": true,
+    "exits": [],
+    "s": 10831.122115151264,
+    "time": 699.9999999998121,
+    "stops": 0,
+    "tickets": 6,
+    "crashes": 23,
+    "dmg": 58,
+    "fuel": 0
+   },
+   {
+    "drive": "gates bike flat out",
+    "chasedSteps": 6009,
+    "samples": 1200,
+    "valuesCompared": 294000,
+    "identical": true,
+    "exits": [],
+    "s": 3110.094278805805,
+    "time": 619.9999999998187,
+    "stops": 0,
+    "tickets": 4,
+    "crashes": 9,
+    "dmg": 40,
+    "fuel": 0
+   }
+  ],
+  "traceNote": "flat-out drives: 5271 steps chased, 6 tickets, 23 crashes; 6009 steps chased, 4 tickets, 9 crashes",
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+ },
+ "snow only when reported": {
+  "snow": {
+   "clear, 4 degrees, desktop": {
+    "active": false,
+    "cover": 0,
+    "season": "winter",
+    "label": "KCMO \u00b7 Wed Dec 23, 2026 \u00b7 12:24 PM \u00b7 4\u00b0F \u00b7 Clear"
+   },
+   "clear, 4 degrees, phone": {
+    "active": false,
+    "cover": 0,
+    "season": "winter",
+    "label": "KCMO \u00b7 Wed Dec 23, 2026 \u00b7 12:25 PM \u00b7 4\u00b0F \u00b7 Clear"
+   },
+   "rain, desktop": {
+    "active": false,
+    "cover": 0,
+    "season": "winter",
+    "label": "KCMO \u00b7 Wed Dec 23, 2026 \u00b7 12:25 PM \u00b7 4\u00b0F \u00b7 Rain"
+   },
+   "rain, phone": {
+    "active": false,
+    "cover": 0,
+    "season": "winter",
+    "label": "KCMO \u00b7 Wed Dec 23, 2026 \u00b7 12:25 PM \u00b7 4\u00b0F \u00b7 Rain"
+   },
+   "live snow, desktop": {
+    "active": true,
+    "cover": 1,
+    "season": "winter",
+    "label": "KCMO \u00b7 Wed Dec 23, 2026 \u00b7 12:26 PM \u00b7 4\u00b0F \u00b7 Snow"
+   },
+   "live snow, phone": {
+    "active": true,
+    "cover": 1,
+    "season": "winter",
+    "label": "KCMO \u00b7 Wed Dec 23, 2026 \u00b7 12:26 PM \u00b7 4\u00b0F \u00b7 Snow"
+   },
+   "no weather, desktop": {
+    "active": false,
+    "cover": 0,
+    "season": "winter",
+    "label": "KCMO \u00b7 Wed Dec 23, 2026 \u00b7 12:26 PM \u00b7 weather unavailable"
+   },
+   "no weather, phone": {
+    "active": false,
+    "cover": 0,
+    "season": "winter",
+    "label": "KCMO \u00b7 Wed Dec 23, 2026 \u00b7 12:27 PM \u00b7 weather unavailable"
+   },
+   "?wx=clear, desktop": {
+    "active": false,
+    "cover": 0,
+    "season": "winter",
+    "label": "KCMO \u00b7 Wed Dec 23, 2026 \u00b7 12:27 PM \u00b7 Clear"
+   },
+   "?wx=clear, phone": {
+    "active": false,
+    "cover": 0,
+    "season": "winter",
+    "label": "KCMO \u00b7 Wed Dec 23, 2026 \u00b7 12:27 PM \u00b7 Clear"
+   },
+   "?wx=snow, desktop": {
+    "active": true,
+    "cover": 1,
+    "season": "winter",
+    "label": "KCMO \u00b7 Wed Dec 23, 2026 \u00b7 12:28 PM \u00b7 Snow"
+   },
+   "?wx=snow, phone": {
+    "active": true,
+    "cover": 1,
+    "season": "winter",
+    "label": "KCMO \u00b7 Wed Dec 23, 2026 \u00b7 12:28 PM \u00b7 Snow"
+   }
+  },
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+ },
+ "other seasons, fixed camera": {
+  "fall-high-0-0 (sky pinned)": {
+   "branch differs px": 0,
+   "main against itself px": 6,
+   "only branch px": 0,
+   "only branch largest step of 255": 0
+  },
+  "fall-high-0-1 (sky pinned)": {
+   "branch differs px": 0,
+   "main against itself px": 0,
+   "only branch px": 0,
+   "only branch largest step of 255": 0
+  },
+  "fall-high-0-2 (sky pinned)": {
+   "branch differs px": 0,
+   "main against itself px": 0,
+   "only branch px": 0,
+   "only branch largest step of 255": 0
+  },
+  "fall-high-1-0 (sky pinned)": {
+   "branch differs px": 0,
+   "main against itself px": 0,
+   "only branch px": 0,
+   "only branch largest step of 255": 0
+  },
+  "fall-high-1-1 (sky pinned)": {
+   "branch differs px": 0,
+   "main against itself px": 0,
+   "only branch px": 0,
+   "only branch largest step of 255": 0
+  },
+  "fall-high-1-2 (sky pinned)": {
+   "branch differs px": 0,
+   "main against itself px": 0,
+   "only branch px": 0,
+   "only branch largest step of 255": 0
+  },
+  "spring-high-0-0 (sky pinned)": {
+   "branch differs px": 6,
+   "main against itself px": 6,
+   "only branch px": 0,
+   "only branch largest step of 255": 0
+  },
+  "spring-high-0-1 (sky pinned)": {
+   "branch differs px": 0,
+   "main against itself px": 0,
+   "only branch px": 0,
+   "only branch largest step of 255": 0
+  },
+  "spring-high-0-2 (sky pinned)": {
+   "branch differs px": 0,
+   "main against itself px": 0,
+   "only branch px": 0,
+   "only branch largest step of 255": 0
+  },
+  "spring-high-1-0 (sky pinned)": {
+   "branch differs px": 27,
+   "main against itself px": 0,
+   "only branch px": 27,
+   "only branch largest step of 255": 1
+  },
+  "spring-high-1-1 (sky pinned)": {
+   "branch differs px": 0,
+   "main against itself px": 0,
+   "only branch px": 0,
+   "only branch largest step of 255": 0
+  },
+  "spring-high-1-2 (sky pinned)": {
+   "branch differs px": 0,
+   "main against itself px": 0,
+   "only branch px": 0,
+   "only branch largest step of 255": 0
+  },
+  "summer-high-0-0 (sky pinned)": {
+   "branch differs px": 0,
+   "main against itself px": 0,
+   "only branch px": 0,
+   "only branch largest step of 255": 0
+  },
+  "summer-high-0-1 (sky pinned)": {
+   "branch differs px": 0,
+   "main against itself px": 0,
+   "only branch px": 0,
+   "only branch largest step of 255": 0
+  },
+  "summer-high-0-2 (sky pinned)": {
+   "branch differs px": 0,
+   "main against itself px": 0,
+   "only branch px": 0,
+   "only branch largest step of 255": 0
+  },
+  "summer-high-1-0 (sky pinned)": {
+   "branch differs px": 0,
+   "main against itself px": 0,
+   "only branch px": 0,
+   "only branch largest step of 255": 0
+  },
+  "summer-high-1-1 (sky pinned)": {
+   "branch differs px": 0,
+   "main against itself px": 0,
+   "only branch px": 0,
+   "only branch largest step of 255": 0
+  },
+  "summer-high-1-2 (sky pinned)": {
+   "branch differs px": 0,
+   "main against itself px": 0,
+   "only branch px": 0,
+   "only branch largest step of 255": 0
+  },
+  "fall-low-0-0": {
+   "branch differs px": 5,
+   "main against itself px": 2,
+   "only branch px": 3,
+   "only branch largest step of 255": 1
+  },
+  "fall-low-0-1": {
+   "branch differs px": 0,
+   "main against itself px": 0,
+   "only branch px": 0,
+   "only branch largest step of 255": 0
+  },
+  "fall-low-0-2": {
+   "branch differs px": 0,
+   "main against itself px": 0,
+   "only branch px": 0,
+   "only branch largest step of 255": 0
+  },
+  "spring-low-0-0": {
+   "branch differs px": 0,
+   "main against itself px": 6,
+   "only branch px": 0,
+   "only branch largest step of 255": 0
+  },
+  "spring-low-0-1": {
+   "branch differs px": 0,
+   "main against itself px": 0,
+   "only branch px": 0,
+   "only branch largest step of 255": 0
+  },
+  "spring-low-0-2": {
+   "branch differs px": 0,
+   "main against itself px": 0,
+   "only branch px": 0,
+   "only branch largest step of 255": 0
+  },
+  "summer-low-0-0": {
+   "branch differs px": 35,
+   "main against itself px": 4,
+   "only branch px": 35,
+   "only branch largest step of 255": 1
+  },
+  "summer-low-0-1": {
+   "branch differs px": 0,
+   "main against itself px": 0,
+   "only branch px": 0,
+   "only branch largest step of 255": 0
+  },
+  "summer-low-0-2": {
+   "branch differs px": 0,
+   "main against itself px": 0,
+   "only branch px": 0,
+   "only branch largest step of 255": 0
+  },
+  "summer-low-1-0": {
+   "branch differs px": 1,
+   "main against itself px": 1,
+   "only branch px": 0,
+   "only branch largest step of 255": 0
+  },
+  "summer-low-1-1": {
+   "branch differs px": 0,
+   "main against itself px": 0,
+   "only branch px": 0,
+   "only branch largest step of 255": 0
+  },
+  "summer-low-1-2": {
+   "branch differs px": 0,
+   "main against itself px": 0,
+   "only branch px": 0,
+   "only branch largest step of 255": 0
+  }
+ },
+ "input": {
+  "input": {
+   "desktop-day-car": {
+    "start": {
+     "s": 110,
+     "v": 0,
+     "r": 13.05,
+     "phase": "drive"
+    },
+    "gas": {
+     "s": 118.17591999375222,
+     "v": 11.415505539449292,
+     "r": 13.05,
+     "phase": "drive"
+    },
+    "steer": {
+     "s": 121.99317247486319,
+     "v": 13.64229274519896,
+     "r": 12.519127799400081,
+     "phase": "drive"
+    },
+    "brake": {
+     "s": 123.20527096432498,
+     "v": 11.614454660147425,
+     "r": 12.350572876645893,
+     "phase": "drive"
+    },
+    "tier": "high"
+   },
+   "desktop-night-bike": {
+    "start": {
+     "s": 110,
+     "v": 0,
+     "r": 13.05,
+     "phase": "drive"
+    },
+    "gas": {
+     "s": 118.25670178961454,
+     "v": 13.094755183778291,
+     "r": 13.05,
+     "phase": "drive"
+    },
+    "steer": {
+     "s": 121.8963413652097,
+     "v": 15.517257131424293,
+     "r": 12.466958090418977,
+     "phase": "drive"
+    },
+    "brake": {
+     "s": 123.96370877422768,
+     "v": 12.916643730382454,
+     "r": 12.172779205503222,
+     "phase": "drive"
+    },
+    "tier": "high"
+   },
+   "mobile-day-car": {
+    "start": {
+     "s": 110,
+     "v": 0,
+     "r": 13.05,
+     "phase": "drive"
+    },
+    "gas": {
+     "s": 118.3614186855835,
+     "v": 11.542354135129102,
+     "r": 13.05,
+     "phase": "drive"
+    },
+    "steer": {
+     "s": 123.15572096299232,
+     "v": 14.238833563798865,
+     "r": 12.537796238943555,
+     "phase": "drive"
+    },
+    "brake": {
+     "s": 127.46074652857186,
+     "v": 12.87369411648908,
+     "r": 11.93315173091727,
+     "phase": "drive"
+    },
+    "tier": "low"
+   },
+   "mobile-night-bike": {
+    "start": {
+     "s": 110,
+     "v": 0,
+     "r": 13.05,
+     "phase": "drive"
+    },
+    "gas": {
+     "s": 118.47412256369746,
+     "v": 13.261398416931693,
+     "r": 13.05,
+     "phase": "drive"
+    },
+    "steer": {
+     "s": 123.51047426755893,
+     "v": 16.45186756856662,
+     "r": 12.42791641193443,
+     "phase": "drive"
+    },
+    "brake": {
+     "s": 128.96079985816414,
+     "v": 14.556342053560822,
+     "r": 11.613431472755277,
+     "phase": "drive"
+    },
+    "tier": "low"
+   }
+  },
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+ },
+ "fallback": {
+  "fallback": {
+   "i70-kit-road.glb": "i70-kit-road.glb: fetch for \"http://127.0.0.1:42707/casino-floor/i70-kit-road.glb\" responded with 404: Not Found",
+   "i70-kit-guardrail.glb": "i70-kit-guardrail.glb: fetch for \"http://127.0.0.1:42707/casino-floor/i70-kit-guardrail.glb\" responded with 404: Not Found",
+   "i70-kit-guardrail-lod1.glb": "i70-kit-guardrail-lod1.glb: fetch for \"http://127.0.0.1:42707/casino-floor/i70-kit-guardrail-lod1.glb\" responded with 404: Not Found",
+   "i70-kit-sign-kc.glb": "i70-kit-sign-kc.glb: fetch for \"http://127.0.0.1:42707/casino-floor/i70-kit-sign-kc.glb\" responded with 404: Not Found",
+   "i70-kit-grass-base.webp": "i70-kit-grass-base.webp: failed to load",
+   "i70-kit-grass-normal.webp": "i70-kit-grass-normal.webp: failed to load",
+   "i70-kit-night-env.webp": "i70-kit-night-env.webp: failed to load",
+   "i70-kit-loaders.js": "Failed to fetch dynamically imported module: http://127.0.0.1:42707/casino-floor/i70-kit-loaders.js",
+   "i70-kit.js": "Failed to fetch dynamically imported module: http://127.0.0.1:42707/casino-floor/i70-kit.js",
+   "mid-drive": "reverted"
+  },
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+ },
+ "tiers": {
+  "tiers": {
+   "software GPU, automatic": {
+    "tier": "low",
+    "state": "original",
+    "error": null,
+    "shadows": "off",
+    "fullBuildings": false,
+    "files": [
+     "i70-kit.js"
+    ]
+   },
+   "quality=low": {
+    "tier": "low",
+    "state": "original",
+    "error": null,
+    "shadows": "off",
+    "fullBuildings": false,
+    "files": []
+   },
+   "phone, quality=high": {
+    "tier": "low",
+    "state": "original",
+    "error": null,
+    "shadows": "off",
+    "fullBuildings": false,
+    "files": []
+   }
+  },
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+ }
+}

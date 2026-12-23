@@ -1353,3 +1353,33 @@ Mean draw calls 90 → 38 desktop and 58 → 30 phone; triangles 76,955 → 86,7
 ## December 23, 2026 CST — Estates four-floor mansion interior rotation
 
 [Before/after room pairs, raw measurements, conservative culling proof, compact regression and original asset provenance](graphics-evidence/2026-12-23-estates-house/README.md). Live/source parent 4ce1eca, synchronized 2b532ff with both original Estates assets byte-matched; 73 public routes HTTP 200, reachability only. Actual live grounds remain visibly simplified. Desktop indoor lighting is isolated from terrain/sun/snow; original aligned stone/oak albedo/normal and contact-occlusion maps, plaster undersides, balusters, trim, window casings, bevelled upholstery, ceramic and shelf geometry, 360 bottle bodies/foil collars and 200 books. No true GI, HDR reflection or glass transmission. All seven desktop poses fewer draw calls, e.g. 495→188 foyer and 280→35 cellar; pooled blocking software readback median 673.5→508.6ms, p90 1822→1315.2, cellar median slight adverse 499.5→507.3 and increased triangles due exposed models. Rejected more expensive prototype; final conservative basement occlusion exact on tested pixels and ray witnesses. Not physical GPU FPS/load/VRAM evidence. Desktop and compact actual prompt, walking, stairs, TV overlay and exit/reentry checks; native landscape drag/cancel, portrait DOM TouchEvent fallback when native drag absent in either version. Actual touch taps fixed parent bug that could not operate TV or exit. Compact nine poses match exact if same scene held fixed; some independent-context environment captures differ. M/G/L/A/C/I/UI/P/R **1/1/1/U/1/1/2/U/1 → 2/2/2/U/2/2/2/U/2** desktop candidate, still stylized. P1 authentic room architecture and surface assets, scene-appropriate real light/reflection, seasonal estate grounds, physical hardware. Preserve exterior, movement, rules, economy, wallet, auth, RNG, audio/Ezmerelda, multiplayer/backend; no purchases.
+
+## December 23, 2026 CST — I-70 bare winter trees and snow
+
+[Matched pictures, cost and limits](graphics-evidence/2026-12-23-i70-winter-snow/README.md). Winter oaks are bare grey twigs with twig-shaped shadows, and snow lies on verges, fields, roofs and limbs while the live weather says snow, with wet, salt-streaked lanes. Grip and driving are unchanged: scripted drives match main exactly in clear weather and in snow. Spring, summer and fall match main.
+
+| Mean of 17 fixed spots, main → branch | Draw calls | Triangles |
+|---|---:|---:|
+| Desktop high, clear | 308 → 308 | 160,372 → 157,979 |
+| Desktop low, clear | 225 → 225 | 65,126 → 65,126 |
+| Phone, clear | 166 → 166 | 58,803 → 58,803 |
+| Desktop high, snow | 309 → 309 | 160,372 → 157,979 |
+| Desktop low, snow | 226 → 226 | 65,126 → 65,126 |
+| Phone, snow | 167 → 167 | 58,803 → 58,803 |
+
+**Scores M/G/L/A/C/I/UI/P/R (0–4/U), desktop high tier:** 2/2/2/U/1/1/1/U/2, unchanged. Winter is clearly better, and a snowy drive now looks like one, but snow without depth and twigs on flat cards do not earn a whole point.
+
+**What still looks fake.**
+
+- Snow is a change of colour, not of shape: no depth, drifts, ploughed banks or footprints, and traffic never changes the wheel tracks. It looks the same in light flurries and a heavy fall.
+- The falling flakes are the old hard-edged squares.
+- Vehicles, signs, gantries and most of the guardrail carry almost no snow. Roof snow is hard to see from the driver's seat.
+- The St. Louis river stays dark open water.
+- At night in snow, desktop still shows a dark, slightly warm band at the horizon where a snowy sky would glow.
+- Close up, the twigs are painted on flat cards and look faint beside the thick branches. The farthest crowns are a little pale at night.
+- On phones the trees are few and small, so the new twigs make only a slight difference there. The snow is the clear gain on phones.
+- The small gold and white status text at the top left has less contrast against the grey snow sky than against blue. I left the HUD alone.
+
+Not tested: real graphics cards, physical phones, frame rate, and a real live snowfall (the weather report was replaced by a test one). I-70 has only a day look and a night look, which switch at 6:30 PM and 6:30 AM; there is no dusk look, so the 6:20 PM check shows the ordinary day picture.
+
+**Next target.** Soft snowflakes, snow on vehicles and signs, and a real dusk.

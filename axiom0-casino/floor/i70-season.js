@@ -21,4 +21,4 @@ export function seasonFor(date, force = null) {
   return { name, ...SEASONS[name] };
 }
 /** I-70's own winter oaks: grey wood and fine twigs, no leaf clumps, and less night glow: pale wood would look frosted. antialias = whether the screen can soften their edges. */
-export const bareOak = (antialias) => ({ dark: [74, 64, 53], light: [146, 131, 110], leaves: 0, bare: true, cut: antialias ? 0 : 0.2, glow: 0.4 });
+export const bareOak = (antialias) => ({ dark: [74, 64, 53], light: [146, 131, 110], leaves: 0, bare: true, blend: !antialias, cut: antialias ? 0 : 0.06, glow: 0.4 });
