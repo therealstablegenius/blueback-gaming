@@ -58,6 +58,7 @@ export class ChessMaster {
     on('ocForget', () => { this.memory.forget(); this.say('Howard forgot your history. Fresh start.'); });
     on('ocExit', () => this.leave());
     on('ocTop', () => this.toggle('top')); on('ocOverlay', () => this.toggle('overlay')); on('ocMind', () => this.toggle('mind')); on('ocLines', () => this.toggle('pv')); on('ocExplorer', () => this.toggle('explorer'));
+    if(this.arena.reducedMotion){const d=$('ocDirector');if(d){d.disabled=true;d.setAttribute('aria-pressed','false');d.title='Disabled by your reduced-motion preference';}}
     on('ocClip', () => this.clip()); on('ocDirector', () => this.toggle('director')); on('ocHint', () => this.hint()); on('ocFlip', () => this.flip());
     on('ocResign', () => this.resign()); on('ocDraw', () => this.offerDraw()); on('ocRematch', () => this.rematch()); on('ocMirror', () => this.mirror()); on('ocLive', () => this.goLive());
     $('ocTimeline')?.addEventListener('input', (e) => this.scrub(+e.target.value));
@@ -83,7 +84,7 @@ export class ChessMaster {
     $('ocRematch').hidden = true; this.setText('ocResult', '');
     if (mode !== 'broadcast') { this.amph?.setBroadcast(null); this.relay.close(); }
     this.acoustics.setOn(this.isSoundOn()); this.premoves = []; this.sel = null; this.arena.setSelect(null); this.arena.setArrows([]); this.arena.setPV(null, []);
-    this.say({ howard: 'Howard is at the board. Click a piece, then a square. Tab: control map · Space: top view · F: tactics · P: engine lines · C: clip · Esc: back to the city.',
+    this.say({ howard: 'Howard is at the board. Click a piece, then a square. T: control map · Space: top view · F: tactics · P: engine lines · C: clip · Esc: back to the city.',
       table: 'At the table. Moves are checked by the casino server; clocks run on the server too.', gauntlet: 'The Oracle Gauntlet: find the best move. Three lives.',
       gm: 'Beat the GM: you sit in the master’s chair at the turning point. Find the move.', broadcast: 'Live broadcast: ←/→ scrub, L back to live, M to take this position to the board and play it out.',
       analysis: 'Analysis board: move both sides. Engine lines on.' }[mode] || '');
@@ -97,7 +98,7 @@ export class ChessMaster {
   }
   toggle(what) {
     if (what === 'top') { this.view = this.view === 'top' ? 'player' : 'top'; this.say(this.view === 'top' ? 'Top-down view.' : 'Player view.'); }
-    else if (what === 'director') { this.arena.director.enabled = !this.arena.director.enabled; this.say(this.arena.director.enabled ? 'Cinematic camera on.' : 'Cinematic camera off.'); }
+    else if (what === 'director') { if(this.arena.reducedMotion)return;this.arena.director.enabled = !this.arena.director.enabled; this.say(this.arena.director.enabled ? 'Cinematic camera on.' : 'Cinematic camera off.'); }
     else { this.opts[what] = !this.opts[what]; this.say({ overlay: this.opts.overlay ? 'Control map: gold squares are yours, violet are theirs; diamonds are outposts.' : 'Control map off.', mind: this.opts.mind ? 'Mind space: pins, forks, x-rays and batteries light up.' : 'Mind space off.', pv: this.opts.pv ? 'Engine lines: ghost pieces show the best continuation.' : 'Engine lines off.', explorer: this.opts.explorer ? 'Opening explorer arrows on.' : 'Opening arrows off.' }[what]); }
     const pressed = { top: this.view === 'top', overlay: this.opts.overlay, mind: this.opts.mind, pv: this.opts.pv, explorer: this.opts.explorer, director: this.arena.director.enabled };
     for (const [k, id] of Object.entries({ top: 'ocTop', overlay: 'ocOverlay', mind: 'ocMind', pv: 'ocLines', explorer: 'ocExplorer', director: 'ocDirector' })) $(id)?.setAttribute('aria-pressed', String(pressed[k]));
@@ -259,10 +260,12 @@ export class ChessMaster {
   key(e) {
     if (!this.active) return false;
     const k = e.key;
-    if (k === 'Tab') { e.preventDefault(); this.toggle('overlay'); return true; }
-    if (k === ' ') { e.preventDefault(); this.toggle('top'); return true; }
+    if (k === 'Tab') return false; // keep standard keyboard focus navigation
+    if (k === ' ' && !/^(BUTTON|INPUT|SELECT|TEXTAREA|A)$/.test(e.target?.tagName||'')) { e.preventDefault(); this.toggle('top'); return true; }
     if (k === 'Escape') { if (!$('ocPromo').hidden) return true; this.leave(); return true; }
     const l = k.toLowerCase();
+    if(/^(INPUT|SELECT|TEXTAREA)$/.test(e.target?.tagName||''))return false;
+    if(l==='t'){this.toggle('overlay');return true;}
     if (l === 'f') { this.toggle('mind'); return true; }
     if (l === 'p') { this.toggle('pv'); return true; }
     if (l === 'o') { this.toggle('explorer'); return true; }
@@ -620,7 +623,32 @@ export class ChessMaster {
     if (this.active) this.tickClocks();
   }
   /** Camera pose while seated (eased by the caller). */
-  cameraPose() { this.arena.root.updateMatrixWorld(); return this.arena.cameraPose(this.mode === 'broadcast' && this.view !== 'top' ? 'broadcast' : this.view, this.side, this.pose); }
+  cameraPose() {
+    this.arena.root.updateMatrixWorld();
+    const view=this.mode==='broadcast'&&this.view!=='top'?'broadcast':this.view;
+    const pose=this.arena.cameraPose(view,this.side,this.pose);
+    // Keep the board inside the safe band between controls on narrow and short
+    // screens. Only apply to normal board shots; cinematic framing is unchanged.
+    const h=this.renderer.domElement.clientHeight,a=this.camera.aspect;
+    if((a<.8||h<=520)&&!this.arena.director.shot){
+      const key=[view,this.side,a,this.camera.fov,h].join('/');
+      if(this.fitKey!==key){
+        const test=new THREE.PerspectiveCamera(this.camera.fov,a,.1,900),origin=this.arena.root.position;
+        const corners=[];for(const x of [-4.6,4.6])for(const z of [-4.6,4.6])for(const y of [.20,1.45])corners.push(new THREE.Vector3(origin.x+x,origin.y+y,origin.z+z));
+        const delta=pose.pos.clone().sub(pose.target);let scale=1;
+        const shortLandscape=h<=520&&a>=1.2;
+        const yLimit=shortLandscape?.70:h<520?.47:.64,xLimit=shortLandscape?.46:.89;
+        for(let n=0;n<16;n++){
+          test.position.copy(pose.target).addScaledVector(delta,scale);test.lookAt(pose.target);test.updateMatrixWorld();
+          if(corners.every(p=>{const v=p.clone().project(test);return Math.abs(v.x)<=xLimit&&Math.abs(v.y)<=yLimit;}))break;
+          scale*=1.09;
+        }
+        this.fitKey=key;this.fitScale=scale;
+      }
+      pose.pos.sub(pose.target).multiplyScalar(this.fitScale).add(pose.target);
+    }
+    return pose;
+  }
 }
 
 function sessionGet(k) { try { return sessionStorage.getItem(k) || ''; } catch { return ''; } }
