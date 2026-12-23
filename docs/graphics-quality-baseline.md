@@ -885,6 +885,59 @@ No spot needs more draw calls than before; the best saves 207 on desktop and 125
 
 **Evidence.** [Enlarged from the game view](graphics-evidence/2026-12-22-i70-bike-traffic/game-view-enlarged.jpg), [motorcycle](graphics-evidence/2026-12-22-i70-bike-traffic/closeup-bike.jpg), [cars](graphics-evidence/2026-12-22-i70-bike-traffic/closeup-cars.jpg), [trucks](graphics-evidence/2026-12-22-i70-bike-traffic/closeup-trucks.jpg), [trooper car](graphics-evidence/2026-12-22-i70-bike-traffic/closeup-trooper.jpg), [campaign banners](graphics-evidence/2026-12-22-i70-bike-traffic/closeup-banners.jpg), [phone version](graphics-evidence/2026-12-22-i70-bike-traffic/closeup-phone-version.jpg), [tree fixes](graphics-evidence/2026-12-22-i70-bike-traffic/tree-fixes.jpg). Game view: traffic [day](graphics-evidence/2026-12-22-i70-bike-traffic/desktop-day-traffic.jpg) / [night](graphics-evidence/2026-12-22-i70-bike-traffic/desktop-night-traffic.jpg), troopers [day](graphics-evidence/2026-12-22-i70-bike-traffic/desktop-day-troopers.jpg) / [night](graphics-evidence/2026-12-22-i70-bike-traffic/desktop-night-troopers.jpg), motorcycle [day](graphics-evidence/2026-12-22-i70-bike-traffic/desktop-day-bike.jpg) / [night](graphics-evidence/2026-12-22-i70-bike-traffic/desktop-night-bike.jpg), Kansas City [day](graphics-evidence/2026-12-22-i70-bike-traffic/desktop-day-kc.jpg) / [night](graphics-evidence/2026-12-22-i70-bike-traffic/desktop-night-kc.jpg), Concordia [day](graphics-evidence/2026-12-22-i70-bike-traffic/desktop-day-concordia.jpg) / [night](graphics-evidence/2026-12-22-i70-bike-traffic/desktop-night-concordia.jpg), Columbia [day](graphics-evidence/2026-12-22-i70-bike-traffic/desktop-day-columbia.jpg) / [night](graphics-evidence/2026-12-22-i70-bike-traffic/desktop-night-columbia.jpg), Wentzville [day](graphics-evidence/2026-12-22-i70-bike-traffic/desktop-day-wentzville.jpg) / [night](graphics-evidence/2026-12-22-i70-bike-traffic/desktop-night-wentzville.jpg), St. Louis [day](graphics-evidence/2026-12-22-i70-bike-traffic/desktop-day-st-louis.jpg) / [night](graphics-evidence/2026-12-22-i70-bike-traffic/desktop-night-st-louis.jpg), open country [day](graphics-evidence/2026-12-22-i70-bike-traffic/desktop-day-country.jpg) / [night](graphics-evidence/2026-12-22-i70-bike-traffic/desktop-night-country.jpg). Phone upright [day](graphics-evidence/2026-12-22-i70-bike-traffic/phone-day.jpg) / [night](graphics-evidence/2026-12-22-i70-bike-traffic/phone-night.jpg), sideways [day](graphics-evidence/2026-12-22-i70-bike-traffic/phone-sideways-day.jpg) / [night](graphics-evidence/2026-12-22-i70-bike-traffic/phone-sideways-night.jpg). [Raw results](graphics-evidence/2026-12-22-i70-bike-traffic/report.json). Reproduce with `deploy/test-i70-kit-visual.mjs`.
 
+## 2026-12-22 CST — I-70 sun shadows, night light and Kansas City skyline
+
+**Scope.** One commit each for daytime sun shadows, night light and the Kansas City skyline. Handling, collisions, lanes, traffic, scoring, HUD, audio and `i70.css` are untouched. Browser evidence compares the branch with main `64d9a57`. Finished in the early hours of December 23.
+
+**Sun shadows.** Vehicles, guardrail, signs, trees, water towers and near buildings cast one real sun shadow by day, on desktop high only. The shadow map is 2048 pixels over a 144 m square that follows the player in whole-pixel steps, and it fades before its edge. The soft patch under a vehicle is removed only where a real shadow falls, so there are never two. Phones, low quality and night keep the soft patches. A machine that runs too slowly drops the shadows first and the rest of the high look only if it is still slow. `?shadows=off` turns them off.
+
+**No swimming.** With the camera fixed and the shadow map moving as if driving, at most 0.002% of pixels change, against 7.2%, 1.4% and 0.6% of the picture in shadow at Kansas City, Columbia and open country. A first version let light through the open underside of the coupe, so its shadow looked detached when driving west. That was found in review and fixed; the shadow is now one solid shape touching the car.
+
+**Night light.** Traffic headlights light the road ahead of them, lamps glow, tail lamps tint the road red, and shop fronts, the gas canopy and the motel spill light on the ground. Brake lamps brighten when a vehicle loses speed, worked out only from the distance it has already moved. No real lights were added: each pool brightens the road's own texture, plus a thin wash. Traffic and trees outside your headlamps are lifted a little but it is still night. Parked patrol cars stay dark.
+
+**Skyline.** Seventeen invented buildings replace the plain dark towers: stepped stone towers with lit crowns, a copper roof, glass towers, a round tower and brick lofts with water tanks. Windows are lit at night. It is one draw call, with no logos or real buildings copied. It shows best driving west into the city; eastbound it is behind you from the start.
+
+**Campaign banners.** Unchanged. The "Paid for by" line shows by day and night, [compared close up](graphics-evidence/2026-12-22-i70-light/closeup-banner.jpg).
+
+**Cost by day, desktop high.** One frame, lowest to highest over 17 spots:
+
+| | Draw calls | Triangles | Frame time, software renderer |
+|---|---:|---:|---:|
+| Main | 107–460 | 103,318–179,638 | 633–750 ms |
+| Shadows off | 107–460 | 103,318–179,638 | 650–767 ms |
+| Shadows on | 168–522 | 169,872–259,504 | 733–883 ms |
+
+Shadows add 38–89 draw calls, 55,570–87,398 triangles and 11–18% more frame time at each spot. While driving, the median day frame went from 800 to 917 ms (2 runs each). This is a software renderer, so the cost on a real GPU is still unknown. Shadows stay behind the existing high tier.
+
+**Cost by night.** One frame, lowest to highest over 17 spots, before → after:
+
+| | Draw calls | Triangles |
+|---|---:|---:|
+| Desktop high | 107–461 → 117–486 | 103,318–183,932 → 103,482–184,672 |
+| Desktop low | 71–365 → 81–390 | 49,062–83,074 → 49,226–83,550 |
+| Phone, upright | 23–301 → 37–323 | 44,640–78,848 → 44,756–79,324 |
+
+The most any spot gains is 25 calls and 1,882 triangles. The median night frame while driving was 933–950 ms before and 950 after. The I-70 scripts grow by 32,362 bytes, or 12,941 gzipped, with no image files.
+
+**The drive is the same.** Five scripted drives and two flat-out ones gave exactly equal results in both builds, 294,000 values each. The flat-out drives include 5,271 and 6,009 steps chased by troopers, 10 tickets and 32 crashes.
+
+**Test fix.** One check expects quick frames while drawing is switched off. It failed once on a single 33.3 ms reading and gave 16.7 ms when repeated, so it now retries that reading, with the same limit. The committed `report.json` joins the main session with a second one for that check and the driving frame times.
+
+**Scores M/G/L/A/C/I/UI/P/R (0–4/U), desktop high tier:** 2/2/1/U/1/1/1/U/2 → 2/2/2/U/1/1/1/U/2. Lighting gains one point: vehicles now sit on the road by day and traffic lights the road at night. It is not a 3, because light does not fall on walls, guardrails or other vehicles, and shadows stop about 120 m ahead. On phones by day nothing changes but the skyline.
+
+**Still looks fake.**
+- Shadows fade out by about 120 m ahead, and the skyline casts none.
+- Phones and low quality still have only soft patches, and the phone road is still very dark at night.
+- Light pools are flat: they do not climb guardrails, walls or other vehicles, and your own tail lamps leave a rather even red patch.
+- Downtown stands as one paved block in open grass, with no street lamps, cars or signs, and some window patterns repeat.
+- Nobody sits in the vehicles, their windows are solid dark, and they are spotless.
+- Phone trees are flat cards close up, and oaks are in full leaf in December.
+- Shop fronts repeat, no streets run between town plots, gantry backs are plain, and exit signs overlap on downtown bends.
+
+**Checks.** Keyboard and touch input, each kit file blocked in turn, tier choice, shadows dropping before the rest, and brake lamps (none at steady speed, only the slowing vehicle otherwise, on desktop and phone) passed with no page, shader or CSP errors. Not tested: real GPUs, physical phones, live multiplayer, trademark checks on invented names.
+
+**Evidence.** [Shadows close up](graphics-evidence/2026-12-22-i70-light/closeup-shadows.jpg), [night light close up](graphics-evidence/2026-12-22-i70-light/closeup-night-light.jpg), [brake lamps](graphics-evidence/2026-12-22-i70-light/brakes.jpg), [skyline](graphics-evidence/2026-12-22-i70-light/skyline.jpg), [campaign banner](graphics-evidence/2026-12-22-i70-light/closeup-banner.jpg). Game view: Kansas City [day](graphics-evidence/2026-12-22-i70-light/desktop-day-kc.jpg) / [night](graphics-evidence/2026-12-22-i70-light/desktop-night-kc.jpg), Concordia [day](graphics-evidence/2026-12-22-i70-light/desktop-day-concordia.jpg) / [night](graphics-evidence/2026-12-22-i70-light/desktop-night-concordia.jpg), Columbia [day](graphics-evidence/2026-12-22-i70-light/desktop-day-columbia.jpg) / [night](graphics-evidence/2026-12-22-i70-light/desktop-night-columbia.jpg), Wentzville [day](graphics-evidence/2026-12-22-i70-light/desktop-day-wentzville.jpg) / [night](graphics-evidence/2026-12-22-i70-light/desktop-night-wentzville.jpg), St. Louis [day](graphics-evidence/2026-12-22-i70-light/desktop-day-st-louis.jpg) / [night](graphics-evidence/2026-12-22-i70-light/desktop-night-st-louis.jpg), open country [day](graphics-evidence/2026-12-22-i70-light/desktop-day-country.jpg) / [night](graphics-evidence/2026-12-22-i70-light/desktop-night-country.jpg), traffic [day](graphics-evidence/2026-12-22-i70-light/desktop-day-traffic.jpg) / [night](graphics-evidence/2026-12-22-i70-light/desktop-night-traffic.jpg), troopers [day](graphics-evidence/2026-12-22-i70-light/desktop-day-troopers.jpg) / [night](graphics-evidence/2026-12-22-i70-light/desktop-night-troopers.jpg), motorcycle [day](graphics-evidence/2026-12-22-i70-light/desktop-day-bike.jpg) / [night](graphics-evidence/2026-12-22-i70-light/desktop-night-bike.jpg). Phone upright [day](graphics-evidence/2026-12-22-i70-light/phone-day.jpg) / [night](graphics-evidence/2026-12-22-i70-light/phone-night.jpg), sideways [day](graphics-evidence/2026-12-22-i70-light/phone-sideways-day.jpg) / [night](graphics-evidence/2026-12-22-i70-light/phone-sideways-night.jpg). [Raw results](graphics-evidence/2026-12-22-i70-light/report.json). Reproduce with `deploy/test-i70-kit-visual.mjs`.
+
 ## 2026-12-22 CST — Ozark Deep / Cipher Hollow rotation
 
 **Scope and original baseline.** Starting main and live build `ae6ddf4b54beb1893399609cb84c0e59bcd918ff`; six live scene assets matched to the locally rebuilt exact base, including dive physics, cave SDF/world and wildlife modules ([baseline hashes](graphics-evidence/2026-12-22-ozark/baseline-assets.sha256)). Live /ozark-deep resolved to /casino-floor/ozark-dive.html. Baseline had a basic rectangle boat, sparse conical trees and spherical hills, blue translucent lake, simple box town buildings, very obvious transparent cylinder light shafts and a bright cave lamp. This is a fictional lake/town in the Ozarks, not surveyed architecture or real-world diving guidance.
