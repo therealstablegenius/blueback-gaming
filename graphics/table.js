@@ -5,6 +5,7 @@ import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 import {AxiomHyperEngine} from './AxiomHyperEngine.js';
 import {AxiomRenderEngine} from './AxiomRenderEngine.js';
 import {createCabinetReels} from './cabinet-reels.js';
+import {buildRouletteWheel} from './roulette-wheel.js';
 const wheel=[0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26];
 const tau=Math.PI*2;
 function texture(key,draw,cache){
@@ -88,6 +89,10 @@ window.mountBlueback=host=>{
  engine.controls.enabled=false;renderer.domElement.style.touchAction='pan-y';renderer.shadowMap.enabled=false;
  scene.background=new T.Color(0x100a0b);scene.fog=null;
  const cache=new Map(),group=new T.Group();scene.add(group);
+ // Keep the proven compact tier as the default until physical GPU profiling
+ // clears the full PBR tier. Capture the opt-in at mount: room creation
+ // replaces the URL with its room ID without reloading this renderer.
+ const rouletteHigh=new URLSearchParams(location.search).get('quality')==='high';
  // The machine has its own read-only renderer; shared table game geometry is unchanged.
  let cabinet=null;
  if(host.closest('.canvas-frame')){
@@ -173,20 +178,17 @@ window.mountBlueback=host=>{
   }
   grid.flat().forEach((v,i)=>objects[i].material=art(v,c=>face(c,v)));
  }
+ const rouletteCompact=()=>!rouletteHigh;
  function wheelScene(n){
-  const map=art('wheel',c=>{
-   c.translate(256,256);
-   wheel.forEach((v,i)=>{c.save();c.rotate(i*tau/37);c.fillStyle=!i?'#006844':i%2?'#b80920':'#101219';c.fillRect(-21,-256,42,256);c.fillStyle='#fff2d6';c.font='bold 23px sans-serif';c.fillText(v,0,-219);c.restore()})
- });
- rotor=mesh(new T.CircleGeometry(.95,128),map);endAngle=wheel.indexOf(n??0)*tau/37;rotor.rotation.z=endAngle;
- for(const r of [.51,.72,.98])mesh(new T.TorusGeometry(r,.033,12,96),metal,0,0,.03);
- mesh(new T.CircleGeometry(.5,64),dark,0,0,.05);
- mesh(new T.SphereGeometry(.19,32,16),metal,0,0,.14);
- if(n!=null)mesh(new T.SphereGeometry(.067,24,16),ivory,0,.65,.15);
+  rotor=buildRouletteWheel({mesh,group,pbrArt,art,metal,ivory,wheel,number:n,compact:rouletteCompact()});
+  endAngle=wheel.indexOf(n??0)*tau/37;rotor.rotation.z=endAngle;
  }
  function table(game,s,p,selection){
   box(5.4,2.07,.22,metal,0,0,-.32);
-  const felt=['blackjack','dominoes'].includes(game)?null:art('felt'+game,c=>{const g=c.createRadialGradient(255,215,55,256,256,320);g.addColorStop(0,['roulette','baccarat','craps'].includes(game)?'#852134':'#07624f');g.addColorStop(1,'#060f12');c.fillStyle=g;c.fillRect(0,0,512,512);c.strokeStyle='#ddb56f';c.strokeRect(10,16,492,480)});
+  // Compact tier uses a neutral authored diffuse baize approximation; the
+  // full tier shades the same weave under the existing environment.
+  const rouletteFelt=game==='roulette'&&rouletteCompact()?art:pbrArt;
+  const felt=['blackjack','dominoes','roulette'].includes(game)?null:art('felt'+game,c=>{const g=c.createRadialGradient(255,215,55,256,256,320);g.addColorStop(0,['baccarat','craps'].includes(game)?'#852134':'#07624f');g.addColorStop(1,'#060f12');c.fillStyle=g;c.fillRect(0,0,512,512);c.strokeStyle='#ddb56f';c.strokeRect(10,16,492,480)});
   const surface=game==='blackjack'?pbrArt('blackjack-felt-v1',c=>{
    c.fillStyle='#103225';c.fillRect(0,0,512,512);
    // Small deterministic woven threads; no external texture or baked glare.
@@ -198,7 +200,12 @@ window.mountBlueback=host=>{
    c.fillStyle='#ffffff0b';for(let a=0;a<512;a+=4)c.fillRect(a,0,1,512);
    c.fillStyle='#00000018';for(let a=0;a<512;a+=4)c.fillRect(0,a,512,1);
    c.strokeStyle='#8c6845';c.lineWidth=3;c.strokeRect(10,16,492,480);
-  },.94):felt;
+  },.94):game==='roulette'?rouletteFelt(rouletteCompact()?'roulette-baize-low-v1':'roulette-baize-v1',c=>{
+   c.fillStyle='#432431';c.fillRect(0,0,512,512);
+   c.fillStyle='#ffffff08';for(let a=0;a<512;a+=4)c.fillRect(a,0,1,512);
+   c.fillStyle='#00000018';for(let a=0;a<512;a+=4)c.fillRect(0,a,512,1);
+   c.strokeStyle='#b99e62';c.lineWidth=2;c.strokeRect(10,16,492,480);
+  },.95):felt;
   mesh(new T.PlaneGeometry(5.26,1.98),surface,0,0,-.19);
   if(game==='roulette')return wheelScene(s?.number);
   const tiles=game==='dominoes',dice=game==='craps';
