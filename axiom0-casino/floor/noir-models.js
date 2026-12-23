@@ -1,5 +1,5 @@
 /** The RV, inside and out, and the places it goes. Used by Badly Broken and Black Salt. Everything points down −z. */
-import { THREE, board } from './walk-kit.js';
+import { THREE, board, LOW } from './walk-kit.js';
 import { person, sit } from './ales-models.js';
 const V = THREE.Vector3, std = (color, roughness = 0.75, more = {}) => new THREE.MeshStandardMaterial({ color, roughness, ...more }), basic = (color, more = {}) => new THREE.MeshBasicMaterial({ color, ...more });
 const M = { cream: std(0xcfc4a6, 0.7), brown: std(0x6a4227, 0.7), orange: std(0xa85d25, 0.7), black: std(0x131417, 0.65), rubber: std(0x101012, 0.95), chrome: std(0xa9adb3, 0.3, { metalness: 0.75 }), glass: std(0x18222c, 0.12, { metalness: 0.4 }), wood: std(0x4d3522, 0.85), panel: std(0x5e4630, 0.8), vinyl: std(0x5a3b2a, 0.55), rust: std(0x6e3b22, 0.95), concrete: std(0x7c7a74, 0.95), brick: std(0x5b3a30, 0.95), steel: std(0x5d646b, 0.5, { metalness: 0.5 }), tarp: std(0x35506b, 0.8), bone: std(0xe2d8c0, 0.6) };
@@ -17,6 +17,190 @@ export function rv({ lit = true } = {}) {
   for (const x of [-0.6, 0.6]) rod(g, [x, 0.9, 4.13], [x, 3.2, 4.13], 0.02, M.chrome); for (let i = 0; i < 6; i++) rod(g, [-0.6, 1.1 + i * 0.36, 4.13], [0.6, 1.1 + i * 0.36, 4.13], 0.015, M.chrome);
   const w = [[-0.98, -2.7], [0.98, -2.7], [-0.98, 2.1], [0.98, 2.1]].map(([x, z]) => { const q = new THREE.Group(); q.position.set(x, 0.42, z); put(q, new THREE.TorusGeometry(0.31, 0.12, 10, 22), M.rubber, 0, 0, 0, 0, Math.PI / 2); put(q, cyl(0.24, 0.24, 0.16), M.chrome, 0, 0, 0, 0, 0, Math.PI / 2); put(q, box(0.18, 0.4, 0.04), M.black); g.add(q); return q; });
   for (const x of [-0.85, 0.85]) { put(g, cyl(0.13, 0.14, 0.08), lampMat, x, 1.12, -4.12, Math.PI / 2); put(g, box(0.2, 0.3, 0.04), tailMat, x, 1.25, 4.1); } const l = new THREE.SpotLight(0xffe2b0, lit ? 230 : 0, 85, 0.55, 0.7, 1.35); l.position.set(0, 1.3, -4.1); l.target.position.set(0, -0.5, -28); g.add(l, l.target); g.userData = { lamp: l, roll: (d) => { for (const q of w) q.rotation.x -= d / 0.42; } }; return g;
+}
+// Original period motorhome exterior. Geometry and surface maps are authored here, not
+// derived from a manufacturer's mesh. Retain the story's body envelope and wheelbase; adjust visual track for the wheel wells.
+let rvFinish;
+function exteriorFinish() {
+  if (rvFinish) return rvFinish;
+  const n = 256, make = () => { const c = document.createElement('canvas'); c.width = c.height = n; return c; };
+  let map=null,rough=null;
+  if(!LOW){
+    const c = make(), r = make(), a = c.getContext('2d'), b = r.getContext('2d');
+    let seed = 0x28477ab9;
+    const random = () => { seed ^= seed << 13; seed ^= seed >>> 17; seed ^= seed << 5; return (seed >>> 0) / 4294967296; };
+    const p = a.createImageData(n,n), q = b.createImageData(n,n);
+    for (let y=0;y<n;y++) for (let x=0;x<n;x++) {
+      // Tileable enamel with lightly corrugated aluminum ribs, oxidation and vertical grime.
+      const rib = (1 + Math.cos(y * Math.PI/16))*0.5;
+      const stain = Math.pow(0.5+0.5*Math.sin(x*2*Math.PI/64+0.5*Math.sin(y*2*Math.PI/256)), 7);
+      const v = Math.round(239 + rib*9 - stain*23 - random()*12);
+      const i=4*(x+y*n), rough=Math.round(118+52*stain+random()*16);
+      p.data.set([v, Math.max(0,v-4), Math.max(0,v-12),255],i); q.data.set([rough,rough,rough,255],i);
+    }
+    a.putImageData(p,0,0); b.putImageData(q,0,0);
+    const tex = (canvas, color) => { const t = new THREE.CanvasTexture(canvas); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.colorSpace=color?THREE.SRGBColorSpace:THREE.NoColorSpace; t.repeat.set(0.5,0.5); t.anisotropy=4; return t; };
+    map=tex(c,true);rough=tex(r,false);
+  }
+  const paint=std(0xe4d9bb,LOW?0.72:1,{map,roughnessMap:rough,metalness:0});
+  const trim=std(0x6e6250,0.56,{metalness:0.45}), gasket=std(0x262827,0.94);
+  const glass=std(0x27343a,0.24,{metalness:0});
+  const aluminum=std(0x929a9e,0.43,{metalness:0.65});
+  const tail=std(0x810d12,0.31,{emissive:0x3a0404,emissiveIntensity:0.65});
+  const amber=std(0xb96716,0.38,{emissive:0x713006,emissiveIntensity:0.32});
+  const clear=std(0xe2d9b7,0.28,{emissive:0x9c835b,emissiveIntensity:0.4});
+  const radiator=std(0x202324,0.76), mud=std(0x25201b,0.95);
+  const plate=board(256,128), ctx=plate.g;
+  ctx.fillStyle='#c6bda2';ctx.fillRect(0,0,256,128);ctx.strokeStyle='#615744';ctx.lineWidth=4;ctx.strokeRect(5,5,246,118);
+  ctx.fillStyle='#272b2a';ctx.textAlign='center';ctx.font='600 17px sans-serif';ctx.fillText('RIVER COUNTY',128,28);ctx.font='700 48px monospace';ctx.fillText('RS 047',128,86);
+  ctx.font='14px sans-serif';ctx.fillText('FICTIONAL',128,110);plate.t.needsUpdate=true;
+  rvFinish={paint,trim,gasket,glass,aluminum,tail,amber,clear,radiator,mud,plate:std(0xffffff,0.66,{map:plate.t})};
+  return rvFinish;
+}
+// Combine static local-space trim, frames, rods and hubs by identical material.
+// Keep the indexed vertices and their normals/UVs; every wheel remains a separate
+// spinning group and all buffers are stage-owned. No instance shader for one vehicle.
+function batchRVParts(g) {
+  const bins=new Map();
+  for(const m of [...g.children]) {
+    if(!m.isMesh||Array.isArray(m.material)||!m.geometry.attributes.normal||!m.geometry.attributes.uv)continue;
+    const list=bins.get(m.material)||[];list.push(m);bins.set(m.material,list);
+  }
+  for(const [material,list] of bins){
+    if(list.length<2)continue;
+    const pos=[],normal=[],uv=[],indices=[];
+    for(const m of list){
+      m.updateMatrix();
+      const geometry=m.geometry.clone().applyMatrix4(m.matrix), offset=pos.length/3;
+      const {position:p,normal:n,uv:t}=geometry.attributes;
+      for(let i=0;i<p.count;i++){
+        pos.push(p.getX(i),p.getY(i),p.getZ(i));normal.push(n.getX(i),n.getY(i),n.getZ(i));uv.push(t.getX(i),t.getY(i));
+      }
+      const index=geometry.index;
+      for(let i=0;i<(index?.count??p.count);i++)indices.push(offset+(index?index.getX(i):i));
+      geometry.dispose();g.remove(m);m.geometry.dispose();
+    }
+    const geometry=new THREE.BufferGeometry();
+    geometry.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geometry.setAttribute('normal',new THREE.Float32BufferAttribute(normal,3));geometry.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));geometry.setIndex(indices);geometry.computeBoundingSphere();
+    g.add(new THREE.Mesh(geometry,material));
+  }
+}
+// Partition original scenery transforms into conservative frustum-cullable cells.
+// No new random draws. Geometry/material remain shared with story-kit and are
+// disposed (or retained) exactly as before by its stage cleanup.
+export function noirCells(mesh, size=48, corridor=false) {
+  const bins=new Map(), m=new THREE.Matrix4(), group=new THREE.Group();
+  for(let i=0;i<mesh.count;i++){
+    mesh.getMatrixAt(i,m);const z=Math.floor(m.elements[14]/size),x=corridor?0:Math.floor(m.elements[12]/size);
+    const k=x+':'+z, list=bins.get(k)||[];list.push(m.clone());bins.set(k,list);
+  }
+  for(const [key,list] of bins){
+    const p=new THREE.InstancedMesh(mesh.geometry,mesh.material,list.length);list.forEach((m,i)=>p.setMatrixAt(i,m));p.computeBoundingSphere();p.userData.noirCell=key;group.add(p);
+  }
+  mesh.dispose();return group;
+}
+// FogExp2 transmittance at 3.5/density is below 0.0005%. Use the full cell
+// sphere radius, plus a 16m cushion for the chase camera, so no visible pop.
+export function noirFogCull(group,z,density) {
+  const range=density>0?3.5/density+16:Infinity;
+  for(const p of group.children)p.visible=Math.abs(p.boundingSphere.center.z-z)<=range+p.boundingSphere.radius;
+}
+export function chaseRV({ lit = true } = {}) {
+  const g = new THREE.Group(), f=exteriorFinish(), s = new THREE.Shape();
+  // Coach outline with true wheel-well cutouts along the bottom rather than wheels buried in the body.
+  [[4.0,0.65],[4.05,1.5],[3.7,2.9],[3.3,3.15],[-3.9,3.15],[-4.05,2.9],[-4.0,0.65],[-2.57,0.65],[-2.53,0.76],[-2.40,0.91],[-2.25,0.96],[-1.95,0.96],[-1.80,0.91],[-1.67,0.76],[-1.63,0.65],[2.23,0.65],[2.27,0.76],[2.40,0.91],[2.55,0.96],[2.85,0.96],[3.0,0.91],[3.13,0.76],[3.17,0.65]].forEach(([x,y],i)=>(i?s.lineTo(x,y):s.moveTo(x,y)));
+  s.closePath();
+  const e = new THREE.ExtrudeGeometry(s,{depth:2.2,bevelEnabled:true,bevelSize:0.055,bevelThickness:0.075,bevelSegments:LOW?1:2});
+  e.translate(0,0,-1.1);e.rotateY(Math.PI/2);g.add(new THREE.Mesh(e,[f.paint,M.cream]));
+  // Coach skin, wheel-well liners, raised period stripe panels, window seals and mullions.
+  put(g,box(1.65,0.25,7.35),f.mud,0,0.56,0);
+  for (const x of [-1,1]) {
+    const skin=x*1.18;
+    for(const [y,h,m] of [[1.52,0.20,M.brown],[1.30,0.12,M.orange],[1.14,0.06,M.brown],[2.98,0.035,f.trim]])put(g,box(0.025,h,7.7),m,skin,y,0);
+    for(const [z,w] of [[-2.9,1.0],[-0.8,1.1],[1.2,1.1],[3.0,0.7]]) {
+      put(g,box(0.040,0.70,w+0.10),f.gasket,skin,2.30,z);
+      put(g,box(0.045,0.62,w),f.aluminum,x*1.20,2.30,z);
+      put(g,box(0.049,0.54,w-0.075),f.glass,x*1.22,2.30,z);
+      put(g,box(0.058,0.53,0.027),f.gasket,x*1.25,2.30,z);
+      put(g,box(0.065,0.025,w+0.07),f.aluminum,x*1.23,1.96,z);
+    }
+    for (const z of [-2.7,2.1]) {
+      // A rounded upper arch trim follows the wheel well and preserves tire clearance.
+      const arc=new THREE.Shape();arc.absarc(0,0,0.54,0,Math.PI,false);arc.absarc(0,0,0.47,Math.PI,0,true);arc.closePath();
+      const mesh=put(g,new THREE.ShapeGeometry(arc,20),f.trim,x*1.182,0.48,z,0,x*Math.PI/2);mesh.material.side=THREE.DoubleSide;
+    }
+    // Service access, louvred ventilation and marker lamps.
+    put(g,box(0.035,0.43,0.95),f.gasket,skin,0.91,0.15);
+    put(g,box(0.042,0.36,0.87),M.cream,x*1.20,0.91,0.15);
+    put(g,box(0.055,0.04,0.13),f.aluminum,x*1.23,1.00,0.45);
+    put(g,box(0.035,0.43,0.66),f.gasket,skin,1.89,2.05);
+    for(let i=0;i<6;i++)put(g,box(0.052,0.024,0.58),f.aluminum,x*1.212,1.74+i*0.057,2.05);
+    for(const z of [-3.52,3.56]){
+      put(g,box(0.045,0.14,0.23),f.gasket,skin,2.81,z);
+      put(g,box(0.062,0.099,0.17),z<0?f.amber:f.tail,x*1.225,2.81,z);
+    }
+    rod(g,[skin,2.07,-3.55],[x*1.43,2.33,-3.64],0.018,f.aluminum);
+    put(g,box(0.13,0.29,0.22),f.gasket,x*1.43,2.4,-3.62);
+    put(g,box(0.105,0.245,0.02),f.aluminum,x*1.43,2.4,-3.49);
+  }
+  // Side door is geometry with a continuous gasket and a separate handle.
+  put(g,box(0.037,1.91,0.78),f.gasket,1.19,1.70,-1.75);
+  put(g,box(0.046,1.84,0.70),M.cream,1.218,1.70,-1.75);
+  for(const [y,h,m] of [[1.52,0.20,M.brown],[1.30,0.12,M.orange],[1.14,0.06,M.brown]])put(g,box(0.026,h,0.69),m,1.247,y,-1.75);
+  put(g,box(0.054,0.08,0.19),f.gasket,1.25,1.6,-2.02);put(g,box(0.066,0.033,0.11),f.aluminum,1.28,1.6,-2.02);
+  for(const y of [1.12,2.30])put(g,box(0.06,0.12,0.08),f.aluminum,1.25,y,-1.43);
+  // Front with split windshield, rubber edge, wipers, front fascia and lamps.
+  // Follow the actual sloped nose (z = -4.05 + (y - 1.5)*0.25).
+  // Position gasket, dark glass and wiper arms against the body, not floating above it.
+  const screenTilt=Math.atan(0.25), screenZ=y=>-4.05+(y-1.5)*0.25;
+  put(g,box(2.18,1.07,0.06),f.gasket,0,2.30,screenZ(2.30)-0.067,screenTilt);
+  put(g,box(2.06,0.97,0.032),f.glass,0,2.30,screenZ(2.30)-0.099,screenTilt);
+  put(g,box(0.045,1.03,0.042),f.gasket,0,2.30,screenZ(2.30)-0.105,screenTilt);
+  const wp=(x,y)=>[x,y,screenZ(y)-0.142];
+  for(const x of [-0.53,0.53]) { rod(g,wp(x,1.89),wp(x+0.27,2.12),0.014,f.gasket);rod(g,wp(x+0.12,2.00),wp(x+0.39,2.24),0.012,f.gasket); }
+  put(g,box(1.38,0.43,0.05),f.gasket,0,1.13,-4.15);
+  for(let i=0;i<6;i++)put(g,box(1.29,0.025,0.04),f.aluminum,0,0.97+i*0.065,-4.19);
+  put(g,box(2.31,0.22,0.22),f.aluminum,0,0.66,-4.14);
+  put(g,box(2.31,0.20,0.18),f.aluminum,0,0.66,4.12);
+  for(const x of [-0.86,0.86]) {
+    put(g,box(0.30,0.35,0.06),f.gasket,x,1.14,-4.13);
+    put(g,box(0.22,0.20,0.07),f.clear,x,1.18,-4.17);
+    put(g,box(0.22,0.07,0.08),f.amber,x,1.01,-4.17);
+    put(g,box(0.29,0.39,0.045),f.gasket,x,1.25,4.11);
+    put(g,box(0.21,0.22,0.060),f.tail,x,1.31,4.14);
+    put(g,box(0.21,0.07,0.060),f.amber,x,1.14,4.14);
+  }
+  // Rear window, registration plate, ladder structure and roof unit.
+  put(g,box(1.55,0.72,0.045),f.gasket,0,2.32,4.08);
+  put(g,box(1.46,0.64,0.05),f.glass,0,2.32,4.11);
+  put(g,box(0.035,0.64,0.06),f.aluminum,0,2.32,4.14);
+  put(g,box(0.34,0.17,0.035),f.gasket,0,0.91,4.13);
+  put(g,new THREE.PlaneGeometry(0.30,0.15),f.plate,0,0.91,4.156);
+  put(g,box(1.1,0.26,1.0),M.cream,0,3.36,0.6);
+  for(let i=0;i<5;i++)put(g,box(0.80,0.024,0.035),f.radiator,0,3.30+i*0.035,1.105);
+  rod(g,[-0.7,3.2,2.4],[-0.7,3.75,2.4],0.045,f.aluminum);
+  put(g,cyl(0.05,0.05,0.6),f.aluminum,0.9,0.5,4.05,Math.PI/2);
+  for(const x of [-0.67,0.67]){
+    rod(g,[x,0.94,4.17],[x,3.2,4.17],0.023,f.aluminum);
+    for(const y of [1.00,2.92])rod(g,[x,y,4.03],[x,y,4.17],0.024,f.aluminum);
+  }
+  for(let i=0;i<6;i++)rod(g,[-0.67,1.1+i*0.36,4.17],[0.67,1.1+i*0.36,4.17],0.019,f.aluminum);
+  batchRVParts(g);
+  // Each road wheel spins on the same X axle as before. The outer hubs sit beyond the skin.
+  const w=[[-1.045,-2.7],[1.045,-2.7],[-1.045,2.1],[1.045,2.1]].map(([x,z])=>{
+    const q=new THREE.Group(),side=Math.sign(x);q.position.set(x,0.42,z);
+    put(q,cyl(0.42,0.42,0.27,LOW?16:28),M.rubber,0,0,0,0,0,Math.PI/2);
+    if(!LOW)put(q,new THREE.TorusGeometry(0.35,0.064,8,28),M.rubber,side*0.11,0,0,0,Math.PI/2);
+    put(q,cyl(0.237,0.237,0.032,LOW?12:24),f.aluminum,side*0.145,0,0,0,0,Math.PI/2);
+    put(q,cyl(0.17,0.17,0.036,LOW?12:20),f.radiator,side*0.165,0,0,0,0,Math.PI/2);
+    put(q,cyl(0.10,0.10,0.04,LOW?12:20),f.aluminum,side*0.186,0,0,0,0,Math.PI/2);
+    if(!LOW)for(let i=0;i<6;i++){const a=i*Math.PI/3;put(q,cyl(0.020,0.020,0.025,8),f.aluminum,side*0.18,Math.cos(a)*0.137,Math.sin(a)*0.137,0,0,Math.PI/2);}
+    batchRVParts(q);g.add(q);return q;
+  });
+  const l=new THREE.SpotLight(0xffe2b0,lit?230:0,85,0.55,0.7,1.35);
+  l.position.set(0,1.3,-4.1);l.target.position.set(0,-0.5,-28);g.add(l,l.target);
+  g.userData={lamp:l,roll:(d)=>{for(const q of w)q.rotation.x-=d/0.42;}};
+  return g;
 }
 /** Inside: driver on the left at (−0.55, 2.0, −2.35), looking out the front. The mirror is a second camera. */
 export const SEAT = Object.freeze({ x: -0.55, y: 2.02, z: -2.3 });

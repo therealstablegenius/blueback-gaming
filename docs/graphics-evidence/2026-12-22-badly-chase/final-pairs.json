@@ -1,0 +1,1166 @@
+{
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "method": "actual isolated local build, four warmups, 5 preview/8 chase synchronized render+finish+1pixel samples. Saved chapter and fixed pose are fixtures; actual keyboard/touch controls; throttled opening test separate",
+  "results": [
+    {
+      "profile": "desktop",
+      "version": "after",
+      "readyMs": 932,
+      "openingMs": 2180,
+      "opening": {
+        "veil": false,
+        "line": "Night. A gravel turnaround in Callaway County. The generator is running and there are tarps over the windows. Cody is outside, watching the tree line.",
+        "simTime": 1.1455499999977659
+      },
+      "preview": {
+        "totalCells": 0,
+        "visibleCells": 0,
+        "cellInstances": 0,
+        "samples": [
+          452.8999999985099,
+          506,
+          548.3000000007451,
+          502.5999999977648,
+          544.1999999992549
+        ],
+        "buffer": [
+          960,
+          640
+        ],
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "calls": 66,
+        "triangles": 146146,
+        "textures": 1,
+        "geometries": 66,
+        "position": [
+          -2,
+          1.7,
+          1
+        ],
+        "quat": [
+          0,
+          -0.07492970727274234,
+          0,
+          0.9971888181122075
+        ],
+        "t": 0.16224999999776482
+      },
+      "chase": {
+        "totalCells": 41,
+        "visibleCells": 14,
+        "cellInstances": 2340,
+        "samples": [
+          482.0999999977648,
+          549.3000000007451,
+          548,
+          556.1999999992549,
+          438.80000000074506,
+          460.80000000074506,
+          451.1000000014901,
+          376.0999999977648
+        ],
+        "buffer": [
+          960,
+          640
+        ],
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "calls": 173,
+        "triangles": 113404,
+        "textures": 7,
+        "geometries": 154,
+        "position": [
+          1.6,
+          4.6,
+          -2.5
+        ],
+        "quat": [
+          -0.03998933418663416,
+          0,
+          0,
+          0.9992001066609779
+        ],
+        "t": 8.112800000000034
+      },
+      "drive": 1.1184120281249186,
+      "bundle": {
+        "lamp": 0,
+        "axles": [
+          [
+            -1.045,
+            0.42,
+            -2.7
+          ],
+          [
+            1.045,
+            0.42,
+            -2.7
+          ],
+          [
+            -1.045,
+            0.42,
+            2.1
+          ],
+          [
+            1.045,
+            0.42,
+            2.1
+          ]
+        ],
+        "angles": [
+          -1,
+          -1,
+          -1,
+          -1
+        ]
+      },
+      "errors": [],
+      "shader": [],
+      "failed": [],
+      "external": []
+    },
+    {
+      "profile": "desktop",
+      "version": "before",
+      "readyMs": 1010,
+      "openingMs": 4848,
+      "opening": {
+        "veil": false,
+        "line": "Night. A gravel turnaround in Callaway County. The generator is running and there are tarps over the windows. Cody is outside, watching the tree line.",
+        "simTime": 1.8069480000022364
+      },
+      "preview": {
+        "totalCells": 0,
+        "visibleCells": 0,
+        "cellInstances": 0,
+        "samples": [
+          451.30000000074506,
+          493.79999999701977,
+          480.9000000022352,
+          732.4000000022352,
+          758.5999999977648
+        ],
+        "buffer": [
+          960,
+          640
+        ],
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "calls": 66,
+        "triangles": 146146,
+        "textures": 1,
+        "geometries": 66,
+        "position": [
+          -2,
+          1.7,
+          1
+        ],
+        "quat": [
+          0,
+          -0.07492970727274234,
+          0,
+          0.9971888181122075
+        ],
+        "t": 0.1069480000022352
+      },
+      "chase": {
+        "totalCells": 0,
+        "visibleCells": 0,
+        "cellInstances": 0,
+        "samples": [
+          825.7000000029802,
+          733.5,
+          739.3999999985099,
+          690.6999999992549,
+          672.6000000014901,
+          675.3999999985099,
+          500.1000000014901,
+          428.80000000074506
+        ],
+        "buffer": [
+          960,
+          640
+        ],
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "calls": 195,
+        "triangles": 199890,
+        "textures": 4,
+        "geometries": 189,
+        "position": [
+          1.6,
+          4.6,
+          -2.5
+        ],
+        "quat": [
+          -0.03998933418663416,
+          0,
+          0,
+          0.9992001066609779
+        ],
+        "t": 7.914299999999286
+      },
+      "drive": 1.1123845710342906,
+      "bundle": {
+        "lamp": 0,
+        "axles": [
+          [
+            -0.98,
+            0.42,
+            -2.7
+          ],
+          [
+            0.98,
+            0.42,
+            -2.7
+          ],
+          [
+            -0.98,
+            0.42,
+            2.1
+          ],
+          [
+            0.98,
+            0.42,
+            2.1
+          ]
+        ],
+        "angles": [
+          -1,
+          -1,
+          -1,
+          -1
+        ]
+      },
+      "errors": [],
+      "shader": [],
+      "failed": [],
+      "external": []
+    },
+    {
+      "profile": "mobile",
+      "version": "after",
+      "readyMs": 822,
+      "openingMs": 367,
+      "opening": {
+        "veil": false,
+        "line": "Night. A gravel turnaround in Callaway County. The generator is running and there are tarps over the windows. Cody is outside, watching the tree line.",
+        "simTime": 0.9443560000007459
+      },
+      "preview": {
+        "totalCells": 0,
+        "visibleCells": 0,
+        "cellInstances": 0,
+        "samples": [
+          122.69999999925494,
+          157.30000000074506,
+          97.5,
+          198,
+          150.69999999925494
+        ],
+        "buffer": [
+          487,
+          1055
+        ],
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "calls": 57,
+        "triangles": 42846,
+        "textures": 1,
+        "geometries": 57,
+        "position": [
+          -2,
+          1.7,
+          1
+        ],
+        "quat": [
+          0,
+          -0.07492970727274234,
+          0,
+          0.9971888181122075
+        ],
+        "t": 0.11105600000074509
+      },
+      "chase": {
+        "totalCells": 41,
+        "visibleCells": 14,
+        "cellInstances": 840,
+        "samples": [
+          153.80000000074506,
+          229.69999999925494,
+          184.90000000223517,
+          151.09999999776483,
+          175.40000000223517,
+          126.70000000298023,
+          265,
+          277.3999999985099
+        ],
+        "buffer": [
+          487,
+          1055
+        ],
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "calls": 171,
+        "triangles": 50100,
+        "textures": 5,
+        "geometries": 154,
+        "position": [
+          1.6,
+          4.6,
+          0.625
+        ],
+        "quat": [
+          -0.03998933418663416,
+          0,
+          0,
+          0.9992001066609779
+        ],
+        "t": 7.974100000000757
+      },
+      "drive": 1.2955082847900776,
+      "bundle": {
+        "lamp": 0,
+        "axles": [
+          [
+            -1.045,
+            0.42,
+            -2.7
+          ],
+          [
+            1.045,
+            0.42,
+            -2.7
+          ],
+          [
+            -1.045,
+            0.42,
+            2.1
+          ],
+          [
+            1.045,
+            0.42,
+            2.1
+          ]
+        ],
+        "angles": [
+          -1,
+          -1,
+          -1,
+          -1
+        ]
+      },
+      "errors": [],
+      "shader": [],
+      "failed": [],
+      "external": []
+    },
+    {
+      "profile": "mobile",
+      "version": "before",
+      "readyMs": 751,
+      "openingMs": 4316,
+      "opening": {
+        "veil": false,
+        "line": "Night. A gravel turnaround in Callaway County. The generator is running and there are tarps over the windows. Cody is outside, watching the tree line.",
+        "simTime": 1.9190540000000011
+      },
+      "preview": {
+        "totalCells": 0,
+        "visibleCells": 0,
+        "cellInstances": 0,
+        "samples": [
+          136.29999999701977,
+          108.5,
+          88.20000000298023,
+          90.19999999925494,
+          113.19999999925494
+        ],
+        "buffer": [
+          487,
+          1055
+        ],
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "calls": 57,
+        "triangles": 42846,
+        "textures": 1,
+        "geometries": 57,
+        "position": [
+          -2,
+          1.7,
+          1
+        ],
+        "quat": [
+          0,
+          -0.07492970727274234,
+          0,
+          0.9971888181122075
+        ],
+        "t": 0.052553999999999976
+      },
+      "chase": {
+        "totalCells": 0,
+        "visibleCells": 0,
+        "cellInstances": 0,
+        "samples": [
+          132.80000000074506,
+          173.59999999776483,
+          167.5,
+          172.60000000149012,
+          206.5,
+          243.40000000223517,
+          198,
+          144.5
+        ],
+        "buffer": [
+          487,
+          1055
+        ],
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "calls": 195,
+        "triangles": 72090,
+        "textures": 4,
+        "geometries": 189,
+        "position": [
+          1.6,
+          4.6,
+          0.625
+        ],
+        "quat": [
+          -0.03998933418663416,
+          0,
+          0,
+          0.9992001066609779
+        ],
+        "t": 9.176493999997767
+      },
+      "drive": 1.3731537231813178,
+      "bundle": {
+        "lamp": 0,
+        "axles": [
+          [
+            -0.98,
+            0.42,
+            -2.7
+          ],
+          [
+            0.98,
+            0.42,
+            -2.7
+          ],
+          [
+            -0.98,
+            0.42,
+            2.1
+          ],
+          [
+            0.98,
+            0.42,
+            2.1
+          ]
+        ],
+        "angles": [
+          -1,
+          -1,
+          -1,
+          -1
+        ]
+      },
+      "errors": [],
+      "shader": [],
+      "failed": [],
+      "external": []
+    },
+    {
+      "profile": "compact",
+      "version": "after",
+      "readyMs": 1806,
+      "openingMs": 286,
+      "opening": {
+        "veil": false,
+        "line": "Night. A gravel turnaround in Callaway County. The generator is running and there are tarps over the windows. Cody is outside, watching the tree line.",
+        "simTime": 0.7648199999992555
+      },
+      "preview": {
+        "totalCells": 0,
+        "visibleCells": 0,
+        "cellInstances": 0,
+        "samples": [
+          90.80000000074506,
+          141.70000000298023,
+          54.80000000074506,
+          37,
+          103
+        ],
+        "buffer": [
+          320,
+          568
+        ],
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "calls": 65,
+        "triangles": 43114,
+        "textures": 1,
+        "geometries": 65,
+        "position": [
+          -2,
+          1.7,
+          1
+        ],
+        "quat": [
+          0,
+          -0.07492970727274234,
+          0,
+          0.9971888181122075
+        ],
+        "t": 0.2148199999992551
+      },
+      "chase": {
+        "totalCells": 41,
+        "visibleCells": 14,
+        "cellInstances": 840,
+        "samples": [
+          49.69999999925494,
+          68.40000000223517,
+          55.30000000074506,
+          88.29999999701977,
+          69,
+          73.39999999850988,
+          62.400000002235174,
+          63
+        ],
+        "buffer": [
+          320,
+          568
+        ],
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "calls": 171,
+        "triangles": 50100,
+        "textures": 5,
+        "geometries": 154,
+        "position": [
+          1.6,
+          4.6,
+          0.625
+        ],
+        "quat": [
+          -0.03998933418663416,
+          0,
+          0,
+          0.9992001066609779
+        ],
+        "t": 9.102099999999993
+      },
+      "drive": 1.7257390462566136,
+      "bundle": {
+        "lamp": 0,
+        "axles": [
+          [
+            -1.045,
+            0.42,
+            -2.7
+          ],
+          [
+            1.045,
+            0.42,
+            -2.7
+          ],
+          [
+            -1.045,
+            0.42,
+            2.1
+          ],
+          [
+            1.045,
+            0.42,
+            2.1
+          ]
+        ],
+        "angles": [
+          -1,
+          -1,
+          -1,
+          -1
+        ]
+      },
+      "errors": [],
+      "shader": [],
+      "failed": [],
+      "external": []
+    },
+    {
+      "profile": "compact",
+      "version": "before",
+      "readyMs": 842,
+      "openingMs": 4496,
+      "opening": {
+        "veil": false,
+        "line": "Night. A gravel turnaround in Callaway County. The generator is running and there are tarps over the windows. Cody is outside, watching the tree line.",
+        "simTime": 1.654457999999256
+      },
+      "preview": {
+        "totalCells": 0,
+        "visibleCells": 0,
+        "cellInstances": 0,
+        "samples": [
+          65.59999999776483,
+          70.69999999925494,
+          64.69999999925494,
+          90.39999999850988,
+          74
+        ],
+        "buffer": [
+          320,
+          568
+        ],
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "calls": 65,
+        "triangles": 43114,
+        "textures": 1,
+        "geometries": 65,
+        "position": [
+          -2,
+          1.7,
+          1
+        ],
+        "quat": [
+          0,
+          -0.07492970727274234,
+          0,
+          0.9971888181122075
+        ],
+        "t": 0.10435799999925496
+      },
+      "chase": {
+        "totalCells": 0,
+        "visibleCells": 0,
+        "cellInstances": 0,
+        "samples": [
+          115.39999999850988,
+          77.5,
+          130.80000000074506,
+          73.5,
+          92.69999999925494,
+          223.70000000298023,
+          213.39999999850988,
+          119.19999999925494
+        ],
+        "buffer": [
+          320,
+          568
+        ],
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "calls": 195,
+        "triangles": 72090,
+        "textures": 4,
+        "geometries": 189,
+        "position": [
+          1.6,
+          4.6,
+          0.625
+        ],
+        "quat": [
+          -0.03998933418663416,
+          0,
+          0,
+          0.9992001066609779
+        ],
+        "t": 11.184999999997776
+      },
+      "drive": 1.2920745644273488,
+      "bundle": {
+        "lamp": 0,
+        "axles": [
+          [
+            -0.98,
+            0.42,
+            -2.7
+          ],
+          [
+            0.98,
+            0.42,
+            -2.7
+          ],
+          [
+            -0.98,
+            0.42,
+            2.1
+          ],
+          [
+            0.98,
+            0.42,
+            2.1
+          ]
+        ],
+        "angles": [
+          -1,
+          -1,
+          -1,
+          -1
+        ]
+      },
+      "errors": [],
+      "shader": [],
+      "failed": [],
+      "external": []
+    },
+    {
+      "profile": "landscape",
+      "version": "after",
+      "readyMs": 1860,
+      "openingMs": 336,
+      "opening": {
+        "veil": false,
+        "line": "Night. A gravel turnaround in Callaway County. The generator is running and there are tarps over the windows. Cody is outside, watching the tree line.",
+        "simTime": 0.7915140000007453
+      },
+      "preview": {
+        "totalCells": 0,
+        "visibleCells": 0,
+        "cellInstances": 0,
+        "samples": [
+          95.19999999925494,
+          40.19999999925494,
+          148.39999999850988,
+          91.90000000223517,
+          117.5
+        ],
+        "buffer": [
+          568,
+          320
+        ],
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "calls": 66,
+        "triangles": 43126,
+        "textures": 1,
+        "geometries": 66,
+        "position": [
+          -2,
+          1.7,
+          1
+        ],
+        "quat": [
+          0,
+          -0.07492970727274234,
+          0,
+          0.9971888181122075
+        ],
+        "t": 0.1583140000007453
+      },
+      "chase": {
+        "totalCells": 41,
+        "visibleCells": 14,
+        "cellInstances": 840,
+        "samples": [
+          158.19999999925494,
+          120.10000000149012,
+          116.19999999925494,
+          57.69999999925494,
+          102.19999999925494,
+          75.90000000223517,
+          97.79999999701977,
+          59.100000001490116
+        ],
+        "buffer": [
+          568,
+          320
+        ],
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "calls": 171,
+        "triangles": 50100,
+        "textures": 5,
+        "geometries": 154,
+        "position": [
+          1.6,
+          4.6,
+          -2.5
+        ],
+        "quat": [
+          -0.03998933418663416,
+          0,
+          0,
+          0.9992001066609779
+        ],
+        "t": 8.571800000000733
+      },
+      "drive": 1.166208610333669,
+      "bundle": {
+        "lamp": 0,
+        "axles": [
+          [
+            -1.045,
+            0.42,
+            -2.7
+          ],
+          [
+            1.045,
+            0.42,
+            -2.7
+          ],
+          [
+            -1.045,
+            0.42,
+            2.1
+          ],
+          [
+            1.045,
+            0.42,
+            2.1
+          ]
+        ],
+        "angles": [
+          -1,
+          -1,
+          -1,
+          -1
+        ]
+      },
+      "errors": [],
+      "shader": [],
+      "failed": [],
+      "external": []
+    },
+    {
+      "profile": "landscape",
+      "version": "before",
+      "readyMs": 838,
+      "openingMs": 4116,
+      "opening": {
+        "veil": false,
+        "line": "Night. A gravel turnaround in Callaway County. The generator is running and there are tarps over the windows. Cody is outside, watching the tree line.",
+        "simTime": 1.5385200000000008
+      },
+      "preview": {
+        "totalCells": 0,
+        "visibleCells": 0,
+        "cellInstances": 0,
+        "samples": [
+          50.5,
+          88.30000000074506,
+          53.900000002235174,
+          44,
+          108.90000000223517
+        ],
+        "buffer": [
+          568,
+          320
+        ],
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "calls": 66,
+        "triangles": 43126,
+        "textures": 1,
+        "geometries": 66,
+        "position": [
+          -2,
+          1.7,
+          1
+        ],
+        "quat": [
+          0,
+          -0.07492970727274234,
+          0,
+          0.9971888181122075
+        ],
+        "t": 0.10522000000000004
+      },
+      "chase": {
+        "totalCells": 0,
+        "visibleCells": 0,
+        "cellInstances": 0,
+        "samples": [
+          138,
+          84.69999999925494,
+          102.19999999925494,
+          117.70000000298023,
+          148.5,
+          143.69999999925494,
+          101,
+          193.80000000074506
+        ],
+        "buffer": [
+          568,
+          320
+        ],
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "calls": 195,
+        "triangles": 72090,
+        "textures": 4,
+        "geometries": 189,
+        "position": [
+          1.6,
+          4.6,
+          -2.5
+        ],
+        "quat": [
+          -0.03998933418663416,
+          0,
+          0,
+          0.9992001066609779
+        ],
+        "t": 9.82772399999926
+      },
+      "drive": 1.163544331692762,
+      "bundle": {
+        "lamp": 0,
+        "axles": [
+          [
+            -0.98,
+            0.42,
+            -2.7
+          ],
+          [
+            0.98,
+            0.42,
+            -2.7
+          ],
+          [
+            -0.98,
+            0.42,
+            2.1
+          ],
+          [
+            0.98,
+            0.42,
+            2.1
+          ]
+        ],
+        "angles": [
+          -1,
+          -1,
+          -1,
+          -1
+        ]
+      },
+      "errors": [],
+      "shader": [],
+      "failed": [],
+      "external": []
+    },
+    {
+      "profile": "low",
+      "version": "after",
+      "readyMs": 792,
+      "openingMs": 576,
+      "opening": {
+        "veil": false,
+        "line": "Night. A gravel turnaround in Callaway County. The generator is running and there are tarps over the windows. Cody is outside, watching the tree line.",
+        "simTime": 0.8099220000014906
+      },
+      "preview": {
+        "totalCells": 0,
+        "visibleCells": 0,
+        "cellInstances": 0,
+        "samples": [
+          179.39999999850988,
+          245.09999999776483,
+          118.19999999925494,
+          169.80000000074506,
+          165.80000000074506
+        ],
+        "buffer": [
+          960,
+          640
+        ],
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "calls": 66,
+        "triangles": 43126,
+        "textures": 1,
+        "geometries": 66,
+        "position": [
+          -2,
+          1.7,
+          1
+        ],
+        "quat": [
+          0,
+          -0.07492970727274234,
+          0,
+          0.9971888181122075
+        ],
+        "t": 0.10982200000149017
+      },
+      "chase": {
+        "totalCells": 41,
+        "visibleCells": 14,
+        "cellInstances": 840,
+        "samples": [
+          146.30000000074506,
+          142.80000000074506,
+          230.19999999925494,
+          300.4000000022352,
+          222.80000000074506,
+          232.09999999776483,
+          250.60000000149012,
+          116.09999999776483
+        ],
+        "buffer": [
+          960,
+          640
+        ],
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "calls": 171,
+        "triangles": 50100,
+        "textures": 5,
+        "geometries": 154,
+        "position": [
+          1.6,
+          4.6,
+          -2.5
+        ],
+        "quat": [
+          -0.03998933418663416,
+          0,
+          0,
+          0.9992001066609779
+        ],
+        "t": 8.47876200000072
+      },
+      "drive": 1.1620114083613515,
+      "bundle": {
+        "lamp": 0,
+        "axles": [
+          [
+            -1.045,
+            0.42,
+            -2.7
+          ],
+          [
+            1.045,
+            0.42,
+            -2.7
+          ],
+          [
+            -1.045,
+            0.42,
+            2.1
+          ],
+          [
+            1.045,
+            0.42,
+            2.1
+          ]
+        ],
+        "angles": [
+          -1,
+          -1,
+          -1,
+          -1
+        ]
+      },
+      "errors": [],
+      "shader": [],
+      "failed": [],
+      "external": []
+    },
+    {
+      "profile": "low",
+      "version": "before",
+      "readyMs": 1675,
+      "openingMs": 4355,
+      "opening": {
+        "veil": false,
+        "line": "Night. A gravel turnaround in Callaway County. The generator is running and there are tarps over the windows. Cody is outside, watching the tree line.",
+        "simTime": 1.8519160000000006
+      },
+      "preview": {
+        "totalCells": 0,
+        "visibleCells": 0,
+        "cellInstances": 0,
+        "samples": [
+          116.80000000074506,
+          109.20000000298023,
+          152,
+          137.09999999776483,
+          136.30000000074506
+        ],
+        "buffer": [
+          960,
+          640
+        ],
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "calls": 66,
+        "triangles": 43126,
+        "textures": 1,
+        "geometries": 66,
+        "position": [
+          -2,
+          1.7,
+          1
+        ],
+        "quat": [
+          0,
+          -0.07492970727274234,
+          0,
+          0.9971888181122075
+        ],
+        "t": 0.23521599999999995
+      },
+      "chase": {
+        "totalCells": 0,
+        "visibleCells": 0,
+        "cellInstances": 0,
+        "samples": [
+          189.80000000074506,
+          142.69999999925494,
+          192.80000000074506,
+          253.30000000074506,
+          158.5,
+          196.69999999925494,
+          199.19999999925494,
+          181.10000000149012
+        ],
+        "buffer": [
+          960,
+          640
+        ],
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "calls": 195,
+        "triangles": 72090,
+        "textures": 4,
+        "geometries": 189,
+        "position": [
+          1.6,
+          4.6,
+          -2.5
+        ],
+        "quat": [
+          -0.03998933418663416,
+          0,
+          0,
+          0.9992001066609779
+        ],
+        "t": 8.947799999999983
+      },
+      "drive": 1.0593303458321799,
+      "bundle": {
+        "lamp": 0,
+        "axles": [
+          [
+            -0.98,
+            0.42,
+            -2.7
+          ],
+          [
+            0.98,
+            0.42,
+            -2.7
+          ],
+          [
+            -0.98,
+            0.42,
+            2.1
+          ],
+          [
+            0.98,
+            0.42,
+            2.1
+          ]
+        ],
+        "angles": [
+          -1,
+          -1,
+          -1,
+          -1
+        ]
+      },
+      "errors": [],
+      "shader": [],
+      "failed": [],
+      "external": []
+    }
+  ]
+}
