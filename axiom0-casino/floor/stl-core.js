@@ -8,10 +8,12 @@ import { Veil } from './heavell-core.js';
 import { clear } from './queen-core.js';
 const far = (a, b) => Math.hypot(a.x - b.x, a.z - b.z), wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 export class Night extends Veil {
-  constructor(stage, game) { super(stage, game); this.dolls = (stage.dolls || []).map(([x, y, z, yaw = 0]) => ({ doll: true, x, y, z, yaw, home: { x, z, yaw }, broken: 0, awake: false, seen: true, v: 0 })); this.fallT = 1; this.fallN = 0; this.trains = (stage.trains || []).map((q) => ({ len: 62, ...q, x: null })); }
+  constructor(stage, game) { super(stage, game); this.dolls = (stage.dolls || []).map(([x, y, z, yaw = 0]) => ({ doll: true, x, y, z, yaw, home: { x, z, yaw }, broken: 0, awake: false, seen: true, v: 0 })); this.fallT = 1; this.fallN = 0; this.trains = (stage.trains || []).map((q) => ({ len: 62, ...q, x: null })); this.trail = []; this.copies = []; for (let i = 0; i < (stage.copies || 0); i++) this.copy(); }
   /** Night 2 on: the chains hang there for anybody. */
   get chains() { return !!this.stage.rings && (!this.stage.chainsAfter || !!this.spots.find((q) => q.id === this.stage.chainsAfter)?.done); }
-  step(dt, i) { super.step(dt, i); if (this.over || this.game.asking || this.stop > 0) return; if (this.dolls.length) this.still(dt, i.yaw, i.half || 0.92); if (this.stage.falls) this.letters(dt); if (this.trains.length) this.rails(dt); }
+  step(dt, i) { super.step(dt, i); if (this.over || this.game.asking || this.stop > 0) return; if (this.dolls.length) this.still(dt, i.yaw, i.half || 0.92); if (this.stage.falls) this.letters(dt); if (this.trains.length) this.rails(dt); if (this.copies.length) this.echo(dt); }
+  touch(q) { super.touch(q); if (q.copy) this.copy(); }
+  fall() { super.fall(); this.trail = []; }
   /** They only move when he isn't looking. Looking is a skill: keep them in front of you, or keep something solid between. */
   watched(d, yaw, half) { const p = this.p, dx = d.x - p.x, dz = d.z - p.z, r = Math.hypot(dx, dz); if (r < 0.5) return true; return Math.abs(wrap(Math.atan2(-dx, -dz) - yaw)) < half && clear({ x: p.x, y: p.y + 1.55, z: p.z }, { x: d.x, y: d.y + 1.3, z: d.z }, this.solids); }
   still(dt, yaw, half) {
@@ -21,7 +23,13 @@ export class Night extends Veil {
     if (near < 9 && (this.creak = (this.creak || 0) - dt) <= 0) { this.creak = 0.45 + near * 0.05; this.game.emit('creak', { r: near }); }
   }
   /** The sword breaks them. They come back together where they started, when nobody's looking. */
-  shoot(yaw) { const n = this.game.swings; super.shoot(yaw); if (this.game.swings === n) return; const p = this.p; for (const d of this.dolls) if (d.broken <= 0 && far(d, p) < 2.7 && Math.abs(d.y - p.y) < 1.6 && Math.abs(wrap(Math.atan2(-(d.x - p.x), -(d.z - p.z)) - yaw)) < 1.1) { d.broken = 9; this.combo++; this.comboT = 1.25; this.stop = 0.03; this.game.hits++; this.game.feed(8); this.game.emit('shatter', d); } }
+  shoot(yaw) { const n = this.game.swings; super.shoot(yaw); if (this.game.swings === n) return; const p = this.p; for (const c of this.copies) if (c.here && far(c, p) < 2.7 && Math.abs(c.y - p.y) < 1.6 && Math.abs(wrap(Math.atan2(-(c.x - p.x), -(c.z - p.z)) - yaw)) < 1.1) { c.broken = 5; c.here = false; this.combo++; this.comboT = 1.25; this.stop = 0.03; this.game.hits++; this.game.feed(8); this.game.emit('shatter', c); } for (const d of this.dolls) if (d.broken <= 0 && far(d, p) < 2.7 && Math.abs(d.y - p.y) < 1.6 && Math.abs(wrap(Math.atan2(-(d.x - p.x), -(d.z - p.z)) - yaw)) < 1.1) { d.broken = 9; this.combo++; this.comboT = 1.25; this.stop = 0.03; this.game.hits++; this.game.feed(8); this.game.emit('shatter', d); } }
+  /** Night 3: a picture of him. It does everything he did, where he did it, a little later. So he can't stay put. */
+  copy() { const n = this.copies.length; this.copies.push({ copy: true, n, lag: 2.3 + n * 1.25, x: 0, y: -99, z: 0, yaw: 0, v: 0, broken: 0.01, here: false }); }
+  echo(dt) {
+    const p = this.p, q = this.trail; if ((this.sample = (this.sample || 0) - dt) <= 0) { this.sample = 1 / 30; q.push([this.t, p.x, p.y, p.z, p.yaw || 0]); while (q.length > 400) q.shift(); }
+    for (const c of this.copies) { if (c.broken > 0) c.broken -= dt; const at = this.t - c.lag, k = q.findIndex((s) => s[0] >= at), s = k > 0 ? q[k] : null; c.here = !!s && c.broken <= 0; if (!s) continue; const o = q[k - 1]; c.v = Math.hypot(s[1] - o[1], s[3] - o[3]) * 30; [, c.x, c.y, c.z, c.yaw] = s; if (!c.here) continue; const d = far(c, p); if (d < 7 && (c.say = (c.say || 0) - dt) <= 0) { c.say = 0.5 + d * 0.09; this.game.emit('click', { r: d }); } if (d < 0.75 && Math.abs(c.y - p.y) < 1.2) { this.hit(20, 'copy'); this.game.emit('grab', c); c.broken = 3.5; } }
+  }
   /** Where the front of a train is, along x, or null when there isn't one. It takes far longer to stop than you have. */
   front(q, t = this.t) { const far = 115, s = ((t + (q.phase || 0)) % q.every) * q.speed; return s > far * 2 + q.len ? null : q.dir * (s - far); }
   on(q, x, t = this.t, room = 0) { const f = this.front(q, t); if (f === null) return false; const back = f - q.dir * q.len; return x > Math.min(f, back) - room && x < Math.max(f, back) + room; }

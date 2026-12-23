@@ -16,7 +16,7 @@ Check St. Louis news first, choose one story, a real street from `local-city-str
 |---|---|---|
 | 1 No Refunds | sword, parry, climb; wax that moves when unseen | Railway Exchange Building, vacant since 2013, bought by the city, letters fallen off. N 6th St |
 | 2 Bridge Out | the chain (grapple); trains that hit everybody | Compton Avenue Bridge closed Dec 14 2026 for about three years. S Compton Ave from Market, over I-64 and Spruce (map `stl-midtown-compton`) |
-| 3 Not Our Monkeys | wall run, second jump | |
+| 3 Not Our Monkeys | second jump, wall run; a picture of him that repeats what he did | the January 2026 search for vervet monkeys near O'Fallon Park, called off among fake AI pictures. Carter Ave roofs, Peck to N Grand to Obear (map `stl-hyde-park`) |
 | 4 Code Blue | shadow step, and a cold meter | Code Blue, the snow |
 | 5 Water Main | Blood-Edge | |
 | 6 Condemned | falling floors | demolitions |
@@ -30,6 +30,8 @@ Places, weather, buildings and money from the news only. Never a real victim, re
 - Night 1: stlmag.com, firstalert4.com, fox2now.com and stlpr.org, December 2026: the city buying the Railway Exchange (615 Olive, 21 stories), vacant over a decade, its lettering falling away, once known for Christmas displays.
 
 - Night 2: stlouis-mo.gov (Dec 2026): the bridge closed, about three years, active rail lines beneath, 1911 footings reused in 1965. How far the demolition has got in the game is made up.
+
+- Night 3: AP, First Alert 4, CBS, St. Louis Public Radio, January 2026: one credible sighting of one monkey, a flood of fake images, search ended Jan 13. The roofs, the boathouse inside and the billboard are made up.
 
 ## Hooks found for later nights (checked 2026-12-23)
 - Compton Avenue Bridge shut Dec 14 2026 for about three years, over live Union Pacific, Terminal Railroad and MetroLink tracks; built 1911 (stlouis-mo.gov, slu.edu, stlpr.org).
