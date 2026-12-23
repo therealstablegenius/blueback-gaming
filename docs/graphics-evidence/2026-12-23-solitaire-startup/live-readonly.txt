@@ -1,0 +1,28 @@
+Source parent f0ce4149cc286401e0d8c20e7676d705defced74
+Live build observed f0ce4149cc28
+/build.json 200 application/json
+/room?game=solitaire 200 text/html
+/casino/me 500 text/plain; charset=UTF-8
+error code: 1101
+
+/casino/rooms 500 text/plain; charset=UTF-8
+error code: 1101
+
+/health 500 text/plain; charset=UTF-8
+error code: 1101
+
+/truth-ave 200 text/html
+/truthave 200 text/html
+/stl-nights 200 text/html
+/cabinet 200 text/html
+/estates 200 text/html
+/london 200 text/html
+/train 200 text/html
+/casino-floor/ 200 text/html
+
+14:56 CST after live manifest advanced to 0f26d2b6161e:
+GET /casino/me 500 text/plain; charset=UTF-8 — error code: 1101
+GET /casino/rooms 500 text/plain; charset=UTF-8 — error code: 1101
+GET /health 500 text/plain; charset=UTF-8 — error code: 1101
+Issue #84 updated.
+14:58 CST live /blueback3d.js SHA-256 still 6c2941ce7902eeba56be029ca519b10b85a28e60c8b2a5b35944e456017e5edf (identical to controlled parent).

@@ -1,0 +1,1352 @@
+[
+  {
+    "profile": "high",
+    "repeat": 0,
+    "version": "baseline",
+    "readyWallMs": 1139.523768,
+    "firstSynchronizedMs": 3243.900000002235,
+    "waitAfterReadyMs": 2105.39999999851,
+    "buffer": [
+      960,
+      173
+    ],
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "pixel": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "calls": {
+      "texImage2D": 9,
+      "compileShader": 14,
+      "linkProgram": 7,
+      "getProgramParameter": 21,
+      "drawElements": 47,
+      "drawArrays": 32,
+      "texStorage2D": 5,
+      "texSubImage2D": 5
+    },
+    "linkMs": 0,
+    "shaderMs": 2.0000000074505806,
+    "uploads": [
+      {
+        "name": "texSubImage2D",
+        "w": 512,
+        "h": 512
+      },
+      {
+        "name": "texSubImage2D",
+        "w": 512,
+        "h": 512
+      },
+      {
+        "name": "texSubImage2D",
+        "w": 512,
+        "h": 512
+      },
+      {
+        "name": "texSubImage2D",
+        "w": 512,
+        "h": 512
+      },
+      {
+        "name": "texSubImage2D",
+        "w": 512,
+        "h": 512
+      }
+    ],
+    "errors": [],
+    "missing": []
+  },
+  {
+    "profile": "high",
+    "repeat": 0,
+    "version": "held",
+    "readyWallMs": 665.094975,
+    "firstSynchronizedMs": 2187.5,
+    "waitAfterReadyMs": 1520.5,
+    "buffer": [
+      960,
+      173
+    ],
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "pixel": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "calls": {
+      "texImage2D": 9,
+      "compileShader": 16,
+      "linkProgram": 8,
+      "getProgramParameter": 24,
+      "drawElements": 40,
+      "drawArrays": 28,
+      "texStorage2D": 2,
+      "texSubImage2D": 2
+    },
+    "linkMs": 0,
+    "shaderMs": 2.6000000052154064,
+    "uploads": [
+      {
+        "name": "texSubImage2D",
+        "w": 512,
+        "h": 512
+      },
+      {
+        "name": "texSubImage2D",
+        "w": 832,
+        "h": 1280
+      }
+    ],
+    "errors": [],
+    "missing": []
+  },
+  {
+    "profile": "high",
+    "repeat": 0,
+    "version": "candidate",
+    "readyWallMs": 458.5389759999998,
+    "firstSynchronizedMs": 1886.0999999977648,
+    "waitAfterReadyMs": 1427.5999999977648,
+    "buffer": [
+      960,
+      173
+    ],
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "pixel": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "calls": {
+      "texImage2D": 9,
+      "compileShader": 14,
+      "linkProgram": 7,
+      "getProgramParameter": 21,
+      "drawElements": 39,
+      "drawArrays": 26,
+      "texStorage2D": 2,
+      "texSubImage2D": 2
+    },
+    "linkMs": 0.10000000149011612,
+    "shaderMs": 4.99999999627471,
+    "uploads": [
+      {
+        "name": "texSubImage2D",
+        "w": 512,
+        "h": 512
+      },
+      {
+        "name": "texSubImage2D",
+        "w": 416,
+        "h": 640
+      }
+    ],
+    "errors": [],
+    "missing": []
+  },
+  {
+    "profile": "high",
+    "repeat": 1,
+    "version": "held",
+    "readyWallMs": 583.3339880000003,
+    "firstSynchronizedMs": 2612.400000002235,
+    "waitAfterReadyMs": 2026,
+    "buffer": [
+      960,
+      173
+    ],
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "pixel": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "calls": {
+      "texImage2D": 9,
+      "compileShader": 16,
+      "linkProgram": 8,
+      "getProgramParameter": 24,
+      "drawElements": 39,
+      "drawArrays": 26,
+      "texStorage2D": 2,
+      "texSubImage2D": 2
+    },
+    "linkMs": 0.10000000149011612,
+    "shaderMs": 10.100000001490116,
+    "uploads": [
+      {
+        "name": "texSubImage2D",
+        "w": 512,
+        "h": 512
+      },
+      {
+        "name": "texSubImage2D",
+        "w": 832,
+        "h": 1280
+      }
+    ],
+    "errors": [],
+    "missing": []
+  },
+  {
+    "profile": "high",
+    "repeat": 1,
+    "version": "candidate",
+    "readyWallMs": 705.5691399999996,
+    "firstSynchronizedMs": 2567.39999999851,
+    "waitAfterReadyMs": 1859.3999999985099,
+    "buffer": [
+      960,
+      173
+    ],
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "pixel": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "calls": {
+      "texImage2D": 9,
+      "compileShader": 14,
+      "linkProgram": 7,
+      "getProgramParameter": 21,
+      "drawElements": 39,
+      "drawArrays": 26,
+      "texStorage2D": 2,
+      "texSubImage2D": 2
+    },
+    "linkMs": 0.09999999776482582,
+    "shaderMs": 7,
+    "uploads": [
+      {
+        "name": "texSubImage2D",
+        "w": 512,
+        "h": 512
+      },
+      {
+        "name": "texSubImage2D",
+        "w": 416,
+        "h": 640
+      }
+    ],
+    "errors": [],
+    "missing": []
+  },
+  {
+    "profile": "high",
+    "repeat": 1,
+    "version": "baseline",
+    "readyWallMs": 566.9052699999993,
+    "firstSynchronizedMs": 2041.5999999977648,
+    "waitAfterReadyMs": 1472,
+    "buffer": [
+      960,
+      173
+    ],
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "pixel": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "calls": {
+      "texImage2D": 9,
+      "compileShader": 14,
+      "linkProgram": 7,
+      "getProgramParameter": 21,
+      "drawElements": 47,
+      "drawArrays": 32,
+      "texStorage2D": 5,
+      "texSubImage2D": 5
+    },
+    "linkMs": 0,
+    "shaderMs": 3.600000001490116,
+    "uploads": [
+      {
+        "name": "texSubImage2D",
+        "w": 512,
+        "h": 512
+      },
+      {
+        "name": "texSubImage2D",
+        "w": 512,
+        "h": 512
+      },
+      {
+        "name": "texSubImage2D",
+        "w": 512,
+        "h": 512
+      },
+      {
+        "name": "texSubImage2D",
+        "w": 512,
+        "h": 512
+      },
+      {
+        "name": "texSubImage2D",
+        "w": 512,
+        "h": 512
+      }
+    ],
+    "errors": [],
+    "missing": []
+  },
+  {
+    "profile": "high",
+    "repeat": 2,
+    "version": "candidate",
+    "readyWallMs": 486.7221959999988,
+    "firstSynchronizedMs": 1880.5,
+    "waitAfterReadyMs": 1391.2999999970198,
+    "buffer": [
+      960,
+      173
+    ],
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "pixel": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "calls": {
+      "texImage2D": 9,
+      "compileShader": 14,
+      "linkProgram": 7,
+      "getProgramParameter": 21,
+      "drawElements": 40,
+      "drawArrays": 28,
+      "texStorage2D": 2,
+      "texSubImage2D": 2
+    },
+    "linkMs": 0,
+    "shaderMs": 4.49999999627471,
+    "uploads": [
+      {
+        "name": "texSubImage2D",
+        "w": 512,
+        "h": 512
+      },
+      {
+        "name": "texSubImage2D",
+        "w": 416,
+        "h": 640
+      }
+    ],
+    "errors": [],
+    "missing": []
+  },
+  {
+    "profile": "high",
+    "repeat": 2,
+    "version": "baseline",
+    "readyWallMs": 573.7580600000001,
+    "firstSynchronizedMs": 2082,
+    "waitAfterReadyMs": 1503.199999999255,
+    "buffer": [
+      960,
+      173
+    ],
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "pixel": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "calls": {
+      "texImage2D": 9,
+      "compileShader": 14,
+      "linkProgram": 7,
+      "getProgramParameter": 21,
+      "drawElements": 47,
+      "drawArrays": 32,
+      "texStorage2D": 5,
+      "texSubImage2D": 5
+    },
+    "linkMs": 0.09999999776482582,
+    "shaderMs": 5,
+    "uploads": [
+      {
+        "name": "texSubImage2D",
+        "w": 512,
+        "h": 512
+      },
+      {
+        "name": "texSubImage2D",
+        "w": 512,
+        "h": 512
+      },
+      {
+        "name": "texSubImage2D",
+        "w": 512,
+        "h": 512
+      },
+      {
+        "name": "texSubImage2D",
+        "w": 512,
+        "h": 512
+      },
+      {
+        "name": "texSubImage2D",
+        "w": 512,
+        "h": 512
+      }
+    ],
+    "errors": [],
+    "missing": []
+  },
+  {
+    "profile": "high",
+    "repeat": 2,
+    "version": "held",
+    "readyWallMs": 845.1269130000001,
+    "firstSynchronizedMs": 3068.5,
+    "waitAfterReadyMs": 2222.699999999255,
+    "buffer": [
+      960,
+      173
+    ],
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "pixel": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "calls": {
+      "texImage2D": 9,
+      "compileShader": 16,
+      "linkProgram": 8,
+      "getProgramParameter": 24,
+      "drawElements": 39,
+      "drawArrays": 26,
+      "texStorage2D": 2,
+      "texSubImage2D": 2
+    },
+    "linkMs": 0,
+    "shaderMs": 3.5999999940395355,
+    "uploads": [
+      {
+        "name": "texSubImage2D",
+        "w": 512,
+        "h": 512
+      },
+      {
+        "name": "texSubImage2D",
+        "w": 832,
+        "h": 1280
+      }
+    ],
+    "errors": [],
+    "missing": []
+  },
+  {
+    "profile": "desktop",
+    "repeat": 0,
+    "version": "baseline",
+    "readyWallMs": 1194.9202299999997,
+    "firstSynchronizedMs": 3892.699999999255,
+    "waitAfterReadyMs": 2691.60000000149,
+    "buffer": [
+      980,
+      300
+    ],
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "pixel": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "calls": {
+      "texImage2D": 9,
+      "compileShader": 14,
+      "linkProgram": 7,
+      "getProgramParameter": 21,
+      "drawElements": 47,
+      "drawArrays": 32,
+      "texStorage2D": 5,
+      "texSubImage2D": 5
+    },
+    "linkMs": 0.09999999776482582,
+    "shaderMs": 6.50000000372529,
+    "uploads": [
+      {
+        "name": "texSubImage2D",
+        "w": 512,
+        "h": 512
+      },
+      {
+        "name": "texSubImage2D",
+        "w": 512,
+        "h": 512
+      },
+      {
+        "name": "texSubImage2D",
+        "w": 512,
+        "h": 512
+      },
+      {
+        "name": "texSubImage2D",
+        "w": 512,
+        "h": 512
+      },
+      {
+        "name": "texSubImage2D",
+        "w": 512,
+        "h": 512
+      }
+    ],
+    "errors": [],
+    "missing": []
+  },
+  {
+    "profile": "desktop",
+    "repeat": 0,
+    "version": "held",
+    "readyWallMs": 444.19146399999954,
+    "firstSynchronizedMs": 1776.199999999255,
+    "waitAfterReadyMs": 1330.3999999985099,
+    "buffer": [
+      980,
+      300
+    ],
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "pixel": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "calls": {
+      "texImage2D": 9,
+      "compileShader": 16,
+      "linkProgram": 8,
+      "getProgramParameter": 24,
+      "drawElements": 39,
+      "drawArrays": 26,
+      "texStorage2D": 2,
+      "texSubImage2D": 2
+    },
+    "linkMs": 0,
+    "shaderMs": 1.7999999932944775,
+    "uploads": [
+      {
+        "name": "texSubImage2D",
+        "w": 512,
+        "h": 512
+      },
+      {
+        "name": "texSubImage2D",
+        "w": 416,
+        "h": 640
+      }
+    ],
+    "errors": [],
+    "missing": []
+  },
+  {
+    "profile": "desktop",
+    "repeat": 0,
+    "version": "candidate",
+    "readyWallMs": 424.9000479999995,
+    "firstSynchronizedMs": 1726.5,
+    "waitAfterReadyMs": 1301.300000000745,
+    "buffer": [
+      980,
+      300
+    ],
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "pixel": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "calls": {
+      "texImage2D": 9,
+      "compileShader": 14,
+      "linkProgram": 7,
+      "getProgramParameter": 21,
+      "drawElements": 39,
+      "drawArrays": 26,
+      "texStorage2D": 2,
+      "texSubImage2D": 2
+    },
+    "linkMs": 0.09999999776482582,
+    "shaderMs": 4.699999999254942,
+    "uploads": [
+      {
+        "name": "texSubImage2D",
+        "w": 512,
+        "h": 512
+      },
+      {
+        "name": "texSubImage2D",
+        "w": 416,
+        "h": 640
+      }
+    ],
+    "errors": [],
+    "missing": []
+  },
+  {
+    "profile": "desktop",
+    "repeat": 1,
+    "version": "held",
+    "readyWallMs": 584.8042810000006,
+    "firstSynchronizedMs": 2180.800000000745,
+    "waitAfterReadyMs": 1593.5,
+    "buffer": [
+      980,
+      300
+    ],
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "pixel": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "calls": {
+      "texImage2D": 9,
+      "compileShader": 16,
+      "linkProgram": 8,
+      "getProgramParameter": 24,
+      "drawElements": 39,
+      "drawArrays": 26,
+      "texStorage2D": 2,
+      "texSubImage2D": 2
+    },
+    "linkMs": 0,
+    "shaderMs": 1.9000000022351742,
+    "uploads": [
+      {
+        "name": "texSubImage2D",
+        "w": 512,
+        "h": 512
+      },
+      {
+        "name": "texSubImage2D",
+        "w": 416,
+        "h": 640
+      }
+    ],
+    "errors": [],
+    "missing": []
+  },
+  {
+    "profile": "desktop",
+    "repeat": 1,
+    "version": "candidate",
+    "readyWallMs": 668.1349929999997,
+    "firstSynchronizedMs": 3174.199999999255,
+    "waitAfterReadyMs": 2503.39999999851,
+    "buffer": [
+      980,
+      300
+    ],
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "pixel": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "calls": {
+      "texImage2D": 9,
+      "compileShader": 14,
+      "linkProgram": 7,
+      "getProgramParameter": 21,
+      "drawElements": 40,
+      "drawArrays": 28,
+      "texStorage2D": 2,
+      "texSubImage2D": 2
+    },
+    "linkMs": 0,
+    "shaderMs": 10.799999993294477,
+    "uploads": [
+      {
+        "name": "texSubImage2D",
+        "w": 512,
+        "h": 512
+      },
+      {
+        "name": "texSubImage2D",
+        "w": 416,
+        "h": 640
+      }
+    ],
+    "errors": [],
+    "missing": []
+  },
+  {
+    "profile": "desktop",
+    "repeat": 1,
+    "version": "baseline",
+    "readyWallMs": 705.0117860000028,
+    "firstSynchronizedMs": 1968.8999999985099,
+    "waitAfterReadyMs": 1262.199999999255,
+    "buffer": [
+      980,
+      300
+    ],
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "pixel": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "calls": {
+      "texImage2D": 9,
+      "compileShader": 14,
+      "linkProgram": 7,
+      "getProgramParameter": 21,
+      "drawElements": 47,
+      "drawArrays": 32,
+      "texStorage2D": 5,
+      "texSubImage2D": 5
+    },
+    "linkMs": 0.10000000149011612,
+    "shaderMs": 9.400000002235174,
+    "uploads": [
+      {
+        "name": "texSubImage2D",
+        "w": 512,
+        "h": 512
+      },
+      {
+        "name": "texSubImage2D",
+        "w": 512,
+        "h": 512
+      },
+      {
+        "name": "texSubImage2D",
+        "w": 512,
+        "h": 512
+      },
+      {
+        "name": "texSubImage2D",
+        "w": 512,
+        "h": 512
+      },
+      {
+        "name": "texSubImage2D",
+        "w": 512,
+        "h": 512
+      }
+    ],
+    "errors": [],
+    "missing": []
+  },
+  {
+    "profile": "desktop",
+    "repeat": 2,
+    "version": "candidate",
+    "readyWallMs": 854.5339860000022,
+    "firstSynchronizedMs": 2511.800000000745,
+    "waitAfterReadyMs": 1655.800000000745,
+    "buffer": [
+      980,
+      300
+    ],
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "pixel": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "calls": {
+      "texImage2D": 9,
+      "compileShader": 14,
+      "linkProgram": 7,
+      "getProgramParameter": 21,
+      "drawElements": 39,
+      "drawArrays": 26,
+      "texStorage2D": 2,
+      "texSubImage2D": 2
+    },
+    "linkMs": 0.19999999925494194,
+    "shaderMs": 12.800000004470348,
+    "uploads": [
+      {
+        "name": "texSubImage2D",
+        "w": 512,
+        "h": 512
+      },
+      {
+        "name": "texSubImage2D",
+        "w": 416,
+        "h": 640
+      }
+    ],
+    "errors": [],
+    "missing": []
+  },
+  {
+    "profile": "desktop",
+    "repeat": 2,
+    "version": "baseline",
+    "readyWallMs": 671.0684860000038,
+    "firstSynchronizedMs": 2055.39999999851,
+    "waitAfterReadyMs": 1382.5,
+    "buffer": [
+      980,
+      300
+    ],
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "pixel": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "calls": {
+      "texImage2D": 9,
+      "compileShader": 14,
+      "linkProgram": 7,
+      "getProgramParameter": 21,
+      "drawElements": 47,
+      "drawArrays": 32,
+      "texStorage2D": 5,
+      "texSubImage2D": 5
+    },
+    "linkMs": 0,
+    "shaderMs": 6.300000000745058,
+    "uploads": [
+      {
+        "name": "texSubImage2D",
+        "w": 512,
+        "h": 512
+      },
+      {
+        "name": "texSubImage2D",
+        "w": 512,
+        "h": 512
+      },
+      {
+        "name": "texSubImage2D",
+        "w": 512,
+        "h": 512
+      },
+      {
+        "name": "texSubImage2D",
+        "w": 512,
+        "h": 512
+      },
+      {
+        "name": "texSubImage2D",
+        "w": 512,
+        "h": 512
+      }
+    ],
+    "errors": [],
+    "missing": []
+  },
+  {
+    "profile": "desktop",
+    "repeat": 2,
+    "version": "held",
+    "readyWallMs": 457.01928000000044,
+    "firstSynchronizedMs": 1915.1000000014901,
+    "waitAfterReadyMs": 1456.699999999255,
+    "buffer": [
+      980,
+      300
+    ],
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "pixel": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "calls": {
+      "texImage2D": 9,
+      "compileShader": 16,
+      "linkProgram": 8,
+      "getProgramParameter": 24,
+      "drawElements": 39,
+      "drawArrays": 26,
+      "texStorage2D": 2,
+      "texSubImage2D": 2
+    },
+    "linkMs": 0.09999999776482582,
+    "shaderMs": 1.7999999970197678,
+    "uploads": [
+      {
+        "name": "texSubImage2D",
+        "w": 512,
+        "h": 512
+      },
+      {
+        "name": "texSubImage2D",
+        "w": 416,
+        "h": 640
+      }
+    ],
+    "errors": [],
+    "missing": []
+  },
+  {
+    "profile": "mobile",
+    "repeat": 0,
+    "version": "baseline",
+    "readyWallMs": 603.0968590000048,
+    "firstSynchronizedMs": 2434.89999999851,
+    "waitAfterReadyMs": 1831.800000000745,
+    "buffer": [
+      390,
+      144
+    ],
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "pixel": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "calls": {
+      "texImage2D": 9,
+      "compileShader": 14,
+      "linkProgram": 7,
+      "getProgramParameter": 21,
+      "drawElements": 47,
+      "drawArrays": 32,
+      "texStorage2D": 5,
+      "texSubImage2D": 5
+    },
+    "linkMs": 0,
+    "shaderMs": 2.300000000745058,
+    "uploads": [
+      {
+        "name": "texSubImage2D",
+        "w": 512,
+        "h": 512
+      },
+      {
+        "name": "texSubImage2D",
+        "w": 512,
+        "h": 512
+      },
+      {
+        "name": "texSubImage2D",
+        "w": 512,
+        "h": 512
+      },
+      {
+        "name": "texSubImage2D",
+        "w": 512,
+        "h": 512
+      },
+      {
+        "name": "texSubImage2D",
+        "w": 512,
+        "h": 512
+      }
+    ],
+    "errors": [],
+    "missing": []
+  },
+  {
+    "profile": "mobile",
+    "repeat": 0,
+    "version": "held",
+    "readyWallMs": 500.7105320000046,
+    "firstSynchronizedMs": 2119.300000000745,
+    "waitAfterReadyMs": 1619.5,
+    "buffer": [
+      390,
+      144
+    ],
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "pixel": [
+      121,
+      136,
+      142,
+      255
+    ],
+    "calls": {
+      "texImage2D": 9,
+      "compileShader": 16,
+      "linkProgram": 8,
+      "getProgramParameter": 24,
+      "drawElements": 40,
+      "drawArrays": 28,
+      "texStorage2D": 2,
+      "texSubImage2D": 2
+    },
+    "linkMs": 0.10000000149011612,
+    "shaderMs": 5.199999991804361,
+    "uploads": [
+      {
+        "name": "texSubImage2D",
+        "w": 512,
+        "h": 512
+      },
+      {
+        "name": "texSubImage2D",
+        "w": 416,
+        "h": 640
+      }
+    ],
+    "errors": [],
+    "missing": []
+  },
+  {
+    "profile": "mobile",
+    "repeat": 0,
+    "version": "candidate",
+    "readyWallMs": 556.189188999997,
+    "firstSynchronizedMs": 1926,
+    "waitAfterReadyMs": 1367.4000000022352,
+    "buffer": [
+      390,
+      144
+    ],
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "pixel": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "calls": {
+      "texImage2D": 9,
+      "compileShader": 14,
+      "linkProgram": 7,
+      "getProgramParameter": 21,
+      "drawElements": 39,
+      "drawArrays": 26,
+      "texStorage2D": 2,
+      "texSubImage2D": 2
+    },
+    "linkMs": 0.20000000298023224,
+    "shaderMs": 2.2999999932944775,
+    "uploads": [
+      {
+        "name": "texSubImage2D",
+        "w": 512,
+        "h": 512
+      },
+      {
+        "name": "texSubImage2D",
+        "w": 416,
+        "h": 640
+      }
+    ],
+    "errors": [],
+    "missing": []
+  },
+  {
+    "profile": "mobile",
+    "repeat": 1,
+    "version": "held",
+    "readyWallMs": 403.17826100000093,
+    "firstSynchronizedMs": 1592.8999999985099,
+    "waitAfterReadyMs": 1188.300000000745,
+    "buffer": [
+      390,
+      144
+    ],
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "pixel": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "calls": {
+      "texImage2D": 9,
+      "compileShader": 16,
+      "linkProgram": 8,
+      "getProgramParameter": 24,
+      "drawElements": 39,
+      "drawArrays": 26,
+      "texStorage2D": 2,
+      "texSubImage2D": 2
+    },
+    "linkMs": 0,
+    "shaderMs": 1.9999999925494194,
+    "uploads": [
+      {
+        "name": "texSubImage2D",
+        "w": 512,
+        "h": 512
+      },
+      {
+        "name": "texSubImage2D",
+        "w": 416,
+        "h": 640
+      }
+    ],
+    "errors": [],
+    "missing": []
+  },
+  {
+    "profile": "mobile",
+    "repeat": 1,
+    "version": "candidate",
+    "readyWallMs": 579.142452,
+    "firstSynchronizedMs": 2130.199999999255,
+    "waitAfterReadyMs": 1550,
+    "buffer": [
+      390,
+      144
+    ],
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "pixel": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "calls": {
+      "texImage2D": 9,
+      "compileShader": 14,
+      "linkProgram": 7,
+      "getProgramParameter": 21,
+      "drawElements": 39,
+      "drawArrays": 26,
+      "texStorage2D": 2,
+      "texSubImage2D": 2
+    },
+    "linkMs": 0,
+    "shaderMs": 7.099999997764826,
+    "uploads": [
+      {
+        "name": "texSubImage2D",
+        "w": 512,
+        "h": 512
+      },
+      {
+        "name": "texSubImage2D",
+        "w": 416,
+        "h": 640
+      }
+    ],
+    "errors": [],
+    "missing": []
+  },
+  {
+    "profile": "mobile",
+    "repeat": 1,
+    "version": "baseline",
+    "readyWallMs": 545.2818130000014,
+    "firstSynchronizedMs": 1980.1000000014901,
+    "waitAfterReadyMs": 1434.300000000745,
+    "buffer": [
+      390,
+      144
+    ],
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "pixel": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "calls": {
+      "texImage2D": 9,
+      "compileShader": 14,
+      "linkProgram": 7,
+      "getProgramParameter": 21,
+      "drawElements": 52,
+      "drawArrays": 37,
+      "texStorage2D": 5,
+      "texSubImage2D": 5
+    },
+    "linkMs": 0.09999999776482582,
+    "shaderMs": 2.0000000037252903,
+    "uploads": [
+      {
+        "name": "texSubImage2D",
+        "w": 512,
+        "h": 512
+      },
+      {
+        "name": "texSubImage2D",
+        "w": 512,
+        "h": 512
+      },
+      {
+        "name": "texSubImage2D",
+        "w": 512,
+        "h": 512
+      },
+      {
+        "name": "texSubImage2D",
+        "w": 512,
+        "h": 512
+      },
+      {
+        "name": "texSubImage2D",
+        "w": 512,
+        "h": 512
+      }
+    ],
+    "errors": [],
+    "missing": []
+  },
+  {
+    "profile": "mobile",
+    "repeat": 2,
+    "version": "candidate",
+    "readyWallMs": 478.39323099999456,
+    "firstSynchronizedMs": 2188.300000000745,
+    "waitAfterReadyMs": 1707.5,
+    "buffer": [
+      390,
+      144
+    ],
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "pixel": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "calls": {
+      "texImage2D": 9,
+      "compileShader": 14,
+      "linkProgram": 7,
+      "getProgramParameter": 21,
+      "drawElements": 40,
+      "drawArrays": 28,
+      "texStorage2D": 2,
+      "texSubImage2D": 2
+    },
+    "linkMs": 0,
+    "shaderMs": 2.599999997764826,
+    "uploads": [
+      {
+        "name": "texSubImage2D",
+        "w": 512,
+        "h": 512
+      },
+      {
+        "name": "texSubImage2D",
+        "w": 416,
+        "h": 640
+      }
+    ],
+    "errors": [],
+    "missing": []
+  },
+  {
+    "profile": "mobile",
+    "repeat": 2,
+    "version": "baseline",
+    "readyWallMs": 542.2943660000019,
+    "firstSynchronizedMs": 2157.2000000029802,
+    "waitAfterReadyMs": 1610.2000000029802,
+    "buffer": [
+      390,
+      144
+    ],
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "pixel": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "calls": {
+      "texImage2D": 9,
+      "compileShader": 14,
+      "linkProgram": 7,
+      "getProgramParameter": 21,
+      "drawElements": 47,
+      "drawArrays": 32,
+      "texStorage2D": 5,
+      "texSubImage2D": 5
+    },
+    "linkMs": 0.09999999776482582,
+    "shaderMs": 4,
+    "uploads": [
+      {
+        "name": "texSubImage2D",
+        "w": 512,
+        "h": 512
+      },
+      {
+        "name": "texSubImage2D",
+        "w": 512,
+        "h": 512
+      },
+      {
+        "name": "texSubImage2D",
+        "w": 512,
+        "h": 512
+      },
+      {
+        "name": "texSubImage2D",
+        "w": 512,
+        "h": 512
+      },
+      {
+        "name": "texSubImage2D",
+        "w": 512,
+        "h": 512
+      }
+    ],
+    "errors": [],
+    "missing": []
+  },
+  {
+    "profile": "mobile",
+    "repeat": 2,
+    "version": "held",
+    "readyWallMs": 557.5306689999998,
+    "firstSynchronizedMs": 2631,
+    "waitAfterReadyMs": 2071,
+    "buffer": [
+      390,
+      144
+    ],
+    "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "pixel": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "calls": {
+      "texImage2D": 9,
+      "compileShader": 16,
+      "linkProgram": 8,
+      "getProgramParameter": 24,
+      "drawElements": 39,
+      "drawArrays": 26,
+      "texStorage2D": 2,
+      "texSubImage2D": 2
+    },
+    "linkMs": 0,
+    "shaderMs": 2.9999999962747097,
+    "uploads": [
+      {
+        "name": "texSubImage2D",
+        "w": 512,
+        "h": 512
+      },
+      {
+        "name": "texSubImage2D",
+        "w": 416,
+        "h": 640
+      }
+    ],
+    "errors": [],
+    "missing": []
+  }
+]

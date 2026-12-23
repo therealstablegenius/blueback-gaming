@@ -130,3 +130,11 @@ body.room-page.focused[data-game="dominoes"] #game-controls button {min-height:4
   .room-page[data-game="dominoes"] .domino {width:80px}
   .room-page.focused[data-game="dominoes"] #game-area .cards {gap:6px}
 }
+/* Solitaire's playable board stays accessible; the miniature 3D overview is read-only.
+   Keep rank and suit visible on overlapping cards, including a narrow phone. */
+.room-page[data-game=solitaire] .tableau .playing-card .card-index{flex-direction:row;gap:1px;top:3px;left:3px;font-size:12px;line-height:1;white-space:nowrap}
+.room-page[data-game=solitaire] .tableau .playing-card:focus-visible{outline:2px solid #ffe4a6;outline-offset:1px}
+@media(max-width:560px){.room-page[data-game=solitaire] .tableau .column-target{font-size:9px;line-height:1.15;padding:3px 1px;min-height:30px;overflow-wrap:anywhere}.room-page[data-game=solitaire] .tableau .playing-card .card-index{font-size:11px;left:2px;top:3px}}
+/* The focused sticky control strip used to cover the lowest two tableau columns.
+   Keep it in normal flow only for Solitaire; the selectable cards remain unobstructed. */
+body.focused[data-game=solitaire] .game-controls{position:static}

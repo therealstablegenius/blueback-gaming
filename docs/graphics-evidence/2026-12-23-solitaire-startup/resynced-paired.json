@@ -1,0 +1,752 @@
+[
+  {
+    "profile": "high",
+    "version": "before",
+    "ready": 440,
+    "stats": {
+      "viewport": [
+        960,
+        540
+      ],
+      "buffer": [
+        960,
+        151
+      ],
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "scrollWidth": 960,
+      "stageAria": "true",
+      "targets": [
+        [
+          78,
+          28
+        ],
+        [
+          78,
+          28
+        ],
+        [
+          78,
+          28
+        ],
+        [
+          78,
+          28
+        ],
+        [
+          78,
+          28
+        ],
+        [
+          78,
+          28
+        ],
+        [
+          78,
+          28
+        ]
+      ],
+      "card": [
+        76,
+        66
+      ],
+      "rankPx": 10.8,
+      "rankDirection": "column",
+      "boardHeight": 319,
+      "controls": [
+        "focus",
+        "table-audio",
+        "voice",
+        "ez-chat"
+      ],
+      "motion": true
+    },
+    "occlusion": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1724.25,
+      4536.25
+    ],
+    "actionMs": 129,
+    "waste": "Ace of hearts",
+    "animation": {
+      "initial": 12,
+      "additional": 0
+    },
+    "perf": {
+      "durations": [
+        20.199999999254942,
+        18.699999999254942,
+        19.899999998509884,
+        21.900000002235174,
+        21.099999997764826,
+        20.800000000745058,
+        22
+      ],
+      "counts": [
+        [
+          12,
+          3540
+        ],
+        [
+          12,
+          3540
+        ],
+        [
+          12,
+          3540
+        ],
+        [
+          12,
+          3540
+        ],
+        [
+          12,
+          3540
+        ],
+        [
+          12,
+          3540
+        ],
+        [
+          12,
+          3540
+        ]
+      ],
+      "buffer": [
+        960,
+        151
+      ]
+    },
+    "resizeTier": null,
+    "errors": [],
+    "missing": []
+  },
+  {
+    "profile": "high",
+    "version": "after",
+    "ready": 853,
+    "stats": {
+      "viewport": [
+        960,
+        540
+      ],
+      "buffer": [
+        960,
+        151
+      ],
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "scrollWidth": 960,
+      "stageAria": "true",
+      "targets": [
+        [
+          78,
+          28
+        ],
+        [
+          78,
+          28
+        ],
+        [
+          78,
+          28
+        ],
+        [
+          78,
+          28
+        ],
+        [
+          78,
+          28
+        ],
+        [
+          78,
+          28
+        ],
+        [
+          78,
+          28
+        ]
+      ],
+      "card": [
+        76,
+        66
+      ],
+      "rankPx": 12,
+      "rankDirection": "row",
+      "boardHeight": 319,
+      "controls": [
+        "focus",
+        "table-audio",
+        "voice",
+        "ez-chat"
+      ],
+      "motion": true
+    },
+    "occlusion": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "actionMs": 57,
+    "waste": "Queen of spades",
+    "animation": {
+      "initial": 3,
+      "additional": 0
+    },
+    "perf": {
+      "durations": [
+        46.600000001490116,
+        35.5,
+        28.899999998509884,
+        32.69999999925494,
+        31.399999998509884,
+        27.600000001490116,
+        24.899999998509884
+      ],
+      "counts": [
+        [
+          3,
+          1022
+        ],
+        [
+          3,
+          1022
+        ],
+        [
+          3,
+          1022
+        ],
+        [
+          3,
+          1022
+        ],
+        [
+          3,
+          1022
+        ],
+        [
+          3,
+          1022
+        ],
+        [
+          3,
+          1022
+        ]
+      ],
+      "buffer": [
+        960,
+        151
+      ]
+    },
+    "resizeTier": null,
+    "errors": [],
+    "missing": []
+  },
+  {
+    "profile": "desktop",
+    "version": "before",
+    "ready": 549,
+    "stats": {
+      "viewport": [
+        1363,
+        936
+      ],
+      "buffer": [
+        980,
+        262
+      ],
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "scrollWidth": 1363,
+      "stageAria": "true",
+      "targets": [
+        [
+          78,
+          28
+        ],
+        [
+          78,
+          28
+        ],
+        [
+          78,
+          28
+        ],
+        [
+          78,
+          28
+        ],
+        [
+          78,
+          28
+        ],
+        [
+          78,
+          28
+        ],
+        [
+          78,
+          28
+        ]
+      ],
+      "card": [
+        76,
+        66
+      ],
+      "rankPx": 10.8,
+      "rankDirection": "column",
+      "boardHeight": 319,
+      "controls": [
+        "focus",
+        "table-audio",
+        "voice",
+        "ez-chat"
+      ],
+      "motion": false
+    },
+    "occlusion": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1715.9375,
+      4527.9375
+    ],
+    "actionMs": 152,
+    "waste": "4 of clubs",
+    "animation": {
+      "initial": 12,
+      "additional": 36
+    },
+    "perf": {
+      "durations": [
+        90.20000000298023,
+        62.79999999701977,
+        82.70000000298023,
+        77,
+        80.29999999701977,
+        80.10000000149012,
+        66.39999999850988
+      ],
+      "counts": [
+        [
+          12,
+          3540
+        ],
+        [
+          12,
+          3540
+        ],
+        [
+          12,
+          3540
+        ],
+        [
+          12,
+          3540
+        ],
+        [
+          12,
+          3540
+        ],
+        [
+          12,
+          3540
+        ],
+        [
+          12,
+          3540
+        ]
+      ],
+      "buffer": [
+        980,
+        262
+      ]
+    },
+    "resizeTier": null,
+    "errors": [],
+    "missing": []
+  },
+  {
+    "profile": "desktop",
+    "version": "after",
+    "ready": 449,
+    "stats": {
+      "viewport": [
+        1363,
+        936
+      ],
+      "buffer": [
+        980,
+        262
+      ],
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "scrollWidth": 1363,
+      "stageAria": "true",
+      "targets": [
+        [
+          78,
+          28
+        ],
+        [
+          78,
+          28
+        ],
+        [
+          78,
+          28
+        ],
+        [
+          78,
+          28
+        ],
+        [
+          78,
+          28
+        ],
+        [
+          78,
+          28
+        ],
+        [
+          78,
+          28
+        ]
+      ],
+      "card": [
+        76,
+        66
+      ],
+      "rankPx": 12,
+      "rankDirection": "row",
+      "boardHeight": 319,
+      "controls": [
+        "focus",
+        "table-audio",
+        "voice",
+        "ez-chat"
+      ],
+      "motion": false
+    },
+    "occlusion": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "actionMs": 101,
+    "waste": "Ace of clubs",
+    "animation": {
+      "initial": 3,
+      "additional": 0
+    },
+    "perf": {
+      "durations": [
+        33.400000002235174,
+        30.200000002980232,
+        34.79999999701977,
+        34.100000001490116,
+        30.5,
+        31.100000001490116,
+        29.099999997764826
+      ],
+      "counts": [
+        [
+          3,
+          1022
+        ],
+        [
+          3,
+          1022
+        ],
+        [
+          3,
+          1022
+        ],
+        [
+          3,
+          1022
+        ],
+        [
+          3,
+          1022
+        ],
+        [
+          3,
+          1022
+        ],
+        [
+          3,
+          1022
+        ]
+      ],
+      "buffer": [
+        980,
+        262
+      ]
+    },
+    "resizeTier": null,
+    "errors": [],
+    "missing": []
+  },
+  {
+    "profile": "mobile",
+    "version": "before",
+    "ready": 445,
+    "stats": {
+      "viewport": [
+        390,
+        844
+      ],
+      "buffer": [
+        390,
+        144
+      ],
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "scrollWidth": 390,
+      "stageAria": "true",
+      "targets": [
+        [
+          47.765625,
+          28
+        ],
+        [
+          47.765625,
+          28
+        ],
+        [
+          47.78125,
+          28
+        ],
+        [
+          47.765625,
+          28
+        ],
+        [
+          47.78125,
+          28
+        ],
+        [
+          47.765625,
+          28
+        ],
+        [
+          47.765625,
+          28
+        ]
+      ],
+      "card": [
+        47.765625,
+        48
+      ],
+      "rankPx": 7.8,
+      "rankDirection": "column",
+      "boardHeight": 229,
+      "controls": [
+        "focus",
+        "table-audio",
+        "voice",
+        "ez-chat"
+      ],
+      "motion": true
+    },
+    "occlusion": [
+      0,
+      0,
+      0,
+      0,
+      1041.48193359375,
+      2235.281982421875,
+      2292.75
+    ],
+    "actionMs": 183,
+    "waste": "Queen of spades",
+    "animation": {
+      "initial": 12,
+      "additional": 0
+    },
+    "perf": {
+      "durations": [
+        35.19999999925494,
+        41.69999999925494,
+        40.100000001490116,
+        26,
+        20.5,
+        20.100000001490116,
+        21.899999998509884
+      ],
+      "counts": [
+        [
+          12,
+          3540
+        ],
+        [
+          12,
+          3540
+        ],
+        [
+          12,
+          3540
+        ],
+        [
+          12,
+          3540
+        ],
+        [
+          12,
+          3540
+        ],
+        [
+          12,
+          3540
+        ],
+        [
+          12,
+          3540
+        ]
+      ],
+      "buffer": [
+        390,
+        144
+      ]
+    },
+    "resizeTier": null,
+    "errors": [],
+    "missing": []
+  },
+  {
+    "profile": "mobile",
+    "version": "after",
+    "ready": 440,
+    "stats": {
+      "viewport": [
+        390,
+        844
+      ],
+      "buffer": [
+        390,
+        144
+      ],
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "scrollWidth": 390,
+      "stageAria": "true",
+      "targets": [
+        [
+          47.765625,
+          30
+        ],
+        [
+          47.765625,
+          30
+        ],
+        [
+          47.78125,
+          30
+        ],
+        [
+          47.765625,
+          30
+        ],
+        [
+          47.78125,
+          30
+        ],
+        [
+          47.765625,
+          30
+        ],
+        [
+          47.765625,
+          30
+        ]
+      ],
+      "card": [
+        47.765625,
+        48
+      ],
+      "rankPx": 11,
+      "rankDirection": "row",
+      "boardHeight": 231,
+      "controls": [
+        "focus",
+        "table-audio",
+        "voice",
+        "ez-chat"
+      ],
+      "motion": true
+    },
+    "occlusion": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "actionMs": 132,
+    "waste": "2 of clubs",
+    "animation": {
+      "initial": 3,
+      "additional": 0
+    },
+    "perf": {
+      "durations": [
+        19.899999998509884,
+        21.899999998509884,
+        26,
+        16,
+        15.399999998509884,
+        12.599999997764826,
+        15.600000001490116
+      ],
+      "counts": [
+        [
+          3,
+          1022
+        ],
+        [
+          3,
+          1022
+        ],
+        [
+          3,
+          1022
+        ],
+        [
+          3,
+          1022
+        ],
+        [
+          3,
+          1022
+        ],
+        [
+          3,
+          1022
+        ],
+        [
+          3,
+          1022
+        ]
+      ],
+      "buffer": [
+        390,
+        144
+      ]
+    },
+    "resizeTier": null,
+    "errors": [],
+    "missing": []
+  }
+]

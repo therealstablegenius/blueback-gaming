@@ -1,0 +1,51 @@
+blackjack=0
+dominoes=0
+roulette=0
+cabinet=0
+verify=0
+ℹ tests 240
+ℹ pass 240
+ℹ fail 0
+ℹ tests 51
+ℹ pass 51
+ℹ fail 0
+ℹ tests 150
+ℹ pass 150
+ℹ fail 0
+ℹ tests 5
+ℹ pass 5
+ℹ fail 0
+✔ public overview keeps stock, waste, four foundations and all seven column positions (2.85268ms)
+✔ no invalid or hidden card values escape the public projection (0.243568ms)
+✔ batched rounded geometry provides finite matching positions/normals/UVs (2.015405ms)
+✔ texture resolution follows drawing-buffer card scale, not an unconditional high allocation (0.197949ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 658.769133
+6c2941ce7902eeba56be029ca519b10b85a28e60c8b2a5b35944e456017e5edf  ../solitaire-startup-base/blueback3d.js
+b448cff4d452f8d782428b3a663bac1b6cfe809231ce983d6fae6af69c2899f9  ../solitaire-startup-base/room.css
+4e606ca7531abace69f376de83d90c5ba065ae50ed44c539136a1ded247e5d60  dist-casino/blueback3d.js
+88c8bad796ac9853c8a7c7ebef195f20790bcd9c756efd0724a144d76b94a017  dist-casino/room.css
+
+Resync onto 0f26d2b:
+visual=0
+verify=0
+ℹ tests 241
+ℹ pass 241
+ℹ fail 0
+ℹ tests 51
+ℹ pass 51
+ℹ fail 0
+ℹ tests 150
+ℹ pass 150
+ℹ fail 0
+ℹ tests 5
+ℹ pass 5
+ℹ fail 0
+4e606ca7531abace69f376de83d90c5ba065ae50ed44c539136a1ded247e5d60  dist-casino/blueback3d.js
+88c8bad796ac9853c8a7c7ebef195f20790bcd9c756efd0724a144d76b94a017  dist-casino/room.css
