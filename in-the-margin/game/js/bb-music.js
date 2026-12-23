@@ -42,6 +42,31 @@ export const ARTISTS = Object.freeze({
   macLethal: { name: 'Mac Lethal', ids: ['hiV-EQ9u_mg'] },
   // KC Young Boss — Like Mike, Kc 2 Step (his channel's official videos).
   kcYoungBoss: { name: 'KC Young Boss', ids: ['w21hr4yiyoM', 'b7MLOFTYhz4'] },
+  // SOAD KIN UPDATE (Howard's System of a Down family tree, 2026-12-23). Same rule: every id
+  // checked against an official source on 2026-12-23 — label/VEVO uploads, the bands' own
+  // channels, or label-provided audio. Where only one of Howard's two starters verified, the
+  // artist rides with the one; nothing guessed.
+  // Maximum the Hormone — What's Up, People?! and Zetsubou Billy (VAP official audio).
+  maxHormone: { name: 'Maximum the Hormone', ids: ['muoWDA6zmsY', '60XZkQJxsp8'] },
+  // VIZA — Viktor (feat. Serj Tankian), label-provided (CDBaby). "Bake Me in Clouds" not verified on YouTube.
+  viza: { name: 'VIZA', ids: ['XqR227jwSNU'] },
+  // Manapart — Suspiria (official lyric video). "Vostan" not verified.
+  manapart: { name: 'Manapart', ids: ['zZ6iU_ZxMCU'] },
+  // Scars on Broadway — They Say (official video; YouTube blocks it in some countries — the card will say so).
+  scars: { name: 'Scars on Broadway', ids: ['aOY_UV9GhIM'] },
+  // Mr. Bungle — Quote Unquote (the 1991 video, dir. Kevin Kerslake). "My Ass Is on Fire" not verified.
+  mrBungle: { name: 'Mr. Bungle', ids: ['utlSZNPsgIA'] },
+  // Dog Fashion Disco — the label's official "Anarchists of Good Taste" album stream:
+  // Leper Friend opens it (00:00), Mushroom Cult (feat. Serj Tankian) at 09:07.
+  dogFashion: { name: 'Dog Fashion Disco', ids: ['aNZNvYz_Mxc'] },
+  // Fair to Midland — Dance of the Manatee (FairToMidlandVEVO). "Musical Chairs" not verified.
+  fairMidland: { name: 'Fair to Midland', ids: ['wjW-j2PAv-I'] },
+  // The Apex Theory — Shhh... (Hope Diggy) (VEVO). "Apossibly" not verified.
+  apexTheory: { name: 'The Apex Theory', ids: ['ckdokzpHIfQ'] },
+  // Rage Against the Machine — Bulls on Parade (RATMVEVO official HD video). "Guerrilla Radio" not verified.
+  ratm: { name: 'Rage Against the Machine', ids: ['3L4YrGaR8E4'] },
+  // SiM — The Rumbling (official video, Pony Canyon). "KiLLiNG ME" not verified.
+  sim: { name: 'SiM', ids: ['OBqw818mQ1E'] },
 });
 
 /** London and everywhere overseas (Dubai, the World Tour): Howard's list plus artists in the same vein. */

@@ -10,10 +10,13 @@
 // Janelle Monáe, Krizz Kaliko, CES Cru, Joey Cool, Mac Lethal, KC Young Boss —
 // then the rest of the Troost bench: The Popper, The P.A.S.E.O., Nelly, Zeus
 // Rebel Waters, E-40, Lil Boosie, UGK, Too $hort, Amy Winehouse, and the
-// Devil's Rejects soundtrack.
+// Devil's Rejects soundtrack — and finally Howard's System of a Down kin
+// bench (2026-12-23): Maximum the Hormone, VIZA, Manapart, Scars on Broadway,
+// Mr. Bungle, Dog Fashion Disco, Fair to Midland, The Apex Theory, Rage
+// Against the Machine, and SiM.
 import { createJukebox, ARTISTS, pickFor } from "./bb-music.js";
 
-const ORDER = ["techN9ne", "fatTone", "rich", "ronRon", "janelle", "krizz", "cesCru", "joeyCool", "macLethal", "kcYoungBoss", "popper", "paseo", "nelly", "zeus", "e40", "boosie", "ugk", "tooShort", "amy", "devilsRejects"]
+const ORDER = ["techN9ne", "fatTone", "rich", "ronRon", "janelle", "krizz", "cesCru", "joeyCool", "macLethal", "kcYoungBoss", "popper", "paseo", "nelly", "zeus", "e40", "boosie", "ugk", "tooShort", "amy", "devilsRejects", "maxHormone", "viza", "manapart", "scars", "mrBungle", "dogFashion", "fairMidland", "apexTheory", "ratm", "sim"]
   .filter((k) => ARTISTS[k]);
 
 let jb = null;
