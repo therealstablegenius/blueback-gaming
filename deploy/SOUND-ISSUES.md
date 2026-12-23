@@ -108,6 +108,14 @@ The lounge now tracks the active Granicus URL separately from the guide selectio
 
 The browser audio check blocks external requests, simulates the end of the first rotation item, and checks the frame address on exit, restore, TV mute and direct tuning with master audio off. It failed on the retained frame before the repair. These checks cover the casino controls. They do not verify external stream availability, player behavior or physical speaker output.
 
+## December 22, 2026 — TV release check assumed a fixed first rotation item
+
+Commit 5885bb1 added the verified Blueback Gaming 2027 lineup video before Kansas City Bomber in the Blueback Main rotation. The TV correctly advanced from the lineup to Kansas City Bomber, but `deploy/check-audio.py` still required the first simulated ending to land directly on a Granicus clip. On current main 718c84a, the otherwise complete browser gate therefore ended with `Main rotation did not advance to a Granicus clip`.
+
+The check now simulates at most ten consecutive YouTube endings and requires the configured rotation to reach a Granicus clip. It then retains the existing exit, sound-restore, TV-mute and master-mute assertions against that exact clip. This makes the gate tolerant of verified YouTube additions without weakening the provider transition or mute tests. TV code, channels, playback behavior and provider URLs are unchanged. External provider playback and physical speaker output remain separate checks.
+
+After the repair, the sequential candidate gates passed 197 repository tests plus 22 mock Peer Pay checks, 51 nested casino tests, the five-settlement tamper-refusal demo, 137 release tests, 5 SaaS tests, the full casino build and the complete browser audio/UI/3D-exit suite. The browser detected a signal; physical device playback was not tested.
+
 ## December 21, 2026 — 3D world continued sounding after master mute and browser Back
 
 On c50b08ea0193, a local two-tab check enabled world sound and tapped Stop on the decks. Muting the lobby left the world control on and its Web Audio signal peaked at 0.238. Navigating directly to the hallway bypassed Leave. The vinyl loop continued there, including a peak of 0.018 with master sound off. The detached promo video also stayed unmuted when tested separately.

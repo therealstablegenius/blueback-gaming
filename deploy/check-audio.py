@@ -250,14 +250,20 @@ def check(browser, origin):
     frame = page.locator("#tvFrame")
     page.tap("#tvSoundBtn")
     page.tap("#tvChDown")
-    page.evaluate("""() => window.dispatchEvent(new MessageEvent('message', {
-        origin: 'https://www.youtube-nocookie.com',
-        source: document.getElementById('tvFrame').contentWindow,
-        data: {event: 'onStateChange', info: 0}
-    }))""")
-    clip = frame.get_attribute("src")
-    if not clip or "kansascity.granicus.com/player/clip/" not in clip:
-        raise RuntimeError("Main rotation did not advance to a Granicus clip")
+    # Main can gain new verified YouTube items without changing the contract:
+    # simulated endings must eventually reach a Granicus item in the rotation.
+    clip = None
+    for _ in range(10):
+        page.evaluate("""() => window.dispatchEvent(new MessageEvent('message', {
+            origin: 'https://www.youtube-nocookie.com',
+            source: document.getElementById('tvFrame').contentWindow,
+            data: {event: 'onStateChange', info: 0}
+        }))""")
+        clip = frame.get_attribute("src")
+        if clip and "kansascity.granicus.com/player/clip/" in clip:
+            break
+    else:
+        raise RuntimeError("Main rotation did not reach a Granicus clip")
     page.tap(".tv-exit")
     page.wait_for_selector('body[data-view="hallway"]')
     if frame.get_attribute("src") is not None:
