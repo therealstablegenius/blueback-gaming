@@ -909,22 +909,17 @@ export class KCMOStreetAtlasEngine {
     }
     this.localStreetCount+=this.roadSegments.length-beforeCrossings;
     this.londonStreetCount = this.localStreetCount;
-    // Exact shared source endpoints, including bridge-to-approach name changes.
+    // A side street can end at an interior vertex of a through approach.
     // Never infer a junction merely because projected lines intersect.
-    const endpointNames = new Map();
+    const sourceNodes = new Map();
     for (const [,name,points] of [...londonWays,...[...sourceLondonCrossings,...sourceLondonFootbridges].map(([id,n,w,p])=>[id,n,p])]) {
-      for (const [lon,lat] of [points[0],points.at(-1)]) {
+      for (const [lon,lat] of points) {
         const key=lon+','+lat;
-        if(!endpointNames.has(key)) endpointNames.set(key,{...this.latLonToMeters(lat,lon),names:new Set()});
-        endpointNames.get(key).names.add(name);
+        if(!sourceNodes.has(key)) sourceNodes.set(key,{...this.latLonToMeters(lat,lon),names:new Set()});
+        sourceNodes.get(key).names.add(name);
       }
     }
-    const junctions = new Map(this.localJunctions.map(j=>[j.x+','+j.z,j]));
-    for (const j of endpointNames.values()) if(j.names.size>1) {
-      const key=j.x+','+j.z, prior=junctions.get(key);
-      if(prior) for(const name of j.names) prior.names.add(name); else junctions.set(key,j);
-    }
-    this.localJunctions = [...junctions.values()];
+    this.localJunctions = [...sourceNodes.values()].filter(node=>node.names.size>1);
     this.londonJunctions = this.localJunctions;
   }
 

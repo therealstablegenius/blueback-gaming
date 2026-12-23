@@ -1,5 +1,14 @@
 # 06 — Progress Tracker
 
+## 2026-12-23 — Kansas City news realism (in review)
+
+- See [Episode 7 geography and civic-news review](../../truth-ave-episodes/sources/episode-007-review.md). Five source-supported centerline checkpoints, fictional dialogue grounded in linked local reporting, and recent public reports exposed by the two KC games. The Episode 7 mission is still unregistered pending full streamed-road gameplay verification. No economy changes.
+
+## 2026-12-23 — street atlas v24 / London bridge approach junctions
+
+- [Street atlas v24](../../docs/street-atlas/README.md) carries forward 6,067 identities and corrects four London nearest-cross-street lookups. Eight current OpenStreetMap ways share four source nodes at the side streets and through approaches. The offline HUD uses the shared nodes at their actual WGS84 coordinates.
+- The Missouri bulk rescan matched 535 established names in the four clips. The 21 unresolved source labels remain recorded as evidence with LINEARIDs and reference points. The next inventory milestone remains 8,000, with 1,933 remaining.
+
 ## 2026-12-23 — street atlas v22 / Anchorage 9th Avenue and bounded overseas inventory
 
 - [Versioned street inventory](../../docs/street-atlas/README.md) reaches 6,063 identified streets, including 438 new Cape Town, Dubai and Tokyo identities and 61 carried-forward Anchorage identities. The next threshold is 8,000. The three overseas CSVs carry clipped OpenStreetMap geometry and provenance without certifying gameplay.

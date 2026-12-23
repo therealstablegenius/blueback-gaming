@@ -7,8 +7,13 @@ const KEY = 'bb-kc-job-v1';
 let got = null;
 export const kcDay = (d = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago' }).format(d);
 export async function fetchToday() {
-  if (got && Date.now() - got.t < 5 * 60000) return got.d;
-  try { const r = await fetch('/api/kc-today'); if (!r.ok) throw Error(r.status); got = { t: Date.now(), d: await r.json() }; return got.d; } catch { return got?.d || null; }
+  if (got && Date.now() - got.t < 5 * 60000 && Date.now() - Date.parse(got.d.at) < 60 * 60000) return got.d;
+  try {
+    const r = await fetch('/api/kc-today'); if (!r.ok) throw Error(r.status);
+    const d = await r.json(), at = Date.parse(d?.at);
+    if (!d?.weather?.ground || !d?.job || !(at <= Date.now() && Date.now() - at < 60 * 60000)) throw Error('Unavailable city reading');
+    got = { t: Date.now(), d }; return d;
+  } catch { return got && Date.now() - Date.parse(got.d.at) < 60 * 60000 ? got.d : null; }
 }
 /** Five spots, the same ones all day from the same place, near enough to walk. */
 export function pickSpots(all, from, day, n = 5) {
@@ -50,13 +55,44 @@ export class DayJob {
     this.finished = true; try { this.o.store?.setItem(KEY, this.day); } catch { /* private window */ } this.o.done?.(this.job);
   }
 }
-/** The card on a start screen: what the city is measuring, and where today's job came from. */
-export function todayCard(d) {
+/** A shared, read-only view of verified-source reports. A game job is a fictional activity, not a real city assignment. */
+export function todayCard(d, { showJob = true, now = Date.now() } = {}) {
   const el = (t, x, c) => { const e = document.createElement(t); if (x) e.textContent = x; if (c) e.className = c; return e; };
-  const box = el('section', '', 'kc-today'), w = d.weather, g = w.ground; box.append(el('strong', 'Kansas City right now'));
-  if (w.ok) box.append(el('p', [`${w.tempF}°F${w.feels !== null && Math.abs(w.feels - w.tempF) > 3 ? `, feels like ${w.feels}°` : ''}`, w.words, w.gust ? `gusts ${w.gust} mph` : '', { snow: `about ${g.inches} in. on the ground`, slush: `about ${g.inches} in. of slush`, ice: 'ice on the ground', wet: 'wet streets', dry: 'dry streets' }[g.kind]].filter(Boolean).join(' · ')));
-  for (const a of d.alerts.slice(0, 2)) box.append(el('p', a.event, 'warn'));
-  const j = el('p'), a = el('a', d.job.source); a.href = d.job.url; a.target = '_blank'; a.rel = 'noopener';
-  j.append(el('b', `Today's job: ${d.job.title}. `), d.job.why + ' ', a); box.append(j);
+  const box = el('section', '', 'kc-today');
+  const at = Date.parse(d?.at);
+  if (!d || !(at <= now && now - at < 60 * 60000)) {
+    box.append(el('strong', 'Kansas City reports unavailable'), el('p', 'No recent city reading is available. Try again later.'));
+    return box;
+  }
+  const w = d.weather, g = w.ground;
+  const when = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
+  box.append(el('strong', 'Kansas City reports'), el('p', `Last checked ${when.format(at)}${now - at >= 5 * 60000 ? ' · cached' : ''}`));
+  if (w.ok) box.append(el('p', [`${w.tempF}°F${w.feels !== null && Math.abs(w.feels - w.tempF) > 3 ? `, feels like ${w.feels}°` : ''}`, w.words, w.gust ? `gusts ${w.gust} mph` : '', { snow: `estimated ${g.inches} in. on the ground`, slush: `estimated ${g.inches} in. of slush`, ice: 'estimated ice on the ground', wet: 'estimated wet streets', dry: 'estimated dry streets' }[g.kind], w.source].filter(Boolean).join(' · ')));
+  else box.append(el('p', 'Current weather report unavailable.'));
+  for (const a of (d.alerts || []).slice(0, 2)) box.append(el('p', a.event, 'warn'));
+  if (showJob) {
+    const j = el('p'), a = linked(d.job.source, d.job.url);
+    j.append(el('b', `Today's fictional game job: ${d.job.title}. `), d.job.why + ' ');
+    if (a) j.append(a);
+    box.append(j);
+  }
+  const news = el('ul'), seen = new Set();
+  for (const n of d.news || []) {
+    const published = Date.parse(n.at);
+    if (!(published <= at && now - published < 3 * 864e5) || seen.has(n.url)) continue;
+    const a = linked(n.title, n.url);
+    if (!a) continue;
+    const li = el('li');
+    li.append(a, document.createTextNode(` · ${n.source} · ${when.format(published)}`)); news.append(li); seen.add(n.url);
+    if (seen.size >= 3) break;
+  }
+  box.append(el('strong', 'Recent local headlines'));
+  if (seen.size) box.append(news);
+  else box.append(el('p', 'No recent matching headlines were available.'));
+  if (d.missing?.length) box.append(el('p', `Unavailable sources: ${d.missing.join(', ')}`));
   return box;
+  function linked(name, url) {
+    try { if (new URL(url).protocol !== 'https:') return null; } catch { return null; }
+    const a = el('a', name); a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; return a;
+  }
 }

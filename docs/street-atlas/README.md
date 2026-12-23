@@ -1,6 +1,6 @@
-# Blueback street inventory v23 • 2026-12-23
+# Blueback street inventory v24 • 2026-12-23
 
-The ten area and route CSVs contain **6,074 rows and 6,067 distinct identities** after seven holds. This adds 503 identities to the 5,564 on v18 and crosses the 6,000 milestone. The next milestone is **8,000**, with **1,933** remaining. There are **732** identities with bundled source geometry and **4,811** with bundled or Kansas City live source geometry after deduplicating the 89 names common to both. The remaining **1,256** have identification evidence without verified source geometry in the game. `overlaps.csv` and the version-specific evidence tables never add to these totals.
+The ten area and route CSVs contain **6,074 rows and 6,067 distinct identities** after seven holds. v24 carries forward every v23 identity and corrects four London junctions. The next milestone is **8,000**, with **1,933** remaining. There are **732** identities with bundled source geometry and **4,811** with bundled or Kansas City live source geometry after deduplicating the 89 names common to both. The remaining **1,256** have identification evidence without verified source geometry in the game. `overlaps.csv` and the version-specific evidence tables never add to these totals.
 
 | Playable area | Identified | Bundled geometry | Live source geometry |
 |---|---:|---:|---:|
@@ -16,6 +16,14 @@ The ten area and route CSVs contain **6,074 rows and 6,067 distinct identities**
 | [Tokyo](tyo.csv) | 83 | 0 | Pending |
 
 The 732 bundled identities have retained local sample coverage. The 5,335 identities without equivalent local gameplay coverage consist of 4,079 Kansas City live-only identities and 1,256 identification-only identities. The retained Kansas City public spot check covered 12 live-only references. Sample coverage does not establish whole-street, grade, width, lane or field accuracy.
+
+### v24 — London approach junctions and Missouri bulk rescan
+
+The offline London HUD reported Kingscote Street 55 m away at the Watergate–New Bridge Street junction. The bridge-approach index considered endpoints only. The [London junction evidence](v24-london-junctions.csv) records four current OpenStreetMap nodes shared between a side-street endpoint and an interior vertex of a through approach. The other restored pairs are Bedale Street–Borough High Street, Boundary Row–Blackfriars Road and Hulme Place–Borough High Street. Both ways in each pair use the same source node ID. The game indexes shared vertices from the existing bundled lines. Projected crossings without a shared vertex do not create junctions. Nearby independent Ordnance Survey centerline checks are in [v8 checkpoints](v8-os-checkpoints.csv). The City of London independently names the [Watergate junction](https://democracy.cityoflondon.gov.uk/documents/s193705/Appendix%204%20Revised%20Final%20Fleet%20Track%20Changes.pdf), and Southwark identifies [Hulme Place as a private access road](https://moderngov.southwark.gov.uk/documents/g8093/Public%20reports%20pack%20Wednesday%2023-Oct-2024%2019.00%20Planning%20Committee%20Smaller%20Applications.pdf?T=10#page=21). The readout reports physical street connectivity. Traffic access and turn permissions still need a separate validation. OpenStreetMap contributors, ODbL 1.0.
+
+The 2026 TIGER/Line bulk rescan clipped named source features to the existing Kansas City core, St. Louis, Columbia and Jefferson City profile bounds. Respectively, 113 of 116, 156 of 164, 147 of 149 and 119 of 127 normalized source names matched the retained inventory or a source spelling. The [21 review candidates](v24-missouri-route-review.csv) include 18 route labels and three generic or numeric source labels. The evidence table retains their LINEARIDs, public source links and reference coordinates. Canonical street identities and route concurrency need further verification before any candidate changes the inventory. These source counts describe the four clipped extracts and do not establish the maximum number of streets across the playable areas.
+
+The offline desktop and touch-emulated Chromium probe checked all four junction names and their six-decimal GPS readout. Each layout also passed 70 existing Golden Jubilee and Millennium bridge samples with zero sampled collisions, and a 19.1 m walk on each bridge. The touch preview needed a second launch tap. The tests use simulated game positions. Physical-device behavior and surveyed offsets at the four junctions remain unverified.
 
 ### v23 — St. Louis Compton and Carter approaches
 

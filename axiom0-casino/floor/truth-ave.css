@@ -543,3 +543,7 @@ body:has(#pause-modal:not(.hidden)) #voice-caption { visibility: hidden; } /* th
 .kc-today p { margin: 6px 0 0; }
 .kc-today .warn { color: #ffd28a; font-weight: 700; }
 .kc-today a { color: #9fd0ff; }
+
+.kc-today ul { padding-left: 20px; margin: 6px 0; }
+.kc-today li + li { margin-top: 5px; }
+.kc-today a { overflow-wrap: anywhere; }

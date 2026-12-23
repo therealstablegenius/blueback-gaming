@@ -5,6 +5,7 @@ import {WebSocketServer} from 'ws';
 import {WorldHub} from '../src/world.ts';
 import {TruthAveHub} from '../src/truth-ave-hub.ts';
 import {ArenaHub} from '../src/arena-hub.ts';
+import {Sh9Hub} from '../src/sh9-hub.ts';
 import {DragHub} from '../src/drag-hub.ts';
 import {TourHub} from '../src/tour-hub.ts';
 import {ChessHall} from '../src/chess.ts';
@@ -34,7 +35,7 @@ function acceptWith(hub,ws,url,headers){
  const socket=new HubSocket(ws),Native=globalThis.Response,priorPair=globalThis.WebSocketPair;
  globalThis.WebSocketPair=function(){return {0:{},1:socket};};
  globalThis.Response=class extends Native{constructor(body,init){super(init?.status===101?null:body,init?.status===101?{status:200}:init);}};
- try{hub.accept({url,headers});}finally{globalThis.Response=Native;if(priorPair)globalThis.WebSocketPair=priorPair;else delete globalThis.WebSocketPair;}
+ try{const out=hub.accept({url,headers});if(hub instanceof Sh9Hub&&out?.status>=400)ws.close(1008,'Room unavailable');}finally{globalThis.Response=Native;if(priorPair)globalThis.WebSocketPair=priorPair;else delete globalThis.WebSocketPair;}
  return socket;
 }
 const refuse=(socket,status,text)=>socket.end(`HTTP/1.1 ${status} ${text}\r\nConnection: close\r\nContent-Length: 0\r\n\r\n`);
@@ -43,7 +44,7 @@ export function attachRealtime(server,{tenants,storeById}){
  const wss=new WebSocketServer({noServer:true,maxPayload:MAX_MESSAGE}),rooms=new Map();
  for(const t of tenants.values()){
   const store=storeById.get(t.id),ctx=new HubContext();
-  rooms.set(t.id,{ctx,hubs:{'/world/ws':new WorldHub(ctx,new ChessHall(store)),'/truth-ave/ws':new TruthAveHub(ctx,store),'/arena/ws':new ArenaHub(ctx,store),'/drag/ws':new DragHub(ctx),'/tour/ws':new TourHub(ctx,store)}});
+  rooms.set(t.id,{ctx,hubs:{'/slaughterhouse9/ws':new Sh9Hub(ctx),'/world/ws':new WorldHub(ctx,new ChessHall(store)),'/truth-ave/ws':new TruthAveHub(ctx,store),'/arena/ws':new ArenaHub(ctx,store),'/drag/ws':new DragHub(ctx),'/tour/ws':new TourHub(ctx,store)}});
  }
  const report=e=>console.error('Multiplayer message failed:',e?.message||e);
  server.on('upgrade',(req,socket,head)=>{
@@ -54,6 +55,10 @@ export function attachRealtime(server,{tenants,storeById}){
   const room=rooms.get(tenant.id),hub=url.origin===tenant.origin&&Object.hasOwn(room.hubs,url.pathname)?room.hubs[url.pathname]:null;
   if(!hub)return refuse(socket,404,'Not Found');
   if(req.headers.origin!==tenant.origin)return refuse(socket,403,'Same-origin only');
+  if(hub instanceof Sh9Hub){
+   const status=hub.check(url);
+   if(status)return refuse(socket,status,'Room unavailable');
+  }
   wss.handleUpgrade(req,socket,head,ws=>{
    const headers=new Headers({Upgrade:'websocket',Origin:req.headers.origin});
    let peer;
