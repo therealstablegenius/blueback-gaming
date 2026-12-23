@@ -33,7 +33,17 @@ export function onAir(now = Date.now(), today = null) {
 class Wave {
   constructor() { this.ctx = null; this.on = false; this.vol = 0.5; }
   start() { if (this.on) return; const A = globalThis.AudioContext || globalThis.webkitAudioContext; if (!A) return; if (!this.ctx) { const c = this.ctx = new A(), lim = c.createDynamicsCompressor(); this.out = c.createGain(); this.out.gain.value = 0; this.out.connect(lim); lim.connect(c.destination); const b = this.noise = c.createBuffer(1, c.sampleRate / 2, c.sampleRate), d = b.getChannelData(0), r = rng(8); for (let i = 0; i < d.length; i++) d[i] = r() * 2 - 1; } this.ctx.resume?.(); this.on = true; this.next = null; this.level(this.vol); this.timer = setInterval(() => this.fill(), 90); this.fill(); }
-  stop() { if (!this.on) return; this.on = false; clearInterval(this.timer); this.out.gain.setTargetAtTime(0, this.ctx.currentTime, 0.12); }
+  stop(immediate = false) {
+    if (immediate && this.out) {
+      const now = this.ctx.currentTime;
+      this.out.gain.cancelScheduledValues(now);
+      this.out.gain.setValueAtTime(0, now);
+    }
+    if (!this.on) return;
+    this.on = false;
+    clearInterval(this.timer);
+    if (!immediate) this.out.gain.setTargetAtTime(0, this.ctx.currentTime, 0.12);
+  }
   level(v) { this.vol = v; if (this.on) this.out.gain.setTargetAtTime(v * 0.5, this.ctx.currentTime, 0.1); }
   fill() { // 86 beats a minute, sixteenths; the step number comes from the clock, so everyone is on the same one
     const c = this.ctx, dt = 60 / 86 / 4, off = Date.now() / 1000 - c.currentTime; let k = Math.max(this.next ?? 0, Math.ceil((c.currentTime + off + 0.04) / dt));
@@ -49,31 +59,56 @@ class Wave {
 const DEFAULTS = { on: true, vol: 40 }, CORNERS = ['bl', 'tl', 'tr', 'br', 'mr'];
 export class Station {
   constructor({ youtube = true, corner = 0 } = {}) {
+    this.master = globalThis.BBAudio;
     this.youtube = youtube; this.today = null; this.dead = new Set(); this.wave = new Wave(); this.voice = null; this.live = false; this.n = -1; this.yt = -1; this.held = 0; let s = {}; try { s = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { /* private window */ }
     this.set = { ...DEFAULTS, corners: {}, ...s }; this.page = location.pathname; this.corner = this.set.corners[this.page] ?? corner; this.set.on = this.set.on !== false; this.set.vol = Math.max(0, Math.min(100, +this.set.vol || 0)); this.build();
     addEventListener('message', (e) => this.heard(e)); addEventListener('keydown', (e) => { if (e.code === 'Backslash' && !e.repeat && !/INPUT|TEXTAREA|SELECT/.test(e.target?.tagName || '')) this.power(!this.set.on); });
-    const go = () => { if (this.set.on && !this.live) this.begin(); }; for (const k of ['pointerup', 'keyup', 'touchend']) addEventListener(k, go, { capture: true, passive: true }); // browsers allow sound only after you've touched the page
+    const go = () => { if (this.allowed && !this.live) this.begin(); };
+    if (this.master) {
+      // Let the actual control click run before starting radio on the same gesture.
+      for (const k of ['click', 'keyup']) addEventListener(k, go);
+      addEventListener('blueback-sound', () => {
+        if (this.master.enabled) return;
+        this.live = false;
+        this.rest(true);
+        this.draw();
+      });
+    } else {
+      for (const k of ['pointerup', 'keyup', 'touchend']) addEventListener(k, go, { capture: true, passive: true });
+    }
     document.addEventListener('visibilitychange', () => { if (!this.live) return; if (document.hidden) this.rest(); else { this.n = -1; this.tick(); } }); setInterval(() => this.tick(), 500); this.duck(); this.draw();
   }
   get on() { return this.set.on; }
+  get allowed() { return this.set.on && (!this.master || this.master.enabled); }
   /** What a car's dial should say. */
   get label() { const a = this.air; return a ? (this.talking ? 'SEXCHUN 8 ON THE MIC' : this.gap ? 'THE WAVE' : a.name.toUpperCase()) : 'STARTING'; }
   keep() { try { localStorage.setItem(KEY, JSON.stringify(this.set)); } catch { /* not saved */ } }
   power(on) { this.set.on = on; this.keep(); if (on) this.begin(); else { this.live = false; this.rest(); } this.draw(); }
-  begin() { this.live = true; this.n = -1; this.wave.start(); this.tick(); fetch('/api/kc-today').then((r) => (r.ok ? r.json() : null)).then((d) => { this.today = d; }).catch(() => {}); this.draw(); }
-  rest() { this.wave.stop(); this.cmd('pauseVideo'); this.voice?.pause(); this.voice = null; this.talking = false; }
+  begin() { if (!this.allowed || this.live) return; this.live = true; this.n = -1; this.wave.start(); this.tick(); fetch('/api/kc-today').then((r) => (r.ok ? r.json() : null)).then((d) => { this.today = d; }).catch(() => {}); this.draw(); }
+  rest(immediate = false) {
+    this.wave.stop(immediate);
+    if (immediate && this.frame) {
+      // Discard delayed playback commands before an external player becomes ready.
+      if (!this.ready) this.queue = [];
+      this.cmd('mute');
+    }
+    this.cmd('pauseVideo');
+    this.voice?.pause();
+    this.voice = null;
+    this.talking = false;
+  }
   /** Another player with sound started on the page: step aside until it stops. */
   hold(on) { this.held = on ? 1 : 0; if (on) this.rest(); else this.n = -1; this.draw(); }
   tick() {
-    if (!this.live || !this.set.on || this.held || document.hidden) return; const a = this.air = onAir(Date.now(), this.today);
+    if (!this.live || !this.allowed || this.held || document.hidden) return; const a = this.air = onAir(Date.now(), this.today);
     if (a.n !== this.n) { this.n = a.n; this.gap = false; this.begun = false; this.yt = -1; if (a.at < 3) this.speak(a.say); else if (a.at < INTRO) this.wave.start(); this.draw(); }
     if (!this.begun && a.at >= INTRO) { this.begun = true; this.asked = Date.now(); if (!this.youtube || this.dead.has(a.song.id)) this.fillGap(); else { this.frameUp(); this.cmd('loadVideoById', [{ videoId: a.song.id, startSeconds: Math.floor(a.songAt) }]); this.cmd('unMute'); this.cmd('playVideo'); } }
     if (this.begun && !this.gap && this.yt === 1) { this.wave.stop(); if (a.left < 3) this.level(a.left / 3); } if (this.begun && !this.gap && this.yt !== 1 && this.yt !== 3 && Date.now() - this.asked > 7000 && !this.stuck) { this.stuck = true; this.draw(); }
     if (this.gap || !this.begun) this.wave.start(); this.level(a.left < 3 && !this.gap ? a.left / 3 : 1);
   }
-  fillGap(talk = false) { this.gap = true; this.stuck = false; this.cmd('stopVideo'); this.wave.start(); if (talk && this.air.left > 25) this.speak([`gap-${this.n % 2}`]); this.draw(); }
+  fillGap(talk = false) { if (!this.live || !this.allowed || this.held) return; this.gap = true; this.stuck = false; this.cmd('stopVideo'); this.wave.start(); if (talk && this.air.left > 25) this.speak([`gap-${this.n % 2}`]); this.draw(); }
   level(k = 1) { const v = Math.round(this.set.vol * k * (this.talking ? 0.3 : 1) * (this.ducked ? 0.25 : 1)); if (v === this.was) return; this.was = v; this.cmd('setVolume', [v]); this.wave.level(v / 100); if (this.voice) this.voice.volume = Math.min(1, this.set.vol / 100 * 1.5); }
-  speak(list) { const go = (i) => { if (i >= list.length || !this.live || this.held) { this.talking = false; this.voice = null; this.level(); this.draw(); return; } const v = this.voice = new Audio(`${HERE}sexchun8-voice/${list[i]}.mp3`); v.dataset.station = '1'; v.volume = Math.min(1, this.set.vol / 100 * 1.5); this.talking = true; this.level(); this.words = clips()[list[i]]; this.draw(); v.onended = () => go(i + 1); v.onerror = () => go(i + 1); v.play().catch(() => go(list.length)); }; this.wave.start(); go(0); }
+  speak(list) { const go = (i) => { if (i >= list.length || !this.live || !this.allowed || this.held) { this.talking = false; this.voice = null; this.level(); this.draw(); return; } const v = this.voice = new Audio(`${HERE}sexchun8-voice/${list[i]}.mp3`); v.dataset.station = '1'; v.volume = Math.min(1, this.set.vol / 100 * 1.5); this.talking = true; this.level(); this.words = clips()[list[i]]; this.draw(); v.onended = () => go(i + 1); v.onerror = () => go(i + 1); v.play().catch(() => go(list.length)); }; this.wave.start(); go(0); }
   /** The game's own recorded voices come first: turn down while one is talking. */
   duck() { const p = HTMLMediaElement.prototype, was = p.play, me = this; if (p.bbDuck) return; p.bbDuck = true; const busy = new Set(); p.play = function () { if (!this.dataset.station && !this.muted && !this.loop && /-voice\/|\/voice\//.test(this.currentSrc || this.src)) { busy.add(this); me.ducked = true; me.level(); const end = () => { busy.delete(this); if (!busy.size) { me.ducked = false; me.level(); } }; for (const k of ['ended', 'pause', 'error']) this.addEventListener(k, end, { once: true }); } return was.apply(this, arguments); }; }
   frameUp() {
@@ -87,7 +122,7 @@ export class Station {
     if (e.source !== this.frame?.contentWindow) { if (i?.muted !== undefined) this.other = !i.muted && (i.volume ?? 100) > 0; if (state === 1 && this.other && !this.held && this.live) { this.holder = e.source; this.hold(true); } else if (this.held && e.source === this.holder && (state === 0 || state === 2 || i?.muted === true)) this.hold(false); return; }
     if (!this.ready && (d.event === 'onReady' || d.event === 'initialDelivery')) { this.ready = true; for (const [f, a] of this.queue.splice(0)) this.cmd(f, a); this.was = -1; this.level(); }
     if (d.event === 'onError') { if (i === 152 || i === 153) this.youtube = false; else if (this.air) this.dead.add(this.air.song.id); if (this.live && !this.gap) this.fillGap(); return; }
-    if (typeof state === 'number' && state !== this.yt) { this.yt = state; if (state === 1) { this.stuck = false; if (!this.live || !this.set.on || this.held) this.cmd('pauseVideo'); else this.wave.stop(); } if (state === 0 && this.begun && !this.gap && this.live) this.fillGap(true); this.draw(); }
+    if (typeof state === 'number' && state !== this.yt) { this.yt = state; if (state === 1) { this.stuck = false; if (!this.live || !this.allowed || this.held) this.cmd('pauseVideo'); else this.wave.stop(); } if (state === 0 && this.begun && !this.gap && this.live) this.fillGap(true); this.draw(); }
   }
   build() {
     const el = (t, c, x) => { const n = document.createElement(t); if (c) n.className = c; if (x) n.textContent = x; return n; }, btn = (x, l, f) => { const b = el('button', '', x); b.type = 'button'; b.setAttribute('aria-label', l); b.title = l; b.addEventListener('click', (e) => { e.stopPropagation(); f(); b.blur(); }); return b; };
@@ -98,7 +133,7 @@ export class Station {
   }
   draw() {
     if (!this.box) return; const on = this.set.on; this.box.className = `sx8 sx8-${CORNERS[this.corner % 5]}${on && this.live ? ' on' : ''}${this.frame && on && this.live && !this.gap ? ' tv' : ''}`; this.sw.textContent = on ? 'On' : 'Off'; this.sw.setAttribute('aria-checked', String(on));
-    this.now.textContent = !on ? 'Mandingo Wave' : !this.live ? 'Starts when you do' : this.held ? 'Paused for the other player' : this.talking ? this.words : this.stuck ? 'Tap the player to start the music' : this.gap ? 'The wave. Next song soon.' : this.air ? this.air.name : 'Mandingo Wave';
+    this.now.textContent = !on ? 'Mandingo Wave' : !this.allowed ? 'Master sound muted' : !this.live ? 'Starts when you do' : this.held ? 'Paused for the other player' : this.talking ? this.words : this.stuck ? 'Tap the player to start the music' : this.gap ? 'The wave. Next song soon.' : this.air ? this.air.name : 'Mandingo Wave';
   }
 }
 if (typeof document !== 'undefined' && !document.querySelector('meta[name="bb-store"]')) { const tag = document.querySelector('script[data-sexchun8]'); globalThis.BBStation = new Station({ youtube: tag?.dataset.youtube !== 'no', corner: +(tag?.dataset.corner || 0) }); }

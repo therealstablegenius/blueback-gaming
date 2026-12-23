@@ -1,6 +1,34 @@
 # 06 — Progress Tracker
 
+## 2026-12-23 — street atlas v22 / Anchorage 9th Avenue and bounded overseas inventory
+
+- [Versioned street inventory](../../docs/street-atlas/README.md) reaches 6,063 identified streets, including 438 new Cape Town, Dubai and Tokyo identities and 61 carried-forward Anchorage identities. The next threshold is 8,000. The three overseas CSVs carry clipped OpenStreetMap geometry and provenance without certifying gameplay.
+- London first. Golden Jubilee and Millennium bridge samples pass in both input modes. Current OpenStreetMap confirms the Tanner Hill slip geometry at Tower Hill, which remains separate evidence pending an authoritative name match. St. Louis Night 1 retains source-derived Locust and Olive spacing.
+- Anchorage offline 9th Avenue improves from 0/340 exact names and three blocked samples to 340/340 and zero blocked in each tested input mode. Both directions retain the Census centerline and source credit. A 9 m modeling width is used, without lane, grade or driving-access certification.
+
 Source of truth. Update at every milestone.
+
+## 2026-12-23 — street atlas v21 / Anchorage identification
+
+- London first: rechecked the 59-way hold review and the bundled Golden Jubilee and Millennium footbridges. Carried forward the St. Louis Night 1 spacing repair and prior inventory evidence.
+- Added 61 source-backed Anchorage identities from 100 named 2026 TIGER/Line features clipped to the existing playable profile. Recorded three holds and merged the coincident Whitney Rd alias into W Whitney Rd. Evidence and regeneration steps are in `docs/street-atlas/README.md` and `anc.csv`.
+- Total 5,625 distinct identities, 375 to 6,000. Bundled or KC-live mapping remains 4,809, with 730 bundled. New Anchorage entries are identification-only. Dubai, Cape Town and Tokyo remain pending usable bounded data.
+
+## 2026-12-23 — street atlas v20 / St. Louis Night 1 source spacing (release candidate)
+
+- London was checked first with no new source drift. Main's new Show Me the Dark Night 1 exterior added N 6th, St Charles, Locust and Olive to another playable game space; the four existing identities now retain that association without increasing the deduplicated count.
+- Fresh bulk TIGER/Line 2025 St. Louis City source data reproduced N 6th LINEARID 1103689925780 and the three cross-street records. The retained GeoJSON and v20 CSV carry source IDs/URL/date, reference coordinates, mapping and verification limits.
+- The stage placed Locust and Olive 99 m and 189 m south of the street origin. Source projection measures 107.3 m and 196.0 m. The road gaps, signs, Railway Exchange block/facade, collision walls, exit and mission path now share the corrected spacing. The street origin projects 0.5 m from N 6th. The spawn lies 9 m north of that origin. The nearest retained St Charles endpoint is 106.7 m east, so continuous St Charles geometry remains unverified.
+- Counts remain 5,564 distinct identities, 730 bundled and 4,809 bundled-or-live; 436 remain to 6,000. Fictional Mandingo Freeway roads in In the Margin are not applicable and remain outside the inventory.
+- No player/device location, field survey, payment, odds, permissions or approved game boundary changed. Width, grade, lane/access rules, device behavior and full cross-street rendering remain unverified.
+
+## 2026-12-23 — street atlas v19 / final London hold review (release candidate)
+
+- Inventory stays at 5,566 source-name records and 5,564 counted identities; the rolling 6,000 milestone remains 436 away. London remains 976, Kansas City 4,168, St. Louis 155, Columbia 149, Jefferson City 115 and I-70 1.
+- London first: the final 26 identification-only v15 identities were re-fetched as a complete 59-way OSM API snapshot with current node geometry, per-way timestamps/versions, ODbL marker and attribution. The derived CSV records source IDs/URLs, tags, reference coordinates, point counts, mapping and verification state.
+- Confirmed inventory defect repaired: all 26 entries previously said “street-like centerline” even where the source is a polygon, steps, tunnel, covered passage, nonzero layer or a collision-held path. Their mapping fields now state the actual hold: 8 pedestrian area polygons, 6 covered/grade-separated ways, 4 covered/building passages, 1 steps-only identity and 7 collision-held surface-path identities.
+- No held feature was flattened or invented. Counts and gameplay coverage remain 730 bundled and 4,809 bundled-or-KC-live after the 89-name overlap. Forty-six v15 identities remain locally gameplay-verified and 36 remain gameplay-unverified.
+- Scope is evidence/inventory accuracy only: no gameplay source, map boundary, mission, scenery, collision, navigation, player/device location, payment, odds or permissions changed. Elevation-aware stairs, named-area polygons and independently leveled passages need separate renderer work and local desktop/touch gameplay verification before integration.
 
 ## 2026-12-23 — street atlas v17 / verified London walking geometry (release candidate)
 

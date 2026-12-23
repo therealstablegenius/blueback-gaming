@@ -65,7 +65,7 @@ export function skyLook(daylight, kind) {
 /** mode 'full' (default): sky, fog, sun and fill light follow KC time + weather. mode 'weather': the game keeps its own sky and sun
  *  (it already follows KC time) and gets the falling rain / snow, the lightning and the strip. fogDistance:false keeps the game's
  *  own fog distances (flight and river games set them every frame). camera + selfTick: runs on its own animation frame. */
-export function createKCSky(THREE, { scene, sun = null, hemi = null, ambient = null, fog = true, chip = true, onChange = null, mode = 'full', fogDistance = true, camera = null, selfTick = false, ground = null } = {}) {
+export function createKCSky(THREE, { scene, sun = null, hemi = null, ambient = null, fog = true, chip = true, onChange = null, mode = 'full', fogDistance = true, camera = null, selfTick = false, ground = null, flakes = true } = {}) { // flakes false: the game draws its own falling snow
   if (!sun) sun = scene.children.find((o) => o.isDirectionalLight) || null; if (!hemi) hemi = scene.children.find((o) => o.isHemisphereLight) || null; // the game's own sun and fill
   const q = new URLSearchParams(location.search), force = q.get('sky'), forceWx = q.get('wx'), forceGround = q.get('ground');
   const base = { sun: sun ? sun.intensity : 0, hemi: hemi ? hemi.intensity : 0, ambient: ambient ? ambient.intensity : 0 };
@@ -95,7 +95,7 @@ export function createKCSky(THREE, { scene, sun = null, hemi = null, ambient = n
     const L = state.look = skyLook(state.daylight, state.kind);
     if (full) { scene.background.setRGB(...L.sky); if (scene.fog) { scene.fog.color.setRGB(...L.sky); if (scene.fog.isFog && fogDistance) { scene.fog.near = L.fogNear; scene.fog.far = L.fogFar; } }
       if (sun) sun.intensity = base.sun * L.sun; if (hemi) hemi.intensity = base.hemi * L.hemi; if (ambient) ambient.intensity = base.ambient * L.hemi; }
-    precip.material = L.snow ? snowM : rainM; precip.visible = !!(L.rain || L.snow);
+    precip.material = L.snow ? snowM : rainM; precip.visible = !!(L.rain || (L.snow && flakes));
     state.label = `KCMO · ${c.date} · ${c.time}${w && w.ok ? ` · ${w.tempF}°F · ${WX_LABEL[state.kind]}${lying}` : forceWx ? ` · ${WX_LABEL[state.kind] || state.kind}` : ' · weather unavailable'}${state.extra ? ` · ${state.extra}` : ''}`;
     if (el) el.textContent = state.label;
     onChange?.(state);

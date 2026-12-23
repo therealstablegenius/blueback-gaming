@@ -1,5 +1,6 @@
 """Exercise the built casino locally with a temporary demo database and real Web Audio."""
 import os
+import re
 from pathlib import Path
 import subprocess
 from playwright.sync_api import expect, sync_playwright
@@ -174,7 +175,59 @@ def check_welcome_signal(browser, origin):
     print("Audio diagnostic · blocked clip rejects ready chime, restored recording detected")
 
 
+def check_radio_master(browser, origin):
+    """The station's independent mixer must obey the casino's saved master mute."""
+    if not origin.startswith("http://127.0.0.1:"):
+        raise RuntimeError("Local preview required")
+    page = browser.new_page(viewport={"width": 390, "height": 844}, has_touch=True,
+                            is_mobile=True, service_workers="block", reduced_motion="reduce")
+    page.route("**/*", lambda route: route.continue_()
+               if route.request.url.startswith(origin + "/") else route.abort())
+    page.add_init_script(PROBE)
+    page.add_init_script("""
+        if (!sessionStorage.getItem('test-radio-initialized')) {
+            localStorage.setItem('blueback-sound-v1', 'off');
+            localStorage.setItem('blueback-host-v1', 'off');
+            sessionStorage.setItem('test-radio-initialized', '1');
+        }
+    """)
+    try:
+        page.goto(origin + "/casino-floor/#/studio", wait_until="domcontentloaded")
+        station = page.get_by_role("region", name="Sexchun 8 Radio")
+        pad = page.locator("#pads button").first
+        master = page.locator("#studioSoundBtn")
+        expect(station.get_by_role("switch", name="Radio")).to_have_attribute("aria-checked", "true")
+
+        def assert_silent():
+            expect(station).not_to_have_class(re.compile(r"\bon\b"))
+            assert page.evaluate("!BBStation.live && !BBStation.wave.on && !BBStation.voice"), "Radio stayed active"
+            # Clear the analyser window from before the mute gesture.
+            page.wait_for_timeout(180)
+            page.evaluate("window.peak=0")
+            page.wait_for_timeout(450)
+            assert page.evaluate("window.peak") < .0001, "Radio bypassed master mute"
+
+        pad.tap()
+        assert_silent()
+        master.tap()
+        expect(master).to_have_attribute("aria-pressed", "true")
+        expect(station).to_have_class(re.compile(r"\bon\b"))
+        assert page.evaluate("BBStation.live && BBStation.wave.on"), "Station did not resume"
+        master.tap()
+        expect(master).to_have_attribute("aria-pressed", "false")
+        assert_silent()
+        expect(station.get_by_role("switch", name="Radio")).to_have_attribute("aria-checked", "true")
+        page.reload(wait_until="domcontentloaded")
+        expect(station.get_by_role("switch", name="Radio")).to_have_attribute("aria-checked", "true")
+        pad.tap()
+        assert_silent()
+    finally:
+        page.close()
+    print("Studio radio · first tap respects saved mute; restore, re-mute and reload passed")
+
+
 def check(browser, origin):
+    check_radio_master(browser, origin)
     check_welcome_signal(browser, origin)
     check_machine_switch(browser, origin)
     check_result_replay(browser, origin)
@@ -184,6 +237,8 @@ def check(browser, origin):
     page.set_default_timeout(12000)
     page.route("**/*", lambda r: r.continue_() if r.request.url.startswith(origin + "/") else r.abort())
     page.add_init_script(PROBE)
+    # The station has its own regression above. Measure only ELI and the master mixer here.
+    page.add_init_script("localStorage.setItem('bb-sexchun8-v1', JSON.stringify({on:false}))")
     page.goto(origin + "/casino-floor/#/studio", wait_until="domcontentloaded")
 
     def measure(selector, delay=300, silence=False):

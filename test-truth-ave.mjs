@@ -6,6 +6,7 @@ import {readFileSync, writeFileSync, mkdtempSync, existsSync} from 'node:fs';
 import {join, resolve} from 'node:path';
 import {tmpdir} from 'node:os';
 import {pathToFileURL} from 'node:url';
+import {execFileSync} from 'node:child_process';
 import {sitePagePolicy, siteAssetPath, siteRedirect } from './src/site-assets.ts';
 
 // Floor modules are browser ES modules inside a CommonJS package: load copies as .mjs.
@@ -21,6 +22,29 @@ const C = await floor('truth-ave-core.js');
 await floor('gnc-apn-guidance.js'); await floor('bb-music.js'); // the city profiles import the overseas mix
 await floor('bb-store.js'); await floor('werewolf-tour.js'); const CITYMOD = await floor('truth-ave-city.js');
 const LOCAL_STREETS=await floor('local-city-streets.js'); await floor('london-crossings.js');
+test('Anchorage inventory retains only bounded, deduplicated street identities', () => {
+ assert.match(execFileSync(process.execPath, ['tools/street-atlas/build-anchorage-v21.mjs'], {encoding:'utf8'}),
+  /61 identities, 3 held, 100 source features/);
+ const inventory=readFileSync('docs/street-atlas/anc.csv','utf8');
+ assert.match(inventory, /^anc-w_whitney_rd,.*W Whitney Rd.*11050894907\|11050894909.*Identified only/m);
+ assert.doesNotMatch(inventory, /^anc-whitney_rd,/m);
+ assert.match(inventory, /^anc-e_6th_ave,.*Identified only/m);
+ assert.match(inventory, /^anc-w_6th_ave,.*Identified only/m);
+ assert.match(inventory, /^anc-ak_rte_1,.*Identity hold/m);
+});
+test('Anchorage 9th Avenue uses the exact Census vertices and distinct east/west names', () => {
+ const city = CITYMOD.CITIES.anc;
+ const extract = JSON.parse(readFileSync('docs/street-atlas/sources/anchorage-tiger2026.geojson', 'utf8'));
+ assert.equal(city.arterials.find(road => road.name === '9TH AVE').sourceReplaced, true);
+ const ways = LOCAL_STREETS.localCityWays.anc;
+ assert.deepEqual(ways.map(([,name]) => name), ['E 9TH AVE', 'W 9TH AVE']);
+ for (const [id,name,points] of ways) {
+  const record = extract.features.find(feature => feature.properties.LINEARID === id);
+  assert.equal(record.properties.FULLNAME.toUpperCase(), name);
+  assert.deepEqual(points, record.geometry.coordinates);
+ }
+ assert.deepEqual(ways[0][2][0], ways[1][2][0]);
+});
 await floor('truth-ave-humans.js'); await floor('estate-equine.js'); await floor('truth-ave-arsenal.js'); await floor('truth-ave-musclecar.js'); await floor('truth-ave-carphysics.js'); // modules other floor modules import
 await floor('i70-route.js'); await floor('aero-models.js'); await floor('aero-vehicles.js'); await floor('kc-grid.js'); await floor('kc-live.js'); await floor('kc-people.js'); await floor('howard-shift.js');
 
@@ -1842,7 +1866,9 @@ test('street atlas inventory separates identities from source evidence and retai
  assert.equal(v15.filter(row=>row.startsWith('como-')).length,5);
  assert.equal(v15.filter(row=>row.startsWith('jc-')).length,3);
  assert.ok(v15.every(row=>row.includes('Positive-length source overlap inside unchanged playable')));
- assert.equal(counted.length,5564);
+ assert.equal(counted.filter(row=>!row.endsWith(',v23')).length,5564,'retain every pre-v23 identity in the six original inventories');
+ assert.equal(counted.filter(row=>row.endsWith(',v23')).length,4,'four new mapped-corridor references in St. Louis');
+ assert.equal(counted.length,5568);
  const v4=rows.filter(row=>row.endsWith(',v4'));
  assert.equal(v4.length,127);
  const references=new Set(readFileSync(root+'overlaps.csv','utf8').trim().split('\n').slice(1).map(row=>row.split(',')[0]));
@@ -1970,6 +1996,40 @@ test('London v18 uses source-aligned pedestrian bridges without arterial lanes',
  const landmarks=readFileSync('axiom0-casino/floor/london-landmarks.js','utf8');
  assert.match(landmarks,/\.\.\.sourceLondonCrossings,\.\.\.sourceLondonFootbridges/);
  assert.doesNotMatch(landmarks,/MILLENNIUM BRIDGE · FOOT ONLY/);
+});
+
+test('London v19 classifies every remaining hold without pretending polygons or levels are centerlines', () => {
+ const source=JSON.parse(readFileSync('docs/street-atlas/sources/london-v19-ways-2026-12-23.json','utf8'));
+ assert.equal(source.license,'ODbL-1.0');
+ assert.equal(source.attribution,'OpenStreetMap contributors');
+ assert.equal(source.ways.length,59);
+ assert.equal(new Set(source.ways.map(way=>way.source_way_id)).size,59,'source ways are not duplicated');
+ assert.equal(new Set(source.ways.map(way=>way.street_key)).size,26,'ways and segments do not inflate identities');
+ assert.ok(source.ways.every(way=>way.source_url===`https://www.openstreetmap.org/way/${way.source_way_id}`));
+ assert.ok(source.ways.every(way=>way.source_timestamp&&way.version>0&&way.geometry.length>=2));
+ const evidence=readFileSync('docs/street-atlas/v19-london-holds.csv','utf8').trim().split('\n').slice(1);
+ assert.equal(evidence.length,59);
+ const reasons={
+  grade_separated_or_covered_way:6,
+  pedestrian_area_polygon:8,
+  steps_require_elevation_model:1,
+  scene_collision_hold:7,
+  covered_or_building_passage:4,
+ };
+ const keys=new Set(evidence.map(row=>row.split(',')[0]));
+ assert.equal(keys.size,26);
+ for(const [reason,count] of Object.entries(reasons))
+  assert.equal(new Set(evidence.filter(row=>row.includes(`,${reason},`)).map(row=>row.split(',')[0])).size,count,reason);
+ const inventory=readFileSync('docs/street-atlas/ldn.csv','utf8').trim().split('\n').slice(1);
+ for(const key of keys){
+  const row=inventory.find(item=>item.startsWith(key+','));
+  assert.ok(row,key+' remains in the deduplicated inventory');
+  assert.doesNotMatch(row,/street-like centerline/,key+' has an exact hold reason');
+  assert.match(row,/current OSM source metadata and geometry reviewed 2026-12-23/,key);
+ }
+ const fetcher=readFileSync('tools/street-atlas/fetch-london-v19-source.mjs','utf8');
+ assert.match(fetcher,/await sleep\(750\)/,'OSM API reads are serialized and delayed');
+ assert.match(fetcher,/attempt <= 3/,'transient source failures retry');
 });
 
 test('Columbia Tiger Spirits stays clear of the source-mapped Melbourne Street lane', () => {
