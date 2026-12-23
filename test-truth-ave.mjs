@@ -196,6 +196,7 @@ test('Soul-Ledger persists binds, the auction refunds the losing side, and only 
 });
 
 test('streetcars and buses are moving platforms: runners ride their roofs and get pushed clear', async () => {
+ await floor('bb-campaign.js');
  const T = await floor('truth-ave-transit.js');
  assert.ok(T.TRANSIT_ROUTES.some((r) => r.label === 'RIDEKC PROSPECT MAX'));
  const deck = {minX: -1.3, maxX: 1.3, minZ: -6, maxZ: 6, maxY: 3.2, vx: 0, vz: 9};
