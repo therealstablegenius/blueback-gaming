@@ -68,3 +68,9 @@ test('when the server object is down the site says why, and only in Cloudflare\'
   const u = whyDown(Error('secret key abc is wrong')); assert.equal(u.reason, 'unknown'); assert.ok(!JSON.stringify(u).includes('abc')); const r = outage(Error('Exceeded allowed rows written in Durable Objects free tier.'), Date.parse('2026-12-23T23:00:00Z')); console.error = log;
   assert.equal(r.status, 503); assert.equal(r.headers.get('Retry-After'), '3600'); assert.equal(untilReset(Date.parse('2026-12-23T18:00:00Z')), 21600);
 });
+test('polling the stage and balance writes nothing to the database, and is still limited', async () => {
+  const {MachineCore} = await import('./src/machine.ts'), {openStore} = await import('./local.mjs'), store = openStore(), writes = [], spy = {...store, exec: (q, ...a) => { if (/^\s*(INSERT|UPDATE|DELETE)/i.test(q)) writes.push(q); return store.exec(q, ...a); }, tx: (f) => store.tx(f)};
+  const core = new MachineCore(spy, 'k'.repeat(32)), get = () => core.fetch(new Request('https://x.test/api/stage/queue', {headers: {'CF-Connecting-IP': '192.0.2.7'}})); writes.length = 0;
+  for (let i = 0; i < 90; i++) assert.equal((await get()).status, 200); assert.deepEqual(writes, []); assert.equal((await get()).status, 429);
+  core.limit('arcade-auth-name:a', 6); assert.ok(writes.length, 'sign-in limits still go in the database');
+});
