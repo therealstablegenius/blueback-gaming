@@ -188,7 +188,7 @@ test('I-70 downtown streets: invented, clear of the road and the buildings, one 
  const game=readFileSync(floor+'i70.js','utf8');assert.ok(game.includes('createDowntown({ THREE, NIGHT, scene,')&&game.includes('[...downtown.trees]'));assert.ok(readFileSync('deploy/build-casino.mjs','utf8').includes("'i70-downtown.js'"));
 });
 test('I-70 season: the Kansas City date decides, cedars stay green, summer is the old look, looks only',async()=>{
- const floor='axiom0-casino/floor/',src=readFileSync(floor+'i70-season.js','utf8'),one=(f)=>import('data:text/javascript;base64,'+readFileSync(floor+f).toString('base64')),{seasonFor,SEASONS}=await one('i70-season.js'),T=await one('i70-trees.js'),{kcClock}=await import('./axiom0-casino/floor/kc-sky.js');
+ const floor='axiom0-casino/floor/',src=readFileSync(floor+'i70-season.js','utf8'),asData=(f)=>'data:text/javascript;base64,'+Buffer.from(readFileSync(floor+f,'utf8').replace(/from '\.\/([\w-]+\.js)'/g,(_,n)=>`from '${asData(n)}'`)).toString('base64'),one=(f)=>import(asData(f)),{seasonFor,SEASONS}=await one('i70-season.js'),T=await one('i70-trees.js'),{kcClock}=await one('kc-sky.js');
  assert.doesNotMatch(src,/Math\.random|fetch\(|localStorage|\bst\.|import |new Date|Date\.now/);
  for(const [iso,name] of [['2026-12-23','winter'],['2027-01-01','winter'],['2028-02-29','winter'],['2027-04-04','winter'],['2027-04-05','spring'],['2027-05-09','spring'],['2027-05-10','summer'],['2027-07-04','summer'],['2027-10-09','summer'],['2027-10-10','fall'],['2027-11-24','fall'],['2027-11-25','winter']])assert.equal(seasonFor(kcClock(new Date(iso+'T18:00:00Z')).date).name,name,iso);
  assert.equal(seasonFor(kcClock(new Date('2027-04-05T03:00:00Z')).date).name,'winter','still April 4 in Kansas City');
