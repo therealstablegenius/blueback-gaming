@@ -24,6 +24,7 @@ import { CitySigns } from './kc-signs.js';
 import { DistrictPanel } from './kc-third.js';
 import { Player } from './bb-player.js';
 import { Tour } from './kc-tour.js';
+import { mountMunicipalPanel } from './kc-municipal-panel.js';
 import { HonkCorner } from './kc-honk.js';
 import { mapMaterials, mapSurfaceUV, createSurfaceLOD } from './kc-map-materials.js';
 import { LiveCity, StreetFurniture, kcMaterials, DISTRICTS, findPlace, tileAt, onGrid, KC_CREDIT } from './kc-live.js';
@@ -200,6 +201,8 @@ $('time').addEventListener('click', () => setTime(time + 1));
 $('dash-btn').addEventListener('click', () => dash.toggle());
 // The 3rd District tab, the music player, Dash and People share the same corner: opening one closes the others.
 $('third-btn').addEventListener('click', () => { third.show(); if (third.open) { dash.toggle(false); souls.toggle(false); player.show(false); } });
+const municipal = mountMunicipalPanel({button:$('municipal-btn'),panel:$('municipal'),reminderHost:$('municipal-reminder'),storage:{getItem:k=>localStorage.getItem(k),setItem:(k,v)=>localStorage.setItem(k,v)},getMinute:()=>Math.floor(souls.world.minute),onOpen:()=>{clearInput(); tour.show(false); dash.toggle(false); souls.toggle(false); third.show(false); player.show(false); $('card').hidden=true;}});
+for(const id of ['tour-btn','third-btn','music-btn','dash-btn','souls-btn']) $(id).addEventListener('click',()=>municipal.hide());
 $('tour-btn').addEventListener('click', () => tour.show()); tour.onShow = (on) => { $('tour-btn').setAttribute('aria-pressed', on); if (on) { dash.toggle(false); souls.toggle(false); third.show(false); player.show(false); $('card').hidden = true; } }; tour.onCount = (n) => { $('tour-btn').textContent = n > 1 ? `History Tour \u00b7 ${n} here` : 'History Tour'; }; tour.duck = (on) => { if (player.on) player.cmd('setVolume', [on ? Math.round(player.volume * 0.25) : player.volume]); }; tour.onCar = () => { $('garage').textContent = GARAGE[drive.pick].name; };
 $('third-btn').addEventListener('click', () => { if (third.open) tour.show(false); }); $('music-btn').addEventListener('click', () => { if (!$('player').hidden) tour.show(false); });
 $('music-btn').addEventListener('click', () => { player.show(); if (!$('player').hidden) { dash.toggle(false); souls.toggle(false); third.show(false); } });
@@ -225,7 +228,7 @@ $('in-btn').addEventListener('click', () => (cam.mode === 'orbit' ? say('Walk or
 $('photo').addEventListener('click', () => { photos = !photos; $('photo').setAttribute('aria-pressed', photos); scene.traverse((o) => { if (o.userData.ground) shade(o); }); });
 $('card-x').addEventListener('click', () => { $('card').hidden = true; });
 $('credit').textContent = KC_CREDIT + ' · Hills and photos: USGS. Roofs, porches, colors and street widths are ours.';
-addEventListener('keydown', (e) => { if (Inside.active || Dock.active || /^(INPUT|TEXTAREA)$/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return; if (e.target.closest?.('.kc-actions') && /^(ArrowLeft|ArrowRight)$/.test(e.code)) return; if (e.code === 'Space' && e.target.tagName === 'BUTTON') return; if (e.code === 'KeyE' && cam.mode !== 'orbit') { enterNear(); return; } keys.add(e.code); if (e.code === 'KeyF') setMode(cam.mode === 'fly' ? 'orbit' : 'fly'); if (e.code === 'KeyT') setTime(time + 1); const n = /^Digit([1-9])$/.exec(e.code); if (n) { const d = DISTRICTS[n[1] - 1]; go(d.lat, d.lon, d.name); } if (e.code === 'Space' && e.target.tagName !== 'BUTTON') e.preventDefault(); });
+addEventListener('keydown', (e) => { if (Inside.active || Dock.active || e.target.closest?.('#municipal') || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return; if (e.target.closest?.('.kc-actions') && /^(ArrowLeft|ArrowRight)$/.test(e.code)) return; if (e.code === 'Space' && e.target.tagName === 'BUTTON') return; if (e.code === 'KeyE' && cam.mode !== 'orbit') { enterNear(); return; } keys.add(e.code); if (e.code === 'KeyF') setMode(cam.mode === 'fly' ? 'orbit' : 'fly'); if (e.code === 'KeyT') setTime(time + 1); const n = /^Digit([1-9])$/.exec(e.code); if (n) { const d = DISTRICTS[n[1] - 1]; go(d.lat, d.lon, d.name); } if (e.code === 'Space' && e.target.tagName !== 'BUTTON') e.preventDefault(); });
 addEventListener('keyup', (e) => keys.delete(e.code));
 const clearInput = () => { keys.clear(); touchKeys.clear(); };
 addEventListener('blur', clearInput); document.addEventListener('visibilitychange', () => { if (document.hidden) clearInput(); });
@@ -338,7 +341,7 @@ function frame(now) {
   }
   const x = cam.x, z = cam.z; city.update(x, z); updateSurfaceLOD();
   const me = cam.mode === 'ride' ? { x: cam.px, z: cam.pz, low: false } : cam.mode === 'walk' || cam.mode === 'drive' ? { x: cam.px, z: cam.pz, low: true } : cam.mode === 'fly' ? { x: craft.x, z: craft.z, low: craft.y - floorY < 18 } : { x: cam.x, z: cam.z, low: false };
-  dash.update(dt, me); souls.update(dt, me); shops.update(dt, me); traffic.group.visible = cam.mode !== 'orbit' || cam.dist < 600; if (traffic.group.visible) traffic.update(dt, me);
+  dash.update(dt, me); souls.update(dt, me); municipal.tick(); shops.update(dt, me); traffic.group.visible = cam.mode !== 'orbit' || cam.dist < 600; if (traffic.group.visible) traffic.update(dt, me);
   people.mesh.visible = cam.mode !== 'orbit' || cam.dist < 320; if (people.mesh.visible) people.update(dt, x, z);
   tour.update(dt, { x: me.x, z: me.z, y: cam.mode === 'orbit' ? cam.y : cam.py }, ridden ? ridden.yaw : cam.yaw);   signs.group.visible = cam.mode !== 'orbit' || cam.dist < 900; if (signs.group.visible) signs.update(dt, x, z); honk.update(dt, x, z); third.update(dt);
   const reach = (city.ring + 0.5) * 435; scene.fog.near = reach * 0.62 + (cam.mode === 'orbit' ? cam.dist * 0.7 : 0); scene.fog.far = reach * 1.02 + (cam.mode === 'orbit' ? cam.dist * 0.7 : 0);
