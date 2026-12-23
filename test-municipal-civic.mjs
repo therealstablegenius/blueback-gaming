@@ -1,0 +1,25 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {Municipal as M} from './axiom0-casino/floor/kc-municipal-core.js';
+import {crewSnapshots,tourView} from './axiom0-casino/floor/kc-municipal-view-model.js';
+test('bounded civic replay',()=>{
+ const D=1440, fri=4*D+540,sat=5*D+540;
+ assert.equal(M.crewAt('waste',fri).phase,'off-duty');
+ assert.equal(M.crewAt('waste',sat).phase,'field-service');
+ assert.equal(M.crewAt('waste',sat+7*D).phase,'off-duty');
+ assert.equal(M.crewAt('waste',fri+7*D).phase,'field-service');
+ assert.equal(M.sessions('waste',fri).some(s=>s.start<5*D),false);
+ assert.equal(M.sessions('waste',fri).some(s=>s.start>=5*D&&s.start<6*D),false);
+ assert.equal(M.reserve(M.empty(),'waste',fri,fri-1).ok,false);
+ assert.equal(M.reserve(M.empty(),'water',fri,fri-1).ok,true);
+ assert.equal(crewSnapshots(sat).find(c=>c.department==='waste').civicContext.id,'holiday-waste-2026');
+ assert.equal(crewSnapshots(sat,'ldn').length,0);
+ assert.equal(M.civicContext('parks',NaN),null);
+ assert.equal(M.civicContext('parks',7*D),null);
+ assert.equal(M.civicContext('fire',11*D),null);
+ assert.equal(M.civicContext('waste',sat).source.startsWith('https://www.kcmo.gov/'),true);
+ assert.equal(tourView(M.empty(),'waste',fri).civicNotice.id,'holiday-waste-2026');
+ assert.equal(tourView(M.empty(),'waste',14*D).civicNotice,null);
+ assert.equal(M.civicEvents.length,3);
+ assert.equal(M.civicEvents.every(e=>e.synthetic&&e.source.startsWith('https://')),true);
+});
