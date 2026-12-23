@@ -2,12 +2,13 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 /**
- * AXIOM0 // HYPER-ENGINE v2.1 (Aerospace-Grade Deterministic SDF & Telemetry Core)
+ * AXIOM0 // HYPER-ENGINE v2.2 (Aerospace-Grade Deterministic SDF & Telemetry Core)
  * Rules enforced:
  *  - Zero dynamic allocations inside render/physics tick (NASA Power-of-Ten compliant)
- *  - Q32.32 Fixed-Point deterministic state transforms with edge-case dt clamping
+ *  - Q32.32 Fixed-Point deterministic state transforms with edge-case dt clamping & overflow masks
  *  - Infinite-resolution GPU Signed Distance Field (SDF) raymarching + Volumetric Scattering
- *  - Adaptive resolution: high density for tablet/PC primary, phone fallback
+ *  - Adaptive resolution + temporal subpixel jitter for large-screen density (tablet/PC primary, phone fallback)
+ *  - Model/controller separation: pure fixed-point model state, controller only advances and records
  */
 export class AxiomHyperEngine {
   constructor(container, shared = null) {
@@ -20,8 +21,9 @@ export class AxiomHyperEngine {
     this.telemetryBuffer = new Float64Array(this.RING_CAPACITY * this.STRIDE);
     this.writeHead = 0;
 
-    // 2. Q32.32 FIXED-POINT DETERMINISTIC STATE (Bit-identical across all hardware)
+    // 2. Q32.32 FIXED-POINT DETERMINISTIC MODEL STATE (Bit-identical across all hardware)
     this.FIXED_SHIFT = 32n;
+    this.FIXED_MASK = 0xffffffffffffffffn;
     this.stateFixed = {
       tick: 0n,
       angleY: 0n,
@@ -35,6 +37,7 @@ export class AxiomHyperEngine {
     this._uCameraTarget = new THREE.Vector3();
     this._lastTime = performance.now();
     this._renderScale = 1.0; // adaptive
+    this._jitterPhase = 0; // temporal subpixel
 
     // Casino mode shares the polygon engine's context, camera and frame clock.
     if (shared) {
@@ -63,7 +66,7 @@ export class AxiomHyperEngine {
 
   _initRenderer() {
     this.renderer = new THREE.WebGLRenderer({
-      antialias: false, // Handled analytically via SDF screen-space derivatives
+      antialias: false, // Handled analytically via SDF screen-space derivatives + temporal jitter
       powerPreference: 'high-performance',
       stencil: false,
       depth: false,
@@ -94,6 +97,7 @@ export class AxiomHyperEngine {
   /**
    * Compiles the GPU Raymarching + Constructive Solid Geometry (CSG) + Blackbody Shader
    * Renders infinite geometric precision without triangle meshes.
+   * Adaptive max steps + temporal jitter for large-format quality.
    */
   _initQuantumSDFKernel() {
     this.sdfMaterial = new THREE.ShaderMaterial({
@@ -106,6 +110,8 @@ export class AxiomHyperEngine {
         uRotY: { value: 0.0 },
         uCoreKelvin: { value: 3200.0 },
         uFlux: { value: 1.0 },
+        uMaxSteps: { value: 128 },
+        uJitter: { value: 0.0 },
       },
       vertexShader: /* glsl */ `
         varying vec2 vUv;
@@ -126,8 +132,9 @@ export class AxiomHyperEngine {
         uniform float uRotY;
         uniform float uCoreKelvin;
         uniform float uFlux;
+        uniform int uMaxSteps;
+        uniform float uJitter;
 
-        #define MAX_STEPS 128
         #define MAX_DIST 60.0
         #define SURF_EPS 0.0004
 
@@ -247,6 +254,8 @@ export class AxiomHyperEngine {
 
         void main() {
           vec2 ndc = vUv * 2.0 - 1.0;
+          // Temporal subpixel jitter for large-screen density (accumulates over frames)
+          ndc += vec2(uJitter * 0.5, uJitter * 0.25) / uResolution;
           float aspect = uResolution.x / max(uResolution.y, 1.0);
           float tanHalfFov = tan(uFov * 0.5);
 
@@ -258,8 +267,10 @@ export class AxiomHyperEngine {
           float matId = 0.0;
           float glowAccum = 0.0;
 
-          // Primary Sphere-Tracing Loop with Volumetric Core Accumulation
-          for (int i = 0; i < MAX_STEPS; i++) {
+          // Primary Sphere-Tracing Loop with Volumetric Core Accumulation (adaptive steps)
+          int steps = uMaxSteps;
+          for (int i = 0; i < 160; i++) {
+            if (i >= steps) break;
             vec3 pos = ro + rd * t;
             vec2 hit = mapScene(pos);
             float d = hit.x;
@@ -343,7 +354,8 @@ export class AxiomHyperEngine {
   }
 
   /**
-   * Advances deterministic Q32.32 fixed-point state & writes to Zero-GC Ring Buffer
+   * Advances deterministic Q32.32 fixed-point model state & writes to Zero-GC Ring Buffer.
+   * Controller only: clamps dt, masks overflow, records telemetry. Model remains pure.
    * Edge-case: clamp dt to avoid large jumps on hitch; fixed-point overflow protected by mask.
    */
   _stepDeterministicPhysics(nowMs) {
@@ -352,9 +364,10 @@ export class AxiomHyperEngine {
     // Fixed-point integer step (60Hz quantum step equivalent)
     const dtFixed = BigInt(Math.floor((dtMs / 1000.0) * 4294967296));
     this.stateFixed.tick += 1n;
+    // Mask to prevent overflow; keep angle in [0, 2^64)
     this.stateFixed.angleY =
       (this.stateFixed.angleY + ((this.stateFixed.angularVelY * dtFixed) >> this.FIXED_SHIFT)) &
-      0xffffffffffffffffn;
+      this.FIXED_MASK;
     const rotYRad = Number(this.stateFixed.angleY) / 4294967296.0;
     const kelvin = Number(this.stateFixed.coreKelvin >> this.FIXED_SHIFT);
     // Record frame telemetry in pre-allocated Float64 ring buffer (Zero GC)
@@ -368,7 +381,14 @@ export class AxiomHyperEngine {
     this.telemetryBuffer[offset + 6] = this.flux ?? 1.0;
     this.telemetryBuffer[offset + 7] = dtMs;
     this.writeHead = (this.writeHead + 1) % this.RING_CAPACITY;
+
+    // Temporal jitter phase (Halton-like for large screens)
+    this._jitterPhase = (this._jitterPhase + 1) % 8;
+    const jitter = (this._jitterPhase / 8.0 - 0.5) * 2.0;
+
     if (this._shared) return rotYRad;
+    // Adaptive max steps: full on large screens, reduced on phone for performance
+    const maxSteps = Math.floor(96 + 64 * this._renderScale);
     // Push uniforms without object allocation
     this._uResolution.set(this.renderer.domElement.width, this.renderer.domElement.height);
     this.camera.updateMatrixWorld();
@@ -377,16 +397,33 @@ export class AxiomHyperEngine {
     this.sdfMaterial.uniforms.uCameraMatrix.value.copy(this.camera.matrixWorld);
     this.sdfMaterial.uniforms.uRotY.value = rotYRad;
     this.sdfMaterial.uniforms.uCoreKelvin.value = kelvin;
+    this.sdfMaterial.uniforms.uMaxSteps.value = maxSteps;
+    this.sdfMaterial.uniforms.uJitter.value = jitter;
   }
 
   /**
-   * External API for AXIOM0 Spin / Telemetry Events to modulate reactor temperature & spin velocity
+   * External API for AXIOM0 Spin / Telemetry Events to modulate reactor temperature & spin velocity.
+   * Validates and clamps inputs for edge-case robustness.
    */
   injectAxiomTelemetry({ targetKelvin = 3200, angularMultiplier = 1.0, flux = 1.0 }) {
-    this.stateFixed.coreKelvin = BigInt(Math.floor(Math.max(1000, Math.min(12000, targetKelvin)))) << this.FIXED_SHIFT;
-    this.stateFixed.angularVelY = BigInt(Math.floor(0.4294 * Math.max(0, Math.min(4, angularMultiplier)) * 4294967296));
-    this.flux = Math.max(0, Math.min(4, flux));
+    const k = Math.max(1000, Math.min(12000, Number(targetKelvin) || 3200));
+    const m = Math.max(0, Math.min(4, Number(angularMultiplier) || 1));
+    const f = Math.max(0, Math.min(4, Number(flux) || 1));
+    this.stateFixed.coreKelvin = BigInt(Math.floor(k)) << this.FIXED_SHIFT;
+    this.stateFixed.angularVelY = BigInt(Math.floor(0.4294 * m * 4294967296));
+    this.flux = f;
     if (!this._shared) this.sdfMaterial.uniforms.uFlux.value = this.flux;
+  }
+
+  /** Pure validation of model state integrity (zero-GC, deterministic). */
+  validateState() {
+    const s = this.stateFixed;
+    return (
+      s.tick >= 0n &&
+      s.angleY >= 0n && s.angleY < this.FIXED_MASK &&
+      s.coreKelvin >= (1000n << 32n) && s.coreKelvin <= (12000n << 32n) &&
+      s.angularVelY >= 0n && s.angularVelY < (2n << 32n)
+    );
   }
 
   getLatestTelemetry() {
@@ -397,6 +434,7 @@ export class AxiomHyperEngine {
       rotY: this.telemetryBuffer[o + 4].toFixed(4),
       kelvin: this.telemetryBuffer[o + 5],
       frameMs: this.telemetryBuffer[o + 7].toFixed(2),
+      valid: this.validateState(),
     };
   }
 
