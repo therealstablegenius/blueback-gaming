@@ -12,7 +12,7 @@ export function station(z) {
 }
 
 /** Triangles with a colour at each corner, collected by material. */
-class Shape {
+export class Shape {
   constructor() { this.p = []; this.n = []; this.c = []; }
   tri(a, b, c, col, na, nb, nc) { if (!na) { const u = b.map((v, i) => v - a[i]), w = c.map((v, i) => v - a[i]), m = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]], l = Math.hypot(...m); if (l < 1e-9) return; na = nb = nc = m.map((v) => v / l); } this.p.push(...a, ...b, ...c); this.n.push(...na, ...nb, ...nc); this.c.push(...col, ...col, ...col); }
   quad(a, b, c, d, col) { this.tri(a, b, c, col); this.tri(a, c, d, col); }
@@ -37,7 +37,7 @@ class Shape {
     for (let i = 0; i <= sides; i++) { const t = i / sides * Math.PI * 2, n = u.map((q, k) => q * Math.cos(t) + v[k] * Math.sin(t)); P[0].push(n.map((q, k) => a[k] + q * r)); P[1].push(n.map((q, k) => b[k] + q * r)); } this.sheet(P, col, true);
   }
 }
-const lin = (hex) => [16, 8, 0].map((s) => { const v = (hex >> s & 255) / 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; });
+export const lin = (hex) => [16, 8, 0].map((s) => { const v = (hex >> s & 255) / 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; });
 
 function hull(S, C, seg) {
   const { gloss, matte } = S, zs = Array.from({ length: seg + 1 }, (_, i) => mix(HULL.aft, HULL.bow, 1 - (1 - i / seg) ** 1.25)), st = zs.map(station);
@@ -88,4 +88,20 @@ export function buildRiverBoat({ THREE, small = false, howard = false }) {
   const g = new THREE.Group(), mats = { gloss: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.2, metalness: 0 }), matte: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.75 }), metal: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.22, metalness: 0.9 }), glass: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.05, transparent: true, opacity: 0.22, depthWrite: false, side: THREE.DoubleSide }), lamp: new THREE.MeshBasicMaterial({ vertexColors: true }) };
   let triangles = 0; for (const [k, s] of Object.entries(S)) { const geo = new THREE.BufferGeometry(); for (const [n, a] of [['position', s.p], ['normal', s.n], ['color', s.c]]) geo.setAttribute(n, new THREE.Float32BufferAttribute(a, 3)); const m = new THREE.Mesh(geo, mats[k]); m.name = `river-boat-${k}`; m.castShadow = k !== 'glass' && k !== 'lamp'; m.receiveShadow = k !== 'lamp'; g.add(m); triangles += s.p.length / 9; }
   g.userData.triangles = triangles; return g;
+}
+
+/**
+ * "THE LEDGER", Howard's own lettering (red Georgia on black, as it always was), big enough to read: along both sides of the hull, on a board across the
+ * back of the T-top, above the engines, and on one facing forward. One mesh. Measured in the boat's own metres.
+ */
+export function ledgerName({ THREE, small = false }) {
+  const w = small ? 512 : 1024, h = w / 4, c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); g.fillStyle = '#000'; g.fillRect(0, 0, w, h / 2); g.fillStyle = '#c21'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  for (const [y, size] of [[h * 0.255, 0.4], [h * 0.755, 0.44]]) { g.font = `bold ${h * size}px Georgia, "Times New Roman", serif`; const k = Math.min(1.5, w * 0.94 / g.measureText('THE LEDGER').width); g.save(); g.translate(w / 2, y); g.scale(k, 1); g.fillText('THE LEDGER', 0, 0); g.restore(); }
+  const map = new THREE.CanvasTexture(c); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = small ? 2 : 8;
+  const p = [], uv = [], idx = [], quad = (P, v0, v1) => { const n = P.length, o = p.length / 3; P.forEach(([a, b], i) => { p.push(...a, ...b); uv.push(i / (n - 1), v0, i / (n - 1), v1); if (i) { const k = o + i * 2; idx.push(k - 2, k, k - 1, k, k + 1, k - 1); } }); };
+  const side = (z, f, sd) => { const s = station(z); return [sd * (mix(s.chineW, s.sheerW, f ** 0.72 * 0.94 + f * 0.06) + 0.025), mix(s.chineY, s.sheerY, f), z]; }; // follows the hull, just off it
+  for (const sd of [-1, 1]) quad(Array.from({ length: 9 }, (_, i) => { const z = sd > 0 ? mix(1.9, -4.9, i / 8) : mix(-4.9, 1.9, i / 8); return [side(z, 0.2, sd), side(z, 0.93, sd)]; }), 0, 0.5);
+  const top = HULL.sole + 2.74, W = 1.5, H = 0.72; quad([[[W, top, -1.78], [W, top + H, -1.72]], [[-W, top, -1.78], [-W, top + H, -1.72]]].slice(), 0.5, 1); quad([[[-W, top, -1.66], [-W, top + H, -1.7]], [[W, top, -1.66], [W, top + H, -1.7]]], 0.5, 1);
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); geo.setIndex(idx);
+  const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map, alphaTest: 0.5 })); m.name = 'river-ledger'; return m;
 }

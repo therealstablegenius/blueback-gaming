@@ -70,6 +70,12 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #0a1418; col
   body #ez-nav .ezn-arrow { transition: none; }
 }
 /* At compact desktop widths the dialogue card would cover navigation/fuel. */
-@media (pointer: fine) and (max-width: 1150px) {
+@media (pointer: fine) and (max-width: 1240px) {
   body #ez-nav { top: 140px; }
+  .rr-howard { top: 256px; }
+}
+/* Wider than that the card stays up beside the GPS line, so the line wraps before it reaches the card. */
+@media (pointer: fine) and (min-width: 1241px) and (max-width: 1700px) {
+  .rr-gps { box-sizing: border-box; max-width: calc(50vw - 288px); }
+  .rr-next { top: 102px; }
 }
