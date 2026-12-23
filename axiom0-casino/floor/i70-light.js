@@ -13,6 +13,9 @@ export const LAMPS = Object.freeze({
 export const lampsOf = (kind) => kind === 'tractor' ? LAMPS.truck : kind === 'sedan' || kind === 'patrol' ? LAMPS.car : LAMPS.tall;
 /** How much plain light each kind of patch adds on top. */
 const WASH = { beam: 0.13, red: 0.13, town: 0.2 };
+/** Your own dipped beams on phones and the low setting: the same patch laid three times, [across, along, start, strength]. A long narrow throw,
+ *  a wide near spread that finds both lane lines, and a faint far reach. */
+export const OWN = Object.freeze([[9, 38, 0.1, 1], [17, 30, -0.6, 0.85], [21, 62, 2, 0.6]]);
 const clamp = (v) => Math.max(0, Math.min(1, v)), smooth = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
 
 /** How bright a dipped-headlight patch is at (u across 0..1, v 0 at the bumper .. 1 far end): two lamps that merge into one. */
@@ -58,7 +61,7 @@ export function createNightLight({ THREE, scene, max, small = false }) {
   const group = new THREE.Group(); group.name = 'i70-night-light'; scene.add(group);
   const batch = (name, g, material, count) => { const m = new THREE.InstancedMesh(g, material, count); m.name = 'i70-' + name; m.frustumCulled = false; m.renderOrder = 3; m.setColorAt(0, new THREE.Color(0, 0, 0)); m.count = 0; group.add(m); return m; };
   const ahead = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2).rotateY(Math.PI).translate(0, 0, 0.5); // v = 0 at the bumper
-  const beams = batch('beams', ahead, soft(paint(64, 128, beamAt), flat), max * 2), reds = batch('red-pools', new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), soft(round, flat), max + 1), glows = batch('lamp-glows', new THREE.PlaneGeometry(1, 1), soft(round), max * 4);
+  const beams = batch('beams', ahead, soft(paint(64, 128, beamAt), flat), max * 2 + OWN.length), reds = batch('red-pools', new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), soft(round, flat), max + 1), glows = batch('lamp-glows', new THREE.PlaneGeometry(1, 1), soft(round), max * 4);
   /** Dark tarmac times anything is still dark: the same patches again, thinly, as plain added light. They share their numbers. */
   const wash = (m, k) => { const w = new THREE.InstancedMesh(m.geometry, soft(m.material.map, thin({})), 1); w.material.color.setRGB(k, k, k); w.instanceMatrix = m.instanceMatrix; w.instanceColor = m.instanceColor; w.name = m.name + '-wash'; w.frustumCulled = false; w.renderOrder = 3; group.add(w); return w; };
   const washes = [[beams, wash(beams, WASH.beam)], [reds, wash(reds, WASH.red)]];
@@ -77,6 +80,8 @@ export function createNightLight({ THREE, scene, max, small = false }) {
     },
     /** Your own tail lamps on the road behind you. */
     own(matrix, back, braking) { const r = braking ? 0.9 : 0.4; lay(reds, matrix, 0, back - 2, 4.4, 6.5, r, r * 0.04, r * 0.03); },
+    /** Your own headlights on the road ahead (phones and the low setting; the detailed road is lit well enough by the lamp itself). */
+    ahead(matrix, front) { for (const [wide, long, from, k] of OWN) lay(beams, matrix, 0, front + from, wide, long, k, k * 0.93, k * 0.8); },
     end() { for (const m of [beams, reds, glows]) if ((m.visible = m.count > 0)) m.instanceMatrix.needsUpdate = m.instanceColor.needsUpdate = true; for (const [m, w] of washes) { w.count = m.count; w.visible = m.visible; } },
     towns(sites, groups) {
       const material = soft(round, { vertexColors: true, side: THREE.DoubleSide, ...flat }), haze = soft(round, thin({ vertexColors: true, side: THREE.DoubleSide })); haze.color.setRGB(WASH.town, WASH.town, WASH.town);
