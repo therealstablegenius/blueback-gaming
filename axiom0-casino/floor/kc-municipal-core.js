@@ -16,18 +16,35 @@ function makeMunicipalCore() {
   const dayStart=n=>Math.floor(n/DAY)*DAY;
   const minute=n=>n%DAY;
   const weekday=n=>Math.floor(n/DAY)%7<5; // simulation day zero is Monday; no system clock or timezone dependency
+  // Historical civic replay; simulated day 0 is Monday December 21, 2026.
+  const civicEvents=Object.freeze([
+    Object.freeze({id:"holiday-waste-2026",date:"2026-12-25",reviewed:"2026-12-23",source:"https://www.kcmo.gov/Home/Components/Calendar/Event/6199/2230?sortn=EDate",fact:"Citywide Friday trash and recycling collection moves from December 25 to December 26.",synthetic:true}),
+    Object.freeze({id:"budget-input-2026",date:"2026-12-05",reviewed:"2026-12-23",source:"https://www.kctv5.com/2026/12/05/kansas-city-asks-residents-help-set-budget-priorities-amid-140-million-shortfall/?outputType=amp",fact:"The City sought resident input on next year's budget amid a projected shortfall.",synthetic:true}),
+    Object.freeze({id:"health-outreach-2026",date:"2026-12-15",reviewed:"2026-12-23",source:"https://www.publicnow.com/view/ACA61A4B7F63837ECFCC7C6F9DBCA72EDBF861FC",fact:"Health Department announced outreach ahead of Medicaid changes; the state determines eligibility.",synthetic:true})
+  ]);
+  const replayDay=n=>Math.floor(n/DAY);
+  const serviceDay=(id,n)=>id==="waste"&&replayDay(n)===4?false:id==="waste"&&replayDay(n)===5?true:weekday(n);
+  function civicContext(id,n) {
+    if(!lookup(id)||!validMinute(n))return null;
+    const day=replayDay(n);
+    if(id==="waste"&&day<=5)return {...civicEvents[0],line:day===5?"Saturday catch-up in our simulated neighborhood. Keep the collection path clear.":day===4?"No collection today in this holiday replay. Friday collection moves to Saturday.":"Holiday reminder: Friday collection moves to Saturday."};
+    if(day<7&&["parks","works","water"].includes(id))return {...civicEvents[1],line:"People have been talking about next year's city budget. In this simulation we keep basic services moving and listen to what residents need."};
+    if(day<11&&["fire","police","animal"].includes(id))return {...civicEvents[2],line:"Neighbors have questions about upcoming health coverage changes. The public information page is kcmo.gov/medicaid; eligibility decisions belong to the state."};
+    return null;
+  }
   function crewAt(id,now) {
     const d=lookup(id);if(!d||!validMinute(now))return null;
-    const m=minute(now),work=weekday(now)&&m>=d.begin&&m<d.end;
+    const context=civicContext(id,now);
+    const m=minute(now),work=serviceDay(id,now)&&m>=d.begin&&m<d.end;
     let phase="off-duty";
     if(work) phase=m<d.begin+30?"briefing":m>=d.end-30?"return":m>=720&&m<750?"meal":"field-service";
-    else if(weekday(now)&&m>=d.begin-30&&m<d.begin)phase="commute";
-    return {id:"crew-"+id,guide:d.guide,vehicle:d.vehicle,phase,working:work,dialogue:work?(phase==="field-service"?d.topics[Math.floor((m-d.begin)/60)%d.topics.length]:phase==="meal"?"Taking a meal break.":phase==="briefing"?"Preparing for the simulated shift.":"Finishing the simulated shift."):"Off duty in this simulation.",synthetic:true};
+    else if(serviceDay(id,now)&&m>=d.begin-30&&m<d.begin)phase="commute";
+    return {id:"crew-"+id,guide:d.guide,vehicle:d.vehicle,phase,working:work,dialogue:work?(phase==="field-service"?(context&&Math.floor((m-d.begin)/60)%2===0?context.line:d.topics[Math.floor((m-d.begin)/60)%d.topics.length]):phase==="meal"?"Taking a meal break.":phase==="briefing"?"Preparing for the simulated shift.":"Finishing the simulated shift."):"Off duty in this simulation.",civicContext:context,synthetic:true};
   }
   function sessions(id,now) {
     const d=lookup(id);if(!d||!validMinute(now))return [];
     const out=[];
-    for(let i=0;i<14;i++){const day=dayStart(now)+i*DAY;if(!weekday(day))continue;
+    for(let i=0;i<14;i++){const day=dayStart(now)+i*DAY;if(!weekday(day)||!serviceDay(id,day))continue;
       for(const m of [540,780]){const start=day+m;if(start>=now&&start<=now+HORIZON&&m>=d.begin+30&&m+d.duration<=d.end-30)out.push({id:id+":"+start,department:id,start,end:start+d.duration,guide:d.guide,vehicle:d.vehicle,synthetic:true});}}
     return out;
   }
@@ -72,6 +89,6 @@ function makeMunicipalCore() {
     if(!validMinute(now)||!b||b.status!=="reserved"||now<b.start||now>=b.end)return fail(state,"outside-session");
     return fail(state,"route-not-verified");
   }
-  return {catalog,crewAt,sessions,empty,restore,reserve,cancel,reschedule,reminder,start};
+  return {catalog,civicEvents,civicContext,crewAt,sessions,empty,restore,reserve,cancel,reschedule,reminder,start};
 }
 export const Municipal = makeMunicipalCore();
