@@ -1,7 +1,7 @@
 """Records Ezmerelda's tour lines with the voice she already has (Kokoro 82M v1.0, af_heart). Only recordings ship.
 pip install kokoro-onnx soundfile; get kokoro-v1.0.onnx and voices-v1.0.bin from the kokoro-onnx releases on GitHub, then:
   node deploy/tour-lines.mjs > lines.json && python3 deploy/tour-voice.py lines.json <model folder>
-Makes 48 kHz mono MP3s at 96 kbps, -16 LUFS, peaks under -1.5 dBTP. Skips lines already recorded, removes ones no longer said."""
+Makes 48 kHz mono MP3s at 96 kbps, -19 LUFS, peaks held near -2 dB. Skips lines already recorded, removes ones no longer said."""
 import json, os, re, subprocess, sys, tempfile
 import numpy as np, soundfile as sf
 from kokoro_onnx import Kokoro
@@ -20,6 +20,6 @@ for n, (name, text) in enumerate(lines.items()):
     with tempfile.NamedTemporaryFile(suffix='.wav') as w:
         sf.write(w.name, a, sr, subtype='FLOAT')
         lv = re.search(r'\{[^{}]+\}\s*$', subprocess.run(['ffmpeg', '-hide_banner', '-i', w.name, '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr); m = json.loads(lv.group(0))
-        gain = min(-16 - float(m['input_i']), -1.5 - float(m['input_tp']))  # one plain level change, so nothing pumps or clips
-        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', w.name, '-af', f'volume={gain}dB,aresample=48000:resampler=swr:filter_size=64:cutoff=0.97', '-ac', '1', '-c:a', 'libmp3lame', '-b:a', '96k', dest], check=True)
+        gain = -19 - float(m['input_i'])  # same loudness for every line; the limiter only touches the few peaks above -2 dB
+        subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', w.name, '-af', f'aresample=48000:resampler=swr:filter_size=64:cutoff=0.97,volume={gain}dB,alimiter=limit=0.794:attack=3:release=60:level=disabled', '-ac', '1', '-c:a', 'libmp3lame', '-b:a', '96k', dest], check=True)
     if n % 20 == 0: print(n, name, flush=True)
