@@ -7,7 +7,9 @@
  */
 import { createTrees } from './i70-trees.js';
 import { seasonFor } from './i70-season.js';
-import { buildRiverBoat } from './river-boat.js';
+import { buildRiverBoat, ledgerName, HULL } from './river-boat.js';
+import { createTraffic, createCaptain } from './river-traffic.js';
+import { createTowns } from './river-towns.js';
 
 const fract = (v) => v - Math.floor(v), hash = (a, b = 0) => fract(Math.sin(a * 127.1 + b * 311.7) * 43758.5453), clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), mix = (a, b, t) => a + (b - a) * t, smooth = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
 const noise1 = (x) => { const i = Math.floor(x), f = x - i; return mix(hash(i, 7), hash(i + 1, 7), f * f * (3 - 2 * f)); };
@@ -61,7 +63,7 @@ vec3 clouds(vec3 c, vec3 d) { if (d.y < .015) return c; vec2 p = d.xz / (d.y + .
  vec3 lit = mix(uHorizon * 1.12, uHorizon * .62 + uZenith * .1, smoothstep(.45, .95, n)); return mix(c, lit + uSunCol * .05 * pow(max(dot(d, uSunDir), 0.), 4.), m * .85); }
 vec3 screen(vec3 c) { return pow(max(c, 0.), vec3(1. / 2.2)); }`;
 const WATER = /* glsl */`
-uniform vec3 uDir, uTree, uMud, uSilt, uDeep, uShoal, uFoam, uFogCol, uBoat, uHull; uniform vec2 uFog, uHead; uniform float uChop, uGlint; uniform vec4 uBars[BARS]; uniform vec4 uDikes[DIKES];
+uniform vec3 uDir, uTree, uMud, uSilt, uDeep, uShoal, uFoam, uFogCol, uBoat, uHull; uniform vec2 uFog, uHead; uniform float uChop, uGlint; uniform vec4 uTow; uniform vec3 uTowAt; uniform vec2 uTowHead; uniform vec4 uBars[BARS]; uniform vec4 uDikes[DIKES];
 varying vec3 vEye; varying vec4 vRiver; varying vec2 vFlow;
 float box(vec3 o, vec3 r, vec3 lo, vec3 hi) { vec3 a = (lo - o) / r, b = (hi - o) / r, n = min(a, b), f = max(a, b); float i = max(max(n.x, n.y), n.z), e = min(min(f.x, f.y), f.z); return e > max(i, 0.) ? 1. : 0.; }
 /** lat, s: metres across and along. add: extra slope from the wake. foam: 0..1. */
@@ -70,6 +72,7 @@ vec3 waterAt(vec2 add, float foam, float churn) {
  float deep = 9.5 * (1. - lat * lat / 19600.), wash = 0.;
  for (int i = 0; i < BARS; i++) { vec4 b = uBars[i]; if (b.w == 0.) continue; vec2 q = vec2((lat * b.y - 106.) / 34., (s - b.x) / b.z); float r = pow(q.x * q.x * q.x * q.x + q.y * q.y * q.y * q.y, .25); deep = min(deep, mix(.05, 9.5, smoothstep(.86, 1.5, r))); wash = max(wash, 1. - abs(r - .93) * 26.); }
  for (int i = 0; i < DIKES; i++) { vec4 k = uDikes[i]; if (k.w == 0.) continue; float a = s - k.x, o = max(k.z - lat * k.y, 0.), r = length(vec2(a, o)); deep = min(deep, mix(.2, 9.5, smoothstep(5., 15., r))); float tail = exp(-max(a, 0.) / 22.) * step(0., a + 5.) * smoothstep(-18., 6., lat * k.y - k.z); churn += tail * .8; wash = max(wash, max(1. - abs(r - 6.) * .42, tail * .72)); }
+ float towShade = 0.; if (uTow.w > 0.) { vec2 q = vec2(lat - uTow.y, (s - uTow.x) * uTow.z), o = max(abs(q) - vec2(12., 63.), 0.); float d = length(o), aft = -63. - q.y, fore = q.y - 60.; if (aft < 260. && fore < 40. && abs(q.x) < 90.) { towShade = exp(-d * .5) * .8; wash = max(wash, exp(-d * .75) * .42); float w = 5. + max(aft, 0.) * .075, prop = smoothstep(-2., 5., aft) * exp(-max(aft, 0.) / 85.) * exp(-pow(q.x / w, 2.)); churn += prop * 1.5; wash = max(wash, prop * .95); float back = 63. - q.y, arm = abs(q.x) - 12. - max(back, 0.) * .2; wash = max(wash, exp(-pow(arm * .55, 2.)) * smoothstep(-3., 4., back) * exp(-max(back, 0.) / 55.) * .6); wash = max(wash, smoothstep(5., .5, fore - 3.5) * step(3., fore) * smoothstep(13., 11., abs(q.x)) * .8); } }
  float t = uTime, far = 1. / (1. + dist * .011);
  vec4 a = texture2D(uTile, p / 28. + vec2(.011, -.055) * t), b = texture2D(uTile, vec2(.6 * lat - .8 * s, .8 * lat + .6 * s) / 10.5 + vec2(.05, .045) * t); vec2 sl = (a.xy - .5) * .62 + (b.xy - .5) * .5 * far;
 #ifndef SMALL
@@ -87,6 +90,10 @@ vec3 waterAt(vec2 add, float foam, float churn) {
  // the boat: its hull and roof mirrored close by, and the shade under it
  vec3 rel = vEye - uBoat; vec3 o = vec3(rel.x * uHead.y - rel.z * uHead.x, 0., rel.x * uHead.x + rel.z * uHead.y), q = vec3(R.x * uHead.y - R.z * uHead.x, R.y, R.x * uHead.x + R.z * uHead.y); float close = dot(o.xz, o.xz), shade = 0.;
  if (close < 1600.) { q += vec3(1e-4); sky = mix(sky, uHull, max(box(o, q, vec3(-1.75, -.1, -6.2), vec3(1.75, 1.05, 5.6)), .8 * box(o, q, vec3(-1.2, 2.9, -1.6), vec3(1.2, 3.3, 2.4)))); vec2 e2 = vec2(max(abs(o.x) - 1.1, 0.), max(abs(o.z) - 5.2, 0.)); shade = exp(-dot(e2, e2) * .55) * .75; }
+ #ifndef SMALL
+ if (uTow.w > 0.) { vec3 r2 = vEye - uTowAt; vec2 h = uTowHead; vec3 o2 = vec3(r2.x * h.y - r2.z * h.x, 0., r2.x * h.x + r2.z * h.y), q2 = vec3(R.x * h.y - R.z * h.x, R.y, R.x * h.x + R.z * h.y) + 1e-4; if (dot(o2.xz, o2.xz) < 90000.) { sky = mix(sky, uHull * vec3(1.2, .7, .35), box(o2, q2, vec3(-12., -.1, -43.), vec3(12., 1.5, 61.))); sky = mix(sky, uFoam * .62, .85 * max(box(o2, q2, vec3(-3.6, 1.6, -61.), vec3(3.6, 7., -46.)), box(o2, q2, vec3(-11., 1.5, -42.), vec3(11., 2.7, 57.)))); } }
+ #endif
+ shade = max(shade, towShade * .7);
  // silt: what light comes back up out of the water
  float d = clamp(deep / 9.5, 0., 1.); vec3 body = mix(uSilt, uDeep, smoothstep(.12, .95, d)); body = mix(uShoal, body, smoothstep(.03, .34, d)); body *= .8 + .42 * mix(patchy, lane, .6); body = mix(uShoal * .62, body, smoothstep(-.4, 5., edge)); body *= 1. - shade * .8;
  vec3 col = mix(body, sky, F * (1. - shade * .5)); float g = max(dot(R, uSunDir), 0.); col += uSunCol * (pow(g, 420.) * 2.4 + pow(g, 60.) * .16) * uGlint * (1. - shade);
@@ -96,13 +103,13 @@ vec3 waterAt(vec2 add, float foam, float churn) {
 }`;
 const LOGV = '#include <common>\n#include <logdepthbuf_pars_vertex>', LOGF = '#include <common>\n#include <logdepthbuf_pars_fragment>';
 
-export function createRiverLook({ THREE, scene, camera, renderer, at, LEN, HALF, path, spacing, towns, dikes, bars, bluffs, limestone, old, howard, boatMesh, small = false, date = '' }) {
+export function createRiverLook({ THREE, scene, camera, renderer, at, LEN, HALF, path, spacing, towns, tows = [], logs = [], dikes, bars, bluffs, limestone, old, howard, boatMesh, small = false, date = '' }) {
   const t0 = performance.now(), params = new URLSearchParams(location.search), season = seasonFor(date, params.get('season')), V3 = (...a) => new THREE.Vector3(...a), sq = (r, g, b) => V3(r, g, b).multiplyScalar(1 / 255).set((r / 255) ** 2.2, (g / 255) ** 2.2, (b / 255) ** 2.2);
   const root = new THREE.Group(); root.name = 'river-look';
   const tile = new THREE.DataTexture(rippleTile(256), 256, 256); tile.wrapS = tile.wrapT = THREE.RepeatWrapping; tile.minFilter = THREE.LinearMipmapLinearFilter; tile.magFilter = THREE.LinearFilter; tile.generateMipmaps = true; tile.anisotropy = small ? 2 : 8; tile.needsUpdate = true;
   const BARS = small ? 2 : 4, DIKES = small ? 4 : 7, U = {
     uTile: { value: tile }, uTime: { value: 0 }, uHorizon: { value: V3() }, uZenith: { value: V3() }, uSunDir: { value: V3(0.41, 0.87, 0.27) }, uSunCol: { value: V3() }, uCloud: { value: 0 }, uNight: { value: 0 }, uDir: { value: V3() }, uTree: { value: V3() }, uMud: { value: V3() }, uSilt: { value: V3() }, uDeep: { value: V3() }, uShoal: { value: V3() }, uFoam: { value: V3() }, uFogCol: { value: V3() }, uHull: { value: V3() }, uFog: { value: new THREE.Vector2(800, 9000) },
-    uBoat: { value: V3() }, uHead: { value: new THREE.Vector2(0, 1) }, uChop: { value: 1 }, uGlint: { value: 1 }, uBars: { value: Array.from({ length: BARS }, () => new THREE.Vector4()) }, uDikes: { value: Array.from({ length: DIKES }, () => new THREE.Vector4()) } };
+    uBoat: { value: V3() }, uHead: { value: new THREE.Vector2(0, 1) }, uTow: { value: new THREE.Vector4() }, uTowAt: { value: V3() }, uTowHead: { value: new THREE.Vector2(0, 1) }, uChop: { value: 1 }, uGlint: { value: 1 }, uBars: { value: Array.from({ length: BARS }, () => new THREE.Vector4()) }, uDikes: { value: Array.from({ length: DIKES }, () => new THREE.Vector4()) } };
   const defines = { BARS, DIKES, ...(small ? { SMALL: 1 } : {}) }, shader = (o) => new THREE.ShaderMaterial({ uniforms: { ...U, ...o.uniforms }, defines, toneMapped: false, ...o, ...(o.uniforms ? { uniforms: { ...U, ...o.uniforms } } : {}) });
 
   /* ---- sky: a dome drawn behind everything; its bottom edge is exactly the game's fog colour ---- */
@@ -162,7 +169,7 @@ export function createRiverLook({ THREE, scene, camera, renderer, at, LEN, HALF,
   reedM.onBeforeCompile = (o) => { o.fragmentShader = o.fragmentShader.replace('#include <normal_fragment_begin>', 'vec3 normal = normalize(vNormal), nonPerturbedNormal = normal;'); }; // both sides of a clump take the light of the sky
   // posts under the town signs, which used to hang in the air
   { const g = new THREE.BoxGeometry(0.5, 1, 0.5), posts = pool(g, new THREE.MeshLambertMaterial({ color: 0x6b6f72 }), towns.length * 2, 'river-sign-posts'); for (const t of towns) { const p = at(t.s), nx = Math.cos(p.hdg), nz = -Math.sin(p.hdg), lat = (HALF + 20) * t.sd; for (const k of [-9, 9]) posts.put(p.x + nx * (lat + k) - Math.sin(p.hdg) * -0.35, 3.2, p.z + nz * (lat + k) - Math.cos(p.hdg) * -0.35, p.hdg, 1, 7.6, 1); } posts.done(); }
-  const trees = createTrees({ THREE, scene: root, small, max: small ? 1500 : 3600, oak: season.name === 'winter' ? { dark: [74, 64, 53], light: [146, 131, 110], leaves: 0.03 } : season.oak });
+  const trees = createTrees({ THREE, scene: root, small, max: small ? 1500 : 3600, oak: season.name === 'winter' ? { dark: [74, 64, 53], light: [146, 131, 110], leaves: 0, bare: renderer.getContext().getContextAttributes().antialias } : season.oak });
   const town = (s, sd) => { for (const t of towns) if (t.sd === sd && Math.abs(t.s - s) < 520) return smooth(520, 380, Math.abs(t.s - s)); return 0; };
   function plant(s) {
     const o = at(s), hit = (v, r) => { const p = at(v); return cliffs.filter((c) => (c.p.x - p.x) ** 2 + (c.p.z - p.z) ** 2 < r * r); }, here = hit(s, 7000), bluff = (v, sd) => { if (!here.length) return false; const p = at(v); return here.some((c) => { const dx = c.p.x - p.x, dz = c.p.z - p.z; return dx * dx + dz * dz < 330 * 330 && (dx * Math.cos(p.hdg) - dz * Math.sin(p.hdg)) * sd > 0 && Math.abs(dx * Math.sin(p.hdg) + dz * Math.cos(p.hdg)) < c.z.z / 2 + 8; }); };
@@ -189,7 +196,8 @@ export function createRiverLook({ THREE, scene, camera, renderer, at, LEN, HALF,
 
   /* ---- the boats ---- */
   const hull = buildRiverBoat({ THREE, small }), theirs = buildRiverBoat({ THREE, small: true, howard: true }), kept = boatMesh.children.slice(), keptH = howard.children.slice();
-  theirs.scale.setScalar(1.25); theirs.position.y = -0.38;
+  theirs.scale.setScalar(1.25); theirs.position.y = -0.38; theirs.add(ledgerName({ THREE, small }));
+  const traffic = createTraffic({ THREE, tows, logs, small, uTile: U.uTile, uNight: U.uNight }), places = createTowns({ THREE, towns, at, LEN, HALF, small, uNight: U.uNight }), helm = createCaptain({ THREE }); helm.mesh.position.set(0, HULL.sole, 0.35); hull.add(helm.mesh);
   // bow wave: a sheet of water thrown out from each side of the hull
   const sheetG = new THREE.BufferGeometry(); { const p = [], u = [], i = [], n = 18, r = 5; for (const sd of [-1, 1]) { const o = p.length / 3; for (let a = 0; a <= n; a++) for (let b = 0; b <= r; b++) { p.push(sd, a / n, b / r); u.push(a / n, b / r); if (a && b) { const k = o + a * (r + 1) + b, l = k - r - 1; i.push(l - 1, l, k, l - 1, k, k - 1); } } } sheetG.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); sheetG.setAttribute('uv', new THREE.Float32BufferAttribute(u, 2)); sheetG.setIndex(i); }
   const speed = { value: 0 }, planing = { value: 0 }, rise = { value: 0 }, sheetM = shader({ uniforms: { uSpeed: speed, uPlane: planing, uRise: rise }, transparent: true, depthWrite: false, side: THREE.DoubleSide, vertexShader: `${LOGV}\nuniform float uSpeed, uPlane, uRise; varying vec2 vUv; varying float vEyeD; void main() { vUv = uv; float a = position.y, b = position.z, k = clamp(uSpeed / 22., 0., 1.), start = mix(5.2, 2.6, uPlane), z = start - a * mix(8., 10.5, k), side = 1.62 * (1. - pow(clamp((z - 1.) / 6.2, 0., 1.), 2.)) + .02; float out_ = b * (.35 + a * 2.7) * (.35 + .9 * k), h = sin(min(b * 1.25, 1.) * 3.1416) * (.12 + .62 * k) * smoothstep(0., .22, a) * (1. - a * .55) ; vec3 p = vec3(position.x * (side + out_), uRise + .06 + h * (1. - b * .4), z - b * a * 1.6 * k); vec4 mvPosition = modelViewMatrix * vec4(p, 1.); vEyeD = -mvPosition.z; gl_Position = projectionMatrix * mvPosition;\n#include <logdepthbuf_vertex>\n }`,
@@ -202,35 +210,37 @@ export function createRiverLook({ THREE, scene, camera, renderer, at, LEN, HALF,
 
   /* ---- hang it all up: from here on nothing can fail half way ---- */
   build(0); plant(0); const fields = old.ground.material; { const f = { spring: [0.85, 1, 1.02, 0.8], summer: [1, 1, 1, 1], fall: [1.12, 1, 0.72, 0.45], winter: [1.12, 0.98, 0.76, 0.22] }[season.name]; fields.onBeforeCompile = (o) => { o.fragmentShader = o.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>\n { float g = dot(diffuseColor.rgb, vec3(.3, .55, .15)); diffuseColor.rgb = mix(vec3(g), diffuseColor.rgb, ${f[3].toFixed(2)}) * vec3(${f.slice(0, 3).map((v) => v.toFixed(2))}) * ${season.name === 'winter' ? '.82' : '1.'}; }`); }; fields.customProgramCacheKey = () => 'river-fields-' + season.name; fields.needsUpdate = true; }
-  scene.add(root); boatMesh.add(hull, sheet); howard.add(theirs); for (const m of [...kept, ...keptH.slice(0, 2)]) m.visible = false; keptH[4]?.position.set(0, 1.0, -7.86); keptH[4]?.scale.setScalar(0.42); keptH[3]?.position.set(0, 4.75, 0.9); keptH[3]?.scale.setScalar(0.6); for (const m of old.hide) m.visible = false; old.ground.renderOrder = -9; fields.depthWrite = false; // the fields are drawn first and can never cover the river
+  scene.add(root); boatMesh.add(hull, sheet); howard.add(theirs); for (const m of [...kept, ...keptH.slice(0, 2)]) m.visible = false; if (keptH[4]) keptH[4].visible = false; traffic.hang(scene); places.hang(scene); keptH[3]?.position.set(0, 4.75, 0.9); keptH[3]?.scale.setScalar(0.6); for (const m of old.hide) m.visible = false; old.ground.renderOrder = -9; fields.depthWrite = false; // the fields are drawn first and can never cover the river
   let origin = 0, center = 1e9, s1 = 0, hint = -1; const lightNow = { sun: 1, hemi: 1 }, tmp = V3(), dsz = new THREE.Vector2();
   /** Nearest point on the river, without touching the game's own search. */
   const locate = (x, z) => { const N = path.length - 1, d = (i) => (path[i].x - x) ** 2 + (path[i].z - z) ** 2; let b = hint; const scan = (a, e, st) => { let m = 1e30; for (let i = Math.max(0, a); i <= Math.min(N, e); i += st) { const v = d(i); if (v < m) { m = v; b = i; } } return m; }; if (hint < 0 || scan(hint - 12, hint + 12, 1) > 1e6) { scan(0, N, 20); scan(b - 20, b + 20, 1); } hint = b; const i = Math.min(b, N - 1), f = frame(i * spacing), dx = x - f.x, dz = z - f.z; return { s: i * spacing + dx * f.dx + dz * f.dz, lat: dx * f.dz - dz * f.dx, dx: f.dx, dz: f.dz }; };
+  const locateNear = (s) => { const p = at(s); return { x: p.x, z: p.z, dx: Math.sin(p.hdg), dz: Math.cos(p.hdg) }; };
   function lights(sky) {
     const L = sky?.look ?? { sun: 1, hemi: 1 }, night = clamp(1 - (sky?.daylight ?? 1) * 2.2), k = sky?.kind ?? 'clear', gloom = { clear: 0, partly: 0.25, cloudy: 0.8, fog: 1, rain: 0.9, snow: 0.8, storm: 1 }[k] ?? 0, h = scene.fog.color, H = U.uHorizon.value; h.getRGB(tmp, THREE.SRGBColorSpace); U.uFogCol.value.set(tmp.r, tmp.g, tmp.b); H.set(tmp.r ** 2.2, tmp.g ** 2.2, tmp.b ** 2.2);
     const z = [mix(mix(0.30, 0.2, night), 0.86, gloom), mix(mix(0.50, 0.24, night), 0.87, gloom), mix(mix(0.80, 0.36, night), 0.9, gloom)]; U.uZenith.value.set(H.x * z[0], H.y * z[1], H.z * z[2]); U.uCloud.value = { clear: 0.2, partly: 0.5, cloudy: 0.78, fog: 0, rain: 0.8, snow: 0.72, storm: 0.86 }[k] ?? 0.2; U.uNight.value = night;
     const day = clamp(L.sun), lit = 0.12 + 0.5 * L.hemi + 0.42 * day - 0.12 * night, moon = night * (1 - gloom), set = (u, r, g, b, m) => { const v = sq(r, g, b); u.value.copy(v).multiplyScalar(m); }; lightNow.k = lit;
     U.uSunCol.value.set(mix(1.0 * day, 0.30 * moon, night), mix(0.93 * day, 0.36 * moon, night), mix(0.78 * day, 0.46 * moon, night)); if (night > 0.5) U.uSunDir.value.set(0.86, 0.36, 0.36).normalize(); else U.uSunDir.value.copy(sunDir);
-    set(U.uSilt, 133, 111, 82, lit); set(U.uDeep, 100, 86, 65, lit); set(U.uShoal, 164, 138, 102, lit); set(U.uMud, 112, 92, 66, lit * 0.8); set(U.uFoam, 240, 238, 230, lit * mix(1, 1.6, night)); set(U.uHull, 34, 52, 84, lit); const t = season.oak.leaves < 0.5 ? [92, 82, 69] : [mix(season.oak.dark[0], season.oak.light[0], 0.45), mix(season.oak.dark[1], season.oak.light[1], 0.45), mix(season.oak.dark[2], season.oak.light[2], 0.45)]; set(U.uTree, ...t, lit * 0.85);
+    set(U.uSilt, 133, 111, 82, lit); set(U.uDeep, 100, 86, 65, lit); set(U.uShoal, 164, 138, 102, lit); set(U.uMud, 112, 92, 66, lit * 0.8); set(U.uFoam, 240, 238, 230, lit * mix(1, 1.6, night)); set(U.uHull, 34, 52, 84, lit); const t = season.oak.leaves < 0.5 ? [98, 91, 83] : [mix(season.oak.dark[0], season.oak.light[0], 0.45), mix(season.oak.dark[1], season.oak.light[1], 0.45), mix(season.oak.dark[2], season.oak.light[2], 0.45)]; set(U.uTree, ...t, lit * 0.85);
     U.uChop.value = k === 'storm' ? 1.5 : k === 'rain' ? 1.25 : 1; U.uGlint.value = 1 - gloom * 0.8; scene.environmentIntensity = 0.05 + 0.95 * Math.min(1, L.hemi * (0.3 + 0.7 * (sky?.daylight ?? 1)));
   }
   const sunDir = V3(0.41, 0.87, 0.27);
   const api = {
-    root, hull, season: season.name, triangles: { boat: hull.userData.triangles }, ms: 0, uniforms: U,
+    root, hull, season: season.name, triangles: { boat: hull.userData.triangles, captain: helm.triangles, ...traffic.triangles, town: places.triangles }, ms: 0, uniforms: U,
     /** How far to lower the helm camera so the eye is a standing person's height above the new deck. */
     helmDrop: 0.95,
     /** Once a frame, after the game has moved everything and placed the camera. */
-    update(dt, t, boat, sky, sun, playing) {
+    update(dt, t, boat, sky, sun, playing, view = 'chase') {
       sunDir.copy(sun.position).sub(sun.target.position).normalize(); lights(sky); U.uTime.value = t; U.uFog.value.set(scene.fog.near, scene.fog.far);
       const c = locate(playing ? boat.x : camera.position.x, playing ? boat.z : camera.position.z); s1 = clamp(c.s, 0, LEN - 1); if (Math.abs(s1 - center) > STEP) { center = s1; origin = build(s1); plant(s1); } else if (!small && Math.hypot(camera.position.x - planted.x, camera.position.z - planted.z) > 40) replant();
       const pick = (list, n) => list.filter((o) => Math.abs(o.s - s1 - 500) < 2600).sort((a, b) => Math.abs(a.s - s1 - 150) - Math.abs(b.s - s1 - 150)).slice(0, n); if (Math.abs((api.near ?? 1e9) - s1) > 60 || api.at !== origin) { api.near = s1; api.at = origin; const b = pick(bars, BARS), k = pick(dikes, DIKES); U.uBars.value.forEach((v, i) => b[i] ? v.set(b[i].s - origin, b[i].sd, b[i].len / 2, 1) : v.set(0, 0, 1, 0)); U.uDikes.value.forEach((v, i) => k[i] ? v.set(k[i].s - origin, k[i].sd, HALF - k[i].len, 1) : v.set(0, 0, 0, 0)); }
-      U.uBoat.value.set(boat.x - camera.position.x, 0.05 - camera.position.y, boat.z - camera.position.z); U.uHead.value.set(Math.sin(boat.hdg), Math.cos(boat.hdg)); boatMesh.visible = playing;
+      U.uBoat.value.set(boat.x - camera.position.x, 0.05 - camera.position.y, boat.z - camera.position.z); U.uHead.value.set(Math.sin(boat.hdg), Math.cos(boat.hdg)); boatMesh.visible = playing; helm.mesh.visible = view !== 'helm'; helm.update(boat.rudder, boat.v, t); traffic.update(camera); places.update(camera);
+      { const w = traffic.nearest; if (w) { const e = locateNear(w.s); U.uTow.value.set(w.s - origin, w.lat, w.dir, 1); U.uTowAt.value.set(e.x + e.dz * w.lat - camera.position.x, 0.05 - camera.position.y, e.z - e.dx * w.lat - camera.position.z); U.uTowHead.value.set(e.dx * w.dir, e.dz * w.dir); } else U.uTow.value.w = 0; }
       const v = Math.max(0, boat.v), sn = Math.sin(boat.hdg), cs = Math.cos(boat.hdg); speed.value = v; planing.value = boat.plane; rise.value = 0.05 - boatMesh.position.y; sheet.visible = playing && v > 2.5; renderer.getDrawingBufferSize(dsz); px.value = dsz.y / (2 * Math.tan(camera.fov * Math.PI / 360));
       // the track: a new mark every 1.5 m; a jump (a tow, a new run) starts a clean one
       const x = boat.x - sn * 5.4, z = boat.z - cs * 5.4, head = trail[0], gap = head ? Math.hypot(x - head.x, z - head.z) : 1e9; if (gap > 60) trail.length = 0; if (gap > (small ? 2.6 : 1.5)) { trail.unshift({ x, z, h: boat.hdg, v, t, ...(({ s, lat, dx, dz }) => ({ s, lat, dx, dz }))(locate(x, z)) }); if (trail.length > LOGN - 1) trail.length = LOGN - 1; }
       while (trail.length && t - trail.at(-1).t > 14) trail.pop(); wake.visible = playing && trail.length > 2 && trail[0].t > t - 13; if (wake.visible) {
         wake.position.set(x, 0, z); let back = 0, px0 = x, pz0 = z; const now = { x, z, h: boat.hdg, v, t, ...locate(x, z) };
-        for (let n = 0; n < LOGN; n++) { const q = n ? trail[Math.min(n - 1, trail.length - 1)] : now; if (n <= trail.length) back += Math.hypot(q.x - px0, q.z - pz0); px0 = q.x; pz0 = q.z; const w = Math.min(26, 2.0 + back * 0.17), k = (n > trail.length ? 0 : 1) * smooth(1.5, 9, q.v) * smooth(14, 8, t - q.t) * smooth(LOGN, LOGN * 0.7, n), hx = Math.sin(q.h), hz = Math.cos(q.h), sh = shoreline(q.s, 1, towns), sr = shoreline(q.s, -1, towns);
+        for (let n = 0; n < LOGN; n++) { const q = n ? trail[Math.min(n - 1, trail.length - 1)] : now; if (n <= trail.length) back += Math.hypot(q.x - px0, q.z - pz0); px0 = q.x; pz0 = q.z; const w = Math.min(26, 2.0 + back * 0.17), k = smooth(0, Math.min(16, trail.length * 0.75), trail.length - n) * smooth(1.5, 9, q.v) * smooth(14, 8, t - q.t) * smooth(LOGN, LOGN * 0.7, n), hx = Math.sin(q.h), hz = Math.cos(q.h), sh = shoreline(q.s, 1, towns), sr = shoreline(q.s, -1, towns);
           for (let j = 0; j < ACROSS; j++) { const o = n * ACROSS + j, u = (j / (ACROSS - 1) * 2 - 1) * w, X = hz * u, Z = -hx * u, L = q.lat + X * q.dz - Z * q.dx; wp.set([q.x + X - x, 0.075, q.z + Z - z], o * 3); wr.set([L, q.s + X * q.dx + Z * q.dz - origin, sh, sr], o * 4); wf.set([q.dx, q.dz], o * 2); wh.set([hx, hz], o * 2); ww.set([u, back, w, Math.abs(L) > (L > 0 ? sh : sr) - 1 ? 0 : k], o * 4); } }
         for (const a of Object.values(wakeG.attributes)) a.needsUpdate = true; }
       // drops, by the hash and not by the game's random numbers

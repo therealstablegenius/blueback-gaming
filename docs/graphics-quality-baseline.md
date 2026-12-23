@@ -10,7 +10,7 @@ Rubric (0–4 in each dimension): 0 = unavailable/broken, 1 = primitive prototyp
 |---|---|---|---|
 | Hallway and doors | Live high-quality art-deco photo plates and layered perspective links (not a true traversable mesh scene); navigation visible. | 2/1/2/U/2/U/2/U/U | P1 framing patch verified locally; long-term geometry, probe lighting, actual camera depth. |
 | Oracle City / Sanctum / casino hall / chess arena / amphitheater | Live rendered after initial loading; gold neon, repeated window patterns and simplified pavement/geometry. | 1/2/2/U/2/U/2/U/U | P1 physical materials, occlusion and real-scale architecture; measure cold boot. Preserve authored art direction. |
-| River Run | December 23, 2026: new water, hull, banks, trees and sky (see dated section at the end). Barges, towns, marinas and skyline are still boxes. | 2/2/2/U/2/U/2/U/U | P2 barge tows, towns and marinas; a person at the helm; rain and fog mood; hardware validation. |
+| River Run | December 23, 2026, round 2: barge tows, logs, towns, marinas, skylines, a captain, THE LEDGER readable (see dated sections at the end). | 2/2/2/U/2/U/2/U/U | P2 rain and fog mood; water that rises and falls; lamps on the water; Howard at his own helm; hardware validation. |
 | Oracle casino hall — 4 walk-up cabinet props (not the standalone game) | Local actual 3D screenshots: placeholder blocks vs isolated instanced beveled models, unchanged 4 physical hit volumes. Keyboard and touch entry verified in fixture. | 2/2/1/U/1/2/2/U/U | Improve nearby seating, scale cues, shadow contact, higher-resolution original material details; hardware frame pacing and live smoke. |
 | Classic 777 / Royale / 3D casino floor, standalone cabinets, Orbital | Live listed; source available; visual not verified. | U/U/U/U/U/U/U/U/U | P1 inspection of original cabinets, reel faces, glass/metal, audio-preserving interaction. |
 | Blackjack, poker, baccarat, tunk, pitty-pat, solitaire, dominoes, 777 duel | Live listed; Blackjack and Dominoes have separate paired evidence below, others remain unscored in this table. | U/U/U/U/U/U/U/U/U | P1 rotate remaining table visuals, chip/card proportions, legibility; verify practice-only controls without financial changes. |
@@ -1326,3 +1326,25 @@ Mean draw calls 106 → 90 desktop and 72 → 58 phone; triangles 946,245 → 76
 - Night is dark away from the moon. The moon is always in the same place, and boat lamps do not light the water.
 
 **Next target.** Barge tows, towns and marinas, which are now the weakest things on the river, then a person at the helm.
+
+## December 23, 2026 CST — River Run round 2: THE LEDGER, tows, captain, towns
+
+[Matched pictures, cost and limits](graphics-evidence/2026-12-23-river-run-2/README.md). "THE LEDGER" is on both sides of Howard's hull and on a lit board above his roof, readable from the normal chase view. Barge tows are six hopper barges and a towboat, and drift logs have roots and limbs; both now match the hazards the game already had. A captain stands at the wheel except in the helm view. Towns, marinas, houseboats, the Capitol, both skylines and the Arch replace the boxes. Winter trees are bare, the wake fades out, and the message card no longer covers the GPS chip. `?quality=low` is pixel-identical to main.
+
+Mean draw calls 90 → 38 desktop and 58 → 30 phone; triangles 76,955 → 86,729 and 43,722 → 49,842. Scripted play matches main at every sample.
+
+**Scores (M/G/L/A/C/I/UI/P/R).** 2/2/2/U/2/U/2/U/U → **2/2/2/U/2/U/2/U/U**. The numbers do not move. Geometry is a firmer 2, since the boxes are gone, but town buildings and logs are still plain. Materials and lighting are a 2 for the same reasons as before. Character motion stays U: the captain was judged from still pictures and hardly moves.
+
+**What still looks fake.**
+
+- The town buildings are invented blocks with painted windows. There are no people, cars or streets, and the skylines only suggest Kansas City and St. Louis. At night too many windows are lit.
+- The Arch keeps the game's position and faces across the river; the real one runs along the bank. Before and after agree on this.
+- Marina slips, moored boats and walkways can be driven through, as the old dock could. Only the game's own hazards stop the boat.
+- A tow is one stiff piece: it does not flex or rock, and nobody is aboard. On a phone it drops to a plainer shape beyond 150 m. Coal is a smooth dark mound.
+- The captain sways a little and turns his head, but his hands do not turn the wheel. A few small dark specks show on the back of his shirt close up. Howard's helm is still empty.
+- The drift log is plain up close: straight facets, no bark relief.
+- "THE LEDGER" on the hull side is foreshortened from straight behind, so in the chase view it is the roof board that reads. On a narrow phone screen the board can run off the edge.
+- Distant trees are flat pictures, and the rows are still very even.
+- Not touched, still as they were: the water surface never rises or falls, tows and towns have only a soft calculated reflection or none, rain and fog barely change the mood, rain does not mark the water, fields are flat, and boat lamps do not light the water.
+
+**Next target.** Rain and fog that change the mood, and water that rises and falls.

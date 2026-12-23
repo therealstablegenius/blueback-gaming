@@ -144,16 +144,16 @@ function buildHouseboat(name) {
 }
 const towns = [];
 RIVER.forEach(([lon, lat, name, mile, marina], idx) => {
-  if (!name) return; const s = markS[idx], p = at(s), nx = Math.cos(p.hdg), nz = -Math.sin(p.hdg), sd = idx % 2 ? 1 : -1, t = { name, mile, s, marina, sd, lon, lat };
+  if (!name) return; const s = markS[idx], p = at(s), nx = Math.cos(p.hdg), nz = -Math.sin(p.hdg), sd = idx % 2 ? 1 : -1, t = { name, mile, s, marina, sd, lon, lat, plain: [] };
   const bx = p.x + nx * (HALF + 20) * sd, bz = p.z + nz * (HALF + 20) * sd; t.dock = { x: p.x + nx * (HALF - 30) * sd, z: p.z + nz * (HALF - 30) * sd };
   // the town on the bank
   const winTex = canvasTex(64, 128, (x, w, h) => { x.fillStyle = '#5b6470'; x.fillRect(0, 0, w, h); for (let yy = 4; yy < h; yy += 10) for (let xx = 4; xx < w; xx += 10) { x.fillStyle = Math.random() < 0.35 ? '#f3d38a' : '#2a313a'; x.fillRect(xx, yy, 6, 7); } });
   const big = /Kansas City|St\. Louis/.test(name), n = big ? 26 : 8;
-  for (let k = 0; k < n; k++) { const hh = big ? rnd(20, 180) : rnd(8, 22), o = HALF + 200 + rnd(0, big ? 700 : 260), along = rnd(-500, 500); const b = box(rnd(18, 40), hh, rnd(18, 40), new THREE.MeshStandardMaterial({ map: winTex, roughness: 0.6 }), p.x + nx * o * sd + Math.sin(p.hdg) * along, hh / 2, p.z + nz * o * sd + Math.cos(p.hdg) * along); scene.add(b); }
-  if (name === 'Jefferson City') { const dome = new THREE.Mesh(new THREE.SphereGeometry(22, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), M(0xd8d4c8)); const cx = p.x + nx * (HALF + 260) * sd, cz = p.z + nz * (HALF + 260) * sd; dome.position.set(cx, 52, cz); scene.add(dome); scene.add(box(110, 52, 60, M(0xd8d4c8), cx, 26, cz)); }
+  for (let k = 0; k < n; k++) { const hh = big ? rnd(20, 180) : rnd(8, 22), o = HALF + 200 + rnd(0, big ? 700 : 260), along = rnd(-500, 500); const b = box(rnd(18, 40), hh, rnd(18, 40), new THREE.MeshStandardMaterial({ map: winTex, roughness: 0.6 }), p.x + nx * o * sd + Math.sin(p.hdg) * along, hh / 2, p.z + nz * o * sd + Math.cos(p.hdg) * along); scene.add(b); t.plain.push(b); }
+  if (name === 'Jefferson City') { const dome = new THREE.Mesh(new THREE.SphereGeometry(22, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), M(0xd8d4c8)); const cx = p.x + nx * (HALF + 260) * sd, cz = p.z + nz * (HALF + 260) * sd; dome.position.set(cx, 52, cz); scene.add(dome); const hall = box(110, 52, 60, M(0xd8d4c8), cx, 26, cz); scene.add(hall); t.plain.push(dome, hall); }
   if (name.startsWith('St. Louis')) { const pts2 = []; for (let k = 0; k <= 60; k++) { const u = k / 60 * 2 - 1; pts2.push(V3(u * 96, 192 - 192 * (Math.cosh(u * 1.6) - 1) / (Math.cosh(1.6) - 1), 0)); } const arch = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts2), 80, 4.5, 8), M(0xd9dde2, { metalness: 0.95, roughness: 0.18 })); arch.position.set(p.x + nx * (HALF + 160) * sd, 0, p.z + nz * (HALF + 160) * sd); arch.rotation.y = p.hdg; scene.add(arch); t.arch = arch; }
   if (marina) {
-    const dock = box(10, 1, 120, teak, 0, 0.5, 0); dock.position.set(bx - nx * 8 * sd, 0.4, bz - nz * 8 * sd); dock.rotation.y = p.hdg; scene.add(dock);
+    const dock = box(10, 1, 120, teak, 0, 0.5, 0); dock.position.set(bx - nx * 8 * sd, 0.4, bz - nz * 8 * sd); dock.rotation.y = p.hdg; scene.add(dock); t.plain.push(dock);
     const hb = buildHouseboat(`${name.split(' ·')[0].toUpperCase()} · YOURS`); hb.position.set(t.dock.x + nx * 8 * sd, 0, t.dock.z + nz * 8 * sd); hb.rotation.y = p.hdg; scene.add(hb); t.houseboat = hb;
   }
   const sign = new THREE.Mesh(new THREE.PlaneGeometry(26, 7), new THREE.MeshBasicMaterial({ map: canvasTex(768, 206, (x, w, h) => { x.fillStyle = '#0f5132'; x.fillRect(0, 0, w, h); x.strokeStyle = '#fff'; x.lineWidth = 8; x.strokeRect(10, 10, w - 20, h - 20); x.fillStyle = '#fff'; x.textAlign = 'center'; x.font = 'bold 64px Arial'; x.fillText(name.toUpperCase(), w / 2, 92); x.font = 'bold 44px Arial'; x.fillText(mile > 0 ? `MISSOURI RIVER · MILE ${mile}` : name.startsWith('St.') ? 'MISSISSIPPI RIVER · MILE 180' : 'MILE 0 · THE CONFLUENCE', w / 2, 160); }), side: THREE.DoubleSide }));
@@ -377,14 +377,14 @@ function loop(now) {
   else { const hgt = st.view === 'high' ? 60 : 9, back = st.view === 'high' ? 70 : 24, h = boat.hdg + st.look; const tgt = new THREE.Vector3(boat.x - Math.sin(h) * back, hgt, boat.z - Math.cos(h) * back); if (camera.position.distanceTo(tgt) > 300) camera.position.copy(tgt); else camera.position.lerp(tgt, Math.min(1, dt * 3)); camera.lookAt(boat.x + Math.sin(boat.hdg) * 20, 2, boat.z + Math.cos(boat.hdg) * 20); }
   ground.position.set(Math.round(camera.position.x / 500) * 500, -0.4, Math.round(camera.position.z / 500) * 500);
   sun.position.set(camera.position.x + 150, 320, camera.position.z + 100); sun.target.position.set(boat.x, 0, boat.z);
-  look?.update(dt, st.t, boat, kcSky.state, sun, st.phase === 'run');
+  look?.update(dt, st.t, boat, kcSky.state, sun, st.phase === 'run', st.view);
   renderer.render(scene, camera);
 }
 const kcSky = createKCSky(THREE, { scene, camera, selfTick: true, fogDistance: false }); // real Kansas City time and weather (kc-sky.js)
 window.__kcSky = kcSky;
 // the river, boat and banks as they look (river-look.js). ?kit=off, ?quality=low, or anything going wrong in there: the plain look above.
 let look = null;
-if (params.get('kit') !== 'off' && params.get('quality') !== 'low') try { look = createRiverLook({ THREE, scene, camera, renderer, at, LEN, HALF, path, spacing: LEN / N, towns, dikes, bars, bluffs: cliffs, old: { hide: oldLook, ground }, howard: howard.m, boatMesh, small: matchMedia('(pointer: coarse)').matches, date: kcSky.state.label }); } catch (err) { console.warn('river kit left out:', err); look = null; }
+if (params.get('kit') !== 'off' && params.get('quality') !== 'low') try { look = createRiverLook({ THREE, scene, camera, renderer, at, LEN, HALF, path, spacing: LEN / N, towns, tows, logs, dikes, bars, bluffs: cliffs, old: { hide: oldLook, ground }, howard: howard.m, boatMesh, small: matchMedia('(pointer: coarse)').matches, date: kcSky.state.label }); } catch (err) { console.warn('river kit left out:', err); look = null; }
 requestAnimationFrame(loop);
 // the Great Loop planner (menu)
 {

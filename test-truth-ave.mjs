@@ -2179,7 +2179,7 @@ test('River Run look: the drawn river meets the banks, trees stay off the water,
  assert.match(build, /'river-look\.js'/); assert.match(build, /'river-boat\.js'/);
  assert.ok(!/Math\.random\(/.test(src + boat), 'the look never takes a number from the game');
  assert.match(game, /params\.get\('kit'\) !== 'off' && params\.get\('quality'\) !== 'low'\) try \{ look = createRiverLook/, 'low quality keeps the plain look');
- for (const n of ["i70-season.js", "i70-trees.js", "river-boat.js"]) await floor(n);
+ for (const n of ["i70-season.js", "i70-trees.js", "river-boat.js", "river-captain.js", "river-traffic.js", "river-towns.js"]) { await floor(n); assert.ok(build.includes(`'${n}'`), n); assert.ok(!/Math\.random\(/.test(fs.readFileSync('axiom0-casino/floor/' + n, 'utf8')), n); }
  const L = await floor('river-look.js'), B = await import(pathToFileURL(join(dir, 'river-boat.mjs')).href), towns = [{ s: 5000, sd: 1, marina: true }];
  for (let s = 0; s < 20000; s += 7) for (const sd of [-1, 1]) { const w = L.shoreline(s, sd, towns); assert.ok(w > 155 && w < 170, 'the water reaches at least to where the game stops the boat, give or take the marina docks'); if (Math.abs(s - 5000) > 260 || sd < 0) assert.ok(w > 158); }
  for (const small of [false, true]) { const S = L.sections(100000, 490000, small); assert.ok(S.every((v, i) => !i || v > S[i - 1]), 'in order'); assert.ok(S[0] < 100000 - 8000 && S.at(-1) > 100000 + 8000 && S.length < 420, 'reaches the horizon cheaply'); assert.ok(L.sections(0, 490000, small)[0] === 0 && L.sections(489999, 490000, small).at(-1) === 489999, 'never runs past the ends');
@@ -2187,4 +2187,9 @@ test('River Run look: the drawn river meets the banks, trees stay off the water,
   assert.ok(!L.woods(100000, 490000, { small, bluff: () => true }).some((t) => Math.abs(t.lat) > 212), 'none inside a bluff'); }
  let last = 9; for (let z = B.HULL.aft; z <= B.HULL.bow; z += 0.25) { const s = B.station(z); assert.ok(s.keelY <= s.chineY && s.chineY < s.sheerY && s.chineW <= s.sheerW + 0.01, 'a real hull section at ' + z); if (z > 0) assert.ok(s.sheerW <= last + 1e-9, 'narrows to the bow'); last = s.sheerW; }
  assert.ok(B.station(0).keelY < -0.4 && B.station(0).sheerY > 0.8, 'the keel is under water and the side is above it');
+ // the game stops the boat within 70 m along and 14 m across a tow, and 4.5 m of a log: what is drawn stays inside that, centred, and fills it
+ const T = await import(pathToFileURL(join(dir, 'river-traffic.mjs')).href), box = (m) => [0, 1, 2].map((k) => { let lo = 1e9, hi = -1e9; for (let i = k; i < m.p.length; i += 3) { lo = Math.min(lo, m.p[i]); hi = Math.max(hi, m.p[i]); } return [lo, hi]; });
+ assert.match(game, /< 70 && Math\.abs\([^)]*\) < 14/, 'the tow hazard is where the picture expects it');
+ for (const near of [true, false]) for (const k of [0, 1, 2]) { const [x, , z] = box(T.buildTow(k, near)); assert.ok(x[0] > -14 && x[1] < 14 && z[0] > -70 && z[1] < 70, 'inside the hazard'); assert.ok(x[1] - x[0] > 23 && z[1] - z[0] > 120 && Math.abs(x[0] + x[1]) < 1.5 && Math.abs(z[0] + z[1]) < 6, 'fills it, centred ' + [x, z]); }
+ for (const small of [true, false]) { const [x, , z] = box(T.buildLog(small)); assert.ok(x[0] > -5 && x[1] < 5 && x[1] - x[0] > 8.5 && Math.abs(z[0]) < 2.2 && Math.abs(z[1]) < 2.2, 'the log is its nine metres ' + [x, z]); }
 });
