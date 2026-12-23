@@ -1,5 +1,5 @@
 /**
- * St. Louis: Eight Nights. Howard's request (2026-12-23): eight missions, one an hour, each darker, on real streets, with what he
+ * Show Me the Dark. Howard's request (2026-12-23): eight missions, one an hour, each darker, on real streets, with what he
  * learned in HEAVELL (the sword, the parry, the shadow step, the second jump, the chain, the lit blade) and in the Kansas City games
  * (climbing, vaulting, sliding, running walls). Every night starts from something in the St. Louis news and then stops being true.
  * Rules only. Buildings, streets and public facts are real. The people, the dead and the bargains are made up.

@@ -1,4 +1,4 @@
-# St. Louis: Eight Nights
+# Show Me the Dark (St. Louis, eight nights)
 
 Howard, 2026-12-23: "make a new mission every hour for St. Louis make each mission darker add skills from this mission and from Kansas City new episodes pull from stl news for stories use real streets push a new game every hour for 8 hours" and "Push to main branch deploy all new games to gaming". That is his go-ahead to push each night to `main` once it passes its tests. It covers these nights only.
 
@@ -14,17 +14,25 @@ Check St. Louis news first, choose one story, a real street from `local-city-str
 
 | Night | Skill it adds | Story |
 |---|---|---|
-| 1 Closing Time | sword, parry, climb; wax that moves when unseen | Railway Exchange Building, vacant since 2013, bought by the city, letters fallen off. N 6th St |
-| 2 | the chain (grapple) | a bridge or rail-yard closure (Compton Bridge closed Dec 14 2026) |
-| 3 | wall run, second jump | |
-| 4 | shadow step, and a cold meter | Code Blue, the snow |
-| 5 | Blood-Edge | |
-| 6 | falling floors | demolitions |
-| 7 | hiding, guns | |
-| 8 | all of it, and a boss | |
+| 1 No Refunds | sword, parry, climb; wax that moves when unseen | Railway Exchange Building, vacant since 2013, bought by the city, letters fallen off. N 6th St |
+| 2 Bridge Out | the chain (grapple) | a bridge or rail-yard closure (Compton Bridge closed Dec 14 2026) |
+| 3 Not Our Monkeys | wall run, second jump | |
+| 4 Code Blue | shadow step, and a cold meter | Code Blue, the snow |
+| 5 Water Main | Blood-Edge | |
+| 6 Condemned | falling floors | demolitions |
+| 7 Nobody's Home | hiding, guns | |
+| 8 Paid in Full | all of it, and a boss | |
 
 ## Limits
 Places, weather, buildings and money from the news only. Never a real victim, resident or private person, and never the dead of the May 16 2025 tornado or where they died (Fountain Park, Centennial Christian Church). No real official or company is accused of anything. People in the story are invented. No names or passages from novels.
 
 ## News used
 - Night 1: stlmag.com, firstalert4.com, fox2now.com and stlpr.org, December 2026: the city buying the Railway Exchange (615 Olive, 21 stories), vacant over a decade, its lettering falling away, once known for Christmas displays.
+
+## Hooks found for later nights (checked 2026-12-23)
+- Compton Avenue Bridge shut Dec 14 2026 for about three years, over live Union Pacific, Terminal Railroad and MetroLink tracks; built 1911 (stlouis-mo.gov, slu.edu, stlpr.org).
+- The city searched for escaped monkeys that some people thought were AI; a year of water main breaks (stlpr.org news quiz, Dec 23 2026).
+- Data center campuses across the region (stlmag.com, Dec 23 2026).
+- Night 1 live as `21182bd`. Just after a push the page can say 404 for a few seconds; look again.
+
+Names: Howard approved the series name, Night 1 and the seven working titles on 2026-12-23. The address stays `/stl-nights`. "Code Blue" is the city's cold-weather alert.

@@ -1,4 +1,4 @@
-// St. Louis: Eight Nights in a real browser, with the site's own security rules on.
+// Show Me the Dark in a real browser, with the site's own security rules on.
 // Run: npm run build:casino && CHROME_PATH=... node deploy/test-stl-visual.mjs [outdir]   (ONLY=street,store to pick)
 import {chromium} from 'playwright'; import {mkdirSync} from 'node:fs'; import assert from 'node:assert/strict';
 import {MachineCore} from '../src/machine.ts'; import {localServer, openStore} from '../local.mjs';

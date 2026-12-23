@@ -35,7 +35,7 @@ export const GAMES=[
  g('drag-howard','Drag Howard Against the World','/drag','link','duel'),
  g('ales-circle','Ales Circle','/ales-circle','saves'),
  g('heavell','HEAVELL','/heavell','saves'),
- g('stl-nights','St. Louis: Eight Nights','/stl-nights','saves'),
+ g('stl-nights','Show Me the Dark','/stl-nights','saves'),
  g('infinite-queen','Infinite Queen','/infinite-queen','saves'),
  g('badly-broken','Badly Broken','/badly-broken','saves'),
  g('black-salt','Black Salt','/black-salt','saves camera'),

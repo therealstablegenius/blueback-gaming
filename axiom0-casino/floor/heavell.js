@@ -13,7 +13,7 @@ import { Hazards, foeMesh, foeMove } from './queen-kit.js';
 import { QueenSound } from './queen-sound.js';
 import { StoryVoice } from './story-voice.js';
 import { LOW, STILL, has3D } from './walk-kit.js';
-/** The same engine plays a second book: St. Louis: Eight Nights. <html data-saga="stl"> picks it. */
+/** The same engine plays a second book: Show Me the Dark. <html data-saga="stl"> picks it. */
 const STL = document.documentElement.dataset.saga === 'stl' ? await import('./stl-nights.js') : null, CHAPTERS = STL ? STL.NIGHTS : VEIL, { VOICED, title, PROLOGUE, AFTER } = STL || SAID, Place = STL ? STL.Zone : VeilZone;
 const $ = (id) => document.getElementById(id), KEY = STL ? STL.KEY : 'heavell-v1', STEP = 1 / 120, clamp = THREE.MathUtils.clamp, V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), show = (id, on) => { $(id).hidden = !on; }; let save = { open: 1, at: {}, ledger: {}, sound: true }; try { save = { ...save, ...JSON.parse(localStorage.getItem(KEY) || '{}') }; } catch { /* private window */ } const keep = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch { /* private window */ } };
 if (!has3D()) { show('menu', false); throw Error('no WebGL2 here'); }
