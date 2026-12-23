@@ -7,6 +7,7 @@
  * Howard stays on each player's own device; AfroKoin never travels the wire.
  */
 import * as THREE from './three.module.js';
+import { HubLink } from './hub-link.js';
 import { CITY } from './truth-ave-city.js';
 import { RUNNERS, buildRunner, buildSentinel, buildHoward, animateHuman, tickHoward } from './truth-ave-humans.js';
 import { blackbodyRGB } from './truth-ave-core.js';
@@ -26,26 +27,22 @@ function nameTag(text, bound) {
 
 export class AxiomNetClient {
   constructor(scene, cb = {}) {
-    this.scene = scene; this.cb = cb; this.ws = null; this.id = null; this.wanted = false; this.retry = 1500;
+    this.scene = scene; this.cb = cb; this.id = null;
+    this.link = new HubLink('/truth-ave/ws' + (CITY.id === 'kc' ? '' : '?city=' + CITY.id), 'runners', m => this.receive(m), () => {
+      this.id = null; this.clear(); this.setStatus('OFFLINE SOLO');
+    });
     this.remote = new Map(); this.lastSent = 0; this.status = 'OFFLINE SOLO'; this.auctions = []; this.ledger = null;
   }
-  get online() { return !!this.ws && this.ws.readyState === 1; }
+  get online() { return this.link.online; }
   get count() { return this.remote.size + 1; }
   connect(profile) {
-    this.profile = profile; this.wanted = true;
-    if (this.ws && this.ws.readyState <= 1) { this.hello(); return; }
-    let ws;
-    try { ws = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/truth-ave/ws' + (CITY.id === 'kc' ? '' : '?city=' + CITY.id)); }
-    catch { this.setStatus('OFFLINE SOLO'); return; }
-    this.ws = ws;
-    ws.onopen = () => { this.retry = 1500; this.setStatus('24/7 LIVE GRID'); this.hello(); };
-    ws.onmessage = (e) => this.receive(e.data);
-    ws.onclose = () => { this.clear(); this.setStatus('OFFLINE SOLO'); if (this.wanted) setTimeout(() => this.wanted && this.connect(this.profile), this.retry = Math.min(20000, this.retry * 2)); };
-    ws.onerror = () => {};
+    this.profile = profile;
+    if (this.online) this.hello();
+    else this.link.connect();
   }
-  disconnect() { this.wanted = false; try { this.ws?.close(); } catch { /* ignore */ } this.clear(); }
+  disconnect() { this.link.disconnect(); }
   setStatus(s) { this.status = s; this.cb.onStatus?.(s); }
-  send(m) { if (this.online) try { this.ws.send(JSON.stringify(m)); } catch { /* ignore */ } }
+  send(m) { this.link.send(m); }
   hello() { const p = this.profile; this.send({ t: 'hello', rid: p.rid, name: p.name, char: p.character, role: p.role || 'runner', b: !!p.bound, bt: p.boundAt || 0 }); }
   event(e, n = 0, by) { this.send(by ? { t: 'ev', e, n, by } : { t: 'ev', e, n }); }
   bid(id, side, amt) { this.send({ t: 'bid', id, side, amt }); }
@@ -71,13 +68,14 @@ export class AxiomNetClient {
     this.cb.onCount?.(this.count);
   }
   rebuild(p) { const at = p.mesh.position.clone(); this.scene.remove(p.mesh); p.mesh = this._mesh(p); p.mesh.position.copy(at); }
-  receive(raw) {
-    let m; try { m = JSON.parse(raw); } catch { return; }
+  receive(m) {
     // comms (chat, pins, voice) go to the comms panel (bb-chat.js)
     if (['chat', 'chat-denied', 'ping', 'voice', 'ptt', 'rtc'].includes(m.t)) { const p = this.remote.get(m.id || m.from); this.cb.onComms?.(m, p ? p.mesh : null); return; }
     if (m.t === 'leave') this.cb.onComms?.(m, null);
-    if (m.t === 'welcome') { this.id = m.id; this.clear(); m.runners.forEach((r) => this.add(r)); this.auctions = m.auctions || []; this.cb.onAuctions?.(this.auctions); }
-    else if (m.t === 'ledger') { this.ledger = m; this.cb.onLedger?.(m); }
+    if (m.t === 'welcome') {
+      this.id = m.id; this.hello(); this.setStatus('24/7 LIVE GRID');
+      this.clear(); m.runners.forEach((r) => this.add(r)); this.auctions = m.auctions || []; this.cb.onAuctions?.(this.auctions);
+    } else if (m.t === 'ledger') { this.ledger = m; this.cb.onLedger?.(m); }
     else if (m.t === 'auctions') { this.auctions = m.list || []; this.cb.onAuctions?.(this.auctions); }
     else if (m.t === 'auction-closed') this.cb.onEvent?.(m.outcome === 'freed' ? `Soul-Auction: ${m.name} was bought free.` : m.outcome === 'kept' ? `Soul-Auction: ${m.name} stays bound${m.crew ? ' — Sentinel for ' + m.crew : ''}.` : `Soul-Auction for ${m.name} closed.`);
     else if (m.t === 'refund') this.cb.onRefund?.(m.amount, m.note);

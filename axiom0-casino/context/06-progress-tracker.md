@@ -660,3 +660,10 @@ Passed 59 root tests, 22 mock adapter checks, 51 nested tests, 106 release tests
 - Data: OpenStreetMap, ODbL. The repository is public, so the selection is shared under the same license, as it asks. Streets only: no buildings, heights or traffic.
 
 - Night 2, Bridge Out: Compton Avenue from OpenStreetMap, chains anybody can use, trains that kill whoever is on the track. The menu shows each night's own line.
+
+## 2026-12-23 — Multiplayer reconnects, Spec 08 (tested locally, release held)
+
+- Oracle, Truth Ave and Estates now wait for the hub welcome frame before announcing a connection or sending a profile. At capacity a successful socket upgrade can still end in a refusal. Retries double up to a 24 s base with up to 25% jitter. A client cancels pending retries on disconnect, ignores obsolete sockets and never buffers actions. No server, identity, game or payout edits.
+- Based on 7c337f40f235. The casino build and verify:saas passed (241 root, 22 mock adapter, 51 nested casino, demo including tamper refusal, 150 release and 5 SaaS). The final test:release rerun passed 152 including two new cases.
+- CHROMIUM_EXECUTABLE_PATH pointing to the local executable with node deploy/test-hub-reconnect.mjs passed. Bundled Oracle presence and Truth client modules each joined, left and rejoined local workerd. The Estates page entered the sky hub. Chromium software rendering at 1280×720 and 390×844 touch emulation with reduced motion on mobile. No physical device or public multiplayer claim.
+- #84 remains open. Anonymous /health returned HTTP 500, Cloudflare 1101, 15:35 CST. Acknowledged admission and slower retries reduce pressure during an outage. They do not establish its cause or restore the shared production service.

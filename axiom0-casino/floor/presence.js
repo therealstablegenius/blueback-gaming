@@ -6,6 +6,7 @@
  * Tap anyone to mute or unmute them on your own screen.
  */
 import * as THREE from './three.module.js';
+import { HubLink } from './hub-link.js';
 import { decoLabel } from './kc-world.js';
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -56,8 +57,11 @@ function avatar(color, name) {
 
 export class Presence {
   constructor(scene, { onChange, say } = {}) {
-    this.scene = scene; this.peers = new Map(); this.ws = null; this.id = null; this.onChange = onChange || (() => {}); this.say = say || (() => {});
-    this.muted = new Set(); this.wanted = false; this.retry = 1000; this.lastSent = 0; this.last = '';
+    this.scene = scene; this.peers = new Map(); this.id = null; this.onChange = onChange || (() => {}); this.say = say || (() => {});
+    this.link = new HubLink('/world/ws', 'peers', m => this.receive(m), () => {
+      this.id = null; this.clear(); this.onChange();
+    }, 2000);
+    this.muted = new Set(); this.lastSent = 0; this.last = '';
     try {
       this.name = localStorage.getItem('bb-world-name') || 'Guest ' + Math.random().toString(16).slice(2, 6).toUpperCase();
       this.color = localStorage.getItem('bb-world-color') || COLORS[Math.floor(Math.random() * COLORS.length)];
@@ -68,19 +72,11 @@ export class Presence {
     this.name = n; try { localStorage.setItem('bb-world-name', n); } catch { /* ignore */ }
     this.send({ t: 'hello', name: this.name, color: this.color }); return true;
   }
-  connect() {
-    this.wanted = true; if (this.ws && this.ws.readyState <= 1) return;
-    let ws; try { ws = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/world/ws'); } catch { return; }
-    this.ws = ws;
-    ws.onopen = () => { this.retry = 1000; this.send({ t: 'hello', name: this.name, color: this.color }); this.onChange(); this.onChess?.({ t: 'chess-open' }); };
-    ws.onmessage = (e) => this.receive(e.data);
-    ws.onclose = () => { this.clear(); this.onChange(); if (this.wanted) setTimeout(() => this.connect(), this.retry = Math.min(20000, this.retry * 2)); };
-    ws.onerror = () => {};
-  }
-  disconnect() { this.wanted = false; if (this.ws) try { this.ws.close(); } catch { /* ignore */ } this.clear(); }
-  get online() { return this.ws && this.ws.readyState === 1; }
+  connect() { this.link.connect(); }
+  disconnect() { this.link.disconnect(); }
+  get online() { return this.link.online; }
   get count() { return this.peers.size + (this.online ? 1 : 0); }
-  send(m) { if (this.online) try { this.ws.send(JSON.stringify(m)); } catch { /* ignore */ } }
+  send(m) { this.link.send(m); }
   clear() { for (const p of this.peers.values()) this.scene.remove(p.av.g); this.peers.clear(); }
   add(p) {
     if (this.peers.has(p.id)) return;
@@ -89,10 +85,13 @@ export class Presence {
     const peer = { ...p, av, tx: p.x, ty: p.y, tz: p.z, tyaw: p.yaw, emote: null, emoteT: 0, bubble: null, bubbleT: 0 };
     av.g.position.set(p.x, 0, p.z); this.peers.set(p.id, peer);
   }
-  receive(raw) {
-    let m; try { m = JSON.parse(raw); } catch { return; }
+  receive(m) {
     if (typeof m.t === 'string' && m.t.startsWith('chess-')) { this.onChess?.(m); return; }
-    if (m.t === 'welcome') { this.id = m.id; this.clear(); m.peers.forEach((p) => this.add(p)); this.onChange(); }
+    if (m.t === 'welcome') {
+      this.id = m.id; this.last = ''; this.clear(); m.peers.forEach((p) => this.add(p));
+      this.send({ t: 'hello', name: this.name, color: this.color });
+      this.onChange(); this.onChess?.({ t: 'chess-open' });
+    }
     else if (m.t === 'join') { this.add(m.p); this.onChange(); this.say(`${m.p.name} entered the world.`); }
     else if (m.t === 'leave') { const p = this.peers.get(m.id); if (p) { this.scene.remove(p.av.g); this.peers.delete(m.id); this.onChange(); } }
     else if (m.t === 'pos') { const p = this.peers.get(m.id); if (p) { p.tx = m.x; p.ty = m.y; p.tz = m.z; p.tyaw = m.yaw; p.m = m.m; } }
