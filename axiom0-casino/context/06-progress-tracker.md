@@ -649,3 +649,8 @@ Passed 59 root tests, 22 mock adapter checks, 51 nested tests, 106 release tests
 - Follow up held candidate; retain exact existing low/coarse geometry, materials, draw path and population. Verify desktop visual gain and low parity in actual browser, then release only with non-regression and current main.
 
 - V6 final after V5 far-end/tail ambiguity: near shelf joinery and a 20–28m tapered footprint; desktop far-body opt-in only, original default unchanged. 20 exact low matched framebuffers with zero changed channels and identical geometry/draw/body/resource data, full paired interaction and four endings, 235 body-sphere witnesses and zero missing, 428 Node + 22 mock-only gate checks. Two exact alternating desktop proxy pooled samples 180.5→136.5 and 131.4→128.6 ms, mixed tiny/tail timings; stable physical 60 FPS not established. Evidence: docs/graphics-evidence/2026-12-23-mall-desktop/README.md. Release only with current-main lease and live asset/runtime check. Next rotate Oracle/casino tables, Truth Ave, London/Estates and remaining weak/new scenes.
+
+## 2026-12-23 — St. Louis: Eight Nights, Night 1
+- Howard asked for eight St. Louis missions, one an hour, each darker, from local news, on real streets, pushed to `main` as they pass. `/stl-nights`. Plan, limits and sources: `context/stl-nights.md`.
+- Night 1, Closing Time: N 6th St from St. Charles to Olive at its real length, then the old department store. New rules: wax figures that only move when out of sight, letters falling off the building.
+- `heavell.js` now plays either book. Not tested: real phones, frame rate on real graphics cards, how the voices sound to a listener.
