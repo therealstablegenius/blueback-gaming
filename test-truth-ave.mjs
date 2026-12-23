@@ -45,7 +45,7 @@ test('Anchorage 9th Avenue uses the exact Census vertices and distinct east/west
  }
  assert.deepEqual(ways[0][2][0], ways[1][2][0]);
 });
-await floor('truth-ave-humans.js'); await floor('estate-equine.js'); await floor('truth-ave-arsenal.js'); await floor('truth-ave-musclecar.js'); await floor('truth-ave-carphysics.js'); // modules other floor modules import
+await floor('truth-ave-humans.js'); await floor('estate-equine.js'); await floor('truth-ave-arsenal.js'); await floor('truth-ave-musclecar.js'); await floor('truth-ave-carphysics.js'); for (const f of ['i70-car', 'i70-light', 'i70-vehicle', 'i70-fleet', 'i70-bike', 'motor-pool']) await floor(f + '.js'); // modules other floor modules import
 await floor('i70-route.js'); await floor('aero-models.js'); await floor('aero-vehicles.js'); await floor('kc-grid.js'); await floor('kc-live.js'); await floor('kc-people.js'); await floor('howard-shift.js');
 
 test('Q64.64 fixed point round-trips positive and negative metres', () => {
@@ -1415,7 +1415,7 @@ test('SHE DEVIL (game 18): six missions on six kinds of wheels and wings, her he
  // the score is synthesised, nothing licensed
  const funk = fs.readFileSync('axiom0-casino/floor/deep-funk.js', 'utf8'); assert.match(funk, /createOscillator/); assert.doesNotMatch(funk, /youtube|\.mp3|\.ogg/);
  // the vehicles: pickup, boat, plane added to the shared set
- const veh = fs.readFileSync('axiom0-casino/floor/kc-vehicles.js', 'utf8'); for (const k of ["'pickup'", "'boat'", "'plane'", "'semi'", "'bike'"]) assert.ok(veh.includes(k), k);
+ const veh = fs.readFileSync('axiom0-casino/floor/kc-vehicles.js', 'utf8'); for (const k of ['pickup:', 'boat:', 'plane:', 'semi:', 'bike:']) assert.ok(veh.includes(k), k);
  // the page
  const html = fs.readFileSync('axiom0-casino/floor/she-devil.html', 'utf8'); assert.doesNotMatch(html, /<style|style="/);
  const site = fs.readFileSync('src/site-assets.ts', 'utf8'); assert.ok(site.includes("'/she-devil':'/casino-floor/she-devil.html'") && site.includes("'/18':'/casino-floor/she-devil.html'")); assert.match(site, /she-devil\.html'\)return FLOOR/);
