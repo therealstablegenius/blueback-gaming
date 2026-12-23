@@ -5,7 +5,7 @@ One at a time, top to bottom. Finish, test, push and check each one live before 
 1. DONE Dec 23: exact live KC weather, what it leaves on the ground, and local news that sets the day's job (`src/kc-today.ts`, `floor/kc-ground.js`, `floor/kc-today.js`; look with `?wx=snow`, `?ground=ice`)
 2. DONE Dec 23: Sexchun 8 Radio, Mandingo Wave, on every game with an on/off switch (`floor/sexchun8.js`, his lines `floor/sexchun8-lines.js`, recording `deploy/radio-lines.mjs`; the clock is the station, no server)
 3. DONE Dec 23: vehicles that look real in every game: true sizes, original shapes, no real makes (`floor/motor-pool.js`: `solo()` for one, `Pool` for traffic; sizes held by `test-motor-pool.mjs`, pictures by `deploy/test-motor-pool-visual.mjs`)
-4. Show Me the Dark, Night 4: Code Blue
+4. DONE Dec 23: Show Me the Dark, Night 4: Code Blue
 5. Night 5: Water Main
 6. Night 6: Condemned
 7. Night 7: Nobody's Home

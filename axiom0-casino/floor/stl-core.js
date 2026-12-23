@@ -8,12 +8,20 @@ import { Veil } from './heavell-core.js';
 import { clear } from './queen-core.js';
 const far = (a, b) => Math.hypot(a.x - b.x, a.z - b.z), wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 export class Night extends Veil {
-  constructor(stage, game) { super(stage, game); this.dolls = (stage.dolls || []).map(([x, y, z, yaw = 0]) => ({ doll: true, x, y, z, yaw, home: { x, z, yaw }, broken: 0, awake: false, seen: true, v: 0 })); this.fallT = 1; this.fallN = 0; this.trains = (stage.trains || []).map((q) => ({ len: 62, ...q, x: null })); this.trail = []; this.copies = []; for (let i = 0; i < (stage.copies || 0); i++) this.copy(); }
+  constructor(stage, game) { super(stage, game); this.dolls = (stage.dolls || []).map(([x, y, z, yaw = 0]) => ({ doll: true, x, y, z, yaw, home: { x, z, yaw }, broken: 0, awake: false, seen: true, v: 0 })); this.fallT = 1; this.fallN = 0; this.trains = (stage.trains || []).map((q) => ({ len: 62, ...q, x: null })); this.fires2 = (stage.barrels || []).map(([x, z, blue]) => ({ x, z, blue: !!blue })); this.cold = stage.chill ? 0 : undefined; this.trail = []; this.copies = []; for (let i = 0; i < (stage.copies || 0); i++) this.copy(); }
   /** Night 2 on: the chains hang there for anybody. */
   get chains() { return !!this.stage.rings && (!this.stage.chainsAfter || !!this.spots.find((q) => q.id === this.stage.chainsAfter)?.done); }
-  step(dt, i) { super.step(dt, i); if (this.over || this.game.asking || this.stop > 0) return; if (this.dolls.length) this.still(dt, i.yaw, i.half || 0.92); if (this.stage.falls) this.letters(dt); if (this.trains.length) this.rails(dt); if (this.copies.length) this.echo(dt); }
-  touch(q) { super.touch(q); if (q.copy) this.copy(); }
-  fall() { super.fall(); this.trail = []; }
+  step(dt, i) { super.step(dt, i); if (this.over || this.game.asking || this.stop > 0) return; if (this.dolls.length) this.still(dt, i.yaw, i.half || 0.92); if (this.stage.falls) this.letters(dt); if (this.trains.length) this.rails(dt); if (this.copies.length) this.echo(dt); if (this.stage.chill) this.freeze(dt); }
+  touch(q) { super.touch(q); if (q.copy) this.copy(); if (q.light) { this.fires2.push({ x: q.x, z: q.z, blue: false }); this.game.emit('ignite', {}); } }
+  fall() { super.fall(); this.trail = []; if (this.stage.chill) this.cold = Math.min(this.cold, 35); }
+  /** Night 4: the cold. It climbs all the time. An orange fire takes it off him. A blue one only looks like it does. At the top it starts on him. */
+  freeze(dt) {
+    const p = this.p; let near = null, d0 = 5; for (const f of this.fires2) { const d = far(f, p); if (d < d0) { d0 = d; near = f; } } this.by = near; const was = this.cold;
+    this.cold = Math.max(0, Math.min(100, this.cold + (near ? (near.blue ? 13 : -30) : this.stage.chill) * dt)); if (near?.blue && d0 > 1.4) { p.vx += (near.x - p.x) / d0 * 5 * dt; p.vz += (near.z - p.z) / d0 * 5 * dt; } if (near && !near.blue && this.game.blood < 45) this.game.feed(14 * dt);
+    if (this.cold >= 100) { if ((this.bite = (this.bite || 0) - dt) <= 0) { this.bite = 1; this.p.hurt = 0; this.hit(9, 'cold'); this.game.emit('freezing', {}); } } else if (Math.floor(was / 20) < Math.floor(this.cold / 20)) this.game.emit('frost', { n: this.cold }); if (this.game.blood < 16 && this.solids.some((b) => b.ice && !b.gone && Math.abs((b.z0 + b.z1) / 2 - p.z) < 6)) this.game.blood = 16; // there's always one step left in him at the ice
+  }
+  /** Ice doesn't open for a sword. It opens for a man who isn't quite there. */
+  glide(dt, i) { const p = this.p; if (p.step > 0) for (const b of this.solids) if (b.ice && !b.gone && p.x > b.x0 - 1.3 && p.x < b.x1 + 1.3 && p.z > b.z0 - 1.3 && p.z < b.z1 + 1.3) { b.gone = true; b.back = 1e9; this.game.emit('shatter', { x: p.x, y: p.y, z: (b.z0 + b.z1) / 2 }); this.game.emit('iced', b); } super.glide(dt, i); }
   /** They only move when he isn't looking. Looking is a skill: keep them in front of you, or keep something solid between. */
   watched(d, yaw, half) { const p = this.p, dx = d.x - p.x, dz = d.z - p.z, r = Math.hypot(dx, dz); if (r < 0.5) return true; return Math.abs(wrap(Math.atan2(-dx, -dz) - yaw)) < half && clear({ x: p.x, y: p.y + 1.55, z: p.z }, { x: d.x, y: d.y + 1.3, z: d.z }, this.solids); }
   still(dt, yaw, half) {

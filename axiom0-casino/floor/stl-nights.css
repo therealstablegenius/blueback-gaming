@@ -3,3 +3,6 @@
 #menu h1 { letter-spacing: 0; } #chapters button b { color: #ffc98a; }
 #cap[data-who="Store"], #cap[data-who="Operator"] { color: #ffc9b0; } #cap[data-who="Picture"] { color: #9fe8e0; } #cap[data-who="Conductor"] { color: #ffc9b0; } #cap[data-who="Deacon"] { color: #bfe0ff; }
 #chapters .season { padding: 16px 2px 6px; font: 700 18px Georgia, serif; color: #ffc98a; }
+#frost { position: fixed; inset: 0; z-index: 2; pointer-events: none; opacity: 0; box-shadow: inset 0 0 90px 30px #dff0ffcc, inset 0 0 260px 80px #7fb4dc88; }
+#cold { position: absolute; left: 20px; bottom: calc(38px + env(safe-area-inset-bottom)); width: 200px; height: 6px; background: #000a; } #cold u { display: block; height: 100%; background: #8fd0ff; transform-origin: left; } @media (pointer: coarse) { #cold { left: 18px; top: 74px; bottom: auto; width: 120px; } }
+#cap[data-who="Intake"] { color: #a8d4ff; } #cap[data-who="Stranger"] { color: #ffd9a8; }
