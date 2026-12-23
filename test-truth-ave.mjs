@@ -2154,3 +2154,18 @@ test('On-screen text: every werewolf city shares one HUD layout, and street talk
  assert.match(wolf, /q\('body > \.sync-sub'\); if \(talk\) msgs\.append\(talk\)/); assert.match(css, /#ldn-msgs > \.sync-sub \{ position: static/);
  assert.match(css, /body\.ph-on #talk-btn \{ left: 8px; right: auto/, 'the phone talk button stays off the action buttons');
 });
+
+test('River Run look: the drawn river meets the banks, trees stay off the water, the hull floats', async () => {
+ const fs = await import('node:fs'), src = fs.readFileSync('axiom0-casino/floor/river-look.js', 'utf8'), boat = fs.readFileSync('axiom0-casino/floor/river-boat.js', 'utf8'), game = fs.readFileSync('axiom0-casino/floor/riverboat.js', 'utf8'), build = fs.readFileSync('deploy/build-casino.mjs', 'utf8');
+ assert.match(build, /'river-look\.js'/); assert.match(build, /'river-boat\.js'/);
+ assert.ok(!/Math\.random\(/.test(src + boat), 'the look never takes a number from the game');
+ assert.match(game, /params\.get\('kit'\) !== 'off' && params\.get\('quality'\) !== 'low'\) try \{ look = createRiverLook/, 'low quality keeps the plain look');
+ for (const n of ["i70-season.js", "i70-trees.js", "river-boat.js"]) await floor(n);
+ const L = await floor('river-look.js'), B = await import(pathToFileURL(join(dir, 'river-boat.mjs')).href), towns = [{ s: 5000, sd: 1, marina: true }];
+ for (let s = 0; s < 20000; s += 7) for (const sd of [-1, 1]) { const w = L.shoreline(s, sd, towns); assert.ok(w > 155 && w < 170, 'the water reaches at least to where the game stops the boat, give or take the marina docks'); if (Math.abs(s - 5000) > 260 || sd < 0) assert.ok(w > 158); }
+ for (const small of [false, true]) { const S = L.sections(100000, 490000, small); assert.ok(S.every((v, i) => !i || v > S[i - 1]), 'in order'); assert.ok(S[0] < 100000 - 8000 && S.at(-1) > 100000 + 8000 && S.length < 420, 'reaches the horizon cheaply'); assert.ok(L.sections(0, 490000, small)[0] === 0 && L.sections(489999, 490000, small).at(-1) === 489999, 'never runs past the ends');
+  const W = L.woods(100000, 490000, { small }); assert.ok(W.length > 200 && W.length < (small ? 2600 : 6400), 'fits the pools (one for each kind of tree): ' + W.length); assert.ok(W.every((t) => Math.abs(t.lat) > 172), 'no tree stands in the water'); assert.deepEqual(L.woods(100000, 490000, { small }), W, 'the same trees every time');
+  assert.ok(!L.woods(100000, 490000, { small, bluff: () => true }).some((t) => Math.abs(t.lat) > 212), 'none inside a bluff'); }
+ let last = 9; for (let z = B.HULL.aft; z <= B.HULL.bow; z += 0.25) { const s = B.station(z); assert.ok(s.keelY <= s.chineY && s.chineY < s.sheerY && s.chineW <= s.sheerW + 0.01, 'a real hull section at ' + z); if (z > 0) assert.ok(s.sheerW <= last + 1e-9, 'narrows to the bow'); last = s.sheerW; }
+ assert.ok(B.station(0).keelY < -0.4 && B.station(0).sheerY > 0.8, 'the keel is under water and the side is above it');
+});

@@ -10,7 +10,7 @@ Rubric (0–4 in each dimension): 0 = unavailable/broken, 1 = primitive prototyp
 |---|---|---|---|
 | Hallway and doors | Live high-quality art-deco photo plates and layered perspective links (not a true traversable mesh scene); navigation visible. | 2/1/2/U/2/U/2/U/U | P1 framing patch verified locally; long-term geometry, probe lighting, actual camera depth. |
 | Oracle City / Sanctum / casino hall / chess arena / amphitheater | Live rendered after initial loading; gold neon, repeated window patterns and simplified pavement/geometry. | 1/2/2/U/2/U/2/U/U | P1 physical materials, occlusion and real-scale architecture; measure cold boot. Preserve authored art direction. |
-| River Run | Live route and current build verified. Local desktop/mobile boat starts and controls respond; fixed blocked touch controls and launch-art handoff in isolated test (see below). Faceted hull, repeated water, sparse trees remain. | 1/1/1/U/2/U/2/U/U | P1 actual water fidelity/visibility, sky/IBL consistency, hero hull and shoreline vegetation; mobile stability and hardware validation. |
+| River Run | December 23, 2026: new water, hull, banks, trees and sky (see dated section at the end). Barges, towns, marinas and skyline are still boxes. | 2/2/2/U/2/U/2/U/U | P2 barge tows, towns and marinas; a person at the helm; rain and fog mood; hardware validation. |
 | Oracle casino hall — 4 walk-up cabinet props (not the standalone game) | Local actual 3D screenshots: placeholder blocks vs isolated instanced beveled models, unchanged 4 physical hit volumes. Keyboard and touch entry verified in fixture. | 2/2/1/U/1/2/2/U/U | Improve nearby seating, scale cues, shadow contact, higher-resolution original material details; hardware frame pacing and live smoke. |
 | Classic 777 / Royale / 3D casino floor, standalone cabinets, Orbital | Live listed; source available; visual not verified. | U/U/U/U/U/U/U/U/U | P1 inspection of original cabinets, reel faces, glass/metal, audio-preserving interaction. |
 | Blackjack, poker, baccarat, tunk, pitty-pat, solitaire, dominoes, 777 duel | Live listed; Blackjack and Dominoes have separate paired evidence below, others remain unscored in this table. | U/U/U/U/U/U/U/U/U | P1 rotate remaining table visuals, chip/card proportions, legibility; verify practice-only controls without financial changes. |
@@ -1302,3 +1302,27 @@ Mean draw calls 125 → 110 desktop and 102 → 94 phone; triangles 39,874 → 5
 ## December 23, 2026 CST — Oracle Casino Hall original desktop decor / entry and frame pacing
 
 [Evidence, matched screenshots, raw timing, rejected revision and provenance](graphics-evidence/2026-12-23-oracle-decor/README.md). Live parent 935c4ae, synced d13797c with identical Oracle source asset bytes; 73 public routes HTTP 200 (reachability only). Six original brass/opal chandelier assemblies and 78 bottle shapes/labels replace primitive decoration on desktop; shared mesh geometry, no true glass transmission or GI. All five scene poses fewer draw calls, 661→425 foyer, 465→318 floor, 292→207 pit, 155→101 bar, 713→473 outside. Blocking software render proxy pooled median 871.95→827.15 ms (p90 1180.86→1200.25), alternating same-context 654.05→628.30 (p90 838.80→763.50), mixed per-view including adverse pit/bar; not real FPS. Coarse mobile and explicit-low legacy visual tier maintained: six matched framebuffer poses, zero different channels and exact mesh/draw counts. Corrected hall jump to actually face entrance, real RAF rather than clamped simulation step drives adaptive resolution, hidden/resume interval excluded. All 16 existing portal ray witnesses, input and cancellation, collision vectors, visible Oracle response, sound control state and HUD retained in fixture. No actual audio, multiplayer, physical GPU/60 FPS or AAA certification. Hall M/G/L/A/C/I/UI/P/R **1/2/1/1/2/1/2/U/1 → 2/2/1/1/2/2/2/U/2** (desktop, mobile materials unchanged). P1 physically based illumination, geometry/anatomy and motion, physical-device frame/load/memory tests; rotate through Truth Ave, London, Estates, remaining card/domino scenes and new worlds. No purchased assets or financial/rules/auth/RNG/backend changes.
+
+
+
+## December 23, 2026 CST — River Run water, boat, banks and trees
+
+[Matched pictures, cost and limits](graphics-evidence/2026-12-23-river-run/README.md). The water now takes its colour from depth and silt, with moving ripples, sky, tree-line and hull reflection, sun and moon glitter, foam at the shore, bars and dikes, and a real wake and bow wave. The boat has a proper hull, deck, console, clear windshield and twin outboards, and floats at its waterline. Howard's boat uses the same hull in black. Mud banks, reeds, layered bluffs and the I-70 seasonal trees replace the flat strips, boxes and ball trees. The helm view shows the river instead of a black panel, and the fields no longer cover the river. `?quality=low` is pixel-identical to main.
+
+Mean draw calls 106 → 90 desktop and 72 → 58 phone; triangles 946,245 → 76,969 and 944,880 → 43,722. Scripted play matches main at every sample.
+
+**Scores (M/G/L/A/C/I/UI/P/R).** 1/1/1/U/2/U/2/U/U → **2/2/2/U/2/U/2/U/U**. Material 2: silty water, gelcoat, mud and stone read as different things, but the banks and bluffs are plain close up. Geometry 2: hull, banks and trees have believable shapes, while barges and towns are still boxes. Lighting 2: day and night agree across sky, water, boat and bank, but bad weather barely changes the mood and lamps light nothing. None is a 3. Character motion, input feel, frame pacing and overall polish stay U: nothing here was judged in motion on a real device.
+
+**What still looks fake.**
+
+- Nobody stands at the helm, on either boat.
+- Reflections are calculated from a simplified sky and tree line, not a true mirror. The boat's reflection is a soft dark shape, and barges, bluffs, towns and the Arch do not reflect at all.
+- The wake lies flat with shaded slopes. The river surface itself never rises or falls, and the bow spray is thin.
+- Trees are the I-70 oak and cedar shapes standing in for cottonwoods and willows. In winter their brown twig clusters look like dead leaves, and the row is very even.
+- Barge tows, drift logs, town buildings, marinas and the St. Louis skyline are still the old boxes. The blue block at Kansas City looks worse now that the bank around it is better.
+- Bluffs have ledges, joints and a crumbled foot, but the stone pattern repeats and close up they look moulded.
+- The banks are smooth mud strips: no roots, driftwood, cut faces or tracks. Reeds are flat crossed cards.
+- Fields are flat and pale in winter, with no snow on the ground when it snows. Rain does not mark the water, and rain and fog look too much like a clear day.
+- Night is dark away from the moon. The moon is always in the same place, and boat lamps do not light the water.
+
+**Next target.** Barge tows, towns and marinas, which are now the weakest things on the river, then a person at the helm.
