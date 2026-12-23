@@ -1,0 +1,362 @@
+{
+  "results": [
+    {
+      "profile": "desktop",
+      "stage": "menu",
+      "variant": "base",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+      "buffer": [
+        960,
+        640
+      ],
+      "low": false,
+      "reduced": false,
+      "post": true,
+      "times": [
+        562.6000000014901,
+        496,
+        593,
+        591.8999999985099,
+        481.79999999701977,
+        467.29999999701977
+      ],
+      "tris": 74540,
+      "calls": 89,
+      "textures": 28,
+      "geometries": 86,
+      "atlas": [
+        128,
+        128
+      ],
+      "glError": 0,
+      "overflow": false,
+      "state": null
+    },
+    {
+      "profile": "desktop",
+      "stage": "drop",
+      "variant": "base",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+      "buffer": [
+        960,
+        640
+      ],
+      "low": false,
+      "reduced": false,
+      "post": true,
+      "times": [
+        580.3000000044703,
+        1159.1999999955297,
+        804.1999999955297,
+        964.6999999955297,
+        1186.2000000029802,
+        818.5999999940395
+      ],
+      "tris": 76916,
+      "calls": 95,
+      "textures": 30,
+      "geometries": 87,
+      "atlas": [
+        128,
+        128
+      ],
+      "glError": 0,
+      "overflow": false,
+      "state": {
+        "level": "The Power & Light Drop",
+        "pos": [
+          18,
+          214.88333333333333,
+          26
+        ]
+      }
+    },
+    {
+      "profile": "desktop",
+      "stage": "roofs",
+      "variant": "base",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+      "buffer": [
+        960,
+        640
+      ],
+      "low": false,
+      "reduced": false,
+      "post": true,
+      "times": [
+        458.1000000014901,
+        639.3999999985099,
+        610.1000000014901,
+        719.5,
+        688.5,
+        542.5
+      ],
+      "tris": 83759,
+      "calls": 145,
+      "textures": 42,
+      "geometries": 257,
+      "atlas": [
+        128,
+        128
+      ],
+      "glError": 0,
+      "overflow": false,
+      "state": {
+        "level": "Vaults of 18th & Vine",
+        "pos": [
+          0,
+          0,
+          4
+        ]
+      }
+    },
+    {
+      "profile": "desktop",
+      "stage": "menu",
+      "variant": "new",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+      "buffer": [
+        960,
+        640
+      ],
+      "low": false,
+      "reduced": false,
+      "post": true,
+      "times": [
+        477.8999999985099,
+        521.2999999970198,
+        619,
+        452.79999999701977,
+        604,
+        468.79999999701977
+      ],
+      "tris": 74540,
+      "calls": 89,
+      "textures": 28,
+      "geometries": 86,
+      "atlas": [
+        256,
+        512
+      ],
+      "glError": 0,
+      "overflow": false,
+      "state": null
+    },
+    {
+      "profile": "desktop",
+      "stage": "drop",
+      "variant": "new",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+      "buffer": [
+        960,
+        640
+      ],
+      "low": false,
+      "reduced": false,
+      "post": true,
+      "times": [
+        765.8999999985099,
+        571.6000000014901,
+        449.1000000014901,
+        617.6999999955297,
+        701.7999999970198,
+        621.5
+      ],
+      "tris": 76916,
+      "calls": 95,
+      "textures": 30,
+      "geometries": 87,
+      "atlas": [
+        256,
+        512
+      ],
+      "glError": 0,
+      "overflow": false,
+      "state": {
+        "level": "The Power & Light Drop",
+        "pos": [
+          18,
+          214.88333333333333,
+          26
+        ]
+      }
+    },
+    {
+      "profile": "desktop",
+      "stage": "roofs",
+      "variant": "new",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+      "buffer": [
+        960,
+        640
+      ],
+      "low": false,
+      "reduced": false,
+      "post": true,
+      "times": [
+        810.1999999955297,
+        1029.1000000014901,
+        667,
+        712.1000000014901,
+        886,
+        892.9000000059605
+      ],
+      "tris": 91990,
+      "calls": 252,
+      "textures": 35,
+      "geometries": 238,
+      "atlas": [
+        256,
+        512
+      ],
+      "glError": 0,
+      "overflow": false,
+      "state": {
+        "level": "Vaults of 18th & Vine",
+        "pos": [
+          0,
+          0,
+          4
+        ]
+      }
+    }
+  ],
+  "swaps": [
+    {
+      "stage": "menu",
+      "profile": "desktop",
+      "blocks": [
+        {
+          "which": "base",
+          "samples": [
+            290.70000000298023,
+            798.6999999955297,
+            600.1000000014901,
+            518.8999999985099
+          ]
+        },
+        {
+          "which": "new",
+          "samples": [
+            559,
+            388,
+            339.8999999985099,
+            357.70000000298023
+          ]
+        },
+        {
+          "which": "new",
+          "samples": [
+            336.1000000014901,
+            335,
+            340.80000000447035,
+            788.6000000014901
+          ]
+        },
+        {
+          "which": "base",
+          "samples": [
+            354.8999999985099,
+            349.69999999552965,
+            624.1000000014901,
+            584.2999999970198
+          ]
+        }
+      ],
+      "glError": 0
+    },
+    {
+      "stage": "drop",
+      "profile": "desktop",
+      "blocks": [
+        {
+          "which": "base",
+          "samples": [
+            454.1000000014901,
+            580,
+            769.3999999985099,
+            604.3999999985099
+          ]
+        },
+        {
+          "which": "new",
+          "samples": [
+            768.8999999985099,
+            360.30000000447035,
+            513,
+            411.3999999985099
+          ]
+        },
+        {
+          "which": "new",
+          "samples": [
+            457.29999999701977,
+            434.70000000298023,
+            597,
+            724.7999999970198
+          ]
+        },
+        {
+          "which": "base",
+          "samples": [
+            672.5,
+            920.8000000044703,
+            548.7000000029802,
+            326
+          ]
+        }
+      ],
+      "glError": 0
+    },
+    {
+      "stage": "roofs",
+      "profile": "desktop",
+      "blocks": [
+        {
+          "which": "base",
+          "samples": [
+            619.7000000029802,
+            902.8999999985099,
+            573.2999999970198,
+            651.7000000029802
+          ]
+        },
+        {
+          "which": "new",
+          "samples": [
+            478,
+            666.5,
+            884.1999999955297,
+            554.4000000059605
+          ]
+        },
+        {
+          "which": "new",
+          "samples": [
+            999.5,
+            591.6000000014901,
+            476,
+            683.6000000014901
+          ]
+        },
+        {
+          "which": "base",
+          "samples": [
+            520,
+            887.8999999985099,
+            900.7999999970198,
+            550.6000000014901
+          ]
+        }
+      ],
+      "glError": 0
+    }
+  ],
+  "failures": []
+}

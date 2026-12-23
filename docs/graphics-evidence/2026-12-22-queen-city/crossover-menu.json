@@ -1,0 +1,116 @@
+{
+  "results": [
+    {
+      "profile": "portrait",
+      "stage": "menu",
+      "variant": "new",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+      "buffer": [
+        390,
+        844
+      ],
+      "low": true,
+      "reduced": true,
+      "post": false,
+      "times": [
+        320.1000000014901,
+        95.89999999850988,
+        109.10000000149012,
+        94.09999999403954,
+        103.30000000447035,
+        172.60000000149012
+      ],
+      "tris": 38630,
+      "calls": 85,
+      "textures": 12,
+      "geometries": 82,
+      "atlas": [
+        128,
+        256
+      ],
+      "glError": 0,
+      "overflow": false,
+      "state": null
+    },
+    {
+      "profile": "portrait",
+      "stage": "menu",
+      "variant": "base",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+      "buffer": [
+        390,
+        844
+      ],
+      "low": true,
+      "reduced": true,
+      "post": false,
+      "times": [
+        135.10000000149012,
+        80.5,
+        113.29999999701977,
+        88.10000000149012,
+        106.29999999701977,
+        76.89999999850988
+      ],
+      "tris": 38630,
+      "calls": 85,
+      "textures": 12,
+      "geometries": 82,
+      "atlas": [
+        128,
+        128
+      ],
+      "glError": 0,
+      "overflow": false,
+      "state": null
+    }
+  ],
+  "swaps": [
+    {
+      "stage": "menu",
+      "profile": "portrait",
+      "blocks": [
+        {
+          "which": "new",
+          "samples": [
+            151.60000000149012,
+            225.39999999850988,
+            134.90000000596046,
+            93.19999999552965
+          ]
+        },
+        {
+          "which": "base",
+          "samples": [
+            116.89999999850988,
+            108.79999999701977,
+            181.29999999701977,
+            129.40000000596046
+          ]
+        },
+        {
+          "which": "base",
+          "samples": [
+            190.09999999403954,
+            207.40000000596046,
+            113.89999999850988,
+            155.29999999701977
+          ]
+        },
+        {
+          "which": "new",
+          "samples": [
+            110,
+            154.20000000298023,
+            113,
+            102.60000000149012
+          ]
+        }
+      ],
+      "glError": 0
+    }
+  ],
+  "failures": []
+}
