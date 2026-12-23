@@ -164,6 +164,16 @@ test('I-70 night light is made, reads the drive only, and brakes only when a veh
  for(const k of ['sedan','suv','pickup','van','patrol','tractor'])assert.ok(N.lampsOf(k).head[2]>2&&N.lampsOf(k).tail[2]<-2);for(const k of ['store','loft','ware','gas','motel','diner','elev'])assert.ok(N.spill(k,40,16).length>0,k);assert.deepEqual(N.spill('lot',40,16),[]);
  const game=readFileSync(floor+'i70.js','utf8');assert.ok(game.includes('const nightLight = NIGHT ? createNightLight('),'only at night');assert.ok(readFileSync('deploy/build-casino.mjs','utf8').includes("'i70-light.js'"));
 });
+test('I-70 Kansas City skyline: invented, clear of the road and the town, one light mesh, looks only',async()=>{
+ const floor='axiom0-casino/floor/',src=readFileSync(floor+'i70-skyline.js','utf8'),K=await import('data:text/javascript;base64,'+Buffer.from(src).toString('base64')),C=await loadI70('i70-scenery','i70-route','i70-exits');
+ assert.doesNotMatch(src,/Math\.random|fetch\(|localStorage|\bst\.|import |fillText/);
+ const feet=K.BUILDINGS.map(b=>({x:b.x,z:b.z,yaw:0,w:b.w,d:b.d})),G=K.GROUND;assert.ok(feet.length>=14);assert.ok(C.footprintGap(G)>=C.CLEAR,'downtown clear of the road');
+ feet.forEach((f,i)=>{assert.ok(Math.abs(f.x-G.x)+f.w/2<=G.w/2&&Math.abs(f.z-G.z)+f.d/2<=G.d/2,'on its own ground');for(const o of feet.slice(i+1))assert.ok(!C.touching(f,o,4),'buildings '+i+' overlap');});
+ const city=K.buildCity();assert.deepEqual(city,K.buildCity(),'the same city every visit');assert.ok(city.triangles>1500&&city.triangles<6000,'triangles '+city.triangles);assert.ok(city.position.every(Number.isFinite));assert.ok(city.uv.every(v=>v>=0&&v<=1));assert.equal(city.uv.length/2,city.position.length/3);
+ // walls look outward: seen from the middle of its building, the lowest ring of every one faces away
+ for(const [i,f] of feet.entries()){let n=0;for(let k=0;k<city.position.length;k+=9){const p=[0,1,2].map(c=>(city.position[k+c]+city.position[k+3+c]+city.position[k+6+c])/3),dx=p[0]-f.x,dz=p[2]-f.z;if(p[1]>5||p[1]<1||Math.abs(dx)>f.w/2+.1||Math.abs(dz)>f.d/2+.1)continue;n++;assert.ok(city.normal[k]*dx+city.normal[k+2]*dz>0,'inside-out wall '+i);}assert.ok(n>=8);}
+ const game=readFileSync(floor+'i70.js','utf8');assert.ok(game.includes('createSkyline({ THREE, NIGHT, scene,')&&game.includes('treeStands(t, [], [DOWNTOWN])'));assert.ok(readFileSync('deploy/build-casino.mjs','utf8').includes("'i70-skyline.js'"));
+});
 test('I-70 never folds: every bend is wider than the road, both ways, and no stretch comes near another',async()=>{
  const dir=mkdtempSync(join(tmpdir(),'i70-')),file=join(dir,'i70-route.mjs');writeFileSync(file,readFileSync('axiom0-casino/floor/i70-route.js','utf8'));const R=await import(pathToFileURL(file).href),S=55,L=250.06*S,RAIL=22.4,STEP=.5,road=[];
  for(let s=-200;s<=L+200;s+=STEP){const p=R.gamePointAtMile(s/S,S),t=R.gameTangentAtMile(s/S,S);assert.ok(Math.abs(Math.hypot(t.x,t.z)-1)<1e-12);road.push([p.x,p.z,t.x,t.z]);}
@@ -188,7 +198,7 @@ test('I-70 scenery stands clear of the whole route at every town, both ways, and
  const standing=[];for(let m=4,i=0;m<L-2;m+=2.9,i++)standing.push(C.boardAt(m,i%2?1:-1,34,14).footprint);for(const [m,side] of [[6,1],[61,-1],[98,1],[126,-1],[193,1]])standing.push(C.boardAt(m,side,36,17).footprint);
  standing.forEach((f,i)=>clear(f,'board '+i));
  for(const r of X.RIVERS)standing.push(...C.riverStrips(r.mile*S,60));standing.push(...C.riverStrips(L*S+150,130));
- const towns=C.layoutTowns(X.STOPS,standing),all=[...standing];assert.equal(towns.length,X.STOPS.length);assert.deepEqual([...new Set(towns.map(t=>t.side))].sort(),[-1,1]);
+ const towns=C.layoutTowns(X.STOPS,standing),all=[...standing];{const {GROUND}=await import('data:text/javascript;base64,'+Buffer.from(readFileSync('axiom0-casino/floor/i70-skyline.js')).toString('base64'));for(const f of [...standing,...towns.map(q=>q.tower),...towns.flatMap(q=>q.buildings.map(b=>b.footprint))])assert.ok(!C.touching(GROUND,f,3),'downtown stands on something');}assert.equal(towns.length,X.STOPS.length);assert.deepEqual([...new Set(towns.map(t=>t.side))].sort(),[-1,1]);
  towns.forEach((t,i)=>{const name=X.STOPS[i].town;assert.equal(t.buildings.length,6,name);assert.equal(t.s,X.STOPS[i].mile*S);clear(t.tower,name+' water tower');t.buildings.forEach((b,k)=>{
   clear(b.footprint,name+' building '+k);assert.ok(b.moved<=60,name+' building '+k+' moved '+b.moved);
   // the group i70.js draws: tower at pos(s, side*off), turned by orient(g, s, side)

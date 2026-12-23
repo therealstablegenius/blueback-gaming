@@ -17,6 +17,7 @@ import { createPlayerCar } from './i70-car.js';
 import { createPlayerBike } from './i70-bike.js';
 import { createFleet } from './i70-fleet.js';
 import { createNightLight } from './i70-light.js';
+import { GROUND as DOWNTOWN, createSkyline } from './i70-skyline.js';
 import { SHADOW, createSunShadow, shades } from './i70-sun.js';
 import { createTrees } from './i70-trees.js';
 import { createTowers } from './i70-towers.js';
@@ -197,14 +198,14 @@ function updateTrees(s) {
   const tile = Math.floor(s / 40); if (tile === treeTile) return; treeTile = tile;
   const list = [];
   for (let k = tile - 35; k <= tile + 35; k++) {
-    if (!grove.has(k)) grove.set(k, treesAt(k).filter((t) => treeStands(t, sites, standing)));
+    if (!grove.has(k)) grove.set(k, treesAt(k).filter((t) => treeStands(t, sites, standing) && treeStands(t, [], [DOWNTOWN])));
     for (const t of grove.get(k)) if (list.length < TREES) list.push(t);
   }
   const { x, z } = pos(s, 0); trees.plant(list, (t) => (t.x - x) ** 2 + (t.z - z) ** 2 < 170 ** 2);
 }
 // Kansas City skyline at the start, the Gateway Arch at the end
-{ const glass = new THREE.MeshStandardMaterial({ color: 0x5b6b7e, metalness: 0.6, roughness: 0.3, emissive: NIGHT ? 0x223355 : 0, emissiveIntensity: 0.6 });
-  [[40, -140, 22, 120], [90, -180, 18, 80], [140, -150, 26, 160], [200, -210, 20, 95], [260, -160, 16, 70], [120, -260, 30, 130]].forEach(([s, d, w, h]) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, w), glass); pos(s, d, h / 2, b.position); scene.add(b); });
+const skyline = createSkyline({ THREE, NIGHT, scene, small: coarse || params.has('touch'), anisotropy: Math.min(8, renderer.capabilities.getMaxAnisotropy()) }); // i70-skyline.js
+{
   const kc = new THREE.Sprite(new THREE.SpriteMaterial({ map: textCanvas([['KANSAS CITY', 64, 64, '#f5b942']], 512, 128, 'rgba(10,12,20,0.7)', '#f5b942'), fog: false })); kc.scale.set(40, 10, 1); pos(150, -160, 175, kc.position); scene.add(kc);
   const { geometry } = archGeometry(120), arch = new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({ color: 0xdfe5ec, metalness: 0.8, roughness: 0.25, emissive: NIGHT ? 0x2a2a30 : 0, fog: false }));
   pos(L + 420, 160, 0, arch.position); arch.rotation.y = Math.PI / 2 - heading(L); scene.add(arch);
@@ -640,4 +641,4 @@ async function loadKit() {
 }
 { const idle = () => (window.requestIdleCallback ? requestIdleCallback(loadKit, { timeout: 2500 }) : setTimeout(loadKit, 400)); document.readyState === 'complete' ? idle() : addEventListener('load', idle, { once: true }); }
 if (coarse || params.has('touch')) document.body.classList.add('touch');
-window.I70 = { nightLight, towns, townBuildings, playerCar, playerBike, fleet, trees, towers, gfx, sunShadow, get kit() { return kit; }, gpsAtMile, st, start, startTrip, rideOut, get radar() { return RADAR; }, MODES, tryExit, openStop, troopers, traffic, frame, pos, S, step: (dt) => step(dt), STOPS, EXITS };
+window.I70 = { nightLight, skyline, towns, townBuildings, playerCar, playerBike, fleet, trees, towers, gfx, sunShadow, get kit() { return kit; }, gpsAtMile, st, start, startTrip, rideOut, get radar() { return RADAR; }, MODES, tryExit, openStop, troopers, traffic, frame, pos, S, step: (dt) => step(dt), STOPS, EXITS };
