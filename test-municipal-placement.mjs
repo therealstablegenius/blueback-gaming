@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { placeCrew, visibleCrewSites } from './axiom0-casino/floor/kc-municipal-placement.js';
+const road={name:'Synthetic test street',cls:3,width:9,pts:[{x:-40,z:0},{x:40,z:0}]};
+const tile={c:44,r:70,origin:{x:0,z:0},missing:[],colliders:[],streets:[road]};
+const a={ground:()=>0,blocked:()=>false,belongs:()=>true};
+const crew={department:'water'};
+test('two crew members remain outside the modeled road and deterministic',()=>{const p=placeCrew(crew,tile,[tile],a);assert.equal(p.members.length,2);assert.ok(p.members.every(q=>Math.abs(q.z)===6));assert.deepEqual(p,placeCrew(crew,tile,[tile],a))});
+test('reject missing tiles, walls, unaligned mission roads and unknown heights',()=>{for(const bad of [{...a,blocked:()=>true},{...a,roadAligned:()=>false},{...a,ground:()=>null},{...a,belongs:()=>false}])assert.equal(placeCrew(crew,tile,[tile],bad),null);assert.equal(placeCrew(crew,{...tile,missing:['streets']},[tile],a),null)});
+test('reject crossings and nonlocal roads',()=>{const cross={name:'Other test street',cls:2,width:16,pts:[{x:0,z:-40},{x:0,z:40}]};assert.equal(placeCrew(crew,{...tile,streets:[road,cross]},[{...tile,streets:[road,cross]}],a),null);assert.equal(placeCrew(crew,{...tile,streets:[{...road,cls:1}]},[tile],a),null)});
+test('KC-only, active shift, range and source-tile guard',()=>{assert.equal(visibleCrewSites(600,'kc',{x:0,z:0},[tile],a).length,1);assert.equal(visibleCrewSites(60,'kc',{x:0,z:0},[tile],a).length,0);assert.equal(visibleCrewSites(600,'ldn',{x:0,z:0},[tile],a).length,0);assert.equal(visibleCrewSites(600,'kc',{x:1000,z:0},[tile],a).length,0);assert.equal(visibleCrewSites(600,'kc',{x:0,z:0},[],a).length,0)});

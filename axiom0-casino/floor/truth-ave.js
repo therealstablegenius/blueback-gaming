@@ -62,6 +62,7 @@ import { LiveCity, StreetFurniture, bend, kcMaterials, DISTRICTS, findPlace, til
 import { createKCSky } from './kc-sky.js';
 import { AERO, aeroModel } from './aero-models.js';
 import { StreetPeople } from './kc-people.js';
+import { MunicipalCrewView } from './kc-municipal-crew-view.js';
 import { ProceduralVocalSynth, VOICE_PROFILES } from './truth-ave-vocal.js';
 import { SpatialVocalEmitter } from './truth-ave-spatial.js';
 import { SubtitleSyncHUD } from './truth-ave-subtitles.js';
@@ -115,6 +116,7 @@ function buildHighway() { // called once the save has loaded (it shows your esta
   }
 }
 /* The rest of Kansas City: every street, building and address outside the mission map, loaded around you (kc-live.js). */
+let municipalCrews = null, municipalMinute = 540;
 let liveFurniture = null, livePeople = null, liveSigns, liveHonk = null, riding = false, liveRide = null, liveModel = aeroModel(params.get('ride')) ? params.get('ride') : null;
 let dropIn = (() => { const m = /^(-?\d+\.\d+),(-?\d+\.\d+)$/.exec(params.get('at') || ''); if (!m || CITY.id !== 'kc') return null; const t = tileAt(+m[1], +m[2]); return onGrid(t.c, t.r) ? { lat: +m[1], lon: +m[2] } : null; })();
 const BEND = { amount: { value: 0 }, time: { value: 0 } };
@@ -145,6 +147,8 @@ function startLiveCity() {
   };
   live.inMission = (x, z) => { const t = live.tileOf(x, z); return inCore(t.c, t.r); };
   atlas.liveCity = live; liveFurniture = new StreetFurniture(scene, live, LOW ? { corners: 3, numbers: 8 } : {}); livePeople = new StreetPeople(scene, live, { max: LOW ? 60 : 220, reach: LOW ? 90 : 130 }); liveSigns = new CitySigns(scene, live, { ground: () => 0, camera, low: LOW }); liveHonk = new HonkCorner(scene, camera, { canvas: renderer.domElement, geo: atlas.geo, near: (x, z, r) => live.near(x, z, r), ground: () => 0, signs: liveSigns });
+  // Exterior only: the mission core has a separate pavement/collision graph.
+  if (CITY.id === 'kc') municipalCrews = new MunicipalCrewView(scene, live, {low: LOW, ground: (x,z)=>live.inMission(x,z)?null:0, blocked:(x,z,r)=>!atlas._clear(x-r,x+r,z-r,z+r), roadAligned:(_s,p)=>!live.inMission(p.x,p.z)});
   atlas.federalBuildings = async () => { // OpenStreetMap is down: raise the mission map from FEMA/ORNL outlines instead
     const jobs = []; for (let c = 44; c <= 47; c++) for (let r = 67; r <= 73; r++) jobs.push(live.store.load(c, r));
     const got = await Promise.race([Promise.all(jobs), new Promise((_, no) => setTimeout(() => no(Error('slow')), 20000))]);
@@ -2123,8 +2127,10 @@ function animate() {
     $('car-radio').classList.toggle('tap', radio.blocked && radio.on);
     if (radio.fellBack && !state.radioNoted) { state.radioNoted = true; toast(`Car radio: YouTube won't play these songs outside YouTube — playing ${radio.deck.hasFiles ? 'your files' : 'the built-in KC beat'}. Load your own MP3s in the pause menu (P).`); }
   }
+  if (municipalCrews && (state.phase !== 'running' || state.paused)) municipalCrews.update(0, Math.floor(municipalMinute), {x:0,z:0}, false);
   if (atlas.liveCity && core && state.phase === 'running') {
     const p = vehicles?.driving || core; atlas.liveCity.update(p.x, p.z); liveFurniture.update(p.x, p.z); livePeople.update(dt, p.x, p.z); liveSigns.update(dt, p.x, p.z); liveHonk.update(dt, p.x, p.z);
+    if (municipalCrews && !state.paused) { municipalMinute += dt / 6; municipalCrews.update(dt, Math.floor(municipalMinute), p, !atlas.liveCity.inMission(p.x,p.z)); }
     const g = atlas.groundMesh; if (Math.hypot(p.x - g.position.x, p.z - g.position.z) > 900) g.position.set(Math.round(p.x / 100) * 100, 0, Math.round(p.z / 100) * 100);
   }
   if (atlas.liveCity?.real) {
