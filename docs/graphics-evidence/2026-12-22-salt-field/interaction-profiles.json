@@ -1,0 +1,295 @@
+{
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "browser": "Chromium /tmp/chromium",
+  "method": "actual isolated local build; three synchronized renders after warmup, gl.finish and 1px readback; full scene not FPS; camera fixture and local pickup positioning identified; no camera permission or production state",
+  "results": [
+    {
+      "profile": "desktop",
+      "version": "after",
+      "readyMs": 3824,
+      "openingMs": 2473,
+      "field": {
+        "cropCount": 2600,
+        "cropTriangles": 15,
+        "totalCells": 0,
+        "visibleCells": 0,
+        "cellInstances": 0,
+        "samples": [
+          456,
+          502.79999999701977,
+          463.1000000014901
+        ],
+        "buffer": [
+          960,
+          640
+        ],
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "calls": 72,
+        "triangles": 116200,
+        "textures": 1,
+        "geometries": 241,
+        "aa": true,
+        "position": [
+          6.5,
+          1.62,
+          8.5
+        ],
+        "quat": [
+          0,
+          0.27154693695611287,
+          0,
+          0.962425197628238
+        ],
+        "time": 2.2998999999999974
+      },
+      "layout": {
+        "hud": true,
+        "tools": true,
+        "talk": true,
+        "hudToolsOverlap": false
+      },
+      "dialogue": "A soybean field outside Sikeston. Cody is in the back, bandaged, breathing wrong. You’re on the phone with a number Lena swore she’d never give you.",
+      "moved": 0.8395799999999732,
+      "pickup": true,
+      "cameraRequests": 0,
+      "soundToggle": true,
+      "allPickups": true,
+      "partTwo": {
+        "cropCount": 2400,
+        "line": "The same soybean field. The wound has closed. The skin around it is the color of a bruise that never yellows. Cody won’t look at his own hands."
+      },
+      "errors": [],
+      "shader": [],
+      "failed": [],
+      "external": []
+    },
+    {
+      "profile": "mobile",
+      "version": "after",
+      "readyMs": 2343,
+      "openingMs": 480,
+      "field": {
+        "cropCount": 910,
+        "cropTriangles": 15,
+        "totalCells": 0,
+        "visibleCells": 0,
+        "cellInstances": 0,
+        "samples": [
+          129.70000000298023,
+          161.69999999552965,
+          327
+        ],
+        "buffer": [
+          487,
+          1055
+        ],
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "calls": 69,
+        "triangles": 38894,
+        "textures": 1,
+        "geometries": 70,
+        "aa": false,
+        "position": [
+          6.5,
+          1.62,
+          8.5
+        ],
+        "quat": [
+          0,
+          0.27154693695611287,
+          0,
+          0.962425197628238
+        ],
+        "time": 0.5334000000000002
+      },
+      "layout": {
+        "hud": true,
+        "tools": true,
+        "talk": true,
+        "hudToolsOverlap": false
+      },
+      "dialogue": "A soybean field outside Sikeston. Cody is in the back, bandaged, breathing wrong. You’re on the phone with a number Lena swore she’d never give you.",
+      "moved": 0.839999999999998,
+      "pickup": true,
+      "cameraRequests": 0,
+      "soundToggle": true,
+      "allPickups": true,
+      "partTwo": {
+        "cropCount": 840,
+        "line": "The same soybean field. The wound has closed. The skin around it is the color of a bruise that never yellows. Cody won’t look at his own hands."
+      },
+      "errors": [],
+      "shader": [],
+      "failed": [],
+      "external": []
+    },
+    {
+      "profile": "compact",
+      "version": "after",
+      "readyMs": 3177,
+      "openingMs": 465,
+      "field": {
+        "cropCount": 910,
+        "cropTriangles": 15,
+        "totalCells": 0,
+        "visibleCells": 0,
+        "cellInstances": 0,
+        "samples": [
+          323.5,
+          269.79999999701977,
+          138.30000000447035
+        ],
+        "buffer": [
+          320,
+          568
+        ],
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "calls": 69,
+        "triangles": 38894,
+        "textures": 1,
+        "geometries": 70,
+        "aa": false,
+        "position": [
+          6.5,
+          1.62,
+          8.5
+        ],
+        "quat": [
+          0,
+          0.27154693695611287,
+          0,
+          0.962425197628238
+        ],
+        "time": 0.6017160000044705
+      },
+      "layout": {
+        "hud": true,
+        "tools": true,
+        "talk": true,
+        "hudToolsOverlap": false
+      },
+      "dialogue": "A soybean field outside Sikeston. Cody is in the back, bandaged, breathing wrong. You’re on the phone with a number Lena swore she’d never give you.",
+      "moved": 0.9101399999999968,
+      "pickup": true,
+      "cameraRequests": 0,
+      "soundToggle": true,
+      "allPickups": true,
+      "errors": [],
+      "shader": [],
+      "failed": [],
+      "external": []
+    },
+    {
+      "profile": "landscape",
+      "version": "after",
+      "readyMs": 2763,
+      "openingMs": 563,
+      "field": {
+        "cropCount": 910,
+        "cropTriangles": 15,
+        "totalCells": 0,
+        "visibleCells": 0,
+        "cellInstances": 0,
+        "samples": [
+          137.70000000298023,
+          104,
+          213.10000000149012
+        ],
+        "buffer": [
+          568,
+          320
+        ],
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "calls": 72,
+        "triangles": 38950,
+        "textures": 1,
+        "geometries": 73,
+        "aa": false,
+        "position": [
+          6.5,
+          1.62,
+          8.5
+        ],
+        "quat": [
+          0,
+          0.27154693695611287,
+          0,
+          0.962425197628238
+        ],
+        "time": 0.6303480000014899
+      },
+      "layout": {
+        "hud": true,
+        "tools": true,
+        "talk": true,
+        "hudToolsOverlap": false
+      },
+      "dialogue": "A soybean field outside Sikeston. Cody is in the back, bandaged, breathing wrong. You’re on the phone with a number Lena swore she’d never give you.",
+      "moved": 0.8395799999999967,
+      "pickup": true,
+      "cameraRequests": 0,
+      "soundToggle": true,
+      "allPickups": true,
+      "errors": [],
+      "shader": [],
+      "failed": [],
+      "external": []
+    },
+    {
+      "profile": "low",
+      "version": "after",
+      "readyMs": 2102,
+      "openingMs": 274,
+      "field": {
+        "cropCount": 910,
+        "cropTriangles": 15,
+        "totalCells": 0,
+        "visibleCells": 0,
+        "cellInstances": 0,
+        "samples": [
+          201,
+          214.10000000149012,
+          170.29999999701977
+        ],
+        "buffer": [
+          960,
+          640
+        ],
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "calls": 72,
+        "triangles": 38950,
+        "textures": 1,
+        "geometries": 73,
+        "aa": false,
+        "position": [
+          6.5,
+          1.62,
+          8.5
+        ],
+        "quat": [
+          0,
+          0.27154693695611287,
+          0,
+          0.962425197628238
+        ],
+        "time": 0.4824800000000001
+      },
+      "layout": {
+        "hud": true,
+        "tools": true,
+        "talk": true,
+        "hudToolsOverlap": false
+      },
+      "dialogue": "A soybean field outside Sikeston. Cody is in the back, bandaged, breathing wrong. You’re on the phone with a number Lena swore she’d never give you.",
+      "moved": 0.7698599999999873,
+      "pickup": true,
+      "cameraRequests": 0,
+      "soundToggle": true,
+      "allPickups": true,
+      "errors": [],
+      "shader": [],
+      "failed": [],
+      "external": []
+    }
+  ]
+}

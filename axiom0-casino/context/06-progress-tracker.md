@@ -2,6 +2,16 @@
 
 Source of truth. Update at every milestone.
 
+## 2026-12-22 — street atlas v16 / verified London surface-service geometry (release candidate)
+
+- Inventory stays at 5,566 source-name records and 5,564 counted identities; the rolling 6,000 milestone remains 436 away. This batch maps nine existing v15 identities and does not inflate the count with ways, vertices or aliases.
+- London-first integration: Brick Court, Doby Court, French Ordinary Court, King's Bench Walk, New Palace Yard, Peabody Square, Rochester Walk, Vintner's Court and Webber Row Estate now use 17 dated OSM surface-service ways (78 vertices, 60 rendered segments at least one metre) inside the unchanged game box.
+- Coverage: London bundled geometry rises 261 → 270; all-city bundled geometry 684 → 693; bundled-or-KC-live mapped identities 4,763 → 4,772 after removing the existing 89-name overlap. London remains 976 identified; Kansas City 4,168; St. Louis 155; Columbia 149; Jefferson City 115; I-70 1.
+- Evidence: `v16-london-geometry.csv` carries the exact source IDs/URLs/timestamp, coordinates, point counts, in-game mapping and verification state. `build-london-v16-geometry.mjs` rejects polygons, footpaths, indoor/covered/tunnel/bridge/layered/restricted ways instead of rendering them as vehicle roads. Nine reviewed pedestrian/plaza identities and St Bride Street therefore remain identification-only.
+- Local gameplay verification: desktop and touch each passed 300/300 interior simulated-WGS84 samples with exact street names, zero sampled collisions and sub-1e-9-degree round trips. Webber Row Estate walking and vehicle kernels moved 15.226 m and 6.804 m while retaining the name. External requests were blocked.
+- Cross-city regression: desktop and touch each passed London 4,000/4,000, Kansas City 89/89, St. Louis 1,615/1,615, Columbia 3,950/3,950 and Jefferson City 1,650/1,650 exact-name samples with zero sampled obstructions; I-70 retained 10/10 MoDOT checkpoints and the high-detail road kit. Sequential gates passed 197 root + 22 mock Peer Pay checks, 51 nested tests, the five-settlement/tamper-refusal demo, 138 release tests, 5 SaaS tests, full casino build and browser audio/UI/3D-exit checks.
+- Limitations: current surface width remains an unsurveyed 9 m modeling approximation. No physical GPS, player location, field survey/drive, device playback, access/right-of-way, lane, turn, level or whole-route certification is claimed. Production checks remain read-only and no player, payment, odds or permission data changed.
+
 ## 2026-12-22 — street atlas v15 / London-first source review and clearance repair (release candidate)
 
 - Inventory: 5,566 source-name records, 5,564 counted identities after the two retained coincident-geometry holds. The rolling target is 6,000 with 436 remaining.

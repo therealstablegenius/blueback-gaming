@@ -46,7 +46,45 @@ const ride = (room, w, dt, { half = 5, speed = 21, pull = 0.7 } = {}) => { const
 const act = (i, sub) => { $('act').textContent = C.TITLES[PART][i]; goal(sub); }, near = (list) => { g.spots = list.map((s) => ({ ...s, act: () => { g.near = null; if (s.once !== false) g.spots = g.spots.filter((q) => q.label !== s.label); s.go(); } })); };
 const figures = (n, f) => Array.from({ length: n }, (_, i) => { const h = N.who('other', { skin: 0x0b0b0d, top: 0x0b0b0d, jacket: 0x0b0b0d, legs: 0x0b0b0d, shoes: 0x0b0b0d, hair: 0x0b0b0d, height: 1.95 + (i * 7 % 4) * 0.13 }); f(h, i); return h; });
 const yard = () => Array.from({ length: 18 }, (_, i) => { const c = [sedan, pickup, panelTruck][i % 3]([0x5a3a2a, 0x3f4a4a, 0x4a4438][(i * 5) % 3], false); if (c.userData.lamp) c.userData.lamp.intensity = 0; if (c.userData.beam) c.userData.beam.visible = false; const a = i / 18 * 6.28; return at(c, Math.sin(a) * (15 + (i % 3) * 4), (i % 4 === 0 ? -0.35 : 0), Math.cos(a) * (15 + (i % 3) * 4), a * 1.7); });
-const bean = (n = 2200, r = 60) => grass(n, () => [(Math.round((rnd() - 0.5) * r * 0.9) + rnd() * 0.25) * 1.15, (rnd() - 0.5) * r * 2, 0.9 + rnd() * 0.5]);
+// Original low-poly soybean morphology: three pointed, folded leaflets on a short
+// stalk. Vertex colors model the lighter midrib and darker leaf edges without
+// texture fetches. Retain the exact seeded field positions, scales and yaw.
+const cropMaterial = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.88, metalness: 0 });
+function bean(n = 2200, r = 60) {
+  const crop = grass(n, () => [(Math.round((rnd() - 0.5) * r * 0.9) + rnd() * 0.25) * 1.15, (rnd() - 0.5) * r * 2, 0.9 + rnd() * 0.5]);
+  const p = [], colors = [], index = [], color = new THREE.Color();
+  const vertex = (x, y, z, tint) => { p.push(x, y, z); color.setHex(tint); colors.push(color.r, color.g, color.b); };
+  // Front faces point upwards; defined leaf edges give real silhouette and
+  // an elevated central vein rather than a flat billboard or crossed cones.
+  for (let i = 0; i < 3; i++) {
+    const a = i * Math.PI * 2 / 3 + 0.2, dx = Math.cos(a), dz = Math.sin(a), sx = -dz, sz = dx;
+    const root = p.length / 3, h = 0.50 + i * 0.025;
+    const point = (along, across, y, tint) => vertex(dx * along + sx * across, y, dz * along + sz * across, tint);
+    point(0.018, 0, h, 0x526536);
+    point(0.18, 0.10, h + 0.02, 0x455b28);
+    point(0.18, 0, h + 0.075, 0x77934b);
+    point(0.18, -0.10, h + 0.02, 0x314b24);
+    point(0.37, 0, h - 0.025, 0x4c652f);
+    index.push(root,root+1,root+2, root,root+2,root+3, root+2,root+1,root+4, root+3,root+2,root+4);
+  }
+  // Three-sided tapered stem: outward faces, no cancelling back-face normals.
+  const root = p.length / 3;
+  for (let k = 0; k < 3; k++) { const a = k * Math.PI * 2 / 3; vertex(0.025 * Math.cos(a), 0.02, 0.025 * Math.sin(a), 0x55562c); }
+  vertex(0, 0.57, 0, 0x80924a);
+  for (let k = 0; k < 3; k++) index.push(root+k,root+3,root+(k+1)%3);
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); geo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3)); geo.setIndex(index); geo.computeVertexNormals();
+  // The original grass geometry is shared with other scenes: do not dispose it.
+  crop.geometry = geo; crop.material = cropMaterial; crop.userData.soybeanField = true;
+  for (let i = 0; i < crop.count; i++) { const v = ((Math.imul(i + 1, 2654435761) >>> 24) / 255); crop.setColorAt(i, color.setRGB(0.74 + 0.26 * v, 0.82 + 0.18 * v, 0.76 + 0.24 * v)); }
+  return crop;
+}
+// The shared story timer deliberately follows simulation time. This empty,
+// visual-only handoff does not; slow renderers must not prolong black screens.
+const revealField = async () => {
+  if (!STILL) await new Promise(resolve => setTimeout(resolve, 900));
+  $('veil').classList.remove('on');
+};
 const beasts = () => { const q = horse(), p = N.who('ray'); p.position.set(0, 0.55, 0.05); p.rotation.y = Math.PI; for (const l of p.userData.rig.legs) { l.hip.rotation.x = -1.35; l.knee.rotation.x = 1.45; } q.add(p); return q; };
 const end = (k, more = '') => { const done = C.ENDINGS[k]; keepDebt(); eyes.stop(''); window.speechSynthesis?.cancel(); $('say').textContent = ''; $('onward').replaceChildren(...(PART < 3 ? [Object.assign(document.createElement('a'), { className: 'b go', href: '/black-salt-' + (PART + 1), textContent: 'Part ' + (PART + 1) + ': ' + NAMES[PART] })] : [])); g.how = k; ending(done, G.memo, more); };
 const NAMES = ['Black Salt', 'The Darker Cut', 'No Name Left'];
@@ -55,7 +93,7 @@ const A = [], B = [], D = [];
 /* ================ PART ONE ================ */
 A[0] = async () => {
   act(0, 'Four things, before she\u2019ll see you'); weather(CLOSE, true); const van = N.rv({ lit: false }), box = new THREE.PointLight(0xffc27a, 14, 12, 1.4); box.position.set(2.4, 2.4, -1); const thing = (geo, c, x, y, z) => { const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: c, roughness: 0.7, emissive: c, emissiveIntensity: 0.12 })); m.position.set(x, y, z); return m; }, shirt = thing(new THREE.BoxGeometry(0.5, 0.6, 0.03), 0x9a4a42, 5.4, 1.35, 1.4), wallet = thing(new THREE.BoxGeometry(0.16, 0.05, 0.12), 0x5a3a22, -7.5, 0.12, -9), jar = thing(new THREE.CylinderGeometry(0.07, 0.07, 0.17, 16), 0x6a1a1a, 1.7, 0.62, -1.75), cash = thing(new THREE.BoxGeometry(0.3, 0.14, 0.2), 0x5f7a55, -1.8, 0.4, 4.4), line = new THREE.Group(); N.rod(line, [1.3, 2.0, 1.4], [7.4, 1.7, 1.4], 0.012, N.MATS.black); N.rod(line, [7.4, 0, 1.4], [7.4, 1.8, 1.4], 0.04, N.MATS.wood); const step = N.put(line, N.box(0.5, 0.5, 0.5), N.MATS.wood, 1.7, 0.27, -1.75); void step;
-  stage(van, box, line, shirt, wallet, jar, cash, bean(2600, 70), woods(50, () => { const a = rnd() * 6.3, r = 60 + rnd() * 60; return [Math.sin(a) * r, Math.cos(a) * r, 1 + rnd()]; })); stand(6.5, 8.5, 0.55); g.mode = walkable((x, z) => Math.hypot(x, z) < 24 && (Math.abs(x) > 1.6 || Math.abs(z) > 4.6), { update(dt) { snd.motor(50, 0.02, 0.008, 220); shirt.rotation.x = Math.sin(g.t * 1.3) * 0.12; void dt; } }); await fade(async () => {}); await talk(C.ONE.field); let got = 0; const take = (m, t) => () => { m.visible = false; got++; snd.hit(200, 0.1, 0.4); it2(t); goal(`${got} of 4`); }, it2 = (t) => plain(t, 4);
+  stage(van, box, line, shirt, wallet, jar, cash, bean(2600, 70), woods(50, () => { const a = rnd() * 6.3, r = 60 + rnd() * 60; return [Math.sin(a) * r, Math.cos(a) * r, 1 + rnd()]; })); stand(6.5, 8.5, 0.55); g.mode = walkable((x, z) => Math.hypot(x, z) < 24 && (Math.abs(x) > 1.6 || Math.abs(z) > 4.6), { update(dt) { snd.motor(50, 0.02, 0.008, 220); shirt.rotation.x = STILL ? 0 : Math.sin(g.t * 1.3) * 0.12; void dt; } }); await revealField(); await talk(C.ONE.field); let got = 0; const take = (m, t) => () => { m.visible = false; got++; snd.hit(200, 0.1, 0.4); it2(t); goal(`${got} of 4`); }, it2 = (t) => plain(t, 4);
   near([{ label: 'take the shirt off the line', x: 5.4, z: 1.4, r: 2.4, go: take(shirt, 'You washed it. It didn\u2019t come out.') }, { label: 'pick up the wallet', x: -7.5, z: -9, r: 2.4, go: take(wallet, 'He dropped it when he ran. There\u2019s a school picture in it.') }, { label: 'take the jar', x: 1.7, z: -1.75, r: 2.2, go: take(jar, 'It\u2019s warm. It\u2019s been out here an hour.') }, { label: 'get the cash from the bumper', x: -1.8, z: 4.4, r: 2.4, go: take(cash, 'Under the cash there\u2019s a cloth packet you didn\u2019t put there.') }]); await until(() => got === 4); await pause(2.5);
   const boat = N.houseboat(), dock = landing(), cel = N.who('celeste'), mk = N.mark(4.4), rv2 = N.rv({ lit: false }); await fade(async () => { act(0, 'Give them to her in the order she says'); weather({ ...RIVER, thick: 0.02, amb: 1.4 }, true); water.visible = true; water.position.set(0, -0.35, -262); at(boat, 0.4, 0, -12, 0); boat.rotation.y = Math.PI; at(dock, 0, 0, -3); at(cel, 0.2, 0.0, 1.6, 0); mk.position.set(0, 0.06, 4.1); mk.visible = false; at(rv2, 7.5, 0, 14, 0.5); stage(boat, dock, cel, mk, rv2, grass(900, beside(20, 2, 2.6, 24)), woods(40, () => [(rnd() < 0.5 ? -1 : 1) * (10 + rnd() * 40), 6 + rnd() * 30, 1 + rnd()])); stand(0.2, 6.4, 0); g.mode = { update(dt) { animateHuman(cel, dt, 0, 0); boat.position.y = Math.sin(g.t * 0.8) * 0.05; boat.userData.bulb.intensity = 24 + Math.sin(g.t * 2) * 3; snd.motor(50, rvOn ? 0.02 : 0, 0.02, 220); } }; }); 
   await talk(C.ONE.boat, true); const order = ['shirt', 'jar', 'wallet', 'cash'], left = [...C.ITEMS]; let wrong = 0; for (const want of order) { const names = left.map((q) => q.name), k = await ask('', 'You put down', names); if (left[k].id !== want) wrong++; left.splice(k, 1); } mk.visible = true; rvOn = false; if (wrong > 1) { debt.add({ baron: 0.16, heat: 0.05 }); await talk(C.ONE.cheap); } else { debt.add({ heat: -0.16, baron: 0.04 }); await talk(C.ONE.good); } water.visible = false;
@@ -90,7 +128,7 @@ A[3] = async () => {
 /* ================ PART TWO ================ */
 const giveUp = [['His laugh', 'laugh', { self: -0.3, baron: 0.05, fed: 1 }], ['A name you already promised', 'old', { baron: 0.16 }], ['Nothing', 'none', { self: -0.15, heat: 0.12, baron: 0.1 }]];
 B[0] = async () => {
-  act(0, 'The field'); weather({ ...CLOSE, thick: 0.02 }, true); const room = cabin(), u = room.userData, w = { x: 0, z: 0, yaw: 0, v: 0 }; u.lamp.intensity = 60; u.rider = N.passenger('cody'); room.add(u.rider); u.belt.visible = true; stage(room, bean(2400, 60), ...figures(3, (h, i) => at(h, -14 + i * 13, 0, -34 - i * 5))); g.fresh = true; g.fogged = () => { if (rnd() < 0.5) u.fog.write(['HE STILL HEARS', 'NOT YET', 'PAY'][Math.floor(rnd() * 3)]); }; g.mode = { update(dt) { sitIn(room, w, dt); snd.motor(33, 0.03, 0.01, 260); } }; await fade(async () => {});
+  act(0, 'The field'); weather({ ...CLOSE, thick: 0.02 }, true); const room = cabin(), u = room.userData, w = { x: 0, z: 0, yaw: 0, v: 0 }; u.lamp.intensity = 60; u.rider = N.passenger('cody'); room.add(u.rider); u.belt.visible = true; stage(room, bean(2400, 60), ...figures(3, (h, i) => at(h, -14 + i * 13, 0, -34 - i * 5))); g.fresh = true; g.fogged = () => { if (rnd() < 0.5) u.fog.write(['HE STILL HEARS', 'NOT YET', 'PAY'][Math.floor(rnd() * 3)]); }; g.mode = { update(dt) { sitIn(room, w, dt); snd.motor(33, 0.03, 0.01, 260); } }; await revealField();
   if (debt.name) await talk([['', debt.name === 'Cody' ? 'You gave it his name in the salvage yard. He\u2019s been answering to it a little slower each day.' : 'You gave it Marco. Nobody in Kansas City can remember what he looked like. You can. It left you that.']]); await talk(C.TWO.shirt); extra(SHOW.slice(0, 2)); plain('Look at him.', 4); g.sawSeat = false; lookTo(-1.55, -0.12); await until(() => g.sawSeat); await pause(2.6); u.rider.userData.stare = true; it('He was already looking.', 4); await pause(4.5); const k = await ask('', 'She wants a part of him.', giveUp.map((q) => q[0])); debt.add(giveUp[k][2]); extra(); await talk(C.TWO.given[giveUp[k][1]]);
 };
 B[1] = async () => {
