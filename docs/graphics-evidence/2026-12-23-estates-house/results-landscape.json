@@ -1,0 +1,630 @@
+[
+  {
+    "version": "before",
+    "profile": "landscape",
+    "info": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "buffer": [
+        568,
+        320
+      ],
+      "counts": {
+        "meshes": 890,
+        "lights": 16,
+        "triangles": 20740,
+        "geometries": 890,
+        "materials": 630
+      },
+      "tvs": [
+        {
+          "name": "THE THEATER SCREEN",
+          "xy": [
+            -17.8,
+            2.6,
+            0
+          ],
+          "level": 0,
+          "screen": [
+            0,
+            0,
+            0.06
+          ],
+          "bounds": [
+            9,
+            3.9
+          ]
+        },
+        {
+          "name": "GAME ROOM TV",
+          "xy": [
+            17.8,
+            2.1,
+            4.5
+          ],
+          "level": 0,
+          "screen": [
+            0,
+            0,
+            0.06
+          ],
+          "bounds": [
+            2.6,
+            1.5
+          ]
+        },
+        {
+          "name": "GREAT ROOM TV",
+          "xy": [
+            -17.8,
+            2.3,
+            0
+          ],
+          "level": 1,
+          "screen": [
+            0,
+            0,
+            0.06
+          ],
+          "bounds": [
+            3.6,
+            2
+          ]
+        },
+        {
+          "name": "KITCHEN TV",
+          "xy": [
+            17.8,
+            2.2,
+            -4.5
+          ],
+          "level": 1,
+          "screen": [
+            0,
+            0,
+            0.06
+          ],
+          "bounds": [
+            2.2,
+            1.25
+          ]
+        },
+        {
+          "name": "MASTER SUITE TV",
+          "xy": [
+            -17.8,
+            2.2,
+            0
+          ],
+          "level": 2,
+          "screen": [
+            0,
+            0,
+            0.06
+          ],
+          "bounds": [
+            3.2,
+            1.8
+          ]
+        },
+        {
+          "name": "BLUE BEDROOM TV",
+          "xy": [
+            17.8,
+            2,
+            -4.5
+          ],
+          "level": 2,
+          "screen": [
+            0,
+            0,
+            0.06
+          ],
+          "bounds": [
+            2.2,
+            1.25
+          ]
+        },
+        {
+          "name": "THE VAULT · MAIN MONITOR",
+          "xy": [
+            -17.8,
+            2.6,
+            0
+          ],
+          "level": 3,
+          "screen": [
+            0,
+            0,
+            0.06
+          ],
+          "bounds": [
+            3.6,
+            2
+          ]
+        },
+        {
+          "name": "LIBRARY TV",
+          "xy": [
+            17.8,
+            2.3,
+            0
+          ],
+          "level": 3,
+          "screen": [
+            0,
+            0,
+            0.06
+          ],
+          "bounds": [
+            3.2,
+            1.8
+          ]
+        }
+      ],
+      "sceneType": "Scene",
+      "isolated": false
+    },
+    "views": {
+      "foyer": [
+        {
+          "ms": 576.8000000007451,
+          "render": {
+            "frame": 21,
+            "calls": 487,
+            "triangles": 20650,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1503,
+            "textures": 38
+          },
+          "parity": {
+            "changed": 32517,
+            "max": 8,
+            "sameContext": {
+              "changed": 0,
+              "max": 0,
+              "calls": [
+                487,
+                487
+              ]
+            }
+          }
+        }
+      ],
+      "cellar": [
+        {
+          "ms": 349.30000000074506,
+          "render": {
+            "frame": 24,
+            "calls": 279,
+            "triangles": 9880,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1605,
+            "textures": 38
+          },
+          "parity": {
+            "changed": 0,
+            "max": 0
+          }
+        }
+      ],
+      "library": [
+        {
+          "ms": 354.8999999985099,
+          "render": {
+            "frame": 27,
+            "calls": 233,
+            "triangles": 10060,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1728,
+            "textures": 40
+          },
+          "parity": {
+            "changed": 30537,
+            "max": 172,
+            "sameContext": {
+              "changed": 0,
+              "max": 0,
+              "calls": [
+                233,
+                233
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "errors": [],
+    "shaders": [],
+    "miss": [],
+    "touchTrace": [
+      [
+        "touchstart",
+        [
+          1,
+          45,
+          160
+        ]
+      ],
+      [
+        "touchmove",
+        [
+          1,
+          45,
+          130
+        ]
+      ],
+      [
+        "touchmove",
+        [
+          1,
+          45,
+          96
+        ]
+      ],
+      [
+        "touchcancel",
+        [
+          1,
+          45,
+          96
+        ]
+      ]
+    ],
+    "nativeDrag": true,
+    "interaction": {
+      "p0": [
+        0,
+        7.6
+      ],
+      "p1": [
+        0,
+        6.399999999999999
+      ],
+      "stairs": {
+        "x": 1.2,
+        "z": 1.8500000000000008,
+        "level": 2,
+        "on": null,
+        "y": 5.3
+      },
+      "tvOn": false,
+      "tvOverlay": null,
+      "exit": {
+        "mode": "house",
+        "playerVisible": false,
+        "houseVisible": true,
+        "scene": "Scene",
+        "outsideSelected": true
+      },
+      "prompt": "TAP — turn on the great room tv",
+      "reentry": null
+    }
+  },
+  {
+    "version": "after",
+    "profile": "landscape",
+    "info": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "buffer": [
+        568,
+        320
+      ],
+      "counts": {
+        "meshes": 890,
+        "lights": 16,
+        "triangles": 20740,
+        "geometries": 890,
+        "materials": 630
+      },
+      "tvs": [
+        {
+          "name": "THE THEATER SCREEN",
+          "xy": [
+            -17.8,
+            2.6,
+            0
+          ],
+          "level": 0,
+          "screen": [
+            0,
+            0,
+            0.06
+          ],
+          "bounds": [
+            9,
+            3.9
+          ]
+        },
+        {
+          "name": "GAME ROOM TV",
+          "xy": [
+            17.8,
+            2.1,
+            4.5
+          ],
+          "level": 0,
+          "screen": [
+            0,
+            0,
+            0.06
+          ],
+          "bounds": [
+            2.6,
+            1.5
+          ]
+        },
+        {
+          "name": "GREAT ROOM TV",
+          "xy": [
+            -17.8,
+            2.3,
+            0
+          ],
+          "level": 1,
+          "screen": [
+            0,
+            0,
+            0.06
+          ],
+          "bounds": [
+            3.6,
+            2
+          ]
+        },
+        {
+          "name": "KITCHEN TV",
+          "xy": [
+            17.8,
+            2.2,
+            -4.5
+          ],
+          "level": 1,
+          "screen": [
+            0,
+            0,
+            0.06
+          ],
+          "bounds": [
+            2.2,
+            1.25
+          ]
+        },
+        {
+          "name": "MASTER SUITE TV",
+          "xy": [
+            -17.8,
+            2.2,
+            0
+          ],
+          "level": 2,
+          "screen": [
+            0,
+            0,
+            0.06
+          ],
+          "bounds": [
+            3.2,
+            1.8
+          ]
+        },
+        {
+          "name": "BLUE BEDROOM TV",
+          "xy": [
+            17.8,
+            2,
+            -4.5
+          ],
+          "level": 2,
+          "screen": [
+            0,
+            0,
+            0.06
+          ],
+          "bounds": [
+            2.2,
+            1.25
+          ]
+        },
+        {
+          "name": "THE VAULT · MAIN MONITOR",
+          "xy": [
+            -17.8,
+            2.6,
+            0
+          ],
+          "level": 3,
+          "screen": [
+            0,
+            0,
+            0.06
+          ],
+          "bounds": [
+            3.6,
+            2
+          ]
+        },
+        {
+          "name": "LIBRARY TV",
+          "xy": [
+            17.8,
+            2.3,
+            0
+          ],
+          "level": 3,
+          "screen": [
+            0,
+            0,
+            0.06
+          ],
+          "bounds": [
+            3.2,
+            1.8
+          ]
+        }
+      ],
+      "sceneType": "Scene",
+      "isolated": false
+    },
+    "views": {
+      "foyer": [
+        {
+          "ms": 699.8999999985099,
+          "render": {
+            "frame": 16,
+            "calls": 487,
+            "triangles": 20650,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1504,
+            "textures": 38
+          },
+          "parity": {
+            "changed": 32517,
+            "max": 8,
+            "sameContext": {
+              "changed": 0,
+              "max": 0,
+              "calls": [
+                487,
+                487
+              ]
+            }
+          }
+        }
+      ],
+      "cellar": [
+        {
+          "ms": 305.6000000014901,
+          "render": {
+            "frame": 24,
+            "calls": 279,
+            "triangles": 9880,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1606,
+            "textures": 38
+          },
+          "parity": {
+            "changed": 0,
+            "max": 0
+          }
+        }
+      ],
+      "library": [
+        {
+          "ms": 246.5,
+          "render": {
+            "frame": 27,
+            "calls": 233,
+            "triangles": 10060,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1729,
+            "textures": 40
+          },
+          "parity": {
+            "changed": 30537,
+            "max": 172,
+            "sameContext": {
+              "changed": 0,
+              "max": 0,
+              "calls": [
+                233,
+                233
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "errors": [],
+    "shaders": [],
+    "miss": [],
+    "touchTrace": [
+      [
+        "touchstart",
+        [
+          1,
+          45,
+          160
+        ]
+      ],
+      [
+        "touchmove",
+        [
+          1,
+          45,
+          130
+        ]
+      ],
+      [
+        "touchmove",
+        [
+          1,
+          45,
+          96
+        ]
+      ],
+      [
+        "touchcancel",
+        [
+          1,
+          45,
+          96
+        ]
+      ]
+    ],
+    "nativeDrag": true,
+    "interaction": {
+      "p0": [
+        0,
+        7.6
+      ],
+      "p1": [
+        0,
+        6.399999999999999
+      ],
+      "stairs": {
+        "x": 1.2,
+        "z": 1.8500000000000008,
+        "level": 2,
+        "on": null,
+        "y": 5.3
+      },
+      "tvOn": true,
+      "tvOverlay": {
+        "hidden": false,
+        "src": "https://www.youtube-nocookie.com/embed/okYZpiuvQi4?autoplay=1&playsinline=1&controls=0&rel=0&loop=1&playlist=okYZpiuvQi4",
+        "matrix": "matrix3d(0.271576, 0, 0, 0, 0, 0.268223, 0, 0, 0, 0, 1, 0, 197.096, 80.3377, 0, 1)"
+      },
+      "exit": {
+        "mode": "estate",
+        "playerVisible": true,
+        "houseVisible": false,
+        "scene": "Scene",
+        "outsideSelected": true
+      },
+      "prompt": "TAP — turn on the great room tv",
+      "reentry": {
+        "mode": "house",
+        "reused": true,
+        "visible": true
+      }
+    }
+  }
+]

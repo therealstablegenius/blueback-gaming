@@ -1,0 +1,1474 @@
+[
+  {
+    "version": "before",
+    "profile": "desktop",
+    "info": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "buffer": [
+        960,
+        540
+      ],
+      "counts": {
+        "meshes": 890,
+        "lights": 16,
+        "triangles": 20740,
+        "geometries": 890,
+        "materials": 630
+      },
+      "tvs": [
+        {
+          "name": "THE THEATER SCREEN",
+          "xy": [
+            -17.8,
+            2.6,
+            0
+          ],
+          "level": 0,
+          "screen": [
+            0,
+            0,
+            0.06
+          ],
+          "bounds": [
+            9,
+            3.9
+          ]
+        },
+        {
+          "name": "GAME ROOM TV",
+          "xy": [
+            17.8,
+            2.1,
+            4.5
+          ],
+          "level": 0,
+          "screen": [
+            0,
+            0,
+            0.06
+          ],
+          "bounds": [
+            2.6,
+            1.5
+          ]
+        },
+        {
+          "name": "GREAT ROOM TV",
+          "xy": [
+            -17.8,
+            2.3,
+            0
+          ],
+          "level": 1,
+          "screen": [
+            0,
+            0,
+            0.06
+          ],
+          "bounds": [
+            3.6,
+            2
+          ]
+        },
+        {
+          "name": "KITCHEN TV",
+          "xy": [
+            17.8,
+            2.2,
+            -4.5
+          ],
+          "level": 1,
+          "screen": [
+            0,
+            0,
+            0.06
+          ],
+          "bounds": [
+            2.2,
+            1.25
+          ]
+        },
+        {
+          "name": "MASTER SUITE TV",
+          "xy": [
+            -17.8,
+            2.2,
+            0
+          ],
+          "level": 2,
+          "screen": [
+            0,
+            0,
+            0.06
+          ],
+          "bounds": [
+            3.2,
+            1.8
+          ]
+        },
+        {
+          "name": "BLUE BEDROOM TV",
+          "xy": [
+            17.8,
+            2,
+            -4.5
+          ],
+          "level": 2,
+          "screen": [
+            0,
+            0,
+            0.06
+          ],
+          "bounds": [
+            2.2,
+            1.25
+          ]
+        },
+        {
+          "name": "THE VAULT · MAIN MONITOR",
+          "xy": [
+            -17.8,
+            2.6,
+            0
+          ],
+          "level": 3,
+          "screen": [
+            0,
+            0,
+            0.06
+          ],
+          "bounds": [
+            3.6,
+            2
+          ]
+        },
+        {
+          "name": "LIBRARY TV",
+          "xy": [
+            17.8,
+            2.3,
+            0
+          ],
+          "level": 3,
+          "screen": [
+            0,
+            0,
+            0.06
+          ],
+          "bounds": [
+            3.2,
+            1.8
+          ]
+        }
+      ],
+      "sceneType": "Scene",
+      "isolated": false
+    },
+    "views": {
+      "foyer": [
+        {
+          "ms": 1701.3999999985099,
+          "render": {
+            "frame": 20,
+            "calls": 495,
+            "triangles": 20906,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1454,
+            "textures": 43
+          },
+          "bytes": null
+        },
+        {
+          "ms": 858.0999999977648,
+          "render": {
+            "frame": 21,
+            "calls": 495,
+            "triangles": 20906,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1454,
+            "textures": 43
+          },
+          "bytes": null
+        },
+        {
+          "ms": 936.8000000007451,
+          "render": {
+            "frame": 22,
+            "calls": 495,
+            "triangles": 20906,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1454,
+            "textures": 43
+          },
+          "bytes": null
+        },
+        {
+          "ms": 603.3000000007451,
+          "render": {
+            "frame": 23,
+            "calls": 495,
+            "triangles": 20906,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1454,
+            "textures": 43
+          },
+          "bytes": null
+        },
+        {
+          "ms": 898,
+          "render": {
+            "frame": 24,
+            "calls": 495,
+            "triangles": 20906,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1454,
+            "textures": 43
+          },
+          "bytes": null
+        }
+      ],
+      "great-room": [
+        {
+          "ms": 1228.1000000014901,
+          "render": {
+            "frame": 27,
+            "calls": 92,
+            "triangles": 11499,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1505,
+            "textures": 48
+          },
+          "bytes": null
+        },
+        {
+          "ms": 1386.300000000745,
+          "render": {
+            "frame": 28,
+            "calls": 92,
+            "triangles": 11499,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1505,
+            "textures": 48
+          },
+          "bytes": null
+        },
+        {
+          "ms": 1095.800000000745,
+          "render": {
+            "frame": 29,
+            "calls": 92,
+            "triangles": 11499,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1505,
+            "textures": 48
+          },
+          "bytes": null
+        },
+        {
+          "ms": 709,
+          "render": {
+            "frame": 30,
+            "calls": 92,
+            "triangles": 11499,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1505,
+            "textures": 48
+          },
+          "bytes": null
+        },
+        {
+          "ms": 1368,
+          "render": {
+            "frame": 31,
+            "calls": 92,
+            "triangles": 11499,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1505,
+            "textures": 48
+          },
+          "bytes": null
+        }
+      ],
+      "kitchen": [
+        {
+          "ms": 1256.8999999985099,
+          "render": {
+            "frame": 34,
+            "calls": 144,
+            "triangles": 8282,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1608,
+            "textures": 50
+          },
+          "bytes": null
+        },
+        {
+          "ms": 914.5999999977648,
+          "render": {
+            "frame": 35,
+            "calls": 144,
+            "triangles": 8282,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1608,
+            "textures": 50
+          },
+          "bytes": null
+        },
+        {
+          "ms": 1160,
+          "render": {
+            "frame": 36,
+            "calls": 144,
+            "triangles": 8282,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1608,
+            "textures": 50
+          },
+          "bytes": null
+        },
+        {
+          "ms": 1100.8999999985099,
+          "render": {
+            "frame": 37,
+            "calls": 144,
+            "triangles": 8282,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1608,
+            "textures": 50
+          },
+          "bytes": null
+        },
+        {
+          "ms": 868.5,
+          "render": {
+            "frame": 38,
+            "calls": 144,
+            "triangles": 8282,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1608,
+            "textures": 50
+          },
+          "bytes": null
+        }
+      ],
+      "theater": [
+        {
+          "ms": 700.5,
+          "render": {
+            "frame": 41,
+            "calls": 86,
+            "triangles": 11431,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1616,
+            "textures": 50
+          },
+          "bytes": null
+        },
+        {
+          "ms": 452.19999999925494,
+          "render": {
+            "frame": 42,
+            "calls": 86,
+            "triangles": 11431,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1616,
+            "textures": 50
+          },
+          "bytes": null
+        },
+        {
+          "ms": 445.3999999985099,
+          "render": {
+            "frame": 43,
+            "calls": 86,
+            "triangles": 11431,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1616,
+            "textures": 50
+          },
+          "bytes": null
+        },
+        {
+          "ms": 726.6999999992549,
+          "render": {
+            "frame": 44,
+            "calls": 86,
+            "triangles": 11431,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1616,
+            "textures": 50
+          },
+          "bytes": null
+        },
+        {
+          "ms": 731.3000000007451,
+          "render": {
+            "frame": 45,
+            "calls": 86,
+            "triangles": 11431,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1616,
+            "textures": 50
+          },
+          "bytes": null
+        }
+      ],
+      "cellar": [
+        {
+          "ms": 553.8000000007451,
+          "render": {
+            "frame": 48,
+            "calls": 280,
+            "triangles": 9912,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1691,
+            "textures": 50
+          },
+          "bytes": null
+        },
+        {
+          "ms": 563.1000000014901,
+          "render": {
+            "frame": 49,
+            "calls": 280,
+            "triangles": 9912,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1691,
+            "textures": 50
+          },
+          "bytes": null
+        },
+        {
+          "ms": 550.8999999985099,
+          "render": {
+            "frame": 50,
+            "calls": 280,
+            "triangles": 9912,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1691,
+            "textures": 50
+          },
+          "bytes": null
+        },
+        {
+          "ms": 531.8000000007451,
+          "render": {
+            "frame": 51,
+            "calls": 280,
+            "triangles": 9912,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1691,
+            "textures": 50
+          },
+          "bytes": null
+        },
+        {
+          "ms": 708.6999999992549,
+          "render": {
+            "frame": 52,
+            "calls": 280,
+            "triangles": 9912,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1691,
+            "textures": 50
+          },
+          "bytes": null
+        }
+      ],
+      "master": [
+        {
+          "ms": 709.5,
+          "render": {
+            "frame": 55,
+            "calls": 57,
+            "triangles": 3266,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1701,
+            "textures": 50
+          },
+          "bytes": null
+        },
+        {
+          "ms": 739.5,
+          "render": {
+            "frame": 56,
+            "calls": 57,
+            "triangles": 3266,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1701,
+            "textures": 50
+          },
+          "bytes": null
+        },
+        {
+          "ms": 387.0999999977648,
+          "render": {
+            "frame": 57,
+            "calls": 57,
+            "triangles": 3266,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1701,
+            "textures": 50
+          },
+          "bytes": null
+        },
+        {
+          "ms": 643,
+          "render": {
+            "frame": 58,
+            "calls": 57,
+            "triangles": 3266,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1701,
+            "textures": 50
+          },
+          "bytes": null
+        },
+        {
+          "ms": 558.8999999985099,
+          "render": {
+            "frame": 59,
+            "calls": 57,
+            "triangles": 3266,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1701,
+            "textures": 50
+          },
+          "bytes": null
+        }
+      ],
+      "library": [
+        {
+          "ms": 752.5999999977648,
+          "render": {
+            "frame": 62,
+            "calls": 233,
+            "triangles": 10060,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1819,
+            "textures": 52
+          },
+          "bytes": null
+        },
+        {
+          "ms": 627.1999999992549,
+          "render": {
+            "frame": 63,
+            "calls": 233,
+            "triangles": 10060,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1819,
+            "textures": 52
+          },
+          "bytes": null
+        },
+        {
+          "ms": 1224.800000000745,
+          "render": {
+            "frame": 64,
+            "calls": 233,
+            "triangles": 10060,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1819,
+            "textures": 52
+          },
+          "bytes": null
+        },
+        {
+          "ms": 797.7000000029802,
+          "render": {
+            "frame": 65,
+            "calls": 233,
+            "triangles": 10060,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1819,
+            "textures": 52
+          },
+          "bytes": null
+        },
+        {
+          "ms": 447.5,
+          "render": {
+            "frame": 66,
+            "calls": 233,
+            "triangles": 10060,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1819,
+            "textures": 52
+          },
+          "bytes": null
+        }
+      ]
+    },
+    "errors": [],
+    "shaders": [],
+    "miss": [],
+    "interaction": {
+      "p0": [
+        0,
+        7.6
+      ],
+      "p1": [
+        0,
+        6.399999999999999
+      ],
+      "stairs": {
+        "x": 1.2,
+        "z": 1.8500000000000008,
+        "level": 2,
+        "on": null,
+        "y": 5.3
+      },
+      "tvOn": true,
+      "exit": {
+        "mode": "estate",
+        "playerVisible": true,
+        "houseVisible": false,
+        "scene": "Scene",
+        "outsideSelected": true
+      },
+      "prompt": "E — turn on the great room tv"
+    }
+  },
+  {
+    "version": "after",
+    "profile": "desktop",
+    "info": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "buffer": [
+        960,
+        540
+      ],
+      "counts": {
+        "meshes": 505,
+        "lights": 16,
+        "triangles": 69626,
+        "geometries": 497,
+        "materials": 69
+      },
+      "tvs": [
+        {
+          "name": "THE THEATER SCREEN",
+          "xy": [
+            -17.8,
+            2.6,
+            0
+          ],
+          "level": 0,
+          "screen": [
+            0,
+            0,
+            0.06
+          ],
+          "bounds": [
+            9,
+            3.9
+          ]
+        },
+        {
+          "name": "GAME ROOM TV",
+          "xy": [
+            17.8,
+            2.1,
+            4.5
+          ],
+          "level": 0,
+          "screen": [
+            0,
+            0,
+            0.06
+          ],
+          "bounds": [
+            2.6,
+            1.5
+          ]
+        },
+        {
+          "name": "GREAT ROOM TV",
+          "xy": [
+            -17.8,
+            2.3,
+            0
+          ],
+          "level": 1,
+          "screen": [
+            0,
+            0,
+            0.06
+          ],
+          "bounds": [
+            3.6,
+            2
+          ]
+        },
+        {
+          "name": "KITCHEN TV",
+          "xy": [
+            17.8,
+            2.2,
+            -4.5
+          ],
+          "level": 1,
+          "screen": [
+            0,
+            0,
+            0.06
+          ],
+          "bounds": [
+            2.2,
+            1.25
+          ]
+        },
+        {
+          "name": "MASTER SUITE TV",
+          "xy": [
+            -17.8,
+            2.2,
+            0
+          ],
+          "level": 2,
+          "screen": [
+            0,
+            0,
+            0.06
+          ],
+          "bounds": [
+            3.2,
+            1.8
+          ]
+        },
+        {
+          "name": "BLUE BEDROOM TV",
+          "xy": [
+            17.8,
+            2,
+            -4.5
+          ],
+          "level": 2,
+          "screen": [
+            0,
+            0,
+            0.06
+          ],
+          "bounds": [
+            2.2,
+            1.25
+          ]
+        },
+        {
+          "name": "THE VAULT · MAIN MONITOR",
+          "xy": [
+            -17.8,
+            2.6,
+            0
+          ],
+          "level": 3,
+          "screen": [
+            0,
+            0,
+            0.06
+          ],
+          "bounds": [
+            3.6,
+            2
+          ]
+        },
+        {
+          "name": "LIBRARY TV",
+          "xy": [
+            17.8,
+            2.3,
+            0
+          ],
+          "level": 3,
+          "screen": [
+            0,
+            0,
+            0.06
+          ],
+          "bounds": [
+            3.2,
+            1.8
+          ]
+        }
+      ],
+      "sceneType": "Scene",
+      "isolated": true
+    },
+    "views": {
+      "foyer": [
+        {
+          "ms": 1847.699999999255,
+          "render": {
+            "frame": 18,
+            "calls": 203,
+            "triangles": 55724,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1289,
+            "textures": 52
+          },
+          "bytes": null
+        },
+        {
+          "ms": 925.8999999985099,
+          "render": {
+            "frame": 19,
+            "calls": 203,
+            "triangles": 55724,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1289,
+            "textures": 52
+          },
+          "bytes": null
+        },
+        {
+          "ms": 1584.6000000014901,
+          "render": {
+            "frame": 20,
+            "calls": 203,
+            "triangles": 55724,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1289,
+            "textures": 52
+          },
+          "bytes": null
+        },
+        {
+          "ms": 1660,
+          "render": {
+            "frame": 21,
+            "calls": 203,
+            "triangles": 55724,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1289,
+            "textures": 52
+          },
+          "bytes": null
+        },
+        {
+          "ms": 1272.8999999985099,
+          "render": {
+            "frame": 22,
+            "calls": 203,
+            "triangles": 55724,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1289,
+            "textures": 52
+          },
+          "bytes": null
+        }
+      ],
+      "great-room": [
+        {
+          "ms": 799.0999999977648,
+          "render": {
+            "frame": 25,
+            "calls": 62,
+            "triangles": 6890,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1328,
+            "textures": 55
+          },
+          "bytes": null
+        },
+        {
+          "ms": 1313.199999999255,
+          "render": {
+            "frame": 26,
+            "calls": 62,
+            "triangles": 6890,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1328,
+            "textures": 55
+          },
+          "bytes": null
+        },
+        {
+          "ms": 960.5,
+          "render": {
+            "frame": 27,
+            "calls": 62,
+            "triangles": 6890,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1328,
+            "textures": 55
+          },
+          "bytes": null
+        },
+        {
+          "ms": 797.3000000007451,
+          "render": {
+            "frame": 28,
+            "calls": 62,
+            "triangles": 6890,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1328,
+            "textures": 55
+          },
+          "bytes": null
+        },
+        {
+          "ms": 1242.5,
+          "render": {
+            "frame": 29,
+            "calls": 62,
+            "triangles": 6890,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1328,
+            "textures": 55
+          },
+          "bytes": null
+        }
+      ],
+      "kitchen": [
+        {
+          "ms": 1005.6000000014901,
+          "render": {
+            "frame": 32,
+            "calls": 52,
+            "triangles": 23758,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1341,
+            "textures": 57
+          },
+          "bytes": null
+        },
+        {
+          "ms": 568.5,
+          "render": {
+            "frame": 33,
+            "calls": 52,
+            "triangles": 23758,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1341,
+            "textures": 57
+          },
+          "bytes": null
+        },
+        {
+          "ms": 720.9000000022352,
+          "render": {
+            "frame": 34,
+            "calls": 52,
+            "triangles": 23758,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1341,
+            "textures": 57
+          },
+          "bytes": null
+        },
+        {
+          "ms": 689.1000000014901,
+          "render": {
+            "frame": 35,
+            "calls": 52,
+            "triangles": 23758,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1341,
+            "textures": 57
+          },
+          "bytes": null
+        },
+        {
+          "ms": 678.5999999977648,
+          "render": {
+            "frame": 36,
+            "calls": 52,
+            "triangles": 23758,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1341,
+            "textures": 57
+          },
+          "bytes": null
+        }
+      ],
+      "theater": [
+        {
+          "ms": 670.3000000007451,
+          "render": {
+            "frame": 39,
+            "calls": 45,
+            "triangles": 4944,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1354,
+            "textures": 57
+          },
+          "bytes": null
+        },
+        {
+          "ms": 295.6000000014901,
+          "render": {
+            "frame": 40,
+            "calls": 45,
+            "triangles": 4944,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1354,
+            "textures": 57
+          },
+          "bytes": null
+        },
+        {
+          "ms": 426,
+          "render": {
+            "frame": 41,
+            "calls": 45,
+            "triangles": 4944,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1354,
+            "textures": 57
+          },
+          "bytes": null
+        },
+        {
+          "ms": 554.3000000007451,
+          "render": {
+            "frame": 42,
+            "calls": 45,
+            "triangles": 4944,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1354,
+            "textures": 57
+          },
+          "bytes": null
+        },
+        {
+          "ms": 402.5,
+          "render": {
+            "frame": 43,
+            "calls": 45,
+            "triangles": 4944,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1354,
+            "textures": 57
+          },
+          "bytes": null
+        }
+      ],
+      "cellar": [
+        {
+          "ms": 600.3000000007451,
+          "render": {
+            "frame": 46,
+            "calls": 35,
+            "triangles": 48928,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1354,
+            "textures": 57
+          },
+          "bytes": null
+        },
+        {
+          "ms": 653.7999999970198,
+          "render": {
+            "frame": 47,
+            "calls": 35,
+            "triangles": 48928,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1354,
+            "textures": 57
+          },
+          "bytes": null
+        },
+        {
+          "ms": 538.6999999992549,
+          "render": {
+            "frame": 48,
+            "calls": 35,
+            "triangles": 48928,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1354,
+            "textures": 57
+          },
+          "bytes": null
+        },
+        {
+          "ms": 449.6000000014901,
+          "render": {
+            "frame": 49,
+            "calls": 35,
+            "triangles": 48928,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1354,
+            "textures": 57
+          },
+          "bytes": null
+        },
+        {
+          "ms": 861.3999999985099,
+          "render": {
+            "frame": 50,
+            "calls": 35,
+            "triangles": 48928,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1354,
+            "textures": 57
+          },
+          "bytes": null
+        }
+      ],
+      "master": [
+        {
+          "ms": 353.3999999985099,
+          "render": {
+            "frame": 53,
+            "calls": 49,
+            "triangles": 8474,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1369,
+            "textures": 58
+          },
+          "bytes": null
+        },
+        {
+          "ms": 541.3000000007451,
+          "render": {
+            "frame": 54,
+            "calls": 49,
+            "triangles": 8474,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1369,
+            "textures": 58
+          },
+          "bytes": null
+        },
+        {
+          "ms": 263.80000000074506,
+          "render": {
+            "frame": 55,
+            "calls": 49,
+            "triangles": 8474,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1369,
+            "textures": 58
+          },
+          "bytes": null
+        },
+        {
+          "ms": 285.80000000074506,
+          "render": {
+            "frame": 56,
+            "calls": 49,
+            "triangles": 8474,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1369,
+            "textures": 58
+          },
+          "bytes": null
+        },
+        {
+          "ms": 544.6999999992549,
+          "render": {
+            "frame": 57,
+            "calls": 49,
+            "triangles": 8474,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1369,
+            "textures": 58
+          },
+          "bytes": null
+        }
+      ],
+      "library": [
+        {
+          "ms": 295,
+          "render": {
+            "frame": 60,
+            "calls": 64,
+            "triangles": 7262,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1408,
+            "textures": 61
+          },
+          "bytes": null
+        },
+        {
+          "ms": 359.1000000014901,
+          "render": {
+            "frame": 61,
+            "calls": 64,
+            "triangles": 7262,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1408,
+            "textures": 61
+          },
+          "bytes": null
+        },
+        {
+          "ms": 742,
+          "render": {
+            "frame": 62,
+            "calls": 64,
+            "triangles": 7262,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1408,
+            "textures": 61
+          },
+          "bytes": null
+        },
+        {
+          "ms": 534.8000000007451,
+          "render": {
+            "frame": 63,
+            "calls": 64,
+            "triangles": 7262,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1408,
+            "textures": 61
+          },
+          "bytes": null
+        },
+        {
+          "ms": 479.1000000014901,
+          "render": {
+            "frame": 64,
+            "calls": 64,
+            "triangles": 7262,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1408,
+            "textures": 61
+          },
+          "bytes": null
+        }
+      ]
+    },
+    "errors": [],
+    "shaders": [],
+    "miss": [],
+    "interaction": {
+      "p0": [
+        0,
+        7.6
+      ],
+      "p1": [
+        0,
+        6.399999999999999
+      ],
+      "stairs": {
+        "x": 1.2,
+        "z": 1.8500000000000008,
+        "level": 2,
+        "on": null,
+        "y": 5.3
+      },
+      "tvOn": true,
+      "exit": {
+        "mode": "estate",
+        "playerVisible": true,
+        "houseVisible": false,
+        "scene": "Scene",
+        "outsideSelected": true
+      },
+      "prompt": "E — turn on the great room tv"
+    }
+  }
+]

@@ -1,0 +1,584 @@
+[
+  {
+    "version": "before",
+    "profile": "mobile",
+    "info": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "buffer": [
+        390,
+        844
+      ],
+      "counts": {
+        "meshes": 890,
+        "lights": 16,
+        "triangles": 20740,
+        "geometries": 890,
+        "materials": 630
+      },
+      "tvs": [
+        {
+          "name": "THE THEATER SCREEN",
+          "xy": [
+            -17.8,
+            2.6,
+            0
+          ],
+          "level": 0,
+          "screen": [
+            0,
+            0,
+            0.06
+          ],
+          "bounds": [
+            9,
+            3.9
+          ]
+        },
+        {
+          "name": "GAME ROOM TV",
+          "xy": [
+            17.8,
+            2.1,
+            4.5
+          ],
+          "level": 0,
+          "screen": [
+            0,
+            0,
+            0.06
+          ],
+          "bounds": [
+            2.6,
+            1.5
+          ]
+        },
+        {
+          "name": "GREAT ROOM TV",
+          "xy": [
+            -17.8,
+            2.3,
+            0
+          ],
+          "level": 1,
+          "screen": [
+            0,
+            0,
+            0.06
+          ],
+          "bounds": [
+            3.6,
+            2
+          ]
+        },
+        {
+          "name": "KITCHEN TV",
+          "xy": [
+            17.8,
+            2.2,
+            -4.5
+          ],
+          "level": 1,
+          "screen": [
+            0,
+            0,
+            0.06
+          ],
+          "bounds": [
+            2.2,
+            1.25
+          ]
+        },
+        {
+          "name": "MASTER SUITE TV",
+          "xy": [
+            -17.8,
+            2.2,
+            0
+          ],
+          "level": 2,
+          "screen": [
+            0,
+            0,
+            0.06
+          ],
+          "bounds": [
+            3.2,
+            1.8
+          ]
+        },
+        {
+          "name": "BLUE BEDROOM TV",
+          "xy": [
+            17.8,
+            2,
+            -4.5
+          ],
+          "level": 2,
+          "screen": [
+            0,
+            0,
+            0.06
+          ],
+          "bounds": [
+            2.2,
+            1.25
+          ]
+        },
+        {
+          "name": "THE VAULT · MAIN MONITOR",
+          "xy": [
+            -17.8,
+            2.6,
+            0
+          ],
+          "level": 3,
+          "screen": [
+            0,
+            0,
+            0.06
+          ],
+          "bounds": [
+            3.6,
+            2
+          ]
+        },
+        {
+          "name": "LIBRARY TV",
+          "xy": [
+            17.8,
+            2.3,
+            0
+          ],
+          "level": 3,
+          "screen": [
+            0,
+            0,
+            0.06
+          ],
+          "bounds": [
+            3.2,
+            1.8
+          ]
+        }
+      ],
+      "sceneType": "Scene",
+      "isolated": false
+    },
+    "views": {
+      "foyer": [
+        {
+          "ms": 899.1999999992549,
+          "render": {
+            "frame": 26,
+            "calls": 114,
+            "triangles": 3350,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1098,
+            "textures": 25
+          },
+          "parity": {
+            "changed": 0,
+            "max": 0
+          }
+        }
+      ],
+      "cellar": [
+        {
+          "ms": 740,
+          "render": {
+            "frame": 29,
+            "calls": 95,
+            "triangles": 4072,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1178,
+            "textures": 25
+          },
+          "parity": {
+            "changed": 0,
+            "max": 0
+          }
+        }
+      ],
+      "library": [
+        {
+          "ms": 259.69999999925494,
+          "render": {
+            "frame": 32,
+            "calls": 68,
+            "triangles": 6598,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1227,
+            "textures": 27
+          },
+          "parity": {
+            "changed": 0,
+            "max": 0
+          }
+        }
+      ]
+    },
+    "errors": [],
+    "shaders": [],
+    "miss": [],
+    "nativeDragTrace": [],
+    "touchTrace": [
+      [
+        "touchstart",
+        [
+          722,
+          31,
+          422
+        ]
+      ],
+      [
+        "touchmove",
+        [
+          722,
+          31,
+          358
+        ]
+      ],
+      [
+        "touchcancel",
+        [
+          722,
+          31,
+          358
+        ]
+      ]
+    ],
+    "nativeDrag": false,
+    "interaction": {
+      "p0": [
+        0,
+        7.6
+      ],
+      "p1": [
+        0,
+        6.399999999999999
+      ],
+      "stairs": {
+        "x": 1.2,
+        "z": 1.8500000000000008,
+        "level": 2,
+        "on": null,
+        "y": 5.3
+      },
+      "tvOn": false,
+      "tvOverlay": null,
+      "exit": {
+        "mode": "house",
+        "playerVisible": false,
+        "houseVisible": true,
+        "scene": "Scene",
+        "outsideSelected": true
+      },
+      "prompt": "TAP — turn on the great room tv",
+      "reentry": null
+    }
+  },
+  {
+    "version": "after",
+    "profile": "mobile",
+    "info": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "buffer": [
+        390,
+        844
+      ],
+      "counts": {
+        "meshes": 890,
+        "lights": 16,
+        "triangles": 20740,
+        "geometries": 890,
+        "materials": 630
+      },
+      "tvs": [
+        {
+          "name": "THE THEATER SCREEN",
+          "xy": [
+            -17.8,
+            2.6,
+            0
+          ],
+          "level": 0,
+          "screen": [
+            0,
+            0,
+            0.06
+          ],
+          "bounds": [
+            9,
+            3.9
+          ]
+        },
+        {
+          "name": "GAME ROOM TV",
+          "xy": [
+            17.8,
+            2.1,
+            4.5
+          ],
+          "level": 0,
+          "screen": [
+            0,
+            0,
+            0.06
+          ],
+          "bounds": [
+            2.6,
+            1.5
+          ]
+        },
+        {
+          "name": "GREAT ROOM TV",
+          "xy": [
+            -17.8,
+            2.3,
+            0
+          ],
+          "level": 1,
+          "screen": [
+            0,
+            0,
+            0.06
+          ],
+          "bounds": [
+            3.6,
+            2
+          ]
+        },
+        {
+          "name": "KITCHEN TV",
+          "xy": [
+            17.8,
+            2.2,
+            -4.5
+          ],
+          "level": 1,
+          "screen": [
+            0,
+            0,
+            0.06
+          ],
+          "bounds": [
+            2.2,
+            1.25
+          ]
+        },
+        {
+          "name": "MASTER SUITE TV",
+          "xy": [
+            -17.8,
+            2.2,
+            0
+          ],
+          "level": 2,
+          "screen": [
+            0,
+            0,
+            0.06
+          ],
+          "bounds": [
+            3.2,
+            1.8
+          ]
+        },
+        {
+          "name": "BLUE BEDROOM TV",
+          "xy": [
+            17.8,
+            2,
+            -4.5
+          ],
+          "level": 2,
+          "screen": [
+            0,
+            0,
+            0.06
+          ],
+          "bounds": [
+            2.2,
+            1.25
+          ]
+        },
+        {
+          "name": "THE VAULT · MAIN MONITOR",
+          "xy": [
+            -17.8,
+            2.6,
+            0
+          ],
+          "level": 3,
+          "screen": [
+            0,
+            0,
+            0.06
+          ],
+          "bounds": [
+            3.6,
+            2
+          ]
+        },
+        {
+          "name": "LIBRARY TV",
+          "xy": [
+            17.8,
+            2.3,
+            0
+          ],
+          "level": 3,
+          "screen": [
+            0,
+            0,
+            0.06
+          ],
+          "bounds": [
+            3.2,
+            1.8
+          ]
+        }
+      ],
+      "sceneType": "Scene",
+      "isolated": false
+    },
+    "views": {
+      "foyer": [
+        {
+          "ms": 564.6999999992549,
+          "render": {
+            "frame": 17,
+            "calls": 114,
+            "triangles": 3350,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1101,
+            "textures": 25
+          },
+          "parity": {
+            "changed": 0,
+            "max": 0
+          }
+        }
+      ],
+      "cellar": [
+        {
+          "ms": 464.20000000298023,
+          "render": {
+            "frame": 20,
+            "calls": 95,
+            "triangles": 4072,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1181,
+            "textures": 25
+          },
+          "parity": {
+            "changed": 0,
+            "max": 0
+          }
+        }
+      ],
+      "library": [
+        {
+          "ms": 372.1000000014901,
+          "render": {
+            "frame": 23,
+            "calls": 68,
+            "triangles": 6598,
+            "points": 0,
+            "lines": 0
+          },
+          "memory": {
+            "geometries": 1226,
+            "textures": 27
+          },
+          "parity": {
+            "changed": 0,
+            "max": 0
+          }
+        }
+      ]
+    },
+    "errors": [],
+    "shaders": [],
+    "miss": [],
+    "nativeDragTrace": [],
+    "touchTrace": [
+      [
+        "touchstart",
+        [
+          722,
+          31,
+          422
+        ]
+      ],
+      [
+        "touchmove",
+        [
+          722,
+          31,
+          358
+        ]
+      ],
+      [
+        "touchcancel",
+        [
+          722,
+          31,
+          358
+        ]
+      ]
+    ],
+    "nativeDrag": false,
+    "interaction": {
+      "p0": [
+        0,
+        7.6
+      ],
+      "p1": [
+        0,
+        6.399999999999999
+      ],
+      "stairs": {
+        "x": 1.2,
+        "z": 1.8500000000000008,
+        "level": 2,
+        "on": null,
+        "y": 5.3
+      },
+      "tvOn": true,
+      "tvOverlay": {
+        "hidden": false,
+        "src": "https://www.youtube-nocookie.com/embed/okYZpiuvQi4?autoplay=1&playsinline=1&controls=0&rel=0&loop=1&playlist=okYZpiuvQi4",
+        "matrix": "matrix3d(0.716281, 0, 0, 0, 0, 0.707438, 0, 0, 0, 0, 1, 0, -34.2101, 211.891, 0, 1)"
+      },
+      "exit": {
+        "mode": "estate",
+        "playerVisible": true,
+        "houseVisible": false,
+        "scene": "Scene",
+        "outsideSelected": true
+      },
+      "prompt": "TAP — turn on the great room tv",
+      "reentry": {
+        "mode": "house",
+        "reused": true,
+        "visible": true
+      }
+    }
+  }
+]

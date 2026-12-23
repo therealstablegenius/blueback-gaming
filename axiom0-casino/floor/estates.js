@@ -32,7 +32,7 @@ import { arriveCity, CITY_GAME } from './truth-ave-travel.js';
 import { createChat, chatTyping } from './bb-chat.js';
 import { SFX, hoofInterval } from './bb-sfx.js';
 import { RanchFight } from './estate-raid.js';
-import { buildHouse, paintTV, homography, houseStep, DOOR as HOUSE_DOOR, DOOM_VIDEOS, LEVEL_NAMES, roomAt, FLOOR_H, GROUND_LEVEL, TVS } from './estate-house.js';
+import { basementRackVisible, buildHouse, paintTV, homography, houseStep, DOOR as HOUSE_DOOR, DOOM_VIDEOS, LEVEL_NAMES, roomAt, FLOOR_H, GROUND_LEVEL, TVS } from './estate-house.js';
 import { HANDS_OFFLINE, HANDS_DEFENDED, loseRanch, winRanch, payToll } from './estate-raid-core.js';
 import { heistJob } from './heist-hook.js';
 import { createKCSky } from './kc-sky.js';
@@ -838,7 +838,7 @@ function simRate(mult) {
 }
 $('b-ptt').addEventListener('click', ptt); $('b-ap').addEventListener('click', () => jet && toggleAP()); $('b-land').addEventListener('click', autoland);
 $('b-view').addEventListener('click', () => setView(st.view === 'cockpit' ? 'chase' : 'cockpit')); $('b-caps').addEventListener('click', () => jet && caps());
-$('es-prompt').addEventListener('click', use);
+$('es-prompt').addEventListener('click', () => st.mode === 'house' ? houseUse() : use());
 // mouse look (drag) — walker orbit or cockpit head
 let drag = null;
 renderer.domElement.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY, id: e.pointerId }; if (!coarse && st.mode !== 'menu') renderer.domElement.requestPointerLock?.(); av?.unlockAudio(); });
@@ -933,9 +933,16 @@ if (!params.has('offline')) netConnect();
 for (const b of Object.values(estates)) b.interact.push({ kind: 'house', label: 'Go inside the house', x: 0, z: 16.5, r: 4.5 });
 const hs = { house: null, estate: null, x: 0, z: 7.5, level: GROUND_LEVEL, on: null, y: 0, yaw: 0, pitch: 0, tvOn: false, cur: null, frame: null, paintT: 0 };
 const houses = {};
+// House interiors have no view of the exterior (the glazing is opaque).
+// Keep them in a dedicated lighting scene on desktop: the sun/terrain,
+// exterior shadow pass, snow and distant world no longer light or render
+// through the walls. Compact rendering retains its original visual path.
+const houseDetail = !coarse && params.get('quality') !== 'low';
+const interiorScene = houseDetail ? new THREE.Scene() : null;
+if(interiorScene){interiorScene.background=new THREE.Color(0x1b1714);interiorScene.add(new THREE.HemisphereLight(0xffecd1,0x77706a,1.0),new THREE.AmbientLight(0xe4d8c2,.25));}
 const tvFrame = document.createElement('iframe'); tvFrame.className = 'es-tv-frame'; tvFrame.title = 'MF DOOM on the TV'; tvFrame.allow = 'autoplay; encrypted-media'; tvFrame.hidden = true; document.body.append(tvFrame);
 function enterHouse(b) {
-  const id = b.e.id; if (!houses[id]) { houses[id] = buildHouse(b.e); scene.add(houses[id].root); }
+  const id = b.e.id; if (!houses[id]) { houses[id] = buildHouse(b.e, {detail: houseDetail}); (interiorScene || scene).add(houses[id].root); }
   const H = houses[id], py = b.pad.h ?? ground(b.e.x, b.e.z); H.root.position.set(b.e.x, py - 140, b.e.z); H.root.visible = true; // the interior lives below the estate, out of sight from outside
   Object.assign(hs, { house: H, estate: id, x: 0, z: 7.6, level: GROUND_LEVEL, on: null, y: 0, yaw: 0, pitch: 0, cur: null });
   st.mode = 'house'; me.mesh.visible = false; jukebox?.stop(); $('es-prompt').hidden = true;
@@ -967,6 +974,7 @@ function houseFrame(dt) {
   else hs.y = hs.on !== null ? hs.y : (hs.level - GROUND_LEVEL) * FLOOR_H;
   const o = H.root.position; camera.position.set(o.x + hs.x, o.y + hs.y + 1.65, o.z + hs.z); camera.rotation.set(hs.pitch, hs.yaw, 0, 'YXZ');
   H.levels.forEach((g, L) => { g.visible = Math.abs(L - hs.level) <= 1; });
+  if(H.wineRacks)H.wineRacks.visible=basementRackVisible(hs.x,hs.y+1.65,hs.z);
   // where am I
   const room = roomAt(hs.level, hs.x, hs.z); $('es-where').textContent = `${estates[hs.estate].e.estate} · ${hs.on !== null ? 'THE GRAND STAIRCASE' : `${LEVEL_NAMES[hs.level]} · ${room ? room.name : ''}`}`;
   const atDoor = hs.level === GROUND_LEVEL && hs.on === null && Math.hypot(hs.x - HOUSE_DOOR.x, hs.z - HOUSE_DOOR.z) < HOUSE_DOOR.r, tv = nearTV(), p = $('es-prompt');
@@ -1083,7 +1091,7 @@ function loop(now) {
   netUpdate(dt); comms.update(dt);
   st.saveT += dt; if (st.saveT > 4) { st.saveT = 0; if (st.mode !== 'menu') autosave(); }
   if (Math.floor(st.t * 4) !== Math.floor((st.t - dt) * 4)) gps();
-  renderer.render(scene, camera);
+  renderer.render(st.mode==='house' && interiorScene ? interiorScene : scene, camera);
 }
 renderMenu();
 const kcSky = createKCSky(THREE, { scene, camera, selfTick: true, fogDistance: false }); // real Kansas City time and weather (kc-sky.js)
