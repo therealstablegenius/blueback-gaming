@@ -14,6 +14,8 @@ import { gamePointAtMile, gameTangentAtMile } from './i70-route.js';
 import { boardAt, gantryAt, layoutTowns, markerAt, riverStrips, treeStands, treesAt } from './i70-scenery.js';
 import { createTownBuildings } from './i70-buildings.js';
 import { createPlayerCar } from './i70-car.js';
+import { createPlayerBike } from './i70-bike.js';
+import { createFleet } from './i70-fleet.js';
 import { createTrees } from './i70-trees.js';
 import { createTowers } from './i70-towers.js';
 import { archGeometry } from './stl-landmarks.js';
@@ -224,29 +226,22 @@ function addPlayerHeadlamp(vehicle, bike) {
   beam.target.position.set(0, 0.04, front + 25);
   vehicle.add(beam, beam.target);
 }
-function makeCar(color, trooper = false) {
+// The player's own block car. Its looks are replaced (i70-car.js), but it is still made: see start().
+function makeCar(color) {
   const g = new THREE.Group(), paint = new THREE.MeshStandardMaterial({ color, metalness: 0.55, roughness: 0.35 });
   const body = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.7, 4.6), paint); body.position.y = 0.65; g.add(body);
-  const cab = new THREE.Mesh(new THREE.BoxGeometry(1.66, 0.6, 2.3), trooper ? new THREE.MeshStandardMaterial({ color: 0xe9edf2, metalness: 0.4, roughness: 0.35 }) : new THREE.MeshStandardMaterial({ color: 0x1a1f26, metalness: 0.3, roughness: 0.1 }));
+  const cab = new THREE.Mesh(new THREE.BoxGeometry(1.66, 0.6, 2.3), new THREE.MeshStandardMaterial({ color: 0x1a1f26, metalness: 0.3, roughness: 0.1 }));
   cab.position.set(0, 1.28, -0.2); g.add(cab);
   for (const [x, z] of [[-0.95, 1.45], [0.95, 1.45], [-0.95, -1.45], [0.95, -1.45]]) { const w = wheel(); w.position.set(x, 0.38, z); g.add(w); }
   lights(g, -2.31, 2.31, 0.62, 0.75);
-  if (trooper) {
-    const red = new THREE.MeshStandardMaterial({ color: 0x400000, emissive: 0xff1a1a, emissiveIntensity: 0 }), blue = new THREE.MeshStandardMaterial({ color: 0x000a40, emissive: 0x2050ff, emissiveIntensity: 0 });
-    const r = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.16, 0.3), red); r.position.set(-0.36, 1.66, -0.2); g.add(r);
-    const b = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.16, 0.3), blue); b.position.set(0.36, 1.66, -0.2); g.add(b);
-    g.userData.bar = { red, blue };
-    const tag = new THREE.Sprite(new THREE.SpriteMaterial({ map: textCanvas([['STATE TROOPER', 40, 48, '#ffd27a']], 384, 96, 'rgba(10,20,40,0.85)', '#fff'), fog: true })); tag.scale.set(3.6, 0.9, 1); tag.position.y = 2.4; g.add(tag);
-  }
   return g;
 }
-function makeSemi(color) {
-  const g = new THREE.Group();
-  const cab = new THREE.Mesh(new THREE.BoxGeometry(2.5, 3, 2.8), new THREE.MeshStandardMaterial({ color, metalness: 0.5, roughness: 0.4 })); cab.position.set(0, 1.9, 6.6); g.add(cab);
-  const trailer = new THREE.Mesh(new THREE.BoxGeometry(2.6, 3.7, 12.5), new THREE.MeshStandardMaterial({ color: 0xe8e8e8, roughness: 0.6 })); trailer.position.set(0, 2.35, -0.6); g.add(trailer);
-  for (const z of [7, 5, -4.6, -6]) for (const x of [-1.1, 1.1]) { const w = wheel(0.5, 0.4); w.position.set(x, 0.5, z); g.add(w); }
-  lights(g, -6.9, 8.0, 1.0, 0.9);
-  return g;
+// Traffic and troopers: the game moves an empty group; i70-fleet.js draws the vehicle there. bar = the light bar step() flashes.
+let trooperTag = null;
+function makeTrooper() {
+  const g = new THREE.Group(); g.userData.bar = { red: { emissiveIntensity: 0 }, blue: { emissiveIntensity: 0 } };
+  trooperTag ??= new THREE.SpriteMaterial({ map: textCanvas([['STATE TROOPER', 40, 48, '#ffd27a']], 384, 96, 'rgba(10,20,40,0.85)', '#fff'), fog: true });
+  const tag = new THREE.Sprite(trooperTag); tag.scale.set(3.6, 0.9, 1); tag.position.y = 2.4; g.add(tag); return g;
 }
 function makeBike(color) {
   const g = new THREE.Group(), paint = new THREE.MeshStandardMaterial({ color, metalness: 0.6, roughness: 0.3 });
@@ -259,6 +254,7 @@ function makeBike(color) {
   return g;
 }
 const playerCar = createPlayerCar({ THREE, NIGHT }); // the muscle car's looks (i70-car.js), made once here
+const playerBike = createPlayerBike({ THREE, NIGHT }); // and the motorcycle's (i70-bike.js)
 
 /* ---------------- state */
 const stopAt = (exit) => STOPS.find((t) => t.exit === exit);
@@ -310,7 +306,7 @@ function input() {
 
 /* ---------------- traffic + troopers */
 const traffic = [], COLORS = [0x9b1c1c, 0x1f3a8a, 0xd9dbe0, 0x2f3b2f, 0x6b6f76, 0x111418, 0xb45309, 0x0f766e];
-for (let i = 0; i < 34; i++) { const semi = i % 4 === 0, mesh = semi ? makeSemi(COLORS[i % COLORS.length]) : makeCar(COLORS[i % COLORS.length]); if (i % 8 === 0) dress(mesh, { w: 10, half: 1.31, y: 2.5, z: -0.6, k: i / 8 }); scene.add(mesh); traffic.push({ mesh, semi, len: semi ? 15 : 4.6, dir: i % 2 ? 1 : -1, r: 0, s: 0, v: 0, on: false }); }
+for (let i = 0; i < 34; i++) { const semi = i % 4 === 0, mesh = new THREE.Group(); if (i % 8 === 0) dress(mesh, { w: 9.8, half: 1.28, y: 2.72, z: -1.775, k: i / 8 }); /* fits i70-fleet.js's box trailer */ scene.add(mesh); traffic.push({ mesh, semi, len: semi ? 15 : 4.6, dir: i % 2 ? 1 : -1, r: 0, s: 0, v: 0, on: false }); }
 function spawn(c, ps, far) {
   c.dir = Math.random() < 0.55 ? st.dir : -st.dir; c.r = Math.random() < 0.6 ? LANE_OUT : LANE_IN; if (c.semi) c.r = LANE_OUT;
   c.v = c.semi ? 24 + Math.random() * 4 : 27 + Math.random() * 7;
@@ -320,7 +316,9 @@ function spawn(c, ps, far) {
   c.mesh.visible = c.on;
 }
 const TROOPER_MILES = [9.5, 23, 41.5, 56, 72.5, 90.5, 108, 121.5, 137.5, 152, 168.5, 186, 201.5, 215.5, 233.5, 243.5];
-const troopers = TROOPER_MILES.map((m, i) => { const mesh = makeCar(0x13233f, true); scene.add(mesh); return { mesh, home: m * S, s: m * S, r: 3.6, dir: i % 2 ? 1 : -1, v: 0, state: 'parked' }; });
+const troopers = TROOPER_MILES.map((m, i) => { const mesh = makeTrooper(); scene.add(mesh); return { mesh, home: m * S, s: m * S, r: 3.6, dir: i % 2 ? 1 : -1, v: 0, state: 'parked' }; });
+const fleet = createFleet({ THREE, NIGHT, scene, traffic, troopers, colors: COLORS }); // what they look like (i70-fleet.js)
+scene.onBeforeRender = (_r, _s, cam) => fleet.update(cam); // whatever camera draws, just before it draws
 
 /* ---------------- audio: engine, radar detector, siren */
 let ac = null, eng = null, engGain = null, sirenOsc = null, sirenGain = null;
@@ -371,6 +369,7 @@ function start(mode, veh) {
   player = st.model ? buildAero(st.model, rideIn ? playerColor : undefined) : veh === 'bike' ? makeBike(playerColor) : makeCar(playerColor);
   // The block car is still made first: every three.js object takes numbers from Math.random, so skipping it would deal different traffic.
   if (!st.model && veh === 'car') playerCar.dress(player, playerColor);
+  if (!st.model && veh === 'bike') playerBike.dress(player, playerColor); // the block bike likewise
   if (NIGHT) addPlayerHeadlamp(player, veh === 'bike');
   scene.add(player);
   traffic.forEach((c) => spawn(c, st.s, false)); troopers.forEach((t) => Object.assign(t, { s: t.home, v: 0, state: 'parked' }));
@@ -527,6 +526,7 @@ function step(dt) {
   if (st.model) { player.rotation.set(0, yaw, 0); player.userData.aero.update(dt, { v: st.v, steer: -st.lv * 0.03, brake: st.v < (st.lastV ?? 0) - 6 * dt ? 1 : 0, boost: st.v > 47, ridden: true, turn: -st.lv * 1.1 / Math.max(st.v, 8) }); st.lastV = st.v; }
   else player.rotation.set(0, yaw, st.veh === 'bike' ? -st.lv * 0.09 : 0);
   if (!st.model && st.veh === 'car') playerCar.update(dt, st.v, -st.lv * 0.06);
+  if (!st.model && st.veh === 'bike') playerBike.update(dt, st.v);
   if (st.msgT > 0 && (st.msgT -= dt) <= 0) $('i70-toast').hidden = true;
 }
 function crash(c) {
@@ -608,7 +608,7 @@ requestAnimationFrame(loop);
  * Desktops that can take it load it when the page is idle. Phones, slow machines and any failed file keep the look above. */
 let kit = null; const gfx = { tier: 'low', state: 'original', error: null };
 let watch = null; // slowWatch: sustained slow frames after the switch
-function dropKit(why, error = null) { gfx.state = why; gfx.error = error && String(error.message || error); const k = kit; kit = null; townBuildings.setDetail(false); playerCar.setDetail(false); trees.setDetail(false); towers.setDetail(false); try { k?.dispose(); } catch { /* the original look is already back */ } }
+function dropKit(why, error = null) { gfx.state = why; gfx.error = error && String(error.message || error); const k = kit; kit = null; townBuildings.setDetail(false); playerCar.setDetail(false); playerBike.setDetail(false); fleet.setDetail(false); trees.setDetail(false); towers.setDetail(false); try { k?.dispose(); } catch { /* the original look is already back */ } }
 function kitFrame(raw) {
   try { kit.update(st, player); } catch (e) { console.warn('I-70 road kit stopped; original look restored.', e.message); return dropKit('failed', e); }
   if (params.get('quality') === 'high' || !watch.frame(raw)) return; // raw is the real frame time; only dt is capped
@@ -626,9 +626,9 @@ async function loadKit() {
     const k = await loadRoadKit({ THREE, renderer, scene, camera, NIGHT, pos, center, length: L, scale: S, rivers: RIVERS, legacy: { roads, ground, postMat, panels: [...gantries, ...markers.map((m) => ({ g: m.g, panel: m.plate }))] } });
     try { k.apply(); k.update(st, player); const ready = renderer.compileAsync(scene, camera); k.revert(); await ready; k.apply(); } // shaders compile off to the side, then one switch
     catch (e) { k.dispose(); throw e; }
-    watch = slowWatch(); kit = k; gfx.state = 'high'; townBuildings.setDetail(true); playerCar.setDetail(true); trees.setDetail(true); towers.setDetail(true);
+    watch = slowWatch(); kit = k; gfx.state = 'high'; townBuildings.setDetail(true); playerCar.setDetail(true); playerBike.setDetail(true, playerCar.sky); fleet.setDetail(true, playerCar.sky); trees.setDetail(true); towers.setDetail(true);
   } catch (e) { console.warn('I-70 road kit unavailable; original look kept.', e.message); dropKit('failed', e); }
 }
 { const idle = () => (window.requestIdleCallback ? requestIdleCallback(loadKit, { timeout: 2500 }) : setTimeout(loadKit, 400)); document.readyState === 'complete' ? idle() : addEventListener('load', idle, { once: true }); }
 if (coarse || params.has('touch')) document.body.classList.add('touch');
-window.I70 = { towns, townBuildings, playerCar, trees, towers, gfx, get kit() { return kit; }, gpsAtMile, st, start, startTrip, rideOut, get radar() { return RADAR; }, MODES, tryExit, openStop, troopers, traffic, frame, pos, S, step: (dt) => step(dt), STOPS, EXITS };
+window.I70 = { towns, townBuildings, playerCar, playerBike, fleet, trees, towers, gfx, get kit() { return kit; }, gpsAtMile, st, start, startTrip, rideOut, get radar() { return RADAR; }, MODES, tryExit, openStop, troopers, traffic, frame, pos, S, step: (dt) => step(dt), STOPS, EXITS };

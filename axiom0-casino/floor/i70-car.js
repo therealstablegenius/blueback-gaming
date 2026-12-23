@@ -11,7 +11,7 @@ const BLACK = [0.022, 0.024, 0.028], RUBBER = [0.02, 0.02, 0.022], WELL = [0.006
 const mix = (a, b, t) => a + (b - a) * t, clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 
 /** A smooth curve through [z, value] keys. */
-function curve(keys) {
+export function curve(keys) {
   return (z) => {
     if (z <= keys[0][0]) return keys[0][1]; const n = keys.length - 1; if (z >= keys[n][0]) return keys[n][1];
     let i = 0; while (z > keys[i + 1][0]) i++;
@@ -32,7 +32,7 @@ function section(z) {
 }
 
 /** Collects triangles by what they are made of; normals are smoothed across edges flatter than 40 degrees. */
-class Shell {
+export class Shell {
   constructor() { this.by = {}; }
   tri(mat, a, b, c, col = [1, 1, 1], colB = col, colC = col) { (this.by[mat] ??= []).push([a, b, c, col, colB, colC]); }
   quad(mat, a, b, c, d, col, top = col) { this.tri(mat, a, b, c, col, col, top); this.tri(mat, a, c, d, col, top, top); }
@@ -143,7 +143,7 @@ export function createPlayerCar({ THREE, NIGHT }) {
   function pose() { const w = (detail ? full : light).userData.wheels; [[-1, WHEELS.front], [1, WHEELS.front], [-1, WHEELS.rear], [1, WHEELS.rear]].forEach(([s, z], i) => { e.set(s * roll, (z > 0 ? turn : 0) + (s < 0 ? Math.PI : 0), 0); w.setMatrixAt(i, m4.compose(p.set(s * WHEELS.x, WHEELS.r, z), qn.setFromEuler(e), one)); }); w.instanceMatrix.needsUpdate = true; }
   pose();
   return {
-    root, materials, get detail() { return detail; },
+    root, materials, get sky() { return env; }, get detail() { return detail; },
     dress(group, color) { group.clear(); paint.color.set(color); last = 0; group.add(root); return group; },
     setDetail(on) {
       if (on === detail) return; if (on && !full) { full = make(true); env = sky(); root.add(full); }
