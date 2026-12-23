@@ -85,13 +85,13 @@ export async function loadRoadKit({ THREE, renderer, scene, camera, NIGHT, turf 
   const LINES = [[P.yellow, 2], [P.white, 1], [P.white + 0.7, 3], [P.inner + 0.42, 3]], HALF = 0.152;
   const v3 = new THREE.Vector3();
   function build(side, s0, s1, rows, strips, material, origin) {
-    const p = [], n = [], uv = [], idx = [];
+    const p = [], n = [], uv = [], kr = [], idx = [];
     for (const [d0, d1, y0, y1, u0, u1, v0, a = s0, b = s1, vs = TILE] of strips) {
       const count = a === s0 && b === s1 ? rows : 1, first = p.length / 3, vBase = Math.floor(s0 / vs);
-      for (let i = 0; i <= count; i++) { const s = a + (b - a) * i / count; for (const [d, y, u] of [[d0, y0, u0], [d1, y1, u1]]) { pos(s, side * d, y, v3); p.push(v3.x - origin.x, v3.y, v3.z - origin.z); n.push(0, 1, 0); uv.push(u, s / vs - vBase + v0); } }
+      for (let i = 0; i <= count; i++) { const s = a + (b - a) * i / count; for (const [d, y, u] of [[d0, y0, u0], [d1, y1, u1]]) { pos(s, side * d, y, v3); p.push(v3.x - origin.x, v3.y, v3.z - origin.z); n.push(0, 1, 0); uv.push(u, s / vs - vBase + v0); kr.push(side * d, s); } }
       for (let i = 0; i < count; i++) { const q = first + i * 2; side > 0 ? idx.push(q, q + 1, q + 2, q + 1, q + 3, q + 2) : idx.push(q, q + 2, q + 1, q + 1, q + 2, q + 3); }
     }
-    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(n, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx);
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(n, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setAttribute('kitR', new THREE.Float32BufferAttribute(kr, 2)); /* metres right of the centreline and along the road, for i70-snow.js */ g.setIndex(idx);
     const m = new THREE.Mesh(g, material); m.position.copy(origin); m.receiveShadow = true; return m;
   }
   const chunks = new Map(), REACH = Math.ceil(1600 / CHUNK);
@@ -233,5 +233,5 @@ export async function loadRoadKit({ THREE, renderer, scene, camera, NIGHT, turf 
   }
   function dispose() { if (on) revert(); scene.remove(group); for (const g of chunks.values()) dropChunk(g); chunks.clear(); for (const o of owned) o.isTexture || o.scene ? bin(o) : o.dispose?.(); }
   scene.add(group); group.visible = false;
-  return { group, apply, revert, update, dispose, get on() { return on; }, info: () => ({ chunks: chunks.size, railNear: railNear[0].count, railFar: railFar[0].count, signGlow: signFace.emissiveIntensity }) };
+  return { group, apply, revert, update, dispose, get on() { return on; }, surfaces: { road: [asphalt], paint: [paint], field: [grassMat, vergeMat], roof: [...skin.values()] }, zenith: sky.material.uniforms.zenith.value, info: () => ({ chunks: chunks.size, railNear: railNear[0].count, railFar: railFar[0].count, signGlow: signFace.emissiveIntensity }) };
 }

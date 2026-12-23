@@ -1357,3 +1357,33 @@ Mean draw calls 90 → 38 desktop and 58 → 30 phone; triangles 76,955 → 86,7
 ## December 23, 2026 CST — Music player position in Estates, Heist and Paseo
 
 [Pictures and the list of what was covered](graphics-evidence/2026-12-23-music-player-spots/README.md). The shared player covered the attitude display in Estates' outside flight view at 1280 × 720. In a 390 px desktop window it covered controls or readouts in Estates, Heist and Paseo. Per-game CSS moves it; phones keep it in their menu. She Devil and Truck It Up have no player. Layout only, so no visual scores change.
+
+## December 23, 2026 CST — I-70 bare winter trees and snow
+
+[Matched pictures, cost and limits](graphics-evidence/2026-12-23-i70-winter-snow/README.md). Winter oaks are bare grey twigs with twig-shaped shadows, and snow lies on verges, fields, roofs and limbs while the live weather says snow, with wet, salt-streaked lanes. Grip and driving are unchanged: scripted drives match main exactly in clear weather and in snow. Spring, summer and fall match main.
+
+| Mean of 17 fixed spots, main → branch | Draw calls | Triangles |
+|---|---:|---:|
+| Desktop high, clear | 308 → 308 | 160,372 → 157,979 |
+| Desktop low, clear | 225 → 225 | 65,126 → 65,126 |
+| Phone, clear | 166 → 166 | 58,803 → 58,803 |
+| Desktop high, snow | 309 → 309 | 160,372 → 157,979 |
+| Desktop low, snow | 226 → 226 | 65,126 → 65,126 |
+| Phone, snow | 167 → 167 | 58,803 → 58,803 |
+
+**Scores M/G/L/A/C/I/UI/P/R (0–4/U), desktop high tier:** 2/2/2/U/1/1/1/U/2, unchanged. Winter is clearly better, and a snowy drive now looks like one, but snow without depth and twigs on flat cards do not earn a whole point.
+
+**What still looks fake.**
+
+- Snow is a change of colour, not of shape: no depth, drifts, ploughed banks or footprints, and traffic never changes the wheel tracks. It looks the same in light flurries and a heavy fall.
+- The falling flakes are the old hard-edged squares.
+- Vehicles, signs, gantries and most of the guardrail carry almost no snow. Roof snow is hard to see from the driver's seat.
+- The St. Louis river stays dark open water.
+- At night in snow, desktop still shows a dark, slightly warm band at the horizon where a snowy sky would glow.
+- Close up, the twigs are painted on flat cards and look faint beside the thick branches. The farthest crowns are a little pale at night.
+- On phones the trees are few and small, so the new twigs make only a slight difference there. The snow is the clear gain on phones.
+- The small gold and white status text at the top left has less contrast against the grey snow sky than against blue. I left the HUD alone.
+
+Not tested: real graphics cards, physical phones, frame rate, and a real live snowfall (the weather report was replaced by a test one). I-70 has only a day look and a night look, which switch at 6:30 PM and 6:30 AM; there is no dusk look, so the 6:20 PM check shows the ordinary day picture.
+
+**Next target.** Soft snowflakes, snow on vehicles and signs, and a real dusk.

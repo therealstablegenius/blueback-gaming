@@ -85,11 +85,16 @@ function paintSheet(k, oak) {
   return { px, n };
 }
 
-/** The forest for i70.js: plant(list, isNear) whenever the car reaches a new stretch; setDetail(true) is the desktop version. */
+/** The forest for i70.js: plant(list, isNear) whenever the car reaches a new stretch; setDetail(true) is the desktop version.
+ *  oak.bare: fine twigs with soft edges. oak.blend and oak.cut: blend them instead, dropping the faintest edge, where there is no antialiasing to soften them. oak.glow: how much of the night glow they keep. */
 export function createTrees({ THREE, NIGHT = false, scene, small, max, oak = { dark: [20, 36, 12], light: [124, 142, 50], leaves: 1 } }) {
   const { px, n } = paintSheet(small ? 0.5 : 1, oak), map = new THREE.DataTexture(px, n, n, THREE.RGBAFormat); map.colorSpace = THREE.SRGBColorSpace; map.generateMipmaps = true; map.minFilter = THREE.LinearMipmapLinearFilter; map.magFilter = THREE.LinearFilter; map.anisotropy = small ? 2 : 6; map.needsUpdate = true;
-  const material = new THREE.MeshLambertMaterial({ map, vertexColors: true, alphaTest: oak.bare ? 0 : 0.4, alphaToCoverage: true }), KINDS = ['oakA', 'oakB', 'cedar'], far = {}, near = {}; if (NIGHT) { material.emissive.setRGB(0.075, 0.09, 0.135); material.emissiveMap = map; } let shade = null; // shade: how leaves are cut out of a cast shadow (i70-sun.js)
-  const make = (kind, close, count) => { const d = buildTree(kind, close, oak.leaves, oak.bare), g = new THREE.BufferGeometry(); for (const [k, s] of [['position', 3], ['normal', 3], ['uv', 2], ['color', 3]]) g.setAttribute(k, new THREE.Float32BufferAttribute(d[k], s)); g.setIndex(d.index); const m = new THREE.InstancedMesh(g, material, count); m.setColorAt(0, new THREE.Color(1, 1, 1)); m.name = `i70-trees-${kind}${close ? '-near' : ''}`; m.count = 0; m.frustumCulled = false; if (close) { m.castShadow = true; m.customDepthMaterial = shade ??= new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking }); } scene.add(m); return m; };
+  const material = new THREE.MeshLambertMaterial({ map, vertexColors: true, alphaTest: oak.bare ? oak.cut ?? 0 : 0.4, alphaToCoverage: !oak.blend, transparent: !!oak.blend }), KINDS = ['oakA', 'oakB', 'cedar'], far = {}, near = {}; if (NIGHT) { material.emissive.setRGB(0.075, 0.09, 0.135).multiplyScalar(oak.glow ?? 1); material.emissiveMap = map; } let shade = null;
+  if (oak.blend) { material.onBeforeCompile = (s) => { s.fragmentShader = s.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n if (vMapUv.y > .5 ? vMapUv.x > .75 : vMapUv.x > .375) { if (diffuseColor.a < .4) discard; diffuseColor.a = 1.; }'); }; material.customProgramCacheKey = () => 'i70-twig-blend'; } // only the oaks blend: cedars and bark keep their hard edge
+  // shade: how leaves are cut out of a cast shadow (i70-sun.js)
+  // three.js gives a shadow the material's own cut-off. Bare twigs have none (their edges are soft), and without one every card would cast a solid square
+  const depth = () => { const d = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking }); if (oak.bare) { d.onBeforeCompile = (s) => { s.fragmentShader = s.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n if (diffuseColor.a < .3) discard;'); }; d.customProgramCacheKey = () => 'i70-twig-shadow'; } return d; };
+  const make = (kind, close, count) => { const d = buildTree(kind, close, oak.leaves, oak.bare), g = new THREE.BufferGeometry(); for (const [k, s] of [['position', 3], ['normal', 3], ['uv', 2], ['color', 3]]) g.setAttribute(k, new THREE.Float32BufferAttribute(d[k], s)); g.setIndex(d.index); const m = new THREE.InstancedMesh(g, material, count); m.setColorAt(0, new THREE.Color(1, 1, 1)); m.name = `i70-trees-${kind}${close ? '-near' : ''}`; m.count = 0; m.frustumCulled = false; if (close) { m.castShadow = true; m.customDepthMaterial = shade ??= depth(); } scene.add(m); return m; };
   for (const k of KINDS) far[k] = make(k, false, max);
   const m4 = new THREE.Matrix4(), p = new THREE.Vector3(), q = new THREE.Quaternion(), s = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0), col = new THREE.Color(); let detail = false, last = null;
   function plant(list, isNear) {
@@ -97,5 +102,5 @@ export function createTrees({ THREE, NIGHT = false, scene, small, max, oak = { d
     for (const t of list) { const look = t.look ??= treeLook(t), close = detail && isNear(t) && near[look.kind].count < near[look.kind].instanceMatrix.count, m = (close ? near : far)[look.kind]; if (m.count >= max) continue; m4.compose(p.set(t.x, 0, t.z), q.setFromAxisAngle(up, look.turn), s.set(look.wide, look.tall, look.wide)); m.setMatrixAt(m.count, m4); m.setColorAt(m.count++, col.setRGB(...look.tint)); }
     for (const m of all) { m.visible = m.count > 0; m.instanceMatrix.needsUpdate = m.instanceColor.needsUpdate = true; }
   }
-  return { far, near, plant, get detail() { return detail; }, setDetail(on) { if (on === detail) return; if (on) for (const k of KINDS) near[k] ??= make(k, true, NEAR_MAX); detail = on; if (last) plant(...last); } };
+  return { material, far, near, plant, get detail() { return detail; }, setDetail(on) { if (on === detail) return; if (on) for (const k of KINDS) near[k] ??= make(k, true, NEAR_MAX); detail = on; if (last) plant(...last); } };
 }

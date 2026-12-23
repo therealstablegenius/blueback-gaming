@@ -1,8 +1,9 @@
 /** I-70 road kit: matched before/after shots, input, fallback and frame-time samples on local builds. Never touches the live site.
  *  BASELINE_DIR=<dist-casino of main>  PLAYWRIGHT_MODULE=<path>  CHROMIUM_EXECUTABLE_PATH=<path>  node deploy/test-i70-kit-visual.mjs
- *  The pages are served with the production CSP and are not modified. ONLY=shots|seasons|trace|cost|shadows|brakes|input|fallback|tiers|auto|frames runs one part; LOOKS=desktop-day,mobile-night picks looks for shots.
+ *  The pages are served with the production CSP and are not modified. ONLY=shots|seasons|snow|trace|cost|shadows|brakes|input|fallback|tiers|auto|frames runs one part; LOOKS=desktop-day,mobile-night picks looks for shots.
  *  brakes: at night, vehicles ahead that slow down light up and the steady ones do not; two pictures.
  *  seasons: the Kansas City date picks the season, ?season= forces one, and the traffic dealt is the same in all four; one picture each on desktop and phone.
+ *  snow: only a report of snow brings it, half a thaw, and the plain look when the kit breaks. WX=snow runs shots, trace or cost in snow; SMOOTH=0 without antialiasing; AT=<ISO time> sets the clock.
  *  shadows: daytime cost with the sun's shadows on and off, and proof that they stand still while the car moves (that one page is served with its renderer exposed).
  *  trace: the same seed and inputs in both builds must give the same drive, to the last bit. */
 import assert from 'node:assert/strict';
@@ -17,19 +18,21 @@ const servers={};
 for(const [v,dir] of [['before',process.env.BASELINE_DIR],['after','dist-casino']]){assert.ok(dir,'BASELINE_DIR');const s=localServer(new MachineCore(openStore()),{assetsDir:resolve(dir)});await new Promise(r=>s.listen(0,'127.0.0.1',r));servers[v]={s,origin:'http://127.0.0.1:'+s.address().port};}
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE_PATH||undefined,headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
 const DESK=[1280,720,false],PHONE=[390,844,true],WIDE=[844,390,true],report={};
-async function open(version,{night=false,size=DESK,query='',block=null,gpu=null,expose=false}={}){
+async function open(version,{night=false,size=DESK,query='',block=null,gpu=null,expose=false,wx='clear',at=null,smooth=true,store=null}={}){
  const [width,height,mobile]=size,{origin}=servers[version];
  const ctx=await browser.newContext({viewport:{width,height},deviceScaleFactor:1,isMobile:mobile,hasTouch:mobile,reducedMotion:'reduce',serviceWorkers:'block'});
  const page=await ctx.newPage(),log={errors:[],shader:[],csp:[],missing:[],kit:[],warnings:[],bytes:0};
  page.on('pageerror',e=>log.errors.push(e.message));
  page.on('console',m=>{const t=m.text();if(/Content Security Policy/i.test(t))log.csp.push(t.slice(0,300));else if(/shader error|WebGLProgram|VALIDATE_STATUS|GL_INVALID|INVALID_/i.test(t))log.shader.push(t.slice(0,300));else if(/road kit/i.test(t))log.warnings.push(t.slice(0,300));});
  page.on('response',async r=>{const u=new URL(r.url());if(u.origin!==origin)return;const f=u.pathname.split('/').pop();if(r.status()>=400&&/\.(js|css|html|webp|glb)$/.test(f)&&!block)log.missing.push(r.status()+' '+f);if(/^i70-kit/.test(f)){log.kit.push(f);log.bytes+=Number(r.headers()['content-length']||0);}});
- await ctx.addInitScript(({t})=>{window.__seed=n=>{Math.random=()=>((n=(Math.imul(n,1664525)+1013904223)>>>0)/4294967296);};window.__seed(1970);window.__bbTime=t;document.addEventListener('securitypolicyviolation',e=>console.error('Content Security Policy '+e.violatedDirective+' '+e.blockedURI));},{t:night?'2026-12-22T05:00:00Z':'2026-12-21T18:00:00Z'});
+ await ctx.addInitScript(({t})=>{window.__seed=n=>{Math.random=()=>((n=(Math.imul(n,1664525)+1013904223)>>>0)/4294967296);};window.__seed(1970);window.__bbTime=t;document.addEventListener('securitypolicyviolation',e=>console.error('Content Security Policy '+e.violatedDirective+' '+e.blockedURI));},{t:at||(night?'2026-12-22T05:00:00Z':'2026-12-21T18:00:00Z')});
+ if(store)await ctx.addInitScript(s=>localStorage.setItem('bb-kc-weather-v1',JSON.stringify({...s,at:Date.now()})),store[0]);
+ if(!smooth)await ctx.addInitScript(()=>{const get=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(k,o){return get.call(this,k,/webgl/.test(k)?{...o,antialias:false}:o);};});
  // a capable desktop as the page sees it; drawing still runs on the software renderer
  if(gpu)await ctx.addInitScript(gpu=>{for(const C of [WebGLRenderingContext,WebGL2RenderingContext]){const get=C.prototype.getParameter;C.prototype.getParameter=function(p){return p===37446?gpu:get.call(this,p);};}for(const [k,v] of [['hardwareConcurrency',8],['deviceMemory',8]])Object.defineProperty(Navigator.prototype,k,{get:()=>v,configurable:true});},gpu);
  await page.route('**/*',r=>{const u=new URL(r.request().url());if(u.protocol==='blob:'||u.protocol==='data:')return r.continue();if(u.origin!==origin||u.pathname.startsWith('/api/'))return r.abort();if(block&&block.test(u.pathname))return r.fulfill({status:404,body:'missing'});return r.continue();});
  if(expose)await page.route('**/i70.js',async r=>{const x=await r.fetch(),t=await x.text();await r.fulfill({response:x,body:t.replace('window.I70 = {','window.I70 = { renderer, scene, camera, get player() { return player; },')});});
- await page.goto(origin+'/casino-floor/i70.html?night='+(night?1:0)+'&wx=clear'+query,{waitUntil:'load',timeout:90000});
+ await page.goto(origin+'/casino-floor/i70.html?night='+(night?1:0)+'&wx='+wx+query,{waitUntil:'load',timeout:90000});
  await page.waitForFunction(()=>window.I70,null,{timeout:60000});
  return {ctx,page,log};
 }
@@ -59,7 +62,7 @@ try{
    const seen={};if(process.env.LOOKS&&!process.env.LOOKS.split(',').includes(name+'-'+(night?'night':'day')))continue;
    for(const v of ['before','after']){
     if(process.env.VERSION&&process.env.VERSION!==v)continue;
-    const {ctx,page,log}=await open(v,{night,size,query:'&quality=high'});
+    const {ctx,page,log}=await open(v,{night,size,wx:process.env.WX||'clear',query:'&quality=high'+(process.env.QUERY||''),smooth:process.env.SMOOTH!=='0',at:process.env.AT||null});
     if(name==='desktop'){await kitReady(page);await drawn(page);}else await page.waitForTimeout(3500);
     for(const [k,s] of Object.entries(poses)){const state=await pose(page,s);await page.screenshot({path:`${out}/${v}-${name}-${night?'night':'day'}-${k}.jpg`,type:'jpeg',quality:86,timeout:90000});if(seen[k])assert.deepEqual(state,seen[k],'same traffic and pose');seen[k]=state;}
     if(v==='after')(report.shots??={})[`${name}-${night?'night':'day'}`]={kitFiles:log.kit.length,bytes:log.bytes,info:await page.evaluate(()=>I70.kit?.info()??null)};
@@ -70,7 +73,7 @@ try{
  if(want('cost')){
   // what the graphics card is asked to draw in one frame at each pose: counted at the WebGL calls, so both builds are measured alike
   for(const [name,size,query] of [['desktop high',DESK,'&quality=high'],['desktop low',DESK,'&quality=low'],['phone',PHONE,'']])for(const v of ['before','after']){
-   const {ctx,page,log}=await open(v,{size,query,night:true});if(name==='desktop high')await kitReady(page);const rows={};
+   const {ctx,page,log}=await open(v,{size,query,night:true,wx:process.env.WX||'clear'});if(name==='desktop high')await kitReady(page);const rows={};
    for(const [k,at] of Object.entries(POSES)){await pose(page,at);rows[k]=await page.evaluate(()=>new Promise(done=>{const P=WebGL2RenderingContext.prototype,own={},n={calls:0,triangles:0},tri=(mode,c,i=1)=>{n.calls++;if(mode===4)n.triangles+=c/3*i;};for(const [f,g] of [['drawElements',(m,c)=>tri(m,c)],['drawArrays',(m,a,c)=>tri(m,c)],['drawElementsInstanced',(m,c,t,o,i)=>tri(m,c,i)],['drawArraysInstanced',(m,a,c,i)=>tri(m,c,i)]]){own[f]=P[f];P[f]=function(...q){g(...q);return own[f].apply(this,q);};}
     let k=0;const f=()=>{if(++k===1){n.calls=n.triangles=0;}else if(k===2){Object.assign(P,own);return done({calls:n.calls,triangles:Math.round(n.triangles)});}requestAnimationFrame(f);};requestAnimationFrame(f);}));}
    ((report.cost??={})[name]??={})[v]=rows;clean(log);
@@ -94,6 +97,16 @@ try{
   let same=null;for(const force of [null,'spring','summer','fall','winter']){const {ctx,page,log}=await open('after',{size,query:query+(force?'&season='+force:'')});if(name==='desktop'){await kitReady(page);await drawn(page);}assert.equal(await page.evaluate(()=>I70.season),force??'winter');
    const state=await pose(page,[4700,1]);if(same)assert.deepEqual(state,same,'the season never touches the traffic');same=state;if(force)await page.screenshot({path:`${out}/season-${name}-${force}.jpg`,type:'jpeg',quality:86,timeout:90000});((report.seasons??={})[name]??={})[force??'by date, Dec 21']=await page.evaluate(()=>I70.season);clean(log);await ctx.close();}
  }
+ if(want('snow')){
+  const has=p=>p.evaluate(()=>({active:I70.snow.active,cover:I70.snow.cover,season:I70.season,label:document.querySelector('.bb-kcsky')?.textContent??''})),wait=(p,on)=>on?p.waitForFunction(()=>I70.snow.cover===1,null,{timeout:60000}):p.waitForTimeout(4000);report.snow={};
+  // only a report of snow brings it: not cold, not winter, not a missing report. The stored reading is the one kc-sky.js keeps for ten minutes
+  const reading=kind=>[{at:Date.parse('2026-12-21T18:00:00Z'),w:{ok:true,kind,code:0,tempF:4,wind:5,cloud:0,precip:0,rise:7.4,set:17,source:'test'}}];
+  for(const [name,o,on] of [['clear, 4 degrees',{store:reading('clear')},false],['rain',{store:reading('rain')},false],['live snow',{store:reading('snow')},true],['no weather',{},false],['?wx=clear',{wx:'clear'},false],['?wx=snow',{wx:'snow'},true]])for(const [size,query] of [[DESK,'&quality=high'],[PHONE,'']]){
+   const {ctx,page,log}=await open('after',{wx:'',size,query,...o});if(size===DESK)await kitReady(page);await wait(page,on);const r=await has(page);assert.equal(r.active,on,name);assert.equal(r.cover,on?1:0,name);report.snow[name+(size===DESK?', desktop':', phone')]=r;clean(log);await ctx.close();}
+  // half way through a thaw; then the kit breaks, and the plain look it leaves is snowed on too
+  for(const night of [false,true]){const {ctx,page,log}=await open('after',{wx:'snow',night,query:'&quality=high'});await kitReady(page);await drawn(page);await pose(page,[4700,1]);await page.evaluate(()=>{I70.snow.update(20,'clear',true);});await page.waitForTimeout(400);assert.ok(await page.evaluate(()=>I70.snow.cover>.5&&I70.snow.cover<.9));await page.screenshot({path:`${out}/snow-half-${night?'night':'day'}.jpg`,type:'jpeg',quality:86,timeout:90000});
+   await page.evaluate(()=>{I70.kit.update=()=>{throw new Error('forced');};});await page.waitForFunction(()=>I70.gfx.state==='failed'&&I70.kit===null,null,{timeout:60000});await page.evaluate(()=>{I70.snow.update(60,'snow',true);});assert.equal(await page.evaluate(()=>I70.snow.cover),1);await settle(page);await page.screenshot({path:`${out}/snow-kit-dropped-${night?'night':'day'}.jpg`,type:'jpeg',quality:86,timeout:90000});assert.deepEqual(log.errors,[]);assert.deepEqual(log.shader,[]);assert.equal(log.warnings.length,1);await ctx.close();}
+ }
  if(want('brakes'))for(const [name,size,query] of [['desktop',DESK,'&quality=high'],['phone',PHONE,'']]){
   const {ctx,page,log}=await open('after',{night:true,size,query});if(name==='desktop')await kitReady(page);await pose(page,[4700,1,'traffic']);
   // the same second twice, the drive standing still: once at a steady 28 m/s, once with the car in front losing speed
@@ -104,7 +117,7 @@ try{
  if(want('trace')){
   const drives={};
   for(const v of ['before','after']){
-   const {ctx,page,log}=await open(v);
+   const {ctx,page,log}=await open(v,{wx:process.env.WX||'clear'});
    drives[v]=await page.evaluate(()=>{
     const out=[],key=(t,c)=>dispatchEvent(new KeyboardEvent(t,{code:c}));
     for(const [mode,veh,seed,wild] of [['castle','car',7],['gates','car',8],['open','bike',9],['gates','bike',10],['open','dually',11],['open','car',12,true],['gates','bike',13,true]]){
