@@ -27,12 +27,12 @@ export function walkerAt(street, w, t, out = {}) {
 
 /* ---------------- one body, many people ---------------- */
 const SKIN = [0x3b2417, 0x4d2f1f, 0x64402a, 0x7d5236, 0x9a6b48, 0xb98a63, 0xd3a681, 0xe6c0a0], HAIR = [0x0e0b0a, 0x15100d, 0x2a1b12, 0x4a3020, 0x7c7a78, 0x6a4424], TOP = [0x23395b, 0x8c2f39, 0xe9e5db, 0x2f5d50, 0xd9a441, 0x30343c, 0x6b4e71, 0xb8573a, 0x5d7ea3, 0x1c1f26], LEG = [0x1f2a40, 0x2b2d33, 0x4a5570, 0x6e6250, 0x15171c, 0x7b7f87];
-function body() {
+function body(cheap = false) {
   const pos = [], nor = [], idx = [], part = [], limb = []; // part: 0 skin 1 top 2 legs 3 hair 4 shoes. limb: which joint moves it
   const put = (g, x, y, z, p, l) => { const o = pos.length / 3, P = g.attributes.position, N = g.attributes.normal; for (let i = 0; i < P.count; i++) { pos.push(P.getX(i) + x, P.getY(i) + y, P.getZ(i) + z); nor.push(N.getX(i), N.getY(i), N.getZ(i)); part.push(p); limb.push(l); } for (let i = 0; i < g.index.count; i++) idx.push(g.index.getX(i) + o); g.dispose(); };
-  const cap = (r, len, sx = 1, sz = 1) => { const g = new THREE.CapsuleGeometry(r, len, 2, 8); g.scale(sx, 1, sz); g.computeVertexNormals(); return g; };
-  put(cap(0.155, 0.32, 1.22, 0.78), 0, 1.2, 0, 1, 0); put(cap(0.14, 0.06, 1.12, 0.86), 0, 0.93, 0, 2, 0); put(new THREE.CylinderGeometry(0.05, 0.06, 0.12, 8), 0, 1.49, 0, 0, 0);
-  const head = new THREE.SphereGeometry(0.112, 12, 9); head.scale(0.9, 1.14, 1); put(head, 0, 1.63, 0.01, 0, 0); const nose = new THREE.SphereGeometry(0.02, 5, 4); put(nose, 0, 1.62, 0.125, 0, 0); const hair = new THREE.SphereGeometry(0.12, 12, 8, 0, Math.PI * 2, 0, Math.PI * 0.62); hair.rotateX(-0.42); put(hair, 0, 1.66, -0.005, 3, 5);
+  const cap = (r, len, sx = 1, sz = 1) => { const g = new THREE.CapsuleGeometry(r, len, cheap ? 1 : 2, cheap ? 5 : 8); g.scale(sx, 1, sz); g.computeVertexNormals(); return g; };
+  put(cap(0.155, 0.32, 1.22, 0.78), 0, 1.2, 0, 1, 0); put(cap(0.14, 0.06, 1.12, 0.86), 0, 0.93, 0, 2, 0); put(new THREE.CylinderGeometry(0.05, 0.06, 0.12, cheap ? 5 : 8), 0, 1.49, 0, 0, 0);
+  const head = new THREE.SphereGeometry(0.112, cheap ? 8 : 12, cheap ? 6 : 9); head.scale(0.9, 1.14, 1); put(head, 0, 1.63, 0.01, 0, 0); const nose = new THREE.SphereGeometry(0.02, 5, 4); put(nose, 0, 1.62, 0.125, 0, 0); const hair = new THREE.SphereGeometry(0.12, cheap ? 8 : 12, cheap ? 5 : 8, 0, Math.PI * 2, 0, Math.PI * 0.62); hair.rotateX(-0.42); put(hair, 0, 1.66, -0.005, 3, 5);
   for (const e of [-1, 1]) { const L = e < 0 ? 1 : 2, A = e < 0 ? 3 : 4; put(cap(0.074, 0.3), e * 0.092, 0.68, 0, 2, L); put(cap(0.056, 0.32), e * 0.092, 0.28, 0, 2, L + 10); const shoe = new THREE.BoxGeometry(0.088, 0.075, 0.24); put(shoe, e * 0.092, 0.04, 0.045, 4, L + 10); put(cap(0.048, 0.22), e * 0.225, 1.27, 0, 1, A); put(cap(0.038, 0.24), e * 0.235, 1.0, 0.015, 0, A + 10); }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('aPart', new THREE.Float32BufferAttribute(part, 1)); g.setAttribute('aLimb', new THREE.Float32BufferAttribute(limb, 1)); g.setIndex(idx); return g;
 }
@@ -56,8 +56,10 @@ void rotX(inout vec3 p, inout vec3 n, vec2 c, float a){ float s=sin(a),k=cos(a);
 
 /** The drawing half: hand it a list of people, wherever they are. Seeds decide the look, so a person stays themselves. */
 export class Crowd {
-  constructor(parent, max) {
-    const g = body(), I = (n) => { const a = new THREE.InstancedBufferAttribute(new Float32Array(max * n), n); a.setUsage(THREE.DynamicDrawUsage); return a; }; this.max = max;
+  // Existing callers retain the exact original geometry. Opt-in distant tier
+  // preserves dimensions, parts, pivots and palette, reducing only tessellation.
+  constructor(parent, max, { cheap = false } = {}) {
+    const g = body(cheap), I = (n) => { const a = new THREE.InstancedBufferAttribute(new Float32Array(max * n), n); a.setUsage(THREE.DynamicDrawUsage); return a; }; this.max = max;
     this.a = { aGait: I(4), iSkin: I(3), iTop: I(3), iLeg: I(3), iHair: I(3) }; for (const [k, v] of Object.entries(this.a)) g.setAttribute(k, v);
     this.mesh = new THREE.InstancedMesh(g, personMaterial(), max); this.mesh.frustumCulled = false; this.mesh.count = 0; parent.add(this.mesh); this.d = new THREE.Object3D(); this.c = new THREE.Color();
   }

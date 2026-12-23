@@ -1,0 +1,8 @@
+Final V6 exact current production/source 53d03ea.
+Build: npm run build:casino (exit 0)
+Interaction: CONTACT_TEST=1 EXTENDED=1 EXTENDED_PROFILES=desktop,mobile node deploy/test-mall-visual.mjs (exit 0; 10 paired actual game profiles, four complete endings)
+Deterministic: node deploy/test-mall-low-parity.mjs (exit 0; 20 matched low frames, zero changed RGBA channels and identical body/render resource data; desktop independent ABBA)
+Diagnostic: node deploy/test-mall-swap.mjs (exit 0; desktop matched ABBA path proxy)
+Shared: node deploy/test-mall-shared-smoke.mjs (exit 0; Causeway 47 doors, Drag menu and KC3D offline fixture; exact shared default Crowd hash)
+Verification: npm run verify:saas (exit 0; 226 root + 51 nested + 146 release + 5 SaaS = 428 Node; 22 Peer Pay mock-only; disposable demo settlements/witness/tamper refusal)
+No physical-device audio/performance, real-money or certification claim.

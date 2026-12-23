@@ -1,0 +1,126 @@
+{
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "method": "test-only geometry/material/visibility restoration in candidate page; actual full-parent page counters independently checked; alternating ABBA BAAB, warm draw then blocking readback, not FPS",
+  "result": [
+    {
+      "profile": "desktop",
+      "name": "concourse",
+      "buffer": [
+        960,
+        640
+      ],
+      "parent": [
+        193.30000000074506,
+        246.09999999962747,
+        190.30000000074506,
+        188.5
+      ],
+      "candidate": [
+        134.19999999925494,
+        161.09999999962747,
+        179.30000000074506,
+        105.19999999925494
+      ],
+      "stats": {
+        "parent": {
+          "triangles": 108336,
+          "calls": 122
+        },
+        "candidate": {
+          "triangles": 76896,
+          "calls": 124
+        }
+      }
+    },
+    {
+      "profile": "desktop",
+      "name": "storefront",
+      "buffer": [
+        960,
+        640
+      ],
+      "parent": [
+        63.19999999925494,
+        135.5,
+        64.5,
+        62.19999999925494
+      ],
+      "candidate": [
+        55.80000000074506,
+        52.59999999962747,
+        65.90000000037253,
+        59.70000000111759
+      ],
+      "stats": {
+        "parent": {
+          "triangles": 130818,
+          "calls": 33
+        },
+        "candidate": {
+          "triangles": 10706,
+          "calls": 34
+        }
+      }
+    },
+    {
+      "profile": "desktop",
+      "name": "store",
+      "buffer": [
+        960,
+        640
+      ],
+      "parent": [
+        31.799999998882413,
+        49.59999999962747,
+        30.899999998509884,
+        31.800000000745058
+      ],
+      "candidate": [
+        32.30000000074506,
+        33,
+        28.09999999962747,
+        34.20000000111759
+      ],
+      "stats": {
+        "parent": {
+          "triangles": 6888,
+          "calls": 24
+        },
+        "candidate": {
+          "triangles": 8246,
+          "calls": 24
+        }
+      }
+    },
+    {
+      "profile": "desktop",
+      "name": "farEnd",
+      "buffer": [
+        960,
+        640
+      ],
+      "parent": [
+        142.2999999988824,
+        229.80000000074506,
+        157.69999999925494,
+        170.7000000011176
+      ],
+      "candidate": [
+        135,
+        125.79999999888241,
+        123.19999999925494,
+        133.5
+      ],
+      "stats": {
+        "parent": {
+          "triangles": 102936,
+          "calls": 122
+        },
+        "candidate": {
+          "triangles": 72164,
+          "calls": 124
+        }
+      }
+    }
+  ]
+}
