@@ -22,10 +22,11 @@ async function get(path, { expect = 200, contains = null, json = null, header = 
 async function check(group, name, fn) { const r = await timed(fn); if (r.ok && r.ms > SLOW_MS) r.slow = true; results.push({ group, name, ...r }); }
 
 // Pages people land on
-await check('Pages', 'Home', () => get('/', { contains: '<html' }));
-await check('Pages', 'Casino floor', () => get('/casino-floor/', { contains: 'Truth Ave Relay' }));
+await check('Pages', 'Home', () => get('/', { contains: '<html', header: ['content-type', /^text\/html/] }));
+await check('Pages', 'Casino floor', () => get('/casino-floor/', { contains: 'Truth Ave Relay', header: ['content-type', /^text\/html/] }));
 await check('Pages', 'Truth Ave Relay', () => get('/truth-ave', { contains: 'truth-ave.js', header: ['content-security-policy', /script-src 'self'/] }));
 await check('Pages', 'Killa City Arena', () => get('/killa-city', { contains: 'killa-city.js', header: ['content-security-policy', /script-src 'self'/] }));
+await check('Pages', 'Style sheet', () => get('/doors.css', { header: ['content-type', /^text\/css/] }));
 // Game code (a missing module = a black screen)
 for (const f of ['three.module.js', 'postfx.js', 'truth-ave.js', 'truth-ave-core.js', 'truth-ave-audio.js', 'truth-ave-openings.js', 'truth-ave-radio.js', 'truth-ave-combat.js', 'truth-ave-armory.js', 'truth-ave-arsenal.js', 'truth-ave-tactical.js', 'truth-ave-police.js', 'truth-ave-vehicle.js', 'truth-ave-musclecar.js', 'truth-ave-carphysics.js', 'truth-ave-v8.js', 'truth-ave-humans.js', 'killa-city.js', 'killa-city.css', 'kc-world.js', 'floor.js'])
   await check('Game code', f, () => get('/casino-floor/' + f, { code: true }));
