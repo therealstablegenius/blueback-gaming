@@ -20,6 +20,7 @@ import { AxiomAudioSystem } from './truth-ave-audio.js';
 import { LocalDeck } from './truth-ave-radio.js';
 import { RUNNERS, buildHuman, buildHoward, animateHuman } from './truth-ave-humans.js';
 import { pbr, skylineLandmark, paseoFountain, kitOn, QUALITY_LOW } from './kc-kit.js';
+import { createStreet } from './killa-light.js';
 import { loadSettings, applySubtitles, installRemap, GamepadInput, renderSettings, diff } from './game-input.js';
 import { createKCSky } from './kc-sky.js';
 import { createRecord } from './run-record.js';
@@ -151,6 +152,7 @@ function masonryFacade() {
   };
   return { geometry, materials: [side, side, roof, roof, side, side] };
 }
+let street = null; // lit shopfronts, the light they throw and the shadows under characters (killa-light.js)
 function buildArena() {
   const colliders = [];
   const S = ARENA_HALF * 2 + 8;
@@ -177,14 +179,22 @@ function buildArena() {
   const bodyMat = new THREE.MeshStandardMaterial({ color: 0x2a2e38, roughness: 0.8, metalness: 0.2, emissive: 0xffffff, emissiveMap: winTex, emissiveIntensity: 0.9, map: winTex });
   const coverMat = new THREE.MeshStandardMaterial({ color: 0x4a4f58, roughness: 0.55, metalness: 0.35 });
   const trimMat = new THREE.MeshStandardMaterial({ color: 0x00f0ff, emissive: 0x00f0ff, emissiveIntensity: 2.2, toneMapped: false });
-  const facade = !LOW && kitOn('facades') ? masonryFacade() : null; // ?quality=low or ?kit-off=facades keeps the old window boxes
-  for (const [x, z, w, d, h] of ARENA_LAYOUT) {
-    const tall = h >= 4, m = new THREE.Mesh(tall && facade ? facade.geometry(w, h, d) : new THREE.BoxGeometry(w, h, d), tall ? (facade ? facade.materials : bodyMat.clone()) : coverMat);
-    if (tall && !facade) { m.material.map = winTex.clone(); m.material.emissiveMap = m.material.map; m.material.map.repeat.set(w / 8, h / 8); m.material.map.needsUpdate = true; }
-    if (tall && facade) m.name = 'kc-facade';
+  const wantStreet = !LOW && kitOn('facades') && kitOn('street');
+  let facade = null; const tallBlock = ([x, z, w, d, h]) => { // the plain blocks: ?quality=low, ?kit-off=street, ?kit-off=facades, or if the street can't be built
+    const m = new THREE.Mesh(facade ? facade.geometry(w, h, d) : new THREE.BoxGeometry(w, h, d), facade ? facade.materials : bodyMat.clone());
+    if (!facade) { m.material.map = winTex.clone(); m.material.emissiveMap = m.material.map; m.material.map.repeat.set(w / 8, h / 8); m.material.map.needsUpdate = true; }
+    else m.name = 'kc-facade';
     m.position.set(x, h / 2, z); m.castShadow = m.receiveShadow = !LOW; scene.add(m);
-    if (tall) { const t = new THREE.Mesh(new THREE.BoxGeometry(w + 0.1, 0.12, d + 0.1), trimMat); t.position.set(x, h + 0.06, z); scene.add(t); }
-    else { const t = new THREE.Mesh(new THREE.BoxGeometry(w + 0.04, 0.05, d + 0.04), trimMat); t.position.set(x, h + 0.02, z); scene.add(t); }
+    const t = new THREE.Mesh(new THREE.BoxGeometry(w + 0.1, 0.12, d + 0.1), trimMat); t.position.set(x, h + 0.06, z); scene.add(t);
+  };
+  const coverCap = ([x, z, w, d, h]) => { const t = new THREE.Mesh(new THREE.BoxGeometry(w + 0.04, 0.05, d + 0.04), trimMat); t.position.set(x, h + 0.02, z); scene.add(t); };
+  if (!wantStreet && !LOW && kitOn('facades')) facade = masonryFacade(); // ?quality=low or ?kit-off=facades keeps the old window boxes
+  for (const [x, z, w, d, h] of ARENA_LAYOUT) {
+    if (h >= 4) { if (!wantStreet) tallBlock([x, z, w, d, h]); }
+    else {
+      const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), coverMat); m.position.set(x, h / 2, z); m.castShadow = m.receiveShadow = !LOW; scene.add(m);
+      if (!wantStreet) coverCap([x, z, w, d, h]);
+    }
     colliders.push({ minX: x - w / 2, maxX: x + w / 2, minZ: z - d / 2, maxZ: z + d / 2, maxY: h });
   }
   // perimeter: the corridor's back walls
@@ -230,6 +240,10 @@ function buildArena() {
     const b = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.08, 0.28), bulb); b.position.set(x, 7.45, z); scene.add(b);
     if (!LOW || i % 2 === 0) { const l = new THREE.PointLight(0xffb36b, 34, 26, 1.6); l.position.set(x, 7, z); scene.add(l); }
   });
+  if (wantStreet) {
+    try { street = createStreet({ THREE, scene, layout: ARENA_LAYOUT, half: H, size: S, road: ground.material, lamps, basin: { x: FOUNTAIN.x, z: FOUNTAIN.z, r: 3.4 }, anisotropy: Math.min(8, renderer.capabilities.getMaxAnisotropy()), fine: !matchMedia('(pointer: coarse)').matches }); }
+    catch (e) { console.warn('street light left out', e); facade = masonryFacade(); ARENA_LAYOUT.forEach((b) => (b[4] >= 4 ? tallBlock : coverCap)(b)); }
+  }
   scene.add(new THREE.HemisphereLight(0x5a6a9a, 0x0b0b10, 0.55));
   const moon = new THREE.DirectionalLight(0x8fa8ff, 0.5); moon.position.set(-30, 60, 20); scene.add(moon);
   // Truth Ave v2 kit: photoreal surfaces stream in over the painted ones (the arena plays the same if they don't),
@@ -877,6 +891,7 @@ function frame() {
     netT = 0.1;
     netSend({ type: 'TRANSFORM', pos: { x: +core.x.toFixed(2), y: +core.y.toFixed(2), z: +core.z.toFixed(2) }, rotY: +yaw.toFixed(3), pitch: +pitch.toFixed(3), weaponId: armory.equippedWeapon ? armory.equippedWeapon.id : 'none', hp: Math.round(state.health), armor: Math.round(save.armory.armor || 0) });
   }
+  street?.update({ crew: combat.crew, remotes: remotes.values(), pickups: combat.pickups });
   updateHud();
   draw();
 }
@@ -893,4 +908,4 @@ window.addEventListener('resize', () => { camera.aspect = window.innerWidth / wi
   showPhase('title'); frame();
 })();
 
-window.KillaCity = { look(y, p) { yaw = y; pitch = p; }, get yaw() { return yaw; }, state, save, combat, armory, tactical, core, scene, camera, deploy, gameOver, startWave, spawnBoss, extract, equip, applyBlast, hurt, onNet, hasLineOfSight, blocked, get remotes() { return remotes; }, ARENA_LAYOUT, EXTRACT };
+window.KillaCity = { look(y, p) { yaw = y; pitch = p; }, get yaw() { return yaw; }, state, save, combat, armory, tactical, core, scene, camera, deploy, gameOver, startWave, spawnBoss, extract, equip, applyBlast, hurt, onNet, hasLineOfSight, blocked, get remotes() { return remotes; }, get street() { return street; }, ARENA_LAYOUT, EXTRACT };
