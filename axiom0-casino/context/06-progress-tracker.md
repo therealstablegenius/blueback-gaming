@@ -604,3 +604,13 @@ Passed 59 root tests, 22 mock adapter checks, 51 nested tests, 106 release tests
 - Streets there were already Census lines. Now the mission map (28 squares) also stands on the same FEMA/ORNL outlines, houses and DOT addresses as `/kc-3d`: `missionBuildings` in `kc-grid.js` leaves out only what a road or a hand-made place covers; `atlas.realHouses` in `truth-ave.js`. If any square fails to load, the older OpenStreetMap/FEMA boxes come back.
 - Altered reality: real buildings bend as Howard gets within 85 m and inside Truth Ave (`bend` in `kc-live.js`). Feet stay put, so walls still match. Off with reduced motion.
 - Truth Ave itself, the Burning Spear row, the safe house, the Prospect stores and the relay spire are still invented places on the real map.
+## 2026-12-22 — Infinite Queen, Episode I: Beneath the Limestone
+- Howard directed: his Infinite Queen Trilogy, "like tomb raider the hood version", from his design document and his engine modules. Page `/infinite-queen` (also `/queen`).
+- All 9 challenges of Episode I are playable. Rules with no graphics in `queen-core.js`; `test-queen.mjs` has a player that finishes every one. Drawing: `queen.js`, `queen-kit.js`, `queen-rig.js`, `queen-gear.js`, `queen-ik.js`, `queen-ballistics.js`, `queen-camera.js`, `queen-sound.js`. Pictures: `deploy/test-queen-visual.mjs`.
+- Used from his modules: rig, arsenal, ballistics, two-bone reach, shoulder camera, HUD reticle and loadout, 120 Hz fixed step, vault and slide, sentinel patrol/alert/cover, foley, moss and ferns, low-health pulse, bloom.
+- Not used, and why: the mesh BVH (every block is a box and is tested exactly), Vite and the separate package.json (this repo's own build), CDN imports (the site blocks them), the default rig outfit (too close to an existing game heroine; Arrion has her own).
+- STILL OPEN: Episodes II and III; mirror, plate and pull-pillar puzzles; his nine-biome kit; loading a sculpted .glb (none supplied yet); co-op. His sample server lets a player name their own ID and report their own rewards, so co-op needs signed-in players and rewards decided by the server.
+- Queen's Way is the hard setting (saved, earns a crown per challenge); the test player wins all nine on it too.
+- Voice: 18 recorded lines in `queen-voice/`. Change a line in `queen-core.js` and it must be recorded again (`deploy/queen-lines.mjs`).
+- Not measured: frame rate on real phones and computers.
+- 35th & Prospect: the billboard now plays at any hour, says where Troy is, and is one tap away in the 3D map and Truth Ave.

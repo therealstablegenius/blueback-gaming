@@ -6,7 +6,8 @@ import json, os, re, subprocess, sys, tempfile
 import numpy as np, soundfile as sf
 from kokoro_onnx import Kokoro
 lines, models = json.load(open(sys.argv[1])), sys.argv[2]
-out = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../axiom0-casino/floor/tour-voice'); os.makedirs(out, exist_ok=True)
+folder, voice = (sys.argv[3], sys.argv[4]) if len(sys.argv) > 4 else ('tour-voice', 'af_heart')  # the Queen: queen-voice af_bella
+out = os.path.join(os.path.dirname(os.path.abspath(__file__)), '../axiom0-casino/floor', folder); os.makedirs(out, exist_ok=True)
 for f in os.listdir(out):
     if f.endswith('.mp3') and f[:-4] not in lines: os.remove(os.path.join(out, f))
 k = Kokoro(models + '/kokoro-v1.0.onnx', models + '/voices-v1.0.bin')
@@ -15,7 +16,7 @@ for n, (name, text) in enumerate(lines.items()):
     dest = os.path.join(out, name + '.mp3')
     if os.path.exists(dest): continue
     for a, b in SPOKEN: text = re.sub(a, b, text)
-    a, sr = k.create(text.replace('\u2019', "'"), voice='af_heart', speed=0.96, lang='en-us')
+    a, sr = k.create(text.replace('\u2019', "'"), voice=voice, speed=0.96, lang='en-us')
     a = np.concatenate([np.zeros(int(sr * .08), a.dtype), a, np.zeros(int(sr * .25), a.dtype)])
     with tempfile.NamedTemporaryFile(suffix='.wav') as w:
         sf.write(w.name, a, sr, subtype='FLOAT')
