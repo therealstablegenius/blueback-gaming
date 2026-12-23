@@ -9,7 +9,7 @@ import {buildCasino} from './deploy/build-casino.mjs';
 import {siteAssetPath,sitePagePolicy} from './src/site-assets.ts';
 import {GAMES} from './src/table-games.ts';
 import {RULES} from './src/slot-engine.ts';
-import {MachineCore} from './src/machine.ts';
+import {MachineCore,SECURITY} from './src/machine.ts';
 import {openStore,localServer} from './local.mjs';
 const {out}=buildCasino();
 const games=['baccarat','roulette','poker','slots','blackjack','solitaire','tunk','pitty-pat','craps','dominoes'];
@@ -33,7 +33,9 @@ test('scope CSP only to pages requiring the existing 3D or standalone rendering'
  assert.match(sitePagePolicy('/casino-floor/index.html'),/https:\/\/unpkg.com/);
  assert.match(sitePagePolicy('/slots.html'),/frame-ancestors 'none'/);
  assert.match(sitePagePolicy('/orbital.html'),/connect-src 'none'/);
- for(const path of ['/index.html','/room.html','/admin.html','/casino/rooms','/spin'])assert.equal(sitePagePolicy(path),undefined);
+ for(const path of ['/index.html','/admin.html','/casino/rooms','/spin'])assert.equal(sitePagePolicy(path),undefined);
+ // The tables get the standard policy plus one thing: YouTube's player, for Sexchun 8 Radio.
+ assert.equal(sitePagePolicy('/room.html').replace(' frame-src https://www.youtube-nocookie.com;',''),SECURITY['Content-Security-Policy']);
 });
 test('staged site preview serves all game URLs and the actual backend',async()=>{
  const store=openStore(),server=localServer(new MachineCore(store),{assetsDir:out});
