@@ -15,7 +15,7 @@
 // STATUS: integrated, NOT run-tested — pending Howard's run approval.
 // ============================================================================
 // MandingoPlayerSkills.js
-import * as THREE from 'three';
+import * as THREE from './three.module.js';
 
 export class MandingoPlayerSkills {
   constructor(scene, terrainField, audioEngine) {

@@ -5,7 +5,7 @@
 // supplied code. Statically syntax-checked only. See BUILD-REPORT.md.
 // ============================================================================
 // MandingoParaglider.js
-import * as THREE from 'three';
+import * as THREE from './three.module.js';
 
 export class MandingoParaglider {
   constructor(scene, camera, terrainField, audioEngine) {

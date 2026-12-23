@@ -12,7 +12,7 @@
 //   range-weather.js   diurnal cycle, sky dome (owns the background), storms
 // Original game code here: scene assembly, input (keyboard/touch/drag-look),
 // the paranormal layer (apparitions, whispers), HUD, Ledger stamp on capture.
-import * as THREE from "three";
+import * as THREE from "./three.module.js";
 import {
   MandingoTerrainField, createMandingoTerrainMaterial,
   createRangePlayer, stepRangePhysics, warpToSector,
@@ -596,6 +596,7 @@ export function startExpedition({ audio, startSector = 1, onExit, onSummit }) {
     if (player.heartRate > 128) audio.heartbeat(player.heartRate); else audio.stopHeartbeat();
 
     renderer.render(scene, camera);
+    if (!window.__marginLive) window.__marginLive = true; // boot watchdog: first real frame rendered
   }
   frame();
 

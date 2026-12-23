@@ -5,7 +5,7 @@
 // supplied code. Statically syntax-checked only. See BUILD-REPORT.md.
 // ============================================================================
 // MandingoWildlifeSystem.js
-import * as THREE from 'three';
+import * as THREE from './three.module.js';
 
 export class MandingoWildlifeSystem {
   constructor(scene, terrainField) {

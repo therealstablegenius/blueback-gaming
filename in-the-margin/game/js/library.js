@@ -96,13 +96,23 @@ export function initLibrary({ audio, onPlayMountain }) {
   // ---- Guru gate ----
   const modal = document.getElementById("guru-modal");
   function showGuru(kind) {
-    document.getElementById("guru-line").textContent =
-      kind === "uncharted"
-        ? "That expedition is not yet charted. Even I cannot send you where the page is still blank. Begin with Mt Truth — the First Ascent teaches the hands."
-        : GURU_LINES[Math.floor(Math.random() * GURU_LINES.length)];
+    let key;
+    if (kind === "uncharted") {
+      document.getElementById("guru-line").textContent =
+        "That expedition is not yet charted. Even I cannot send you where the page is still blank. Begin with Mt Truth — the First Ascent teaches the hands.";
+      key = "guru-uncharted";
+    } else {
+      const i = Math.floor(Math.random() * GURU_LINES.length);
+      document.getElementById("guru-line").textContent = GURU_LINES[i];
+      key = "guru-" + i;
+    }
     modal.hidden = false;
+    if (window.__narrate) window.__narrate(key); // the spoken line matches the written line
   }
-  document.getElementById("btn-guru-back").addEventListener("click", () => { modal.hidden = true; });
+  document.getElementById("btn-guru-back").addEventListener("click", () => {
+    modal.hidden = true;
+    if (window.__stopNarrate) window.__stopNarrate();
+  });
 
   // ---- Finale ----
   document.getElementById("btn-test-ledger").addEventListener("click", () => showFinale(true));
@@ -121,6 +131,7 @@ export function initLibrary({ audio, onPlayMountain }) {
     saved.hidden = false;
     document.getElementById("ledger-saved-text").textContent =
       `“${name}” — written in the margin, beside a soul that was never lost. The plea is recorded. The transcription is complete.`;
+    if (window.__narrate) window.__narrate("finale-saved");
   });
 
   function showFinale(testPath) {
@@ -138,6 +149,7 @@ export function initLibrary({ audio, onPlayMountain }) {
         `“${s.ledger.name}” — written in the margin, beside a soul that was never lost. The plea is recorded. The transcription is complete.`;
     }
     showScreen("finale");
+    if (window.__narrate) window.__narrate(s.ledger ? "finale-saved" : "finale-intro");
   }
 
   return { refresh: () => initLibrary({ audio, onPlayMountain }) };

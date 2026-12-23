@@ -3,6 +3,8 @@ import { AudioEngine } from "./audio.js";
 import { initLibrary, showScreen } from "./library.js";
 import { loadSave, storeSave } from "./save.js";
 import { startExpedition } from "./expedition.js";
+import { narrate } from "./narration.js";
+import { initMusic } from "./music.js";
 
 const audio = new AudioEngine();
 audio.muted = !!loadSave().muted;
@@ -44,3 +46,5 @@ window.addEventListener("keydown", (e) => {
 
 refreshLibrary();
 showScreen("library");
+initMusic();
+narrate("intro"); // Ziggy opens the story; if the browser wants a first touch first, the clip waits for it

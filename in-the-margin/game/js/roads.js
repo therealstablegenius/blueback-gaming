@@ -32,7 +32,7 @@
 // STATUS: game code, written for this project. NOT run-tested — the whole
 // game awaits Howard's run approval (see BUILD-REPORT.md).
 // ============================================================================
-import * as THREE from "three";
+import * as THREE from "./three.module.js";
 
 export const FREEWAY_NAME = "MANDINGO FREEWAY";
 export const FREEWAY_DESIGN_LENGTH_UNITS = 12918.9; // planar parametric length

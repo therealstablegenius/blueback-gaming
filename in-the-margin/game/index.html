@@ -6,7 +6,36 @@
 <title>IN THE MARGIN — Blueback Gaming</title>
 <meta name="description" content="In the Margin — a paranormal climbing mission game by Howard Rice. Climb the eight Mandingo Mountains. Write your name in the margin of the Ledger.">
 <link rel="stylesheet" href="css/style.css">
-<script type="importmap">{ "imports": { "three": "./js/three.module.js" } }</script>
+<script>
+// Boot watchdog (plain script, runs even if the module engine fails to load):
+// captures the first page error and, if the 3D world has not rendered a frame
+// within 9 seconds of the game screen opening, says so on screen — so a black
+// screen always carries its own diagnosis.
+window.__marginLive = false;
+window.__marginErr = "";
+window.addEventListener("error", function (e) {
+  if (!window.__marginErr) window.__marginErr = "" + (e.message || "script error");
+}, true);
+window.addEventListener("unhandledrejection", function (e) {
+  if (!window.__marginErr) window.__marginErr = "async: " + ((e.reason && e.reason.message) || e.reason || "");
+});
+(function () {
+  var since = 0, shown = false;
+  setInterval(function () {
+    var g = document.getElementById("screen-game");
+    if (!g || !g.classList.contains("active") || window.__marginLive) { since = 0; return; }
+    if (!since) { since = Date.now(); return; }
+    if (!shown && Date.now() - since > 9000) {
+      shown = true;
+      var m = document.getElementById("hud-msg");
+      if (m) {
+        m.textContent = "⚠ The 3D world did not start on this device. " + (window.__marginErr ? "Error: " + window.__marginErr + " — " : "") + "Screenshot this for Ziggy.";
+        m.style.cssText = "font-size:17px;line-height:1.5;color:#ffd98a;background:rgba(20,8,8,.92);padding:14px;border:1px solid #c9962e;border-radius:10px;max-width:92vw;z-index:99;position:relative;";
+      }
+    }
+  }, 1000);
+})();
+</script>
 </head>
 <body>
 
@@ -38,6 +67,7 @@
   </div>
 
   <div class="lib-actions">
+    <button id="btn-music" class="btn btn-ghost" type="button">♪ MUSIC — EZMERELDA'S PICK, FROM TROOST</button>
     <button id="btn-test-ledger" class="btn btn-ghost" type="button">DEV/TEST — open the Ledger page (test path only)</button>
     <p class="mono fine center">The test path exists so the finale can be checked in Build 1.<br>The normal path opens only when all eight mountains are climbed.</p>
   </div>
@@ -53,6 +83,7 @@
       <div class="hud-box" id="hud-leg">LEG 1 · THE TRAIL</div>
       <div class="hud-box mono" id="hud-objective">Reach Flag 1</div>
       <button id="btn-gurus-way" class="hud-btn" type="button">GURU'S WAY: OFF</button>
+      <button id="btn-music-hud" class="hud-btn" type="button">♪ MUSIC</button>
       <button id="btn-mute" class="hud-btn" type="button" aria-label="Mute">🔊</button>
       <button id="btn-quit" class="hud-btn" type="button">✕ Library</button>
     </div>

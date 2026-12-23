@@ -7,7 +7,7 @@
  * userData: { L, W, seat, driver, lights, kind, wheels, tailMat, aero } — aero.update(dt, s) turns the wheels, steers,
  * banks the bikes, fires the thrusters, heats the brakes and moves the canopy, tailgate and rear wing.
  */
-import * as THREE from 'three';
+import * as THREE from '../three.module.js';
 import { AERO, CRAFT } from './aero-models.js';
 export { AERO, AERO_IDS, aeroModel, CRAFT, DuctedCraft } from './aero-models.js';
 

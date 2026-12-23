@@ -12,7 +12,7 @@
 //
 // STATUS: game code. NOT run-tested — pending Howard's run approval.
 // ============================================================================
-import * as THREE from "three";
+import * as THREE from "./three.module.js";
 import { buildAero } from "./fleet/aero-vehicles.js";
 
 const FLEET_MIX = [

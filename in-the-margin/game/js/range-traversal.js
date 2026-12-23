@@ -12,7 +12,7 @@
 // here unchanged. STATUS: integrated, NOT run-tested — pending Howard's run
 // approval for his supplied code. Statically syntax-checked only.
 // ============================================================================
-import * as THREE from 'three';
+import * as THREE from './three.module.js';
 
 export class MandingoVerticalTraversal {
   constructor(scene, camera, terrainField, ecosystem) {

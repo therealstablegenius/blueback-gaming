@@ -27,7 +27,7 @@
 // the same spirit as the arsenal's kit builder (grip, guard, blade, tip).
 // STATUS: game code. NOT run-tested — pending Howard's run approval.
 // ============================================================================
-import * as THREE from "three";
+import * as THREE from "./three.module.js";
 
 export const ARMORY = {
   // From Howard's Truth Ave arsenal (tactical_blade entry + edge catalogue).

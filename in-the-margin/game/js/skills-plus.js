@@ -31,7 +31,7 @@
 //
 // STATUS: game code. NOT run-tested — pending Howard's run approval.
 // ============================================================================
-import * as THREE from "three";
+import * as THREE from "./three.module.js";
 import { ARMORY } from "./armory.js";
 
 export const RAIDER = "raider";
