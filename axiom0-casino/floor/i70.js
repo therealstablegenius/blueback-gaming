@@ -22,6 +22,7 @@ import { createDowntown } from './i70-downtown.js';
 import { SHADOW, createSunShadow, shades } from './i70-sun.js';
 import { bareOak, seasonFor } from './i70-season.js';
 import { createSnow } from './i70-snow.js';
+import { createBanks, createFlakes } from './i70-snowfall.js';
 import { createTrees } from './i70-trees.js';
 import { createTowers } from './i70-towers.js';
 import { archGeometry } from './stl-landmarks.js';
@@ -150,7 +151,7 @@ for (let m = 4, i = 0; m < I70_LENGTH_MI - 2; m += 2.9, i++) {
   const face = new THREE.Mesh(new THREE.PlaneGeometry(14, 4.6), new THREE.MeshStandardMaterial({ map: textCanvas([[BILLBOARDS[i % BILLBOARDS.length], 46, 72]], 512, 168, ['#f5b942', '#111827', '#b91c1c', '#0f766e'][i % 4], i % 4 === 0 ? '#111' : '#fff', null), emissive: 0xffffff, emissiveIntensity: NIGHT ? 0.25 : 0, emissiveMap: null }));
   face.material.emissiveMap = face.material.map; face.position.y = 7; g.add(face);
   for (const x of [-4, 4]) { const p = new THREE.Mesh(new THREE.BoxGeometry(0.3, 7, 0.3), new THREE.MeshStandardMaterial({ color: 0x5b4636 })); p.position.set(x, 3.5, -0.2); g.add(p); }
-  pos(s, side * off, 0, g.position); orient(g, s, side > 0 ? -1 : 1); g.rotation.y += side * 0.5; g.visible = false; scene.add(g); boards.push({ g, s });
+  pos(s, side * off, 0, g.position); orient(g, s, side > 0 ? -1 : 1); g.rotation.y += side * 0.5; g.visible = false; scene.add(g); boards.push({ g, s, face });
 }
 // Campaign boards, one about every 15 miles, halfway between the painted ones
 for (let k = 0, m = 5.45; m < I70_LENGTH_MI - 2; m += 14.5, k++) {
@@ -610,13 +611,13 @@ function loop(now) {
   else if (player && st.phase !== 'menu') hud();
   if (player) { updateWorld(); cameraFollow(dt); }
   else { const t = now / 1000, s = 2 * S + t * 18; camera.position.copy(pos(s, -24, 7)); camera.lookAt(pos(s + 60, 10, 2)); st.s = s; updateWorld(); }
-  snow.update(dt, kcSky.state.kind, st.phase !== 'menu'); if (kit) kitFrame(raw);
+  snow.update(dt, kcSky.state.kind, st.phase !== 'menu', { camera, high: renderer.domElement.height, car: NIGHT ? player : null, s: st.s, dir: player ? st.dir : 1 }); if (kit) kitFrame(raw);
   renderer.render(scene, camera);
 }
-const kcSky = createKCSky(THREE, { scene, camera, selfTick: true, mode: 'weather', ground: false }); // real Kansas City time and weather (kc-sky.js)
+const kcSky = createKCSky(THREE, { scene, camera, selfTick: true, mode: 'weather', ground: false, flakes: false }); // real Kansas City time and weather (kc-sky.js)
 window.__kcSky = kcSky;
 // Snow on the ground while it snows in Kansas City (i70-snow.js). Looks only.
-const snow = createSnow({ THREE, NIGHT, beams: nightLight?.beams.material.color, sky: { colour: SKY, sun, fill }, onChange: () => watch?.skipNext(), surfaces: { field: [ground.material], ribbon: [asphalt], roof: [townBuildings.material, towers.material, skyline.material, downtown.material], tree: [trees.material] } });
+const snow = createSnow({ THREE, NIGHT, view: { renderer, scene, camera }, flakes: createFlakes({ THREE, NIGHT, scene, small: coarse || params.has('touch') }), banks: createBanks({ THREE, scene, pos, bare: (s) => s < -190 || s > L + 20 || RIVERS.some((r) => Math.abs(r.mile * S - s) < 64) }), beams: nightLight?.beams.material.color, sky: { colour: SKY, sun, fill }, onChange: () => watch?.skipNext(), surfaces: { field: [ground.material], ribbon: [asphalt], roof: [townBuildings.material, towers.material, skyline.material, downtown.material], tree: [trees.material], vehicle: [fleet.material, playerCar.materials.paint, playerCar.materials.trim, playerCar.materials.glass], post: [postMat], sign: [...gantries, ...markers.map((m) => ({ panel: m.plate })), ...boards].map((o) => (o.panel ?? o.face)?.material).filter(Boolean) } });
 requestAnimationFrame(loop);
 
 /* ---------------- high graphics: the photoreal road kit (i70-kit.js). Looks only; it reads st and never writes it.
