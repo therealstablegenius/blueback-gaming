@@ -1,5 +1,9 @@
 # 06 — Progress Tracker
 
+## Pass 002 — 2026-12-23, isolated candidate
+Added detached standalone departmental booking panel and shared presentation model: 14 fictional crew role slots across seven service lines, deterministic active duty snapshots, KC-only guard, simulated day/time labels, conflict-aware available departures, local storage under a dedicated key, reservation controls, in-game reminders and explicit route/boarding hold. The panel uses native labels, buttons, select, focus return, Escape close and textContent. It is not mounted into either game's production entry point. Truth Ave has crew snapshots only, no tour UI. Executed 23 model assertions in connector JS runtime and compiled panel syntax; Node test file added but not run with Node; DOM, browser, renderer, route and full release gates unexecuted. Existing PR #67 touches NPC/standalone entry, main has advanced; live checks unavailable via web, local Git DNS unavailable. No main update, no deployments, no real data. Next: rebase and coordinate scene integration, verify source-backed public meeting stops, actual desktop/touch interactions and renderer. Meeting locations and route previews remain unverified; no boarding.
+
+
 Source of truth. Update at every milestone.
 
 ## 2026-12-23 — street atlas v17 / verified London walking geometry (release candidate)
