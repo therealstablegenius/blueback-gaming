@@ -54,3 +54,7 @@ Measured on a software renderer with drawing switched off, so the numbers show t
 - The St. Louis river stays dark open water, and desktop still shows a dark, warm band at the night horizon where a snowy sky would glow.
 
 Not tested: real graphics cards, physical phones, frame rate, a real live snowfall (the weather report was replaced by a test one), and the shader wait on real drivers, which can be much longer or shorter than here.
+
+## Flakes brightened before release
+
+At night the first version of the flakes was too faint, most of all on a phone. The smallest are now a little larger and the night colour is lighter. `flakes-night-phone.jpg` (left first version, right released) and `flakes-night-desktop.jpg` (top first version, bottom released). The other pictures and the figures above show the first version; the number of flakes and draw calls did not change.

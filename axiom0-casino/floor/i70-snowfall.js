@@ -25,12 +25,12 @@ void main() {
   vec3 p = middle + mod(at - middle, box) - box * .5;
   p.xz += .3 * vec2(sin(own.y + sway * own.w), cos(own.y * 1.7 + sway * (own.w + 1.)));
   vec4 v = viewMatrix * vec4(p, 1.); gl_Position = projectionMatrix * v; float away = max(.1, -v.z);
-  float px = own.x * high * projectionMatrix[1][1] * .5 / away, big = high * ${FLAKES.largest.toFixed(4)}, least = 1.5;
+  float px = own.x * high * projectionMatrix[1][1] * .5 / away, big = high * ${FLAKES.largest.toFixed(4)}, least = max(1.8, high * .0026);
   gl_PointSize = clamp(px * 1.5, least, big);
   // one that would be bigger than that is too close to be in focus: it fades instead of growing. One smaller than a dot gets fainter
-  vA = ${NIGHT ? '.85' : '.95'} * min(1., px * 1.5 / least) * smoothstep(1.4, 4.5, away) * (1. - smoothstep(30., 52., away)) * (1. - smoothstep(box.y * .42, box.y * .5, abs(p.y - middle.y)));
+  vA = ${NIGHT ? '.85' : '.95'} * min(1., .35 + px * 1.2 / least) * smoothstep(1.4, 4.5, away) * (1. - smoothstep(30., 52., away)) * (1. - smoothstep(box.y * .42, box.y * .5, abs(p.y - middle.y)));
   ${NIGHT ? `vec3 d = p - lamp; float far = length(d);
-  vC = vec3(.56, .61, .70) + vec3(.95, .86, .70) * lit * smoothstep(.86, .985, dot(d, aim) / max(far, .1)) / (1. + far * far / 260.);` : 'vC = vec3(.97, .98, 1.);'}
+  vC = vec3(.80, .85, .93) + vec3(.95, .86, .70) * lit * smoothstep(.86, .985, dot(d, aim) / max(far, .1)) / (1. + far * far / 260.);` : 'vC = vec3(.97, .98, 1.);'}
 }`,
     fragmentShader: 'varying float vA; varying vec3 vC; void main() { float r = length(gl_PointCoord - .5) * 2., a = vA * (1. - smoothstep(.3, 1., r)); if (a < .01) discard; gl_FragColor = vec4(vC, a); }' });
   const points = new THREE.Points(g, material); points.name = 'i70-flakes'; points.frustumCulled = false; points.visible = false; points.renderOrder = 4; scene.add(points);
