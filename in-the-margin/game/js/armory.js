@@ -43,13 +43,37 @@ export const ARMORY = {
       emp_emitter: { name: "EMP Emitter", damageMult: 1.0, emp: 2.5 },
     },
   },
-  // Open slot — labeled, empty, awaiting Howard's file (see header).
+  // INFINITE QUEEN — pulled 2026-12-23 from the LIVE game at
+  // bluebackgaming.com/infinite-queen (Howard chose the live pull when the
+  // source package could not be found). Live source archived byte-identical
+  // in vendor/infinite-queen-live/. Skills live in js/queen.js (QUEEN
+  // discipline); the bow below is a working verb there (hold H, release).
   infiniteQueen: {
-    id: "infinite_queen_slot",
-    name: "Infinite Queen Armory — AWAITING SOURCE",
-    received: false,
-    note: "Howard directed this pull on 2026-12-23; the Infinite Queen package (skills + armory) has not arrived in the workspace. When it lands, its weapons register here beside the Tactical Blade and its skills beside the BLADE discipline.",
-    items: [],
+    id: "infinite_queen",
+    name: "Infinite Queen Armory",
+    source: "Infinite Queen, Episode I (Howard Rice / Blueback Gaming) — live pull",
+    received: true,
+    items: [
+      {
+        id: "queen_bow",
+        name: "Queen Bow",
+        desc: "Draw-and-release bow: hold H to draw, release to loose. Arrows fly on this world's gravity and stick where they land; long shots (40m+) earn QUEEN XP. Her hunting verb, beside the Tactical Blade.",
+        ballistics: { drawTimeS: 1.1, speedMin: 16, speedMax: 46, gravity: 16.0 },
+      },
+      {
+        id: "queen_wing",
+        name: "Queen's Wing",
+        desc: "Wing glide: hold Space in the air with the paraglider stowed — a slower, tighter glide than the canopy. Earned through the QUEEN discipline; sink rate improves by tier.",
+        ballistics: null,
+      },
+      {
+        id: "queen_pistols",
+        name: "Her Pistols (1 / 2)",
+        desc: "Present in Infinite Queen. NOT integrated into the Margin — whether firearms belong on the mountain is Howard's explicit call, still open.",
+        ballistics: null,
+        integrated: false,
+      },
+    ],
   },
 };
 

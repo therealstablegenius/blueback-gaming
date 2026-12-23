@@ -123,3 +123,26 @@ button{font-family:inherit; cursor:pointer}
 #ledger-saved{margin-top:1.2rem; text-align:center}
 .saved-big{font-size:1.3rem; color:var(--gold); margin-bottom:.6rem}
 #btn-finale-back{margin-top:1.2rem}
+
+/* ---------- Phone layout pass (Howard playtest screenshot, 2026-12-23) ----
+   His phone showed: compass strip overflowing both edges, the skills
+   hotbar (fixed 4x110px cards) running off-screen over the touch buttons,
+   HUD rows clipped by the browser chrome, and keyboard wording on prompts.
+   Large screens are the main platform; this pass makes the phone a clean,
+   reachable fallback without touching the desktop layout. */
+@media (pointer:coarse), (max-width:700px){
+  .hud{padding-top:calc(.55rem + env(safe-area-inset-top))}
+  .hud-box{font-size:.68rem; padding:.3rem .5rem}
+  .hud-btn{font-size:.72rem; padding:.3rem .5rem}
+  #hud-objective{flex:1 1 100%; order:5; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .hud-telemetry{max-width:calc(100vw - 1.1rem); font-size:.64rem; gap:.22rem .5rem; padding:.35rem .5rem}
+  #expedition-compass{width:calc(100vw - 12px) !important; top:calc(4px + env(safe-area-inset-top)) !important; font-size:10px !important; padding:5px 7px !important}
+  #gear-hotbar{left:6px !important; right:6px !important; bottom:136px !important; justify-content:flex-end; gap:5px !important; font-size:9.5px !important}
+  #gear-hotbar > div{min-width:0 !important; padding:6px 7px !important}
+  #minimap{width:96px; height:96px; top:auto; bottom:204px}
+  .touch-btns{grid-template-columns:repeat(3,52px); gap:.4rem}
+  .tbtn{height:48px; font-size:.56rem}
+  #joystick{width:96px; height:96px}
+  #joy-knob{left:24px; top:24px}
+  .hud-bars{max-width:190px}
+}

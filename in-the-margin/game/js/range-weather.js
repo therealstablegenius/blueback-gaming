@@ -139,7 +139,7 @@ export class MandingoWeatherCycle {
       .lerpColors(horizonNight, horizonDay, dayFactor)
       .lerp(horizonGolden, goldenFactor * 0.75);
 
-    // Periodic Storm & Lightning near Northern Loma Mansa Summit
+    // Periodic Storm & Lightning near Northern Mt Independence
     this.stormIntensity = Math.sin(elapsed * 0.09) * 0.5 + 0.5;
     if (this.stormIntensity > 0.72 && Math.random() < dt * 0.45) {
       this._triggerLightning(playerPos);
