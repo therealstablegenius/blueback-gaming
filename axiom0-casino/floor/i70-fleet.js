@@ -5,6 +5,7 @@
  * Looks only: it reads where the game has put each vehicle and never writes the drive. Lengths and widths stay inside the old blocks'.
  */
 import { curve } from './i70-car.js';
+import { brakeWatch, lampsOf } from './i70-light.js';
 import { Shop, lerp, shadowMaterial, vehicleBatch, vehicleMaterial } from './i70-vehicle.js';
 
 /** Half width, half length of the old block car; of the old block truck, whose nose was at +8.03 and tail at -6.93. */
@@ -153,9 +154,9 @@ export const lookOf = (i, semi) => semi ? { kind: 'tractor', trailer: i % 8 === 
  * sun = i70-sun.js: where it casts real shadows, `casters` throw them (even for vehicles just out of view) and the soft patches stay away.
  * update(camera) copies positions into the batches, skipping whatever is out of view; close vehicles use the full shapes on a desktop.
  */
-export function createFleet({ THREE, NIGHT, scene, traffic, troopers, colors, sun = null }) {
+export function createFleet({ THREE, NIGHT, scene, traffic, troopers, colors, sun = null, glow = null }) {
   const material = vehicleMaterial({ THREE, NIGHT }), blob = shadowMaterial({ THREE, NIGHT }), NEAR = 45, MID = 110, FAR = 1300, root = new THREE.Group(); root.name = 'i70-fleet'; scene.add(root);
-  const cars = traffic.map((c, i) => { const l = lookOf(i, c.semi); return { it: c, ...l, tint: new THREE.Color(l.color ?? colors[i % colors.length]), r: c.semi ? 0.5 : BODIES[l.kind].r, reach: c.semi ? 8.6 : 2.7 }; }), patrol = troopers.map((t) => ({ it: t, kind: 'patrol', tint: new THREE.Color(0x13233f), r: BODIES.sedan.r, reach: 2.7, bar: t.mesh.userData.bar })), all = [...cars, ...patrol];
+  const cars = traffic.map((c, i) => { const l = lookOf(i, c.semi); return { it: c, ...l, tint: new THREE.Color(l.color ?? colors[i % colors.length]), r: c.semi ? 0.5 : BODIES[l.kind].r, reach: c.semi ? 8.6 : 2.7 }; }), patrol = troopers.map((t) => ({ it: t, kind: 'patrol', tint: new THREE.Color(0x13233f), r: BODIES.sedan.r, reach: 2.7, bar: t.mesh.userData.bar })), all = [...cars, ...patrol]; for (const v of all) { v.lamps = lampsOf(v.kind); v.slowing = brakeWatch(); } // glow = { light, time, own }: the light on the road after dark (i70-light.js)
   const need = {}; for (const v of all) for (const k of [v.kind, v.trailer]) if (k) need[k] = (need[k] || 0) + 1;
   const shape = (k, d) => d === 'far' ? buildDistant(k) : k === 'patrol' ? buildCar('sedan', d, true) : k === 'tractor' ? buildTractor(d) : TRAILERS.includes(k) ? buildTrailer(k, d) : buildCar(k, d), make = (d) => Object.fromEntries(Object.entries(need).map(([k, count]) => { const m = vehicleBatch({ THREE, material, data: shape(k, d), count, name: `i70-fleet-${k}-${d === 'far' ? d : d ? 'full' : 'light'}` }); m.count = 0; m.visible = false; m.receiveShadow = true; root.add(m); return [k, m]; }));
   const far = make('far'), mid = make(false); let near = null, detail = false, casters = null; const plain = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide });
@@ -171,14 +172,15 @@ export function createFleet({ THREE, NIGHT, scene, traffic, troopers, colors, su
     setDetail(on, env = null) { if (on === detail) return; if (on && !near) near = make(true); if (on && sun) casters ??= Object.fromEntries(Object.entries(mid).map(caster)); detail = on; if (!on && near) for (const m of Object.values(near)) m.visible = false; material.envMap = on ? env : null; material.envMapIntensity = NIGHT ? 0.8 : 0.6; material.metalness = on ? 0.3 : 0.12; material.needsUpdate = true; },
     update(camera) {
       camera.updateMatrixWorld(); view.setFromProjectionMatrix(pv.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse));
-      const sets = detail ? [far, mid, near] : [far, mid]; for (const s of sets) for (const m of Object.values(s)) m.count = 0; let shade = 0, text = 0; const lit = !!(casters && sun.on); if (casters) for (const c of Object.values(casters)) { c.userData.n = 0; c.visible = lit; }
+      const sets = detail ? [far, mid, near] : [far, mid]; for (const s of sets) for (const m of Object.values(s)) m.count = 0; let shade = 0, text = 0; const lit = !!(casters && sun.on), now = glow ? glow.time() : 0; glow?.light.begin(camera); if (casters) for (const c of Object.values(casters)) { c.userData.n = 0; c.visible = lit; }
       for (const v of all) {
-        const { mesh } = v.it, p = mesh.position; if (!mesh.visible || !p.x && !p.z) continue; const d = p.distanceTo(camera.position); if (d > FAR) continue; const real = lit && sun.covers(p); if (lit && sun.covers(p, v.reach)) { mesh.updateMatrix(); for (const k of [v.kind, v.trailer]) if (k) { const c = casters[k]; c.setMatrixAt(c.userData.n++, mesh.matrix); c.instanceMatrix.needsUpdate = true; } } ball.center.set(p.x, 1.6, p.z); ball.radius = v.reach; if (!view.intersectsSphere(ball)) continue;
+        const { mesh } = v.it, p = mesh.position; if (!mesh.visible || !p.x && !p.z) continue; const d = p.distanceTo(camera.position); if (d > FAR) continue; const slowing = !!glow && v.slowing(v.it.s, now); if (glow) { mesh.updateMatrix(); glow.light.vehicle(mesh.matrix, v.lamps, d, slowing, v.it.state !== 'parked'); } const real = lit && sun.covers(p); if (lit && sun.covers(p, v.reach)) { mesh.updateMatrix(); for (const k of [v.kind, v.trailer]) if (k) { const c = casters[k]; c.setMatrixAt(c.userData.n++, mesh.matrix); c.instanceMatrix.needsUpdate = true; } } ball.center.set(p.x, 1.6, p.z); ball.radius = v.reach; if (!view.intersectsSphere(ball)) continue;
         mesh.updateMatrix(); const close = d - v.reach, set = close > (v.trailer ? MID * 1.5 : MID) ? far : detail && close < NEAR ? near : mid, roll = (v.it.s * (v.it.dir ?? 1) / v.r) % (Math.PI * 2);
-        for (const k of [v.kind, v.trailer]) if (k) { const m = set[k], i = m.count++; m.setMatrixAt(i, mesh.matrix); m.setColorAt(i, v.tint); m.geometry.attributes.live.setXYZW(i, roll, v.bar ? v.bar.red.emissiveIntensity * 0.42 : 0, v.bar ? v.bar.blue.emissiveIntensity * 0.42 : 0, 0); }
+        for (const k of [v.kind, v.trailer]) if (k) { const m = set[k], i = m.count++; m.setMatrixAt(i, mesh.matrix); m.setColorAt(i, v.tint); m.geometry.attributes.live.setXYZW(i, roll, v.bar ? v.bar.red.emissiveIntensity * 0.42 : 0, v.bar ? v.bar.blue.emissiveIntensity * 0.42 : 0, slowing ? 2 : 0); }
         if (d < 260 && !real) { const long = !!v.trailer; shadows.setMatrixAt(shade++, flat.makeScale(long ? 3.6 : 2.7, 1, long ? 17.4 : 5.6).setPosition(lift.set(0, 0.03, long ? 0.6 : 0)).premultiply(mesh.matrix)); }
         if (v.bar && d < 160) letters.setMatrixAt(text++, mesh.matrix);
       }
+      if (glow) { glow.own(glow.light); glow.light.end(); }
       shadows.count = shade; letters.count = text; shadows.instanceMatrix.needsUpdate = letters.instanceMatrix.needsUpdate = true;
       for (const s of sets) for (const m of Object.values(s)) if ((m.visible = m.count > 0)) { m.instanceMatrix.needsUpdate = m.instanceColor.needsUpdate = m.geometry.attributes.live.needsUpdate = true; }
     },

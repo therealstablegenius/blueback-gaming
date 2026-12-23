@@ -66,7 +66,7 @@ export function createPlayerBike({ THREE, NIGHT }) {
   let full = null, detail = false, roll = 0, last = 0, glow = 0;
   const show = () => { for (const m of [light, full]) if (m) { const l = m.geometry.attributes.live; l.setXYZW(0, roll, 0, 0, glow > 0 ? 1.4 : 0); l.needsUpdate = true; } };
   return {
-    root, material, shadow, get detail() { return detail; },
+    root, material, shadow, get braking() { return glow > 0; }, get detail() { return detail; },
     dress(group, color) { group.clear(); for (const m of [light, full]) if (m) { m.instanceColor.setXYZ(0, ...material.color.clone().set(color).toArray()); m.instanceColor.needsUpdate = true; } last = 0; group.add(root); return group; },
     /** env = the painted sky the coupe already reflects. */
     setDetail(on, env = null) { if (on === detail) return; if (on && !full) { full = make(true); full.instanceColor.copyArray(light.instanceColor.array); root.add(full); } detail = on; light.visible = !on; if (full) full.visible = on; material.envMap = on ? env : null; material.envMapIntensity = NIGHT ? 0.8 : 0.6; material.metalness = on ? 0.3 : 0.12; material.needsUpdate = true; show(); },
