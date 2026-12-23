@@ -1,1 +1,89 @@
-{"darknessLevel":1,"history":[{"date":"2026-12-23","episode":1,"status":"built, not shipped","title":"THE LAST INTAKE"}],"lastEpisode":{"blocker":"An execution-risk security check on a tool result containing repo file content barred running/building/deploying that repo content in this run, so the GitHub push and Cloudflare Worker deploy were not attempted. Episode is saved locally ready to register in prospect-core.js STREET_JOBS pattern / Truth Ave mission list on a cleared run.","darknessLevel":1,"episode":1,"file":"episode-001-the-last-intake.js","id":"ep001-last-intake","liveCheck":"bluebackgaming.com fetched 2026-12-23 17:42 UTC — Grand Lobby live, Truth Ave listed; new episode NOT present (not shipped)","newsHook":{"source":"City of Kansas City (kcmo.gov) news releases, Dec 15, 2026","stories":["Kansas City is Prepared for Winter Weather","2026 Cold-Weather Shelter Activation / Zero KC Extreme Weather Plan"]},"skillsExercised":["pathfinder","endurance","raider"],"status":"built, not shipped","streetsUsed":["18th & Vine","Prospect Ave & E 31st St","Independence Ave & Virginia Ave","Independence Ave & The Paseo","Prospect Ave & E Meyer Blvd"],"syntaxCheck":"node --check passed; module import test passed (5 steps, registerEpisode idempotent)","title":"THE LAST INTAKE"},"nextEpisode":2,"usedHooks":["Zero KC cold-weather shelter activation / winter weather preparedness (Dec 15, 2026, kcmo.gov)"],"usedStreets":["18th & Vine","Prospect Ave & E 31st St","Independence Ave & Virginia Ave","Independence Ave & The Paseo","Prospect Ave & E Meyer Blvd"]}
+{
+  "darknessLevel": 4,
+  "history": [
+    {
+      "date": "2026-12-23",
+      "episode": 1,
+      "status": "built, not shipped",
+      "title": "THE LAST INTAKE"
+    },
+    {
+      "date": "2026-12-23",
+      "episode": 2,
+      "status": "pushed to repo (c10f4b0, parallel commit 2026-12-23), not deployed",
+      "title": "THE CLOSED LOOP"
+    },
+    {
+      "date": "2026-12-23",
+      "episode": 3,
+      "status": "built, not shipped",
+      "title": "THE DEAD WIRE"
+    },
+    {
+      "date": "2026-12-23",
+      "episode": 4,
+      "status": "pushed to repo, not deployed",
+      "title": "THE UNLIT MILE"
+    }
+  ],
+  "lastEpisode": {
+    "episode": 4,
+    "id": "ep004-unlit-mile",
+    "title": "THE UNLIT MILE",
+    "darknessLevel": 4,
+    "file": "episode-004-the-unlit-mile.js",
+    "status": "pushed to repo, not deployed",
+    "newsHook": {
+      "source": "City of Kansas City (kcmo.gov) news release, Dec 21, 2026; Flatland KC / KCPBS week-of-Dec. 21, 2026 preview",
+      "stories": [
+        "Ribbon cutting Dec 23, 2026 for completed North Oak Trafficway improvements, NE 42nd St / NE Briarcliff Pkwy to NE 46th St \u2014 reconstructed 4-lane roadway, upgraded streetlighting, new bicycle and pedestrian facilities",
+        "Wintry blast could bring up to 2 inches of snow to parts of the KC metro by Wednesday of Christmas week"
+      ]
+    },
+    "streetsUsed": [
+      "N Oak Trafficway & NE 42nd St",
+      "NE Briarcliff Pkwy & N Oak Trafficway",
+      "N Oak Trafficway & NE 46th St",
+      "N Oak Trafficway & NE 48th St",
+      "N Oak Trafficway & NE Vivion Rd"
+    ],
+    "skillsExercised": [
+      "endurance",
+      "aero",
+      "blade"
+    ],
+    "syntaxCheck": "node --check passed; module import test passed (5 steps, registerEpisode idempotent, awards crag/pathfinder/blade/aero/endurance); no street repeats vs Episodes 1-3; campaign/money scan clean",
+    "push": "create_or_update_file call timed out at 120s in this run but LANDED: verified on repo main as commit f0ce414 (2026-12-23T20:36:48Z), file size 8229 bytes matching local. Episode 2 was pushed in parallel by commit c10f4b0 at 20:36:46Z (not by this run). Episode 3 is still absent from the repo.",
+    "blocker": "Deploy not attempted and live verification negative: bluebackgaming.com fetched 2026-12-23 ~20:40 UTC returned 200 (Grand Lobby / Truth Ave listed) with no 'UNLIT MILE' present. Deploy route remains the casino Cloudflare Worker from the blueback-gaming-live checkout, which is stale (local HEAD 2c01058 vs remote f0ce414) and remote main moved repeatedly during this run (parallel JetCore / Show Me the Dark / Episode 2 commits); a wrangler deploy from the stale checkout would risk snapshot-replacing newer live work, which the task forbids.",
+    "liveCheck": "bluebackgaming.com fetched 2026-12-23 ~20:40 UTC \u2014 200, Grand Lobby live, Truth Ave listed; Episode 4 NOT present (pushed to repo, not deployed)"
+  },
+  "nextEpisode": 5,
+  "usedHooks": [
+    "Zero KC cold-weather shelter activation / winter weather preparedness (Dec 15, 2026, kcmo.gov)",
+    "Roy Blunt Luminary Park / I-670 south loop closure Dec 2, 2026 through Sep 2028 (Nov 30, 2026, kcmo.gov)",
+    "KC Streetcar semi-truck collision at Brookside Blvd & Dr. Martin Luther King Jr. Blvd, Dec 9, 2026 \u2014 service suspended, Union Station\u2013UMKC leg stayed suspended, no injuries reported (KMBC 9 / KCTV5)",
+    "North Oak Trafficway ribbon cutting Dec 23, 2026 \u2014 completed improvements NE 42nd St / NE Briarcliff Pkwy to NE 46th St, upgraded streetlighting (kcmo.gov, Dec 21, 2026); wintry blast up to 2 in snow by Wednesday (Flatland KC / KCPBS, Dec 21, 2026)"
+  ],
+  "usedStreets": [
+    "18th & Vine",
+    "Prospect Ave & E 31st St",
+    "Independence Ave & Virginia Ave",
+    "Independence Ave & The Paseo",
+    "Prospect Ave & E Meyer Blvd",
+    "River Market \u00b7 5th St & Walnut St",
+    "Truman Rd & Broadway Blvd",
+    "Main St & Pershing Rd \u00b7 Union Station",
+    "Westport Rd & Broadway Blvd",
+    "Troost Ave & E Linwood Blvd",
+    "Main St & W 47th St \u00b7 Country Club Plaza",
+    "Brookside Blvd & Dr Martin Luther King Jr Blvd",
+    "Emanuel Cleaver II Blvd & Troost Ave",
+    "Brookside Blvd & E 51st St \u00b7 UMKC",
+    "Troost Ave & E 55th St",
+    "N Oak Trafficway & NE 42nd St",
+    "NE Briarcliff Pkwy & N Oak Trafficway",
+    "N Oak Trafficway & NE 46th St",
+    "N Oak Trafficway & NE 48th St",
+    "N Oak Trafficway & NE Vivion Rd"
+  ]
+}
