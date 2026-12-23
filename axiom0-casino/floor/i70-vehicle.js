@@ -64,7 +64,7 @@ export function vehicleMaterial({ THREE, NIGHT }) {
       vLamp = kind.z < 0.5 ? vec3( 0.0 ) : kind.z < 1.5 ? color * vec3( 1.0, 0.89, 0.6 ) * ${NIGHT ? '2.0' : '0.4'} : kind.z < 2.5 ? vec3( 1.0, 0.008, 0.012 ) * ${NIGHT ? '0.9' : '0.5'} * ( 1.0 + live.w ) : kind.z < 3.5 ? vec3( 1.0, 0.004, 0.012 ) * live.y : vec3( 0.0, 0.06, 1.0 ) * live.z;`);
     s.fragmentShader = 'varying float vRough;\nvarying vec3 vLamp;\n' + s.fragmentShader;
     s.fragmentShader = swap(s.fragmentShader, '#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = vRough;');
-    s.fragmentShader = swap(s.fragmentShader, '#include <emissivemap_fragment>', '#include <emissivemap_fragment>\ntotalEmissiveRadiance += vLamp;');
+    s.fragmentShader = swap(s.fragmentShader, '#include <emissivemap_fragment>', `#include <emissivemap_fragment>\ntotalEmissiveRadiance += vLamp${NIGHT ? ' + diffuseColor.rgb * vec3( 0.12, 0.13, 0.16 )' : ''};`);
   };
   m.customProgramCacheKey = () => 'i70-vehicle'; return m;
 }
