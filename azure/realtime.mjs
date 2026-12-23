@@ -6,6 +6,7 @@ import {WorldHub} from '../src/world.ts';
 import {TruthAveHub} from '../src/truth-ave-hub.ts';
 import {ArenaHub} from '../src/arena-hub.ts';
 import {DragHub} from '../src/drag-hub.ts';
+import {TourHub} from '../src/tour-hub.ts';
 import {ChessHall} from '../src/chess.ts';
 import {tenantForHost} from '../src/tenancy.ts';
 
@@ -42,7 +43,7 @@ export function attachRealtime(server,{tenants,storeById}){
  const wss=new WebSocketServer({noServer:true,maxPayload:MAX_MESSAGE}),rooms=new Map();
  for(const t of tenants.values()){
   const store=storeById.get(t.id),ctx=new HubContext();
-  rooms.set(t.id,{ctx,hubs:{'/world/ws':new WorldHub(ctx,new ChessHall(store)),'/truth-ave/ws':new TruthAveHub(ctx,store),'/arena/ws':new ArenaHub(ctx,store),'/drag/ws':new DragHub(ctx)}});
+  rooms.set(t.id,{ctx,hubs:{'/world/ws':new WorldHub(ctx,new ChessHall(store)),'/truth-ave/ws':new TruthAveHub(ctx,store),'/arena/ws':new ArenaHub(ctx,store),'/drag/ws':new DragHub(ctx),'/tour/ws':new TourHub(ctx)}});
  }
  const report=e=>console.error('Multiplayer message failed:',e?.message||e);
  server.on('upgrade',(req,socket,head)=>{

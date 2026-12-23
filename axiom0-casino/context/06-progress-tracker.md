@@ -582,3 +582,8 @@ Passed 59 root tests, 22 mock adapter checks, 51 nested tests, 106 release tests
 - Left out on purpose, waiting on Howard: Courtroom/City Council, the horror and crime stories (Black Salt, Ales Circle, Badly Broken, The Last Exit), prison, dungeon and underground. No natural place yet: caves, dives, the Crossing, Gulf Fleet, the small River Run map game.
 - The City Clerk's Office logo he sent is NOT in the pack: it is the City's, not the campaign's.
 - Check: `node --test test-campaign.mjs`, `deploy/test-campaign-visual.mjs`. Not measured: frame rate on real phones; YouTube playback from here.
+## 2026-12-22 — Kansas City History Tour, live multiplayer
+- Howard directed: a history tour he leads, with virtual tickets, a bus full of people from anywhere, two to a car in his own cars, bicycle, recumbent, motorcycle, paraglider, VTOL and walking. How it works, facts changed and sources: `docs/history-tour.md`.
+- Files: `src/tour-core.mjs`, `src/tour-hub.ts`, `kc-tour.js`, `kc-rides.js`, `kc-tour-data.js`. Tests: `test-tour.mjs`, `test-azure.mjs`, `deploy/test-tour-visual.mjs` (two browsers).
+- Tickets are play credits, never money. Selling tickets for real dollars needs Howard's decision first.
+- STILL OPEN: his recorded voice, places with no position yet (`at: null`), a check on real phones.

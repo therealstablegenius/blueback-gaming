@@ -5,6 +5,7 @@
  */
 import * as THREE from './three.module.js';
 import { makeVehicle } from './kc-vehicles.js';
+import { rideMesh, sitter } from './kc-rides.js';
 
 export const GARAGE = [
   { name: 'Apex GT', kind: 'coupe', color: 0xc8322b, accel: 7, top: 38, steer: 0.55 },
@@ -13,6 +14,13 @@ export const GARAGE = [
   { name: 'Prospect Hauler', kind: 'pickup', color: 0x1f4e79, accel: 5, top: 31, steer: 0.48 },
   { name: 'Valkyrie Superbike', kind: 'valkyrie', bike: true, accel: 12, top: 52, steer: 0.42 },
   { name: 'Interceptor Streetfighter', kind: 'interceptor', bike: true, accel: 13, top: 46, steer: 0.48 },
+  // Howard's own cars, and two ways to pedal
+  { name: 'Howard\u2019s 1983 280ZX', kind: '280zx', mine: true, accel: 9, top: 45, steer: 0.52 },
+  { name: 'Howard\u2019s 1981 Trans Am', kind: 'transam', mine: true, accel: 8, top: 43, steer: 0.5 },
+  { name: 'Howard\u2019s Escalade ESV', kind: 'escalade', mine: true, accel: 6, top: 37, steer: 0.48 },
+  { name: 'Howard\u2019s Challenger', kind: 'challenger', mine: true, accel: 9.5, top: 47, steer: 0.5 },
+  { name: 'Bicycle', kind: 'cycle', mine: true, small: true, accel: 2.4, top: 9, steer: 0.45 },
+  { name: 'Recumbent bike', kind: 'recumbent', mine: true, small: true, accel: 2.6, top: 11.5, steer: 0.4 },
 ];
 
 /** You, on a motorcycle: helmet, jacket, hands on the bars and boots on the pegs. */
@@ -42,13 +50,13 @@ export class Drive {
   choose(i) { this.pick = ((i % GARAGE.length) + GARAGE.length) % GARAGE.length; if (this.car) this.enter(this.state.x, this.state.z, this.state.yaw); }
   enter(x, z, yaw) {
     if (this.car) this.scene.remove(this.car);
-    this.car = makeVehicle(this.spec.kind, this.spec.color); if (this.spec.bike) (this.car.userData.body || this.car).add(rider()); this.scene.add(this.car); Object.assign(this.state, { x, z, yaw, v: 0 }); this.place(); return this.car;
+    this.car = this.spec.mine ? rideMesh(this.spec.kind, { seed: 5 }) : makeVehicle(this.spec.kind, this.spec.color); if (this.spec.mine && !this.spec.small) sitter(this.car, 'driver', 5); if (this.spec.bike) (this.car.userData.body || this.car).add(rider()); this.scene.add(this.car); Object.assign(this.state, { x, z, yaw, v: 0 }); this.place(); return this.car;
   }
   leave() { if (this.car) this.scene.remove(this.car); this.car = null; this.state.v = 0; }
   place() { const s = this.state, g = this.ground(s.x, s.z); this.car.position.set(s.x, g ?? 0, s.z); this.car.rotation.y = s.yaw; }
   /** input: { ahead, turn, brake }. Returns the car's pose. */
   update(dt, input) {
-    if (!this.car) return null; const s = this.state, n = stepCar(s, this.spec, dt, input), r = this.spec.bike ? 0.7 : 1.3;
+    if (!this.car) return null; const s = this.state, n = stepCar(s, this.spec, dt, input), r = this.spec.bike || this.spec.small ? 0.7 : 1.3;
     let hit = this.blocked(n.x, n.z, r);
     if (!hit) for (const o of this.cars()) { const dx = o.x - n.x, dz = o.z - n.z; if (Math.hypot(dx, dz) < 4 && (dx * Math.sin(n.yaw) + dz * Math.cos(n.yaw)) * Math.sign(n.v || 1) > 0) { hit = true; break; } }
     if (hit) { s.v = 0; s.yaw = n.yaw; } else Object.assign(s, n);

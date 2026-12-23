@@ -48,6 +48,7 @@ test('sockets from another site, host or path are refused',async()=>{
  const app=await start();
  try{
   assert.equal(await join(app,'/truth-ave/ws','https://evil.example').refused(),403);
+  { const a=join(app,'/tour/ws');await a.until(m=>m.t==='welcome');const b=join(app,'/tour/ws');await b.until(m=>m.t==='welcome');const dep=Math.floor(Date.now()/300000)-1;a.say({t:'hello',name:'Ann'});await a.until(m=>m.t==='you');a.say({t:'board',dep});await a.until(m=>m.t==='boarded');b.say({t:'board',dep});await b.until(m=>m.t==='boarded');const r=await a.until(m=>m.t==='riders'&&m.list.length===2);assert.ok(r.list.some(q=>q.name==='Ann'));a.say({t:'say',text:'hello from Prospect'});assert.equal((await b.until(m=>m.t==='say')).text,'hello from Prospect');a.ws.close();b.ws.close(); } // two riders on the history tour bus
   { const a=join(app,'/drag/ws');await a.until(m=>m.t==='welcome');const b=join(app,'/drag/ws');await b.until(m=>m.t==='welcome');a.say({t:'find',name:'Ann',car:'orbiter'});await a.until(m=>m.t==='waiting');b.say({t:'find',name:'Bo',car:'dually'});assert.equal((await a.until(m=>m.t==='found')).foe.name,'Bo');a.say({t:'ready'});b.say({t:'ready'});const x=await a.until(m=>m.t==='race'),y=await b.until(m=>m.t==='race');assert.equal(x.at,y.at);a.ws.close();b.ws.close(); } // two racers meet on the drag strip
   assert.equal(await join(app,'/truth-ave/ws',origin,'other.example.test').refused(),421);
   assert.equal(await join(app,'/nope').refused(),404);

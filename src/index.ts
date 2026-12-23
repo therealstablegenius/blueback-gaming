@@ -9,9 +9,10 @@ import {streetTalk} from './street-talk.ts';
 import {kcMap} from './kc-tiles.ts';
 import {ArenaHub} from './arena-hub.ts';
 import {DragHub} from './drag-hub.ts';
+import {TourHub} from './tour-hub.ts';
 import {ChessHall} from './chess.ts';
 type Env={AI?:{run:(m:string,o:any)=>Promise<any>},OLLAMA?:Fetcher,OLLAMA_MODEL?:string,ASSETS:Fetcher,MACHINE:DurableObjectNamespace<Machine>,MODE:string,SAAS_REQUIRED?:string,TENANT_HOSTS?:string,TENANT_SECRETS?:string,ADMIN_API_KEY?:string,ORACLE_READ_KEY?:string,ORACLE_SIGNING_KEY?:string,ORACLE_PEER_WALLET_ADDRESS?:string};
-const ROUTES=new Set(['/drag/ws','/health','/cabinet-settings','/progressive-display','/demo/session','/balance','/game-rules','/machine-math','/activity','/payouts','/fairness/commitment','/spin','/demo/deposit','/request-payout','/create-checkout-session','/webhook','/deposit','/live/payout','/api/oracle/events','/api/oracle/heartbeat','/api/admin/audit','/api/admin/sweep-rake','/api/admin/settings','/api/admin/status','/api/admin/fleet','/api/admin/fleet/enroll','/api/admin/fleet/command','/api/admin/fleet/report','/fleet/pair','/fleet/heartbeat','/api/stage/queue','/api/admin/stage/queue','/world/ws','/truth-ave/ws','/arena/ws','/truth-ave/opening','/limits','/reality-check']);
+const ROUTES=new Set(['/drag/ws','/tour/ws','/health','/cabinet-settings','/progressive-display','/demo/session','/balance','/game-rules','/machine-math','/activity','/payouts','/fairness/commitment','/spin','/demo/deposit','/request-payout','/create-checkout-session','/webhook','/deposit','/live/payout','/api/oracle/events','/api/oracle/heartbeat','/api/admin/audit','/api/admin/sweep-rake','/api/admin/settings','/api/admin/status','/api/admin/fleet','/api/admin/fleet/enroll','/api/admin/fleet/command','/api/admin/fleet/report','/fleet/pair','/fleet/heartbeat','/api/stage/queue','/api/admin/stage/queue','/world/ws','/truth-ave/ws','/arena/ws','/truth-ave/opening','/limits','/reality-check']);
 export class Machine extends DurableObject<Env>{
  core:MachineCore;
  store:{exec:(sql:string,...a:any[])=>any[],tx:<T>(fn:()=>T)=>T};
@@ -42,6 +43,8 @@ export class Machine extends DurableObject<Env>{
   if(new URL(request.url).pathname==='/arena/ws')return this.arena().accept(request);
   // Live drag racing: its own socket tag; the server replays both runs and decides.
   if(new URL(request.url).pathname==='/drag/ws')return this.drag().accept(request);
+  // The Kansas City history tour: its own socket tag.
+  if(new URL(request.url).pathname==='/tour/ws')return this.tour().accept(request);
   const response=await this.core.fetch(request);
   if(this.core.pending()&&!await this.ctx.storage.getAlarm())await this.ctx.storage.setAlarm(Date.now()+5000);
   return response;
@@ -56,10 +59,13 @@ export class Machine extends DurableObject<Env>{
  isArena(ws:WebSocket){try{return (ws as any).deserializeAttachment()?.hub==='arena'}catch{return false}}
  dragHub?:DragHub;
  drag(){return this.dragHub??=new DragHub(this.ctx as any);}
+ tourHub?:TourHub;
+ tour(){return this.tourHub??=new TourHub(this.ctx as any);}
+ isTour(ws:WebSocket){try{return (ws as any).deserializeAttachment()?.hub==='tour'}catch{return false}}
  isDrag(ws:WebSocket){try{return (ws as any).deserializeAttachment()?.hub==='drag'}catch{return false}}
- async webSocketMessage(ws:WebSocket,message:string|ArrayBuffer){if(this.isDrag(ws))return this.drag().message(ws,message);if(this.isArena(ws)){const a=this.arena();a.start();a.message(ws,message);}else if(this.isTruth(ws))await this.truthAve().message(ws,message);else this.world().message(ws,message);}
- async webSocketClose(ws:WebSocket){if(this.isDrag(ws))return this.drag().close(ws);if(this.isArena(ws))this.arena().close(ws);else if(this.isTruth(ws))this.truthAve().close(ws);else this.world().close(ws);}
- async webSocketError(ws:WebSocket){if(this.isDrag(ws))return this.drag().close(ws);if(this.isArena(ws))this.arena().close(ws);else if(this.isTruth(ws))this.truthAve().close(ws);else this.world().close(ws);}
+ async webSocketMessage(ws:WebSocket,message:string|ArrayBuffer){if(this.isTour(ws))return this.tour().message(ws,message);if(this.isDrag(ws))return this.drag().message(ws,message);if(this.isArena(ws)){const a=this.arena();a.start();a.message(ws,message);}else if(this.isTruth(ws))await this.truthAve().message(ws,message);else this.world().message(ws,message);}
+ async webSocketClose(ws:WebSocket){if(this.isTour(ws))return this.tour().close(ws);if(this.isDrag(ws))return this.drag().close(ws);if(this.isArena(ws))this.arena().close(ws);else if(this.isTruth(ws))this.truthAve().close(ws);else this.world().close(ws);}
+ async webSocketError(ws:WebSocket){if(this.isTour(ws))return this.tour().close(ws);if(this.isDrag(ws))return this.drag().close(ws);if(this.isArena(ws))this.arena().close(ws);else if(this.isTruth(ws))this.truthAve().close(ws);else this.world().close(ws);}
  async alarm(){this.core.settleDue();if(this.core.pending())await this.ctx.storage.setAlarm(Date.now()+5000);}
 }
 export default {

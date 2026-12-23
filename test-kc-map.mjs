@@ -129,7 +129,7 @@ test('traffic drives the real streets: right-hand lane, turns at corners, keeps 
 });
 test('driving: the garage cars accelerate, steer, brake, and stop at walls and traffic', async () => {
   const D = await import(pathToFileURL(join(dir, 'kc-drive-logic.mjs')).href).catch(async () => { writeFileSync(join(dir, 'kc-drive-logic.mjs'), readFileSync('axiom0-casino/floor/kc-drive.js', 'utf8').replace(/^import .*$/gm, '').replace('makeVehicle(', '(() => ({ position: { set() {} }, rotation: {} }))(')); return import(pathToFileURL(join(dir, 'kc-drive-logic.mjs')).href); });
-  assert.equal(D.GARAGE.length, 6); assert.equal(D.GARAGE.filter((g) => g.bike).length, 2, 'two motorcycles'); for (const g of D.GARAGE) assert.ok(!/Ferrari|Porsche|Lamborghini|Tesla|Ford|Chevy|Dodge/i.test(g.name), 'made-up names');
+  const mine = D.GARAGE.filter((g) => g.mine); assert.equal(D.GARAGE.length, 12); assert.deepEqual(mine.map((g) => g.kind), ['280zx', 'transam', 'escalade', 'challenger', 'cycle', 'recumbent'], 'Howard\u2019s own cars and the pedal bikes'); assert.equal(D.GARAGE.filter((g) => g.bike).length, 2, 'two motorcycles'); for (const g of D.GARAGE.filter((g) => !g.mine)) assert.ok(!/Ferrari|Porsche|Lamborghini|Tesla|Ford|Chevy|Dodge/i.test(g.name), 'made-up names');
   let c = {x: 0, z: 0, yaw: 0, v: 0}; const gt = D.GARAGE[0]; for (let i = 0; i < 60; i++) c = D.stepCar(c, gt, 0.05, {ahead: 1}); assert.ok(c.v > 8 && c.z > 5 && Math.abs(c.x) < 1e-6, 'straight ahead: ' + c.v);
   const turned = D.stepCar(c, gt, 0.5, {ahead: 1, turn: 1}); assert.ok(turned.yaw > 0.05, 'steers');
   let b = c; for (let i = 0; i < 40; i++) b = D.stepCar(b, gt, 0.05, {ahead: -1}); assert.ok(b.v < c.v - 5, 'brakes');

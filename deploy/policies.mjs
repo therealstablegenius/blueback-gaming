@@ -29,7 +29,7 @@ export const GAMES=[
  g('she-devil','She Devil','/she-devil','weather'),
  g('ozark-deep','Ozark Deep','/dive','member'),
  g('sunken-town','The Sunken Town','/casino-floor/sunken-town.html',''),
- g('kansas-city-3d','Kansas City in 3D','/kc-3d','find usgs youtube'),
+ g('kansas-city-3d','Kansas City in 3D','/kc-3d','find tour usgs youtube osm'),
  g('howard-mall','The Howard Mall','/mall',''),
  g('causeway','The Chroma Toxic Causeway','/causeway',''),
  g('drag-howard','Drag Howard Against the World','/drag','link','duel'),
@@ -74,6 +74,7 @@ const RECEIVES={
  member:'<strong>Blueback Gaming sign-in:</strong> if you are already signed in to Blueback Gaming on the same device, the game reads your username so it can greet you.',
 };
 RECEIVES.find='<strong>Address search:</strong> when you search for an address or corner, our server passes the words you typed to the U.S. Census Bureau\'s address finder to get a map position. We don\'t save your searches.';
+RECEIVES.tour='<strong>Live history tour:</strong> if you open the tour, the name you type, how you\'re getting around, where you are in the game (never your real location), your seat, waves and chat are passed to other guests. Chat is filtered for blocked words, links, email addresses and phone numbers. You can turn off "Let other guests see me" while you drive, fly or walk. We don\'t save any of it. Your play credits stay in your browser.';
 RECEIVES.duel='<strong>Live races:</strong> the name you type, your car and the moments you press go, shift and nitrous. The person you race sees them. We don\'t save races.';
 RECEIVES.link='<strong>Race links:</strong> a link you choose to share holds only the car, your reaction time and your run time.';
 const COMPANIES={
@@ -92,7 +93,7 @@ export function policyHtml(x){
  const receives=[];
  if(has('grid'))receives.push(RECEIVES.grid);
  if(city)receives.push(RECEIVES.city);
- for(const k of ['deeds','crew','crewchat','arena','riders','presence','chess','account','cabinet','find','duel','link'])if(has(k))receives.push(RECEIVES[k]);
+ for(const k of ['deeds','crew','crewchat','arena','riders','presence','chess','account','cabinet','find','tour','duel','link'])if(has(k))receives.push(RECEIVES[k]);
  if(has('grid')&&!has('crew'))receives.push(RECEIVES.pos);
  if(has('chat'))receives.push(RECEIVES.chat);
  if(has('grid'))receives.push(RECEIVES.cloud);
