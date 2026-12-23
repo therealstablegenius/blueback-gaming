@@ -1,0 +1,18 @@
+solo {"me":0.029464474230158744,"speed":0.44690893929263364,"other":0.3156169826015103,"w":640,"scroll":640,"button":{"x":522,"y":258,"width":104,"height":104,"top":258,"right":626,"bottom":362,"left":522}}
+touch {"me":0.1933119431921852,"speed":2.0581473397221406,"other":0.3156169826015103,"w":390,"scroll":390,"button":{"x":272,"y":622,"width":104,"height":104,"top":622,"right":376,"bottom":726,"left":272}}
+two {"me":0.0145700669978127,"speed":0.44690893929263364,"other":0.0145700669978127,"w":320,"scroll":320,"button":{"x":202,"y":346,"width":104,"height":104,"top":346,"right":306,"bottom":450,"left":202}}
+No-WebGL fallback visible
+Normal-context page errors: 0
+Local harness exit: 0
+
+Existing two-browser TLS/90ms-lag fixture (candidate):
+FAIL page.goto: net::ERR_EMPTY_RESPONSE at https://games.example.test/drag
+Call log:
+  - navigating to "https://games.example.test/drag", waiting until "domcontentloaded"
+ []
+
+Same fixture against exact parent:
+FAIL page.goto: net::ERR_EMPTY_RESPONSE at https://games.example.test/drag
+Call log:
+  - navigating to "https://games.example.test/drag", waiting until "domcontentloaded"
+ []
