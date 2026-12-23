@@ -59,6 +59,7 @@ import { ESTATE } from './estates-data.js';
 import { ProspectMission } from './prospect-mission.js';
 import { missionBuildings } from './kc-grid.js';
 import { LiveCity, StreetFurniture, bend, kcMaterials, DISTRICTS, findPlace, tileAt, inCore, onGrid, KC_CREDIT } from './kc-live.js';
+import { DayJob, fetchToday, kcDay, pickSpots, todayCard } from './kc-today.js';
 import { createKCSky } from './kc-sky.js';
 import { AERO, aeroModel } from './aero-models.js';
 import { StreetPeople } from './kc-people.js';
@@ -202,7 +203,7 @@ function applyArrival() {
 if (CITY.id === 'kc') {
   document.body.dataset.city = 'kc';
   document.querySelector('.intro-kicker').textContent = 'KANSAS CITY, MISSOURI  /  EAST SIDE  /  09 TASKS';
-  $('kc-credit').textContent = 'Street geometry · U.S. Census Bureau TIGER/Line 2025. Live buildings and businesses · © OpenStreetMap contributors. Weather · Open-Meteo.';
+  $('kc-credit').textContent = 'Street geometry · U.S. Census Bureau TIGER/Line 2025. Live buildings and businesses · © OpenStreetMap contributors. Weather · National Weather Service and Open-Meteo.';
   if (params.get('photo') !== 'off') {
     const art = document.createElement('div');
     art.id = 'kc-districts';
@@ -1360,7 +1361,7 @@ function startRun(mode = 'runner') {
   core.tetherRate = 3.0; seals.reset(); core.onBlock = (b) => seals.add(b);
   core.indexWorldColliders(atlas.colliders);
   if (transit) core.dynamic = transit.colliders;
-  core.asphaltFriction = atlas.weatherState.surfaceFriction;
+  core.asphaltFriction = atlas.weatherState.surfaceFriction; if (CITY.id === 'kc') core.grip = kcSky.state.ground.grip;
   const h = wpPos(0);
   core.setPosition(h.x, h.z + 5); yaw = 0; pitch = -0.05;
   Object.assign(state, {
@@ -2093,8 +2094,26 @@ function tuneResolution(frameMs) {
   else if (DRS.ema < target * 0.82 && r < DRS.max) { r = Math.min(DRS.max, r + 0.05); DRS.cool = 2.5; }
   if (r !== DRS.ratio) { DRS.ratio = r; renderer.setPixelRatio(r); if (composer) { composer.setPixelRatio?.(r); composer.setSize(window.innerWidth, window.innerHeight); } }
 }
-let prospectJob = null;
-const kcSky = createKCSky(THREE, { scene, camera, selfTick: true, mode: 'weather' }); // real Kansas City time and weather (kc-sky.js): Truth Ave keeps its own real sun; this adds the falling rain/snow and the strip
+let prospectJob = null, dayJob = null, dayNews = null;
+/** The street changes under you while you play: grip for boots and tires, the wet shine, the words on the HUD. Kansas City only. */
+function wearWeather(st) {
+  if (CITY.id !== 'kc' || !st.weather?.ok && st.ground.kind === 'dry') return;
+  const g = st.ground; atlas.setGround(st.kind, g); if (core) core.grip = g.grip; if (vehicles) vehicles.grip = g.grip;
+  atlas.mats.asphalt.roughness = 0.88 - g.wet * 0.3; cityLook.setWeather(atlas.weatherState);
+  $('hud-weather').dataset.base = `${g.kind.toUpperCase()} · GRIP ${Math.round(g.grip * 100)}%`;
+}
+/** Today's job, at five real curbs near you. */
+function startDay() {
+  const seen = new Set(), all = [];
+  for (const r of atlas.roadSegments) {
+    const L = Math.hypot(r.x2 - r.x1, r.z2 - r.z1); if (L < 14) continue; const nx = -(r.z2 - r.z1) / L, nz = (r.x2 - r.x1) / L, off = (r.width || 9) / 2 + 1.6;
+    for (const e of [-off, off]) { const x = (r.x1 + r.x2) / 2 + nx * e, z = (r.z1 + r.z2) / 2 + nz * e, k = `${Math.round(x / 12)},${Math.round(z / 12)}`; if (seen.has(k) || !atlas._clear(x - 1.4, x + 1.4, z - 1.4, z + 1.4)) continue; seen.add(k); all.push({ x, z }); }
+  }
+  const mark = () => { kcSky.state.extra = dayJob.label; kcSky.refresh(); };
+  dayJob = new DayJob(THREE, { scene, job: dayNews.job, spots: pickSpots(all, core, kcDay()), toast, done: (j) => { save.afk += 300; state.earned += 300; persist(); audio.chord(660); toast(`${j.title}: done. +300 AFK. The block noticed.`); } });
+  dayJob.mark = mark; mark(); if (!dayJob.finished && dayJob.spots.length) toast(`Today in Kansas City: ${dayNews.job.title}. ${dayNews.job.why}`);
+}
+const kcSky = createKCSky(THREE, { scene, camera, selfTick: true, mode: 'weather', onChange: (st) => wearWeather(st), ground: CITY.id === 'kc' ? { small: true, kindOf: (o, m) => (o === atlas.groundMesh ? 'open' : m === atlas.mats.asphalt || m === atlas.mats.sidewalk ? 'paved' : 'city'), roots: () => [atlas.worldGroup, atlas.liveCity?.group].filter(Boolean) } : false }); // real Kansas City time and weather (kc-sky.js): Truth Ave keeps its own real sun; this adds the falling rain/snow and the strip
 window.__kcSky = kcSky;
 window.__ta = { get atlas() { return atlas; }, get core() { return core; }, get waypoints() { return waypoints; } };
 function animate() {
@@ -2108,6 +2127,8 @@ function animate() {
   if (state.phase === 'running' && core && !state.paused) { const pp = (vehicles && vehicles.driving) || core; const dn = new Date(); cityLife.update(dt, pp.x, pp.z, dn.getHours(), dn.getDay() === 0 || dn.getDay() === 6); const lf = $('life-line'); if (lf) lf.textContent = cityLife.near ? cityLife.near.text : cityLife.line(); }
   // PROSPECT: a street job from the warehouse on Prospect Ave (Kansas City only)
   if (CITY.id === 'kc' && state.phase === 'running' && core && state.mode !== 'howard') {
+    if (dayNews && !dayJob) startDay();
+    if (dayJob && !state.paused && !vehicles?.driving) { const n = dayJob.n; dayJob.update(dt, core); if (dayJob.n !== n) dayJob.mark(); }
     if (prospectJob === null) prospectJob = new ProspectMission({ scene, atlas, save, persist, toast, caption: (text, ms) => audio.caption(text, ms), police: () => police });
     if (prospectJob.active && !state.paused) { const d = vehicles && vehicles.driving; prospectJob.update(dt, d ? { x: d.x, z: d.z } : { x: core.x, z: core.z }); }
   }
@@ -2485,7 +2506,8 @@ async function boot() {
     worldPBR(atlas.mats.limestoneBuilding, 'limestone', { tile: 2.4, tint: 0xd8d2c6, metalness: 0.05 });
     worldPBR(atlas.mats.glassTower, 'dark_brick', { tile: 2.4, metalness: 0.1 });
   }
-  cityLook.setWeather(weather); applyLight(true); setInterval(() => applyLight(false), 30000);
+  cityLook.setWeather(weather); if (CITY.id === 'kc') { wearWeather(kcSky.state); fetchToday().then((d) => { if (d) { dayNews = d; $('btn-start').parentElement.after(todayCard(d)); } }); }
+  applyLight(true); setInterval(() => applyLight(false), 30000);
   if (!LOW) {
     atlas.worldGroup.traverse((o) => { if (o.isMesh || o.isInstancedMesh) { const m = o.material; o.receiveShadow = true; if (m !== atlas.mats.asphalt && m !== atlas.mats.sidewalk && m !== atlas.mats.parkGrass && m !== atlas.mats.laneMarking && m !== atlas.mats.laneWhite && !(m && m.isShaderMaterial)) o.castShadow = true; } });
     try {
@@ -2523,9 +2545,10 @@ async function boot() {
     : atlas.localStreetCount ? (CITY.id === 'ldn' ? 'locally bundled OpenStreetMap streets' : CITY.id === 'stl' ? 'local TIGER/Line and OpenStreetMap streets' : 'local US Census TIGER/Line streets') + ' · approximate arterials · ' + (atlas.osmStatus === 'houses' ? 'FEMA/ORNL houses at DOT addresses' : atlas.osmStatus === 'live' ? 'OpenStreetMap buildings' : 'simulated buildings')
     : atlas.osmStatus === 'live' ? `live OpenStreetMap (${atlas.osmCount} buildings)` : 'offline KC block grid (OpenStreetMap unreachable)';
   const sunNote = { day: 'daylight', golden: 'golden hour', night: 'night' }[state.lightPhase] || '';
-  const wx = weather.source === 'live' ? (weather.isRaining ? 'RAIN — wet asphalt, longer slides' : 'dry') : 'weather offline';
+  const lying = CITY.id === 'kc' && kcSky.state.weather?.ok && kcSky.state.ground.kind;
+  const wx = lying && lying !== 'dry' ? ({ wet: 'wet streets, longer slides', slush: 'slush, longer slides', snow: 'snow on the ground, longer slides', ice: 'ice on the ground, hold on' })[lying] : weather.source === 'live' ? (weather.isRaining ? 'RAIN — wet asphalt, longer slides' : 'dry') : 'weather offline';
   status(`Kansas City mapped from ${src} · live KC weather: ${wx} · KC sun right now: ${sunNote}.`);
-  $('hud-weather').dataset.base = weather.source === 'live' ? `${weather.isRaining ? 'RAIN' : 'DRY'} · FRICTION ${weather.surfaceFriction}` : 'OFFLINE';
+  if (CITY.id !== 'kc' || !kcSky.state.weather?.ok) $('hud-weather').dataset.base = weather.source === 'live' ? `${weather.isRaining ? 'RAIN' : 'DRY'} · FRICTION ${weather.surfaceFriction}` : 'OFFLINE'; else wearWeather(kcSky.state);
   $('hud-weather').textContent = `${$('hud-weather').dataset.base} · ${String(state.lightPhase || '').toUpperCase()} (KC SUN)`;
   $('runner-name').value = save.callsign || '';
   $('runner-name').placeholder = 'KC_Runner_' + String(Math.floor(Math.random() * 90) + 10);

@@ -43,6 +43,10 @@ const LOOK = {
   roof: `{ vec2 w = vSnowW.xz; vec3 c = diffuseColor.rgb; float up = smoothstep(.42, .74, vSnowN.y), n = snN(w / 3.1) * .55 + snN(w * 1.7) * .45;
    float walked = step(vSnowW.y, .4) * (1. - smoothstep(.012, .07, abs(c.r - c.b))); // paving is ploughed, grass is not
    snowK = up * snLay(.1 + n * .62) * mix(1., .1 + .5 * smoothstep(.5, .85, n), walked); snowTone = mix(.9, 1.04, n); snowWet = snowCover * walked * (1. - snowK) * .8; }`,
+  // the rest of Kansas City (kc-ground.js): even cover on yards, roofs and open ground; ploughed and wet where it's paved
+  city: (paved) => `{ vec2 w = vSnowW.xz; vec3 c = diffuseColor.rgb; float up = smoothstep(.42, .74, vSnowN.y), hi = max(c.r, max(c.g, c.b)), far = smoothstep(.05, .4, length(fwidth(w)));
+   float n = snN(w / 7.) * .5 + snN(w / 1.9) * .3 + mix(snN(w * 2.1), .5, far) * .2, plough = ${paved ?? 'step(vSnowW.y, .4) * (1. - smoothstep(.1, .22, (hi - min(c.r, min(c.g, c.b))) / max(hi, .02)))'};
+   snowK = up * snLay(.02 + n * .5) * mix(1., .05 + .5 * smoothstep(.52, .85, n) * (1. - far * .7), plough); snowTone = mix(.9, 1.03, n); snowWet = snowCover * plough * (1. - snowK) * .8; }`,
   tree: `{ vec2 u = vMapUv; vec3 c = texture2D(map, u).rgb; float l = dot(c, vec3(.3, .6, .1)), n = snN(vSnowW.xz * 2.3 + vSnowW.y * 1.9), k;
    if (u.y > .5 && u.x < .75) k = .26 + .62 * clamp((texture2D(map, u).a - texture2D(map, u + vec2(0., .0048)).a) * 1.6, 0., 1.); // the top edge of every painted limb
    else if (u.y > .5) k = smoothstep(.035, .13, l) * (.35 + .55 * n); // cedars hold it on the boughs that catch the light
@@ -53,9 +57,9 @@ const LOOK = {
 };
 const AT = { ribbon: 'vec2(mix(6.5, 17.5, vMapUv.x), vMapUv.y * 24.)', kit: 'vKitR' };
 
-/** The GLSL for one kind of surface. kind: field, road, ribbon, paint, roof or tree. */
+/** The GLSL for one kind of surface. kind: field, road, ribbon, paint, roof or tree; for the city, city (works out what's paved by colour), open or paved. */
 export function snowShader(kind, s, cover, night) {
-  const road = kind === 'road' || kind === 'ribbon' || kind === 'paint', kit = kind === 'road' || kind === 'paint', look = road ? LOOK.road(kit ? AT.kit : AT.ribbon) : LOOK[kind], put = (text, at, more) => { if (!text.includes(at)) throw new Error('snow: no ' + at); return text.replace(at, more); };
+  const road = kind === 'road' || kind === 'ribbon' || kind === 'paint', kit = kind === 'road' || kind === 'paint', look = road ? LOOK.road(kit ? AT.kit : AT.ribbon) : kind === 'city' ? LOOK.city() : kind === 'open' ? LOOK.city('0.') : kind === 'paved' ? LOOK.city('step(.5, vSnowN.y)') : LOOK[kind], put = (text, at, more) => { if (!text.includes(at)) throw new Error('snow: no ' + at); return text.replace(at, more); };
   s.uniforms.snowCover = cover;
   s.vertexShader = VARY + (kit ? 'attribute vec2 kitR; varying vec2 vKitR;\n' : '') + put(s.vertexShader, '#include <project_vertex>', VERTEX + (kit ? '\n vKitR = kitR;' : ''));
   let f = put(s.fragmentShader, '#include <color_fragment>', `#include <color_fragment>\nfloat snowK = 0., snowTone = 1., snowWet = 0., salt = 0.;\n${look}\n${kind === 'paint' ? 'snowK *= .5; salt *= .5;\n' : ''}diffuseColor.rgb = mix(mix(diffuseColor.rgb * mix(1., ${kind === 'ribbon' ? '.72' : '.55'}, snowWet), vec3(.36, .37, .38), salt * .36), ${SNOW} * snowTone, snowK);`);

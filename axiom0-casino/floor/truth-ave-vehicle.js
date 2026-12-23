@@ -186,6 +186,7 @@ export class VehicleSystem {
     P.controls.brake = f < 0 && vLong >= 1 ? -f : f > 0 && vLong < -1 ? f : 0;
     P.controls.steer = -input.steer; P.controls.handbrake = input.handbrake ? 1 : 0;
     const px = P.x, pz = P.z;
+    P.dryD ??= P.pacejka.D; P.pacejka.D = P.dryD * (this.grip ?? 1); // the real street under the tires
     P.step(dt);
     const yaw = P.yaw, sg = Math.sign(P.forwardSpeed || 1), nx = P.x, nz = P.z;
     const front = { x: nx + Math.sin(yaw) * car.hl * sg, z: nz + Math.cos(yaw) * car.hl * sg };

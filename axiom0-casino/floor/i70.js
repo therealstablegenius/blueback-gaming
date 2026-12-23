@@ -613,7 +613,7 @@ function loop(now) {
   snow.update(dt, kcSky.state.kind, st.phase !== 'menu'); if (kit) kitFrame(raw);
   renderer.render(scene, camera);
 }
-const kcSky = createKCSky(THREE, { scene, camera, selfTick: true, mode: 'weather' }); // real Kansas City time and weather (kc-sky.js)
+const kcSky = createKCSky(THREE, { scene, camera, selfTick: true, mode: 'weather', ground: false }); // real Kansas City time and weather (kc-sky.js)
 window.__kcSky = kcSky;
 // Snow on the ground while it snows in Kansas City (i70-snow.js). Looks only.
 const snow = createSnow({ THREE, NIGHT, beams: nightLight?.beams.material.color, sky: { colour: SKY, sun, fill }, onChange: () => watch?.skipNext(), surfaces: { field: [ground.material], ribbon: [asphalt], roof: [townBuildings.material, towers.material, skyline.material, downtown.material], tree: [trees.material] } });

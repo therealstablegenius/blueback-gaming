@@ -537,3 +537,9 @@ body[data-city="kc"]:not(.ph-on) #ez-nav { top: 112px; max-width: 36vw; }
 body:has(#pause-modal:not(.hidden)) #voice-caption { visibility: hidden; } /* the pause menu is for reading */
 
 #kc-go .kc-ride{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:14px}#kc-go .kc-ride select{min-height:44px;flex:1;font:inherit;padding:6px 8px;border-radius:6px;background:#12161f;color:#fff;border:1px solid #566074}
+
+.kc-today { margin: 14px 0; padding: 12px 14px; max-width: 62ch; background: rgba(12, 18, 28, .78); border: 1px solid rgba(255, 255, 255, .18); border-radius: 8px; font-size: 14px; line-height: 1.5; color: #eef3fa; }
+.kc-today strong { font-size: 16px; }
+.kc-today p { margin: 6px 0 0; }
+.kc-today .warn { color: #ffd28a; font-weight: 700; }
+.kc-today a { color: #9fd0ff; }

@@ -170,6 +170,7 @@ export class AxiomHyperGeodesicCore {
     this.sprintMult = 1.0;                // store upgrades (Kinetic Carbon Runners)
     this.jumpImpulse = spec.jumpImpulse || 8.6;  // m/s upward
     this.baseGravity = 25.0;              // m/s²
+    this.grip = 1;                        // the real street underfoot: 1 dry, less on wet, snow and ice (kc-ground.js)
     this.asphaltFriction = 11.5;          // (slide drag only)
     this.groundAccel = spec.cornerBreak ? 20.0 : 16.0; // snappy PC response; Marcus: Corner Break turns sharper
     this.airAccel = 5.5;                  // mid-air steering
@@ -388,19 +389,19 @@ export class AxiomHyperGeodesicCore {
       const horiz = Math.hypot(vx, vz);
       // momentum slide: press crouch while moving faster than 1.15× walk → 15.5 m/s burst that decays (exp −2.4/s), max 0.75 s
       if (crouchHeld && !this.crouching && this.grounded && horiz > this.walkSpeed * 1.15 && this.slideTime <= 0 && this.stamina >= 10) {
-        this.slideTime = 0.75; this.stamina -= 10; this.fovKick = 6;
+        this.slideTime = 0.75 / Math.max(0.5, this.grip); this.stamina -= 10; this.fovKick = 6;
         vx = vx / horiz * this.slideBoost; vz = vz / horiz * this.slideBoost;
       }
       if (!crouchHeld) this.slideTime = 0; // releasing crouch ends the slide
       this.crouching = crouchHeld;
       if (this.slideTime > 0) {
         this.slideTime -= dt;
-        const drag = Math.exp(-2.4 * dt);
+        const drag = Math.exp(-2.4 * this.grip * dt);
         vx *= drag; vz *= drag;
       } else {
         // velocity blends toward wishDir × target speed (1 − e^(−k·dt)): ground k = 16, air k = 5.5
         const target = (crouchHeld ? this.crouchSpeed : sprinting ? this.sprintSpeed * this.sprintMult : this.walkSpeed) * this.speedBuff * (1 + this.adrenaline * 0.14) * (1 - this.howardShear);
-        const k = 1 - Math.exp(-(this.grounded ? this.groundAccel : this.airAccel) * dt);
+        const k = 1 - Math.exp(-(this.grounded ? this.groundAccel * (this.grip < 1 ? this.grip * this.grip : 1) : this.airAccel) * dt);
         vx += (wishX * target - vx) * k; vz += (wishZ * target - vz) * k;
       }
       vy -= this.baseGravity * dt;

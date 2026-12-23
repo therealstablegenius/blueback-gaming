@@ -8,8 +8,9 @@
  *
  *  Use:  const sky = createKCSky(THREE, { scene, sun, hemi, ambient, fog: true });  … each frame: sky.update(dt, camera)
  */
+import { GROUND_LABEL, createGround, groundOf } from './kc-ground.js';
 export const KCMO = Object.freeze({ lat: 39.0997, lon: -94.5786 });
-const KEY = 'bb-kc-weather-v1', TTL = 10 * 60 * 1000;
+const KEY = 'bb-kc-weather-v2', TTL = 10 * 60 * 1000;
 
 export function kcClock(date = new Date()) {
   const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'America/Chicago', year: 'numeric', month: 'short', day: 'numeric', weekday: 'short', hour: 'numeric', minute: '2-digit', hourCycle: 'h23' }).formatToParts(date).map((q) => [q.type, q.value]));
@@ -36,10 +37,15 @@ const hm = (iso) => { const m = /T(\d\d):(\d\d)/.exec(iso || ''); return m ? +m[
 /** The live reading (cached 10 min across every game). Resolves to { ok, kind, code, tempF, wind, cloud, rise, set, source }. */
 export async function fetchKCWeather({ force = false } = {}) {
   try { const c = JSON.parse(localStorage.getItem(KEY) || 'null'); if (!force && c && Date.now() - c.at < TTL) return c.w; } catch { /* */ }
+  try { // the site's own reading first: the downtown airport's instruments, and what two days of weather left lying (src/kc-today.ts)
+    const r = await fetch('/api/kc-today'), w = r.ok ? (await r.json()).weather : null;
+    if (w?.ok) { try { localStorage.setItem(KEY, JSON.stringify({ at: Date.now(), w })); } catch { /* */ } return w; }
+  } catch { /* offline, or a copy of the page without the service */ }
   try {
     const url = `https://api.open-meteo.com/v1/forecast?latitude=${KCMO.lat}&longitude=${KCMO.lon}&current=temperature_2m,weather_code,cloud_cover,wind_speed_10m,precipitation,is_day&daily=sunrise,sunset&temperature_unit=fahrenheit&wind_speed_unit=mph&timezone=America%2FChicago&forecast_days=1`;
     const r = await fetch(url, { cache: 'no-store' }); if (!r.ok) throw new Error(`HTTP ${r.status}`); const d = await r.json(), c = d.current || {};
     const w = { ok: true, code: c.weather_code, kind: weatherKind(c.weather_code), tempF: Math.round(c.temperature_2m), wind: Math.round(c.wind_speed_10m || 0), cloud: c.cloud_cover ?? 0, precip: c.precipitation || 0, rise: hm(d.daily?.sunrise?.[0]), set: hm(d.daily?.sunset?.[0]), source: 'Open-Meteo' };
+    w.ground = groundOf(w.kind === 'snow' && w.tempF < 36 ? 'snow' : w.kind === 'rain' || w.kind === 'storm' ? 'wet' : 'dry', w.kind === 'snow' ? 1 : 0);
     try { localStorage.setItem(KEY, JSON.stringify({ at: Date.now(), w })); } catch { /* */ }
     return w;
   } catch (e) { return { ok: false, kind: 'clear', code: null, tempF: null, wind: 0, cloud: 0, rise: null, set: null, source: 'weather unavailable', error: String(e && e.message || e) }; }
@@ -59,11 +65,12 @@ export function skyLook(daylight, kind) {
 /** mode 'full' (default): sky, fog, sun and fill light follow KC time + weather. mode 'weather': the game keeps its own sky and sun
  *  (it already follows KC time) and gets the falling rain / snow, the lightning and the strip. fogDistance:false keeps the game's
  *  own fog distances (flight and river games set them every frame). camera + selfTick: runs on its own animation frame. */
-export function createKCSky(THREE, { scene, sun = null, hemi = null, ambient = null, fog = true, chip = true, onChange = null, mode = 'full', fogDistance = true, camera = null, selfTick = false } = {}) {
+export function createKCSky(THREE, { scene, sun = null, hemi = null, ambient = null, fog = true, chip = true, onChange = null, mode = 'full', fogDistance = true, camera = null, selfTick = false, ground = null } = {}) {
   if (!sun) sun = scene.children.find((o) => o.isDirectionalLight) || null; if (!hemi) hemi = scene.children.find((o) => o.isHemisphereLight) || null; // the game's own sun and fill
-  const q = new URLSearchParams(location.search), force = q.get('sky'), forceWx = q.get('wx');
+  const q = new URLSearchParams(location.search), force = q.get('sky'), forceWx = q.get('wx'), forceGround = q.get('ground');
   const base = { sun: sun ? sun.intensity : 0, hemi: hemi ? hemi.intensity : 0, ambient: ambient ? ambient.intensity : 0 };
-  const state = { hours: 12, daylight: 1, kind: forceWx || 'clear', weather: null, look: null, night: false, label: '' };
+  const state = { hours: 12, daylight: 1, kind: forceWx || 'clear', weather: null, look: null, night: false, label: '', extra: '', ground: groundOf('dry') };
+  let lie = null; // what's lying about. ground: false = the game does its own; { roots, small, kindOf } = where to look; otherwise anything big and still
   const full = mode === 'full';
   if (full && fog && !scene.fog) scene.fog = new THREE.Fog(0x000000, 60, 900);
   if (full && !(scene.background && scene.background.isColor)) scene.background = new THREE.Color(0x88aacc);
@@ -82,11 +89,14 @@ export function createKCSky(THREE, { scene, sun = null, hemi = null, ambient = n
     const w = state.weather, rise = w && w.rise != null ? w.rise : 7.4, set = w && w.set != null ? w.set : 17.1;
     state.daylight = force === 'day' ? 1 : force === 'night' ? 0 : daylightAt(c.hours, rise, set);
     state.kind = forceWx || (w ? w.kind : 'clear'); state.night = state.daylight < 0.25;
+    state.ground = forceGround ? groundOf(forceGround) : forceWx ? groundOf(forceWx === 'snow' ? 'snow' : forceWx === 'rain' || forceWx === 'storm' ? 'wet' : 'dry') : w?.ground || groundOf('dry');
+    if (ground !== false && (lie || state.ground.cover) && (w || forceWx || forceGround)) { lie ||= createGround(THREE, { roots: ground?.roots || [scene], small: !!ground?.small, night: state.night, kindOf: ground?.kindOf }); lie.set(state.ground); }
+    const lying = GROUND_LABEL[state.ground.kind] ? ` · ${GROUND_LABEL[state.ground.kind]}` : '';
     const L = state.look = skyLook(state.daylight, state.kind);
     if (full) { scene.background.setRGB(...L.sky); if (scene.fog) { scene.fog.color.setRGB(...L.sky); if (scene.fog.isFog && fogDistance) { scene.fog.near = L.fogNear; scene.fog.far = L.fogFar; } }
       if (sun) sun.intensity = base.sun * L.sun; if (hemi) hemi.intensity = base.hemi * L.hemi; if (ambient) ambient.intensity = base.ambient * L.hemi; }
     precip.material = L.snow ? snowM : rainM; precip.visible = !!(L.rain || L.snow);
-    state.label = `KCMO · ${c.date} · ${c.time}${w && w.ok ? ` · ${w.tempF}°F · ${WX_LABEL[state.kind]}` : forceWx ? ` · ${WX_LABEL[state.kind] || state.kind}` : ' · weather unavailable'}`;
+    state.label = `KCMO · ${c.date} · ${c.time}${w && w.ok ? ` · ${w.tempF}°F · ${WX_LABEL[state.kind]}${lying}` : forceWx ? ` · ${WX_LABEL[state.kind] || state.kind}` : ' · weather unavailable'}${state.extra ? ` · ${state.extra}` : ''}`;
     if (el) el.textContent = state.label;
     onChange?.(state);
   };
@@ -98,6 +108,7 @@ export function createKCSky(THREE, { scene, sun = null, hemi = null, ambient = n
     update(dt, camera) {
       if ((tick -= dt) <= 0) { tick = 20; apply(); }
       if ((wxTick += dt) > 600) { wxTick = 0; fetchKCWeather().then((w) => { state.weather = w; apply(); }); }
+      lie?.update(dt);
       const L = state.look; if (!L) return;
       if (precip.visible && camera) {
         const cp = camera.getWorldPosition ? camera.getWorldPosition(new THREE.Vector3()) : camera.position; precip.position.set(cp.x, cp.y - 6, cp.z);
@@ -107,7 +118,7 @@ export function createKCSky(THREE, { scene, sun = null, hemi = null, ambient = n
       }
       if (L.lightning) { nextBolt -= dt; if (nextBolt <= 0) { nextBolt = 5 + Math.random() * 12; flashT = 0.35; } flashT = Math.max(0, flashT - dt); flash.intensity = flashT > 0 ? (Math.sin(flashT * 60) > 0 ? 3.5 : 0.6) : 0; } else flash.intensity = 0;
     },
-    refresh: apply,
+    refresh: apply, get lying() { return lie; },
     dispose() { stop = true; scene.remove(precip, flash); el?.remove(); },
   };
   let stop = false;

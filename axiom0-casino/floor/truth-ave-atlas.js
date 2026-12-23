@@ -1533,6 +1533,8 @@ export class KCMOStreetAtlasEngine {
   }
 
   /** Live Kansas City weather (Open-Meteo): rain → wet asphalt, day/night sky. */
+  /** Take kc-sky.js's reading: the same one every Kansas City game uses. */
+  setGround(kind, g) { const w = this.weatherState; w.isRaining = kind === 'rain' || kind === 'storm'; w.surfaceFriction = +(11.5 * g.grip).toFixed(1); w.source = 'live'; }
   async syncLiveKCMOWeather() {
     const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 6000);
     try {
