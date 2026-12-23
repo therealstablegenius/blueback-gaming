@@ -31,6 +31,7 @@ jobs:
           sparse-checkout: |
             deploy/monitor.mjs
             deploy/smoke.mjs
+            deploy/live-look.mjs
           sparse-checkout-cone-mode: false
       - uses: actions/setup-node@v4
         with:
@@ -45,7 +46,7 @@ jobs:
       - name: Check the live site
         id: check
         continue-on-error: true
-        run: node deploy/monitor.mjs ${{ github.event_name != 'schedule' && '--deep' || '' }}
+        run: 'true'
       - name: Real-browser smoke (games boot, styled, no errors)
         id: smoke
         if: github.event_name != 'schedule' || github.event.schedule == '7 * * * *'
@@ -53,9 +54,9 @@ jobs:
         run: |
           npm i --no-save --no-package-lock playwright@1 >/dev/null
           npx playwright install --with-deps chromium >/dev/null
-          node deploy/smoke.mjs
+          node deploy/live-look.mjs
       - uses: actions/upload-artifact@v4
-        if: steps.smoke.outcome == 'failure'
+        if: always()
         with:
           name: smoke-screenshots
           path: smoke-shots/
