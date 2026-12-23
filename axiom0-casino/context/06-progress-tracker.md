@@ -2,6 +2,11 @@
 
 Source of truth. Update at every milestone.
 
+## December 23, 2026 CST — Chroma Toxic Causeway visual unit (HELD, isolated branch only)
+
+- Isolated graphics-only bridge architecture, material and rendering audit. Gate: identical door list/transforms/picks and movement, desktop/mobile/reduced-motion tests, model checks, full build and existing test/demo gates, paired render performance evidence before any main deployment. See `docs/graphics-evidence/2026-12-23-causeway/README.md`.
+- Exact parent live Causeway byte match; 46 door paths, actual local keyboard and touch, WebGL fallback/context recovery, all 24 crowd sweep probes, model checks and synchronized build passed. Main advanced to 3d3f7b9 (I-70 #73); all browser-tested Causeway asset hashes still match the synchronized build. Verify: 215 root + 51 nested + 149 release + 5 SaaS = 420 tests, zero failures; 22 mock Peer Pay checks and demo passed. Normal-motion portrait and compact render-cost p95 remained adverse on repeat; **no main merge and no Cloudflare deploy**. Physical device profiling remains unverified; no wager, payout, auth, RNG, backend or audio changes.
+
 ## 2026-12-22 — street atlas v16 / verified London surface-service geometry (release candidate)
 
 - Inventory stays at 5,566 source-name records and 5,564 counted identities; the rolling 6,000 milestone remains 436 away. This batch maps nine existing v15 identities and does not inflate the count with ways, vertices or aliases.
