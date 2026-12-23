@@ -1415,3 +1415,7 @@ Not tested: real graphics cards, physical phones, frame rate, and a real live sn
 Not tested: real graphics cards, physical phones, frame rate, a real live snowfall (the weather report was replaced by a test one), and the shader wait on real drivers, which can be much longer or shorter than here.
 
 **Next target.** Spray and tracks that follow the traffic, and a real dusk.
+
+## December 23, 2026 CST · Classic 777 practice disclosure and receipt
+
+On 9eefe20 Focus mode hid the last completed spin receipt. The candidate keeps the wager, return and signed net next to the practice notice and the play action. Desktop and two emulated touch sizes demonstrated complete local demo spins, with the compact button fully visible after layout changes. [Scorecard, evidence and updated rotation](graphics-evidence/2026-12-23-cabinet-practice/README.md).

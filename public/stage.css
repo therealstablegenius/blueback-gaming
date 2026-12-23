@@ -32,7 +32,10 @@ body:not(.rendered) .stage{visibility:hidden}
 .focused #reels{height:min(36svh,39vw);width:100%}
 .focused .readouts div{background:#150e0c;border-color:#70502e;padding:5px}
 .focused .result{min-height:29px}
-.focused .spin-receipt{display:none}
+.focused .cabinet .spin-receipt{padding:6px 10px}
+.focused .cabinet .spin-receipt dl{margin-top:5px}
+.focused .cabinet .spin-receipt dd{font-size:clamp(14px,2.8vw,18px)}
+.focused .cabinet .spin-receipt #cabinet-practice{margin-top:2px}
 .focused .controls{margin-bottom:0}
 .focused .presets{display:none}
 .focused .spin-button{min-height:74px}
@@ -64,3 +67,10 @@ body:has(#reels) .canvas-frame{background:#151314;border-color:#866d4d;box-shado
 body:has(#reels) .deck :is(button,select){min-height:44px;min-width:44px}
 body:has(#reels) .deck :is(button,select,a):focus-visible,body:has(#reels) .controls :is(button,input):focus-visible{outline:2px solid #e5d3a2;outline-offset:2px}
 body:has(#reels) .stepper button{flex:0 0 44px}
+
+/* On short portrait screens the machine selector already names the cabinet. */
+@media (max-width:360px) and (max-height:620px) {
+  .focused .cabinet:has(#cabinet-practice) .cabinet-header { display:none; }
+  .focused .cabinet:has(#cabinet-practice) #reels { height:30vw; }
+  .focused .cabinet:has(#cabinet-practice) .readouts div { padding:3px; }
+}

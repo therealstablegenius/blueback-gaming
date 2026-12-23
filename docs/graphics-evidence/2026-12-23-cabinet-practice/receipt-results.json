@@ -1,0 +1,413 @@
+{
+  "chromium": "158.0.8127.0",
+  "report": [
+    {
+      "phase": "before",
+      "profile": "desktop",
+      "readyMs": 1254,
+      "visibleBeforeSpin": false,
+      "practiceVisible": false,
+      "overflow": false,
+      "viewport": [
+        1280,
+        720
+      ],
+      "spin": {
+        "top": 597,
+        "bottom": 684,
+        "width": 475,
+        "height": 87
+      },
+      "receipt": {
+        "top": 0,
+        "bottom": 0,
+        "width": 0,
+        "height": 0
+      },
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "rendererActive": true,
+      "settled": [
+        1,
+        0,
+        -1
+      ],
+      "status": "Net loss · 0 credits returned.",
+      "frameIntervalsMs": [
+        16.7,
+        16.6,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.7,
+        16.6,
+        16.6,
+        16.7,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.6
+      ],
+      "errors": []
+    },
+    {
+      "phase": "after",
+      "profile": "desktop",
+      "readyMs": 881,
+      "visibleBeforeSpin": true,
+      "practiceVisible": true,
+      "overflow": false,
+      "viewport": [
+        1280,
+        720
+      ],
+      "spin": {
+        "top": 620,
+        "bottom": 694,
+        "width": 403,
+        "height": 74
+      },
+      "receipt": {
+        "top": 512,
+        "bottom": 610,
+        "width": 822,
+        "height": 97
+      },
+      "practice": {
+        "top": 538,
+        "bottom": 554,
+        "width": 800,
+        "height": 16
+      },
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "rendererActive": true,
+      "settled": [
+        1,
+        0,
+        -1
+      ],
+      "status": "Net loss · 1 wagered, 0 returned, -1 net demo credits.",
+      "frameIntervalsMs": [
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.7,
+        16.7,
+        16.6,
+        16.6,
+        16.7,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        33.4,
+        16.6,
+        16.6,
+        16.7,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.6,
+        16.7,
+        16.6,
+        16.8,
+        16.6,
+        16.7,
+        16.6,
+        16.7,
+        16.7
+      ],
+      "errors": []
+    },
+    {
+      "phase": "before",
+      "profile": "touch",
+      "readyMs": 850,
+      "visibleBeforeSpin": false,
+      "practiceVisible": false,
+      "overflow": false,
+      "viewport": [
+        390,
+        844
+      ],
+      "spin": {
+        "top": 462,
+        "bottom": 536,
+        "width": 167,
+        "height": 74
+      },
+      "receipt": {
+        "top": 0,
+        "bottom": 0,
+        "width": 0,
+        "height": 0
+      },
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "rendererActive": true,
+      "settled": [
+        1,
+        0,
+        -1
+      ],
+      "status": "Net loss · 0 credits returned.",
+      "frameIntervalsMs": [
+        16.6,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.7,
+        16.6,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.6,
+        50,
+        16.7,
+        33.3,
+        16.7,
+        16.7,
+        16.7,
+        16.6,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.6
+      ],
+      "errors": []
+    },
+    {
+      "phase": "after",
+      "profile": "touch",
+      "readyMs": 624,
+      "visibleBeforeSpin": true,
+      "practiceVisible": true,
+      "overflow": false,
+      "viewport": [
+        390,
+        844
+      ],
+      "spin": {
+        "top": 578,
+        "bottom": 652,
+        "width": 167,
+        "height": 74
+      },
+      "receipt": {
+        "top": 476,
+        "bottom": 568,
+        "width": 343,
+        "height": 92
+      },
+      "practice": {
+        "top": 502,
+        "bottom": 518,
+        "width": 321,
+        "height": 16
+      },
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "rendererActive": true,
+      "settled": [
+        1,
+        0,
+        -1
+      ],
+      "status": "Net loss · 1 wagered, 0 returned, -1 net demo credits.",
+      "frameIntervalsMs": [
+        16.7,
+        16.6,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.7,
+        16.7,
+        16.5,
+        16.8,
+        16.6,
+        16.7,
+        16.7,
+        16.7,
+        16.6,
+        16.6,
+        16.7,
+        16.7,
+        16.6,
+        16.7,
+        16.6,
+        16.8,
+        16.6,
+        16.6,
+        16.8,
+        16.6,
+        16.7
+      ],
+      "errors": []
+    },
+    {
+      "phase": "before",
+      "profile": "compact",
+      "readyMs": 781,
+      "visibleBeforeSpin": false,
+      "practiceVisible": false,
+      "overflow": false,
+      "viewport": [
+        320,
+        568
+      ],
+      "spin": {
+        "top": 418,
+        "bottom": 503,
+        "width": 137,
+        "height": 85
+      },
+      "receipt": {
+        "top": 0,
+        "bottom": 0,
+        "width": 0,
+        "height": 0
+      },
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "rendererActive": true,
+      "settled": [
+        1,
+        0,
+        -1
+      ],
+      "status": "Net loss · 0 credits returned.",
+      "frameIntervalsMs": [
+        16.7,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.7,
+        16.6,
+        16.7,
+        16.6,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.6,
+        16.6,
+        16.7,
+        16.8,
+        16.6,
+        16.6,
+        16.7,
+        16.7,
+        16.6,
+        16.7
+      ],
+      "errors": []
+    },
+    {
+      "phase": "after",
+      "profile": "compact",
+      "readyMs": 892,
+      "visibleBeforeSpin": true,
+      "practiceVisible": true,
+      "overflow": false,
+      "viewport": [
+        320,
+        568
+      ],
+      "spin": {
+        "top": 475,
+        "bottom": 560,
+        "width": 137,
+        "height": 85
+      },
+      "receipt": {
+        "top": 373,
+        "bottom": 465,
+        "width": 283,
+        "height": 92
+      },
+      "practice": {
+        "top": 399,
+        "bottom": 415,
+        "width": 261,
+        "height": 16
+      },
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "rendererActive": true,
+      "settled": [
+        1,
+        0,
+        -1
+      ],
+      "status": "Net loss · 1 wagered, 0 returned, -1 net demo credits.",
+      "frameIntervalsMs": [
+        16.7,
+        16.7,
+        16.7,
+        16.6,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.7,
+        16.6,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.6,
+        16.7,
+        16.7,
+        16.6,
+        16.7,
+        16.6,
+        16.8,
+        16.6,
+        16.6,
+        16.7
+      ],
+      "errors": []
+    }
+  ]
+}
