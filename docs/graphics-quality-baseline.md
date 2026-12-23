@@ -807,7 +807,7 @@ At single spots, desktop calls fall by 15 to 47 because each town's buildings ar
 
 **Trees.** Two white oak shapes and an eastern red cedar. Phones and low quality get flat crossed cards; desktop high gets trunks and leaf clusters within 170 m. All fit inside the old clearance circle. The tree covering the Kansas City shops moved about 58 m, behind the buildings, and passes the clearance rules. Trees now also keep out of towers, boards and rivers.
 
-**Trees were missing on main.** Main tested the whole forest for visibility from where it first stood, so it vanished after Kansas City at most spots. Counted at 11 spots, main drew no trees at 8 of them, on desktop and phone alike; this branch draws them at all 11. Much of the extra triangle cost is that fix.
+**Trees were missing on main.** Main tested the whole forest for visibility from where it first stood, so it vanished after Kansas City at most spots. Counted at 11 spots, main drew no trees at 8 of them, on desktop and phone alike; this branch draws them at all 11. On phones and desktop low, that explains nearly all the extra triangles: about 200 to 1,600 more where main already drew trees, against 7,500 to 9,900 elsewhere. On desktop high the new models add about 19,000 to 21,500 even where main drew trees.
 
 **Water towers.** Cities and rural towns get a four-legged tank with a cone roof; suburbs get a single-pedestal tank. The name is painted on the tank twice, to read from both directions. Tanks have a night floodlight tint and a red beacon.
 
