@@ -1873,7 +1873,7 @@ test('London v4 browser probe stops before later street batches', () => {
 test('London v16 bundles only reviewed non-area surface service roads from the v15 evidence', () => {
  const source=readFileSync('axiom0-casino/floor/truth-ave-atlas.js','utf8');
  const batch=source.split('// v16 reviewed public surface centerlines from the v15 identity batch.\n')[1]
-   .split('];\nconst londonWayIds',1)[0];
+   .split('  // v17 reviewed public London footways and cycleways from the v15 identity batch.\n',1)[0];
  const ways=batch.split('\n').filter(line=>line.trim().startsWith('[')).map(line=>JSON.parse(line.trim().replace(/,$/,'')));
  assert.equal(ways.length,17);
  assert.equal(new Set(ways.map(way=>way[0])).size,17,'source way IDs are not duplicated');
@@ -1895,6 +1895,35 @@ test('London v16 bundles only reviewed non-area surface service roads from the v
   for(const [lon,lat] of points) assert.ok(lon>=-.13&&lon<=-.0725&&lat>=51.4985&&lat<=51.5145,name);
  }
  assert.match(readFileSync('deploy/check-london-v16-streets.py','utf8'),/assert len\(points\) == 300/);
+});
+
+test('London v17 uses narrow reviewed walking geometry and retains the seven collision holds', () => {
+ const source=readFileSync('axiom0-casino/floor/truth-ave-atlas.js','utf8');
+ const batch=source.split('// v17 reviewed public London footways and cycleways from the v15 identity batch.\n')[1]
+   .split('];\nconst londonWayIds',1)[0];
+ const ways=batch.split('\n').filter(line=>line.trim().startsWith('[')).map(line=>JSON.parse(line.trim().replace(/,$/,'')));
+ assert.equal(ways.length,52);
+ assert.equal(new Set(ways.map(way=>way[0])).size,52,'source way IDs are not duplicated');
+ assert.equal(new Set(ways.map(way=>way[1])).size,35,'aliases and segments do not inflate identities');
+ assert.ok(ways.every(way=>way[3]===3.2),'walking surfaces use the explicit narrow modeling width');
+ const holds=["FISHERMAN'S HALL WHARF",'OYSTERGATE WALK',"PAUL'S WALK",'STEELYARD PASSAGE',
+   'THREE BARRELS WALK','THREE CRANES WALK','WALBROOK WHARF'];
+ assert.ok(holds.every(name=>!ways.some(way=>way[1]===name)),'collision holds remain identification-only');
+ const evidence=readFileSync('docs/street-atlas/v17-london-footways.csv','utf8').trim().split('\n').slice(1);
+ assert.equal(evidence.length,52);
+ assert.ok(evidence.every(row=>row.includes('https://www.openstreetmap.org/way/')));
+ assert.ok(evidence.every(row=>row.includes(',2026-12-23T12:10:49Z,')));
+ assert.ok(evidence.every(row=>row.includes(',3.2,Bundled OSM public walking/cycling centerline,')));
+ const inventory=readFileSync('docs/street-atlas/ldn.csv','utf8').trim().split('\n').slice(1);
+ for(const row of evidence) {
+  const key=row.split(',')[0];
+  assert.ok(inventory.some(item=>item.startsWith(key+',')&&item.includes('Bundled OSM public walking/cycling centerline')),key);
+ }
+ for(const [,name,points] of ways) {
+  assert.ok(points.length>1,name);
+  for(const [lon,lat] of points) assert.ok(lon>=-.13&&lon<=-.0725&&lat>=51.4985&&lat<=51.5145,name);
+ }
+ assert.match(readFileSync('deploy/check-london-v17-footways.py','utf8'),/assert len\(points\) == 444/);
 });
 
 test('Columbia Tiger Spirits stays clear of the source-mapped Melbourne Street lane', () => {
@@ -2048,6 +2077,9 @@ test('mapped Thames crossings use local source ways without a broad river openin
 
 
 test('source street sign index uses real centerlines, not combined profile labels', async () => {
+ const source=readFileSync('axiom0-casino/floor/truth-ave-atlas.js','utf8');
+ assert.match(source,/osmStatus === 'houses' && this\.liveCity && !this\.liveCity\.inMission\(x, z\)/,
+   'address-based signs hand off outside the KC mission but retain source signs inside it');
  const {KCMOStreetAtlasEngine} = await floor('truth-ave-atlas.js');
  const a=new KCMOStreetAtlasEngine({add(){}},{low:true});
  a.roadSegments=[

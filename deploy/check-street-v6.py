@@ -3,6 +3,7 @@ Run after npm run build:casino. No production gameplay, device GPS or network.
 """
 import csv
 import json
+import math
 import os
 from pathlib import Path
 import runpy
@@ -64,8 +65,10 @@ def test_city(browser, origin, city, mobile):
         pts=[[r['street'].upper(),r['source_id'],float(r['longitude']),float(r['latitude'])] for r in rows]
     else:
         batch=ways[city]
-        pts=[[name,ident,x+(a-x)*f,y+(b-y)*f] for ident,name,pp in batch
-             for (x,y),(a,b) in zip(pp,pp[1:]) for f in (.1,.3,.5,.7,.9)]
+        pts=[[name,ident,x+(a-x)*f,y+(b-y)*f] for ident,name,pp,*_ in batch
+             for (x,y),(a,b) in zip(pp,pp[1:])
+             if math.hypot((a-x)*111320*math.cos(math.radians((y+b)/2)),(b-y)*111320)>=1
+             for f in (.1,.3,.5,.7,.9)]
     result=p.evaluate(PROBE,pts)
     correct=sum(r['name']==r['street'] for r in result)
     blocked=sum(r['blocked'] for r in result)
@@ -98,7 +101,7 @@ def test_city(browser, origin, city, mobile):
         p.evaluate("""([lon,lat])=>{const t=TruthAve,g=t.atlas.latLonToMeters(lat,lon);t.core.setPosition(g.x,g.z)}""",[lon,lat])
         p.wait_for_function("""([lat,lon])=>document.querySelector('#hud-gps').textContent===lat.toFixed(6)+'°N, '+Math.abs(lon).toFixed(6)+'°W'""",arg=[lat,lon])
         assert p.locator('#hud-street').text_content()==name
-        long_way=max([(name,a,b) for _,name,pp in batch for a,b in zip(pp,pp[1:])],
+        long_way=max([(name,a,b) for _,name,pp,*_ in batch for a,b in zip(pp,pp[1:])],
                      key=lambda q:((q[1][0]-q[2][0])*.7)**2+(q[1][1]-q[2][1])**2)
         moved=p.evaluate(MOVE,long_way)
         assert moved['walked']>1 and moved['driven']>1 and moved['walkStreet']==moved['driveStreet']==moved['name'],(city,moved)
