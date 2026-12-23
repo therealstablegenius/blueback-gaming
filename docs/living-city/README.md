@@ -1,0 +1,3 @@
+# Living City progress — 2026-12-23
+
+Status: In Progress, isolated branch. Base e352d0d539401f8efb9ca0489729ea40ca027ec3. First batch adds seven service definitions, 21 dialogue topics, deterministic crew phase and 14-day rolling booking sessions, bounded conflict-aware local booking state, reminder and atomic reschedule/cancel, fail-closed start. Nine pure-rule scenarios passed in JS runtime. No integration or live verification. Next: coordinate PR #67, bind standalone booking panel and source-verified route, bind Truth Ave crew renderer only. No change to existing history tour. See specs/11-municipal-living-city.md.
