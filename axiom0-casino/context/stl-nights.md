@@ -15,7 +15,7 @@ Check St. Louis news first, choose one story, a real street from `local-city-str
 | Night | Skill it adds | Story |
 |---|---|---|
 | 1 No Refunds | sword, parry, climb; wax that moves when unseen | Railway Exchange Building, vacant since 2013, bought by the city, letters fallen off. N 6th St |
-| 2 Bridge Out | the chain (grapple) | a bridge or rail-yard closure (Compton Bridge closed Dec 14 2026) |
+| 2 Bridge Out | the chain (grapple); trains that hit everybody | Compton Avenue Bridge closed Dec 14 2026 for about three years. S Compton Ave from Market, over I-64 and Spruce (map `stl-midtown-compton`) |
 | 3 Not Our Monkeys | wall run, second jump | |
 | 4 Code Blue | shadow step, and a cold meter | Code Blue, the snow |
 | 5 Water Main | Blood-Edge | |
@@ -28,6 +28,8 @@ Places, weather, buildings and money from the news only. Never a real victim, re
 
 ## News used
 - Night 1: stlmag.com, firstalert4.com, fox2now.com and stlpr.org, December 2026: the city buying the Railway Exchange (615 Olive, 21 stories), vacant over a decade, its lettering falling away, once known for Christmas displays.
+
+- Night 2: stlouis-mo.gov (Dec 2026): the bridge closed, about three years, active rail lines beneath, 1911 footings reused in 1965. How far the demolition has got in the game is made up.
 
 ## Hooks found for later nights (checked 2026-12-23)
 - Compton Avenue Bridge shut Dec 14 2026 for about three years, over live Union Pacific, Terminal Railroad and MetroLink tracks; built 1911 (stlouis-mo.gov, slu.edu, stlpr.org).

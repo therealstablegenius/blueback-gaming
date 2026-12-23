@@ -658,3 +658,5 @@ Passed 59 root tests, 22 mock adapter checks, 51 nested tests, 106 release tests
 ## 2026-12-23 — The map worker
 - `.github/workflows/map-worker.yml` runs `deploy/map-worker.mjs` nightly on GitHub, eight places a run, 96 places listed across every inhabited continent. It writes only `maps/`, which is not part of the site. After the list is done it refreshes places older than 30 days, oldest first.
 - Data: OpenStreetMap, ODbL. The repository is public, so the selection is shared under the same license, as it asks. Streets only: no buildings, heights or traffic.
+
+- Night 2, Bridge Out: Compton Avenue from OpenStreetMap, chains anybody can use, trains that kill whoever is on the track. The menu shows each night's own line.

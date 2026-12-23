@@ -8,8 +8,10 @@ import { Veil } from './heavell-core.js';
 import { clear } from './queen-core.js';
 const far = (a, b) => Math.hypot(a.x - b.x, a.z - b.z), wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 export class Night extends Veil {
-  constructor(stage, game) { super(stage, game); this.dolls = (stage.dolls || []).map(([x, y, z, yaw = 0]) => ({ doll: true, x, y, z, yaw, home: { x, z, yaw }, broken: 0, awake: false, seen: true, v: 0 })); this.fallT = 1; this.fallN = 0; }
-  step(dt, i) { super.step(dt, i); if (this.over || this.game.asking || this.stop > 0) return; if (this.dolls.length) this.still(dt, i.yaw, i.half || 0.92); if (this.stage.falls) this.letters(dt); }
+  constructor(stage, game) { super(stage, game); this.dolls = (stage.dolls || []).map(([x, y, z, yaw = 0]) => ({ doll: true, x, y, z, yaw, home: { x, z, yaw }, broken: 0, awake: false, seen: true, v: 0 })); this.fallT = 1; this.fallN = 0; this.trains = (stage.trains || []).map((q) => ({ len: 62, ...q, x: null })); }
+  /** Night 2 on: the chains hang there for anybody. */
+  get chains() { return !!this.stage.rings && (!this.stage.chainsAfter || !!this.spots.find((q) => q.id === this.stage.chainsAfter)?.done); }
+  step(dt, i) { super.step(dt, i); if (this.over || this.game.asking || this.stop > 0) return; if (this.dolls.length) this.still(dt, i.yaw, i.half || 0.92); if (this.stage.falls) this.letters(dt); if (this.trains.length) this.rails(dt); }
   /** They only move when he isn't looking. Looking is a skill: keep them in front of you, or keep something solid between. */
   watched(d, yaw, half) { const p = this.p, dx = d.x - p.x, dz = d.z - p.z, r = Math.hypot(dx, dz); if (r < 0.5) return true; return Math.abs(wrap(Math.atan2(-dx, -dz) - yaw)) < half && clear({ x: p.x, y: p.y + 1.55, z: p.z }, { x: d.x, y: d.y + 1.3, z: d.z }, this.solids); }
   still(dt, yaw, half) {
@@ -20,6 +22,16 @@ export class Night extends Veil {
   }
   /** The sword breaks them. They come back together where they started, when nobody's looking. */
   shoot(yaw) { const n = this.game.swings; super.shoot(yaw); if (this.game.swings === n) return; const p = this.p; for (const d of this.dolls) if (d.broken <= 0 && far(d, p) < 2.7 && Math.abs(d.y - p.y) < 1.6 && Math.abs(wrap(Math.atan2(-(d.x - p.x), -(d.z - p.z)) - yaw)) < 1.1) { d.broken = 9; this.combo++; this.comboT = 1.25; this.stop = 0.03; this.game.hits++; this.game.feed(8); this.game.emit('shatter', d); } }
+  /** Where the front of a train is, along x, or null when there isn't one. It takes far longer to stop than you have. */
+  front(q, t = this.t) { const far = 115, s = ((t + (q.phase || 0)) % q.every) * q.speed; return s > far * 2 + q.len ? null : q.dir * (s - far); }
+  on(q, x, t = this.t, room = 0) { const f = this.front(q, t); if (f === null) return false; const back = f - q.dir * q.len; return x > Math.min(f, back) - room && x < Math.max(f, back) + room; }
+  /** Trains don't care who's on the track. Neither side. */
+  rails(dt) {
+    const p = this.p; for (const q of this.trains) {
+      const was = q.x; q.x = this.front(q); if (q.x !== null && was === null && !q.quiet) this.game.emit('horn', { near: Math.abs(q.z - p.z) }); if (q.x === null) continue; if (this.on(q, p.x) && Math.abs(q.z - p.z) < 16 && (this.roar = (this.roar || 0) - dt) <= 0) { this.roar = 0.13; this.game.emit('roar', { r: Math.abs(q.z - p.z) }); }
+      if (Math.abs(p.z - q.z) < 1.9 && p.y < 3.7 && this.on(q, p.x, this.t, 0.3)) { const side = p.z > q.z ? 1 : -1; p.z = q.z + side * 2.4; p.vz = side * 7; p.vx = q.dir * 5; p.vy = 3; p.ground = false; p.hurt = 0; this.hit(46, 'train'); this.game.emit('struck', {}); }
+      for (const f of this.foes) if (f.hp > 0 && Math.abs(f.z - q.z) < 1.8 && this.on(q, f.x)) this.damage(f, 400); for (const w of this.wardens) if (w.state !== 'DEAD' && Math.abs(w.z - q.z) < 1.8 && this.on(q, w.x)) this.wound(w, 400, true); }
+  }
   /** The name on the building is coming down a letter at a time. A shadow, a second and a bit, then the letter. */
   letters(dt) { const f = this.stage.falls, p = this.p; if (p.z > f.from || p.z < f.to || (this.fallT -= dt) > 0) return; this.fallT = f.every; this.rocks.push({ ch: f.text[this.fallN++ % f.text.length], x: p.x + p.vx * 0.55, z: p.z + p.vz * 0.55, y: p.y, t: 1.3 }); this.game.emit('creak', { r: 4 }); }
 }
