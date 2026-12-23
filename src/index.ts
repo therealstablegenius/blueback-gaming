@@ -1,11 +1,12 @@
 import {DurableObject} from 'cloudflare:workers';
 import {MachineCore,SECURITY,OPERATIONAL_RATES} from './machine.ts';
-import {siteAssetPath,sitePagePolicy,assetCacheControl,siteRedirect} from './site-assets.ts';
+import {siteAssetPath,sitePagePolicy,assetType,assetCacheControl,siteRedirect} from './site-assets.ts';
 import {readTenants,readTenantSecrets,tenantForHost,tenantObjectName,tenantOracleAccount} from './tenancy.ts';
 import {hostSelector,openingSelector} from './ezmerelda.ts';
 import {WorldHub} from './world.ts';
 import {TruthAveHub} from './truth-ave-hub.ts';
 import {streetTalk} from './street-talk.ts';
+import {RULES,MATH,rulesHash,PROGRESSIVE_POLICY} from './slot-engine.ts';
 import {kcMap} from './kc-tiles.ts';
 import {outage} from './outage.ts';
 import {kcToday} from './kc-today.ts';
@@ -13,7 +14,6 @@ import {ArenaHub} from './arena-hub.ts';
 import {DragHub} from './drag-hub.ts';
 import {TourHub} from './tour-hub.ts';
 import {ChessHall} from './chess.ts';
-import {RULES,MATH,rulesHash,PROGRESSIVE_POLICY} from './slot-engine.ts';
 type Env={AI?:{run:(m:string,o:any)=>Promise<any>},OLLAMA?:Fetcher,OLLAMA_MODEL?:string,ASSETS:Fetcher,MACHINE:DurableObjectNamespace<Machine>,MODE:string,SAAS_REQUIRED?:string,TENANT_HOSTS?:string,TENANT_SECRETS?:string,ADMIN_API_KEY?:string,ORACLE_READ_KEY?:string,ORACLE_SIGNING_KEY?:string,ORACLE_PEER_WALLET_ADDRESS?:string};
 const ROUTES=new Set(['/drag/ws','/tour/ws','/health','/cabinet-settings','/progressive-display','/demo/session','/balance','/game-rules','/machine-math','/activity','/payouts','/fairness/commitment','/spin','/demo/deposit','/request-payout','/create-checkout-session','/webhook','/deposit','/live/payout','/api/oracle/events','/api/oracle/heartbeat','/api/admin/audit','/api/admin/sweep-rake','/api/admin/settings','/api/admin/status','/api/admin/fleet','/api/admin/fleet/enroll','/api/admin/fleet/command','/api/admin/fleet/report','/fleet/pair','/fleet/heartbeat','/api/stage/queue','/api/admin/stage/queue','/world/ws','/truth-ave/ws','/arena/ws','/truth-ave/opening','/limits','/reality-check']);
 export class Machine extends DurableObject<Env>{
@@ -30,16 +30,23 @@ export class Machine extends DurableObject<Env>{
     if(!tenant)throw Error('Unconfigured tenant Durable Object');
     this.host=tenant.host;
     const secret=secrets.get(tenant.id);
+    // SaaS credentials are scoped to each tenant; missing keys disable
+    // privileged endpoints rather than fall back to a global admin key.
     this.core=new MachineCore(store,secret?.adminKey,{readKey:secret?.oracleReadKey,signingKey:secret?.oracleSigningKey,account:tenantOracleAccount(tenant.id)});
   }else this.core=new MachineCore(store,env.ADMIN_API_KEY,{readKey:env.ORACLE_READ_KEY,signingKey:env.ORACLE_SIGNING_KEY,peerWalletAddress:env.ORACLE_PEER_WALLET_ADDRESS});
   if(env.OLLAMA&&env.OLLAMA_MODEL){this.core.casino.welcome=hostSelector(env.OLLAMA,env.OLLAMA_MODEL);this.core.casino.opening=openingSelector(env.OLLAMA,env.OLLAMA_MODEL);}
  }
  async fetch(request:Request){
   if(this.host&&new URL(request.url).hostname!==this.host)return new Response('Unknown tenant',{status:421});
+  // Oracle world presence: visitors see each other (WebSocket, hibernation API).
   if(new URL(request.url).pathname==='/world/ws')return this.world().accept(request);
+  // Truth Ave Relay live runner grid: its own socket tag, separate from the Oracle world.
   if(new URL(request.url).pathname==='/truth-ave/ws')return this.truthAve().accept(request);
+  // Killa City Arena: authoritative co-op wave server, its own socket tag.
   if(new URL(request.url).pathname==='/arena/ws')return this.arena().accept(request);
+  // Live drag racing: its own socket tag; the server replays both runs and decides.
   if(new URL(request.url).pathname==='/drag/ws')return this.drag().accept(request);
+  // The Kansas City history tour: its own socket tag.
   if(new URL(request.url).pathname==='/tour/ws')return this.tour().accept(request);
   const response=await this.core.fetch(request);
   if(this.core.pending()&&!await this.ctx.storage.getAlarm())await this.ctx.storage.setAlarm(Date.now()+5000);
@@ -69,12 +76,6 @@ export default {
   if(env.MODE!=='DEMO_ONLY')return new Response('Live mode is disabled',{status:503});
   if(env.SAAS_REQUIRED==='true'&&!env.TENANT_HOSTS)return new Response('Tenant configuration unavailable',{status:503,headers:{'Cache-Control':'no-store'}});
   const url=new URL(request.url),path=url.pathname;
-  // Zero-risk bypass for health and rules during Durable Object storage pressure (Incident #83)
-  if(path==='/health')return new Response(JSON.stringify({ok:true,mode:'DEMO_ONLY'}),{status:200,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
-  if(path==='/game-rules'){
-   const rulesHashes={classic:await rulesHash('classic'),single:await rulesHash('single'),five:await rulesHash('five'),royale:await rulesHash('royale')};
-   return new Response(JSON.stringify({mode:'DEMO_ONLY',rules:RULES,math:MATH,operationalRates:OPERATIONAL_RATES,progressiveRate:PROGRESSIVE_POLICY.ratePercent,rulesHashes}),{status:200,headers:{'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
-  }
   let objectName='axiom-demo-v2';
   if(env.TENANT_HOSTS){
     let tenants;
@@ -84,6 +85,8 @@ export default {
     objectName=tenantObjectName(tenant.id);
   }
   if(path==='/api/street-talk')return streetTalk(request,env);
+  // Published rules and odds need no database, so they stay readable even when the game server is down.
+  if(path==='/game-rules'&&request.method==='GET')return new Response(JSON.stringify({mode:env.MODE,rules:RULES,math:MATH,operationalRates:OPERATIONAL_RATES,progressiveRate:PROGRESSIVE_POLICY.ratePercent,rulesHashes:{classic:await rulesHash('classic'),single:await rulesHash('single'),five:await rulesHash('five'),royale:await rulesHash('royale')}}),{headers:{...SECURITY,'Content-Type':'application/json; charset=utf-8'}});
   if(path==='/api/kc-today')return kcToday(request,{cache:(caches as any).default,waitUntil:ctx&&((p)=>ctx.waitUntil(p))});
   if(path.startsWith('/api/kc/'))return (await kcMap(request,{cache:(caches as any).default,waitUntil:ctx&&((p)=>ctx.waitUntil(p))}))!;
   if(ROUTES.has(path)||path.startsWith('/casino/')){try{return await env.MACHINE.get(env.MACHINE.idFromName(objectName)).fetch(request);}catch(e){return outage(e);}}
@@ -94,9 +97,10 @@ export default {
   const assetRequest=assetPath===path?request:new Request(new URL(assetPath,request.url),request);
   const response=await env.ASSETS.fetch(assetRequest),headers=new Headers(response.headers);
   for(const [k,v] of Object.entries(SECURITY))headers.set(k,v);
+  const type=assetType(assetPath,headers.get('Content-Type'));if(type&&response.ok)headers.set('Content-Type',type);
   const policy=sitePagePolicy(assetPath);
   if(policy)headers.set('Content-Security-Policy',policy);
-  if(policy&&policy.includes('youtube-nocookie'))headers.set('Referrer-Policy','strict-origin-when-cross-origin');
+  if(policy&&policy.includes('youtube-nocookie'))headers.set('Referrer-Policy','strict-origin-when-cross-origin'); // embedded players need the origin (YouTube error 153)
   headers.set('Cache-Control',assetCacheControl(assetPath,response.status));
   return new Response(response.body,{status:response.status,statusText:response.statusText,headers});
  }

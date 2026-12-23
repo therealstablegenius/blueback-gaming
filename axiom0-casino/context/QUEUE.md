@@ -3,7 +3,7 @@
 One at a time, top to bottom. Finish, test, push and check each one live before starting the next. Mark it done here with the commit.
 
 1. DONE Dec 23: exact live KC weather, what it leaves on the ground, and local news that sets the day's job (`src/kc-today.ts`, `floor/kc-ground.js`, `floor/kc-today.js`; look with `?wx=snow`, `?ground=ice`)
-2. Sexchun 8 Radio, "Mandingo Wave Radio", 24/7 on every game with an on/off switch
+2. DONE Dec 23: Sexchun 8 Radio, Mandingo Wave, on every game with an on/off switch (`floor/sexchun8.js`, his lines `floor/sexchun8-lines.js`, recording `deploy/radio-lines.mjs`; the clock is the station, no server)
 3. Vehicles that look real in every game (Howard, Dec 23: "Update all the cars to look real accurate across all games", "Busses and other vehicles include"): cars, trucks, buses, vans, police and emergency, motorcycles, boats, trains
 4. Show Me the Dark, Night 4: Code Blue
 5. Night 5: Water Main

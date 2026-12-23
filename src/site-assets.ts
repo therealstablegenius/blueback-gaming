@@ -39,7 +39,10 @@ const ESTATES = FLOOR.replace("img-src 'self' data: blob:", "img-src 'self' data
 const KC3D = ESTATES.replace("connect-src 'self' https: blob:", "connect-src 'self' https: blob: ws://localhost:8765 ws://127.0.0.1:8765");
 // Black Salt can use the player's camera, so the page and its camera worker may talk to this site and nowhere else.
 const SEEN = "default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors 'none'";
+// The card tables: the usual policy plus Sexchun 8 Radio (YouTube's player, his recorded voice).
+const ROOM = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; worker-src 'self'";
 export function sitePagePolicy(path: string): string | undefined {
+  if(path==='/room.html')return ROOM;
   if(path==='/casino-floor/black-salt.html')return SEEN;
   if(path==='/casino-floor/bb-sight-worker.js')return SF_WORKER;
   if(path==='/casino-floor/kc-3d.html')return KC3D;
@@ -65,6 +68,12 @@ export function sitePagePolicy(path: string): string | undefined {
   return undefined; // retain standard Worker/API policy on all other routes
 }
 
+/** A deploy once lost every file's type, and phones offered the front page as a download (Dec 23, 2026). Never send a page without one. */
+const TYPES: Record<string,string> = {html:'text/html; charset=utf-8',js:'text/javascript; charset=utf-8',mjs:'text/javascript; charset=utf-8',css:'text/css; charset=utf-8',json:'application/json; charset=utf-8',webmanifest:'application/manifest+json',svg:'image/svg+xml',png:'image/png',jpg:'image/jpeg',webp:'image/webp',mp3:'audio/mpeg',mp4:'video/mp4',wasm:'application/wasm',glb:'model/gltf-binary',txt:'text/plain; charset=utf-8'};
+export function assetType(path: string, given: string | null): string | null {
+  if (given && !/^(application\/octet-stream|application\/null|binary\/octet-stream)/i.test(given)) return null;
+  return TYPES[/\.([a-z0-9]+)$/i.exec(path)?.[1].toLowerCase() || ''] || null;
+}
 // Media-only cache; HTML, scripts and configuration revalidate on release.
 export function assetCacheControl(path:string,status:number):string {
  return (status===200||status===206)&&/\.(?:webp|jpg|png|mp4)$/i.test(path)

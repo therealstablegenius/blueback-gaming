@@ -148,6 +148,7 @@ export class CarRadio {
   }
   /** Create the player inside a user gesture (START), muted, so later unmuting is allowed. */
   warmUp() {
+    if (this.station88) return;
     if (this.frame || !this.sources.length || !this.host) return;
     const f = document.createElement('iframe');
     f.title = 'Car radio'; f.allow = 'autoplay; encrypted-media'; f.className = 'car-radio-frame';
@@ -180,10 +181,14 @@ export class CarRadio {
     else { const k = Math.floor(Math.random() * src.videos.length); this.cmd(play ? 'loadPlaylist' : 'cuePlaylist', [src.videos, k]); this.cmd('setLoop', [true]); }
   }
   stop() { if (this.frame) { this.cmd('pauseVideo'); } }
+  /** Sexchun 8 Radio, when it's on, is every car's station; this radio goes quiet so the two never play at once. */
+  get station88() { return !!globalThis.BBStation?.on; }
+  hush() { if (this.deck.playing) this.deck.stop(); if (this.frame && this.vol !== 0) { this.cmd('pauseVideo'); this.vol = 0; } this.near = false; this.blocked = false; }
   /** distance to the nearest radio car (Infinity if none); muted = game sound off or paused */
   /** Music without YouTube: your files, else the KC beat. */
   get local() { return this.source !== 'auto' || this.fellBack || !this.sources.length; }
   update(dt, dist, muted) {
+    if (this.station88) return this.hush();
     const audible0 = this.on && Number.isFinite(dist) && dist < 95 && !muted;
     // Local deck plays when you chose files/beat, when YouTube refused every source, or while YouTube still isn't playing for a car that's right here
     const useDeck = audible0 && (this.local || (this.near && this.nearFor > 3 && this.ytState !== 1));
@@ -241,6 +246,7 @@ export class CarRadio {
   exitCar() { this.incar = false; this.artist = null; this.forcedLocal = null; if (this.oled && this.oled.parent) this.oled.parent.remove(this.oled); this.deck.stop(); if (this.frame) { this.cmd('pauseVideo'); this.vol = 0; } this.near = false; }
   /** Ezmerelda's pick: play one artist's songs in the cabin (her choice for where you are). */
   playArtist(name, ids) {
+    if (this.station88) return false;
     if (!ids || !ids.length) return false;
     if (!this.frame) this.warmUp(); if (!this.frame) return false;
     this.power = true; this.artist = name; this.forcedLocal = null; this.fellBack = false; this.deck.stop(); this.title = '';
@@ -248,12 +254,13 @@ export class CarRadio {
     return true;
   }
   tune(delta) {
+    if (this.station88) { this._static(); return; } // it's on every station
     this.artist = null;
     const list = this.stations(); if (!list.length) return;
     this.station = ((this.station || 0) + delta + list.length) % list.length; this.power = true; this.title = '';
     this._static(); this._apply();
   }
-  togglePower() { this.power = !this.power; this.artist = null; if (this.power) { this._static(); this._apply(); } else { this.deck.stop(); this.cmd('pauseVideo'); } }
+  togglePower() { if (this.station88) { globalThis.BBStation.power(false); this.power = false; return; } if (globalThis.BBStation && !this.power) { globalThis.BBStation.power(true); this.power = true; return; } this.power = !this.power; this.artist = null; if (this.power) { this._static(); this._apply(); } else { this.deck.stop(); this.cmd('pauseVideo'); } }
   _apply() {
     const st = this.stations()[this.station]; if (!st) return;
     this.deck.stop();
@@ -264,6 +271,7 @@ export class CarRadio {
   updateInCar(dt, speed, muted) {
     this.oledT = (this.oledT || 0) - dt; this.oledClock = (this.oledClock || 0) + dt;
     if (this.oled && this.oledT <= 0) { this.oledT = 0.12; this._drawOLED(this.oledClock); }
+    if (this.station88) return this.hush();
     const st = this.stations()[this.station || 0];
     if (!this.power || muted || !st) { this.deck.stop(); if (this.frame && this.vol !== 0) { this.cmd('setVolume', [0]); this.vol = 0; } return; }
     const v = Math.min(100, Math.round(62 * (1 + Math.min(1, speed / 50) * 0.38) * 0.85));
@@ -279,6 +287,7 @@ export class CarRadio {
   }
   /** Head-unit text for the HUD: frequency, station, now playing. */
   headUnit() {
+    if (this.station88) return { freq: '88.8 FM', name: 'SEXCHUN 8 · MANDINGO WAVE', now: globalThis.BBStation.label, on: true };
     const st = this.stations()[this.station || 0]; if (!st) return null;
     const local = this.forcedLocal || (st.kind === 'yt' && this.fellBack);
     const now = !this.power ? 'RADIO OFF — [R] POWER' : local ? (this.forcedLocal === 'files' && !this.deck.hasFiles ? 'NO FILES — LOAD MP3s IN THE PAUSE MENU' : (this.deck.nowPlaying || 'KC BEAT')) : (this.ytState === 1 ? (this.title || 'NOW PLAYING') : this.fellBack ? 'YOUTUBE BLOCKED — KC BEAT' : 'TUNING…');

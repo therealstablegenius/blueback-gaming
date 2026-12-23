@@ -56,6 +56,7 @@ export class Player {
   }
   cmd(func, args = []) { if (!this.frame) return; if (!this.ready) { this.queue.push([func, args]); return; } this.frame.contentWindow?.postMessage(JSON.stringify({ event: 'command', func, args, id: 'bb-player', channel: 'widget' }), YT); }
   play(i = this.at) {
+    globalThis.BBStation?.power(false); // you picked your own song
     this.frameUp(); this.at = i; this.dead.delete(i); this.live = ''; this.note = ''; this.on = true; this.queue = []; const t = this.list[i];
     if (t.list) this.cmd('loadPlaylist', [{ list: t.list, listType: 'playlist', index: 0 }]); else this.cmd('loadVideoById', [t.id]);
     this.cmd('unMute'); this.cmd('setVolume', [this.volume]); this.cmd('playVideo'); this.keep(); this.draw();

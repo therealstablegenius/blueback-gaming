@@ -345,7 +345,7 @@ function toast(text) { const el = $('event-toast'); el.textContent = text; el.hi
 // Ezmerelda rides with you when you drive: turn-by-turn, police warnings, your name (ez-copilot.js)
 /** Ezmerelda picks the music for this city when you get in a car (at most every 3 minutes). */
 function ezDJ() {
-  if (!radio.power || radio.mutedInCar || audio.muted) return false;
+  if (globalThis.BBStation?.on || !radio.power || radio.mutedInCar || audio.muted) return false;
   const now = performance.now(); if (now - (state.ezDjAt ?? -1e9) < 180000) return false;
   const a = ARTISTS[pickFor(CITY.id)]; if (!a || !radio.playArtist(a.name, a.ids)) return false;
   state.ezDjAt = now; ez.dj(a.name); return a.name;
