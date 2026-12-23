@@ -327,7 +327,7 @@ function spawn(c, ps, far) {
 const TROOPER_MILES = [9.5, 23, 41.5, 56, 72.5, 90.5, 108, 121.5, 137.5, 152, 168.5, 186, 201.5, 215.5, 233.5, 243.5];
 const troopers = TROOPER_MILES.map((m, i) => { const mesh = makeTrooper(); scene.add(mesh); return { mesh, home: m * S, s: m * S, r: 3.6, dir: i % 2 ? 1 : -1, v: 0, state: 'parked' }; });
 const nightLight = NIGHT ? createNightLight({ THREE, scene, max: traffic.length + troopers.length, small: coarse || params.has('touch') }) : null; nightLight?.towns(sites, towns.map((t) => t.g));
-const fleet = createFleet({ THREE, NIGHT, scene, traffic, troopers, colors: COLORS, sun: sunShadow, glow: nightLight && { light: nightLight, time: () => st.time, own(light) { if (player && !kit) light.ahead(player.matrixWorld, st.veh === 'bike' ? 1.05 : 2.31); if (player && !st.model) { const bike = st.veh === 'bike'; light.own(player.matrixWorld, bike ? -1 : -2.35, (bike ? playerBike : playerCar).braking); } } } }); // what they look like (i70-fleet.js)
+const fleet = createFleet({ THREE, NIGHT, scene, traffic, troopers, colors: COLORS, sun: sunShadow, glow: nightLight && { light: nightLight, time: () => st.time, own(light) { if (player && !kit) light.ahead(player.matrixWorld, st.veh === 'bike' ? 1.05 : 2.31); if (player && !st.model) { const bike = st.veh === 'bike'; light.own(player.matrixWorld, bike ? -1 : -2.35, (bike ? playerBike : playerCar).braking, bike); } } } }); // what they look like (i70-fleet.js)
 scene.onBeforeRender = (_r, _s, cam) => fleet.update(cam); // whatever camera draws, just before it draws
 
 /* ---------------- audio: engine, radar detector, siren */
