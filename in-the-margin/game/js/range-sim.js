@@ -9,7 +9,7 @@
 // has NOT been run/executed yet; this integration is source-text work, statically
 // syntax-checked only, pending his run approval. See BUILD-REPORT.md.
 // ============================================================================
-import * as THREE from "three";
+import * as THREE from "./three.module.js";
 
 // ----------------------------------------------------------------------------
 // 1. DETERMINISTIC NOISE & MANDINGO OROGRAPHIC TERRAIN KERNEL (from the kit)

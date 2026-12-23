@@ -11,7 +11,7 @@
 // uniforms, same flow/foam math, same radial-wisp alpha — laid out as clean
 // multi-line template literals. Flagged in BUILD-REPORT.md.
 // ============================================================================
-import * as THREE from 'three';
+import * as THREE from './three.module.js';
 
 export class MandingoEcosystem {
   constructor(scene, terrainField) {

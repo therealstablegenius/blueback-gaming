@@ -5,7 +5,7 @@
 // supplied code. Statically syntax-checked only. See BUILD-REPORT.md.
 // ============================================================================
 // MandingoRappelController.js
-import * as THREE from 'three';
+import * as THREE from './three.module.js';
 
 export class MandingoRappelController {
   constructor(scene, terrainField, audioEngine) {

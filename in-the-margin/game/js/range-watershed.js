@@ -1,5 +1,5 @@
 // MandingoExpandedWatershedAndFauna.js
-import * as THREE from 'three';
+import * as THREE from './three.module.js';
 
 export class MandingoExpandedWatershedAndFauna {
   constructor(scene, terrainField) {

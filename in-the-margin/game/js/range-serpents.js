@@ -1,5 +1,5 @@
 // MandingoJungleSerpents.js
-import * as THREE from 'three';
+import * as THREE from './three.module.js';
 
 export class MandingoJungleSerpents {
   constructor(scene, terrainField, audioEngine = null) {

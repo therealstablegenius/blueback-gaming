@@ -5,7 +5,7 @@
 // supplied code. Statically syntax-checked only. See BUILD-REPORT.md.
 // ============================================================================
 // MandingoWeatherCycle.js
-import * as THREE from 'three';
+import * as THREE from './three.module.js';
 
 export class MandingoWeatherCycle {
   constructor(scene, terrainMat, audioEngine) {
