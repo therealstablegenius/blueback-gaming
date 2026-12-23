@@ -622,3 +622,85 @@ ldn-king_james_ct,7CC71BAF-C9EA-4B52-BD41-DCCDE81CACF9,King James Court,Kansas C
 ldn-whitehall_gdns,87EB075C-8408-43CB-A615-A1184B94B1BE,Whitehall Gardens,Kansas City Werewolf in London,OS restricted local access road,51.50443741,-0.12571416,144.818,329.611
 ldn-pear_pl,181AFFAA-FB26-410F-BCEF-3CC634AC39A8,Pear Place,Kansas City Werewolf in London,OS restricted local access road,51.50241309,-0.11053154,1198.937,554.834
 ldn-station_approach,D4768678-CBEA-402F-AD81-254A75643F88,Station Approach,Kansas City Werewolf in London,OS local access road,51.50357927,-0.11210273,1089.850,425.086
+ldn-albert_embankment,27747143,Albert Embankment,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5003747,-0.1200103,540.833,781.621
+ldn-andrews_crosse,773892164,Andrew's Crosse,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5143764,-0.1112941,1145.993,-776.180
+ldn-bow_churchyard,4223930,Bow Churchyard,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5140010,-0.0937124,2366.677,-734.414
+ldn-brick_ct,24858856,Brick Court,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5128813,-0.1116293,1122.720,-609.838
+ldn-brinton_walk,725999019,Brinton Walk,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5048142,-0.1030788,1716.375,287.691
+ldn-bucklersbury_passage,4211225,Bucklersbury Passage,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5135141,-0.0906602,2578.589,-680.242
+ldn-bush_house_arcade,161485174,Bush House Arcade,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5125374,-0.1170742,744.684,-571.577
+ldn-charlie_chaplin_walk,77871209,Charlie Chaplin Walk,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5061108,-0.1145283,921.444,143.434
+ldn-christine_schwarzman_square,1364036175,Christine Schwarzman Square,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5074278,-0.1147907,903.226,-3.093
+ldn-clive_steps,1172590383,Clive Steps,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5022819,-0.1293284,-106.116,569.429
+ldn-cloister_walk,245703052,Cloister Walk,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5068706,-0.0736446,3759.970,58.900
+ldn-crosby_square,916789860,Crosby Square,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5143799,-0.0824901,3145.833,-776.570
+ldn-custom_house_walkway,3978925,Custom House Walkway,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5083892,-0.0813313,3226.288,-110.056
+ldn-doby_ct,4223953,Doby Court,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5113951,-0.0934261,2386.555,-444.487
+ldn-empire_square_s,71246813,Empire Square South,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.4998947,-0.0909619,2557.642,835.024
+ldn-falcon_ct,475397698,Falcon Court,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5138012,-0.1100196,1234.480,-712.185
+ldn-falcon_point_piazza,29099651,Falcon Point Piazza,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5079059,-0.1022971,1770.648,-56.285
+ldn-fellmongers_path,448739037,Fellmonger's Path,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5004130,-0.0783895,3430.535,777.359
+ldn-festival_ter,225029297,Festival Terrace,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5053658,-0.1167378,768.040,226.321
+ldn-fish_wharf,625517745,Fish Wharf,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5089329,-0.0869626,2835.311,-170.547
+ldn-fishermans_hall_wharf,160402532,Fisherman's Hall Wharf,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5090467,-0.0885998,2721.641,-183.209
+ldn-floral_ct,620201368,Floral Court,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5117790,-0.1251482,184.113,-487.199
+ldn-french_ordinary_ct,4255362,French Ordinary Court,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5116411,-0.0786264,3414.087,-471.856
+ldn-fruiterers_passage,3978949,Fruiterers Passage,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5098368,-0.0936836,2368.677,-271.113
+ldn-garden_ct,24858864,Garden Court,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5123364,-0.1119142,1102.940,-549.214
+ldn-glade_path,987674730,Glade Path,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.4992863,-0.1045640,1613.259,902.714
+ldn-globe_view_walkway,1156938974,Globe View Walkway,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5103414,-0.0959981,2207.983,-327.254
+ldn-golden_jubilee_bridges,4254120,Golden Jubilee Bridge | Golden Jubilee Bridges,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5057589,-0.1180839,674.582,182.585
+ldn-grants_quay_wharf,3978930,Grant's Quay Wharf,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5086310,-0.0853988,2943.884,-136.959
+ldn-guys_courtyard,1072315296,Guy’s Courtyard,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5045177,-0.0879907,2763.931,320.679
+ldn-hamilton_square,32738955,Hamilton Square,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5019386,-0.0872626,2814.482,607.624
+ldn-hare_pl,778797467,Hare Place,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5140668,-0.1092609,1287.156,-741.735
+ldn-hays_gap,965146199,Hay's Gap,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5063468,-0.0838965,3048.188,117.177
+ldn-herberts_passage,1291379381,Herbert's Passage,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5103705,-0.1208408,483.172,-330.492
+ldn-horsleydown_old_stairs,26364897,Horsleydown Old Stairs,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5040771,-0.0756154,3623.139,369.699
+ldn-kings_bench_walk,24858455,King's Bench Walk,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5133302,-0.1092732,1286.302,-659.782
+ldn-maggie_blakes_cause,44048201,Maggie Blake's Cause,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5038871,-0.0749981,3665.997,390.838
+ldn-maidstone_buildings_mews,697650643,Maidstone Buildings Mews,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5037942,-0.0914623,2522.900,401.174
+ldn-mccoid_way,31765739,McCoid Way,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.4998951,-0.0989277,2004.583,834.980
+ldn-middle_yard,23000216,Middle Yard,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5055331,-0.0851810,2959.006,207.708
+ldn-millennium_brg,3713268,Millennium Bridge,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5081386,-0.0985541,2030.521,-82.175
+ldn-millennium_courtyard,1370727590,Millennium Courtyard,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5065455,-0.0893797,2667.493,95.070
+ldn-mitre_square,4551645,Mitre Square,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5139258,-0.0777322,3476.171,-726.047
+ldn-mulvaney_way,235600724,Mulvaney Way,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5011761,-0.0862991,2881.377,692.459
+ldn-new_palace_yard,1083743487,New Palace Yard,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5006137,-0.1261599,113.871,755.030
+ldn-odhams_walk,32984563,Odhams Walk,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5139410,-0.1245616,224.840,-727.738
+ldn-old_billingsgate_walk,3978928,Old Billingsgate Walk,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5084340,-0.0837119,3061.005,-115.041
+ldn-old_union_yard_arches,499078791,Old Union Yard Arches,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5036299,-0.1018262,1803.342,419.454
+ldn-old_watermens_walk,3978927,Old Watermen's Walk,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5086310,-0.0853988,2943.884,-136.959
+ldn-outer_temple,29206494,Outer Temple,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5131521,-0.1121530,1086.360,-639.967
+ldn-oystergate_walk,164931114,Oystergate Walk,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5090517,-0.0895720,2654.142,-183.765
+ldn-pauls_walk,31571897,Paul's Walk,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5108544,-0.1002764,1910.943,-384.330
+ldn-peabody_square,376583672,Peabody Square,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5002726,-0.1051036,1575.794,792.980
+ldn-popes_head_alley,1342939709,Popes Head Alley,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5132667,-0.0878348,2774.755,-652.717
+ldn-rochester_walk,714062919,Rochester Walk,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5056896,-0.0906840,2576.937,190.296
+ldn-rotherham_walk,31571910,Rotherham Walk,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5046156,-0.1040379,1649.785,309.787
+ldn-southbank_centre_square,46250963,Southbank Centre Square,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5057784,-0.1160244,817.571,180.416
+ldn-st_martins_courtyard,194374612,St Martin's Courtyard,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5126871,-0.1263254,102.380,-588.232
+ldn-st_olaf_stairs,45114505,St Olaf Stairs,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5063091,-0.0867709,2848.620,121.371
+ldn-st_bride_st,31424681,St. Bride Street,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5144259,-0.1046021,1610.613,-781.687
+ldn-steelyard_passage,3978944,Steelyard Passage,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5094585,-0.0917253,2504.640,-229.025
+ldn-sugar_quay_walk,3978922,Sugar Quay Walk,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5079613,-0.0791055,3380.824,-62.449
+ldn-the_arches,4256532,The Arches,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5081516,-0.1239403,267.976,-83.621
+ldn-three_barrels_walk,46115625,Three Barrels Walk,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5098312,-0.0936587,2370.406,-270.490
+ldn-three_cranes_walk,3978947,Three Cranes Walk,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5096242,-0.0925200,2449.465,-247.460
+ldn-tower_brg_piazza,42878127,Tower Bridge Piazza,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5042395,-0.0768328,3538.616,351.631
+ldn-tower_vaults,55306650,Tower Vaults,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5089967,-0.0788171,3400.847,-177.646
+ldn-vintners_ct,4256736,Vintner's Court,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5109104,-0.0936967,2367.767,-390.560
+ldn-walbrook_wharf,205630522,Walbrook Wharf,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5094463,-0.0919033,2492.282,-227.667
+ldn-watergate_walk,4254119,Watergate Walk,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5078514,-0.1232985,312.536,-50.222
+ldn-webber_row_estate,52823942,Webber Row Estate,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5011030,-0.1063580,1488.702,700.591
+ldn-wheeler_way,539534598,Wheeler Way,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5012524,-0.0921435,2475.605,683.970
+stl-poplar_st_brg,TIGERweb 2:1102216606625,Poplar St Brg,St. Louis | The River Ledger,v15-positive-length-source-overlap,38.6199670,-90.1897750,585.575,1235.857
+stl-stan_musial_veterans_memorial_brg,TIGERweb 2:1105321010850,Stan Musial Veterans Memorial Brg,St. Louis | The River Ledger,v15-positive-length-source-overlap,38.6434460,-90.1869140,834.695,-1370.510
+como-providence_walkway,TIGERweb 8:110687389523,Providence Walkway,Columbia | The Ash Ledger,v15-positive-length-source-overlap,38.9558380,-92.3354750,-734.660,-481.581
+como-moore_walkway,TIGERweb 8:110687386289,Moore Walkway,Columbia | The Ash Ledger,v15-positive-length-source-overlap,38.9545930,-92.3304890,-302.446,-343.368
+como-allen_walkway,TIGERweb 8:110687385928,Allen Walkway,Columbia | The Ash Ledger,v15-positive-length-source-overlap,38.9542380,-92.3366830,-839.376,-303.958
+como-bryant_walkway,TIGERweb 8:110687386636,Bryant Walkway,Columbia | The Ash Ledger,v15-positive-length-source-overlap,38.9547400,-92.3376560,-923.721,-359.687
+como-fisher_walkway,TIGERweb 8:110687386785,Fisher Walkway,Columbia | The Ash Ledger,v15-positive-length-source-overlap,38.9545450,-92.3288830,-163.229,-338.039
+jc-short_st,TIGERweb 8:110330594543,Short St,Jefferson City | The Walls Ledger,v15-positive-length-source-overlap,38.5682650,-92.1550160,1392.839,991.851
+jc-taylor_dr,TIGERweb 8:1102148511146,Taylor Dr,Jefferson City | The Walls Ledger,v15-positive-length-source-overlap,38.5651900,-92.1694400,135.938,1333.199
+jc-stadium_blvd,TIGERweb 8:1104475062155,Stadium Blvd,Jefferson City | The Walls Ledger,v15-positive-length-source-overlap,38.5650000,-92.1869743,-1391.994,1354.291

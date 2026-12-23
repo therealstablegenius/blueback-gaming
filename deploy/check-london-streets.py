@@ -12,7 +12,9 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 SERVER = runpy.run_path(str(ROOT / "deploy/check-audio.py"))["SERVER"]
 source = (ROOT / "axiom0-casino/floor/truth-ave-atlas.js").read_text()
-batch = source.split("// v4 surface approaches, within the existing London coverage box.\n")[1].split("\n];")[0]
+batch = source.split("// v4 surface approaches, within the existing London coverage box.\n")[1].split(
+    "  // v8 bounded London public surface roads.\n", 1
+)[0]
 ways = [json.loads(line.strip().rstrip(",")) for line in batch.splitlines() if line.strip()]
 assert len({way[0] for way in ways}) == len(ways) == 64
 points = []

@@ -346,7 +346,9 @@ const COMO = makeCity({
     shops: [
       { kind: 'gas', name: "HOWARD'S GAS & GO", sub: 'UNLEADED · DIESEL · COLD DRINKS', howard: 'Same Howard as St. Louis. I drive fast between stations.', lat: 38.9560, lon: -92.3310 },
       { kind: 'corner', name: 'CAMPUS CORNER STOP', sub: 'RAMEN · ENERGY DRINKS · OPEN LATE', howard: 'Finals week, I sell coffee by the gallon. I also ring it up. Only one of me.', lat: 38.9490, lon: -92.3220 },
-      { kind: 'liquor', name: 'TIGER SPIRITS', sub: 'BEER · WINE · ID REQUIRED', howard: 'I card everybody. Even me.', lat: 38.9545, lon: -92.3200 },
+      // The source-mapped Melbourne St centreline is -92.3200 here. Keep the fictional shop on the east curb,
+      // not in the walking/driving lane; the visible placement remains an approximation, not a surveyed address.
+      { kind: 'liquor', name: 'TIGER SPIRITS', sub: 'BEER · WINE · ID REQUIRED', howard: 'I card everybody. Even me.', lat: 38.9545, lon: -92.31985 },
     ],
   },
 });
@@ -446,7 +448,9 @@ const JC = makeCity({
       { kind: 'pizza', name: 'STATEHOUSE SLICE', sub: 'BY THE SLICE · LATE SESSION', eat: 'a statehouse slice', heal: 35, lat: 38.5762, lon: -92.1690 },
     ],
     shops: [
-      { kind: 'gas', name: "HOWARD'S GAS & GO", sub: 'UNLEADED · DIESEL · COLD DRINKS', howard: 'Capitol traffic all session. I pump, I ring, I squeegee.', lat: 38.5735, lon: -92.1650 },
+      // Keep the fictional station clear of the source-mapped E Capitol Ave / Marshall St junction.
+      // This remains an approximate storefront position, not a surveyed address.
+      { kind: 'gas', name: "HOWARD'S GAS & GO", sub: 'UNLEADED · DIESEL · COLD DRINKS', howard: 'Capitol traffic all session. I pump, I ring, I squeegee.', lat: 38.5736078, lon: -92.1648621 },
       { kind: 'corner', name: 'CAPITOL CORNER STOP', sub: 'SNACKS · LOTTO · PAPERS', howard: 'Every lawmaker buys gum here. I sell all of it myself.', lat: 38.5770, lon: -92.1720 },
       { kind: 'liquorlaw', name: 'LAST CALL LIQUOR', sub: 'BEER · WINE · SPIRITS', upstairs: 'UNCONTESTED · DIVORCE LAW · 2ND FL', howard: 'Liquor on the ground floor, lawyer up top. I do both shifts.', lat: 38.5750, lon: -92.1580 },
     ],
