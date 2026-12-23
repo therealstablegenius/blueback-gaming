@@ -113,3 +113,30 @@ body.cockpit #es-gps { bottom: 64px; }
 .es-tv-frame { position: fixed; left: 0; top: 0; width: 640px; height: 360px; border: 0; transform-origin: 0 0; z-index: 6; pointer-events: none; background: #000; }
 .es-tv-frame[hidden] { display: none; }
 .es-tv-frame.away { opacity: 0; }
+
+/* Ground controls stay clear of the rider, local weather and imagery attribution. */
+.es-prompt, #es-gallop { color: var(--ink); min-height: 46px; }
+#es-gallop, body.touch #es-hud.riding .es-prompt {
+  position: fixed; right: max(14px, env(safe-area-inset-right)); left: auto; transform: none;
+  bottom: max(64px, env(safe-area-inset-bottom)); z-index: 11; width: 116px;
+  padding: 10px; border: 1px solid var(--gold); border-radius: 12px; background: var(--panel);
+  font: 700 15px system-ui; cursor: pointer; touch-action: manipulation;
+}
+#es-gallop { bottom: calc(max(64px, env(safe-area-inset-bottom)) + 56px); }
+#es-gallop[aria-pressed="true"] { background: var(--gold); color: #15100a; box-shadow: inset 0 0 0 3px #15100a; }
+#es-gallop[aria-pressed="true"]::before { content: '✓ ' / ''; }
+#es-gallop:focus-visible, .es-prompt:focus-visible { outline: 3px solid white; outline-offset: 3px; }
+body:not(.ph-on):has(#es-hud:not([hidden])) > .bb-kcsky {
+  bottom: 30px !important; max-width: 95vw; overflow: hidden; text-overflow: ellipsis;
+}
+body:not(.ph-on) #es-help { bottom: 62px; }
+body:not(.touch) #es-hud.riding .es-prompt { left: auto; right: 12px; bottom: 104px; transform: none; }
+body:not(.ph-on) #es-credit { max-width: 94vw; padding: 2px 6px; background: var(--panel); color: #cbd5e1; }
+body:not(.ph-on):has(#es-hud.riding:not([hidden])) > #es-toast {
+  top: 12px; left: auto; right: 12px; transform: none; width: min(380px, 40vw);
+  background: var(--panel); color: #ffe2a6; border: 1px solid rgba(245,185,66,.5);
+  font-size: 14px; pointer-events: none;
+}
+@media (max-width: 920px) {
+  body:not(.ph-on):has(#es-hud.riding:not([hidden])) > #es-toast { top: 136px; width: min(370px, 84vw); }
+}

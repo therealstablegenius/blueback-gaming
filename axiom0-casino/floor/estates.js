@@ -10,6 +10,7 @@
  *  ONLINE  the shared sky: other players' jets and walkers with name tags, plus COMMS (text, quick calls,
  *          pins, opt-in proximity voice) — see bb-chat.js.
  */
+import { HubLink } from './hub-link.js';
 import { createJukebox, pickFor } from './bb-music.js';
 import { farmOf, doCheck, eggsFor, mood, farmHalf, CHECKS, CHECK_ICON, CHECK_LABEL, cellAt, workCell, nextWork, FIELD } from './estate-farm.js';
 import { buildField, buildTractor } from './estate-farm-world.js';
@@ -138,7 +139,7 @@ function walk(dt) {
   if (st.wagon) { driveWagon(dt, f, r, run); interactions(b); return; }
   if (st.tractor) { driveTractor(dt, f, r, run); interactions(b); return; }
   const br = me.horse ? BREEDS[me.horse.userData.breed] : null;
-  const sp = br ? (run ? br.gallop : br.walk * 1.6) : (run ? 5.5 : 2.4);
+  const sp = br ? (run || touchGallop ? br.gallop : br.walk * 1.6) : (run ? 5.5 : 2.4);
   const fx = Math.sin(me.camYaw), fz = Math.cos(me.camYaw), rx = -fz, rz = fx;
   let vx = (fx * f + rx * r), vz = (fz * f + rz * r); const n = Math.hypot(vx, vz) || 1; vx /= n; vz /= n;
   me.speed += ((mag > 0.05 ? mag * sp : 0) - me.speed) * Math.min(1, dt * (br ? 2.5 : 8)); // horses build up speed
@@ -172,7 +173,9 @@ function interactions(b) {
   near = best; const p = $('es-prompt');
   if (!best) { p.hidden = true; return; }
   const lbl = best.kind === 'garage' ? `${best.label} ${b.e.city} (${CITY_GAME[b.e.id]})` : best.kind === 'plane' ? `Fly the ${AIRCRAFT[best.plane].name} (${AIRCRAFT[best.plane].kind})` : best.label;
-  p.textContent = `${coarse ? 'TAP' : 'E'} — ${lbl}`; p.hidden = false;
+  const text = best.kind === 'dismount' ? (coarse ? 'Dismount' : 'E · Dismount') : `${coarse ? 'TAP' : 'E'} — ${lbl}`;
+  if (p.textContent !== text) p.textContent = text;
+  p.hidden = false;
 }
 function use() {
   const b = estates[st.estate]; if (!near || !b) return;
@@ -251,15 +254,39 @@ function landSounds(dt) {
 st.loose = []; st.pets = [];
 function toWorld(h, b) { if (h.parent === scene) return; const w = new THREE.Vector3(); h.getWorldPosition(w); b.root.remove(h); h.position.copy(w); scene.add(h); h.userData.away = true; }
 function toHome(h, b) { if (h.parent === b.root) return; scene.remove(h); h.position.set(h.position.x - b.e.x, 0, h.position.z - b.e.z); b.root.add(h); h.userData.away = false; h.userData.ridden = false; h.userData.walking = false; h.userData.wait = 3; }
+// Map a touch toggle to the same mounted speed as Shift, without latching a keyboard key.
+const gallopButton = $('es-gallop');
+let touchGallop = false;
+function setGallop(on) {
+  touchGallop = on;
+  gallopButton.setAttribute('aria-pressed', String(on));
+}
+if (coarse) {
+  gallopButton.addEventListener('click', () => {
+    if (st.mode === 'estate' && me.horse) setGallop(!touchGallop);
+  });
+  const releaseGallop = () => { if (touchGallop) setGallop(false); };
+  addEventListener('touchcancel', releaseGallop, { passive: true });
+  addEventListener('blur', releaseGallop);
+  addEventListener('pagehide', releaseGallop);
+  document.addEventListener('visibilitychange', () => { if (document.hidden) releaseGallop(); });
+}
 function mount(h, b) {
   if (b) toWorld(h, b); h.userData.ridden = true; me.horse = h; me.speed = 0; saddleHorse(h,true);
   me.x = h.position.x; me.z = h.position.z; me.yaw = h.rotation.y; me.camYaw = me.yaw;
   const br = BREEDS[h.userData.breed];
-  toast(`Up on ${h.userData.name === br.name ? 'the ' + br.name : h.userData.name}. Shift to ${br.role === 'pull' ? 'get her moving' : 'gallop'} (${Math.round(br.gallop * 2.237)} mph), E to get down. Ride anywhere — the land is real.`, 4500);
+  $('es-hud').classList.add('riding');
+  setGallop(false);
+  gallopButton.hidden = !coarse;
+  const hint = coarse ? 'Drag on the left to ride. Tap Gallop to change pace.' : 'WASD to ride. Hold Shift to gallop.';
+  toast(`${h.userData.name} · ${Math.round(br.gallop * 2.237)} mph max. ${hint}`, 4500);
 }
 function nearestOwnEstate(x, z) { let best = null, d0 = 1e12; for (const b of Object.values(estates)) { const d = Math.hypot(x - b.e.x, z - b.e.z); if (d < d0) { d0 = d; best = b; } } return { b: best, d: d0 }; }
 function dismount() {
   const h = me.horse; if (!h) return; me.horse = null; me.speed = 0; h.userData.ridden = false; saddleHorse(h,false); resetSeatedRider(me.mesh);
+  $('es-hud').classList.remove('riding');
+  gallopButton.hidden = true;
+  setGallop(false);
   const { b, d } = nearestOwnEstate(h.position.x, h.position.z);
   if (b && d < 400 && b.horses.includes(h)) { toHome(h, b); toast(`${h.userData.name} trots back to the paddock.`); }
   else { st.loose.push(h); toast(`You left ${h.userData.name} here. Come back and press E to ride again.`, 3500); }
@@ -786,6 +813,7 @@ function autosave() {
   });
 }
 function openMenu() {
+  if (touchGallop) setGallop(false);
   if (st.mode === 'flight') { st.paused = !st.paused; toast(st.paused ? 'Paused — Esc to resume. Your flight is saved.' : 'Resumed.'); autosave(); return; }
   autosave(); renderMenu(); $('es-menu').hidden = !$('es-menu').hidden;
 }
@@ -877,15 +905,18 @@ thrSlider.el.addEventListener('input', () => { thrSlider.dragging = true; thrSli
 thrSlider.el.addEventListener('change', () => { thrSlider.dragging = false; });
 
 /* ---------------- the shared sky: other players + comms ---------------- */
-const net = { ws: null, id: null, remote: new Map(), lastSent: 0, retry: 1500 };
-function netConnect() {
-  try { net.ws = new WebSocket((location.protocol === 'https:' ? 'wss://' : 'ws://') + location.host + '/truth-ave/ws?city=sky'); } catch { return; }
-  net.ws.onopen = () => { net.retry = 1500; const s = loadSave(); netSend({ t: 'hello', rid: /^[a-f0-9]{24}$/.test(s.rid || '') ? s.rid : '', name: s.callsign || `Pilot ${CALLSIGN.slice(-3)}`, char: 'marcus', role: 'runner', b: false, deeds: deeds().owned }); };
-  net.ws.onmessage = (ev) => netReceive(ev.data);
-  net.ws.onclose = () => { for (const r of net.remote.values()) scene.remove(r.mesh); net.remote.clear(); setTimeout(netConnect, net.retry = Math.min(20000, net.retry * 2)); };
-  net.ws.onerror = () => {};
-}
-const netSend = (m) => { if (window.Estates?.netSent) window.Estates.netSent.push(m); if (net.ws && net.ws.readyState === 1) try { net.ws.send(JSON.stringify(m)); } catch { /* */ } };
+const net = { id: null, remote: new Map(), lastSent: 0 };
+const sky = new HubLink('/truth-ave/ws?city=sky', 'runners', netReceive, () => {
+  net.id = null;
+  for (const r of net.remote.values()) scene.remove(r.mesh);
+  net.remote.clear();
+});
+const netSend = (m) => {
+  // Bound the diagnostic history during long sessions, even when the hub is down.
+  const recent = window.Estates?.netSent;
+  if (recent) { if (recent.length >= 128) recent.shift(); recent.push(m); }
+  sky.send(m);
+};
 function nameTag(text) {
   const c = document.createElement('canvas'), g = c.getContext('2d'); g.font = '700 34px system-ui'; const w = Math.ceil(g.measureText(text).width) + 28; c.width = w; c.height = 50; g.font = '700 34px system-ui';
   g.fillStyle = 'rgba(7,8,12,.78)'; g.fillRect(0, 0, w, 50); g.fillStyle = '#38e8ff'; g.textBaseline = 'middle'; g.fillText(text, 14, 27);
@@ -896,10 +927,13 @@ function remoteMesh(r) {
   const tag = nameTag(r.name); tag.position.y = flying ? 5 : 2.25; if (flying) tag.scale.multiplyScalar(4); mesh.add(tag); mesh.userData.k = r.k; scene.add(mesh); return mesh;
 }
 function netAdd(r) { if (r.id === net.id || net.remote.has(r.id)) return; net.remote.set(r.id, { ...r, tx: r.x, ty: r.y, tz: r.z, tyaw: r.yaw, mesh: remoteMesh(r) }); }
-function netReceive(raw) {
-  let m; try { m = JSON.parse(raw); } catch { return; }
+function netReceive(m) {
   if (['chat', 'chat-denied', 'ping', 'voice', 'ptt', 'rtc'].includes(m.t)) { const p = net.remote.get(m.id || m.from); comms.handle(m, p ? p.mesh : null); return; }
-  if (m.t === 'welcome') { net.id = m.id; (m.runners || []).forEach(netAdd); }
+  if (m.t === 'welcome') {
+    net.id = m.id;
+    const s = loadSave(); netSend({ t: 'hello', rid: /^[a-f0-9]{24}$/.test(s.rid || '') ? s.rid : '', name: s.callsign || `Pilot ${CALLSIGN.slice(-3)}`, char: 'marcus', role: 'runner', b: false, deeds: deeds().owned });
+    m.runners.forEach(netAdd);
+  }
   else if (m.t === 'join') { netAdd(m.r); comms.sys(`${m.r.name} is in the sky.`); }
   else if (m.t === 'leave') { comms.handle(m); const p = net.remote.get(m.id); if (p) { scene.remove(p.mesh); net.remote.delete(m.id); } }
   else if (m.t === 'pos') { const p = net.remote.get(m.id); if (p) { Object.assign(p, { tx: m.x, ty: m.y, tz: m.z, tyaw: m.yaw, s: m.s }); if (p.k !== m.k) { p.k = m.k; const at = p.mesh.position.clone(); scene.remove(p.mesh); p.mesh = remoteMesh(p); p.mesh.position.copy(at); } } }
@@ -922,12 +956,12 @@ function netUpdate(dt) {
   }
 }
 const comms = createChat({
-  send: (m) => { if (!net.ws || net.ws.readyState !== 1) { if (m.t === 'chat' || m.t === 'ping') comms.sys('Offline — nobody in the sky to hear you yet.'); return; } netSend(m); },
+  send: (m) => { if (!sky.online) { if (m.t === 'chat' || m.t === 'ping') comms.sys('Offline — nobody in the sky to hear you yet.'); return; } netSend(m); },
   myId: () => net.id, me: () => (st.mode === 'flight' && jet ? { x: jet.pos.x, z: jet.pos.z } : st.mode === 'estate' ? { x: me.x, z: me.z } : null),
   players: () => { const m = new Map(); for (const [id, p] of net.remote) m.set(id, { name: p.name, x: p.tx, z: p.tz, voice: !!p.voice, k: K_PLANE[p.k] ? 1 : p.k, mesh: p.mesh }); return m; },
   world: 'sky', scene, title: 'pilots and neighbours', bottom: 340,
 });
-if (!params.has('offline')) netConnect();
+if (!params.has('offline')) sky.connect();
 
 /* ---------------- Inside the house: four floors, every room, MF DOOM on every TV ---------------- */
 for (const b of Object.values(estates)) b.interact.push({ kind: 'house', label: 'Go inside the house', x: 0, z: 16.5, r: 4.5 });
@@ -1056,7 +1090,7 @@ function raidReceive(m) {
 }
 function raidFrame(dt) {
   if (fight.active && fight.cleared && raid.side === 'raider' && raid.waitT > 0) { raid.waitT -= dt; if (raid.waitT <= 0) netSend({ t: 'raid-clear' }); }
-  raidBtn.hidden = !(st.visitor && !fight.active && raidBtn.dataset.for === st.estate && net.ws && net.ws.readyState === 1);
+  raidBtn.hidden = !(st.visitor && !fight.active && raidBtn.dataset.for === st.estate && sky.online);
 }
 
 /* ---------------- GPS readout (every vehicle: the jet, you on foot or horseback) ---------------- */

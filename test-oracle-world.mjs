@@ -1,5 +1,6 @@
 // The Oracle world: stage queue rules, presence filters, Ezmerelda's readings, CSP, build.
 import test from 'node:test';
+import {runInNewContext} from 'node:vm';
 import assert from 'node:assert/strict';
 import {readFileSync, existsSync} from 'node:fs';
 import {join} from 'node:path';
@@ -80,7 +81,7 @@ test('floor policy allows the stage streams and queue sync, nothing else new', (
 
 test('the build ships the Oracle world modules, bloom and HLS', () => {
  const {out} = buildCasino();
- for (const f of ['walk.js', 'kc-world.js', 'casino-hall.js', 'sanctum.js', 'amphitheater.js', 'oracle-audio.js', 'ezmerelda-oracle.js', 'stage-queue.js', 'presence.js', 'postfx.js', 'hls.js'])
+ for (const f of ['walk.js', 'kc-world.js', 'casino-hall.js', 'sanctum.js', 'amphitheater.js', 'oracle-audio.js', 'ezmerelda-oracle.js', 'stage-queue.js', 'presence.js', 'hub-link.js', 'postfx.js', 'hls.js'])
   assert.ok(existsSync(join(out, 'casino-floor', f)), f);
  const fx = readFileSync(join(out, 'casino-floor', 'postfx.js'), 'utf8');
  assert.ok(fx.includes('./three.module.js') && !/from\s*"three"/.test(fx));
@@ -130,4 +131,77 @@ test('server and admin-panel preset lists are identical', async () => {
  const js = readFileSync('axiom0-casino/floor/stage-presets.js', 'utf8');
  const browser = new Function(js.replace('export const LIVE_LOCAL =', 'return'))();
  assert.deepEqual(JSON.parse(JSON.stringify(browser)), JSON.parse(JSON.stringify(LIVE_LOCAL)));
+});
+
+// Run the browser module with a deterministic clock, no network or player data.
+function hubFixture(roster = 'peers', initial = 2000) {
+ const sockets = [], timers = new Map(), messages = [];
+ let offline = 0, serial = 0;
+ class Socket {
+  constructor(url) { this.url = url; this.readyState = 1; this.sent = []; sockets.push(this); }
+  frame(message) { this.onmessage({data: JSON.stringify(message)}); }
+  send(data) { this.sent.push(JSON.parse(data)); }
+  close(code = 1000) { this.readyState = 3; this.onclose({code}); }
+ }
+ const source = readFileSync('axiom0-casino/floor/hub-link.js', 'utf8');
+ const Link = runInNewContext(source.replace('export class HubLink', 'class HubLink') + '\nHubLink', {
+  WebSocket: Socket, location: {protocol:'https:',host:'local.invalid'}, Math:{min: Math.min, random: () => 0.5},
+  setTimeout(fn, ms) { timers.set(++serial, {fn, ms}); return serial; },
+  clearTimeout(id) { timers.delete(id); }
+ });
+ const path = roster === 'peers' ? '/world/ws' : '/truth-ave/ws?city=sky';
+ const link = new Link(path, roster, m => messages.push(m), () => offline++, initial);
+ function advance(ms) {
+  assert.equal(timers.size, 1);
+  const [id, timer] = [...timers][0];
+  assert.equal(timer.ms, ms);
+  timers.delete(id); timer.fn();
+ }
+ return {link, sockets, timers, advance, messages, get offline() {return offline;}};
+}
+test('upgrades refused at capacity back off until admission and cannot replay actions', () => {
+ const {link, sockets, timers, advance, messages} = hubFixture();
+ link.connect();
+ for (const base of [2000,4000,8000,16000,24000,24000]) {
+  const ws = sockets.at(-1);
+  assert.equal(ws.url, 'wss://local.invalid/world/ws');
+  assert.equal(link.online, false);
+  ws.frame({t:'full'}); ws.close(1013);
+  link.send({t:'move'}); link.connect();
+  assert.deepEqual(ws.sent, []);
+  advance(base * 1.125);
+ }
+ assert.equal(sockets.length, 7);
+ const last = sockets.at(-1);
+ last.frame({t:'welcome',id:'new',peers:[]});
+ assert.equal(link.online, true);
+ assert.equal(timers.size, 0);
+ assert.deepEqual(last.sent, []);
+ link.send({t:'hello'});
+ assert.deepEqual(last.sent, [{t:'hello'}]);
+ assert.equal(messages.filter(m => m.t === 'full').length, 6);
+ last.close(1006); advance(2250);
+ link.disconnect(); assert.equal(timers.size, 0);
+});
+test('timed out, malformed and obsolete sockets cannot take over a live session', () => {
+ const f = hubFixture('runners',3000);
+ const {link, sockets, advance, timers, messages} = f;
+ link.connect(); link.connect();
+ assert.equal(sockets.length, 1);
+ const old = sockets[0];
+ old.onmessage({data:'not JSON'}); old.frame(null);
+ old.frame({t:'welcome',id:'bad',peers:[]});
+ assert.equal(link.online, false);
+ advance(12000); assert.equal(f.offline, 1);
+ advance(3375);
+ const current = sockets[1];
+ current.frame({t:'welcome',id:'new',runners:[]});
+ old.close(); old.frame({t:'welcome',id:'stale',runners:[]});
+ assert.equal(link.online, true);
+ assert.deepEqual(messages.map(m=>m.id), ['new']);
+ current.close(1006); link.disconnect();
+ assert.equal(timers.size,0);
+ link.connect(); link.disconnect();
+ assert.equal(timers.size,0);
+ assert.equal(link.online,false);
 });

@@ -1,0 +1,8 @@
+390 before [ 'GET /casino/me', 'POST /casino/guest', 'GET /casino/open' ] game server unavailable
+390 after [ 'GET /casino/me' ] Tables are offline because the daily server limit was reached. Try again after 6:00 PM CST. You can still read the rules.
+1280 before [ 'GET /casino/me', 'GET /casino/open', 'POST /casino/guest' ] game server unavailable
+1280 after [ 'GET /casino/me' ] Tables are offline because the daily server limit was reached. Try again after 6:00 PM CST. You can still read the rules.
+390 before [ 'GET /casino/me', 'GET /casino/open', 'POST /casino/guest' ] Unexpected token '<', "<!DOCTYPE "... is not valid JSON
+390 after [ 'GET /casino/me' ] We couldn’t connect to the table service. You can still read the rules.
+1280 before [ 'GET /casino/me', 'GET /casino/open', 'POST /casino/guest' ] Unexpected token '<', "<!DOCTYPE "... is not valid JSON
+1280 after [ 'GET /casino/me' ] We couldn’t connect to the table service. You can still read the rules.

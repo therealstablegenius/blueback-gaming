@@ -453,7 +453,11 @@ export function buildMissouri(scene, opts = {}) {
     for (let y = 0; y < H; y += 64) for (let x = 0; x < W; x += 64) { c.fillStyle = cols[(x * 7 + y * 13 + (x * y) % 5) % cols.length]; c.fillRect(x, y, 64, 64); c.fillStyle = 'rgba(0,0,0,.05)'; for (let r = 0; r < 64; r += 4) c.fillRect(x, y + r, 64, 1); }
     c.strokeStyle = 'rgba(40,40,30,.35)'; c.lineWidth = 2; for (let i = 0; i <= W; i += 64) { c.beginPath(); c.moveTo(i, 0); c.lineTo(i, H); c.moveTo(0, i); c.lineTo(W, i); c.stroke(); }
   }, [1400, 800]);
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(900000, 520000), new THREE.MeshStandardMaterial({ map: farm, roughness: 1 }));
+  // A single state-sized quad can clip across the camera and write depth over
+  // a close rider on portrait WebGL. Keep the world extent and UVs, but split
+  // the long triangles. This is still one mesh, outside the terrain tile cache.
+  const divisions = opts.terrain ? 1 : 16; // only flat mode puts this surface 60 cm below the paddock
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(900000, 520000, divisions, divisions), new THREE.MeshStandardMaterial({ map: farm, roughness: 1 }));
   ground.rotation.x = -Math.PI / 2; ground.position.set(0, opts.terrain ? -420 : -0.6, 0); ground.receiveShadow = true; scene.add(ground); // under the real terrain when it's on
   const waterM = new THREE.MeshStandardMaterial({ color: 0x3c6a7e, roughness: 0.15, metalness: 0.3 });
   const ribbons = [ribbon(MISSOURI_RIVER, 300, waterM, -0.5), ribbon(MISSISSIPPI, 700, waterM, -0.48), ribbon(I70, 40, new THREE.MeshStandardMaterial({ color: 0x55575c, roughness: 0.9 }), -0.46)];

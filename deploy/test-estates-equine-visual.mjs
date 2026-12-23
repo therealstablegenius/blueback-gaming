@@ -8,6 +8,8 @@ import { localServer,openStore } from '../local.mjs';
 import { MachineCore } from '../src/machine.ts';
 const { chromium }=await import(process.env.PLAYWRIGHT_MODULE||'playwright');
 const baseline=process.env.BASELINE_ASSET_DIR;assert.ok(baseline);
+// RIDING_CONTROLS=1 isolates the mounted HUD and runs a real dismount instead of the longer pose studies.
+const ridingControls=process.env.RIDING_CONTROLS==='1';
 const surfacePass=process.env.SURFACE_PASS==='1';
 const swapPass=process.env.SWAP_PASS==='1';
 const out=resolve(process.env.EVIDENCE_DIR||'equine-evidence');await mkdir(out,{recursive:true});
@@ -51,6 +53,45 @@ try{for(const profile of process.env.PROFILE?[process.env.PROFILE]:Object.keys(p
    await page.locator('#es-story-go').click();
    await page.evaluate(()=>{const b=Estates.estates.kc;Estates.me.x=b.e.x+100;Estates.me.z=b.e.z+60;Estates.me.yaw=0;Estates.me.camYaw=0;Estates.openStable();});
    const horse=page.locator('#es-horses button',{hasText:'Quarter Horse'});assert.equal(await horse.count(),1);await horse[mobile?'tap':'click']();await page.waitForFunction(()=>Estates.me.horse?.userData.breed==='quarter',null,opts);
+   if(ridingControls){
+    await page.waitForFunction(()=>!document.querySelector('#es-prompt').hidden);
+    const report=await page.evaluate(()=>{
+     const visible={};
+     for(const sel of ['#es-where','#es-gps','#es-farm','#es-toast','#es-help','#es-credit','.bb-kcsky','#es-prompt','#es-gallop']){
+      const e=document.querySelector(sel);
+      if(!e||!e.checkVisibility({visibilityProperty:true}))continue;
+      const {x,y,width,height}=e.getBoundingClientRect();
+      visible[sel]={x,y,width,height};
+     }
+     const overlaps=[];
+     for(const [name,a] of Object.entries(visible))for(const [other,b] of Object.entries(visible)){
+      if(name<other&&a.x<b.x+b.width&&a.x+a.width>b.x&&a.y<b.y+b.height&&a.y+a.height>b.y)overlaps.push([name,other]);
+     }
+     return {visible,overlaps,hint:document.querySelector('#es-toast').textContent};
+    });
+    await page.screenshot({path:out+'/'+version+'-'+profile+'-mount.jpg',type:'jpeg',quality:84,...opts});
+    console.log(JSON.stringify({profile,version,layout,report,readyMs}));
+    if(version==='after'){
+     assert.deepEqual(report.overlaps,[]);
+     assert.doesNotMatch(report.hint,/land is real/);
+     assert.ok(report.visible['#es-toast']);
+     if(mobile){
+      assert.doesNotMatch(report.hint,/Shift|E to/);
+      const btn=page.getByRole('button',{name:'Gallop',exact:true});
+      const rect=report.visible['#es-gallop'];
+      assert.ok(rect.width>=44&&rect.height>=44&&rect.x>=0&&rect.x+rect.width<=width&&rect.y+rect.height<=height);
+      await btn.tap();
+      assert.equal(await btn.getAttribute('aria-pressed'),'true');
+      await page.evaluate(()=>dispatchEvent(new Event('blur')));
+      assert.equal(await btn.getAttribute('aria-pressed'),'false');
+      await btn.tap();
+      assert.equal(await btn.getAttribute('aria-pressed'),'true');
+     }else{
+      assert.equal(await page.locator('#es-gallop').isVisible(),false);
+      await page.keyboard.down('Shift');
+     }
+    }
+   }
    const rigLoaded=await page.evaluate(async()=>{const m=Estates.me.mesh;return m.userData.humanReady?!!(await m.userData.humanReady):false;});
    // Move with real DOM input. Permissions and gameplay remain local.
    const p0=await page.evaluate(()=>[Estates.me.x,Estates.me.z]);
@@ -73,6 +114,58 @@ try{for(const profile of process.env.PROFILE?[process.env.PROFILE]:Object.keys(p
    const moved=await page.evaluate(p=>Math.hypot(Estates.me.x-p[0],Estates.me.z-p[1]),p0);
    assert.ok(moved>.2);
    await page.screenshot({path:out+'/'+version+'-'+profile+'-hud.jpg',type:'jpeg',quality:83,...opts});
+   if(ridingControls){
+    if(version==='after'){
+     if(mobile)assert.equal(await page.locator('#es-gallop').getAttribute('aria-pressed'),'false','touch cancel releases gallop');
+     else await page.keyboard.up('Shift');
+    }
+    if(version==='after'){
+     // A DOM-only check missed the horse disappearing behind the state fallback.
+     // Compare identical camera/pose pixels against a reference with only that
+     // distant plane hidden. Alternate the old and new geometry in one JS task.
+     const depth=await page.evaluate(()=>{
+      const {scene,camera,renderer:r,THREE}=__estateVisual;
+      const h=Estates.me.horse,gl=r.getContext();
+      const c=h.getWorldPosition(new THREE.Vector3()).add(new THREE.Vector3(0,1.5,0)).project(camera);
+      const x=Math.round((1+c.x)*gl.drawingBufferWidth/2)-12;
+      const y=Math.round((1+c.y)*gl.drawingBufferHeight/2)-12;
+      const plane=scene.children.find(o=>o.geometry?.parameters?.width===900000);
+      const original=plane.geometry,old=new THREE.PlaneGeometry(900000,520000);
+      const result={x,y,geometries:r.info.memory.geometries,textures:r.info.memory.textures,quad:[],grid:[]};
+      const pixels=new Uint8Array(24*24*4);
+      function draw(){
+       const start=performance.now();
+       r.render(scene,camera);
+       gl.readPixels(x,y,24,24,gl.RGBA,gl.UNSIGNED_BYTE,pixels);
+       return performance.now()-start;
+      }
+      try{
+       plane.visible=false;draw();
+       const reference=pixels.slice();
+       plane.visible=true;
+       for(let i=0;i<6;i++)for(const k of i%2?['grid','quad']:['quad','grid']){
+        plane.geometry=k==='grid'?original:old;
+        const ms=draw();
+        let changed=0;
+        for(let p=0;p<pixels.length;p+=4)if(Math.abs(pixels[p]-reference[p])+Math.abs(pixels[p+1]-reference[p+1])+Math.abs(pixels[p+2]-reference[p+2])>24)changed++;
+        if(i)result[k].push({ms,changed,calls:r.info.render.calls,triangles:r.info.render.triangles});
+       }
+       return result;
+      }finally{plane.visible=true;plane.geometry=original;old.dispose();r.render(scene,camera);}
+     });
+     console.log(JSON.stringify({profile,depth}));
+     assert.ok(depth.x>=0&&depth.y>=0&&depth.x+24<=layout.canvas[0]&&depth.y+24<=layout.canvas[1]);
+     assert.ok(depth.grid.every(m=>m.changed<30),'rider patch matches unobstructed reference');
+     assert.equal(depth.grid[0].calls,depth.quad[0].calls);
+    }
+    if(mobile)await page.locator('#es-prompt').tap();
+    else await page.keyboard.press('KeyE');
+    await page.waitForFunction(()=>!Estates.me.horse);
+    assert.equal(await page.locator('#es-gallop').isVisible(),false);
+    assert.deepEqual(errors,[]);assert.deepEqual(missing,[]);assert.deepEqual(warnings,[]);
+    console.log(JSON.stringify({profile,version,moved,rigLoaded,dismount:true,errors,missing,warnings}));
+    continue;
+   }
    await page.evaluate(()=>{window.__freezeEstate=true;return new Promise(r=>requestAnimationFrame(r));});
    // Compare the identical player/horse breed in the actual ranch renderer.
    const studies={};
