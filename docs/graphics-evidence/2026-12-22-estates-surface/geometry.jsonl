@@ -1,0 +1,14 @@
+{"id":"arabian","low":true,"triangles":[4060,3604],"vertices":[2452,2012],"maxJointDelta":5.960464477539063e-8}
+{"id":"arabian","low":false,"triangles":[7792,6760],"vertices":[4488,3680],"maxJointDelta":5.960464477539063e-8}
+{"id":"arabianWhite","low":true,"triangles":[4060,3604],"vertices":[2452,2012],"maxJointDelta":5.960464477539063e-8}
+{"id":"arabianWhite","low":false,"triangles":[7792,6760],"vertices":[4488,3680],"maxJointDelta":5.960464477539063e-8}
+{"id":"thoroughbred","low":true,"triangles":[4044,3588],"vertices":[2444,2004],"maxJointDelta":5.960464477539063e-8}
+{"id":"thoroughbred","low":false,"triangles":[7720,6688],"vertices":[4452,3644],"maxJointDelta":5.960464477539063e-8}
+{"id":"quarter","low":true,"triangles":[4060,3604],"vertices":[2452,2012],"maxJointDelta":5.960464477539063e-8}
+{"id":"quarter","low":false,"triangles":[7792,6760],"vertices":[4488,3680],"maxJointDelta":5.960464477539063e-8}
+{"id":"clydesdale","low":true,"triangles":[4368,3704],"vertices":[2614,2062],"maxJointDelta":5.960464477539063e-8}
+{"id":"clydesdale","low":false,"triangles":[8316,6948],"vertices":[4758,3774],"maxJointDelta":5.960464477539063e-8}
+{"id":"pony","low":true,"triangles":[4128,3672],"vertices":[2486,2046],"maxJointDelta":5.960464477539063e-8}
+{"id":"pony","low":false,"triangles":[7888,6856],"vertices":[4536,3728],"maxJointDelta":5.960464477539063e-8}
+{"id":"mini","low":true,"triangles":[4128,3672],"vertices":[2486,2046],"maxJointDelta":5.960464477539063e-8}
+{"id":"mini","low":false,"triangles":[7888,6856],"vertices":[4536,3728],"maxJointDelta":5.960464477539063e-8}

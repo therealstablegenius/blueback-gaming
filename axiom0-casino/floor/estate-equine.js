@@ -6,7 +6,20 @@ import * as THREE from './three.module.js';
 const V=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z);
 const clamp=THREE.MathUtils.clamp, lerp=THREE.MathUtils.lerp;
 const caches=new Map();
-const coatMaterial=new THREE.MeshStandardMaterial({color:0xffffff,vertexColors:true,roughness:.74,metalness:0});
+// One nonmetallic PBR draw for the whole animal. The mesh carries authored
+// micro-surface classes so eye, muzzle, coat, mane and hoof do not reflect alike.
+// No additional draw calls, external textures, or per-frame material updates.
+const SURFACE=Object.freeze({coat:.67,hair:.83,skin:.48,hoof:.43,eye:.19,pupil:.13,nostril:.93});
+const coatMaterial=new THREE.MeshStandardMaterial({color:0xffffff,vertexColors:true,roughness:1,metalness:0});
+coatMaterial.onBeforeCompile=shader=>{
+ shader.vertexShader=shader.vertexShader
+  .replace('#include <common>','#include <common>\nattribute float surfaceRoughness; varying float vSurfaceRoughness;')
+  .replace('#include <begin_vertex>','#include <begin_vertex>\nvSurfaceRoughness=surfaceRoughness;');
+ shader.fragmentShader=shader.fragmentShader
+  .replace('#include <common>','#include <common>\nvarying float vSurfaceRoughness;')
+  .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor *= vSurfaceRoughness;');
+};
+coatMaterial.customProgramCacheKey=()=> 'estate-equine-surface-v1';
 const COL=c=>new THREE.Color(c);
 const Y=V(0,1,0);
 const PI=Math.PI, TAU=2*PI;
@@ -31,21 +44,18 @@ function loft(rows,n=12){
 function ellipsoid(x,y,z,rx,ry,rz,n=10){
  const g=new THREE.SphereGeometry(1,n,Math.max(5,Math.ceil(n*.6)));g.scale(rx,ry,rz);g.translate(x,y,z);return g;
 }
-function sweepSeg(a,b,profile,n){
- return loft(profile.map(([t,rx,ry])=>[lerp(a.x,b.x,t),lerp(a.y,b.y,t),lerp(a.z,b.z,t),rx,ry]),n);
-}
 function assembler(){
- const pos=[],norm=[],colors=[],inds=[],skin=[],weights=[];
- return {add(g,bone,color,shade,blend){
+ const pos=[],norm=[],colors=[],inds=[],skin=[],weights=[],rough=[];
+ return {add(g,bone,color,shade,blend,surface=SURFACE.coat){
    const p=g.attributes.position,n=g.attributes.normal,offset=pos.length/3;
    for(let i=0;i<p.count;i++){
     const x=p.getX(i),y=p.getY(i),z=p.getZ(i);pos.push(x,y,z);norm.push(n.getX(i),n.getY(i),n.getZ(i));
-    const c=shade?shade(x,y,z,i,color):color;colors.push(c.r,c.g,c.b);if(blend){const [other,w]=blend(x,y,z);skin.push(bone,other,0,0);weights.push(1-w,w,0,0);}else{skin.push(bone,0,0,0);weights.push(1,0,0,0);}
+    const c=shade?shade(x,y,z,i,color):color;colors.push(c.r,c.g,c.b);rough.push(typeof surface==='function'?surface(x,y,z,i):surface);const primary=typeof bone==='function'?bone(i):bone;if(blend){const [other,w]=blend(x,y,z,i);skin.push(primary,other,0,0);weights.push(1-w,w,0,0);}else{skin.push(primary,0,0,0);weights.push(1,0,0,0);}
    }
    if(g.index)for(const i of g.index.array)inds.push(i+offset);else for(let i=0;i<p.count;i++)inds.push(i+offset);
    g.dispose();
   },done(){
-   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(norm,3));g.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));g.setAttribute('skinIndex',new THREE.Uint16BufferAttribute(skin,4));g.setAttribute('skinWeight',new THREE.Float32BufferAttribute(weights,4));g.setIndex(inds);g.computeBoundingBox();g.computeBoundingSphere();return g;
+   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(norm,3));g.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));g.setAttribute('surfaceRoughness',new THREE.Float32BufferAttribute(rough,1));g.setAttribute('skinIndex',new THREE.Uint16BufferAttribute(skin,4));g.setAttribute('skinWeight',new THREE.Float32BufferAttribute(weights,4));g.setIndex(inds);g.computeBoundingBox();g.computeBoundingSphere();return g;
   }};
 }
 const ctmp=COL(0xffffff);
@@ -111,24 +121,30 @@ function conformation(id,b,low){
  // and gait nods deform the continuous transition rather than expose a seam.
  a.add(smoothTorso(broad,low),body,coat,painted,(x,y,z)=>[neck,clamp((y-1.56)/.42,0,1)*clamp((z-.35)/.48,0,1)]);
  // Horse head: poll, brow, cheek, nasal bridge and squared tapered muzzle.
- const faceColor=(x,y,z,i,c)=>b.blaze&&Math.abs(x)<.055&&z>1.20&&y>1.75?painted(x,y,z,i,mark):painted(x,y,z,i,c);
+ const faceColor=(x,y,z,i,c)=>{
+  // Blend the darker soft tissue around the eyes and the nasal bridge; preserve
+  // breed markings without a hard-edged rectangular cutoff.
+  const aroundEye=Math.exp(-((Math.abs(x)-.125)**2/.005+(y-1.98)**2/.016+(z-1.23)**2/.014));
+  const nose=clamp((z-1.48)/.25,0,1)*.36;
+  const blaze=b.blaze?clamp((.060-Math.abs(x))/.017,0,1)*clamp((z-1.20)/.07,0,1)*clamp((y-1.75)/.05,0,1):0;
+  return painted(x,y,z,i,c).lerp(muzzle,.25*aroundEye+nose).lerp(mark,blaze);
+ };
  a.add(loft([[0,2.13,1.015,.055,.08],[0,2.10,1.10,.145,.17],[0,2.00,1.29,.145,.18],[0,1.91,1.45,.11,.135],[0,1.81,1.58,.095,.105],[0,1.75,1.67,.115,.095],[0,1.72,1.73,.088,.07],[0,1.72,1.76,.012,.015]],sides),head,coat,faceColor);
- a.add(ellipsoid(0,1.74,1.675,.116,.074,.102,fine),head,muzzle,painted);
+ a.add(ellipsoid(0,1.74,1.675,.116,.074,.102,fine),head,muzzle,painted,null,SURFACE.skin);
  for(const sign of [-1,1]){
-  a.add(ellipsoid(sign*.13,1.98,1.23,.029,.033,.045,fine),head,iris);
-  a.add(ellipsoid(sign*.151,1.982,1.235,.013,.024,.028,fine),head,black);
-  a.add(ellipsoid(sign*.163,1.989,1.244,.005,.008,.008,6),head,COL(0xadaaa0));
-  a.add(ellipsoid(sign*.093,1.765,1.69,.018,.027,.032,fine),head,black);
+  a.add(ellipsoid(sign*.13,1.98,1.23,.029,.033,.045,fine),head,iris,null,null,SURFACE.eye);
+  a.add(ellipsoid(sign*.151,1.982,1.235,.013,.014,.029,fine),head,black,null,null,SURFACE.pupil);
+  a.add(ellipsoid(sign*.093,1.765,1.69,.018,.027,.032,fine),head,black,null,null,SURFACE.nostril);
   // Pointed pinnae, with a darker inner cavity and rounded roots.
   a.add(loft([[sign*.087,2.19,1.105,.048,.044],[sign*.10,2.27,1.115,.054,.036],[sign*.12,2.36,1.12,.038,.026],[sign*.13,2.42,1.13,.004,.004]],fine),head,coat,painted);
-  a.add(ellipsoid(sign*.108,2.29,1.144,.029,.075,.006,fine),head,muzzle);
+  a.add(ellipsoid(sign*.108,2.29,1.144,.029,.075,.006,fine),head,muzzle,null,null,SURFACE.skin);
  }
  // Original crest and forelock, sculpted clumps with direction following the hair.
  const crest=b.mane===b.coat?coat.clone().multiplyScalar(.55):mane;
- a.add(loft([[0,1.58,.37,.035,.10],[0,1.81,.52,.062,.16],[0,2.02,.70,.067,.15],[0,2.17,.86,.055,.14],[0,2.23,1.01,.044,.11],[0,2.23,1.10,.014,.03]],fine),neck,crest,painted);
- a.add(loft([[0,2.23,1.09,.055,.05],[.015,2.20,1.17,.075,.048],[.045,2.13,1.27,.046,.026],[.07,2.05,1.31,.004,.005]],fine),head,crest,painted);
+ a.add(loft([[0,1.58,.37,.035,.10],[0,1.81,.52,.062,.16],[0,2.02,.70,.067,.15],[0,2.17,.86,.055,.14],[0,2.23,1.01,.044,.11],[0,2.23,1.10,.014,.03]],fine),neck,crest,painted,null,SURFACE.hair);
+ a.add(loft([[0,2.23,1.09,.055,.05],[.015,2.20,1.17,.075,.048],[.045,2.13,1.27,.046,.026],[.07,2.05,1.31,.004,.005]],fine),head,crest,painted,null,SURFACE.hair);
  const tailRows=[[0,1.58,-1.02,.065,.05],[0,1.43,-1.20,.082,.07],[0,1.16,-1.28,.109,.081],[0,.83,-1.29,.104,.068],[0,.54,-1.32,.07,.045],[.02,.37,-1.35,.008,.01]];
- a.add(loft(tailRows,fine),tail,mane,painted);
+ a.add(loft(tailRows,fine),tail,mane,painted,null,SURFACE.hair);
  const legs=[];
  for(const front of [true,false])for(const sign of [-1,1]){
   const xx=sign*.225*broad;
@@ -137,16 +153,38 @@ function conformation(id,b,low){
   const C=front?V(xx,.56,.63):V(xx,.615,-.80);
   const D=front?V(xx,.135,.64):V(xx,.135,-.78);
   const upper=bone(A),middle=bone(B),lower=bone(C),foot=bone(D);
-  const widths=front?[.145,.107,.074]:[.20,.14,.082];
-  const up=[[0,widths[0]*broad,widths[0]*1.16],[.27,widths[0]*broad,widths[0]*1.15],[.7,widths[1],widths[1]*1.04],[1,widths[2],widths[2]]];
-  const lowColor=b.feathers?white:coat;
-  a.add(sweepSeg(A,B,up,fine),upper,coat,painted);
-  a.add(ellipsoid(B.x,B.y,B.z,.078,.088,.08,fine),middle,coat,painted);
-  a.add(sweepSeg(B,C,[[0,.076,.083],[.35,.065,.072],[.85,.047,.054],[1,.059,.061]],fine),middle,coat,painted);
-  a.add(ellipsoid(C.x,C.y,C.z,.058,.07,.062,fine),lower,coat,painted);
-  a.add(sweepSeg(C,D,[[0,.055,.057],[.45,.042,.045],[.86,.037,.044],[1,.054,.059]],fine),lower,lowColor,painted);
-  if(b.feathers)a.add(sweepSeg(C,D,[[.37,.061,.068],[.63,.081,.084],[.93,.095,.10],[1.08,.075,.086]],fine),lower,white,painted);
-  a.add(loft([[D.x,.012,D.z+.038,.085,.104],[D.x,.035,D.z+.035,.089,.106],[D.x,.10,D.z+.014,.072,.087],[D.x,.16,D.z,.052,.06]],fine),foot,hoof,painted);
+  // A continuous weighted skin from shoulder/stifle to coronet, replacing
+  // disconnected capped cylinders and joint spheres. Rings straddle each
+  // articulation, with two normalized bone influences and a smooth silhouette.
+  // Same target joints, IK, stance, rider/tack anchors and collision geometry.
+  const widths=front?[.139,.103,.076]:[.19,.137,.082];
+  const rows=[],influences=[];
+  const ring=(p,q,t,rx,ry,first,second=first,w=0)=>{
+   rows.push([lerp(p.x,q.x,t),lerp(p.y,q.y,t),lerp(p.z,q.z,t),rx,ry]);
+   influences.push([first,second,w]);
+  };
+  ring(A,B,0,widths[0]*broad,widths[0]*1.13,upper);
+  ring(A,B,.26,widths[0]*broad,widths[0]*1.13,upper);
+  ring(A,B,.65,widths[1],widths[1]*1.05,upper);
+  ring(A,B,.88,widths[2]*.98,widths[2],upper,middle,.12);
+  ring(A,B,1,widths[2],widths[2]*1.10,upper,middle,.5);
+  ring(B,C,.12,.070,.078,upper,middle,.88);
+  ring(B,C,.42,.060,.068,middle);
+  ring(B,C,.82,.047,.054,middle,lower,.10);
+  ring(B,C,1,.059,.067,middle,lower,.5);
+  ring(C,D,.13,.052,.058,middle,lower,.90);
+  ring(C,D,.44,b.feathers?.067:.042,b.feathers?.073:.046,lower);
+  ring(C,D,.76,b.feathers?.091:.038,b.feathers?.095:.046,lower);
+  ring(C,D,1,b.feathers?.083:.055,b.feathers?.090:.060,lower);
+  const nearBone=i=>influences[Math.floor(i/fine)][0];
+  const nextBone=(x,y,z,i)=>influences[Math.floor(i/fine)].slice(1);
+  const legColor=(x,y,z,i,c)=>{
+   const dark=clamp((.86-y)/.59,0,1)*.38;
+   const feather=b.feathers?clamp((.49-y)/.16,0,1):0;
+   return painted(x,y,z,i,c).multiplyScalar(1-dark).lerp(white,feather);
+  };
+  a.add(loft(rows,fine),nearBone,coat,legColor,nextBone,(x,y)=>b.feathers&&y<.49?SURFACE.hair:SURFACE.coat);
+  a.add(loft([[D.x,.012,D.z+.038,.085,.104],[D.x,.035,D.z+.035,.089,.106],[D.x,.10,D.z+.014,.072,.087],[D.x,.16,D.z,.052,.06]],fine),foot,hoof,painted,null,SURFACE.hoof);
   legs.push({A,B,C,D,front,upper,middle,lower,foot,l1:A.distanceTo(B),l2:B.distanceTo(C),l3:C.distanceTo(D)});
  }
  return {geometry:a.done(),boneSpecs,body,neck,head,tail,legs,broad};

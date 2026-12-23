@@ -8,6 +8,8 @@ import { localServer,openStore } from '../local.mjs';
 import { MachineCore } from '../src/machine.ts';
 const { chromium }=await import(process.env.PLAYWRIGHT_MODULE||'playwright');
 const baseline=process.env.BASELINE_ASSET_DIR;assert.ok(baseline);
+const surfacePass=process.env.SURFACE_PASS==='1';
+const swapPass=process.env.SWAP_PASS==='1';
 const out=resolve(process.env.EVIDENCE_DIR||'equine-evidence');await mkdir(out,{recursive:true});
 const server=localServer(new MachineCore(openStore()),{assetsDir:resolve('dist-casino')});await new Promise(r=>server.listen(0,'127.0.0.1',r));
 const origin='http://127.0.0.1:'+server.address().port;
@@ -16,8 +18,8 @@ const profiles={desktop:[960,540,false,1],mobile:[390,844,true,1],compact:[320,5
 const opts={timeout:90000};
 try{for(const profile of process.env.PROFILE?[process.env.PROFILE]:Object.keys(profiles)){
  const [width,height,mobile,dpr]=profiles[profile];
- for(const version of process.env.VERSION?[process.env.VERSION]:['before','after']){
-  const ctx=await browser.newContext({viewport:{width,height},deviceScaleFactor:dpr,isMobile:mobile,hasTouch:mobile,reducedMotion:'reduce',serviceWorkers:'block'});
+ for(const version of process.env.VERSION?[process.env.VERSION]:process.env.REVERSE==='1'?['after','before']:['before','after']){
+  const ctx=await browser.newContext({viewport:{width,height},deviceScaleFactor:dpr,isMobile:mobile,hasTouch:mobile,reducedMotion:process.env.NORMAL_MOTION==='1'?'no-preference':'reduce',serviceWorkers:'block'});
   try{
    const page=await ctx.newPage(),errors=[],warnings=[],missing=[];page.setDefaultTimeout(90000);
    page.on('pageerror',e=>errors.push(e.message));
@@ -28,12 +30,14 @@ try{for(const profile of process.env.PROFILE?[process.env.PROFILE]:Object.keys(p
    await page.route('**/*',async route=>{
     const u=new URL(route.request().url());if(u.origin!==origin||u.pathname.startsWith('/api/')||u.pathname.includes('/ws'))return route.abort();
     const f=u.pathname.split('/').at(-1);
+    if(swapPass&&f==='estate-equine-baseline.js')return route.fulfill({contentType:'text/javascript',body:await readFile(resolve(baseline,'estate-equine.js'),'utf8')});
     if(f==='estates.js'){
      let s=await readFile(resolve(version==='before'?baseline:'dist-casino/casino-floor',f),'utf8');
      const raf='  requestAnimationFrame(loop);';assert.ok(s.includes(raf));s=s.replace(raf,'  if(!window.__freezeEstate)requestAnimationFrame(loop);');
      s+='\nwindow.__estateVisual={THREE,step:loop,touch:()=>({...touchMove}),sun,scene,camera,renderer,walk,pets,beat,driveWagon};';
      return route.fulfill({contentType:'text/javascript',body:s});
     }
+    if(version==='before'&&surfacePass&&f==='estate-equine.js')return route.fulfill({contentType:'text/javascript',body:await readFile(resolve(baseline,f),'utf8')});
     if(version==='before'&&['estate-horses.js','estate-world.js','estates.css','estates.html','truth-ave-humans.js'].includes(f))return route.fulfill({contentType:f.endsWith('.css')?'text/css':f.endsWith('.html')?'text/html':'text/javascript',body:await readFile(resolve(baseline,f),'utf8')});
     return route.continue();
    });
@@ -73,25 +77,38 @@ try{for(const profile of process.env.PROFILE?[process.env.PROFILE]:Object.keys(p
    // Compare the identical player/horse breed in the actual ranch renderer.
    const studies={};
    async function capture(name,speed,phase){
-    const row=await page.evaluate(({speed,phase})=>{
+    const row=await page.evaluate(({speed,phase,surfacePass})=>{
      const E=Estates,{THREE,step,walk}=__estateVisual,b=E.estates.kc,h=E.me.horse;
      const p=E.me; let j=0;for(const other of b.horses){if(other===h)continue;other.position.set(83+(j%3)*4,0,27+Math.floor(j/3)*4);other.rotation.y=.8;j++;}p.x=b.e.x+112;p.z=b.e.z+58;p.camYaw=p.yaw=0;p.speed=speed;E.st.t=phase;
+     if(surfacePass&&h.userData.equine){h.userData.phase=.19;h.userData.lastT=phase;}
      // Exercise ordinary mounted rendering with deterministic time and no input.
      walk(0);E.camera.position.set(p.x+4.6,E.ground(p.x,p.z)+1.85,p.z+2.7);E.camera.lookAt(p.x,E.ground(p.x,p.z)+1.46,p.z+.22);
      E.scene.updateMatrixWorld(true);
      // Hide UI only for the controlled side view.
      for(const el of document.body.children)if(el.id!=='stage')el.style.visibility='hidden';
-     const r=E.renderer,gl=r.getContext(),pix=new Uint8Array(r.domElement.width*r.domElement.height*4),samples=[];
-     for(let i=0;i<9;i++){const t=performance.now();r.render(E.scene,E.camera);gl.finish();gl.readPixels(0,0,r.domElement.width,r.domElement.height,gl.RGBA,gl.UNSIGNED_BYTE,pix);if(i>=2)samples.push(performance.now()-t);}
+     const r=E.renderer,gl=r.getContext(),pix=new Uint8Array(surfacePass?4:r.domElement.width*r.domElement.height*4),samples=[];
+     for(let i=0;i<9;i++){const t=performance.now();r.render(E.scene,E.camera);gl.finish();if(surfacePass)gl.readPixels(r.domElement.width>>1,r.domElement.height>>1,1,1,gl.RGBA,gl.UNSIGNED_BYTE,pix);else gl.readPixels(0,0,r.domElement.width,r.domElement.height,gl.RGBA,gl.UNSIGNED_BYTE,pix);if(i>=2)samples.push(performance.now()-t);}
      const median=[...samples].sort((a,b)=>a-b)[Math.floor(samples.length/2)];const rig=p.mesh.userData.rig,wp=o=>o.getWorldPosition(new THREE.Vector3()).toArray(),hips=wp(rig.hips),knees=rig.legs.map(l=>wp(l.knee)),ankles=rig.legs.map(l=>wp(l.ankle));
      const legNames=h.userData.shape?.legs.map(l=>[l.upper,l.middle,l.lower,l.foot].map(i=>wp(h.userData.bones[i])))??null;
-     const horseMetrics={drawables:0,triangles:0};h.traverseVisible(o=>{if(o.isMesh){horseMetrics.drawables++;horseMetrics.triangles+=(o.geometry.index?.count??o.geometry.attributes.position.count)/3;}});return {median,samples,horseMetrics,render:{...r.info.render},memory:{...r.info.memory},hips,knees,ankles,hoofJoints:legNames,horse:wp(h),saddle:!!h.userData.tack?.saddle.visible,rig:!!rig.body,playerPos:[p.x,p.z]};
-    },{speed,phase});
+     const skin=h.getObjectByName('equine-body'),attr=skin?.geometry.attributes.surfaceRoughness,weights=skin?.geometry.attributes.skinWeight;let mixed=0,invalid=0;for(let j=0;j<(weights?.count??0);j++){const w=weights.getX(j),v=weights.getY(j);if(w>0&&v>0)mixed++;if(!Number.isFinite(w+v)||Math.abs(w+v-1)>1e-5)invalid++;}const surface=attr?{count:attr.count,classes:[...new Set(attr.array)].sort((a,b)=>a-b),mixed,invalid}:null;
+     const horseMetrics={drawables:0,triangles:0};h.traverseVisible(o=>{if(o.isMesh){horseMetrics.drawables++;horseMetrics.triangles+=(o.geometry.index?.count??o.geometry.attributes.position.count)/3;}});return {median,samples,surface,horseMetrics,render:{...r.info.render},memory:{...r.info.memory},hips,knees,ankles,hoofJoints:legNames,horse:wp(h),saddle:!!h.userData.tack?.saddle.visible,rig:!!rig.body,playerPos:[p.x,p.z]};
+    },{speed,phase,surfacePass});
     await page.screenshot({path:out+'/'+version+'-'+profile+'-'+name+'.jpg',type:'jpeg',quality:86,...opts});return row;
    }
    studies.idle=await capture('idle',0,10);
    studies.trot=await capture('trot',6,10.08);
    studies.gallop=await capture('gallop',14,10.16);
+   if(surfacePass){
+    // Close-up of the same actual animal/lighting, after the fixed gait shots.
+    // This isolates visible surface and joint details without changing gameplay.
+    await page.evaluate(()=>{
+     const E=Estates, h=E.me.horse, p=E.me; p.speed=0; E.st.t=10.24;
+     __estateVisual.walk(0); E.camera.position.set(p.x+2.7,E.ground(p.x,p.z)+1.2,p.z+.6);
+     E.camera.lookAt(p.x,E.ground(p.x,p.z)+1.05,p.z+.25); E.renderer.render(E.scene,E.camera);
+    });
+    await page.screenshot({path:out+'/'+version+'-'+profile+'-close.jpg',type:'jpeg',quality:90,...opts});
+    if(version==='after'){const d=studies.idle.surface;assert.ok(d&&d.classes.length>=6&&d.mixed>100&&d.invalid===0,'normalized continuous skin and PBR classes');}
+   }
    if(version==='after'){
     assert.ok(studies.idle.saddle&&studies.gallop.saddle);
     const i=studies.idle;assert.ok(Math.abs(i.hips[1]-i.horse[1]-1.98)<.2,'pelvis rests on saddle');
@@ -99,6 +116,50 @@ try{for(const profile of process.env.PROFILE?[process.env.PROFILE]:Object.keys(p
     assert.ok(i.knees.every(k=>k[2]>i.horse[2]+.1),'knees forward');
     assert.ok(i.hoofJoints.every(j=>Math.abs(j[3][1]-i.horse[1]-.135*.98)<.04),'idle planted hooves');
     assert.notDeepEqual(studies.trot.hoofJoints,studies.gallop.hoofJoints);
+   }
+   if(swapPass&&version==='after'){
+    const swaps=await page.evaluate(async({mobile})=>{
+     const E=Estates,{THREE}=__estateVisual;
+     const base=await import('./estate-equine-baseline.js'), {BREEDS}=await import('./estate-horses.js');
+     const h=E.me.horse,p=E.me,r=E.renderer,gl=r.getContext(),pix=new Uint8Array(4);
+     p.speed=0;E.st.t=20;h.userData.phase=.19;h.userData.lastT=20;__estateVisual.walk(0);
+     E.camera.position.set(p.x+4.6,E.ground(p.x,p.z)+1.85,p.z+2.7);
+     E.camera.lookAt(p.x,E.ground(p.x,p.z)+1.46,p.z+.22);E.scene.updateMatrixWorld(true);
+     const entries=[],cache=new Map();
+     E.scene.traverse(o=>{
+      if(!o.isSkinnedMesh||!['equine-body','equine-body-low'].includes(o.name))return;
+      const breed=o.parent.parent.userData.breed,b=BREEDS[breed];
+      if(!b)throw Error('missing breed for equine comparison');
+      const key=o.geometry.uuid;
+      if(!cache.has(key)){
+       const low=o.name==='equine-body-low'||mobile;
+       const ref=base.createEquine(breed,b,{low});
+       const old=ref.getObjectByName('equine-body');
+       cache.set(key,{geometry:old.geometry,material:old.material});
+       base.releaseEquine(ref);
+      }
+      const b0=cache.get(key);
+      entries.push({o,before:b0,after:{geometry:o.geometry,material:o.material}});
+     });
+     const renderVersion=version=>{
+      for(const x of entries){x.o.geometry=x[version].geometry;x.o.material=x[version].material;}
+      const ts=performance.now();r.render(E.scene,E.camera);gl.finish();
+      gl.readPixels(r.domElement.width>>1,r.domElement.height>>1,1,1,gl.RGBA,gl.UNSIGNED_BYTE,pix);
+      return {ms:performance.now()-ts,triangles:r.info.render.triangles,calls:r.info.render.calls};
+     };
+     // Warm both shader variants and alternate balanced order in one frozen scene.
+     for(const v of ['before','after','after','before'])renderVersion(v);
+     const samples=[];for(let i=0;i<6;i++)for(const v of (i%2?['after','before','before','after']:['before','after','after','before'])){
+      samples.push({version:v,...renderVersion(v)});
+     }
+     for(const x of entries){x.o.geometry=x.after.geometry;x.o.material=x.after.material;}
+     return {samples,swapped:entries.length,geometryPairs:cache.size};
+    },{mobile});
+    assert.ok(swaps.swapped>=8);for(const v of ['before','after'])assert.equal(swaps.samples.filter(s=>s.version===v).length,12);
+    assert.ok(swaps.samples.filter(s=>s.version==='after').every(s=>s.triangles<swaps.samples.find(x=>x.version==='before').triangles));
+    assert.deepEqual(errors,[]);assert.deepEqual(warnings,[]);assert.deepEqual(missing,[]);
+    console.log(JSON.stringify({profile,version,swapProbe:swaps,errors,warnings,missing}));
+    continue; // dedicated same-scene performance probe; complete interaction gate is separate
    }
    // Capture other actual stable animals and verify patrol seated pose.
    const herd=await page.evaluate(()=>{
