@@ -185,6 +185,18 @@ test('I-70 downtown streets: invented, clear of the road and the buildings, one 
   for(const t of [...lamps,...trees])assert.ok(!D.STREETS.some(([a,b,c,e])=>t.x>a&&t.x<b&&t.z>c&&t.z<e),'in the street');}
  const game=readFileSync(floor+'i70.js','utf8');assert.ok(game.includes('createDowntown({ THREE, NIGHT, scene,')&&game.includes('[...downtown.trees]'));assert.ok(readFileSync('deploy/build-casino.mjs','utf8').includes("'i70-downtown.js'"));
 });
+test('I-70 season: the Kansas City date decides, cedars stay green, summer is the old look, looks only',async()=>{
+ const floor='axiom0-casino/floor/',src=readFileSync(floor+'i70-season.js','utf8'),one=(f)=>import('data:text/javascript;base64,'+readFileSync(floor+f).toString('base64')),{seasonFor,SEASONS}=await one('i70-season.js'),T=await one('i70-trees.js'),{kcClock}=await one('kc-sky.js');
+ assert.doesNotMatch(src,/Math\.random|fetch\(|localStorage|\bst\.|import |new Date|Date\.now/);
+ for(const [iso,name] of [['2026-12-23','winter'],['2027-01-01','winter'],['2028-02-29','winter'],['2027-04-04','winter'],['2027-04-05','spring'],['2027-05-09','spring'],['2027-05-10','summer'],['2027-07-04','summer'],['2027-10-09','summer'],['2027-10-10','fall'],['2027-11-24','fall'],['2027-11-25','winter']])assert.equal(seasonFor(kcClock(new Date(iso+'T18:00:00Z')).date).name,name,iso);
+ assert.equal(seasonFor(kcClock(new Date('2027-04-05T03:00:00Z')).date).name,'winter','still April 4 in Kansas City');
+ for(const k of Object.keys(SEASONS)){assert.equal(seasonFor('Sun Jul 4, 2027',k).name,k,'test hook');assert.deepEqual(seasonFor('Sun Jul 4, 2027',k),{name:k,...SEASONS[k]});}for(const bad of [null,'','monsoon','toString','__proto__'])assert.equal(seasonFor('Fri Jan 1, 2027',bad).name,'winter');assert.equal(seasonFor('no date').name,'summer');
+ // summer is exactly what the game had before there were seasons
+ assert.deepEqual(SEASONS.summer,{ground:[0x5d7a3a,0x1c2a18],lawn:'#5d7a3a',turf:null,oak:{dark:[20,36,12],light:[124,142,50],leaves:1}});
+ for(const {oak} of Object.values(SEASONS)){for(const near of [false,true])assert.deepEqual(T.buildTree('cedar',near,oak.leaves),T.buildTree('cedar',near),'cedars do not change');
+  for(const kind of ['oakA','oakB'])for(const near of [false,true]){const m=T.buildTree(kind,near,oak.leaves);for(let i=0;i<m.position.length;i+=3)assert.ok(Math.hypot(m.position[i],m.position[i+2])<=T.REACH+1e-9&&m.position[i+1]>-.06&&m.position[i+1]<=7.3,kind+' leaves its space');assert.ok(m.position.every(Number.isFinite)&&m.triangles<=(near?700:8),kind+' '+m.triangles);}}
+ const game=readFileSync(floor+'i70.js','utf8');assert.equal(game.split('seasonFor(').length,2,'worked out once');assert.ok(game.includes(".date, params.get('season'))")&&game.includes('oak: SEASON.oak')&&game.includes('turf: SEASON.turf')&&game.includes('lawn: SEASON.lawn'));assert.ok(readFileSync('deploy/build-casino.mjs','utf8').includes("'i70-season.js'"));
+});
 test('I-70 never folds: every bend is wider than the road, both ways, and no stretch comes near another',async()=>{
  const dir=mkdtempSync(join(tmpdir(),'i70-')),file=join(dir,'i70-route.mjs');writeFileSync(file,readFileSync('axiom0-casino/floor/i70-route.js','utf8'));const R=await import(pathToFileURL(file).href),S=55,L=250.06*S,RAIL=22.4,STEP=.5,road=[];
  for(let s=-200;s<=L+200;s+=STEP){const p=R.gamePointAtMile(s/S,S),t=R.gameTangentAtMile(s/S,S);assert.ok(Math.abs(Math.hypot(t.x,t.z)-1)<1e-12);road.push([p.x,p.z,t.x,t.z]);}
