@@ -155,3 +155,11 @@ On public build `37eb1ba16b56`, all 93 manifest hashes matched. A disposable loc
 The public diagnostic now taps the recorded source of its own narration request rather than the entire mixer. It samples only while the original master output remains enabled and running; sound effects, prior speech, and speech synthesis fallback cannot establish a recorded welcome signal. Ordinary narration, mute, media, and result verification are unchanged. A recorded-source signal is not proof of actual speaker output, and the diagnostic cannot measure browser speech synthesis fallback.
 
 The loopback regression in `deploy/check-audio.py` tests the failed request immediately after enabling sound, requires a negative result, restores the MP3 request, then requires a positive result. No production playback, account or game state was modified.
+
+## December 23, 2026 — casino master mute and the station
+
+On public build `6e25fc990fe2`, the served radio module matched main. Its separate Web Audio graph started when a Studio pad was tapped with master sound already off. In a disposable replay, switching the Studio master off left a peak of 0.336 in the browser signal. The radio preference and the master mute were independent, so Master Sound did not silence the station.
+
+On pages with the casino mixer, the station now respects the saved master state before starting. Master mute immediately silences its local fallback, stops recorded station voice, and sends mute and pause to the embedded player. It clears queued playback commands if that player has not yet initialized. When Master Sound is restored, the current gesture can resume the station if the separate radio preference is on. Pages without the casino mixer keep their existing radio controls.
+
+The local browser regression in `deploy/check-audio.py` exercises a first pad tap under saved mute, explicit restore, re-mute and a reload with the radio preference still on. The separate pad test turns the station off so background music cannot pass a silent-pad check. This uses browser signals and blocks external media requests. Live YouTube behavior and physical-device playback remain separate checks.
