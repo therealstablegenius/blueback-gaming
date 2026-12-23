@@ -514,7 +514,13 @@ const running = () => state.phase === 'running' && !state.paused;
 /** Raw mouse input (no OS acceleration) where the browser supports it. */
 function lockMouse() {
   const el = renderer.domElement;
-  try { const p = el.requestPointerLock?.({ unadjustedMovement: true }); if (p && p.catch) p.catch(() => el.requestPointerLock?.()); } catch { el.requestPointerLock?.(); }
+  const fallback = () => {
+    try { el.requestPointerLock?.()?.catch?.(() => {}); } catch { /* keyboard/drag controls remain available */ }
+  };
+  try {
+    const pending = el.requestPointerLock?.({ unadjustedMovement: true });
+    pending?.catch?.(fallback);
+  } catch { fallback(); }
 }
 
 /* ---------- player settings: difficulty, remapped keys, controller, subtitles (game-input.js) ---------- */

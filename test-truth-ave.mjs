@@ -20,7 +20,7 @@ await floor('bullet-trivia-bank.js');
 const C = await floor('truth-ave-core.js');
 await floor('gnc-apn-guidance.js'); await floor('bb-music.js'); // the city profiles import the overseas mix
 await floor('bb-store.js'); await floor('werewolf-tour.js'); const CITYMOD = await floor('truth-ave-city.js');
-await floor('local-city-streets.js'); await floor('london-crossings.js');
+const LOCAL_STREETS=await floor('local-city-streets.js'); await floor('london-crossings.js');
 await floor('truth-ave-humans.js'); await floor('estate-equine.js'); await floor('truth-ave-arsenal.js'); await floor('truth-ave-musclecar.js'); await floor('truth-ave-carphysics.js'); // modules other floor modules import
 await floor('i70-route.js'); await floor('aero-models.js'); await floor('aero-vehicles.js'); await floor('kc-grid.js'); await floor('kc-live.js'); await floor('kc-people.js'); await floor('howard-shift.js');
 
@@ -1807,7 +1807,14 @@ test('street atlas inventory separates identities from source evidence and retai
  assert.equal(v14.filter(row=>row.startsWith('kc-')).length,3990);
  assert.equal(v14.filter(row=>row.startsWith('ldn-')).length,6);
  assert.ok(v14.filter(row=>row.startsWith('kc-')).every(row=>row.includes('https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Transportation/MapServer/')));
- assert.ok(counted.length>=5482);
+ const v15=rows.filter(row=>row.endsWith(',v15'));
+ assert.equal(v15.length,82,'72 London plus ten Missouri profile identities');
+ assert.equal(v15.filter(row=>row.startsWith('ldn-')).length,72);
+ assert.equal(v15.filter(row=>row.startsWith('stl-')).length,2);
+ assert.equal(v15.filter(row=>row.startsWith('como-')).length,5);
+ assert.equal(v15.filter(row=>row.startsWith('jc-')).length,3);
+ assert.ok(v15.every(row=>row.includes('Positive-length source overlap inside unchanged playable')));
+ assert.equal(counted.length,5564);
  const v4=rows.filter(row=>row.endsWith(',v4'));
  assert.equal(v4.length,127);
  const references=new Set(readFileSync(root+'overlaps.csv','utf8').trim().split('\n').slice(1).map(row=>row.split(',')[0]));
@@ -1835,8 +1842,60 @@ test('street atlas inventory separates identities from source evidence and retai
  assert.ok(live.some(row=>row.includes('Kansas City 3D / West Bottoms')),'municipal clipping keeps the Missouri side of West Bottoms');
  const liveKeys=new Set(live.map(row=>row.split(',')[0]));
  for(const row of additions) assert.ok(liveKeys.has(row.split(',')[0]),'KC v14 identity has current TIGERweb overlap evidence');
+ const v15Review=readFileSync(root+'v15-source-review.csv','utf8').trim().split('\n').slice(1);
+ const v15Additions=readFileSync(root+'v15-additions.csv','utf8').trim().split('\n').slice(1);
+ assert.equal(v15Review.length,1529,'complete London/STL/Columbia/Jefferson City source-name review');
+ assert.equal(v15Additions.length,82);
+ assert.equal(v15Review.filter(row=>row.includes(',Hold: not counted,')).length,124);
+ assert.ok(v15Review.some(row=>row.startsWith('London,Central Hall,')&&row.includes('Indoor corridor/room')));
+ assert.ok(v15Review.some(row=>row.startsWith('St. Louis,I- 70,')&&row.includes('Route designation or expressway alias')));
+ assert.ok(v15Review.filter(row=>row.includes('Golden Jubilee Bridge')).every(row=>row.includes('New counted identity: Golden Jubilee Bridges')));
+ for(const row of v15){
+  const key=row.split(',')[0];
+  assert.ok(references.has(key),'v15 identity has a positive-length overlap witness');
+  assert.ok(v15Additions.some(addition=>addition.startsWith(key+',')),'v15 identity is in the exact additions file');
+ }
  assert.ok(rows.some(row=>row.startsWith('ldn-dibdin_row,London,Dibdin Row,')&&row.includes('Dibden Row | Dibdin Row')));
  assert.ok(rows.some(row=>row.startsWith("ldn-kings_bench_st,London,King's Bench Street,")&&row.includes("Kings Bench Street | King's Bench Street")));
+});
+
+test('London v4 browser probe stops before later street batches', () => {
+ const source=readFileSync('axiom0-casino/floor/truth-ave-atlas.js','utf8');
+ const batch=source.split('// v4 surface approaches, within the existing London coverage box.\n')[1]
+   .split('  // v8 bounded London public surface roads.\n',1)[0];
+ const ways=batch.split('\n').filter(line=>line.trim().startsWith('[')).map(line=>JSON.parse(line.trim().replace(/,$/,'')));
+ assert.equal(ways.length,64);
+ assert.equal(new Set(ways.map(way=>way[0])).size,64);
+ assert.match(readFileSync('deploy/check-london-streets.py','utf8'), /v8 bounded London public surface roads/);
+});
+
+test('Columbia Tiger Spirits stays clear of the source-mapped Melbourne Street lane', () => {
+ const city=CITYMOD.CITIES.como, shop=city.set.shops.find(item=>item.name==='TIGER SPIRITS');
+ const geo=C.makeGeodesic(city.anchor), p=geo.toMeters(shop.lat,shop.lon);
+ const segments=LOCAL_STREETS.localCityWays.como.filter(([,name])=>name==='MELBOURNE ST')
+   .flatMap(([,name,points])=>points.slice(1).map((b,i)=>[points[i],b]));
+ const distance=([a,b])=>{const A=geo.toMeters(a[1],a[0]),B=geo.toMeters(b[1],b[0]),dx=B.x-A.x,dz=B.z-A.z;
+   const t=Math.max(0,Math.min(1,((p.x-A.x)*dx+(p.z-A.z)*dz)/(dx*dx+dz*dz||1)));
+   return Math.hypot(p.x-A.x-t*dx,p.z-A.z-t*dz);};
+ assert.ok(Math.min(...segments.map(distance))>=11,'shop footprint plus street buffer must clear Melbourne Street');
+});
+
+test("Jefferson City Howard's Gas & Go stays clear of source-mapped streets", () => {
+ const city=CITYMOD.CITIES.jc, shop=city.set.shops.find(item=>item.name==="HOWARD'S GAS & GO");
+ const geo=C.makeGeodesic(city.anchor), p=geo.toMeters(shop.lat,shop.lon);
+ const segments=LOCAL_STREETS.localCityWays.jc.flatMap(([,name,points])=>
+   points.slice(1).map((b,i)=>[points[i],b,name]));
+ const distance=([a,b])=>{const A=geo.toMeters(a[1],a[0]),B=geo.toMeters(b[1],b[0]),dx=B.x-A.x,dz=B.z-A.z;
+   const t=Math.max(0,Math.min(1,((p.x-A.x)*dx+(p.z-A.z)*dz)/(dx*dx+dz*dz||1)));
+   return Math.hypot(p.x-A.x-t*dx,p.z-A.z-t*dz);};
+ assert.ok(Math.min(...segments.map(distance))>=11,'shop footprint plus street buffer must clear every local source street');
+});
+
+test('pointer-lock fallback absorbs a rejected compatibility retry', () => {
+ const source=readFileSync('axiom0-casino/floor/truth-ave.js','utf8');
+ const body=source.slice(source.indexOf('function lockMouse()'),source.indexOf('/* ---------- player settings'));
+ assert.match(body,/requestPointerLock\?\.\(\)\?\.catch\?\.\(\(\) => \{\}\)/);
+ assert.match(body,/pending\?\.catch\?\.\(fallback\)/);
 });
 
 test('Prospect static display coachwork uses finite bounded geometry and preserves garage slot identities', async () => {

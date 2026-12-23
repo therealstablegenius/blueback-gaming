@@ -14,20 +14,72 @@ const std = (color, roughness = 0.85, more = {}) => new THREE.MeshStandardMateri
 /* ---------------- the building: one level, drawn once, reused for all four ---------------- */
 const len = M.LENGTH, mid = -len / 2;
 {
-  const k = board(512, 512), c = k.g; c.fillStyle = '#b9ab97'; c.fillRect(0, 0, 512, 512); for (let i = 0; i < 2600; i++) { c.fillStyle = ['#8f7f6b', '#d8ccb9', '#6f5f55', '#a98d62'][i % 4]; c.fillRect((i * 197) % 512, (i * 331) % 509, 2 + i % 4, 2 + i % 3); } c.strokeStyle = '#8b6f3d'; c.lineWidth = 5; c.strokeRect(0, 0, 512, 512);
-  k.t.wrapS = k.t.wrapT = THREE.RepeatWrapping; k.t.repeat.set(4, len / 4 + 3); const floor = new THREE.Mesh(new THREE.PlaneGeometry(16, len + 10), std(0xffffff, 0.24, { map: k.t, metalness: 0.08 })); floor.rotation.x = -Math.PI / 2; floor.position.z = mid; scene.add(floor);
+  // Original seeded terrazzo: angular stone fragments, fine grout at ~0.8 m spacing.
+  // One mipmapped albedo atlas, no new network asset and no per-pixel procedural loop.
+  const size = LOW ? 512 : 1024, k = board(size, size), c = k.g, half = size / 2;
+  let seed = 0xc0ffee; const rand = () => { seed = (Math.imul(seed,1664525)+1013904223) >>> 0; return seed / 4294967296; };
+  c.fillStyle = '#a59b89'; c.fillRect(0,0,size,size);
+  for(let row=0;row<2;row++) for(let col=0;col<2;col++) {
+    c.save(); c.translate(col*half,row*half); c.beginPath(); c.rect(1,1,half-2,half-2); c.clip();
+    c.fillStyle = ['#c8c3b8','#d0c9bc','#c5c0b4','#cbc6ba'][row*2+col]; c.fillRect(0,0,half,half);
+    const shades=['#a7a29a','#e1ddd1','#8f8b80','#b9afa0','#d5cbb8','#7d766c'];
+    for(let n=0;n<1600;n++) { const x=rand()*half,y=rand()*half,r=(.35+rand()*1.8)*size/512, ang=rand()*Math.PI;
+      c.fillStyle=shades[Math.floor(rand()*shades.length)]; c.beginPath();
+      for(let i=0;i<5;i++){const t=ang+i*1.2566, rr=r*(.65+rand()*.55);const X=x+Math.cos(t)*rr,Y=y+Math.sin(t)*rr;i?c.lineTo(X,Y):c.moveTo(X,Y);} c.closePath();c.fill();
+    }
+    c.restore();
+  }
+  k.t.wrapS=k.t.wrapT=THREE.RepeatWrapping; k.t.repeat.set(10,(len+10)/1.6);
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(16,len+10),std(0xffffff,0.48,{map:k.t})); floor.rotation.x=-Math.PI/2; floor.position.z=mid; scene.add(floor);
+  // Inlaid stone and brass expansion strips, flush with the concourse; no collision changes.
+  const edge=std(0x494b48,.67), inlay=std(0xaa8c55,.42,{metalness:.25});
+  for(const side of [-1,1]) for(const [x,w,mat] of [[7.1,.42,edge],[6.86,.035,inlay],[7.34,.035,inlay]]) {
+    const q=new THREE.Mesh(new THREE.PlaneGeometry(w,len+10),mat);q.rotation.x=-Math.PI/2;q.position.set(side*x,.004,mid);scene.add(q);
+  }
   for (const s of [-1, 1]) { const f = new THREE.Mesh(new THREE.PlaneGeometry(9, len), std(0x4d3f36, 0.7)); f.rotation.x = -Math.PI / 2; f.position.set(s * 12.5, 0.002, mid); scene.add(f); const c2 = new THREE.Mesh(new THREE.PlaneGeometry(9, len), std(0x8d8274)); c2.rotation.x = Math.PI / 2; c2.position.set(s * 12.5, 3.7, mid); scene.add(c2); }
 }
-const wall = std(0xcdbfa8), brass = std(0xc79a48, 0.38, { metalness: 0.25 }), dark = std(0x2a2430, 0.6), lampM = new THREE.MeshBasicMaterial({ color: 0xfff2d4 }), A = [], B = [], C = [], L = [], G = [], S1 = [], P = [];
+const wall = std(0xd7d0c1, .88), brass = std(0xb99352, 0.42, { metalness: 0.3 }), dark = std(0x403934, 0.65), lampM = new THREE.MeshBasicMaterial({ color: 0xfff2d4 }), A = [], B = [], C = [], L = [], G = [], S1 = [], P = [], stoneBase=[], plaster=[], fascia=[], fixture=[];
 for (let i = 0; i < M.PER_SIDE; i++) for (const s of [-1, 1]) {
   const z = -(i * M.PITCH + M.PITCH / 2), x = s * 8.15; A.push([x, 1.5, z - 3.05, 0.3, 3, 1.9], [x, 1.5, z + 3.05, 0.3, 3, 1.9], [x, 3.55, z, 0.3, 1.1, 8], [s * 12.5, 1.85, z - 4, 9, 3.7, 0.16], [s * 17, 1.85, z, 0.16, 3.7, 8]);
   B.push([x - s * 0.05, 1.5, z - 2.06, 0.42, 3, 0.09], [x - s * 0.05, 1.5, z + 2.06, 0.42, 3, 0.09], [x - s * 0.05, 3.02, z, 0.42, 0.09, 4.2], [s * M.COUNTER, 1.1, z, 0.85, 0.06, 3.3]); C.push([s * M.COUNTER, 0.54, z, 0.7, 1.08, 3.1], [s * (M.COUNTER + 0.05), 1.27, z + 1.0, 0.4, 0.3, 0.42]); L.push([s * 11, 3.66, z, 0.5, 0.05, 3.4]);
   for (const e of [-1, 1]) for (let r = 0; r < 3; r++) { S1.push([s * 11, 0.55 + r * 0.7, z + e * 3.7, 3.6, 0.05, 0.42]); for (let q = 0; q < 6; q++) { const h = 0.16 + ((i * 7 + q * 5 + r * 3) % 6) * 0.05; P.push([s * (9.5 + q * 0.6), 0.58 + r * 0.7 + h / 2, z + e * 3.7, 0.3 + (q % 3) * 0.06, h, 0.26, 0xffffff]); } }
+  // Real-scale jambs, raised stone plinths, counter toe-kicks and an upper cornice.
+  for (const end of [-1,1]) {
+    stoneBase.push([s*7.975,.18,z+end*3.05,.10,.36,1.88]);
+    plaster.push([s*7.94,1.7,z+end*3.9,.14,3.4,.17],[s*7.94,6.05,z+end*3.9,.14,3.4,.17]);
+  }
+  fascia.push([s*7.91,3.98,z,.15,.16,8],[s*7.91,7.73,z,.15,.18,8],[s*(M.COUNTER-.34),.13,z,.06,.22,3.12]);
+  // Recessed lamp housings overhead, with the existing story-driven luminaire color.
+  fixture.push([s*11,3.73,z,.66,.10,3.6]);
+  if(i%2===0 && s===1) fixture.push([0,8.96,z,5.8,.13,.62],[0,9.06,z-8,16.9,.22,.22]);
   G.push([x, 6.1, z, 0.3, 3.4, 8], [x - s * 1.1, 4.25, z, 2.4, 0.3, 8]); if (i % 2 === 0) { B.push([s * 5.8, 4.98, z, 0.05, 0.05, 16]); for (let q = -3; q < 4; q++) B.push([s * 5.8, 4.7, z + q * 2, 0.04, 0.6, 0.04]); L.push([0, 8.9, z, 5.5, 0.06, 0.4]); }
 }
-scene.add(boxes(A, wall), boxes(B, brass), boxes(C, dark), boxes(G, std(0xb8a98f)), boxes(S1, std(0x6e5a45))); const lamps = boxes(L, lampM), stock = boxes(P, std(0xffffff, 0.7)); scene.add(lamps, stock);
+// Partition static instances by longitudinal cells. Original instance order is retained
+// in the stock index, so all 400 store palettes and elevator transitions are unchanged.
+const cells=[], boxGeo=new THREE.BoxGeometry(1,1,1);
+function cellBoxes(list,mat) {
+  const bins=new Map(), index=[];
+  list.forEach((item,i)=>{const key=Math.floor(item[2]/32);if(!bins.has(key))bins.set(key,[]);bins.get(key).push([item,i]);});
+  for(const entries of bins.values()){
+    const mesh=boxes(entries.map(e=>e[0]),mat,boxGeo); mesh.frustumCulled=true;mesh.computeBoundingSphere();
+    scene.add(mesh);cells.push(mesh);entries.forEach((e,j)=>index[e[1]]=[mesh,j]);
+  }
+  return {setColorAt(i,color){const [m,j]=index[i];m.setColorAt(j,color);}, flush(){for(const m of new Set(index.map(e=>e[0]))) m.instanceColor.needsUpdate=true;}};
+}
+cellBoxes(A,wall);cellBoxes(B,brass);cellBoxes(C,dark);cellBoxes(G,std(0xc8c1b2,.83));cellBoxes(S1,std(0x7c6852,.66));
+cellBoxes(L,lampM);const stock=cellBoxes(P,std(0xffffff,.7));
+cellBoxes(stoneBase,std(0x605e57,.66));cellBoxes(plaster,std(0xe5e0d6,.78));cellBoxes(fascia,std(0x8c7d64,.68));cellBoxes(fixture,std(0xb7b6af,.75));
+function cullCells() {
+  // Linear fog is opaque at fog.far and background is the same color. Keep full sphere
+  // radius and a margin; camera movement and supernatural fog changes cannot expose a gap.
+  const co=Math.cos(eye.pitch), si=Math.sin(eye.pitch);
+  for(const m of cells){const b=m.boundingSphere;
+    const depth=((b.center.x-eye.x)*eye.dx+(b.center.z-eye.z)*eye.dz)*co+(b.center.y-eye.y)*si;
+    m.visible=depth<=scene.fog.far+b.radius+4;
+  }
+}
 for (const z of [5, -len - 5]) { const w = new THREE.Mesh(new THREE.BoxGeometry(17, 10, 0.3), wall); w.position.set(0, 5, z + Math.sign(z + 100) * 0.15); scene.add(w); }
-const roof = new THREE.Mesh(new THREE.PlaneGeometry(17, len + 10), std(0xb3a48c, 0.9, { emissive: 0x4a4032 })); roof.rotation.x = Math.PI / 2; roof.position.set(0, 9.2, mid); scene.add(roof);
+const roof = new THREE.Mesh(new THREE.PlaneGeometry(17, len + 10), std(0xcac5ba, 0.9, { emissive: 0x4a4032 })); roof.rotation.x = Math.PI / 2; roof.position.set(0, 9.2, mid); scene.add(roof);
 const doorway = new THREE.Group(); { const glow = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 3), new THREE.MeshBasicMaterial({ color: 0xf4fbff, fog: false })); glow.position.y = 1.5; doorway.add(glow, boxes([[0, 1.5, 0.03, 0.08, 3, 0.08], [-2.2, 1.5, 0.03, 0.1, 3, 0.1], [2.2, 1.5, 0.03, 0.1, 3, 0.1], [0, 3, 0.03, 4.5, 0.12, 0.1]], brass)); doorway.position.z = 4.97; doorway.rotation.y = Math.PI; scene.add(doorway); }
 for (const z of [2.4, -len - 2.4]) for (const s of [-1, 1]) { const m = new THREE.Mesh(new THREE.BoxGeometry(0.2, 2.6, 2.2), brass); m.position.set(s * 7.96, 1.3, z); scene.add(m); }
 
@@ -45,19 +97,29 @@ function drawSigns(force) {
     s.m.position.set(u.side * 7.97, 3.5, u.z); s.m.rotation.y = -u.side * Math.PI / 2; q.g.fillStyle = '#17131f'; q.g.fillRect(0, 0, 128, 64); q.g.fillStyle = '#f3eee2'; q.g.textAlign = 'center'; q.g.textBaseline = 'middle'; q.g.font = '700 44px Georgia, serif'; q.g.fillText(u.label, 64, 35); q.t.needsUpdate = true; q.m.position.set(u.side * 7.97, 2.2, u.z + 2.6); q.m.rotation.y = -u.side * Math.PI / 2;
   }
 }
-const TINT = new THREE.Color(); function restock() { let i = 0; for (let k = 0; k < M.PER_SIDE; k++) for (const s of [-1, 1]) { const u = units[k * 2 + (s > 0 ? 1 : 0)], kind = M.kindOf(u.n); for (let q = 0; q < 36; q++) { TINT.setHex(kind ? kind.color : 0x15121c).offsetHSL(0, 0, kind ? ((q * 7) % 5 - 1) * 0.06 : 0); stock.setColorAt(i++, TINT); } } stock.instanceColor.needsUpdate = true; }
+const TINT = new THREE.Color(); function restock() { let i = 0; for (let k = 0; k < M.PER_SIDE; k++) for (const s of [-1, 1]) { const u = units[k * 2 + (s > 0 ? 1 : 0)], kind = M.kindOf(u.n); for (let q = 0; q < 36; q++) { TINT.setHex(kind ? kind.color : 0x15121c).offsetHSL(0, 0, kind ? ((q * 7) % 5 - 1) * 0.06 : 0); stock.setColorAt(i++, TINT); } } stock.flush(); }
 
 /* ---------------- Howard, and the people who live here ---------------- */
 const howard = buildHoward(); { const h = howard.userData.howard; h.halo.visible = h.aura.visible = false; h.glow.intensity = 0; h.suit.emissiveIntensity = 0.05; const k = board(256, 80); k.g.fillStyle = '#f4eedd'; k.g.fillRect(0, 0, 256, 80); k.g.fillStyle = '#17131f'; k.g.textAlign = 'center'; k.g.textBaseline = 'middle'; k.g.font = '700 50px Georgia, serif'; k.g.fillText('HOWARD', 128, 43); const tag = new THREE.Mesh(new THREE.PlaneGeometry(0.2, 0.063), new THREE.MeshBasicMaterial({ map: k.t })); tag.position.set(0.12, 0.22, 0.235); howard.userData.rig.chestJ.add(tag); howard.visible = false; scene.add(howard); }
 let shift = null; const floorPlan = () => { shift = new HowardShift(units.map((u) => ({ x: u.side * (M.COUNTER + 0.95), z: u.z })), { reach: 10, far: 13 }); }; floorPlan();
-const N = LOW ? 46 : 130, crowd = new Crowd(scene, N), folk = Array.from({ length: N }, (_, i) => ({ s: (i * 2654435761 + 9) >>> 0, x: ((i * 37) % 100 / 100 - 0.5) * 11, z0: -((i * 61.8) % len), pace: 0.8 + (i * 13 % 10) / 18, dir: i % 2 ? 1 : -1, z: 0, yaw: 0, walked: 0 })); let clothes = null;
-function dressAll() { const u = visit.stage >= 8 ? { top: 0x4b1d78, leg: 0xc79a2e } : null; folk.forEach((f, i) => crowd.dress(i, f, u)); crowd.dressed(N); clothes = !!u; } folk.forEach((f) => { f.z = f.z0; f.yaw = f.dir > 0 ? 0 : Math.PI; }); dressAll();
+const N = LOW ? 46 : 130, crowd = new Crowd(scene, N), folk = Array.from({ length: N }, (_, i) => ({ s: (i * 2654435761 + 9) >>> 0, x: ((i * 37) % 100 / 100 - 0.5) * 11, z0: -((i * 61.8) % len), pace: 0.8 + (i * 13 % 10) / 18, dir: i % 2 ? 1 : -1, z: 0, yaw: 0, walked: 0 })); let clothes = null, uniform = null; const slots = new Int16Array(N);
+function dressAll() { uniform = visit.stage >= 8 ? { top: 0x4b1d78, leg: 0xc79a2e } : null; folk.forEach((f, i) => { crowd.dress(i,f,uniform);slots[i]=i; }); crowd.dressed(N); clothes = !!uniform; } folk.forEach((f) => { f.z = f.z0; f.yaw = f.dir > 0 ? 0 : Math.PI; }); dressAll();
 function moveFolk(dt) {
   if (visit.stage >= 8 && !clothes) dressAll(); const still = visit.stage >= 6;
+  // Keep the entire population and all story decisions ticking. Compact only the draw
+  // list when a body is behind the eye or fully fogged, retaining each seed's clothing
+  // and gait. The 3m margin is larger than the body and camera bob.
+  let drawn=0, redress=false;const co=Math.cos(eye.pitch),si=Math.sin(eye.pitch);
   folk.forEach((f, i) => { const seen = inView(eye, f, 0.9, 80); let stride = 1;
     if (still) { stride = 0; if (!seen) { f.yaw = Math.atan2(eye.x - f.x, eye.z - f.z); const d = Math.hypot(eye.x - f.x, eye.z - f.z); if (d > 6 && d < 45 && visit.stage < 9) f.z += Math.sign(eye.z - f.z) * dt * 0.7; } }
     else { const v = f.pace * dt; f.z += f.dir * v; f.walked += v; f.yaw = f.dir > 0 ? 0 : Math.PI; if (f.z > 1 || f.z < -len) { f.dir *= -1; } }
-    const dx = f.x - eye.x, dz = f.z - eye.z, d = Math.hypot(dx, dz), push = d < 1.7 ? (1.7 - d) : 0; crowd.place(i, f, f.x + (d > 0.01 ? dx / d * push : push), 0, f.z + (d > 0.01 ? dz / d * push : 0), f.yaw, f.walked, stride); }); crowd.placed();
+    const dx = f.x - eye.x, dz = f.z - eye.z, d = Math.hypot(dx, dz), push = d < 1.7 ? (1.7 - d) : 0;
+    const x=f.x + (d > 0.01 ? dx / d * push : push), z=f.z + (d > 0.01 ? dz / d * push : 0);
+    const depth=((x-eye.x)*eye.dx+(z-eye.z)*eye.dz)*co+(.9-eye.y)*si;
+    if(depth < -3 || depth > scene.fog.far+3) return;
+    if(slots[drawn]!==i){crowd.dress(drawn,f,uniform);slots[drawn]=i;redress=true;}
+    crowd.place(drawn++,f,x,0,z,f.yaw,f.walked,stride);
+  }); if(redress) crowd.dressed(drawn); else crowd.mesh.count=drawn; crowd.placed();
 }
 
 /* ---------------- sound: one slow tune that comes apart ---------------- */
@@ -95,6 +157,7 @@ W.run((dt, t, mx, mz) => {
   moveFolk(dt); drawSigns(); music();
   // the light leaves from the far ends first
   const s = visit.stage, want = s >= 9 ? 0.9 : s >= 7 ? 0.8 : s * 0.045; g.dark += (want - g.dark) * Math.min(1, dt * 0.5); scene.fog.color.copy(FOG).lerp(NIGHT, g.dark); scene.fog.near = 26 - g.dark * 20; scene.fog.far = 120 - g.dark * 82; hemi.intensity = 1.5 - g.dark * 1.25; sun.intensity = 0.9 * (1 - g.dark); lampM.color.setHex(0xfff2d4).multiplyScalar(1 - g.dark * 0.78); roof.material.emissive.setHex(0x4a4032).multiplyScalar(1 - g.dark);
+  cullCells();
   const lit = s >= 9 && g.level === 3 ? units[69] : inside !== null ? units[inside % 100] : u; if (lit) { shopLight.position.x = lit.side * 11.5; shopLight.position.z = lit.z; }
   // what is within reach
   g.near = null; if (g.on) { if (inside !== null) { const n = M.unit(inside), d = Math.hypot(eye.x - n.x, eye.z - n.z); if (inside === M.LAST_UNIT && visit.empty) { if (d < 3.4) g.near = { kind: 'last', unit: n }; } else if (u && u.n === inside && h.up > 0.85 && d < 3.6) g.near = { kind: 'clerk', unit: n }; }
