@@ -16,7 +16,7 @@ import * as THREE from './three.module.js';
 import { makeGeodesic } from './truth-ave-core.js';
 import { CITY } from './truth-ave-city.js';
 import { localCityWays, streetKey } from './local-city-streets.js';
-import { sourceLondonCrossings } from './london-crossings.js';
+import { sourceLondonCrossings, sourceLondonFootbridges } from './london-crossings.js';
 
 // Surface ways only. Coordinates are [longitude, latitude], in source order.
 // © OpenStreetMap contributors, ODbL 1.0, BBBike London 2026-12-19.
@@ -677,7 +677,7 @@ const londonWays = [
   [1164020779,"WHEELER WAY",[[-0.0920437,51.5011755],[-0.0920659,51.501194],[-0.0921435,51.5012524]],3.2],
   [1164020780,"WHEELER WAY",[[-0.09201,51.5011463],[-0.0920155,51.5011517],[-0.0920246,51.5011608],[-0.0920437,51.5011755]],3.2],
 ];
-const londonWayIds = new Set([...londonWays,...sourceLondonCrossings].map(([id]) => id));
+const londonWayIds = new Set([...londonWays,...sourceLondonCrossings,...sourceLondonFootbridges].map(([id]) => id));
 
 export const KCMO_ORIGIN = { lat: CITY.anchor.lat, lon: CITY.anchor.lon, elevationM: CITY.anchor.alt };
 
@@ -897,13 +897,14 @@ export class KCMOStreetAtlasEngine {
   _buildLondonStreets() {
     this._buildLocalSurfaceStreets(londonWays);
     const beforeCrossings=this.roadSegments.length;
-    for (const [,name,width,points] of sourceLondonCrossings) {
+    for (const row of [...sourceLondonCrossings,...sourceLondonFootbridges]) {
+      const [,name,width,points]=row, footbridge=sourceLondonFootbridges.includes(row);
       for (let i=1;i<points.length;i++) {
         const a=this.latLonToMeters(points[i-1][1],points[i-1][0]), b=this.latLonToMeters(points[i][1],points[i][0]);
         if (Math.hypot(b.x-a.x,b.z-a.z)<1) continue;
         this.addStreetSegment(name,a.x,a.z,b.x,b.z,width,false);
         const road=this.roadSegments.at(-1);
-        road.localOSM=true;road.sourceBridge=width>9;
+        road.localOSM=true;road.sourceBridge=footbridge || width>9;
       }
     }
     this.localStreetCount+=this.roadSegments.length-beforeCrossings;
@@ -911,7 +912,7 @@ export class KCMOStreetAtlasEngine {
     // Exact shared source endpoints, including bridge-to-approach name changes.
     // Never infer a junction merely because projected lines intersect.
     const endpointNames = new Map();
-    for (const [,name,points] of [...londonWays,...sourceLondonCrossings.map(([id,n,w,p])=>[id,n,p])]) {
+    for (const [,name,points] of [...londonWays,...[...sourceLondonCrossings,...sourceLondonFootbridges].map(([id,n,w,p])=>[id,n,p])]) {
       for (const [lon,lat] of [points[0],points.at(-1)]) {
         const key=lon+','+lat;
         if(!endpointNames.has(key)) endpointNames.set(key,{...this.latLonToMeters(lat,lon),names:new Set()});

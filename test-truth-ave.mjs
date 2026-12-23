@@ -1953,6 +1953,25 @@ test('London v17 uses narrow reviewed walking geometry and retains the seven col
  assert.match(readFileSync('deploy/check-london-v17-footways.py','utf8'),/assert len\(points\) == 444/);
 });
 
+test('London v18 uses source-aligned pedestrian bridges without arterial lanes', () => {
+ const crossings=readFileSync('axiom0-casino/floor/london-crossings.js','utf8');
+ const block=crossings.split('export const sourceLondonFootbridges = [',2)[1]?.split('];',1)[0];
+ assert.ok(block,'London pedestrian bridge source block');
+ const ways=JSON.parse(`[${block.replace(/,\s*$/,'')}]`);
+ assert.equal(ways.length,8);
+ assert.deepEqual([...new Set(ways.map(([,name])=>name))].sort(),['GOLDEN JUBILEE BRIDGES','MILLENNIUM BRIDGE']);
+ assert.ok(ways.every(([,name,width,points])=>name&&width===3.2&&points.length>1));
+ const evidence=readFileSync('docs/street-atlas/v18-london-footbridges.csv','utf8').trim().split('\n').slice(1);
+ assert.equal(evidence.length,8);
+ assert.ok(evidence.every(row=>row.includes(',footway,yes,')&&row.includes(',3.2,Bundled OSM pedestrian bridge centerline,')));
+ const atlas=readFileSync('axiom0-casino/floor/truth-ave-atlas.js','utf8');
+ assert.match(atlas,/road\.localOSM=true;road\.sourceBridge=footbridge \|\| width>9/);
+ assert.doesNotMatch(atlas,/road\.arterial=true/);
+ const landmarks=readFileSync('axiom0-casino/floor/london-landmarks.js','utf8');
+ assert.match(landmarks,/\.\.\.sourceLondonCrossings,\.\.\.sourceLondonFootbridges/);
+ assert.doesNotMatch(landmarks,/MILLENNIUM BRIDGE · FOOT ONLY/);
+});
+
 test('Columbia Tiger Spirits stays clear of the source-mapped Melbourne Street lane', () => {
  const city=CITYMOD.CITIES.como, shop=city.set.shops.find(item=>item.name==='TIGER SPIRITS');
  const geo=C.makeGeodesic(city.anchor), p=geo.toMeters(shop.lat,shop.lon);

@@ -319,6 +319,20 @@ export const sourceLondonCrossings = [
   [1594770137,"BOROUGH HIGH STREET",9,[[-0.0902551,51.5046123],[-0.0902524,51.5046614]]],
 ];
 
+// v18 pedestrian bridges from the bounded 2026-12-23 Overpass snapshot.
+// These are walking surfaces only. Widths are explicit modeling widths; they
+// do not assert surveyed deck width, elevation, bicycle or vehicle access.
+export const sourceLondonFootbridges = [
+  [4254120,"GOLDEN JUBILEE BRIDGES",3.2,[[-0.1180839,51.5057589],[-0.121869,51.506931],[-0.1222049,51.50703]]],
+  [4254123,"GOLDEN JUBILEE BRIDGES",3.2,[[-0.1225736,51.5066531],[-0.1184063,51.5053592],[-0.1183773,51.5053927]]],
+  [186931859,"GOLDEN JUBILEE BRIDGES",3.2,[[-0.1184246,51.5053377],[-0.1184063,51.5053592]]],
+  [3713268,"MILLENNIUM BRIDGE",3.2,[[-0.0985541,51.5081386],[-0.0986196,51.5081402]]],
+  [7225356,"MILLENNIUM BRIDGE",3.2,[[-0.0986196,51.5081402],[-0.0986864,51.5081419]]],
+  [7225360,"MILLENNIUM BRIDGE",3.2,[[-0.0986864,51.5081419],[-0.0986131,51.5085708],[-0.0985899,51.5086018]]],
+  [7225364,"MILLENNIUM BRIDGE",3.2,[[-0.0985541,51.5081386],[-0.098572,51.5085712],[-0.0985899,51.5086018]]],
+  [7225371,"MILLENNIUM BRIDGE",3.2,[[-0.0985899,51.5086018],[-0.0985615,51.5090593],[-0.0984763,51.5103293],[-0.0984311,51.5110567]]],
+];
+
 // Small axis-aligned collision cutouts approximate a narrow rotated deck.
 // The actual road mesh and HUD use the source polyline, not these boxes.
 export function sourceDeckBoxes(a, b, width, name) {

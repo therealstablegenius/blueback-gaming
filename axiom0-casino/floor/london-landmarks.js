@@ -6,7 +6,7 @@
  */
 import { SilhouetteDialogueCore, STANCE_STATES } from './truth-ave-silhouette.js';
 import * as THREE from './three.module.js';
-import { deckBounds, clearDecks, sourceLondonCrossings, sourceDeckBoxes } from './london-crossings.js';
+import { deckBounds, clearDecks, sourceLondonCrossings, sourceLondonFootbridges, sourceDeckBoxes } from './london-crossings.js';
 import { labelSprite } from './truth-ave-atlas.js';
 import { worldPBR, kitOn, QUALITY_LOW } from './kc-kit.js';
 import { shop } from './stl-landmarks.js';
@@ -17,9 +17,10 @@ export const THAMES = [[51.4935, -0.1228], [51.4990, -0.1222], [51.5009, -0.1219
   [51.5096, -0.1045], [51.5096, -0.0985], [51.5091, -0.0930], [51.5080, -0.0877], [51.5070, -0.0812], [51.5057, -0.0754], [51.5046, -0.0690]];
 export const BRIDGES = [
   { name: 'WESTMINSTER BRIDGE', lat: 51.50085, lon: -0.12185, along: 'x', color: 0x3f7f5a },
+  { name: 'GOLDEN JUBILEE BRIDGES', lat: 51.50615, lon: -0.1203, along: 'z', color: 0xc8ccd2, foot: true },
   { name: 'WATERLOO BRIDGE', lat: 51.5086, lon: -0.1178, along: 'z', color: 0xb9b2a4 },
   { name: 'BLACKFRIARS BRIDGE', lat: 51.5096, lon: -0.1045, along: 'z', color: 0xa83a3a },
-  { name: 'MILLENNIUM BRIDGE · FOOT ONLY', lat: 51.5096, lon: -0.0985, along: 'z', color: 0xc8ccd2, foot: true },
+  { name: 'MILLENNIUM BRIDGE', lat: 51.5096, lon: -0.0985, along: 'z', color: 0xc8ccd2, foot: true },
   { name: 'SOUTHWARK BRIDGE', lat: 51.5091, lon: -0.0930, along: 'z', color: 0x7a8f5a },
   { name: 'LONDON BRIDGE', lat: 51.5080, lon: -0.0877, along: 'z', color: 0x9aa0a6 },
   { name: 'TOWER BRIDGE', lat: 51.5057, lon: -0.0754, along: 'z', color: 0x5b8fc7, tower: true },
@@ -100,13 +101,14 @@ export function buildLondon(atlas, set) {
   const water = new THREE.MeshStandardMaterial({ color: 0x3d4a48, roughness: 0.12, metalness: 0.2, envMapIntensity: 1.2 });
   const bridgePts = BRIDGES.map((b) => ({ ...b, p: M(b.lat, b.lon) }));
   const deckLength = RIVER_W + 60;
-  const sourceNames = new Set(['WATERLOO BRIDGE','SOUTHWARK BRIDGE','TOWER BRIDGE','BLACKFRIARS BRIDGE','LONDON BRIDGE','WESTMINSTER BRIDGE']);
+  const sourceNames = new Set(['WATERLOO BRIDGE','GOLDEN JUBILEE BRIDGES','SOUTHWARK BRIDGE','TOWER BRIDGE','BLACKFRIARS BRIDGE','MILLENNIUM BRIDGE','LONDON BRIDGE','WESTMINSTER BRIDGE']);
   const legacyBridges = bridgePts.filter(b => !sourceNames.has(b.name));
   atlas.bridgeDecks = legacyBridges.map(b => deckBounds(b, deckLength));
   const sourceDeckMat = new THREE.MeshStandardMaterial({color:0x3a3d42,roughness:0.8});
   const sourceRails = new Map(bridgePts.filter(b=>sourceNames.has(b.name)).map(b=>[b.name,new THREE.MeshStandardMaterial({color:b.color,roughness:.5,metalness:.3})]));
   // Roadways on the mapped structures are flattened to game level, not surveyed elevations.
-  for (const [,name,width,points] of sourceLondonCrossings) {
+  for (const row of [...sourceLondonCrossings,...sourceLondonFootbridges]) {
+    const [,name,width,points]=row, footbridge=sourceLondonFootbridges.includes(row);
     for (let i=1;i<points.length;i++) {
       const a=M(points[i-1][1],points[i-1][0]), b=M(points[i][1],points[i][0]);
       const len=Math.hypot(b.x-a.x,b.z-a.z);
@@ -116,7 +118,7 @@ export function buildLondon(atlas, set) {
       const deck=box(width,width>9?.4:.03,len+1,sourceDeckMat,(a.x+b.x)/2,width>9?.12:.055,(a.z+b.z)/2);
       deck.rotation.y=Math.atan2(b.x-a.x,b.z-a.z);
       deck.receiveShadow=true;deck.castShadow=false;
-      if (width>9 && sourceRails.has(name)) {
+      if ((width>9 || footbridge) && sourceRails.has(name)) {
         // Waterloo's mapped road ways are directed carriageways. Rail only
         // their outer (left) edges; Southwark's single centreline has both sides.
         const yaw=deck.rotation.y, sides=name==='WATERLOO BRIDGE'?[1]:[-1,1];
@@ -160,7 +162,7 @@ export function buildLondon(atlas, set) {
   }
 
   for (const b of bridgePts.filter(b=>sourceNames.has(b.name))) {
-    const point=sourceLondonCrossings.filter(r=>r[1]===b.name && r[2]>9).flatMap(r=>r[3]).reduce((best,p)=> {
+    const point=[...sourceLondonCrossings,...sourceLondonFootbridges].filter(r=>r[1]===b.name && (r[2]>9 || b.foot)).flatMap(r=>r[3]).reduce((best,p)=> {
       const q=M(p[1],p[0]); return !best || Math.hypot(q.x-b.p.x,q.z-b.p.z)<Math.hypot(best.x-b.p.x,best.z-b.p.z)?q:best;
     },null);
     if (point && !b.tower) sign(b.name,'#f5b942',point.x,9,point.z,44,1);
