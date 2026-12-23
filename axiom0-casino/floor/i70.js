@@ -298,19 +298,55 @@ const st = { phase: 'menu', mode: 'castle', veh: 'car', dir: 1, s: 0, r: LANE_OU
 try { st.best = JSON.parse(localStorage.getItem('bb-i70-best') || '{}'); } catch { /* storage blocked */ }
 let player = null;
 const keys = new Set();
-addEventListener('keydown', (e) => { keys.add(e.code); if (e.code === 'KeyE' || e.code === 'Enter') tryExit(); if (e.code === 'KeyP' || e.code === 'Escape') togglePause(); });
-addEventListener('keyup', (e) => keys.delete(e.code));
-const touch = { gas: false, brake: false, left: false, right: false };
-for (const [id, k] of [['t-gas', 'gas'], ['t-brake', 'brake'], ['t-left', 'left'], ['t-right', 'right']]) {
-  const el = $(id); if (!el) continue;
-  const on = (e) => { e.preventDefault(); touch[k] = true; }, off = (e) => { e.preventDefault(); touch[k] = false; };
-  el.addEventListener('pointerdown', on); el.addEventListener('pointerup', off); el.addEventListener('pointerleave', off); el.addEventListener('pointercancel', off);
+const drivingKeys = new Set(['KeyW', 'ArrowUp', 'KeyS', 'ArrowDown', 'Space', 'KeyD', 'ArrowRight', 'KeyA', 'ArrowLeft']);
+const pointers = { gas: new Set(), brake: new Set(), left: new Set(), right: new Set() };
+
+function releaseDrivingInputs() {
+  keys.clear();
+  for (const held of Object.values(pointers)) held.clear();
+}
+addEventListener('blur', releaseDrivingInputs);
+addEventListener('pagehide', releaseDrivingInputs);
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) releaseDrivingInputs();
+});
+
+addEventListener('keydown', (event) => {
+  const { code, repeat, target } = event;
+  if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey) return;
+  if (target instanceof Element && target.closest('input, select, textarea, [contenteditable]:not([contenteditable="false"])')) return;
+  if (target instanceof Element && target.closest('button, a[href]') && (code === 'Enter' || code === 'Space')) return;
+  if (drivingKeys.has(code)) {
+    if (st.phase !== 'drive') return;
+    event.preventDefault();
+    if (!repeat) keys.add(code);
+  } else if (!repeat) {
+    if (code === 'KeyE' || code === 'Enter') tryExit();
+    if (code === 'KeyP' || code === 'Escape') togglePause();
+  }
+});
+addEventListener('keyup', (event) => keys.delete(event.code));
+
+for (const [id, action] of [['t-gas', 'gas'], ['t-brake', 'brake'], ['t-left', 'left'], ['t-right', 'right']]) {
+  const button = $(id);
+  if (!button) continue;
+  const held = pointers[action];
+  const release = (event) => held.delete(event.pointerId);
+  button.addEventListener('pointerdown', (event) => {
+    if (event.button !== 0 || st.phase !== 'drive') return;
+    event.preventDefault();
+    held.add(event.pointerId);
+  });
+  button.addEventListener('pointerleave', release);
+  button.addEventListener('lostpointercapture', release);
+  addEventListener('pointerup', release);
+  addEventListener('pointercancel', release);
 }
 $('t-exit')?.addEventListener('click', () => tryExit());
 let pad = null; addEventListener('gamepadconnected', () => { pad = true; });
 function input() {
-  let gas = keys.has('KeyW') || keys.has('ArrowUp') || touch.gas, brake = keys.has('KeyS') || keys.has('ArrowDown') || keys.has('Space') || touch.brake;
-  let steer = (keys.has('KeyD') || keys.has('ArrowRight') || touch.right ? 1 : 0) - (keys.has('KeyA') || keys.has('ArrowLeft') || touch.left ? 1 : 0);
+  let gas = keys.has('KeyW') || keys.has('ArrowUp') || pointers.gas.size > 0, brake = keys.has('KeyS') || keys.has('ArrowDown') || keys.has('Space') || pointers.brake.size > 0;
+  let steer = (keys.has('KeyD') || keys.has('ArrowRight') || pointers.right.size > 0 ? 1 : 0) - (keys.has('KeyA') || keys.has('ArrowLeft') || pointers.left.size > 0 ? 1 : 0);
   if (pad) { const gp = navigator.getGamepads?.()[0]; if (gp) { const ax = gp.axes[0] || 0; if (Math.abs(ax) > 0.15) steer = ax; if ((gp.buttons[7]?.value || 0) > 0.1) gas = gp.buttons[7].value; if ((gp.buttons[6]?.value || 0) > 0.1) brake = true; if (gp.buttons[0]?.pressed && !pad.a) tryExit(); pad = { a: gp.buttons[0]?.pressed }; } }
   return { gas: +gas, brake, steer };
 }
@@ -373,6 +409,7 @@ function startTrip(from, to, ride = {}) {
   if (ride.heat > 0) setTimeout(() => toast(`Police radioed the Highway Patrol from ${GATEWAYS[from].name} — radar trips at 75 today.`, 4500), 6800);
 }
 function start(mode, veh) {
+  releaseDrivingInputs();
   audioInit(); if (!jukebox) jukebox = createJukebox(); jukebox.warmUp(); st.musicPlace = null; st.mode = mode; st.model = aeroModel(veh) ? veh : null; veh = st.veh = st.model ? AERO[veh].family : veh; const M = MODES[mode];
   if (mode !== 'trip') { RADAR = 35.76; playerColor = 0xf5b942; rideIn = null; }
   st.fled = false; st.fledAny = false;
@@ -460,7 +497,7 @@ const departure = pendingDeparture();
 if (departure) startTrip(departure.from, departure.to, departure);
 addEventListener('pointerdown', () => { try { ac && ac.state === 'suspended' && ac.resume(); } catch { /* */ } }, { once: false });
 addEventListener('keydown', () => { try { ac && ac.state === 'suspended' && ac.resume(); } catch { /* */ } });
-function togglePause() { if (st.phase === 'drive') { st.phase = 'paused'; toast('Paused — P to resume.', 99999); } else if (st.phase === 'paused') { st.phase = 'drive'; $('i70-toast').hidden = true; } }
+function togglePause() { if (st.phase === 'drive') { releaseDrivingInputs(); st.phase = 'paused'; toast('Paused — P to resume.', 99999); } else if (st.phase === 'paused') { st.phase = 'drive'; $('i70-toast').hidden = true; } }
 function endChase() { if (!st.chase) return; const t = st.chase; t.state = 'return'; st.chase = null; }
 
 /* ---------------- simulation */

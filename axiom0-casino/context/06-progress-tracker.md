@@ -688,3 +688,7 @@ Passed 59 root tests, 22 mock adapter checks, 51 nested tests, 106 release tests
 - Data: OpenStreetMap, ODbL. The repository is public, so the selection is shared under the same license, as it asks. Streets only: no buildings, heights or traffic.
 
 - Night 2, Bridge Out: Compton Avenue from OpenStreetMap, chains anybody can use, trains that kill whoever is on the track. The menu shows each night's own line.
+
+## 2026-12-23 — I-70 control release (tested on isolated branch)
+
+- Spec 10 I-70 follow-up for input and playability. Browser checks reproduced and corrected released-input and pause-repeat behavior on both profiles. The existing debug drive trace matched all 8,400 samples. Build and verify:saas passed with 259 root, 51 nested, 154 release and 5 SaaS tests, 22 mock adapter checks and the sandbox demo. Production stayed on 8a3d68e. [Evidence and scorecard](../../docs/graphics-evidence/2026-12-23-i70-control-release/README.md).

@@ -1,0 +1,113 @@
+{
+  "chromium": "158.0.8127.0",
+  "report": [
+    {
+      "profile": {
+        "name": "desktop",
+        "width": 1280,
+        "height": 720,
+        "touch": false
+      },
+      "phase": "before",
+      "readyMs": 3996,
+      "acceleration": 0.15830129062499998,
+      "afterBlur": 0.15830129062499998,
+      "repeatAfterBlur": 0.15830129062499998,
+      "afterPageHide": 0.15830129062499998,
+      "afterHidden": 0.15830129062499998,
+      "paused": "paused",
+      "repeatedPause": "drive",
+      "afterResume": 0.15830129062499998,
+      "released": 0,
+      "tracked": null,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "buffer": [
+        1280,
+        720
+      ]
+    },
+    {
+      "profile": {
+        "name": "desktop",
+        "width": 1280,
+        "height": 720,
+        "touch": false
+      },
+      "phase": "after",
+      "readyMs": 4895,
+      "acceleration": 0.15830129062499998,
+      "afterBlur": 0,
+      "repeatAfterBlur": 0,
+      "afterPageHide": 0,
+      "afterHidden": 0,
+      "paused": "paused",
+      "repeatedPause": "paused",
+      "afterResume": 0,
+      "released": 0,
+      "tracked": null,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "buffer": [
+        1280,
+        720
+      ]
+    },
+    {
+      "profile": {
+        "name": "phone",
+        "width": 390,
+        "height": 844,
+        "touch": true
+      },
+      "phase": "before",
+      "readyMs": 4547,
+      "acceleration": 0.15830129062499998,
+      "afterBlur": 0.15830129062499998,
+      "repeatAfterBlur": 0.15830129062499998,
+      "afterPageHide": 0.15830129062499998,
+      "afterHidden": 0.15830129062499998,
+      "paused": "paused",
+      "repeatedPause": "drive",
+      "afterResume": 0.15830129062499998,
+      "released": 0,
+      "tracked": {
+        "secondStillHeld": 0.15830129062499998,
+        "afterCancel": 0.15830129062499998,
+        "secondaryButton": 0.15830129062499998
+      },
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "buffer": [
+        390,
+        844
+      ]
+    },
+    {
+      "profile": {
+        "name": "phone",
+        "width": 390,
+        "height": 844,
+        "touch": true
+      },
+      "phase": "after",
+      "readyMs": 5981,
+      "acceleration": 0.15830129062499998,
+      "afterBlur": 0,
+      "repeatAfterBlur": 0,
+      "afterPageHide": 0,
+      "afterHidden": 0,
+      "paused": "paused",
+      "repeatedPause": "paused",
+      "afterResume": 0,
+      "released": 0,
+      "tracked": {
+        "secondStillHeld": 0.15830129062499998,
+        "afterCancel": 0,
+        "secondaryButton": 0
+      },
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "buffer": [
+        390,
+        844
+      ]
+    }
+  ]
+}

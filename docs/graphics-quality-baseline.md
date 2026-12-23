@@ -1415,3 +1415,7 @@ Not tested: real graphics cards, physical phones, frame rate, and a real live sn
 Not tested: real graphics cards, physical phones, frame rate, a real live snowfall (the weather report was replaced by a test one), and the shader wait on real drivers, which can be much longer or shorter than here.
 
 **Next target.** Spray and tracks that follow the traffic, and a real dusk.
+
+## December 23, 2026 CST · I-70 control recovery
+
+I-70 Open Road at 8a3d68e. Accelerating input could survive focus loss, and repeating pause could immediately restart play. The isolated candidate passed browser reproduction on desktop and emulated touch in the low graphics tier. The route's stylized daytime art scores remain unchanged. [Scorecard, comparison and objective evidence](graphics-evidence/2026-12-23-i70-control-release/README.md).
