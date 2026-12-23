@@ -92,6 +92,7 @@ export default {
   if(ROUTES.has(path)||path.startsWith('/casino/')){try{return await env.MACHINE.get(env.MACHINE.idFromName(objectName)).fetch(request);}catch(e){return outage(e);}}
   if(request.method!=='GET'&&request.method!=='HEAD')return new Response('Not found',{status:404});
   if(path==='/casino-floor')return Response.redirect(new URL('/casino-floor/',request.url),308);
+  if(/^\/in-the-margin\/?$/.test(path))return Response.redirect('https://inthemargin.bluebackgaming.com/',302); // its own site
   const moved=siteRedirect(path,url.search);if(moved)return new Response(null,{status:308,headers:{Location:moved,'Cache-Control':'public, max-age=300'}});
   const assetPath=siteAssetPath(path);
   const assetRequest=assetPath===path?request:new Request(new URL(assetPath,request.url),request);
