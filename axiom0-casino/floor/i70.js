@@ -16,6 +16,9 @@ import { createTownBuildings } from './i70-buildings.js';
 import { createPlayerCar } from './i70-car.js';
 import { createPlayerBike } from './i70-bike.js';
 import { createFleet } from './i70-fleet.js';
+import { createNightLight } from './i70-light.js';
+import { GROUND as DOWNTOWN, createSkyline } from './i70-skyline.js';
+import { SHADOW, createSunShadow, shades } from './i70-sun.js';
 import { createTrees } from './i70-trees.js';
 import { createTowers } from './i70-towers.js';
 import { archGeometry } from './stl-landmarks.js';
@@ -56,6 +59,7 @@ const SKY = new THREE.Color(NIGHT ? 0x0b1020 : 0x9cc4e4); scene.background = SKY
 // Diffuse moon/sky and ground bounce: retain night contrast without crushing dark surfaces.
 scene.add(new THREE.HemisphereLight(NIGHT ? 0x9aacc8 : 0xdfefff, NIGHT ? 0x414650 : 0x56603a, NIGHT ? 0.85 : 1.1));
 const sun = new THREE.DirectionalLight(NIGHT ? 0xb5c6e5 : 0xfff2d8, NIGHT ? 0.55 : 2.0); sun.position.set(-300, 500, 200); scene.add(sun); scene.add(sun.target);
+const sunShadow = createSunShadow({ THREE, renderer, sun }); // off until the high-graphics look is on, by day (loadKit)
 
 /* ---------------- ground + road */
 // The ground is cut into 125 m squares: as two 6 km triangles its depth was so coarse that it could draw over the road.
@@ -187,21 +191,21 @@ const towns = STOPS.map((t, i) => {
 const townBuildings = createTownBuildings({ THREE, NIGHT, sites, stops: STOPS, groups: towns.map((t) => t.g), small: coarse || params.has('touch'), anisotropy: Math.min(8, renderer.capabilities.getMaxAnisotropy()) });
 const towers = createTowers({ THREE, NIGHT, stops: STOPS, groups: towns.map((t) => t.g), small: coarse || params.has('touch'), anisotropy: Math.min(8, renderer.capabilities.getMaxAnisotropy()) }); // i70-towers.js
 // Trees: oaks and cedars (i70-trees.js) in a forest that follows you
-const TREES = 700, trees = createTrees({ THREE, scene, small: coarse || params.has('touch'), max: TREES });
+const TREES = 700, trees = createTrees({ THREE, NIGHT, scene, small: coarse || params.has('touch'), max: TREES });
 const grove = new Map(); // trees of each 40 m stretch, worked out once
 let treeTile = -1;
 function updateTrees(s) {
   const tile = Math.floor(s / 40); if (tile === treeTile) return; treeTile = tile;
   const list = [];
   for (let k = tile - 35; k <= tile + 35; k++) {
-    if (!grove.has(k)) grove.set(k, treesAt(k).filter((t) => treeStands(t, sites, standing)));
+    if (!grove.has(k)) grove.set(k, treesAt(k).filter((t) => treeStands(t, sites, standing) && treeStands(t, [], [DOWNTOWN])));
     for (const t of grove.get(k)) if (list.length < TREES) list.push(t);
   }
   const { x, z } = pos(s, 0); trees.plant(list, (t) => (t.x - x) ** 2 + (t.z - z) ** 2 < 170 ** 2);
 }
 // Kansas City skyline at the start, the Gateway Arch at the end
-{ const glass = new THREE.MeshStandardMaterial({ color: 0x5b6b7e, metalness: 0.6, roughness: 0.3, emissive: NIGHT ? 0x223355 : 0, emissiveIntensity: 0.6 });
-  [[40, -140, 22, 120], [90, -180, 18, 80], [140, -150, 26, 160], [200, -210, 20, 95], [260, -160, 16, 70], [120, -260, 30, 130]].forEach(([s, d, w, h]) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, w), glass); pos(s, d, h / 2, b.position); scene.add(b); });
+const skyline = createSkyline({ THREE, NIGHT, scene, small: coarse || params.has('touch'), anisotropy: Math.min(8, renderer.capabilities.getMaxAnisotropy()) }); // i70-skyline.js
+{
   const kc = new THREE.Sprite(new THREE.SpriteMaterial({ map: textCanvas([['KANSAS CITY', 64, 64, '#f5b942']], 512, 128, 'rgba(10,12,20,0.7)', '#f5b942'), fog: false })); kc.scale.set(40, 10, 1); pos(150, -160, 175, kc.position); scene.add(kc);
   const { geometry } = archGeometry(120), arch = new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({ color: 0xdfe5ec, metalness: 0.8, roughness: 0.25, emissive: NIGHT ? 0x2a2a30 : 0, fog: false }));
   pos(L + 420, 160, 0, arch.position); arch.rotation.y = Math.PI / 2 - heading(L); scene.add(arch);
@@ -317,7 +321,8 @@ function spawn(c, ps, far) {
 }
 const TROOPER_MILES = [9.5, 23, 41.5, 56, 72.5, 90.5, 108, 121.5, 137.5, 152, 168.5, 186, 201.5, 215.5, 233.5, 243.5];
 const troopers = TROOPER_MILES.map((m, i) => { const mesh = makeTrooper(); scene.add(mesh); return { mesh, home: m * S, s: m * S, r: 3.6, dir: i % 2 ? 1 : -1, v: 0, state: 'parked' }; });
-const fleet = createFleet({ THREE, NIGHT, scene, traffic, troopers, colors: COLORS }); // what they look like (i70-fleet.js)
+const nightLight = NIGHT ? createNightLight({ THREE, scene, max: traffic.length + troopers.length, small: coarse || params.has('touch') }) : null; nightLight?.towns(sites, towns.map((t) => t.g));
+const fleet = createFleet({ THREE, NIGHT, scene, traffic, troopers, colors: COLORS, sun: sunShadow, glow: nightLight && { light: nightLight, time: () => st.time, own(light) { if (player && !st.model) { const bike = st.veh === 'bike'; light.own(player.matrixWorld, bike ? -1 : -2.35, (bike ? playerBike : playerCar).braking); } } } }); // what they look like (i70-fleet.js)
 scene.onBeforeRender = (_r, _s, cam) => fleet.update(cam); // whatever camera draws, just before it draws
 
 /* ---------------- audio: engine, radar detector, siren */
@@ -566,6 +571,8 @@ function updateWorld() {
   updateTrees(st.s); townBuildings.update(center(st.s));
   const c = center(st.s); ground.position.set(c.x, -0.05, c.z);
   sun.position.set(c.x - 300, 500, c.z + 200); sun.target.position.set(c.x, 0, c.z);
+  if (sunShadow.on) sunShadow.update(pos(st.s + (player ? st.dir : 1) * SHADOW.ahead, 0));
+  playerCar.shadow.visible = playerBike.shadow.visible = !(player && sunShadow.covers(player.position)); // one shadow each, never two
 }
 function cameraFollow(dt) {
   const f = frame(st.s).t.clone().multiplyScalar(st.dir), bike = st.veh === 'bike';
@@ -606,12 +613,13 @@ requestAnimationFrame(loop);
 
 /* ---------------- high graphics: the photoreal road kit (i70-kit.js). Looks only; it reads st and never writes it.
  * Desktops that can take it load it when the page is idle. Phones, slow machines and any failed file keep the look above. */
-let kit = null; const gfx = { tier: 'low', state: 'original', error: null };
+let kit = null; const gfx = { tier: 'low', state: 'original', error: null, shadows: 'off' };
 let watch = null; // slowWatch: sustained slow frames after the switch
-function dropKit(why, error = null) { gfx.state = why; gfx.error = error && String(error.message || error); const k = kit; kit = null; townBuildings.setDetail(false); playerCar.setDetail(false); playerBike.setDetail(false); fleet.setDetail(false); trees.setDetail(false); towers.setDetail(false); try { k?.dispose(); } catch { /* the original look is already back */ } }
+function dropKit(why, error = null) { gfx.state = why; gfx.error = error && String(error.message || error); const k = kit; kit = null; townBuildings.setDetail(false); playerCar.setDetail(false); playerBike.setDetail(false); fleet.setDetail(false); trees.setDetail(false); towers.setDetail(false); sunShadow.set(false); try { k?.dispose(); } catch { /* the original look is already back */ } }
 function kitFrame(raw) {
   try { kit.update(st, player); } catch (e) { console.warn('I-70 road kit stopped; original look restored.', e.message); return dropKit('failed', e); }
   if (params.get('quality') === 'high' || !watch.frame(raw)) return; // raw is the real frame time; only dt is capped
+  if (sunShadow.on) { sunShadow.set(false); gfx.shadows = 'too slow'; watch.skipNext(); try { sessionStorage.setItem('bb-i70-sun', 'off'); } catch { /* */ } return; } // first the shadows go, and only then the rest
   try { sessionStorage.setItem('bb-i70-gfx', 'low'); } catch { /* */ } dropKit('too slow'); // for the rest of this visit
 }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) watch?.skipNext(); });
@@ -624,11 +632,13 @@ async function loadKit() {
     if (gfx.tier !== 'high') return;
     gfx.state = 'loading';
     const k = await loadRoadKit({ THREE, renderer, scene, camera, NIGHT, pos, center, length: L, scale: S, rivers: RIVERS, legacy: { roads, ground, postMat, panels: [...gantries, ...markers.map((m) => ({ g: m.g, panel: m.plate }))] } });
-    try { k.apply(); k.update(st, player); const ready = renderer.compileAsync(scene, camera); k.revert(); await ready; k.apply(); } // shaders compile off to the side, then one switch
+    let casts = !NIGHT && params.get('shadows') !== 'off'; try { casts &&= sessionStorage.getItem('bb-i70-sun') !== 'off'; } catch { /* */ } if (casts) for (const o of [...gantries, ...markers, ...boards]) shades(o.g);
+    try { k.apply(); k.update(st, player); sunShadow.set(casts); const ready = renderer.compileAsync(scene, camera); k.revert(); sunShadow.set(false); await ready; k.apply(); } // shaders compile off to the side, then one switch
     catch (e) { k.dispose(); throw e; }
     watch = slowWatch(); kit = k; gfx.state = 'high'; townBuildings.setDetail(true); playerCar.setDetail(true); playerBike.setDetail(true, playerCar.sky); fleet.setDetail(true, playerCar.sky); trees.setDetail(true); towers.setDetail(true);
+    if (casts) { shades(playerCar.root, { open: true }); shades(playerBike.root, { open: true }); sunShadow.set(true); gfx.shadows = 'on'; }
   } catch (e) { console.warn('I-70 road kit unavailable; original look kept.', e.message); dropKit('failed', e); }
 }
 { const idle = () => (window.requestIdleCallback ? requestIdleCallback(loadKit, { timeout: 2500 }) : setTimeout(loadKit, 400)); document.readyState === 'complete' ? idle() : addEventListener('load', idle, { once: true }); }
 if (coarse || params.has('touch')) document.body.classList.add('touch');
-window.I70 = { towns, townBuildings, playerCar, playerBike, fleet, trees, towers, gfx, get kit() { return kit; }, gpsAtMile, st, start, startTrip, rideOut, get radar() { return RADAR; }, MODES, tryExit, openStop, troopers, traffic, frame, pos, S, step: (dt) => step(dt), STOPS, EXITS };
+window.I70 = { nightLight, skyline, towns, townBuildings, playerCar, playerBike, fleet, trees, towers, gfx, sunShadow, get kit() { return kit; }, gpsAtMile, st, start, startTrip, rideOut, get radar() { return RADAR; }, MODES, tryExit, openStop, troopers, traffic, frame, pos, S, step: (dt) => step(dt), STOPS, EXITS };

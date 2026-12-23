@@ -128,7 +128,7 @@ test('I-70 motorcycle and rider: no taller or longer than the block bike, same n
  assert.doesNotMatch(src.match(/dress\(group, color\) \{.*/)[0],/new THREE|clone\(\)\.uuid/);assert.doesNotMatch(src.match(/update\(dt, v\) \{.*/)[0],/new THREE/);
 });
 test('I-70 traffic and trooper cars: the old lengths and widths, no random numbers, nothing made while driving',async()=>{
- const floor='axiom0-casino/floor/',src=readFileSync(floor+'i70-fleet.js','utf8'),F=await loadI70('i70-fleet','i70-car','i70-vehicle');
+ const floor='axiom0-casino/floor/',src=readFileSync(floor+'i70-fleet.js','utf8'),F=await loadI70('i70-fleet','i70-light','i70-car','i70-vehicle');
  const box=(name,b,max,{x,z0,z1,y})=>{assert.ok(b.triangles<max,name+' triangles '+b.triangles);for(const k of ['position','normal','color','kind','axle'])assert.ok(b[k].every(Number.isFinite),name+' '+k);let low=9;for(let i=0,v=0;i<b.position.length;i+=3,v++){const [px,py,pz]=b.position.slice(i,i+3);low=Math.min(low,py);assert.ok(Math.abs(px)<=x&&py>=-1e-9&&py<=y&&pz>=z0&&pz<=z1,`${name} inside its box ${px} ${py} ${pz}`);const r=b.axle[v*2];if(r)assert.ok(Math.hypot(py-r,pz-b.axle[v*2+1])<=r+1e-9,name+': only wheels turn');}assert.ok(low<.06,name+' stands on the road');};
  const car={x:F.CAR.x,z0:-F.CAR.z,z1:F.CAR.z,y:1.85},truck={x:F.TRUCK.x,z0:F.TRUCK.rear,z1:F.TRUCK.front,y:F.TRUCK.y},reds=b=>[3,4].map(n=>b.kind.filter((v,i)=>i%3===2&&v===n).length);
  for(const d of [false,true]){for(const k of F.KINDS)box(k,F.buildCar(k,d),d?3700:2300,car);box('patrol',F.buildCar('sedan',d,true),d?3900:2600,car);box('tractor',F.buildTractor(d),d?3400:2000,truck);for(const k of F.TRAILERS)box(k,F.buildTrailer(k,d),d?4300:2900,truck);}
@@ -139,6 +139,40 @@ test('I-70 traffic and trooper cars: the old lengths and widths, no random numbe
  // the game's own half is as it was: who is a truck, how long each is, the order numbers are drawn in, the light bar it flashes
  const game=readFileSync(floor+'i70.js','utf8');for(const line of ["for (let i = 0; i < 34; i++) { const semi = i % 4 === 0,","len: semi ? 15 : 4.6, dir: i % 2 ? 1 : -1, r: 0, s: 0, v: 0, on: false","c.dir = Math.random() < 0.55 ? st.dir : -st.dir; c.r = Math.random() < 0.6 ? LANE_OUT : LANE_IN; if (c.semi) c.r = LANE_OUT;","c.v = c.semi ? 24 + Math.random() * 4 : 27 + Math.random() * 7;","(st.veh === 'bike' ? 1.5 : 1.95) && Math.abs(c.s - st.s) < c.len / 2 + 2.3) crash(c);","bar.red.emissiveIntensity = flash * 3; bar.blue.emissiveIntensity = (1 - flash) * (t.state === 'chase' ? 3 : 0);","scene.onBeforeRender = (_r, _s, cam) => fleet.update(cam);"])assert.ok(game.includes(line),line);
  assert.ok(!/highway patrol|state patrol|missouri/i.test(src.replace(/\/\*[\s\S]*?\*\//g,'')),'no real agency on the cars');
+});
+test('I-70 sun shadows: they stand still as the car moves, fade before the edge, stay with the desktop day look and never touch the drive',async()=>{
+ const floor='axiom0-casino/floor/',src=readFileSync(floor+'i70-sun.js','utf8'),S=await import('data:text/javascript;base64,'+Buffer.from(src).toString('base64')),A=S.sunAxes([-300,500,200]),dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],step=S.SHADOW.half*2/S.SHADOW.size;
+ for(const [a,b,v] of [['x','x',1],['y','y',1],['z','z',1],['x','y',0],['x','z',0],['y','z',0]])assert.ok(Math.abs(dot(A[a],A[b])-v)<1e-12);
+ // wherever the car is, the map has moved by whole shadow pixels, and never far from where it was asked to be
+ for(let i=0;i<4000;i++){const p=[i*1.37,0,-i*.61],c=S.snapped(p,A);for(const k of ['x','y']){const n=dot(c,A[k])/step;assert.ok(Math.abs(n-Math.round(n))<1e-5);assert.ok(Math.abs(dot(c,A[k])-dot(p,A[k]))<=step/2+1e-9);}}
+ for(const [f,want] of [['i70.js',"shades(playerCar.root, { open: true }); shades(playerBike.root, { open: true })"],['i70-fleet.js','plain = new THREE.MeshBasicMaterial({ side: THREE.DoubleSide })']])assert.ok(readFileSync(floor+f,'utf8').includes(want),'vehicles have no floor, so both sides must stop the light: '+f);
+ assert.equal(S.strength([0,0,0],[0,0,0],A),1);assert.equal(S.strength([200,0,0],[0,0,0],A),0);assert.ok(S.SHADOW.fade<1);
+ // the car itself and everything for 100 m ahead is in full shadow strength, whichever way the road runs
+ for(let a=0;a<360;a+=5)for(const [ahead,least] of [[-S.SHADOW.ahead,.95],[0,1],[50,.95]]){const r=a*Math.PI/180;assert.ok(S.strength([Math.cos(r)*ahead,0,Math.sin(r)*ahead],[0,0,0],A)>=least,a+' '+ahead);}
+ assert.doesNotMatch(src,/Math\.random|fetch\(|localStorage|\bst\.|import /);
+ const game=readFileSync(floor+'i70.js','utf8');assert.match(game,/let casts = !NIGHT && params\.get\('shadows'\) !== 'off'/);assert.equal(game.match(/sunShadow\.set\((true|casts)\)/g).length,2,'only the high look turns them on');assert.match(game,/sun\.position\.set\(c\.x - 300, 500, c\.z \+ 200\)/,'same sun');
+ assert.match(game,/playerCar\.shadow\.visible = playerBike\.shadow\.visible = !\(player && sunShadow\.covers\(player\.position\)\)/);assert.match(readFileSync(floor+'i70-fleet.js','utf8'),/if \(d < 260 && !real\)/,'one shadow each');
+});
+test('I-70 night light is made, reads the drive only, and brakes only when a vehicle really slows',async()=>{
+ const floor='axiom0-casino/floor/',src=readFileSync(floor+'i70-light.js','utf8'),N=await import('data:text/javascript;base64,'+Buffer.from(src).toString('base64'));
+ assert.doesNotMatch(src,/Math\.random|fetch\(|localStorage|\bst\.|import |SpotLight|PointLight/);
+ // patches fade to nothing at every edge, or they would show as cards on the road
+ for(let i=0;i<=20;i++){for(const [u,v] of [[i/20,0],[i/20,1],[0,i/20],[1,i/20]]){assert.ok(N.beamAt(u,v)<.004,'beam edge');assert.ok(N.roundAt(u,v)<.004,'round edge');}}assert.ok(N.beamAt(.5,.25)>.5&&N.roundAt(.5,.5)>.98);
+ const drive=(speed,dt=1/60)=>{const w=N.brakeWatch();let s=500,t=0,seen=0;for(let i=0;i<600;i++){const v=speed(t);s+=v*dt;t+=dt;if(w(s,t))seen++;assert.equal(w(s,t),w(s,t),'asking twice changes nothing');}return seen;};
+ for(const dt of [1/120,1/60,1/20]){assert.equal(drive(()=>28,dt),0,'steady');assert.equal(drive((t)=>-20-t*2,dt),0,'speeding up, westbound');assert.equal(drive((t)=>30-t*.4,dt),0,'easing off');assert.ok(drive((t)=>t<2?30:Math.max(8,30-(t-2)*8),dt)>0,'slowing');}
+ {const w=N.brakeWatch();let t=0,s=0;for(let i=0;i<60;i++)w(s+=.5,t+=1/60);assert.equal(w(s=9000,t+=1/60),false,'put somewhere new');assert.equal(w(s+=.5,t+=1/60),false);assert.equal(w(s+=.5,t+=10),false,'the clock jumped');assert.equal(w(s+=.5,0),false,'a new trip');}
+ for(const k of ['sedan','suv','pickup','van','patrol','tractor'])assert.ok(N.lampsOf(k).head[2]>2&&N.lampsOf(k).tail[2]<-2);for(const k of ['store','loft','ware','gas','motel','diner','elev'])assert.ok(N.spill(k,40,16).length>0,k);assert.deepEqual(N.spill('lot',40,16),[]);
+ const game=readFileSync(floor+'i70.js','utf8');assert.ok(game.includes('const nightLight = NIGHT ? createNightLight('),'only at night');assert.ok(readFileSync('deploy/build-casino.mjs','utf8').includes("'i70-light.js'"));
+});
+test('I-70 Kansas City skyline: invented, clear of the road and the town, one light mesh, looks only',async()=>{
+ const floor='axiom0-casino/floor/',src=readFileSync(floor+'i70-skyline.js','utf8'),K=await import('data:text/javascript;base64,'+Buffer.from(src).toString('base64')),C=await loadI70('i70-scenery','i70-route','i70-exits');
+ assert.doesNotMatch(src,/Math\.random|fetch\(|localStorage|\bst\.|import |fillText/);
+ const feet=K.BUILDINGS.map(b=>({x:b.x,z:b.z,yaw:0,w:b.w,d:b.d})),G=K.GROUND;assert.ok(feet.length>=14);assert.ok(C.footprintGap(G)>=C.CLEAR,'downtown clear of the road');
+ feet.forEach((f,i)=>{assert.ok(Math.abs(f.x-G.x)+f.w/2<=G.w/2&&Math.abs(f.z-G.z)+f.d/2<=G.d/2,'on its own ground');for(const o of feet.slice(i+1))assert.ok(!C.touching(f,o,4),'buildings '+i+' overlap');});
+ const city=K.buildCity();assert.deepEqual(city,K.buildCity(),'the same city every visit');assert.ok(city.triangles>1500&&city.triangles<6000,'triangles '+city.triangles);assert.ok(city.position.every(Number.isFinite));assert.ok(city.uv.every(v=>v>=0&&v<=1));assert.equal(city.uv.length/2,city.position.length/3);
+ // walls look outward: seen from the middle of its building, the lowest ring of every one faces away
+ for(const [i,f] of feet.entries()){let n=0;for(let k=0;k<city.position.length;k+=9){const p=[0,1,2].map(c=>(city.position[k+c]+city.position[k+3+c]+city.position[k+6+c])/3),dx=p[0]-f.x,dz=p[2]-f.z;if(p[1]>5||p[1]<1||Math.abs(dx)>f.w/2+.1||Math.abs(dz)>f.d/2+.1)continue;n++;assert.ok(city.normal[k]*dx+city.normal[k+2]*dz>0,'inside-out wall '+i);}assert.ok(n>=8);}
+ const game=readFileSync(floor+'i70.js','utf8');assert.ok(game.includes('createSkyline({ THREE, NIGHT, scene,')&&game.includes('treeStands(t, [], [DOWNTOWN])'));assert.ok(readFileSync('deploy/build-casino.mjs','utf8').includes("'i70-skyline.js'"));
 });
 test('I-70 never folds: every bend is wider than the road, both ways, and no stretch comes near another',async()=>{
  const dir=mkdtempSync(join(tmpdir(),'i70-')),file=join(dir,'i70-route.mjs');writeFileSync(file,readFileSync('axiom0-casino/floor/i70-route.js','utf8'));const R=await import(pathToFileURL(file).href),S=55,L=250.06*S,RAIL=22.4,STEP=.5,road=[];
@@ -164,7 +198,7 @@ test('I-70 scenery stands clear of the whole route at every town, both ways, and
  const standing=[];for(let m=4,i=0;m<L-2;m+=2.9,i++)standing.push(C.boardAt(m,i%2?1:-1,34,14).footprint);for(const [m,side] of [[6,1],[61,-1],[98,1],[126,-1],[193,1]])standing.push(C.boardAt(m,side,36,17).footprint);
  standing.forEach((f,i)=>clear(f,'board '+i));
  for(const r of X.RIVERS)standing.push(...C.riverStrips(r.mile*S,60));standing.push(...C.riverStrips(L*S+150,130));
- const towns=C.layoutTowns(X.STOPS,standing),all=[...standing];assert.equal(towns.length,X.STOPS.length);assert.deepEqual([...new Set(towns.map(t=>t.side))].sort(),[-1,1]);
+ const towns=C.layoutTowns(X.STOPS,standing),all=[...standing];{const {GROUND}=await import('data:text/javascript;base64,'+Buffer.from(readFileSync('axiom0-casino/floor/i70-skyline.js')).toString('base64'));for(const f of [...standing,...towns.map(q=>q.tower),...towns.flatMap(q=>q.buildings.map(b=>b.footprint))])assert.ok(!C.touching(GROUND,f,3),'downtown stands on something');}assert.equal(towns.length,X.STOPS.length);assert.deepEqual([...new Set(towns.map(t=>t.side))].sort(),[-1,1]);
  towns.forEach((t,i)=>{const name=X.STOPS[i].town;assert.equal(t.buildings.length,6,name);assert.equal(t.s,X.STOPS[i].mile*S);clear(t.tower,name+' water tower');t.buildings.forEach((b,k)=>{
   clear(b.footprint,name+' building '+k);assert.ok(b.moved<=60,name+' building '+k+' moved '+b.moved);
   // the group i70.js draws: tower at pos(s, side*off), turned by orient(g, s, side)

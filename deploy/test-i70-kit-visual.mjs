@@ -1,6 +1,8 @@
 /** I-70 road kit: matched before/after shots, input, fallback and frame-time samples on local builds. Never touches the live site.
  *  BASELINE_DIR=<dist-casino of main>  PLAYWRIGHT_MODULE=<path>  CHROMIUM_EXECUTABLE_PATH=<path>  node deploy/test-i70-kit-visual.mjs
- *  The pages are served with the production CSP and are not modified. ONLY=shots|trace|cost|input|fallback|tiers|auto|frames runs one part; LOOKS=desktop-day,mobile-night picks looks for shots.
+ *  The pages are served with the production CSP and are not modified. ONLY=shots|trace|cost|shadows|brakes|input|fallback|tiers|auto|frames runs one part; LOOKS=desktop-day,mobile-night picks looks for shots.
+ *  brakes: at night, vehicles ahead that slow down light up and the steady ones do not; two pictures.
+ *  shadows: daytime cost with the sun's shadows on and off, and proof that they stand still while the car moves (that one page is served with its renderer exposed).
  *  trace: the same seed and inputs in both builds must give the same drive, to the last bit. */
 import assert from 'node:assert/strict';
 import {mkdir,writeFile} from 'node:fs/promises';
@@ -8,13 +10,13 @@ import {resolve} from 'node:path';
 import {localServer,openStore} from '../local.mjs';
 import {MachineCore} from '../src/machine.ts';
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE||'playwright');
-const out=resolve(process.env.EVIDENCE_DIR||'docs/graphics-evidence/2026-12-22-i70-bike-traffic');await mkdir(out,{recursive:true});
+const out=resolve(process.env.EVIDENCE_DIR||'docs/graphics-evidence/2026-12-22-i70-light');await mkdir(out,{recursive:true});
 const only=process.env.ONLY?.split(','),want=p=>!only||only.includes(p);
 const servers={};
 for(const [v,dir] of [['before',process.env.BASELINE_DIR],['after','dist-casino']]){assert.ok(dir,'BASELINE_DIR');const s=localServer(new MachineCore(openStore()),{assetsDir:resolve(dir)});await new Promise(r=>s.listen(0,'127.0.0.1',r));servers[v]={s,origin:'http://127.0.0.1:'+s.address().port};}
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM_EXECUTABLE_PATH||undefined,headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});
 const DESK=[1280,720,false],PHONE=[390,844,true],WIDE=[844,390,true],report={};
-async function open(version,{night=false,size=DESK,query='',block=null,gpu=null}={}){
+async function open(version,{night=false,size=DESK,query='',block=null,gpu=null,expose=false}={}){
  const [width,height,mobile]=size,{origin}=servers[version];
  const ctx=await browser.newContext({viewport:{width,height},deviceScaleFactor:1,isMobile:mobile,hasTouch:mobile,reducedMotion:'reduce',serviceWorkers:'block'});
  const page=await ctx.newPage(),log={errors:[],shader:[],csp:[],missing:[],kit:[],warnings:[],bytes:0};
@@ -25,12 +27,13 @@ async function open(version,{night=false,size=DESK,query='',block=null,gpu=null}
  // a capable desktop as the page sees it; drawing still runs on the software renderer
  if(gpu)await ctx.addInitScript(gpu=>{for(const C of [WebGLRenderingContext,WebGL2RenderingContext]){const get=C.prototype.getParameter;C.prototype.getParameter=function(p){return p===37446?gpu:get.call(this,p);};}for(const [k,v] of [['hardwareConcurrency',8],['deviceMemory',8]])Object.defineProperty(Navigator.prototype,k,{get:()=>v,configurable:true});},gpu);
  await page.route('**/*',r=>{const u=new URL(r.request().url());if(u.protocol==='blob:'||u.protocol==='data:')return r.continue();if(u.origin!==origin||u.pathname.startsWith('/api/'))return r.abort();if(block&&block.test(u.pathname))return r.fulfill({status:404,body:'missing'});return r.continue();});
+ if(expose)await page.route('**/i70.js',async r=>{const x=await r.fetch(),t=await x.text();await r.fulfill({response:x,body:t.replace('window.I70 = {','window.I70 = { renderer, scene, camera, get player() { return player; },')});});
  await page.goto(origin+'/casino-floor/i70.html?night='+(night?1:0)+'&wx=clear'+query,{waitUntil:'load',timeout:90000});
  await page.waitForFunction(()=>window.I70,null,{timeout:60000});
  return {ctx,page,log};
 }
 // [road metres, direction]: Kansas City, Concordia, Columbia, Wentzville and St. Louis, both ways
-const POSES=process.env.POSES?JSON.parse(process.env.POSES):{'kc-east':[125,1],'kc-west':[300,-1],'concordia-east':[3170,1],'concordia-west':[3290,-1],'columbia-east':[6905,1],'columbia-west':[7030,-1],'country-east':[4700,1],'wentzville-east':[11395,1],'wentzville-west':[11520,-1],'st-louis-east':[13540,1],'st-louis-west':[13690,-1],'traffic':[4700,1,'traffic'],'trooper-parked':[1243,1],'trooper-chase':[2260,1,'chase'],'bike':[4700,1,null,'bike'],'bike-traffic':[4880,1,'traffic','bike']};
+const POSES=process.env.POSES?JSON.parse(process.env.POSES):{'kc-east':[125,1],'kc-west':[300,-1],'kc-skyline':[430,-1],'concordia-east':[3170,1],'concordia-west':[3290,-1],'columbia-east':[6905,1],'columbia-west':[7030,-1],'country-east':[4700,1],'wentzville-east':[11395,1],'wentzville-west':[11520,-1],'st-louis-east':[13540,1],'st-louis-west':[13690,-1],'traffic':[4700,1,'traffic'],'trooper-parked':[1243,1],'trooper-chase':[2260,1,'chase'],'bike':[4700,1,null,'bike'],'bike-traffic':[4880,1,'traffic','bike']};
 const kitReady=p=>p.waitForFunction(()=>I70.gfx.state==='high',null,{timeout:120000});
 // Reflections are made on the car's first drawn frame, which is not on the title screen. If that fell while settle() has drawing off they would stay blank
 // for the whole session, so start a drive and draw a few frames first.
@@ -70,9 +73,28 @@ try{
    for(const [k,at] of Object.entries(POSES)){await pose(page,at);rows[k]=await page.evaluate(()=>new Promise(done=>{const P=WebGL2RenderingContext.prototype,own={},n={calls:0,triangles:0},tri=(mode,c,i=1)=>{n.calls++;if(mode===4)n.triangles+=c/3*i;};for(const [f,g] of [['drawElements',(m,c)=>tri(m,c)],['drawArrays',(m,a,c)=>tri(m,c)],['drawElementsInstanced',(m,c,t,o,i)=>tri(m,c,i)],['drawArraysInstanced',(m,a,c,i)=>tri(m,c,i)]]){own[f]=P[f];P[f]=function(...q){g(...q);return own[f].apply(this,q);};}
     let k=0;const f=()=>{if(++k===1){n.calls=n.triangles=0;}else if(k===2){Object.assign(P,own);return done({calls:n.calls,triangles:Math.round(n.triangles)});}requestAnimationFrame(f);};requestAnimationFrame(f);}));}
    ((report.cost??={})[name]??={})[v]=rows;clean(log);
-   if(v==='after'&&name!=='desktop high')(report.setup??={})[name]=await page.evaluate(async small=>{const T=await import('./three.module.js'),C=await import('./i70-scenery.js'),B=await import('./i70-buildings.js'),t0=performance.now(),sites=C.layoutTowns(I70.STOPS,[]),t1=performance.now(),b=B.createTownBuildings({THREE:T,NIGHT:true,sites,stops:I70.STOPS,groups:sites.map(()=>new T.Group()),small}),t2=performance.now(),i=b.material.map.image,g=()=>I70.STOPS.map(()=>new T.Group()),ms=async(f,run)=>{const m=await import('./i70-'+f+'.js'),t=performance.now();run(m);return Math.round(performance.now()-t);};return {layoutMs:Math.round(t1-t0),buildMs:Math.round(t2-t1),carMs:await ms('car',m=>m.createPlayerCar({THREE:T,NIGHT:true})),bikeMs:await ms('bike',m=>m.createPlayerBike({THREE:T,NIGHT:true})),fleetMs:await ms('fleet',m=>m.createFleet({THREE:T,NIGHT:true,scene:new T.Group(),traffic:I70.traffic,troopers:I70.troopers,colors:[1]})),treesMs:await ms('trees',m=>m.createTrees({THREE:T,scene:new T.Group(),small,max:700})),towersMs:await ms('towers',m=>m.createTowers({THREE:T,NIGHT:true,stops:I70.STOPS,groups:g(),small})),sheet:i.width+'x'+i.height};},name==='phone');
+   if(v==='after'&&name!=='desktop high')(report.setup??={})[name]=await page.evaluate(async small=>{const T=await import('./three.module.js'),C=await import('./i70-scenery.js'),B=await import('./i70-buildings.js'),t0=performance.now(),sites=C.layoutTowns(I70.STOPS,[]),t1=performance.now(),b=B.createTownBuildings({THREE:T,NIGHT:true,sites,stops:I70.STOPS,groups:sites.map(()=>new T.Group()),small}),t2=performance.now(),i=b.material.map.image,g=()=>I70.STOPS.map(()=>new T.Group()),ms=async(f,run)=>{const m=await import('./i70-'+f+'.js'),t=performance.now();run(m);return Math.round(performance.now()-t);};return {layoutMs:Math.round(t1-t0),buildMs:Math.round(t2-t1),carMs:await ms('car',m=>m.createPlayerCar({THREE:T,NIGHT:true})),bikeMs:await ms('bike',m=>m.createPlayerBike({THREE:T,NIGHT:true})),fleetMs:await ms('fleet',m=>m.createFleet({THREE:T,NIGHT:true,scene:new T.Group(),traffic:I70.traffic,troopers:I70.troopers,colors:[1]})),treesMs:await ms('trees',m=>m.createTrees({THREE:T,scene:new T.Group(),small,max:700})),skylineMs:await ms('skyline',m=>m.createSkyline({THREE:T,NIGHT:true,scene:new T.Group(),small})),lightMs:await ms('light',m=>m.createNightLight({THREE:T,scene:new T.Group(),max:45,small}).towns(sites,g())),towersMs:await ms('towers',m=>m.createTowers({THREE:T,NIGHT:true,stops:I70.STOPS,groups:g(),small})),sheet:i.width+'x'+i.height};},name==='phone');
    await ctx.close();
   }
+ }
+ if(want('shadows')){
+  const count=page=>page.evaluate(()=>new Promise(done=>{const P=WebGL2RenderingContext.prototype,own={},n={calls:0,triangles:0},tri=(mode,c,i=1)=>{n.calls++;if(mode===4)n.triangles+=c/3*i;};for(const [f,g] of [['drawElements',(m,c)=>tri(m,c)],['drawArrays',(m,a,c)=>tri(m,c)],['drawElementsInstanced',(m,c,t,o,i)=>tri(m,c,i)],['drawArraysInstanced',(m,a,c,i)=>tri(m,c,i)]]){own[f]=P[f];P[f]=function(...q){g(...q);return own[f].apply(this,q);};}
+   let k=0,t=0,ms=[];const f=now=>{if(k>1)ms.push(now-t);t=now;if(++k===1)n.calls=n.triangles=0;else if(k===2)Object.assign(P,own,{});if(k===2)done.r={calls:n.calls,triangles:Math.round(n.triangles)};if(k<9)return requestAnimationFrame(f);ms.sort((a,b)=>a-b);done({...done.r,ms:Math.round(ms[ms.length>>1])});};requestAnimationFrame(f);}));
+  report.shadows={day:{}};for(const [v,name,query] of [['before','main',''],['after','off','&shadows=off'],['after','on','']]){const {ctx,page,log}=await open(v,{query:'&quality=high'+query});await kitReady(page);if(v==='after')assert.equal(await page.evaluate(()=>I70.sunShadow.on),name==='on');for(const [k,at] of Object.entries(POSES)){await pose(page,at);(report.shadows.day[k]??={})[name]=await count(page);}clean(log);await ctx.close();}
+  // a camera that stands still while the map follows a car: whatever changes on the ground is swimming
+  const {ctx,page,log}=await open('after',{query:'&quality=high',expose:true});await kitReady(page);report.shadows.still={};
+  for(const [k,s] of [['kc',250],['columbia',6905],['country',4700]]){await pose(page,[s,1]);
+   const r=await page.evaluate(({s})=>{const G=I70,S=G.sunShadow,g=G.renderer.getContext(),w=g.drawingBufferWidth,h=g.drawingBufferHeight,shot=d=>{S.update(G.pos(s+50+d,0));G.renderer.render(G.scene,G.camera);const b=new Uint8Array(w*h*4);g.readPixels(0,0,w,h,g.RGBA,g.UNSIGNED_BYTE,b);return b;},diff=(a,b)=>{let n=0,most=0;for(let i=0;i<a.length;i+=4){const d=Math.max(Math.abs(a[i]-b[i]),Math.abs(a[i+1]-b[i+1]),Math.abs(a[i+2]-b[i+2]));most=Math.max(most,d);if(d>8)n++;}return {changed:n/(a.length/4),most};};
+    G.player.visible=false;const list=[],first=shot(0);for(const d of [.013,.05,.37,.81,1.6,2.9])list.push(diff(first,shot(d)));S.set(false);G.renderer.render(G.scene,G.camera);const b=new Uint8Array(w*h*4);g.readPixels(0,0,w,h,g.RGBA,g.UNSIGNED_BYTE,b);const shadows=diff(first,b);S.set(true);G.player.visible=true;return {worst:list.reduce((a,b)=>b.changed>a.changed?b:a),pixelsInShadow:shadows.changed};},{s});
+   assert.ok(r.worst.changed<.0005&&r.pixelsInShadow>.002,k+' '+JSON.stringify(r));report.shadows.still[k]=r;}
+  clean(log);await ctx.close();
+ }
+ if(want('brakes'))for(const [name,size,query] of [['desktop',DESK,'&quality=high'],['phone',PHONE,'']]){
+  const {ctx,page,log}=await open('after',{night:true,size,query});if(name==='desktop')await kitReady(page);await pose(page,[4700,1,'traffic']);
+  // the same second twice, the drive standing still: once at a steady 28 m/s, once with the car in front losing speed
+  for(const slow of [false,true]){const lamps=await page.evaluate(slow=>new Promise(done=>{const G=I70,at=G.traffic.map(c=>c.s),t0=G.st.time;let i=0,v=28,d=0;const f=()=>{if(++i<=20){G.st.time+=.05;d+=v*.05;if(slow&&i>12)v-=.6;for(const [k,c] of G.traffic.entries())c.s=at[k]+(k===1?d:28*.05*i)*c.dir;return requestAnimationFrame(f);}const on=[];for(const s of Object.values(G.fleet.batches))for(const m of Object.values(s||{}))for(let k=0;k<m.count;k++)on.push(m.geometry.attributes.live.getW(k));G.traffic.forEach((c,k)=>{c.s=at[k];});G.st.time=t0;done({drawn:on.length,braking:on.filter(w=>w>0).length});};requestAnimationFrame(f);}),slow);
+   assert.ok(lamps.drawn>3);assert.equal(lamps.braking,slow?1:0,name+' only the one that slows');((report.brakes??={})[name]??={})[slow?'slowing':'steady']=lamps;}
+  clean(log);await ctx.close();
  }
  if(want('trace')){
   const drives={};
@@ -131,10 +153,10 @@ try{
    (report.fallback??={})[f]=r.error;await ctx.close();
   }
   // a kit that breaks mid-drive also hands back the original look
-  const {ctx,page,log}=await open('after',{query:'&quality=high'});await kitReady(page);assert.equal(await page.evaluate(()=>{const detail=['townBuildings','playerCar','playerBike','fleet','trees','towers'].every(k=>I70[k].detail);I70.start('open','car');I70.kit.update=()=>{throw new Error('forced');};return detail;}),true);await page.waitForFunction(()=>I70.gfx.state==='failed'&&I70.kit===null&&['townBuildings','playerCar','playerBike','fleet','trees','towers'].every(k=>!I70[k].detail));await page.waitForTimeout(1500);assert.deepEqual(log.errors,[]);assert.deepEqual(log.shader,[]);report.fallback['mid-drive']='reverted';await ctx.close();
+  const {ctx,page,log}=await open('after',{query:'&quality=high'});await kitReady(page);assert.equal(await page.evaluate(()=>{const detail=['townBuildings','playerCar','playerBike','fleet','trees','towers'].every(k=>I70[k].detail);I70.start('open','car');I70.kit.update=()=>{throw new Error('forced');};return detail;}),true);await page.waitForFunction(()=>I70.gfx.state==='failed'&&I70.kit===null&&['townBuildings','playerCar','playerBike','fleet','trees','towers'].every(k=>!I70[k].detail)&&!I70.sunShadow.on);await page.waitForTimeout(1500);assert.deepEqual(log.errors,[]);assert.deepEqual(log.shader,[]);report.fallback['mid-drive']='reverted';await ctx.close();
  }
  if(want('tiers')){
-  for(const [k,o] of Object.entries({'software GPU, automatic':{},'quality=low':{query:'&quality=low'},'phone, quality=high':{size:PHONE,query:'&quality=high'}})){const {ctx,page,log}=await open('after',o);await page.waitForTimeout(5000);const r=await page.evaluate(()=>({...I70.gfx,fullBuildings:['townBuildings','playerCar','playerBike','fleet','trees','towers'].some(k=>I70[k].detail)}));assert.equal(r.tier,'low');assert.equal(r.fullBuildings,false);assert.equal(log.kit.filter(f=>f!=='i70-kit.js').length,0);clean(log);(report.tiers??={})[k]={...r,files:log.kit};await ctx.close();}
+  for(const [k,o] of Object.entries({'software GPU, automatic':{},'quality=low':{query:'&quality=low'},'phone, quality=high':{size:PHONE,query:'&quality=high'}})){const {ctx,page,log}=await open('after',o);await page.waitForTimeout(5000);const r=await page.evaluate(()=>({...I70.gfx,fullBuildings:['townBuildings','playerCar','playerBike','fleet','trees','towers'].some(k=>I70[k].detail)||I70.sunShadow.on}));assert.equal(r.tier,'low');assert.equal(r.fullBuildings,false);assert.equal(log.kit.filter(f=>f!=='i70-kit.js').length,0);clean(log);(report.tiers??={})[k]={...r,files:log.kit};await ctx.close();}
  }
  if(want('auto')){
   const GPU='ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Direct3D11 vs_5_0 ps_5_0, D3D11)',auto={},gfx=p=>p.evaluate(()=>({...I70.gfx,kit:!!I70.kit,saved:sessionStorage.getItem('bb-i70-gfx')}));
@@ -145,22 +167,23 @@ try{
    const {ctx,page,log}=await open('after',{night:true,gpu:GPU});await kitReady(page);const t=Date.now(),picked=await gfx(page);assert.equal(picked.tier,'high');assert.equal(picked.saved,null);
    await page.evaluate(()=>{window.__seed(42);I70.start('open','car');});const kitMs=await median(page);
    await page.waitForFunction(()=>I70.gfx.state==='too slow',null,{timeout:90000});const seconds=+((Date.now()-t)/1000).toFixed(1),dropped=await gfx(page);
-   assert.deepEqual(dropped,{tier:'high',state:'too slow',error:null,kit:false,saved:'low'});await drives(page);const originalMs=await median(page);
+   assert.deepEqual(dropped,{tier:'high',state:'too slow',error:null,kit:false,shadows:'off',saved:'low'});await drives(page);const originalMs=await median(page);
    const file=`${out}/auto-too-slow-desktop-night-spawn.jpg`;await pose(page,null);await page.screenshot({path:file,type:'jpeg',quality:86,timeout:90000});const now=await scene(page);
    const b=await open('after',{night:true,gpu:GPU,query:'&quality=low'});await pose(b.page,null);const was=await scene(b.page);await b.ctx.close();
    const blank=await browser.newPage(),changed=await blank.evaluate(async([a,b])=>{const px=async s=>{const i=new Image();i.src='data:image/jpeg;base64,'+s;await i.decode();const c=document.createElement('canvas');c.width=i.width;c.height=i.height;const x=c.getContext('2d');x.drawImage(i,0,0);return x.getImageData(0,0,c.width,c.height).data;},A=await px(a),B=await px(b);let n=0;for(let i=0;i<A.length;i+=4)if(Math.max(Math.abs(A[i]-B[i]),Math.abs(A[i+1]-B[i+1]),Math.abs(A[i+2]-B[i+2]))>24)n++;return n/(A.length/4);},[now.toString('base64'),was.toString('base64')]);await blank.close();
    assert.ok(changed<.001,'original look is back, changed '+changed);
    const before=log.kit.length;await page.reload({waitUntil:'load'});await page.waitForFunction(()=>window.I70,null,{timeout:60000});await page.waitForTimeout(6000);const reloaded=await gfx(page);
-   assert.deepEqual(reloaded,{tier:'low',state:'original',error:null,kit:false,saved:'low'});assert.deepEqual(log.kit.slice(before).filter(f=>f!=='i70-kit.js'),[]);await page.evaluate(()=>I70.start('open','car'));await drives(page);clean(log);assert.deepEqual(log.warnings,[]);
+   assert.deepEqual(reloaded,{tier:'low',state:'original',error:null,kit:false,shadows:'off',saved:'low'});assert.deepEqual(log.kit.slice(before).filter(f=>f!=='i70-kit.js'),[]);await page.evaluate(()=>I70.start('open','car'));await drives(page);clean(log);assert.deepEqual(log.warnings,[]);
    auto.sustained={picked,kitMs,seconds,dropped,originalMs,changedFromLowQuality:changed,reloaded};await ctx.close();
   }
   { // one stall. The software renderer can't hold 28 fps while drawing the kit, so drawing is switched off here (the kit, its
     // watch and the page's real frame clock keep running); then the main thread blocks once for 4 s
-   const {ctx,page,log}=await open('after',{gpu:GPU});await kitReady(page);await page.evaluate(()=>{I70.kit.group.parent.visible=false;I70.start('open','car');});await page.waitForTimeout(3000);const quickMs=await median(page);assert.ok(quickMs<30,'ordinary frames are quick: '+quickMs);
+   const {ctx,page,log}=await open('after',{gpu:GPU});await kitReady(page);await page.evaluate(()=>{I70.kit.group.parent.visible=false;I70.start('open','car');});await page.waitForTimeout(3000);let quickMs=await median(page);for(let i=0;i<5&&quickMs>=30;i++){await page.waitForTimeout(1500);quickMs=await median(page);} // a busy test machine can spoil one reading
+   assert.ok(quickMs<30,'ordinary frames are quick: '+quickMs);
    const stallMs=await page.evaluate(()=>new Promise(done=>{let l=0,worst=0,n=0;const f=t=>{if(l)worst=Math.max(worst,t-l);l=t;if(++n===3){const e=performance.now()+4000;while(performance.now()<e);}n<20?requestAnimationFrame(f):done(Math.round(worst));};requestAnimationFrame(f);}));
-   assert.ok(stallMs>=4000,'stall seen by the frame clock');await page.waitForTimeout(16000);const after=await gfx(page);assert.deepEqual(after,{tier:'high',state:'high',error:null,kit:true,saved:null});
+   assert.ok(stallMs>=4000,'stall seen by the frame clock');await page.waitForTimeout(16000);const after=await gfx(page);assert.deepEqual(after,{tier:'high',state:'high',error:null,kit:true,shadows:'on',saved:null});
    // the same page still falls back once every frame is slow, so the watch was running all along
-   await page.evaluate(()=>{I70.kit.group.parent.visible=true;});await page.waitForFunction(()=>I70.gfx.state==='too slow',null,{timeout:90000});clean(log);assert.deepEqual(log.warnings,[]);
+   await page.evaluate(()=>{I70.kit.group.parent.visible=true;});await page.waitForFunction(()=>I70.gfx.shadows==='too slow',null,{timeout:90000});assert.deepEqual(await page.evaluate(()=>[I70.gfx.state,!!I70.kit,I70.sunShadow.on]),['high',true,false],'the shadows go first, alone');await page.waitForFunction(()=>I70.gfx.state==='too slow',null,{timeout:90000});clean(log);assert.deepEqual(log.warnings,[]);
    auto.stall={quickMs,stallMs,sixteenSecondsLater:after,thenSustained:(await gfx(page)).state};await ctx.close();
   }
   report.auto=auto;
