@@ -64,10 +64,6 @@ export class MandingoParaglider {
   }
 
   _bindInput() {
-    window.addEventListener('keydown', (e) => {
-      if (!document.pointerLockElement) return;
-      if (e.code === 'KeyV') this.toggleDeploy();
-    });
   }
 
   bindPlayer(player, traversal, rappel) {
@@ -110,9 +106,13 @@ export class MandingoParaglider {
     if (!this.deployed) return 0;
 
     // 1. Steering & Pitch Controls
-    const targetBank = (keys['KeyA'] ? 0.55 : 0) + (keys['KeyD'] ? -0.55 : 0);
+    const targetBank = (keys['KeyA'] ? 0.72 : 0) + (keys['KeyD'] ? -0.72 : 0);
     this.bankAngle = THREE.MathUtils.lerp(this.bankAngle, targetBank, dt * 3.5);
-    player.yaw += this.bankAngle * 1.15 * dt;
+    // Thinner air: the International Standard Atmosphere, at the altitude on the dial. The wing has to fly faster to carry the same weight.
+    const altM = player.pos.y + 950, sigma = Math.pow(1 - 2.25577e-5 * altM, 4.2559), thin = 1 / Math.sqrt(sigma);
+    // A coordinated turn: rate = g tan(bank) / V, and the load on the wing goes up as 1 / cos(bank)
+    const load = 1 / Math.cos(this.bankAngle);
+    player.yaw += 9.81 * Math.tan(this.bankAngle) / (this.airspeed * thin) * dt;
 
     // Speed bar (W = dive faster / higher sink, S = flare / minimum sink)
     if (keys['KeyW']) this.airspeed = Math.min(28.0, this.airspeed + 12.0 * dt);
@@ -136,17 +136,22 @@ export class MandingoParaglider {
     }
 
     // Polar sink rate curve
-    const baseSink = -1.65 - Math.pow((this.airspeed - 14.0) * 0.14, 2) - Math.abs(this.bankAngle) * 1.2;
+    const baseSink = (-1.65 - Math.pow((this.airspeed - 14.0) * 0.14, 2)) * Math.pow(load, 1.5) * thin;
     const netVerticalVel = baseSink + ridgeLift + thermalLift;
 
     // 3. Integrate Airspeed + Wind Drift
     const forward = new THREE.Vector3(-Math.sin(player.yaw), 0, -Math.cos(player.yaw));
-    player.vel.x = forward.x * this.airspeed + activeWind.x * 0.65;
-    player.vel.z = forward.z * this.airspeed + activeWind.z * 0.65;
+    const tas = this.airspeed * thin; // true airspeed
+    player.vel.x = forward.x * tas + activeWind.x * 0.65;
+    player.vel.z = forward.z * tas + activeWind.z * 0.65;
     player.vel.y = THREE.MathUtils.lerp(player.vel.y, netVerticalVel, dt * 4.0);
 
     player.pos.addScaledVector(player.vel, dt);
+    player.pos.x = THREE.MathUtils.clamp(player.pos.x, -1150, 1150);
+    player.pos.z = THREE.MathUtils.clamp(player.pos.z, -1750, 1750);
     player.grounded = false;
+
+    this.air = { tas, load, sigma, glide: tas / -baseSink, over: Math.hypot(player.vel.x, player.vel.z) / Math.max(0.1, -player.vel.y), climb: player.vel.y };
 
     // 4. Touchdown Auto-Stow
     const newGroundY = this.terrain.sample(player.pos.x, player.pos.z);
@@ -162,6 +167,6 @@ export class MandingoParaglider {
     this.rig.position.copy(player.pos);
     this.rig.rotation.set(0, player.yaw, this.bankAngle);
 
-    return ridgeLift + thermalLift; // Return current vario climb rate (m/s)
+    return player.vel.y; // what the vario really reads: the rate you are going up or down
   }
 }

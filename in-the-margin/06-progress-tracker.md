@@ -88,3 +88,10 @@ over everything. Details in BUILD-REPORT.md, "Build 2 Addendum".
 Open decisions added: village/landmark names (working names in roads.js);
 Freeway Run start at Bassa Foothold (specced default); hard-landing + swim
 stamina rules introduced by skills-plus (game code, Howard can strike them).
+
+## Update — 2026-12-23, first real run (Howard: "Fix the game in the margin make sure it plays as it should set a worker to maintain its game playing")
+The game had never been run. It crashed on every frame (`field.mat` was never set), so nobody had seen a mountain. Now `tests/play.mjs` plays it in a real browser: 19 checks, all three open mountains climbed from foot to beacon.
+- Fixed: the crash; walking at about 40 m/s (now 7, or 12.5 running); scree that threw you at 100 m/s² (now gravity less friction); ground that didn't match what was drawn; falling through the tops of rocks; Mount Prospect starting on its own summit; a second run that could never be timed; the compass (north was marked south); old peak names on it; panels over the Mute and Library buttons; Tab crashing the skills page; the jeep steering backwards; keys firing twice; keys left behind after quitting; no climbing, flying, rappelling or jumping by thumb on phones.
+- Added: mouse look, a hint when a slope is too steep, terrain faces you can climb with pitons, wing physics with a standard atmosphere, bank and load (true airspeed, glide ratio, G and air density on the dial), and `minds.js`: each animal remembers how you treated it, and trusted eagles mark the nearest thermal. Rules and memory, not real minds.
+- The worker: `.github/workflows/in-the-margin.yml` plays the game before every deploy and plays the live one daily, puts the tested copy back if it broke, and opens an issue.
+- Still not made: mountains 4 to 8, so the ninth can't be reached except by the test button. Not tried: a real phone, a real graphics card.

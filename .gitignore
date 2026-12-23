@@ -12,3 +12,6 @@ oracle-data/
 *.env
 dist-casino/
 dist/
+margin-shots/
+margin-report.md
+shots-*/

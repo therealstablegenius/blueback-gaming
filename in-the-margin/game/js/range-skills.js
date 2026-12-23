@@ -263,10 +263,6 @@ export class MandingoPlayerSkills {
         this.modalEl.style.display = isOpen ? 'none' : 'flex';
         if (!isOpen) this._renderModal();
       }
-      if (!document.pointerLockElement) return;
-      if (e.code === 'KeyZ' && this._refs) this.triggerFlare(this._refs.player, this._refs.camera);
-      if (e.code === 'KeyX' && this._refs) this.triggerThermalPulse(this._refs.player, this._refs.paraglider);
-      if (e.code === 'KeyC' && this._refs) this.triggerAdrenaline(this._refs.player);
     });
   }
 
@@ -286,7 +282,7 @@ export class MandingoPlayerSkills {
     for (const [key, data] of Object.entries(this.state)) {
       if (typeof data !== 'object') continue;
       const pct = data.level >= 4 ? 100 : Math.round((data.xp / (data.level * 100)) * 100);
-      const listHTML = tiers[key].map((t, idx) => {
+      const listHTML = (tiers[key] || ['T1', 'T2', 'T3', 'T4'].map((n) => `${n}: ${data.name}`)).map((t, idx) => {
         const unlocked = data.level >= idx + 1;
         return `<div style="font-size:11px; color:${unlocked ? '#4cd97b' : '#666'}; margin:3px 0;">${unlocked ? '✓' : '○'} ${t}</div>`;
       }).join('');

@@ -54,8 +54,20 @@ export class MandingoTerrainField {
     return value;
   }
 
-  // Analytical elevation + sector zone classification
+  /** The ground you stand on is the ground that is drawn: heights are read off the same grid and triangles as the terrain mesh. */
+  bake() {
+    const nx = this.segmentsX + 1, nz = this.segmentsZ + 1, h = this.grid = new Float32Array(nx * nz);
+    for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) h[j * nx + i] = this.shape(-this.width / 2 + i * this.width / this.segmentsX, -this.depth / 2 + j * this.depth / this.segmentsZ);
+  }
   sample(x, z) {
+    if (!this.grid) return this.shape(x, z);
+    const u = THREE.MathUtils.clamp((x + this.width / 2) / this.width * this.segmentsX, 0, this.segmentsX - 1e-4), v = THREE.MathUtils.clamp((z + this.depth / 2) / this.depth * this.segmentsZ, 0, this.segmentsZ - 1e-4);
+    const i = Math.floor(u), j = Math.floor(v), fx = u - i, fz = v - j, n = this.segmentsX + 1, h = this.grid, a = h[j * n + i], b = h[(j + 1) * n + i], c = h[(j + 1) * n + i + 1], d = h[j * n + i + 1];
+    return fx + fz <= 1 ? a + (d - a) * fx + (b - a) * fz : c + (b - c) * (1 - fx) + (d - c) * (1 - fz);
+  }
+
+  // Analytical elevation + sector zone classification
+  shape(x, z) {
     const nx = x * 0.0014;
     const nz = z * 0.0014;
 
@@ -238,8 +250,12 @@ export function createMandingoTerrainMaterial() {
 // Input is abstracted ({moveX, moveZ, sprint, brace, jump}) so keyboard,
 // joystick and touch all drive the same solver. Kit math preserved.
 // ----------------------------------------------------------------------------
+/** The flattest ground near a point: nobody starts a climb already sliding. */
+function level(field, x, z) { let best = null; for (let r = 0; r <= 60; r += 6) for (let a = 0; a < 6.28; a += 0.5) { const X = x + Math.sin(a) * r, Z = z + Math.cos(a) * r, s = field.getNormalAndSlope(X, Z).slopeDeg + r * 0.12; if (!best || s < best.s) best = { s, X, Z }; if (!r) break; } return [best.X, best.Z]; }
+export const START_Z = { 1: -1500, 2: -430, 3: 690 };
 export function createRangePlayer(field, startZ = -1500) {
-  const spineX = Math.sin(startZ * 0.0018) * 260.0;
+  const [spineX, z0] = level(field, Math.sin(startZ * 0.0018) * 260.0, startZ);
+  startZ = z0;
   const player = {
     pos: new THREE.Vector3(spineX, 0, startZ),
     vel: new THREE.Vector3(),
@@ -255,9 +271,9 @@ export function createRangePlayer(field, startZ = -1500) {
 }
 
 export function warpToSector(player, field, sector) {
-  const z = sector === 1 ? -1100 : sector === 2 ? 0 : 1150;
-  const x = Math.sin(z * 0.0018) * 260.0;
-  player.pos.set(x, field.sample(x, z) + 8.0, z);
+  const z0 = START_Z[sector] ?? START_Z[1], [x, z] = level(field, Math.sin(z0 * 0.0018) * 260.0, z0); // the foot of the climb, never the summit itself
+  player.pos.set(x, field.sample(x, z) + player.height, z);
+  player.yaw = Math.PI;
   player.vel.set(0, 0, 0);
   player.stamina = 100;
 }
@@ -282,10 +298,11 @@ export function stepRangePhysics(field, player, input, dt, elapsed, opts = {}) {
   moveDir.addScaledVector(forward, input.moveZ || 0);
   moveDir.addScaledVector(right, input.moveX || 0);
   if (moveDir.lengthSq() > 1) moveDir.normalize();
+  if (opts.traversalActive) moveDir.set(0, 0, 0); // on the wall or the rope, the hands do the moving
   const moving = moveDir.lengthSq() > 0.01;
 
   const isSprinting = !!input.sprint && player.stamina > 5 && moving;
-  const moveSpeed = isSprinting ? 26.0 : 14.0;
+  const moveSpeed = isSprinting ? 12.5 : 7.0; // metres a second: a hard hike, and a run you pay for
 
   // Skills modifiers (MandingoPlayerSkills.getModifiers(), wired per Howard's
   // notes): scree grip bonus applies on Sector 2 (Nimba); hypoxia drain mult
@@ -308,22 +325,33 @@ export function stepRangePhysics(field, player, input, dt, elapsed, opts = {}) {
   const slopePenalty = THREE.MathUtils.clamp(1.0 - slopeDeg / 65.0, 0.15, 1.0);
   const gripFactor = player.grounded ? frictionEff * slopePenalty : 0.15;
 
-  player.vel.x += moveDir.x * moveSpeed * gripFactor * 12.0 * dt;
-  player.vel.z += moveDir.z * moveSpeed * gripFactor * 12.0 * dt;
+  // Uphill costs speed. Grip decides how fast the boots answer, so loose ore drifts and rock doesn't.
+  const uphill = Math.max(0, -(normal.x * moveDir.x + normal.z * moveDir.z));
+  const want = moveSpeed * THREE.MathUtils.clamp(1.0 - uphill * 0.75, 0.25, 1.0);
+  const answer = 1 - Math.exp(-(player.grounded ? 1.2 + 9.0 * gripFactor : 0.55) * dt);
+  if (!opts.traversalActive && (player.grounded || moving)) {
+    player.vel.x += (moveDir.x * want - player.vel.x) * answer;
+    player.vel.z += (moveDir.z * want - player.vel.z) * answer;
+  }
 
   // Wind shear (kit): bracing (stationary + brace) cuts it to 25%;
   // Endurance Tier 2+ halves it again via windResistanceMult.
   const braceMult = (input.brace && !moving) ? 0.25 : 1.0;
-  player.vel.x += activeWind.x * windResist * 0.35 * braceMult * dt;
-  player.vel.z += activeWind.z * windResist * 0.35 * braceMult * dt;
+  const shear = opts.traversalActive ? 0 : player.grounded ? (moving ? 0.2 : 0.06) : 0.35; // standing still, boots hold
+  player.vel.x += activeWind.x * windResist * shear * braceMult * dt;
+  player.vel.z += activeWind.z * windResist * shear * braceMult * dt;
 
   // Scree & steep-slope sliding (kit): above 34°, worse on low-μ surfaces
   let sliding = false;
-  if (player.grounded && slopeDeg > 34.0) {
-    sliding = true;
-    const slideForce = (slopeDeg - 34.0) * 0.85 * (1.1 - frictionEff);
-    player.vel.x += normal.x * slideForce * dt * 15.0;
-    player.vel.z += normal.z * slideForce * dt * 15.0;
+  if (player.grounded && !opts.traversalActive && slopeDeg > 34.0) {
+    // gravity along the slope less what friction holds: scree lets go, sandstone mostly doesn't
+    const a = THREE.MathUtils.degToRad(slopeDeg), pull = 9.8 * (Math.sin(a) - frictionEff * Math.cos(a));
+    if (pull > 0.4) {
+      sliding = true;
+      const flat = Math.hypot(normal.x, normal.z) || 1;
+      player.vel.x += normal.x / flat * pull * dt;
+      player.vel.z += normal.z / flat * pull * dt;
+    }
   }
 
   // Gravity & piton jump (kit) — gravity gated while vertical traversal owns
@@ -335,9 +363,6 @@ export function stepRangePhysics(field, player, input, dt, elapsed, opts = {}) {
     player.stamina -= 8;
   }
 
-  const damping = player.grounded ? Math.pow(0.04, dt * frictionEff) : 0.98;
-  player.vel.x *= damping;
-  player.vel.z *= damping;
 
   player.pos.addScaledVector(player.vel, dt);
 
@@ -345,8 +370,8 @@ export function stepRangePhysics(field, player, input, dt, elapsed, opts = {}) {
   player.pos.x = THREE.MathUtils.clamp(player.pos.x, -1150, 1150);
   player.pos.z = THREE.MathUtils.clamp(player.pos.z, -1750, 1750);
 
-  const newGroundY = field.sample(player.pos.x, player.pos.z);
-  if (player.pos.y <= newGroundY + player.height) {
+  const newGroundY = Math.max(field.sample(player.pos.x, player.pos.z), opts.top ? opts.top(player.pos) : -Infinity);
+  if (player.pos.y <= newGroundY + player.height + (player.grounded && player.vel.y <= 0 && !opts.traversalActive ? 0.45 : 0)) { // walking downhill, stay on the hill
     player.pos.y = newGroundY + player.height;
     player.vel.y = 0;
     player.grounded = true;

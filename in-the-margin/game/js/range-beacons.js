@@ -85,7 +85,7 @@ export class MandingoSummitBeacons {
     }
 
     // Compass Heading (0° = North / +Z or -Z depending on convention; here -Z is Northward camera forward)
-    let deg = Math.round(((-player.yaw * 180 / Math.PI) % 360 + 360) % 360);
+    let deg = Math.round(((180 - player.yaw * 180 / Math.PI) % 360 + 360) % 360); // north is +Z, toward the range
     const dirs = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
     const cardinal = dirs[Math.round(deg / 45) % 8];
     this.headingEl.textContent = `HDG ${String(deg).padStart(3, '0')}° ${cardinal}`;
@@ -108,7 +108,7 @@ export class MandingoSummitBeacons {
 
       const tag = peak.captured ? '✓ SYNCED' : `${Math.round(dist)}m`;
       const col = peak.captured ? '#4cd97b' : '#ccc';
-      statusHTML += `<span style="color:${col}">${peak.id}: <b>${tag}</b></span>`;
+      statusHTML += `<span style="color:${col}">${peak.name}: <b>${tag}</b></span>`;
     });
 
     this.beaconsEl.innerHTML = statusHTML;

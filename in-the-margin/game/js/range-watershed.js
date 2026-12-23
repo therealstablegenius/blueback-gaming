@@ -384,8 +384,8 @@ export class MandingoExpandedWatershedAndFauna {
       const dx = l.x - player.pos.x;
       const dz = l.z - player.pos.z;
       const dist = Math.hypot(dx, dz);
-      const activeSpeed = dist < 30.0 ? 8.5 : 2.6;
-      if (dist < 30.0 && dist > 0.1) {
+      const near = 30.0 * (l.nerve ?? 1), activeSpeed = dist < near ? 8.5 : 2.6;
+      if (dist < near && dist > 0.1) {
         l.heading = Math.atan2(dx, dz); // Bound swiftly up rocky outcrops
       } else {
         l.heading += Math.sin(elapsed * 0.5 + l.phase) * 0.4 * dt;
@@ -413,7 +413,7 @@ export class MandingoExpandedWatershedAndFauna {
       const dx = m.x - player.pos.x;
       const dz = m.z - player.pos.z;
       const dist = Math.hypot(dx, dz);
-      if (dist < 24.0 && dist > 0.1) {
+      if (dist < 24.0 * (m.nerve ?? 1) && dist > 0.1) {
         m.vx = (dx / dist) * 6.8;
         m.vz = (dz / dist) * 6.8;
         m.heading = Math.atan2(m.vx, m.vz);
@@ -444,7 +444,7 @@ export class MandingoExpandedWatershedAndFauna {
       const dx = b.x - player.pos.x;
       const dz = b.z - player.pos.z;
       const dist = Math.hypot(dx, dz);
-      if (dist < 32.0 && dist > 0.1) {
+      if (dist < 32.0 * (b.nerve ?? 1) && dist > 0.1) {
         b.vx = (dx / dist) * 9.2;
         b.vz = (dz / dist) * 9.2;
         b.heading = Math.atan2(b.vx, b.vz);

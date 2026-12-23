@@ -120,7 +120,7 @@ export class MandingoWildlifeSystem {
       const dz = k.z - playerPos.z;
       const dist = Math.hypot(dx, dz);
 
-      if (dist < 38.0 && dist > 0.1) {
+      if (dist < 38.0 * (k.nerve ?? 1) && dist > 0.1) {
         // Bound away uphill
         k.vx = (dx / dist) * 9.5;
         k.vz = (dz / dist) * 9.5;

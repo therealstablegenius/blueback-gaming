@@ -37,6 +37,7 @@ import { FreewayTraffic } from "./traffic.js";
 import { FreewayRun, loadFreewayRecords } from "./freewayrun.js";
 import { MandingoSkillsPlus } from "./skills-plus.js";
 import { MandingoQueen } from "./queen.js";
+import { Minds } from "./minds.js";
 
 const SECTOR_NAMES = { 1: "MT TRUTH", 2: "MT PROSPECT", 3: "MT INDEPENDENCE" };
 const PEAK_NO = { FOUTA: 1, NIMBA: 2, LOMA: 3 };
@@ -57,12 +58,14 @@ export function startExpedition({ audio, startSector = 1, onExit, onSummit }) {
   const field = new MandingoTerrainField(2026);
   const geo = new THREE.PlaneGeometry(field.width, field.depth, field.segmentsX, field.segmentsZ);
   geo.rotateX(-Math.PI / 2);
+  field.bake();
   const posAttr = geo.attributes.position;
   for (let i = 0; i < posAttr.count; i++) {
     posAttr.setY(i, field.sample(posAttr.getX(i), posAttr.getZ(i)));
   }
   geo.computeVertexNormals();
   const terrainMat = createMandingoTerrainMaterial();
+  field.mat = terrainMat; // the serpents and the water read the sun from here
   scene.add(new THREE.Mesh(geo, terrainMat));
 
   // Lights for the standard-material systems (ecosystem, wildlife, rigs)
@@ -70,6 +73,10 @@ export function startExpedition({ audio, startSector = 1, onExit, onSummit }) {
   const sun = new THREE.DirectionalLight(0xffe0b0, 1.4);
   sun.position.set(300, 400, -260);
   scene.add(sun);
+
+  // Everything below may listen for keys. Remember what, so leaving the mountain takes it all away again.
+  const bound = [], listen = window.addEventListener;
+  window.addEventListener = (...a) => { bound.push(a); listen.apply(window, a); };
 
   // ---- Howard's supplied stack, in his wiring order ----
   const ecosystem = new MandingoEcosystem(scene, field);
@@ -86,7 +93,7 @@ export function startExpedition({ audio, startSector = 1, onExit, onSummit }) {
   const skills = new MandingoPlayerSkills(scene, field, mandingoAudio);
 
   const stamped = new Set(loadSave().climbed);
-  for (const p of beaconsModule.peaks) if (stamped.has(PEAK_NO[p.id])) p.captured = true;
+  const thisRun = new Set(); // every climb starts with the beacons dark; the Ledger keeps its stamps
 
   // Weather particles (kit design: dust/mist volume around the player)
   const pCount = 4000;
@@ -167,6 +174,9 @@ export function startExpedition({ audio, startSector = 1, onExit, onSummit }) {
     roads.loopVillages.map(v => ({ nodeId: `exit-${v.id}`, name: `${v.name} (EXIT ${v.loopOrder})` }))
   );
 
+  const minds = new Minds({ KLIPSPRINGER: wildlife.herd, LEOPARD: watershed.leopards, MANDRILL: watershed.mandrills, BONGO: watershed.bongos, EAGLE: wildlife.eagles }); // each one remembers you
+  let steep = 0, steepTold = -99;
+
   // Read-only predator positions (serpents + watershed fauna) for the BLADE
   // discipline's sense/escape/throw — positions are read, never written.
   function predatorList() {
@@ -198,9 +208,14 @@ export function startExpedition({ audio, startSector = 1, onExit, onSummit }) {
 
   // ---- input ----
   const keys = {};
-  const touch = { x: 0, z: 0, run: false, crouch: false };
+  const touch = { x: 0, z: 0, run: false, crouch: false, jump: false };
+  /** Keys and thumbs together, so a phone can climb, fly and rappel too. */
+  const hands = () => ({ ...keys, KeyW: keys.KeyW || keys.ArrowUp || touch.z > 0.35, KeyS: keys.KeyS || keys.ArrowDown || touch.z < -0.35, KeyA: keys.KeyA || keys.ArrowLeft || touch.x < -0.35, KeyD: keys.KeyD || keys.ArrowRight || touch.x > 0.35, Space: keys.Space || touch.jump, ShiftLeft: keys.ShiftLeft || keys.ShiftRight || touch.run });
   let disposed = false;
   const onKey = (down) => (e) => {
+    if (e.ctrlKey || e.metaKey) return;
+    if (down && e.repeat) { if (/^(Space|Arrow|Tab)/.test(e.code)) e.preventDefault(); return; }
+    if (/^(Space|Arrow)/.test(e.code)) e.preventDefault();
     keys[e.code] = down;
     if (!down) {
       // Queen Bow: releasing H looses the arrow.
@@ -211,9 +226,7 @@ export function startExpedition({ audio, startSector = 1, onExit, onSummit }) {
     // (same pattern as the paraglider branch) — WASD drive the jeep instead.
     if (e.code === "KeyJ") { toggleJeep(); return; }
     if (vehicles.driving) return;
-    if (e.code === "Digit1") warpToSector(player, field, 1);
-    if (e.code === "Digit2") warpToSector(player, field, 2);
-    if (e.code === "Digit3") warpToSector(player, field, 3);
+    if (/^Digit[123]$/.test(e.code)) { traversal.releaseGrapple(); traversal.isClimbing = false; rappel.detach(); paraglider.stow(); warpToSector(player, field, +e.code[5]); trial.startedAt = null; say(`Warped to the foot of ${SECTOR_NAMES[e.code[5]]}. This run is off the clock.`); }
     // Traversal-family actions (the modules' own bindings require pointer
     // lock; the game drives them here so they work with drag-look + touch).
     if (e.code === "KeyE") { traversal.fireGrapple(); skillsPlus.onGrappleFire(); }
@@ -263,8 +276,15 @@ export function startExpedition({ audio, startSector = 1, onExit, onSummit }) {
   window.addEventListener("keydown", kd); window.addEventListener("keyup", ku);
 
   let dragging = false, lastPX = 0, lastPY = 0;
-  const pDown = (e) => { dragging = true; lastPX = e.clientX; lastPY = e.clientY; mandingoAudio.init(); };
+  const fine = matchMedia("(pointer: fine)").matches, turn = (dx, dy, k) => { player.yaw -= dx * k; player.pitch = THREE.MathUtils.clamp(player.pitch - dy * k, -1.45, 1.45); };
+  const pDown = (e) => {
+    mandingoAudio.init();
+    if (document.pointerLockElement === canvas) { if (vehicles.driving) return; if (e.button === 2) traversal.releaseGrapple(false); else { traversal.fireGrapple(); skillsPlus.onGrappleFire(); } return; }
+    if (fine && e.pointerType === "mouse") canvas.requestPointerLock?.()?.catch?.(() => {});
+    dragging = true; lastPX = e.clientX; lastPY = e.clientY;
+  };
   const pMove = (e) => {
+    if (document.pointerLockElement === canvas) return turn(e.movementX, e.movementY, 0.0024);
     if (!dragging) return;
     player.yaw -= (e.clientX - lastPX) * 0.005;
     player.pitch = THREE.MathUtils.clamp(player.pitch - (e.clientY - lastPY) * 0.005, -1.45, 1.45);
@@ -307,7 +327,9 @@ export function startExpedition({ audio, startSector = 1, onExit, onSummit }) {
   pitonBtn.addEventListener("pointerdown", (e) => { e.preventDefault(); traversal.togglePitonClimb(); });
   const driveBtn = document.getElementById("btn-drive");
   driveBtn.addEventListener("pointerdown", (e) => { e.preventDefault(); toggleJeep(); });
-  document.getElementById("btn-rest").style.display = "none";
+  const jumpBtn = document.getElementById("btn-rest"); jumpBtn.textContent = "JUMP"; bindBtn("btn-rest", "jump");
+  const flyBtn = document.getElementById("btn-fly"), rapBtn = document.getElementById("btn-rappel"), onFly = (e) => { e.preventDefault(); if (!vehicles.driving) paraglider.toggleDeploy(); }, onRap = (e) => { e.preventDefault(); if (!vehicles.driving) rappel.toggleRappel(); };
+  flyBtn.addEventListener("pointerdown", onFly); rapBtn.addEventListener("pointerdown", onRap);
   document.getElementById("grip-row").style.display = "none";
   document.querySelector("#t-rope-row").firstChild.textContent = "GRIP ";
 
@@ -324,7 +346,7 @@ export function startExpedition({ audio, startSector = 1, onExit, onSummit }) {
     const el = $("hud-msg");
     if (el && !el.dataset.err) {
       el.dataset.err = "1";
-      el.textContent = "⚠ " + (e.message || "runtime error") + " — screenshot this for Ziggy.";
+      el.textContent = "⚠ " + (e.message || "runtime error") + " — please screenshot this and send it to Howard.";
       el.classList.add("show");
     }
   });
@@ -338,6 +360,7 @@ export function startExpedition({ audio, startSector = 1, onExit, onSummit }) {
     camera.aspect = w / h; camera.updateProjectionMatrix();
   }
   window.addEventListener("resize", resize); resize();
+  window.addEventListener = listen;
 
   // Wind helper mirroring the kit solver's gust formula — used on the
   // paraglider path, where ground physics stands down (Howard's wiring note).
@@ -350,20 +373,25 @@ export function startExpedition({ audio, startSector = 1, onExit, onSummit }) {
   }
 
   const clock = new THREE.Clock();
-  let raf = 0;
+  let raf = 0, elapsed = 0;
+  /** The top of whatever rock is under the boots, if they're above it. */
+  const top = (p) => { let y = -Infinity; for (const c of ecosystem.colliders) if (p.y - player.height > c.maxY - 0.7 && (p.x - c.x) ** 2 + (p.z - c.z) ** 2 < c.radius * c.radius) y = Math.max(y, c.maxY); return y; };
 
   function frame() {
     if (disposed) return;
     raf = requestAnimationFrame(frame);
-    const dt = Math.min(clock.getDelta(), 0.05);
-    const elapsed = clock.getElapsedTime();
+    if (!hook.paused) tick(Math.min(clock.getDelta(), 0.05)); else clock.getDelta();
+  }
+  /** One step of the whole mountain. The tests call it directly, without drawing. */
+  function tick(dt, draw = true) {
+    elapsed += dt; const held = hands();
 
     const input = {
       moveX: (keys["KeyD"] || keys["ArrowRight"] ? 1 : 0) - (keys["KeyA"] || keys["ArrowLeft"] ? 1 : 0) + touch.x,
       moveZ: (keys["KeyW"] || keys["ArrowUp"] ? 1 : 0) - (keys["KeyS"] || keys["ArrowDown"] ? 1 : 0) + touch.z,
       sprint: !!(keys["ShiftLeft"] || keys["ShiftRight"] || touch.run),
       brace: touch.crouch || ((keys["ShiftLeft"] || keys["ShiftRight"]) && !keys["KeyW"] && !keys["KeyA"] && !keys["KeyS"] && !keys["KeyD"] && touch.x === 0 && touch.z === 0),
-      jump: !!keys["Space"],
+      jump: !!held.Space,
     };
     // Queen soft-walk: holding C halves movement (the stalk approach).
     if (keys["KeyC"]) { input.moveX *= 0.45; input.moveZ *= 0.45; }
@@ -375,7 +403,7 @@ export function startExpedition({ audio, startSector = 1, onExit, onSummit }) {
       // the player transform (synced inside vehicles.update).
       const w = sectorWind(elapsed);
       drive = vehicles.update(dt, {
-        throttle: (keys["KeyW"] || keys["ArrowUp"] ? 1 : 0) - (keys["KeyS"] || keys["ArrowDown"] ? 1 : 0) + touch.z,
+        throttle: (held.KeyW ? 1 : 0) - (held.KeyS ? 1 : 0),
         steer: (keys["KeyD"] || keys["ArrowRight"] ? 1 : 0) - (keys["KeyA"] || keys["ArrowLeft"] ? 1 : 0) + touch.x,
         brake: !!keys["Space"] || touch.crouch,
       }, player, { mods, trafficAhead: (x, z, h, d) => traffic.trafficAhead(x, z, h, d) });
@@ -404,7 +432,7 @@ export function startExpedition({ audio, startSector = 1, onExit, onSummit }) {
     } else if (paraglider.deployed) {
       // FLY mode: ground / climb / rappel physics stand down (Howard's note).
       const w = sectorWind(elapsed);
-      vario = paraglider.update(dt, player, keys, w.activeWind);
+      vario = paraglider.update(dt, player, held, w.activeWind);
       const { slopeDeg } = field.getNormalAndSlope(player.pos.x, player.pos.z);
       const altitudeM = Math.round(w.groundY + 950);
       t = {
@@ -417,10 +445,10 @@ export function startExpedition({ audio, startSector = 1, onExit, onSummit }) {
     } else {
       // Vertical traversal first (Howard's wiring order): it may take
       // ownership of the player, which gates the solver's gravity line.
-      traversal.update(dt, elapsed, player, keys);
+      traversal.update(dt, elapsed, player, held);
       const traversalActive = traversal.isClimbing || traversal.grappleState !== "IDLE" || rappel.isRappelling;
-      t = stepRangePhysics(field, player, input, dt, elapsed, { traversalActive, mods });
-      rappel.update(dt, keys, t.activeWind);
+      t = stepRangePhysics(field, player, input, dt, elapsed, { traversalActive, mods, top });
+      rappel.update(dt, held, t.activeWind);
     }
     skills.update(dt, player, traversal, rappel, paraglider, beaconsModule, t.activeWind);
 
@@ -455,7 +483,7 @@ export function startExpedition({ audio, startSector = 1, onExit, onSummit }) {
     });
     // QUEEN discipline: wing glide, roll, soft-walk stalk, rings, bow.
     queen.update(dt, player, {
-      keys,
+      keys: held,
       moving: drive ? Math.abs(drive.speed) > 2 : (Math.abs(input.moveX) + Math.abs(input.moveZ)) > 0.1,
       nearestPredatorDist: nearestPred ? nearestPred.d : null,
       paragliderDeployed: paraglider.deployed,
@@ -464,6 +492,9 @@ export function startExpedition({ audio, startSector = 1, onExit, onSummit }) {
       driving: vehicles.driving,
       say,
     });
+    { const v = Math.hypot(player.vel.x, player.vel.z); minds.update(dt, player, { soft: !vehicles.driving && player.grounded && (v < 3.4 || !!keys.KeyC || touch.crouch), fast: v > 9 || vehicles.driving, threat: queen.draw > 0.2 || !!keys.KeyN || !!keys.KeyB, flying: paraglider.deployed, thermals: paraglider.thermals, say }); }
+    // Too steep for boots: say so, once in a while, and say what works.
+    steep = t.sliding && (input.moveZ > 0.2) ? steep + dt : Math.max(0, steep - dt); if (steep > 1.6 && elapsed - steepTold > 25) { steepTold = elapsed; steep = 0; say(fine ? "Too steep to walk. Look up and grapple [E or click]. Hold on with a piton [F], rest, then grapple again." : "Too steep to walk. Drag to look up, GRAPPLE, hold on with a PITON, rest, then go again.", 7000); }
     const sensedPreds = preds.filter(p => p.d <= (skillsPlus._senseRadius || 30));
     beaconsModule.update(elapsed, player);
     if (mandingoAudio.initialized && mandingoAudio.masterGain) {
@@ -474,8 +505,8 @@ export function startExpedition({ audio, startSector = 1, onExit, onSummit }) {
     // Beacon capture = summit completion = Ledger margin stamp + trial split
     for (const p of beaconsModule.peaks) {
       const no = PEAK_NO[p.id];
-      if (p.captured && !stamped.has(no)) {
-        stamped.add(no);
+      if (p.captured && !thisRun.has(no)) {
+        thisRun.add(no); stamped.add(no);
         const save = loadSave(); markClimbed(save, no); storeSave(save);
         audio.stamp();
         skillsPlus.onBeaconCapture();
@@ -560,7 +591,7 @@ export function startExpedition({ audio, startSector = 1, onExit, onSummit }) {
       ? "FLY — ride ridge lift & thermals · V stows · land to resume the climb"
       : curPeak && !curPeak.captured
         ? `Capture the ${curPeak.name} summit beacon`
-        : "Climb on — north, to the next massif";
+        : thisRun.size === 3 ? "All three beacons lit. Back to the Library when you're ready" : `Next: ${beaconsModule.peaks.filter((p) => !p.captured).map((p) => `${p.name}, ${p.z > player.pos.z ? "north" : "south"}`).join(" · ")}`;
     if (drive) {
       const next = freewayRun.nextCheckpoint();
       $("hud-objective").textContent = freewayRun.active && next
@@ -584,7 +615,7 @@ export function startExpedition({ audio, startSector = 1, onExit, onSummit }) {
     $("t-temp").textContent = `${t.tempC.toFixed(1)}°C`;
     $("t-wind").textContent = `${t.windKmh.toFixed(0)} km/h · ${clockStr}`;
     $("t-rope").textContent = swimming ? "SWIMMING · CURRENT → RIVER"
-      : paraglider.deployed ? "CANOPY DEPLOYED" : `μ=${t.challenge.friction.toFixed(2)}`;
+      : paraglider.deployed ? (paraglider.air ? `${(paraglider.air.tas * 3.6).toFixed(0)} KM/H TAS · GLIDE ${paraglider.air.glide.toFixed(1)}:1 · ${paraglider.air.load.toFixed(2)} G · AIR ${Math.round(paraglider.air.sigma * 100)}%${minds.guiding ? " · EAGLES MARK THE LIFT" : ""}` : "CANOPY DEPLOYED") : `μ=${t.challenge.friction.toFixed(2)}`;
     $("t-wx").textContent = t.challenge.hazard;
     // BLADE predator sense rides the WX row when something is close
     if (nearestPred && nearestPred.d <= (skillsPlus._senseRadius || 30) && !drive) {
@@ -595,13 +626,18 @@ export function startExpedition({ audio, startSector = 1, onExit, onSummit }) {
     audio.setAtmosphere(Math.min(1, t.windKmh / 110), whisperLevel * 0.8);
     if (player.heartRate > 128) audio.heartbeat(player.heartRate); else audio.stopHeartbeat();
 
-    renderer.render(scene, camera);
+    if (draw) renderer.render(scene, camera);
+    return t;
   }
+  const hook = window.InTheMargin = { paused: false, tick, player, field, keys, touch, camera, renderer, traversal, rappel, paraglider, vehicles, roads, skills, queen, trial, ecosystem, serpents, watershed, freewayRun, peaks: beaconsModule.peaks, minds, warp: (n) => warpToSector(player, field, n) };
   frame();
 
   return {
     dispose() {
-      disposed = true;
+      disposed = true; window.InTheMargin = null; minds.save();
+      if (document.pointerLockElement === canvas) document.exitPointerLock();
+      for (const [n, f, o] of bound) window.removeEventListener(n, f, o);
+      flyBtn.removeEventListener("pointerdown", onFly); rapBtn.removeEventListener("pointerdown", onRap);
       cancelAnimationFrame(raf);
       window.removeEventListener("keydown", kd); window.removeEventListener("keyup", ku);
       window.removeEventListener("pointermove", pMove); window.removeEventListener("pointerup", pUp);

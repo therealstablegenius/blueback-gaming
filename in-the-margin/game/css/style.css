@@ -147,3 +147,14 @@ button{font-family:inherit; cursor:pointer}
   .hud-bars{max-width:190px}
 }
 #guru-portrait{width:min(300px,82vw); height:auto; border-radius:6px; border:1px solid var(--gold-dim); box-shadow:0 0 44px rgba(201,162,39,.28)}
+
+/* ---------- Large screens: nothing sits on top of anything else ---------- */
+@media (pointer:fine) and (min-width:901px){
+  .hud-top{padding-right:205px}
+  #expedition-compass{left:auto !important; right:205px !important; top:56px !important; transform:none !important; width:min(400px,34vw) !important}
+  .hud-telemetry{max-width:calc(100vw - 205px - min(400px,34vw) - 60px)}
+  .keys-hint{left:.6rem; bottom:.5rem; transform:none; width:calc(100vw - 560px); text-align:left; line-height:1.45}
+  .hud-msg{margin-bottom:6.5rem}
+}
+@media (pointer:coarse){ .touch-btns{grid-template-columns:repeat(4,46px) !important} .tbtn{height:46px !important; font-size:.5rem !important; letter-spacing:0} #gear-hotbar{display:none !important} }
+@media (pointer:coarse), (max-width:700px){ .hud{padding-top:calc(48px + env(safe-area-inset-top)) !important} }

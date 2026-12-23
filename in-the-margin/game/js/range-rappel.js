@@ -32,11 +32,6 @@ export class MandingoRappelController {
     this.stakeMesh = new THREE.Mesh(stakeGeo, stakeMat);
     this.stakeMesh.visible = false;
     this.scene.add(this.stakeMesh);
-
-    window.addEventListener('keydown', (e) => {
-      if (!document.pointerLockElement) return;
-      if (e.code === 'KeyG') this.toggleRappel();
-    });
   }
 
   bindPlayer(player, traversal) {

@@ -101,20 +101,8 @@ export class MandingoVerticalTraversal {
   }
 
   _bindInputs() {
-    window.addEventListener('mousedown', (e) => {
-      if (!document.pointerLockElement) return;
-      if (e.button === 0) this.fireGrapple();
-      if (e.button === 2) this.releaseGrapple();
-    });
-
+    // The game drives every key and button (expedition.js), so nothing fires twice.
     window.addEventListener('contextmenu', (e) => e.preventDefault());
-
-    window.addEventListener('keydown', (e) => {
-      if (!document.pointerLockElement) return;
-      if (e.code === 'KeyE') this.fireGrapple();
-      if (e.code === 'KeyR') this.releaseGrapple();
-      if (e.code === 'KeyF') this.togglePitonClimb();
-    });
   }
 
   // ==========================================================================
@@ -292,12 +280,21 @@ export class MandingoVerticalTraversal {
       const climbSpeed = keys['ShiftLeft'] ? 9.5 : 5.5;
       const wallRight = new THREE.Vector3().crossVectors(new THREE.Vector3(0, 1, 0), this.pitonNormal).normalize();
 
-      if (keys['KeyW']) {
+      // On a terrain face there is no column to hug: go up and down the face itself, and stand up where it eases off.
+      if (!this.targetCollider) {
+        const { normal, slopeDeg } = this.terrain.getNormalAndSlope(player.pos.x, player.pos.z), flat = Math.hypot(normal.x, normal.z);
+        const go = (keys['KeyW'] ? 1 : 0) - (keys['KeyS'] ? 1 : 0);
+        if (flat > 0.01) { this.pitonNormal.copy(normal); const run = climbSpeed * dt * Math.max(0.15, normal.y) * go; player.pos.x -= normal.x / flat * run; player.pos.z -= normal.z / flat * run; }
+        player.pos.y = this.terrain.sample(player.pos.x, player.pos.z) + player.height + 0.02;
+        if (go) player.stamina = Math.max(0, player.stamina - 8.5 * dt);
+        if (slopeDeg < 24) { this.eased = (this.eased || 0) + dt; if (this.eased > 0.35) { this.eased = 0; this.isClimbing = false; player.grounded = true; } } else this.eased = 0;
+      } else if (keys['KeyW']) {
         player.pos.y += climbSpeed * dt;
         player.stamina = Math.max(0, player.stamina - 8.5 * dt);
       }
-      if (keys['KeyS']) {
+      if (keys['KeyS'] && this.targetCollider) {
         player.pos.y -= climbSpeed * dt;
+        if (player.pos.y <= this.terrain.sample(player.pos.x, player.pos.z) + player.height) { this.isClimbing = false; player.grounded = true; }
       }
       if (keys['KeyA']) {
         player.pos.addScaledVector(wallRight, -climbSpeed * 0.75 * dt);
@@ -322,8 +319,8 @@ export class MandingoVerticalTraversal {
         if (player.pos.y >= c.maxY - 0.6) {
           this.isClimbing = false;
           player.pos.y = c.maxY + player.height + 0.3;
-          player.pos.addScaledVector(this.pitonNormal, -1.6); // Step onto the caprock
-          player.vel.y = 4.0;
+          player.pos.addScaledVector(this.pitonNormal, -(0.85 + Math.min(c.radius * 0.7, 2.2))); // Step onto the caprock
+          player.vel.y = 0;
         }
       }
 

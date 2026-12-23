@@ -104,10 +104,11 @@ export class JeepController {
     const grade = (aheadY - hereY) / 4;
 
     // steering: speed-sensitive, bikes-it-isn't — a jeep turns wide and slower
-    const steerTarget = (input.steer || 0) * 0.55 * (1 / (1 + Math.abs(j.speed) * 0.045));
+    const steerTarget = -(input.steer || 0) // right is right: +heading turns the nose left
+       * 0.55 * (1 / (1 + Math.abs(j.speed) * 0.045));
     j.steer = THREE.MathUtils.lerp(j.steer || 0, steerTarget, Math.min(1, dt * 7));
     if (Math.abs(j.speed) > 0.4) {
-      j.heading += j.steer * (j.speed / this.spec.L) * dt * (j.speed >= 0 ? 1 : -1);
+      j.heading += j.steer * (j.speed / this.spec.L) * dt;
     }
 
     // throttle / brake / drag / slope resistance
