@@ -36,7 +36,10 @@ export const NIGHTS = Object.freeze([
 export const NAMES = ['No Refunds', 'Bridge Out', 'Not Our Monkeys', 'Code Blue', 'Water Main', 'Condemned', 'Nobody\u2019s Home', 'Paid in Full'], KEY = 'stl-nights-v1', VOICE = 'stl-voice/';
 export const CAST = Object.freeze({ Howard: { voice: 'am_eric', speed: 0.98 }, Ezmerelda: { voice: 'af_heart', speed: 0.92 }, Deacon: { voice: 'am_adam', speed: 0.98, radio: true }, Store: { voice: 'af_bella', speed: 0.86, radio: true }, Operator: { voice: 'bm_lewis', speed: 0.8 }, '': { voice: 'am_onyx', speed: 0.92 } });
 export const PROLOGUE = 'Eight nights in St. Louis. Everything here is on a real street, and some of it was in the paper.', AFTER = 'That was tonight. There\u2019s another one coming.';
-export const title = (c) => `Night ${['One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight'][c.id - 1]}. ${c.name}.`;
+const WORDS = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'], season = (id) => Math.ceil(id / 8), night = (id) => (id - 1) % 8 + 1;
+/** Eight nights to a season; ids just keep counting. Season one is only ever called by its nights. */
+export const label = (id, cap = false) => { const x = `${season(id) > 1 ? `season ${season(id)}, ` : ''}night ${night(id)}`; return cap ? x[0].toUpperCase() + x.slice(1) : x; };
+export const title = (c) => { const n = WORDS[night(c.id) - 1]; return season(c.id) > 1 ? `Season ${season(c.id)}, night ${n}. ${c.name}.` : `Night ${n[0].toUpperCase()}${n.slice(1)}. ${c.name}.`; };
 const opts = (a) => (a ? [[a.who || '', a.text], ...a.options.flatMap((o) => o.lines || [])] : []);
 export const LINES = Object.freeze([['', PROLOGUE], ['', AFTER], ...NIGHTS.flatMap((c) => [['', title(c)], ...c.outro, ...c.stages.flatMap((s) => [...(s.intro || []), ...(s.more || []), ...(s.spots || []).flatMap((q) => [...q.lines, ...(q.after || []), ...opts(q.ask)])])]), KNIT, LIT, ...(NIGHTS.some((c) => c.stages.some((s) => s.spots?.some((q) => q.toll))) ? [...Object.values(TOLLS).flatMap((t) => t.call), ...SPARED] : [])]);
 export const VOICED = new Map(LINES.map(([who, text]) => [text, who]));

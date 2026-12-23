@@ -27,6 +27,7 @@ export function bot(night, {pick = 0, ledger = new C.Ledger(), limit = 420} = {}
 }
 test('every night can be played to the end, whatever you choose', () => { for (const c of N.NIGHTS) for (const pick of [0, 1, 2]) { const {g, at} = bot(c.id, {pick}); assert.ok(g.done, `night ${c.id}, answer ${pick}: stuck at ${at} after ${g.falls} tries`); assert.ok(g.falls <= 8, `night ${c.id}: ${g.falls} tries`); } });
 test('what you choose goes in the ledger', () => { const {g} = bot(1, {pick: 0}), h = bot(1, {pick: 1}); assert.ok(g.ledger.count('mercy') >= 2 && g.ledger.weight > 0); assert.ok(h.g.ledger.count('debt') >= 1); });
+test('seasons: eight nights each, and the count starts over', () => { assert.equal(N.label(8), 'night 8'); assert.equal(N.label(9, true), 'Season 2, night 1'); assert.equal(N.title({id: 16, name: 'X'}), 'Season 2, night eight. X.'); N.NIGHTS.forEach((c, i) => { assert.equal(c.id, i + 1); assert.equal(c.name, N.NAMES[i]); }); });
 test('the streets are the real ones, and as long as they really are', () => {
   const m = (a, b) => Math.hypot((b[0] - a[0]) * 111320 * Math.cos(38.6285 * Math.PI / 180), (b[1] - a[1]) * 110990); for (const s of [N.SIXTH].filter(Boolean)) { const way = V.W.filter((w) => w[1] === s.way); assert.ok(way.length, s.way); const near = Math.min(...way.flatMap((w) => w[2]).map((p) => m(p, s.from))); assert.ok(near < 60, `${s.way} is ${near | 0} m from where the night starts`); }
 });

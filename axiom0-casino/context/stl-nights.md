@@ -36,3 +36,12 @@ Places, weather, buildings and money from the news only. Never a real victim, re
 - Night 1 live as `21182bd`. Just after a push the page can say 404 for a few seconds; look again.
 
 Names: Howard approved the series name, Night 1 and the seven working titles on 2026-12-23. The address stays `/stl-nights`. "Code Blue" is the city's cold-weather alert.
+
+## Every day (Howard, 2026-12-23: "Release 8 episodes every day")
+- From Dec 24 2026, one season a day, eight nights, one an hour. Season 1 is Dec 23. Ids keep counting: season 2 is nights 9 to 16. One run makes one night.
+- First run of a season: check the news, choose eight stories and streets, add the eight names to `NAMES` and a table for the season here. Inside a season each night is darker than the last; a new season starts over quieter.
+- If the night before isn't on `main`, make that one instead. If all eight of today's are live, stop. If a run can't make a good one, push nothing and say why.
+- Don't repeat a street, a story, or a rule from the season before. Every night needs one new rule or one new place to look at, not only new words. When the news is thin, say so rather than inventing a fact.
+- Real streets come from `local-city-streets.js` (`stl`), downtown and the near north and south sides only. Outside that needs new Census street lines first.
+- Room: Night 1's recordings are 1.8 MB in about 32 files. Eight a day is about 14 MB and 260 files a day. Record at 48 kbps (`kbps: 48` in `CAST`) from season 2. Cloudflare Workers allows 20,000 files on the free plan; the build had 2,395 on Dec 23. Tell Howard at 15,000 files or 1 GB of repository, before it breaks.
+- Voice models for a fresh machine: `pip install --break-system-packages kokoro-onnx soundfile`, then `kokoro-v1.0.onnx` and `voices-v1.0.bin` from the kokoro-onnx releases on GitHub. Needs ffmpeg.
