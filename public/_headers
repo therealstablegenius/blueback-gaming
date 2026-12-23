@@ -1,0 +1,37 @@
+# Static files only. Keep the browser's strict MIME checks enabled.
+/*.html
+  ! Content-Type
+  Content-Type: text/html; charset=utf-8
+/*.css
+  ! Content-Type
+  Content-Type: text/css; charset=utf-8
+/*.js
+  ! Content-Type
+  Content-Type: text/javascript; charset=utf-8
+/*.json
+  ! Content-Type
+  Content-Type: application/json; charset=utf-8
+/*.webmanifest
+  ! Content-Type
+  Content-Type: application/manifest+json
+/*.wasm
+  ! Content-Type
+  Content-Type: application/wasm
+/*.glb
+  ! Content-Type
+  Content-Type: model/gltf-binary
+/*.mp3
+  ! Content-Type
+  Content-Type: audio/mpeg
+/*.mp4
+  ! Content-Type
+  Content-Type: video/mp4
+/*.jpg
+  ! Content-Type
+  Content-Type: image/jpeg
+/*.png
+  ! Content-Type
+  Content-Type: image/png
+/*.webp
+  ! Content-Type
+  Content-Type: image/webp
