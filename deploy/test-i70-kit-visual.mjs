@@ -8,7 +8,7 @@ import {resolve} from 'node:path';
 import {localServer,openStore} from '../local.mjs';
 import {MachineCore} from '../src/machine.ts';
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE||'playwright');
-const out=resolve(process.env.EVIDENCE_DIR||'docs/graphics-evidence/2026-12-22-i70-car-trees-towers');await mkdir(out,{recursive:true});
+const out=resolve(process.env.EVIDENCE_DIR||'docs/graphics-evidence/2026-12-22-i70-bike-traffic');await mkdir(out,{recursive:true});
 const only=process.env.ONLY?.split(','),want=p=>!only||only.includes(p);
 const servers={};
 for(const [v,dir] of [['before',process.env.BASELINE_DIR],['after','dist-casino']]){assert.ok(dir,'BASELINE_DIR');const s=localServer(new MachineCore(openStore()),{assetsDir:resolve(dir)});await new Promise(r=>s.listen(0,'127.0.0.1',r));servers[v]={s,origin:'http://127.0.0.1:'+s.address().port};}
@@ -30,8 +30,11 @@ async function open(version,{night=false,size=DESK,query='',block=null,gpu=null}
  return {ctx,page,log};
 }
 // [road metres, direction]: Kansas City, Concordia, Columbia, Wentzville and St. Louis, both ways
-const POSES=process.env.POSES?JSON.parse(process.env.POSES):{'kc-east':[125,1],'kc-west':[300,-1],'concordia-east':[3170,1],'concordia-west':[3290,-1],'columbia-east':[6905,1],'columbia-west':[7030,-1],'country-east':[4700,1],'wentzville-east':[11395,1],'wentzville-west':[11520,-1],'st-louis-east':[13540,1],'st-louis-west':[13690,-1]};
+const POSES=process.env.POSES?JSON.parse(process.env.POSES):{'kc-east':[125,1],'kc-west':[300,-1],'concordia-east':[3170,1],'concordia-west':[3290,-1],'columbia-east':[6905,1],'columbia-west':[7030,-1],'country-east':[4700,1],'wentzville-east':[11395,1],'wentzville-west':[11520,-1],'st-louis-east':[13540,1],'st-louis-west':[13690,-1],'traffic':[4700,1,'traffic'],'trooper-parked':[1243,1],'trooper-chase':[2260,1,'chase'],'bike':[4700,1,null,'bike'],'bike-traffic':[4880,1,'traffic','bike']};
 const kitReady=p=>p.waitForFunction(()=>I70.gfx.state==='high',null,{timeout:120000});
+// Reflections are made on the car's first drawn frame, which is not on the title screen. If that fell while settle() has drawing off they would stay blank
+// for the whole session, so start a drive and draw a few frames first.
+const drawn=p=>p.evaluate(()=>new Promise(done=>{window.__seed(42);I70.start('open','car');I70.step(1/60);I70.st.phase='paused';let n=4;const f=()=>--n?requestAnimationFrame(f):done();requestAnimationFrame(f);}));
 const clean=l=>{assert.deepEqual(l.errors,[]);assert.deepEqual(l.shader,[]);assert.deepEqual(l.csp,[]);assert.deepEqual(l.missing,[]);};
 // The chase camera eases after the car at most 0.05 s of travel per frame, so after a jump it needs about 3 s of that to arrive.
 // Nothing is drawn while it catches up; then a few real frames are.
@@ -39,7 +42,12 @@ const settle=page=>page.evaluate(()=>new Promise(done=>{const P=WebGL2RenderingC
  let l=performance.now(),t=0,n=4;const f=now=>{t+=Math.min(.05,Math.max(0,now-l)/1000);l=now;if(t<4)return requestAnimationFrame(f);names.forEach((k,i)=>{P[k]=own[i];});--n?requestAnimationFrame(f):done();};requestAnimationFrame(f);}));
 // Same seed, same start, same pose, clock stopped: traffic and camera are identical in both builds.
 // Traffic within 50 m of the chosen spot is moved 100 m on, in both builds, so a truck can't hide the road.
-const pose=async(page,at,veh='car')=>{const [s,dir]=Array.isArray(at)?at:[at,1],mode=dir<0?'gates':'open'; await page.evaluate(({s,veh,mode})=>{window.__seed(42);I70.start(mode,veh);if(s!==null){I70.st.s=s;for(const c of I70.traffic)if(Math.abs(c.s-s)<50)c.s+=100;}I70.step(1/60);I70.st.phase='paused';},{s,veh,mode});await settle(page);return page.evaluate(()=>({s:I70.st.s,r:I70.st.r,traffic:I70.traffic.map(c=>[c.s,c.r,c.dir,c.on])}));};
+// traffic scene: a car, truck or van of every body close by, on both carriageways [vehicle, metres ahead, lane, direction]
+const NEAR=[[1,13,7.5,1],[2,22,14.9,1],[3,31,7.5,1],[0,44,14.9,1],[6,58,7.5,1],[4,80,14.9,1],[5,24,7.5,-1],[7,38,14.9,-1],[8,56,14.9,-1],[9,70,7.5,-1]];
+const pose=async(page,at,veh='car')=>{const [s,dir,scene,ride]=Array.isArray(at)?at:[at,1],mode=dir<0?'gates':'open'; await page.evaluate(({s,veh,mode,scene,near})=>{window.__seed(42);I70.start(mode,veh);if(s!==null){I70.st.s=s;for(const c of I70.traffic)if(Math.abs(c.s-s)<50)c.s+=100;}
+ if(scene==='traffic')for(const [i,ahead,r,d] of near)Object.assign(I70.traffic[i],{s:s+ahead,r,dir:d,on:true}),I70.traffic[i].mesh.visible=true;
+ if(scene==='chase'){const t=I70.troopers[2];Object.assign(t,{s:s+17,r:8.5,state:'chase',v:30,close:0});}
+ I70.step(1/60);I70.st.phase='paused';},{s,veh:ride||veh,mode,scene,near:NEAR});await settle(page);return page.evaluate(()=>({s:I70.st.s,r:I70.st.r,traffic:I70.traffic.map(c=>[c.s,c.r,c.dir,c.on])}));};
 try{
  if(want('shots')){
   const poses=POSES;
@@ -48,7 +56,7 @@ try{
    for(const v of ['before','after']){
     if(process.env.VERSION&&process.env.VERSION!==v)continue;
     const {ctx,page,log}=await open(v,{night,size,query:'&quality=high'});
-    if(name==='desktop')await kitReady(page);else await page.waitForTimeout(3500);
+    if(name==='desktop'){await kitReady(page);await drawn(page);}else await page.waitForTimeout(3500);
     for(const [k,s] of Object.entries(poses)){const state=await pose(page,s);await page.screenshot({path:`${out}/${v}-${name}-${night?'night':'day'}-${k}.jpg`,type:'jpeg',quality:86,timeout:90000});if(seen[k])assert.deepEqual(state,seen[k],'same traffic and pose');seen[k]=state;}
     if(v==='after')(report.shots??={})[`${name}-${night?'night':'day'}`]={kitFiles:log.kit.length,bytes:log.bytes,info:await page.evaluate(()=>I70.kit?.info()??null)};
     if(name!=='desktop')assert.deepEqual(log.kit,[],'phones download no kit files');
@@ -62,7 +70,7 @@ try{
    for(const [k,at] of Object.entries(POSES)){await pose(page,at);rows[k]=await page.evaluate(()=>new Promise(done=>{const P=WebGL2RenderingContext.prototype,own={},n={calls:0,triangles:0},tri=(mode,c,i=1)=>{n.calls++;if(mode===4)n.triangles+=c/3*i;};for(const [f,g] of [['drawElements',(m,c)=>tri(m,c)],['drawArrays',(m,a,c)=>tri(m,c)],['drawElementsInstanced',(m,c,t,o,i)=>tri(m,c,i)],['drawArraysInstanced',(m,a,c,i)=>tri(m,c,i)]]){own[f]=P[f];P[f]=function(...q){g(...q);return own[f].apply(this,q);};}
     let k=0;const f=()=>{if(++k===1){n.calls=n.triangles=0;}else if(k===2){Object.assign(P,own);return done({calls:n.calls,triangles:Math.round(n.triangles)});}requestAnimationFrame(f);};requestAnimationFrame(f);}));}
    ((report.cost??={})[name]??={})[v]=rows;clean(log);
-   if(v==='after'&&name!=='desktop high')(report.setup??={})[name]=await page.evaluate(async small=>{const T=await import('./three.module.js'),C=await import('./i70-scenery.js'),B=await import('./i70-buildings.js'),t0=performance.now(),sites=C.layoutTowns(I70.STOPS,[]),t1=performance.now(),b=B.createTownBuildings({THREE:T,NIGHT:true,sites,stops:I70.STOPS,groups:sites.map(()=>new T.Group()),small}),t2=performance.now(),i=b.material.map.image,g=()=>I70.STOPS.map(()=>new T.Group()),ms=async(f,run)=>{const m=await import('./i70-'+f+'.js'),t=performance.now();run(m);return Math.round(performance.now()-t);};return {layoutMs:Math.round(t1-t0),buildMs:Math.round(t2-t1),carMs:await ms('car',m=>m.createPlayerCar({THREE:T,NIGHT:true})),treesMs:await ms('trees',m=>m.createTrees({THREE:T,scene:new T.Group(),small,max:700})),towersMs:await ms('towers',m=>m.createTowers({THREE:T,NIGHT:true,stops:I70.STOPS,groups:g(),small})),sheet:i.width+'x'+i.height};},name==='phone');
+   if(v==='after'&&name!=='desktop high')(report.setup??={})[name]=await page.evaluate(async small=>{const T=await import('./three.module.js'),C=await import('./i70-scenery.js'),B=await import('./i70-buildings.js'),t0=performance.now(),sites=C.layoutTowns(I70.STOPS,[]),t1=performance.now(),b=B.createTownBuildings({THREE:T,NIGHT:true,sites,stops:I70.STOPS,groups:sites.map(()=>new T.Group()),small}),t2=performance.now(),i=b.material.map.image,g=()=>I70.STOPS.map(()=>new T.Group()),ms=async(f,run)=>{const m=await import('./i70-'+f+'.js'),t=performance.now();run(m);return Math.round(performance.now()-t);};return {layoutMs:Math.round(t1-t0),buildMs:Math.round(t2-t1),carMs:await ms('car',m=>m.createPlayerCar({THREE:T,NIGHT:true})),bikeMs:await ms('bike',m=>m.createPlayerBike({THREE:T,NIGHT:true})),fleetMs:await ms('fleet',m=>m.createFleet({THREE:T,NIGHT:true,scene:new T.Group(),traffic:I70.traffic,troopers:I70.troopers,colors:[1]})),treesMs:await ms('trees',m=>m.createTrees({THREE:T,scene:new T.Group(),small,max:700})),towersMs:await ms('towers',m=>m.createTowers({THREE:T,NIGHT:true,stops:I70.STOPS,groups:g(),small})),sheet:i.width+'x'+i.height};},name==='phone');
    await ctx.close();
   }
  }
@@ -72,22 +80,26 @@ try{
    const {ctx,page,log}=await open(v);
    drives[v]=await page.evaluate(()=>{
     const out=[],key=(t,c)=>dispatchEvent(new KeyboardEvent(t,{code:c}));
-    for(const [mode,veh,seed] of [['castle','car',7],['gates','car',8],['open','bike',9],['gates','bike',10],['open','dually',11]]){
-     window.__seed(seed);I70.start(mode,veh);const rows=[],exits=[],seen=new Set();let steer=null;
+    for(const [mode,veh,seed,wild] of [['castle','car',7],['gates','car',8],['open','bike',9],['gates','bike',10],['open','dually',11],['open','car',12,true],['gates','bike',13,true]]){
+     window.__seed(seed);I70.start(mode,veh);const rows=[],exits=[];let chased=0;const seen=new Set();let steer=null;
      for(let i=0;i<24000;i++){
-      if(i%240===0){if(steer)key('keyup',steer);steer=[null,'KeyA',null,'KeyD','KeyD'][(i/240)%5];if(steer)key('keydown',steer);}
-      if(i%1500===0)key('keydown','KeyW');if(i%1500===1200)key('keyup','KeyW');
+      if(wild){ // foot down, changing lanes every 8 s, no exits: speeding, a chase and crashes
+       if(I70.st.crashCd>0)I70.st.crashCd-=1/60;if(i%60===0)key('keydown','KeyW');const to=(i/480|0)%2?7.5:14.9,d=to-I70.st.r,k=Math.abs(d)<.4?null:d>0?'KeyD':'KeyA';if(k!==steer){if(steer)key('keyup',steer);steer=k;if(steer)key('keydown',steer);}
+      }else if(i%240===0){if(steer)key('keyup',steer);steer=[null,'KeyA',null,'KeyD','KeyD'][(i/240)%5];if(steer)key('keydown',steer);}
+      if(!wild&&i%1500===0)key('keydown','KeyW');if(!wild&&i%1500===1200)key('keyup','KeyW');
       I70.step(1/60);
-      const r=I70.st.r;I70.tryExit();if(I70.st.phase==='stop'){const t=document.getElementById('i70-stop-title').textContent;if(seen.has(t)){I70.st.phase='drive';I70.st.stops--;}else{seen.add(t);exits.push([i,t,I70.st.s]);[...document.querySelectorAll('#i70-stop-actions button')].filter(b=>/Fill up|Back on I-70/.test(b.textContent)).forEach(b=>b.click());}}
+      const r=I70.st.r;if(!wild)I70.tryExit();if(I70.st.phase==='stop'){const t=document.getElementById('i70-stop-title').textContent;if(seen.has(t)){I70.st.phase='drive';I70.st.stops--;}else{seen.add(t);exits.push([i,t,I70.st.s]);[...document.querySelectorAll('#i70-stop-actions button')].filter(b=>/Fill up|Back on I-70/.test(b.textContent)).forEach(b=>b.click());}}
+      if(I70.st.chase)chased++;
       if(I70.st.phase!=='drive')break;
       if(i%20===0)rows.push([i,I70.st.s,I70.st.r,I70.st.v,I70.st.lv,I70.st.fuel,I70.st.dmg,I70.st.time,I70.st.tickets,I70.st.crashes,r,...I70.traffic.flatMap(c=>[c.s,c.r,c.v,c.dir,c.on]),...I70.troopers.flatMap(t=>[t.s,t.r,t.v,t.state])]);
      }
-     for(const c of ['KeyW','KeyA','KeyD'])key('keyup',c);const s=I70.st;out.push({mode,veh,rows,exits,end:{s:s.s,time:s.time,stops:s.stops,tickets:s.tickets,crashes:s.crashes,dmg:s.dmg,fuel:s.fuel}});I70.st.phase='paused';
+     for(const c of ['KeyW','KeyA','KeyD'])key('keyup',c);const s=I70.st;out.push({mode,veh,wild:!!wild,chased,rows,exits,end:{s:s.s,time:s.time,stops:s.stops,tickets:s.tickets,crashes:s.crashes,dmg:s.dmg,fuel:s.fuel}});I70.st.phase='paused';
     }
     return out;});
    clean(log);await ctx.close();
   }
-  drives.before.forEach((b,i)=>{const a=drives.after[i];assert.deepEqual(a,b,b.mode+' '+b.veh+': same drive');(report.trace??=[]).push({drive:b.mode+' '+b.veh,samples:b.rows.length,valuesCompared:b.rows.length*b.rows[0].length,identical:true,exits:b.exits.map(e=>e[1]),...b.end});});
+  drives.before.forEach((b,i)=>{const a=drives.after[i];assert.deepEqual(a,b,b.mode+' '+b.veh+': same drive');(report.trace??=[]).push({drive:b.mode+' '+b.veh+(b.wild?' flat out':''),chasedSteps:b.chased,samples:b.rows.length,valuesCompared:b.rows.length*b.rows[0].length,identical:true,exits:b.exits.map(e=>e[1]),...b.end});});
+  const wild=drives.after.filter(d=>d.wild);assert.ok(wild.some(d=>d.chased>60)&&wild.some(d=>d.end.crashes>0),'a chase and a crash were driven');report.traceNote='flat-out drives: '+wild.map(d=>`${d.chased} steps chased, ${d.end.tickets} tickets, ${d.end.crashes} crashes`).join('; ');
  }
  if(want('input')){
   for(const [name,size] of [['desktop',DESK],['mobile',PHONE]])for(const night of [false,true]){
@@ -119,10 +131,10 @@ try{
    (report.fallback??={})[f]=r.error;await ctx.close();
   }
   // a kit that breaks mid-drive also hands back the original look
-  const {ctx,page,log}=await open('after',{query:'&quality=high'});await kitReady(page);assert.equal(await page.evaluate(()=>{const detail=['townBuildings','playerCar','trees','towers'].every(k=>I70[k].detail);I70.start('open','car');I70.kit.update=()=>{throw new Error('forced');};return detail;}),true);await page.waitForFunction(()=>I70.gfx.state==='failed'&&I70.kit===null&&['townBuildings','playerCar','trees','towers'].every(k=>!I70[k].detail));await page.waitForTimeout(1500);assert.deepEqual(log.errors,[]);assert.deepEqual(log.shader,[]);report.fallback['mid-drive']='reverted';await ctx.close();
+  const {ctx,page,log}=await open('after',{query:'&quality=high'});await kitReady(page);assert.equal(await page.evaluate(()=>{const detail=['townBuildings','playerCar','playerBike','fleet','trees','towers'].every(k=>I70[k].detail);I70.start('open','car');I70.kit.update=()=>{throw new Error('forced');};return detail;}),true);await page.waitForFunction(()=>I70.gfx.state==='failed'&&I70.kit===null&&['townBuildings','playerCar','playerBike','fleet','trees','towers'].every(k=>!I70[k].detail));await page.waitForTimeout(1500);assert.deepEqual(log.errors,[]);assert.deepEqual(log.shader,[]);report.fallback['mid-drive']='reverted';await ctx.close();
  }
  if(want('tiers')){
-  for(const [k,o] of Object.entries({'software GPU, automatic':{},'quality=low':{query:'&quality=low'},'phone, quality=high':{size:PHONE,query:'&quality=high'}})){const {ctx,page,log}=await open('after',o);await page.waitForTimeout(5000);const r=await page.evaluate(()=>({...I70.gfx,fullBuildings:['townBuildings','playerCar','trees','towers'].some(k=>I70[k].detail)}));assert.equal(r.tier,'low');assert.equal(r.fullBuildings,false);assert.equal(log.kit.filter(f=>f!=='i70-kit.js').length,0);clean(log);(report.tiers??={})[k]={...r,files:log.kit};await ctx.close();}
+  for(const [k,o] of Object.entries({'software GPU, automatic':{},'quality=low':{query:'&quality=low'},'phone, quality=high':{size:PHONE,query:'&quality=high'}})){const {ctx,page,log}=await open('after',o);await page.waitForTimeout(5000);const r=await page.evaluate(()=>({...I70.gfx,fullBuildings:['townBuildings','playerCar','playerBike','fleet','trees','towers'].some(k=>I70[k].detail)}));assert.equal(r.tier,'low');assert.equal(r.fullBuildings,false);assert.equal(log.kit.filter(f=>f!=='i70-kit.js').length,0);clean(log);(report.tiers??={})[k]={...r,files:log.kit};await ctx.close();}
  }
  if(want('auto')){
   const GPU='ANGLE (NVIDIA, NVIDIA GeForce RTX 3060 Direct3D11 vs_5_0 ps_5_0, D3D11)',auto={},gfx=p=>p.evaluate(()=>({...I70.gfx,kit:!!I70.kit,saved:sessionStorage.getItem('bb-i70-gfx')}));

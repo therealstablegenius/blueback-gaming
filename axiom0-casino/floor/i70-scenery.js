@@ -112,8 +112,8 @@ export function treeStands(tree, towns, taken = []) {
   return !taken.some(reaches) && !towns.some((t) => Math.hypot(t.tower.x - tree.x, t.tower.z - tree.z) < 220 && (reaches(t.tower) || t.buildings.some((b) => reaches(b.footprint))));
 }
 
-/** One tree stood squarely in front of the Kansas City shops; it grows behind them instead: 'stretch:tree' -> [road metre, metres right]. */
-export const MOVED_TREES = Object.freeze({ '2:7': [125, 92] });
+/** Trees that stood in front of something worth seeing (the Kansas City shops, the Columbia gas station, a St. Louis billboard) grow near by instead: 'stretch:tree' -> [road metre, metres right]. */
+export const MOVED_TREES = Object.freeze({ '2:7': [125, 92], '173:2': [6892, 54], '341:3': [13625, -50] });
 /** The ten trees of one 40 m stretch, minus any that would reach the guardrail. */
 export function treesAt(k) {
   const out = [];
