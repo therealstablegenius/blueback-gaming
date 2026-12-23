@@ -1,0 +1,23 @@
+/ 200 text/html; charset=utf-8 nosniff 18425
+/room?game=solitaire 200 text/html; charset=utf-8 nosniff 5062
+/casino-floor/ 200 text/html; charset=utf-8 nosniff 53643
+/casino-floor/estates.html 200 text/html; charset=utf-8 nosniff 6139
+/casino-floor/estates.js 200 text/javascript; charset=utf-8 nosniff 101279
+/casino-floor/estates.css 200 text/css; charset=utf-8 nosniff 16056
+/room.js 200 text/javascript; charset=utf-8 nosniff 32767
+/build.json 200 application/json nosniff 9939
+/casino-floor/stockfish-19-lite-single.wasm 200 application/wasm nosniff 1845971
+/manifest.webmanifest 200 application/manifest+json nosniff 405
+/casino-floor/i70-kit-road.glb 200 model/gltf-binary nosniff 1070636
+/media/rooms.webp 200 image/webp nosniff 168804
+/voice/alternate.mp3 200 audio/mpeg nosniff 21692
+/casino-floor/tour-share.jpg 200 image/jpeg nosniff 94029
+/casino-floor/diesel-icon-192.png 200 image/png nosniff 8603
+/media/blueback-opening.mp4 200 video/mp4 nosniff 520068
+/health 200 application/json; charset=utf-8 nosniff 30
+desktop / rendered #lobby-tables a[href*="solitaire"]
+desktop /room?game=solitaire rendered #setup-rules-content p
+desktop /casino-floor/estates.html rendered #es-deeds button
+touch / rendered #lobby-tables a[href*="solitaire"]
+touch /room?game=solitaire rendered #setup-rules-content p
+touch /casino-floor/estates.html rendered #es-deeds button

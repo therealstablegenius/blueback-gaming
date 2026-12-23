@@ -1,0 +1,8 @@
+/ 200 text/html nosniff 18425
+/room?game=solitaire 200 text/html nosniff 5062
+/casino-floor/ 200 text/html nosniff 53643
+/casino-floor/estates.html 200 text/html nosniff 6036
+/casino-floor/estates.js 200 text/javascript nosniff 100549
+/casino-floor/estates.css 200 text/css nosniff 13692
+/room.js 200 text/javascript nosniff 30232
+/build.json 200 application/json nosniff 9939

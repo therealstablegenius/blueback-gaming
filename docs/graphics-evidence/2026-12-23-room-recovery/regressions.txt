@@ -1,0 +1,29 @@
+✔ visible table list permits one read at a time, backing off through outages (12.376183ms)
+✔ healthy gameplay keeps its cadence and returns to it after an outage (8.332505ms)
+✔ completed, closed, and hidden games stop background reads (10.130446ms)
+✔ a quota response suppresses automatic table and list retries until the server permits (8.298304ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 187.353348
+1280 passed six failed session responses including quota, manual retry, invitation, lobby, solo, lost move acknowledgment, same-key retry and reload
+390 passed six failed session responses including quota, manual retry, invitation, lobby, solo, lost move acknowledgment, same-key retry and reload
+320 passed six failed session responses including quota, manual retry, invitation, lobby, solo, lost move acknowledgment, same-key retry and reload
+profile desktop [
+  [ '/world/ws', 'hello' ],
+  [ '/truth-ave/ws', 'hello' ],
+  [ '/world/ws', 'hello' ],
+  [ '/truth-ave/ws', 'hello' ],
+  [ '/truth-ave/ws?city=sky', 'hello' ]
+] []
+profile touch [
+  [ '/world/ws', 'hello' ],
+  [ '/truth-ave/ws', 'hello' ],
+  [ '/world/ws', 'hello' ],
+  [ '/truth-ave/ws', 'hello' ],
+  [ '/truth-ave/ws?city=sky', 'hello' ]
+] []

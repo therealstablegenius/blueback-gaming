@@ -1,0 +1,17 @@
+Pre-fix, emulated 390x844
+debug pointerdown BUTTON  outline-button Stock 24
+debug touchstart BUTTON  outline-button Stock 24
+debug pointerup BUTTON  outline-button Stock 24
+debug touchend BUTTON  outline-button Stock 24
+debug click SECTION  sx8 sx8-br on tv Sexchun 8 Radio
+After, emulated 390x844
+debug pointerdown BUTTON  outline-button Stock 24
+debug touchstart BUTTON  outline-button Stock 24
+debug pointerup BUTTON  outline-button Stock 24
+debug touchend BUTTON  outline-button Stock 24
+debug click BUTTON  outline-button Stock 24
+debug pointerdown BUTTON retry-action outline-button Retry same action
+debug touchstart BUTTON retry-action outline-button Retry same action
+debug pointerup BUTTON retry-action outline-button Retry same action
+debug touchend BUTTON retry-action outline-button Retry same action
+debug click BUTTON retry-action outline-button Retry same action

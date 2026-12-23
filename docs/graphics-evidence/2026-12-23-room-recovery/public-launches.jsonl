@@ -1,0 +1,10 @@
+{"label":"lobby","result":"reached","ms":10267,"detail":{"links":12,"canvases":0},"bad":[],"errors":[],"suppressed":1}
+{"label":"solitaire","result":"reached","ms":14460,"detail":{"links":0,"canvases":1},"bad":[],"errors":[],"suppressed":0}
+{"label":"blackjack","result":"reached","ms":8245,"detail":{"links":0,"canvases":1},"bad":[],"errors":[],"suppressed":0}
+{"label":"estates","result":"page.waitForSelector: Timeout 21000ms exceeded.","ms":32373,"bad":[],"errors":[],"suppressed":239}
+{"label":"hallway","result":"reached","ms":10708,"detail":{"links":16,"canvases":0},"bad":[],"errors":[],"suppressed":2}
+{"label":"walk","result":"reached","ms":20197,"detail":{"links":16,"canvases":1,"calls":1},"bad":[],"errors":[],"suppressed":4}
+{"label":"truth","result":"page.click: Timeout 8000ms exceeded.","ms":17862,"bad":[],"errors":[],"suppressed":34}
+{"label":"arena","result":"reached","ms":32534,"detail":{"links":0,"canvases":1,"wave":1},"bad":[],"errors":[],"suppressed":4}
+{"label":"estates-flat","result":"page.waitForSelector: Timeout 90000ms exceeded.","ms":103136,"bad":[],"errors":[],"suppressed":176}
+{"label":"estates-deeds","result":"reached","ms":11627,"detail":{"deeds":4,"links":0,"canvases":1},"bad":[],"errors":[],"suppressed":40}

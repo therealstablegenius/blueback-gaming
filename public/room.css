@@ -144,3 +144,16 @@ body.room-page.focused[data-game="dominoes"] #game-controls button {min-height:4
  .room-page[data-game="solitaire"] .sol-empty{height:48px}
  .room-page[data-game="solitaire"] .tableau .playing-card .card-index{left:3px;top:3px;font-size:11px}
 }
+
+/* Keep the radio in its own space. Moving a floating video under a finger
+   between touchend and click can steal the first move on a small screen. */
+body.room-page > .sx8 {
+  position: relative;
+  inset: auto;
+  margin: 16px max(12px, env(safe-area-inset-right)) 32px auto;
+  width: 220px;
+  max-width: calc(100% - 24px);
+}
+.room-page > .sx8:is(.sx8-bl,.sx8-tl) { margin-inline: max(12px, env(safe-area-inset-left)) auto; }
+.room-page > .sx8.sx8-mr { margin-inline: auto; }
+.room-page > .sx8 .sx8-sw:focus-visible { outline: 3px solid white; outline-offset: 3px; }

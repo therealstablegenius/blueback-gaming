@@ -660,3 +660,23 @@ Passed 59 root tests, 22 mock adapter checks, 51 nested tests, 106 release tests
 - Data: OpenStreetMap, ODbL. The repository is public, so the selection is shared under the same license, as it asks. Streets only: no buildings, heights or traffic.
 
 - Night 2, Bridge Out: Compton Avenue from OpenStreetMap, chains anybody can use, trains that kill whoever is on the track. The menu shows each night's own line.
+
+## 2026-12-23 — Multiplayer reconnects, Spec 08 (tested locally, release held)
+
+- Oracle, Truth Ave and Estates now wait for the hub welcome frame before announcing a connection or sending a profile. At capacity a successful socket upgrade can still end in a refusal. Retries double up to a 24 s base with up to 25% jitter. A client cancels pending retries on disconnect, ignores obsolete sockets and never buffers actions. No server, identity, game or payout edits.
+- Based on 7c337f40f235. The casino build and verify:saas passed (241 root, 22 mock adapter, 51 nested casino, demo including tamper refusal, 150 release and 5 SaaS). The final test:release rerun passed 152 including two new cases.
+- CHROMIUM_EXECUTABLE_PATH pointing to the local executable with node deploy/test-hub-reconnect.mjs passed. Bundled Oracle presence and Truth client modules each joined, left and rejoined local workerd. The Estates page entered the sky hub. Chromium software rendering at 1280×720 and 390×844 touch emulation with reduced motion on mobile. No physical device or public multiplayer claim.
+- #84 remains open. Anonymous /health returned HTTP 500, Cloudflare 1101, 15:35 CST. Acknowledged admission and slower retries reduce pressure during an outage. They do not establish its cause or restore the shared production service.
+
+### 2026-12-23 CST · Spec 08 · Estates visibility and room recovery
+
+- Retested the hub changes on 5d6081a with the mounted-camera fix, separated HUD and explicit touch Gallop control. The flat backdrop no longer contaminated a 24 × 24 mounted crop on the tested portrait software renderer. The desktop HUD sample went from five overlaps to zero.
+- Failed session lookup no longer triggers a guest write. Duplicate room-list reads are suppressed and server retry intervals are honored. Healthy polling, local stock recovery and original hub protocols passed the targeted checks.
+- Local build and verify:saas passed with 250 root, 22 mock, 51 nested, demo, 152 release and 5 SaaS checks. [Screenshots, evidence, limitations and scorecards](../../docs/graphics-evidence/2026-12-23-room-recovery/README.md).
+- The 15:35 status above is historical. The server later reported a daily limit. At 16:07 the demo health endpoint responded but the served release still labelled browser assets as binary downloads. At 16:12 main e7e5be0 still had an invalid placeholder in src/machine.ts. Release held for the availability owner. No server, payment or rule changes here.
+
+### 2026-12-23 CST · 16:25 update · Spec 08
+
+- The independent server repair on main restored startup. On 46b1ba3 the production monitor passed 35/35 HTTP and 5/5 browser journeys. On 6e25fc9 all eight public content types passed. The separate static override is superseded.
+- Matched main 6e25fc9, kept its radio assets and resolved the client packaging overlap. In rooms the radio now sits below play with a shortcut. Previously the radio expanded between touchend and click and took the first Solitaire stock action. Both mounted HUD profiles passed with the default radio included.
+- Synced build, verify:saas (257 root, 22 mock, 51 nested, demo, 152 release, 5 SaaS), 17 local asset checks and six local browser checks passed. Targeted room, hub and riding checks are recorded in the linked evidence above. This branch remains isolated from production.

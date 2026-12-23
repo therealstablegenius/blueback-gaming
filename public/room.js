@@ -154,19 +154,83 @@ $('restart-game').onclick=async()=>{if(!room||sending||pending)return;const solo
 $('stop-game').onclick=async()=>{if(!room)return;if(room.status==='active'&&!room.state?.finished&&!confirm('Stop this game? It counts as a forfeit and you return to the table menu.'))return;
  try{await quit();location.assign('/room?game='+encodeURIComponent(room.game))}catch(e){message(e.message,true)}};
 async function send(action){if(paused||sending||!room||pending)return;pending={key:BB.key(),version:room.version,action};await retry()}
-async function retry(){if(!pending||sending)return;sending=true;$('retry-action').hidden=true;render();try{room=await BB.api('/rooms/'+room.id+'/action','POST',pending);pending=null;selection=[];source=null;render()}catch(e){if(e.status&&e.status<500&&e.status!==429){pending=null;sending=false;await pollRoom();message(e.message,true)}else{message('Connection interrupted. Retry the same action.',true);$('retry-action').hidden=false}}finally{sending=false;const m=$('game-status').textContent,err=$('game-status').classList.contains('error');render();message(m,err)}}
+async function retry(){if(!pending||sending)return;sending=true;$('retry-action').hidden=true;render();try{room=await BB.api('/rooms/'+room.id+'/action','POST',pending);pending=null;selection=[];source=null;render()}catch(e){if(!e.unavailable&&e.status&&e.status<500&&e.status!==429){pending=null;sending=false;await pollRoom();message(e.message,true)}else{message((e.limited?e.message:'Connection interrupted.')+' Retry the same action.',true);$('retry-action').hidden=false}}finally{sending=false;const m=$('game-status').textContent,err=$('game-status').classList.contains('error');render();message(m,err)}}
 $('retry-action').onclick=retry;window.bluebackCabinetBusy=()=>sending||!!pending||room?.status==='active';
-async function pollRoom(){if(!user||!roomId||refreshing||sending||pending)return;refreshing=true;try{const r=await BB.api('/rooms/'+roomId);if(user&&!sending&&!pending&&(!room||room.version<r.version)){const keepSource=game==='solitaire'&&room?.id===r.id&&r.status==='active'&&JSON.stringify(room?.state?.board)===JSON.stringify(r.state?.board);room=r;selection=[];if(!keepSource)source=null;if(game==='craps'||r.game==='craps'){if(!crapsRules.length)crapsRules=(await BB.api('/craps-rules')).bets}render()}}catch(e){if(!room&&e.status===403){$('room-play').hidden=true;$('room-setup').hidden=false;$('join-table').hidden=false;$('setup-message').textContent='Join the second seat at this table.'}else if(e.status!==401){$('setup-message').textContent=e.message}}finally{refreshing=false}}
-async function loadTables(){if(!user||roomId)return;const box=$('available-tables');try{const d=await BB.api('/rooms');box.replaceChildren();for(const r of d.rooms.filter(r=>!game||r.game===game)){const card=document.createElement('div');card.className='open-table';const left=document.createElement('div');left.append(BB.text('b',BB.names[r.game]),BB.text('small',r.players.filter(Boolean).join(' · ')+' · '+r.status));const a=BB.text('a',r.mine?'Open →':'Join →','room-button');a.href='/room?id='+r.id;card.append(left,a);box.append(card)}if(!box.children.length)box.append(BB.text('p','No tables yet. Create one and invite another player.','muted'))}catch(e){box.replaceChildren(BB.text('p',e.message,'error'))}}
+// Back off background reads only. A submitted move keeps its original retry key.
+let listing=false,delay=0,holdUntil=0;
+const syncNotice=BB.text('p','','error');
+syncNotice.setAttribute('role','status');
+syncNotice.hidden=true;
+$('game-status').before(syncNotice);
+function pollSucceeded(){
+ delay=holdUntil=0;
+ syncNotice.hidden=true;
+}
+function pollFailed(e){
+ if(!e.unavailable&&e.status!==429)return;
+ delay=delay?Math.min(30000,delay*2):2500;
+ holdUntil=Date.now()+Math.max(delay,e.retryMs||0);
+ if(room){
+  syncNotice.textContent=e.limited?e.message:'Connection interrupted. Checking for updates…';
+  syncNotice.hidden=false;
+ }
+}
+async function pollRoom(){if(!user||!roomId||refreshing||sending||pending)return;refreshing=true;
+ const player=user,table=roomId;
+ try{
+  const r=await BB.api('/rooms/'+table);
+  if(player!==user||table!==roomId)return;
+  pollSucceeded();
+  if(user&&!sending&&!pending&&(!room||room.version<r.version)){const keepSource=game==='solitaire'&&room?.id===r.id&&r.status==='active'&&JSON.stringify(room?.state?.board)===JSON.stringify(r.state?.board);room=r;selection=[];if(!keepSource)source=null;if(game==='craps'||r.game==='craps'){if(!crapsRules.length)crapsRules=(await BB.api('/craps-rules')).bets}render()}}catch(e){
+  if(player!==user||table!==roomId)return;
+  pollFailed(e);
+  if(!room&&!e.unavailable&&e.status===403){$('room-play').hidden=true;$('room-setup').hidden=false;$('join-table').hidden=false;$('setup-message').textContent='Join the second seat at this table.'}else if(e.status!==401){$('setup-message').textContent=e.message}}finally{refreshing=false}}
+async function loadTables(){
+ if(!user||roomId||listing)return;
+ listing=true;
+ const player=user,box=$('available-tables');
+ try{
+  const d=await BB.api('/rooms');
+  if(user!==player||roomId)return;
+  pollSucceeded();
+  box.replaceChildren();for(const r of d.rooms.filter(r=>!game||r.game===game)){const card=document.createElement('div');card.className='open-table';const left=document.createElement('div');left.append(BB.text('b',BB.names[r.game]),BB.text('small',r.players.filter(Boolean).join(' · ')+' · '+r.status));const a=BB.text('a',r.mine?'Open →':'Join →','room-button');a.href='/room?id='+r.id;card.append(left,a);box.append(card)}if(!box.children.length)box.append(BB.text('p','No tables yet. Create one and invite another player.','muted'))}catch(e){
+  if(user!==player||roomId)return;
+  pollFailed(e);
+  box.replaceChildren(BB.text('p',e.message,'error'));
+ }finally{listing=false}
+}
 let autoSolo=query.get('play')==='solo'&&!!game&&!roomId,booted=false;
-const auth=BB.auth(async u=>{user=u;if(game&&descriptions[game])showRules($('setup-rules-content'));$('setup-rules').hidden=!game||!!roomId;
+const setup=$('setup-message');
+setup.setAttribute('role','status');
+setup.textContent='Checking your connection…';
+$('solo-table').hidden=$('create-table').hidden=$('join-table').hidden=true;
+if(game&&descriptions[game])showRules($('setup-rules-content'));
+$('setup-rules').hidden=!game||!!roomId;
+const reconnect=BB.button('Retry connection',()=>{
+ reconnect.disabled=true;
+ setup.textContent='Checking your connection…';
+ auth.checkSession();
+},'gold-button');
+reconnect.hidden=true;
+$('solo-table').before(reconnect);
+const auth=BB.auth(async u=>{
+ user=u;
+ pollSucceeded();
+ reconnect.hidden=true;
  if(!u){if(document.body.classList.contains('focused'))$('focus').click();room=null;pending=null;selection=[];$('game-area').replaceChildren();window.stageFrame?.({game});$('room-play').hidden=true;$('room-setup').hidden=false;
   $('solo-table').hidden=$('create-table').hidden=!game||!!roomId;$('join-table').hidden=!roomId;$('setup-message').textContent=roomId?'Take the second seat — no account needed.':game?'Play instantly — no account needed. One tap and Ezmerelda deals.':'Choose a game from the casino floor.';loadOpen();if(autoSolo&&!booted){booted=true;openTable(true)}return}
  $('setup-message').textContent=u.guest?'Playing as a guest. Save your progress any time from the top bar.':'Choose: play against the AI house, or open a table and invite a second player.';$('create-table').hidden=$('solo-table').hidden=!!roomId||!game;if(roomId)await pollRoom();else loadTables();
  if(autoSolo&&!booted&&!roomId){booted=true;openTable(true)}
- if(game)BB.api('/host','POST',{game}).then(w=>window.stageWelcome?.(w,game)).catch(()=>{})});
+ if(game)BB.api('/host','POST',{game}).then(w=>window.stageWelcome?.(w,game)).catch(()=>{});
+},e=>{
+ // Checking again is not permission to start a new game.
+ autoSolo=false;
+ setup.textContent=(e.limited?e.message:'We couldn’t connect to the table service.')+(!$('setup-rules').hidden?' You can still read the rules.':'');
+ reconnect.disabled=false;
+ reconnect.hidden=false;
+});
 /** Open tables are visible before signing in. */
-async function loadOpen(){if(roomId)return;const box=$('available-tables');try{const d=await BB.api('/open');box.replaceChildren();const c=game&&d.counts?.games[game];if(c)box.append(BB.text('p',`${c.playing} playing ${BB.names[game]} now · ${c.waiting} waiting for a second player`,'live-line'));const list=d.tables.filter(r=>!game||r.game===game);for(const r of list){const card=document.createElement('div');card.className='open-table';const left=document.createElement('div');left.append(BB.text('b',BB.names[r.game]),BB.text('small',r.host+' is waiting for a second player'));const a=BB.text('a','Join →','room-button');a.href='/room?id='+r.id;card.append(left,a);box.append(card)}if(!list.length)box.append(BB.text('p','No one is waiting at this game right now — play Ezmerelda solo, or open a table and share the invite.','muted'))}catch(e){box.replaceChildren(BB.text('p',e.message,'error'))}}
+async function loadOpen(){if(roomId)return;const box=$('available-tables');try{const d=await BB.api('/open');if(user||roomId)return;box.replaceChildren();const c=game&&d.counts?.games[game];if(c)box.append(BB.text('p',`${c.playing} playing ${BB.names[game]} now · ${c.waiting} waiting for a second player`,'live-line'));const list=d.tables.filter(r=>!game||r.game===game);for(const r of list){const card=document.createElement('div');card.className='open-table';const left=document.createElement('div');left.append(BB.text('b',BB.names[r.game]),BB.text('small',r.host+' is waiting for a second player'));const a=BB.text('a','Join →','room-button');a.href='/room?id='+r.id;card.append(left,a);box.append(card)}if(!list.length)box.append(BB.text('p','No one is waiting at this game right now — play Ezmerelda solo, or open a table and share the invite.','muted'))}catch(e){if(!user&&!roomId)box.replaceChildren(BB.text('p',e.message,'error'),BB.button('Check open tables',loadOpen))}}
 /** No sign-in wall: a guest seat is made on the first click that needs one. */
 async function ensureUser(){if(user)return user;$('setup-message').textContent='Seating you as a guest…';return await auth.guest()}
 async function openTable(solo){try{await ensureUser();const r=await BB.api('/rooms','POST',{game,key:BB.key(),solo});room=r;roomId=r.id;history.replaceState(null,'','/room?id='+roomId);if(game==='craps')crapsRules=(await BB.api('/craps-rules')).bets;render()}catch(e){$('setup-message').textContent=e.message}}
@@ -174,6 +238,24 @@ $('create-table').onclick=()=>openTable(false);$('solo-table').onclick=()=>openT
 $('join-table').onclick=async()=>{try{await ensureUser();const r=await BB.api('/rooms/'+roomId+'/join','POST',{});room=r;if(r.game==='craps')crapsRules=(await BB.api('/craps-rules')).bets;render()}catch(e){$('setup-message').textContent=e.message}};
 $('invite').onclick=async()=>{const url=location.origin+'/room?id='+room.id;try{await navigator.clipboard.writeText(url);message('Invite link copied. Share it with another Blueback player.')}catch{message('Invite: '+url)}};
 $('leave-table').onclick=async()=>{if(!confirm('Leave this table? Active games count as forfeited.'))return;try{await BB.api('/rooms/'+room.id+'/leave','POST',{});location.assign('/#tables')}catch(e){message(e.message,true)}};
-setInterval(()=>{if(user&&!document.hidden){if(roomId)pollRoom();else loadTables()}},1250);
+setInterval(()=>{
+ if(!user||document.hidden||Date.now()<holdUntil)return;
+ if(roomId){
+  if(room?.status!=='finished'&&room?.status!=='closed')pollRoom();
+ }else loadTables();
+},1250);
 window.EzCheckin?.start({onBreak:()=>setPaused(true),isBusy:()=>sending||!!pending});
 if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
+
+// The station stays outside the play surface, including in Focus mode.
+document.addEventListener('DOMContentLoaded',()=>{
+ const deck=document.querySelector('nav.deck'),station=document.querySelector('.sx8');
+ if(!deck||!station)return;
+ const jump=document.createElement('button');
+ jump.type='button';jump.textContent='Radio';jump.setAttribute('aria-label','Go to radio controls');
+ jump.onclick=()=>{
+  station.querySelector('.sx8-sw')?.focus({preventScroll:true});
+  station.scrollIntoView({block:'center',behavior:'instant'});
+ };
+ deck.append(jump);
+});

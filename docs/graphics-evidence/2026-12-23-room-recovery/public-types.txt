@@ -1,0 +1,8 @@
+/ 200 text/html; charset=utf-8 nosniff 18401
+/room?game=solitaire 200 text/html; charset=utf-8 nosniff 4891
+/casino-floor/ 200 text/html; charset=utf-8 nosniff 53472
+/casino-floor/estates.html 200 text/html; charset=utf-8 nosniff 5865
+/casino-floor/estates.js 200 text/javascript; charset=utf-8 nosniff 100549
+/casino-floor/estates.css 200 text/css; charset=utf-8 nosniff 13692
+/room.js 200 text/javascript; charset=utf-8 nosniff 30232
+/build.json 200 application/json nosniff 9939
