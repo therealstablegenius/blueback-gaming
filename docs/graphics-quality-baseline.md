@@ -799,6 +799,46 @@ At single spots, desktop calls fall by 15 to 47 because each town's buildings ar
 
 **Evidence.** Before on the left, both directions. Kansas City [day](graphics-evidence/2026-12-22-i70-town-buildings/desktop-day-kc.jpg) / [night](graphics-evidence/2026-12-22-i70-town-buildings/desktop-night-kc.jpg), Concordia [day](graphics-evidence/2026-12-22-i70-town-buildings/desktop-day-concordia.jpg) / [night](graphics-evidence/2026-12-22-i70-town-buildings/desktop-night-concordia.jpg), Columbia [day](graphics-evidence/2026-12-22-i70-town-buildings/desktop-day-columbia.jpg) / [night](graphics-evidence/2026-12-22-i70-town-buildings/desktop-night-columbia.jpg), Wentzville [day](graphics-evidence/2026-12-22-i70-town-buildings/desktop-day-wentzville.jpg) / [night](graphics-evidence/2026-12-22-i70-town-buildings/desktop-night-wentzville.jpg), St. Louis [day](graphics-evidence/2026-12-22-i70-town-buildings/desktop-day-st-louis.jpg) / [night](graphics-evidence/2026-12-22-i70-town-buildings/desktop-night-st-louis.jpg). Phone upright (before on top) [day](graphics-evidence/2026-12-22-i70-town-buildings/phone-day.jpg) / [night](graphics-evidence/2026-12-22-i70-town-buildings/phone-night.jpg), phone sideways [day](graphics-evidence/2026-12-22-i70-town-buildings/phone-sideways-day.jpg) / [night](graphics-evidence/2026-12-22-i70-town-buildings/phone-sideways-night.jpg). [Every type close up, both versions](graphics-evidence/2026-12-22-i70-town-buildings/close-ups.jpg), [missing-file fallback](graphics-evidence/2026-12-22-i70-town-buildings/fallback-desktop-night-spawn.jpg), [raw results](graphics-evidence/2026-12-22-i70-town-buildings/report.json). Reproduce with `deploy/test-i70-kit-visual.mjs`.
 
+## 2026-12-22 CST — I-70 car, trees and water towers
+
+**Scope.** The player's car, the roadside trees and the 27 water towers are replaced, one commit each. Handling, collision, traffic, scoring, HUD, audio and `i70.css` are untouched. Browser evidence compares `1d36042` with main `eb856f5`.
+
+**Car.** An original muscle coupe that keeps the gold body and black roof: shaped body, glass, spoked wheels that turn and steer, twin headlamps, tail lamps that brighten under braking, exhausts and a "BLU 70" Missouri plate. It fills nearly the old box (2.17 × 4.66 m against 2.18 × 4.67 m) but is about 0.1 m lower at the roof. The old block car is still made first when a drive starts, so the random numbers behind traffic do not shift.
+
+**Trees.** Two white oak shapes and an eastern red cedar. Phones and low quality get flat crossed cards; desktop high gets trunks and leaf clusters within 170 m. All fit inside the old clearance circle. The tree covering the Kansas City shops moved about 58 m, behind the buildings, and passes the clearance rules. Trees now also keep out of towers, boards and rivers.
+
+**Trees were missing on main.** Main tested the whole forest for visibility from where it first stood, so it vanished after Kansas City at most spots. Counted at 11 spots, main drew no trees at 8 of them, on desktop and phone alike; this branch draws them at all 11. Much of the extra triangle cost is that fix.
+
+**Water towers.** Cities and rural towns get a four-legged tank with a cone roof; suburbs get a single-pedestal tank. The name is painted on the tank twice, to read from both directions. Tanks have a night floodlight tint and a red beacon.
+
+**Cost.** One frame at night, counted at the WebGL calls, lowest to highest over 11 spots:
+
+| | Draw calls before → after | Triangles before → after |
+|---|---:|---:|
+| Desktop high | 103–675 → 107–654 | 78,890–151,314 → 103,318–178,220 |
+| Desktop low | 70–582 → 71–558 | 41,514–61,916 → 49,062–70,714 |
+| Phone, upright | 33–326 → 23–307 | 36,540–56,356 → 44,672–63,014 |
+
+At single spots, calls range from 21 fewer to 4 more on desktop high and 19 fewer to 1 more on a phone. The largest rise in triangles is 33,774 on desktop high and 9,882 on a phone. Download grows by 48,666 bytes, or 18,703 gzipped, with no image files. Setup on this machine took 38 ms for the car, 180 for trees and 40 for towers (18 / 122 / 41 on the phone version). Frame time in the software renderer rose from 733 to 767 ms by day and 850–883 to 900–917 ms at night (2 samples each); this says nothing about a real GPU.
+
+**The drive is the same.** Five drives of 24,000 steps with the same seed and inputs gave exactly equal results in both builds (294,000 values each). None crashed or was ticketed.
+
+**Bike and dually.** The dually holds up beside the new car. The motorcycle does not: it is plain boxes with a block rider and needs its own rebuild. It was left alone.
+
+**Scores M/G/L/A/C/I/UI/P/R (0–4/U), desktop high tier:** 2/2/1/U/1/1/1/U/2 → 2/2/1/U/1/1/1/U/2. The view is clearly better, but the motorcycle and traffic are still blocks and nothing casts a shadow, so no whole point is claimed.
+
+**Still looks fake.**
+- The motorcycle, traffic and trooper cars are still blocks, and stand out more now.
+- Nothing casts a shadow; the car has only a soft dark patch under it.
+- Phone trees are visibly flat cards close up. Oaks are in full leaf in December, and trees are nearly black at night.
+- A cedar now covers the edge of the Columbia gas station heading east, clearest on a sideways phone. Heading west at St. Louis, a tree overlaps the edge of a billboard.
+- Seen square from the side, a tower shows parts of both painted names.
+- No streets between town plots, plain dark Kansas City skyline towers, repeated shop fronts, plain grey gantry backs, and exit signs overlapping on downtown bends.
+
+**Checks.** Keyboard and touch input, each kit file blocked in turn, tier choice and the automatic drop to the light version passed, with no page, shader or CSP errors. Not tested: real GPUs, physical phones, live multiplayer.
+
+**Evidence.** [Car before and after](graphics-evidence/2026-12-22-i70-car-trees-towers/closeup-car.jpg), [car beside motorcycle and dually](graphics-evidence/2026-12-22-i70-car-trees-towers/car-beside-bike-and-dually.jpg), [trees and towers, both versions](graphics-evidence/2026-12-22-i70-car-trees-towers/closeup-trees-towers.jpg). Kansas City [day](graphics-evidence/2026-12-22-i70-car-trees-towers/desktop-day-kc.jpg) / [night](graphics-evidence/2026-12-22-i70-car-trees-towers/desktop-night-kc.jpg), Concordia [day](graphics-evidence/2026-12-22-i70-car-trees-towers/desktop-day-concordia.jpg) / [night](graphics-evidence/2026-12-22-i70-car-trees-towers/desktop-night-concordia.jpg), Columbia [day](graphics-evidence/2026-12-22-i70-car-trees-towers/desktop-day-columbia.jpg) / [night](graphics-evidence/2026-12-22-i70-car-trees-towers/desktop-night-columbia.jpg), Wentzville [day](graphics-evidence/2026-12-22-i70-car-trees-towers/desktop-day-wentzville.jpg) / [night](graphics-evidence/2026-12-22-i70-car-trees-towers/desktop-night-wentzville.jpg), St. Louis [day](graphics-evidence/2026-12-22-i70-car-trees-towers/desktop-day-st-louis.jpg) / [night](graphics-evidence/2026-12-22-i70-car-trees-towers/desktop-night-st-louis.jpg), open country [day](graphics-evidence/2026-12-22-i70-car-trees-towers/desktop-day-country.jpg) / [night](graphics-evidence/2026-12-22-i70-car-trees-towers/desktop-night-country.jpg). Phone upright [day](graphics-evidence/2026-12-22-i70-car-trees-towers/phone-day.jpg) / [night](graphics-evidence/2026-12-22-i70-car-trees-towers/phone-night.jpg), sideways [day](graphics-evidence/2026-12-22-i70-car-trees-towers/phone-sideways-day.jpg) / [night](graphics-evidence/2026-12-22-i70-car-trees-towers/phone-sideways-night.jpg). [Raw results](graphics-evidence/2026-12-22-i70-car-trees-towers/report.json), [tree counts](graphics-evidence/2026-12-22-i70-car-trees-towers/tree-count.txt). Reproduce with `deploy/test-i70-kit-visual.mjs`.
+
 ## 2026-12-22 CST — Ozark Deep / Cipher Hollow rotation
 
 **Scope and original baseline.** Starting main and live build `ae6ddf4b54beb1893399609cb84c0e59bcd918ff`; six live scene assets matched to the locally rebuilt exact base, including dive physics, cave SDF/world and wildlife modules ([baseline hashes](graphics-evidence/2026-12-22-ozark/baseline-assets.sha256)). Live /ozark-deep resolved to /casino-floor/ozark-dive.html. Baseline had a basic rectangle boat, sparse conical trees and spherical hills, blue translucent lake, simple box town buildings, very obvious transparent cylinder light shafts and a bright cave lamp. This is a fictional lake/town in the Ozarks, not surveyed architecture or real-world diving guidance.
