@@ -6,8 +6,8 @@
 export const BAY = 3.6, FLOOR = 4, SHEET = Object.freeze({ size: 1024, bays: 8, floors: 12, tiles: Object.freeze({
   stoneA: [0, 0, 256, 512], glassA: [256, 0, 256, 512], brickA: [512, 0, 256, 512], slabA: [768, 0, 256, 512], stoneB: [0, 512, 256, 512], glassB: [256, 512, 256, 512], brickB: [512, 512, 256, 512],
   crown: [768, 512, 256, 192], shops: [768, 704, 256, 128], plain: [768, 832, 128, 192], beacon: [896, 832, 128, 192] }) });
-/** The paved blocks downtown stands on: the only thing trees must keep off. */
-export const GROUND = Object.freeze({ x: 158, z: -186, yaw: 0, w: 336, d: 178 });
+/** The paved blocks downtown stands on (drawn by i70-downtown.js): the forest keeps off, and only its street trees grow there. */
+export const GROUND = Object.freeze({ x: 158, z: -169, yaw: 0, w: 336, d: 242 });
 const CREAM = [1, 0.95, 0.85], GREY = [0.86, 0.88, 0.9], BUFF = [0.98, 0.86, 0.7], RED = [1, 0.9, 0.86], BLUE = [0.86, 0.96, 1], GREEN = [0.84, 1, 0.95];
 /** x, z = middle; w (east-west) by d; tiers = [share of the width kept, height it reaches]; sides: 4 = square, more = rounded. */
 export const BUILDINGS = Object.freeze([
@@ -63,8 +63,6 @@ export function buildCity() {
     if (b.tank) { const x = b.x - w * 0.22, z = b.z - d * 0.1; for (const [i, j] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) box(x + i * 1.3, z + j * 1.3, 0.3, 0.3, top, top + 3.4, [0.2, 0.18, 0.17]); box(x, z, 4.2, 4.2, top + 3.4, top + 7, [0.45, 0.33, 0.25], 'plain', 10); each(plan({ x, z, w: 4.6, d: 4.6, sides: 10 }, 1), (a, c) => flat([[a[0], top + 7, a[1]], [c[0], top + 7, c[1]], [x, top + 8.6, z]], [0.25, 0.22, 0.2])); box(b.x + w * 0.25, b.z, 5, 4, top, top + 3, LEAD); }
     if (b.mast) { box(b.x, b.z, 1.6, 1.6, top, top + b.mast * 0.55, LEAD); box(b.x, b.z, 0.6, 0.6, top + b.mast * 0.55, top + b.mast, LEAD); box(b.x, b.z, 1.5, 1.5, top + b.mast, top + b.mast + 1.5, [1, 1, 1], 'beacon', 6); }
   });
-  const pave = (x0, x1, z0, z1, y, col) => flat([[x0, y, z1], [x1, y, z1], [x1, y, z0], [x0, y, z0]], col); { const { x, z, w, d } = GROUND; pave(x - w / 2, x + w / 2, z - d / 2, z + d / 2, 0.08, [0.075, 0.077, 0.082]); }
-  for (const b of BUILDINGS) pave(b.x - b.w / 2 - 4, b.x + b.w / 2 + 4, b.z - b.d / 2 - 4, b.z + b.d / 2 + 4, 0.2, [0.3, 0.295, 0.28]); // pavements; the streets are what is left between
   return { ...out, triangles: out.position.length / 9 };
 }
 

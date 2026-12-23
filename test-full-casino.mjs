@@ -162,7 +162,9 @@ test('I-70 night light is made, reads the drive only, and brakes only when a veh
  for(const dt of [1/120,1/60,1/20]){assert.equal(drive(()=>28,dt),0,'steady');assert.equal(drive((t)=>-20-t*2,dt),0,'speeding up, westbound');assert.equal(drive((t)=>30-t*.4,dt),0,'easing off');assert.ok(drive((t)=>t<2?30:Math.max(8,30-(t-2)*8),dt)>0,'slowing');}
  {const w=N.brakeWatch();let t=0,s=0;for(let i=0;i<60;i++)w(s+=.5,t+=1/60);assert.equal(w(s=9000,t+=1/60),false,'put somewhere new');assert.equal(w(s+=.5,t+=1/60),false);assert.equal(w(s+=.5,t+=10),false,'the clock jumped');assert.equal(w(s+=.5,0),false,'a new trip');}
  for(const k of ['sedan','suv','pickup','van','patrol','tractor'])assert.ok(N.lampsOf(k).head[2]>2&&N.lampsOf(k).tail[2]<-2);for(const k of ['store','loft','ware','gas','motel','diner','elev'])assert.ok(N.spill(k,40,16).length>0,k);assert.deepEqual(N.spill('lot',40,16),[]);
- const game=readFileSync(floor+'i70.js','utf8');assert.ok(game.includes('const nightLight = NIGHT ? createNightLight('),'only at night');assert.ok(readFileSync('deploy/build-casino.mjs','utf8').includes("'i70-light.js'"));
+ // your own tail lamps: two pools with a dark gap between them, not one mat
+ for(const [x,wide,long] of Object.values(N.TAIL)){const at=(p)=>[-x,x].reduce((n,c)=>{const u=(p-c)/wide+.5;return n+(u>0&&u<1?N.roundAt(u,.5):0);},0);assert.ok(at(x)>.9&&at(-x)>.9&&at(0)<.15,'two pools: '+at(0));assert.ok(long>wide*2&&x+wide/2<2);}assert.match(src,/reds = batch\([^;]*max \+ 2\)/,'room for both');
+ const game=readFileSync(floor+'i70.js','utf8');assert.ok(game.includes('const nightLight = NIGHT ? createNightLight('),'only at night');assert.ok(game.includes("if (player && !kit) light.ahead(player.matrixWorld,"),'your own beams: phones and low only');assert.ok(N.OWN.some(([w])=>w>=16)&&N.OWN.every(([w,l,,k])=>l>w&&k<=1));assert.match(game,/if \(NIGHT\) \{ asphalt\.color/,'the road is lifted at night only');assert.ok(readFileSync('deploy/build-casino.mjs','utf8').includes("'i70-light.js'"));
 });
 test('I-70 Kansas City skyline: invented, clear of the road and the town, one light mesh, looks only',async()=>{
  const floor='axiom0-casino/floor/',src=readFileSync(floor+'i70-skyline.js','utf8'),K=await import('data:text/javascript;base64,'+Buffer.from(src).toString('base64')),C=await loadI70('i70-scenery','i70-route','i70-exits');
@@ -173,6 +175,29 @@ test('I-70 Kansas City skyline: invented, clear of the road and the town, one li
  // walls look outward: seen from the middle of its building, the lowest ring of every one faces away
  for(const [i,f] of feet.entries()){let n=0;for(let k=0;k<city.position.length;k+=9){const p=[0,1,2].map(c=>(city.position[k+c]+city.position[k+3+c]+city.position[k+6+c])/3),dx=p[0]-f.x,dz=p[2]-f.z;if(p[1]>5||p[1]<1||Math.abs(dx)>f.w/2+.1||Math.abs(dz)>f.d/2+.1)continue;n++;assert.ok(city.normal[k]*dx+city.normal[k+2]*dz>0,'inside-out wall '+i);}assert.ok(n>=8);}
  const game=readFileSync(floor+'i70.js','utf8');assert.ok(game.includes('createSkyline({ THREE, NIGHT, scene,')&&game.includes('treeStands(t, [], [DOWNTOWN])'));assert.ok(readFileSync('deploy/build-casino.mjs','utf8').includes("'i70-skyline.js'"));
+});
+test('I-70 downtown streets: invented, clear of the road and the buildings, one mesh, looks only',async()=>{
+ const floor='axiom0-casino/floor/',src=readFileSync(floor+'i70-downtown.js','utf8'),D=await loadI70('i70-downtown','i70-skyline'),K=await loadI70('i70-skyline'),C=await loadI70('i70-scenery','i70-route','i70-exits');assert.doesNotMatch(src,/Math\.random|fetch\(|localStorage|\bst\./);
+ const box=([a,b,c,d])=>({x:(a+b)/2,z:(c+d)/2,yaw:0,w:b-a,d:d-c}),G=K.GROUND,on=(x,z)=>Math.abs(x-G.x)<=G.w/2&&Math.abs(z-G.z)<=G.d/2,feet=K.BUILDINGS.map(b=>({x:b.x,z:b.z,yaw:0,w:b.w,d:b.d}));
+ for(const r of [...D.STREETS,...D.LOTS,...D.LAWNS]){assert.ok(on(r[0],r[2])&&on(r[1],r[3]),'on its own ground');for(const f of feet)assert.ok(!C.touching(box(r),f,.4),'a street runs into a building '+r);}
+ for(const r of [...D.LOTS,...D.LAWNS])for(const q of D.STREETS)assert.ok(!C.touching(box(r),box(q),0),'car park on a street '+r);
+ for(const small of [false,true]){const d=D.buildDowntown(small),{lamps,cars,trees}=d.plan;assert.deepEqual(d,D.buildDowntown(small),'the same streets every visit');assert.ok(d.triangles<(small?9e3:17e3),'triangles '+d.triangles);assert.ok(d.position.every(Number.isFinite)&&d.uv.every(v=>v>=0&&v<=1));assert.ok(lamps.length>60&&cars.length>(small?100:200)&&trees.length>60);
+  for(const o of [...lamps,...cars,...trees]){assert.ok(on(o.x,o.z),'off the ground');assert.ok(!feet.some(f=>Math.abs(o.x-f.x)<f.w/2+.5&&Math.abs(o.z-f.z)<f.d/2+.5),'inside a building');}
+  for(const t of trees)assert.ok(t.oak&&!feet.some(f=>Math.abs(t.x-f.x)<f.w/2+2.4*t.size-.1&&Math.abs(t.z-f.z)<f.d/2+2.4*t.size-.1),'a tree grows into a wall');
+  for(const t of [...lamps,...trees])assert.ok(!D.STREETS.some(([a,b,c,e])=>t.x>a&&t.x<b&&t.z>c&&t.z<e),'in the street');}
+ const game=readFileSync(floor+'i70.js','utf8');assert.ok(game.includes('createDowntown({ THREE, NIGHT, scene,')&&game.includes('[...downtown.trees]'));assert.ok(readFileSync('deploy/build-casino.mjs','utf8').includes("'i70-downtown.js'"));
+});
+test('I-70 season: the Kansas City date decides, cedars stay green, summer is the old look, looks only',async()=>{
+ const floor='axiom0-casino/floor/',src=readFileSync(floor+'i70-season.js','utf8'),one=(f)=>import('data:text/javascript;base64,'+readFileSync(floor+f).toString('base64')),{seasonFor,SEASONS}=await one('i70-season.js'),T=await one('i70-trees.js'),{kcClock}=await one('kc-sky.js');
+ assert.doesNotMatch(src,/Math\.random|fetch\(|localStorage|\bst\.|import |new Date|Date\.now/);
+ for(const [iso,name] of [['2026-12-23','winter'],['2027-01-01','winter'],['2028-02-29','winter'],['2027-04-04','winter'],['2027-04-05','spring'],['2027-05-09','spring'],['2027-05-10','summer'],['2027-07-04','summer'],['2027-10-09','summer'],['2027-10-10','fall'],['2027-11-24','fall'],['2027-11-25','winter']])assert.equal(seasonFor(kcClock(new Date(iso+'T18:00:00Z')).date).name,name,iso);
+ assert.equal(seasonFor(kcClock(new Date('2027-04-05T03:00:00Z')).date).name,'winter','still April 4 in Kansas City');
+ for(const k of Object.keys(SEASONS)){assert.equal(seasonFor('Sun Jul 4, 2027',k).name,k,'test hook');assert.deepEqual(seasonFor('Sun Jul 4, 2027',k),{name:k,...SEASONS[k]});}for(const bad of [null,'','monsoon','toString','__proto__'])assert.equal(seasonFor('Fri Jan 1, 2027',bad).name,'winter');assert.equal(seasonFor('no date').name,'summer');
+ // summer is exactly what the game had before there were seasons
+ assert.deepEqual(SEASONS.summer,{ground:[0x5d7a3a,0x1c2a18],lawn:'#5d7a3a',turf:null,oak:{dark:[20,36,12],light:[124,142,50],leaves:1}});
+ for(const {oak} of Object.values(SEASONS)){for(const near of [false,true])assert.deepEqual(T.buildTree('cedar',near,oak.leaves),T.buildTree('cedar',near),'cedars do not change');
+  for(const kind of ['oakA','oakB'])for(const near of [false,true]){const m=T.buildTree(kind,near,oak.leaves);for(let i=0;i<m.position.length;i+=3)assert.ok(Math.hypot(m.position[i],m.position[i+2])<=T.REACH+1e-9&&m.position[i+1]>-.06&&m.position[i+1]<=7.3,kind+' leaves its space');assert.ok(m.position.every(Number.isFinite)&&m.triangles<=(near?700:8),kind+' '+m.triangles);}}
+ const game=readFileSync(floor+'i70.js','utf8');assert.equal(game.split('seasonFor(').length,2,'worked out once');assert.ok(game.includes(".date, params.get('season'))")&&game.includes('oak: SEASON.oak')&&game.includes('turf: SEASON.turf')&&game.includes('lawn: SEASON.lawn'));assert.ok(readFileSync('deploy/build-casino.mjs','utf8').includes("'i70-season.js'"));
 });
 test('I-70 never folds: every bend is wider than the road, both ways, and no stretch comes near another',async()=>{
  const dir=mkdtempSync(join(tmpdir(),'i70-')),file=join(dir,'i70-route.mjs');writeFileSync(file,readFileSync('axiom0-casino/floor/i70-route.js','utf8'));const R=await import(pathToFileURL(file).href),S=55,L=250.06*S,RAIL=22.4,STEP=.5,road=[];

@@ -1,7 +1,8 @@
 /** I-70 road kit: matched before/after shots, input, fallback and frame-time samples on local builds. Never touches the live site.
  *  BASELINE_DIR=<dist-casino of main>  PLAYWRIGHT_MODULE=<path>  CHROMIUM_EXECUTABLE_PATH=<path>  node deploy/test-i70-kit-visual.mjs
- *  The pages are served with the production CSP and are not modified. ONLY=shots|trace|cost|shadows|brakes|input|fallback|tiers|auto|frames runs one part; LOOKS=desktop-day,mobile-night picks looks for shots.
+ *  The pages are served with the production CSP and are not modified. ONLY=shots|seasons|trace|cost|shadows|brakes|input|fallback|tiers|auto|frames runs one part; LOOKS=desktop-day,mobile-night picks looks for shots.
  *  brakes: at night, vehicles ahead that slow down light up and the steady ones do not; two pictures.
+ *  seasons: the Kansas City date picks the season, ?season= forces one, and the traffic dealt is the same in all four; one picture each on desktop and phone.
  *  shadows: daytime cost with the sun's shadows on and off, and proof that they stand still while the car moves (that one page is served with its renderer exposed).
  *  trace: the same seed and inputs in both builds must give the same drive, to the last bit. */
 import assert from 'node:assert/strict';
@@ -10,7 +11,7 @@ import {resolve} from 'node:path';
 import {localServer,openStore} from '../local.mjs';
 import {MachineCore} from '../src/machine.ts';
 const {chromium}=await import(process.env.PLAYWRIGHT_MODULE||'playwright');
-const out=resolve(process.env.EVIDENCE_DIR||'docs/graphics-evidence/2026-12-22-i70-light');await mkdir(out,{recursive:true});
+const out=resolve(process.env.EVIDENCE_DIR||'docs/graphics-evidence/2026-12-23-i70-phone-winter');await mkdir(out,{recursive:true});
 const only=process.env.ONLY?.split(','),want=p=>!only||only.includes(p);
 const servers={};
 for(const [v,dir] of [['before',process.env.BASELINE_DIR],['after','dist-casino']]){assert.ok(dir,'BASELINE_DIR');const s=localServer(new MachineCore(openStore()),{assetsDir:resolve(dir)});await new Promise(r=>s.listen(0,'127.0.0.1',r));servers[v]={s,origin:'http://127.0.0.1:'+s.address().port};}
@@ -73,7 +74,7 @@ try{
    for(const [k,at] of Object.entries(POSES)){await pose(page,at);rows[k]=await page.evaluate(()=>new Promise(done=>{const P=WebGL2RenderingContext.prototype,own={},n={calls:0,triangles:0},tri=(mode,c,i=1)=>{n.calls++;if(mode===4)n.triangles+=c/3*i;};for(const [f,g] of [['drawElements',(m,c)=>tri(m,c)],['drawArrays',(m,a,c)=>tri(m,c)],['drawElementsInstanced',(m,c,t,o,i)=>tri(m,c,i)],['drawArraysInstanced',(m,a,c,i)=>tri(m,c,i)]]){own[f]=P[f];P[f]=function(...q){g(...q);return own[f].apply(this,q);};}
     let k=0;const f=()=>{if(++k===1){n.calls=n.triangles=0;}else if(k===2){Object.assign(P,own);return done({calls:n.calls,triangles:Math.round(n.triangles)});}requestAnimationFrame(f);};requestAnimationFrame(f);}));}
    ((report.cost??={})[name]??={})[v]=rows;clean(log);
-   if(v==='after'&&name!=='desktop high')(report.setup??={})[name]=await page.evaluate(async small=>{const T=await import('./three.module.js'),C=await import('./i70-scenery.js'),B=await import('./i70-buildings.js'),t0=performance.now(),sites=C.layoutTowns(I70.STOPS,[]),t1=performance.now(),b=B.createTownBuildings({THREE:T,NIGHT:true,sites,stops:I70.STOPS,groups:sites.map(()=>new T.Group()),small}),t2=performance.now(),i=b.material.map.image,g=()=>I70.STOPS.map(()=>new T.Group()),ms=async(f,run)=>{const m=await import('./i70-'+f+'.js'),t=performance.now();run(m);return Math.round(performance.now()-t);};return {layoutMs:Math.round(t1-t0),buildMs:Math.round(t2-t1),carMs:await ms('car',m=>m.createPlayerCar({THREE:T,NIGHT:true})),bikeMs:await ms('bike',m=>m.createPlayerBike({THREE:T,NIGHT:true})),fleetMs:await ms('fleet',m=>m.createFleet({THREE:T,NIGHT:true,scene:new T.Group(),traffic:I70.traffic,troopers:I70.troopers,colors:[1]})),treesMs:await ms('trees',m=>m.createTrees({THREE:T,scene:new T.Group(),small,max:700})),skylineMs:await ms('skyline',m=>m.createSkyline({THREE:T,NIGHT:true,scene:new T.Group(),small})),lightMs:await ms('light',m=>m.createNightLight({THREE:T,scene:new T.Group(),max:45,small}).towns(sites,g())),towersMs:await ms('towers',m=>m.createTowers({THREE:T,NIGHT:true,stops:I70.STOPS,groups:g(),small})),sheet:i.width+'x'+i.height};},name==='phone');
+   if(v==='after'&&name!=='desktop high')(report.setup??={})[name]=await page.evaluate(async small=>{const T=await import('./three.module.js'),C=await import('./i70-scenery.js'),B=await import('./i70-buildings.js'),t0=performance.now(),sites=C.layoutTowns(I70.STOPS,[]),t1=performance.now(),b=B.createTownBuildings({THREE:T,NIGHT:true,sites,stops:I70.STOPS,groups:sites.map(()=>new T.Group()),small}),t2=performance.now(),i=b.material.map.image,g=()=>I70.STOPS.map(()=>new T.Group()),ms=async(f,run)=>{const m=await import('./i70-'+f+'.js'),t=performance.now();run(m);return Math.round(performance.now()-t);};return {layoutMs:Math.round(t1-t0),buildMs:Math.round(t2-t1),carMs:await ms('car',m=>m.createPlayerCar({THREE:T,NIGHT:true})),bikeMs:await ms('bike',m=>m.createPlayerBike({THREE:T,NIGHT:true})),fleetMs:await ms('fleet',m=>m.createFleet({THREE:T,NIGHT:true,scene:new T.Group(),traffic:I70.traffic,troopers:I70.troopers,colors:[1]})),treesMs:await ms('trees',m=>m.createTrees({THREE:T,scene:new T.Group(),small,max:700})),skylineMs:await ms('skyline',m=>m.createSkyline({THREE:T,NIGHT:true,scene:new T.Group(),small})),downtownMs:await ms('downtown',m=>m.createDowntown({THREE:T,NIGHT:true,scene:new T.Group(),small})),lightMs:await ms('light',m=>m.createNightLight({THREE:T,scene:new T.Group(),max:45,small}).towns(sites,g())),towersMs:await ms('towers',m=>m.createTowers({THREE:T,NIGHT:true,stops:I70.STOPS,groups:g(),small})),sheet:i.width+'x'+i.height};},name==='phone');
    await ctx.close();
   }
  }
@@ -88,6 +89,10 @@ try{
     G.player.visible=false;const list=[],first=shot(0);for(const d of [.013,.05,.37,.81,1.6,2.9])list.push(diff(first,shot(d)));S.set(false);G.renderer.render(G.scene,G.camera);const b=new Uint8Array(w*h*4);g.readPixels(0,0,w,h,g.RGBA,g.UNSIGNED_BYTE,b);const shadows=diff(first,b);S.set(true);G.player.visible=true;return {worst:list.reduce((a,b)=>b.changed>a.changed?b:a),pixelsInShadow:shadows.changed};},{s});
    assert.ok(r.worst.changed<.0005&&r.pixelsInShadow>.002,k+' '+JSON.stringify(r));report.shadows.still[k]=r;}
   clean(log);await ctx.close();
+ }
+ if(want('seasons'))for(const [name,size,query] of [['desktop',DESK,'&quality=high'],['phone',PHONE,'']]){
+  let same=null;for(const force of [null,'spring','summer','fall','winter']){const {ctx,page,log}=await open('after',{size,query:query+(force?'&season='+force:'')});if(name==='desktop'){await kitReady(page);await drawn(page);}assert.equal(await page.evaluate(()=>I70.season),force??'winter');
+   const state=await pose(page,[4700,1]);if(same)assert.deepEqual(state,same,'the season never touches the traffic');same=state;if(force)await page.screenshot({path:`${out}/season-${name}-${force}.jpg`,type:'jpeg',quality:86,timeout:90000});((report.seasons??={})[name]??={})[force??'by date, Dec 21']=await page.evaluate(()=>I70.season);clean(log);await ctx.close();}
  }
  if(want('brakes'))for(const [name,size,query] of [['desktop',DESK,'&quality=high'],['phone',PHONE,'']]){
   const {ctx,page,log}=await open('after',{night:true,size,query});if(name==='desktop')await kitReady(page);await pose(page,[4700,1,'traffic']);

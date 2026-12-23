@@ -18,7 +18,9 @@ import { createPlayerBike } from './i70-bike.js';
 import { createFleet } from './i70-fleet.js';
 import { createNightLight } from './i70-light.js';
 import { GROUND as DOWNTOWN, createSkyline } from './i70-skyline.js';
+import { createDowntown } from './i70-downtown.js';
 import { SHADOW, createSunShadow, shades } from './i70-sun.js';
+import { seasonFor } from './i70-season.js';
 import { createTrees } from './i70-trees.js';
 import { createTowers } from './i70-towers.js';
 import { archGeometry } from './stl-landmarks.js';
@@ -54,6 +56,7 @@ renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); renderer.outputColor
 renderer.toneMapping = THREE.ACESFilmicToneMapping; $('stage').appendChild(renderer.domElement);
 const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(68, 16 / 9, 0.3, 2600);
 const hour = (() => { const t = window.__bbTime ? new Date(window.__bbTime) : new Date(); return kcClock(t).hours; })(); // the clock in Kansas City
+const SEASON = seasonFor(kcClock(window.__bbTime ? new Date(window.__bbTime) : new Date()).date, params.get('season')); // trees and grass by the Kansas City date (i70-season.js)
 const NIGHT = params.get('night') === '1' || (params.get('night') !== '0' && (hour < 6.5 || hour > 18.5));
 const SKY = new THREE.Color(NIGHT ? 0x0b1020 : 0x9cc4e4); scene.background = SKY; scene.fog = new THREE.Fog(SKY, 180, NIGHT ? 900 : 1500);
 // Diffuse moon/sky and ground bounce: retain night contrast without crushing dark surfaces.
@@ -63,7 +66,7 @@ const sunShadow = createSunShadow({ THREE, renderer, sun }); // off until the hi
 
 /* ---------------- ground + road */
 // The ground is cut into 125 m squares: as two 6 km triangles its depth was so coarse that it could draw over the road.
-const ground = new THREE.Mesh(new THREE.PlaneGeometry(6000, 6000, 48, 48), new THREE.MeshStandardMaterial({ color: NIGHT ? 0x1c2a18 : 0x5d7a3a, roughness: 1 }));
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(6000, 6000, 48, 48), new THREE.MeshStandardMaterial({ color: SEASON.ground[NIGHT ? 1 : 0], roughness: 1 }));
 ground.rotation.x = -Math.PI / 2; ground.position.y = -0.05; scene.add(ground);
 function roadTexture() {
   const c = document.createElement('canvas'); c.width = 256; c.height = 512; const g = c.getContext('2d');
@@ -76,6 +79,7 @@ function roadTexture() {
   const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; t.colorSpace = THREE.SRGBColorSpace; return t;
 }
 const asphalt = new THREE.MeshStandardMaterial({ map: roadTexture(), roughness: NIGHT ? 0.55 : 0.85, side: THREE.DoubleSide });
+if (NIGHT) { asphalt.color.setScalar(1.3); asphalt.emissive.setRGB(0.009, 0.0095, 0.0115); } // moonlit enough to tell the road from the grass; the road kit has its own surface
 const roads = []; // the original ribbons; the high-graphics road kit hides them once it has loaded
 function buildRoad() {
   const step = 2, n = Math.ceil((L + 400) / step), p = new THREE.Vector3();
@@ -191,12 +195,12 @@ const towns = STOPS.map((t, i) => {
 const townBuildings = createTownBuildings({ THREE, NIGHT, sites, stops: STOPS, groups: towns.map((t) => t.g), small: coarse || params.has('touch'), anisotropy: Math.min(8, renderer.capabilities.getMaxAnisotropy()) });
 const towers = createTowers({ THREE, NIGHT, stops: STOPS, groups: towns.map((t) => t.g), small: coarse || params.has('touch'), anisotropy: Math.min(8, renderer.capabilities.getMaxAnisotropy()) }); // i70-towers.js
 // Trees: oaks and cedars (i70-trees.js) in a forest that follows you
-const TREES = 700, trees = createTrees({ THREE, NIGHT, scene, small: coarse || params.has('touch'), max: TREES });
+const TREES = 700, trees = createTrees({ THREE, NIGHT, oak: SEASON.oak, scene, small: coarse || params.has('touch'), max: TREES });
 const grove = new Map(); // trees of each 40 m stretch, worked out once
 let treeTile = -1;
 function updateTrees(s) {
   const tile = Math.floor(s / 40); if (tile === treeTile) return; treeTile = tile;
-  const list = [];
+  const list = tile < 35 ? [...downtown.trees] : [];
   for (let k = tile - 35; k <= tile + 35; k++) {
     if (!grove.has(k)) grove.set(k, treesAt(k).filter((t) => treeStands(t, sites, standing) && treeStands(t, [], [DOWNTOWN])));
     for (const t of grove.get(k)) if (list.length < TREES) list.push(t);
@@ -205,6 +209,7 @@ function updateTrees(s) {
 }
 // Kansas City skyline at the start, the Gateway Arch at the end
 const skyline = createSkyline({ THREE, NIGHT, scene, small: coarse || params.has('touch'), anisotropy: Math.min(8, renderer.capabilities.getMaxAnisotropy()) }); // i70-skyline.js
+const downtown = createDowntown({ THREE, NIGHT, scene, lawn: SEASON.lawn, small: coarse || params.has('touch'), anisotropy: Math.min(8, renderer.capabilities.getMaxAnisotropy()) }); // the streets it stands on (i70-downtown.js)
 {
   const kc = new THREE.Sprite(new THREE.SpriteMaterial({ map: textCanvas([['KANSAS CITY', 64, 64, '#f5b942']], 512, 128, 'rgba(10,12,20,0.7)', '#f5b942'), fog: false })); kc.scale.set(40, 10, 1); pos(150, -160, 175, kc.position); scene.add(kc);
   const { geometry } = archGeometry(120), arch = new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({ color: 0xdfe5ec, metalness: 0.8, roughness: 0.25, emissive: NIGHT ? 0x2a2a30 : 0, fog: false }));
@@ -322,7 +327,7 @@ function spawn(c, ps, far) {
 const TROOPER_MILES = [9.5, 23, 41.5, 56, 72.5, 90.5, 108, 121.5, 137.5, 152, 168.5, 186, 201.5, 215.5, 233.5, 243.5];
 const troopers = TROOPER_MILES.map((m, i) => { const mesh = makeTrooper(); scene.add(mesh); return { mesh, home: m * S, s: m * S, r: 3.6, dir: i % 2 ? 1 : -1, v: 0, state: 'parked' }; });
 const nightLight = NIGHT ? createNightLight({ THREE, scene, max: traffic.length + troopers.length, small: coarse || params.has('touch') }) : null; nightLight?.towns(sites, towns.map((t) => t.g));
-const fleet = createFleet({ THREE, NIGHT, scene, traffic, troopers, colors: COLORS, sun: sunShadow, glow: nightLight && { light: nightLight, time: () => st.time, own(light) { if (player && !st.model) { const bike = st.veh === 'bike'; light.own(player.matrixWorld, bike ? -1 : -2.35, (bike ? playerBike : playerCar).braking); } } } }); // what they look like (i70-fleet.js)
+const fleet = createFleet({ THREE, NIGHT, scene, traffic, troopers, colors: COLORS, sun: sunShadow, glow: nightLight && { light: nightLight, time: () => st.time, own(light) { if (player && !kit) light.ahead(player.matrixWorld, st.veh === 'bike' ? 1.05 : 2.31); if (player && !st.model) { const bike = st.veh === 'bike'; light.own(player.matrixWorld, bike ? -1 : -2.35, (bike ? playerBike : playerCar).braking, bike); } } } }); // what they look like (i70-fleet.js)
 scene.onBeforeRender = (_r, _s, cam) => fleet.update(cam); // whatever camera draws, just before it draws
 
 /* ---------------- audio: engine, radar detector, siren */
@@ -631,7 +636,7 @@ async function loadKit() {
     gfx.tier = pickTier({ quality, coarse, width: innerWidth, cores: navigator.hardwareConcurrency || 0, memory: navigator.deviceMemory ?? null, saveData: !!navigator.connection?.saveData, maxTexture: renderer.capabilities.maxTextureSize, gpu: String(gl.getParameter(ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER)) });
     if (gfx.tier !== 'high') return;
     gfx.state = 'loading';
-    const k = await loadRoadKit({ THREE, renderer, scene, camera, NIGHT, pos, center, length: L, scale: S, rivers: RIVERS, legacy: { roads, ground, postMat, panels: [...gantries, ...markers.map((m) => ({ g: m.g, panel: m.plate }))] } });
+    const k = await loadRoadKit({ THREE, renderer, scene, camera, NIGHT, turf: SEASON.turf, pos, center, length: L, scale: S, rivers: RIVERS, legacy: { roads, ground, postMat, panels: [...gantries, ...markers.map((m) => ({ g: m.g, panel: m.plate }))] } });
     let casts = !NIGHT && params.get('shadows') !== 'off'; try { casts &&= sessionStorage.getItem('bb-i70-sun') !== 'off'; } catch { /* */ } if (casts) for (const o of [...gantries, ...markers, ...boards]) shades(o.g);
     try { k.apply(); k.update(st, player); sunShadow.set(casts); const ready = renderer.compileAsync(scene, camera); k.revert(); sunShadow.set(false); await ready; k.apply(); } // shaders compile off to the side, then one switch
     catch (e) { k.dispose(); throw e; }
@@ -641,4 +646,4 @@ async function loadKit() {
 }
 { const idle = () => (window.requestIdleCallback ? requestIdleCallback(loadKit, { timeout: 2500 }) : setTimeout(loadKit, 400)); document.readyState === 'complete' ? idle() : addEventListener('load', idle, { once: true }); }
 if (coarse || params.has('touch')) document.body.classList.add('touch');
-window.I70 = { nightLight, skyline, towns, townBuildings, playerCar, playerBike, fleet, trees, towers, gfx, sunShadow, get kit() { return kit; }, gpsAtMile, st, start, startTrip, rideOut, get radar() { return RADAR; }, MODES, tryExit, openStop, troopers, traffic, frame, pos, S, step: (dt) => step(dt), STOPS, EXITS };
+window.I70 = { season: SEASON.name, nightLight, skyline, downtown, towns, townBuildings, playerCar, playerBike, fleet, trees, towers, gfx, sunShadow, get kit() { return kit; }, gpsAtMile, st, start, startTrip, rideOut, get radar() { return RADAR; }, MODES, tryExit, openStop, troopers, traffic, frame, pos, S, step: (dt) => step(dt), STOPS, EXITS };

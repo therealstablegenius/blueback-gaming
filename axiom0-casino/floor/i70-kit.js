@@ -56,7 +56,7 @@ function patch(material, key, head, colour, vertHead = '', vert = '') {
   material.customProgramCacheKey = () => key;
 }
 
-export async function loadRoadKit({ THREE, renderer, scene, camera, NIGHT, pos, center, length, scale, rivers, legacy, base = new URL('./', import.meta.url) }) {
+export async function loadRoadKit({ THREE, renderer, scene, camera, NIGHT, turf = null, pos, center, length, scale, rivers, legacy, base = new URL('./', import.meta.url) }) {
   const url = (k) => new URL(KIT_FILES[k], base).href;
   const { GLTFLoader, MeshoptDecoder } = await import('./i70-kit-loaders.js');
   const gltf = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder), tex = new THREE.TextureLoader();
@@ -152,7 +152,8 @@ export async function loadRoadKit({ THREE, renderer, scene, camera, NIGHT, pos, 
   const grassGeo = new THREE.PlaneGeometry(6000, 6000, 48, 48); { const p = grassGeo.attributes.position, u = grassGeo.attributes.uv; for (let i = 0; i < p.count; i++) u.setXY(i, p.getX(i) / 2, p.getY(i) / 2); }
   const grassMat = new THREE.MeshLambertMaterial({ map: A.grass, normalMap: A.grassN }); grassMat.color.setScalar(NIGHT ? 0.85 : 1.35); grassMat.normalScale.setScalar(0.8);
   const TURF = `vec2 w = vKitW.xz; vec3 wide = texture2D(map, w * .083).rgb; float m = kitN(w / 41.) * .6 + kitN(w / 7.) * .4;
-   vec3 g = mix(diffuseColor.rgb, diffuse * wide, .4); g *= mix(vec3(.72, .80, .66), vec3(1.30, 1.18, .98), m); diffuseColor.rgb = g;`;
+   vec3 g = mix(diffuseColor.rgb, diffuse * wide, .4); g *= mix(vec3(.72, .80, .66), vec3(1.30, 1.18, .98), m);${turf ? ` // the season: straw-coloured, with some green left in the hollows
+   g = mix(g, vec3(dot(g, vec3(.3, .59, .11))) * vec3(${turf.colour.map((v) => v.toFixed(3))}), ${turf.most.toFixed(3)} * mix(.62, 1., smoothstep(.25, .6, m)));` : ''} diffuseColor.rgb = g;`;
   patch(grassMat, 'i70-grass', '', `{ ${TURF} }`);
   const grass = new THREE.Mesh(grassGeo, grassMat); grass.rotation.x = -Math.PI / 2; grass.receiveShadow = true; grass.renderOrder = 1; /* after the road, so covered ground is never shaded */ group.add(grass); owned.push(grassGeo, grassMat);
 
