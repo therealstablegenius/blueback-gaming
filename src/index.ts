@@ -7,6 +7,7 @@ import {WorldHub} from './world.ts';
 import {TruthAveHub} from './truth-ave-hub.ts';
 import {streetTalk} from './street-talk.ts';
 import {kcMap} from './kc-tiles.ts';
+import {outage} from './outage.ts';
 import {kcToday} from './kc-today.ts';
 import {ArenaHub} from './arena-hub.ts';
 import {DragHub} from './drag-hub.ts';
@@ -85,7 +86,7 @@ export default {
   if(path==='/api/street-talk')return streetTalk(request,env);
   if(path==='/api/kc-today')return kcToday(request,{cache:(caches as any).default,waitUntil:ctx&&((p)=>ctx.waitUntil(p))});
   if(path.startsWith('/api/kc/'))return (await kcMap(request,{cache:(caches as any).default,waitUntil:ctx&&((p)=>ctx.waitUntil(p))}))!;
-  if(ROUTES.has(path)||path.startsWith('/casino/'))return env.MACHINE.get(env.MACHINE.idFromName(objectName)).fetch(request);
+  if(ROUTES.has(path)||path.startsWith('/casino/')){try{return await env.MACHINE.get(env.MACHINE.idFromName(objectName)).fetch(request);}catch(e){return outage(e);}}
   if(request.method!=='GET'&&request.method!=='HEAD')return new Response('Not found',{status:404});
   if(path==='/casino-floor')return Response.redirect(new URL('/casino-floor/',request.url),308);
   const moved=siteRedirect(path,url.search);if(moved)return new Response(null,{status:308,headers:{Location:moved,'Cache-Control':'public, max-age=300'}});

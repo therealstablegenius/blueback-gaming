@@ -26,7 +26,7 @@ test('downtown reading, estimated snow on the ground, alerts and a snow job', as
 });
 test('crime, deaths, politics and stale stories never become play', async () => {
   const h = T.headlines(RSS, 'X', NOW); assert.deepEqual(h.map((n) => n.title), ['Library adds Sunday hours']);
-  for (const t of ['Police investigate fire', 'Missing boy found', 'Senator visits KC', 'Homicides fall']) assert.equal(T.headlines(item(t), 'X', NOW).length, 0, t);
+  for (const t of ['Police investigate fire', 'Missing boy found', 'Senator visits KC', 'Homicides fall', 'A new crime lab opens', 'County arson task force']) assert.equal(T.headlines(item(t), 'X', NOW).length, 0, t);
   assert.equal(T.headlines(item('Royals &amp; Chiefs &#38; more').replace('https:', 'javascript:'), 'X', NOW).length, 0);
   assert.equal(T.job({ok: true, kind: 'clear', tempF: 60, feels: 60, gust: 5, ground: {kind: 'dry'}}, [], h).id, 'school');
 });
@@ -61,4 +61,10 @@ test('running on ice: slower to start and slower to stop than dry', () => {
     c.grip = grip; go(60, {}); const start = go(12, {forward: 1}); go(90, {forward: 1}); return [start, go(90, {})];
   };
   const dry = run(1), ice = run(0.28); assert.ok(ice[0] < dry[0] * 0.8, `${ice[0]} < ${dry[0]}`); assert.ok(ice[1] > dry[1] * 1.5, `${ice[1]} > ${dry[1]}`);
+});
+test('when the server object is down the site says why, and only in Cloudflare\'s own words', async () => {
+  const {whyDown, outage, untilReset} = await import('./src/outage.ts'), log = console.error; console.error = () => {};
+  assert.equal(whyDown(Error('Exceeded allowed duration in Durable Objects free tier.')).reason, 'daily-limit'); assert.equal(whyDown(Object.assign(Error('x'), {overloaded: true})).reason, 'overloaded');
+  const u = whyDown(Error('secret key abc is wrong')); assert.equal(u.reason, 'unknown'); assert.ok(!JSON.stringify(u).includes('abc')); const r = outage(Error('Exceeded allowed rows written in Durable Objects free tier.'), Date.parse('2026-12-23T23:00:00Z')); console.error = log;
+  assert.equal(r.status, 503); assert.equal(r.headers.get('Retry-After'), '3600'); assert.equal(untilReset(Date.parse('2026-12-23T18:00:00Z')), 21600);
 });
