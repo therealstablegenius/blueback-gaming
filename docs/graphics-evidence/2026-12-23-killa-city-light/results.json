@@ -1,0 +1,349 @@
+{
+ "cost": {
+  "desktop": {
+   "before": {
+    "poses": {
+     "north": [
+      312,
+      53026
+     ],
+     "south": [
+      29,
+      240
+     ],
+     "west": [
+      269,
+      25724
+     ],
+     "shops": [
+      37,
+      256
+     ],
+     "alley": [
+      45,
+      31876
+     ],
+     "cover": [
+      71,
+      18964
+     ],
+     "against": [
+      122,
+      41592
+     ],
+     "crew": [
+      114,
+      147317
+     ]
+    },
+    "mean": [
+     125,
+     39874
+    ],
+    "street": null
+   },
+   "after": {
+    "poses": {
+     "north": [
+      275,
+      65326
+     ],
+     "south": [
+      33,
+      12732
+     ],
+     "west": [
+      247,
+      38084
+     ],
+     "shops": [
+      34,
+      12724
+     ],
+     "alley": [
+      42,
+      44344
+     ],
+     "cover": [
+      52,
+      31360
+     ],
+     "against": [
+      99,
+      53940
+     ],
+     "crew": [
+      96,
+      159725
+     ]
+    },
+    "mean": [
+     110,
+     52279
+    ],
+    "street": {
+     "buildMs": 933,
+     "triangles": 12476
+    }
+   }
+  },
+  "phone": {
+   "before": {
+    "poses": {
+     "north": [
+      288,
+      52888
+     ],
+     "south": [
+      23,
+      148
+     ],
+     "west": [
+      47,
+      416
+     ],
+     "shops": [
+      35,
+      232
+     ],
+     "alley": [
+      32,
+      186
+     ],
+     "cover": [
+      44,
+      300
+     ],
+     "against": [
+      247,
+      52436
+     ],
+     "crew": [
+      103,
+      37118
+     ]
+    },
+    "mean": [
+     102,
+     17966
+    ],
+    "street": null
+   },
+   "after": {
+    "poses": {
+     "north": [
+      267,
+      59140
+     ],
+     "south": [
+      27,
+      6520
+     ],
+     "west": [
+      41,
+      6728
+     ],
+     "shops": [
+      32,
+      6580
+     ],
+     "alley": [
+      29,
+      6534
+     ],
+     "cover": [
+      32,
+      6600
+     ],
+     "against": [
+      235,
+      58736
+     ],
+     "crew": [
+      92,
+      43430
+     ]
+    },
+    "mean": [
+     94,
+     24284
+    ],
+    "street": {
+     "buildMs": 550,
+     "triangles": 6356
+    }
+   }
+  },
+  "low": {
+   "before": {
+    "poses": {
+     "north": [
+      260,
+      52856
+     ],
+     "south": [
+      15,
+      226
+     ],
+     "west": [
+      236,
+      25662
+     ],
+     "shops": [
+      18,
+      242
+     ],
+     "alley": [
+      26,
+      31862
+     ],
+     "cover": [
+      42,
+      18950
+     ],
+     "against": [
+      239,
+      52634
+     ],
+     "crew": [
+      215,
+      51626
+     ]
+    },
+    "mean": [
+     131,
+     29257
+    ],
+    "street": null
+   },
+   "after": {
+    "poses": {
+     "north": [
+      260,
+      52856
+     ],
+     "south": [
+      15,
+      226
+     ],
+     "west": [
+      236,
+      25662
+     ],
+     "shops": [
+      18,
+      242
+     ],
+     "alley": [
+      26,
+      31862
+     ],
+     "cover": [
+      42,
+      18950
+     ],
+     "against": [
+      239,
+      52634
+     ],
+     "crew": [
+      215,
+      51626
+     ]
+    },
+    "mean": [
+     131,
+     29257
+    ],
+    "street": null
+   }
+  }
+ },
+ "off": {
+  "low": {
+   "same": true,
+   "before": {
+    "h": 927926609,
+    "sum": 309883798,
+    "names": 0
+   },
+   "after": {
+    "h": 927926609,
+    "sum": 309883798,
+    "names": 0
+   }
+  },
+  "street off": {
+   "same": true,
+   "before": {
+    "h": 911571475,
+    "sum": 303486426,
+    "names": 0
+   },
+   "after": {
+    "h": 911571475,
+    "sum": 303486426,
+    "names": 0
+   }
+  },
+  "facades off": {
+   "same": true,
+   "before": {
+    "h": 1336161640,
+    "sum": 309954589,
+    "names": 0
+   },
+   "after": {
+    "h": 1336161640,
+    "sum": 309954589,
+    "names": 0
+   }
+  },
+  "kit off": {
+   "same": true,
+   "before": {
+    "h": 860326774,
+    "sum": 309555013,
+    "names": 0
+   },
+   "after": {
+    "h": 860326774,
+    "sum": 309555013,
+    "names": 0
+   }
+  },
+  "build fails": {
+   "same": true,
+   "before": {
+    "h": 911571475,
+    "sum": 303486426,
+    "names": 0
+   },
+   "after": {
+    "h": 911571475,
+    "sum": 303486426,
+    "names": 0
+   }
+  }
+ },
+ "input": {
+  "keyboard": 2.75,
+  "touch": 18.35
+ },
+ "play": {
+  "frames": 3000,
+  "samples": 300,
+  "firstDifference": -1,
+  "kills": 12,
+  "wave": 3,
+  "mostBots": 8,
+  "mostDown": 4,
+  "boss": true,
+  "sameRandomAfter": true,
+  "colliders": [
+   "16",
+   "16"
+  ]
+ },
+ "problems": []
+}
