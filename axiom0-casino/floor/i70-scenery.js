@@ -106,17 +106,20 @@ export function layoutTowns(stops, taken = []) {
   });
   return towns;
 }
-/** Is a tree clear of every town plot? */
-export function treeStands(tree, towns) {
-  const r = 2.4 * tree.size; return !towns.some((t) => Math.hypot(t.tower.x - tree.x, t.tower.z - tree.z) < 220 && t.buildings.some(({ footprint: f }) => { const [x, z] = spin(-f.yaw, tree.x - f.x, tree.z - f.z); return Math.abs(x) < f.w / 2 + r && Math.abs(z) < f.d / 2 + r; }));
+/** Is a tree clear of every town plot and water tower, and of whatever else is `taken`: boards, rivers, the kit's sign? */
+export function treeStands(tree, towns, taken = []) {
+  const r = 2.4 * tree.size, reaches = (f) => { const [x, z] = spin(-f.yaw, tree.x - f.x, tree.z - f.z); return Math.abs(x) < f.w / 2 + r && Math.abs(z) < f.d / 2 + r; };
+  return !taken.some(reaches) && !towns.some((t) => Math.hypot(t.tower.x - tree.x, t.tower.z - tree.z) < 220 && (reaches(t.tower) || t.buildings.some((b) => reaches(b.footprint))));
 }
 
+/** One tree stood squarely in front of the Kansas City shops; it grows behind them instead: 'stretch:tree' -> [road metre, metres right]. */
+export const MOVED_TREES = Object.freeze({ '2:7': [125, 92] });
 /** The ten trees of one 40 m stretch, minus any that would reach the guardrail. */
 export function treesAt(k) {
   const out = [];
   for (let j = 0; j < 10; j++) {
     const h = Math.abs(Math.sin(k * 12.9898 + j * 78.233) * 43758.5453) % 1, h2 = Math.abs(Math.sin(k * 3.7 + j * 9.1) * 1234.5) % 1, size = 0.7 + h * 0.9;
-    const p = at(k * 40 + h2 * 40, (h < 0.5 ? -1 : 1) * (28 + h2 * 160)); if (roadGap(p.x, p.z) >= RAIL_BACK + 1 + 2.4 * size) out.push({ ...p, size });
+    const p = at(...(MOVED_TREES[k + ':' + j] ?? [k * 40 + h2 * 40, (h < 0.5 ? -1 : 1) * (28 + h2 * 160)])); if (roadGap(p.x, p.z) >= RAIL_BACK + 1 + 2.4 * size) out.push({ ...p, size });
   }
   return out;
 }
