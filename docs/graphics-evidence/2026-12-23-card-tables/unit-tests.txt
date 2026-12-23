@@ -1,0 +1,11 @@
+✔ all number cards have exactly the printed number of pips (2.075023ms)
+✔ Baccarat hands remain separate, ordered and public; initial room has no guessed cards (1.025027ms)
+✔ poker projection preserves source order and selection index, hides unknown cards (0.879398ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 373.566154

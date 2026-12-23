@@ -7,6 +7,7 @@ import {AxiomRenderEngine} from './AxiomRenderEngine.js';
 import {createCabinetReels} from './cabinet-reels.js';
 import {buildRouletteWheel} from './roulette-wheel.js';
 import {createDieGeometry} from './dice-model.js';
+import {cardTableLayout,printCard,printTable} from './card-table-art.js';
 const wheel=[0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26];
 const tau=Math.PI*2;
 function texture(key,draw,cache){
@@ -164,10 +165,10 @@ window.mountBlueback=host=>{
   const rect=renderer.domElement.getBoundingClientRect();
   ray.setFromCamera({x:2*(e.clientX-rect.left)/rect.width-1,y:1-2*(e.clientY-rect.top)/rect.height},camera);
   const first=ray.intersectObjects(objects,false)[0];
-  if(first)window.stagePick?.(objects.indexOf(first.object));
+  if(first)window.stagePick?.(first.object.userData.pickIndex??objects.indexOf(first.object));
  });
  function clear(){
-  group.traverse(o=>o.geometry?.dispose());group.clear();objects=[];rotor=null;spin=null;cancelAnimationFrame(raf);
+  group.traverse(o=>{o.geometry?.dispose();if(o.name==='card-table-shadows')o.dispose();});group.clear();objects=[];rotor=null;spin=null;cancelAnimationFrame(raf);
  }
  function animate(kind){cancelAnimationFrame(raf);began=performance.now();spin=kind;hyper.injectAxiomTelemetry({targetKelvin:6800,angularMultiplier:9,flux:1.4})}
  function reels(grid){
@@ -183,12 +184,68 @@ window.mountBlueback=host=>{
   }
   grid.flat().forEach((v,i)=>objects[i].material=art(v,c=>face(c,v)));
  }
+ // Bounded per-card texture cache, separate from other games' art. The
+ // texture is a print, not baked lighting; compact diffuse keeps small marks
+ // legible. High mode uses existing scene IBL, not a new reflection system.
+ const cardPrints=new Map();
+ let cardWood,cardTrim;
+ function cardInk(v){
+  if(cardPrints.has(v)){const m=cardPrints.get(v);cardPrints.delete(v);cardPrints.set(v,m);return m;}
+  const c=document.createElement('canvas');c.width=qualityHigh?512:256;c.height=qualityHigh?832:416;
+  printCard(c.getContext('2d'),v);
+  const map=new T.CanvasTexture(c);map.colorSpace=T.SRGBColorSpace;
+  const m=qualityHigh?new T.MeshStandardMaterial({map,vertexColors:true,metalness:0,roughness:.72}):new T.MeshBasicMaterial({map,vertexColors:true,toneMapped:false});
+  cardPrints.set(v,m);
+  // The group was cleared before this call; only current hand cards can be
+  // active (maximum six). The twelve-entry LRU avoids unbounded VRAM growth.
+  if(cardPrints.size>12){const k=cardPrints.keys().next().value,old=cardPrints.get(k);old.map.dispose();old.dispose();cardPrints.delete(k);}
+  return m;
+ }
+ function detailedCardTable(game,s,p,selection){
+  cardWood??=new T.MeshStandardMaterial({color:0x442617,metalness:0,roughness:.53});
+  cardTrim??=new T.MeshStandardMaterial({color:0xb89a64,metalness:.72,roughness:.41});
+  box(5.4,2.07,.22,cardWood,0,0,-.32);
+  box(5.31,2.00,.027,cardTrim,0,0,-.197);
+  const felt=(qualityHigh?pbrArt:art)('card-table-v2:'+game+':'+(!s)+':'+qualityHigh,c=>printTable(c,game,!s),.95);
+  mesh(new T.PlaneGeometry(5.23,1.92),felt,0,0,-.18);
+  const cards=cardTableLayout(game,s,p,selection);
+  if(!cards.length)return;
+  const shadows=new T.InstancedMesh(new T.PlaneGeometry(1,1),cardContact(),cards.length),pose=new T.Object3D();
+  shadows.name='card-table-shadows';
+  cards.forEach((c,i)=>{
+   pose.position.set(c.x+.012,c.y-.025,-.176);pose.rotation.set(0,0,c.tilt);pose.scale.set(c.w*1.23,c.h*1.23,1);
+   pose.updateMatrix();shadows.setMatrixAt(i,pose.matrix);
+  });shadows.instanceMatrix.needsUpdate=true;shadows.computeBoundingSphere();group.add(shadows);
+  for(const c of cards){
+   const shape=roundedCard(c.w,c.h),thickness=c.w*.007;
+   const geo=new T.ExtrudeGeometry(shape,{depth:thickness,bevelEnabled:false,curveSegments:3});
+   geo.translate(0,0,-thickness/2);
+   // Map and tint the cap and physical paper edge in one draw per card.
+   {
+    const pos=geo.attributes.position,n=geo.attributes.normal,uv=geo.attributes.uv,colors=new Float32Array(pos.count*3);
+    for(let j=0;j<pos.count;j++){
+     const front=n.getZ(j)>.99;
+     uv.setXY(j,front?pos.getX(j)/c.w+.5:.012,front?pos.getY(j)/c.h+.5:.48);
+     colors.set(front?[1,1,1]:[.79,.76,.68],j*3);
+    }
+    geo.setAttribute('color',new T.BufferAttribute(colors,3));
+    geo.clearGroups();
+   }
+   const o=mesh(geo,cardInk(c.value),c.x,c.y,-.162);
+   o.rotation.z=c.tilt;o.userData.z=o.position.z;o.userData.pickIndex=c.index;objects.push(o);
+   if(c.selected){
+    const mark=mesh(new T.ShapeGeometry(roundedCard(c.w*1.065,c.h*1.04),3),cardTrim,0,0,-.011,o);
+    mark.name='selected-card-underlay';
+   }
+  }
+ }
  const rouletteCompact=()=>!qualityHigh;
  function wheelScene(n){
   rotor=buildRouletteWheel({mesh,group,pbrArt,art,metal,ivory,wheel,number:n,compact:rouletteCompact()});
   endAngle=wheel.indexOf(n??0)*tau/37;rotor.rotation.z=endAngle;
  }
  function table(game,s,p,selection){
+  if(game==='poker'||game==='baccarat')return detailedCardTable(game,s,p,selection);
   box(5.4,2.07,.22,metal,0,0,-.32);
   // Compact tier uses a neutral authored diffuse baize approximation; the
   // full tier shades the same weave under the existing environment.

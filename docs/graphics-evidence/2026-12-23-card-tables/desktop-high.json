@@ -1,0 +1,946 @@
+[
+  {
+    "profile": "high",
+    "game": "baccarat",
+    "version": "before",
+    "ready": 754,
+    "stats": {
+      "viewport": [
+        960,
+        540
+      ],
+      "css": [
+        960,
+        172.796875
+      ],
+      "buffer": [
+        960,
+        173
+      ],
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "reduced": true,
+      "scrollWidth": 960,
+      "stageAria": "true",
+      "controls": [
+        [
+          "focus",
+          "Focus",
+          false
+        ],
+        [
+          "table-audio",
+          "Enable sound",
+          false
+        ],
+        [
+          "voice",
+          "Voice on",
+          false
+        ],
+        [
+          "ez-chat",
+          "♥ Ez",
+          false
+        ],
+        [
+          "solo-table",
+          "Play solo now · vs Ezmerelda (AI)",
+          false
+        ],
+        [
+          "create-table",
+          "Invite a second player",
+          false
+        ]
+      ]
+    },
+    "controls": [
+      [
+        "PLAYER",
+        false
+      ],
+      [
+        "BANKER",
+        false
+      ],
+      [
+        "TIE",
+        false
+      ]
+    ],
+    "selectionTest": null,
+    "motionTest": {
+      "initial": 14,
+      "additional": 0
+    },
+    "perf": {
+      "durations": [
+        122,
+        226.09999999776483,
+        220.10000000149012,
+        184.89999999850988,
+        122.69999999925494,
+        95.40000000223517,
+        87.59999999776483
+      ],
+      "counts": [
+        [
+          14,
+          4130
+        ],
+        [
+          14,
+          4130
+        ],
+        [
+          14,
+          4130
+        ],
+        [
+          14,
+          4130
+        ],
+        [
+          14,
+          4130
+        ],
+        [
+          14,
+          4130
+        ],
+        [
+          14,
+          4130
+        ]
+      ],
+      "buffer": [
+        960,
+        151
+      ]
+    },
+    "errors": [],
+    "missing": []
+  },
+  {
+    "profile": "high",
+    "game": "baccarat",
+    "version": "after",
+    "ready": 1288,
+    "stats": {
+      "viewport": [
+        960,
+        540
+      ],
+      "css": [
+        960,
+        172.796875
+      ],
+      "buffer": [
+        960,
+        173
+      ],
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "reduced": true,
+      "scrollWidth": 960,
+      "stageAria": "true",
+      "controls": [
+        [
+          "focus",
+          "Focus",
+          false
+        ],
+        [
+          "table-audio",
+          "Enable sound",
+          false
+        ],
+        [
+          "voice",
+          "Voice on",
+          false
+        ],
+        [
+          "ez-chat",
+          "♥ Ez",
+          false
+        ],
+        [
+          "solo-table",
+          "Play solo now · vs Ezmerelda (AI)",
+          false
+        ],
+        [
+          "create-table",
+          "Invite a second player",
+          false
+        ]
+      ]
+    },
+    "controls": [
+      [
+        "PLAYER",
+        false
+      ],
+      [
+        "BANKER",
+        false
+      ],
+      [
+        "TIE",
+        false
+      ]
+    ],
+    "selectionTest": null,
+    "motionTest": {
+      "initial": 10,
+      "additional": 0
+    },
+    "perf": {
+      "durations": [
+        47.100000001490116,
+        59.69999999925494,
+        182.30000000074506,
+        139.09999999776483,
+        68.90000000223517,
+        70.09999999776483,
+        53.5
+      ],
+      "counts": [
+        [
+          10,
+          1550
+        ],
+        [
+          10,
+          1550
+        ],
+        [
+          10,
+          1550
+        ],
+        [
+          10,
+          1550
+        ],
+        [
+          10,
+          1550
+        ],
+        [
+          10,
+          1550
+        ],
+        [
+          10,
+          1550
+        ]
+      ],
+      "buffer": [
+        960,
+        151
+      ]
+    },
+    "errors": [],
+    "missing": []
+  },
+  {
+    "profile": "high",
+    "game": "poker",
+    "version": "before",
+    "ready": 3669,
+    "stats": {
+      "viewport": [
+        960,
+        540
+      ],
+      "css": [
+        960,
+        172.796875
+      ],
+      "buffer": [
+        960,
+        173
+      ],
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "reduced": true,
+      "scrollWidth": 960,
+      "stageAria": "true",
+      "controls": [
+        [
+          "focus",
+          "Focus",
+          false
+        ],
+        [
+          "table-audio",
+          "Enable sound",
+          false
+        ],
+        [
+          "voice",
+          "Voice on",
+          false
+        ],
+        [
+          "ez-chat",
+          "♥ Ez",
+          false
+        ],
+        [
+          "solo-table",
+          "Play solo now · vs Ezmerelda (AI)",
+          false
+        ],
+        [
+          "create-table",
+          "Invite a second player",
+          false
+        ]
+      ]
+    },
+    "controls": [
+      [
+        "Stand pat",
+        false
+      ]
+    ],
+    "selectionTest": "Queen of clubs",
+    "motionTest": {
+      "initial": 12,
+      "additional": 0
+    },
+    "perf": {
+      "durations": [
+        37.30000000074506,
+        41.5,
+        62.099999997764826,
+        69.69999999925494,
+        70.10000000149012,
+        204.10000000149012,
+        206.19999999925494
+      ],
+      "counts": [
+        [
+          12,
+          3540
+        ],
+        [
+          12,
+          3540
+        ],
+        [
+          12,
+          3540
+        ],
+        [
+          12,
+          3540
+        ],
+        [
+          12,
+          3540
+        ],
+        [
+          12,
+          3540
+        ],
+        [
+          12,
+          3540
+        ]
+      ],
+      "buffer": [
+        960,
+        151
+      ]
+    },
+    "errors": [],
+    "missing": []
+  },
+  {
+    "profile": "high",
+    "game": "poker",
+    "version": "after",
+    "ready": 5558,
+    "stats": {
+      "viewport": [
+        960,
+        540
+      ],
+      "css": [
+        960,
+        172.796875
+      ],
+      "buffer": [
+        960,
+        173
+      ],
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "reduced": true,
+      "scrollWidth": 960,
+      "stageAria": "true",
+      "controls": [
+        [
+          "focus",
+          "Focus",
+          false
+        ],
+        [
+          "table-audio",
+          "Enable sound",
+          false
+        ],
+        [
+          "voice",
+          "Voice on",
+          false
+        ],
+        [
+          "ez-chat",
+          "♥ Ez",
+          false
+        ],
+        [
+          "solo-table",
+          "Play solo now · vs Ezmerelda (AI)",
+          false
+        ],
+        [
+          "create-table",
+          "Invite a second player",
+          false
+        ]
+      ]
+    },
+    "controls": [
+      [
+        "Stand pat",
+        false
+      ]
+    ],
+    "selectionTest": "9 of clubs",
+    "motionTest": {
+      "initial": 10,
+      "additional": 0
+    },
+    "perf": {
+      "durations": [
+        45.400000002235174,
+        85.19999999925494,
+        103.90000000223517,
+        54.100000001490116,
+        68.89999999850988,
+        69,
+        77.80000000074506
+      ],
+      "counts": [
+        [
+          10,
+          1502
+        ],
+        [
+          10,
+          1502
+        ],
+        [
+          10,
+          1502
+        ],
+        [
+          10,
+          1502
+        ],
+        [
+          10,
+          1502
+        ],
+        [
+          10,
+          1502
+        ],
+        [
+          10,
+          1502
+        ]
+      ],
+      "buffer": [
+        960,
+        151
+      ]
+    },
+    "errors": [],
+    "missing": []
+  },
+  {
+    "profile": "desktop",
+    "game": "baccarat",
+    "version": "before",
+    "ready": 839,
+    "stats": {
+      "viewport": [
+        960,
+        540
+      ],
+      "css": [
+        960,
+        172.796875
+      ],
+      "buffer": [
+        960,
+        173
+      ],
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "reduced": false,
+      "scrollWidth": 960,
+      "stageAria": "true",
+      "controls": [
+        [
+          "focus",
+          "Focus",
+          false
+        ],
+        [
+          "table-audio",
+          "Enable sound",
+          false
+        ],
+        [
+          "voice",
+          "Voice on",
+          false
+        ],
+        [
+          "ez-chat",
+          "♥ Ez",
+          false
+        ],
+        [
+          "solo-table",
+          "Play solo now · vs Ezmerelda (AI)",
+          false
+        ],
+        [
+          "create-table",
+          "Invite a second player",
+          false
+        ]
+      ]
+    },
+    "controls": [
+      [
+        "PLAYER",
+        false
+      ],
+      [
+        "BANKER",
+        false
+      ],
+      [
+        "TIE",
+        false
+      ]
+    ],
+    "selectionTest": null,
+    "motionTest": {
+      "initial": 14,
+      "additional": 168
+    },
+    "perf": {
+      "durations": [
+        49.899999998509884,
+        36.899999998509884,
+        44.19999999925494,
+        53.20000000298023,
+        54.19999999925494,
+        33.69999999925494,
+        48.899999998509884
+      ],
+      "counts": [
+        [
+          14,
+          4130
+        ],
+        [
+          14,
+          4130
+        ],
+        [
+          14,
+          4130
+        ],
+        [
+          14,
+          4130
+        ],
+        [
+          14,
+          4130
+        ],
+        [
+          14,
+          4130
+        ],
+        [
+          14,
+          4130
+        ]
+      ],
+      "buffer": [
+        960,
+        151
+      ]
+    },
+    "errors": [],
+    "missing": []
+  },
+  {
+    "profile": "desktop",
+    "game": "baccarat",
+    "version": "after",
+    "ready": 6542,
+    "stats": {
+      "viewport": [
+        960,
+        540
+      ],
+      "css": [
+        960,
+        172.796875
+      ],
+      "buffer": [
+        960,
+        173
+      ],
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "reduced": false,
+      "scrollWidth": 960,
+      "stageAria": "true",
+      "controls": [
+        [
+          "focus",
+          "Focus",
+          false
+        ],
+        [
+          "table-audio",
+          "Enable sound",
+          false
+        ],
+        [
+          "voice",
+          "Voice on",
+          false
+        ],
+        [
+          "ez-chat",
+          "♥ Ez",
+          false
+        ],
+        [
+          "solo-table",
+          "Play solo now · vs Ezmerelda (AI)",
+          false
+        ],
+        [
+          "create-table",
+          "Invite a second player",
+          false
+        ]
+      ]
+    },
+    "controls": [
+      [
+        "PLAYER",
+        false
+      ],
+      [
+        "BANKER",
+        false
+      ],
+      [
+        "TIE",
+        false
+      ]
+    ],
+    "selectionTest": null,
+    "motionTest": {
+      "initial": 10,
+      "additional": 160
+    },
+    "perf": {
+      "durations": [
+        118,
+        44.399999998509884,
+        39.69999999925494,
+        94.5,
+        136.89999999850988,
+        52.600000001490116,
+        38.5
+      ],
+      "counts": [
+        [
+          10,
+          1550
+        ],
+        [
+          10,
+          1550
+        ],
+        [
+          10,
+          1550
+        ],
+        [
+          10,
+          1550
+        ],
+        [
+          10,
+          1550
+        ],
+        [
+          10,
+          1550
+        ],
+        [
+          10,
+          1550
+        ]
+      ],
+      "buffer": [
+        960,
+        151
+      ]
+    },
+    "errors": [],
+    "missing": []
+  },
+  {
+    "profile": "desktop",
+    "game": "poker",
+    "version": "before",
+    "ready": 1597,
+    "stats": {
+      "viewport": [
+        960,
+        540
+      ],
+      "css": [
+        960,
+        172.796875
+      ],
+      "buffer": [
+        960,
+        173
+      ],
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "reduced": false,
+      "scrollWidth": 960,
+      "stageAria": "true",
+      "controls": [
+        [
+          "focus",
+          "Focus",
+          false
+        ],
+        [
+          "table-audio",
+          "Enable sound",
+          false
+        ],
+        [
+          "voice",
+          "Voice on",
+          false
+        ],
+        [
+          "ez-chat",
+          "♥ Ez",
+          false
+        ],
+        [
+          "solo-table",
+          "Play solo now · vs Ezmerelda (AI)",
+          false
+        ],
+        [
+          "create-table",
+          "Invite a second player",
+          false
+        ]
+      ]
+    },
+    "controls": [
+      [
+        "Stand pat",
+        false
+      ]
+    ],
+    "selectionTest": "King of hearts",
+    "motionTest": {
+      "initial": 12,
+      "additional": 0
+    },
+    "perf": {
+      "durations": [
+        47.80000000074506,
+        55.30000000074506,
+        51.599999997764826,
+        50.30000000074506,
+        50.19999999925494,
+        20.100000001490116,
+        40.69999999925494
+      ],
+      "counts": [
+        [
+          12,
+          3540
+        ],
+        [
+          12,
+          3540
+        ],
+        [
+          12,
+          3540
+        ],
+        [
+          12,
+          3540
+        ],
+        [
+          12,
+          3540
+        ],
+        [
+          12,
+          3540
+        ],
+        [
+          12,
+          3540
+        ]
+      ],
+      "buffer": [
+        960,
+        151
+      ]
+    },
+    "errors": [],
+    "missing": []
+  },
+  {
+    "profile": "desktop",
+    "game": "poker",
+    "version": "after",
+    "ready": 3204,
+    "stats": {
+      "viewport": [
+        960,
+        540
+      ],
+      "css": [
+        960,
+        172.796875
+      ],
+      "buffer": [
+        960,
+        173
+      ],
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "reduced": false,
+      "scrollWidth": 960,
+      "stageAria": "true",
+      "controls": [
+        [
+          "focus",
+          "Focus",
+          false
+        ],
+        [
+          "table-audio",
+          "Enable sound",
+          false
+        ],
+        [
+          "voice",
+          "Voice on",
+          false
+        ],
+        [
+          "ez-chat",
+          "♥ Ez",
+          false
+        ],
+        [
+          "solo-table",
+          "Play solo now · vs Ezmerelda (AI)",
+          false
+        ],
+        [
+          "create-table",
+          "Invite a second player",
+          false
+        ]
+      ]
+    },
+    "controls": [
+      [
+        "Stand pat",
+        false
+      ]
+    ],
+    "selectionTest": "4 of diamonds",
+    "motionTest": {
+      "initial": 10,
+      "additional": 0
+    },
+    "perf": {
+      "durations": [
+        52,
+        31.300000000745058,
+        34.100000001490116,
+        25.400000002235174,
+        46.30000000074506,
+        22.599999997764826,
+        27
+      ],
+      "counts": [
+        [
+          10,
+          1502
+        ],
+        [
+          10,
+          1502
+        ],
+        [
+          10,
+          1502
+        ],
+        [
+          10,
+          1502
+        ],
+        [
+          10,
+          1502
+        ],
+        [
+          10,
+          1502
+        ],
+        [
+          10,
+          1502
+        ]
+      ],
+      "buffer": [
+        960,
+        151
+      ]
+    },
+    "errors": [],
+    "missing": []
+  }
+]

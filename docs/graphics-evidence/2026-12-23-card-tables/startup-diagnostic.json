@@ -1,0 +1,638 @@
+[
+  {
+    "game": "baccarat",
+    "version": "before",
+    "profile": "desktop",
+    "round": 0,
+    "ready": 846,
+    "stages": {
+      "mount": 269,
+      "first": 153.5,
+      "frames": 1,
+      "calls": {
+        "texImage2D": {
+          "count": 9,
+          "ms": 0.10000000149011612
+        },
+        "compileShader": {
+          "count": 14,
+          "ms": 0.10000000149011612
+        },
+        "linkProgram": {
+          "count": 7,
+          "ms": 0
+        },
+        "getProgramParameter": {
+          "count": 21,
+          "ms": 2.3999999947845936
+        },
+        "drawElements": {
+          "count": 49,
+          "ms": 0.09999999776482582
+        },
+        "drawArrays": {
+          "count": 34,
+          "ms": 0
+        },
+        "texSubImage2D": {
+          "count": 6,
+          "ms": 7.5999999940395355
+        }
+      }
+    },
+    "now": 843.3000000007451,
+    "viewport": [
+      960,
+      540
+    ],
+    "buffer": [
+      960,
+      173
+    ]
+  },
+  {
+    "game": "baccarat",
+    "version": "after",
+    "profile": "desktop",
+    "round": 0,
+    "ready": 949,
+    "stages": {
+      "mount": 391.8999999985099,
+      "first": 441.9000000022352,
+      "frames": 1,
+      "calls": {
+        "texImage2D": {
+          "count": 9,
+          "ms": 0
+        },
+        "compileShader": {
+          "count": 18,
+          "ms": 0
+        },
+        "linkProgram": {
+          "count": 9,
+          "ms": 0.10000000149011612
+        },
+        "getProgramParameter": {
+          "count": 27,
+          "ms": 6.700000002980232
+        },
+        "drawElements": {
+          "count": 39,
+          "ms": 2.2000000029802322
+        },
+        "drawArrays": {
+          "count": 34,
+          "ms": 0.09999999776482582
+        },
+        "texSubImage2D": {
+          "count": 6,
+          "ms": 4.900000009685755
+        },
+        "drawElementsInstanced": {
+          "count": 2,
+          "ms": 0
+        }
+      }
+    },
+    "now": 957.5,
+    "viewport": [
+      960,
+      540
+    ],
+    "buffer": [
+      960,
+      173
+    ]
+  },
+  {
+    "game": "baccarat",
+    "version": "after",
+    "profile": "desktop",
+    "round": 1,
+    "ready": 433,
+    "stages": {
+      "mount": 168.5,
+      "first": 125.60000000149012,
+      "frames": 1,
+      "calls": {
+        "texImage2D": {
+          "count": 9,
+          "ms": 0.10000000149011612
+        },
+        "compileShader": {
+          "count": 18,
+          "ms": 0.09999999776482582
+        },
+        "linkProgram": {
+          "count": 9,
+          "ms": 0.10000000149011612
+        },
+        "getProgramParameter": {
+          "count": 27,
+          "ms": 6.199999999254942
+        },
+        "drawElements": {
+          "count": 39,
+          "ms": 0.30000000074505806
+        },
+        "drawArrays": {
+          "count": 34,
+          "ms": 0.09999999776482582
+        },
+        "texSubImage2D": {
+          "count": 6,
+          "ms": 6.299999997019768
+        },
+        "drawElementsInstanced": {
+          "count": 2,
+          "ms": 0
+        }
+      }
+    },
+    "now": 433.3999999985099,
+    "viewport": [
+      960,
+      540
+    ],
+    "buffer": [
+      960,
+      173
+    ]
+  },
+  {
+    "game": "baccarat",
+    "version": "before",
+    "profile": "desktop",
+    "round": 1,
+    "ready": 611,
+    "stages": {
+      "mount": 240.10000000149012,
+      "first": 116.69999999925494,
+      "frames": 1,
+      "calls": {
+        "texImage2D": {
+          "count": 9,
+          "ms": 0
+        },
+        "compileShader": {
+          "count": 14,
+          "ms": 0.19999999925494194
+        },
+        "linkProgram": {
+          "count": 7,
+          "ms": 0.10000000149011612
+        },
+        "getProgramParameter": {
+          "count": 21,
+          "ms": 19.399999998509884
+        },
+        "drawElements": {
+          "count": 49,
+          "ms": 0.30000000074505806
+        },
+        "drawArrays": {
+          "count": 34,
+          "ms": 0.30000000074505806
+        },
+        "texSubImage2D": {
+          "count": 6,
+          "ms": 4.899999998509884
+        }
+      }
+    },
+    "now": 610.3999999985099,
+    "viewport": [
+      960,
+      540
+    ],
+    "buffer": [
+      960,
+      173
+    ]
+  },
+  {
+    "game": "baccarat",
+    "version": "before",
+    "profile": "desktop",
+    "round": 2,
+    "ready": 946,
+    "stages": {
+      "mount": 324.80000000074506,
+      "first": 356,
+      "frames": 2,
+      "calls": {
+        "texImage2D": {
+          "count": 9,
+          "ms": 0
+        },
+        "compileShader": {
+          "count": 14,
+          "ms": 0
+        },
+        "linkProgram": {
+          "count": 7,
+          "ms": 0.10000000149011612
+        },
+        "getProgramParameter": {
+          "count": 21,
+          "ms": 14
+        },
+        "drawElements": {
+          "count": 55,
+          "ms": 0.19999999925494194
+        },
+        "drawArrays": {
+          "count": 40,
+          "ms": 0.19999999925494194
+        },
+        "texSubImage2D": {
+          "count": 6,
+          "ms": 81.30000000447035
+        }
+      }
+    },
+    "now": 948,
+    "viewport": [
+      960,
+      540
+    ],
+    "buffer": [
+      960,
+      173
+    ]
+  },
+  {
+    "game": "baccarat",
+    "version": "after",
+    "profile": "desktop",
+    "round": 2,
+    "ready": 850,
+    "stages": {
+      "mount": 336.69999999925494,
+      "first": 279.8999999985099,
+      "frames": 1,
+      "calls": {
+        "texImage2D": {
+          "count": 9,
+          "ms": 0.6000000014901161
+        },
+        "compileShader": {
+          "count": 18,
+          "ms": 0.30000000074505806
+        },
+        "linkProgram": {
+          "count": 9,
+          "ms": 0
+        },
+        "getProgramParameter": {
+          "count": 27,
+          "ms": 6.299999997019768
+        },
+        "drawElements": {
+          "count": 39,
+          "ms": 0.19999999925494194
+        },
+        "drawArrays": {
+          "count": 34,
+          "ms": 0.09999999776482582
+        },
+        "texSubImage2D": {
+          "count": 6,
+          "ms": 7.900000002235174
+        },
+        "drawElementsInstanced": {
+          "count": 2,
+          "ms": 0
+        }
+      }
+    },
+    "now": 851.1000000014901,
+    "viewport": [
+      960,
+      540
+    ],
+    "buffer": [
+      960,
+      173
+    ]
+  },
+  {
+    "game": "baccarat",
+    "version": "before",
+    "profile": "mobile",
+    "round": 0,
+    "ready": 538,
+    "stages": {
+      "mount": 212.89999999850988,
+      "first": 160.10000000149012,
+      "frames": 1,
+      "calls": {
+        "texImage2D": {
+          "count": 9,
+          "ms": 0.19999999925494194
+        },
+        "compileShader": {
+          "count": 14,
+          "ms": 0
+        },
+        "linkProgram": {
+          "count": 7,
+          "ms": 0
+        },
+        "getProgramParameter": {
+          "count": 21,
+          "ms": 2
+        },
+        "drawElements": {
+          "count": 49,
+          "ms": 0.5000000037252903
+        },
+        "drawArrays": {
+          "count": 34,
+          "ms": 0
+        },
+        "texSubImage2D": {
+          "count": 6,
+          "ms": 13.5
+        }
+      }
+    },
+    "now": 544.1000000014901,
+    "viewport": [
+      390,
+      844
+    ],
+    "buffer": [
+      390,
+      144
+    ]
+  },
+  {
+    "game": "baccarat",
+    "version": "after",
+    "profile": "mobile",
+    "round": 0,
+    "ready": 656,
+    "stages": {
+      "mount": 234.80000000074506,
+      "first": 310.9000000022352,
+      "frames": 2,
+      "calls": {
+        "texImage2D": {
+          "count": 9,
+          "ms": 0
+        },
+        "compileShader": {
+          "count": 18,
+          "ms": 0.19999999925494194
+        },
+        "linkProgram": {
+          "count": 9,
+          "ms": 0
+        },
+        "getProgramParameter": {
+          "count": 27,
+          "ms": 1.8999999985098839
+        },
+        "drawElements": {
+          "count": 40,
+          "ms": 0.19999999925494194
+        },
+        "drawArrays": {
+          "count": 40,
+          "ms": 0
+        },
+        "texSubImage2D": {
+          "count": 6,
+          "ms": 7.599999997764826
+        },
+        "drawElementsInstanced": {
+          "count": 3,
+          "ms": 0
+        }
+      }
+    },
+    "now": 656.4000000022352,
+    "viewport": [
+      390,
+      844
+    ],
+    "buffer": [
+      390,
+      144
+    ]
+  },
+  {
+    "game": "baccarat",
+    "version": "after",
+    "profile": "mobile",
+    "round": 1,
+    "ready": 522,
+    "stages": {
+      "mount": 170.60000000149012,
+      "first": 164.59999999776483,
+      "frames": 1,
+      "calls": {
+        "texImage2D": {
+          "count": 9,
+          "ms": 0
+        },
+        "compileShader": {
+          "count": 18,
+          "ms": 0
+        },
+        "linkProgram": {
+          "count": 9,
+          "ms": 0
+        },
+        "getProgramParameter": {
+          "count": 27,
+          "ms": 4.199999999254942
+        },
+        "drawElements": {
+          "count": 39,
+          "ms": 0.30000000074505806
+        },
+        "drawArrays": {
+          "count": 34,
+          "ms": 0
+        },
+        "texSubImage2D": {
+          "count": 6,
+          "ms": 4.5
+        },
+        "drawElementsInstanced": {
+          "count": 2,
+          "ms": 0
+        }
+      }
+    },
+    "now": 520.8000000007451,
+    "viewport": [
+      390,
+      844
+    ],
+    "buffer": [
+      390,
+      144
+    ]
+  },
+  {
+    "game": "baccarat",
+    "version": "before",
+    "profile": "mobile",
+    "round": 1,
+    "ready": 1093,
+    "stages": {
+      "mount": 304.30000000074506,
+      "first": 290.5999999977648,
+      "frames": 1,
+      "calls": {
+        "texImage2D": {
+          "count": 9,
+          "ms": 0.10000000149011612
+        },
+        "compileShader": {
+          "count": 14,
+          "ms": 0.10000000149011612
+        },
+        "linkProgram": {
+          "count": 7,
+          "ms": 0
+        },
+        "getProgramParameter": {
+          "count": 21,
+          "ms": 7.50000000372529
+        },
+        "drawElements": {
+          "count": 49,
+          "ms": 0.09999999776482582
+        },
+        "drawArrays": {
+          "count": 34,
+          "ms": 0
+        },
+        "texSubImage2D": {
+          "count": 6,
+          "ms": 15.5
+        }
+      }
+    },
+    "now": 3360.5,
+    "viewport": [
+      390,
+      844
+    ],
+    "buffer": [
+      390,
+      144
+    ]
+  },
+  {
+    "game": "baccarat",
+    "version": "before",
+    "profile": "mobile",
+    "round": 2,
+    "ready": 4390,
+    "stages": {
+      "mount": 716.3000000007451,
+      "first": 522.1999999992549,
+      "frames": 2,
+      "calls": {
+        "texImage2D": {
+          "count": 9,
+          "ms": 0.5000000037252903
+        },
+        "compileShader": {
+          "count": 14,
+          "ms": 0.09999999776482582
+        },
+        "linkProgram": {
+          "count": 7,
+          "ms": 0
+        },
+        "getProgramParameter": {
+          "count": 21,
+          "ms": 24.599999997764826
+        },
+        "drawElements": {
+          "count": 55,
+          "ms": 0.19999999925494194
+        },
+        "drawArrays": {
+          "count": 40,
+          "ms": 0.19999999925494194
+        },
+        "texSubImage2D": {
+          "count": 6,
+          "ms": 21.299999997019768
+        }
+      }
+    },
+    "now": 4388.89999999851,
+    "viewport": [
+      390,
+      844
+    ],
+    "buffer": [
+      390,
+      144
+    ]
+  },
+  {
+    "game": "baccarat",
+    "version": "after",
+    "profile": "mobile",
+    "round": 2,
+    "ready": 515,
+    "stages": {
+      "mount": 157.40000000223517,
+      "first": 148.5,
+      "frames": 1,
+      "calls": {
+        "texImage2D": {
+          "count": 9,
+          "ms": 0.6999999992549419
+        },
+        "compileShader": {
+          "count": 18,
+          "ms": 0
+        },
+        "linkProgram": {
+          "count": 9,
+          "ms": 0
+        },
+        "getProgramParameter": {
+          "count": 27,
+          "ms": 2.0000000037252903
+        },
+        "drawElements": {
+          "count": 39,
+          "ms": 0.09999999776482582
+        },
+        "drawArrays": {
+          "count": 34,
+          "ms": 0
+        },
+        "texSubImage2D": {
+          "count": 6,
+          "ms": 7.799999997019768
+        },
+        "drawElementsInstanced": {
+          "count": 2,
+          "ms": 0
+        }
+      }
+    },
+    "now": 510.1000000014901,
+    "viewport": [
+      390,
+      844
+    ],
+    "buffer": [
+      390,
+      144
+    ]
+  }
+]
