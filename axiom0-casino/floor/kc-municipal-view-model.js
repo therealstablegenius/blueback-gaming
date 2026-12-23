@@ -37,7 +37,7 @@ export function crewSnapshots(minute, city='kc') {
 export function tourView(state, department, minute) {
   const d=Municipal.catalog.find(x=>x.id===department);
   const valid=Municipal.restore(state);
-  return { now:simLabel(minute), department:d||null, sessions:d?Municipal.sessions(d.id,minute).map(s=>({...s,label:simLabel(s.start),available:!valid.bookings.some(b=>['reserved','active'].includes(b.status)&&b.start<s.end&&s.start<b.end)})):[],
+  return { now:simLabel(minute), civicNotice:d?Municipal.civicContext(d.id,minute):null, department:d||null, sessions:d?Municipal.sessions(d.id,minute).map(s=>({...s,label:simLabel(s.start),available:!valid.bookings.some(b=>['reserved','active'].includes(b.status)&&b.start<s.end&&s.start<b.end)})):[],
     bookings:valid.bookings.filter(b=>b.end>minute&&['reserved','active'].includes(b.status)).map(b=>({...b,label:simLabel(b.start)})),
     reminders:Municipal.reminder(valid,minute), routeStatus:'Pending source-backed meeting location and route verification. Boarding unavailable.' };
 }
