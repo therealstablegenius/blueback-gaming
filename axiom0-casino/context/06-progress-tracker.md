@@ -619,3 +619,11 @@ Passed 59 root tests, 22 mock adapter checks, 51 nested tests, 106 release tests
 - `badly-lines.js` says who speaks each line (narrator, Ray, Cody, Lena, Derrick, Marco, scanner). `story-voice.js` plays them. `story-kit.js` has `hooks`, empty in the other story games, so Black Salt and Ales Circle can be voiced the same way.
 - Recordings: `badly-voice/`, Kokoro. Change any wording and it must be recorded again (`deploy/badly-lines.mjs`, `deploy/tour-voice.py`); `test-badly.mjs` fails if a written line has no recording.
 - A card moves on by itself once its line is heard. With voices off it waits for "Go on". Counters on the screen ("The bridge, 412 m") are not read.
+## 2026-12-23 — HEAVELL, Game I: chapters 1 to 3, and the Obsidian Nave
+- Howard's four-game, 36-chapter saga, built on Infinite Queen's framework, first person, at `/heavell`. Chapters 4 to 9 show "Not made yet". Rules: `heavell-core.js`; look: `heavell-kit.js`; page: `heavell.js`; words: `heavell-lines.js`; recordings: `heavell-voice/` (Kokoro; reword a line and it must be recorded again, the test checks).
+- The first wish can be refused: chains over the gaps then carry him instead of the second jump. His endings need a no-wish path, so keep one in every chapter.
+- The Nave: twelve Ash Wardens, then Satan in three phases. Its number of shadows in phase three comes from the debts in the saved ledger.
+- `heavell-dread.js`: twelve of the hundred elements in Howard's codex, by his numbers. 51, 55 and 56 are covered elsewhere. The other 85 belong to later chapters.
+- Held for later games: his Descent simulation (four trapped souls), full gravity turning, realm doors, the four endings. The ledger is saved on the device, not hash-chained.
+- Chapter 3 is "Eleven Minutes Inside", and no names or passages from published novels are used. Reference pictures were not used as files; three carry stock watermarks.
+- Ezmerelda's and AXIOM0's lines are written and recorded, not a live model. Not measured: real phones, frame rate, how the voices sound to a listener.
