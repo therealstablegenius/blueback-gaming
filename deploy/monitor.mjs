@@ -43,6 +43,14 @@ if (DEEP) {
     ws.onmessage = (e) => { try { const m = JSON.parse(e.data); if (m.type === 'WELCOME') done({ ok: true, why: `wave ${m.wave}, ${m.players.length} runner(s), ${m.leaderboard.length} on leaderboard` }); else if (m.type === 'FULL') done({ ok: true, why: 'arena full (16)' }); } catch { /* ignore */ } };
     ws.onerror = () => done({ ok: false, why: 'WebSocket error' });
   }));
+  // Books a seat on tomorrow's history tour the way the booking form does, then gives it back.
+  await check('Live hubs', 'Tour reservation (book and cancel)', () => new Promise((resolve) => {
+    const ws = new WebSocket(BASE.replace(/^http/, 'ws') + '/tour/ws', { headers: { Origin: BASE } }), dep = Math.floor(Date.now() / 3600000) + 20;
+    let fin = false, step = 'no welcome'; const done = (r) => { if (fin) return; fin = true; clearTimeout(t); try { ws.close(); } catch { /* closed */ } resolve(r); };
+    const t = setTimeout(() => done({ ok: false, why: step + ' in 10 s' }), 10000);
+    ws.onmessage = (e) => { let m; try { m = JSON.parse(e.data); } catch { return; } if (m.t === 'welcome') { step = 'no reservation'; ws.send(JSON.stringify({ t: 'book', dep })); } else if (m.t === 'booked') { step = 'no cancellation'; ws.send(JSON.stringify({ t: 'cancel', dep, code: m.code })); } else if (m.t === 'canceled') done({ ok: m.ok, why: 'seat booked and returned' }); else if (m.t === 'nobook') done({ ok: m.why === 'full', why: 'not booked: ' + m.why }); };
+    ws.onerror = (e) => done({ ok: false, why: 'WebSocket error ' + (e.message || '') }); ws.onclose = (e) => done({ ok: false, why: 'closed ' + e.code });
+  }));
 }
 
 const failed = results.filter((r) => !r.ok), slow = results.filter((r) => r.ok && r.slow);
