@@ -1,0 +1,27 @@
+node-tests
+ℹ tests 215
+ℹ pass 215
+ℹ fail 0
+ℹ cancelled 0
+ℹ duration_ms 19031.750985
+casino-tests
+ℹ tests 51
+ℹ pass 51
+ℹ fail 0
+ℹ cancelled 0
+ℹ duration_ms 3948.542493
+release
+ℹ tests 140
+ℹ pass 140
+ℹ fail 0
+ℹ cancelled 0
+ℹ duration_ms 31700.564817
+saas
+ℹ tests 5
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ duration_ms 5388.07552
+PASS: 22 Peer Pay adapter checks (mock transport; zero real transfers).
+Oriole witness over 16 exported records (5 settlements, final balance 1000): SINGS
+Same export with one payout quietly raised by 500: Oracle is SILENT

@@ -3,6 +3,7 @@
  * Everything here is simple geometry built when a scene starts and removed when it ends. One light, no textures loaded.
  */
 import * as THREE from './three.module.js';
+import { createWolfHandAssets, createWolfHand, frameWolfHands } from './london-claw-model.js';
 import { labelSprite } from './truth-ave-atlas.js';
 import { NightmareRun, LycanForm, LYCAN, MOON, moonAt } from './london-nightmare-core.js';
 import { CITY } from './truth-ave-city.js';
@@ -82,7 +83,10 @@ export class NightmareWorld {
     part(this.mark, new THREE.RingGeometry(6.4, 7, 48), new THREE.MeshBasicMaterial({ color: 0xc084fc, transparent: true, opacity: 0.85, side: THREE.DoubleSide }), 0, 0.42, 0, 1, 1, 1, -Math.PI / 2);
     part(this.mark, new THREE.CylinderGeometry(0.7, 0.7, 90, 12, 1, true), new THREE.MeshBasicMaterial({ color: 0xc084fc, transparent: true, opacity: 0.25, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide }), 0, 45, 0);
     this.claws = new THREE.Group(); this.claws.visible = false; camera.add(this.claws);
-    for (const s of [-1, 1]) { const paw = new THREE.Group(); paw.position.set(s * 0.34, -0.3, -0.62); this.claws.add(paw); part(paw, G.ball, M.fur, 0, -0.02, 0.1, 0.17, 0.11, 0.26); for (let k = -1.5; k <= 1.5; k++) part(paw, G.cone, M.brass, k * 0.055, 0.02, -0.17, 0.034, 0.24, 0.034, -Math.PI / 2 - 0.25); }
+    this.clawAssets = createWolfHandAssets(THREE);
+    for (const s of [-1, 1]) this.claws.add(createWolfHand(THREE, this.clawAssets, s));
+    frameWolfHands(this.claws.children, camera.aspect);
+    this.clawAspect = camera.aspect;
     this.claws.traverse((o) => { o.frustumCulled = false; });
     const el = this.el = document.createElement('div'); el.id = 'nightmare'; el.className = 'mono'; el.hidden = true;
     el.innerHTML = '<div class="nm-head"><b class="nm-title"></b><span class="nm-count"></span></div><div class="nm-goal"></div><div class="nm-track"><i class="nm-fill"></i></div>';
@@ -120,7 +124,7 @@ export class NightmareWorld {
   }
   /** Compile every nightmare material while the start screen is up, so a scene never stutters open (Howard's Hyper-Shell prototype). */
   async prewarm(renderer) {
-    const g = new THREE.Group(); Object.values(M).forEach((m) => part(g, G.box, m, 0, 0, 0)); part(g, G.ring, M.shock, 0, 0, 0);
+    const g = new THREE.Group(); Object.values(M).forEach((m) => part(g, G.box, m, 0, 0, 0)); part(g, G.ring, M.shock, 0, 0, 0); g.add(createWolfHand(THREE, this.clawAssets, 1));
     try { if (renderer.compileAsync) await renderer.compileAsync(g, this.camera, this.scene); else renderer.compile(g, this.camera, this.scene); } catch { /* the scene compiles on first use instead */ }
   }
   reset() { this.run.reset(); this.lycan.reset(); this.clear(); this.shape(); this.moonTurned = false; this.moonRise = 0; this.moonEl = MOON.low; this.howlT = -1; if (this.howlRing) this.howlRing.visible = false; }
@@ -172,8 +176,8 @@ export class NightmareWorld {
     const bar = a ? (a.hold > 0 ? a.hold : a.meter) : 0; q('.nm-track').hidden = !(bar > 0); q('.nm-fill').style.transform = `scaleX(${Math.min(1, bar)})`; el.classList.toggle('seen', !!a && !!a.seen);
     const r = Math.round(this.lycan.rage), rv = document.getElementById('rage-val'), rf = document.getElementById('rage-fill'); if (rv) set(rv, this.lycan.on ? `WOLF ${r}%` : r + '%'); if (rf) rf.style.transform = `scaleX(${r / 100})`;
   }
-  swipe() { if (!this.lycan.on) return; this.claws.rotation.x = -0.5; document.body.classList.remove('claw'); void document.body.offsetWidth; document.body.classList.add('claw'); }
-  settle(dt) { this.claws.rotation.x += (0 - this.claws.rotation.x) * Math.min(1, dt * 9); }
+  swipe() { if (!this.lycan.on) return; if (!this.still) this.claws.rotation.x = -0.5; document.body.classList.remove('claw'); void document.body.offsetWidth; document.body.classList.add('claw'); }
+  settle(dt) { if (this.clawAspect !== this.camera.aspect) { this.clawAspect = this.camera.aspect; frameWolfHands(this.claws.children, this.clawAspect); } this.claws.rotation.x = this.still ? 0 : this.claws.rotation.x * (1 - Math.min(1, dt * 9)); }
 }
 
 /**

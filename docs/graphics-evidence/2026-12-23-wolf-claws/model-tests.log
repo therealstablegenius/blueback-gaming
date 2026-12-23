@@ -1,0 +1,10 @@
+{ triangles: 1344, draws: 4, vertices: 358 }
+✔ original claws have five curved components, intact indices, regular normals and a compact shared mesh budget (45.184381ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 249.643238
