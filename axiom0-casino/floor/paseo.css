@@ -55,3 +55,5 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #05070c; col
 /* Keep status text legible against both bright daytime and dark nighttime skies. */
 .pd-swoonbox { box-sizing: border-box; padding: 6px 10px; border-radius: 10px; background: rgba(8,10,16,.72); border: 1px solid rgba(255,211,107,.28); }
 .pd-help { box-sizing: border-box; max-width: calc(100vw - 24px); padding: 5px 8px; border-radius: 8px; white-space: normal; text-align: center; background: rgba(8,10,16,.74); opacity: 1; }
+/* A narrow window without the phone menu: the music player sits above the speed, the help line and the captions. */
+@media (max-width: 700px) { body:not(.ph-on) .bb-jukebox { bottom: 256px; } }
