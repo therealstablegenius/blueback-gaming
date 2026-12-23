@@ -654,3 +654,7 @@ Passed 59 root tests, 22 mock adapter checks, 51 nested tests, 106 release tests
 - Howard asked for eight St. Louis missions, one an hour, each darker, from local news, on real streets, pushed to `main` as they pass. `/stl-nights`. Plan, limits and sources: `context/stl-nights.md`.
 - Night 1, No Refunds: N 6th St from St. Charles to Olive at its real length, then the old department store. New rules: wax figures that only move when out of sight, letters falling off the building.
 - `heavell.js` now plays either book. Not tested: real phones, frame rate on real graphics cards, how the voices sound to a listener.
+
+## 2026-12-23 — The map worker
+- `.github/workflows/map-worker.yml` runs `deploy/map-worker.mjs` nightly on GitHub, eight places a run, 96 places listed across every inhabited continent. It writes only `maps/`, which is not part of the site. After the list is done it refreshes places older than 30 days, oldest first.
+- Data: OpenStreetMap, ODbL. The repository is public, so the selection is shared under the same license, as it asks. Streets only: no buildings, heights or traffic.
