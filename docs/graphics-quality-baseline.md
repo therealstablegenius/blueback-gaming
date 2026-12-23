@@ -1276,3 +1276,25 @@ Controlled same-document readback medians 41.05→28.40 ms desktop, 13.35→12.0
 ## December 23, 2026 CST — Howard Mall desktop grounding / exact low fallback
 
 [Final V6 before/after screenshots, source provenance, raw evidence, rejected V5 and verification](graphics-evidence/2026-12-23-mall-desktop/README.md). Exact current source/live 53d03ea; 73 public alias/world URLs HTTP 200 (not gameplay certification). Resolved previous isolated Mall candidate performance hold by retaining exact original coarse/explicit-low scene, full body and single draw tier. Desktop original backed display joinery, subtle floor occlusion and distance-tapered local contact footprints, conservative view-plane culling, opt-in low-tessellation far body. **20 matched low framebuffer poses: zero changed channels, identical body buffers and draw/resource counts**; complete stock and game interactions remain intact. Desktop 60 synchronized samples in two exact alternating run pairs: pooled 180.5→136.5, 131.4→128.6 ms, p90 525.0→404.9 and 194.1→198.0; separate-page 200.4→112.7 and diagnostic 138.9→85.5. Per-view tiny mixed and some initial adverse samples; final far-end controlled +3.3%, -0.2%, proxy -21.1%. Same work low timing also fluctuates. Desktop 108,336→76,896 concourse, 130,818→10,706 storefront triangles, far body 1,898→726. All numbers SwiftShader forced-readback proxies, not FPS; actual devices, memory, light transport and AAA comparison unverified. M/G/L/A/C/I/UI/P/R stays 2/2/1/1/2/2/2/U/2 (0–4/U), local desktop shelving/grounding 1→2, mobile unchanged. 428 Node checks +22 mock-only adapter checks, paired input/play, four full endings, 25 frustum witnesses, shared default smoke. No other game, financial/backend, audio, rules/auth/RNG or new asset purchases. Conditional release via current-main lease and current authorized workflow only. Next rotate weakest Oracle/casino table, Truth Ave, London/Estates character anatomical fidelity and all newer/unmeasured worlds.
+
+
+## December 23, 2026 CST — Killa City Arena street light, contact shadows and building depth
+
+[Matched pictures, cost and limits](graphics-evidence/2026-12-23-killa-city-light/README.md). The five tall blocks are now built with recessed windows and shopfronts, sign boards, awnings, stepped cornices, ledges and rooftop equipment, with every wall exactly on its collision box. Light from the panes that are actually lit falls on the road, together with shade at the foot of buildings, cover, walls and lamps, all calculated once at load and laid into the road's own material. Desktop also mirrors the lit panes in the wet road. Characters, fallen bodies and pickups get soft contact shadows in one draw. The glowing lids on cover blocks and roofs are now edge lines. Phones use smaller textures and skip the mirror and small trim; `?quality=low` is pixel-identical to main.
+
+Mean draw calls 125 → 110 desktop and 102 → 94 phone; triangles 39,874 → 52,279 and 17,966 → 24,284. Scripted play matches main at every sample.
+
+**Scores (M/G/L/A/C/I/UI/P/R).** 2/2/1/U/1/2/1/U/U → **2/2/2/U/1/2/1/U/U**. Lighting 2: near the buildings, light now has a visible source, colour, direction and falloff, and things meet the ground. It is not 3, because that light never reaches characters, cover or walls, and the middle of the arena is still dark. Geometry stays 2: the blocks no longer read as single boxes, but cover, crates and road paint do.
+
+**What still looks fake.**
+
+- Window light falls on the road only. It does not reach characters, cover blocks, neighbouring walls or the gun.
+- Shop interiors are flat paintings behind the glass, six designs repeated, with the same shelves whatever the sign says. Nobody walks around inside.
+- The far side of the street and the south end are still nearly black, and from the spawn point the change is small.
+- Character shadows are soft blobs plus one stretched blob away from the nearest street lamp, not true silhouettes, and shop light does not cast them.
+- Cover blocks are still plain boxes. Their glowing lids are now edge lines, which stops the full-screen white-out when you stand against one, but a bright cyan band and haze remain up close.
+- Road paint is still oversized, and yellow lines close to a lit shop look bright. The pickup crate is still a plain green box.
+- The mirrored windows are an approximation of a wet road: they show windows only, not lamps, signs, neon or people.
+- Rooftop tanks and units exist but are hard to see against the black sky.
+
+**Next target.** Shop light on characters and cover, then the cover blocks and pickup crate themselves. Characters remain the weakest score.
