@@ -9,6 +9,7 @@
  *  Original score (deep-funk.js): 70s deep funk with Silver Apples-style oscillators. Real KC time and weather (kc-sky).
  *  AFK are Blueback test tokens.
  */
+import { campaign, sign as campaignSign } from './bb-campaign.js';
 import * as THREE from './three.module.js';
 import { DELILAH_SAYS, delilahPitch, SHE, INLAWS, MISSIONS, MODE_SPEC, hexStep, hexAdd, curseEffects, HEX, wifeSees, EX_SEE, EX_LINES, WIFE_LINES, INLAW_LINES, DELILAH_LINES, inlawSpeed, heatStep, LIMIT, finalPay, ENDINGS, gemPlaces, GEM, TOTAL_GEMS } from './she-devil-core.js';
 import { MOVES, HOWARD_MOVES as BRO_MOVES, resolveHit } from './paseo-core.js';
@@ -175,6 +176,7 @@ function buildMission(mi) {
   blds.forEach((b, i) => { const p = pose(b.s, b.side * b.d), t = tanAt(b.s); dummy.position.set(p.x, b.h / 2, p.z); dummy.rotation.set(0, Math.atan2(t.x, t.z), 0); dummy.scale.set(b.w, b.h, b.dep); dummy.updateMatrix(); inst.setMatrixAt(i, dummy.matrix); inst.setColorAt(i, new THREE.Color().setHSL(0.045 + Math.random() * 0.1, 0.10, 0.79 + Math.random() * 0.15)); }); g.add(inst);
   if (m.mode !== 'plane' && m.mode !== 'boat') { const poles = []; for (let s = 10; s < W.L; s += 28) for (const side of [1, -1]) poles.push(pose(s, side * (H + 0.8))); const pm = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.12, 0.16, 7, 6), M(0x3a3f47), poles.length), hm = new THREE.InstancedMesh(new THREE.SphereGeometry(0.4, 8, 6), lampHeads, poles.length); poles.forEach((p, i) => { dummy.rotation.set(0, 0, 0); dummy.scale.set(1, 1, 1); dummy.position.set(p.x, 3.5, p.z); dummy.updateMatrix(); pm.setMatrixAt(i, dummy.matrix); dummy.position.y = 7.1; dummy.updateMatrix(); hm.setMatrixAt(i, dummy.matrix); }); g.add(pm, hm); W.lamps = poles; } else W.lamps = [];
   // landmarks
+  if (m.mode !== 'plane') { campaign.camera = camera; const boat = m.mode === 'boat', w = boat ? 12 : 3.4; for (let s = 24, k = 0; s < W.L - 16; s += m.mode === 'foot' ? 55 : boat ? 260 : 130, k++) { const side = k % 2 ? 1 : -1, o = lm(g, s, side, H + (boat ? 12 : 2)), b = campaignSign({ kind: k % 4 === 1 ? 'screen' : 'board', w, up: boat ? 5 : 3.4, k, both: true }); b.rotation.y = side * -0.9; o.add(b); } } // campaign signs
   if (m.id === 'keys') { const a = lm(g, 4, -1, 15); box(a, 16, 9, 10, brick, 0, 4.5, -4); const t = sign('AMERICAN JAZZ MUSEUM', 12, 1.4, '#7dd3fc'); t.position.set(0, 7, 1.1); a.add(t); const b = lm(g, W.L * 0.2, 1, 15); box(b, 14, 10, 10, brick, 0, 5, -4); const gm = sign('GEM', 6, 2.4, '#ff5ca8'); gm.position.set(0, 8, 1.2); b.add(gm); const n = sign('18TH & VINE', 9, 1.5, '#ffd36b'); n.position.set(0, 5.2, 1.2); b.add(n); }
   if (m.id === 'car') { const a = lm(g, W.noteS[3], -1, 26); box(a, 30, 30, 18, M(0x8b8f99), 0, 15, -6); const t = sign('CROWN CENTER', 14, 1.8, '#fecaca'); t.position.set(0, 32, 3.2); a.add(t); const w = lm(g, W.L - 6, 1, 18); const t2 = sign('WESTPORT', 14, 2.4, '#ffd36b'); t2.position.set(0, 7, 0); w.add(t2); }
   if (m.id === 'bike') { const a = lm(g, W.L - 6, 1, 20); box(a, 34, 16, 18, brick, 0, 8, -6); const t = sign('LIVESTOCK EXCHANGE · WEST BOTTOMS', 26, 1.6, '#ffe9b0'); t.position.set(0, 17, 3.2); a.add(t); }

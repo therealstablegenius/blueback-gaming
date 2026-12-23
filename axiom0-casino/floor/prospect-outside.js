@@ -4,6 +4,7 @@
  *  the block across the street, the alley on the west side and the back lot.
  *  The light follows the real clock in Kansas City: daylight by day, streetlights and lit windows at night.
  */
+import { sign as campaignSign } from './bb-campaign.js';
 import * as THREE from './three.module.js';
 import { WAREHOUSE, SECURITY_CAMS, kcHours, daylight } from './prospect-core.js';
 import { buildRunner, animateHuman } from './truth-ave-humans.js';
@@ -42,6 +43,7 @@ export function buildOutside() {
   box(scene, 1.2, 2.6, 0.2, M(0x1f2937, { metalness: 0.5 }), 6, 1.3, HD + 0.36); // the walk-in door
   const sign = new THREE.Mesh(new THREE.PlaneGeometry(12, 2.2), new THREE.MeshBasicMaterial({ map: tex(1024, 192, (x, w, h) => { x.fillStyle = '#0b0b0e'; x.fillRect(0, 0, w, h); x.fillStyle = '#ffd36b'; x.shadowColor = '#ffb020'; x.shadowBlur = 30; x.font = '900 130px Georgia'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('PROSPECT', w / 2, h / 2 + 6); }), toneMapped: false }));
   sign.position.set(-16, 7.1, HD + 0.32); scene.add(sign);
+  { const b = campaignSign({ kind: 'board', w: 7, up: 1.4, k: 2 }); b.position.set(HW + 22, 7, 14); scene.add(b); } // a campaign board on the neighbour's roof
   const packs = []; for (let k = 0; k < 3; k++) { const l = new THREE.PointLight(0xffe2b0, 0, 16, 1.6); l.position.set(-24 + k * 8, 6.2, HD + 1.2); scene.add(l); packs.push(l); box(scene, 0.6, 0.3, 0.4, M(0x111111, { emissive: 0xffe2b0, emissiveIntensity: 0 }), -24 + k * 8, 6.2, HD + 0.5); }
   // a fence and gate on the alley, a dumpster and pallets in the back lot
   const fence = new THREE.MeshStandardMaterial({ map: tex(64, 64, (x, w, h) => { x.clearRect(0, 0, w, h); x.strokeStyle = '#b8bcc2'; x.lineWidth = 2; for (let i = -64; i < 128; i += 12) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i + 64, 64); x.stroke(); x.beginPath(); x.moveTo(i + 64, 0); x.lineTo(i, 64); x.stroke(); } }, [20, 1]), transparent: true, alphaTest: 0.3, side: THREE.DoubleSide, metalness: 0.6 });

@@ -1,7 +1,9 @@
 /* Shared vehicle models for the Blueback road games (Paseo, She Devil): coupe, fastback, suv, bike, semi, bus,
  * pickup, boat, plane, plus the space-program garage (aero-vehicles.js) by model name. Each returns a THREE.Group facing +z with userData { L, W, seat, driver, lights, kind }. */
+import { dress } from './bb-campaign.js';
 import * as THREE from './three.module.js';
 import { buildAero, aeroModel } from './aero-vehicles.js';
+let skins = 0; // buses and trailers take turns with the campaign banners
 const M = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.7, ...o });
 const box = (g, w, h, d, m, x, y, z) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); b.position.set(x, y, z); b.castShadow = b.receiveShadow = true; g.add(b); return b; };
 const cyl = (g, r0, r1, h, m, x, y, z, seg = 16) => { const c = new THREE.Mesh(new THREE.CylinderGeometry(r0, r1, h, seg), m); c.position.set(x, y, z); c.castShadow = true; g.add(c); return c; };
@@ -16,8 +18,8 @@ export function makeVehicle(kind, color = 0x888888, trim = 0xd4a54a) {
     const h = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.12, 0.05), head()); h.position.set(0, 1.0, 0.95); g.add(h); lights.push(h); const t = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.08, 0.05), tail()); t.position.set(0, 1.05, -0.95); g.add(t); lights.push(t);
     driver = new THREE.Vector3(0, 0.62, 0.05); seat = new THREE.Vector3(0, 0.72, -0.55);
   } else if (kind === 'semi' || kind === 'bus') {
-    if (kind === 'semi') { L = 17; W = 2.6; box(g, 2.5, 2.8, 3.2, paint, 0, 2.0, 6.6); box(g, 2.3, 0.9, 1.0, glass, 0, 2.9, 8.15); box(g, 2.5, 1.2, 2.2, paint, 0, 1.3, 8.9); box(g, 2.6, 3.4, 12.6, M(0xd1d5db, { metalness: 0.3 }), 0, 2.4, -1.8); for (const z of [8.4, 5.6, 4.4, -4.8, -6.1]) for (const sx of [-1, 1]) wheel(sx * 1.15, z, 0.5, 0.35); driver = new THREE.Vector3(-0.6, 2.1, 6.9); seat = new THREE.Vector3(0.6, 2.1, 6.9); }
-    else { L = 12; W = 2.6; box(g, 2.55, 2.9, 12, M(0xf8fafc), 0, 1.85, 0); box(g, 2.6, 0.9, 11, glass, 0, 2.4, 0); box(g, 2.6, 0.35, 12, M(0x1d4ed8), 0, 0.85, 0); for (const z of [4, -3.6]) for (const sx of [-1, 1]) wheel(sx * 1.15, z, 0.5, 0.35); }
+    if (kind === 'semi') { L = 17; W = 2.6; box(g, 2.5, 2.8, 3.2, paint, 0, 2.0, 6.6); box(g, 2.3, 0.9, 1.0, glass, 0, 2.9, 8.15); box(g, 2.5, 1.2, 2.2, paint, 0, 1.3, 8.9); box(g, 2.6, 3.4, 12.6, M(0xd1d5db, { metalness: 0.3 }), 0, 2.4, -1.8); for (const z of [8.4, 5.6, 4.4, -4.8, -6.1]) for (const sx of [-1, 1]) wheel(sx * 1.15, z, 0.5, 0.35); driver = new THREE.Vector3(-0.6, 2.1, 6.9); seat = new THREE.Vector3(0.6, 2.1, 6.9); dress(g, { w: 10.5, half: 1.31, y: 2.55, z: -1.8, k: skins++ }); }
+    else { L = 12; W = 2.6; box(g, 2.55, 2.9, 12, M(0xf8fafc), 0, 1.85, 0); box(g, 2.6, 0.9, 11, glass, 0, 2.4, 0); box(g, 2.6, 0.35, 12, M(0x1d4ed8), 0, 0.85, 0); for (const z of [4, -3.6]) for (const sx of [-1, 1]) wheel(sx * 1.15, z, 0.5, 0.35); dress(g, { w: 5.2, half: 1.33, y: 1.4, k: skins++ }); }
     for (const sx of [-1, 1]) { const h = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.22, 0.05), head()); h.position.set(sx * 0.9, 1.1, L / 2); g.add(h); lights.push(h); const t = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.22, 0.05), tail()); t.position.set(sx * 0.9, 1.1, -L / 2); g.add(t); lights.push(t); }
   } else if (kind === 'pickup') {
     L = 5.6; W = 2.0; box(g, W, 0.9, 2.6, paint, 0, 0.95, 1.4); box(g, W * 0.92, 0.75, 1.6, glass, 0, 1.75, 0.9); box(g, W, 0.5, 2.9, paint, 0, 0.75, -1.3); for (const sx of [-1, 1]) box(g, 0.12, 0.45, 2.9, paint, sx * (W / 2 - 0.06), 1.2, -1.3); box(g, W, 0.45, 0.12, paint, 0, 1.2, -2.74);

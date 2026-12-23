@@ -5,7 +5,7 @@ export const SITE_REDIRECTS: Record<string,string> = {
   '/truth-ave/terms':'/casino-floor/truth-ave-terms.html','/truth-ave-terms':'/casino-floor/truth-ave-terms.html',
   '/truth-ave/privacy':'/casino-floor/truth-ave-privacy.html','/truth-ave-privacy':'/casino-floor/truth-ave-privacy.html','/privacy/truth-ave':'/casino-floor/truth-ave-privacy.html',
   '/npc-reactions':'/casino-floor/npc-reactions.html','/npc-reactions/':'/casino-floor/npc-reactions.html',
-  '/kc-3d':'/casino-floor/kc-3d.html','/kc-3d/':'/casino-floor/kc-3d.html','/kansas-city':'/casino-floor/kc-3d.html','/kc-map':'/casino-floor/kc-3d.html',
+  '/kc-3d':'/casino-floor/kc-3d.html','/kc-3d/':'/casino-floor/kc-3d.html','/kansas-city':'/casino-floor/kc-3d.html','/kc-map':'/casino-floor/kc-3d.html','/3rd-district':'/casino-floor/kc-3d.html?tab=3rd-district',
   '/truthave':'/casino-floor/truthave.html','/truthave/':'/casino-floor/truthave.html','/play/truth-ave':'/casino-floor/truth-ave.html',
   '/killa-city':'/casino-floor/killa-city.html','/killa-city/':'/casino-floor/killa-city.html','/casino-floor/killa-city':'/casino-floor/killa-city.html',
   // The River Ledger (St. Louis) — Truth Ave's engine on the St. Louis city profile (Truth Ave itself is Kansas City only)

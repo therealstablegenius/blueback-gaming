@@ -1,4 +1,5 @@
 /** THE HOWARD MALL — the building. Rules, words and lessons are in howard-mall-core.js; the one-employee rule in howard-shift.js. */
+import { place } from './bb-campaign.js';
 import { THREE, walker, board, fit, boxes, LOW, STILL } from './walk-kit.js';
 import * as M from './howard-mall-core.js';
 import { HowardShift, inView } from './howard-shift.js';
@@ -83,6 +84,7 @@ const roof = new THREE.Mesh(new THREE.PlaneGeometry(17, len + 10), std(0xcac5ba,
 const doorway = new THREE.Group(); { const glow = new THREE.Mesh(new THREE.PlaneGeometry(4.4, 3), new THREE.MeshBasicMaterial({ color: 0xf4fbff, fog: false })); glow.position.y = 1.5; doorway.add(glow, boxes([[0, 1.5, 0.03, 0.08, 3, 0.08], [-2.2, 1.5, 0.03, 0.1, 3, 0.1], [2.2, 1.5, 0.03, 0.1, 3, 0.1], [0, 3, 0.03, 4.5, 0.12, 0.1]], brass)); doorway.position.z = 4.97; doorway.rotation.y = Math.PI; scene.add(doorway); }
 for (const z of [2.4, -len - 2.4]) for (const s of [-1, 1]) { const m = new THREE.Mesh(new THREE.BoxGeometry(0.2, 2.6, 2.2), brass); m.position.set(s * 7.96, 1.3, z); scene.add(m); }
 
+place(scene, W.camera, [{ kind: 'tv', x: 0, y: 6.6, z: 4.9, yaw: Math.PI, w: 5.6, reach: 70 }, { kind: 'poster', x: 0, y: 6.6, z: -len - 4.9, w: 5.6, k: 1 }]); // campaign screen and poster on the end walls
 /* ---------------- signs: a small pool that follows you ---------------- */
 const signs = Array.from({ length: LOW ? 14 : 26 }, () => { const k = board(512, 96), m = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 0.86), new THREE.MeshBasicMaterial({ map: k.t })); scene.add(m); return { ...k, m, text: null }; });
 const numbers = Array.from({ length: signs.length }, () => { const k = board(128, 64), m = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 0.3), new THREE.MeshBasicMaterial({ map: k.t })); scene.add(m); return { ...k, m, text: null }; });

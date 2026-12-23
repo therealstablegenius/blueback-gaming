@@ -5,6 +5,7 @@
  * the door, and answer the Freight Math card. The board game's rules settle every dollar; first to end a turn
  * with $1,000,000 wins. 2–6 drivers on one device (you and friends, or AI drivers). Play credits (AFK) only.
  */
+import { campaign, sign as campaignSign } from './bb-campaign.js';
 import * as THREE from './three.module.js';
 import { ROUTE, Table, Truck, RIG, brokerLine, START_CASH, WIN_CASH, JAIL } from './diesel-core.js';
 import { pbr } from './kc-kit.js';
@@ -34,7 +35,7 @@ renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadow
 renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
 $('stage').append(renderer.domElement);
 const scene = new THREE.Scene(), SKY = new THREE.Color(0xa9c8e4); scene.background = SKY; scene.fog = new THREE.Fog(SKY, 400, 5200);
-const camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.1, 20000);
+const camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.1, 20000); campaign.camera = camera;
 const hemi = new THREE.HemisphereLight(0xe0eeff, 0x4a5a3a, 1.0); scene.add(hemi);
 const sun = new THREE.DirectionalLight(0xfff0d6, 2.5); sun.castShadow = true; sun.shadow.mapSize.set(detail ? 2048 : 512, detail ? 2048 : 512);
 Object.assign(sun.shadow.camera, { left: -70, right: 70, top: 70, bottom: -70, near: 1, far: 600 }); sun.shadow.bias = -0.0004; scene.add(sun, sun.target);
@@ -121,7 +122,7 @@ for (let i = 0; i < 24; i++) {
       const num = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.2), new THREE.MeshBasicMaterial({ map: signTex([String(k + 1)], '#f5b942', '#111') })); num.position.set(dx, 6.6, -22.7); g.add(num);
     }
     const sign = new THREE.Mesh(new THREE.PlaneGeometry(26, 9.75), new THREE.MeshBasicMaterial({ map: signTex(name === 'Kansas City GO' ? ['KANSAS CITY GO', 'COLLECT $20,000', 'PASSING OR LANDING'] : [name.toUpperCase(), cargo.toUpperCase(), money(pay)]) }));
-    sign.position.set(0, 18, -22.6); g.add(sign); g.add(box(0.5, 6, 0.5, metalM, -12, 15, -23)); g.add(box(0.5, 6, 0.5, metalM, 12, 15, -23));
+    sign.position.set(0, 18, -22.6); g.add(sign); if (i % 2 === 0) { const ad = campaignSign({ kind: i % 4 === 0 ? 'screen' : 'board', w: 13, up: 6, k: i / 2, both: true, reach: 260 }); ad.position.set(-50, 0, 34); ad.rotation.y = 0.35; g.add(ad); } g.add(box(0.5, 6, 0.5, metalM, -12, 15, -23)); g.add(box(0.5, 6, 0.5, metalM, 12, 15, -23));
     // the city behind the depot: a skyline with lit windows
     const winTex = canvasTex(64, 128, (x, w, h) => { x.fillStyle = '#3a4048'; x.fillRect(0, 0, w, h); for (let yy = 4; yy < h; yy += 10) for (let xx = 4; xx < w; xx += 10) { x.fillStyle = Math.random() < 0.4 ? '#f3d38a' : '#20252c'; x.fillRect(xx, yy, 6, 7); } });
     for (let k = 0; k < (pay >= 70000 ? 9 : 5); k++) { const hgt = rnd(30, pay >= 75000 ? 160 : 80), b = box(rnd(18, 34), hgt, rnd(18, 34), new THREE.MeshStandardMaterial({ map: winTex, roughness: 0.6, metalness: 0.2 }), rnd(-90, 90), hgt / 2, rnd(-170, -110)); g.add(b); }
@@ -202,6 +203,7 @@ function batchParts(parent) {
     const mesh=new THREE.Mesh(g,mat);mesh.castShadow=mesh.receiveShadow=true;parent.add(mesh);
   }
 }
+let doorAds = 0;
 function buildRig(color, name) {
   const rig = new THREE.Group(), tractor = new THREE.Group(), trailer = new THREE.Group(); rig.add(tractor, trailer);
   const envMap=metalProbe();
@@ -276,6 +278,7 @@ function buildRig(color, name) {
   // rails, chassis, hinge stanchions, rear impact guard and reflective strips.
   const sideM=new THREE.MeshStandardMaterial({map:liveryTex(color,name),roughness:.72,metalness:.04}), white=M(0xe2e4e4,{roughness:.65}), rear=M(0xb6bec4,{metalness:.24,roughness:.55,envMap});
   mesh(trailer,new THREE.BoxGeometry(2.6,3.0,16.0),[sideM,sideM,white,white,white,rear],0,2.85,-8);
+  { const ad=campaignSign({kind:'poster',w:1.9,k:doorAds++});ad.position.set(0,2.9,-16.13);ad.rotation.y=Math.PI;trailer.add(ad); } // the livery stays on the sides; the campaign sign rides on the doors
   for(const side of [-1,1]){
     add(trailer,.08,.12,16.08,trim,side*1.3,1.37,-8);add(trailer,.08,.10,16.08,trim,side*1.3,4.32,-8);
     add(trailer,.06,3.05,.105,trim,side*1.30,2.85,-15.96);add(trailer,.06,3.05,.105,trim,side*1.30,2.85,-.02);

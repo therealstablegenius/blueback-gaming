@@ -5,6 +5,7 @@
  *  Real terrain and USGS aerial imagery, true GPS the whole way (download your track as GPX), fuel stops at the
  *  I-70 towns, a full trick list, and the Missouri Air Patrol's helicopter over the cities. Play credits (AFK) only.
  */
+import { campaign } from './bb-campaign.js';
 import * as THREE from './three.module.js';
 import { Paramotor, WING, TRICKS, trickByKey, thermalAt, toGPX, haversine, MPH, FT } from './paramotor-core.js';
 import { ESTATES, ESTATE, geo, toLonLat, fmtGPS, MSL0, CITIES, I70, MISSOURI_RIVER, MISSISSIPPI } from './estates-data.js';
@@ -41,7 +42,7 @@ renderer.setPixelRatio(Math.min(devicePixelRatio, low ? 1 : 1.75)); renderer.sha
 renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
 $('stage').append(renderer.domElement);
 const scene = new THREE.Scene(), SKY = new THREE.Color(0x9cc4e4); scene.background = SKY; scene.fog = new THREE.Fog(SKY, 900, 16000);
-const camera = new THREE.PerspectiveCamera(62, innerWidth / innerHeight, 0.1, 400000);
+const camera = new THREE.PerspectiveCamera(62, innerWidth / innerHeight, 0.1, 400000); campaign.camera = camera;
 // Artist-authored sky gradient, not volumetric scattering or HDRI. Horizon color matches distance haze.
 const skyGeo = new THREE.SphereGeometry(180000,32,20);
 const skyPositions=skyGeo.attributes.position, skyColors=new THREE.Float32BufferAttribute(new Float32Array(skyPositions.count*3),3);

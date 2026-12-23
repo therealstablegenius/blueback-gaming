@@ -19,6 +19,7 @@
  * pointer lock on desktop, drag + pad on phones). prefers-reduced-motion holds
  * ambient motion still. Points in the data hunt are practice points only.
  */
+import { place } from './bb-campaign.js';
 import * as THREE from './three.module.js';
 import { buildKCWorld, HALL_PLACE, SANCTUM, AMPH, WORLD_R, DATA_SPOTS, GLYPHS } from './kc-world.js';
 import { buildCasinoHall, updateCasinoHall, hallCollide, hallInside } from './casino-hall.js';
@@ -316,6 +317,7 @@ async function start() {
   });
   // Howard's AFROTRON promo on the plaza where visitors arrive.
   promo = buildPromoScreen(scene, { LOW });
+  place(scene, () => camera, [{ kind: 'screen', x: -13.5, z: 22, yaw: Math.PI / 2 - 0.35, w: 7, up: 5.2, reach: 90 }, { kind: 'board', x: 13.5, z: 44, yaw: -Math.PI / 2 - 0.3, w: 6, up: 4.6, k: 1 }]); // campaign screen and board on the arrival plaza
   obstacles.push(...promo.footprint, ...world.obstacles, { x: 0, z: -1.4, r: 2.7 }, { x: 3.1, z: -1.3, r: .8 }, { x: AMPH.x, z: AMPH.z + 4, r: 16.6 });
 
   if (fx && fx.EffectComposer) {

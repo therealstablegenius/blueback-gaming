@@ -16,6 +16,7 @@ import { buildField, buildTractor } from './estate-farm-world.js';
 import { AirPatrol, PATROL_CALLS } from './air-patrol.js';
 import { LEDGER_RUN, runOf, finishLeg } from './estate-story.js';
 import { createCopilot } from './ez-copilot.js';
+import { campaign } from './bb-campaign.js';
 import * as THREE from './three.module.js';
 import { ESTATES, ESTATE, runwayOf, deeds, buyDeed, priceOf, DEED_PRICE, CALLSIGN, toLonLat, fmtGPS, MSL0, AIRSPACE_NM } from './estates-data.js';
 import { buildEstate, buildMissouri, buildAircraft } from './estate-world.js';
@@ -58,7 +59,7 @@ renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.A
 $('stage').append(renderer.domElement);
 const scene = new THREE.Scene(), SKY = new THREE.Color(0x9cc4e4);
 scene.background = SKY; scene.fog = new THREE.Fog(SKY, 600, 14000);
-const camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.1, 400000);
+const camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.1, 400000); campaign.camera = camera;
 scene.add(new THREE.HemisphereLight(0xdfeeff, 0x4a5a3a, 1.1));
 const sun = new THREE.DirectionalLight(0xfff1d6, 2.4); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
 Object.assign(sun.shadow.camera, { left: -120, right: 120, top: 120, bottom: -120, near: 1, far: 900 }); sun.shadow.bias = -0.0004;

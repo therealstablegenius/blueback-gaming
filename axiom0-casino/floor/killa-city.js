@@ -9,6 +9,7 @@
  *    model — the mole on the right side of his face stays). Hold the fold 15 s to extract for 1,500 AFK.
  * AfroKoin are Blueback demo credits: nonredeemable, no real money.
  */
+import { place } from './bb-campaign.js';
 import * as THREE from './three.module.js';
 import { AxiomHyperGeodesicCore, rayAABB, EYE } from './truth-ave-core.js';
 import { StreetCombat, BOT_ARCHETYPES, waveRoster, bounty } from './truth-ave-combat.js';
@@ -208,6 +209,8 @@ function buildArena() {
   sign('18TH & VINE', 'JAZZ DISTRICT · 18V', 23.9, 5.4, 16, -Math.PI / 2, '#fbbf24');
   sign('PROSPECT AVE', 'PRS DIVISION', -24.9, 6.5, -34, Math.PI / 2, '#f87171');
   sign('THE PASEO', 'PAS DIVISION', 24.9, 6.5, -34, -Math.PI / 2, '#a78bfa');
+  // Campaign posters and one screen on the back walls
+  place(scene, camera, [[-26, -H + 0.12, 0], [24, -H + 0.12, 0], [-22, H - 0.12, Math.PI], [26, H - 0.12, Math.PI]].map(([x, z, yaw], k) => ({ x, y: 4.6, z, yaw, w: 5.4, k, kind: k === 1 ? 'tv' : 'poster' })).concat([[-H + 0.12, 28, Math.PI / 2], [H - 0.12, -20, -Math.PI / 2]].map(([x, z, yaw], k) => ({ x, y: 4.6, z, yaw, w: 5.4, k: k + 4, kind: k ? 'tv' : 'poster' }))));
   // City of Fountains: a basin you can vault, water that catches the light
   const basin = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 3.4, 0.9, 32), new THREE.MeshStandardMaterial({ color: 0x8b8d92, roughness: 0.6 }));
   basin.position.set(FOUNTAIN.x, 0.45, FOUNTAIN.z); scene.add(basin);

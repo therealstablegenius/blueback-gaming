@@ -573,3 +573,12 @@ Passed 59 root tests, 22 mock adapter checks, 51 nested tests, 106 release tests
 - Camera: opt-in, from bb-sight.js, with its own worker. The page and worker may connect to this site only. @mediapipe/tasks-vision is pinned to 0.10.21; the build refuses a version that reports usage.
 - What the partner loses is his laugh and his voice, not body parts. The thing on the river is invented, and the game says it isn't Vodou.
 - STILL OPEN: the camera in the Howard Mall and Kansas City 3D. Two drafts exist, #65 and #67. Merge one, not both.
+## 2026-12-22 — Campaign pack across the games; motorcycles, 3rd District tab and music player in Kansas City 3D
+- Howard directed: campaign signs, buses, trucks and screens across all games until he says to change them, rotated by a worker, from one pack he keeps adding to.
+- Pack: `axiom0-casino/floor/campaign/` (`pack.json`). Add or drop media with `python3 deploy/campaign-add.py`. `"on": false` takes every sign down. Every picture and clip carries the "Paid for by" line; the build refuses a pack without it.
+- `bb-campaign.js` is the sign worker: everything moves along one place every 45 s by the clock, one silent clip plays on all screens in view, phones and reduced-motion settings keep the pictures. App-store editions show none of it.
+- Kansas City 3D: `kc-signs.js` (billboards by main streets, wall screens on larger business and industrial buildings, street banners; never homes, never beside public buildings), bus and box-truck banners and motorcycles in `kc-traffic.js`, two motorcycles to ride in `kc-drive.js`, `kc-third.js` + `kc-district.js` (City boundary effective 2023; `/3rd-district`), `bb-player.js` (Howard's playlist).
+- Also signs in: Truth Ave and its cities, London, Dubai, Killa City, I-70, Bullet, Diesel, Paseo, She Devil, Prospect, Drag, Causeway, Mall, Heist, River Run, Estates, Sky Run, the casino world.
+- Left out on purpose, waiting on Howard: Courtroom/City Council, the horror and crime stories (Black Salt, Ales Circle, Badly Broken, The Last Exit), prison, dungeon and underground. No natural place yet: caves, dives, the Crossing, Gulf Fleet, the small River Run map game.
+- The City Clerk's Office logo he sent is NOT in the pack: it is the City's, not the campaign's.
+- Check: `node --test test-campaign.mjs`, `deploy/test-campaign-visual.mjs`. Not measured: frame rate on real phones; YouTube playback from here.

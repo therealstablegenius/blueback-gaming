@@ -15,6 +15,8 @@
  * No real money, no wagering. Progress, AFK balance and soul status stay in localStorage.
  * ============================================================================
  */
+import { place, roadside } from './bb-campaign.js';
+import { CitySigns } from './kc-signs.js';
 import * as THREE from './three.module.js';
 import { AxiomHyperGeodesicCore, blackbodyRGB, rayAABB, EYE } from './truth-ave-core.js';
 import { SealChain } from './truth-ave-seal.js';
@@ -111,7 +113,7 @@ function buildHighway() { // called once the save has loaded (it shows your esta
   }
 }
 /* The rest of Kansas City: every street, building and address outside the mission map, loaded around you (kc-live.js). */
-let liveFurniture = null, livePeople = null, riding = false, liveRide = null, liveModel = aeroModel(params.get('ride')) ? params.get('ride') : null;
+let liveFurniture = null, livePeople = null, liveSigns = null, riding = false, liveRide = null, liveModel = aeroModel(params.get('ride')) ? params.get('ride') : null;
 let dropIn = (() => { const m = /^(-?\d+\.\d+),(-?\d+\.\d+)$/.exec(params.get('at') || ''); if (!m || CITY.id !== 'kc') return null; const t = tileAt(+m[1], +m[2]); return onGrid(t.c, t.r) ? { lat: +m[1], lon: +m[2] } : null; })();
 function startLiveCity() {
   if (params.get('live') === '0') return;
@@ -129,7 +131,7 @@ function startLiveCity() {
     },
   });
   live.inMission = (x, z) => { const t = live.tileOf(x, z); return inCore(t.c, t.r); };
-  atlas.liveCity = live; liveFurniture = new StreetFurniture(scene, live, LOW ? { corners: 3, numbers: 8 } : {}); livePeople = new StreetPeople(scene, live, { max: LOW ? 60 : 220, reach: LOW ? 90 : 130 });
+  atlas.liveCity = live; liveFurniture = new StreetFurniture(scene, live, LOW ? { corners: 3, numbers: 8 } : {}); livePeople = new StreetPeople(scene, live, { max: LOW ? 60 : 220, reach: LOW ? 90 : 130 }); liveSigns = new CitySigns(scene, live, { ground: () => 0, camera, low: LOW });
   atlas.federalBuildings = async () => { // OpenStreetMap is down: raise the mission map from FEMA/ORNL outlines instead
     const jobs = []; for (let c = 44; c <= 47; c++) for (let r = 67; r <= 73; r++) jobs.push(live.store.load(c, r));
     const got = await Promise.race([Promise.all(jobs), new Promise((_, no) => setTimeout(() => no(Error('slow')), 20000))]);
@@ -2109,7 +2111,7 @@ function animate() {
     if (radio.fellBack && !state.radioNoted) { state.radioNoted = true; toast(`Car radio: YouTube won't play these songs outside YouTube — playing ${radio.deck.hasFiles ? 'your files' : 'the built-in KC beat'}. Load your own MP3s in the pause menu (P).`); }
   }
   if (atlas.liveCity && core && state.phase === 'running') {
-    const p = vehicles?.driving || core; atlas.liveCity.update(p.x, p.z); liveFurniture.update(p.x, p.z); livePeople.update(dt, p.x, p.z);
+    const p = vehicles?.driving || core; atlas.liveCity.update(p.x, p.z); liveFurniture.update(p.x, p.z); livePeople.update(dt, p.x, p.z); liveSigns.update(dt, p.x, p.z);
     const g = atlas.groundMesh; if (Math.hypot(p.x - g.position.x, p.z - g.position.z) > 900) g.position.set(Math.round(p.x / 100) * 100, 0, Math.round(p.z / 100) * 100);
   }
   if (atlas.fountainWater) atlas.fountainWater.material.emissiveIntensity = 0.5 + Math.sin(t * 2) * 0.15;
@@ -2479,6 +2481,9 @@ async function boot() {
   }
   if (atlas.liveCity) Object.assign(atlas.liveCity.materials, { road: atlas.mats.asphalt, walk: atlas.mats.sidewalk, line: atlas.mats.laneMarking, brick: atlas.mats.brickBuilding, stone: atlas.mats.limestoneBuilding, glass: atlas.mats.glassTower });
   buildPods(); buildDecoys(); buildSentinels(); buildLineup();
+  // Campaign billboards and screens beside the main streets, where nothing else stands (bb-campaign.js).
+  place(scene, camera, roadside(atlas.roadSegments.filter((r) => r.arterial && !r.live), { every: LOW ? 260 : 170, max: LOW ? 14 : 36, off: 7, w: 7.5, up: 5.4, far: LOW ? 260 : 420,
+    clear: (x, z, h) => atlas._clear(x - h, x + h, z - h, z + h) && !atlas._onRoad(x - 1, x + 1, z - 1, z + 1) && !atlas.colliders.some((c) => x + h > c.minX && x - h < c.maxX && z + h > c.minZ && z - h < c.maxZ) }));
   transit = new TransitSystem(scene, atlas.kcMap?.lanes);
   traffic = new CityTraffic(scene, atlas.roadSegments, { low: LOW, audio, lanes: atlas.kcMap?.lanes });
   combat = new StreetCombat(scene, { audio, low: LOW });

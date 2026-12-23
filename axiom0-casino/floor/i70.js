@@ -7,6 +7,7 @@
  * Missouri State Highway Patrol troopers sit in the median with radar: 80+ in a 70 and they come after you.
  * Pull off at any town stop for gas and local food, or to drop into that city's Truth Ave.
  */
+import { campaign, dress, sign } from './bb-campaign.js';
 import * as THREE from './three.module.js';
 import { EXITS, STOPS, RIVERS, BILLBOARDS, I70_LENGTH_MI, gpsAtMile } from './i70-exits.js';
 import { gamePointAtMile, gameTangentAtMile } from './i70-route.js';
@@ -140,6 +141,12 @@ for (let m = 4, i = 0; m < I70_LENGTH_MI - 2; m += 2.9, i++) {
   for (const x of [-4, 4]) { const p = new THREE.Mesh(new THREE.BoxGeometry(0.3, 7, 0.3), new THREE.MeshStandardMaterial({ color: 0x5b4636 })); p.position.set(x, 3.5, -0.2); g.add(p); }
   pos(s, side * off, 0, g.position); orient(g, s, side > 0 ? -1 : 1); g.rotation.y += side * 0.5; g.visible = false; scene.add(g); boards.push({ g, s });
 }
+// Campaign boards, one about every 15 miles, halfway between the painted ones
+for (let k = 0, m = 5.45; m < I70_LENGTH_MI - 2; m += 14.5, k++) {
+  const { s, side, off, footprint } = boardAt(m, k % 2 ? 1 : -1, 36, 13), g = sign({ kind: k % 3 === 1 ? 'screen' : 'board', w: 13, up: 4.5, k, both: true, reach: 300 }); standing.push(footprint);
+  pos(s, side * off, 0, g.position); orient(g, s, side > 0 ? -1 : 1); g.rotation.y += side * 0.5; g.visible = false; scene.add(g); boards.push({ g, s });
+}
+campaign.camera = camera;
 // Photoreal roadside boards (spec 10 follow-on, Howard 2026-12-20: "put it in the game, make it look real").
 // Real photographs on big boards at real miles, riding the same boards[] visibility system as the
 // painted billboards. Fail-safe by construction: dynamic import + try/catch, placeholder face until
@@ -303,7 +310,7 @@ function input() {
 
 /* ---------------- traffic + troopers */
 const traffic = [], COLORS = [0x9b1c1c, 0x1f3a8a, 0xd9dbe0, 0x2f3b2f, 0x6b6f76, 0x111418, 0xb45309, 0x0f766e];
-for (let i = 0; i < 34; i++) { const semi = i % 4 === 0, mesh = semi ? makeSemi(COLORS[i % COLORS.length]) : makeCar(COLORS[i % COLORS.length]); scene.add(mesh); traffic.push({ mesh, semi, len: semi ? 15 : 4.6, dir: i % 2 ? 1 : -1, r: 0, s: 0, v: 0, on: false }); }
+for (let i = 0; i < 34; i++) { const semi = i % 4 === 0, mesh = semi ? makeSemi(COLORS[i % COLORS.length]) : makeCar(COLORS[i % COLORS.length]); if (i % 8 === 0) dress(mesh, { w: 10, half: 1.31, y: 2.5, z: -0.6, k: i / 8 }); scene.add(mesh); traffic.push({ mesh, semi, len: semi ? 15 : 4.6, dir: i % 2 ? 1 : -1, r: 0, s: 0, v: 0, on: false }); }
 function spawn(c, ps, far) {
   c.dir = Math.random() < 0.55 ? st.dir : -st.dir; c.r = Math.random() < 0.6 ? LANE_OUT : LANE_IN; if (c.semi) c.r = LANE_OUT;
   c.v = c.semi ? 24 + Math.random() * 4 : 27 + Math.random() * 7;

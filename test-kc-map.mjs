@@ -103,7 +103,8 @@ test('street trees and lamps line the real streets, clear of the roads, corners 
   assert.ok(layers.stone.pos.length > 0, 'limestone foundations');
 });
 test('traffic drives the real streets: right-hand lane, turns at corners, keeps a gap, stops for you, headlights at night, your vans in the mix', async () => {
-  writeFileSync(join(dir, 'kc-traffic.mjs'), readFileSync('axiom0-casino/floor/kc-traffic.js', 'utf8').replace('./three.module.js', pathToFileURL('node_modules/three/build/three.module.js').href).replace("'./kc-grid.js'", "'./kc-grid.mjs'"));
+  writeFileSync(join(dir, 'kc-traffic.mjs'), readFileSync('axiom0-casino/floor/kc-traffic.js', 'utf8').replace('./three.module.js', pathToFileURL('node_modules/three/build/three.module.js').href).replace("'./kc-grid.js'", "'./kc-grid.mjs'").replace("'./bb-campaign.js'", "'./bb-campaign.mjs'"));
+  writeFileSync(join(dir, 'bb-campaign.mjs'), readFileSync('axiom0-casino/floor/bb-campaign.js', 'utf8').replace('./three.module.js', pathToFileURL('node_modules/three/build/three.module.js').href));
   const T = await import(pathToFileURL(join(dir, 'kc-traffic.mjs')).href), THREE = await import('three'), t = G.decodeTile(real, M);
   const roads = t.streets.filter(T.drivable); assert.ok(roads.length >= 4);
   const s = roads.find((q) => T.nextStreets(roads, q.pts.at(-1), q).length); assert.ok(s, 'streets meet at corners'); for (const o of T.nextStreets(roads, s.pts.at(-1), s)) assert.ok(Math.hypot(o.pts[0].x - s.pts.at(-1).x, o.pts[0].z - s.pts.at(-1).z) < 3, 'the next street starts where this one ends');
@@ -122,10 +123,13 @@ test('traffic drives the real streets: right-hand lane, turns at corners, keeps 
   for (let i = 0; i < 2000; i++) tr.update(1 / 10, {x: me.x, z: me.z, low: false}); assert.ok(tr.cars.some((c) => c.red), 'cars have met a red light'); assert.ok(tr.signal.count >= 1, "lights drawn");
   // buses on the main streets, stopping every few blocks
   const buses = tr.cars.filter((c) => c.bus); assert.ok(buses.length >= 1, 'a bus is running'); assert.ok(buses.every((c) => c.street.arterial)); assert.ok(buses.some((c) => (c.stops || 0) > 0), 'buses pause at stops');
+  // box trucks and motorcycles in the mix; every bus and truck carries a campaign banner
+  tr.cars.filter((c) => !c.bus).forEach((c, i) => { c.kind = ['truck', 'bike', 'car'][i % 3]; }); tr.update(0, me); const n = (k) => tr.cars.filter((c) => c.kind === k).length;
+  assert.ok(n('truck') && n('bike')); assert.equal(tr.truck.count, n('truck')); assert.equal(tr.bike.count, n('bike')); assert.equal(tr.biker.count, n('bike')); assert.equal(tr.ads[0].count + tr.ads[1].count, n('truck') + n('bus'));
 });
 test('driving: the garage cars accelerate, steer, brake, and stop at walls and traffic', async () => {
   const D = await import(pathToFileURL(join(dir, 'kc-drive-logic.mjs')).href).catch(async () => { writeFileSync(join(dir, 'kc-drive-logic.mjs'), readFileSync('axiom0-casino/floor/kc-drive.js', 'utf8').replace(/^import .*$/gm, '').replace('makeVehicle(', '(() => ({ position: { set() {} }, rotation: {} }))(')); return import(pathToFileURL(join(dir, 'kc-drive-logic.mjs')).href); });
-  assert.equal(D.GARAGE.length, 4); for (const g of D.GARAGE) assert.ok(!/Ferrari|Porsche|Lamborghini|Tesla|Ford|Chevy|Dodge/i.test(g.name), 'made-up names');
+  assert.equal(D.GARAGE.length, 6); assert.equal(D.GARAGE.filter((g) => g.bike).length, 2, 'two motorcycles'); for (const g of D.GARAGE) assert.ok(!/Ferrari|Porsche|Lamborghini|Tesla|Ford|Chevy|Dodge/i.test(g.name), 'made-up names');
   let c = {x: 0, z: 0, yaw: 0, v: 0}; const gt = D.GARAGE[0]; for (let i = 0; i < 60; i++) c = D.stepCar(c, gt, 0.05, {ahead: 1}); assert.ok(c.v > 8 && c.z > 5 && Math.abs(c.x) < 1e-6, 'straight ahead: ' + c.v);
   const turned = D.stepCar(c, gt, 0.5, {ahead: 1, turn: 1}); assert.ok(turned.yaw > 0.05, 'steers');
   let b = c; for (let i = 0; i < 40; i++) b = D.stepCar(b, gt, 0.05, {ahead: -1}); assert.ok(b.v < c.v - 5, 'brakes');

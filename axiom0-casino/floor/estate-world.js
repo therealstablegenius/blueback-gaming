@@ -6,6 +6,7 @@
  *  windsock, hangar and a rotating green-white airport beacon.
  *  Animals are procedural and wander / graze / peck. Nothing is loaded from outside the site.
  */
+import { sign as campaignSign } from './bb-campaign.js';
 import * as THREE from './three.module.js';
 import { CITIES, MISSOURI_RIVER, MISSISSIPPI, I70, LANDMARKS, geo, toLonLat, runwayOf } from './estates-data.js';
 import { createProceduralMuscleCar } from './truth-ave-musclecar.js';
@@ -312,6 +313,7 @@ export function buildEstate(e, opts = {}) {
   // gate + estate sign on the lane
   for (const s of [-1, 1]) { local.add(box(1.6, 5, 1.6, stoneM, 7 * s, 2.5, 198)); local.add(cyl(0.6, 0.2, 0.8, trimM, 7 * s, 5.4, 198, 10)); }
   const gs = sign(`${e.estate} · ${e.city.toUpperCase()}`, 14, 1.8, '#0b0b10', e.accent); gs.position.set(0, 6.4, 198.1); local.add(gs);
+  for (const [x, z, yaw, w, up, k] of [[-27, 199, 0, 9, 2.6, 0], [24, 112, Math.PI, 4.4, 1.6, 3]]) { const ad = campaignSign({ kind: 'board', w, up, k, both: true }); ad.position.set(x, 0, z); ad.rotation.y = yaw; local.add(ad); } // campaign signs: by the gate, and facing the house
 
   // garage (west)
   const garage = buildGarage(e, stoneM, trimM, slots); garage.position.set(-78, 0, 20); local.add(garage);

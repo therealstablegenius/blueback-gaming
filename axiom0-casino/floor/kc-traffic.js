@@ -4,10 +4,12 @@
  * Your hired Dash drivers show up as white vans in the same traffic while they're out on a route. Corners where a main
  * street meets another have traffic lights (the two streets take turns, with an all-red gap), and gold Blueback Transit
  * buses run the main streets, pausing at a stop every few blocks.
+ * Box trucks and motorcycles ride along; the trucks and buses carry the campaign banners (bb-campaign.js).
  * Made-up cars only: no real plates, no real drivers, nothing tracked.
  */
 import * as THREE from './three.module.js';
 import { streetCorners } from './kc-grid.js';
+import { bannerSkin } from './bb-campaign.js';
 
 const PAINT = [0x8c2f39, 0x23395b, 0xd9d4c7, 0x2b2b2b, 0x5d6a72, 0x2f5d50, 0xb08a3e, 0x6e2a5a, 0x9aa3ab, 0x1f6f8b];
 const VAN = 0xf2efe6, BUS = 0xd9a441;
@@ -50,7 +52,15 @@ export class Traffic {
     this.body = im(body, new THREE.MeshStandardMaterial({ roughness: 0.35, metalness: 0.45 })); this.cab = im(cab, new THREE.MeshStandardMaterial({ color: 0x1b2430, roughness: 0.15, metalness: 0.6 }));
     this.wheel = im(wheel, new THREE.MeshStandardMaterial({ color: 0x15171a, roughness: 0.9 })); this.heads = im(heads, this.headMat); this.tails = im(tails, this.tailMat); this.beams = im(beam, this.beamMat);
     for (let i = 0; i < max; i++) this.body.setColorAt(i, new THREE.Color(PAINT[i % PAINT.length]));
-    this.group = new THREE.Group(); this.group.add(this.body, this.cab, this.wheel, this.heads, this.tails, this.beams); scene.add(this.group);
+    // Box trucks and motorcycles have their own shapes; a banner is two panels, one on each side of a truck or bus.
+    this.truck = im(boxes([[2.35, 2.5, 5.4, 0, 2.05, -0.9], [2.2, 1.9, 1.7, 0, 1.45, 2.75], [2.2, 0.35, 7.2, 0, 0.62, 0]]), new THREE.MeshStandardMaterial({ color: 0xe9e7e0, roughness: 0.55 }));
+    this.truckDark = im(boxes([[2.24, 0.75, 1.2, 0, 1.85, 3.05], [2.3, 0.86, 0.86, 0, 0.43, 2.5], [2.3, 0.86, 0.86, 0, 0.43, -2.4]]), new THREE.MeshStandardMaterial({ color: 0x15181d, roughness: 0.6 }));
+    this.bike = im(boxes([[0.32, 0.4, 0.95, 0, 0.78, 0.12], [0.3, 0.16, 0.75, 0, 0.9, -0.62], [0.78, 0.05, 0.05, 0, 1.12, 0.55], [0.1, 0.5, 0.1, 0, 0.75, 0.68], [0.24, 0.5, 0.7, 0, 0.45, 0]]), new THREE.MeshStandardMaterial({ roughness: 0.3, metalness: 0.6 }));
+    this.biker = im(boxes([[0.13, 0.64, 0.64, 0, 0.33, 0.8], [0.15, 0.64, 0.64, 0, 0.33, -0.78], [0.44, 0.62, 0.32, 0, 1.3, -0.3], [0.62, 0.13, 0.62, 0, 1.32, 0.18], [0.5, 0.17, 0.6, 0, 0.96, -0.02], [0.52, 0.5, 0.15, 0, 0.68, 0.12], [0.28, 0.3, 0.32, 0, 1.78, -0.16]]), new THREE.MeshStandardMaterial({ color: 0x17191e, roughness: 0.7 }));
+    for (let i = 0; i < max; i++) this.bike.setColorAt(i, new THREE.Color([0xb02222, 0x1e3a8a, 0x111111, 0xd9a441, 0x2f5d50][i % 5]));
+    const ad = new THREE.PlaneGeometry(1, 0.25).toNonIndexed(), pos = [], uv = [], nor = []; for (const e of [-1, 1]) { const g = ad.clone().rotateY(e * Math.PI / 2).translate(e, 0, 0); pos.push(...g.attributes.position.array); uv.push(...g.attributes.uv.array); nor.push(...g.attributes.normal.array); }
+    const ads = new THREE.BufferGeometry(); ads.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); ads.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); ads.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); this.ads = [0, 1].map((k) => im(ads, bannerSkin(k)));
+    this.group = new THREE.Group(); this.group.add(this.body, this.cab, this.wheel, this.heads, this.tails, this.beams, this.truck, this.truckDark, this.bike, this.biker, ...this.ads); scene.add(this.group);
     this.vans = 0; this.time = 0; this.lights = []; this.buses = 3;
     const pole = new THREE.CylinderGeometry(0.11, 0.13, 5.6, 6); pole.translate(0, 2.8, 0); const head = new THREE.BoxGeometry(0.45, 1.1, 0.45); head.translate(0, 5.1, 0);
     this.poles = new THREE.InstancedMesh(pole, new THREE.MeshStandardMaterial({ color: 0x2c3138, metalness: 0.5, roughness: 0.5 }), 160); this.signal = new THREE.InstancedMesh(head, new THREE.MeshBasicMaterial({ color: 0xffffff }), 160);
@@ -64,7 +74,7 @@ export class Traffic {
     const near = this.streets.filter((s) => !bus || s.arterial).filter((s) => s.pts.some((p) => { const d = Math.hypot(p.x - x, p.z - z); return d < this.reach && (!far || d > 60); }));
     if (!near.length) return null; const s = near[Math.floor(Math.random() * near.length)], pts = Math.random() < 0.5 ? s.pts : [...s.pts].reverse();
     const i = Math.floor(Math.random() * (pts.length - 1)), L = Math.hypot(pts[i + 1].x - pts[i].x, pts[i + 1].z - pts[i].z), t = Math.random() * L, px = pts[i].x + (pts[i + 1].x - pts[i].x) * t / (L || 1), pz = pts[i].z + (pts[i + 1].z - pts[i].z) * t / (L || 1);
-    if (this.cars.some((o) => Math.hypot(o.x - px, o.z - pz) < 14)) return null; return { pts, i, t, street: s, v: speedOf(s) * 0.6, x: px, z: pz, yaw: Math.atan2(pts[i + 1].x - pts[i].x, pts[i + 1].z - pts[i].z), bus, run: 0, dwell: 0 };
+    if (this.cars.some((o) => Math.hypot(o.x - px, o.z - pz) < 14)) return null; return { pts, i, t, street: s, v: speedOf(s) * 0.6, x: px, z: pz, yaw: Math.atan2(pts[i + 1].x - pts[i].x, pts[i + 1].z - pts[i].z), bus, run: 0, dwell: 0, kind: bus ? 'bus' : ((k) => (k < 0.12 ? 'truck' : k < 0.3 ? 'bike' : 'car'))(Math.random()) };
   }
   /** At a street's end: carry on along a street that meets it, or turn around at a dead end. */
   turn(c, end) {
@@ -83,7 +93,7 @@ export class Traffic {
     this.time += dt;
     this.cars = this.cars.filter((c) => Math.hypot(c.x - me.x, c.z - me.z) < this.reach * 1.35 && this.streets.includes(c.street));
     const vans = Math.min(this.fleet(), 4, this.cars.length);
-    const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), Y = new THREE.Vector3(0, 1, 0), P = new THREE.Vector3(), S = new THREE.Vector3(1, 1, 1), VS = new THREE.Vector3(1.08, 1.45, 1.12), BS = new THREE.Vector3(1.38, 2.2, 2.6);
+    const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), Y = new THREE.Vector3(0, 1, 0), P = new THREE.Vector3(), S = new THREE.Vector3(1, 1, 1), VS = new THREE.Vector3(1.08, 1.45, 1.12), BS = new THREE.Vector3(1.38, 2.2, 2.6), NONE = new THREE.Vector3(0, 0, 0), BIKE = new THREE.Vector3(0.18, 1.1, 0.42), TRUCK = new THREE.Vector3(1.25, 1, 1.63), AD = new THREE.Vector3(), H = new THREE.Matrix4(), many = { truck: 0, bike: 0, ad: [0, 0] };
     let n = 0;
     for (const c of this.cars) {
       // speed: cruise, but keep a gap behind the car ahead and stop for you on the road in front
@@ -99,12 +109,15 @@ export class Traffic {
       const a = c.pts[c.i], b = c.pts[c.i + 1], L = Math.hypot(b.x - a.x, b.z - a.z) || 1, ux = (b.x - a.x) / L, uz = (b.z - a.z) / L, lane = c.street.width / 4;
       const x = a.x + ux * c.t - uz * lane, z = a.z + uz * c.t + ux * lane, g = this.height(x, z); if (g === null) continue;
       const yaw = Math.atan2(ux, uz); let d = yaw - c.yaw; d = Math.atan2(Math.sin(d), Math.cos(d)); c.yaw += d * Math.min(1, dt * 6); c.x = x; c.z = z;
-      const van = !c.bus && this.cars.filter((q) => !q.bus).indexOf(c) < vans; Q.setFromAxisAngle(Y, c.yaw); M.compose(P.set(x, g, z), Q, c.bus ? BS : van ? VS : S);
-      for (const k of [this.body, this.cab, this.wheel, this.heads, this.tails, this.beams]) k.setMatrixAt(n, M);
+      const van = c.kind === 'car' && this.cars.filter((q) => q.kind === 'car').indexOf(c) < vans, own = c.kind === 'truck' || c.kind === 'bike'; Q.setFromAxisAngle(Y, c.yaw); M.compose(P.set(x, g, z), Q, own ? NONE : c.bus ? BS : van ? VS : S); H.compose(P, Q, c.kind === 'bike' ? BIKE : c.kind === 'truck' ? TRUCK : c.bus ? BS : van ? VS : S);
+      for (const k of [this.body, this.cab, this.wheel]) k.setMatrixAt(n, M); for (const k of [this.heads, this.tails, this.beams]) k.setMatrixAt(n, H);
+      if (own) { const i = many[c.kind]++; M.compose(P, Q, S); for (const k of c.kind === 'truck' ? [this.truck, this.truckDark] : [this.bike, this.biker]) k.setMatrixAt(i, M); }
+      if (c.bus || c.kind === 'truck') { const w = c.bus ? 5.6 : 4.8, e = c.skin ??= Math.random() < 0.5 ? 0 : 1; P.set(0, c.bus ? 1.42 : 2.1, c.bus ? 0 : -0.9).applyQuaternion(Q).add(AD.set(x, g, z)); M.compose(P, Q, AD.set(c.bus ? 1.27 : 1.2, w, w)); this.ads[e].setMatrixAt(many.ad[e]++, M); }
       if (van !== (c.van ?? false) || c.painted !== n) { this.body.setColorAt(n, new THREE.Color(c.bus ? BUS : van ? VAN : PAINT[(this.cars.indexOf(c) * 7) % PAINT.length])); c.van = van; c.painted = n; this.body.instanceColor.needsUpdate = true; }
       n++;
     }
     for (const k of [this.body, this.cab, this.wheel, this.heads, this.tails, this.beams]) { k.count = n; k.instanceMatrix.needsUpdate = true; }
+    for (const [k, c] of [[this.truck, many.truck], [this.truckDark, many.truck], [this.bike, many.bike], [this.biker, many.bike], [this.ads[0], many.ad[0]], [this.ads[1], many.ad[1]]]) { k.count = c; k.instanceMatrix.needsUpdate = true; }
     let m = 0; const RED = new THREE.Color(0xff2a2a), GRN = new THREE.Color(0x2bff7a), AMB = new THREE.Color(0xffb020);
     for (const L of this.lights) { if (m >= 158 || Math.hypot(L.x - me.x, L.z - me.z) > this.reach) continue;
       for (const name of L.names) { const arm = L.arms.find((a) => a.name === name); if (!arm) continue; const off = arm.width / 2 + 1.2, px = L.x + arm.dx * off - arm.dz * off, pz = L.z + arm.dz * off + arm.dx * off, g = this.height(px, pz); if (g === null) continue;

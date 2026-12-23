@@ -9,6 +9,7 @@
  *  job through any other Blueback game. Rep moves you from PROSPECT to BOSS. Crews of five share the warehouse.
  *  AFK are Blueback test tokens: no real money.
  */
+import { place } from './bb-campaign.js';
 import * as THREE from './three.module.js';
 import { CARS, RANKS, rankOf, STREET_JOBS, WORLD_JOBS, unlocked, prospectOf, startStreetJob, WAREHOUSE, roomAt, walkable, SAVE_KEY, TV_VIDEOS } from './prospect-core.js';
 import { homography } from './estate-house.js';
@@ -122,6 +123,7 @@ const hall = new THREE.Group(), garageShadows = []; scene.add(hall);
     if (l.castShadow) { l.shadow.autoUpdate = false; l.shadow.needsUpdate = true; garageShadows.push(l.shadow); }
     hall.add(l, l.target); }
 }
+place(scene, camera, [{ kind: 'poster', x: -HW + 0.36, y: 5.2, z: -6, yaw: Math.PI / 2, w: 4.2, k: 0 }, { kind: 'tv', x: 12, y: 6.1, z: HD - 0.4, yaw: Math.PI, w: 3.6 }]); // campaign poster and screen
 /* ---------------- the cars ---------------- */
 function buildRide(car) {
   if (car.model) return buildAero(car.model);

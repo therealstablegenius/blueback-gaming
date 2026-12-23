@@ -29,7 +29,7 @@ export const GAMES=[
  g('she-devil','She Devil','/she-devil','weather'),
  g('ozark-deep','Ozark Deep','/dive','member'),
  g('sunken-town','The Sunken Town','/casino-floor/sunken-town.html',''),
- g('kansas-city-3d','Kansas City in 3D','/kc-3d','find usgs'),
+ g('kansas-city-3d','Kansas City in 3D','/kc-3d','find usgs youtube'),
  g('howard-mall','The Howard Mall','/mall',''),
  g('causeway','The Chroma Toxic Causeway','/causeway',''),
  g('drag-howard','Drag Howard Against the World','/drag','link','duel'),

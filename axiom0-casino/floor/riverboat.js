@@ -4,6 +4,7 @@
  * repairs) and stay away from Howard's black boat. True GPS and real river miles the whole way.
  * Play credits (AFK) only.
  */
+import { campaign, sign as campaignSign } from './bb-campaign.js';
 import * as THREE from './three.module.js';
 import { RIVER, CURRENT, FUEL_PRICE, SLIP_FEE, COSTS, BUDGET, Boat, burnGph, GREAT_LOOP, loopBudget, MPH, FT } from './boat-core.js';
 import { geo, toLonLat, fmtGPS } from './estates-data.js';
@@ -155,6 +156,7 @@ RIVER.forEach(([lon, lat, name, mile, marina], idx) => {
   }
   const sign = new THREE.Mesh(new THREE.PlaneGeometry(26, 7), new THREE.MeshBasicMaterial({ map: canvasTex(768, 206, (x, w, h) => { x.fillStyle = '#0f5132'; x.fillRect(0, 0, w, h); x.strokeStyle = '#fff'; x.lineWidth = 8; x.strokeRect(10, 10, w - 20, h - 20); x.fillStyle = '#fff'; x.textAlign = 'center'; x.font = 'bold 64px Arial'; x.fillText(name.toUpperCase(), w / 2, 92); x.font = 'bold 44px Arial'; x.fillText(mile > 0 ? `MISSOURI RIVER · MILE ${mile}` : name.startsWith('St.') ? 'MISSISSIPPI RIVER · MILE 180' : 'MILE 0 · THE CONFLUENCE', w / 2, 160); }), side: THREE.DoubleSide }));
   sign.position.set(bx, 10, bz); sign.rotation.y = p.hdg + Math.PI; scene.add(sign);
+  { const b = campaignSign({ kind: idx % 3 === 1 ? 'screen' : 'board', w: 22, up: 7, k: idx, both: true, reach: 700 }); b.position.set(bx + Math.sin(p.hdg) * 110, 0, bz + Math.cos(p.hdg) * 110); b.rotation.y = p.hdg + Math.PI + sd * 0.35; scene.add(b); campaign.camera = camera; } // a campaign board on the bank by each town
   towns.push(t);
 });
 

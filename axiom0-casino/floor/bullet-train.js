@@ -7,6 +7,7 @@
  * Ride with friends on one device (2–6 riders take turns) and with everyone online on the same clock.
  * Play credits (AFK) only.
  */
+import { campaign, dress, sign } from './bb-campaign.js';
 import * as THREE from './three.module.js';
 import { Train, MPH, FT, V_DESIGN, OVERSPEED_S, QUESTIONS, QUIZ_MS, ANSWER_S, curveLimit, curveFatal, cowOutcome, quizSlot, nextRideQuestion, shuffled, HORN_RANGE, brakingDistance } from './bullet-train-core.js';
 import { TrainCab } from './bullet-cab.js';
@@ -140,6 +141,7 @@ function addSign(i, side, lines, opts = {}) { const p = road[i], h = hdg[i], o =
 for (const [mile, ex, dest] of EXITS) { const i = idxOfMile(mile); if (i > 0 && i < N - 1) addSign(Math.max(0, i - 18), 1, [`EXIT ${ex}`, String(dest).toUpperCase().slice(0, 22)]); }
 for (let mi = 10; mi < 250; mi += 10) addSign(idxOfMile(mi), 1, [`MILE ${mi}`], { w: 3, h: 2.4, y: 2.6, off: 20, bg: '#14532d' });
 BILLBOARDS.forEach((b, k) => { const i = idxOfMile(9 + k * 20); const words = b.split(' · '); addSign(i, -1, [words[0], words.slice(1).join(' · ')].filter(Boolean), { w: 28, h: 9, y: 11, off: 40, bg: k % 2 ? '#1e293b' : '#7c2d12' }); });
+for (let k = 0; k < 12; k++) { const i = idxOfMile(19 + k * 20), p = road[i], g = sign({ kind: k % 3 === 1 ? 'screen' : 'board', w: 20, up: 6, k, both: true, reach: 700 }); g.position.set(p.x - nx[i] * 42, 0, p.z - nz[i] * 42); g.rotation.y = hdg[i] + Math.PI; scene.add(g); } campaign.camera = camera; // campaign boards between the others
 // towns along the interstate, the Kansas City and St. Louis skylines, and the Arch
 const winTex = canvasTex(64, 128, (x, w, h) => { x.fillStyle = '#5b6470'; x.fillRect(0, 0, w, h); for (let yy = 4; yy < h; yy += 10) for (let xx = 4; xx < w; xx += 10) { x.fillStyle = Math.random() < 0.35 ? '#f3d38a' : '#2a313a'; x.fillRect(xx, yy, 6, 7); } });
 const bldM = new THREE.MeshStandardMaterial({ map: winTex, roughness: 0.6 });
@@ -192,13 +194,14 @@ const herd = Array.from({ length: 60 }, (_, k) => { const c = buildCow(k % 3 ? 0
 const trackCow = buildCow(0x1a1a1a); trackCow.visible = false; scene.add(trackCow);
 // I-70 traffic: cars, semis and buses in both directions
 const CAR_COLORS = [0xb91c1c, 0xf5f5f4, 0x1e293b, 0x64748b, 0x0f766e, 0x1d4ed8, 0x111111, 0xa16207, 0x9ca3af];
+let dressed = 0;
 function buildVehicle(type) {
   const g = new THREE.Group(), glass = M(0x14202c, { metalness: 0.8, roughness: 0.1 }), tire = M(0x111111);
   if (type === 'car') { const c = M(CAR_COLORS[Math.floor(Math.random() * CAR_COLORS.length)], { metalness: 0.6, roughness: 0.3 }); g.add(box(1.8, 0.8, 4.5, c, 0, 0.75, 0)); g.add(box(1.6, 0.6, 2.4, glass, 0, 1.45, -0.2)); }
   else if (type === 'semi') { const c = M(CAR_COLORS[Math.floor(Math.random() * CAR_COLORS.length)], { metalness: 0.5, roughness: 0.35 }); g.add(box(2.5, 2.9, 3, c, 0, 1.9, 7.2)); g.add(box(2.4, 1, 0.1, glass, 0, 2.6, 8.72)); g.add(box(2.6, 3.4, 14.6, M(0xe5e7eb, { roughness: 0.5 }), 0, 2.25, -2)); }
   else { const c = M(Math.random() < 0.5 ? 0x1d4ed8 : 0xf8fafc, { metalness: 0.4, roughness: 0.35 }); g.add(box(2.55, 3.3, 13.5, c, 0, 2.05, 0)); g.add(box(2.58, 1, 12, glass, 0, 2.6, 0)); }
   const L = type === 'car' ? 1.4 : type === 'semi' ? 7 : 5.5; for (const z of [-L, L]) for (const sd of [-1, 1]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.45, 0.3, 10), tire); w.rotation.z = Math.PI / 2; w.position.set(sd * 1.1, 0.45, z); g.add(w); }
-  g.traverse((o) => { if (o.isMesh) o.castShadow = true; }); return g;
+  g.traverse((o) => { if (o.isMesh) o.castShadow = true; }); if (type === 'bus' || (type === 'semi' && dressed++ % 2 === 0)) dress(g, type === 'bus' ? { w: 6.6, half: 1.3, y: 1.35, k: dressed } : { w: 11.5, half: 1.31, y: 2.35, z: -2, k: dressed }); return g;
 }
 const traffic = Array.from({ length: 70 }, (_, k) => { const type = k % 7 === 0 ? 'bus' : k % 3 === 0 ? 'semi' : 'car', m = k % 14 === 1 ? buildAero(AERO_IDS[(k - 1) / 14]) : buildVehicle(type); scene.add(m); const dir = k % 2 ? 1 : -1; return { m, type, dir, lane: rnd(0, 1) < 0.5 ? 0 : 1, s: 0, v: (type === 'car' ? rnd(68, 80) : rnd(62, 70)) / MPH, init: false }; });
 function streamTraffic(dt, rs) {

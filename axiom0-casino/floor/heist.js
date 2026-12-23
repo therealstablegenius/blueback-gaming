@@ -8,6 +8,7 @@
  *  the stairs before the vault seals. Your gun comes from the Truth Ave armory.
  *  Howard keeps his mole on the right side of his face. AFK are Blueback test tokens: no real money.
  */
+import { place } from './bb-campaign.js';
 import * as THREE from './three.module.js';
 import { heistDoorGeometry, heistIngotGeometry } from './heist-surfaces.js';
 import { JOBS, NEED_JOBS, SAVE_KEY, newHeist, readiness, finaleSetup, share, crewCode, CREW_RE, DoorHack, GLYPHS, VAULT, walkable, GOLD_STACKS, GOLD_EACH, HOWARD_LINES } from './heist-core.js';
@@ -132,6 +133,7 @@ const goldM = M(0xffc94a, { metalness: .55, roughness: .36, emissive: 0x241400 }
   // the ledger: Howard's book on a pedestal at the back of the vault
   box(1.2, 1.1, 0.9, brass, 0, 0.55, 77); const book = box(0.9, 0.14, 0.65, M(0x3b0a0a, { emissive: 0x2a0000 }), 0, 1.18, 77); book.rotation.y = 0.2;
 }
+place(scene, camera, [{ kind: 'poster', x: -13.66, y: 2.8, z: 22, yaw: Math.PI / 2, w: 3.4, k: 0 }, { kind: 'tv', x: 13.66, y: 2.8, z: 22, yaw: -Math.PI / 2, w: 3.4, reach: 40 }, { kind: 'poster', x: 13.66, y: 2.8, z: 34, yaw: -Math.PI / 2, w: 3.4, k: 3 }]); // campaign posters in the hall
 // the vault door: a round steel door on a hinge
 const door = new THREE.Group(); { const disc = new THREE.Mesh(heistDoorGeometry(VAULT.door.r), steel); disc.rotation.x = Math.PI / 2; disc.castShadow = true; door.add(disc); const faceRim = new THREE.Mesh(new THREE.RingGeometry(VAULT.door.r - .215, VAULT.door.r - .145, 48), brass); faceRim.position.z = -.455; faceRim.rotation.y = Math.PI; door.add(faceRim); for (let k = 0; k < 8; k++) { const bolt = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 1.1, 10), brass); const a = k / 8 * Math.PI * 2; bolt.position.set(Math.cos(a) * 2.6, Math.sin(a) * 2.6, 0); bolt.rotation.x = Math.PI / 2; door.add(bolt); } const wheel = new THREE.Mesh(new THREE.TorusGeometry(0.9, 0.08, 8, 32), brass); wheel.position.z = -0.5; door.add(wheel); for (let k = 0; k < 4; k++) { const sp = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.08, 0.08), brass); sp.rotation.z = k * Math.PI / 4; sp.position.z = -0.5; door.add(sp); } }
 const doorPivot = new THREE.Group(); doorPivot.position.set(-VAULT.door.r, 2.6, VAULT.door.z); door.position.set(VAULT.door.r, 0, 0); doorPivot.add(door); scene.add(doorPivot);

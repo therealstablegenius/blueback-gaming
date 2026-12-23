@@ -10,6 +10,7 @@
  *  Tech N9ne — "The P.A.S.E.O." on the cruise (official upload). GPS: every metre maps back to real lat/lon.
  *  Howard keeps his mole on the right side of his face. AFK are Blueback test tokens.
  */
+import { campaign, sign as campaignSign } from './bb-campaign.js';
 import * as THREE from './three.module.js';
 import {roadsideInstances,paseoFacadeTextures,paseoFacadeTier,paseoFacadeGeometry,paseoCrownGeometry} from './paseo-render.js';
 import { LEGS, toWorld, toLatLon, swoonStep, howardSpeed, dateReply, MOVES, HOWARD_MOVES, FIGHT_TAUNTS, fightSpec, resolveHit, datePay, STOP_SPEED, STOP_RADIUS, STOP_HOLD, RIDES, rideById, trafficKind } from './paseo-core.js';
@@ -203,6 +204,7 @@ function buildYourRide() {
 }
 const howard = { s: -260, d: 0, v: 0, car: makeVehicle('coupe', 0x0b0b0e, 0xd4a54a), man: buildHoward(), lean: 0 };
 seatIn(howard.car, howard.man, 'driver', 0.92); scene.add(howard.car); vehicles.push({ g: howard.car, lights: howard.car.userData.lights });
+{ const end = (NS - 1) * STEP; for (let s = 90, k = 0; s < end - 60; s += 260, k++) { const side = k % 2 ? 1 : -1, g = lm(s, side, HALF + 3.1), b = campaignSign({ kind: k % 4 === 1 ? 'screen' : 'board', w: 4.4, up: s < STOPS[0] ? 6.9 : 4.6, k, both: true }); b.rotation.y = side * -0.95; g.add(b); } campaign.camera = camera; } // campaign boards along the drive
 { const plate = sign('SECTION8', 0.9, 0.22, '#111', '#f5f5f5', 'monospace'); plate.position.set(0, 0.55, -2.32); plate.rotation.y = Math.PI; howard.car.add(plate); }
 
 // traffic: both directions, the mix from paseo-core (cars, bikes, semis, city buses)

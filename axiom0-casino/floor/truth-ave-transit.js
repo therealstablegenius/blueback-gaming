@@ -5,6 +5,7 @@
  * Howard's line of sight. The real KC Streetcar runs on Main St; this game's
  * line on Independence Ave is a game route, labelled as such.
  */
+import { dress } from './bb-campaign.js';
 import * as THREE from './three.module.js';
 import { CITY } from './truth-ave-city.js';
 
@@ -36,6 +37,7 @@ function vehicleMesh(r) {
     const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 2.2, 6), new THREE.MeshStandardMaterial({ color: 0x222222 }));
     pole.position.y = d.h + 1; pole.rotation[along ? 'x' : 'z'] = 0.4; g.add(pole);
   }
+  dress(g, { w: r.kind === 'streetcar' ? 6.4 : 4.6, half: d.w / 2 + 0.03, y: r.kind === 'streetcar' ? 1.4 : 1.15, axis: r.axis, k: TRANSIT_ROUTES.indexOf(r) });
   return g;
 }
 

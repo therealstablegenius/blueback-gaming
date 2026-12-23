@@ -1,4 +1,5 @@
 /** DRAG HOWARD AGAINST THE WORLD — the strip. The race itself is drag-core.js. */
+import { place } from './bb-campaign.js';
 import { THREE, has3D, board, boxes, LOW, STILL } from './walk-kit.js';
 import * as D from './drag-core.js';
 import { LiveLine } from './drag-live.js';
@@ -19,6 +20,7 @@ const std = (color, roughness = 0.9, more = {}) => new THREE.MeshStandardMateria
   scene.add(boxes(lines, new THREE.MeshBasicMaterial({ color: 0xe9e4d8 })), boxes(posts, std(0x4a4456, 0.6)), boxes(glow, new THREE.MeshBasicMaterial({ color: 0xffe9bd }))); }
 const town = boxes(Array.from({ length: 150 }, (_, i) => { const h = 12 + (i * 53 % 60) * (i % 5 ? 1 : 2); return [(i % 2 ? 1 : -1) * (46 + i * 37 % 120), h / 2, -60 + i * 6.4, 14 + i % 9, h, 13 + i % 7, 0xffffff]; }), std(0x5b5470, 0.8, { emissive: 0x2a2036 })); scene.add(town);
 const bill = board(1024, 200), sign = new THREE.Mesh(new THREE.PlaneGeometry(13.6, 2.65), new THREE.MeshBasicMaterial({ map: bill.t })); sign.position.set(0, 9.6, D.QUARTER - 0.3); sign.rotation.y = Math.PI; scene.add(sign);
+place(scene, cam, [[1, 160], [-1, 215], [1, 285], [-1, 350]].map(([e, z], k) => ({ x: e * 13.5, z, yaw: Math.PI + e * 0.4, w: 8, up: 3.2, k, kind: k % 2 ? 'screen' : 'board', reach: 260 }))); // campaign boards beside the strip
 const N = LOW ? 40 : 150, crowd = new Crowd(scene, N), folk = Array.from({ length: N }, (_, i) => ({ s: (i * 2654435761 + 3) >>> 0, e: i % 2 ? 1 : -1, k: (i >> 1) % 4, z: -8 + ((i * 61.8) % 140) })); folk.forEach((f, i) => crowd.dress(i, f)); crowd.dressed(N); folk.forEach((f, i) => crowd.place(i, f, f.e * (12 + f.k * 1.1), 0.75 + f.k * 0.55, f.z, -f.e * Math.PI / 2, i, 0)); crowd.placed();
 const howard = buildHoward(); { const h = howard.userData.howard; h.halo.visible = h.aura.visible = false; h.glow.intensity = 0; } scene.add(howard); // the starter, until he is the race
 const carMesh = (id) => { const c = D.carById(id), m = c.model ? buildAero(c.model) : makeVehicle('coupe', 0x0b0b0e, 0xd4a54a); m.traverse((o) => { if (o.isMesh) o.castShadow = !o.material.transparent; }); scene.add(m); return m; }, toss = (m) => { scene.remove(m); m.traverse((o) => o.isMesh && o.geometry.dispose()); };
