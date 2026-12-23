@@ -96,10 +96,9 @@ export function initLibrary({ audio, onPlayMountain }) {
   // ---- Guru gate ----
   const modal = document.getElementById("guru-modal");
   function showGuru(kind) {
-    drawGuru(document.getElementById("guru-canvas"));
     document.getElementById("guru-line").textContent =
       kind === "uncharted"
-        ? "That expedition is not yet charted. Even I cannot send you where the page is still blank. Begin with Mount Cipher — the First Ascent teaches the hands."
+        ? "That expedition is not yet charted. Even I cannot send you where the page is still blank. Begin with Mt Truth — the First Ascent teaches the hands."
         : GURU_LINES[Math.floor(Math.random() * GURU_LINES.length)];
     modal.hidden = false;
   }
