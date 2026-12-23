@@ -83,3 +83,6 @@ Howard has NOT yet given the go-ahead to run/execute his supplied code. All
 `range-*.js` modules are integrated as source text and statically syntax-checked
 only — they have not been executed. The game's own code paths that do not touch the
 supplied stack (library, finale, save logic) are unit-tested. See BUILD-REPORT.md.
+
+## Platform direction (Howard, 2026-12-23)
+Phones work through the fixes and remain supported, but the MAIN platform is now tablet, PC, and large-format screens. Design and performance budgets target large screens first: full telemetry HUD layouts, keyboard/mouse as the primary control scheme, higher visual density budgets. Phone-width remains a verified fallback, not the design constraint.
