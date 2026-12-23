@@ -20,9 +20,12 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 24 }
       - run: pip install --quiet overturemaps
+      - name: The world's cities (GeoNames, CC BY 4.0), for when the list runs out
+        run: curl -fsSL --retry 3 https://download.geonames.org/export/dump/cities15000.zip -o /tmp/c.zip && unzip -q -d /tmp /tmp/c.zip || echo "::warning::GeoNames is not answering; using the list as it is"
       - run: node deploy/map-worker.mjs "$COUNT"
         env:
           COUNT: ${{ inputs.count || '8' }}
+          CITIES: /tmp/cities15000.txt
           ONLY: ${{ inputs.only }}
       - run: node --test test-map-worker.mjs
       - name: Save what changed (maps folder only)
