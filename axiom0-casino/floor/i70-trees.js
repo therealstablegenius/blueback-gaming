@@ -11,9 +11,9 @@ const TAU = Math.PI * 2, fract = (v) => v - Math.floor(v), hash = (a, b = 0) => 
 const stream = (seed) => { let i = 0; return () => hash(seed, ++i); };
 
 /** What stands at a spot: always the same tree there. */
-export function treeLook({ x, z, size }) {
+export function treeLook({ x, z, size, oak = false }) {
   const a = hash(x * 0.37, z * 0.53), b = hash(z * 0.71, x * 0.29), c = hash(x * 0.13 + 5, z * 0.17), grove = Math.sin(x * 0.011) + Math.sin(z * 0.013 + 1);
-  const kind = a < 0.4 + grove * 0.14 ? 'cedar' : c < 0.5 ? 'oakA' : 'oakB', v = 0.82 + b * 0.3;
+  const kind = !oak && a < 0.4 + grove * 0.14 ? 'cedar' : c < 0.5 ? 'oakA' : 'oakB', v = 0.82 + b * 0.3;
   return { kind, turn: a * 97 % TAU, wide: size * (0.9 + c * 0.1), tall: size * (kind === 'cedar' ? 0.92 + b * 0.3 : 0.95 + b * 0.22), tint: [v * (0.94 + c * 0.16), v, v * (0.92 + a * 0.12)] };
 }
 

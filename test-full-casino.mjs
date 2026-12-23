@@ -174,6 +174,17 @@ test('I-70 Kansas City skyline: invented, clear of the road and the town, one li
  for(const [i,f] of feet.entries()){let n=0;for(let k=0;k<city.position.length;k+=9){const p=[0,1,2].map(c=>(city.position[k+c]+city.position[k+3+c]+city.position[k+6+c])/3),dx=p[0]-f.x,dz=p[2]-f.z;if(p[1]>5||p[1]<1||Math.abs(dx)>f.w/2+.1||Math.abs(dz)>f.d/2+.1)continue;n++;assert.ok(city.normal[k]*dx+city.normal[k+2]*dz>0,'inside-out wall '+i);}assert.ok(n>=8);}
  const game=readFileSync(floor+'i70.js','utf8');assert.ok(game.includes('createSkyline({ THREE, NIGHT, scene,')&&game.includes('treeStands(t, [], [DOWNTOWN])'));assert.ok(readFileSync('deploy/build-casino.mjs','utf8').includes("'i70-skyline.js'"));
 });
+test('I-70 downtown streets: invented, clear of the road and the buildings, one mesh, looks only',async()=>{
+ const floor='axiom0-casino/floor/',src=readFileSync(floor+'i70-downtown.js','utf8'),D=await loadI70('i70-downtown','i70-skyline'),K=await loadI70('i70-skyline'),C=await loadI70('i70-scenery','i70-route','i70-exits');assert.doesNotMatch(src,/Math\.random|fetch\(|localStorage|\bst\./);
+ const box=([a,b,c,d])=>({x:(a+b)/2,z:(c+d)/2,yaw:0,w:b-a,d:d-c}),G=K.GROUND,on=(x,z)=>Math.abs(x-G.x)<=G.w/2&&Math.abs(z-G.z)<=G.d/2,feet=K.BUILDINGS.map(b=>({x:b.x,z:b.z,yaw:0,w:b.w,d:b.d}));
+ for(const r of [...D.STREETS,...D.LOTS,...D.LAWNS]){assert.ok(on(r[0],r[2])&&on(r[1],r[3]),'on its own ground');for(const f of feet)assert.ok(!C.touching(box(r),f,.4),'a street runs into a building '+r);}
+ for(const r of [...D.LOTS,...D.LAWNS])for(const q of D.STREETS)assert.ok(!C.touching(box(r),box(q),0),'car park on a street '+r);
+ for(const small of [false,true]){const d=D.buildDowntown(small),{lamps,cars,trees}=d.plan;assert.deepEqual(d,D.buildDowntown(small),'the same streets every visit');assert.ok(d.triangles<(small?9e3:17e3),'triangles '+d.triangles);assert.ok(d.position.every(Number.isFinite)&&d.uv.every(v=>v>=0&&v<=1));assert.ok(lamps.length>60&&cars.length>(small?100:200)&&trees.length>60);
+  for(const o of [...lamps,...cars,...trees]){assert.ok(on(o.x,o.z),'off the ground');assert.ok(!feet.some(f=>Math.abs(o.x-f.x)<f.w/2+.5&&Math.abs(o.z-f.z)<f.d/2+.5),'inside a building');}
+  for(const t of trees)assert.ok(t.oak&&!feet.some(f=>Math.abs(t.x-f.x)<f.w/2+2.4*t.size-.1&&Math.abs(t.z-f.z)<f.d/2+2.4*t.size-.1),'a tree grows into a wall');
+  for(const t of [...lamps,...trees])assert.ok(!D.STREETS.some(([a,b,c,e])=>t.x>a&&t.x<b&&t.z>c&&t.z<e),'in the street');}
+ const game=readFileSync(floor+'i70.js','utf8');assert.ok(game.includes('createDowntown({ THREE, NIGHT, scene,')&&game.includes('[...downtown.trees]'));assert.ok(readFileSync('deploy/build-casino.mjs','utf8').includes("'i70-downtown.js'"));
+});
 test('I-70 never folds: every bend is wider than the road, both ways, and no stretch comes near another',async()=>{
  const dir=mkdtempSync(join(tmpdir(),'i70-')),file=join(dir,'i70-route.mjs');writeFileSync(file,readFileSync('axiom0-casino/floor/i70-route.js','utf8'));const R=await import(pathToFileURL(file).href),S=55,L=250.06*S,RAIL=22.4,STEP=.5,road=[];
  for(let s=-200;s<=L+200;s+=STEP){const p=R.gamePointAtMile(s/S,S),t=R.gameTangentAtMile(s/S,S);assert.ok(Math.abs(Math.hypot(t.x,t.z)-1)<1e-12);road.push([p.x,p.z,t.x,t.z]);}

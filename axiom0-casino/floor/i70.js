@@ -18,6 +18,7 @@ import { createPlayerBike } from './i70-bike.js';
 import { createFleet } from './i70-fleet.js';
 import { createNightLight } from './i70-light.js';
 import { GROUND as DOWNTOWN, createSkyline } from './i70-skyline.js';
+import { createDowntown } from './i70-downtown.js';
 import { SHADOW, createSunShadow, shades } from './i70-sun.js';
 import { createTrees } from './i70-trees.js';
 import { createTowers } from './i70-towers.js';
@@ -197,7 +198,7 @@ const grove = new Map(); // trees of each 40 m stretch, worked out once
 let treeTile = -1;
 function updateTrees(s) {
   const tile = Math.floor(s / 40); if (tile === treeTile) return; treeTile = tile;
-  const list = [];
+  const list = tile < 35 ? [...downtown.trees] : [];
   for (let k = tile - 35; k <= tile + 35; k++) {
     if (!grove.has(k)) grove.set(k, treesAt(k).filter((t) => treeStands(t, sites, standing) && treeStands(t, [], [DOWNTOWN])));
     for (const t of grove.get(k)) if (list.length < TREES) list.push(t);
@@ -206,6 +207,7 @@ function updateTrees(s) {
 }
 // Kansas City skyline at the start, the Gateway Arch at the end
 const skyline = createSkyline({ THREE, NIGHT, scene, small: coarse || params.has('touch'), anisotropy: Math.min(8, renderer.capabilities.getMaxAnisotropy()) }); // i70-skyline.js
+const downtown = createDowntown({ THREE, NIGHT, scene, small: coarse || params.has('touch'), anisotropy: Math.min(8, renderer.capabilities.getMaxAnisotropy()) }); // the streets it stands on (i70-downtown.js)
 {
   const kc = new THREE.Sprite(new THREE.SpriteMaterial({ map: textCanvas([['KANSAS CITY', 64, 64, '#f5b942']], 512, 128, 'rgba(10,12,20,0.7)', '#f5b942'), fog: false })); kc.scale.set(40, 10, 1); pos(150, -160, 175, kc.position); scene.add(kc);
   const { geometry } = archGeometry(120), arch = new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({ color: 0xdfe5ec, metalness: 0.8, roughness: 0.25, emissive: NIGHT ? 0x2a2a30 : 0, fog: false }));
@@ -642,4 +644,4 @@ async function loadKit() {
 }
 { const idle = () => (window.requestIdleCallback ? requestIdleCallback(loadKit, { timeout: 2500 }) : setTimeout(loadKit, 400)); document.readyState === 'complete' ? idle() : addEventListener('load', idle, { once: true }); }
 if (coarse || params.has('touch')) document.body.classList.add('touch');
-window.I70 = { nightLight, skyline, towns, townBuildings, playerCar, playerBike, fleet, trees, towers, gfx, sunShadow, get kit() { return kit; }, gpsAtMile, st, start, startTrip, rideOut, get radar() { return RADAR; }, MODES, tryExit, openStop, troopers, traffic, frame, pos, S, step: (dt) => step(dt), STOPS, EXITS };
+window.I70 = { nightLight, skyline, downtown, towns, townBuildings, playerCar, playerBike, fleet, trees, towers, gfx, sunShadow, get kit() { return kit; }, gpsAtMile, st, start, startTrip, rideOut, get radar() { return RADAR; }, MODES, tryExit, openStop, troopers, traffic, frame, pos, S, step: (dt) => step(dt), STOPS, EXITS };
