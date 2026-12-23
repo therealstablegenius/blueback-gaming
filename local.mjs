@@ -1,4 +1,5 @@
 import http from 'node:http';
+import {sh9Release} from './src/sh9-release.ts';
 import {isIP} from 'node:net';
 import {hostSelector,openingSelector} from './src/ezmerelda.ts';
 import fs from 'node:fs';
@@ -27,6 +28,8 @@ export function localServer(core,options={}){
   // Every built subfolder (hall, kc3d, london3d/models, ...), so a new 3D asset folder is never left out.
   for(const e of fs.readdirSync(path.join(root,'casino-floor'),{recursive:true,withFileTypes:true}))if(e.isFile()){const rel=path.relative(root,path.join(e.parentPath,e.name)).split(path.sep).join('/');assets['/'+rel]=rel;}
   assets['/casino-floor/']='casino-floor/index.html';
+  const sh9dir=path.join(root,'slaughterhouse9');
+  if(fs.existsSync(sh9dir))for(const name of fs.readdirSync(sh9dir))assets['/slaughterhouse9/'+name]='slaughterhouse9/'+name;
   const policies=path.join(root,'privacy');if(fs.existsSync(policies)){for(const name of fs.readdirSync(policies)){assets['/privacy/'+name]='privacy/'+name;if(name.endsWith('.html'))assets['/privacy/'+name.slice(0,-5)]='privacy/'+name;}assets['/privacy']=assets['/privacy/']='privacy/index.html';}
   for(const f of ['THREE-LICENSE.txt','build.json','verify-audio.html','verify-audio.js','verify-audio.css'])if(fs.existsSync(path.join(root,f)))assets['/'+f]=f;
   assets['/ez-asides.js']='ez-asides.js';
@@ -44,6 +47,10 @@ export function localServer(core,options={}){
    const url=(tenant?.origin||publicOrigin?.origin||'http://'+req.headers.host)+req.url,p=new URL(url).pathname;
    if(['GET','HEAD'].includes(req.method)&&p==='/casino-floor'&&options.assetsDir){res.writeHead(308,{Location:'/casino-floor/'});res.end();return;}
    if(['GET','HEAD'].includes(req.method)&&options.assetsDir){const moved=siteRedirect(p,new URL(url).search);if(moved){res.writeHead(308,{Location:moved});res.end();return;}}
+   if(['GET','HEAD'].includes(req.method)&&options.assetsDir){
+    const sh9=sh9Release(p);
+    if(sh9){res.writeHead(sh9.status,{...SECURITY,'Content-Type':'application/json','Cache-Control':'no-store'});res.end(req.method==='HEAD'?undefined:sh9.body);return;}
+   }
    if(['GET','HEAD'].includes(req.method)&&Object.hasOwn(assets,p)){
     const f=path.join(root,assets[p]),size=fs.statSync(f).size,ext=path.extname(f);const headers={...SECURITY,'Content-Type':types[ext],'Content-Length':size,'Cache-Control':assetCacheControl(p,200)};
     const policy=sitePagePolicy(siteAssetPath(p));if(policy)headers['Content-Security-Policy']=policy;if(policy&&policy.includes('youtube-nocookie'))headers['Referrer-Policy']='strict-origin-when-cross-origin';

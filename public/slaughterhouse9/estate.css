@@ -1,0 +1,79 @@
+#office{--gold:#f6c383;--ink:#0b161e;--line:#32404a;position:fixed;inset:0;z-index:19;display:grid;grid-template-columns:clamp(335px,34vw,442px) 1fr;grid-template-rows:auto minmax(0,1fr);grid-template-areas:"head head" "side stage";color:#fff1dc;font:15px/1.4 Arial,sans-serif}
+#office [hidden]{display:none!important}
+#office button,#office a,#office select{font:600 14px/1.2 Arial,sans-serif;color:#ebf0eb;border:1px solid #495963;background:#15232d;padding:10px 12px;min-height:44px;border-radius:5px;letter-spacing:normal;text-transform:none;white-space:normal}
+#office button:hover:not(:disabled),#office a:hover{background:#283f4e;border-color:var(--gold);color:#fff}
+#office :focus-visible{outline:3px solid #96eee8;outline-offset:2px}
+#office .re-view:focus-visible{outline-offset:-4px}
+#office .re-head{grid-area:head;background:#09131b;display:flex;gap:24px;align-items:center;justify-content:space-between;padding:max(14px,env(safe-area-inset-top)) max(24px,env(safe-area-inset-right)) 14px max(24px,env(safe-area-inset-left));border-bottom:1px solid #685642}
+#office .re-business{display:flex;align-items:center;gap:14px;font:normal 26px/.99 Georgia,serif;white-space:nowrap}
+#office .re-monogram{font:23px/1 Georgia,serif;color:var(--gold);border:1px solid #be9564;letter-spacing:-.12em;width:46px;height:46px;display:grid;place-items:center;border-radius:50%;padding-right:3px}
+#office small,#office .re-kicker,#office .re-caption{font:600 11px/1.38 Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--gold)}
+#office small{display:block;margin-top:5px}
+#office .re-business small{letter-spacing:.37em;font-size:10px}
+#office .re-credit{margin-left:auto;text-align:right}
+#office .re-credit strong{font:600 22px/1 var(--mono,monospace);color:var(--gold)}
+#office .re-credit small{font-size:10px;color:#e8e5dc;margin-top:1px}
+#office .re-side{grid-area:side;background:var(--ink);border-right:1px solid #64574a;overflow:auto;padding:0 clamp(18px,2.3vw,36px) max(20px,env(safe-area-inset-bottom));scroll-padding-top:80px;overscroll-behavior:contain;touch-action:pan-y}
+#office .re-menu,#office .re-compass,#office .re-confirm{display:flex;gap:5px}
+#office .re-menu{position:sticky;top:0;z-index:1;padding:16px 0 11px;background:var(--ink);margin-bottom:11px;border-bottom:1px solid var(--line)}
+#office .re-menu button,#office .re-compass button{flex:1;padding:8px 3px;font-size:13px}
+#office .re-menu button{background:transparent;border-color:transparent;color:#c1d4dd}
+#office .re-menu button[aria-pressed=true]{color:var(--gold);border-color:#66533f;background:#292623}
+#office .re-stage{grid-area:stage;position:relative;min-height:0;min-width:0;overflow:hidden}
+#office .re-view{position:absolute;inset:0;touch-action:none;cursor:grab}
+#office .re-view:active{cursor:grabbing}
+#office .re-caption{position:absolute;top:20px;left:23px;pointer-events:none;color:#ffedcd;text-shadow:0 1px 4px #000;padding:6px 10px;background:#0c151dcb}
+#office .re-orbit{position:absolute;bottom:max(18px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;background:#0a161ef2;gap:1px;box-shadow:0 6px 20px #0005;border-radius:6px}
+#office .re-orbit button{background:none;border-color:transparent;min-width:44px;font-size:20px;padding:5px}
+#office .re-orbit button:last-child{width:93px;font-size:13px}
+#office .re-list{display:grid;gap:7px;margin:10px 0 24px}
+#office .re-list button{justify-content:space-between;background:#101f28;border-color:#30424f;gap:10px;padding:12px 14px;min-height:48px}
+#office .re-list button[aria-pressed=true]{border-color:#f6c383;background:#2d2a26;color:#ffe1b9}
+#office .re-list b{font:600 12px/1.2 var(--mono,monospace);color:var(--gold)}
+#office .re-copy h2{font:normal clamp(28px,2.5vw,40px)/1.1 Georgia,serif;color:#fff6e5;margin:7px 0 10px;letter-spacing:-.027em}
+#office .re-copy p{font:15px/1.42 Arial,sans-serif;color:#d3e0e3;margin:7px 0 17px}
+#office .re-copy label{display:block;color:#e3e8e0;margin-bottom:5px;font-size:13px}
+#office .re-copy select{width:100%;font-size:16px;margin-bottom:15px}
+#office .re-copy .re-main{display:flex;justify-content:center;background:var(--gold);color:#1a170f;font-size:15px;border:1px solid var(--gold);width:100%;min-height:48px}
+#office .re-copy .re-main:hover:not(:disabled){color:#101821;background:#ffdcaa}
+#office .re-copy .re-main:disabled{color:#c2cbd0;background:#23303a;border-color:#4a5961;cursor:default}
+#office .re-compass{margin-bottom:14px}
+#office .re-copy .re-stats{font:13px/1.5 var(--mono,monospace);color:#b8ebe4}
+#office .re-source,#office .re-terms,#office .re-earn{font-size:13px;line-height:1.45;color:#bbcad2;margin-top:13px}
+#office .re-terms{border-top:1px solid var(--line);padding-top:12px;color:#a9b9c3}
+#office .re-alert:not(:empty),#office .re-check{font-size:14px;color:#86edcd;margin:12px 0}
+#office .re-check{color:#ffdcab}
+#office .re-confirm button:first-child{min-width:92px}
+@media(max-width:740px) and (orientation:portrait), (max-width:580px){
+ #office{grid-template-columns:1fr;grid-template-rows:auto clamp(190px,36dvh,440px) minmax(0,1fr);grid-template-areas:"head" "stage" "side"}
+ #office .re-head{gap:8px;padding:max(9px,env(safe-area-inset-top)) 12px 9px}
+ #office .re-business{font-size:19px}
+ #office .re-monogram{display:none}
+ #office .re-credit strong{font-size:18px}
+ #office .re-credit small,#office .re-business small{font-size:8px}
+ #office .re-head button{font-size:12px;padding:7px}
+ #office .re-orbit{bottom:5px}
+ #office .re-caption{top:5px;left:9px;font-size:10px;padding:4px 7px}
+ #office .re-side{border-right:0;border-top:1px solid #64574a}
+ #office .re-menu{padding:6px 0;margin-bottom:11px}
+ #office .re-list{margin:6px 0 14px;gap:5px}
+ #office .re-list button{min-height:44px;padding:8px 11px}
+ #office .re-copy h2{font-size:25px}
+ #office .re-copy p{margin-bottom:10px;font-size:14px}
+}
+@media(min-width:581px) and (max-width:840px) and (orientation:landscape){
+ #office{grid-template-columns:min(315px,48vw) 1fr}
+ #office .re-head{padding:6px 14px;gap:8px}
+ #office .re-business{font-size:19px}
+ #office .re-caption{top:6px;left:10px}
+ #office .re-orbit{bottom:4px}
+ #office .re-menu{padding:5px 0}
+}
+#office.re-locked{background:var(--ink);grid-template-columns:100%;grid-template-areas:"head" "side";grid-template-rows:auto 1fr}
+#office.re-locked .re-side{border:0;max-width:530px;padding-top:50px;margin:0 auto}
+@media(max-width:355px){
+ #office .re-head{gap:5px;padding-left:7px;padding-right:7px}
+ #office .re-credit small{letter-spacing:.03em}
+ #office .re-business{font-size:17px}
+ #office .re-head button{max-width:80px}
+}

@@ -1,6 +1,7 @@
 // Shared routing for the premium static assets. APIs are routed before this.
 /** Short game URLs redirect (308) to the page's real folder, so its relative ./*.js and ./*.css load. */
 export const SITE_REDIRECTS: Record<string,string> = {
+  '/slaughterhouse9':'/slaughterhouse9/index.html','/slaughterhouse9/':'/slaughterhouse9/index.html',
   '/truth-ave':'/casino-floor/truth-ave.html','/truth-ave/':'/casino-floor/truth-ave.html','/casino-floor/truth-ave':'/casino-floor/truth-ave.html',
   '/truth-ave/terms':'/casino-floor/truth-ave-terms.html','/truth-ave-terms':'/casino-floor/truth-ave-terms.html',
   '/truth-ave/privacy':'/casino-floor/truth-ave-privacy.html','/truth-ave-privacy':'/casino-floor/truth-ave-privacy.html','/privacy/truth-ave':'/casino-floor/truth-ave-privacy.html',

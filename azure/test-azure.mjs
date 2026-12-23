@@ -18,7 +18,8 @@ function join(app,route,o=origin,h=host){
  return {ws,say:m=>ws.send(JSON.stringify(m)),refused:()=>new Promise((ok,no)=>{ws.on('unexpected-response',(_,r)=>{ok(r.statusCode);ws.terminate();});ws.on('open',()=>no(Error('should be refused')));ws.on('error',()=>{});}),
   until:f=>new Promise((ok,no)=>{const t=setTimeout(()=>no(Error('timed out; saw '+seen.map(m=>m.t||m.type))),5000),check=()=>{const m=seen.find(f);if(m){clearTimeout(t);waits.splice(waits.indexOf(check),1);ok(m);}};waits.push(check);check();})};
 }
-test('every built file and every short game link is served',async()=>{
+test('every built file and every short game link is served once all nine episodes open',async t=>{
+ t.mock.method(Date,'now',()=>Date.parse('2027-01-01T01:00:00Z'));
  const app=await start();
  try{
   for(const e of fs.readdirSync(out,{recursive:true,withFileTypes:true}))if(e.isFile()){

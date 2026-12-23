@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Slaughterhouse 9 · Blueback Gaming</title>
+<meta name="theme-color" content="#090d11"><meta name="description" content="Follow Howard’s broadcast from Independence Avenue to the 95th Street hangar. Nine playable survival stories in Kansas City.">
+<link rel="stylesheet" href="./screen.css"><link rel="stylesheet" href="./crew.css"><script type="module" src="./player.js"></script></head>
+<body data-phase="loading">
+<canvas id="view" aria-label="Slaughterhouse 9 game world"></canvas><div id="vignette"></div><div id="pulse" hidden></div>
+<header>
+<a class="brand" href="/#universe" aria-label="Back to Blueback Gaming"><span>‹</span> BLUEBACK</a>
+<div class="station"><i></i> KANSAS CITY &nbsp; / &nbsp; MO</div>
+<button id="map">3D Map</button><button id="sound" aria-pressed="true">Sound on</button>
+<button id="pause" hidden>Pause</button></header>
+<main>
+<section id="panel">
+<div class="signature">SLAUGHTERHOUSE <b>9</b></div>
+<div id="tag">KANSAS CITY</div>
+<h1 id="title">Tuning in</h1><p id="story">Searching for Howard’s broadcast…</p>
+<p id="brief"></p>
+<div id="answers"></div><div class="actions"><button id="start" class="primary" hidden>Start</button><button id="next" hidden>Next act</button><button id="reset" hidden>Restart</button><button id="call" hidden>Call Howard</button><button id="redeem" hidden>Buy back soul</button><button id="explore" hidden>Explore KC</button></div>
+<div id="hints"></div><div id="note" role="status"></div></section>
+<section id="hud" hidden><div class="read"><div><div id="goal"></div><b id="metric"></b></div><span id="detail"></span></div><progress id="progress" aria-label="Progress" max="1" value="0"></progress><div id="signal"></div></section>
+<div id="radio" hidden></div></main>
+<nav id="controls" aria-label="Play controls" hidden><button id="left"></button><button id="action"></button><button id="blade" hidden></button><button id="right"></button></nav>
+<footer><div class="meta"><strong id="chapter">NINE ACTS</strong><span id="schedule">DEC 23 – 31 &nbsp; / &nbsp; 2026</span></div><nav id="acts" aria-label="Choose an act"></nav></footer>
+<section id="atlas" hidden aria-label="Kansas City in 3D">
+<div class="maphead"><div id="place"></div><div id="gps"></div><div id="tiles"></div></div>
+<div class="mapfoot"><div class="actions"><button id="west" aria-label="Rotate west">↶</button><button id="east" aria-label="Rotate east">↷</button><button id="near" aria-label="Zoom in">+</button><button id="far" aria-label="Zoom out">−</button><a class="primary" target="_blank" rel="noopener" id="city">KC in 3D ↗</a></div>
+<div id="legend">Drag to orbit. Open KC in 3D for aerial imagery, address search, district tools, tours, walking, driving and flight.</div>
+<div id="credit"></div></div></section>
+<noscript>This 3D game requires JavaScript.</noscript>
+</body></html>
