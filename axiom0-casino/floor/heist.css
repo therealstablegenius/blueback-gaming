@@ -55,3 +55,5 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #050608; col
 @media (prefers-reduced-motion: reduce) {
   .hx-alarm, #hx-hp.low, .hx-hurt.on { animation: none; }
 }
+/* A narrow window without the phone menu: the music player sits above the health and ammo line. */
+@media (max-width: 700px) { body:not(.ph-on) .bb-jukebox { bottom: 62px; } }
