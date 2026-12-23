@@ -26,12 +26,13 @@ jobs:
       - run: |
           npm i --no-save --no-package-lock playwright@1 >/dev/null
           npx playwright install --with-deps chromium >/dev/null
-      - name: Bring home the Guru's portrait, which only ever lived on the live site
+      - name: Bring home files the game uses that only live on the site
         run: |
-          F=in-the-margin/game/assets/guru-portrait.webp; [ -f "$F" ] && exit 0
-          curl -fsSL "${LIVE}assets/guru-portrait.webp" -o "$F"; file "$F" | grep -qi 'web/p' || { rm -f "$F"; echo "::error::the portrait on the live site isn't a picture"; exit 1; }
+          cd in-the-margin/game; mkdir -p assets/narration
+          { echo assets/guru-portrait.webp; for n in $(grep -oE '"[a-z0-9-]+"' js/narration.js | tr -d '"' | sort -u); do echo "assets/narration/$n.mp3"; done; } | while read -r f; do [ -f "$f" ] || { curl -fsSL "${LIVE}$f" -o "$f" 2>/dev/null && file "$f" | grep -qiE 'web/p|audio|mpeg|ID3'; } || rm -f "$f"; done
+          git add assets; git diff --cached --quiet && exit 0
           git config user.name "Howard Rice"; git config user.email "therealstablegenius@users.noreply.github.com"
-          git add "$F"; git commit -m "In the Margin: keep the Guru's portrait with the game"
+          git commit -m "In the Margin: keep its pictures and voices with the game"
           for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep 8; done; exit 1
       - name: The rules
         run: for t in in-the-margin/tests/*.test.mjs; do node "$t"; done
