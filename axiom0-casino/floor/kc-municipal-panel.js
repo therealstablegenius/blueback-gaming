@@ -11,14 +11,14 @@ export function mountMunicipalPanel({button,panel,storage,getMinute,reminderHost
   const label=el('label','Department '), select=el('select'); select.setAttribute('aria-label','Department');
   for(const d of Municipal.catalog){const opt=el('option',d.name);opt.value=d.id;select.append(opt)}
   label.append(select);
-  const detail=el('p'), time=el('p'), route=el('p'), reminder=el('p'), status=el('p');
+  const detail=el('p'), time=el('p'), route=el('p'), civic=el('p'), reminder=el('p'), status=el('p');
   status.setAttribute('role','status');reminder.setAttribute('aria-live','polite');
   const choices=el('select');choices.setAttribute('aria-label','Simulated departure');
   const reserve=action('Reserve simulated tour',()=>perform(moving?Municipal.reschedule(state,moving,Number(choices.value),getMinute()):Municipal.reserve(state,department,Number(choices.value),getMinute())));
   const bookings=el('div'); bookings.setAttribute('aria-label','Your simulated reservations');
   const stopMove=action('Keep original reservation',()=>{moving=null;status.textContent='Reschedule cancelled.';refresh()});
   const close=action('Close departmental tours',()=>show(false));
-  panel.replaceChildren(heading,notice,time,label,detail,route,choices,reserve,stopMove,reminder,bookings,status,close);
+  panel.replaceChildren(heading,notice,time,label,detail,civic,route,choices,reserve,stopMove,reminder,bookings,status,close);
   panel.setAttribute('aria-label','KCMO departmental tours');panel.hidden=true;
   button.setAttribute('aria-expanded','false'); if(panel.id)button.setAttribute('aria-controls',panel.id);
   function perform(result){if(!result.ok){status.textContent='Reservation unchanged: '+result.reason;return}
@@ -26,7 +26,7 @@ export function mountMunicipalPanel({button,panel,storage,getMinute,reminderHost
     status.textContent=persisted?'Simulated reservation updated.':'Updated for this session only; browser storage unavailable.';refresh();lastMinute=-1;tick()}
   function refresh(){if(panel.hidden)return;const now=getMinute(),v=tourView(state,department,now);
     time.textContent=v.now;detail.textContent=v.department.guide+' — fictional guide · '+v.department.vehicle+' · '+v.department.duration+' minutes. Topics: '+v.department.topics.join(', ');
-    route.textContent=v.routeStatus;const prior=choices.value;choices.replaceChildren();
+    civic.textContent=v.civicNotice?'Historical civic context (fictional replay; not current dispatch): '+v.civicNotice.fact:''; civic.hidden=!v.civicNotice; route.textContent=v.routeStatus;const prior=choices.value;choices.replaceChildren();
     for(const s of v.sessions.filter(x=>x.available)){const o=el('option',s.label);o.value=String(s.start);choices.append(o)}
     if([...choices.options].some(o=>o.value===prior))choices.value=prior;
     reserve.disabled=!choices.options.length;reserve.textContent=moving?'Confirm new departure':'Reserve simulated tour';stopMove.hidden=!moving;
@@ -42,7 +42,7 @@ export function mountMunicipalPanel({button,panel,storage,getMinute,reminderHost
   function tick(){const now=getMinute();if(now===lastMinute)return;lastMinute=now;
     const v=tourView(state,department,now), msg=v.reminders.map(r=>'In-game reminder: '+r.guide+' — '+r.minutes+' simulated minutes until departure.').join(' ');
     if(reminderHost){if(reminderHost.textContent!==msg)reminderHost.textContent=msg;reminderHost.hidden=!msg||!panel.hidden;}
-    if(!panel.hidden){time.textContent=v.now;reminder.textContent=msg;}
+    if(!panel.hidden){time.textContent=v.now;const notice=v.civicNotice?'Historical civic context (fictional replay; not current dispatch): '+v.civicNotice.fact:'';if(civic.textContent!==notice)civic.textContent=notice;civic.hidden=!notice;reminder.textContent=msg;}
   }
   function show(on){panel.hidden=!on;button.setAttribute('aria-expanded',String(on));if(on){onOpen();refresh();select.focus()}else button.focus();lastMinute=-1;tick()}
   const toggle=()=>show(panel.hidden); const change=()=>{department=select.value;moving=null;refresh()};
