@@ -20,7 +20,8 @@ import { createNightLight } from './i70-light.js';
 import { GROUND as DOWNTOWN, createSkyline } from './i70-skyline.js';
 import { createDowntown } from './i70-downtown.js';
 import { SHADOW, createSunShadow, shades } from './i70-sun.js';
-import { seasonFor } from './i70-season.js';
+import { bareOak, seasonFor } from './i70-season.js';
+import { createSnow } from './i70-snow.js';
 import { createTrees } from './i70-trees.js';
 import { createTowers } from './i70-towers.js';
 import { archGeometry } from './stl-landmarks.js';
@@ -60,7 +61,7 @@ const SEASON = seasonFor(kcClock(window.__bbTime ? new Date(window.__bbTime) : n
 const NIGHT = params.get('night') === '1' || (params.get('night') !== '0' && (hour < 6.5 || hour > 18.5));
 const SKY = new THREE.Color(NIGHT ? 0x0b1020 : 0x9cc4e4); scene.background = SKY; scene.fog = new THREE.Fog(SKY, 180, NIGHT ? 900 : 1500);
 // Diffuse moon/sky and ground bounce: retain night contrast without crushing dark surfaces.
-scene.add(new THREE.HemisphereLight(NIGHT ? 0x9aacc8 : 0xdfefff, NIGHT ? 0x414650 : 0x56603a, NIGHT ? 0.85 : 1.1));
+const fill = new THREE.HemisphereLight(NIGHT ? 0x9aacc8 : 0xdfefff, NIGHT ? 0x414650 : 0x56603a, NIGHT ? 0.85 : 1.1); scene.add(fill);
 const sun = new THREE.DirectionalLight(NIGHT ? 0xb5c6e5 : 0xfff2d8, NIGHT ? 0.55 : 2.0); sun.position.set(-300, 500, 200); scene.add(sun); scene.add(sun.target);
 const sunShadow = createSunShadow({ THREE, renderer, sun }); // off until the high-graphics look is on, by day (loadKit)
 
@@ -195,7 +196,7 @@ const towns = STOPS.map((t, i) => {
 const townBuildings = createTownBuildings({ THREE, NIGHT, sites, stops: STOPS, groups: towns.map((t) => t.g), small: coarse || params.has('touch'), anisotropy: Math.min(8, renderer.capabilities.getMaxAnisotropy()) });
 const towers = createTowers({ THREE, NIGHT, stops: STOPS, groups: towns.map((t) => t.g), small: coarse || params.has('touch'), anisotropy: Math.min(8, renderer.capabilities.getMaxAnisotropy()) }); // i70-towers.js
 // Trees: oaks and cedars (i70-trees.js) in a forest that follows you
-const TREES = 700, trees = createTrees({ THREE, NIGHT, oak: SEASON.oak, scene, small: coarse || params.has('touch'), max: TREES });
+const TREES = 700, trees = createTrees({ THREE, NIGHT, oak: SEASON.name === 'winter' ? bareOak(renderer.getContext().getContextAttributes().antialias) : SEASON.oak, scene, small: coarse || params.has('touch'), max: TREES });
 const grove = new Map(); // trees of each 40 m stretch, worked out once
 let treeTile = -1;
 function updateTrees(s) {
@@ -609,18 +610,20 @@ function loop(now) {
   else if (player && st.phase !== 'menu') hud();
   if (player) { updateWorld(); cameraFollow(dt); }
   else { const t = now / 1000, s = 2 * S + t * 18; camera.position.copy(pos(s, -24, 7)); camera.lookAt(pos(s + 60, 10, 2)); st.s = s; updateWorld(); }
-  if (kit) kitFrame(raw);
+  snow.update(dt, kcSky.state.kind, st.phase !== 'menu'); if (kit) kitFrame(raw);
   renderer.render(scene, camera);
 }
 const kcSky = createKCSky(THREE, { scene, camera, selfTick: true, mode: 'weather' }); // real Kansas City time and weather (kc-sky.js)
 window.__kcSky = kcSky;
+// Snow on the ground while it snows in Kansas City (i70-snow.js). Looks only.
+const snow = createSnow({ THREE, NIGHT, beams: nightLight?.beams.material.color, sky: { colour: SKY, sun, fill }, onChange: () => watch?.skipNext(), surfaces: { field: [ground.material], ribbon: [asphalt], roof: [townBuildings.material, towers.material, skyline.material, downtown.material], tree: [trees.material] } });
 requestAnimationFrame(loop);
 
 /* ---------------- high graphics: the photoreal road kit (i70-kit.js). Looks only; it reads st and never writes it.
  * Desktops that can take it load it when the page is idle. Phones, slow machines and any failed file keep the look above. */
 let kit = null; const gfx = { tier: 'low', state: 'original', error: null, shadows: 'off' };
 let watch = null; // slowWatch: sustained slow frames after the switch
-function dropKit(why, error = null) { gfx.state = why; gfx.error = error && String(error.message || error); const k = kit; kit = null; townBuildings.setDetail(false); playerCar.setDetail(false); playerBike.setDetail(false); fleet.setDetail(false); trees.setDetail(false); towers.setDetail(false); sunShadow.set(false); try { k?.dispose(); } catch { /* the original look is already back */ } }
+function dropKit(why, error = null) { gfx.state = why; gfx.error = error && String(error.message || error); const k = kit; kit = null; townBuildings.setDetail(false); playerCar.setDetail(false); playerBike.setDetail(false); fleet.setDetail(false); trees.setDetail(false); towers.setDetail(false); sunShadow.set(false); snow.undress(); try { k?.dispose(); } catch { /* the original look is already back */ } }
 function kitFrame(raw) {
   try { kit.update(st, player); } catch (e) { console.warn('I-70 road kit stopped; original look restored.', e.message); return dropKit('failed', e); }
   if (params.get('quality') === 'high' || !watch.frame(raw)) return; // raw is the real frame time; only dt is capped
@@ -638,6 +641,7 @@ async function loadKit() {
     gfx.state = 'loading';
     const k = await loadRoadKit({ THREE, renderer, scene, camera, NIGHT, turf: SEASON.turf, pos, center, length: L, scale: S, rivers: RIVERS, legacy: { roads, ground, postMat, panels: [...gantries, ...markers.map((m) => ({ g: m.g, panel: m.plate }))] } });
     let casts = !NIGHT && params.get('shadows') !== 'off'; try { casts &&= sessionStorage.getItem('bb-i70-sun') !== 'off'; } catch { /* */ } if (casts) for (const o of [...gantries, ...markers, ...boards]) shades(o.g);
+    snow.dress(k.surfaces, k.zenith);
     try { k.apply(); k.update(st, player); sunShadow.set(casts); const ready = renderer.compileAsync(scene, camera); k.revert(); sunShadow.set(false); await ready; k.apply(); } // shaders compile off to the side, then one switch
     catch (e) { k.dispose(); throw e; }
     watch = slowWatch(); kit = k; gfx.state = 'high'; townBuildings.setDetail(true); playerCar.setDetail(true); playerBike.setDetail(true, playerCar.sky); fleet.setDetail(true, playerCar.sky); trees.setDetail(true); towers.setDetail(true);
@@ -646,4 +650,4 @@ async function loadKit() {
 }
 { const idle = () => (window.requestIdleCallback ? requestIdleCallback(loadKit, { timeout: 2500 }) : setTimeout(loadKit, 400)); document.readyState === 'complete' ? idle() : addEventListener('load', idle, { once: true }); }
 if (coarse || params.has('touch')) document.body.classList.add('touch');
-window.I70 = { season: SEASON.name, nightLight, skyline, downtown, towns, townBuildings, playerCar, playerBike, fleet, trees, towers, gfx, sunShadow, get kit() { return kit; }, gpsAtMile, st, start, startTrip, rideOut, get radar() { return RADAR; }, MODES, tryExit, openStop, troopers, traffic, frame, pos, S, step: (dt) => step(dt), STOPS, EXITS };
+window.I70 = { season: SEASON.name, nightLight, skyline, downtown, towns, townBuildings, playerCar, playerBike, fleet, trees, towers, gfx, sunShadow, snow, get kit() { return kit; }, gpsAtMile, st, start, startTrip, rideOut, get radar() { return RADAR; }, MODES, tryExit, openStop, troopers, traffic, frame, pos, S, step: (dt) => step(dt), STOPS, EXITS };

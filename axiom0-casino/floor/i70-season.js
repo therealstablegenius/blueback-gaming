@@ -20,3 +20,5 @@ export function seasonFor(date, force = null) {
   const [, month, day] = /([A-Z][a-z]{2}) (\d+),/.exec(date) ?? [], n = (MONTHS.indexOf(month) + 1) * 100 + Number(day), name = n >= 100 ? FROM.findLast(([from]) => n >= from)?.[1] ?? 'winter' : 'summer';
   return { name, ...SEASONS[name] };
 }
+/** I-70's own winter oaks: grey wood and fine twigs, no leaf clumps, and less night glow: pale wood would look frosted. antialias = whether the screen can soften their edges. */
+export const bareOak = (antialias) => ({ dark: [74, 64, 53], light: [146, 131, 110], leaves: 0, bare: true, cut: antialias ? 0 : 0.2, glow: 0.4 });
