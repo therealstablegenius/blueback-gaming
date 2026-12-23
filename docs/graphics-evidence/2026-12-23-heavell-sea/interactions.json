@@ -1,0 +1,869 @@
+{
+  "results": [
+    {
+      "label": "desktop-parent",
+      "meta": {
+        "pos": [
+          0,
+          0,
+          14
+        ],
+        "king": [
+          760,
+          1
+        ],
+        "solids": [
+          {
+            "x0": -48,
+            "x1": 48,
+            "y0": -1,
+            "y1": 0,
+            "z0": -48,
+            "z1": 48,
+            "look": "nave",
+            "sink": 0,
+            "was": 0
+          },
+          {
+            "x0": 9.5,
+            "x1": 18.5,
+            "y0": 2.4,
+            "y1": 3.5999999999999996,
+            "z0": -12.5,
+            "z1": -3.5,
+            "look": "nave",
+            "slick": true,
+            "sink": 0,
+            "was": 0
+          },
+          {
+            "x0": -18.5,
+            "x1": -9.5,
+            "y0": 2.4,
+            "y1": 3.5999999999999996,
+            "z0": -12.5,
+            "z1": -3.5,
+            "look": "nave",
+            "slick": true,
+            "sink": 0,
+            "was": 0
+          },
+          {
+            "x0": 12.5,
+            "x1": 21.5,
+            "y0": 7,
+            "y1": 8.2,
+            "z0": -28.5,
+            "z1": -19.5,
+            "look": "nave",
+            "slick": true,
+            "sink": 0,
+            "was": 0
+          },
+          {
+            "x0": -21.5,
+            "x1": -12.5,
+            "y0": 7,
+            "y1": 8.2,
+            "z0": -28.5,
+            "z1": -19.5,
+            "look": "nave",
+            "slick": true,
+            "sink": 0,
+            "was": 0
+          },
+          {
+            "x0": -6.5,
+            "x1": 6.5,
+            "y0": 10,
+            "y1": 11.2,
+            "z0": -39.5,
+            "z1": -28.5,
+            "look": "nave",
+            "slick": true,
+            "sink": 0,
+            "was": 0
+          }
+        ],
+        "anchors": [
+          [
+            9.7,
+            7.5,
+            -2.5
+          ],
+          [
+            -9.7,
+            7.5,
+            -2.5
+          ],
+          [
+            15.7,
+            12,
+            -17
+          ],
+          [
+            -15.7,
+            12,
+            -17
+          ],
+          [
+            6,
+            15,
+            -30.5
+          ],
+          [
+            -6,
+            15,
+            -30.5
+          ]
+        ],
+        "canvas": [
+          1180,
+          700
+        ],
+        "bloom": true,
+        "ratio": 1,
+        "motion": true,
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "rawCalls": 106,
+        "rawTriangles": 30968
+      },
+      "timings": [],
+      "interaction": {
+        "moved": 1.1055665666882906,
+        "pauseResume": true,
+        "ledger": true,
+        "pointerLock": "view",
+        "noOverflow": true,
+        "controls": {
+          "x": 1089.34375,
+          "y": 12,
+          "width": 78.65625,
+          "height": 44
+        },
+        "hardwarePhysical": false
+      }
+    },
+    {
+      "label": "desktop-candidate",
+      "meta": {
+        "pos": [
+          0,
+          0,
+          14
+        ],
+        "king": [
+          760,
+          1
+        ],
+        "solids": [
+          {
+            "x0": -48,
+            "x1": 48,
+            "y0": -1,
+            "y1": 0,
+            "z0": -48,
+            "z1": 48,
+            "look": "nave",
+            "sink": 0,
+            "was": 0
+          },
+          {
+            "x0": 9.5,
+            "x1": 18.5,
+            "y0": 2.4,
+            "y1": 3.5999999999999996,
+            "z0": -12.5,
+            "z1": -3.5,
+            "look": "nave",
+            "slick": true,
+            "sink": 0,
+            "was": 0
+          },
+          {
+            "x0": -18.5,
+            "x1": -9.5,
+            "y0": 2.4,
+            "y1": 3.5999999999999996,
+            "z0": -12.5,
+            "z1": -3.5,
+            "look": "nave",
+            "slick": true,
+            "sink": 0,
+            "was": 0
+          },
+          {
+            "x0": 12.5,
+            "x1": 21.5,
+            "y0": 7,
+            "y1": 8.2,
+            "z0": -28.5,
+            "z1": -19.5,
+            "look": "nave",
+            "slick": true,
+            "sink": 0,
+            "was": 0
+          },
+          {
+            "x0": -21.5,
+            "x1": -12.5,
+            "y0": 7,
+            "y1": 8.2,
+            "z0": -28.5,
+            "z1": -19.5,
+            "look": "nave",
+            "slick": true,
+            "sink": 0,
+            "was": 0
+          },
+          {
+            "x0": -6.5,
+            "x1": 6.5,
+            "y0": 10,
+            "y1": 11.2,
+            "z0": -39.5,
+            "z1": -28.5,
+            "look": "nave",
+            "slick": true,
+            "sink": 0,
+            "was": 0
+          }
+        ],
+        "anchors": [
+          [
+            9.7,
+            7.5,
+            -2.5
+          ],
+          [
+            -9.7,
+            7.5,
+            -2.5
+          ],
+          [
+            15.7,
+            12,
+            -17
+          ],
+          [
+            -15.7,
+            12,
+            -17
+          ],
+          [
+            6,
+            15,
+            -30.5
+          ],
+          [
+            -6,
+            15,
+            -30.5
+          ]
+        ],
+        "canvas": [
+          1180,
+          700
+        ],
+        "bloom": true,
+        "ratio": 1,
+        "motion": true,
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "rawCalls": 90,
+        "rawTriangles": 43606
+      },
+      "timings": [],
+      "interaction": {
+        "moved": 1.1055665666882906,
+        "pauseResume": true,
+        "ledger": true,
+        "pointerLock": "view",
+        "noOverflow": true,
+        "controls": {
+          "x": 1089.34375,
+          "y": 12,
+          "width": 78.65625,
+          "height": 44
+        },
+        "hardwarePhysical": false
+      }
+    },
+    {
+      "label": "portrait-candidate",
+      "meta": {
+        "pos": [
+          0,
+          0,
+          14
+        ],
+        "king": [
+          760,
+          1
+        ],
+        "solids": [
+          {
+            "x0": -48,
+            "x1": 48,
+            "y0": -1,
+            "y1": 0,
+            "z0": -48,
+            "z1": 48,
+            "look": "nave",
+            "sink": 0,
+            "was": 0
+          },
+          {
+            "x0": 9.5,
+            "x1": 18.5,
+            "y0": 2.4,
+            "y1": 3.5999999999999996,
+            "z0": -12.5,
+            "z1": -3.5,
+            "look": "nave",
+            "slick": true,
+            "sink": 0,
+            "was": 0
+          },
+          {
+            "x0": -18.5,
+            "x1": -9.5,
+            "y0": 2.4,
+            "y1": 3.5999999999999996,
+            "z0": -12.5,
+            "z1": -3.5,
+            "look": "nave",
+            "slick": true,
+            "sink": 0,
+            "was": 0
+          },
+          {
+            "x0": 12.5,
+            "x1": 21.5,
+            "y0": 7,
+            "y1": 8.2,
+            "z0": -28.5,
+            "z1": -19.5,
+            "look": "nave",
+            "slick": true,
+            "sink": 0,
+            "was": 0
+          },
+          {
+            "x0": -21.5,
+            "x1": -12.5,
+            "y0": 7,
+            "y1": 8.2,
+            "z0": -28.5,
+            "z1": -19.5,
+            "look": "nave",
+            "slick": true,
+            "sink": 0,
+            "was": 0
+          },
+          {
+            "x0": -6.5,
+            "x1": 6.5,
+            "y0": 10,
+            "y1": 11.2,
+            "z0": -39.5,
+            "z1": -28.5,
+            "look": "nave",
+            "slick": true,
+            "sink": 0,
+            "was": 0
+          }
+        ],
+        "anchors": [
+          [
+            9.7,
+            7.5,
+            -2.5
+          ],
+          [
+            -9.7,
+            7.5,
+            -2.5
+          ],
+          [
+            15.7,
+            12,
+            -17
+          ],
+          [
+            -15.7,
+            12,
+            -17
+          ],
+          [
+            6,
+            15,
+            -30.5
+          ],
+          [
+            -6,
+            15,
+            -30.5
+          ]
+        ],
+        "canvas": [
+          390,
+          844
+        ],
+        "bloom": false,
+        "ratio": 1,
+        "motion": true,
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "rawCalls": 74,
+        "rawTriangles": 33070
+      },
+      "timings": [],
+      "interaction": {
+        "moved": 1.1055665666882906,
+        "pauseResume": true,
+        "ledger": true,
+        "pointerLock": null,
+        "noOverflow": true,
+        "controls": {
+          "x": 317.296875,
+          "y": 12,
+          "width": 60.703125,
+          "height": 44
+        },
+        "hardwarePhysical": false
+      }
+    },
+    {
+      "label": "portrait-parent",
+      "meta": {
+        "pos": [
+          0,
+          0,
+          14
+        ],
+        "king": [
+          760,
+          1
+        ],
+        "solids": [
+          {
+            "x0": -48,
+            "x1": 48,
+            "y0": -1,
+            "y1": 0,
+            "z0": -48,
+            "z1": 48,
+            "look": "nave",
+            "sink": 0,
+            "was": 0
+          },
+          {
+            "x0": 9.5,
+            "x1": 18.5,
+            "y0": 2.4,
+            "y1": 3.5999999999999996,
+            "z0": -12.5,
+            "z1": -3.5,
+            "look": "nave",
+            "slick": true,
+            "sink": 0,
+            "was": 0
+          },
+          {
+            "x0": -18.5,
+            "x1": -9.5,
+            "y0": 2.4,
+            "y1": 3.5999999999999996,
+            "z0": -12.5,
+            "z1": -3.5,
+            "look": "nave",
+            "slick": true,
+            "sink": 0,
+            "was": 0
+          },
+          {
+            "x0": 12.5,
+            "x1": 21.5,
+            "y0": 7,
+            "y1": 8.2,
+            "z0": -28.5,
+            "z1": -19.5,
+            "look": "nave",
+            "slick": true,
+            "sink": 0,
+            "was": 0
+          },
+          {
+            "x0": -21.5,
+            "x1": -12.5,
+            "y0": 7,
+            "y1": 8.2,
+            "z0": -28.5,
+            "z1": -19.5,
+            "look": "nave",
+            "slick": true,
+            "sink": 0,
+            "was": 0
+          },
+          {
+            "x0": -6.5,
+            "x1": 6.5,
+            "y0": 10,
+            "y1": 11.2,
+            "z0": -39.5,
+            "z1": -28.5,
+            "look": "nave",
+            "slick": true,
+            "sink": 0,
+            "was": 0
+          }
+        ],
+        "anchors": [
+          [
+            9.7,
+            7.5,
+            -2.5
+          ],
+          [
+            -9.7,
+            7.5,
+            -2.5
+          ],
+          [
+            15.7,
+            12,
+            -17
+          ],
+          [
+            -15.7,
+            12,
+            -17
+          ],
+          [
+            6,
+            15,
+            -30.5
+          ],
+          [
+            -6,
+            15,
+            -30.5
+          ]
+        ],
+        "canvas": [
+          390,
+          844
+        ],
+        "bloom": false,
+        "ratio": 1,
+        "motion": true,
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "rawCalls": 86,
+        "rawTriangles": 28624
+      },
+      "timings": [],
+      "interaction": {
+        "moved": 1.1055665666882906,
+        "pauseResume": true,
+        "ledger": true,
+        "pointerLock": null,
+        "noOverflow": true,
+        "controls": {
+          "x": 317.296875,
+          "y": 12,
+          "width": 60.703125,
+          "height": 44
+        },
+        "hardwarePhysical": false
+      }
+    },
+    {
+      "label": "landscape-parent",
+      "meta": {
+        "pos": [
+          0,
+          0,
+          14
+        ],
+        "king": [
+          760,
+          1
+        ],
+        "solids": [
+          {
+            "x0": -48,
+            "x1": 48,
+            "y0": -1,
+            "y1": 0,
+            "z0": -48,
+            "z1": 48,
+            "look": "nave",
+            "sink": 0,
+            "was": 0
+          },
+          {
+            "x0": 9.5,
+            "x1": 18.5,
+            "y0": 2.4,
+            "y1": 3.5999999999999996,
+            "z0": -12.5,
+            "z1": -3.5,
+            "look": "nave",
+            "slick": true,
+            "sink": 0,
+            "was": 0
+          },
+          {
+            "x0": -18.5,
+            "x1": -9.5,
+            "y0": 2.4,
+            "y1": 3.5999999999999996,
+            "z0": -12.5,
+            "z1": -3.5,
+            "look": "nave",
+            "slick": true,
+            "sink": 0,
+            "was": 0
+          },
+          {
+            "x0": 12.5,
+            "x1": 21.5,
+            "y0": 7,
+            "y1": 8.2,
+            "z0": -28.5,
+            "z1": -19.5,
+            "look": "nave",
+            "slick": true,
+            "sink": 0,
+            "was": 0
+          },
+          {
+            "x0": -21.5,
+            "x1": -12.5,
+            "y0": 7,
+            "y1": 8.2,
+            "z0": -28.5,
+            "z1": -19.5,
+            "look": "nave",
+            "slick": true,
+            "sink": 0,
+            "was": 0
+          },
+          {
+            "x0": -6.5,
+            "x1": 6.5,
+            "y0": 10,
+            "y1": 11.2,
+            "z0": -39.5,
+            "z1": -28.5,
+            "look": "nave",
+            "slick": true,
+            "sink": 0,
+            "was": 0
+          }
+        ],
+        "anchors": [
+          [
+            9.7,
+            7.5,
+            -2.5
+          ],
+          [
+            -9.7,
+            7.5,
+            -2.5
+          ],
+          [
+            15.7,
+            12,
+            -17
+          ],
+          [
+            -15.7,
+            12,
+            -17
+          ],
+          [
+            6,
+            15,
+            -30.5
+          ],
+          [
+            -6,
+            15,
+            -30.5
+          ]
+        ],
+        "canvas": [
+          844,
+          390
+        ],
+        "bloom": false,
+        "ratio": 1,
+        "motion": true,
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "rawCalls": 106,
+        "rawTriangles": 28912
+      },
+      "timings": [],
+      "interaction": {
+        "moved": 1.1055665666882906,
+        "pauseResume": true,
+        "ledger": true,
+        "pointerLock": null,
+        "noOverflow": true,
+        "controls": {
+          "x": 771.296875,
+          "y": 12,
+          "width": 60.703125,
+          "height": 44
+        },
+        "hardwarePhysical": false
+      }
+    },
+    {
+      "label": "landscape-candidate",
+      "meta": {
+        "pos": [
+          0,
+          0,
+          14
+        ],
+        "king": [
+          760,
+          1
+        ],
+        "solids": [
+          {
+            "x0": -48,
+            "x1": 48,
+            "y0": -1,
+            "y1": 0,
+            "z0": -48,
+            "z1": 48,
+            "look": "nave",
+            "sink": 0,
+            "was": 0
+          },
+          {
+            "x0": 9.5,
+            "x1": 18.5,
+            "y0": 2.4,
+            "y1": 3.5999999999999996,
+            "z0": -12.5,
+            "z1": -3.5,
+            "look": "nave",
+            "slick": true,
+            "sink": 0,
+            "was": 0
+          },
+          {
+            "x0": -18.5,
+            "x1": -9.5,
+            "y0": 2.4,
+            "y1": 3.5999999999999996,
+            "z0": -12.5,
+            "z1": -3.5,
+            "look": "nave",
+            "slick": true,
+            "sink": 0,
+            "was": 0
+          },
+          {
+            "x0": 12.5,
+            "x1": 21.5,
+            "y0": 7,
+            "y1": 8.2,
+            "z0": -28.5,
+            "z1": -19.5,
+            "look": "nave",
+            "slick": true,
+            "sink": 0,
+            "was": 0
+          },
+          {
+            "x0": -21.5,
+            "x1": -12.5,
+            "y0": 7,
+            "y1": 8.2,
+            "z0": -28.5,
+            "z1": -19.5,
+            "look": "nave",
+            "slick": true,
+            "sink": 0,
+            "was": 0
+          },
+          {
+            "x0": -6.5,
+            "x1": 6.5,
+            "y0": 10,
+            "y1": 11.2,
+            "z0": -39.5,
+            "z1": -28.5,
+            "look": "nave",
+            "slick": true,
+            "sink": 0,
+            "was": 0
+          }
+        ],
+        "anchors": [
+          [
+            9.7,
+            7.5,
+            -2.5
+          ],
+          [
+            -9.7,
+            7.5,
+            -2.5
+          ],
+          [
+            15.7,
+            12,
+            -17
+          ],
+          [
+            -15.7,
+            12,
+            -17
+          ],
+          [
+            6,
+            15,
+            -30.5
+          ],
+          [
+            -6,
+            15,
+            -30.5
+          ]
+        ],
+        "canvas": [
+          844,
+          390
+        ],
+        "bloom": false,
+        "ratio": 1,
+        "motion": true,
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "rawCalls": 90,
+        "rawTriangles": 33358
+      },
+      "timings": [],
+      "interaction": {
+        "moved": 1.1055665666882906,
+        "pauseResume": true,
+        "ledger": true,
+        "pointerLock": null,
+        "noOverflow": true,
+        "controls": {
+          "x": 771.296875,
+          "y": 12,
+          "width": 60.703125,
+          "height": 44
+        },
+        "hardwarePhysical": false
+      }
+    }
+  ],
+  "errors": []
+}

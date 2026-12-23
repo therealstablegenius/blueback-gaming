@@ -83,8 +83,80 @@ export class VeilZone {
   }
   roofs(s) { const g = this.g, c = clouds(-10, [0.7, 0.32, 0.22]); g.add(c); this.tick.push(c); const T = temple(this.low); T.position.set(-60, 26, -210); T.scale.setScalar(1.8); g.add(T); this.tick.push(T); const n = this.low ? 60 : 120, far = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), M(0x2a1a1c, 0.95), n); for (let i = 0; i < n; i++) { const a = i * 2.399, d = 60 + (i * 37 % 200), x = Math.cos(a) * d, z = -40 + Math.sin(a) * d; if (Math.abs(x) < 16) O.scale.setScalar(0); else O.scale.set(10 + i % 5 * 3, 60, 10 + i % 7 * 2); O.position.set(x, -34 + (i * 13 % 17), z); O.rotation.set(0, 0, 0); O.updateMatrix(); far.setMatrixAt(i, O.matrix); } worldPBR(far.material, 'dark_brick', { tile: 3, tint: 0x9a5a48 }); far.frustumCulled = false; g.add(far); for (const b of s.solids.filter((q) => q.look === 'brick').slice(0, 4)) { const t = this.base.addTorch(b.x1 - 0.8, b.y1, b.z1 - 1.2, 0.8); void t; } const ph = new THREE.Group(); for (const [w, h, d, y, m] of [[0.7, 2.1, 0.12, 1.05, M(0x7a1f18, 0.5, 0.2)], [0.1, 2.1, 0.7, 1.05, M(0x7a1f18, 0.5, 0.2)], [0.34, 0.5, 0.16, 1.35, M(0x16181c, 0.4, 0.5)], [0.76, 0.2, 0.76, 2.2, lit(0xffd9a0, 1.2)]]) { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(w === 0.1 ? -0.35 : 0, y, w === 0.34 ? 0.14 : 0); ph.add(o); } ph.position.set(0, 1.4, -78); g.add(ph); const l = new THREE.PointLight(0xffd0a0, 24, 11, 1.6); l.position.set(0, 3.2, -77); g.add(l); }
   /** A sheet of glass over the Pit, pale stone hanging in the light, golden houses the right way up, and two who stand and watch. */
-  glass(s) { const g = this.g; for (const q of this.base.tiles.sets) q.t.visible = false; const c = clouds(-34, [0.42, 0.035, 0.01]); g.add(c); this.tick.push(c); const pit = this.mesh(new THREE.PlaneGeometry(900, 900).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x1a0302, fog: false }), 0, -60, 0); void pit; for (let i = 0; i < 26; i++) { const a = i * 2.4, d = 12 + i * 37 % 90; this.mesh(new THREE.ConeGeometry(2.5 + i % 4, 14 + i % 5 * 4, 5), new THREE.MeshBasicMaterial({ color: 0x120304, fog: false }), Math.cos(a) * d, -36 + i % 3 * 2, Math.sin(a) * d); }
-    const sheet = this.mesh(new THREE.PlaneGeometry(96, 96).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: 0xffe8c0, transparent: true, opacity: 0.17, roughness: 0.05, metalness: 0.4, depthWrite: false }), 0, 0.005, 0); sheet.renderOrder = 2; const grid = new THREE.GridHelper(96, 16, 0xffd27a, 0xffd27a); grid.material.transparent = true; grid.material.opacity = 0.35; grid.position.y = 0.01; g.add(grid); const stone = M(0xf0e4cc, 0.45, 0.12), rim = gold(); for (const b of s.solids.slice(1)) { const x = (b.x0 + b.x1) / 2, z = (b.z0 + b.z1) / 2, w = b.x1 - b.x0, d = b.z1 - b.z0; const top = this.mesh(new THREE.BoxGeometry(w, 1.2, d), stone, x, (b.y0 + b.y1) / 2, z); top.castShadow = top.receiveShadow = true; this.mesh(new THREE.BoxGeometry(w + 0.2, 0.16, d + 0.2), rim, x, b.y1 - 0.2, z); const under = this.mesh(new THREE.ConeGeometry(w * 0.52, 3.4, 7), stone, x, b.y0 - 1.7, z); under.rotation.x = Math.PI; }
+  glass(s) {
+    const g = this.g;
+    for (const q of this.base.tiles.sets) q.t.visible = false;
+    // Original deterministic terrain: oblique strata above a deep network of incandescent fractures.
+    // The terrain is decorative, well below the untouched physical floor and all five ledges.
+    const pit = new THREE.PlaneGeometry(420, 420, this.low ? 48 : 80, this.low ? 48 : 80).rotateX(-Math.PI / 2);
+    const pos = pit.attributes.position;
+    for (let i = 0; i < pos.count; i++) {
+      const x = pos.getX(i), z = pos.getZ(i);
+      const u = x + Math.sin(z*.031)*12 + Math.cos(x*.029+z*.018)*8, v = z + Math.sin(x*.036)*10;
+      const ridge = Math.abs(Math.sin(u*.074 + Math.cos(v*.048)*1.6) * Math.cos(v*.064 + Math.sin(u*.051)*1.8));
+      pos.setY(i, 4 + ridge * (12 + 8*Math.sin(x*.03+z*.04)**2) + Math.sin(x*.19+z*.12)*1.2 + Math.cos(z*.18-x*.11)*1.4);
+    }
+    pit.computeVertexNormals();
+    const pitMat = new THREE.ShaderMaterial({
+      uniforms: { horizon: { value: new THREE.Color(SETS.glass.sky[1]) } },
+      vertexShader: 'varying vec3 world, n; void main(){ vec4 p = modelMatrix * vec4(position,1.); world = p.xyz; n = normalize(mat3(modelMatrix)*normal); gl_Position = projectionMatrix * viewMatrix * p; }',
+      fragmentShader: `varying vec3 world,n; uniform vec3 horizon; ${NOISE}
+        void main(){
+          vec2 p = world.xz;
+          float u = p.x + sin(p.y*.031)*12. + cos(p.x*.029+p.y*.018)*8., v = p.y + sin(p.x*.036)*10.;
+          float ridge = abs(sin(u*.074 + cos(v*.048)*1.6) * cos(v*.064 + sin(u*.051)*1.8));
+          float grit = vn(p*.42) * .63 + vn(p*1.43)*.37;
+          float crack = 1.-smoothstep(.012,.065,ridge + (grit-.5)*.03);
+          float glow = 1.-smoothstep(.035,.23,ridge);
+          vec3 rock = mix(vec3(.012,.009,.011),vec3(.067,.035,.025),grit);
+          rock *= .32 + .68 * max(dot(normalize(n),normalize(vec3(-.46,.64,.42))),0.);
+          vec3 color = rock + glow*vec3(.32,.035,.005) + crack*mix(vec3(1.6,.18,.014),vec3(3.0,.85,.08),grit);
+          float haze = 1.-exp(-length(cameraPosition-world)*.0032);
+          color = mix(color,vec3(.23,.063,.022),haze);
+          gl_FragColor=vec4(color,1.);
+          #include <tonemapping_fragment>
+          gl_FragColor.rgb = mix(gl_FragColor.rgb,horizon,smoothstep(130.,205.,max(abs(p.x),abs(p.y))));
+          #include <colorspace_fragment>
+        }`
+    });
+    const terrain = this.mesh(pit, pitMat, 0, -68, 0);
+    terrain.name = 'sea-pit-relief';
+    // Dark distant continuation, with no extra transparent cloud layer.
+    this.mesh(new THREE.PlaneGeometry(2600, 2600).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: SETS.glass.sky[1], fog: false, toneMapped: false }), 0, -70, 0);
+    // A thin dielectric: Fresnel-weighted sky approximation, not screen-space refraction or ray-traced reflection.
+    // At steep viewing angles the lower realm remains visible; at grazing angles the sky is reflected.
+    // Meter-scale joints provide optic-flow cues without the old bright grid or a second transparent pass.
+    const sheet = this.mesh(new THREE.PlaneGeometry(96, 96).rotateX(-Math.PI / 2), new THREE.ShaderMaterial({
+      transparent: true, depthWrite: false,
+      uniforms: { skyHigh: { value: new THREE.Color(SETS.glass.sky[0]) }, skyLow: { value: new THREE.Color(SETS.glass.sky[1]) } },
+      vertexShader: 'varying vec3 world; void main(){ vec4 p = modelMatrix * vec4(position,1.); world = p.xyz; gl_Position = projectionMatrix * viewMatrix * p; }',
+      fragmentShader: `varying vec3 world; uniform vec3 skyHigh, skyLow;
+        void main(){
+          vec3 v = normalize(cameraPosition - world);
+          float n = clamp(v.y,0.,1.);
+          float fr = .04 + .96 * pow(1.-n,5.);
+          vec3 reflected = mix(skyLow, skyHigh, pow(n,.45));
+          vec2 cell = abs(fract(world.xz / 6. + .5) - .5) * 6.;
+          float dist = min(cell.x,cell.y), aa = max(fwidth(dist),.006);
+          float joint = (1.-smoothstep(.009,.009+aa,dist)) * min(1.,.035/aa);
+          float alpha = clamp(fr * .84 + .035 + joint * .09,0.,.98);
+          vec3 color = mix(reflected,vec3(.50,.37,.22),joint*.6);
+          gl_FragColor = vec4(color,alpha);
+          #include <colorspace_fragment>
+        }`
+    }), 0, 0.005, 0);
+    sheet.name = 'sea-dielectric'; sheet.renderOrder = 2;
+    const stone = M(0xf0e4cc, 0.68, 0.02), rim = M(0xb68a49, .3, .85);
+    worldPBR(stone, 'limestone', { tile: 2.4, normal: .55, tint: 0xf2e4d3 });
+    for (const b of s.solids.slice(1)) {
+      const x = (b.x0 + b.x1) / 2, z = (b.z0 + b.z1) / 2, w = b.x1 - b.x0, d = b.z1 - b.z0;
+      const top = this.mesh(new THREE.BoxGeometry(w, 1.2, d), stone, x, (b.y0 + b.y1) / 2, z);
+      top.castShadow = top.receiveShadow = true;
+      this.mesh(new THREE.BoxGeometry(w + 0.14, 0.10, d + 0.14), rim, x, b.y1 - 0.20, z);
+      // Inset dressed-stone courses taper to the suspended support.
+      const under = this.mesh(new THREE.CylinderGeometry(w * .39, w * .10, 3.4, 8), stone, x, b.y0 - 1.7, z);
+      under.scale.z = d / w; under.rotation.y = Math.PI / 8;
+    }
     for (const [x, y, z, k] of [[-85, 14, -170, 1.7], [95, 34, -210, 1.5], [0, 60, -260, 2.2]]) { const T = temple(this.low); T.position.set(x, y, z); T.scale.setScalar(k); g.add(T); this.tick.push(T); } for (const e of [-1, 1]) { const h = herald(false); h.position.set(e * 30, 0, -44); h.rotation.y = -e * 0.5; h.scale.setScalar(2.6); g.add(h); this.tick.push(h); } }
   /** Stone that moves under its own skin, with ember veins opening as the dread climbs. */
   living(m) { m.onBeforeCompile = (s) => { s.uniforms.uT = this.veins.t; s.uniforms.uD = this.veins.d; s.vertexShader = 'uniform float uT, uD; varying vec3 vW;\n' + s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nvec3 iw = (instanceMatrix * vec4(position, 1.)).xyz; transformed += normal * uD * (.13 * sin(iw.y * 1.2 - uT * 2.1) * cos(iw.x * 1.1 + uT * 1.6)); vW = iw;'); s.fragmentShader = `uniform float uT, uD; varying vec3 vW; ${NOISE}\n` + s.fragmentShader.replace('#include <emissivemap_fragment>', '#include <emissivemap_fragment>\nvec2 q = vec2(vW.x + vW.z, vW.y * .7); float n = fbm(q * 1.1 + vec2(uT * .03, -uT * .05)); float crack = smoothstep(.045 * uD + .012, 0., abs(n - .5)); totalEmissiveRadiance += vec3(1., .26, .05) * crack * uD * (.7 + .5 * pow(.5 + .5 * sin(uT * 1.6 + vW.y * .5), 3.));'); }; return m; }
