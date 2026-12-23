@@ -614,3 +614,8 @@ Passed 59 root tests, 22 mock adapter checks, 51 nested tests, 106 release tests
 - Voice: 18 recorded lines in `queen-voice/`. Change a line in `queen-core.js` and it must be recorded again (`deploy/queen-lines.mjs`).
 - Not measured: frame rate on real phones and computers.
 - 35th & Prospect: the billboard now plays at any hour, says where Troy is, and is one tap away in the 3D map and Truth Ave.
+## 2026-12-23 — Badly Broken is read aloud
+- Howard directed: add speech, then "the written parts should be narrated". So everything is: script, opening, chapter names, goals, hints, questions and choices, endings, and all 1,000 small cues.
+- `badly-lines.js` says who speaks each line (narrator, Ray, Cody, Lena, Derrick, Marco, scanner). `story-voice.js` plays them. `story-kit.js` has `hooks`, empty in the other story games, so Black Salt and Ales Circle can be voiced the same way.
+- Recordings: `badly-voice/`, Kokoro. Change any wording and it must be recorded again (`deploy/badly-lines.mjs`, `deploy/tour-voice.py`); `test-badly.mjs` fails if a written line has no recording.
+- A card moves on by itself once its line is heard. With voices off it waits for "Go on". Counters on the screen ("The bridge, 412 m") are not read.
