@@ -6,9 +6,9 @@ import { defaultSave, loadSave, storeSave, markClimbed } from "../game/js/save.j
 
 // Nine mountains, real peaks in slots 1–3
 assert.equal(MOUNTAINS.length, 9);
-assert.equal(MOUNTAINS[0].name, "Fouta Massif");
-assert.equal(MOUNTAINS[1].name, "Nimba Iron Ridge");
-assert.equal(MOUNTAINS[2].name, "Loma Mansa Summit");
+assert.equal(MOUNTAINS[0].name, "Mt Truth");
+assert.equal(MOUNTAINS[1].name, "Mt Prospect");
+assert.equal(MOUNTAINS[2].name, "Mt Independence");
 assert.equal(MOUNTAINS[8].finale, true);
 
 // Finale lock logic

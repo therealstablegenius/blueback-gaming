@@ -36,8 +36,9 @@ import { JeepController } from "./vehicles.js";
 import { FreewayTraffic } from "./traffic.js";
 import { FreewayRun, loadFreewayRecords } from "./freewayrun.js";
 import { MandingoSkillsPlus } from "./skills-plus.js";
+import { MandingoQueen } from "./queen.js";
 
-const SECTOR_NAMES = { 1: "FOUTA MASSIF", 2: "NIMBA IRON RIDGE", 3: "LOMA MANSA SUMMIT" };
+const SECTOR_NAMES = { 1: "MT TRUTH", 2: "MT PROSPECT", 3: "MT INDEPENDENCE" };
 const PEAK_NO = { FOUTA: 1, NIMBA: 2, LOMA: 3 };
 
 export function startExpedition({ audio, startSector = 1, onExit, onSummit }) {
@@ -132,6 +133,26 @@ export function startExpedition({ audio, startSector = 1, onExit, onSummit }) {
   // village on an exit. Fleet vehicles pulled from Howard's I-70 Run build.
   const roads = new MandingoFreewayNetwork(scene, field);
   const skillsPlus = new MandingoSkillsPlus(skills); // RAIDER + BLADE disciplines
+  // QUEEN discipline — pulled from Howard's live Infinite Queen (his
+  // directive, from the live game): wing glide, roll, soft-walk, golden
+  // grapple rings, the Queen Bow [H], and the Guru's Way crown record.
+  const queen = new MandingoQueen(skills);
+  queen.bindSystems(THREE, scene, camera, field, beaconsModule.peaks);
+  {
+    const gwBtn = document.getElementById("btn-gurus-way");
+    const paintGW = () => {
+      if (gwBtn) gwBtn.textContent = queen.gurusWay
+        ? `👑 GURU'S WAY: ON (${queen.gw.crowns.length}/3)`
+        : "GURU'S WAY: OFF";
+    };
+    if (gwBtn) gwBtn.addEventListener("click", () => {
+      queen.setGurusWay(!queen.gurusWay); paintGW();
+      say(queen.gurusWay
+        ? "GURU'S WAY — the mountain charges more, and a summit stamped now earns its crown."
+        : "Guru's Way off. The mountain breathes easier.", 4000);
+    });
+    paintGW();
+  }
   const jeepSpots = [
     { id: "garage", name: "MANSION GARAGE", x: MANSION.garage.x, z: MANSION.garage.z, heading: 2.6 },
     ...roads.villages.map(v => ({
@@ -181,7 +202,11 @@ export function startExpedition({ audio, startSector = 1, onExit, onSummit }) {
   let disposed = false;
   const onKey = (down) => (e) => {
     keys[e.code] = down;
-    if (!down) return;
+    if (!down) {
+      // Queen Bow: releasing H looses the arrow.
+      if (e.code === "KeyH") queen.onDrawRelease(player);
+      return;
+    }
     // Jeep: J enters/exits. While driving, the traversal family stands down
     // (same pattern as the paraglider branch) — WASD drive the jeep instead.
     if (e.code === "KeyJ") { toggleJeep(); return; }
@@ -194,6 +219,7 @@ export function startExpedition({ audio, startSector = 1, onExit, onSummit }) {
     if (e.code === "KeyE") { traversal.fireGrapple(); skillsPlus.onGrappleFire(); }
     if (e.code === "KeyF") { traversal.togglePitonClimb(); skillsPlus.onPitonToggle(traversal.isClimbing); }
     if (e.code === "KeyR") traversal.releaseGrapple(false);
+    if (e.code === "KeyH") queen.onDrawStart(); // Queen Bow: hold to draw
     if (e.code === "KeyG") rappel.toggleRappel();
     if (e.code === "KeyV") paraglider.toggleDeploy();
     // Skills active abilities (the module's own bindings require pointer
@@ -292,8 +318,18 @@ export function startExpedition({ audio, startSector = 1, onExit, onSummit }) {
     const el = $("hud-msg"); el.textContent = text; el.classList.add("show");
     clearTimeout(msgTimer); msgTimer = setTimeout(() => el.classList.remove("show"), ms);
   }
+  // Surface runtime errors on the HUD (playtest diagnostics): a silent
+  // black viewport helps no one — the message shows what actually failed.
+  window.addEventListener("error", (e) => {
+    const el = $("hud-msg");
+    if (el && !el.dataset.err) {
+      el.dataset.err = "1";
+      el.textContent = "⚠ " + (e.message || "runtime error") + " — screenshot this for Ziggy.";
+      el.classList.add("show");
+    }
+  });
   say(startSector === 1
-    ? "Sector 1 — Fouta Massif. Climb north. The Ledger is transcribing."
+    ? "Sector 1 — Mt Truth. Climb north. The Ledger is transcribing."
     : `Sector ${startSector} — ${SECTOR_NAMES[startSector]}. The Ledger is transcribing.`, 5200);
 
   function resize() {
@@ -329,6 +365,8 @@ export function startExpedition({ audio, startSector = 1, onExit, onSummit }) {
       brace: touch.crouch || ((keys["ShiftLeft"] || keys["ShiftRight"]) && !keys["KeyW"] && !keys["KeyA"] && !keys["KeyS"] && !keys["KeyD"] && touch.x === 0 && touch.z === 0),
       jump: !!keys["Space"],
     };
+    // Queen soft-walk: holding C halves movement (the stalk approach).
+    if (keys["KeyC"]) { input.moveX *= 0.45; input.moveZ *= 0.45; }
 
     const mods = skills.getModifiers();
     let t, vario = null, drive = null;
@@ -415,6 +453,17 @@ export function startExpedition({ audio, startSector = 1, onExit, onSummit }) {
       moving: drive ? Math.abs(drive.speed) > 2 : (Math.abs(input.moveX) + Math.abs(input.moveZ)) > 0.1,
       nearestPredatorDist: nearestPred ? nearestPred.d : null,
     });
+    // QUEEN discipline: wing glide, roll, soft-walk stalk, rings, bow.
+    queen.update(dt, player, {
+      keys,
+      moving: drive ? Math.abs(drive.speed) > 2 : (Math.abs(input.moveX) + Math.abs(input.moveZ)) > 0.1,
+      nearestPredatorDist: nearestPred ? nearestPred.d : null,
+      paragliderDeployed: paraglider.deployed,
+      traversalActive: traversal.isClimbing || traversal.grappleState !== "IDLE" || rappel.isRappelling,
+      grappleActive: traversal.grappleState !== "IDLE",
+      driving: vehicles.driving,
+      say,
+    });
     const sensedPreds = preds.filter(p => p.d <= (skillsPlus._senseRadius || 30));
     beaconsModule.update(elapsed, player);
     if (mandingoAudio.initialized && mandingoAudio.masterGain) {
@@ -430,6 +479,7 @@ export function startExpedition({ audio, startSector = 1, onExit, onSummit }) {
         const save = loadSave(); markClimbed(save, no); storeSave(save);
         audio.stamp();
         skillsPlus.onBeaconCapture();
+        if (queen.gurusWay) queen.recordCrown(no); // Guru's Way crown record
         const res = trial.split(p.id);
         if (res && res.finished) {
           const recs = loadRecords();
@@ -438,7 +488,7 @@ export function startExpedition({ audio, startSector = 1, onExit, onSummit }) {
           say(`TRAVERSE COMPLETE — ${formatTime(res.total)}. All three peaks stand in the margin of the Ledger. The record is written. Return to the Library when ready (✕ Library).`, 10000);
         } else {
           say(no === 3
-            ? "LOMA MANSA SUMMIT — beacon synced. The white dark takes your name; the Ledger transcribes it in gold."
+            ? "MT INDEPENDENCE — beacon synced. The white dark takes your name; the Ledger transcribes it in gold."
             : `${p.name} — beacon synced at ${res ? formatTime(res.split) : ""}, summit stamped in the margin of the Ledger. Climb on, north.`, 8000);
         }
         if (onSummit) onSummit();

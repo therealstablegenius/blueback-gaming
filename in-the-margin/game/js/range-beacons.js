@@ -15,9 +15,9 @@ export class MandingoSummitBeacons {
     this.maxAltitudeRecorded = 0;
 
     this.peaks = [
-      { id: 'FOUTA', name: 'FOUTA MASSIF', x: 0, z: -1100, color: 0xe89b54, captured: false },
-      { id: 'NIMBA', name: 'NIMBA IRON RIDGE', x: 0, z: 0, color: 0xff5e4d, captured: false },
-      { id: 'LOMA',  name: 'LOMA MANSA SUMMIT', x: 0, z: 1150, color: 0x4cd97b, captured: false }
+      { id: 'FOUTA', name: 'MT TRUTH', x: 0, z: -1100, color: 0xe89b54, captured: false },
+      { id: 'NIMBA', name: 'MT PROSPECT', x: 0, z: 0, color: 0xff5e4d, captured: false },
+      { id: 'LOMA',  name: 'MT INDEPENDENCE', x: 0, z: 1150, color: 0x4cd97b, captured: false }
     ];
 
     this._buildBeacons();

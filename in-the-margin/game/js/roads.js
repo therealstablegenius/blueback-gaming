@@ -88,15 +88,15 @@ export function tributaryWaterAt(x, z) {
 // walks outward from its interchange for the gentlest ground, so every
 // village genuinely sits ON the Freeway with a short exit ramp.
 export const VILLAGE_DEFS = [
-  { id: "bassa",    name: "BASSA FOOTHOLD",   peak: "Fouta Massif",       t: 5.50 },
-  { id: "terrace",  name: "TERRACE GATE",     peak: "Fouta Massif",       t: 4.55 },
-  { id: "ironroot", name: "IRONROOT",         peak: "Nimba Iron Ridge",   t: 3.60 },
-  { id: "ferry",    name: "FERRYMAN'S REST",  peak: "Nimba Iron Ridge",   t: 2.65 },
-  { id: "scree",    name: "SCREE HOLLOW",     peak: "Mount Axiom",        t: 1.70 },
-  { id: "benches",  name: "THE NINE BENCHES", peak: "Mount Oriole",       t: 0.75 },
-  { id: "kpelle",   name: "KPELLE CROSSING",  peak: "Mount Afro",         t: 5.95 },
-  { id: "mansa",    name: "MANSA'S REST",     peak: "Loma Mansa Summit",  t: 0.30 },
-  { id: "cloudgate",name: "CLOUDGATE",        peak: "Mount Mandingo",     t: 1.25 },
+  { id: "bassa",    name: "BASSA FOOTHOLD",   peak: "Mt Truth",       t: 5.50 },
+  { id: "terrace",  name: "TERRACE GATE",     peak: "Mt Truth",       t: 4.55 },
+  { id: "ironroot", name: "IRONROOT",         peak: "Mt Prospect",   t: 3.60 },
+  { id: "ferry",    name: "FERRYMAN'S REST",  peak: "Mt Prospect",   t: 2.65 },
+  { id: "scree",    name: "SCREE HOLLOW",     peak: "Mt Paseo",        t: 1.70 },
+  { id: "benches",  name: "THE NINE BENCHES", peak: "Mt Linwood",       t: 0.75 },
+  { id: "kpelle",   name: "KPELLE CROSSING",  peak: "Mt Vine",         t: 5.95 },
+  { id: "mansa",    name: "MANSA'S REST",     peak: "Mt Independence",  t: 0.30 },
+  { id: "cloudgate",name: "CLOUDGATE",        peak: "Mt Mandingo",     t: 1.25 },
 ];
 
 // Mansion cluster anchors (Build 2 spec §6/§6.5): the Pilgrim Stair base at

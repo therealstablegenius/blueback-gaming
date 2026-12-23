@@ -65,8 +65,8 @@ export class MandingoTerrainField {
     const spineMask = Math.exp(-(distFromSpine * distFromSpine) / (2.0 * 440.0 * 440.0));
 
     // Three distinct massifs along Z:
-    // Peak 1: Fouta Massif (z ~ -1100) - Flat-topped sandstone plateaus & gorges
-    // Peak 2: Nimba Iron Ridge (z ~ 0) - Razor-sharp ironstone crest
+    // Peak 1: Mt Truth (z ~ -1100) - Flat-topped sandstone plateaus & gorges
+    // Peak 2: Mt Prospect (z ~ 0) - Razor-sharp ironstone crest
     // Peak 3: Loma Mansa (z ~ +1150) - Towering granite dome
     const p1 = Math.exp(-Math.pow((z + 1100) / 520, 2)) * 420;
     const p2 = Math.exp(-Math.pow((z - 0) / 480, 2)) * 560;
@@ -103,7 +103,7 @@ export class MandingoTerrainField {
     if (z < -550) {
       return {
         id: 1,
-        name: "FOUTA MASSIF (SOUTH)",
+        name: "MT TRUTH (SOUTH)",
         hazard: "HARMATTAN CROSSWINDS",
         windBase: new THREE.Vector3(24.0, -2.0, 6.0),
         friction: 0.88,
@@ -114,7 +114,7 @@ export class MandingoTerrainField {
     } else if (z <= 550) {
       return {
         id: 2,
-        name: "NIMBA IRON RIDGE (CENTRAL)",
+        name: "MT PROSPECT (CENTRAL)",
         hazard: "LOOSE IRON-ORE SCREE",
         windBase: new THREE.Vector3(11.0, 0.0, -8.0),
         friction: 0.22, // μ = 0.22 magnetic scree per Howard's spec — sliding above 34°
@@ -125,7 +125,7 @@ export class MandingoTerrainField {
     } else {
       return {
         id: 3,
-        name: "LOMA MANSA SUMMIT (NORTH)",
+        name: "MT INDEPENDENCE (NORTH)",
         hazard: "WHITEOUT & HYPOXIA",
         windBase: new THREE.Vector3(-16.0, -4.0, -14.0),
         friction: 0.52,

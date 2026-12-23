@@ -358,7 +358,7 @@ export class MandingoEcosystem {
   }
 
   // ==========================================================================
-  // 8. ALPINE CLOUD-FOREST MOSS & LICHEN CLUSTERS (Loma Mansa Summit)
+  // 8. ALPINE CLOUD-FOREST MOSS & LICHEN CLUSTERS (Mt Independence)
   // ==========================================================================
   _buildSummitMossClusters() {
     const count = 500;
@@ -388,7 +388,7 @@ export class MandingoEcosystem {
   }
 
   // ==========================================================================
-  // 9. WIND-SCULPTED SANDSTONE HOODOOS (Fouta Massif Plateau)
+  // 9. WIND-SCULPTED SANDSTONE HOODOOS (Mt Truth Plateau)
   // ==========================================================================
   _buildSandstoneHoodoos() {
     const points = [

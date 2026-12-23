@@ -246,10 +246,10 @@ export class MandingoVerticalTraversal {
     if (this.isClimbing) {
       this.reticle.style.borderColor = '#4cd97b';
       this.reticle.style.transform = 'translate(-50%, -50%) scale(1.2)';
-      this.prompt.textContent = '[W/S] CLIMB  |  [A/D] SHIMMY  |  [SPACE] MANTLE  |  [F] DETACH';
+      this.prompt.textContent = window.matchMedia && matchMedia('(pointer: coarse)').matches ? 'DRAG ↕ CLIMB  |  DRAG ↔ SHIMMY  |  JUMP: MANTLE  |  PITON: DETACH' : '[W/S] CLIMB  |  [A/D] SHIMMY  |  [SPACE] MANTLE  |  [F] DETACH';
     } else if (this.grappleState !== 'IDLE') {
       this.reticle.style.borderColor = '#e89b54';
-      this.prompt.textContent = '[SPACE] VAULT RELEASE  |  [RIGHT-CLICK / R] DETACH';
+      this.prompt.textContent = window.matchMedia && matchMedia('(pointer: coarse)').matches ? 'JUMP: VAULT RELEASE  |  GRAPPLE: DETACH' : '[SPACE] VAULT RELEASE  |  [RIGHT-CLICK / R] DETACH';
     } else if (target) {
       this.reticle.style.borderColor = '#e89b54';
       this.reticle.style.transform = 'translate(-50%, -50%) scale(1.35)';
