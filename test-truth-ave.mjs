@@ -1321,7 +1321,7 @@ test('Paseo visual batches preserve transforms, independent culling bounds, and 
 
 test('PASEO: the real route, Howard and his lines, the fight, the mansion one-on-one and the babies, the pay, KC time and weather, the page', async () => {
  const fs = await import('node:fs');
- const P = await floor('paseo-core.js'), K = await floor('kc-sky.js');
+ const P = await floor('paseo-core.js'), K = (await floor('i70-snow.js'), await floor('kc-ground.js'), await floor('kc-sky.js'));
  assert.deepEqual(P.LEGS.map((l) => l.dest), ['THE LANDING', 'COUNTRY CLUB PLAZA', 'POWER & LIGHT DISTRICT']);
  assert.equal(P.LEGS[0].pts[0].street, 'THE PASEO'); assert.ok(P.LEGS[0].pts.filter((p) => p.street === 'THE PASEO').length >= 10, 'The Paseo is most of the first leg');
  for (const l of P.LEGS) for (const p of l.pts) assert.ok(p.at[0] > 39.0 && p.at[0] < 39.11 && p.at[1] > -94.6 && p.at[1] < -94.55, `${p.note} is in KCMO`);
