@@ -598,4 +598,4 @@ Passed 59 root tests, 22 mock adapter checks, 51 nested tests, 106 release tests
 - Tickets are play credits, never money. Selling tickets for real dollars needs Howard's decision first.
 - Same evening he directed: his Starliner-25 as the bus, reservations, tours every hour on the hour, Ezmerelda as narrator with real audio, arrival notices, and promoting Howard Rice on the tour. Built. Paid homes/farms and ad sales are not built; see `docs/history-tour.md`.
 - STILL OPEN: places with no position yet (`at: null`), a check on real phones.
-- Also built: `/book-tour` booking form, and Troy Robertson with Team Honk at 35th & Prospect (`kc-honk.js`, `deploy/test-honk-visual.mjs`), waiting on Troy's yes.
+- Also built: `/book-tour` booking form, and Troy Robertson with Team Honk at 35th & Prospect (`kc-honk.js`, `deploy/test-honk-visual.mjs`); Howard reported Troy's verbal permission on 2026-12-22.
