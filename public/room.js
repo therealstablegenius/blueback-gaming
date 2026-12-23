@@ -75,7 +75,50 @@ function render(){if(!room)return;title(room.game);window.stageFrame?.({game,roo
  else if(game==='blackjack'){
   area.append(group('Howard, your dealer',[cards(s.dealer||[])]));if(s.finished&&s.hands){area.append(group((OPP()+' hand'),[cards(s.hands[1-p])]),group('Your hand',[cards(s.hands[p])]),score([['You',s.results?.[p]??0],[(OPP()+''),s.results?.[1-p]??0]]))}else{area.append(group((OPP()+' · ')+s.opponentCount+' hidden cards',[cards(Array(s.opponentCount).fill(null))]),group('Your hand',[cards(s.hand||[])]));add('Hit',{type:'hit'},!turn,'gold-button');add('Stand',{type:'stand'},!turn);add('Double',{type:'double'},!turn||s.hand?.length!==2)}}
  else if(game==='slots'){area.append(score([['You · '+s.rounds[p]+'/5 spins',s.scores[p]],[(OPP()+' · ')+s.rounds[1-p]+'/5 spins',s.scores[1-p]]]));const row=document.createElement('div');row.className='slot-row';for(const c of s.last[p]?.grid||[['SEVEN'],['BAR'],['CHERRY']]){const sym=c[0],el=BB.text('div',({TENX7:'7',SEVEN:'7',BAR:'BAR',CHERRY:'🍒',BELL:'🔔'})[sym]||sym,'slot-symbol');if(sym==='TENX7')el.append(BB.text('small','10×'));row.append(el)}const receipt=document.createElement('section');receipt.className='duel-receipt';receipt.append(BB.text('strong','LAST COMPLETED SPIN'),BB.text('p',s.last[p]?'Round '+s.rounds[p]+' of 5 · '+s.last[p].win+' points awarded':'No spin recorded'),BB.text('small','Score-only match · no wager'));area.append(row,receipt);add('Spin the reels',{type:'spin'},s.rounds[p]>=5,'gold-button')}
- else if(game==='solitaire'){const b=s.board,found=b.foundations.reduce((n,x)=>n+x.length,0);area.append(score([['Your foundations',found+'/52'],[(OPP()+''),s.opponentFoundations+'/52'],['Moves',b.moves]]));const head=document.createElement('div');head.className='sol-head';const deck=document.createElement('div');deck.className='deck-area';const stock=button('Stock '+b.stockCount,()=>play({type:'stock'}),!active);const waste=card(b.waste.at(-1)??null,()=>{source={from:'waste'};render()},source?.from==='waste');deck.append(stock,waste);const foundations=document.createElement('div');foundations.className='foundations';for(let i=0;i<4;i++){const f=b.foundations[i],btn=button(f.length?(['A',2,3,4,5,6,7,8,9,10,'J','Q','K'][f.length-1])+['♠','♥','♦','♣'][i]:['♠','♥','♦','♣'][i],()=>source&&play({type:'move',...source,to:'f'+i}),!active||!source,'foundation');foundations.append(btn)}head.append(deck,foundations);area.append(head);const tableau=document.createElement('div');tableau.className='tableau';b.tableau.forEach((t,i)=>{const col=document.createElement('div');col.className='tableau-col';col.append(button('Column '+(i+1),()=>source&&play({type:'move',...source,to:'t'+i}),!active||!source||source.from==='t'+i,'column-target'));t.cards.forEach((c,j)=>col.append(card(c,active&&c!==null?()=>{source={from:'t'+i,index:j};render()}:null,source?.from==='t'+i&&source?.index===j)));tableau.append(col)});area.append(tableau);ctrl.append(button('Clear selection',()=>{source=null;render()},!source),BB.text('span',source?'Choose a destination foundation or column.':'Select a face-up card, then its destination.','muted'))}
+ else if(game==='solitaire'){
+  const b=s.board,found=b.foundations.reduce((n,x)=>n+x.length,0);
+  area.append(score([['Your foundations',found+'/52'],[OPP(),s.opponentFoundations+'/52'],['Moves',b.moves]]));
+  const enabled=active&&!paused&&!sending&&!pending, rank=c=>c%13+1, suit=c=>Math.floor(c/13), red=c=>suit(c)===1||suit(c)===2;
+  const run=(from)=>{
+   if(!from)return [];
+   if(from.from==='waste')return b.waste.length?[b.waste.at(-1)]:[];
+   const t=b.tableau[Number(from.from.slice(1))];
+   if(!t||from.index<t.cards.length-t.open)return [];
+   const cs=t.cards.slice(from.index);
+   return cs.length&&cs.every((c,i)=>c!==null&&(!i||(rank(cs[i-1])===rank(c)+1&&red(cs[i-1])!==red(c))))?cs:[];
+  };
+  const legal=to=>{
+   const cs=run(source);if(!cs.length||source.from===to)return false;
+   const c=cs[0],i=Number(to.slice(1));
+   if(to[0]==='f')return cs.length===1&&suit(c)===i&&rank(c)===b.foundations[i].length+1;
+   const top=b.tableau[i].cards.at(-1);
+   return top===undefined?rank(c)===13:top!==null&&rank(top)===rank(c)+1&&red(top)!==red(c);
+  };
+  const select=from=>{if(!enabled)return;source=source?.from===from.from&&source?.index===from.index?null:from;render()};
+  const destination=to=>{if(enabled&&legal(to))play({type:'move',...source,to})};
+  const target=(el,to)=>{if(enabled&&legal(to))el.classList.add('sol-legal');return el};
+  const head=document.createElement('div');head.className='sol-head';
+  const deck=document.createElement('div');deck.className='deck-area';
+  deck.append(button(b.stockCount?'Stock '+b.stockCount:b.waste.length?'Recycle stock':'Stock empty',()=>play({type:'stock'}),!enabled||(!b.stockCount&&!b.waste.length)),card(b.waste.at(-1)??null,enabled?()=>select({from:'waste'}):null,source?.from==='waste'));
+  const foundations=document.createElement('div');foundations.className='foundations';
+  for(let i=0;i<4;i++){const f=b.foundations[i],to='f'+i,sign=['♠','♥','♦','♣'][i],btn=button(f.length?(['A',2,3,4,5,6,7,8,9,10,'J','Q','K'][f.length-1])+sign:sign,()=>destination(to),!enabled||!legal(to),'foundation');btn.setAttribute('aria-label','Foundation '+sign+' · '+f.length+' cards');foundations.append(target(btn,to))}
+  head.append(deck,foundations);area.append(head);
+  const tableau=document.createElement('div');tableau.className='tableau';
+  b.tableau.forEach((t,i)=>{
+   const to='t'+i,col=document.createElement('div');col.className='tableau-col';
+   const dest=enabled&&legal(to);
+   col.append(target(button('Column '+(i+1),()=>destination(to),!dest,'column-target'),to));
+   t.cards.forEach((c,j)=>{
+    const from={from:to,index:j},top=j===t.cards.length-1;
+    const el=card(c,enabled&&c!==null&&(top&&dest||run(from).length)?()=>top&&dest?destination(to):select(from):null,source?.from===to&&j>=source.index);
+    if(top&&dest)target(el,to);
+    col.append(el);
+   });
+   if(!t.cards.length)col.append(target(button('K',()=>destination(to),!dest,'sol-empty'),to));
+   tableau.append(col);
+  });area.append(tableau);
+  ctrl.append(button('Clear selection',()=>{source=null;render()},!enabled||!source),BB.text('span',source?'Tap a highlighted destination card, column or foundation.':'Tap a face-up card or stock to begin.','muted'));
+ }
  else if(game==='tunk'||game==='pitty-pat'){const deck=document.createElement('div');deck.className='deck-area';deck.append(group('Stock · '+s.stockCount,[card(null)]),group('Upcard',[card(s.upcard)]));area.append(deck,group((OPP()+' · ')+s.opponentCount+' cards',[cards(Array(s.opponentCount).fill(null))]),group('Your hand',[cards(s.hand,(i)=>toggle(i,game==='tunk'&&s.phase==='discard'))]));
  if(game==='tunk'){const melds=document.createElement('div');melds.className='tunk-melds';s.melds.forEach((m,i)=>{const g=group('Meld '+(i+1),[cards(m.cards),button('Lay selected card',()=>play({type:'layoff',meld:i,index:selected()}),!active||!turn||s.phase!=='discard'||selection.length!==1)]);g.classList.add('meld');melds.append(g)});area.append(melds);add('Draw stock',{type:'draw',source:'stock'},!turn||s.phase!=='draw');add('Take upcard',{type:'draw',source:'discard'},!turn||s.phase!=='draw');add('Drop',{type:'drop'},!turn||s.phase!=='draw');add('Meld selected',{type:'meld',cards:selection.map(i=>s.hand[i])},!turn||s.phase!=='discard'||selection.length<3);add('Discard',{type:'discard',index:selected()},!turn||s.phase!=='discard'||selection.length!==1,'gold-button')}
  else{add('Match selected rank',{type:'pair',index:selected()},!turn||s.phase==='finish-pair'||selection.length!==1,'gold-button');add('Discard second card',{type:'discard',index:selected()},!turn||s.phase!=='finish-pair'||selection.length!==1);add('Turn stock card',{type:'turn'},!turn||s.phase!=='draw')}}
@@ -113,7 +156,7 @@ $('stop-game').onclick=async()=>{if(!room)return;if(room.status==='active'&&!roo
 async function send(action){if(paused||sending||!room||pending)return;pending={key:BB.key(),version:room.version,action};await retry()}
 async function retry(){if(!pending||sending)return;sending=true;$('retry-action').hidden=true;render();try{room=await BB.api('/rooms/'+room.id+'/action','POST',pending);pending=null;selection=[];source=null;render()}catch(e){if(e.status&&e.status<500&&e.status!==429){pending=null;sending=false;await pollRoom();message(e.message,true)}else{message('Connection interrupted. Retry the same action.',true);$('retry-action').hidden=false}}finally{sending=false;const m=$('game-status').textContent,err=$('game-status').classList.contains('error');render();message(m,err)}}
 $('retry-action').onclick=retry;window.bluebackCabinetBusy=()=>sending||!!pending||room?.status==='active';
-async function pollRoom(){if(!user||!roomId||refreshing||sending||pending)return;refreshing=true;try{const r=await BB.api('/rooms/'+roomId);if(user&&!sending&&!pending&&(!room||room.version<r.version)){room=r;selection=[];source=null;if(game==='craps'||r.game==='craps'){if(!crapsRules.length)crapsRules=(await BB.api('/craps-rules')).bets}render()}}catch(e){if(!room&&e.status===403){$('room-play').hidden=true;$('room-setup').hidden=false;$('join-table').hidden=false;$('setup-message').textContent='Join the second seat at this table.'}else if(e.status!==401){$('setup-message').textContent=e.message}}finally{refreshing=false}}
+async function pollRoom(){if(!user||!roomId||refreshing||sending||pending)return;refreshing=true;try{const r=await BB.api('/rooms/'+roomId);if(user&&!sending&&!pending&&(!room||room.version<r.version)){const keepSource=game==='solitaire'&&room?.id===r.id&&r.status==='active'&&JSON.stringify(room?.state?.board)===JSON.stringify(r.state?.board);room=r;selection=[];if(!keepSource)source=null;if(game==='craps'||r.game==='craps'){if(!crapsRules.length)crapsRules=(await BB.api('/craps-rules')).bets}render()}}catch(e){if(!room&&e.status===403){$('room-play').hidden=true;$('room-setup').hidden=false;$('join-table').hidden=false;$('setup-message').textContent='Join the second seat at this table.'}else if(e.status!==401){$('setup-message').textContent=e.message}}finally{refreshing=false}}
 async function loadTables(){if(!user||roomId)return;const box=$('available-tables');try{const d=await BB.api('/rooms');box.replaceChildren();for(const r of d.rooms.filter(r=>!game||r.game===game)){const card=document.createElement('div');card.className='open-table';const left=document.createElement('div');left.append(BB.text('b',BB.names[r.game]),BB.text('small',r.players.filter(Boolean).join(' · ')+' · '+r.status));const a=BB.text('a',r.mine?'Open →':'Join →','room-button');a.href='/room?id='+r.id;card.append(left,a);box.append(card)}if(!box.children.length)box.append(BB.text('p','No tables yet. Create one and invite another player.','muted'))}catch(e){box.replaceChildren(BB.text('p',e.message,'error'))}}
 let autoSolo=query.get('play')==='solo'&&!!game&&!roomId,booted=false;
 const auth=BB.auth(async u=>{user=u;if(game&&descriptions[game])showRules($('setup-rules-content'));$('setup-rules').hidden=!game||!!roomId;

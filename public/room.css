@@ -130,3 +130,17 @@ body.room-page.focused[data-game="dominoes"] #game-controls button {min-height:4
   .room-page[data-game="dominoes"] .domino {width:80px}
   .room-page.focused[data-game="dominoes"] #game-area .cards {gap:6px}
 }
+
+/* Solitaire's seven-column board remains readable and touchable in focus mode. */
+.room-page[data-game="solitaire"] .tableau{gap:clamp(3px,1vw,10px)}
+.room-page[data-game="solitaire"] .tableau .playing-card+.playing-card{margin-top:-25px}
+.room-page[data-game="solitaire"] .tableau .playing-card.selected{transform:none;z-index:auto;outline-offset:-2px}
+.room-page[data-game="solitaire"] .tableau .playing-card:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+.room-page[data-game="solitaire"] .sol-legal{outline:2px solid #a4ffc2;outline-offset:-2px;cursor:pointer}
+.room-page[data-game="solitaire"] .sol-empty{width:100%;max-width:76px;height:66px;border:1px dashed #ffffff70;border-radius:6px;background:#07162277;color:var(--room-accent);font-size:24px}
+@media(max-width:560px){
+ .room-page[data-game="solitaire"] .tableau .playing-card+.playing-card{margin-top:-17px}
+ .room-page[data-game="solitaire"] .tableau .column-target{min-height:36px;font-size:9px}
+ .room-page[data-game="solitaire"] .sol-empty{height:48px}
+ .room-page[data-game="solitaire"] .tableau .playing-card .card-index{left:3px;top:3px;font-size:11px}
+}
