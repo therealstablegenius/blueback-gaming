@@ -1,16 +1,112 @@
 # Real streets, everywhere
 
-8 of 96 places mapped. The map worker (`.github/workflows/map-worker.yml`) adds more every night, then keeps them up to date. To add a place, add a line to `places.json`.
+104 of 108 places mapped. The map worker (`.github/workflows/map-worker.yml`) adds more every night, then keeps them up to date. When its list runs out it adds the biggest city of whichever country has the fewest places, from [GeoNames](https://www.geonames.org/) (CC BY 4.0). To add a place yourself, add a line to `places.json`.
 
 Street data © OpenStreetMap contributors, available under the [Open Database License](https://www.openstreetmap.org/copyright). The files in `streets/` are a selection of it and are under the same license. Any game that uses one must show that credit where players can see it.
 
 | Place | City | Named streets | Fetched |
 |---|---|---|---|
+| Plateau (`af-abidjan`) | Abidjan, Ivory Coast | 75 | 2026-12-23 |
+| Jamestown (`af-accra`) | Accra, Ghana | 74 | 2026-12-23 |
+| Kabul (`af-g1138958`) | Afghanistan | 61 | 2026-12-23 |
+| Plaka (`eu-athens`) | Athens, Greece | 384 | 2026-12-23 |
+| Sweet Auburn (`na-atlanta`) | Atlanta, Georgia, USA | 105 | 2026-12-23 |
+| Central Auckland (`oc-auckland`) | Auckland, New Zealand | 151 | 2026-12-23 |
+| Old Town (`as-bangkok`) | Bangkok, Thailand | 142 | 2026-12-23 |
+| Dhaka (`bd-g1185241`) | Bangladesh | 123 | 2026-12-23 |
+| Mitte (`eu-berlin`) | Berlin, Germany | 147 | 2026-12-23 |
+| La Candelaria (`sa-bogota`) | Bogota, Colombia | 126 | 2026-12-23 |
+| Jewish Quarter (`eu-budapest`) | Budapest, Hungary | 182 | 2026-12-23 |
+| San Telmo (`sa-buenos-aires`) | Buenos Aires, Argentina | 69 | 2026-12-23 |
+| Downtown Cairo (`af-cairo`) | Cairo, Egypt | 476 | 2026-12-23 |
+| City Bowl (`af-cape-town`) | Cape Town, South Africa | 155 | 2026-12-23 |
+| Walled City (`sa-cartagena`) | Cartagena, Colombia | 136 | 2026-12-23 |
+| The Loop (`na-chicago`) | Chicago, Illinois, USA | 87 | 2026-12-23 |
+| Shanghai (`cn-g1796236`) | China | 47 | 2026-12-23 |
+| Fort and Pettah (`as-colombo`) | Colombo, Sri Lanka | 91 | 2026-12-23 |
+| Plateau (`af-dakar`) | Dakar, Senegal | 117 | 2026-12-23 |
+| Downtown Detroit (`na-detroit`) | Detroit, Michigan, USA | 93 | 2026-12-23 |
+| Temple Bar (`eu-dublin`) | Dublin, Ireland | 348 | 2026-12-23 |
+| East St. Louis (`stl-east-st-louis`) | East St. Louis, Illinois, USA | 57 | 2026-12-23 |
+| Old Town (`eu-edinburgh`) | Edinburgh, United Kingdom | 235 | 2026-12-23 |
+| Old Quarter (`as-hanoi`) | Hanoi, Vietnam | 185 | 2026-12-23 |
+| Central Harare (`af-harare`) | Harare, Zimbabwe | 49 | 2026-12-23 |
+| Old Havana (`na-havana`) | Havana, Cuba | 120 | 2026-12-23 |
+| Central (`as-hong-kong`) | Hong Kong | 147 | 2026-12-23 |
+| Chinatown (`oc-honolulu`) | Honolulu, Hawaii, USA | 81 | 2026-12-23 |
+| Tehran (`ir-g112931`) | Iran | 324 | 2026-12-23 |
+| Baghdad (`iq-g98182`) | Iraq | 65 | 2026-12-23 |
+| Kota Tua (`as-jakarta`) | Jakarta, Indonesia | 170 | 2026-12-23 |
+| Central Johannesburg (`af-johannesburg`) | Johannesburg, South Africa | 87 | 2026-12-23 |
+| 18th and Vine (`kc-18th-and-vine`) | Kansas City, Missouri, USA | 41 | 2026-12-23 |
+| 35th and Prospect (`kc-35th-and-prospect`) | Kansas City, Missouri, USA | 38 | 2026-12-23 |
+| Crossroads (`kc-crossroads`) | Kansas City, Missouri, USA | 62 | 2026-12-23 |
+| West Bottoms (`kc-west-bottoms`) | Kansas City, Missouri, USA | 47 | 2026-12-23 |
+| Westport (`kc-westport`) | Kansas City, Missouri, USA | 70 | 2026-12-23 |
+| Central Kigali (`af-kigali`) | Kigali, Rwanda | 84 | 2026-12-23 |
+| Downtown Kingston (`na-kingston`) | Kingston, Jamaica | 81 | 2026-12-23 |
+| Gombe (`af-kinshasa`) | Kinshasa, DR Congo | 58 | 2026-12-23 |
+| Central Kolkata (`as-kolkata`) | Kolkata, India | 87 | 2026-12-23 |
+| Gion (`as-kyoto`) | Kyoto, Japan | 93 | 2026-12-23 |
+| Lagos Island (`af-lagos`) | Lagos, Nigeria | 98 | 2026-12-23 |
+| Historic Center (`sa-lima`) | Lima, Peru | 104 | 2026-12-23 |
+| Alfama (`eu-lisbon`) | Lisbon, Portugal | 381 | 2026-12-23 |
+| Whitechapel (`eu-london`) | London, United Kingdom | 374 | 2026-12-23 |
+| Leimert Park (`na-los-angeles`) | Los Angeles, California, USA | 69 | 2026-12-23 |
+| Bamako (`ml-g2460596`) | Mali | 13 | 2026-12-23 |
+| Intramuros (`as-manila`) | Manila, Philippines | 98 | 2026-12-23 |
+| Medina (`af-marrakesh`) | Marrakesh, Morocco | 144 | 2026-12-23 |
+| Central Melbourne (`oc-melbourne`) | Melbourne, Australia | 152 | 2026-12-23 |
+| Beale Street (`na-memphis`) | Memphis, Tennessee, USA | 67 | 2026-12-23 |
+| Centro Historico (`na-mexico-city`) | Mexico City, Mexico | 159 | 2026-12-23 |
+| Ciudad Vieja (`sa-montevideo`) | Montevideo, Uruguay | 69 | 2026-12-23 |
+| Old Montreal (`na-montreal`) | Montreal, Canada | 125 | 2026-12-23 |
+| Fort (`as-mumbai`) | Mumbai, India | 129 | 2026-12-23 |
+| Yangon (`mm-g1298824`) | Myanmar (Burma) | 36 | 2026-12-23 |
+| Central Nairobi (`af-nairobi`) | Nairobi, Kenya | 108 | 2026-12-23 |
+| Spanish Quarter (`eu-naples`) | Naples, Italy | 280 | 2026-12-23 |
+| French Quarter (`na-new-orleans`) | New Orleans, Louisiana, USA | 75 | 2026-12-23 |
+| Harlem (`na-harlem`) | New York City, New York, USA | 69 | 2026-12-23 |
+| Nuuk (`na-nuuk`) | Nuuk, Greenland | 70 | 2026-12-23 |
+| Montmartre (`eu-paris`) | Paris, France | 299 | 2026-12-23 |
+| Town (`oc-port-moresby`) | Port Moresby, Papua New Guinea | 36 | 2026-12-23 |
+| Pacot (`na-port-au-prince`) | Port-au-Prince, Haiti | 159 | 2026-12-23 |
+| Old Town (`eu-prague`) | Prague, Czechia | 204 | 2026-12-23 |
+| Centro Historico (`sa-quito`) | Quito, Ecuador | 159 | 2026-12-23 |
+| Midborg (`eu-reykjavik`) | Reykjavik, Iceland | 161 | 2026-12-23 |
+| Centro Storico (`eu-rome`) | Rome, Italy | 420 | 2026-12-23 |
+| Moscow (`ru-g524901`) | Russia | 95 | 2026-12-23 |
+| Pelourinho (`sa-salvador`) | Salvador, Brazil | 228 | 2026-12-23 |
+| Fillmore (`na-san-francisco`) | San Francisco, California, USA | 65 | 2026-12-23 |
+| Barrio Lastarria (`sa-santiago`) | Santiago, Chile | 169 | 2026-12-23 |
+| Jeddah (`sa-g105343`) | Saudi Arabia | 27 | 2026-12-23 |
+| Jongno (`as-seoul`) | Seoul, South Korea | 149 | 2026-12-23 |
+| Chinatown (`as-singapore`) | Singapore | 149 | 2026-12-23 |
+| Baden (`stl-baden`) | St. Louis, Missouri, USA | 55 | 2026-12-23 |
+| Bevo (`stl-bevo`) | St. Louis, Missouri, USA | 68 | 2026-12-23 |
+| Carondelet (`stl-carondelet`) | St. Louis, Missouri, USA | 53 | 2026-12-23 |
 | Central West End (`stl-central-west-end`) | St. Louis, Missouri, USA | 46 | 2026-12-23 |
 | Cherokee Street (`stl-cherokee-street`) | St. Louis, Missouri, USA | 47 | 2026-12-23 |
+| The Delmar Loop (`stl-delmar-loop`) | St. Louis, Missouri, USA | 65 | 2026-12-23 |
+| Dogtown (`stl-dogtown`) | St. Louis, Missouri, USA | 76 | 2026-12-23 |
+| Dutchtown (`stl-dutchtown`) | St. Louis, Missouri, USA | 56 | 2026-12-23 |
 | Grand Center (`stl-grand-center`) | St. Louis, Missouri, USA | 58 | 2026-12-23 |
+| Hyde Park (`stl-hyde-park`) | St. Louis, Missouri, USA | 79 | 2026-12-23 |
 | Lafayette Square (`stl-lafayette-square`) | St. Louis, Missouri, USA | 76 | 2026-12-23 |
 | Midtown and the Compton Bridge (`stl-midtown-compton`) | St. Louis, Missouri, USA | 45 | 2026-12-23 |
 | Old North St. Louis (`stl-old-north`) | St. Louis, Missouri, USA | 68 | 2026-12-23 |
 | Soulard (`stl-soulard`) | St. Louis, Missouri, USA | 53 | 2026-12-23 |
 | The Hill (`stl-the-hill`) | St. Louis, Missouri, USA | 54 | 2026-12-23 |
+| The Ville (`stl-the-ville`) | St. Louis, Missouri, USA | 58 | 2026-12-23 |
+| Tower Grove (`stl-tower-grove`) | St. Louis, Missouri, USA | 43 | 2026-12-23 |
+| Gamla Stan (`eu-stockholm`) | Stockholm, Sweden | 252 | 2026-12-23 |
+| Central Suva (`oc-suva`) | Suva, Fiji | 69 | 2026-12-23 |
+| The Rocks (`oc-sydney`) | Sydney, Australia | 100 | 2026-12-23 |
+| Wanhua (`as-taipei`) | Taipei, Taiwan | 165 | 2026-12-23 |
+| Dar es Salaam (`tz-g160263`) | Tanzania | 87 | 2026-12-23 |
+| Shinjuku (`as-tokyo`) | Tokyo, Japan | 85 | 2026-12-23 |
+| Downtown Toronto (`na-toronto`) | Toronto, Canada | 97 | 2026-12-23 |
+| Medina (`af-tunis`) | Tunis, Tunisia | 372 | 2026-12-23 |
+| Dubai (`ae-g292223`) | United Arab Emirates | 4 | 2026-12-23 |
+| University City (`stl-university-city`) | University City, Missouri, USA | 76 | 2026-12-23 |
+| Srodmiescie (`eu-warsaw`) | Warsaw, Poland | 110 | 2026-12-23 |
