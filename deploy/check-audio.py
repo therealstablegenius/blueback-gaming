@@ -150,7 +150,32 @@ def check_floor_replay(browser, origin):
     print("Oriole Classic · settled narration, no stale replay after reset or refusal")
 
 
+def check_welcome_signal(browser, origin):
+    """The ready chime cannot establish that the welcome recording played."""
+    if not origin.startswith("http://127.0.0.1:"):
+        raise RuntimeError("Local preview required")
+    page = browser.new_page(viewport={"width": 390, "height": 844}, has_touch=True,
+                            is_mobile=True, service_workers="block", reduced_motion="reduce")
+    page.route("**/*", lambda r: r.continue_() if r.request.url.startswith(origin + "/") else r.abort())
+    page.add_init_script("localStorage.setItem('blueback-sound-v1', 'off'); speechSynthesis.getVoices=()=>[];")
+    page.goto(origin + "/verify-audio.html")
+    page.wait_for_selector('#summary[data-ok="true"]')
+    path = origin + "/voice/welcome.mp3"
+    # The integrity check has already succeeded; simulate a later clip outage.
+    page.route(path, lambda r: r.abort())
+    page.locator("#master").tap()
+    with page.expect_request(path):
+        page.locator("#hear").tap()
+    expect(page.locator("#signal")).to_contain_text("No recorded welcome signal detected", timeout=10000)
+    page.unroute(path)
+    page.locator("#hear").tap()
+    expect(page.locator("#signal")).to_contain_text("Welcome signal detected", timeout=10000)
+    page.close()
+    print("Audio diagnostic · blocked clip rejects ready chime, restored recording detected")
+
+
 def check(browser, origin):
+    check_welcome_signal(browser, origin)
     check_machine_switch(browser, origin)
     check_result_replay(browser, origin)
     check_floor_replay(browser, origin)

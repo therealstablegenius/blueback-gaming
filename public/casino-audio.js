@@ -108,11 +108,11 @@
    case 'win':[523,659,784,1046].forEach((n,i)=>tone(n,.33,'sine',i*.084,.115));break;
   }
  }
- function speak(text,id=''){
+ function speak(text,id='',recordedMeter){
   line=text;clip=id;waiting=true;
-  if(ctx)play();
+  if(ctx)play(recordedMeter);
  }
- async function play(){
+ async function play(recordedMeter){
   waiting=false;stop();
   if(!line||!on||!voice||!volume||document.hidden||!bus)return;
   const token=serial;
@@ -130,7 +130,14 @@
     for(const audio of clips){
      const source=ctx.createBufferSource();source.buffer=audio;
      source.playbackRate.value=(settings?.voiceRate||100)/100;
-     source.connect(bus);source.start(when);sources.push(source);
+     source.connect(bus);
+     // An optional diagnostic tap measures only this recorded narration,
+     // never readiness tones, game cues or a previous utterance on the bus.
+     if(recordedMeter)try{
+      source.connect(recordedMeter);
+      source.addEventListener('ended',()=>{try{source.disconnect(recordedMeter)}catch{}},{once:true});
+     }catch{/* The diagnostic must not interrupt playback. */}
+     source.start(when);sources.push(source);
      when+=audio.duration/source.playbackRate.value+.045;
     }
     return;

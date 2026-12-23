@@ -147,3 +147,11 @@ In a disposable touch Chromium session on source 8cac35131274, a settled push pl
 The browser floor now clears the mixer's saved line before a new commitment and when replacing an existing session. A settled spin can supply a fresh line. The settlement gate, receipt history, payout rules and session balances are unchanged.
 
 After building, run `python deploy/check-audio.py`. The loopback test observes the embedded result clips, requires a settled result on either side of a session reset, then checks both controls after the reset and after a genuine refusal. Its pre-fix run requested the old push clip twice on reset. Only the isolated browser session receives the invalid claim. No production play is required. This checks clip selection in Chromium. Physical playback, iPhone silent mode and third-party TV availability remain separate checks.
+
+## December 23, 2026 — welcome diagnostic accepted the readiness chime
+
+On public build `37eb1ba16b56`, all 93 manifest hashes matched. A disposable local replay of that source then verified the manifest, blocked only the subsequent welcome MP3 request, disabled local speech voices and tapped Enable sound followed immediately by Play welcome. All three attempts reported a welcome signal (-17.7, -21.0 and -17.7 dBFS) even though no welcome recording or speech fallback could play. The diagnostic sampled the shared output bus, which included the readiness chime.
+
+The public diagnostic now taps the recorded source of its own narration request rather than the entire mixer. It samples only while the original master output remains enabled and running; sound effects, prior speech, and speech synthesis fallback cannot establish a recorded welcome signal. Ordinary narration, mute, media, and result verification are unchanged. A recorded-source signal is not proof of actual speaker output, and the diagnostic cannot measure browser speech synthesis fallback.
+
+The loopback regression in `deploy/check-audio.py` tests the failed request immediately after enabling sound, requires a negative result, restores the MP3 request, then requires a positive result. No production playback, account or game state was modified.
