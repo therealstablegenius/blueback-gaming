@@ -90,6 +90,7 @@ export const TV_VIDEOS = Object.freeze([
   { id: 'uPfIIn5V_LQ', artist: 'ERIC B. & RAKIM', title: 'Microphone Fiend', by: 'EricBAndRakimVEVO' },
   { id: 'jytxkJUM_7U', artist: 'MF DOOM', title: "Madvillain — America's Most Blunted", by: 'Stones Throw' },
   { id: '2TN-kDEKxF0', artist: 'ERIC B. & RAKIM', title: "I Ain't No Joke", by: 'EricBAndRakimVEVO' },
+  { id: 'RHiXmzqfeEk', artist: 'BLUEBACK GAMING', title: '2027 Lineup', by: 'Howard Rice Media' },
 ]);
 // the security cameras outside the warehouse (positions in warehouse metres; the street side is +z)
 export const SECURITY_CAMS = Object.freeze([

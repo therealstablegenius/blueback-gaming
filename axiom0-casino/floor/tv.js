@@ -25,6 +25,7 @@
     { n: 2, name: 'Fountain City TV — KCMO Channel 2 LIVE', desc: 'City of Kansas City government channel · council, committees, city programming · live stream', kind: 'yt-live', channel: 'UCYYgwhGr1HSqRi_h5uPF2Kg', live: true },
     { n: 3, name: 'Civic Record TV', desc: 'Tuesday committees, Thursday council explained', kind: 'pending' },
     { n: 4, name: 'SomethingGood KC', desc: 'My Gifted Hands Catering on screen', kind: 'pending' },
+    { n: 5, name: 'Blueback Gaming — 2027 Lineup', desc: 'Howard Rice Media · The Oracle Testifies', kind: 'yt', id: 'RHiXmzqfeEk' },
     { n: 6, name: 'Youth & Schools', desc: 'Asia Abernathy UMKC · Aila Abernathy Kauffman', kind: 'pending' },
     { n: 7, name: 'Finance, Governance & Public Safety Committee', desc: 'Kansas City Granicus meeting clip 14624', kind: 'granicus', url: 'https://kansascity.granicus.com/player/clip/14624' },
     { n: 8, name: 'Finance, Governance & Public Safety Committee', desc: 'Kansas City Granicus meeting clip 14617', kind: 'granicus', url: 'https://kansascity.granicus.com/player/clip/14617' },
@@ -35,7 +36,7 @@
     { n: 27, name: 'Fountain City TV — KCMO Channel 2 LIVE', desc: 'City of Kansas City government channel · council, committees, city programming · live stream', kind: 'yt-live', channel: 'UCYYgwhGr1HSqRi_h5uPF2Kg', live: true },
   ];
   // Blueback Main rotation, same playable set as Blueback TV proper.
-  const ROTATION = [24, 7, 25, 8, 9, 10];
+  const ROTATION = [5, 24, 7, 25, 8, 9, 10];
 
   let current = null;       // channel object on screen
   // The guide keeps Main selected while the underlying player changes.
