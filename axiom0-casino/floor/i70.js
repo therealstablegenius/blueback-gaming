@@ -13,6 +13,7 @@ import { gamePointAtMile, gameTangentAtMile } from './i70-route.js';
 import { boardAt, gantryAt, layoutTowns, markerAt, riverStrips, treeStands, treesAt } from './i70-scenery.js';
 import { createTownBuildings } from './i70-buildings.js';
 import { createPlayerCar } from './i70-car.js';
+import { createTrees } from './i70-trees.js';
 import { archGeometry } from './stl-landmarks.js';
 import { renderLive, regionForMile } from './live-feeds.js';
 import { AERO, buildAero, aeroModel } from './aero-vehicles.js';
@@ -179,20 +180,18 @@ const towns = STOPS.map((t, i) => {
   return { ...t, s, g };
 });
 const townBuildings = createTownBuildings({ THREE, NIGHT, sites, stops: STOPS, groups: towns.map((t) => t.g), small: coarse || params.has('touch'), anisotropy: Math.min(8, renderer.capabilities.getMaxAnisotropy()) });
-// Trees: one instanced forest that follows you
-const TREES = 700, treeGeo = new THREE.ConeGeometry(2.4, 7, 6); treeGeo.translate(0, 3.5, 0);
-const trees = new THREE.InstancedMesh(treeGeo, new THREE.MeshStandardMaterial({ color: NIGHT ? 0x16301a : 0x2f5a2a, roughness: 1 }), TREES); scene.add(trees);
+// Trees: oaks and cedars (i70-trees.js) in a forest that follows you
+const TREES = 700, trees = createTrees({ THREE, scene, small: coarse || params.has('touch'), max: TREES });
 const grove = new Map(); // trees of each 40 m stretch, worked out once
 let treeTile = -1;
 function updateTrees(s) {
   const tile = Math.floor(s / 40); if (tile === treeTile) return; treeTile = tile;
-  const m = new THREE.Matrix4(), p = new THREE.Vector3(), q = new THREE.Quaternion(), sc = new THREE.Vector3();
-  let n = 0;
+  const list = [];
   for (let k = tile - 35; k <= tile + 35; k++) {
     if (!grove.has(k)) grove.set(k, treesAt(k).filter((t) => treeStands(t, sites)));
-    for (const t of grove.get(k)) { if (n >= TREES) break; m.compose(p.set(t.x, 0, t.z), q, sc.setScalar(t.size)); trees.setMatrixAt(n++, m); }
+    for (const t of grove.get(k)) if (list.length < TREES) list.push(t);
   }
-  trees.count = n; trees.instanceMatrix.needsUpdate = true;
+  const { x, z } = pos(s, 0); trees.plant(list, (t) => (t.x - x) ** 2 + (t.z - z) ** 2 < 170 ** 2);
 }
 // Kansas City skyline at the start, the Gateway Arch at the end
 { const glass = new THREE.MeshStandardMaterial({ color: 0x5b6b7e, metalness: 0.6, roughness: 0.3, emissive: NIGHT ? 0x223355 : 0, emissiveIntensity: 0.6 });
@@ -605,7 +604,7 @@ requestAnimationFrame(loop);
  * Desktops that can take it load it when the page is idle. Phones, slow machines and any failed file keep the look above. */
 let kit = null; const gfx = { tier: 'low', state: 'original', error: null };
 let watch = null; // slowWatch: sustained slow frames after the switch
-function dropKit(why, error = null) { gfx.state = why; gfx.error = error && String(error.message || error); const k = kit; kit = null; townBuildings.setDetail(false); playerCar.setDetail(false); try { k?.dispose(); } catch { /* the original look is already back */ } }
+function dropKit(why, error = null) { gfx.state = why; gfx.error = error && String(error.message || error); const k = kit; kit = null; townBuildings.setDetail(false); playerCar.setDetail(false); trees.setDetail(false); try { k?.dispose(); } catch { /* the original look is already back */ } }
 function kitFrame(raw) {
   try { kit.update(st, player); } catch (e) { console.warn('I-70 road kit stopped; original look restored.', e.message); return dropKit('failed', e); }
   if (params.get('quality') === 'high' || !watch.frame(raw)) return; // raw is the real frame time; only dt is capped
@@ -623,9 +622,9 @@ async function loadKit() {
     const k = await loadRoadKit({ THREE, renderer, scene, camera, NIGHT, pos, center, length: L, scale: S, rivers: RIVERS, legacy: { roads, ground, postMat, panels: [...gantries, ...markers.map((m) => ({ g: m.g, panel: m.plate }))] } });
     try { k.apply(); k.update(st, player); const ready = renderer.compileAsync(scene, camera); k.revert(); await ready; k.apply(); } // shaders compile off to the side, then one switch
     catch (e) { k.dispose(); throw e; }
-    watch = slowWatch(); kit = k; gfx.state = 'high'; townBuildings.setDetail(true); playerCar.setDetail(true);
+    watch = slowWatch(); kit = k; gfx.state = 'high'; townBuildings.setDetail(true); playerCar.setDetail(true); trees.setDetail(true);
   } catch (e) { console.warn('I-70 road kit unavailable; original look kept.', e.message); dropKit('failed', e); }
 }
 { const idle = () => (window.requestIdleCallback ? requestIdleCallback(loadKit, { timeout: 2500 }) : setTimeout(loadKit, 400)); document.readyState === 'complete' ? idle() : addEventListener('load', idle, { once: true }); }
 if (coarse || params.has('touch')) document.body.classList.add('touch');
-window.I70 = { towns, townBuildings, playerCar, gfx, get kit() { return kit; }, gpsAtMile, st, start, startTrip, rideOut, get radar() { return RADAR; }, MODES, tryExit, openStop, troopers, traffic, frame, pos, S, step: (dt) => step(dt), STOPS, EXITS };
+window.I70 = { towns, townBuildings, playerCar, trees, gfx, get kit() { return kit; }, gpsAtMile, st, start, startTrip, rideOut, get radar() { return RADAR; }, MODES, tryExit, openStop, troopers, traffic, frame, pos, S, step: (dt) => step(dt), STOPS, EXITS };
