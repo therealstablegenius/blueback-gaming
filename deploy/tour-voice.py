@@ -31,7 +31,7 @@ def record(k, line, dest, n=0, voice='af_heart'):
     a = np.concatenate([np.zeros(int(sr * .08), a.dtype), a, np.zeros(int(sr * .25), a.dtype)])
     with tempfile.NamedTemporaryFile(suffix='.wav') as w:
         sf.write(w.name, a, sr, subtype='FLOAT')
-        lv = re.search(r'\{[^{}]+\}\s*$', subprocess.run(['ffmpeg', '-hide_banner', '-i', w.name, '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr); m = json.loads(lv.group(0))
+        lv = re.findall(r'\{[^{}]*input_i[^{}]*\}', subprocess.run(['ffmpeg', '-hide_banner', '-i', w.name, '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11:print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr); m = json.loads(lv[-1]) if lv and 'inf' not in json.loads(lv[-1])['input_i'] else {'input_i': 20 * np.log10(np.sqrt(np.mean(a.astype(float) ** 2)) + 1e-9) - .7}
         gain = -19 - float(m['input_i'])  # same loudness for every line; the limiter only touches the few peaks above -2 dB
         subprocess.run(['ffmpeg', '-y', '-v', 'error', '-i', w.name, '-af', f'aresample={line.get('hz', 48000)}:resampler=swr:filter_size=64:cutoff=0.97,volume={gain}dB,alimiter=limit=0.794:attack=3:release=60:level=disabled', '-ac', '1', '-c:a', 'libmp3lame', '-b:a', f"{line.get('kbps', 96)}k", dest], check=True)
 

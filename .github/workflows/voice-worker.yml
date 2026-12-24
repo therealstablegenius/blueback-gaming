@@ -34,6 +34,7 @@ jobs:
       - run: python3 deploy/voice-worker.py /tmp/plan.json /tmp/kk /tmp/out ${{ matrix.share }}/10
         env: { SECONDS_MAX: '4500' }
       - uses: actions/upload-artifact@v4
+        if: always()   # keep what was recorded even when a line fails
         with: { name: 'voices-${{ matrix.share }}', path: /tmp/out, if-no-files-found: ignore, retention-days: 2 }
   save:
     needs: record
