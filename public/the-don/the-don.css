@@ -16,3 +16,6 @@ body[data-inspecting] #hud .mission-hud,body[data-inspecting] #hud .health-hud,b
 
 #spirit-status{grid-column:1/-1;color:var(--gold);font-size:.7rem;line-height:1.25;white-space:pre-line;font-variant-numeric:tabular-nums}
 @media(pointer:coarse),(max-width:700px){#spirit-status{font-size:.6rem}}
+
+/* Compact recovery feedback inside the existing health HUD; no extra overlay. */
+#recovery-status{grid-column:1/-1;color:var(--danger);font-size:inherit;line-height:1.25;font-weight:700;font-variant-numeric:tabular-nums}

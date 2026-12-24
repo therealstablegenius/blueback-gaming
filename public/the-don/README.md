@@ -236,5 +236,23 @@ At the successful transition, trust rose from 50 to 56.004 (the existing +6 reco
 
 **Not executed:** the native terminal/checkout environment was unavailable, so the complete Node/Three.js rig suite, Chromium desktop/touch-emulated mobile role checks, physical devices and visual validation of recovery were not run in this pass. Reproduce the new groups with `node --test the-don-tests/recovery.test.mjs` and the full test set with `node --test the-don-tests/*.test.mjs` once the environment is restored. Next priority: execute the pending eye-tracking and companion recovery browser checks in both roles; inspect the downed/recovery presentation and head/neck/torso transitions before further visual work. Development branch only, no main merge or deployment.
 
+## Companion recovery navigation feedback — 2026-12-24
+
+The preceding recovery fix keeps the companion at zero HP until the existing 40 HP threshold is reached. However, the renderer still hides the downed character, the minimap retained its ordinary gold filled dot, the health HUD showed zero without any recovery progress, and the existing interaction hint could say to stay nearby even at four arena units, outside the actual three-unit radius.
+
+This isolated presentation increment adds a secondary text row inside the existing companion health HUD, a hollow coral minimap marker while downed (distinct by shape, not only color), and state-aware manual interaction guidance. At separation the row says “Move closer” and retains the accumulated percent; inside the existing radius it says “Recovering.” The row clears and the normal gold dot returns immediately on the successful update. The HP bar still shows actual HP; the percent is derived from the existing accumulator and cannot display 100% before the companion is active. The thresholds are shared with the core's existing recovery calculation; no changes to values, timing, movement, scoring, save schema, objective interaction priority or relationship awards. This is fictional interface feedback, not a physical injury model, a new 3D recovery animation, or real-world navigation.
+
+Observed against parent 5ed3a170 and revised source, using the actual `refreshHUD` and `doInteraction` function bodies with deterministic state plus DOM/Canvas test doubles in both roles:
+
+| State | Parent | Revised |
+|---|---|---|
+| 20/40 recovery, distance 4 | Zero HP, no recovery row, ordinary filled dot, generic proximity caption | Zero HP, “Move closer · 50%”, hollow marker and explicit direction to resume recovery |
+| 20/40 recovery, distance 2 | Zero HP, no progress indication | Zero HP, “Recovering · 50%”, stay-close hint |
+| Fully recovered | 40 HP | 40 HP, recovery row cleared, ordinary gold filled dot |
+
+**Actual verification:** 27/27 pure-JavaScript test groups passed in a V8 isolate (24 preceding core/character/humor/spirit/recovery groups plus three new recovery-presentation groups). The first new group tests all nine episodes in both playable roles (18 controlled fixtures), including the exact three-unit boundary, pause/resume at 27%, 99% immediately before completion, and transition to active. The other two groups exercise row visibility/text and marker shape/Canvas state restoration with test doubles. Both role fixtures reproduced the absent HUD/indistinguishable marker on the parent; actual revised HUD and interaction function bodies produced the expected text, marker and final cleared state on the same doubles. Three changed JavaScript module bodies parsed in the V8 isolate after adapting imports/exports and the browser-only import.meta URL for parsing. The compiled test harness is not the native Node test runner, a rendered browser or a visual QA review.
+
+**Not executed:** native terminal/checkout initialization was unavailable (environment handshake failed), so the full native Node/Three.js suite, Chromium desktop/mobile and physical-device checks were not run. Reproduce with `node --test the-don-tests/recovery-presentation.test.mjs` and `node --test the-don-tests/*.test.mjs` when the executor returns. The pending browser review should check the recovery cue and touch layout in both roles, the existing gaze and recovery checks, and distinguish the downed companion in the 3D arena itself, which remains unresolved in this increment. Development branch only; no main merge or deployment.
+
 ## Credits and boundaries
 Original Howard Rice Media / Blueback Gaming story and implementation. See campaign.js for factual biographical source links and separately labeled fictional dialogue. The titular public figure is not represented as actually having served in this fictional conflict. Enemies are machines in imaginary arenas. Existing games, backend and payment systems remain untouched.

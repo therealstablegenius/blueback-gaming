@@ -1,5 +1,6 @@
 // Deterministic, fictional sandbox simulation. Coordinates are arena units, not coordinates on Earth.
 export const SIZE=42, EXIT={x:0,z:-34}, START={x:0,z:31};
+export const COMPANION_RECOVERY_RANGE=3, COMPANION_RECOVERY_TARGET=40;
 export const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 export const distance=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
 export function rng(seed){let s=seed>>>0;return ()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296}}
@@ -29,11 +30,11 @@ export function step(s,dt,input={}){
  // Companion is an autonomous fictional squadmate: follows, engages machines, shields and revives.
  const allyTarget=nearEnemy(s,s.ally), toPlayer=distance(s.ally,s.player);
  if(s.ally.hp>0){s.ally.reviveProgress=0;if(toPlayer>3){const a=normalize(s.player.x-s.ally.x,s.player.z-s.ally.z);move(s,s.ally,a.x*8.5*dt,a.z*8.5*dt)}if(s.companionCd<=0&&allyTarget&&distance(s.ally,allyTarget)<32){shot(s,s.ally,allyTarget,'ally');s.companionCd=.65}}
- else if(toPlayer<3){
+ else if(toPlayer<COMPANION_RECOVERY_RANGE){
   // Keep the companion incapacitated while recovery accumulates. A positive
   // partial HP value previously re-enabled the active branch after one frame.
-  s.ally.reviveProgress=Math.min(40,(s.ally.reviveProgress??0)+dt*11);
-  if(s.ally.reviveProgress>=40){s.ally.hp=40;s.ally.reviveProgress=0;s.events.push('Companion recovered.')}
+  s.ally.reviveProgress=Math.min(COMPANION_RECOVERY_TARGET,(s.ally.reviveProgress??0)+dt*11);
+  if(s.ally.reviveProgress>=COMPANION_RECOVERY_TARGET){s.ally.hp=COMPANION_RECOVERY_TARGET;s.ally.reviveProgress=0;s.events.push('Companion recovered.')}
  }
  for(const o of s.objects){if(o.state==='following'){let d=distance(o,s.player);if(d>2.1){let v=normalize(s.player.x-o.x,s.player.z-o.z);move(s,o,v.x*8*dt,v.z*8*dt,.45)}if(distance(o,EXIT)<5){o.state='secured';s.progress++;s.score+=250;s.events.push('Survivor safe.')}}}
  for(const d of s.drones){if(d.hp<=0)continue;let target=s.episode.mode==='defend'&&s.rng()<.7?s.beacon:s.ally.hp>0&&distance(d,s.ally)<distance(d,s.player)?s.ally:s.player;const v=normalize(target.x-d.x,target.z-d.z),dd=distance(d,target);if(dd>8)move(s,d,v.x*4.1*dt,v.z*4.1*dt,.5);d.heading=Math.atan2(v.x,v.z);d.cool-=dt;if(d.cool<=0&&dd<27){enemyFire(s,d,target);d.cool=2+s.rng()*1.5}}
