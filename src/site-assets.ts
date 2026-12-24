@@ -25,6 +25,7 @@ export function siteRedirect(path: string, search = ''): string | null {
 export function siteAssetPath(path: string): string {
   const pages: Record<string,string> = {
     '/':'/index.html','/cabinet':'/cabinet.html','/room':'/room.html','/rtp':'/rtp.html','/trust':'/rtp.html',
+    '/sexchun8-radio':'/sexchun8-radio.html','/sexchun8-radio/':'/sexchun8-radio.html',
     '/admin':'/admin.html','/display':'/display.html','/pair':'/pair.html',
     '/casino-floor/':'/casino-floor/index.html'
   };
@@ -54,6 +55,7 @@ export function sitePagePolicy(path: string): string | undefined {
   if(path==='/the-don/mobility.html')return DON.replace("frame-ancestors 'none'","frame-ancestors 'self'");
   if(path==='/the-don/garden.html')return DON.replace("frame-src 'none'","frame-src https://www.youtube-nocookie.com");
   if(path==='/the-don/skyshield.html'||path==='/the-don/director-cam.html')return DON;
+  if(path==='/sexchun8-radio.html')return "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; frame-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'; media-src 'self' blob:";
   if(path==='/room.html')return ROOM;
   if(path==='/casino-floor/black-salt.html')return SEEN;
   if(path==='/casino-floor/bb-sight-worker.js')return SF_WORKER;

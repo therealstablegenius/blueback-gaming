@@ -1,0 +1,145 @@
+const $=id=>document.getElementById(id);
+const el=(tag,text)=>{const node=document.createElement(tag);if(text!==undefined)node.textContent=text;return node;};
+const state={queue:null,offset:0,monitor:true,kind:'request',loading:false,reviewing:false,adminKey:'',previewUrl:null};
+const displayTime=()=>Math.floor(Date.now()/1000)+state.offset;
+async function api(path,options={}){
+  const res=await fetch(path,{...options,cache:'no-store',credentials:'same-origin'});
+  let data;try{data=await res.json();}catch{throw Error('Station service unavailable. Please retry.');}
+  if(!res.ok)throw Error(typeof data.error==='string'?data.error:'Station service unavailable.');
+  return data;
+}
+function list(target,rows,format,empty){
+  const nodes=rows.map(row=>{const item=el('li');format(item,row);return item;});
+  target.replaceChildren(...(nodes.length?nodes:[el('li',empty)]));
+}
+let airId=null, activeAnnouncement=null;
+function renderQueue(){
+  if(!state.monitor||!state.queue)return;
+  const now=displayTime(),q=state.queue;
+  const all=[...(q.active?[q.active]:[]),...q.upcoming];
+  const active=all.find(x=>x.starts_at<=now&&x.ends_at>now);
+  if((active?.id||null)!==airId){
+    airId=active?.id||null;activeAnnouncement=active||null;
+    $('onair').replaceChildren(...(active?[el('strong',active.name),el('p',active.message)]:[el('span','No approved shout-out on air.')]));
+  }
+  list($('shout-list'),all.filter(x=>x.starts_at>now),(li,x)=>li.append(el('strong',x.name),el('div',x.message)),'No approved shout-outs waiting.');
+  list($('request-list'),q.requests,(li,x)=>li.append(el('strong',x.message)),'No approved requests waiting.');
+}
+async function refresh(){
+  if(state.loading)return;
+  state.loading=true;
+  try{
+    state.queue=await api('/api/radio/queue');
+    state.offset=state.queue.serverTime-Math.floor(Date.now()/1000);
+    $('connection').textContent='QUEUE CONNECTED';
+    renderQueue();
+  }catch(e){
+    $('connection').textContent='QUEUE OFFLINE · RETRYING';
+  }finally{state.loading=false;}
+}
+$('monitor').addEventListener('click',()=>{
+  state.monitor=!state.monitor;$('monitor').textContent=state.monitor?'Pause queue':'Resume queue';
+  $('monitor').setAttribute('aria-pressed',String(state.monitor));
+  if(state.monitor){renderQueue();refresh();}
+});
+$('refresh').addEventListener('click',refresh);
+let schedule=null;
+try{
+  // These modules provide schedule metadata only. The HTML opt-out prevents
+  // the game's existing radio from constructing its media player on this page.
+  const [{onAir,STATION_ARTIST_NAMES},{FEATURED_ARTIST_LINKS}]=await Promise.all([import('/casino-floor/sexchun8.js'),import('/casino-floor/bb-music.js')]);
+  schedule=onAir;
+  const root=$('lineup-content');const groups=new Map([['Existing rotation',STATION_ARTIST_NAMES]]);
+  for(const entry of FEATURED_ARTIST_LINKS){
+    const group=entry.feature||entry.region||'Other upcoming artists';
+    if(!groups.has(group))groups.set(group,[]);
+    groups.get(group).push(entry.name);
+  }
+  for(const [name,names] of groups){const section=el('section'),ul=el('ul');ul.className='artists';section.append(el('h3',name),ul);for(const a of names)ul.append(el('li',a));root.append(section);}
+  $('lineup-count').textContent=(STATION_ARTIST_NAMES.length+FEATURED_ARTIST_LINKS.length)+' ENTRIES';
+}catch{$('scheduled-artist').textContent='Schedule unavailable';$('lineup-content').textContent='Lineup is temporarily unavailable.';}
+let slot=null,scheduledName='Schedule unavailable';
+function tick(){
+  const d=new Date(displayTime()*1000);
+  $('kc-clock').textContent=d.toLocaleTimeString('en-US',{timeZone:'America/Chicago',hour:'numeric',minute:'2-digit'});
+  if(schedule){
+    const n=Math.floor(d.getTime()/240000);
+    if(n!==slot){slot=n;scheduledName=schedule(d.getTime()).name;}
+    const left=240-Math.floor(d.getTime()/1000)%240;$('slot-time').textContent='NEXT SLOT '+Math.floor(left/60)+':'+String(left%60).padStart(2,'0');
+  }
+  if(state.monitor)renderQueue();
+  const a=state.monitor&&activeAnnouncement;
+  $('source-label').textContent=a?'APPROVED SHOUT-OUT':'STATION SCHEDULE';
+  $('scheduled-artist').textContent=a?a.name+': '+a.message:scheduledName;
+}
+const dialog=$('submit-dialog');
+let opener=null;
+function openForm(kind,button){
+  state.kind=kind;opener=button;$('submit-form').reset();$('submit-status').textContent='';
+  $('form-title').textContent=kind==='request'?'Request a song':'Send a shout-out';
+  $('message-label').textContent=kind==='request'?'Artist and song title':'Your shout-out';
+  $('form-intro').textContent=kind==='request'?'Send a song request to the DJ.':'Send a message for the station’s approved announcement queue.';
+  $('message').maxLength=kind==='request'?160:200;$('link-field').hidden=kind!=='request';
+  $('request-link').disabled=kind!=='request';dialog.showModal();$('listener').focus();
+}
+$('request-open').addEventListener('click',()=>openForm('request',$('request-open')));
+$('shout-open').addEventListener('click',()=>openForm('shoutout',$('shout-open')));
+$('form-close').addEventListener('click',()=>dialog.close());
+dialog.addEventListener('close',()=>opener?.focus());
+$('submit-form').addEventListener('submit',async e=>{
+  e.preventDefault();if($('send').disabled)return;$('send').disabled=true;
+  $('submit-status').textContent='Sending…';
+  try{
+    const data=await api('/api/radio/queue',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:state.kind,name:$('listener').value,message:$('message').value,url:state.kind==='request'?$('request-link').value:''})});
+    $('submit-status').textContent='Received! Your '+(data.kind==='request'?'request':'shout-out')+' is in the DJ review queue.';
+    $('submit-form').reset();
+    await refresh();
+  }catch(e){$('submit-status').textContent=e.message;}finally{$('send').disabled=false;}
+});
+function clearPreview(){
+  $('preview').pause();$('preview').removeAttribute('src');$('preview').load();$('preview').hidden=true;
+  if(state.previewUrl)URL.revokeObjectURL(state.previewUrl);state.previewUrl=null;$('local-audio').value='';$('clear-preview').hidden=true;
+}
+$('local-audio').addEventListener('change',()=>{
+  const file=$('local-audio').files[0];if(!file)return;
+  if(state.previewUrl){$('preview').pause();URL.revokeObjectURL(state.previewUrl);}
+  state.previewUrl=URL.createObjectURL(file);$('preview').src=state.previewUrl;$('preview').hidden=false;$('clear-preview').hidden=false;
+});
+$('clear-preview').addEventListener('click',clearPreview);
+window.addEventListener('pagehide',()=>{if(state.previewUrl){URL.revokeObjectURL(state.previewUrl);state.previewUrl=null;}});
+function lock(){state.adminKey='';$('dj-key').value='';$('dj-rows').replaceChildren();$('dj-close').hidden=true;$('dj-refresh').hidden=true;}
+$('dj-close').addEventListener('click',()=>{lock();$('dj-status').textContent='DJ inbox locked.';});
+$('dj-refresh').addEventListener('click',()=>{if(!state.reviewing)loadDJ();});
+async function loadDJ(){
+  const key=state.adminKey;if(!key)return;
+  try{
+    const r=await api('/api/admin/radio/queue',{headers:{'x-admin-key':key}});
+    if(state.adminKey!==key)return;
+    const rows=r.rows.map(row=>{
+      const item=el('article');item.className='review-row';
+      item.append(el('strong',row.kind==='request'?'Song request':'Shout-out'),el('p',row.name+': '+row.message),el('p','Status: '+row.status));
+      if(row.url)item.append(el('p','Submitted link: '+row.url));
+      const actions=el('div');actions.className='actions';
+      for(const action of row.status==='pending'?['approve','reject']:row.status==='approved'?['remove']:[]){
+        const b=el('button',action[0].toUpperCase()+action.slice(1));b.type='button';
+        b.addEventListener('click',()=>review(row.id,action));actions.append(b);
+      }
+      item.append(actions);return item;
+    });
+    $('dj-rows').replaceChildren(...(rows.length?rows:[el('p','No submissions yet.')]));
+    $('dj-status').textContent=r.rows.filter(x=>x.status==='pending').length+' awaiting review';$('dj-close').hidden=false;$('dj-refresh').hidden=false;
+  }catch(e){lock();$('dj-status').textContent=e.message;}
+}
+async function review(id,action){
+  if(state.reviewing||!state.adminKey)return;state.reviewing=true;
+  $('dj-rows').querySelectorAll('button').forEach(b=>b.disabled=true);
+  try{
+    await api('/api/admin/radio/queue',{method:'POST',headers:{'Content-Type':'application/json','x-admin-key':state.adminKey},body:JSON.stringify({id,action})});
+    await loadDJ();await refresh();
+  }catch(e){$('dj-status').textContent=e.message;}
+  finally{state.reviewing=false;$('dj-rows').querySelectorAll('button').forEach(b=>b.disabled=false);}
+}
+$('dj-form').addEventListener('submit',e=>{e.preventDefault();state.adminKey=$('dj-key').value;$('dj-key').value='';loadDJ();});
+refresh();tick();setInterval(tick,1000);
+setInterval(()=>{if(!document.hidden&&state.monitor)refresh();},5000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&state.monitor)refresh();});

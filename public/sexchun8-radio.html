@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#131119"><meta name="sx8-directory-only" content="true">
+<title>SEXCHUN8 RADIO · Blueback Gaming</title><link rel="icon" href="/icon-192.png"><link rel="stylesheet" href="/sexchun8-radio.css">
+<script type="module" src="/sexchun8-radio.js"></script></head><body>
+<header><a class="brand" href="/">BLUEBACK <span>GAMING</span></a><nav aria-label="Radio navigation"><a href="/">Games</a><a class="selected" href="/sexchun8-radio" aria-current="page">Radio</a><a href="#lineup">Lineup</a></nav></header>
+<main>
+<div class="intro"><div><p class="eyebrow">THE MANDINGO WAVE</p><h1>SEXCHUN8 RADIO</h1><p>Every world. One frequency.</p></div><div class="smalltag" id="connection" role="status">Connecting to station queue…</div></div>
+<section class="boombox" aria-label="SEXCHUN8 radio player">
+<div class="handle" aria-hidden="true"></div>
+<div class="bb-top" aria-hidden="true"><span>SEXCHUN<span class="eight">8</span></span><span>STEREO / KC · STL · OK</span></div>
+<div class="bb-face">
+<div class="speaker" aria-hidden="true"><div class="speaker-rim"><div class="speaker-inner"><span></span></div></div><div class="tweeter"></div></div>
+<div class="console">
+<div class="display">
+<p class="screen-label" id="source-label">STATION SCHEDULE</p><h2 id="scheduled-artist">Loading lineup…</h2>
+<div class="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<div class="display-footer"><span id="slot-time">—</span><span>KC TIME <span id="kc-clock">—</span></span></div>
+</div>
+<div class="cassette" aria-hidden="true"><div class="reel"></div><div class="tape-window"></div><div class="reel"></div></div>
+<div class="player-actions"><button id="monitor" type="button" aria-pressed="true">Pause queue</button><button id="refresh" type="button">Refresh</button></div>
+<div class="bb-foot"><span class="dial" aria-hidden="true"></span><span>8 CHANNEL · DIGITAL</span><span class="dial" aria-hidden="true"></span></div>
+</div>
+<div class="speaker right" aria-hidden="true"><div class="speaker-rim"><div class="speaker-inner"><span></span></div></div><div class="tweeter"></div></div>
+</div>
+<p class="sound-note">Station schedule and live approved announcements. New music airplay requires authorized audio; this booth does not auto-play submitted links.</p>
+<div class="local-preview"><label for="local-audio">Preview your authorized audio file (only on this device)</label><input id="local-audio" type="file" accept="audio/*"><audio id="preview" controls hidden preload="none"></audio><button id="clear-preview" type="button" hidden>Clear preview</button></div>
+</section>
+<div class="action-strip"><button class="primary" id="request-open" type="button">Request a song <span aria-hidden="true">＋</span></button><button class="primary secondary" id="shout-open" type="button">Send a shout-out <span aria-hidden="true">＋</span></button></div>
+<section class="queues" aria-label="Station queues">
+<article class="panel shout-panel"><div class="panel-title"><h2>On-air shout-outs</h2><span class="tag">APPROVED ONLY</span></div><div class="onair" id="onair" aria-live="polite">No approved shout-out on air.</div><h3>Up next</h3><ol id="shout-list" class="queue-list"><li>Loading queue…</li></ol></article>
+<article class="panel"><div class="panel-title"><h2>Request queue</h2><span class="tag">DJ REVIEW</span></div><p>Approved listener requests. Links stay in the DJ inbox until reviewed; approvals do not enable airplay.</p><ol id="request-list" class="queue-list"><li>Loading queue…</li></ol></article>
+</section>
+<section id="lineup" class="panel lineup"><div class="panel-title"><h2>Artist lineup</h2><span class="tag" id="lineup-count">—</span></div><div id="lineup-content"></div></section>
+<section class="panel dj"><h2>DJ booth</h2><p>Station operators can review submissions with their existing Blueback admin key. Keys are not saved in this page.</p>
+<form id="dj-form"><label for="dj-key">Admin key</label><div class="dj-login"><input type="password" id="dj-key" autocomplete="off" required maxlength="512"><button type="submit">Open inbox</button><button type="button" id="dj-refresh" hidden>Refresh inbox</button><button type="button" id="dj-close" hidden>Lock inbox</button></div></form><p id="dj-status" role="status"></p><div id="dj-rows"></div></section>
+</main><footer><span>HOWARD RICE MEDIA</span><a href="/">Return to Blueback Gaming</a></footer>
+<dialog id="submit-dialog"><form id="submit-form"><div class="panel-title"><h2 id="form-title">Request a song</h2><button type="button" id="form-close" aria-label="Close">Close</button></div><p id="form-intro">Send the artist and song to the station DJ.</p><label for="listener">Your on-air name (optional)</label><input id="listener" maxlength="48" placeholder="Listener"><label for="message" id="message-label">Artist and song title</label><textarea id="message" maxlength="160" required rows="3"></textarea><div id="link-field"><label for="request-link">Music service link (optional)</label><input id="request-link" type="url" maxlength="600" placeholder="https://…"></div><p class="hint">Submissions are reviewed before public display. Do not include private contact information.</p><button class="primary" id="send" type="submit">Send to DJ queue</button><p id="submit-status" role="status"></p></form></dialog>
+</body></html>

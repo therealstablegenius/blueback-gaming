@@ -1,5 +1,6 @@
 import {Casino} from './casino.ts';
 import {StageQueue,StageFault,readStageBody} from './stage.ts';
+import {RadioQueue,RadioFault} from './radio-queue.ts';
 import {RELEASE,NODE_SCHEMA,telemetryValid} from './fleet.ts';
 import {DEFAULT_SETTINGS,validateSettings} from './settings.ts';
 import {RULES,MATH,spin,rulesHash,sha256,freshSeed,fromHex,PROGRESSIVE_POLICY,hex} from './slot-engine.ts';
@@ -41,6 +42,8 @@ export const SECURITY={'Cache-Control':'no-store','X-Content-Type-Options':'nosn
 function reply(data:any,status=200,headers:Record<string,string>={}){return new Response(JSON.stringify(data),{status,headers:{...SECURITY,'Content-Type':'application/json; charset=utf-8',...headers}});}
 
 export class MachineCore{
+ private radioInbox?:RadioQueue;
+ radio(){return this.radioInbox??=new RadioQueue(this.db);}
  db:Store; adminKey:string|undefined; oracle:OracleConfig; oracleAccount:string; casino:Casino; stage:StageQueue;
  constructor(db:Store,adminKey?:string,oracle:OracleConfig={}){
   this.db=db;this.adminKey=typeof adminKey==='string'&&adminKey.length>=32?adminKey:undefined;
@@ -334,6 +337,8 @@ export class MachineCore{
   const expected=await sha256(this.adminKey!),received=await sha256(raw);let mismatch=0;for(let i=0;i<expected.length;i++)mismatch|=expected.charCodeAt(i)^received.charCodeAt(i);ensure(mismatch===0,401,'Unauthorized');
   this.limit('admin',60);
   if(req.method==='POST'||req.method==='PUT')ensure(req.headers.get('origin')===new URL(req.url).origin,403,'Same-origin request required');
+  if(req.method==='GET'&&path==='/api/admin/radio/queue')return reply(this.radio().adminView(NOW()));
+  if(req.method==='POST'&&path==='/api/admin/radio/queue')return reply(this.radio().review(await readBody(req),NOW()));
   if(req.method==='GET'&&path==='/api/admin/stage/queue')return reply(this.stage.read());
   if(req.method==='PUT'&&path==='/api/admin/stage/queue'){try{return reply(this.stage.write(await readStageBody(req),NOW()));}catch(e){if(e instanceof StageFault)return reply({error:e.message},(e as any).status||400);throw e;}}
   if(req.method==='GET'&&path==='/api/admin/fleet')return reply(this.fleet(new URL(req.url).searchParams.get('after')||''));
@@ -378,6 +383,17 @@ export class MachineCore{
     const pick=this.casino.opening?await this.casino.opening(n,mood):-1;
     return reply({pick,source:pick>=0?'ezmerelda':'shuffle'});
    }
+   if(path==='/api/radio/queue'){
+    const ip=req.headers.get('CF-Connecting-IP')||'local';
+    if(req.method==='GET'){this.limit('stage:radio:'+await sha256(ip),30);return reply(this.radio().publicView(NOW()));}
+    if(req.method==='POST'){
+     ensure(req.headers.get('origin')===new URL(req.url).origin,403,'Same-origin request required');
+     this.limit('stage:radio-submit:'+await sha256(ip),12);
+     const data=await readBody(req);
+     return reply(this.radio().submit(data,await sha256('sx8:'+ip),NOW()),201);
+    }
+    return reply({error:'Method not allowed'},405);
+   }
    if(req.method==='GET'&&path==='/api/stage/queue'){const ip=req.headers.get('CF-Connecting-IP')||'local';this.limit('stage:'+await sha256(ip),90);return reply({...this.stage.read(),serverTime:NOW()});}
    if(req.method==='POST')ensure(req.headers.get('origin')===new URL(req.url).origin,403,'Same-origin request required');
    if(req.method==='POST'&&path==='/fleet/pair')return await this.pairNode(req);
@@ -399,6 +415,6 @@ export class MachineCore{
    if(req.method==='POST'&&path==='/demo/deposit'){const data=await readBody(req);keys(data,['amountCredits']);return reply(this.add(id!,idem(req),integer(data.amountCredits,MIN_ADD,MAX_ADD)));}
    if(req.method==='POST'&&path==='/request-payout'){const data=await readBody(req);keys(data,['amountCredits']);return reply(this.payout(id!,idem(req),integer(data.amountCredits,MIN_CASHOUT,MAX)),202);}
    return reply({error:'Not found'},404);
-  }catch(error){if(error instanceof Fault)return reply({error:error.message},error.status);console.error('Machine request failed',error instanceof Error?error.name:'unknown');return reply({error:'Internal error; retry with the same request key'},500);}
+  }catch(error){if(error instanceof Fault||error instanceof RadioFault)return reply({error:error.message},error.status);console.error('Machine request failed',error instanceof Error?error.name:'unknown');return reply({error:'Internal error; retry with the same request key'},500);}
  }
 }
