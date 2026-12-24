@@ -1492,7 +1492,7 @@ Draw calls and triangles are the same as main in every measured frame, except th
 **What still looks fake.**
 
 - **Hands do not close.** They lie palm down on the grips, because the hands have no finger bones. Close up, the fingers are open and the wrists sit slightly behind the bar.
-- Close up, a patch of skin about the size of a coin shows through the shirt at his left shoulder when his arms reach forward. It cannot be made out from the normal camera.
+- Close up, a patch of skin about the size of a coin shows through the shirt at his left shoulder when his arms reach forward. It cannot be made out from the normal camera. (Correction, later the same day: it can, in day fights. Fixed in the [hands round](graphics-evidence/2026-12-23-hands/README.md).)
 - At a standstill he keeps both feet on the pegs; nobody holds the motorcycle up.
 - The night outline is a small help. His trousers are still dark on a dark road, most of all on the motorcycle, away from the street lamps.
 - **The car, truck and plane look almost the same in normal play:** the camera is behind them and the windows are dark. The change there is that no legs hang out underneath.
@@ -1504,3 +1504,27 @@ Draw calls and triangles are the same as main in every measured frame, except th
 Not tested: physical phones, real graphics cards, frame rate, rain or snow.
 
 **Next target.** Finger bones, for closed hands on the bars and real fists.
+
+## December 23, 2026 CST — She Devil: closed hands and a clean shoulder
+
+[Matched pictures, cost, the list of games and limits](graphics-evidence/2026-12-23-hands/README.md). Real fists in the fights and hands closed on the motorcycle bars. The dark marks at the shoulders are gone. Clearly better close up, modestly better in phone fights from the normal camera, hard to notice on the motorcycle or on desktop, no visible change elsewhere. 22 scripted runs match main exactly on 15,360 steps. No other game changes.
+
+Draw calls are the same in every measured picture. Phone fight: 70,613 → 69,034 triangles. About 10 KB more code to download, or 4 KB compressed. No body file changes.
+
+**Scores M/G/L/A/C/I/UI/P/R (0–4/U):** 2/2/1/2/2/2/2/U/2 → 2/2/1/2/2/2/2/U/2. Two faults are gone, but too small on screen to move a score a whole point. The others are carried over, not judged again.
+
+**What still looks fake.**
+
+- From the normal phone camera a fist is only a few pixels wide. The change is easy to see in day fights, faint at night, and hard to see on a desktop screen without zooming in.
+- On the motorcycle the camera is behind him, so the grip shows mostly close up. His sleeve covers most of the back of the hand.
+- The car, truck, boat and plane look the same as before in normal play.
+- Running hands are the same relaxed hands as before.
+- Each hand has one fist and one grip shape. Fingers do not move separately, and hands do not press against what they touch.
+- In a clinch, arms and fists still pass through each other, and a punch goes to where the head is, not to the surface of the face.
+- Phones using the light figure (`?quality=low`, data saver, or a failed download) keep the old block hands.
+- If only the new hands file fails to load, the old hands and the shoulder marks come back.
+- The two brothers still hold nothing while driving their pickup. Delilah is unchanged.
+
+Not tested: physical phones, real graphics cards, frame rate, rain or snow. The fallbacks were looked at on a phone-sized screen, not compared step by step.
+
+**Next target.** Something larger on screen than hands. Lighting has the lowest score.

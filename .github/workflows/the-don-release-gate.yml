@@ -20,6 +20,19 @@ jobs:
       - run: npm run test:release
       - run: npm run test:saas
   the-don:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - suite: campaign
+            browser_tests: release_routes_browser browser_smoke cave_entrance_browser
+          - suite: equipment
+            browser_tests: arsenal_browser arsenal_model_browser mobility_links_browser
+          - suite: vehicles
+            browser_tests: mobility_browser
+          - suite: detail-and-hub
+            browser_tests: mobility_lod_browser skyshield_browser garden_browser
+    name: THE DON browser (${{ matrix.suite }})
     runs-on: ubuntu-latest
     timeout-minutes: 50
     steps:
@@ -32,7 +45,8 @@ jobs:
           python-version: '3.12'
       - run: npm install
       - run: npm run build:casino
-      - run: |
+      - if: matrix.suite == 'campaign'
+        run: |
           mkdir -p public/casino-floor
           cp dist-casino/casino-floor/{three.module.js,game-input.js} public/casino-floor/
           node --test the-don-tests/*.test.mjs
@@ -40,6 +54,8 @@ jobs:
           python -m pip install playwright
           python -m playwright install --with-deps chromium
       - name: Browser regressions against built assets
+        env:
+          BROWSER_TESTS: ${{ matrix.browser_tests }}
         run: |
           export PORT=8784
           export CASINO_ASSETS_DIR="$PWD/dist-casino"
@@ -52,6 +68,6 @@ jobs:
             sleep 1
           done
           curl -fsS "$THE_DON_BASE_URL" >/dev/null
-          for test in release_routes_browser browser_smoke cave_entrance_browser arsenal_browser arsenal_model_browser mobility_links_browser mobility_browser mobility_lod_browser skyshield_browser garden_browser; do
+          for test in $BROWSER_TESTS; do
             python "the-don-tests/$test.py"
           done

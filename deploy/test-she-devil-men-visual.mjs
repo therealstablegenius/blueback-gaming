@@ -14,7 +14,7 @@ const CASES = (process.env.CASES || 'foot-night,foot-day,fight-night,fight-day,l
 for (const [prof, w, h, mobile] of [['desktop', 1280, 720, false], ['phone', 390, 844, true]]) for (const c of CASES) for (const [ver, b] of Object.entries(builds)) {
   if (process.env.ONLY && process.env.ONLY !== prof) continue; const [kind, sky] = c.split('-'), tag = `${prof}-${c}-${ver}`;
   const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 1, isMobile: mobile, hasTouch: mobile, serviceWorkers: 'block' }), p = await ctx.newPage(), errors = [], files = {}; p.setDefaultTimeout(180000);
-  p.on('pageerror', (e) => errors.push(e.message)); p.on('console', (m) => { if (/WebGLProgram|shader error|VALIDATE_STATUS|Skinned humans|motion unavailable/i.test(m.text())) errors.push(m.text().slice(0, 300)); });
+  p.on('pageerror', (e) => errors.push(e.message)); p.on('console', (m) => { if (/WebGLProgram|shader error|VALIDATE_STATUS|Skinned humans|motion unavailable|Hand shapes unavailable/i.test(m.text())) errors.push(m.text().slice(0, 300)); });
   p.on('response', async (r) => { if (r.url().startsWith(b.origin) && r.status() === 200) { const z = await r.request().sizes().catch(() => null); if (z) files[new URL(r.url()).pathname] = z.responseBodySize; } });
   await ctx.addInitScript(() => { let seed = 731992, n = 0; window.__calls = () => n; let u = 9; window.__uuid = () => (u = (Math.imul(u, 1664525) + 1013904223) >>> 0) / 4294967296; Math.random = () => { n++; return (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296; };
     const real = performance.now.bind(performance), raf = window.requestAnimationFrame.bind(window), later = window.setTimeout.bind(window); let q = [], T = null, timers = [];
