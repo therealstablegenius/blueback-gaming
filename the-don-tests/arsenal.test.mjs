@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {ARSENAL,UTILITY,itemFor,readLoadout,writeLoadout,utilityStatus,useUtility,utilityGuide,vehicleOperationHref} from '../public/the-don/arsenal.js';
+import {ARSENAL,UTILITY,itemFor,readLoadout,writeLoadout,utilityStatus,useUtility,utilityAvailability,utilityGuide,vehicleOperationHref} from '../public/the-don/arsenal.js';
 import {FLEET} from '../public/the-don/mobility-core.js';
 import {EPISODES} from '../public/the-don/campaign.js';
 import {createRun,step,triggerShield,START,EXIT} from '../public/the-don/game-core.js';
@@ -130,4 +130,45 @@ test('catalog is a one-to-one projection of all playable fleet IDs and preserves
   assert.equal(vehicleOperationHref('deepwatch','invalid',ep),'./mobility.html?vehicle=deepwatch&role=ally&episode=1');
  }
  assert.equal(ARSENAL.filter(item=>item.ready==='concept').length,18);
+});
+
+test('shared utility readiness is read-only, agrees with blocked activation, and changes with mission context',()=>{
+ const deny=(s,code,reason)=>{
+  const before=JSON.stringify(s);
+  const a=utilityAvailability(s);
+  assert.equal(a.available,false);assert.equal(a.code,code);assert.equal(a.reason,reason);
+  assert.deepEqual(useUtility(s),{ok:false,reason});assert.equal(JSON.stringify(s),before);
+ };
+ const ready=(s,code='ready')=>{
+  const before=JSON.stringify(s);assert.equal(utilityAvailability(s).available,true);
+  assert.equal(utilityAvailability(s).code,code);assert.equal(JSON.stringify(s),before);
+ };
+ for(const ep of EPISODES)for(const role of ['don','ally']){
+  const run=id=>createRun(ep,role,'runner',id);
+  const heal=run('mender');deny(heal,'no-injury','No injured teammate in reach.');
+  heal.ally.hp=50;heal.ally.x=30;deny(heal,'no-injury','No injured teammate in reach.');
+  heal.ally.x=3;heal.ally.z=33;ready(heal);assert.ok(useUtility(heal).ok);
+  deny(heal,'cooldown','Utility recharging.');heal.time=20;ready(heal);
+  const tie=run('mender');tie.player.hp=tie.ally.hp=60;ready(tie);assert.ok(useUtility(tie).ok);
+  assert.equal(tie.player.hp,85);assert.equal(tie.ally.hp,60);
+  const relay=run('whisper');deny(relay,'full-shield','Shield energy is already full.');
+  relay.shield=65;ready(relay);assert.ok(useUtility(relay).ok);
+  for(const id of ['echo','harbor']){
+   const field=run(id);triggerShield(field);deny(field,'field-active','Protective field already active.');
+   field.shieldActive=0;ready(field);assert.ok(useUtility(field).ok);
+  }
+  const supply=run('supply');Object.assign(supply.player,{x:0,z:0});
+  deny(supply,'supply-range','Supply Loom: move to Staging pad.');
+  Object.assign(supply.player,START);ready(supply);assert.ok(useUtility(supply).ok);
+  const glyph=run('glyph');glyph.inventory.charges=1;ready(glyph);assert.ok(useUtility(glyph).ok);
+  assert.equal(glyph.inventory.charges,0);ready(glyph,'matching');
+  glyph.time=21;deny(glyph,'empty','No charges remaining.');
+  for(const id of ['iris','glimpse','lifeline']){
+   const s=run(id);ready(s);s.status='paused';deny(s,'inactive','Utility unavailable.');
+   s.status='playing';s.inventory.charges=0;deny(s,'empty','No charges remaining.');
+   s.inventory.charges=1;s.status='complete';deny(s,'inactive','Utility unavailable.');
+  }
+ }
+ assert.equal(utilityAvailability(null).code,'inactive');
+ assert.equal(utilityAvailability({status:'playing',inventory:{id:'invalid'}}).code,'inactive');
 });

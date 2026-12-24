@@ -98,3 +98,42 @@ test('catalog handlers equip, search, combine filters, release preview and prese
   assert.equal(ui.selection('ally'),'iris');assert.match(description.textContent,/local saving is unavailable/);
  }finally{if(previous===undefined)delete globalThis.document;else globalThis.document=previous}
 });
+
+import {createRun,triggerShield} from '../public/the-don/game-core.js';
+import {EPISODES} from '../public/the-don/campaign.js';
+test('HUD exposes contextual readiness, preserves input labels, and clears stale hints as the game state changes',()=>{
+ const previous=globalThis.document;
+ globalThis.document={createElement:t=>new Element(t)};
+ try{
+  const wrapper=new Element(),select=new Element('select'),description=new Element(),catalogToggle=new Element('button'),catalog=new Element(),status=new Element(),guide=new Element(),action=new Element('button'),previewButton=new Element('button');
+  wrapper.append(select,description,catalogToggle,catalog,previewButton);
+  const messages=[];
+  const ui=createArsenalUI({select,description,catalogToggle,catalog,status,guide,action,storage:null,onPreview:()=>{},onClosePreview:()=>{},onMessage:m=>messages.push(m),previewButton});
+  assert.equal(action.getAttribute('aria-describedby'),'utility-status utility-guide');
+  for(const role of ['don','ally']){
+   const run=id=>createRun(EPISODES[0],role,'runner',id);
+   const expect=(s,disabled,hint,title)=>{
+    ui.update(s);
+    assert.equal(action.getAttribute('aria-disabled'),String(disabled));
+    assert.equal(guide.textContent,hint);assert.equal(action.title,title);
+   };
+   const heal=run('mender');
+   expect(heal,true,'Needs an injured teammate in reach.','No injured teammate in reach.');
+   assert.equal(ui.activate(heal).ok,false);assert.equal(messages.at(-1),'No injured teammate in reach.');
+   heal.ally.hp=60;expect(heal,false,'','');assert.ok(ui.activate(heal).ok);
+   assert.equal(action.getAttribute('aria-disabled'),'true');assert.equal(action.title,'Utility recharging.');
+   assert.match(status.textContent,/2\/3 · 20s/);assert.equal(guide.textContent,'');
+   const relay=run('whisper');expect(relay,true,'Shield reserve full.','Shield energy is already full.');
+   relay.shield=80;expect(relay,false,'','');assert.ok(ui.activate(relay).ok);
+   const field=run('harbor');triggerShield(field);expect(field,true,'Protective field active.','Protective field already active.');
+   field.shieldActive=0;expect(field,false,'','');assert.ok(ui.activate(field).ok);
+   const glyph=run('glyph');assert.ok(ui.activate(glyph).ok);
+   assert.equal(action.getAttribute('aria-disabled'),'false');assert.equal(action.title,'');
+   assert.equal(action.textContent,'Match glyph · V');assert.match(guide.textContent,/Target:/);
+   const supply=run('supply');ui.update(supply);
+   assert.equal(action.getAttribute('aria-disabled'),'false');assert.equal(action.textContent,'Deliver supplies · V');
+   supply.player.x=30;ui.update(supply);assert.equal(action.getAttribute('aria-disabled'),'true');assert.match(guide.textContent,/Staging pad/);
+   const iris=run('iris');expect(iris,false,'','');assert.equal(action.textContent,'Utility · V');
+  }
+ }finally{if(previous===undefined)delete globalThis.document;else globalThis.document=previous}
+});

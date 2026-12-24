@@ -157,9 +157,36 @@ function boundedDirection(from,to){
   if(Math.hypot(dx,dz)<1)return 'here';
   return ['N','NE','E','SE','S','SW','W','NW'][((Math.round(Math.atan2(dx,-dz)/(Math.PI/4))%8)+8)%8];
 }
+// Shared read-only readiness contract: the HUD and activation path use the
+// same rules so a contextual restriction cannot look like an available charge.
+function healingTarget(s){
+  const {player,ally}=s;
+  const playerEligible=player.hp>0&&player.hp<100;
+  const allyEligible=ally.hp>0&&ally.hp<100&&distance(player,ally)<=5;
+  if(playerEligible&&(!allyEligible||player.hp<=ally.hp))return player;
+  return allyEligible?ally:null;
+}
+export function utilityAvailability(s){
+  const inv=s?.inventory,item=itemFor(inv?.id);
+  const blocked=(code,reason,hint='')=>({available:false,code,reason,hint});
+  if(s?.status!=='playing'||!item||item.ready!=='utility')return blocked('inactive','Utility unavailable.');
+  // Starting a puzzle consumes a charge; matching its symbols does not.
+  if(item.effect==='glyph'&&glyphState(s))return {available:true,code:'matching',reason:'',hint:''};
+  if(inv.charges<=0)return blocked('empty','No charges remaining.');
+  if(s.time<inv.nextAt)return blocked('cooldown','Utility recharging.');
+  if(item.effect==='heal'&&!healingTarget(s))return blocked('no-injury','No injured teammate in reach.','Needs an injured teammate in reach.');
+  if(item.effect==='relay'&&s.shield>=100)return blocked('full-shield','Shield energy is already full.','Shield reserve full.');
+  if((item.effect==='barrier'||item.effect==='decoy')&&s.shieldActive>0)return blocked('field-active','Protective field already active.','Protective field active.');
+  if(item.effect==='supply'){
+    const supply=nextSupply(s);
+    if(!supply?.inRange)return blocked('supply-range',supply?.name?'Supply Loom: move to '+supply.name+'.':'Both relief deliveries complete.');
+  }
+  return {available:true,code:'ready',reason:'',hint:''};
+}
 export function useUtility(s) {
-  const inv=s.inventory,item=itemFor(inv?.id);
-  if(s.status!=='playing'||!item||item.ready!=='utility')return {ok:false,reason:'Utility unavailable.'};
+  const readiness=utilityAvailability(s);
+  if(!readiness.available)return {ok:false,reason:readiness.reason};
+  const inv=s.inventory,item=itemFor(inv.id);
   // A live puzzle continues even when its last starting charge was spent.
   // The remaining cooldown blocks a new puzzle, not matching symbols in this one.
   const glyph=item.effect==='glyph'?glyphState(s):null;
@@ -173,18 +200,12 @@ export function useUtility(s) {
     }
     return {ok:true,reason:'Glyph Key: '+inv.effect.matched+'/3 symbols matched.'};
   }
-  if(inv.charges<=0)return {ok:false,reason:'No charges remaining.'};
-  if(s.time<inv.nextAt)return {ok:false,reason:'Utility recharging.'};
   let message='',effect=null;
   if(item.effect==='heal'){
-    const candidates=[s.player,...(distance(s.player,s.ally)<=5?[s.ally]:[])].filter(p=>p.hp>0&&p.hp<100).sort((a,b)=>a.hp-b.hp);
-    if(!candidates.length)return {ok:false,reason:'No injured teammate in reach.'};
-    candidates[0].hp=Math.min(100,candidates[0].hp+25);message='Mender Pod: teammate restored.';
+    const target=healingTarget(s);target.hp=Math.min(100,target.hp+25);message='Mender Pod: teammate restored.';
   }else if(item.effect==='relay'){
-    if(s.shield>=100)return {ok:false,reason:'Shield energy is already full.'};
     s.shield=Math.min(100,s.shield+30);message='Whisper Bead: shield reserve restored.';
   }else if(item.effect==='barrier'||item.effect==='decoy'){
-    if(s.shieldActive>0)return {ok:false,reason:'Protective field already active.'};
     s.shieldActive=item.effect==='barrier'?3:1.5;message=item.name+': protective shimmer active.';
     effect={kind:item.effect,until:s.time+s.shieldActive};
   }else if(item.effect==='scan'){
@@ -198,7 +219,6 @@ export function useUtility(s) {
     message='Glyph Key: match the target when it appears on the dial.';
   }else if(item.effect==='supply'){
     const supply=nextSupply(s);
-    if(!supply?.inRange)return {ok:false,reason:supply?.name?'Supply Loom: move to '+supply.name+'.':'Both relief deliveries complete.'};
     inv.deliveries.push(supply.target);s.score+=75;
     message='Supply Loom: '+supply.name+' supplied · +75 points.';
   }else if(item.effect==='guide'){

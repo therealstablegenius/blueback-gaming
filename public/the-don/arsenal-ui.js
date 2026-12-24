@@ -1,5 +1,5 @@
 import {MODEL_IDS} from './arsenal-models.js';
-import {ARSENAL,UTILITY,itemFor,readLoadout,writeLoadout,utilityStatus,utilityGuide,useUtility,vehicleOperationHref,catalogMatches,validUtility} from './arsenal.js';
+import {ARSENAL,UTILITY,itemFor,readLoadout,writeLoadout,utilityStatus,utilityGuide,utilityAvailability,useUtility,vehicleOperationHref,catalogMatches,validUtility} from './arsenal.js';
 export function createArsenalUI({select,description,catalogToggle,catalog,status,guide,action,storage,onMessage,onPreview,onClosePreview,previewButton}) {
   const loadout=readLoadout(storage);
   let role='ally',episode=1;
@@ -7,6 +7,7 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
   for(const item of UTILITY){const option=document.createElement('option');option.value=item.id;option.textContent=item.name+' · '+item.domain;select.append(option)}
   const equipButtons=new Map();
   description.setAttribute('aria-live','polite');
+  action.setAttribute('aria-describedby','utility-status utility-guide');
   function describe(saved=true){
     const item=itemFor(select.value);
     description.textContent=item.description+' '+item.charges+' charges · '+item.cooldown+'s recharge.'+(saved?'':' Selection is available this session; local saving is unavailable.');
@@ -94,15 +95,18 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
   function update(s){
     const u=utilityStatus(s);
     if(!u)return;
-    const item=itemFor(u.id),cool=Math.ceil(u.cooldown);
+    const item=itemFor(u.id),cool=Math.ceil(u.cooldown),readiness=utilityAvailability(s);
     const label=item.name+' · '+u.charges+'/'+item.charges+(cool?' · '+cool+'s':'');
     if(status.textContent!==label)status.textContent=label;
-    const text=utilityGuide(s);if(guide.textContent!==text)guide.textContent=text;
+    const text=utilityGuide(s)||readiness.hint;if(guide.textContent!==text)guide.textContent=text;
     const matching=!!u.glyph;
     const actionLabel=matching?'Match glyph · V':u.supply?'Deliver supplies · V':'Utility · V';
     if(action.textContent!==actionLabel)action.textContent=actionLabel;
     action.setAttribute('aria-label',matching?'Match the displayed symbol when it equals the target':u.supply?'Deliver relief supplies at the guided arena landmark':'Activate selected utility');
-    action.setAttribute('aria-disabled',String(!matching&&(!u.charges||cool>0||(!!u.supply&&!u.supply.inRange))));
+    const disabled=String(!readiness.available);
+    if(action.getAttribute('aria-disabled')!==disabled)action.setAttribute('aria-disabled',disabled);
+    const title=readiness.available?'':readiness.reason;
+    if(action.title!==title)action.title=title;
   }
   function activate(s){
     const result=useUtility(s);onMessage(result.reason);update(s);return result;
