@@ -35,3 +35,25 @@
 .sx8.band-t { top: 0; bottom: auto; } .sx8.band-b { top: auto; bottom: 0; border-width: 1px 0 0; }
 .sx8.band .sx8-v { grid-column: 1; grid-row: 1 / 5; margin: 0; } .sx8.band > :not(.sx8-v) { grid-column: 2; min-width: 0; }
 .sx8.band .sx8-c { margin-top: 4px; } .sx8.band .sx8-say { width: 100%; margin-top: 4px; padding: 0 8px; } .sx8.band .sx8-now { white-space: normal; max-height: 4.2em; }
+
+/* Existing station title opens the artist directory, with no extra controls in the radio footprint. */
+.sx8 .sx8-artists-title {
+  display:block; width:100%; min-width:0; min-height:0; padding:0; background:transparent; border:0;
+  color:#ffb042; font:700 12px/1.15 system-ui,sans-serif; text-align:left;
+  text-decoration:underline; text-underline-offset:2px; overflow-wrap:anywhere;
+}
+.sx8-artists-dialog {
+  color:#f4efe6;background:#17121e;border:1px solid #ffb042;border-radius:12px;
+  width:min(420px,calc(100vw - 32px));max-width:calc(100vw - 32px);
+  max-height:calc(100dvh - 32px);overflow:auto;box-sizing:border-box;padding:20px;
+  font:16px/1.45 system-ui,sans-serif;text-align:left;margin:auto;
+}
+.sx8-artists-dialog::backdrop { background:#000a; }
+.sx8-artists-dialog h2 {font:700 22px/1.2 system-ui,sans-serif;color:#ffb042;margin:0 0 8px;}
+.sx8-artists-dialog p {margin:0 0 16px;}
+.sx8-artists-dialog ul {list-style:none;margin:0 0 16px;padding:0;display:grid;gap:12px;}
+.sx8-artists-dialog li {display:grid;gap:4px;padding:12px;border:1px solid #ffffff35;border-radius:8px;}
+.sx8-artists-dialog li small {font-size:14px;color:#d2c9db;}
+.sx8-artists-dialog a {color:#ffc86a;text-decoration:underline;display:inline-flex;align-items:center;min-height:44px;}
+.sx8-artists-dialog button {min-height:44px;padding:8px 16px;color:#1a1206;background:#ffb042;border:0;border-radius:8px;font:700 15px system-ui,sans-serif;}
+.sx8-artists-dialog a:focus-visible,.sx8-artists-dialog button:focus-visible {outline:2px solid white;outline-offset:3px;}

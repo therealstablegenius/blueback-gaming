@@ -40,3 +40,15 @@ test('a page is always sent as a page, even if a deploy loses the file types', (
   for (const none of [null, '', 'application/octet-stream', 'application/null']) assert.match(assetType(siteAssetPath('/'), none), /^text\/html/); assert.equal(assetType('/a.js', null), 'text/javascript; charset=utf-8'); assert.equal(assetType('/a.js', 'text/javascript'), null); assert.equal(assetType('/pose-lite.task', null), null);
   assert.ok(readFileSync('src/machine.ts', 'utf8').split('\n').length > 300, 'the casino engine is really there'); assert.doesNotMatch(readFileSync('src/index.ts', 'utf8'), /path==='\/health'\)return/, 'health must ask the game server, not just say yes');
 });
+
+test('featured artist links are listed but never inserted into the automatic clock rotation',()=>{
+  assert.deepEqual(M.FEATURED_ARTIST_LINKS.map(({name,url})=>({name,url})),[
+    {name:'Miss Kush',url:'https://youtu.be/w1e8d_0iUpU'},
+    {name:'Roblo Raster',url:'https://youtu.be/MBeSTAKVa0Q'},
+  ]);
+  for(const a of M.FEATURED_ARTIST_LINKS){
+    assert.equal(a.trackStatus,'awaiting-authorized-audio');
+    assert.equal(M.ARTISTS[a.key],undefined);
+    assert.ok(!S.rotation(0).some(s=>s.artist===a.key));
+  }
+});

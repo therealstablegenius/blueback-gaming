@@ -5,7 +5,7 @@
  * bb-music.js, in YouTube's own player, in view. When a song ends early or its owner won't allow it here, an original beat made in the
  * browser (the wave) plays to the end of the slot. On or off is remembered on every game. Backslash switches it too.
  */
-import { ARTISTS } from './bb-music.js';
+import { ARTISTS, FEATURED_ARTIST_LINKS } from './bb-music.js';
 import { clips } from './sexchun8-lines.js';
 export const SLOT = 240, INTRO = 13; // seconds
 const KEY = 'bb-sexchun8-v1', YT = 'https://www.youtube-nocookie.com', HERE = new URL('./', import.meta.url).href;
@@ -223,10 +223,37 @@ export class Station {
   put(p, [maxHeight, translate, overflowY, alignItems, justifyContent]) { Object.assign(p.style, { maxHeight, translate, overflowY, alignItems, justifyContent }); } // the panel's own inline values back
   undock() { if (!this.docked) return; for (const [p, was] of this.docked) this.put(p, was); this.docked = null; this.box.classList.remove('band', 'band-t', 'band-b'); }
   shift(dx, dy) { if (this.docked) dx = dy = 0; if (dx === (this.dx || 0) && dy === (this.dy || 0)) return; this.dx = dx; this.dy = dy; this.box.style.transform = dx || dy ? `translate(${Math.round(dx)}px, ${Math.round(dy)}px)` : ''; }
+  /** Open a directory on an explicit user action; references are not playable station sources. */
+  openArtists() {
+    if (!this.artistDialog) {
+      const dialog=this.artistDialog=document.createElement('dialog');
+      dialog.className='sx8-artists-dialog';
+      dialog.setAttribute('aria-label','Sexchun 8 featured artists');
+      const title=document.createElement('h2'); title.textContent='Featured artists';
+      const intro=document.createElement('p'); intro.textContent='Artist links supplied by Howard Rice.';
+      const list=document.createElement('ul');
+      for(const a of FEATURED_ARTIST_LINKS){
+        const item=document.createElement('li'), name=document.createElement('strong'), status=document.createElement('small');
+        name.textContent=a.name; status.textContent='Airplay pending authorized audio.';
+        item.append(name,status);
+        if(this.youtube){
+          const link=document.createElement('a'); link.href=a.url; link.target='_blank'; link.rel='noopener noreferrer';
+          link.textContent='View artist video on YouTube'; link.setAttribute('aria-label','View '+a.name+' video on YouTube (opens new tab)');
+          item.append(link);
+        }
+        list.append(item);
+      }
+      const close=document.createElement('button'); close.type='button'; close.textContent='Close';
+      close.addEventListener('click',()=>dialog.close());
+      for(const event of ['pointerdown','pointerup','mousedown','mouseup','click','keydown','keyup','touchstart','touchend'])dialog.addEventListener(event,e=>e.stopPropagation());
+      dialog.append(title,intro,list,close); document.body.append(dialog);
+    }
+    if(!this.artistDialog.open)this.artistDialog.showModal();
+  }
   build() {
     const el = (t, c, x) => { const n = document.createElement(t); if (c) n.className = c; if (x) n.textContent = x; return n; }, btn = (x, l, f) => { const b = el('button', '', x); b.type = 'button'; b.setAttribute('aria-label', l); b.title = l; b.addEventListener('click', (e) => { e.stopPropagation(); f(); b.blur(); }); return b; };
     const box = this.box = el('section', 'sx8'); box.setAttribute('aria-label', 'Sexchun 8 Radio'); box.dataset.real = ''; for (const k of ['pointerdown', 'mousedown', 'touchstart']) box.addEventListener(k, (e) => e.stopPropagation());
-    this.name = el('b', '', 'Sexchun 8 Radio'); this.now = el('span', 'sx8-now'); const head = el('div', 'sx8-h'), txt = el('div', 'sx8-t'); txt.append(this.name, this.now); this.sw = btn('', 'Radio', () => this.power(!this.set.on)); this.sw.className = 'sx8-sw'; this.sw.setAttribute('role', 'switch'); head.append(txt, this.sw);
+    this.name = btn('Sexchun 8 Radio · Artists', 'Open featured artist directory', () => this.openArtists()); this.name.className='sx8-artists-title'; this.now = el('span', 'sx8-now'); const head = el('div', 'sx8-h'), txt = el('div', 'sx8-t'); txt.append(this.name, this.now); this.sw = btn('', 'Radio', () => this.power(!this.set.on)); this.sw.className = 'sx8-sw'; this.sw.setAttribute('role', 'switch'); head.append(txt, this.sw);
     this.screen = el('div', 'sx8-v'); const row = this.row = el('div', 'sx8-c'), vol = el('input'); Object.assign(vol, { type: 'range', min: 0, max: 100, value: this.set.vol }); vol.setAttribute('aria-label', 'Radio volume'); vol.addEventListener('input', () => { this.set.vol = +vol.value; this.keep(); this.was = -1; this.level(); });
     row.append(vol, btn('Move', 'Move the radio to another corner', () => { this.corner = this.set.corners[this.page] = (this.corner + 1) % 5; this.keep(); this.undock(); this.shift(0, 0); this.draw(); })); box.append(head, this.screen, row); document.body.append(box);
   }
