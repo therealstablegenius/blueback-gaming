@@ -1,0 +1,46 @@
+name: Graphics gate (live games)
+
+# Screenshots real casino pages from the built site, plus the engine bundles under the production CSP.
+# The lab gate is graphics-gate.yml. This never deploys anything and does not gate deploys.
+on:
+  pull_request:
+    paths:
+      - 'axiom0-casino/floor/**'
+      - 'engine/axiom/**'
+      - 'deploy/build-*.mjs'
+      - 'deploy/basis-csp.mjs'
+      - 'src/site-assets.ts'
+      - 'local.mjs'
+      - 'package.json'
+      - '.github/workflows/graphics-live.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: graphics-live-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  live:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+      - run: npm ci
+        working-directory: engine/axiom
+      - run: npx playwright install --with-deps chromium
+        working-directory: engine/axiom
+      - run: npm run test:engine
+      - run: npm run test:visual
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: live-visual-diffs
+          path: engine/axiom/visual-output/live
+          if-no-files-found: ignore

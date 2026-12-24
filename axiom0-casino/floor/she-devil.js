@@ -14,6 +14,7 @@ import * as THREE from './three.module.js';
 import { DELILAH_SAYS, delilahPitch, SHE, INLAWS, MISSIONS, MODE_SPEC, hexStep, hexAdd, curseEffects, HEX, wifeSees, EX_SEE, EX_LINES, WIFE_LINES, INLAW_LINES, DELILAH_LINES, inlawSpeed, heatStep, LIMIT, finalPay, ENDINGS, gemPlaces, GEM, TOTAL_GEMS } from './she-devil-core.js';
 import { MOVES, HOWARD_MOVES as BRO_MOVES, resolveHit } from './paseo-core.js';
 import { buildHuman, buildRunner, animateHuman } from './truth-ave-humans.js';
+import { createRunner, createFighter, nightEdge } from './she-devil-men.js';
 import { makeVehicle, seated } from './kc-vehicles.js';
 import { createKCSky } from './kc-sky.js';
 import { createDeepFunk } from './deep-funk.js';
@@ -188,15 +189,16 @@ function buildMission(mi) {
   nightLights();
 }
 function buildMansion(g, at) { const h = new THREE.Group(); h.position.copy(at); g.add(h); const stone = M(0xe8e1d3); box(h, 30, 13, 16, stone, 0, 6.5, -8); for (let f = 0; f < 3; f++) for (let k = 0; k < 7; k++) box(h, 2, 2.4, 0.2, new THREE.MeshStandardMaterial({ color: 0x1b2430, emissive: 0xffd58a, emissiveIntensity: 0.6 }), -12 + k * 4, 2 + f * 4.2, 0.05); for (let k = 0; k < 4; k++) { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.45, 8, 16), M(0xf1ede6)); c.position.set(-6 + k * 4, 4, 1.4); h.add(c); } const t = sign('YOUR MANSION', 10, 1.4, '#ffd36b'); t.position.set(0, 14.2, 0.2); h.add(t); const lawn = new THREE.Mesh(new THREE.PlaneGeometry(60, 40), M(0x3f6b2a)); lawn.rotation.x = -Math.PI / 2; lawn.position.set(0, 0.04, 10); h.add(lawn); return h; }
-function nightLights() { bldMat.emissive.setHex(night ? 0xffffff : 0x000000); bldMat.emissiveIntensity = night ? 0.7 : 0; lampHeads.emissiveIntensity = night ? 3 : 0.1; }
+function nightLights() { nightEdge(night); bldMat.emissive.setHex(night ? 0xffffff : 0x000000); bldMat.emissiveIntensity = night ? 0.7 : 0; lampHeads.emissiveIntensity = night ? 3 : 0.1; }
 const lampPool = Array.from({ length: 4 }, () => { const l = new THREE.PointLight(0xffd4a4, 0, 24, 1.5); scene.add(l); return l; });
 
 /* ---------------- you ---------------- */
+const MAN = { phoneBody: true }; let runner = null; // the man you play and the two brothers keep a full body on phones too
 const you = { s: 3, d: 0, rel: 0, v: 0, h: 0, obj: null, rider: null, duck: false, flipT: 0, crash: 0, mode: 'foot' };
 function setMode(mode) {
   if (you.obj) scene.remove(you.obj); you.mode = mode;
-  if (mode === 'foot') { you.obj = buildRunner('marcus'); you.rider = you.obj; }
-  else { const kind = { car: 'fastback', bike: 'interceptor', truck: 'crewcab', boat: 'boat', plane: 'plane' }[mode]; you.obj = makeVehicle(kind, { car: 0xb91c1c, bike: 0x1e3a8a, truck: 0x475569, boat: 0x1e3a5f, plane: 0xfacc15 }[mode], undefined, { open: true }); you.rider = buildRunner('marcus'); const p = you.obj.userData.driver; you.rider.position.copy(p); you.rider.position.y -= 0.8; you.rider.scale.setScalar(0.92); you.obj.add(you.rider); seated(you.rider, { driving: true, bike: mode === 'bike' }); }
+  if (mode === 'foot') { you.obj = buildRunner('marcus', MAN); you.rider = you.obj; runner = createRunner(you.obj); }
+  else { const kind = { car: 'fastback', bike: 'interceptor', truck: 'crewcab', boat: 'boat', plane: 'plane' }[mode]; you.obj = makeVehicle(kind, { car: 0xb91c1c, bike: 0x1e3a8a, truck: 0x475569, boat: 0x1e3a5f, plane: 0xfacc15 }[mode], undefined, { open: true }); you.rider = buildRunner('marcus', MAN); const p = you.obj.userData.driver; you.rider.position.copy(p); you.rider.position.y -= 0.8; you.rider.scale.setScalar(0.92); you.obj.add(you.rider); seated(you.rider, { driving: true, bike: mode === 'bike' }); }
   scene.add(you.obj);
 }
 
@@ -214,7 +216,7 @@ function spawnMission(mi) {
     if (t.kind === 'wife') { const mesh = her(0xf5f5f4); const bag = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.4, 0.15), M(0xd4a54a)); bag.position.set(0.35, 0.9, 0.1); mesh.add(bag); mesh.position.copy(pose(s, H + 2)); scene.add(mesh); ent.push({ kind: 'wife', s, mesh, done: false }); const tag = sign('YOUR WIFE', 2.4, 0.4, '#fca5a5', 'rgba(0,0,0,.6)', 'system-ui'); tag.position.y = 2.3; mesh.add(tag); ent[ent.length - 1].tag = tag; }
     if (t.kind === 'doll') { const mesh = new THREE.Group(); const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.35, 0.8, 6, 10), M(0x6b4f2a, { roughness: 1 })); body.position.y = 0.8; mesh.add(body); const head = new THREE.Mesh(new THREE.SphereGeometry(0.35, 12, 10), M(0x6b4f2a)); head.position.y = 1.65; mesh.add(head); for (const sx of [-1, 1]) { const e = new THREE.Mesh(new THREE.SphereGeometry(0.07, 8, 6), new THREE.MeshBasicMaterial({ color: 0xff2bd6 })); e.position.set(sx * 0.12, 1.7, 0.3); mesh.add(e); } const glow = new THREE.PointLight(0xc026d3, 8, 10, 1.6); glow.position.y = 1.2; mesh.add(glow); mesh.scale.setScalar(m.mode === 'plane' ? 6 : 1.4); const d = (Math.random() - 0.5) * H; mesh.position.copy(pose(s, d)); if (m.mode === 'plane') mesh.position.y = 40; scene.add(mesh); ent.push({ kind: 'doll', s, d, mesh, done: false }); }
     if (t.kind === 'police') { const mesh = makeVehicle(m.mode === 'boat' ? 'boat' : 'police', m.mode === 'boat' ? 0x1e3a8a : 0x0d0f14); const bar = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.15, 0.3), new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xff0000, emissiveIntensity: 2 })); bar.position.y = m.mode === 'boat' ? 2.58 : 1.6; bar.visible = m.mode === 'boat'; mesh.add(bar); scene.add(mesh); cops.push({ mesh, bar, s, d: (H - 2.5) * (cops.length % 2 ? -1 : 1), parkS: s, v: 0, chasing: false }); }
-    if (t.kind === 'inlaws') { const mesh = makeVehicle('pickup', 0x7f1d1d, undefined, { open: true }); for (const [k, x] of [[0, -0.5], [1, 0.5]]) { const b = buildHuman({ height: 1.95, build: k ? 'muscular' : 'strong', skin: k ? 0x5a3727 : 0x4a2e22, top: k ? 0x111827 : 0x14532d, jacket: k ? 0x111827 : 0x14532d, legs: 0x1f2937, shoes: 0x111111, hair: 0x0f0b09 }); b.position.set(x * 0.9, -0.16, 0.35); b.scale.setScalar(0.92); seated(b, { driving: !k }); mesh.add(b); } const tag = sign('CORNELL & LONNIE', 3.6, 0.5, '#fca5a5', 'rgba(0,0,0,.6)', 'system-ui'); tag.position.y = 3.2; mesh.add(tag); scene.add(mesh); inlaws = { mesh, s: s - 160, d: 2, v: 0, side: 0, startS: s, active: false }; }
+    if (t.kind === 'inlaws') { const mesh = makeVehicle('pickup', 0x7f1d1d, undefined, { open: true }); for (const [k, x] of [[0, -0.5], [1, 0.5]]) { const b = buildHuman({ height: 1.95, build: k ? 'muscular' : 'strong', skin: k ? 0x5a3727 : 0x4a2e22, top: k ? 0x111827 : 0x14532d, jacket: k ? 0x111827 : 0x14532d, legs: 0x1f2937, shoes: 0x111111, hair: 0x0f0b09, ...MAN }); b.position.set(x * 0.9, -0.16, 0.35); b.scale.setScalar(0.92); seated(b, { driving: !k }); mesh.add(b); } const tag = sign('CORNELL & LONNIE', 3.6, 0.5, '#fca5a5', 'rgba(0,0,0,.6)', 'system-ui'); tag.position.y = 3.2; mesh.add(tag); scene.add(mesh); inlaws = { mesh, s: s - 160, d: 2, v: 0, side: 0, startS: s, active: false }; }
   }
   for (const gp of gemPlaces(mi)) { const mesh = new THREE.Mesh(new THREE.OctahedronGeometry(m.mode === 'plane' ? 3 : 0.7), gemMat); const s = W.L * gp.at, d = gp.side * H * 0.55; mesh.position.copy(pose(s, d)); mesh.position.y = m.mode === 'plane' ? 40 : 1.4; scene.add(mesh); gems.push({ id: gp.id, s, d, mesh, alt: mesh.position.y, got: false }); }
 }
@@ -282,31 +284,35 @@ $('sd-again').addEventListener('click', () => location.reload());
 
 /* ---------------- the fight: Cornell, then Lonnie ---------------- */
 const F = { on: false, u: -1.3, hu: 1.3, hp: 100, max: 100, bro: 0, bhp: 70, bmax: 70, block: false, act: null, actT: 0, h: { act: null, t: 0, think: 1 }, grp: null, me: null, b: null, axis: new THREE.Vector3(), side: new THREE.Vector3(), origin: new THREE.Vector3(), end: 0, tauntT: 2 };
-const broMesh = (i) => buildHuman({ height: 1.95, build: i ? 'muscular' : 'strong', skin: i ? 0x5a3727 : 0x4a2e22, top: i ? 0x111827 : 0x14532d, jacket: i ? 0x111827 : 0x14532d, legs: 0x1f2937, shoes: 0x111111, hair: 0x0f0b09 });
+const broMesh = (i) => buildHuman({ height: 1.95, build: i ? 'muscular' : 'strong', skin: i ? 0x5a3727 : 0x4a2e22, top: i ? 0x111827 : 0x14532d, jacket: i ? 0x111827 : 0x14532d, legs: 0x1f2937, shoes: 0x111111, hair: 0x0f0b09, ...MAN });
 function startFight() {
   run.phase = 'fight'; you.v = 0; F.on = true; F.end = 0; F.bro = 0; F.hp = F.max = 100 + Math.min(60, +(loadSave().armory?.armor) || 0); F.bhp = F.bmax = INLAWS[0].hp; Object.assign(F, { u: -1.3, hu: 1.3, act: null, actT: 0, block: false, h: { act: null, t: 0, think: 1.2 }, tauntT: 2 });
   const s = you.s; F.axis.copy(tanAt(s)); F.side.copy(norAt(s)); F.origin.copy(pose(s, W.half + 2)); F.origin.y = 0.16;
-  F.grp = new THREE.Group(); scene.add(F.grp); F.me = buildRunner('marcus'); F.b = broMesh(0); F.grp.add(F.me, F.b);
+  F.grp = new THREE.Group(); scene.add(F.grp); F.me = buildRunner('marcus', MAN); F.b = broMesh(0); F.grp.add(F.me, F.b); F.grp.userData.floor = F.origin.y; F.looks = [createFighter(F.me, { group: F.grp }), createFighter(F.b, { group: F.grp, heavy: true })]; F.lying = null;
   $('sd-fight').hidden = false; document.body.classList.add('sd-fighting'); fightHud(); caption('CORNELL', 'Step out the car. My sister said hi.', 2800); setTimeout(() => sheSays(pick(DELILAH_SAYS.fight)), 3200);
 }
 function fightKey(code, down, repeat = false) { if (!F.on || F.end) return; if (code === 'KeyL' || code === 'ShiftLeft') { F.block = down; return; } if (!down || repeat || F.act) return; if (code === 'KeyJ') { F.act = 'jab'; F.actT = 0; F.hitDone = false; } if (code === 'KeyK') { F.act = 'hook'; F.actT = 0; F.hitDone = false; } }
 addEventListener('mousedown', (e) => { if (run.phase !== 'fight') return; fightKey(e.button === 2 ? 'KeyK' : 'KeyJ', true); });
 addEventListener('contextmenu', (e) => { if (run.phase === 'fight') e.preventDefault(); });
 function fightHud() { $('sd-hp').style.width = `${Math.max(0, F.hp / F.max * 100)}%`; $('sd-bhp').style.width = `${Math.max(0, F.bhp / F.bmax * 100)}%`; $('sd-bname').textContent = INLAWS[F.bro].name.toUpperCase(); }
-const arm = (rig, i, sh, el) => { rig.arms[i].sh.rotation.x = sh; rig.arms[i].elbow.rotation.x = el; };
+/** Poses the men from the fight's own numbers (she-devil-men.js). Changes nothing the fight reads. */
+function fightLooks(dt) {
+  const H = F.h, foe = F.hu - F.u, mine = F.act && MOVES[F.act], his = H.act && BRO_MOVES[H.act];
+  if (F.end === 2) F.me.position.addScaledVector(F.side, -0.5 * Math.min(1, F.looks[0].now.down / 0.6)); // he lands beside the other man's feet, not through them
+  F.looks[0].update(dt, { along: F.u, foe, act: F.end ? null : F.act, t: F.actT, wind: mine?.wind, recover: mine?.recover, block: F.block && !F.end, hp: F.hp, down: F.end === 2 ? 1 : 0 });
+  F.looks[1].update(dt, { along: -F.hu, foe, act: F.end ? null : H.act, t: H.t, wind: his?.wind, recover: his?.recover, block: false, hp: F.bhp, down: F.end === 1 ? -1 : 0 });
+  if (F.lying) { const o = F.lying, m = o.look.mesh; o.t += dt; m.position.copy(F.origin).addScaledVector(F.axis, o.u).addScaledVector(F.side, 1.1 * Math.min(1, o.t / 0.6)); o.look.update(dt, { along: -o.u, foe: 2, act: null, t: 0, hp: 0, down: -1 }); }
+}
 function fightUpdate(dt) {
   const mv = (k('KeyD', 'ArrowRight') ? 1 : 0) - (k('KeyA', 'ArrowLeft') ? 1 : 0); if (!F.end) F.u = clamp(F.u + mv * 2.4 * dt * (F.block ? 0.5 : 1), F.hu - 6, F.hu - 0.7);
   if (F.act && !F.end) { const m = MOVES[F.act]; F.actT += dt; if (F.actT >= m.wind && !F.hitDone) { F.hitDone = true; const r = resolveHit(m, F.hu - F.u, false, !!F.h.act && F.h.t < BRO_MOVES[F.h.act].wind); if (r.hit) { F.bhp -= r.dmg; F.hu += r.counter ? 0.6 : 0.2; if (r.counter) F.h.act = null; fightHud(); } } if (F.actT >= m.wind + m.recover) F.act = null; }
   const H = F.h; const aggro = 0.45 + F.bro * 0.15;
   if (!F.end) { if (!H.act) { H.think -= dt; F.hu += clamp((F.u + 1.25) - F.hu, -1, 1) * 2 * dt; if (H.think <= 0 && F.hu - F.u < 1.8) { H.act = Math.random() < 0.3 + aggro * 0.2 ? 'haymaker' : 'jab'; H.t = 0; H.hit = false; } if (H.think <= 0) H.think = 0.5 + (1 - aggro) * 1.2 * Math.random(); } else { const m = BRO_MOVES[H.act]; H.t += dt; if (H.t >= m.wind && !H.hit) { H.hit = true; const r = resolveHit(m, F.hu - F.u, F.block); if (r.hit) { F.hp -= r.dmg; F.u -= 0.3; fightHud(); } } if (H.t >= m.wind + m.recover) H.act = null; } if ((F.tauntT -= dt) <= 0) { F.tauntT = 5 + Math.random() * 4; caption(INLAWS[F.bro].name.toUpperCase(), pick(INLAW_LINES).replace(/^\w+: /, ''), 2400); } }
   const put = (o, u) => o.position.copy(F.origin).addScaledVector(F.axis, u); put(F.me, F.u); put(F.b, F.hu); const face = Math.atan2(F.axis.x, F.axis.z); F.me.rotation.y = face; F.b.rotation.y = face + Math.PI;
-  animateHuman(F.me, dt, Math.abs(mv) * 1.5, 0.4); animateHuman(F.b, dt, 0.6, 0.3); const rr = F.me.userData.rig, br = F.b.userData.rig;
-  if (F.block) { arm(rr, 0, -1.25, -1.7); arm(rr, 1, -1.25, -1.7); } else { arm(rr, 0, -0.9, -1.6); arm(rr, 1, -0.7, -1.7); }
-  if (F.act) { const m = MOVES[F.act], q = F.actT < m.wind ? F.actT / m.wind : 1 - (F.actT - m.wind) / m.recover; arm(rr, F.act === 'jab' ? 1 : 0, -0.9 - 0.75 * q, -1.6 + 1.5 * q); }
-  arm(br, 0, -0.85, -1.6); arm(br, 1, -0.75, -1.7); if (H.act) { const m = BRO_MOVES[H.act], q = H.t < m.wind ? H.t / m.wind : 1, w = H.t < m.wind; arm(br, H.act === 'jab' ? 1 : 0, w ? -0.6 + 0.9 * q : -1.65, w ? -1.9 : -0.1); }
+  fightLooks(dt);
   const mid = new THREE.Vector3().copy(F.origin).addScaledVector(F.axis, (F.u + F.hu) / 2); camera.position.copy(mid).addScaledVector(F.side, -6.5); camera.position.y = 2.1; camera.lookAt(mid.x, 1.2, mid.z);
-  if (!F.end && F.bhp <= 0) { if (F.bro === 0) { F.bro = 1; F.bhp = F.bmax = INLAWS[1].hp; F.grp.remove(F.b); F.b = broMesh(1); F.grp.add(F.b); F.hu = F.u + 2.5; F.h = { act: null, t: 0, think: 1.2 }; fightHud(); caption('LONNIE', 'Oh, you hit my brother? Now you gotta deal with ME.', 2800); } else { F.end = 1; F.b.rotation.x = -Math.PI / 2.2; F.b.position.y = 0.3; caption('YOU', 'Tell your sister I said goodnight.', 2400); setTimeout(endFight, 2800); } }
-  if (!F.end && F.hp <= 0) { F.end = 2; F.me.rotation.x = Math.PI / 2.2; F.me.position.y = 0.3; caption('CORNELL', 'That\u2019s for my sister. Now go home.', 2600); setTimeout(endFight, 2800); }
+  if (!F.end && F.bhp <= 0) { if (F.bro === 0) { F.bro = 1; F.bhp = F.bmax = INLAWS[1].hp; F.lying = { look: F.looks[1], u: F.hu, t: 0 }; F.b = broMesh(1); F.grp.add(F.b); F.looks[1] = createFighter(F.b, { group: F.grp, heavy: true }); F.hu = F.u + 2.5; F.h = { act: null, t: 0, think: 1.2 }; fightHud(); caption('LONNIE', 'Oh, you hit my brother? Now you gotta deal with ME.', 2800); } else { F.end = 1; caption('YOU', 'Tell your sister I said goodnight.', 2400); setTimeout(endFight, 2800); } }
+  if (!F.end && F.hp <= 0) { F.end = 2; caption('CORNELL', 'That\u2019s for my sister. Now go home.', 2600); setTimeout(endFight, 2800); }
 }
 function endFight() { const won = F.end === 1; scene.remove(F.grp); F.on = false; $('sd-fight').hidden = true; document.body.classList.remove('sd-fighting'); run.phase = 'play'; if (inlaws) { inlaws.s = you.s - (won ? 600 : 140); inlaws.active = won ? false : true; } if (won) run.fightsWon++; else run.hex = hexAdd(run.hex, 'lostFight'); }
 
@@ -378,7 +384,7 @@ function loop(now) {
     wisps.forEach((w, i) => { w.visible = fx.wisps; if (w.visible) { const s = clamp(you.s + 14 + i * 9, 0, W.L - 1); pose(s, Math.sin(tt + i) * W.half * 0.3, w.position); w.position.y = (you.mode === 'plane' ? you.h : 1.4) + Math.sin(tt * 3 + i) * 0.4; } });
   }
   // place you
-  if (W.group) { placeObj(you.obj, you.s, you.d, you.rel, you.h); if (you.obj.userData.aero) you.obj.userData.aero.update(dt, { v: you.v, steer: -you.rel * 0.5, ridden: true, turn: -you.rel * 8.8 / Math.max(6, Math.abs(you.v)) }); if (you.mode === 'plane') { you.obj.rotation.z = -you.rel * 0.9; you.obj.rotation.x = 0; if (you.obj.userData.prop) you.obj.userData.prop.rotation.z += dt * (10 + you.v); } if (you.mode === 'boat') { you.obj.position.y = 0.05 + Math.sin(tt * 2) * 0.08; you.obj.rotation.z = Math.sin(tt * 1.3) * 0.04 - you.rel * 0.25; } if (you.mode === 'foot') animateHuman(you.obj, dt, Math.abs(you.v), run.hex / 100); else { animateHuman(you.rider, dt, 0, 0); you.rider.position.y = you.obj.userData.driver.y - 0.8 - (you.duck ? 0.45 : 0); } }
+  if (W.group) { placeObj(you.obj, you.s, you.d, you.rel, you.h); if (you.obj.userData.aero) you.obj.userData.aero.update(dt, { v: you.v, steer: -you.rel * 0.5, ridden: true, turn: -you.rel * 8.8 / Math.max(6, Math.abs(you.v)) }); if (you.mode === 'plane') { you.obj.rotation.z = -you.rel * 0.9; you.obj.rotation.x = 0; if (you.obj.userData.prop) you.obj.userData.prop.rotation.z += dt * (10 + you.v); } if (you.mode === 'boat') { you.obj.position.y = 0.05 + Math.sin(tt * 2) * 0.08; you.obj.rotation.z = Math.sin(tt * 1.3) * 0.04 - you.rel * 0.25; } if (you.mode === 'foot') runner.update(dt, you.v, run.hex / 100); else { animateHuman(you.rider, dt, 0, 0); you.rider.position.y = you.obj.userData.driver.y - 0.8 - (you.duck ? 0.45 : 0); } }
   // lights at night follow you
   if (night && W.lamps.length) { let i0 = 0; for (let i = 0; i < W.lamps.length; i++) if (W.lamps[i].distanceTo(you.obj.position) < 40) { i0 = i; break; } lampPool.forEach((l, j) => { const p = W.lamps[Math.min(W.lamps.length - 1, i0 + j)]; l.position.set(p.x, 6.8, p.z); l.intensity = 60; }); } else lampPool.forEach((l) => { l.intensity = 0; });
   // the camera

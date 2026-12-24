@@ -1,0 +1,50 @@
+name: Graphics gate (AXIOM pipeline)
+
+# Rebuilds the compressed assets and re-renders fixed views on every pull request that touches the
+# graphics pipeline or its source models. A visible change fails the check until the new baseline is
+# reviewed and committed. This never deploys anything.
+on:
+  pull_request:
+    paths:
+      - 'engine/axiom/**'
+      - 'assets/photoreal/**'
+      - 'axiom0-casino/floor/kc3d/*.glb'
+      - '.github/workflows/graphics-gate.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: graphics-gate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: engine/axiom
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/cache@v4
+        with:
+          path: engine/axiom/.tools
+          key: axiom-tools-${{ hashFiles('engine/axiom/tools/build-assets.mjs', 'engine/axiom/src/quality.js', 'engine/axiom/assets.config.json') }}
+          restore-keys: axiom-tools-
+      - run: npm ci
+      - run: npm run setup
+      - run: npm run assets
+      - run: npm run build
+      - run: npm test
+      - run: npx playwright install --with-deps chromium
+      - run: npm run visual
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: visual-output
+          path: engine/axiom/visual-output

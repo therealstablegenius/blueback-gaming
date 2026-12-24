@@ -13,7 +13,7 @@ One at a time, top to bottom. Finish, test, push and check each one live before 
    - [x] Every other game: the narrator (`floor/narrator.js`, on every page by `addNarrator`) reads any line on the screen that has a recording, and gives the recorded voice to a game that asks the browser to talk. Lines come from the games' own source (`deploy/narrate-lines.mjs`), the **Voice worker** on GitHub records new or changed ones nightly, or push to the branch `voices` to record before going live
    - [ ] Lines built from numbers or names as you play (Truth radio, diesel turns, patrons Underground) still use the browser's voice or stay text; the bullet train's 1,865 questions still use the browser's voice
 6. DONE Dec 23: Night 6: Condemned
-7. Night 7: Nobody's Home
+7. DONE Dec 23: Night 7: Nobody's Home
 8. Night 8: Paid in Full
 9. Dec 24 to 28, overnight: Show Me the Dark, seasons 2 to 6, eight a night (`stl-nights.md`)
 10. From Dec 29, overnight, eight a day (`series-200.md`), in this order: In the Margin mountains 4 to 8; HEAVELL chapters 4 to 9; Infinite Queen episodes II and III; then the rest, until every game has 200

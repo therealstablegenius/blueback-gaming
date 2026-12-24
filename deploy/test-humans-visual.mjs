@@ -47,5 +47,5 @@ for (const [game, g] of Object.entries(GAMES)) for (const [prof, w, h, mobile, e
   console.log(JSON.stringify(results.at(-1))); await ctx.close();
 }
 await writeFile(out + '/results.json', JSON.stringify(results, null, 1)); await browser.close(); for (const b of Object.values(builds)) b.s.close();
-const after = results.filter((r) => r.tag.endsWith('after')); for (const r of after) { assert.ok(!r.failed, r.tag + ' ' + r.failed); assert.deepEqual([r.errors, r.shader, r.missing], [[], [], []], r.tag); assert.equal(r.human.length > 0, !r.tag.includes('phone'), r.tag + ': bodies load on desktop only'); if (r.moved !== null) assert.ok(r.moved > 0.2, r.tag + ' input'); }
+const after = results.filter((r) => r.tag.endsWith('after')); for (const r of after) { assert.ok(!r.failed, r.tag + ' ' + r.failed); assert.deepEqual([r.errors, r.shader, r.missing], [[], [], []], r.tag); assert.equal(r.human.length > 0, !r.tag.includes('phone') || r.tag.startsWith('shedevil'), r.tag + ': bodies load on desktop, and on phones only in She Devil'); if (r.moved !== null) assert.ok(r.moved > 0.2, r.tag + ' input'); }
 console.log('OK', after.length); process.exit(0);
