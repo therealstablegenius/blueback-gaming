@@ -1,0 +1,10 @@
+{
+  "name": "axiom0-digital-twin",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Kansas City civil simulation kernel V1. Independent work; not NASA or SpaceX software.",
+  "engines": { "node": ">=20" },
+  "exports": "./src/index.mjs",
+  "scripts": { "test": "node --test tests/kernel.test.mjs" }
+}

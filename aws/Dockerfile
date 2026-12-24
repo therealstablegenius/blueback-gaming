@@ -5,6 +5,7 @@ COPY graphics ./graphics
 RUN npm install --no-save three@0.170.0 esbuild@0.25.12
 COPY public ./public
 COPY axiom0-casino/floor ./axiom0-casino/floor
+COPY axiom0-digital-twin ./axiom0-digital-twin
 COPY blueback-casino/index.html ./blueback-casino/index.html
 COPY orbital-slots/index.html ./orbital-slots/index.html
 COPY deploy/build-casino.mjs ./deploy/build-casino.mjs

@@ -1,0 +1,25 @@
+$ node --test tests/kernel.test.mjs
+Run 2026-12-24T03:31:02Z, Node v24.24.0, Linux x86_64
+
+TRA-01 closest bumper gap in 40 s: 2.083 m
+✔ GEO-01 WGS84 constants, known ECEF points, local axes and round trips (1.286447ms)
+✔ GEO-02 unknown height stays unknown; there is no default ground (1.156238ms)
+✔ MAP-01 source and revision are required, and bad roads or connections are rejected (0.975886ms)
+✔ SIM-01 the same result at 15, 30, 60, 120 and 144 frames a second, and with uneven frames (34.064641ms)
+✔ SIM-02 inputs are checked, catch-up is bounded and dropped time is reported (0.887296ms)
+✔ TRA-01 two cars on the same road keep their spacing for 40 seconds and stop at the end (17.317205ms)
+✔ ENV-01 archived NASA POWER sample: provenance, UTC hours, units and values (5.25643ms)
+✔ ENV-02 missing, stale, implausible and wrongly labelled readings stay unknown (1.060161ms)
+✔ REN-01 vehicles with unknown height are hidden unless preview is asked for (0.49573ms)
+✔ SUN-01 computed sun height agrees with US Naval Observatory times for the sample day (0.274378ms)
+✔ ALN-01 game map conversion round trips, and heights stay null without a geoid value (0.914575ms)
+✔ WRK-01 the worker host runs the same simulation (0.437341ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 135.561339
+exit code 0
