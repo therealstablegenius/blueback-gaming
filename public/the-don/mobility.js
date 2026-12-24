@@ -1,11 +1,11 @@
-import {FLEET,CAVES,fleetFor,createMobility,begin,stepMobility,toggleMobilityPause,useAux,auxiliaryName,partnerName,mobilitySnapshot} from './mobility-core.js';
+import {FLEET,CAVES,fleetFor,createMobility,begin,stepMobility,toggleMobilityPause,useAux,auxiliaryName,reliefInfo,partnerName,mobilitySnapshot} from './mobility-core.js';
 import {MobilityInput} from './mobility-input.js';
 import {MobilityRenderer} from './mobility-render.js';
 import {recordCourse} from './garden-profile.js';
 const $=id=>document.getElementById(id),query=new URLSearchParams(location.search);
 const embedded=query.get('embedded')==='1'&&window.parent!==window;
 if(embedded){$('campaign-return').textContent='‹ Surface mission';$('campaign-return').onclick=e=>{e.preventDefault();window.parent.postMessage('the-don-return-to-mission',location.origin)}}
-const groups=[['all','All 21'],['air','Aircraft'],['personal','Personal flyers'],['surface','Hovercraft'],['land','Cave karts'],['sub','Submarine']];
+const groups=[['all','All '+FLEET.length],['air','Aircraft'],['personal','Personal flyers'],['surface','Surface fleet'],['ground','Ground relief'],['land','Cave karts'],['sub','Submarine']];
 let chosen=embedded?'dustkart':'zephyr',category=embedded?'land':'all',state=null,renderer=null,last=performance.now(),raf=0;
 const held=new Set(), padInput=new MobilityInput();
 let padStatus='',visible=!document.hidden;
@@ -13,18 +13,19 @@ try{$('role').value=JSON.parse(localStorage.getItem('bb-the-don-v1')||'{}').mode
 for(const c of CAVES){const opt=document.createElement('option');opt.value=c.id;opt.textContent='Episode '+c.id+' · '+c.name;$('episode').append(opt)}
 $('episode').value=String(Math.min(9,Math.max(1,Number(query.get('episode'))||1)));
 if(FLEET.some(c=>c.id===query.get('vehicle')&&(!embedded||c.kind==='land')))chosen=query.get('vehicle');
+if(!embedded&&['ally','don'].includes(query.get('role')))$('role').value=query.get('role');
 if(embedded){$('episode').disabled=true;$('role').disabled=true}
-function select(id){chosen=id;const c=fleetFor(id);$('selected-name').textContent=c.name;$('selected-type').textContent=c.kind.toUpperCase()+' · '+c.station.toUpperCase();$('selected-info').textContent=c.kind==='land'?'Explore the episode cave operations center with fictional rapid pulse effects.':c.kind==='sub'?'Underwater survey, depth control, systems reserve and virtual sonar pulse.':c.kind==='surface'?'Coastal hover course and rescue beacon.':'Pilot a fictional aircraft in formation with your AI partner.';for(const b of $('fleet').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.craft===id))}
+function select(id){chosen=id;const c=fleetFor(id);$('selected-name').textContent=c.name;$('selected-type').textContent=c.kind.toUpperCase()+' · '+c.station.toUpperCase();$('selected-info').textContent=reliefInfo(c.id)?.[1]??(c.kind==='land'?'Explore the episode cave operations center with fictional rapid pulse effects.':c.kind==='sub'?'Underwater survey, depth control, systems reserve and virtual sonar pulse.':c.kind==='surface'?'Coastal hover course and rescue beacon.':'Pilot a fictional aircraft in formation with your AI partner.');for(const b of $('fleet').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.craft===id))}
 function list(){const host=$('fleet');host.replaceChildren();for(const c of FLEET.filter(c=>category==='all'||c.kind===category)){const b=document.createElement('button'),n=document.createElement('strong'),d=document.createElement('small');b.dataset.craft=c.id;n.textContent=c.name;d.textContent=c.station;b.append(n,d);b.onclick=()=>select(c.id);host.append(b)}if(category!=='all'&&fleetFor(chosen).kind!==category)chosen=FLEET.find(c=>c.kind===category).id;select(chosen)}
 for(const [id,label] of groups.filter(([id])=>!embedded||id==='land')){const b=document.createElement('button');b.textContent=label;b.dataset.group=id;b.setAttribute('aria-pressed',String(category===id));b.onclick=()=>{category=id;for(const a of $('categories').children)a.setAttribute('aria-pressed',String(a===b));list()};$('categories').append(b)}
 list();
 function hud(){
  const s=state,c=s.craft,g=s.gates[s.gate];
- $('type').textContent=c.kind.toUpperCase()+' · '+c.station.toUpperCase();$('vehicle').textContent=c.name;$('partner').textContent='AI partner: '+partnerName(s);$('sector').textContent=s.cave?s.cave.name.toUpperCase():c.kind==='sub'?'UNDERWATER SURVEY':c.kind==='surface'?'COASTAL RESCUE':'SKY FORMATION';
+ $('type').textContent=c.kind.toUpperCase()+' · '+c.station.toUpperCase();$('vehicle').textContent=c.name;$('partner').textContent='AI partner: '+partnerName(s);$('sector').textContent=s.cave?s.cave.name.toUpperCase():c.kind==='sub'?'UNDERWATER SURVEY':c.kind==='surface'?'COASTAL RELIEF':c.kind==='ground'?'GROUND RELIEF':'SKY FORMATION';
  $('route').textContent='Gates '+s.cleared+' / '+s.gates.length;
  $('guide').textContent=g?'Next: '+Math.max(0,Math.round(s.player.z-g.z))+' units · '+(Math.abs(g.x-s.player.x)<5?'centered':g.x>s.player.x?'right':'left'):'Course ended';
  $('view-label').textContent=s.status==='paused'?'PAUSED':s.view==='station'?c.station.toUpperCase():'CHASE VIEW';
- $('speed').textContent=Math.round(s.speed);$('height-label').textContent=c.kind==='sub'?'DEPTH':c.kind==='land'||c.kind==='surface'?'ROUTE':'ELEVATION';$('height').textContent=c.kind==='land'||c.kind==='surface'?Math.round(-s.player.z):Math.round(Math.abs(s.player.y));
+ $('speed').textContent=Math.round(s.speed);$('height-label').textContent=c.kind==='sub'?'DEPTH':['land','surface','ground'].includes(c.kind)?'ROUTE':'ELEVATION';$('height').textContent=['land','surface','ground'].includes(c.kind)?Math.round(-s.player.z):Math.round(Math.abs(s.player.y));
  $('power').textContent=Math.round(s.throttle*100)+'%';$('power-bar').value=s.throttle*100;$('reserve').textContent=Math.round(s.energy)+'%';$('reserve-bar').value=s.energy;$('aux').textContent=auxiliaryName(s)+(s.auxCooldown>0?' · '+Math.ceil(s.auxCooldown)+'s':'');$('aux').disabled=s.auxCooldown>0||s.status!=='playing';$('lights').textContent=s.lights?'Lights on':'Lights dim';$('rescue').hidden=c.kind!=='sub';$('rescue').disabled=s.auxCooldown>0||s.status!=='playing';$('camera').textContent=s.view==='station'?'Chase view':'Station view';$('pause').textContent=s.status==='paused'?'Resume':'Pause';
 }
 function input(pad){
@@ -86,3 +87,4 @@ window.addEventListener('pagehide',()=>{cancelAnimationFrame(raf);raf=0;suspendI
 window.addEventListener('pageshow',()=>{visible=!document.hidden;last=performance.now();if(!raf)raf=requestAnimationFrame(frame)});
 raf=requestAnimationFrame(frame);
 window.TheDonMobility={snapshot:()=>state?mobilitySnapshot(state):null,graphics:()=>state&&renderer?renderer.telemetry():null};document.body.dataset.ready='true';
+

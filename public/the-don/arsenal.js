@@ -1,7 +1,9 @@
 // Blueback original fictional catalog. Quantities are game units, not field specifications.
 // Planned entries are explicitly non-playable; no models or operational data are downloaded.
+import {FLEET} from './mobility-core.js';
+const fleetIds=new Set(FLEET.map(c=>c.id));
 const make = (id,name,domain,description,silhouette,ready='concept',extra={}) =>
-  Object.freeze({id,name,domain,description,silhouette,ready,origin:'Blueback original concept',...extra});
+  Object.freeze({id,name,domain,description,silhouette,ready:ready==='concept'&&fleetIds.has(id)?'vehicle':ready,origin:'Blueback original concept',...extra});
 const active=(id,name,domain,description,silhouette,charges,cooldown,effect)=>
   make(id,name,domain,description,silhouette,'utility',{charges,cooldown,effect});
 export const ARSENAL = Object.freeze([
@@ -124,3 +126,4 @@ export function utilityGuide(s) {
   }
   return '';
 }
+

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {FLEET} from '../public/the-don/mobility-core.js';
 import {aircraft,createVehicleLOD,setVehicleLOD,mobilityQuality,vehicleModelBudget} from '../public/the-don/mobility-render.js';
 
-test('all 21 fictional vehicles have finite PBR geometry at both tiers and fewer reduced triangles/meshes',()=>{
+test('all 29 fictional vehicles have finite PBR geometry at both tiers and fewer reduced triangles/meshes',()=>{
  for(const c of FLEET){
   const model=createVehicleLOD(c),{high,low,budgets}=model.userData;
   for(const level of [high,low]){
@@ -39,3 +39,4 @@ test('mobile auto lowers rendering cost; override is bounded and invalid prefere
  assert.deepEqual(mobilityQuality('reduced',false,2),{preference:'reduced',tier:'reduced',pixelRatio:1});
  assert.deepEqual(mobilityQuality('invalid',false,NaN),{preference:'auto',tier:'auto',pixelRatio:1});
 });
+

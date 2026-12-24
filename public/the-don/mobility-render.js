@@ -16,7 +16,7 @@ export function aircraft(c,detail='standard'){
  const cylinder=(g,m,x,y,z,r1,r2,l,rx=0,rz=0)=>part(g,new T.CylinderGeometry(r1,r2,l,detailed?20:reduced?6:10),m,x,y,z,rx,0,rz);
  const duct=(g,m,x,y,z,r,t=.1,rx=0)=>part(g,new T.TorusGeometry(r,t,detailed?8:reduced?4:6,detailed?32:reduced?10:24),m,x,y,z,rx);
  const variant=detail!=='standard';
- const g=new T.Group(),shell=mat(c.paint,.45,.44),dark=mat(0x202f35,.78,.15),glass=mat(0x6ab2c9,.22,.35),light=mat(0x85e4d4,.4,.2,0x52cbb2);g.userData.spin=[];
+ const g=new T.Group(),shell=mat(c.paint,.45,.44),dark=mat(0x202f35,.78,.15),glass=mat(0x6ab2c9,.22,.35),light=mat(0x85e4d4,.4,.2,0x52cbb2);g.userData.spin=[];g.userData.wheels=[];g.userData.survey=[];
  const spinner=(x,y,z,r)=>{const q=new T.Group();q.position.set(x,y,z);g.add(q);box(q,dark,0,0,0,r*2,.07,.14);box(q,light,0,0,0,.12,.07,r*2);g.userData.spin.push(q)};
  const wings=(w,d,y=0)=>{wing(g,shell,0,y,.4,w,d,1);wing(g,shell,0,y,.4,w,d,-1)};
  switch(c.style){
@@ -71,6 +71,73 @@ export function aircraft(c,detail='standard'){
   if(c.id==='shieldkart')box(g,shell,0,.8,-.7,1.35,.65,.13,0,0,0);
   if(detailed){for(const x of [-.69,.69])box(g,light,x,.37,-1.24,.24,.14,.08);box(g,dark,0,.55,.97,.78,.08,.49)}
   break;
+ case 'armored':case 'carrier':case 'clinic':case 'engineering':case 'crawler': {
+  const crawler=c.style==='crawler',tracked=c.style==='carrier'||c.style==='engineering',clinic=c.style==='clinic';
+  const W=crawler?1.12:1.55,L=crawler?1.4:2.45;
+  // Wheel groups and the inspection head use the same simulation clock in each LOD.
+  const wheel=(x,z,r=.48)=>{
+   const q=new T.Group();q.position.set(x,.15,z);g.add(q);
+   cylinder(q,dark,0,0,0,r,r,.31,0,Math.PI/2);
+   if(detailed){cylinder(q,shell,Math.sign(x)*.17,0,0,r*.57,r*.57,.08,0,Math.PI/2);box(q,light,Math.sign(x)*.22,0,0,.03,r*.95,.07)}
+   g.userData.wheels.push(q);
+  };
+  box(g,shell,0,.53,0,W*2,.64,L*2);
+  if(tracked){
+   for(const x of [-W,W]){box(g,dark,x,.18,0,.46,.66,L*1.86);for(const z of [-L*.60,L*.60])wheel(x,z,.40)}
+  }else for(const x of [-W,W])for(const z of (clinic?[-1.5,1.5]:[-L*.67,0,L*.67]))wheel(x,z,crawler?.37:.49);
+  if(crawler){
+   box(g,shell,0,.97,0,1.37,.42,1.48);
+   const head=new T.Group();head.position.set(0,1.37,-.14);g.add(head);
+   cylinder(head,dark,0,.10,0,.19,.26,.31);box(head,glass,0,.25,-.24,.56,.38,.50);
+   if(detailed){cylinder(head,shell,0,.25,-.53,.16,.16,.11,Math.PI/2);box(head,light,0,.49,-.16,.35,.08,.32)}
+   g.userData.survey.push(head);
+  }else if(clinic){
+   box(g,shell,0,1.49,.52,2.75,1.40,2.85);box(g,dark,0,1.03,-1.64,2.3,.93,1.07);
+   box(g,glass,0,1.27,-2.20,1.85,.42,.08);
+   for(const x of [-1.4,1.4]){box(g,light,x,1.47,.56,.06,.18,2.12);if(detailed)box(g,glass,x,1.83,.35,.07,.35,.78)}
+   box(g,light,0,2.27,.30,.95,.09,.22);
+  }else if(c.style==='engineering'){
+   box(g,shell,0,1.18,.55,1.94,.84,1.45);box(g,glass,0,1.34,-.22,1.55,.42,.07);
+   const boom=new T.Group();boom.position.set(0,.8,-1.16);g.add(boom);
+   box(boom,shell,0,.44,-.25,.31,1.08,.34,-.35);
+   box(boom,shell,0,.98,-.66,.29,.23,1.14,-.18);
+   box(boom,light,0,.97,-1.28,.61,.27,.31);
+   if(detailed)for(const x of [-.58,.58])box(g,dark,x,.98,-1.78,.23,.32,.75);
+   boom.userData.inspection=true;g.userData.survey.push(boom);
+  }else{
+   box(g,shell,0,1.15,-1.1,2.5,.75,1.65);box(g,glass,0,1.37,-1.94,1.94,.28,.08);
+   box(g,c.style==='carrier'?dark:shell,0,.98,.9,2.5,.68,2.25);
+   if(c.style==='carrier'){for(const x of [-.67,.67])box(g,light,x,1.43,1.02,.98,.24,1.35)}
+   else{box(g,shell,0,1.50,.72,2.4,.35,2.1);box(g,light,0,1.76,.72,.63,.12,.53)}
+   if(detailed)for(const x of [-1.29,1.29]){box(g,dark,x,1.03,.32,.06,.35,.83);box(g,light,x,1.27,1.13,.08,.11,.63)}
+  }
+  for(const x of [-W*.62,W*.62])box(g,light,x,.59,-L-.03,.30,.13,.07);
+  break;
+ }
+ case 'skiff':case 'catamaran':case 'reliefship': {
+  const large=c.style==='reliefship',twin=c.style==='catamaran';
+  const length=large?4.25:twin?2.05:2.5,width=large?2.0:twin?1.4:1.2;
+  if(twin){
+   for(const x of [-width*.74,width*.74])ellipsoid(g,shell,x,.06,0,.44,.44,length);
+   box(g,dark,0,.38,0,width*1.7,.29,length*1.36);
+   const head=new T.Group();head.position.set(0,.68,-.47);g.add(head);box(head,shell,0,.20,0,.59,.46,.64);box(head,glass,0,.26,-.36,.37,.27,.09);g.userData.survey.push(head);
+  }else{
+   // The low tier retains the rounded original hull silhouette; high tier adds deck details.
+   ellipsoid(g,shell,0,0,0,width,.52,length);
+   box(g,dark,0,.31,.08,width*1.54,.25,length*1.55);
+   if(large){
+    box(g,shell,0,1.04,-1.64,2.52,1.25,2.50);box(g,glass,0,1.38,-2.93,2.05,.30,.08);
+    box(g,shell,0,.90,.93,2.65,.81,1.93);box(g,light,0,1.38,.94,1.52,.11,.81);
+    if(detailed){for(const x of [-1.32,1.32]){box(g,glass,x,1.34,-1.45,.08,.35,1.28);box(g,light,x,.5,1.32,.10,.10,2.12)}cylinder(g,dark,0,2.07,-1.03,.10,.14,.85)}
+   }else{
+    box(g,shell,0,.74,-.45,.86,.62,.61);box(g,glass,0,1.13,-.61,.83,.25,.09);
+    duct(g,light,.52,.45,1.08,.36,.09,Math.PI/2);
+    if(detailed){for(const x of [-.88,.88])box(g,light,x,.56,0,.08,.08,2.25);box(g,dark,0,.49,1.54,.75,.17,.43)}
+   }
+  }
+  if(detailed){for(const x of [-width*.58,width*.58])box(g,light,x,.45,-length*.61,.12,.12,.34)}
+  break;
+ }
  case 'sub':
   ellipsoid(g,shell,0,0,0,1.1,1,3.5);box(g,shell,0,1.05,.1,.75,.9,1.0);box(g,dark,0,1.7,.1,.14,.65,.14);
   for(const x of [-1.2,1.2]){box(g,shell,x,0,1.85,.85,.14,1.2);ellipsoid(g,light,x*.6,-.1,-2.05,.17,.17,.12)}
@@ -103,9 +170,16 @@ export function mobilityQuality(mode,coarse,dpr){
  const tier=preference==='auto'?(coarse?'reduced':'auto'):preference;
  return {preference,tier,pixelRatio:Math.min(Math.max(.5,Number.isFinite(dpr)&&dpr>0?dpr:1),tier==='reduced'?1:1.4)};
 }
-function animateVehicleLOD(root,time){
- // Drive both variants from the same simulation clock, preserving animated rotors on a tier switch.
- for(const mesh of [root.userData.high,root.userData.low])for(const rotor of mesh.userData.spin)rotor.rotation.y=time*9;
+export function animateVehicleLOD(root,time,distance=0){
+ // Drive both variants from the same simulation clock and travelled game distance.
+ for(const mesh of [root.userData.high,root.userData.low]){
+  for(const rotor of mesh.userData.spin)rotor.rotation.y=time*9;
+  for(const wheel of mesh.userData.wheels)wheel.rotation.x=distance*2.2;
+  for(const head of mesh.userData.survey){
+   if(head.userData.inspection)head.rotation.x=Math.sin(time*1.2)*.12;
+   else head.rotation.y=Math.sin(time*1.4)*.55;
+  }
+ }
 }
 
 
@@ -158,7 +232,7 @@ export class MobilityRenderer{
  resize(){const w=Math.max(this.host.clientWidth,1),h=Math.max(this.host.clientHeight,1);this.renderer.setSize(w,h,false);this.camera.aspect=w/h;this.camera.updateProjectionMatrix()}
  setup(s){
   dispose(this.root);dispose(this.station);
-  const cave=s.craft.kind==='land',sub=s.craft.kind==='sub',surf=s.craft.kind==='surface';
+  const cave=s.craft.kind==='land',groundRoute=s.craft.kind==='ground',sub=s.craft.kind==='sub',surf=s.craft.kind==='surface';
   const sky=cave?0x15232a:sub?0x123a4d:0x9bbed0;
   this.scene.background=new T.Color(sky);this.scene.fog=new T.Fog(sky,cave?35:sub?40:190,cave?340:sub?180:850);
   const hemi=new T.HemisphereLight(cave?0xa9c9cf:0xe8f1f6,cave?0x3c2d25:0x5a6956,cave?1.9:2.8);this.root.add(hemi);
@@ -176,12 +250,20 @@ export class MobilityRenderer{
   }else{
     const terrain=mat(surf?0x7e9277:0x968b71,.95),cloud=mat(0xe0eef0,.9);
     for(let i=0;i<30;i++){const x=(i%2?1:-1)*(125+(i*37)%160),z=-i*29;const h=surf?8+i%5:15+(i*13)%45;part(this.root,new T.ConeGeometry(18+(i%6)*4,h,7),terrain,x,h*.5,z);}
-    if(!surf)for(let i=0;i<16;i++){const x=((i*47)%320)-160;oval(this.root,cloud,x,104+((i*17)%35),-i*39-35,14+(i%4)*6,4,8)}
+    if(!surf&&!groundRoute)for(let i=0;i<16;i++){const x=((i*47)%320)-160;oval(this.root,cloud,x,104+((i*17)%35),-i*39-35,14+(i%4)*6,4,8)}
+    if(groundRoute){
+     // Generic relief corridor. No actual map or facility geometry; no traffic obstacles.
+     const lane=mat(0x625d50,.94,.02),edge=mat(0xd6c58c,.8,.03);
+     box(this.root,lane,0,-.27,-250,156,.08,650);
+     const placements=new T.InstancedMesh(new T.BoxGeometry(.30,.05,4),edge,48),m=new T.Matrix4();
+     for(let i=0;i<24;i++)for(const j of [0,1]){m.makeTranslation(j?77:-77,-.18,-i*25);placements.setMatrixAt(i*2+j,m)}
+     placements.instanceMatrix.needsUpdate=true;placements.computeBoundingSphere();this.root.add(placements);
+    }
     if(surf){const wake=mat(0x8abbbd,.55);for(let i=0;i<26;i++)box(this.root,wake,(i*23)%140-70,.01,-i*25,12,.04,.2)}
   }
   this.player=createVehicleLOD(s.craft);this.wing=createVehicleLOD(s.craft);this.root.add(this.player,this.wing);
   const frame=mat(0x222e33,.55,.3),trim=mat(s.craft.paint,.55,.38),screen=mat(0x65bdb2,.45,.15,0x25967c);
-  const open=s.craft.station==='open flight deck',remote=s.craft.station==='remote station';
+  const open=['open flight deck','open bridge'].includes(s.craft.station),remote=s.craft.station==='remote station';
   // Camera-local instrument shroud, canopy pillars and visible stick. Distinct station layouts follow the vehicle class.
   box(this.station,frame,0,-.64,-1.12,2.7,.35,.44,-.12);
   box(this.station,trim,0,-.45,-1.25,2.5,.075,.12);
@@ -193,9 +275,9 @@ export class MobilityRenderer{
   this.render(s);
  }
  render(s){
-  for(const [obj,p] of [[this.player,s.player],[this.wing,s.wing]]){obj.position.set(p.x,p.y,p.z);obj.rotation.set(s.pitch*.5,0,s.bank*.7);animateVehicleLOD(obj,s.time)}
+  for(const [obj,p] of [[this.player,s.player],[this.wing,s.wing]]){obj.position.set(p.x,p.y,p.z);obj.rotation.set(s.pitch*.5,0,s.bank*.7);animateVehicleLOD(obj,s.time,-p.z)}
   const first=s.view==='station';this.player.visible=!first;this.station.visible=first;
-  if(first){this.camera.position.set(s.player.x,s.player.y+.45,s.player.z-.25);this.camera.rotation.set(s.pitch*.25,0,s.bank*.35)}
+  if(first){this.camera.position.set(s.player.x,s.player.y+(s.craft.kind==='ground'?1.7:['skiff','catamaran','reliefship'].includes(s.craft.style)?1.55:.45),s.player.z-.25);this.camera.rotation.set(s.pitch*.25,0,s.bank*.35)}
   else{this.camera.position.set(s.player.x,s.player.y+7,s.player.z+17);this.camera.lookAt(s.player.x,s.player.y+1,s.player.z-15)}
   for(const obj of [this.player,this.wing])setVehicleLOD(obj,this.quality.tier,obj.position.distanceTo(this.camera.position));
   for(let i=0;i<this.gateMeshes.length;i++)this.gateMeshes[i].visible=i>=s.gate;
@@ -208,3 +290,4 @@ export class MobilityRenderer{
  }
  close(){this.observer.disconnect();dispose(this.root);dispose(this.station);this.renderer.dispose();this.renderer.forceContextLoss();this.renderer.domElement.remove()}
 }
+

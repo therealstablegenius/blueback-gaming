@@ -17,7 +17,9 @@ with sync_playwright() as p:
         page.locator('#equipment-toggle').click()
         assert page.locator('#equipment-catalog [data-asset-id]').count()==42
         assert page.locator('#equipment-catalog [data-readiness=utility]').count()==7
-        assert page.locator('#equipment-catalog [data-readiness=concept]').count()==33
+        assert page.locator('#equipment-catalog [data-readiness=concept]').count()==20
+        assert page.locator('#equipment-catalog [data-readiness=vehicle]').count()==13
+        assert page.locator('[data-vehicle=cairn]').get_attribute('href').endswith('vehicle=cairn&role='+role)
         page.locator('#equipment-toggle').click()
         page.locator('#utility-select').select_option(utility)
         assert 'charges' in page.locator('#utility-description').inner_text()
@@ -48,3 +50,4 @@ with sync_playwright() as p:
         print(json.dumps({'viewport':label,'role':role,'catalog':42,'utility':utility,'remaining_after_use':2,'pause_frozen':True,'persisted':True,'errors':errors}),flush=True)
         context.close()
     browser.close()
+
