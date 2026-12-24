@@ -1899,10 +1899,11 @@ test('street atlas inventory separates identities from source evidence and retai
  assert.equal(v15.filter(row=>row.startsWith('como-')).length,5);
  assert.equal(v15.filter(row=>row.startsWith('jc-')).length,3);
  assert.ok(v15.every(row=>row.includes('Positive-length source overlap inside unchanged playable')));
- assert.equal(counted.filter(row=>!/,v(?:23|25)$/.test(row)).length,5564,'retain every pre-v23 identity in the six original inventories');
+ assert.equal(counted.filter(row=>!/,v(?:23|25|26)$/.test(row)).length,5564,'retain every pre-v23 identity in the six original inventories');
  assert.equal(counted.filter(row=>row.endsWith(',v23')).length,4,'four new mapped-corridor references in St. Louis');
  assert.equal(counted.filter(row=>row.endsWith(',v25')).length,4,'four new Cherokee corridor identities');
- assert.equal(counted.length,5572);
+ assert.equal(counted.filter(row=>row.endsWith(',v26')).length,5,'five new mapped-corridor references in Nights 6–7');
+ assert.equal(counted.length,5577);
  const v4=rows.filter(row=>row.endsWith(',v4'));
  assert.equal(v4.length,127);
  const references=new Set(readFileSync(root+'overlaps.csv','utf8').trim().split('\n').slice(1).map(row=>row.split(',')[0]));

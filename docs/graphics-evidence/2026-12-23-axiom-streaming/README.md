@@ -44,3 +44,11 @@ Reproduce this paired synthetic test on Node 24 with root dependencies present:
 
 ## Branch synchronization
 After the focused test baseline, main moved to `7cb9dbb58ff35da5f5b33fddb5c0e51f8153e30c` (#93 radio touch/UI). Compared all 23 paths: no overlap with this candidate, no engine/runtime test changes. Integrated the new main on the draft branch without altering its radio controls; full integrated CI remains required. At this check, live build stamp still pointed to `8bd755c`.
+
+
+## December 23, 20:47 CST follow-up — verified CI results
+The previous synchronized draft head `94dd572b6d8ef8fd0c35234c015e428c42c84cf0`, tested as merge snapshot `4398581` against base `7cb9dbb58ff35da5f5b33fddb5c0e51f8153e30c`, passed both existing CI gates:
+- [AXIOM pipeline gate](https://github.com/therealstablegenius/blueback-gaming/actions/runs/51486741548): dependencies, setup, asset generation, build, **19/19** Node tests, actual Chromium visual lab, artifact upload (`visual-output.zip`, artifact 17728032658).
+- [Live games graphics gate](https://github.com/therealstablegenius/blueback-gaming/actions/runs/51486741553): **2/2 build/API worker policy tests** and **10/10 browser canvas comparisons**. I-70 0.031% desktop / 0.067% mobile pixel difference (1% acceptance threshold); Arena, Ozark, She Devil and engine smoke 0.000% on desktop and phone. Seeded virtual-time software WebGL, 1280×720 and 390×844 CSS fixtures, reduced-motion; not native hardware FPS or a full gameplay or listening test. CI screenshots exist as artifacts, not independently inspected paired screenshots this pass.
+
+Main and the live build stamp now match `53f4828eccf1edf63d1f764250e732e6449da0a5`. `/health` returns healthy DEMO_ONLY. Since the verified CI base, there were 37 changed paths (including the independent She Devil rider release, Black Salt soft-lock isolation, St Louis street updates and health-route repair); none overlaps the six candidate paths. Sync the draft with this exact main and repeat the integrated CI; prior green result is not evidence of the new merge snapshot. Full root gameplay/build/release gates and current main's visual comparisons remain required before a production release. No release in this pass. New rotation: [Spades and Bid Whist onboarding baseline](../2026-12-23-parlor-rotation/README.md).

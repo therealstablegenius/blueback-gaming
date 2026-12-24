@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "atlas": "2796e573930ea61ee71ae0e5f54bf93224ceca7d (street atlas v25)",
+  "atlas": "2796e573930ea61ee71ae0e5f54bf93224ceca7d (street atlas v25 tile capture; v26 reference metadata)",
   "retrieved": "2026-12-23",
   "sourceCapabilities": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/wmts.cgi?SERVICE=WMTS&REQUEST=GetCapabilities",
   "capabilitiesSha256": "a68923c83a8a436dedeb6de08f8141c67680d4cabe2ec4d9b2da8081abf1794a",
@@ -35,13 +35,13 @@
       "game": "/kc-3d"
     },
     "stl": {
-      "referencePoints": 164,
+      "referencePoints": 169,
       "tiles": [
         "8/63/98"
       ],
       "bounds": [
-        -90.227749,
-        38.5932797,
+        -90.255173,
+        38.5557758,
         -90.1823407,
         38.6682237
       ],

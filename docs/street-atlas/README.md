@@ -1,12 +1,12 @@
-# Blueback street inventory v25 • 2026-12-23
+# Blueback street inventory v26 • 2026-12-23
 
-The ten area and route CSVs contain **6,078 rows and 6,071 distinct identities** after seven holds. v25 carries forward v24 and adds four Night 4 identities. The next milestone is **8,000**, with **1,929** remaining. There are **732** identities with bundled source geometry and **4,811** with bundled or Kansas City live source geometry after deduplicating the 89 names common to both. The remaining **1,260** have identification evidence without verified source geometry in the game. `overlaps.csv` and the version-specific evidence tables never add to these totals.
+The ten area and route CSVs contain **6,083 rows and 6,076 distinct identities** after seven holds. v26 carries forward v25 and adds five Night 6–7 identities. The next milestone is **8,000**, with **1,924** remaining. There are **732** identities with bundled source geometry and **4,811** with bundled or Kansas City live source geometry after deduplicating the 89 names common to both. The remaining **1,265** have identification evidence without verified source geometry in the game. `overlaps.csv` and the version-specific evidence tables never add to these totals.
 
 | Playable area | Identified | Bundled geometry | Live source geometry |
 |---|---:|---:|---:|
 | [London](ldn.csv) | 976 | 307 | — |
 | [Kansas City](kc.csv), including Truth Ave and Kansas City in 3D | 4,168 | 89 | 4,168 |
-| [St. Louis](stl.csv), including The River Ledger and Nights 1–5 | 163 | 111 | — |
+| [St. Louis](stl.csv), including The River Ledger and Nights 1–7 | 168 | 111 | — |
 | [Columbia](como.csv) | 149 | 129 | — |
 | [Jefferson City](jc.csv) | 115 | 93 | — |
 | [I-70 Across Missouri](i70.csv) | 1 | 1 | — |
@@ -15,7 +15,13 @@ The ten area and route CSVs contain **6,078 rows and 6,071 distinct identities**
 | [Dubai](dxb.csv) | 132 | 0 | Pending |
 | [Tokyo](tyo.csv) | 83 | 0 | Pending |
 
-The 732 bundled identities have retained local sample coverage. The 5,339 identities without equivalent local gameplay coverage consist of 4,079 Kansas City live-only identities and 1,260 identification-only identities. The retained Kansas City public spot check covered 12 live-only references. Sample coverage does not establish whole-street, grade, width, lane or field accuracy.
+The 732 bundled identities have retained local sample coverage. The 5,344 identities without equivalent local gameplay coverage consist of 4,079 Kansas City live-only identities and 1,265 identification-only identities. The retained Kansas City public spot check covered 12 live-only references. Sample coverage does not establish whole-street, grade, width, lane or field accuracy.
+
+### v26 — St. Louis Nights 6–7 and map drift sweep
+
+London came first: the live crossing, city profile and atlas modules matched the pinned main source byte-for-byte. The Tanner Hill approach remains on hold without independent naming evidence. Eight other deployed map modules (KC, Missouri and I-70) also matched their source blob IDs. This is a code/asset consistency check, not a new physical survey.
+
+[Six Saint Louis crossing references](v26-stl-nights.csv) use bounded [OpenStreetMap way versions and shared nodes](sources/stl-night67-osm-2026-12-23.json) and [eight independently retained Census TIGER/Line 2026 street centerlines](sources/stl-night67-tiger2026.geojson). The maximum distance from an OSM corner to the nearest vertex on either selected TIGER line is 4.5 m. Night 6 (Carondelet) adds Virginia Avenue, Haven Street and Krauss Street; Night 7 (Dutchtown) adds Osage Street and Louisiana Avenue. Virginia Avenue gains a Night 7 association and the existing South Compton Avenue gains a second association. Loughborough Avenue is 191.2 m along Virginia, beyond the collision wall at 187 m, and is retained as background evidence only. The opposite Haven branch is the same identity. House interiors add no streets. Night 6 has three counted associations and Night 7 four. The station references agree with the current source; no change to collision, missions or the rendered stage is proposed. These stages have stylized straight axes and are not validated continuous road geometry. Source attribution: OpenStreetMap contributors, ODbL 1.0; U.S. Census Bureau TIGER/Line 2026. The existing NASA reference manifest now reflects 169 St. Louis CSV reference points (including the held identity) and their updated extent; all five new points are covered by the original tile 8/63/98, so no imagery download or game boundary change was needed. The isolated desktop and touch Chromium checks rendered both stages and their source-dependent signs, including the shifted decorative signs at the far boundary; the six geographic reference stations remain separate from visible sign placement. London passed 70 bridge samples with zero sampled collisions, four approach junction HUD/GPS readouts, and 19.1 m walking samples on both bridges in each layout. The four cached Missouri core extracts again produced the same 21 route-label or generic-name review candidates, with no new canonical identity. The repository gates passed 289 unit tests plus 22 mock Peer Pay checks, 164 release tests, five SaaS tests, the casino build, and the audio browser check (not physical-device playback).
 
 ### v25 — Kansas City Prospect checkpoints and St. Louis Nights 4–5
 

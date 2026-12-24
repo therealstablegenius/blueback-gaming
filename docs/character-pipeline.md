@@ -33,6 +33,8 @@ python3 tools/characters/retarget_motion.py --fetch --bvh /tmp/cmu --body axiom0
 
 `she-devil-men.js` uses that player for She Devil's man on foot, on desktop and phone, and adds `createFighter(mesh, { group })` for the fist fight: stance, stepping feet, guard, punches, hit reactions and knockouts, posed from the fight's own timers. It never writes to the fight.
 
+The same file's `createRider(mesh, vehicle, mode)` seats him on She Devil's car, motorcycle, truck, boat and plane. Its `SIT` table gives the place of the hips, feet and hands on each vehicle, in metres; the joints are solved from those every frame, so any body size fits. On the motorcycle he is attached to the part that leans, and his hands follow the turning bars. The shared `seated()` in `kc-vehicles.js` is unchanged; Paseo still uses it, and so do the two brothers in their pickup.
+
 Rig (AXIOM bone names): `hips spine chest neck head jaw eyeL eyeR` and `upperArm foreArm hand upperLeg lowerLeg foot` + `L`/`R`. Metres, Y up, facing +Z, soles on y = 0. Rest pose: standing, arms hanging. Fingers are posed but not boned yet.
 
 | Tier | What a player gets |
