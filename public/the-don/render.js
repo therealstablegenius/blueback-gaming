@@ -1,4 +1,5 @@
 import * as T from '../casino-floor/three.module.js';
+import {createAssetModel,animateAsset,disposeAsset,setAssetLOD} from './arsenal-models.js';
 import {SIZE,EXIT,rng} from './game-core.js';
 const TAU=Math.PI*2;
 const materials={};
@@ -38,7 +39,7 @@ function crate(g,x,z,m){g.add(box(1.3,1.2,1.2,m,x,.62,z),box(1.4,.12,1.3,mat(0x4
 export class WorldRenderer{
  constructor(host){this.host=host;this.scene=new T.Scene();this.camera=new T.PerspectiveCamera(48,1,.1,240);this.renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});this.renderer.outputColorSpace=T.SRGBColorSpace;this.renderer.toneMapping=T.ACESFilmicToneMapping;this.renderer.toneMappingExposure=1.22;this.low=matchMedia('(pointer:coarse)').matches||new URLSearchParams(location.search).get('quality')==='low';this.renderer.shadowMap.enabled=!this.low;this.renderer.shadowMap.type=T.PCFSoftShadowMap;this.host.append(this.renderer.domElement);this.renderer.domElement.setAttribute('aria-label','Fictional 3D campaign arena');this.renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();document.dispatchEvent(new Event('don-context-lost'))});this.world=new T.Group();this.scene.add(this.world);this.camTarget=new T.Vector3();this.camPosition=new T.Vector3();this.objects=new Map();this.pulseMeshes=[];this.resize=()=>{let w=Math.max(1,this.host.clientWidth),h=Math.max(1,this.host.clientHeight);this.renderer.setPixelRatio(Math.min(devicePixelRatio||1,this.low?1:1.5,Math.sqrt(1920*1080/(w*h))));this.renderer.setSize(w,h,false);this.camera.aspect=w/h;this.camera.updateProjectionMatrix()};this.observer=new ResizeObserver(this.resize);this.observer.observe(host);this.resize();this.ray=new T.Raycaster();this.plane=new T.Plane(new T.Vector3(0,1,0),0)}
  disposeGroup(g){g.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){let ms=Array.isArray(o.material)?o.material:[o.material];for(const m of ms){if(m.map)m.map.dispose();m.dispose()}}});g.clear()}
- setup(ep,s){this.disposeGroup(this.world);this.world.clear();this.objects.clear();this.pulseMeshes=[];this.ep=ep;this.scene.background=new T.Color(ep.sky);this.scene.fog=new T.Fog(ep.sky,55,142);
+ setup(ep,s){disposeAsset(this.utilityModel);this.utilityModel=null;this.disposeGroup(this.world);this.world.clear();this.objects.clear();this.pulseMeshes=[];this.ep=ep;this.scene.background=new T.Color(ep.sky);this.scene.fog=new T.Fog(ep.sky,55,142);
  const ambient=new T.HemisphereLight(0xdce6ed,ep.ground,2.05);this.world.add(ambient);
  const sun=new T.DirectionalLight(ep.light,3.0);sun.position.set(-26,54,24);sun.castShadow=!this.low;sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-54;sun.shadow.camera.right=54;sun.shadow.camera.top=54;sun.shadow.camera.bottom=-54;sun.shadow.bias=-.0003;this.world.add(sun);
  const r=rng(ep.id*1007),m=mat(ep.ground,.95),colorTexture=terrainTexture(ep.id,ep.ground);m.map=colorTexture;
@@ -52,6 +53,7 @@ export class WorldRenderer{
  for(let i=0;i<18;i++){let x=(i%2?1:-1)*(29+r()*9),z=-30+r()*60;if(ep.theme==='dunes'||ep.theme==='mountain'||ep.theme==='canyon')rocks(this.world,x,z,1.2+r()*1.6,1.6+r()*2.6);else if(i%3===0)palm(this.world,x,z,r);else crate(this.world,x,z,mat(0x776d53))}
  const ring=new T.Mesh(new T.RingGeometry(4.5,5,48),new T.MeshBasicMaterial({color:0x6ae8f4,side:T.DoubleSide,transparent:true,opacity:.9}));ring.rotation.x=-Math.PI/2;ring.position.set(EXIT.x,.08,EXIT.z);this.world.add(ring);this.exitRing=ring;
  const gate=new T.Group();gate.position.set(EXIT.x,0,EXIT.z);gate.add(box(.4,4,.4,mat(0x4c6161),-4,2,0),box(.4,4,.4,mat(0x4c6161),4,2,0),box(8.4,.35,.45,mat(0x4c6161),0,4,0),box(3.7,.23,.5,new T.MeshStandardMaterial({color:0x64daea,emissive:0x64daea,emissiveIntensity:.85}),0,3.7,0));this.world.add(gate);
+ this.utilityModel=createAssetModel(s.inventory?.id);if(this.utilityModel){this.utilityModel.visible=false;this.utilityModel.scale.setScalar(1.8);this.world.add(this.utilityModel);if(this.low)setAssetLOD(this.utilityModel,true)}
  this.player=human(s.mode==='don');this.ally=human(s.mode==='ally');this.world.add(this.player,this.ally);
  const beacon=new T.Group();beacon.add(cylinder(.6,1.0,.7,mat(0x455b59),0,.35,0),cylinder(.12,.16,4,mat(0x6f857d),0,2,0),sphere(.4,new T.MeshStandardMaterial({color:0x7be6ad,emissive:0x53ad84,emissiveIntensity:1.8}),0,4.1,0));beacon.position.set(0,0,4);beacon.visible=ep.mode==='defend';this.world.add(beacon);this.beacon=beacon;
  this.shieldMesh=mesh(new T.SphereGeometry(1.95,20,16),new T.MeshBasicMaterial({color:0x79d7f2,transparent:true,opacity:.2,wireframe:true,depthWrite:false}));this.shieldMesh.visible=false;this.world.add(this.shieldMesh);
@@ -60,7 +62,8 @@ export class WorldRenderer{
  marker(kind){const g=new T.Group();if(kind==='data'){g.add(box(.95,.65,.75,mat(0x485651),0,.39,0),box(.62,.18,.6,new T.MeshStandardMaterial({color:0xf0ce75,emissive:0xbf8c30,emissiveIntensity:1}),0,.78,0))}else g.add(human(false,true));const ring=new T.Mesh(new T.RingGeometry(1.2,1.35,30),new T.MeshBasicMaterial({color:0xf4d17d,side:T.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.position.y=.03;g.add(ring);return g}
  position(o,p,dt){const u=o.userData;const walking=Math.hypot(p.x-u.lastX,p.z-u.lastZ)>.009;u.lastX=p.x;u.lastZ=p.z;o.position.set(p.x,0,p.z);o.rotation.y=p.heading??0;u.phase+=(walking?dt*10:dt*3);for(let i=0;i<u.legs.length;i++){u.legs[i].rotation.x=walking?Math.sin(u.phase+i*Math.PI)*.43:0;u.arms[i].rotation.x=walking?Math.sin(u.phase+i*Math.PI+Math.PI)*.23:0}u.body.position.y=walking?.04*Math.abs(Math.sin(u.phase)):0}
  entity(id,kind){let o=this.objects.get(id);if(!o){o=kind==='drone'||kind==='boss'?drone(kind==='boss'):this.marker(kind);this.objects.set(id,o);this.world.add(o)}return o}
- update(s,dt,instant=false){this.position(this.player,s.player,dt);this.position(this.ally,s.ally,dt);this.ally.visible=s.ally.hp>0;let used=new Set();for(const d of s.drones){if(d.hp<=0)continue;const o=this.entity(d.id,'drone');o.position.set(d.x,.15*Math.sin(s.time*3+d.z),d.z);o.rotation.y=d.heading||0;used.add(d.id)}
+ update(s,dt,instant=false){if(this.utilityModel){const age=s.inventory?.activatedAt==null?99:s.time-s.inventory.activatedAt;this.utilityModel.visible=age>=0&&age<1.8;if(this.utilityModel.visible){this.utilityModel.position.set(s.player.x+1.5,1.15+.18*Math.sin(age*5),s.player.z);this.utilityModel.rotation.y=age*2.4;animateAsset(this.utilityModel,age)}}
+ this.position(this.player,s.player,dt);this.position(this.ally,s.ally,dt);this.ally.visible=s.ally.hp>0;let used=new Set();for(const d of s.drones){if(d.hp<=0)continue;const o=this.entity(d.id,'drone');o.position.set(d.x,.15*Math.sin(s.time*3+d.z),d.z);o.rotation.y=d.heading||0;used.add(d.id)}
  if(s.boss?.hp>0){const o=this.entity('boss','boss');o.position.set(s.boss.x,0,s.boss.z);o.rotation.y=Math.atan2(s.player.x-s.boss.x,s.player.z-s.boss.z);used.add('boss')}
  for(const ob of s.objects){if(ob.state==='secured')continue;const o=this.entity(ob.id,ob.kind);o.position.set(ob.x,0,ob.z);if(ob.kind==='data')o.rotation.y=s.time*.8;used.add(ob.id)}
  for(const [id,o] of this.objects)if(!used.has(id))o.visible=false;else o.visible=true;
@@ -71,3 +74,4 @@ export class WorldRenderer{
  }
  groundPoint(x,y){const r=this.renderer.domElement.getBoundingClientRect(),p=new T.Vector2((x-r.left)/r.width*2-1,-(y-r.top)/r.height*2+1);this.ray.setFromCamera(p,this.camera);const v=new T.Vector3();return this.ray.ray.intersectPlane(this.plane,v)?{x:v.x,z:v.z}:null}
 }
+

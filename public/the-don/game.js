@@ -2,6 +2,7 @@ import {EPISODES,OPENING,SOURCES} from './campaign.js';
 import {createRun,step,interact,triggerShield,progressOf,goalOf,getSave,putSave,SIZE,EXIT} from './game-core.js';
 import {WorldRenderer} from './render.js';
 import {createAtlas} from './atlas.js';
+import {createAssetPreview} from './arsenal-preview.js';
 import {createArsenalUI} from './arsenal-ui.js';
 import {utilityStatus} from './arsenal.js';
 import {readMemory,writeMemory,createCharacterSession,observeCharacter,openingLine,nextCharacterLine,recordCompletion,characterSnapshot,HISTORICAL_QUOTES} from './character-runtime.js';
@@ -11,7 +12,8 @@ let memory=readMemory(localStorage),character=null;
 let narration=null,narrationEnabled=save.narration,availableNarration=new Set(),input={x:0,z:0,fire:false,aim:null},keys=new Set(),pad=null,difficulty='runner';
 const panels=['home','briefing','catalog','result'], hud=$('hud'),touch=$('touch');
 const stage=$('stage'), radar=$('radar'), rc=radar.getContext('2d');
-const arsenal=createArsenalUI({select:$('utility-select'),description:$('utility-description'),catalogToggle:$('equipment-toggle'),catalog:$('equipment-catalog'),status:$('utility-status'),guide:$('utility-guide'),action:$('utility-action'),storage:localStorage,onMessage:msg=>caption(msg,3)});
+const preview=createAssetPreview({panel:$('asset-preview'),host:$('preview-canvas'),title:$('preview-title'),turn:$('preview-turn'),quality:$('preview-quality'),stats:$('preview-stats'),close:$('preview-close')});
+const arsenal=createArsenalUI({select:$('utility-select'),description:$('utility-description'),catalogToggle:$('equipment-toggle'),catalog:$('equipment-catalog'),status:$('utility-status'),guide:$('utility-guide'),action:$('utility-action'),storage:localStorage,onMessage:msg=>caption(msg,3),onPreview:preview.show,onClosePreview:preview.close,previewButton:$('utility-preview')});
 const runFor=ep=>createRun(ep,save.mode,difficulty,arsenal.selection(save.mode));
 function doUtility(){if(screen==='playing'&&state)arsenal.activate(state)}
 $('utility-action').addEventListener('click',doUtility);
@@ -19,7 +21,7 @@ function soundLabel(){const b=$('sound');b.textContent=narrationEnabled?'Narrati
 function stopAudio(){if(narration){narration.pause();narration.currentTime=0;narration=null}}
 function narrate(id,force=false){if(!force&&!narrationEnabled)return;stopAudio();const file=id===0?'opening.mp3':'episode-'+id+'.mp3';if(!availableNarration.has(file)){if(force){alert('Recorded narration is not installed in this development build. The complete narration script is shown in the briefing.')}return}narration=new Audio(new URL('./narration/'+file,import.meta.url));narration.play().catch(()=>{if(force)alert('Narration playback could not start. The story remains available as text.')})}
 async function loadNarration(){try{const r=await fetch(new URL('./narration/manifest.json',import.meta.url));if(r.ok){const j=await r.json();availableNarration=new Set(j.files||[])}}catch{}}
-function openPanel(id){screen=id;for(const x of panels)$(x).hidden=x!==id;const play=id==='playing';hud.hidden=!play;touch.hidden=!play;$('pause').hidden=!play;document.body.toggleAttribute('playing',play);keys.clear();input.fire=false}
+function openPanel(id){if(id!=='briefing')preview.close();screen=id;for(const x of panels)$(x).hidden=x!==id;const play=id==='playing';hud.hidden=!play;touch.hidden=!play;$('pause').hidden=!play;document.body.toggleAttribute('playing',play);keys.clear();input.fire=false}
 function setMode(mode){save.mode=mode;putSave(localStorage,save);$('play-don').setAttribute('aria-pressed',String(mode==='don'));$('play-ally').setAttribute('aria-pressed',String(mode==='ally'));if(screen==='home'&&world){state=runFor(EPISODES[0]);world.setup(EPISODES[0],state)}}
 function updateContinue(){$('continue').textContent=save.completed.length?'Continue campaign':'Start campaign';if(save.completed.length===9)$('continue').textContent='Replay campaign'}
 function showHome(){stopAudio();character=null;openPanel('home');updateContinue();setMode(save.mode)}

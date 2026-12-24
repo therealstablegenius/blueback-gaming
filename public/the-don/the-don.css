@@ -23,3 +23,10 @@
 #utility-guide:empty{display:none}
 .control-hint{white-space:normal;text-align:center;max-width:calc(100% - 260px)}
 @media(pointer:coarse),(max-width:700px){#equipment-catalog{grid-template-columns:1fr}.utility-hud{padding-top:4px}#utility-action{font-size:.7rem;min-height:44px}#utility-status,#utility-guide{font-size:.62rem}}
+.loadout-actions,.preview-header{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.preview-header{justify-content:space-between}
+#equipment-catalog button{justify-self:start;font-size:.72rem;min-height:44px;padding:6px}
+#asset-preview{border:1px solid #65745d;border-radius:5px;padding:9px;display:grid;gap:7px}
+#preview-canvas{background:#263637;display:grid;place-items:center}
+#preview-canvas canvas{display:block;width:min(320px,100%);height:auto}
+#preview-stats{font-size:.75rem;color:var(--muted)}

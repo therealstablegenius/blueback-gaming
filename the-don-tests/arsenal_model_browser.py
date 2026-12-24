@@ -1,0 +1,51 @@
+"""Actual isolated Three.js PBR/LOD render verification; software GPU, not a frame-rate benchmark."""
+import os,json
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+URL=os.getenv('THE_DON_BASE_URL','http://127.0.0.1:8784/the-don/index.html')
+SCREENSHOTS=os.getenv('THE_DON_SCREENSHOT_DIR')
+with sync_playwright() as p:
+    browser=p.chromium.launch(**({'executable_path':os.environ['CHROMIUM_EXECUTABLE']} if 'CHROMIUM_EXECUTABLE' in os.environ else {}),headless=True,args=['--no-sandbox','--disable-dev-shm-usage','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
+    for label,options in [('desktop',dict(viewport={'width':1366,'height':768})),('mobile',dict(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,device_scale_factor=2))]:
+        ctx=browser.new_context(**options);page=ctx.new_page();errors=[]
+        page.on('pageerror', lambda e:errors.append(str(e)))
+        # A virtual standard gamepad tests the existing GamepadInput poll/mapping code, not a physical controller.
+        page.add_init_script("""window.testPad={connected:true,id:'Synthetic standard gamepad',axes:[0,0,0,0],buttons:Array.from({length:16},()=>({pressed:false,value:0}))}; Object.defineProperty(navigator,'getGamepads',{value:()=>[window.testPad]});""")
+        page.goto(URL,wait_until='domcontentloaded')
+        page.wait_for_function("document.body.dataset.ready==='true'",timeout=45000)
+        page.locator('#continue').click()
+        page.locator('#utility-select').select_option('iris')
+        page.locator('#equipment-toggle').click()
+        model_ids=page.locator('#equipment-catalog [data-preview]').evaluate_all("(nodes)=>nodes.map(n=>n.dataset.preview)")
+        assert len(model_ids)==12
+        checked=model_ids if label=='desktop' else ['iris','cairn','wren','zephyr','silt','mosaic']
+        for id in checked:
+            page.locator('[data-preview='+id+']').click()
+            preview=page.locator('#asset-preview')
+            page.wait_for_function("id=>document.getElementById('asset-preview').dataset.modelId===id",arg=id,timeout=30000)
+            assert page.locator('#preview-canvas canvas').count()==1
+            high=int(preview.get_attribute('data-triangles'));high_draws=int(preview.get_attribute('data-draws'))
+            assert high>0 and high_draws>0
+            if SCREENSHOTS and id in ['iris','cairn','wren','zephyr','silt','mosaic']:
+                Path(SCREENSHOTS).mkdir(parents=True,exist_ok=True)
+                page.locator('#asset-preview').screenshot(path=str(Path(SCREENSHOTS)/f'{label}-{id}.png'),timeout=30000)
+            page.locator('#preview-turn').click()
+            page.locator('#preview-quality').click()
+            low=int(preview.get_attribute('data-triangles'));low_draws=int(preview.get_attribute('data-draws'))
+            assert preview.get_attribute('data-lod')=='low' and 0<low<high and 0<low_draws<=high_draws,(id,high,low,high_draws,low_draws)
+            print(json.dumps({'viewport':label,'model':id,'high_triangles':high,'low_triangles':low,'high_draws':high_draws,'low_draws':low_draws}),flush=True)
+            page.locator('#preview-close').click()
+            assert page.locator('#preview-canvas canvas').count()==0
+        page.locator('#equipment-toggle').click()
+        page.locator('#launch').click()
+        page.wait_for_function("TheDon.snapshot().screen==='playing'")
+        # Wait for module/controller initialization before raising the virtual button.
+        page.wait_for_timeout(400)
+        page.evaluate("testPad.buttons[2]={pressed:true,value:1}")
+        page.wait_for_function("TheDon.snapshot().utility.charges===2",timeout=15000)
+        page.evaluate("testPad.buttons[2]={pressed:false,value:0}")
+        assert page.locator('#utility-guide').inner_text()
+        assert not errors,errors
+        print(json.dumps({'viewport':label,'synthetic_controller_X':True,'page_errors':errors}),flush=True)
+        ctx.close()
+    browser.close()
