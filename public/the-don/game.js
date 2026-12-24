@@ -83,8 +83,22 @@ $('map-close').onclick=()=>{$('map-panel').hidden=true;if(pausedByMap&&screen===
 window.addEventListener('don-context-lost',()=>{if(screen==='playing')togglePause();caption('3D context lost. Reload this page to recover.',120)});
 async function adaptBlueback(){try{const m=await import('../casino-floor/game-input.js');const settings=m.loadSettings();difficulty=settings.difficulty; m.installRemap([{id:'fire',label:'Pulse',code:'Space'},{id:'interact',label:'Interact',code:'KeyE'},{id:'reload',label:'Shield',code:'KeyQ'}],()=>settings); // Reuse Blueback controls where available.
  if(m.GamepadInput){pad=new m.GamepadInput({move(x,y){input.x=x;input.z=-y},look(){},fire(v){input.fire=v;input.aim=null},aim(){},press(code,down){if(!down)return;if(code==='KeyE')doInteraction();if(code==='KeyQ')doShield();if(code==='Escape')togglePause()},active:()=>screen==='playing'}, {0:'KeyE',1:'KeyQ',7:'fire',9:'Escape'},()=>settings)}}catch{/* standalone fallback: keyboard and touch remain functional */}}
+// A repeating damage advisory must not replace a speaking companion each second.
+// Objective, recovery and outcome notifications retain their immediate priority.
+// A recurring advisory is eligible only after the previous caption expires and
+// the character has had a chance to respond to the current simulation context.
+function updateGameplayCaption(t){
+ const advisory='Stay near your partner. Use your protective field.';
+ const events=state.events.splice(0),important=events.filter(message=>message!==advisory);
+ if(important.length){caption(important.join(' · '));return}
+ if(!captions.expired(t))return;
+ const line=nextCharacterLine(character,state);
+ if(line){caption(line,5,character.lastContext);return}
+ if(events.includes(advisory)){caption(advisory);return}
+ if(captions.active){captions.clear();paintCaption(null)}
+}
 let hudTime=0;
-function tick(t){raf=requestAnimationFrame(tick);const dt=Math.min(.06,(t-last)/1000||.016);last=t;if(pad?.poll)try{pad.poll(dt)}catch{pad=null}if(screen==='playing'&&state){step(state,dt,keyInput());observeCharacter(character,state);if(state.events.length){caption(state.events.splice(0).join(' · '));}else if(captions.expired(t)){const line=nextCharacterLine(character,state);if(line)caption(line,5,character.lastContext);else if(captions.active){captions.clear();paintCaption(null)}}hudTime+=dt;if(hudTime>.08){refreshHUD();hudTime=0}if(state.status!=='playing'){refreshHUD();end()}}if(world&&state&&screen!=='paused'){world.update(state,dt)}}
+function tick(t){raf=requestAnimationFrame(tick);const dt=Math.min(.06,(t-last)/1000||.016);last=t;if(pad?.poll)try{pad.poll(dt)}catch{pad=null}if(screen==='playing'&&state){step(state,dt,keyInput());observeCharacter(character,state);updateGameplayCaption(t);hudTime+=dt;if(hudTime>.08){refreshHUD();hudTime=0}if(state.status!=='playing'){refreshHUD();end()}}if(world&&state&&screen!=='paused'){world.update(state,dt)}}
 try{world=new WorldRenderer(stage);state=createRun(EPISODES[0],save.mode,difficulty);world.setup(EPISODES[0],state);soundLabel();showHome();loadNarration();adaptBlueback();raf=requestAnimationFrame(tick);document.body.dataset.ready='true'}catch(e){document.body.dataset.ready='error';$('continue').disabled=true;$('choose').disabled=true;const p=document.createElement('p');p.className='fiction';p.textContent='3D rendering is unavailable on this device. Try a modern WebGL-capable browser.';$('home').querySelector('.intro').append(p);console.warn('THE DON setup:',e.message)}
 // Local regression harness can inspect non-sensitive simulation state. No server, location or account data.
 window.TheDon={snapshot:()=>state?{screen,episode:current+1,mode:state.mode,player:{...state.player},ally:{...state.ally},status:state.status,progress:state.progress,score:state.score,drones:state.drones.length,character:characterSnapshot(character),rig:world?.characterSnapshot(),objectives:world?.objectiveSnapshot(),camera:world?.cameraSnapshot(),inspecting,ready:document.body.dataset.ready}:null};

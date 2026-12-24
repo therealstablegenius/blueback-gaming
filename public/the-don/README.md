@@ -361,5 +361,26 @@ The isolated caption timeline now freezes the exact unexpired caption, its autho
 
 **Not executed:** the terminal/checkout connection failed before the environment initialized. The native Node runner, actual desktop/touch Chromium, Python harness compilation, physical phones/controllers, GPU scene checks, complete campaign sessions and audio/lip alignment remain pending. The installed manifest still has zero recordings for 230 prepared cues; no generated or cloned voice, music, or new likeness asset was added. Reproduce with `node --test the-don-tests/caption-timeline.test.mjs`, `node --test the-don-tests/*.test.mjs` and the existing `expression_browser.py` in all four role/viewport combinations when the executor returns. Next: install approved original recordings and verify actual cue/caption timing and facial motion, then complete physical-device/recovery pose release checks. Development branch only, no main merge or deployment.
 
+## Preserve contextual companion dialogue during repeated advisories — 2026-12-24
+
+At parent 2933ff61, every repeated generic damage advisory immediately replaced the current caption and reset its facial expression context. With one advisory per second, neither playable role could finish its six-second opening line or produce an automatic context-aware response; repeated messages also submitted the same potential recording cue every second.
+
+The isolated gameplay caption scheduler now distinguishes only the existing repetitive safety advisory from other game notifications. Objective, recovery, shield and outcome messages still appear immediately; simultaneous repeated advice does not dilute those higher-priority captions. During ordinary play a visible fictional line retains its authored duration and facial context. When the caption expires, the actual character runtime gets its normal opportunity to respond before the generic advice is eligible again. An isolated advice can still appear when idle; it no longer extends its own duration each time it repeats. The scheduler drains each frame's events, preserves manual check-ins, and creates no new scripts or audio. This is solely a fictional presentation scheduling rule; mission mechanics, actor health, role state, memory, input, rigs, and recording manifests remain unchanged.
+
+Controlled comparison using the actual game tick and caption handlers in chapter one, for both playable roles, with one supplied advisory per second for 14 seconds and the existing character runtime responding to a simulated low-health state:
+
+| Observable output | Parent | Revised |
+|---|---|---|
+| Context at second 1 and 5 | Neutral; opening replaced | Original opening/role-specific chapter context maintained |
+| Context at second 10 and 14 | Neutral; recurring advisory | Role-specific fictional wounded-context response |
+| Narration cue submission count, including opening | 15 | 3 (opening, advisory, fictional response) |
+| Important objective/recovery events | Immediate, mixed with recurring advisory | Immediate, distinct from the repetitive advisory |
+
+These counts are media-request doubles, not recorded sounds or measurements of speech or rendered face quality. Gameplay advice is intentionally omitted while another caption is visible or a more important event takes precedence; the existing health HUD remains available.
+
+**Actual verification:** 49/49 adapted V8 test groups passed (46 existing core, character, humor, spirit, recovery, recovery presentation, continuity, narration and pause-caption groups plus three new dialogue-priority groups). The parent passed 46/49, with all three new groups reproducing defects. The new actual-handler fixtures cover all 18 chapter/role combinations, preserving opening context, a context-aware response during repetitive advisories, objective/recovery events, caption expiry, manual check-ins and media-request deduplication. The entire revised game module parsed after adapting static imports and the browser-only import.meta URL. No native runner or browser was involved.
+
+**Not executed:** the terminal/checkout connection remains unavailable; native Node/Three.js geometry tests, actual desktop/touch Chromium, physical devices, GPU expression and gesture rendering, complete gameplay sessions and sound/lip alignment were not run. Reproduce with `node --test the-don-tests/dialogue-priority.test.mjs` and the full existing suite when the executor returns. The manifest still contains 0 installed audio recordings for 230 script cues, so no claim of audible narration or lip sync is made. Next priority: install approved original recordings, verify both desktop/mobile roles against actual playback and facial timing, and complete the earlier recovery/character browser gates. Development branch only; no merge or deployment.
+
 ## Credits and boundaries
 Original Howard Rice Media / Blueback Gaming story and implementation. See campaign.js for factual biographical source links and separately labeled fictional dialogue. The titular public figure is not represented as actually having served in this fictional conflict. Enemies are machines in imaginary arenas. Existing games, backend and payment systems remain untouched.
