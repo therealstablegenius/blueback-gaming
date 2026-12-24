@@ -6,7 +6,7 @@ import {join} from 'node:path';
 import {tmpdir} from 'node:os';
 import {pathToFileURL} from 'node:url';
 const F = 'axiom0-casino/floor/', dir = mkdtempSync(join(tmpdir(), 'camp-')), three = pathToFileURL('node_modules/three/build/three.module.js').href;
-for (const f of ['bb-campaign', 'kc-signs', 'kc-district', 'bb-player', 'bb-music', 'kc-grid', 'kc-centerlines']) writeFileSync(join(dir, f + '.mjs'), readFileSync(F + f + '.js', 'utf8').replaceAll('./three.module.js', three).replace(/from '\.\/([a-z-]+)\.js'/g, "from './$1.mjs'"));
+for (const f of ['bb-campaign', 'kc-signs', 'kc-district', 'bb-player', 'bb-music', 'kc-grid', 'kc-centerlines', 'kc-campaign-board']) writeFileSync(join(dir, f + '.mjs'), readFileSync(F + f + '.js', 'utf8').replaceAll('./three.module.js', three).replace(/from '\.\/([a-z-]+)\.js'/g, "from './$1.mjs'"));
 const load = (f) => import(pathToFileURL(join(dir, f + '.mjs')).href), pack = JSON.parse(readFileSync(F + 'campaign/pack.json', 'utf8'));
 test('the pack: every file is there, small enough to serve, and names who paid', () => {
   assert.equal(pack.paidFor, 'Paid for by Howard Rice for 3rd District In District, Mark Hall, Treasurer');
@@ -36,4 +36,9 @@ test('city signs: commercial walls only, never beside a public building, never i
 test('the playlist: songs by name, and the next one skips what will not play', async () => {
   const P = await load('bb-player'), t = P.tracks(); assert.ok(t.length > 30); assert.ok(t.every((x) => x.artist && (x.title || x.n))); assert.equal(t.filter((x) => !x.title).length, 0, 'every song has its title'); assert.equal(new Set(t.map((x) => x.id || x.list)).size, t.length, 'no repeats');
   assert.equal(P.nextTrack(0, 1, [1, 2, 3], new Set([1]), false), 2); assert.equal(P.nextTrack(0, -1, [1, 2, 3], new Set(), false), 2); assert.equal(P.nextTrack(0, 1, [1, 2], new Set([0, 1]), false), -1); for (let i = 0; i < 20; i++) assert.notEqual(P.nextTrack(1, 1, [1, 2, 3], new Set(), true), 1);
+});
+test('the film billboard: plays only what the pack allows, off the road and clear of buildings', async () => {
+  const B = await load('kc-campaign-board'), D = await load('kc-district'); assert.equal(B.boardClip(pack), 'fix-it-01.mp4'); assert.equal(B.boardClip({...pack, on: false}), null); assert.equal(B.boardClip({...pack, videos: []}), null); assert.ok(D.inThird(B.PLACE.lat, B.PLACE.lon));
+  const home = {pts: [{x: 6, z: 6}, {x: 40, z: 6}, {x: 40, z: 40}, {x: 6, z: 40}]}, at = {x: 0, z: 0, arms: [{width: 14}]}, s = B.standAt(at, {homes: [home]}); assert.ok(s && Math.abs(s.x) > 7 && Math.abs(s.z) > 7 && !(s.x > 6 && s.z > 6));
+  assert.equal(B.standAt(at, {homes: [{pts: [{x: -90, z: -90}, {x: 90, z: -90}, {x: 90, z: 90}, {x: -90, z: 90}]}]}), null, 'no room, no billboard');
 });
