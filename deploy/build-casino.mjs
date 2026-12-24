@@ -49,7 +49,7 @@ export function buildCasino(out=join(repo,'dist-casino')) {
   if(!preservedOpening)floorHtml=floorHtml.replace('poster="hrm-seal-poster.jpg"','poster="/media/opening-poster.webp"').replace('src="hrm-opening.mp4"','src="/media/blueback-opening.mp4"');
   rmSync(out,{recursive:true,force:true});mkdirSync(out,{recursive:true});
   cpSync(rootPublic,out,{recursive:true});
-  buildSync({entryPoints:[join(repo,'graphics/table.js')],bundle:true,minify:true,format:'iife',target:'es2022',outfile:join(out,'blueback3d.js')});
+  buildSync({entryPoints:[join(repo,'graphics/table.js')],bundle:true,minify:true,format:'iife',target:'es2022',logOverride:{'import-is-undefined':'error'},outfile:join(out,'blueback3d.js')});
   cpSync(join(repo,'graphics/THREE-LICENSE.txt'),join(out,'THREE-LICENSE.txt'));
   const target=join(out,'casino-floor');mkdirSync(target);
   cpSync(join(repo,'node_modules/three/build/three.module.js'),join(target,'three.module.js'));
