@@ -1,0 +1,128 @@
+{
+  "version": 29,
+  "review_date": "2026-12-23",
+  "source_terms": "U.S. Government public domain",
+  "source_terms_url": "https://www.census.gov/about/policies/quality/copyright.html",
+  "sources": [
+    {
+      "id": "20091",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/ROADS/tl_2026_20091_roads.zip",
+      "date": "2026-10-14",
+      "sha256": "e70969277dc67f7a149d56593e2eec568e34f08da8acf327c3e27998de39f082",
+      "bytes": 2771941
+    },
+    {
+      "id": "20209",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/ROADS/tl_2026_20209_roads.zip",
+      "date": "2026-10-14",
+      "sha256": "5f4e81055ec10f7324279b8946ec6298987bd035e1bdf7a30c0ca41933c291e2",
+      "bytes": 998106
+    },
+    {
+      "id": "29037",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/ROADS/tl_2026_29037_roads.zip",
+      "date": "2026-10-14",
+      "sha256": "164058c28cd1b8f42d39448f872448233092da5bc582c8a712d99f18763425d0",
+      "bytes": 944796
+    },
+    {
+      "id": "29047",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/ROADS/tl_2026_29047_roads.zip",
+      "date": "2026-10-14",
+      "sha256": "7586fbbf8de2ac87367b2c350e9560b0959b1509e61be18d1852d55b68402531",
+      "bytes": 1444937
+    },
+    {
+      "id": "29095",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/ROADS/tl_2026_29095_roads.zip",
+      "date": "2026-10-14",
+      "sha256": "2d57afe1f0bd9932a86b234ac35a87449812c6dd5aaacc7b589a627fdbfa6a02",
+      "bytes": 2890221
+    },
+    {
+      "id": "29165",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/ROADS/tl_2026_29165_roads.zip",
+      "date": "2026-10-14",
+      "sha256": "bb4b980d29076915af930158462a0803ab19f639572b95dac8a55194fc0a0c78",
+      "bytes": 1023412
+    },
+    {
+      "id": "place-20",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/PLACE/tl_2026_20_place.zip",
+      "date": "2026-10-14",
+      "sha256": "e154312852b91faf8f51c886123ca3c02322a2716a07d44a09414bb757dcfd56",
+      "bytes": 1678130
+    },
+    {
+      "id": "place-29",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/PLACE/tl_2026_29_place.zip",
+      "date": "2026-10-14",
+      "sha256": "be9b13d02046854c1e7900243191f0bc123a88a0be965c4f4b60008ad5b642e6",
+      "bytes": 3099569
+    }
+  ],
+  "grid_wgs84": [
+    -94.784,
+    38.82,
+    -94.344,
+    39.4
+  ],
+  "normalized_identities": 3124,
+  "alias_holds": 670,
+  "tile_samples_total": 18,
+  "tile_samples_counted": 11,
+  "municipalities": {
+    "Avondale, MO": 9,
+    "Belton, MO": 99,
+    "Birmingham, MO": 4,
+    "Claycomo, MO": 8,
+    "Fairway, KS": 7,
+    "Ferrelview, MO": 3,
+    "Gladstone, MO": 31,
+    "Glenaire, MO": 11,
+    "Grandview, MO": 51,
+    "Greenwood, MO": 54,
+    "Houston Lake, MO": 3,
+    "Independence, MO": 269,
+    "Kansas City, KS": 361,
+    "Kearney, MO": 108,
+    "Lake Quivira, KS": 7,
+    "Lake Winnebago, MO": 12,
+    "Leawood, KS": 48,
+    "Lee's Summit, MO": 765,
+    "Lenexa, KS": 66,
+    "Liberty, MO": 398,
+    "Loch Lloyd, MO": 21,
+    "Merriam, KS": 25,
+    "Mission Hills, KS": 14,
+    "Mission Woods, KS": 2,
+    "Mission, KS": 10,
+    "North Kansas City, MO": 40,
+    "Oaks, MO": 2,
+    "Oakview, MO": 2,
+    "Oakwood Park, MO": 5,
+    "Oakwood, MO": 2,
+    "Olathe, KS": 100,
+    "Overland Park, KS": 131,
+    "Parkville, MO": 95,
+    "Platte City, MO": 45,
+    "Platte Woods, MO": 8,
+    "Pleasant Valley, MO": 28,
+    "Prairie Village, KS": 23,
+    "Raymore, MO": 43,
+    "Raytown, MO": 24,
+    "River Bend, MO": 1,
+    "Riverside, MO": 39,
+    "Roeland Park, KS": 6,
+    "Shawnee, KS": 41,
+    "Smithville, MO": 64,
+    "Sugar Creek, MO": 26,
+    "Weatherby Lake, MO": 12,
+    "Westwood, KS": 1
+  },
+  "game_spaces": [
+    "Kansas City in 3D",
+    "Truth Ave live exterior"
+  ],
+  "notes": "Only named local S1400 line overlap >=20m within a clipped incorporated-place interior. Reference coordinates are not surveyed checkpoints. Existing KCMO and I-70 names and direction variants conservatively excluded. No whole-street gameplay claim."
+}

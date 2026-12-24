@@ -40,7 +40,12 @@
 .cave-bar button{min-height:44px;font-size:.82rem;padding:6px 10px}#cave-content{flex:1;min-height:0;display:flex}#cave-frame{border:0;width:100%;height:100%}
 @media(pointer:coarse),(max-width:700px){#cave-hud{top:105px;left:7px;font-size:.65rem;padding:5px;max-width:50%}#cave-enter{font-size:.72rem;padding:5px}}
 /* Paused character inspection hides mission overlays and input surfaces, not the resume control. */
-body[data-inspecting] #hud .mission-hud,body[data-inspecting] #hud .health-hud,body[data-inspecting] #hud .control-hint,body[data-inspecting] #radar,body[data-inspecting] #touch{display:none!important}body[data-inspecting] #caption{bottom:16px;max-width:90%}
+body[data-inspecting] #hud .mission-hud,body[data-inspecting] #hud .health-hud,body[data-inspecting] #hud .control-hint,body[data-inspecting] #radar,body[data-inspecting] #touch,body[data-inspecting] #gameplay-camera{display:none!important}body[data-inspecting] #caption{bottom:16px;max-width:90%}
 @media(pointer:coarse),(max-width:700px){body[data-inspecting] #atlas,body[data-inspecting] #sound{display:none}}
 
 body[data-inspecting] #cave-hud{display:none!important}
+
+/* Preserve the radar and readable captions beside the closer full-body view on portrait touch screens. */
+@media (pointer:coarse) and (orientation:portrait),(max-width:700px) and (orientation:portrait){
+ body:not([data-inspecting]) #caption{left:10px;transform:none;max-width:calc(100% - 116px)}
+}

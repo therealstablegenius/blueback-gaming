@@ -70,8 +70,15 @@ function render(x){const {s,p,area,ctrl,add,el,group,cards,card,score,button,sen
     ctrl.append(button('Discard six · name trump',()=>send({type:'discard',cards:selection.map(i=>s.hand[i]),trump:Number(sel.value)}),!active||selection.length!==6,'gold-button'))}
    else ctrl.append(button('Discard six',()=>send({type:'discard',cards:selection.map(i=>s.hand[i])}),!active||selection.length!==6,'gold-button'));
    ctrl.append(button('Let the Oracle choose',()=>send(legal[0]),!active));return}
-  area.append(group('Your hand',[cards(s.hand,s.phase==='play'&&my?(i,c)=>{if(playable.has(c))send({type:'play',card:c})}:null)]));
-  area.querySelectorAll('.hand-panel:last-child .playing-card').forEach((b,i)=>{if(s.phase==='play'&&my&&!playable.has(s.hand[i]))b.classList.add('muted-card')});
+  const restricted=s.phase==='play'&&my&&s.hand.some(c=>!playable.has(c));
+  const handPanel=group(restricted?'Your hand · choose an available card':'Your hand',[cards(s.hand,s.phase==='play'&&my?(i,c)=>{if(playable.has(c))send({type:'play',card:c})}:null)]);
+  area.append(handPanel);
+  handPanel.querySelectorAll('.playing-card').forEach((b,i)=>{
+   if(s.phase==='play'&&my&&!playable.has(s.hand[i])){
+    b.classList.add('muted-card');
+    b.disabled=true; // A muted, ineligible card must not be a keyboard or touch action.
+   }
+  });
   if(s.phase==='bid'&&my){
    if(g==='spades'){const sel=document.createElement('select');sel.setAttribute('aria-label','Your bid');for(let n=0;n<=13;n++)sel.add(new Option(n===0?'Nil (0)':String(n),String(n)));sel.value=String(legal[0]?.bid??3);ctrl.append(sel,button('Bid',()=>send({type:'bid',bid:Number(sel.value)}),!active,'gold-button'))}
    else{const books=document.createElement('select'),mode=document.createElement('select');books.setAttribute('aria-label','Books');mode.setAttribute('aria-label','Direction');for(let n=3;n<=7;n++)books.add(new Option(n+' books',String(n)));for(const [v,l] of [['up','Uptown'],['down','Downtown'],['none','No-trump']])mode.add(new Option(l,v));
@@ -88,9 +95,15 @@ function render(x){const {s,p,area,ctrl,add,el,group,cards,card,score,button,sen
   const sd=s.showdown;if(sd)area.append(el('p','Hand '+sd.handNo+': '+(sd.folded!==undefined?(sd.folded===p?'you folded':OPP()+' folded')+' — '+sd.pot+' chips to '+(sd.winner===p?'you':OPP()):(sd.winner===null?'split pot':((sd.winner===p?'you win ':OPP()+' wins ')+sd.pot)+' · your '+sd.names[p]+' vs '+sd.names[1-p]+' · they held '+sd.hands[1-p].map(cardName).join(' '))),'small-info'));
   return}
  if(g==='video-poker'){const m=s.machine;area.append(score([['Your credits',m.credits],['Hands',m.played+' of '+s.rounds],[OPP(),s.opponent.credits+' · '+s.opponent.played+' played']]));
-  if(m.phase==='draw'){area.append(group('Hold the cards you want to keep',[cards(m.hand,i=>toggle(i,true))]));area.querySelectorAll('.hand-panel:last-child .playing-card').forEach((b,i)=>{if(selection.includes(i))b.append(el('span','HELD','held-tag'))});
-   ctrl.append(button('Draw',()=>send({type:'draw',hold:selection}),!active,'gold-button'),button('Oracle’s hold',()=>{x.select(legal[0].hold)},!active))}
-  else{area.append(group(m.last?'Last hand · '+m.last.name+(m.last.win?' · won '+m.last.win:''):'Press deal',[cards(m.last?m.last.hand:[null,null,null,null,null])]));add('Deal · 5 credits',{type:'deal'},m.played>=s.rounds,'gold-button')}
+  if(m.phase==='draw'){
+   const canHold=(x.inputReady??active)&&legal.some(a=>a.type==='draw'),held=selection.length;
+   const panel=group('Hold the cards you want to keep · '+held+' of 5 held',[cards(m.hand,canHold?i=>toggle(i,true):null)]);
+   panel.classList.add('vp-hold-panel');area.append(panel);
+   panel.querySelectorAll('.playing-card').forEach((b,i)=>{const picked=selection.includes(i);b.dataset.vpCard=i+':'+m.hand[i];b.setAttribute('aria-pressed',String(picked));b.classList.toggle('selected',picked);if(picked)b.append(el('span','HELD','held-tag'))});
+   const n=5-held;
+   ctrl.append(button(n?'Draw · '+n+' new '+(n===1?'card':'cards'):'Draw · keep all 5',()=>send({type:'draw',hold:selection}),!canHold,'gold-button'),button('Oracle’s hold',()=>{x.select(legal.find(a=>a.type==='draw').hold)},!canHold))}
+  else{const canDeal=(x.inputReady??active)&&legal.some(a=>a.type==='deal')&&m.played<s.rounds;
+   area.append(group(m.last?'Last hand · '+m.last.name+(m.last.win?' · won '+m.last.win:''):(canDeal?'Press deal':'Waiting for the next hand'),[cards(m.last?m.last.hand:[null,null,null,null,null])]));add('Deal · 5 credits',{type:'deal'},!canDeal,'gold-button')}
   return}
  if(g==='three-card'){area.append(score([['Your chips',s.chips[p]],[OPP(),s.chips[1-p]],['Hand',s.round+' of '+s.rounds]]));
   area.append(group('Howard, your dealer',[cards([null,null,null])]),group('Your hand',[cards(s.hand||[])]));

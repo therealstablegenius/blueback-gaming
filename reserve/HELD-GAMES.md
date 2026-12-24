@@ -2,6 +2,10 @@
 
 Howard's direction, 2026-12-23: "All reserve games for future releases." Everything below is already saved in this repository on its own branch and is not on the live site. The weekly reserve drop may release one held item a week as a headline (see the rules at the end).
 
+## Released
+
+- 2026-12-23: THE DON (the-don-release, the-don-production, the-don-arsenal) released at /the-don on Howard's direction ("Publish"). All 45 DON tests, npm test 289, axiom0-casino 51 and demo, test:release 170, test:saas 5 passed; Chrome check clean.
+
 ## Held games
 
 | Branch | Last change | Commits not on main | Last note |

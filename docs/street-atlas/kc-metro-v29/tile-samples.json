@@ -1,0 +1,688 @@
+[
+  {
+    "key": "ne lakewood way",
+    "geoid": "2941348",
+    "street": "NE Lakewood Way",
+    "municipality": "Lee's Summit, MO",
+    "point": [
+      -94.3561675,
+      39.008894
+    ],
+    "tile": [
+      85,
+      47
+    ],
+    "url": "https://bluebackgaming.com/api/kc/tile/85/47",
+    "roads": [
+      [
+        "NE Lakewood Way",
+        3,
+        [
+          2803,
+          0,
+          2800,
+          165,
+          2865,
+          1623,
+          2866,
+          1767,
+          2886,
+          2314,
+          2919,
+          3473,
+          2929,
+          3582,
+          2941,
+          4000
+        ]
+      ]
+    ],
+    "sourceMissing": [],
+    "offsetM": 0.0,
+    "passed": true
+  },
+  {
+    "key": "e salisbury rd",
+    "geoid": "2935000",
+    "street": "E Salisbury Rd",
+    "municipality": "Independence, MO",
+    "point": [
+      -94.3721785,
+      39.1068495
+    ],
+    "tile": [
+      82,
+      71
+    ],
+    "url": "https://bluebackgaming.com/api/kc/tile/82/71",
+    "roads": [
+      [
+        "E Salisbury Rd",
+        3,
+        [
+          0,
+          2913,
+          3765,
+          2782,
+          5000,
+          2732
+        ]
+      ]
+    ],
+    "sourceMissing": [],
+    "offsetM": 0.014,
+    "passed": true
+  },
+  {
+    "key": "s liberty pkwy",
+    "geoid": "2942032",
+    "street": "S Liberty Pkwy",
+    "municipality": "Liberty, MO",
+    "point": [
+      -94.4601265,
+      39.2094565
+    ],
+    "tile": [
+      64,
+      97
+    ],
+    "url": "https://bluebackgaming.com/api/kc/tile/64/97",
+    "roads": [
+      [
+        "S Liberty Pkwy",
+        3,
+        [
+          0,
+          1162,
+          727,
+          1162,
+          1620,
+          1295,
+          2857,
+          1458,
+          3470,
+          1548,
+          4567,
+          1706,
+          5000,
+          1770
+        ]
+      ],
+      [
+        "S Liberty Pkwy",
+        3,
+        [
+          5000,
+          1608,
+          1687,
+          1162,
+          1310,
+          1099,
+          759,
+          1020,
+          304,
+          975,
+          0,
+          963
+        ]
+      ]
+    ],
+    "sourceMissing": [],
+    "offsetM": 0.017,
+    "passed": true
+  },
+  {
+    "key": "state ave",
+    "geoid": "2036000",
+    "street": "State Ave",
+    "municipality": "Kansas City, KS",
+    "point": [
+      -94.7003665,
+      39.116605
+    ],
+    "tile": [
+      16,
+      74
+    ],
+    "url": "https://bluebackgaming.com/api/kc/tile/16/74",
+    "roads": [
+      [
+        "State Ave",
+        3,
+        [
+          5000,
+          597,
+          1159,
+          619,
+          0,
+          633
+        ]
+      ]
+    ],
+    "sourceMissing": [],
+    "offsetM": 0.019,
+    "passed": true
+  },
+  {
+    "key": "metcalf ave",
+    "geoid": "2053775",
+    "street": "Metcalf Ave",
+    "municipality": "Overland Park, KS",
+    "point": [
+      -94.667816,
+      38.863721
+    ],
+    "tile": [
+      23,
+      10
+    ],
+    "url": "https://bluebackgaming.com/api/kc/tile/23/10",
+    "roads": [
+      [
+        "Metcalf Ave",
+        3,
+        [
+          1183,
+          4000,
+          1189,
+          2045,
+          1197,
+          1362,
+          1199,
+          1209,
+          1201,
+          0
+        ]
+      ]
+    ],
+    "sourceMissing": [],
+    "offsetM": 0.012,
+    "passed": true
+  },
+  {
+    "key": "thousand oaks dr",
+    "geoid": "2956288",
+    "street": "Thousand Oaks Dr",
+    "municipality": "Parkville, MO",
+    "point": [
+      -94.7450075,
+      39.2020435
+    ],
+    "tile": [
+      7,
+      95
+    ],
+    "url": "https://bluebackgaming.com/api/kc/tile/7/95",
+    "roads": [
+      [
+        "Thousand Oaks Dr",
+        3,
+        [
+          1793,
+          3166,
+          2590,
+          3124,
+          2876,
+          3023,
+          3131,
+          2859,
+          3335,
+          2676,
+          4650,
+          1411,
+          5000,
+          1044
+        ]
+      ]
+    ],
+    "sourceMissing": [],
+    "offsetM": 0.0,
+    "passed": true
+  },
+  {
+    "key": "vicie ave",
+    "geoid": "2904384",
+    "street": "Vicie Ave",
+    "municipality": "Belton, MO",
+    "point": [
+      -94.5153605,
+      38.8379615
+    ],
+    "tile": [
+      53,
+      4
+    ],
+    "url": "https://bluebackgaming.com/api/kc/tile/53/4",
+    "roads": [
+      [
+        "Vicie Ave",
+        3,
+        [
+          3761,
+          4000,
+          3748,
+          3785,
+          3531,
+          138,
+          3528,
+          75,
+          3524,
+          0
+        ]
+      ]
+    ],
+    "sourceMissing": [],
+    "offsetM": 0.0,
+    "passed": true
+  },
+  {
+    "key": "watson dr",
+    "geoid": "2938072",
+    "street": "Watson Dr",
+    "municipality": "Kearney, MO",
+    "point": [
+      -94.375301,
+      39.355795
+    ],
+    "tile": [
+      81,
+      133
+    ],
+    "url": "https://bluebackgaming.com/api/kc/tile/81/133",
+    "roads": [
+      [
+        "Watson Dr",
+        3,
+        [
+          3712,
+          1281,
+          3698,
+          4000
+        ]
+      ]
+    ],
+    "sourceMissing": [],
+    "offsetM": 0.005,
+    "passed": true
+  },
+  {
+    "key": "s blackbob rd",
+    "geoid": "2052575",
+    "street": "S Blackbob Rd",
+    "municipality": "Olathe, KS",
+    "point": [
+      -94.761048,
+      38.862352
+    ],
+    "tile": [
+      4,
+      10
+    ],
+    "url": "https://bluebackgaming.com/api/kc/tile/4/10",
+    "roads": [
+      [
+        "S Blackbob Rd",
+        3,
+        [
+          2977,
+          4000,
+          2972,
+          3641,
+          2932,
+          1063,
+          2916,
+          0
+        ]
+      ]
+    ],
+    "sourceMissing": [],
+    "offsetM": 0.0,
+    "passed": true
+  },
+  {
+    "key": "renner blvd",
+    "geoid": "2039350",
+    "street": "Renner Blvd",
+    "municipality": "Lenexa, KS",
+    "point": [
+      -94.779432,
+      38.938272
+    ],
+    "tile": [
+      0,
+      29
+    ],
+    "url": "https://bluebackgaming.com/api/kc/tile/0/29",
+    "roads": [
+      [
+        "Renner Blvd",
+        3,
+        [
+          4562,
+          4000,
+          4568,
+          3913,
+          4568,
+          631,
+          4556,
+          140,
+          4555,
+          0
+        ]
+      ]
+    ],
+    "sourceMissing": [],
+    "offsetM": 0.0,
+    "passed": true
+  },
+  {
+    "key": "byars rd",
+    "geoid": "2928324",
+    "street": "Byars Rd",
+    "municipality": "Grandview, MO",
+    "point": [
+      -94.508627,
+      38.8693095
+    ],
+    "tile": [
+      55,
+      12
+    ],
+    "url": "https://bluebackgaming.com/api/kc/tile/55/12",
+    "roads": [
+      [
+        "Byars Rd",
+        3,
+        [
+          576,
+          4000,
+          527,
+          3500,
+          281,
+          0
+        ]
+      ]
+    ],
+    "sourceMissing": [],
+    "offsetM": 0.003,
+    "passed": true
+  },
+  {
+    "key": "co rd dd",
+    "geoid": "2968420",
+    "street": "Co Rd Dd",
+    "municipality": "Smithville, MO",
+    "point": [
+      -94.576812,
+      39.387054
+    ],
+    "tile": [
+      41,
+      141
+    ],
+    "url": "https://bluebackgaming.com/api/kc/tile/41/141",
+    "roads": [
+      [
+        "Co Rd Dd",
+        3,
+        [
+          5000,
+          2870,
+          4697,
+          2968,
+          4421,
+          3021,
+          3480,
+          3034,
+          896,
+          3074,
+          520,
+          3080,
+          0,
+          3087
+        ]
+      ]
+    ],
+    "sourceMissing": [],
+    "offsetM": 0.0,
+    "passed": true
+  },
+  {
+    "key": "lee blvd",
+    "geoid": "2039075",
+    "street": "Lee Blvd",
+    "municipality": "Leawood, KS",
+    "point": [
+      -94.6154795,
+      38.958687
+    ],
+    "tile": [
+      33,
+      34
+    ],
+    "url": "https://bluebackgaming.com/api/kc/tile/33/34",
+    "roads": [
+      [
+        "Lee Blvd",
+        3,
+        [
+          3505,
+          4000,
+          3536,
+          1356,
+          3534,
+          879,
+          3537,
+          0
+        ]
+      ]
+    ],
+    "sourceMissing": [],
+    "offsetM": 0.009,
+    "passed": true
+  },
+  {
+    "key": "running horse rd",
+    "geoid": "2958178",
+    "street": "Running Horse Rd",
+    "municipality": "Platte City, MO",
+    "point": [
+      -94.768155,
+      39.357613
+    ],
+    "tile": [
+      3,
+      134
+    ],
+    "url": "https://bluebackgaming.com/api/kc/tile/3/134",
+    "roads": [
+      [
+        "Running Horse Rd",
+        3,
+        [
+          0,
+          2310,
+          1771,
+          849,
+          2747,
+          0
+        ]
+      ]
+    ],
+    "sourceMissing": [],
+    "offsetM": 0.007,
+    "passed": true
+  },
+  {
+    "key": "s allendale lake rd",
+    "geoid": "2929494",
+    "street": "S Allendale Lake Rd",
+    "municipality": "Greenwood, MO",
+    "point": [
+      -94.3479925,
+      38.8390075
+    ],
+    "tile": [
+      87,
+      4
+    ],
+    "url": "https://bluebackgaming.com/api/kc/tile/87/4",
+    "roads": [
+      [
+        "S Allendale Lake Rd",
+        3,
+        [
+          895,
+          1115,
+          873,
+          718,
+          871,
+          690,
+          834,
+          0
+        ]
+      ],
+      [
+        "S Allendale Lake Rd",
+        3,
+        [
+          1067,
+          4000,
+          922,
+          1590,
+          900,
+          1205,
+          895,
+          1115
+        ]
+      ]
+    ],
+    "sourceMissing": [],
+    "offsetM": 0.019,
+    "passed": true
+  },
+  {
+    "key": "horizons pkwy",
+    "geoid": "2962156",
+    "street": "Horizons Pkwy",
+    "municipality": "Riverside, MO",
+    "point": [
+      -94.640369,
+      39.170187
+    ],
+    "tile": [
+      28,
+      87
+    ],
+    "url": "https://bluebackgaming.com/api/kc/tile/28/87",
+    "roads": [
+      [
+        "Horizons Pkwy",
+        3,
+        [
+          3619,
+          0,
+          3624,
+          869,
+          3638,
+          3505,
+          3665,
+          3982,
+          3669,
+          4000
+        ]
+      ]
+    ],
+    "sourceMissing": [],
+    "offsetM": 0.0,
+    "passed": true
+  },
+  {
+    "key": "creekmoor dr",
+    "geoid": "2960752",
+    "street": "Creekmoor Dr",
+    "municipality": "Raymore, MO",
+    "point": [
+      -94.4673395,
+      38.8328135
+    ],
+    "tile": [
+      63,
+      3
+    ],
+    "url": "https://bluebackgaming.com/api/kc/tile/63/3",
+    "roads": [
+      [
+        "Creekmoor Dr",
+        3,
+        [
+          0,
+          2721,
+          67,
+          2732,
+          488,
+          2696,
+          821,
+          2529,
+          1057,
+          2294,
+          1398,
+          1720,
+          1896,
+          0
+        ]
+      ]
+    ],
+    "sourceMissing": [],
+    "offsetM": 0.003,
+    "passed": true
+  },
+  {
+    "key": "midland dr",
+    "geoid": "2064500",
+    "street": "Midland Dr",
+    "municipality": "Shawnee, KS",
+    "point": [
+      -94.750526,
+      39.006499
+    ],
+    "tile": [
+      6,
+      46
+    ],
+    "url": "https://bluebackgaming.com/api/kc/tile/6/46",
+    "roads": [
+      [
+        "Midland Dr",
+        3,
+        [
+          5000,
+          3703,
+          4646,
+          3421,
+          2302,
+          1577,
+          1925,
+          1273,
+          1838,
+          1191,
+          1601,
+          967,
+          1425,
+          774,
+          1253,
+          553,
+          1130,
+          360,
+          1021,
+          174,
+          926,
+          0
+        ]
+      ]
+    ],
+    "sourceMissing": [],
+    "offsetM": 0.0,
+    "passed": true
+  }
+]

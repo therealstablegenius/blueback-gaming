@@ -28,7 +28,10 @@
 .trick-empty{display:block;width:clamp(44px,7vw,64px);height:clamp(60px,9.5vw,90px);border:1px dashed #ffffff30;border-radius:7px;color:var(--room-accent);text-align:center;line-height:3}
 /* Oracle's lesson */
 .oracle-lesson{border-left:3px solid var(--room-accent);padding:4px 0 4px 12px;margin:0 0 12px}.oracle-lesson p{margin:4px 0 0}
-/* Video poker hold tag */
+/* Video poker hold tag: reserve space for the persistent held state and separate focus from selection. */
+.vp-hold-panel .cards{padding-bottom:25px}
+.vp-hold-panel .playing-card:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.vp-hold-panel .playing-card.selected:focus-visible{box-shadow:0 0 0 3px #a4ffc2,0 6px 14px #0006}
 .playing-card .held-tag{position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);font:700 10px system-ui;color:var(--room-accent);letter-spacing:.08em}
 /* Bingo */
 .bingo-call{text-align:center;margin:12px auto;max-width:560px}.bingo-call b{display:block;font:700 clamp(28px,5vw,44px)/1.1 Georgia,'Times New Roman',serif;color:var(--room-accent)}.bingo-call p{margin:6px 0 0;color:#e8e2d6}

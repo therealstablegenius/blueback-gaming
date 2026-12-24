@@ -10,14 +10,14 @@
 <div id="categories" class="categories" role="group" aria-label="Vehicle categories"></div>
 <div id="fleet" class="fleet" aria-label="Vehicle selection"></div>
 <div class="selected"><div><span id="selected-type" class="eyebrow"></span><h2 id="selected-name"></h2><div id="selected-info"></div></div><button id="start" class="primary">Start operation</button></div>
-<p id="error" role="alert" hidden></p></div></section>
+<p class="controller-guide"><span id="controller-status" role="status">No standard controller detected</span><span> · D-pad navigates; left/right changes selection fields; A / × selects.</span></p><p id="error" role="alert" hidden></p></div></section>
 <section id="hud" hidden>
 <div class="top-hud"><div class="panel"><div class="eyebrow" id="type"></div><strong id="vehicle"></strong><span id="partner"></span></div><div class="panel route"><div class="eyebrow" id="sector"></div><strong id="route"></strong><span id="guide"></span></div></div>
 <div id="view-label">COCKPIT</div>
 <div class="console"><div class="meter"><small>PACE</small><b id="speed">0</b><span>game units</span></div><div class="meter"><small id="height-label">ELEVATION</small><b id="height">0</b><span>game units</span></div><div class="meter"><small>POWER</small><b id="power">55%</b><progress id="power-bar" max="100" value="55"></progress></div><div class="meter"><small>SYSTEM RESERVE</small><b id="reserve">100%</b><progress id="reserve-bar" max="100" value="100"></progress></div></div>
 <div class="commands"><button id="camera">Chase view</button><button id="aux">Signal beacon</button><button id="lights">Lights on</button><button id="rescue" hidden>Rescue beacon</button><button id="reset">Hangar</button></div>
 <div class="touch-controls"><div class="pad"><button data-motion="up" aria-label="Climb or ascend">▲</button><button data-motion="left" aria-label="Steer left">◀</button><button data-motion="down" aria-label="Descend">▼</button><button data-motion="right" aria-label="Steer right">▶</button></div><div class="power-pad"><button data-motion="more" aria-label="Increase power">+</button><button data-motion="less" aria-label="Decrease power">−</button></div></div>
-<div class="help">WASD / arrows · + / − power · C change view · Space auxiliary · Esc pause · controller left stick / bumpers</div>
+<div class="help">WASD / arrows · + / − power · C change view · Space auxiliary · Esc pause</div><div id="pad-help" class="pad-help" hidden>Stick steer / elevation · LB/RB power · A/× auxiliary · Y/△ camera · X/□ lights · Menu pause · B/○ rescue (sub) or hangar (paused)</div>
 </section>
 <section id="result" class="overlay" hidden><div class="hangar-panel result"><div class="eyebrow">OPERATION COMPLETE</div><h2 id="result-title"></h2><p id="result-score"></p><button id="again" class="primary">Return to hangar</button></div></section>
 </main><footer>Fictional arcade simulation · Not actual vehicle training or military history</footer><script type="module" src="./mobility.js"></script></body></html>

@@ -19,6 +19,7 @@ with sync_playwright() as p:
         cdp.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]});cdp.detach();page.locator('#cave-enter').tap()
       page.wait_for_function("()=>(TheDon.snapshot().screen==='cave')")
       before=page.evaluate("TheDon.snapshot()")
+      assert not page.locator("#gameplay-camera").is_visible()
       frame=page.frame_locator('#cave-frame')
       frame.locator('#start').wait_for()
       expect(frame.locator('#fleet button')).to_have_count(2,timeout=20000)
@@ -33,6 +34,7 @@ with sync_playwright() as p:
       else:page.locator('#cave-close').tap()
       page.wait_for_function("()=>(TheDon.snapshot().screen==='playing')")
       after=page.evaluate("TheDon.snapshot()")
+      assert page.locator('#gameplay-camera').is_visible()
       assert after['episode']==before['episode'] and after['mode']==before['mode'] and after['player']['x']==before['player']['x'] and after['player']['z']==before['player']['z']
       assert after['progress']==before['progress'] and not page.locator('#cave-frame').count() and not errors,errors
       print(json.dumps({'viewport':label,'role':role,'episode':ep,'cave':snap['cave'],'returned':True,'errors':errors}),flush=True)

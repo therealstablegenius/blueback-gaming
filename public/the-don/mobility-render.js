@@ -108,7 +108,47 @@ function animateVehicleLOD(root,time){
  for(const mesh of [root.userData.high,root.userData.low])for(const rotor of mesh.userData.spin)rotor.rotation.y=time*9;
 }
 
-function dispose(root){const gs=new Set(),ms=new Set();root.traverse(o=>{if(o.geometry)gs.add(o.geometry);if(o.material)for(const m of (Array.isArray(o.material)?o.material:[o.material]))ms.add(m)});gs.forEach(g=>g.dispose());ms.forEach(m=>m.dispose());root.clear()}
+
+// Batch repeated *fictional* cavern scenery by geometry/material and adjacent
+// section pairs. Local pair bounds preserve coarse frustum culling while
+// sharing the same PBR materials, geometry and exact original transforms.
+export function createCaveScenery(color){
+ const root=new T.Group();
+ const rock=mat(color,.92,.05),metal=mat(0x374b52,.6,.44),glow=mat(0x99eed8,.45,.2,0x65d5c6);
+ const sphere=new T.SphereGeometry(1,12,8),cube=new T.BoxGeometry(1,1,1),column=new T.CylinderGeometry(1.5,2.3,31,10);
+ const transform=new T.Object3D();
+ const batch=(name,geo,material,placements)=>{
+  const mesh=new T.InstancedMesh(geo,material,placements.length);mesh.name=name;
+  for(let i=0;i<placements.length;i++){
+   const [x,y,z,sx,sy,sz,rz=0]=placements[i];
+   transform.position.set(x,y,z);transform.scale.set(sx,sy,sz);transform.rotation.set(0,0,rz);transform.updateMatrix();
+   mesh.setMatrixAt(i,transform.matrix);
+  }
+  mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingBox();mesh.computeBoundingSphere();root.add(mesh);
+ };
+ for(let start=0;start<10;start+=2){
+  const rocks=[],beams=[],panels=[],columns=[];
+  for(let i=start;i<start+2;i++){
+   const z=-i*58-26;
+   for(const sign of [-1,1]){
+    rocks.push([sign*(63+(i%3)*4),20,z,24,29,35,sign*.12]);
+    beams.push([sign*31,3,z,25,6,24]);panels.push([sign*31,6.2,z,18,.18,4]);
+    for(let j=0;j<3;j++){beams.push([sign*(23+j*7),10,z-7,4,8,5]);panels.push([sign*(23+j*7),13,z-4.4,2.8,1.3,.15])}
+    columns.push([sign*49,17,z,1,1,1]);
+   }
+   rocks.push([0,41,z,85,12,36,i%2?.07:-.07]);
+   panels.push([0,34,z,30,.28,.45]);beams.push([0,.05,z,105,.12,1.2]);
+  }
+  batch('cave-rock-'+start,sphere,rock,rocks);
+  batch('cave-structure-'+start,cube,metal,beams);
+  batch('cave-light-'+start,cube,glow,panels);
+  batch('cave-column-'+start,column,metal,columns);
+ }
+ root.userData.stats={instances:root.children.reduce((sum,m)=>sum+m.count,0),batches:root.children.length};
+ return root;
+}
+
+function dispose(root){const gs=new Set(),ms=new Set();root.traverse(o=>{if(o.isInstancedMesh)o.dispose();if(o.geometry)gs.add(o.geometry);if(o.material)for(const m of (Array.isArray(o.material)?o.material:[o.material]))ms.add(m)});gs.forEach(g=>g.dispose());ms.forEach(m=>m.dispose());root.clear()}
 export class MobilityRenderer{
  constructor(host,quality='auto'){
   this.quality=mobilityQuality(quality,matchMedia('(pointer:coarse)').matches||matchMedia('(max-width:700px)').matches,devicePixelRatio);this.host=host;this.renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});this.renderer.setPixelRatio(this.quality.pixelRatio);this.renderer.outputColorSpace=T.SRGBColorSpace;this.renderer.toneMapping=T.ACESFilmicToneMapping;this.renderer.toneMappingExposure=1.15;host.append(this.renderer.domElement);
@@ -127,20 +167,9 @@ export class MobilityRenderer{
   box(this.root,ground,0,sub?-67:-.8,-250,740,1,900);
   this.gateMeshes=[];const gateMat=mat(0xc3f7dc,.45,.15,0x57ad90);
   for(const g of s.gates){const ring=loop(this.root,gateMat,g.x,g.y,g.z,g.r,cave?.7:.52);this.gateMeshes.push(ring)}
+  this.caveScenery=null;
   if(cave){
-    const rock=mat(s.cave.color,.92,.05),metal=mat(0x374b52,.6,.44),glow=mat(0x99eed8,.45,.2,0x65d5c6);
-    for(let i=0;i<10;i++){
-      const z=-i*58-26;for(const sign of [-1,1]){
-       const x=sign*(63+(i%3)*4);const wall=oval(this.root,rock,x,20,z,24,29,35);wall.rotation.z=sign*.12;
-       // Expansive fictional operations halls with raised decks and stacks, not real facility plans.
-       box(this.root,metal,sign*31,3,z,25,6,24);box(this.root,glow,sign*31,6.2,z,18,.18,4);
-       for(let j=0;j<3;j++){box(this.root,metal,sign*(23+j*7),10,z-7,4,8,5);box(this.root,glow,sign*(23+j*7),13,z-4.4,2.8,1.3,.15)}
-       tube(this.root,metal,sign*49,17,z,1.5,2.3,31);
-      }
-      const roof=oval(this.root,rock,0,41,z,85,12,36);roof.rotation.z=(i%2?.07:-.07);
-      box(this.root,glow,0,34,z,30,.28,.45);
-      box(this.root,metal,0,0.05,z,105,.12,1.2);
-    }
+    this.caveScenery=createCaveScenery(s.cave.color);this.root.add(this.caveScenery);
   }else if(sub){
     const reef=mat(0x557b75,.84),light=mat(0x99dcea,.6,.1,0x71b7ca);
     for(let i=0;i<40;i++){const x=((i*47)%220)-110,z=-18-i*16;oval(this.root,reef,x,-59,z,5+(i%6),4+i%5,6);if(i%3===0)oval(this.root,light,x,-49-i%7,z,0.5,0.5,0.5)}
@@ -175,7 +204,7 @@ export class MobilityRenderer{
  }
  telemetry(){
   const describe=o=>({level:o.userData.level,visible:o.visible,...o.userData.budgets[o.userData.level]});
-  return {quality:this.quality.preference,tier:this.quality.tier,pixelRatio:this.renderer.getPixelRatio(),player:describe(this.player),partner:describe(this.wing),sceneTriangles:this.renderer.info.render.triangles,drawCalls:this.renderer.info.render.calls};
+  return {quality:this.quality.preference,tier:this.quality.tier,pixelRatio:this.renderer.getPixelRatio(),player:describe(this.player),partner:describe(this.wing),sceneTriangles:this.renderer.info.render.triangles,drawCalls:this.renderer.info.render.calls,caveScenery:this.caveScenery?{...this.caveScenery.userData.stats}:null};
  }
  close(){this.observer.disconnect();dispose(this.root);dispose(this.station);this.renderer.dispose();this.renderer.forceContextLoss();this.renderer.domElement.remove()}
 }
