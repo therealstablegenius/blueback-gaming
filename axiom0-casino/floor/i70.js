@@ -592,10 +592,10 @@ function cameraFollow(dt) {
 function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix(); }
 addEventListener('resize', resize); resize();
 
-let last = performance.now();
+let last = performance.now(), pace = null; // pace: resolution eases down on a slow device (i70-pace.js)
 function loop(now) {
   requestAnimationFrame(loop);
-  const raw = (now - last) / 1000, dt = Math.min(0.05, raw); last = now; record.frame(raw, dt);
+  const raw = (now - last) / 1000, dt = Math.min(0.05, raw); last = now; record.frame(raw, dt); pace?.frame(raw * 1000);
   if (st.crashCd > 0) st.crashCd -= dt;
   if (player && (st.phase === 'drive' || st.pulled > 0)) {
     step(dt); hud();
@@ -650,5 +650,13 @@ async function loadKit() {
   } catch (e) { console.warn('I-70 road kit unavailable; original look kept.', e.message); dropKit('failed', e); }
 }
 { const idle = () => (window.requestIdleCallback ? requestIdleCallback(loadKit, { timeout: 2500 }) : setTimeout(loadKit, 400)); document.readyState === 'complete' ? idle() : addEventListener('load', idle, { once: true }); }
+async function loadPace() { // looks only; without it, or with ?quality=high, resolution stays fixed as before
+  if (params.get('quality') === 'high') return;
+  try {
+    const [{ QualityGovernor }, { createPace }] = await Promise.all([import('./axiom-quality.js'), import('./i70-pace.js')]);
+    pace = createPace({ QualityGovernor, full: renderer.getPixelRatio(), apply: (r) => renderer.setPixelRatio(r) });
+  } catch (e) { console.warn('I-70 pace unavailable; full resolution kept.', e.message); }
+}
+loadPace();
 if (coarse || params.has('touch')) document.body.classList.add('touch');
-window.I70 = { season: SEASON.name, nightLight, skyline, downtown, towns, townBuildings, playerCar, playerBike, fleet, trees, towers, gfx, sunShadow, snow, get kit() { return kit; }, gpsAtMile, st, start, startTrip, rideOut, get radar() { return RADAR; }, MODES, tryExit, openStop, troopers, traffic, frame, pos, S, step: (dt) => step(dt), STOPS, EXITS };
+window.I70 = { season: SEASON.name, nightLight, skyline, downtown, towns, townBuildings, playerCar, playerBike, fleet, trees, towers, gfx, sunShadow, snow, get pace() { return pace; }, get kit() { return kit; }, gpsAtMile, st, start, startTrip, rideOut, get radar() { return RADAR; }, MODES, tryExit, openStop, troopers, traffic, frame, pos, S, step: (dt) => step(dt), STOPS, EXITS };
