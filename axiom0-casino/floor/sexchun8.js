@@ -5,11 +5,13 @@
  * bb-music.js, in YouTube's own player, in view. When a song ends early or its owner won't allow it here, an original beat made in the
  * browser (the wave) plays to the end of the slot. On or off is remembered on every game. Backslash switches it too.
  */
-import { ARTISTS } from './bb-music.js';
+import { ARTISTS, FEATURED_ARTIST_LINKS } from './bb-music.js';
 import { clips } from './sexchun8-lines.js';
 export const SLOT = 240, INTRO = 13; // seconds
 const KEY = 'bb-sexchun8-v1', YT = 'https://www.youtube-nocookie.com', HERE = new URL('./', import.meta.url).href;
 const KC = ['techN9ne', 'rich', 'fatTone', 'popper', 'paseo', 'ronRon', 'janelle', 'krizz', 'cesCru', 'joeyCool', 'macLethal', 'kcYoungBoss'], ELSE = ['nelly', 'zeus', 'e40', 'boosie', 'ugk', 'tooShort', 'amy'];
+/** The station roster is derived from the existing rotation, not a second playlist. */
+export const STATION_ARTIST_NAMES = Object.freeze([...new Set([...KC, ...ELSE].map(k => ARTISTS[k === 'paseo' ? 'techN9ne' : k]?.name).filter(Boolean))]);
 const rng = (seed) => { let a = seed >>> 0; return () => { a = (a + 0x6d2b79f5) >>> 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; };
 const shuffled = (list, r) => { const a = [...list]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const songs = (keys) => keys.flatMap((k) => (ARTISTS[k]?.ids || []).map((id) => ({ id, artist: k })));
@@ -60,7 +62,7 @@ const DEFAULTS = { on: true, vol: 40 }, CORNERS = ['bl', 'tl', 'tr', 'br', 'mr']
 export class Station {
   constructor({ youtube = true, corner = 0 } = {}) {
     this.master = globalThis.BBAudio;
-    this.youtube = youtube; this.today = null; this.dead = new Set(); this.wave = new Wave(); this.voice = null; this.live = false; this.n = -1; this.yt = -1; this.held = 0; let s = {}; try { s = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { /* private window */ }
+    this.youtube = youtube; this.allowArtistLinks = youtube; this.today = null; this.dead = new Set(); this.wave = new Wave(); this.voice = null; this.live = false; this.n = -1; this.yt = -1; this.held = 0; let s = {}; try { s = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch { /* private window */ }
     this.set = { ...DEFAULTS, corners: {}, ...s }; this.page = location.pathname; this.corner = this.set.corners[this.page] ?? corner; this.set.on = this.set.on !== false; this.set.vol = Math.max(0, Math.min(100, +this.set.vol || 0)); this.build();
     addEventListener('message', (e) => this.heard(e)); addEventListener('keydown', (e) => { if (e.code === 'Backslash' && !e.repeat && !/INPUT|TEXTAREA|SELECT/.test(e.target?.tagName || '')) this.power(!this.set.on); });
     const go = () => { if (this.allowed && !this.live) this.begin(); };
@@ -140,7 +142,7 @@ export class Station {
    * can. Only the position changes: the video is never moved in the page, so a song keeps playing.
    */
   place() {
-    const b = this.box; if (!b || document.hidden || this.settling) return; const W = innerWidth, H = innerHeight, d = document.documentElement, scrolls = d.scrollHeight > H + 4;
+    const b = this.box; if (!b || document.hidden || this.settling || this.artistDialog?.open) return; const W = innerWidth, H = innerHeight, d = document.documentElement, scrolls = d.scrollHeight > H + 4;
     this.nodock ??= new WeakMap(); if (this.docked && this.redock(W, H, scrolls)) return;
     const x0 = b.offsetLeft, y0 = b.offsetTop, w = b.offsetWidth, h = b.offsetHeight, c = CORNERS[this.corner % 5], seen = this.scan(W, H, scrolls);
     const cost = (x, y) => this.cost(seen, x, y, w, h);
@@ -223,10 +225,47 @@ export class Station {
   put(p, [maxHeight, translate, overflowY, alignItems, justifyContent]) { Object.assign(p.style, { maxHeight, translate, overflowY, alignItems, justifyContent }); } // the panel's own inline values back
   undock() { if (!this.docked) return; for (const [p, was] of this.docked) this.put(p, was); this.docked = null; this.box.classList.remove('band', 'band-t', 'band-b'); }
   shift(dx, dy) { if (this.docked) dx = dy = 0; if (dx === (this.dx || 0) && dy === (this.dy || 0)) return; this.dx = dx; this.dy = dy; this.box.style.transform = dx || dy ? `translate(${Math.round(dx)}px, ${Math.round(dy)}px)` : ''; }
+  /** Open an artist directory without adding any track to the rotation or requesting media. */
+  openArtists() {
+    if (!this.artistDialog) {
+      const el = (tag, text) => { const n = document.createElement(tag); if (text) n.textContent = text; return n; };
+      const dialog = this.artistDialog = el('dialog');
+      dialog.className = 'sx8-artists-dialog';
+      dialog.setAttribute('aria-label', 'Sexchun 8 Radio artist directory');
+      const close = el('button', 'Close'); close.type = 'button'; close.autofocus = true;
+      close.addEventListener('click', () => dialog.close());
+      const heading = el('h2', 'SEXCHUN8 RADIO');
+      const tagline = el('p', 'The Mandingo Wave · Every world. One frequency.');
+      const spotHeading = el('h3', 'Upcoming artist spotlights (' + FEATURED_ARTIST_LINKS.length + ')');
+      const features = el('ul'); features.className = 'sx8-spotlights';
+      for (const a of FEATURED_ARTIST_LINKS) {
+        const item = el('li');
+        item.append(el('strong', a.name), el('small', 'Airplay pending authorized audio.'));
+        if (a.region) item.append(el('small', a.region));
+        if (a.feature) item.append(el('small', a.feature));
+        if (a.suggestedTitles?.length) item.append(el('small', 'Suggested titles (not on air): ' + a.suggestedTitles.join(' · ')));
+        if (this.allowArtistLinks && a.url) {
+          const link = el('a', 'View supplied artist video');
+          link.href = a.url; link.target = '_blank'; link.rel = 'noopener noreferrer';
+          link.setAttribute('aria-label', 'View ' + a.name + ' video on YouTube (opens new tab)');
+          item.append(link);
+        }
+        features.append(item);
+      }
+      const rosterHeading = el('h3', 'On the playlist (' + STATION_ARTIST_NAMES.length + ')');
+      const roster = el('ul'); roster.className = 'sx8-roster';
+      for (const name of STATION_ARTIST_NAMES) roster.append(el('li', name));
+      for (const event of ['pointerdown', 'pointerup', 'mousedown', 'mouseup', 'click', 'keydown', 'keyup', 'touchstart', 'touchend']) dialog.addEventListener(event, e => e.stopPropagation());
+      dialog.addEventListener('close', () => { this.name.focus(); requestAnimationFrame(() => this.place()); });
+      dialog.append(close, heading, tagline, spotHeading, features, rosterHeading, roster);
+      document.body.append(dialog);
+    }
+    if (!this.artistDialog.open) this.artistDialog.showModal();
+  }
   build() {
     const el = (t, c, x) => { const n = document.createElement(t); if (c) n.className = c; if (x) n.textContent = x; return n; }, btn = (x, l, f) => { const b = el('button', '', x); b.type = 'button'; b.setAttribute('aria-label', l); b.title = l; b.addEventListener('click', (e) => { e.stopPropagation(); f(); b.blur(); }); return b; };
     const box = this.box = el('section', 'sx8'); box.setAttribute('aria-label', 'Sexchun 8 Radio'); box.dataset.real = ''; for (const k of ['pointerdown', 'mousedown', 'touchstart']) box.addEventListener(k, (e) => e.stopPropagation());
-    this.name = el('b', '', 'Sexchun 8 Radio'); this.now = el('span', 'sx8-now'); const head = el('div', 'sx8-h'), txt = el('div', 'sx8-t'); txt.append(this.name, this.now); this.sw = btn('', 'Radio', () => this.power(!this.set.on)); this.sw.className = 'sx8-sw'; this.sw.setAttribute('role', 'switch'); head.append(txt, this.sw);
+    this.name = el('button', 'sx8-artists-title', 'Sexchun 8 Radio'); this.name.type = 'button'; this.name.setAttribute('aria-haspopup', 'dialog'); this.name.setAttribute('aria-label', 'Sexchun 8 Radio artist directory'); this.name.title = 'Open artist directory'; this.name.addEventListener('click', e => { e.stopPropagation(); this.openArtists(); }); this.now = el('span', 'sx8-now'); const head = el('div', 'sx8-h'), txt = el('div', 'sx8-t'); txt.append(this.name, this.now); this.sw = btn('', 'Radio', () => this.power(!this.set.on)); this.sw.className = 'sx8-sw'; this.sw.setAttribute('role', 'switch'); head.append(txt, this.sw);
     this.screen = el('div', 'sx8-v'); const row = this.row = el('div', 'sx8-c'), vol = el('input'); Object.assign(vol, { type: 'range', min: 0, max: 100, value: this.set.vol }); vol.setAttribute('aria-label', 'Radio volume'); vol.addEventListener('input', () => { this.set.vol = +vol.value; this.keep(); this.was = -1; this.level(); });
     row.append(vol, btn('Move', 'Move the radio to another corner', () => { this.corner = this.set.corners[this.page] = (this.corner + 1) % 5; this.keep(); this.undock(); this.shift(0, 0); this.draw(); })); box.append(head, this.screen, row); document.body.append(box);
   }
