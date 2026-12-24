@@ -15,7 +15,7 @@ on:
 permissions:
   contents: read
   issues: write
-  actions: read
+  actions: write   # the live file guard may re-run the deploy
 
 concurrency:
   group: site-monitor
@@ -31,6 +31,7 @@ jobs:
           sparse-checkout: |
             deploy/monitor.mjs
             deploy/smoke.mjs
+            deploy/live-files.mjs
           sparse-checkout-cone-mode: false
       - uses: actions/setup-node@v4
         with:
@@ -46,6 +47,13 @@ jobs:
         id: check
         continue-on-error: true
         run: node deploy/monitor.mjs ${{ github.event_name != 'schedule' && '--deep' || '' }}
+      - name: Live files (republishes main if a release dropped files)
+        id: files
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: node deploy/live-files.mjs --restore
       - name: Real-browser smoke (games boot, styled, no errors)
         id: smoke
         if: github.event_name != 'schedule' || github.event.schedule == '7 * * * *'
@@ -64,7 +72,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-          SITE_OK: ${{ steps.check.outcome == 'success' && steps.smoke.outcome != 'failure' }}
+          SITE_OK: ${{ steps.check.outcome == 'success' && steps.files.outcome == 'success' && steps.smoke.outcome != 'failure' }}
           DEPLOY: ${{ steps.deploy.outputs.conclusion }}
         run: |
           TITLE="🔴 Site monitor: bluebackgaming.com needs attention"

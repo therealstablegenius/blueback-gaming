@@ -2,6 +2,10 @@
 
 A cinematic casino lobby, two-player practice games and a touchscreen-capable digital slot cabinet. This package is **DEMO ONLY**. Credits are free, nonredeemable and do not represent currency or crypto. The application deliberately cannot accept or transfer real money; the separate Peer Pay adapters are reference code for a separately approved and audited live integration.
 
+## Publishing bluebackgaming.com
+
+Publish only by merging to `main`; the "Deploy casino (bluebackgaming worker)" workflow builds, tests and releases the whole site. Do not upload to the `bluebackgaming` Worker directly with Wrangler or the Cloudflare API: a direct upload replaces every file, and one on December 23, 2026 removed most of the site. `deploy/live-files.mjs` checks for missing files and republishes `main` when it finds them.
+
 ## White-glove deployment
 
 Follow [deploy/DEPLOYMENT.md](deploy/DEPLOYMENT.md) for the guided Cloudflare installer, private secret bootstrap, post-deploy verification, phone/browser enrollment, Pi Zero WH systemd installation and Oracle oversight. The operator acceptance checklist is [deploy/ACCEPTANCE.md](deploy/ACCEPTANCE.md). Nothing deploys until the owner explicitly runs the guided deploy command and confirms.
