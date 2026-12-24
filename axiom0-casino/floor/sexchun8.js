@@ -236,12 +236,14 @@ export class Station {
       close.addEventListener('click', () => dialog.close());
       const heading = el('h2', 'SEXCHUN8 RADIO');
       const tagline = el('p', 'The Mandingo Wave · Every world. One frequency.');
-      const spotHeading = el('h3', 'Upcoming artist spotlights');
+      const spotHeading = el('h3', 'Upcoming artist spotlights (' + FEATURED_ARTIST_LINKS.length + ')');
       const features = el('ul'); features.className = 'sx8-spotlights';
       for (const a of FEATURED_ARTIST_LINKS) {
         const item = el('li');
         item.append(el('strong', a.name), el('small', 'Airplay pending authorized audio.'));
-        if (this.allowArtistLinks) {
+        if (a.region) item.append(el('small', a.region));
+        if (a.suggestedTitles?.length) item.append(el('small', 'Suggested titles (not on air): ' + a.suggestedTitles.join(' · ')));
+        if (this.allowArtistLinks && a.url) {
           const link = el('a', 'View supplied artist video');
           link.href = a.url; link.target = '_blank'; link.rel = 'noopener noreferrer';
           link.setAttribute('aria-label', 'View ' + a.name + ' video on YouTube (opens new tab)');

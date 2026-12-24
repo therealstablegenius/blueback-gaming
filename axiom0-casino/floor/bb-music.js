@@ -7,9 +7,18 @@
  */
 const YT = 'https://www.youtube-nocookie.com';
 
-/** Howard's upcoming artist spotlights. These are reference links, not airplay sources. */
+/** Howard's upcoming artist spotlights. Names and suggested titles were supplied by Howard. References are not airplay sources. */
 export const FEATURED_ARTIST_LINKS = Object.freeze([
-  { key: 'missKush', name: 'Miss Kush', url: 'https://youtu.be/w1e8d_0iUpU', trackStatus: 'awaiting-authorized-audio' },
+    { key: "sole", name: "Solé", region: 'Kansas City, MO', suggestedTitles: Object.freeze(["4, 5, 6","Who Dat"]), trackStatus: 'awaiting-authorized-audio' },
+  { key: "shayLyriq", name: "Shay Lyriq", region: 'Kansas City, MO', suggestedTitles: Object.freeze(["Out South"]), trackStatus: 'awaiting-authorized-audio' },
+  { key: "sleazyWorldSkyy", name: "SleazyWorld Skyy", region: 'Kansas City, MO', suggestedTitles: Object.freeze(["Switch Princess (EP)"]), trackStatus: 'awaiting-authorized-audio' },
+  { key: "sundae", name: "Sundae", region: 'Kansas City, MO', trackStatus: 'awaiting-authorized-audio' },
+  { key: "missKush", name: "Miss Kush", region: 'Kansas City, MO', url: 'https://youtu.be/w1e8d_0iUpU', suggestedTitles: Object.freeze(["Planet Rock"]), trackStatus: 'awaiting-authorized-audio' },
+  { key: "cashe", name: "Cashé", region: 'Kansas City, MO', suggestedTitles: Object.freeze(["If I Want To"]), trackStatus: 'awaiting-authorized-audio' },
+  { key: "oriDaBOLady", name: ".Ori da B.O. LADY", region: 'Kansas City, MO', trackStatus: 'awaiting-authorized-audio' },
+  { key: "mzCertified", name: "Mz Certified", region: 'Kansas City, MO', trackStatus: 'awaiting-authorized-audio' },
+  { key: "sleazyworldStormyy", name: "Sleazyworld Stormyy", region: 'Kansas City, MO', trackStatus: 'awaiting-authorized-audio' },
+  { key: "yungChawn", name: "Yung Chawn", region: 'Kansas City, MO', trackStatus: 'awaiting-authorized-audio' },
   { key: 'robloDastar', name: 'Roblo Dastar', url: 'https://youtu.be/MBeSTAKVa0Q', trackStatus: 'awaiting-authorized-audio' },
 ].map(Object.freeze));
 

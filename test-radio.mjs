@@ -41,12 +41,16 @@ test('a page is always sent as a page, even if a deploy loses the file types', (
   assert.ok(readFileSync('src/machine.ts', 'utf8').split('\n').length > 300, 'the casino engine is really there'); assert.doesNotMatch(readFileSync('src/index.ts', 'utf8'), /path==='\/health'\)return/, 'health must ask the game server, not just say yes');
 });
 
-test('the shared artist directory has the current roster and two non-airplay spotlights', () => {
+test('the shared artist directory has the current roster and 11 non-airplay spotlights', () => {
   assert.equal(S.STATION_ARTIST_NAMES.length, 18);
   assert.equal(new Set(S.STATION_ARTIST_NAMES).size, 18);
   assert.ok(S.STATION_ARTIST_NAMES.includes('Tech N9ne'));
   assert.ok(S.STATION_ARTIST_NAMES.includes('Amy Winehouse'));
-  assert.deepEqual(M.FEATURED_ARTIST_LINKS.map(({name,url})=>({name,url})), [
+  assert.equal(M.FEATURED_ARTIST_LINKS.length, 11);
+  assert.equal(new Set(M.FEATURED_ARTIST_LINKS.map(a=>a.key)).size, 11);
+  assert.equal(new Set(M.FEATURED_ARTIST_LINKS.map(a=>a.name)).size, 11);
+  assert.deepEqual(M.FEATURED_ARTIST_LINKS.filter(a=>a.region==='Kansas City, MO').map(a=>a.name), ["Solé","Shay Lyriq","SleazyWorld Skyy","Sundae","Miss Kush","Cashé",".Ori da B.O. LADY","Mz Certified","Sleazyworld Stormyy","Yung Chawn"]);
+  assert.deepEqual(M.FEATURED_ARTIST_LINKS.filter(a=>a.url).map(({name,url})=>({name,url})), [
     {name:'Miss Kush',url:'https://youtu.be/w1e8d_0iUpU'},
     {name:'Roblo Dastar',url:'https://youtu.be/MBeSTAKVa0Q'},
   ]);
@@ -81,9 +85,9 @@ test('the artist directory opens and closes without media and respects private-c
       const dialog = station.artistDialog, nodes = flatten(dialog);
       assert.equal(dialog.open, true);
       assert.equal(nodes.find(n => n.className === 'sx8-roster').children.length, 18);
-      assert.equal(nodes.find(n => n.className === 'sx8-spotlights').children.length, 2);
+      assert.equal(nodes.find(n => n.className === 'sx8-spotlights').children.length, 11);
       assert.ok(!nodes.some(n => ['iframe', 'audio', 'video', 'img', 'script'].includes(n.tag)));
-      assert.deepEqual(nodes.filter(n => n.tag === 'a').map(n => n.href), allowArtistLinks ? M.FEATURED_ARTIST_LINKS.map(a => a.url) : []);
+      assert.deepEqual(nodes.filter(n => n.tag === 'a').map(n => n.href), allowArtistLinks ? M.FEATURED_ARTIST_LINKS.filter(a => a.url).map(a => a.url) : []);
       nodes.find(n => n.tag === 'button').fire('click');
       assert.equal(dialog.open, false);
       assert.equal(station.name.focused, true);
