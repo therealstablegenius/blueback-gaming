@@ -1,0 +1,42 @@
+# River Run — graphics engineering scorecard, 2026-12-24 10:49 CST
+
+## Scope and release decision
+Base main: b95f1b0bad99647b4087151db3b679691e4dc5cc (Voice worker: new recordings). Selected the original real-time river simulator `axiom0-casino/floor/riverboat.html` (`riverboat.js`; previously mapped public route `/casino-floor/river-run.html`), not the separate plate-based `river-run.js` classic presentation. Read-only source review also covered Ozark Dive (existing pixel caps/adaptation) and Sunken Town. No alterations there. Live root/health/dive fetch was unavailable from this session: not evidence of a site outage. Last available separate reliability evidence, 08:16 CST, reported health 200 DEMO_ONLY ~167 ms, game rules 200 ~104 ms, world/truth/arena GET (not websocket upgrade) 426 ~146/189/205 ms; not evidence of current gameplay or multiplayer. Execution environment failed to connect; no browser or real GPU, build, new images, runtime checks, actual listening or post-release verification. **Draft only; no merge/deploy.** No game rule, betting, wallet, payout, auth, RNG, backend, navigation, audio, vehicle physics, map, shadow, shader, geometry or UI code changes. No new assets, no purchase. Code originates from this repository and small original renderer policy only.
+
+## Rendering deficit and candidate
+Previous initialization limited DPR to 1.75 without constraining total viewport pixels; DPR also stayed at the startup setting on resize. Retain existing explicit `?quality=high` DPR ceiling; set automatic desktop pixel limit 2,073,600, low/coarse-pointer limit 921,600 and DPR≤1 for low/coarse. Recompute on resize, retaining CSS size and camera aspect. This is a static resolution policy, not frame-time adaptation, a shader optimization, or new GI. `river-look.js` already reads actual drawing-buffer size for a wake shader; it needs live visual verification. Main canvas may be softer at 4K or HiDPI, especially fine buoys/shorelines; DOM HUD unchanged in source. High opt-in is not a promise of smoothness or automatic device capability detection.
+
+## Synthetic arithmetic evidence
+Pixel counts are floor(CSS width × effective DPR) × floor(CSS height × effective DPR), not timed GPU renders. Previous column uses startup DPR ceiling at each hypothetical profile. No hardware, browser, resolution-matched title, GPU, memory or latency telemetry was acquired.
+| CSS viewport | Input DPR | Policy | Previous pixels | Candidate pixels | Fewer buffer pixels |
+|---|---:|---|---:|---:|---:|
+| 1920×1080 | 1 | auto | 2,073,600 | 2,073,600 | 0% |
+| 3840×2160 | 1 | auto | 8,294,400 | 2,073,600 | 75% |
+| 2560×1440 | 2 | auto | 11,289,600 | 2,073,600 | 81.6% |
+| 390×844 | 3 | auto / coarse | 1,007,314 | 329,160 | 67.3% |
+| 844×390 | 3 | auto / coarse | 1,007,314 | 329,160 | 67.3% |
+| 320×568 | 2 | low / coarse | 556,640 | 181,760 | 67.3% |
+| 1920×1080 | 1 | low | 2,073,600 | 921,600 | 55.6% |
+| 3840×2160 | 1 | high | 8,294,400 | 8,294,400 | 0% |
+| 390×844 | 3 | high / coarse | 1,007,314 | 1,007,314 | 0% |
+10 profiles passed including invalid DPR guard; 12 mock size/projection checks passed (including zero dimension and redundant DPR setter checks). Executed extracted exact candidate block in tool JS isolate; mocked renderer/camera/media-query/URL parameters, no GL. Reproduction in local checkout: `node deploy/test-river-render-budget.mjs`. That Node entry point was created but could not be executed through this unavailable environment. No FPS, GPU memory or actual latency improvement claimed.
+
+## Industry references and comparison
+Relevant released PC comparison: [Fishing: North Atlantic](https://miscgames.com/fishing-north-atlantic) ([developer release history](https://www.miscgames.com/media-fishing-north-atlantic)), Oct 2020. Different ocean fishing objectives and PC/console rather than browser; comparable as vessel/environment simulation design reference only, not a measured head-to-head. Publisher describes geographically based ports, detailed vessels, water/weather and volumetric clouds. River Run has a source-defined sampled geographic path, Catmull-Rom interpolation, procedural vessels and water/look kit, captain motions, river traffic, fuel/docking and HUD. No direct commercial runtime acquisition or measurements. [MDN WebGL rendering guidance](https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API/WebGL_best_practices#consider_rendering_to_a_smaller_back_buffer) explicitly supports reducing internal buffer while preserving canvas display size; [Three.js renderer API](https://threejs.org/docs/pages/WebGLRenderer.html) documents pixel ratio and CSS sizing.
+
+| Dimension | Blueback evidence / deficit | Comparator status |
+|---|---|---|
+| Material/vessel geometry, human scale and animation | Historical stylized captains, boats; original modeled hero-quality hull details, physically plausible textures, skin/eyes/hair and motion remain backlog. | U (public feature reference vs historical Blueback only) |
+| Water, lighting, reflections, atmosphere and camera | Original look kit, sky and water; physically validated water/sky/weather, wetness, contact/indirect lighting and realistic reflections not demonstrated; follow-up compare matched day/night. | U |
+| Gameplay depth and response | Source fuel, traffic, docking, campaign and controls; different objectives from fishing, no new interaction metrics. | U |
+| Geographic fidelity | Source spline and town markers; independently verify bends, mile markers, confluences, marinas and channel widths against public hydrography, no player location collection. | U |
+| Frame pacing, load, memory, stability | Mathematical buffer area reduction; real GPU/frame-time distribution/load/peak memory U. | U |
+| Desktop/mobile control, onboarding, HUD/navigation, reduced motion/accessibility | Prior Dec 21 touch results historical; no current emulation or accessibility check. | U |
+| Audio, saved runs/recovery, network and multiplayer/reliability | Existing integrations untouched in source; no actual listening/save/reload/network runtime check. | U |
+| Casino demo/receipt | Not selected this pass; prior cabinet draft separately held. | Not applicable |
+No outperforming/comparable/below-benchmark measured results; all industry metrics unverified (U). Qualitative current target deficit is high; historical River Run 2/2/2/2/2/U/2/U/U retained, no score raise.
+
+Rubric M/G/L/A/C/I/UI/P/R (material fidelity, geometry and scale, lighting/reflections/atmosphere, character/rig/motion, camera/staging, input/feel, UI integration, performance/device scaling, polish/regression), 0 broken, 1 prototype, 2 coherent stylized/preproduction, 3 convincing production-quality, 4 demonstrated industry-leading with matched evidence; U = unmeasured. See [baseline](../../graphics-quality-baseline.md), historical [Dec 23 captain evidence](../2026-12-23-river-run-captains/README.md). No current before/after screenshots were acquired, nor claims comparing current build with historic images.
+
+## Priority / release gate
+P0: recover execution environment; re-sync main and compare exact branch contents, run project build, graphics/interaction and all relevant regression tests. On desktop actual 1920×1080 DPR1 and 3840×2160 DPR1, mobile 390×844 and landscape at measured DPR, emulation separate from phones: same seed, route segment, camera, weather, asset versions, cold and warm cache, identical 60-second route with throttle, steering, dock, autopilot and camera, resize/rotate, high/low/auto. Record before/after screenshots, actual drawing buffer, renderer vendor, host/driver/browser, frame-time p50/p95/p99 (target p95 ≤16.7 ms on capable GPU), input-to-visible response with method, draw calls, memory method/limits, loading, errors, portrait controls, keyboard/focus, reduced motion, save/reload, no external service fixtures masquerading as live. Verify no scene/lighting/wake regression, local audio/voice actual listening, existing controls, no real wager/account/locations. If runtime evidence absent, remain a draft. P1: original detailed hero watercraft, captain skeletal animation, realistic water and shoreline, geospatial validation with public sources; prioritize actual frame bottlenecks before heavier effects. Next rotation: underserved world/route based on portfolio matrix and active worker ownership; avoid ongoing stability, audio and map work. No deploy allowed until all release gates are met.
