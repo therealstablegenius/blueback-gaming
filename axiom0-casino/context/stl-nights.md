@@ -18,7 +18,7 @@ Check St. Louis news first, choose one story, a real street from `local-city-str
 | 2 Bridge Out | the chain (grapple); trains that hit everybody | Compton Avenue Bridge closed Dec 14 2026 for about three years. S Compton Ave from Market, over I-64 and Spruce (map `stl-midtown-compton`) |
 | 3 Not Our Monkeys | second jump, wall run; a picture of him that repeats what he did | the January 2026 search for vervet monkeys near O'Fallon Park, called off among fake AI pictures. Carter Ave roofs, Peck to N Grand to Obear (map `stl-hyde-park`) |
 | 4 Code Blue | shadow step through ice; a cold meter; orange fires warm, blue ones lie | Code Blue at Level 4 on Dec 23 2026. Cherokee St, S Jefferson to Ohio (map `stl-cherokee-street`), then a made-up beer cellar |
-| 5 Water Main | Blood-Edge | |
+| 5 Water Main | Blood-Edge for the roots; a flood on a clock, so be up on something | North Broadway from Brooklyn to Howard Street (map `stl-old-north`), then inside the main |
 | 6 Condemned | falling floors | demolitions |
 | 7 Nobody's Home | hiding, guns | |
 | 8 Paid in Full | all of it, and a boss | |
@@ -34,6 +34,10 @@ Places, weather, buildings and money from the news only. Never a real victim, re
 - Night 3: AP, First Alert 4, CBS, St. Louis Public Radio, January 2026: one credible sighting of one monkey, a flood of fake images, search ended Jan 13. The roofs, the boathouse inside and the billboard are made up.
 
 - Night 4: stlouis-mo.gov, First Alert 4, Fox 2, December 2026: Code Blue runs Dec 1 to Mar 1, four levels, Level 4 for Dec 23 to 24, 2-1-1 for a bed. "Level 5", the shops and the cellar are made up. No real shelter is named, and nobody without a home is a monster in it. The menu gives 2-1-1.
+
+- Night 5: St. Louis Public Radio, KSDK, June 2026: a 20-inch main about a hundred years old let go at North Broadway and Biddle, the street caved in, the hole was thirty feet deep. The second break, Howard Street's hole and the pipe are made up. Howard Street is its real name.
+
+**Everything written is spoken, with fire** (Howard, Dec 23). `LINES` holds story, blurb, goals, notes on walls, every choice, every ledger line, morning. `SHOUTS` are the warnings; they talk over everything. Each name in `CAST` has a `fire`: 1 is plain, 1.6 is preaching.
 
 ## Hooks found for later nights (checked 2026-12-23)
 - Compton Avenue Bridge shut Dec 14 2026 for about three years, over live Union Pacific, Terminal Railroad and MetroLink tracks; built 1911 (stlouis-mo.gov, slu.edu, stlpr.org).

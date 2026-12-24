@@ -156,7 +156,7 @@ export class Saga {
   constructor(id, on = () => {}, ledger = new Ledger()) { this.level = id?.stages ? id : TRIALS[id || 'nave'] || CHAPTERS.find((c) => c.id === id); this.on = on; this.ledger = ledger; this.blade = id?.stages ? !!id.blade : id !== 1; this.stage = -1; this.hp = 100; this.quiet = 0; this.t = 0; this.falls = 0; this.secrets = 0; this.done = false; this.asking = null; this.blood = 50; this.lit = false; this.owed = 0; this.swings = 0; this.hits = 0; this.next(); }
   feed(n) { this.blood = Math.min(100, this.blood + n); }
   /** The Blood-Edge. Longer, faster, final. The first time in a chapter it goes in the ledger. */
-  ignite() { if (!this.blade) return; if (this.lit) { this.lit = false; this.emit('out', {}); return; } if (this.blood < 25) { this.emit('dry', {}); return; } this.lit = true; const line = 'Fed the sword his own blood.'; if (!this.ledger.lines.some((l) => l.ch === this.level.id && l.text === line)) { this.ledger.add('debt', line, this.level.id); this.emit('lines', { lines: [LIT] }); } this.emit('ignite', {}); }
+  ignite() { if (!this.blade) return; if (this.lit) { this.lit = false; this.emit('out', {}); return; } if (this.blood < 25) { this.emit('dry', {}); return; } this.lit = true; const line = 'Fed the sword his own blood.'; if (!this.ledger.lines.some((l) => l.ch === this.level.id && l.text === line)) { this.ledger.add(this.play?.stage.bled ? 'seen' : 'debt', line, this.level.id); this.emit('lines', { lines: [LIT] }); } this.emit('ignite', {}); }
   emit(n, d) { this.on(n, d); }
   ask(q, then) { this.asking = { ...q, then }; this.emit('ask', q); }
   answer(k) { const a = this.asking; if (!a) return; this.asking = null; a.then(a.options[k]); }

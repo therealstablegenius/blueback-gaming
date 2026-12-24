@@ -1,5 +1,5 @@
 """Records Ezmerelda's tour lines with the voice she already has (Kokoro 82M v1.0, af_heart). Only recordings ship.
-pip install kokoro-onnx soundfile; get kokoro-v1.0.onnx and voices-v1.0.bin from the kokoro-onnx releases on GitHub, then:
+pip install kokoro-onnx soundfile (and praat-parselmouth for lines with fire); get kokoro-v1.0.onnx and voices-v1.0.bin from the kokoro-onnx releases on GitHub, then:
   node deploy/tour-lines.mjs > lines.json && python3 deploy/tour-voice.py lines.json <model folder>
 Makes 48 kHz mono MP3s at 96 kbps, -19 LUFS, peaks held near -2 dB. Skips lines already recorded, removes ones no longer said."""
 import json, os, re, subprocess, sys, tempfile
@@ -12,12 +12,27 @@ for f in os.listdir(out):
     if f.endswith('.mp3') and f[:-4] not in lines: os.remove(os.path.join(out, f))
 k = Kokoro(models + '/kokoro-v1.0.onnx', models + '/voices-v1.0.bin')
 SPOKEN = [(r'\bSt\. (?=[A-Z])', 'Saint '), (r'\bNo\. (?=\d)', 'number '), (r'&', 'and'), ('Paseo', 'Pasayo'), ('YMCA', 'Y M C A'), ('J\\. C\\. ', 'J C '), (r'\bHERE\b', 'here')]
+def fire(a, sr, f):
+    """Fervor: the voice climbs and falls further than it would by itself, sits a little higher, and leans on the strong words. 1 is as recorded."""
+    import parselmouth; from parselmouth.praat import call
+    s = parselmouth.Sound(a.astype(np.float64), sr); m = call(s, 'To Manipulation', 0.01, 65, 420); t = call(m, 'Extract pitch tier'); n = call(t, 'Get number of points')
+    if n < 5: return a
+    v = np.array([call(t, 'Get value at index', i + 1) for i in range(n)]); x = [call(t, 'Get time from index', i + 1) for i in range(n)]; med = np.median(v); st = np.clip(12 * np.log2(v / med) * f, -9, 11) + (f - 1) * 2.2
+    call(t, 'Remove points between', 0, s.duration + 1)
+    for at, up in zip(x, st): call(t, 'Add point', float(at), float(med * 2 ** (up / 12)))
+    call([m, t], 'Replace pitch tier'); o = call(m, 'Get resynthesis (overlap-add)').values[0]; w = int(sr * .05); e = np.sqrt(np.convolve(o ** 2, np.ones(w) / w, 'same')) + 1e-4
+    return (o * np.clip((e / np.percentile(e, 80)) ** ((f - 1) * .7), .45, 1.7)).astype(np.float32)
+def who(v):
+    """'am_onyx' is one voice; 'am_onyx+am_fenrir:0.4' is the first with four tenths of the second in it."""
+    if '+' not in v: return v
+    a, b = v.split('+'); b, part = b.split(':'); return k.get_voice_style(a) * (1 - float(part)) + k.get_voice_style(b) * float(part)
 for n, (name, line) in enumerate(lines.items()):
     line = line if isinstance(line, dict) else {'text': line}; text = line['text']  # a game with a cast gives each line its own voice
     dest = os.path.join(out, name + '.mp3')
     if os.path.exists(dest): continue
     for a, b in SPOKEN: text = re.sub(a, b, text)
-    a, sr = k.create(text.replace('\u2019', "'"), voice=line.get('voice', voice), speed=line.get('speed', 0.96), lang='en-us')
+    a, sr = k.create(text.replace('\u2019', "'"), voice=who(line.get('voice', voice)), speed=line.get('speed', 0.96), lang='en-us')
+    if line.get('fire'): a = fire(a, sr, line['fire'])
     if line.get('radio'):  # heard over a scanner: narrow, a little rough
         F = np.fft.rfft(a); hz = np.fft.rfftfreq(len(a), 1 / sr); F *= 1 / (1 + (420 / np.maximum(hz, 1)) ** 6) / (1 + (hz / 2900) ** 8); a = np.fft.irfft(F, len(a)); a = np.tanh(a / (np.abs(a).max() + 1e-9) * 2.6).astype(np.float32) * .6; a += (np.random.default_rng(n).normal(0, .006, len(a))).astype(np.float32)
     a = np.concatenate([np.zeros(int(sr * .08), a.dtype), a, np.zeros(int(sr * .25), a.dtype)])
