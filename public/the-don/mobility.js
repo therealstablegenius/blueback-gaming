@@ -1,4 +1,5 @@
 import {FLEET,CAVES,fleetFor,createMobility,begin,stepMobility,toggleMobilityPause,useAux,auxiliaryName,partnerName,mobilitySnapshot} from './mobility-core.js';
+import {CameraToggleController} from './CameraToggleController.js';
 import {MobilityInput} from './mobility-input.js';
 import {MobilityRenderer} from './mobility-render.js';
 import {recordCourse} from './garden-profile.js';
@@ -55,7 +56,7 @@ function pollPad(){
  if(!state||state.status==='complete'){if(pad.edges.length)menuPad(pad.edges);return pad}
  if(pad.edges.includes(9)){pause();return {...pad,x:0,y:0,power:0,edges:[]}}
  if(state.status==='paused'){if(pad.edges.includes(1))hangar();return pad}
- if(pad.edges.includes(3))camera();
+ renderer.controls.pollGamepad(pad);
  if(pad.edges.includes(2)){state.lights=!state.lights}
  if(pad.edges.includes(1)&&state.craft.kind==='sub')useAux(state,'rescue');
  else if(pad.edges.includes(0))useAux(state);
@@ -69,13 +70,23 @@ function frame(t){
  stepMobility(state,dt,input(pad));renderer.render(state);hud();
  if(state.status==='complete'){recordCourse(localStorage,state.craft.id,state.cleared);$('hud').hidden=true;$('pause').hidden=true;$('result').hidden=false;$('result-title').textContent=state.craft.name;$('result-score').textContent=state.cleared+' of '+state.gates.length+' gates cleared · '+state.auxUses+' auxiliary activations.';$('again').focus()}
 }
-function start(){held.clear();padInput.reset();$('error').hidden=true;state=begin(createMobility(chosen,$('role').value,Number($('episode').value)));try{renderer ||= new MobilityRenderer($('scene'),$('quality').value);renderer.setup(state);$('hangar').hidden=true;$('result').hidden=true;$('hud').hidden=false;$('pause').hidden=false;last=performance.now();hud();document.activeElement?.blur?.()}catch(e){state=null;renderer?.close();renderer=null;$('error').hidden=false;$('error').textContent='The 3D renderer could not start on this device.';console.warn(e)}}
-function hangar(){held.clear();state=null;$('hud').hidden=true;$('result').hidden=true;$('pause').hidden=true;$('hangar').hidden=false;renderer?.close();renderer=null;const choice=$('fleet').querySelector('[aria-pressed=true]');choice?.focus()}
+function start(){held.clear();padInput.reset();$('error').hidden=true;state=begin(createMobility(chosen,$('role').value,Number($('episode').value)));try{renderer ||= new MobilityRenderer($('scene'),$('quality').value);renderer.setup(state);bindCamera();$('hangar').hidden=true;$('result').hidden=true;$('hud').hidden=false;$('pause').hidden=false;last=performance.now();hud();document.activeElement?.blur?.()}catch(e){state=null;renderer?.controls?.dispose();renderer?.close();renderer=null;$('error').hidden=false;$('error').textContent='The 3D renderer could not start on this device.';console.warn(e)}}
+function hangar(){held.clear();state=null;$('hud').hidden=true;$('result').hidden=true;$('pause').hidden=true;$('hangar').hidden=false;renderer?.controls?.dispose();renderer?.close();renderer=null;const choice=$('fleet').querySelector('[aria-pressed=true]');choice?.focus()}
 function pause(){if(state){toggleMobilityPause(state);held.clear();last=performance.now();hud()}}
-function camera(){if(state){state.view=state.view==='station'?'chase':'station';hud();renderer.render(state)}}
-$('start').onclick=start;$('reset').onclick=hangar;$('again').onclick=hangar;$('pause').onclick=pause;$('camera').onclick=camera;$('aux').onclick=()=>{if(state){useAux(state);hud()}};$('lights').onclick=()=>{if(state){state.lights=!state.lights;hud()}};$('rescue').onclick=()=>{if(state){useAux(state,'rescue');hud()}};
+function bindCamera(){
+ renderer.controls?.dispose();
+ renderer.controls=new CameraToggleController(renderer.cameraRig,'#camera',{
+   enabled:()=>!!state&&!$('hud').hidden,
+   onChange:mode=>{
+     state.view=mode==='cockpit'?'station':'chase';
+     hud();
+     renderer.render(state);
+   }
+ });
+}
+$('start').onclick=start;$('reset').onclick=hangar;$('again').onclick=hangar;$('pause').onclick=pause;$('aux').onclick=()=>{if(state){useAux(state);hud()}};$('lights').onclick=()=>{if(state){state.lights=!state.lights;hud()}};$('rescue').onclick=()=>{if(state){useAux(state,'rescue');hud()}};
 const keys={KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right',KeyW:'up',ArrowUp:'up',KeyS:'down',ArrowDown:'down',Equal:'more',NumpadAdd:'more',Minus:'less',NumpadSubtract:'less',Space:'aux'};
-window.addEventListener('keydown',e=>{if(!state||$('hud').hidden||/INPUT|SELECT|TEXTAREA/.test(e.target?.tagName||''))return;if(keys[e.code]){e.preventDefault();held.add(keys[e.code])}if(!e.repeat&&e.code==='KeyC')camera();if(!e.repeat&&e.code==='Escape')pause()});
+window.addEventListener('keydown',e=>{if(!state||$('hud').hidden||/INPUT|SELECT|TEXTAREA/.test(e.target?.tagName||''))return;if(keys[e.code]){e.preventDefault();held.add(keys[e.code])}if(!e.repeat&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&['KeyL','KeyX'].includes(e.code))$('lights').click();if(!e.repeat&&e.code==='Escape')pause()});
 window.addEventListener('keyup',e=>held.delete(keys[e.code]));
 for(const b of document.querySelectorAll('[data-motion]')){b.addEventListener('pointerdown',e=>{e.preventDefault();held.add(b.dataset.motion);b.setPointerCapture?.(e.pointerId)});for(const event of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(event,()=>held.delete(b.dataset.motion))}
 function suspendInput(){held.clear();padInput.reset();if(state?.status==='playing')pause()}

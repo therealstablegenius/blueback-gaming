@@ -11,7 +11,7 @@ with sync_playwright() as p:
  browser=p.chromium.launch(**({'executable_path':os.environ['CHROMIUM_EXECUTABLE']} if 'CHROMIUM_EXECUTABLE' in os.environ else {}),headless=True,args=['--no-sandbox','--disable-dev-shm-usage','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
  for label,opts in [('desktop',dict(viewport={'width':1366,'height':768})),('mobile',dict(viewport={'width':390,'height':844},has_touch=True,is_mobile=True,device_scale_factor=2))]:
   ctx=browser.new_context(**opts);page=ctx.new_page();page.add_init_script(INIT);errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
-  page.goto(URL+'?vehicle=deepwatch&episode=9');page.wait_for_function("document.body.dataset.ready==='true' && document.getElementById('controller-status').textContent==='Controller ready'")
+  page.goto(URL+'?vehicle=deepwatch&episode=9');page.wait_for_function("()=>(document.body.dataset.ready==='true' && document.getElementById('controller-status').textContent==='Controller ready')")
   # Set buttons across at least two rendered polling frames; next button starts from release.
   def buttons(ids):
    page.evaluate("(ids)=>{virtualPad.buttons=ids}",ids)
@@ -29,14 +29,14 @@ with sync_playwright() as p:
   role='don' if label=='desktop' else 'ally'
   if role=='ally':tap(14);assert page.locator('#role').input_value()=='ally'
   tap(12);assert page.evaluate('document.activeElement.id')=='start'
-  buttons([0]);page.wait_for_function("TheDonMobility.snapshot()?.status==='playing'",timeout=30000)
+  buttons([0]);page.wait_for_function("()=>(TheDonMobility.snapshot()?.status==='playing')",timeout=30000)
   page.wait_for_timeout(350);assert snap()['auxUses']==0
-  buttons([]);page.wait_for_function("document.getElementById('controller-status').textContent==='Controller ready'")
+  buttons([]);page.wait_for_function("()=>(document.getElementById('controller-status').textContent==='Controller ready')")
   assert snap()['id']=='deepwatch' and snap()['role']==role and snap()['episode']==8
   before=snap();page.evaluate("virtualPad.axes=[1,-1];virtualPad.buttons=[5]")
   page.wait_for_function("v=>TheDonMobility.snapshot().player.x>v.player.x+.1 && TheDonMobility.snapshot().player.y>v.player.y && TheDonMobility.snapshot().throttle>v.throttle",arg=before,timeout=20000)
   page.evaluate("virtualPad.axes=[0,0]");buttons([])
-  buttons([3]);page.wait_for_function("TheDonMobility.snapshot().view==='chase'");page.wait_for_timeout(250);assert snap()['view']=='chase';buttons([])
+  buttons([3]);page.wait_for_function("()=>(TheDonMobility.snapshot().view==='chase')");page.wait_for_timeout(250);assert snap()['view']=='chase';buttons([])
   tap(2);assert not snap()['lights']
   tap(1);assert snap()['auxMode']=='rescue' and snap()['auxUses']==1
   # Menu pause, disconnect, then reconnect while holding Menu must not auto-resume.
@@ -44,7 +44,7 @@ with sync_playwright() as p:
   page.wait_for_timeout(200);assert snap()['player']==frozen
   tap(9);assert snap()['status']=='playing'
   page.evaluate("virtualPad.connected=false")
-  page.wait_for_function("TheDonMobility.snapshot().status==='paused'")
+  page.wait_for_function("()=>(TheDonMobility.snapshot().status==='paused')")
   frozen=snap()['player']
   page.evaluate("virtualPad.buttons=[9];virtualPad.connected=true")
   page.wait_for_timeout(250);assert snap()['status']=='paused' and snap()['player']==frozen
