@@ -81,7 +81,7 @@ export class Station {
     document.addEventListener('visibilitychange', () => { if (!this.live) return; if (document.hidden) this.rest(); else { this.n = -1; this.tick(); } }); setInterval(() => this.tick(), 500); this.duck(); this.draw();
     // Keep the box off the game's buttons (and, where it can, its read-outs and messages) as they come and go: see place().
     let queued = 0; const soon = () => { if (!queued) queued = requestAnimationFrame(() => { queued = 0; this.place(); }); };
-    addEventListener('resize', soon); addEventListener('scroll', soon, { capture: true, passive: true }); setInterval(() => this.place(), 1500);
+    addEventListener('resize', soon); addEventListener('scroll', soon, { capture: true, passive: true }); setInterval(() => this.place(), 1500); if (typeof ResizeObserver === 'function' && this.box) new ResizeObserver(soon).observe(this.box); // it grew (the player arrived, a longer song title): find room straight away
   }
   /** Hold the box's look as it is until the click from the current touch has been delivered (or 800 ms, if none comes). */
   settle() {
@@ -141,11 +141,12 @@ export class Station {
    */
   place() {
     const b = this.box; if (!b || document.hidden || this.settling) return; const W = innerWidth, H = innerHeight, d = document.documentElement, scrolls = d.scrollHeight > H + 4;
+    if (this.docked && this.redock(W, H)) return;
     const x0 = b.offsetLeft, y0 = b.offsetTop, w = b.offsetWidth, h = b.offsetHeight, c = CORNERS[this.corner % 5], m = 6, seen = [];
     for (const e of document.body.getElementsByTagName('*')) {
       if (b.contains(e) || e.contains(b) || /^(SCRIPT|STYLE|LINK|META|SOURCE|TEMPLATE|NOSCRIPT|BR)$/.test(e.tagName)) continue;
       const q = e.getBoundingClientRect(); if (q.width < 2 || q.height < 2 || q.width * q.height > W * H * 0.3 || q.right <= 0 || q.bottom <= 0 || q.left >= W || q.top >= H) continue;
-      const t = e.tagName, k = e.disabled ? 2 : /^(BUTTON|INPUT|SELECT|TEXTAREA|A)$/.test(t) || /button|slider|switch|tab/.test(e.getAttribute('role') || '') || /(^|[\s_-])(stick|joy|joystick|dpad|pad|btn|touch-btn)([\s_-]|$)/i.test(typeof e.className === 'string' ? e.className : '') ? 1000 : scrolls ? 0 : /^(CANVAS|SVG|PROGRESS|METER|VIDEO|IFRAME)$/i.test(t) ? 4 : [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) ? 2 : 0;
+      const t = e.tagName, k = e.disabled ? 2 : /^(BUTTON|INPUT|SELECT|TEXTAREA|A)$/.test(t) || /button|slider|switch|tab/.test(e.getAttribute('role') || '') || /(^|[\s_-])(stick|joy|joystick|dpad|pad|btn|touch-btn)([\s_-]|$)/i.test(typeof e.className === 'string' ? e.className : '') ? 1000 : scrolls ? 0 : /gauge|meter|fuel|depth|budget|speed|dial|compass|ammo|health|energy|oxygen|timer|clock|score|readout|rr-inst|computer/i.test(e.id + ' ' + (typeof e.className === 'string' ? e.className : '')) ? 40 : /^(CANVAS|SVG|PROGRESS|METER|VIDEO|IFRAME)$/i.test(t) ? 4 : [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) ? 2 : 0;
       if (!k || (e.checkVisibility && !e.checkVisibility({ opacityProperty: true, visibilityProperty: true }))) continue;
       if (k === 1000) { const p = document.elementsFromPoint(Math.min(W - 1, Math.max(0, (q.left + q.right) / 2)), Math.min(H - 1, Math.max(0, (q.top + q.bottom) / 2))).find((n) => !b.contains(n)); if (p && !e.contains(p) && !p.contains(e)) continue; } // a button under another panel can't be pressed anyway
       seen.push([q.left - m, q.top - m, q.right + m, q.bottom + m, k]);
@@ -157,18 +158,57 @@ export class Station {
     let best = null, bestV = Infinity; for (const [x, y] of spots) { if (x !== x0 || y !== y0) { if (!fit(x, y)) continue; } const v = cost(x, y); if (v < bestV) { best = [x, y]; bestV = v; if (!v) break; } }
     if (bestV >= 1000) for (let y = 4; y + h <= H - 4; y += 8) for (let x = 4; x + w <= W - 4; x += 8) { // no edge spot clear of every button: try anywhere, nearest the corner on a tie
       const v = cost(x, y) + Math.hypot(x - x0, y - y0) * 1e-3; if (v < bestV) { best = [x, y]; bestV = v; } }
+    if (bestV >= 2 && b.classList.contains('tv') && W <= 500 && H > W) { const at = best || [hx, hy], P = this.panels([at[0], at[1], at[0] + w, at[1] + h]); if (P.length) return this.dock(P); }
     if (best && bestV < here) this.shift(best[0] - x0, best[1] - y0);
   }
+  /**
+   * A phone held upright with a song playing, and a big panel of the game's (a story card, a settings sheet) leaves the
+   * box no clear spot: the box docks as a band along its own edge, top or bottom, the 200×200 player on the left and its
+   * controls beside it, and the panel is moved (and if need be shortened, with its own scroll) into the rest of the
+   * screen. Only the panel's position and height change; it is put back as soon as it closes or the box no longer needs
+   * the room. The game's full-screen scenes (anything with a canvas or video) are never moved.
+   */
+  panels([x, y, z, u]) {
+    const W = innerWidth, H = innerHeight, out = [];
+    for (const e of document.body.getElementsByTagName('*')) {
+      if (this.box.contains(e) || e.contains(this.box) || out.some((o) => o.contains(e))) continue; const q = e.getBoundingClientRect();
+      if (q.width * q.height < W * H * 0.3 || q.right <= x || q.left >= z || q.bottom <= y || q.top >= u) continue;
+      const st = getComputedStyle(e); if (st.position !== 'fixed' || st.pointerEvents === 'none' || +st.zIndex >= 41 || e.querySelector('canvas, video') || (e.checkVisibility && !e.checkVisibility({ opacityProperty: true, visibilityProperty: true }))) continue;
+      out.push(e);
+    }
+    return out;
+  }
+  dock(P) {
+    if (!this.docked) { this.docked = new Map(); this.side = /^t|mr/.test(CORNERS[this.corner % 5]) ? 't' : 'b'; this.shift(0, 0); this.box.classList.add('band', 'band-' + this.side); }
+    for (const p of P) if (!this.docked.has(p)) this.docked.set(p, [p.style.maxHeight, p.style.translate, p.style.overflowY, p.style.alignItems, p.style.justifyContent]);
+    const bh = this.box.offsetHeight, H = innerHeight, a0 = this.side === 't' ? bh + 4 : 4, a1 = this.side === 't' ? H - 4 : H - bh - 4;
+    for (const [p, was] of this.docked) {
+      this.put(p, was); let r = p.getBoundingClientRect();
+      if (r.height > a1 - a0) { // shortened: it scrolls, and a centred card inside starts at the top so none of it is out of reach
+        Object.assign(p.style, { maxHeight: a1 - a0 + 'px', overflowY: 'auto' }); const st = getComputedStyle(p);
+        if (/flex|grid/.test(st.display)) { if (/column/.test(st.flexDirection) && /center/.test(st.justifyContent)) p.style.justifyContent = 'flex-start'; else if (/center/.test(st.alignItems)) p.style.alignItems = 'flex-start'; }
+        r = p.getBoundingClientRect(); }
+      const dy = r.top < a0 ? a0 - r.top : r.bottom > a1 ? a1 - r.bottom : 0; if (dy) p.style.translate = `0 ${Math.round(dy)}px`;
+    }
+  }
+  /** While docked: let go of panels that closed; stay docked (true) while one is still open and a song is on. */
+  redock(W, H) {
+    for (const [p, was] of this.docked) if (!p.isConnected || getComputedStyle(p).position !== 'fixed' || (p.checkVisibility && !p.checkVisibility({ opacityProperty: true, visibilityProperty: true }))) { this.put(p, was); this.docked.delete(p); }
+    if (this.docked.size && this.box.classList.contains('on') && W <= 500 && H > W) { const q = this.box.getBoundingClientRect(); this.dock(this.panels([q.left, q.top, q.right, q.bottom])); return true; }
+    this.undock(); return false;
+  }
+  put(p, [maxHeight, translate, overflowY, alignItems, justifyContent]) { Object.assign(p.style, { maxHeight, translate, overflowY, alignItems, justifyContent }); } // the panel's own inline values back
+  undock() { if (!this.docked) return; for (const [p, was] of this.docked) this.put(p, was); this.docked = null; this.box.classList.remove('band', 'band-t', 'band-b'); }
   shift(dx, dy) { if (dx === (this.dx || 0) && dy === (this.dy || 0)) return; this.dx = dx; this.dy = dy; this.box.style.transform = dx || dy ? `translate(${Math.round(dx)}px, ${Math.round(dy)}px)` : ''; }
   build() {
     const el = (t, c, x) => { const n = document.createElement(t); if (c) n.className = c; if (x) n.textContent = x; return n; }, btn = (x, l, f) => { const b = el('button', '', x); b.type = 'button'; b.setAttribute('aria-label', l); b.title = l; b.addEventListener('click', (e) => { e.stopPropagation(); f(); b.blur(); }); return b; };
     const box = this.box = el('section', 'sx8'); box.setAttribute('aria-label', 'Sexchun 8 Radio'); box.dataset.real = ''; for (const k of ['pointerdown', 'mousedown', 'touchstart']) box.addEventListener(k, (e) => e.stopPropagation());
     this.name = el('b', '', 'Sexchun 8 Radio'); this.now = el('span', 'sx8-now'); const head = el('div', 'sx8-h'), txt = el('div', 'sx8-t'); txt.append(this.name, this.now); this.sw = btn('', 'Radio', () => this.power(!this.set.on)); this.sw.className = 'sx8-sw'; this.sw.setAttribute('role', 'switch'); head.append(txt, this.sw);
     this.screen = el('div', 'sx8-v'); const row = this.row = el('div', 'sx8-c'), vol = el('input'); Object.assign(vol, { type: 'range', min: 0, max: 100, value: this.set.vol }); vol.setAttribute('aria-label', 'Radio volume'); vol.addEventListener('input', () => { this.set.vol = +vol.value; this.keep(); this.was = -1; this.level(); });
-    row.append(vol, btn('Move', 'Move the radio to another corner', () => { this.corner = this.set.corners[this.page] = (this.corner + 1) % 5; this.keep(); this.shift(0, 0); this.draw(); })); box.append(head, this.screen, row); document.body.append(box);
+    row.append(vol, btn('Move', 'Move the radio to another corner', () => { this.corner = this.set.corners[this.page] = (this.corner + 1) % 5; this.keep(); this.undock(); this.shift(0, 0); this.draw(); })); box.append(head, this.screen, row); document.body.append(box);
   }
   draw() {
-    if (!this.box || this.settling) return; const on = this.set.on; this.box.className = `sx8 sx8-${CORNERS[this.corner % 5]}${on && this.live ? ' on' : ''}${this.frame && on && this.live && !this.gap ? ' tv' : ''}`; this.sw.textContent = on ? 'On' : 'Off'; this.sw.setAttribute('aria-checked', String(on)); requestAnimationFrame(() => this.place());
+    if (!this.box || this.settling) return; const on = this.set.on; this.box.className = `sx8 sx8-${CORNERS[this.corner % 5]}${on && this.live ? ' on' : ''}${this.frame && on && this.live && !this.gap ? ' tv' : ''}${this.docked ? ' band band-' + this.side : ''}`; this.sw.textContent = on ? 'On' : 'Off'; this.sw.setAttribute('aria-checked', String(on)); requestAnimationFrame(() => this.place());
     this.now.textContent = !on ? 'Mandingo Wave' : !this.allowed ? 'Master sound muted' : !this.live ? 'Starts when you do' : this.held ? 'Paused for the other player' : this.talking ? this.words : this.stuck ? 'Tap the player to start the music' : this.gap ? 'The wave. Next song soon.' : this.air ? this.air.name : 'Mandingo Wave';
   }
 }
