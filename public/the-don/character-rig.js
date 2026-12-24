@@ -255,7 +255,7 @@ export function buildCharacterRig(don=false,civilian=false){
   root.updateMatrixWorld(true);
   for(const {garment,bones} of garments)garment.bind(new T.Skeleton(bones));
   for(const {hand,bones} of hands)hand.bind(new T.Skeleton(bones));
-  root.userData={don,civilian,hands,body,chest,head,headSkin,garments:garments.map(g=>g.garment),eyes,brows,jaw,mouth,upperLip,lowerLip,corners,expression:{...MOODS.neutral},mood:'neutral',legs,arms,phase:0,clock:0,gazeX:0,pace:0,hurt:0,placed:false,lastX:0,lastZ:0};
+  root.userData={don,civilian,hands,body,chest,head,headSkin,garments:garments.map(g=>g.garment),eyes,brows,jaw,mouth,upperLip,lowerLip,corners,expression:{...MOODS.neutral},mood:'neutral',legs,arms,phase:0,clock:0,gazeX:0,pace:0,hurt:0,recoveryBlend:0,placed:false,lastX:0,lastZ:0};
   return root;
 }
 // Authored silent expressions for fictional dialogue, not voice imitation or measured lip-sync.
@@ -274,7 +274,40 @@ export function dialogueMood(context){
   return 'neutral';
 }
 const smooth=(a,b,dt,rate)=>a+(b-a)*(1-Math.exp(-Math.max(0,dt)*rate));
-export function updateCharacterRig(root,p,dt,instant=false,checkIn=null,dialogueContext=null){
+// The recovery animation is an authored supported crouch, not a medical or physical injury model.
+const RECOVERY_LEGS=[[-1.34,.88,.46],[.10,1.70,-1.56]];
+const RECOVERY_ARMS=[[-.66,-.19,-.83,.12],[-.38,.14,-.74,.10]];
+const lerp=(a,b,w)=>a+(b-a)*w;
+function footBottom(leg){
+  // Project the actual boot ellipsoid (center and radii from buildCharacterRig)
+  // onto vertical Y using the three joint rotations. This conservative support
+  // prevents a sinking boot as the authored pose blends in and out.
+  const h=leg.hip.rotation.x,hk=h+leg.knee.rotation.x,a=hk+leg.ankle.rotation.x;
+  return 1-.46*Math.cos(h)-.39*Math.cos(hk)-.06*Math.cos(a)-.063*Math.sin(a)
+    -Math.hypot(.08*Math.cos(a),.231*Math.sin(a));
+}
+function blendRecovery(u,w){
+  if(w<=0)return;
+  for(let i=0;i<2;i++){
+    const l=u.legs[i],a=u.arms[i],target=RECOVERY_LEGS[i],upper=RECOVERY_ARMS[i];
+    l.hip.rotation.x=lerp(l.hip.rotation.x,target[0],w);
+    l.knee.rotation.x=lerp(l.knee.rotation.x,target[1],w);
+    l.ankle.rotation.x=lerp(l.ankle.rotation.x,target[2],w);
+    a.shoulder.rotation.x=lerp(a.shoulder.rotation.x,upper[0],w);
+    a.shoulder.rotation.z=lerp(a.shoulder.rotation.z,upper[1],w);
+    a.elbow.rotation.x=lerp(a.elbow.rotation.x,upper[2],w);
+    a.wrist.rotation.x=lerp(a.wrist.rotation.x,upper[3],w);
+  }
+  u.chest.rotation.x=lerp(u.chest.rotation.x,.40,w);
+  u.chest.rotation.z*=1-w;
+  u.head.rotation.x=lerp(u.head.rotation.x,.38,w);
+  u.head.rotation.y*=1-w;
+  // Keep the lowest boot at or just above the flat arena floor. Body scaling
+  // is applied to the support projection, never to the simulation root.
+  const support=.008-u.body.scale.y*Math.min(...u.legs.map(footBottom));
+  u.body.position.y=Math.max(support,lerp(u.body.position.y,support,w));
+}
+export function updateCharacterRig(root,p,dt,instant=false,checkIn=null,dialogueContext=null,companion=false){
   const u=root.userData;
   dt=Number.isFinite(dt)?Math.max(0,Math.min(.08,dt)):0;
   const speed=u.placed&&dt>0?Math.hypot(p.x-u.lastX,p.z-u.lastZ)/dt:0;
@@ -285,6 +318,9 @@ export function updateCharacterRig(root,p,dt,instant=false,checkIn=null,dialogue
   root.rotation.y=instant?heading:smooth(root.rotation.y,root.rotation.y+delta,dt,checkIn?8:13);
   u.pace=instant?0:smooth(u.pace,Math.min(1,speed/7),dt,10);
   u.hurt=instant?0:smooth(u.hurt,p.hp<35?1:0,dt,7);
+  const recoveryTarget=companion&&!u.civilian&&p.hp<=0?1:0;
+  u.recoveryBlend=instant?recoveryTarget:smooth(u.recoveryBlend,recoveryTarget,dt,7);
+  if(recoveryTarget===0&&u.recoveryBlend<.0001)u.recoveryBlend=0;
   u.checkIn=!!checkIn;
   // Physical injury has priority over a conversational expression; only the speaking
   // actor receives a dialogue context. Blend targets without touching simulation state.
@@ -365,10 +401,11 @@ export function updateCharacterRig(root,p,dt,instant=false,checkIn=null,dialogue
   u.jaw.rotation.x=.027*u.hurt;u.mouth.scale.y=.004*(1+.8*u.hurt);
   u.upperLip.scale.x=.073*(1+face.lip);u.lowerLip.scale.x=.073*(1+face.lip);
   u.mouth.scale.x=.068*(1+face.lip);
+  blendRecovery(u,u.recoveryBlend);
   return root;
 }
 export function rigSnapshot(root){
   const u=root.userData;
-  return {don:u.don,hands:u.hands.map(h=>({digits:h.digits.length,vertices:h.hand.geometry.attributes.position.count,curl:+h.curl.toFixed(4),gesture:+h.gesture.toFixed(4),tipFlex:h.digits.map(d=>+d.middle.rotation.x.toFixed(4))})),garmentMeshes:u.garments.length,garmentVertices:u.garments.reduce((sum,g)=>sum+g.geometry.attributes.position.count,0),pace:+u.pace.toFixed(3),heading:+root.rotation.y.toFixed(3),hips:u.legs.map(l=>+l.hip.rotation.x.toFixed(3)),knees:u.legs.map(l=>+l.knee.rotation.x.toFixed(3)),elbows:u.arms.map(a=>+a.elbow.rotation.x.toFixed(3)),blink:+u.eyes[0].opening.scale.y.toFixed(3),gazeX:+u.gazeX.toFixed(4),hurt:+u.hurt.toFixed(3),checkIn:!!u.checkIn,mood:u.mood,skinPose:u.headSkin.morphTargetInfluences?Object.fromEntries(SKIN_POSES.map((name,i)=>[name,+u.headSkin.morphTargetInfluences[i].toFixed(4)])):null,expression:{browY:+u.brows[0].position.y.toFixed(4),browTilt:+u.brows[0].rotation.z.toFixed(4),mouthWidth:+u.upperLip.scale.x.toFixed(4),cornerY:+u.corners[0].position.y.toFixed(4)},headPitch:+u.head.rotation.x.toFixed(3)};
+  return {don:u.don,hands:u.hands.map(h=>({digits:h.digits.length,vertices:h.hand.geometry.attributes.position.count,curl:+h.curl.toFixed(4),gesture:+h.gesture.toFixed(4),tipFlex:h.digits.map(d=>+d.middle.rotation.x.toFixed(4))})),garmentMeshes:u.garments.length,garmentVertices:u.garments.reduce((sum,g)=>sum+g.geometry.attributes.position.count,0),pace:+u.pace.toFixed(3),heading:+root.rotation.y.toFixed(3),hips:u.legs.map(l=>+l.hip.rotation.x.toFixed(3)),knees:u.legs.map(l=>+l.knee.rotation.x.toFixed(3)),elbows:u.arms.map(a=>+a.elbow.rotation.x.toFixed(3)),blink:+u.eyes[0].opening.scale.y.toFixed(3),gazeX:+u.gazeX.toFixed(4),hurt:+u.hurt.toFixed(3),recoveryBlend:+u.recoveryBlend.toFixed(4),bodyY:+u.body.position.y.toFixed(4),checkIn:!!u.checkIn,mood:u.mood,skinPose:u.headSkin.morphTargetInfluences?Object.fromEntries(SKIN_POSES.map((name,i)=>[name,+u.headSkin.morphTargetInfluences[i].toFixed(4)])):null,expression:{browY:+u.brows[0].position.y.toFixed(4),browTilt:+u.brows[0].rotation.z.toFixed(4),mouthWidth:+u.upperLip.scale.x.toFixed(4),cornerY:+u.corners[0].position.y.toFixed(4)},headPitch:+u.head.rotation.x.toFixed(3)};
 }
 

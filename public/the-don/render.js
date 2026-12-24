@@ -1,5 +1,5 @@
 import * as T from '../casino-floor/three.module.js';
-import {SIZE,EXIT,rng} from './game-core.js';
+import {SIZE,EXIT,rng,COMPANION_RECOVERY_RANGE} from './game-core.js';
 import {buildCharacterRig,updateCharacterRig,rigSnapshot} from './character-rig.js';
 const TAU=Math.PI*2;
 const materials={};
@@ -34,6 +34,10 @@ export class WorldRenderer{
  const gate=new T.Group();gate.position.set(EXIT.x,0,EXIT.z);gate.add(box(.4,4,.4,mat(0x4c6161),-4,2,0),box(.4,4,.4,mat(0x4c6161),4,2,0),box(8.4,.35,.45,mat(0x4c6161),0,4,0),box(3.7,.23,.5,new T.MeshStandardMaterial({color:0x64daea,emissive:0x64daea,emissiveIntensity:.85}),0,3.7,0));this.world.add(gate);
  this.checkIn=null;this.dialogueContext=null;
  this.player=buildCharacterRig(s.mode==='don');this.ally=buildCharacterRig(s.mode==='ally');this.world.add(this.player,this.ally);
+ // A hollow coral ring depicts the existing proximity threshold, independently
+ // of the animated actor. It is recreated/disposed with the episode world.
+ this.recoveryRing=new T.Mesh(new T.RingGeometry(COMPANION_RECOVERY_RANGE-.15,COMPANION_RECOVERY_RANGE,48),new T.MeshBasicMaterial({color:0xff9977,side:T.DoubleSide,transparent:true,opacity:.78,depthWrite:false}));
+ this.recoveryRing.rotation.x=-Math.PI/2;this.recoveryRing.visible=false;this.world.add(this.recoveryRing);
  const beacon=new T.Group();beacon.add(cylinder(.6,1.0,.7,mat(0x455b59),0,.35,0),cylinder(.12,.16,4,mat(0x6f857d),0,2,0),sphere(.4,new T.MeshStandardMaterial({color:0x7be6ad,emissive:0x53ad84,emissiveIntensity:1.8}),0,4.1,0));beacon.position.set(0,0,4);beacon.visible=ep.mode==='defend';this.world.add(beacon);this.beacon=beacon;
  this.shieldMesh=mesh(new T.SphereGeometry(1.95,20,16),new T.MeshBasicMaterial({color:0x79d7f2,transparent:true,opacity:.2,wireframe:true,depthWrite:false}));this.shieldMesh.visible=false;this.world.add(this.shieldMesh);
  this.update(s,.016,true);
@@ -87,7 +91,7 @@ export class WorldRenderer{
   let x=s.player.x,z=s.player.z,targetY=0,lead=6,height=39,back=27;
   if(this.gameplayView==='close'){
    const distance=Math.hypot(s.ally.x-x,s.ally.z-z);
-   if(s.ally.hp>0&&distance<8){const weight=.38*Math.min(1,Math.max(0,(8-distance)/3));x+=(s.ally.x-x)*weight;z+=(s.ally.z-z)*weight}
+   if(distance<8){const weight=.38*Math.min(1,Math.max(0,(8-distance)/3));x+=(s.ally.x-x)*weight;z+=(s.ally.z-z)*weight}
    // Portrait devices need more lateral room for both full-body companions.
    const portrait=Math.max(0,Math.min(1,(1-this.camera.aspect)/.48));
    targetY=1.1;lead=.85;height=7.7+portrait*2.2;back=8.8+portrait*2.0;
@@ -131,8 +135,13 @@ export class WorldRenderer{
  update(s,dt,instant=false){
  this.lastGameplayState=s;
  this.position(this.player,s.player,dt,instant);
- updateCharacterRig(this.ally,s.ally,dt,instant,this.checkInPose(s),this.dialogueContext);
- this.ally.visible=s.ally.hp>0;let used=new Set();for(const d of s.drones){if(d.hp<=0)continue;const o=this.entity(d.id,'drone');o.position.set(d.x,.15*Math.sin(s.time*3+d.z),d.z);o.rotation.y=d.heading||0;used.add(d.id)}
+ updateCharacterRig(this.ally,s.ally,dt,instant,this.checkInPose(s),this.dialogueContext,true);
+ // Downed companions remain visible at their actual game-core position;
+ // the recovery ring disappears only when they return to positive HP.
+ this.ally.visible=true;
+ this.recoveryRing.visible=s.ally.hp<=0;
+ this.recoveryRing.position.set(s.ally.x,.09,s.ally.z);
+ let used=new Set();for(const d of s.drones){if(d.hp<=0)continue;const o=this.entity(d.id,'drone');o.position.set(d.x,.15*Math.sin(s.time*3+d.z),d.z);o.rotation.y=d.heading||0;used.add(d.id)}
  if(s.boss?.hp>0){const o=this.entity('boss','boss');o.position.set(s.boss.x,0,s.boss.z);o.rotation.y=Math.atan2(s.player.x-s.boss.x,s.player.z-s.boss.z);used.add('boss')}
  for(const ob of s.objects){if(ob.state==='secured')continue;const o=this.entity(ob.id,ob.kind);this.positionObjective(o,ob,dt,instant);if(ob.kind==='data')o.rotation.y=s.time*.8;used.add(ob.id)}
  for(const [id,o] of this.objects)if(!used.has(id))o.visible=false;else o.visible=true;

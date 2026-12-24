@@ -254,5 +254,28 @@ Observed against parent 5ed3a170 and revised source, using the actual `refreshHU
 
 **Not executed:** native terminal/checkout initialization was unavailable (environment handshake failed), so the full native Node/Three.js suite, Chromium desktop/mobile and physical-device checks were not run. Reproduce with `node --test the-don-tests/recovery-presentation.test.mjs` and `node --test the-don-tests/*.test.mjs` when the executor returns. The pending browser review should check the recovery cue and touch layout in both roles, the existing gaze and recovery checks, and distinguish the downed companion in the 3D arena itself, which remains unresolved in this increment. Development branch only; no main merge or deployment.
 
+## Visible companion recovery pose and arena cue — 2026-12-24
+
+At parent ae61da9a the existing recovery HUD and minimap properly reported zero HP and progress, but the arena renderer still set the companion's visibility to false at zero HP. The character physically disappeared, even during a successful recovery interaction. Both role fixtures reproduced the invisible companion in the actual renderer update.
+
+The isolated renderer/rig increment now keeps the companion model visible at its existing simulation coordinates. A bounded recovery animation blends the weighted leg and arm joints into an original, supported low crouch and returns to the ordinary locomotion pose after core recovery. The existing injury expression overrides a stale conversational mood. A boot-support projection based on the actual boot ellipsoid and leg hierarchy keeps the authored transition above the flat arena floor. Only the designated companion receives this pose; the player, civilians, actor size, inputs, HP, recovery accumulation, score, objectives, dialogue, and campaign memory are unchanged. This is an authored visual state, not a medical injury model, real-person mannerism, or a validated collision/IK system.
+
+An original hollow coral ring in the arena marks the same three-unit recovery radius used by game-core. It follows the existing companion coordinates, clears immediately at positive HP, and is disposed with the episode. Close camera framing includes nearby downed companions as it does nearby active companions, without changing controls or actor positions. The ring is a visual radius indicator only; core continues to determine recovery eligibility.
+
+Measured at a two-unit separation in episode one after 80 updates at 20 ms, with the actual Three.js r170 CPU-skinned geometry and scene/camera matrices updated before bounds and projection:
+
+| Role and viewport projection | Standing top Y | Recovery top Y | Projected companion height | On screen |
+|---|---:|---:|---:|---|
+| Alongside / 1366×768 | 2.6211 | 2.0778 | 215 px | Both actors |
+| Alongside / 390×844 | 2.6211 | 2.0778 | 186 px | Both actors |
+| As Don / 1366×768 | 2.6205 | 2.0837 | 216 px | Both actors |
+| As Don / 390×844 | 2.6205 | 2.0837 | 187 px | Both actors |
+
+The parent companion was invisible in all four fixtures; the revised companion and ring were visible in all four scene states. The minimum CPU-skinned Y measured across down transitions was .008006 arena units; the direct standing-return fixture stayed at or above .008000 arena units. At the 1.6-second sample HP remained 0, recovery progress was 17.6/40, and the body was lowered by approximately .448 arena units without moving its world-space root. The test fixtures confirmed separation pauses accumulation and the ring disappears at the existing 40 HP recovery threshold. Projected heights are CPU geometry estimates, not screenshots, performance measurements, or visual fidelity scores.
+
+**Actual verification:** 47/47 test groups passed in an isolated V8 JavaScript runtime: all 44 preceding core, character, humor, spirit, recovery, HUD, skeletal rig, garment, hand, gaze, civilian and skin-morph groups plus three new recovery-rig groups. We evaluated fetched module bodies with imports/exports adapted and used the official MIT-licensed Three.js r170 build (upstream tag r170, blob 282d1087; matching package.json's 0.170.0). The new tests exercise real Three scene objects, CPU skinning, transforms and projection in both playable roles and desktop/mobile viewport dimensions, with a no-WebGL renderer and 2D-canvas test double. The three new groups failed against ae61da9a; the direct renderer fixture also independently reproduced the prior invisible actor. No new third-party likeness or audio asset was added.
+
+**Not executed:** the terminal and checkout environment failed to initialize, so the native Node test runner, actual Chromium desktop/touch-browser rendering, physical devices/controller input, GPU shaders, visual pose/occlusion review, full campaign playthrough and production build remain pending. Reproduce with `node --test the-don-tests/recovery-rig.test.mjs` and `node --test the-don-tests/*.test.mjs` when the environment recovers. Prioritize the four browser role/viewport checks (including recovery, gaze and actual 3D pose) before further character refinement. Development branch only, no main merge or deployment.
+
 ## Credits and boundaries
 Original Howard Rice Media / Blueback Gaming story and implementation. See campaign.js for factual biographical source links and separately labeled fictional dialogue. The titular public figure is not represented as actually having served in this fictional conflict. Enemies are machines in imaginary arenas. Existing games, backend and payment systems remain untouched.
