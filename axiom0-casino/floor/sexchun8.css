@@ -8,3 +8,4 @@
 .sx8.on .sx8-c { display: flex; gap: 8px; align-items: center; margin-top: 8px; } .sx8-c input { flex: 1; min-width: 0; accent-color: #ffb042; }
 @media (max-width: 700px) { .sx8:not(.on) .sx8-now { display: none; } .sx8:not(.on) { width: auto; } }
 @media (pointer: coarse) { .sx8 button { min-height: 44px; } }
+.sx8 .sx8-say { width: 100%; margin-top: 7px; } .sx8 .sx8-say[aria-pressed="false"] { opacity: .75; } @media (max-width: 700px) { .sx8:not(.on) .sx8-say { font-size: 12px; } }

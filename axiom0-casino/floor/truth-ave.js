@@ -735,7 +735,7 @@ $('btn-settings-intro').addEventListener('click', openSettings);
 $('ta-settings-close').addEventListener('click', closeSettings);
 $('btn-restart').addEventListener('click', () => { $('pause-modal').classList.add('hidden'); state.paused = false; resetToIntro(); });
 $('btn-sound').addEventListener('click', (e) => { audio.setMuted(!audio.muted); e.target.textContent = 'SOUND: ' + (audio.muted ? 'OFF' : 'ON'); });
-$('btn-voice').addEventListener('click', (e) => { audio.voiceOn = !audio.voiceOn; if (!audio.voiceOn) window.speechSynthesis?.cancel(); e.target.textContent = "HOWARD'S VOICE: " + (audio.voiceOn ? 'ON' : 'OFF'); });
+$('btn-voice').addEventListener('click', (e) => { audio.voiceOn = !audio.voiceOn; globalThis.BBNarrator?.set(audio.voiceOn); if (!audio.voiceOn) window.speechSynthesis?.cancel(); e.target.textContent = "HOWARD'S VOICE: " + (audio.voiceOn ? 'ON' : 'OFF'); });
 // Street talk slider (cities with a chatter list, i.e. London): 0 off, 1 quiet, 2 normal, 3 busy. Remembered on this device.
 { const wrap = $('chat-wrap'), range = $('chat-level'), val = $('chat-val'), NAMES = ['OFF', 'QUIET', 'NORMAL', 'BUSY'];
   if (wrap && CITY.chatter) {

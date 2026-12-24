@@ -5,7 +5,7 @@
  */
 import { SCRIPT, FLAGSHIP, BOOKS, ENDINGS, CHAPTERS, cue } from './badly-core.js';
 /** Kokoro voices. '' is the narrator. radio: heard over a scanner. */
-export const CAST = Object.freeze({ '': { voice: 'am_onyx', speed: 0.94 }, Ray: { voice: 'am_michael', speed: 0.9 }, Cody: { voice: 'am_puck', speed: 1 }, Lena: { voice: 'af_sarah', speed: 0.94 }, Derrick: { voice: 'am_adam', speed: 0.92 }, Marco: { voice: 'am_fenrir', speed: 0.88 }, Scanner: { voice: 'af_alloy', speed: 1, radio: true } });
+export const CAST = Object.freeze({ '': { voice: 'am_onyx+am_fenrir:0.4', speed: 0.98, fire: 1.55 }, Ray: { voice: 'am_michael', speed: 0.96, fire: 1.55 }, Cody: { voice: 'am_puck', speed: 1.06, fire: 1.6 }, Lena: { voice: 'af_sarah', speed: 1, fire: 1.55 }, Derrick: { voice: 'am_adam', speed: 0.98, fire: 1.5 }, Marco: { voice: 'am_fenrir', speed: 0.94, fire: 1.55 }, Scanner: { voice: 'af_alloy', speed: 1.05, radio: true, fire: 1.4 } });
 const SCANNER = ['HEAT_108', 'HEAT_112', 'TURF_203', 'WRLD_901'], N = (...t) => t.map((q) => ['', q]), R = (...t) => t.map((q) => ['Ray', q]), NUM = ['one', 'two', 'three', 'four', 'five', 'six'];
 /** Every question you're asked: who asks, the words, the choices. */
 export const ASKS = Object.freeze([
