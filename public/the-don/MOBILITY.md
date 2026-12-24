@@ -30,7 +30,7 @@ From the campaign home choose Vehicle operations, or use **Cave operations cente
 8. Lantern Citadel
 9. Garden Core
 
-These optional vehicle operations are linked from all nine episodes; they are not yet physical entrances inside the existing ground mission maps. The centers currently share a modular architecture. Interior pedestrian interaction, individual narrative objectives, and persistent cave inventory are future integration work.
+All nine ground arenas now have a visible original rock arch and a green minimap marker near the starting area. Approach the cave indicated by the HUD, then press E, use the touch Interact button, select Enter cave, or use the existing controller interaction mapping. The surface simulation pauses in place while an embedded cave kart operation opens with the current episode and role. Return to the surface mission using the top bar or the embedded return link; the original ground run resumes. The centers currently share modular architecture, not seamless underground terrain meshes. Interior pedestrian interaction, individual narrative objectives, and persistent cave inventory are future integration work.
 
 ## Controls and performance
 
@@ -40,7 +40,8 @@ Geometry is procedurally constructed using the existing Blueback Three.js module
 
 ## Verification
 
-- `node --test the-don-tests/*.test.mjs`: 22 passing test groups, including 42 vehicle/role runs, all nine cave sectors, pause, bounded simulation state and auxiliary cooldown/reserve.
+- `node --test the-don-tests/*.test.mjs`: 23 passing test groups, including 42 vehicle/role runs, all nine cave sectors, pause, bounded simulation state and auxiliary cooldown/reserve.
 - `the-don-tests/mobility_browser.py`: Chromium software WebGL, all 21 desktop selections and five touch-emulated mobile selections successfully exercised station and chase views, movement, auxiliary, pause and resource release with no page errors.
 - `the-don-tests/mobility_links_browser.py`: checks every briefing link and opens episode 9 with the chosen campaign role and kart.
+- `the-don-tests/cave_entrance_browser.py`: browser regression for entering an actual arena portal, kart gameplay, frozen ground state and returning to the same surface run in both roles.
 - Physical devices, physical gamepads, production deployment and high-fidelity FPS benchmarking were not tested.

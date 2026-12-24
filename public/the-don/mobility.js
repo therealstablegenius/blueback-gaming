@@ -1,16 +1,19 @@
 import {FLEET,CAVES,fleetFor,createMobility,begin,stepMobility,toggleMobilityPause,useAux,auxiliaryName,partnerName,mobilitySnapshot} from './mobility-core.js';
 import {MobilityRenderer} from './mobility-render.js';
 const $=id=>document.getElementById(id),query=new URLSearchParams(location.search);
+const embedded=query.get('embedded')==='1'&&window.parent!==window;
+if(embedded){$('campaign-return').textContent='‹ Surface mission';$('campaign-return').onclick=e=>{e.preventDefault();window.parent.postMessage('the-don-return-to-mission',location.origin)}}
 const groups=[['all','All 21'],['air','Aircraft'],['personal','Personal flyers'],['surface','Hovercraft'],['land','Cave karts'],['sub','Submarine']];
-let chosen='zephyr',category='all',state=null,renderer=null,last=performance.now(),raf=0;
+let chosen=embedded?'dustkart':'zephyr',category=embedded?'land':'all',state=null,renderer=null,last=performance.now(),raf=0;
 const held=new Set();
 try{$('role').value=JSON.parse(localStorage.getItem('bb-the-don-v1')||'{}').mode==='don'?'don':'ally'}catch{}
 for(const c of CAVES){const opt=document.createElement('option');opt.value=c.id;opt.textContent='Episode '+c.id+' · '+c.name;$('episode').append(opt)}
 $('episode').value=String(Math.min(9,Math.max(1,Number(query.get('episode'))||1)));
-if(FLEET.some(c=>c.id===query.get('vehicle')))chosen=query.get('vehicle');
+if(FLEET.some(c=>c.id===query.get('vehicle')&&(!embedded||c.kind==='land')))chosen=query.get('vehicle');
+if(embedded){$('episode').disabled=true;$('role').disabled=true}
 function select(id){chosen=id;const c=fleetFor(id);$('selected-name').textContent=c.name;$('selected-type').textContent=c.kind.toUpperCase()+' · '+c.station.toUpperCase();$('selected-info').textContent=c.kind==='land'?'Explore the episode cave operations center with fictional rapid pulse effects.':c.kind==='sub'?'Underwater survey, depth control, systems reserve and virtual sonar pulse.':c.kind==='surface'?'Coastal hover course and rescue beacon.':'Pilot a fictional aircraft in formation with your AI partner.';for(const b of $('fleet').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.craft===id))}
 function list(){const host=$('fleet');host.replaceChildren();for(const c of FLEET.filter(c=>category==='all'||c.kind===category)){const b=document.createElement('button'),n=document.createElement('strong'),d=document.createElement('small');b.dataset.craft=c.id;n.textContent=c.name;d.textContent=c.station;b.append(n,d);b.onclick=()=>select(c.id);host.append(b)}if(category!=='all'&&fleetFor(chosen).kind!==category)chosen=FLEET.find(c=>c.kind===category).id;select(chosen)}
-for(const [id,label] of groups){const b=document.createElement('button');b.textContent=label;b.dataset.group=id;b.setAttribute('aria-pressed',String(category===id));b.onclick=()=>{category=id;for(const a of $('categories').children)a.setAttribute('aria-pressed',String(a===b));list()};$('categories').append(b)}
+for(const [id,label] of groups.filter(([id])=>!embedded||id==='land')){const b=document.createElement('button');b.textContent=label;b.dataset.group=id;b.setAttribute('aria-pressed',String(category===id));b.onclick=()=>{category=id;for(const a of $('categories').children)a.setAttribute('aria-pressed',String(a===b));list()};$('categories').append(b)}
 list();
 function hud(){
  const s=state,c=s.craft,g=s.gates[s.gate];
