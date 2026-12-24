@@ -28,7 +28,7 @@ export const SEAL_TICKS = SUBTICKS_HZ;  // one sealed block a second
 export const TICK_BYTES = 144;          // tick, position x/y/z and velocity x/y/z (128-bit each), 5 float64
 export const EYE = 1.75;
 
-// WGS84 ellipsoid (geodesic anchor: Independence Ave & The Paseo, KCMO)
+// WGS84 ellipsoid (legacy game origin, KCMO)
 const WGS84_A = 6378137.0;
 const WGS84_F = 1.0 / 298.257223563;
 const WGS84_E2 = WGS84_F * (2.0 - WGS84_F);
@@ -106,6 +106,8 @@ export class SpatialManifoldIndex {
     this.query = 0;
   }
   clear() { this.head.fill(-1); this.entries = 0; this.colliders.length = 0; }
+  /** Forget colliders that match, e.g. a district left behind. */
+  removeWhere(gone) { const keep = this.colliders.filter((c) => !gone(c)); if (keep.length === this.colliders.length) return; this.clear(); this.stamp.fill(0); this.query = 0; for (const c of keep) this.insert(c); }
   _hash(cx, cz) { return (Math.imul(cx, 73856093) ^ Math.imul(cz, 19349663)) & (this.tableSize - 1); }
   insert(aabb) {
     const id = this.colliders.length;
@@ -168,6 +170,7 @@ export class AxiomHyperGeodesicCore {
     this.sprintMult = 1.0;                // store upgrades (Kinetic Carbon Runners)
     this.jumpImpulse = spec.jumpImpulse || 8.6;  // m/s upward
     this.baseGravity = 25.0;              // m/s²
+    this.grip = 1;                        // the real street underfoot: 1 dry, less on wet, snow and ice (kc-ground.js)
     this.asphaltFriction = 11.5;          // (slide drag only)
     this.groundAccel = spec.cornerBreak ? 20.0 : 16.0; // snappy PC response; Marcus: Corner Break turns sharper
     this.airAccel = 5.5;                  // mid-air steering
@@ -386,19 +389,19 @@ export class AxiomHyperGeodesicCore {
       const horiz = Math.hypot(vx, vz);
       // momentum slide: press crouch while moving faster than 1.15× walk → 15.5 m/s burst that decays (exp −2.4/s), max 0.75 s
       if (crouchHeld && !this.crouching && this.grounded && horiz > this.walkSpeed * 1.15 && this.slideTime <= 0 && this.stamina >= 10) {
-        this.slideTime = 0.75; this.stamina -= 10; this.fovKick = 6;
+        this.slideTime = 0.75 / Math.max(0.5, this.grip); this.stamina -= 10; this.fovKick = 6;
         vx = vx / horiz * this.slideBoost; vz = vz / horiz * this.slideBoost;
       }
       if (!crouchHeld) this.slideTime = 0; // releasing crouch ends the slide
       this.crouching = crouchHeld;
       if (this.slideTime > 0) {
         this.slideTime -= dt;
-        const drag = Math.exp(-2.4 * dt);
+        const drag = Math.exp(-2.4 * this.grip * dt);
         vx *= drag; vz *= drag;
       } else {
         // velocity blends toward wishDir × target speed (1 − e^(−k·dt)): ground k = 16, air k = 5.5
         const target = (crouchHeld ? this.crouchSpeed : sprinting ? this.sprintSpeed * this.sprintMult : this.walkSpeed) * this.speedBuff * (1 + this.adrenaline * 0.14) * (1 - this.howardShear);
-        const k = 1 - Math.exp(-(this.grounded ? this.groundAccel : this.airAccel) * dt);
+        const k = 1 - Math.exp(-(this.grounded ? this.groundAccel * (this.grip < 1 ? this.grip * this.grip : 1) : this.airAccel) * dt);
         vx += (wishX * target - vx) * k; vz += (wishZ * target - vz) * k;
       }
       vy -= this.baseGravity * dt;

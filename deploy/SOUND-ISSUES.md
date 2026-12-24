@@ -108,6 +108,14 @@ The lounge now tracks the active Granicus URL separately from the guide selectio
 
 The browser audio check blocks external requests, simulates the end of the first rotation item, and checks the frame address on exit, restore, TV mute and direct tuning with master audio off. It failed on the retained frame before the repair. These checks cover the casino controls. They do not verify external stream availability, player behavior or physical speaker output.
 
+## December 22, 2026 — TV release check assumed a fixed first rotation item
+
+Commit 5885bb1 added the verified Blueback Gaming 2027 lineup video before Kansas City Bomber in the Blueback Main rotation. The TV correctly advanced from the lineup to Kansas City Bomber, but `deploy/check-audio.py` still required the first simulated ending to land directly on a Granicus clip. On current main 718c84a, the otherwise complete browser gate therefore ended with `Main rotation did not advance to a Granicus clip`.
+
+The check now simulates at most ten consecutive YouTube endings and requires the configured rotation to reach a Granicus clip. It then retains the existing exit, sound-restore, TV-mute and master-mute assertions against that exact clip. This makes the gate tolerant of verified YouTube additions without weakening the provider transition or mute tests. TV code, channels, playback behavior and provider URLs are unchanged. External provider playback and physical speaker output remain separate checks.
+
+After the repair, the sequential candidate gates passed 197 repository tests plus 22 mock Peer Pay checks, 51 nested casino tests, the five-settlement tamper-refusal demo, 137 release tests, 5 SaaS tests, the full casino build and the complete browser audio/UI/3D-exit suite. The browser detected a signal; physical device playback was not tested.
+
 ## December 21, 2026 — 3D world continued sounding after master mute and browser Back
 
 On c50b08ea0193, a local two-tab check enabled world sound and tapped Stop on the decks. Muting the lobby left the world control on and its Web Audio signal peaked at 0.238. Navigating directly to the hallway bypassed Leave. The vinyl loop continued there, including a peak of 0.018 with master sound off. The detached promo video also stayed unmuted when tested separately.
@@ -115,3 +123,43 @@ On c50b08ea0193, a local two-tab check enabled world sound and tapped Stop on th
 The world now mutes its Three.js audio, stage, chess and promo on master mute, when hidden or on room exit. During testing, stopping chess speech replaced the world mute with a slower fade and left a measurable signal after 1.2 seconds. Chess now adjusts the world mix only while sound is on. Only the explicit world sound control can re-enable a muted master from the walkthrough. Deck effects and questions respect the saved setting. Turning master sound back on elsewhere does not restart world sound.
 
 The browser check uses the local low-quality 3D view, blocks external streams, disables hallway narration for the signal measurement and checks master mute, promo state, sound restore and hash navigation. The old code failed the master mute assertion. WebGL is needed for this check. Browser measurements cannot verify external streams or physical speaker output.
+
+## December 21, 2026 — stale cabinet result after a rejected receipt
+
+On build 4aa7f667e884, a verified Classic 777 spin played the loss clip. In a disposable local demo, changing the next response’s proof nonce caused the expected mismatch warning. The cabinet skipped the announcement, but toggling master sound and then Voice requested the earlier loss clip twice. The mixer had stopped playback but retained the previous line for replay.
+
+The cabinet now clears that line when a spin or retry starts. A verified result can still supply a new announcement. Receipt verification, game rules and settlement are unchanged.
+
+After building, run `python deploy/check-audio.py`. Its loopback test requires a result clip for the first verified spin and rejects any result clip request for the mismatched spin or either sound toggle. The test changes only a local browser response. It cannot confirm physical speaker output or iPhone silent-switch behavior.
+
+## December 21, 2026 — returning to Sound from Help and Decks on phones
+
+At 390 × 844 on 779b9f684ac8, the 3D audio check timed out tapping the hidden Sound button. Sound worked under MENU, but opening Help or Spin the decks hid the drawer containing the only panel toggles. Neither panel had its own close button. Players lost access to Sound and Leave.
+
+The phone drawer now puts a Close help or Close decks button inside each panel. It uses the existing toggle and returns focus to it. Desktop controls are unchanged. After building, run python deploy/check-audio.py to open both panels through the drawer, close them, return to Sound and check master mute, promo mute, reactivation and hallway exit. This exercises local Chromium with touch emulation. Actual phone speakers and external streams require separate checks.
+
+The nested floor test also failed on an obsolete “Demo pads only” string. Its remaining expectations referenced a room-owned AudioContext, an old Three.js version in a comment and an outdated script policy. The test now checks the demo disclosure and pad label, shared mixer activation, actual local Three.js import and package pin, and current script directive. No site policy or asset permissions changed.
+
+## December 21, 2026 — Oriole Classic replayed an earlier result after refusal or reset
+
+In a disposable touch Chromium session on source 8cac35131274, a settled push played a 2.125-second result clip. The next spin supplied a deliberately invalid payout claim to the original local verifier. The gate refused it. Toggling Sound and then Voice each started the previous clip again. The same clip replayed in a new session while its receipt said “No spin recorded”. The earlier Classic 777 repair covered the separate cabinet page.
+
+The browser floor now clears the mixer's saved line before a new commitment and when replacing an existing session. A settled spin can supply a fresh line. The settlement gate, receipt history, payout rules and session balances are unchanged.
+
+After building, run `python deploy/check-audio.py`. The loopback test observes the embedded result clips, requires a settled result on either side of a session reset, then checks both controls after the reset and after a genuine refusal. Its pre-fix run requested the old push clip twice on reset. Only the isolated browser session receives the invalid claim. No production play is required. This checks clip selection in Chromium. Physical playback, iPhone silent mode and third-party TV availability remain separate checks.
+
+## December 23, 2026 — welcome diagnostic accepted the readiness chime
+
+On public build `37eb1ba16b56`, all 93 manifest hashes matched. A disposable local replay of that source then verified the manifest, blocked only the subsequent welcome MP3 request, disabled local speech voices and tapped Enable sound followed immediately by Play welcome. All three attempts reported a welcome signal (-17.7, -21.0 and -17.7 dBFS) even though no welcome recording or speech fallback could play. The diagnostic sampled the shared output bus, which included the readiness chime.
+
+The public diagnostic now taps the recorded source of its own narration request rather than the entire mixer. It samples only while the original master output remains enabled and running; sound effects, prior speech, and speech synthesis fallback cannot establish a recorded welcome signal. Ordinary narration, mute, media, and result verification are unchanged. A recorded-source signal is not proof of actual speaker output, and the diagnostic cannot measure browser speech synthesis fallback.
+
+The loopback regression in `deploy/check-audio.py` tests the failed request immediately after enabling sound, requires a negative result, restores the MP3 request, then requires a positive result. No production playback, account or game state was modified.
+
+## December 23, 2026 — casino master mute and the station
+
+On public build `6e25fc990fe2`, the served radio module matched main. Its separate Web Audio graph started when a Studio pad was tapped with master sound already off. In a disposable replay, switching the Studio master off left a peak of 0.336 in the browser signal. The radio preference and the master mute were independent, so Master Sound did not silence the station.
+
+On pages with the casino mixer, the station now respects the saved master state before starting. Master mute immediately silences its local fallback, stops recorded station voice, and sends mute and pause to the embedded player. It clears queued playback commands if that player has not yet initialized. When Master Sound is restored, the current gesture can resume the station if the separate radio preference is on. Pages without the casino mixer keep their existing radio controls.
+
+The local browser regression in `deploy/check-audio.py` exercises a first pad tap under saved mute, explicit restore, re-mute and a reload with the radio preference still on. The separate pad test turns the station off so background music cannot pass a silent-pad check. This uses browser signals and blocks external media requests. Live YouTube behavior and physical-device playback remain separate checks.

@@ -1,0 +1,20 @@
+{
+  "id": "/casino-floor/diesel.html",
+  "name": "Start Yo Diesel",
+  "short_name": "Yo Diesel",
+  "description": "Truck It Up! in 3D: roll the dice, take the broker's call, drive your 18-wheeler around the board and back it into the dock. First to a million wins. For 2 to 6 drivers on one device.",
+  "lang": "en-US",
+  "start_url": "/casino-floor/diesel.html",
+  "scope": "/casino-floor/diesel.html",
+  "display": "standalone",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "any",
+  "background_color": "#0b0d14",
+  "theme_color": "#0b0d14",
+  "categories": ["games", "education"],
+  "icons": [
+    {"src": "/casino-floor/diesel-icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "/casino-floor/diesel-icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "/casino-floor/diesel-icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

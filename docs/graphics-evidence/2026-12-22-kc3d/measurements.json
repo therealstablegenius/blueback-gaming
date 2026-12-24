@@ -1,0 +1,1381 @@
+[
+  {
+    "profile": "desktop",
+    "version": "before",
+    "ready": 2441,
+    "metrics": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "buffer": [
+        960,
+        640
+      ],
+      "viewport": [
+        960,
+        640
+      ],
+      "dpr": 1,
+      "aa": false,
+      "shadow": false,
+      "tiles": 25,
+      "count": {
+        "buildings": 1583,
+        "addresses": 1579,
+        "streets": 31
+      }
+    },
+    "probes": {
+      "map": {
+        "samples": [
+          518.2999999988824,
+          430.2000000011176,
+          213.90000000037253
+        ],
+        "calls": 185,
+        "triangles": 327825,
+        "textures": 24,
+        "geometries": 184,
+        "camera": [
+          458.71762872204465,
+          329.28827920980035,
+          3578.0113966306703
+        ],
+        "quaternion": [
+          -0.35172203725224466,
+          0.23052764300211173,
+          0.08980938072776509,
+          0.9028194113200695
+        ]
+      },
+      "walk": {
+        "samples": [
+          252.89999999850988,
+          200.7000000011176,
+          202.7999999988824
+        ],
+        "calls": 137,
+        "triangles": 272367,
+        "textures": 39,
+        "geometries": 265,
+        "camera": [
+          311.8199899514245,
+          44.75,
+          3299.0399351307215
+        ],
+        "quaternion": [
+          0,
+          -0.7234423086356756,
+          0,
+          0.6903848391121317
+        ]
+      },
+      "night": {
+        "samples": [
+          294.80000000074506,
+          347.2999999988824,
+          310.3999999985099
+        ],
+        "calls": 138,
+        "triangles": 278093,
+        "textures": 39,
+        "geometries": 266,
+        "camera": [
+          311.8199899514245,
+          44.75,
+          3299.0399351307215
+        ],
+        "quaternion": [
+          0,
+          -0.7234423086356756,
+          0,
+          0.6903848391121317
+        ]
+      }
+    },
+    "checks": {
+      "canvasFocus": false,
+      "feet": true,
+      "keyHeld": true,
+      "walkMetres": 0.5399999999999988,
+      "layout": {
+        "tools": true,
+        "pad": true,
+        "toolsPadOverlap": true,
+        "headerPadOverlap": false,
+        "wherePadOverlap": false,
+        "width": 960,
+        "viewport": 960,
+        "modeButtons": true,
+        "lastButton": true,
+        "radarHidden": false
+      }
+    },
+    "errors": [],
+    "warnings": [],
+    "missing": [],
+    "capture": "exact-live-matching baseline"
+  },
+  {
+    "profile": "mobile",
+    "version": "before",
+    "ready": 1832,
+    "metrics": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "buffer": [
+        487,
+        1055
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 2,
+      "aa": false,
+      "shadow": false,
+      "tiles": 25,
+      "count": {
+        "buildings": 1583,
+        "addresses": 1579,
+        "streets": 31
+      }
+    },
+    "probes": {
+      "map": {
+        "samples": [
+          234.5,
+          137.2999999988824,
+          148.5
+        ],
+        "calls": 116,
+        "triangles": 195298,
+        "textures": 18,
+        "geometries": 116,
+        "camera": [
+          458.71762872204465,
+          329.28827920980035,
+          3578.0113966306703
+        ],
+        "quaternion": [
+          -0.35172203725224466,
+          0.23052764300211173,
+          0.08980938072776509,
+          0.9028194113200695
+        ]
+      },
+      "walk": {
+        "samples": [
+          134.2000000011176,
+          112.5,
+          174.30000000074506
+        ],
+        "calls": 70,
+        "triangles": 179832,
+        "textures": 29,
+        "geometries": 174,
+        "camera": [
+          311.8199899514245,
+          44.75,
+          3299.0399351307215
+        ],
+        "quaternion": [
+          0,
+          -0.7234423086356756,
+          0,
+          0.6903848391121317
+        ]
+      },
+      "night": {
+        "samples": [
+          224.60000000149012,
+          126.29999999888241,
+          177.80000000074506
+        ],
+        "calls": 78,
+        "triangles": 179718,
+        "textures": 29,
+        "geometries": 175,
+        "camera": [
+          311.8199899514245,
+          44.75,
+          3299.0399351307215
+        ],
+        "quaternion": [
+          0,
+          -0.7234423086356756,
+          0,
+          0.6903848391121317
+        ]
+      }
+    },
+    "checks": {
+      "canvasFocus": false,
+      "feet": true,
+      "keyHeld": true,
+      "walkMetres": 0.48023999999996114,
+      "layout": {
+        "tools": true,
+        "pad": true,
+        "toolsPadOverlap": true,
+        "headerPadOverlap": false,
+        "wherePadOverlap": false,
+        "width": 390,
+        "viewport": 390,
+        "modeButtons": true,
+        "lastButton": false,
+        "radarHidden": true
+      }
+    },
+    "errors": [],
+    "warnings": [],
+    "missing": [],
+    "capture": "exact-live-matching baseline"
+  },
+  {
+    "profile": "compact",
+    "version": "before",
+    "ready": 3045,
+    "metrics": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "buffer": [
+        320,
+        568
+      ],
+      "viewport": [
+        320,
+        568
+      ],
+      "dpr": 1,
+      "aa": false,
+      "shadow": false,
+      "tiles": 25,
+      "count": {
+        "buildings": 1583,
+        "addresses": 1579,
+        "streets": 31
+      }
+    },
+    "probes": {
+      "map": {
+        "samples": [
+          201.80000000074506,
+          75.5,
+          84.70000000111759
+        ],
+        "calls": 125,
+        "triangles": 216967,
+        "textures": 18,
+        "geometries": 125,
+        "camera": [
+          458.71762872204465,
+          329.28827920980035,
+          3578.0113966306703
+        ],
+        "quaternion": [
+          -0.35172203725224466,
+          0.23052764300211173,
+          0.08980938072776509,
+          0.9028194113200695
+        ]
+      },
+      "walk": {
+        "samples": [
+          254.69999999925494,
+          59.80000000074506,
+          69.5
+        ],
+        "calls": 82,
+        "triangles": 198100,
+        "textures": 29,
+        "geometries": 181,
+        "camera": [
+          311.8199899514245,
+          44.75,
+          3299.0399351307215
+        ],
+        "quaternion": [
+          0,
+          -0.7234423086356756,
+          0,
+          0.6903848391121317
+        ]
+      },
+      "night": {
+        "samples": [
+          380.8999999985099,
+          141.60000000149012,
+          74.69999999925494
+        ],
+        "calls": 83,
+        "triangles": 198132,
+        "textures": 29,
+        "geometries": 182,
+        "camera": [
+          311.8199899514245,
+          44.75,
+          3299.0399351307215
+        ],
+        "quaternion": [
+          0,
+          -0.7234423086356756,
+          0,
+          0.6903848391121317
+        ]
+      }
+    },
+    "checks": {
+      "canvasFocus": false,
+      "feet": true,
+      "keyHeld": true,
+      "walkMetres": 0.5400000000000345,
+      "layout": {
+        "tools": true,
+        "pad": true,
+        "toolsPadOverlap": true,
+        "headerPadOverlap": false,
+        "wherePadOverlap": true,
+        "width": 320,
+        "viewport": 320,
+        "modeButtons": true,
+        "lastButton": false,
+        "radarHidden": true
+      }
+    },
+    "errors": [],
+    "warnings": [],
+    "missing": [],
+    "capture": "exact-live-matching baseline"
+  },
+  {
+    "profile": "landscape",
+    "version": "before",
+    "ready": 1899,
+    "metrics": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "buffer": [
+        568,
+        320
+      ],
+      "viewport": [
+        568,
+        320
+      ],
+      "dpr": 1,
+      "aa": false,
+      "shadow": false,
+      "tiles": 25,
+      "count": {
+        "buildings": 1583,
+        "addresses": 1579,
+        "streets": 31
+      }
+    },
+    "probes": {
+      "map": {
+        "samples": [
+          218.19999999925494,
+          726.0999999996275,
+          152.2999999988824
+        ],
+        "calls": 189,
+        "triangles": 337055,
+        "textures": 25,
+        "geometries": 188,
+        "camera": [
+          458.71762872204465,
+          329.28827920980035,
+          3578.0113966306703
+        ],
+        "quaternion": [
+          -0.35172203725224466,
+          0.23052764300211173,
+          0.08980938072776509,
+          0.9028194113200695
+        ]
+      },
+      "walk": {
+        "samples": [
+          158.60000000149012,
+          217.39999999850988,
+          219.7999999988824
+        ],
+        "calls": 148,
+        "triangles": 294518,
+        "textures": 40,
+        "geometries": 282,
+        "camera": [
+          311.8199899514245,
+          44.75,
+          3299.0399351307215
+        ],
+        "quaternion": [
+          0,
+          -0.7234423086356756,
+          0,
+          0.6903848391121317
+        ]
+      },
+      "night": {
+        "samples": [
+          311.5,
+          139.09999999962747,
+          161.89999999850988
+        ],
+        "calls": 149,
+        "triangles": 294550,
+        "textures": 40,
+        "geometries": 283,
+        "camera": [
+          311.8199899514245,
+          44.75,
+          3299.0399351307215
+        ],
+        "quaternion": [
+          0,
+          -0.7234423086356756,
+          0,
+          0.6903848391121317
+        ]
+      }
+    },
+    "checks": {
+      "canvasFocus": false,
+      "feet": true,
+      "keyHeld": true,
+      "walkMetres": 0.7196399999999772,
+      "layout": {
+        "tools": true,
+        "pad": true,
+        "toolsPadOverlap": true,
+        "headerPadOverlap": true,
+        "wherePadOverlap": false,
+        "width": 568,
+        "viewport": 568,
+        "modeButtons": true,
+        "lastButton": false,
+        "radarHidden": true
+      }
+    },
+    "errors": [],
+    "warnings": [],
+    "missing": [],
+    "capture": "exact-live-matching baseline"
+  },
+  {
+    "profile": "high",
+    "version": "before",
+    "ready": 2777,
+    "metrics": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "buffer": [
+        960,
+        640
+      ],
+      "viewport": [
+        960,
+        640
+      ],
+      "dpr": 1,
+      "aa": true,
+      "shadow": true,
+      "tiles": 49,
+      "count": {
+        "buildings": 3050,
+        "addresses": 3046,
+        "streets": 43
+      }
+    },
+    "probes": {
+      "map": {
+        "samples": [
+          925.9000000003725,
+          1003.1999999992549,
+          855.7000000011176
+        ],
+        "calls": 293,
+        "triangles": 507630,
+        "textures": 41,
+        "geometries": 316,
+        "camera": [
+          458.71762872204465,
+          329.28827920980035,
+          3578.0113966306703
+        ],
+        "quaternion": [
+          -0.35172203725224466,
+          0.23052764300211173,
+          0.08980938072776509,
+          0.9028194113200695
+        ]
+      },
+      "walk": {
+        "samples": [
+          909.5999999996275,
+          984.3000000007451,
+          768.5
+        ],
+        "calls": 215,
+        "triangles": 436797,
+        "textures": 56,
+        "geometries": 447,
+        "camera": [
+          311.8199899514245,
+          44.75,
+          3299.0399351307215
+        ],
+        "quaternion": [
+          0,
+          -0.7234423086356756,
+          0,
+          0.6903848391121317
+        ]
+      },
+      "night": {
+        "samples": [
+          807.9000000003725,
+          888.4000000003725,
+          958.8000000007451
+        ],
+        "calls": 216,
+        "triangles": 429285,
+        "textures": 56,
+        "geometries": 448,
+        "camera": [
+          311.8199899514245,
+          44.75,
+          3299.0399351307215
+        ],
+        "quaternion": [
+          0,
+          -0.7234423086356756,
+          0,
+          0.6903848391121317
+        ]
+      }
+    },
+    "checks": {
+      "canvasFocus": false,
+      "feet": true,
+      "keyHeld": true,
+      "walkMetres": 0.5997599999999585,
+      "layout": {
+        "tools": true,
+        "pad": true,
+        "toolsPadOverlap": false,
+        "headerPadOverlap": false,
+        "wherePadOverlap": false,
+        "width": 960,
+        "viewport": 960,
+        "modeButtons": true,
+        "lastButton": true,
+        "radarHidden": false
+      }
+    },
+    "errors": [],
+    "warnings": [],
+    "missing": [],
+    "capture": "exact-live-matching baseline"
+  },
+  {
+    "profile": "desktop",
+    "version": "after",
+    "ready": 2035,
+    "metrics": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "buffer": [
+        960,
+        640
+      ],
+      "viewport": [
+        960,
+        640
+      ],
+      "dpr": 1,
+      "aa": false,
+      "shadow": false,
+      "tiles": 25,
+      "count": {
+        "buildings": 1583,
+        "addresses": 1579,
+        "streets": 31
+      }
+    },
+    "probes": {
+      "map": {
+        "samples": [
+          231.5,
+          313.5,
+          131.7999999988824
+        ],
+        "calls": 183,
+        "triangles": 319069,
+        "textures": 24,
+        "geometries": 182,
+        "camera": [
+          458.71762872204465,
+          329.28827920980035,
+          3578.0113966306703
+        ],
+        "quaternion": [
+          -0.35172203725224466,
+          0.23052764300211173,
+          0.08980938072776509,
+          0.9028194113200695
+        ]
+      },
+      "walk": {
+        "samples": [
+          252.09999999962747,
+          253.90000000037253,
+          292.8999999985099
+        ],
+        "calls": 137,
+        "triangles": 271657,
+        "textures": 44,
+        "geometries": 265,
+        "camera": [
+          311.8199899514245,
+          44.75,
+          3299.0399351307215
+        ],
+        "quaternion": [
+          0,
+          -0.7234423086356756,
+          0,
+          0.6903848391121317
+        ]
+      },
+      "night": {
+        "samples": [
+          268.8999999985099,
+          263.7000000011176,
+          502.59999999962747
+        ],
+        "calls": 138,
+        "triangles": 271689,
+        "textures": 44,
+        "geometries": 266,
+        "camera": [
+          311.8199899514245,
+          44.75,
+          3299.0399351307215
+        ],
+        "quaternion": [
+          0,
+          -0.7234423086356756,
+          0,
+          0.6903848391121317
+        ]
+      }
+    },
+    "checks": {
+      "mapDetailTiles": 0,
+      "walkDetailTiles": 1,
+      "canvasFocus": true,
+      "feet": true,
+      "keyHeld": true,
+      "walkMetres": 0.5399999999999988,
+      "layout": {
+        "tools": true,
+        "pad": true,
+        "toolsPadOverlap": false,
+        "headerPadOverlap": false,
+        "wherePadOverlap": false,
+        "width": 960,
+        "viewport": 960,
+        "modeButtons": true,
+        "lastButton": true,
+        "radarHidden": true
+      },
+      "urlQuality": "low",
+      "jump": true,
+      "surface": {
+        "mapCount": 5,
+        "roadSize": 128,
+        "bump": false,
+        "backgroundTexture": false,
+        "uvVaries": true,
+        "finite": true
+      },
+      "secondaryReach": true,
+      "photoOff": true,
+      "photoDispose": 1,
+      "drive": true,
+      "fly": true,
+      "reducedFov": 55
+    },
+    "errors": [],
+    "warnings": [],
+    "missing": [],
+    "capture": "paired low-profile candidate before software auto detection; same rendering tier/code after capability probe change"
+  },
+  {
+    "profile": "mobile",
+    "version": "after",
+    "ready": 1539,
+    "metrics": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "buffer": [
+        487,
+        1055
+      ],
+      "viewport": [
+        390,
+        844
+      ],
+      "dpr": 2,
+      "aa": false,
+      "shadow": false,
+      "tiles": 25,
+      "count": {
+        "buildings": 1583,
+        "addresses": 1579,
+        "streets": 31
+      }
+    },
+    "probes": {
+      "map": {
+        "samples": [
+          181.89999999850988,
+          82.10000000149012,
+          91.79999999888241
+        ],
+        "calls": 116,
+        "triangles": 196292,
+        "textures": 18,
+        "geometries": 116,
+        "camera": [
+          458.71762872204465,
+          329.28827920980035,
+          3578.0113966306703
+        ],
+        "quaternion": [
+          -0.35172203725224466,
+          0.23052764300211173,
+          0.08980938072776509,
+          0.9028194113200695
+        ]
+      },
+      "walk": {
+        "samples": [
+          138.80000000074506,
+          153.19999999925494,
+          140.09999999962747
+        ],
+        "calls": 77,
+        "triangles": 163238,
+        "textures": 34,
+        "geometries": 174,
+        "camera": [
+          311.8199899514245,
+          44.75,
+          3299.0399351307215
+        ],
+        "quaternion": [
+          0,
+          -0.7234423086356756,
+          0,
+          0.6903848391121317
+        ]
+      },
+      "night": {
+        "samples": [
+          177.09999999962747,
+          197.7000000011176,
+          106.69999999925494
+        ],
+        "calls": 78,
+        "triangles": 165168,
+        "textures": 34,
+        "geometries": 175,
+        "camera": [
+          311.8199899514245,
+          44.75,
+          3299.0399351307215
+        ],
+        "quaternion": [
+          0,
+          -0.7234423086356756,
+          0,
+          0.6903848391121317
+        ]
+      }
+    },
+    "checks": {
+      "mapDetailTiles": 0,
+      "walkDetailTiles": 1,
+      "canvasFocus": true,
+      "feet": true,
+      "keyHeld": true,
+      "walkMetres": 0.4798800000000109,
+      "layout": {
+        "tools": true,
+        "pad": true,
+        "toolsPadOverlap": false,
+        "headerPadOverlap": false,
+        "wherePadOverlap": false,
+        "width": 390,
+        "viewport": 390,
+        "modeButtons": true,
+        "lastButton": true,
+        "radarHidden": true
+      },
+      "urlQuality": "low",
+      "jump": true,
+      "surface": {
+        "mapCount": 5,
+        "roadSize": 128,
+        "bump": false,
+        "backgroundTexture": false,
+        "uvVaries": true,
+        "finite": true
+      },
+      "secondaryReach": true,
+      "photoOff": true,
+      "photoDispose": 1,
+      "touchMove": 0.2855209803238311,
+      "touchCancelCleared": true,
+      "drive": true,
+      "fly": true,
+      "reducedFov": 55
+    },
+    "errors": [],
+    "warnings": [],
+    "missing": [],
+    "capture": "paired low-profile candidate before software auto detection; same rendering tier/code after capability probe change"
+  },
+  {
+    "profile": "compact",
+    "version": "after",
+    "ready": 1649,
+    "metrics": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "buffer": [
+        320,
+        568
+      ],
+      "viewport": [
+        320,
+        568
+      ],
+      "dpr": 1,
+      "aa": false,
+      "shadow": false,
+      "tiles": 25,
+      "count": {
+        "buildings": 1583,
+        "addresses": 1579,
+        "streets": 31
+      }
+    },
+    "probes": {
+      "map": {
+        "samples": [
+          112.70000000111759,
+          212.5,
+          192.5
+        ],
+        "calls": 123,
+        "triangles": 207627,
+        "textures": 18,
+        "geometries": 123,
+        "camera": [
+          458.71762872204465,
+          329.28827920980035,
+          3578.0113966306703
+        ],
+        "quaternion": [
+          -0.35172203725224466,
+          0.23052764300211173,
+          0.08980938072776509,
+          0.9028194113200695
+        ]
+      },
+      "walk": {
+        "samples": [
+          91.5,
+          59,
+          79.69999999925494
+        ],
+        "calls": 82,
+        "triangles": 183550,
+        "textures": 34,
+        "geometries": 181,
+        "camera": [
+          311.8199899514245,
+          44.75,
+          3299.0399351307215
+        ],
+        "quaternion": [
+          0,
+          -0.7234423086356756,
+          0,
+          0.6903848391121317
+        ]
+      },
+      "night": {
+        "samples": [
+          102,
+          107.79999999888241,
+          250.5
+        ],
+        "calls": 83,
+        "triangles": 183582,
+        "textures": 34,
+        "geometries": 182,
+        "camera": [
+          311.8199899514245,
+          44.75,
+          3299.0399351307215
+        ],
+        "quaternion": [
+          0,
+          -0.7234423086356756,
+          0,
+          0.6903848391121317
+        ]
+      }
+    },
+    "checks": {
+      "mapDetailTiles": 0,
+      "walkDetailTiles": 1,
+      "canvasFocus": true,
+      "feet": true,
+      "keyHeld": true,
+      "walkMetres": 0.4795199999999541,
+      "layout": {
+        "tools": true,
+        "pad": true,
+        "toolsPadOverlap": false,
+        "headerPadOverlap": false,
+        "wherePadOverlap": false,
+        "width": 320,
+        "viewport": 320,
+        "modeButtons": true,
+        "lastButton": true,
+        "radarHidden": true
+      },
+      "urlQuality": "low",
+      "jump": true,
+      "surface": {
+        "mapCount": 5,
+        "roadSize": 128,
+        "bump": false,
+        "backgroundTexture": false,
+        "uvVaries": true,
+        "finite": true
+      },
+      "secondaryReach": true,
+      "photoOff": true,
+      "photoDispose": 1,
+      "touchMove": 0.2855209803238311,
+      "touchCancelCleared": true,
+      "drive": true,
+      "fly": true,
+      "reducedFov": 55
+    },
+    "errors": [],
+    "warnings": [],
+    "missing": [],
+    "capture": "paired low-profile candidate before software auto detection; same rendering tier/code after capability probe change"
+  },
+  {
+    "profile": "landscape",
+    "version": "after",
+    "ready": 1784,
+    "metrics": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "buffer": [
+        568,
+        320
+      ],
+      "viewport": [
+        568,
+        320
+      ],
+      "dpr": 1,
+      "aa": false,
+      "shadow": false,
+      "tiles": 25,
+      "count": {
+        "buildings": 1583,
+        "addresses": 1579,
+        "streets": 31
+      }
+    },
+    "probes": {
+      "map": {
+        "samples": [
+          77.5,
+          151.80000000074506,
+          331.3999999985099
+        ],
+        "calls": 189,
+        "triangles": 338739,
+        "textures": 25,
+        "geometries": 188,
+        "camera": [
+          458.71762872204465,
+          329.28827920980035,
+          3578.0113966306703
+        ],
+        "quaternion": [
+          -0.35172203725224466,
+          0.23052764300211173,
+          0.08980938072776509,
+          0.9028194113200695
+        ]
+      },
+      "walk": {
+        "samples": [
+          229.09999999962747,
+          194.5,
+          308.30000000074506
+        ],
+        "calls": 148,
+        "triangles": 291976,
+        "textures": 45,
+        "geometries": 282,
+        "camera": [
+          311.8199899514245,
+          44.75,
+          3299.0399351307215
+        ],
+        "quaternion": [
+          0,
+          -0.7234423086356756,
+          0,
+          0.6903848391121317
+        ]
+      },
+      "night": {
+        "samples": [
+          145.2999999988824,
+          246.7000000011176,
+          166.69999999925494
+        ],
+        "calls": 149,
+        "triangles": 290110,
+        "textures": 45,
+        "geometries": 283,
+        "camera": [
+          311.8199899514245,
+          44.75,
+          3299.0399351307215
+        ],
+        "quaternion": [
+          0,
+          -0.7234423086356756,
+          0,
+          0.6903848391121317
+        ]
+      }
+    },
+    "checks": {
+      "mapDetailTiles": 0,
+      "walkDetailTiles": 1,
+      "canvasFocus": true,
+      "feet": true,
+      "keyHeld": true,
+      "walkMetres": 0.5399999999999988,
+      "layout": {
+        "tools": true,
+        "pad": true,
+        "toolsPadOverlap": false,
+        "headerPadOverlap": false,
+        "wherePadOverlap": false,
+        "width": 568,
+        "viewport": 568,
+        "modeButtons": true,
+        "lastButton": true,
+        "radarHidden": true
+      },
+      "urlQuality": "low",
+      "jump": true,
+      "surface": {
+        "mapCount": 5,
+        "roadSize": 128,
+        "bump": false,
+        "backgroundTexture": false,
+        "uvVaries": true,
+        "finite": true
+      },
+      "secondaryReach": true,
+      "photoOff": true,
+      "photoDispose": 1,
+      "touchMove": 0.2851649497750328,
+      "touchCancelCleared": true,
+      "drive": true,
+      "fly": true,
+      "reducedFov": 55
+    },
+    "errors": [],
+    "warnings": [],
+    "missing": [],
+    "capture": "paired low-profile candidate before software auto detection; same rendering tier/code after capability probe change"
+  },
+  {
+    "profile": "auto",
+    "version": "after",
+    "ready": 2316,
+    "metrics": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "buffer": [
+        960,
+        640
+      ],
+      "viewport": [
+        960,
+        640
+      ],
+      "dpr": 1,
+      "aa": false,
+      "shadow": false,
+      "tiles": 25,
+      "count": {
+        "buildings": 1583,
+        "addresses": 1579,
+        "streets": 31
+      }
+    },
+    "probes": {
+      "map": {
+        "samples": [
+          238.5,
+          155,
+          167
+        ],
+        "calls": 183,
+        "triangles": 319069,
+        "textures": 24,
+        "geometries": 182,
+        "camera": [
+          458.71762872204465,
+          329.28827920980035,
+          3578.0113966306703
+        ],
+        "quaternion": [
+          -0.35172203725224466,
+          0.23052764300211173,
+          0.08980938072776509,
+          0.9028194113200695
+        ]
+      },
+      "walk": {
+        "samples": [
+          166.69999999925494,
+          142.40000000037253,
+          108.19999999925494
+        ],
+        "calls": 130,
+        "triangles": 271803,
+        "textures": 44,
+        "geometries": 265,
+        "camera": [
+          311.8199899514245,
+          44.75,
+          3299.0399351307215
+        ],
+        "quaternion": [
+          0,
+          -0.7234423086356756,
+          0,
+          0.6903848391121317
+        ]
+      },
+      "night": {
+        "samples": [
+          299.90000000037253,
+          138.09999999962747,
+          144.5
+        ],
+        "calls": 138,
+        "triangles": 275485,
+        "textures": 44,
+        "geometries": 266,
+        "camera": [
+          311.8199899514245,
+          44.75,
+          3299.0399351307215
+        ],
+        "quaternion": [
+          0,
+          -0.7234423086356756,
+          0,
+          0.6903848391121317
+        ]
+      }
+    },
+    "checks": {
+      "mapDetailTiles": 0,
+      "walkDetailTiles": 1,
+      "canvasFocus": true,
+      "feet": true,
+      "keyHeld": true,
+      "walkMetres": 0.5399999999999988,
+      "layout": {
+        "tools": true,
+        "pad": true,
+        "toolsPadOverlap": false,
+        "headerPadOverlap": false,
+        "wherePadOverlap": false,
+        "width": 960,
+        "viewport": 960,
+        "modeButtons": true,
+        "lastButton": true,
+        "radarHidden": true
+      },
+      "urlQuality": null,
+      "jump": true,
+      "surface": {
+        "mapCount": 5,
+        "roadSize": 128,
+        "bump": false,
+        "backgroundTexture": false,
+        "uvVaries": true,
+        "finite": true
+      },
+      "secondaryReach": true,
+      "photoOff": true,
+      "photoDispose": 1,
+      "drive": true,
+      "fly": true,
+      "reducedFov": 55
+    },
+    "errors": [],
+    "warnings": [],
+    "missing": [],
+    "capture": "final code including software auto detection or explicit high override"
+  },
+  {
+    "profile": "high",
+    "version": "after",
+    "ready": 4177,
+    "metrics": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "buffer": [
+        960,
+        640
+      ],
+      "viewport": [
+        960,
+        640
+      ],
+      "dpr": 1,
+      "aa": true,
+      "shadow": true,
+      "tiles": 49,
+      "count": {
+        "buildings": 3050,
+        "addresses": 3046,
+        "streets": 43
+      }
+    },
+    "probes": {
+      "map": {
+        "samples": [
+          1232.5999999996275,
+          1715.699999999255,
+          2068.800000000745
+        ],
+        "calls": 294,
+        "triangles": 515424,
+        "textures": 43,
+        "geometries": 317,
+        "camera": [
+          458.71762872204465,
+          329.28827920980035,
+          3578.0113966306703
+        ],
+        "quaternion": [
+          -0.35172203725224466,
+          0.23052764300211173,
+          0.08980938072776509,
+          0.9028194113200695
+        ]
+      },
+      "walk": {
+        "samples": [
+          944.5,
+          962.2000000011176,
+          933
+        ],
+        "calls": 216,
+        "triangles": 447987,
+        "textures": 73,
+        "geometries": 448,
+        "camera": [
+          311.8199899514245,
+          44.75,
+          3299.0399351307215
+        ],
+        "quaternion": [
+          0,
+          -0.7234423086356756,
+          0,
+          0.6903848391121317
+        ]
+      },
+      "night": {
+        "samples": [
+          1356.0999999996275,
+          1381.300000000745,
+          1347.7999999988824
+        ],
+        "calls": 217,
+        "triangles": 446265,
+        "textures": 75,
+        "geometries": 449,
+        "camera": [
+          311.8199899514245,
+          44.75,
+          3299.0399351307215
+        ],
+        "quaternion": [
+          0,
+          -0.7234423086356756,
+          0,
+          0.6903848391121317
+        ]
+      }
+    },
+    "checks": {
+      "mapDetailTiles": 0,
+      "walkDetailTiles": 3,
+      "canvasFocus": true,
+      "feet": true,
+      "keyHeld": true,
+      "walkMetres": 0.5399999999999988,
+      "layout": {
+        "tools": true,
+        "pad": true,
+        "toolsPadOverlap": false,
+        "headerPadOverlap": false,
+        "wherePadOverlap": false,
+        "width": 960,
+        "viewport": 960,
+        "modeButtons": true,
+        "lastButton": true,
+        "radarHidden": false
+      },
+      "urlQuality": "high",
+      "jump": true,
+      "surface": {
+        "mapCount": 8,
+        "roadSize": 256,
+        "bump": true,
+        "backgroundTexture": true,
+        "uvVaries": true,
+        "finite": true
+      },
+      "secondaryReach": true,
+      "photoOff": true,
+      "photoDispose": 1,
+      "drive": true,
+      "fly": true,
+      "reducedFov": 55
+    },
+    "errors": [],
+    "warnings": [],
+    "missing": [],
+    "capture": "final code including software auto detection or explicit high override"
+  }
+]

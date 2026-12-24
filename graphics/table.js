@@ -4,6 +4,9 @@ import * as T from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {AxiomHyperEngine} from './AxiomHyperEngine.js';
 import {AxiomRenderEngine} from './AxiomRenderEngine.js';
+import {createCabinetReels} from './cabinet-reels.js';
+import {buildRouletteWheel} from './roulette-wheel.js';
+import {createDieGeometry} from './dice-model.js';
 const wheel=[0,32,15,19,4,21,2,25,17,34,6,27,13,36,11,30,8,23,10,5,24,16,33,1,20,14,31,9,22,18,29,7,28,12,35,3,26];
 const tau=Math.PI*2;
 function texture(key,draw,cache){
@@ -87,6 +90,32 @@ window.mountBlueback=host=>{
  engine.controls.enabled=false;renderer.domElement.style.touchAction='pan-y';renderer.shadowMap.enabled=false;
  scene.background=new T.Color(0x100a0b);scene.fog=null;
  const cache=new Map(),group=new T.Group();scene.add(group);
+ // Keep the proven compact tier as the default until physical GPU profiling
+ // clears the full PBR tier. Capture the opt-in at mount: room creation
+ // replaces the URL with its room ID without reloading this renderer.
+ const qualityHigh=new URLSearchParams(location.search).get('quality')==='high';
+ // Geometric recesses stay present at both tiers. Use the less expensive
+ // direct-light shader by default; full metallic/roughness IBL is opt-in.
+ const diceMaterial=qualityHigh?new T.MeshStandardMaterial({vertexColors:true,metalness:0,roughness:.31}):
+  new T.MeshPhongMaterial({vertexColors:true,shininess:50,specular:0x323232});
+ // The machine has its own read-only renderer; shared table game geometry is unchanged.
+ let cabinet=null;
+ if(host.closest('.canvas-frame')){
+  const coarse=matchMedia('(pointer: coarse)').matches,gl=renderer.getContext(),ext=gl.getExtension('WEBGL_debug_renderer_info');
+  const software=ext&&/swiftshader|llvmpipe|software/i.test(gl.getParameter(ext.UNMASKED_RENDERER_WEBGL));
+  const requested=new URLSearchParams(location.search).get('quality');
+  const detail=requested==='high'||(requested!=='low'&&!coarse&&!software);
+  // A modest lower-cost fallback for software GPUs/touch. The print still
+  // responds to the existing scene lights, using diffuse instead of full PBR.
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,detail ? 1.5 : software ? .85 : 1));
+  renderer.toneMappingExposure=.84;
+  const lights=scene.children.filter(o=>o.isDirectionalLight);
+  if(lights[0]){lights[0].intensity=1.0;lights[0].position.set(-1.5,4,4)}
+  if(lights[1]){lights[1].intensity=.22;lights[1].color.setHex(0xffe7c5)}
+  // Low-detail Lambert ink needs diffuse fill because it has no IBL.
+  if(!detail)scene.add(new T.AmbientLight(0xfff4e0,1.65));
+  cabinet=createCabinetReels(group,{detail});
+ }
  const metal=new T.MeshStandardMaterial({color:0xf1ae48,roughness:.23,metalness:.92});
  const dark=new T.MeshStandardMaterial({color:0x380711,roughness:.29,metalness:.45});
  const ivory=new T.MeshStandardMaterial({color:0xf9e6bc,roughness:.28});
@@ -107,14 +136,15 @@ window.mountBlueback=host=>{
 
  function mesh(geo,mat,x=0,y=0,z=0,parent=group){const o=new T.Mesh(geo,mat);o.position.set(x,y,z);parent.add(o);return o}
  const box=(w,h,d,mat,x,y,z)=>mesh(new RoundedBoxGeometry(w,h,d,3,Math.min(.055,d/3)),mat,x,y,z);
- let key='',objects=[],spin=null,began=0,raf=0,width=5,height=2,rotor=null,endAngle=0,priorRound=-1;
+ let key='',objects=[],spin=null,began=0,raf=0,width=5,height=2,rotor=null,endAngle=0,priorRound=-1,lastDiceRoom=null,lastDiceRoll=0;
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
  function render(now){
+  if(cabinet&&renderer.getContext().isContextLost())return;
   const angle=hyper._stepDeterministicPhysics(now);
   if(spin){
    const t=reduce.matches?1:Math.min(1,Math.max(0,(now-began)/850));
    if(rotor)rotor.rotation.z=endAngle+tau*2*(1-t)**3;
-   else objects.forEach((o,i)=>{const q=Math.min(1,t*1.35/(1+i*.055));o.rotation.x=(1-q)**2*(spin==='reels'?tau:-1);o.position.z=o.userData.z+.13*Math.sin(q*Math.PI)});
+   else objects.forEach((o,i)=>{const q=Math.min(1,t*1.35/(1+i*.055));o.rotation.x=(o.userData.restX??0)+(1-q)**2*(spin==='reels'?tau:spin==='dice'?-tau:-1);o.position.z=o.userData.z+.13*Math.sin(q*Math.PI)});
    if(t<1)raf=requestAnimationFrame(render);else{spin=null;hyper.injectAxiomTelemetry({})}
   }
   group.rotation.y=spin&&!reduce.matches?Math.sin(angle)*.025:0;
@@ -122,12 +152,13 @@ window.mountBlueback=host=>{
  }
  function resize(){
   const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;
-  renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=30;
-  camera.position.set(0,0,Math.max(width/camera.aspect,height)/.5359+.36);
+  renderer.setSize(w,h,false);camera.aspect=w/h;camera.fov=cabinet?16:30;
+  camera.position.set(0,0,Math.max((cabinet?.width||width)/camera.aspect,cabinet?.height||height)/(cabinet?2*Math.tan(camera.fov*Math.PI/360):.5359)+.36);
   camera.lookAt(0,0,0);camera.updateProjectionMatrix();
  }
  const observer=new ResizeObserver(()=>{resize();if(!spin)render(performance.now())});observer.observe(host);
  renderer.domElement.addEventListener('webglcontextlost',()=>{document.body.classList.remove('rendered');cancelAnimationFrame(raf)});
+ if(cabinet)renderer.domElement.addEventListener('webglcontextrestored',()=>requestAnimationFrame(()=>{if(key&&!renderer.getContext().isContextLost()){render(performance.now());document.body.classList.add('rendered')}}));
  const ray=new T.Raycaster();
  renderer.domElement.addEventListener('click',e=>{
   const rect=renderer.domElement.getBoundingClientRect();
@@ -152,20 +183,17 @@ window.mountBlueback=host=>{
   }
   grid.flat().forEach((v,i)=>objects[i].material=art(v,c=>face(c,v)));
  }
+ const rouletteCompact=()=>!qualityHigh;
  function wheelScene(n){
-  const map=art('wheel',c=>{
-   c.translate(256,256);
-   wheel.forEach((v,i)=>{c.save();c.rotate(i*tau/37);c.fillStyle=!i?'#006844':i%2?'#b80920':'#101219';c.fillRect(-21,-256,42,256);c.fillStyle='#fff2d6';c.font='bold 23px sans-serif';c.fillText(v,0,-219);c.restore()})
- });
- rotor=mesh(new T.CircleGeometry(.95,128),map);endAngle=wheel.indexOf(n??0)*tau/37;rotor.rotation.z=endAngle;
- for(const r of [.51,.72,.98])mesh(new T.TorusGeometry(r,.033,12,96),metal,0,0,.03);
- mesh(new T.CircleGeometry(.5,64),dark,0,0,.05);
- mesh(new T.SphereGeometry(.19,32,16),metal,0,0,.14);
- if(n!=null)mesh(new T.SphereGeometry(.067,24,16),ivory,0,.65,.15);
+  rotor=buildRouletteWheel({mesh,group,pbrArt,art,metal,ivory,wheel,number:n,compact:rouletteCompact()});
+  endAngle=wheel.indexOf(n??0)*tau/37;rotor.rotation.z=endAngle;
  }
  function table(game,s,p,selection){
   box(5.4,2.07,.22,metal,0,0,-.32);
-  const felt=['blackjack','dominoes'].includes(game)?null:art('felt'+game,c=>{const g=c.createRadialGradient(255,215,55,256,256,320);g.addColorStop(0,['roulette','baccarat','craps'].includes(game)?'#852134':'#07624f');g.addColorStop(1,'#060f12');c.fillStyle=g;c.fillRect(0,0,512,512);c.strokeStyle='#ddb56f';c.strokeRect(10,16,492,480)});
+  // Compact tier uses a neutral authored diffuse baize approximation; the
+  // full tier shades the same weave under the existing environment.
+  const rouletteFelt=game==='roulette'&&rouletteCompact()?art:pbrArt;
+  const felt=['blackjack','dominoes','roulette','craps'].includes(game)?null:art('felt'+game,c=>{const g=c.createRadialGradient(255,215,55,256,256,320);g.addColorStop(0,game==='baccarat'?'#852134':'#07624f');g.addColorStop(1,'#060f12');c.fillStyle=g;c.fillRect(0,0,512,512);c.strokeStyle='#ddb56f';c.strokeRect(10,16,492,480)});
   const surface=game==='blackjack'?pbrArt('blackjack-felt-v1',c=>{
    c.fillStyle='#103225';c.fillRect(0,0,512,512);
    // Small deterministic woven threads; no external texture or baked glare.
@@ -177,16 +205,33 @@ window.mountBlueback=host=>{
    c.fillStyle='#ffffff0b';for(let a=0;a<512;a+=4)c.fillRect(a,0,1,512);
    c.fillStyle='#00000018';for(let a=0;a<512;a+=4)c.fillRect(0,a,512,1);
    c.strokeStyle='#8c6845';c.lineWidth=3;c.strokeRect(10,16,492,480);
-  },.94):felt;
+  },.94):game==='roulette'?rouletteFelt(rouletteCompact()?'roulette-baize-low-v1':'roulette-baize-v1',c=>{
+   c.fillStyle='#432431';c.fillRect(0,0,512,512);
+   c.fillStyle='#ffffff08';for(let a=0;a<512;a+=4)c.fillRect(a,0,1,512);
+   c.fillStyle='#00000018';for(let a=0;a<512;a+=4)c.fillRect(0,a,512,1);
+   c.strokeStyle='#b99e62';c.lineWidth=2;c.strokeRect(10,16,492,480);
+  },.95):game==='craps'?art('craps-baize-v1',c=>{
+   c.fillStyle='#482b35';c.fillRect(0,0,512,512);
+   c.fillStyle='#ffffff0b';for(let a=0;a<512;a+=4)c.fillRect(a,0,1,512);
+   c.fillStyle='#00000017';for(let a=0;a<512;a+=4)c.fillRect(0,a,512,1);
+   c.strokeStyle='#b99e62';c.lineWidth=2;c.strokeRect(10,16,492,480);
+  }):felt;
   mesh(new T.PlaneGeometry(5.26,1.98),surface,0,0,-.19);
   if(game==='roulette')return wheelScene(s?.number);
+  if(game==='craps'&&!qualityHigh)group.add(new T.HemisphereLight(0xfff3e0,0x8e7774,1.3));
   const tiles=game==='dominoes',dice=game==='craps';
-  const values=dice?s?.dice||[5,3]:tiles?s?.hand||[[6,6],[5,3],[4,1],[2,2],[6,3]]:
+  const values=dice?(s?s.dice||[1,1]:[5,3]):tiles?s?.hand||[[6,6],[5,3],[4,1],[2,2],[6,3]]:
    game==='solitaire'?s?.board?.tableau.map(t=>t.cards.at(-1)).filter(v=>v!=null)||[0,12,24,36]:
    game==='baccarat'&&s?[...(s.player||[]),...(s.banker||[])]:s?.hand||s?.hands?.[p]||[0,25,37,49,9];
   const w=Math.min(dice?1.15:tiles?.71:.88,4.95/values.length),h=dice?w:tiles?w*1.92:w*1.55;
   values.forEach((v,i)=>{
-   const x=(i-(values.length-1)/2)*w,sel=selection?.includes(i);
+   const x=(i-(values.length-1)/2)*(dice?1.43:w),sel=selection?.includes(i);
+   if(dice){
+    // The largest visible face is the supplied result, never a guessed roll.
+    const o=mesh(createDieGeometry(v,{size:.97,detail:qualityHigh}),diceMaterial,x,0,.49);
+    o.rotation.set(.22,i%2?.34:-.34,i%2?-.10:.10);
+    o.userData.restX=o.rotation.x;o.userData.z=o.position.z;objects.push(o);return;
+   }
    if(game==='blackjack'&&typeof v==='number'){
     const cw=w*.94,shape=roundedCard(cw,h),thickness=cw*.007;
     const geo=new T.ExtrudeGeometry(shape,{depth:thickness,bevelEnabled:false,curveSegments:5});
@@ -208,18 +253,24 @@ window.mountBlueback=host=>{
     mesh(print,pbrArt('domino-print-v1:'+v.join('-'),c=>dominoPrint(c,v),.67),0,0,depth/2+.001,o);
     return
    }
-   const o=box(w*.94,h,dice?.55:.12,sel?metal:ivory,x,sel?.16:0,0);
-   o.rotation.y=dice?-.23:.025;o.rotation.z=dice?x*.42:tiles?0:-x*.06;
+   const o=box(w*.94,h,.12,sel?metal:ivory,x,sel?.16:0,0);
+   o.rotation.y=.025;o.rotation.z=tiles?0:-x*.06;
    o.userData.z=0;objects.push(o);
-   const mat=art((dice?'die':'card')+v,c=>{if(dice){c.fillStyle='#fff3db';c.fillRect(0,0,512,512);pips(c,v,256,256,143)}else face(c,v)});
-   mesh(new T.PlaneGeometry(w*.87,h*.95),mat,0,0,dice?.278:.062,o);
+   const mat=art('card'+v,c=>face(c,v));
+   mesh(new T.PlaneGeometry(w*.87,h*.95),mat,0,0,.062,o);
   })
  }
- return ({game,grid,room,selection,spinning})=>{
+ return ({game,grid,room,selection,spinning,winning,paylines})=>{
+  if(cabinet){cabinet.update({grid,spinning,winning,paylines});if(!key){key='cabinet';resize()}if(renderer.getContext().isContextLost())return false;render(performance.now());return;}
   const p=room?.seat,s=room?.state;
   if(game==='slots')grid=s?.last[p]?.grid||[['SEVEN'],['BAR'],['CHERRY']];
-  const next=game+':'+(grid?grid.length:JSON.stringify([room?.id,room?.version,selection]));
-  if(next!==key){clear();key=next;resize();if(!grid){table(game,s,p,selection);if(s&&!selection?.length)animate('deal')}}
+  // A readiness/contract update is not a roll. Keep the same settled
+  // model until the authoritative dice or roll counter changes. A double
+  // repeated on the next real roll still gets the existing settle window.
+  const dice=game==='craps',diceRolled=dice&&room?.id===lastDiceRoom&&s?.rolls>lastDiceRoll;
+  const next=game+':'+(grid?grid.length:dice?JSON.stringify([room?.id,s?.rolls,s?.dice]):JSON.stringify([room?.id,room?.version,selection]));
+  if(next!==key){clear();key=next;resize();if(!grid){table(game,s,p,selection);if(dice?diceRolled:s&&!selection?.length)animate(dice?'dice':'deal')}}
+  lastDiceRoom=dice?room?.id:null;lastDiceRoll=dice?(s?.rolls??0):0;
   if(grid){
    reels(grid);
    if(game==='slots'&&s?.rounds[p]!==priorRound){priorRound=s?.rounds[p];if(priorRound)animate('reels')}

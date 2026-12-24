@@ -37,3 +37,23 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #050608; col
 .hx-touch { position: fixed; right: 12px; bottom: 70px; z-index: 22; display: none; flex-direction: column; gap: 8px; }
 .hx-touch button { width: 86px; height: 56px; border-radius: 14px; background: rgba(120,90,20,.7); border: 1px solid var(--gold); color: #fff; font: 800 13px system-ui; }
 @media (pointer: coarse) { .hx-touch { display: flex; } }
+
+/* Keep board and action controls inside the actual viewport. */
+.hx-panel { box-sizing: border-box; max-width: calc(100vw - 16px); max-height: calc(100dvh - 16px); padding: clamp(12px, 3vw, 24px); }
+.hx-panel h1 { font-size: clamp(27px, 6vw, 52px); }
+.hx-panel h2 { overflow-wrap: anywhere; }
+.hx-new-wrap { max-width: 100%; }
+.hx-new-wrap input { box-sizing: border-box; max-width: 100%; }
+.hx-obj, .hx-prompt, .hx-toast, .hx-alarm { box-sizing: border-box; max-width: calc(100vw - 16px); text-align: center; }
+.hx-bars { box-sizing: border-box; max-width: calc(100vw - 16px); width: max-content; flex-wrap: wrap; justify-content: center; gap: 4px; bottom: max(8px, env(safe-area-inset-bottom)); }
+.hx-bars > div { padding: 5px 8px; }
+.hx-btn:focus-visible, .hx-touch button:focus-visible, #hx-hack-keys button:focus-visible, .hx-panel a:focus-visible { outline: 3px solid #a5f3fc; outline-offset: 2px; }
+@media (pointer: coarse) {
+  .hx-btn, .hx-jobs a { min-height: 44px; box-sizing: border-box; }
+  .hx-touch { bottom: calc(100px + env(safe-area-inset-bottom)); right: max(8px, env(safe-area-inset-right)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hx-alarm, #hx-hp.low, .hx-hurt.on { animation: none; }
+}
+/* A narrow window without the phone menu: the music player sits above the health and ammo line. */
+@media (max-width: 700px) { body:not(.ph-on) .bb-jukebox { bottom: 62px; } }

@@ -1,0 +1,168 @@
+[
+ {
+  "tag": "truthave-desktop-before",
+  "moved": 0.9,
+  "errors": [],
+  "shader": [],
+  "missing": [],
+  "human": []
+ },
+ {
+  "tag": "truthave-desktop-after",
+  "moved": 0.43,
+  "errors": [],
+  "shader": [],
+  "missing": [],
+  "human": [
+   "human_devon.glb.gz",
+   "human_elena.glb.gz",
+   "human_eye.webp",
+   "human_marcus.glb.gz",
+   "human_skin_female.webp",
+   "human_skin_male.webp",
+   "human_skin_normal.webp",
+   "human_strong.glb.gz",
+   "human_tasha.glb.gz",
+   "human_weave.webp",
+   "humans.js"
+  ]
+ },
+ {
+  "tag": "truthave-phone-before",
+  "moved": 3.13,
+  "errors": [],
+  "shader": [],
+  "missing": [],
+  "human": []
+ },
+ {
+  "tag": "truthave-phone-after",
+  "moved": 3.19,
+  "errors": [],
+  "shader": [],
+  "missing": [],
+  "human": []
+ },
+ {
+  "tag": "shedevil-desktop-before",
+  "moved": 0.61,
+  "errors": [],
+  "shader": [],
+  "missing": [],
+  "human": []
+ },
+ {
+  "tag": "shedevil-desktop-after",
+  "moved": 0.36,
+  "errors": [],
+  "shader": [],
+  "missing": [],
+  "human": [
+   "human_eye.webp",
+   "human_marcus.glb.gz",
+   "human_simone.glb.gz",
+   "human_skin_female.webp",
+   "human_skin_male.webp",
+   "human_skin_normal.webp",
+   "human_weave.webp",
+   "humans.js"
+  ]
+ },
+ {
+  "tag": "shedevil-phone-before",
+  "moved": 4.28,
+  "errors": [],
+  "shader": [],
+  "missing": [],
+  "human": []
+ },
+ {
+  "tag": "shedevil-phone-after",
+  "moved": 4.62,
+  "errors": [],
+  "shader": [],
+  "missing": [],
+  "human": []
+ },
+ {
+  "tag": "estates-desktop-before",
+  "moved": 0.32,
+  "errors": [],
+  "shader": [],
+  "missing": [],
+  "human": []
+ },
+ {
+  "tag": "estates-desktop-after",
+  "moved": 0.32,
+  "errors": [],
+  "shader": [],
+  "missing": [],
+  "human": [
+   "human_eye.webp",
+   "human_marcus.glb.gz",
+   "human_skin_male.webp",
+   "human_skin_normal.webp",
+   "human_strong.glb.gz",
+   "human_weave.webp",
+   "humans.js"
+  ]
+ },
+ {
+  "tag": "estates-phone-before",
+  "moved": 0.55,
+  "errors": [],
+  "shader": [],
+  "missing": [],
+  "human": []
+ },
+ {
+  "tag": "estates-phone-after",
+  "moved": 0.55,
+  "errors": [],
+  "shader": [],
+  "missing": [],
+  "human": []
+ },
+ {
+  "tag": "paseo-desktop-before",
+  "moved": null,
+  "errors": [],
+  "shader": [],
+  "missing": [],
+  "human": []
+ },
+ {
+  "tag": "paseo-desktop-after",
+  "moved": null,
+  "errors": [],
+  "shader": [],
+  "missing": [],
+  "human": [
+   "human_eye.webp",
+   "human_marcus.glb.gz",
+   "human_simone.glb.gz",
+   "human_skin_female.webp",
+   "human_skin_male.webp",
+   "human_skin_normal.webp",
+   "human_weave.webp",
+   "humans.js"
+  ]
+ },
+ {
+  "tag": "paseo-phone-before",
+  "moved": null,
+  "errors": [],
+  "shader": [],
+  "missing": [],
+  "human": []
+ },
+ {
+  "tag": "paseo-phone-after",
+  "moved": null,
+  "errors": [],
+  "shader": [],
+  "missing": [],
+  "human": []
+ }
+]

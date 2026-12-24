@@ -57,6 +57,7 @@
   window.Axiom0Dominoes = api;
 
   const $ = (id) => document.getElementById(id);
+  let mode = 'classic', F = null, fivesAiBusy = false;
   let hand = [], aiHand = [], boneyard = [], board = [], selected = null, over = false, paused = false, aiDue = false;
   const EZ = {
     start: 'Dominoes, darling? I deal fair and flirt unfair. Your move — make it pretty.',
@@ -85,6 +86,7 @@
     if(document.body.dataset.room==='dominoes'&&document.body.dataset.view==='room')window.BBAudio?.speak(line,line===EZ.win?'won':line===EZ.lose?'lost':line===EZ.blocked?'tie':line===EZ.start?'dominoes':EZ.ai.includes(line)?'turn':''); }
   function status(t) { $('domStatus').textContent = t; }
   function render() {
+    if (mode === 'fives') return fivesRender();
     const b = $('domBoard'); b.textContent = '';
     if (!board.length) { const s = document.createElement('span'); s.className = 'dom-empty'; s.textContent = 'Tap a tile to open the board'; b.appendChild(s); }
     board.forEach((t) => b.appendChild(tileEl(t, 'on-board' + (t[0] === t[1] ? ' double' : ''))));
@@ -146,6 +148,7 @@
     render();
   }
   function aiTurn() {
+    if (mode === 'fives') return fivesAi();
     if (over || paused) return;
     aiDue = false;
     let move = aiMove(aiHand, board);
@@ -172,14 +175,139 @@
     return false;
   }
   function newGame() {
+    if (mode === 'fives') return fivesNew(true);
     const deck = shuffle(buildSet());
     hand = deck.slice(0, 7); aiHand = deck.slice(7, 14); boneyard = deck.slice(14);
     board = []; selected = null; over = false; paused = false; aiDue = false;
     say(EZ.start); status('Your move — tap a tile.');
     render();
   }
+
+  // ---------- All Fives · 4-way spinner (engine: dominoes-allfives.js) ----------
+  const UNIT = 26;
+  const PIPS = { 0: [], 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
+  function halfEl(n) {
+    const h = document.createElement('span'); h.className = 'dom-fhalf';
+    for (let i = 0; i < 9; i++) { const c = document.createElement('i'); if ((PIPS[n] || []).includes(i)) c.className = 'on'; h.appendChild(c); }
+    return h;
+  }
+  function boardTileEl(t) {
+    const e = document.createElement('span'); e.className = 'dom-ftile' + (t.rot === 90 ? ' vert' : '') + (t.dbl ? ' double' : '');
+    e.setAttribute('aria-label', 'domino ' + t.a + ' ' + t.b);
+    e.appendChild(halfEl(t.a)); const dv = document.createElement('span'); dv.className = 'dom-fdiv'; e.appendChild(dv); e.appendChild(halfEl(t.b));
+    const w = (t.rot === 90 ? 1 : 2) * UNIT, hgt = (t.rot === 90 ? 2 : 1) * UNIT;
+    e.style.width = w + 'px'; e.style.height = hgt + 'px'; e.dataset.cx = t.cx; e.dataset.cy = t.cy; return e;
+  }
+  const ARM_LABEL = { LEFT: 'Left', RIGHT: 'Right', UP: 'Up', DOWN: 'Down', CENTER: 'Open here' };
+  function fivesStatusLine(s) {
+    $('domScore').hidden = false;
+    $('domScore').textContent = 'You ' + s.scores.player + ' · Ezmerelda (house AI) ' + s.scores.ai + ' · first to ' + s.target + ' · round ' + s.round;
+  }
+  function fivesNew(fresh) {
+    if (fresh || !F || F.matchOver) F = new window.AllFivesDominoes.AllFives({ target: 100 }); else F.newRound();
+    selected = null; over = false; paused = false; aiDue = false; fivesAiBusy = false;
+    say(fresh || !F.round ? EZ.start : 'New round. Highest double leads, sugar.'); render();
+    if (F.turn === 'ai') { status('Ezmerelda leads — she holds the highest double.'); fivesQueue(700); } else status('You lead — tap a tile.');
+  }
+  function fivesQueue(ms) { aiDue = true; setTimeout(() => { if (!paused) fivesAi(); }, ms); }
+  function fivesRender() {
+    const s = F.snapshot(), b = $('domBoard'); b.textContent = ''; b.classList.add('fives');
+    fivesStatusLine(s);
+    if (!s.tiles.length) { const e = document.createElement('span'); e.className = 'dom-empty'; e.textContent = 'Tap a tile to open the board'; b.appendChild(e); }
+    else {
+      let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+      s.tiles.forEach((t) => { const w = t.rot === 90 ? 1 : 2, h = t.rot === 90 ? 2 : 1; x0 = Math.min(x0, t.cx - w / 2); x1 = Math.max(x1, t.cx + w / 2); y0 = Math.min(y0, t.cy - h / 2); y1 = Math.max(y1, t.cy + h / 2); });
+      const pad = 1, grid = document.createElement('div'); grid.className = 'dom-grid';
+      grid.style.width = ((x1 - x0 + pad * 2) * UNIT) + 'px'; grid.style.height = ((y1 - y0 + pad * 2) * UNIT) + 'px';
+      s.tiles.forEach((t) => { const el = boardTileEl(t), w = t.rot === 90 ? 1 : 2, h = t.rot === 90 ? 2 : 1; el.style.left = ((t.cx - w / 2 - x0 + pad) * UNIT) + 'px'; el.style.top = ((t.cy - h / 2 - y0 + pad) * UNIT) + 'px'; grid.appendChild(el); });
+      const gw = (x1 - x0 + pad * 2) * UNIT, gh = (y1 - y0 + pad * 2) * UNIT, sc = Math.min(1, Math.max(120, (b.clientWidth || 360) - 24) / gw);
+      grid.style.transformOrigin = 'top left'; grid.style.transform = 'scale(' + sc.toFixed(3) + ')';
+      const wrap = document.createElement('div'); wrap.className = 'dom-gridwrap'; wrap.style.width = Math.ceil(gw * sc) + 'px'; wrap.style.height = Math.ceil(gh * sc) + 'px';
+      wrap.appendChild(grid); b.appendChild(wrap);
+    }
+    $('domEnds').textContent = s.tiles.length ? 'Open ends: ' + s.active.map((k) => ARM_LABEL[k] + ' ' + s.arms[k].pip + (s.arms[k].dbl ? '×2' : '')).join('  ·  ') + '  ·  count ' + s.sum : '';
+    const moves = F.legalMoves('player'), playableIds = new Set(moves.map((m) => m.tile.id)), h = $('domHand'); h.textContent = '';
+    s.player.forEach((t) => {
+      const ok = !over && !s.roundOver && s.turn === 'player' && playableIds.has(t.id) && !paused;
+      const el = tileEl([t.a, t.b], 'in-hand' + (ok ? ' playable' : ' dim') + (selected && selected.id === t.id ? ' selected' : ''), () => fivesPick(t));
+      el.disabled = !ok; h.appendChild(el);
+    });
+    $('domCounts').textContent = 'You: ' + s.player.length + ' tiles · Ezmerelda (house AI): ' + s.aiCount + ' · Boneyard: ' + s.boneyard;
+    const canMove = moves.length > 0;
+    $('domDraw').disabled = over || paused || s.roundOver || s.turn !== 'player' || canMove;
+    $('domDraw').textContent = s.boneyard ? 'Draw from boneyard' : 'Pass';
+    $('domVeil').hidden = !paused; $('domPause').hidden = over; $('domPause').textContent = paused ? 'Resume' : 'Pause';
+    $('domPause').setAttribute('aria-pressed', String(paused)); $('domStop').disabled = over;
+    $('domNew').textContent = (over || s.matchOver) ? 'New match' : 'Restart'; $('domEndPick').hidden = true;
+    const ap = $('domArmPick'); ap.textContent = '';
+    if (selected && !over && s.turn === 'player') {
+      const opts = moves.filter((m) => m.tile.id === selected.id); ap.hidden = opts.length < 2;
+      opts.forEach((m) => { const bt = document.createElement('button'); bt.type = 'button'; bt.textContent = ARM_LABEL[m.arm] + (m.points ? ' · +' + m.points : ''); bt.addEventListener('click', () => fivesPlay(selected, m.arm)); ap.appendChild(bt); });
+    } else ap.hidden = true;
+    if (s.roundOver && !over) fivesRoundCard(s);
+  }
+  function fivesRoundCard(s) {
+    const ap = $('domArmPick'); ap.hidden = false; ap.textContent = '';
+    const bt = document.createElement('button'); bt.type = 'button'; bt.className = 'spin small'; bt.textContent = s.matchOver ? 'New match' : 'Next round';
+    bt.addEventListener('click', () => fivesNew(s.matchOver)); ap.appendChild(bt);
+  }
+  function fivesPick(t) {
+    if (paused || over || !F || F.turn !== 'player' || F.roundOver) return;
+    const opts = F.legalMoves('player').filter((m) => m.tile.id === t.id);
+    if (!opts.length) return;
+    if (opts.length === 1) return fivesPlay(t, opts[0].arm);
+    selected = t; render(); status('Which end, darling? Points are on the buttons.');
+  }
+  function fivesPlay(t, arm) {
+    const r = F.play('player', t.id, arm); if (!r) return;
+    selected = null; window.BBAudio?.cue('tile'); say(r.points ? 'Fives! ' + r.points + ' to you. Careful — I count too.' : EZ.play[Math.floor(Math.random() * EZ.play.length)]);
+    render(); fivesAfter(r.points, 'You');
+  }
+  function fivesAfter(points, who) {
+    const s = F.snapshot();
+    if (s.roundOver) return fivesEnd(s);
+    status((points ? who + ' scored ' + points + '. ' : '') + (s.turn === 'player' ? 'Your move.' : 'Ezmerelda is thinking…'));
+    if (s.turn === 'ai') fivesQueue(750);
+    else if (!F.legalMoves('player').length && !s.boneyard) { status('Nothing fits and the boneyard is empty — you pass.'); setTimeout(() => { if (F.pass('player')) { render(); fivesAfter(0, 'You'); } }, 900); }
+  }
+  function fivesEnd(s) {
+    render();
+    const you = s.roundWinner === 'player', note = s.roundNote ? ' (' + s.roundNote + ')' : '';
+    if (s.matchOver) { over = true; say(you ? EZ.win : EZ.lose); if (you) window.EzCheckin?.win(); status((you ? 'You win the match ' : 'Ezmerelda wins the match ') + s.scores.player + '–' + s.scores.ai + '. Play credits pride only, nothing redeemable.'); render(); return; }
+    say(s.roundWinner ? (you ? 'You took the round.' : 'My round, handsome.') : EZ.blocked); status((s.roundWinner ? (you ? 'You win the round' : 'Ezmerelda wins the round') : 'Dead heat') + note + '. Tap Next round.');
+  }
+  function fivesDrawTap() {
+    if (!F || F.turn !== 'player' || F.roundOver) return;
+    if (F.boneyard.length) { F.drawOne('player'); say(EZ.draw); render(); if (!F.legalMoves('player').length && !F.boneyard.length) fivesAfter(0, 'You'); return; }
+    if (F.pass('player')) { render(); fivesAfter(0, 'You'); }
+  }
+  function fivesAi() {
+    if (over || paused || !F || F.turn !== 'ai' || F.roundOver || fivesAiBusy) return;
+    aiDue = false; fivesAiBusy = true;
+    try {
+      let mv = F.aiMove();
+      while (!mv && F.boneyard.length) { F.drawOne('ai'); mv = F.aiMove(); }
+      if (!mv) { const passed = F.pass('ai'); render(); status('Ezmerelda passes. Your move.'); if (F.roundOver) fivesEnd(F.snapshot()); else if (passed && F.turn === 'ai') fivesQueue(500); return; }
+      const r = F.play('ai', mv.tile.id, mv.arm); window.BBAudio?.cue('tile');
+      say(r && r.points ? 'Fives. ' + r.points + ' for the house. Try to keep up.' : EZ.ai[Math.floor(Math.random() * EZ.ai.length)]);
+      render(); fivesAfter(r ? r.points : 0, 'Ezmerelda');
+    } finally { fivesAiBusy = false; }
+  }
+  function setMode(m) {
+    if (m === mode) return;
+    if (!over && ((mode === 'classic' && board.length) || (mode === 'fives' && F && F.tiles.length)) && !window.confirm('Switch game? The current hand is dropped.')) return;
+    mode = m; $('domBoard').classList.toggle('fives', m === 'fives');
+    $('domModeClassic').setAttribute('aria-pressed', String(m === 'classic')); $('domModeFives').setAttribute('aria-pressed', String(m === 'fives'));
+    $('domModeClassic').classList.toggle('on', m === 'classic'); $('domModeFives').classList.toggle('on', m === 'fives');
+    $('domScore').hidden = m !== 'fives'; $('domArmPick').hidden = true;
+    $('domRules').textContent = m === 'fives'
+      ? 'All Fives · double-six · 7 tiles each · highest double leads and becomes the spinner · every play scores the open ends when they add to a multiple of 5 (a double at an end counts both halves) · first to 100. Play credits pride only — not playing for cash. Ezmerelda is the house AI and never sees your tiles.'
+      : 'Standard double-six · 7 tiles each · match either open end · draw if stuck · lowest pips wins a blocked board. Play credits pride only — not playing for cash. Your opponent is Ezmerelda, the house AI — no fake people at this table.';
+    newGame();
+  }
   document.addEventListener('DOMContentLoaded', () => {
     if (!$('domHand')) return;
+    $('domModeClassic').addEventListener('click', () => setMode('classic')); $('domModeFives').addEventListener('click', () => setMode('fives'));
     $('domNew').addEventListener('click', () => {
       if (!over && board.length && !window.confirm('Restart dominoes? The current hand is dealt again from a fresh shuffle.')) return;
       newGame();
@@ -192,6 +320,7 @@
     $('domRight').addEventListener('click', () => selected && play(selected, 'right'));
     $('domDraw').addEventListener('click', () => {
       if (over || paused) return;
+      if (mode === 'fives') return fivesDrawTap();
       if (boneyard.length) { hand.push(boneyard.pop()); say(EZ.draw); render(); finishIfDone(); }
       else { status('You pass. Ezmerelda plays.'); queueAi(500); }
     });

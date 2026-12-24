@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CAVE EXPEDITION · TRAVERSAL KIT // BLUEBACK</title>
+<link rel="stylesheet" href="cave-kit.css">
+</head>
+<body>
+<header id="hud">
+  <h1>Cave Expedition</h1>
+  <div id="mode-badge">MODE: ON FOOT</div>
+  <details id="controls"><summary>Controls</summary><div id="controls-list">
+    <b>W A S D</b> — Move / Swim / Rappel<br>
+    <b>E</b> — Attach / Detach Rappel Rope<br>
+    <b>Space</b> — Jump / Wall-Kick / Swim Up<br>
+    <b>Shift</b> — Dive Down (Underwater)<br>
+    <b>F</b> — Lunar Sprint (punch through currents)
+  </div></details>
+</header>
+<main id="stage" aria-label="Cave traversal scene">
+<div id="prompt" role="status">Press [E] to Rappel Down Shaft</div>
+<div id="o2-bar-wrap" aria-label="Oxygen level"><div class="o2-row"><span>OXYGEN</span><span id="o2-val">100%</span></div><div id="o2-track"><div id="o2-fill"></div></div></div>
+</main>
+<nav id="touch" aria-label="Cave traversal controls">
+ <div class="dpad" role="group" aria-label="Movement">
+  <button data-code="KeyW" aria-label="Move forward">↑</button>
+  <button data-code="KeyA" aria-label="Move left">←</button>
+  <button data-code="KeyS" aria-label="Move backward">↓</button>
+  <button data-code="KeyD" aria-label="Move right">→</button>
+ </div>
+ <div class="actions">
+  <button data-code="KeyE" aria-label="Attach or detach rope">Rope</button>
+  <button data-code="Space" aria-label="Jump, wall kick or swim up">Up</button>
+  <button data-code="ShiftLeft" aria-label="Dive down">Dive</button>
+  <button data-code="KeyF" aria-label="Lunar sprint">Sprint</button>
+ </div>
+</nav>
+<div id="done" role="status"><div>You reached the crystal.<br><a href="/underground">Back to the Underground</a></div></div>
+<script type="module" src="cave-kit.js"></script>
+</body>
+</html>

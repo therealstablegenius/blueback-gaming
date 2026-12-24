@@ -93,7 +93,7 @@ function render(x){const {s,p,area,ctrl,add,el,group,cards,card,score,button,sen
   else{area.append(group(m.last?'Last hand · '+m.last.name+(m.last.win?' · won '+m.last.win:''):'Press deal',[cards(m.last?m.last.hand:[null,null,null,null,null])]));add('Deal · 5 credits',{type:'deal'},m.played>=s.rounds,'gold-button')}
   return}
  if(g==='three-card'){area.append(score([['Your chips',s.chips[p]],[OPP(),s.chips[1-p]],['Hand',s.round+' of '+s.rounds]]));
-  area.append(group('Dealer',[cards([null,null,null])]),group('Your hand',[cards(s.hand||[])]));
+  area.append(group('Howard, your dealer',[cards([null,null,null])]),group('Your hand',[cards(s.hand||[])]));
   add('Play · 10',{type:'play'},!my,'gold-button');add('Fold',{type:'fold'},!my);if(!my&&!s.finished)x.message('Locked in. Waiting for the other seat.');
   const l=s.last;if(l){const r=l.results[p];area.append(el('p','Hand '+l.round+': dealer '+l.dealer.map(cardName).join(' ')+' ('+l.dealerName+(l.qualifies?'':', doesn’t qualify')+') · you '+(r.decision==='fold'?'folded':r.name)+' · '+(r.net>=0?'+':'')+r.net,'small-info'))}
   return}

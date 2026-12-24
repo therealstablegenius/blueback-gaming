@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>PRISON BLOCK SIMULATION // BLUEBACK</title>
+<link rel="stylesheet" href="prison-sim.css">
+</head>
+<body>
+<header id="hud">
+  <h1>Prison Block Simulation</h1>
+  <div id="badges"><span id="schedule-badge" role="status">SCHEDULE: YARD / UNLOCK</span><span id="alert-badge" role="status">STATUS: UNDETECTED</span></div>
+  <div id="panels">
+    <details id="help"><summary>Controls</summary><div id="controls"><b>W A S D</b> — Move<br><b>Shift</b> — Sprint<br><b>C</b> — Crouch<br><b>E</b> — Toggle nearest cell door<br><b>T</b> — Change schedule</div></details>
+    <details id="roster"><summary>Roster</summary></details>
+  </div>
+</header>
+<main id="prison-stage" aria-label="Prison simulation scene">
+  <div id="prompt" role="status" hidden></div>
+</main>
+<footer id="touch-controls" aria-label="Movement and actions">
+  <div class="dpad" aria-label="Movement">
+    <button class="up" data-hold="KeyW" aria-label="Move forward">↑</button>
+    <button class="left" data-hold="KeyA" aria-label="Move left">←</button>
+    <button class="down" data-hold="KeyS" aria-label="Move backward">↓</button>
+    <button class="right" data-hold="KeyD" aria-label="Move right">→</button>
+  </div>
+  <div class="actions">
+    <button data-hold="ShiftLeft" aria-label="Sprint">Sprint</button>
+    <button id="crouch" aria-pressed="false">Crouch</button>
+    <button id="door-action" disabled>Door</button>
+    <button id="schedule-action">Schedule</button>
+  </div>
+</footer>
+<script type="module" src="prison-sim.js"></script>
+</body>
+</html>

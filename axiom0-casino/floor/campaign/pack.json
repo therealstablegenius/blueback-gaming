@@ -1,0 +1,29 @@
+{
+  "on": true,
+  "name": "Howard Rice for 3rd District In-District",
+  "paidFor": "Paid for by Howard Rice for 3rd District In District, Mark Hall, Treasurer",
+  "link": "https://howardricefor3rd.com",
+  "everySeconds": 45,
+  "signs": [
+    "poster-01.webp",
+    "poster-02.webp",
+    "poster-03.webp",
+    "logo-01.webp",
+    "photo-01.webp",
+    "photo-02.webp"
+  ],
+  "banners": [
+    "banner-01.webp",
+    "banner-02.webp"
+  ],
+  "videos": [
+    "video-01.mp4",
+    "video-02.mp4",
+    "fix-it-01.mp4"
+  ],
+  "film": {
+    "title": "The Man Who Knows How To Fix It",
+    "file": "fix-it-full.mp4",
+    "poster": "fix-it-poster.webp"
+  }
+}

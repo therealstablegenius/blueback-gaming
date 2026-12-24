@@ -22,10 +22,11 @@ async function get(path, { expect = 200, contains = null, json = null, header = 
 async function check(group, name, fn) { const r = await timed(fn); if (r.ok && r.ms > SLOW_MS) r.slow = true; results.push({ group, name, ...r }); }
 
 // Pages people land on
-await check('Pages', 'Home', () => get('/', { contains: '<html' }));
-await check('Pages', 'Casino floor', () => get('/casino-floor/', { contains: 'Truth Ave Relay' }));
+await check('Pages', 'Home', () => get('/', { contains: '<html', header: ['content-type', /^text\/html/] }));
+await check('Pages', 'Casino floor', () => get('/casino-floor/', { contains: 'Truth Ave Relay', header: ['content-type', /^text\/html/] }));
 await check('Pages', 'Truth Ave Relay', () => get('/truth-ave', { contains: 'truth-ave.js', header: ['content-security-policy', /script-src 'self'/] }));
 await check('Pages', 'Killa City Arena', () => get('/killa-city', { contains: 'killa-city.js', header: ['content-security-policy', /script-src 'self'/] }));
+await check('Pages', 'Style sheet', () => get('/doors.css', { header: ['content-type', /^text\/css/] }));
 // Game code (a missing module = a black screen)
 for (const f of ['three.module.js', 'postfx.js', 'truth-ave.js', 'truth-ave-core.js', 'truth-ave-audio.js', 'truth-ave-openings.js', 'truth-ave-radio.js', 'truth-ave-combat.js', 'truth-ave-armory.js', 'truth-ave-arsenal.js', 'truth-ave-tactical.js', 'truth-ave-police.js', 'truth-ave-vehicle.js', 'truth-ave-musclecar.js', 'truth-ave-carphysics.js', 'truth-ave-v8.js', 'truth-ave-humans.js', 'killa-city.js', 'killa-city.css', 'kc-world.js', 'floor.js'])
   await check('Game code', f, () => get('/casino-floor/' + f, { code: true }));
@@ -34,7 +35,7 @@ await check('APIs', '/health', () => get('/health', { json: (j) => (j.ok === tru
 await check('APIs', 'Howard opening picker', () => get('/truth-ave/opening?n=64', { json: (j) => (Number.isInteger(j.pick) && j.pick >= -1 && j.pick < 64 ? null : 'bad pick') }));
 await check('APIs', 'Stage queue', () => get('/api/stage/queue', { json: (j) => (j && typeof j === 'object' ? null : 'not an object') }));
 // WebSocket hubs: a plain GET must be refused with 426 (route alive + Durable Object reachable, no ghost player)
-for (const hub of ['/world/ws', '/truth-ave/ws', '/arena/ws']) await check('Live hubs', hub, () => get(hub, { expect: 426 }));
+for (const hub of ['/world/ws', '/truth-ave/ws', '/arena/ws', '/drag/ws', '/tour/ws']) await check('Live hubs', hub, () => get(hub, { expect: 426 }));
 if (DEEP) {
   await check('Live hubs', 'Arena handshake (WELCOME)', () => new Promise((resolve) => {
     const ws = new WebSocket(BASE.replace(/^http/, 'ws') + '/arena/ws', { headers: { Origin: BASE } });
@@ -42,6 +43,14 @@ if (DEEP) {
     const t = setTimeout(() => done({ ok: false, why: 'no WELCOME in 8 s' }), 8000);
     ws.onmessage = (e) => { try { const m = JSON.parse(e.data); if (m.type === 'WELCOME') done({ ok: true, why: `wave ${m.wave}, ${m.players.length} runner(s), ${m.leaderboard.length} on leaderboard` }); else if (m.type === 'FULL') done({ ok: true, why: 'arena full (16)' }); } catch { /* ignore */ } };
     ws.onerror = () => done({ ok: false, why: 'WebSocket error' });
+  }));
+  // Books a seat on tomorrow's history tour the way the booking form does, then gives it back.
+  await check('Live hubs', 'Tour reservation (book and cancel)', () => new Promise((resolve) => {
+    const ws = new WebSocket(BASE.replace(/^http/, 'ws') + '/tour/ws', { headers: { Origin: BASE } }), dep = Math.floor(Date.now() / 3600000) + 20;
+    let fin = false, step = 'no welcome'; const done = (r) => { if (fin) return; fin = true; clearTimeout(t); try { ws.close(); } catch { /* closed */ } resolve(r); };
+    const t = setTimeout(() => done({ ok: false, why: step + ' in 10 s' }), 10000);
+    ws.onmessage = (e) => { let m; try { m = JSON.parse(e.data); } catch { return; } if (m.t === 'welcome') { step = 'no reservation'; ws.send(JSON.stringify({ t: 'book', dep })); } else if (m.t === 'booked') { step = 'no cancellation'; ws.send(JSON.stringify({ t: 'cancel', dep, code: m.code })); } else if (m.t === 'canceled') done({ ok: m.ok, why: 'seat booked and returned' }); else if (m.t === 'nobook') done({ ok: m.why === 'full', why: 'not booked: ' + m.why }); };
+    ws.onerror = (e) => done({ ok: false, why: 'WebSocket error ' + (e.message || '') }); ws.onclose = (e) => done({ ok: false, why: 'closed ' + e.code });
   }));
 }
 

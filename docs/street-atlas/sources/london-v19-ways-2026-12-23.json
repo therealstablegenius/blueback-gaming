@@ -1,0 +1,2188 @@
+{
+  "license": "ODbL-1.0",
+  "attribution": "OpenStreetMap contributors",
+  "fetched_at": "2026-12-23T17:21:48.804Z",
+  "ways": [
+    {
+      "street_key": "ldn-bucklersbury_passage",
+      "street": "Bucklersbury Passage",
+      "source_way_id": 4211225,
+      "source_url": "https://www.openstreetmap.org/way/4211225",
+      "source_timestamp": "2024-09-03T13:21:15Z",
+      "version": 11,
+      "tags": {
+        "highway": "footway",
+        "layer": "-1",
+        "name": "Bucklersbury Passage",
+        "surface": "paving_stones"
+      },
+      "geometry": [
+        {
+          "lat": 51.5135141,
+          "lon": -0.0906602
+        },
+        {
+          "lat": 51.5133627,
+          "lon": -0.0907398
+        },
+        {
+          "lat": 51.5132999,
+          "lon": -0.0908838
+        },
+        {
+          "lat": 51.5132319,
+          "lon": -0.0907256
+        },
+        {
+          "lat": 51.5131684,
+          "lon": -0.0907098
+        }
+      ]
+    },
+    {
+      "street_key": "ldn-bush_house_arcade",
+      "street": "Bush House Arcade",
+      "source_way_id": 161485174,
+      "source_url": "https://www.openstreetmap.org/way/161485174",
+      "source_timestamp": "2012-04-28T21:16:28Z",
+      "version": 1,
+      "tags": {
+        "covered": "yes",
+        "highway": "footway",
+        "name": "Bush House Arcade"
+      },
+      "geometry": [
+        {
+          "lat": 51.5125374,
+          "lon": -0.1170742
+        },
+        {
+          "lat": 51.5124132,
+          "lon": -0.1169937
+        }
+      ]
+    },
+    {
+      "street_key": "ldn-charlie_chaplin_walk",
+      "street": "Charlie Chaplin Walk",
+      "source_way_id": 77871209,
+      "source_url": "https://www.openstreetmap.org/way/77871209",
+      "source_timestamp": "2025-11-02T09:12:50Z",
+      "version": 7,
+      "tags": {
+        "highway": "service",
+        "layer": "-2",
+        "lit": "yes",
+        "name": "Charlie Chaplin Walk",
+        "name:etymology:wikidata": "Q882",
+        "source": "survey of 2014-01-28",
+        "tunnel": "yes"
+      },
+      "geometry": [
+        {
+          "lat": 51.5061108,
+          "lon": -0.1145283
+        },
+        {
+          "lat": 51.5050767,
+          "lon": -0.1136286
+        }
+      ]
+    },
+    {
+      "street_key": "ldn-christine_schwarzman_square",
+      "street": "Christine Schwarzman Square",
+      "source_way_id": 1364036175,
+      "source_url": "https://www.openstreetmap.org/way/1364036175",
+      "source_timestamp": "2026-09-20T16:45:45Z",
+      "version": 3,
+      "tags": {
+        "area": "yes",
+        "highway": "pedestrian",
+        "name": "Christine Schwarzman Square",
+        "name:etymology": "Christine Schwarzman",
+        "place": "square",
+        "surface": "paving_stones"
+      },
+      "geometry": [
+        {
+          "lat": 51.5074278,
+          "lon": -0.1147907
+        },
+        {
+          "lat": 51.5074158,
+          "lon": -0.1148205
+        },
+        {
+          "lat": 51.507404,
+          "lon": -0.1148549
+        },
+        {
+          "lat": 51.5072745,
+          "lon": -0.1152313
+        },
+        {
+          "lat": 51.5071402,
+          "lon": -0.1151127
+        },
+        {
+          "lat": 51.5072917,
+          "lon": -0.1146704
+        },
+        {
+          "lat": 51.5073596,
+          "lon": -0.1147305
+        },
+        {
+          "lat": 51.5074278,
+          "lon": -0.1147907
+        }
+      ]
+    },
+    {
+      "street_key": "ldn-clive_steps",
+      "street": "Clive Steps",
+      "source_way_id": 1172590383,
+      "source_url": "https://www.openstreetmap.org/way/1172590383",
+      "source_timestamp": "2025-07-30T18:21:22Z",
+      "version": 2,
+      "tags": {
+        "check_date:handrail": "2025-07-30",
+        "handrail": "no",
+        "highway": "steps",
+        "incline": "down",
+        "lit": "yes",
+        "name": "Clive Steps",
+        "ramp": "no",
+        "step_count": "15",
+        "surface": "paving_stones"
+      },
+      "geometry": [
+        {
+          "lat": 51.5022819,
+          "lon": -0.1293284
+        },
+        {
+          "lat": 51.5022742,
+          "lon": -0.1292006
+        }
+      ]
+    },
+    {
+      "street_key": "ldn-clive_steps",
+      "street": "Clive Steps",
+      "source_way_id": 1172590384,
+      "source_url": "https://www.openstreetmap.org/way/1172590384",
+      "source_timestamp": "2025-07-30T18:21:22Z",
+      "version": 2,
+      "tags": {
+        "check_date:handrail": "2025-07-30",
+        "handrail": "no",
+        "highway": "steps",
+        "incline": "down",
+        "lit": "yes",
+        "name": "Clive Steps",
+        "ramp": "no",
+        "step_count": "15",
+        "surface": "paving_stones"
+      },
+      "geometry": [
+        {
+          "lat": 51.5023344,
+          "lon": -0.1293212
+        },
+        {
+          "lat": 51.5023274,
+          "lon": -0.1291933
+        }
+      ]
+    },
+    {
+      "street_key": "ldn-crosby_square",
+      "street": "Crosby Square",
+      "source_way_id": 916789860,
+      "source_url": "https://www.openstreetmap.org/way/916789860",
+      "source_timestamp": "2023-12-13T20:42:22Z",
+      "version": 4,
+      "tags": {
+        "area": "yes",
+        "highway": "pedestrian",
+        "lit": "yes",
+        "name": "Crosby Square",
+        "surface": "paving_stones"
+      },
+      "geometry": [
+        {
+          "lat": 51.5143799,
+          "lon": -0.0824901
+        },
+        {
+          "lat": 51.5143199,
+          "lon": -0.0825425
+        },
+        {
+          "lat": 51.5142748,
+          "lon": -0.082584
+        },
+        {
+          "lat": 51.5143141,
+          "lon": -0.0827422
+        },
+        {
+          "lat": 51.5144027,
+          "lon": -0.0827185
+        },
+        {
+          "lat": 51.5144492,
+          "lon": -0.0826702
+        },
+        {
+          "lat": 51.5143799,
+          "lon": -0.0824901
+        }
+      ]
+    },
+    {
+      "street_key": "ldn-falcon_point_piazza",
+      "street": "Falcon Point Piazza",
+      "source_way_id": 29099651,
+      "source_url": "https://www.openstreetmap.org/way/29099651",
+      "source_timestamp": "2026-05-08T14:48:57Z",
+      "version": 13,
+      "tags": {
+        "area": "yes",
+        "highway": "pedestrian",
+        "lit": "yes",
+        "name": "Falcon Point Piazza",
+        "place": "square",
+        "surface": "concrete"
+      },
+      "geometry": [
+        {
+          "lat": 51.5079059,
+          "lon": -0.1022971
+        },
+        {
+          "lat": 51.5079457,
+          "lon": -0.1023611
+        },
+        {
+          "lat": 51.5079939,
+          "lon": -0.1023937
+        },
+        {
+          "lat": 51.5080477,
+          "lon": -0.1023879
+        },
+        {
+          "lat": 51.5080921,
+          "lon": -0.1023219
+        },
+        {
+          "lat": 51.5081106,
+          "lon": -0.1022572
+        },
+        {
+          "lat": 51.5081089,
+          "lon": -0.102105
+        },
+        {
+          "lat": 51.5081159,
+          "lon": -0.1021043
+        },
+        {
+          "lat": 51.5081544,
+          "lon": -0.1021003
+        },
+        {
+          "lat": 51.5081496,
+          "lon": -0.1019625
+        },
+        {
+          "lat": 51.5079305,
+          "lon": -0.1019554
+        },
+        {
+          "lat": 51.5078938,
+          "lon": -0.1019538
+        },
+        {
+          "lat": 51.5078921,
+          "lon": -0.1020208
+        },
+        {
+          "lat": 51.5078803,
+          "lon": -0.1021257
+        },
+        {
+          "lat": 51.5078798,
+          "lon": -0.1022297
+        },
+        {
+          "lat": 51.5079059,
+          "lon": -0.1022971
+        }
+      ]
+    },
+    {
+      "street_key": "ldn-festival_ter",
+      "street": "Festival Terrace",
+      "source_way_id": 225029297,
+      "source_url": "https://www.openstreetmap.org/way/225029297",
+      "source_timestamp": "2025-08-26T00:03:53Z",
+      "version": 7,
+      "tags": {
+        "highway": "footway",
+        "layer": "1",
+        "lit": "yes",
+        "name": "Festival Terrace",
+        "surface": "paving_stones"
+      },
+      "geometry": [
+        {
+          "lat": 51.5053658,
+          "lon": -0.1167378
+        },
+        {
+          "lat": 51.5056756,
+          "lon": -0.1176508
+        },
+        {
+          "lat": 51.505723,
+          "lon": -0.1177865
+        },
+        {
+          "lat": 51.5056993,
+          "lon": -0.1178795
+        }
+      ]
+    },
+    {
+      "street_key": "ldn-fishermans_hall_wharf",
+      "street": "Fisherman's Hall Wharf",
+      "source_way_id": 160402532,
+      "source_url": "https://www.openstreetmap.org/way/160402532",
+      "source_timestamp": "2026-07-15T05:19:13Z",
+      "version": 17,
+      "tags": {
+        "bicycle": "dismount",
+        "highway": "footway",
+        "lit": "yes",
+        "name": "Fisherman's Hall Wharf",
+        "surface": "paving_stones"
+      },
+      "geometry": [
+        {
+          "lat": 51.5090467,
+          "lon": -0.0885998
+        },
+        {
+          "lat": 51.5090438,
+          "lon": -0.088557
+        },
+        {
+          "lat": 51.5090267,
+          "lon": -0.0883493
+        },
+        {
+          "lat": 51.5090629,
+          "lon": -0.0880798
+        },
+        {
+          "lat": 51.5090829,
+          "lon": -0.0880014
+        },
+        {
+          "lat": 51.5090783,
+          "lon": -0.087911
+        }
+      ]
+    },
+    {
+      "street_key": "ldn-fishermans_hall_wharf",
+      "street": "Fisherman's Hall Wharf",
+      "source_way_id": 203711138,
+      "source_url": "https://www.openstreetmap.org/way/203711138",
+      "source_timestamp": "2024-03-19T08:26:06Z",
+      "version": 6,
+      "tags": {
+        "bicycle": "dismount",
+        "foot": "yes",
+        "highway": "footway",
+        "lit": "yes",
+        "name": "Fisherman's Hall Wharf",
+        "surface": "paving_stones"
+      },
+      "geometry": [
+        {
+          "lat": 51.5089674,
+          "lon": -0.0872247
+        },
+        {
+          "lat": 51.5089635,
+          "lon": -0.087193
+        },
+        {
+          "lat": 51.5089582,
+          "lon": -0.0871542
+        }
+      ]
+    },
+    {
+      "street_key": "ldn-fishermans_hall_wharf",
+      "street": "Fisherman's Hall Wharf",
+      "source_way_id": 203711144,
+      "source_url": "https://www.openstreetmap.org/way/203711144",
+      "source_timestamp": "2024-06-04T19:39:28Z",
+      "version": 6,
+      "tags": {
+        "bridge": "yes",
+        "highway": "footway",
+        "layer": "1",
+        "lit": "yes",
+        "name": "Fisherman's Hall Wharf",
+        "surface": "paving_stones"
+      },
+      "geometry": [
+        {
+          "lat": 51.5089544,
+          "lon": -0.0871259
+        },
+        {
+          "lat": 51.5089442,
+          "lon": -0.0870465
+        }
+      ]
+    },
+    {
+      "street_key": "ldn-fishermans_hall_wharf",
+      "street": "Fisherman's Hall Wharf",
+      "source_way_id": 204122113,
+      "source_url": "https://www.openstreetmap.org/way/204122113",
+      "source_timestamp": "2026-07-15T05:19:13Z",
+      "version": 9,
+      "tags": {
+        "handrail": "yes",
+        "highway": "steps",
+        "incline": "up",
+        "lit": "yes",
+        "name": "Fisherman's Hall Wharf",
+        "ramp": "separate",
+        "ramp:wheelchair": "separate",
+        "step_count": "16",
+        "surface": "paving_stones",
+        "tactile_paving": "yes"
+      },
+      "geometry": [
+        {
+          "lat": 51.5090549,
+          "lon": -0.0875892
+        },
+        {
+          "lat": 51.5090511,
+          "lon": -0.0875655
+        }
+      ]
+    },
+    {
+      "street_key": "ldn-fishermans_hall_wharf",
+      "street": "Fisherman's Hall Wharf",
+      "source_way_id": 204122115,
+      "source_url": "https://www.openstreetmap.org/way/204122115",
+      "source_timestamp": "2026-07-15T05:19:13Z",
+      "version": 5,
+      "tags": {
+        "highway": "footway",
+        "lit": "yes",
+        "name": "Fisherman's Hall Wharf",
+        "surface": "paving_stones"
+      },
+      "geometry": [
+        {
+          "lat": 51.5090275,
+          "lon": -0.0875399
+        },
+        {
+          "lat": 51.5090166,
+          "lon": -0.0874872
+        },
+        {
+          "lat": 51.5089897,
+          "lon": -0.0873941
+        },
+        {
+          "lat": 51.5089674,
+          "lon": -0.0872247
+        }
+      ]
+    },
+    {
+      "street_key": "ldn-fishermans_hall_wharf",
+      "street": "Fisherman's Hall Wharf",
+      "source_way_id": 625517747,
+      "source_url": "https://www.openstreetmap.org/way/625517747",
+      "source_timestamp": "2025-06-18T06:45:10Z",
+      "version": 4,
+      "tags": {
+        "bridge": "yes",
+        "highway": "footway",
+        "layer": "1",
+        "lit": "yes",
+        "name": "Fisherman's Hall Wharf",
+        "surface": "paving_stones"
+      },
+      "geometry": [
+        {
+          "lat": 51.5089582,
+          "lon": -0.0871542
+        },
+        {
+          "lat": 51.5089544,
+          "lon": -0.0871259
+        }
+      ]
+    },
+    {
+      "street_key": "ldn-fishermans_hall_wharf",
+      "street": "Fisherman's Hall Wharf",
+      "source_way_id": 1539343887,
+      "source_url": "https://www.openstreetmap.org/way/1539343887",
+      "source_timestamp": "2026-07-15T05:19:13Z",
+      "version": 1,
+      "tags": {
+        "highway": "footway",
+        "lit": "yes",
+        "name": "Fisherman's Hall Wharf",
+        "surface": "paving_stones"
+      },
+      "geometry": [
+        {
+          "lat": 51.5090511,
+          "lon": -0.0875655
+        },
+        {
+          "lat": 51.5090275,
+          "lon": -0.0875399
+        }
+      ]
+    },
+    {
+      "street_key": "ldn-fishermans_hall_wharf",
+      "street": "Fisherman's Hall Wharf",
+      "source_way_id": 1539343888,
+      "source_url": "https://www.openstreetmap.org/way/1539343888",
+      "source_timestamp": "2026-07-15T05:19:13Z",
+      "version": 1,
+      "tags": {
+        "handrail": "yes",
+        "highway": "footway",
+        "incline": "up",
+        "lit": "yes",
+        "name": "Fisherman's Hall Wharf",
+        "surface": "paved",
+        "wheelchair": "yes"
+      },
+      "geometry": [
+        {
+          "lat": 51.5090588,
+          "lon": -0.0878712
+        },
+        {
+          "lat": 51.509029,
+          "lon": -0.0875992
+        }
+      ]
+    },
+    {
+      "street_key": "ldn-fishermans_hall_wharf",
+      "street": "Fisherman's Hall Wharf",
+      "source_way_id": 1539343889,
+      "source_url": "https://www.openstreetmap.org/way/1539343889",
+      "source_timestamp": "2026-07-15T05:19:13Z",
+      "version": 1,
+      "tags": {
+        "highway": "footway",
+        "lit": "yes",
+        "name": "Fisherman's Hall Wharf",
+        "surface": "paved"
+      },
+      "geometry": [
+        {
+          "lat": 51.5090588,
+          "lon": -0.0878712
+        },
+        {
+          "lat": 51.5090783,
+          "lon": -0.087911
+        }
+      ]
+    },
+    {
+      "street_key": "ldn-fishermans_hall_wharf",
+      "street": "Fisherman's Hall Wharf",
+      "source_way_id": 1539343890,
+      "source_url": "https://www.openstreetmap.org/way/1539343890",
+      "source_timestamp": "2026-07-15T05:19:13Z",
+      "version": 1,
+      "tags": {
+        "highway": "footway",
+        "lit": "yes",
+        "name": "Fisherman's Hall Wharf",
+        "surface": "paved"
+      },
+      "geometry": [
+        {
+          "lat": 51.5090275,
+          "lon": -0.0875399
+        },
+        {
+          "lat": 51.509029,
+          "lon": -0.0875992
+        }
+      ]
+    },
+    {
+      "street_key": "ldn-fishermans_hall_wharf",
+      "street": "Fisherman's Hall Wharf",
+      "source_way_id": 1539343892,
+      "source_url": "https://www.openstreetmap.org/way/1539343892",
+      "source_timestamp": "2026-07-15T05:19:13Z",
+      "version": 1,
+      "tags": {
+        "bicycle": "dismount",
+        "highway": "footway",
+        "lit": "yes",
+        "name": "Fisherman's Hall Wharf",
+        "surface": "paving_stones"
+      },
+      "geometry": [
+        {
+          "lat": 51.5090783,
+          "lon": -0.087911
+        },
+        {
+          "lat": 51.5090813,
+          "lon": -0.0878571
+        },
+        {
+          "lat": 51.5090549,
+          "lon": -0.0875892
+        }
+      ]
+    },
+    {
+      "street_key": "ldn-fruiterers_passage",
+      "street": "Fruiterers Passage",
+      "source_way_id": 3978949,
+      "source_url": "https://www.openstreetmap.org/way/3978949",
+      "source_timestamp": "2026-10-15T09:49:18Z",
+      "version": 16,
+      "tags": {
+        "bicycle": "no",
+        "highway": "footway",
+        "layer": "-1",
+        "lit": "yes",
+        "name": "Fruiterers Passage",
+        "surface": "paving_stones",
+        "tunnel": "yes"
+      },
+      "geometry": [
+        {
+          "lat": 51.5098368,
+          "lon": -0.0936836
+        },
+        {
+          "lat": 51.5098847,
+          "lon": -0.0936576
+        },
+        {
+          "lat": 51.5098176,
+          "lon": -0.093338
+        },
+        {
+          "lat": 51.509784,
+          "lon": -0.0933562
+        }
+      ]
+    },
+    {
+      "street_key": "ldn-globe_view_walkway",
+      "street": "Globe View Walkway",
+      "source_way_id": 1156938974,
+      "source_url": "https://www.openstreetmap.org/way/1156938974",
+      "source_timestamp": "2025-07-14T11:54:32Z",
+      "version": 6,
+      "tags": {
+        "covered": "yes",
+        "highway": "footway",
+        "lit": "yes",
+        "name": "Globe View Walkway",
+        "surface": "paving_stones"
+      },
+      "geometry": [
+        {
+          "lat": 51.5103414,
+          "lon": -0.0959981
+        },
+        {
+          "lat": 51.5102995,
+          "lon": -0.0957444
+        },
+        {
+          "lat": 51.510599,
+          "lon": -0.0956261
+        },
+        {
+          "lat": 51.510537,
+          "lon": -0.0951903
+        },
+        {
+          "lat": 51.5106272,
+          "lon": -0.0951567
+        },
+        {
+          "lat": 51.5106065,
+          "lon": -0.0950136
+        },
+        {
+          "lat": 51.5107545,
+          "lon": -0.0949579
+        }
+      ]
+    },
+    {
+      "street_key": "ldn-globe_view_walkway",
+      "street": "Globe View Walkway",
+      "source_way_id": 1158707049,
+      "source_url": "https://www.openstreetmap.org/way/1158707049",
+      "source_timestamp": "2025-07-14T11:54:32Z",
+      "version": 3,
+      "tags": {
+        "covered": "yes",
+        "highway": "footway",
+        "lit": "yes",
+        "name": "Globe View Walkway",
+        "surface": "paving_stones",
+        "tunnel": "building_passage"
+      },
+      "geometry": [
+        {
+          "lat": 51.5103643,
+          "lon": -0.0964987
+        },
+        {
+          "lat": 51.5102855,
+          "lon": -0.0961575
+        },
+        {
+          "lat": 51.5103503,
+          "lon": -0.0960557
+        },
+        {
+          "lat": 51.5103462,
+          "lon": -0.0960305
+        }
+      ]
+    },
+    {
+      "street_key": "ldn-globe_view_walkway",
+      "street": "Globe View Walkway",
+      "source_way_id": 1158707050,
+      "source_url": "https://www.openstreetmap.org/way/1158707050",
+      "source_timestamp": "2025-07-14T11:54:32Z",
+      "version": 3,
+      "tags": {
+        "covered": "yes",
+        "highway": "footway",
+        "lit": "yes",
+        "name": "Globe View Walkway",
+        "surface": "paving_stones"
+      },
+      "geometry": [
+        {
+          "lat": 51.5103462,
+          "lon": -0.0960305
+        },
+        {
+          "lat": 51.5103436,
+          "lon": -0.0960118
+        },
+        {
+          "lat": 51.5103414,
+          "lon": -0.0959981
+        }
+      ]
+    },
+    {
+      "street_key": "ldn-grants_quay_wharf",
+      "street": "Grant's Quay Wharf",
+      "source_way_id": 3978930,
+      "source_url": "https://www.openstreetmap.org/way/3978930",
+      "source_timestamp": "2025-11-09T17:58:17Z",
+      "version": 12,
+      "tags": {
+        "highway": "footway",
+        "layer": "-1",
+        "lit": "yes",
+        "name": "Grant's Quay Wharf",
+        "ref": "Thames Walk",
+        "surface": "paving_stones"
+      },
+      "geometry": [
+        {
+          "lat": 51.508631,
+          "lon": -0.0853988
+        },
+        {
+          "lat": 51.5086366,
+          "lon": -0.0854454
+        },
+        {
+          "lat": 51.5086833,
+          "lon": -0.0858332
+        },
+        {
+          "lat": 51.5087357,
+          "lon": -0.0862811
+        },
+        {
+          "lat": 51.508738,
+          "lon": -0.0863079
+        }
+      ]
+    },
+    {
+      "street_key": "ldn-guys_courtyard",
+      "street": "Guy’s Courtyard",
+      "source_way_id": 1072315296,
+      "source_url": "https://www.openstreetmap.org/way/1072315296",
+      "source_timestamp": "2025-03-11T10:51:18Z",
+      "version": 5,
+      "tags": {
+        "area": "yes",
+        "highway": "pedestrian",
+        "lit": "yes",
+        "man_made": "courtyard",
+        "name": "Guy’s Courtyard",
+        "surface": "paving_stones"
+      },
+      "geometry": [
+        {
+          "lat": 51.5045177,
+          "lon": -0.0879907
+        },
+        {
+          "lat": 51.504434,
+          "lon": -0.0877622
+        },
+        {
+          "lat": 51.5043441,
+          "lon": -0.0875164
+        },
+        {
+          "lat": 51.5039973,
+          "lon": -0.0878316
+        },
+        {
+          "lat": 51.5040543,
+          "lon": -0.0879961
+        },
+        {
+          "lat": 51.5040874,
+          "lon": -0.0879682
+        },
+        {
+          "lat": 51.5041141,
+          "lon": -0.0880478
+        },
+        {
+          "lat": 51.5041383,
+          "lon": -0.0881198
+        },
+        {
+          "lat": 51.5041116,
+          "lon": -0.0881475
+        },
+        {
+          "lat": 51.504166,
+          "lon": -0.0883105
+        },
+        {
+          "lat": 51.5045177,
+          "lon": -0.0879907
+        }
+      ]
+    },
+    {
+      "street_key": "ldn-outer_temple",
+      "street": "Outer Temple",
+      "source_way_id": 29206494,
+      "source_url": "https://www.openstreetmap.org/way/29206494",
+      "source_timestamp": "2024-04-03T16:21:57Z",
+      "version": 3,
+      "tags": {
+        "highway": "steps",
+        "name": "Outer Temple",
+        "tunnel": "building_passage"
+      },
+      "geometry": [
+        {
+          "lat": 51.5131521,
+          "lon": -0.112153
+        },
+        {
+          "lat": 51.5133039,
+          "lon": -0.1122737
+        }
+      ]
+    },
+    {
+      "street_key": "ldn-outer_temple",
+      "street": "Outer Temple",
+      "source_way_id": 29206495,
+      "source_url": "https://www.openstreetmap.org/way/29206495",
+      "source_timestamp": "2024-09-13T19:12:10Z",
+      "version": 7,
+      "tags": {
+        "bicycle": "no",
+        "foot": "permissive",
+        "highway": "footway",
+        "motor_vehicle": "no",
+        "name": "Outer Temple",
+        "tunnel": "building_passage",
+        "wikidata": "Q7112015",
+        "wikipedia": "en:Outer Temple"
+      },
+      "geometry": [
+        {
+          "lat": 51.5133039,
+          "lon": -0.1122737
+        },
+        {
+          "lat": 51.5133264,
+          "lon": -0.1122943
+        },
+        {
+          "lat": 51.5133435,
+          "lon": -0.1123267
+        },
+        {
+          "lat": 51.5133929,
+          "lon": -0.1123686
+        },
+        {
+          "lat": 51.5134506,
+          "lon": -0.1124123
+        }
+      ]
+    },
+    {
+      "street_key": "ldn-outer_temple",
+      "street": "Outer Temple",
+      "source_way_id": 1268719586,
+      "source_url": "https://www.openstreetmap.org/way/1268719586",
+      "source_timestamp": "2024-04-03T20:14:06Z",
+      "version": 2,
+      "tags": {
+        "bicycle": "no",
+        "foot": "permissive",
+        "highway": "footway",
+        "motor_vehicle": "no",
+        "name": "Outer Temple",
+        "tunnel": "building_passage",
+        "wikidata": "Q7112015",
+        "wikipedia": "en:Outer Temple"
+      },
+      "geometry": [
+        {
+          "lat": 51.5130797,
+          "lon": -0.1121031
+        },
+        {
+          "lat": 51.5131521,
+          "lon": -0.112153
+        }
+      ]
+    },
+    {
+      "street_key": "ldn-oystergate_walk",
+      "street": "Oystergate Walk",
+      "source_way_id": 164931114,
+      "source_url": "https://www.openstreetmap.org/way/164931114",
+      "source_timestamp": "2024-11-21T16:48:05Z",
+      "version": 8,
+      "tags": {
+        "highway": "footway",
+        "lit": "yes",
+        "name": "Oystergate Walk",
+        "surface": "paving_stones"
+      },
+      "geometry": [
+        {
+          "lat": 51.5090517,
+          "lon": -0.089572
+        },
+        {
+          "lat": 51.5090505,
+          "lon": -0.0895437
+        },
+        {
+          "lat": 51.5090438,
+          "lon": -0.0894225
+        },
+        {
+          "lat": 51.5090428,
+          "lon": -0.0893916
+        },
+        {
+          "lat": 51.5090336,
+          "lon": -0.0890561
+        },
+        {
+          "lat": 51.5090373,
+          "lon": -0.0886838
+        },
+        {
+          "lat": 51.5090467,
+          "lon": -0.0885998
+        }
+      ]
+    },
+    {
+      "street_key": "ldn-pauls_walk",
+      "street": "Paul's Walk",
+      "source_way_id": 31571897,
+      "source_url": "https://www.openstreetmap.org/way/31571897",
+      "source_timestamp": "2026-10-08T12:25:27Z",
+      "version": 21,
+      "tags": {
+        "footway": "sidewalk",
+        "highway": "footway",
+        "lit": "yes",
+        "name": "Paul's Walk",
+        "name:etymology:wikidata": "Q9200",
+        "postal_code": "EC4",
+        "ref:GB:usrn": "8100409",
+        "source": "Survey of 2015-01-03",
+        "street:name": "Paul's Walk",
+        "surface": "paving_stones"
+      },
+      "geometry": [
+        {
+          "lat": 51.5108544,
+          "lon": -0.1002764
+        },
+        {
+          "lat": 51.5108693,
+          "lon": -0.1005784
+        },
+        {
+          "lat": 51.5108724,
+          "lon": -0.1022553
+        },
+        {
+          "lat": 51.5108733,
+          "lon": -0.1027345
+        },
+        {
+          "lat": 51.5108739,
+          "lon": -0.1028601
+        }
+      ]
+    },
+    {
+      "street_key": "ldn-pauls_walk",
+      "street": "Paul's Walk",
+      "source_way_id": 140270120,
+      "source_url": "https://www.openstreetmap.org/way/140270120",
+      "source_timestamp": "2026-10-08T12:25:27Z",
+      "version": 13,
+      "tags": {
+        "bicycle": "dismount",
+        "covered": "yes",
+        "footway": "sidewalk",
+        "highway": "footway",
+        "lit": "yes",
+        "name": "Paul's Walk",
+        "name:etymology:wikidata": "Q9200",
+        "postal_code": "EC4",
+        "ref:GB:usrn": "8100409",
+        "street:name": "Paul's Walk",
+        "surface": "paving_stones"
+      },
+      "geometry": [
+        {
+          "lat": 51.5108739,
+          "lon": -0.1028601
+        },
+        {
+          "lat": 51.5108717,
+          "lon": -0.1034769
+        }
+      ]
+    },
+    {
+      "street_key": "ldn-pauls_walk",
+      "street": "Paul's Walk",
+      "source_way_id": 320247379,
+      "source_url": "https://www.openstreetmap.org/way/320247379",
+      "source_timestamp": "2026-10-08T12:25:27Z",
+      "version": 11,
+      "tags": {
+        "covered": "yes",
+        "highway": "footway",
+        "layer": "-2",
+        "lit": "yes",
+        "name": "Paul's Walk",
+        "name:etymology:wikidata": "Q9200",
+        "postal_code": "EC4",
+        "ref:GB:usrn": "8100409",
+        "surface": "paving_stones"
+      },
+      "geometry": [
+        {
+          "lat": 51.5108716,
+          "lon": -0.1041116
+        },
+        {
+          "lat": 51.5108714,
+          "lon": -0.1046532
+        }
+      ]
+    },
+    {
+      "street_key": "ldn-pauls_walk",
+      "street": "Paul's Walk",
+      "source_way_id": 494874311,
+      "source_url": "https://www.openstreetmap.org/way/494874311",
+      "source_timestamp": "2026-10-08T12:25:27Z",
+      "version": 10,
+      "tags": {
+        "bicycle": "dismount",
+        "highway": "footway",
+        "lit": "yes",
+        "name": "Paul's Walk",
+        "name:etymology:wikidata": "Q9200",
+        "ref:GB:usrn": "8100409;8100777",
+        "surface": "paving_stones"
+      },
+      "geometry": [
+        {
+          "lat": 51.5105666,
+          "lon": -0.0969956
+        },
+        {
+          "lat": 51.5106914,
+          "lon": -0.0978061
+        },
+        {
+          "lat": 51.5107195,
+          "lon": -0.0980809
+        },
+        {
+          "lat": 51.5107377,
+          "lon": -0.0983895
+        }
+      ]
+    },
+    {
+      "street_key": "ldn-pauls_walk",
+      "street": "Paul's Walk",
+      "source_way_id": 503535038,
+      "source_url": "https://www.openstreetmap.org/way/503535038",
+      "source_timestamp": "2026-10-08T12:25:27Z",
+      "version": 7,
+      "tags": {
+        "bicycle": "dismount",
+        "footway": "sidewalk",
+        "highway": "footway",
+        "lit": "yes",
+        "name": "Paul's Walk",
+        "name:etymology:wikidata": "Q9200",
+        "postal_code": "EC4",
+        "ref:GB:usrn": "8100409",
+        "source": "Survey of 2015-01-03",
+        "surface": "paving_stones"
+      },
+      "geometry": [
+        {
+          "lat": 51.5108717,
+          "lon": -0.1034769
+        },
+        {
+          "lat": 51.5108725,
+          "lon": -0.1035697
+        },
+        {
+          "lat": 51.5108733,
+          "lon": -0.1036351
+        }
+      ]
+    },
+    {
+      "street_key": "ldn-pauls_walk",
+      "street": "Paul's Walk",
+      "source_way_id": 512249224,
+      "source_url": "https://www.openstreetmap.org/way/512249224",
+      "source_timestamp": "2026-10-08T12:25:27Z",
+      "version": 7,
+      "tags": {
+        "footway": "sidewalk",
+        "highway": "footway",
+        "lit": "yes",
+        "name": "Paul's Walk",
+        "name:etymology:wikidata": "Q9200",
+        "postal_code": "EC4",
+        "ref:GB:usrn": "8100409",
+        "surface": "paving_stones"
+      },
+      "geometry": [
+        {
+          "lat": 51.5108733,
+          "lon": -0.1036351
+        },
+        {
+          "lat": 51.5108719,
+          "lon": -0.1040017
+        }
+      ]
+    },
+    {
+      "street_key": "ldn-pauls_walk",
+      "street": "Paul's Walk",
+      "source_way_id": 512249225,
+      "source_url": "https://www.openstreetmap.org/way/512249225",
+      "source_timestamp": "2026-10-08T12:25:27Z",
+      "version": 6,
+      "tags": {
+        "highway": "footway",
+        "lit": "yes",
+        "name": "Paul's Walk",
+        "name:etymology:wikidata": "Q9200",
+        "postal_code": "EC4",
+        "ref:GB:usrn": "8100409",
+        "surface": "paving_stones"
+      },
+      "geometry": [
+        {
+          "lat": 51.5108719,
+          "lon": -0.1040017
+        },
+        {
+          "lat": 51.5108719,
+          "lon": -0.1040413
+        }
+      ]
+    },
+    {
+      "street_key": "ldn-pauls_walk",
+      "street": "Paul's Walk",
+      "source_way_id": 655064485,
+      "source_url": "https://www.openstreetmap.org/way/655064485",
+      "source_timestamp": "2026-10-08T12:25:27Z",
+      "version": 5,
+      "tags": {
+        "highway": "footway",
+        "lit": "yes",
+        "name": "Paul's Walk",
+        "name:etymology:wikidata": "Q9200",
+        "postal_code": "EC4",
+        "ref:GB:usrn": "8100409",
+        "surface": "paving_stones"
+      },
+      "geometry": [
+        {
+          "lat": 51.5108719,
+          "lon": -0.1040413
+        },
+        {
+          "lat": 51.5108716,
+          "lon": -0.1041116
+        }
+      ]
+    },
+    {
+      "street_key": "ldn-pauls_walk",
+      "street": "Paul's Walk",
+      "source_way_id": 863027928,
+      "source_url": "https://www.openstreetmap.org/way/863027928",
+      "source_timestamp": "2026-10-08T12:25:27Z",
+      "version": 6,
+      "tags": {
+        "bicycle": "dismount",
+        "highway": "footway",
+        "lit": "yes",
+        "name": "Paul's Walk",
+        "name:etymology:wikidata": "Q9200",
+        "ref:GB:usrn": "8100409",
+        "surface": "paving_stones"
+      },
+      "geometry": [
+        {
+          "lat": 51.5107377,
+          "lon": -0.0983895
+        },
+        {
+          "lat": 51.5107509,
+          "lon": -0.0985166
+        },
+        {
+          "lat": 51.5107882,
+          "lon": -0.0988567
+        },
+        {
+          "lat": 51.5108343,
+          "lon": -0.0994855
+        },
+        {
+          "lat": 51.5108427,
+          "lon": -0.099773
+        },
+        {
+          "lat": 51.5108544,
+          "lon": -0.1002764
+        }
+      ]
+    },
+    {
+      "street_key": "ldn-pauls_walk",
+      "street": "Paul's Walk",
+      "source_way_id": 1467131909,
+      "source_url": "https://www.openstreetmap.org/way/1467131909",
+      "source_timestamp": "2026-10-08T12:25:27Z",
+      "version": 2,
+      "tags": {
+        "highway": "footway",
+        "lit": "yes",
+        "name": "Paul's Walk",
+        "name:etymology:wikidata": "Q9200",
+        "postal_code": "EC4",
+        "ref:GB:usrn": "8100409",
+        "surface": "paving_stones"
+      },
+      "geometry": [
+        {
+          "lat": 51.5108714,
+          "lon": -0.1046532
+        },
+        {
+          "lat": 51.5108704,
+          "lon": -0.1047186
+        }
+      ]
+    },
+    {
+      "street_key": "ldn-popes_head_alley",
+      "street": "Popes Head Alley",
+      "source_way_id": 1342939709,
+      "source_url": "https://www.openstreetmap.org/way/1342939709",
+      "source_timestamp": "2024-12-17T15:05:37Z",
+      "version": 1,
+      "tags": {
+        "foot": "yes",
+        "highway": "footway",
+        "layer": "-1",
+        "name": "Popes Head Alley",
+        "surface": "paving_stones",
+        "tunnel": "building_passage"
+      },
+      "geometry": [
+        {
+          "lat": 51.5132667,
+          "lon": -0.0878348
+        },
+        {
+          "lat": 51.5129242,
+          "lon": -0.0879514
+        }
+      ]
+    },
+    {
+      "street_key": "ldn-southbank_centre_square",
+      "street": "Southbank Centre Square",
+      "source_way_id": 46250963,
+      "source_url": "https://www.openstreetmap.org/way/46250963",
+      "source_timestamp": "2025-11-10T13:10:02Z",
+      "version": 14,
+      "tags": {
+        "area": "yes",
+        "highway": "pedestrian",
+        "lit": "yes",
+        "name": "Southbank Centre Square",
+        "surface": "paving_stones"
+      },
+      "geometry": [
+        {
+          "lat": 51.5057784,
+          "lon": -0.1160244
+        },
+        {
+          "lat": 51.5057412,
+          "lon": -0.1159456
+        },
+        {
+          "lat": 51.5056053,
+          "lon": -0.1156907
+        },
+        {
+          "lat": 51.5055502,
+          "lon": -0.1157691
+        },
+        {
+          "lat": 51.5054673,
+          "lon": -0.1158872
+        },
+        {
+          "lat": 51.5053088,
+          "lon": -0.1160807
+        },
+        {
+          "lat": 51.5052186,
+          "lon": -0.1161734
+        },
+        {
+          "lat": 51.5051849,
+          "lon": -0.116208
+        },
+        {
+          "lat": 51.5051458,
+          "lon": -0.116248
+        },
+        {
+          "lat": 51.5051279,
+          "lon": -0.1163622
+        },
+        {
+          "lat": 51.5051679,
+          "lon": -0.1165102
+        },
+        {
+          "lat": 51.5052415,
+          "lon": -0.1164527
+        },
+        {
+          "lat": 51.5052836,
+          "lon": -0.1165869
+        },
+        {
+          "lat": 51.5053095,
+          "lon": -0.1165665
+        },
+        {
+          "lat": 51.5053281,
+          "lon": -0.1165513
+        },
+        {
+          "lat": 51.5053351,
+          "lon": -0.1165444
+        },
+        {
+          "lat": 51.5057784,
+          "lon": -0.1160244
+        }
+      ]
+    },
+    {
+      "street_key": "ldn-st_martins_courtyard",
+      "street": "St Martin's Courtyard",
+      "source_way_id": 194374612,
+      "source_url": "https://www.openstreetmap.org/way/194374612",
+      "source_timestamp": "2026-05-24T17:57:46Z",
+      "version": 9,
+      "tags": {
+        "area": "yes",
+        "foot": "yes",
+        "highway": "pedestrian",
+        "motor_vehicle": "no",
+        "name": "St Martin's Courtyard",
+        "name:etymology:wikidata": "Q1335201",
+        "postal_code": "WC2",
+        "surface": "paving_stones"
+      },
+      "geometry": [
+        {
+          "lat": 51.5126871,
+          "lon": -0.1263254
+        },
+        {
+          "lat": 51.5127014,
+          "lon": -0.1262984
+        },
+        {
+          "lat": 51.5127143,
+          "lon": -0.1262731
+        },
+        {
+          "lat": 51.5127599,
+          "lon": -0.1261839
+        },
+        {
+          "lat": 51.5127786,
+          "lon": -0.1261475
+        },
+        {
+          "lat": 51.5127965,
+          "lon": -0.1261124
+        },
+        {
+          "lat": 51.512834,
+          "lon": -0.1261621
+        },
+        {
+          "lat": 51.5128299,
+          "lon": -0.1261704
+        },
+        {
+          "lat": 51.5128532,
+          "lon": -0.1262008
+        },
+        {
+          "lat": 51.5128758,
+          "lon": -0.1262322
+        },
+        {
+          "lat": 51.5128178,
+          "lon": -0.1263496
+        },
+        {
+          "lat": 51.5128059,
+          "lon": -0.1263363
+        },
+        {
+          "lat": 51.5127514,
+          "lon": -0.1264532
+        },
+        {
+          "lat": 51.512764,
+          "lon": -0.1264676
+        },
+        {
+          "lat": 51.5126697,
+          "lon": -0.1266761
+        },
+        {
+          "lat": 51.5126541,
+          "lon": -0.1267069
+        },
+        {
+          "lat": 51.5126428,
+          "lon": -0.1267207
+        },
+        {
+          "lat": 51.512636,
+          "lon": -0.1267275
+        },
+        {
+          "lat": 51.5126283,
+          "lon": -0.1267279
+        },
+        {
+          "lat": 51.512589,
+          "lon": -0.1267271
+        },
+        {
+          "lat": 51.5125449,
+          "lon": -0.1267228
+        },
+        {
+          "lat": 51.5125215,
+          "lon": -0.1267086
+        },
+        {
+          "lat": 51.5124982,
+          "lon": -0.1266798
+        },
+        {
+          "lat": 51.5124561,
+          "lon": -0.1266629
+        },
+        {
+          "lat": 51.5124353,
+          "lon": -0.1266505
+        },
+        {
+          "lat": 51.5124057,
+          "lon": -0.1266287
+        },
+        {
+          "lat": 51.5124319,
+          "lon": -0.1265564
+        },
+        {
+          "lat": 51.5124509,
+          "lon": -0.1265733
+        },
+        {
+          "lat": 51.5124927,
+          "lon": -0.1264343
+        },
+        {
+          "lat": 51.5125197,
+          "lon": -0.1264553
+        },
+        {
+          "lat": 51.5125373,
+          "lon": -0.1263844
+        },
+        {
+          "lat": 51.5125727,
+          "lon": -0.1264297
+        },
+        {
+          "lat": 51.5126117,
+          "lon": -0.1264797
+        },
+        {
+          "lat": 51.512652,
+          "lon": -0.1263973
+        },
+        {
+          "lat": 51.5126871,
+          "lon": -0.1263254
+        }
+      ]
+    },
+    {
+      "street_key": "ldn-st_bride_st",
+      "street": "St. Bride Street",
+      "source_way_id": 31424681,
+      "source_url": "https://www.openstreetmap.org/way/31424681",
+      "source_timestamp": "2026-04-24T15:20:32Z",
+      "version": 13,
+      "tags": {
+        "area": "yes",
+        "highway": "pedestrian",
+        "lit": "yes",
+        "name": "St. Bride Street",
+        "name:etymology:wikidata": "Q1112579",
+        "surface": "paving_stones"
+      },
+      "geometry": [
+        {
+          "lat": 51.5144259,
+          "lon": -0.1046021
+        },
+        {
+          "lat": 51.5146137,
+          "lon": -0.1046527
+        },
+        {
+          "lat": 51.5147101,
+          "lon": -0.104709
+        },
+        {
+          "lat": 51.5146992,
+          "lon": -0.1047584
+        },
+        {
+          "lat": 51.5148703,
+          "lon": -0.1051049
+        },
+        {
+          "lat": 51.5148197,
+          "lon": -0.1051941
+        },
+        {
+          "lat": 51.5144216,
+          "lon": -0.1046452
+        },
+        {
+          "lat": 51.5144231,
+          "lon": -0.1046273
+        },
+        {
+          "lat": 51.5144247,
+          "lon": -0.1046112
+        },
+        {
+          "lat": 51.5144259,
+          "lon": -0.1046021
+        }
+      ]
+    },
+    {
+      "street_key": "ldn-steelyard_passage",
+      "street": "Steelyard Passage",
+      "source_way_id": 3978944,
+      "source_url": "https://www.openstreetmap.org/way/3978944",
+      "source_timestamp": "2024-11-21T16:46:08Z",
+      "version": 9,
+      "tags": {
+        "highway": "footway",
+        "lit": "yes",
+        "name": "Steelyard Passage",
+        "surface": "paving_stones"
+      },
+      "geometry": [
+        {
+          "lat": 51.5094585,
+          "lon": -0.0917253
+        },
+        {
+          "lat": 51.509452,
+          "lon": -0.0916808
+        },
+        {
+          "lat": 51.5094479,
+          "lon": -0.0916578
+        }
+      ]
+    },
+    {
+      "street_key": "ldn-steelyard_passage",
+      "street": "Steelyard Passage",
+      "source_way_id": 39508938,
+      "source_url": "https://www.openstreetmap.org/way/39508938",
+      "source_timestamp": "2026-03-30T16:35:30Z",
+      "version": 7,
+      "tags": {
+        "bicycle": "no",
+        "bicycle:signed": "yes",
+        "highway": "footway",
+        "layer": "-1",
+        "lit": "yes",
+        "name": "Steelyard Passage",
+        "surface": "paving_stones",
+        "tunnel": "yes"
+      },
+      "geometry": [
+        {
+          "lat": 51.5094479,
+          "lon": -0.0916578
+        },
+        {
+          "lat": 51.5092903,
+          "lon": -0.0908048
+        }
+      ]
+    },
+    {
+      "street_key": "ldn-steelyard_passage",
+      "street": "Steelyard Passage",
+      "source_way_id": 39508939,
+      "source_url": "https://www.openstreetmap.org/way/39508939",
+      "source_timestamp": "2025-10-14T19:08:39Z",
+      "version": 4,
+      "tags": {
+        "highway": "footway",
+        "lit": "yes",
+        "name": "Steelyard Passage",
+        "surface": "paving_stones"
+      },
+      "geometry": [
+        {
+          "lat": 51.5092903,
+          "lon": -0.0908048
+        },
+        {
+          "lat": 51.5092795,
+          "lon": -0.0907932
+        },
+        {
+          "lat": 51.5092687,
+          "lon": -0.0907817
+        }
+      ]
+    },
+    {
+      "street_key": "ldn-the_arches",
+      "street": "The Arches",
+      "source_way_id": 4256532,
+      "source_url": "https://www.openstreetmap.org/way/4256532",
+      "source_timestamp": "2021-07-18T17:27:21Z",
+      "version": 7,
+      "tags": {
+        "covered": "yes",
+        "highway": "footway",
+        "layer": "-1",
+        "name": "The Arches",
+        "surface": "paving_stones",
+        "tunnel": "building_passage"
+      },
+      "geometry": [
+        {
+          "lat": 51.5081516,
+          "lon": -0.1239403
+        },
+        {
+          "lat": 51.5080704,
+          "lon": -0.1240528
+        },
+        {
+          "lat": 51.5080253,
+          "lon": -0.1241163
+        },
+        {
+          "lat": 51.507668,
+          "lon": -0.1245913
+        }
+      ]
+    },
+    {
+      "street_key": "ldn-three_barrels_walk",
+      "street": "Three Barrels Walk",
+      "source_way_id": 46115625,
+      "source_url": "https://www.openstreetmap.org/way/46115625",
+      "source_timestamp": "2026-10-15T09:49:18Z",
+      "version": 8,
+      "tags": {
+        "bicycle": "dismount",
+        "highway": "footway",
+        "lit": "yes",
+        "name": "Three Barrels Walk",
+        "surface": "paving_stones"
+      },
+      "geometry": [
+        {
+          "lat": 51.5098312,
+          "lon": -0.0936587
+        },
+        {
+          "lat": 51.5098368,
+          "lon": -0.0936836
+        }
+      ]
+    },
+    {
+      "street_key": "ldn-three_barrels_walk",
+      "street": "Three Barrels Walk",
+      "source_way_id": 356783198,
+      "source_url": "https://www.openstreetmap.org/way/356783198",
+      "source_timestamp": "2024-11-21T16:41:52Z",
+      "version": 8,
+      "tags": {
+        "bicycle": "dismount",
+        "highway": "footway",
+        "lit": "yes",
+        "name": "Three Barrels Walk",
+        "surface": "paving_stones"
+      },
+      "geometry": [
+        {
+          "lat": 51.5098368,
+          "lon": -0.0936836
+        },
+        {
+          "lat": 51.5097925,
+          "lon": -0.0938843
+        },
+        {
+          "lat": 51.5098835,
+          "lon": -0.0944476
+        },
+        {
+          "lat": 51.5099871,
+          "lon": -0.0945324
+        },
+        {
+          "lat": 51.5101604,
+          "lon": -0.0952083
+        },
+        {
+          "lat": 51.5101653,
+          "lon": -0.0952272
+        }
+      ]
+    },
+    {
+      "street_key": "ldn-three_barrels_walk",
+      "street": "Three Barrels Walk",
+      "source_way_id": 1053430132,
+      "source_url": "https://www.openstreetmap.org/way/1053430132",
+      "source_timestamp": "2025-10-15T00:55:01Z",
+      "version": 4,
+      "tags": {
+        "handrail": "yes",
+        "highway": "steps",
+        "incline": "down",
+        "name": "Three Barrels Walk",
+        "ramp": "no",
+        "source": "survey",
+        "step_count": "32",
+        "surface": "paving_stones",
+        "tactile_paving": "no"
+      },
+      "geometry": [
+        {
+          "lat": 51.5099573,
+          "lon": -0.09358
+        },
+        {
+          "lat": 51.5098312,
+          "lon": -0.0936587
+        }
+      ]
+    },
+    {
+      "street_key": "ldn-three_barrels_walk",
+      "street": "Three Barrels Walk",
+      "source_way_id": 1053430133,
+      "source_url": "https://www.openstreetmap.org/way/1053430133",
+      "source_timestamp": "2025-10-15T00:55:01Z",
+      "version": 2,
+      "tags": {
+        "footway": "sidewalk",
+        "highway": "footway",
+        "name": "Three Barrels Walk"
+      },
+      "geometry": [
+        {
+          "lat": 51.5099715,
+          "lon": -0.0935493
+        },
+        {
+          "lat": 51.509964,
+          "lon": -0.0935754
+        },
+        {
+          "lat": 51.5099573,
+          "lon": -0.09358
+        }
+      ]
+    },
+    {
+      "street_key": "ldn-three_cranes_walk",
+      "street": "Three Cranes Walk",
+      "source_way_id": 3978947,
+      "source_url": "https://www.openstreetmap.org/way/3978947",
+      "source_timestamp": "2024-11-21T16:43:31Z",
+      "version": 12,
+      "tags": {
+        "bicycle": "no",
+        "highway": "footway",
+        "lit": "yes",
+        "name": "Three Cranes Walk",
+        "surface": "paving_stones"
+      },
+      "geometry": [
+        {
+          "lat": 51.5096242,
+          "lon": -0.09252
+        },
+        {
+          "lat": 51.5096166,
+          "lon": -0.0925975
+        },
+        {
+          "lat": 51.509784,
+          "lon": -0.0933562
+        }
+      ]
+    },
+    {
+      "street_key": "ldn-three_cranes_walk",
+      "street": "Three Cranes Walk",
+      "source_way_id": 160198435,
+      "source_url": "https://www.openstreetmap.org/way/160198435",
+      "source_timestamp": "2026-10-15T09:49:18Z",
+      "version": 4,
+      "tags": {
+        "bicycle": "no",
+        "highway": "footway",
+        "name": "Three Cranes Walk",
+        "surface": "paving_stones"
+      },
+      "geometry": [
+        {
+          "lat": 51.509784,
+          "lon": -0.0933562
+        },
+        {
+          "lat": 51.5097913,
+          "lon": -0.0933846
+        },
+        {
+          "lat": 51.5098092,
+          "lon": -0.0933742
+        }
+      ]
+    },
+    {
+      "street_key": "ldn-three_cranes_walk",
+      "street": "Three Cranes Walk",
+      "source_way_id": 160198438,
+      "source_url": "https://www.openstreetmap.org/way/160198438",
+      "source_timestamp": "2026-10-15T09:49:18Z",
+      "version": 10,
+      "tags": {
+        "foot": "yes",
+        "handrail": "yes",
+        "highway": "steps",
+        "incline": "up",
+        "name": "Three Cranes Walk",
+        "ramp": "no",
+        "source": "survey",
+        "step_count": "28",
+        "surface": "concrete",
+        "tactile_paving": "no"
+      },
+      "geometry": [
+        {
+          "lat": 51.5098092,
+          "lon": -0.0933742
+        },
+        {
+          "lat": 51.5099343,
+          "lon": -0.0933052
+        }
+      ]
+    },
+    {
+      "street_key": "ldn-tower_brg_piazza",
+      "street": "Tower Bridge Piazza",
+      "source_way_id": 42878127,
+      "source_url": "https://www.openstreetmap.org/way/42878127",
+      "source_timestamp": "2026-11-02T17:43:45Z",
+      "version": 15,
+      "tags": {
+        "area": "yes",
+        "highway": "pedestrian",
+        "lit": "yes",
+        "name": "Tower Bridge Piazza",
+        "smoothness": "excellent",
+        "surface": "paving_stones"
+      },
+      "geometry": [
+        {
+          "lat": 51.5042395,
+          "lon": -0.0768328
+        },
+        {
+          "lat": 51.5042036,
+          "lon": -0.0767979
+        },
+        {
+          "lat": 51.5042099,
+          "lon": -0.0766293
+        },
+        {
+          "lat": 51.5042279,
+          "lon": -0.0766202
+        },
+        {
+          "lat": 51.5042344,
+          "lon": -0.0765204
+        },
+        {
+          "lat": 51.5042392,
+          "lon": -0.0764463
+        },
+        {
+          "lat": 51.5043312,
+          "lon": -0.0763688
+        },
+        {
+          "lat": 51.5043685,
+          "lon": -0.0763374
+        },
+        {
+          "lat": 51.504396,
+          "lon": -0.0764159
+        },
+        {
+          "lat": 51.5044202,
+          "lon": -0.0765101
+        },
+        {
+          "lat": 51.50433,
+          "lon": -0.0766994
+        },
+        {
+          "lat": 51.5043046,
+          "lon": -0.0766951
+        },
+        {
+          "lat": 51.5042606,
+          "lon": -0.0768311
+        },
+        {
+          "lat": 51.5042395,
+          "lon": -0.0768328
+        }
+      ]
+    },
+    {
+      "street_key": "ldn-walbrook_wharf",
+      "street": "Walbrook Wharf",
+      "source_way_id": 205630522,
+      "source_url": "https://www.openstreetmap.org/way/205630522",
+      "source_timestamp": "2025-06-19T10:43:36Z",
+      "version": 7,
+      "tags": {
+        "bicycle": "no",
+        "foot": "yes",
+        "highway": "footway",
+        "lit": "yes",
+        "name": "Walbrook Wharf",
+        "surface": "paving_stones"
+      },
+      "geometry": [
+        {
+          "lat": 51.5094463,
+          "lon": -0.0919033
+        },
+        {
+          "lat": 51.5094839,
+          "lon": -0.0919601
+        },
+        {
+          "lat": 51.5094881,
+          "lon": -0.0919671
+        }
+      ]
+    },
+    {
+      "street_key": "ldn-walbrook_wharf",
+      "street": "Walbrook Wharf",
+      "source_way_id": 1396186393,
+      "source_url": "https://www.openstreetmap.org/way/1396186393",
+      "source_timestamp": "2025-06-18T10:23:35Z",
+      "version": 1,
+      "tags": {
+        "bicycle": "no",
+        "foot": "yes",
+        "highway": "footway",
+        "lit": "yes",
+        "name": "Walbrook Wharf",
+        "surface": "paving_stones"
+      },
+      "geometry": [
+        {
+          "lat": 51.5096242,
+          "lon": -0.0925117
+        },
+        {
+          "lat": 51.5096242,
+          "lon": -0.09252
+        }
+      ]
+    },
+    {
+      "street_key": "ldn-walbrook_wharf",
+      "street": "Walbrook Wharf",
+      "source_way_id": 1396186394,
+      "source_url": "https://www.openstreetmap.org/way/1396186394",
+      "source_timestamp": "2025-06-18T10:23:35Z",
+      "version": 1,
+      "tags": {
+        "bicycle": "no",
+        "covered": "yes",
+        "foot": "yes",
+        "highway": "footway",
+        "lit": "yes",
+        "name": "Walbrook Wharf",
+        "surface": "paving_stones"
+      },
+      "geometry": [
+        {
+          "lat": 51.5094881,
+          "lon": -0.0919671
+        },
+        {
+          "lat": 51.5096242,
+          "lon": -0.0925117
+        }
+      ]
+    }
+  ]
+}

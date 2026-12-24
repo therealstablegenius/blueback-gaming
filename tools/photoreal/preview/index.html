@@ -35,10 +35,26 @@ for (let i = -4; i < 30; i++) { const g = rail.clone(); g.rotation.y = -Math.PI 
 // rail traffic face +Z rotated by -90deg about Y faces -X (toward the road); panels run along +Z
 const sign = await load('models/i70-guide-sign-kansas-city/i70-guide-sign-kansas-city_lod0.glb');
 sign.position.set(14.5, -0.3, -70); sign.rotation.y = -0.12; sign.traverse(o => o.isMesh && (o.castShadow = true)); scene.add(sign);
+// run 2: median barrier on the inside edge, LED poles on the barrier, mile marker past the rail, 53 ft trailer in the right lane
+const rb = new THREE.Box3().setFromObject(road); console.log('road x', rb.min.x.toFixed(2), rb.max.x.toFixed(2));
+const bar = await load('models/i70-median-barrier-jersey/i70-median-barrier-jersey_lod0.glb');
+for (let i = -2; i < 30; i++) { const g = bar.clone(); g.rotation.y = Math.PI / 2; g.position.set(rb.min.x - 0.35, rb.min.y, -i * 6.096); g.traverse(o => o.isMesh && (o.castShadow = o.receiveShadow = true)); scene.add(g); }
+const pole = await load('models/i70-light-pole-led/i70-light-pole-led_lod0.glb');
+for (let i = 0; i < 5; i++) { const p = pole.clone(); p.rotation.y = Math.PI / 2; p.position.set(rb.min.x - 0.35, rb.min.y + 0.81, -10 - i * 45); p.traverse(o => o.isMesh && (o.castShadow = true));
+  scene.add(p); if (mode === 'night') { const lo = (pole.userData.light_origin_m || [0, 12, 2.4]); const sl = new THREE.SpotLight(0xffe2c0, 700, 45, 1.0, 0.7, 2); sl.position.set(p.position.x + lo[2], p.position.y + lo[1], p.position.z - lo[0]); sl.target.position.set(sl.position.x + 0.5, 0, sl.position.z); scene.add(sl, sl.target); } }
+const mm = await load('models/i70-mile-marker-d10/i70-mile-marker-d10_lod0.glb');
+mm.position.set(rb.max.x + 2.2, rb.min.y - 0.1, -22); mm.rotation.y = -0.15; scene.add(mm);
+const tr = await load('models/semi-trailer-53ft-blueback/semi-trailer-53ft-blueback_lod0.glb');
+tr.position.set(rb.min.x + 1.219 + 3.658 * 1.5, rb.max.y - 0.05, -34); tr.traverse(o => o.isMesh && (o.castShadow = o.receiveShadow = true)); scene.add(tr);
 if (mode === 'night') { const head = new THREE.SpotLight(0xfff2dd, 2500, 140, 0.42, 0.5, 1.6); head.position.set(5.5, 0.8, 8); head.target.position.set(6, 0, -60); scene.add(head, head.target); }
 if (shot === 'road') { cam.position.set(5.5, 1.3, 6); cam.lookAt(7, 0.9, -60); }
 else if (shot === 'rail') { cam.position.set(8.8, 0.9, -6); cam.lookAt(11.2, 0.4, -12); }
 else if (shot === 'sign') { cam.position.set(9, 1.6, -42); cam.lookAt(14.5, 4, -70); }
+else if (shot === 'trailer') { cam.position.set(rb.max.x - 1, 1.6, -14); cam.lookAt(rb.min.x + 6.7, 1.8, -34); }
+else if (shot === 'trailerclose') { cam.position.set(rb.min.x + 9.5, 1.5, -20); cam.lookAt(rb.min.x + 6.7, 1.3, -27); }
+else if (shot === 'trailer3q') { cam.position.set(rb.max.x + 3, 2.2, -54); cam.lookAt(rb.min.x + 6.7, 1.5, -36); }
+else if (shot === 'median') { cam.position.set(rb.min.x + 1.6, 1.4, 2); cam.lookAt(rb.min.x - 0.3, 3, -30); }
+else if (shot === 'mile') { cam.position.set(rb.max.x - 0.5, 1.4, -16); cam.lookAt(rb.max.x + 2.2, 1.6, -22); }
 else if (shot === 'asphalt') { cam.position.set(4, 0.6, 1.2); cam.lookAt(4.5, -0.1, -1.6); }
 setTimeout(() => { renderer.render(scene, cam); document.title = 'ready'; }, 2500);
 </script></body></html>

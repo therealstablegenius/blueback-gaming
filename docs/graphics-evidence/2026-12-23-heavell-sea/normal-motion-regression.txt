@@ -1,0 +1,7 @@
+home {"calls":1,"paused":false,"stage":0}
+street {"calls":1,"paused":false,"stage":1}
+nave {"calls":1,"paused":false,"stage":0}
+sea {"calls":1,"paused":false,"stage":0}
+sea-down {"calls":1,"paused":false,"stage":0}
+sea-tell {"calls":1,"paused":false,"stage":0}
+heavell visual OK

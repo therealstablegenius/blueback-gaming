@@ -5,7 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>START YO DIESEL · Truck It Up! in 3D // BLUEBACK 3D ENGINE</title>
 <meta name="description" content="The online 3D version of the Truck It Up! board game: roll, take the broker's call, drive your 18-wheeler around the board and back it into the dock. First to a million wins.">
+<link rel="manifest" href="diesel.webmanifest">
+<meta name="theme-color" content="#0b0d14">
+<link rel="icon" type="image/png" href="diesel-icon-192.png">
+<link rel="apple-touch-icon" href="diesel-icon-192.png">
 <link rel="stylesheet" href="diesel.css">
+<link rel="stylesheet" href="phone-hud.css">
 </head>
 <body>
 <div id="stage"></div>
@@ -21,7 +26,7 @@
     <label>Docking: <select id="sd-dock"><option value="me">I back it in</option><option value="yard">Yard dog can help (Y)</option></select></label>
   </div>
   <button type="button" id="sd-start" class="sd-btn gold">START YO DIESEL ▸</button>
-  <p class="sd-fine"><span id="sd-record"></span> Everyone plays on this device: pass it between human drivers or fill seats with AI drivers. Your deliveries and wins pay AfroKoin (AFK) play credits into your Blueback save. <a href="/casino-floor/">Hallway</a> · <a href="/manual#diesel">Manual</a> · <a href="/privacy/start-yo-diesel">Privacy</a></p>
+  <p class="sd-fine"><span id="sd-record"></span> Everyone plays on this device: pass it between human drivers or fill seats with AI drivers. Your deliveries and wins earn play credits. They have no cash value. <a href="/casino-floor/">Hallway</a> · <a href="/manual#diesel">Manual</a> · <a href="/privacy/start-yo-diesel">Privacy</a></p>
 </div>
 
 <div id="sd-hud" hidden>
@@ -43,11 +48,13 @@
     <div id="sd-dockinfo" class="sd-nav sd-dock"></div>
     <div id="sd-speedwarn" class="sd-warn" hidden>SLOW DOWN — 65 MPH</div>
     <div class="sd-help">W gas · S / Space brake · A D steer · R reverse · E engine brake · Q auto/manual (Shift/Ctrl) · J highway autopilot · Y yard dog · V camera · P parking brake · drag to look</div>
-    <div class="sd-touch" aria-hidden="true"><button type="button" data-t="left">◀</button><button type="button" data-t="right">▶</button><button type="button" data-t="brake">BRAKE</button><button type="button" data-t="gas">GAS</button><button type="button" data-k="KeyR">R</button><button type="button" data-k="KeyJ">AUTO</button><button type="button" data-k="KeyY">YARD</button><button type="button" data-k="KeyV">CAM</button></div>
+    <div class="sd-touch" role="group" aria-label="Truck driving controls"><button type="button" data-t="left" aria-label="Steer left">◀</button><button type="button" data-t="right" aria-label="Steer right">▶</button><button type="button" data-t="brake" aria-label="Brake">BRAKE</button><button type="button" data-t="gas" aria-label="Accelerate">GAS</button><button type="button" data-k="KeyR" aria-label="Reverse or drive">R</button><button type="button" data-k="KeyJ" aria-label="Highway autopilot">AUTO</button><button type="button" data-k="KeyY" aria-label="Yard dog">YARD</button><button type="button" data-k="KeyV" aria-label="Switch camera">CAM</button></div>
   </div>
 </div>
 <div id="sd-over" class="sd-panel" hidden><h2 id="sd-over-title"></h2><p id="sd-over-text"></p><button type="button" id="sd-again" class="sd-btn gold">New game ▸</button></div>
 <div id="sd-toast" class="sd-toast" role="status" hidden></div>
 <script type="module" src="diesel.js"></script>
+<script type="module" src="phone-hud.js"></script>
+<script type="module" src="diesel-pwa.js"></script>
 </body>
 </html>

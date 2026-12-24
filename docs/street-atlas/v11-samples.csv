@@ -1,0 +1,6 @@
+city,street_key,street,source_ids,samples,candidate_correct,candidate_blocked,status
+ldn,ldn-abingdon_st,Abingdon Street,B65907D7-2EE4-435C-A9C4-8C46AABFF24F,45,45,0,OS Open Roads A-road centerline clipped to existing boundary; flat game elevation and approximate width
+ldn,ldn-whites_grounds,White's Grounds,B25F1564-1899-496C-8B55-23C8DBD1BB99 | E7EF48AF-36E7-4BEF-A1EE-3C9A4717166F | 9F500AB5-0CC5-4339-A73B-5B1382C5E45D,80,80,0,OS Open Roads local-road centerlines; flat game elevation and approximate width
+ldn,ldn-st_mary_axe,St Mary Axe,4066358 | 835357444 | 1054959908 | 1138013448 | 1138013453,75,75,0,Existing OSM geometry with City of London and OS-backed display spelling
+ldn,ldn-dibdin_row,Dibdin Row,23486238,30,30,0,Existing OSM geometry with Southwark and OS-backed name correction
+ldn,ldn-kings_bench_st,King's Bench Street,4255669 | 4255670,20,20,0,Existing OSM geometry with Southwark and OS-backed punctuation

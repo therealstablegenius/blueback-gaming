@@ -1,0 +1,29 @@
+#crew{margin-left:auto}#crew+#map{margin-left:0}
+#crew-room{width:min(435px,94vw);max-height:90dvh;overflow:auto;padding:clamp(15px,4vw,27px);color:var(--cream);background:#0a151e;border:1px solid #537076;border-top:3px solid var(--aqua);border-radius:6px;box-shadow:0 16px 70px #030509b3}
+#crew-room::backdrop{background:#040811cb}
+#crew-room h2{margin:0;font:900 27px/1 Arial;letter-spacing:-.05em}
+.crew-row{display:flex;align-items:center;justify-content:space-between;gap:7px;margin:6px 0}
+#crew-room input{font:16px var(--mono);min-width:0;flex:1;background:#060e14;border:1px solid #69828a;color:var(--cream);padding:9px;border-radius:4px;min-height:43px}
+#crew-code{text-transform:uppercase;letter-spacing:.18em}
+#crew-room input:focus-visible{outline:2px solid var(--aqua)}
+#crew-room form,.crew-help{margin-top:18px;border-top:1px solid #30444f;padding-top:16px;font:14px/1.38 Arial;color:#d8e2eb}
+#crew-room strong,.crew-band,#crew-room [role=status],#crew-team{font:700 13px/1.5 var(--mono);color:var(--aqua)}
+#crew-room strong,#crew-room b{color:var(--amber)}
+#crew-room [role=status]:empty{display:none}
+#crew-team,#crew-peers{white-space:pre}
+#crew-bar{position:fixed;right:var(--pad);top:max(78px,calc(env(safe-area-inset-top) + 55px));display:flex;align-items:center;gap:6px;background:#06121bdb;border-left:2px solid var(--aqua);padding-left:8px;color:#e6fef9;font:700 12px/1.4 var(--mono)}
+#crew-bar button{color:var(--aqua);padding:7px;min-height:45px}
+#crew-bar button:disabled{color:#acc4c8}
+#hud:has(#crew-bar:not([hidden])){filter:none;text-shadow:0 1px 3px #020710}
+@media(max-width:850px){header .station{display:none}}
+@media(max-width:760px) and (min-height:521px){
+#crew-bar{position:static;width:max-content;margin:6px 0 0 auto;font-size:11px}
+}
+@media(max-height:520px){#crew-bar{top:52px;font-size:10px}}
+@media(max-width:590px){
+header{gap:4px}header button{font-size:11px;padding:6px;min-height:39px}
+header .brand{font-size:10px;letter-spacing:.05em;gap:3px}
+#crew-bar{font-size:10px}
+}
+@media(max-width:400px){header .brand{font-size:0;gap:0;min-width:28px}header #crew{margin-left:auto}}
+@media(max-width:350px){header button{padding:5px 4px}header .brand{min-width:20px}}

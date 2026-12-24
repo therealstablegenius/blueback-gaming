@@ -17,7 +17,7 @@ export const AUCTION_MS = 10 * 60_000;
 export const RANSOM_AFK = 500;
 const CHARACTERS = ['marcus', 'elena', 'devon', 'tasha'];
 const EVENTS = ['task', 'awake', 'claimed', 'escaped', 'free', 'sentinel', 'jammed'];
-const GRID_M = 3000;
+const GRID_M = 3000, KC_M = 36000; // Kansas City is the whole city map (kc-live.js); other cities are their mission corridor
 // One live grid per city (same Soul-Ledger): runners only see, rescue and get hunted by runners in their own city.
 export const TRUTH_CITIES = ['kc', 'stl', 'como', 'jc', 'sky', 'train', 'heist', 'prospect', 'ldn'];
 // Worlds where players gather in crews under a four-letter code (positions and crew messages stay in the crew).
@@ -283,7 +283,7 @@ export class TruthAveHub {
   const save = () => s.serializeAttachment(r);
   if (m.t === 'pos') {
    if (now - r.lastPos < 90) return;
-   const sky = cityOf(r) === 'sky', x = num(m.x, sky ? SKY_M : GRID_M), y = num(m.y, sky ? SKY_ALT : 200), z = num(m.z, sky ? SKY_M : GRID_M), yaw = num(m.yaw, 50), sp = num(m.s, sky ? 200 : 60), k = typeof m.k === 'number' && Number.isInteger(m.k) && m.k >= 0 && m.k <= 9 ? m.k : null;
+   const sky = cityOf(r) === 'sky', x = num(m.x, sky ? SKY_M : cityOf(r) === 'kc' ? KC_M : GRID_M), y = num(m.y, sky ? SKY_ALT : 200), z = num(m.z, sky ? SKY_M : cityOf(r) === 'kc' ? KC_M : GRID_M), yaw = num(m.yaw, 50), sp = num(m.s, sky ? 200 : 60), k = typeof m.k === 'number' && Number.isInteger(m.k) && m.k >= 0 && m.k <= 9 ? m.k : null;
    if (x === null || y === null || z === null || yaw === null || sp === null || k === null) return;
    Object.assign(r, {x, y, z, yaw, s: sp, k, b: r.role === 'howard' ? false : m.b === true, lastPos: now}); save();
    const posMsg = {t: 'pos', id: r.id, x, y, z, yaw, s: sp, k, b: r.b};
@@ -342,7 +342,7 @@ export class TruthAveHub {
   } else if (m.t === 'ping') {
    // Map pin: "here" / "follow me" / "danger" at a spot.
    if (now - (r.lastPing || 0) < 2500) return;
-   const sky = cityOf(r) === 'sky', x = num(m.x, sky ? SKY_M : GRID_M), z = num(m.z, sky ? SKY_M : GRID_M), kind = ['here', 'danger', 'meet', 'help'].includes(m.kind) ? m.kind : 'here';
+   const sky = cityOf(r) === 'sky', x = num(m.x, sky ? SKY_M : cityOf(r) === 'kc' ? KC_M : GRID_M), z = num(m.z, sky ? SKY_M : cityOf(r) === 'kc' ? KC_M : GRID_M), kind = ['here', 'danger', 'meet', 'help'].includes(m.kind) ? m.kind : 'here';
    if (x === null || z === null) return;
    r.lastPing = now; save();
    this.broadcast(s, {t: 'ping', id: r.id, name: r.name, x, z, kind});

@@ -49,7 +49,7 @@ export function createVoices() {
   }
   return {
     get on() { return !off && !!synth; },
-    toggle() { off = !off; try { localStorage.setItem(KEY, off ? '1' : '0'); } catch { /* */ } if (off) synth?.cancel(); return !off; },
+    toggle() { off = !off; try { localStorage.setItem(KEY, off ? '1' : '0'); } catch { /* */ } if (off) synth?.cancel(); globalThis.BBNarrator?.set(!off); return !off; },
     /** Say a line as a character. urgent cuts in front of whatever is playing. */
     /** Call inside a tap or click: phones only allow speech that starts from one. */
     unlock() { if (!synth || off || unlocked) return; unlocked = true; try { synth.cancel(); const u = new SpeechSynthesisUtterance(' '); u.volume = 0; synth.speak(u); } catch { /* */ } }, // once: later taps never cut anybody off

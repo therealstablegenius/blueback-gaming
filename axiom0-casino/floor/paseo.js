@@ -10,7 +10,9 @@
  *  Tech N9ne — "The P.A.S.E.O." on the cruise (official upload). GPS: every metre maps back to real lat/lon.
  *  Howard keeps his mole on the right side of his face. AFK are Blueback test tokens.
  */
+import { campaign, sign as campaignSign } from './bb-campaign.js';
 import * as THREE from './three.module.js';
+import {roadsideInstances,paseoFacadeTextures,paseoFacadeTier,paseoFacadeGeometry,paseoCrownGeometry} from './paseo-render.js';
 import { LEGS, toWorld, toLatLon, swoonStep, howardSpeed, dateReply, MOVES, HOWARD_MOVES, FIGHT_TAUNTS, fightSpec, resolveHit, datePay, STOP_SPEED, STOP_RADIUS, STOP_HOLD, RIDES, rideById, trafficKind } from './paseo-core.js';
 import { buildHuman, buildHoward, buildRunner, animateHuman } from './truth-ave-humans.js';
 import { createCopilot } from './ez-copilot.js';
@@ -18,7 +20,8 @@ import { createJukebox } from './bb-music.js';
 import { createKCSky } from './kc-sky.js';
 import { creditWorldJob, SAVE_KEY } from './prospect-core.js';
 import { createMansion } from './paseo-mansion.js';
-import { makeVehicle } from './kc-vehicles.js';
+import { makeVehicle, seated } from './kc-vehicles.js';
+import { pickEveryday } from './motor-pool.js';
 import { createVoices } from './voices.js';
 import { createRecord } from './run-record.js';
 const record = createRecord({ game: 'Date Night on the Paseo', state: () => [run, { s: you.s, d: you.d, rel: you.rel, v: you.v, crash: you.crash }], playing: () => run.mode !== 'intro' && run.mode !== 'end' }); // counted time, full-state hash, SHA-256 seals
@@ -27,6 +30,7 @@ const voices = createVoices();
 const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
 const coarse = matchMedia('(pointer: coarse)').matches || params.has('touch');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const loadSave = () => { try { return JSON.parse(localStorage.getItem(SAVE_KEY) || '{}'); } catch { return {}; } };
 const patchSave = (fn) => { const v = loadSave(); fn(v); try { localStorage.setItem(SAVE_KEY, JSON.stringify(v)); } catch { /* */ } return v; };
 const paseoOf = (s) => (s.paseo ||= { runs: 0, wins: 0, babies: 0, fightsWon: 0, best: 0 });
@@ -37,7 +41,7 @@ let jukebox = null;
 
 /* ---------------- renderer, scene, the KC sky ---------------- */
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 1.5)); renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1; renderer.shadowMap.enabled = true;
+renderer.setPixelRatio(Math.min(devicePixelRatio, coarse ? 1.25 : 1.5)); renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1; renderer.shadowMap.enabled = true;
 $('stage').append(renderer.domElement);
 const scene = new THREE.Scene(); scene.background = new THREE.Color(0x0a1020); scene.fog = new THREE.Fog(0x0a1020, 40, 700);
 const camera = new THREE.PerspectiveCamera(62, innerWidth / innerHeight, 0.1, 2000);
@@ -46,7 +50,7 @@ addEventListener('resize', resize);
 const hemi = new THREE.HemisphereLight(0xcfe0f2, 0x2a2418, 1.0); scene.add(hemi);
 const sun = new THREE.DirectionalLight(0xfff0d8, 2.4); sun.position.set(-200, 300, 120); sun.castShadow = true; sun.shadow.mapSize.set(1024, 1024); Object.assign(sun.shadow.camera, { left: -60, right: 60, top: 60, bottom: -60, far: 900 }); scene.add(sun, sun.target);
 let night = false, ready = false;
-const sky = createKCSky(THREE, { scene, sun, hemi, onChange: (s) => { night = s.night; if (ready) nightLights(); } });
+const sky = createKCSky(THREE, { scene, sun, hemi, onChange: (s) => { night = s.night; if (ready) nightLights(); const far=Math.min(2000,s.look.fogFar+120); if(camera.far!==far){camera.far=far;camera.updateProjectionMatrix();} } });
 night = sky.state.night;
 
 const canvasTex = (w, h, draw, rep = [1, 1]) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep[0], rep[1]); t.anisotropy = 8; return t; };
@@ -74,45 +78,68 @@ const legOf = (s) => STOPS.findIndex((e) => s <= e + 5);
 /* ---------------- the city along the road ---------------- */
 const world = new THREE.Group(); scene.add(world);
 { // ground, road ribbon, lane paint, curbs and sidewalks
-  const grass = new THREE.Mesh(new THREE.PlaneGeometry(9000, 9000), M(0x2f3a24, { roughness: 1 })); grass.rotation.x = -Math.PI / 2; grass.position.y = -0.05; grass.receiveShadow = true; world.add(grass);
+  const grass = new THREE.Mesh(new THREE.PlaneGeometry(9000, 9000), M(0x2f3a24, { roughness: 1 })); grass.rotation.x = -Math.PI / 2; grass.position.y = -0.05; grass.receiveShadow = true; grass.material.depthWrite = false; grass.renderOrder = -2; world.add(grass);
   const asphalt = new THREE.MeshStandardMaterial({ map: canvasTex(512, 512, (x, w, h) => { x.fillStyle = '#2b2c30'; x.fillRect(0, 0, w, h); for (let k = 0; k < 16000; k++) { x.fillStyle = `rgba(${Math.random() < 0.5 ? '255,255,255' : '0,0,0'},${Math.random() * 0.07})`; x.fillRect(Math.random() * w, Math.random() * h, 2, 2); } }), roughness: 0.92 });
-  const ribbon = (d0, d1, y, mat, vRep = 0.05) => { const pos = [], uv = [], idx = []; for (let i = 0; i < NS; i++) { const a = pose(i * STEP, d0), b = pose(i * STEP, d1); pos.push(a.x, y, a.z, b.x, y, b.z); uv.push(0, i * STEP * vRep, 1, i * STEP * vRep); if (i) { const q = i * 2; idx.push(q - 2, q, q - 1, q - 1, q, q + 1); } } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals(); const m = new THREE.Mesh(g, mat); m.receiveShadow = true; world.add(m); return m; };
+  // Fixed route sample positions/UVs, split into terrain bands; neighbours share
+  // the same endpoints. No collision or GPS coordinates change.
+  const ribbon = (d0,d1,y,mat,vRep=.05) => {
+    const stride=Math.round(400/STEP);
+    for(let start=0;start<NS-1;start+=stride){
+      const end=Math.min(start+stride,NS-1),pos=[],uv=[],idx=[];
+      for(let i=start;i<=end;i++){
+        const a=pose(i*STEP,d0),b=pose(i*STEP,d1);
+        pos.push(a.x,y,a.z,b.x,y,b.z);uv.push(0,i*STEP*vRep,1,i*STEP*vRep);
+        if(i>start){const q=(i-start)*2;idx.push(q-2,q,q-1,q-1,q,q+1);}
+      }
+      const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();g.computeBoundingSphere();
+      const m=new THREE.Mesh(g,mat);m.receiveShadow=true;world.add(m);
+    }
+  };
   ribbon(HALF, -HALF, 0.01, asphalt, 0.08);
-  const yellow = new THREE.MeshBasicMaterial({ color: 0xf2c94c }), white = new THREE.MeshBasicMaterial({ color: 0xe5e7eb });
+  const roadPaint = { polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 };
+  const yellow = new THREE.MeshBasicMaterial({ color: 0xf2c94c, ...roadPaint }), white = new THREE.MeshBasicMaterial({ color: 0xe5e7eb, ...roadPaint });
   ribbon(0.28, 0.12, 0.025, yellow); ribbon(-0.12, -0.28, 0.025, yellow);
   const dash = canvasTex(8, 64, (x, w, h) => { x.clearRect(0, 0, w, h); x.fillStyle = '#e5e7eb'; x.fillRect(0, 0, w, h * 0.45); });
-  for (const d of [3.9, -3.9]) ribbon(d + 0.08, d - 0.08, 0.025, new THREE.MeshBasicMaterial({ map: dash, transparent: true, alphaTest: 0.5 }), 0.11);
-  for (const d of [HALF, -HALF]) ribbon(d + 0.1 * Math.sign(d), d - 0.1 * Math.sign(d), 0.03, white);
-  const walk = M(0x8f8c84, { roughness: 0.9 }); ribbon(HALF + 4.5, HALF + 0.2, 0.16, walk); ribbon(-HALF - 0.2, -HALF - 4.5, 0.16, walk);
+  for (const d of [3.9, -3.9]) ribbon(d + 0.08, d - 0.08, 0.025, new THREE.MeshBasicMaterial({ map: dash, alphaTest: 0.5, ...roadPaint }), 0.11);
+  for (const d of [HALF, -HALF]) ribbon(d + 0.1, d - 0.1, 0.03, white);
+  const paving = canvasTex(256,256,(x,w,h)=>{
+    x.fillStyle='#a29d93';x.fillRect(0,0,w,h);
+    for(let r=0;r<6;r++)for(let c=0;c<4;c++){
+      const a=c*w/4,b=r*h/6;
+      x.fillStyle=`rgba(65,58,49,${.018+((r*13+c*7)%9)*.012})`;x.fillRect(a+1,b+1,w/4-2,h/6-2);
+      x.fillStyle='#817e77';x.fillRect(a,b,w/4,1.4);x.fillRect(a,b,1.4,h/6);
+    }
+  });
+  const walk = M(0xffffff, { map:paving, roughness: 0.9 }); ribbon(HALF + 4.5, HALF + 0.2, 0.16, walk, .1); ribbon(-HALF - 0.2, -HALF - 4.5, 0.16, walk, .1);
 }
 // buildings: instanced blocks both sides, character by leg (Paseo homes, Troost / Main storefronts, downtown towers)
-const winDay = canvasTex(256, 256, (x, w, h) => { x.fillStyle = '#8a6a55'; x.fillRect(0, 0, w, h); for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) { x.fillStyle = '#1b2430'; x.fillRect(c * 64 + 12, r * 64 + 12, 40, 44); } });
-const winNight = canvasTex(256, 256, (x, w, h) => { x.fillStyle = '#3a2c24'; x.fillRect(0, 0, w, h); for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) { x.fillStyle = (r * 5 + c * 3) % 7 < 3 ? '#ffd58a' : '#141a22'; x.fillRect(c * 64 + 12, r * 64 + 12, 40, 44); } });
-const bldMat = new THREE.MeshStandardMaterial({ map: winDay, roughness: 0.85, emissiveMap: winNight, emissive: 0x000000 });
+const bldMat = new THREE.MeshStandardMaterial({ ...paseoFacadeTextures(coarse ? 512 : 1024, renderer.capabilities.getMaxAnisotropy()), roughness: 0.85, emissive: 0x000000 });
 const zoneQuiet = (s) => STOPS.some((e) => Math.abs(s - e) < 55) || s < 45;
 {
-  const dummy = new THREE.Object3D(), list = [];
+  const list = [];
   for (let s = 10; s < TOTAL - 10; s += 13) for (const side of [1, -1]) {
     if (zoneQuiet(s)) continue; const leg = legOf(s), seed = Math.sin(s * 12.9898 + side * 78.233) * 43758.5453, r = seed - Math.floor(seed), r2 = (r * 7.31) % 1;
     const nearDown = leg === 2 && s > STOPS[1] + (STOPS[2] - STOPS[1]) * 0.7;
     const w = 9 + r * 5, d = 10 + r2 * 6, h = leg === 0 ? 6 + r * 6 : nearDown ? 22 + r * 55 : 8 + r * 16;
     list.push({ s, side, w, d, h, c: new THREE.Color().setHSL(0.06 + r2 * 0.05, 0.25, 0.42 + r * 0.25) });
   }
-  const inst = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), bldMat, list.length); inst.receiveShadow = true;
-  list.forEach((b, i) => { const p = pose(b.s, b.side * (HALF + 5.2 + b.d / 2)), t = tanAt(b.s); dummy.position.set(p.x, b.h / 2, p.z); dummy.rotation.set(0, Math.atan2(t.x, t.z), 0); dummy.scale.set(b.w, b.h, b.d); dummy.updateMatrix(); inst.setMatrixAt(i, dummy.matrix); inst.setColorAt(i, b.c); });
-  world.add(inst);
-  // The Paseo: boulevard trees on both sides
-  const trees = []; for (let s = 20; s < STOPS[0] - 50; s += 11) for (const side of [1, -1]) trees.push(pose(s, side * (HALF + 2.6)));
-  const trunk = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.18, 0.24, 3.2, 6), M(0x4a3523), trees.length), crown = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(2.3, 0), M(0x2f5a2a, { roughness: 1, flatShading: true }), trees.length);
-  trees.forEach((p, i) => { dummy.rotation.set(0, i, 0); dummy.scale.set(1, 1, 1); dummy.position.set(p.x, 1.6, p.z); dummy.updateMatrix(); trunk.setMatrixAt(i, dummy.matrix); dummy.position.set(p.x, 4.2, p.z); dummy.scale.set(1, 1.2, 1); dummy.updateMatrix(); crown.setMatrixAt(i, dummy.matrix); });
-  crown.castShadow = true; world.add(trunk, crown);
+  for(let tier=0;tier<3;tier++)roadsideInstances(world,paseoFacadeGeometry(tier),bldMat,list.filter(b=>paseoFacadeTier(b.h)===tier),(b,dummy,mesh,i)=>{
+    const p=pose(b.s,b.side*(HALF+5.2+b.d/2)), t=tanAt(b.s);
+    dummy.position.set(p.x,b.h/2,p.z);dummy.rotation.set(0,Math.atan2(t.x,t.z),0);dummy.scale.set(b.w,b.h,b.d);mesh.setColorAt(i,b.c);
+  },{receiveShadow:true});
+  // Keep all source positions and scales; chunk the trees for camera and shadow culling.
+  const trees = []; for (let s = 20; s < STOPS[0] - 50; s += 11) for (const side of [1, -1]) trees.push({s,p:pose(s,side*(HALF+2.6)),i:trees.length});
+  roadsideInstances(world,new THREE.CylinderGeometry(.18,.24,3.2,6),M(0x4a3523),trees,({p,i},d)=>{d.rotation.y=i;d.position.set(p.x,1.6,p.z);});
+  roadsideInstances(world,paseoCrownGeometry(coarse),M(0x386238,{roughness:1}),trees,({p,i},d,mesh,k)=>{d.rotation.y=i;d.position.set(p.x,4.2,p.z);d.scale.set(1,1.2,1);mesh.setColorAt(k,new THREE.Color().setRGB(.83+(i%5)*.035,.9+(i%7)*.014,.8+(i%3)*.045));},{castShadow:true});
 }
 // streetlights: instanced poles; a pool of real lights follows you down the road at night
 const lampS = []; for (let s = 15; s < TOTAL; s += 32) lampS.push(s);
 const lampHeads = new THREE.MeshStandardMaterial({ color: 0x222222, emissive: 0xffd9a0, emissiveIntensity: 0 });
-{ const dummy = new THREE.Object3D(), poles = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.12, 0.16, 8, 6), M(0x3a3f47, { metalness: 0.6 }), lampS.length * 2), heads = new THREE.InstancedMesh(new THREE.BoxGeometry(0.6, 0.2, 1.0), lampHeads, lampS.length * 2); let k = 0;
-  for (const s of lampS) for (const side of [1, -1]) { const p = pose(s, side * (HALF + 0.8)), n = norAt(s); dummy.rotation.set(0, 0, 0); dummy.scale.set(1, 1, 1); dummy.position.set(p.x, 4, p.z); dummy.updateMatrix(); poles.setMatrixAt(k, dummy.matrix); dummy.position.set(p.x - n.x * side * 1.4, 7.9, p.z - n.z * side * 1.4); dummy.updateMatrix(); heads.setMatrixAt(k, dummy.matrix); k++; }
-  world.add(poles, heads); }
+{
+  const lamps=[];for(const s of lampS)for(const side of [1,-1])lamps.push({s,side,p:pose(s,side*(HALF+.8)),n:norAt(s)});
+  roadsideInstances(world,new THREE.CylinderGeometry(.12,.16,8,6),M(0x3a3f47,{metalness:.6}),lamps,({p},d)=>d.position.set(p.x,4,p.z));
+  roadsideInstances(world,new THREE.BoxGeometry(.6,.2,1),lampHeads,lamps,({p,n,side},d)=>d.position.set(p.x-n.x*side*1.4,7.9,p.z-n.z*side*1.4));
+}
 const lampPool = Array.from({ length: 4 }, () => { const l = new THREE.PointLight(0xffc98a, 0, 26, 1.5); scene.add(l); return l; });
 function nightLights() { bldMat.emissive.setHex(night ? 0xffffff : 0x000000); bldMat.emissiveIntensity = night ? 0.75 : 0; lampHeads.emissiveIntensity = night ? 3 : 0; for (const v of vehicles) for (const m of v.lights || []) m.material.emissiveIntensity = night ? 2.5 : 0.2; }
 
@@ -169,20 +196,22 @@ const save0 = loadSave();
 let RIDE = rideById(params.get('ride') || paseoOf(save0).ride || (save0.prospect && save0.prospect.car) || '280zx');
 const her = () => buildHuman({ height: 1.68, build: 'lean', skin: 0x8a5a3c, top: 0x9f1239, jacket: 0x9f1239, legs: 0x9f1239, shoes: 0x111111, hair: 0x120d0a });
 const HER_NAME = 'Simone';
+const aeroIn = { gas: false, brake: false };
 const you = { s: 4, d: 4.2, rel: 0, v: 0, car: null, driverMan: null, date: null, crash: 0 };
 function buildYourRide() {
   if (you.car) scene.remove(you.car);
-  you.car = makeVehicle(RIDE.kind, RIDE.color, RIDE.trim || 0xd4a54a); scene.add(you.car); vehicles.push({ g: you.car, lights: you.car.userData.lights });
+  you.car = makeVehicle(RIDE.model || RIDE.kind, RIDE.color, RIDE.trim || 0xd4a54a, { open: true }); scene.add(you.car); vehicles.push({ g: you.car, lights: you.car.userData.lights });
   you.driverMan = buildRunner('marcus'); seatIn(you.car, you.driverMan, 'driver', 0.92); you.date = her(); seatIn(you.car, you.date, 'seat', 0.92); nightLights();
 }
-const howard = { s: -260, d: 0, v: 0, car: makeVehicle('coupe', 0x0b0b0e, 0xd4a54a), man: buildHoward(), lean: 0 };
+const howard = { s: -260, d: 0, v: 0, car: makeVehicle('coupe', 0x0b0b0e, 0xd4a54a, { open: true }), man: buildHoward(), lean: 0 };
 seatIn(howard.car, howard.man, 'driver', 0.92); scene.add(howard.car); vehicles.push({ g: howard.car, lights: howard.car.userData.lights });
-{ const plate = sign('SECTION8', 0.9, 0.22, '#111', '#f5f5f5', 'monospace'); plate.position.set(0, 0.55, -2.32); plate.rotation.y = Math.PI; howard.car.add(plate); }
+{ const end = (NS - 1) * STEP; for (let s = 90, k = 0; s < end - 60; s += 260, k++) { const side = k % 2 ? 1 : -1, g = lm(s, side, HALF + 3.1), b = campaignSign({ kind: k % 4 === 1 ? 'screen' : 'board', w: 4.4, up: s < STOPS[0] ? 6.9 : 4.6, k, both: true }); b.rotation.y = side * -0.95; g.add(b); } campaign.camera = camera; } // campaign boards along the drive
+{ const plate = sign('SECTION8', 0.9, 0.22, '#111', '#f5f5f5', 'monospace'); plate.position.set(0, 0.6, -2.525); plate.rotation.y = Math.PI; howard.car.add(plate); }
 
 // traffic: both directions, the mix from paseo-core (cars, bikes, semis, city buses)
 const traffic = [];
 const carColors = [0x111827, 0xe5e7eb, 0x7f1d1d, 0x1e3a8a, 0x6b7280, 0x14532d, 0xa16207, 0x334155, 0x581c87];
-for (let k = 0; k < 26; k++) { const kind = trafficKind(Math.random()), vk = kind === 'car' ? ['coupe', 'fastback', 'suv'][k % 3] : kind; const g = makeVehicle(vk, carColors[k % carColors.length]); scene.add(g); vehicles.push({ g, lights: g.userData.lights }); const dir = k % 3 === 0 ? -1 : 1; traffic.push({ g, dir, s: 60 + k * 70, d: dir > 0 ? (k % 2 ? 2.0 : 5.9) : (k % 2 ? -2.0 : -5.9), v: (vk === 'semi' || vk === 'bus' ? 12 : vk === 'bike' ? 19 : 15) + Math.random() * 4, L: g.userData.L, W: g.userData.W }); }
+for (let k = 0; k < 26; k++) { const kind = trafficKind(Math.random()), vk = kind === 'car' ? pickEveryday((k * 0.381) % 1) : kind; const g = makeVehicle(vk, carColors[k % carColors.length], undefined, { detail: !coarse }); scene.add(g); vehicles.push({ g, lights: g.userData.lights }); const dir = k % 3 === 0 ? -1 : 1; traffic.push({ g, dir, s: 60 + k * 70, d: dir > 0 ? (k % 2 ? 2.0 : 5.9) : (k % 2 ? -2.0 : -5.9), v: (vk === 'semi' || vk === 'bus' ? 12 : vk === 'bike' ? 19 : 15) + Math.random() * 4, L: g.userData.L, W: g.userData.W }); }
 
 /* ---------------- the HUD ---------------- */
 const run = { leg: 0, mode: 'intro', stopT: 0, swoon: { swoon: 0 }, peak: 0, fightsWon: 0, started: 0, capT: 0, stolenT: 0 };
@@ -216,6 +245,11 @@ buildYourRide();
 $('pd-go').addEventListener('click', () => { voices.unlock(); start(); });
 function start() {
   $('pd-intro').hidden = true; run.mode = 'drive'; run.started = performance.now(); patchSave((s) => { paseoOf(s).runs++; });
+  // Start on the chase-camera side of the vehicle. Interpolating from the
+  // showroom's front-facing camera could briefly pass through the body.
+  const fwd=tanAt(you.s), back=RIDE.kind==='semi'?22:RIDE.kind==='bike'?6.5:9, up=RIDE.kind==='semi'?7:3.4;
+  camPos.copy(pose(you.s,you.d)).addScaledVector(fwd,-back);camPos.y+=up;
+  camera.position.copy(camPos);camLook.copy(pose(you.s,you.d)).addScaledVector(fwd,8);camLook.y+=1.1;camera.lookAt(camLook);
   if (!jukebox) jukebox = createJukebox(); jukebox.warmUp(); const a = jukebox.play('paseo', 60); if (a) ez.dj?.(a.name);
   ez.show(true); setObjective(); caption('EZ', `Tech N9ne, "The P.A.S.E.O." Pick her up at the fountain and take The Paseo south. Howard's out tonight, ${sky.state.night ? 'and it\'s dark' : 'in broad daylight'}.`, 6000);
   setTimeout(() => caption(HER_NAME.toUpperCase(), 'You cleaned the car? Look at you. Let\'s ride.', 3200), 6200);
@@ -300,14 +334,15 @@ function loop(now) {
   sky.update(dt, camera);
   for (const j of jets) j.scale.y = 0.85 + 0.2 * Math.sin(tt * 5 + j.position.x);
   for (const b of plazaBoats) { b.b.position.x += b.v * b.dir * dt; if (Math.abs(b.b.position.x) > 75) b.dir *= -1; b.b.rotation.y = b.dir > 0 ? 0 : Math.PI; }
-  if (world.userData.lantern) world.userData.lantern.material.emissive.setHSL((tt * 0.05) % 1, 0.8, 0.55);
-  if (world.userData.screen) world.userData.screen.material.emissive.setHSL((tt * 0.11) % 1, 0.7, 0.45);
+  if (!reducedMotion.matches && world.userData.lantern) world.userData.lantern.material.emissive.setHSL((tt * 0.05) % 1, 0.8, 0.55);
+  if (!reducedMotion.matches && world.userData.screen) world.userData.screen.material.emissive.setHSL((tt * 0.11) % 1, 0.7, 0.45);
 
   const driving = run.mode === 'drive' || run.mode === 'intro';
   // you
   if (run.mode === 'drive') {
     const gas = (keys.has('KeyW') || keys.has('ArrowUp') ? 1 : 0) + tbtn.gas, brake = (keys.has('KeyS') || keys.has('ArrowDown') || keys.has('Space') ? 1 : 0) + tbtn.brake;
     const steer = ((keys.has('KeyD') || keys.has('ArrowRight') ? 1 : 0) + tbtn.right) - ((keys.has('KeyA') || keys.has('ArrowLeft') ? 1 : 0) + tbtn.left);
+    aeroIn.gas = !!gas; aeroIn.brake = !!brake;
     if (gas) you.v += RIDE.acc * (1 - you.v / RIDE.top) * dt; if (brake) you.v -= (you.v > 0.5 ? 16 : 4) * dt; if (!gas && !brake) you.v -= (0.6 + you.v * 0.012) * dt;
     you.v = clamp(you.v, -4, RIDE.top);
     you.rel += steer * RIDE.grip * dt * clamp(Math.abs(you.v) / 10, 0.25, 1.1); if (!steer) you.rel *= 1 - Math.min(1, dt * 1.6);
@@ -317,7 +352,8 @@ function loop(now) {
     you.s = clamp(you.s, 0, TOTAL - 2);
   }
   placeVehicle(you.car, you.s, you.d, you.rel);
-  if (RIDE.kind === 'bike') you.car.rotation.z = -you.rel * 0.6;
+  if (you.car.userData.aero) you.car.userData.aero.update(dt, { v: you.v, steer: -you.rel * 0.5, brake: aeroIn.brake ? 1 : 0, boost: aeroIn.gas && you.v > RIDE.top * 0.7, ridden: true, turn: -you.rel * 8.8 / Math.max(6, Math.abs(you.v)) });
+  else if (RIDE.kind === 'bike') you.car.rotation.z = -you.rel * 0.6;
   // traffic (and crashes)
   for (const c of traffic) {
     c.s += c.v * c.dir * dt;
@@ -344,6 +380,9 @@ function loop(now) {
     if (run.stolenT > 4.5) toMansion();
   }
   howard.lean = Math.max(0, howard.lean - dt * 0.4);
+  // A pursuer still behind the route origin has no visible car on the first
+  // metre. Keep the actual chase state untouched and reveal him on entry.
+  howard.car.visible = !driving || howard.s >= 0;
   placeVehicle(howard.car, clamp(howard.s, 0, TOTAL - 1), howard.d, 0);
   howard.man.rotation.y = -howard.lean * 0.9; howard.man.position.x = howard.car.userData.driver.x + howard.lean * 0.25;
   // lights follow you at night
@@ -354,11 +393,12 @@ function loop(now) {
     const g = you.car, fwd = tmp.set(Math.sin(g.rotation.y), 0, Math.cos(g.rotation.y)), back = RIDE.kind === 'semi' ? 22 : RIDE.kind === 'bike' ? 6.5 : 9, up = RIDE.kind === 'semi' ? 7 : 3.4;
     tmp2.copy(g.position).addScaledVector(fwd, -back); tmp2.y += up; if (run.mode === 'intro') { tmp2.copy(g.position).addScaledVector(fwd, 7).add(new THREE.Vector3(norAt(you.s).x * -5, 2.2, norAt(you.s).z * -5)); }
     camPos.lerp(tmp2, Math.min(1, dt * 4)); camera.position.copy(camPos); camLook.copy(g.position).addScaledVector(fwd, run.mode === 'intro' ? 0 : 8); camLook.y += 1.1; camera.lookAt(camLook);
-    camera.fov = lerp(camera.fov, 62 + Math.abs(you.v) * 0.22, dt * 2); camera.updateProjectionMatrix();
+    camera.fov = reducedMotion.matches ? 62 : lerp(camera.fov, 62 + Math.abs(you.v) * 0.22, dt * 2); camera.updateProjectionMatrix();
   }
   sun.position.set(camera.position.x - 120, 260, camera.position.z + 80); sun.target.position.copy(you.car.position);
   // the people in the cars
   animateHuman(you.driverMan, dt, 0, 0); animateHuman(you.date, dt, 0, Math.min(1, run.swoon.swoon / 100)); animateHuman(howard.man, dt, 0, 0);
+  { const bike = RIDE.kind === 'bike'; seated(you.driverMan, { driving: true, bike }); seated(you.date, { bike }); seated(howard.man, { driving: true }); if (howard.stolenDate) seated(howard.stolenDate); }
   // HUD
   if ((hudT -= dt) <= 0) {
     hudT = 0.1; const n = noteAt(you.s), ll = toLatLon(you.car.position.x, you.car.position.z), hll = toLatLon(howard.car.position.x, howard.car.position.z);

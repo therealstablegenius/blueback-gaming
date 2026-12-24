@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
+<title>IN THE MARGIN — Blueback Gaming</title>
+<meta name="description" content="In the Margin — a paranormal climbing mission game by Howard Rice. Climb the eight Mandingo Mountains. Write your name in the margin of the Ledger.">
+<link rel="stylesheet" href="css/style.css">
+<script>
+// Boot watchdog (plain script, runs even if the module engine fails to load):
+// captures the first page error and, if the 3D world has not rendered a frame
+// within 9 seconds of the game screen opening, says so on screen — so a black
+// screen always carries its own diagnosis.
+window.__marginLive = false;
+window.__marginErr = "";
+window.addEventListener("error", function (e) {
+  if (!window.__marginErr) window.__marginErr = "" + (e.message || "script error");
+}, true);
+window.addEventListener("unhandledrejection", function (e) {
+  if (!window.__marginErr) window.__marginErr = "async: " + ((e.reason && e.reason.message) || e.reason || "");
+});
+(function () {
+  var since = 0, shown = false;
+  setInterval(function () {
+    var g = document.getElementById("screen-game");
+    if (!g || !g.classList.contains("active") || window.__marginLive) { since = 0; return; }
+    if (!since) { since = Date.now(); return; }
+    if (!shown && Date.now() - since > 9000) {
+      shown = true;
+      var m = document.getElementById("hud-msg");
+      if (m) {
+        m.textContent = "⚠ The 3D world did not start on this device. " + (window.__marginErr ? "Error: " + window.__marginErr + " — " : "") + "Screenshot this for Ziggy.";
+        m.style.cssText = "font-size:17px;line-height:1.5;color:#ffd98a;background:rgba(20,8,8,.92);padding:14px;border:1px solid #c9962e;border-radius:10px;max-width:92vw;z-index:99;position:relative;";
+      }
+    }
+  }, 1000);
+})();
+</script>
+</head>
+<body>
+
+<!-- ============ LIBRARY HUB ============ -->
+<section id="screen-library" class="screen active">
+  <div class="library-bg" aria-hidden="true">
+    <div class="shelf shelf-l"></div><div class="shelf shelf-r"></div>
+    <div class="candle-glow"></div><div class="dust"></div>
+  </div>
+  <header class="lib-head">
+    <p class="kicker">BLUEBACK GAMING · HOWARD RICE MEDIA</p>
+    <h1>IN THE MARGIN</h1>
+    <p class="sub">The Library of the Keeper. Nine mountains. One Ledger. Every soul, written small.</p>
+    <p class="version mono">BUILD 1 · Story game — no money, no gambling. Progress saves on this device.</p>
+  </header>
+
+  <div class="ledger-motif" aria-hidden="true">
+    <div class="ledger-book"><span>THE<br>LEDGER</span></div>
+    <p class="mono fine">The Ledger transcribes every ascent. Nothing climbed is ever lost.</p>
+  </div>
+
+  <h2 class="board-title">THE MISSION BOARD — THE NINE MANDINGO MOUNTAINS</h2>
+  <p class="mono fine center" id="working-names-note"></p>
+  <div id="mission-board" class="board"></div>
+
+  <div id="leaderboard" class="leaderboard" hidden>
+    <h2 class="board-title">3-PEAK TRAVERSE — PERSONAL RECORDS</h2>
+    <ol id="leaderboard-list" class="mono"></ol>
+  </div>
+
+  <div class="lib-actions">
+    <button id="btn-music" class="btn btn-ghost" type="button">♪ MUSIC — EZMERELDA'S PICK, FROM TROOST</button>
+    <button id="btn-test-ledger" class="btn btn-ghost" type="button">DEV/TEST — open the Ledger page (test path only)</button>
+    <p class="mono fine center">The test path exists so the finale can be checked in Build 1.<br>The normal path opens only when all eight mountains are climbed.</p>
+  </div>
+  <footer class="lib-foot mono fine">IN THE MARGIN © Howard Rice Media · Blueback Gaming · Build 1. Mountains 1, 2 and 3 are open</footer>
+</section>
+
+<!-- ============ GAME (MOUNTAIN 1) ============ -->
+<section id="screen-game" class="screen">
+  <div id="gl-wrap"><canvas id="gl"></canvas></div>
+
+  <div id="hud" class="hud">
+    <div class="hud-top">
+      <div class="hud-box" id="hud-leg">LEG 1 · THE TRAIL</div>
+      <div class="hud-box mono" id="hud-objective">Reach Flag 1</div>
+      <button id="btn-gurus-way" class="hud-btn" type="button">GURU'S WAY: OFF</button>
+      <button id="btn-music-hud" class="hud-btn" type="button">♪ MUSIC</button>
+      <button id="btn-mute" class="hud-btn" type="button" aria-label="Mute">🔊</button>
+      <button id="btn-quit" class="hud-btn" type="button">✕ Library</button>
+    </div>
+
+    <div class="hud-telemetry mono" id="telemetry">
+      <div>ALTITUDE / VARIO <b id="t-elev">—</b></div>
+      <div>SLOPE / GRIP <b id="t-slope">—</b></div>
+      <div>WIND / SOLAR TIME <b id="t-wind">—</b></div>
+      <div>HEART <b id="t-hr">68 bpm</b></div>
+      <div>O₂ <b id="t-o2">94%</b></div>
+      <div>TEMP <b id="t-temp">8.0°C</b></div>
+      <div id="t-rope-row">ROPE <b id="t-rope">—</b></div>
+      <div>WX <b id="t-wx">CLEAR</b></div>
+      <div>TRIAL <b id="ui-timer">00:00.0</b></div>
+      <div>RECORDS <b id="ui-records">—</b></div>
+      <div>DRIVE <b id="t-drive">ON FOOT</b></div>
+    </div>
+
+    <canvas id="minimap" width="184" height="184" aria-label="Live topographical radar minimap"></canvas>
+
+    <div class="hud-bars">
+      <label>STAMINA <div class="bar"><i id="bar-stamina"></i></div></label>
+      <label id="grip-row">GRIP <div class="bar grip"><i id="bar-grip"></i></div></label>
+    </div>
+
+    <div id="hud-msg" class="hud-msg" role="status"></div>
+    <div id="gust-warn" class="gust-warn" hidden>⚠ GUST INCOMING — CROUCH TO BRACE</div>
+  </div>
+
+  <!-- touch controls -->
+  <div id="touch-ui">
+    <div id="joystick" aria-hidden="true"><div id="joy-knob"></div></div>
+    <div class="touch-btns">
+      <button class="tbtn" id="btn-run" type="button">RUN</button>
+      <button class="tbtn" id="btn-crouch" type="button">CROUCH</button>
+      <button class="tbtn" id="btn-act" type="button">ACT</button>
+      <button class="tbtn" id="btn-anchor" type="button">ANCHOR</button>
+      <button class="tbtn" id="btn-rest" type="button">REST</button>
+      <button class="tbtn" id="btn-drive" type="button">DRIVE</button>
+      <button class="tbtn" id="btn-fly" type="button">GLIDE</button>
+      <button class="tbtn" id="btn-rappel" type="button">RAPPEL</button>
+    </div>
+  </div>
+  <p class="keys-hint mono fine">Click the mountain to look with the mouse, Esc to let go · WASD move · SHIFT run/brace/brake · E / LMB grapple · F piton climb · G belay rappel · R release rope · V paraglider · T time-warp · Z flare · X updraft pulse · C adrenaline · TAB skills · SPACE jump / vault / kick-off · 1/2/3 sector warp · M mute · J jeep (drive the Mandingo Freeway — WASD drive, SPACE brake) · Q relic sense · B blade escape · N thrown blade · H queen bow (hold to draw, release to loose) · SPACE (airborne) queen wing glide · C (hold) soft-walk</p>
+</section>
+
+<!-- ============ GURU GATE MODAL ============ -->
+<div id="guru-modal" class="modal" hidden>
+  <div class="modal-card">
+    <img id="guru-portrait" src="assets/guru-portrait.webp" alt="Howard the Afro Guru, Keeper of the Ledger" width="300" height="375">
+    <h3>HOWARD THE AFRO GURU</h3>
+    <p class="mono fine">KEEPER OF THE LEDGER · HE DOES NOT LEAVE THE MOUNTAINS</p>
+    <p id="guru-line" class="guru-line"></p>
+    <button id="btn-guru-back" class="btn" type="button">Return to the Library</button>
+  </div>
+</div>
+
+<!-- ============ FINALE — THE LEDGER PAGE ============ -->
+<section id="screen-finale" class="screen">
+  <div class="ledger-page">
+    <p class="kicker">MOUNT MANDINGO · THE NINTH · THE LEDGER</p>
+    <h2>Write in the Margin</h2>
+    <p class="finale-intro">Your soul is already written here — it has been since before you climbed.
+    What is missing is your name beside it, and your plea in the margin: <em>why you should be spared.</em>
+    Write truly. The Keeper reads every word.</p>
+    <div id="finale-locked-note" class="mono fine" hidden></div>
+    <form id="ledger-form">
+      <label>YOUR NAME, IN THE MARGIN
+        <input id="ledger-name" maxlength="40" autocomplete="off" placeholder="Write your name…">
+      </label>
+      <label>YOUR PLEA — WHY YOU SHOULD BE SPARED
+        <textarea id="ledger-plea" rows="6" maxlength="1200" placeholder="Write in the margin…"></textarea>
+      </label>
+      <button class="btn" type="submit">Seal it in the Ledger</button>
+    </form>
+    <div id="ledger-saved" hidden>
+      <p class="saved-big">✒ Your soul is saved.</p>
+      <p id="ledger-saved-text"></p>
+      <p class="mono fine">It stays in the Ledger, on Mandingo Mountain. You may leave now — the mountains will remember the way you climbed.</p>
+    </div>
+    <button id="btn-finale-back" class="btn btn-ghost" type="button">← Back to the Library</button>
+  </div>
+</section>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

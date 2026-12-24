@@ -115,7 +115,11 @@ export class MachineCore{
   });
  }
  account(id:string){const a=this.one('SELECT * FROM accounts WHERE id=?',id);ensure(a,401,'Session not found');return a;}
+ /** Buckets hit by ordinary polling count in memory: one database write per poll used up the day's rows and took every table down (Dec 23, 2026).
+  *  Sign-in, new sessions, pairing, spins, oracle and admin limits stay in the database, so they survive the object going to sleep. */
+ polls=new Map<string,{start:number,n:number}>();
  limit(bucket:string,max:number){
+  if(/^(stage|account|arcade-user):/.test(bucket)){const t=NOW();if(this.polls.size>5000)for(const [k,v] of this.polls)if(t-v.start>=60)this.polls.delete(k);const p=this.polls.get(bucket);if(!p||t-p.start>=60){this.polls.set(bucket,{start:t,n:1});return;}ensure(p.n<max,429,'Rate limit reached');p.n++;return;}
   this.db.tx(()=>{const t=NOW();this.db.exec('DELETE FROM limits WHERE start<?',t-120);const row=this.one('SELECT * FROM limits WHERE bucket=?',bucket);if(!row||t-row.start>=60)this.db.exec('INSERT INTO limits VALUES(?,?,1) ON CONFLICT(bucket) DO UPDATE SET start=excluded.start,n=1',bucket,t);else{ensure(row.n<max,429,'Rate limit reached');this.db.exec('UPDATE limits SET n=n+1 WHERE bucket=?',bucket);}});
  }
  move(id:string,op:string,kind:string,delta:number,hold:number){

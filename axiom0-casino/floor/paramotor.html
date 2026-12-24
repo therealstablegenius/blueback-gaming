@@ -6,6 +6,7 @@
 <title>SKY RUN · Paramotor across Missouri // BLUEBACK 3D ENGINE</title>
 <meta name="description" content="Powered paragliding over real Missouri: fly Kansas City to St. Louis for sliders and back for barbecue, with real terrain, true GPS, fuel stops, a full trick list and the Missouri Air Patrol.">
 <link rel="stylesheet" href="paramotor.css">
+<link rel="stylesheet" href="phone-hud.css">
 </head>
 <body>
 <div id="stage"></div>
@@ -45,10 +46,10 @@
   <div id="pm-radio" class="pm-radio" hidden></div>
   <ol id="pm-tricks" class="pm-panel pm-tricks" hidden></ol>
   <div class="pm-bar"><button type="button" id="pm-gpx2" class="pm-btn">⤓ GPX</button><button type="button" id="pm-quit" class="pm-btn">End flight</button></div>
-  <div class="pm-touch" aria-hidden="true">
+  <div class="pm-touch" role="group" aria-label="Flight controls">
     <button type="button" data-hold="KeyA">◀ BRAKE</button><button type="button" data-hold="KeyS">FLARE</button><button type="button" data-hold="KeyD">BRAKE ▶</button>
     <button type="button" data-hold="KeyW">RUN / BAR</button><button type="button" data-hold="ShiftLeft">THR +</button><button type="button" data-hold="ControlLeft">THR −</button>
-    <button type="button" data-k="Digit1">WINGOVER</button><button type="button" data-k="Digit3">SAT</button><button type="button" data-k="KeyR">RESERVE</button><button type="button" data-k="KeyV">VIEW</button><button type="button" data-k="Enter">LAUNCH</button>
+    <button type="button" data-k="Digit1">WINGOVER</button><button type="button" data-k="Digit3">SAT</button><button type="button" data-k="KeyR">RESERVE</button><button type="button" data-k="KeyV">VIEW</button><button type="button" data-k="Enter">LAUNCH</button><button type="button" data-k="KeyP" aria-label="Pause or resume flight">PAUSE</button>
   </div>
   <div class="pm-help">W run/bar · S flare · A/D brakes · Q/E weight shift · Shift/Ctrl throttle · 1–8 tricks · hold 9 foot drag · R reserve · V view · [ ] sim rate · K tricks · G GPX</div>
 </div>
@@ -62,6 +63,7 @@
   <p class="pm-fine"><a href="/estates">Back to the estates</a> · <a href="/casino-floor/">Hallway</a></p>
 </div>
 <script type="module" src="paramotor.js"></script>
+<script type="module" src="phone-hud.js"></script>
 <script type="module" src="paramotor-menu.js"></script>
 </body>
 </html>

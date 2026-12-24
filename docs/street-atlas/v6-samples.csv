@@ -1,0 +1,258 @@
+city,street_key,street,source_ids,samples,baseline_correct,baseline_blocked,candidate_correct,candidate_blocked,status
+ldn,ldn-abbots_ln,Abbots Lane,241384639,20,0,0,20,0,Clipped source centerline; not full navigation
+ldn,ldn-addle_hill,Addle Hill,155450982,40,0,0,40,0,Clipped source centerline; not full navigation
+ldn,ldn-amen_corner,Amen Corner,73388118,25,0,0,25,0,Clipped source centerline; not full navigation
+ldn,ldn-arne_st,Arne Street,148386199,35,0,0,35,0,Clipped source centerline; not full navigation
+ldn,ldn-ave_maria_ln,Ave Maria Lane,1416946270 | 4084013,40,0,0,40,0,Clipped source centerline; not full navigation
+ldn,ldn-bartholomew_ln,Bartholomew Lane,3959463,15,0,0,15,0,Clipped source centerline; not full navigation
+ldn,ldn-becket_st,Becket Street,1094378598 | 1498212565 | 7998310,15,0,0,15,0,Clipped source centerline; not full navigation
+ldn,ldn-bedale_st,Bedale Street,1426051751 | 1488992939 | 368633746 | 566196185,40,0,29,40,0,Clipped source centerline; not full navigation
+ldn,ldn-billingsgate_walk,Billingsgate Walk,1288816819 | 3978926,20,0,0,20,0,Clipped source centerline; not full navigation
+ldn,ldn-botolph_ln,Botolph Lane,4260240,20,0,14,20,0,Clipped source centerline; not full navigation
+ldn,ldn-bowling_green_pl,Bowling Green Place,4253835,10,0,7,10,0,Clipped source centerline; not full navigation
+ldn,ldn-broadwall,Broadwall,148671128,45,0,19,45,0,Clipped source centerline; not full navigation
+ldn,ldn-buckingham_st,Buckingham Street,38325238,10,0,0,10,0,Clipped source centerline; not full navigation
+ldn,ldn-bucklersbury,Bucklersbury,1054588352 | 1054588353 | 4211226,35,0,9,35,0,Clipped source centerline; not full navigation
+ldn,ldn-burrows_mews,Burrows Mews,4255080,15,0,0,15,0,Clipped source centerline; not full navigation
+ldn,ldn-bury_st,Bury Street,1436219047 | 1436219049 | 423388638,50,0,18,50,0,Clipped source centerline; not full navigation
+ldn,ldn-castle_yard,Castle Yard,25280689,25,0,10,25,0,Clipped source centerline; not full navigation
+ldn,ldn-cathedral_st,Cathedral Street,19545032 | 27801204 | 8364269 | 951517629,45,0,8,45,0,Clipped source centerline; not full navigation
+ldn,ldn-chamber_st,Chamber Street,252105450,35,0,0,35,0,Clipped source centerline; not full navigation
+ldn,ldn-charing_cross,Charing Cross,230506722 | 4256531 | 43118733 | 43118737 | 43118738 | 43118739 | 43365536 | 451852747,185,0,26,185,0,Clipped source centerline; not full navigation
+ldn,ldn-cockspur_st,Cockspur Street,377346227 | 480094739 | 498958808 | 817971869,30,0,0,30,0,Clipped source centerline; not full navigation
+ldn,ldn-collinson_st,Collinson Street,1498944698 | 4255824,25,0,4,25,0,Clipped source centerline; not full navigation
+ldn,ldn-coral_st,Coral Street,23486337,35,0,14,35,0,Clipped source centerline; not full navigation
+ldn,ldn-creed_ln,Creed Lane,1416520059 | 4256450,55,0,12,55,0,Clipped source centerline; not full navigation
+ldn,ldn-cross_ln,Cross Lane,4260221,20,0,9,20,0,Clipped source centerline; not full navigation
+ldn,ldn-davidge_st,Davidge Street,30772498,30,0,0,30,0,Clipped source centerline; not full navigation
+ldn,ldn-deans_ct,Dean's Court,4256524,35,0,3,35,0,Clipped source centerline; not full navigation
+ldn,ldn-dibden_row,Dibden Row,23486238,30,0,0,30,0,Clipped source centerline; not full navigation
+ldn,ldn-dorset_rise,Dorset Rise,148677433,50,0,0,50,0,Clipped source centerline; not full navigation
+ldn,ldn-emerson_st,Emerson Street,4253886,35,0,5,35,0,Clipped source centerline; not full navigation
+ldn,ldn-emery_st,Emery Street,23485831,15,0,2,15,0,Clipped source centerline; not full navigation
+ldn,ldn-endell_st,Endell Street,1024897972 | 1024897973 | 1024897981 | 148519535 | 148519536 | 155450989,75,0,0,75,0,Clipped source centerline; not full navigation
+ldn,ldn-fenning_st,Fenning Street,27197692,10,0,1,10,0,Clipped source centerline; not full navigation
+ldn,ldn-finch_ln,Finch Lane,1394025452 | 4231084,35,0,11,35,0,Clipped source centerline; not full navigation
+ldn,ldn-fredericks_pl,Frederick's Place,1300111267 | 3713143,15,0,0,15,0,Clipped source centerline; not full navigation
+ldn,ldn-gainsford_st,Gainsford Street,13868825,30,0,1,30,0,Clipped source centerline; not full navigation
+ldn,ldn-gambia_st,Gambia Street,31572041 | 370830834,30,0,2,30,0,Clipped source centerline; not full navigation
+ldn,ldn-gophir_ln,Gophir Lane,4223970,15,0,2,15,0,Clipped source centerline; not full navigation
+ldn,ldn-grocers_hall_ct,Grocers' Hall Court,4211205,15,0,3,15,0,Clipped source centerline; not full navigation
+ldn,ldn-guildable_manor_st,Guildable Manor Street,185282737,60,0,20,60,0,Clipped source centerline; not full navigation
+ldn,ldn-hardwidge_st,Hardwidge Street,22990884,15,0,0,15,0,Clipped source centerline; not full navigation
+ldn,ldn-hart_st,Hart Street,1054962512 | 245983662 | 4255363,25,0,0,25,0,Clipped source centerline; not full navigation
+ldn,ldn-hopton_st,Hopton Street,19545027 | 4253778 | 4253780 | 552739699 | 552739701 | 666112377 | 666112379 | 666112380 | 80394281,215,0,92,215,0,Clipped source centerline; not full navigation
+ldn,ldn-hutton_st,Hutton Street,39276007,15,0,3,15,0,Clipped source centerline; not full navigation
+ldn,ldn-idol_ln,Idol Lane,4260228,55,0,4,55,0,Clipped source centerline; not full navigation
+ldn,ldn-inner_temple,Inner Temple,4074209,25,0,0,25,0,Clipped source centerline; not full navigation
+ldn,ldn-kingscote_st,Kingscote Street,4258108 | 533702770,15,0,4,15,0,Clipped source centerline; not full navigation
+ldn,ldn-kirby_grove,Kirby Grove,11850242,10,0,1,10,0,Clipped source centerline; not full navigation
+ldn,ldn-knightrider_ct,Knightrider Court,4256525,10,0,0,10,0,Clipped source centerline; not full navigation
+ldn,ldn-lancaster_pl,Lancaster Place,1065112871 | 1065112872 | 1371199299 | 200596928 | 200596960 | 208169450 | 437877198 | 437877199 | 944217726 | 948695517 | 948695518 | 974786028,105,0,10,105,0,"Source crossing/approach, flat game elevation"
+ldn,ldn-lancaster_st,Lancaster Street,1080154286 | 1150983286 | 1150983287 | 1150983288 | 1150983289 | 1150983290 | 1150983291 | 4255665 | 918958031,135,0,39,135,0,Clipped source centerline; not full navigation
+ldn,ldn-limeburner_ln,Limeburner Lane,327384909 | 746812426 | 901413957,25,0,0,25,0,Clipped source centerline; not full navigation
+ldn,ldn-little_sanctuary,Little Sanctuary,4268555 | 4268556,45,0,8,45,0,Clipped source centerline; not full navigation
+ldn,ldn-lockyer_st,Lockyer Street,26248217,15,0,8,15,0,Clipped source centerline; not full navigation
+ldn,ldn-lombard_ln,Lombard Lane,148685786,20,0,2,20,0,Clipped source centerline; not full navigation
+ldn,ldn-maguire_st,Maguire Street,24813081,5,0,0,5,0,Clipped source centerline; not full navigation
+ldn,ldn-maltby_st,Maltby Street,11668396 | 648903362,50,0,5,50,0,Clipped source centerline; not full navigation
+ldn,ldn-manciple_st,Manciple Street,7998307,65,0,12,65,0,Clipped source centerline; not full navigation
+ldn,ldn-mansion_house_st,Mansion House Street,1145478725 | 211899528,45,0,0,45,0,Clipped source centerline; not full navigation
+ldn,ldn-matthew_parker_st,Matthew Parker Street,4259367,10,0,4,10,0,Clipped source centerline; not full navigation
+ldn,ldn-melbourne_pl,Melbourne Place,4277054,45,0,29,45,0,Clipped source centerline; not full navigation
+ldn,ldn-melior_pl,Melior Place,27197671,15,0,0,15,0,Clipped source centerline; not full navigation
+ldn,ldn-mercer_st,Mercer Street,1033637914 | 1033637915 | 1033637916 | 1033637917 | 1033637918 | 1033680011 | 1033680012 | 1040089761 | 215065133 | 237130353 | 237130357 | 4260286 | 4393280,115,0,37,115,0,Clipped source centerline; not full navigation
+ldn,ldn-mitre_ct,Mitre Court,4969733,15,0,0,15,0,Clipped source centerline; not full navigation
+ldn,ldn-newhams_row,Newham's Row,39348257,20,0,0,20,0,Clipped source centerline; not full navigation
+ldn,ldn-newnham_ter,Newnham Terrace,4255153,15,0,0,15,0,Clipped source centerline; not full navigation
+ldn,ldn-old_broad_st,Old Broad Street,1184101277 | 1184101278 | 3959462 | 817648164,30,0,0,30,0,Clipped source centerline; not full navigation
+ldn,ldn-old_jewry,Old Jewry,1053802070 | 1298255715 | 3712714 | 840264350,40,0,19,40,0,Clipped source centerline; not full navigation
+ldn,ldn-old_queen_st,Old Queen Street,4259363,15,0,0,15,0,Clipped source centerline; not full navigation
+ldn,ldn-pageantmaster_ct,Pageantmaster Court,4256437,25,0,0,25,0,Clipped source centerline; not full navigation
+ldn,ldn-pepper_st,Pepper Street,211569509 | 4255159,45,0,0,45,0,Clipped source centerline; not full navigation
+ldn,ldn-philpot_ln,Philpot Lane,4260239,50,0,11,50,0,Clipped source centerline; not full navigation
+ldn,ldn-pickwick_st,Pickwick Street,42783807,5,0,3,5,0,Clipped source centerline; not full navigation
+ldn,ldn-pleydell_st,Pleydell Street,148685787,15,0,3,15,0,Clipped source centerline; not full navigation
+ldn,ldn-purbrook_st,Purbrook Street,11668454 | 922310935,40,0,0,40,0,Clipped source centerline; not full navigation
+ldn,ldn-queen_st_pl,Queen Street Place,1053430130 | 1053430131 | 1273325555 | 1273325556 | 207589832 | 3713141 | 422318176 | 472245262 | 617843185 | 838407396 | 838407398 | 838407400,145,0,1,145,0,"Source crossing/approach, flat game elevation"
+ldn,ldn-rennie_st,Rennie Street,158540400,25,0,8,25,0,Clipped source centerline; not full navigation
+ldn,ldn-riley_rd,Riley Road,11668442,30,0,1,30,0,Clipped source centerline; not full navigation
+ldn,ldn-robert_st,Robert Street,4254106,15,0,9,15,0,Clipped source centerline; not full navigation
+ldn,ldn-rood_ln,Rood Lane,141321077,50,0,12,50,0,Clipped source centerline; not full navigation
+ldn,ldn-russia_row,Russia Row,28811322,15,0,0,15,0,Clipped source centerline; not full navigation
+ldn,ldn-st_mary_axe,Saint Mary Axe,1054959908 | 1138013448 | 1138013453 | 4066358 | 835357444,75,0,10,75,0,Clipped source centerline; not full navigation
+ldn,ldn-salisbury_ct,Salisbury Court,148677460 | 148677464 | 901411491,40,0,15,40,0,Clipped source centerline; not full navigation
+ldn,ldn-savoy_steps,Savoy Steps,4253951,15,0,0,15,0,Clipped source centerline; not full navigation
+ldn,ldn-savoy_st,Savoy Street,1065112869 | 1065112870 | 1302020955 | 2198816 | 416716056 | 777564192 | 828837334 | 859730827,60,0,9,60,0,Clipped source centerline; not full navigation
+ldn,ldn-scotland_pl,Scotland Place,4256796,20,0,0,20,0,Clipped source centerline; not full navigation
+ldn,ldn-scovell_rd,Scovell Road,4255823,35,0,15,35,0,Clipped source centerline; not full navigation
+ldn,ldn-shelton_st,Shelton Street,148519545 | 148519546 | 217242011 | 217242377 | 237127652 | 237130354 | 237130356 | 624848791,135,0,34,135,0,Clipped source centerline; not full navigation
+ldn,ldn-shorts_gardens,Shorts Gardens,1033679083 | 1033679084 | 1033679085 | 1033679087 | 217241358 | 438301430,70,0,4,70,0,Clipped source centerline; not full navigation
+ldn,ldn-sise_ln,Sise Lane,4223935,35,0,0,35,0,Clipped source centerline; not full navigation
+ldn,ldn-southwark_bridge,Southwark Bridge,2700151,10,0,8,10,0,"Source crossing/approach, flat game elevation"
+ldn,ldn-southwark_bridge_rd,Southwark Bridge Road,1053433778 | 1053433779 | 1053446602 | 25281188 | 422318174 | 851964181,55,0,19,55,0,"Source crossing/approach, flat game elevation"
+ldn,ldn-st_clements_ln,St Clement's Lane,23613971,20,0,0,20,0,Clipped source centerline; not full navigation
+ldn,ldn-st_martins_pl,St Martin's Place,155451004 | 155451005 | 267213248 | 267213403 | 647037414 | 647037415,155,0,42,155,0,Clipped source centerline; not full navigation
+ldn,ldn-st_dunstans_ln,St. Dunstan's Lane,4260229,20,0,0,20,0,Clipped source centerline; not full navigation
+ldn,ldn-st_mildreds_ct,St. Mildred's Court,4223940,15,0,11,15,0,Clipped source centerline; not full navigation
+ldn,ldn-stanworth_st,Stanworth Street,26163264,30,0,0,30,0,Clipped source centerline; not full navigation
+ldn,ldn-sturge_st,Sturge Street,4255663,15,0,4,15,0,Clipped source centerline; not full navigation
+ldn,ldn-sudrey_st,Sudrey Street,4255623,30,0,16,30,0,Clipped source centerline; not full navigation
+ldn,ldn-tabard_st,Tabard Street,1094378591 | 1094378592 | 1094378595 | 1094378597 | 1094378599 | 1094378600 | 1164020776 | 26248221 | 26248224 | 4859039 | 539534599 | 539534608 | 539536398 | 539536400 | 666129476 | 95568203,145,0,4,145,0,Clipped source centerline; not full navigation
+ldn,ldn-temple_ln,Temple Lane,148685789 | 471980165,60,0,22,60,0,Clipped source centerline; not full navigation
+ldn,ldn-tothill_st,Tothill Street,1554849755 | 256483221,15,0,0,15,0,Clipped source centerline; not full navigation
+ldn,ldn-toulmin_st,Toulmin Street,4255494,45,0,11,45,0,Clipped source centerline; not full navigation
+ldn,ldn-treveris_st,Treveris Street,26246503,30,0,0,30,0,Clipped source centerline; not full navigation
+ldn,ldn-trinity_church_square,Trinity Church Square,5034982,50,0,5,50,0,Clipped source centerline; not full navigation
+ldn,ldn-trundle_st,Trundle Street,4255616,15,0,0,15,0,Clipped source centerline; not full navigation
+ldn,ldn-tudor_st,Tudor Street,1054587221 | 1065099794 | 203406006 | 326202221 | 326202222 | 326202223 | 439081199 | 563008389 | 619866626,145,0,0,145,0,Clipped source centerline; not full navigation
+ldn,ldn-undershaft,Undershaft,4479192,85,0,0,85,0,Clipped source centerline; not full navigation
+ldn,ldn-wardens_grove,Wardens Grove,64972120,20,0,7,20,0,Clipped source centerline; not full navigation
+ldn,ldn-watergate,Watergate,158615414 | 471648089 | 929467190 | 929467191,45,0,43,45,0,Clipped source centerline; not full navigation
+ldn,ldn-waterloo_bridge,Waterloo Bridge,1371199296 | 200596577 | 200596931 | 200598186 | 200598189 | 224637155 | 225025827 | 228564878 | 23013971 | 35900943 | 4253331 | 670348489 | 928025711 | 944217725 | 948685543 | 948685544,165,5,34,165,0,"Source crossing/approach, flat game elevation"
+ldn,ldn-west_st,West Street,1033673206 | 1499188495 | 1499496109 | 1499496110 | 1499496111 | 1499496112 | 1499496113 | 40412562 | 4992945,100,0,36,100,0,Clipped source centerline; not full navigation
+ldn,ldn-west_tenter_st,West Tenter Street,145640239,15,0,0,15,0,Clipped source centerline; not full navigation
+ldn,ldn-york_buildings,York Buildings,4254113,20,0,8,20,0,Clipped source centerline; not full navigation
+stl,stl-ashley_st,Ashley St,110451964996,25,0,0,25,0,Clipped source centerline; not full navigation
+stl,stl-benton_pl,Benton Pl,110451965041,30,0,0,30,0,Clipped source centerline; not full navigation
+stl,stl-blair_ave,Blair Ave,110451963880,15,0,7,15,0,Clipped source centerline; not full navigation
+stl,stl-cedar_st,Cedar St,110451963952,55,0,0,55,0,Clipped source centerline; not full navigation
+stl,stl-chambers_st,Chambers St,1102216632965 | 1103689927436,45,0,0,45,0,Clipped source centerline; not full navigation
+stl,stl-cledes_lndg,Clede's Lndg,110451969749,40,0,0,40,0,Clipped source centerline; not full navigation
+stl,stl-dayton_st,Dayton St,110451965145,25,0,0,25,0,Clipped source centerline; not full navigation
+stl,stl-dillon_dr,Dillon Dr,110451965162,5,0,0,5,0,Clipped source centerline; not full navigation
+stl,stl-dolman_st,Dolman St,110451965175,10,0,0,10,0,Clipped source centerline; not full navigation
+stl,stl-dr_martin_luther_king_brg,Dr Martin Luther King Brg,110451969698 | 1105048336675,130,0,0,130,0,Clipped source centerline; not full navigation
+stl,stl-eads_brg,Eads Brg,110451963319,100,0,0,100,0,Clipped source centerline; not full navigation
+stl,stl-elliott_ave,Elliott Ave,1102216628347 | 1105046623898,115,0,0,115,0,Clipped source centerline; not full navigation
+stl,stl-florida_st,Florida St,110451967203,55,0,0,55,0,Clipped source centerline; not full navigation
+stl,stl-gamble_st,Gamble St,110451965259,30,0,0,30,0,Clipped source centerline; not full navigation
+stl,stl-grattan_st,Grattan St,110451967237,35,0,0,35,0,Clipped source centerline; not full navigation
+stl,stl-hadley_st,Hadley St,1102216626647 | 1103689926295 | 1103689926296 | 1103689926297,95,0,25,95,0,Clipped source centerline; not full navigation
+stl,stl-helen_st,Helen St,110451964287,5,0,0,5,0,Clipped source centerline; not full navigation
+stl,stl-hickory_st,Hickory St,110451967278,60,0,0,60,0,Clipped source centerline; not full navigation
+stl,stl-hogan_st,Hogan St,110451964299 | 110451964300,65,0,10,65,0,Clipped source centerline; not full navigation
+stl,stl-james_cool_papa_bell_ave,James Cool Papa Bell Ave,110451969696,25,0,0,25,0,Clipped source centerline; not full navigation
+stl,stl-mills_st,Mills St,110451964577,10,0,0,10,0,Clipped source centerline; not full navigation
+stl,stl-mississippi_ave,Mississippi Ave,1105078938980,70,0,0,70,0,Clipped source centerline; not full navigation
+stl,stl-mound_st,Mound St,110451964585 | 110451964586,60,0,0,60,0,Clipped source centerline; not full navigation
+stl,stl-n_11th_st,N 11th St,1102216632405 | 1102216632406,205,0,54,205,0,Clipped source centerline; not full navigation
+stl,stl-n_15th_st,N 15th St,1102216616515 | 1102216616516 | 110451963060 | 110451963061 | 110451963062,180,0,47,180,0,Clipped source centerline; not full navigation
+stl,stl-n_16th_st,N 16th St,1104258815625 | 1104258815797 | 110451963069 | 110451963071 | 1105598240443,200,0,51,200,0,Clipped source centerline; not full navigation
+stl,stl-n_17th_st,N 17th St,1104258810759 | 110451963077 | 110451963078 | 110451963080 | 110451963081,230,0,64,230,0,Clipped source centerline; not full navigation
+stl,stl-n_18th_st,N 18th St,1102216633111 | 1102868912077 | 1105598229001,290,0,83,290,0,Clipped source centerline; not full navigation
+stl,stl-n_22nd_st,N 22nd St,110451963133 | 110451963134 | 110451963135 | 110451963137,115,0,37,115,0,Clipped source centerline; not full navigation
+stl,stl-n_23rd_st,N 23rd St,1102216631491 | 110451963145 | 110451963146,165,0,8,165,0,Clipped source centerline; not full navigation
+stl,stl-n_2nd_st,N 2nd St,1102868912786 | 1106040231451,220,0,0,220,0,Clipped source centerline; not full navigation
+stl,stl-n_3rd_st,N 3rd St,1102216632731 | 1108310724648,250,0,0,250,0,Clipped source centerline; not full navigation
+stl,stl-n_6th_st,N 6th St,1103689925780 | 1103689925781,135,0,25,135,0,Clipped source centerline; not full navigation
+stl,stl-n_7th_st,N 7th St,1105046638012 | 1105320994873 | 1105320994874,165,0,25,165,0,Clipped source centerline; not full navigation
+stl,stl-n_8th_st,N 8th St,110451962896 | 110451962898 | 110451962899 | 1106077707319,105,0,25,105,0,Clipped source centerline; not full navigation
+stl,stl-n_beaumont_st,N Beaumont St,1105046624109,5,0,0,5,0,Clipped source centerline; not full navigation
+stl,stl-n_commercial_st,N Commercial St,110451969113,20,0,0,20,0,Clipped source centerline; not full navigation
+stl,stl-n_florissant_ave,N Florissant Ave,1105046623997 | 1105046623999,50,0,4,50,0,Clipped source centerline; not full navigation
+stl,stl-papin_st,Papin St,1102216616813 | 1105045950762 | 1105045950764 | 1106040231454,170,0,18,170,0,Clipped source centerline; not full navigation
+stl,stl-rutger_st,Rutger St,110451966594,25,0,0,25,0,Clipped source centerline; not full navigation
+stl,stl-s_11th_st,S 11th St,1102868912665 | 110451963007,75,0,26,75,0,Clipped source centerline; not full navigation
+stl,stl-s_13th_st,S 13th St,110451963038,55,0,2,55,0,Clipped source centerline; not full navigation
+stl,stl-s_14th_st,S 14th St,1102216628612 | 1103692533649 | 1106073062052,155,0,31,155,0,Clipped source centerline; not full navigation
+stl,stl-s_1st_st,S 1st St,1102216622963,65,0,0,65,0,Clipped source centerline; not full navigation
+stl,stl-s_22nd_st,S 22nd St,110451963139 | 110451963140,55,0,0,55,0,Clipped source centerline; not full navigation
+stl,stl-s_2nd_st,S 2nd St,1103026137814,75,0,0,75,0,Clipped source centerline; not full navigation
+stl,stl-s_4th_st,S 4th St,110451962865,80,0,11,80,0,Clipped source centerline; not full navigation
+stl,stl-s_6th_st,S 6th St,110451962874,10,0,0,10,0,Clipped source centerline; not full navigation
+stl,stl-s_7th_st,S 7th St,110451962889 | 1105046014381 | 1106040231449,110,0,9,110,0,Clipped source centerline; not full navigation
+stl,stl-s_wharf_st,S Wharf St,1106092827834,40,0,0,40,0,Clipped source centerline; not full navigation
+stl,stl-samuel_shepard_dr,Samuel Shepard Dr,1103689925160 | 1103689925162 | 1106087680815,80,0,20,80,0,Clipped source centerline; not full navigation
+stl,stl-scott_ave,Scott Ave,1105046037660,15,0,0,15,0,Clipped source centerline; not full navigation
+stl,stl-spruce_st,Spruce St,1102216627860 | 1105045883469 | 1105598252601,115,0,21,115,0,Clipped source centerline; not full navigation
+stl,stl-st_ange_ave,St Ange Ave,110451967720,20,0,0,20,0,Clipped source centerline; not full navigation
+stl,stl-stoddard_st,Stoddard St,110451968474,30,0,0,30,0,Clipped source centerline; not full navigation
+stl,stl-thomas_st,Thomas St,110451966745,30,0,0,30,0,Clipped source centerline; not full navigation
+stl,stl-truman_pkwy,Truman Pkwy,1105045910578 | 1105045910588,60,0,0,60,0,Clipped source centerline; not full navigation
+stl,stl-walnut_st,Walnut St,110451966811 | 110451966812,140,0,19,140,0,Clipped source centerline; not full navigation
+stl,stl-washington_blvd,Washington Blvd,110451969299,25,0,0,25,0,Clipped source centerline; not full navigation
+como,como-anthony_st,Anthony St,110687387332,80,0,2,80,0,Clipped source centerline; not full navigation
+como,como-bingham_rd,Bingham Rd,110687387374,85,0,0,85,0,Clipped source centerline; not full navigation
+como,como-blair_ct,Blair Ct,110687385963,15,0,0,15,0,Clipped source centerline; not full navigation
+como,como-brighton_st,Brighton St,110687388116,15,0,0,15,0,Clipped source centerline; not full navigation
+como,como-curtis_ave,Curtis Ave,110687386726,15,0,0,15,0,Clipped source centerline; not full navigation
+como,como-e_campus_dr,E Campus Dr,110687386656,30,0,0,30,0,Clipped source centerline; not full navigation
+como,como-e_sexton_rd,E Sexton Rd,110687387129,85,0,0,85,0,Clipped source centerline; not full navigation
+como,como-eugenia_st,Eugenia St,110687387508,10,0,0,10,0,Clipped source centerline; not full navigation
+como,como-fay_st,Fay St,110687385544,40,0,0,40,0,Clipped source centerline; not full navigation
+como,como-grand_ave,Grand Ave,110687386162,5,0,0,5,0,Clipped source centerline; not full navigation
+como,como-hicks_dr,Hicks Dr,110687386185,20,0,0,20,0,Clipped source centerline; not full navigation
+como,como-hinkson_ave,Hinkson Ave,110687387612 | 110687387613,75,0,7,75,0,Clipped source centerline; not full navigation
+como,como-hitt_st,Hitt St,1105598909280 | 110687385712,195,0,14,195,0,Clipped source centerline; not full navigation
+como,como-king_ave,King Ave,110687385749,15,0,0,15,0,Clipped source centerline; not full navigation
+como,como-lawrence_pl,Lawrence Pl,110687388383,15,0,0,15,0,Clipped source centerline; not full navigation
+como,como-liberty_st,Liberty St,110687387700,45,0,4,45,0,Clipped source centerline; not full navigation
+como,como-lincoln_dr,Lincoln Dr,110687387707,20,0,0,20,0,Clipped source centerline; not full navigation
+como,como-locust_st,Locust St,110687386942,160,0,40,160,0,Clipped source centerline; not full navigation
+como,como-lynn_st,Lynn St,110687385777,40,0,0,40,0,Clipped source centerline; not full navigation
+como,como-maryland_ave,Maryland Ave,110687388420,45,0,14,45,0,Clipped source centerline; not full navigation
+como,como-mimosa_ct,Mimosa Ct,110687386994,15,0,8,15,0,Clipped source centerline; not full navigation
+como,como-n_4th_st,N 4th St,110687385486 | 110687385487,70,0,0,70,0,Clipped source centerline; not full navigation
+como,como-n_6th_st,N 6th St,110687385495 | 110687385496,60,0,6,60,0,Clipped source centerline; not full navigation
+como,como-n_7th_st,N 7th St,110687385503 | 110687385504,90,0,28,90,0,Clipped source centerline; not full navigation
+como,como-n_8th_st,N 8th St,110687385507 | 110687385508,155,0,18,155,0,Clipped source centerline; not full navigation
+como,como-n_garth_ave,N Garth Ave,1102378431259,195,0,0,195,0,Clipped source centerline; not full navigation
+como,como-nichols_st,Nichols St,110687387769,25,0,11,25,0,Clipped source centerline; not full navigation
+como,como-oak_st,Oak St,110687385576,130,0,0,130,0,Clipped source centerline; not full navigation
+como,como-pannell_st,Pannell St,110687387798,20,0,0,20,0,Clipped source centerline; not full navigation
+como,como-paris_rd,Paris Rd,110687386331,90,0,3,90,0,Clipped source centerline; not full navigation
+como,como-pecan_st,Pecan St,110687386339,10,0,0,10,0,Clipped source centerline; not full navigation
+como,como-rangeline_st,Rangeline St,110687389125,35,0,9,35,0,Clipped source centerline; not full navigation
+como,como-richardson_st,Richardson St,110687389535,30,0,0,30,0,Clipped source centerline; not full navigation
+como,como-richmond_ave,Richmond Ave,110687388549,15,0,2,15,0,Clipped source centerline; not full navigation
+como,como-rogers_st,Rogers St,110687387103,165,0,42,165,0,Clipped source centerline; not full navigation
+como,como-ross_st,Ross St,110687385835,20,0,2,20,0,Clipped source centerline; not full navigation
+como,como-s_5th_st,S 5th St,110687385493,175,0,20,175,0,Clipped source centerline; not full navigation
+como,como-smarr_ct,Smarr Ct,110687386430,15,0,0,15,0,Clipped source centerline; not full navigation
+como,como-unity_dr,Unity Dr,110687386501,25,0,0,25,0,Clipped source centerline; not full navigation
+como,como-university_ave,University Ave,110687389631,140,0,0,140,0,Clipped source centerline; not full navigation
+como,como-virginia_ave,Virginia Ave,1103690689218,30,0,3,30,0,Clipped source centerline; not full navigation
+como,como-w_burnam_rd,W Burnam Rd,110687386646,45,0,0,45,0,Clipped source centerline; not full navigation
+como,como-w_lathrop_rd,W Lathrop Rd,110687387693,30,0,0,30,0,Clipped source centerline; not full navigation
+como,como-w_stewart_rd,W Stewart Rd,1102302392055,20,0,0,20,0,Clipped source centerline; not full navigation
+como,como-w_worley_st,W Worley St,1102302385573,30,0,0,30,0,Clipped source centerline; not full navigation
+como,como-washington_ave,Washington Ave,110687389646,45,0,0,45,0,Clipped source centerline; not full navigation
+como,como-wayne_rd,Wayne Rd,110687386519,5,0,0,5,0,Clipped source centerline; not full navigation
+como,como-wilkes_blvd,Wilkes Blvd,110687387293,20,0,0,20,0,Clipped source centerline; not full navigation
+como,como-wilson_ave,Wilson Ave,110687387301,50,0,14,50,0,Clipped source centerline; not full navigation
+como,como-windsor_st,Windsor St,110687388038,55,0,0,55,0,Clipped source centerline; not full navigation
+como,como-woodson_way,Woodson Way,110687388050,15,0,5,15,0,Clipped source centerline; not full navigation
+jc,jc-armory_dr,Armory Dr,11012813052183,60,0,2,60,0,Clipped source centerline; not full navigation
+jc,jc-bolivar_st,Bolivar St,110330595080,110,0,12,110,0,Clipped source centerline; not full navigation
+jc,jc-chestnut_st,Chestnut St,110330595483,140,0,40,140,0,Clipped source centerline; not full navigation
+jc,jc-clark_ave,Clark Ave,1102220387476,15,0,0,15,0,Clipped source centerline; not full navigation
+jc,jc-commercial_ave,Commercial Ave,110330596153,120,0,26,120,0,Clipped source centerline; not full navigation
+jc,jc-dawson_dr,Dawson Dr,1103730714561,60,0,8,60,0,Clipped source centerline; not full navigation
+jc,jc-dickinson_dr,Dickinson Dr,1103730714726,50,0,0,50,0,Clipped source centerline; not full navigation
+jc,jc-e_cedar_way,E Cedar Way,1102148516686 | 1102148526627 | 1102632666248 | 1105317229346,30,0,6,30,0,Clipped source centerline; not full navigation
+jc,jc-e_elm_st,E Elm St,1102220380218 | 1102220380219,195,0,30,195,0,Clipped source centerline; not full navigation
+jc,jc-e_franklin_st,E Franklin St,110330595546 | 110330595547,40,0,10,40,0,Clipped source centerline; not full navigation
+jc,jc-e_handley_way,E Handley Way,1102148526671 | 1102148526695 | 1102148526892 | 1102220383255,60,0,10,60,0,Clipped source centerline; not full navigation
+jc,jc-e_water_st,E Water St,110330594609,20,0,0,20,0,Clipped source centerline; not full navigation
+jc,jc-holly_dr,Holly Dr,110330594426,30,0,0,30,0,Clipped source centerline; not full navigation
+jc,jc-indiana_ave,Indiana Ave,110330595211,25,0,0,25,0,Clipped source centerline; not full navigation
+jc,jc-karen_dr,Karen Dr,110330594453,35,0,0,35,0,Clipped source centerline; not full navigation
+jc,jc-linden_dr,Linden Dr,110330594830,130,0,33,130,0,Clipped source centerline; not full navigation
+jc,jc-linn_st,Linn St,110330594165,15,0,0,15,0,Clipped source centerline; not full navigation
+jc,jc-louisiana_ave,Louisiana Ave,110330595967,25,0,0,25,0,Clipped source centerline; not full navigation
+jc,jc-marshall_st,Marshall St,110330595605 | 110330595606,175,0,37,175,0,Clipped source centerline; not full navigation
+jc,jc-minnesota_ave,Minnesota Ave,110330595981,45,0,0,45,0,Clipped source centerline; not full navigation
+jc,jc-nebraska_ave,Nebraska Ave,110330595639,35,0,0,35,0,Clipped source centerline; not full navigation
+jc,jc-oak_st,Oak St,110330594051 | 110330594053,25,0,0,25,0,Clipped source centerline; not full navigation
+jc,jc-pamela_dr,Pamela Dr,110330594938,20,0,0,20,0,Clipped source centerline; not full navigation
+jc,jc-renn_st,Renn St,110330594226,10,0,0,10,0,Clipped source centerline; not full navigation
+jc,jc-riverside_dr,Riverside Dr,110330596032,100,0,0,100,0,Clipped source centerline; not full navigation
+jc,jc-riviera_st,Riviera St,110330595328,165,0,0,165,0,Clipped source centerline; not full navigation
+jc,jc-roland_st,Roland St,110330594958,65,0,0,65,0,Clipped source centerline; not full navigation
+jc,jc-south_blvd,South Blvd,110330594554,10,0,0,10,0,Clipped source centerline; not full navigation
+jc,jc-st_marys_blvd,St Marys Blvd,110330595733 | 1105317208679,25,0,2,25,0,Clipped source centerline; not full navigation
+jc,jc-swifts_hwy,Swifts Hwy,110330594993,25,0,3,25,0,Clipped source centerline; not full navigation
+jc,jc-union_ave,Union Ave,1103691288496 | 1103691289724,20,0,0,20,0,Clipped source centerline; not full navigation
+jc,jc-w_main_st,W Main St,1102866661106,40,0,5,40,0,Clipped source centerline; not full navigation
+jc,jc-woodlawn_ave,Woodlawn Ave,110330595786 | 110330595787,75,0,2,75,0,Clipped source centerline; not full navigation

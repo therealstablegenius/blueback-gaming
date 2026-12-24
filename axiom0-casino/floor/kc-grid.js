@@ -1,0 +1,325 @@
+/**
+ * Kansas City by the block — tile grid, real districts and the geometry of real buildings. No DOM, no Three.js.
+ * Tiles come from /api/kc/tile (src/kc-tiles.ts): Census streets, FEMA/ORNL building outlines and heights, DOT addresses.
+ * REAL: where every street runs, each building's outline, position, use and measured height, and the address points.
+ * OURS: street widths, wall materials and colours, roof pitch, porches and chimneys, and a plain house at every address point
+ *   that has no building outline (Howard, 2026-12-22: "put houses at every address"). Those are marked made: true; a vacant lot reads the same.
+ */
+export const GRID = Object.freeze({ lat0: 38.82, lon0: -94.784, dLat: 0.004, dLon: 0.005, rows: 145, cols: 88 });
+/** Truth Ave's own hand-built mission map. It sits exactly on tile edges, so the live city starts where it stops. */
+export const CORE = Object.freeze({ c0: 44, c1: 47, r0: 67, r1: 73 });
+export const inCore = (c, r) => c >= CORE.c0 && c <= CORE.c1 && r >= CORE.r0 && r <= CORE.r1;
+export const DISTRICTS = Object.freeze([
+  ['18th-vine', '18th & Vine', 39.091232, -94.563359], ['27th-prospect', '27th & Prospect', 39.077094, -94.55248], ['35th-prospect', '35th & Prospect', 39.06262, -94.55324],
+  ['ivanhoe', 'Ivanhoe', 39.0585, -94.559], ['oak-park', 'Oak Park', 39.055, -94.543], ['blue-hills', 'Blue Hills', 39.029, -94.556],
+  ['northeast', 'Historic Northeast', 39.111, -94.54], ['city-hall', 'Downtown · City Hall', 39.0998, -94.5783], ['river-market', 'River Market', 39.109, -94.582],
+  ['westport', 'Westport', 39.054, -94.594], ['plaza', 'Country Club Plaza', 39.042, -94.593], ['crossroads', 'Crossroads', 39.0912, -94.5815],
+  ['west-bottoms', 'West Bottoms', 39.0965, -94.6025], ['hyde-park', 'Hyde Park', 39.0668, -94.5782], ['volker', 'Volker · W 39th', 39.0575, -94.5935],
+  ['pendleton', 'Pendleton Heights', 39.1082, -94.552], ['brookside', 'Brookside', 39.0225, -94.588],
+].map(([id, name, lat, lon]) => Object.freeze({ id, name, lat, lon })));
+
+export function tileAt(lat, lon) { return { c: Math.floor((lon - GRID.lon0) / GRID.dLon + 1e-9), r: Math.floor((lat - GRID.lat0) / GRID.dLat + 1e-9) }; }
+export const onGrid = (c, r) => c >= 0 && r >= 0 && c < GRID.cols && r < GRID.rows;
+export const tileSW = (c, r) => ({ lat: GRID.lat0 + r * GRID.dLat, lon: GRID.lon0 + c * GRID.dLon });
+export function ringTiles(c, r, n) {
+  const out = []; for (let i = -n; i <= n; i++) for (let j = -n; j <= n; j++) if (onGrid(c + i, r + j)) out.push({ c: c + i, r: r + j, d: i * i + j * j });
+  return out.sort((a, b) => a.d - b.d);
+}
+const BIG = /\b(Blvd|Pkwy|Trfy)\b|^(The Paseo|Prospect Ave|Troost Ave|Main St|Broadway|Independence Ave|Woodland Ave|Grand|State Line Rd|Wornall Rd|Holmes|[EW] (12th|18th|27th|31st|39th|47th|63rd|75th|85th) St|[EW]? ?Truman Rd|Admiral)/;
+/** Census gives centre lines, not widths, so these are typical widths by road class. */
+export function roadWidth(name, cls) { return cls === 1 ? 20 : cls === 2 ? 16 : cls === 4 ? 7 : cls === 5 ? 5 : BIG.test(name) ? 14 : 9; }
+
+/** Raw tile → metres, using the game's own projection. */
+export function decodeTile(t, toMeters) {
+  const sw = tileSW(t.c, t.r), at = (x, y) => toMeters(sw.lat + y / 1e6, sw.lon + x / 1e6);
+  const line = (a) => { const p = []; for (let i = 0; i < a.length; i += 2) p.push(at(a[i], a[i + 1])); return p; };
+  const streets = t.s.map(([name, cls, a]) => { const width = roadWidth(name, cls); return { name: name || (cls === 4 ? 'Ramp' : 'Service road'), cls, width, arterial: cls < 3 || width >= 14, pts: line(a) }; });
+  return { c: t.c, r: t.r, missing: t.missing || [], origin: at(GRID.dLon * 5e5, GRID.dLat * 5e5), streets,
+    buildings: t.b.map(([h, kind, a]) => ({ h: h / 10, kind, pts: line(a) })),
+    addresses: t.a.map(([num, s, x, y, zip]) => ({ num: String(num), street: t.n[s], zip, ...at(x, y) })) };
+}
+const inPoly = (p, x, z) => { let k = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i].z > z) !== (p[j].z > z) && x < p[j].x + (z - p[j].z) / (p[i].z - p[j].z) * (p[i].x - p[j].x)) k = !k; return k; };
+const edgeDist = (p, x, z) => { let d = Infinity; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const a = p[j], b = p[i], dx = b.x - a.x, dz = b.z - a.z, L2 = dx * dx + dz * dz || 1, t = Math.max(0, Math.min(1, ((x - a.x) * dx + (z - a.z) * dz) / L2)); d = Math.min(d, Math.hypot(x - a.x - dx * t, z - a.z - dz * t)); } return d; };
+const overlap = (P, Q) => { // two convex outlines, separating axis
+  for (const R of [P, Q]) for (let i = 0; i < R.length; i++) { const a = R[i], b = R[(i + 1) % R.length], nx = b.z - a.z, nz = a.x - b.x; let p0 = Infinity, p1 = -Infinity, q0 = Infinity, q1 = -Infinity;
+    for (const v of P) { const d = v.x * nx + v.z * nz; p0 = Math.min(p0, d); p1 = Math.max(p1, d); } for (const v of Q) { const d = v.x * nx + v.z * nz; q0 = Math.min(q0, d); q1 = Math.max(q1, d); }
+    if (p1 < q0 || q1 < p0) return false; }
+  return true;
+};
+/**
+ * A house at every address. Where the DOT has an address point and FEMA/ORNL has no outline within a few metres, stand a plain
+ * house there, facing the street the address is on, set back past the sidewalk. Never on a street, never into another building.
+ * Several numbers at one point become one small apartment house. Only when both sources loaded, so a gap is a real gap.
+ */
+export function fillAddresses(tile, { reach = 4, yard = 3.5 } = {}) {
+  if (tile.missing.includes('buildings') || tile.missing.includes('addresses')) return 0;
+  const cell = 32, cells = new Map(), key = (i, j) => i + ':' + j, bound = (p) => { let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity; for (const v of p) { x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); z0 = Math.min(z0, v.z); z1 = Math.max(z1, v.z); } return { x0, x1, z0, z1 }; };
+  const put = (b) => { const o = bound(b.pts); b.bb = o; for (let i = Math.floor(o.x0 / cell); i <= Math.floor(o.x1 / cell); i++) for (let j = Math.floor(o.z0 / cell); j <= Math.floor(o.z1 / cell); j++) (cells.get(key(i, j)) || cells.set(key(i, j), []).get(key(i, j))).push(b); };
+  const around = (x, z, r) => { const out = new Set(); for (let i = Math.floor((x - r) / cell); i <= Math.floor((x + r) / cell); i++) for (let j = Math.floor((z - r) / cell); j <= Math.floor((z + r) / cell); j++) for (const b of cells.get(key(i, j)) || []) out.add(b); return out; };
+  for (const b of tile.buildings) put(b);
+  const roads = tile.streets.filter((s) => s.cls <= 5), local = tile.streets.filter((s) => s.cls >= 2 && s.cls <= 3), groups = new Map();
+  for (const a of tile.addresses) { const k = a.x.toFixed(1) + ',' + a.z.toFixed(1), g = groups.get(k); if (g) g.n++; else groups.set(k, { x: a.x, z: a.z, street: a.street, n: 1 }); }
+  const clear = (pts) => { // off every street and sidewalk, and clear of every building
+    for (const v of [...pts, { x: (pts[0].x + pts[2].x) / 2, z: (pts[0].z + pts[2].z) / 2 }]) { const s = nearestOnStreets(roads, v.x, v.z); if (s && s.d < s.street.width / 2 + (s.street.cls === 3 ? 3.2 : 1.5)) return false; }
+    const o = bound(pts); for (const b of around((o.x0 + o.x1) / 2, (o.z0 + o.z1) / 2, 40)) if (!(b.bb.x1 < o.x0 - 0.6 || b.bb.x0 > o.x1 + 0.6 || b.bb.z1 < o.z0 - 0.6 || b.bb.z0 > o.z1 + 0.6) && (b.made ? overlap(pts, b.pts) : b.pts.some((v) => inPoly(pts, v.x, v.z)) || pts.some((v) => inPoly(b.pts, v.x, v.z) || edgeDist(b.pts, v.x, v.z) < 0.6))) return false;
+    return true;
+  };
+  let added = 0;
+  for (const g of groups.values()) {
+    if ([...around(g.x, g.z, reach + 2)].some((b) => inPoly(b.pts, g.x, g.z) || edgeDist(b.pts, g.x, g.z) < reach)) continue; // its building is already there
+    const own = local.filter((s) => s.name === g.street), s = nearestOnStreets(own.length ? own : local, g.x, g.z); if (!s || s.d > 75) continue;
+    let nx = (g.x - s.x) / (s.d || 1), nz = (g.z - s.z) / (s.d || 1); if (s.d < 0.5) { nx = -s.dz; nz = s.dx; }
+    const ux = -nz, uz = nx, multi = g.n >= 3;
+    for (const k of [1, 0.78, 0.6]) {
+      const w = (multi ? 6.5 : 4.2) * k, d = (multi ? 8.5 : 5.6) * k, back = Math.max(s.d, s.street.width / 2 + 2.7 + yard + d);
+      const cx = s.x + nx * back, cz = s.z + nz * back, pts = [[-w, -d], [w, -d], [w, d], [-w, d]].map(([a, b]) => ({ x: cx + ux * a + nx * b, z: cz + uz * a + nz * b }));
+      if (!clear(pts)) continue;
+      const b = { h: 0, kind: multi ? 2 : 1, pts, made: true }; tile.buildings.push(b); put(b); added++; break;
+    }
+  }
+  for (const b of tile.buildings) delete b.bb;
+  return added;
+}
+export const area = (p) => { let a = 0; for (let i = 0, j = p.length - 1; i < p.length; j = i++) a += p[j].x * p[i].z - p[i].x * p[j].z; return a / 2; };
+/** Smallest rectangle around an outline: centre, long axis u, short axis v, half sizes. */
+export function orientedBox(p) {
+  let best = null;
+  for (let i = 0; i < p.length; i++) {
+    const q = p[(i + 1) % p.length], L = Math.hypot(q.x - p[i].x, q.z - p[i].z); if (L < 0.5) continue;
+    const ux = (q.x - p[i].x) / L, uz = (q.z - p[i].z) / L; let a0 = Infinity, a1 = -Infinity, b0 = Infinity, b1 = -Infinity;
+    for (const v of p) { const a = v.x * ux + v.z * uz, b = -v.x * uz + v.z * ux; a0 = Math.min(a0, a); a1 = Math.max(a1, a); b0 = Math.min(b0, b); b1 = Math.max(b1, b); }
+    const A = (a1 - a0) * (b1 - b0);
+    if (!best || A < best.A) { const a = (a0 + a1) / 2, b = (b0 + b1) / 2; best = { A, x: a * ux - b * uz, z: a * uz + b * ux, ux, uz, L: (a1 - a0) / 2, W: (b1 - b0) / 2 }; }
+  }
+  if (best && best.W > best.L) best = { ...best, ux: -best.uz, uz: best.ux, L: best.W, W: best.L };
+  return best;
+}
+/** Upright boxes that fit the outline. Buildings at an angle become thin slices, so walls don't block the street beside them. */
+export function solidBoxes(p, maxY) {
+  let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity;
+  for (const v of p) { x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); z0 = Math.min(z0, v.z); z1 = Math.max(z1, v.z); }
+  if (Math.abs(area(p)) > (x1 - x0) * (z1 - z0) * 0.86) return [{ minX: x0, maxX: x1, minZ: z0, maxZ: z1, maxY }];
+  const n = Math.max(1, Math.min(24, Math.ceil((z1 - z0) / 3))), step = (z1 - z0) / n, out = [];
+  for (let i = 0; i < n; i++) {
+    const z = z0 + (i + 0.5) * step, cut = [];
+    for (let k = 0, j = p.length - 1; k < p.length; j = k++) if ((p[k].z > z) !== (p[j].z > z)) cut.push(p[j].x + (z - p[j].z) / (p[k].z - p[j].z) * (p[k].x - p[j].x));
+    cut.sort((a, b) => a - b);
+    for (let k = 0; k + 1 < cut.length; k += 2) if (cut[k + 1] - cut[k] > 0.4) out.push({ minX: cut[k], maxX: cut[k + 1], minZ: z - step / 2, maxZ: z + step / 2, maxY });
+  }
+  return out;
+}
+/**
+ * Which real buildings can stand inside Truth Ave's mission map: clear of the roads as the game paves them, of the hand-made
+ * places (`clear(minX, maxX, minZ, maxZ)`) and of walls already there. Returns { keep, boxes } with the walls to collide with.
+ */
+export function missionBuildings(tiles, roads, { clear = () => true, walls = [] } = {}) {
+  const C = 40, cells = new Map(), key = (x, z) => Math.floor(x / C) + ':' + Math.floor(z / C); for (const r of roads) { const n = Math.max(1, Math.ceil(Math.hypot(r.x2 - r.x1, r.z2 - r.z1) / 20)); for (let i = 0; i <= n; i++) { const k = key(r.x1 + (r.x2 - r.x1) * i / n, r.z1 + (r.z2 - r.z1) * i / n), l = cells.get(k) || cells.set(k, new Set()).get(k); l.add(r); } }
+  const onRoad = (x, z) => { for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) for (const r of cells.get(key(x + i * C, z + j * C)) || []) { const dx = r.x2 - r.x1, dz = r.z2 - r.z1, t = Math.max(0, Math.min(1, ((x - r.x1) * dx + (z - r.z1) * dz) / (dx * dx + dz * dz || 1))); if (Math.hypot(x - r.x1 - dx * t, z - r.z1 - dz * t) < r.width / 2 + (r.arterial ? 3.3 : 0.6)) return true; } return false; };
+  const keep = new Map(), boxes = [];
+  for (const t of tiles) keep.set(t, t.buildings.filter((b) => {
+    const p = b.pts; let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity; for (const v of p) { x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); z0 = Math.min(z0, v.z); z1 = Math.max(z1, v.z); }
+    if (!clear(x0, x1, z0, z1) || walls.some((w) => x1 > w.minX && x0 < w.maxX && z1 > w.minZ && z0 < w.maxZ)) return false;
+    for (let i = 0; i < p.length; i++) { const a = p[i], c = p[(i + 1) % p.length], n = Math.max(1, Math.ceil(Math.hypot(c.x - a.x, c.z - a.z) / 3)); for (let k = 0; k < n; k++) if (onRoad(a.x + (c.x - a.x) * k / n, a.z + (c.z - a.z) * k / n)) return false; }
+    if (Math.abs(area(p)) >= 12) for (const q of solidBoxes(p, b.h || 6)) boxes.push(q); return true;
+  }));
+  return { keep, boxes };
+}
+export function nearestOnStreets(streets, x, z) {
+  let best = null;
+  for (const s of streets) for (let i = 1; i < s.pts.length; i++) {
+    const a = s.pts[i - 1], b = s.pts[i], dx = b.x - a.x, dz = b.z - a.z, L2 = dx * dx + dz * dz; if (!L2) continue;
+    const t = Math.max(0, Math.min(1, ((x - a.x) * dx + (z - a.z) * dz) / L2)), px = a.x + dx * t, pz = a.z + dz * t, d = Math.hypot(x - px, z - pz);
+    if (!best || d < best.d) best = { d, x: px, z: pz, dx: dx / Math.sqrt(L2), dz: dz / Math.sqrt(L2), street: s };
+  }
+  return best;
+}
+const hash = (x, z) => { const s = Math.sin(Math.round(x) * 127.1 + Math.round(z) * 311.7) * 43758.5453; return s - Math.floor(s); };
+const rgb = (h) => [(h >> 16 & 255) / 255, (h >> 8 & 255) / 255, (h & 255) / 255].map((v) => Math.pow(v, 2.2));
+const SIDING = [0xd6cfc2, 0x8c4a38, 0x5c6b73, 0xc9b79c, 0x9e5a40, 0x587266, 0xd8cbb8, 0xa87654, 0xe2d9c8, 0x697565].map(rgb), SHINGLE = [0x34383f, 0x4a3a36, 0x2f3d36, 0x46403c].map(rgb);
+const TRIM = rgb(0xd9d6cf), STONE = rgb(0x6b665e), CHIM = rgb(0x7c3d2a), ROOF = rgb(0x4a4d52), NONE = [1, 1, 1];
+
+/**
+ * Tile → triangles, grouped by material. Positions are relative to tile.origin, which keeps them sharp 20 km from the
+ * map's anchor. `height(x, z)` is the ground (flat by default); `triangulate(points)` returns index triples for flat roofs.
+ */
+export function buildGeometry(tile, { height = () => 0, triangulate, detail = true, step = Infinity, lift = 0.025, omit = null, mapFoliage = 0, roads = true, open = null } = {}) {
+  const layers = {}, O = tile.origin, colliders = [];
+  const L = (k) => layers[k] || (layers[k] = { pos: [], nor: [], col: [] });
+  const tri = (k, a, b, c, n, col = NONE, smooth = null) => { // winding follows the normal, so no face is ever inside out
+    const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
+    if ((uy * vz - uz * vy) * n[0] + (uz * vx - ux * vz) * n[1] + (ux * vy - uy * vx) * n[2] < 0) [b, c] = [c, b];
+    const l = L(k); for (const p of [a, b, c]) { l.pos.push(p[0] - O.x, p[1], p[2] - O.z); l.nor.push(...(smooth ? smooth(p) : n)); l.col.push(col[0], col[1], col[2]); }
+  };
+  const quad = (k, a, b, c, d, n, col, smooth = null) => { tri(k, a, b, c, n, col, smooth); tri(k, a, c, d, n, col, smooth); };
+  const UP = [0, 1, 0];
+  const ribbon = (k, a, b, off, w, y, ext = 0) => {
+    const dx = b.x - a.x, dz = b.z - a.z, len = Math.hypot(dx, dz); if (len < 0.05) return;
+    const ux = dx / len, uz = dz / len, nx = -uz, nz = ux, n = Math.max(1, Math.ceil(len / step)); let prev = null;
+    for (let i = 0; i <= n; i++) {
+      const t = i / n * (len + 2 * ext) - ext, x = a.x + ux * t, z = a.z + uz * t, l = [x + nx * (off - w / 2), 0, z + nz * (off - w / 2)], r = [x + nx * (off + w / 2), 0, z + nz * (off + w / 2)];
+      l[1] = height(l[0], l[2]) + y; r[1] = height(r[0], r[2]) + y;
+      if (prev) quad(k, prev[0], prev[1], r, l, UP); prev = [l, r];
+    }
+  };
+  if (roads) for (const s of tile.streets) { // roads: false where the game paves its own
+    const w = s.width, y = lift + (s.arterial ? 0.006 : 0);
+    for (let i = 1; i < s.pts.length; i++) {
+      const a = s.pts[i - 1], b = s.pts[i]; ribbon('road', a, b, 0, w, y);
+      if (i < s.pts.length - 1) for (let k = 0; k < 8; k++) { // round the bend
+        const p = (q) => { const x = b.x + Math.cos(q * Math.PI / 4) * w / 2, z = b.z + Math.sin(q * Math.PI / 4) * w / 2; return [x, height(x, z) + y - 0.003, z]; };
+        tri('road', [b.x, height(b.x, b.z) + y - 0.003, b.z], p(k), p(k + 1), UP);
+      }
+      if (!detail) continue;
+      if (s.arterial) for (const o of [-0.22, 0.22]) ribbon('line', a, b, o, 0.14, y + 0.012);
+      if (s.cls === 3) for (const side of [-1, 1]) ribbon('walk', a, b, side * (w / 2 + 1.9), 1.6, y - 0.012); // drawn under the roadway, so corners stay open
+    }
+  }
+  if (detail && roads) for (const c of streetCorners(tile.streets)) { // crosswalks where a main street meets another
+    if (!c.arms.some((a) => a.arterial)) continue;
+    for (const a of c.arms) {
+      const others = c.arms.filter((o) => o.name !== a.name); if (!others.length) continue;
+      const back = Math.max(...others.map((o) => o.width)) / 2 + 2.6, n = Math.floor(a.width / 1.3);
+      for (let i = 0; i < n; i++) { const o = (i - (n - 1) / 2) * 1.3, x = c.x + a.dx * back - a.dz * o, z = c.z + a.dz * back + a.dx * o; ribbon('white', { x: x - a.dx * 1.3, z: z - a.dz * 1.3 }, { x: x + a.dx * 1.3, z: z + a.dz * 1.3 }, 0, 0.55, lift + 0.02); }
+    }
+  }
+  for (const b of tile.buildings) {
+    let p = b.pts.filter((v, i, a) => { const q = a[(i + 1) % a.length]; return Math.hypot(v.x - q.x, v.z - q.z) > 0.05; });
+    const A = Math.abs(area(p)); if (p.length < 3 || A < 12) continue;
+    if (area(p) < 0) p = p.slice().reverse();
+    const box = orientedBox(p); if (!box) continue;
+    if (omit?.(box, b)) { for (const c of solidBoxes(p, b.h || 12)) colliders.push(c); continue; } // a hand-made landmark already stands here
+    const seed = hash(box.x, box.z), seed2 = hash(box.z, box.x), g = height(box.x, box.z), base = g - (step === Infinity ? 0 : 3);
+    const house = b.kind <= 2 && A < 330 && (b.h || 7) < 12.5, gable = house && A > box.A * 0.7 && box.W > 1.8;
+    let top = b.h || (house ? 5.2 + seed * 2.6 : 4.4 + Math.min(3.6, A / 700)); top = Math.max(top, 2.8);
+    const rise = gable ? Math.min(3.2, Math.max(1.1, box.W * 0.72), top * 0.45) : 0, eave = Math.max(2.4, top - rise);
+    const wall = house ? (seed2 > 0.72 ? 'brick' : 'siding') : top > 32 ? 'glass' : b.kind === 4 || seed > 0.45 ? 'brick' : 'stone';
+    const col = wall === 'siding' ? SIDING[Math.floor(seed * SIDING.length)] : NONE, roof = SHINGLE[Math.floor(seed2 * SHINGLE.length)];
+    // Houses stand on a limestone foundation. About a third of the frame houses are Kansas City shirtwaists: a stone or brick
+    // first storey under a frame second storey (ours: which houses, and the split height).
+    const shirt = house && wall === 'siding' && seed2 > 0.42 && eave > 4.8, split = shirt ? 3.1 : house ? Math.min(0.85, eave * 0.2) : 0, low = shirt && seed > 0.5 ? 'brick' : 'stone';
+    for (let i = 0; i < p.length; i++) { const a = p[i], c = p[(i + 1) % p.length], len = Math.hypot(c.x - a.x, c.z - a.z), n = [(c.z - a.z) / len, 0, -(c.x - a.x) / len];
+      if (split) quad(low, [a.x, base, a.z], [c.x, base, c.z], [c.x, g + split, c.z], [a.x, g + split, a.z], n, NONE);
+      quad(wall, [a.x, split ? g + split : base, a.z], [c.x, split ? g + split : base, c.z], [c.x, g + eave, c.z], [a.x, g + eave, a.z], n, col); }
+    if (gable) {
+      const { ux, uz } = box, vx = -uz, vz = ux, at = (a, c, y) => [box.x + ux * a + vx * c, g + y, box.z + uz * a + vz * c], o = 0.45, lo = eave - o * rise / box.W, hi = eave + rise, l = box.L + o, w = box.W + o, m = Math.hypot(rise, box.W);
+      for (const s of [-1, 1]) quad('roof', at(-l, s * w, lo), at(l, s * w, lo), at(l, 0, hi), at(-l, 0, hi), [vx * s * rise / m, box.W / m, vz * s * rise / m], roof);
+      for (const s of [-1, 1]) tri(wall, at(s * box.L, -box.W, eave), at(s * box.L, box.W, eave), at(s * box.L, 0, hi - 0.06), [ux * s, 0, uz * s], col);
+      const brick = (cx, cz, ax, az, hw, hd, y0, y1, k) => { // small box on axes (ax,az)
+        const P = (i, j, y) => [cx + ax * i * hw - az * j * hd, g + y, cz + az * i * hw + ax * j * hd];
+        for (const s of [-1, 1]) { quad('trim', P(s, -1, y0), P(s, 1, y0), P(s, 1, y1), P(s, -1, y1), [ax * s, 0, az * s], k); quad('trim', P(-1, s, y0), P(1, s, y0), P(1, s, y1), P(-1, s, y1), [-az * s, 0, ax * s], k); }
+        quad('trim', P(-1, -1, y1), P(1, -1, y1), P(1, 1, y1), P(-1, 1, y1), UP, k); quad('trim', P(-1, -1, y0), P(1, -1, y0), P(1, 1, y0), P(-1, 1, y0), [0, -1, 0], k);
+      };
+      if (detail) {
+        const front = nearestOnStreets(tile.streets.filter((s) => s.cls === 3), box.x, box.z);
+        if (front && front.d < 60) { // the porch faces the street the house really stands on
+          const fx = front.x - box.x, fz = front.z - box.z, du = fx * ux + fz * uz, dv = fx * vx + fz * vz, onU = Math.abs(du) / box.L > Math.abs(dv) / box.W, s = Math.sign(onU ? du : dv) || 1;
+          const nx = (onU ? ux : vx) * s, nz = (onU ? uz : vz) * s, half = (onU ? box.W : box.L) * 0.78, out = (onU ? box.L : box.W), D = 1.05, px = box.x + nx * (out + D), pz = box.z + nz * (out + D), h = Math.min(2.75, eave - 0.1);
+          brick(px, pz, nx, nz, D, half, step === Infinity ? 0 : -2, 0.42, STONE); brick(px, pz, nx, nz, D + 0.25, half + 0.25, h, h + 0.2, roof);
+          for (const e of [-1, 1]) brick(px + nx * (D - 0.2) - nz * e * (half - 0.2), pz + nz * (D - 0.2) + nx * e * (half - 0.2), nx, nz, 0.11, 0.11, 0.42, h, TRIM);
+        }
+        if (seed > 0.35) { const c = at(box.L * (seed2 - 0.5), box.W * 0.55, 0); brick(c[0], c[2], ux, uz, 0.36, 0.36, eave - 0.3, hi + 0.7, CHIM); }
+      }
+    } else if (triangulate) for (const [i, j, k] of triangulate(p)) tri('flat', [p[i].x, g + top, p[i].z], [p[j].x, g + top, p[j].z], [p[k].x, g + top, p[k].z], UP, house ? roof : ROOF);
+    for (const c of solidBoxes(p, top)) { c.minY = g; colliders.push(c); }
+  }
+  if (detail) streetLife(tile, { height, quad, tri, colliders, mapFoliage, open, lamps: roads });
+  return { layers, colliders };
+}
+
+const LEAF = [0x2f5a2c, 0x3b6b33, 0x4a7a3a, 0x2c4f34, 0x56803f].map(rgb), BARK = rgb(0x4a3a2c);
+/**
+ * Street trees and streetlamps along the real streets (ours: kinds, spacing and sizes; nothing here is surveyed).
+ * Trees stand in the front strip beyond the sidewalk, lamps on the curb strip, both clear of corners, driveways we can see
+ * (buildings) and other streets. Same street, same trees, for every player.
+ */
+export function streetLife(tile, { height, quad, tri, colliders, mapFoliage = 0, open = null, lamps: mainLamps = true }) {
+  const corners = streetCorners(tile.streets), boxes = tile.buildings.map((b) => { let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity; for (const v of b.pts) { x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); z0 = Math.min(z0, v.z); z1 = Math.max(z1, v.z); } return { p: b.pts, x0, x1, z0, z1 }; });
+  const free = (x, z, r, own) => (!open || open(x, z)) && !corners.some((c) => Math.hypot(c.x - x, c.z - z) < 12) && !boxes.some((b) => x > b.x0 - r && x < b.x1 + r && z > b.z0 - r && z < b.z1 + r && (inPoly(b.p, x, z) || edgeDist(b.p, x, z) < r))
+    && !tile.streets.some((s) => { const n = nearestOnStreets([s], x, z); return n && n.d < s.width / 2 + (s === own ? 0.3 : 1); });
+  const ring = (cx, y0, cz, r, h, sides, k, col, cap) => { // an upright prism
+    for (let i = 0; i < sides; i++) { const a = i / sides * Math.PI * 2, b = (i + 1) / sides * Math.PI * 2, m = (a + b) / 2, P = (q, y) => [cx + Math.cos(q) * r, y, cz + Math.sin(q) * r];
+      quad(k, P(a, y0), P(b, y0), P(b, y0 + h), P(a, y0 + h), [Math.cos(m), 0, Math.sin(m)], col); if (cap) tri(k, [cx, y0 + h, cz], P(a, y0 + h), P(b, y0 + h), [0, 1, 0], col); }
+  };
+  const crown = (cx, cy, cz, r, ry, col) => { // a low-poly ellipsoid
+    const LA = 4, LO = 7, phase = hash(cx, cz) * Math.PI * 2;
+    const V = (i, j) => { const t = i / LA * Math.PI, f = j / LO * Math.PI * 2, st = Math.sin(t);
+      const lobes = mapFoliage ? 1 + st * (0.12 * Math.sin(f * 3 + phase) + 0.1 * Math.cos(f * 5 + t * 3 + phase)) : 1;
+      return [cx + st * Math.cos(f) * r * lobes, cy + Math.cos(t) * ry, cz + st * Math.sin(f) * r * lobes]; };
+    const N = (v) => { const x = (v[0] - cx) / r, y = (v[1] - cy) / ry, z = (v[2] - cz) / r, l = Math.hypot(x, y, z) || 1; return [x / l, y / l, z / l]; };
+    for (let i = 0; i < LA; i++) for (let j = 0; j < LO; j++) { const a = V(i, j), b = V(i, j + 1), c = V(i + 1, j + 1), d = V(i + 1, j), n = N([(a[0] + c[0]) / 2, (a[1] + c[1]) / 2, (a[2] + c[2]) / 2]); const smooth = mapFoliage ? N : null; if (i === 0) tri('leaf', a, c, d, n, col, smooth); else if (i === LA - 1) tri('leaf', a, b, d, n, col, smooth); else quad('leaf', a, b, c, d, n, col, smooth); }
+  };
+  const along = (s, step, phase, fn) => { let d = phase; for (let i = 1; i < s.pts.length; i++) { const a = s.pts[i - 1], b = s.pts[i], L = Math.hypot(b.x - a.x, b.z - a.z); if (L < 0.01) continue; const ux = (b.x - a.x) / L, uz = (b.z - a.z) / L; for (; d < L; d += step) fn(a.x + ux * d, a.z + uz * d, ux, uz); d -= L; } };
+  let trees = 0, lamps = 0;
+  for (const s of tile.streets) {
+    if (s.cls > 3) continue;
+    const big = s.arterial, seed = hash(s.pts[0].x, s.pts[0].z);
+    along(s, big ? 21 : 13, 4 + seed * 8, (x, z, ux, uz) => { for (const side of [-1, 1]) {
+      const o = s.width / 2 + 3.4, tx = x - uz * o * side, tz = z + ux * o * side, h = hash(tx, tz); if (h < (big ? 0.2 : 0.32) || !free(tx, tz, 1.6)) continue;
+      const k = 0.8 + hash(tz, tx) * 0.55, g = height(tx, tz); ring(tx, g - 0.3, tz, 0.17 * k, 2.6 * k, 6, 'trim', BARK); crown(tx, g + 4.4 * k, tz, 2.3 * k, 2.1 * k, LEAF[Math.floor(h * LEAF.length)]);
+      colliders.push({ minX: tx - 0.3, maxX: tx + 0.3, minZ: tz - 0.3, maxZ: tz + 0.3, minY: g, maxY: g + 3, tree: true }); trees++; } });
+    if (mainLamps || !big) along(s, big ? 31 : 52, 9 + seed * 12, (x, z, ux, uz) => { for (const side of big ? [-1, 1] : [1]) {
+      const o = s.width / 2 + 0.55, lx = x - uz * o * side, lz = z + ux * o * side; if (!free(lx, lz, 0.8, s)) continue;
+      const g = height(lx, lz), H = big ? 8 : 6.6, ax = uz * side, az = -ux * side; ring(lx, g - 0.3, lz, 0.09, H + 0.3, 5, 'pole', NONE, true);
+      const hx = lx + ax * 1.5, hz = lz + az * 1.5, w = 0.5, d = 0.18, P = (i, j, y) => [hx + ax * i * w - az * j * d, g + y, hz + az * i * w + ax * j * d];
+      if (mapFoliage === 2) {
+        const A = (u,v,y) => [lx + ax*u - az*v, g+H+y, lz+az*u+ax*v], D=.045, L=1.25;
+        for (const q of [-1,1]) { quad('pole', A(0,q*D,-D), A(L,q*D,-D), A(L,q*D,D), A(0,q*D,D), [-az*q,0,ax*q], NONE);
+          quad('pole', A(0,-D,q*D), A(L,-D,q*D), A(L,D,q*D), A(0,D,q*D), [0,q,0], NONE); }
+      } else { quad('pole', [lx, g + H - 0.05, lz], [lx + ax * 1.3, g + H - 0.05, lz + az * 1.3], [lx + ax * 1.3, g + H + 0.05, lz + az * 1.3], [lx, g + H + 0.05, lz], [-az, 0, ax], NONE);
+        if (mapFoliage) quad('pole', [lx, g + H - 0.05, lz], [lx + ax * 1.3, g + H - 0.05, lz + az * 1.3], [lx + ax * 1.3, g + H + 0.05, lz + az * 1.3], [lx, g + H + 0.05, lz], [az, 0, -ax], NONE);
+      }
+      quad('pole', P(-1, -1, H + 0.12), P(1, -1, H + 0.12), P(1, 1, H + 0.12), P(-1, 1, H + 0.12), [0, 1, 0], NONE); quad('lamp', P(-1, -1, H - 0.08), P(1, -1, H - 0.08), P(1, 1, H - 0.08), P(-1, 1, H - 0.08), [0, -1, 0], NONE);
+      for (const q of [-1, 1]) { quad('pole', P(q, -1, H - 0.08), P(q, 1, H - 0.08), P(q, 1, H + 0.12), P(q, -1, H + 0.12), [ax * q, 0, az * q], NONE); quad('pole', P(-1, q, H - 0.08), P(1, q, H - 0.08), P(1, q, H + 0.12), P(-1, q, H + 0.12), [-az * q, 0, ax * q], NONE); }
+      colliders.push({ minX: lx - 0.15, maxX: lx + 0.15, minZ: lz - 0.15, maxZ: lz + 0.15, minY: g, maxY: g + H, tree: true }); lamps++; } });
+  }
+  tile.life = { trees, lamps };
+}
+
+/** Corners where two named streets share a point, with each street's direction there. */
+export function streetCorners(streets) {
+  const at = new Map();
+  for (const s of streets) if (s.cls <= 3) s.pts.forEach((p, i) => {
+    const k = p.x.toFixed(1) + ',' + p.z.toFixed(1), c = at.get(k) || at.set(k, { x: p.x, z: p.z, arms: [] }).get(k);
+    for (const q of [s.pts[i - 1], s.pts[i + 1]]) if (q) { const L = Math.hypot(q.x - p.x, q.z - p.z); if (L > 3) c.arms.push({ name: s.name, dx: (q.x - p.x) / L, dz: (q.z - p.z) / L, width: s.width, arterial: s.arterial }); }
+  });
+  return [...at.values()].filter((c) => new Set(c.arms.map((a) => a.name)).size > 1);
+}
+/** The hundred block at a point, read from the nearest real address on that street ("2700"), or ''. */
+export function hundredBlock(index, street, x, z) { const a = index.near(x, z, 110).find((g) => g.street === street); return a ? String(Math.floor(parseInt(a.nums[0]) / 100) * 100) : ''; }
+
+/** Addresses grouped by point: a corner store and the flats above it often share one. */
+export function addressIndex(list, cell = 40) {
+  const at = new Map(), cells = new Map();
+  for (const a of list) { const k = a.x.toFixed(1) + ',' + a.z.toFixed(1) + a.street, g = at.get(k); if (g) g.nums.push(a.num); else at.set(k, { x: a.x, z: a.z, street: a.street, zip: a.zip, nums: [a.num] }); }
+  for (const g of at.values()) { g.nums.sort((a, b) => parseInt(a) - parseInt(b)); g.text = (g.nums.length > 1 ? g.nums[0] + '–' + g.nums.at(-1) : g.nums[0]) + ' ' + g.street; const k = Math.floor(g.x / cell) + ':' + Math.floor(g.z / cell); (cells.get(k) || cells.set(k, []).get(k)).push(g); }
+  return { count: list.length, near(x, z, r) { const out = []; for (let i = Math.floor((x - r) / cell); i <= Math.floor((x + r) / cell); i++) for (let j = Math.floor((z - r) / cell); j <= Math.floor((z + r) / cell); j++) for (const g of cells.get(i + ':' + j) || []) { const d = Math.hypot(g.x - x, g.z - z); if (d <= r) out.push({ ...g, d }); } return out.sort((a, b) => a.d - b.d); } };
+}
+
+/** Loads tiles a few at a time, nearest first, and remembers them. A failed tile rests for 30 s. */
+export class TileStore {
+  constructor(toMeters, { base = '/api/kc/tile/', parallel = 4, keep = 120, fetcher = (u) => fetch(u) } = {}) { Object.assign(this, { toMeters, base, parallel, keep, fetcher }); this.tiles = new Map(); this.jobs = new Map(); this.rest = new Map(); this.queue = []; this.active = 0; }
+  get(c, r) { return this.tiles.get(c + ',' + r); }
+  load(c, r) {
+    const k = c + ',' + r; if (this.tiles.has(k)) return Promise.resolve(this.tiles.get(k)); if (this.jobs.has(k)) return this.jobs.get(k);
+    if (!onGrid(c, r) || (this.rest.get(k) || 0) > Date.now()) return Promise.resolve(null);
+    const p = new Promise((done) => this.queue.push({ c, r, k, done })); this.jobs.set(k, p); this.pump(); return p;
+  }
+  /** Drop queued work the player has already left behind. */
+  focus(c, r, n) { this.queue = this.queue.filter((q) => { const far = Math.max(Math.abs(q.c - c), Math.abs(q.r - r)) > n; if (far) { this.jobs.delete(q.k); q.done(null); } return !far; }); }
+  async pump() {
+    while (this.active < this.parallel && this.queue.length) {
+      const q = this.queue.shift(); this.active++;
+      (async () => {
+        let t = null;
+        try { const res = await this.fetcher(this.base + q.c + '/' + q.r); if (!res.ok) throw Error('HTTP ' + res.status); const raw = await res.json(); if (raw.v !== 1) throw Error('tile version'); t = decodeTile(raw, this.toMeters); t.made = fillAddresses(t); t.index = addressIndex(t.addresses); this.tiles.set(q.k, t); if (this.tiles.size > this.keep) this.tiles.delete(this.tiles.keys().next().value); }
+        catch { this.rest.set(q.k, Date.now() + 30000); }
+        this.jobs.delete(q.k); this.active--; q.done(t); this.pump();
+      })();
+    }
+  }
+}
+export async function findPlace(q) {
+  const res = await fetch('/api/kc/find', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ q }) });
+  if (!res.ok) throw Error(res.status === 429 ? 'Too many searches. Wait a minute.' : 'Address search is unavailable right now.');
+  return (await res.json()).places;
+}

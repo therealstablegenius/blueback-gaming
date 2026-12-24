@@ -1,4 +1,5 @@
 import http from 'node:http';
+import {sh9Release} from './src/sh9-release.ts';
 import {isIP} from 'node:net';
 import {hostSelector,openingSelector} from './src/ezmerelda.ts';
 import fs from 'node:fs';
@@ -6,6 +7,8 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {DatabaseSync} from 'node:sqlite';
 import {MachineCore,SECURITY} from './src/machine.ts';
+import {kcToday} from './src/kc-today.ts';
+import {kcMap} from './src/kc-tiles.ts';
 import {siteAssetPath,sitePagePolicy,assetCacheControl,siteRedirect} from './src/site-assets.ts';
 const here=path.dirname(fileURLToPath(import.meta.url));
 export function openStore(filename=':memory:'){
@@ -22,15 +25,19 @@ export function localServer(core,options={}){
   for(const name of fs.readdirSync(path.join(root,'casino-floor'))){
     if(fs.statSync(path.join(root,'casino-floor',name)).isFile())assets['/casino-floor/'+name]='casino-floor/'+name;
   }
-  for(const sub of ['hall','kc3d']){const dir=path.join(root,'casino-floor',sub);if(fs.existsSync(dir))for(const name of fs.readdirSync(dir))assets['/casino-floor/'+sub+'/'+name]='casino-floor/'+sub+'/'+name;}
+  // Every built subfolder (hall, kc3d, london3d/models, ...), so a new 3D asset folder is never left out.
+  for(const e of fs.readdirSync(path.join(root,'casino-floor'),{recursive:true,withFileTypes:true}))if(e.isFile()){const rel=path.relative(root,path.join(e.parentPath,e.name)).split(path.sep).join('/');assets['/'+rel]=rel;}
   assets['/casino-floor/']='casino-floor/index.html';
+  const nasa=path.join(root,'nasa-maps');if(fs.existsSync(nasa))for(const e of fs.readdirSync(nasa,{recursive:true,withFileTypes:true}))if(e.isFile()){const rel=path.relative(root,path.join(e.parentPath,e.name)).split(path.sep).join('/');assets['/'+rel]=rel;}
+  const sh9dir=path.join(root,'slaughterhouse9');
+  if(fs.existsSync(sh9dir))for(const name of fs.readdirSync(sh9dir))assets['/slaughterhouse9/'+name]='slaughterhouse9/'+name;
   const policies=path.join(root,'privacy');if(fs.existsSync(policies)){for(const name of fs.readdirSync(policies)){assets['/privacy/'+name]='privacy/'+name;if(name.endsWith('.html'))assets['/privacy/'+name.slice(0,-5)]='privacy/'+name;}assets['/privacy']=assets['/privacy/']='privacy/index.html';}
-  for(const f of ['build.json','verify-audio.html','verify-audio.js','verify-audio.css'])assets['/'+f]=f;
+  for(const f of ['THREE-LICENSE.txt','build.json','verify-audio.html','verify-audio.js','verify-audio.css'])if(fs.existsSync(path.join(root,f)))assets['/'+f]=f;
   assets['/ez-asides.js']='ez-asides.js';
   assets['/slots.html']='slots.html';assets['/orbital.html']='orbital.html';
  }
  if(fs.existsSync(path.join(root,'voice')))for(const file of fs.readdirSync(path.join(root,'voice')))if(/^[a-z-]+\.mp3$/.test(file))assets['/voice/'+file]='voice/'+file;
- const types={'.json':'application/json','.mp3':'audio/mpeg','.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.mp4':'video/mp4','.webmanifest':'application/manifest+json','.wasm':'application/wasm','.txt':'text/plain; charset=utf-8','.glb':'model/gltf-binary'};
+ const types={'.json':'application/json','.mp3':'audio/mpeg','.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.jpg':'image/jpeg','.png':'image/png','.webp':'image/webp','.mp4':'video/mp4','.webmanifest':'application/manifest+json','.wasm':'application/wasm','.task':'application/octet-stream','.txt':'text/plain; charset=utf-8','.glb':'model/gltf-binary','.gz':'application/gzip','.md':'text/markdown; charset=utf-8'};
  return http.createServer(async(req,res)=>{
   try{
    if(options.resolveTenant&&req.url==='/_ready'&&req.method==='GET'){res.writeHead(200,{'Content-Type':'text/plain','Cache-Control':'no-store'});res.end('ready');return;}
@@ -41,6 +48,10 @@ export function localServer(core,options={}){
    const url=(tenant?.origin||publicOrigin?.origin||'http://'+req.headers.host)+req.url,p=new URL(url).pathname;
    if(['GET','HEAD'].includes(req.method)&&p==='/casino-floor'&&options.assetsDir){res.writeHead(308,{Location:'/casino-floor/'});res.end();return;}
    if(['GET','HEAD'].includes(req.method)&&options.assetsDir){const moved=siteRedirect(p,new URL(url).search);if(moved){res.writeHead(308,{Location:moved});res.end();return;}}
+   if(['GET','HEAD'].includes(req.method)&&options.assetsDir){
+    const sh9=sh9Release(p);
+    if(sh9){res.writeHead(sh9.status,{...SECURITY,'Content-Type':'application/json','Cache-Control':'no-store'});res.end(req.method==='HEAD'?undefined:sh9.body);return;}
+   }
    if(['GET','HEAD'].includes(req.method)&&Object.hasOwn(assets,p)){
     const f=path.join(root,assets[p]),size=fs.statSync(f).size,ext=path.extname(f);const headers={...SECURITY,'Content-Type':types[ext],'Content-Length':size,'Cache-Control':assetCacheControl(p,200)};
     const policy=sitePagePolicy(siteAssetPath(p));if(policy)headers['Content-Security-Policy']=policy;if(policy&&policy.includes('youtube-nocookie'))headers['Referrer-Policy']='strict-origin-when-cross-origin';
@@ -61,7 +72,7 @@ export function localServer(core,options={}){
    }
    const chunks=[];let n=0;for await(const c of req){n+=c.length;if(n>8192){res.writeHead(413);res.end();return;}chunks.push(c);}
    const body=chunks.length?Buffer.concat(chunks):undefined;
-   const r=await (tenant?.core||core).fetch(new Request(url,{method:req.method,headers,body}));res.writeHead(r.status,Object.fromEntries(r.headers));res.end(Buffer.from(await r.arrayBuffer()));
+   const r=(p==='/api/kc-today'&&await kcToday(new Request(url,{method:req.method}),{fetch:options.todayFetch}))||(p.startsWith('/api/kc/')&&await kcMap(new Request(url,{method:req.method,headers,body}),{fetch:options.kcFetch,cache:options.kcCache}))||await (tenant?.core||core).fetch(new Request(url,{method:req.method,headers,body}));res.writeHead(r.status,Object.fromEntries(r.headers));res.end(Buffer.from(await r.arrayBuffer()));
   }catch(e){console.error(e);if(!res.headersSent)res.writeHead(500);res.end();}
  });
 }

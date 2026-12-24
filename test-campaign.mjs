@@ -1,0 +1,39 @@
+// The campaign pack, its sign worker, the 3rd District boundary, sign placement and the music player, without a browser.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync, writeFileSync, mkdtempSync, existsSync, statSync} from 'node:fs';
+import {join} from 'node:path';
+import {tmpdir} from 'node:os';
+import {pathToFileURL} from 'node:url';
+const F = 'axiom0-casino/floor/', dir = mkdtempSync(join(tmpdir(), 'camp-')), three = pathToFileURL('node_modules/three/build/three.module.js').href;
+for (const f of ['bb-campaign', 'kc-signs', 'kc-district', 'bb-player', 'bb-music', 'kc-grid', 'kc-centerlines']) writeFileSync(join(dir, f + '.mjs'), readFileSync(F + f + '.js', 'utf8').replaceAll('./three.module.js', three).replace(/from '\.\/([a-z-]+)\.js'/g, "from './$1.mjs'"));
+const load = (f) => import(pathToFileURL(join(dir, f + '.mjs')).href), pack = JSON.parse(readFileSync(F + 'campaign/pack.json', 'utf8'));
+test('the pack: every file is there, small enough to serve, and names who paid', () => {
+  assert.equal(pack.paidFor, 'Paid for by Howard Rice for 3rd District In District, Mark Hall, Treasurer');
+  for (const f of [...pack.signs, ...pack.banners, ...pack.videos, pack.film.file, pack.film.poster]) { assert.ok(existsSync(F + 'campaign/' + f), f); assert.ok(statSync(F + 'campaign/' + f).size < 24e6, f + ' fits the 25 MB file limit'); }
+  assert.ok(!/clerk/i.test(JSON.stringify(pack)), 'the City Clerk\u2019s Office seal is not campaign material');
+});
+test('the sign worker: everyone sees the same line-up, and every picture gets its turn in every slot', async () => {
+  const C = await load('bb-campaign'); assert.equal(C.turnOf(90_000, 45), 2); assert.equal(C.turnOf(90_000, 0), 2, 'a missing pace falls back to 45 s');
+  const n = pack.signs.length; for (let k = 0; k < 6; k++) assert.equal(new Set(Array.from({length: n}, (_, t) => C.showing(k, t, n))).size, n); assert.equal(C.showing(3, 9, 0), 0);
+});
+test('roadside spots keep apart, off the road, and respect what is already standing', async () => {
+  const C = await load('bb-campaign'), seg = [{x1: 0, z1: 0, x2: 1000, z2: 0, width: 14}], s = C.roadside(seg, {every: 150, max: 50}); assert.ok(s.length >= 5);
+  for (const a of s) { assert.ok(Math.abs(a.z) > 12, 'beside the road'); for (const b of s) if (a !== b) assert.ok(Math.hypot(a.x - b.x, a.z - b.z) >= 150); } assert.equal(C.roadside(seg, {clear: () => false}).length, 0);
+});
+test('the 3rd District: known corners fall on the right side of the line', async () => {
+  const D = await load('kc-district'); for (const [n, lat, lon] of [['18th & Vine', 39.091232, -94.563359], ['27th & Prospect', 39.077094, -94.55248], ['Ivanhoe', 39.0585, -94.559]]) assert.ok(D.inThird(lat, lon), n);
+  for (const [n, lat, lon] of [['City Hall', 39.0998, -94.5783], ['Westport', 39.054, -94.594], ['the Plaza', 39.042, -94.593], ['Brookside', 39.0225, -94.588]]) assert.ok(!D.inThird(lat, lon), n);
+  const o = D.outline((lat, lon) => ({x: lon * 86400, z: -lat * 111000}), 45); assert.ok(o.length > 700); for (let i = 1; i < o.length; i++) assert.ok(Math.hypot(o[i].x - o[i - 1].x, o[i].z - o[i - 1].z) < 90);
+});
+test('city signs: commercial walls only, never beside a public building, never inside anything', async () => {
+  const S = await load('kc-signs'), G = await load('kc-grid'), box = (x, z, w, d, kind, h = 12) => ({kind, h, pts: [{x: x - w / 2, z: z - d / 2}, {x: x + w / 2, z: z - d / 2}, {x: x + w / 2, z: z + d / 2}, {x: x - w / 2, z: z + d / 2}]});
+  const street = (name, pts) => ({name, cls: 3, width: 14, arterial: true, pts}), tile = (buildings) => { const streets = [street('A', [-300, 0, 300].map((x) => ({x, z: 0}))), street('B', [-300, 0, 300].map((z) => ({x: 0, z})))]; return {streets, buildings, corners: G.streetCorners(streets), colliders: []}; };
+  let walls = 0, boards = 0; for (let i = 0; i < 40; i++) { const x = 60 + i * 5, t = tile([box(x, 22, 26, 20, 3)]), s = S.signSpots(t); walls += s.filter((q) => q.kind === 'screen').length; boards += s.filter((q) => q.kind === 'board').length; for (const q of s) if (q.kind !== 'screen') assert.ok(!(Math.abs(q.x - x) < 13 && Math.abs(q.z - 22) < 10), 'not inside the store'); } assert.ok(walls > 5 && boards > 10, walls + ' ' + boards);
+  for (let i = 0; i < 40; i++) assert.equal(S.signSpots(tile([box(60 + i * 5, 22, 26, 20, 5), box(60 + i * 5, -22, 26, 20, 1)])).filter((q) => q.kind === 'screen').length, 0, 'no screens on schools, churches, offices or homes');
+  for (const q of S.signSpots(tile([box(20, 20, 20, 20, 5)]))) assert.ok(Math.hypot(q.x - 10, q.z - 10) > 45, 'nothing beside a public building');
+});
+test('the playlist: songs by name, and the next one skips what will not play', async () => {
+  const P = await load('bb-player'), t = P.tracks(); assert.ok(t.length > 30); assert.ok(t.every((x) => x.artist && (x.title || x.n))); assert.equal(t.filter((x) => !x.title).length, 0, 'every song has its title'); assert.equal(new Set(t.map((x) => x.id || x.list)).size, t.length, 'no repeats');
+  assert.equal(P.nextTrack(0, 1, [1, 2, 3], new Set([1]), false), 2); assert.equal(P.nextTrack(0, -1, [1, 2, 3], new Set(), false), 2); assert.equal(P.nextTrack(0, 1, [1, 2], new Set([0, 1]), false), -1); for (let i = 0; i < 20; i++) assert.notEqual(P.nextTrack(1, 1, [1, 2, 3], new Set(), true), 1);
+});

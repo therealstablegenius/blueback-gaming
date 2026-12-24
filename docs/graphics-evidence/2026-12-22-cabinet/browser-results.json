@@ -1,0 +1,5474 @@
+[
+  {
+    "name": "desktop",
+    "version": "before",
+    "readyMs": 4681,
+    "initial": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "viewport": [
+        1348,
+        928
+      ],
+      "buffer": [
+        982,
+        334
+      ],
+      "stage": [
+        57,
+        263.5,
+        1234,
+        419.9
+      ],
+      "aria": "Reel 1: 10\u00d7 7; Reel 2: 7; Reel 3: \ud83d\udd14",
+      "overflow": false,
+      "scrollHeight": 942,
+      "buttons": [
+        {
+          "id": "Switch machine",
+          "rect": [
+            365,
+            8,
+            221,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "focus",
+          "rect": [
+            598,
+            8,
+            79.6,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "voice",
+          "rect": [
+            689.6,
+            8,
+            119.4,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "ez-chat",
+          "rect": [
+            821,
+            8,
+            52.6,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "cab-host",
+          "rect": [
+            885.6,
+            8,
+            84.7,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "limits-deck",
+          "rect": [
+            982.4,
+            8,
+            69.2,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "bet-minus",
+          "rect": [
+            46,
+            779.5,
+            49.8,
+            55.8
+          ],
+          "disabled": true
+        },
+        {
+          "id": "bet-plus",
+          "rect": [
+            613.1,
+            779.5,
+            49.8,
+            55.8
+          ],
+          "disabled": false
+        },
+        {
+          "id": "spin-button",
+          "rect": [
+            684,
+            750.9,
+            619,
+            93
+          ],
+          "disabled": false
+        }
+      ],
+      "reduced": true
+    },
+    "single": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "viewport": [
+        1348,
+        928
+      ],
+      "buffer": [
+        982,
+        334
+      ],
+      "stage": [
+        57,
+        263.5,
+        1234,
+        419.9
+      ],
+      "aria": "Reel 1: BAR, \ud83d\udd14, \ud83c\udf52; Reel 2: \ud83d\udd14, \ud83c\udf52, \u25c6; Reel 3: \ud83c\udf52, \u25c6, \ud83d\udd14; Reel 4: \u25c6, \ud83d\udd14, \ud83c\udf52; Reel 5: \ud83d\udd14, \ud83c\udf52, \ud83c\udf52",
+      "overflow": false,
+      "scrollHeight": 942,
+      "buttons": [
+        {
+          "id": "Switch machine",
+          "rect": [
+            365,
+            8,
+            221,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "focus",
+          "rect": [
+            598,
+            8,
+            79.6,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "voice",
+          "rect": [
+            689.6,
+            8,
+            119.4,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "ez-chat",
+          "rect": [
+            821,
+            8,
+            52.6,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "cab-host",
+          "rect": [
+            885.6,
+            8,
+            84.7,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "limits-deck",
+          "rect": [
+            982.4,
+            8,
+            69.2,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "bet-minus",
+          "rect": [
+            46,
+            779.5,
+            49.8,
+            55.8
+          ],
+          "disabled": true
+        },
+        {
+          "id": "bet-plus",
+          "rect": [
+            613.1,
+            779.5,
+            49.8,
+            55.8
+          ],
+          "disabled": false
+        },
+        {
+          "id": "spin-button",
+          "rect": [
+            684,
+            750.9,
+            619,
+            93
+          ],
+          "disabled": false
+        }
+      ],
+      "reduced": true
+    },
+    "five": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "viewport": [
+        1348,
+        928
+      ],
+      "buffer": [
+        982,
+        334
+      ],
+      "stage": [
+        57,
+        263.5,
+        1234,
+        419.9
+      ],
+      "aria": "Reel 1: \ud83d\udd14, \ud83c\udf52, 7; Reel 2: \u25c6, \ud83d\udd14, \ud83c\udf52; Reel 3: \ud83c\udf52, \ud83c\udf52, BAR; Reel 4: BAR, \ud83d\udd14, \ud83c\udf52; Reel 5: \ud83c\udf52, 7, BAR",
+      "overflow": false,
+      "scrollHeight": 942,
+      "buttons": [
+        {
+          "id": "Switch machine",
+          "rect": [
+            365,
+            8,
+            221,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "focus",
+          "rect": [
+            598,
+            8,
+            79.6,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "voice",
+          "rect": [
+            689.6,
+            8,
+            119.4,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "ez-chat",
+          "rect": [
+            821,
+            8,
+            52.6,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "cab-host",
+          "rect": [
+            885.6,
+            8,
+            84.7,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "limits-deck",
+          "rect": [
+            982.4,
+            8,
+            69.2,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "bet-minus",
+          "rect": [
+            46,
+            779.5,
+            49.8,
+            55.8
+          ],
+          "disabled": true
+        },
+        {
+          "id": "bet-plus",
+          "rect": [
+            613.1,
+            779.5,
+            49.8,
+            55.8
+          ],
+          "disabled": false
+        },
+        {
+          "id": "spin-button",
+          "rect": [
+            684,
+            750.9,
+            619,
+            93
+          ],
+          "disabled": false
+        }
+      ],
+      "reduced": true
+    },
+    "royale": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "viewport": [
+        1348,
+        928
+      ],
+      "buffer": [
+        982,
+        334
+      ],
+      "stage": [
+        57,
+        263.5,
+        1234,
+        419.9
+      ],
+      "aria": "Reel 1: BAR; Reel 2: \ud83d\udd14; Reel 3: \ud83c\udf52",
+      "overflow": false,
+      "scrollHeight": 942,
+      "buttons": [
+        {
+          "id": "Switch machine",
+          "rect": [
+            365,
+            8,
+            221,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "focus",
+          "rect": [
+            598,
+            8,
+            79.6,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "voice",
+          "rect": [
+            689.6,
+            8,
+            119.4,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "ez-chat",
+          "rect": [
+            821,
+            8,
+            52.6,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "cab-host",
+          "rect": [
+            885.6,
+            8,
+            84.7,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "limits-deck",
+          "rect": [
+            982.4,
+            8,
+            69.2,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "bet-minus",
+          "rect": [
+            46,
+            779.5,
+            49.8,
+            55.8
+          ],
+          "disabled": true
+        },
+        {
+          "id": "bet-plus",
+          "rect": [
+            613.1,
+            779.5,
+            49.8,
+            55.8
+          ],
+          "disabled": false
+        },
+        {
+          "id": "spin-button",
+          "rect": [
+            684,
+            750.9,
+            619,
+            93
+          ],
+          "disabled": false
+        }
+      ],
+      "reduced": true
+    },
+    "restored": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "viewport": [
+        1348,
+        928
+      ],
+      "buffer": [
+        656,
+        248
+      ],
+      "stage": [
+        123,
+        660.9,
+        656.2,
+        247.9
+      ],
+      "aria": "Reel 1: \ud83d\udd14; Reel 2: BAR; Reel 3: \ud83d\udd14",
+      "overflow": false,
+      "scrollHeight": 1853,
+      "buttons": [
+        {
+          "id": "Switch machine",
+          "rect": [
+            377,
+            8,
+            221,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "focus",
+          "rect": [
+            610,
+            8,
+            65.7,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "voice",
+          "rect": [
+            687.7,
+            8,
+            109.3,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "ez-chat",
+          "rect": [
+            809,
+            8,
+            52.6,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "cab-host",
+          "rect": [
+            873.6,
+            8,
+            84.7,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "limits-deck",
+          "rect": [
+            970.4,
+            8,
+            69.2,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "bet-minus",
+          "rect": [
+            114,
+            1151.2,
+            37.4,
+            44
+          ],
+          "disabled": true
+        },
+        {
+          "id": "bet-plus",
+          "rect": [
+            404.7,
+            1151.2,
+            37.4,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "spin-button",
+          "rect": [
+            459.1,
+            1128.2,
+            330.1,
+            110
+          ],
+          "disabled": false
+        }
+      ],
+      "reduced": true
+    },
+    "receipt": {
+      "cost": "1",
+      "returned": "0",
+      "proof": "Verified seed, stops, paytable and progressive receipt arithmetic.",
+      "kind": "Net loss"
+    },
+    "contextRestored": null,
+    "quality": "auto",
+    "metrics": [
+      {
+        "ms": 60.10000000009313,
+        "calls": 9,
+        "tris": 3720
+      },
+      {
+        "ms": 65.70000000018626,
+        "calls": 9,
+        "tris": 3720
+      },
+      {
+        "ms": 64.29999999981374,
+        "calls": 9,
+        "tris": 3720
+      },
+      {
+        "ms": 59.60000000009313,
+        "calls": 9,
+        "tris": 3720
+      },
+      {
+        "ms": 67.1999999997206,
+        "calls": 9,
+        "tris": 3720
+      }
+    ],
+    "medianMs": 64.29999999981374,
+    "errors": [],
+    "missing": []
+  },
+  {
+    "name": "desktop",
+    "version": "after",
+    "readyMs": 685,
+    "initial": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "viewport": [
+        1348,
+        928
+      ],
+      "buffer": [
+        834,
+        283
+      ],
+      "stage": [
+        57,
+        267.5,
+        1234,
+        419.9
+      ],
+      "aria": "Reel 1: 10\u00d7 7; Reel 2: 7; Reel 3: \ud83d\udd14",
+      "overflow": false,
+      "scrollHeight": 946,
+      "buttons": [
+        {
+          "id": "Switch machine",
+          "rect": [
+            365,
+            8,
+            221,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "focus",
+          "rect": [
+            598,
+            8,
+            79.6,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "voice",
+          "rect": [
+            689.6,
+            8,
+            119.4,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "ez-chat",
+          "rect": [
+            821,
+            8,
+            52.6,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "cab-host",
+          "rect": [
+            885.6,
+            8,
+            84.7,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "limits-deck",
+          "rect": [
+            982.4,
+            8,
+            69.2,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "bet-minus",
+          "rect": [
+            46,
+            783.5,
+            55.3,
+            55.8
+          ],
+          "disabled": true
+        },
+        {
+          "id": "bet-plus",
+          "rect": [
+            607.6,
+            783.5,
+            55.3,
+            55.8
+          ],
+          "disabled": false
+        },
+        {
+          "id": "spin-button",
+          "rect": [
+            684,
+            754.9,
+            619,
+            93
+          ],
+          "disabled": false
+        }
+      ],
+      "reduced": true
+    },
+    "single": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "viewport": [
+        1348,
+        928
+      ],
+      "buffer": [
+        834,
+        283
+      ],
+      "stage": [
+        57,
+        267.5,
+        1234,
+        419.9
+      ],
+      "aria": "Reel 1: BAR, \ud83d\udd14, \ud83c\udf52; Reel 2: \ud83d\udd14, \ud83c\udf52, \u25c6; Reel 3: \ud83c\udf52, \u25c6, \ud83d\udd14; Reel 4: \u25c6, \ud83d\udd14, \ud83c\udf52; Reel 5: \ud83d\udd14, \ud83c\udf52, \ud83c\udf52",
+      "overflow": false,
+      "scrollHeight": 946,
+      "buttons": [
+        {
+          "id": "Switch machine",
+          "rect": [
+            365,
+            8,
+            221,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "focus",
+          "rect": [
+            598,
+            8,
+            79.6,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "voice",
+          "rect": [
+            689.6,
+            8,
+            119.4,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "ez-chat",
+          "rect": [
+            821,
+            8,
+            52.6,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "cab-host",
+          "rect": [
+            885.6,
+            8,
+            84.7,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "limits-deck",
+          "rect": [
+            982.4,
+            8,
+            69.2,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "bet-minus",
+          "rect": [
+            46,
+            783.5,
+            55.3,
+            55.8
+          ],
+          "disabled": true
+        },
+        {
+          "id": "bet-plus",
+          "rect": [
+            607.6,
+            783.5,
+            55.3,
+            55.8
+          ],
+          "disabled": false
+        },
+        {
+          "id": "spin-button",
+          "rect": [
+            684,
+            754.9,
+            619,
+            93
+          ],
+          "disabled": false
+        }
+      ],
+      "reduced": true
+    },
+    "five": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "viewport": [
+        1348,
+        928
+      ],
+      "buffer": [
+        834,
+        283
+      ],
+      "stage": [
+        57,
+        267.5,
+        1234,
+        419.9
+      ],
+      "aria": "Reel 1: \ud83d\udd14, \ud83c\udf52, 7; Reel 2: \u25c6, \ud83d\udd14, \ud83c\udf52; Reel 3: \ud83c\udf52, \ud83c\udf52, BAR; Reel 4: BAR, \ud83d\udd14, \ud83c\udf52; Reel 5: \ud83c\udf52, 7, BAR",
+      "overflow": false,
+      "scrollHeight": 946,
+      "buttons": [
+        {
+          "id": "Switch machine",
+          "rect": [
+            365,
+            8,
+            221,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "focus",
+          "rect": [
+            598,
+            8,
+            79.6,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "voice",
+          "rect": [
+            689.6,
+            8,
+            119.4,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "ez-chat",
+          "rect": [
+            821,
+            8,
+            52.6,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "cab-host",
+          "rect": [
+            885.6,
+            8,
+            84.7,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "limits-deck",
+          "rect": [
+            982.4,
+            8,
+            69.2,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "bet-minus",
+          "rect": [
+            46,
+            783.5,
+            55.3,
+            55.8
+          ],
+          "disabled": true
+        },
+        {
+          "id": "bet-plus",
+          "rect": [
+            607.6,
+            783.5,
+            55.3,
+            55.8
+          ],
+          "disabled": false
+        },
+        {
+          "id": "spin-button",
+          "rect": [
+            684,
+            754.9,
+            619,
+            93
+          ],
+          "disabled": false
+        }
+      ],
+      "reduced": true
+    },
+    "royale": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "viewport": [
+        1348,
+        928
+      ],
+      "buffer": [
+        834,
+        283
+      ],
+      "stage": [
+        57,
+        267.5,
+        1234,
+        419.9
+      ],
+      "aria": "Reel 1: BAR; Reel 2: \ud83d\udd14; Reel 3: \ud83c\udf52",
+      "overflow": false,
+      "scrollHeight": 946,
+      "buttons": [
+        {
+          "id": "Switch machine",
+          "rect": [
+            365,
+            8,
+            221,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "focus",
+          "rect": [
+            598,
+            8,
+            79.6,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "voice",
+          "rect": [
+            689.6,
+            8,
+            119.4,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "ez-chat",
+          "rect": [
+            821,
+            8,
+            52.6,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "cab-host",
+          "rect": [
+            885.6,
+            8,
+            84.7,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "limits-deck",
+          "rect": [
+            982.4,
+            8,
+            69.2,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "bet-minus",
+          "rect": [
+            46,
+            783.5,
+            55.3,
+            55.8
+          ],
+          "disabled": true
+        },
+        {
+          "id": "bet-plus",
+          "rect": [
+            607.6,
+            783.5,
+            55.3,
+            55.8
+          ],
+          "disabled": false
+        },
+        {
+          "id": "spin-button",
+          "rect": [
+            684,
+            754.9,
+            619,
+            93
+          ],
+          "disabled": false
+        }
+      ],
+      "reduced": true
+    },
+    "restored": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "viewport": [
+        1348,
+        928
+      ],
+      "buffer": [
+        557,
+        210
+      ],
+      "stage": [
+        123,
+        664.9,
+        656.2,
+        247.9
+      ],
+      "aria": "Reel 1: \u25c6; Reel 2: \ud83c\udf52; Reel 3: \ud83d\udd14",
+      "overflow": false,
+      "scrollHeight": 1857,
+      "buttons": [
+        {
+          "id": "Switch machine",
+          "rect": [
+            377,
+            8,
+            221,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "focus",
+          "rect": [
+            610,
+            8,
+            65.7,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "voice",
+          "rect": [
+            687.7,
+            8,
+            109.3,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "ez-chat",
+          "rect": [
+            809,
+            8,
+            52.6,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "cab-host",
+          "rect": [
+            873.6,
+            8,
+            84.7,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "limits-deck",
+          "rect": [
+            970.4,
+            8,
+            69.2,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "bet-minus",
+          "rect": [
+            114,
+            1155.2,
+            44,
+            44
+          ],
+          "disabled": true
+        },
+        {
+          "id": "bet-plus",
+          "rect": [
+            398.1,
+            1155.2,
+            44,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "spin-button",
+          "rect": [
+            459.1,
+            1132.2,
+            330.1,
+            110
+          ],
+          "disabled": false
+        }
+      ],
+      "reduced": true
+    },
+    "receipt": {
+      "cost": "1",
+      "returned": "0",
+      "proof": "Verified seed, stops, paytable and progressive receipt arithmetic.",
+      "kind": "Net loss"
+    },
+    "contextRestored": true,
+    "quality": "auto",
+    "metrics": [
+      {
+        "ms": 61.60000000009313,
+        "calls": 8,
+        "tris": 1346
+      },
+      {
+        "ms": 62.1999999997206,
+        "calls": 8,
+        "tris": 1346
+      },
+      {
+        "ms": 62.3000000002794,
+        "calls": 8,
+        "tris": 1346
+      },
+      {
+        "ms": 61.8000000002794,
+        "calls": 8,
+        "tris": 1346
+      },
+      {
+        "ms": 61.6999999997206,
+        "calls": 8,
+        "tris": 1346
+      }
+    ],
+    "medianMs": 61.8000000002794,
+    "errors": [],
+    "missing": []
+  },
+  {
+    "name": "mobile",
+    "version": "before",
+    "readyMs": 986,
+    "initial": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "viewport": [
+        390,
+        844
+      ],
+      "buffer": [
+        323,
+        146
+      ],
+      "stage": [
+        33.3,
+        254.2,
+        323.3,
+        146.1
+      ],
+      "aria": "Reel 1: 10\u00d7 7; Reel 2: 7; Reel 3: \ud83d\udd14",
+      "overflow": false,
+      "scrollHeight": 844,
+      "buttons": [
+        {
+          "id": "Switch machine",
+          "rect": [
+            63.1,
+            8,
+            154.9,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "focus",
+          "rect": [
+            225,
+            8,
+            57.9,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "voice",
+          "rect": [
+            289.9,
+            8,
+            92.1,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "ez-chat",
+          "rect": [
+            114.9,
+            52,
+            34.8,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "cab-host",
+          "rect": [
+            156.7,
+            52,
+            62.3,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "limits-deck",
+          "rect": [
+            226,
+            52,
+            49.1,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "bet-minus",
+          "rect": [
+            24.3,
+            477.3,
+            31.9,
+            44
+          ],
+          "disabled": true
+        },
+        {
+          "id": "bet-plus",
+          "rect": [
+            157.6,
+            477.3,
+            31.9,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "spin-button",
+          "rect": [
+            199.5,
+            454.3,
+            167.2,
+            74
+          ],
+          "disabled": false
+        }
+      ],
+      "reduced": true
+    },
+    "single": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "viewport": [
+        390,
+        844
+      ],
+      "buffer": [
+        323,
+        146
+      ],
+      "stage": [
+        33.3,
+        292.2,
+        323.3,
+        146.1
+      ],
+      "aria": "Reel 1: BAR, \ud83d\udd14, \ud83c\udf52; Reel 2: \ud83d\udd14, \ud83c\udf52, \u25c6; Reel 3: \ud83c\udf52, \u25c6, \ud83d\udd14; Reel 4: \u25c6, \ud83d\udd14, \ud83c\udf52; Reel 5: \ud83d\udd14, \ud83c\udf52, \ud83c\udf52",
+      "overflow": false,
+      "scrollHeight": 844,
+      "buttons": [
+        {
+          "id": "Switch machine",
+          "rect": [
+            63.1,
+            8,
+            154.9,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "focus",
+          "rect": [
+            225,
+            8,
+            57.9,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "voice",
+          "rect": [
+            289.9,
+            8,
+            92.1,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "ez-chat",
+          "rect": [
+            114.9,
+            52,
+            34.8,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "cab-host",
+          "rect": [
+            156.7,
+            52,
+            62.3,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "limits-deck",
+          "rect": [
+            226,
+            52,
+            49.1,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "bet-minus",
+          "rect": [
+            24.3,
+            515.3,
+            31.9,
+            44
+          ],
+          "disabled": true
+        },
+        {
+          "id": "bet-plus",
+          "rect": [
+            157.6,
+            515.3,
+            31.9,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "spin-button",
+          "rect": [
+            199.5,
+            492.3,
+            167.2,
+            74
+          ],
+          "disabled": false
+        }
+      ],
+      "reduced": true
+    },
+    "five": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "viewport": [
+        390,
+        844
+      ],
+      "buffer": [
+        323,
+        146
+      ],
+      "stage": [
+        33.3,
+        292.2,
+        323.3,
+        146.1
+      ],
+      "aria": "Reel 1: \ud83d\udd14, \ud83c\udf52, 7; Reel 2: \u25c6, \ud83d\udd14, \ud83c\udf52; Reel 3: \ud83c\udf52, \ud83c\udf52, BAR; Reel 4: BAR, \ud83d\udd14, \ud83c\udf52; Reel 5: \ud83c\udf52, 7, BAR",
+      "overflow": false,
+      "scrollHeight": 844,
+      "buttons": [
+        {
+          "id": "Switch machine",
+          "rect": [
+            63.1,
+            8,
+            154.9,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "focus",
+          "rect": [
+            225,
+            8,
+            57.9,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "voice",
+          "rect": [
+            289.9,
+            8,
+            92.1,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "ez-chat",
+          "rect": [
+            114.9,
+            52,
+            34.8,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "cab-host",
+          "rect": [
+            156.7,
+            52,
+            62.3,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "limits-deck",
+          "rect": [
+            226,
+            52,
+            49.1,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "bet-minus",
+          "rect": [
+            24.3,
+            515.3,
+            31.9,
+            44
+          ],
+          "disabled": true
+        },
+        {
+          "id": "bet-plus",
+          "rect": [
+            157.6,
+            515.3,
+            31.9,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "spin-button",
+          "rect": [
+            199.5,
+            492.3,
+            167.2,
+            74
+          ],
+          "disabled": false
+        }
+      ],
+      "reduced": true
+    },
+    "royale": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "viewport": [
+        390,
+        844
+      ],
+      "buffer": [
+        323,
+        146
+      ],
+      "stage": [
+        33.3,
+        292.2,
+        323.3,
+        146.1
+      ],
+      "aria": "Reel 1: BAR; Reel 2: \ud83d\udd14; Reel 3: \ud83c\udf52",
+      "overflow": false,
+      "scrollHeight": 844,
+      "buttons": [
+        {
+          "id": "Switch machine",
+          "rect": [
+            63.1,
+            8,
+            154.9,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "focus",
+          "rect": [
+            225,
+            8,
+            57.9,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "voice",
+          "rect": [
+            289.9,
+            8,
+            92.1,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "ez-chat",
+          "rect": [
+            114.9,
+            52,
+            34.8,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "cab-host",
+          "rect": [
+            156.7,
+            52,
+            62.3,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "limits-deck",
+          "rect": [
+            226,
+            52,
+            49.1,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "bet-minus",
+          "rect": [
+            24.3,
+            515.3,
+            31.9,
+            44
+          ],
+          "disabled": true
+        },
+        {
+          "id": "bet-plus",
+          "rect": [
+            157.6,
+            515.3,
+            31.9,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "spin-button",
+          "rect": [
+            199.5,
+            492.3,
+            167.2,
+            74
+          ],
+          "disabled": false
+        }
+      ],
+      "reduced": true
+    },
+    "restored": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "viewport": [
+        390,
+        844
+      ],
+      "buffer": [
+        316,
+        116
+      ],
+      "stage": [
+        37,
+        598.8,
+        316,
+        115.6
+      ],
+      "aria": "Reel 1: \u25c6; Reel 2: \u25c6; Reel 3: \u25c6",
+      "overflow": false,
+      "scrollHeight": 3012,
+      "buttons": [
+        {
+          "id": "Switch machine",
+          "rect": [
+            63.1,
+            8,
+            175.5,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "focus",
+          "rect": [
+            245.6,
+            8,
+            46,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "voice",
+          "rect": [
+            298.6,
+            8,
+            83.4,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "ez-chat",
+          "rect": [
+            114.9,
+            52,
+            34.8,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "cab-host",
+          "rect": [
+            156.7,
+            52,
+            62.3,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "limits-deck",
+          "rect": [
+            226,
+            52,
+            49.1,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "bet-minus",
+          "rect": [
+            28,
+            946.1,
+            31.7,
+            44
+          ],
+          "disabled": true
+        },
+        {
+          "id": "bet-plus",
+          "rect": [
+            157.8,
+            946.1,
+            31.7,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "spin-button",
+          "rect": [
+            199.5,
+            923.1,
+            163.5,
+            110
+          ],
+          "disabled": false
+        }
+      ],
+      "reduced": true
+    },
+    "receipt": {
+      "cost": "1",
+      "returned": "25",
+      "proof": "Verified seed, stops, paytable and progressive receipt arithmetic.",
+      "kind": "Net win"
+    },
+    "contextRestored": null,
+    "quality": "auto",
+    "metrics": [
+      {
+        "ms": 19.699999999720603,
+        "calls": 9,
+        "tris": 3720
+      },
+      {
+        "ms": 16.5,
+        "calls": 9,
+        "tris": 3720
+      },
+      {
+        "ms": 26.799999999813735,
+        "calls": 9,
+        "tris": 3720
+      },
+      {
+        "ms": 31.5,
+        "calls": 9,
+        "tris": 3720
+      },
+      {
+        "ms": 17.299999999813735,
+        "calls": 9,
+        "tris": 3720
+      }
+    ],
+    "medianMs": 19.699999999720603,
+    "errors": [],
+    "missing": []
+  },
+  {
+    "name": "mobile",
+    "version": "after",
+    "readyMs": 845,
+    "initial": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "viewport": [
+        390,
+        844
+      ],
+      "buffer": [
+        274,
+        124
+      ],
+      "stage": [
+        33.3,
+        262.2,
+        323.3,
+        146.1
+      ],
+      "aria": "Reel 1: 10\u00d7 7; Reel 2: 7; Reel 3: \ud83d\udd14",
+      "overflow": false,
+      "scrollHeight": 844,
+      "buttons": [
+        {
+          "id": "Switch machine",
+          "rect": [
+            63.1,
+            8,
+            103.9,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "focus",
+          "rect": [
+            174,
+            8,
+            57.9,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "voice",
+          "rect": [
+            238.9,
+            8,
+            92.1,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "ez-chat",
+          "rect": [
+            338,
+            8,
+            44,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "cab-host",
+          "rect": [
+            135.8,
+            56,
+            62.3,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "limits-deck",
+          "rect": [
+            205.1,
+            56,
+            49.1,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "bet-minus",
+          "rect": [
+            24.3,
+            485.3,
+            44,
+            44
+          ],
+          "disabled": true
+        },
+        {
+          "id": "bet-plus",
+          "rect": [
+            145.5,
+            485.3,
+            44,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "spin-button",
+          "rect": [
+            199.5,
+            462.3,
+            167.2,
+            74
+          ],
+          "disabled": false
+        }
+      ],
+      "reduced": true
+    },
+    "single": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "viewport": [
+        390,
+        844
+      ],
+      "buffer": [
+        274,
+        124
+      ],
+      "stage": [
+        33.3,
+        300.2,
+        323.3,
+        146.1
+      ],
+      "aria": "Reel 1: BAR, \ud83d\udd14, \ud83c\udf52; Reel 2: \ud83d\udd14, \ud83c\udf52, \u25c6; Reel 3: \ud83c\udf52, \u25c6, \ud83d\udd14; Reel 4: \u25c6, \ud83d\udd14, \ud83c\udf52; Reel 5: \ud83d\udd14, \ud83c\udf52, \ud83c\udf52",
+      "overflow": false,
+      "scrollHeight": 844,
+      "buttons": [
+        {
+          "id": "Switch machine",
+          "rect": [
+            63.1,
+            8,
+            103.9,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "focus",
+          "rect": [
+            174,
+            8,
+            57.9,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "voice",
+          "rect": [
+            238.9,
+            8,
+            92.1,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "ez-chat",
+          "rect": [
+            338,
+            8,
+            44,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "cab-host",
+          "rect": [
+            135.8,
+            56,
+            62.3,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "limits-deck",
+          "rect": [
+            205.1,
+            56,
+            49.1,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "bet-minus",
+          "rect": [
+            24.3,
+            523.3,
+            44,
+            44
+          ],
+          "disabled": true
+        },
+        {
+          "id": "bet-plus",
+          "rect": [
+            145.5,
+            523.3,
+            44,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "spin-button",
+          "rect": [
+            199.5,
+            500.3,
+            167.2,
+            74
+          ],
+          "disabled": false
+        }
+      ],
+      "reduced": true
+    },
+    "five": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "viewport": [
+        390,
+        844
+      ],
+      "buffer": [
+        274,
+        124
+      ],
+      "stage": [
+        33.3,
+        300.2,
+        323.3,
+        146.1
+      ],
+      "aria": "Reel 1: \ud83d\udd14, \ud83c\udf52, 7; Reel 2: \u25c6, \ud83d\udd14, \ud83c\udf52; Reel 3: \ud83c\udf52, \ud83c\udf52, BAR; Reel 4: BAR, \ud83d\udd14, \ud83c\udf52; Reel 5: \ud83c\udf52, 7, BAR",
+      "overflow": false,
+      "scrollHeight": 844,
+      "buttons": [
+        {
+          "id": "Switch machine",
+          "rect": [
+            63.1,
+            8,
+            103.9,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "focus",
+          "rect": [
+            174,
+            8,
+            57.9,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "voice",
+          "rect": [
+            238.9,
+            8,
+            92.1,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "ez-chat",
+          "rect": [
+            338,
+            8,
+            44,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "cab-host",
+          "rect": [
+            135.8,
+            56,
+            62.3,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "limits-deck",
+          "rect": [
+            205.1,
+            56,
+            49.1,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "bet-minus",
+          "rect": [
+            24.3,
+            523.3,
+            44,
+            44
+          ],
+          "disabled": true
+        },
+        {
+          "id": "bet-plus",
+          "rect": [
+            145.5,
+            523.3,
+            44,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "spin-button",
+          "rect": [
+            199.5,
+            500.3,
+            167.2,
+            74
+          ],
+          "disabled": false
+        }
+      ],
+      "reduced": true
+    },
+    "royale": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "viewport": [
+        390,
+        844
+      ],
+      "buffer": [
+        274,
+        124
+      ],
+      "stage": [
+        33.3,
+        300.2,
+        323.3,
+        146.1
+      ],
+      "aria": "Reel 1: BAR; Reel 2: \ud83d\udd14; Reel 3: \ud83c\udf52",
+      "overflow": false,
+      "scrollHeight": 844,
+      "buttons": [
+        {
+          "id": "Switch machine",
+          "rect": [
+            63.1,
+            8,
+            103.9,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "focus",
+          "rect": [
+            174,
+            8,
+            57.9,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "voice",
+          "rect": [
+            238.9,
+            8,
+            92.1,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "ez-chat",
+          "rect": [
+            338,
+            8,
+            44,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "cab-host",
+          "rect": [
+            135.8,
+            56,
+            62.3,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "limits-deck",
+          "rect": [
+            205.1,
+            56,
+            49.1,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "bet-minus",
+          "rect": [
+            24.3,
+            523.3,
+            44,
+            44
+          ],
+          "disabled": true
+        },
+        {
+          "id": "bet-plus",
+          "rect": [
+            145.5,
+            523.3,
+            44,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "spin-button",
+          "rect": [
+            199.5,
+            500.3,
+            167.2,
+            74
+          ],
+          "disabled": false
+        }
+      ],
+      "reduced": true
+    },
+    "restored": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "viewport": [
+        390,
+        844
+      ],
+      "buffer": [
+        268,
+        98
+      ],
+      "stage": [
+        37,
+        606.8,
+        316,
+        115.6
+      ],
+      "aria": "Reel 1: \ud83d\udd14; Reel 2: 7; Reel 3: \ud83c\udf52",
+      "overflow": false,
+      "scrollHeight": 2966,
+      "buttons": [
+        {
+          "id": "Switch machine",
+          "rect": [
+            63.1,
+            8,
+            55.1,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "focus",
+          "rect": [
+            125.2,
+            8,
+            46,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "voice",
+          "rect": [
+            178.3,
+            8,
+            83.4,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "ez-chat",
+          "rect": [
+            268.7,
+            8,
+            44,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "cab-host",
+          "rect": [
+            319.7,
+            8,
+            62.3,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "limits-deck",
+          "rect": [
+            170.5,
+            56,
+            49.1,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "bet-minus",
+          "rect": [
+            28,
+            954.1,
+            44,
+            44
+          ],
+          "disabled": true
+        },
+        {
+          "id": "bet-plus",
+          "rect": [
+            145.5,
+            954.1,
+            44,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "spin-button",
+          "rect": [
+            199.5,
+            931.1,
+            163.5,
+            110
+          ],
+          "disabled": false
+        }
+      ],
+      "reduced": true
+    },
+    "receipt": {
+      "cost": "1",
+      "returned": "0",
+      "proof": "Verified seed, stops, paytable and progressive receipt arithmetic.",
+      "kind": "Net loss"
+    },
+    "contextRestored": null,
+    "quality": "auto",
+    "metrics": [
+      {
+        "ms": 16.399999999906868,
+        "calls": 8,
+        "tris": 1346
+      },
+      {
+        "ms": 12.400000000372529,
+        "calls": 8,
+        "tris": 1346
+      },
+      {
+        "ms": 13,
+        "calls": 8,
+        "tris": 1346
+      },
+      {
+        "ms": 13.300000000279397,
+        "calls": 8,
+        "tris": 1346
+      },
+      {
+        "ms": 19.699999999720603,
+        "calls": 8,
+        "tris": 1346
+      }
+    ],
+    "medianMs": 13.300000000279397,
+    "errors": [],
+    "missing": []
+  },
+  {
+    "name": "compact",
+    "version": "before",
+    "readyMs": 3923,
+    "initial": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "viewport": [
+        320,
+        568
+      ],
+      "buffer": [
+        526,
+        238
+      ],
+      "stage": [
+        28.6,
+        237.3,
+        262.7,
+        118.8
+      ],
+      "aria": "Reel 1: 10\u00d7 7; Reel 2: 7; Reel 3: \ud83d\udd14",
+      "overflow": false,
+      "scrollHeight": 568,
+      "buttons": [
+        {
+          "id": "Switch machine",
+          "rect": [
+            63.1,
+            8,
+            184,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "focus",
+          "rect": [
+            254.1,
+            8,
+            57.9,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "voice",
+          "rect": [
+            30.3,
+            52,
+            92.1,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "ez-chat",
+          "rect": [
+            129.4,
+            52,
+            34.8,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "cab-host",
+          "rect": [
+            171.3,
+            52,
+            62.3,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "limits-deck",
+          "rect": [
+            240.6,
+            52,
+            49.1,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "bet-minus",
+          "rect": [
+            19.6,
+            450.2,
+            29.9,
+            44
+          ],
+          "disabled": true
+        },
+        {
+          "id": "bet-plus",
+          "rect": [
+            124.6,
+            450.2,
+            29.9,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "spin-button",
+          "rect": [
+            164.5,
+            410.1,
+            136.9,
+            85
+          ],
+          "disabled": false
+        }
+      ],
+      "reduced": true
+    },
+    "single": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "viewport": [
+        320,
+        568
+      ],
+      "buffer": [
+        526,
+        238
+      ],
+      "stage": [
+        28.6,
+        263.3,
+        262.7,
+        118.8
+      ],
+      "aria": "Reel 1: BAR, \ud83d\udd14, \ud83c\udf52; Reel 2: \ud83d\udd14, \ud83c\udf52, \u25c6; Reel 3: \ud83c\udf52, \u25c6, \ud83d\udd14; Reel 4: \u25c6, \ud83d\udd14, \ud83c\udf52; Reel 5: \ud83d\udd14, \ud83c\udf52, \ud83c\udf52",
+      "overflow": false,
+      "scrollHeight": 625,
+      "buttons": [
+        {
+          "id": "Switch machine",
+          "rect": [
+            63.1,
+            8,
+            184,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "focus",
+          "rect": [
+            254.1,
+            8,
+            57.9,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "voice",
+          "rect": [
+            30.3,
+            52,
+            92.1,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "ez-chat",
+          "rect": [
+            129.4,
+            52,
+            34.8,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "cab-host",
+          "rect": [
+            171.3,
+            52,
+            62.3,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "limits-deck",
+          "rect": [
+            240.6,
+            52,
+            49.1,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "bet-minus",
+          "rect": [
+            19.6,
+            495.2,
+            29.9,
+            44
+          ],
+          "disabled": true
+        },
+        {
+          "id": "bet-plus",
+          "rect": [
+            124.6,
+            495.2,
+            29.9,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "spin-button",
+          "rect": [
+            164.5,
+            455.2,
+            136.9,
+            85
+          ],
+          "disabled": false
+        }
+      ],
+      "reduced": true
+    },
+    "five": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "viewport": [
+        320,
+        568
+      ],
+      "buffer": [
+        526,
+        238
+      ],
+      "stage": [
+        28.6,
+        263.3,
+        262.7,
+        118.8
+      ],
+      "aria": "Reel 1: \ud83d\udd14, \ud83c\udf52, 7; Reel 2: \u25c6, \ud83d\udd14, \ud83c\udf52; Reel 3: \ud83c\udf52, \ud83c\udf52, BAR; Reel 4: BAR, \ud83d\udd14, \ud83c\udf52; Reel 5: \ud83c\udf52, 7, BAR",
+      "overflow": false,
+      "scrollHeight": 625,
+      "buttons": [
+        {
+          "id": "Switch machine",
+          "rect": [
+            63.1,
+            8,
+            184,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "focus",
+          "rect": [
+            254.1,
+            8,
+            57.9,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "voice",
+          "rect": [
+            30.3,
+            52,
+            92.1,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "ez-chat",
+          "rect": [
+            129.4,
+            52,
+            34.8,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "cab-host",
+          "rect": [
+            171.3,
+            52,
+            62.3,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "limits-deck",
+          "rect": [
+            240.6,
+            52,
+            49.1,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "bet-minus",
+          "rect": [
+            19.6,
+            495.2,
+            29.9,
+            44
+          ],
+          "disabled": true
+        },
+        {
+          "id": "bet-plus",
+          "rect": [
+            124.6,
+            495.2,
+            29.9,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "spin-button",
+          "rect": [
+            164.5,
+            455.2,
+            136.9,
+            85
+          ],
+          "disabled": false
+        }
+      ],
+      "reduced": true
+    },
+    "royale": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "viewport": [
+        320,
+        568
+      ],
+      "buffer": [
+        526,
+        238
+      ],
+      "stage": [
+        28.6,
+        237.3,
+        262.7,
+        118.8
+      ],
+      "aria": "Reel 1: BAR; Reel 2: \ud83d\udd14; Reel 3: \ud83c\udf52",
+      "overflow": false,
+      "scrollHeight": 599,
+      "buttons": [
+        {
+          "id": "Switch machine",
+          "rect": [
+            63.1,
+            8,
+            184,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "focus",
+          "rect": [
+            254.1,
+            8,
+            57.9,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "voice",
+          "rect": [
+            30.3,
+            52,
+            92.1,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "ez-chat",
+          "rect": [
+            129.4,
+            52,
+            34.8,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "cab-host",
+          "rect": [
+            171.3,
+            52,
+            62.3,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "limits-deck",
+          "rect": [
+            240.6,
+            52,
+            49.1,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "bet-minus",
+          "rect": [
+            19.6,
+            469.2,
+            29.9,
+            44
+          ],
+          "disabled": true
+        },
+        {
+          "id": "bet-plus",
+          "rect": [
+            124.6,
+            469.2,
+            29.9,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "spin-button",
+          "rect": [
+            164.5,
+            429.2,
+            136.9,
+            85
+          ],
+          "disabled": false
+        }
+      ],
+      "reduced": true
+    },
+    "restored": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "viewport": [
+        320,
+        568
+      ],
+      "buffer": [
+        492,
+        178
+      ],
+      "stage": [
+        37,
+        640,
+        246,
+        89.2
+      ],
+      "aria": "Reel 1: \u25c6; Reel 2: \u25c6; Reel 3: \ud83c\udf52",
+      "overflow": false,
+      "scrollHeight": 3048,
+      "buttons": [
+        {
+          "id": "Switch machine",
+          "rect": [
+            63.1,
+            8,
+            195.8,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "focus",
+          "rect": [
+            266,
+            8,
+            46,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "voice",
+          "rect": [
+            34.7,
+            52,
+            83.4,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "ez-chat",
+          "rect": [
+            125.1,
+            52,
+            34.8,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "cab-host",
+          "rect": [
+            166.9,
+            52,
+            62.3,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "limits-deck",
+          "rect": [
+            236.3,
+            52,
+            49.1,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "bet-minus",
+          "rect": [
+            28,
+            988.8,
+            29.3,
+            44
+          ],
+          "disabled": true
+        },
+        {
+          "id": "bet-plus",
+          "rect": [
+            125.3,
+            988.8,
+            29.3,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "spin-button",
+          "rect": [
+            164.5,
+            948.8,
+            128.5,
+            127
+          ],
+          "disabled": false
+        }
+      ],
+      "reduced": true
+    },
+    "receipt": {
+      "cost": "1",
+      "returned": "0",
+      "proof": "Verified seed, stops, paytable and progressive receipt arithmetic.",
+      "kind": "Net loss"
+    },
+    "contextRestored": null,
+    "quality": "auto",
+    "metrics": [
+      {
+        "ms": 42.10000000009313,
+        "calls": 9,
+        "tris": 3720
+      },
+      {
+        "ms": 36.299999999813735,
+        "calls": 9,
+        "tris": 3720
+      },
+      {
+        "ms": 36.3000000002794,
+        "calls": 9,
+        "tris": 3720
+      },
+      {
+        "ms": 38.799999999813735,
+        "calls": 9,
+        "tris": 3720
+      },
+      {
+        "ms": 35.89999999990687,
+        "calls": 9,
+        "tris": 3720
+      }
+    ],
+    "medianMs": 36.3000000002794,
+    "errors": [],
+    "missing": []
+  },
+  {
+    "name": "compact",
+    "version": "after",
+    "readyMs": 645,
+    "initial": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "viewport": [
+        320,
+        568
+      ],
+      "buffer": [
+        223,
+        101
+      ],
+      "stage": [
+        28.6,
+        245.3,
+        262.7,
+        118.8
+      ],
+      "aria": "Reel 1: 10\u00d7 7; Reel 2: 7; Reel 3: \ud83d\udd14",
+      "overflow": false,
+      "scrollHeight": 588,
+      "buttons": [
+        {
+          "id": "Switch machine",
+          "rect": [
+            63.1,
+            8,
+            84.9,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "focus",
+          "rect": [
+            155,
+            8,
+            57.9,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "voice",
+          "rect": [
+            219.9,
+            8,
+            92.1,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "ez-chat",
+          "rect": [
+            75.3,
+            56,
+            44,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "cab-host",
+          "rect": [
+            126.3,
+            56,
+            62.3,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "limits-deck",
+          "rect": [
+            195.6,
+            56,
+            49.1,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "bet-minus",
+          "rect": [
+            19.6,
+            458.2,
+            44,
+            44
+          ],
+          "disabled": true
+        },
+        {
+          "id": "bet-plus",
+          "rect": [
+            110.5,
+            458.2,
+            44,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "spin-button",
+          "rect": [
+            164.5,
+            418.1,
+            136.9,
+            85
+          ],
+          "disabled": false
+        }
+      ],
+      "reduced": true
+    },
+    "single": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "viewport": [
+        320,
+        568
+      ],
+      "buffer": [
+        223,
+        101
+      ],
+      "stage": [
+        28.6,
+        271.3,
+        262.7,
+        118.8
+      ],
+      "aria": "Reel 1: BAR, \ud83d\udd14, \ud83c\udf52; Reel 2: \ud83d\udd14, \ud83c\udf52, \u25c6; Reel 3: \ud83c\udf52, \u25c6, \ud83d\udd14; Reel 4: \u25c6, \ud83d\udd14, \ud83c\udf52; Reel 5: \ud83d\udd14, \ud83c\udf52, \ud83c\udf52",
+      "overflow": false,
+      "scrollHeight": 633,
+      "buttons": [
+        {
+          "id": "Switch machine",
+          "rect": [
+            63.1,
+            8,
+            84.9,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "focus",
+          "rect": [
+            155,
+            8,
+            57.9,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "voice",
+          "rect": [
+            219.9,
+            8,
+            92.1,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "ez-chat",
+          "rect": [
+            75.3,
+            56,
+            44,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "cab-host",
+          "rect": [
+            126.3,
+            56,
+            62.3,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "limits-deck",
+          "rect": [
+            195.6,
+            56,
+            49.1,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "bet-minus",
+          "rect": [
+            19.6,
+            503.2,
+            44,
+            44
+          ],
+          "disabled": true
+        },
+        {
+          "id": "bet-plus",
+          "rect": [
+            110.5,
+            503.2,
+            44,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "spin-button",
+          "rect": [
+            164.5,
+            463.2,
+            136.9,
+            85
+          ],
+          "disabled": false
+        }
+      ],
+      "reduced": true
+    },
+    "five": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "viewport": [
+        320,
+        568
+      ],
+      "buffer": [
+        223,
+        101
+      ],
+      "stage": [
+        28.6,
+        271.3,
+        262.7,
+        118.8
+      ],
+      "aria": "Reel 1: \ud83d\udd14, \ud83c\udf52, 7; Reel 2: \u25c6, \ud83d\udd14, \ud83c\udf52; Reel 3: \ud83c\udf52, \ud83c\udf52, BAR; Reel 4: BAR, \ud83d\udd14, \ud83c\udf52; Reel 5: \ud83c\udf52, 7, BAR",
+      "overflow": false,
+      "scrollHeight": 633,
+      "buttons": [
+        {
+          "id": "Switch machine",
+          "rect": [
+            63.1,
+            8,
+            84.9,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "focus",
+          "rect": [
+            155,
+            8,
+            57.9,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "voice",
+          "rect": [
+            219.9,
+            8,
+            92.1,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "ez-chat",
+          "rect": [
+            75.3,
+            56,
+            44,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "cab-host",
+          "rect": [
+            126.3,
+            56,
+            62.3,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "limits-deck",
+          "rect": [
+            195.6,
+            56,
+            49.1,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "bet-minus",
+          "rect": [
+            19.6,
+            503.2,
+            44,
+            44
+          ],
+          "disabled": true
+        },
+        {
+          "id": "bet-plus",
+          "rect": [
+            110.5,
+            503.2,
+            44,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "spin-button",
+          "rect": [
+            164.5,
+            463.2,
+            136.9,
+            85
+          ],
+          "disabled": false
+        }
+      ],
+      "reduced": true
+    },
+    "royale": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "viewport": [
+        320,
+        568
+      ],
+      "buffer": [
+        223,
+        101
+      ],
+      "stage": [
+        28.6,
+        245.3,
+        262.7,
+        118.8
+      ],
+      "aria": "Reel 1: BAR; Reel 2: \ud83d\udd14; Reel 3: \ud83c\udf52",
+      "overflow": false,
+      "scrollHeight": 607,
+      "buttons": [
+        {
+          "id": "Switch machine",
+          "rect": [
+            63.1,
+            8,
+            84.9,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "focus",
+          "rect": [
+            155,
+            8,
+            57.9,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "voice",
+          "rect": [
+            219.9,
+            8,
+            92.1,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "ez-chat",
+          "rect": [
+            75.3,
+            56,
+            44,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "cab-host",
+          "rect": [
+            126.3,
+            56,
+            62.3,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "limits-deck",
+          "rect": [
+            195.6,
+            56,
+            49.1,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "bet-minus",
+          "rect": [
+            19.6,
+            477.2,
+            44,
+            44
+          ],
+          "disabled": true
+        },
+        {
+          "id": "bet-plus",
+          "rect": [
+            110.5,
+            477.2,
+            44,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "spin-button",
+          "rect": [
+            164.5,
+            437.2,
+            136.9,
+            85
+          ],
+          "disabled": false
+        }
+      ],
+      "reduced": true
+    },
+    "restored": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "viewport": [
+        320,
+        568
+      ],
+      "buffer": [
+        209,
+        75
+      ],
+      "stage": [
+        37,
+        648,
+        246,
+        89.2
+      ],
+      "aria": "Reel 1: WILD; Reel 2: \ud83c\udf52; Reel 3: \ud83d\udd14",
+      "overflow": false,
+      "scrollHeight": 3056,
+      "buttons": [
+        {
+          "id": "Switch machine",
+          "rect": [
+            63.1,
+            8,
+            54.5,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "focus",
+          "rect": [
+            124.6,
+            8,
+            46,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "voice",
+          "rect": [
+            177.6,
+            8,
+            83.4,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "ez-chat",
+          "rect": [
+            268,
+            8,
+            44,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "cab-host",
+          "rect": [
+            100.8,
+            56,
+            62.3,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "limits-deck",
+          "rect": [
+            170.1,
+            56,
+            49.1,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "bet-minus",
+          "rect": [
+            28,
+            996.8,
+            44,
+            44
+          ],
+          "disabled": true
+        },
+        {
+          "id": "bet-plus",
+          "rect": [
+            110.5,
+            996.8,
+            44,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "spin-button",
+          "rect": [
+            164.5,
+            956.8,
+            128.5,
+            127
+          ],
+          "disabled": false
+        }
+      ],
+      "reduced": true
+    },
+    "receipt": {
+      "cost": "1",
+      "returned": "0",
+      "proof": "Verified seed, stops, paytable and progressive receipt arithmetic.",
+      "kind": "Net loss"
+    },
+    "contextRestored": null,
+    "quality": "auto",
+    "metrics": [
+      {
+        "ms": 10.699999999720603,
+        "calls": 8,
+        "tris": 1346
+      },
+      {
+        "ms": 10.600000000093132,
+        "calls": 8,
+        "tris": 1346
+      },
+      {
+        "ms": 11.799999999813735,
+        "calls": 8,
+        "tris": 1346
+      },
+      {
+        "ms": 9.600000000093132,
+        "calls": 8,
+        "tris": 1346
+      },
+      {
+        "ms": 13.699999999720603,
+        "calls": 8,
+        "tris": 1346
+      }
+    ],
+    "medianMs": 10.699999999720603,
+    "errors": [],
+    "missing": []
+  },
+  {
+    "name": "landscape",
+    "version": "before",
+    "readyMs": 711,
+    "initial": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "viewport": [
+        568,
+        320
+      ],
+      "buffer": [
+        332,
+        99
+      ],
+      "stage": [
+        118,
+        141.7,
+        332,
+        99.2
+      ],
+      "aria": "Reel 1: 10\u00d7 7; Reel 2: 7; Reel 3: \ud83d\udd14",
+      "overflow": false,
+      "scrollHeight": 456,
+      "buttons": [
+        {
+          "id": "Switch machine",
+          "rect": [
+            58.9,
+            3,
+            182,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "focus",
+          "rect": [
+            245.9,
+            3,
+            57.9,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "voice",
+          "rect": [
+            308.9,
+            3,
+            92.1,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "ez-chat",
+          "rect": [
+            405.9,
+            3,
+            34.8,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "cab-host",
+          "rect": [
+            445.8,
+            3,
+            62.3,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "limits-deck",
+          "rect": [
+            513.1,
+            3,
+            49.1,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "bet-minus",
+          "rect": [
+            109,
+            318,
+            32,
+            44
+          ],
+          "disabled": true
+        },
+        {
+          "id": "bet-plus",
+          "rect": [
+            243,
+            318,
+            32,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "spin-button",
+          "rect": [
+            292,
+            295,
+            168,
+            79.4
+          ],
+          "disabled": false
+        }
+      ],
+      "reduced": true
+    },
+    "single": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "viewport": [
+        568,
+        320
+      ],
+      "buffer": [
+        332,
+        99
+      ],
+      "stage": [
+        118,
+        141.7,
+        332,
+        99.2
+      ],
+      "aria": "Reel 1: BAR, \ud83d\udd14, \ud83c\udf52; Reel 2: \ud83d\udd14, \ud83c\udf52, \u25c6; Reel 3: \ud83c\udf52, \u25c6, \ud83d\udd14; Reel 4: \u25c6, \ud83d\udd14, \ud83c\udf52; Reel 5: \ud83d\udd14, \ud83c\udf52, \ud83c\udf52",
+      "overflow": false,
+      "scrollHeight": 456,
+      "buttons": [
+        {
+          "id": "Switch machine",
+          "rect": [
+            58.9,
+            3,
+            182,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "focus",
+          "rect": [
+            245.9,
+            3,
+            57.9,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "voice",
+          "rect": [
+            308.9,
+            3,
+            92.1,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "ez-chat",
+          "rect": [
+            405.9,
+            3,
+            34.8,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "cab-host",
+          "rect": [
+            445.8,
+            3,
+            62.3,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "limits-deck",
+          "rect": [
+            513.1,
+            3,
+            49.1,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "bet-minus",
+          "rect": [
+            109,
+            318,
+            32,
+            44
+          ],
+          "disabled": true
+        },
+        {
+          "id": "bet-plus",
+          "rect": [
+            243,
+            318,
+            32,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "spin-button",
+          "rect": [
+            292,
+            295,
+            168,
+            79.4
+          ],
+          "disabled": false
+        }
+      ],
+      "reduced": true
+    },
+    "five": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "viewport": [
+        568,
+        320
+      ],
+      "buffer": [
+        332,
+        99
+      ],
+      "stage": [
+        118,
+        141.7,
+        332,
+        99.2
+      ],
+      "aria": "Reel 1: \ud83d\udd14, \ud83c\udf52, 7; Reel 2: \u25c6, \ud83d\udd14, \ud83c\udf52; Reel 3: \ud83c\udf52, \ud83c\udf52, BAR; Reel 4: BAR, \ud83d\udd14, \ud83c\udf52; Reel 5: \ud83c\udf52, 7, BAR",
+      "overflow": false,
+      "scrollHeight": 456,
+      "buttons": [
+        {
+          "id": "Switch machine",
+          "rect": [
+            58.9,
+            3,
+            182,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "focus",
+          "rect": [
+            245.9,
+            3,
+            57.9,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "voice",
+          "rect": [
+            308.9,
+            3,
+            92.1,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "ez-chat",
+          "rect": [
+            405.9,
+            3,
+            34.8,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "cab-host",
+          "rect": [
+            445.8,
+            3,
+            62.3,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "limits-deck",
+          "rect": [
+            513.1,
+            3,
+            49.1,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "bet-minus",
+          "rect": [
+            109,
+            318,
+            32,
+            44
+          ],
+          "disabled": true
+        },
+        {
+          "id": "bet-plus",
+          "rect": [
+            243,
+            318,
+            32,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "spin-button",
+          "rect": [
+            292,
+            295,
+            168,
+            79.4
+          ],
+          "disabled": false
+        }
+      ],
+      "reduced": true
+    },
+    "royale": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "viewport": [
+        568,
+        320
+      ],
+      "buffer": [
+        332,
+        99
+      ],
+      "stage": [
+        118,
+        141.7,
+        332,
+        99.2
+      ],
+      "aria": "Reel 1: BAR; Reel 2: \ud83d\udd14; Reel 3: \ud83c\udf52",
+      "overflow": false,
+      "scrollHeight": 456,
+      "buttons": [
+        {
+          "id": "Switch machine",
+          "rect": [
+            58.9,
+            3,
+            182,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "focus",
+          "rect": [
+            245.9,
+            3,
+            57.9,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "voice",
+          "rect": [
+            308.9,
+            3,
+            92.1,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "ez-chat",
+          "rect": [
+            405.9,
+            3,
+            34.8,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "cab-host",
+          "rect": [
+            445.8,
+            3,
+            62.3,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "limits-deck",
+          "rect": [
+            513.1,
+            3,
+            49.1,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "bet-minus",
+          "rect": [
+            109,
+            318,
+            32,
+            44
+          ],
+          "disabled": true
+        },
+        {
+          "id": "bet-plus",
+          "rect": [
+            243,
+            318,
+            32,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "spin-button",
+          "rect": [
+            292,
+            295,
+            168,
+            79.4
+          ],
+          "disabled": false
+        }
+      ],
+      "reduced": true
+    },
+    "restored": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "viewport": [
+        568,
+        320
+      ],
+      "buffer": [
+        462,
+        175
+      ],
+      "stage": [
+        53,
+        623,
+        462,
+        174.5
+      ],
+      "aria": "Reel 1: \ud83c\udf52; Reel 2: 7; Reel 3: BAR",
+      "overflow": false,
+      "scrollHeight": 2867,
+      "buttons": [
+        {
+          "id": "Switch machine",
+          "rect": [
+            69.2,
+            8,
+            182,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "focus",
+          "rect": [
+            256.2,
+            8,
+            46,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "voice",
+          "rect": [
+            307.3,
+            8,
+            83.4,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "ez-chat",
+          "rect": [
+            395.7,
+            8,
+            34.8,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "cab-host",
+          "rect": [
+            435.5,
+            8,
+            62.3,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "limits-deck",
+          "rect": [
+            502.8,
+            8,
+            49.1,
+            40
+          ],
+          "disabled": false
+        },
+        {
+          "id": "bet-minus",
+          "rect": [
+            44,
+            1032,
+            34.9,
+            44
+          ],
+          "disabled": true
+        },
+        {
+          "id": "bet-plus",
+          "rect": [
+            240.1,
+            1032,
+            34.9,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "spin-button",
+          "rect": [
+            292,
+            1009,
+            233,
+            110
+          ],
+          "disabled": false
+        }
+      ],
+      "reduced": true
+    },
+    "receipt": {
+      "cost": "1",
+      "returned": "0",
+      "proof": "Verified seed, stops, paytable and progressive receipt arithmetic.",
+      "kind": "Net loss"
+    },
+    "contextRestored": null,
+    "quality": "auto",
+    "metrics": [
+      {
+        "ms": 18.799999999813735,
+        "calls": 9,
+        "tris": 3720
+      },
+      {
+        "ms": 14.399999999906868,
+        "calls": 9,
+        "tris": 3720
+      },
+      {
+        "ms": 31.700000000186265,
+        "calls": 9,
+        "tris": 3720
+      },
+      {
+        "ms": 16.699999999720603,
+        "calls": 9,
+        "tris": 3720
+      },
+      {
+        "ms": 14.399999999906868,
+        "calls": 9,
+        "tris": 3720
+      }
+    ],
+    "medianMs": 16.699999999720603,
+    "errors": [],
+    "missing": []
+  },
+  {
+    "name": "landscape",
+    "version": "after",
+    "readyMs": 674,
+    "initial": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "viewport": [
+        568,
+        320
+      ],
+      "buffer": [
+        282,
+        84
+      ],
+      "stage": [
+        118,
+        145.7,
+        332,
+        99.2
+      ],
+      "aria": "Reel 1: 10\u00d7 7; Reel 2: 7; Reel 3: \ud83d\udd14",
+      "overflow": false,
+      "scrollHeight": 399,
+      "buttons": [
+        {
+          "id": "Switch machine",
+          "rect": [
+            56.1,
+            3,
+            180.5,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "focus",
+          "rect": [
+            241.6,
+            3,
+            57.5,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "voice",
+          "rect": [
+            304.1,
+            3,
+            91.3,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "ez-chat",
+          "rect": [
+            400.4,
+            3,
+            44,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "cab-host",
+          "rect": [
+            449.4,
+            3,
+            61.9,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "limits-deck",
+          "rect": [
+            516.3,
+            3,
+            48.7,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "bet-minus",
+          "rect": [
+            109,
+            322,
+            44,
+            44
+          ],
+          "disabled": true
+        },
+        {
+          "id": "bet-plus",
+          "rect": [
+            231,
+            322,
+            44,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "spin-button",
+          "rect": [
+            292,
+            299,
+            168,
+            79.4
+          ],
+          "disabled": false
+        }
+      ],
+      "reduced": true
+    },
+    "single": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "viewport": [
+        568,
+        320
+      ],
+      "buffer": [
+        282,
+        84
+      ],
+      "stage": [
+        118,
+        145.7,
+        332,
+        99.2
+      ],
+      "aria": "Reel 1: BAR, \ud83d\udd14, \ud83c\udf52; Reel 2: \ud83d\udd14, \ud83c\udf52, \u25c6; Reel 3: \ud83c\udf52, \u25c6, \ud83d\udd14; Reel 4: \u25c6, \ud83d\udd14, \ud83c\udf52; Reel 5: \ud83d\udd14, \ud83c\udf52, \ud83c\udf52",
+      "overflow": false,
+      "scrollHeight": 399,
+      "buttons": [
+        {
+          "id": "Switch machine",
+          "rect": [
+            56.1,
+            3,
+            180.5,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "focus",
+          "rect": [
+            241.6,
+            3,
+            57.5,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "voice",
+          "rect": [
+            304.1,
+            3,
+            91.3,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "ez-chat",
+          "rect": [
+            400.4,
+            3,
+            44,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "cab-host",
+          "rect": [
+            449.4,
+            3,
+            61.9,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "limits-deck",
+          "rect": [
+            516.3,
+            3,
+            48.7,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "bet-minus",
+          "rect": [
+            109,
+            322,
+            44,
+            44
+          ],
+          "disabled": true
+        },
+        {
+          "id": "bet-plus",
+          "rect": [
+            231,
+            322,
+            44,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "spin-button",
+          "rect": [
+            292,
+            299,
+            168,
+            79.4
+          ],
+          "disabled": false
+        }
+      ],
+      "reduced": true
+    },
+    "five": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "viewport": [
+        568,
+        320
+      ],
+      "buffer": [
+        282,
+        84
+      ],
+      "stage": [
+        118,
+        145.7,
+        332,
+        99.2
+      ],
+      "aria": "Reel 1: \ud83d\udd14, \ud83c\udf52, 7; Reel 2: \u25c6, \ud83d\udd14, \ud83c\udf52; Reel 3: \ud83c\udf52, \ud83c\udf52, BAR; Reel 4: BAR, \ud83d\udd14, \ud83c\udf52; Reel 5: \ud83c\udf52, 7, BAR",
+      "overflow": false,
+      "scrollHeight": 399,
+      "buttons": [
+        {
+          "id": "Switch machine",
+          "rect": [
+            56.1,
+            3,
+            180.5,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "focus",
+          "rect": [
+            241.6,
+            3,
+            57.5,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "voice",
+          "rect": [
+            304.1,
+            3,
+            91.3,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "ez-chat",
+          "rect": [
+            400.4,
+            3,
+            44,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "cab-host",
+          "rect": [
+            449.4,
+            3,
+            61.9,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "limits-deck",
+          "rect": [
+            516.3,
+            3,
+            48.7,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "bet-minus",
+          "rect": [
+            109,
+            322,
+            44,
+            44
+          ],
+          "disabled": true
+        },
+        {
+          "id": "bet-plus",
+          "rect": [
+            231,
+            322,
+            44,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "spin-button",
+          "rect": [
+            292,
+            299,
+            168,
+            79.4
+          ],
+          "disabled": false
+        }
+      ],
+      "reduced": true
+    },
+    "royale": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "viewport": [
+        568,
+        320
+      ],
+      "buffer": [
+        282,
+        84
+      ],
+      "stage": [
+        118,
+        145.7,
+        332,
+        99.2
+      ],
+      "aria": "Reel 1: BAR; Reel 2: \ud83d\udd14; Reel 3: \ud83c\udf52",
+      "overflow": false,
+      "scrollHeight": 399,
+      "buttons": [
+        {
+          "id": "Switch machine",
+          "rect": [
+            56.1,
+            3,
+            180.5,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "focus",
+          "rect": [
+            241.6,
+            3,
+            57.5,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "voice",
+          "rect": [
+            304.1,
+            3,
+            91.3,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "ez-chat",
+          "rect": [
+            400.4,
+            3,
+            44,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "cab-host",
+          "rect": [
+            449.4,
+            3,
+            61.9,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "limits-deck",
+          "rect": [
+            516.3,
+            3,
+            48.7,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "bet-minus",
+          "rect": [
+            109,
+            322,
+            44,
+            44
+          ],
+          "disabled": true
+        },
+        {
+          "id": "bet-plus",
+          "rect": [
+            231,
+            322,
+            44,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "spin-button",
+          "rect": [
+            292,
+            299,
+            168,
+            79.4
+          ],
+          "disabled": false
+        }
+      ],
+      "reduced": true
+    },
+    "restored": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "viewport": [
+        568,
+        320
+      ],
+      "buffer": [
+        392,
+        148
+      ],
+      "stage": [
+        53,
+        627,
+        462,
+        174.5
+      ],
+      "aria": "Reel 1: \ud83d\udd14; Reel 2: \u25c6; Reel 3: \ud83d\udd14",
+      "overflow": false,
+      "scrollHeight": 2810,
+      "buttons": [
+        {
+          "id": "Switch machine",
+          "rect": [
+            64.6,
+            8,
+            182,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "focus",
+          "rect": [
+            251.6,
+            8,
+            46,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "voice",
+          "rect": [
+            302.7,
+            8,
+            83.4,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "ez-chat",
+          "rect": [
+            391.1,
+            8,
+            44,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "cab-host",
+          "rect": [
+            440.1,
+            8,
+            62.3,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "limits-deck",
+          "rect": [
+            507.4,
+            8,
+            49.1,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "bet-minus",
+          "rect": [
+            44,
+            1036,
+            44,
+            44
+          ],
+          "disabled": true
+        },
+        {
+          "id": "bet-plus",
+          "rect": [
+            231,
+            1036,
+            44,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "spin-button",
+          "rect": [
+            292,
+            1013,
+            233,
+            110
+          ],
+          "disabled": false
+        }
+      ],
+      "reduced": true
+    },
+    "receipt": {
+      "cost": "1",
+      "returned": "0",
+      "proof": "Verified seed, stops, paytable and progressive receipt arithmetic.",
+      "kind": "Net loss"
+    },
+    "contextRestored": null,
+    "quality": "auto",
+    "metrics": [
+      {
+        "ms": 10.100000000093132,
+        "calls": 8,
+        "tris": 1346
+      },
+      {
+        "ms": 9.5,
+        "calls": 8,
+        "tris": 1346
+      },
+      {
+        "ms": 10.100000000093132,
+        "calls": 8,
+        "tris": 1346
+      },
+      {
+        "ms": 15.399999999906868,
+        "calls": 8,
+        "tris": 1346
+      },
+      {
+        "ms": 18.90000000037253,
+        "calls": 8,
+        "tris": 1346
+      }
+    ],
+    "medianMs": 10.100000000093132,
+    "errors": [],
+    "missing": []
+  },
+  {
+    "name": "desktop",
+    "version": "after",
+    "readyMs": 5659,
+    "initial": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "viewport": [
+        1348,
+        928
+      ],
+      "buffer": [
+        982,
+        334
+      ],
+      "stage": [
+        57,
+        267.5,
+        1234,
+        419.9
+      ],
+      "aria": "Reel 1: 10\u00d7 7; Reel 2: 7; Reel 3: \ud83d\udd14",
+      "overflow": false,
+      "scrollHeight": 946,
+      "buttons": [
+        {
+          "id": "Switch machine",
+          "rect": [
+            365,
+            8,
+            221,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "focus",
+          "rect": [
+            598,
+            8,
+            79.6,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "voice",
+          "rect": [
+            689.6,
+            8,
+            119.4,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "ez-chat",
+          "rect": [
+            821,
+            8,
+            52.6,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "cab-host",
+          "rect": [
+            885.6,
+            8,
+            84.7,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "limits-deck",
+          "rect": [
+            982.4,
+            8,
+            69.2,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "bet-minus",
+          "rect": [
+            46,
+            783.5,
+            55.3,
+            55.8
+          ],
+          "disabled": true
+        },
+        {
+          "id": "bet-plus",
+          "rect": [
+            607.6,
+            783.5,
+            55.3,
+            55.8
+          ],
+          "disabled": false
+        },
+        {
+          "id": "spin-button",
+          "rect": [
+            684,
+            754.9,
+            619,
+            93
+          ],
+          "disabled": false
+        }
+      ],
+      "reduced": false
+    },
+    "single": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "viewport": [
+        1348,
+        928
+      ],
+      "buffer": [
+        982,
+        334
+      ],
+      "stage": [
+        57,
+        267.5,
+        1234,
+        419.9
+      ],
+      "aria": "Reel 1: BAR, \ud83d\udd14, \ud83c\udf52; Reel 2: \ud83d\udd14, \ud83c\udf52, \u25c6; Reel 3: \ud83c\udf52, \u25c6, \ud83d\udd14; Reel 4: \u25c6, \ud83d\udd14, \ud83c\udf52; Reel 5: \ud83d\udd14, \ud83c\udf52, \ud83c\udf52",
+      "overflow": false,
+      "scrollHeight": 946,
+      "buttons": [
+        {
+          "id": "Switch machine",
+          "rect": [
+            365,
+            8,
+            221,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "focus",
+          "rect": [
+            598,
+            8,
+            79.6,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "voice",
+          "rect": [
+            689.6,
+            8,
+            119.4,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "ez-chat",
+          "rect": [
+            821,
+            8,
+            52.6,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "cab-host",
+          "rect": [
+            885.6,
+            8,
+            84.7,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "limits-deck",
+          "rect": [
+            982.4,
+            8,
+            69.2,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "bet-minus",
+          "rect": [
+            46,
+            783.5,
+            55.3,
+            55.8
+          ],
+          "disabled": true
+        },
+        {
+          "id": "bet-plus",
+          "rect": [
+            607.6,
+            783.5,
+            55.3,
+            55.8
+          ],
+          "disabled": false
+        },
+        {
+          "id": "spin-button",
+          "rect": [
+            684,
+            754.9,
+            619,
+            93
+          ],
+          "disabled": false
+        }
+      ],
+      "reduced": false
+    },
+    "five": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "viewport": [
+        1348,
+        928
+      ],
+      "buffer": [
+        982,
+        334
+      ],
+      "stage": [
+        57,
+        267.5,
+        1234,
+        419.9
+      ],
+      "aria": "Reel 1: \ud83d\udd14, \ud83c\udf52, 7; Reel 2: \u25c6, \ud83d\udd14, \ud83c\udf52; Reel 3: \ud83c\udf52, \ud83c\udf52, BAR; Reel 4: BAR, \ud83d\udd14, \ud83c\udf52; Reel 5: \ud83c\udf52, 7, BAR",
+      "overflow": false,
+      "scrollHeight": 946,
+      "buttons": [
+        {
+          "id": "Switch machine",
+          "rect": [
+            365,
+            8,
+            221,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "focus",
+          "rect": [
+            598,
+            8,
+            79.6,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "voice",
+          "rect": [
+            689.6,
+            8,
+            119.4,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "ez-chat",
+          "rect": [
+            821,
+            8,
+            52.6,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "cab-host",
+          "rect": [
+            885.6,
+            8,
+            84.7,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "limits-deck",
+          "rect": [
+            982.4,
+            8,
+            69.2,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "bet-minus",
+          "rect": [
+            46,
+            783.5,
+            55.3,
+            55.8
+          ],
+          "disabled": true
+        },
+        {
+          "id": "bet-plus",
+          "rect": [
+            607.6,
+            783.5,
+            55.3,
+            55.8
+          ],
+          "disabled": false
+        },
+        {
+          "id": "spin-button",
+          "rect": [
+            684,
+            754.9,
+            619,
+            93
+          ],
+          "disabled": false
+        }
+      ],
+      "reduced": false
+    },
+    "royale": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "viewport": [
+        1348,
+        928
+      ],
+      "buffer": [
+        982,
+        334
+      ],
+      "stage": [
+        57,
+        267.5,
+        1234,
+        419.9
+      ],
+      "aria": "Reel 1: BAR; Reel 2: \ud83d\udd14; Reel 3: \ud83c\udf52",
+      "overflow": false,
+      "scrollHeight": 946,
+      "buttons": [
+        {
+          "id": "Switch machine",
+          "rect": [
+            365,
+            8,
+            221,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "focus",
+          "rect": [
+            598,
+            8,
+            79.6,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "voice",
+          "rect": [
+            689.6,
+            8,
+            119.4,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "ez-chat",
+          "rect": [
+            821,
+            8,
+            52.6,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "cab-host",
+          "rect": [
+            885.6,
+            8,
+            84.7,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "limits-deck",
+          "rect": [
+            982.4,
+            8,
+            69.2,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "bet-minus",
+          "rect": [
+            46,
+            783.5,
+            55.3,
+            55.8
+          ],
+          "disabled": true
+        },
+        {
+          "id": "bet-plus",
+          "rect": [
+            607.6,
+            783.5,
+            55.3,
+            55.8
+          ],
+          "disabled": false
+        },
+        {
+          "id": "spin-button",
+          "rect": [
+            684,
+            754.9,
+            619,
+            93
+          ],
+          "disabled": false
+        }
+      ],
+      "reduced": false
+    },
+    "restored": {
+      "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "viewport": [
+        1348,
+        928
+      ],
+      "buffer": [
+        656,
+        248
+      ],
+      "stage": [
+        123,
+        664.9,
+        656.2,
+        247.9
+      ],
+      "aria": "Reel 1: \ud83c\udf52; Reel 2: WILD; Reel 3: 7",
+      "overflow": false,
+      "scrollHeight": 1857,
+      "buttons": [
+        {
+          "id": "Switch machine",
+          "rect": [
+            377,
+            8,
+            221,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "focus",
+          "rect": [
+            610,
+            8,
+            65.7,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "voice",
+          "rect": [
+            687.7,
+            8,
+            109.3,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "ez-chat",
+          "rect": [
+            809,
+            8,
+            52.6,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "cab-host",
+          "rect": [
+            873.6,
+            8,
+            84.7,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "limits-deck",
+          "rect": [
+            970.4,
+            8,
+            69.2,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "bet-minus",
+          "rect": [
+            114,
+            1155.2,
+            44,
+            44
+          ],
+          "disabled": true
+        },
+        {
+          "id": "bet-plus",
+          "rect": [
+            398.1,
+            1155.2,
+            44,
+            44
+          ],
+          "disabled": false
+        },
+        {
+          "id": "spin-button",
+          "rect": [
+            459.1,
+            1132.2,
+            330.1,
+            110
+          ],
+          "disabled": false
+        }
+      ],
+      "reduced": false
+    },
+    "receipt": {
+      "cost": "1",
+      "returned": "0",
+      "proof": "Verified seed, stops, paytable and progressive receipt arithmetic.",
+      "kind": "Net loss"
+    },
+    "contextRestored": true,
+    "quality": "high",
+    "metrics": [
+      {
+        "ms": 164.6999999997206,
+        "calls": 8,
+        "tris": 3698
+      },
+      {
+        "ms": 282.5,
+        "calls": 8,
+        "tris": 3698
+      },
+      {
+        "ms": 133.10000000009313,
+        "calls": 8,
+        "tris": 3698
+      },
+      {
+        "ms": 133.70000000018626,
+        "calls": 8,
+        "tris": 3698
+      },
+      {
+        "ms": 133.5,
+        "calls": 8,
+        "tris": 3698
+      }
+    ],
+    "medianMs": 133.70000000018626,
+    "errors": [],
+    "missing": []
+  }
+]

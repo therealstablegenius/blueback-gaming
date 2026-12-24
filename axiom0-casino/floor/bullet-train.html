@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SHOW-ME BULLET · 600 mph Kansas City ⇄ St. Louis trivia train // BLUEBACK 3D ENGINE</title>
-<meta name="description" content="A 600 mph train beside I-70 between Kansas City and St. Louis on true GPS. Watch the speed, the heat, the curves and the cows. Black history and Kansas City trivia: wrong answers make it faster and hotter.">
+<meta name="description" content="A 600 mph train beside I-70 between Kansas City and St. Louis on true GPS. Watch the speed, the heat, the curves and the cows. 1,000 unique Black history and Kansas City trivia questions: wrong answers make it faster and hotter.">
 <link rel="stylesheet" href="bullet-train.css">
+<link rel="stylesheet" href="phone-hud.css">
 </head>
 <body>
 <div id="stage"></div>
@@ -14,9 +15,10 @@
   <h1>SHOW-ME BULLET</h1>
   <p>A <b>600 mph</b> train on its own line right beside <b>I-70</b>, from Kansas City's Union Station to St. Louis or back, on real I-70 mile markers and GPS. The cars, semis and buses on the interstate, the exit signs, the towns and both Missouri River crossings go by. All Missouri music on board.</p>
   <p><b>Everybody dies if:</b> you go over 600 mph for 4 seconds (or past 650 at all), the motors hit <b>100% heat</b>, you take a curve faster than its board, you hit a <b>cow</b> on the track, or you run off the end of the line.</p>
-  <p><b>Trivia every 30 seconds: Black history and Kansas City.</b> Every wrong or missed answer surges the train +35 mph, adds heat, and raises the throttle floor so it won't slow down as easily. Right answers cool it down and lower the floor.</p>
+  <p><b>1,000 Black history and Kansas City questions. A new question every 30 seconds; no repeats per ride.</b> Every wrong or missed answer surges the train +35 mph, adds heat, and raises the throttle floor so it won't slow down as easily. Right answers cool it down and lower the floor.</p>
   <div class="bt-riders-box"><b>Riders on this device</b> (take turns answering)<div id="bt-riders"></div><button type="button" id="bt-add" class="bt-btn small">+ Add a rider</button></div>
   <label class="bt-check"><input type="checkbox" id="bt-online" checked> Ride with everyone online. Same question at the same time, and you see who gets it right.</label>
+  <label class="bt-check"><input type="checkbox" id="bt-quiz-auto" checked> Ezmerelda reads trivia questions and choices aloud.</label><p id="bt-voice-help" class="bt-fine" hidden></p>
   <div><button type="button" class="bt-btn gold" data-dir="1">KANSAS CITY → ST. LOUIS ▸</button><button type="button" class="bt-btn gold" data-dir="-1">ST. LOUIS → KANSAS CITY ▸</button></div>
   <details class="bt-keys"><summary>Controls</summary><p><b>W / S</b> throttle up / down a notch · <b>Space</b> brake (hold) · <b>X</b> emergency brake (hold; heats the brakes) · <b>H</b> horn · <b>1–4</b> answer · <b>V</b> camera (cab, chase, trackside, sky) · <b>[ ]</b> speed up time · drag to look around</p></details>
   <p class="bt-fine"><span id="bt-best"></span> Right answers pay +2 AFK. Bring them in alive for +400 AFK plus 10 per right answer. <span id="bt-credit"></span> <a href="/casino-floor/">Hallway</a> · <a href="/manual#bullet-train">Manual</a> · <a href="/privacy/show-me-bullet">Privacy</a></p>
@@ -30,11 +32,12 @@
   <div id="bt-mile" class="bt-tag bt-mile"></div><div id="bt-gps" class="bt-tag bt-gps"></div><div id="bt-next" class="bt-tag bt-next"></div>
   <div id="bt-net" class="bt-tag bt-net"></div><div id="bt-feed" class="bt-tag bt-feed"></div><div id="bt-board" class="bt-tag bt-board"></div>
   <div id="bt-over" class="bt-alarm" hidden></div><div id="bt-atp" class="bt-alarm atp" hidden>ATP · BRAKE NOW</div><div id="bt-cow" class="bt-alarm cow" hidden></div>
-  <div class="bt-touch" aria-hidden="true"><button type="button" data-k="KeyS">− NOTCH</button><button type="button" data-k="KeyW">+ NOTCH</button><button type="button" data-t="brake">BRAKE</button><button type="button" data-t="emerg">EMERG</button><button type="button" data-k="KeyH">HORN</button><button type="button" data-k="KeyV">CAM</button></div>
+  <div class="bt-touch" role="group" aria-label="Train driving controls"><button type="button" data-k="KeyS" aria-label="Decrease throttle notch">− NOTCH</button><button type="button" data-k="KeyW" aria-label="Increase throttle notch">+ NOTCH</button><button type="button" data-t="brake" aria-label="Hold service brake">BRAKE</button><button type="button" data-t="emerg" aria-label="Hold emergency brake">EMERG</button><button type="button" data-k="KeyH" aria-label="Sound horn">HORN</button><button type="button" data-k="KeyV" aria-label="Switch camera">CAM</button></div>
 </div>
-<div id="bt-quiz" class="bt-quiz" hidden><div class="bt-q-head"><span id="bt-q-who"></span><span id="bt-q-time"></span></div><p id="bt-q-text"></p><div id="bt-q-choices"></div><p id="bt-q-fact"></p></div>
+<div id="bt-quiz" class="bt-quiz" hidden><div class="bt-q-head"><span id="bt-q-who"></span><span id="bt-q-time"></span></div><p id="bt-q-text"></p><div class="bt-q-voice"><button type="button" id="bt-q-replay">Read aloud</button><button type="button" id="bt-q-voice" aria-pressed="true">Trivia voice: On</button><span id="bt-q-voice-status" role="status"></span></div><div id="bt-q-choices"></div><p id="bt-q-fact"></p></div>
 <div id="bt-end" class="bt-panel" hidden><h2 id="bt-end-title"></h2><p id="bt-end-text"></p><button type="button" id="bt-again" class="bt-btn gold">Ride again ▸</button></div>
 <div id="bt-toast" class="bt-toast" role="status" hidden></div>
 <script type="module" src="bullet-train.js"></script>
+<script type="module" src="phone-hud.js"></script>
 </body>
 </html>

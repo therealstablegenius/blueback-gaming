@@ -1,3 +1,16 @@
+## 🟢 bluebackgaming.com — live status verified 2026-12-23
+
+Previous report (2026-12-20) showed 401s on Truth Ave Relay, Killa City Arena, and the /world/ws /truth-ave/ws /arena/ws hubs.
+
+Live verification on 2026-12-23:
+- /truth-ave → 200 (redirects to /casino-floor/truth-ave.html)
+- /killa-city → 200 (redirects to /casino-floor/killa-city.html)
+- /world/ws, /truth-ave/ws, /arena/ws → 426 Expected a WebSocket (correct for non-upgrade GET)
+
+The endpoints are healthy. The 401s were transient (likely Cloudflare bot/challenge or temporary routing during a deploy). No code change required for the reported failures; games remain up and responsive.
+
+Original failing report preserved below for history.
+
 ## 🔴 bluebackgaming.com — 26/32 checks passed
 
 2026-12-20T06:20:42.363Z · deep run

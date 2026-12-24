@@ -1,0 +1,133 @@
+// Body motion for the rigged humans (kc3d/human-motion.js). Runs on the built files: node deploy/build-casino.mjs first.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import * as THREE from './dist-casino/casino-floor/three.module.js';
+import { createMotion, readMotion, footAt, pace } from './dist-casino/casino-floor/kc3d/human-motion.js';
+import { createFighter, punch } from './dist-casino/casino-floor/she-devil-men.js';
+import { buildRunner } from './dist-casino/casino-floor/truth-ave-humans.js';
+import { MOVES, HOWARD_MOVES } from './dist-casino/casino-floor/paseo-core.js';
+
+const file = () => JSON.parse(readFileSync('dist-casino/casino-floor/kc3d/human_motion.json', 'utf8')), motion = readMotion(file());
+
+function figure() { // the joints of human_marcus.glb.gz
+  const mesh = new THREE.Group(), j = (parent, x, y, z) => { const o = new THREE.Group(); o.position.set(x, y, z); parent.add(o); return o; };
+  const hips = j(mesh, 0, 1.008, 0), spine = j(hips, 0, .0739, -.0219), chestJ = j(spine, 0, .0688, .0095), neck = j(chestJ, 0, .4166, .0316), head = j(neck, 0, .1008, .0335);
+  const arms = [-1, 1].map((side) => { const sh = j(chestJ, side * .1898, .2878, .0383); return { side, sh, elbow: j(sh, 0, -.2589, 0) }; });
+  const legs = [-1, 1].map((side) => { const hip = j(hips, side * .112, -.02, 0), knee = j(hip, 0, -.4214, 0); return { side, hip, knee, ankle: j(knee, 0, -.4697, 0) }; });
+  mesh.userData.rig = { hips, spine, chestJ, neck, head, arms, legs, s: 1, hipY: 1.008 }; return mesh;
+}
+/** Drives a figure the way Estates does and calls each(leg, down, movement of the planted end of the sole, height). */
+function drive(steps, { fps = 60, ground = () => 0, each = () => {} } = {}) {
+  const mesh = figure(), m = createMotion({ mesh, motion, ground }), me = { x: 0, z: 0, yaw: 0, speed: 0 }, dt = 1 / fps, prev = [null, null];
+  for (const [seconds, want, turn = 0] of steps) for (let i = 0; i < seconds * fps; i++) {
+    me.speed += (want - me.speed) * Math.min(1, dt * 8); me.yaw += turn * dt; me.x += Math.sin(me.yaw) * me.speed * dt; me.z += Math.cos(me.yaw) * me.speed * dt;
+    mesh.position.set(me.x, ground(me.x, me.z), me.z); mesh.rotation.y = me.yaw; const at = [...mesh.position.toArray(), mesh.rotation.y]; m.update(dt); assert.deepEqual([...mesh.position.toArray(), mesh.rotation.y], at, 'the body is never moved');
+    mesh.updateMatrixWorld(true); mesh.traverse((o) => assert.ok(o.matrixWorld.elements.every(Number.isFinite)));
+    m.legs.forEach((leg, k) => { const ends = [-.08, .185].map((z) => leg.ankle.localToWorld(new THREE.Vector3(0, -.0969, z))), h = ends.map((p) => p.y - ground(p.x, p.z)), low = h[0] < h[1] ? 0 : 1, was = prev[k]; if (was) each(leg, leg.on && was.on, Math.hypot(ends[low].x - was.ends[low].x, ends[low].z - was.ends[low].z), h[low], m); prev[k] = { ends, on: leg.on }; });
+  }
+  return { mesh, m, me };
+}
+
+test('planted feet stand still at a walk and a run, at 60 and 20 frames a second', () => {
+  for (const fps of [60, 20]) for (const speed of [1.2, 2.4, 5.5]) {
+    let down = 0, slid = 0; const { me } = drive([[4, speed]], { fps, each: (leg, on, d) => { if (on) { down++; slid += d; } } });
+    assert.ok(down > 20, 'feet do touch down'); assert.ok(slid / Math.hypot(me.x, me.z) < .03, `${speed} m/s at ${fps} fps: ${slid.toFixed(3)} m`);
+  }
+});
+test('feet stay on the ground, not under it, level or sloping', () => {
+  for (const ground of [() => 0, (x, z) => z * .12]) drive([[2, 2.4], [1, 0], [2, 5.5, .8], [1.5, 0]], { ground, each: (leg, on, d, h) => { assert.ok(h > -.02, `under the ground by ${h}`); if (on) assert.ok(h < .05, `planted but ${h} up`); } });
+});
+// Knee bend in degrees through one running cycle of the captured take (CMU 16_45), 24 even steps from left heel strike, measured on the BVH itself.
+const CAPTURED_KNEE = { L: [35, 44, 47, 45, 42, 35, 28, 23, 24, 18, 28, 43, 60, 75, 89, 98, 99, 94, 83, 68, 51, 36, 30, 30], R: [69, 85, 99, 106, 106, 99, 87, 70, 50, 39, 24, 21, 32, 46, 51, 50, 46, 38, 29, 17, 8, 17, 33, 50] };
+function knees(speed) { // the same 24 steps from the figure, running steadily
+  const mesh = figure(), m = createMotion({ mesh, motion, ground: () => 0 }), at = [[], []], w = (o) => o.getWorldPosition(new THREE.Vector3()); let z = 0;
+  for (let i = 0; i < 900; i++) { z += speed / 240; mesh.position.set(0, 0, z); m.update(1 / 240); if (i < 400) continue; mesh.updateMatrixWorld(true); const f = m.phase * 24, n = Math.round(f) % 24, off = Math.abs(f - Math.round(f));
+    m.legs.forEach((l, k) => { if (!at[k][n] || off < at[k][n].off) at[k][n] = { off, deg: w(l.knee).sub(w(l.hip)).angleTo(w(l.ankle).sub(w(l.knee))) * 180 / Math.PI }; }); }
+  return { R: at[0].map((x) => x.deg), L: at[1].map((x) => x.deg) };
+}
+test('running knees bend as the captured knees did, and the trailing leg folds instead of staying straight', () => {
+  for (const speed of [4.3, 5.5]) { const got = knees(speed); for (const side of ['L', 'R']) {
+    const g = got[side], c = CAPTURED_KNEE[side], name = `${speed} m/s ${side}: ${g.map((x) => x.toFixed(0)).join(' ')}`; assert.equal(g.length, 24);
+    assert.ok(Math.sqrt(g.reduce((a, x, i) => a + (x - c[i]) ** 2, 0) / 24) < 12, 'far from the capture, ' + name);
+    assert.ok(g.filter((x) => x < 15).length <= 4, 'straight for too long, ' + name);
+    assert.ok(Math.max(...g.map((x, i) => Math.abs(x - g[(i + 23) % 24]))) < 32, 'snaps, ' + name); assert.ok(Math.max(...g) > 90, 'heel does not come up, ' + name);
+  } }
+});
+test('a running foot does not skim the ground while it swings', () => {
+  for (const speed of [4.3, 5.5]) { let slid = 0; const { me } = drive([[6, speed]], { each: (leg, on, d, h) => { if (h < .03) slid += d; } }); assert.ok(slid / Math.hypot(me.x, me.z) < .16, `${speed} m/s: ${(slid / Math.hypot(me.x, me.z) * 100).toFixed(1)} cm per metre`); }
+});
+test('the running shoe never turns round, and its ankle stays within reach of the leg', () => {
+  const run = file().clips.run, [SOLE, HEEL, BALL] = file().sole, leg = .4214 + .4697;
+  for (const side of ['L', 'R']) { const f = run.feet[side]; for (let i = 0; i < run.frames; i++) {
+    assert.ok(Math.abs(f.yaw[i]) < .6, `${side} shoe turned ${(f.yaw[i] * 180 / Math.PI).toFixed(0)} degrees at ${i}`);
+    const p = f.pitch[i], piv = p > 0 ? BALL : HEEL, c = Math.cos(f.yaw[i]), az = f.z[i] * run.stride + piv + c * (SOLE * Math.sin(p) - piv * Math.cos(p)), ay = f.y[i] + piv * Math.sin(p) + SOLE * Math.cos(p);
+    const far = Math.hypot(az - run.hip[i * 3 + 2], ay - (1.008 - .02 + run.hip[i * 3 + 1])) / leg; assert.ok(far < 1.05, `${side} ankle at ${far.toFixed(2)} leg lengths at ${i}`);
+  } }
+});
+test('after a stop both feet settle and then nothing slides', () => {
+  let last = 0; const { m } = drive([[1.7, 2.4], [1.6, 0], [2, 0]], { each: (leg, on, d) => { last = Math.max(last * .9, d); } });
+  assert.equal(m.going, false); assert.ok(m.legs.every((l) => l.on)); assert.ok(last < .001, String(last));
+});
+test('the arms hang relaxed when standing', () => { // an earlier take had hands on hips, which pushed them into the shirt
+  const { frames, q } = file().clips.idle;
+  for (const [joint, most] of [['armR', 25], ['armL', 25], ['elbowR', 50], ['elbowL', 50]]) for (let f = 0; f < frames; f++) {
+    const down = new THREE.Vector3(0, -1, 0).applyQuaternion(new THREE.Quaternion(...q[joint].slice(f * 4, f * 4 + 4)).normalize()), bent = down.angleTo(new THREE.Vector3(0, -1, 0)) * 180 / Math.PI;
+    assert.ok(bent < most, `${joint} bends ${bent.toFixed(0)} degrees at frame ${f}`);
+  }
+});
+test('the head stays upright when standing', () => {
+  const { frames, q } = file().clips.idle, at = (joint, f) => new THREE.Quaternion(...q[joint].slice(f * 4, f * 4 + 4)).normalize();
+  for (let f = 0; f < frames; f++) {
+    const head = ['hips', 'spine', 'chest', 'neck', 'head'].reduce((o, j) => o.multiply(at(j, f)), new THREE.Quaternion()), e = new THREE.Euler().setFromQuaternion(head, 'YXZ'), deg = (v) => Math.abs(v) * 180 / Math.PI;
+    assert.ok(deg(e.z) < 15 && deg(e.x) < 20 && deg(e.y) < 35, `frame ${f}: turn ${deg(e.y).toFixed(0)}, nod ${deg(e.x).toFixed(0)}, tilt ${deg(e.z).toFixed(0)}`);
+  }
+});
+test('standing legs are nearly straight, not crouched', () => {
+  const bends = []; let n = 0; drive([[1, 2.4], [11, 0]], { each: (leg) => { if (++n > 360) bends.push(leg.knee.quaternion.angleTo(new THREE.Quaternion()) * 180 / Math.PI); } });
+  const mean = bends.reduce((a, b) => a + b, 0) / bends.length; assert.ok(mean < 22, `knees average ${mean.toFixed(0)} degrees`);
+});
+test('swings join up with plants, and strides grow with speed', () => {
+  for (const side of ['R', 'L']) for (const v of [.8, 2.4, 3.6, 5.5]) { const { r, stride } = pace(motion, v); let was = footAt(motion, side, 0, r, stride); for (let i = 1; i <= 1000; i++) { const f = footAt(motion, side, i / 1000, r, stride); assert.ok(Math.abs(f.z - was.z) < .02 && Math.abs(f.y - was.y) < .02 && Math.abs(f.x - was.x) < .01, `${side} ${v} at ${i / 1000}`); was = f; } }
+  let s = 0; for (const v of [1, 2, 3, 4, 5.5]) { const p = pace(motion, v).stride; assert.ok(p > s); s = p; }
+});
+test('rest() returns every joint, and the motion picks up again after a jump', () => {
+  const { mesh, m } = drive([[1.3, 5.5]]), r = mesh.userData.rig; m.rest(); assert.equal(m.live, false);
+  for (const o of [r.hips, r.spine, r.chestJ, r.neck, r.head, ...r.arms.flatMap((a) => [a.sh, a.elbow]), ...r.legs.flatMap((l) => [l.hip, l.knee, l.ankle])]) assert.deepEqual(o.quaternion.toArray(), [0, 0, 0, 1]);
+  assert.deepEqual(r.hips.position.toArray(), [0, 1.008, 0]); mesh.position.x += 50; m.update(1 / 60); assert.equal(m.live, true); assert.equal(m.going, false);
+});
+test('a damaged file or the wrong figure is refused', () => {
+  assert.throws(() => readMotion({})); assert.throws(() => readMotion(null)); const a = file(); a.clips.run.q.thighL.pop(); assert.throws(() => readMotion(a), /thighL/); const b = file(); delete b.clips.walk.feet.L; assert.throws(() => readMotion(b), /L foot/); assert.throws(() => createMotion({ mesh: new THREE.Group(), motion, ground: () => 0 }));
+});
+test('Estates asks for the motion only on capable desktops and credits its source', () => {
+  const js = readFileSync('dist-casino/casino-floor/estates.js', 'utf8'), load = js.slice(js.indexOf('async function loadBodyMotion'), js.indexOf('function walk(dt)')); assert.match(load, /if \(coarse \|\| params\.get\('quality'\) === 'low'\) return;/); assert.ok(load.indexOf('pickTier(') < load.indexOf("import('./kc3d/human-motion.js')"));
+  assert.doesNotMatch(js, /^import .*human-motion/m); assert.match(file().about, /mocap\.cs\.cmu\.edu/); assert.match(readFileSync('docs/graphics-asset-licenses.md', 'utf8'), /human_motion\.json.*mocap\.cs\.cmu\.edu/);
+});
+
+/* She Devil's fist fight (she-devil-men.js): looks only, driven by the fight's own timers. */
+function boxer() {
+  globalThis.document ||= { createElement: () => ({ getContext: () => ({ createRadialGradient: () => ({ addColorStop() {} }), fillRect() {} }) }) };
+  const mesh = buildRunner('marcus'), group = new THREE.Group(); group.add(mesh); group.userData.floor = 0; return { mesh, look: createFighter(mesh, { group }) };
+}
+const still = { along: 0, foe: 1.2, act: null, t: 0, block: false, hp: 100, down: 0 }, world = (o, y = 0) => { o.updateWorldMatrix(true, false); return o.localToWorld(new THREE.Vector3(0, y, 0)); };
+test('a punch is fully out exactly when the game lands it, and home when the game ends it', () => {
+  for (const m of [MOVES.jab, MOVES.hook, HOWARD_MOVES.jab, HOWARD_MOVES.haymaker]) for (const begin of [.05, .42, .72]) {
+    const at = (t) => punch(t, m.wind, m.recover, begin).out; assert.equal(at(m.wind), 1); assert.equal(at(0), 0); assert.ok(at(m.wind + m.recover) < 1e-9);
+    for (let i = 1; i <= 50; i++) assert.ok(at(m.wind * i / 50) >= at(m.wind * (i - 1) / 50), 'goes out without a stutter');
+  }
+});
+test('the jab reaches towards the other man at the hit, and comes back if the round ends mid-punch', () => {
+  const { mesh, look } = boxer(), fist = () => world(mesh.userData.rig.arms[1].elbow, -.27).z, m = MOVES.jab, pose = Object.freeze({ ...still, act: 'jab', wind: m.wind, recover: m.recover });
+  for (let i = 0; i < 30; i++) look.update(1 / 30, still); const guard = fist(); look.update(1 / 30, Object.freeze({ ...pose, t: m.wind })); const out = fist(); assert.ok(out > guard + .25, `${guard.toFixed(2)} to ${out.toFixed(2)}`);
+  for (let i = 0; i < 20; i++) look.update(1 / 30, { ...still }); assert.ok(Math.abs(fist() - guard) < .06, 'back at the guard');
+});
+test('feet hold the ground between steps', () => {
+  const { mesh, look } = boxer(); let u = 0, was = null, held = 0;
+  for (let i = 0; i < 240; i++) { if (i > 60) u += 2.4 / 60 * (i < 150 ? 1 : 0); mesh.position.z = u; look.update(1 / 60, { ...still, along: u }); const now = look.feet.map((f, k) => ({ on: f.t >= 1, z: world(mesh.userData.rig.legs[k].ankle).z }));
+    if (was) now.forEach((n, k) => { if (n.on && was[k].on) { held++; assert.ok(Math.abs(n.z - was[k].z) < .012, `foot ${k} slid ${(n.z - was[k].z).toFixed(3)} at ${i}`); } }); was = now; }
+  assert.ok(held > 200);
+});
+test('a knocked-out man ends flat on the ground whichever way the street runs', () => {
+  for (const yaw of [0, 1, 2.5, -1.9]) for (const down of [1, -1]) { const { mesh, look } = boxer(); for (let i = 0; i < 90; i++) { mesh.position.set(0, 0, 0); mesh.rotation.y = yaw; look.update(1 / 60, { ...still, hp: 0, down }); }
+    const { head, hips } = mesh.userData.rig, h = world(head), b = world(hips); assert.ok(h.y < .4 && b.y < .4, `head ${h.y.toFixed(2)}, hips ${b.y.toFixed(2)}`); assert.ok((h.x * Math.sin(yaw) + h.z * Math.cos(yaw)) * down > 1.2, 'falls along the way he faces'); }
+});

@@ -1,0 +1,170 @@
+{
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "browser": "158.0.8127.0",
+  "method": "three synchronized render + gl.finish + 1 pixel readback samples; not FPS; controlled stage pose; actual buffer; separate real pointer/keyboard input test with rendering paused",
+  "results": [
+    {
+      "profile": "mobile",
+      "version": "before",
+      "readyMs": 1259,
+      "arrival": {
+        "instanceCells": 0,
+        "visibleCells": 0,
+        "sceneryInstances": 0,
+        "samples": [
+          157,
+          147.10000000149012,
+          117.90000000223517
+        ],
+        "buffer": [
+          487,
+          1055
+        ],
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "calls": 77,
+        "triangles": 61870,
+        "textures": 1,
+        "geometries": 74,
+        "aa": false,
+        "position": [
+          0,
+          3.1,
+          5.5
+        ],
+        "quat": [
+          -0.059964006479444595,
+          0,
+          0,
+          0.9982005399352042
+        ],
+        "time": 1.8261999999985101,
+        "raf": [
+          100,
+          83.29999999999927,
+          50,
+          83.30000000000018,
+          183.30000000000018,
+          50.100000000000364,
+          66.59999999999945,
+          83.30000000000018,
+          50,
+          250.10000000000036,
+          216.59999999999945,
+          83.30000000000018
+        ]
+      },
+      "surface": {
+        "found": true,
+        "metalness": 0.15,
+        "albedo": 256,
+        "bump": false,
+        "rough": false,
+        "probe": false,
+        "colorspace": "srgb",
+        "repeat": [
+          1,
+          111.42857142857143
+        ]
+      },
+      "checks": {
+        "reducedMotion": true,
+        "touchCancel": true,
+        "driveMetres": 1.1863655695444715,
+        "memo": "“Marcus said the stones were singing again. He said the ale tasted like iron and October. Then the memo cuts off in the middle of a word.”",
+        "layout": {
+          "hud": true,
+          "tools": true,
+          "talk": true
+        },
+        "dialogueAdvance": true,
+        "audioToggle": "false"
+      },
+      "errors": [],
+      "warnings": [],
+      "failed": [],
+      "external": []
+    },
+    {
+      "profile": "mobile",
+      "version": "after",
+      "readyMs": 989,
+      "arrival": {
+        "instanceCells": 27,
+        "visibleCells": 12,
+        "sceneryInstances": 845,
+        "samples": [
+          117.09999999776483,
+          125.59999999776483,
+          96.40000000223517
+        ],
+        "buffer": [
+          487,
+          1055
+        ],
+        "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "calls": 95,
+        "triangles": 40614,
+        "textures": 4,
+        "geometries": 83,
+        "aa": false,
+        "position": [
+          0,
+          3.1,
+          5.5
+        ],
+        "quat": [
+          -0.059964006479444595,
+          0,
+          0,
+          0.9982005399352042
+        ],
+        "time": 1.7986999999992557,
+        "raf": [
+          133.30000000000018,
+          83.30000000000018,
+          16.699999999999818,
+          116.69999999999982,
+          16.699999999999818,
+          66.70000000000073,
+          33.29999999999927,
+          199.90000000000055,
+          16.699999999999818,
+          116.69999999999982,
+          33.30000000000018,
+          33.30000000000018
+        ]
+      },
+      "surface": {
+        "found": true,
+        "metalness": 0,
+        "albedo": 256,
+        "bump": false,
+        "rough": true,
+        "probe": false,
+        "colorspace": "srgb",
+        "roughSpace": "",
+        "repeat": [
+          1,
+          111.42857142857143
+        ]
+      },
+      "checks": {
+        "reducedMotion": true,
+        "touchCancel": true,
+        "driveMetres": 1.1009865235542664,
+        "memo": "“Marcus said the stones were singing again. He said the ale tasted like iron and October. Then the memo cuts off in the middle of a word.”",
+        "layout": {
+          "hud": true,
+          "tools": true,
+          "talk": true
+        },
+        "dialogueAdvance": true,
+        "audioToggle": "false"
+      },
+      "errors": [],
+      "warnings": [],
+      "failed": [],
+      "external": []
+    }
+  ]
+}

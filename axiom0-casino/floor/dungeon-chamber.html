@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DUNGEON CHAMBER // BLUEBACK</title>
+<link rel="stylesheet" href="dungeon-chamber.css">
+</head>
+<body>
+<header id="hud">
+  <h1>Dungeon Chamber</h1>
+  <div id="quest-badge" role="status">OBJECTIVE: FIND THE HIDDEN LEDGER</div>
+  <details id="controls"><summary>Controls</summary><div><b>W A S D</b> move · <b>Shift</b> sprint<br><b>E</b> open the cabinet / claim the ledger<br><b>F</b> toggle wolf-eye vision<br><b>Exit:</b> open the cabinet, claim the ledger, then walk north through the raised gate</div></details>
+</header>
+<main id="stage" aria-label="Dungeon scene">
+  <div id="prompt" role="status" hidden></div>
+</main>
+<nav id="touch" aria-label="Dungeon controls">
+ <div class="dpad" role="group" aria-label="Movement">
+  <button data-move="KeyW" aria-label="Move forward">↑</button>
+  <button data-move="KeyA" aria-label="Move left">←</button>
+  <button data-move="KeyS" aria-label="Move backward">↓</button>
+  <button data-move="KeyD" aria-label="Move right">→</button>
+ </div>
+ <div class="actions">
+  <button data-move="ShiftLeft" aria-label="Sprint">Sprint</button>
+  <button id="wolf" aria-label="Wolf-eye vision" aria-pressed="false">Wolf eye</button>
+  <button id="interact" aria-label="Interact" disabled>Interact</button>
+ </div>
+</nav>
+<script type="module" src="dungeon-chamber.js"></script>
+</body>
+</html>

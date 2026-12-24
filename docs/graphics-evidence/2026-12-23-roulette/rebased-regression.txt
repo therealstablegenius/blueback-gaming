@@ -1,0 +1,28 @@
+Build: npm run build:casino (rebased current parent) PASS
+ℹ tests 215
+ℹ pass 215
+ℹ fail 0
+PASS: 22 Peer Pay adapter checks (mock transport; zero real transfers).
+ℹ tests 51
+ℹ pass 51
+ℹ fail 0
+ℹ tests 140
+ℹ pass 140
+ℹ fail 0
+ℹ tests 5
+ℹ pass 5
+ℹ fail 0
+
+Focused mesh and cabinet unit tests:
+✔ no markers in a preview, while spinning, or without server coordinates (4.007541ms)
+✔ only the projected matching cells, and de-duplicate overlapping lines (1.306253ms)
+✔ all 37 sectors are equal, unique, correctly colored and tied to the same settled projection angle (197.030786ms)
+✔ both geometry tiers remain finite, batched and lower-cost; preview has no result marker (22.569054ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 698.432808

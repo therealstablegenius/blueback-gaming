@@ -1,0 +1,10 @@
+/* Keep receipt/elevator and objective lanes separate on narrow displays. */
+@media(max-width:740px) {
+  #hud { max-width:calc(43vw - 14px); padding:8px 10px; overflow-wrap:anywhere; }
+  #tools { max-width:calc(57vw - 12px); gap:6px; }
+  #tools button,#tools a { min-height:44px; padding:6px 9px; font-size:13px; }
+}
+@media(pointer:coarse) and (max-height:480px) {
+  #talk { bottom:12px; max-height:calc(100dvh - 24px); width:min(600px,calc(100vw - 24px)); }
+  #hint { bottom:116px; max-width:48vw; }
+}

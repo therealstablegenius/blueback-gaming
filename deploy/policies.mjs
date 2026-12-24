@@ -3,7 +3,7 @@
 // Truth Ave's own page is hand-written: axiom0-casino/floor/truth-ave-privacy.html
 import {mkdirSync,writeFileSync,cpSync} from 'node:fs';
 import {join} from 'node:path';
-export const EFFECTIVE='December 21, 2026',EMAIL='therealhowardrice@gmail.com';
+export const EFFECTIVE='December 23, 2026',EMAIL='therealhowardrice@gmail.com';
 const CITY='grid chat voice member youtube weather osm links';
 const g=(slug,name,play,facts,where)=>({slug,name,play,facts:facts.split(' ').filter(Boolean),where});
 const table=(slug,name)=>g(slug,name,'/room?game='+slug,'account',"in Blueback Gaming's game rooms");
@@ -12,6 +12,10 @@ export const GAMES=[
  g('ash-ledger','The Ash Ledger','/columbia',CITY),
  g('walls-ledger','The Walls Ledger','/jefferson-city',CITY),
  g('werewolf-in-london','Kansas City Werewolf in London','/london',CITY),
+ g('werewolf-in-dubai','Kansas City Werewolf in Dubai','/dubai',CITY),
+ g('werewolf-in-cape-town','Kansas City Werewolf in Cape Town','/cape-town',CITY),
+ g('werewolf-in-tokyo','Kansas City Werewolf in Tokyo','/tokyo',CITY),
+ g('werewolf-in-anchorage','Kansas City Werewolf in Anchorage','/anchorage',CITY),
  g('killa-city','Killa City Arena','/killa-city','arena youtube weather'),
  g('blueback-estates','Blueback Estates','/estates','grid deeds chat voice member alerts youtube weather osm usgs'),
  g('blueback-heist','Blueback Heist','/heist','grid crew member youtube'),
@@ -25,6 +29,26 @@ export const GAMES=[
  g('she-devil','She Devil','/she-devil','weather'),
  g('ozark-deep','Ozark Deep','/dive','member'),
  g('sunken-town','The Sunken Town','/casino-floor/sunken-town.html',''),
+ g('kansas-city-3d','Kansas City in 3D','/kc-3d','find tour usgs youtube osm'),
+ g('howard-mall','The Howard Mall','/mall',''),
+ g('causeway','The Chroma Toxic Causeway','/causeway',''),
+ g('drag-howard','Drag Howard Against the World','/drag','link','duel'),
+ g('ales-circle','Ales Circle','/ales-circle','saves'),
+ g('heavell','HEAVELL','/heavell','saves'),
+ g('stl-nights','Show Me the Dark','/stl-nights','saves'),
+ g('infinite-queen','Infinite Queen','/infinite-queen','saves'),
+ g('badly-broken','Badly Broken','/badly-broken','saves'),
+ g('black-salt','Black Salt','/black-salt','saves camera'),
+ g('gulf-fleet','Gulf Fleet','/fleet',''),
+ g('underground','The Underground','/underground',''),
+ g('courtroom','Courtroom','/courtroom',''),
+ g('dungeon','Dungeon Chamber','/dungeon',''),
+ g('prison-block','Prison Block','/prison-sim',''),
+ g('prison-breakout','Prison Breakout','/prison-werewolf',''),
+ g('last-exit','The Last Exit','/last-exit',''),
+ g('cathedrals','Cave World: The Cathedrals','/cave-world',''),
+ g('cave-expedition','Cave Expedition','/cave-kit',''),
+ g('long-swim','The Long Swim','/crossing','youtube'),
  g('pinnacle-chess','The Pinnacle Game (Pinnacle Chess)','/casino-floor/#/chess','presence chess lichess member'),
  g('casino-floor','Blueback Casino Floor','/casino-floor/','presence member alerts youtube stage'),
  g('blueback-royale','AXIOM VLT Cabinet and Blueback Royale','/cabinet','cabinet'),
@@ -35,6 +59,9 @@ export const GAMES=[
  table('spades','Spades'),table('bid-whist','Bid Whist'),table('holdem',"Texas Hold'em"),table('video-poker','Video Poker'),
  table('three-card','Three Card Poker'),table('pai-gow','Pai Gow Poker'),table('bingo','Bingo'),table('trucker-bingo','Trucker Bingo'),
 ];
+// Sexchun 8 Radio plays YouTube's official uploads on every game with a page of its own but these.
+const NO_RADIO=new Set(['black-salt','blueback-royale','blueback-slots','orbital-slots']);
+for(const x of GAMES)if(!NO_RADIO.has(x.slug)&&!x.facts.includes('youtube'))x.facts.push('youtube');
 const RECEIVES={
  grid:'<strong>Player record:</strong> a random runner ID, your callsign, your character, game results and the time of the last update. We save this so your standing carries over between sessions. Games in the Truth Ave family share this record.',
  city:'<strong>Soul Auction activity:</strong> your runner ID, callsign and the play credits you pledge. We save this to run auctions and return credits.',
@@ -49,8 +76,13 @@ const RECEIVES={
  chess:'<strong>Online chess tables:</strong> your display name, seat and moves. These are kept with the table until another game replaces them, and visitors can watch.',
  account:'<strong>Guest seat or account:</strong> a guest seat gets a random name. If you make an account, we save your username and a scrambled (hashed) version of your passphrase. We never store the passphrase itself, and we don\'t ask for an email.</li>\n<li><strong>Your tables:</strong> the games you join, your moves and results. The other player at your table sees your username, and open tables are listed publicly.</li>\n<li><strong>Abuse limits:</strong> a scrambled version of your IP address, kept briefly to block too many sign-in attempts.',
  cabinet:'<strong>Practice session:</strong> a random player ID, your practice credits, spins, limits and simulated payouts. We save these so results can be checked for fairness.</li>\n<li><strong>Abuse limits:</strong> a scrambled version of your IP address, kept briefly to stop too many new sessions.',
+ cloud:'<strong>Cloud save:</strong> a random player code, your saved game progress (play credits, unlocks, best times) and game events such as runs won, with no name, email or location. We save this so your progress can come back on another device. Best times go on public leaderboards under your callsign.',
  member:'<strong>Blueback Gaming sign-in:</strong> if you are already signed in to Blueback Gaming on the same device, the game reads your username so it can greet you.',
 };
+RECEIVES.find='<strong>Address search:</strong> when you search for an address or corner, our server passes the words you typed to the U.S. Census Bureau\'s address finder to get a map position. We don\'t save your searches.';
+RECEIVES.tour='<strong>Live city and history tour:</strong> while the game is open, the display name you type (or a random guest name), how you\'re getting around, where you are in the game (never your real location), your seat, waves and chat are passed to other guests. Chat is filtered for blocked words, links, email addresses and phone numbers. You can turn off "Let other guests see me" while you drive, fly or walk. We don\'t save any of this.</li>\n<li><strong>Tour reservations:</strong> we save the departure, the seat and a random code that only your browser holds, with no name, and delete them after the tour. Your play credits stay in your browser.';
+RECEIVES.duel='<strong>Live races:</strong> the name you type, your car and the moments you press go, shift and nitrous. The person you race sees them. We don\'t save races.';
+RECEIVES.link='<strong>Race links:</strong> a link you choose to share holds only the car, your reaction time and your run time.';
 const COMPANIES={
  youtube:'<strong>YouTube (Google)</strong> plays music or video in the game, using its privacy-enhanced player. YouTube may collect information about what you play.',
  voice:"<strong>Google</strong> connection servers help players' devices find each other when voice chat is on.",
@@ -58,6 +90,7 @@ const COMPANIES={
  osm:"<strong>OpenStreetMap's Overpass services</strong> supply map data for the game's streets.",
  usgs:'<strong>The U.S. Geological Survey and Amazon Web Services</strong> supply aerial images and terrain for the game map.',
  lichess:'<strong>Lichess</strong> supplies puzzles, opening and endgame data, and live broadcasts. It may receive the chess position on your board.',
+ playfab:'<strong>Microsoft Azure PlayFab</strong> stores cloud saves, leaderboards and game events for us.',
  stage:"<strong>Kansas City's public meeting video service (Granicus)</strong> and other video hosts supply some of the programs on the casino's screens.",
 };
 export function policyHtml(x){
@@ -66,12 +99,13 @@ export function policyHtml(x){
  const receives=[];
  if(has('grid'))receives.push(RECEIVES.grid);
  if(city)receives.push(RECEIVES.city);
- for(const k of ['deeds','crew','crewchat','arena','riders','presence','chess','account','cabinet'])if(has(k))receives.push(RECEIVES[k]);
+ for(const k of ['deeds','crew','crewchat','arena','riders','presence','chess','account','cabinet','find','tour','duel','link'])if(has(k))receives.push(RECEIVES[k]);
  if(has('grid')&&!has('crew'))receives.push(RECEIVES.pos);
  if(has('chat'))receives.push(RECEIVES.chat);
+ if(has('grid'))receives.push(RECEIVES.cloud);
  if(has('member'))receives.push(RECEIVES.member);
- const companies=['<strong>Cloudflare</strong> hosts the game'+(has('grid')||has('arena')||has('account')||has('cabinet')||has('chess')?' and stores the records described above for us.':'.'),...Object.keys(COMPANIES).filter(has).map(k=>COMPANIES[k])];
- const social=['grid','arena','riders','presence','account'].some(has),runner=has('grid')?'rid':has('arena')?'arena':'';
+ const companies=['<strong>Cloudflare</strong> hosts the game'+(has('grid')||has('arena')||has('account')||has('cabinet')||has('chess')?' and stores the records described above for us.':'.'),...Object.keys(COMPANIES).filter(k=>has(k)||(k==='playfab'&&has('grid'))).map(k=>COMPANIES[k])];
+ const social=['grid','arena','riders','presence','account','duel'].some(has),runner=has('grid')?'rid':has('arena')?'arena':'';
  const mail='<a href="mailto:'+EMAIL+'">'+EMAIL+'</a>',subj=x.name.replace(/&.*?;/g,'')+' data deletion';
  const li=a=>'<ul>\n'+a.map(t=>'<li>'+t+'</li>').join('\n')+'\n</ul>';
  const del=[];
@@ -102,6 +136,9 @@ ${li([(has('account')?"You can play as a guest. We don't ask":"You can play with
 <p>${has('account')?'Your browser or app keeps a sign-in cookie so you stay seated at your tables, along with your sound settings.':has('cabinet')?'Your browser or app keeps a session cookie and your display and sound settings.':has('local')?'Spins and credits are worked out on your device and are not sent to us. The game may save small settings there.':x.facts.length?'Your progress, play credits and settings are saved on your device.':'The game runs on your device. It does not send your play to us.'}</p>
 ${receives.length?`<h2>What our server receives</h2>\n${li(receives)}${social?"\n<p>Please don't use your real name or share personal details in names or messages. Other players can see them.</p>":''}\n`:''}${has('voice')?`<h2>Voice chat and your microphone</h2>
 <p>Voice chat is off until you turn it on and allow microphone access. Your voice is sent only while you hold the talk button. It goes directly to nearby players and is not recorded or stored by us. Because voice connects players directly, other players in voice chat may be able to see your IP address. You can leave voice off and still play.</p>
+`:''}${has('camera')?`<h2>Your camera</h2>
+<p>The camera is off until you turn it on in the game and allow it in your browser. You can play without it. While it is on, your device works out where your head, shoulders and hands are, so that a character can react when you wave, lean, duck, look away or leave. Each picture is dropped as soon as it is measured. No picture, video or body measurement is saved or sent to us or anyone else. There is no sound, and the game cannot tell who you are. The camera stops when you press stop, leave the tab or close the page.</p>
+<p>The voice in the game also reacts to things this page can tell without a camera: how long you wait, whether you leave the tab, whether the sound is on, and the time on your device. None of that is saved or sent. When it speaks aloud, it uses a voice already on your device.</p>
 `:''}${has('alerts')?`<h2>Notifications</h2>
 <p>If you allow alerts, the game can show reminders about your estates. They are made on your device from your saved game. You can turn them off in your device settings.</p>
 `:''}<h2>Other companies involved</h2>

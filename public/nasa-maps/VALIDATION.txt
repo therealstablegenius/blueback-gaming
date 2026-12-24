@@ -1,0 +1,7 @@
+Pilot validation: 2026-12-23 (Kansas City time)
+26 source raster assets, 13 tile locations; all original hashes, 256x256 decode, EPSG:3857 bounds validated.
+4/4 Node atlas tests: manifest consistency, tile hashes/bounds, 1,002 I-70 route vertices, all nine city reference point inventories.
+Browser offline tests: 390x844 and 1280x800; ten regions x two layers, all local rendering with HTTP(S) blocked.
+No player location, external API credential, protected media or game physics included.
+The three supplemental I-70 tiles are regional context only, not new road identities.
+This is an offline-preview candidate, not a claim of production deployment.

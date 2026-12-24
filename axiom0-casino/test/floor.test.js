@@ -212,8 +212,12 @@ test('connected rooms: floor, TV lounge, ELI studio, walkthrough', () => {
   }
   // ELI studio: honest demo pads, link out, tap-for-sound.
   assert.match(html, /eliworkstation\.com/);
-  assert.match(html, /Demo pads only/);
-  assert.match(rooms, /AudioContext/);
+  assert.match(html, /class="studio-intro"[^>]*>[^<]*demo pads with real sound[^<]*full instrument lives at/i);
+  assert.match(html, /id="pads" role="group" aria-label="Demo pads"/);
+  assert.match(rooms, /audioCtx=BBAudio\.unlock\(\)/);
+  assert.match(rooms, /BBAudio\.bind\(\$\('studioSoundBtn'\)\)/);
+  const mixer = fs.readFileSync(path.join(__dirname, '..', '..', 'public', 'casino-audio.js'), 'utf8');
+  assert.match(mixer, /new \(window\.AudioContext\|\|window\.webkitAudioContext\)\(\)/);
   assert.ok(!/record your|full DAW|studio-grade recording/i.test(html));
   // Dealer portrait from non-campaign reference; no campaign photo.
   assert.match(html, /dealer-portrait/);
@@ -228,8 +232,9 @@ test('connected rooms: floor, TV lounge, ELI studio, walkthrough', () => {
   assert.match(rooms, /isSafeLine/);
   assert.ok(!rooms.includes('innerHTML'));
   // Walkthrough: pinned Three.js, pointer lock + WASD, phone fallback.
-  assert.match(walk, /three@0\.160\.0\/build\/three\.module\.js/);
-  assert.match(html, /script-src 'self' https:\/\/unpkg\.com/);
+  assert.match(walk, /^import \* as THREE from '\.\/three\.module\.js';/m);
+  assert.equal(require('../../package.json').devDependencies.three, '0.170.0');
+  assert.match(html, /script-src 'self' 'wasm-unsafe-eval' https:\/\/unpkg\.com;/);
   assert.match(walk, /requestPointerLock/);
   assert.match(walk, /data-move/);
   assert.match(html, /data-move="forward"/);

@@ -6,6 +6,7 @@
 <title>I-70 · ACROSS MISSOURI // BLUEBACK 3D ENGINE</title>
 <meta name="description" content="Drive I-70 across Missouri, Kansas City to St. Louis and back: every real exit and mile marker, town stops, the Missouri State Highway Patrol, a muscle car or a motorcycle.">
 <link rel="stylesheet" href="i70.css">
+<link rel="stylesheet" href="phone-hud.css">
 </head>
 <body>
 <div id="stage"></div>
@@ -27,6 +28,11 @@
   <div class="i70-row" role="group" aria-label="Ride">
     <button type="button" class="i70-pick on" data-veh="car"><b>MUSCLE CAR</b><small>Takes a hit. Top end ~148 mph.</small></button>
     <button type="button" class="i70-pick" data-veh="bike"><b>MOTORCYCLE</b><small>Quicker, faster, splits lanes — crashes hurt.</small></button>
+    <button type="button" class="i70-pick" data-veh="orbiter"><b>OV-106 ORBITER GT</b><small>Heat-shield hypercar, three thrusters. Top end ~188 mph.</small></button>
+    <button type="button" class="i70-pick" data-veh="crewcab"><b>OV-250 CREW CAB</b><small>Four-door truck. Shrugs off hits. Top end ~130 mph.</small></button>
+    <button type="button" class="i70-pick" data-veh="dually"><b>OV-450 DUALLY</b><small>Six wheels. Toughest thing on the road. Top end ~121 mph.</small></button>
+    <button type="button" class="i70-pick" data-veh="valkyrie"><b>OV-X1 VALKYRIE</b><small>Superbike with thrusters. Crashes hurt most. Top end ~183 mph.</small></button>
+    <button type="button" class="i70-pick" data-veh="interceptor"><b>OV-X9 INTERCEPTOR</b><small>Bare-frame bike, quickest off the line. Top end ~170 mph.</small></button>
   </div>
   <img id="photo-rig" class="photo-hero" data-photo="./photo-i70-rig.js" alt="Photorealistic Truth Logistics semi rig on Interstate 70 in Missouri" hidden>
   <button type="button" id="i70-go" class="i70-btn primary">HIT THE ROAD ▸</button>
@@ -87,5 +93,6 @@
 
 <script type="module" src="photo-art.js"></script>
 <script type="module" src="i70.js"></script>
+<script type="module" src="phone-hud.js"></script>
 </body>
 </html>

@@ -1,0 +1,15 @@
+#veil { position: fixed; inset: 0; z-index: 2; background: #000; opacity: 0; pointer-events: none; transition: opacity .7s; } #veil.on { opacity: 1; } #view.under { transform: scaleY(-1); }
+#who { color: #ffd98a; font-weight: 700; margin-bottom: 4px; } #who:empty { display: none; } #talk { max-height: 46vh; } #goal { color: #e6dcc4; }
+#extra { position: fixed; z-index: 4; right: 14px; bottom: calc(112px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: flex-end; gap: 8px; } #extra button { touch-action: none; }
+#clip { position: fixed; z-index: 4; left: 50%; top: 45%; transform: translate(-50%, -50%); margin: 0; padding: 10px; background: #0b0b0d; border: 1px solid #55514a; border-radius: 14px; text-align: center; font-size: 14px; } #clip canvas { display: block; width: min(360px, 76vw); border-radius: 6px; margin-bottom: 6px; }
+#convoy { position: fixed; z-index: 4; left: 14px; top: calc(112px + env(safe-area-inset-top)); width: min(330px, calc(100vw - 28px)); } #rows { display: grid; gap: 5px; } #rows button { justify-content: space-between; width: 100%; gap: 10px; text-align: left; font-size: 14px; } #rows small { font-weight: 500; color: #cfc6b4; text-align: right; } #rows .sel { border-color: #f5b942; background: #3a2c12; } #rows .bad small { color: #ff9d8c; font-weight: 700; } #rows .in small { color: #a9e6b0; }
+#blur { height: 8px; margin-top: 8px; background: #1b1626; border-radius: 4px; overflow: hidden; } #blur i { display: block; height: 100%; width: 100%; background: #d8b01f; transform: scaleX(0); transform-origin: left; } #blur-t { font-size: 13px; margin: 3px 0 0; text-shadow: 0 1px 3px #000; }
+#end { background: #07060cf5; } @media (pointer: coarse) { #talk { bottom: calc(190px + env(safe-area-inset-bottom)); } #talk:not([hidden]) ~ #hint { display: none; } } @media (max-width: 600px) { #rows button { min-height: 44px; padding: 4px 10px; } #hint { max-width: 58vw; } }
+#convoy:not([hidden]) ~ #say { top: auto; bottom: 34%; } @media (max-width: 600px) { #convoy { top: calc(136px + env(safe-area-inset-top)); } }
+
+/* Dialogue takes precedence over driving while paused on short landscape screens.
+   Keep the card and its scrollable choices below the HUD instead of clipping offscreen. */
+@media (pointer: coarse) and (max-height: 420px) {
+  #talk { bottom: max(12px, env(safe-area-inset-bottom)); width: min(360px, calc(100vw - 24px)); max-height: calc(100dvh - 94px - env(safe-area-inset-bottom)); padding: 12px 14px; }
+}
+@media (prefers-reduced-motion: reduce) { #veil { transition: none; } }

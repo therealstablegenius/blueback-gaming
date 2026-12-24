@@ -1,0 +1,16 @@
+# Episode 7 geography and civic-news review — 2026-12-23
+
+## Evidence and change
+The Beacon and The Community Voice (both December 21, 2026) reported on efforts to inform residents of the forthcoming Medicaid changes, including the December 12 Trusted Messengers training. Links are retained in the episode. The story is fiction, contains no eligibility determinations, and avoids any actual case, resident, clinic interaction or personal data. January 1 is a policy-change date, not a universal individual deadline.
+
+The Jackson County TIGER/Line 2026 bulk download yielded four shared intersection vertices up to 389 m from the authored coordinates. Cherry St did not share a vertex with E 22nd St in the local source; the closest named Cherry intersection to the authored position was E 20th St, about 140 m away. The clipped source subsequences and LINEARIDs are retained in `episode-007-tiger2026.json`. The route now visits Cherry before Holmes, reducing the straight-line sum between stops by about 481 m (2.40 km versus 2.88 km); this does not establish a walkable route. This is source-based centerline evidence only, not a survey, routable lane graph or completed game route. No new street identities were counted.
+
+## Active games
+The existing Kansas City live reports service returned a reading and three recent local headlines on December 23, 2026, with one feed unavailable. It selected the existing snow-clearing game job, estimated 1.4 inches of snow on the ground. The update exposes the same recent, dated source links in Truth Ave's existing start-screen card and in an opt-in City news dialog in Kansas City in 3D. Real headline and weather context is separate from fictional game actions. Future-dated RSS entries are excluded, outages/expired readings are identified, and the existing sensitive-topic filter, weather priority, rewards, and provider cache remain intact. The existing daily food-job category now recognizes supermarket coverage too. No device location is used.
+
+## Verification
+Read-only public tile checks on December 23 at tiles (42,65), (41,67), (41,65), and (42,64) returned both named roads at all five points, with 0.0 m point-to-centerline distance at tile precision and no missing providers. The tiles are not an independent survey and this does not prove lane accessibility or player route completion.
+Disposable local browser tests opened, closed and reopened City news in desktop and touch layouts; the dialog fit both viewports. The Truth Ave start card displayed dated source links, fictional job labeling and missing-provider status in both layouts. No page exceptions were observed during those checks. Data were simulated from the public reading shape and no production game state changed.
+
+## Release limits
+Episode 7 remains an authored module. All five points lie outside Truth Ave's offline core, relying on streamed city tiles. Do not register the episode as a live mission until a complete walking/driving route, runtime geometry, collision clearance and offline/recovery behavior are verified. The mission's reward/clock fields have not changed and no new payment or game-economy path is introduced. No crew schedules, municipal work orders, or real resident behavior are inferred from news.

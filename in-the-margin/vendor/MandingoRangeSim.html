@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Mandingo Mountain Range — 3D Environmental Challenge Engine</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { overflow: hidden; background: #0b0d10; font-family: 'Courier New', monospace; color: #e6e2d8; }
+    #hud {
+      position: fixed; top: 16px; left: 16px; z-index: 10;
+      background: rgba(12, 14, 18, 0.82); border: 1px solid rgba(212, 138, 76, 0.45);
+      padding: 14px 18px; width: 340px; backdrop-filter: blur(6px);
+      pointer-events: none;
+    }
+    h1 { font-size: 13px; letter-spacing: 1.5px; color: #e89b54; margin-bottom: 8px; text-transform: uppercase; }
+    .row { display: flex; justify-content: space-between; font-size: 12px; margin: 4px 0; }
+    .val { color: #fff; font-weight: bold; }
+    .hazard { color: #ff5e4d; font-weight: bold; }
+    .bar-bg { width: 100%; height: 6px; background: #222; margin-top: 4px; }
+    .bar-fill { height: 100%; background: #4cd97b; transition: width 0.1s; }
+    #controls {
+      position: fixed; bottom: 16px; left: 16px; font-size: 11px;
+      background: rgba(12, 14, 18, 0.75); padding: 8px 12px; border: 1px solid #333;
+    }
+    #overlay {
+      position: fixed; inset: 0; background: rgba(8, 10, 14, 0.88);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      z-index: 20; cursor: pointer; text-align: center;
+    }
+    #overlay h2 { color: #e89b54; letter-spacing: 2px; margin-bottom: 10px; }
+  </style>
+</head>
+<body>
+
+<div id="overlay">
+  <h2>MANDINGO RANGE EXPEDITION CORE</h2>
+  <p>Click anywhere to lock pointer & deploy into Sector 1 (Fouta Massif)</p>
+</div>
+
+<div id="hud">
+  <h1>Mandingo Telemetry Core</h1>
+  <div class="row"><span>ACTIVE SECTOR:</span><span class="val" id="ui-sector">FOUTA MASSIF</span></div>
+  <div class="row"><span>HAZARD:</span><span class="hazard" id="ui-hazard">HARMATTAN SHEAR</span></div>
+  <div class="row"><span>ALTITUDE (ASL):</span><span class="val" id="ui-alt">0 m</span></div>
+  <div class="row"><span>SLOPE ANGLE:</span><span class="val" id="ui-slope">0.0°</span></div>
+  <div class="row"><span>WIND VECTOR:</span><span class="val" id="ui-wind">0.0 m/s</span></div>
+  <div class="row"><span>SURFACE GRIP:</span><span class="val" id="ui-grip">100%</span></div>
+  <div class="row" style="margin-top:8px;"><span>STAMINA / O2 RESERVE</span><span class="val" id="ui-stam-txt">100%</span></div>
+  <div class="bar-bg"><div class="bar-fill" id="ui-stam"></div></div>
+</div>
+
+<div id="controls">
+  [WASD] Traverse &nbsp;|&nbsp; [SHIFT] Sprint / Brace &nbsp;|&nbsp; [SPACE] Ascend / Piton Jump &nbsp;|&nbsp; [1/2/3] Warp to Peak
+</div>
+
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://unpkg.com"
+  }
+}
+</script>
+
+<script type="module">
+import * as THREE from 'three';
+
+// ============================================================================
+// 1. DETERMINISTIC NOISE & MANDINGO OROGRAPHIC TERRAIN KERNEL
+// ============================================================================
+class MandingoTerrainField {
+  constructor(seed = 1337) {
+    this.seed = seed;
+    this.width = 2400;
+    this.depth = 3600;
+    this.segmentsX = 320;
+    this.segmentsZ = 480;
+  }
+
+  hash(x, z) {
+    let n = Math.sin(x * 127.1 + z * 311.7 + this.seed * 74.7) * 43758.5453123;
+    return n - Math.floor(n);
+  }
+
+  noise(x, z) {
+    const ix = Math.floor(x), iz = Math.floor(z);
+    const fx = x - ix, fz = z - iz;
+    const ux = fx * fx * (3.0 - 2.0 * fx);
+    const uz = fz * fz * (3.0 - 2.0 * fz);
+    const a = this.hash(ix, iz);
+    const b = this.hash(ix + 1, iz);
+    const c = this.hash(ix, iz + 1);
+    const d = this.hash(ix + 1, iz + 1);
+    return a + (b - a) * ux + (c - a) * uz + (a - b - c + d) * ux * uz;
+  }
+
+  // Ridged Multifractal for sharp granite/basalt escarpments
+  ridgedFBM(x, z, octaves = 6) {
+    let value = 0.0, amplitude = 0.5, frequency = 1.0, weight = 1.0;
+    for (let i = 0; i < octaves; i++) {
+      let n = 1.0 - Math.abs(this.noise(x * frequency, z * frequency) * 2.0 - 1.0);
+      n = n * n * weight;
+      weight = Math.max(0.0, Math.min(1.0, n * 2.0));
+      value += n * amplitude;
+      frequency *= 2.12;
+      amplitude *= 0.48;
+    }
+    return value;
+  }
+
+  // Analytical elevation + sector zone classification
+  sample(x, z) {
+    // Normalize coordinates
+    const nx = x * 0.0014;
+    const nz = z * 0.0014;
+
+    // Base ridge spine running along Z with sinuous tectonic curve
+    const spineX = Math.sin(z * 0.0018) * 260.0;
+    const distFromSpine = Math.abs(x - spineX);
+    const spineMask = Math.exp(-(distFromSpine * distFromSpine) / (2.0 * 440.0 * 440.0));
+
+    // Three distinct massifs along Z:
+    // Peak 1: Fouta Massif (z ~ -1100) - Flat-topped sandstone plateaus & gorges
+    // Peak 2: Nimba Iron Ridge (z ~ 0) - Razor-sharp ironstone crest
+    // Peak 3: Loma Mansa (z ~ +1150) - Towering granite dome
+    const p1 = Math.exp(-Math.pow((z + 1100) / 520, 2)) * 420;
+    const p2 = Math.exp(-Math.pow((z - 0) / 480, 2)) * 560;
+    const p3 = Math.exp(-Math.pow((z - 1150) / 550, 2)) * 680;
+
+    const ridge = this.ridgedFBM(nx, nz, 6);
+    const micro = this.noise(x * 0.035, z * 0.035) * 6.5;
+
+    // Terraced sandstone step effect in Southern sector
+    let rawHeight = (p1 + p2 + p3) * spineMask * (0.45 + 0.85 * ridge) + ridge * 140 * spineMask + micro;
+    if (z < -550) {
+      const terrace = Math.floor(rawHeight / 28) * 28;
+      rawHeight = THREE.MathUtils.lerp(rawHeight, terrace, 0.35);
+    }
+
+    return Math.max(0, rawHeight);
+  }
+
+  getNormalAndSlope(x, z) {
+    const eps = 1.2;
+    const hL = this.sample(x - eps, z);
+    const hR = this.sample(x + eps, z);
+    const hD = this.sample(x, z - eps);
+    const hU = this.sample(x, z + eps);
+    const normal = new THREE.Vector3(hL - hR, 2.0 * eps, hD - hU).normalize();
+    const slopeRad = Math.acos(THREE.MathUtils.clamp(normal.y, -1, 1));
+    return { normal, slopeDeg: THREE.MathUtils.radToDeg(slopeRad) };
+  }
+
+  getSectorChallenge(z, altitude) {
+    if (z < -550) {
+      return {
+        id: 1,
+        name: 'FOUTA MASSIF (SOUTH)',
+        hazard: 'HARMATTAN CROSSWINDS',
+        windBase: new THREE.Vector3(24.0, -2.0, 6.0),
+        friction: 0.88,
+        fogDensity: 0.00065,
+        fogColor: new THREE.Color(0xc99c72),
+        o2Drain: 0.02
+      };
+    } else if (z <= 550) {
+      return {
+        id: 2,
+        name: 'NIMBA IRON RIDGE (CENTRAL)',
+        hazard: 'LOOSE IRON-ORE SCREE',
+        windBase: new THREE.Vector3(11.0, 0.0, -8.0),
+        friction: 0.28, // Slippery scree physics
+        fogDensity: 0.00095,
+        fogColor: new THREE.Color(0x9ea7b0),
+        o2Drain: 0.05
+      };
+    } else {
+      return {
+        id: 3,
+        name: 'LOMA MANSA SUMMIT (NORTH)',
+        hazard: 'WHITEOUT & HYPOXIA',
+        windBase: new THREE.Vector3(-16.0, -4.0, -14.0),
+        friction: 0.52,
+        fogDensity: altitude > 420 ? 0.0042 : 0.0016,
+        fogColor: new THREE.Color(0xd5dde3),
+        o2Drain: altitude > 420 ? 0.16 : 0.07
+      };
+    }
+  }
+}
+
+// ============================================================================
+// 2. CUSTOM TRIPLANAR / SLOPE-ALTITUDE HYPERREALISTIC SHADER MATERIAL
+// ============================================================================
+function createMandingoTerrainMaterial() {
+  return new THREE.ShaderMaterial({
+    uniforms: {
+      uSunDir: { value: new THREE.Vector3(0.65, 0.52, -0.55).normalize() },
+      uFogColor: { value: new THREE.Color(0xc99c72) },
+      uFogDensity: { value: 0.0007 },
+      uTime: { value: 0 }
+    },
+    vertexShader: `
+      varying vec3 vWorldPos;
+      varying vec3 vNormal;
+      void main() {
+        vec4 worldPos = modelMatrix * vec4(position, 1.0);
+        vWorldPos = worldPos.xyz;
+        vNormal = normalize(mat3(modelMatrix) * normal);
+        gl_Position = projectionMatrix * viewMatrix * worldPos;
+      }
+    `,
+    fragmentShader: `
+      uniform vec3 uSunDir;
+      uniform vec3 uFogColor;
+      uniform float uFogDensity;
+      uniform float uTime;
+      varying vec3 vWorldPos;
+      varying vec3 vNormal;
+
+      // Procedural micro-grain noise for rock & laterite detail
+      float hash(vec2 p) {
+        return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+      }
+      float noise(vec2 p) {
+        vec2 i = floor(p);
+        vec2 f = fract(p);
+        f = f * f * (3.0 - 2.0 * f);
+        return mix(
+          mix(hash(i), hash(i + vec2(1.0, 0.0)), f.x),
+          mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), f.x),
+          f.y
+        );
+      }
+      float fbm(vec2 p) {
+        float v = 0.0;
+        float a = 0.5;
+        for (int i = 0; i < 4; i++) {
+          v += a * noise(p);
+          p *= 2.07;
+          a *= 0.5;
+        }
+        return v;
+      }
+
+      void main() {
+        vec3 N = normalize(vNormal);
+        float slope = 1.0 - max(dot(N, vec3(0.0, 1.0, 0.0)), 0.0);
+        float alt = vWorldPos.y;
+
+        // Multi-scale surface grain
+        float grain = fbm(vWorldPos.xz * 0.18);
+        float strata = sin(vWorldPos.y * 0.45 + grain * 4.0) * 0.5 + 0.5;
+
+        // Biome Palettes (West African Mandingo Geology)
+        vec3 lateriteSoil = vec3(0.46, 0.21, 0.12) * (0.75 + 0.5 * grain);   // Red iron-rich soil
+        vec3 highlandGrass = vec3(0.18, 0.26, 0.12) * (0.7 + 0.6 * grain);   // Guinea montane grass
+        vec3 basaltCliff   = vec3(0.16, 0.17, 0.19) * (0.65 + 0.5 * strata); // Dark exposed rock
+        vec3 ironScree     = vec3(0.28, 0.19, 0.16) * (0.8 + 0.4 * grain);   // Nimba oxidized ore
+        vec3 summitMist    = vec3(0.62, 0.65, 0.68);                         // Lichen & wet granite
+
+        // Blend vegetation & laterite on flatter slopes
+        vec3 groundCol = mix(highlandGrass, lateriteSoil, smoothstep(140.0, 340.0, alt));
+        if (abs(vWorldPos.z) < 550.0) {
+          groundCol = mix(groundCol, ironScree, 0.65);
+        }
+
+        // Steep cliff rock transition
+        vec3 albedo = mix(groundCol, basaltCliff, smoothstep(0.18, 0.45, slope));
+
+        // High altitude weathered granite cap
+        albedo = mix(albedo, summitMist, smoothstep(480.0, 660.0, alt) * (1.0 - slope * 0.5));
+
+        // Micro normal perturbation
+        vec3 microN = normalize(N + vec3(grain - 0.5, 0.0, strata - 0.5) * 0.22);
+
+        // Physically plausible directional + hemisphere lighting
+        float diff = max(dot(microN, uSunDir), 0.0);
+        vec3 skyAmbient = vec3(0.45, 0.52, 0.62) * (0.5 + 0.5 * microN.y);
+        vec3 bounceLight = vec3(0.28, 0.16, 0.10) * max(0.0, -microN.y);
+        vec3 sunColor = vec3(1.15, 0.98, 0.82);
+
+        vec3 color = albedo * (skyAmbient + bounceLight + sunColor * diff);
+
+        // Exponential squared atmospheric fog
+        float dist = length(cameraPosition - vWorldPos);
+        float fogFactor = 1.0 - exp(-pow(dist * uFogDensity, 2.0));
+        color = mix(color, uFogColor, clamp(fogFactor, 0.0, 1.0));
+
+        gl_FragColor = vec4(color, 1.0);
+      }
+    `
+  });
+}
+
+// ============================================================================
+// 3. SCENE & RENDERER INITIALIZATION
+// ============================================================================
+const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.1;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xc99c72);
+
+const camera = new THREE.PerspectiveCamera(72, window.innerWidth / window.innerHeight, 0.5, 4500);
+
+// Build Terrain Mesh
+const terrainField = new MandingoTerrainField(2026);
+const geo = new THREE.PlaneGeometry(
+  terrainField.width,
+  terrainField.depth,
+  terrainField.segmentsX,
+  terrainField.segmentsZ
+);
+geo.rotateX(-Math.PI / 2);
+
+const posAttr = geo.attributes.position;
+for (let i = 0; i < posAttr.count; i++) {
+  const x = posAttr.getX(i);
+  const z = posAttr.getZ(i);
+  posAttr.setY(i, terrainField.sample(x, z));
+}
+geo.computeVertexNormals();
+
+const terrainMat = createMandingoTerrainMaterial();
+const terrainMesh = new THREE.Mesh(geo, terrainMat);
+scene.add(terrainMesh);
+
+// Atmospheric Dust / Snow / Mist Particles
+const particleCount = 4000;
+const pGeo = new THREE.BufferGeometry();
+const pPositions = new Float32Array(particleCount * 3);
+for (let i = 0; i < particleCount * 3; i += 3) {
+  pPositions[i] = (Math.random() - 0.5) * 400;
+  pPositions[i + 1] = Math.random() * 140;
+  pPositions[i + 2] = (Math.random() - 0.5) * 400;
+}
+pGeo.setAttribute('position', new THREE.BufferAttribute(pPositions, 3));
+const pMat = new THREE.PointsMaterial({ color: 0xffe4c4, size: 0.7, transparent: true, opacity: 0.45 });
+const weatherParticles = new THREE.Points(pGeo, pMat);
+scene.add(weatherParticles);
+
+// ============================================================================
+// 4. FIRST-PERSON MOUNTAINEERING PHYSICS & HAZARD SOLVER
+// ============================================================================
+const player = {
+  pos: new THREE.Vector3(0, 300, -1100),
+  vel: new THREE.Vector3(),
+  yaw: 0,
+  pitch: -0.15,
+  height: 2.2,
+  grounded: false,
+  stamina: 100
+};
+player.pos.y = terrainField.sample(player.pos.x, player.pos.z) + player.height;
+
+const keys = {};
+window.addEventListener('keydown', (e) => {
+  keys[e.code] = true;
+  if (e.code === 'Digit1') warpToPeak(0, -1100);
+  if (e.code === 'Digit2') warpToPeak(0, 0);
+  if (e.code === 'Digit3') warpToPeak(0, 1150);
+});
+window.addEventListener('keyup', (e) => (keys[e.code] = false));
+
+function warpToPeak(x, z) {
+  player.pos.set(x, terrainField.sample(x, z) + 8.0, z);
+  player.vel.set(0, 0, 0);
+  player.stamina = 100;
+}
+
+const overlay = document.getElementById('overlay');
+overlay.addEventListener('click', () => document.body.requestPointerLock());
+document.addEventListener('pointerlockchange', () => {
+  overlay.style.display = document.pointerLockElement ? 'none' : 'flex';
+});
+
+document.addEventListener('mousemove', (e) => {
+  if (!document.pointerLockElement) return;
+  player.yaw -= e.movementX * 0.0022;
+  player.pitch = THREE.MathUtils.clamp(player.pitch - e.movementY * 0.0022, -1.45, 1.45);
+});
+
+// UI Cache
+const ui = {
+  sector: document.getElementById('ui-sector'),
+  hazard: document.getElementById('ui-hazard'),
+  alt: document.getElementById('ui-alt'),
+  slope: document.getElementById('ui-slope'),
+  wind: document.getElementById('ui-wind'),
+  grip: document.getElementById('ui-grip'),
+  stam: document.getElementById('ui-stam'),
+  stamTxt: document.getElementById('ui-stam-txt')
+};
+
+const clock = new THREE.Clock();
+
+function stepPhysics(dt, elapsed) {
+  const groundY = terrainField.sample(player.pos.x, player.pos.z);
+  const { normal, slopeDeg } = terrainField.getNormalAndSlope(player.pos.x, player.pos.z);
+  const challenge = terrainField.getSectorChallenge(player.pos.z, groundY);
+
+  // Dynamic Wind Gusts
+  const gust = Math.sin(elapsed * 1.7 + player.pos.z * 0.01) * 0.5 + 0.5;
+  const activeWind = challenge.windBase.clone().multiplyScalar(0.6 + gust * 0.8);
+
+  // Input Forward/Right vectors
+  const forward = new THREE.Vector3(-Math.sin(player.yaw), 0, -Math.cos(player.yaw));
+  const right = new THREE.Vector3(Math.cos(player.yaw), 0, -Math.sin(player.yaw));
+  const moveDir = new THREE.Vector3();
+
+  if (keys['KeyW']) moveDir.add(forward);
+  if (keys['KeyS']) moveDir.sub(forward);
+  if (keys['KeyD']) moveDir.add(right);
+  if (keys['KeyA']) moveDir.sub(right);
+  if (moveDir.lengthSq() > 0) moveDir.normalize();
+
+  const isSprinting = keys['ShiftLeft'] && player.stamina > 5;
+  const moveSpeed = isSprinting ? 26.0 : 14.0;
+
+  // Stamina & Hypoxia management
+  if (isSprinting && moveDir.lengthSq() > 0) {
+    player.stamina = Math.max(0, player.stamina - 18.0 * dt);
+  } else {
+    player.stamina = Math.min(100, player.stamina + (10.0 - challenge.o2Drain * 40.0) * dt);
+  }
+
+  // Apply movement & slope resistance
+  const slopePenalty = THREE.MathUtils.clamp(1.0 - slopeDeg / 65.0, 0.15, 1.0);
+  const gripFactor = player.grounded ? challenge.friction * slopePenalty : 0.15;
+
+  player.vel.x += moveDir.x * moveSpeed * gripFactor * 12.0 * dt;
+  player.vel.z += moveDir.z * moveSpeed * gripFactor * 12.0 * dt;
+
+  // Apply Harmattan Wind Shear (reduced if crouching/bracing with Shift while stationary)
+  const braceMult = (keys['ShiftLeft'] && moveDir.lengthSq() === 0) ? 0.25 : 1.0;
+  player.vel.x += activeWind.x * 0.35 * braceMult * dt;
+  player.vel.z += activeWind.z * 0.35 * braceMult * dt;
+
+  // Scree & Steep Slope Sliding Physics
+  if (player.grounded && slopeDeg > 34.0) {
+    const slideForce = (slopeDeg - 34.0) * 0.85 * (1.1 - challenge.friction);
+    player.vel.x += normal.x * slideForce * dt * 15.0;
+    player.vel.z += normal.z * slideForce * dt * 15.0;
+  }
+
+  // Gravity & Piton Jump
+  player.vel.y -= 28.0 * dt;
+  if (keys['Space'] && player.grounded && player.stamina > 8) {
+    player.vel.y = 14.5;
+    player.grounded = false;
+    player.stamina -= 8;
+  }
+
+  // Ground damping
+  const damping = player.grounded ? Math.pow(0.04, dt * challenge.friction) : 0.98;
+  player.vel.x *= damping;
+  player.vel.z *= damping;
+
+  // Integrate position
+  player.pos.addScaledVector(player.vel, dt);
+
+  // Terrain Collision Constraint
+  const newGroundY = terrainField.sample(player.pos.x, player.pos.z);
+  if (player.pos.y <= newGroundY + player.height) {
+    player.pos.y = newGroundY + player.height;
+    player.vel.y = 0;
+    player.grounded = true;
+  } else {
+    player.grounded = false;
+  }
+
+  // Update Camera Transform
+  camera.position.copy(player.pos);
+  const euler = new THREE.Euler(player.pitch, player.yaw, 0, 'YXZ');
+  camera.quaternion.setFromEuler(euler);
+
+  // Update Shader Atmosphere Smoothly
+  terrainMat.uniforms.uFogColor.value.lerp(challenge.fogColor, dt * 2.0);
+  terrainMat.uniforms.uFogDensity.value = THREE.MathUtils.lerp(
+    terrainMat.uniforms.uFogDensity.value,
+    challenge.fogDensity,
+    dt * 2.0
+  );
+  terrainMat.uniforms.uTime.value = elapsed;
+  scene.background.copy(terrainMat.uniforms.uFogColor.value);
+
+  // Update Weather Particle Volume around Player
+  const pArr = weatherParticles.geometry.attributes.position.array;
+  for (let i = 0; i < pArr.length; i += 3) {
+    pArr[i] += activeWind.x * dt * 1.8;
+    pArr[i + 1] += activeWind.y * dt * 1.8;
+    pArr[i + 2] += activeWind.z * dt * 1.8;
+
+    if (pArr[i] - player.pos.x > 200) pArr[i] -= 400;
+    if (pArr[i] - player.pos.x < -200) pArr[i] += 400;
+    if (pArr[i + 1] - player.pos.y > 70) pArr[i + 1] -= 140;
+    if (pArr[i + 1] - player.pos.y < -70) pArr[i + 1] += 140;
+    if (pArr[i + 2] - player.pos.z > 200) pArr[i + 2] -= 400;
+    if (pArr[i + 2] - player.pos.z < -200) pArr[i + 2] += 400;
+  }
+  weatherParticles.geometry.attributes.position.needsUpdate = true;
+
+  // Update Telemetry HUD
+  ui.sector.textContent = challenge.name;
+  ui.hazard.textContent = challenge.hazard;
+  ui.alt.textContent = `${Math.round(newGroundY + 950)} m`;
+  ui.slope.textContent = `${slopeDeg.toFixed(1)}°`;
+  ui.wind.textContent = `${activeWind.length().toFixed(1)} m/s`;
+  ui.grip.textContent = `${Math.round(gripFactor * 100)}%`;
+  ui.stam.style.width = `${player.stamina}%`;
+  ui.stam.style.background = player.stamina < 25 ? '#ff5e4d' : '#4cd97b';
+  ui.stamTxt.textContent = `${Math.round(player.stamina)}%`;
+}
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+function animate() {
+  requestAnimationFrame(animate);
+  const dt = Math.min(clock.getDelta(), 0.05);
+  const elapsed = clock.getElapsedTime();
+  stepPhysics(dt, elapsed);
+  renderer.render(scene, camera);
+}
+
+animate();
+</script>
+</body>
+</html>

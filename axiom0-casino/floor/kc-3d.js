@@ -1,0 +1,366 @@
+/**
+ * Kansas City in 3D — the real city as a map you can orbit, fly and walk. Same squares as Truth Ave (kc-live.js), with
+ * real hills (USGS 3DEP via AWS Terrain Tiles) and USGS aerial photos on the ground. Click a building for its address.
+ */
+import * as THREE from './three.module.js';
+import { fetchToday, todayCard } from './kc-today.js';
+import { makeGeodesic } from './truth-ave-core.js';
+import { TERRAIN_URL, decodeTerrarium } from './geo-terrain.js';
+import { IMAGERY_URL } from './geo-tiles.js';
+import { StreetPeople } from './kc-people.js';
+import { Dash } from './kc-dash.js';
+import { Traffic } from './kc-traffic.js';
+import { SoulsView } from './kc-souls-view.js';
+import { Drive, GARAGE } from './kc-drive.js';
+import { ShopsView, assignShops } from './kc-shops.js';
+import { openInside, Inside } from './bb-interior.js';
+import { openDock, Dock } from './bb-fishing.js';
+import { cameraPanel, reply as camReply } from './bb-camera.js';
+import { npcVision } from './bb-npc-vision.js';
+import { ROUTINES } from './kc-home.js';
+import { soul, whereNow } from './kc-souls.js';
+import { buildCraft, DuctedCraft } from './aero-vehicles.js';
+import { GRID, tileSW, area, nearestOnStreets } from './kc-grid.js';
+import { CitySigns } from './kc-signs.js';
+import { DistrictPanel } from './kc-third.js';
+import { Player } from './bb-player.js';
+import { Tour } from './kc-tour.js';
+import { HonkCorner } from './kc-honk.js';
+import { mapMaterials, mapSurfaceUV, createSurfaceLOD } from './kc-map-materials.js';
+import { LiveCity, StreetFurniture, kcMaterials, DISTRICTS, findPlace, tileAt, onGrid, KC_CREDIT } from './kc-live.js';
+
+const $ = (id) => document.getElementById(id), params = new URLSearchParams(location.search);
+const touch = matchMedia('(pointer: coarse)').matches, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const geo = makeGeodesic(), BASE = 225; // metres above sea level at y = 0, about the Missouri River
+// Use the existing disposable capability probe before choosing the renderer's AA and tile budget.
+function qualityProbe() {
+  const gl = document.createElement('canvas').getContext('webgl2');
+  if (!gl) { $('say').textContent = 'This browser can\u2019t show 3D right now. Turn on hardware acceleration in its settings, or try another browser.'; throw Error('no WebGL2 here'); }
+  try {
+    const ext=gl.getExtension('WEBGL_debug_renderer_info');
+    const name=gl.getParameter(ext?ext.UNMASKED_RENDERER_WEBGL:gl.RENDERER)||'';
+    return /swiftshader|llvmpipe|softpipe|software rasterizer|microsoft basic render/i.test(name);
+  } finally { gl.getExtension('WEBGL_lose_context')?.loseContext(); }
+}
+const software=qualityProbe(), LOW=params.get('quality')==='low'||touch||(params.get('quality')!=='high'&&software);
+const renderer = new THREE.WebGLRenderer({ canvas: $('view'), antialias: !LOW, logarithmicDepthBuffer: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, LOW ? 1.25 : 1.75)); renderer.toneMapping = THREE.ACESFilmicToneMapping;
+const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(55, 1, 0.3, 9000); camera.rotation.order = 'YXZ';
+scene.fog = new THREE.Fog(0xffffff, 500, 1500); scene.background = new THREE.Color();
+const hemi = new THREE.HemisphereLight(0xffffff, 0x4c4a42, 1), sun = new THREE.DirectionalLight(0xffffff, 2); scene.add(hemi, sun, sun.target);
+const night = { value: 0 };
+if (!LOW) { renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); const c = sun.shadow.camera; c.left = c.bottom = -420; c.right = c.top = 420; c.near = 10; c.far = 2200; sun.shadow.normalBias = 0.5; sun.shadow.bias = -0.0004; }
+const TIMES = [['Day', 0xa9c4dc, 0xffffff, 2.6, 1.5, [500, 800, 350], 0], ['Golden hour', 0xe0b48c, 0xffc98f, 2.7, 1.1, [-750, 260, 260], 0.35], ['Dusk', 0x4b4a68, 0xe08a6a, 0.9, 0.8, [-800, 120, 200], 0.9], ['Night', 0x0a1020, 0x8fa8d8, 0.4, 0.42, [-300, 700, -300], 1]];
+// Procedural horizon-to-zenith atmosphere (not a captured HDRI or GI solution).
+const zenith = [0x477bb1, 0x7589ad, 0x253654, 0x050b20], skies = [];
+function skyTexture(i, horizon) {
+  if (skies[i]) return skies[i];
+  const w = 256, h = 128, data = new Uint8Array(w*h*4), a = new THREE.Color(horizon), b = new THREE.Color(zenith[i]), c = new THREE.Color();
+  for (let y = 0; y < h; y++) {
+    const u = (y + 0.5) / h, v = Math.sin((u - .5) * Math.PI);
+    c.copy(a).lerp(b, Math.pow(Math.max(0,v),.55));
+    if (v < 0) c.multiplyScalar(1 + v*.28);
+    for (let x = 0; x < w; x++) data.set([Math.round(c.r*255),Math.round(c.g*255),Math.round(c.b*255),255],(y*w+x)*4);
+  }
+  const t = new THREE.DataTexture(data,w,h); t.mapping = THREE.EquirectangularReflectionMapping;
+  t.colorSpace = THREE.NoColorSpace; t.magFilter = t.minFilter = THREE.LinearFilter; t.needsUpdate = true;
+  return skies[i] = t;
+}
+let time = 0;
+function setTime(i) { time = i % TIMES.length; const [name, sky, light, power, fill, at, n] = TIMES[time]; $('time').textContent = name; $('time').setAttribute('aria-label', 'Time of day: ' + name + '. Change time'); if (LOW) scene.background.set(sky); else scene.background = skyTexture(time, sky); scene.fog.color.set(sky); sun.color.set(light); sun.intensity = power; hemi.color.set([0xe4efff, 0xd8dff0, 0x99adc8, 0x7e96bf][time]); hemi.intensity = fill; sun.userData.at = at; night.value = n; }
+setTime(0);
+$('radar').hidden = LOW;
+
+/* ---------------- hills and aerial photos ---------------- */
+const merc = (lat, lon, z) => { const n = 2 ** z, r = lat * Math.PI / 180; return { x: (lon + 180) / 360 * n, y: (1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2 * n }; };
+const picture = (url) => new Promise((ok) => { const i = new Image(); i.crossOrigin = 'anonymous'; i.decoding = 'async'; const t = setTimeout(() => ok(null), 12000); i.onload = () => { clearTimeout(t); ok(i); }; i.onerror = () => { clearTimeout(t); ok(null); }; i.src = url; });
+const dem = new Map(), Z = 14; let flatGround = false;
+function demTile(x, y) {
+  const k = x + ',' + y; if (dem.has(k)) return dem.get(k);
+  const p = picture(TERRAIN_URL.replace('{z}', Z).replace('{x}', x).replace('{y}', y)).then((img) => { if (!img) return null; try { const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0); const d = g.getImageData(0, 0, 256, 256).data, h = new Float32Array(65536); for (let i = 0; i < 65536; i++) h[i] = decodeTerrarium(d[i * 4], d[i * 4 + 1], d[i * 4 + 2]); return h; } catch { return null; } });
+  dem.set(k, p); return p;
+}
+const N = 30, UP = new Float32Array((N + 1) ** 2 * 3).map((_, i) => (i % 3 === 1 ? 1 : 0));
+let photos = true;
+async function prepare(tile) {
+  const sw = tileSW(tile.c, tile.r), a = merc(sw.lat + GRID.dLat, sw.lon, Z), b = merc(sw.lat, sw.lon + GRID.dLon, Z), need = new Map();
+  for (let x = Math.floor(a.x); x <= Math.floor(b.x + 0.01); x++) for (let y = Math.floor(a.y); y <= Math.floor(b.y + 0.01); y++) need.set(x + ',' + y, await demTile(x, y));
+  const px = (X, Y) => { const h = need.get(Math.floor(X / 256) + ',' + Math.floor(Y / 256)); return h ? h[(Y & 255) * 256 + (X & 255)] : null; };
+  const at = (lat, lon) => { const m = merc(lat, lon, Z), X = m.x * 256 - 0.5, Y = m.y * 256 - 0.5, i = Math.floor(X), j = Math.floor(Y), u = X - i, v = Y - j, q = [px(i, j), px(i + 1, j), px(i, j + 1), px(i + 1, j + 1)], ok = q.find((n) => n !== null); if (ok === undefined) return null; const [p, r, s, t] = q.map((n) => n ?? ok); return (p * (1 - u) + r * u) * (1 - v) + (s * (1 - u) + t * u) * v; };
+  const H = new Float32Array((N + 1) ** 2), pos = [], uv = [], idx = []; let got = false;
+  for (let j = 0; j <= N; j++) for (let i = 0; i <= N; i++) { const lat = sw.lat + GRID.dLat * j / N, lon = sw.lon + GRID.dLon * i / N, h = at(lat, lon); if (h !== null) got = true; const y = H[j * (N + 1) + i] = h === null ? 45 : h - BASE, p = geo.toMeters(lat, lon); pos.push(p.x - tile.origin.x, y, p.z - tile.origin.z); uv.push(i / N, j / N); }
+  if (!got) flatGround = true;
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const k = j * (N + 1) + i; idx.push(k, k + 1, k + N + 1, k + 1, k + N + 2, k + N + 1); }
+  const p0 = geo.toMeters(sw.lat, sw.lon), p1 = geo.toMeters(sw.lat + GRID.dLat, sw.lon + GRID.dLon);
+  tile.height = (x, z) => { const u = Math.max(0, Math.min(N - 1e-6, (x - p0.x) / (p1.x - p0.x) * N)), v = Math.max(0, Math.min(N - 1e-6, (z - p0.z) / (p1.z - p0.z) * N)), i = Math.floor(u), j = Math.floor(v), k = j * (N + 1) + i, f = u - i, g = v - j; return f + g < 1 ? H[k] + f * (H[k + 1] - H[k]) + g * (H[k + N + 1] - H[k]) : H[k + N + 2] + (1 - f) * (H[k + N + 1] - H[k + N + 2]) + (1 - g) * (H[k + 1] - H[k + N + 2]); }; // the same triangles we draw
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
+  const mat = new THREE.MeshStandardMaterial({ color: 0x5f6b4e, roughness: 1 }); tile.ground = new THREE.Mesh(g, mat); tile.ground.receiveShadow = !LOW; tile.ground.userData = { own: true, ground: true };
+  drape(tile.ground, sw); // the photo arrives when it arrives
+}
+// The photo service has nothing past zoom 16, so every quality level asks for 16.
+async function drape(ground, sw) {
+  const z = 16, S = LOW ? 512 : 1024, a = merc(sw.lat + GRID.dLat, sw.lon, z), b = merc(sw.lat, sw.lon + GRID.dLon, z), c = document.createElement('canvas'); c.width = c.height = S; const g = c.getContext('2d'), jobs = []; let any = 0;
+  for (let x = Math.floor(a.x); x <= Math.floor(b.x); x++) for (let y = Math.floor(a.y); y <= Math.floor(b.y); y++) jobs.push(picture(IMAGERY_URL.replace('{z}', z).replace('{y}', y).replace('{x}', x)).then((img) => { if (!img) return; any++; const kx = S / (b.x - a.x), ky = S / (b.y - a.y); g.drawImage(img, (x - a.x) * kx, (y - a.y) * ky, kx + 0.7, ky + 0.7); }));
+  await Promise.all(jobs); if (ground.userData.disposed || any < jobs.length) return; // a photo with holes is worse than plain ground
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; ground.userData.photo = t; shade(ground);
+}
+function shade(ground) { const m = ground.material, on = photos && ground.userData.photo; m.map = on ? ground.userData.photo : null; m.color.set(on ? 0xffffff : 0x5f6b4e); m.needsUpdate = true; }
+
+/* ---------------- city ---------------- */
+const materials = mapMaterials(kcMaterials(night, { line: new THREE.MeshStandardMaterial({ color: 0xd9a441, roughness: 0.8 }) }), { low: LOW, anisotropy: renderer.capabilities.getMaxAnisotropy() }); for (const k of ['road', 'walk', 'line', 'white']) { materials[k].polygonOffset = true; materials[k].polygonOffsetFactor = materials[k].polygonOffsetUnits = k === 'road' ? -2 : k === 'walk' ? -1 : -4; }
+const city = new LiveCity(scene, geo, { materials, ring: LOW ? 2 : 3, prepare, shadows: !LOW, detail: true, step: 14, lift: 0.22, surfaceUV: (l, k, o) => materials[k].map ? mapSurfaceUV(l, k, o) : null, mapFoliage: LOW ? 1 : 2 });
+const ground = (x, z) => { const t = city.tileOf(x, z), e = city.live.get(t.c + ',' + t.r); return e?.tile.height ? e.tile.height(x, z) : null; };
+const setSurfaceLOD = createSurfaceLOD(materials);
+function updateSurfaceLOD() {
+  // Tiles are about 435 × 445 m here; conservative half-span keeps detail
+  // on the near side of neighbouring tiles. Hysteresis avoids edge thrashing.
+  const above = Math.max(0, camera.position.y - (ground(camera.position.x, camera.position.z) ?? cam.y));
+  const range = LOW ? 100 : 180;
+  for (const {tile,group} of city.live.values()) {
+    if (!group) continue;
+    const dx = Math.max(0, Math.abs(camera.position.x-tile.origin.x)-230);
+    const dz = Math.max(0, Math.abs(camera.position.z-tile.origin.z)-230);
+    const near = Math.hypot(dx,dz,above) < range + (group.userData.surfaceDetail ? 35 : 0);
+    setSurfaceLOD(group, near);
+  }
+}
+
+const furniture = new StreetFurniture(scene, city, { corners: LOW ? 4 : 8, numbers: LOW ? 10 : 26, height: (x, z) => ground(x, z) ?? 0 });
+
+const people = new StreetPeople(scene, city, { max: LOW ? 70 : 260, reach: LOW ? 100 : 170, height: (x, z) => ground(x, z) ?? cam.y, step: 0.21 });
+const dash = new Dash(scene, city, { ground: (x, z) => ground(x, z), say: (t) => say(t) });
+const traffic = new Traffic(scene, city, { max: LOW ? 16 : 40, reach: LOW ? 180 : 260, height: (x, z) => ground(x, z), night, fleet: () => dash.society?.citizens.filter((c) => c.at === 'fleet').length || 0 });
+const shops = new ShopsView(scene, city, { ground: (x, z) => ground(x, z) });
+const souls = new SoulsView(scene, city, { ground: (x, z) => ground(x, z), say: (t) => say(t), goTo: (lat, lon, label) => go(lat, lon, label), low: LOW, enter: (id) => enterHome(id) });
+const signs = new CitySigns(scene, city, { ground: (x, z) => ground(x, z), camera, low: LOW });
+const honk = new HonkCorner(scene, camera, { canvas: renderer.domElement, geo, near: (x, z, r) => city.near(x, z, r), ground: (x, z) => ground(x, z), signs });
+const third = new DistrictPanel(document.getElementById('third'), { scene, geo, ground: (x, z) => ground(x, z), go: (lat, lon, label) => go(lat, lon, label), low: LOW, where: () => geo.toLatLon(cam.x, cam.z), base: () => cam.y });
+const player = new Player(document.getElementById('player'));
+const blocked = (x, z, R) => { for (const t of city.near(x, z, 30)) for (const c of t.colliders || []) { const qx = Math.max(c.minX, Math.min(x, c.maxX)), qz = Math.max(c.minZ, Math.min(z, c.maxZ)); if (Math.hypot(x - qx, z - qz) < R) return true; } return false; };
+const drive = new Drive(scene, { ground: (x, z) => ground(x, z), blocked, cars: () => traffic.cars });
+const cam = { mode: 'orbit', x: 0, z: 0, y: 45, dist: 420, yaw: 0.5, pitch: 0.75, px: 0, py: 120, pz: 0, vy: 0 };
+// The Apex 300: Fly mode pilots it from behind. It lands on streets, yards and roofs, and buildings stop it.
+const ship = buildCraft(), craft = new DuctedCraft(), look = { yaw: 0, pitch: 0 }; ship.visible = false; scene.add(ship); if (!LOW) ship.traverse((o) => { if (o.isMesh) o.castShadow = !o.material.transparent; });
+let floorY = 0;
+const solids = (x, z, r) => city.near(x, z, r).flatMap((t) => t.colliders || []).filter((c) => x > c.minX - r && x < c.maxX + r && z > c.minZ - r && z < c.maxZ + r);
+const landing = (x, z) => { let g = ground(x, z); if (g === null) g = floorY; for (const c of solids(x, z, 0.5)) if (c.maxY <= craft.y + 1.2) g = Math.max(g, c.maxY); return g; }; // street, or the roof under you
+const wall = (x, y, z) => solids(x, z, 1.9).some((c) => y - 0.9 < c.maxY - 0.4 && y > (c.minY ?? 0) - 2);
+const tour = new Tour(document.getElementById('tour'), { scene, camera, cam, geo, city, low: LOW, drive, garage: GARAGE, ground: (x, z) => ground(x, z), wall: (x, y, z) => wall(x, y, z), craft: () => craft, say: (t) => say(t), setMode: (m) => setMode(m), go: (lat, lon, label) => go(lat, lon, label), onMap: (x, z) => { const g = geo.toLatLon(x, z), t = tileAt(g.lat, g.lon); return onGrid(t.c, t.r); } });
+function board(x, z, yaw, up) { floorY = ground(x, z) ?? cam.y; Object.assign(craft, new DuctedCraft(x, floorY + up, z, yaw)); craft.landed = false; look.yaw = 0; look.pitch = 0; }
+const names = Array.from({ length: LOW ? 9 : 16 }, () => { const c = document.createElement('canvas'); c.width = 512; c.height = 72; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false, sizeAttenuation: false, fog: false })); s.scale.set(0.21, 0.0295, 1); s.renderOrder = 9; s.visible = false; scene.add(s); return { c, t, s, text: '' }; });
+function streetNames() {
+  const on = cam.mode !== 'walk' && cam.dist < 1100, x = cam.x, z = cam.z, best = new Map();
+  if (on) for (const t of city.near(x, z, Math.min(420, cam.dist * 0.8))) for (const s of t.streets) if (s.cls <= 3) { const n = nearestOnStreets([s], x, z), o = best.get(s.name); if (n && n.d < cam.dist * 0.75 && (!o || n.d < o.d)) best.set(s.name, { ...n, big: s.arterial }); }
+  const used = [], list = [];
+  for (const [text, n] of [...best].sort((a, b) => b[1].big - a[1].big || a[1].d - b[1].d)) { // slide along the street until the label has room
+    for (const k of [0, 60, -60, 120, -120]) { const q = { x: n.x + n.dx * k * cam.dist / 420, z: n.z + n.dz * k * cam.dist / 420 }; if (used.every((u) => Math.abs(u.x - q.x) + Math.abs(u.z - q.z) * 2 > cam.dist * 0.24)) { used.push(q); list.push({ text, ...q }); break; } }
+    if (list.length === names.length) break;
+  }
+  names.forEach((p, i) => { const n = list[i]; p.s.visible = !!n; if (!n) return; p.s.position.set(n.x, (ground(n.x, n.z) ?? cam.y) + 9, n.z); if (p.text === n.text) return; p.text = n.text; const c = p.c.getContext('2d'); c.clearRect(0, 0, 512, 72); c.font = '650 40px system-ui, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineWidth = 9; c.lineJoin = 'round'; c.strokeStyle = 'rgba(11,15,24,.92)'; c.strokeText(n.text, 256, 38, 490); c.fillStyle = '#fff'; c.fillText(n.text, 256, 38, 490); p.t.needsUpdate = true; });
+}
+
+/* ---------------- getting around ---------------- */
+const V3 = new THREE.Vector3(), keys = new Set(), touchKeys = new Map(), pressed = k => { if (keys.has(k)) return true; for (const code of touchKeys.values()) if (code === k) return true; return false; }, say = (t) => { $('say').textContent = t; };
+function setMode(m) {
+  if (m === cam.mode && m !== 'ride') return; const from = cam.mode; cam.mode = m; if (m !== 'ride') { tour.leave(true); if (from === 'ride') cam.pitch = 0; } touchKeys.clear();
+  for (const b of document.querySelectorAll('[data-mode]')) b.setAttribute('aria-pressed', b.dataset.mode === m);
+  if (m === 'orbit') { drive.leave(); cam.x = cam.px; cam.z = cam.pz; cam.dist = 260; cam.pitch = 0.75; }
+  else {
+    if (from === 'orbit') { cam.px = cam.x; cam.pz = cam.z; }
+    if (m === 'drive') { const n = nearestOnStreets(city.near(cam.px, cam.pz, 300).flatMap((t) => t.streets.filter((q) => q.cls <= 4)), cam.px, cam.pz); const x = n ? n.x - n.dz * n.street.width / 4 : cam.px, z = n ? n.z + n.dx * n.street.width / 4 : cam.pz; drive.enter(x, z, n ? Math.atan2(n.dx, n.dz) : cam.yaw + Math.PI); say(`Driving ${GARAGE[drive.pick].mine && !GARAGE[drive.pick].small ? '' : 'the '}${GARAGE[drive.pick].name}. W/S gas and brake, A/D steer, Space hand brake.`); }
+    else drive.leave();
+    if (m === 'walk') { const n = nearestOnStreets(city.near(cam.px, cam.pz, 250).flatMap((t) => t.streets.filter((s) => s.cls === 3)), cam.px, cam.pz); if (n) { cam.px = n.x; cam.pz = n.z; if (from === 'orbit') cam.yaw = Math.atan2(-n.dx, -n.dz); } cam.pitch = 0; cam.vy = 0; cam.py = (ground(cam.px, cam.pz) ?? cam.y) + 1.75; }
+    else if (m === 'fly') { cam.pitch = -0.3; board(cam.px, cam.pz, cam.yaw + Math.PI, from === 'walk' ? 30 : 110); }
+  }
+  ship.visible = m === 'fly'; $('flight').hidden = m !== 'fly'; for (const b of document.querySelectorAll('#pad [data-for]')) b.hidden = !b.dataset.for.split(' ').includes(m);
+  const action = document.querySelector('#pad [data-k=Space]');
+  action.textContent = m === 'drive' ? 'BRAKE' : m === 'walk' ? 'JUMP' : 'UP';
+  action.setAttribute('aria-label', m === 'drive' ? 'Hand brake' : m === 'walk' ? 'Jump' : 'Up');
+  const speed = document.querySelector('#pad [data-k=ShiftLeft]'); speed.textContent = m === 'walk' ? 'RUN' : 'JET'; speed.setAttribute('aria-label', m === 'walk' ? 'Run' : 'Jets');
+  const wing = m === 'ride' && tour.mode === 'glide'; if (wing) for (const b of document.querySelectorAll('#pad [data-for]')) b.hidden = !/fly/.test(b.dataset.for) || b.dataset.k === 'ShiftLeft'; $('pad').hidden = !(LOW && m !== 'orbit' && (m !== 'ride' || wing));
+  $('keys').textContent = m === 'ride' ? (tour.mode === 'glide' ? 'A/D turn · Space motor · W speed bar · C brakes · drag to look around' : 'Drag to look around · Get off whenever you like') : m === 'drive' ? 'W/S gas and brake · A/D steer · Space hand brake · tap the car name for another car' : m === 'orbit' ? 'Drag to move · scroll to zoom · right-drag to turn · click a building' : m === 'fly' ? 'W/S thrust · A/D turn · Q/E slide · Space up · C down and land · Shift jets (300 mph) · drag to look around' : 'WASD to walk · drag to look · Shift to run · Space to jump';
+}
+async function go(lat, lon, label) {
+  const t = tileAt(lat, lon); if (!onGrid(t.c, t.r)) return say('That is outside the Kansas City map.');
+  say('Loading ' + label + '…'); $('card').hidden = true; const p = geo.toMeters(lat, lon);
+  cam.x = cam.px = p.x; cam.z = cam.pz = p.z; if (cam.mode === 'orbit') cam.dist = Math.min(cam.dist, 420); city.at = null;
+  const tile = await city.store.load(t.c, t.r); if (!tile) return say(label + ' did not load. Check your connection and try again.');
+  const next = new URL(location.href); next.searchParams.set('at', lat.toFixed(5) + ',' + lon.toFixed(5)); history.replaceState(null, '', next.pathname + next.search + next.hash);
+  const wait = () => { const y = ground(p.x, p.z); if (y === null) return cam.x === p.x || cam.px === p.x ? setTimeout(wait, 120) : 0; cam.y = y; if (cam.mode === 'walk') cam.py = y + 1.75; else if (cam.mode === 'fly') board(p.x, p.z, craft.yaw, 90); say(label + (flatGround ? ' · hills unavailable right now' : '') + (tile.missing.length ? ' · no ' + tile.missing.join(' or ') + ' right now' : '')); }; wait();
+}
+for (const [i, d] of DISTRICTS.entries()) { const b = document.createElement('button'); b.textContent = d.name; b.addEventListener('click', () => go(d.lat, d.lon, d.name)); b.dataset.i = i; $('places').append(b); }
+$('find').addEventListener('submit', async (e) => {
+  e.preventDefault(); const q = e.target.q.value.trim(); if (!q) return; $('found').hidden = true; say('Looking up ' + q + '…');
+  try { const hits = await findPlace(q); if (!hits.length) return say('No match. Try a street number and name, or a corner like 39th & Main.'); if (hits.length === 1) { await go(hits[0].lat, hits[0].lon, hits[0].label); return; }
+    $('found').replaceChildren(...hits.map((h) => { const b = document.createElement('button'); b.textContent = h.label; b.addEventListener('click', () => { $('found').hidden = true; go(h.lat, h.lon, h.label); }); return b; })); $('found').hidden = false; say('Pick one:'); } catch (err) { say(err.message); }
+});
+for (const b of document.querySelectorAll('[data-mode]')) b.addEventListener('click', (e) => { setMode(b.dataset.mode); if(e.detail) $('view').focus({preventScroll:true}); });
+// Keyboard traversal must reveal the focused action inside the horizontal strip.
+document.querySelector('.kc-actions').addEventListener('focusin', (e) => { if (e.target.tagName === 'BUTTON') e.target.scrollIntoView({ block: 'nearest', inline: 'nearest' }); });
+$('time').addEventListener('click', () => setTime(time + 1));
+$('dash-btn').addEventListener('click', () => dash.toggle());
+// The 3rd District tab, the music player, Dash and People share the same corner: opening one closes the others.
+$('third-btn').addEventListener('click', () => { third.show(); if (third.open) { dash.toggle(false); souls.toggle(false); player.show(false); } });
+$('tour-btn').addEventListener('click', () => tour.show()); tour.onShow = (on) => { $('tour-btn').setAttribute('aria-pressed', on); if (on) { dash.toggle(false); souls.toggle(false); third.show(false); player.show(false); $('card').hidden = true; } }; tour.onCount = (n) => { $('tour-btn').textContent = n > 1 ? `History Tour \u00b7 ${n} here` : 'History Tour'; }; tour.duck = (on) => { if (player.on) player.cmd('setVolume', [on ? Math.round(player.volume * 0.25) : player.volume]); }; tour.onCar = () => { $('garage').textContent = GARAGE[drive.pick].name; };
+$('third-btn').addEventListener('click', () => { if (third.open) tour.show(false); }); $('music-btn').addEventListener('click', () => { if (!$('player').hidden) tour.show(false); });
+$('music-btn').addEventListener('click', () => { player.show(); if (!$('player').hidden) { dash.toggle(false); souls.toggle(false); third.show(false); } });
+player.onShow = (on) => $('music-btn').setAttribute('aria-pressed', on); player.onState = (p) => { $('music-btn').textContent = p.on ? '\u266a Music' : 'Music'; }; third.onShow = (on) => $('third-btn').setAttribute('aria-pressed', on);
+for (const id of ['dash-btn', 'souls-btn']) $(id).addEventListener('click', () => { third.show(false); player.show(false); tour.show(false); });
+$('garage').addEventListener('click', () => { drive.choose(drive.pick + 1); $('garage').textContent = GARAGE[drive.pick].name; if (cam.mode !== 'drive') setMode('drive'); else say(`Driving ${GARAGE[drive.pick].mine && !GARAGE[drive.pick].small ? '' : 'the '}${GARAGE[drive.pick].name}. W/S gas and brake, A/D steer, Space hand brake.`); });
+$('bike-btn').addEventListener('click', () => { const bikes = GARAGE.map((c, i) => (c.bike ? i : -1)).filter((i) => i >= 0), on = cam.mode === 'drive' ? bikes.indexOf(drive.pick) : -1; drive.choose(bikes[(on + 1) % bikes.length]); $('garage').textContent = GARAGE[drive.pick].name; if (cam.mode !== 'drive') setMode('drive'); else say(`Riding the ${GARAGE[drive.pick].name}. W/S gas and brake, A/D steer, Space hand brake.`); });
+$('souls-btn').addEventListener('click', () => { souls.toggle(); if (souls.open) dash.toggle(false); });
+$('dash-btn').addEventListener('click', () => { if (dash.open) souls.toggle(false); });
+const cam2 = cameraPanel({ target: () => (souls.sel !== null ? { id: souls.sel, name: soul(souls.sel).name } : null),
+  share: (id, words, keep) => { if (keep) souls.world.remember(id, 'camera', 'Saw through the visitor\u2019s camera: ' + words + '.'); if (souls.sel === id) { souls.chat.push({ from: 'them', text: camReply(soul(id).name, words), scripted: true }); souls.render(); } },
+  forget: () => souls.world.forgetCamera() });
+$('cam-btn').addEventListener('click', () => cam2.open());
+const FEEL = { greeting: 'waves', engaged: 'listens', curious: 'leans in', wary: 'steps back', startled: 'jumps', farewell: 'waves goodbye', bored: 'sighs', idle: 'settles' };
+const vision = npcVision({ say, nearest: () => souls.near.map((e) => e.s.id), look: (id, turn) => { (souls.gaze ||= new Map()).set(id, turn ? -turn[0] * 0.6 : 0); }, act: (id, r) => {
+  if (r.sync) return; // a page joining late just learns where everyone stands
+  const name = soul(id).name; if (!souls.open) souls.sel = id; // the gold halo shows who is reacting
+  if (r.line) { say(`${name} ${FEEL[r.state]}: \u201c${r.line}\u201d (NPC Vision)`); if (souls.sel === id && souls.open) { souls.chat.push({ from: 'them', text: r.line + ' (NPC Vision)', scripted: true }); souls.render(); } }
+} });
+$('npcv-btn').addEventListener('click', () => { const on = vision.toggle(); $('npcv-btn').setAttribute('aria-pressed', on); if (!on) souls.gaze?.clear(); });
+$('fish-btn').addEventListener('click', () => openDock({ title: 'Kansas City', say, onExit: (s) => say(`Back from the dock. ${s.caught} caught so far, best ${s.best.toFixed(2)} kg.`) }));
+$('in-btn').addEventListener('click', () => (cam.mode === 'orbit' ? say('Walk or drive up to a building first, or tap a building and press Go inside.') : enterNear()));
+$('photo').addEventListener('click', () => { photos = !photos; $('photo').setAttribute('aria-pressed', photos); scene.traverse((o) => { if (o.userData.ground) shade(o); }); });
+$('city-news-btn').addEventListener('click', async () => {
+  const dialog = $('city-news'), content = $('city-news-content');
+  if (dialog.open) return;
+  clearInput(); content.textContent = 'Loading city reports…'; dialog.showModal();
+  const reading = await fetchToday();
+  if (dialog.open) content.replaceChildren(todayCard(reading, { showJob: false }));
+});
+$('city-news').addEventListener('close', () => clearInput());
+$('card-x').addEventListener('click', () => { $('card').hidden = true; });
+$('credit').textContent = KC_CREDIT + ' · Hills and photos: USGS. Roofs, porches, colors and street widths are ours.';
+addEventListener('keydown', (e) => { if ($('city-news').open || Inside.active || Dock.active || /^(INPUT|TEXTAREA)$/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return; if (e.target.closest?.('.kc-actions') && /^(ArrowLeft|ArrowRight)$/.test(e.code)) return; if (e.code === 'Space' && e.target.tagName === 'BUTTON') return; if (e.code === 'KeyE' && cam.mode !== 'orbit') { enterNear(); return; } keys.add(e.code); if (e.code === 'KeyF') setMode(cam.mode === 'fly' ? 'orbit' : 'fly'); if (e.code === 'KeyT') setTime(time + 1); const n = /^Digit([1-9])$/.exec(e.code); if (n) { const d = DISTRICTS[n[1] - 1]; go(d.lat, d.lon, d.name); } if (e.code === 'Space' && e.target.tagName !== 'BUTTON') e.preventDefault(); });
+addEventListener('keyup', (e) => keys.delete(e.code));
+const clearInput = () => { keys.clear(); touchKeys.clear(); };
+addEventListener('blur', clearInput); document.addEventListener('visibilitychange', () => { if (document.hidden) clearInput(); });
+for (const b of document.querySelectorAll('[data-k]')) {
+  b.addEventListener('pointerdown', (e) => { if (e.button !== 0) return; e.preventDefault(); b.setPointerCapture(e.pointerId); touchKeys.set(e.pointerId, b.dataset.k); });
+  for (const n of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(n, (e) => touchKeys.delete(e.pointerId));
+}
+const V = $('view'), fingers = new Map(); let moved = 0;
+V.addEventListener('contextmenu', (e) => e.preventDefault());
+V.addEventListener('pointerdown', (e) => { V.setPointerCapture(e.pointerId); fingers.set(e.pointerId, { x: e.clientX, y: e.clientY, b: e.button }); if (fingers.size === 1) moved = 0; document.activeElement?.blur?.(); });
+V.addEventListener('pointermove', (e) => {
+  const f = fingers.get(e.pointerId); if (!f) return; const dx = e.clientX - f.x, dy = e.clientY - f.y; moved += Math.abs(dx) + Math.abs(dy);
+  if (cam.mode === 'fly') { look.yaw -= dx * 0.005; look.pitch = Math.max(-0.5, Math.min(1.1, look.pitch + dy * 0.004)); look.t = performance.now(); }
+  else if (cam.mode !== 'orbit') { cam.yaw -= dx * 0.004; cam.pitch = Math.max(-1.5, Math.min(1.5, cam.pitch - dy * 0.004)); }
+  else if (fingers.size === 2) { const o = [...fingers].find(([id]) => id !== e.pointerId)[1], was = Math.hypot(f.x - o.x, f.y - o.y), is = Math.hypot(e.clientX - o.x, e.clientY - o.y); if (was > 10 && is > 10) zoom(was / is); cam.yaw -= (Math.atan2(e.clientY - o.y, e.clientX - o.x) - Math.atan2(f.y - o.y, f.x - o.x)); cam.pitch = Math.max(0.12, Math.min(1.5, cam.pitch + dy * 0.0025)); }
+  else if (f.b === 2 || e.shiftKey) { cam.yaw -= dx * 0.005; cam.pitch = Math.max(0.12, Math.min(1.5, cam.pitch + dy * 0.005)); }
+  else { const k = cam.dist * 1.04 / innerHeight, s = Math.sin(cam.yaw), c = Math.cos(cam.yaw), fy = dy * k / Math.max(0.35, Math.sin(cam.pitch)); cam.x -= dx * k * c + fy * s; cam.z -= -dx * k * s + fy * c; }
+  f.x = e.clientX; f.y = e.clientY;
+});
+for (const n of ['pointerup', 'pointercancel']) V.addEventListener(n, (e) => { const one = fingers.size === 1; fingers.delete(e.pointerId); if (n === 'pointerup' && one && moved < 6 && e.button === 0) pick(e.clientX, e.clientY); });
+const zoom = (k) => { cam.dist = Math.max(22, Math.min(1500, cam.dist * k)); };
+V.addEventListener('wheel', (e) => { e.preventDefault(); if (cam.mode === 'orbit') zoom(Math.exp(e.deltaY * (e.deltaMode ? 0.03 : 0.0012))); }, { passive: false });
+/* ——— Every building can be entered ——— */
+const inBtn = document.createElement('button'); inBtn.id = 'card-in'; inBtn.className = 'main'; inBtn.textContent = 'Go inside'; inBtn.hidden = true; $('drop').before(inBtn);
+const centre = (b) => ({ x: b.pts.reduce((a, v) => a + v.x, 0) / b.pts.length, z: b.pts.reduce((a, v) => a + v.z, 0) / b.pts.length });
+/** The building you're standing next to (within 10 m of its walls), entered. */
+function enterNear() {
+  const x = cam.mode === 'fly' ? craft.x : cam.px, z = cam.mode === 'fly' ? craft.z : cam.pz; let best = null, bd = 12;
+  for (const t of city.near(x, z, 40)) for (const b of t.buildings) { for (const p of b.pts) { const d = Math.hypot(p.x - x, p.z - z); if (d < bd) { bd = d; best = b; } } }
+  if (!best) return say('Walk up to a building and press E to go in.'); enter(best);
+}
+function enterHome(id) {
+  const h = souls.homeOf(id); if (!h) { souls.visit(id); return say('Their block is loading. Open them again when it has, and go inside.'); }
+  let best = null, bd = 30; for (const t of city.near(h.home.x, h.home.z, 40)) for (const b of t.buildings) if (b.kind <= 2) { const c = centre(b), d = Math.hypot(c.x - h.home.x, c.z - h.home.z); if (d < bd) { bd = d; best = b; } }
+  if (best) enter(best); else say('No house found at their address yet.');
+}
+function enter(b) {
+  const c = centre(b), tile = city.near(c.x, c.z, 1).find((t) => t.buildings.includes(b)), shop = tile && assignShops(tile).find((s) => s.pts === b.pts);
+  if (shop) return openInside({ ...shop }, { onExit: () => say(`You stepped out of ${shop.name}.`) });
+  const where = city.addresses(c.x, c.z, 40)[0];
+  if (b.kind <= 2) {
+    const p = souls.people(c.x, c.z, 60).map((q) => ({ q, d: Math.hypot(q.home.x - c.x, q.home.z - c.z) })).filter((v) => v.d < 30).sort((a, v) => a.d - v.d)[0]?.q;
+    const label = where ? where.street.replace(/^\d+\s*/, '') : 'this block', W = souls.world;
+    if (!p) return openInside({ kind: 'home', name: 'A house on ' + label, sub: 'nobody from the 50,000 lives here' }, { onExit: () => say('Back outside.') });
+    const s = soul(p.id), info = () => { const h = W.home(p.id), now = whereNow(s, W.hour), here = now === 'home' || now === 'asleep'; return { here, doing: here ? (ROUTINES[h.routine]?.label || 'home').toLowerCase() : now, at: ROUTINES[h.routine]?.at || 'sofa' }; };
+    const b0 = { kind: 'home', name: `${s.name}\u2019s home`, sub: p.home.block, resident: { name: s.name, look: s.look, ...info() } };
+    return openInside(b0, { use: (st) => {
+      if (!ROUTINES[st.do]) return null; const r = st.do === 'budget' && souls.world.home(p.id) && Math.random() < 0.5 ? 'hobby' : st.do, out = W.suggest(p.id, r);
+      return out.ok ? `You suggested: ${ROUTINES[r].label.toLowerCase()}. ${out.text}` : out.why;
+    }, onExit: () => { souls.select(p.id); say(`You left ${s.name}\u2019s home.`); } });
+  }
+  return openInside({ kind: 'other', name: (where ? where.text : USE[b.kind] || 'Building'), sub: USE[b.kind] }, { onExit: () => say('Back outside.') });
+}
+const ray = new THREE.Raycaster(), USE = ['', 'House', 'Apartments or multi-family', 'Business', 'Industrial', 'Public or other'];
+const holds = (p, x, z) => { let on = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i].z > z) !== (p[j].z > z) && x < (p[j].x - p[i].x) * (z - p[i].z) / (p[j].z - p[i].z) + p[i].x) on = !on; return on; };
+function pick(px, py) {
+  ray.setFromCamera(new THREE.Vector2(px / innerWidth * 2 - 1, 1 - py / innerHeight * 2), camera); if (dash.pick(ray) || souls.pick(ray)) return; const h = ray.intersectObject(city.group, true)[0]; if (!h) return;
+  const n = h.face.normal, q = { x: h.point.x - n.x * 0.4, z: h.point.z - n.z * 0.4 }, tiles = city.near(q.x, q.z, 60), b = tiles.flatMap((t) => t.buildings).find((v) => holds(v.pts, q.x, q.z));
+  let c = q; if (b) c = { x: b.pts.reduce((a, v) => a + v.x, 0) / b.pts.length, z: b.pts.reduce((a, v) => a + v.z, 0) / b.pts.length };
+  const near = city.addresses(c.x, c.z, 60), a = (b && near.find((v) => holds(b.pts, v.x, v.z))) || near[0], g = geo.toLatLon(q.x, q.z), spot = city.locate(q.x, q.z);
+  $('card-title').textContent = a ? (a.d < 25 ? '' : 'Near ') + a.text : spot.street === 'OFF STREET' ? 'No address on file here' : 'On ' + (tiles.flatMap((t) => t.streets).find((s) => s.name.toUpperCase() === spot.street)?.name || 'this street');
+  $('card-text').textContent = [b && USE[b.kind], b && (b.h ? Math.round(b.h * 3.281) + ' ft tall' : 'height not measured'), b && Math.round(Math.abs(area(b.pts)) * 10.764).toLocaleString() + ' sq ft footprint', a?.zip && 'ZIP ' + a.zip].filter(Boolean).join(' · ') || 'Street level';
+  inBtn.hidden = !b; inBtn.onclick = () => { $('card').hidden = true; enter(b); };
+  $('drop').href = '/truth-ave?at=' + g.lat.toFixed(6) + ',' + g.lon.toFixed(6); $('card').hidden = false;
+}
+
+/* ---------------- frame ---------------- */
+const radar = $('radar').getContext('2d');
+function drawRadar(x, z, yaw) {
+  const c = radar, R = 160, k = 0.42; c.clearRect(0, 0, 320, 320); c.save(); c.beginPath(); c.arc(R, R, R - 2, 0, 7); c.clip(); c.translate(R, R); c.rotate(yaw);
+  for (const t of city.near(x, z, 380)) { c.fillStyle = '#3c4658'; for (const b of t.buildings) { if (Math.abs(b.pts[0].x - x) > 420 || Math.abs(b.pts[0].z - z) > 420) continue; c.beginPath(); b.pts.forEach((p, i) => c[i ? 'lineTo' : 'moveTo']((p.x - x) * k, (p.z - z) * k)); c.fill(); }
+    for (const s of t.streets) { c.strokeStyle = s.arterial ? '#f5b942' : '#8995a8'; c.lineWidth = s.arterial ? 4 : 1.6; c.beginPath(); s.pts.forEach((p, i) => c[i ? 'lineTo' : 'moveTo']((p.x - x) * k, (p.z - z) * k)); c.stroke(); } }
+  c.restore(); c.fillStyle = '#fff'; c.beginPath(); c.moveTo(R, R - 13); c.lineTo(R + 9, R + 10); c.lineTo(R, R + 5); c.lineTo(R - 9, R + 10); c.fill();
+  c.fillStyle = '#fff'; c.font = '700 22px system-ui'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('N', R + Math.sin(yaw) * (R - 18), R - Math.cos(yaw) * (R - 18));
+}
+let last = performance.now(), hud = 0;
+function frame(now) {
+  if ($('city-news').open || Inside.active || Dock.active) { last = now; clearInput(); requestAnimationFrame(frame); return; } // inside a building: the city waits
+  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  let ridden = null; const f = (pressed('KeyW') || pressed('ArrowUp') ? 1 : 0) - (pressed('KeyS') || pressed('ArrowDown') ? 1 : 0), s = (pressed('KeyD') || pressed('ArrowRight') ? 1 : 0) - (pressed('KeyA') || pressed('ArrowLeft') ? 1 : 0), fast = pressed('ShiftLeft') || pressed('ShiftRight'), sn = Math.sin(cam.yaw), cs = Math.cos(cam.yaw);
+  if (cam.mode === 'orbit') {
+    const v = cam.dist * dt * (fast ? 1.6 : 0.8); cam.x += (-sn * f + cs * s) * v; cam.z += (-cs * f - sn * s) * v;
+    const g = ground(cam.x, cam.z); if (g !== null) cam.y += (g - cam.y) * (still ? 1 : Math.min(1, dt * 5));
+    camera.position.set(cam.x + sn * Math.cos(cam.pitch) * cam.dist, cam.y + Math.sin(cam.pitch) * cam.dist, cam.z + cs * Math.cos(cam.pitch) * cam.dist);
+    const under = ground(camera.position.x, camera.position.z); if (under !== null) camera.position.y = Math.max(camera.position.y, under + 3);
+    camera.lookAt(cam.x, cam.y + 4, cam.z);
+  } else {
+    if (cam.mode === 'drive') {
+      const d = drive.update(dt, { ahead: f, turn: -s, brake: pressed('Space') }); cam.px = d.x; cam.pz = d.z;
+      const t = tileAt(...Object.values(geo.toLatLon(d.x, d.z)).slice(0, 2)); if (!onGrid(t.c, t.r)) { d.v = 0; say('That is the edge of the Kansas City map.'); }
+      const yaw = d.yaw + Math.PI + look.yaw, g = ground(d.x, d.z) ?? cam.py, want = V3.set(d.x + Math.sin(yaw) * 9, g + 3.6, d.z + Math.cos(yaw) * 9), low = ground(want.x, want.z); if (low !== null) want.y = Math.max(want.y, low + 1.5);
+      camera.position.lerp(want, Math.min(1, dt * 6)); camera.lookAt(d.x, g + 1.4, d.z); cam.x = d.x; cam.z = d.z; cam.yaw = yaw; cam.py = g + 1.75;
+    }
+    else if (cam.mode === 'ride') { ridden = tour.ride(dt, { ahead: f, turn: -s, up: pressed('Space'), brake: pressed('KeyC') }); }
+    else if (cam.mode === 'fly') {
+      const g = ground(craft.x, craft.z), up = (pressed('Space') ? 1 : 0) - (pressed('KeyC') ? 1 : 0); if (g !== null) floorY = g;
+      craft.step(dt, { ahead: f, turn: -s, side: (pressed('KeyE') ? 1 : 0) - (pressed('KeyQ') ? 1 : 0), up: up > 0 && craft.y > floorY + 900 ? 0 : up, jets: fast }, landing, wall);
+      const t = tileAt(...Object.values(geo.toLatLon(craft.x, craft.z)).slice(0, 2)); if (!onGrid(t.c, t.r)) { craft.x = cam.px; craft.z = cam.pz; craft.vx *= -0.3; craft.vz *= -0.3; say('That is the edge of the Kansas City map.'); }
+      ship.userData.aero.update(dt, craft); if (!fingers.size && now - (look.t || 0) > 1200) { look.yaw *= 1 - Math.min(1, dt * 2); look.pitch *= 1 - Math.min(1, dt * 2); }
+      cam.px = craft.x; cam.pz = craft.z; cam.yaw = craft.yaw + Math.PI + look.yaw;
+      const p = 0.24 + look.pitch, d = 13 + craft.speed * 0.045, k = Math.cos(p) * d, want = V3.set(craft.x + Math.sin(cam.yaw) * k, craft.y + 1.6 + Math.sin(p) * d, craft.z + Math.cos(cam.yaw) * k), low = ground(want.x, want.z); if (low !== null) want.y = Math.max(want.y, low + 1);
+      camera.position.copy(want); camera.lookAt(craft.x, craft.y + 2, craft.z); cam.x = craft.x; cam.z = craft.z; cam.py = want.y;
+    }
+    else {
+      const L = Math.hypot(f, s) || 1, v = (fast ? 9 : 3.6) * dt / L; let x = cam.px + (-sn * f + cs * s) * v, z = cam.pz + (-cs * f - sn * s) * v; const R = 0.45;
+      for (const t of city.near(x, z, 30)) for (const c of t.colliders || []) { const qx = Math.max(c.minX, Math.min(x, c.maxX)), qz = Math.max(c.minZ, Math.min(z, c.maxZ)), ex = x - qx, ez = z - qz, d = Math.hypot(ex, ez); if (d < R) { if (d > 1e-4) { x += ex / d * (R - d); z += ez / d * (R - d); } else { x = cam.px; z = cam.pz; } } }
+      cam.px = x; cam.pz = z; const g = (ground(x, z) ?? cam.py - 1.75) + 1.75; if (pressed('Space') && cam.py <= g + 0.02) cam.vy = 4.6; cam.vy -= 14 * dt; cam.py += cam.vy * dt; if (cam.py <= g || (cam.vy <= 0 && cam.py - g < 0.35)) { cam.py = g; cam.vy = 0; }
+    }
+    if (cam.mode === 'walk') { camera.position.set(cam.px, cam.py, cam.pz); camera.rotation.set(cam.pitch, cam.yaw, 0); cam.x = cam.px; cam.z = cam.pz; }
+  }
+  const x = cam.x, z = cam.z; city.update(x, z); updateSurfaceLOD();
+  const me = cam.mode === 'ride' ? { x: cam.px, z: cam.pz, low: false } : cam.mode === 'walk' || cam.mode === 'drive' ? { x: cam.px, z: cam.pz, low: true } : cam.mode === 'fly' ? { x: craft.x, z: craft.z, low: craft.y - floorY < 18 } : { x: cam.x, z: cam.z, low: false };
+  dash.update(dt, me); souls.update(dt, me); shops.update(dt, me); traffic.group.visible = cam.mode !== 'orbit' || cam.dist < 600; if (traffic.group.visible) traffic.update(dt, me);
+  people.mesh.visible = cam.mode !== 'orbit' || cam.dist < 320; if (people.mesh.visible) people.update(dt, x, z);
+  tour.update(dt, { x: me.x, z: me.z, y: cam.mode === 'orbit' ? cam.y : cam.py }, ridden ? ridden.yaw : cam.yaw);   signs.group.visible = cam.mode !== 'orbit' || cam.dist < 900; if (signs.group.visible) signs.update(dt, x, z); honk.update(dt, x, z); third.update(dt);
+  const reach = (city.ring + 0.5) * 435; scene.fog.near = reach * 0.62 + (cam.mode === 'orbit' ? cam.dist * 0.7 : 0); scene.fog.far = reach * 1.02 + (cam.mode === 'orbit' ? cam.dist * 0.7 : 0);
+  const y = ground(x, z) ?? cam.y, [ax, ay, az] = sun.userData.at, gx = Math.round(x / 8) * 8, gz = Math.round(z / 8) * 8; sun.target.position.set(gx, y, gz); sun.position.set(gx + ax, y + ay, gz + az);
+  if (now - hud > 220) { hud = now; furniture.update(x, z, cam.mode !== 'walk'); streetNames(); furniture.group.visible = cam.mode !== 'orbit' || cam.dist < 190;
+    const w = city.locate(x, z), g = geo.toLatLon(x, z); if (cam.mode === 'fly') $('flight').textContent = craft.landed ? 'Landed · Space to lift off' : `${Math.round(craft.speed * 2.237)} mph · ${Math.max(0, Math.round((craft.y - floorY) * 3.281)).toLocaleString()} ft up${craft.jets ? ' · jets' : ''}`; $('street').textContent = w.street === 'OFF STREET' ? 'Off street' : w.street; $('cross').textContent = w.cross && 'Next corner: ' + w.cross; $('address').textContent = w.address && 'Near ' + w.address; $('gps').textContent = `${g.lat.toFixed(5)}, ${g.lon.toFixed(5)} · ${Math.round((y + BASE) * 3.281).toLocaleString()} ft`; if (!LOW) drawRadar(x, z, ridden ? ridden.yaw : cam.yaw); third.locate(g.lat, g.lon); }
+  const fov = cam.mode === 'fly' && !still ? 55 + craft.speed * 0.13 : 55; if (Math.abs(camera.fov - fov) > 0.05) { camera.fov += (fov - camera.fov) * Math.min(1, dt * 3); camera.updateProjectionMatrix(); }
+  if (camera.aspect !== innerWidth / innerHeight || renderer.domElement.width !== Math.floor(innerWidth * renderer.getPixelRatio())) { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight, false); }
+  if (!window.KC3D.hold) renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+window.KC3D = { honk, tour, signs, third, player, vision, cam2, openDock, Dock, shops, enter, enterNear, Inside, dash, traffic, souls, drive, people, craft, ship, city, cam, camera, go, setMode, setTime, scene, renderer, ground, pick, hold: false };
+const m = /^(-?\d+\.\d+),(-?\d+\.\d+)$/.exec(params.get('at') || '');
+if (m && onGrid(tileAt(+m[1], +m[2]).c, tileAt(+m[1], +m[2]).r)) go(+m[1], +m[2], 'Your spot'); else go(DISTRICTS[0].lat, DISTRICTS[0].lon, DISTRICTS[0].name);
+if (params.get('tab') === '3rd-district') $('third-btn').click(); if (params.get('tab') === 'tour') $('tour-btn').click();
+requestAnimationFrame(frame);

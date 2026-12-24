@@ -72,7 +72,9 @@ The live gate covers I-70, Killa City, Ozark Deep, She Devil and an engine smoke
 390x844 (`VISUAL_CASE=i70` runs a subset). SwiftShader, seeded `Math.random`, fixed clock, virtual frames.
 Only WebGL canvases are compared (the DOM HUD is hidden, so HUD regressions are not covered). A case fails
 when more than 1% of pixels differ. A PR that intentionally changes these scenes must update
-`engine/axiom/baselines-live/`. The lab gate is described in the package README. Neither blocks
+`engine/axiom/baselines-live/`. The gate runs on pull requests only, so commits pushed straight to main can
+leave these baselines stale; before refreshing them, build main and the branch and compare the two outputs.
+The lab gate is described in the package README. Neither blocks
 `deploy-casino.yml`.
 
 ## Not done

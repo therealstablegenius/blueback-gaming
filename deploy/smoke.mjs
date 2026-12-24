@@ -39,16 +39,16 @@ await scenario('Truth Ave (short URL)', '/truth-ave', async (page) => {
   await page.click('#btn-start');
   await page.waitForFunction(() => TruthAve.state.phase === 'running', null, { timeout: 15000 });
   await page.waitForTimeout(2500);
-  const s = await page.evaluate(() => ({ phase: TruthAve.state.phase, tick: TruthAve.core.tick }));
+  const s = await page.evaluate(() => { const a = TruthAve.atlas, c = TruthAve.core; return { phase: TruthAve.state.phase, tick: c.tick, city: a.osmStatus, count: a.osmCount, walls: a.colliders.length, near: (a.liveCity?.addresses(c.x, c.z, 90) || []).slice(0, 3).map((q) => q.text).join(', ') }; });
   if (!(s.tick > 0)) throw Error('physics never ticked');
-  return `running, ${s.tick} physics ticks`;
+  return `running, ${s.tick} physics ticks; city: ${s.city}, ${s.count} buildings, ${s.walls} walls; near the start: ${s.near || 'no address yet'}`;
 });
 await scenario('Killa City Arena (short URL)', '/killa-city', async (page) => {
   await page.waitForURL(/\/casino-floor\/killa-city\.html/, { timeout: 15000 });
   await styled(page, '.kc-screen', 'position', 'static'); // killa-city.css applied
   await page.waitForFunction(() => !!window.KillaCity, null, { timeout: 60000 });
   await page.click('#btn-deploy-solo');
-  await page.waitForFunction(() => KillaCity.state.wave >= 1 && KillaCity.combat.alive > 0, null, { timeout: 20000 });
+  await page.waitForFunction(() => KillaCity.state.wave >= 1 && KillaCity.combat.alive > 0, null, { timeout: 60000 }); // the countdown runs slow on software rendering
   return `solo wave ${await page.evaluate(() => KillaCity.state.wave)} with ${await page.evaluate(() => KillaCity.combat.alive)} hostiles`;
 });
 await scenario('First minute: solo table with no account', '/room?game=blackjack', async (page) => {

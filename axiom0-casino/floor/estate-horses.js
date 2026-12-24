@@ -9,6 +9,7 @@
  */
 import * as THREE from './three.module.js';
 import { buildHuman, animateHuman } from './truth-ave-humans.js';
+import { createEquine, animateEquine, poseMountedRider, saddleHorse, releaseEquine } from './estate-equine.js';
 
 const M = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.6, ...o });
 const cyl = (r1, r2, h, mat, x = 0, y = 0, z = 0, seg = 10) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(r1, r2, h, seg), mat); m.position.set(x, y, z); m.castShadow = true; return m; };
@@ -28,37 +29,14 @@ export const BREEDS = Object.freeze({
 export const PET_NAMES = { pony: 'Biscuit', mini: 'Pepper' };
 export const STABLE = ['arabian', 'arabianWhite', 'thoroughbred', 'quarter', 'clydesdale', 'clydesdale', 'pony', 'mini'];
 
-export function buildHorseBreed(breed) {
-  const b = BREEDS[breed], g = new THREE.Group(), coat = M(b.coat, { roughness: 0.5 }), dark = M(b.mane), legs = [];
-  const white = M(0xf1ede4, { roughness: 0.9 });
-  const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.42, 1.3, 6, 12), coat); body.rotation.x = Math.PI / 2; body.position.y = 1.45; g.add(body);
-  const neck = new THREE.Mesh(new THREE.CapsuleGeometry(0.22, 0.75, 4, 10), coat); neck.position.set(0, 1.95, 0.85); neck.rotation.x = -0.75; g.add(neck);
-  const head = new THREE.Group(); head.position.set(0, 2.32, 1.2);
-  const skull = new THREE.Mesh(new THREE.CapsuleGeometry(0.15, 0.5, 4, 10), coat); skull.rotation.x = Math.PI / 2 + 0.55; skull.position.z = 0.18; head.add(skull);
-  if (b.blaze) { const bl = box(0.06, 0.04, 0.5, white, 0, 0.1, 0.25); bl.rotation.x = 0.55; head.add(bl); }
-  for (const s of [-1, 1]) { const ear = new THREE.Mesh(new THREE.ConeGeometry(0.05, 0.16, 6), coat); ear.position.set(0.08 * s, 0.2, -0.02); head.add(ear); }
-  g.add(head);
-  const mane = box(0.08, 0.16, 0.85, dark, 0, 2.18, 0.72); mane.rotation.x = -0.75; g.add(mane);
-  const tail = new THREE.Mesh(new THREE.CapsuleGeometry(0.07, 0.75, 4, 8), dark); tail.position.set(0, 1.25, -1.15); tail.rotation.x = 0.5; g.add(tail);
-  for (const [x, z] of [[-0.24, 0.62], [0.24, 0.62], [-0.24, -0.62], [0.24, -0.62]]) {
-    const hip = new THREE.Group(); hip.position.set(x, 1.3, z);
-    hip.add(cyl(0.08, 0.06, 1.28, coat, 0, -0.64, 0, 8));
-    if (b.feathers) hip.add(cyl(0.12, 0.16, 0.42, white, 0, -1.05, 0, 10)); // the Clydesdale's white feathered legs
-    hip.add(cyl(0.08, 0.09, 0.1, M(0x1a1410), 0, -1.25, 0, 8));
-    g.add(hip); legs.push(hip);
-  }
-  g.scale.setScalar(b.scale);
-  g.traverse((o) => { if (o.isMesh) o.castShadow = true; });
-  g.userData = { legs, head, kind: 'horse', breed, speed: b.walk * 0.35, name: PET_NAMES[breed] || b.name };
+export function buildHorseBreed(breed, { coat } = {}) {
+  const b = BREEDS[breed], g = createEquine(breed, coat === undefined ? b : { ...b, coat });
+  Object.assign(g.userData, { kind: 'horse', breed, speed: b.walk * 0.35, name: PET_NAMES[breed] || b.name });
   return g;
 }
 
-/** Leg swing for a horse moving at `speed` m/s (trot and gallop cadence). */
-export function gait(h, t, speed) {
-  const u = h.userData, f = speed > 10 ? 12 : speed > 4 ? 9 : 6, amp = speed > 0.2 ? clamp(0.35 + speed * 0.025, 0.35, 0.7) : 0;
-  u.legs.forEach((l, i) => { l.rotation.x = Math.sin(t * f + (i % 2 ? Math.PI : 0) + (i > 1 ? Math.PI / 2 : 0)) * amp; });
-  u.head.rotation.x = speed > 10 ? -0.15 : 0;
-}
+/** Articulated stance/recovery locomotion. Speed and path remain game-owned. */
+export function gait(h, t, speed, opts) { animateEquine(h, t, speed, opts); }
 
 /** The hay wagon: bed, four wheels, the driver's bench, a load of hay; hitched to a pair of Clydesdales. */
 export function buildTeam() {
@@ -79,15 +57,16 @@ export function buildTeam() {
 
 /** A Mounted Patrol officer on a dark horse. */
 export function buildMountedOfficer() {
-  const g = new THREE.Group(), h = buildHorseBreed('quarter');
-  h.traverse((o) => { if (o.isMesh && o.material.color && o.material.color.getHex() === 0x8a4a22) o.material = M(0x1b1714, { roughness: 0.5 }); });
+  const g = new THREE.Group(), h = buildHorseBreed('quarter', { coat: 0x1b1714 });
   g.add(h);
   const rider = buildHuman({ height: 1.8, build: 'strong', skin: 0x6b4430, top: 0x1d2a44, jacket: 0x1d2a44, legs: 0x0f172a, shoes: 0x0a0a0a, hair: 0x120d0a });
-  rider.position.set(0, 1.35, 0.05); g.add(rider);
-  const hat = cyl(0.17, 0.2, 0.14, M(0x0f172a), 0, 3.25, 0.05, 12); g.add(hat);
-  const badge = new THREE.Mesh(new THREE.SphereGeometry(0.05, 8, 6), new THREE.MeshBasicMaterial({ color: 0xf5d58a })); badge.position.set(0, 2.75, 0.3); g.add(badge);
-  const light = new THREE.Mesh(new THREE.SphereGeometry(0.09, 8, 6), new THREE.MeshBasicMaterial({ color: 0x3b82f6 })); light.position.set(0.25, 2.4, -0.1); g.add(light);
+  g.add(rider);
+  const rig = rider.userData.rig;
+  const hat = cyl(0.13, 0.16, 0.10, M(0x0f172a), 0, .22, 0, 12); hat.name='police-cap'; rig.head.add(hat);
+  const badge = new THREE.Mesh(new THREE.SphereGeometry(0.035, 8, 6), new THREE.MeshBasicMaterial({ color: 0xf5d58a })); badge.position.set(-.09,.22,.14); rig.chestJ.add(badge);
+  const light = new THREE.Mesh(new THREE.SphereGeometry(0.065, 8, 6), new THREE.MeshBasicMaterial({ color: 0x3b82f6 })); light.position.set(.25, .08, -.08); rig.chestJ.add(light);
   g.userData = { horse: h, rider, light, x: 0, z: 0, yaw: 0, v: 0 };
+  saddleHorse(h, true); poseMountedRider(rider, h, 0);
   return g;
 }
 
@@ -116,7 +95,7 @@ export class MountedPatrol {
     }
     this.close = 0;
   }
-  clear() { for (const u of this.units) this.scene.remove(u); this.units.length = 0; }
+  clear() { for (const u of this.units) { this.scene.remove(u); releaseEquine(u.userData.horse); } this.units.length = 0; }
   /** Returns { caught, nearest } */
   update(dt, t, px, pz, pSpeed) {
     let nearest = Infinity, alongside = false;
@@ -127,7 +106,7 @@ export class MountedPatrol {
       const target = d < 6 ? Math.min(s.top, pSpeed + 0.5) : s.top; s.v += clamp(target - s.v, -6 * dt, 4 * dt);
       s.x += Math.sin(s.yaw) * s.v * dt; s.z += Math.cos(s.yaw) * s.v * dt;
       u.position.set(s.x, this.ground(s.x, s.z), s.z); u.rotation.y = s.yaw;
-      gait(s.horse || u.userData.horse, t, s.v); animateHuman(u.userData.rider, dt, 0, 0.4);
+      gait(s.horse, t, s.v); animateHuman(s.rider, dt, 0, 0.4); poseMountedRider(s.rider, s.horse, s.v);
       u.userData.light.visible = Math.floor(t * 4) % 2 === 0;
       if (d < 4.5) alongside = true;
     }
@@ -152,7 +131,7 @@ export class PatrolBeat {
       this.scene.add(u); this.units.push(u);
     }
   }
-  clear() { for (const u of this.units) this.scene.remove(u); this.units.length = 0; this.at = null; }
+  clear() { for (const u of this.units) { this.scene.remove(u); releaseEquine(u.userData.horse); } this.units.length = 0; this.at = null; }
   set visible(v) { for (const u of this.units) u.visible = v; }
   /** Returns the officer within `r` of (px, pz), if any (for a greeting). */
   update(dt, t, px, pz, r = 12) {
@@ -164,7 +143,7 @@ export class PatrolBeat {
       s.yaw += wrap(Math.atan2(dx, dz) - s.yaw) * Math.min(1, dt * 1.5);
       s.x += Math.sin(s.yaw) * s.v * dt; s.z += Math.cos(s.yaw) * s.v * dt;
       u.position.set(s.x, this.ground(s.x, s.z), s.z); u.rotation.y = s.yaw;
-      gait(s.horse, t, s.v); animateHuman(s.rider, dt, 0, 0);
+      gait(s.horse, t, s.v); animateHuman(s.rider, dt, 0, 0); poseMountedRider(s.rider, s.horse, s.v);
       if (Math.hypot(px - s.x, pz - s.z) < r && t - s.greeted > 60) { s.greeted = t; near = u; }
     }
     return near;

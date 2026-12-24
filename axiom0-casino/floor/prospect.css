@@ -34,3 +34,19 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #08080a; col
 .pr-cam-top span { color: #ff5c5c; }
 .pr-cam-bar { position: absolute; bottom: 22px; left: 0; right: 0; display: flex; gap: 10px; justify-content: center; pointer-events: auto; z-index: 1; }
 .pr-camming .pr-tag, .pr-camming .pr-prompt, .pr-camming .pr-help, .pr-camming .pr-cross, .pr-camming .pr-touch { display: none !important; }
+
+/* Keep mission controls inside the actual viewport on compact touch screens. */
+.pr-panel { box-sizing: border-box; }
+.pr-btn:focus-visible, .pr-jobs button:focus-visible, .pr-jobs a:focus-visible, .pr-panel select:focus-visible, .pr-panel input:focus-visible, .pr-touch button:focus-visible { outline: 3px solid #fde68a; outline-offset: 3px; }
+.pr-cam-bar .pr-btn { min-height: 44px; margin: 0; }
+@media (max-width: 600px) {
+  .pr-panel { padding: 14px 16px; width: calc(100vw - 20px); }
+  .pr-panel h1 { font-size: clamp(24px, 8vw, 40px); }
+  .pr-panel select, .pr-panel input { box-sizing: border-box; max-width: 100%; }
+  .pr-where { max-width: calc(100vw - 48px); white-space: normal; }
+  .pr-stat { top: 52px; } .pr-crew { top: 86px; }
+  .pr-jobs button, .pr-jobs a, .pr-panel .pr-btn, .pr-panel select { min-height: 44px; box-sizing: border-box; }
+  .pr-jobs a { display: flex; align-items: center; }
+  .pr-cam-top { font-size: 12px; gap: 12px; }
+  .pr-cam-bar { padding: 0 12px; }
+}

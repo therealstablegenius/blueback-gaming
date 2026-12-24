@@ -32,3 +32,28 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #05070c; col
 .pm-meter { position: absolute; left: 50%; bottom: 120px; transform: translateX(-50%); width: 260px; height: 16px; background: rgba(255,255,255,.12); border-radius: 8px; overflow: hidden; } .pm-meter i { position: absolute; left: 0; top: 0; bottom: 0; background: #e5e7eb; } .pm-meter em { position: absolute; left: 78%; width: 8%; top: 0; bottom: 0; background: rgba(255,211,107,.75); }
 .pm-help { position: absolute; left: 50%; bottom: 28px; transform: translateX(-50%); width: min(820px, 92vw); text-align: center; font: 600 12px system-ui; opacity: .85; }
 .pm-touch { display: none; } @media (pointer: coarse) { .pm-touch { display: flex; position: absolute; right: 10px; bottom: 70px; flex-direction: column; gap: 6px; pointer-events: auto; } .pm-touch button { width: 86px; height: 54px; border-radius: 14px; background: rgba(120,90,20,.7); border: 1px solid var(--gold); color: #fff; font: 900 13px system-ui; touch-action: none; } .pm-help { display: none; } }
+
+/* Keep modal width inclusive of its padding, and preserve touch targets on narrow screens. */
+.pd-panel { box-sizing: border-box; width: min(620px, calc(100vw - 16px)); max-height: calc(100dvh - 24px); padding: clamp(12px, 3vw, 24px); }
+.pd-panel h1 { font-size: clamp(30px, 7vw, 46px); }
+.pd-cap, .pd-park { box-sizing: border-box; max-width: calc(100vw - 16px); }
+.pd-btn:focus-visible, .pd-ride:focus-visible, .pd-touch button:focus-visible, .pd-ftouch button:focus-visible, .pm-touch button:focus-visible, .pd-panel a:focus-visible { outline: 3px solid #a5f3fc; outline-offset: 2px; }
+@media (pointer: coarse) {
+  .pd-panel .pd-btn, .pd-ride { min-height: 44px; box-sizing: border-box; }
+  .pd-touch { bottom: max(74px, calc(74px + env(safe-area-inset-bottom))); padding: 0 max(6px, env(safe-area-inset-left)); }
+  .pd-touch > div { display: flex; gap: 4px; }
+  .pd-touch button { width: clamp(44px, 20vw, 72px); margin: 0; }
+  .pd-ftouch { gap: 4px; }
+  .pd-ftouch button { width: clamp(44px, 18vw, 68px); margin: 0; }
+  body:has(#pd-fight:not([hidden])) .pd-touch { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pd-swoonbox.hot span { animation: none; }
+  .pd-bar i { transition: none; }
+  body:has(#pd-intro) #ph-menu.warn { animation: none; }
+}
+/* Keep status text legible against both bright daytime and dark nighttime skies. */
+.pd-swoonbox { box-sizing: border-box; padding: 6px 10px; border-radius: 10px; background: rgba(8,10,16,.72); border: 1px solid rgba(255,211,107,.28); }
+.pd-help { box-sizing: border-box; max-width: calc(100vw - 24px); padding: 5px 8px; border-radius: 8px; white-space: normal; text-align: center; background: rgba(8,10,16,.74); opacity: 1; }
+/* A narrow window without the phone menu: the music player sits above the speed, the help line and the captions. */
+@media (max-width: 700px) { body:not(.ph-on) .bb-jukebox { bottom: 256px; } }

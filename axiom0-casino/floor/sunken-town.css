@@ -50,3 +50,39 @@
 
   #d3gauges{color:#eaf6ff;font-size:14px;letter-spacing:.04em}
   #d3gauges b{color:#f5d58a}
+
+  /* Independent dive controls: no story-wide 100%-width button rule. */
+  #d3hud{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;align-items:start;max-width:880px;margin:auto}
+  #d3gauges{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:7px 10px;border:1px solid #718993;border-radius:10px;background:#071c27e8;letter-spacing:normal;font-variant-numeric:tabular-nums}
+  #d3gauges span{min-width:0;font-size:11px;color:#cfdae0;line-height:1.25}
+  #d3gauges b{display:block;font-size:15px;color:#fff;overflow-wrap:anywhere}
+  #d3exit{width:auto;min-height:44px;margin:0;text-align:center;white-space:nowrap}
+  #d3hint{grid-column:1/-1;justify-self:start;background:#071c27dc;border-radius:5px;padding:4px 8px;font-size:12px}
+  #d3status{position:absolute;bottom:calc(89px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:max-content;max-width:min(calc(100% - 28px),620px);background:#071c27ed;color:#eaf6ff;border:1px solid #718993;border-radius:8px;padding:6px 10px;font-size:13px;text-align:center;z-index:2;margin:0;pointer-events:none}
+  #d3status.good{color:#a0f4bd} #d3status.bad{color:#ffc0b5}
+  #d3ctl .d3pad{margin:0;min-width:0;min-height:52px;text-align:center;padding:12px 8px}
+  #d3ctl .d3pad.big{min-height:62px}
+  #d3banner{max-height:60dvh;overflow:auto;top:23%;padding:14px}
+  #d3banner button{min-height:44px;text-align:center}
+  #d3 button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+  body.d3-active{overflow:hidden}
+  body.d3-active #run-record{z-index:61!important}
+  @media(max-width:530px){
+    #d3hud{grid-template-columns:minmax(0,1fr) auto;left:8px;right:8px;gap:5px}
+    #d3gauges{grid-template-columns:repeat(2,minmax(0,1fr));padding:5px 8px}
+    #d3hint{font-size:11px}
+    #d3exit{font-size:12px;padding:8px}
+    #d3ctl{gap:6px;padding:0 8px}
+  }
+  @media(max-height:430px) and (orientation:landscape){
+    #d3gauges{grid-template-columns:repeat(4,minmax(0,1fr))}
+    #d3hint{display:none}
+    #d3status{bottom:calc(74px + env(safe-area-inset-bottom))}
+    #d3ctl .d3pad,#d3ctl .d3pad.big{min-height:46px;padding:8px;font-size:14px}
+    #d3banner{top:20%;max-height:65dvh}
+  }
+  @media(prefers-reduced-motion:reduce){
+    #bg,#shade,#airfill{transition:none}.narc{animation:none}
+    button:active,.d3pad:active{transform:none}
+  }
+  body.d3-active #run-record>button{width:44px!important;height:44px!important;min-height:44px;margin:0;text-align:center}

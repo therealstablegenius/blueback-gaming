@@ -1,0 +1,13 @@
+#cloud-config
+# First boot only: Docker, swap for the 1 GB machine, and the ledger disk.
+package_update: true
+packages: [docker.io, docker-compose-v2, jq]
+disk_setup:
+  /dev/disk/azure/scsi1/lun0: {table_type: gpt, layout: true, overwrite: false}
+fs_setup:
+  - {device: /dev/disk/azure/scsi1/lun0, partition: 1, filesystem: ext4, label: blueback, overwrite: false}
+mounts:
+  - [LABEL=blueback, /srv/blueback, ext4, "defaults,nofail,x-systemd.device-timeout=60", "0", "2"]
+swap: {filename: /swapfile, size: 1073741824, maxsize: 1073741824}
+runcmd:
+  - [systemctl, enable, --now, docker]

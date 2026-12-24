@@ -60,3 +60,33 @@ body.touch .i70-dash { bottom: auto; top: 120px; transform: scale(.8); transform
 /* Photorealistic art layer (specs/10) — decoration only, hidden until loaded */
 .photo-hero { width: 100%; height: auto; max-height: 34vh; object-fit: cover; display: block; border-radius: 14px; margin: 0 0 14px; box-shadow: 0 10px 32px rgba(0,0,0,.45); }
 .photo-hero[hidden] { display: none; }
+
+/* Ezmerelda and her music player stay clear of the trip read-out, the messages and the speedometer.
+   Phones keep their own message strip and drawer (phone-hud.js). */
+body:not(.ph-on) .i70-toast { top: 146px; }
+body:not(.ph-on) #ez-nav { left: 14px; top: 216px; transform: none; box-sizing: border-box; width: min(420px, calc(100vw - 28px)); }
+body:not(.ph-on):not(.touch) .i70-dash { bottom: 42px; } /* above the time and weather line */
+body:not(.ph-on) .bb-jukebox { left: 14px; bottom: 150px; }
+body.touch:not(.ph-on) .i70-dash { top: 146px; }
+body.touch:not(.ph-on) .i70-toast { top: 232px; }
+body.touch:not(.ph-on) #ez-nav { top: 322px; }
+body.touch:not(.ph-on) .bb-jukebox { bottom: 230px; } /* clear of the steering buttons */
+@media (max-width: 960px) { body:not(.ph-on) .i70-top { left: auto; right: 112px; transform: none; text-align: right; } }
+
+/* The trip read-out has its own dark backing, so it reads against blue sky, cloud and snow alike. In the phone drawer it already has one. */
+body:not(.ph-on) .i70-left { left: 8px; top: 6px; padding: 5px 12px 7px 6px; gap: 3px; box-sizing: border-box; background: rgba(6,10,18,.72); border: 1px solid rgba(255,255,255,.12); border-radius: 12px; }
+.i70-left .small { font-size: 14px; font-weight: 700; line-height: 1.25; letter-spacing: .02em; }
+.i70-left .gold { color: #ffcf66; }
+.ph-on .i70-left { gap: 1px; } .ph-on .i70-left .small { font-size: 13px; } /* a sideways phone shows only this much of the drawer at once */
+@media (max-width: 640px) { /* a narrow window without the phone drawer: one full-width read-out, then the message, then Ezmerelda */
+  body:not(.ph-on) .i70-left { right: 8px; max-width: none; }
+  body:not(.ph-on):not(.touch) .i70-toast { top: 190px; box-sizing: border-box; width: calc(100vw - 28px); }
+  body:not(.ph-on):not(.touch) #ez-nav { top: 260px; }
+  body:not(.ph-on) .i70-top { right: 14px; }
+  body:not(.ph-on):not(.touch) .i70-dash { transform: scale(.84); transform-origin: left bottom; }
+}
+
+/* The radio's top-right place (sexchun8.css) starts below the LIVE button and the clock here, not on them. Its other corners are untouched. */
+body:not(.ph-on) .sx8-tr { top: 56px; }
+@media (max-width: 960px) { body:not(.ph-on) .sx8-tr { top: 72px; } }
+@media (max-width: 640px) { body:not(.ph-on) .sx8-tr { top: 340px; } }

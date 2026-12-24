@@ -9,6 +9,7 @@
  * Coordinates below are hall-local metres; the front door is at +z.
  */
 import * as THREE from './three.module.js';
+import { HowardShift } from './howard-shift.js';
 
 export const HALL = { x0: -30, x1: 30, z0: -44, z1: 24, h: 9 };
 const DIVIDER_Z = -12, ARCH = 6, DOOR = 3.6, DOOR_H = 4.6;
@@ -17,6 +18,7 @@ const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matc
 let root, opts;
 let ezmerelda, tvScreen, roulette, meterBars = [];
 const dealers = [];
+let shift = null;
 const obstacles = []; // {x, z, r} hall-local circles
 const portals = [];
 /* ---------- canvas surfaces: paint, carpet, marble, wood ---------- */
@@ -235,7 +237,7 @@ function column(x, z) {
   obstacles.push({ x, z, r: 0.75 });
 }
 
-function chandelier(x, z, scale = 1) {
+function legacyChandelier(x, z, scale = 1) {
   const g = new THREE.Group();
   const gold = mat(0xd9ad55, { metalness: .85, roughness: .25, emissive: 0x4a3008, emissiveIntensity: .5 });
   const crystal = new THREE.MeshStandardMaterial({ color: 0xfff1cf, emissive: 0xffcf7a, emissiveIntensity: 1.5 });
@@ -248,6 +250,86 @@ function chandelier(x, z, scale = 1) {
       const drop = new THREE.Mesh(new THREE.OctahedronGeometry(.09), crystal);
       drop.position.set(Math.cos(t) * r, y - .16, Math.sin(t) * r); g.add(drop);
     }
+  }
+  g.scale.setScalar(scale);
+  g.position.set(x, HALL.h - 1.6 * scale, z);
+  root.add(g);
+  return g;
+}
+
+// Original stepped brass and faceted opal/crystal chandelier. All six fixtures
+// reuse the same three indexed models (individual fixtures are still culled).
+// The crystal is an opaque faceted approximation with the city's existing
+// environment probe; not screen-space refraction or scene-correct GI.
+let chandelierKit = null;
+function fixtureGeometry(parts) {
+  const pos = [], norm = [], uv = [], index = [];
+  const p = new THREE.Vector3(), n = new THREE.Vector3(), nm = new THREE.Matrix3();
+  for (const { geometry, matrix } of parts) {
+    const offset = pos.length / 3, a = geometry.attributes;
+    nm.getNormalMatrix(matrix);
+    for (let i = 0; i < a.position.count; i++) {
+      p.fromBufferAttribute(a.position, i).applyMatrix4(matrix); pos.push(p.x, p.y, p.z);
+      n.fromBufferAttribute(a.normal, i).applyNormalMatrix(nm); norm.push(n.x, n.y, n.z);
+      uv.push(a.uv?.getX(i) || 0, a.uv?.getY(i) || 0);
+    }
+    if (geometry.index) {
+      for (let i = 0; i < geometry.index.count; i++) index.push(offset + geometry.index.getX(i));
+    } else for (let i = 0; i < a.position.count; i++) index.push(offset + i);
+  }
+  const out = new THREE.BufferGeometry();
+  out.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  out.setAttribute('normal', new THREE.Float32BufferAttribute(norm, 3));
+  out.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  out.setIndex(index); out.computeBoundingSphere(); return out;
+}
+function makeChandelierKit() {
+  const brass = [], opal = [], crystal = [];
+  const put = (arr, geometry, x, y, z, rx = 0, ry = 0, rz = 0) => {
+    const matrix = new THREE.Matrix4().compose(new THREE.Vector3(x, y, z),
+      new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, rz)), new THREE.Vector3(1, 1, 1));
+    arr.push({ geometry, matrix });
+  };
+  const profile = (points, segments) => new THREE.LatheGeometry(points.map(([r,y]) => new THREE.Vector2(r,y)), segments);
+  // The suspension reaches the ceiling at the original fixture placement.
+  put(brass, new THREE.CylinderGeometry(.16, .23, .10, 16), 0, 1.55, 0);
+  put(brass, new THREE.CylinderGeometry(.035, .035, 1.46, 8), 0, .8, 0);
+  // Closed metal collar, supporting spokes, opal lamps and cut crystal prisms.
+  const prism = profile([[0, -.27], [.075, -.15], [.059, 0]], 5);
+  for (const [r, y, count] of [[1.2, 0, 14], [.8, -.35, 10], [.4, -.7, 6]]) {
+    const band = profile([[r-.065,-.065],[r+.065,-.065],
+      [r+.065,.055],[r-.065,.055],[r-.065,-.065]], 16);
+    put(brass, band, 0, y, 0);
+    const diffuser = new THREE.TorusGeometry(r-.037, .018, 3, 16);
+    put(opal, diffuser, 0, y-.055, 0, Math.PI/2);
+    const spoke = new THREE.BoxGeometry(.025,.027,r);
+    for (let i=0;i<4;i++) {
+      const a = i*Math.PI/2;
+      put(brass, spoke, Math.sin(a)*r*.5, y+.02, Math.cos(a)*r*.5,0,a,0);
+    }
+    for (let i=0;i<count;i++) {
+      const a = i*Math.PI*2/count;
+      put(crystal, prism, Math.sin(a)*r, y-.066, Math.cos(a)*r,0,a,0);
+    }
+  }
+  put(brass, new THREE.CylinderGeometry(.045,.045,.83,8), 0,-.37,0);
+  const bands = [
+    { name:'brass', parts:brass, material:mat(0xad8950,{metalness:.94,roughness:.38,envMapIntensity:.5}) },
+    { name:'opal', parts:opal, material:new THREE.MeshBasicMaterial({color:new THREE.Color(0xffd9a0).multiplyScalar(1.3)}) },
+    { name:'crystal', parts:crystal, material:mat(0xbab2a6,{metalness:.12,roughness:.42,flatShading:true,envMapIntensity:.4,emissive:0xffc882,emissiveIntensity:.07}) },
+  ];
+  const geometries = new Set(bands.flatMap(b=>b.parts.map(p=>p.geometry)));
+  const kit = bands.map(b=>({name:b.name,geometry:fixtureGeometry(b.parts),material:b.material}));
+  for (const geometry of geometries) geometry.dispose();
+  return kit;
+}
+function chandelier(x, z, scale = 1) {
+  if (opts.detailDecor === false) return legacyChandelier(x,z,scale);
+  chandelierKit ||= makeChandelierKit();
+  const g = new THREE.Group();
+  g.name = 'Oracle Art Deco chandelier';
+  for (const {name,geometry,material} of chandelierKit) {
+    const mesh = new THREE.Mesh(geometry,material); mesh.name = 'Oracle chandelier '+name; g.add(mesh);
   }
   g.scale.setScalar(scale);
   g.position.set(x, HALL.h - 1.6 * scale, z);
@@ -634,14 +716,56 @@ function buildBar() {
   box(18, .08, .05, 0xd9ad55, 0, 1.05, z + .56, 0x5a3a10);
   clickable(counter, 'drink', 'THE BLUEBACK BAR');
   obstacles.push(...Array.from({ length: 10 }, (_, i) => ({ x: -9 + i * 2, z, r: 1.2 })));
-  // Back bar shelves with glowing bottles.
-  for (let s = 0; s < 3; s++) {
-    box(17, .06, .45, 0x3a2414, 0, 2 + s * .75, z - 2.4);
-    for (let i = 0; i < 26; i++) {
-      const c = [0x9fe8bb, 0xffb454, 0xc4a8ff, 0x83baff, 0xff9d9d][(i + s) % 5];
-      const b = new THREE.Mesh(new THREE.CylinderGeometry(.06, .08, .42, 10),
-        new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: .45, transparent: true, opacity: .85 }));
-      b.position.set(-8 + i * .64, 2.25 + s * .75, z - 2.4); root.add(b);
+  if (opts.detailDecor === false) {
+    // Back bar shelves with glowing bottles.
+    for (let s = 0; s < 3; s++) {
+      box(17, .06, .45, 0x3a2414, 0, 2 + s * .75, z - 2.4);
+      for (let i = 0; i < 26; i++) {
+        const c = [0x9fe8bb, 0xffb454, 0xc4a8ff, 0x83baff, 0xff9d9d][(i + s) % 5];
+        const b = new THREE.Mesh(new THREE.CylinderGeometry(.06, .08, .42, 10),
+          new THREE.MeshStandardMaterial({ color: c, emissive: c, emissiveIntensity: .45, transparent: true, opacity: .85 }));
+        b.position.set(-8 + i * .64, 2.25 + s * .75, z - 2.4); root.add(b);
+      }
+    }
+  } else {
+    // Back-bar glass props: original bottle silhouettes, shoulders, necks,
+    // closed tops and paper labels; shelf-local batches keep frustum culling.
+    // Opaque tinted dielectric appearance (no fake transparency as emitted light).
+    const bottleColors = [0x647b57,0x99733c,0x748b8f,0x465b71,0x75483a];
+    // The bottle base is flush with the shelf, so no hidden bottom triangles.
+    // Six-sided profile and a closed top remain readable at the visitor distance.
+    const shoulder = new THREE.LatheGeometry([[.082,-.21],[.082,.065],[.035,.135],[.035,.205]]
+      .map(([r,y])=>new THREE.Vector2(r,y)), 6);
+    const lid = new THREE.CircleGeometry(.035,6);
+    const bottleGeometry = fixtureGeometry([
+      {geometry:shoulder,matrix:new THREE.Matrix4()},
+      {geometry:lid,matrix:new THREE.Matrix4().makeRotationX(-Math.PI/2).setPosition(0,.205,0)}
+    ]);
+    shoulder.dispose();lid.dispose();
+    const labelGeometry = new THREE.PlaneGeometry(.107,.112);
+    const labelTexture = canvasTex(128,128,(g,w,h)=>{
+      g.fillStyle='#d5c49d';g.fillRect(0,0,w,h);g.strokeStyle='#716044';g.lineWidth=4;g.strokeRect(7,7,114,114);
+      g.fillStyle='#342a26';g.textAlign='center';g.font='bold 18px Georgia';g.fillText('BLUEBACK',64,53);
+      g.font='13px Georgia';g.fillText('HOUSE',64,79);
+    });
+    const bottleMaterial = mat(0xffffff,{metalness:0,roughness:.34,envMapIntensity:.5});
+    const labelMaterial = mat(0xffffff,{metalness:0,roughness:.79,map:labelTexture});
+    const matrix = new THREE.Matrix4(), color = new THREE.Color();
+    for (let s = 0; s < 3; s++) {
+      box(17, .06, .45, 0x3a2414, 0, 2 + s * .75, z - 2.4);
+      // Six-to-seven items per batch keep offscreen parts out of the draw.
+      for(let first=0;first<26;first+=7){
+        const count=Math.min(7,26-first);
+        const body=new THREE.InstancedMesh(bottleGeometry,bottleMaterial,count);
+        const label=new THREE.InstancedMesh(labelGeometry,labelMaterial,count);
+        body.name='Oracle back bar bottle glass';label.name='Oracle back bar bottle label';
+        for (let j=0;j<count;j++) {
+          const i=first+j,x=-8+i*.64,y=2.25+s*.75,zz=z-2.4;
+          body.setMatrixAt(j,matrix.makeTranslation(x,y,zz)); body.setColorAt(j,color.setHex(bottleColors[(i+s)%5]));
+          label.setMatrixAt(j,matrix.makeTranslation(x,y-.055,zz+.083));
+        }
+        for(const mesh of [body,label]){mesh.instanceMatrix.needsUpdate=true;if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true;mesh.computeBoundingSphere();root.add(mesh);}
+      }
     }
   }
   box(17.6, 3.2, .1, 0x1a1020, 0, 2.8, z - 2.7, 0x140a1e);
@@ -716,7 +840,7 @@ function buildExterior() {
   const marquee = textSprite('BLUEBACK CASINO', '#ffd28a', 60, 12);
   marquee.material.toneMapped = false; marquee.material.color.setScalar(1.6);
   marquee.position.set(0, h - .9, Z1 + .4); root.add(marquee);
-  const sub = textSprite('HOWARD DEALS · EZMERELDA HOSTS', '#9fe8bb', 34, 7);
+  const sub = textSprite('EVERY TABLE · ONE DEALER', '#9fe8bb', 34, 7);
   sub.position.set(0, DOOR_H + 1.35, Z1 + 4.15); root.add(sub);
   const lamp = new THREE.PointLight(0xffc878, 40, 18, 1.6); lamp.position.set(0, DOOR_H - .2, Z1 + 3); root.add(lamp);
 }
@@ -784,15 +908,18 @@ let lastEzAsk = -1e9;
 
 // p = visitor position in hall-local metres. Returns true while inside.
 export function updateCasinoHall(t, dt, p) {
+  // One employee: he deals whichever table you are at, and the others wait (howard-shift.js).
+  const heading = p.yaw === undefined ? null : { x: p.x, z: p.z, dx: -Math.sin(p.yaw), dz: -Math.cos(p.yaw) };
+  if (heading) { shift ||= new HowardShift(dealers.map((d) => d.userData), { reach: 7, far: 26 }); const on = shift.update(dt, heading, !hallInside(p)); dealers.forEach((d, i) => { d.visible = i === on.at && on.up > 0.01; d.userData.sink = i === on.at ? -2.3 * (1 - on.up) : 0; }); }
   for (const d of dealers) {
-    const { face, x, z, phase } = d.userData;
+    const { face, x, z, phase, sink = 0 } = d.userData;
     const want = Math.atan2(p.x - x, p.z - z);
     let delta = want - face;
     delta = Math.atan2(Math.sin(delta), Math.cos(delta));
     const near = Math.hypot(p.x - x, p.z - z) < 12;
     const target = face + (near ? Math.max(-1.1, Math.min(1.1, delta)) : 0);
     d.rotation.y += (target - d.rotation.y) * Math.min(1, dt * 3);
-    if (!reducedMotion) d.position.y = Math.sin(t * 1.3 + phase) * 0.012;
+    d.position.y = sink + (reducedMotion ? 0 : Math.sin(t * 1.3 + phase) * 0.012);
   }
   if (!reducedMotion) {
     const loop = 90, phase = (t % loop) / loop, n = ezStops.length - 1;

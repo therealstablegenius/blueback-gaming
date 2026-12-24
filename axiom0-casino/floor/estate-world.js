@@ -6,12 +6,15 @@
  *  windsock, hangar and a rotating green-white airport beacon.
  *  Animals are procedural and wander / graze / peck. Nothing is loaded from outside the site.
  */
+import { sign as campaignSign } from './bb-campaign.js';
 import * as THREE from './three.module.js';
-import { CITIES, MISSOURI_RIVER, MISSISSIPPI, I70, LANDMARKS, geo, runwayOf } from './estates-data.js';
+import { CITIES, MISSOURI_RIVER, MISSISSIPPI, I70, LANDMARKS, geo, toLonLat, runwayOf } from './estates-data.js';
 import { createProceduralMuscleCar } from './truth-ave-musclecar.js';
 import { buildBike } from './truth-ave-vehicle.js';
+import { AERO, buildAero } from './aero-vehicles.js';
+import { LiveCity, kcMaterials } from './kc-live.js';
 import { pbr } from './kc-kit.js';
-import { STABLE, BREEDS, buildHorseBreed } from './estate-horses.js';
+import { STABLE, BREEDS, buildHorseBreed, gait } from './estate-horses.js';
 import { archGeometry } from './stl-landmarks.js';
 
 const M = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.7, ...o });
@@ -84,8 +87,9 @@ export function animateAnimal(a, dt, t, bounds) {
     const dx = u.tx - a.position.x, dz = u.tz - a.position.z, d = Math.hypot(dx, dz);
     if (d < 0.3) { u.walking = false; u.wait = rnd(2, 7); }
     else { const s = Math.min(d, u.speed * dt); a.position.x += dx / d * s; a.position.z += dz / d * s; a.rotation.y += (Math.atan2(dx, dz) - a.rotation.y) * Math.min(1, dt * 3); }
-    legSwing(u.kind === 'chicken' ? 0.7 : 0.45, u.kind === 'chicken' ? 14 : 6); u.head.rotation.x = 0;
+    if (u.equine) gait(a,t,u.walking ? u.speed : 0); else { legSwing(u.kind === 'chicken' ? 0.7 : 0.45, u.kind === 'chicken' ? 14 : 6); u.head.rotation.x = 0; }
   } else {
+    if (u.equine) { gait(a,t,0,{graze:true}); return; }
     legSwing(0, 1);
     u.head.rotation.x = u.kind === 'chicken' ? Math.max(0, Math.sin(t * 9 + (u.seed || 0))) * 0.9 : 0.6 + Math.sin(t * 0.8 + (u.seed || 0)) * 0.1; // peck / graze
   }
@@ -93,6 +97,7 @@ export function animateAnimal(a, dt, t, bounds) {
 export function rideHorse(horse, player, dt, t, mv) {
   const u = horse.userData; u.ridden = true;
   const s = mv.speed; horse.position.x += Math.sin(mv.yaw) * s * dt; horse.position.z += Math.cos(mv.yaw) * s * dt; horse.rotation.y = mv.yaw;
+  if(u.equine){gait(horse,t,s);return;}
   const f = s > 6 ? 11 : 7; u.legs.forEach((l, i) => { l.rotation.x = s > 0.2 ? Math.sin(t * f + (i % 2 ? Math.PI : 0) + (i > 1 ? Math.PI / 2 : 0)) * 0.55 : 0; });
   u.head.rotation.x = 0;
 }
@@ -271,7 +276,7 @@ function buildGarage(e, stoneM, trimM, slots) {
     const x = -13.6 + i * 6.8; g.add(box(5.6, 4.4, 0.4, inside, x, 2.2, 6.02)); // open bay
     g.add(box(6, 0.5, 0.5, trimM, x, 4.65, 6.2));
     const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.18, 8, 6), new THREE.MeshBasicMaterial({ color: 0xfff1c9 })); lamp.position.set(x, 5.2, 6.3); g.add(lamp);
-    slots.push({ x, z: 4.2, yaw: Math.PI, veh: i === 4 ? 'bike' : 'car' });
+    slots.push({ x, z: 4.2, yaw: Math.PI, veh: i > 2 ? 'bike' : 'car', model: [null, 'orbiter', 'crewcab', 'valkyrie', null][i] });
   }
   const s = sign('GARAGE', 6, 1, '#0b0b10', e.accent); s.position.set(0, 8.6, 6.3); g.add(s);
   return g;
@@ -308,13 +313,14 @@ export function buildEstate(e, opts = {}) {
   // gate + estate sign on the lane
   for (const s of [-1, 1]) { local.add(box(1.6, 5, 1.6, stoneM, 7 * s, 2.5, 198)); local.add(cyl(0.6, 0.2, 0.8, trimM, 7 * s, 5.4, 198, 10)); }
   const gs = sign(`${e.estate} · ${e.city.toUpperCase()}`, 14, 1.8, '#0b0b10', e.accent); gs.position.set(0, 6.4, 198.1); local.add(gs);
+  for (const [x, z, yaw, w, up, k] of [[-27, 199, 0, 9, 2.6, 0], [24, 112, Math.PI, 4.4, 1.6, 3]]) { const ad = campaignSign({ kind: 'board', w, up, k, both: true }); ad.position.set(x, 0, z); ad.rotation.y = yaw; local.add(ad); } // campaign signs: by the gate, and facing the house
 
   // garage (west)
   const garage = buildGarage(e, stoneM, trimM, slots); garage.position.set(-78, 0, 20); local.add(garage);
   slots.forEach((s, i) => {
-    const v = s.veh === 'bike' ? buildBike([0xb02222, 0x111111][i % 2]) : createProceduralMuscleCar({ paintColor: [0x101418, 0x6b1d1d, 0xd9dbe0, 0x2b3a55][i % 4] }).root;
+    const v = s.model ? buildAero(s.model) : s.veh === 'bike' ? buildBike([0xb02222, 0x111111][i % 2]) : createProceduralMuscleCar({ paintColor: [0x101418, 0x6b1d1d, 0xd9dbe0, 0x2b3a55][i % 4] }).root;
     v.position.set(-78 + s.x, 0.02, 20 + s.z); v.rotation.y = 0; local.add(v);
-    interact.push({ kind: 'garage', veh: s.veh, label: s.veh === 'bike' ? 'Take the bike into' : 'Take the car into', x: -78 + s.x, z: 20 + s.z + 2.5, r: 3.2, color: [0x101418, 0x6b1d1d, 0xd9dbe0, 0x2b3a55][i % 4] });
+    interact.push({ kind: 'garage', veh: s.veh, model: s.model || undefined, label: s.model ? `Take the ${AERO[s.model].name} into` : s.veh === 'bike' ? 'Take the bike into' : 'Take the car into', x: -78 + s.x, z: 20 + s.z + 2.5, r: 3.2, color: s.model ? AERO[s.model].color : [0x101418, 0x6b1d1d, 0xd9dbe0, 0x2b3a55][i % 4] });
   });
 
   // stable + paddock with horses (east)
@@ -463,7 +469,7 @@ export function buildMissouri(scene, opts = {}) {
       const it = { x: p.x + Math.cos(a) * r, z: p.z + Math.sin(a) * r, h, sx: 22 + Math.random() * 30, sz: 22 + Math.random() * 30 }; items.push(it);
       v.set(it.x, h / 2, it.z); sc.set(it.sx, h, it.sz); m4.compose(v, q, sc); inst.setMatrixAt(i, m4);
     }
-    inst.castShadow = true; scene.add(inst); towers.push({ inst, items });
+    inst.castShadow = true; scene.add(inst); towers.push({ inst, items, city: c.id });
   }
   // real landmarks at their real GPS
   const L = Object.fromEntries(LANDMARKS.map((l) => [l.id, geo(l.lon, l.lat)]));
@@ -479,5 +485,23 @@ export function buildMissouri(scene, opts = {}) {
     const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), v = new THREE.Vector3(), sc = new THREE.Vector3();
     for (const t of towers) { t.items.forEach((it, i) => { v.set(it.x, terrain.height(it.x, it.z) + it.h / 2, it.z); sc.set(it.sx, it.h, it.sz); m4.compose(v, q, sc); t.inst.setMatrixAt(i, m4); }); t.inst.instanceMatrix.needsUpdate = true; t.inst.computeBoundingSphere(); }
   }
-  return { ground, farm, reground };
+  /**
+   * The real Kansas City under your wings: every building outline the federal inventory has, standing on the terrain.
+   * Downtown loads from far off (and replaces our stand-in towers); the squares near you follow the aircraft.
+   */
+  let real = null;
+  function overKC(terrain, x, z, agl, low) {
+    const hall = geo(-94.5783, 39.0998), far = Math.hypot(x - hall.x, z - hall.z), kc = towers.find((t) => t.city === 'kc');
+    if (!real) {
+      if (far > 22000) return;
+      const g = { toMeters: (lat, lon) => geo(lon, lat), toLatLon: toLonLat }, mats = kcMaterials({ value: 0 }), y0 = (t) => terrain.height(t.origin.x, t.origin.z), home = { c: 41, r: 69 }; // the square City Hall is in
+      const inHome = (c, r) => Math.abs(c - home.c) <= 1 && Math.abs(r - home.r) <= 1;
+      const opts = (more) => ({ materials: mats, detail: false, prepare: async (t) => { t.streets = []; t.height = (a, b) => terrain.height(a, b); t.y0 = y0(t); }, ...more });
+      real = { y0, ver: terrain.version, down: new LiveCity(scene, g, opts({ ring: 1 })), near: new LiveCity(scene, g, opts({ ring: low ? 1 : 3, skip: inHome })), at: hall };
+    }
+    real.down.update(real.at.x, real.at.z); if (agl < 1800 && far < 26000) real.near.update(x, z);
+    real.near.group.visible = agl < 2600; if (kc) kc.inst.visible = real.down.count.buildings < 150;
+    if (real.ver !== terrain.version) { real.ver = terrain.version; for (const city of [real.down, real.near]) for (const e of city.live.values()) if (e.group) e.group.position.y = real.y0(e.tile) - e.tile.y0; } // finer hills arrived
+  }
+  return { ground, farm, reground, overKC, get real() { return real; } };
 }

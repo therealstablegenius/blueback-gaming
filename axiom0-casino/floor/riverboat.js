@@ -4,6 +4,7 @@
  * repairs) and stay away from Howard's black boat. True GPS and real river miles the whole way.
  * Play credits (AFK) only.
  */
+import { campaign, sign as campaignSign } from './bb-campaign.js';
 import * as THREE from './three.module.js';
 import { RIVER, CURRENT, FUEL_PRICE, SLIP_FEE, COSTS, BUDGET, Boat, burnGph, GREAT_LOOP, loopBudget, MPH, FT } from './boat-core.js';
 import { geo, toLonLat, fmtGPS } from './estates-data.js';
@@ -13,6 +14,7 @@ import { createJukebox, pickFor } from './bb-music.js';
 import { heistJob } from './heist-hook.js';
 import { createKCSky } from './kc-sky.js';
 import { createRecord } from './run-record.js';
+import { createRiverLook } from './river-look.js';
 const record = createRecord({ game: 'River Run', state: () => [boat, { phase: st.phase, cash: st.cash, rate: st.rate, auto: st.auto, crashCd: st.crashCd }], playing: () => st.phase === 'run' }); // counted time, full-state hash, SHA-256 seals
 import('./riverboat-art.js').catch(() => {}); // photoreal plates: pure enhancement — they can never take the game down
 
@@ -60,6 +62,7 @@ function project(x, z) {
   return { s, lat, hdg: Math.atan2(hx, hz) };
 }
 const HALF = 140; // channel half-width (m)
+const oldLook = [], cliffs = []; // the plain river, banks and trees: still built (they use up the same random numbers), hidden when river-look.js draws its own
 // a sky to reflect: gradient dome baked into an environment map
 {
   const skyScene = new THREE.Scene(), skyG = new THREE.SphereGeometry(100, 32, 16), cols = [];
@@ -87,7 +90,7 @@ const rippleTex = (() => {
   const waterM = new THREE.MeshStandardMaterial({ color: 0x5e4a30, roughness: 0.3, metalness: 0, normalMap: rippleTex, normalScale: new THREE.Vector2(0.28, 0.28), envMapIntensity: 0.55 });
   const water = new THREE.Mesh(g, waterM); g.computeVertexNormals();
   const uv = []; for (let k = 0; k < pos.length / 3; k++) uv.push(pos[k * 3] / 22, pos[k * 3 + 2] / 22); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
-  water.receiveShadow = true; scene.add(water);
+  water.receiveShadow = true; scene.add(water); oldLook.push(water);
 }
 // the floodplain: farm fields that follow you, sandy banks, cottonwoods, limestone bluffs, wing dikes
 const farmTex = canvasTex(1024, 1024, (x, w, h) => { const C = ['#6f8f3a', '#8a7a3a', '#5d7a32', '#9a8a5a', '#4e6b2a', '#7f9a46']; x.fillStyle = '#6a8538'; x.fillRect(0, 0, w, h); for (let i = 0; i < 40; i++) { x.fillStyle = C[i % C.length]; x.fillRect(Math.random() * w, Math.random() * h, 120 + Math.random() * 260, 120 + Math.random() * 260); } for (let i = 0; i < 20000; i++) { x.fillStyle = `rgba(0,0,0,${Math.random() * 0.08})`; x.fillRect(Math.random() * w, Math.random() * h, 2, 2); } }, [24, 24]);
@@ -99,24 +102,24 @@ const dikes = [], bars = [];
   // banks: sand strips both sides
   const bankG = new THREE.BoxGeometry(1, 0.6, 1), bank = new THREE.InstancedMesh(bankG, sandM, Math.ceil(N / 6) * 2); let k = 0;
   for (let i = 0; i < N; i += 6) { const a = path[i], b = path[i + 6] || path[N], hx = b.x - a.x, hz = b.z - a.z, l = Math.hypot(hx, hz) || 1, h = Math.atan2(hx, hz); for (const sd of [-1, 1]) { m4.compose(V3(a.x + hz / l * (HALF + 40) * sd, -0.05, a.z - hx / l * (HALF + 40) * sd), q.setFromEuler(e.set(0, h, 0)), V3(26, 1, l + 2)); bank.setMatrixAt(k++, m4); } }
-  bank.count = k; bank.receiveShadow = true; scene.add(bank);
+  bank.count = k; bank.receiveShadow = true; scene.add(bank); oldLook.push(bank);
   // cottonwoods and oaks lining both banks
   const tg = new THREE.SphereGeometry(1, 7, 5), trees = new THREE.InstancedMesh(tg, new THREE.MeshStandardMaterial({ color: 0x3f5a2c, roughness: 1 }), 26000); k = 0;
   const trunkG = new THREE.CylinderGeometry(0.3, 0.45, 1, 5), trunks = new THREE.InstancedMesh(trunkG, M(0x4a3a28, { roughness: 1 }), 26000);
   for (let i = 0; i < N && k < 26000; i += 1) { if (Math.random() < 0.45) continue; const a = path[i], b = path[Math.min(N, i + 1)], hx = b.x - a.x, hz = b.z - a.z, l = Math.hypot(hx, hz) || 1, sd = Math.random() < 0.5 ? -1 : 1, off = HALF + 60 + Math.random() * 260; const x = a.x + hz / l * off * sd, z = a.z - hx / l * off * sd, hh = rnd(9, 22), r = rnd(4, 8); m4.compose(V3(x, hh, z), q.identity(), V3(r, hh * 0.45, r)); trees.setMatrixAt(k, m4); m4.compose(V3(x, hh * 0.35, z), q.identity(), V3(1, hh * 0.7, 1)); trunks.setMatrixAt(k, m4); k++; }
-  trees.count = trunks.count = k; trees.castShadow = true; scene.add(trees, trunks);
+  trees.count = trunks.count = k; trees.castShadow = true; scene.add(trees, trunks); oldLook.push(trees, trunks);
   // limestone bluffs on the outside of bends, like Rocheport and Hermann
   const bluffs = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), rockM, 600); k = 0;
-  for (let i = 30; i < N - 30 && k < 600; i += 20) { const a = path[i], h1 = Math.atan2(path[i + 20].x - path[i].x, path[i + 20].z - path[i].z), h0 = Math.atan2(path[i].x - path[i - 20].x, path[i].z - path[i - 20].z), bend = wrap(h1 - h0); if (Math.abs(bend) < 0.08 || Math.random() < 0.3) continue; const sd = bend > 0 ? -1 : 1, hx = Math.sin(h1), hz = Math.cos(h1), off = HALF + 120, hh = rnd(30, 75); m4.compose(V3(a.x + hz * off * sd, hh / 2 - 2, a.z - hx * off * sd), q.setFromEuler(e.set(0, h1, 0)), V3(80, hh, rnd(60, 140))); bluffs.setMatrixAt(k++, m4); }
-  bluffs.count = k; bluffs.castShadow = bluffs.receiveShadow = true; scene.add(bluffs);
+  for (let i = 30; i < N - 30 && k < 600; i += 20) { const a = path[i], h1 = Math.atan2(path[i + 20].x - path[i].x, path[i + 20].z - path[i].z), h0 = Math.atan2(path[i].x - path[i - 20].x, path[i].z - path[i - 20].z), bend = wrap(h1 - h0); if (Math.abs(bend) < 0.08 || Math.random() < 0.3) continue; const sd = bend > 0 ? -1 : 1, hx = Math.sin(h1), hz = Math.cos(h1), off = HALF + 120, hh = rnd(30, 75); m4.compose(V3(a.x + hz * off * sd, hh / 2 - 2, a.z - hx * off * sd), q.setFromEuler(e.set(0, h1, 0)), V3(80, hh, rnd(60, 140))); bluffs.setMatrixAt(k++, m4); cliffs.push(m4.clone()); }
+  bluffs.count = k; bluffs.castShadow = bluffs.receiveShadow = true; scene.add(bluffs); oldLook.push(bluffs);
   // wing dikes: rock jetties from alternating banks (they keep the channel deep — and wreck props)
   const dk = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), rockM, 1200); k = 0;
   for (let s = 800; s < LEN - 2000 && k < 1200; s += rnd(500, 900)) { const p = at(s), sd = k % 2 ? 1 : -1, len = rnd(45, 75), nx = Math.cos(p.hdg), nz = -Math.sin(p.hdg); m4.compose(V3(p.x + nx * (HALF - len / 2) * sd, 0.2, p.z + nz * (HALF - len / 2) * sd), q.setFromEuler(e.set(0, p.hdg + Math.PI / 2 + 0.3 * sd, 0)), V3(len, 1.6, 6)); dk.setMatrixAt(k++, m4); dikes.push({ s, sd, len }); }
-  dk.count = k; scene.add(dk);
+  dk.count = k; scene.add(dk); oldLook.push(dk);
   // sandbars on the inside of bends
   const sb = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 12, 6, 0, Math.PI * 2, 0, Math.PI / 2), sandM, 300); k = 0;
   for (let i = 60; i < N - 60 && k < 300; i += 45) { const h1 = Math.atan2(path[i + 30].x - path[i].x, path[i + 30].z - path[i].z), h0 = Math.atan2(path[i].x - path[i - 30].x, path[i].z - path[i - 30].z), bend = wrap(h1 - h0); if (Math.abs(bend) < 0.1) continue; const sd = bend > 0 ? 1 : -1, len = rnd(120, 260), s = cum[i]; const p = at(s), nx = Math.cos(p.hdg), nz = -Math.sin(p.hdg); m4.compose(V3(p.x + nx * (HALF - 35) * sd, -0.2, p.z + nz * (HALF - 35) * sd), q.setFromEuler(e.set(0, p.hdg, 0)), V3(32, 0.6, len / 2)); sb.setMatrixAt(k++, m4); bars.push({ s, sd, len }); }
-  sb.count = k; scene.add(sb);
+  sb.count = k; scene.add(sb); oldLook.push(sb);
 }
 /** Water depth (m) under a point given its arc length and lateral offset. */
 function depthAt(s, lat) {
@@ -141,20 +144,21 @@ function buildHouseboat(name) {
 }
 const towns = [];
 RIVER.forEach(([lon, lat, name, mile, marina], idx) => {
-  if (!name) return; const s = markS[idx], p = at(s), nx = Math.cos(p.hdg), nz = -Math.sin(p.hdg), sd = idx % 2 ? 1 : -1, t = { name, mile, s, marina, sd, lon, lat };
+  if (!name) return; const s = markS[idx], p = at(s), nx = Math.cos(p.hdg), nz = -Math.sin(p.hdg), sd = idx % 2 ? 1 : -1, t = { name, mile, s, marina, sd, lon, lat, plain: [] };
   const bx = p.x + nx * (HALF + 20) * sd, bz = p.z + nz * (HALF + 20) * sd; t.dock = { x: p.x + nx * (HALF - 30) * sd, z: p.z + nz * (HALF - 30) * sd };
   // the town on the bank
   const winTex = canvasTex(64, 128, (x, w, h) => { x.fillStyle = '#5b6470'; x.fillRect(0, 0, w, h); for (let yy = 4; yy < h; yy += 10) for (let xx = 4; xx < w; xx += 10) { x.fillStyle = Math.random() < 0.35 ? '#f3d38a' : '#2a313a'; x.fillRect(xx, yy, 6, 7); } });
   const big = /Kansas City|St\. Louis/.test(name), n = big ? 26 : 8;
-  for (let k = 0; k < n; k++) { const hh = big ? rnd(20, 180) : rnd(8, 22), o = HALF + 200 + rnd(0, big ? 700 : 260), along = rnd(-500, 500); const b = box(rnd(18, 40), hh, rnd(18, 40), new THREE.MeshStandardMaterial({ map: winTex, roughness: 0.6 }), p.x + nx * o * sd + Math.sin(p.hdg) * along, hh / 2, p.z + nz * o * sd + Math.cos(p.hdg) * along); scene.add(b); }
-  if (name === 'Jefferson City') { const dome = new THREE.Mesh(new THREE.SphereGeometry(22, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), M(0xd8d4c8)); const cx = p.x + nx * (HALF + 260) * sd, cz = p.z + nz * (HALF + 260) * sd; dome.position.set(cx, 52, cz); scene.add(dome); scene.add(box(110, 52, 60, M(0xd8d4c8), cx, 26, cz)); }
+  for (let k = 0; k < n; k++) { const hh = big ? rnd(20, 180) : rnd(8, 22), o = HALF + 200 + rnd(0, big ? 700 : 260), along = rnd(-500, 500); const b = box(rnd(18, 40), hh, rnd(18, 40), new THREE.MeshStandardMaterial({ map: winTex, roughness: 0.6 }), p.x + nx * o * sd + Math.sin(p.hdg) * along, hh / 2, p.z + nz * o * sd + Math.cos(p.hdg) * along); scene.add(b); t.plain.push(b); }
+  if (name === 'Jefferson City') { const dome = new THREE.Mesh(new THREE.SphereGeometry(22, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2), M(0xd8d4c8)); const cx = p.x + nx * (HALF + 260) * sd, cz = p.z + nz * (HALF + 260) * sd; dome.position.set(cx, 52, cz); scene.add(dome); const hall = box(110, 52, 60, M(0xd8d4c8), cx, 26, cz); scene.add(hall); t.plain.push(dome, hall); }
   if (name.startsWith('St. Louis')) { const pts2 = []; for (let k = 0; k <= 60; k++) { const u = k / 60 * 2 - 1; pts2.push(V3(u * 96, 192 - 192 * (Math.cosh(u * 1.6) - 1) / (Math.cosh(1.6) - 1), 0)); } const arch = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts2), 80, 4.5, 8), M(0xd9dde2, { metalness: 0.95, roughness: 0.18 })); arch.position.set(p.x + nx * (HALF + 160) * sd, 0, p.z + nz * (HALF + 160) * sd); arch.rotation.y = p.hdg; scene.add(arch); t.arch = arch; }
   if (marina) {
-    const dock = box(10, 1, 120, teak, 0, 0.5, 0); dock.position.set(bx - nx * 8 * sd, 0.4, bz - nz * 8 * sd); dock.rotation.y = p.hdg; scene.add(dock);
+    const dock = box(10, 1, 120, teak, 0, 0.5, 0); dock.position.set(bx - nx * 8 * sd, 0.4, bz - nz * 8 * sd); dock.rotation.y = p.hdg; scene.add(dock); t.plain.push(dock);
     const hb = buildHouseboat(`${name.split(' ·')[0].toUpperCase()} · YOURS`); hb.position.set(t.dock.x + nx * 8 * sd, 0, t.dock.z + nz * 8 * sd); hb.rotation.y = p.hdg; scene.add(hb); t.houseboat = hb;
   }
   const sign = new THREE.Mesh(new THREE.PlaneGeometry(26, 7), new THREE.MeshBasicMaterial({ map: canvasTex(768, 206, (x, w, h) => { x.fillStyle = '#0f5132'; x.fillRect(0, 0, w, h); x.strokeStyle = '#fff'; x.lineWidth = 8; x.strokeRect(10, 10, w - 20, h - 20); x.fillStyle = '#fff'; x.textAlign = 'center'; x.font = 'bold 64px Arial'; x.fillText(name.toUpperCase(), w / 2, 92); x.font = 'bold 44px Arial'; x.fillText(mile > 0 ? `MISSOURI RIVER · MILE ${mile}` : name.startsWith('St.') ? 'MISSISSIPPI RIVER · MILE 180' : 'MILE 0 · THE CONFLUENCE', w / 2, 160); }), side: THREE.DoubleSide }));
   sign.position.set(bx, 10, bz); sign.rotation.y = p.hdg + Math.PI; scene.add(sign);
+  { const b = campaignSign({ kind: idx % 3 === 1 ? 'screen' : 'board', w: 22, up: 7, k: idx, both: true, reach: 700 }); b.position.set(bx + Math.sin(p.hdg) * 110, 0, bz + Math.cos(p.hdg) * 110); b.rotation.y = p.hdg + Math.PI + sd * 0.35; scene.add(b); campaign.camera = camera; } // a campaign board on the bank by each town
   towns.push(t);
 });
 
@@ -228,7 +232,7 @@ function buildBoat() {
 const boatMesh = buildBoat(); scene.add(boatMesh);
 // wake and spray
 const WAKE = 500, wakeGeo = new THREE.BufferGeometry(), wakePos = new Float32Array(WAKE * 3).fill(9999), wakeLife = new Float32Array(WAKE); wakeGeo.setAttribute('position', new THREE.BufferAttribute(wakePos, 3));
-const wake = new THREE.Points(wakeGeo, new THREE.PointsMaterial({ color: 0xffffff, size: 1.6, transparent: true, opacity: 0.55, depthWrite: false })); scene.add(wake); let wakeI = 0;
+const wake = new THREE.Points(wakeGeo, new THREE.PointsMaterial({ color: 0xffffff, size: 1.6, transparent: true, opacity: 0.55, depthWrite: false })); scene.add(wake); oldLook.push(wake); let wakeI = 0;
 
 /* ---------------- state ---------------- */
 let boat = new Boat();
@@ -369,14 +373,18 @@ function loop(now) {
   for (let i = 0; i < WAKE; i++) { if (wakeLife[i] <= 0) continue; wakeLife[i] -= dt; if (wakeLife[i] <= 0) wakePos[i * 3] = 9999; } wakeGeo.attributes.position.needsUpdate = true;
   // camera
   if (st.phase === 'menu') { const p = at(markS[0] + 300 + st.t * 6), a = st.t * 0.05; camera.position.set(p.x + Math.sin(a) * 260, 90, p.z + Math.cos(a) * 260); camera.lookAt(p.x, 0, p.z); }
-  else if (st.view === 'helm') { camera.position.set(boat.x + Math.sin(boat.hdg) * 0.2, 3.6 + boat.plane * 0.4, boat.z + Math.cos(boat.hdg) * 0.2); camera.rotation.set(-boat.pitch * 0.5, boat.hdg + Math.PI + st.look, boat.roll * 0.5, 'YXZ'); }
+  else if (st.view === 'helm') { camera.position.set(boat.x + Math.sin(boat.hdg) * 0.2, 3.6 + boat.plane * 0.4 - (look?.helmDrop ?? 0), boat.z + Math.cos(boat.hdg) * 0.2); camera.rotation.set(-boat.pitch * 0.5, boat.hdg + Math.PI + st.look, boat.roll * 0.5, 'YXZ'); }
   else { const hgt = st.view === 'high' ? 60 : 9, back = st.view === 'high' ? 70 : 24, h = boat.hdg + st.look; const tgt = new THREE.Vector3(boat.x - Math.sin(h) * back, hgt, boat.z - Math.cos(h) * back); if (camera.position.distanceTo(tgt) > 300) camera.position.copy(tgt); else camera.position.lerp(tgt, Math.min(1, dt * 3)); camera.lookAt(boat.x + Math.sin(boat.hdg) * 20, 2, boat.z + Math.cos(boat.hdg) * 20); }
   ground.position.set(Math.round(camera.position.x / 500) * 500, -0.4, Math.round(camera.position.z / 500) * 500);
   sun.position.set(camera.position.x + 150, 320, camera.position.z + 100); sun.target.position.set(boat.x, 0, boat.z);
+  look?.update(dt, st.t, boat, kcSky.state, sun, st.phase === 'run', st.view);
   renderer.render(scene, camera);
 }
 const kcSky = createKCSky(THREE, { scene, camera, selfTick: true, fogDistance: false }); // real Kansas City time and weather (kc-sky.js)
 window.__kcSky = kcSky;
+// the river, boat and banks as they look (river-look.js). ?kit=off, ?quality=low, or anything going wrong in there: the plain look above.
+let look = null;
+if (params.get('kit') !== 'off' && params.get('quality') !== 'low') try { look = createRiverLook({ THREE, scene, camera, renderer, at, LEN, HALF, path, spacing: LEN / N, towns, tows, logs, dikes, bars, bluffs: cliffs, old: { hide: oldLook, ground }, howard: howard.m, boatMesh, small: matchMedia('(pointer: coarse)').matches, date: kcSky.state.label }); } catch (err) { console.warn('river kit left out:', err); look = null; }
 requestAnimationFrame(loop);
 // the Great Loop planner (menu)
 {
@@ -384,4 +392,4 @@ requestAnimationFrame(loop);
   $('rr-loop-total').textContent = `About ${b.miles.toLocaleString()} miles and ~${b.locks} locks. A season at 1.6 mpg: fuel ${money(b.fuelCost)}, ${180} marina nights ${money(b.marina)}, maintenance ${money(b.maint)}, food ${money(b.food)} = ${money(b.total)} (plus nights at anchor, free). The Missouri River run is your on-ramp: Kansas City to the Mississippi.`;
   const best = loadSave().riverRun; $('rr-best').textContent = best ? `Your runs: ${best.done || 0} finished · best budget left ${money(best.best || 0)}.` : '';
 }
-window.RiverRun = { st, get boat() { return boat; }, keys, towns, tows, logs, howard, project, at, mileAt, LEN, startRun, end, boardHouseboat, simulate(sec) { for (let i = 0; i < sec * 30 && st.phase === 'run'; i++) runStep(1 / 30); }, depthAt };
+window.RiverRun = { st, get boat() { return boat; }, keys, towns, tows, logs, howard, project, at, mileAt, LEN, startRun, end, boardHouseboat, get look() { return look; }, simulate(sec) { for (let i = 0; i < sec * 30 && st.phase === 'run'; i++) runStep(1 / 30); }, depthAt };

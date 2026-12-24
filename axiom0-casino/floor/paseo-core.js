@@ -9,6 +9,7 @@
  */
 
 // Real streets, real stops. Waypoints are [lat, lon]; road geometry between them is drawn from these.
+import { AERO } from './aero-models.js';
 export const LEGS = Object.freeze([
   { id: 'paseo', name: 'Cruise The Paseo to The Landing', dest: 'THE LANDING', destNote: '63rd & Troost', pts: [
     { at: [39.1013, -94.5660], street: 'THE PASEO', note: 'The Paseo fountain · 9th & Paseo' },
@@ -159,6 +160,7 @@ export const RIDES = Object.freeze([
   { id: 'escalade', name: '2007 Cadillac Escalade ESV', kind: 'suv', color: 0x111827, top: 52, acc: 7.5, grip: 0.95 },
   { id: 'bike', name: 'Motorcycle (she rides on the back)', kind: 'bike', color: 0x1e3a8a, top: 66, acc: 12, grip: 1.45 },
   { id: 'semi', name: 'Tractor-trailer (the whole rig)', kind: 'semi', color: 0xe5e7eb, top: 40, acc: 4.2, grip: 0.7 },
+  ...Object.values(AERO).map((a) => ({ id: a.id, name: `${a.name} (${a.note.toLowerCase()})`, kind: a.id === 'orbiter' ? 'coupe' : a.family === 'bike' ? 'bike' : 'suv', model: a.id, color: a.color, trim: a.trim, ...a.city })),
 ]);
 export function rideById(id) { return RIDES.find((r) => r.id === id) || RIDES[0]; }
 // Traffic on the route: cars, bikes, tractor-trailers and city buses (share of the mix)

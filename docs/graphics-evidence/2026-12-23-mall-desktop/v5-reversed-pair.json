@@ -1,0 +1,2378 @@
+{
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "browser": "Chromium /tmp/chromium",
+  "method": "matched local built pages, 3 warmups and 5 synchronized renders + gl.finish +1px readback; fixed camera positions, Crowd moves during screenshot, short 8 callback intervals not FPS, no actual GPU",
+  "results": [
+    {
+      "profile": "desktop",
+      "version": "after",
+      "readyMs": 639,
+      "layout": {
+        "hud": true,
+        "tools": true,
+        "overlap": false,
+        "buttons": true
+      },
+      "concourse": {
+        "detail": {
+          "expected": 80,
+          "active": 80,
+          "capacity": 1000,
+          "invalid": 0
+        },
+        "crowdDrawn": 39,
+        "farDrawn": 28,
+        "population": 130,
+        "samples": [
+          179.69999999925494,
+          264.09999999962747,
+          155.09999999962747,
+          189.69999999925494,
+          174.40000000037253
+        ],
+        "buffer": [
+          960,
+          640
+        ],
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "triangles": 78492,
+        "calls": 124,
+        "textures": 52,
+        "geometries": 69,
+        "position": [
+          0,
+          1.7,
+          2.5
+        ],
+        "yaw": 0,
+        "raf": [
+          66.60000000000036,
+          166.69999999999982,
+          183.30000000000018,
+          216.59999999999945,
+          133.40000000000055,
+          233.29999999999927,
+          200,
+          99.90000000000055
+        ]
+      },
+      "storefront": {
+        "detail": {
+          "expected": 80,
+          "active": 80,
+          "capacity": 1000,
+          "invalid": 0
+        },
+        "crowdDrawn": 1,
+        "farDrawn": 0,
+        "population": 130,
+        "samples": [
+          68.19999999925494,
+          89.40000000037253,
+          74.79999999888241,
+          70.09999999962747,
+          73.29999999888241
+        ],
+        "buffer": [
+          960,
+          640
+        ],
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "triangles": 10706,
+        "calls": 34,
+        "textures": 53,
+        "geometries": 71,
+        "position": [
+          3,
+          1.7,
+          -4
+        ],
+        "yaw": -1.5707963267948966,
+        "raf": [
+          49.899999999999636,
+          16.700000000000728,
+          16.600000000000364,
+          16.69999999999891,
+          16.700000000000728,
+          16.600000000000364,
+          16.799999999999272,
+          16.600000000000364
+        ]
+      },
+      "store": {
+        "detail": {
+          "expected": 80,
+          "active": 80,
+          "capacity": 1000,
+          "invalid": 0
+        },
+        "crowdDrawn": 0,
+        "farDrawn": 0,
+        "population": 130,
+        "samples": [
+          61.69999999925494,
+          54.70000000111759,
+          46.40000000037253,
+          36.69999999925494,
+          35.09999999962747
+        ],
+        "buffer": [
+          960,
+          640
+        ],
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "triangles": 8246,
+        "calls": 24,
+        "textures": 53,
+        "geometries": 71,
+        "position": [
+          12.1,
+          1.7,
+          -4
+        ],
+        "yaw": -1.5707963267948966,
+        "raf": [
+          16.600000000000364,
+          16.700000000000728,
+          16.600000000000364,
+          16.69999999999891,
+          16.600000000000364,
+          66.70000000000073,
+          100,
+          100
+        ]
+      },
+      "farEnd": {
+        "detail": {
+          "expected": 120,
+          "active": 120,
+          "capacity": 1000,
+          "invalid": 0
+        },
+        "crowdDrawn": 38,
+        "farDrawn": 27,
+        "population": 130,
+        "samples": [
+          182.2000000011176,
+          191.09999999962747,
+          238.30000000074506,
+          229.89999999850988,
+          170.10000000149012
+        ],
+        "buffer": [
+          960,
+          640
+        ],
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "triangles": 74550,
+        "calls": 124,
+        "textures": 56,
+        "geometries": 112,
+        "position": [
+          0,
+          1.7,
+          -403
+        ],
+        "yaw": 3.141592653589793,
+        "raf": [
+          316.59999999999854,
+          33.29999999999927,
+          133.40000000000146,
+          133.29999999999927,
+          150,
+          316.59999999999854,
+          100,
+          350.1000000000022
+        ]
+      },
+      "contact": {
+        "drawn": 38,
+        "crowd": 38,
+        "positionError": 3.8743019036002746e-10,
+        "depthWrite": false,
+        "opacity": 0.72
+      },
+      "body": {
+        "full": {
+          "triangles": 1898,
+          "hash": 2090951816
+        },
+        "far": {
+          "triangles": 726,
+          "hash": 153390877
+        }
+      },
+      "frustum": [
+        {
+          "required": 38,
+          "missing": 0,
+          "drawn": 39
+        },
+        {
+          "required": 0,
+          "missing": 0,
+          "drawn": 0
+        },
+        {
+          "required": 10,
+          "missing": 0,
+          "drawn": 13
+        },
+        {
+          "required": 8,
+          "missing": 0,
+          "drawn": 14
+        },
+        {
+          "required": 38,
+          "missing": 0,
+          "drawn": 38
+        }
+      ],
+      "moved": 0.9097200000000072,
+      "stock": [
+        {
+          "count": 3600,
+          "hash": 3718921201
+        },
+        {
+          "count": 3600,
+          "hash": 3034778136
+        },
+        {
+          "count": 3600,
+          "hash": 1393521158
+        },
+        {
+          "count": 3600,
+          "hash": 3031485235
+        }
+      ],
+      "receipt": 1,
+      "lateContact": {
+        "drawn": 0,
+        "crowd": 0,
+        "positionError": 0,
+        "depthWrite": false,
+        "opacity": 0.40478059305579844
+      },
+      "ending": true,
+      "cameraRequests": 0,
+      "errors": [],
+      "shader": [],
+      "failed": [],
+      "external": []
+    },
+    {
+      "profile": "desktop",
+      "version": "before",
+      "readyMs": 782,
+      "layout": {
+        "hud": true,
+        "tools": true,
+        "overlap": false,
+        "buttons": true
+      },
+      "concourse": {
+        "detail": {
+          "expected": 0,
+          "active": 0,
+          "capacity": 0,
+          "invalid": 0
+        },
+        "crowdDrawn": 39,
+        "farDrawn": 0,
+        "population": 130,
+        "samples": [
+          239.7999999988824,
+          314.19999999925494,
+          217.7999999988824,
+          238.59999999962747,
+          159
+        ],
+        "buffer": [
+          960,
+          640
+        ],
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "triangles": 108336,
+        "calls": 122,
+        "textures": 51,
+        "geometries": 67,
+        "position": [
+          0,
+          1.7,
+          2.5
+        ],
+        "yaw": 0,
+        "raf": [
+          250,
+          66.69999999999982,
+          300,
+          66.60000000000036,
+          599.9999999999991,
+          916.6000000000004,
+          233.3000000000011,
+          266.6999999999989
+        ]
+      },
+      "storefront": {
+        "detail": {
+          "expected": 0,
+          "active": 0,
+          "capacity": 0,
+          "invalid": 0
+        },
+        "crowdDrawn": 65,
+        "farDrawn": 0,
+        "population": 130,
+        "samples": [
+          157.30000000074506,
+          155.2000000011176,
+          124.09999999962747,
+          138.59999999962747,
+          164.5
+        ],
+        "buffer": [
+          960,
+          640
+        ],
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "triangles": 130818,
+        "calls": 33,
+        "textures": 52,
+        "geometries": 69,
+        "position": [
+          3,
+          1.7,
+          -4
+        ],
+        "yaw": -1.5707963267948966,
+        "raf": [
+          333.2999999999993,
+          350,
+          150,
+          116.59999999999854,
+          183.40000000000146,
+          166.59999999999854,
+          300.1000000000022,
+          183.20000000000073
+        ]
+      },
+      "store": {
+        "detail": {
+          "expected": 0,
+          "active": 0,
+          "capacity": 0,
+          "invalid": 0
+        },
+        "crowdDrawn": 0,
+        "farDrawn": 0,
+        "population": 130,
+        "samples": [
+          64.09999999962747,
+          60.5,
+          48.40000000037253,
+          45.30000000074506,
+          54.09999999962747
+        ],
+        "buffer": [
+          960,
+          640
+        ],
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "triangles": 6888,
+        "calls": 24,
+        "textures": 52,
+        "geometries": 69,
+        "position": [
+          12.1,
+          1.7,
+          -4
+        ],
+        "yaw": -1.5707963267948966,
+        "raf": [
+          166.70000000000073,
+          50,
+          133.29999999999927,
+          66.70000000000073,
+          200,
+          183.29999999999927,
+          66.70000000000073,
+          99.89999999999782
+        ]
+      },
+      "farEnd": {
+        "detail": {
+          "expected": 0,
+          "active": 0,
+          "capacity": 0,
+          "invalid": 0
+        },
+        "crowdDrawn": 38,
+        "farDrawn": 0,
+        "population": 130,
+        "samples": [
+          727.0999999996275,
+          614.3000000007451,
+          815,
+          803.1999999992549,
+          1045.2999999988824
+        ],
+        "buffer": [
+          960,
+          640
+        ],
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "triangles": 102936,
+        "calls": 122,
+        "textures": 55,
+        "geometries": 114,
+        "position": [
+          0,
+          1.7,
+          -403
+        ],
+        "yaw": 3.141592653589793,
+        "raf": [
+          166.6999999999971,
+          516.6000000000058,
+          200,
+          200.09999999999854,
+          183.1999999999971,
+          183.40000000000146,
+          66.69999999999709,
+          349.90000000000146
+        ]
+      },
+      "contact": null,
+      "body": {
+        "full": {
+          "triangles": 1898,
+          "hash": 2090951816
+        },
+        "far": null
+      },
+      "moved": 0.8395800000000087,
+      "stock": [
+        {
+          "count": 3600,
+          "hash": 3718921201
+        },
+        {
+          "count": 3600,
+          "hash": 3034778136
+        },
+        {
+          "count": 3600,
+          "hash": 1393521158
+        },
+        {
+          "count": 3600,
+          "hash": 3031485235
+        }
+      ],
+      "receipt": 1,
+      "ending": true,
+      "cameraRequests": 0,
+      "errors": [],
+      "shader": [],
+      "failed": [],
+      "external": []
+    },
+    {
+      "profile": "mobile",
+      "version": "after",
+      "readyMs": 1091,
+      "layout": {
+        "hud": true,
+        "tools": true,
+        "overlap": false,
+        "buttons": true
+      },
+      "concourse": {
+        "detail": {
+          "expected": 0,
+          "active": 0,
+          "capacity": 0,
+          "invalid": 0
+        },
+        "crowdDrawn": 14,
+        "farDrawn": 0,
+        "population": 46,
+        "samples": [
+          210.69999999925494,
+          185,
+          168.09999999962747,
+          143.2000000011176,
+          120.19999999925494
+        ],
+        "buffer": [
+          487,
+          1055
+        ],
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "triangles": 60830,
+        "calls": 94,
+        "textures": 23,
+        "geometries": 39,
+        "position": [
+          0,
+          1.7,
+          2.5
+        ],
+        "yaw": 0,
+        "raf": [
+          16.599999999999454,
+          16.699999999999818,
+          250.10000000000036,
+          333.3000000000002,
+          166.59999999999945,
+          116.60000000000036,
+          133.39999999999964,
+          433.3000000000002
+        ]
+      },
+      "storefront": {
+        "detail": {
+          "expected": 0,
+          "active": 0,
+          "capacity": 0,
+          "invalid": 0
+        },
+        "crowdDrawn": 23,
+        "farDrawn": 0,
+        "population": 46,
+        "samples": [
+          54.29999999888241,
+          55.20000000111759,
+          64.89999999850988,
+          68.89999999850988,
+          78.89999999850988
+        ],
+        "buffer": [
+          487,
+          1055
+        ],
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "triangles": 50604,
+        "calls": 28,
+        "textures": 24,
+        "geometries": 40,
+        "position": [
+          3,
+          1.7,
+          -4
+        ],
+        "yaw": -1.5707963267948966,
+        "raf": [
+          116.60000000000036,
+          66.70000000000073,
+          116.59999999999854,
+          50.100000000000364,
+          66.60000000000036,
+          16.700000000000728,
+          133.29999999999927,
+          66.70000000000073
+        ]
+      },
+      "store": {
+        "detail": {
+          "expected": 0,
+          "active": 0,
+          "capacity": 0,
+          "invalid": 0
+        },
+        "crowdDrawn": 0,
+        "farDrawn": 0,
+        "population": 46,
+        "samples": [
+          23.699999999254942,
+          24,
+          28,
+          51.29999999888241,
+          34.600000001490116
+        ],
+        "buffer": [
+          487,
+          1055
+        ],
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "triangles": 6888,
+        "calls": 24,
+        "textures": 24,
+        "geometries": 40,
+        "position": [
+          12.1,
+          1.7,
+          -4
+        ],
+        "yaw": -1.5707963267948966,
+        "raf": [
+          16.700000000000728,
+          16.600000000000364,
+          16.69999999999891,
+          16.700000000000728,
+          16.600000000000364,
+          16.799999999999272,
+          16.600000000000364,
+          16.600000000000364
+        ]
+      },
+      "farEnd": {
+        "detail": {
+          "expected": 0,
+          "active": 0,
+          "capacity": 0,
+          "invalid": 0
+        },
+        "crowdDrawn": 13,
+        "farDrawn": 0,
+        "population": 46,
+        "samples": [
+          67.29999999888241,
+          98.19999999925494,
+          66,
+          51.40000000037253,
+          67.79999999888241
+        ],
+        "buffer": [
+          487,
+          1055
+        ],
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "triangles": 55426,
+        "calls": 92,
+        "textures": 26,
+        "geometries": 84,
+        "position": [
+          0,
+          1.7,
+          -403
+        ],
+        "yaw": 3.141592653589793,
+        "raf": [
+          16.700000000000728,
+          16.700000000000728,
+          16.700000000000728,
+          16.599999999998545,
+          16.599999999998545,
+          16.700000000000728,
+          16.700000000000728,
+          16.599999999998545
+        ]
+      },
+      "contact": null,
+      "body": {
+        "full": {
+          "triangles": 1898,
+          "hash": 2090951816
+        },
+        "far": null
+      },
+      "frustum": [
+        {
+          "required": 12,
+          "missing": 0,
+          "drawn": 14
+        },
+        {
+          "required": 0,
+          "missing": 0,
+          "drawn": 23
+        },
+        {
+          "required": 1,
+          "missing": 0,
+          "drawn": 24
+        },
+        {
+          "required": 0,
+          "missing": 0,
+          "drawn": 24
+        },
+        {
+          "required": 13,
+          "missing": 0,
+          "drawn": 13
+        }
+      ],
+      "lowScene": {
+        "hash": 885419947,
+        "meshes": 242,
+        "instances": 7104,
+        "textureResources": 31,
+        "crowdBatches": 1
+      },
+      "moved": 0.9802799999999863,
+      "stock": [
+        {
+          "count": 3600,
+          "hash": 3718921201
+        },
+        {
+          "count": 3600,
+          "hash": 3034778136
+        },
+        {
+          "count": 3600,
+          "hash": 1393521158
+        },
+        {
+          "count": 3600,
+          "hash": 3031485235
+        }
+      ],
+      "receipt": 1,
+      "ending": true,
+      "cameraRequests": 0,
+      "errors": [],
+      "shader": [],
+      "failed": [],
+      "external": []
+    },
+    {
+      "profile": "mobile",
+      "version": "before",
+      "readyMs": 795,
+      "layout": {
+        "hud": true,
+        "tools": true,
+        "overlap": false,
+        "buttons": true
+      },
+      "concourse": {
+        "detail": {
+          "expected": 0,
+          "active": 0,
+          "capacity": 0,
+          "invalid": 0
+        },
+        "crowdDrawn": 14,
+        "farDrawn": 0,
+        "population": 46,
+        "samples": [
+          141.2000000011176,
+          176.7000000011176,
+          183.59999999962747,
+          272,
+          246
+        ],
+        "buffer": [
+          487,
+          1055
+        ],
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "triangles": 60830,
+        "calls": 94,
+        "textures": 23,
+        "geometries": 39,
+        "position": [
+          0,
+          1.7,
+          2.5
+        ],
+        "yaw": 0,
+        "raf": [
+          266.60000000000036,
+          133.39999999999964,
+          183.30000000000018,
+          416.60000000000036,
+          500.10000000000036,
+          583.1999999999989,
+          183.3000000000011,
+          783.2999999999993
+        ]
+      },
+      "storefront": {
+        "detail": {
+          "expected": 0,
+          "active": 0,
+          "capacity": 0,
+          "invalid": 0
+        },
+        "crowdDrawn": 23,
+        "farDrawn": 0,
+        "population": 46,
+        "samples": [
+          56.40000000037253,
+          55.899999998509884,
+          62,
+          96.60000000149012,
+          86.29999999888241
+        ],
+        "buffer": [
+          487,
+          1055
+        ],
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "triangles": 50604,
+        "calls": 28,
+        "textures": 24,
+        "geometries": 40,
+        "position": [
+          3,
+          1.7,
+          -4
+        ],
+        "yaw": -1.5707963267948966,
+        "raf": [
+          16.599999999998545,
+          16.700000000000728,
+          16.700000000000728,
+          16.69999999999891,
+          83.30000000000109,
+          50,
+          99.89999999999964,
+          66.69999999999891
+        ]
+      },
+      "store": {
+        "detail": {
+          "expected": 0,
+          "active": 0,
+          "capacity": 0,
+          "invalid": 0
+        },
+        "crowdDrawn": 0,
+        "farDrawn": 0,
+        "population": 46,
+        "samples": [
+          38.59999999962747,
+          34.90000000037253,
+          36.40000000037253,
+          29.59999999962747,
+          32.5
+        ],
+        "buffer": [
+          487,
+          1055
+        ],
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "triangles": 6888,
+        "calls": 24,
+        "textures": 24,
+        "geometries": 40,
+        "position": [
+          12.1,
+          1.7,
+          -4
+        ],
+        "yaw": -1.5707963267948966,
+        "raf": [
+          83.30000000000291,
+          100,
+          16.599999999998545,
+          66.70000000000073,
+          33.29999999999927,
+          50,
+          66.79999999999927,
+          133.29999999999927
+        ]
+      },
+      "farEnd": {
+        "detail": {
+          "expected": 0,
+          "active": 0,
+          "capacity": 0,
+          "invalid": 0
+        },
+        "crowdDrawn": 13,
+        "farDrawn": 0,
+        "population": 46,
+        "samples": [
+          146.59999999962747,
+          91,
+          84.90000000037253,
+          92.29999999888241,
+          73.80000000074506
+        ],
+        "buffer": [
+          487,
+          1055
+        ],
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "triangles": 55426,
+        "calls": 92,
+        "textures": 26,
+        "geometries": 84,
+        "position": [
+          0,
+          1.7,
+          -403
+        ],
+        "yaw": 3.141592653589793,
+        "raf": [
+          16.700000000000728,
+          16.69999999999709,
+          116.60000000000218,
+          16.700000000000728,
+          66.69999999999709,
+          133.3000000000029,
+          366.6999999999971,
+          116.60000000000218
+        ]
+      },
+      "contact": null,
+      "body": {
+        "full": {
+          "triangles": 1898,
+          "hash": 2090951816
+        },
+        "far": null
+      },
+      "lowScene": {
+        "hash": 885419947,
+        "meshes": 242,
+        "instances": 7104,
+        "textureResources": 31,
+        "crowdBatches": 1
+      },
+      "moved": 0.9798599999999844,
+      "stock": [
+        {
+          "count": 3600,
+          "hash": 3718921201
+        },
+        {
+          "count": 3600,
+          "hash": 3034778136
+        },
+        {
+          "count": 3600,
+          "hash": 1393521158
+        },
+        {
+          "count": 3600,
+          "hash": 3031485235
+        }
+      ],
+      "receipt": 1,
+      "ending": true,
+      "cameraRequests": 0,
+      "errors": [],
+      "shader": [],
+      "failed": [],
+      "external": []
+    },
+    {
+      "profile": "compact",
+      "version": "after",
+      "readyMs": 903,
+      "layout": {
+        "hud": true,
+        "tools": true,
+        "overlap": false,
+        "buttons": true
+      },
+      "concourse": {
+        "detail": {
+          "expected": 0,
+          "active": 0,
+          "capacity": 0,
+          "invalid": 0
+        },
+        "crowdDrawn": 14,
+        "farDrawn": 0,
+        "population": 46,
+        "samples": [
+          86.69999999925494,
+          78.5,
+          78.89999999850988,
+          57.80000000074506,
+          73.40000000037253
+        ],
+        "buffer": [
+          320,
+          568
+        ],
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "triangles": 60830,
+        "calls": 94,
+        "textures": 23,
+        "geometries": 39,
+        "position": [
+          0,
+          1.7,
+          2.5
+        ],
+        "yaw": 0,
+        "raf": [
+          16.699999999999818,
+          16.699999999999818,
+          16.700000000000273,
+          16.59999999999991,
+          16.59999999999991,
+          16.800000000000182,
+          16.5,
+          16.699999999999818
+        ]
+      },
+      "storefront": {
+        "detail": {
+          "expected": 0,
+          "active": 0,
+          "capacity": 0,
+          "invalid": 0
+        },
+        "crowdDrawn": 23,
+        "farDrawn": 0,
+        "population": 46,
+        "samples": [
+          46.30000000074506,
+          18.09999999962747,
+          20,
+          20.40000000037253,
+          20.90000000037253
+        ],
+        "buffer": [
+          320,
+          568
+        ],
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "triangles": 50606,
+        "calls": 29,
+        "textures": 25,
+        "geometries": 41,
+        "position": [
+          3,
+          1.7,
+          -4
+        ],
+        "yaw": -1.5707963267948966,
+        "raf": [
+          16.699999999999818,
+          16.699999999999818,
+          16.600000000000364,
+          16.699999999999818,
+          16.599999999999454,
+          16.700000000000728,
+          16.699999999999818,
+          16.599999999999454
+        ]
+      },
+      "store": {
+        "detail": {
+          "expected": 0,
+          "active": 0,
+          "capacity": 0,
+          "invalid": 0
+        },
+        "crowdDrawn": 0,
+        "farDrawn": 0,
+        "population": 46,
+        "samples": [
+          26.100000001490116,
+          15.399999998509884,
+          12,
+          31.40000000037253,
+          17.40000000037253
+        ],
+        "buffer": [
+          320,
+          568
+        ],
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "triangles": 6888,
+        "calls": 24,
+        "textures": 25,
+        "geometries": 41,
+        "position": [
+          12.1,
+          1.7,
+          -4
+        ],
+        "yaw": -1.5707963267948966,
+        "raf": [
+          16.699999999999818,
+          16.700000000000728,
+          16.599999999999454,
+          16.699999999999818,
+          16.700000000000728,
+          16.599999999999454,
+          16.699999999999818,
+          16.700000000000728
+        ]
+      },
+      "farEnd": {
+        "detail": {
+          "expected": 0,
+          "active": 0,
+          "capacity": 0,
+          "invalid": 0
+        },
+        "crowdDrawn": 13,
+        "farDrawn": 0,
+        "population": 46,
+        "samples": [
+          106,
+          55.5,
+          87.59999999962747,
+          97,
+          82
+        ],
+        "buffer": [
+          320,
+          568
+        ],
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "triangles": 55430,
+        "calls": 94,
+        "textures": 29,
+        "geometries": 83,
+        "position": [
+          0,
+          1.7,
+          -403
+        ],
+        "yaw": 3.141592653589793,
+        "raf": [
+          16.699999999999818,
+          16.699999999999818,
+          16.600000000000364,
+          16.699999999999818,
+          16.699999999999818,
+          16.699999999999818,
+          16.699999999999818,
+          16.600000000000364
+        ]
+      },
+      "contact": null,
+      "body": {
+        "full": {
+          "triangles": 1898,
+          "hash": 2090951816
+        },
+        "far": null
+      },
+      "frustum": [
+        {
+          "required": 12,
+          "missing": 0,
+          "drawn": 14
+        },
+        {
+          "required": 0,
+          "missing": 0,
+          "drawn": 23
+        },
+        {
+          "required": 2,
+          "missing": 0,
+          "drawn": 24
+        },
+        {
+          "required": 1,
+          "missing": 0,
+          "drawn": 24
+        },
+        {
+          "required": 13,
+          "missing": 0,
+          "drawn": 13
+        }
+      ],
+      "lowScene": {
+        "hash": 885419947,
+        "meshes": 242,
+        "instances": 7104,
+        "textureResources": 31,
+        "crowdBatches": 1
+      },
+      "moved": 0.9798599999999915,
+      "stock": [
+        {
+          "count": 3600,
+          "hash": 3718921201
+        },
+        {
+          "count": 3600,
+          "hash": 3034778136
+        },
+        {
+          "count": 3600,
+          "hash": 1393521158
+        },
+        {
+          "count": 3600,
+          "hash": 3031485235
+        }
+      ],
+      "receipt": 1,
+      "cameraRequests": 0,
+      "errors": [],
+      "shader": [],
+      "failed": [],
+      "external": []
+    },
+    {
+      "profile": "compact",
+      "version": "before",
+      "readyMs": 1084,
+      "layout": {
+        "hud": true,
+        "tools": true,
+        "overlap": false,
+        "buttons": true
+      },
+      "concourse": {
+        "detail": {
+          "expected": 0,
+          "active": 0,
+          "capacity": 0,
+          "invalid": 0
+        },
+        "crowdDrawn": 14,
+        "farDrawn": 0,
+        "population": 46,
+        "samples": [
+          134.5,
+          143.69999999925494,
+          172.30000000074506,
+          57.40000000037253,
+          40.59999999962747
+        ],
+        "buffer": [
+          320,
+          568
+        ],
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "triangles": 60830,
+        "calls": 94,
+        "textures": 23,
+        "geometries": 39,
+        "position": [
+          0,
+          1.7,
+          2.5
+        ],
+        "yaw": 0,
+        "raf": [
+          16.59999999999991,
+          16.699999999999818,
+          16.700000000000273,
+          16.59999999999991,
+          16.699999999999818,
+          16.700000000000273,
+          66.69999999999982,
+          66.59999999999991
+        ]
+      },
+      "storefront": {
+        "detail": {
+          "expected": 0,
+          "active": 0,
+          "capacity": 0,
+          "invalid": 0
+        },
+        "crowdDrawn": 23,
+        "farDrawn": 0,
+        "population": 46,
+        "samples": [
+          29.90000000037253,
+          25.299999998882413,
+          55.59999999962747,
+          32.90000000037253,
+          22.5
+        ],
+        "buffer": [
+          320,
+          568
+        ],
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "triangles": 50606,
+        "calls": 29,
+        "textures": 25,
+        "geometries": 41,
+        "position": [
+          3,
+          1.7,
+          -4
+        ],
+        "yaw": -1.5707963267948966,
+        "raf": [
+          16.599999999999454,
+          16.700000000000728,
+          16.699999999999818,
+          16.599999999999454,
+          16.700000000000728,
+          16.699999999999818,
+          16.699999999999818,
+          16.600000000000364
+        ]
+      },
+      "store": {
+        "detail": {
+          "expected": 0,
+          "active": 0,
+          "capacity": 0,
+          "invalid": 0
+        },
+        "crowdDrawn": 0,
+        "farDrawn": 0,
+        "population": 46,
+        "samples": [
+          14,
+          12.800000000745058,
+          16.700000001117587,
+          19.699999999254942,
+          12.800000000745058
+        ],
+        "buffer": [
+          320,
+          568
+        ],
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "triangles": 6888,
+        "calls": 24,
+        "textures": 25,
+        "geometries": 41,
+        "position": [
+          12.1,
+          1.7,
+          -4
+        ],
+        "yaw": -1.5707963267948966,
+        "raf": [
+          16.800000000000182,
+          16.599999999999454,
+          16.700000000000728,
+          16.599999999999454,
+          16.699999999999818,
+          16.700000000000728,
+          16.599999999999454,
+          16.699999999999818
+        ]
+      },
+      "farEnd": {
+        "detail": {
+          "expected": 0,
+          "active": 0,
+          "capacity": 0,
+          "invalid": 0
+        },
+        "crowdDrawn": 13,
+        "farDrawn": 0,
+        "population": 46,
+        "samples": [
+          36.5,
+          54.19999999925494,
+          73.30000000074506,
+          68.40000000037253,
+          43.5
+        ],
+        "buffer": [
+          320,
+          568
+        ],
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "triangles": 55430,
+        "calls": 94,
+        "textures": 29,
+        "geometries": 83,
+        "position": [
+          0,
+          1.7,
+          -403
+        ],
+        "yaw": 3.141592653589793,
+        "raf": [
+          16.599999999998545,
+          16.700000000000728,
+          16.700000000000728,
+          16.69999999999891,
+          16.600000000000364,
+          16.700000000000728,
+          16.69999999999891,
+          16.600000000000364
+        ]
+      },
+      "contact": null,
+      "body": {
+        "full": {
+          "triangles": 1898,
+          "hash": 2090951816
+        },
+        "far": null
+      },
+      "lowScene": {
+        "hash": 885419947,
+        "meshes": 242,
+        "instances": 7104,
+        "textureResources": 31,
+        "crowdBatches": 1
+      },
+      "moved": 0.9798599999999951,
+      "stock": [
+        {
+          "count": 3600,
+          "hash": 3718921201
+        },
+        {
+          "count": 3600,
+          "hash": 3034778136
+        },
+        {
+          "count": 3600,
+          "hash": 1393521158
+        },
+        {
+          "count": 3600,
+          "hash": 3031485235
+        }
+      ],
+      "receipt": 1,
+      "cameraRequests": 0,
+      "errors": [],
+      "shader": [],
+      "failed": [],
+      "external": []
+    },
+    {
+      "profile": "landscape",
+      "version": "after",
+      "readyMs": 846,
+      "layout": {
+        "hud": true,
+        "tools": true,
+        "overlap": false,
+        "buttons": true
+      },
+      "concourse": {
+        "detail": {
+          "expected": 0,
+          "active": 0,
+          "capacity": 0,
+          "invalid": 0
+        },
+        "crowdDrawn": 14,
+        "farDrawn": 0,
+        "population": 46,
+        "samples": [
+          64.79999999888241,
+          83.69999999925494,
+          65.30000000074506,
+          51,
+          123
+        ],
+        "buffer": [
+          568,
+          320
+        ],
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "triangles": 60838,
+        "calls": 98,
+        "textures": 27,
+        "geometries": 43,
+        "position": [
+          0,
+          1.7,
+          2.5
+        ],
+        "yaw": 0,
+        "raf": [
+          16.700000000000273,
+          16.59999999999991,
+          16.699999999999818,
+          16.700000000000273,
+          33.29999999999973,
+          66.59999999999991,
+          100,
+          83.40000000000009
+        ]
+      },
+      "storefront": {
+        "detail": {
+          "expected": 0,
+          "active": 0,
+          "capacity": 0,
+          "invalid": 0
+        },
+        "crowdDrawn": 23,
+        "farDrawn": 0,
+        "population": 46,
+        "samples": [
+          34,
+          25.90000000037253,
+          33.5,
+          41.90000000037253,
+          24.800000000745058
+        ],
+        "buffer": [
+          568,
+          320
+        ],
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "triangles": 51102,
+        "calls": 33,
+        "textures": 28,
+        "geometries": 45,
+        "position": [
+          3,
+          1.7,
+          -4
+        ],
+        "yaw": -1.5707963267948966,
+        "raf": [
+          16.699999999999818,
+          16.600000000000364,
+          16.799999999999272,
+          16.600000000000364,
+          16.600000000000364,
+          16.799999999999272,
+          16.600000000000364,
+          16.699999999999818
+        ]
+      },
+      "store": {
+        "detail": {
+          "expected": 0,
+          "active": 0,
+          "capacity": 0,
+          "invalid": 0
+        },
+        "crowdDrawn": 0,
+        "farDrawn": 0,
+        "population": 46,
+        "samples": [
+          12,
+          13.900000000372529,
+          9.699999999254942,
+          10.400000000372529,
+          9.599999999627471
+        ],
+        "buffer": [
+          568,
+          320
+        ],
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "triangles": 6888,
+        "calls": 24,
+        "textures": 28,
+        "geometries": 45,
+        "position": [
+          12.1,
+          1.7,
+          -4
+        ],
+        "yaw": -1.5707963267948966,
+        "raf": [
+          16.699999999999818,
+          16.699999999999818,
+          16.600000000000364,
+          16.699999999999818,
+          16.699999999999818,
+          16.600000000000364,
+          16.699999999999818,
+          16.600000000000364
+        ]
+      },
+      "farEnd": {
+        "detail": {
+          "expected": 0,
+          "active": 0,
+          "capacity": 0,
+          "invalid": 0
+        },
+        "crowdDrawn": 13,
+        "farDrawn": 0,
+        "population": 46,
+        "samples": [
+          46.899999998509884,
+          62.80000000074506,
+          45.09999999962747,
+          44.80000000074506,
+          40.09999999962747
+        ],
+        "buffer": [
+          568,
+          320
+        ],
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "triangles": 55438,
+        "calls": 98,
+        "textures": 31,
+        "geometries": 76,
+        "position": [
+          0,
+          1.7,
+          -403
+        ],
+        "yaw": 3.141592653589793,
+        "raf": [
+          16.699999999999818,
+          16.699999999999818,
+          16.600000000000364,
+          16.699999999999818,
+          16.599999999999454,
+          16.700000000000728,
+          16.599999999999454,
+          16.699999999999818
+        ]
+      },
+      "contact": null,
+      "body": {
+        "full": {
+          "triangles": 1898,
+          "hash": 2090951816
+        },
+        "far": null
+      },
+      "frustum": [
+        {
+          "required": 14,
+          "missing": 0,
+          "drawn": 14
+        },
+        {
+          "required": 0,
+          "missing": 0,
+          "drawn": 23
+        },
+        {
+          "required": 9,
+          "missing": 0,
+          "drawn": 24
+        },
+        {
+          "required": 16,
+          "missing": 0,
+          "drawn": 24
+        },
+        {
+          "required": 13,
+          "missing": 0,
+          "drawn": 13
+        }
+      ],
+      "lowScene": {
+        "hash": 885419947,
+        "meshes": 242,
+        "instances": 7104,
+        "textureResources": 31,
+        "crowdBatches": 1
+      },
+      "moved": 0.9798599999999844,
+      "stock": [
+        {
+          "count": 3600,
+          "hash": 3718921201
+        },
+        {
+          "count": 3600,
+          "hash": 3034778136
+        },
+        {
+          "count": 3600,
+          "hash": 1393521158
+        },
+        {
+          "count": 3600,
+          "hash": 3031485235
+        }
+      ],
+      "receipt": 1,
+      "cameraRequests": 0,
+      "errors": [],
+      "shader": [],
+      "failed": [],
+      "external": []
+    },
+    {
+      "profile": "landscape",
+      "version": "before",
+      "readyMs": 627,
+      "layout": {
+        "hud": true,
+        "tools": true,
+        "overlap": false,
+        "buttons": true
+      },
+      "concourse": {
+        "detail": {
+          "expected": 0,
+          "active": 0,
+          "capacity": 0,
+          "invalid": 0
+        },
+        "crowdDrawn": 14,
+        "farDrawn": 0,
+        "population": 46,
+        "samples": [
+          76.29999999888241,
+          93.40000000037253,
+          73,
+          74.20000000111759,
+          77
+        ],
+        "buffer": [
+          568,
+          320
+        ],
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "triangles": 60838,
+        "calls": 98,
+        "textures": 27,
+        "geometries": 43,
+        "position": [
+          0,
+          1.7,
+          2.5
+        ],
+        "yaw": 0,
+        "raf": [
+          16.700000000000273,
+          16.59999999999991,
+          16.699999999999818,
+          16.700000000000273,
+          16.699999999999818,
+          16.59999999999991,
+          16.59999999999991,
+          16.700000000000273
+        ]
+      },
+      "storefront": {
+        "detail": {
+          "expected": 0,
+          "active": 0,
+          "capacity": 0,
+          "invalid": 0
+        },
+        "crowdDrawn": 23,
+        "farDrawn": 0,
+        "population": 46,
+        "samples": [
+          18.299999998882413,
+          18.700000001117587,
+          24,
+          19.799999998882413,
+          18.800000000745058
+        ],
+        "buffer": [
+          568,
+          320
+        ],
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "triangles": 51102,
+        "calls": 33,
+        "textures": 28,
+        "geometries": 45,
+        "position": [
+          3,
+          1.7,
+          -4
+        ],
+        "yaw": -1.5707963267948966,
+        "raf": [
+          16.699999999999818,
+          16.700000000000728,
+          16.599999999999454,
+          16.699999999999818,
+          16.600000000000364,
+          16.699999999999818,
+          16.600000000000364,
+          16.699999999999818
+        ]
+      },
+      "store": {
+        "detail": {
+          "expected": 0,
+          "active": 0,
+          "capacity": 0,
+          "invalid": 0
+        },
+        "crowdDrawn": 0,
+        "farDrawn": 0,
+        "population": 46,
+        "samples": [
+          17.09999999962747,
+          12.299999998882413,
+          20.09999999962747,
+          9.900000000372529,
+          11.5
+        ],
+        "buffer": [
+          568,
+          320
+        ],
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "triangles": 6888,
+        "calls": 24,
+        "textures": 28,
+        "geometries": 45,
+        "position": [
+          12.1,
+          1.7,
+          -4
+        ],
+        "yaw": -1.5707963267948966,
+        "raf": [
+          16.699999999999818,
+          16.699999999999818,
+          16.600000000000364,
+          16.699999999999818,
+          16.699999999999818,
+          16.699999999999818,
+          16.600000000000364,
+          16.699999999999818
+        ]
+      },
+      "farEnd": {
+        "detail": {
+          "expected": 0,
+          "active": 0,
+          "capacity": 0,
+          "invalid": 0
+        },
+        "crowdDrawn": 13,
+        "farDrawn": 0,
+        "population": 46,
+        "samples": [
+          156.39999999850988,
+          75.20000000111759,
+          56.19999999925494,
+          37.30000000074506,
+          56.5
+        ],
+        "buffer": [
+          568,
+          320
+        ],
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "triangles": 55438,
+        "calls": 98,
+        "textures": 31,
+        "geometries": 72,
+        "position": [
+          0,
+          1.7,
+          -403
+        ],
+        "yaw": 3.141592653589793,
+        "raf": [
+          16.600000000000364,
+          16.699999999999818,
+          16.599999999999454,
+          16.800000000000182,
+          49.900000000000546,
+          83.29999999999927,
+          83.40000000000055,
+          83.30000000000018
+        ]
+      },
+      "contact": null,
+      "body": {
+        "full": {
+          "triangles": 1898,
+          "hash": 2090951816
+        },
+        "far": null
+      },
+      "lowScene": {
+        "hash": 885419947,
+        "meshes": 242,
+        "instances": 7104,
+        "textureResources": 31,
+        "crowdBatches": 1
+      },
+      "moved": 0.9794399999999861,
+      "stock": [
+        {
+          "count": 3600,
+          "hash": 3718921201
+        },
+        {
+          "count": 3600,
+          "hash": 3034778136
+        },
+        {
+          "count": 3600,
+          "hash": 1393521158
+        },
+        {
+          "count": 3600,
+          "hash": 3031485235
+        }
+      ],
+      "receipt": 1,
+      "cameraRequests": 0,
+      "errors": [],
+      "shader": [],
+      "failed": [],
+      "external": []
+    },
+    {
+      "profile": "low",
+      "version": "after",
+      "readyMs": 512,
+      "layout": {
+        "hud": true,
+        "tools": true,
+        "overlap": false,
+        "buttons": true
+      },
+      "concourse": {
+        "detail": {
+          "expected": 0,
+          "active": 0,
+          "capacity": 0,
+          "invalid": 0
+        },
+        "crowdDrawn": 14,
+        "farDrawn": 0,
+        "population": 46,
+        "samples": [
+          146.90000000037253,
+          170.80000000074506,
+          205.5,
+          145.89999999850988,
+          126.10000000149012
+        ],
+        "buffer": [
+          960,
+          640
+        ],
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "triangles": 60838,
+        "calls": 98,
+        "textures": 27,
+        "geometries": 43,
+        "position": [
+          0,
+          1.7,
+          2.5
+        ],
+        "yaw": 0,
+        "raf": [
+          16.699999999999818,
+          66.59999999999991,
+          166.70000000000027,
+          150,
+          166.5999999999999,
+          100,
+          100,
+          83.40000000000009
+        ]
+      },
+      "storefront": {
+        "detail": {
+          "expected": 0,
+          "active": 0,
+          "capacity": 0,
+          "invalid": 0
+        },
+        "crowdDrawn": 23,
+        "farDrawn": 0,
+        "population": 46,
+        "samples": [
+          70,
+          72,
+          48.600000001490116,
+          58.40000000037253,
+          50.5
+        ],
+        "buffer": [
+          960,
+          640
+        ],
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "triangles": 51102,
+        "calls": 33,
+        "textures": 28,
+        "geometries": 45,
+        "position": [
+          3,
+          1.7,
+          -4
+        ],
+        "yaw": -1.5707963267948966,
+        "raf": [
+          16.600000000000364,
+          16.699999999999818,
+          16.699999999999818,
+          16.600000000000364,
+          16.699999999999818,
+          16.699999999999818,
+          16.699999999999818,
+          16.600000000000364
+        ]
+      },
+      "store": {
+        "detail": {
+          "expected": 0,
+          "active": 0,
+          "capacity": 0,
+          "invalid": 0
+        },
+        "crowdDrawn": 0,
+        "farDrawn": 0,
+        "population": 46,
+        "samples": [
+          23.59999999962747,
+          22.59999999962747,
+          24.300000000745058,
+          24.5,
+          25.199999999254942
+        ],
+        "buffer": [
+          960,
+          640
+        ],
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "triangles": 6888,
+        "calls": 24,
+        "textures": 28,
+        "geometries": 45,
+        "position": [
+          12.1,
+          1.7,
+          -4
+        ],
+        "yaw": -1.5707963267948966,
+        "raf": [
+          16.600000000000364,
+          16.69999999999891,
+          16.700000000000728,
+          16.69999999999891,
+          16.600000000000364,
+          16.600000000000364,
+          16.799999999999272,
+          16.600000000000364
+        ]
+      },
+      "farEnd": {
+        "detail": {
+          "expected": 0,
+          "active": 0,
+          "capacity": 0,
+          "invalid": 0
+        },
+        "crowdDrawn": 13,
+        "farDrawn": 0,
+        "population": 46,
+        "samples": [
+          165.90000000037253,
+          108.30000000074506,
+          103.5,
+          223,
+          187.5
+        ],
+        "buffer": [
+          960,
+          640
+        ],
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "triangles": 55438,
+        "calls": 98,
+        "textures": 31,
+        "geometries": 80,
+        "position": [
+          0,
+          1.7,
+          -403
+        ],
+        "yaw": 3.141592653589793,
+        "raf": [
+          16.69999999999891,
+          16.700000000000728,
+          16.700000000000728,
+          16.599999999998545,
+          16.700000000000728,
+          16.600000000000364,
+          16.69999999999891,
+          16.700000000000728
+        ]
+      },
+      "contact": null,
+      "body": {
+        "full": {
+          "triangles": 1898,
+          "hash": 2090951816
+        },
+        "far": null
+      },
+      "frustum": [
+        {
+          "required": 14,
+          "missing": 0,
+          "drawn": 14
+        },
+        {
+          "required": 0,
+          "missing": 0,
+          "drawn": 23
+        },
+        {
+          "required": 4,
+          "missing": 0,
+          "drawn": 24
+        },
+        {
+          "required": 5,
+          "missing": 0,
+          "drawn": 24
+        },
+        {
+          "required": 13,
+          "missing": 0,
+          "drawn": 13
+        }
+      ],
+      "lowScene": {
+        "hash": 885419947,
+        "meshes": 242,
+        "instances": 7104,
+        "textureResources": 31,
+        "crowdBatches": 1
+      },
+      "moved": 0.840419999999984,
+      "stock": [
+        {
+          "count": 3600,
+          "hash": 3718921201
+        },
+        {
+          "count": 3600,
+          "hash": 3034778136
+        },
+        {
+          "count": 3600,
+          "hash": 1393521158
+        },
+        {
+          "count": 3600,
+          "hash": 3031485235
+        }
+      ],
+      "receipt": 1,
+      "cameraRequests": 0,
+      "errors": [],
+      "shader": [],
+      "failed": [],
+      "external": []
+    },
+    {
+      "profile": "low",
+      "version": "before",
+      "readyMs": 606,
+      "layout": {
+        "hud": true,
+        "tools": true,
+        "overlap": false,
+        "buttons": true
+      },
+      "concourse": {
+        "detail": {
+          "expected": 0,
+          "active": 0,
+          "capacity": 0,
+          "invalid": 0
+        },
+        "crowdDrawn": 14,
+        "farDrawn": 0,
+        "population": 46,
+        "samples": [
+          157.09999999962747,
+          146.5,
+          103.79999999888241,
+          157.7000000011176,
+          92.40000000037253
+        ],
+        "buffer": [
+          960,
+          640
+        ],
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "triangles": 60838,
+        "calls": 98,
+        "textures": 27,
+        "geometries": 43,
+        "position": [
+          0,
+          1.7,
+          2.5
+        ],
+        "yaw": 0,
+        "raf": [
+          16.59999999999991,
+          16.700000000000273,
+          16.59999999999991,
+          16.699999999999818,
+          16.700000000000273,
+          16.699999999999818,
+          16.59999999999991,
+          16.700000000000273
+        ]
+      },
+      "storefront": {
+        "detail": {
+          "expected": 0,
+          "active": 0,
+          "capacity": 0,
+          "invalid": 0
+        },
+        "crowdDrawn": 23,
+        "farDrawn": 0,
+        "population": 46,
+        "samples": [
+          55.600000001490116,
+          46.59999999962747,
+          59.69999999925494,
+          50.30000000074506,
+          57.09999999962747
+        ],
+        "buffer": [
+          960,
+          640
+        ],
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "triangles": 51102,
+        "calls": 33,
+        "textures": 28,
+        "geometries": 45,
+        "position": [
+          3,
+          1.7,
+          -4
+        ],
+        "yaw": -1.5707963267948966,
+        "raf": [
+          16.600000000000364,
+          16.699999999999818,
+          16.600000000000364,
+          16.699999999999818,
+          16.699999999999818,
+          16.600000000000364,
+          16.699999999999818,
+          16.699999999999818
+        ]
+      },
+      "store": {
+        "detail": {
+          "expected": 0,
+          "active": 0,
+          "capacity": 0,
+          "invalid": 0
+        },
+        "crowdDrawn": 0,
+        "farDrawn": 0,
+        "population": 46,
+        "samples": [
+          64.19999999925494,
+          56.59999999962747,
+          73.19999999925494,
+          48.80000000074506,
+          40.40000000037253
+        ],
+        "buffer": [
+          960,
+          640
+        ],
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "triangles": 8576,
+        "calls": 29,
+        "textures": 29,
+        "geometries": 50,
+        "position": [
+          12.1,
+          1.7,
+          -4
+        ],
+        "yaw": -1.5707963267948966,
+        "raf": [
+          16.600000000000364,
+          16.700000000000728,
+          16.69999999999891,
+          16.700000000000728,
+          16.600000000000364,
+          16.599999999998545,
+          16.80000000000109,
+          16.600000000000364
+        ]
+      },
+      "farEnd": {
+        "detail": {
+          "expected": 0,
+          "active": 0,
+          "capacity": 0,
+          "invalid": 0
+        },
+        "crowdDrawn": 13,
+        "farDrawn": 0,
+        "population": 46,
+        "samples": [
+          165.80000000074506,
+          157.90000000037253,
+          133.59999999962747,
+          91.09999999962747,
+          237.2000000011176
+        ],
+        "buffer": [
+          960,
+          640
+        ],
+        "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+        "triangles": 55438,
+        "calls": 98,
+        "textures": 31,
+        "geometries": 72,
+        "position": [
+          0,
+          1.7,
+          -403
+        ],
+        "yaw": 3.141592653589793,
+        "raf": [
+          150,
+          33.399999999999636,
+          166.6999999999989,
+          233.3000000000011,
+          433.2999999999993,
+          283.3000000000011,
+          316.6999999999989,
+          666.6000000000004
+        ]
+      },
+      "contact": null,
+      "body": {
+        "full": {
+          "triangles": 1898,
+          "hash": 2090951816
+        },
+        "far": null
+      },
+      "lowScene": {
+        "hash": 885419947,
+        "meshes": 242,
+        "instances": 7104,
+        "textureResources": 31,
+        "crowdBatches": 1
+      },
+      "moved": 0.8399999999999963,
+      "stock": [
+        {
+          "count": 3600,
+          "hash": 3718921201
+        },
+        {
+          "count": 3600,
+          "hash": 3034778136
+        },
+        {
+          "count": 3600,
+          "hash": 1393521158
+        },
+        {
+          "count": 3600,
+          "hash": 3031485235
+        }
+      ],
+      "receipt": 1,
+      "cameraRequests": 0,
+      "errors": [],
+      "shader": [],
+      "failed": [],
+      "external": []
+    }
+  ]
+}

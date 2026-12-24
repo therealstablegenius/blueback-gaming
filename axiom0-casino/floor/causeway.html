@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Chroma Toxic Causeway | Blueback Gaming</title>
+<meta name="description" content="One bridge between every Blueback game. Walk it and pick a door.">
+<link rel="stylesheet" href="./walk-kit.css">
+</head>
+<body>
+<canvas id="view" aria-label="The Chroma Toxic Causeway, first-person 3D view"></canvas>
+<div id="hud" hidden><b id="where">THE CAUSEWAY</b><span id="next"></span></div>
+<div id="tools"><button id="all">All doors</button><a class="b" href="/">Lobby</a></div>
+<section id="intro" class="card mid"><h1>The Chroma Toxic Causeway</h1><p>Every world he made hangs off this bridge. Walk it. The doors are real.</p><div class="row"><button id="enter" class="go">Walk the causeway</button><button id="list">Show me the doors</button></div><p class="keys">WASD to walk, mouse to look, Shift to run, E to open a door. <a class="fine" href="/privacy/causeway">Privacy</a></p></section>
+<section id="panel" class="card mid" hidden><h2>Every door</h2><div id="panel-b"></div><div class="row"><button id="panel-x">Close</button></div></section>
+<div id="pad"><button data-k="KeyW" aria-label="Forward">▲</button><button data-k="KeyA" aria-label="Left">◀</button><button data-k="KeyS" aria-label="Back">▼</button><button data-k="KeyD" aria-label="Right">▶</button></div>
+<button id="use">USE</button>
+<p id="say" role="status"></p><p id="hint"></p>
+<script type="module" src="./causeway.js"></script>
+</body>
+</html>

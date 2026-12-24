@@ -9,6 +9,7 @@
  * anywhere and a stale trip can't follow you into another session. No DOM, no Three.js: both
  * the I-70 page and every Truth Ave city import this.
  */
+import { aeroModel } from './aero-models.js';
 export const GATEWAYS = Object.freeze({
   kc: { name: 'Kansas City', exit: '4B', mile: 4.42, url: '/truth-ave', note: '18th St · downtown' },
   como: { name: 'Columbia', exit: '126', mile: 126.55, url: '/columbia', note: 'Providence Rd · downtown' },
@@ -22,7 +23,7 @@ const KEY = 'bb-trip', MAX_AGE_MS = 3 * 60 * 60 * 1000;
 
 const store = () => { try { return window.sessionStorage; } catch { return null; } };
 const clampHp = (n) => Math.max(1, Math.min(100, Math.round(Number(n) || 100)));
-const clean = (o) => ({ veh: o.veh === 'bike' ? 'bike' : 'car', color: Number.isFinite(o.color) ? o.color : 0xf5b942, hp: clampHp(o.hp), heat: Math.max(0, Math.min(5, Math.round(Number(o.heat) || 0))) });
+const clean = (o) => ({ ...(aeroModel(o.model) ? { model: o.model } : {}), veh: aeroModel(o.model)?.family || (o.veh === 'bike' ? 'bike' : 'car'), color: Number.isFinite(o.color) ? o.color : 0xf5b942, hp: clampHp(o.hp), heat: Math.max(0, Math.min(5, Math.round(Number(o.heat) || 0))) });
 
 /** Miles of interstate between two cities' gateway exits. */
 export function tripMiles(from, to) { return Math.abs(GATEWAYS[to].mile - GATEWAYS[from].mile); }

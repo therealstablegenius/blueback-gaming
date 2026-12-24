@@ -7,33 +7,43 @@ import * as THREE from './three.module.js';
 import { MPH, LINE_KV } from './bullet-train-core.js';
 
 export class TrainCab {
-  constructor() {
-    this.group = new THREE.Group(); this.levers = {};
-    this.canvas = document.createElement('canvas'); this.canvas.width = 1024; this.canvas.height = 512; this.ctx = this.canvas.getContext('2d');
-    this.tex = new THREE.CanvasTexture(this.canvas); this.tex.colorSpace = THREE.SRGBColorSpace; this.tex.anisotropy = 8;
-    const composite = new THREE.MeshStandardMaterial({ color: 0x181c22, roughness: 0.35, metalness: 0.45 });
-    const alloy = new THREE.MeshStandardMaterial({ color: 0x8d99ae, roughness: 0.22, metalness: 0.85 });
-    const glass = new THREE.MeshPhysicalMaterial({ color: 0xdff6ff, transparent: true, opacity: 0.12, roughness: 0.05, metalness: 0.1, ior: 1.52, depthWrite: false });
-    const desk = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.55, 1.1), composite); desk.position.set(0, 0.72, -1.15); desk.rotation.x = -0.18; this.group.add(desk);
-    for (const side of [-1, 1]) { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.06, 1.45, 16), composite); p.position.set(side * 1.08, 1.38, -1.1); p.rotation.set(-0.48, 0, side * 0.22); this.group.add(p); }
-    const ws = new THREE.Mesh(new THREE.PlaneGeometry(2.15, 1.15), glass); ws.position.set(0, 1.42, -1.28); ws.rotation.x = -0.52; ws.renderOrder = 5; this.group.add(ws);
-    const screen = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 0.48), new THREE.MeshBasicMaterial({ map: this.tex, toneMapped: false })); screen.position.set(0, 1.13, -0.98); screen.rotation.x = -0.4; screen.scale.setScalar(0.8); this.group.add(screen);
-    const base = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.08, 0.38), alloy); base.position.set(-0.48, 0.98, -0.78); base.rotation.x = -0.18;
-    const pivot = new THREE.Group(); pivot.position.set(-0.48, 1.02, -0.78);
-    const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.02, 0.22, 12), alloy); shaft.position.y = 0.11;
-    const grip = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, 0.14, 16), new THREE.MeshStandardMaterial({ color: 0xe63946, roughness: 0.3 })); grip.rotation.z = Math.PI / 2; grip.position.y = 0.22;
-    pivot.add(shaft, grip); this.levers.master = pivot; this.group.add(base, pivot);
-    // the horn button and a small cab light so the desk reads at speed
-    const hornB = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.03, 16), new THREE.MeshStandardMaterial({ color: 0xf5b942, emissive: 0x3a2a00 })); hornB.position.set(0.5, 1.0, -0.8); hornB.rotation.x = -0.18; this.group.add(hornB);
-    const lamp = new THREE.PointLight(0xcfe6ff, 0.6, 3); lamp.position.set(0, 1.9, -0.6); this.group.add(lamp);
-    // the eye sits at the origin, about 1.5 m above the cab floor: move the furniture down to meet it
-    this.group.position.set(0, -1.42, -0.05); this.t = 0;
+  constructor({detail=true,reduceMotion={matches:false}}={}) {
+    this.group=new THREE.Group();this.levers={};this.reduceMotion=reduceMotion;
+    this.canvas=document.createElement('canvas');this.canvas.width=1024;this.canvas.height=512;this.ctx=this.canvas.getContext('2d');
+    this.tex=new THREE.CanvasTexture(this.canvas);this.tex.colorSpace=THREE.SRGBColorSpace;this.tex.anisotropy=detail?8:2;
+    const composite=new THREE.MeshStandardMaterial({color:0x26323d,roughness:.48,metalness:detail?.28:.04}),dark=new THREE.MeshStandardMaterial({color:0x101a22,roughness:.78}),alloy=new THREE.MeshStandardMaterial({color:0x8d99ae,roughness:.3,metalness:detail?.76:.15}),rubber=new THREE.MeshStandardMaterial({color:0x19222a,roughness:.93});
+    const glass=new THREE.MeshStandardMaterial({color:0xc8e4ef,transparent:true,opacity:.065,roughness:.12,metalness:detail?.05:0,depthWrite:false,side:THREE.DoubleSide});
+    const box=(w,h,d,m,x,y,z,rx=0)=>{const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),m);mesh.position.set(x,y,z);mesh.rotation.x=rx;this.group.add(mesh);return mesh;};
+    // Eye-relative cockpit assembly: low desk, distinct instrument housing, readable
+    // display and actual transparent aperture; no opaque wall at the camera.
+    box(2.8,.42,1.12,dark,0,.58,-1.13,-.12);
+    box(2.75,.12,1.04,composite,0,.84,-1.14,-.14);
+    box(2.75,.055,.10,alloy,0,.84,-.56,-.13);
+    for(const side of [-1,1]){
+      const p=new THREE.Mesh(new THREE.CylinderGeometry(.035,.053,1.6,detail?16:8),composite);p.position.set(side*1.31,1.54,-1.32);p.rotation.set(-.42,0,side*.28);this.group.add(p);
+      box(.10,.11,1.0,rubber,side*1.34,1.03,-.94,-.13);
+      box(.28,.35,.82,composite,side*1.22,.76,-.75,-.12);
+    }
+    box(2.73,.10,.15,rubber,0,1.00,-1.62,-.18);
+    box(2.75,.10,.24,composite,0,2.23,-1.32,-.42);
+    const ws=new THREE.Mesh(new THREE.PlaneGeometry(2.64,1.28),glass);ws.position.set(0,1.62,-1.57);ws.rotation.x=-.42;ws.renderOrder=5;this.group.add(ws);
+    const bezel=box(1.18,.60,.075,dark,0,1.147,-1.17,-.35);
+    const screen=new THREE.Mesh(new THREE.PlaneGeometry(1.12,.56),new THREE.MeshBasicMaterial({map:this.tex,toneMapped:false}));
+    screen.position.copy(bezel.position);screen.position.z+=.052;screen.position.y+=.017;screen.rotation.x=bezel.rotation.x;this.group.add(screen);
+    box(.27,.07,.38,alloy,-.81,.94,-.85,-.12);const pivot=new THREE.Group();pivot.position.set(-.81,.98,-.85);
+    const shaft=new THREE.Mesh(new THREE.CylinderGeometry(.019,.023,.23,detail?12:8),alloy);shaft.position.y=.115;
+    const grip=new THREE.Mesh(new THREE.CylinderGeometry(.034,.034,.17,detail?16:8),new THREE.MeshStandardMaterial({color:0xb62836,roughness:.47}));grip.rotation.z=Math.PI/2;grip.position.y=.23;pivot.add(shaft,grip);this.levers.master=pivot;this.group.add(pivot);
+    const btn=(x,z,color)=>{const b=new THREE.Mesh(new THREE.CylinderGeometry(.038,.038,.032,detail?16:8),new THREE.MeshStandardMaterial({color,roughness:.53}));b.position.set(x,.99,z);b.rotation.x=-.12;this.group.add(b);};
+    for(let k=0;k<3;k++)btn(.76+k*.13,-.88,[0x169b83,0xe0ac38,0xb82f3c][k]);
+    for(let k=0;k<4;k++)box(.082,.028,.082,rubber,.71+k*.13,.95,-1.08,-.12);
+    const lamp=new THREE.PointLight(0xcfe6ff,.85,3);lamp.position.set(0,1.98,-.6);this.group.add(lamp);
+    this.group.position.set(0,-1.42,-.05);this.t=0;
   }
   /** t: { mph, limitMph, notch (0..1), brake (0..1), tilt (deg), accelG, pipe, amps, slip, cabPa, heat, odo (m), signal: {text, color}, brakeNow } */
   update(dt, t) {
     this.t += dt; const r = Math.min(1, t.mph / 600);
-    this.group.rotation.z = THREE.MathUtils.degToRad(t.tilt) + Math.sin(t.odo * 0.45) * 0.0018 * r;
-    this.group.position.y = -1.42 + Math.cos(t.odo * 0.9) * 0.002 * r;
+    this.group.rotation.z = this.reduceMotion.matches ? 0 : THREE.MathUtils.degToRad(t.tilt) + Math.sin(t.odo * 0.45) * 0.0018 * r;
+    this.group.position.y = -1.42 + (this.reduceMotion.matches?0:Math.cos(t.odo * 0.9) * 0.002 * r);
     this.levers.master.rotation.x = -t.notch * 0.55 + t.brake * 0.65;
     if ((this.drawT = (this.drawT || 0) - dt) <= 0) { this.drawT = 0.1; this.draw(t); }
   }
@@ -50,13 +60,13 @@ export class TrainCab {
     c.fillStyle = '#7f9eb2'; c.font = 'bold 20px monospace'; c.fillText(`MPH  |  ATP ${Math.round(t.limitMph)}`, cx, cy + 56);
     c.fillStyle = t.heat > 80 ? '#ff2a55' : t.heat > 60 ? '#ffaa00' : '#7f9eb2'; c.fillText(`HEAT ${Math.round(t.heat)}%`, cx, cy + 90);
     // propulsion and adhesion
-    c.textAlign = 'left'; c.fillStyle = '#00e5ff'; c.font = 'bold 20px monospace'; c.fillText('PROPULSION & ADHESION', 485, 48);
+    c.textAlign = 'left'; c.fillStyle = '#00e5ff'; c.font = 'bold 20px monospace'; c.fillText('PROPULSION & ADHESION', 485, 48, 256);
     const rows = [['CATENARY', `${LINE_KV.toFixed(2)} kV / ${Math.round(t.amps)} A`], ['LONGITUDINAL G', `${t.accelG >= 0 ? '+' : ''}${t.accelG.toFixed(3)} G`], ['BRAKE PIPE', `${t.pipe.toFixed(2)} BAR`], ['WHEEL SLIP', `${t.slip.toFixed(1)} %`], ['CAB PRESSURE', `${(t.cabPa / 100).toFixed(1)} hPa`], ['ACTIVE TILT', `${t.tilt.toFixed(1)} DEG`]];
     rows.forEach(([label, val], k) => { const y = 98 + k * 62; c.fillStyle = '#6c8599'; c.font = '18px monospace'; c.fillText(label, 485, y); c.fillStyle = label === 'WHEEL SLIP' && t.slip > 4 ? '#ffaa00' : '#e0f2fe'; c.font = 'bold 24px monospace'; c.fillText(val, 485, y + 26); });
     // signal block and odometer
     c.fillStyle = '#00e5ff'; c.font = 'bold 20px monospace'; c.fillText('SIGNAL BLOCK', 785, 48);
-    c.fillStyle = t.signal.color; c.font = 'bold 30px monospace'; t.signal.text.split('\n').forEach((l, k) => c.fillText(l, 785, 100 + k * 36));
-    if (t.brakeNow && Math.floor(this.t * 3) % 2 === 0) { c.fillStyle = '#ff2a55'; c.font = 'bold 34px monospace'; c.fillText('BRAKE NOW', 785, 200); }
+    c.fillStyle = t.signal.color; c.font = 'bold 30px monospace'; t.signal.text.split('\n').forEach((l, k) => c.fillText(l, 785, 100 + k * 36, 218));
+    if (t.brakeNow && (this.reduceMotion.matches || Math.floor(this.t * 3) % 2 === 0)) { c.fillStyle = '#ff2a55'; c.font = 'bold 34px monospace'; c.fillText('BRAKE NOW', 785, 200, 218); }
     c.fillStyle = '#7f9eb2'; c.font = '18px monospace'; c.fillText('ODOMETER', 785, 300); c.fillStyle = '#fff'; c.font = 'bold 26px monospace'; c.fillText(`${(t.odo / 1609.34).toFixed(2)} mi`, 785, 330);
     c.fillStyle = '#7f9eb2'; c.font = '18px monospace'; c.fillText('POWER NOTCH', 785, 380); c.fillStyle = '#fff'; c.font = 'bold 26px monospace'; c.fillText(t.brake > 0 ? `BRAKE ${Math.round(t.brake * 100)}%` : `P${Math.round(t.notch * 10)}`, 785, 410);
     this.tex.needsUpdate = true;

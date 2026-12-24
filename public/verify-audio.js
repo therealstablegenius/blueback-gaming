@@ -15,18 +15,19 @@
    if(!ctx||!bus){result.textContent='Enable sound first.';return}
    if($('host').getAttribute('aria-pressed')!=='true'){result.textContent='Turn voice on first.';return}
    const meter=ctx.createAnalyser(),samples=new Float32Array(meter.fftSize);
-   bus.connect(meter);
-   audio.speak("Welcome to Blueback Gaming. I'm Ezmerelda. Choose a door, and I'll show you around.",'welcome');
+   audio.speak("Welcome to Blueback Gaming. I'm Ezmerelda. Choose a door, and I'll show you around.",'welcome',meter);
    const start=performance.now();
    result.textContent='Listening for the welcome signal…';
    let peak=0;
    const timer=setInterval(()=>{
-    meter.getFloatTimeDomainData(samples);
-    for(const v of samples)peak=Math.max(peak,Math.abs(v));
-    if(run===test&&performance.now()-start<7000&&peak<0.001&&audio.enabled)return;
+    const active=audio.enabled&&audio.output===bus;
+    if(active&&audio.running){
+     meter.getFloatTimeDomainData(samples);
+     for(const v of samples)peak=Math.max(peak,Math.abs(v));
+    }
+    if(run===test&&performance.now()-start<7000&&peak<0.001&&active)return;
     clearInterval(timer);
-    try{bus.disconnect(meter)}catch{}
-    if(run===test)result.textContent=peak>=.001?'Welcome signal detected · '+(20*Math.log10(peak)).toFixed(1)+' dBFS peak':'No signal detected. Check sound and voice, then try again.';
+    if(run===test)result.textContent=peak>=.001?'Welcome signal detected · '+(20*Math.log10(peak)).toFixed(1)+' dBFS peak':'No recorded welcome signal detected. Check sound and voice, then try again. Speech fallback is not measured.';
    },30);
   };
  }else $('signal').textContent='Audio mixer failed to load.';

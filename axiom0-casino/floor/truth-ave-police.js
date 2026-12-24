@@ -10,7 +10,7 @@
  */
 import * as THREE from './three.module.js';
 import { buildHuman, animateHuman } from './truth-ave-humans.js';
-import { createProceduralMuscleCar } from './truth-ave-musclecar.js';
+import { solo } from './motor-pool.js';
 
 export const MAX_STARS = 5;
 export const LOSE_SEC = 18;      // out of sight this long → one star drops
@@ -21,10 +21,10 @@ const officerLook = () => ({
   top: 0x1c2740, jacket: 0x16203a, legs: 0x141b30, shoes: 0x0b0b0e, hair: null,
 });
 
-/** Cruiser: KCPD black & white with a lightbar. */
+/** Cruiser: a black-and-white four-door with a light bar, push bar and working flashers (motor-pool.js). */
 export function buildCruiser() {
-  // KCPD interceptor: the procedural PBR muscle car in black-and-white with a lightbar
-  return createProceduralMuscleCar({ paintColor: 0x0d0f14, police: true }).root;
+  const g = solo('police', 0x0d0f14); let r = 0, b = 0; const lamp = (red) => ({ set visible(on) { if (red) r = on ? 1.8 : 0; else b = on ? 1.8 : 0; g.userData.flash(r, b); }, get visible() { return (red ? r : b) > 0; } });
+  g.userData.lights = { lr: lamp(true), lb: lamp(false) }; return g;
 }
 
 export class PoliceSystem {
@@ -80,9 +80,9 @@ export class PoliceSystem {
     for (let i = 0; i < 2; i++) {
       const mesh = buildHuman(officerLook()), r = mesh.userData.rig;
       const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.115 * r.s, 0.12 * r.s, 0.07 * r.s, 14), new THREE.MeshStandardMaterial({ color: 0x0f1626 }));
-      cap.position.set(0, 0.13 * r.s, 0); r.head.add(cap);
+      cap.position.set(0, 0.13 * r.s, 0); cap.name = 'police-cap'; r.head.add(cap);
       const badge = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.06, 0.01), new THREE.MeshStandardMaterial({ color: 0xd4af37, metalness: 0.9, roughness: 0.3 }));
-      badge.position.set(-0.08, 0.12, 0.16); r.chestJ.add(badge);
+      badge.position.set(-0.08, 0.12, 0.16); badge.name = 'police-badge'; r.chestJ.add(badge);
       const side = i ? 1 : -1, x = u.x + Math.cos(u.yaw) * 1.4 * side, z = u.z - Math.sin(u.yaw) * 1.4 * side;
       mesh.position.set(x, 0, z); this.scene.add(mesh);
       u.officers.push({ mesh, x, z, taserCd: 1.5 + Math.random() * 2 });
@@ -136,7 +136,6 @@ export class PoliceSystem {
         if (d < 16 && !chaseCar) this._bailOut(u);
       }
       u.car.position.set(u.x, 0.023, u.z); u.car.rotation.y = u.yaw;
-      for (const w of u.car.userData.wheels) w.rotation.x += u.v * dt / 0.36;
       u.col.minX = u.x - 1.2; u.col.maxX = u.x + 1.2; u.col.minZ = u.z - 1.2; u.col.maxZ = u.z + 1.2;
       // --- officers on foot ---
       for (const o of u.officers) {

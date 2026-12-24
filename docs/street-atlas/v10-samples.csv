@@ -1,0 +1,2 @@
+city,street_key,street,source_ids,samples,candidate_correct,candidate_blocked,status
+ldn,ldn-savoy_row,Savoy Row,F03CC91A-8AD4-4EAB-BE88-820498852258,10,10,0,OS Open Roads local-road centerline; flat game elevation and approximate width

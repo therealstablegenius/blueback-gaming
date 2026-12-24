@@ -7,10 +7,27 @@
  * Missouri State Highway Patrol troopers sit in the median with radar: 80+ in a 70 and they come after you.
  * Pull off at any town stop for gas and local food, or to drop into that city's Truth Ave.
  */
+import { campaign, dress, sign } from './bb-campaign.js';
 import * as THREE from './three.module.js';
 import { EXITS, STOPS, RIVERS, BILLBOARDS, I70_LENGTH_MI, gpsAtMile } from './i70-exits.js';
+import { gamePointAtMile, gameTangentAtMile } from './i70-route.js';
+import { boardAt, gantryAt, layoutTowns, markerAt, riverStrips, treeStands, treesAt } from './i70-scenery.js';
+import { createTownBuildings } from './i70-buildings.js';
+import { createPlayerCar } from './i70-car.js';
+import { createPlayerBike } from './i70-bike.js';
+import { createFleet } from './i70-fleet.js';
+import { createNightLight } from './i70-light.js';
+import { GROUND as DOWNTOWN, createSkyline } from './i70-skyline.js';
+import { createDowntown } from './i70-downtown.js';
+import { SHADOW, createSunShadow, shades } from './i70-sun.js';
+import { bareOak, seasonFor } from './i70-season.js';
+import { createSnow } from './i70-snow.js';
+import { createBanks, createFlakes } from './i70-snowfall.js';
+import { createTrees } from './i70-trees.js';
+import { createTowers } from './i70-towers.js';
 import { archGeometry } from './stl-landmarks.js';
 import { renderLive, regionForMile } from './live-feeds.js';
+import { AERO, buildAero, aeroModel } from './aero-vehicles.js';
 import { GATEWAYS, CITY_ORDER, CITY_GAME, tripDir, pendingDeparture, arriveCity } from './truth-ave-travel.js';
 import { createCopilot } from './ez-copilot.js';
 import { createJukebox, pickFor, placeForMile } from './bb-music.js';
@@ -28,11 +45,11 @@ const $ = (id) => document.getElementById(id);
 const params = new URLSearchParams(location.search);
 const coarse = matchMedia('(pointer: coarse)').matches;
 
-/* ---------------- road geometry: s = metres from the Kansas line, d = metres right of the centreline (eastbound) */
-const curve = (s) => 70 * Math.sin(s / 950) + 40 * Math.sin(s / 2600 + 1.3) + 18 * Math.sin(s / 410 + 0.4);
-const curveD = (s) => 70 / 950 * Math.cos(s / 950) + 40 / 2600 * Math.cos(s / 2600 + 1.3) + 18 / 410 * Math.cos(s / 410 + 0.4);
-function frame(s) { const dz = curveD(s), n = Math.hypot(1, dz); return { t: new THREE.Vector3(1 / n, 0, dz / n), r: new THREE.Vector3(-dz / n, 0, 1 / n) }; }
-function pos(s, d, y = 0, out = new THREE.Vector3()) { const f = frame(s); return out.set(s, y, curve(s)).addScaledVector(f.r, d); }
+/* ---------------- road geometry: s = compressed route metres from the Kansas line; d = metres right of the MoDOT centerline */
+const center = (s) => gamePointAtMile(s / S, S);
+function frame(s) { const q = gameTangentAtMile(s / S, S), t = new THREE.Vector3(q.x, 0, q.z); return { t, r: new THREE.Vector3(-q.z, 0, q.x) }; }
+const heading = (s) => { const t = frame(s).t; return Math.atan2(t.z, t.x); }; // angle of the road from +x (east) toward +z (south)
+function pos(s, d, y = 0, out = new THREE.Vector3()) { const c = center(s), f = frame(s); return out.set(c.x, y, c.z).addScaledVector(f.r, d); }
 const MED = 6.5, EDGE = 17.5, LANE_IN = 9.35, LANE_OUT = 13.05;
 
 /* ---------------- renderer / scene */
@@ -41,14 +58,17 @@ renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2)); renderer.outputColor
 renderer.toneMapping = THREE.ACESFilmicToneMapping; $('stage').appendChild(renderer.domElement);
 const scene = new THREE.Scene(), camera = new THREE.PerspectiveCamera(68, 16 / 9, 0.3, 2600);
 const hour = (() => { const t = window.__bbTime ? new Date(window.__bbTime) : new Date(); return kcClock(t).hours; })(); // the clock in Kansas City
+const SEASON = seasonFor(kcClock(window.__bbTime ? new Date(window.__bbTime) : new Date()).date, params.get('season')); // trees and grass by the Kansas City date (i70-season.js)
 const NIGHT = params.get('night') === '1' || (params.get('night') !== '0' && (hour < 6.5 || hour > 18.5));
 const SKY = new THREE.Color(NIGHT ? 0x0b1020 : 0x9cc4e4); scene.background = SKY; scene.fog = new THREE.Fog(SKY, 180, NIGHT ? 900 : 1500);
 // Diffuse moon/sky and ground bounce: retain night contrast without crushing dark surfaces.
-scene.add(new THREE.HemisphereLight(NIGHT ? 0x9aacc8 : 0xdfefff, NIGHT ? 0x414650 : 0x56603a, NIGHT ? 0.85 : 1.1));
+const fill = new THREE.HemisphereLight(NIGHT ? 0x9aacc8 : 0xdfefff, NIGHT ? 0x414650 : 0x56603a, NIGHT ? 0.85 : 1.1); scene.add(fill);
 const sun = new THREE.DirectionalLight(NIGHT ? 0xb5c6e5 : 0xfff2d8, NIGHT ? 0.55 : 2.0); sun.position.set(-300, 500, 200); scene.add(sun); scene.add(sun.target);
+const sunShadow = createSunShadow({ THREE, renderer, sun }); // off until the high-graphics look is on, by day (loadKit)
 
 /* ---------------- ground + road */
-const ground = new THREE.Mesh(new THREE.PlaneGeometry(6000, 6000), new THREE.MeshStandardMaterial({ color: NIGHT ? 0x1c2a18 : 0x5d7a3a, roughness: 1 }));
+// The ground is cut into 125 m squares: as two 6 km triangles its depth was so coarse that it could draw over the road.
+const ground = new THREE.Mesh(new THREE.PlaneGeometry(6000, 6000, 48, 48), new THREE.MeshStandardMaterial({ color: SEASON.ground[NIGHT ? 1 : 0], roughness: 1 }));
 ground.rotation.x = -Math.PI / 2; ground.position.y = -0.05; scene.add(ground);
 function roadTexture() {
   const c = document.createElement('canvas'); c.width = 256; c.height = 512; const g = c.getContext('2d');
@@ -61,8 +81,10 @@ function roadTexture() {
   const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; t.colorSpace = THREE.SRGBColorSpace; return t;
 }
 const asphalt = new THREE.MeshStandardMaterial({ map: roadTexture(), roughness: NIGHT ? 0.55 : 0.85, side: THREE.DoubleSide });
+if (NIGHT) { asphalt.color.setScalar(1.3); asphalt.emissive.setRGB(0.009, 0.0095, 0.0115); } // moonlit enough to tell the road from the grass; the road kit has its own surface
+const roads = []; // the original ribbons; the high-graphics road kit hides them once it has loaded
 function buildRoad() {
-  const step = 6, n = Math.ceil((L + 400) / step), p = new THREE.Vector3();
+  const step = 2, n = Math.ceil((L + 400) / step), p = new THREE.Vector3();
   for (const side of [1, -1]) {
     const verts = new Float32Array((n + 1) * 2 * 3), uvs = new Float32Array((n + 1) * 2 * 2), idx = [];
     for (let i = 0; i <= n; i++) {
@@ -73,7 +95,7 @@ function buildRoad() {
       if (i < n) { const a = i * 2; side > 0 ? idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3) : idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
     }
     const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(verts, 3)); geo.setAttribute('uv', new THREE.BufferAttribute(uvs, 2)); geo.setIndex(idx); geo.computeVertexNormals();
-    scene.add(new THREE.Mesh(geo, asphalt));
+    const ribbon = new THREE.Mesh(geo, asphalt); scene.add(ribbon); roads.push(ribbon);
   }
 }
 buildRoad();
@@ -89,19 +111,19 @@ function textCanvas(lines, w, h, bg, fg, border) {
 const postMat = new THREE.MeshStandardMaterial({ color: 0x9aa1a8, metalness: 0.6, roughness: 0.45 });
 function orient(obj, s, dir) { const f = frame(s).t; obj.rotation.y = Math.atan2(f.x * dir, f.z * dir); }
 
-// Exit gantries over the lanes (built for exits that aren't crowded together, plus every town stop)
+// Exit gantries over the lanes: every town stop, plus exits at least 0.45 mi (25 m here) from the last sign and from any stop's sign
 const signExits = []; let lastMile = -9;
-for (const e of EXITS) { const stop = STOPS.find((t) => t.exit === e[1]); if (stop || e[0] - lastMile >= 0.45) { signExits.push(e); lastMile = e[0]; } }
+for (const e of EXITS) { const stop = STOPS.find((t) => t.exit === e[1]), room = e[0] - lastMile >= 0.45 && !STOPS.some((t) => Math.abs(t.mile - e[0]) < 0.45); if (stop || room) { signExits.push(e); lastMile = e[0]; } }
 const gantries = [];
 for (const [mile, exit, dest] of signExits) for (const dir of [1, -1]) {
-  const s = mile * S - dir * 0.35 * S, g = new THREE.Group();
+  const s = gantryAt(mile, dir), g = new THREE.Group();
   const stop = STOPS.find((t) => t.exit === exit);
   const panel = new THREE.Mesh(new THREE.PlaneGeometry(9, 3.2), new THREE.MeshBasicMaterial({ map: textCanvas([[`EXIT ${exit}`, 40, 34, '#ffffff'], [dest, 44, 92], [stop ? '★ STOP: ' + stop.town : (dir > 0 ? 'I-70 EAST' : 'I-70 WEST'), 30, 150, stop ? '#ffe28a' : '#d8f0dc']], 512, 182, '#0b6b3a', '#ffffff', '#ffffff'), fog: true }));
   panel.position.set(0, 7.2, 0); g.add(panel);
   const back = panel.clone(); back.material = new THREE.MeshStandardMaterial({ color: 0x5a6068 }); back.rotation.y = Math.PI; back.position.z = -0.05; g.add(back);
   for (const x of [-5.6, 5.6]) { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.22, 8.8, 8), postMat); p.position.set(x, 4.4, 0); g.add(p); }
   const beam = new THREE.Mesh(new THREE.BoxGeometry(11.5, 0.3, 0.3), postMat); beam.position.set(0, 8.9, 0); g.add(beam);
-  pos(s, dir * 12, 0, g.position); orient(g, s, -dir); g.visible = false; scene.add(g); gantries.push({ g, s });
+  pos(s, dir * 12, 0, g.position); orient(g, s, -dir); g.visible = false; scene.add(g); gantries.push({ g, s, panel });
 }
 // Mile markers: a small green post every mile, both directions
 const markers = [];
@@ -109,40 +131,34 @@ for (let m = 1; m <= Math.floor(I70_LENGTH_MI); m++) for (const dir of [1, -1]) 
   const s = m * S, g = new THREE.Group();
   const plate = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 1.5), new THREE.MeshBasicMaterial({ map: null, fog: true })); plate.position.y = 1.9; g.add(plate);
   const post = new THREE.Mesh(new THREE.BoxGeometry(0.08, 1.4, 0.08), postMat); post.position.y = 0.7; g.add(post);
-  pos(s, dir * 18.6, 0, g.position); orient(g, s, -dir); g.visible = false; scene.add(g); markers.push({ g, plate, s, m });
+  pos(s, dir * markerAt(m, dir), 0, g.position); orient(g, s, -dir); g.visible = false; scene.add(g); markers.push({ g, plate, s, m });
 }
 const markerTex = new Map();
 const markerTexture = (m) => { if (!markerTex.has(m)) markerTex.set(m, textCanvas([['MILE', 22, 34], [String(m), 54, 92]], 96, 160, '#0b6b3a', '#ffffff', '#ffffff')); return markerTex.get(m); };
 
-// Towns: water tower with the town name + a few buildings at each stop
-const brickMat = new THREE.MeshStandardMaterial({ color: 0x8a4a3a, roughness: 0.9 }), metalMat = new THREE.MeshStandardMaterial({ color: 0xbfc6cc, metalness: 0.5, roughness: 0.4 });
-const towns = STOPS.map((t) => {
-  const s = t.mile * S, g = new THREE.Group(), side = t.city === 'kc' || t.city === 'stl' ? 1 : (Math.round(t.mile) % 2 ? 1 : -1);
-  const tank = new THREE.Mesh(new THREE.SphereGeometry(5, 18, 12), metalMat); tank.position.y = 24; g.add(tank);
-  for (let k = 0; k < 4; k++) { const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.3, 21, 6), metalMat); const a = k * Math.PI / 2 + 0.785; leg.position.set(Math.cos(a) * 3.2, 10.5, Math.sin(a) * 3.2); g.add(leg); }
-  const name = new THREE.Sprite(new THREE.SpriteMaterial({ map: textCanvas([[t.town.split(' (')[0].split(' · ')[0], 64, 64, '#12305a']], 512, 128, 'rgba(255,255,255,0.92)', '#12305a'), fog: true }));
-  name.scale.set(16, 4, 1); name.position.y = 24; g.add(name);
-  for (let k = 0; k < 6; k++) { const w = 10 + (k * 7) % 12, h = 5 + (k * 5) % 9; const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, 12), brickMat); b.position.set(-40 + k * 18, h / 2, 26 + (k % 2) * 16); g.add(b); }
-  pos(s, side * 70, 0, g.position); orient(g, s, side); scene.add(g);
-  return { ...t, s, g };
-});
 // Rivers + bridges
 for (const r of RIVERS) {
   const s = r.mile * S, w = 120;
   const water = new THREE.Mesh(new THREE.PlaneGeometry(w, 2400), new THREE.MeshStandardMaterial({ color: 0x4b5a52, roughness: 0.15, metalness: 0.2 }));
-  water.rotation.x = -Math.PI / 2; pos(s, 0, -0.01, water.position); water.rotation.z = Math.atan2(curveD(s), 1); scene.add(water);
+  water.rotation.x = -Math.PI / 2; pos(s, 0, -0.01, water.position); water.rotation.z = -heading(s); scene.add(water);
   for (const side of [1, -1]) for (let k = -5; k <= 5; k++) { const truss = new THREE.Mesh(new THREE.BoxGeometry(11, 4, 0.3), new THREE.MeshStandardMaterial({ color: 0x3f6f8f, metalness: 0.6, roughness: 0.4 })); pos(s + k * 11, side * (EDGE + 0.4), 2, truss.position); orient(truss, s, 1); truss.rotation.y += Math.PI / 2; scene.add(truss); }
   const sign = new THREE.Sprite(new THREE.SpriteMaterial({ map: textCanvas([[r.name, 40, 48, '#ffffff']], 512, 96, 'rgba(15,40,70,0.85)', '#fff'), fog: true })); sign.scale.set(18, 3.4, 1); pos(s - 70, 22, 6, sign.position); scene.add(sign);
 }
 // Billboards every ~3 miles, alternating sides
-const boards = [];
+const boards = [], standing = []; // standing: footprints the towns keep out of
 for (let m = 4, i = 0; m < I70_LENGTH_MI - 2; m += 2.9, i++) {
-  const s = m * S, side = i % 2 ? 1 : -1, g = new THREE.Group();
+  const { s, side, off, footprint } = boardAt(m, i % 2 ? 1 : -1, 34, 14), g = new THREE.Group(); standing.push(footprint);
   const face = new THREE.Mesh(new THREE.PlaneGeometry(14, 4.6), new THREE.MeshStandardMaterial({ map: textCanvas([[BILLBOARDS[i % BILLBOARDS.length], 46, 72]], 512, 168, ['#f5b942', '#111827', '#b91c1c', '#0f766e'][i % 4], i % 4 === 0 ? '#111' : '#fff', null), emissive: 0xffffff, emissiveIntensity: NIGHT ? 0.25 : 0, emissiveMap: null }));
   face.material.emissiveMap = face.material.map; face.position.y = 7; g.add(face);
   for (const x of [-4, 4]) { const p = new THREE.Mesh(new THREE.BoxGeometry(0.3, 7, 0.3), new THREE.MeshStandardMaterial({ color: 0x5b4636 })); p.position.set(x, 3.5, -0.2); g.add(p); }
-  pos(s, side * 34, 0, g.position); orient(g, s, side > 0 ? -1 : 1); g.rotation.y += side * 0.5; g.visible = false; scene.add(g); boards.push({ g, s });
+  pos(s, side * off, 0, g.position); orient(g, s, side > 0 ? -1 : 1); g.rotation.y += side * 0.5; g.visible = false; scene.add(g); boards.push({ g, s, face });
 }
+// Campaign boards, one about every 15 miles, halfway between the painted ones
+for (let k = 0, m = 5.45; m < I70_LENGTH_MI - 2; m += 14.5, k++) {
+  const { s, side, off, footprint } = boardAt(m, k % 2 ? 1 : -1, 36, 13), g = sign({ kind: k % 3 === 1 ? 'screen' : 'board', w: 13, up: 4.5, k, both: true, reach: 300 }); standing.push(footprint);
+  pos(s, side * off, 0, g.position); orient(g, s, side > 0 ? -1 : 1); g.rotation.y += side * 0.5; g.visible = false; scene.add(g); boards.push({ g, s });
+}
+campaign.camera = camera;
 // Photoreal roadside boards (spec 10 follow-on, Howard 2026-12-20: "put it in the game, make it look real").
 // Real photographs on big boards at real miles, riding the same boards[] visibility system as the
 // painted billboards. Fail-safe by construction: dynamic import + try/catch, placeholder face until
@@ -157,11 +173,11 @@ try {
       { mile: 193, side: 1, mod: './photo-i70-weigh.js' },     // Warrenton weigh station
     ];
     for (const pb of PHOTO_BOARDS) {
-      const s = pb.mile * S, g = new THREE.Group();
+      const { s, off, footprint } = boardAt(pb.mile, pb.side, 36, 17), g = new THREE.Group(); standing.push(footprint);
       const mt = new THREE.MeshStandardMaterial({ color: 0x191512, roughness: 0.55, emissive: 0xffffff, emissiveIntensity: NIGHT ? 0.18 : 0 });
       const face = new THREE.Mesh(new THREE.PlaneGeometry(17, 9.56), mt); face.position.y = 8.4; g.add(face);
       for (const x of [-6, 6]) { const p = new THREE.Mesh(new THREE.BoxGeometry(0.35, 8.4, 0.35), new THREE.MeshStandardMaterial({ color: 0x4a3826 })); p.position.set(x, 4.2, -0.25); g.add(p); }
-      pos(s, pb.side * 36, 0, g.position); orient(g, s, pb.side > 0 ? -1 : 1); g.rotation.y += pb.side * 0.5; g.visible = false; scene.add(g); boards.push({ g, s });
+      pos(s, pb.side * off, 0, g.position); orient(g, s, pb.side > 0 ? -1 : 1); g.rotation.y += pb.side * 0.5; g.visible = false; scene.add(g); boards.push({ g, s });
       import(pb.mod).then((m) => {
         if (typeof m.default !== 'string') return;
         new THREE.TextureLoader().load(m.default, (t) => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; mt.map = t; mt.emissiveMap = t; mt.color.set(0xffffff); mt.needsUpdate = true; });
@@ -169,27 +185,37 @@ try {
     }
   }
 } catch { /* decoration only */ }
-// Trees: one instanced forest that follows you
-const TREES = 700, treeGeo = new THREE.ConeGeometry(2.4, 7, 6); treeGeo.translate(0, 3.5, 0);
-const trees = new THREE.InstancedMesh(treeGeo, new THREE.MeshStandardMaterial({ color: NIGHT ? 0x16301a : 0x2f5a2a, roughness: 1 }), TREES); scene.add(trees);
+// Towns: water tower with the town name + six buildings (i70-buildings.js) at each stop, clear of every stretch of road, the water, the boards and the kit's guide sign
+standing.push({ ...pos((4.42 - 1) * S, 26.1), yaw: 0, w: 8, d: 8 });
+for (const r of RIVERS) standing.push(...riverStrips(r.mile * S, 60)); standing.push(...riverStrips(L + 150, 130));
+const sites = layoutTowns(STOPS, standing);
+const towns = STOPS.map((t, i) => {
+  const { s, side, off } = sites[i], g = new THREE.Group();
+  pos(s, side * off, 0, g.position); orient(g, s, side); scene.add(g);
+  return { ...t, s, g };
+});
+const townBuildings = createTownBuildings({ THREE, NIGHT, sites, stops: STOPS, groups: towns.map((t) => t.g), small: coarse || params.has('touch'), anisotropy: Math.min(8, renderer.capabilities.getMaxAnisotropy()) });
+const towers = createTowers({ THREE, NIGHT, stops: STOPS, groups: towns.map((t) => t.g), small: coarse || params.has('touch'), anisotropy: Math.min(8, renderer.capabilities.getMaxAnisotropy()) }); // i70-towers.js
+// Trees: oaks and cedars (i70-trees.js) in a forest that follows you
+const TREES = 700, trees = createTrees({ THREE, NIGHT, oak: SEASON.name === 'winter' ? bareOak(renderer.getContext().getContextAttributes().antialias) : SEASON.oak, scene, small: coarse || params.has('touch'), max: TREES });
+const grove = new Map(); // trees of each 40 m stretch, worked out once
 let treeTile = -1;
 function updateTrees(s) {
   const tile = Math.floor(s / 40); if (tile === treeTile) return; treeTile = tile;
-  const m = new THREE.Matrix4(), p = new THREE.Vector3(), q = new THREE.Quaternion(), sc = new THREE.Vector3();
-  let n = 0;
-  for (let k = tile - 35; k <= tile + 35 && n < TREES; k++) for (let j = 0; j < 10 && n < TREES; j++) {
-    const h = Math.abs(Math.sin(k * 12.9898 + j * 78.233) * 43758.5453) % 1, h2 = Math.abs(Math.sin(k * 3.7 + j * 9.1) * 1234.5) % 1;
-    const d = (h < 0.5 ? -1 : 1) * (28 + h2 * 160); if (Math.abs(d) < 26) continue;
-    pos(k * 40 + h2 * 40, d, 0, p); const k2 = 0.7 + h * 0.9; sc.set(k2, k2, k2); m.compose(p, q, sc); trees.setMatrixAt(n++, m);
+  const list = tile < 35 ? [...downtown.trees] : [];
+  for (let k = tile - 35; k <= tile + 35; k++) {
+    if (!grove.has(k)) grove.set(k, treesAt(k).filter((t) => treeStands(t, sites, standing) && treeStands(t, [], [DOWNTOWN])));
+    for (const t of grove.get(k)) if (list.length < TREES) list.push(t);
   }
-  trees.count = n; trees.instanceMatrix.needsUpdate = true;
+  const { x, z } = pos(s, 0); trees.plant(list, (t) => (t.x - x) ** 2 + (t.z - z) ** 2 < 170 ** 2);
 }
 // Kansas City skyline at the start, the Gateway Arch at the end
-{ const glass = new THREE.MeshStandardMaterial({ color: 0x5b6b7e, metalness: 0.6, roughness: 0.3, emissive: NIGHT ? 0x223355 : 0, emissiveIntensity: 0.6 });
-  [[40, -140, 22, 120], [90, -180, 18, 80], [140, -150, 26, 160], [200, -210, 20, 95], [260, -160, 16, 70], [120, -260, 30, 130]].forEach(([s, d, w, h]) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, w), glass); pos(s, d, h / 2, b.position); scene.add(b); });
+const skyline = createSkyline({ THREE, NIGHT, scene, small: coarse || params.has('touch'), anisotropy: Math.min(8, renderer.capabilities.getMaxAnisotropy()) }); // i70-skyline.js
+const downtown = createDowntown({ THREE, NIGHT, scene, lawn: SEASON.lawn, small: coarse || params.has('touch'), anisotropy: Math.min(8, renderer.capabilities.getMaxAnisotropy()) }); // the streets it stands on (i70-downtown.js)
+{
   const kc = new THREE.Sprite(new THREE.SpriteMaterial({ map: textCanvas([['KANSAS CITY', 64, 64, '#f5b942']], 512, 128, 'rgba(10,12,20,0.7)', '#f5b942'), fog: false })); kc.scale.set(40, 10, 1); pos(150, -160, 175, kc.position); scene.add(kc);
   const { geometry } = archGeometry(120), arch = new THREE.Mesh(geometry, new THREE.MeshStandardMaterial({ color: 0xdfe5ec, metalness: 0.8, roughness: 0.25, emissive: NIGHT ? 0x2a2a30 : 0, fog: false }));
-  pos(L + 420, 160, 0, arch.position); arch.rotation.y = Math.PI / 2 + Math.atan2(curveD(L), 1); scene.add(arch);
+  pos(L + 420, 160, 0, arch.position); arch.rotation.y = Math.PI / 2 - heading(L); scene.add(arch);
   const stl = new THREE.Sprite(new THREE.SpriteMaterial({ map: textCanvas([['ST. LOUIS', 64, 64, '#9fe8ff']], 512, 128, 'rgba(10,12,20,0.7)', '#9fe8ff'), fog: false })); stl.scale.set(40, 10, 1); pos(L + 380, 60, 215, stl.position); scene.add(stl);
   const miss = new THREE.Mesh(new THREE.PlaneGeometry(260, 3000), new THREE.MeshStandardMaterial({ color: 0x46564e, roughness: 0.15, metalness: 0.2 })); miss.rotation.x = -Math.PI / 2; pos(L + 150, 0, -0.01, miss.position); scene.add(miss);
 }
@@ -211,29 +237,22 @@ function addPlayerHeadlamp(vehicle, bike) {
   beam.target.position.set(0, 0.04, front + 25);
   vehicle.add(beam, beam.target);
 }
-function makeCar(color, trooper = false) {
+// The player's own block car. Its looks are replaced (i70-car.js), but it is still made: see start().
+function makeCar(color) {
   const g = new THREE.Group(), paint = new THREE.MeshStandardMaterial({ color, metalness: 0.55, roughness: 0.35 });
   const body = new THREE.Mesh(new THREE.BoxGeometry(1.9, 0.7, 4.6), paint); body.position.y = 0.65; g.add(body);
-  const cab = new THREE.Mesh(new THREE.BoxGeometry(1.66, 0.6, 2.3), trooper ? new THREE.MeshStandardMaterial({ color: 0xe9edf2, metalness: 0.4, roughness: 0.35 }) : new THREE.MeshStandardMaterial({ color: 0x1a1f26, metalness: 0.3, roughness: 0.1 }));
+  const cab = new THREE.Mesh(new THREE.BoxGeometry(1.66, 0.6, 2.3), new THREE.MeshStandardMaterial({ color: 0x1a1f26, metalness: 0.3, roughness: 0.1 }));
   cab.position.set(0, 1.28, -0.2); g.add(cab);
   for (const [x, z] of [[-0.95, 1.45], [0.95, 1.45], [-0.95, -1.45], [0.95, -1.45]]) { const w = wheel(); w.position.set(x, 0.38, z); g.add(w); }
   lights(g, -2.31, 2.31, 0.62, 0.75);
-  if (trooper) {
-    const red = new THREE.MeshStandardMaterial({ color: 0x400000, emissive: 0xff1a1a, emissiveIntensity: 0 }), blue = new THREE.MeshStandardMaterial({ color: 0x000a40, emissive: 0x2050ff, emissiveIntensity: 0 });
-    const r = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.16, 0.3), red); r.position.set(-0.36, 1.66, -0.2); g.add(r);
-    const b = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.16, 0.3), blue); b.position.set(0.36, 1.66, -0.2); g.add(b);
-    g.userData.bar = { red, blue };
-    const tag = new THREE.Sprite(new THREE.SpriteMaterial({ map: textCanvas([['STATE TROOPER', 40, 48, '#ffd27a']], 384, 96, 'rgba(10,20,40,0.85)', '#fff'), fog: true })); tag.scale.set(3.6, 0.9, 1); tag.position.y = 2.4; g.add(tag);
-  }
   return g;
 }
-function makeSemi(color) {
-  const g = new THREE.Group();
-  const cab = new THREE.Mesh(new THREE.BoxGeometry(2.5, 3, 2.8), new THREE.MeshStandardMaterial({ color, metalness: 0.5, roughness: 0.4 })); cab.position.set(0, 1.9, 6.6); g.add(cab);
-  const trailer = new THREE.Mesh(new THREE.BoxGeometry(2.6, 3.7, 12.5), new THREE.MeshStandardMaterial({ color: 0xe8e8e8, roughness: 0.6 })); trailer.position.set(0, 2.35, -0.6); g.add(trailer);
-  for (const z of [7, 5, -4.6, -6]) for (const x of [-1.1, 1.1]) { const w = wheel(0.5, 0.4); w.position.set(x, 0.5, z); g.add(w); }
-  lights(g, -6.9, 8.0, 1.0, 0.9);
-  return g;
+// Traffic and troopers: the game moves an empty group; i70-fleet.js draws the vehicle there. bar = the light bar step() flashes.
+let trooperTag = null;
+function makeTrooper() {
+  const g = new THREE.Group(); g.userData.bar = { red: { emissiveIntensity: 0 }, blue: { emissiveIntensity: 0 } };
+  trooperTag ??= new THREE.SpriteMaterial({ map: textCanvas([['STATE TROOPER', 40, 48, '#ffd27a']], 384, 96, 'rgba(10,20,40,0.85)', '#fff'), fog: true });
+  const tag = new THREE.Sprite(trooperTag); tag.scale.set(3.6, 0.9, 1); tag.position.y = 2.4; g.add(tag); return g;
 }
 function makeBike(color) {
   const g = new THREE.Group(), paint = new THREE.MeshStandardMaterial({ color, metalness: 0.6, roughness: 0.3 });
@@ -245,6 +264,8 @@ function makeBike(color) {
   lights(g, -1.1, 1.05, 0.05, 0.9);
   return g;
 }
+const playerCar = createPlayerCar({ THREE, NIGHT }); // the muscle car's looks (i70-car.js), made once here
+const playerBike = createPlayerBike({ THREE, NIGHT }); // and the motorcycle's (i70-bike.js)
 
 /* ---------------- state */
 const stopAt = (exit) => STOPS.find((t) => t.exit === exit);
@@ -296,7 +317,7 @@ function input() {
 
 /* ---------------- traffic + troopers */
 const traffic = [], COLORS = [0x9b1c1c, 0x1f3a8a, 0xd9dbe0, 0x2f3b2f, 0x6b6f76, 0x111418, 0xb45309, 0x0f766e];
-for (let i = 0; i < 34; i++) { const semi = i % 4 === 0, mesh = semi ? makeSemi(COLORS[i % COLORS.length]) : makeCar(COLORS[i % COLORS.length]); scene.add(mesh); traffic.push({ mesh, semi, len: semi ? 15 : 4.6, dir: i % 2 ? 1 : -1, r: 0, s: 0, v: 0, on: false }); }
+for (let i = 0; i < 34; i++) { const semi = i % 4 === 0, mesh = new THREE.Group(); if (i % 8 === 0) dress(mesh, { w: 9.8, half: 1.28, y: 2.72, z: -1.775, k: i / 8 }); /* fits i70-fleet.js's box trailer */ scene.add(mesh); traffic.push({ mesh, semi, len: semi ? 15 : 4.6, dir: i % 2 ? 1 : -1, r: 0, s: 0, v: 0, on: false }); }
 function spawn(c, ps, far) {
   c.dir = Math.random() < 0.55 ? st.dir : -st.dir; c.r = Math.random() < 0.6 ? LANE_OUT : LANE_IN; if (c.semi) c.r = LANE_OUT;
   c.v = c.semi ? 24 + Math.random() * 4 : 27 + Math.random() * 7;
@@ -306,7 +327,10 @@ function spawn(c, ps, far) {
   c.mesh.visible = c.on;
 }
 const TROOPER_MILES = [9.5, 23, 41.5, 56, 72.5, 90.5, 108, 121.5, 137.5, 152, 168.5, 186, 201.5, 215.5, 233.5, 243.5];
-const troopers = TROOPER_MILES.map((m, i) => { const mesh = makeCar(0x13233f, true); scene.add(mesh); return { mesh, home: m * S, s: m * S, r: 3.6, dir: i % 2 ? 1 : -1, v: 0, state: 'parked' }; });
+const troopers = TROOPER_MILES.map((m, i) => { const mesh = makeTrooper(); scene.add(mesh); return { mesh, home: m * S, s: m * S, r: 3.6, dir: i % 2 ? 1 : -1, v: 0, state: 'parked' }; });
+const nightLight = NIGHT ? createNightLight({ THREE, scene, max: traffic.length + troopers.length, small: coarse || params.has('touch') }) : null; nightLight?.towns(sites, towns.map((t) => t.g));
+const fleet = createFleet({ THREE, NIGHT, scene, traffic, troopers, colors: COLORS, sun: sunShadow, glow: nightLight && { light: nightLight, time: () => st.time, own(light) { if (player && !kit) light.ahead(player.matrixWorld, st.veh === 'bike' ? 1.05 : 2.31); if (player && !st.model) { const bike = st.veh === 'bike'; light.own(player.matrixWorld, bike ? -1 : -2.35, (bike ? playerBike : playerCar).braking, bike); } } } }); // what they look like (i70-fleet.js)
+scene.onBeforeRender = (_r, _s, cam) => fleet.update(cam); // whatever camera draws, just before it draws
 
 /* ---------------- audio: engine, radar detector, siren */
 let ac = null, eng = null, engGain = null, sirenOsc = null, sirenGain = null;
@@ -339,22 +363,25 @@ function tripMode(from, to) {
     intro: `I-70 ${dir > 0 ? 'EAST' : 'WEST'} out of ${g0.name}. ${g1.name} is Exit ${g1.exit}${g1.spur ? `, then ${g1.spur}` : ''} — ★ STOP signs mark it. ${Math.round(Math.abs(g1.mile - g0.mile))} miles; stops for ${TRIP_FOOD[to] ? 'gas and food' : 'gas'} on the way.` };
 }
 let playerColor = 0xf5b942, rideIn = null;
-function rideOut() { return { veh: st.veh, color: playerColor, hp: Math.max(25, Math.round(100 - st.dmg)), heat: st.fled ? 1 : 0 }; }
+function rideOut() { return { veh: st.veh, ...(st.model ? { model: st.model } : {}), color: playerColor, hp: Math.max(25, Math.round(100 - st.dmg)), heat: st.fled ? 1 : 0 }; }
 function startTrip(from, to, ride = {}) {
   MODES.trip = tripMode(from, to); rideIn = ride;
   playerColor = Number.isFinite(ride.color) ? ride.color : 0xf5b942;
   RADAR = ride.heat > 0 ? 33.53 /* 75 mph */ : 35.76;
-  start('trip', ride.veh === 'bike' ? 'bike' : 'car');
+  start('trip', aeroModel(ride.model) ? ride.model : ride.veh === 'bike' ? 'bike' : 'car');
   if (Number.isFinite(ride.hp)) st.dmg = Math.max(0, Math.min(70, 100 - ride.hp));
   if (ride.heat > 0) setTimeout(() => toast(`Police radioed the Highway Patrol from ${GATEWAYS[from].name} — radar trips at 75 today.`, 4500), 6800);
 }
 function start(mode, veh) {
-  audioInit(); if (!jukebox) jukebox = createJukebox(); jukebox.warmUp(); st.musicPlace = null; st.mode = mode; st.veh = veh; const M = MODES[mode];
+  audioInit(); if (!jukebox) jukebox = createJukebox(); jukebox.warmUp(); st.musicPlace = null; st.mode = mode; st.model = aeroModel(veh) ? veh : null; veh = st.veh = st.model ? AERO[veh].family : veh; const M = MODES[mode];
   if (mode !== 'trip') { RADAR = 35.76; playerColor = 0xf5b942; rideIn = null; }
   st.fled = false; st.fledAny = false;
   Object.assign(st, { phase: 'drive', dir: M.dir, s: M.startMile * S, r: LANE_OUT, lv: 0, v: 0, fuel: 100, dmg: 0, time: 0, tickets: 0, crashes: 0, stops: 0, leg: 'out', carrying: null, warm: 0, chase: null, pulled: 0 });
   if (player) scene.remove(player);
-  player = veh === 'bike' ? makeBike(playerColor) : makeCar(playerColor);
+  player = st.model ? buildAero(st.model, rideIn ? playerColor : undefined) : veh === 'bike' ? makeBike(playerColor) : makeCar(playerColor);
+  // The block car is still made first: every three.js object takes numbers from Math.random, so skipping it would deal different traffic.
+  if (!st.model && veh === 'car') playerCar.dress(player, playerColor);
+  if (!st.model && veh === 'bike') playerBike.dress(player, playerColor); // the block bike likewise
   if (NIGHT) addPlayerHeadlamp(player, veh === 'bike');
   scene.add(player);
   traffic.forEach((c) => spawn(c, st.s, false)); troopers.forEach((t) => Object.assign(t, { s: t.home, v: 0, state: 'parked' }));
@@ -389,7 +416,7 @@ function openStop(t) {
 }
 function arrive(goal) {
   const M = MODES[st.mode]; st.carrying = M.carry; beep(880, 0.15); beep(1320, 0.2);
-  const tOut = st.time, key = st.mode + '-' + st.veh;
+  const tOut = st.time, key = st.mode + '-' + (st.model || st.veh);
   st.best[key] = Math.min(st.best[key] || 1e9, tOut); try { localStorage.setItem('bb-i70-best', JSON.stringify(st.best)); } catch { /* */ }
   $('i70-stop').hidden = true;
   showEnd(M.arrive, `${M.label} — first leg: ${fmtT(tOut)} · ${st.tickets} ticket${st.tickets === 1 ? '' : 's'} · ${st.crashes} crash${st.crashes === 1 ? '' : 'es'} · ${st.stops} stop${st.stops === 1 ? '' : 's'}. You've got ${M.carry}. ${M.kids ? 'The handoff went fine — car seats buckled in.' : ''}`, true);
@@ -440,7 +467,7 @@ function endChase() { if (!st.chase) return; const t = st.chase; t.state = 'retu
 const tmp = new THREE.Vector3(), camPos = new THREE.Vector3(), camLook = new THREE.Vector3();
 let radarBeep = 0;
 function step(dt) {
-  const V = VEH[st.veh], inp = input();
+  const V = st.model ? AERO[st.model].road : VEH[st.veh], inp = input();
   if (st.pulled > 0) { st.pulled -= dt; st.v = Math.max(0, st.v - 25 * dt); if (st.pulled <= 0) { $('i70-pulled').hidden = true; } }
   else {
     const top = st.fuel > 0 ? V.top : 6;
@@ -508,11 +535,14 @@ function step(dt) {
   // place the player
   pos(st.s, pd, 0, player.position);
   const f = frame(st.s).t; const yaw = Math.atan2(f.x * st.dir, f.z * st.dir) - Math.atan2(st.lv, Math.max(st.v, 4)) * 1;
-  player.rotation.set(0, yaw, st.veh === 'bike' ? -st.lv * 0.09 : 0);
+  if (st.model) { player.rotation.set(0, yaw, 0); player.userData.aero.update(dt, { v: st.v, steer: -st.lv * 0.03, brake: st.v < (st.lastV ?? 0) - 6 * dt ? 1 : 0, boost: st.v > 47, ridden: true, turn: -st.lv * 1.1 / Math.max(st.v, 8) }); st.lastV = st.v; }
+  else player.rotation.set(0, yaw, st.veh === 'bike' ? -st.lv * 0.09 : 0);
+  if (!st.model && st.veh === 'car') playerCar.update(dt, st.v, -st.lv * 0.06);
+  if (!st.model && st.veh === 'bike') playerBike.update(dt, st.v);
   if (st.msgT > 0 && (st.msgT -= dt) <= 0) $('i70-toast').hidden = true;
 }
 function crash(c) {
-  const V = VEH[st.veh]; if (st.crashCd > 0) return; st.crashCd = 1.2;
+  const V = st.model ? AERO[st.model].road : VEH[st.veh]; if (st.crashCd > 0) return; st.crashCd = 1.2;
   st.v *= V.crashKeep; st.lv = (st.r > c.r ? 1 : -1) * 6; st.dmg += V.dmg; st.crashes++; beep(120, 0.3, 0.12);
   c.v *= 0.6; c.r += st.r > c.r ? -1.5 : 1.5;
   if (st.dmg >= 100) { st.time += 30; st.dmg = 40; st.v = 0; toast(st.veh === 'bike' ? 'You laid it down. Tow truck and road rash: +30 s.' : 'Totaled. Tow truck to the shoulder: +30 s.', 4200); }
@@ -530,7 +560,7 @@ function hud() {
   const m = mileOf(st.s), n = nextExit(), stop = nextStop();
   $('i70-dir').textContent = st.dir > 0 ? 'I-70 EAST' : 'I-70 WEST';
   $('i70-mile').textContent = `MILE ${m.toFixed(1)}`;
-  { const g = gpsAtMile(m); const el = $('i70-gps'); if (el) el.textContent = `GPS ${g.lat.toFixed(5)}°N ${Math.abs(g.lon).toFixed(5)}°W`; }
+  { const g = gpsAtMile(m); const el = $('i70-gps'); if (el) el.textContent = `GPS · MoDOT ${g.lat.toFixed(5)}°N ${Math.abs(g.lon).toFixed(5)}°W`; }
   $('i70-next').textContent = n ? `NEXT EXIT ${n.e[1]} · ${n.e[2]} · ${n.ahead.toFixed(1)} MI` : 'END OF I-70 IN MISSOURI';
   $('i70-stopnext').textContent = stop ? `★ ${stop.t.town} · EXIT ${stop.t.exit} · ${Math.max(0, stop.ahead).toFixed(1)} MI${stop.ahead < 0.45 ? ' — PRESS E / TAP EXIT' : ''}` : '';
   $('i70-speed').textContent = Math.round(MPH(st.v)); $('i70-speed').classList.toggle('fast', st.v > RADAR);
@@ -545,9 +575,11 @@ function updateWorld() {
   for (const g of gantries) g.g.visible = near(g.s, 1400);
   for (const k of markers) { const v = near(k.s, 900); if (v && !k.plate.material.map) { k.plate.material.map = markerTexture(k.m); k.plate.material.needsUpdate = true; } k.g.visible = v; }
   for (const b of boards) b.g.visible = near(b.s, 1500);
-  updateTrees(st.s);
-  ground.position.set(st.s, -0.05, curve(st.s));
-  sun.position.set(st.s - 300, 500, curve(st.s) + 200); sun.target.position.set(st.s, 0, curve(st.s));
+  updateTrees(st.s); townBuildings.update(center(st.s));
+  const c = center(st.s); ground.position.set(c.x, -0.05, c.z);
+  sun.position.set(c.x - 300, 500, c.z + 200); sun.target.position.set(c.x, 0, c.z);
+  if (sunShadow.on) sunShadow.update(pos(st.s + (player ? st.dir : 1) * SHADOW.ahead, 0));
+  playerCar.shadow.visible = playerBike.shadow.visible = !(player && sunShadow.covers(player.position)); // one shadow each, never two
 }
 function cameraFollow(dt) {
   const f = frame(st.s).t.clone().multiplyScalar(st.dir), bike = st.veh === 'bike';
@@ -579,10 +611,44 @@ function loop(now) {
   else if (player && st.phase !== 'menu') hud();
   if (player) { updateWorld(); cameraFollow(dt); }
   else { const t = now / 1000, s = 2 * S + t * 18; camera.position.copy(pos(s, -24, 7)); camera.lookAt(pos(s + 60, 10, 2)); st.s = s; updateWorld(); }
+  snow.update(dt, kcSky.state.kind, st.phase !== 'menu', { camera, high: renderer.domElement.height, car: NIGHT ? player : null, s: st.s, dir: player ? st.dir : 1 }); if (kit) kitFrame(raw);
   renderer.render(scene, camera);
 }
-const kcSky = createKCSky(THREE, { scene, camera, selfTick: true, mode: 'weather' }); // real Kansas City time and weather (kc-sky.js)
+const kcSky = createKCSky(THREE, { scene, camera, selfTick: true, mode: 'weather', ground: false, flakes: false }); // real Kansas City time and weather (kc-sky.js)
 window.__kcSky = kcSky;
+// Snow on the ground while it snows in Kansas City (i70-snow.js). Looks only.
+const snow = createSnow({ THREE, NIGHT, view: { renderer, scene, camera }, flakes: createFlakes({ THREE, NIGHT, scene, small: coarse || params.has('touch') }), banks: createBanks({ THREE, scene, pos, bare: (s) => s < -190 || s > L + 20 || RIVERS.some((r) => Math.abs(r.mile * S - s) < 64) }), beams: nightLight?.beams.material.color, sky: { colour: SKY, sun, fill }, onChange: () => watch?.skipNext(), surfaces: { field: [ground.material], ribbon: [asphalt], roof: [townBuildings.material, towers.material, skyline.material, downtown.material], tree: [trees.material], vehicle: [fleet.material, playerCar.materials.paint, playerCar.materials.trim, playerCar.materials.glass], post: [postMat], sign: [...gantries, ...markers.map((m) => ({ panel: m.plate })), ...boards].map((o) => (o.panel ?? o.face)?.material).filter(Boolean) } });
 requestAnimationFrame(loop);
+
+/* ---------------- high graphics: the photoreal road kit (i70-kit.js). Looks only; it reads st and never writes it.
+ * Desktops that can take it load it when the page is idle. Phones, slow machines and any failed file keep the look above. */
+let kit = null; const gfx = { tier: 'low', state: 'original', error: null, shadows: 'off' };
+let watch = null; // slowWatch: sustained slow frames after the switch
+function dropKit(why, error = null) { gfx.state = why; gfx.error = error && String(error.message || error); const k = kit; kit = null; townBuildings.setDetail(false); playerCar.setDetail(false); playerBike.setDetail(false); fleet.setDetail(false); trees.setDetail(false); towers.setDetail(false); sunShadow.set(false); snow.undress(); try { k?.dispose(); } catch { /* the original look is already back */ } }
+function kitFrame(raw) {
+  try { kit.update(st, player); } catch (e) { console.warn('I-70 road kit stopped; original look restored.', e.message); return dropKit('failed', e); }
+  if (params.get('quality') === 'high' || !watch.frame(raw)) return; // raw is the real frame time; only dt is capped
+  if (sunShadow.on) { sunShadow.set(false); gfx.shadows = 'too slow'; watch.skipNext(); try { sessionStorage.setItem('bb-i70-sun', 'off'); } catch { /* */ } return; } // first the shadows go, and only then the rest
+  try { sessionStorage.setItem('bb-i70-gfx', 'low'); } catch { /* */ } dropKit('too slow'); // for the rest of this visit
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) watch?.skipNext(); });
+async function loadKit() {
+  if (coarse || params.has('touch') || params.get('quality') === 'low') return;
+  try {
+    let quality = params.get('quality'); try { quality ??= sessionStorage.getItem('bb-i70-gfx'); } catch { /* */ }
+    const { pickTier, loadRoadKit, slowWatch } = await import('./i70-kit.js'), gl = renderer.getContext(), ext = gl.getExtension('WEBGL_debug_renderer_info');
+    gfx.tier = pickTier({ quality, coarse, width: innerWidth, cores: navigator.hardwareConcurrency || 0, memory: navigator.deviceMemory ?? null, saveData: !!navigator.connection?.saveData, maxTexture: renderer.capabilities.maxTextureSize, gpu: String(gl.getParameter(ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER)) });
+    if (gfx.tier !== 'high') return;
+    gfx.state = 'loading';
+    const k = await loadRoadKit({ THREE, renderer, scene, camera, NIGHT, turf: SEASON.turf, pos, center, length: L, scale: S, rivers: RIVERS, legacy: { roads, ground, postMat, panels: [...gantries, ...markers.map((m) => ({ g: m.g, panel: m.plate }))] } });
+    let casts = !NIGHT && params.get('shadows') !== 'off'; try { casts &&= sessionStorage.getItem('bb-i70-sun') !== 'off'; } catch { /* */ } if (casts) for (const o of [...gantries, ...markers, ...boards]) shades(o.g);
+    snow.dress(k.surfaces, k.zenith);
+    try { k.apply(); k.update(st, player); sunShadow.set(casts); const ready = renderer.compileAsync(scene, camera); k.revert(); sunShadow.set(false); await ready; k.apply(); } // shaders compile off to the side, then one switch
+    catch (e) { k.dispose(); throw e; }
+    watch = slowWatch(); kit = k; gfx.state = 'high'; townBuildings.setDetail(true); playerCar.setDetail(true); playerBike.setDetail(true, playerCar.sky); fleet.setDetail(true, playerCar.sky); trees.setDetail(true); towers.setDetail(true);
+    if (casts) { shades(playerCar.root, { open: true }); shades(playerBike.root, { open: true }); sunShadow.set(true); gfx.shadows = 'on'; }
+  } catch (e) { console.warn('I-70 road kit unavailable; original look kept.', e.message); dropKit('failed', e); }
+}
+{ const idle = () => (window.requestIdleCallback ? requestIdleCallback(loadKit, { timeout: 2500 }) : setTimeout(loadKit, 400)); document.readyState === 'complete' ? idle() : addEventListener('load', idle, { once: true }); }
 if (coarse || params.has('touch')) document.body.classList.add('touch');
-window.I70 = { gpsAtMile, st, start, startTrip, rideOut, get radar() { return RADAR; }, MODES, tryExit, openStop, troopers, traffic, frame, pos, S, step: (dt) => step(dt), STOPS, EXITS };
+window.I70 = { season: SEASON.name, nightLight, skyline, downtown, towns, townBuildings, playerCar, playerBike, fleet, trees, towers, gfx, sunShadow, snow, get kit() { return kit; }, gpsAtMile, st, start, startTrip, rideOut, get radar() { return RADAR; }, MODES, tryExit, openStop, troopers, traffic, frame, pos, S, step: (dt) => step(dt), STOPS, EXITS };

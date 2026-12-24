@@ -1,0 +1,1643 @@
+{
+  "method": "manual deterministic animation steps in actual built Chromium WebGL; full RGBA framebuffer FNV-1a hash, no timing claim; identical empty campaign fixture; desktop exact independent pages alternating synchronized one-pixel readback",
+  "results": [
+    {
+      "profile": "mobile",
+      "version": "before",
+      "frames": [
+        {
+          "pose": [
+            0,
+            2.5,
+            0,
+            0
+          ],
+          "buffer": [
+            487,
+            1055
+          ],
+          "rgbaHash": 4110567116,
+          "bodyHash": 2818046412,
+          "triangles": 60830,
+          "calls": 94,
+          "textures": 23,
+          "geometries": 39,
+          "crowd": [
+            14
+          ]
+        },
+        {
+          "pose": [
+            3,
+            -4,
+            -1.5707963267948966,
+            0
+          ],
+          "buffer": [
+            487,
+            1055
+          ],
+          "rgbaHash": 322094499,
+          "bodyHash": 122437001,
+          "triangles": 50604,
+          "calls": 28,
+          "textures": 24,
+          "geometries": 40,
+          "crowd": [
+            23
+          ]
+        },
+        {
+          "pose": [
+            12.1,
+            -4,
+            -1.5707963267948966,
+            0
+          ],
+          "buffer": [
+            487,
+            1055
+          ],
+          "rgbaHash": 266655304,
+          "bodyHash": 122437001,
+          "triangles": 11862,
+          "calls": 57,
+          "textures": 26,
+          "geometries": 73,
+          "crowd": [
+            0
+          ]
+        },
+        {
+          "pose": [
+            0,
+            -403,
+            3.141592653589793,
+            0
+          ],
+          "buffer": [
+            487,
+            1055
+          ],
+          "rgbaHash": 4236670250,
+          "bodyHash": 387803969,
+          "triangles": 55426,
+          "calls": 92,
+          "textures": 26,
+          "geometries": 74,
+          "crowd": [
+            13
+          ]
+        },
+        {
+          "pose": [
+            0,
+            -32,
+            0.7853981633974483,
+            0.6
+          ],
+          "buffer": [
+            487,
+            1055
+          ],
+          "rgbaHash": 3376775954,
+          "bodyHash": 979721067,
+          "triangles": 66080,
+          "calls": 51,
+          "textures": 26,
+          "geometries": 74,
+          "crowd": [
+            24
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "profile": "mobile",
+      "version": "after",
+      "frames": [
+        {
+          "pose": [
+            0,
+            2.5,
+            0,
+            0
+          ],
+          "buffer": [
+            487,
+            1055
+          ],
+          "rgbaHash": 4110567116,
+          "bodyHash": 2818046412,
+          "triangles": 60830,
+          "calls": 94,
+          "textures": 23,
+          "geometries": 39,
+          "crowd": [
+            14
+          ],
+          "pixelDiff": {
+            "changedChannels": 0,
+            "strongChannels": 0,
+            "maxDelta": 0,
+            "meanAbsDelta": 0,
+            "channelCount": 2055140
+          }
+        },
+        {
+          "pose": [
+            3,
+            -4,
+            -1.5707963267948966,
+            0
+          ],
+          "buffer": [
+            487,
+            1055
+          ],
+          "rgbaHash": 322094499,
+          "bodyHash": 122437001,
+          "triangles": 50604,
+          "calls": 28,
+          "textures": 24,
+          "geometries": 40,
+          "crowd": [
+            23
+          ],
+          "pixelDiff": {
+            "changedChannels": 0,
+            "strongChannels": 0,
+            "maxDelta": 0,
+            "meanAbsDelta": 0,
+            "channelCount": 2055140
+          }
+        },
+        {
+          "pose": [
+            12.1,
+            -4,
+            -1.5707963267948966,
+            0
+          ],
+          "buffer": [
+            487,
+            1055
+          ],
+          "rgbaHash": 266655304,
+          "bodyHash": 122437001,
+          "triangles": 11862,
+          "calls": 57,
+          "textures": 26,
+          "geometries": 73,
+          "crowd": [
+            0
+          ],
+          "pixelDiff": {
+            "changedChannels": 0,
+            "strongChannels": 0,
+            "maxDelta": 0,
+            "meanAbsDelta": 0,
+            "channelCount": 2055140
+          }
+        },
+        {
+          "pose": [
+            0,
+            -403,
+            3.141592653589793,
+            0
+          ],
+          "buffer": [
+            487,
+            1055
+          ],
+          "rgbaHash": 4236670250,
+          "bodyHash": 387803969,
+          "triangles": 55426,
+          "calls": 92,
+          "textures": 26,
+          "geometries": 74,
+          "crowd": [
+            13
+          ],
+          "pixelDiff": {
+            "changedChannels": 0,
+            "strongChannels": 0,
+            "maxDelta": 0,
+            "meanAbsDelta": 0,
+            "channelCount": 2055140
+          }
+        },
+        {
+          "pose": [
+            0,
+            -32,
+            0.7853981633974483,
+            0.6
+          ],
+          "buffer": [
+            487,
+            1055
+          ],
+          "rgbaHash": 3376775954,
+          "bodyHash": 979721067,
+          "triangles": 66080,
+          "calls": 51,
+          "textures": 26,
+          "geometries": 74,
+          "crowd": [
+            24
+          ],
+          "pixelDiff": {
+            "changedChannels": 0,
+            "strongChannels": 0,
+            "maxDelta": 0,
+            "meanAbsDelta": 0,
+            "channelCount": 2055140
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "profile": "compact",
+      "version": "before",
+      "frames": [
+        {
+          "pose": [
+            0,
+            2.5,
+            0,
+            0
+          ],
+          "buffer": [
+            320,
+            568
+          ],
+          "rgbaHash": 768421348,
+          "bodyHash": 2818046412,
+          "triangles": 60830,
+          "calls": 94,
+          "textures": 23,
+          "geometries": 39,
+          "crowd": [
+            14
+          ]
+        },
+        {
+          "pose": [
+            3,
+            -4,
+            -1.5707963267948966,
+            0
+          ],
+          "buffer": [
+            320,
+            568
+          ],
+          "rgbaHash": 517535397,
+          "bodyHash": 122437001,
+          "triangles": 50606,
+          "calls": 29,
+          "textures": 25,
+          "geometries": 41,
+          "crowd": [
+            23
+          ]
+        },
+        {
+          "pose": [
+            12.1,
+            -4,
+            -1.5707963267948966,
+            0
+          ],
+          "buffer": [
+            320,
+            568
+          ],
+          "rgbaHash": 730390129,
+          "bodyHash": 122437001,
+          "triangles": 11862,
+          "calls": 57,
+          "textures": 27,
+          "geometries": 74,
+          "crowd": [
+            0
+          ]
+        },
+        {
+          "pose": [
+            0,
+            -403,
+            3.141592653589793,
+            0
+          ],
+          "buffer": [
+            320,
+            568
+          ],
+          "rgbaHash": 1011109128,
+          "bodyHash": 387803969,
+          "triangles": 55430,
+          "calls": 94,
+          "textures": 29,
+          "geometries": 77,
+          "crowd": [
+            13
+          ]
+        },
+        {
+          "pose": [
+            0,
+            -32,
+            0.7853981633974483,
+            0.6
+          ],
+          "buffer": [
+            320,
+            568
+          ],
+          "rgbaHash": 1203618919,
+          "bodyHash": 979721067,
+          "triangles": 66562,
+          "calls": 53,
+          "textures": 29,
+          "geometries": 77,
+          "crowd": [
+            24
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "profile": "compact",
+      "version": "after",
+      "frames": [
+        {
+          "pose": [
+            0,
+            2.5,
+            0,
+            0
+          ],
+          "buffer": [
+            320,
+            568
+          ],
+          "rgbaHash": 768421348,
+          "bodyHash": 2818046412,
+          "triangles": 60830,
+          "calls": 94,
+          "textures": 23,
+          "geometries": 39,
+          "crowd": [
+            14
+          ],
+          "pixelDiff": {
+            "changedChannels": 0,
+            "strongChannels": 0,
+            "maxDelta": 0,
+            "meanAbsDelta": 0,
+            "channelCount": 727040
+          }
+        },
+        {
+          "pose": [
+            3,
+            -4,
+            -1.5707963267948966,
+            0
+          ],
+          "buffer": [
+            320,
+            568
+          ],
+          "rgbaHash": 517535397,
+          "bodyHash": 122437001,
+          "triangles": 50606,
+          "calls": 29,
+          "textures": 25,
+          "geometries": 41,
+          "crowd": [
+            23
+          ],
+          "pixelDiff": {
+            "changedChannels": 0,
+            "strongChannels": 0,
+            "maxDelta": 0,
+            "meanAbsDelta": 0,
+            "channelCount": 727040
+          }
+        },
+        {
+          "pose": [
+            12.1,
+            -4,
+            -1.5707963267948966,
+            0
+          ],
+          "buffer": [
+            320,
+            568
+          ],
+          "rgbaHash": 730390129,
+          "bodyHash": 122437001,
+          "triangles": 11862,
+          "calls": 57,
+          "textures": 27,
+          "geometries": 74,
+          "crowd": [
+            0
+          ],
+          "pixelDiff": {
+            "changedChannels": 0,
+            "strongChannels": 0,
+            "maxDelta": 0,
+            "meanAbsDelta": 0,
+            "channelCount": 727040
+          }
+        },
+        {
+          "pose": [
+            0,
+            -403,
+            3.141592653589793,
+            0
+          ],
+          "buffer": [
+            320,
+            568
+          ],
+          "rgbaHash": 1011109128,
+          "bodyHash": 387803969,
+          "triangles": 55430,
+          "calls": 94,
+          "textures": 29,
+          "geometries": 77,
+          "crowd": [
+            13
+          ],
+          "pixelDiff": {
+            "changedChannels": 0,
+            "strongChannels": 0,
+            "maxDelta": 0,
+            "meanAbsDelta": 0,
+            "channelCount": 727040
+          }
+        },
+        {
+          "pose": [
+            0,
+            -32,
+            0.7853981633974483,
+            0.6
+          ],
+          "buffer": [
+            320,
+            568
+          ],
+          "rgbaHash": 1203618919,
+          "bodyHash": 979721067,
+          "triangles": 66562,
+          "calls": 53,
+          "textures": 29,
+          "geometries": 77,
+          "crowd": [
+            24
+          ],
+          "pixelDiff": {
+            "changedChannels": 0,
+            "strongChannels": 0,
+            "maxDelta": 0,
+            "meanAbsDelta": 0,
+            "channelCount": 727040
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "profile": "landscape",
+      "version": "before",
+      "frames": [
+        {
+          "pose": [
+            0,
+            2.5,
+            0,
+            0
+          ],
+          "buffer": [
+            568,
+            320
+          ],
+          "rgbaHash": 3198269877,
+          "bodyHash": 2818046412,
+          "triangles": 60838,
+          "calls": 98,
+          "textures": 27,
+          "geometries": 43,
+          "crowd": [
+            14
+          ]
+        },
+        {
+          "pose": [
+            3,
+            -4,
+            -1.5707963267948966,
+            0
+          ],
+          "buffer": [
+            568,
+            320
+          ],
+          "rgbaHash": 3391824132,
+          "bodyHash": 122437001,
+          "triangles": 51102,
+          "calls": 33,
+          "textures": 28,
+          "geometries": 45,
+          "crowd": [
+            23
+          ]
+        },
+        {
+          "pose": [
+            12.1,
+            -4,
+            -1.5707963267948966,
+            0
+          ],
+          "buffer": [
+            568,
+            320
+          ],
+          "rgbaHash": 1546637134,
+          "bodyHash": 122437001,
+          "triangles": 10050,
+          "calls": 42,
+          "textures": 30,
+          "geometries": 63,
+          "crowd": [
+            0
+          ]
+        },
+        {
+          "pose": [
+            0,
+            -403,
+            3.141592653589793,
+            0
+          ],
+          "buffer": [
+            568,
+            320
+          ],
+          "rgbaHash": 753352227,
+          "bodyHash": 387803969,
+          "triangles": 55438,
+          "calls": 98,
+          "textures": 31,
+          "geometries": 65,
+          "crowd": [
+            13
+          ]
+        },
+        {
+          "pose": [
+            0,
+            -32,
+            0.7853981633974483,
+            0.6
+          ],
+          "buffer": [
+            568,
+            320
+          ],
+          "rgbaHash": 2035352625,
+          "bodyHash": 979721067,
+          "triangles": 108848,
+          "calls": 126,
+          "textures": 31,
+          "geometries": 65,
+          "crowd": [
+            24
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "profile": "landscape",
+      "version": "after",
+      "frames": [
+        {
+          "pose": [
+            0,
+            2.5,
+            0,
+            0
+          ],
+          "buffer": [
+            568,
+            320
+          ],
+          "rgbaHash": 3198269877,
+          "bodyHash": 2818046412,
+          "triangles": 60838,
+          "calls": 98,
+          "textures": 27,
+          "geometries": 43,
+          "crowd": [
+            14
+          ],
+          "pixelDiff": {
+            "changedChannels": 0,
+            "strongChannels": 0,
+            "maxDelta": 0,
+            "meanAbsDelta": 0,
+            "channelCount": 727040
+          }
+        },
+        {
+          "pose": [
+            3,
+            -4,
+            -1.5707963267948966,
+            0
+          ],
+          "buffer": [
+            568,
+            320
+          ],
+          "rgbaHash": 3391824132,
+          "bodyHash": 122437001,
+          "triangles": 51102,
+          "calls": 33,
+          "textures": 28,
+          "geometries": 45,
+          "crowd": [
+            23
+          ],
+          "pixelDiff": {
+            "changedChannels": 0,
+            "strongChannels": 0,
+            "maxDelta": 0,
+            "meanAbsDelta": 0,
+            "channelCount": 727040
+          }
+        },
+        {
+          "pose": [
+            12.1,
+            -4,
+            -1.5707963267948966,
+            0
+          ],
+          "buffer": [
+            568,
+            320
+          ],
+          "rgbaHash": 1546637134,
+          "bodyHash": 122437001,
+          "triangles": 10050,
+          "calls": 42,
+          "textures": 30,
+          "geometries": 63,
+          "crowd": [
+            0
+          ],
+          "pixelDiff": {
+            "changedChannels": 0,
+            "strongChannels": 0,
+            "maxDelta": 0,
+            "meanAbsDelta": 0,
+            "channelCount": 727040
+          }
+        },
+        {
+          "pose": [
+            0,
+            -403,
+            3.141592653589793,
+            0
+          ],
+          "buffer": [
+            568,
+            320
+          ],
+          "rgbaHash": 753352227,
+          "bodyHash": 387803969,
+          "triangles": 55438,
+          "calls": 98,
+          "textures": 31,
+          "geometries": 65,
+          "crowd": [
+            13
+          ],
+          "pixelDiff": {
+            "changedChannels": 0,
+            "strongChannels": 0,
+            "maxDelta": 0,
+            "meanAbsDelta": 0,
+            "channelCount": 727040
+          }
+        },
+        {
+          "pose": [
+            0,
+            -32,
+            0.7853981633974483,
+            0.6
+          ],
+          "buffer": [
+            568,
+            320
+          ],
+          "rgbaHash": 2035352625,
+          "bodyHash": 979721067,
+          "triangles": 108848,
+          "calls": 126,
+          "textures": 31,
+          "geometries": 65,
+          "crowd": [
+            24
+          ],
+          "pixelDiff": {
+            "changedChannels": 0,
+            "strongChannels": 0,
+            "maxDelta": 0,
+            "meanAbsDelta": 0,
+            "channelCount": 727040
+          }
+        }
+      ],
+      "errors": []
+    },
+    {
+      "profile": "low",
+      "version": "before",
+      "frames": [
+        {
+          "pose": [
+            0,
+            2.5,
+            0,
+            0
+          ],
+          "buffer": [
+            960,
+            640
+          ],
+          "rgbaHash": 3518592848,
+          "bodyHash": 2818046412,
+          "triangles": 60838,
+          "calls": 98,
+          "textures": 27,
+          "geometries": 43,
+          "crowd": [
+            14
+          ]
+        },
+        {
+          "pose": [
+            3,
+            -4,
+            -1.5707963267948966,
+            0
+          ],
+          "buffer": [
+            960,
+            640
+          ],
+          "rgbaHash": 4043491542,
+          "bodyHash": 122437001,
+          "triangles": 51102,
+          "calls": 33,
+          "textures": 28,
+          "geometries": 45,
+          "crowd": [
+            23
+          ]
+        },
+        {
+          "pose": [
+            12.1,
+            -4,
+            -1.5707963267948966,
+            0
+          ],
+          "buffer": [
+            960,
+            640
+          ],
+          "rgbaHash": 1048471746,
+          "bodyHash": 122437001,
+          "triangles": 10050,
+          "calls": 42,
+          "textures": 30,
+          "geometries": 63,
+          "crowd": [
+            0
+          ]
+        },
+        {
+          "pose": [
+            0,
+            -403,
+            3.141592653589793,
+            0
+          ],
+          "buffer": [
+            960,
+            640
+          ],
+          "rgbaHash": 2528147796,
+          "bodyHash": 387803969,
+          "triangles": 55438,
+          "calls": 98,
+          "textures": 31,
+          "geometries": 65,
+          "crowd": [
+            13
+          ]
+        },
+        {
+          "pose": [
+            0,
+            -32,
+            0.7853981633974483,
+            0.6
+          ],
+          "buffer": [
+            960,
+            640
+          ],
+          "rgbaHash": 210997132,
+          "bodyHash": 979721067,
+          "triangles": 108848,
+          "calls": 126,
+          "textures": 31,
+          "geometries": 65,
+          "crowd": [
+            24
+          ]
+        }
+      ],
+      "errors": []
+    },
+    {
+      "profile": "low",
+      "version": "after",
+      "frames": [
+        {
+          "pose": [
+            0,
+            2.5,
+            0,
+            0
+          ],
+          "buffer": [
+            960,
+            640
+          ],
+          "rgbaHash": 3518592848,
+          "bodyHash": 2818046412,
+          "triangles": 60838,
+          "calls": 98,
+          "textures": 27,
+          "geometries": 43,
+          "crowd": [
+            14
+          ],
+          "pixelDiff": {
+            "changedChannels": 0,
+            "strongChannels": 0,
+            "maxDelta": 0,
+            "meanAbsDelta": 0,
+            "channelCount": 2457600
+          }
+        },
+        {
+          "pose": [
+            3,
+            -4,
+            -1.5707963267948966,
+            0
+          ],
+          "buffer": [
+            960,
+            640
+          ],
+          "rgbaHash": 4043491542,
+          "bodyHash": 122437001,
+          "triangles": 51102,
+          "calls": 33,
+          "textures": 28,
+          "geometries": 45,
+          "crowd": [
+            23
+          ],
+          "pixelDiff": {
+            "changedChannels": 0,
+            "strongChannels": 0,
+            "maxDelta": 0,
+            "meanAbsDelta": 0,
+            "channelCount": 2457600
+          }
+        },
+        {
+          "pose": [
+            12.1,
+            -4,
+            -1.5707963267948966,
+            0
+          ],
+          "buffer": [
+            960,
+            640
+          ],
+          "rgbaHash": 1048471746,
+          "bodyHash": 122437001,
+          "triangles": 10050,
+          "calls": 42,
+          "textures": 30,
+          "geometries": 63,
+          "crowd": [
+            0
+          ],
+          "pixelDiff": {
+            "changedChannels": 0,
+            "strongChannels": 0,
+            "maxDelta": 0,
+            "meanAbsDelta": 0,
+            "channelCount": 2457600
+          }
+        },
+        {
+          "pose": [
+            0,
+            -403,
+            3.141592653589793,
+            0
+          ],
+          "buffer": [
+            960,
+            640
+          ],
+          "rgbaHash": 2528147796,
+          "bodyHash": 387803969,
+          "triangles": 55438,
+          "calls": 98,
+          "textures": 31,
+          "geometries": 65,
+          "crowd": [
+            13
+          ],
+          "pixelDiff": {
+            "changedChannels": 0,
+            "strongChannels": 0,
+            "maxDelta": 0,
+            "meanAbsDelta": 0,
+            "channelCount": 2457600
+          }
+        },
+        {
+          "pose": [
+            0,
+            -32,
+            0.7853981633974483,
+            0.6
+          ],
+          "buffer": [
+            960,
+            640
+          ],
+          "rgbaHash": 210997132,
+          "bodyHash": 979721067,
+          "triangles": 108848,
+          "calls": 126,
+          "textures": 31,
+          "geometries": 65,
+          "crowd": [
+            24
+          ],
+          "pixelDiff": {
+            "changedChannels": 0,
+            "strongChannels": 0,
+            "maxDelta": 0,
+            "meanAbsDelta": 0,
+            "channelCount": 2457600
+          }
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "alternating": [
+    {
+      "pose": [
+        0,
+        2.5,
+        0,
+        0
+      ],
+      "before": [
+        {
+          "ms": 162.5,
+          "triangles": 108336,
+          "calls": 122,
+          "buffer": [
+            960,
+            640
+          ]
+        },
+        {
+          "ms": 190.40000000037253,
+          "triangles": 108336,
+          "calls": 122,
+          "buffer": [
+            960,
+            640
+          ]
+        },
+        {
+          "ms": 147.09999999962747,
+          "triangles": 108336,
+          "calls": 122,
+          "buffer": [
+            960,
+            640
+          ]
+        },
+        {
+          "ms": 164.59999999962747,
+          "triangles": 108336,
+          "calls": 122,
+          "buffer": [
+            960,
+            640
+          ]
+        },
+        {
+          "ms": 194.09999999962747,
+          "triangles": 108336,
+          "calls": 122,
+          "buffer": [
+            960,
+            640
+          ]
+        },
+        {
+          "ms": 139.5,
+          "triangles": 108336,
+          "calls": 122,
+          "buffer": [
+            960,
+            640
+          ]
+        }
+      ],
+      "after": [
+        {
+          "ms": 168,
+          "triangles": 76896,
+          "calls": 124,
+          "buffer": [
+            960,
+            640
+          ]
+        },
+        {
+          "ms": 199.10000000149012,
+          "triangles": 76896,
+          "calls": 124,
+          "buffer": [
+            960,
+            640
+          ]
+        },
+        {
+          "ms": 148.80000000074506,
+          "triangles": 76896,
+          "calls": 124,
+          "buffer": [
+            960,
+            640
+          ]
+        },
+        {
+          "ms": 187.69999999925494,
+          "triangles": 76896,
+          "calls": 124,
+          "buffer": [
+            960,
+            640
+          ]
+        },
+        {
+          "ms": 186.80000000074506,
+          "triangles": 76896,
+          "calls": 124,
+          "buffer": [
+            960,
+            640
+          ]
+        },
+        {
+          "ms": 154.80000000074506,
+          "triangles": 76896,
+          "calls": 124,
+          "buffer": [
+            960,
+            640
+          ]
+        }
+      ]
+    },
+    {
+      "pose": [
+        3,
+        -4,
+        -1.5707963267948966,
+        0
+      ],
+      "before": [
+        {
+          "ms": 80.19999999925494,
+          "triangles": 130818,
+          "calls": 33,
+          "buffer": [
+            960,
+            640
+          ]
+        },
+        {
+          "ms": 85.59999999962747,
+          "triangles": 130818,
+          "calls": 33,
+          "buffer": [
+            960,
+            640
+          ]
+        },
+        {
+          "ms": 99.79999999888241,
+          "triangles": 130818,
+          "calls": 33,
+          "buffer": [
+            960,
+            640
+          ]
+        },
+        {
+          "ms": 88.09999999962747,
+          "triangles": 130818,
+          "calls": 33,
+          "buffer": [
+            960,
+            640
+          ]
+        },
+        {
+          "ms": 116.5,
+          "triangles": 130818,
+          "calls": 33,
+          "buffer": [
+            960,
+            640
+          ]
+        },
+        {
+          "ms": 86.60000000149012,
+          "triangles": 130818,
+          "calls": 33,
+          "buffer": [
+            960,
+            640
+          ]
+        }
+      ],
+      "after": [
+        {
+          "ms": 59,
+          "triangles": 10706,
+          "calls": 34,
+          "buffer": [
+            960,
+            640
+          ]
+        },
+        {
+          "ms": 77.40000000037253,
+          "triangles": 10706,
+          "calls": 34,
+          "buffer": [
+            960,
+            640
+          ]
+        },
+        {
+          "ms": 79,
+          "triangles": 10706,
+          "calls": 34,
+          "buffer": [
+            960,
+            640
+          ]
+        },
+        {
+          "ms": 91.89999999850988,
+          "triangles": 10706,
+          "calls": 34,
+          "buffer": [
+            960,
+            640
+          ]
+        },
+        {
+          "ms": 167.90000000037253,
+          "triangles": 10706,
+          "calls": 34,
+          "buffer": [
+            960,
+            640
+          ]
+        },
+        {
+          "ms": 84,
+          "triangles": 10706,
+          "calls": 34,
+          "buffer": [
+            960,
+            640
+          ]
+        }
+      ]
+    },
+    {
+      "pose": [
+        12.1,
+        -4,
+        -1.5707963267948966,
+        0
+      ],
+      "before": [
+        {
+          "ms": 47.70000000111759,
+          "triangles": 10050,
+          "calls": 42,
+          "buffer": [
+            960,
+            640
+          ]
+        },
+        {
+          "ms": 43.600000001490116,
+          "triangles": 10050,
+          "calls": 42,
+          "buffer": [
+            960,
+            640
+          ]
+        },
+        {
+          "ms": 43.79999999888241,
+          "triangles": 10050,
+          "calls": 42,
+          "buffer": [
+            960,
+            640
+          ]
+        },
+        {
+          "ms": 46,
+          "triangles": 10050,
+          "calls": 42,
+          "buffer": [
+            960,
+            640
+          ]
+        },
+        {
+          "ms": 47.79999999888241,
+          "triangles": 10050,
+          "calls": 42,
+          "buffer": [
+            960,
+            640
+          ]
+        },
+        {
+          "ms": 48.09999999962747,
+          "triangles": 10050,
+          "calls": 42,
+          "buffer": [
+            960,
+            640
+          ]
+        }
+      ],
+      "after": [
+        {
+          "ms": 39.5,
+          "triangles": 11408,
+          "calls": 42,
+          "buffer": [
+            960,
+            640
+          ]
+        },
+        {
+          "ms": 48.69999999925494,
+          "triangles": 11408,
+          "calls": 42,
+          "buffer": [
+            960,
+            640
+          ]
+        },
+        {
+          "ms": 46.40000000037253,
+          "triangles": 11408,
+          "calls": 42,
+          "buffer": [
+            960,
+            640
+          ]
+        },
+        {
+          "ms": 47.59999999962747,
+          "triangles": 11408,
+          "calls": 42,
+          "buffer": [
+            960,
+            640
+          ]
+        },
+        {
+          "ms": 43.70000000111759,
+          "triangles": 11408,
+          "calls": 42,
+          "buffer": [
+            960,
+            640
+          ]
+        },
+        {
+          "ms": 63.899999998509884,
+          "triangles": 11408,
+          "calls": 42,
+          "buffer": [
+            960,
+            640
+          ]
+        }
+      ]
+    },
+    {
+      "pose": [
+        0,
+        -403,
+        3.141592653589793,
+        0
+      ],
+      "before": [
+        {
+          "ms": 142.59999999962747,
+          "triangles": 102936,
+          "calls": 122,
+          "buffer": [
+            960,
+            640
+          ]
+        },
+        {
+          "ms": 135.40000000037253,
+          "triangles": 102936,
+          "calls": 122,
+          "buffer": [
+            960,
+            640
+          ]
+        },
+        {
+          "ms": 166.40000000037253,
+          "triangles": 102936,
+          "calls": 122,
+          "buffer": [
+            960,
+            640
+          ]
+        },
+        {
+          "ms": 153.40000000037253,
+          "triangles": 102936,
+          "calls": 122,
+          "buffer": [
+            960,
+            640
+          ]
+        },
+        {
+          "ms": 281.09999999962747,
+          "triangles": 102936,
+          "calls": 122,
+          "buffer": [
+            960,
+            640
+          ]
+        },
+        {
+          "ms": 254.5,
+          "triangles": 102936,
+          "calls": 122,
+          "buffer": [
+            960,
+            640
+          ]
+        }
+      ],
+      "after": [
+        {
+          "ms": 133,
+          "triangles": 73336,
+          "calls": 124,
+          "buffer": [
+            960,
+            640
+          ]
+        },
+        {
+          "ms": 200.09999999962747,
+          "triangles": 73336,
+          "calls": 124,
+          "buffer": [
+            960,
+            640
+          ]
+        },
+        {
+          "ms": 137,
+          "triangles": 73336,
+          "calls": 124,
+          "buffer": [
+            960,
+            640
+          ]
+        },
+        {
+          "ms": 144.2000000011176,
+          "triangles": 73336,
+          "calls": 124,
+          "buffer": [
+            960,
+            640
+          ]
+        },
+        {
+          "ms": 214.80000000074506,
+          "triangles": 73336,
+          "calls": 124,
+          "buffer": [
+            960,
+            640
+          ]
+        },
+        {
+          "ms": 175,
+          "triangles": 73336,
+          "calls": 124,
+          "buffer": [
+            960,
+            640
+          ]
+        }
+      ]
+    },
+    {
+      "pose": [
+        0,
+        -32,
+        0.7853981633974483,
+        0.6
+      ],
+      "before": [
+        {
+          "ms": 194,
+          "triangles": 198510,
+          "calls": 140,
+          "buffer": [
+            960,
+            640
+          ]
+        },
+        {
+          "ms": 147,
+          "triangles": 198510,
+          "calls": 140,
+          "buffer": [
+            960,
+            640
+          ]
+        },
+        {
+          "ms": 99.80000000074506,
+          "triangles": 198510,
+          "calls": 140,
+          "buffer": [
+            960,
+            640
+          ]
+        },
+        {
+          "ms": 127.30000000074506,
+          "triangles": 198510,
+          "calls": 140,
+          "buffer": [
+            960,
+            640
+          ]
+        },
+        {
+          "ms": 145.2000000011176,
+          "triangles": 198510,
+          "calls": 140,
+          "buffer": [
+            960,
+            640
+          ]
+        },
+        {
+          "ms": 100.59999999962747,
+          "triangles": 198510,
+          "calls": 140,
+          "buffer": [
+            960,
+            640
+          ]
+        }
+      ],
+      "after": [
+        {
+          "ms": 124.29999999888241,
+          "triangles": 84556,
+          "calls": 142,
+          "buffer": [
+            960,
+            640
+          ]
+        },
+        {
+          "ms": 148.7999999988824,
+          "triangles": 84556,
+          "calls": 142,
+          "buffer": [
+            960,
+            640
+          ]
+        },
+        {
+          "ms": 140.19999999925494,
+          "triangles": 84556,
+          "calls": 142,
+          "buffer": [
+            960,
+            640
+          ]
+        },
+        {
+          "ms": 98.39999999850988,
+          "triangles": 84556,
+          "calls": 142,
+          "buffer": [
+            960,
+            640
+          ]
+        },
+        {
+          "ms": 94.5,
+          "triangles": 84556,
+          "calls": 142,
+          "buffer": [
+            960,
+            640
+          ]
+        },
+        {
+          "ms": 79.5,
+          "triangles": 84556,
+          "calls": 142,
+          "buffer": [
+            960,
+            640
+          ]
+        }
+      ]
+    }
+  ]
+}

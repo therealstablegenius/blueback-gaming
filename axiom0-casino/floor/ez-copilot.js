@@ -67,7 +67,13 @@ export function createCopilot(opts = {}) {
   document.body.append(card);
   const $ = (s) => card.querySelector(s), arrowEl = $('.ezn-arrow'), distEl = $('.ezn-dist'), toEl = $('.ezn-to'), lineEl = $('.ezn-line'), muteBtn = $('.ezn-mute');
   const paintMute = () => { muteBtn.textContent = muted ? '🔇' : '🔊'; muteBtn.setAttribute('aria-pressed', String(muted)); };
-  paintMute(); muteBtn.addEventListener('click', () => { muted = !muted; try { localStorage.setItem(MUTE_KEY, muted ? '1' : '0'); } catch { /* */ } if (muted) window.speechSynthesis?.cancel(); paintMute(); });
+  function setMuted(value) {
+    muted = !!value;
+    try { localStorage.setItem(MUTE_KEY, muted ? '1' : '0'); } catch { /* */ }
+    if (muted) { try { window.speechSynthesis?.cancel(); } catch { /* unsupported state */ } }
+    paintMute(); opts.onMute?.(muted);
+  }
+  paintMute(); muteBtn.addEventListener('click', () => setMuted(!muted));
 
   function pickVoice() {
     try { const vs = window.speechSynthesis.getVoices().filter((v) => /^en/i.test(v.lang)); voice = vs.find((v) => FEMALE.some((h) => v.name.toLowerCase().includes(h))) || vs[0] || null; } catch { voice = null; }
@@ -97,7 +103,7 @@ export function createCopilot(opts = {}) {
   return {
     get name() { return name; }, setName(n) { if (n) name = n; }, say, show,
     /** She puts music on for where you are (artist name); chase = the horseback-chase soundtrack. */
-    dj(artist, chase = false) { return say(chase ? 'chaseMusic' : 'music', { t: artist }, 0, true); }, get muted() { return muted; },
+    dj(artist, chase = false) { return say(chase ? 'chaseMusic' : 'music', { t: artist }, 0, true); }, get muted() { return muted; }, get voice() { return voice; }, setMuted,
     /** Set where we're going ({x, z, label}); she announces the new route. */
     route(tg) { if (!tg || (target && target.label === tg.label)) { target = tg || target; return; } target = tg; arrived = false; lastTurn = ''; say('route', { t: tg.label }, 3, true); },
     /**

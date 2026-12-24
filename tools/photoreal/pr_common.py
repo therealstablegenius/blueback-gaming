@@ -258,3 +258,37 @@ def pbr(name, base=None, orm_tex=None, normal=None, color=(1, 1, 1, 1), metal=1.
     if alpha == 'MASK': m['alphaCutoff'] = 0.5
     if double: m['doubleSided'] = True
     return m
+
+
+def lathe(mesh, profile, center, axis='x', seg=24, uv_v=1.0, a0=0.0, a1=2 * math.pi):
+    """Revolve a (radius, offset) polyline around an axis through `center`. axis 'x' (wheels) or 'y' (poles).
+    Normals are computed from the profile tangent (smooth)."""
+    c = np.asarray(center, float)
+    prof = [np.array(p, float) for p in profile]
+    arc = [0.0]
+    for k in range(1, len(prof)): arc.append(arc[-1] + np.linalg.norm(prof[k] - prof[k - 1]))
+    tang = [prof[min(k + 1, len(prof) - 1)] - prof[max(k - 1, 0)] for k in range(len(prof))]
+    def place(r, o, a):
+        if axis == 'x': return c + np.array([o, r * math.cos(a), r * math.sin(a)])
+        return c + np.array([r * math.cos(a), o, r * math.sin(a)])
+    def nrm(t, a):
+        # profile normal in (r, o) plane: rotate tangent by -90deg -> (dt_o, -dt_r)
+        nr, no = t[1], -t[0]
+        l = math.hypot(nr, no) or 1; nr, no = nr / l, no / l
+        if axis == 'x': return np.array([no, nr * math.cos(a), nr * math.sin(a)])
+        return np.array([nr * math.cos(a), no, nr * math.sin(a)])
+    for s in range(seg):
+        aa, ab = a0 + (a1 - a0) * s / seg, a0 + (a1 - a0) * (s + 1) / seg
+        for k in range(len(prof) - 1):
+            (ra, oa), (rb, ob) = prof[k], prof[k + 1]
+            P = [place(ra, oa, aa), place(ra, oa, ab), place(rb, ob, ab), place(rb, ob, aa)]
+            N = [nrm(tang[k], aa), nrm(tang[k], ab), nrm(tang[k + 1], ab), nrm(tang[k + 1], aa)]
+            U = [(s / seg, arc[k] * uv_v), ((s + 1) / seg, arc[k] * uv_v), ((s + 1) / seg, arc[k + 1] * uv_v), (s / seg, arc[k + 1] * uv_v)]
+            mesh.add(P, N, U, [0, 1, 2, 0, 2, 3] if axis == 'x' else [0, 2, 1, 0, 3, 2])
+
+
+def merge(*meshes):
+    m = Mesh()
+    for x in meshes:
+        b = len(m.p); m.p += x.p; m.n += x.n; m.uv += x.uv; m.i += [b + k for k in x.i]
+    return m

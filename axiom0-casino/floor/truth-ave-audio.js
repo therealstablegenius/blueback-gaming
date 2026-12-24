@@ -1,3 +1,4 @@
+import { createContext, createMasterChain } from './truth-ave-master.js';
 /**
  * Truth Ave Relay — Web Audio engine and scene narration.
  * Sub-bass proximity hum locked to the fixed-point clock (louder 20 m → 8 m → 0 m),
@@ -63,8 +64,8 @@ export class AxiomAudioSystem {
     if (!this.ctx) {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!AC) return;
-      this.ctx = new AC();
-      this.master = this.ctx.createGain(); this.master.gain.value = 0.9; this.master.connect(this.ctx.destination);
+      this.ctx = createContext(AC); this.chain = createMasterChain(this.ctx); // software EQ + limiter, see truth-ave-master.js
+      this.master = this.ctx.createGain(); this.master.gain.value = 0.9; this.master.connect(this.chain.input); queueMicrotask(() => { try { window.dispatchEvent(new Event('ta-audio-ready')); } catch { /* */ } });
       this._startAmbientPulse(); this._startCollapse();
       this._pickVoice();
       if (window.speechSynthesis) window.speechSynthesis.onvoiceschanged = () => this._pickVoice();
@@ -230,6 +231,31 @@ export class AxiomAudioSystem {
     for (const f of [5200, 7400]) { const o = c.createOscillator(), g = c.createGain(); o.frequency.value = f * (0.95 + Math.random() * 0.1); g.gain.setValueAtTime(0.025, t); g.gain.exponentialRampToValueAtTime(0.0005, t + 0.09); o.connect(g); g.connect(this.master); o.start(t); o.stop(t + 0.1); }
   }
 
+  /** A passer-by talking in the street: a quiet local voice (en-GB, or the closest match), never talking over Howard or another caption. */
+  /** A speaker stops mid-sentence (the runner talked over them). */
+  interrupt() { try { window.speechSynthesis.cancel(); } catch { /* */ } this.chatBusy = false; clearTimeout(this._busyT); const cap = this.captionEl || document.getElementById('voice-caption'); if (cap) cap.hidden = true; }
+  /** @param {boolean} force  speak now even if something is playing (a reply to the runner) */
+  chatter(e, force = false) {
+    if (this.muted || !this.voiceOn || !('speechSynthesis' in window)) return false;
+    const synth = window.speechSynthesis, cap = this.captionEl || (this.captionEl = document.getElementById('voice-caption'));
+    if (force) synth.cancel(); else if (synth.speaking || (cap && !cap.hidden)) return false;
+    const vs = synth.getVoices();
+    const FEM = /(hazel|susan|libby|sonia|maisie|serena|kate|fiona|emma|amy|female|zira|samantha|karen|moira|tessa|abeo|ezinne|jenny|aria)/i, MAL = /(george|ryan|thomas|daniel|oliver|arthur|male|hamed|abeo|james|alfie|guy|david|mark)/i;
+    const say = (x) => {
+      const want = (x.lang || 'en-GB').toLowerCase(), pool = (lang) => vs.filter((v) => v.lang.replace('_', '-').toLowerCase().startsWith(lang));
+      let c = pool(want); if (!c.length) c = pool('en-gb'); if (!c.length) c = pool('en');
+      const g = x.g === 'f' ? FEM : MAL, v = c.find((y) => g.test(y.name)) || c[0] || null;
+      this.caption(x.who + ': \u201c' + x.say + '\u201d', Math.max(5000, x.say.length * 75));
+      const u = new SpeechSynthesisUtterance(x.say);
+      u.pitch = x.pitch || 1; u.rate = 1.02; u.volume = 0.8; if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-GB';
+      u.onboundary = (ev) => { if (ev.name === 'word' || ev.name === undefined) { this.beatSeq = (this.beatSeq || 0) + 1; this.beatLen = ev.charLength || 4; } }; // each spoken word drives a hand beat
+      if (x === e && e.reply) u.onend = () => setTimeout(() => { if (!this.muted && this.voiceOn && this.chatLevel !== 0) say(e.reply); else this.chatBusy = false; }, 450);
+      else u.onend = u.onerror = () => { this.chatBusy = false; };
+      synth.speak(u);
+    };
+    this.chatBusy = true; clearTimeout(this._busyT); this._busyT = setTimeout(() => { this.chatBusy = false; }, 40000); say(e); return true;
+  }
+
   caption(text, ms = 9000) {
     const el = this.captionEl || (this.captionEl = document.getElementById('voice-caption'));
     if (!el) return;
@@ -246,7 +272,7 @@ export class AxiomAudioSystem {
     if (!this.voiceOn || this.muted || !('speechSynthesis' in window)) return;
     const synth = window.speechSynthesis, token = (this._speakToken = (this._speakToken || 0) + 1);
     synth.cancel();
-    const duck = (on) => { if (this.master && this.ctx && !this.muted) this.master.gain.setTargetAtTime(on ? 0.38 : 0.9, this.ctx.currentTime, on ? 0.12 : 0.6); };
+    const duck = (on) => { this.chain?.duckBass(on, 'speech'); if (this.master && this.ctx && !this.muted) this.master.gain.setTargetAtTime(on ? 0.38 : 0.9, this.ctx.currentTime, on ? 0.12 : 0.6); };
     const go = () => {
       if (token !== this._speakToken) return;
       if (!this.voice) this._pickVoice();

@@ -1,0 +1,277 @@
+{
+  "sourceUrl": "https://www2.census.gov/geo/tiger/TIGER2026/ROADS/tl_2026_29095_roads.zip",
+  "sourceDate": "2026-10-14",
+  "reviewDate": "2026-12-23",
+  "license": "US Government public domain",
+  "municipality": "Kansas City, Missouri",
+  "coordinateOrder": "longitude latitude",
+  "corrections": [
+    {
+      "file": "episode-001-the-last-intake.js",
+      "key": "prospect31",
+      "label": "Prospect Ave & E 31st St",
+      "previous": [
+        -94.5516,
+        39.07247
+      ],
+      "point": [
+        -94.552845,
+        39.069866
+      ],
+      "offsetM": 308.9,
+      "ways": [
+        {
+          "name": "Prospect Ave",
+          "linearId": "1106087449270",
+          "county": "29095",
+          "coordinates": [
+            [
+              -94.552751,
+              39.071665
+            ],
+            [
+              -94.552845,
+              39.069866
+            ],
+            [
+              -94.552932,
+              39.068053
+            ]
+          ]
+        },
+        {
+          "name": "E 31 St",
+          "linearId": "1106087452510",
+          "county": "29095",
+          "coordinates": [
+            [
+              -94.554012,
+              39.069906
+            ],
+            [
+              -94.552845,
+              39.069866
+            ],
+            [
+              -94.55167,
+              39.069827
+            ]
+          ]
+        }
+      ],
+      "correctedLabel": "Prospect Ave & E 31st St"
+    },
+    {
+      "file": "episode-001-the-last-intake.js",
+      "key": "virginia",
+      "label": "Independence Ave & Virginia Ave",
+      "previous": [
+        -94.5658,
+        39.1062
+      ],
+      "point": [
+        -94.565878,
+        39.106867
+      ],
+      "offsetM": 74.5,
+      "ways": [
+        {
+          "name": "Independence Ave",
+          "linearId": "110381524857",
+          "county": "29095",
+          "coordinates": [
+            [
+              -94.566728,
+              39.106898
+            ],
+            [
+              -94.565878,
+              39.106867
+            ],
+            [
+              -94.565528,
+              39.106853
+            ]
+          ]
+        },
+        {
+          "name": "Virginia Ave",
+          "linearId": "110381518316",
+          "county": "29095",
+          "coordinates": [
+            [
+              -94.565878,
+              39.106867
+            ],
+            [
+              -94.565956,
+              39.105339
+            ]
+          ]
+        }
+      ],
+      "correctedLabel": "Independence Ave & Virginia Ave"
+    },
+    {
+      "file": "episode-001-the-last-intake.js",
+      "key": "meyer",
+      "label": "Prospect Ave & E Meyer Blvd",
+      "previous": [
+        -94.5516,
+        39.0169
+      ],
+      "point": [
+        -94.556416,
+        39.007413
+      ],
+      "offsetM": 1134.0,
+      "ways": [
+        {
+          "name": "Prospect Ave",
+          "linearId": "1106087449270",
+          "county": "29095",
+          "coordinates": [
+            [
+              -94.556249,
+              39.010711
+            ],
+            [
+              -94.556416,
+              39.007413
+            ],
+            [
+              -94.556434,
+              39.00706
+            ]
+          ]
+        },
+        {
+          "name": "E Meyer Blvd",
+          "linearId": "110381504539",
+          "county": "29095",
+          "coordinates": [
+            [
+              -94.557531,
+              39.007268
+            ],
+            [
+              -94.556416,
+              39.007413
+            ],
+            [
+              -94.55546,
+              39.007544
+            ]
+          ]
+        }
+      ],
+      "correctedLabel": "Prospect Ave & E Meyer Blvd"
+    },
+    {
+      "file": "episode-006-the-uncovered.js",
+      "key": "grand14th",
+      "label": "Grand Blvd & W 14th St",
+      "previous": [
+        -94.581,
+        39.0975
+      ],
+      "point": [
+        -94.581041,
+        39.097159
+      ],
+      "offsetM": 38.1,
+      "ways": [
+        {
+          "name": "Grand Blvd",
+          "linearId": "1106087325846",
+          "county": "29095",
+          "coordinates": [
+            [
+              -94.580974,
+              39.098511
+            ],
+            [
+              -94.581041,
+              39.097159
+            ],
+            [
+              -94.581089,
+              39.096318
+            ]
+          ]
+        },
+        {
+          "name": "E 14th St",
+          "linearId": "1103690206582",
+          "county": "29095",
+          "coordinates": [
+            [
+              -94.582204,
+              39.097191
+            ],
+            [
+              -94.581041,
+              39.097159
+            ]
+          ]
+        }
+      ],
+      "correctedLabel": "Grand Blvd & E 14th St"
+    },
+    {
+      "file": "episode-006-the-uncovered.js",
+      "key": "walnut13th",
+      "label": "Walnut St & W 13th St",
+      "previous": [
+        -94.5832,
+        39.0986
+      ],
+      "point": [
+        -94.582132,
+        39.098552
+      ],
+      "offsetM": 92.3,
+      "ways": [
+        {
+          "name": "Walnut St",
+          "linearId": "110381510036",
+          "county": "29095",
+          "coordinates": [
+            [
+              -94.582072,
+              39.099883
+            ],
+            [
+              -94.582132,
+              39.098552
+            ],
+            [
+              -94.582204,
+              39.097191
+            ]
+          ]
+        },
+        {
+          "name": "E 13th St",
+          "linearId": "110381497027",
+          "county": "29095",
+          "coordinates": [
+            [
+              -94.583261,
+              39.098597
+            ],
+            [
+              -94.582132,
+              39.098552
+            ],
+            [
+              -94.580974,
+              39.098511
+            ]
+          ]
+        }
+      ],
+      "correctedLabel": "Walnut St & E 13th St"
+    }
+  ]
+}

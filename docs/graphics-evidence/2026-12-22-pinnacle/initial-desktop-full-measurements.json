@@ -1,0 +1,213 @@
+{
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "browser": "/tmp/chromium",
+  "method": "arena fixture isolated actual module, 3 warmups + 5 synchronized render/gl.finish/readPixels probes; actual full built app for UI/interaction, local only",
+  "results": [
+    {
+      "kind": "full",
+      "profile": "desktop",
+      "version": "before",
+      "readyMs": 5239,
+      "player": {
+        "buffer": [
+          960,
+          640
+        ],
+        "viewport": [
+          960,
+          640
+        ],
+        "board": [
+          223.25161703954984,
+          183.89916073694343,
+          736.7483829604502,
+          446.8418353962616
+        ],
+        "toolbar": [
+          30,
+          592,
+          930,
+          628
+        ],
+        "timeline": [
+          100,
+          528,
+          860,
+          576
+        ],
+        "header": [
+          100,
+          64,
+          860,
+          186.109375
+        ],
+        "scroll": [
+          900,
+          900
+        ],
+        "minButton": 36,
+        "reduced": false,
+        "cinematic": false,
+        "turn": "w",
+        "view": "player"
+      },
+      "top": {
+        "buffer": [
+          720,
+          480
+        ],
+        "viewport": [
+          960,
+          640
+        ],
+        "board": [
+          318.5614174066021,
+          194.7286047749301,
+          641.4385825933979,
+          517.2912898983083
+        ],
+        "toolbar": [
+          30,
+          592,
+          930,
+          628
+        ],
+        "timeline": [
+          100,
+          528,
+          860,
+          576
+        ],
+        "header": [
+          100,
+          64,
+          860,
+          186.109375
+        ],
+        "scroll": [
+          900,
+          900
+        ],
+        "minButton": 36,
+        "reduced": false,
+        "cinematic": false,
+        "turn": "w",
+        "view": "top"
+      },
+      "errors": [],
+      "shader": [],
+      "local404": [
+        "/casino/open",
+        "/casino/me",
+        "/casino-floor/sovereign.wasm"
+      ],
+      "blockedExternal": [
+        "www.youtube-nocookie.com"
+      ],
+      "interactions": "e2e4, flip, d7d5, exd5, rewind, exit"
+    },
+    {
+      "kind": "full",
+      "profile": "desktop",
+      "version": "after",
+      "readyMs": 7142,
+      "player": {
+        "buffer": [
+          960,
+          640
+        ],
+        "viewport": [
+          960,
+          640
+        ],
+        "board": [
+          223.22475468703908,
+          183.88022085947793,
+          736.7752453129608,
+          446.8866761872983
+        ],
+        "toolbar": [
+          30,
+          592,
+          930,
+          628
+        ],
+        "timeline": [
+          100,
+          528,
+          860,
+          576
+        ],
+        "header": [
+          100,
+          64,
+          860,
+          169.3125
+        ],
+        "scroll": [
+          900,
+          900
+        ],
+        "minButton": 36,
+        "reduced": false,
+        "cinematic": false,
+        "turn": "w",
+        "view": "player"
+      },
+      "top": {
+        "buffer": [
+          720,
+          480
+        ],
+        "viewport": [
+          960,
+          640
+        ],
+        "board": [
+          318.5356027461038,
+          194.70361107150126,
+          641.4643972538962,
+          517.3073755095126
+        ],
+        "toolbar": [
+          30,
+          592,
+          930,
+          628
+        ],
+        "timeline": [
+          100,
+          528,
+          860,
+          576
+        ],
+        "header": [
+          100,
+          64,
+          860,
+          169.3125
+        ],
+        "scroll": [
+          900,
+          900
+        ],
+        "minButton": 36,
+        "reduced": false,
+        "cinematic": false,
+        "turn": "w",
+        "view": "top"
+      },
+      "errors": [],
+      "shader": [],
+      "local404": [
+        "/casino/open",
+        "/casino/me",
+        "/casino-floor/sovereign.wasm"
+      ],
+      "blockedExternal": [
+        "www.youtube-nocookie.com"
+      ],
+      "interactions": "e2e4, flip, d7d5, exd5, rewind, exit"
+    }
+  ]
+}

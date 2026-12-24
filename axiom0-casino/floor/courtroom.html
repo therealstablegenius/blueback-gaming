@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>COURTROOM // DIALOGUE &amp; OBJECTION // BLUEBACK</title>
+<link rel="stylesheet" href="courtroom.css">
+</head>
+<body>
+<header id="court-header">
+  <nav id="cam-bar" aria-label="Camera viewpoints"></nav>
+  <div id="court-tools"><div id="cred">Credibility <b id="cred-n">0</b></div></div>
+</header>
+<main id="court-stage" aria-label="Courtroom scene"></main>
+<div id="objection-banner" aria-hidden="true">OBJECTION!</div>
+<section id="dialogue-hud" aria-label="Trial dialogue and controls">
+  <div id="hud-header"><span id="speaker-name">System</span><span id="fsm-state">STATE: IDLE</span></div>
+  <div id="dialogue-text" aria-live="polite">Initializing courtroom…</div>
+  <div id="controls-row">
+    <button id="btn-object" class="action-btn">OBJECTION!</button>
+    <button id="btn-next" class="action-btn">Next Statement &rarr;</button>
+  </div>
+</section>
+<script type="module" src="courtroom.js"></script>
+</body>
+</html>

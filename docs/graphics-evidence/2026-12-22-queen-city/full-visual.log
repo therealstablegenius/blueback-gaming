@@ -1,0 +1,22 @@
+1-0 {"calls":92,"tri":39174,"paused":false,"stage":0}
+1-0-chute {"calls":95,"tri":39474,"paused":false,"stage":0}
+2-0 {"calls":251,"tri":56096,"paused":false,"stage":0}
+2-0-wing {"calls":188,"tri":49442,"paused":false,"stage":0}
+2-1 {"calls":242,"tri":53868,"paused":false,"stage":1}
+2-1-guards {"calls":241,"tri":53866,"paused":false,"stage":1}
+3-0 {"calls":239,"tri":52962,"paused":false,"stage":0}
+3-0-hook {"calls":207,"tri":52354,"paused":false,"stage":0}
+4-0 {"calls":105,"tri":46028,"paused":false,"stage":0}
+5-0 {"calls":112,"tri":41660,"paused":false,"stage":0}
+5-1 {"calls":134,"tri":45710,"paused":false,"stage":1}
+6-0 {"calls":306,"tri":40528,"paused":false,"stage":0}
+7-0 {"calls":110,"tri":55040,"paused":false,"stage":0}
+7-0-ride {"calls":110,"tri":55040,"paused":false,"stage":0}
+8-0 {"calls":139,"tri":46124,"paused":false,"stage":0}
+8-0-boulder {"calls":100,"tri":43306,"paused":false,"stage":0}
+9-0 {"calls":188,"tri":50460,"paused":false,"stage":0}
+9-0-climb {"calls":183,"tri":50382,"paused":false,"stage":0}
+9-1 {"calls":150,"tri":45184,"paused":false,"stage":1}
+9-2 {"calls":86,"tri":39102,"paused":false,"stage":2}
+keys and sound {"state":"running","steps":53,"played":1,"failed":0}
+queen visual OK

@@ -64,6 +64,15 @@ export class JetCore {
     this.t = 0; this.spin = 0; this.groundEffect = false; this.mach = 0;
     this._w = new THREE.Vector3(); this._va = new THREE.Vector3();
     this._fb = new THREE.Vector3(); this._vb = new THREE.Vector3(); this._qi = new THREE.Quaternion(); this._e = new THREE.Euler(0, 0, 0, 'YXZ');
+    // Zero-allocation RK4 / rate-command / ground-roll scratch (120 Hz aerospace ticks)
+    this._want = new THREE.Vector3();
+    this._a1 = new THREE.Vector3(); this._a2 = new THREE.Vector3(); this._a3 = new THREE.Vector3(); this._a4 = new THREE.Vector3();
+    this._v2 = new THREE.Vector3(); this._v3 = new THREE.Vector3(); this._v4 = new THREE.Vector3();
+    this._dv = new THREE.Vector3(); this._vOld = new THREE.Vector3(); this._fwd = new THREE.Vector3();
+    // Zero-allocation command and guidance scratch (eliminates per-tick object literals in 120 Hz path)
+    this._cmd = { pitch: 0, roll: 0, yaw: 0 };
+    this._apOut = { pitch: 0, roll: 0, yaw: 0 };
+    this._guide = { hdg: 0, alt: 0, spd: 0, path: null };
     this.updateQuat();
   }
   /** Park on the ground at (x, z) pointing `heading`. */
@@ -129,7 +138,8 @@ export class JetCore {
     this.t += dt;
     if (input.throttle !== undefined) this.throttle = clamp(input.throttle, 0, 1);
     this.brakes = !!input.brakes;
-    let cmd = { pitch: input.pitch || 0, roll: input.roll || 0, yaw: input.yaw || 0 };
+    let cmd = this._cmd;
+    cmd.pitch = input.pitch || 0; cmd.roll = input.roll || 0; cmd.yaw = input.yaw || 0;
     if (this.ap) cmd = this.autopilot(dt, cmd);
     // turbofan spool: N1 follows the lever (idle 22%) slower up than down
     const n1Cmd = 0.22 + 0.78 * this.throttle, tau = n1Cmd > this.n1 ? this.ac.spoolUp : this.ac.spoolDown, n1Was = this.n1;
@@ -143,7 +153,7 @@ export class JetCore {
 
     // rotation: rate command
     const V = this.ias, auth = clamp(V / (this.ac.vr * 0.9), 0.15, 1);
-    const want = new THREE.Vector3(cmd.pitch * this.ac.pitchRate * auth, cmd.roll * this.ac.rollRate * auth, 0);
+    const want = this._want.set(cmd.pitch * this.ac.pitchRate * auth, cmd.roll * this.ac.rollRate * auth, 0);
     if (this.onGround) {
       want.y = 0; this.roll *= Math.exp(-6 * dt);
       if (V < this.ac.vr * 0.92 && cmd.pitch > 0) want.x = 0; // can't rotate before Vr
@@ -168,21 +178,36 @@ export class JetCore {
     if (this.onGround) this.pitch = clamp(this.pitch, 0, 0.24);
     this.updateQuat();
 
-    // translation: RK4 on velocity/position (attitude held over the step)
-    const a1 = this.accel(this.pos, this.vel, new THREE.Vector3());
-    const v2 = this.vel.clone().addScaledVector(a1, dt / 2), a2 = this.accel(this.pos, v2, new THREE.Vector3());
-    const v3 = this.vel.clone().addScaledVector(a2, dt / 2), a3 = this.accel(this.pos, v3, new THREE.Vector3());
-    const v4 = this.vel.clone().addScaledVector(a3, dt), a4 = this.accel(this.pos, v4, new THREE.Vector3());
-    const dv = a1.add(a2.multiplyScalar(2)).add(a3.multiplyScalar(2)).add(a4).multiplyScalar(dt / 6);
-    const vOld = this.vel.clone(); this.vel.add(dv);
-    this.pos.addScaledVector(vOld.add(this.vel).multiplyScalar(0.5), dt);
+    // translation: RK4 on velocity/position (attitude held over the step) — zero-allocation
+    const a1 = this.accel(this.pos, this.vel, this._a1);
+    this._v2.copy(this.vel).addScaledVector(a1, dt / 2);
+    const a2 = this.accel(this.pos, this._v2, this._a2);
+    this._v3.copy(this.vel).addScaledVector(a2, dt / 2);
+    const a3 = this.accel(this.pos, this._v3, this._a3);
+    this._v4.copy(this.vel).addScaledVector(a3, dt);
+    const a4 = this.accel(this.pos, this._v4, this._a4);
+    this._dv.copy(a1).add(this._a2.multiplyScalar(2)).add(this._a3.multiplyScalar(2)).add(a4).multiplyScalar(dt / 6);
+    this._vOld.copy(this.vel);
+    this.vel.add(this._dv);
+    this.pos.addScaledVector(this._vOld.add(this.vel).multiplyScalar(0.5), dt);
     if (this.onGround) this.groundRoll(dt);
     this.groundContact(dt);
+    // Edge-case robustness: clamp / recover from non-finite states (NaN, Inf) without allocation
+    if (!Number.isFinite(this.pos.x) || !Number.isFinite(this.pos.y) || !Number.isFinite(this.pos.z) ||
+        !Number.isFinite(this.vel.x) || !Number.isFinite(this.vel.y) || !Number.isFinite(this.vel.z) ||
+        !Number.isFinite(this.pitch) || !Number.isFinite(this.roll) || !Number.isFinite(this.heading)) {
+      this.vel.set(0, 0, 0);
+      this.rates.set(0, 0, 0);
+      this.pitch = clamp(this.pitch, -1.2, 1.3) || 0;
+      this.roll = clamp(this.roll, -1.4, 1.4) || 0;
+      this.heading = wrapPi(this.heading) || 0;
+      if (!Number.isFinite(this.pos.y)) this.pos.y = this.ground(this.pos.x || 0, this.pos.z || 0) + this.ac.gearHeight;
+    }
   }
 
   groundRoll(dt) {
     // tyres: no sideways slide, rolling + brake friction along the nose
-    const fwd = new THREE.Vector3(Math.sin(this.heading), 0, -Math.cos(this.heading));
+    const fwd = this._fwd.set(Math.sin(this.heading), 0, -Math.cos(this.heading));
     let along = this.vel.dot(fwd);
     const mu = this.brakes ? 0.45 : 0.02, dec = mu * G * dt;
     along = Math.abs(along) <= dec ? 0 : along - Math.sign(along) * dec;
@@ -206,7 +231,8 @@ export class JetCore {
   /** mode: 'hold' (hdg, alt, spd), 'nav' ({x,z} target, alt, spd), 'land' (runway) or null. */
   setAutopilot(ap) { this.ap = ap ? { ...ap, iErr: 0 } : null; }
   autopilot(dt, manual) {
-    const ap = this.ap, V = this.ias, out = { pitch: 0, roll: 0, yaw: 0 };
+    const ap = this.ap, V = this.ias, out = this._apOut;
+    out.pitch = 0; out.roll = 0; out.yaw = 0;
     if (Math.abs(manual.pitch) > 0.4 || Math.abs(manual.roll) > 0.4) { this.ap = null; this.apDisc = true; return manual; } // stick override disconnects
     let hdg = ap.hdg ?? this.heading, alt = ap.alt ?? this.pos.y, spd = ap.spd ?? this.ac.vcruise, path = null;
     if (ap.mode === 'nav' && ap.to) hdg = Math.atan2(ap.to.x - this.pos.x, -(ap.to.z - this.pos.z));
@@ -240,19 +266,31 @@ export class JetCore {
     const right = dx * -fz + dz * fx;                                            // + = right of the centreline
     const gy = this.ground(thx, thz) + this.ac.gearHeight, h = this.pos.y - gy, ap = this.ap || (this._fd ||= {});
     const sc = Math.max(1, this.ac.vapp / (88 / KT));           // faster airplanes get a longer, gentler final
+    const g = this._guide;
     // join a 7 km final from wherever we are: fly to the intercept fix first unless already lined up behind the runway
     if (!ap.final) {
       const lined = along > 6000 && along < 12000 && Math.abs(right) < along * 0.2 && h < along * 0.0524 + 150 && Math.abs(wrapPi(this.heading - r.heading)) < 1.2;
       const ix = thx - fx * 7000 * sc, iz = thz - fz * 7000 * sc, di = Math.hypot(ix - this.pos.x, iz - this.pos.z);
       if (lined || di < 1200 * sc) ap.final = true;
-      else return { hdg: Math.atan2(ix - this.pos.x, -(iz - this.pos.z)), alt: gy + clamp((di - 4000) * 0.055, 380, Math.max(380, this.pos.y - gy)), spd: di > 15000 ? Math.min(this.ac.vcruise, 250 / KT) : this.ac.vapp * 1.7, path: null }; // ~3° descent profile to the fix
+      else {
+        g.hdg = Math.atan2(ix - this.pos.x, -(iz - this.pos.z));
+        g.alt = gy + clamp((di - 4000) * 0.055, 380, Math.max(380, this.pos.y - gy));
+        g.spd = di > 15000 ? Math.min(this.ac.vcruise, 250 / KT) : this.ac.vapp * 1.7;
+        g.path = null;
+        return g;
+      }
     }
-    if (along < 250 && h > 45) { ap.final = false; ap.goArounds = (ap.goArounds || 0) + 1; if (this.ap) { this.gear = false; this.flaps = 1; } return { hdg: r.heading, alt: gy + 450, spd: this.ac.vapp * 1.6, path: 0.08 }; } // too high: go around
+    if (along < 250 && h > 45) { ap.final = false; ap.goArounds = (ap.goArounds || 0) + 1; if (this.ap) { this.gear = false; this.flaps = 1; }
+      g.hdg = r.heading; g.alt = gy + 450; g.spd = this.ac.vapp * 1.6; g.path = 0.08;
+      return g; } // too high: go around
     if (this.ap) { if (along < 4000) { this.flaps = 2; this.gear = true; } else if (along < 7500) this.flaps = Math.max(this.flaps, 1); } // only the autopilot moves your levers
     const hdg = r.heading - clamp(right * 0.0025 / sc, -0.6, 0.6);
-    if (h < 8) return { hdg: r.heading - clamp(right * 0.002, -0.05, 0.05), alt: gy, spd: this.ac.vapp * 0.75, path: -0.006 * sc * sc };   // flare (firmer for fast airplanes: no floating)
+    if (h < 8) {
+      g.hdg = r.heading - clamp(right * 0.002, -0.05, 0.05); g.alt = gy; g.spd = this.ac.vapp * 0.75; g.path = -0.006 * sc * sc;
+      return g; }   // flare (firmer for fast airplanes: no floating)
     const target = Math.max(0, along) * 0.0524;                                  // 3° glide path
     const path = h > target + 30 ? -0.09 : clamp(-0.0524 + (target - h) * 0.004, -0.09, 0.01);
-    return { hdg, alt: gy, spd: along < 4000 ? this.ac.vapp : this.ac.vapp * 1.5, path };
+    g.hdg = hdg; g.alt = gy; g.spd = along < 4000 ? this.ac.vapp : this.ac.vapp * 1.5; g.path = path;
+    return g;
   }
 }

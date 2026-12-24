@@ -1,0 +1,250 @@
+city,street_key,street,source_ids,samples,baseline_correct,baseline_blocked,candidate_correct,candidate_blocked,status
+ldn,ldn-adam_st,Adam Street,24511395 | 4254101 | 584351062,40,0,7,40,0,Desktop/touch simulated source points; not full navigation
+ldn,ldn-aquinas_st,Aquinas Street,4253333,20,0,13,20,0,Desktop/touch simulated source points; not full navigation
+ldn,ldn-barge_house_st,Barge House Street,4253335 | 666112376,75,0,15,75,0,Desktop/touch simulated source points; not full navigation
+ldn,ldn-bear_ln,Bear Lane,4253559 | 8364026 | 96697806,70,0,39,70,0,Desktop/touch simulated source points; not full navigation
+ldn,ldn-bell_yard_mews,Bell Yard Mews,1436007167 | 39348253 | 39348255,35,0,17,35,0,Desktop/touch simulated source points; not full navigation
+ldn,ldn-bittern_st,Bittern Street,64972121,35,0,21,35,0,Desktop/touch simulated source points; not full navigation
+ldn,ldn-boundary_row,Boundary Row,4209436 | 744804904 | 889230198 | 982369059 | 982369060,55,0,0,55,0,Desktop/touch simulated source points; not full navigation
+ldn,ldn-bouverie_st,Bouverie Street,148685785 | 888781920 | 901407356 | 901412602 | 901412603,60,0,0,60,0,Desktop/touch simulated source points; not full navigation
+ldn,ldn-bow_st,Bow Street,1178499107 | 139420244 | 49797427,50,0,13,50,0,Desktop/touch simulated source points; not full navigation
+ldn,ldn-boyfield_st,Boyfield Street,4255666,40,0,6,40,0,Desktop/touch simulated source points; not full navigation
+ldn,ldn-bride_ln,Bride Lane,1556825205 | 158615405 | 35359130 | 975134850 | 975134851,80,0,59,80,0,Desktop/touch simulated source points; not full navigation
+ldn,ldn-bridewell_pl,Bridewell Place,4074212,35,0,25,35,0,Desktop/touch simulated source points; not full navigation
+ldn,ldn-burrell_st,Burrell Street,1214793385 | 26246501 | 4253558 | 4253749 | 537863430 | 537863431,105,0,76,105,0,Desktop/touch simulated source points; not full navigation
+ldn,ldn-carmelite_st,Carmelite Street,148677426 | 98344119,65,0,20,65,0,Desktop/touch simulated source points; not full navigation
+ldn,ldn-clements_ln,Clements Lane,4211271,45,0,12,45,0,Desktop/touch simulated source points; not full navigation
+ldn,ldn-coin_st,Coin Street,148671130 | 148671136,65,0,11,65,0,Desktop/touch simulated source points; not full navigation
+ldn,ldn-colombo_st,Colombo Street,29065860 | 4253556 | 770525975,80,0,27,80,0,Desktop/touch simulated source points; not full navigation
+ldn,ldn-cons_st,Cons Street,4254078,10,0,7,10,0,Desktop/touch simulated source points; not full navigation
+ldn,ldn-coopers_row,Cooper's Row,1054954943 | 1054954946 | 1418383917 | 1418383918 | 45902540 | 45902732 | 60807959,85,0,15,85,0,Desktop/touch simulated source points; not full navigation
+ldn,ldn-copperfield_st,Copperfield Street,1422284451 | 4305893,35,0,0,35,0,Desktop/touch simulated source points; not full navigation
+ldn,ldn-crosby_row,Crosby Row,11850147 | 1566480670 | 666129474,85,0,41,85,0,Desktop/touch simulated source points; not full navigation
+ldn,ldn-curlew_st,Curlew Street,24805317,30,0,11,30,0,Desktop/touch simulated source points; not full navigation
+ldn,ldn-dodson_st,Dodson Street,41754823 | 4255730 | 666149161,45,0,8,45,0,Desktop/touch simulated source points; not full navigation
+ldn,ldn-fenchurch_ave,Fenchurch Avenue,1186060032 | 141671245 | 492801851 | 492801852,45,0,0,45,0,Desktop/touch simulated source points; not full navigation
+ldn,ldn-garrick_st,Garrick Street,1065127957 | 1065127958 | 303982846 | 4260265,50,0,5,50,0,Desktop/touch simulated source points; not full navigation
+ldn,ldn-glasshill_st,Glasshill Street,31765735,25,0,7,25,0,Desktop/touch simulated source points; not full navigation
+ldn,ldn-great_newport_st,Great Newport Street,1065127955 | 1065127956 | 4260282,40,0,20,40,0,Desktop/touch simulated source points; not full navigation
+ldn,ldn-great_scotland_yard,Great Scotland Yard,230503366 | 230503369 | 4256545 | 4256546,65,0,8,65,0,Desktop/touch simulated source points; not full navigation
+ldn,ldn-guy_st,Guy Street,26248218 | 492586221 | 492586224,50,0,13,50,0,Desktop/touch simulated source points; not full navigation
+ldn,ldn-hankey_pl,Hankey Place,5130985,155,0,87,155,0,Desktop/touch simulated source points; not full navigation
+ldn,ldn-hatfields,Hatfields,1003622526 | 1003622527 | 158540399 | 2731436 | 370833633 | 4254059 | 661855275 | 661855276,165,0,29,165,0,Desktop/touch simulated source points; not full navigation
+ldn,ldn-joan_st,Joan Street,4254048,55,0,10,55,0,Desktop/touch simulated source points; not full navigation
+ldn,ldn-kean_st,Kean Street,148386201,40,0,18,40,0,Desktop/touch simulated source points; not full navigation
+ldn,ldn-king_james_st,King James Street,30772499 | 370832021 | 541355709 | 588020745,85,0,37,85,0,Desktop/touch simulated source points; not full navigation
+ldn,ldn-kings_bench_st,Kings Bench Street,4255669 | 4255670,20,0,7,20,0,Desktop/touch simulated source points; not full navigation
+ldn,ldn-kipling_st,Kipling Street,1249968223 | 26248215 | 26248216 | 414886380 | 492586222,85,0,27,85,0,Desktop/touch simulated source points; not full navigation
+ldn,ldn-knightrider_st,Knightrider Street,4253224,30,0,5,30,0,Desktop/touch simulated source points; not full navigation
+ldn,ldn-lamb_walk,Lamb Walk,38281604,30,0,2,30,0,Desktop/touch simulated source points; not full navigation
+ldn,ldn-lant_st,Lant Street,31538622 | 4255522 | 627826162 | 684607763 | 68739835 | 910041615,90,0,37,90,0,Desktop/touch simulated source points; not full navigation
+ldn,ldn-lavington_st,Lavington Street,1080159068 | 4253745 | 646240656,60,0,21,60,0,Desktop/touch simulated source points; not full navigation
+ldn,ldn-library_st,Library Street,8114115,65,0,15,65,0,Desktop/touch simulated source points; not full navigation
+ldn,ldn-loman_st,Loman Street,1422284401 | 4255170,30,0,0,30,0,Desktop/touch simulated source points; not full navigation
+ldn,ldn-meymott_st,Meymott Street,4253455 | 492590157 | 506015142,55,0,11,55,0,Desktop/touch simulated source points; not full navigation
+ldn,ldn-mincing_ln,Mincing Lane,1054963182 | 1054963183 | 141321075,55,0,13,55,0,Desktop/touch simulated source points; not full navigation
+ldn,ldn-morocco_st,Morocco Street,1488988091 | 25948589 | 384764138 | 414886381 | 860885493,75,0,25,75,0,Desktop/touch simulated source points; not full navigation
+ldn,ldn-nelson_square,Nelson Square,4255128 | 58780084 | 678658474,135,0,7,135,0,Desktop/touch simulated source points; not full navigation
+ldn,ldn-nicholson_st,Nicholson Street,392134503 | 537863434 | 537863438,45,0,0,45,0,Desktop/touch simulated source points; not full navigation
+ldn,ldn-paris_garden,Paris Garden,4253704,80,0,6,80,0,Desktop/touch simulated source points; not full navigation
+ldn,ldn-pilgrimage_st,Pilgrimage Street,1094378593 | 1094378594 | 1436946533 | 197398744 | 26248225 | 379017485 | 379017487,115,0,26,115,0,Desktop/touch simulated source points; not full navigation
+ldn,ldn-porlock_st,Porlock Street,11850163,35,0,14,35,0,Desktop/touch simulated source points; not full navigation
+ldn,ldn-portsoken_st,Portsoken Street,1054586778 | 1054586779 | 495508813 | 495508814 | 7845698,50,0,4,50,0,Desktop/touch simulated source points; not full navigation
+ldn,ldn-roupell_st,Roupell Street,153789245 | 4253761 | 49009323,40,0,4,40,0,Desktop/touch simulated source points; not full navigation
+ldn,ldn-rushworth_st,Rushworth Street,1249947056 | 31765734 | 999440227,50,0,13,50,0,Desktop/touch simulated source points; not full navigation
+ldn,ldn-sawyer_st,Sawyer Street,4255168 | 666113869 | 684607760 | 910041614,80,0,21,80,0,Desktop/touch simulated source points; not full navigation
+ldn,ldn-scoresby_st,Scoresby Street,394243996,15,0,9,15,0,Desktop/touch simulated source points; not full navigation
+ldn,ldn-silex_st,Silex Street,4255667 | 502701276,30,0,26,30,0,Desktop/touch simulated source points; not full navigation
+ldn,ldn-snowsfields,Snowsfields,1566480668 | 1566480669 | 31248218 | 414886379 | 492586223 | 4976007 | 662227311,155,0,41,155,0,Desktop/touch simulated source points; not full navigation
+ldn,ldn-st_mary_at_hill,St. Mary at Hill,4260236,25,0,5,25,0,Desktop/touch simulated source points; not full navigation
+ldn,ldn-staple_st,Staple Street,5130986,25,0,7,25,0,Desktop/touch simulated source points; not full navigation
+ldn,ldn-sterry_st,Sterry Street,26248222,25,0,2,25,0,Desktop/touch simulated source points; not full navigation
+ldn,ldn-stones_end_st,Stones End Street,1565578642 | 4255675,65,0,17,65,0,Desktop/touch simulated source points; not full navigation
+ldn,ldn-sweeney_crescent,Sweeney Crescent,4976009 | 525269017,70,0,25,70,0,Desktop/touch simulated source points; not full navigation
+ldn,ldn-tallis_st,Tallis Street,146972361 | 4074211,30,0,17,30,0,Desktop/touch simulated source points; not full navigation
+ldn,ldn-tavistock_st,Tavistock Street,148377825 | 31476268 | 324319421 | 585735068,80,0,12,80,0,Desktop/touch simulated source points; not full navigation
+ldn,ldn-tennis_st,Tennis Street,1249957902 | 8364314,105,0,8,105,0,Desktop/touch simulated source points; not full navigation
+ldn,ldn-theed_st,Theed Street,302026659 | 49009324 | 8363987,55,0,8,55,0,Desktop/touch simulated source points; not full navigation
+ldn,ldn-tyers_gate,Tyers Gate,32738939,20,0,1,20,0,Desktop/touch simulated source points; not full navigation
+ldn,ldn-whittlesey_st,Whittlesey Street,8363984,20,0,0,20,0,Desktop/touch simulated source points; not full navigation
+ldn,ldn-winchester_walk,Winchester Walk,1213045491 | 27801152,15,0,8,15,0,Desktop/touch simulated source points; not full navigation
+ldn,ldn-wootton_st,Wootton Street,308116169 | 4254076,20,0,8,20,0,Desktop/touch simulated source points; not full navigation
+stl,stl-biddle_st,Biddle St,1103689925200,30,0,4,30,0,Desktop/touch simulated source points; not full navigation
+stl,stl-brooklyn_st,Brooklyn St,110451967969,25,0,0,25,0,Desktop/touch simulated source points; not full navigation
+stl,stl-bryant_st,Bryant St,110451965086,40,0,12,40,0,Desktop/touch simulated source points; not full navigation
+stl,stl-cerre_st,Cerre St,1102216608663 | 1105046014462,65,0,1,65,0,Desktop/touch simulated source points; not full navigation
+stl,stl-cochran_pl,Cochran Pl,110451967062,55,0,11,55,0,Desktop/touch simulated source points; not full navigation
+stl,stl-collins_st,Collins St,110451967075,55,0,0,55,0,Desktop/touch simulated source points; not full navigation
+stl,stl-columbus_square_dr,Columbus Square Dr,110451969608,5,0,3,5,0,Desktop/touch simulated source points; not full navigation
+stl,stl-commercial_st,Commercial St,1106040306148,25,0,0,25,0,Desktop/touch simulated source points; not full navigation
+stl,stl-convention_rd,Convention Rd,1103670958938,15,0,5,15,0,Desktop/touch simulated source points; not full navigation
+stl,stl-dillon_ct,Dillon Ct,1103676999404,20,0,0,20,0,Desktop/touch simulated source points; not full navigation
+stl,stl-division_st,Division St,110451968081,5,0,2,5,0,Desktop/touch simulated source points; not full navigation
+stl,stl-e_14th_st,E 14th St,110451963058,55,0,12,55,0,Desktop/touch simulated source points; not full navigation
+stl,stl-eugenia_st,Eugenia St,110451967184,15,0,7,15,0,Desktop/touch simulated source points; not full navigation
+stl,stl-gay_st,Gay St,110451962934,10,0,1,10,0,Desktop/touch simulated source points; not full navigation
+stl,stl-hempstead_st,Hempstead St,110451968773,15,0,0,15,0,Desktop/touch simulated source points; not full navigation
+stl,stl-howard_st,Howard St,110451965336 | 1106077707299,80,0,19,80,0,Desktop/touch simulated source points; not full navigation
+stl,stl-johnson_st,Johnson St,110451967321,5,0,3,5,0,Desktop/touch simulated source points; not full navigation
+stl,stl-lasalle_ln,Lasalle Ln,1105046637932,15,0,0,15,0,Desktop/touch simulated source points; not full navigation
+stl,stl-lasalle_st,Lasalle St,1102210376240,15,0,0,15,0,Desktop/touch simulated source points; not full navigation
+stl,stl-linden_st,Linden St,110451965412 | 110451965413,30,0,5,30,0,Desktop/touch simulated source points; not full navigation
+stl,stl-long_way,Long Way,110451963513,15,0,3,15,0,Desktop/touch simulated source points; not full navigation
+stl,stl-love_joy_ln,Love Joy Ln,110451968238,5,0,0,5,0,Desktop/touch simulated source points; not full navigation
+stl,stl-lumiere_pl_blvd,Lumiere Place Blvd,1102649275372,35,0,0,35,0,Desktop/touch simulated source points; not full navigation
+stl,stl-manhattan_pl,Manhattan Pl,110451968866,15,0,5,15,0,Desktop/touch simulated source points; not full navigation
+stl,stl-mayfair_plz,Mayfair Plz,1103689925900 | 1103689925901,40,0,13,40,0,Desktop/touch simulated source points; not full navigation
+stl,stl-murphy_park_dr,Murphy Park Dr,110451969392,15,0,6,15,0,Desktop/touch simulated source points; not full navigation
+stl,stl-n_19th_st,N 19th St,110451963111,25,0,11,25,0,Desktop/touch simulated source points; not full navigation
+stl,stl-n_21st_st,N 21st St,1102216628850 | 1103689927175,60,0,19,60,0,Desktop/touch simulated source points; not full navigation
+stl,stl-new_haven,New Haven,1103579692672,5,0,2,5,0,Desktop/touch simulated source points; not full navigation
+stl,stl-new_haven_ct,New Haven Ct,11015682290445,10,0,7,10,0,Desktop/touch simulated source points; not full navigation
+stl,stl-outer_rd,Outer Rd,110451964644,15,0,0,15,0,Desktop/touch simulated source points; not full navigation
+stl,stl-phipps_st,Phipps St,1103309126788,25,0,9,25,0,Desktop/touch simulated source points; not full navigation
+stl,stl-preservation_pl,Preservation Pl,110451969526,60,0,19,60,0,Desktop/touch simulated source points; not full navigation
+stl,stl-s_10th_st,S 10th St,110451962988,45,0,9,45,0,Desktop/touch simulated source points; not full navigation
+stl,stl-s_12th_st,S 12th St,1103689925798 | 1105046638118,45,0,10,45,0,Desktop/touch simulated source points; not full navigation
+stl,stl-s_15th_st,S 15th St,110451963065 | 110451963066 | 110451963067,55,0,16,55,0,Desktop/touch simulated source points; not full navigation
+stl,stl-s_16th_st,S 16th St,110451963073,85,0,28,85,0,Desktop/touch simulated source points; not full navigation
+stl,stl-s_17th_st,S 17th St,110451963085,25,0,9,25,0,Desktop/touch simulated source points; not full navigation
+stl,stl-s_20th_st,S 20th St,110451963119,45,0,21,45,0,Desktop/touch simulated source points; not full navigation
+stl,stl-s_21st_st,S 21st St,1105045950658 | 1105045950661,110,0,13,110,0,Desktop/touch simulated source points; not full navigation
+stl,stl-s_8th_st,S 8th St,1105598256138,80,0,12,80,0,Desktop/touch simulated source points; not full navigation
+stl,stl-s_9th_st,S 9th St,110451962912,25,0,9,25,0,Desktop/touch simulated source points; not full navigation
+stl,stl-s_memorial_dr,S Memorial Dr,1103692112682 | 110451968285,85,0,3,85,0,Desktop/touch simulated source points; not full navigation
+stl,stl-selby_pl,Selby Pl,110451964754,15,0,3,15,0,Desktop/touch simulated source points; not full navigation
+stl,stl-singleton_st,Singleton St,110451969008 | 110451969009,30,0,7,30,0,Desktop/touch simulated source points; not full navigation
+stl,stl-tubman_ln,Tubman Ln,110451966757,15,0,6,15,0,Desktop/touch simulated source points; not full navigation
+stl,stl-vinson_st,Vinson St,110451966785,20,0,8,20,0,Desktop/touch simulated source points; not full navigation
+stl,stl-w_16th_st,W 16th St,110451963075,30,0,10,30,0,Desktop/touch simulated source points; not full navigation
+como,como-a_aly,A Aly,1108311292004,5,0,0,5,0,Desktop/touch simulated source points; not full navigation
+como,como-allen_st,Allen St,110687385927,75,0,22,75,0,Desktop/touch simulated source points; not full navigation
+como,como-alton_ave,Alton Ave,110687385936,15,0,0,15,0,Desktop/touch simulated source points; not full navigation
+como,como-bass_ave,Bass Ave,110687385618,80,0,0,80,0,Desktop/touch simulated source points; not full navigation
+como,como-birch_rd,Birch Rd,110687385959,20,0,0,20,0,Desktop/touch simulated source points; not full navigation
+como,como-boone_dr,Boone Dr,110687385970,35,0,10,35,0,Desktop/touch simulated source points; not full navigation
+como,como-bouchelle_ave,Bouchelle Ave,110687388771,50,0,12,50,0,Desktop/touch simulated source points; not full navigation
+como,como-bryant_st,Bryant St,110687386635,75,0,8,75,0,Desktop/touch simulated source points; not full navigation
+como,como-burnam_ave,Burnam Ave,110687386641,15,0,0,15,0,Desktop/touch simulated source points; not full navigation
+como,como-chestnut_st,Chestnut St,110687388173,20,0,12,20,0,Desktop/touch simulated source points; not full navigation
+como,como-circus_ave,Circus Ave,110687386692,20,0,12,20,0,Desktop/touch simulated source points; not full navigation
+como,como-conley_ave,Conley Ave,110687386702,160,0,53,160,0,Desktop/touch simulated source points; not full navigation
+como,como-ct_st,Court St,110687386055,15,0,0,15,0,Desktop/touch simulated source points; not full navigation
+como,como-crestmere_ave,Crestmere Ave,110687388842,20,0,0,20,0,Desktop/touch simulated source points; not full navigation
+como,como-davis_st,Davis St,110687386079,20,0,12,20,0,Desktop/touch simulated source points; not full navigation
+como,como-dorsey_st,Dorsey St,110687386746,55,0,19,55,0,Desktop/touch simulated source points; not full navigation
+como,como-dysart_st,Dysart St,110687386762,40,0,0,40,0,Desktop/touch simulated source points; not full navigation
+como,como-e_burnam_rd,E Burnam Rd,110687386644,105,0,0,105,0,Desktop/touch simulated source points; not full navigation
+como,como-e_clarkson_rd,E Clarkson Rd,110687388178,75,0,15,75,0,Desktop/touch simulated source points; not full navigation
+como,como-e_lathrop_rd,E Lathrop Rd,110687387692,20,0,0,20,0,Desktop/touch simulated source points; not full navigation
+como,como-e_pkwy_dr,E Parkway Dr,110687387802,80,0,0,80,0,Desktop/touch simulated source points; not full navigation
+como,como-e_stewart_rd,E Stewart Rd,110687387953,140,0,13,140,0,Desktop/touch simulated source points; not full navigation
+como,como-e_worley_st,E Worley St,110687387308,115,0,0,115,0,Desktop/touch simulated source points; not full navigation
+como,como-gentry_ave,Gentry Ave,110687386812,5,0,2,5,0,Desktop/touch simulated source points; not full navigation
+como,como-hamilton_way,Hamilton Way,110687388309,20,0,7,20,0,Desktop/touch simulated source points; not full navigation
+como,como-hickman_ave,Hickman Ave,110687387595,110,0,0,110,0,Desktop/touch simulated source points; not full navigation
+como,como-hickory_st,Hickory St,110687387600,30,0,0,30,0,Desktop/touch simulated source points; not full navigation
+como,como-hodge_st,Hodge St,110687386190,15,0,0,15,0,Desktop/touch simulated source points; not full navigation
+como,como-hubbell_dr,Hubbell Dr,110687387622,20,0,12,20,0,Desktop/touch simulated source points; not full navigation
+como,como-lancaster_dr,Lancaster Dr,110687388999,15,0,7,15,0,Desktop/touch simulated source points; not full navigation
+como,como-lasalle_pl,Lasalle Pl,110687387691,55,0,0,55,0,Desktop/touch simulated source points; not full navigation
+como,como-lee_st,Lee St,110687385568,35,0,0,35,0,Desktop/touch simulated source points; not full navigation
+como,como-lowry_st,Lowry St,110687386260,15,0,10,15,0,Desktop/touch simulated source points; not full navigation
+como,como-lyon_st,Lyon St,110687385779,50,0,14,50,0,Desktop/touch simulated source points; not full navigation
+como,como-mary_st,Mary St,110687385789,30,0,0,30,0,Desktop/touch simulated source points; not full navigation
+como,como-matthews_st,Matthews St,110687388422,15,0,0,15,0,Desktop/touch simulated source points; not full navigation
+como,como-melbourne_st,Melbourne St,110687389039,100,0,42,100,0,Desktop/touch simulated source points; not full navigation
+como,como-missouri_ave,Missouri Ave,110687388443,10,0,5,10,0,Desktop/touch simulated source points; not full navigation
+como,como-n_10th_st,N 10th St,110687385591,75,0,34,75,0,Desktop/touch simulated source points; not full navigation
+como,como-n_1st_st,N 1st St,110687385463,35,0,0,35,0,Desktop/touch simulated source points; not full navigation
+como,como-n_2nd_st,N 2nd St,110687385476,15,0,0,15,0,Desktop/touch simulated source points; not full navigation
+como,como-n_5th_st,N 5th St,110687385492,145,0,52,145,0,Desktop/touch simulated source points; not full navigation
+como,como-noble_ct,Noble Ct,110687386302,40,0,0,40,0,Desktop/touch simulated source points; not full navigation
+como,como-orr_st,Orr St,110687385582,50,0,0,50,0,Desktop/touch simulated source points; not full navigation
+como,como-otto_ct,Otto Ct,110687385807,20,0,11,20,0,Desktop/touch simulated source points; not full navigation
+como,como-paquin_st,Paquin St,110687387042,50,0,0,50,0,Desktop/touch simulated source points; not full navigation
+como,como-paris_ct,Paris Ct,110687386329,20,0,0,20,0,Desktop/touch simulated source points; not full navigation
+como,como-park_hill_ave,Park Hill Ave,110687389076,20,0,0,20,0,Desktop/touch simulated source points; not full navigation
+como,como-pendleton_st,Pendleton St,110687389084,80,0,23,80,0,Desktop/touch simulated source points; not full navigation
+como,como-pratt_st,Pratt St,110687386354,15,0,3,15,0,Desktop/touch simulated source points; not full navigation
+como,como-ripley_st,Ripley St,110687387101,130,0,0,130,0,Desktop/touch simulated source points; not full navigation
+como,como-rosemary_ln,Rosemary Ln,110687388573,25,0,7,25,0,Desktop/touch simulated source points; not full navigation
+como,como-s_10th_st,S 10th St,110687385593,70,0,7,70,0,Desktop/touch simulated source points; not full navigation
+como,como-s_2nd_st,S 2nd St,110687385478,25,0,0,25,0,Desktop/touch simulated source points; not full navigation
+como,como-s_4th_st,S 4th St,110687385489 | 110687385490 | 110687385491,75,0,25,75,0,Desktop/touch simulated source points; not full navigation
+como,como-s_6th_st,S 6th St,110687385497,130,0,5,130,0,Desktop/touch simulated source points; not full navigation
+como,como-s_7th_st,S 7th St,110687385505,65,0,1,65,0,Desktop/touch simulated source points; not full navigation
+como,como-s_8th_st,S 8th St,110687385509,65,0,0,65,0,Desktop/touch simulated source points; not full navigation
+como,como-s_garth_ave,S Garth Ave,110687386153,115,0,0,115,0,Desktop/touch simulated source points; not full navigation
+como,como-s_william_st,S William St,110687388035,160,0,0,160,0,Desktop/touch simulated source points; not full navigation
+como,como-sanford_st,Sanford St,110687387913,15,0,10,15,0,Desktop/touch simulated source points; not full navigation
+como,como-shockley_st,Shockley St,110687388607,15,0,0,15,0,Desktop/touch simulated source points; not full navigation
+como,como-st_james_st,St James St,110687388622,5,0,0,5,0,Desktop/touch simulated source points; not full navigation
+como,como-st_joseph_st,St Joseph St,110687389209,25,0,1,25,0,Desktop/touch simulated source points; not full navigation
+como,como-switzler_st,Switzler St,110687388635 | 110687388637,55,0,20,55,0,Desktop/touch simulated source points; not full navigation
+como,como-thilly_ave,Thilly Ave,110687387214,25,0,0,25,0,Desktop/touch simulated source points; not full navigation
+como,como-trinity_pl,Trinity Pl,1102302389357,40,0,16,40,0,Desktop/touch simulated source points; not full navigation
+como,como-turner_ave,Turner Ave,110687387237,95,0,27,95,0,Desktop/touch simulated source points; not full navigation
+como,como-university_hts,University Hts,110687389633 | 110687389634 | 110687389635,130,0,32,130,0,Desktop/touch simulated source points; not full navigation
+como,como-university_village,University Village,110687390534 | 110687390535 | 110687390536 | 110687390537,185,0,74,185,0,Desktop/touch simulated source points; not full navigation
+como,como-watson_pl,Watson Pl,110687387279,30,0,0,30,0,Desktop/touch simulated source points; not full navigation
+como,como-waugh_st,Waugh St,110687386518,50,0,15,50,0,Desktop/touch simulated source points; not full navigation
+como,como-willis_ave,Willis Ave,110687387296,35,0,0,35,0,Desktop/touch simulated source points; not full navigation
+como,como-woodlawn_ave,Woodlawn Ave,110687388717,40,0,0,40,0,Desktop/touch simulated source points; not full navigation
+jc,jc-ash_st,Ash St,110330594027,45,0,15,45,0,Desktop/touch simulated source points; not full navigation
+jc,jc-bellevue_ct,Bellevue Ct,110330595445,45,0,0,45,0,Desktop/touch simulated source points; not full navigation
+jc,jc-benton_st,Benton St,110330594646,35,0,0,35,0,Desktop/touch simulated source points; not full navigation
+jc,jc-capitol_ct,Capitol Ct,110330595095,40,0,20,40,0,Desktop/touch simulated source points; not full navigation
+jc,jc-center_st,Center St,110330594683,15,0,3,15,0,Desktop/touch simulated source points; not full navigation
+jc,jc-central_ct,Central Ct,1102148519593,20,0,2,20,0,Desktop/touch simulated source points; not full navigation
+jc,jc-cherry_st,Cherry St,1102866701398,110,0,26,110,0,Desktop/touch simulated source points; not full navigation
+jc,jc-commercial_way,Commercial Way,1102148514096,10,0,2,10,0,Desktop/touch simulated source points; not full navigation
+jc,jc-dawson_st,Dawson St,110330594719,15,0,2,15,0,Desktop/touch simulated source points; not full navigation
+jc,jc-deeg_st,Deeg St,110330594095,15,0,0,15,0,Desktop/touch simulated source points; not full navigation
+jc,jc-delaware_st,Delaware St,110330595510,20,0,0,20,0,Desktop/touch simulated source points; not full navigation
+jc,jc-delongs_way,Delong's Way,1102632665919,5,0,2,5,0,Desktop/touch simulated source points; not full navigation
+jc,jc-e_ashley_st,E Ashley St,1102220380283 | 1102220380284,80,0,15,80,0,Desktop/touch simulated source points; not full navigation
+jc,jc-e_atchison_st,E Atchison St,110330595440 | 110330595441,100,0,21,100,0,Desktop/touch simulated source points; not full navigation
+jc,jc-e_cedar_st,E Cedar St,110330594348,15,0,2,15,0,Desktop/touch simulated source points; not full navigation
+jc,jc-e_fillmore_st,E Fillmore St,110330595539,15,0,4,15,0,Desktop/touch simulated source points; not full navigation
+jc,jc-e_hess_way,E Hess Way,1102148526742 | 1102148526945,15,0,3,15,0,Desktop/touch simulated source points; not full navigation
+jc,jc-e_tanner_way,E Tanner Way,1102148526793,15,0,3,15,0,Desktop/touch simulated source points; not full navigation
+jc,jc-guhleman_way,Guhleman Way,1102632665988,5,0,1,5,0,Desktop/touch simulated source points; not full navigation
+jc,jc-handly_ln,Handly Ln,110330594776,15,0,3,15,0,Desktop/touch simulated source points; not full navigation
+jc,jc-hawthorne_pkwy,Hawthorne Pkwy,110330595915,40,0,0,40,0,Desktop/touch simulated source points; not full navigation
+jc,jc-hickory_st,Hickory St,110330595203,45,0,25,45,0,Desktop/touch simulated source points; not full navigation
+jc,jc-justus_st,Justus St,110330594815,15,0,0,15,0,Desktop/touch simulated source points; not full navigation
+jc,jc-locust_st,Locust St,110330594833,40,0,3,40,0,Desktop/touch simulated source points; not full navigation
+jc,jc-maple_st,Maple St,110330594480,5,0,1,5,0,Desktop/touch simulated source points; not full navigation
+jc,jc-moerschel_way,Moerschel Way,1102148515598,5,0,1,5,0,Desktop/touch simulated source points; not full navigation
+jc,jc-mulberry_st,Mulberry St,110330595631,90,0,23,90,0,Desktop/touch simulated source points; not full navigation
+jc,jc-n_chestnut_st,N Chestnut St,110330595484,15,0,4,15,0,Desktop/touch simulated source points; not full navigation
+jc,jc-ohio_st,Ohio St,110330594197,80,0,0,80,0,Desktop/touch simulated source points; not full navigation
+jc,jc-olive_st,Olive St,110330594496,30,0,9,30,0,Desktop/touch simulated source points; not full navigation
+jc,jc-park_ave,Park Ave,110330594204,30,0,9,30,0,Desktop/touch simulated source points; not full navigation
+jc,jc-parsons_way,Parsons Way,1102148513510 | 1102158924476,25,0,4,25,0,Desktop/touch simulated source points; not full navigation
+jc,jc-pine_st,Pine St,110330594218,30,0,5,30,0,Desktop/touch simulated source points; not full navigation
+jc,jc-pope_way,Pope Way,1102148509817,5,0,2,5,0,Desktop/touch simulated source points; not full navigation
+jc,jc-poplar_st,Poplar St,110330594942,20,0,2,20,0,Desktop/touch simulated source points; not full navigation
+jc,jc-rear_atchison,Rear Atchison,110330596723,5,0,1,5,0,Desktop/touch simulated source points; not full navigation
+jc,jc-roland_ct,Roland Ct,110330594956,15,0,0,15,0,Desktop/touch simulated source points; not full navigation
+jc,jc-school_st,School St,110330594973,15,0,0,15,0,Desktop/touch simulated source points; not full navigation
+jc,jc-schroeder_way,Schroeder Way,1102148511184,15,0,3,15,0,Desktop/touch simulated source points; not full navigation
+jc,jc-spruce_st,Spruce St,110330594987,15,0,2,15,0,Desktop/touch simulated source points; not full navigation
+jc,jc-st_marys_plz,St Marys Plz,110330595736,15,0,0,15,0,Desktop/touch simulated source points; not full navigation
+jc,jc-sullivan_st,Sullivan St,110330595746 | 110330595748,40,0,0,40,0,Desktop/touch simulated source points; not full navigation
+jc,jc-sycamore_st,Sycamore St,110330595753,15,0,0,15,0,Desktop/touch simulated source points; not full navigation
+jc,jc-tyler_st,Tyler St,110330594587,35,0,4,35,0,Desktop/touch simulated source points; not full navigation
+jc,jc-w_ashley_st,W Ashley St,110330594629,65,0,17,65,0,Desktop/touch simulated source points; not full navigation
+jc,jc-w_atchison_st,W Atchison St,1108310724274,35,0,9,35,0,Desktop/touch simulated source points; not full navigation
+jc,jc-w_cedar_st,W Cedar St,1102662524098,25,0,4,25,0,Desktop/touch simulated source points; not full navigation
+jc,jc-w_cedar_way,W Cedar Way,1105317208677,5,0,1,5,0,Desktop/touch simulated source points; not full navigation
+jc,jc-w_elm_st,W Elm St,110330594033,45,0,13,45,0,Desktop/touch simulated source points; not full navigation
+jc,jc-w_fillmore_st,W Fillmore St,1102220380225 | 1102220380226,10,0,1,10,0,Desktop/touch simulated source points; not full navigation
+jc,jc-w_franklin_st,W Franklin St,110330595548,15,0,1,15,0,Desktop/touch simulated source points; not full navigation
+jc,jc-w_handley_way,W Handley Way,1102148526717,5,0,0,5,0,Desktop/touch simulated source points; not full navigation
+jc,jc-w_hess_way,W Hess Way,1104259293087,40,0,8,40,0,Desktop/touch simulated source points; not full navigation
+jc,jc-w_miller_st,W Miller St,110330594888 | 110330594889,75,0,11,75,0,Desktop/touch simulated source points; not full navigation
+jc,jc-w_tanner_way,W Tanner Way,1102220382692,20,0,4,20,0,Desktop/touch simulated source points; not full navigation
+jc,jc-w_wall_way,W Wall Way,1102148527288,10,0,3,10,0,Desktop/touch simulated source points; not full navigation
+jc,jc-walnut_st,Walnut St,110330595037,20,0,7,20,0,Desktop/touch simulated source points; not full navigation

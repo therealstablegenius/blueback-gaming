@@ -7,6 +7,14 @@
  *  PROSPECT to BOSS and opens bigger jobs. Crews of up to five share the warehouse under a code.
  *  AFK are Blueback test tokens: no real money.
  */
+import { AERO } from './aero-models.js';
+import { EPISODE_JOB as episode1 } from '../../truth-ave-episodes/episode-001-the-last-intake.js';
+import { EPISODE_JOB as episode2 } from '../../truth-ave-episodes/episode-002-the-closed-loop.js';
+import { EPISODE_JOB as episode3 } from '../../truth-ave-episodes/episode-003-the-dead-wire.js';
+import { EPISODE_JOB as episode4 } from '../../truth-ave-episodes/episode-004-the-unlit-mile.js';
+import { EPISODE_JOB as episode5 } from '../../truth-ave-episodes/episode-005-the-uncollected.js';
+import { EPISODE_JOB as episode6 } from '../../truth-ave-episodes/episode-006-the-uncovered.js';
+import { EPISODE_JOB as episode7 } from '../../truth-ave-episodes/episode-007-the-undelivered.js';
 export const SAVE_KEY = 'bb-truth-ave-v1';
 /** The garage. Howard's own cars, then the crew vans. */
 export const CARS = Object.freeze([
@@ -15,6 +23,7 @@ export const CARS = Object.freeze([
   { id: 'escalade', name: '2007 Cadillac Escalade ESV', note: 'The mobile broadcast rig', kind: 'suv', color: 0x111114, trim: 0xc0c6cc, drive: 'car' },
   { id: 'van1', name: 'Crew Van 1 · Sprinter', note: 'PROSPECT livery, room for the whole crew', kind: 'van', color: 0x16181d, trim: 0xd4a54a, drive: 'car' },
   { id: 'van2', name: 'Crew Van 2 · Sprinter', note: 'The equipment van', kind: 'van', color: 0xe5e7eb, trim: 0x16181d, drive: 'car' },
+  ...['orbiter', 'dually', 'valkyrie'].map((id) => ({ id, name: AERO[id].name, note: AERO[id].note, kind: 'aero', model: id, color: AERO[id].color, trim: AERO[id].trim, drive: AERO[id].family })),
 ]);
 export const RANKS = Object.freeze([
   { name: 'PROSPECT', rep: 0 }, { name: 'RUNNER', rep: 300 }, { name: 'ASSOCIATE', rep: 900 }, { name: 'LIEUTENANT', rep: 2000 }, { name: 'BOSS', rep: 4000 },
@@ -23,10 +32,10 @@ export function rankOf(rep = 0) { let r = RANKS[0]; for (const k of RANKS) if (r
 
 // Kansas City points inside the Truth Ave streets (all real places)
 const P = {
-  vine: { lat: 39.0912, lon: -94.5554, label: '18th & Vine' }, prospect18: { lat: 39.0911, lon: -94.5508, label: 'Prospect & 18th' },
-  truman: { lat: 39.0956, lon: -94.5507, label: 'Prospect & Truman' }, paseo12: { lat: 39.0989, lon: -94.5561, label: 'The Paseo & 12th · the fountain' },
-  indep: { lat: 39.1068, lon: -94.5558, label: 'Independence Ave & The Paseo' }, cliff: { lat: 39.1124, lon: -94.551, label: 'Cliff Drive overlook' },
-  ne: { lat: 39.1082, lon: -94.5525, label: 'The Northeast' }, prospect9: { lat: 39.1005, lon: -94.5508, label: 'Prospect & 9th' }, prospect15: { lat: 39.0940, lon: -94.5508, label: 'Prospect & 15th' },
+  vine: { lat: 39.091232, lon: -94.563359, label: '18th & Vine' }, prospect18: { lat: 39.090807, lon: -94.551811, label: 'Prospect & 18th' },
+  truman: { lat: 39.094790, lon: -94.551611, label: 'Prospect & Truman' }, paseo12: { lat: 39.099255, lon: -94.563540, label: 'The Paseo & 12th · the fountain' },
+  indep: { lat: 39.106769, lon: -94.563426, label: 'Independence Ave & The Paseo' }, cliff: { lat: 39.114343, lon: -94.557939, label: 'Cliff Drive overlook' },
+  ne: { lat: 39.1082, lon: -94.55232, label: 'The Northeast' }, prospect9: { lat: 39.102471, lon: -94.551213, label: 'Prospect & 9th' }, prospect16: { lat: 39.093574, lon: -94.551672, label: 'Prospect & 16th' },
 };
 /** Street jobs, played in the Truth Ave streets with the car you took. step: reach a point, raise heat, or lose it. */
 export const STREET_JOBS = Object.freeze([
@@ -34,14 +43,17 @@ export const STREET_JOBS = Object.freeze([
     steps: [{ type: 'reach', ...P.vine, say: 'Package in the trunk.' }, { type: 'reach', ...P.indep, say: 'Delivered.' }] },
   { id: 'collect', name: 'THE COLLECTION', rank: 0, time: 360, pay: 220, rep: 90, brief: 'Three stops to collect from: the Paseo fountain, Prospect & Truman, the Cliff Drive overlook.',
     steps: [{ type: 'reach', ...P.paseo12 }, { type: 'reach', ...P.truman }, { type: 'reach', ...P.cliff }] },
-  { id: 'sprint', name: 'PROSPECT SPRINT', rank: 1, time: 150, pay: 260, rep: 110, brief: 'A street race up the Prospect corridor: 18th, 15th, Truman, 9th, then Independence Ave. Every checkpoint, no excuses.',
-    steps: [{ type: 'reach', ...P.prospect18 }, { type: 'reach', ...P.prospect15 }, { type: 'reach', ...P.truman }, { type: 'reach', ...P.prospect9 }, { type: 'reach', ...P.indep }] },
+  { id: 'sprint', name: 'PROSPECT SPRINT', rank: 1, time: 150, pay: 260, rep: 110, brief: 'A street race up the Prospect corridor: 18th, 16th, Truman, 9th, then Independence Ave. Every checkpoint, no excuses.',
+    steps: [{ type: 'reach', ...P.prospect18 }, { type: 'reach', ...P.prospect16 }, { type: 'reach', ...P.truman }, { type: 'reach', ...P.prospect9 }, { type: 'reach', ...P.indep }] },
   { id: 'getaway', name: 'THE GETAWAY', rank: 1, time: 360, pay: 400, rep: 160, brief: 'Grab the bag at Prospect & 18th. KCPD will be on you the second you do. Lose every star, then bring it to the Northeast.',
     steps: [{ type: 'reach', ...P.prospect18, say: 'Got the bag — here they come.' }, { type: 'heat', stars: 3 }, { type: 'lose' }, { type: 'reach', ...P.ne }] },
   { id: 'cliff', name: 'CLIFF DRIVE AFTER DARK', rank: 2, time: 200, pay: 380, rep: 150, brief: 'Meet the buyer at the Cliff Drive overlook by way of the fountain and the Northeast. Two stars on you from the start.',
     steps: [{ type: 'heat', stars: 2 }, { type: 'reach', ...P.paseo12 }, { type: 'reach', ...P.ne }, { type: 'reach', ...P.cliff }] },
   { id: 'kingpin', name: 'THE KINGPIN RUN', rank: 3, time: 420, pay: 900, rep: 400, brief: 'The whole corridor in one night: every stop on Prospect, the fountain, the overlook, with four stars on you, then lose them.',
     steps: [{ type: 'heat', stars: 4 }, { type: 'reach', ...P.prospect18 }, { type: 'reach', ...P.truman }, { type: 'reach', ...P.paseo12 }, { type: 'reach', ...P.cliff }, { type: 'lose' }, { type: 'reach', ...P.ne }] },
+  // Crew messages take short alphanumeric codes. Keep the full IDs for saved jobs.
+  ...[episode1, episode2, episode3, episode4, episode5, episode6, episode7]
+    .map(job => Object.freeze({...job, crewCode:job.id.slice(0,5)})),
 ]);
 /** Jobs that run through the other Blueback games (each game reports back when you finish). */
 export const WORLD_JOBS = Object.freeze([
@@ -88,6 +100,7 @@ export const TV_VIDEOS = Object.freeze([
   { id: 'uPfIIn5V_LQ', artist: 'ERIC B. & RAKIM', title: 'Microphone Fiend', by: 'EricBAndRakimVEVO' },
   { id: 'jytxkJUM_7U', artist: 'MF DOOM', title: "Madvillain — America's Most Blunted", by: 'Stones Throw' },
   { id: '2TN-kDEKxF0', artist: 'ERIC B. & RAKIM', title: "I Ain't No Joke", by: 'EricBAndRakimVEVO' },
+  { id: 'RHiXmzqfeEk', artist: 'BLUEBACK GAMING', title: '2027 Lineup', by: 'Howard Rice Media' },
 ]);
 // the security cameras outside the warehouse (positions in warehouse metres; the street side is +z)
 export const SECURITY_CAMS = Object.freeze([
@@ -111,7 +124,7 @@ export const WAREHOUSE = Object.freeze({
   ],
   // interior walls [x0, z0, x1, z1] with doorway gaps
   walls: [[12, -18, 12, -9], [12, -5, 12, 9], [12, 13, 12, 18], [12, 0, 18, 0], [22, 0, 32, 0], [-8, 4, -4, 4], [4, 4, 12, 4]],
-  carSlots: [{ x: -27, z: -12 }, { x: -27, z: -2 }, { x: -27, z: 8 }, { x: -15, z: -12 }, { x: -15, z: 2 }],
+  carSlots: [{ x: -27, z: -12 }, { x: -27, z: -2 }, { x: -27, z: 8 }, { x: -15, z: -12 }, { x: -15, z: 2 }, { x: -21, z: -12 }, { x: -21, z: 8 }, { x: -15, z: 12 }],
   spawn: { x: -4, z: 9 },
 });
 export function roomAt(x, z) { return WAREHOUSE.rooms.find((r) => x >= r.x0 && x <= r.x1 && z >= r.z0 && z <= r.z1) || null; }

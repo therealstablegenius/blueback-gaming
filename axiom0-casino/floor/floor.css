@@ -992,6 +992,44 @@ body.oc-playing .oracle-world .walk-hint { bottom: calc(104px + env(safe-area-in
 @media (max-width: 640px) { .oc-bar { top: 56px; font-size: .72rem; } .oc-subs { font-size: .95rem; bottom: calc(150px + env(safe-area-inset-bottom)); } .oc-timeline { bottom: calc(96px + env(safe-area-inset-bottom)); } }
 @media (prefers-reduced-motion: reduce) { .oc-subs span span, .oc-float span, .oc-hud.overdrive .oc-flow i { animation: none; } }
 .oc-hud[hidden], .oc-hud [hidden], .oc-promo[hidden], .oc-subs[hidden], .oc-menu[hidden], .oc-menu [hidden] { display: none !important; }
+/* Pinnacle only: prevent wrapped tool rows from obscuring the board or timeline.
+   Horizontal scrolling preserves every action at a 44px touch/focus target. */
+.oc-bar { box-sizing:border-box; }
+.oc-result:empty { display:none; }
+.oc-promo { max-width:calc(100% - 20px);box-sizing:border-box;flex-wrap:wrap;justify-content:center; }
+.oc-tools .ow-btn:focus-visible,.oc-menu .ow-btn:focus-visible,.oc-promo .ow-btn:focus-visible { outline:2px solid #8ffce7;outline-offset:2px; }
+@media (max-width:760px), (max-height:520px) {
+  body.oc-playing .oc-bar { top:58px;padding:5px 8px;gap:2px;font-size:.72rem;max-height:24%;overflow-y:auto; }
+  body.oc-playing .oc-title strong { font-size:.77rem; }
+  body.oc-playing .oc-flow { width:72px; }
+  body.oc-playing .oc-stats,body.oc-playing .oc-flowbox { gap:6px; }
+  body.oc-playing .oc-tools { flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#b08851 #16111c;padding:4px 3px;box-sizing:border-box;bottom:max(4px,env(safe-area-inset-bottom));background:rgba(6,5,10,.82);border-radius:12px; }
+  body.oc-playing .oc-tools .ow-btn { flex:none;min-height:44px;min-width:44px;white-space:nowrap; }
+  body.oc-playing .oc-timeline { bottom:calc(64px + env(safe-area-inset-bottom));box-sizing:border-box;padding:3px 6px;gap:4px; }
+  body.oc-playing .oc-timeline input[type=range] { width:min(220px,45vw); }
+  body.oc-playing .oc-subs { bottom:calc(118px + env(safe-area-inset-bottom));font-size:.88rem;max-height:23%;overflow:hidden; }
+  body.oc-playing .oracle-world .walk-hint { bottom:calc(114px + env(safe-area-inset-bottom)); }
+  body.oc-playing .oc-promo .ow-btn { min-height:44px; }
+}
+
+/* Reserve the center of short landscape screens for the actual square targets.
+   In portrait the wide header and timeline remain above/below the board. */
+@media (max-height:520px) and (min-aspect-ratio:6/5) {
+  body.oc-playing .oc-bar { top:max(8px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));transform:none;width:min(26vw,180px);max-height:calc(100% - 76px);gap:6px; }
+  body.oc-playing .oc-stats,body.oc-playing .oc-flowbox { flex-wrap:wrap;justify-content:center; }
+  body.oc-playing .oc-timeline { top:max(58px,env(safe-area-inset-top));bottom:auto;left:auto;right:max(8px,env(safe-area-inset-right));transform:none;width:min(26vw,180px);flex-direction:column; }
+  body.oc-playing .oc-timeline label { display:grid;justify-items:center;width:100%; }
+  body.oc-playing .oc-timeline input[type=range] { width:100%;min-height:28px; }
+  body.oc-playing .oc-timeline select { max-width:100%; }
+}
+@media (min-width:761px) and (min-height:521px) {
+  body.oc-playing .oc-bar { grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);padding:6px 14px;gap:3px 8px; }
+  body.oc-playing .oc-title,body.oc-playing .oc-result { grid-column:1/-1; }
+  body.oc-playing .oc-title span:empty,body.oc-playing .oc-stats span:empty { display:none; }
+  body.oc-playing .oc-flow { width:104px; }
+  body.oc-playing .oc-flowbox { gap:8px; }
+}
+
 
 /* ---------- BLUEBACK TV: full-screen theater ----------
    In the TV Lounge the set fills the whole screen like the Oracle 3D world: the
@@ -1256,3 +1294,22 @@ body[data-room="tv"][data-view="room"] .tv-guide {
   .hallway-shortcuts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
   .hallway-shortcuts .room-tab { min-width: 0; padding: 6px 4px; }
 }
+
+/* Dominoes · All Fives (4-way spinner) */
+.dom-modes { display: flex; gap: 8px; justify-content: center; margin: 4px 0 8px; flex-wrap: wrap; }
+.dom-modes button.on { border-color: #ffd166; color: #ffd166; }
+.dom-score { text-align: center; font-weight: 800; color: #ffd166; margin: 2px 0; }
+.dom-score[hidden], .dom-armpick[hidden] { display: none; }
+.dom-armpick { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; margin-bottom: 10px; }
+.dom-armpick button { min-height: 52px; padding: 8px 18px; font-weight: 800; }
+.dom-board.fives { display: block; overflow: auto; max-height: 420px; text-align: center; }
+.dom-grid { position: relative; margin: 0 auto; }
+.dom-ftile { position: absolute; display: flex; align-items: stretch; box-sizing: border-box; background: linear-gradient(180deg, #fffdf4, #efe6cf); border: 2px solid #8a7a52; border-radius: 6px; box-shadow: 0 2px 5px rgba(0,0,0,.4); }
+.dom-ftile.vert { flex-direction: column; }
+.dom-ftile.double { outline: 2px solid #ffd166; }
+.dom-fhalf { flex: 1; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr); padding: 1px; }
+.dom-fhalf i { display: block; width: 100%; height: 100%; }
+.dom-fhalf i.on::after { content: ''; display: block; width: 55%; aspect-ratio: 1; margin: 22% auto; border-radius: 50%; background: #191c28; }
+.dom-fdiv { flex: 0 0 2px; background: #8a7a52; }
+.dom-gridwrap { margin: 0 auto; position: relative; overflow: hidden; }
+.dom-grid { transform-origin: top left; }

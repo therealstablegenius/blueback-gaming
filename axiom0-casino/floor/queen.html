@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Infinite Queen | Blueback Gaming</title>
+<meta name="description" content="Queen Arrion takes Kansas City back: rooftops, limestone tombs, the river and the crown of the skyline. A 3D action adventure by Howard Rice.">
+<link rel="stylesheet" href="./walk-kit.css"><link rel="stylesheet" href="./queen.css">
+</head>
+<body>
+<canvas id="view" aria-label="Infinite Queen, 3D view"></canvas><div id="sting"></div><div id="veil"></div>
+<div id="play" hidden>
+<div id="goal"><small id="where"></small><b id="goal-t" role="status"></b><span id="goal-n"></span></div>
+<div id="boss" hidden><b id="boss-n"></b><i><u id="boss-f"></u></i></div>
+<svg id="ret" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="1.8" fill="#fff"/><g id="tick" stroke="#fff" stroke-width="1.9" stroke-linecap="round"><line/><line/><line/><line/></g><g id="bow"><circle cx="60" cy="60" r="24" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="2.5"/><circle id="arc" cx="60" cy="60" r="24" fill="none" stroke="#f5b942" stroke-width="3" stroke-dasharray="150.8" stroke-dashoffset="150.8" transform="rotate(-90 60 60)" stroke-linecap="round"/></g><path id="hookd" d="M60 42 78 60 60 78 42 60Z" fill="none" stroke="#f5b942" stroke-width="2"/><g id="hit" stroke="#ff5e3a" stroke-width="2.6" stroke-linecap="round"><path d="M49 49l6 6M71 49l-6 6M49 71l6-6M71 71l-6-6"/></g></svg>
+<div id="mark" aria-hidden="true"><i></i><span></span></div>
+<div id="stat"><p id="move"></p><div id="hp" role="img" aria-label="Health"><u></u></div></div>
+<div id="kit"><span id="k-gun"><kbd>1</kbd>Pistols <b id="mag"></b></span><span id="k-bow"><kbd>2</kbd>Bow</span><span id="k-wing"><kbd>Space</kbd>Wing</span><span id="k-nos" hidden><kbd>Shift</kbd>Nitro <i><u id="nos"></u></i></span></div>
+<div id="tools"><button id="pause">Pause</button></div>
+<div id="stick" aria-hidden="true"><i></i></div>
+<div id="btns"><button data-b="use">USE</button><button data-b="bow">BOW</button><button data-b="walk" aria-pressed="false">WALK</button><button data-b="roll">ROLL</button><button data-b="jump">JUMP</button><button data-b="fire">FIRE</button></div>
+</div>
+<p id="cue" role="status"></p><p id="cap" role="status"></p>
+<section id="menu" class="card"><p class="ep">Episode I</p><h1>Infinite Queen</h1><h2>Beneath the Limestone</h2>
+<p>Malakor bought Kansas City one block at a time. What he couldn’t buy, he buried. Queen Arrion is East Side raised, and she’s taking it back: off the roofs, through the caves, down the river and up to the crown.</p>
+<div class="row"><button id="go" class="go">Take the first drop</button><button id="hard" aria-pressed="false">Queen’s Way: off</button><button id="sound" aria-pressed="true">Sound on</button><a class="b" href="/causeway">Causeway</a></div>
+<p class="fine">Queen’s Way: tougher, faster enemies, harder hits and slow healing. Beat a challenge that way to earn its crown.</p>
+<ol id="levels"></ol>
+<details><summary>Controls</summary><dl><dt>WASD, mouse</dt><dd>Move and look</dd><dt>Space</dt><dd>Jump. Hold it in the air to open the wing. Jump at a ledge to climb it, at a low wall to vault it, or run along a tall one</dd><dt>Click or F</dt><dd>Fire. With the bow, hold to draw and let go</dd><dt>Right click</dt><dd>Aim close</dd><dt>E</dt><dd>Grapple a gold ring, climb on, play a drum</dd><dt>Shift</dt><dd>Roll through fire and blades. In a chase, nitro</dd><dt>1, 2</dt><dd>Pistols, bow</dd><dt>Q</dt><dd>Switch shoulder</dd><dt>C</dt><dd>Slide when you’re running. Hold to walk softly</dd><dt>Esc</dt><dd>Pause</dd></dl></details>
+<p class="fine">Fantasy violence. Your place is saved on this device. Story by Howard Rice. <a href="/privacy/infinite-queen">Privacy</a></p></section>
+<section id="stop" class="card mid" hidden><h2>Paused</h2><p id="stop-t"></p><div class="row"><button id="resume" class="go">Keep going</button><button id="again">Restart challenge</button><button id="quit">All challenges</button><button id="sound2">Sound on</button></div></section>
+<section id="end" class="card mid" hidden><p class="ep" id="end-e"></p><h2 id="end-t"></h2><p id="end-b"></p><p id="end-s"></p><div class="row"><button id="next" class="go">Next challenge</button><button id="redo">Play it again</button><button id="list">All challenges</button></div></section>
+<script type="module" src="./queen.js"></script>
+</body>
+</html>

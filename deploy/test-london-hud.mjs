@@ -99,28 +99,31 @@ for (const view of process.env.KC_ONLY ? [] : VIEWS) {
     const l0 = await layout(page); await page.screenshot({ path: `${out}/after-${name}-start.jpg`, type: 'jpeg', quality: 85 }); clean(l0, name + ' start');
     await stage5(page);
     const l5 = await layout(page); await page.screenshot({ path: `${out}/after-${name}-stage5.jpg`, type: 'jpeg', quality: 85 }); clean(l5, name + ' stage 5');
-    assert.ok(l5.panels['#entity-alert'] && l5.panels['#nightmare'] && l5.panels['#combat-top'] && l5.panels['.bars'], 'alert, nightmare, strip and bars all on screen');
+    // Phones: only the controller stays on the glass (phone-hud.js, Howard 2026-12-21); these panels live in the ☰ drawer.
+    if (mobile) assert.ok(await page.evaluate(() => ['#entity-alert', '#nightmare', '#combat-top', '.bars'].every((q) => document.querySelector('#ph-sheet ' + q)) && !document.querySelector('#hud > .task-box, .top-bar > .task-box')), 'alert, nightmare, strip and bars are in the phone drawer');
+    else assert.ok(l5.panels['#entity-alert'] && l5.panels['#nightmare'] && l5.panels['#combat-top'] && l5.panels['.bars'], 'alert, nightmare, strip and bars all on screen');
     await lockout(page, mobile);
     const lk = await layout(page); await page.screenshot({ path: `${out}/after-${name}-lockout.jpg`, type: 'jpeg', quality: 85 }); clean(lk, name + ' lockout');
     assert.ok(lk.panels['#event-toast'], 'lockout toast on screen');
-    // Everything folded away on a phone is one tap from view.
+    // Everything folded away on a phone is one tap from view: each drawer screen opens clear of the controller.
     if (mobile) {
-      const tap = async (sel) => { await page.locator(sel).first().tap(); await frames(page, 2); };
-      const count = (sel) => page.evaluate((sel) => [...document.querySelectorAll(sel)].filter((e) => e.getClientRects().length).length, sel);
-      const closedTele = await count('.telemetry-box > div'); await tap('.telemetry-box'); const openTele = await count('.telemetry-box > div');
-      assert.ok(openTele >= 9 && openTele > closedTele, 'readout opens to every line'); await tap('.telemetry-box');
-      await tap('.task-box'); assert.equal(await count('#task-list > div'), 9, 'all nine objectives on a tap'); await tap('.task-box');
-      await tap('#entity-alert'); assert.equal(await count('#entity-alert > div'), 3, "Howard's full alert on a tap"); await tap('#entity-alert');
-      const chain0 = await count('#hud-chain'); await tap('.receipt-line'); const chain1 = await page.evaluate(() => { const e = document.getElementById('hud-chain'); return e.getBoundingClientRect().width > 10 && /^0x/.test(e.textContent); });
-      assert.ok(chain1, 'seal chain readable on a tap'); await tap('.receipt-line');
-      await settle(page); clean(await layout(page), name + ' after the chips close');
-      Object.assign(row, { chips: { readout: [closedTele, openTele], chain: [chain0, chain1] } });
+      const tabs = await page.evaluate(() => PhoneHud.slots.filter((s) => s.box && [...s.box.children].length).map((s) => s.label));
+      for (const t of tabs) {
+        await page.evaluate((t) => PhoneHud.pull(PhoneHud.slots.find((s) => s.label === t)), t); await frames(page, 2);
+        const hit = await page.evaluate(() => { const s = document.getElementById('ph-sheet').getBoundingClientRect(); return [...document.querySelectorAll('#touch button, #stick')].filter((b) => { const r = b.getBoundingClientRect(); return r.width && r.left < s.right && r.right > s.left && r.top < s.bottom && r.bottom > s.top; }).map((b) => b.dataset.t || b.id); });
+        assert.deepEqual(hit, [], t + ' screen clear of the controller');
+      }
+      await page.evaluate(() => PhoneHud.pull(null));
+      await page.evaluate(() => PhoneHud.pull(PhoneHud.slots.find((s) => s.label === 'TASKS'))); await frames(page, 2);
+      assert.equal(await page.evaluate(() => [...document.querySelectorAll('#task-list > div')].filter((e) => e.getClientRects().length).length), 9, 'all nine objectives in the TASKS screen');
+      await page.evaluate(() => PhoneHud.pull(null)); await settle(page); clean(await layout(page), name + ' after the drawer closes');
+      Object.assign(row, { drawer: tabs });
       const howl = await page.evaluate(() => { const r = document.querySelector('#touch [data-t=howl]').getBoundingClientRect(); return [r.width, r.height]; });
       assert.ok(howl[0] >= 48 && howl[1] >= 48, 'touch buttons stay at least 48 px');
     }
     assert.deepEqual(errors, [], 'no page errors');
     Object.assign(row, { captionAtStart: cap, texts: l5.texts, panels: l5.panels });
-    report.push(row); console.log(JSON.stringify({ view: name, build: 'after', overlaps: 0, texts: l5.texts, chips: row.chips }));
+    report.push(row); console.log(JSON.stringify({ view: name, build: 'after', overlaps: 0, texts: l5.texts, chips: row.chips, drawer: row.drawer }));
   } finally { await ctx.close(); }
 }
 

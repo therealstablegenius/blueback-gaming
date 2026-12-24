@@ -1,0 +1,457 @@
+{
+  "results": [
+    {
+      "profile": "desktop",
+      "stage": "menu",
+      "variant": "base",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+      "buffer": [
+        960,
+        640
+      ],
+      "low": false,
+      "reduced": false,
+      "post": true,
+      "times": [
+        419.6000000014901,
+        360.3999999985099,
+        356.3999999985099,
+        507.6000000014901,
+        462.19999999552965,
+        334
+      ],
+      "tris": 74540,
+      "calls": 89,
+      "textures": 28,
+      "geometries": 86,
+      "atlas": [
+        128,
+        128
+      ],
+      "glError": 0,
+      "overflow": false,
+      "state": null
+    },
+    {
+      "profile": "desktop",
+      "stage": "drop",
+      "variant": "base",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+      "buffer": [
+        960,
+        640
+      ],
+      "low": false,
+      "reduced": false,
+      "post": true,
+      "times": [
+        775.2999999970198,
+        801.8000000044703,
+        936.3999999985099,
+        482.59999999403954,
+        429.1000000014901,
+        327.20000000298023
+      ],
+      "tris": 76916,
+      "calls": 95,
+      "textures": 30,
+      "geometries": 87,
+      "atlas": [
+        128,
+        128
+      ],
+      "glError": 0,
+      "overflow": false,
+      "state": {
+        "level": "The Power & Light Drop",
+        "pos": [
+          18,
+          214.88333333333333,
+          26
+        ]
+      }
+    },
+    {
+      "profile": "desktop",
+      "stage": "roofs",
+      "variant": "base",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+      "buffer": [
+        960,
+        640
+      ],
+      "low": false,
+      "reduced": false,
+      "post": true,
+      "times": [
+        664.6999999955297,
+        753.6000000014901,
+        584.2999999970198,
+        561.2000000029802,
+        477.1000000014901,
+        911.2999999970198
+      ],
+      "tris": 83759,
+      "calls": 145,
+      "textures": 42,
+      "geometries": 257,
+      "atlas": [
+        128,
+        128
+      ],
+      "glError": 0,
+      "overflow": false,
+      "state": {
+        "level": "Vaults of 18th & Vine",
+        "pos": [
+          0,
+          0,
+          4
+        ]
+      }
+    },
+    {
+      "profile": "desktop",
+      "stage": "menu",
+      "variant": "new",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+      "buffer": [
+        960,
+        640
+      ],
+      "low": false,
+      "reduced": false,
+      "post": true,
+      "times": [
+        729.5999999940395,
+        494.5,
+        303.80000000447035,
+        503.1000000014901,
+        950.3000000044703,
+        455.8999999985099
+      ],
+      "tris": 74540,
+      "calls": 89,
+      "textures": 28,
+      "geometries": 86,
+      "atlas": [
+        256,
+        512
+      ],
+      "glError": 0,
+      "overflow": false,
+      "state": null
+    },
+    {
+      "profile": "desktop",
+      "stage": "drop",
+      "variant": "new",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+      "buffer": [
+        960,
+        640
+      ],
+      "low": false,
+      "reduced": false,
+      "post": true,
+      "times": [
+        802.2000000029802,
+        652.5999999940395,
+        839.4000000059605,
+        825.5,
+        884.7000000029802,
+        1016.1000000014901
+      ],
+      "tris": 76916,
+      "calls": 95,
+      "textures": 29,
+      "geometries": 87,
+      "atlas": [
+        256,
+        512
+      ],
+      "glError": 0,
+      "overflow": false,
+      "state": {
+        "level": "The Power & Light Drop",
+        "pos": [
+          18,
+          214.88333333333333,
+          26
+        ]
+      }
+    },
+    {
+      "profile": "desktop",
+      "stage": "roofs",
+      "variant": "new",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+      "buffer": [
+        960,
+        640
+      ],
+      "low": false,
+      "reduced": false,
+      "post": true,
+      "times": [
+        729.1000000014901,
+        482.29999999701977,
+        699.2999999970198,
+        687.9000000059605,
+        599.1000000014901,
+        603.3999999985099
+      ],
+      "tris": 83759,
+      "calls": 145,
+      "textures": 40,
+      "geometries": 257,
+      "atlas": [
+        256,
+        512
+      ],
+      "glError": 0,
+      "overflow": false,
+      "state": {
+        "level": "Vaults of 18th & Vine",
+        "pos": [
+          0,
+          0,
+          4
+        ]
+      }
+    },
+    {
+      "profile": "portrait",
+      "stage": "menu",
+      "variant": "new",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+      "buffer": [
+        390,
+        844
+      ],
+      "low": true,
+      "reduced": true,
+      "post": false,
+      "times": [
+        283.80000000447035,
+        274.20000000298023,
+        234.60000000149012,
+        141.79999999701977,
+        142.89999999850988,
+        120.10000000149012
+      ],
+      "tris": 38630,
+      "calls": 85,
+      "textures": 12,
+      "geometries": 82,
+      "atlas": [
+        128,
+        256
+      ],
+      "glError": 0,
+      "overflow": false,
+      "state": null
+    },
+    {
+      "profile": "portrait",
+      "stage": "drop",
+      "variant": "new",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+      "buffer": [
+        390,
+        844
+      ],
+      "low": true,
+      "reduced": true,
+      "post": false,
+      "times": [
+        233.10000000149012,
+        191.80000000447035,
+        112.69999999552965,
+        102.20000000298023,
+        217.60000000149012,
+        231.60000000149012
+      ],
+      "tris": 39474,
+      "calls": 95,
+      "textures": 12,
+      "geometries": 86,
+      "atlas": [
+        128,
+        256
+      ],
+      "glError": 0,
+      "overflow": false,
+      "state": {
+        "level": "The Power & Light Drop",
+        "pos": [
+          18,
+          214.88333333333333,
+          26
+        ]
+      }
+    },
+    {
+      "profile": "portrait",
+      "stage": "roofs",
+      "variant": "new",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+      "buffer": [
+        390,
+        844
+      ],
+      "low": true,
+      "reduced": true,
+      "post": false,
+      "times": [
+        220.19999999552965,
+        133.29999999701977,
+        117.80000000447035,
+        177.19999999552965,
+        218.39999999850988,
+        98.40000000596046
+      ],
+      "tris": 55984,
+      "calls": 244,
+      "textures": 16,
+      "geometries": 236,
+      "atlas": [
+        128,
+        256
+      ],
+      "glError": 0,
+      "overflow": false,
+      "state": {
+        "level": "Vaults of 18th & Vine",
+        "pos": [
+          0,
+          0,
+          4
+        ]
+      }
+    },
+    {
+      "profile": "portrait",
+      "stage": "menu",
+      "variant": "base",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+      "buffer": [
+        390,
+        844
+      ],
+      "low": true,
+      "reduced": true,
+      "post": false,
+      "times": [
+        90.19999999552965,
+        180.90000000596046,
+        142.39999999850988,
+        138.60000000149012,
+        173.09999999403954,
+        96.40000000596046
+      ],
+      "tris": 38630,
+      "calls": 85,
+      "textures": 12,
+      "geometries": 82,
+      "atlas": [
+        128,
+        128
+      ],
+      "glError": 0,
+      "overflow": false,
+      "state": null
+    },
+    {
+      "profile": "portrait",
+      "stage": "drop",
+      "variant": "base",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+      "buffer": [
+        390,
+        844
+      ],
+      "low": true,
+      "reduced": true,
+      "post": false,
+      "times": [
+        172.19999999552965,
+        83.5,
+        180.60000000149012,
+        135.19999999552965,
+        80.20000000298023,
+        102.29999999701977
+      ],
+      "tris": 39474,
+      "calls": 95,
+      "textures": 13,
+      "geometries": 86,
+      "atlas": [
+        128,
+        128
+      ],
+      "glError": 0,
+      "overflow": false,
+      "state": {
+        "level": "The Power & Light Drop",
+        "pos": [
+          18,
+          214.88333333333333,
+          26
+        ]
+      }
+    },
+    {
+      "profile": "portrait",
+      "stage": "roofs",
+      "variant": "base",
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+      "buffer": [
+        390,
+        844
+      ],
+      "low": true,
+      "reduced": true,
+      "post": false,
+      "times": [
+        176.89999999850988,
+        163.19999999552965,
+        108.89999999850988,
+        96.5,
+        145.60000000149012,
+        164.10000000149012
+      ],
+      "tris": 55984,
+      "calls": 244,
+      "textures": 18,
+      "geometries": 236,
+      "atlas": [
+        128,
+        128
+      ],
+      "glError": 0,
+      "overflow": false,
+      "state": {
+        "level": "Vaults of 18th & Vine",
+        "pos": [
+          0,
+          0,
+          4
+        ]
+      }
+    }
+  ],
+  "failures": []
+}

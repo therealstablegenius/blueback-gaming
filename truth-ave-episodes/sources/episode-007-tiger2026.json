@@ -1,0 +1,263 @@
+{
+  "source": "US Census Bureau TIGER/Line 2026 Jackson County, MO road centerlines",
+  "url": "https://www2.census.gov/geo/tiger/TIGER2026/ROADS/tl_2026_29095_roads.zip",
+  "sourceVintage": "2026",
+  "reviewDate": "2026-12-23",
+  "crs": "EPSG:4326",
+  "license": "US Government public domain",
+  "scope": "Shared centerline vertices, not surveyed or gameplay-tested. Cherry/E22 has no shared source vertex; Cherry/E20 is a replacement intersection. Geometry contains short source subsequences in lon/lat order.",
+  "points": [
+    {
+      "key": "troost24th",
+      "label": "Troost Ave & E 24th St",
+      "lat": 39.083677,
+      "lon": -94.57065,
+      "previous": {
+        "lat": 39.0855,
+        "lon": -94.5715,
+        "label": "Troost Ave & E 24th St"
+      },
+      "offsetM": 215.6,
+      "ways": [
+        {
+          "linearId": "110381509740",
+          "name": "Troost Ave",
+          "mtfcc": "S1400",
+          "coordinates": [
+            [
+              -94.570583,
+              39.084957
+            ],
+            [
+              -94.57065,
+              39.083677
+            ],
+            [
+              -94.570753,
+              39.081794
+            ]
+          ]
+        },
+        {
+          "linearId": "1105285902307",
+          "name": "E 24th St",
+          "mtfcc": "S1400",
+          "coordinates": [
+            [
+              -94.571524,
+              39.08371
+            ],
+            [
+              -94.57065,
+              39.083677
+            ],
+            [
+              -94.569341,
+              39.083633
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "key": "forest24th",
+      "label": "Forest Ave & E 24th St",
+      "lat": 39.083633,
+      "lon": -94.569341,
+      "previous": {
+        "lat": 39.0855,
+        "lon": -94.5678,
+        "label": "Forest Ave & E 24th St"
+      },
+      "offsetM": 246.6,
+      "ways": [
+        {
+          "linearId": "1105300697410",
+          "name": "Forest Ave",
+          "mtfcc": "S1400",
+          "coordinates": [
+            [
+              -94.56934,
+              39.084162
+            ],
+            [
+              -94.569341,
+              39.083633
+            ],
+            [
+              -94.569442,
+              39.081765
+            ]
+          ]
+        },
+        {
+          "linearId": "1105285902307",
+          "name": "E 24th St",
+          "mtfcc": "S1400",
+          "coordinates": [
+            [
+              -94.57065,
+              39.083677
+            ],
+            [
+              -94.569341,
+              39.083633
+            ],
+            [
+              -94.569146,
+              39.083628
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "key": "cherry20th",
+      "label": "Cherry St & E 20th St",
+      "lat": 39.08881,
+      "lon": -94.576821,
+      "previous": {
+        "lat": 39.0883,
+        "lon": -94.5783,
+        "label": "Cherry St & E 22nd St"
+      },
+      "offsetM": 139.7,
+      "ways": [
+        {
+          "linearId": "110381506507",
+          "name": "Cherry St",
+          "mtfcc": "S1400",
+          "coordinates": [
+            [
+              -94.576729,
+              39.090229
+            ],
+            [
+              -94.576821,
+              39.08881
+            ]
+          ]
+        },
+        {
+          "linearId": "110381497415",
+          "name": "E 20th St",
+          "mtfcc": "S1400",
+          "coordinates": [
+            [
+              -94.577928,
+              39.088853
+            ],
+            [
+              -94.576821,
+              39.08881
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "key": "holmes25th",
+      "label": "Holmes St & E 25th St",
+      "lat": 39.08153,
+      "lon": -94.575987,
+      "previous": {
+        "lat": 39.0842,
+        "lon": -94.5768,
+        "label": "Holmes St & E 25th St"
+      },
+      "offsetM": 305.1,
+      "ways": [
+        {
+          "linearId": "110381507546",
+          "name": "Holmes St",
+          "mtfcc": "S1400",
+          "coordinates": [
+            [
+              -94.575899,
+              39.082979
+            ],
+            [
+              -94.575987,
+              39.08153
+            ],
+            [
+              -94.576133,
+              39.079151
+            ]
+          ]
+        },
+        {
+          "linearId": "1108297134431",
+          "name": "E 25th St",
+          "mtfcc": "S1400",
+          "coordinates": [
+            [
+              -94.577151,
+              39.08158
+            ],
+            [
+              -94.575987,
+              39.08153
+            ],
+            [
+              -94.57485,
+              39.081481
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "key": "troost27th",
+      "label": "Troost Ave & E 27th St",
+      "lat": 39.077726,
+      "lon": -94.57097,
+      "previous": {
+        "lat": 39.0812,
+        "lon": -94.5715,
+        "label": "Troost Ave & E 27th St"
+      },
+      "offsetM": 389.0,
+      "ways": [
+        {
+          "linearId": "110381509740",
+          "name": "Troost Ave",
+          "mtfcc": "S1400",
+          "coordinates": [
+            [
+              -94.57088,
+              39.079449
+            ],
+            [
+              -94.57097,
+              39.077726
+            ],
+            [
+              -94.571049,
+              39.076108
+            ]
+          ]
+        },
+        {
+          "linearId": "1108310724208",
+          "name": "E 27th St",
+          "mtfcc": "S1400",
+          "coordinates": [
+            [
+              -94.572245,
+              39.077774
+            ],
+            [
+              -94.57097,
+              39.077726
+            ],
+            [
+              -94.569668,
+              39.077685
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}

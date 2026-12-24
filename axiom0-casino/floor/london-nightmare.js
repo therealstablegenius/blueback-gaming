@@ -5,6 +5,7 @@
 import * as THREE from './three.module.js';
 import { labelSprite } from './truth-ave-atlas.js';
 import { NightmareRun, LycanForm, LYCAN, MOON, moonAt } from './london-nightmare-core.js';
+import { CITY } from './truth-ave-city.js';
 export { LYCAN, MOON, moonAt };
 
 const std = (color, emissive = 0x000000, ei = 1, extra = {}) => new THREE.MeshStandardMaterial({ color, emissive, emissiveIntensity: ei, roughness: 0.55, ...extra });
@@ -74,7 +75,7 @@ const SIGN = { pub: "THE SLAUGHTERED LAMB'S COUSIN", dishes: 'PICCADILLY CIRCUS 
 export class NightmareWorld {
   constructor({ scene, camera, atlas, still = false }) {
     this.scene = scene; this.camera = camera; this.still = still; this.t = 0;
-    this.run = new NightmareRun((la, lo) => atlas.latLonToMeters(la, lo), atlas.truthAve);
+    this.run = new NightmareRun((la, lo) => atlas.latLonToMeters(la, lo), atlas.truthAve, Math.random, CITY.nightmares || null);
     this.lycan = new LycanForm();
     this.light = new THREE.PointLight(0xc084fc, 0, 60, 1.4); scene.add(this.light);
     this.mark = new THREE.Group(); this.mark.visible = false; scene.add(this.mark);
@@ -198,7 +199,7 @@ export function londonHud() {
   const vis = (e) => !!e && e.isConnected && e.getClientRects().length > 0 && getComputedStyle(e).visibility !== 'hidden';
   const rect = (e) => (vis(e) ? e.getBoundingClientRect() : null);
   const fit = () => {
-    const W = innerWidth, H = innerHeight, br = rect(bars);
+    const W = innerWidth, H = innerHeight, br = rect(bars), talk = q('body > .sync-sub'); if (talk) msgs.append(talk); // street talk shares the lane (the phone HUD keeps its own strip)
     if (br) root.style.setProperty('--bbc-bottom', Math.round(H - br.top + 2) + 'px');
     let L = 8, R = W - 8;
     if (!phone.matches) { L = Math.max(rect(q('.telemetry-box'))?.right || 0, br?.right || 0) + 10; R = (rect(q('.task-box'))?.left ?? W) - 10; }

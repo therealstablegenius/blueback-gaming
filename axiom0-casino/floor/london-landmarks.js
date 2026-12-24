@@ -4,7 +4,9 @@
  * of London with its Yeoman Warders, Tower Bridge, St Paul's, the Shard, Shakespeare's Globe, red phone boxes.
  * Positions are real (WGS84); shapes are simplified, sizes are true to scale.
  */
+import { SilhouetteDialogueCore, STANCE_STATES } from './truth-ave-silhouette.js';
 import * as THREE from './three.module.js';
+import { deckBounds, clearDecks, sourceLondonCrossings, sourceLondonFootbridges, sourceDeckBoxes } from './london-crossings.js';
 import { labelSprite } from './truth-ave-atlas.js';
 import { worldPBR, kitOn, QUALITY_LOW } from './kc-kit.js';
 import { shop } from './stl-landmarks.js';
@@ -15,14 +17,21 @@ export const THAMES = [[51.4935, -0.1228], [51.4990, -0.1222], [51.5009, -0.1219
   [51.5096, -0.1045], [51.5096, -0.0985], [51.5091, -0.0930], [51.5080, -0.0877], [51.5070, -0.0812], [51.5057, -0.0754], [51.5046, -0.0690]];
 export const BRIDGES = [
   { name: 'WESTMINSTER BRIDGE', lat: 51.50085, lon: -0.12185, along: 'x', color: 0x3f7f5a },
+  { name: 'GOLDEN JUBILEE BRIDGES', lat: 51.50615, lon: -0.1203, along: 'z', color: 0xc8ccd2, foot: true },
   { name: 'WATERLOO BRIDGE', lat: 51.5086, lon: -0.1178, along: 'z', color: 0xb9b2a4 },
   { name: 'BLACKFRIARS BRIDGE', lat: 51.5096, lon: -0.1045, along: 'z', color: 0xa83a3a },
-  { name: 'MILLENNIUM BRIDGE · FOOT ONLY', lat: 51.5096, lon: -0.0985, along: 'z', color: 0xc8ccd2, foot: true },
+  { name: 'MILLENNIUM BRIDGE', lat: 51.5096, lon: -0.0985, along: 'z', color: 0xc8ccd2, foot: true },
   { name: 'SOUTHWARK BRIDGE', lat: 51.5091, lon: -0.0930, along: 'z', color: 0x7a8f5a },
   { name: 'LONDON BRIDGE', lat: 51.5080, lon: -0.0877, along: 'z', color: 0x9aa0a6 },
   { name: 'TOWER BRIDGE', lat: 51.5057, lon: -0.0754, along: 'z', color: 0x5b8fc7, tower: true },
 ];
 const RIVER_W = 220;
+/** Tube stations for the fast ride. unlock = the 0-based task index you must have reached to ride there. */
+export const TUBES = [
+  { name: 'COVENT GARDEN', lat: 51.51295, lon: -0.12435, unlock: 0 },
+  { name: 'WESTMINSTER', lat: 51.50125, lon: -0.12545, unlock: 7 },
+  { name: 'TOWER HILL', lat: 51.50985, lon: -0.07665, unlock: 5 },
+];
 
 // Original procedural clock artwork. Reference the real public landmark's restored
 // opal glass, deep blue ironwork and gilt (UK Parliament, 2019); no photographic
@@ -91,6 +100,41 @@ export function buildLondon(atlas, set) {
   // --- The Thames: water quads along the centreline; walls except where a bridge crosses.
   const water = new THREE.MeshStandardMaterial({ color: 0x3d4a48, roughness: 0.12, metalness: 0.2, envMapIntensity: 1.2 });
   const bridgePts = BRIDGES.map((b) => ({ ...b, p: M(b.lat, b.lon) }));
+  const deckLength = RIVER_W + 60;
+  const sourceNames = new Set(['WATERLOO BRIDGE','GOLDEN JUBILEE BRIDGES','SOUTHWARK BRIDGE','TOWER BRIDGE','BLACKFRIARS BRIDGE','MILLENNIUM BRIDGE','LONDON BRIDGE','WESTMINSTER BRIDGE']);
+  const legacyBridges = bridgePts.filter(b => !sourceNames.has(b.name));
+  atlas.bridgeDecks = legacyBridges.map(b => deckBounds(b, deckLength));
+  const sourceDeckMat = new THREE.MeshStandardMaterial({color:0x3a3d42,roughness:0.8});
+  const sourceRails = new Map(bridgePts.filter(b=>sourceNames.has(b.name)).map(b=>[b.name,new THREE.MeshStandardMaterial({color:b.color,roughness:.5,metalness:.3})]));
+  // Roadways on the mapped structures are flattened to game level, not surveyed elevations.
+  for (const row of [...sourceLondonCrossings,...sourceLondonFootbridges]) {
+    const [,name,width,points]=row, footbridge=sourceLondonFootbridges.includes(row);
+    for (let i=1;i<points.length;i++) {
+      const a=M(points[i-1][1],points[i-1][0]), b=M(points[i][1],points[i][0]);
+      const len=Math.hypot(b.x-a.x,b.z-a.z);
+      if (len<1) continue;
+      // The schematic water band also overlaps a short real ground approach at
+      // Queen Street Place. Preserve its narrow source footprint, not a wider bank cut.
+      const deck=box(width,width>9?.4:.03,len+1,sourceDeckMat,(a.x+b.x)/2,width>9?.12:.055,(a.z+b.z)/2);
+      deck.rotation.y=Math.atan2(b.x-a.x,b.z-a.z);
+      deck.receiveShadow=true;deck.castShadow=false;
+      if ((width>9 || footbridge) && sourceRails.has(name)) {
+        // Waterloo's mapped road ways are directed carriageways. Rail only
+        // their outer (left) edges; Southwark's single centreline has both sides.
+        const yaw=deck.rotation.y, sides=name==='WATERLOO BRIDGE'?[1]:[-1,1];
+        for(const side of sides) {
+          const off=side*width/2;
+          const rail=box(.4,1.1,len,sourceRails.get(name),deck.position.x+Math.cos(yaw)*off,.85,deck.position.z-Math.sin(yaw)*off);
+          rail.rotation.y=yaw;
+        }
+      }
+      atlas.bridgeDecks.push(...sourceDeckBoxes(a,b,width,name));
+    }
+  }
+  // Reserve the complete deck and both landings before either building generator runs.
+  for (const d of atlas.bridgeDecks) atlas.keepClear.push({
+    minX:d.minX-4, maxX:d.maxX+4, minZ:d.minZ-4, maxZ:d.maxZ+4
+  });
   for (let i = 0; i < THAMES.length - 1; i++) {
     const a = M(...THAMES[i]), b = M(...THAMES[i + 1]), dx = b.x - a.x, dz = b.z - a.z, len = Math.hypot(dx, dz);
     const q = new THREE.Mesh(new THREE.PlaneGeometry(RIVER_W, len + RIVER_W * 0.5), water); q.rotation.x = -Math.PI / 2; q.rotation.z = -Math.atan2(dx, dz);
@@ -100,28 +144,73 @@ export function buildLondon(atlas, set) {
     const steps = Math.ceil(len / 40);
     for (let k = 0; k < steps; k++) {
       const t = (k + 0.5) / steps, cx = a.x + dx * t, cz = a.z + dz * t;
-      if (bridgePts.some((bp) => Math.hypot(bp.p.x - cx, bp.p.z - cz) < 30)) continue;
+      if (legacyBridges.some((bp) => Math.hypot(bp.p.x - cx, bp.p.z - cz) < 30)) continue;
       const hw = Math.abs(dx) > Math.abs(dz) ? 22 : RIVER_W / 2 - 8, hd = Math.abs(dx) > Math.abs(dz) ? RIVER_W / 2 - 8 : 22;
-      atlas.addCollider({ minX: cx - hw, maxX: cx + hw, minZ: cz - hd, maxZ: cz + hd, maxY: 6, tag: 'RIVER_THAMES' });
+      const wall = { minX: cx - hw, maxX: cx + hw, minZ: cz - hd, maxZ: cz + hd, maxY: 6, tag: 'RIVER_THAMES' };
+      for (const piece of clearDecks(wall, atlas.bridgeDecks)) atlas.addCollider(piece);
     }
   }
   sign('RIVER THAMES', '#9fe8ff', M(51.5094, -0.1010).x, 6, M(51.5094, -0.1010).z, 64, 1.6);
 
   // --- Bridges: road decks at street level so you can drive or run across.
-  for (const b of bridgePts) {
-    const len = RIVER_W + 60, w = b.foot ? 6 : 22, deck = b.along === 'x' ? box(len, 0.4, w, new THREE.MeshStandardMaterial({ color: 0x3a3d42, roughness: 0.8 }), b.p.x, 0.12, b.p.z) : box(w, 0.4, len, new THREE.MeshStandardMaterial({ color: 0x3a3d42, roughness: 0.8 }), b.p.x, 0.12, b.p.z);
+  for (const b of legacyBridges) {
+    const len = deckLength, w = b.foot ? 6 : 22, deck = b.along === 'x' ? box(len, 0.4, w, new THREE.MeshStandardMaterial({ color: 0x3a3d42, roughness: 0.8 }), b.p.x, 0.12, b.p.z) : box(w, 0.4, len, new THREE.MeshStandardMaterial({ color: 0x3a3d42, roughness: 0.8 }), b.p.x, 0.12, b.p.z);
     deck.receiveShadow = true; deck.castShadow = false;
     const rail = new THREE.MeshStandardMaterial({ color: b.color, roughness: 0.5, metalness: 0.3 });
     for (const s of [-1, 1]) b.along === 'x' ? box(len, 1.1, 0.4, rail, b.p.x, 0.85, b.p.z + s * w / 2) : box(0.4, 1.1, len, rail, b.p.x + s * w / 2, 0.85, b.p.z);
     if (!b.tower) sign(b.name, '#f5b942', b.p.x, 9, b.p.z, 44, 1.0);
   }
 
+  for (const b of bridgePts.filter(b=>sourceNames.has(b.name))) {
+    const point=[...sourceLondonCrossings,...sourceLondonFootbridges].filter(r=>r[1]===b.name && (r[2]>9 || b.foot)).flatMap(r=>r[3]).reduce((best,p)=> {
+      const q=M(p[1],p[0]); return !best || Math.hypot(q.x-b.p.x,q.z-b.p.z)<Math.hypot(best.x-b.p.x,best.z-b.p.z)?q:best;
+    },null);
+    if (point && !b.tower) sign(b.name,'#f5b942',point.x,9,point.z,44,1);
+  }
+
+  // --- London Bridge: granite piers with lamp standards and a plaque, so it reads as a landmark, not a plain deck.
+  { const granite = new THREE.MeshStandardMaterial({ color: 0x8d9094, roughness: 0.9 }), lampM = new THREE.MeshStandardMaterial({ color: 0xffe2a0, emissive: 0xffc860, emissiveIntensity: 0.9 });
+    const rows=sourceLondonCrossings.filter(r=>r[1]==='LONDON BRIDGE'&&r[2]>9);
+    const points=rows.flatMap(r=>r[3].map(([lon,lat])=>M(lat,lon)));
+    const south=points.reduce((a,b)=>a.z>b.z?a:b), north=points.reduce((a,b)=>a.z<b.z?a:b);
+    const dx=north.x-south.x,dz=north.z-south.z,len=Math.hypot(dx,dz),ux=dx/len,uz=dz/len;
+    for(const fraction of [.18,.39,.61,.82]) for(const side of [-1,1]) {
+      const x=south.x+dx*fraction+side*uz*13,z=south.z+dz*fraction-side*ux*13;
+      box(2.2,3.4,2.2,granite,x,1.7,z);box(1.4,.5,1.4,granite,x,3.7,z);
+      box(.18,4.6,.18,granite,x,5.7,z);box(.6,.6,.6,lampM,x,8.3,z);
+    }
+    sign('Not the nursery rhyme one. The 1973 bridge. The old one is in Arizona.','#ffd38a',(south.x+north.x)/2,5.2,(south.z+north.z)/2,30,.8); }
+
+  // --- Tube stations (roundel at street level). The game lets you ride only to a stage you have already reached.
+  const tubes = TUBES.map((s) => { const p = M(s.lat, s.lon), ring = new THREE.Mesh(new THREE.TorusGeometry(1.6, 0.28, 8, 28), new THREE.MeshStandardMaterial({ color: 0xdc241f, emissive: 0x7a1010, emissiveIntensity: 0.8 })); ring.position.set(p.x, 3.2, p.z); W.add(ring);
+    box(4.6, 0.5, 0.3, new THREE.MeshStandardMaterial({ color: 0x1c4f9c, emissive: 0x0b2a5c, emissiveIntensity: 0.7 }), p.x, 3.2, p.z); sign(s.name + ' · UNDERGROUND', '#9fe8ff', p.x, 5.6, p.z, 34, 0.9);
+    atlas.keepClear.push({ x: p.x, z: p.z, r: 8 }); return { ...s, x: p.x, z: p.z }; });
+
   // --- Tower Bridge: two Gothic towers, high walkways, blue suspension chains.
-  { const tb = bridgePts.find((b) => b.tower).p, blue = new THREE.MeshStandardMaterial({ color: 0x5b8fc7, roughness: 0.45, metalness: 0.4 });
-    for (const s of [-1, 1]) { const z = tb.z + s * 61; for (const px of [-1, 1]) { box(8, 44, 18, stone, tb.x + px * 15, 22, z); atlas.addCollider({ minX: tb.x + px * 15 - 4, maxX: tb.x + px * 15 + 4, minZ: z - 9, maxZ: z + 9, maxY: 44, tag: 'TOWER_BRIDGE_PIER' }); cyl(0.1, 2.6, 20, stone, tb.x + px * 15, 54, z, 4); } box(38, 14, 18, stone, tb.x, 37, z); box(20, 10, 14, stone, tb.x, 49, z); }
-    for (const dx of [-5, 5]) box(3, 4, 104, blue, tb.x + dx, 44, tb.z);
-    for (const s of [-1, 1]) { const ch = box(1.2, 1.2, 90, blue, tb.x, 30, tb.z + s * 115); ch.rotation.x = s * 0.42; }
-    sign('TOWER BRIDGE · 1894', '#9fd0ff', tb.x, 66, tb.z, 56, 1.4); }
+  { const blue = new THREE.MeshStandardMaterial({ color: 0x5b8fc7, roughness: 0.45, metalness: 0.4 });
+    // The two short building_passage ways locate the tower openings. Use the
+    // actual road tangent to orient the original Gothic towers and collision piers.
+    const passages=sourceLondonCrossings.filter(r=>[153173956,153173957].includes(r[0]));
+    const towers=passages.map(([, , ,points])=>{
+      const a=M(points[0][1],points[0][0]), b=M(points.at(-1)[1],points.at(-1)[0]);
+      return {x:(a.x+b.x)/2,z:(a.z+b.z)/2,yaw:Math.atan2(b.x-a.x,b.z-a.z)};
+    });
+    const tb={x:(towers[0].x+towers[1].x)/2,z:(towers[0].z+towers[1].z)/2,yaw:towers[0].yaw};
+    const oriented=(w,h,d,mat,x,y,z,yaw)=>{const mesh=box(w,h,d,mat,x,y,z);mesh.rotation.y=yaw;return mesh;};
+    for(const t of towers) {
+      for(const side of [-1,1]) {
+        const x=t.x+side*15*Math.cos(t.yaw),z=t.z-side*15*Math.sin(t.yaw);
+        oriented(8,44,18,stone,x,22,z,t.yaw);
+        const hw=4*Math.abs(Math.cos(t.yaw))+9*Math.abs(Math.sin(t.yaw)),hd=4*Math.abs(Math.sin(t.yaw))+9*Math.abs(Math.cos(t.yaw));
+        atlas.addCollider({minX:x-hw,maxX:x+hw,minZ:z-hd,maxZ:z+hd,maxY:44,tag:'TOWER_BRIDGE_PIER'});
+        cyl(.1,2.6,20,stone,x,54,z,4);
+      }
+      oriented(38,14,18,stone,t.x,37,t.z,t.yaw);oriented(20,10,14,stone,t.x,49,t.z,t.yaw);
+    }
+    const span=Math.hypot(towers[1].x-towers[0].x,towers[1].z-towers[0].z);
+    for(const dx of [-5,5]) oriented(3,4,span,blue,tb.x+dx*Math.cos(tb.yaw),44,tb.z-dx*Math.sin(tb.yaw),tb.yaw);
+    for(const side of [-1,1]) {const ch=oriented(1.2,1.2,90,blue,tb.x+side*115*Math.sin(tb.yaw),30,tb.z+side*115*Math.cos(tb.yaw),tb.yaw);ch.rotation.x=side*.42;}
+    sign('TOWER BRIDGE · 1894','#9fd0ff',tb.x,66,tb.z,56,1.4); }
 
   // --- Palace of Westminster, Elizabeth Tower (Big Ben) and Victoria Tower.
   let clockFace;
@@ -184,9 +273,14 @@ export function buildLondon(atlas, set) {
     for (const [ox, oz] of [[-62, -62], [62, -62], [-62, 62], [62, 62]]) cyl(7, 7, 16, stone, w.x + ox, 8, w.z + oz, 14);
     const beef = new THREE.MeshStandardMaterial({ color: 0x1b2a5a, roughness: 0.7 }), redTrim = new THREE.MeshStandardMaterial({ color: 0xc8102e, roughness: 0.6 }), skin = new THREE.MeshStandardMaterial({ color: 0x8d5a3b, roughness: 0.8 });
     for (let k = 0; k < 6; k++) { const g = new THREE.Group(), a = (k / 6) * Math.PI * 2; g.position.set(w.x + Math.cos(a) * 38, 0, w.z + Math.sin(a) * 38);
-      const body = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.5, 1.5, 10), beef); body.position.y = 1.05; g.add(body); const belt = new THREE.Mesh(new THREE.CylinderGeometry(0.44, 0.44, 0.12, 10), redTrim); belt.position.y = 1.1; g.add(belt);
-      const head = new THREE.Mesh(new THREE.SphereGeometry(0.24, 12, 8), skin); head.position.y = 2.0; g.add(head); const hat = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.3, 0.32, 12), beef); hat.position.y = 2.32; g.add(hat);
-      W.add(g); warders.push({ g, a, r: 38, cx: w.x, cz: w.z }); }
+      // A jointed silhouette (spine, head, shoulders) so SilhouetteDialogueCore can square up to the runner; the belt is the "voice light".
+      const beltM = redTrim.clone(); beltM.emissive = new THREE.Color(0xc8102e); beltM.emissiveIntensity = 0.35;
+      const spine = new THREE.Group(); spine.position.y = 0.3; g.add(spine);
+      const body = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.5, 1.5, 10), beef); body.position.y = 0.75; spine.add(body); const belt = new THREE.Mesh(new THREE.CylinderGeometry(0.44, 0.44, 0.12, 10), beltM); belt.position.y = 0.8; spine.add(belt);
+      const headJ = new THREE.Group(); headJ.position.y = 1.7; spine.add(headJ); const head = new THREE.Mesh(new THREE.SphereGeometry(0.24, 12, 8), skin); head.position.y = 0; headJ.add(head); const hat = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.3, 0.32, 12), beef); hat.position.y = 0.32; headJ.add(hat);
+      const sh = [-1, 1].map((sx) => { const j = new THREE.Group(); j.position.set(sx * 0.5, 1.4, 0); spine.add(j); const arm = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.09, 0.8, 8), beef); arm.position.y = -0.35; j.add(arm); return j; });
+      const core = new SilhouetteDialogueCore({ root: g, spine, head: headJ, leftShoulder: sh[0], rightShoulder: sh[1] }, beltM);
+      W.add(g); warders.push({ g, a, r: 38, cx: w.x, cz: w.z, core }); }
     sign('THE TOWER OF LONDON · 1078', '#f5d77b', w.x, 44, w.z, 60, 1.5); sign('YEOMAN WARDERS · THE BEEFEATERS', '#ff6b6b', w.x, 8, w.z + 48, 40, 0.9); }
 
   // --- Horse Guards: two mounted sentries on the Whitehall side.
@@ -218,10 +312,13 @@ export function buildLondon(atlas, set) {
   for (const n of NIGHTMARES) if (n.r < 900) { const p = M(n.lat, n.lon); atlas.keepClear.push({ x: p.x, z: p.z, r: n.kind === 'cart' ? 30 : 24 }); }
 
   const food = set.food.map((f) => { const p = M(f.lat, f.lon); shop(atlas, p, f); return { ...f, x: p.x, z: p.z, r: 11 }; });
-  let t = 0;
+  let t = 0, warderLast = -99;
   return {
-    food, eye, warders,
+    food, eye, warders, tubes,
     tick(camera, fogColor, lights) { t += 1 / 60; if (clockFace) clockFace.emissiveIntensity = .10 + .48 * lights; eye.rotation.x += (Math.PI * 2) / (30 * 60 * 60); // one turn in about 30 minutes
-      for (const w of warders) { w.a += 0.0009; w.g.position.set(w.cx + Math.cos(w.a) * w.r, 0, w.cz + Math.sin(w.a) * w.r); w.g.rotation.y = -w.a; } },
+      for (const w of warders) { w.a += 0.0009; w.g.position.set(w.cx + Math.cos(w.a) * w.r, 0, w.cz + Math.sin(w.a) * w.r);
+        const c = w.core; if (c.state === STANCE_STATES.IDLE_PATROL) { w.g.rotation.y = -w.a; c.springs.rootYaw.x = w.g.rotation.y; c.springs.rootYaw.v = 0; }
+        c.update(1 / 60, camera.position, false, 0);
+        if (c.state === STANCE_STATES.AGITATED_WARN) { if (!w.warned && t - (warderLast || -99) > 8) { w.warned = true; warderLast = t; window.dispatchEvent(new CustomEvent('warder-warn', { detail: { n: warders.indexOf(w) } })); } } else w.warned = false; } }, // within 6.5 m a Warder squares up to the runner; inside 1.6 m he leans in, chin down
   };
 }

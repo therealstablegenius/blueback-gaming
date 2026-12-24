@@ -1,0 +1,706 @@
+street_key,source_id,source_name,space,kind,lat,lon,game_x,game_z
+ldn-blue_lion_pl,39348703,Blue Lion Place,Kansas City Werewolf in London,service,51.49867359,-0.0817108,3199.94,970.883
+ldn-blue_lion_pl,1231880454,Blue Lion Place,Kansas City Werewolf in London,service,51.49861155,-0.08232285,3157.445,977.785
+ldn-braidwood_st,50338653,Braidwood Street,Kansas City Werewolf in London,service,51.50436261,-0.08199195,3180.42,337.934
+ldn-bursar_st,30791192,Bursar Street,Kansas City Werewolf in London,service,51.50400947,-0.08210901,3172.292,377.223
+ldn-cab_rd,24377928,Cab Road,Kansas City Werewolf in London,service,51.5036661,-0.11241169,1068.399,415.426
+ldn-cab_rd,151846615,Cab Road,Kansas City Werewolf in London,service,51.50408337,-0.11436301,932.92,369.002
+ldn-cab_rd,184842977,Cab Road,Kansas City Werewolf in London,service,51.50345981,-0.1118182,1109.605,438.378
+ldn-cab_rd,307619436,Cab Road,Kansas City Werewolf in London,service,51.50392181,-0.11376018,974.775,386.977
+ldn-cab_rd,409026346,Cab Road,Kansas City Werewolf in London,service,51.50381255,-0.11324585,1010.484,399.132
+ldn-cab_rd,409026347,Cab Road,Kansas City Werewolf in London,service,51.50374153,-0.11287519,1036.219,407.034
+ldn-cab_rd,1038778580,Cab Road,Kansas City Werewolf in London,service,51.50329043,-0.11156439,1127.226,457.223
+ldn-cab_rd,1038778581,Cab Road,Kansas City Werewolf in London,service,51.5030063,-0.11119174,1153.1,488.834
+ldn-cab_rd,1566883112,Cab Road,Kansas City Werewolf in London,service,51.5035543,-0.1120392,1094.261,427.865
+ldn-canon_row,4259628,Canon Row,Kansas City Werewolf in London,service,51.50108992,-0.12548337,160.842,702.047
+ldn-canon_row,31130153,Canon Row,Kansas City Werewolf in London,service,51.50191215,-0.12544045,163.822,610.567
+ldn-carmarthen_pl,30791197,Carmarthen Place,Kansas City Werewolf in London,service,51.50145411,-0.08254921,3141.729,661.528
+ldn-coach_house_mews,35160735,Coach House Mews,Kansas City Werewolf in London,service,51.4986514,-0.0836168,3067.607,973.352
+ldn-counter_st,23000218,Counter Street,Kansas City Werewolf in London,service,51.50538249,-0.08412265,3032.486,224.464
+ldn-dunsterville_way,101694592,Dunsterville Way,Kansas City Werewolf in London,service,51.50018575,-0.08594693,2905.828,802.643
+ldn-elim_st,25961669,Elim Street,Kansas City Werewolf in London,service,51.49856001,-0.08580013,2916.02,983.519
+ldn-embankment_pl,140340864,Embankment Place,Kansas City Werewolf in London,service,51.50674083,-0.12314397,323.265,73.338
+ldn-embankment_pl,140340865,Embankment Place,Kansas City Werewolf in London,service,51.50707445,-0.1228881,341.03,36.22
+ldn-fyefoot_ln,190663418,Fyefoot Lane,Kansas City Werewolf in London,footway,51.51166325,-0.09625845,2189.907,-474.321
+ldn-grindal_st,25214355,Grindal Street,Kansas City Werewolf in London,service,51.50070836,-0.11284434,1038.36,744.498
+ldn-hamlet_way,101694689,Hamlet Way,Kansas City Werewolf in London,service,51.5011099,-0.08704508,2829.585,699.824
+ldn-hays_ln,23000217,Hay's Lane,Kansas City Werewolf in London,service,51.50569397,-0.08442207,3011.698,189.809
+ldn-hays_ln,23000219,Hay's Lane,Kansas City Werewolf in London,service,51.50539757,-0.08482455,2983.754,222.787
+ldn-heneage_ln,36918243,Heneage Lane,Kansas City Werewolf in London,footway,51.51434077,-0.07885728,3398.058,-772.216
+ldn-heneage_ln,36918244,Heneage Lane,Kansas City Werewolf in London,service,51.51415138,-0.07898423,3389.243,-751.145
+ldn-holmes_ter,23486791,Holmes Terrace,Kansas City Werewolf in London,service,51.5025569,-0.11092686,1171.49,538.833
+ldn-honey_ln,539989785,Honey Lane,Kansas City Werewolf in London,footway,51.5141116,-0.0930404,2413.334,-746.719
+ldn-inner_temple_ln,128461606,Inner Temple Lane,Kansas City Werewolf in London,footway,51.51342538,-0.11079248,1180.819,-670.372
+ldn-ivybridge_ln,68807975,Ivybridge Lane,Kansas City Werewolf in London,service,51.50915654,-0.12121089,457.477,-195.429
+ldn-kings_pl,4255698,King's Place,Kansas City Werewolf in London,service,51.4993667,-0.0963777,2181.628,893.768
+ldn-laundry_rd,1083731968,Laundry Road,Kansas City Werewolf in London,service,51.50249225,-0.12393325,268.466,546.027
+ldn-leadenhall_pl,4719875,Leadenhall Place,Kansas City Werewolf in London,service,51.51258468,-0.08271575,3130.167,-576.837
+ldn-lewisham_st,4259364,Lewisham Street,Kansas City Werewolf in London,footway,51.50066734,-0.12983353,-141.186,749.062
+ldn-lower_rd,287072658,Lower Road,Kansas City Werewolf in London,service,51.50278222,-0.11066936,1189.368,513.765
+ldn-lower_rd,621237652,Lower Road,Kansas City Werewolf in London,service,51.50263628,-0.11091099,1172.592,530.002
+ldn-lower_robert_st,100619426,Lower Robert Street,Kansas City Werewolf in London,service,51.50871625,-0.12267667,355.709,-146.443
+ldn-lower_robert_st,100619431,Lower Robert Street,Kansas City Werewolf in London,service,51.50881765,-0.12296739,335.525,-157.725
+ldn-maltings_pl,38281576,Maltings Place,Kansas City Werewolf in London,service,51.50089353,-0.07871993,3407.593,723.897
+ldn-maltings_pl,1535889340,Maltings Place,Kansas City Werewolf in London,service,51.50091575,-0.07897925,3389.589,721.425
+ldn-montreal_pl,25712484,Montreal Place,Kansas City Werewolf in London,service,51.51208887,-0.11784438,691.212,-521.674
+ldn-oxford_drive,969135068,Oxford Drive,Kansas City Werewolf in London,service,51.5040771,-0.0829912,3111.042,369.699
+ldn-porlock_way,101694693,Porlock Way,Kansas City Werewolf in London,service,51.50025854,-0.08638912,2875.127,794.545
+ldn-princes_mews,118705210,Prince's Mews,Kansas City Werewolf in London,service,51.50077852,-0.12852042,-50.018,736.692
+ldn-rangoon_st,116420244,Rangoon Street,Kansas City Werewolf in London,service,51.51219333,-0.0769554,3530.104,-533.296
+ldn-richmond_ter,230500147,Richmond Terrace,Kansas City Werewolf in London,service,51.50315371,-0.12590044,131.885,472.434
+ldn-risborough_st,4255182,Risborough Street,Kansas City Werewolf in London,service,51.50325946,-0.10001177,1929.316,460.668
+ldn-robinson_rd,94831184,Robinson Road,Kansas City Werewolf in London,service,51.50682927,-0.10399857,1652.516,63.498
+ldn-robinson_rd,94831185,Robinson Road,Kansas City Werewolf in London,service,51.50652685,-0.1038035,1666.059,97.145
+ldn-royal_exchange_ave,4231083,Royal Exchange Avenue,Kansas City Werewolf in London,footway,51.51384342,-0.08629159,2881.898,-716.882
+ldn-sermon_ln,4256526,Sermon Lane,Kansas City Werewolf in London,footway,51.51258588,-0.09831666,2047.007,-576.97
+ldn-ship_and_mermaid_row,35426032,Ship and Mermaid Row,Kansas City Werewolf in London,service,51.50172658,-0.08519976,2957.704,631.213
+ldn-st_brides_ave,4253272,St. Bride's Avenue,Kansas City Werewolf in London,footway,51.51398154,-0.10564345,1538.313,-732.249
+ldn-st_brides_ave,4253274,St. Bride's Avenue,Kansas City Werewolf in London,footway,51.5140498,-0.10572663,1532.538,-739.843
+ldn-st_brides_ave,1526056251,St. Bride's Avenue,Kansas City Werewolf in London,footway,51.5137776,-0.1059853,1514.579,-709.559
+ldn-stainer_st,563654022,Stainer Street,Kansas City Werewolf in London,footway,51.50455694,-0.0853752,2945.523,316.313
+ldn-stew_ln,3978953,Stew Lane,Kansas City Werewolf in London,footway,51.5106127,-0.0959118,2213.974,-357.438
+ldn-stonecutters_ln,1239184610,Stonecutters Lane,Kansas City Werewolf in London,footway,51.50668858,-0.09210763,2478.095,79.151
+ldn-trio_pl,24396779,Trio Place,Kansas City Werewolf in London,service,51.49929366,-0.09513179,2268.13,901.895
+ldn-vine_ln,32738926,Vine Lane,Kansas City Werewolf in London,service,51.50383444,-0.08037749,3292.51,396.697
+ldn-water_st,576992785,Water Street,Kansas City Werewolf in London,service,51.51167689,-0.1134977,992.998,-475.838
+ldn-weavers_ln,24379458,Weavers Lane,Kansas City Werewolf in London,service,51.50394071,-0.0793921,3360.925,384.874
+kc-baltimore_ave,1106087330965,Baltimore Ave,Date Night on the Paseo / pnl,route overlap,39.05203286,-94.58707329,-546.143,1645.325
+kc-broadway_blvd,1108312029713,Broadway Blvd,She Devil / car,route overlap,39.05585447,-94.59081709,-871.456,1299.209
+kc-broadway_blvd,1106087324189,Broadway St,She Devil / car,route overlap,39.05585447,-94.59081709,-871.456,1299.209
+kc-broadway_blvd,110381515115,Broadway St,Date Night on the Paseo / pnl,route overlap,39.04140539,-94.59157735,-662.872,2000.241
+kc-brookwood_ave,110381519232,Brookwood Ave,Date Night on the Paseo / paseo,route overlap,39.03254431,-94.56458046,36.789,2296.165
+kc-brush_creek_blvd,1106087404135,Brush Creek Blvd,Date Night on the Paseo / plaza,route overlap,39.04209212,-94.5863759,-528.069,1977.306
+kc-central_st,110381510836,Central St,Date Night on the Paseo / plaza,route overlap,39.04163149,-94.5905085,-635.171,1992.689
+kc-cherry_st,110381506507,Cherry St,She Devil / car,route overlap,39.09114289,-94.57666931,-443.614,-75.699
+kc-citadel_dr,110381511061,Citadel Dr,Date Night on the Paseo / paseo,route overlap,39.01338433,-94.56458413,36.694,2936.032
+kc-e_11th_st,110381487362,E 11 St,Date Night on the Paseo / paseo,route overlap,39.10055002,-94.56574694,6.558,25.046
+kc-e_11th_st,1106087326800,E 11th St,Date Night on the Paseo / paseo,route overlap,39.10055002,-94.56574694,6.558,25.046
+kc-e_12th_st,1106087445597,E 12 St,Date Night on the Paseo / paseo,route overlap,39.09934445,-94.56605652,-1.465,65.308
+kc-e_12th_st,1106087320078,E 12th St,Date Night on the Paseo / paseo,route overlap,39.09934445,-94.56605652,-1.465,65.308
+kc-e_13th_st,110381487599,E 13 St,Date Night on the Paseo / paseo,route overlap,39.09800272,-94.56602323,-0.602,110.116
+kc-e_13th_st,110381497019,E 13th St,Date Night on the Paseo / paseo,route overlap,39.09800272,-94.56602323,-0.602,110.116
+kc-e_14th_st,110381487711,E 14 St,Date Night on the Paseo / paseo,route overlap,39.09663984,-94.56602182,-0.565,155.631
+kc-e_14th_st,1103690212053,E 14 St,Date Night on the Paseo / pnl,route overlap,39.09721084,-94.5829272,-438.691,136.562
+kc-e_14th_st,110381497083,E 14th St,Date Night on the Paseo / paseo,route overlap,39.09663984,-94.56602182,-0.565,155.631
+kc-e_14th_st,1103690206582,E 14th St,Date Night on the Paseo / pnl,route overlap,39.09721084,-94.5829272,-438.691,136.562
+kc-e_17th_st,110381488017,E 17 St,Date Night on the Paseo / paseo,route overlap,39.09289447,-94.56601978,-0.513,280.711
+kc-e_17th_st,110381497263,E 17th St,Date Night on the Paseo / paseo,route overlap,39.09289447,-94.56601978,-0.513,280.711
+kc-e_18th_st,110381488106,E 18 St,Date Night on the Paseo / paseo,route overlap,39.09125404,-94.56605336,-1.383,335.495
+kc-e_18th_st,1106087320090,E 18th St,Date Night on the Paseo / paseo,route overlap,39.09125404,-94.56605336,-1.383,335.495
+kc-e_22nd_st,1105285708917,E 22nd St,Date Night on the Paseo / paseo,route overlap,39.0860042,-94.56604825,-1.25,510.819
+kc-e_24th_ter,110381497572,E 24th Ter,Date Night on the Paseo / paseo,route overlap,39.08230562,-94.56589532,2.713,634.336
+kc-e_25th_st,1108297134431,E 25th St,Date Night on the Paseo / paseo,route overlap,39.08116202,-94.56575299,6.402,672.528
+kc-e_27th_ter,110381489091,E 27 Ter,Date Night on the Paseo / paseo,route overlap,39.07682383,-94.56602676,-0.694,817.406
+kc-e_27th_ter,110381497722,E 27th Ter,Date Night on the Paseo / paseo,route overlap,39.07682383,-94.56602676,-0.694,817.406
+kc-e_28th_st,110381489189,E 28 St,Date Night on the Paseo / paseo,route overlap,39.07593114,-94.56588595,2.956,847.219
+kc-e_28th_st,110381497761,E 28th St,Date Night on the Paseo / paseo,route overlap,39.07593114,-94.56588595,2.956,847.219
+kc-e_28th_st,110381497785,E 28th St S,Date Night on the Paseo / paseo,route overlap,39.07593114,-94.56588595,2.956,847.219
+kc-e_31st_st,1106087452510,E 31 St,Date Night on the Paseo / paseo,route overlap,39.07031271,-94.5658093,4.942,1034.851
+kc-e_31st_st,1106087323999,E 31st St S,Date Night on the Paseo / paseo,route overlap,39.07031271,-94.5658093,4.942,1034.851
+kc-e_33rd_st,1106087451051,E 33 St,Date Night on the Paseo / paseo,route overlap,39.06667011,-94.56552387,12.34,1156.5
+kc-e_33rd_st,1106087324013,E 33rd St,Date Night on the Paseo / paseo,route overlap,39.06667011,-94.56552387,12.34,1156.5
+kc-e_35th_st,1106092829882,E 35 St,Date Night on the Paseo / paseo,route overlap,39.06305077,-94.56566683,8.635,1277.371
+kc-e_35th_st,1106087328365,E 35th St,Date Night on the Paseo / paseo,route overlap,39.06305077,-94.56566683,8.635,1277.371
+kc-e_37th_st,1106092830035,E 37 St,Date Night on the Paseo / paseo,route overlap,39.05943677,-94.56535306,16.766,1398.064
+kc-e_37th_st,1106087322695,E 37th St,Date Night on the Paseo / paseo,route overlap,39.05943677,-94.56535306,16.766,1398.064
+kc-e_38th_st,110381490074,E 38 St,Date Night on the Paseo / paseo,route overlap,39.05700166,-94.56515532,21.891,1479.387
+kc-e_38th_st,110381498277,E 38th St,Date Night on the Paseo / paseo,route overlap,39.05700166,-94.56515532,21.891,1479.387
+kc-e_40th_st,110381490259,E 40 St,Date Night on the Paseo / paseo,route overlap,39.05404229,-94.56513311,22.467,1578.218
+kc-e_40th_st,110381498381,E 40th St,Date Night on the Paseo / paseo,route overlap,39.05404229,-94.56513311,22.467,1578.218
+kc-e_42nd_st,1106087445618,E 42 St,Date Night on the Paseo / paseo,route overlap,39.05045017,-94.56503275,25.068,1698.181
+kc-e_42nd_st,1106087325805,E 42nd St,Date Night on the Paseo / paseo,route overlap,39.05045017,-94.56503275,25.068,1698.181
+kc-e_44th_st,110381490576,E 44 St,Date Night on the Paseo / paseo,route overlap,39.04682963,-94.56493442,27.616,1819.093
+kc-e_44th_st,110381498591,E 44th St,Date Night on the Paseo / paseo,route overlap,39.04682963,-94.56493442,27.616,1819.093
+kc-e_45th_st,1106092826403,E 45 St,Date Night on the Paseo / paseo,route overlap,39.04500892,-94.56496452,26.836,1879.897
+kc-e_45th_st,1106087323597,E 45th St,Date Night on the Paseo / paseo,route overlap,39.04500892,-94.56496452,26.836,1879.897
+kc-e_49th_ter,110381490937,E 49 Ter,Date Night on the Paseo / plaza,route overlap,39.0371868,-94.57172269,-148.311,2141.124
+kc-e_49th_st,1108310724200,E 49th St,Date Night on the Paseo / plaza,route overlap,39.03793951,-94.57163231,-145.969,2115.987
+kc-e_49th_ter,110381498824,E 49th Ter,Date Night on the Paseo / plaza,route overlap,39.0371868,-94.57172269,-148.311,2141.124
+kc-e_50th_st,1106087450657,E 50 St,Date Night on the Paseo / paseo,route overlap,39.03596138,-94.5647089,33.461,2182.049
+kc-e_50th_ter,110381491041,E 50 Ter,Date Night on the Paseo / paseo,route overlap,39.03505631,-94.56481528,30.704,2212.274
+kc-e_50th_st,1106087323618,E 50th St,Date Night on the Paseo / paseo,route overlap,39.03596138,-94.5647089,33.461,2182.049
+kc-e_50th_ter,110381498873,E 50th Ter,Date Night on the Paseo / paseo,route overlap,39.03505631,-94.56481528,30.704,2212.274
+kc-e_51st_st,1106087450654,E 51 St,Date Night on the Paseo / paseo,route overlap,39.03417367,-94.56487309,29.205,2241.751
+kc-e_51st_st,1106087450654,E 51 St,Date Night on the Paseo / plaza,route overlap,39.03442475,-94.57224183,-161.765,2233.366
+kc-e_51st_st,1106087318752,E 51st St,Date Night on the Paseo / paseo,route overlap,39.03417367,-94.56487309,29.205,2241.751
+kc-e_51st_st,1106087318752,E 51st St,Date Night on the Paseo / plaza,route overlap,39.03442475,-94.57224183,-161.765,2233.366
+kc-e_52nd_st,110381491183,E 52 St,Date Night on the Paseo / paseo,route overlap,39.0323298,-94.56460464,36.163,2303.329
+kc-e_52nd_st,110381498944,E 52nd St,Date Night on the Paseo / paseo,route overlap,39.0323298,-94.56460464,36.163,2303.329
+kc-e_53rd_st,110381491269,E 53 St,Date Night on the Paseo / paseo,route overlap,39.03050233,-94.56432649,43.371,2364.359
+kc-e_53rd_st,110381498990,E 53rd St,Date Night on the Paseo / paseo,route overlap,39.03050233,-94.56432649,43.371,2364.359
+kc-e_54th_st,110381491339,E 54 St,Date Night on the Paseo / paseo,route overlap,39.02864971,-94.56398831,52.136,2426.229
+kc-e_54th_st,110381491339,E 54 St,Date Night on the Paseo / plaza,route overlap,39.02893441,-94.57207492,-157.44,2416.721
+kc-e_54th_st,110381499029,E 54th St,Date Night on the Paseo / paseo,route overlap,39.02864971,-94.56398831,52.136,2426.229
+kc-e_54th_st,110381499029,E 54th St,Date Night on the Paseo / plaza,route overlap,39.02893441,-94.57207492,-157.44,2416.721
+kc-e_55th_st,110381491410,E 55 St,Date Night on the Paseo / paseo,route overlap,39.02684883,-94.56417721,47.24,2486.371
+kc-e_55th_st,110381499068,E 55th St,Date Night on the Paseo / paseo,route overlap,39.02684883,-94.56417721,47.24,2486.371
+kc-e_56th_st,110381491451,E 56 St,Date Night on the Paseo / paseo,route overlap,39.02501293,-94.56379012,57.272,2547.683
+kc-e_56th_st,110381499092,E 56th St,Date Night on the Paseo / paseo,route overlap,39.02501293,-94.56379012,57.272,2547.683
+kc-e_57th_st,110381491508,E 57 St,Date Night on the Paseo / paseo,route overlap,39.0232054,-94.56366901,60.411,2608.047
+kc-e_57th_st,110381499123,E 57th St,Date Night on the Paseo / paseo,route overlap,39.0232054,-94.56366901,60.411,2608.047
+kc-e_58th_st,110381491583,E 58 St,Date Night on the Paseo / paseo,route overlap,39.02139551,-94.56347297,65.491,2668.49
+kc-e_58th_st,110381491583,E 58 St,Date Night on the Paseo / plaza,route overlap,39.02168944,-94.57182068,-150.851,2658.674
+kc-e_58th_st,110381499154,E 58th St,Date Night on the Paseo / paseo,route overlap,39.02139551,-94.56347297,65.491,2668.49
+kc-e_58th_st,110381499154,E 58th St,Date Night on the Paseo / plaza,route overlap,39.02168944,-94.57182068,-150.851,2658.674
+kc-e_59th_st,1106087438743,E 59 St,Date Night on the Paseo / plaza,route overlap,39.01987043,-94.57169241,-147.527,2719.422
+kc-e_59th_ter,110381491681,E 59 Ter,Date Night on the Paseo / paseo,route overlap,39.01871445,-94.56352518,64.138,2758.027
+kc-e_59th_ter,110381491683,E 59 Ter,Date Night on the Paseo / plaza,route overlap,39.01903371,-94.57163321,-145.992,2747.365
+kc-e_59th_st,1106087325812,E 59th St,Date Night on the Paseo / plaza,route overlap,39.01987043,-94.57169241,-147.527,2719.422
+kc-e_59th_ter,110381499203,E 59th Ter,Date Night on the Paseo / paseo,route overlap,39.01871445,-94.56352518,64.138,2758.027
+kc-e_59th_ter,110381499205,E 59th Ter,Date Night on the Paseo / plaza,route overlap,39.01903371,-94.57163321,-145.992,2747.365
+kc-e_60th_st,110381491724,E 60 St,Date Night on the Paseo / plaza,route overlap,39.0181918,-94.57145336,-141.331,2775.481
+kc-e_60th_st,110381491731,E 60 St,Date Night on the Paseo / paseo,route overlap,39.01796259,-94.56340931,67.141,2783.136
+kc-e_60th_ter,11012815110522,E 60 Ter,Date Night on the Paseo / paseo,route overlap,39.01720609,-94.56317321,73.26,2808.4
+kc-e_60th_st,110381499222,E 60th St,Date Night on the Paseo / plaza,route overlap,39.0181918,-94.57145336,-141.331,2775.481
+kc-e_60th_st,110381499228,E 60th St,Date Night on the Paseo / paseo,route overlap,39.01796259,-94.56340931,67.141,2783.136
+kc-e_60th_ter,1108310724373,E 60th Ter,Date Night on the Paseo / paseo,route overlap,39.01720609,-94.56317321,73.26,2808.4
+kc-e_61st_st,110381491811,E 61 St,Date Night on the Paseo / plaza,route overlap,39.01651943,-94.57156937,-144.338,2831.332
+kc-e_61st_st,110381491815,E 61 St,Date Night on the Paseo / paseo,route overlap,39.01596987,-94.56270949,85.278,2849.685
+kc-e_61st_ter,110381491844,E 61 Ter,Date Night on the Paseo / paseo,route overlap,39.01512119,-94.5627807,83.433,2878.028
+kc-e_61st_st,110381499256,E 61st St,Date Night on the Paseo / plaza,route overlap,39.01651943,-94.57156937,-144.338,2831.332
+kc-e_61st_st,110381499264,E 61st St,Date Night on the Paseo / paseo,route overlap,39.01596987,-94.56270949,85.278,2849.685
+kc-e_61st_ter,110381499276,E 61st Ter,Date Night on the Paseo / paseo,route overlap,39.01512119,-94.5627807,83.433,2878.028
+kc-e_62nd_st,110381491884,E 62 St,Date Night on the Paseo / plaza,route overlap,39.01483574,-94.57119052,-134.519,2887.561
+kc-e_62nd_ter,110381491918,E 62 Ter,Date Night on the Paseo / plaza,route overlap,39.01405764,-94.57109544,-132.055,2913.546
+kc-e_62nd_st,110381499290,E 62nd St,Date Night on the Paseo / plaza,route overlap,39.01483574,-94.57119052,-134.519,2887.561
+kc-e_62nd_ter,110381499307,E 62nd Ter,Date Night on the Paseo / plaza,route overlap,39.01405764,-94.57109544,-132.055,2913.546
+kc-e_63rd_st,110381491949,E 63 St,Date Night on the Paseo / plaza,route overlap,39.01309161,-94.57052174,-117.187,2945.807
+kc-e_63rd_st,1104470070337,E 63rd St,Date Night on the Paseo / plaza,route overlap,39.01309161,-94.57052174,-117.187,2945.807
+kc-emanuel_cleaver_ii_blvd,1104474629192,Emanuel Cleaver II Blvd,Date Night on the Paseo / paseo,route overlap,39.0425966,-94.56496468,26.832,1960.459
+kc-flora_ave,110381503652,Flora Ave,Date Night on the Paseo / paseo,route overlap,39.06814074,-94.56559881,10.397,1107.386
+kc-forest_ave,110381507047,Forest Ave,She Devil / car,route overlap,39.09101478,-94.56897749,-211.006,-70.708
+kc-genessee_st,110381516200,Genessee St,She Devil / bike,route overlap,39.09741565,-94.6048338,-373.176,-1718.834
+kc-grove_st,110381503876,Grove St,She Devil / car,route overlap,39.09022478,-94.56558568,-108.434,-39.927
+kc-hickory_st,110381512307,Hickory St,She Devil / bike,route overlap,39.09839502,-94.60156241,-274.195,-1756.992
+kc-highland_ave,110381516503,Highland Ave,She Devil / car,route overlap,39.08922304,-94.56223743,-7.18,-0.898
+kc-locust_st,110381508058,Locust St,She Devil / car,route overlap,39.09102271,-94.57783031,-478.724,-71.016
+kc-lydia_ave,110381504283,Lydia Ave,She Devil / car,route overlap,39.09038411,-94.56638684,-132.662,-46.135
+kc-mcgee_st,110381508310,Mc Gee St,Date Night on the Paseo / plaza,route overlap,39.04079148,-94.58371485,-459.105,2020.743
+kc-memorial_dr,110381517058,Memorial Dr,Date Night on the Paseo / pnl,route overlap,39.07731535,-94.58565192,-509.306,800.991
+kc-nichols_rd,110381513204,Nichols Rd,Date Night on the Paseo / plaza,route overlap,39.04133403,-94.59111538,-650.899,2002.624
+kc-nichols_rd,110381513204,Nichols Rd,Date Night on the Paseo / pnl,route overlap,39.04128177,-94.59145797,-659.778,2004.369
+kc-oak_st,110381496631,Oak St,Date Night on the Paseo / plaza,route overlap,39.04061426,-94.58237175,-424.296,2026.661
+kc-the_paseo,1108310723748,Paseo Blvd,She Devil / car,route overlap,39.08999463,-94.56450795,-75.843,-30.96
+kc-the_paseo,1108310723745,Paseo Blvd,Date Night on the Paseo / paseo,route overlap,39.01294916,-94.56999624,-103.568,2950.565
+kc-penn_valley_dr,110381524114,Penn Valley Dr,She Devil / bike,route overlap,39.07784092,-94.59172586,23.423,-956.163
+kc-rockhill_rd,110381517807,Rockhill Rd,Date Night on the Paseo / plaza,route overlap,39.03993236,-94.57843741,-322.332,2049.434
+kc-rockhill_rd,110381517811,Rockhill Rd,Date Night on the Paseo / plaza,route overlap,39.03997856,-94.57855641,-325.416,2047.891
+kc-rockhurst_rd,1106087328423,Rockhurst Rd,Date Night on the Paseo / plaza,route overlap,39.03279682,-94.57213101,-158.894,2287.732
+kc-swope_pkwy,110381505548,Swope Pkwy,Date Night on the Paseo / paseo,route overlap,39.04123161,-94.56497921,26.455,2006.044
+kc-the_paseo,1108310724345,The Paseo,She Devil / car,route overlap,39.08999463,-94.56450795,-75.843,-30.96
+kc-tracy_ave,110381505639,Tracy Ave,She Devil / car,route overlap,39.09088159,-94.5676486,-170.819,-65.518
+kc-troost_ave,110381509740,Troost Ave,Date Night on the Paseo / plaza,route overlap,39.0399701,-94.57304415,-182.559,2048.173
+kc-troost_ave,110381509740,Troost Ave,She Devil / car,route overlap,39.09118278,-94.57028192,-250.453,-77.253
+kc-troost_lake_dr,110381524451,Troost Lake Dr,Date Night on the Paseo / paseo,route overlap,39.07456211,-94.56574584,6.587,892.939
+kc-valentine_rd,110381521265,Valentine Rd,She Devil / bike,route overlap,39.06130176,-94.59168805,24.567,-311.765
+kc-vine_st,110381501601,Vine St,She Devil / car,route overlap,39.08965727,-94.56343508,-43.398,-17.816
+kc-volker_blvd,110381509936,Volker Blvd,Date Night on the Paseo / plaza,route overlap,39.0382473,-94.57171323,-148.066,2105.708
+kc-volker_blvd,110381509937,Volker Blvd,Date Night on the Paseo / plaza,route overlap,39.038323,-94.57178964,-150.046,2103.18
+kc-w_14th_st,110381487764,W 14 St,She Devil / truck,route overlap,39.09816192,-94.60578594,12.52,-45.271
+kc-w_16th_st,110381487964,W 16 St,She Devil / bike,route overlap,39.09558291,-94.59543552,-88.818,-1647.427
+kc-w_16th_st,110381497226,W 16th St,She Devil / bike,route overlap,39.09558291,-94.59543552,-88.818,-1647.427
+kc-w_17th_st,1106087451055,W 17 St,She Devil / bike,route overlap,39.09303488,-94.5936954,-36.168,-1548.15
+kc-w_17th_st,110381488069,W 17 St,Date Night on the Paseo / pnl,route overlap,39.09346018,-94.58424417,-472.822,261.819
+kc-w_17th_st,1106087323976,W 17th St,She Devil / bike,route overlap,39.09303488,-94.5936954,-36.168,-1548.15
+kc-w_17th_st,110381497293,W 17th St,Date Night on the Paseo / pnl,route overlap,39.09346018,-94.58424417,-472.822,261.819
+kc-w_18th_st,110381488147,W 18 St,Date Night on the Paseo / pnl,route overlap,39.09180812,-94.58436651,-475.993,316.991
+kc-w_18th_st,110381488144,W 18 St,She Devil / bike,route overlap,39.09118628,-94.59287394,-11.314,-1476.125
+kc-w_18th_st,110381497346,W 18th St,She Devil / bike,route overlap,39.09118628,-94.59287394,-11.314,-1476.125
+kc-w_18th_st,110381497348,W 18th St,Date Night on the Paseo / pnl,route overlap,39.09180812,-94.58436651,-475.993,316.991
+kc-w_20th_st,110381488612,W 20 St,Date Night on the Paseo / pnl,route overlap,39.0891244,-94.58463475,-482.945,406.616
+kc-w_20th_st,110381488611,W 20 St,She Devil / bike,route overlap,39.08936381,-94.59222312,8.377,-1405.118
+kc-w_20th_st,110381497433,W 20th St,She Devil / bike,route overlap,39.08936381,-94.59222312,8.377,-1405.118
+kc-w_20th_st,110381497434,W 20th St,Date Night on the Paseo / pnl,route overlap,39.0891244,-94.58463475,-482.945,406.616
+kc-w_25th_st,110381488991,W 25 St,She Devil / bike,route overlap,39.0822021,-94.59170915,23.928,-1126.084
+kc-w_25th_st,110381497646,W 25th St,She Devil / bike,route overlap,39.0822021,-94.59170915,23.928,-1126.084
+kc-w_26th_st,110381489061,W 26 St,She Devil / bike,route overlap,39.08032617,-94.59187172,19.009,-1052.994
+kc-w_26th_st,1106087322673,W 26th St,She Devil / bike,route overlap,39.08032617,-94.59187172,19.009,-1052.994
+kc-w_29th_st,1105299654292,W 29th St,Date Night on the Paseo / pnl,route overlap,39.07392515,-94.58579512,-513.018,914.211
+kc-w_31st_ter,110381489533,W 31 Ter,She Devil / car,route overlap,39.06983328,-94.58619372,-731.641,754.566
+kc-w_31st_ter,110381497971,W 31st Ter,She Devil / car,route overlap,39.06983328,-94.58619372,-731.641,754.566
+kc-w_34th_st,110381489749,W 34 St,Date Night on the Paseo / pnl,route overlap,39.06555979,-94.58639125,-528.467,1193.58
+kc-w_34th_st,110381489749,W 34 St,She Devil / car,route overlap,39.0655681,-94.58667064,-746.064,920.746
+kc-w_34th_st,110381489751,W 34 St,She Devil / bike,route overlap,39.06667509,-94.59139287,33.498,-521.12
+kc-w_34th_ter,110381489762,W 34 Ter,She Devil / bike,route overlap,39.06532782,-94.59149938,30.275,-468.628
+kc-w_34th_st,110381498091,W 34th St,She Devil / bike,route overlap,39.06667509,-94.59139287,33.498,-521.12
+kc-w_34th_st,110381498089,W 34th St,Date Night on the Paseo / pnl,route overlap,39.06555979,-94.58639125,-528.467,1193.58
+kc-w_34th_st,110381498089,W 34th St,She Devil / car,route overlap,39.0655681,-94.58667064,-746.064,920.746
+kc-w_34th_ter,110381498096,W 34th Ter,She Devil / bike,route overlap,39.06532782,-94.59149938,30.275,-468.628
+kc-w_36th_st,110381489936,W 36 St,Date Night on the Paseo / pnl,route overlap,39.06200999,-94.58658461,-533.478,1312.129
+kc-w_36th_st,110381489936,W 36 St,She Devil / car,route overlap,39.06204316,-94.58748345,-770.644,1058.085
+kc-w_36th_st,110381498199,W 36th St,Date Night on the Paseo / pnl,route overlap,39.06200999,-94.58658461,-533.478,1312.129
+kc-w_36th_st,110381498199,W 36th St,She Devil / car,route overlap,39.06204316,-94.58748345,-770.644,1058.085
+kc-w_37th_st,110381490046,W 37 St,Date Night on the Paseo / pnl,route overlap,39.06020871,-94.58663772,-534.855,1372.285
+kc-w_37th_st,110381490046,W 37 St,She Devil / car,route overlap,39.06026464,-94.58810759,-789.518,1127.38
+kc-w_37th_st,110381498255,W 37th St,Date Night on the Paseo / pnl,route overlap,39.06020871,-94.58663772,-534.855,1372.285
+kc-w_37th_st,110381498255,W 37th St,She Devil / car,route overlap,39.06026464,-94.58810759,-789.518,1127.38
+kc-w_38th_st,110381490131,W 38 St,She Devil / bike,route overlap,39.05799373,-94.59200395,15.009,-182.877
+kc-w_38th_st,110381490132,W 38 St,She Devil / car,route overlap,39.05850278,-94.58910685,-819.737,1196.025
+kc-w_38th_st,110381498308,W 38th St,She Devil / bike,route overlap,39.05799373,-94.59200395,15.009,-182.877
+kc-w_38th_st,110381498309,W 38th St,She Devil / car,route overlap,39.05850278,-94.58910685,-819.737,1196.025
+kc-w_39th_st,1106087449255,W 39 St,She Devil / car,route overlap,39.05672428,-94.59025264,-854.387,1265.319
+kc-w_39th_ter,110381490201,W 39 Ter,She Devil / car,route overlap,39.05583738,-94.59079826,-870.887,1299.874
+kc-w_39th_st,1106087318709,W 39th St,She Devil / car,route overlap,39.05672428,-94.59025264,-854.387,1265.319
+kc-w_39th_ter,110381498363,W 39th Ter,She Devil / car,route overlap,39.05583738,-94.59079826,-870.887,1299.874
+kc-w_40th_way,110381490349,W 40 Way,Date Night on the Paseo / pnl,route overlap,39.05303176,-94.58698322,-543.809,1611.966
+kc-w_40th_way,110381498433,W 40th Way,Date Night on the Paseo / pnl,route overlap,39.05303176,-94.58698322,-543.809,1611.966
+kc-w_41st_st,110381490423,W 41 St,Date Night on the Paseo / pnl,route overlap,39.05188467,-94.58710694,-547.015,1650.274
+kc-w_41st_st,1108310723730,W 41st St,Date Night on the Paseo / pnl,route overlap,39.05188467,-94.58710694,-547.015,1650.274
+kc-w_44th_st,110381490618,W 44 St,Date Night on the Paseo / pnl,route overlap,39.04803335,-94.58717448,-548.766,1778.893
+kc-w_44th_st,110381498611,W 44th St,Date Night on the Paseo / pnl,route overlap,39.04803335,-94.58717448,-548.766,1778.893
+kc-w_9th_st,110381486940,W 9 St,She Devil / truck,route overlap,39.10430819,-94.6027438,104.507,-284.742
+kc-w_9th_st,110381495992,W 9th St,She Devil / truck,route overlap,39.10430819,-94.6027438,104.507,-284.742
+kc-w_armour_blvd,110381506051,W Armour Blvd,Date Night on the Paseo / pnl,route overlap,39.06381729,-94.58650774,-531.486,1251.773
+kc-w_linwood_blvd,110381512800,W Linwood Blvd,Date Night on the Paseo / pnl,route overlap,39.06816963,-94.58614278,-522.028,1106.422
+kc-w_linwood_blvd,110381512800,W Linwood Blvd,She Devil / car,route overlap,39.06813043,-94.58631613,-735.343,820.913
+kc-w_pershing_rd,110381517488,W Pershing Rd,Date Night on the Paseo / pnl,route overlap,39.08382306,-94.58497109,-491.662,583.66
+kc-w_pershing_rd,110381517488,W Pershing Rd,She Devil / car,route overlap,39.08371747,-94.5853827,-707.115,213.61
+kc-washington_st,110381523133,Washington St,She Devil / car,route overlap,39.05482884,-94.59154944,-893.603,1339.169
+kc-westport_rd,1106087449246,Westport Rd,Date Night on the Paseo / pnl,route overlap,39.05504056,-94.58684166,-540.14,1544.88
+kc-wyandotte_st,110381521479,Wyandotte St,Date Night on the Paseo / plaza,route overlap,39.04210689,-94.58918683,-600.918,1976.813
+kc-wyandotte_st,110381521479,Wyandotte St,Date Night on the Paseo / pnl,route overlap,39.04179733,-94.58910116,-598.698,1987.151
+kc-wyoming_st,110381514639,Wyoming St,She Devil / bike,route overlap,39.09775935,-94.60363053,-336.769,-1732.225
+ldn-abchurch_yard,4211264,Abchurch Yard,Kansas City Werewolf in London,v4 footway,51.51163143,-0.08844681,2732.264,-470.781
+ldn-adams_ct,23172787,Adams Court,Kansas City Werewolf in London,v4 footway,51.5144291,-0.08436498,3015.662,-782.044
+ldn-angel_pl,31248255,Angel Place,Kansas City Werewolf in London,v4 footway,51.5016616,-0.09167597,2508.065,638.443
+ldn-ashentree_ct,4253643,Ashentree Court,Kansas City Werewolf in London,v4 footway,51.51301614,-0.10732462,1421.591,-624.84
+ldn-avon_pl,24396749,Avon Place,Kansas City Werewolf in London,v4 footway,51.50006115,-0.09415746,2335.777,816.506
+ldn-bakers_hall_ct,1317382544,Bakers Hall Court,Kansas City Werewolf in London,v4 service,51.50956187,-0.08119932,3235.451,-240.526
+ldn-ball_ct,136515802,Ball Court,Kansas City Werewolf in London,v4 footway,51.51313437,-0.08592793,2907.147,-637.994
+ldn-ball_ct,1264092434,Ball Court,Kansas City Werewolf in London,v4 footway,51.51302065,-0.0859187,2907.788,-625.342
+ldn-ball_ct,1264092435,Ball Court,Kansas City Werewolf in London,v4 footway,51.51327735,-0.08590295,2908.882,-653.902
+ldn-banbury_ct,4260272,Banbury Court,Kansas City Werewolf in London,v4 footway,51.51233864,-0.12499146,194.995,-549.463
+ldn-banbury_ct,564154543,Banbury Court,Kansas City Werewolf in London,v4 footway,51.51250755,-0.12517375,182.339,-568.256
+ldn-bedford_ct,4260254,Bedford Court,Kansas City Werewolf in London,v4 service,51.5104779,-0.12536125,169.321,-342.441
+ldn-bedford_ct,4260255,Bedford Court,Kansas City Werewolf in London,v4 footway,51.510572,-0.12490456,201.028,-352.911
+ldn-bedford_ct,474502549,Bedford Court,Kansas City Werewolf in London,v4 footway,51.51067165,-0.1246532,218.48,-363.997
+ldn-bedford_ct,1212782229,Bedford Court,Kansas City Werewolf in London,v4 service,51.51041305,-0.12492675,199.488,-335.226
+ldn-beehive_passage,4722342,Beehive Passage,Kansas City Werewolf in London,v4 footway,51.51253654,-0.08311901,3102.169,-571.481
+ldn-beehive_passage,1375347815,Beehive Passage,Kansas City Werewolf in London,v4 footway,51.51233444,-0.08303453,3108.034,-548.996
+ldn-bell_inn_yard,4231090,Bell Inn Yard,Kansas City Werewolf in London,v4 service,51.51264595,-0.085095,2964.977,-583.654
+ldn-bell_inn_yard,863516670,Bell Inn Yard,Kansas City Werewolf in London,v4 service,51.51255041,-0.08473209,2990.174,-573.024
+ldn-bell_inn_yard,863516671,Bell Inn Yard,Kansas City Werewolf in London,v4 service,51.5125893,-0.0848742,2980.307,-577.351
+ldn-bengal_ct,323969016,Bengal Court,Kansas City Werewolf in London,v4 footway,51.51282913,-0.0858713,2911.079,-604.034
+ldn-bengal_ct,1263720980,Bengal Court,Kansas City Werewolf in London,v4 footway,51.51287335,-0.08604865,2898.766,-608.954
+ldn-bengal_ct,1263720982,Bengal Court,Kansas City Werewolf in London,v4 footway,51.5129145,-0.086226,2886.452,-613.532
+ldn-black_swan_yard,30791199,Black Swan Yard,Kansas City Werewolf in London,v4 service,51.50140499,-0.08176649,3196.073,666.993
+ldn-black_swan_yard,1147666780,Black Swan Yard,Kansas City Werewolf in London,v4 service,51.50144355,-0.0814533,3217.818,662.703
+ldn-blackfriars_ct,107948125,Blackfriars Court,Kansas City Werewolf in London,v4 service,51.51209526,-0.10380345,1666.063,-522.385
+ldn-bolt_ct,24810476,Bolt Court,Kansas City Werewolf in London,v4 footway,51.51444415,-0.10775184,1391.929,-783.718
+ldn-bolt_ct,475189387,Bolt Court,Kansas City Werewolf in London,v4 footway,51.51434545,-0.10774325,1392.526,-772.737
+ldn-bond_ct,4211247,Bond Court,Kansas City Werewolf in London,v4 footway,51.51242019,-0.08966747,2647.514,-558.536
+ldn-botolph_alley,1266424504,Botolph Alley,Kansas City Werewolf in London,v4 footway,51.5101902,-0.08418745,3027.988,-310.432
+ldn-brabant_ct,539924179,Brabant Court,Kansas City Werewolf in London,v4 service,51.51125577,-0.0840525,3037.357,-428.985
+ldn-brabant_ct,539924180,Brabant Court,Kansas City Werewolf in London,v4 service,51.5112687,-0.08413965,3031.306,-430.424
+ldn-bride_ct,4041126,Bride Court,Kansas City Werewolf in London,v4 footway,51.51378112,-0.10459167,1611.337,-709.951
+ldn-bride_ct,1526113199,Bride Court,Kansas City Werewolf in London,v4 footway,51.5138449,-0.1050005,1582.953,-717.047
+ldn-bride_ct,1526113201,Bride Court,Kansas City Werewolf in London,v4 footway,51.51381241,-0.10476016,1599.639,-713.432
+ldn-bride_ct,1526113202,Bride Court,Kansas City Werewolf in London,v4 footway,51.5137799,-0.1044708,1619.729,-709.815
+ldn-bridge_yard,13868805,Bridge Yard,Kansas City Werewolf in London,v4 service,51.50592031,-0.08546165,2939.521,164.627
+ldn-browns_buildings,291149873,Brown's Buildings,Kansas City Werewolf in London,v4 footway,51.51428753,-0.08103981,3246.526,-766.292
+ldn-browns_buildings,627678230,Brown's Buildings,Kansas City Werewolf in London,v4 footway,51.51415127,-0.08041444,3289.945,-751.133
+ldn-browns_buildings,627678233,Brown's Buildings,Kansas City Werewolf in London,v4 footway,51.51426759,-0.08092075,3254.792,-764.074
+ldn-brydges_pl,4260257,Brydges Place,Kansas City Werewolf in London,v4 footway,51.50976796,-0.12623084,108.946,-263.455
+ldn-brydges_pl,474502542,Brydges Place,Kansas City Werewolf in London,v4 footway,51.50983777,-0.1255352,157.243,-271.221
+ldn-brydges_pl,474502543,Brydges Place,Kansas City Werewolf in London,v4 footway,51.50982425,-0.1256107,152.002,-269.717
+ldn-bull_inn_ct,244895529,Bull Inn Court,Kansas City Werewolf in London,v4 footway,51.51015325,-0.12265145,357.46,-306.321
+ldn-bull_inn_ct,1263969265,Bull Inn Court,Kansas City Werewolf in London,v4 footway,51.5105686,-0.1232448,316.264,-352.532
+ldn-bull_inn_ct,1263969266,Bull Inn Court,Kansas City Werewolf in London,v4 footway,51.51036855,-0.12295725,336.229,-330.275
+ldn-bulls_head_passage,4722343,Bull's Head Passage,Kansas City Werewolf in London,v4 footway,51.51245385,-0.08402583,3039.209,-562.281
+ldn-bulls_head_passage,1266398760,Bull's Head Passage,Kansas City Werewolf in London,v4 footway,51.51259459,-0.0845624,3001.955,-577.94
+ldn-bulls_head_passage,1266398761,Bull's Head Passage,Kansas City Werewolf in London,v4 footway,51.51257135,-0.0844593,3009.113,-575.354
+ldn-castle_ct,4231095,Castle Court,Kansas City Werewolf in London,v4 footway,51.51296518,-0.08592518,2907.338,-619.171
+ldn-castle_ct,1266353484,Castle Court,Kansas City Werewolf in London,v4 footway,51.5130425,-0.0861729,2890.139,-627.773
+ldn-cayenne_ct,436739553,Cayenne Court,Kansas City Werewolf in London,v4 footway,51.50327128,-0.07389148,3742.829,459.353
+ldn-cayenne_ct,1265039631,Cayenne Court,Kansas City Werewolf in London,v4 footway,51.503467,-0.07432545,3712.699,437.578
+ldn-cayenne_ct,1265040329,Cayenne Court,Kansas City Werewolf in London,v4 footway,51.50308665,-0.0734577,3772.946,479.895
+ldn-cayenne_ct,1265040330,Cayenne Court,Kansas City Werewolf in London,v4 footway,51.50305795,-0.07338795,3777.789,483.088
+ldn-change_alley,4231098,Change Alley,Kansas City Werewolf in London,v4 footway,51.51280596,-0.08700604,2832.295,-601.456
+ldn-change_alley,8020676,Change Alley,Kansas City Werewolf in London,v4 footway,51.51290548,-0.08665005,2857.011,-612.528
+ldn-change_alley,258986245,Change Alley,Kansas City Werewolf in London,v4 footway,51.5129986,-0.08724005,2816.048,-622.889
+ldn-change_alley,258986249,Change Alley,Kansas City Werewolf in London,v4 footway,51.51299811,-0.08730682,2811.412,-622.835
+ldn-change_alley,1266368118,Change Alley,Kansas City Werewolf in London,v4 footway,51.513037,-0.086927,2837.783,-627.161
+ldn-change_alley,1266371189,Change Alley,Kansas City Werewolf in London,v4 footway,51.51283,-0.08740895,2804.321,-604.131
+ldn-chapel_ct,31248204,Chapel Court,Kansas City Werewolf in London,v4 footway,51.50249879,-0.09153836,2517.619,545.298
+ldn-cheapside_passage,539989763,Cheapside Passage,Kansas City Werewolf in London,v4 footway,51.51386986,-0.09547021,2244.634,-719.823
+ldn-cheapside_passage,539989775,Cheapside Passage,Kansas City Werewolf in London,v4 footway,51.51362075,-0.09557635,2237.265,-692.108
+ldn-cheapside_passage,539989779,Cheapside Passage,Kansas City Werewolf in London,v4 footway,51.51406775,-0.09539755,2249.678,-741.84
+ldn-cheshire_ct,24810507,Cheshire Court,Kansas City Werewolf in London,v4 footway,51.51433282,-0.1070699,1439.276,-771.332
+ldn-church_ct,24858678,Church Court,Kansas City Werewolf in London,v4 footway,51.51302651,-0.10995785,1238.768,-625.994
+ldn-church_ct,777160232,Church Court,Kansas City Werewolf in London,v4 footway,51.51308183,-0.11048352,1202.271,-632.149
+ldn-cliffords_inn_passage,4254989,Clifford's Inn Passage,Kansas City Werewolf in London,v4 footway,51.51439347,-0.11051202,1200.292,-778.079
+ldn-cliffords_inn_passage,1526056254,Clifford's Inn Passage,Kansas City Werewolf in London,v4 footway,51.51412385,-0.1104289,1206.063,-748.082
+ldn-cobbs_ct,4256439,Cobb's Court,Kansas City Werewolf in London,v4 footway,51.51354702,-0.10222988,1775.315,-683.905
+ldn-cobbs_ct,468562248,Cobb's Court,Kansas City Werewolf in London,v4 footway,51.51357685,-0.10251,1755.866,-687.224
+ldn-conduit_ct,4260271,Conduit Court,Kansas City Werewolf in London,v4 footway,51.51227898,-0.12581909,137.533,-542.826
+ldn-conduit_ct,620201365,Conduit Court,Kansas City Werewolf in London,v4 footway,51.5120554,-0.1255596,155.549,-517.95
+ldn-conduit_ct,620201366,Conduit Court,Kansas City Werewolf in London,v4 footway,51.5122002,-0.125741,142.955,-534.061
+ldn-corbet_ct,4231089,Corbet Court,Kansas City Werewolf in London,v4 footway,51.51294646,-0.08525867,2953.614,-617.088
+ldn-corbet_ct,274708113,Corbet Court,Kansas City Werewolf in London,v4 service,51.512905,-0.08489844,2978.624,-612.476
+ldn-corbet_ct,863516665,Corbet Court,Kansas City Werewolf in London,v4 service,51.51284196,-0.08450925,3005.645,-605.462
+ldn-corbet_ct,863516666,Corbet Court,Kansas City Werewolf in London,v4 service,51.5128721,-0.0846859,2993.381,-608.815
+ldn-corbet_ct,1259026832,Corbet Court,Kansas City Werewolf in London,v4 footway,51.5129293,-0.0851077,2964.095,-615.179
+ldn-corbet_ct,1259026834,Corbet Court,Kansas City Werewolf in London,v4 footway,51.51300685,-0.08491195,2977.686,-623.807
+ldn-courage_yard,13868821,Courage Yard,Kansas City Werewolf in London,v4 footway,51.5039568,-0.07551015,3630.446,383.083
+ldn-cowpers_ct,4231097,Cowper's Court,Kansas City Werewolf in London,v4 footway,51.51308448,-0.08652513,2865.684,-632.444
+ldn-cowpers_ct,958540957,Cowper's Court,Kansas City Werewolf in London,v4 footway,51.51324125,-0.08649795,2867.571,-649.886
+ldn-cowpers_ct,1265044998,Cowper's Court,Kansas City Werewolf in London,v4 footway,51.51307425,-0.0863686,2876.552,-631.306
+ldn-craigs_ct,4256544,Craig's Court,Kansas City Werewolf in London,v4 service,51.50670146,-0.12690663,62.026,77.718
+ldn-cranbourn_alley,4369157,Cranbourn Alley,Kansas City Werewolf in London,v4 footway,51.51107545,-0.128779,-67.971,-408.923
+ldn-crane_ct,24813665,Crane Court,Kansas City Werewolf in London,v4 footway,51.5144227,-0.10921355,1290.444,-781.331
+ldn-crane_ct,60637424,Crane Court,Kansas City Werewolf in London,v4 footway,51.51429,-0.10919895,1291.457,-766.567
+ldn-cranfield_row,4255738,Cranfield Row,Kansas City Werewolf in London,v4 footway,51.49883498,-0.10685932,1453.896,952.927
+ldn-craven_passage,71408534,Craven Passage,Kansas City Werewolf in London,v4 footway,51.50744423,-0.1249469,198.089,-4.921
+ldn-cucumber_alley,37458970,Cucumber Alley,Kansas City Werewolf in London,v4 footway,51.51412851,-0.12567506,147.533,-748.601
+ldn-devereux_ct,98485752,Devereux Court,Kansas City Werewolf in London,v4 footway,51.51294126,-0.11254119,1059.408,-616.509
+ldn-dorset_buildings,148677430,Dorset Buildings,Kansas City Werewolf in London,v4 service,51.51326199,-0.10568675,1535.307,-652.193
+ldn-elm_ct,24858528,Elm Court,Kansas City Werewolf in London,v4 footway,51.51263215,-0.1109412,1170.494,-582.118
+ldn-elm_ct,24858620,Elm Court,Kansas City Werewolf in London,v4 footway,51.51274367,-0.11080304,1180.086,-594.526
+ldn-elm_ct,475189363,Elm Court,Kansas City Werewolf in London,v4 footway,51.5126786,-0.1111578,1155.456,-587.286
+ldn-essex_ct,1268719587,Essex Court,Kansas City Werewolf in London,v4 footway,51.51301573,-0.11205094,1093.446,-624.794
+ldn-exchange_ct,4260260,Exchange Court,Kansas City Werewolf in London,v4 footway,51.51020521,-0.12350175,298.425,-312.102
+ldn-exchange_ct,558576323,Exchange Court,Kansas City Werewolf in London,v4 footway,51.50983488,-0.12311936,324.973,-270.9
+ldn-exchange_ct,558576324,Exchange Court,Kansas City Werewolf in London,v4 footway,51.5099033,-0.12318755,320.239,-278.512
+ldn-fig_tree_ct,1268817036,Fig Tree Court,Kansas City Werewolf in London,v4 footway,51.51274825,-0.1104615,1203.799,-595.035
+ldn-fowkes_buildings,156720840,Fowkes' Buildings,Kansas City Werewolf in London,v4 footway,51.5096168,-0.0808624,3258.843,-246.637
+ldn-fowkes_buildings,156720841,Fowkes' Buildings,Kansas City Werewolf in London,v4 footway,51.50956045,-0.0809083,3255.657,-240.367
+ldn-george_ct,27641937,George Court,Kansas City Werewolf in London,v4 footway,51.50908557,-0.12362625,289.78,-187.533
+ldn-golden_fleece_ct,58229604,Golden Fleece Court,Kansas City Werewolf in London,v4 footway,51.51368226,-0.07576052,3613.063,-698.951
+ldn-goodmans_ct,53866191,Goodman's Court,Kansas City Werewolf in London,v4 service,51.51099023,-0.0742902,3715.146,-399.442
+ldn-goodwins_ct,38322680,Goodwin's Court,Kansas City Werewolf in London,v4 footway,51.51094935,-0.12632897,102.132,-394.893
+ldn-goodwins_ct,474502538,Goodwin's Court,Kansas City Werewolf in London,v4 footway,51.51090065,-0.126802,69.29,-389.475
+ldn-goodwins_ct,474502541,Goodwin's Court,Kansas City Werewolf in London,v4 footway,51.51099075,-0.12590125,131.829,-399.5
+ldn-grange_ct,4075812,Grange Court,Kansas City Werewolf in London,v4 footway,51.51432395,-0.11555168,850.392,-770.345
+ldn-grotto_ct,31765747,Grotto Court,Kansas City Werewolf in London,v4 service,51.5013823,-0.09936305,1974.357,669.517
+ldn-groveland_ct,159925742,Groveland Court,Kansas City Werewolf in London,v4 footway,51.51330467,-0.09387893,2355.115,-656.941
+ldn-groveland_ct,159925743,Groveland Court,Kansas City Werewolf in London,v4 footway,51.51327445,-0.09363085,2372.339,-653.579
+ldn-hanover_pl,4260276,Hanover Place,Kansas City Werewolf in London,v4 footway,51.51338529,-0.12326044,315.179,-665.911
+ldn-hare_ct,24858702,Hare Court,Kansas City Werewolf in London,v4 footway,51.51309671,-0.11097688,1168.017,-633.805
+ldn-hartshorn_alley,639986420,Hartshorn Alley,Kansas City Werewolf in London,v4 footway,51.51302372,-0.07858047,3417.276,-625.684
+ldn-heathcock_ct,313005906,Heathcock Court,Kansas City Werewolf in London,v4 footway,51.51009522,-0.1232422,316.445,-299.865
+ldn-heathcock_ct,1265104604,Heathcock Court,Kansas City Werewolf in London,v4 footway,51.5099491,-0.12308035,327.682,-283.608
+ldn-heathcock_ct,1265104605,Heathcock Court,Kansas City Werewolf in London,v4 footway,51.5098851,-0.12300965,332.59,-276.487
+ldn-hen_and_chicken_ct,721610228,Hen and Chicken Court,Kansas City Werewolf in London,v4 footway,51.51421056,-0.10983769,1247.11,-757.73
+ldn-hen_and_chicken_ct,721610229,Hen and Chicken Court,Kansas City Werewolf in London,v4 footway,51.51429538,-0.10992057,1241.356,-767.167
+ldn-hind_ct,24810529,Hind Court,Kansas City Werewolf in London,v4 footway,51.51444315,-0.10739154,1416.944,-783.607
+ldn-hind_ct,475189394,Hind Court,Kansas City Werewolf in London,v4 footway,51.5143439,-0.10739285,1416.854,-772.564
+ldn-huggin_ct,4223945,Huggin Court,Kansas City Werewolf in London,v4 footway,51.51159185,-0.0949907,2277.926,-466.377
+ldn-inigo_pl,4260262,Inigo Place,Kansas City Werewolf in London,v4 footway,51.51123554,-0.12439385,236.487,-426.735
+ldn-john_milton_passage,501488609,John Milton Passage,Kansas City Werewolf in London,v4 footway,51.51382895,-0.09432575,2324.093,-715.272
+ldn-johnsons_ct,29390323,Johnson's Court,Kansas City Werewolf in London,v4 footway,51.51436547,-0.10857467,1334.801,-774.964
+ldn-johnsons_ct,60657256,Johnson's Court,Kansas City Werewolf in London,v4 footway,51.51444867,-0.10865548,1329.19,-784.221
+ldn-kentish_buildings,90830724,Kentish Buildings,Kansas City Werewolf in London,v4 footway,51.50350261,-0.09103489,2552.575,433.616
+ldn-kentish_buildings,90830737,Kentish Buildings,Kansas City Werewolf in London,v4 footway,51.50359588,-0.09096633,2557.335,423.239
+ldn-kentish_buildings,90830743,Kentish Buildings,Kansas City Werewolf in London,v4 service,51.50353486,-0.09070261,2575.644,430.028
+ldn-kings_ct,30772496,King's Court,Kansas City Werewolf in London,v4 service,51.5014865,-0.0996922,1951.504,657.924
+ldn-langley_ct,4260273,Langley Court,Kansas City Werewolf in London,v4 footway,51.51265888,-0.12457671,223.791,-585.092
+ldn-lazenby_ct,4260268,Lazenby Court,Kansas City Werewolf in London,v4 footway,51.51183529,-0.12565766,148.741,-493.461
+ldn-lazenby_ct,991768565,Lazenby Court,Kansas City Werewolf in London,v4 footway,51.5117274,-0.12562405,151.075,-481.458
+ldn-little_dorrit_ct,60908887,Little Dorrit Court,Kansas City Werewolf in London,v4 footway,51.50253265,-0.09422779,2330.894,541.531
+ldn-little_dorrit_ct,1039090229,Little Dorrit Court,Kansas City Werewolf in London,v4 footway,51.50234105,-0.09319769,2402.413,562.849
+ldn-longs_ct,50316529,Long's Court,Kansas City Werewolf in London,v4 footway,51.50976857,-0.12964226,-127.907,-263.523
+ldn-lumley_ct,490512545,Lumley Court,Kansas City Werewolf in London,v4 footway,51.51033255,-0.1222518,385.207,-326.27
+ldn-lumley_ct,490512546,Lumley Court,Kansas City Werewolf in London,v4 footway,51.51025965,-0.1221718,390.762,-318.159
+ldn-lumley_ct,605953618,Lumley Court,Kansas City Werewolf in London,v4 footway,51.5106996,-0.12268585,355.072,-367.107
+ldn-lumley_ct,605953620,Lumley Court,Kansas City Werewolf in London,v4 footway,51.5107498,-0.12275235,350.455,-372.692
+ldn-lumley_ct,605953621,Lumley Court,Kansas City Werewolf in London,v4 footway,51.5105098,-0.12244884,371.527,-345.99
+ldn-magpie_alley,604675531,Magpie Alley,Kansas City Werewolf in London,v4 footway,51.51315945,-0.10771265,1394.65,-640.785
+ldn-marigold_alley,8173302,Marigold Alley,Kansas City Werewolf in London,v4 footway,51.5083788,-0.1059141,1519.522,-108.899
+ldn-neals_yard,374835688,Neal's Yard,Kansas City Werewolf in London,v4 footway,51.51439074,-0.12624349,108.067,-777.776
+ldn-new_bell_yard,39276130,New Bell Yard,Kansas City Werewolf in London,v4 footway,51.51279904,-0.10024492,1913.129,-600.687
+ldn-new_bell_yard,814784305,New Bell Yard,Kansas City Werewolf in London,v4 footway,51.5125017,-0.10025477,1912.445,-567.605
+ldn-new_change_passage,90241894,New Change Passage,Kansas City Werewolf in London,v4 footway,51.5138435,-0.09587316,2216.657,-716.891
+ldn-new_change_passage,539989761,New Change Passage,Kansas City Werewolf in London,v4 footway,51.51386795,-0.0950457,2274.107,-719.611
+ldn-newcastle_ct,529275384,Newcastle Court,Kansas City Werewolf in London,v4 footway,51.51148825,-0.0924723,2452.776,-454.85
+ldn-newcastle_ct,529275385,Newcastle Court,Kansas City Werewolf in London,v4 footway,51.51146115,-0.0923145,2463.732,-451.835
+ldn-newmans_ct,1266362065,Newman's Court,Kansas City Werewolf in London,v4 footway,51.51353915,-0.08539135,2944.402,-683.029
+ldn-nicholas_passage,4211270,Nicholas Passage,Kansas City Werewolf in London,v4 footway,51.51214317,-0.08742242,2803.386,-527.715
+ldn-oxford_ct,1153732892,Oxford Court,Kansas City Werewolf in London,v4 service,51.51181575,-0.08966665,2647.571,-491.287
+ldn-playhouse_ct,311557965,Playhouse Court,Kansas City Werewolf in London,v4 footway,51.5035444,-0.09603595,2205.355,428.966
+ldn-pleydell_ct,4253495,Pleydell Court,Kansas City Werewolf in London,v4 footway,51.5140647,-0.1084729,1341.866,-741.501
+ldn-pleydell_ct,475189369,Pleydell Court,Kansas City Werewolf in London,v4 footway,51.51395735,-0.1084603,1342.741,-729.557
+ldn-plough_ct,4215919,Plough Court,Kansas City Werewolf in London,v4 footway,51.51208001,-0.08597362,2903.975,-520.688
+ldn-plough_ct,539755565,Plough Court,Kansas City Werewolf in London,v4 footway,51.51163997,-0.08624835,2884.9,-471.731
+ldn-plough_ct,539755566,Plough Court,Kansas City Werewolf in London,v4 footway,51.5120001,-0.086018,2900.894,-511.798
+ldn-plough_ct,539755567,Plough Court,Kansas City Werewolf in London,v4 footway,51.51183135,-0.0861249,2893.472,-493.023
+ldn-poppins_ct,533697395,Poppin's Court,Kansas City Werewolf in London,v4 footway,51.51440742,-0.10521745,1567.89,-779.632
+ldn-poppins_ct,1200977547,Poppin's Court,Kansas City Werewolf in London,v4 footway,51.51428379,-0.10521522,1568.045,-765.877
+ldn-post_office_ct,4211318,Post Office Court,Kansas City Werewolf in London,v4 footway,51.51265173,-0.08789349,2770.68,-584.297
+ldn-prudent_passage,156167667,Prudent Passage,Kansas City Werewolf in London,v4 footway,51.51439455,-0.09200165,2485.453,-778.199
+ldn-pump_ct,24858634,Pump Court,Kansas City Werewolf in London,v4 footway,51.5129389,-0.1108419,1177.389,-616.247
+ldn-pump_ct,475189364,Pump Court,Kansas City Werewolf in London,v4 footway,51.5129962,-0.11045731,1204.091,-622.622
+ldn-pump_ct,475189365,Pump Court,Kansas City Werewolf in London,v4 footway,51.51288575,-0.1112216,1151.026,-610.333
+ldn-queens_head_yard,90830741,Queen's Head Yard,Kansas City Werewolf in London,v4 service,51.50387681,-0.09077741,2570.451,391.983
+ldn-red_lion_ct,4255115,Red Lion Court,Kansas City Werewolf in London,v4 footway,51.51444575,-0.10887854,1313.703,-783.896
+ldn-red_lion_ct,475189381,Red Lion Court,Kansas City Werewolf in London,v4 footway,51.5143259,-0.10886265,1314.806,-770.562
+ldn-royal_exchange_buildings,4231082,Royal Exchange Buildings,Kansas City Werewolf in London,v4 footway,51.51368782,-0.08649732,2867.615,-699.57
+ldn-salters_hall_ct,4211251,Salters' Hall Court,Kansas City Werewolf in London,v4 service,51.51167878,-0.08954444,2656.056,-476.049
+ldn-saracens_head_yard,4254050,Saracen's Head Yard,Kansas City Werewolf in London,v4 service,51.5131553,-0.07689245,3534.474,-640.323
+ldn-saracens_head_yard,865177001,Saracen's Head Yard,Kansas City Werewolf in London,v4 service,51.51309448,-0.0768855,3534.957,-633.556
+ldn-saracens_head_yard,865177003,Saracen's Head Yard,Kansas City Werewolf in London,v4 service,51.51311795,-0.07670965,3547.166,-636.168
+ldn-saracens_head_yard,865177004,Saracen's Head Yard,Kansas City Werewolf in London,v4 service,51.513022,-0.0771272,3518.176,-625.492
+ldn-saracens_head_yard,865177006,Saracen's Head Yard,Kansas City Werewolf in London,v4 service,51.5132105,-0.07672575,3546.048,-646.464
+ldn-savoy_buildings,657937576,Savoy Buildings,Kansas City Werewolf in London,v4 footway,51.5102641,-0.12014175,531.707,-318.654
+ldn-savoy_buildings,657937580,Savoy Buildings,Kansas City Werewolf in London,v4 footway,51.51045335,-0.120311,519.956,-339.71
+ldn-savoy_buildings,1130627067,Savoy Buildings,Kansas City Werewolf in London,v4 footway,51.51062155,-0.1204619,509.479,-358.423
+ldn-savoy_buildings,1374850356,Savoy Buildings,Kansas City Werewolf in London,v4 footway,51.51073019,-0.12055724,502.859,-370.51
+ldn-shafts_ct,210232381,Shafts Court,Kansas City Werewolf in London,v4 footway,51.51356489,-0.08268715,3132.152,-685.893
+ldn-ship_tavern_passage,4722344,Ship Tavern Passage,Kansas City Werewolf in London,v4 footway,51.51217936,-0.08414683,3030.807,-531.742
+ldn-ship_tavern_passage,863516654,Ship Tavern Passage,Kansas City Werewolf in London,v4 footway,51.51222705,-0.08449465,3006.659,-537.048
+ldn-ship_tavern_passage,863516655,Ship Tavern Passage,Kansas City Werewolf in London,v4 footway,51.51226893,-0.08469522,2992.734,-541.708
+ldn-shipwright_yard,32738920,Shipwright Yard,Kansas City Werewolf in London,v4 footway,51.50458412,-0.08365111,3065.226,313.29
+ldn-southall_pl,26248223,Southall Place,Kansas City Werewolf in London,v4 footway,51.50040611,-0.08950856,2658.546,778.126
+ldn-st_benets_pl,306049398,St. Benet's Place,Kansas City Werewolf in London,v4 footway,51.51139957,-0.08537755,2945.359,-444.985
+ldn-st_benets_pl,539924177,St. Benet's Place,Kansas City Werewolf in London,v4 footway,51.5113115,-0.0848933,2978.981,-435.186
+ldn-st_benets_pl,539924178,St. Benet's Place,Kansas City Werewolf in London,v4 footway,51.51136635,-0.0851943,2958.083,-441.288
+ldn-st_botolph_row,435778605,St. Botolph Row,Kansas City Werewolf in London,v4 footway,51.51416935,-0.0761181,3588.237,-753.144
+ldn-st_brides_passage,39276020,St Brides Passage,Kansas City Werewolf in London,v4 footway,51.51357388,-0.1052191,1567.775,-686.894
+ldn-st_brides_passage,148677459,Saint Bride's Passage,Kansas City Werewolf in London,v4 footway,51.51352605,-0.10554139,1545.399,-681.572
+ldn-st_brides_passage,475189345,Saint Bride's Passage,Kansas City Werewolf in London,v4 footway,51.5135106,-0.10594497,1517.379,-679.853
+ldn-st_clements_ct,4211272,St. Clement's Court,Kansas City Werewolf in London,v4 footway,51.5114336,-0.08662469,2858.772,-448.77
+ldn-st_dunstans_alley,4260226,St. Dunstan's Alley,Kansas City Werewolf in London,v4 footway,51.50987385,-0.0824278,3150.159,-275.235
+ldn-st_dunstans_ct,24810477,Saint Dunstans Court,Kansas City Werewolf in London,v4 footway,51.51444057,-0.10823665,1358.269,-783.32
+ldn-st_dunstans_ct,475189385,Saint Dunstans Court,Kansas City Werewolf in London,v4 footway,51.51433595,-0.1082214,1359.328,-771.68
+ldn-st_jamess_passage,36918245,St James's Passage,Kansas City Werewolf in London,v4 footway,51.5140086,-0.07760413,3485.063,-735.26
+ldn-st_katherines_row,56441655,St Katherine's Row,Kansas City Werewolf in London,v4 footway,51.51205988,-0.07909171,3381.781,-518.449
+ldn-st_michaels_alley,4231093,St. Michaels Alley,Kansas City Werewolf in London,v4 footway,51.51287533,-0.08550037,2936.833,-609.174
+ldn-st_michaels_alley,8020679,St. Michaels Alley,Kansas City Werewolf in London,v4 footway,51.51305431,-0.08568191,2924.228,-629.087
+ldn-st_olaves_ct,332101581,St. Olave's Court,Kansas City Werewolf in London,v4 footway,51.51434545,-0.09135965,2530.027,-772.737
+ldn-st_peters_alley,4231088,St. Peter's Alley,Kansas City Werewolf in London,v4 footway,51.51322648,-0.08484321,2982.459,-648.242
+ldn-st_peters_alley,8135901,St. Peter's Alley,Kansas City Werewolf in London,v4 footway,51.51307155,-0.08472205,2990.871,-631.005
+ldn-st_peters_alley,1266442724,St. Peter's Alley,Kansas City Werewolf in London,v4 footway,51.51302268,-0.08439171,3013.806,-625.568
+ldn-st_peters_alley,1266442725,St. Peter's Alley,Kansas City Werewolf in London,v4 footway,51.51303615,-0.08448745,3007.159,-627.067
+ldn-st_stephens_row,1442723266,St Stephen's Row,Kansas City Werewolf in London,v4 footway,51.5127723,-0.08995155,2627.79,-597.712
+ldn-sugar_bakers_ct,36918249,Sugar Bakers Court,Kansas City Werewolf in London,v4 footway,51.51397199,-0.07874898,3405.576,-731.186
+ldn-talbot_ct,23918976,Talbot Court,Kansas City Werewolf in London,v4 footway,51.51099915,-0.0848354,2983.001,-400.434
+ldn-talbot_ct,142983963,Talbot Court,Kansas City Werewolf in London,v4 service,51.51112965,-0.08508475,2965.689,-414.953
+ldn-talbot_ct,156720868,Talbot Court,Kansas City Werewolf in London,v4 footway,51.51086145,-0.0848506,2981.946,-385.114
+ldn-talbot_ct,290015901,Talbot Court,Kansas City Werewolf in London,v4 service,51.5112066,-0.08551255,2935.987,-423.515
+ldn-talbot_ct,290015909,Talbot Court,Kansas City Werewolf in London,v4 service,51.51117785,-0.08539915,2943.86,-420.316
+ldn-talbot_yard,66065786,Talbot Yard,Kansas City Werewolf in London,v4 service,51.50407462,-0.09022133,2609.059,369.975
+ldn-tavistock_ct,148377824,Tavistock Court,Kansas City Werewolf in London,v4 footway,51.51174624,-0.12160201,430.322,-483.553
+ldn-tenter_passage,5030943,Tenter Passage,Kansas City Werewolf in London,v4 footway,51.5128554,-0.07287115,3813.67,-606.957
+ldn-tower_ct,8403218,Tower Court,Kansas City Werewolf in London,v4 footway,51.51329276,-0.12746355,23.36,-655.616
+ldn-tower_ct,37458972,Tower Court,Kansas City Werewolf in London,v4 footway,51.5134766,-0.12734841,31.354,-676.07
+ldn-tower_ct,40412560,Tower Court,Kansas City Werewolf in London,v4 footway,51.51297966,-0.12769986,6.953,-620.781
+ldn-tower_hill_ter,55462986,Tower Hill Terrace,Kansas City Werewolf in London,v4 footway,51.50924235,-0.07849865,3422.957,-204.976
+ldn-trinity_pl,55788720,Trinity Place,Kansas City Werewolf in London,v4 footway,51.50997448,-0.07657851,3556.271,-286.431
+ldn-trinity_pl,776653216,Trinity Place,Kansas City Werewolf in London,v4 footway,51.51011931,-0.07568346,3618.414,-302.545
+ldn-valentine_row,41754822,Valentine Row,Kansas City Werewolf in London,v4 footway,51.50141,-0.10533077,1560.022,666.436
+ldn-wallis_alley,31538623,Wallis Alley,Kansas City Werewolf in London,v4 footway,51.501388,-0.09433021,2323.783,668.882
+ldn-wardrobe_pl,60215581,Wardrobe Place,Kansas City Werewolf in London,v4 footway,51.5128606,-0.10089047,1868.309,-607.535
+ldn-wardrobe_pl,440123090,Wardrobe Place,Kansas City Werewolf in London,v4 footway,51.51302055,-0.1008594,1870.466,-625.331
+ldn-wardrobe_ter,4256519,Wardrobe Terrace,Kansas City Werewolf in London,v4 footway,51.51242848,-0.10079695,1874.802,-559.458
+ldn-wardrobe_ter,4256520,Wardrobe Terrace,Kansas City Werewolf in London,v4 footway,51.51252584,-0.10106013,1856.53,-570.291
+ldn-wardrobe_ter,440568204,Wardrobe Terrace,Kansas City Werewolf in London,v4 footway,51.51258595,-0.10142875,1830.937,-576.978
+ldn-wardrobe_ter,468181422,Wardrobe Terrace,Kansas City Werewolf in London,v4 footway,51.5122128,-0.1010372,1858.122,-535.462
+ldn-wardrobe_ter,468562281,Wardrobe Terrace,Kansas City Werewolf in London,v4 footway,51.51251836,-0.10132318,1838.266,-569.459
+ldn-white_lion_ct,1266357763,White Lion Court,Kansas City Werewolf in London,v4 footway,51.5136704,-0.08455935,3002.167,-697.632
+ldn-wine_office_ct,24810444,Wine Office Court,Kansas City Werewolf in London,v4 footway,51.51444565,-0.10723254,1427.984,-783.885
+ldn-wine_office_ct,475189389,Wine Office Court,Kansas City Werewolf in London,v4 footway,51.51434485,-0.10723975,1427.483,-772.67
+ldn-york_pl,4254117,York Place,Kansas City Werewolf in London,v4 footway,51.50868072,-0.12440609,235.637,-142.49
+ldn-alaska_st,24492685,Alaska Street,Kansas City Werewolf in London,v4 bundled surface,51.50394094,-0.11103205,1164.187,384.848
+ldn-archie_st,11850266,Archie Street,Kansas City Werewolf in London,v4 bundled surface,51.4997112,-0.07940085,3360.317,855.441
+ldn-archie_st,1566457138,Archie Street,Kansas City Werewolf in London,v4 bundled surface,51.50017108,-0.07928967,3368.037,804.275
+ldn-ayres_st,95566824,Ayres Street,Kansas City Werewolf in London,v4 bundled surface,51.50333504,-0.09518353,2264.537,452.259
+ldn-ayres_st,505422757,Ayres Street,Kansas City Werewolf in London,v4 bundled surface,51.50256404,-0.09561078,2234.874,538.039
+ldn-boss_st,3978914,Boss Street,Kansas City Werewolf in London,v4 bundled surface,51.50216976,-0.07638145,3569.953,581.906
+ldn-boss_st,1498577643,Boss Street,Kansas City Werewolf in London,v4 bundled surface,51.50189782,-0.07671948,3546.483,612.162
+ldn-burdett_st,23485810,Burdett Street,Kansas City Werewolf in London,v4 bundled surface,51.49897775,-0.11056745,1196.443,937.042
+ldn-caleb_st,4253814,Caleb Street,Kansas City Werewolf in London,v4 bundled surface,51.50223069,-0.09587012,2216.868,575.127
+ldn-cole_st,24396752,Cole Street,Kansas City Werewolf in London,v4 bundled surface,51.49944771,-0.09294748,2419.785,884.755
+ldn-cole_st,1094378643,Cole Street,Kansas City Werewolf in London,v4 bundled surface,51.4989782,-0.0922956,2465.045,936.992
+ldn-college_st,4223961,College Street,Kansas City Werewolf in London,v4 bundled surface,51.51104175,-0.09202707,2483.689,-405.174
+ldn-coxson_way,5070175,Coxson Way,Kansas City Werewolf in London,v4 bundled surface,51.50054745,-0.07582865,3608.333,762.4
+ldn-coxson_way,1556748504,Coxson Way,Kansas City Werewolf in London,v4 bundled surface,51.50030306,-0.07616749,3584.808,789.591
+ldn-crosswall,4253987,Crosswall,Kansas City Werewolf in London,v4 bundled surface,51.51157298,-0.07659013,3555.464,-464.277
+ldn-crosswall,99960631,Crosswall,Kansas City Werewolf in London,v4 bundled surface,51.51162835,-0.07541954,3636.737,-470.437
+ldn-crosswall,1054554108,Crosswall,Kansas City Werewolf in London,v4 bundled surface,51.51160985,-0.0757923,3610.857,-468.379
+ldn-crosswall,1054554109,Crosswall,Kansas City Werewolf in London,v4 bundled surface,51.5116174,-0.0756406,3621.389,-469.219
+ldn-doon_st,4253621,Doon Street,Kansas City Werewolf in London,v4 bundled surface,51.50606007,-0.11263736,1052.731,149.078
+ldn-dorrit_st,60908944,Dorrit Street,Kansas City Werewolf in London,v4 bundled surface,51.5023281,-0.09517405,2265.196,564.289
+ldn-essex_st,4276413,Essex Street,Kansas City Werewolf in London,v4 bundled surface,51.51254664,-0.11275066,1044.865,-572.605
+ldn-exton_st,4253650,Exton Street,Kansas City Werewolf in London,v4 bundled surface,51.50423813,-0.11132105,1144.121,351.784
+ldn-flat_iron_square,42785027,Flat Iron Square,Kansas City Werewolf in London,v4 bundled surface,51.50417235,-0.09548388,2243.685,359.102
+ldn-gardners_ln,3978955,Gardner's Lane,Kansas City Werewolf in London,v4 bundled surface,51.51079164,-0.09637308,2181.948,-377.347
+ldn-great_trinity_ln,4223948,Great Trinity Lane,Kansas City Werewolf in London,v4 bundled surface,51.51197001,-0.09411535,2338.701,-508.45
+ldn-greenham_close,23486287,Greenham Close,Kansas City Werewolf in London,v4 bundled surface,51.4996405,-0.1109831,1167.585,863.306
+ldn-greenham_close,675567695,Greenham Close,Kansas City Werewolf in London,v4 bundled surface,51.49935986,-0.11053635,1198.602,894.53
+ldn-greenham_close,1566824857,Greenham Close,Kansas City Werewolf in London,v4 bundled surface,51.4999242,-0.1101402,1226.107,831.742
+ldn-horselydown_ln,24884099,Horselydown Lane,Kansas City Werewolf in London,v4 bundled surface,51.50401935,-0.07563325,3621.899,376.124
+ldn-horselydown_ln,847840940,Horselydown Lane,Kansas City Werewolf in London,v4 bundled surface,51.50347845,-0.07618766,3583.407,436.304
+ldn-horselydown_ln,1336534732,Horselydown Lane,Kansas City Werewolf in London,v4 bundled surface,51.50302747,-0.07663875,3552.089,486.479
+ldn-horselydown_ln,1336537002,Horselydown Lane,Kansas City Werewolf in London,v4 bundled surface,51.50382,-0.07584385,3607.278,398.304
+ldn-hulme_pl,60909019,Hulme Place,Kansas City Werewolf in London,v4 bundled surface,51.50008902,-0.09497348,2279.122,813.405
+ldn-india_st,4254043,India Street,Kansas City Werewolf in London,v4 bundled surface,51.51262692,-0.07637629,3570.311,-581.537
+ldn-india_st,99960632,India Street,Kansas City Werewolf in London,v4 bundled surface,51.51266266,-0.07587243,3605.293,-585.513
+ldn-johanna_st,23486381,Johanna Street,Kansas City Werewolf in London,v4 bundled surface,51.50107435,-0.1116922,1118.353,703.779
+ldn-launcelot_st,23486406,Launcelot Street,Kansas City Werewolf in London,v4 bundled surface,51.50110037,-0.11268366,1049.517,700.884
+ldn-little_essex_st,4276414,Little Essex Street,Kansas City Werewolf in London,v4 bundled surface,51.51253409,-0.11307822,1022.123,-571.209
+ldn-lloyds_ave,4254125,Lloyd's Avenue,Kansas City Werewolf in London,v4 bundled surface,51.51209267,-0.07810957,3449.97,-522.097
+ldn-mitre_st,4551644,Mitre Street,Kansas City Werewolf in London,v4 bundled surface,51.51376004,-0.07852007,3421.47,-707.605
+ldn-mitre_st,244550579,Mitre Street,Kansas City Werewolf in London,v4 bundled surface,51.51354722,-0.07792692,3462.652,-683.927
+ldn-mitre_st,1054944830,Mitre Street,Kansas City Werewolf in London,v4 bundled surface,51.51341924,-0.07763933,3482.619,-669.689
+ldn-mitre_st,1054944832,Mitre Street,Kansas City Werewolf in London,v4 bundled surface,51.5139118,-0.07896945,3390.269,-724.49
+ldn-murphy_st,4259973,Murphy Street,Kansas City Werewolf in London,v4 bundled surface,51.49964446,-0.11215817,1086.001,862.866
+ldn-murphy_st,4259974,Murphy Street,Kansas City Werewolf in London,v4 bundled surface,51.50011864,-0.11212364,1088.398,810.109
+ldn-nebraska_st,26248220,Nebraska Street,Kansas City Werewolf in London,v4 bundled surface,51.49996247,-0.09172668,2504.544,827.484
+ldn-pancras_ln,4223934,Pancras Lane,Kansas City Werewolf in London,v4 bundled surface,51.51318394,-0.0919027,2492.323,-643.509
+ldn-pancras_ln,1442723267,Pancras Lane,Kansas City Werewolf in London,v4 bundled surface,51.5131991,-0.09237305,2459.667,-645.196
+ldn-pepys_st,4253928,Pepys Street,Kansas City Werewolf in London,v4 bundled surface,51.51075303,-0.07813028,3448.532,-373.052
+ldn-perkins_square,25279590,Perkins Square,Kansas City Werewolf in London,v4 bundled surface,51.50628713,-0.09395204,2350.039,123.816
+ldn-pope_st,11668479,Pope Street,Kansas City Werewolf in London,v4 bundled surface,51.49935308,-0.07841441,3428.806,895.284
+ldn-potters_fields,13868815,Potters Fields,Kansas City Werewolf in London,v4 bundled surface,51.50342252,-0.07890654,3394.637,442.527
+ldn-potters_fields,971986185,Potters Fields,Kansas City Werewolf in London,v4 bundled surface,51.50374335,-0.07867085,3411.001,406.831
+ldn-rose_alley,60908755,Rose Alley,Kansas City Werewolf in London,v4 bundled surface,51.50743925,-0.09556145,2238.299,-4.367
+ldn-sanctuary_st,4255489,Sanctuary Street,Kansas City Werewolf in London,v4 bundled surface,51.50096027,-0.09525416,2259.634,716.471
+ldn-secker_st,4253647,Secker Street,Kansas City Werewolf in London,v4 bundled surface,51.50482797,-0.1114643,1134.175,286.159
+ldn-silvester_st,539534595,Silvester Street,Kansas City Werewolf in London,v4 bundled surface,51.50043305,-0.0925305,2448.736,775.129
+ldn-silvester_st,539534597,Silvester Street,Kansas City Werewolf in London,v4 bundled surface,51.50055437,-0.09209509,2478.966,761.631
+ldn-silvester_st,539534603,Silvester Street,Kansas City Werewolf in London,v4 bundled surface,51.50066315,-0.0917018,2506.272,749.528
+ldn-st_clare_st,25947776,St Clare Street,Kansas City Werewolf in London,v4 bundled surface,51.51262577,-0.07504352,3662.844,-581.408
+ldn-thrale_st,25279726,Thrale Street,Kansas City Werewolf in London,v4 bundled surface,51.50509772,-0.09459215,2305.597,256.147
+ldn-three_oak_ln,188224444,Three Oak Lane,Kansas City Werewolf in London,v4 bundled surface,51.50162387,-0.07539615,3638.361,642.641
+ldn-vine_yard,4255647,Vine Yard,Kansas City Werewolf in London,v4 bundled surface,51.50122929,-0.09451778,2310.76,686.54
+ldn-weller_st,75592615,Weller Street,Kansas City Werewolf in London,v4 bundled surface,51.50172389,-0.09638341,2181.231,631.513
+kc-n_highland_ave,110381513962,Shelley Ave,Truth Ave,v4 coincident TIGER alias,39.1159345,-94.56109142,-457.687,-1014.09
+kc-mary_lou_williams_dr,110381526530,Mary Lou Williams Ln,Truth Ave,v4 coincident TIGER alias,39.1022491,-94.56193233,-530.422,505.23
+stl-biddle_st,1103689925200,Biddle Pl,The River Ledger,v4 coincident TIGER alias,38.63969871,-90.20489756,-731.213,-954.529
+stl-phipps_st,1103689925891,Ross Pl,The River Ledger,v4 coincident TIGER alias,38.64176986,-90.20484163,-726.343,-1184.445
+jc-union_ave,1103691288496,Union St,The Walls Ledger,v4 coincident TIGER alias,38.56511575,-92.18120073,-888.888,1341.442
+ldn-shorter_st,3978893,Shorter Street,Kansas City Werewolf in London,primary_link,51.51012603,-0.07299579,3805.016,-303.292
+ldn-shorter_st,670547197,Shorter Street,Kansas City Werewolf in London,primary_link,51.51006274,-0.07392795,3740.297,-296.251
+ldn-shorter_st,670547275,Shorter Street,Kansas City Werewolf in London,primary_link,51.5101031,-0.07323895,3788.134,-300.741
+ldn-shorter_st,1053164437,Shorter Street,Kansas City Werewolf in London,primary_link,51.51010675,-0.07313085,3795.639,-301.148
+ldn-dark_house_walk,3978929,Dark House Walk,Kansas City Werewolf in London,footway,51.50858906,-0.08504106,2968.722,-132.293
+ldn-huggin_hill,4223944,Huggin Hill,Kansas City Werewolf in London,footway,51.51163682,-0.09520906,2262.765,-471.38
+ldn-huggin_hill,413045937,Huggin Hill,Kansas City Werewolf in London,service,51.51121096,-0.09553113,2240.404,-424.0
+ldn-old_fish_st_hill,4256626,Old Fish Street Hill,Kansas City Werewolf in London,footway,51.51211657,-0.0966163,2165.062,-524.756
+ldn-english_grounds,13868806,English Grounds,Kansas City Werewolf in London,service,51.50526005,-0.08239476,3152.452,238.087
+ldn-hop_gardens,31329653,Hop Gardens,Kansas City Werewolf in London,footway,51.51065878,-0.12649669,90.488,-362.565
+ldn-hop_gardens,1218284298,Hop Gardens,Kansas City Werewolf in London,service,51.51071514,-0.12592335,130.294,-368.836
+ldn-hanseatic_walk,160402527,Hanseatic Walk,Kansas City Werewolf in London,footway,51.50908941,-0.09016472,2612.99,-187.961
+ldn-salisbury_square,1200979612,Salisbury Square,Kansas City Werewolf in London,service,51.5133862,-0.1062399,1496.902,-666.012
+stl-clamorgan_aly,271765632,Clamorgan Alley,The River Ledger,service,38.63039635,-90.18384665,1101.783,78.111
+stl-clamorgan_aly,586702826,Clamorgan Alley,The River Ledger,service,38.62975295,-90.1839944,1088.918,149.534
+stl-clamorgan_aly,1316005909,Clamorgan Alley,The River Ledger,service,38.62999536,-90.18394194,1093.485,122.624
+stl-clamorgan_aly,1316230087,Clamorgan Alley,The River Ledger,service,38.6307668,-90.18378095,1107.504,36.988
+stl-collins_aly,842559498,Collins Alley,The River Ledger,service,38.63119623,-90.1850005,1001.313,-10.682
+stl-collins_aly,1317454613,Collins Alley,The River Ledger,service,38.6309823,-90.18504022,997.854,13.066
+stl-collins_aly,1317454614,Collins Alley,The River Ledger,service,38.6314354,-90.18497442,1003.583,-37.233
+stl-jonas_hubbard_st,842446825,Jonas Hubbard Street,The River Ledger,residential,38.63799912,-90.2007647,-371.347,-765.861
+stl-jonas_hubbard_st,842446826,Jonas Hubbard Street,The River Ledger,residential,38.637719,-90.20072093,-367.535,-734.765
+stl-jonas_hubbard_st,842446827,Jonas Hubbard Street,The River Ledger,residential,38.63832822,-90.20051616,-349.705,-802.394
+como-short_st,18346119,Short Street,The Ash Ledger,residential,38.9517503,-92.32428822,235.072,-27.787
+como-artist_aly,278279121,Artist Alley,The Ash Ledger,service,38.95306034,-92.32574032,109.196,-173.22
+ldn-keppel_row,4253803,Keppel Row,Kansas City Werewolf in London,footway,51.50459004,-0.09629945,2187.06,312.63
+ldn-london_bridge_walk,23000189,London Bridge Walk,Kansas City Werewolf in London,footway,51.50528421,-0.08686231,2842.274,235.398
+ldn-london_bridge_walk,184122151,London Bridge Walk,Kansas City Werewolf in London,footway,51.50624123,-0.08781219,2776.325,128.923
+ldn-london_bridge_walk,184122154,London Bridge Walk,Kansas City Werewolf in London,footway,51.5064375,-0.0879889,2764.056,107.086
+ldn-london_bridge_walk,184122155,London Bridge Walk,Kansas City Werewolf in London,footway,51.50591695,-0.08676525,2849.013,165.001
+ldn-london_bridge_walk,1010007560,London Bridge Walk,Kansas City Werewolf in London,footway,51.50539845,-0.0867527,2849.884,222.688
+ldn-gedling_pl,26163262,Gedling Place,Kansas City Werewolf in London,cycleway,51.498863,-0.0736869,3757.033,949.809
+ldn-vinegar_yard,27197747,Vinegar Yard,Kansas City Werewolf in London,service,51.50248467,-0.08353102,3073.563,546.87
+ldn-vinegar_yard,751753555,Vinegar Yard,Kansas City Werewolf in London,service,51.50261196,-0.08322266,3094.972,532.707
+ldn-gibbons_rents,32738923,Gibbons Rents,Kansas City Werewolf in London,footway,51.50364481,-0.08177796,3195.277,417.795
+ldn-gibbons_rents,32738924,Gibbons Rents,Kansas City Werewolf in London,footway,51.50361767,-0.08213028,3170.815,420.814
+ldn-st_swithins_ln,4211250,St Swithin's Lane,Kansas City Werewolf in London,unclassified,51.51214316,-0.08889595,2701.08,-527.714
+ldn-creechurch_pl,468412294,Creechurch Place,Kansas City Werewolf in London,pedestrian,51.5140915,-0.07850779,3422.322,-744.483
+ldn-royal_oak_yard,1F389CD8-540F-40F7-A299-886E75492326,Royal Oak Yard,Kansas City Werewolf in London,OS restricted local access road,51.49919379,-0.08151578,3213.480,913.006
+ldn-woolyard,0FF6A131-4CE2-48FC-8B8E-8F5B8554A54E,Woolyard,Kansas City Werewolf in London,OS restricted local access road,51.50179702,-0.08263565,3135.728,623.376
+ldn-kings_head_yard,3342234F-7648-48C6-9A74-5BB6CF150400,King's Head Yard,Kansas City Werewolf in London,OS restricted local access road,51.50462658,-0.08934967,2669.583,308.568
+ldn-amen_ct,C59CE975-08D3-4BC1-BC1B-EA7F51EF6847,Amen Court,Kansas City Werewolf in London,OS restricted local access road,51.51447597,-0.10149719,1826.185,-787.259
+ldn-dunster_ct,90E7E4B2-8885-4775-862A-C37E67991717,Dunster Court,Kansas City Werewolf in London,OS restricted local access road,51.51138750,-0.08081936,3261.832,-443.641
+ldn-savoy_row,F03CC91A-8AD4-4EAB-BE88-820498852258,Savoy Row,Kansas City Werewolf in London,OS local road,51.51075170,-0.11982640,553.601,-372.903
+ldn-hungerford_ln,37095EF4-78A4-4F78-8072-A2FC0562CC13,Hungerford Lane,Kansas City Werewolf in London,OS restricted local access road,51.50731019,-0.12412815,254.934,9.993
+ldn-treasury_psge,6A83A717-E64E-4C3F-9243-75C9538418E0,Treasury Passage,Kansas City Werewolf in London,OS restricted local access road,51.50338258,-0.12719142,42.253,446.969
+ldn-abingdon_st,B65907D7-2EE4-435C-A9C4-8C46AABFF24F,Abingdon Street,Kansas City Werewolf in London,OS A road,51.49916376,-0.12603066,122.844,916.347
+ldn-st_mary_axe,2165C496-91C3-4800-95B2-A962873B35FA,St Mary Axe,Kansas City Werewolf in London,OS local road,51.51382847,-0.08137656,3223.145,-715.218
+ldn-whites_grounds,B25F1564-1899-496C-8B55-23C8DBD1BB99,White's Grounds,Kansas City Werewolf in London,OS local road,51.50116532,-0.08048780,3284.852,693.658
+ldn-gatehouse_sq,573E6A0F-F7FC-4E73-AD8F-AC5B6022A72B,Gatehouse Square,Kansas City Werewolf in London,OS restricted local access road,51.50612395,-0.09461220,2304.205,141.971
+ldn-king_james_ct,7CC71BAF-C9EA-4B52-BD41-DCCDE81CACF9,King James Court,Kansas City Werewolf in London,OS secondary access road,51.50010950,-0.10029213,1909.851,811.126
+ldn-whitehall_gdns,87EB075C-8408-43CB-A615-A1184B94B1BE,Whitehall Gardens,Kansas City Werewolf in London,OS restricted local access road,51.50443741,-0.12571416,144.818,329.611
+ldn-pear_pl,181AFFAA-FB26-410F-BCEF-3CC634AC39A8,Pear Place,Kansas City Werewolf in London,OS restricted local access road,51.50241309,-0.11053154,1198.937,554.834
+ldn-station_approach,D4768678-CBEA-402F-AD81-254A75643F88,Station Approach,Kansas City Werewolf in London,OS local access road,51.50357927,-0.11210273,1089.850,425.086
+ldn-albert_embankment,27747143,Albert Embankment,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5003747,-0.1200103,540.833,781.621
+ldn-andrews_crosse,773892164,Andrew's Crosse,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5143764,-0.1112941,1145.993,-776.180
+ldn-bow_churchyard,4223930,Bow Churchyard,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5140010,-0.0937124,2366.677,-734.414
+ldn-brick_ct,24858856,Brick Court,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5128813,-0.1116293,1122.720,-609.838
+ldn-brinton_walk,725999019,Brinton Walk,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5048142,-0.1030788,1716.375,287.691
+ldn-bucklersbury_passage,4211225,Bucklersbury Passage,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5135141,-0.0906602,2578.589,-680.242
+ldn-bush_house_arcade,161485174,Bush House Arcade,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5125374,-0.1170742,744.684,-571.577
+ldn-charlie_chaplin_walk,77871209,Charlie Chaplin Walk,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5061108,-0.1145283,921.444,143.434
+ldn-christine_schwarzman_square,1364036175,Christine Schwarzman Square,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5074278,-0.1147907,903.226,-3.093
+ldn-clive_steps,1172590383,Clive Steps,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5022819,-0.1293284,-106.116,569.429
+ldn-cloister_walk,245703052,Cloister Walk,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5068706,-0.0736446,3759.970,58.900
+ldn-crosby_square,916789860,Crosby Square,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5143799,-0.0824901,3145.833,-776.570
+ldn-custom_house_walkway,3978925,Custom House Walkway,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5083892,-0.0813313,3226.288,-110.056
+ldn-doby_ct,4223953,Doby Court,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5113951,-0.0934261,2386.555,-444.487
+ldn-empire_square_s,71246813,Empire Square South,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.4998947,-0.0909619,2557.642,835.024
+ldn-falcon_ct,475397698,Falcon Court,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5138012,-0.1100196,1234.480,-712.185
+ldn-falcon_point_piazza,29099651,Falcon Point Piazza,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5079059,-0.1022971,1770.648,-56.285
+ldn-fellmongers_path,448739037,Fellmonger's Path,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5004130,-0.0783895,3430.535,777.359
+ldn-festival_ter,225029297,Festival Terrace,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5053658,-0.1167378,768.040,226.321
+ldn-fish_wharf,625517745,Fish Wharf,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5089329,-0.0869626,2835.311,-170.547
+ldn-fishermans_hall_wharf,160402532,Fisherman's Hall Wharf,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5090467,-0.0885998,2721.641,-183.209
+ldn-floral_ct,620201368,Floral Court,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5117790,-0.1251482,184.113,-487.199
+ldn-french_ordinary_ct,4255362,French Ordinary Court,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5116411,-0.0786264,3414.087,-471.856
+ldn-fruiterers_passage,3978949,Fruiterers Passage,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5098368,-0.0936836,2368.677,-271.113
+ldn-garden_ct,24858864,Garden Court,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5123364,-0.1119142,1102.940,-549.214
+ldn-glade_path,987674730,Glade Path,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.4992863,-0.1045640,1613.259,902.714
+ldn-globe_view_walkway,1156938974,Globe View Walkway,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5103414,-0.0959981,2207.983,-327.254
+ldn-golden_jubilee_bridges,4254120,Golden Jubilee Bridge | Golden Jubilee Bridges,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5057589,-0.1180839,674.582,182.585
+ldn-grants_quay_wharf,3978930,Grant's Quay Wharf,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5086310,-0.0853988,2943.884,-136.959
+ldn-guys_courtyard,1072315296,Guy’s Courtyard,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5045177,-0.0879907,2763.931,320.679
+ldn-hamilton_square,32738955,Hamilton Square,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5019386,-0.0872626,2814.482,607.624
+ldn-hare_pl,778797467,Hare Place,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5140668,-0.1092609,1287.156,-741.735
+ldn-hays_gap,965146199,Hay's Gap,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5063468,-0.0838965,3048.188,117.177
+ldn-herberts_passage,1291379381,Herbert's Passage,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5103705,-0.1208408,483.172,-330.492
+ldn-horsleydown_old_stairs,26364897,Horsleydown Old Stairs,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5040771,-0.0756154,3623.139,369.699
+ldn-kings_bench_walk,24858455,King's Bench Walk,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5133302,-0.1092732,1286.302,-659.782
+ldn-maggie_blakes_cause,44048201,Maggie Blake's Cause,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5038871,-0.0749981,3665.997,390.838
+ldn-maidstone_buildings_mews,697650643,Maidstone Buildings Mews,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5037942,-0.0914623,2522.900,401.174
+ldn-mccoid_way,31765739,McCoid Way,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.4998951,-0.0989277,2004.583,834.980
+ldn-middle_yard,23000216,Middle Yard,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5055331,-0.0851810,2959.006,207.708
+ldn-millennium_brg,3713268,Millennium Bridge,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5081386,-0.0985541,2030.521,-82.175
+ldn-millennium_courtyard,1370727590,Millennium Courtyard,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5065455,-0.0893797,2667.493,95.070
+ldn-mitre_square,4551645,Mitre Square,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5139258,-0.0777322,3476.171,-726.047
+ldn-mulvaney_way,235600724,Mulvaney Way,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5011761,-0.0862991,2881.377,692.459
+ldn-new_palace_yard,1083743487,New Palace Yard,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5006137,-0.1261599,113.871,755.030
+ldn-odhams_walk,32984563,Odhams Walk,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5139410,-0.1245616,224.840,-727.738
+ldn-old_billingsgate_walk,3978928,Old Billingsgate Walk,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5084340,-0.0837119,3061.005,-115.041
+ldn-old_union_yard_arches,499078791,Old Union Yard Arches,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5036299,-0.1018262,1803.342,419.454
+ldn-old_watermens_walk,3978927,Old Watermen's Walk,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5086310,-0.0853988,2943.884,-136.959
+ldn-outer_temple,29206494,Outer Temple,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5131521,-0.1121530,1086.360,-639.967
+ldn-oystergate_walk,164931114,Oystergate Walk,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5090517,-0.0895720,2654.142,-183.765
+ldn-pauls_walk,31571897,Paul's Walk,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5108544,-0.1002764,1910.943,-384.330
+ldn-peabody_square,376583672,Peabody Square,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5002726,-0.1051036,1575.794,792.980
+ldn-popes_head_alley,1342939709,Popes Head Alley,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5132667,-0.0878348,2774.755,-652.717
+ldn-rochester_walk,714062919,Rochester Walk,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5056896,-0.0906840,2576.937,190.296
+ldn-rotherham_walk,31571910,Rotherham Walk,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5046156,-0.1040379,1649.785,309.787
+ldn-southbank_centre_square,46250963,Southbank Centre Square,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5057784,-0.1160244,817.571,180.416
+ldn-st_martins_courtyard,194374612,St Martin's Courtyard,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5126871,-0.1263254,102.380,-588.232
+ldn-st_olaf_stairs,45114505,St Olaf Stairs,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5063091,-0.0867709,2848.620,121.371
+ldn-st_bride_st,31424681,St. Bride Street,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5144259,-0.1046021,1610.613,-781.687
+ldn-steelyard_passage,3978944,Steelyard Passage,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5094585,-0.0917253,2504.640,-229.025
+ldn-sugar_quay_walk,3978922,Sugar Quay Walk,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5079613,-0.0791055,3380.824,-62.449
+ldn-the_arches,4256532,The Arches,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5081516,-0.1239403,267.976,-83.621
+ldn-three_barrels_walk,46115625,Three Barrels Walk,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5098312,-0.0936587,2370.406,-270.490
+ldn-three_cranes_walk,3978947,Three Cranes Walk,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5096242,-0.0925200,2449.465,-247.460
+ldn-tower_brg_piazza,42878127,Tower Bridge Piazza,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5042395,-0.0768328,3538.616,351.631
+ldn-tower_vaults,55306650,Tower Vaults,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5089967,-0.0788171,3400.847,-177.646
+ldn-vintners_ct,4256736,Vintner's Court,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5109104,-0.0936967,2367.767,-390.560
+ldn-walbrook_wharf,205630522,Walbrook Wharf,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5094463,-0.0919033,2492.282,-227.667
+ldn-watergate_walk,4254119,Watergate Walk,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5078514,-0.1232985,312.536,-50.222
+ldn-webber_row_estate,52823942,Webber Row Estate,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5011030,-0.1063580,1488.702,700.591
+ldn-wheeler_way,539534598,Wheeler Way,Kansas City Werewolf in London,v15-positive-length-source-overlap,51.5012524,-0.0921435,2475.605,683.970
+stl-poplar_st_brg,TIGERweb 2:1102216606625,Poplar St Brg,St. Louis | The River Ledger,v15-positive-length-source-overlap,38.6199670,-90.1897750,585.575,1235.857
+stl-stan_musial_veterans_memorial_brg,TIGERweb 2:1105321010850,Stan Musial Veterans Memorial Brg,St. Louis | The River Ledger,v15-positive-length-source-overlap,38.6434460,-90.1869140,834.695,-1370.510
+como-providence_walkway,TIGERweb 8:110687389523,Providence Walkway,Columbia | The Ash Ledger,v15-positive-length-source-overlap,38.9558380,-92.3354750,-734.660,-481.581
+como-moore_walkway,TIGERweb 8:110687386289,Moore Walkway,Columbia | The Ash Ledger,v15-positive-length-source-overlap,38.9545930,-92.3304890,-302.446,-343.368
+como-allen_walkway,TIGERweb 8:110687385928,Allen Walkway,Columbia | The Ash Ledger,v15-positive-length-source-overlap,38.9542380,-92.3366830,-839.376,-303.958
+como-bryant_walkway,TIGERweb 8:110687386636,Bryant Walkway,Columbia | The Ash Ledger,v15-positive-length-source-overlap,38.9547400,-92.3376560,-923.721,-359.687
+como-fisher_walkway,TIGERweb 8:110687386785,Fisher Walkway,Columbia | The Ash Ledger,v15-positive-length-source-overlap,38.9545450,-92.3288830,-163.229,-338.039
+jc-short_st,TIGERweb 8:110330594543,Short St,Jefferson City | The Walls Ledger,v15-positive-length-source-overlap,38.5682650,-92.1550160,1392.839,991.851
+jc-taylor_dr,TIGERweb 8:1102148511146,Taylor Dr,Jefferson City | The Walls Ledger,v15-positive-length-source-overlap,38.5651900,-92.1694400,135.938,1333.199
+jc-stadium_blvd,TIGERweb 8:1104475062155,Stadium Blvd,Jefferson City | The Walls Ledger,v15-positive-length-source-overlap,38.5650000,-92.1869743,-1391.994,1354.291

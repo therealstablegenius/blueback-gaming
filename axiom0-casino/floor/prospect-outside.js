@@ -4,6 +4,7 @@
  *  the block across the street, the alley on the west side and the back lot.
  *  The light follows the real clock in Kansas City: daylight by day, streetlights and lit windows at night.
  */
+import { sign as campaignSign } from './bb-campaign.js';
 import * as THREE from './three.module.js';
 import { WAREHOUSE, SECURITY_CAMS, kcHours, daylight } from './prospect-core.js';
 import { buildRunner, animateHuman } from './truth-ave-humans.js';
@@ -42,6 +43,7 @@ export function buildOutside() {
   box(scene, 1.2, 2.6, 0.2, M(0x1f2937, { metalness: 0.5 }), 6, 1.3, HD + 0.36); // the walk-in door
   const sign = new THREE.Mesh(new THREE.PlaneGeometry(12, 2.2), new THREE.MeshBasicMaterial({ map: tex(1024, 192, (x, w, h) => { x.fillStyle = '#0b0b0e'; x.fillRect(0, 0, w, h); x.fillStyle = '#ffd36b'; x.shadowColor = '#ffb020'; x.shadowBlur = 30; x.font = '900 130px Georgia'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('PROSPECT', w / 2, h / 2 + 6); }), toneMapped: false }));
   sign.position.set(-16, 7.1, HD + 0.32); scene.add(sign);
+  { const b = campaignSign({ kind: 'board', w: 7, up: 1.4, k: 2 }); b.position.set(HW + 22, 7, 14); scene.add(b); } // a campaign board on the neighbour's roof
   const packs = []; for (let k = 0; k < 3; k++) { const l = new THREE.PointLight(0xffe2b0, 0, 16, 1.6); l.position.set(-24 + k * 8, 6.2, HD + 1.2); scene.add(l); packs.push(l); box(scene, 0.6, 0.3, 0.4, M(0x111111, { emissive: 0xffe2b0, emissiveIntensity: 0 }), -24 + k * 8, 6.2, HD + 0.5); }
   // a fence and gate on the alley, a dumpster and pallets in the back lot
   const fence = new THREE.MeshStandardMaterial({ map: tex(64, 64, (x, w, h) => { x.clearRect(0, 0, w, h); x.strokeStyle = '#b8bcc2'; x.lineWidth = 2; for (let i = -64; i < 128; i += 12) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i + 64, 64); x.stroke(); x.beginPath(); x.moveTo(i + 64, 0); x.lineTo(i, 64); x.stroke(); } }, [20, 1]), transparent: true, alphaTest: 0.3, side: THREE.DoubleSide, metalness: 0.6 });
@@ -83,14 +85,27 @@ export function buildOutside() {
   // the four cameras
   const cams = SECURITY_CAMS.map((c) => { const cam = new THREE.PerspectiveCamera(64, 16 / 9, 0.1, 400); cam.position.set(...c.pos); cam.lookAt(...c.look); return { ...c, cam }; });
 
-  let lastLight = -1, hours = kcHours();
+  // Cache both appearances for each facade with its original repeat settings.
+  // Swapping Texture objects avoids mutating a GPU texture's immutable storage.
+  const frontMaps = fronts.map(m => {
+    const day = m.map, night = nightWin.clone();
+    night.repeat.copy(day.repeat); night.needsUpdate = true;
+    return { m, day, night };
+  });
+  let lastLight = -1, hours = kcHours(), windowsLit = false;
   function setLight(h) {
     const d = daylight(h), night = 1 - d;
     sky.setRGB(0.04 + 0.52 * d, 0.06 + 0.66 * d, 0.12 + 0.74 * d); scene.fog.color.copy(sky);
     sun.intensity = 2.4 * d; hemi.intensity = 0.18 + 0.8 * d; const a = (h - 6) / 12 * Math.PI; sun.position.set(-Math.cos(a) * 90, 20 + Math.sin(Math.max(0, a)) * 80, 40);
     for (const p of packs) p.intensity = 38 * night; for (const { l, head } of lamps) { l.intensity = 60 * night; head.material.emissiveIntensity = 2.5 * night; }
     headM.emissiveIntensity = 0.1 + 3 * night; tailM.emissiveIntensity = 0.2 + 2 * night;
-    for (const m of fronts) { const r = m.map.repeat.clone(); m.map = (night > 0.5 ? nightWin : dayWin).clone(); m.map.repeat.copy(r); m.map.needsUpdate = true; m.emissive = new THREE.Color(night > 0.5 ? 0x3a2a10 : 0); m.needsUpdate = true; }
+    const lit = night > 0.5;
+    if (lit !== windowsLit) {
+      windowsLit = lit;
+      // Reuse each facade's two stable texture objects. The shader already
+      // has a map in either state, so there is no material recompile.
+      for (const {m, day, night} of frontMaps) { m.map = lit ? night : day; m.emissive.setHex(lit ? 0x3a2a10 : 0); }
+    }
   }
   setLight(hours);
 

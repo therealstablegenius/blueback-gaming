@@ -6,20 +6,49 @@ import {readFileSync, writeFileSync, mkdtempSync, existsSync} from 'node:fs';
 import {join, resolve} from 'node:path';
 import {tmpdir} from 'node:os';
 import {pathToFileURL} from 'node:url';
+import {execFileSync} from 'node:child_process';
 import {sitePagePolicy, siteAssetPath, siteRedirect } from './src/site-assets.ts';
 
 // Floor modules are browser ES modules inside a CommonJS package: load copies as .mjs.
 const dir = mkdtempSync(join(tmpdir(), 'ta-'));
 const three = pathToFileURL(resolve('node_modules/three/build/three.module.js')).href;
 async function floor(name) {
- const src = readFileSync(join('axiom0-casino/floor', name), 'utf8').replaceAll("'./three.module.js'", `'${three}'`).replace(/from '\.\/([\w-]+)\.js'/g, (m, n) => `from './${n}.mjs'`);
+ const src = readFileSync(join('axiom0-casino/floor', name), 'utf8')
+   .replaceAll("'../../truth-ave-episodes/", "'" + pathToFileURL(resolve('truth-ave-episodes')).href + '/')
+   .replaceAll("'./three.module.js'", `'${three}'`).replace(/from '\.\/([\w-]+)\.js'/g, (m, n) => `from './${n}.mjs'`);
  writeFileSync(join(dir, name.replace(/\.js$/, '.mjs')), src);
  return import(pathToFileURL(join(dir, name.replace(/\.js$/, '.mjs'))).href);
 }
+await floor('bullet-trivia-bank.js');
 const C = await floor('truth-ave-core.js');
 await floor('gnc-apn-guidance.js'); await floor('bb-music.js'); // the city profiles import the overseas mix
-const CITYMOD = await floor('truth-ave-city.js');
-await floor('truth-ave-humans.js'); await floor('truth-ave-arsenal.js'); await floor('truth-ave-musclecar.js'); await floor('truth-ave-carphysics.js'); // modules other floor modules import
+await floor('bb-store.js'); await floor('werewolf-tour.js'); const CITYMOD = await floor('truth-ave-city.js');
+const LOCAL_STREETS=await floor('local-city-streets.js'); await floor('london-crossings.js');
+test('Anchorage inventory retains only bounded, deduplicated street identities', () => {
+ assert.match(execFileSync(process.execPath, ['tools/street-atlas/build-anchorage-v21.mjs'], {encoding:'utf8'}),
+  /61 identities, 3 held, 100 source features/);
+ const inventory=readFileSync('docs/street-atlas/anc.csv','utf8');
+ assert.match(inventory, /^anc-w_whitney_rd,.*W Whitney Rd.*11050894907\|11050894909.*Identified only/m);
+ assert.doesNotMatch(inventory, /^anc-whitney_rd,/m);
+ assert.match(inventory, /^anc-e_6th_ave,.*Identified only/m);
+ assert.match(inventory, /^anc-w_6th_ave,.*Identified only/m);
+ assert.match(inventory, /^anc-ak_rte_1,.*Identity hold/m);
+});
+test('Anchorage 9th Avenue uses the exact Census vertices and distinct east/west names', () => {
+ const city = CITYMOD.CITIES.anc;
+ const extract = JSON.parse(readFileSync('docs/street-atlas/sources/anchorage-tiger2026.geojson', 'utf8'));
+ assert.equal(city.arterials.find(road => road.name === '9TH AVE').sourceReplaced, true);
+ const ways = LOCAL_STREETS.localCityWays.anc;
+ assert.deepEqual(ways.map(([,name]) => name), ['E 9TH AVE', 'W 9TH AVE']);
+ for (const [id,name,points] of ways) {
+  const record = extract.features.find(feature => feature.properties.LINEARID === id);
+  assert.equal(record.properties.FULLNAME.toUpperCase(), name);
+  assert.deepEqual(points, record.geometry.coordinates);
+ }
+ assert.deepEqual(ways[0][2][0], ways[1][2][0]);
+});
+await floor('truth-ave-humans.js'); await floor('estate-equine.js'); await floor('truth-ave-arsenal.js'); await floor('truth-ave-musclecar.js'); await floor('truth-ave-carphysics.js'); for (const f of ['i70-car', 'i70-light', 'i70-vehicle', 'i70-fleet', 'i70-bike', 'motor-pool']) await floor(f + '.js'); // modules other floor modules import
+await floor('i70-route.js'); await floor('aero-models.js'); await floor('aero-vehicles.js'); await floor('kc-grid.js'); await floor('kc-live.js'); await floor('kc-people.js'); await floor('howard-shift.js');
 
 test('Q64.64 fixed point round-trips positive and negative metres', () => {
  for (const v of [0, 1.75, -0.25, 285.4368, -622.1, 1743.25, -1e-6]) assert.ok(Math.abs(C.Q64.toFloat(C.Q64.fromFloat(v)) - v) < 1e-9, String(v));
@@ -105,7 +134,7 @@ test('live runner grid relays clean positions, keeps world presence separate and
  w.att = {id: 'world', name: 'Visitor'}; // an Oracle-world peer: not part of this hub
  const hub = new TruthAveHub({acceptWebSocket() {}, getWebSockets: (tag) => (tag === 'truth' ? [a, b] : [w])});
  assert.equal(hub.runners().length, 2);
- await hub.message(a, JSON.stringify({t: 'pos', x: 4000, y: 1, z: 0, yaw: 0, s: 1, k: 1})); // off the grid
+ await hub.message(a, JSON.stringify({t: 'pos', x: 40000, y: 1, z: 0, yaw: 0, s: 1, k: 1})); // off the Kansas City map
  assert.equal(b.sent.length, 0);
  await hub.message(a, JSON.stringify({t: 'pos', x: 101, y: 1.75, z: 100, yaw: 0.5, s: 9.5, k: 3, b: false}));
  assert.equal(b.sent.at(-1).t, 'pos'); assert.equal(b.sent.at(-1).k, 3);
@@ -193,6 +222,7 @@ test('Soul-Ledger persists binds, the auction refunds the losing side, and only 
 });
 
 test('streetcars and buses are moving platforms: runners ride their roofs and get pushed clear', async () => {
+ await floor('bb-campaign.js');
  const T = await floor('truth-ave-transit.js');
  assert.ok(T.TRANSIT_ROUTES.some((r) => r.label === 'RIDEKC PROSPECT MAX'));
  const deck = {minX: -1.3, maxX: 1.3, minZ: -6, maxZ: 6, maxY: 3.2, vx: 0, vz: 9};
@@ -267,7 +297,7 @@ test('stolen cars: drive forward, bounce off buildings, and parked cars stay cle
  assert.ok(car.z > -30, 'car never passes through the wall');
  assert.ok(car.z < -5, 'car actually drove');
  assert.ok(At.PARKED_SPOTS.length >= 6);
- assert.ok(At.PARKED_SPOTS.some(([x, z]) => x === 70 && z === 1722.5), '18th & Vine car moved out of the building');
+ assert.ok(At.PARKED_SPOTS.some(([x, z]) => x === -555 && z === 1729), '18th & Vine car moved out of the building');
 });
 
 test('PC movement (EngineFeelCore): no catapult — walk/sprint settle to target speed, air speed never builds up, jump 8.6 m/s, momentum slide decays', async () => {
@@ -367,6 +397,33 @@ test('Killa City Arena page: client layout matches the server arena blocks', asy
  assert.deepEqual(layout, A.ARENA_BLOCKS);
  assert.match(src, /EXTRACT = \{ x: 0, z: -48, radius: 5\.5, hold: 15, unlockKills: 8, payout: 1500 \}/);
  assert.deepEqual(A.EXTRACT, { x: 0, z: -48, radius: 5.5, hold: 15, unlockKills: 8, payout: 1500 });
+});
+
+test('Killa City street light: walls on the collision boxes, light only from lit panes, left out on request', async () => {
+ const A = await import('./src/arena-hub.ts'), fs = await import('node:fs'), L = await floor('killa-light.js'), B = A.ARENA_BLOCKS;
+ const src = fs.readFileSync('axiom0-casino/floor/killa-light.js', 'utf8'), arena = fs.readFileSync('axiom0-casino/floor/killa-city.js', 'utf8');
+ assert.match(fs.readFileSync('deploy/build-casino.mjs', 'utf8'), /'killa-light\.js'/);
+ assert.doesNotMatch(src, /Math\.random\(|colliders\.|PointLight|SpotLight|Audio|fetch\(/); // scenery: no game randomness, collision, lights, sound or downloads
+ assert.match(arena, /const wantStreet = !LOW && kitOn\('facades'\) && kitOn\('street'\);/); assert.match(arena, /catch \(e\) \{ console\.warn\('street light left out'/);
+ const faces = L.streetPlan(B); assert.deepEqual(faces, L.streetPlan(B)); assert.equal(faces.length, B.filter((b) => b[4] >= 4).length * 4);
+ for (const f of faces) {
+  const [x, z, w, d, h] = B[f.block]; assert.ok(Math.abs((f.nx ? f.ox - x : f.oz - z) - (f.nx ? f.nx * w / 2 : f.nz * d / 2)) < 1e-9);
+  for (const c of f.cells) { assert.ok(c.u0 > 0 && c.u1 < f.len && c.v0 > 0 && c.v1 < h - 0.3, 'openings stay inside the wall'); assert.equal(c.lit > 0, c.kind === 'shop' ? c.cell < 6 : c.cell < 5); }
+ }
+ for (const fine of [true, false]) {
+  const { brick, trim } = L.buildBlocks(B, faces, fine);
+  for (const q of [brick, trim]) for (let i = 0; i < q.i.length; i += 3) { // every triangle faces the way its normal says
+   const [a, b, c] = [0, 1, 2].map((k) => q.p.slice(q.i[i + k] * 3, q.i[i + k] * 3 + 3)), n = q.n.slice(q.i[i] * 3, q.i[i] * 3 + 3), u = b.map((v, k) => v - a[k]), v = c.map((m, k) => m - a[k]);
+   const x = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]]; if (Math.hypot(...x) > 1e-9) assert.ok(x[0] * n[0] + x[1] * n[1] + x[2] * n[2] > 0);
+  }
+  for (let i = 0; i < brick.p.length; i += 3) { const [x, , z] = brick.p.slice(i, i + 3); assert.ok(B.some(([bx, bz, w, d]) => Math.abs(Math.max(Math.abs(x - bx) - w / 2, Math.abs(z - bz) - d / 2)) < 1e-6), 'brick stands on a collision face'); }
+  for (let i = 0; i < trim.p.length; i += 3) if (trim.p[i + 1] < 2.2) { const [x, , z] = trim.p.slice(i, i + 3); assert.ok(B.some(([bx, bz, w, d]) => Math.max(Math.abs(x - bx) - w / 2, Math.abs(z - bz) - d / 2) < 1e-6), 'nothing sticks out at head height'); }
+  assert.ok((brick.i.length + trim.i.length) / 3 < (fine ? 16000 : 9000));
+ }
+ const o = { N: 128, size: 128, lamps: [[14, 14]], half: 60, basin: { x: 40, z: 40, r: 3.4 } }, lit = L.bakeRoad(B, faces, o), dark = L.bakeRoad(B, faces.map((f) => ({ ...f, cells: f.cells.map((c) => ({ ...c, lit: 0 })) })), o);
+ const rgb = (m) => m.reduce((s, v, i) => i % 4 === 3 ? s : s + v, 0); assert.ok(rgb(lit) > 0); assert.equal(rgb(dark), 0);
+ const at = (x, z) => ((Math.floor(z + 64) * 128 + Math.floor(x + 64)) * 4 + 3); const f = faces.find((q) => q.nx === 1), [bx, bz, bw] = B[f.block];
+ assert.ok(lit[at(bx + bw / 2 + 0.6, bz)] < 255, 'shade gathers at the foot of a wall');
 });
 
 test('opening shuffle remembers each mode when browser storage rejects access', async () => {
@@ -607,13 +664,27 @@ test('Blueback Estates: deeds, true-scale GPS, the jet takes off, cruises and au
  assert.match(fs.readFileSync('axiom0-casino/floor/truth-ave.js', 'utf8'), /t\.id === 8 && ESTATE\[CITY\.id\]/);
 });
 
-test('I-70 GPS follows the real interstate, and the manual covers every game and the rules', async () => {
+test('I-70 GPS and rendered centerline share the measured MoDOT route, and the manual covers every game and the rules', async () => {
  const fs = await import('node:fs');
  const X = await floor('i70-exits.js');
+ const R = await floor('i70-route.js');
+ assert.equal(R.I70_ROUTE_SOURCE.authority, 'Missouri Department of Transportation');
+ assert.equal(R.I70_ROUTE_SOURCE.eastboundTravelwayId, 19); assert.equal(R.I70_ROUTE_SOURCE.westboundTravelwayId, 3506);
+ assert.equal(R.I70_ROUTE.length, 1002); assert.equal(R.I70_ROUTE.at(-1)[0], 250.06);
  const a = X.gpsAtMile(0), b = X.gpsAtMile(126.5), c = X.gpsAtMile(249.3);
- assert.ok(Math.abs(a.lon + 94.6) < 0.02 && Math.abs(a.lat - 39.11) < 0.02, 'Kansas state line');
- assert.ok(Math.abs(b.lon + 92.33) < 0.02, 'Columbia at exit 126'); assert.ok(Math.abs(c.lon + 90.19) < 0.02 && Math.abs(c.lat - 38.635) < 0.02, 'downtown St. Louis');
+ assert.ok(Math.abs(a.lon + 94.6074) < 0.0001 && Math.abs(a.lat - 39.1089) < 0.0001, 'Kansas state line');
+ assert.ok(Math.abs(b.lon + 92.327) < 0.01, 'Columbia at exit 126'); assert.ok(Math.abs(c.lon + 90.19) < 0.02 && Math.abs(c.lat - 38.635) < 0.02, 'downtown St. Louis');
  for (let m = 1; m < 250; m += 7) assert.ok(X.gpsAtMile(m).lon > X.gpsAtMile(m - 1).lon - 0.01, 'eastbound the whole way');
+ for (const m of [0, 3.39, 114.71, 126.5, 230.13, 250.06]) { const p=R.gamePointAtMile(m), g=X.gpsAtMile(m), q=R.mapPointAtMile(m); assert.ok(Math.hypot(p.x-q.x,p.z-q.z)<31,'drawn near its map position at '+m); assert.ok(Math.abs(p.lon-g.lon)<1e-12&&Math.abs(p.lat-g.lat)<1e-12,m); const t=R.gameTangentAtMile(m); assert.ok(Math.abs(Math.hypot(t.x,t.z)-1)<1e-12,m); }
+ // the road turns the way the real one does: compass bearings from the GPS against what the driver sees
+ const rad = Math.PI / 180, bearing = (m) => { const p = X.gpsAtMile(m - 0.001), q = X.gpsAtMile(m + 0.001), d = (q.lon - p.lon) * rad; return Math.atan2(Math.sin(d) * Math.cos(q.lat * rad), Math.cos(p.lat * rad) * Math.sin(q.lat * rad) - Math.sin(p.lat * rad) * Math.cos(q.lat * rad) * Math.cos(d)) / rad; };
+ const real = (m0, m1) => (bearing(m1) - bearing(m0) + 540) % 360 - 180;
+ const seen = (m0, m1) => { const p = R.gameTangentAtMile(m0), q = R.gameTangentAtMile(m1); return Math.atan2(q.z * p.x - q.x * p.z, q.x * p.x + q.z * p.z) / rad; }; // + = to the driver's right (forward x up)
+ for (const [name, m0, m1, turn] of [['downtown KC loop turns south', 1.6, 2.35, 83], ['Benton curve turns south', 3.7, 4.4, 92], ['Stadium approach turns back east', 5.6, 6.1, -53], ['Wentzville', 208.6, 208.9, 32], ['Stan Musial bridge turns east', 249.4, 249.65, -74]]) { assert.ok(Math.abs(real(m0, m1) - turn) < 2, name); const t = seen(m0, m1); assert.ok(t * Math.sign(turn) > 20 && Math.abs(t) < Math.abs(turn) + 2, name + ', as driven ' + t.toFixed(0)); } // eased: part of the turn falls outside these short windows
+ let bends = 0; for (let m = 0.25; m <= 249.75; m += 0.25) { const t = real(m - 0.125, m + 0.125); if (Math.abs(t) > 2) { bends++; const d = seen(m - 0.125, m + 0.125); assert.ok(d * Math.sign(t) > 0.2, `bend at mile ${m}: real ${t.toFixed(1)}, drawn ${d.toFixed(1)}`); } } assert.ok(bends > 250);
+ // easing only moves a turn along the road: wherever the real road has run straight for a while, the drawn one points the same way
+ let straight = 0; for (let m = 1.125; m < 249; m += 0.25) { let bend = 0; for (let k = -4; k < 4; k++) bend = Math.max(bend, Math.abs(real(m + k * 0.25, m + (k + 1) * 0.25))); if (bend > 12) continue; straight++; const t = R.gameTangentAtMile(m), p = R.mapPointAtMile(m - 0.01), q = R.mapPointAtMile(m + 0.01), off = Math.atan2(t.z * (q.x - p.x) - t.x * (q.z - p.z), t.x * (q.x - p.x) + t.z * (q.z - p.z)) / rad; assert.ok(Math.abs(off) < 1, `heading at mile ${m} is ${off.toFixed(1)} degrees off`); } assert.ok(straight > 500, String(straight));
+ { const p = R.gamePointAtMile(2), q = R.gamePointAtMile(4.5); assert.ok(q.lat < p.lat && q.z > p.z && q.lon > p.lon && q.x > p.x, 'south is +z, east is +x'); }
  const man = fs.readFileSync('axiom0-casino/floor/manual.html', 'utf8');
  for (const k of ['Truth Ave', 'Kansas City', 'St. Louis', 'Columbia', 'Jefferson City', 'I-70', 'Blueback Estates', 'Killa City', 'Pinnacle Chess', 'Oracle City', 'Blackjack', 'Craps', 'Dominoes', 'Comms', 'You can', "You can't", 'play credits', 'simulated', 'Left Alt', 'CONTINUE'])
   assert.ok(man.includes(k), 'manual mentions ' + k);
@@ -686,6 +757,59 @@ test('the stable: breeds with real roles, the Clydesdale team, the Mounted Patro
  assert.match(w, /STABLE\.forEach/); assert.match(fs.readFileSync('axiom0-casino/floor/estates.html', 'utf8'), /id="es-stable"/);
 });
 
+test('equine rig: shared geometry, valid skin and four independent joint chains on each breed', async () => {
+ const H=await floor('estate-horses.js'),E=await floor('estate-equine.js'),T=await import(three);
+ for(const [id,b] of Object.entries(H.BREEDS)){
+  const hi=E.createEquine(id,b,{low:false}),same=E.createEquine(id,b,{low:false}),lo=E.createEquine(id,b,{low:true});
+  const a=hi.getObjectByName('equine-body'),c=same.getObjectByName('equine-body'),l=lo.getObjectByName('equine-body');
+  assert.equal(a.geometry,c.geometry);assert.notEqual(a.skeleton,c.skeleton);
+  const far=hi.getObjectByName('equine-body-low'),cam=new T.PerspectiveCamera();assert.equal(far.skeleton,a.skeleton);
+  cam.position.set(0,2,8);cam.updateMatrixWorld();hi.updateMatrixWorld();hi.userData.lod.update(cam);assert.equal(a.visible,true);assert.equal(far.visible,false);
+  cam.position.z=80;cam.updateMatrixWorld();hi.userData.lod.update(cam);assert.equal(a.visible,false);assert.equal(far.visible,true);
+  assert.ok(l.geometry.index.count<a.geometry.index.count);
+  assert.equal(hi.scale.x,b.scale);assert.equal(hi.userData.shape.legs.length,4);
+  for(const g of [a.geometry,l.geometry]){
+   assert.ok(g.attributes.position.array.every(Number.isFinite)&&g.attributes.normal.array.every(Number.isFinite));
+   assert.ok(g.index.array.every(i=>i<g.attributes.position.count));
+   assert.ok(g.attributes.skinIndex.array.every(i=>i<a.skeleton.bones.length));
+   for(let i=0;i<g.attributes.skinWeight.count;i++){const {skinWeight:w}=g.attributes;assert.ok(Math.abs(w.getX(i)+w.getY(i)+w.getZ(i)+w.getW(i)-1)<1e-5);}
+  }
+  E.animateEquine(hi,0,0);hi.updateMatrixWorld(true);
+  for(const leg of hi.userData.shape.legs){
+   const bones=hi.userData.bones,point=bones[leg.foot].getWorldPosition(new T.Vector3());
+   assert.ok(Math.abs(point.y-.135*b.scale)<.035,'idle hoof height '+id);
+  }
+  let maxLift=0,minY=10,poseChange=false;
+  for(let i=0;i<180;i++){
+   E.animateEquine(hi,i/60,i<60?2:i<120?6:16);hi.updateMatrixWorld(true);
+   for(const leg of hi.userData.shape.legs){
+    const bs=[leg.upper,leg.middle,leg.lower,leg.foot].map(j=>hi.userData.bones[j]);
+    const pts=bs.map(b=>b.position);assert.ok(pts.every(v=>[v.x,v.y,v.z].every(Number.isFinite)));
+    for(const [k,len] of [leg.l1,leg.l2,leg.l3].entries())assert.ok(Math.abs(pts[k].distanceTo(pts[k+1])-len)<.002,'segment length');
+    maxLift=Math.max(maxLift,pts[3].y);minY=Math.min(minY,pts[3].y);
+    poseChange ||= bs[1].quaternion.angleTo(new T.Quaternion())>.25;
+   }
+  }
+  assert.ok(maxLift>.25&&minY>.08&&poseChange,'articulated, no foot below floor '+id);
+  a.skeleton.computeBoneTexture();E.releaseEquine(hi);assert.equal(a.skeleton.boneTexture,null);assert.equal(c.geometry,a.geometry);
+ }
+});
+test('mounted human pelvis and boots fit saddle for every rideable breed; release restores walking pose', async () => {
+ const H=await floor('estate-horses.js'),E=await floor('estate-equine.js'),{buildRunner}=await floor('truth-ave-humans.js'),T=await import(three);
+ for(const [id,b] of Object.entries(H.BREEDS).filter(([,b])=>b.role!=='pet')){
+  const root=new T.Group(),h=H.buildHorseBreed(id),r=buildRunner('marcus');root.add(h,r);root.position.set(-121000,24,83000);root.rotation.y=.83;
+  E.animateEquine(h,0,0);E.poseMountedRider(r,h,0);root.updateMatrixWorld(true);
+  const rig=r.userData.rig,wp=o=>h.worldToLocal(o.getWorldPosition(new T.Vector3()));
+  const pelvis=wp(rig.hips),feet=rig.legs.map(l=>wp(l.ankle)),knees=rig.legs.map(l=>wp(l.knee));
+  assert.ok(pelvis.y>1.92&&pelvis.y<2.08,id);
+  assert.ok(feet[0].x<-.33&&feet[1].x>.33,id+' boots astride');
+  assert.ok(knees.every(k=>k.z>.1),id+' bent knees');
+  assert.ok(h.userData.tack.saddle.visible);
+  E.saddleHorse(h,false);E.resetSeatedRider(r);
+  assert.equal(h.userData.tack.saddle.visible,false);assert.ok(rig.legs.every(l=>Math.abs(l.hip.rotation.z)<1e-6));
+ }
+ const g=H.buildTeam();assert.equal(g.userData.horses.length,2);assert.equal(g.userData.wheels.length,4);
+});
 test('Ezmerelda co-pilot, music by place, horse-chase soundtrack and sounds', async () => {
  const fs = await import('node:fs');
  const src = fs.readFileSync('axiom0-casino/floor/ez-copilot.js', 'utf8');
@@ -920,7 +1044,7 @@ test('Show-Me Bullet: 600 mph rules, heat, wrong answers surge it, cows, the tri
  assert.equal(B.cowOutcome(90, false), 'safe'); assert.equal(B.cowOutcome(250, true), 'scared'); assert.equal(B.cowOutcome(250, false), 'hit'); assert.equal(B.cowOutcome(450, true), 'hit');
  assert.ok(B.brakingDistance(268, 125) > 10000 && B.brakingDistance(100, 120) === 0);
  // trivia: both categories, four distinct choices, the clock picks the same question for everyone
- assert.ok(B.QUESTIONS.length >= 60); for (const cat of ['kc', 'black']) assert.ok(B.QUESTIONS.filter((q) => q[0] === cat).length >= 30);
+ assert.equal(B.QUESTIONS.length, 1000); for (const cat of ['kc', 'black']) assert.ok(B.QUESTIONS.filter((q) => q[0] === cat).length >= 30);
  for (const q of B.QUESTIONS) { assert.equal(q[2].length, 4); assert.equal(new Set(q[2]).size, 4, q[1]); assert.ok(q[3] >= 0 && q[3] < 4 && q[4]); }
  assert.equal(B.questionFor(B.quizSlot(1_800_000_000_000)), B.questionFor(B.quizSlot(1_800_000_000_000 + 1000)));
  const sh = B.shuffled(B.QUESTIONS[0], () => 0.3); assert.equal(sh.choices[sh.answer], B.QUESTIONS[0][2][B.QUESTIONS[0][3]]);
@@ -936,7 +1060,7 @@ test('Show-Me Bullet: 600 mph rules, heat, wrong answers surge it, cows, the tri
  // the page
  const html = fs.readFileSync('axiom0-casino/floor/bullet-train.html', 'utf8'); assert.doesNotMatch(html, /<style|style="/); assert.match(html, /SHOW-ME BULLET/);
  const site = fs.readFileSync('src/site-assets.ts', 'utf8'); for (const r of ['/train', '/bullet-train']) assert.ok(site.includes(`'${r}':'/casino-floor/bullet-train.html'`), r); assert.match(site, /bullet-train\.html'\)return ESTATES/);
- const build = fs.readFileSync('deploy/build-casino.mjs', 'utf8'); for (const f of ['bullet-train.html', 'bullet-train.js', 'bullet-train.css', 'bullet-train-core.js', 'bullet-cab.js']) assert.ok(build.includes(`'${f}'`), f);
+ const build = fs.readFileSync('deploy/build-casino.mjs', 'utf8'); for (const f of ['bullet-train.html', 'bullet-train.js', 'bullet-train.css', 'bullet-train-core.js', 'bullet-trivia-bank.js', 'bullet-cab.js']) assert.ok(build.includes(`'${f}'`), f);
  assert.match(fs.readFileSync('axiom0-casino/floor/index.html', 'utf8'), /wc-train" href="\/train"/); assert.ok(fs.readFileSync('axiom0-casino/floor/manual.html', 'utf8').includes('id="bullet-train"'));
 });
 
@@ -1038,6 +1162,37 @@ test('Ranch raids: the rules on the device — deed lost and the ranch starts ov
  const fs = await import('node:fs'); const b = fs.readFileSync('deploy/build-casino.mjs', 'utf8'); for (const f of ['estate-raid.js', 'estate-raid-core.js']) assert.ok(b.includes(`'${f}'`), f);
 });
 
+test('Blueback Heist original surface kit preserves geometry envelopes, deterministic maps and local quality tiers', async () => {
+ const H = await floor('heist-surfaces.js'), core = await floor('heist-core.js');
+ const originalRandom = Math.random;
+ try {
+  Math.random = () => .123; // Only Three.js object UUIDs may depend on this.
+  for (const [kind, repeat] of [['floor',[8,20]],['deposit',[6,2]],['steel',[2,2]]]) {
+   for (const size of [128,256]) {
+    Math.random = () => .123; const a = H.heistSurfaceMaps(kind,size,repeat);
+    Math.random = () => .789; const b = H.heistSurfaceMaps(kind,size,repeat);
+    for (const k of ['roughnessMap','normalMap']) {
+     assert.equal(a[k].image.width,size); assert.equal(a[k].image.height,size);
+     assert.deepEqual(a[k].repeat.toArray(),repeat);
+     assert.deepEqual(a[k].image.data,b[k].image.data);
+     assert.ok(a[k].generateMipmaps); assert.equal(a[k].colorSpace,'');
+     a[k].dispose(); b[k].dispose();
+    }
+   }
+  }
+  const d = H.heistDoorGeometry(core.VAULT.door.r); d.computeBoundingBox(); const b = d.boundingBox;
+  assert.ok(Math.abs(b.max.x-core.VAULT.door.r)<1e-5&&Math.abs(b.min.x+core.VAULT.door.r)<1e-5);
+  assert.ok(Math.abs(b.max.y-.45)<1e-5&&Math.abs(b.min.y+.45)<1e-5);d.dispose();
+  const bar = H.heistIngotGeometry();bar.computeBoundingBox();
+  const lo=bar.boundingBox.min,hi=bar.boundingBox.max;
+  assert.ok(hi.x-lo.x<=.35&&hi.y-lo.y<=.13&&hi.z-lo.z<=.181);
+  bar.dispose();
+ } finally { Math.random = originalRandom; }
+ const files = readFileSync('deploy/build-casino.mjs','utf8');assert.ok(files.includes("'heist-surfaces.js'"));
+ const page = readFileSync('axiom0-casino/floor/heist.html','utf8');assert.match(page,/role="group" aria-label="Touch game controls"/);
+ const css = readFileSync('axiom0-casino/floor/heist.css','utf8');assert.match(css,/prefers-reduced-motion:\s*reduce/);
+});
+
 test('Blueback Heist: prep jobs from the other games, what they buy, the door hack, the split, crews and Howard\'s shared shield on the hub, the page', async () => {
  const fs = await import('node:fs');
  const H = await floor('heist-core.js');
@@ -1117,14 +1272,41 @@ test('Inside the house: four floors, the switchback stairs both ways, the walls,
  assert.ok(fs.readFileSync('deploy/build-casino.mjs', 'utf8').includes("'estate-house.js'")); assert.ok(fs.readFileSync('axiom0-casino/floor/manual.html', 'utf8').includes('id="house"'));
 });
 
+test('PROSPECT: seven Truth Ave episodes follow the legacy jobs and complete on the KC grid', async () => {
+ const P = await floor('prospect-core.js'), { tileAt, onGrid } = await floor('kc-grid.js');
+ const codes = P.STREET_JOBS.map(j => j.crewCode || j.id);
+ assert.equal(new Set(codes).size, P.STREET_JOBS.length);
+ for (const id of codes) assert.match(id, /^[a-z0-9]{2,16}$/);
+ const episodes = P.STREET_JOBS.slice(6, 13);
+ assert.deepEqual(episodes.map(j => j.id), ['ep001-last-intake', 'ep002-closed-loop', 'ep003-dead-wire',
+   'ep004-unlit-mile', 'ep005-uncollected', 'ep006-uncovered', 'ep007-undelivered']);
+ const history = { prospect: { done: { drop: 1 }, rep: 60 }, afk: 400 };
+ for (const job of episodes) {
+   assert.equal(job.steps.length, 5);
+   for (const step of job.steps) {
+     const { c, r } = tileAt(step.lat, step.lon);
+     assert.ok(step.type === 'reach' && onGrid(c, r), job.name + ' / ' + step.label);
+   }
+   const save = structuredClone(history);
+   assert.ok(P.startStreetJob(save, job.id, 'van1'));
+   assert.equal(P.pendingStreetJob(save).id, job.id);
+   P.finishStreetJob(save, true);
+   assert.equal(save.afk, history.afk + job.pay);
+   assert.equal(save.prospect.rep, history.prospect.rep + job.rep);
+   assert.deepEqual(save.prospect.done, { drop: 1, [job.id]: 1 });
+   assert.equal(P.pendingStreetJob(save), null);
+ }
+});
+
 test('PROSPECT: the garage, ranks, street jobs in the Truth Ave streets, world jobs from every game, the warehouse, crews on the hub, the page', async () => {
  const fs = await import('node:fs');
  const P = await floor('prospect-core.js');
  assert.deepEqual(P.CARS.slice(0, 3).map((c) => c.id), ['transam', '280zx', 'escalade']); assert.equal(P.CARS.filter((c) => c.kind === 'van').length, 2);
  assert.equal(P.rankOf(0).name, 'PROSPECT'); assert.equal(P.rankOf(950).name, 'ASSOCIATE'); assert.equal(P.rankOf(99999).name, 'BOSS'); assert.equal(P.rankOf(250).toNext, 50);
- // every street stop is inside the Truth Ave Kansas City streets
+ // The six original jobs still work in the offline streets. Episodes use the wider live KC grid.
+ assert.deepEqual(P.STREET_JOBS.slice(0, 6).map(j => j.id), ['drop', 'collect', 'sprint', 'getaway', 'cliff', 'kingpin']);
  const CITY = (await floor('truth-ave-city.js')).CITIES.kc, [la0, lo0, la1, lo1] = CITY.offline;
- for (const j of P.STREET_JOBS) for (const s of j.steps) if (s.type === 'reach') assert.ok(s.lat >= la0 - 0.002 && s.lat <= la1 + 0.002 && s.lon >= lo0 - 0.002 && s.lon <= lo1 + 0.002, `${j.id} ${s.label}`);
+ for (const j of P.STREET_JOBS.slice(0, 6)) for (const s of j.steps) if (s.type === 'reach') assert.ok(s.lat >= la0 - 0.002 && s.lat <= la1 + 0.002 && s.lon >= lo0 - 0.002 && s.lon <= lo1 + 0.002, `${j.id} ${s.label}`);
  // a street job: start it, finish it, get paid and ranked; locked jobs stay locked
  const save = { afk: 100 }; assert.equal(P.startStreetJob(save, 'kingpin', 'transam'), null, 'rank first');
  assert.ok(P.startStreetJob(save, 'drop', 'escalade')); assert.equal(P.pendingStreetJob(save).car, 'escalade');
@@ -1152,8 +1334,8 @@ test('PROSPECT: the garage, ranks, street jobs in the Truth Ave streets, world j
  await hub.message(a, JSON.stringify({t: 'crew-mission', job: 'getaway'})); assert.deepEqual([b.sent.at(-1).t, b.sent.at(-1).job], ['crew-mission', 'getaway']); assert.ok(!h.sent.some((m) => m.t === 'crew-mission'));
  await hub.message(a, JSON.stringify({t: 'crew-say', text: 'roll out'})); assert.equal(b.sent.at(-1).text, 'roll out');
  await hub.message(a, JSON.stringify({t: 'pos', x: 3, y: 1.75, z: 4, yaw: 0, s: 0, k: 0, b: false})); assert.equal(b.sent.at(-1).t, 'pos'); assert.ok(!h.sent.some((m) => m.t === 'pos'));
- // the TVs: MF DOOM and Eric B. & Rakim, official uploads, both artists on the wall; the security cameras outside
- assert.deepEqual([...new Set(P.TV_VIDEOS.map((v) => v.artist))].sort(), ['ERIC B. & RAKIM', 'MF DOOM']); for (const v of P.TV_VIDEOS) assert.match(v.id, /^[\w-]{11}$/);
+ // the TVs: MF DOOM and Eric B. & Rakim, official uploads, both artists on the wall, and Howard's 2027 lineup on one screen; the security cameras outside
+ assert.deepEqual([...new Set(P.TV_VIDEOS.map((v) => v.artist))].sort(), ['BLUEBACK GAMING', 'ERIC B. & RAKIM', 'MF DOOM']); for (const v of P.TV_VIDEOS) assert.match(v.id, /^[\w-]{11}$/);
  assert.ok(P.TV_VIDEOS.filter((v) => v.artist === 'ERIC B. & RAKIM').every((v) => v.by === 'EricBAndRakimVEVO'));
  assert.equal(P.SECURITY_CAMS.length, 4); for (const c of P.SECURITY_CAMS) assert.ok(Math.abs(c.pos[0]) > P.WAREHOUSE.w / 2 || Math.abs(c.pos[2]) > P.WAREHOUSE.d / 2, `${c.id} is outside`);
  assert.equal(P.daylight(0), 0); assert.ok(P.daylight(12.5) > 0.9); assert.equal(P.daylight(23), 0);
@@ -1166,9 +1348,33 @@ test('PROSPECT: the garage, ranks, street jobs in the Truth Ave streets, world j
  assert.match(fs.readFileSync('axiom0-casino/floor/index.html', 'utf8'), /wc-prospect" href="\/prospect"/); assert.ok(fs.readFileSync('axiom0-casino/floor/manual.html', 'utf8').includes('id="prospect"'));
 });
 
+test('Paseo visual batches preserve transforms, independent culling bounds, and facade UV scale tiers', async () => {
+ const V=await floor('paseo-render.js'), T=await import(three);
+ const items=[{s:0,x:0},{s:319.99,x:319.99},{s:320,x:320},{s:640,x:640},{s:650,x:650}];
+ assert.deepEqual(V.routeBands(items).map(b=>b.length),[2,1,2]);
+ assert.deepEqual(V.routeBands(items).flat(),items);
+ const parent=new T.Group(), geom=new T.BoxGeometry(1,1,1), mat=new T.MeshStandardMaterial();
+ V.roadsideInstances(parent,geom,mat,items,(b,d)=>{d.position.set(b.x,2,0);d.scale.set(2,4,1);},{castShadow:true,receiveShadow:true});
+ assert.equal(parent.children.length,3); const x=[];
+ for(const mesh of parent.children){assert.ok(mesh.boundingSphere&&mesh.boundingSphere.radius<165);assert.equal(mesh.geometry,geom);assert.equal(mesh.material,mat);assert.ok(mesh.castShadow&&mesh.receiveShadow);
+  for(let i=0;i<mesh.count;i++){const m=new T.Matrix4();mesh.getMatrixAt(i,m);x.push(m.elements[12]);assert.equal(m.elements[13],2);assert.equal(m.elements[0],2);assert.equal(m.elements[5],4);}
+ }
+ assert.deepEqual(x.map(v=>Math.round(v*100)),items.map(v=>Math.round(v.x*100)));
+ assert.deepEqual([6,14,26.9,27,70].map(V.paseoFacadeTier),[0,1,1,2,2]);
+ for(let tier=0;tier<3;tier++){const g=V.paseoFacadeGeometry(tier),uv=g.attributes.uv;assert.equal(g.index.count,36);
+  for(let face=0;face<6;face++){const t=(face===2||face===3)?3:tier, x=t%2*.5,y=(1-Math.floor(t/2))*.5;
+   for(let i=face*4;i<face*4+4;i++){assert.ok(uv.getX(i)>x&&uv.getX(i)<x+.5);assert.ok(uv.getY(i)>y&&uv.getY(i)<y+.5);}
+  }g.dispose();
+ }
+ const crown=V.paseoCrownGeometry();assert.equal(crown.attributes.position.count,240);assert.ok(crown.boundingSphere.radius<2.7);crown.dispose();geom.dispose();mat.dispose();
+ const source=readFileSync('axiom0-casino/floor/paseo.js','utf8');assert.match(source,/grass\.material\.depthWrite = false; grass\.renderOrder = -2/);assert.match(source,/ribbon\(d \+ 0\.1, d - 0\.1/);
+ assert.ok(readFileSync('deploy/build-casino.mjs','utf8').includes("'paseo-render.js'"));
+ assert.match(readFileSync('axiom0-casino/floor/paseo.html','utf8'),/role="group" aria-label="Driving controls"/);
+});
+
 test('PASEO: the real route, Howard and his lines, the fight, the mansion one-on-one and the babies, the pay, KC time and weather, the page', async () => {
  const fs = await import('node:fs');
- const P = await floor('paseo-core.js'), K = await floor('kc-sky.js');
+ const P = await floor('paseo-core.js'), K = (await floor('i70-snow.js'), await floor('kc-ground.js'), await floor('kc-sky.js'));
  assert.deepEqual(P.LEGS.map((l) => l.dest), ['THE LANDING', 'COUNTRY CLUB PLAZA', 'POWER & LIGHT DISTRICT']);
  assert.equal(P.LEGS[0].pts[0].street, 'THE PASEO'); assert.ok(P.LEGS[0].pts.filter((p) => p.street === 'THE PASEO').length >= 10, 'The Paseo is most of the first leg');
  for (const l of P.LEGS) for (const p of l.pts) assert.ok(p.at[0] > 39.0 && p.at[0] < 39.11 && p.at[1] > -94.6 && p.at[1] < -94.55, `${p.note} is in KCMO`);
@@ -1189,7 +1395,7 @@ test('PASEO: the real route, Howard and his lines, the fight, the mansion one-on
  assert.equal(P.releaseQuality(0.82), 1); assert.equal(P.releaseQuality(0.3), 0); assert.equal(P.shotPoints(7), 2); assert.equal(P.shotPoints(3), 1); assert.equal(P.HOOPS.toWin, 7);
  assert.equal(P.babyName(1), 'Paseo Rice'); assert.equal(P.babyName(17), 'Paseo 2 Rice');
  // the rides, the traffic mix: cars, bikes, semis, buses
- assert.deepEqual(P.RIDES.map((r) => r.kind).sort(), ['bike', 'coupe', 'fastback', 'semi', 'suv']); assert.equal(P.trafficKind(0.99), 'bus'); assert.equal(P.trafficKind(0.7), 'bike');
+ assert.deepEqual(P.RIDES.filter((r) => !r.model).map((r) => r.kind).sort(), ['bike', 'coupe', 'fastback', 'semi', 'suv']); assert.equal(P.RIDES.filter((r) => r.model).length, 5); assert.equal(P.trafficKind(0.99), 'bus'); assert.equal(P.trafficKind(0.7), 'bike');
  // the pay and the Prospect credit
  assert.equal(P.datePay({ finished: true, fightsWon: 2, peakSwoon: 40 }), 700); assert.equal(P.datePay({ finished: false }), 0);
  assert.ok((await floor('prospect-core.js')).WORLD_JOBS.some((j) => j.id === 'date' && j.href === '/paseo'));
@@ -1238,7 +1444,7 @@ test('SHE DEVIL (game 18): six missions on six kinds of wheels and wings, her he
  // the score is synthesised, nothing licensed
  const funk = fs.readFileSync('axiom0-casino/floor/deep-funk.js', 'utf8'); assert.match(funk, /createOscillator/); assert.doesNotMatch(funk, /youtube|\.mp3|\.ogg/);
  // the vehicles: pickup, boat, plane added to the shared set
- const veh = fs.readFileSync('axiom0-casino/floor/kc-vehicles.js', 'utf8'); for (const k of ["'pickup'", "'boat'", "'plane'", "'semi'", "'bike'"]) assert.ok(veh.includes(k), k);
+ const veh = fs.readFileSync('axiom0-casino/floor/kc-vehicles.js', 'utf8'); for (const k of ['pickup:', 'boat:', 'plane:', 'semi:', 'bike:']) assert.ok(veh.includes(k), k);
  // the page
  const html = fs.readFileSync('axiom0-casino/floor/she-devil.html', 'utf8'); assert.doesNotMatch(html, /<style|style="/);
  const site = fs.readFileSync('src/site-assets.ts', 'utf8'); assert.ok(site.includes("'/she-devil':'/casino-floor/she-devil.html'") && site.includes("'/18':'/casino-floor/she-devil.html'")); assert.match(site, /she-devil\.html'\)return FLOOR/);
@@ -1372,12 +1578,12 @@ test('London: a guided raven catches a runner who jogs straight, and a late side
  assert.equal(rate(() => 0), 100); assert.ok(rate(() => 7.5) > 70, 'jogging straight is not safe'); assert.ok(rate((d, s) => { if (d < 3.6) s.go = 1; return s.go ? 13 * s.dir : 0; }) < 40, 'a sidestep is');
  assert.ok(readFileSync('deploy/build-casino.mjs', 'utf8').includes("'gnc-apn-guidance.js'"));
 });
-test('London: the wolf shifts, burns rage, howls and turns back; only London loads it', async () => {
+test('London: the wolf shifts, burns rage, howls and turns back; only the werewolf cities load it', async () => {
  const { LycanForm, LYCAN } = await floor('london-nightmare-core.js'), w = new LycanForm();
  assert.equal(w.toggle(), 'low'); w.gain(50); assert.equal(w.howl(), false); assert.equal(w.toggle(), 'wolf'); assert.equal(w.howl(), true); assert.equal(w.rage, 75 - LYCAN.howlCost); assert.equal(w.howl(), false, 'one howl at a time');
  let back = false; for (let i = 0; i < 1200 && !back; i++) back = w.update(1 / 60); assert.ok(back && !w.on && w.rage === 0); assert.equal(w.toggle(), 'low');
  const js = readFileSync('axiom0-casino/floor/truth-ave.js', 'utf8'); assert.match(js, /CITY\.werewolf \? await import\('\.\/london-nightmare\.js'\) : null/);
- assert.equal(Object.values(CITYMOD.CITIES).filter((c) => c.werewolf).length, 1); const b = readFileSync('deploy/build-casino.mjs', 'utf8'); for (const f of ['london-nightmare.js', 'london-nightmare-core.js']) assert.ok(b.includes(`'${f}'`), f);
+ assert.deepEqual(Object.values(CITYMOD.CITIES).filter((c) => c.werewolf).map((c) => c.id), ['ldn', 'dxb', 'cpt', 'tyo', 'anc'], 'London and the tour cities; never the Missouri games'); const b = readFileSync('deploy/build-casino.mjs', 'utf8'); for (const f of ['london-nightmare.js', 'london-nightmare-core.js']) assert.ok(b.includes(`'${f}'`), f);
 });
 test('London: the moon rises with the stages, is full at Stage 5, turns the wolf and keeps wolves out of cars', async () => {
  const { MOON, moonAt } = await floor('london-nightmare-core.js');
@@ -1443,4 +1649,672 @@ test('London original asset preview streams 16 verified model payloads and both 
  const code=readFileSync('axiom0-casino/floor/truth-ave.js','utf8');
  assert.match(code,/CITY\.id === 'ldn' && params\.get\('london-assets'\) !== '0'/);
  assert.match(code,/if \(LONDON_ASSET_PREVIEW\) \{\s*import\('\.\/london-environment\.js'\)/);
+});
+test('Phones: only the controller stays on screen; every read-out pulls up from one drawer', async () => {
+ const fs = await import('node:fs'), F = 'axiom0-casino/floor/', H = await floor('phone-hud.js');
+ const later = ['.rf-bars', '.rf-status', '#es-gps', '#es-farm', '#es-credit', '#es-chase', '#nightmare', '.sync-sub']; // the games make these as you play
+ for (const [page, cfg] of Object.entries(H.SCREENS)) {
+  const html = fs.readFileSync(F + page + '.html', 'utf8'); assert.match(html, /src="phone-hud\.js"/, page); assert.match(html, /href="phone-hud\.css"/, page);
+  assert.ok(html.indexOf('phone-hud.js') > html.indexOf(page === 'index' ? 'src="walk.js"' : `${page}.js"`), page + ': loads after its game');
+  const sels = [...cfg.live, cfg.msgs, ...cfg.panels.map((p) => p[1] || p[2])].join(',').split(',').filter(Boolean);
+  for (const s of sels) if (!later.includes(s)) assert.ok(s[0] === '#' ? html.includes(`id="${s.slice(1)}"`) : new RegExp(`class="[^"]*\\b${s.slice(1)}\\b`).test(html), `${page}: ${s}`);
+ }
+ assert.equal(H.pageKey('/casino-floor/truth-ave.html'), 'truth-ave'); assert.equal(H.pageKey('/casino-floor/'), 'index');
+ const win = (coarse, w, h) => ({ matchMedia: () => ({ matches: coarse }), location: { search: '' }, innerWidth: w, innerHeight: h });
+ assert.equal(H.isPhone(win(true, 390, 844)), true); assert.equal(H.isPhone(win(true, 844, 390)), true); assert.equal(H.isPhone(win(true, 1024, 768)), false); assert.equal(H.isPhone(win(false, 390, 844)), false);
+ const build = fs.readFileSync('deploy/build-casino.mjs', 'utf8'); for (const f of ['phone-hud.js', 'phone-hud.css']) assert.ok(build.includes(`'${f}'`), f);
+});
+test('Show-Me Bullet: all 1,000 unique prompts rotate without repeats, including cycle boundaries, skipped slots and clock rollback', async () => {
+ const B = await floor('bullet-train-core.js'); const s = B.quizSlot();
+ assert.equal(B.QUESTIONS.length, 1000);
+ const norm = text => text.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+ assert.equal(new Set(B.QUESTIONS.map(q => norm(q[1]))).size, 1000);
+ assert.equal(B.QUESTIONS.filter(q=>q[0]==='kc').length,300);
+ assert.equal(B.QUESTIONS.filter(q=>q[0]==='black').length,700);
+ for (const q of B.QUESTIONS.slice(64)) assert.match(q[5], /^https:\/\/(www\.wikidata\.org\/wiki\/Q\d+|history\.house\.gov\/People\/Detail\/\d+|vincentarelbundock\.github\.io\/Rdatasets\/doc\/Lahman\/(?:Teams|Managers)\.html)$/);
+ for (const q of B.QUESTIONS) {
+   assert.ok(['kc','black'].includes(q[0])); assert.equal(new Set(q[2].map(norm)).size, 4);
+   assert.ok(Number.isInteger(q[3]) && q[3] >= 0 && q[3] < 4 && q[4].trim());
+ }
+ for (const start of [s, -27, 997, 1000, 2001]) {
+   const seen = new Set();
+   for (let i = start; i < start + 1000; i++) {
+     const id = B.nextRideQuestion(i, seen);
+     assert.notEqual(id, null); assert.ok(B.QUESTIONS[id], 'slot ' + i);
+     assert.equal(B.nextRideQuestion(i, seen), null, 'cannot reissue already displayed question');
+   }
+   assert.equal(seen.size, 1000);
+   for (let i = start + 1000; i < start + 3000; i++) assert.equal(B.nextRideQuestion(i, seen), null);
+ }
+ const seen = new Set(), a = B.nextRideQuestion(s, seen), b = B.nextRideQuestion(s+91, seen);
+ assert.notEqual(a, b); assert.equal(B.nextRideQuestion(s, seen), null); assert.equal(B.nextRideQuestion(s+1000, seen), null);
+ assert.equal(B.nextRideQuestion(s, new Set()), a, 'new ride resets seen questions');
+ assert.equal(B.questionFor(0, []), null); assert.equal(B.questionFor(NaN), null);
+});
+
+test('Show-Me Bullet narration reads the visible shuffled choices, never the correction, and cancels stale prompts', async () => {
+ const V = await floor('bullet-quiz-voice.js');
+ const B = await floor('bullet-train-core.js');
+ const q = B.shuffled(B.QUESTIONS[0], () => 0.2);
+ const text = V.formatQuizSpeech(q);
+ assert.equal(text, `${q.text} One. ${q.choices[0]}. Two. ${q.choices[1]}. Three. ${q.choices[2]}. Four. ${q.choices[3]}.`);
+ assert.ok(!text.includes(q.fact));
+ for (const raw of B.QUESTIONS) {
+   const shown = B.shuffled(raw, () => 0.45), spoken = V.formatQuizSpeech(shown);
+   assert.ok(spoken.startsWith(shown.text)); for (let i = 0; i < 4; i++) assert.ok(spoken.includes(`${['One','Two','Three','Four'][i]}. ${shown.choices[i]}.`));
+ }
+ const utterances = [], states = []; let cancelled = 0, allowed = true;
+ class Utterance { constructor(text) { this.text = text; } }
+ const synth = {speak(u) { utterances.push(u); }, cancel() { cancelled++; }};
+ const selected = {name:'Samantha',lang:'en-US'};
+ const voice = V.createQuizVoice({synth,Utterance,voice:()=>selected,allowed:()=>allowed,onState:s=>states.push(s)});
+ assert.equal(voice.available,true);
+ assert.equal(voice.read(q),true); assert.ok(voice.active); assert.equal(voice.status,'requested'); assert.equal(utterances[0].text,text); assert.equal(utterances[0].voice,selected);
+ utterances[0].onstart(); assert.equal(voice.status,'reading');
+ assert.equal(voice.read(q),true); assert.ok(cancelled>=2);
+ utterances[0].onerror(); assert.ok(voice.active); assert.equal(voice.status,'requested','stale callback ignored');
+ utterances[1].onstart(); utterances[1].onend(); assert.equal(voice.active,false); assert.equal(voice.status,'ready');
+ voice.read(q); voice.stop('interrupted'); assert.equal(voice.active,false); assert.equal(voice.status,'interrupted');
+ utterances[2].onend(); assert.equal(voice.status,'interrupted');
+ allowed=false; assert.equal(voice.read(q),false); assert.equal(utterances.length,3); assert.equal(voice.status,'muted');
+ allowed=true; voice.read(q); utterances.at(-1).onerror(); assert.equal(voice.status,'error'); assert.equal(voice.active,false);
+ const noSpeech=V.createQuizVoice({}); assert.equal(noSpeech.available,false); assert.equal(noSpeech.read(q),false);
+ const fails=V.createQuizVoice({synth:{speak(){throw new Error('blocked')},cancel(){}},Utterance}); assert.equal(fails.read(q),false); assert.equal(fails.status,'error');
+ assert.equal(B.ANSWER_S,15); assert.equal(B.QUIZ_MS,30000);
+ const html=readFileSync('axiom0-casino/floor/bullet-train.html','utf8');
+ const js=readFileSync('axiom0-casino/floor/bullet-train.js','utf8');
+ assert.match(html,/id="bt-q-replay"/); assert.match(html,/id="bt-quiz-auto" checked/); assert.match(js,/paintQuizVoice\(\); readCurrentQuiz\(\)/); assert.match(js,/Q.done = true; quizVoice.stop\(\)/);
+ assert.match(readFileSync('deploy/build-casino.mjs','utf8'),/'bullet-quiz-voice.js'/);
+ assert.ok(states.some(s=>s.active&&s.status==='reading'));
+ const stalled=V.createQuizVoice({synth:{speak(){},cancel(){}},Utterance,startTimeoutMs:5}); assert.equal(stalled.read(q),true); await new Promise(r=>setTimeout(r,20)); assert.equal(stalled.status,'error'); assert.equal(stalled.active,false);
+});
+
+test('KC local atlas uses the same named junctions for GPS, Prospect routes and tasks', async () => {
+ await floor('kc-centerlines.js');
+ const {makeKCMap} = await floor('kc-streets.js'), geo = C.makeGeodesic(), kc = makeKCMap(geo);
+ const {STREET_JOBS} = await floor('prospect-core.js');
+ assert.equal(kc.count, 89);
+ assert.equal(kc.paths.filter(p => p.name === 'Cliff Dr').length, 2, 'separate pieces at the map edge');
+ assert.equal(kc.locate(5500, -2200).street, 'OFF STREET');
+ for (const [i, lat, lon, first, second] of [
+  [1,39.106769,-94.563426,'INDEPENDENCE AVE','THE PASEO'],
+  [3,39.099255,-94.563540,'THE PASEO','E 12TH ST'],
+  [4,39.091232,-94.563359,'E 18TH ST','VINE ST'],
+  [5,39.090807,-94.551811,'PROSPECT AVE','E 18TH ST'],
+  [6,39.094790,-94.551611,'PROSPECT AVE','E TRUMAN RD']
+ ]) {
+  const t = CITYMOD.CITIES.kc.landmarks[i], p = geo.toMeters(t.lat,t.lon), q = geo.toMeters(lat,lon);
+  assert.ok(Math.hypot(p.x-q.x,p.z-q.z)<0.2);
+  const here = kc.locate(p.x,p.z);
+  assert.deepEqual([here.street,here.cross.split(' · ')[0]].sort(), [first,second].sort());
+  assert.ok(STREET_JOBS.some(j => j.steps.some(s => s.lat === lat && s.lon === lon)));
+ }
+ for (const lane of kc.lanes) for (let s = lane.lo; s <= lane.hi; s += 5) {
+  const p = lane.sample(s), gps = geo.toLatLon(p.x,p.z), round = geo.toMeters(gps.lat,gps.lon);
+  assert.ok(Math.hypot(round.x-p.x,round.z-p.z)<0.001);
+  assert.ok(Math.abs(Math.hypot(p.dx,p.dz)-1)<1e-8);
+ }
+});
+
+test('KC offline mesh, safe parking, lamps, sidewalks, mission clearance and fictional Fold', async () => {
+ const {KCMOStreetAtlasEngine, PARKED_SPOTS} = await floor('truth-ave-atlas.js');
+ const {makeKCMap} = await floor('kc-streets.js');
+ const a = new KCMOStreetAtlasEngine({add(){}}, {low:true});
+ a.kcMap = makeKCMap(a.geo);
+ const ctx = { measureText:()=>({width:100}), fillRect(){}, strokeRect(){}, fillText(){} };
+ const old = globalThis.document;
+ try {
+  globalThis.document = {createElement:()=>({getContext:()=>ctx})};
+  await a.buildKansasCity(false);
+ } finally { if (old === undefined) delete globalThis.document; else globalThis.document = old; }
+ assert.equal(new Set(a.roadSegments.map(r=>r.streetName)).size,89);
+ assert.ok(a.streetLamps.length && a.streetLamps.every(p => Number.isFinite(p.x+p.z)));
+ const clear = (x,z,r) => !a.colliders.some(c => x+r >= c.minX && x-r <= c.maxX && z+r >= c.minZ && z-r <= c.maxZ);
+ for (const [x,z] of PARKED_SPOTS) assert.ok(clear(x,z,2.4), 'parked inside structure '+[x,z]);
+ for (const w of a._waypoints) if (!w.y) assert.ok(clear(w.worldPos.x,w.worldPos.z,0.42), w.name);
+ for (const lane of a.kcMap.lanes) for (let s = lane.lo; s <= lane.hi; s += 2) {
+  const {x,z} = lane.sample(s);
+  assert.ok(clear(x,z,1.1), lane.name+' blocked at '+[x,z]);
+ }
+ const t = a.truthAve, z = (t.northZ+t.southZ)/2;
+ assert.notEqual(a.getPlayerLocationTelemetry(t.x,z).street, 'TRUTH AVE');
+ a.openTruthAve();
+ assert.equal(a.getPlayerLocationTelemetry(t.x,z).street, 'TRUTH AVE');
+});
+
+test('London deck cuts clear the full crossing without deleting adjacent river walls', async () => {
+ const {clearDecks, deckBounds} = await floor('london-crossings.js');
+ const wall = {minX:-20,maxX:20,minZ:-70,maxZ:70,maxY:6,tag:'RIVER_THAMES'};
+ for (const along of ['x','z']) for (const foot of [false,true]) {
+  const deck = deckBounds({p:{x:0,z:0},along,foot},280);
+  const rest = clearDecks(wall,[deck]);
+  for (let x=-19.5; x<20; x++) for (let z=-69.5; z<70; z++) {
+   const blocked = rest.some(r=>x>r.minX&&x<r.maxX&&z>r.minZ&&z<r.maxZ);
+   assert.equal(blocked, Math.abs(along==='x'?z:x) > (foot?3:11));
+  }
+  assert.ok(rest.every(r=>r.tag===wall.tag&&r.maxY===6));
+ }
+});
+
+test('London keeps distinct approach streets when filtering duplicate OSM arterial names', () => {
+ const filter = CITYMOD.CITIES.ldn.arterialOSM;
+ for (const name of ['Duncannon Street', 'London Bridge Street', 'Whitehall Place', 'Whitehall Court', 'Tower Bridge Road']) {
+  assert.equal(filter.test(name), false, name);
+ }
+ for (const name of ['Cannon Street', 'LONDON BRIDGE', 'Whitehall', 'Tower Bridge', 'Tower Bridge Approach', 'Westminster Bridge Road', 'Strand Underpass']) {
+  assert.equal(filter.test(name), true, name);
+ }
+});
+
+test('London local streets share geometry with telemetry and block generation, without double paving', async () => {
+ const {KCMOStreetAtlasEngine} = await floor('truth-ave-atlas.js');
+ const atlas = new KCMOStreetAtlasEngine({add(){}}, {low:true});
+ atlas.geo = C.makeGeodesic(CITYMOD.CITIES.ldn.anchor);
+ const emitted = [];
+ atlas.addStreetSegment = (streetName,x1,z1,x2,z2,width,arterial) => {
+  emitted.push(streetName);
+  atlas.roadSegments.push({streetName,x1,z1,x2,z2,width,arterial});
+ };
+ const crossing=atlas.latLonToMeters(51.5056415,-.1266372);
+ atlas.roadSegments.push({streetName:'WHITEHALL',x1:crossing.x+1,z1:crossing.z-30,x2:crossing.x+1,z2:crossing.z+30,width:14,arterial:true});
+ atlas._buildLondonStreets();
+ assert.equal(atlas.getPlayerLocationTelemetry(crossing.x,crossing.z).street,'WHITEHALL PLACE');
+ assert.ok(atlas.londonStreetCount > 310);
+ for (const [lat,lon,name] of [[51.5085981,-.1262276,'DUNCANNON STREET'],[51.505154,-.1247072,'WHITEHALL COURT'],[51.5058521,-.1258807,'WHITEHALL PLACE'],[51.5107517,-.1198264,'SAVOY ROW'],[51.49916376145619,-.126030655889122,'ABINGDON STREET'],[51.50357927364386,-.11210273020411,'STATION APPROACH'],[51.51382846832794,-.08137656295821,'ST MARY AXE'],[51.50116531665116,-.080487797962214,"WHITE'S GROUNDS"],[51.4988851,-.1085926,'DIBDIN ROW'],[51.5016709,-.1016933,"KING'S BENCH STREET"]]) {
+  const {x,z}=atlas.latLonToMeters(lat,lon);
+  assert.equal(atlas.getPlayerLocationTelemetry(x,z).street,name);
+  assert.ok(atlas._onRoad(x-1,x+1,z-1,z+1));
+ }
+ assert.ok(!atlas._onRoad(9000,9000,9002,9002));
+ // Shared source vertices on local streets and bridge approaches.
+ for (const [lon,lat,names] of [
+   [-.1128241,51.5126298,['LITTLE ESSEX STREET','ESSEX STREET']],
+   [-.1111303,51.504274,['EXTON STREET','SECKER STREET']],
+   [-.0948705,51.5013866,['VINE YARD','SANCTUARY STREET']],
+   [-.1041938,51.5120375,['WATERGATE','NEW BRIDGE STREET']],
+   [-.0895457,51.5051977,['BEDALE STREET','BOROUGH HIGH STREET']],
+   [-.1045713,51.5022339,['BOUNDARY ROW','BLACKFRIARS ROAD']],
+   [-.0950812,51.5001711,['HULME PLACE','BOROUGH HIGH STREET']],
+ ]) {
+   const {x,z}=atlas.latLonToMeters(lat,lon);
+   const result=atlas.getPlayerLocationTelemetry(x,z);
+   assert.ok(names.includes(result.street));
+   assert.equal(result.cross,names.find(n=>n!==result.street)+' · 0 m');
+   assert.equal(Number(result.lat).toFixed(6),lat.toFixed(6));
+   assert.equal(Number(result.lon).toFixed(6),lon.toFixed(6));
+ }
+ assert.equal(atlas.getPlayerLocationTelemetry(9000,9000).cross,'');
+ // Each source way ID must be unique and each street must generate its pavement.
+ const local=atlas.roadSegments.filter(r=>r.localOSM);
+ assert.ok(new Set(local.map(r=>r.streetName)).size>=118);
+ assert.ok(local.every(r=>!r.arterial));
+ for (const r of local) {
+   const x=(r.x1+r.x2)/2,z=(r.z1+r.z2)/2;
+   assert.ok(atlas._onRoad(x-.5,x+.5,z-.5,z+.5),r.streetName);
+ }
+ const elements = [{type:'node',id:1,lat:51.5085736,lon:-.1271796},{type:'node',id:2,lat:51.5085981,lon:-.1262276},
+  {type:'way',id:437201225,nodes:[1,2],tags:{name:'Duncannon Street',highway:'tertiary'}},
+  {type:'way',id:900,nodes:[1,2],tags:{name:'Savoy Row',highway:'residential'}},
+  {type:'way',id:901,nodes:[1,2],tags:{name:'Local control',highway:'residential'}},
+  {type:'way',id:902,nodes:[1,2],tags:{name:'Elevated control',highway:'primary',bridge:'yes',layer:'1'}},
+  {type:'way',id:903,nodes:[1,2],tags:{name:'Private control',highway:'residential',access:'private'}},
+  {type:'way',id:904,nodes:[1,2],tags:{name:'Ramp control',highway:'primary_link'}}];
+ const saved=globalThis.fetch;
+ try {
+  globalThis.fetch=async()=>({ok:true,json:async()=>({elements})});
+  await assert.rejects(atlas._streamLiveOpenStreetMapData(), /too few buildings/);
+  assert.deepEqual(emitted.slice(atlas.londonStreetCount), ['Local control']);
+ } finally { globalThis.fetch=saved; }
+});
+
+test('street atlas inventory separates identities from source evidence and retains the v4 batch', () => {
+ const root = 'docs/street-atlas/';
+ const rows = ['ldn','kc','stl','como','jc','i70'].flatMap(city =>
+   readFileSync(root+city+'.csv','utf8').trim().split('\n').slice(1));
+ const keys = rows.map(row=>row.split(',')[0]);
+ assert.equal(new Set(keys).size,keys.length,'no duplicated street identity');
+ assert.ok(keys.length>=1453,'retain the v4 milestone evidence');
+ const counted=rows.filter(row=>!row.includes('Identity hold: coincident source geometry'));
+ assert.ok(counted.length>=1451,'exclude disputed coincident names without losing identified streets');
+ for(const key of ['stl-adell_pl','jc-w_allison_rd']) assert.ok(rows.some(row=>row.startsWith(key+',')&&row.includes('Identity hold: coincident source geometry')));
+ const v8=rows.filter(row=>row.endsWith(',v8'));
+ assert.equal(v8.length,7);
+ const v10=rows.filter(row=>row.endsWith(',v10'));
+ assert.equal(v10.length,8);
+ const v11=rows.filter(row=>row.endsWith(',v11'));
+ assert.equal(v11.length,4);
+ const v12=rows.filter(row=>row.endsWith(',v12'));
+ assert.equal(v12.length,2);
+ const v13=rows.filter(row=>row.endsWith(',v13'));
+ assert.equal(v13.length,1); assert.match(v13[0],/Missouri,Interstate 70,I-70 Across Missouri,MoDOT TRAVELWAY_ID 19,https:\/\/mapping\.modot\.org\/arcgis\/rest\/services\/BaseMap\/RoadsDynamic\/MapServer\/1,2026-12-22,/);
+ const v14=rows.filter(row=>row.endsWith(',v14'));
+ assert.equal(v14.length,3996,'3,990 KC live-grid identities plus six conservative London identities');
+ assert.equal(v14.filter(row=>row.startsWith('kc-')).length,3990);
+ assert.equal(v14.filter(row=>row.startsWith('ldn-')).length,6);
+ assert.ok(v14.filter(row=>row.startsWith('kc-')).every(row=>row.includes('https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Transportation/MapServer/')));
+ const v15=rows.filter(row=>row.endsWith(',v15'));
+ assert.equal(v15.length,82,'72 London plus ten Missouri profile identities');
+ assert.equal(v15.filter(row=>row.startsWith('ldn-')).length,72);
+ assert.equal(v15.filter(row=>row.startsWith('stl-')).length,2);
+ assert.equal(v15.filter(row=>row.startsWith('como-')).length,5);
+ assert.equal(v15.filter(row=>row.startsWith('jc-')).length,3);
+ assert.ok(v15.every(row=>row.includes('Positive-length source overlap inside unchanged playable')));
+ assert.equal(counted.filter(row=>!/,v(?:23|25)$/.test(row)).length,5564,'retain every pre-v23 identity in the six original inventories');
+ assert.equal(counted.filter(row=>row.endsWith(',v23')).length,4,'four new mapped-corridor references in St. Louis');
+ assert.equal(counted.filter(row=>row.endsWith(',v25')).length,4,'four new Cherokee corridor identities');
+ assert.equal(counted.length,5572);
+ const v4=rows.filter(row=>row.endsWith(',v4'));
+ assert.equal(v4.length,127);
+ const references=new Set(readFileSync(root+'overlaps.csv','utf8').trim().split('\n').slice(1).map(row=>row.split(',')[0]));
+ for(const row of [...v4,...v8]){
+  assert.match(row,/https:\/\/www\.openstreetmap\.org\/way\/\d+,2026-12-19T00:00:00Z,/);
+  assert.ok(references.has(row.split(',')[0]),'new identity has an overlap witness');
+ }
+ for(const row of v10){
+  assert.match(row,/https:\/\/api\.os\.uk\/downloads\/v1\/products\/OpenRoads\/downloads,2026-10-26,/);
+  assert.ok(references.has(row.split(',')[0]),'v10 identity has an OS overlap witness');
+ }
+ for(const row of v11){
+  assert.match(row,/https:\/\/api\.os\.uk\/downloads\/v1\/products\/OpenRoads\/downloads,2026-10-26,/);
+  assert.ok(references.has(row.split(',')[0]),'v11 identity has an OS overlap witness');
+ }
+ for(const row of v12){
+  assert.match(row,/https:\/\/api\.os\.uk\/downloads\/v1\/products\/OpenRoads\/downloads,2026-10-26,/);
+  assert.ok(references.has(row.split(',')[0]),'v12 identity has an OS overlap witness');
+ }
+ const live=readFileSync(root+'v14-kc-live.csv','utf8').trim().split('\n').slice(1);
+ const additions=readFileSync(root+'v14-kc-additions.csv','utf8').trim().split('\n').slice(1);
+ const london=readFileSync(root+'v14-london-identifications.csv','utf8').trim().split('\n').slice(1);
+ assert.equal(live.length,4259); assert.equal(additions.length,3990); assert.equal(london.length,6);
+ assert.ok(live.every(row=>row.includes('Positive-length source overlap inside Census Kansas City city boundary and fixed playable grid')));
+ assert.ok(live.some(row=>row.includes('Kansas City 3D / West Bottoms')),'municipal clipping keeps the Missouri side of West Bottoms');
+ const liveKeys=new Set(live.map(row=>row.split(',')[0]));
+ for(const row of additions) assert.ok(liveKeys.has(row.split(',')[0]),'KC v14 identity has current TIGERweb overlap evidence');
+ const v15Review=readFileSync(root+'v15-source-review.csv','utf8').trim().split('\n').slice(1);
+ const v15Additions=readFileSync(root+'v15-additions.csv','utf8').trim().split('\n').slice(1);
+ assert.equal(v15Review.length,1529,'complete London/STL/Columbia/Jefferson City source-name review');
+ assert.equal(v15Additions.length,82);
+ assert.equal(v15Review.filter(row=>row.includes(',Hold: not counted,')).length,124);
+ assert.ok(v15Review.some(row=>row.startsWith('London,Central Hall,')&&row.includes('Indoor corridor/room')));
+ assert.ok(v15Review.some(row=>row.startsWith('St. Louis,I- 70,')&&row.includes('Route designation or expressway alias')));
+ assert.ok(v15Review.filter(row=>row.includes('Golden Jubilee Bridge')).every(row=>row.includes('New counted identity: Golden Jubilee Bridges')));
+ for(const row of v15){
+  const key=row.split(',')[0];
+  assert.ok(references.has(key),'v15 identity has a positive-length overlap witness');
+  assert.ok(v15Additions.some(addition=>addition.startsWith(key+',')),'v15 identity is in the exact additions file');
+ }
+ assert.ok(rows.some(row=>row.startsWith('ldn-dibdin_row,London,Dibdin Row,')&&row.includes('Dibden Row | Dibdin Row')));
+ assert.ok(rows.some(row=>row.startsWith("ldn-kings_bench_st,London,King's Bench Street,")&&row.includes("Kings Bench Street | King's Bench Street")));
+});
+
+test('London v4 browser probe stops before later street batches', () => {
+ const source=readFileSync('axiom0-casino/floor/truth-ave-atlas.js','utf8');
+ const batch=source.split('// v4 surface approaches, within the existing London coverage box.\n')[1]
+   .split('  // v8 bounded London public surface roads.\n',1)[0];
+ const ways=batch.split('\n').filter(line=>line.trim().startsWith('[')).map(line=>JSON.parse(line.trim().replace(/,$/,'')));
+ assert.equal(ways.length,64);
+ assert.equal(new Set(ways.map(way=>way[0])).size,64);
+ assert.match(readFileSync('deploy/check-london-streets.py','utf8'), /v8 bounded London public surface roads/);
+});
+
+test('London v16 bundles only reviewed non-area surface service roads from the v15 evidence', () => {
+ const source=readFileSync('axiom0-casino/floor/truth-ave-atlas.js','utf8');
+ const batch=source.split('// v16 reviewed public surface centerlines from the v15 identity batch.\n')[1]
+   .split('  // v17 reviewed public London footways and cycleways from the v15 identity batch.\n',1)[0];
+ const ways=batch.split('\n').filter(line=>line.trim().startsWith('[')).map(line=>JSON.parse(line.trim().replace(/,$/,'')));
+ assert.equal(ways.length,17);
+ assert.equal(new Set(ways.map(way=>way[0])).size,17,'source way IDs are not duplicated');
+ const names=new Set(ways.map(way=>way[1]));
+ assert.deepEqual([...names].sort(),['BRICK COURT','DOBY COURT','FRENCH ORDINARY COURT',"KING'S BENCH WALK",'NEW PALACE YARD','PEABODY SQUARE','ROCHESTER WALK',"VINTNER'S COURT",'WEBBER ROW ESTATE']);
+ const evidence=readFileSync('docs/street-atlas/v16-london-geometry.csv','utf8').trim().split('\n').slice(1);
+ assert.equal(evidence.length,17);
+ assert.ok(evidence.every(row=>row.includes(',service,')&&row.includes('https://www.openstreetmap.org/way/')));
+ assert.ok(evidence.every(row=>row.includes(',2026-12-22T18:11:06Z,')));
+ const v15=new Set(readFileSync('docs/street-atlas/v15-additions.csv','utf8').trim().split('\n').slice(1).map(row=>row.split(',')[0]));
+ const inventory=readFileSync('docs/street-atlas/ldn.csv','utf8').trim().split('\n').slice(1);
+ for(const row of evidence){
+  const key=row.split(',')[0];
+  assert.ok(v15.has(key),key+' remains a carried-forward v15 identity');
+  assert.ok(inventory.some(item=>item.startsWith(key+',')&&item.includes('Bundled OSM public surface centerline')),key);
+ }
+ for(const [,name,points] of ways){
+  assert.ok(points.length>1,name);
+  for(const [lon,lat] of points) assert.ok(lon>=-.13&&lon<=-.0725&&lat>=51.4985&&lat<=51.5145,name);
+ }
+ assert.match(readFileSync('deploy/check-london-v16-streets.py','utf8'),/assert len\(points\) == 300/);
+});
+
+test('London v17 uses narrow reviewed walking geometry and retains the seven collision holds', () => {
+ const source=readFileSync('axiom0-casino/floor/truth-ave-atlas.js','utf8');
+ const batch=source.split('// v17 reviewed public London footways and cycleways from the v15 identity batch.\n')[1]
+   .split('];\nconst londonWayIds',1)[0];
+ const ways=batch.split('\n').filter(line=>line.trim().startsWith('[')).map(line=>JSON.parse(line.trim().replace(/,$/,'')));
+ assert.equal(ways.length,52);
+ assert.equal(new Set(ways.map(way=>way[0])).size,52,'source way IDs are not duplicated');
+ assert.equal(new Set(ways.map(way=>way[1])).size,35,'aliases and segments do not inflate identities');
+ assert.ok(ways.every(way=>way[3]===3.2),'walking surfaces use the explicit narrow modeling width');
+ const holds=["FISHERMAN'S HALL WHARF",'OYSTERGATE WALK',"PAUL'S WALK",'STEELYARD PASSAGE',
+   'THREE BARRELS WALK','THREE CRANES WALK','WALBROOK WHARF'];
+ assert.ok(holds.every(name=>!ways.some(way=>way[1]===name)),'collision holds remain identification-only');
+ const evidence=readFileSync('docs/street-atlas/v17-london-footways.csv','utf8').trim().split('\n').slice(1);
+ assert.equal(evidence.length,52);
+ assert.ok(evidence.every(row=>row.includes('https://www.openstreetmap.org/way/')));
+ assert.ok(evidence.every(row=>row.includes(',2026-12-23T12:10:49Z,')));
+ assert.ok(evidence.every(row=>row.includes(',3.2,Bundled OSM public walking/cycling centerline,')));
+ const inventory=readFileSync('docs/street-atlas/ldn.csv','utf8').trim().split('\n').slice(1);
+ for(const row of evidence) {
+  const key=row.split(',')[0];
+  assert.ok(inventory.some(item=>item.startsWith(key+',')&&item.includes('Bundled OSM public walking/cycling centerline')),key);
+ }
+ for(const [,name,points] of ways) {
+  assert.ok(points.length>1,name);
+  for(const [lon,lat] of points) assert.ok(lon>=-.13&&lon<=-.0725&&lat>=51.4985&&lat<=51.5145,name);
+ }
+ assert.match(readFileSync('deploy/check-london-v17-footways.py','utf8'),/assert len\(points\) == 444/);
+});
+
+test('London v18 uses source-aligned pedestrian bridges without arterial lanes', () => {
+ const crossings=readFileSync('axiom0-casino/floor/london-crossings.js','utf8');
+ const block=crossings.split('export const sourceLondonFootbridges = [',2)[1]?.split('];',1)[0];
+ assert.ok(block,'London pedestrian bridge source block');
+ const ways=JSON.parse(`[${block.replace(/,\s*$/,'')}]`);
+ assert.equal(ways.length,8);
+ assert.deepEqual([...new Set(ways.map(([,name])=>name))].sort(),['GOLDEN JUBILEE BRIDGES','MILLENNIUM BRIDGE']);
+ assert.ok(ways.every(([,name,width,points])=>name&&width===3.2&&points.length>1));
+ const evidence=readFileSync('docs/street-atlas/v18-london-footbridges.csv','utf8').trim().split('\n').slice(1);
+ assert.equal(evidence.length,8);
+ assert.ok(evidence.every(row=>row.includes(',footway,yes,')&&row.includes(',3.2,Bundled OSM pedestrian bridge centerline,')));
+ const atlas=readFileSync('axiom0-casino/floor/truth-ave-atlas.js','utf8');
+ assert.match(atlas,/road\.localOSM=true;road\.sourceBridge=footbridge \|\| width>9/);
+ assert.doesNotMatch(atlas,/road\.arterial=true/);
+ const landmarks=readFileSync('axiom0-casino/floor/london-landmarks.js','utf8');
+ assert.match(landmarks,/\.\.\.sourceLondonCrossings,\.\.\.sourceLondonFootbridges/);
+ assert.doesNotMatch(landmarks,/MILLENNIUM BRIDGE · FOOT ONLY/);
+});
+
+test('London v19 classifies every remaining hold without pretending polygons or levels are centerlines', () => {
+ const source=JSON.parse(readFileSync('docs/street-atlas/sources/london-v19-ways-2026-12-23.json','utf8'));
+ assert.equal(source.license,'ODbL-1.0');
+ assert.equal(source.attribution,'OpenStreetMap contributors');
+ assert.equal(source.ways.length,59);
+ assert.equal(new Set(source.ways.map(way=>way.source_way_id)).size,59,'source ways are not duplicated');
+ assert.equal(new Set(source.ways.map(way=>way.street_key)).size,26,'ways and segments do not inflate identities');
+ assert.ok(source.ways.every(way=>way.source_url===`https://www.openstreetmap.org/way/${way.source_way_id}`));
+ assert.ok(source.ways.every(way=>way.source_timestamp&&way.version>0&&way.geometry.length>=2));
+ const evidence=readFileSync('docs/street-atlas/v19-london-holds.csv','utf8').trim().split('\n').slice(1);
+ assert.equal(evidence.length,59);
+ const reasons={
+  grade_separated_or_covered_way:6,
+  pedestrian_area_polygon:8,
+  steps_require_elevation_model:1,
+  scene_collision_hold:7,
+  covered_or_building_passage:4,
+ };
+ const keys=new Set(evidence.map(row=>row.split(',')[0]));
+ assert.equal(keys.size,26);
+ for(const [reason,count] of Object.entries(reasons))
+  assert.equal(new Set(evidence.filter(row=>row.includes(`,${reason},`)).map(row=>row.split(',')[0])).size,count,reason);
+ const inventory=readFileSync('docs/street-atlas/ldn.csv','utf8').trim().split('\n').slice(1);
+ for(const key of keys){
+  const row=inventory.find(item=>item.startsWith(key+','));
+  assert.ok(row,key+' remains in the deduplicated inventory');
+  assert.doesNotMatch(row,/street-like centerline/,key+' has an exact hold reason');
+  assert.match(row,/current OSM source metadata and geometry reviewed 2026-12-23/,key);
+ }
+ const fetcher=readFileSync('tools/street-atlas/fetch-london-v19-source.mjs','utf8');
+ assert.match(fetcher,/await sleep\(750\)/,'OSM API reads are serialized and delayed');
+ assert.match(fetcher,/attempt <= 3/,'transient source failures retry');
+});
+
+test('Columbia Tiger Spirits stays clear of the source-mapped Melbourne Street lane', () => {
+ const city=CITYMOD.CITIES.como, shop=city.set.shops.find(item=>item.name==='TIGER SPIRITS');
+ const geo=C.makeGeodesic(city.anchor), p=geo.toMeters(shop.lat,shop.lon);
+ const segments=LOCAL_STREETS.localCityWays.como.filter(([,name])=>name==='MELBOURNE ST')
+   .flatMap(([,name,points])=>points.slice(1).map((b,i)=>[points[i],b]));
+ const distance=([a,b])=>{const A=geo.toMeters(a[1],a[0]),B=geo.toMeters(b[1],b[0]),dx=B.x-A.x,dz=B.z-A.z;
+   const t=Math.max(0,Math.min(1,((p.x-A.x)*dx+(p.z-A.z)*dz)/(dx*dx+dz*dz||1)));
+   return Math.hypot(p.x-A.x-t*dx,p.z-A.z-t*dz);};
+ assert.ok(Math.min(...segments.map(distance))>=11,'shop footprint plus street buffer must clear Melbourne Street');
+});
+
+test("Jefferson City Howard's Gas & Go stays clear of source-mapped streets", () => {
+ const city=CITYMOD.CITIES.jc, shop=city.set.shops.find(item=>item.name==="HOWARD'S GAS & GO");
+ const geo=C.makeGeodesic(city.anchor), p=geo.toMeters(shop.lat,shop.lon);
+ const segments=LOCAL_STREETS.localCityWays.jc.flatMap(([,name,points])=>
+   points.slice(1).map((b,i)=>[points[i],b,name]));
+ const distance=([a,b])=>{const A=geo.toMeters(a[1],a[0]),B=geo.toMeters(b[1],b[0]),dx=B.x-A.x,dz=B.z-A.z;
+   const t=Math.max(0,Math.min(1,((p.x-A.x)*dx+(p.z-A.z)*dz)/(dx*dx+dz*dz||1)));
+   return Math.hypot(p.x-A.x-t*dx,p.z-A.z-t*dz);};
+ assert.ok(Math.min(...segments.map(distance))>=11,'shop footprint plus street buffer must clear every local source street');
+});
+
+test('pointer-lock fallback absorbs a rejected compatibility retry', () => {
+ const source=readFileSync('axiom0-casino/floor/truth-ave.js','utf8');
+ const body=source.slice(source.indexOf('function lockMouse()'),source.indexOf('/* ---------- player settings'));
+ assert.match(body,/requestPointerLock\?\.\(\)\?\.catch\?\.\(\(\) => \{\}\)/);
+ assert.match(body,/pending\?\.catch\?\.\(fallback\)/);
+});
+
+test('Prospect static display coachwork uses finite bounded geometry and preserves garage slot identities', async () => {
+ const {COACH,coachShell,buildCoachwork,brickUV}=await floor('prospect-render.js');
+ const {CARS,WAREHOUSE}=await floor('prospect-core.js');
+ const THREE=await import(three);
+ assert.equal(CARS.length,WAREHOUSE.carSlots.length);
+ const brick=brickUV(new THREE.BoxGeometry(64,9,.5),64,9,.5);
+ const uv=brick.attributes.uv,n=brick.attributes.normal;
+ for(let i=0;i<uv.count;i++){
+   assert.ok(uv.getX(i)<=(Math.abs(n.getX(i))>.5?.5:64)/1.92+.0001);
+   assert.ok(uv.getY(i)<=(Math.abs(n.getY(i))>.5?.5:9)/1.28+.0001);
+ }
+ brick.dispose();
+ for(const [name,p] of Object.entries(COACH)){
+   const shell=coachShell(p),a=shell.attributes.position;
+   assert.ok(a.count>80,name);assert.ok(a.array.every(Number.isFinite));
+   assert.ok(shell.attributes.normal.array.every(Number.isFinite));
+   assert.ok(shell.index.array.every(i=>i<a.count));
+   const b=shell.boundingBox;assert.ok(b.min.y>=0 && b.min.z>=p.sections[0][0]-.001);
+   assert.ok(b.max.z<=p.sections.at(-1)[0]+.001);
+   for(const [z,r] of p.axles){
+     // At wheel centre the shoulder skirt must clear the tire.
+     const nearest=[];for(let i=0;i<a.count;i++)if(Math.abs(a.getZ(i)-z)<.0001)nearest.push(a.getY(i));
+     // Profile includes both wheel positions either as a section or an arch sample.
+     assert.ok(nearest.length>=10,name);assert.ok(Math.min(...nearest)>r*1.6,name);
+   }
+   shell.dispose();
+ }
+ for(const car of CARS){
+   const g=buildCoachwork(car),b=new THREE.Box3().setFromObject(g),size=b.getSize(new THREE.Vector3());
+   assert.ok(size.x>1.6&&size.x<2.55,car.id);assert.ok(size.z>4&&size.z<7.4,car.id);
+   assert.ok(size.y>1&&size.y<2.9,car.id);assert.ok(b.min.y>=-.001,car.id);
+   assert.ok(g.children.length<=10,car.id+' should batch draw meshes');
+   const low=buildCoachwork(car,{low:true});
+   const triangles=o=>o.children.reduce((n,m)=>n+m.geometry.index.count/3,0);
+   assert.ok(triangles(low)<triangles(g)*.8,car.id+' mobile geometry must cut triangles');
+   const lb=new THREE.Box3().setFromObject(low);assert.ok(lb.getSize(new THREE.Vector3()).distanceTo(size)<.06);
+   low.traverse(o=>{if(o.isMesh){o.geometry.dispose();o.material.dispose();}});
+   g.traverse(o=>{if(o.isMesh){assert.ok(o.geometry.attributes.position.array.every(Number.isFinite));assert.ok(o.geometry.attributes.normal.array.every(Number.isFinite));o.geometry.dispose();o.material.dispose();}});
+ }
+ assert.ok(readFileSync('deploy/build-casino.mjs','utf8').includes("'prospect-render.js'"));
+});
+
+test('offline supplemental TIGER streets in all three Missouri profiles share geometry with GPS and junctions', async () => {
+ const {localCityWays,streetKey} = await floor('local-city-streets.js');
+ const {KCMOStreetAtlasEngine} = await floor('truth-ave-atlas.js');
+ assert.equal(streetKey('West High Street'),'w high st');
+ for (const city of ['stl','como','jc']) {
+  const atlas=new KCMOStreetAtlasEngine({add(){}},{low:true});
+  atlas.geo=C.makeGeodesic(CITYMOD.CITIES[city].anchor);
+  atlas.addStreetSegment=(streetName,x1,z1,x2,z2,width,arterial)=>{
+   if (Math.hypot(x2-x1,z2-z1)>=1) atlas.roadSegments.push({streetName,x1,z1,x2,z2,width,arterial});
+  };
+  atlas._buildLocalSurfaceStreets(localCityWays[city]);
+  assert.ok(atlas.localStreetCount>100,city);
+  const [south,west,north,east]=CITYMOD.CITIES[city].osmBbox.split(',').map(Number);
+  for (const [id,name,points] of localCityWays[city]) {
+   assert.match(id,/^(?:osm:)?\d+$/);
+   assert.ok(atlas.localStreetKeys.has(streetKey(name)));
+   for (const [lon,lat] of points) assert.ok(lon>=west&&lon<=east&&lat>=south&&lat<=north,city+' '+name);
+  }
+  for (const r of atlas.roadSegments) {
+   assert.ok(r.localOSM&&!r.arterial);
+   const x=(r.x1+r.x2)/2,z=(r.z1+r.z2)/2;
+   const loc=atlas.getPlayerLocationTelemetry(x,z);
+   assert.equal(loc.street,r.streetName,city+' '+r.streetName);
+   assert.ok(atlas._onRoad(x-1,x+1,z-1,z+1));
+  }
+  assert.ok(atlas.localJunctions.length>0,city);
+  const j=atlas.localJunctions[0], loc=atlas.getPlayerLocationTelemetry(j.x,j.z);
+  assert.ok(j.names.has(loc.street));
+  assert.match(loc.cross,/ · 0 m$/);
+  const [,name,points]=localCityWays[city][0];
+  const [[lon1,lat1],[lon2,lat2]]=points;
+  const before=atlas.roadSegments.length, saved=globalThis.fetch;
+  try {
+   globalThis.fetch=async()=>({ok:true,json:async()=>({elements:[
+    {type:'node',id:1,lat:lat1,lon:lon1},{type:'node',id:2,lat:lat2,lon:lon2},
+    {type:'way',id:3,nodes:[1,2],tags:{name:name.toLowerCase().replace(/ st$/,' street'),highway:'residential'}},
+    {type:'way',id:4,nodes:[1,2],tags:{name:'Unmapped test road',highway:'residential'}}
+   ]})});
+   await assert.rejects(atlas._streamLiveOpenStreetMapData(),/too few buildings/);
+   assert.equal(atlas.roadSegments.length,before+1,'only the unmapped control is added');
+   assert.equal(atlas.roadSegments.at(-1).streetName,'Unmapped test road');
+  } finally { globalThis.fetch=saved; }
+ }
+});
+
+test('mapped Thames crossings use local source ways without a broad river opening', async () => {
+ const {sourceLondonCrossings,sourceDeckBoxes,clearDecks}=await floor('london-crossings.js');
+ const {KCMOStreetAtlasEngine}=await floor('truth-ave-atlas.js');
+ const a=new KCMOStreetAtlasEngine({add(){}},{low:true});
+ a.geo=C.makeGeodesic(CITYMOD.CITIES.ldn.anchor);
+ a.addStreetSegment=(streetName,x1,z1,x2,z2,width,arterial)=>a.roadSegments.push({streetName,x1,z1,x2,z2,width,arterial});
+ a._buildLondonStreets();
+ assert.equal(CITYMOD.CITIES.ldn.arterials.some(r=>r.name.includes('WATERLOO BRIDGE')),false);
+ assert.deepEqual(CITYMOD.CITIES.ldn.arterials.filter(r=>r.sourceReplaced).map(r=>r.name),['WESTMINSTER BRIDGE RD','LONDON BRIDGE · KING WILLIAM ST','GREAT TOWER ST · TOWER HILL']);
+ for(const names of [['BLACKFRIARS BRIDGE','BLACKFRIARS ROAD'],['LONDON BRIDGE','KING WILLIAM STREET'],['WESTMINSTER BRIDGE','BRIDGE STREET']]) assert.ok(a.localJunctions.some(j=>names.every(n=>j.names.has(n))),names.join('/'));
+ assert.equal(new Set(sourceLondonCrossings.map(r=>r[0])).size,sourceLondonCrossings.length);
+ const names=new Set(sourceLondonCrossings.map(r=>r[1]));
+ assert.deepEqual([...names].sort(),["BLACKFRIARS BRIDGE","BLACKFRIARS ROAD","BOROUGH HIGH STREET","BRIDGE STREET","KING WILLIAM STREET","LANCASTER PLACE","LONDON BRIDGE","NEW BRIDGE STREET","QUEEN STREET PLACE","SOUTHWARK BRIDGE","SOUTHWARK BRIDGE ROAD","TOWER BRIDGE","TOWER BRIDGE APPROACH","TOWER BRIDGE ROAD","WATERLOO BRIDGE","WESTMINSTER BRIDGE","WESTMINSTER BRIDGE ROAD"]);
+ for(const [,name,width,points] of sourceLondonCrossings) {
+  for(let i=1;i<points.length;i++) {
+   const p=a.latLonToMeters(points[i-1][1],points[i-1][0]),q=a.latLonToMeters(points[i][1],points[i][0]);
+   if(Math.hypot(q.x-p.x,q.z-p.z)<1) continue;
+   const x=(p.x+q.x)/2,z=(p.z+q.z)/2,loc=a.getPlayerLocationTelemetry(x,z);
+   assert.equal(loc.street,name);
+   assert.ok(a._onRoad(x-.5,x+.5,z-.5,z+.5));
+   const cuts=sourceDeckBoxes(p,q,width,name);
+   assert.ok(cuts.some(r=>x>=r.minX&&x<=r.maxX&&z>=r.minZ&&z<=r.maxZ));
+  }
+ }
+ const wall={minX:-90,maxX:90,minZ:-90,maxZ:90,maxY:6,tag:'RIVER_THAMES'};
+ const cuts=sourceDeckBoxes({x:-50,z:-50},{x:50,z:50},12,'WATERLOO BRIDGE');
+ const remainder=clearDecks(wall,cuts);
+ const blocked=(x,z)=>remainder.some(w=>x>w.minX&&x<w.maxX&&z>w.minZ&&z<w.maxZ);
+ for(let x=-45;x<=45;x+=2) assert.equal(blocked(x,x),false);
+ assert.ok(blocked(-40,40)&&blocked(40,-40),'non-crossing river stays solid');
+ assert.ok(remainder.every(r=>r.tag==='RIVER_THAMES'&&r.maxY===6));
+});
+
+
+test('source street sign index uses real centerlines, not combined profile labels', async () => {
+ const source=readFileSync('axiom0-casino/floor/truth-ave-atlas.js','utf8');
+ assert.match(source,/osmStatus === 'houses' && this\.liveCity && !this\.liveCity\.inMission\(x, z\)/,
+   'address-based signs hand off outside the KC mission but retain source signs inside it');
+ const {KCMOStreetAtlasEngine} = await floor('truth-ave-atlas.js');
+ const a=new KCMOStreetAtlasEngine({add(){}},{low:true});
+ a.roadSegments=[
+   {streetName:'TOWER HILL',x1:0,z1:0,x2:190,z2:40,width:9,localOSM:true},
+   {streetName:'GREAT TOWER STREET',x1:0,z1:40,x2:60,z2:90,width:9,localOSM:true},
+   {streetName:'GREAT TOWER ST · TOWER HILL',x1:0,z1:70,x2:190,z2:70,width:16,arterial:true},
+   {streetName:'Live Named Street',x1:50,z1:90,x2:70,z2:100,width:9,namedLiveSource:true}
+ ];
+ a._buildStreetSignIndex();
+ const signs=[...a.streetSignCells.values()].flatMap(c=>[...c.values()]);
+ assert.deepEqual([...new Set(signs.map(c=>c.name))].sort(),['GREAT TOWER STREET','LIVE NAMED STREET','TOWER HILL']);
+ for(const p of signs) {
+   const r=a.roadSegments.find(r=>r.streetName.toUpperCase()===p.name);
+   const dx=r.x2-r.x1,dz=r.z2-r.z1;
+   assert.ok(Math.abs((p.x-r.x1)*dz-(p.z-r.z1)*dx)<1e-8);
+ }
+ assert.equal(a.streetSignPool.length,0,'textures allocated only when near the player');
+});
+test('Start Yo Diesel installs as its own app and its offline worker stays inside its own page', async () => {
+ const fs = await import('node:fs'), F = 'axiom0-casino/floor/', m = JSON.parse(fs.readFileSync(F + 'diesel.webmanifest', 'utf8')), sw = fs.readFileSync(F + 'diesel-sw.js', 'utf8');
+ assert.equal(m.scope, '/casino-floor/diesel.html'); assert.equal(m.start_url, m.scope);
+ for (const i of m.icons) { const b = fs.readFileSync(F + i.src.split('/').pop()); assert.equal(`${b.readUInt32BE(16)}x${b.readUInt32BE(20)}`, i.sizes); }
+ assert.ok(m.icons.some((i) => i.purpose === 'maskable')); assert.match(fs.readFileSync(F + 'diesel-pwa.js', 'utf8'), /scope: '\/casino-floor\/diesel\.html'/);
+ assert.match(sw, /startsWith\('diesel-'\)/); assert.doesNotMatch(sw, /axiom-shell/);
+});
+
+test('store editions: own app identity, no storefronts, songs or casino doors, and one-tap reporting', async () => {
+ const { STORE_PAGES, manifestFor } = await import('./deploy/store-pages.mjs'), F = 'axiom0-casino/floor/', read = (f) => readFileSync(F + f, 'utf8');
+ assert.equal(new Set(STORE_PAGES.map((g) => manifestFor(g).id)).size, 2);
+ for (const g of STORE_PAGES) {
+  const m = manifestFor(g); assert.equal(m.scope, m.start_url); assert.equal(sitePagePolicy(m.scope), sitePagePolicy('/casino-floor/truth-ave.html'));
+  for (const i of m.icons) { const b = readFileSync(F + i.src.split('/').pop()); assert.equal(`${b.readUInt32BE(16)}x${b.readUInt32BE(20)}`, i.sizes); }
+ }
+ const html = read('truth-ave.html'); for (const a of html.match(/<a [^>]*casino-floor\/#[^>]*>/g)) assert.match(a, /web-only/);
+ assert.match(read('kc-kit.js'), /STORE && piece === 'storefronts'/); assert.match(read('truth-ave-radio.js'), /if \(STORE\)/);
+ const R = await floor('bb-report.js'), u = new URL(R.reportLink({ game: 'Truth Ave', who: 'Bad & Co', lines: ['a', 'b', 'c', 'd', 'e', 'f\nBcc: x'] }));
+ assert.equal(u.protocol + u.pathname, 'mailto:therealhowardrice@gmail.com'); assert.deepEqual([...u.searchParams.keys()], ['subject', 'body']); assert.ok(u.searchParams.get('body').includes('Bad & Co')); assert.ok(!u.searchParams.get('body').includes('> a\r'));
+ const P = await import('./src/site-assets.ts'); assert.ok(P.sitePagePolicy('/casino-floor/truth-ave-store-ldn.html'));
+ assert.match(read('phone-hud.js'), /-store/); assert.doesNotMatch(read('game-sw.js'), /axiom-shell/);
+});
+test('On-screen text: every werewolf city shares one HUD layout, and street talk never covers it', async () => {
+ const { readFileSync: read } = await import('node:fs'), F = 'axiom0-casino/floor/', css = read(F + 'truth-ave.css', 'utf8'), js = read(F + 'truth-ave.js', 'utf8'), wolf = read(F + 'london-nightmare.js', 'utf8');
+ assert.match(js, /if \(CITY\.werewolf\) document\.body\.dataset\.wolf = ''/); assert.match(js, /if \(!CITY\.werewolf && CITY\.id !== 'kc'\)/, 'only one script places COMMS');
+ assert.ok(!css.includes('[data-city="ldn"]'), 'layout rules reach the whole tour, not London alone');
+ assert.match(wolf, /q\('body > \.sync-sub'\); if \(talk\) msgs\.append\(talk\)/); assert.match(css, /#ldn-msgs > \.sync-sub \{ position: static/);
+ assert.match(css, /body\.ph-on #talk-btn \{ left: 8px; right: auto/, 'the phone talk button stays off the action buttons');
+});
+
+test('River Run look: the drawn river meets the banks, trees stay off the water, the hull floats', async () => {
+ const fs = await import('node:fs'), src = fs.readFileSync('axiom0-casino/floor/river-look.js', 'utf8'), boat = fs.readFileSync('axiom0-casino/floor/river-boat.js', 'utf8'), game = fs.readFileSync('axiom0-casino/floor/riverboat.js', 'utf8'), build = fs.readFileSync('deploy/build-casino.mjs', 'utf8');
+ assert.match(build, /'river-look\.js'/); assert.match(build, /'river-boat\.js'/);
+ assert.ok(!/Math\.random\(/.test(src + boat), 'the look never takes a number from the game');
+ assert.match(game, /params\.get\('kit'\) !== 'off' && params\.get\('quality'\) !== 'low'\) try \{ look = createRiverLook/, 'low quality keeps the plain look');
+ for (const n of ["i70-season.js", "i70-trees.js", "river-captain.js", "river-howard.js", "river-helmsman.js", "river-boat.js", "river-traffic.js", "river-towns.js"]) { await floor(n); assert.ok(build.includes(`'${n}'`), n); assert.ok(!/Math\.random\(/.test(fs.readFileSync('axiom0-casino/floor/' + n, 'utf8')), n); }
+ const L = await floor('river-look.js'), B = await import(pathToFileURL(join(dir, 'river-boat.mjs')).href), towns = [{ s: 5000, sd: 1, marina: true }];
+ for (let s = 0; s < 20000; s += 7) for (const sd of [-1, 1]) { const w = L.shoreline(s, sd, towns); assert.ok(w > 155 && w < 170, 'the water reaches at least to where the game stops the boat, give or take the marina docks'); if (Math.abs(s - 5000) > 260 || sd < 0) assert.ok(w > 158); }
+ for (const small of [false, true]) { const S = L.sections(100000, 490000, small); assert.ok(S.every((v, i) => !i || v > S[i - 1]), 'in order'); assert.ok(S[0] < 100000 - 8000 && S.at(-1) > 100000 + 8000 && S.length < 420, 'reaches the horizon cheaply'); assert.ok(L.sections(0, 490000, small)[0] === 0 && L.sections(489999, 490000, small).at(-1) === 489999, 'never runs past the ends');
+  const W = L.woods(100000, 490000, { small }); assert.ok(W.length > 200 && W.length < (small ? 2600 : 6400), 'fits the pools (one for each kind of tree): ' + W.length); assert.ok(W.every((t) => Math.abs(t.lat) > 172), 'no tree stands in the water'); assert.deepEqual(L.woods(100000, 490000, { small }), W, 'the same trees every time');
+  assert.ok(!L.woods(100000, 490000, { small, bluff: () => true }).some((t) => Math.abs(t.lat) > 212), 'none inside a bluff'); }
+ let last = 9; for (let z = B.HULL.aft; z <= B.HULL.bow; z += 0.25) { const s = B.station(z); assert.ok(s.keelY <= s.chineY && s.chineY < s.sheerY && s.chineW <= s.sheerW + 0.01, 'a real hull section at ' + z); if (z > 0) assert.ok(s.sheerW <= last + 1e-9, 'narrows to the bow'); last = s.sheerW; }
+ assert.ok(B.station(0).keelY < -0.4 && B.station(0).sheerY > 0.8, 'the keel is under water and the side is above it');
+ // the game stops the boat within 70 m along and 14 m across a tow, and 4.5 m of a log: what is drawn stays inside that, centred, and fills it
+ const T = await import(pathToFileURL(join(dir, 'river-traffic.mjs')).href), box = (m) => [0, 1, 2].map((k) => { let lo = 1e9, hi = -1e9; for (let i = k; i < m.p.length; i += 3) { lo = Math.min(lo, m.p[i]); hi = Math.max(hi, m.p[i]); } return [lo, hi]; });
+ assert.match(game, /< 70 && Math\.abs\([^)]*\) < 14/, 'the tow hazard is where the picture expects it');
+ for (const near of [true, false]) for (const k of [0, 1, 2]) { const [x, , z] = box(T.buildTow(k, near)); assert.ok(x[0] > -14 && x[1] < 14 && z[0] > -70 && z[1] < 70, 'inside the hazard'); assert.ok(x[1] - x[0] > 23 && z[1] - z[0] > 120 && Math.abs(x[0] + x[1]) < 1.5 && Math.abs(z[0] + z[1]) < 6, 'fills it, centred ' + [x, z]); }
+ for (const small of [true, false]) { const [x, , z] = box(T.buildLog(small)); assert.ok(x[0] > -5 && x[1] < 5 && x[1] - x[0] > 8.5 && Math.abs(z[0]) < 2.2 && Math.abs(z[1]) < 2.2, 'the log is its nine metres ' + [x, z]); }
+});
+
+test('River Run helmsmen: palms stay on the rim, feet stay put, the head never whips round', async () => {
+ const THREE = await import(three), at = (n) => import(pathToFileURL(join(dir, n)).href); for (const n of ['river-captain.js', 'river-howard.js', 'river-helmsman.js']) await floor(n);
+ const { createCaptain, createHelmsman, unpack } = await at('river-helmsman.mjs'), howard = (await at('river-howard.mjs')).default, wheel = new THREE.Object3D(), size = 1.9 / 1.8 / 1.25;
+ const make = [() => createCaptain({ THREE, floor: 0.55, wheel }), () => createHelmsman({ THREE, data: unpack(howard), joints: howard.joints, at: [0, 0.65, 0.47], size, floor: 0.55, wheel, name: 'h', seed: 2.3 })];
+ for (const calm of [false, true]) for (const one of make) { const m = one(); let last = null, sway = [9, -9], turned = [9, -9];
+  for (let i = 0; i < 1800; i++) { const t = i / 30, k = Math.floor(i / 90); m.update(1 / 30, t, { steer: [0, 1, -1, 0.4][k % 4], v: [0, 12, 30][k % 3], push: [1, -1, 0][k % 3], roll: Math.sin(t) * 0.2, pitch: Math.sin(t * 0.7) * 0.12, look: [1, -1, 0][Math.floor(i / 50) % 3], calm });
+   const e = m.error(), h = m.state.look; assert.ok(Math.max(...e.hands) < 1e-3, 'palms on the rim ' + e.hands); assert.ok(Math.max(...e.feet) < 1e-3, 'feet on their spots ' + e.feet); assert.ok(m.short.L < 1e-3 && m.short.R < 1e-3, 'arms reach'); assert.ok(Math.abs(wheel.rotation.z + m.state.wheel) < 1e-9, 'the wheel turns with the hands');
+   if (last !== null) assert.ok(Math.abs(h - last) <= 0.0801, 'no whip'); last = h; if (k % 4 === 0) { sway[0] = Math.min(sway[0], m.bones.hips.position.x); sway[1] = Math.max(sway[1], m.bones.hips.position.x); } turned[0] = Math.min(turned[0], wheel.rotation.z); turned[1] = Math.max(turned[1], wheel.rotation.z); }
+  assert.ok(turned[0] < -0.7 && turned[1] > 0.7, 'both ways'); assert.ok(sway[1] - sway[0] > (calm ? 0 : 0.01), 'he shifts his weight');
+  // far down the river the bones are still measured from the body, so rounding cannot open its skin
+  const far = one(), root = new THREE.Group(); root.add(far.mesh); const sk = far.mesh.skeleton; root.updateMatrixWorld(true); sk.update(); const here = sk.boneMatrices.slice(); root.position.set(431234.5, 0, -187654.25); root.updateMatrixWorld(true); sk.update(); assert.ok(sk.boneMatrices.every((v, i) => Math.abs(v - here[i]) < 1e-5), 'the same body at the far end of the river'); }
+});
+
+test('Prospect objectives match the reviewed Kansas City shared vertices', async () => {
+ const { STREET_JOBS } = await floor('prospect-core.js');
+ const { tileAt, onGrid, inCore } = await floor('kc-grid.js');
+ const evidence = JSON.parse(readFileSync('docs/street-atlas/sources/kc-prospect-v25-tiger2026.json', 'utf8'));
+ assert.equal(evidence.corrections.length, 5);
+ const jobs = { '001': 'ep001-last-intake', '006': 'ep006-uncovered' };
+ for (const row of evidence.corrections) {
+   const job = STREET_JOBS.find(job => job.id === jobs[row.file.slice(8, 11)]);
+   const stop = job.steps.find(step => step.label === row.correctedLabel);
+   assert.deepEqual([stop.lon, stop.lat], row.point);
+   assert.ok(row.offsetM > 22, 'old objective radius did not reach the source vertex');
+   const tile = tileAt(stop.lat, stop.lon);
+   assert.ok(onGrid(tile.c, tile.r) && !inCore(tile.c, tile.r), 'uses the streamed road source');
+   assert.equal(new Set(row.ways.map(way => way.linearId)).size, 2);
+   for (const way of row.ways) assert.ok(way.coordinates.some(([x, y]) => x === stop.lon && y === stop.lat));
+ }
 });

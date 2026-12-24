@@ -1,0 +1,420 @@
+{
+ "problems": [],
+ "cost": {
+  "desktop": {
+   "before": {
+    "poses": {
+     "start": [
+      104,
+      944828
+     ],
+     "cruise": [
+      119,
+      944972
+     ],
+     "fast": [
+      109,
+      943648
+     ],
+     "turn": [
+      41,
+      946314
+     ],
+     "bank": [
+      124,
+      945112
+     ],
+     "helmbank": [
+      114,
+      946476
+     ],
+     "marina": [
+      106,
+      947490
+     ],
+     "bend": [
+      115,
+      948482
+     ],
+     "high": [
+      123,
+      945084
+     ],
+     "side": [
+      127,
+      947888
+     ],
+     "arch": [
+      85,
+      948406
+     ]
+    },
+    "mean": [
+     106,
+     946245
+    ],
+    "kit": null
+   },
+   "after": {
+    "poses": {
+     "start": [
+      87,
+      46662
+     ],
+     "cruise": [
+      102,
+      67914
+     ],
+     "fast": [
+      102,
+      67914
+     ],
+     "turn": [
+      22,
+      67412
+     ],
+     "bank": [
+      109,
+      118812
+     ],
+     "helmbank": [
+      108,
+      113054
+     ],
+     "marina": [
+      89,
+      76340
+     ],
+     "bend": [
+      96,
+      85296
+     ],
+     "high": [
+      106,
+      68026
+     ],
+     "side": [
+      108,
+      68082
+     ],
+     "arch": [
+      65,
+      67148
+     ]
+    },
+    "mean": [
+     90,
+     76969
+    ],
+    "kit": {
+     "buildMs": 343,
+     "triangles": {
+      "boat": 7849
+     },
+     "season": "winter"
+    }
+   }
+  },
+  "phone": {
+   "before": {
+    "poses": {
+     "start": [
+      102,
+      944804
+     ],
+     "cruise": [
+      119,
+      944972
+     ],
+     "fast": [
+      109,
+      943648
+     ],
+     "turn": [
+      39,
+      943566
+     ],
+     "bank": [
+      26,
+      942186
+     ],
+     "helmbank": [
+      30,
+      944958
+     ],
+     "marina": [
+      106,
+      947490
+     ],
+     "bend": [
+      46,
+      946666
+     ],
+     "high": [
+      122,
+      945056
+     ],
+     "side": [
+      24,
+      942142
+     ],
+     "arch": [
+      67,
+      948190
+     ]
+    },
+    "mean": [
+     72,
+     944880
+    ],
+    "kit": null
+   },
+   "after": {
+    "poses": {
+     "start": [
+      83,
+      32038
+     ],
+     "cruise": [
+      102,
+      45726
+     ],
+     "fast": [
+      102,
+      45726
+     ],
+     "turn": [
+      22,
+      43952
+     ],
+     "bank": [
+      19,
+      44576
+     ],
+     "helmbank": [
+      21,
+      44608
+     ],
+     "marina": [
+      86,
+      44164
+     ],
+     "bend": [
+      28,
+      46088
+     ],
+     "high": [
+      105,
+      45810
+     ],
+     "side": [
+      19,
+      43852
+     ],
+     "arch": [
+      47,
+      44400
+     ]
+    },
+    "mean": [
+     58,
+     43722
+    ],
+    "kit": {
+     "buildMs": 305,
+     "triangles": {
+      "boat": 7005
+     },
+     "season": "winter"
+    }
+   }
+  },
+  "low": {
+   "before": {
+    "poses": {
+     "start": [
+      104,
+      944828
+     ],
+     "cruise": [
+      119,
+      944972
+     ],
+     "fast": [
+      109,
+      943648
+     ],
+     "turn": [
+      41,
+      946314
+     ],
+     "bank": [
+      124,
+      945112
+     ],
+     "helmbank": [
+      114,
+      946476
+     ],
+     "marina": [
+      106,
+      947490
+     ],
+     "bend": [
+      115,
+      948482
+     ],
+     "high": [
+      123,
+      945084
+     ],
+     "side": [
+      127,
+      947888
+     ],
+     "arch": [
+      85,
+      948406
+     ]
+    },
+    "mean": [
+     106,
+     946245
+    ],
+    "kit": null
+   },
+   "after": {
+    "poses": {
+     "start": [
+      104,
+      944828
+     ],
+     "cruise": [
+      119,
+      944972
+     ],
+     "fast": [
+      109,
+      943648
+     ],
+     "turn": [
+      41,
+      946314
+     ],
+     "bank": [
+      124,
+      945112
+     ],
+     "helmbank": [
+      114,
+      946476
+     ],
+     "marina": [
+      106,
+      947490
+     ],
+     "bend": [
+      115,
+      948482
+     ],
+     "high": [
+      123,
+      945084
+     ],
+     "side": [
+      127,
+      947888
+     ],
+     "arch": [
+      85,
+      948406
+     ]
+    },
+    "mean": [
+     106,
+     946245
+    ],
+    "kit": null
+   }
+  }
+ },
+ "off": {
+  "low": {
+   "same": true,
+   "before": {
+    "h": 3425161331,
+    "sum": 682488030,
+    "look": false
+   },
+   "after": {
+    "h": 3425161331,
+    "sum": 682488030,
+    "look": false
+   }
+  },
+  "kit off": {
+   "same": true,
+   "before": {
+    "h": 3358322245,
+    "sum": 608100312,
+    "look": false
+   },
+   "after": {
+    "h": 3358322245,
+    "sum": 608100312,
+    "look": false
+   }
+  },
+  "build fails": {
+   "same": true,
+   "before": {
+    "h": 3425161331,
+    "sum": 682488030,
+    "look": false
+   },
+   "after": {
+    "h": 3425161331,
+    "sum": 682488030,
+    "look": false
+   }
+  },
+  "fails at the end": {
+   "same": true,
+   "before": {
+    "h": 3425161331,
+    "sum": 682488030,
+    "look": false
+   },
+   "after": {
+    "h": 3425161331,
+    "sum": 682488030,
+    "look": false
+   }
+  }
+ },
+ "input": {
+  "keyboard": {
+   "metres": 2.5,
+   "turned": 0.043
+  },
+  "touch": {
+   "metres": 12.5,
+   "turned": 0.257
+  }
+ },
+ "play": {
+  "frames": 4500,
+  "samples": 450,
+  "firstDifference": -1,
+  "metres": 4299,
+  "costs": [
+   "Hit a wing dike — new props and a lower unit: −$3,800",
+   "Ran up on a sandbar — towed off: −$950",
+   "Hit a drift log — bent prop: −$1,900",
+   "Collided with a barge tow — hull repair: −$7,500",
+   "Water Patrol: wake in the Lexington no-wake zone: −$500"
+  ],
+  "howardFrames": 1500,
+  "sameRandomAfter": true
+ }
+}

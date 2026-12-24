@@ -1,0 +1,9 @@
+{
+  // In the Margin's own Worker: static files only. Deployed by .github/workflows/in-the-margin.yml.
+  "name": "in-the-margin",
+  "account_id": "08a6539d9f96ae1c5bbf9873f716310b",
+  "compatibility_date": "2025-09-01",
+  "workers_dev": false,
+  "routes": [{ "pattern": "inthemargin.bluebackgaming.com", "custom_domain": true }],
+  "assets": { "directory": "./game", "html_handling": "auto-trailing-slash", "not_found_handling": "404-page" }
+}

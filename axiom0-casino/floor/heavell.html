@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HEAVELL: The Veil | Blueback Gaming</title>
+<meta name="description" content="A box on the table, a door that was locked, and a wish that somebody else pays for. HEAVELL, a first-person supernatural saga by Howard Rice.">
+<link rel="stylesheet" href="./walk-kit.css"><link rel="stylesheet" href="./heavell.css">
+</head>
+<body>
+<canvas id="view" aria-label="HEAVELL, 3D view"></canvas><div id="sting"></div><div id="veil"></div>
+<div id="play" hidden>
+<div id="goal"><small id="where"></small><b id="goal-t" role="status"></b></div>
+<i id="dot" aria-hidden="true"></i><div id="mark" aria-hidden="true"><i></i><span></span></div>
+<div id="king" hidden><b>Satan</b><div><u></u></div></div><p id="near"></p><p id="tempo" aria-hidden="true"></p>
+<div id="hp" role="img" aria-label="Health"><u></u></div><div id="blood" role="img" aria-label="Blood charge"><u></u></div>
+<div id="tools"><button id="book">Ledger</button><button id="pause">Pause</button></div>
+<div id="stick" aria-hidden="true"><i></i></div>
+<div id="btns"><button data-b="use">USE</button><button data-b="edge">EDGE</button><button data-b="roll">DODGE</button><button data-b="jump">JUMP</button><button data-b="guard">PARRY</button><button data-b="fire">CUT</button></div>
+</div>
+<p id="cue" role="status"></p><p id="cap" role="status"></p>
+<section id="menu"><h1>HEAVELL</h1><h2>Game One: The Veil</h2>
+<p>A box on the table. A door that was locked. A carved man with three open hands, and a wish that somebody else pays for.</p>
+<div class="row"><button id="go" class="go">Open the box</button><button id="sound" aria-pressed="true">Sound on</button><a class="b" href="/causeway">Causeway</a></div>
+<ol id="chapters"></ol>
+<p class="row"><button id="nave">The Obsidian Nave: twelve Wardens, then him</button><button id="sea">The Sea of Glass: a first look at Game Three</button><button id="scales">The Weigh-In: how it all ends</button></p>
+<details><summary>Controls</summary><dl><dt>WASD, mouse</dt><dd>Move and look</dd><dt>Space</dt><dd>Jump, climb a ledge, vault a low wall</dd><dt>Click or F</dt><dd>Cut. Four in a row, the last goes all the way round</dd><dt>Right click or Q</dt><dd>Parry. Shots go back; a Warden is left open</dd><dt>R</dt><dd>Blood-Edge. It’s stronger, and it’s written down</dd><dt>E</dt><dd>Use, take, talk. In the Nave, grapple to a gold ring</dd><dt>Shift</dt><dd>Dodge. With blood to spend, a shadow step</dd><dt>C</dt><dd>Slide when you’re running</dd><dt>L</dt><dd>The Soul Ledger</dd><dt>Esc</dt><dd>Pause</dd></dl></details>
+<p class="fine">Horror and fantasy violence. Your ledger is kept on this device. Story by Howard Rice. <a href="/privacy/heavell">Privacy</a></p></section>
+<section id="ask" class="card low" hidden aria-live="polite"><p id="ask-t"></p><div id="picks"></div></section>
+<section id="page" hidden aria-label="The Soul Ledger"><h2>The Soul Ledger</h2><ol id="entries"></ol><p id="weigh"></p><button id="shut">Close it</button></section>
+<section id="stop" class="card mid" hidden><h2>Paused</h2><p id="stop-t"></p><div class="row"><button id="resume" class="go">Go on</button><button id="again">Restart chapter</button><button id="quit">Leave the chapter</button><button id="sound2">Sound on</button></div></section>
+<section id="end" class="card mid" hidden><h2 id="end-t"></h2><p id="end-b"></p><div class="row"><button id="next" class="go">Next chapter</button><button id="read">Read the ledger</button><button id="list">Chapters</button></div></section>
+<section id="book36" hidden aria-label="The Weigh-In"></section>
+<script type="module" src="./heavell.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+# Every game narrated: records any line that is new or changed, on ten machines at once. See deploy/narrate-lines.mjs.
+name: Voice worker
+on:
+  schedule:
+    - cron: '23 9 * * *'   # 3:23 AM Central
+  workflow_dispatch:
+  push:
+    branches: [voices]     # record there first, so nothing goes live half voiced
+permissions:
+  contents: write
+concurrency: voice-worker-${{ github.ref_name }}
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        share: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ github.ref_name }}' }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm i --no-save --no-package-lock --ignore-scripts acorn@8 && node deploy/narrate-lines.mjs > /tmp/plan.json
+      - uses: actions/cache@v4
+        with: { path: /tmp/kk, key: kokoro-v1.0 }
+      - name: The voices (Kokoro 82M, Apache 2.0)
+        run: |
+          mkdir -p /tmp/kk && cd /tmp/kk
+          for f in kokoro-v1.0.onnx voices-v1.0.bin; do [ -s $f ] || curl -fsSL --retry 4 -o $f https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/$f; done
+          sudo apt-get install -y -qq ffmpeg >/dev/null 2>&1 || true
+          pip install --quiet kokoro-onnx soundfile praat-parselmouth
+      - run: python3 deploy/voice-worker.py /tmp/plan.json /tmp/kk /tmp/out ${{ matrix.share }}/10
+        env: { SECONDS_MAX: '4500' }
+      - uses: actions/upload-artifact@v4
+        if: always()   # keep what was recorded even when a line fails
+        with: { name: 'voices-${{ matrix.share }}', path: /tmp/out, if-no-files-found: ignore, retention-days: 2 }
+  save:
+    needs: record
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: '${{ github.ref_name }}' }
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: npm i --no-save --no-package-lock --ignore-scripts acorn@8 && node deploy/narrate-lines.mjs > /tmp/plan.json
+      - uses: actions/download-artifact@v4
+        with: { pattern: voices-*, path: /tmp/got, merge-multiple: true }
+        continue-on-error: true
+      - run: mkdir -p /tmp/got && python3 deploy/voice-worker.py /tmp/plan.json --gather /tmp/got
+      - name: Save the recordings (voice folders only)
+        run: |
+          git add axiom0-casino/floor/*-voice axiom0-casino/floor/said.json deploy/voice-state.json
+          git diff --cached --quiet && exit 0
+          git config user.name "Howard Rice"
+          git config user.email "therealstablegenius@users.noreply.github.com"
+          git commit -qm "Voice worker: new recordings"
+          for i in 1 2 3; do git pull -q --rebase origin "$GITHUB_REF_NAME" && git push -q origin "HEAD:$GITHUB_REF_NAME" && exit 0; sleep 10; done
+          exit 1

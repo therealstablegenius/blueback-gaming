@@ -6,6 +6,7 @@
 <title>KANSAS CITY: TRUTH AVE RELAY // BLUEBACK 3D ENGINE</title>
 <meta name="description" content="Kansas City: Truth Ave Relay — a first-person 3D chase through real Kansas City streets inside Blueback Gaming. Complete 8 tasks to open Truth Ave, a 9th to keep your soul.">
 <link rel="stylesheet" href="truth-ave.css">
+<link rel="stylesheet" href="phone-hud.css"><link rel="stylesheet" href="kc-honk.css">
 </head>
 <body data-phase="intro">
 
@@ -53,14 +54,14 @@
     <button type="button" class="btn btn-secondary" id="btn-howard">PLAY AS HOWARD · 300 AFK · 15-MIN HUNT</button>
     <button type="button" class="btn btn-secondary" id="btn-play-intro-audio">PREVIEW OPENING AUDIO</button>
     <button type="button" class="btn btn-secondary" id="btn-settings-intro">SETTINGS · CONTROLS</button>
-    <a class="btn btn-secondary" href="/casino-floor/#/walk">← BACK TO THE ORACLE 3D</a>
+    <a class="btn btn-secondary web-only" href="/casino-floor/#/walk">← BACK TO THE ORACLE 3D</a>
   </div>
   <div class="mono fine" id="legal-line">By playing, you agree to the <a href="/casino-floor/truth-ave-terms.html">Terms of Service</a> and <a href="/casino-floor/truth-ave-privacy.html">Privacy Policy</a>.</div>
   <div class="mono load-status" id="load-status" role="status">Loading the KCMO street atlas…</div>
   <div class="mono controls-line">
     CONTROLS: WASD / Arrows Move | MOUSE Look (click to lock) | SHIFT Sprint (forward) | SPACE Jump / Wall-kick | C or CTRL Crouch (while sprinting = slide) | Q or RIGHT-CLICK Grapple | E Interact/Hash/Rescue | V Steal / exit a car | H Medkit | F Decoy beacon | G Blackbody jammer | CLICK Fire | RIGHT-CLICK Aim (grapple when bare-handed) | 1–9, 0 Weapons · wheel cycles · ` holster | Y/U/I Attachments | N Gunsmith | Z cook+throw frag | K EMP | J Stim | L Barricade | M Recon dart | KCPD: carjacking, gunfire and explosions raise your wanted level — break line of sight to lose them | R Reload | X Kerr cloak | T Thumper | B AfroKoin Store | P / ESC Pause
   </div>
-  <div class="mono fine">Streets, buildings and businesses: © OpenStreetMap contributors (when the live map loads). Weather: Open-Meteo.</div>
+  <div class="mono fine" id="kc-credit">Streets, buildings and businesses: © OpenStreetMap contributors (when the live map loads). Weather: National Weather Service and Open-Meteo.</div>
   <div class="mono fine">AfroKoin (AFK) here are Blueback demo credits — earned by running, nonredeemable, no real money. Your runner and the city stay on this device.</div>
 </div>
 
@@ -97,26 +98,32 @@
     <h2 class="gold">RUN PAUSED</h2>
     <p class="mono" id="pause-stats"></p>
     <div id="highway" class="highway" data-real aria-label="Hit I-70 to another city"></div>
+    <section id="kc-go" class="kc-go" hidden aria-label="Kansas City districts"></section>
     <div id="live-feeds" class="live-feeds" data-real></div>
     <div class="pause-actions">
       <button type="button" class="btn" id="btn-resume">RESUME</button>
       <button type="button" class="btn btn-secondary" id="btn-restart">RESTART RUN</button>
       <button type="button" class="btn btn-secondary" id="btn-sound">SOUND: ON</button>
       <button type="button" class="btn btn-secondary" id="btn-voice">HOWARD'S VOICE: ON</button>
+      <label id="chat-wrap" class="mono" hidden>STREET TALK <input type="range" id="chat-level" min="0" max="3" value="2" aria-label="Street talk"> <span id="chat-val">NORMAL</span></label>
+      <label id="bass-wrap" class="mono">BASS <input type="range" id="bass-level" min="0" max="100" value="60" aria-label="Bass boost"> <span id="bass-val">60%</span></label>
+      <button type="button" class="btn btn-secondary" id="btn-clear-voice" aria-pressed="true">CLEAR VOICE: ON</button>
+      <p id="audio-note" class="mono audio-note">Software EQ + limiter. Not a hardware DAC.</p>
       <button type="button" class="btn btn-secondary" id="btn-radio-toggle">CAR RADIO: ON</button>
+      <button type="button" class="btn btn-secondary" id="btn-report">REPORT A PROBLEM OR AN AI REPLY</button>
       <button type="button" class="btn btn-secondary" id="btn-settings">SETTINGS · DIFFICULTY · CONTROLS · SUBTITLES</button>
-      <label class="mono radio-label" for="radio-links">CAR RADIO — paste YouTube links (one per line); cruising cars play them as they ride by</label>
+      <label class="mono radio-label web-only" for="radio-links">CAR RADIO — paste YouTube links (one per line); cruising cars play them as they ride by</label>
       <textarea id="radio-links" rows="3" spellcheck="false" placeholder="https://www.youtube.com/watch?v=…"></textarea>
       <button type="button" class="btn btn-secondary" id="btn-radio-save">SAVE RADIO LINKS</button>
       <label class="mono radio-label" for="radio-source">RADIO SOURCE</label>
       <select id="radio-source" class="mono">
-        <option value="auto">YouTube links (falls back to your files or the KC beat)</option>
+        <option class="web-only" value="auto">YouTube links (falls back to your files or the KC beat)</option>
         <option value="files">My own MP3 / WAV files</option>
         <option value="beat">Built-in KC beat</option>
       </select>
       <label class="btn btn-secondary file-btn">LOAD MY MP3s / WAVs<input type="file" id="radio-files" accept="audio/*" multiple></label>
       <span class="mono fine" id="radio-note"></span>
-      <a class="btn btn-secondary" href="/casino-floor/#/walk">STOP · BACK TO THE ORACLE 3D</a>
+      <a class="btn btn-secondary web-only" href="/casino-floor/#/walk">STOP · BACK TO THE ORACLE 3D</a>
     </div>
   </div>
 </div>
@@ -133,7 +140,7 @@
     <button type="button" class="btn" id="btn-run-again">RUN AGAIN</button>
     <button type="button" class="btn btn-secondary" id="btn-clip">EXPORT CLIP (9:16 VIDEO)</button>
     <button type="button" class="btn btn-secondary" id="btn-replay-ending">REPLAY ENDING AUDIO</button>
-    <a class="btn btn-secondary" href="/casino-floor/#/walk">BACK TO THE ORACLE 3D</a>
+    <a class="btn btn-secondary web-only" href="/casino-floor/#/walk">BACK TO THE ORACLE 3D</a>
   </div>
 </div>
 
@@ -145,11 +152,15 @@
       <div>CORRIDOR: <span id="hud-zone" class="gold">HOME SAFE HOUSE</span></div>
       <div>STREET: <span id="hud-street">—</span></div>
       <div>GPS: <span id="hud-gps">—</span></div>
+      <div class="dim" id="life-line"></div>
       <div>REACTOR: <span id="hud-kelvin" class="cyan">3200K IDLE</span></div>
       <div>AFROKOIN: <span id="hud-afk" class="gold">250 AFK</span> [Press B: Store]</div>
       <div>HOWARD DIST: <span id="hud-howard-dist" class="danger">-- m</span></div>
       <div>WEATHER: <span id="hud-weather">—</span></div>
       <div>GRID: <span id="hud-net" class="cyan">OFFLINE SOLO</span> · RUNNERS <span id="hud-runners">1</span></div>
+      <div id="kc-source" hidden>STREETS · US CENSUS TIGER/LINE 2025</div>
+      <div class="cyan" id="kc-cross" hidden></div>
+      <div class="gold" id="kc-address" hidden></div>
     </div>
     <div class="center-top">
       <div id="entity-alert" class="entity-alert mono" hidden>
@@ -216,6 +227,9 @@
 <div id="car-radio" aria-label="Car radio — now playing"></div>
 <div id="osm-credit" class="mono" hidden>Map data © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a></div>
 <div id="voice-caption" hidden></div>
+<div id="talk-hud" class="mono" hidden><span id="talk-state"></span><span id="talk-meter"><i id="talk-level"></i></span><span id="talk-src"></span></div>
+<form id="talk-form" hidden autocomplete="off"><input id="talk-text" type="text" maxlength="200" placeholder="Say something to the nearest pedestrian… (Enter to send, Esc to close)" aria-label="Say something to the street"></form>
+<button type="button" class="btn btn-secondary" id="talk-btn" hidden>HOLD TO TALK</button>
 <div id="event-toast" class="mono" hidden></div>
 <div id="glitch" aria-hidden="true"></div>
 <div id="flash" aria-hidden="true"></div>
@@ -289,5 +303,6 @@
 
 <script type="module" src="photo-art.js"></script>
 <script type="module" src="truth-ave.js"></script>
+<script type="module" src="phone-hud.js"></script>
 </body>
 </html>

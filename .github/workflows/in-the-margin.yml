@@ -1,0 +1,68 @@
+# The In the Margin worker. A machine plays the whole game before anything goes live, and plays the live game every day.
+# If the live game breaks it puts the last version that passed back up, and opens an issue.
+name: In the Margin
+on:
+  push:
+    branches: [main]
+    paths: ['in-the-margin/**', '.github/workflows/in-the-margin.yml']
+  schedule:
+    - cron: '17 11 * * *'   # 5:17 AM Central (6:17 in summer)
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency: in-the-margin
+jobs:
+  play:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      LIVE: https://inthemargin.bluebackgaming.com/
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: |
+          npm i --no-save --no-package-lock playwright@1 >/dev/null
+          npx playwright install --with-deps chromium >/dev/null
+      - name: Bring home files the game uses that only live on the site
+        run: |
+          cd in-the-margin/game; mkdir -p assets/narration
+          { echo assets/guru-portrait.webp; for n in $(grep -oE '"[a-z0-9-]+"' js/narration.js | tr -d '"' | sort -u); do echo "assets/narration/$n.mp3"; done; } | while read -r f; do [ -f "$f" ] || { curl -fsSL "${LIVE}$f" -o "$f" 2>/dev/null && file "$f" | grep -qiE 'web/p|audio|mpeg|ID3'; } || rm -f "$f"; done
+          git add assets; git diff --cached --quiet && exit 0
+          git config user.name "Howard Rice"; git config user.email "therealstablegenius@users.noreply.github.com"
+          git commit -m "In the Margin: keep its pictures and voices with the game"
+          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && exit 0; sleep 8; done; exit 1
+      - name: The rules
+        run: for t in in-the-margin/tests/*.test.mjs; do node "$t"; done
+      - name: Play this copy
+        run: node in-the-margin/tests/play.mjs shots-here
+      - name: Put it live
+        id: ship
+        if: github.event_name != 'schedule'
+        run: npx --yes wrangler@4 deploy --config in-the-margin/wrangler.jsonc
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          WRANGLER_SEND_METRICS: 'false'
+      - name: Play the live game
+        id: live
+        continue-on-error: true
+        run: sleep 20; URL="$LIVE" node in-the-margin/tests/play.mjs shots-live
+      - name: Broken? Put this tested copy back up and play it again
+        id: mend
+        if: steps.live.outcome == 'failure'
+        continue-on-error: true
+        run: npx --yes wrangler@4 deploy --config in-the-margin/wrangler.jsonc && sleep 30 && URL="$LIVE" node in-the-margin/tests/play.mjs shots-live
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          WRANGLER_SEND_METRICS: 'false'
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: margin-shots, path: 'shots-*/', if-no-files-found: ignore }
+      - name: Open, or close, the issue
+        if: always()
+        run: |
+          R=${{ github.repository }}; T="In the Margin isn't playing right"; N=$(gh issue list -R $R --state open --search "$T in:title" --json number --jq '.[0].number // empty' 2>/dev/null || true)
+          if [ "${{ job.status }}" = success ] && { [ "${{ steps.live.outcome }}" = success ] || [ "${{ steps.mend.outcome }}" = success ]; }; then [ -n "$N" ] && gh issue close $N -R $R --comment "It plays again. ${{ github.server_url }}/$R/actions/runs/${{ github.run_id }}"; exit 0; fi
+          { cat margin-report.md 2>/dev/null; echo; echo "${{ github.server_url }}/$R/actions/runs/${{ github.run_id }}"; } > b.md; if [ -n "$N" ]; then gh issue comment $N -R $R --body-file b.md; else gh issue create -R $R --title "$T" --body-file b.md; fi; exit 1

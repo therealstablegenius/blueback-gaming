@@ -19,6 +19,7 @@
  * pointer lock on desktop, drag + pad on phones). prefers-reduced-motion holds
  * ambient motion still. Points in the data hunt are practice points only.
  */
+import { place } from './bb-campaign.js';
 import * as THREE from './three.module.js';
 import { buildKCWorld, HALL_PLACE, SANCTUM, AMPH, WORLD_R, DATA_SPOTS, GLYPHS } from './kc-world.js';
 import { buildCasinoHall, updateCasinoHall, hallCollide, hallInside } from './casino-hall.js';
@@ -62,7 +63,7 @@ const JUMPS = {
   sanctum: { orbit: [0, 3.2, -1, 17, 1.2, .0], walk: [0, 16, 0] },
   river: { orbit: [-10, 0, -76, 64, .98, .3], walk: [-6, -60, 0] },
   vine: { orbit: [70, 2, 34, 34, 1.05, -.5], walk: [60, 46, -.67] },
-  hall: { orbit: [-72, 4, 0, 70, .92, -1.2], walk: [-34, 0, -Math.PI / 2] },
+  hall: { orbit: [-72, 4, 0, 70, .92, -1.2], walk: [-34, 0, Math.PI / 2] },
   stage: { orbit: [0, 7, 62, 48, 1.12, Math.PI], walk: [0, 40, Math.PI] },
   portals: { orbit: [0, 8, 0, 150, .9, .6], walk: [70, -30, 2.0] },
   skyline: { orbit: [0, 24, -6, 150, 1.32, .1], walk: [0, 30, 0] },
@@ -292,7 +293,7 @@ async function start() {
   const atlas = new THREE.TextureLoader().load('/media/rooms.webp', () => { portals.forEach((m) => { if (m.material && m.material.map) m.material.map.needsUpdate = true; }); });
   atlas.colorSpace = THREE.SRGBColorSpace;
   hallGroup = new THREE.Group(); hallGroup.position.set(HALL_PLACE.x, .03, HALL_PLACE.z); hallGroup.rotation.y = HALL_PLACE.rot; scene.add(hallGroup);
-  hall = buildCasinoHall(hallGroup, { atlas });
+  hall = buildCasinoHall(hallGroup, { atlas, detailDecor: !LOW && !coarse });
   sanctum = buildSanctum(scene, { LOW });
   sanctum.hit = new THREE.Mesh(new THREE.CylinderGeometry(3, 3, 5, 8), new THREE.MeshBasicMaterial({ visible: false })); sanctum.hit.position.set(0, 3.5, -1.5); sanctum.hit.userData = { kind: 'sanctum' }; scene.add(sanctum.hit);
 
@@ -316,6 +317,7 @@ async function start() {
   });
   // Howard's AFROTRON promo on the plaza where visitors arrive.
   promo = buildPromoScreen(scene, { LOW });
+  place(scene, () => camera, [{ kind: 'screen', x: -13.5, z: 22, yaw: Math.PI / 2 - 0.35, w: 7, up: 5.2, reach: 90 }, { kind: 'board', x: 13.5, z: 44, yaw: -Math.PI / 2 - 0.3, w: 6, up: 4.6, k: 1 }]); // campaign screen and board on the arrival plaza
   obstacles.push(...promo.footprint, ...world.obstacles, { x: 0, z: -1.4, r: 2.7 }, { x: 3.1, z: -1.3, r: .8 }, { x: AMPH.x, z: AMPH.z + 4, r: 16.6 });
 
   if (fx && fx.EffectComposer) {
@@ -350,7 +352,7 @@ async function start() {
 }
 
 /* ---------------- quality ---------------- */
-const quality = { cap: Math.min(window.devicePixelRatio || 1, LOW ? 1.5 : 2), pr: 1, tier: 'ULTRA', acc: 0, frames: 0, slow: 0, fast: 0, fps: 60 };
+const quality = { cap: Math.min(window.devicePixelRatio || 1, LOW ? 1.5 : 2), pr: 1, tier: 'ULTRA', acc: 0, frames: 0, slow: 0, fast: 0, fps: 0, skip: true };
 quality.pr = Math.min(quality.cap, LOW ? 1.25 : 1.5);
 function resize() {
   if (!renderer) return;
@@ -364,14 +366,24 @@ function resize() {
   if (cssRenderer) cssRenderer.setSize(w, h);
   world.u.uPix.value = prMax;
 }
-function tuneQuality(dt) {
-  quality.acc += dt; quality.frames++;
+// Simulation dt is bounded for collision stability, but displayed cadence
+// and resolution control need real foreground frame intervals. Otherwise a
+// 500 ms render stall is treated as 50 ms and adaptive recovery takes ~10x
+// longer in wall time. Discard only the first sample after visibility changes.
+document.addEventListener('visibilitychange', () => {
+  quality.acc = quality.frames = quality.slow = quality.fast = 0;
+  quality.skip = true;
+});
+function tuneQuality(raw) {
+  if (quality.skip) { quality.skip = false; return; }
+  if (!(raw > 0) || !Number.isFinite(raw)) return;
+  quality.acc += raw; quality.frames++;
   if (quality.acc < 1) return;
   quality.fps = quality.frames / quality.acc; quality.acc = 0; quality.frames = 0;
   if (quality.fps < 45) { quality.slow++; quality.fast = 0; } else if (quality.fps > 58) { quality.fast++; quality.slow = 0; } else { quality.slow = quality.fast = 0; }
   if (quality.slow >= 2 && quality.pr > .7) { quality.pr = Math.max(.7, quality.pr - .25); quality.tier = quality.pr <= .8 ? 'LOW' : 'BALANCED'; quality.slow = 0; resize(); world.fogLayers.slice(1).forEach((m) => { m.visible = quality.tier !== 'LOW'; }); }
   if (quality.fast >= 6 && quality.pr < quality.cap) { quality.pr = Math.min(quality.cap, quality.pr + .25); quality.tier = quality.pr >= 1.4 ? 'ULTRA' : 'BALANCED'; quality.fast = 0; resize(); world.fogLayers.forEach((m) => { m.visible = true; }); }
-  const tel = $('owTelemetry'); if (tel) tel.textContent = `${Math.round(quality.fps)} FPS · ${quality.tier} · ${hud.bpm || '—'} BPM`;
+  const tel = $('owTelemetry'); if (tel) tel.textContent = `${quality.fps < 1 ? quality.fps.toFixed(1) : Math.round(quality.fps)} FPS · ${LOW ? 'LOW' : quality.tier} · ${hud.bpm || '—'} BPM`;
 }
 
 /* ---------------- GPU budget ----------------
@@ -401,7 +413,7 @@ function animate() {
   if (document.hidden || !inWorld()) return;
   record.frame(raw, dt);
   const t = clock.elapsedTime;
-  tuneQuality(dt); gpuBudget(dt, chess && chess.active);
+  tuneQuality(raw); gpuBudget(dt, chess && chess.active);
   const sig = audio.frame(dt);
 
   // Camera.
@@ -410,7 +422,7 @@ function animate() {
     camera.position.lerpVectors(flight.from, flight.to, e * .92); camera.lookAt(flight.to);
     if (k >= 1) { const href = flight.href; flight = null; resetAfterTravel(); window.location.assign(href); }
   } else if (chess && chess.active) {
-    const pose = chess.cameraPose(), k = Math.min(1, dt * 3.2);
+    const pose = chess.cameraPose(), k = reducedMotion ? 1 : Math.min(1, dt * 3.2);
     chessCam.pos.lerp(pose.pos, k); chessCam.target.lerp(pose.target, k);
     camera.position.copy(chessCam.pos); camera.up.set(Math.sin(pose.roll || 0), Math.cos(pose.roll || 0), 0); camera.lookAt(chessCam.target); camera.up.set(0, 1, 0);
   } else if (mode.kind === 'orbit') {
@@ -445,7 +457,7 @@ function animate() {
 
   // World + characters.
   world.update(t, dt, sig);
-  const camLocalHall = hallGroup.worldToLocal(camera.position.clone());
+  const camLocalHall = hallGroup.worldToLocal(camera.position.clone()); camLocalHall.yaw = yaw - HALL_PLACE.rot;
   const insideHall = hallInside(camLocalHall); insideHallNow = insideHall;
   if (insideHall || camera.position.distanceTo(hallGroup.position) < 90) updateCasinoHall(t, dt, camLocalHall);
   sanctum.update(t, dt, camera, sig);
@@ -532,7 +544,7 @@ function wireInput() {
     const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName);
     if (e.shiftKey && (e.key === 'A' || e.key === 'a') && !typing) { e.preventDefault(); admin.toggle(); return; }
     if (typing) return;
-    if (chess?.active && chess.key(e)) return;
+    if (chess?.active) { chess.key(e); return; }
     const k = e.key.toLowerCase();
     if ((k === 'enter' || k === 'e') && !e.repeat) { if (!clickAt(mode.kind === 'walk' ? aimNDC : pointer)) enterPortal(mode.kind === 'walk' ? aimNDC : pointer); return; }
     if (k === 'm' && !e.repeat) { setMode(mode.kind === 'walk' ? 'orbit' : 'walk'); return; }
