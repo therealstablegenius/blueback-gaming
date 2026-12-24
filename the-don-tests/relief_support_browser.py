@@ -18,13 +18,31 @@ with sync_playwright() as p:
   page.wait_for_function("TheDonMobility.snapshot()?.status==='playing'")
   assert page.evaluate('TheDonMobility.snapshot().role')==role
   page.locator('#camera').click()
+  if mode=='keyboard':
+   # A focused control keeps native keyboard activation instead of spending auxiliary reserve.
+   page.locator('#camera').focus();page.keyboard.press('Space')
+   assert page.evaluate("TheDonMobility.snapshot().view")=='station'
+   assert page.evaluate("TheDonMobility.snapshot().auxUses")==0
+   page.keyboard.press('Space')
+   assert page.evaluate("TheDonMobility.snapshot().view")=='chase'
+   page.locator('#camera').evaluate('(button)=>button.blur()')
   page.wait_for_function("TheDonMobility.snapshot().support.phase==='ready'",timeout=45000)
   assert page.locator('#support-guide').get_attribute('data-phase')=='ready'
   if mode=='keyboard':
-   page.keyboard.down('Space');page.wait_for_function("TheDonMobility.snapshot().support.phase==='marked'");page.keyboard.up('Space')
+   page.keyboard.down('Space');page.wait_for_function("TheDonMobility.snapshot().support.phase==='marked'")
+   page.keyboard.press('Escape')
+   assert page.evaluate("TheDonMobility.snapshot().support.phase")=='paused'
+   assert page.locator('#aux').is_disabled()
+   page.keyboard.press('Escape')
+   # A key-repeat from the original held Space after resuming must remain inert.
+   page.keyboard.down('Space')
+   page.wait_for_function("!document.getElementById('aux').disabled")
+   page.wait_for_timeout(200)
+   assert page.evaluate("TheDonMobility.snapshot().auxUses")==1
+   page.keyboard.up('Space')
   elif mode=='touch':page.locator('#aux').tap()
   else:page.evaluate("virtualPad.buttons=[0]");page.wait_for_function("TheDonMobility.snapshot().support.phase==='marked'");page.evaluate("virtualPad.buttons=[]")
-  assert page.evaluate("TheDonMobility.snapshot().support.phase")=='marked'
+  assert page.evaluate("TheDonMobility.snapshot().support.phase==='marked' || TheDonMobility.snapshot().support.completed===1")
   shots=os.getenv('THE_DON_SCREENSHOT_DIR')
   if shots:
    Path(shots).mkdir(parents=True,exist_ok=True)

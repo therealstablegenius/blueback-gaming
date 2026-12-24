@@ -14,3 +14,5 @@
 
 
 #support-guide[data-phase=ready]{color:#ffe29b;font-weight:750}#support-guide[data-phase=marked]{color:#b1f6ce;font-weight:750}
+
+.commands #aux:disabled,.commands #rescue:disabled{color:#bacfc9;background:#132428;border-color:#506662;cursor:default}

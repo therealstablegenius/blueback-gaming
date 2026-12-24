@@ -57,25 +57,42 @@ export function createMobility(id,role='ally',episode=1){
  return {craft,role:role==='don'?'don':'ally',episode:caveId,cave:cave?CAVES[caveId-1]:null,player:{x:0,y,z:0},wing:{x:-12,y:y+(!cave&&!sub&&!surface&&!ground?2:0),z:-25},speed:craft.speed*.75,throttle:.55,bank:0,pitch:0,time:0,status:'ready',view:'station',gates,gate:0,cleared:0,missed:0,energy:100,auxCooldown:0,auxTime:0,auxUses:0,auxMode:'primary',lights:true,support:reliefInfo(craft.id)?{marked:-1,completed:0,held:false}:null};
 }
 export function begin(s){if(s.status==='ready')s.status='playing';return s;}
-export function toggleMobilityPause(s){if(s.status==='playing')s.status='paused';else if(s.status==='paused'){s.status='playing';if(s.support)s.support.held=false}return s;}
+export function toggleMobilityPause(s){if(s.status==='playing')s.status='paused';else if(s.status==='paused')s.status='playing';return s;}
+// The auxiliary availability contract is shared by all input paths and the HUD.
+// Quantities refer only to the fictional arcade reserve and simulation clock.
+const AUX_COST=10, AUX_COOLDOWN=2, RESERVE_RECOVERY=3;
+export function auxiliaryAvailability(s){
+ if(s?.status!=='playing')return {available:false,code:s?.status==='paused'?'paused':'inactive',seconds:0};
+ const cooldown=Math.max(0,s.auxCooldown),reserveWait=Math.max(0,(AUX_COST-s.energy)/RESERVE_RECOVERY);
+ if(cooldown>0||reserveWait>0)return {available:false,code:reserveWait>cooldown?'reserve':'cooldown',seconds:Math.ceil(Math.max(cooldown,reserveWait))};
+ return {available:true,code:'ready',seconds:0};
+}
 // A support checkpoint is purely an abstract course-game interaction, not a rescue procedure.
 export function supportStatus(s){
  if(!s.support)return null;
  const g=s.gates[s.gate],base={completed:s.support.completed,total:s.gates.length,label:reliefInfo(s.craft.id)[2]};
  if(!g)return {...base,phase:'complete'};
+ if(s.status!=='playing')return {...base,phase:s.status==='paused'?'paused':'inactive'};
  if(s.support.marked===s.gate)return {...base,phase:'marked'};
  const distance=s.player.z-g.z;
  if(distance<0||distance>24)return {...base,phase:'approach'};
  if(Math.hypot(s.player.x-g.x,s.player.y-g.y)>g.r)return {...base,phase:'align'};
- if(s.auxCooldown>0||s.energy<10)return {...base,phase:'recharge'};
+ if(!auxiliaryAvailability(s).available)return {...base,phase:'recharge'};
  return {...base,phase:'ready'};
 }
 export function useAux(s,mode='primary'){
- if(s.status!=='playing'||s.auxCooldown>0||s.energy<10)return false;
+ if(!auxiliaryAvailability(s).available)return false;
  if(s.support&&supportStatus(s).phase==='ready')s.support.marked=s.gate;
- s.energy-=10;s.auxCooldown=2;s.auxTime=.8;s.auxUses++;s.auxMode=s.craft.kind==='sub'&&mode==='rescue'?'rescue':'primary';return true;
+ s.energy-=AUX_COST;s.auxCooldown=AUX_COOLDOWN;s.auxTime=.8;s.auxUses++;s.auxMode=s.craft.kind==='sub'&&mode==='rescue'?'rescue':'primary';return true;
 }
 export const auxiliaryName=s=>reliefInfo(s.craft.id)?.[0]??(s.craft.kind==='sub'?'Survey pulse':s.craft.kind==='land'?'Fictional rapid pulse':s.craft.kind==='surface'?'Rescue beacon':'Signal beacon');
+export function auxiliaryControl(s,mode='primary'){
+ const name=s.craft.kind==='sub'&&mode==='rescue'?'Rescue beacon':auxiliaryName(s);
+ const {available,code,seconds}=auxiliaryAvailability(s);
+ const suffix={ready:'',cooldown:' · '+seconds+'s',reserve:' · Reserve '+seconds+'s',paused:' · Paused',inactive:''}[code];
+ const reason={ready:'',cooldown:'Auxiliary recharging.',reserve:'System reserve below '+AUX_COST+' units.',paused:'Resume the operation to activate.',inactive:'Operation is not active.'}[code];
+ return {label:name+suffix,disabled:!available,reason};
+}
 export function stepMobility(s,dt,input={}){
  if(s.status!=='playing')return s;
  dt=clamp(safe(dt),0,.06);if(!dt)return s;
@@ -91,7 +108,7 @@ export function stepMobility(s,dt,input={}){
  const oldZ=p.z;p.z-=s.speed*dt;
  const wanted={x:p.x-12,y:p.y+(air?2:0),z:p.z-25};
  for(const k of ['x','y','z'])s.wing[k]+=(wanted[k]-s.wing[k])*Math.min(1,3*dt);
- s.auxCooldown=Math.max(0,s.auxCooldown-dt);s.auxTime=Math.max(0,s.auxTime-dt);s.energy=Math.min(100,s.energy+dt*3);
+ s.auxCooldown=Math.max(0,s.auxCooldown-dt);s.auxTime=Math.max(0,s.auxTime-dt);s.energy=Math.min(100,s.energy+dt*RESERVE_RECOVERY);
  if(s.support){
   if(input.aux&&!s.support.held)useAux(s);
   s.support.held=Boolean(input.aux);

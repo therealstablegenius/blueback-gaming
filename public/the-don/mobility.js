@@ -1,5 +1,5 @@
-import {FLEET,CAVES,fleetFor,createMobility,begin,stepMobility,toggleMobilityPause,useAux,auxiliaryName,reliefInfo,supportStatus,partnerName,mobilitySnapshot} from './mobility-core.js';
-import {MobilityInput} from './mobility-input.js';
+import {FLEET,CAVES,fleetFor,createMobility,begin,stepMobility,toggleMobilityPause,useAux,auxiliaryControl,reliefInfo,supportStatus,partnerName,mobilitySnapshot} from './mobility-core.js';
+import {MobilityInput,MobilityMotion} from './mobility-input.js';
 import {MobilityRenderer} from './mobility-render.js';
 import {recordMobility} from './garden-profile.js';
 const $=id=>document.getElementById(id),query=new URLSearchParams(location.search);
@@ -7,7 +7,7 @@ const embedded=query.get('embedded')==='1'&&window.parent!==window;
 if(embedded){$('campaign-return').textContent='‹ Surface mission';$('campaign-return').onclick=e=>{e.preventDefault();window.parent.postMessage('the-don-return-to-mission',location.origin)}}
 const groups=[['all','All '+FLEET.length],['air','Aircraft'],['personal','Personal flyers'],['surface','Surface fleet'],['ground','Ground relief'],['land','Cave karts'],['sub','Submarine']];
 let chosen=embedded?'dustkart':'zephyr',category=embedded?'land':'all',state=null,renderer=null,last=performance.now(),raf=0;
-const held=new Set(), padInput=new MobilityInput();
+const held=new MobilityMotion(), padInput=new MobilityInput();
 let padStatus='',visible=!document.hidden;
 try{$('role').value=JSON.parse(localStorage.getItem('bb-the-don-v1')||'{}').mode==='don'?'don':'ally'}catch{}
 for(const c of CAVES){const opt=document.createElement('option');opt.value=c.id;opt.textContent='Episode '+c.id+' · '+c.name;$('episode').append(opt)}
@@ -19,6 +19,12 @@ function select(id){chosen=id;const c=fleetFor(id);$('selected-name').textConten
 function list(){const host=$('fleet');host.replaceChildren();for(const c of FLEET.filter(c=>category==='all'||c.kind===category)){const b=document.createElement('button'),n=document.createElement('strong'),d=document.createElement('small');b.dataset.craft=c.id;n.textContent=c.name;d.textContent=c.station;b.append(n,d);b.onclick=()=>select(c.id);host.append(b)}if(category!=='all'&&fleetFor(chosen).kind!==category)chosen=FLEET.find(c=>c.kind===category).id;select(chosen)}
 for(const [id,label] of groups.filter(([id])=>!embedded||id==='land')){const b=document.createElement('button');b.textContent=label;b.dataset.group=id;b.setAttribute('aria-pressed',String(category===id));b.onclick=()=>{category=id;for(const a of $('categories').children)a.setAttribute('aria-pressed',String(a===b));list()};$('categories').append(b)}
 list();
+function updateAuxButton(button,s,mode='primary'){
+ const control=auxiliaryControl(s,mode);
+ if(button.textContent!==control.label)button.textContent=control.label;
+ if(button.disabled!==control.disabled)button.disabled=control.disabled;
+ if(button.title!==control.reason)button.title=control.reason;
+}
 function hud(){
  const s=state,c=s.craft,g=s.gates[s.gate],support=supportStatus(s);
  $('type').textContent=c.kind.toUpperCase()+' · '+c.station.toUpperCase();$('vehicle').textContent=c.name;$('partner').textContent='AI partner: '+partnerName(s);$('sector').textContent=s.cave?s.cave.name.toUpperCase():c.kind==='sub'?'UNDERWATER SURVEY':c.kind==='surface'?'COASTAL RELIEF':c.kind==='ground'?'GROUND RELIEF':'SKY FORMATION';
@@ -26,14 +32,14 @@ function hud(){
  $('guide').textContent=g?'Next: '+Math.max(0,Math.round(s.player.z-g.z))+' units · '+(Math.abs(g.x-s.player.x)<5?'centered':g.x>s.player.x?'right':'left'):'Course ended';
  const supportPanel=$('support-guide');supportPanel.hidden=!support;
  if(support){
-  const cue={approach:'Approach next ring',align:'Align with ring',recharge:'Recharging signal',ready:'Activate auxiliary now',marked:'Signal accepted · clear ring',complete:'Course ended'}[support.phase];
+  const cue={approach:'Approach next ring',align:'Align with ring',recharge:'Recharging signal',ready:'Activate auxiliary now',marked:'Signal accepted · clear ring',complete:'Course ended',paused:'Paused',inactive:'Awaiting start'}[support.phase];
   const message=support.label+' '+support.completed+'/'+support.total+' · '+cue;
   if(supportPanel.textContent!==message)supportPanel.textContent=message;
   if(supportPanel.dataset.phase!==support.phase)supportPanel.dataset.phase=support.phase;
  }
  $('view-label').textContent=s.status==='paused'?'PAUSED':s.view==='station'?c.station.toUpperCase():'CHASE VIEW';
  $('speed').textContent=Math.round(s.speed);$('height-label').textContent=c.kind==='sub'?'DEPTH':['land','surface','ground'].includes(c.kind)?'ROUTE':'ELEVATION';$('height').textContent=['land','surface','ground'].includes(c.kind)?Math.round(-s.player.z):Math.round(Math.abs(s.player.y));
- $('power').textContent=Math.round(s.throttle*100)+'%';$('power-bar').value=s.throttle*100;$('reserve').textContent=Math.round(s.energy)+'%';$('reserve-bar').value=s.energy;$('aux').textContent=auxiliaryName(s)+(s.auxCooldown>0?' · '+Math.ceil(s.auxCooldown)+'s':'');$('aux').disabled=s.auxCooldown>0||s.status!=='playing';$('lights').textContent=s.lights?'Lights on':'Lights dim';$('rescue').hidden=c.kind!=='sub';$('rescue').disabled=s.auxCooldown>0||s.status!=='playing';$('camera').textContent=s.view==='station'?'Chase view':'Station view';$('pause').textContent=s.status==='paused'?'Resume':'Pause';
+ $('power').textContent=Math.round(s.throttle*100)+'%';$('power-bar').value=s.throttle*100;$('reserve').textContent=Math.round(s.energy)+'%';$('reserve-bar').value=s.energy;updateAuxButton($('aux'),s);$('lights').textContent=s.lights?'Lights on':'Lights dim';$('rescue').hidden=c.kind!=='sub';if(c.kind==='sub')updateAuxButton($('rescue'),s,'rescue');$('camera').textContent=s.view==='station'?'Chase view':'Station view';$('pause').textContent=s.status==='paused'?'Resume':'Pause';
 }
 function input(pad){
  return {x:Number(held.has('right'))-Number(held.has('left'))+pad.x,y:Number(held.has('up'))-Number(held.has('down'))+pad.y,power:Number(held.has('more'))-Number(held.has('less'))+pad.power,aux:held.has('aux')};
@@ -82,10 +88,19 @@ function hangar(){held.clear();state=null;$('hud').hidden=true;$('result').hidde
 function pause(){if(state){toggleMobilityPause(state);held.clear();last=performance.now();hud()}}
 function camera(){if(state){state.view=state.view==='station'?'chase':'station';hud();renderer.render(state)}}
 $('start').onclick=start;$('reset').onclick=hangar;$('again').onclick=hangar;$('pause').onclick=pause;$('camera').onclick=camera;$('aux').onclick=()=>{if(state){useAux(state);hud()}};$('lights').onclick=()=>{if(state){state.lights=!state.lights;hud()}};$('rescue').onclick=()=>{if(state){useAux(state,'rescue');hud()}};
-const keys={KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right',KeyW:'up',ArrowUp:'up',KeyS:'down',ArrowDown:'down',Equal:'more',NumpadAdd:'more',Minus:'less',NumpadSubtract:'less',Space:'aux'};
-window.addEventListener('keydown',e=>{if(!state||$('hud').hidden||/INPUT|SELECT|TEXTAREA/.test(e.target?.tagName||''))return;if(keys[e.code]){e.preventDefault();held.add(keys[e.code])}if(!e.repeat&&e.code==='KeyC')camera();if(!e.repeat&&e.code==='Escape')pause()});
-window.addEventListener('keyup',e=>held.delete(keys[e.code]));
-for(const b of document.querySelectorAll('[data-motion]')){b.addEventListener('pointerdown',e=>{e.preventDefault();held.add(b.dataset.motion);b.setPointerCapture?.(e.pointerId)});for(const event of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(event,()=>held.delete(b.dataset.motion))}
+window.addEventListener('keydown',e=>{
+ if(!state||$('hud').hidden||/INPUT|SELECT|TEXTAREA/.test(e.target?.tagName||''))return;
+ // A focused button retains its native Space/Enter activation.
+ if(e.code==='Space'&&e.target?.tagName==='BUTTON')return;
+ if(held.keydown(e.code,e.repeat,state.status==='playing'))e.preventDefault();
+ if(!e.repeat&&e.code==='KeyC')camera();
+ if(!e.repeat&&e.code==='Escape')pause();
+});
+window.addEventListener('keyup',e=>held.keyup(e.code));
+for(const b of document.querySelectorAll('[data-motion]')){
+ b.addEventListener('pointerdown',e=>{e.preventDefault();held.pointerdown(e.pointerId,b.dataset.motion,state?.status==='playing');b.setPointerCapture?.(e.pointerId)});
+ for(const event of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(event,e=>held.pointerup(e.pointerId));
+}
 function suspendInput(){held.clear();padInput.reset();if(state?.status==='playing')pause()}
 window.addEventListener('blur',()=>{visible=false;suspendInput()});
 window.addEventListener('focus',()=>{visible=!document.hidden;last=performance.now()});

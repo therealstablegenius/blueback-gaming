@@ -24,3 +24,25 @@ export class MobilityInput {
   return {connected:true,lost,armed:true,x,y,power:Number(buttons[5])-Number(buttons[4]),edges};
  }
 }
+
+// Track physical keys and pointer IDs independently. Clearing motion during a
+// pause/focus loss must not let OS key-repeat resurrect the previous controls.
+const MOTION_KEYS=Object.freeze({KeyA:'left',ArrowLeft:'left',KeyD:'right',ArrowRight:'right',KeyW:'up',ArrowUp:'up',KeyS:'down',ArrowDown:'down',Equal:'more',NumpadAdd:'more',Minus:'less',NumpadSubtract:'less',Space:'aux'});
+const MOTIONS=new Set(Object.values(MOTION_KEYS));
+export class MobilityMotion {
+ constructor(){this.keys=new Set();this.pointers=new Map()}
+ clear(){this.keys.clear();this.pointers.clear()}
+ keydown(code,repeat=false,playing=true){
+  if(!Object.hasOwn(MOTION_KEYS,code))return false;
+  if(playing&&!repeat)this.keys.add(code);
+  return true;
+ }
+ keyup(code){this.keys.delete(code)}
+ pointerdown(id,motion,playing=true){if(playing&&MOTIONS.has(motion))this.pointers.set(id,motion)}
+ pointerup(id){this.pointers.delete(id)}
+ has(motion){
+  for(const code of this.keys)if(MOTION_KEYS[code]===motion)return true;
+  for(const value of this.pointers.values())if(value===motion)return true;
+  return false;
+ }
+}
