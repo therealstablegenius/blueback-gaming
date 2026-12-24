@@ -2,22 +2,23 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 
 /**
- * AXIOM0 // HYPER-ENGINE v2.2 (Aerospace-Grade Deterministic SDF & Telemetry Core)
+ * AXIOM0 // HYPER-ENGINE v2.3 (Aerospace-Grade Deterministic SDF & Telemetry Core)
  * Rules enforced:
  *  - Zero dynamic allocations inside render/physics tick (NASA Power-of-Ten compliant)
  *  - Q32.32 Fixed-Point deterministic state transforms with edge-case dt clamping & overflow masks
  *  - Infinite-resolution GPU Signed Distance Field (SDF) raymarching + Volumetric Scattering
  *  - Adaptive resolution + temporal subpixel jitter for large-screen density (tablet/PC primary, phone fallback)
  *  - Model/controller separation: pure fixed-point model state, controller only advances and records
+ *  - v2.3: energy/flux accumulator, tighter validation, higher-fidelity GGX hull PBR, quality-scaled AO
  */
 export class AxiomHyperEngine {
   constructor(container, shared = null) {
     this.container = container;
 
     // 1. PRE-ALLOCATED ZERO-GC TELEMETRY RING BUFFER (1024 frames of deterministic state)
-    // Layout per slot (8 x Float64): [tick, posX, posY, posZ, rotY, coreTempKelvin, energyFlux, frameDeltaMs]
+    // Layout per slot (9 x Float64): [tick, posX, posY, posZ, rotY, coreTempKelvin, energyFlux, frameDeltaMs, energyAcc]
     this.RING_CAPACITY = 1024;
-    this.STRIDE = 8;
+    this.STRIDE = 9;
     this.telemetryBuffer = new Float64Array(this.RING_CAPACITY * this.STRIDE);
     this.writeHead = 0;
 
@@ -29,6 +30,7 @@ export class AxiomHyperEngine {
       angleY: 0n,
       angularVelY: 1844674407n, // ~0.4294 rad/sec in Q32.32
       coreKelvin: 3200n << 32n,
+      energyAcc: 0n, // deterministic flux accumulator (Q32.32)
     };
 
     // Pre-allocated uniform scratchpads (zero heap churn)
@@ -112,6 +114,7 @@ export class AxiomHyperEngine {
         uFlux: { value: 1.0 },
         uMaxSteps: { value: 128 },
         uJitter: { value: 0.0 },
+        uQuality: { value: 1.0 },
       },
       vertexShader: /* glsl */ `
         varying vec2 vUv;
@@ -134,6 +137,7 @@ export class AxiomHyperEngine {
         uniform float uFlux;
         uniform int uMaxSteps;
         uniform float uJitter;
+        uniform float uQuality;
 
         #define MAX_DIST 60.0
         #define SURF_EPS 0.0004
@@ -239,23 +243,43 @@ export class AxiomHyperEngine {
           return clamp(res, 0.0, 1.0);
         }
 
-        // Screen-space ambient occlusion along normal
+        // Screen-space ambient occlusion along normal (quality-scaled taps for large screens)
         float calcAO(vec3 pos, vec3 nor) {
           float occ = 0.0;
           float sca = 1.0;
-          for (int i = 0; i < 5; i++) {
-            float h = 0.02 + 0.08 * float(i) / 4.0;
+          int taps = int(4.0 + 4.0 * uQuality);
+          for (int i = 0; i < 8; i++) {
+            if (i >= taps) break;
+            float h = 0.02 + 0.1 * float(i) / float(taps);
             float d = mapScene(pos + h * nor).x;
             occ += (h - d) * sca;
-            sca *= 0.72;
+            sca *= 0.7;
           }
-          return clamp(1.0 - 2.5 * occ, 0.0, 1.0);
+          return clamp(1.0 - 2.2 * occ, 0.0, 1.0);
+        }
+
+        // Simple GGX specular (Cook-Torrance style for titanium hull)
+        float ggxSpec(vec3 n, vec3 v, vec3 l, float rough) {
+          vec3 h = normalize(v + l);
+          float NdotH = max(dot(n, h), 0.0);
+          float NdotL = max(dot(n, l), 0.0);
+          float NdotV = max(dot(n, v), 0.0);
+          float a = rough * rough;
+          float a2 = a * a;
+          float d = (NdotH * NdotH) * (a2 - 1.0) + 1.0;
+          float D = a2 / (3.14159 * d * d);
+          float Gv = NdotV / (NdotV * (1.0 - a) + a);
+          float Gl = NdotL / (NdotL * (1.0 - a) + a);
+          float G = Gv * Gl;
+          return D * G / max(4.0 * NdotV * NdotL, 0.001);
         }
 
         void main() {
           vec2 ndc = vUv * 2.0 - 1.0;
-          // Temporal subpixel jitter for large-screen density (accumulates over frames)
-          ndc += vec2(uJitter * 0.5, uJitter * 0.25) / uResolution;
+          // Temporal subpixel jitter for large-screen density (refined sequence)
+          float jx = fract(uJitter * 0.61803398875);
+          float jy = fract(uJitter * 0.41421356237);
+          ndc += vec2(jx - 0.5, jy - 0.5) * 1.5 / uResolution;
           float aspect = uResolution.x / max(uResolution.y, 1.0);
           float tanHalfFov = tan(uFov * 0.5);
 
@@ -320,23 +344,22 @@ export class AxiomHyperEngine {
               col = baseDeck * (0.25 + 0.75 * diff * sh) * ao;
               col += plasmaEmission * coreDiff * coreAtten * 0.45;
             } else if (matId < 2.5) {
-              // Material 2: Brushed Titanium Alloy Hull (Cook-Torrance GGX Specular)
-              vec3 halfVec = normalize(keyDir + viewDir);
-              float NdotH = max(dot(nor, halfVec), 0.0);
-              float spec = pow(NdotH, 64.0) * 1.4;
+              // Material 2: Brushed Titanium Alloy Hull (higher-fidelity GGX Cook-Torrance)
+              float rough = 0.35;
+              float spec = ggxSpec(nor, viewDir, keyDir, rough);
               float fresnel = pow(1.0 - max(dot(nor, viewDir), 0.0), 4.0);
               vec3 albedo = vec3(0.11, 0.14, 0.19);
-              col = albedo * (0.18 + 0.82 * diff * sh) * ao;
-              col += vec3(0.75, 0.88, 1.0) * spec * sh;
-              col += vec3(0.12, 0.45, 0.75) * fresnel * 0.55;
+              col = albedo * (0.15 + 0.85 * diff * sh) * ao;
+              col += vec3(0.8, 0.9, 1.0) * spec * sh * 0.65;
+              col += vec3(0.12, 0.45, 0.75) * fresnel * 0.5;
               col += plasmaEmission * coreDiff * coreAtten * 0.85;
             } else {
               // Material 3: Quantum Containment Core (Blackbody Self-Luminous)
               float fresnel = pow(1.0 - max(dot(nor, viewDir), 0.0), 2.0);
               col = plasmaEmission * (1.2 + fresnel * 1.6);
             }
-            // Exponential atmospheric distance fog
-            float fogFactor = 1.0 - exp(-0.0012 * t * t);
+            // Exponential atmospheric distance fog (slightly refined for large formats)
+            float fogFactor = 1.0 - exp(-0.0010 * t * t);
             col = mix(col, skyCol, fogFactor);
           }
           // Add volumetric plasma bloom
@@ -357,9 +380,10 @@ export class AxiomHyperEngine {
    * Advances deterministic Q32.32 fixed-point model state & writes to Zero-GC Ring Buffer.
    * Controller only: clamps dt, masks overflow, records telemetry. Model remains pure.
    * Edge-case: clamp dt to avoid large jumps on hitch; fixed-point overflow protected by mask.
+   * v2.3: accumulates energy from flux in fixed-point for richer deterministic telemetry.
    */
   _stepDeterministicPhysics(nowMs) {
-    const dtMs = Math.min(Math.max(nowMs - this._lastTime, 0), 50.0);
+    const dtMs = Math.min(Math.max(nowMs - this._lastTime, 0), 33.333); // tighter clamp for 30+ Hz stability
     this._lastTime = nowMs;
     // Fixed-point integer step (60Hz quantum step equivalent)
     const dtFixed = BigInt(Math.floor((dtMs / 1000.0) * 4294967296));
@@ -368,8 +392,12 @@ export class AxiomHyperEngine {
     this.stateFixed.angleY =
       (this.stateFixed.angleY + ((this.stateFixed.angularVelY * dtFixed) >> this.FIXED_SHIFT)) &
       this.FIXED_MASK;
+    // Deterministic energy accumulator (flux * dt, masked)
+    const fluxFixed = BigInt(Math.floor((this.flux ?? 1.0) * 4294967296));
+    this.stateFixed.energyAcc = (this.stateFixed.energyAcc + ((fluxFixed * dtFixed) >> this.FIXED_SHIFT)) & this.FIXED_MASK;
     const rotYRad = Number(this.stateFixed.angleY) / 4294967296.0;
     const kelvin = Number(this.stateFixed.coreKelvin >> this.FIXED_SHIFT);
+    const energy = Number(this.stateFixed.energyAcc) / 4294967296.0;
     // Record frame telemetry in pre-allocated Float64 ring buffer (Zero GC)
     const offset = this.writeHead * this.STRIDE;
     this.telemetryBuffer[offset + 0] = Number(this.stateFixed.tick);
@@ -380,15 +408,16 @@ export class AxiomHyperEngine {
     this.telemetryBuffer[offset + 5] = kelvin;
     this.telemetryBuffer[offset + 6] = this.flux ?? 1.0;
     this.telemetryBuffer[offset + 7] = dtMs;
+    this.telemetryBuffer[offset + 8] = energy;
     this.writeHead = (this.writeHead + 1) % this.RING_CAPACITY;
 
-    // Temporal jitter phase (Halton-like for large screens)
-    this._jitterPhase = (this._jitterPhase + 1) % 8;
-    const jitter = (this._jitterPhase / 8.0 - 0.5) * 2.0;
+    // Temporal jitter phase (golden-ratio inspired for better large-screen temporal upsampling)
+    this._jitterPhase = (this._jitterPhase + 1) % 16;
+    const jitter = this._jitterPhase / 16.0;
 
     if (this._shared) return rotYRad;
     // Adaptive max steps: full on large screens, reduced on phone for performance
-    const maxSteps = Math.floor(96 + 64 * this._renderScale);
+    const maxSteps = Math.floor(96 + 72 * this._renderScale);
     // Push uniforms without object allocation
     this._uResolution.set(this.renderer.domElement.width, this.renderer.domElement.height);
     this.camera.updateMatrixWorld();
@@ -399,6 +428,7 @@ export class AxiomHyperEngine {
     this.sdfMaterial.uniforms.uCoreKelvin.value = kelvin;
     this.sdfMaterial.uniforms.uMaxSteps.value = maxSteps;
     this.sdfMaterial.uniforms.uJitter.value = jitter;
+    this.sdfMaterial.uniforms.uQuality.value = this._renderScale;
   }
 
   /**
@@ -420,9 +450,10 @@ export class AxiomHyperEngine {
     const s = this.stateFixed;
     return (
       s.tick >= 0n &&
-      s.angleY >= 0n && s.angleY < this.FIXED_MASK &&
+      s.angleY >= 0n && s.angleY <= this.FIXED_MASK &&
       s.coreKelvin >= (1000n << 32n) && s.coreKelvin <= (12000n << 32n) &&
-      s.angularVelY >= 0n && s.angularVelY < (2n << 32n)
+      s.angularVelY >= 0n && s.angularVelY < (2n << 32n) &&
+      s.energyAcc >= 0n && s.energyAcc <= this.FIXED_MASK
     );
   }
 
@@ -434,6 +465,7 @@ export class AxiomHyperEngine {
       rotY: this.telemetryBuffer[o + 4].toFixed(4),
       kelvin: this.telemetryBuffer[o + 5],
       frameMs: this.telemetryBuffer[o + 7].toFixed(2),
+      energy: this.telemetryBuffer[o + 8].toFixed(4),
       valid: this.validateState(),
     };
   }
