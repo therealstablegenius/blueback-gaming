@@ -12,7 +12,7 @@ hook.deregister();
 const {Box3,Vector3,Sphere,PerspectiveCamera}=existsSync(deployed)?await import(deployed.href):await import('three');
 import {UTILITY,ARSENAL,itemFor,catalogCanInspect} from '../public/the-don/arsenal.js';
 test('original PBR models have near/far geometry with finite vertex data and lower far-level triangle budgets',()=>{
- assert.equal(MODEL_IDS.length,32);
+ assert.equal(MODEL_IDS.length,34);
  for(const a of UTILITY)assert.ok(MODEL_IDS.includes(a.id));
  for(const id of MODEL_IDS){
    const m=createAssetModel(id),counts=modelTriangleBudget(m);
@@ -98,10 +98,10 @@ test('story, energy, shelter, traversal and relief concepts use bounded PBR geom
  }
 });
 
-test('thirteen concept models fit the current locker camera through all eight turns in either detail tier',()=>{
+test('fifteen concept and standard-issue models fit the current locker camera through all eight turns in either detail tier',()=>{
  // CPU projection using the existing static turntable's dimensions/camera.
  // This does not certify real WebGL rendering, shading, or responsive layout.
- for(const id of ['storybox','field-grid','shelter','lightbridge','triage','trace-gloves','sable-kit','bridge-guard','caretaker','roadrunner','tideway','breakwater','bluehaven']){
+ for(const id of ['lumen-pulse','aegis-field','storybox','field-grid','shelter','lightbridge','triage','trace-gloves','sable-kit','bridge-guard','caretaker','roadrunner','tideway','breakwater','bluehaven']){
   const model=createAssetModel(id),bounds=new Box3().setFromObject(model);
   const center=bounds.getCenter(new Vector3()),radius=Math.max(.5,bounds.getBoundingSphere(new Sphere()).radius);
   const camera=new PerspectiveCamera(40,320/190,.01,Math.max(100,radius*20));
@@ -165,4 +165,36 @@ test('remaining eight equipment concepts complete the model registry without add
   }
   disposeAsset(model);
  }
+});
+
+test('both issued equipment displays use bounded PBR geometry and preserve identical decorative LOD poses',()=>{
+ const expected={
+  'lumen-pulse':{near:[392,11],far:[212,8],key:'lumenPrism',rate:1.6},
+  'aegis-field':{near:[1352,10],far:[548,7],key:'aegisOrbit',rate:.85}
+ };
+ for(const [id,{near,far,key,rate}] of Object.entries(expected)){
+  const item=itemFor(id);assert.equal(item.ready,'baseline');
+  assert.equal(item.effect,undefined);assert.equal(item.charges,undefined);assert.equal(item.cooldown,undefined);
+  assert.ok(catalogCanInspect(item,MODEL_IDS));
+  const model=createAssetModel(id),budgets=modelTriangleBudget(model);
+  assert.deepEqual([budgets.near.triangles,budgets.near.meshes],near,id);
+  assert.deepEqual([budgets.far.triangles,budgets.far.meshes],far,id);
+  for(const tier of ['near','far'])model.userData[tier].traverse(o=>{
+   if(!o.isMesh)return;
+   o.geometry.computeBoundingBox();assert.ok(!o.geometry.boundingBox.isEmpty(),id);
+   for(const attr of ['position','normal'])assert.ok(o.geometry.attributes[attr].array.every(Number.isFinite),id);
+   assert.ok(o.material.isMeshStandardMaterial,id);
+   assert.ok(o.material.roughness>=0&&o.material.roughness<=1,id);
+   assert.ok(o.material.metalness>=0&&o.material.metalness<=1,id);
+  });
+  for(const time of [0,.4,1.9,3.2]){
+   animateAsset(model,time);
+   const a=model.userData.near.userData[key],b=model.userData.far.userData[key];
+   assert.deepEqual(a.position.toArray(),b.position.toArray(),id);
+   assert.deepEqual(a.rotation.toArray(),b.rotation.toArray(),id);
+   assert.equal(a.rotation.y,time*rate,id);
+  }
+  disposeAsset(model);
+ }
+ assert.equal(ARSENAL.filter(item=>catalogCanInspect(item,MODEL_IDS)).length,ARSENAL.length);
 });

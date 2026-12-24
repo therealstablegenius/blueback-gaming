@@ -2,6 +2,7 @@
 // All sizes are fictional arena units. No real-world component dimensions or weapon schematics.
 import * as T from '../casino-floor/three.module.js';
 const palettes={
+ 'lumen-pulse':[0x36515f,0x8feafa],'aegis-field':[0x28466c,0x79d7f2],
  iris:[0x3c5960,0x81e8ed],echo:[0x352b52,0xb58af2],whisper:[0x7d6b42,0xf2c46f],
  mender:[0xbfcfd0,0x78d3ad],harbor:[0x28575d,0x71e9e5],glimpse:[0x534840,0xffc974],
  glyph:[0xd5cbb2,0xffae69],supply:[0x39796e,0xe8cf88],lifeline:[0x3c5f4b,0x9be6aa],cairn:[0x5a665b,0xe1bc72],wren:[0x63766c,0x80e0c0],
@@ -37,7 +38,37 @@ function plate(g,m,points,depth,x=0,y=0,z=0){
 }
 function utility(id,high,m){
  const g=new T.Group(),n=high?20:8,{shell,dark,edge,light,glass}=m;
- if(id==='iris'){
+ if(id==='lumen-pulse'){
+   // Decorative display of the issued fictional pulse effect: a levitating
+   // light prism over an open ceramic plinth. No weapon components.
+   c(g,dark,.53,.62,.16,6,0,.13);
+   c(g,shell,.48,.53,.17,6,0,.29);
+   c(g,edge,.39,.41,.06,6,0,.405);
+   const pulse=new T.Group();pulse.position.y=.80;g.add(pulse);g.userData.lumenPrism=pulse;
+   mesh(pulse,new T.OctahedronGeometry(.30,0),light,0,0,0,0,0,Math.PI/12);
+   ring(g,edge,.38,.032,high?20:8,0,.63);
+   for(let i=0;i<3;i++){
+     const a=i*Math.PI*2/3;
+     b(g,shell,.13,.38,.14,Math.sin(a)*.42,.55,Math.cos(a)*.42,0,a);
+     if(high)b(g,light,.105,.043,.15,Math.sin(a)*.42,.77,Math.cos(a)*.42,0,a);
+   }
+ }else if(id==='aegis-field'){
+   // Locker-scale representation of the blue arena shield, not an actual
+   // wearable device. The rotating orbital hoops simply visualize protection.
+   c(g,dark,.44,.56,.16,8,0,.11);
+   c(g,shell,.36,.44,.13,8,0,.255);
+   c(g,edge,.24,.29,.09,8,0,.365);
+   const field=new T.Group();field.position.y=.91;g.add(field);g.userData.aegisOrbit=field;
+   mesh(field,new T.IcosahedronGeometry(.34,high?1:0),glass);
+   ring(field,light,.52,.025,high?32:12,0,0,0,Math.PI/2);
+   ring(field,light,.52,.025,high?32:12,0,0,0,0);
+   const hoop=ring(field,edge,.52,.025,high?32:12,0,0,0,Math.PI/2);
+   hoop.rotation.y=Math.PI/2;hoop.rotation.x=0;
+   if(high){
+     for(const x of [-.52,.52])mesh(field,new T.OctahedronGeometry(.065,0),light,x,0,0);
+     mesh(field,new T.OctahedronGeometry(.065,0),light,0,.52,0);
+   }
+ }else if(id==='iris'){
    c(g,shell,.44,.6,.27,6,0,.27);c(g,edge,.34,.44,.14,6,0,.44);c(g,light,.055,.27,.29,3,0,.66);
    if(high){ring(g,dark,.41,.035,n,0,.39);for(let i=0;i<3;i++)b(g,edge,.1,.04,.21,Math.sin(i*2.094)*.41,.43,Math.cos(i*2.094)*.41,0,i*2.094)}
  }else if(id==='echo'){
@@ -370,6 +401,8 @@ export function createAssetModel(id){
 export function animateAsset(model,time){
  if(!model)return;
  for(const level of [model.userData.near,model.userData.far]){
+   if(level.userData.lumenPrism){level.userData.lumenPrism.rotation.y=time*1.6;level.userData.lumenPrism.position.y=.80+.035*Math.sin(time*3);}
+   if(level.userData.aegisOrbit)level.userData.aegisOrbit.rotation.y=time*.85;
    if(level.userData.rotor)level.userData.rotor.rotation.y=time*7;
    if(level.userData.caretakerMarker)level.userData.caretakerMarker.rotation.y=time*1.25;
    if(level.userData.havenFlag)level.userData.havenFlag.rotation.y=time*1.1;

@@ -62,7 +62,16 @@ test('catalog handlers equip, search, combine filters, release preview and prese
   ui.setRole('don',9);catalogToggle.click();
   assert.equal(results.textContent,'58 of 58 equipment entries');assert.equal(visible().length,58);
   const support=['veil-vest','dune-mask','medsling','float','relay-tower','storybox','field-grid','shelter','lightbridge','triage','trace-gloves','sable-kit','bridge-guard','caretaker','roadrunner','tideway','breakwater','bluehaven'];
-  assert.equal(rows.filter(r=>r.children.some(n=>n.dataset.preview)).length,56);
+  assert.equal(rows.filter(r=>r.children.some(n=>n.dataset.preview)).length,58);
+  filter.value='baseline';filter.dispatchEvent(new Event('change'));
+  assert.deepEqual(visible(),['lumen-pulse','aegis-field']);
+  for(const id of visible()){
+   const item=row(id);assert.equal(item.dataset.readiness,'baseline');
+   assert.ok(item.children.some(n=>n.textContent==='Standard issue'),id);
+   assert.equal(equip(id),undefined,id);assert.equal(item.children.find(n=>n.dataset.vehicle),undefined,id);
+   const button=item.children.find(n=>n.dataset.preview===id);assert.ok(button,id);button.click();
+   assert.equal(opened.at(-1),id);
+  }
   filter.value='concept';filter.dispatchEvent(new Event('change'));
   for(const id of support){
    const item=row(id);assert.ok(visible().includes(id),id);
@@ -146,7 +155,7 @@ test('domain and inspection filters partition the catalog without inventing play
  const modes=['all','vehicle','utility','baseline','concept','inspectable','prototype','unmodeled'];
  const ids=(mode,domain='all',query='')=>ARSENAL.filter(item=>catalogMatches(item,mode,query,domain,MODEL_IDS)).map(item=>item.id);
  const knownModel=item=>item.ready==='vehicle'||MODEL_IDS.includes(item.id);
- for(const [mode,count] of [['all',58],['vehicle',29],['utility',9],['baseline',2],['concept',18],['inspectable',56],['prototype',18],['unmodeled',0]])assert.equal(ids(mode).length,count,mode);
+ for(const [mode,count] of [['all',58],['vehicle',29],['utility',9],['baseline',2],['concept',18],['inspectable',58],['prototype',18],['unmodeled',0]])assert.equal(ids(mode).length,count,mode);
  for(const d of domains)for(const m of modes){
   const expected=ARSENAL.filter(item=>item.domain===d&&(
    m==='all'||m===item.ready||(m==='inspectable'&&knownModel(item))||
@@ -165,7 +174,7 @@ test('domain and inspection filters partition the catalog without inventing play
  assert.deepEqual(ids('prototype','Air',''),[]);
  assert.deepEqual(ids('all','not-a-domain'),[]);
  assert.equal(catalogCanInspect(null,MODEL_IDS),false);
- assert.equal(ids('inspectable').length,ids('vehicle').length+ids('utility').length+ids('prototype').length);
+ assert.equal(ids('inspectable').length,ids('vehicle').length+ids('utility').length+ids('prototype').length+ids('baseline').length);
 });
 
 test('locker combines domain, preview readiness and search, resets all filters, and retains unsaved role choices',()=>{
@@ -197,7 +206,7 @@ test('locker combines domain, preview readiness and search, resets all filters, 
     clear.click();assert.ok(search.focused&&!catalog.hidden&&clear.disabled);
     assert.equal(domain.value,'all');assert.equal(filter.value,'all');assert.equal(search.value,'');assert.equal(visible().length,58);
     change(filter,'unmodeled');assert.equal(visible().length,0);assert.ok(catalog.hidden&&!controls.hidden);assert.match(results.textContent,/No equipment matches/);
-    change(filter,'inspectable');assert.equal(visible().length,56);assert.ok(visible().every(id=>row(id).children.some(n=>n.dataset.preview)));
+    change(filter,'inspectable');assert.equal(visible().length,58);assert.ok(visible().every(id=>row(id).children.some(n=>n.dataset.preview)));
     change(domain,'Sea');assert.ok(visible().includes('deepwatch'));
     assert.match(row('deepwatch').children.find(n=>n.dataset.vehicle).href,new RegExp('role='+role+'&episode='+ep.id+'$'));
    }

@@ -30,7 +30,7 @@ test('all actual fleet display previews reuse operation geometry budgets and ani
   assert.equal(preview.root.children.length,0);
  }
 });
-test('all nine utility previews retain the prior asset model and only supported concepts are previewable',()=>{
+test('all nine utility previews retain the prior asset model and all concepts and standard-issue equipment are previewable',()=>{
  for(const item of UTILITY){
   const preview=createDisplayModel(item.id);
   assert.ok(preview.root.isLOD,item.id);
@@ -42,8 +42,8 @@ test('all nine utility previews retain the prior asset model and only supported 
  const support=['veil-vest','dune-mask','medsling','float','relay-tower','storybox','field-grid','shelter','lightbridge','triage','trace-gloves','sable-kit','bridge-guard','caretaker','roadrunner','tideway','breakwater','bluehaven'];
  for(const a of ARSENAL.filter(x=>x.ready==='concept'||x.ready==='baseline')){
   const preview=createDisplayModel(a.id);
-  if(support.includes(a.id)){
-   assert.equal(a.ready,'concept');assert.ok(preview.root.isLOD,a.id);
+  if(support.includes(a.id)||['lumen-pulse','aegis-field'].includes(a.id)){
+   assert.equal(a.ready,support.includes(a.id)?'concept':'baseline');assert.ok(preview.root.isLOD,a.id);
    assert.ok(preview.budget(false).triangles>preview.budget(true).triangles,a.id);
    preview.pose(.5,true);assert.equal(preview.root.levels[1].object.visible,true);
    const resources=new Set();preview.root.traverse(n=>{if(n.geometry)resources.add(n.geometry);if(n.material)resources.add(n.material)});
