@@ -1,0 +1,69 @@
+// Original arcade mobility: abstract game units only, detached from real-world flight, weapons and navigation procedures.
+const craft=(id,name,kind,style,speed,handling,paint,station='cockpit')=>Object.freeze({id,name,kind,style,speed,handling,paint,station});
+export const FLEET=Object.freeze([
+ craft('zephyr','Zephyr Escort Jet','air','jet',42,1.15,0x6e9bad),
+ craft('aster','Aster Vanguard Fighter','air','jet',49,1,0x9a8775),
+ craft('solstice','Solstice Dart Fighter','air','delta',52,.95,0x83a5c1),
+ craft('wren','Wren Lift Helicopter','air','rotor',31,1.3,0x7cb09a),
+ craft('orchid','Orchid Lift Helicopter','air','tandem',28,1.1,0x9b8ab6),
+ craft('cloudline','Cloudline Airlift','air','cargo',36,.8,0xa8b4b0),
+ craft('kite','Kite Surveyor UAV','air','delta',36,1.25,0x9baf91,'remote station'),
+ craft('petal','Petal Wing','personal','wing',31,1.45,0x9fcca4,'open flight deck'),
+ craft('spark','Spark Flight Bike','personal','bike',36,1.35,0xd8a95a,'open flight deck'),
+ craft('veil','Veil Cloud Glider','personal','glider',29,1.6,0x738dbd,'open flight deck'),
+ craft('humming','Humming Fan Board','personal','board',31,1.7,0x89cabd,'open flight deck'),
+ craft('arc','Arc Halo Pod','personal','pod',34,1.3,0xc18aa1),
+ craft('mistral','Mistral Twin Lift','personal','twin',30,1.45,0x85b4c7,'open flight deck'),
+ craft('lark','Lark Sky Trike','personal','trike',30,1.5,0xe5bb7e,'open flight deck'),
+ craft('comet','Comet Jet Sled','personal','sled',38,1.25,0xd1917b,'open flight deck'),
+ craft('lumen','Lumen Ring Flyer','personal','ring',32,1.4,0xb7a9e4,'open flight deck'),
+ craft('drift','Drift Canopy Flyer','personal','canopy',28,1.55,0x9ed1de,'open flight deck'),
+ craft('tideglide','Tideglide Hovercraft','surface','hover',29,1.25,0x729b9b,'bridge'),
+ craft('dustkart','Dustline Tactical Kart','land','kart',30,1.6,0x8e9472,'driver station'),
+ craft('shieldkart','Shieldrunner Tactical Kart','land','kart',27,1.3,0x9d886e,'driver station'),
+ craft('deepwatch','Deepwatch Explorer Submarine','sub','sub',24,1.1,0x496b80,'submarine control room')
+]);
+export const CAVES=Object.freeze(Array.from({length:9},(_,i)=>Object.freeze({id:i+1,name:['Ember Vault','Cedar Hollow','Silver Atrium','Echo Nexus','Amber Grotto','Jade Hall','Meridian Cavern','Lantern Citadel','Garden Core'][i],color:[0x94694d,0x617b60,0x7a8796,0x6e7399,0xa78c58,0x537f75,0x8d7694,0x9a7458,0x61918b][i]})));
+export const fleetFor=id=>FLEET.find(v=>v.id===id)||FLEET[0];
+const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
+const safe=(n)=>Number.isFinite(n)?n:0;
+export function createMobility(id,role='ally',episode=1){
+ const craft=fleetFor(id),cave=craft.kind==='land',sub=craft.kind==='sub',surface=craft.kind==='surface';
+ const y=cave?2:sub?-30:surface?3:65;
+ const caveId=clamp(Math.floor(safe(episode)||1),1,9);
+ const gates=Array.from({length:5},(_,i)=>({x:[0,18,-15,12,0][i],y:y+(cave||surface?0:[0,5,-5,6,0][i]),z:-(i+1)*100,r:cave?15:surface?17:22}));
+ return {craft,role:role==='don'?'don':'ally',episode:caveId,cave:cave?CAVES[caveId-1]:null,player:{x:0,y,z:0},wing:{x:-12,y:y+(!cave&&!sub&&!surface?2:0),z:-25},speed:craft.speed*.75,throttle:.55,bank:0,pitch:0,time:0,status:'ready',view:'station',gates,gate:0,cleared:0,missed:0,energy:100,auxCooldown:0,auxTime:0,auxUses:0,auxMode:'primary',lights:true};
+}
+export function begin(s){if(s.status==='ready')s.status='playing';return s;}
+export function toggleMobilityPause(s){if(s.status==='playing')s.status='paused';else if(s.status==='paused')s.status='playing';return s;}
+export function useAux(s,mode='primary'){
+ if(s.status!=='playing'||s.auxCooldown>0||s.energy<10)return false;
+ s.energy-=10;s.auxCooldown=2;s.auxTime=.8;s.auxUses++;s.auxMode=s.craft.kind==='sub'&&mode==='rescue'?'rescue':'primary';return true;
+}
+export const auxiliaryName=s=>s.craft.kind==='sub'?'Survey pulse':s.craft.kind==='land'?'Fictional rapid pulse':s.craft.kind==='surface'?'Rescue beacon':'Signal beacon';
+export function stepMobility(s,dt,input={}){
+ if(s.status!=='playing')return s;
+ dt=clamp(safe(dt),0,.06);if(!dt)return s;
+ const {craft,player:p}=s,air=craft.kind==='air'||craft.kind==='personal',sub=craft.kind==='sub';
+ const dx=clamp(safe(input.x),-1,1),dy=clamp(safe(input.y),-1,1),power=clamp(safe(input.power),-1,1);
+ s.time+=dt;s.throttle=clamp(s.throttle+power*dt*.65,.15,1);
+ s.speed+=(craft.speed*(.45+.55*s.throttle)-s.speed)*Math.min(1,3*dt);
+ s.bank+=((-dx*.26)-s.bank)*Math.min(1,5*dt);
+ s.pitch+=((air||sub?dy*.18:0)-s.pitch)*Math.min(1,5*dt);
+ p.x=clamp(p.x+dx*22*craft.handling*dt,-72,72);
+ if(air)p.y=clamp(p.y+dy*17*craft.handling*dt,23,115);
+ if(sub)p.y=clamp(p.y+dy*10*craft.handling*dt,-58,-12);
+ const oldZ=p.z;p.z-=s.speed*dt;
+ const wanted={x:p.x-12,y:p.y+(air?2:0),z:p.z-25};
+ for(const k of ['x','y','z'])s.wing[k]+=(wanted[k]-s.wing[k])*Math.min(1,3*dt);
+ s.auxCooldown=Math.max(0,s.auxCooldown-dt);s.auxTime=Math.max(0,s.auxTime-dt);s.energy=Math.min(100,s.energy+dt*3);
+ if(input.aux)useAux(s);
+ while(s.gate<s.gates.length&&p.z<=s.gates[s.gate].z){
+  const g=s.gates[s.gate];if(oldZ>=g.z&&Math.hypot(p.x-g.x,p.y-g.y)<=g.r)s.cleared++;else s.missed++;
+  s.gate++;
+ }
+ if(s.gate===s.gates.length){s.status='complete';}
+ return s;
+}
+export const partnerName=s=>s.role==='ally'?'THE DON':'COALITION PARTNER';
+export function mobilitySnapshot(s){return {id:s.craft.id,kind:s.craft.kind,station:s.craft.station,role:s.role,partner:partnerName(s),episode:s.episode,cave:s.cave?.name??null,status:s.status,view:s.view,player:{...s.player},wing:{...s.wing},speed:s.speed,throttle:s.throttle,gate:s.gate,cleared:s.cleared,energy:s.energy,auxUses:s.auxUses,auxMode:s.auxMode,lights:s.lights}}

@@ -1,0 +1,41 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {existsSync} from 'node:fs';
+import {registerHooks} from 'node:module';
+// The static build copies Three from node_modules; support both built and clean npm worktrees.
+if(!existsSync(new URL('../public/casino-floor/three.module.js',import.meta.url))) {
+ const pinned=import.meta.resolve('three');
+ registerHooks({resolve(specifier,context,next){if(specifier==='../casino-floor/three.module.js'&&context.parentURL?.endsWith('/the-don/character-rig.js'))return {url:pinned,shortCircuit:true};return next(specifier,context)}});
+}
+const {buildCharacterRig,updateCharacterRig,rigSnapshot}=await import('../public/the-don/character-rig.js');
+const p={x:0,z:0,heading:Math.PI,hp:100};
+test('original Don and partner share independent articulated pivots and PBR surfaces',()=>{
+ for(const don of [false,true]){
+  const rig=buildCharacterRig(don),u=rig.userData;
+  assert.equal(rigSnapshot(rig).don,don);
+  assert.equal(u.head.parent,u.chest);assert.equal(u.jaw.parent,u.head);
+  for(const l of u.legs){assert.equal(l.knee.parent,l.hip);assert.equal(l.ankle.parent,l.knee)}
+  for(const a of u.arms){assert.equal(a.elbow.parent,a.shoulder);assert.equal(a.wrist.parent,a.elbow)}
+  let meshes=0;rig.traverse(o=>{if(o.isMesh){meshes++;assert.equal(o.material.isMeshStandardMaterial,true);assert.ok(o.geometry.attributes.normal.count>0)}});
+  assert.ok(meshes>=40&&meshes<=100,`mesh budget ${meshes}`);
+ }
+});
+test('movement produces smoothed articulated gait, then settles without a snap',()=>{
+ const rig=buildCharacterRig(true);updateCharacterRig(rig,p,.016,true);
+ let knee=0, elbow=0;
+ for(let i=1;i<=80;i++){updateCharacterRig(rig,{...p,x:i*.14},.02);const q=rigSnapshot(rig);knee=Math.max(knee,...q.knees);elbow=Math.min(elbow,...q.elbows)}
+ assert.ok(knee>.5&&elbow<-.4);assert.ok(rigSnapshot(rig).pace>.9);
+ updateCharacterRig(rig,{...p,x:80*.14},.02);assert.ok(rigSnapshot(rig).pace>.5);
+ for(let i=0;i<100;i++)updateCharacterRig(rig,{...p,x:80*.14},.02);
+ assert.ok(rigSnapshot(rig).pace<.01);
+});
+test('blink, injury expression, angle wrap and role-specific rig state remain finite',()=>{
+ const rig=buildCharacterRig(true);updateCharacterRig(rig,{...p,heading:Math.PI-.01},.016,true);
+ updateCharacterRig(rig,{...p,heading:-Math.PI+.01,hp:15},.02);
+ assert.ok(Math.abs(rig.rotation.y-Math.PI)<.03);
+ let blink=1;for(let i=0;i<220;i++){updateCharacterRig(rig,{...p,hp:15},.02);blink=Math.min(blink,rigSnapshot(rig).blink)}
+ assert.ok(blink<.15);assert.ok(rigSnapshot(rig).hurt>.95);
+ for(let i=0;i<100;i++)updateCharacterRig(rig,p,.02);
+ assert.ok(rigSnapshot(rig).hurt<.01);
+ assert.ok(rigSnapshot(buildCharacterRig(false)).pace===0);
+});

@@ -1,0 +1,48 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {ARSENAL,UTILITY,itemFor,readLoadout,writeLoadout,utilityStatus,useUtility,utilityGuide} from '../public/the-don/arsenal.js';
+import {EPISODES} from '../public/the-don/campaign.js';
+import {createRun,step,triggerShield} from '../public/the-don/game-core.js';
+test('catalog covers all twelve domains; identities unique, playable utilities have bounded charges and cooldowns',()=>{
+  assert.equal(ARSENAL.length,42);
+  assert.equal(new Set(ARSENAL.map(a=>a.id)).size,ARSENAL.length);
+  for(const domain of ['Infantry','Protection','Reconnaissance','Espionage','Communications','Medical','Rescue','Land','Air','Sea','Engineering','Logistics'])assert.ok(ARSENAL.some(a=>a.domain===domain),domain);
+  assert.equal(UTILITY.length,7);
+  for(const a of UTILITY){assert.ok(a.charges>0&&a.charges<=3);assert.ok(a.cooldown>=8&&a.cooldown<=24);assert.equal(itemFor(a.id),a)}
+  assert.equal(ARSENAL.filter(a=>a.ready==='baseline').length,2);
+});
+test('loadouts are local, role-specific, validated, and recover from invalid/blocked storage',()=>{
+  const data={};const st={getItem:k=>data[k],setItem:(k,v)=>data[k]=v};
+  assert.deepEqual(readLoadout(st),{don:'harbor',ally:'mender'});
+  assert.equal(writeLoadout(st,{don:'iris',ally:'cairn'}),true);assert.deepEqual(readLoadout(st),{don:'iris',ally:'mender'});
+  assert.equal(writeLoadout({setItem(){throw Error()}},{}),false);
+  assert.deepEqual(readLoadout({getItem(){throw Error()}}),{don:'harbor',ally:'mender'});
+});
+test('each chapter and both roles accept every playable utility and preserve baseline mission state',()=>{
+  for(const e of EPISODES)for(const role of ['don','ally'])for(const a of UTILITY){
+    const s=createRun(e,role,'runner',a.id);assert.equal(s.inventory.id,a.id);assert.equal(s.inventory.charges,a.charges);
+    assert.equal(s.progress,0);assert.equal(s.shield,100);assert.equal(s.mode,role);
+  }
+  assert.equal(createRun(EPISODES[0],'don','runner','glyph').inventory.id,'harbor');
+});
+test('mender affects nearest injured eligible player or ally only and retry never spends or resurrects',()=>{
+ const s=createRun(EPISODES[0],'ally','runner','mender');
+ assert.equal(useUtility(s).ok,false);assert.equal(s.inventory.charges,3);
+ s.player.hp=82;s.ally.hp=42;assert.ok(useUtility(s).ok);assert.equal(s.ally.hp,67);assert.equal(s.player.hp,82);
+ assert.equal(useUtility(s).ok,false);assert.equal(s.inventory.charges,2);
+ s.time=20;s.ally.hp=0;s.player.hp=98;assert.ok(useUtility(s).ok);assert.equal(s.ally.hp,0);assert.equal(s.player.hp,100);
+ s.time=40;s.ally.hp=23;s.ally.x=30;assert.equal(useUtility(s).ok,false);
+});
+test('relay, decoy and barrier are bounded and cannot stack with the baseline field',()=>{
+ const relay=createRun(EPISODES[0],'don','runner','whisper');
+ assert.equal(useUtility(relay).ok,false);relay.shield=93;assert.ok(useUtility(relay).ok);assert.equal(relay.shield,100);
+ for(const id of ['echo','harbor']){const s=createRun(EPISODES[0],'ally','runner',id);triggerShield(s);assert.equal(useUtility(s).ok,false);s.shieldActive=0;assert.ok(useUtility(s).ok);assert.ok(s.shieldActive>0&&s.shieldActive<=3);assert.equal(s.inventory.charges,1);assert.equal(useUtility(s).ok,false)}
+});
+test('guides are fictional, expire in simulation time, consume finite charges, and cannot activate after completion',()=>{
+ for(const id of ['iris','glimpse','lifeline']){
+  const s=createRun(EPISODES[0],'ally','runner',id);assert.ok(useUtility(s).ok);assert.ok(utilityGuide(s));assert.equal(utilityStatus(s).charges,2);
+  s.drones=[];s.spawnCd=1e9;for(let i=0;i<201;i++)step(s,.04);assert.equal(utilityGuide(s),'');
+  s.time=100;assert.ok(useUtility(s).ok);s.time=200;assert.ok(useUtility(s).ok);
+  s.time=300;assert.equal(useUtility(s).ok,false);s.status='complete';assert.equal(useUtility(s).ok,false);
+ }
+});

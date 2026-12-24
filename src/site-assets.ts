@@ -1,6 +1,7 @@
 // Shared routing for the premium static assets. APIs are routed before this.
 /** Short game URLs redirect (308) to the page's real folder, so its relative ./*.js and ./*.css load. */
 export const SITE_REDIRECTS: Record<string,string> = {
+  '/the-don':'/the-don/index.html','/the-don/':'/the-don/index.html',
   '/slaughterhouse9':'/slaughterhouse9/index.html','/slaughterhouse9/':'/slaughterhouse9/index.html',
   '/truth-ave':'/casino-floor/truth-ave.html','/truth-ave/':'/casino-floor/truth-ave.html','/casino-floor/truth-ave':'/casino-floor/truth-ave.html',
   '/truth-ave/terms':'/casino-floor/truth-ave-terms.html','/truth-ave-terms':'/casino-floor/truth-ave-terms.html',
@@ -42,7 +43,17 @@ const KC3D = ESTATES.replace("connect-src 'self' https: blob:", "connect-src 'se
 const SEEN = "default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors 'none'";
 // The card tables: the usual policy plus Sexchun 8 Radio (YouTube's player, his recorded voice).
 const ROOM = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; frame-src https://www.youtube-nocookie.com; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'; worker-src 'self'";
+// THE DON: exact-page policies. The cave's embedded vehicle operation must be same-origin;
+// the entertainment tent accepts only the privacy-enhanced YouTube embed origin.
+const DON = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-src 'none'; frame-ancestors 'none'";
+export function siteFrameOptions(path:string): string | undefined {
+  return path==='/the-don/mobility.html'?'SAMEORIGIN':undefined;
+}
 export function sitePagePolicy(path: string): string | undefined {
+  if(path==='/the-don/index.html')return DON.replace("frame-src 'none'","frame-src 'self'");
+  if(path==='/the-don/mobility.html')return DON.replace("frame-ancestors 'none'","frame-ancestors 'self'");
+  if(path==='/the-don/garden.html')return DON.replace("frame-src 'none'","frame-src https://www.youtube-nocookie.com");
+  if(path==='/the-don/skyshield.html')return DON;
   if(path==='/room.html')return ROOM;
   if(path==='/casino-floor/black-salt.html')return SEEN;
   if(path==='/casino-floor/bb-sight-worker.js')return SF_WORKER;
