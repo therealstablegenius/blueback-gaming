@@ -1,0 +1,2389 @@
+[
+ {
+  "page": "ales-circle",
+  "button": "Drive in",
+  "radioBefore": false,
+  "firstClick": {
+   "tapped": true,
+   "radio": false,
+   "el": "BUTTON#enter"
+  },
+  "reached": true,
+  "stolen": false,
+  "after": {
+   "box": [
+    160,
+    12,
+    378,
+    334
+   ],
+   "cls": "sx8 sx8-tr on tv",
+   "live": true,
+   "hits": [
+    {
+     "start": false,
+     "el": "button#sound",
+     "text": "Sound on",
+     "rect": [
+      228,
+      12,
+      310,
+      56
+     ]
+    },
+    {
+     "start": false,
+     "el": "a.b",
+     "text": "Leave",
+     "rect": [
+      318,
+      12,
+      378,
+      56
+     ]
+    }
+   ]
+  },
+  "radioOn": true,
+  "settledMs": 5500,
+  "control": {
+   "text": "Sound on",
+   "radio": true
+  },
+  "ok": false
+ },
+ {
+  "page": "badly-broken",
+  "button": "Start the generator",
+  "radioBefore": false,
+  "firstClick": {
+   "tapped": true,
+   "radio": false,
+   "el": "BUTTON#enter"
+  },
+  "reached": true,
+  "stolen": false,
+  "after": {
+   "box": [
+    160,
+    12,
+    378,
+    334
+   ],
+   "cls": "sx8 sx8-tr on tv",
+   "live": true,
+   "hits": [
+    {
+     "start": false,
+     "el": "button#voices",
+     "text": "Voices on",
+     "rect": [
+      137,
+      12,
+      220,
+      56
+     ]
+    },
+    {
+     "start": false,
+     "el": "button#sound",
+     "text": "Sound on",
+     "rect": [
+      228,
+      12,
+      310,
+      56
+     ]
+    },
+    {
+     "start": false,
+     "el": "a.b",
+     "text": "Leave",
+     "rect": [
+      318,
+      12,
+      378,
+      56
+     ]
+    }
+   ]
+  },
+  "radioOn": true,
+  "settledMs": 5500,
+  "control": {
+   "text": "Voices on",
+   "radio": true
+  },
+  "ok": false
+ },
+ {
+  "page": "black-salt",
+  "button": "Begin",
+  "radioBefore": false,
+  "firstClick": {
+   "tapped": true,
+   "radio": false,
+   "el": "BUTTON#enter"
+  },
+  "reached": true,
+  "stolen": false,
+  "after": {
+   "box": [
+    12,
+    709,
+    230,
+    832
+   ],
+   "cls": "sx8 sx8-bl on",
+   "live": true,
+   "hits": [
+    {
+     "start": false,
+     "el": "button",
+     "text": "▲",
+     "rect": [
+      69,
+      721,
+      121,
+      773
+     ]
+    },
+    {
+     "start": false,
+     "el": "button",
+     "text": "◀",
+     "rect": [
+      12,
+      778,
+      64,
+      830
+     ]
+    },
+    {
+     "start": false,
+     "el": "button",
+     "text": "▼",
+     "rect": [
+      69,
+      778,
+      121,
+      830
+     ]
+    },
+    {
+     "start": false,
+     "el": "button",
+     "text": "▶",
+     "rect": [
+      126,
+      778,
+      178,
+      830
+     ]
+    }
+   ]
+  },
+  "radioOn": true,
+  "settledMs": 5500,
+  "control": {
+   "text": "Let it see you",
+   "radio": false
+  }
+ },
+ {
+  "page": "bullet-train",
+  "button": "KANSAS CITY → ST. LOUIS ▸",
+  "radioBefore": false,
+  "firstClick": null,
+  "reached": false,
+  "stolen": false,
+  "after": {
+   "box": [
+    12,
+    510,
+    230,
+    832
+   ],
+   "cls": "sx8 sx8-bl on tv",
+   "live": true,
+   "hits": [
+    {
+     "start": false,
+     "el": "input#bt-quiz-auto",
+     "text": "",
+     "rect": [
+      27,
+      526,
+      40,
+      539
+     ]
+    },
+    {
+     "start": true,
+     "el": "button.bt-btn",
+     "text": "KANSAS CITY → ST. LOUIS ▸",
+     "rect": [
+      23,
+      577,
+      244,
+      621
+     ]
+    },
+    {
+     "start": false,
+     "el": "button.bt-btn",
+     "text": "ST. LOUIS → KANSAS CITY ▸",
+     "rect": [
+      23,
+      633,
+      244,
+      677
+     ]
+    },
+    {
+     "start": false,
+     "el": "a",
+     "text": "Manual",
+     "rect": [
+      23,
+      791,
+      65,
+      808
+     ]
+    },
+    {
+     "start": false,
+     "el": "a",
+     "text": "Privacy",
+     "rect": [
+      75,
+      791,
+      115,
+      808
+     ]
+    }
+   ]
+  },
+  "radioOn": true,
+  "settledMs": 5500,
+  "control": {
+   "text": "✕",
+   "radio": false
+  },
+  "ok": false
+ },
+ {
+  "page": "causeway",
+  "button": "All doors",
+  "radioBefore": false,
+  "firstClick": {
+   "tapped": false,
+   "radio": true,
+   "el": "B"
+  },
+  "reached": false,
+  "stolen": true,
+  "after": {
+   "box": [
+    160,
+    12,
+    378,
+    334
+   ],
+   "cls": "sx8 sx8-tr on tv",
+   "live": true,
+   "hits": [
+    {
+     "start": true,
+     "el": "button#all",
+     "text": "All doors",
+     "rect": [
+      230,
+      12,
+      309,
+      56
+     ]
+    },
+    {
+     "start": false,
+     "el": "a.b",
+     "text": "Lobby",
+     "rect": [
+      317,
+      12,
+      378,
+      56
+     ]
+    }
+   ]
+  },
+  "radioOn": true,
+  "settledMs": 5500,
+  "control": {
+   "text": "Walk the causeway",
+   "radio": false
+  },
+  "ok": false
+ },
+ {
+  "page": "cave-kit",
+  "button": "Dive",
+  "radioBefore": false,
+  "firstClick": {
+   "tapped": true,
+   "radio": false,
+   "el": "BUTTON"
+  },
+  "reached": true,
+  "stolen": false,
+  "after": {
+   "box": [
+    160,
+    12,
+    378,
+    334
+   ],
+   "cls": "sx8 sx8-tr on tv",
+   "live": true,
+   "hits": []
+  },
+  "radioOn": true,
+  "control": {
+   "text": "↑",
+   "radio": false
+  },
+  "ok": true
+ },
+ {
+  "page": "cave-world",
+  "button": "Enter the cave",
+  "radioBefore": false,
+  "firstClick": {
+   "tapped": true,
+   "radio": false,
+   "el": "BUTTON#click"
+  },
+  "reached": true,
+  "stolen": false,
+  "after": {
+   "box": [
+    160,
+    12,
+    378,
+    334
+   ],
+   "cls": "sx8 sx8-tr on tv",
+   "live": true,
+   "hits": [
+    {
+     "start": false,
+     "el": "a",
+     "text": "Exit cave",
+     "rect": [
+      148,
+      67,
+      219,
+      111
+     ]
+    }
+   ]
+  },
+  "radioOn": true,
+  "settledMs": 5500,
+  "control": {
+   "text": "Walk / fly",
+   "radio": false
+  }
+ },
+ {
+  "page": "courtroom",
+  "button": "Wide",
+  "radioBefore": false,
+  "firstClick": {
+   "tapped": true,
+   "radio": false,
+   "el": "BUTTON"
+  },
+  "reached": true,
+  "stolen": false,
+  "after": {
+   "box": [
+    160,
+    12,
+    378,
+    334
+   ],
+   "cls": "sx8 sx8-tr on tv",
+   "live": true,
+   "hits": [
+    {
+     "start": false,
+     "el": "button.cam-btn",
+     "text": "Judge",
+     "rect": [
+      179,
+      6,
+      348,
+      48
+     ]
+    },
+    {
+     "start": false,
+     "el": "button.cam-btn",
+     "text": "Defense",
+     "rect": [
+      179,
+      52,
+      348,
+      94
+     ]
+    }
+   ]
+  },
+  "radioOn": true,
+  "settledMs": 5500,
+  "control": {
+   "text": "Judge",
+   "radio": true
+  },
+  "ok": false
+ },
+ {
+  "page": "crossing",
+  "button": "START SWIMMING",
+  "radioBefore": false,
+  "firstClick": {
+   "tapped": true,
+   "radio": false,
+   "el": "BUTTON#start"
+  },
+  "reached": true,
+  "stolen": false,
+  "after": {
+   "box": [
+    160,
+    12,
+    378,
+    346
+   ],
+   "cls": "sx8 sx8-tr on tv",
+   "live": true,
+   "hits": []
+  },
+  "radioOn": true,
+  "control": {
+   "text": "Stroke",
+   "radio": false
+  },
+  "ok": true
+ },
+ {
+  "page": "diesel",
+  "button": "START YO DIESEL ▸",
+  "radioBefore": false,
+  "firstClick": {
+   "tapped": true,
+   "radio": false,
+   "el": "BUTTON#sd-start"
+  },
+  "reached": true,
+  "stolen": false,
+  "after": {
+   "box": [
+    160,
+    12,
+    378,
+    334
+   ],
+   "cls": "sx8 sx8-tr on tv",
+   "live": true,
+   "hits": []
+  },
+  "radioOn": true,
+  "control": {
+   "text": "🎲 ROLL (Space)",
+   "radio": false
+  },
+  "ok": true
+ },
+ {
+  "page": "drag",
+  "button": "Race",
+  "radioBefore": false,
+  "firstClick": {
+   "tapped": true,
+   "radio": false,
+   "el": "BUTTON#race"
+  },
+  "reached": true,
+  "stolen": false,
+  "after": {
+   "box": [
+    160,
+    12,
+    378,
+    334
+   ],
+   "cls": "sx8 sx8-tr on tv",
+   "live": true,
+   "hits": []
+  },
+  "radioOn": true,
+  "control": {
+   "text": "Thrusters",
+   "radio": false
+  },
+  "ok": true
+ },
+ {
+  "page": "dungeon-chamber",
+  "button": "↑",
+  "radioBefore": false,
+  "firstClick": {
+   "tapped": true,
+   "radio": false,
+   "el": "BUTTON"
+  },
+  "reached": true,
+  "stolen": false,
+  "after": {
+   "box": [
+    160,
+    12,
+    378,
+    334
+   ],
+   "cls": "sx8 sx8-tr on tv",
+   "live": true,
+   "hits": []
+  },
+  "radioOn": true,
+  "control": {
+   "text": "←",
+   "radio": false
+  },
+  "ok": true
+ },
+ {
+  "page": "estates",
+  "button": "Claim the deed ▸",
+  "radioBefore": false,
+  "firstClick": {
+   "tapped": true,
+   "radio": false,
+   "el": "BUTTON"
+  },
+  "reached": true,
+  "stolen": false,
+  "after": {
+   "box": [
+    160,
+    12,
+    378,
+    334
+   ],
+   "cls": "sx8 sx8-tr on tv",
+   "live": true,
+   "hits": []
+  },
+  "radioOn": true,
+  "control": {
+   "text": "Walk the grounds ▸",
+   "radio": false
+  },
+  "ok": true
+ },
+ {
+  "page": "fleet",
+  "button": "Set sail",
+  "radioBefore": false,
+  "firstClick": {
+   "tapped": true,
+   "radio": false,
+   "el": "BUTTON#sail"
+  },
+  "reached": true,
+  "stolen": false,
+  "after": {
+   "box": [
+    160,
+    12,
+    378,
+    334
+   ],
+   "cls": "sx8 sx8-tr on tv",
+   "live": true,
+   "hits": [
+    {
+     "start": false,
+     "el": "button",
+     "text": "A5",
+     "rect": [
+      163,
+      -2,
+      194,
+      30
+     ]
+    },
+    {
+     "start": false,
+     "el": "button",
+     "text": "A6",
+     "rect": [
+      196,
+      -2,
+      227,
+      30
+     ]
+    },
+    {
+     "start": false,
+     "el": "button",
+     "text": "A7",
+     "rect": [
+      229,
+      -2,
+      260,
+      30
+     ]
+    },
+    {
+     "start": false,
+     "el": "button",
+     "text": "A8",
+     "rect": [
+      262,
+      -2,
+      294,
+      30
+     ]
+    },
+    {
+     "start": false,
+     "el": "button",
+     "text": "A9",
+     "rect": [
+      296,
+      -2,
+      327,
+      30
+     ]
+    },
+    {
+     "start": false,
+     "el": "button",
+     "text": "A10",
+     "rect": [
+      329,
+      -2,
+      360,
+      30
+     ]
+    },
+    {
+     "start": false,
+     "el": "button",
+     "text": "B5",
+     "rect": [
+      163,
+      32,
+      194,
+      63
+     ]
+    },
+    {
+     "start": false,
+     "el": "button",
+     "text": "B6",
+     "rect": [
+      196,
+      32,
+      227,
+      63
+     ]
+    },
+    {
+     "start": false,
+     "el": "button",
+     "text": "B7",
+     "rect": [
+      229,
+      32,
+      260,
+      63
+     ]
+    },
+    {
+     "start": false,
+     "el": "button",
+     "text": "B8",
+     "rect": [
+      262,
+      32,
+      294,
+      63
+     ]
+    },
+    {
+     "start": false,
+     "el": "button",
+     "text": "B9",
+     "rect": [
+      296,
+      32,
+      327,
+      63
+     ]
+    },
+    {
+     "start": false,
+     "el": "button",
+     "text": "B10",
+     "rect": [
+      329,
+      32,
+      360,
+      63
+     ]
+    },
+    {
+     "start": false,
+     "el": "button",
+     "text": "C5",
+     "rect": [
+      163,
+      65,
+      194,
+      96
+     ]
+    },
+    {
+     "start": false,
+     "el": "button",
+     "text": "C6",
+     "rect": [
+      196,
+      65,
+      227,
+      96
+     ]
+    },
+    {
+     "start": false,
+     "el": "button",
+     "text": "C7",
+     "rect": [
+      229,
+      65,
+      260,
+      96
+     ]
+    },
+    {
+     "start": false,
+     "el": "button",
+     "text": "C8",
+     "rect": [
+      262,
+      65,
+      294,
+      96
+     ]
+    },
+    {
+     "start": false,
+     "el": "button",
+     "text": "C9",
+     "rect": [
+      296,
+      65,
+      327,
+      96
+     ]
+    },
+    {
+     "start": false,
+     "el": "button",
+     "text": "C10",
+     "rect": [
+      329,
+      65,
+      360,
+      96
+     ]
+    },
+    {
+     "start": false,
+     "el": "button",
+     "text": "D5",
+     "rect": [
+      163,
+      98,
+      194,
+      129
+     ]
+    },
+    {
+     "start": false,
+     "el": "button",
+     "text": "D6",
+     "rect": [
+      196,
+      98,
+      227,
+      129
+     ]
+    },
+    {
+     "start": false,
+     "el": "button",
+     "text": "D7",
+     "rect": [
+      229,
+      98,
+      260,
+      129
+     ]
+    },
+    {
+     "start": false,
+     "el": "button",
+     "text": "D8",
+     "rect": [
+      262,
+      98,
+      294,
+      129
+     ]
+    },
+    {
+     "start": false,
+     "el": "button",
+     "text": "D9",
+     "rect": [
+      296,
+      98,
+      327,
+      129
+     ]
+    },
+    {
+     "start": false,
+     "el": "button",
+     "text": "D10",
+     "rect": [
+      329,
+      98,
+      360,
+      129
+     ]
+    },
+    {
+     "start": false,
+     "el": "button",
+     "text": "E5",
+     "rect": [
+      163,
+      131,
+      194,
+      162
+     ]
+    },
+    {
+     "start": false,
+     "el": "button",
+     "text": "E6",
+     "rect": [
+      196,
+      131,
+      227,
+      162
+     ]
+    },
+    {
+     "start": false,
+     "el": "button",
+     "text": "E7",
+     "rect": [
+      229,
+      131,
+      260,
+      162
+     ]
+    },
+    {
+     "start": false,
+     "el": "button",
+     "text": "E8",
+     "rect": [
+      262,
+      131,
+      294,
+      162
+     ]
+    },
+    {
+     "start": false,
+     "el": "button",
+     "text": "E9",
+     "rect": [
+      296,
+      131,
+      327,
+      162
+     ]
+    },
+    {
+     "start": false,
+     "el": "button",
+     "text": "E10",
+     "rect": [
+      329,
+      131,
+      360,
+      162
+     ]
+    },
+    {
+     "start": false,
+     "el": "button",
+     "text": "F5",
+     "rect": [
+      163,
+      164,
+      194,
+      196
+     ]
+    },
+    {
+     "start": false,
+     "el": "button",
+     "text": "F6",
+     "rect": [
+      196,
+      164,
+      227,
+      196
+     ]
+    },
+    {
+     "start": false,
+     "el": "button",
+     "text": "F7",
+     "rect": [
+      229,
+      164,
+      260,
+      196
+     ]
+    },
+    {
+     "start": false,
+     "el": "button",
+     "text": "F8",
+     "rect": [
+      262,
+      164,
+      294,
+      196
+     ]
+    },
+    {
+     "start": false,
+     "el": "button",
+     "text": "F9",
+     "rect": [
+      296,
+      164,
+      327,
+      196
+     ]
+    },
+    {
+     "start": false,
+     "el": "button",
+     "text": "F10",
+     "rect": [
+      329,
+      164,
+      360,
+      196
+     ]
+    },
+    {
+     "start": false,
+     "el": "button",
+     "text": "G5",
+     "rect": [
+      163,
+      198,
+      194,
+      229
+     ]
+    },
+    {
+     "start": false,
+     "el": "button",
+     "text": "G6",
+     "rect": [
+      196,
+      198,
+      227,
+      229
+     ]
+    },
+    {
+     "start": false,
+     "el": "button",
+     "text": "G7",
+     "rect": [
+      229,
+      198,
+      260,
+      229
+     ]
+    },
+    {
+     "start": false,
+     "el": "button",
+     "text": "G8",
+     "rect": [
+      262,
+      198,
+      294,
+      229
+     ]
+    },
+    {
+     "start": false,
+     "el": "button",
+     "text": "G9",
+     "rect": [
+      296,
+      198,
+      327,
+      229
+     ]
+    },
+    {
+     "start": false,
+     "el": "button",
+     "text": "G10",
+     "rect": [
+      329,
+      198,
+      360,
+      229
+     ]
+    },
+    {
+     "start": false,
+     "el": "button",
+     "text": "H5",
+     "rect": [
+      163,
+      231,
+      194,
+      262
+     ]
+    },
+    {
+     "start": false,
+     "el": "button",
+     "text": "H6",
+     "rect": [
+      196,
+      231,
+      227,
+      262
+     ]
+    },
+    {
+     "start": false,
+     "el": "button",
+     "text": "H7",
+     "rect": [
+      229,
+      231,
+      260,
+      262
+     ]
+    },
+    {
+     "start": false,
+     "el": "button",
+     "text": "H8",
+     "rect": [
+      262,
+      231,
+      294,
+      262
+     ]
+    },
+    {
+     "start": false,
+     "el": "button",
+     "text": "H9",
+     "rect": [
+      296,
+      231,
+      327,
+      262
+     ]
+    },
+    {
+     "start": false,
+     "el": "button",
+     "text": "H10",
+     "rect": [
+      329,
+      231,
+      360,
+      262
+     ]
+    },
+    {
+     "start": false,
+     "el": "button",
+     "text": "I5",
+     "rect": [
+      163,
+      264,
+      194,
+      295
+     ]
+    },
+    {
+     "start": false,
+     "el": "button",
+     "text": "I6",
+     "rect": [
+      196,
+      264,
+      227,
+      295
+     ]
+    },
+    {
+     "start": false,
+     "el": "button",
+     "text": "I7",
+     "rect": [
+      229,
+      264,
+      260,
+      295
+     ]
+    },
+    {
+     "start": false,
+     "el": "button",
+     "text": "I8",
+     "rect": [
+      262,
+      264,
+      294,
+      295
+     ]
+    },
+    {
+     "start": false,
+     "el": "button",
+     "text": "I9",
+     "rect": [
+      296,
+      264,
+      327,
+      295
+     ]
+    },
+    {
+     "start": false,
+     "el": "button",
+     "text": "I10",
+     "rect": [
+      329,
+      264,
+      360,
+      295
+     ]
+    },
+    {
+     "start": false,
+     "el": "button",
+     "text": "J5",
+     "rect": [
+      163,
+      297,
+      194,
+      328
+     ]
+    },
+    {
+     "start": false,
+     "el": "button",
+     "text": "J6",
+     "rect": [
+      196,
+      297,
+      227,
+      328
+     ]
+    },
+    {
+     "start": false,
+     "el": "button",
+     "text": "J7",
+     "rect": [
+      229,
+      297,
+      260,
+      328
+     ]
+    },
+    {
+     "start": false,
+     "el": "button",
+     "text": "J8",
+     "rect": [
+      262,
+      297,
+      294,
+      328
+     ]
+    },
+    {
+     "start": false,
+     "el": "button",
+     "text": "J9",
+     "rect": [
+      296,
+      297,
+      327,
+      328
+     ]
+    },
+    {
+     "start": false,
+     "el": "button",
+     "text": "J10",
+     "rect": [
+      329,
+      297,
+      360,
+      328
+     ]
+    }
+   ]
+  },
+  "radioOn": true,
+  "settledMs": 5500,
+  "control": {
+   "text": "B1",
+   "radio": false
+  }
+ },
+ {
+  "page": "gate70",
+  "button": "AMERICA · I-70 27th Street to ",
+  "radioBefore": false,
+  "firstClick": {
+   "tapped": true,
+   "radio": false,
+   "el": "B"
+  },
+  "reached": true,
+  "stolen": false,
+  "after": {
+   "box": [
+    160,
+    12,
+    378,
+    334
+   ],
+   "cls": "sx8 sx8-tr on tv",
+   "live": true,
+   "hits": []
+  },
+  "radioOn": true,
+  "control": {
+   "text": "EUROPE · THE OLD ROAD\nLondon t",
+   "radio": false
+  },
+  "ok": true
+ },
+ {
+  "page": "heavell",
+  "button": "Open the box",
+  "radioBefore": false,
+  "firstClick": {
+   "tapped": true,
+   "radio": false,
+   "el": "BUTTON#go"
+  },
+  "reached": true,
+  "stolen": false,
+  "after": {
+   "box": [
+    160,
+    12,
+    378,
+    343
+   ],
+   "cls": "sx8 sx8-tr on tv",
+   "live": true,
+   "hits": [
+    {
+     "start": false,
+     "el": "button#book",
+     "text": "Ledger",
+     "rect": [
+      242,
+      12,
+      309,
+      56
+     ]
+    },
+    {
+     "start": false,
+     "el": "button#pause",
+     "text": "Pause",
+     "rect": [
+      317,
+      12,
+      378,
+      56
+     ]
+    }
+   ]
+  },
+  "radioOn": true,
+  "settledMs": 5500,
+  "control": {
+   "text": "Ledger",
+   "radio": true
+  },
+  "ok": false
+ },
+ {
+  "page": "heist",
+  "button": "PLAN A HEIST ▸",
+  "radioBefore": false,
+  "firstClick": {
+   "tapped": false,
+   "radio": true,
+   "el": "DIV"
+  },
+  "reached": false,
+  "stolen": true,
+  "after": {
+   "box": [
+    160,
+    12,
+    378,
+    334
+   ],
+   "cls": "sx8 sx8-tr on tv",
+   "live": true,
+   "hits": [
+    {
+     "start": true,
+     "el": "button#hx-new.hx-btn",
+     "text": "PLAN A HEIST ▸",
+     "rect": [
+      222,
+      302,
+      349,
+      346
+     ]
+    }
+   ]
+  },
+  "radioOn": true,
+  "settledMs": 5500,
+  "control": {
+   "text": "MAKE A CREW CODE",
+   "radio": false
+  },
+  "ok": false
+ },
+ {
+  "page": "howard-mall",
+  "button": "Go in",
+  "radioBefore": false,
+  "firstClick": {
+   "tapped": true,
+   "radio": false,
+   "el": "BUTTON#enter"
+  },
+  "reached": true,
+  "stolen": false,
+  "after": {
+   "box": [
+    160,
+    12,
+    378,
+    334
+   ],
+   "cls": "sx8 sx8-tr on tv",
+   "live": true,
+   "hits": [
+    {
+     "start": false,
+     "el": "button#slips",
+     "text": "Receipts",
+     "rect": [
+      224,
+      12,
+      298,
+      56
+     ]
+    },
+    {
+     "start": false,
+     "el": "button#lift",
+     "text": "Elevator",
+     "rect": [
+      304,
+      12,
+      378,
+      56
+     ]
+    },
+    {
+     "start": false,
+     "el": "button#sound",
+     "text": "Sound on",
+     "rect": [
+      234,
+      62,
+      314,
+      106
+     ]
+    },
+    {
+     "start": false,
+     "el": "a.b",
+     "text": "Leave",
+     "rect": [
+      320,
+      62,
+      378,
+      106
+     ]
+    }
+   ]
+  },
+  "radioOn": true,
+  "settledMs": 5500,
+  "control": {
+   "text": "Receipts",
+   "radio": true
+  },
+  "ok": false
+ },
+ {
+  "page": "i70",
+  "button": "DRIVE INTO TRUTH AVE ▸",
+  "radioBefore": false,
+  "firstClick": {
+   "tapped": true,
+   "radio": false,
+   "el": "BUTTON#trip-go"
+  },
+  "reached": true,
+  "stolen": false,
+  "after": {
+   "box": [
+    160,
+    12,
+    378,
+    334
+   ],
+   "cls": "sx8 sx8-tr on tv",
+   "live": true,
+   "hits": []
+  },
+  "radioOn": true,
+  "control": {
+   "text": "◀",
+   "radio": false
+  },
+  "ok": true
+ },
+ {
+  "page": "index",
+  "button": "Enter",
+  "radioBefore": false,
+  "firstClick": {
+   "tapped": true,
+   "radio": false,
+   "el": "BUTTON#openingEnter"
+  },
+  "reached": true,
+  "stolen": false,
+  "after": {
+   "box": [
+    160,
+    12,
+    378,
+    334
+   ],
+   "cls": "sx8 sx8-tr on tv",
+   "live": true,
+   "hits": [
+    {
+     "start": false,
+     "el": "button#hallVoice",
+     "text": "Voice on",
+     "rect": [
+      187,
+      18,
+      256,
+      58
+     ]
+    },
+    {
+     "start": false,
+     "el": "button#ez-hall",
+     "text": "♥ Ez",
+     "rect": [
+      264,
+      18,
+      302,
+      58
+     ]
+    },
+    {
+     "start": false,
+     "el": "a.room-tab",
+     "text": "All ten tables",
+     "rect": [
+      137,
+      66,
+      253,
+      110
+     ]
+    },
+    {
+     "start": false,
+     "el": "a.room-tab",
+     "text": "Play Classic 777",
+     "rect": [
+      261,
+      66,
+      376,
+      110
+     ]
+    },
+    {
+     "start": false,
+     "el": "a",
+     "text": "Every RTP, exactly — enumerate",
+     "rect": [
+      14,
+      252,
+      343,
+      270
+     ]
+    }
+   ]
+  },
+  "radioOn": true,
+  "settledMs": 5500,
+  "control": {
+   "text": "Mute sound",
+   "radio": false
+  },
+  "ok": true,
+  "limit": "the casino hall: menu buttons above, room doors below, on every part of the screen"
+ },
+ {
+  "page": "kc-3d",
+  "button": "Go",
+  "radioBefore": false,
+  "firstClick": {
+   "tapped": false,
+   "radio": true,
+   "el": "SECTION"
+  },
+  "reached": false,
+  "stolen": true,
+  "after": {
+   "box": [
+    160,
+    12,
+    378,
+    334
+   ],
+   "cls": "sx8 sx8-tr on tv",
+   "live": true,
+   "hits": [
+    {
+     "start": false,
+     "el": "input",
+     "text": "Address or corner",
+     "rect": [
+      22,
+      47,
+      314,
+      88
+     ]
+    },
+    {
+     "start": true,
+     "el": "button",
+     "text": "Go",
+     "rect": [
+      320,
+      47,
+      368,
+      88
+     ]
+    }
+   ]
+  },
+  "radioOn": true,
+  "settledMs": 5500,
+  "control": {
+   "text": "Map",
+   "radio": false
+  },
+  "ok": false
+ },
+ {
+  "page": "killa-city",
+  "button": "[IND] Independence Ave",
+  "radioBefore": false,
+  "firstClick": {
+   "tapped": true,
+   "radio": false,
+   "el": "BUTTON"
+  },
+  "reached": true,
+  "stolen": false,
+  "after": {
+   "box": [
+    160,
+    12,
+    378,
+    334
+   ],
+   "cls": "sx8 sx8-tr on tv",
+   "live": true,
+   "hits": []
+  },
+  "radioOn": true,
+  "control": {
+   "text": "[IND] Independence Ave",
+   "radio": false
+  },
+  "ok": true
+ },
+ {
+  "page": "ozark-dive",
+  "button": "DIVE ▸",
+  "radioBefore": false,
+  "firstClick": {
+   "tapped": true,
+   "radio": false,
+   "el": "BUTTON#dv-start"
+  },
+  "reached": true,
+  "stolen": false,
+  "after": {
+   "box": [
+    160,
+    12,
+    378,
+    334
+   ],
+   "cls": "sx8 sx8-tr on tv",
+   "live": true,
+   "hits": []
+  },
+  "radioOn": true,
+  "control": {
+   "text": "▲ Up",
+   "radio": false
+  },
+  "ok": true
+ },
+ {
+  "page": "paramotor",
+  "button": "THE SLIDER RUN · +400 AFK Bluf",
+  "radioBefore": false,
+  "firstClick": {
+   "tapped": true,
+   "radio": false,
+   "el": "SPAN"
+  },
+  "reached": true,
+  "stolen": false,
+  "after": {
+   "box": [
+    160,
+    12,
+    378,
+    334
+   ],
+   "cls": "sx8 sx8-tr on tv",
+   "live": true,
+   "hits": []
+  },
+  "radioOn": true,
+  "control": {
+   "text": "◀ BRAKE",
+   "radio": false
+  },
+  "ok": true
+ },
+ {
+  "page": "paseo",
+  "button": "LET'S RIDE",
+  "radioBefore": false,
+  "firstClick": null,
+  "reached": false,
+  "stolen": false,
+  "after": {
+   "box": [
+    12,
+    510,
+    230,
+    832
+   ],
+   "cls": "sx8 sx8-bl on tv",
+   "live": true,
+   "hits": [
+    {
+     "start": false,
+     "el": "button#pd-t-left",
+     "text": "◀",
+     "rect": [
+      6,
+      712,
+      78,
+      770
+     ]
+    },
+    {
+     "start": false,
+     "el": "button#pd-t-right",
+     "text": "▶",
+     "rect": [
+      82,
+      712,
+      154,
+      770
+     ]
+    },
+    {
+     "start": false,
+     "el": "button.pd-ride",
+     "text": "OV-X1 Valkyrie (full fairing, ",
+     "rect": [
+      21,
+      509,
+      369,
+      565
+     ]
+    },
+    {
+     "start": false,
+     "el": "button.pd-ride",
+     "text": "OV-X9 Interceptor (bare carbon",
+     "rect": [
+      21,
+      571,
+      369,
+      627
+     ]
+    },
+    {
+     "start": true,
+     "el": "button#pd-go.pd-btn",
+     "text": "LET'S RIDE",
+     "rect": [
+      21,
+      697,
+      139,
+      741
+     ]
+    },
+    {
+     "start": false,
+     "el": "a",
+     "text": "Hallway",
+     "rect": [
+      144,
+      789,
+      188,
+      806
+     ]
+    },
+    {
+     "start": false,
+     "el": "a",
+     "text": "Manual",
+     "rect": [
+      198,
+      789,
+      240,
+      806
+     ]
+    }
+   ]
+  },
+  "radioOn": true,
+  "settledMs": 5500,
+  "control": {
+   "text": "◀",
+   "radio": true
+  },
+  "ok": false
+ },
+ {
+  "page": "prison-sim",
+  "button": "↑",
+  "radioBefore": false,
+  "firstClick": {
+   "tapped": true,
+   "radio": false,
+   "el": "BUTTON"
+  },
+  "reached": true,
+  "stolen": false,
+  "after": {
+   "box": [
+    160,
+    12,
+    378,
+    334
+   ],
+   "cls": "sx8 sx8-tr on tv",
+   "live": true,
+   "hits": []
+  },
+  "radioOn": true,
+  "control": {
+   "text": "←",
+   "radio": false
+  },
+  "ok": true
+ },
+ {
+  "page": "prison-werewolf",
+  "button": "↑",
+  "radioBefore": false,
+  "firstClick": {
+   "tapped": true,
+   "radio": false,
+   "el": "BUTTON"
+  },
+  "reached": true,
+  "stolen": false,
+  "after": {
+   "box": [
+    160,
+    12,
+    378,
+    334
+   ],
+   "cls": "sx8 sx8-tr on tv",
+   "live": true,
+   "hits": []
+  },
+  "radioOn": true,
+  "control": {
+   "text": "←",
+   "radio": false
+  },
+  "ok": true
+ },
+ {
+  "page": "prospect",
+  "button": "BOARD",
+  "radioBefore": false,
+  "firstClick": {
+   "tapped": true,
+   "radio": false,
+   "el": "BUTTON#pr-t-board"
+  },
+  "reached": true,
+  "stolen": false,
+  "after": {
+   "box": [
+    160,
+    12,
+    378,
+    334
+   ],
+   "cls": "sx8 sx8-tr on tv",
+   "live": true,
+   "hits": [
+    {
+     "start": false,
+     "el": "select#pr-car",
+     "text": "1981 Pontiac Trans Am — Arizon",
+     "rect": [
+      33,
+      158,
+      369,
+      202
+     ]
+    }
+   ]
+  },
+  "radioOn": true,
+  "settledMs": 5500,
+  "control": {
+   "text": "USE",
+   "radio": false
+  }
+ },
+ {
+  "page": "queen",
+  "button": "Take the first drop",
+  "radioBefore": false,
+  "firstClick": {
+   "tapped": true,
+   "radio": false,
+   "el": "BUTTON#go"
+  },
+  "reached": true,
+  "stolen": false,
+  "after": {
+   "box": [
+    160,
+    12,
+    378,
+    334
+   ],
+   "cls": "sx8 sx8-tr on tv",
+   "live": true,
+   "hits": [
+    {
+     "start": false,
+     "el": "button#pause",
+     "text": "Pause",
+     "rect": [
+      317,
+      12,
+      378,
+      56
+     ]
+    }
+   ]
+  },
+  "radioOn": true,
+  "settledMs": 5500,
+  "control": {
+   "text": "Pause",
+   "radio": true
+  },
+  "ok": false
+ },
+ {
+  "page": "riverboat",
+  "button": "CAST OFF ▸",
+  "radioBefore": false,
+  "firstClick": {
+   "tapped": true,
+   "radio": false,
+   "el": "BUTTON#rr-go"
+  },
+  "reached": true,
+  "stolen": false,
+  "after": {
+   "box": [
+    160,
+    12,
+    378,
+    334
+   ],
+   "cls": "sx8 sx8-tr on tv",
+   "live": true,
+   "hits": []
+  },
+  "radioOn": true,
+  "control": {
+   "text": "◀",
+   "radio": false
+  },
+  "ok": true
+ },
+ {
+  "page": "room",
+  "button": "Focus",
+  "radioBefore": false,
+  "firstClick": {
+   "tapped": true,
+   "radio": false,
+   "el": "BUTTON#focus"
+  },
+  "reached": true,
+  "stolen": false,
+  "after": {
+   "box": [
+    86,
+    428,
+    304,
+    726
+   ],
+   "cls": "sx8 sx8-br on tv",
+   "live": true,
+   "hits": []
+  },
+  "radioOn": true,
+  "control": {
+   "text": "Mute sound",
+   "radio": false
+  },
+  "ok": true
+ },
+ {
+  "page": "she-devil",
+  "button": "START THE NIGHT",
+  "radioBefore": false,
+  "firstClick": null,
+  "reached": false,
+  "stolen": false,
+  "after": {
+   "box": [
+    12,
+    510,
+    230,
+    832
+   ],
+   "cls": "sx8 sx8-bl on tv",
+   "live": true,
+   "hits": [
+    {
+     "start": false,
+     "el": "button#sd-t-left",
+     "text": "←",
+     "rect": [
+      8,
+      764,
+      59,
+      812
+     ]
+    },
+    {
+     "start": false,
+     "el": "button#sd-t-right",
+     "text": "→",
+     "rect": [
+      63,
+      764,
+      113,
+      812
+     ]
+    },
+    {
+     "start": false,
+     "el": "button#sd-t-duck",
+     "text": "DUCK",
+     "rect": [
+      117,
+      764,
+      168,
+      812
+     ]
+    },
+    {
+     "start": true,
+     "el": "button#sd-go.sd-btn",
+     "text": "START THE NIGHT",
+     "rect": [
+      27,
+      636,
+      199,
+      680
+     ]
+    },
+    {
+     "start": false,
+     "el": "a",
+     "text": "Hallway",
+     "rect": [
+      150,
+      746,
+      194,
+      763
+     ]
+    },
+    {
+     "start": false,
+     "el": "a",
+     "text": "Manual",
+     "rect": [
+      204,
+      746,
+      246,
+      763
+     ]
+    }
+   ]
+  },
+  "radioOn": true,
+  "settledMs": 5500,
+  "control": {
+   "text": "←",
+   "radio": true
+  },
+  "ok": false
+ },
+ {
+  "page": "stl-nights",
+  "button": "Play night 5: Water Main",
+  "radioBefore": false,
+  "firstClick": {
+   "tapped": true,
+   "radio": false,
+   "el": "BUTTON#go"
+  },
+  "reached": true,
+  "stolen": false,
+  "after": {
+   "box": [
+    160,
+    12,
+    378,
+    343
+   ],
+   "cls": "sx8 sx8-tr on tv",
+   "live": true,
+   "hits": [
+    {
+     "start": false,
+     "el": "button#book",
+     "text": "Ledger",
+     "rect": [
+      242,
+      12,
+      309,
+      56
+     ]
+    },
+    {
+     "start": false,
+     "el": "button#pause",
+     "text": "Pause",
+     "rect": [
+      317,
+      12,
+      378,
+      56
+     ]
+    }
+   ]
+  },
+  "radioOn": true,
+  "settledMs": 5500,
+  "control": {
+   "text": "Ledger",
+   "radio": true
+  },
+  "ok": false
+ },
+ {
+  "page": "sunken-town",
+  "button": "Begin the descent Check gauges",
+  "radioBefore": false,
+  "firstClick": {
+   "tapped": true,
+   "radio": false,
+   "el": "BUTTON"
+  },
+  "reached": true,
+  "stolen": false,
+  "after": {
+   "box": [
+    160,
+    12,
+    378,
+    387
+   ],
+   "cls": "sx8 sx8-tr on tv",
+   "live": true,
+   "hits": [
+    {
+     "start": false,
+     "el": "button#dive3dBtn.d3toggle",
+     "text": "🤿 DIVE IT IN 3D — swim the to",
+     "rect": [
+      16,
+      146,
+      374,
+      217
+     ]
+    }
+   ]
+  },
+  "radioOn": true,
+  "settledMs": 5500,
+  "control": {
+   "text": "🤿 DIVE IT IN 3D — swim the to",
+   "radio": true
+  },
+  "ok": false
+ },
+ {
+  "page": "truth-ave",
+  "button": "ENTER KCMO GRID (AUDIO + 3D)",
+  "radioBefore": false,
+  "firstClick": null,
+  "reached": false,
+  "stolen": false,
+  "after": {
+   "box": [
+    160,
+    232,
+    378,
+    554
+   ],
+   "cls": "sx8 sx8-mr on tv",
+   "live": true,
+   "hits": [
+    {
+     "start": false,
+     "el": "button.char-card",
+     "text": "TASHA JENKINS (35)\nEAST SIDE P",
+     "rect": [
+      16,
+      258,
+      374,
+      374
+     ]
+    },
+    {
+     "start": true,
+     "el": "button#btn-start.btn",
+     "text": "ENTER KCMO GRID (AUDIO + 3D)",
+     "rect": [
+      53,
+      398,
+      337,
+      446
+     ]
+    },
+    {
+     "start": false,
+     "el": "button#btn-howard.btn",
+     "text": "PLAY AS HOWARD · 300 AFK · 15-",
+     "rect": [
+      22,
+      458,
+      368,
+      522
+     ]
+    }
+   ]
+  },
+  "radioOn": true,
+  "settledMs": 5500,
+  "control": {
+   "text": "ELENA MORALES (31)\nGRID FIELD ",
+   "radio": false
+  },
+  "ok": false
+ },
+ {
+  "page": "underground",
+  "button": "Doors",
+  "radioBefore": false,
+  "firstClick": {
+   "tapped": true,
+   "radio": false,
+   "el": "BUTTON"
+  },
+  "reached": true,
+  "stolen": false,
+  "after": {
+   "box": [
+    160,
+    12,
+    378,
+    334
+   ],
+   "cls": "sx8 sx8-tr on tv",
+   "live": true,
+   "hits": [
+    {
+     "start": false,
+     "el": "button.tab",
+     "text": "Council",
+     "rect": [
+      134,
+      72,
+      256,
+      116
+     ]
+    },
+    {
+     "start": false,
+     "el": "button.tab",
+     "text": "Roster",
+     "rect": [
+      260,
+      72,
+      382,
+      116
+     ]
+    },
+    {
+     "start": false,
+     "el": "button.tab",
+     "text": "Depth",
+     "rect": [
+      134,
+      120,
+      256,
+      164
+     ]
+    },
+    {
+     "start": false,
+     "el": "button.tab",
+     "text": "Manor",
+     "rect": [
+      260,
+      120,
+      382,
+      164
+     ]
+    },
+    {
+     "start": false,
+     "el": "a.go",
+     "text": "THE DUNGEON",
+     "rect": [
+      169,
+      216,
+      289,
+      260
+     ]
+    },
+    {
+     "start": false,
+     "el": "a.go",
+     "text": "BREAKOUT (WOLF)",
+     "rect": [
+      132,
+      266,
+      278,
+      310
+     ]
+    }
+   ]
+  },
+  "radioOn": true,
+  "settledMs": 5500,
+  "control": {
+   "text": "Council",
+   "radio": true
+  },
+  "ok": false
+ }
+]
