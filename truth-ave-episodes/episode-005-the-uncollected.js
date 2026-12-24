@@ -64,7 +64,7 @@ export const EPISODE = Object.freeze({
 const P = {
   us40BlueRidge: { lat: 39.045500, lon: -94.458000, label: 'E US Highway 40 & Blue Ridge Blvd' },
   blueRidgeRaytown: { lat: 39.007800, lon: -94.482500, label: 'Raytown Rd & Blue Ridge Blvd' },
-  gregoryRaytown: { lat: 38.992500, lon: -94.472000, label: 'Raytown Rd & E Gregory Blvd' },
+  gregoryRaytown: { lat: 38.994272, lon: -94.464082, label: 'Raytown Rd & E Gregory Blvd' },
   mo350Raytown: { lat: 38.988000, lon: -94.463500, label: 'Raytown Rd & MO-350 Hwy' },
   raytownSite: { lat: 38.984500, lon: -94.459000, label: '10301 Raytown Rd · Drop-Off Site' },
 };

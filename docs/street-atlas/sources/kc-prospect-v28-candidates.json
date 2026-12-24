@@ -1,0 +1,698 @@
+{
+  "status": "candidate only; no gameplay correction yet",
+  "sourceUrl": "https://www2.census.gov/geo/tiger/TIGER2026/ROADS/tl_2026_29095_roads.zip",
+  "sourceDate": "2026-10-14",
+  "reviewDate": "2026-12-23",
+  "license": "US Government public domain",
+  "independentSource": "OpenStreetMap contributors",
+  "independentLicense": "ODbL 1.0",
+  "independentLicenseUrl": "https://www.openstreetmap.org/copyright",
+  "coordinateOrder": "longitude latitude",
+  "corrections": [
+    {
+      "file": "episode-008-the-refreeze.js",
+      "key": "main39th",
+      "label": "Main St & E 39th St",
+      "previous": [
+        -94.5857,
+        39.057
+      ],
+      "point": [
+        -94.586105,
+        39.056576
+      ],
+      "offsetM": 58.7,
+      "tile": [
+        39,
+        59
+      ],
+      "ways": [
+        {
+          "name": "Main St",
+          "linearId": "110381501012",
+          "county": "29095",
+          "coordinates": [
+            [
+              -94.585999,
+              39.058382
+            ],
+            [
+              -94.586105,
+              39.056576
+            ],
+            [
+              -94.586177,
+              39.05534
+            ]
+          ]
+        },
+        {
+          "name": "E 39th St",
+          "linearId": "1106073066042",
+          "county": "29095",
+          "coordinates": [
+            [
+              -94.586105,
+              39.056576
+            ],
+            [
+              -94.585044,
+              39.056538
+            ]
+          ]
+        }
+      ],
+      "correctedLabel": "Main St & E 39th St",
+      "streetKeys": [
+        "kc-main_st",
+        "kc-e_39_st"
+      ],
+      "municipality": "Kansas City",
+      "gameSpace": "Truth Ave / Prospect Episode 8",
+      "tileRoads": [
+        [
+          "Main St",
+          3,
+          [
+            3096,
+            4000,
+            3001,
+            2382,
+            2895,
+            576,
+            2861,
+            0
+          ]
+        ],
+        [
+          "E 39th St",
+          3,
+          [
+            2895,
+            576,
+            3956,
+            538,
+            4079,
+            534,
+            5000,
+            499
+          ]
+        ],
+        [
+          "E 39 St",
+          3,
+          [
+            2895,
+            576,
+            3956,
+            538,
+            4079,
+            534,
+            5000,
+            499
+          ]
+        ]
+      ],
+      "tileUrl": "https://bluebackgaming.com/api/kc/tile/39/59",
+      "osm": {
+        "node": "4955550964",
+        "coordinate": [
+          -94.586105,
+          39.056576
+        ],
+        "offsetM": 0.0,
+        "ways": [
+          {
+            "id": "509755013",
+            "url": "https://www.openstreetmap.org/way/509755013",
+            "version": "7",
+            "date": "2025-05-15T16:36:53Z",
+            "name": "East 39th Street",
+            "highway": "secondary",
+            "nodes": [
+              [
+                "4955550964",
+                -94.586105,
+                39.056576
+              ],
+              [
+                "12840369280",
+                -94.5860382,
+                39.0565736
+              ]
+            ]
+          },
+          {
+            "id": "509755014",
+            "url": "https://www.openstreetmap.org/way/509755014",
+            "version": "9",
+            "date": "2026-11-02T07:33:42Z",
+            "name": "Main Street",
+            "highway": "secondary",
+            "nodes": [
+              [
+                "2634464268",
+                -94.5861007,
+                39.0566537
+              ],
+              [
+                "4955550964",
+                -94.586105,
+                39.056576
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "file": "episode-008-the-refreeze.js",
+      "key": "broadway39th",
+      "label": "Broadway Blvd & W 39th St",
+      "previous": [
+        -94.5908,
+        39.057
+      ],
+      "point": [
+        -94.590768,
+        39.056743
+      ],
+      "offsetM": 28.7,
+      "tile": [
+        38,
+        59
+      ],
+      "ways": [
+        {
+          "name": "Broadway Blvd",
+          "linearId": "1108312029713",
+          "county": "29095",
+          "coordinates": [
+            [
+              -94.590703,
+              39.057958
+            ],
+            [
+              -94.590768,
+              39.056743
+            ],
+            [
+              -94.590818,
+              39.055838
+            ]
+          ]
+        },
+        {
+          "name": "W 39 St",
+          "linearId": "1106087449255",
+          "county": "29095",
+          "coordinates": [
+            [
+              -94.589529,
+              39.056698
+            ],
+            [
+              -94.590768,
+              39.056743
+            ],
+            [
+              -94.591499,
+              39.056767
+            ]
+          ]
+        }
+      ],
+      "correctedLabel": "Broadway Blvd & W 39th St",
+      "streetKeys": [
+        "kc-broadway_blvd",
+        "kc-w_39th_st"
+      ],
+      "municipality": "Kansas City",
+      "gameSpace": "Truth Ave / Prospect Episode 8",
+      "tileRoads": [
+        [
+          "Broadway Blvd",
+          3,
+          [
+            3407,
+            4000,
+            3329,
+            2564,
+            3297,
+            1958,
+            3232,
+            743,
+            3191,
+            0
+          ]
+        ],
+        [
+          "W 39th St",
+          3,
+          [
+            5000,
+            679,
+            4542,
+            696,
+            4471,
+            698,
+            3232,
+            743,
+            2501,
+            767,
+            932,
+            822,
+            0,
+            851
+          ]
+        ],
+        [
+          "W 39 St",
+          3,
+          [
+            5000,
+            679,
+            4542,
+            696,
+            4471,
+            698,
+            3232,
+            743,
+            2501,
+            767,
+            932,
+            822,
+            0,
+            851
+          ]
+        ]
+      ],
+      "tileUrl": "https://bluebackgaming.com/api/kc/tile/38/59",
+      "osm": {
+        "node": "190982905",
+        "coordinate": [
+          -94.5907628,
+          39.0567415
+        ],
+        "offsetM": 0.48,
+        "ways": [
+          {
+            "id": "505671850",
+            "url": "https://www.openstreetmap.org/way/505671850",
+            "version": "9",
+            "date": "2022-06-24T18:43:03Z",
+            "name": "West 39th Street",
+            "highway": "secondary",
+            "nodes": [
+              [
+                "5373600046",
+                -94.5909281,
+                39.0567473
+              ],
+              [
+                "190982905",
+                -94.5907628,
+                39.0567415
+              ]
+            ]
+          },
+          {
+            "id": "774308294",
+            "url": "https://www.openstreetmap.org/way/774308294",
+            "version": "9",
+            "date": "2026-06-18T12:27:09Z",
+            "name": "Broadway Boulevard",
+            "highway": "secondary",
+            "nodes": [
+              [
+                "5373600060",
+                -94.5907681,
+                39.0566623
+              ],
+              [
+                "190982905",
+                -94.5907628,
+                39.0567415
+              ],
+              [
+                "5404501820",
+                -94.5907594,
+                39.0568316
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "file": "episode-008-the-refreeze.js",
+      "key": "paseo39th",
+      "label": "The Paseo & E 39th St",
+      "previous": [
+        -94.5655,
+        39.057
+      ],
+      "point": [
+        -94.567486,
+        39.055915
+      ],
+      "offsetM": 209.7,
+      "tile": [
+        43,
+        58
+      ],
+      "ways": [
+        {
+          "name": "The Paseo",
+          "linearId": "1108310724344",
+          "county": "29095",
+          "coordinates": [
+            [
+              -94.567422,
+              39.057089
+            ],
+            [
+              -94.567486,
+              39.055915
+            ],
+            [
+              -94.567587,
+              39.054129
+            ]
+          ]
+        },
+        {
+          "name": "E 39th St",
+          "linearId": "1106073066042",
+          "county": "29095",
+          "coordinates": [
+            [
+              -94.568637,
+              39.055963
+            ],
+            [
+              -94.567486,
+              39.055915
+            ],
+            [
+              -94.566345,
+              39.055877
+            ]
+          ]
+        }
+      ],
+      "correctedLabel": "The Paseo & E 39th St",
+      "streetKeys": [
+        "kc-the_paseo",
+        "kc-e_39_st"
+      ],
+      "municipality": "Kansas City",
+      "gameSpace": "Truth Ave / Prospect Episode 8",
+      "tileRoads": [
+        [
+          "The Paseo",
+          3,
+          [
+            1519,
+            4000,
+            1514,
+            3915,
+            1413,
+            2129,
+            1312,
+            344,
+            1293,
+            0
+          ]
+        ],
+        [
+          "E 39th St",
+          3,
+          [
+            0,
+            3977,
+            276,
+            3967,
+            318,
+            3965,
+            363,
+            3963,
+            1514,
+            3915,
+            2655,
+            3877,
+            2754,
+            3874,
+            3850,
+            3830,
+            5000,
+            3787
+          ]
+        ],
+        [
+          "E 39 St",
+          3,
+          [
+            0,
+            3977,
+            276,
+            3967,
+            318,
+            3965,
+            363,
+            3963,
+            1514,
+            3915,
+            2655,
+            3877,
+            2754,
+            3874,
+            3850,
+            3830,
+            5000,
+            3787
+          ]
+        ]
+      ],
+      "tileUrl": "https://bluebackgaming.com/api/kc/tile/43/58",
+      "osm": {
+        "node": "191147031",
+        "coordinate": [
+          -94.567486,
+          39.055915
+        ],
+        "offsetM": 0.0,
+        "ways": [
+          {
+            "id": "18538870",
+            "url": "https://www.openstreetmap.org/way/18538870",
+            "version": "11",
+            "date": "2021-03-08T10:10:32Z",
+            "name": "East 39th Street",
+            "highway": "secondary",
+            "nodes": [
+              [
+                "5628239033",
+                -94.5676403,
+                39.0559214
+              ],
+              [
+                "191147031",
+                -94.567486,
+                39.055915
+              ]
+            ]
+          },
+          {
+            "id": "1547662396",
+            "url": "https://www.openstreetmap.org/way/1547662396",
+            "version": "1",
+            "date": "2026-08-06T11:42:43Z",
+            "name": "The Paseo",
+            "highway": "secondary",
+            "nodes": [
+              [
+                "5628239030",
+                -94.56749,
+                39.0558443
+              ],
+              [
+                "191147031",
+                -94.567486,
+                39.055915
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "file": "episode-008-the-refreeze.js",
+      "key": "prospect39th",
+      "label": "Prospect Ave & E 39th St",
+      "previous": [
+        -94.5545,
+        39.057
+      ],
+      "point": [
+        -94.55359,
+        39.055445
+      ],
+      "offsetM": 189.9,
+      "tile": [
+        46,
+        58
+      ],
+      "ways": [
+        {
+          "name": "Prospect Ave",
+          "linearId": "1106087449270",
+          "county": "29095",
+          "coordinates": [
+            [
+              -94.553491,
+              39.057234
+            ],
+            [
+              -94.55359,
+              39.055445
+            ],
+            [
+              -94.553684,
+              39.053638
+            ]
+          ]
+        },
+        {
+          "name": "E 39th St",
+          "linearId": "1106073066042",
+          "county": "29095",
+          "coordinates": [
+            [
+              -94.554704,
+              39.055477
+            ],
+            [
+              -94.55359,
+              39.055445
+            ],
+            [
+              -94.552442,
+              39.055407
+            ]
+          ]
+        }
+      ],
+      "correctedLabel": "Prospect Ave & E 39th St",
+      "streetKeys": [
+        "kc-prospect_ave",
+        "kc-e_39_st"
+      ],
+      "municipality": "Kansas City",
+      "gameSpace": "Truth Ave / Prospect Episode 8",
+      "tileRoads": [
+        [
+          "Prospect Ave",
+          3,
+          [
+            441,
+            4000,
+            410,
+            3445,
+            316,
+            1638,
+            231,
+            0
+          ]
+        ],
+        [
+          "E 39th St",
+          3,
+          [
+            0,
+            3457,
+            410,
+            3445,
+            1558,
+            3407,
+            2722,
+            3358,
+            3855,
+            3314,
+            5000,
+            3283
+          ]
+        ],
+        [
+          "E 39 St",
+          3,
+          [
+            0,
+            3457,
+            410,
+            3445,
+            1558,
+            3407,
+            2722,
+            3358,
+            3855,
+            3314,
+            5000,
+            3283
+          ]
+        ]
+      ],
+      "tileUrl": "https://bluebackgaming.com/api/kc/tile/46/58",
+      "osm": {
+        "node": "190994685",
+        "coordinate": [
+          -94.55359,
+          39.055445
+        ],
+        "offsetM": 0.0,
+        "ways": [
+          {
+            "id": "505207302",
+            "url": "https://www.openstreetmap.org/way/505207302",
+            "version": "7",
+            "date": "2023-07-23T05:36:33Z",
+            "name": "East 39th Street",
+            "highway": "secondary",
+            "nodes": [
+              [
+                "190994685",
+                -94.55359,
+                39.055445
+              ],
+              [
+                "6311914032",
+                -94.553472,
+                39.0554411
+              ]
+            ]
+          },
+          {
+            "id": "1423231035",
+            "url": "https://www.openstreetmap.org/way/1423231035",
+            "version": "1",
+            "date": "2025-08-19T05:20:43Z",
+            "name": "Prospect Avenue",
+            "highway": "secondary",
+            "nodes": [
+              [
+                "190994685",
+                -94.55359,
+                39.055445
+              ],
+              [
+                "10003341566",
+                -94.5535938,
+                39.0553728
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
