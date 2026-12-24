@@ -13,13 +13,13 @@ export function orderedFleet({kind='all',order='catalog',embedded=false,profile}
  const rank=Object.hasOwn(compare,order)?compare[order]:()=>0;
  return pool.sort((a,b)=>rank(a,b)||catalogIndex.get(a.id)-catalogIndex.get(b.id));
 }
-export function fleetSelection(craft,profile){
+export function fleetSelection(craft,profile,persistent=true){
  const checked=tried(profile,craft.id);
  const support=reliefInfo(craft.id);
  const stats='Max arcade pace '+craft.speed+' · Steering '+craft.handling.toFixed(2)+'×';
  const result=checked?(profile.courses[craft.id]+'/5 rings'):'No recorded course';
  const relief=support&&Object.hasOwn(profile?.support??{},craft.id)?' · '+profile.support[craft.id]+'/5 support': '';
- return {stats,record:'Local best (all roles and episodes): '+result+relief};
+ return {stats,record:(persistent?'Local best (all roles and episodes): ':'Course best (local save unavailable): ')+result+relief};
 }
 export function renderFleetList(host,crafts,chosen,onSelect){
  const doc=host.ownerDocument;

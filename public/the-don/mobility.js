@@ -1,7 +1,7 @@
 import {FLEET,CAVES,fleetFor,createMobility,begin,stepMobility,toggleMobilityPause,useAux,auxiliaryControl,reliefInfo,supportStatus,checkpointGuidance,mobilityDebrief,replayMobility,previousAttemptLabel,partnerName,mobilitySnapshot} from './mobility-core.js';
 import {MobilityInput,MobilityMotion} from './mobility-input.js';
 import {MobilityRenderer} from './mobility-render.js';
-import {readGarden,recordMobility} from './garden-profile.js';
+import {createMobilityRecords} from './mobility-records.js';
 import {orderedFleet,fleetSelection,renderFleetList} from './mobility-hangar.js';
 const $=id=>document.getElementById(id),query=new URLSearchParams(location.search);
 const embedded=query.get('embedded')==='1'&&window.parent!==window;
@@ -9,6 +9,7 @@ if(embedded){$('campaign-return').textContent='‹ Surface mission';$('campaign-
 const groups=[['all','All '+FLEET.length],['air','Aircraft'],['personal','Personal flyers'],['surface','Surface fleet'],['ground','Ground relief'],['land','Cave karts'],['sub','Submarine']];
 let chosen=embedded?'dustkart':'zephyr',category=embedded?'land':'all',state=null,renderer=null,last=performance.now(),raf=0;
 const held=new MobilityMotion(), padInput=new MobilityInput();
+const records=createMobilityRecords(()=>window.localStorage);
 let padStatus='',visible=!document.hidden,previousAttempt=null;
 try{$('role').value=JSON.parse(localStorage.getItem('bb-the-don-v1')||'{}').mode==='don'?'don':'ally'}catch{}
 for(const c of CAVES){const opt=document.createElement('option');opt.value=c.id;opt.textContent='Episode '+c.id+' · '+c.name;$('episode').append(opt)}
@@ -16,14 +17,14 @@ $('episode').value=String(Math.min(9,Math.max(1,Number(query.get('episode'))||1)
 if(FLEET.some(c=>c.id===query.get('vehicle')&&(!embedded||c.kind==='land')))chosen=query.get('vehicle');
 if(!embedded&&['ally','don'].includes(query.get('role')))$('role').value=query.get('role');
 if(embedded){$('episode').disabled=true;$('role').disabled=true}
-function hangarProfile(){try{return readGarden(localStorage)}catch{return readGarden(null)}}
-function select(id,profile=hangarProfile()){chosen=id;const c=fleetFor(id);$('selected-name').textContent=c.name;$('selected-type').textContent=c.kind.toUpperCase()+' · '+c.station.toUpperCase();$('selected-info').textContent=(reliefInfo(c.id)?reliefInfo(c.id)[1]+' Activate the auxiliary near a checkpoint and clear the ring to earn a support completion.':null)??(c.kind==='land'?'Explore the episode cave operations center with fictional rapid pulse effects.':c.kind==='sub'?'Underwater survey, depth control, systems reserve and virtual sonar pulse.':c.kind==='surface'?'Coastal hover course and rescue beacon.':'Pilot a fictional aircraft in formation with your AI partner.');const details=fleetSelection(c,profile);$('selected-stats').textContent=details.stats;$('selected-record').textContent=details.record;for(const b of $('fleet').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.craft===id))}
+function hangarProfile(){return records.read()}
+function select(id,record=hangarProfile()){chosen=id;const c=fleetFor(id);$('selected-name').textContent=c.name;$('selected-type').textContent=c.kind.toUpperCase()+' · '+c.station.toUpperCase();$('selected-info').textContent=(reliefInfo(c.id)?reliefInfo(c.id)[1]+' Activate the auxiliary near a checkpoint and clear the ring to earn a support completion.':null)??(c.kind==='land'?'Explore the episode cave operations center with fictional rapid pulse effects.':c.kind==='sub'?'Underwater survey, depth control, systems reserve and virtual sonar pulse.':c.kind==='surface'?'Coastal hover course and rescue beacon.':'Pilot a fictional aircraft in formation with your AI partner.');const details=fleetSelection(c,record.profile,record.persistent);$('selected-stats').textContent=details.stats;$('selected-record').textContent=details.record;for(const b of $('fleet').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.craft===id))}
 function list(){
- const profile=hangarProfile(),crafts=orderedFleet({kind:category,order:$('fleet-order').value,embedded,profile});
+ const record=hangarProfile(),crafts=orderedFleet({kind:category,order:$('fleet-order').value,embedded,profile:record.profile});
  if(!crafts.some(c=>c.id===chosen))chosen=crafts[0].id;
  renderFleetList($('fleet'),crafts,chosen,id=>select(id));
  $('fleet-count').textContent=crafts.length+' craft';
- select(chosen,profile);
+ select(chosen,record);
 }
 for(const [id,label] of groups.filter(([id])=>!embedded||id==='land')){const b=document.createElement('button');b.textContent=label;b.dataset.group=id;b.setAttribute('aria-pressed',String(category===id));b.onclick=()=>{category=id;for(const a of $('categories').children)a.setAttribute('aria-pressed',String(a===b));list()};$('categories').append(b)}
 $('fleet-order').addEventListener('change',list);
@@ -100,7 +101,7 @@ function pollPad(){
 function showDebrief(s,record){
  const view=mobilityDebrief(s);
  $('result-context').textContent='Episode '+s.episode+' · '+(s.role==='don'?'Play as The Don':'Fly with The Don')+' · '+view.elapsed+' elapsed';
- $('result-best').textContent='Local course best '+(record.courses[s.craft.id]||0)+' / '+s.gates.length;
+ $('result-best').textContent=(record.persistent?'Local course best ':'Course best (local save unavailable) ')+(record.profile.courses[s.craft.id]||0)+' / '+s.gates.length;
  const previous=$('result-previous');previous.textContent=previousAttemptLabel(previousAttempt);previous.hidden=!previousAttempt;
  const list=$('result-checkpoints');list.replaceChildren();
  for(const row of view.rows){
@@ -117,7 +118,7 @@ function frame(t){
  const before=state,pad=pollPad();
  if(!state||!renderer||state!==before||state.status==='complete')return;
  stepMobility(state,dt,input(pad));renderer.render(state);hud();
- if(state.status==='complete'){const record=recordMobility(localStorage,state.craft.id,state.cleared,state.support?.completed||0);$('hud').hidden=true;$('pause').hidden=true;$('result').hidden=false;$('result-title').textContent=state.craft.name;$('result-score').textContent=state.cleared+' of '+state.gates.length+' gates cleared · '+state.auxUses+' auxiliary activations.'+(state.support?' '+supportStatus(state).label+': '+state.support.completed+'/5 · Local best '+(record.support[state.craft.id]||0)+'/5.':'');showDebrief(state,record);$('again').focus()}
+ if(state.status==='complete'){const record=records.complete(state.craft.id,state.cleared,state.support?.completed||0);$('hud').hidden=true;$('pause').hidden=true;$('result').hidden=false;$('result-title').textContent=state.craft.name;$('result-score').textContent=state.cleared+' of '+state.gates.length+' gates cleared · '+state.auxUses+' auxiliary activations.'+(state.support?' '+supportStatus(state).label+': '+state.support.completed+'/5'+(record.persistent?' · Local best ':' · Available best ')+(record.profile.support[state.craft.id]||0)+'/5.':'');showDebrief(state,record);$('again').focus()}
 }
 function clearDebrief(){
  $('result-checkpoints').replaceChildren();$('result-previous').textContent='';$('result-previous').hidden=true;

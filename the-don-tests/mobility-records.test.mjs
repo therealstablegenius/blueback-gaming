@@ -1,0 +1,81 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {FLEET,reliefInfo} from '../public/the-don/mobility-core.js';
+import {GARDEN_KEY,readGarden,recordMobility} from '../public/the-don/garden-profile.js';
+import {createMobilityRecords} from '../public/the-don/mobility-records.js';
+import {fleetSelection,orderedFleet} from '../public/the-don/mobility-hangar.js';
+
+const fixture=()=>{
+ const bag=new Map(),calls=[];
+ const storage={getItem:key=>bag.get(key)??null,setItem:(key,value)=>{calls.push(key);bag.set(key,value)}};
+ return {bag,calls,storage};
+};
+test('vehicle records match the established scoring contract for all 29 craft, including zero-ring records',()=>{
+ const a=fixture(),b=fixture(),records=createMobilityRecords(()=>a.storage);
+ for(const c of FLEET){
+  for(const [gates,support] of [[0,5],[3,4],[2,1],[5,9],[-2,-4]]){
+   const expected=recordMobility(b.storage,c.id,gates,support),actual=records.complete(c.id,gates,support);
+   assert.deepEqual(actual.profile,expected);assert.equal(actual.persistent,true);
+   assert.deepEqual(readGarden(a.storage),expected);
+  }
+ }
+ assert.equal(Object.keys(records.read().profile.courses).length,29);
+ assert.equal(Object.keys(records.read().profile.support).length,FLEET.filter(c=>reliefInfo(c.id)).length);
+ assert.ok(a.calls.every(key=>key===GARDEN_KEY));
+ const prior=a.calls.length;records.read();records.complete('zephyr',0);assert.equal(a.calls.length,prior);
+});
+
+test('denied storage getter preserves debrief, replay highs, zero values and hangar ordering in this session only',()=>{
+ const records=createMobilityRecords(()=>{throw Error('SecurityError')});
+ assert.equal(records.read().persistent,false);
+ assert.deepEqual(records.complete('zephyr',0).profile.courses,{zephyr:0});
+ const first=records.complete('cairn',4,3);
+ assert.equal(first.persistent,false);assert.equal(first.profile.support.cairn,3);
+ first.profile.courses.cairn=99;
+ const best=records.complete('cairn',1,0);
+ assert.deepEqual(best.profile.courses,{zephyr:0,cairn:4});
+ assert.deepEqual(best.profile.support,{cairn:3});
+ const card=fleetSelection(FLEET.find(c=>c.id==='cairn'),best.profile,best.persistent);
+ assert.match(card.record,/local save unavailable/);assert.ok(card.record.endsWith('4/5 rings · 3/5 support'));
+ const untried=orderedFleet({order:'untried',profile:records.read().profile});
+ assert.deepEqual(untried.slice(-2).map(c=>c.id),['zephyr','cairn']);
+ assert.deepEqual(createMobilityRecords(()=>null).read().profile.courses,{});
+});
+
+test('quota failure retains local and session bests without replacing other Garden progress; recovery merges latest data',()=>{
+ const a=fixture();
+ a.storage.setItem(GARDEN_KEY,JSON.stringify({courses:{zephyr:2},visited:['mess'],meals:3,morale:90,lastMeal:'pasta'}));
+ let denied=true;
+ const guarded={getItem:a.storage.getItem,setItem:(key,value)=>{if(denied)throw Error('QuotaExceededError');a.storage.setItem(key,value)}};
+ const records=createMobilityRecords(()=>guarded);
+ assert.equal(records.read().persistent,true);
+ const failed=records.complete('cairn',3,2);assert.equal(failed.persistent,false);
+ assert.equal(failed.profile.courses.zephyr,2);assert.equal(failed.profile.courses.cairn,3);
+ assert.equal(readGarden(a.storage).courses.cairn,undefined);
+ assert.equal(records.read().persistent,false);
+ // Unrelated Garden progress changes separately while storage is constrained.
+ a.storage.setItem(GARDEN_KEY,JSON.stringify({courses:{zephyr:4},visited:['clinic'],meals:5,morale:98,lastMeal:'fruit',commendations:['cipher']}));
+ denied=false;
+ const recovered=records.complete('zephyr',1);
+ assert.equal(recovered.persistent,true);assert.deepEqual(recovered.profile,readGarden(a.storage));
+ assert.deepEqual(recovered.profile.courses,{zephyr:4,cairn:3});assert.deepEqual(recovered.profile.support,{cairn:2});
+ assert.deepEqual(recovered.profile.visited,['clinic']);assert.equal(recovered.profile.meals,5);
+ assert.equal(recovered.profile.lastMeal,'fruit');assert.equal(recovered.profile.morale,98);assert.deepEqual(recovered.profile.commendations,['cipher']);
+ assert.equal(records.read().persistent,true);
+});
+test('read denial and malformed Garden data never trigger a destructive replacement',()=>{
+ for(const raw of ['{malformed','null','[]','7']){
+  const a=fixture();a.bag.set(GARDEN_KEY,raw);
+  const records=createMobilityRecords(()=>a.storage),result=records.complete('deepwatch',5);
+  assert.equal(result.persistent,false);assert.equal(result.profile.courses.deepwatch,5);
+  assert.equal(a.bag.get(GARDEN_KEY),raw);assert.equal(a.calls.length,0);
+ }
+ let writes=0,allowed=false;
+ const a=fixture(),guarded={getItem:key=>{if(!allowed)throw Error('blocked read');return a.storage.getItem(key)},setItem:(key,value)=>{writes++;a.storage.setItem(key,value)}};
+ const records=createMobilityRecords(()=>guarded);
+ assert.equal(records.complete('mosaic',5,4).persistent,false);assert.equal(writes,0);
+ allowed=true;
+ assert.equal(records.complete('silt',2,2).persistent,true);assert.equal(writes,1);
+ assert.deepEqual(readGarden(a.storage).courses,{mosaic:5,silt:2});
+ assert.deepEqual(readGarden(a.storage).support,{mosaic:4,silt:2});
+});
