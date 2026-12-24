@@ -1,5 +1,6 @@
 import {FLEET,CAVES,fleetFor,createMobility,begin,stepMobility,toggleMobilityPause,useAux,auxiliaryName,partnerName,mobilitySnapshot} from './mobility-core.js';
 import {MobilityRenderer} from './mobility-render.js';
+import {recordCourse} from './garden-profile.js';
 const $=id=>document.getElementById(id),query=new URLSearchParams(location.search);
 const embedded=query.get('embedded')==='1'&&window.parent!==window;
 if(embedded){$('campaign-return').textContent='‹ Surface mission';$('campaign-return').onclick=e=>{e.preventDefault();window.parent.postMessage('the-don-return-to-mission',location.origin)}}
@@ -29,7 +30,7 @@ function input(){
  try{const p=[...navigator.getGamepads()].find(p=>p?.connected);if(p){const dz=v=>Math.abs(v||0)>.18?v:0;x+=dz(p.axes[0]);y-=dz(p.axes[1]);power+=Number(!!p.buttons[5]?.pressed)-Number(!!p.buttons[4]?.pressed);aux ||= !!p.buttons[0]?.pressed}}catch{}
  return {x,y,power,aux};
 }
-function frame(t){raf=requestAnimationFrame(frame);if(!state||!renderer)return;const dt=Math.min(.06,Math.max(0,(t-last)/1000));last=t;stepMobility(state,dt,input());renderer.render(state);hud();if(state.status==='complete'){cancelAnimationFrame(raf);$('hud').hidden=true;$('pause').hidden=true;$('result').hidden=false;$('result-title').textContent=state.craft.name;$('result-score').textContent=state.cleared+' of '+state.gates.length+' gates cleared · '+state.auxUses+' auxiliary activations.'}}
+function frame(t){raf=requestAnimationFrame(frame);if(!state||!renderer)return;const dt=Math.min(.06,Math.max(0,(t-last)/1000));last=t;stepMobility(state,dt,input());renderer.render(state);hud();if(state.status==='complete'){recordCourse(localStorage,state.craft.id,state.cleared);cancelAnimationFrame(raf);$('hud').hidden=true;$('pause').hidden=true;$('result').hidden=false;$('result-title').textContent=state.craft.name;$('result-score').textContent=state.cleared+' of '+state.gates.length+' gates cleared · '+state.auxUses+' auxiliary activations.'}}
 function start(){held.clear();$('error').hidden=true;state=begin(createMobility(chosen,$('role').value,Number($('episode').value)));try{renderer ||= new MobilityRenderer($('scene'));renderer.setup(state);$('hangar').hidden=true;$('result').hidden=true;$('hud').hidden=false;$('pause').hidden=false;last=performance.now();hud();cancelAnimationFrame(raf);raf=requestAnimationFrame(frame)}catch(e){$('error').hidden=false;$('error').textContent='The 3D renderer could not start on this device.';console.warn(e)}}
 function hangar(){cancelAnimationFrame(raf);held.clear();state=null;$('hud').hidden=true;$('result').hidden=true;$('pause').hidden=true;$('hangar').hidden=false;renderer?.close();renderer=null}
 function pause(){if(state){toggleMobilityPause(state);held.clear();last=performance.now();hud()}}

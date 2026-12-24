@@ -7,7 +7,7 @@ const oval=(g,m,x,y,z,w,h,d)=>{const a=part(g,new T.SphereGeometry(1,12,8),m,x,y
 const tube=(g,m,x,y,z,r1,r2,l,rx=0,rz=0)=>part(g,new T.CylinderGeometry(r1,r2,l,10),m,x,y,z,rx,0,rz);
 const loop=(g,m,x,y,z,r,t=.1,rx=0)=>part(g,new T.TorusGeometry(r,t,6,24),m,x,y,z,rx);
 const wing=(g,m,x,y,z,w,d,sign=1)=>{const pts=new T.Shape();pts.moveTo(0,0);pts.lineTo(sign*w,-d*.65);pts.lineTo(sign*w*.8,-d);pts.lineTo(0,-d*.65);pts.closePath();const geo=new T.ExtrudeGeometry(pts,{depth:.12,bevelEnabled:false});geo.rotateX(-Math.PI/2);return part(g,geo,m,x,y,z)};
-function aircraft(c){
+export function aircraft(c){
  const g=new T.Group(),shell=mat(c.paint,.45,.44),dark=mat(0x202f35,.78,.15),glass=mat(0x6ab2c9,.22,.35),light=mat(0x85e4d4,.4,.2,0x52cbb2);g.userData.spin=[];
  const spinner=(x,y,z,r)=>{const q=new T.Group();q.position.set(x,y,z);g.add(q);box(q,dark,0,0,0,r*2,.07,.14);box(q,light,0,0,0,.12,.07,r*2);g.userData.spin.push(q)};
  const wings=(w,d,y=0)=>{wing(g,shell,0,y,.4,w,d,1);wing(g,shell,0,y,.4,w,d,-1)};

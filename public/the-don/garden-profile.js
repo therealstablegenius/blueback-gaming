@@ -1,14 +1,14 @@
 // Local game achievements only; never account data or real-world records.
 import {FLEET} from './mobility-core.js';
 export const GARDEN_KEY='bb-the-don-living-garden-v1';
-export const GARDEN_STATIONS=Object.freeze(['globe','hangar','marine','clinic','workshop','conservatory','archive','transit','skyshield']);
+export const GARDEN_STATIONS=Object.freeze(['globe','hangar','marine','clinic','workshop','conservatory','archive','transit','skyshield','mess','entertainment']);
 export const DEFENSE_IDS=Object.freeze(['harbor','valley','district']);
 const integer=(n,max)=>Number.isFinite(n)?Math.max(0,Math.min(max,Math.floor(n))):0;
 const list=(arr,allowed)=>Array.isArray(arr)?[...new Set(arr.filter(x=>allowed.includes(x)))]:[];
 const map=(value,keys,max)=>Object.fromEntries(keys.filter(k=>value&&Object.hasOwn(value,k)).map(k=>[k,integer(value[k],max)]));
 export function normalizeGarden(value){
  const v=value&&typeof value==='object'?value:{};
- return {visited:list(v.visited,GARDEN_STATIONS),courses:map(v.courses,FLEET.map(c=>c.id),5),rescued:map(v.rescued,Array.from({length:9},(_,i)=>String(i+1)),9),defense:map(v.defense,DEFENSE_IDS,6),commendations:list(v.commendations,['cipher','garden-tour']),choices:list(v.choices,['aid','research','exploration'])};
+ return {visited:list(v.visited,GARDEN_STATIONS),courses:map(v.courses,FLEET.map(c=>c.id),5),rescued:map(v.rescued,Array.from({length:9},(_,i)=>String(i+1)),9),defense:map(v.defense,DEFENSE_IDS,6),commendations:list(v.commendations,['cipher','garden-tour']),choices:list(v.choices,['aid','research','exploration']),meals:integer(v.meals,999),morale:integer(v.morale??75,100),lastMeal:typeof v.lastMeal==='string'&&['harvest','roast','pasta','fruit'].includes(v.lastMeal)?v.lastMeal:null};
 }
 export function readGarden(storage){try{return normalizeGarden(JSON.parse(storage.getItem(GARDEN_KEY)||'{}'))}catch{return normalizeGarden({})}}
 export function updateGarden(storage,mutate){const p=readGarden(storage);mutate(p);const next=normalizeGarden(p);try{storage.setItem(GARDEN_KEY,JSON.stringify(next))}catch{}return next}
