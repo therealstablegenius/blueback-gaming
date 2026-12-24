@@ -1,0 +1,46 @@
+# Sexchun 8 Radio box layout: evidence (Dec 23, 2026)
+
+Branch graphics/radio-box-layout-20261223, on top of main 7cb9dbb5 (#93). Only the position and presentation of the box change. What plays, playlists, volume, mute, autoplay, the saved on/off choice and the voice are unchanged. The YouTube player stays 200×200, YouTube's published minimum, and is never hidden or covered while it plays.
+
+## What changed
+- Portrait phone, song playing, and a large game panel (story card, settings sheet) leaves no clear spot:
+  - The box docks as a full-width band at its corner's edge, top or bottom. The player sits on the left with its controls beside it.
+  - The panel moves into the rest of the screen and gets its own scroll if it is too tall. A centred card inside starts at the top, so nothing is out of reach.
+  - The box docks only if the band covers less than the best normal spot. It tries its own edge, then the other edge.
+  - The panel's own inline styles come back when it closes, when the song stops, or when the player presses Move.
+  - Game scenes (anything containing a canvas or video) are never moved.
+- Read-outs (ids/classes such as fuel, depth, budget, speed, gauge, timer, clock, score, rr-inst) now count as 40 in the placement, against 2 for plain text. The box prefers covering a message to covering a gauge.
+- A ResizeObserver re-places the box as soon as it grows, for example when the player frame arrives or a longer title appears.
+
+## Before / after (390×844 with touch, and 1280×720)
+| Page | Before (main 7cb9dbb5) | After |
+|---|---|---|
+| Killa City settings | Box over RUNNER, KILLA, MEDIUM, LARGE, XL, SOLID BACKGROUND | Band at top, settings sheet below it, all controls clear |
+| She Devil intro | Box over the story text | Band at top, story card below |
+| Paseo intro | Box over the story text | Band at top, story card below |
+| River Run (riverboat) 1280×720 | Already clear of BUDGET/FUEL/DEPTH on main since #93 | Still clear |
+
+Files: before-*.jpg / after-*.jpg. The video area shows a blank stand-in because the test build blocks outside sites.
+
+## Checks
+- deploy/test-radio-start.mjs, every page with the box (36), 390×844, real touchscreen taps: 36/36 pass. Known limit: index. touch-start-report.json.
+- deploy/survey-radio.mjs, 36 pages × 1280×720 / 390×844 / 844×390 (108 views). It now also fails a view if the box or its On switch is outside the screen.
+  - main e734252 (before #93): 72 views with a gauge or control under the box. Off-screen was not checked then.
+  - This branch: 23 of 108. Gate 70's phone band was off-screen in this run and is fixed since (rechecked: clear).
+  - Data: survey-before-e734252.json, survey-after.json.
+
+## Remaining overlaps (this branch, survey rectangles [left, top, right, bottom])
+- index (casino hall), phone: buttons fill the screen. The box covers 2–4 menu or door buttons (Every RTP, Blueback Flagship, ›, Ez picks), never Enter. This was already the known limit in #93.
+- room: the box is below the viewport, at y 819–1108 on desktop and 969+ on phone. It is the same on main and comes from the room page, not this change. Not fixed here.
+- fleet: the board's grid cells (A5–A10, H1–H5) at all three sizes. The board fills most of the screen and no spot is free of cells.
+- courtroom, phone and landscape: the form fields (Defendant name, Offence, Sentence days) span the width.
+- prospect, phone: the bottom band covers the USE, CH and BOARD buttons in the forced-playing survey state. The best normal spot covered more. The touch test passes there.
+- heavell and queen, phone: level-list buttons on long scrolling lists.
+- cave-world, phone: the right-hand chamber buttons.
+- stl-nights, desktop and phone: Ledger/Pause, measured when the survey's start click had failed. Its menu state is clear.
+- sunken-town: in landscape the box covers DEPTH/AIR/LIGHTS read-outs. On phone the On switch is reported outside the box.
+- causeway and paramotor, landscape: one button each at the edge of the box.
+- truth-ave, desktop: the map read-out.
+- heist, phone: Name the job, in the forced-playing state.
+
+Untested: real phones and tablets, iOS Safari, a real playing YouTube video (outside sites are blocked; a stand-in of the same size was used), and keyboard use of the band beyond Tab/Enter on Move/On, which are the same buttons as before.

@@ -141,8 +141,23 @@ export class Station {
    */
   place() {
     const b = this.box; if (!b || document.hidden || this.settling) return; const W = innerWidth, H = innerHeight, d = document.documentElement, scrolls = d.scrollHeight > H + 4;
-    if (this.docked && this.redock(W, H)) return;
-    const x0 = b.offsetLeft, y0 = b.offsetTop, w = b.offsetWidth, h = b.offsetHeight, c = CORNERS[this.corner % 5], m = 6, seen = [];
+    this.nodock ??= new WeakMap(); if (this.docked && this.redock(W, H, scrolls)) return;
+    const x0 = b.offsetLeft, y0 = b.offsetTop, w = b.offsetWidth, h = b.offsetHeight, c = CORNERS[this.corner % 5], seen = this.scan(W, H, scrolls);
+    const cost = (x, y) => this.cost(seen, x, y, w, h);
+    const fit = (x, y) => x >= 4 && y >= 4 && x + w <= W - 4 && y + h <= H - 4, top = c === 'tl' || c === 'tr', left = c === 'tl' || c === 'bl', spots = [[x0, y0]];
+    for (let i = 8; i < Math.max(W, H); i += 8) spots.push(...(c === 'mr' ? [[x0, y0 - i], [x0, y0 + i]] : [[x0, top ? y0 + i : y0 - i], [left ? x0 + i : x0 - i, y0]])); // nearest first: along the side, then along the top or bottom
+    const hx = x0 + (this.dx || 0), hy = y0 + (this.dy || 0), here = fit(hx, hy) ? cost(hx, hy) : Infinity; if (!here) return; // clear where it is: stay put
+    let best = null, bestV = Infinity; for (const [x, y] of spots) { if (x !== x0 || y !== y0) { if (!fit(x, y)) continue; } const v = cost(x, y); if (v < bestV) { best = [x, y]; bestV = v; if (!v) break; } }
+    if (bestV >= 1000) for (let y = 4; y + h <= H - 4; y += 8) for (let x = 4; x + w <= W - 4; x += 8) { // no edge spot clear of every button: try anywhere, nearest the corner on a tie
+      const v = cost(x, y) + Math.hypot(x - x0, y - y0) * 1e-3; if (v < bestV) { best = [x, y]; bestV = v; } }
+    if (bestV >= 2 && b.classList.contains('tv') && W <= 500 && H > W) { const at = best || [hx, hy], P = this.panels([at[0], at[1], at[0] + w, at[1] + h]); const Q = P, now = performance.now(); if (P.some((p) => !(now - this.nodock.get(p) < 3000))) { // a panel that just failed is retried after 3 s (it may still have been opening) // dock only if the band, at its own edge or else the other one, covers less than the best spot does
+      const own = /^t|mr/.test(c) ? 't' : 'b'; for (const side of [own, own === 't' ? 'b' : 't']) { this.dock(Q, side); const q = b.getBoundingClientRect(), v = this.cost(this.scan(W, H, scrolls), q.left, q.top, q.width, q.height); if (v < bestV) return; this.undock(); }
+      for (const p of Q) this.nodock.set(p, now); } }
+    if (best && bestV < here) this.shift(best[0] - x0, best[1] - y0);
+  }
+  /** What the box should keep off, as [left, top, right, bottom, weight]: buttons 1000, read-outs 40, pictures 4, text 2. */
+  scan(W, H, scrolls) {
+    const b = this.box, m = 6, seen = [];
     for (const e of document.body.getElementsByTagName('*')) {
       if (b.contains(e) || e.contains(b) || /^(SCRIPT|STYLE|LINK|META|SOURCE|TEMPLATE|NOSCRIPT|BR)$/.test(e.tagName)) continue;
       const q = e.getBoundingClientRect(); if (q.width < 2 || q.height < 2 || q.width * q.height > W * H * 0.3 || q.right <= 0 || q.bottom <= 0 || q.left >= W || q.top >= H) continue;
@@ -151,16 +166,9 @@ export class Station {
       if (k === 1000) { const p = document.elementsFromPoint(Math.min(W - 1, Math.max(0, (q.left + q.right) / 2)), Math.min(H - 1, Math.max(0, (q.top + q.bottom) / 2))).find((n) => !b.contains(n)); if (p && !e.contains(p) && !p.contains(e)) continue; } // a button under another panel can't be pressed anyway
       seen.push([q.left - m, q.top - m, q.right + m, q.bottom + m, k]);
     }
-    const cost = (x, y) => { let v = 0; for (const [a, t, z, u, k] of seen) { const ix = Math.min(z, x + w) - Math.max(a, x), iy = Math.min(u, y + h) - Math.max(t, y); if (ix > 0 && iy > 0) v += ix * iy * k; } return v; };
-    const fit = (x, y) => x >= 4 && y >= 4 && x + w <= W - 4 && y + h <= H - 4, top = c === 'tl' || c === 'tr', left = c === 'tl' || c === 'bl', spots = [[x0, y0]];
-    for (let i = 8; i < Math.max(W, H); i += 8) spots.push(...(c === 'mr' ? [[x0, y0 - i], [x0, y0 + i]] : [[x0, top ? y0 + i : y0 - i], [left ? x0 + i : x0 - i, y0]])); // nearest first: along the side, then along the top or bottom
-    const hx = x0 + (this.dx || 0), hy = y0 + (this.dy || 0), here = fit(hx, hy) ? cost(hx, hy) : Infinity; if (!here) return; // clear where it is: stay put
-    let best = null, bestV = Infinity; for (const [x, y] of spots) { if (x !== x0 || y !== y0) { if (!fit(x, y)) continue; } const v = cost(x, y); if (v < bestV) { best = [x, y]; bestV = v; if (!v) break; } }
-    if (bestV >= 1000) for (let y = 4; y + h <= H - 4; y += 8) for (let x = 4; x + w <= W - 4; x += 8) { // no edge spot clear of every button: try anywhere, nearest the corner on a tie
-      const v = cost(x, y) + Math.hypot(x - x0, y - y0) * 1e-3; if (v < bestV) { best = [x, y]; bestV = v; } }
-    if (bestV >= 2 && b.classList.contains('tv') && W <= 500 && H > W) { const at = best || [hx, hy], P = this.panels([at[0], at[1], at[0] + w, at[1] + h]); if (P.length) return this.dock(P); }
-    if (best && bestV < here) this.shift(best[0] - x0, best[1] - y0);
+    return seen;
   }
+  cost(seen, x, y, w, h) { let v = 0; for (const [a, t, z, u, k] of seen) { const ix = Math.min(z, x + w) - Math.max(a, x), iy = Math.min(u, y + h) - Math.max(t, y); if (ix > 0 && iy > 0) v += ix * iy * k; } return v; }
   /**
    * A phone held upright with a song playing, and a big panel of the game's (a story card, a settings sheet) leaves the
    * box no clear spot: the box docks as a band along its own edge, top or bottom, the 200×200 player on the left and its
@@ -178,8 +186,8 @@ export class Station {
     }
     return out;
   }
-  dock(P) {
-    if (!this.docked) { this.docked = new Map(); this.side = /^t|mr/.test(CORNERS[this.corner % 5]) ? 't' : 'b'; this.shift(0, 0); this.box.classList.add('band', 'band-' + this.side); }
+  dock(P, side = this.side) {
+    if (!this.docked) { this.docked = new Map(); this.side = side; this.shift(0, 0); this.box.classList.add('band', 'band-' + this.side); }
     for (const p of P) if (!this.docked.has(p)) this.docked.set(p, [p.style.maxHeight, p.style.translate, p.style.overflowY, p.style.alignItems, p.style.justifyContent]);
     const bh = this.box.offsetHeight, H = innerHeight, a0 = this.side === 't' ? bh + 4 : 4, a1 = this.side === 't' ? H - 4 : H - bh - 4;
     for (const [p, was] of this.docked) {
@@ -192,14 +200,14 @@ export class Station {
     }
   }
   /** While docked: let go of panels that closed; stay docked (true) while one is still open and a song is on. */
-  redock(W, H) {
-    for (const [p, was] of this.docked) if (!p.isConnected || getComputedStyle(p).position !== 'fixed' || (p.checkVisibility && !p.checkVisibility({ opacityProperty: true, visibilityProperty: true }))) { this.put(p, was); this.docked.delete(p); }
-    if (this.docked.size && this.box.classList.contains('on') && W <= 500 && H > W) { const q = this.box.getBoundingClientRect(); this.dock(this.panels([q.left, q.top, q.right, q.bottom])); return true; }
+  redock(W, H, scrolls) {
+    for (const [p, was] of this.docked) if (!p.isConnected || getComputedStyle(p).position !== 'fixed' || p.querySelector('canvas, video') || (p.checkVisibility && !p.checkVisibility({ opacityProperty: true, visibilityProperty: true }))) { this.put(p, was); this.docked.delete(p); }
+    if (this.docked.size && this.box.classList.contains('on') && W <= 500 && H > W) { let q = this.box.getBoundingClientRect(); this.dock(this.panels([q.left, q.top, q.right, q.bottom])); q = this.box.getBoundingClientRect(); if (this.cost(this.scan(W, H, scrolls), q.left, q.top, q.width, q.height) < 1000) return true; for (const p of this.docked.keys()) this.nodock.set(p, performance.now()); } // the band now covers a button: back to a spot
     this.undock(); return false;
   }
   put(p, [maxHeight, translate, overflowY, alignItems, justifyContent]) { Object.assign(p.style, { maxHeight, translate, overflowY, alignItems, justifyContent }); } // the panel's own inline values back
   undock() { if (!this.docked) return; for (const [p, was] of this.docked) this.put(p, was); this.docked = null; this.box.classList.remove('band', 'band-t', 'band-b'); }
-  shift(dx, dy) { if (dx === (this.dx || 0) && dy === (this.dy || 0)) return; this.dx = dx; this.dy = dy; this.box.style.transform = dx || dy ? `translate(${Math.round(dx)}px, ${Math.round(dy)}px)` : ''; }
+  shift(dx, dy) { if (this.docked) dx = dy = 0; if (dx === (this.dx || 0) && dy === (this.dy || 0)) return; this.dx = dx; this.dy = dy; this.box.style.transform = dx || dy ? `translate(${Math.round(dx)}px, ${Math.round(dy)}px)` : ''; }
   build() {
     const el = (t, c, x) => { const n = document.createElement(t); if (c) n.className = c; if (x) n.textContent = x; return n; }, btn = (x, l, f) => { const b = el('button', '', x); b.type = 'button'; b.setAttribute('aria-label', l); b.title = l; b.addEventListener('click', (e) => { e.stopPropagation(); f(); b.blur(); }); return b; };
     const box = this.box = el('section', 'sx8'); box.setAttribute('aria-label', 'Sexchun 8 Radio'); box.dataset.real = ''; for (const k of ['pointerdown', 'mousedown', 'touchstart']) box.addEventListener(k, (e) => e.stopPropagation());

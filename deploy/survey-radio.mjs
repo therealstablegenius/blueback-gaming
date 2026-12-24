@@ -83,7 +83,7 @@ async function survey(path, [view, width, height, mobile]) {
 
 const jobs = []; for (const p of pages) for (const v of VIEWS) jobs.push([p, v]);
 const results = []; let i = 0;
-await Promise.all([0, 1].map(async () => { while (i < jobs.length) { const j = jobs[i++]; const r = await survey(...j).catch(async (e) => { browser = await launch(); return { page: j[0].replace(/.*\//, '').replace('.html', ''), view: j[1][0], error: String(e.message || e).split('\n')[0] }; }); results.push(r); const n = (s) => s ? s.hits.filter((h) => h.kind !== 'text').length + '/' + s.hits.length : '-'; console.log(`${r.page.padEnd(18)} ${r.view.padEnd(10)} idle ${n(r.idle)} tv ${n(r.tv)} box ${r.tv?.box || ''}${r.error ? ' ERR ' + r.error : ''}`); } }));
+await Promise.all([...Array(+(process.env.WORKERS || 2)).keys()].map(async () => { while (i < jobs.length) { const j = jobs[i++]; const r = await survey(...j).catch(async (e) => { browser = await launch(); return { page: j[0].replace(/.*\//, '').replace('.html', ''), view: j[1][0], error: String(e.message || e).split('\n')[0] }; }); results.push(r); const n = (s) => s ? s.hits.filter((h) => h.kind !== 'text').length + '/' + s.hits.length : '-'; console.log(`${r.page.padEnd(18)} ${r.view.padEnd(10)} idle ${n(r.idle)} tv ${n(r.tv)} box ${r.tv?.box || ''}${r.error ? ' ERR ' + r.error : ''}`); } }));
 results.sort((a, b) => (a.page + a.view).localeCompare(b.page + b.view));
 await writeFile(join(out, 'survey.json'), JSON.stringify(results, null, 1));
 await browser.close(); server.close();

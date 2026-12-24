@@ -88,7 +88,7 @@ async function check(path) {
 // the box may cover other buttons there, which the page scrolls out from under it.
 const FULL = { index: 'the casino hall: menu buttons above, room doors below, on every part of the screen' };
 const results = []; let i = 0;
-await Promise.all([0, 1].map(async () => { while (i < pages.length) { const r = await check(pages[i++]); results.push(r); console.log(JSON.stringify({ page: r.page, button: r.button, reached: r.reached, stolen: r.stolen, radioOn: r.radioOn, covered: r.after?.hits?.map((h) => h.text || h.el), control: r.control, limit: r.limit, skip: r.skip, error: r.error, ok: r.ok })); } }));
+await Promise.all([...Array(+(process.env.WORKERS || 2)).keys()].map(async () => { while (i < pages.length) { const r = await check(pages[i++]); results.push(r); console.log(JSON.stringify({ page: r.page, button: r.button, reached: r.reached, stolen: r.stolen, radioOn: r.radioOn, covered: r.after?.hits?.map((h) => h.text || h.el), control: r.control, limit: r.limit, skip: r.skip, error: r.error, ok: r.ok })); } }));
 results.sort((a, b) => a.page.localeCompare(b.page));
 if (out) await writeFile(join(out, 'report.json'), JSON.stringify(results, null, 1));
 await browser.close(); server.close();
