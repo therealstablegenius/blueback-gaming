@@ -84,6 +84,13 @@ export class WorldRenderer{
   if(distance>3)return null;
   return {heading:distance>.1?Math.atan2(dx,dz):s.ally.heading,elapsed};
  }
+ speechHeading(s){
+  // Only an actual, current fictional speaking context may address a nearby
+  // player. The rig independently suppresses facing while walking or hurt.
+  if(!this.dialogueContext||s.status!=='playing'||s.ally.hp<35||s.player.hp<=0)return null;
+  const dx=s.player.x-s.ally.x,dz=s.player.z-s.ally.z,range=Math.hypot(dx,dz);
+  return range>.1&&range<=5?Math.atan2(dx,dz):null;
+ }
  characterSnapshot(){return {player:rigSnapshot(this.player),ally:rigSnapshot(this.ally)}}
  // Fixed world heading preserves existing WASD/touch directions and pointer-to-ground aiming.
  // The close framing changes only the view; arena-unit positions and character sizes are untouched.
@@ -135,7 +142,7 @@ export class WorldRenderer{
  update(s,dt,instant=false){
  this.lastGameplayState=s;
  this.position(this.player,s.player,dt,instant);
- updateCharacterRig(this.ally,s.ally,dt,instant,this.checkInPose(s),this.dialogueContext,true);
+ updateCharacterRig(this.ally,s.ally,dt,instant,this.checkInPose(s),this.dialogueContext,true,this.speechHeading(s));
  // Downed companions remain visible at their actual game-core position;
  // the recovery ring disappears only when they return to positive HP.
  this.ally.visible=true;

@@ -307,16 +307,22 @@ function blendRecovery(u,w){
   const support=.008-u.body.scale.y*Math.min(...u.legs.map(footBottom));
   u.body.position.y=Math.max(support,lerp(u.body.position.y,support,w));
 }
-export function updateCharacterRig(root,p,dt,instant=false,checkIn=null,dialogueContext=null,companion=false){
+export function updateCharacterRig(root,p,dt,instant=false,checkIn=null,dialogueContext=null,companion=false,speechHeading=null){
   const u=root.userData;
   dt=Number.isFinite(dt)?Math.max(0,Math.min(.08,dt)):0;
   const speed=u.placed&&dt>0?Math.hypot(p.x-u.lastX,p.z-u.lastZ)/dt:0;
   u.placed=true;u.lastX=p.x;u.lastZ=p.z;root.position.set(p.x,0,p.z);
-  // Shortest-path heading blend avoids a 360-degree snap when crossing ±PI.
-  const heading=checkIn?.heading??p.heading??root.rotation.y;
-  const delta=Math.atan2(Math.sin(heading-root.rotation.y),Math.cos(heading-root.rotation.y));
-  root.rotation.y=instant?heading:smooth(root.rotation.y,root.rotation.y+delta,dt,checkIn?8:13);
   u.pace=instant?0:smooth(u.pace,Math.min(1,speed/7),dt,10);
+  // A nearby automatic fictional line also addresses the listener. Use the
+  // same shortest-path look rig, without creating a manual check-in or nod.
+  // Actual motion and an unsettled gait always take precedence.
+  const speaking=!instant&&!checkIn&&companion&&!u.civilian&&p.hp>=35&&
+    speed<.1&&u.pace<.15&&Number.isFinite(speechHeading);
+  const attention=checkIn|| (speaking?{heading:speechHeading}:null);
+  // Shortest-path heading blend avoids a 360-degree snap when crossing ±PI.
+  const heading=attention?.heading??p.heading??root.rotation.y;
+  const delta=Math.atan2(Math.sin(heading-root.rotation.y),Math.cos(heading-root.rotation.y));
+  root.rotation.y=instant?heading:smooth(root.rotation.y,root.rotation.y+delta,dt,attention?8:13);
   u.hurt=instant?0:smooth(u.hurt,p.hp<35?1:0,dt,7);
   const recoveryTarget=companion&&!u.civilian&&p.hp<=0?1:0;
   u.recoveryBlend=instant?recoveryTarget:smooth(u.recoveryBlend,recoveryTarget,dt,7);
@@ -332,7 +338,7 @@ export function updateCharacterRig(root,p,dt,instant=false,checkIn=null,dialogue
     const target=SKIN_POSES[i]===u.mood?1:0;
     skinWeights[i]=instant?target:smooth(skinWeights[i],target,dt,9);
   }
-  const anticipate=checkIn?Math.max(-.52,Math.min(.52,delta))*(1-u.pace):0;
+  const anticipate=attention?Math.max(-.52,Math.min(.52,delta))*(1-u.pace):0;
   const nodProgress=checkIn?Math.max(0,Math.min(1,(checkIn.elapsed-.25)/.65)):0;
   const nod=Math.sin(Math.PI*nodProgress)*.18*(1-u.pace);
   u.clock+=dt;u.phase+=dt*(2+8*u.pace);
@@ -346,8 +352,8 @@ export function updateCharacterRig(root,p,dt,instant=false,checkIn=null,dialogue
   // the existing torso and head turn close the angle. This is a presentation
   // pose only, not an AI perception or movement change. Limit the offset so
   // the iris stays well inside the .059-unit half-width of the sclera.
-  const gazeAngle=checkIn?Math.atan2(Math.sin(checkIn.heading-root.rotation.y-u.head.rotation.y),Math.cos(checkIn.heading-root.rotation.y-u.head.rotation.y)):0;
-  const gazeTarget=checkIn&&!u.civilian&&p.hp>=35
+  const gazeAngle=attention?Math.atan2(Math.sin(attention.heading-root.rotation.y-u.head.rotation.y),Math.cos(attention.heading-root.rotation.y-u.head.rotation.y)):0;
+  const gazeTarget=attention&&!u.civilian&&p.hp>=35
     ? .022*Math.max(-1,Math.min(1,gazeAngle/.50))*(1-step):0;
   u.gazeX=instant?0:smooth(u.gazeX,gazeTarget,dt,22);
   // Offset the partner's blink phase so the two heroes no longer blink in

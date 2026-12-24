@@ -29,6 +29,13 @@ with sync_playwright() as p:
     }""").json_value()
     assert opening['mode']==mode and opening['don']==(mode=='ally')
     assert '[fictional dialogue]' in page.locator('#caption').inner_text()
+    automatic=page.wait_for_function("""() => {
+      const {player,ally,rig}=window.TheDon.snapshot();
+      const target=Math.atan2(player.x-ally.x,player.z-ally.z),delta=target-rig.ally.heading;
+      const error=Math.abs(Math.atan2(Math.sin(delta),Math.cos(delta)));
+      return rig.ally.mood==='resolve' && !rig.ally.checkIn && rig.ally.hands[0].gesture===0 &&
+       error<.15 && {error,heading:rig.ally.heading};
+    }""").json_value()
     if viewport=='mobile':
         page.locator('#touch-interact').tap()
     else:
@@ -53,5 +60,5 @@ with sync_playwright() as p:
       return rig.ally.mood==='neutral' && Math.abs(rig.ally.expression.browY-.16)<.001 && rig.ally.expression;
     }""").json_value()
     assert not errors,errors
-    print(json.dumps({'viewport':viewport,'mode':mode,'opening':opening,'checkin':checkin,'resumed':resumed,'neutral':neutral,'errors':errors}),flush=True)
+    print(json.dumps({'viewport':viewport,'mode':mode,'opening':opening,'automatic_facing':automatic,'checkin':checkin,'resumed':resumed,'neutral':neutral,'errors':errors}),flush=True)
     browser.close()
