@@ -1,5 +1,9 @@
 # 06 — Progress Tracker
 
+## 2026-12-23 — Street atlas v25
+
+- [Street atlas v25](../../docs/street-atlas/README.md) adds the four Night 4 street identities and documents Night 5 associations. Five Kansas City Prospect objective coordinates are corrected using shared TIGER/Line centerline vertices and checked against the public tile centerlines.
+
 ## 2026-12-23 — Kansas City news realism (in review)
 
 - See [Episode 7 geography and civic-news review](../../truth-ave-episodes/sources/episode-007-review.md). Five source-supported centerline checkpoints, fictional dialogue grounded in linked local reporting, and recent public reports exposed by the two KC games. The Episode 7 mission is still unregistered pending full streamed-road gameplay verification. No economy changes.
