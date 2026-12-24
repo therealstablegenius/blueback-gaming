@@ -53,6 +53,12 @@ if(window.BB)Object.assign(BB.names,NAMES);
 function factsOf(n){const f=[];let m=n;for(let d=2;d*d<=m;d++)while(m%d===0){f.push(d);m/=d}if(m>1)f.push(m);
  if(n===1)return '1 is neither prime nor composite.';if(f.length===1)return n+' is prime: only 1 and '+n+' divide it.';return n+' = '+f.join(' × ')+(Math.sqrt(n)%1===0?', a perfect square.':n%2?', an odd number.':', an even number.')}
 
+function bingoStatus(s,p){
+ const trucker=s.game==='trucker-bingo',last=s.called.at(-1);
+ if(last===undefined)return 'Ready to call. Free center marked. The table marks matches automatically.';
+ const label=trucker?s.road[last-1][0]:'BINGO'[Math.floor((last-1)/15)]+'-'+last;
+ return 'Call '+s.called.length+': '+label+'. '+(s.card.includes(last)?'Marked on your card.':'Not on your card.')+' '+s.marks.filter(Boolean).length+' of 25 marked.';
+}
 function render(x){const {s,p,area,ctrl,add,el,group,cards,card,score,button,send,selection,toggle,active,OPP,room}=x,g=s.game,legal=s.legal||[],my=legal.length>0;
  if(g==='spades'||g==='bid-whist'){
   const seatName=q=>q===p?'You':q===(p+2)%4?'Your partner':q<2?(room.solo?'Ezmerelda':'Opponent'):(room.solo?'Ezmerelda’s partner':'Opponent’s partner');
@@ -115,17 +121,47 @@ function render(x){const {s,p,area,ctrl,add,el,group,cards,card,score,button,sen
   ctrl.append(button('Set hands',()=>send({type:'set',low:selection}),!active||!my||selection.length!==2,'gold-button'),button('Set it the house way',()=>send(legal[0]),!active||!my));
   const l=s.last;if(l){const r=l.results[p];area.append(el('p','Hand '+l.round+': dealer '+l.dealerName+' high, '+l.dealerLow.map(cardName).join(' ')+' low · your '+r.highName+' / '+r.low.map(cardName).join(' ')+' · '+(r.net>0?'win +'+r.net:r.net<0?'loss '+r.net:'push'),'small-info'))}
   return}
- if(g==='bingo'||g==='trucker-bingo'){const trucker=g==='trucker-bingo',last=s.called.at(-1);
-  if(trucker){const links=document.createElement('p');links.className='small-info';links.append('From ');const a=document.createElement('a');a.href='https://truckitup.io/';a.textContent='Truck It Up';a.target='_blank';a.rel='noopener';const b=document.createElement('a');b.href='/start-yo-diesel';b.textContent='Start Yo Diesel';links.append(a,' · drive it in 3D: ',b);area.append(links)}
-  area.append(score([['Calls',s.called.length],['Your marks',s.marks.filter(Boolean).length+' of 25'],[OPP()+' marks',s.opponentMarks+' of 25']]));
-  if(last!==undefined){const call=document.createElement('div');call.className='bingo-call';
-   if(trucker){const [name,lesson]=s.road[last-1];call.append(el('b',name),el('p',lesson))}
-   else{call.append(el('b','BINGO'[Math.floor((last-1)/15)]+'-'+last),el('p',factsOf(last)))}
-   area.append(call)}
-  const grid=document.createElement('div');grid.className='bingo-card'+(trucker?' trucker':'');grid.setAttribute('role','grid');grid.setAttribute('aria-label','Your card');
-  if(!trucker)for(const L of 'BINGO')grid.append(el('div',L,'bingo-head'));
-  const win=new Set(s.lines?.[p]||[]);s.card.forEach((v,i)=>{const label=v===0?(trucker?'TRUCK IT UP':'FREE'):trucker?s.road[v-1][0]:String(v);const c=el('div',label,'bingo-cell'+(s.marks[i]?' marked':'')+(win.has(i)?' win':'')+(v===0?' free':''));c.setAttribute('role','gridcell');c.setAttribute('aria-label',label+(s.marks[i]?', marked':''));grid.append(c)});
-  area.append(grid);add(trucker?'Next road call':'Call the next ball',{type:'call'},!my,'gold-button');return}
+ if(g==='bingo'||g==='trucker-bingo'){
+  const trucker=g==='trucker-bingo',last=s.called.at(-1),total=trucker?s.road.length:75;
+  const format=v=>trucker?s.road[v-1][0]:'BINGO'[Math.floor((v-1)/15)]+'-'+v;
+  const ready=(x.inputReady??active)&&legal.some(a=>a.type==='call');
+  const win=new Set(s.lines?.[p]||[]);
+  area.append(score([['Calls',s.called.length+' of '+total],['Your marks',s.marks.filter(Boolean).length+' of 25'],[OPP()+' marks',s.opponentMarks+' of 25']]));
+  const current=el('section','','bingo-call');
+  current.setAttribute('aria-label','Latest call');
+  current.append(el('span','LATEST CALL','bingo-call-kicker'),el('b',last===undefined?'Ready to call':format(last)));
+  if(last!==undefined){
+   current.append(el('p',trucker?s.road[last-1][1]:factsOf(last)));
+   current.append(el('span',s.card.includes(last)?'✓ On your card — marked automatically':'Not on your card','bingo-match-notice'));
+  }else current.append(el('p','Your free center is already marked. The table marks matches for you.'));
+  area.append(current);
+  const table=document.createElement('table');table.className='bingo-card'+(trucker?' trucker':'');
+  table.append(el('caption','Your card · automatic marks','bingo-caption'));
+  if(!trucker){const head=table.createTHead().insertRow();for(const L of 'BINGO'){const th=el('th',L,'bingo-head');th.scope='col';head.append(th)}}
+  const body=table.createTBody();
+  for(let r=0;r<5;r++){const row=body.insertRow();for(let col=0;col<5;col++){
+   const i=r*5+col,v=s.card[i],marked=Boolean(s.marks[i]);
+   const label=v===0?(trucker?'TRUCK IT UP':'FREE'):trucker?s.road[v-1][0]:String(v);
+   const td=row.insertCell(),state=win.has(i)?'winning line, marked':marked?'marked':'not marked';
+   td.className='bingo-cell'+(marked?' marked':'')+(win.has(i)?' win':'')+(v===0?' free':'')+(v!==0&&v===last?' latest':'');
+   td.setAttribute('aria-label',(v===0?'Free center'+(trucker?', Truck It Up':''):trucker?label:format(v))+', '+state+(v!==0&&v===last?', latest call':''));
+   const content=el('div','','bingo-tile');content.append(el('span',label,'bingo-tile-label'));
+   if(marked){const mark=el('span','✓','bingo-mark');mark.setAttribute('aria-hidden','true');content.append(mark)}
+   td.append(content);
+  }}
+  area.append(table);
+  if(s.finished){const outcome=s.winner===p?'You won this practice table.':s.winner===null?'Practice table tied.':OPP()+' won this practice table.';
+   area.append(el('p',outcome+(win.size?' Your five-card line is outlined.':'')+' '+s.called.length+' calls · no wager or redeemable prize.','bingo-result'))}
+  const history=el('details','','bingo-history');history.open=Boolean(x.bingoHistoryOpen);
+  const summary=el('summary','Call history · '+s.called.length+'/'+total);summary.dataset.bingoFocus='history';history.append(summary);
+  if(s.called.length){const list=el('ol','','bingo-history-list');
+   for(const v of s.called){const item=el('li',format(v));if(v===last)item.setAttribute('aria-current','true');list.append(item)}history.append(list)}
+  else history.append(el('p','No calls yet.'));
+  area.append(history);
+  if(trucker){const links=el('p','','small-info');links.append('From ');const a=document.createElement('a');a.href='https://truckitup.io/';a.textContent='Truck It Up';a.target='_blank';a.rel='noopener';const b=document.createElement('a');b.href='/start-yo-diesel';b.textContent='Start Yo Diesel';links.append(a,' · drive it in 3D: ',b);area.append(links)}
+  const call=button(trucker?'Next road call':'Call the next ball',()=>send({type:'call'}),!ready,'gold-button bingo-next');
+  call.dataset.bingoFocus='call';ctrl.append(call);current.after(ctrl);return}
+
 }
-window.ParlorRoom={games:Object.keys(NAMES),names:NAMES,desc:DESC,rules:RULES,lessons:LESSONS,render,cardName};
+window.ParlorRoom={games:Object.keys(NAMES),names:NAMES,desc:DESC,rules:RULES,lessons:LESSONS,render,cardName,bingoStatus};
 })();

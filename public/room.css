@@ -33,17 +33,38 @@
 .vp-hold-panel .playing-card:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .vp-hold-panel .playing-card.selected:focus-visible{box-shadow:0 0 0 3px #a4ffc2,0 6px 14px #0006}
 .playing-card .held-tag{position:absolute;bottom:-18px;left:50%;transform:translateX(-50%);font:700 10px system-ui;color:var(--room-accent);letter-spacing:.08em}
-/* Bingo */
-.bingo-call{text-align:center;margin:12px auto;max-width:560px}.bingo-call b{display:block;font:700 clamp(28px,5vw,44px)/1.1 Georgia,'Times New Roman',serif;color:var(--room-accent)}.bingo-call p{margin:6px 0 0;color:#e8e2d6}
-.bingo-card{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;max-width:420px;margin:12px auto}.bingo-card.trucker{max-width:560px}
-.bingo-head{text-align:center;font:700 20px Georgia,serif;color:var(--room-accent)}
-.bingo-cell{aspect-ratio:1;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:8px;background:#fffdf7;color:#14213a;font:700 clamp(15px,3vw,22px) Georgia,serif;box-shadow:inset 0 0 0 1px #dcc38c}
-.bingo-card.trucker .bingo-cell{font:600 clamp(9px,1.6vw,12px)/1.15 system-ui,sans-serif;padding:3px;aspect-ratio:1.1}
-.bingo-cell.marked{background:radial-gradient(circle,var(--room-accent) 0 52%,#fffdf7 53%);color:#14213a}
-.bingo-card.trucker .bingo-cell.marked{background:var(--room-accent)}
-.bingo-cell.free{background:#14213a;color:var(--room-accent);font-size:12px}
-.bingo-cell.win{box-shadow:0 0 0 3px #fff,0 0 14px var(--room-accent)}
-.bingo-card .bingo-cell.free,.bingo-card.trucker .bingo-cell.free.marked,.bingo-card .bingo-cell.free.marked{background:#14213a;color:var(--room-accent);font:700 11px/1.1 Georgia,serif}
+/* Bingo: original ivory stock and embossed marks, responsive native table. */
+.bingo-call{text-align:center;margin:8px auto 10px;max-width:560px;padding:10px 12px;border:1px solid #ffffff30;border-radius:12px;background:#101827;color:#f5f0e7}
+.bingo-call-kicker{display:block;font:700 11px/1.2 system-ui;letter-spacing:.09em;color:#ddd1bd}
+.bingo-call b{display:block;font:700 clamp(24px,4.5vw,38px)/1.12 Georgia,serif;color:var(--room-accent);overflow-wrap:anywhere}
+.bingo-call p{margin:4px 0;color:#e8e2d6;font-size:14px;line-height:1.35}
+.bingo-match-notice{display:block;font-size:12px;font-weight:700;color:#f8e4aa}
+.bingo-card{width:100%;max-width:420px;table-layout:fixed;border-spacing:5px;margin:8px auto;text-align:center}
+.bingo-card.trucker{max-width:560px}
+.bingo-caption{text-align:left;color:#f3e8d2;font:600 13px/1.3 system-ui;padding:0 5px}
+.bingo-head{font:700 18px Georgia,serif;color:var(--room-accent)}
+.bingo-cell{padding:0;border-radius:8px;background:linear-gradient(160deg,#fffdf7,#ebe2d1);color:#14213a;font:700 clamp(15px,3vw,22px) Georgia,serif;box-shadow:inset 0 0 0 1px #dcc38c;vertical-align:middle}
+.bingo-tile{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:clamp(38px,9vw,65px);padding:5px 3px;box-sizing:border-box}
+.bingo-tile-label{max-width:100%;overflow-wrap:anywhere}
+.bingo-card.trucker .bingo-tile{min-height:clamp(54px,10vw,82px)}
+.bingo-card.trucker .bingo-cell{font:650 clamp(11px,1.8vw,14px)/1.15 system-ui,sans-serif}
+.bingo-cell.marked{background:linear-gradient(160deg,#ffeaaa,var(--room-accent));color:#14213a}
+.bingo-mark{font:800 13px/1 system-ui;color:#14213a}
+.bingo-cell.latest{box-shadow:inset 0 0 0 3px #325b7a}
+.bingo-cell.win{outline:2px solid #fff;box-shadow:inset 0 0 0 3px #325b7a}
+.bingo-card .bingo-cell.free{background:#14213a;color:#ffe5a1;font:700 11px/1.15 system-ui}
+.bingo-cell.free .bingo-mark{color:#ffe5a1}
+.bingo-history{max-width:560px;margin:8px auto;color:#efe8d9;background:#101827;border:1px solid #ffffff30;border-radius:10px;padding:0 10px}
+.bingo-history summary{min-height:44px;display:list-item;line-height:44px;cursor:pointer;font-weight:700;font-size:14px;overflow-wrap:anywhere}
+.bingo-history-list{display:flex;flex-wrap:wrap;gap:5px;padding:0 0 10px;margin:0;list-style:none}
+.bingo-history-list li{font-size:12px;border:1px solid #ffffff35;padding:5px 8px;border-radius:5px}
+.bingo-history-list [aria-current=true]{border-color:var(--room-accent);font-weight:700;color:var(--room-accent)}
+.bingo-history p{margin:0 0 10px;font-size:13px}
+.bingo-result{max-width:560px;margin:8px auto;padding:10px 12px;border:1px solid #dbc78a;color:#fff4d5;background:#172335;border-radius:8px;font:600 14px/1.4 system-ui}
+[data-bingo-room] .game-controls:has(.bingo-next){max-width:560px;margin:8px auto 12px;justify-content:center}
+.game-controls .bingo-next{min-height:44px;width:100%}
+.bingo-history summary:focus-visible,.bingo-next:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-width:420px){.bingo-card{border-spacing:3px}.bingo-card.trucker .bingo-tile{min-height:58px;padding:4px 2px}.bingo-call p{font-size:13px}.bingo-cell.win{outline-width:1px}}
 
 /* Blackjack focus composition: the live hand remains the primary surface.
    The decorative 3D preview is retained, not used as the only card display. */
