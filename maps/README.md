@@ -1,6 +1,6 @@
 # Real streets, everywhere
 
-104 of 108 places mapped. The map worker (`.github/workflows/map-worker.yml`) adds more every night, then keeps them up to date. When its list runs out it adds the biggest city of whichever country has the fewest places, from [GeoNames](https://www.geonames.org/) (CC BY 4.0). To add a place yourself, add a line to `places.json`.
+105 of 116 places mapped. The map worker (`.github/workflows/map-worker.yml`) adds more every night, then keeps them up to date. When its list runs out it adds the biggest city of whichever country has the fewest places, from [GeoNames](https://www.geonames.org/) (CC BY 4.0). To add a place yourself, add a line to `places.json`.
 
 Street data © OpenStreetMap contributors, available under the [Open Database License](https://www.openstreetmap.org/copyright). The files in `streets/` are a selection of it and are under the same license. Any game that uses one must show that credit where players can see it.
 
@@ -26,6 +26,7 @@ Street data © OpenStreetMap contributors, available under the [Open Database Li
 | Fort and Pettah (`as-colombo`) | Colombo, Sri Lanka | 91 | 2026-12-23 |
 | Plateau (`af-dakar`) | Dakar, Senegal | 117 | 2026-12-23 |
 | Downtown Detroit (`na-detroit`) | Detroit, Michigan, USA | 93 | 2026-12-23 |
+| Deira and the souks (`as-dubai-deira`) | Dubai, United Arab Emirates | 115 | 2026-12-24 |
 | Temple Bar (`eu-dublin`) | Dublin, Ireland | 348 | 2026-12-23 |
 | East St. Louis (`stl-east-st-louis`) | East St. Louis, Illinois, USA | 57 | 2026-12-23 |
 | Old Town (`eu-edinburgh`) | Edinburgh, United Kingdom | 235 | 2026-12-23 |
