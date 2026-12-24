@@ -100,3 +100,61 @@ test('movement, injury, distance, proximity ambiguity, outcome and neutral capti
   }finally{r.disposeGroup(r.world)}
  }
 });
+
+
+test('stationary conversational turns and release have bounded yaw rates at varied frame steps',t=>{
+ for(const mode of ['ally','don'])for(const [width,height] of [[1366,768],[390,844]])for(const dt of [1/60,.04,.08]){
+  const {s,r}=fixture(EPISODES[0],mode,width,height);
+  try{
+   const previous=JSON.stringify(s.ally),target=Math.atan2(s.player.x-s.ally.x,s.player.z-s.ally.z);
+   speak(s,r);
+   const advance=(duration)=>{
+    let maxRate=0;
+    for(let i=0;i<Math.ceil(duration/dt);i++){
+     const before=r.ally.rotation.y;
+     r.update(s,dt);
+     maxRate=Math.max(maxRate,error(before,r.ally.rotation.y)/dt);
+    }
+    return maxRate;
+   };
+   const engaging=advance(1.5),engagedError=error(r.ally.rotation.y,target);
+   r.setDialogueContext(null);
+   const releasing=advance(1.2),releaseError=error(r.ally.rotation.y,s.ally.heading);
+   t.diagnostic(JSON.stringify({mode,width,height,dt,engaging,releasing,engagedError,releaseError}));
+   assert.ok(engaging<=4.2+1e-9,'turn-in rate '+engaging);
+   assert.ok(releasing<=4.2+1e-9,'turn-out rate '+releasing);
+   assert.ok(engagedError<.04&&releaseError<.01,'stationary turn must still settle promptly');
+   assert.equal(JSON.stringify(s.ally),previous);
+   assert.ok(r.cameraSnapshot().ally.onScreen&&r.cameraSnapshot().player.onScreen);
+  }finally{r.disposeGroup(r.world)}
+ }
+});
+test('moving and immediate placement keep existing responsiveness; stationary manual turn crosses the angle seam by the short route',()=>{
+ for(const mode of ['ally','don']){
+  const {s,r}=fixture(EPISODES[0],mode);
+  try{
+   // Moving actor retains the pre-existing locomotion turn blend, not the
+   // stationary conversation limit, while both actor types are unchanged.
+   s.ally.x+=.35;s.ally.heading=Math.PI/2;
+   const before=r.ally.rotation.y;
+   r.update(s,.02);
+   assert.ok(Math.abs(error(before,r.ally.rotation.y)-error(before,s.ally.heading)*(1-Math.exp(-.02*13)))<1e-9);
+   // Scene placement is immediate, and a nearby listener just across the
+   // +/- PI seam must not induce a nearly complete rotation.
+   s.ally.heading=Math.PI-.10;s.player.x=s.ally.x-2.8*Math.sin(.10);
+   s.player.z=s.ally.z-2.8*Math.cos(.10);
+   r.update(s,.02,true);
+   assert.equal(r.ally.rotation.y,s.ally.heading);
+   const target=Math.atan2(s.player.x-s.ally.x,s.player.z-s.ally.z);
+   r.beginCheckIn(s);
+   let total=0;
+   for(let i=0;i<50;i++){
+    const old=r.ally.rotation.y;
+    s.time+=.02;r.update(s,.02);
+    total+=error(old,r.ally.rotation.y);
+   }
+   assert.ok(total<.22&&error(target,r.ally.rotation.y)<.01);
+   assert.ok(r.characterSnapshot().ally.checkIn);
+  }finally{r.disposeGroup(r.world)}
+ }
+});

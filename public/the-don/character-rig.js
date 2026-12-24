@@ -322,7 +322,15 @@ export function updateCharacterRig(root,p,dt,instant=false,checkIn=null,dialogue
   // Shortest-path heading blend avoids a 360-degree snap when crossing ±PI.
   const heading=attention?.heading??p.heading??root.rotation.y;
   const delta=Math.atan2(Math.sin(heading-root.rotation.y),Math.cos(heading-root.rotation.y));
-  root.rotation.y=instant?heading:smooth(root.rotation.y,root.rotation.y+delta,dt,attention?8:13);
+  // A stationary speaking hero previously pivoted at over 20 rad/s and
+  // snapped back even faster when the line ended. Bound the presentation
+  // turn in both directions, independently of frame rate. Actual travel
+  // retains its existing responsive path-heading blend and scene placement
+  // remains immediate. The value is an authored animation limit, not a
+  // measurement of a real person's movement.
+  const stationaryHero=!u.civilian&&(companion||!!checkIn)&&speed<.1&&u.pace<.15;
+  const turn=smooth(0,delta,dt,attention?8:13),maxTurn=4.2*dt;
+  root.rotation.y=instant?heading:root.rotation.y+(stationaryHero?Math.max(-maxTurn,Math.min(maxTurn,turn)):turn);
   u.hurt=instant?0:smooth(u.hurt,p.hp<35?1:0,dt,7);
   const recoveryTarget=companion&&!u.civilian&&p.hp<=0?1:0;
   u.recoveryBlend=instant?recoveryTarget:smooth(u.recoveryBlend,recoveryTarget,dt,7);
