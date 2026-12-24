@@ -168,3 +168,29 @@ body.room-page.focused[data-game="dominoes"] #game-controls button {min-height:4
 .room-page.solitaire-choice #room-setup .section-intro :is(a,button){min-height:44px;display:grid;place-items:center;text-align:center}
 .room-page.solitaire-choice #room-setup .section-intro [hidden]{display:none!important}
 @media(max-width:640px){.room-page.solitaire-choice #room-setup .section-intro{grid-template-columns:1fr}}
+
+/* Tunk/Pitty Pat: decision hand first; the stock and upcard stay grouped.
+   No layout change to other card tables. */
+.room-page.focused:is([data-game=tunk],[data-game=pitty-pat]) #game-area:has(.rummy-own){
+ display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:start
+}
+.room-page.focused:is([data-game=tunk],[data-game=pitty-pat]) #game-area :is(.rummy-own,.rummy-deck,.rummy-opp){
+ min-width:0;padding:5px 6px;border:1px solid #e2d4b32b;border-radius:9px;background:#080c1240
+}
+.room-page.focused:is([data-game=tunk],[data-game=pitty-pat]) #game-area :is(.rummy-opp,.tunk-melds){grid-column:1/-1}
+.room-page:is([data-game=tunk],[data-game=pitty-pat]) .rummy-own .playing-card{min-width:44px}
+.room-page:is([data-game=tunk],[data-game=pitty-pat]) .rummy-own .playing-card:focus-visible{outline:3px solid #f9ebbe;outline-offset:3px}
+.room-page.focused:is([data-game=tunk],[data-game=pitty-pat]) #game-area .hand-label{margin:3px 0 5px}
+.room-page.focused:is([data-game=tunk],[data-game=pitty-pat]) .rummy-deck .hand-panel{padding:0 2px;border:0}
+.room-page.focused:is([data-game=tunk],[data-game=pitty-pat]) .rummy-deck{gap:6px;flex-wrap:nowrap}
+.room-page.focused:is([data-game=tunk],[data-game=pitty-pat]) .rummy-opp .playing-card{width:clamp(28px,5vw,48px);height:clamp(40px,7vw,66px);font-size:17px}
+@media(max-width:620px){
+ .room-page.focused:is([data-game=tunk],[data-game=pitty-pat]) #game-area:has(.rummy-own){grid-template-columns:minmax(0,1fr);gap:5px}
+ .room-page.focused:is([data-game=tunk],[data-game=pitty-pat]) #game-area :is(.rummy-own,.rummy-deck,.rummy-opp){padding:3px}
+ .room-page.focused:is([data-game=tunk],[data-game=pitty-pat]) .rummy-own .cards{gap:3px;padding-block:5px}
+}
+/* The compact action bar must never cover the hand at short viewports. */
+body.room-page.focused:is([data-game=tunk],[data-game=pitty-pat]) #game-controls{
+ position:static;margin-top:8px;padding:8px;gap:8px
+}
+body.room-page.focused:is([data-game=tunk],[data-game=pitty-pat]) #game-controls button{min-height:44px}

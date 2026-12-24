@@ -1,0 +1,18 @@
+route	status	content_type	seconds	final_url
+/	200	text/html	3.127877	https://bluebackgaming.com/
+/casino-floor/	200	text/html	3.556819	https://bluebackgaming.com/casino-floor/
+/room?game=tunk	200	text/html	2.652354	https://bluebackgaming.com/room?game=tunk
+/room?game=pitty-pat	200	text/html	3.102085	https://bluebackgaming.com/room?game=pitty-pat
+/room?game=solitaire	200	text/html	3.103115	https://bluebackgaming.com/room?game=solitaire
+/room?game=dominoes	200	text/html	2.814670	https://bluebackgaming.com/room?game=dominoes
+/cabinet?mode=classic	200	text/html	2.672378	https://bluebackgaming.com/cabinet?mode=classic
+/cabinet?mode=royale	200	text/html	3.625986	https://bluebackgaming.com/cabinet?mode=royale
+/truth-ave	200	text/html	2.867528	https://bluebackgaming.com/casino-floor/truth-ave.html
+/killa-city	200	text/html	3.032169	https://bluebackgaming.com/casino-floor/killa-city.html
+/i-70	200	text/html	3.135881	https://bluebackgaming.com/casino-floor/i70.html
+/kc-3d	200	text/html	3.614468	https://bluebackgaming.com/casino-floor/kc-3d.html
+/london	200	text/html	2.906779	https://bluebackgaming.com/casino-floor/truth-ave.html?city=ldn
+/the-don/mobility.html	200	text/html	3.589033	https://bluebackgaming.com/the-don/mobility.html
+/slaughterhouse9/	200	text/html	2.643901	https://bluebackgaming.com/slaughterhouse9/index.html
+/health	200	application/json; charset=utf-8	3.274356	https://bluebackgaming.com/health
+/build.json	200	application/json	2.805855	https://bluebackgaming.com/build.json
