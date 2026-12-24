@@ -28,6 +28,7 @@ import { DistrictPanel } from './kc-third.js';
 import { Player } from './bb-player.js';
 import { Tour } from './kc-tour.js';
 import { HonkCorner } from './kc-honk.js';
+import { CityHallBillboard, CITY_HALL } from './kc3d/city-hall-billboard.js';
 import { mapMaterials, mapSurfaceUV, createSurfaceLOD } from './kc-map-materials.js';
 import { LiveCity, StreetFurniture, kcMaterials, DISTRICTS, findPlace, tileAt, onGrid, KC_CREDIT } from './kc-live.js';
 
@@ -147,6 +148,20 @@ const signs = new CitySigns(scene, city, { ground: (x, z) => ground(x, z), camer
 const honk = new HonkCorner(scene, camera, { canvas: renderer.domElement, geo, near: (x, z, r) => city.near(x, z, r), ground: (x, z) => ground(x, z), signs });
 const third = new DistrictPanel(document.getElementById('third'), { scene, geo, ground: (x, z) => ground(x, z), go: (lat, lon, label) => {if(cam.mode==='ride'||cam.mode==='drive')setMode('orbit');return go(lat, lon, label);}, low: LOW, where: () => geo.toLatLon(cam.x, cam.z), base: () => cam.y });
 const player = new Player(document.getElementById('player'));
+const hallNav = document.createElement('button'), hallPlay = document.createElement('button'), hallSound = document.createElement('button');
+for (const b of [hallNav,hallPlay,hallSound]) b.type='button';
+hallNav.textContent='City Hall video';hallNav.id='city-hall-video-btn';
+hallPlay.id='city-hall-play';hallPlay.hidden=true;
+hallSound.id='city-hall-sound';hallSound.hidden=true;
+$('places').append(hallNav,hallPlay,hallSound);
+const hall = new CityHallBillboard(scene,{geo,city,ground,camera,calm:still,playButton:hallPlay,soundButton:hallSound});
+hallNav.hidden=!hall.enabled;
+let focusHall=false;
+hallNav.addEventListener('click',()=>{
+  if(!hall.enabled)return;
+  setMode('orbit');focusHall=true;go(CITY_HALL.lat,CITY_HALL.lon,CITY_HALL.name);
+});
+
 const blocked = (x, z, R) => { for (const t of city.near(x, z, 30)) for (const c of t.colliders || []) { const qx = Math.max(c.minX, Math.min(x, c.maxX)), qz = Math.max(c.minZ, Math.min(z, c.maxZ)); if (Math.hypot(x - qx, z - qz) < R) return true; } return false; };
 const drive = new Drive(scene, { ground: (x, z) => ground(x, z), blocked, cars: () => traffic.cars });
 const cam = { mode: 'orbit', x: 0, z: 0, y: 45, dist: 420, yaw: 0.5, pitch: 0.75, px: 0, py: 120, pz: 0, vy: 0 };
@@ -327,7 +342,7 @@ function drawRadar(x, z, yaw) {
 }
 let last = performance.now(), hud = 0;
 function frame(now) {
-  if ($('city-news').open || Inside.active || $('civic-map').open || Dock.active) { last = now; clearInput(); requestAnimationFrame(frame); return; } // inside a building: the city waits
+  if ($('city-news').open || Inside.active || $('civic-map').open || Dock.active) { hall.suspend(); last = now; clearInput(); requestAnimationFrame(frame); return; } // inside a building: the city waits
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
   let ridden = null; const f = (pressed('KeyW') || pressed('ArrowUp') ? 1 : 0) - (pressed('KeyS') || pressed('ArrowDown') ? 1 : 0), s = (pressed('KeyD') || pressed('ArrowRight') ? 1 : 0) - (pressed('KeyA') || pressed('ArrowLeft') ? 1 : 0), fast = pressed('ShiftLeft') || pressed('ShiftRight'), sn = Math.sin(cam.yaw), cs = Math.cos(cam.yaw);
   if (cam.mode === 'orbit') {
@@ -361,6 +376,13 @@ function frame(now) {
     if (cam.mode === 'walk') { camera.position.set(cam.px, cam.py, cam.pz); camera.rotation.set(cam.pitch, cam.yaw, 0); cam.x = cam.px; cam.z = cam.pz; }
   }
   const x = cam.x, z = cam.z; city.update(x, z); updateSurfaceLOD();
+  hall.update(dt,x,z);
+  if(focusHall&&Math.hypot(x-hall.anchor.x,z-hall.anchor.z)>220)focusHall=false;
+  if(focusHall&&hall.spot&&cam.mode==='orbit'){
+    const p=hall.spot;focusHall=false;cam.x=cam.px=p.x;cam.z=cam.pz=p.z;cam.y=p.y;cam.yaw=p.yaw;cam.pitch=.12;cam.dist=18;
+    say('City Hall video · use the video controls to play or hear it.');
+  }
+
   const me = cam.mode === 'ride' ? { x: cam.px, z: cam.pz, low: false } : cam.mode === 'walk' || cam.mode === 'drive' ? { x: cam.px, z: cam.pz, low: true } : cam.mode === 'fly' ? { x: craft.x, z: craft.z, low: craft.y - floorY < 18 } : { x: cam.x, z: cam.z, low: false };
   dash.update(dt, me); souls.update(dt, me); shops.update(dt, me); traffic.group.visible = cam.mode !== 'orbit' || cam.dist < 600; if (traffic.group.visible) traffic.update(dt, me);
   people.mesh.visible = cam.mode !== 'orbit' || cam.dist < 320; if (people.mesh.visible) people.update(dt, x, z);
@@ -374,8 +396,8 @@ function frame(now) {
   if (!window.KC3D.hold) renderer.render(scene, camera);
   requestAnimationFrame(frame);
 }
-window.KC3D = { honk, tour, signs, third, player, vision, cam2, openDock, Dock, shops, enter, enterNear, Inside, dash, traffic, souls, drive, people, craft, ship, city, cam, camera, go, setMode, setTime, scene, renderer, ground, pick, hold: false };
+window.KC3D = { hall, honk, tour, signs, third, player, vision, cam2, openDock, Dock, shops, enter, enterNear, Inside, dash, traffic, souls, drive, people, craft, ship, city, cam, camera, go, setMode, setTime, scene, renderer, ground, pick, hold: false };
 const m = /^(-?\d+\.\d+),(-?\d+\.\d+)$/.exec(params.get('at') || '');
-if (m && onGrid(tileAt(+m[1], +m[2]).c, tileAt(+m[1], +m[2]).r)) go(+m[1], +m[2], 'Your spot'); else go(DISTRICTS[0].lat, DISTRICTS[0].lon, DISTRICTS[0].name);
+if(hall.enabled&&params.get('tab')==='city-hall-video')hallNav.click(); else if (m && onGrid(tileAt(+m[1], +m[2]).c, tileAt(+m[1], +m[2]).r)) go(+m[1], +m[2], 'Your spot'); else go(DISTRICTS[0].lat, DISTRICTS[0].lon, DISTRICTS[0].name);
 if(params.get('tab')==='civic')$('civic-btn').click(); if (params.get('tab') === '3rd-district') $('third-btn').click(); if (params.get('tab') === 'tour') $('tour-btn').click();
 requestAnimationFrame(frame);

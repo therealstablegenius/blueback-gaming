@@ -720,3 +720,10 @@ Passed 59 root tests, 22 mock adapter checks, 51 nested tests, 106 release tests
 - Data: OpenStreetMap, ODbL. The repository is public, so the selection is shared under the same license, as it asks. Streets only: no buildings, heights or traffic.
 
 - Night 2, Bridge Out: Compton Avenue from OpenStreetMap, chains anybody can use, trains that kill whoever is on the track. The menu shows each night's own line.
+
+## 2026-12-24 — City Hall video billboard and campaign video rotation (tested release candidate)
+- Scope: one dedicated Kansas City in 3D billboard; add three Howard-supplied widescreen clips to the existing campaign media playlist. Preserve map, settlement, existing assets, and app-store exclusions.
+- Gate: geometry/media tests, campaign tests, nested tests/demo and release build; no unverified live claim.
+- City Hall dedicated screen: 414 E 12th geocoded anchor, clearance from loaded mapped roads/buildings, portrait aspect preserved, muted autoplay with local play/pause and sound controls, distance and modal suspension, no app-store activation. The two Mayor screen recordings show the same clip; one dedicated copy, not a campaign ad. Link: /kc-3d?tab=city-hall-video.
+- Campaign: howard-clip-01, howard-welcome-01, howard-final-cut-01 added through the existing paid-disclosure 640×480 silent video pipeline; previous clips stay in the pack. Existing low/reduced-motion and store behavior is unchanged.
+- Verification: focused campaign tests 8/8 (included in root 318/318), Peer Pay mocked adapter 22/22, nested 51/51 and demo exit 0, release 172/172, SaaS 5/5, full build succeeded, four MP4s decoded end-to-end with ffmpeg. The concurrent repeat build/SaaS collided in dist-casino; serialized repeat both passed. Browser test added but not executed: missing Chromium binary in executor; actual map placement and iPhone playback are unverified.

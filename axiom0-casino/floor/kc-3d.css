@@ -164,3 +164,6 @@ footer { bottom: calc(7px + var(--bottom-safe)); max-height: 31px; overflow: aut
 #city-news li + li { margin-top: 8px; }
 #city-news a { color: #9fd0ff; overflow-wrap: anywhere; }
 #city-news .warn { color: #ffd28a; font-weight: 700; }
+
+/* Mounted inline media source; the picture is rendered on one 3D screen. */
+.kc-city-hall-source { position: fixed; width: 1px; height: 1px; left: 0; top: 0; opacity: 0; pointer-events: none; }
