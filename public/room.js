@@ -5,7 +5,7 @@ const $=id=>document.getElementById(id),query=new URLSearchParams(location.searc
  roulette:['THE GOLD WHEEL','Single zero. Both seats predict the color before the spin.','craps-art'],
  slots:['SAPPHIRE LOUNGE','Five classic 777 spins each. Highest practice award score wins.','slot-art'],
  blackjack:['EMERALD BLACKJACK','Two hands against a shared dealer. Decide to hit, stand or double.','card-art'],
- solitaire:['SILVER SOLITAIRE','Two separate identical Klondike layouts. Race to complete all four foundations.','card-art'],
+ solitaire:['SILVER SOLITAIRE','Play classic Klondike alone, race Ezmerelda, or invite a friend.','card-art'],
  tunk:['GOLD TUNK TABLE','Draw, form sets or suited runs, discard, or drop with low points.','card-art'],
  'pitty-pat':['VIOLET PITTY PAT','Match the upcard rank and discard your pairs. First empty hand wins.','card-art'],
  craps:['RUBY DICE ROOM','A shared shooter table with classic casino payouts and 3–4–5× odds.','craps-art'],
@@ -15,7 +15,22 @@ const $=id=>document.getElementById(id),query=new URLSearchParams(location.searc
 let game=BB.names[query.get('game')]?query.get('game'):null,roomId=query.get('id'),room=null,user=null,pending=null,sending=false,selection=[],source=null,betKey='pass',stake=60,parent=null,crapsRules=[],refreshing=false,paused=false;const seenLive=new Set(),cheered=new Set();
 const OPP=()=>room&&room.solo?'Ezmerelda (AI)':'Opponent';
 function message(text,error=false){$('game-status').textContent=text;$('game-status').classList.toggle('error',error)}
-function title(g){if(!g||!descriptions[g])return;game=g;document.body.dataset.game=g;$('room-kicker').textContent=descriptions[g][0];$('room-title').textContent=BB.names[g];$('room-description').textContent=descriptions[g][1];$('room-art').className='art '+descriptions[g][2];document.title=BB.names[g]+' | Blueback Gaming'}
+function solitaireModes(){
+ const single=$('single-player');
+ if(!single)return; // tolerate a stale cached room shell during a release
+ const modes=game==='solitaire'&&!roomId;
+ const wasChoice=document.body.classList.contains('solitaire-choice');
+ const setup=$('room-setup'),main=$('room-main');
+ if(modes&&!wasChoice)main.prepend(setup);
+ else if(!modes&&wasChoice)main.insertBefore(setup,$('room-play'));
+ document.body.classList.toggle('solitaire-choice',modes);
+ setup.querySelector('h2').textContent=modes?'Choose how to play Solitaire':'Take a seat';
+ single.hidden=!modes;
+ $('solo-table').textContent=modes?'Play the system · Ezmerelda (AI)':'Play solo now · vs Ezmerelda (AI)';
+ $('create-table').textContent=modes?'Play a friend':'Invite a second player';
+ $('mode-note').textContent=modes?'Play alone on your own board with no account or opponent. Choose the system or a friend for the existing two-board race. Practice only — no wagers or redeemable credits.':'Ezmerelda’s house seat is an AI dealer — labeled as AI at every table. Practice points and chips only: nothing is wagered, bought or redeemed.';
+}
+function title(g){if(!g||!descriptions[g])return;game=g;document.body.dataset.game=g;$('room-kicker').textContent=descriptions[g][0];$('room-title').textContent=g==='solitaire'&&!roomId?'Solitaire':BB.names[g];$('room-description').textContent=descriptions[g][1];$('room-art').className='art '+descriptions[g][2];document.title=BB.names[g]+' | Blueback Gaming';solitaireModes()}
 title(game);window.stageFrame?.({game});
 function button(label,fn,disabled=false,cls='outline-button'){const b=BB.button(label,fn,cls);b.disabled=disabled||sending;return b}
 function group(label,children){const e=document.createElement('div');e.className='hand-panel';e.append(BB.text('div',label,'hand-label'),...children);return e}
@@ -40,7 +55,7 @@ function showRules(box=$('rules-content')){box.replaceChildren();const texts={
  roulette:'One shared European wheel, 0–36. Choose red, black or green zero. A correct pick scores one point. Equal scores draw.',
  slots:'Each player gets five independent one-point Classic 777 outcomes. Awards follow the original classic paytable, but these duel scores are separate from the cabinet progressive ledger and cannot be redeemed.',
  blackjack:'One standard deck, two player hands, dealer stands on soft 17. Natural blackjack 3:2, win 1:1, tie push. Double on first two cards; no splits, insurance, or surrender in this version. Higher net points wins the table.',
- solitaire:'Parallel draw-one Klondike race using the same shuffle: move alternating-color descending sequences, kings to empty columns, ace-to-king same-suit foundations. Build from stock/waste or tableau. Unlimited stock recycles. First to 52 foundation cards wins.',
+ solitaire:'Play alone for classic Klondike with Draw 1 or Draw 3, hints and undo. In the system or friend mode: parallel draw-one Klondike race using the same shuffle: move alternating-color descending sequences, kings to empty columns, ace-to-king same-suit foundations. Build from stock/waste or tableau. Unlimited stock recycles. First to 52 foundation cards wins.',
  tunk:'Five-card Tunk variant: opening 49/50 points wins; draw stock or discard, lay a book (3–4 equal ranks) or same-suit sequence of at least 3; lay off on current melds; discard to end turn. Drop before drawing to compare unmatched card points (ace 1, face cards 10); a tie defeats the dropper. Empty hand wins.',
  'pitty-pat':'Five cards per player. Match the upcard rank, then discard any second card. If you have no match, turn one stock card; match it if possible or pass automatically. First empty hand wins. If stock and recycle are exhausted, fewest cards wins.',
  dominoes:'Double-six set, seven tiles per player. First player may start with any tile, then match either chain end. Draw if no tile fits; pass if stock exhausted. Empty hand wins; blocked table is resolved by lowest remaining pip count.',
@@ -160,13 +175,14 @@ async function pollRoom(){if(!user||!roomId||refreshing||sending||pending)return
 async function loadTables(){if(!user||roomId)return;const box=$('available-tables');try{const d=await BB.api('/rooms');box.replaceChildren();for(const r of d.rooms.filter(r=>!game||r.game===game)){const card=document.createElement('div');card.className='open-table';const left=document.createElement('div');left.append(BB.text('b',BB.names[r.game]),BB.text('small',r.players.filter(Boolean).join(' · ')+' · '+r.status));const a=BB.text('a',r.mine?'Open →':'Join →','room-button');a.href='/room?id='+r.id;card.append(left,a);box.append(card)}if(!box.children.length)box.append(BB.text('p','No tables yet. Create one and invite another player.','muted'))}catch(e){box.replaceChildren(BB.text('p',e.message,'error'))}}
 let autoSolo=query.get('play')==='solo'&&!!game&&!roomId,booted=false;
 const auth=BB.auth(async u=>{user=u;if(game&&descriptions[game])showRules($('setup-rules-content'));$('setup-rules').hidden=!game||!!roomId;
+ solitaireModes();
  if(!u){if(document.body.classList.contains('focused'))$('focus').click();room=null;pending=null;selection=[];$('game-area').replaceChildren();window.stageFrame?.({game});$('room-play').hidden=true;$('room-setup').hidden=false;
-  $('solo-table').hidden=$('create-table').hidden=!game||!!roomId;$('join-table').hidden=!roomId;$('setup-message').textContent=roomId?'Take the second seat — no account needed.':game?'Play instantly — no account needed. One tap and Ezmerelda deals.':'Choose a game from the casino floor.';loadOpen();if(autoSolo&&!booted){booted=true;openTable(true)}return}
- $('setup-message').textContent=u.guest?'Playing as a guest. Save your progress any time from the top bar.':'Choose: play against the AI house, or open a table and invite a second player.';$('create-table').hidden=$('solo-table').hidden=!!roomId||!game;if(roomId)await pollRoom();else loadTables();
+  $('solo-table').hidden=$('create-table').hidden=!game||!!roomId;$('join-table').hidden=!roomId;$('setup-message').textContent=roomId?'Take the second seat — no account needed.':game==='solitaire'?'Choose how to play — no account needed.':game?'Play instantly — no account needed. One tap and Ezmerelda deals.':'Choose a game from the casino floor.';loadOpen();if(autoSolo&&!booted){booted=true;openTable(true)}return}
+ $('setup-message').textContent=u.guest?'Playing as a guest. Save your progress any time from the top bar.':game==='solitaire'?'Choose to play alone, against the system, or with a friend.':'Choose: play against the AI house, or open a table and invite a second player.';$('create-table').hidden=$('solo-table').hidden=!!roomId||!game;if(roomId)await pollRoom();else loadTables();
  if(autoSolo&&!booted&&!roomId){booted=true;openTable(true)}
  if(game)BB.api('/host','POST',{game}).then(w=>window.stageWelcome?.(w,game)).catch(()=>{})});
 /** Open tables are visible before signing in. */
-async function loadOpen(){if(roomId)return;const box=$('available-tables');try{const d=await BB.api('/open');box.replaceChildren();const c=game&&d.counts?.games[game];if(c)box.append(BB.text('p',`${c.playing} playing ${BB.names[game]} now · ${c.waiting} waiting for a second player`,'live-line'));const list=d.tables.filter(r=>!game||r.game===game);for(const r of list){const card=document.createElement('div');card.className='open-table';const left=document.createElement('div');left.append(BB.text('b',BB.names[r.game]),BB.text('small',r.host+' is waiting for a second player'));const a=BB.text('a','Join →','room-button');a.href='/room?id='+r.id;card.append(left,a);box.append(card)}if(!list.length)box.append(BB.text('p','No one is waiting at this game right now — play Ezmerelda solo, or open a table and share the invite.','muted'))}catch(e){box.replaceChildren(BB.text('p',e.message,'error'))}}
+async function loadOpen(){if(roomId)return;const box=$('available-tables');try{const d=await BB.api('/open');box.replaceChildren();const c=game&&d.counts?.games[game];if(c)box.append(BB.text('p',`${c.playing} playing ${BB.names[game]} now · ${c.waiting} waiting for a second player`,'live-line'));const list=d.tables.filter(r=>!game||r.game===game);for(const r of list){const card=document.createElement('div');card.className='open-table';const left=document.createElement('div');left.append(BB.text('b',BB.names[r.game]),BB.text('small',r.host+' is waiting for a second player'));const a=BB.text('a','Join →','room-button');a.href='/room?id='+r.id;card.append(left,a);box.append(card)}if(!list.length)box.append(BB.text('p',game==='solitaire'?'No friend matches waiting. Play alone, challenge Ezmerelda, or invite a friend.':'No one is waiting at this game right now — play Ezmerelda solo, or open a table and share the invite.','muted'))}catch(e){box.replaceChildren(BB.text('p',e.message,'error'))}}
 /** No sign-in wall: a guest seat is made on the first click that needs one. */
 async function ensureUser(){if(user)return user;$('setup-message').textContent='Seating you as a guest…';return await auth.guest()}
 async function openTable(solo){try{await ensureUser();const r=await BB.api('/rooms','POST',{game,key:BB.key(),solo});room=r;roomId=r.id;history.replaceState(null,'','/room?id='+roomId);if(game==='craps')crapsRules=(await BB.api('/craps-rules')).bets;render()}catch(e){$('setup-message').textContent=e.message}}
