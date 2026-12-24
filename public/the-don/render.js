@@ -79,20 +79,28 @@ export class WorldRenderer{
   this.gameplayView=view;this.updateGameplayCamera(s,0,true);this.renderGameplay();return true;
  }
  cameraSnapshot(){
-  const rect=this.renderer.domElement.getBoundingClientRect(),project=actor=>{
+  const rect=this.renderer.domElement.getBoundingClientRect(),project=(actor,camera=this.camera)=>{
    const bounds=new T.Box3().setFromObject(actor,true),points=[];
-   for(const x of [bounds.min.x,bounds.max.x])for(const y of [bounds.min.y,bounds.max.y])for(const z of [bounds.min.z,bounds.max.z])points.push(new T.Vector3(x,y,z).project(this.camera));
+   for(const x of [bounds.min.x,bounds.max.x])for(const y of [bounds.min.y,bounds.max.y])for(const z of [bounds.min.z,bounds.max.z])points.push(new T.Vector3(x,y,z).project(camera));
    const lo=Math.min(...points.map(p=>p.y)),hi=Math.max(...points.map(p=>p.y)),left=Math.min(...points.map(p=>p.x)),right=Math.max(...points.map(p=>p.x));
    return {height:Math.round((hi-lo)*rect.height/2),onScreen:left>=-1&&right<=1&&lo>=-1&&hi<=1};
   };
-  return {view:this.gameplayView,player:project(this.player),ally:project(this.ally)};
+  const result={view:this.gameplayView,player:project(this.player),ally:project(this.ally)};
+  if(this.inspectionState){
+   const actor=this.inspectionState.mode==='don'?this.player:this.ally;
+   result.inspectionFace=project(actor.userData.head,this.inspectionCamera);
+  }
+  return result;
  }
  inspectDon(s){const actor=s.mode==='don'?this.player:this.ally;if(!actor.visible)return false;
   // Separate camera: inspection never changes pointer-to-ground mapping or gameplay pose.
   this.inspectionState=s;const camera=this.inspectionCamera;camera.aspect=this.camera.aspect;camera.updateProjectionMatrix();
   const front=new T.Vector3(.39,0,1).applyAxisAngle(new T.Vector3(0,1,0),actor.rotation.y).normalize();
-  camera.position.copy(actor.position).addScaledVector(front,3.35);camera.position.y=1.91;
-  camera.lookAt(actor.position.x,1.75,actor.position.z);
+  // Frame the scaled face and shoulders rather than magnifying the whole actor.
+  const face=actor.userData.head.getWorldPosition(new T.Vector3());
+  const portrait=Math.max(0,Math.min(1,(1-camera.aspect)/.55));
+  camera.position.copy(face).addScaledVector(front,2.35+portrait*.35);camera.position.y=face.y+.05;
+  camera.lookAt(face.x,face.y-.26,face.z);
   const other=actor===this.player?this.ally:this.player,wasVisible=other.visible;
   // The close-up is a presentation-only view; avoid occlusion by the other participant.
   other.visible=false;try{this.renderer.render(this.scene,camera)}finally{other.visible=wasVisible}return true}
@@ -114,4 +122,5 @@ export class WorldRenderer{
  }
  groundPoint(x,y){const r=this.renderer.domElement.getBoundingClientRect(),p=new T.Vector2((x-r.left)/r.width*2-1,-(y-r.top)/r.height*2+1);this.ray.setFromCamera(p,this.camera);const v=new T.Vector3();return this.ray.ray.intersectPlane(this.plane,v)?{x:v.x,z:v.z}:null}
 }
+
 

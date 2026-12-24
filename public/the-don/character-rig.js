@@ -22,19 +22,26 @@ function sculptHead(parent,skin,don){
 }
 export function buildCharacterRig(don=false,civilian=false){
   const root=new T.Group(),body=group(root),chest=group(body,0,1.0,0);
+  // Normalize the visual silhouette to the prior standing height while reducing
+  // the oversized prototype head. Root position and arena-unit gameplay are unchanged.
+  body.scale.setScalar(1.125);
   const cloth=mat(civilian?0xb08e65:don?0x273343:0x4d5549,.88),armor=mat(don?0x354552:0x41483d,.73),pants=mat(don?0x253442:0x383c35,.88),boot=mat(0x1b2226,.62),skin=mat(don?0xe1b18d:0xb98b70,.73),skinShadow=mat(don?0xd19c80:0xaa8068,.82),hair=mat(don?0xc7a16b:0x332d27,.68),hairLight=mat(don?0xe4c58b:0x4a3e35,.72),white=mat(0xe8e7dd,.64),dark=mat(0x212b2d,.44),tie=mat(0x9d2933,.76),lip=mat(don?0xb97668:0x935d54,.72);
   const torso=ell(chest,cloth,0,.39,0,.39,.51,.224,20);torso.scale.z=.245;
   ell(chest,armor,0,.39,.075,.338,.35,.19);
   block(chest,boot,0,.0,.01,.61,.15,.43);
-  taper(chest,skin,0,.94,0,.123,.142,.22);
+  taper(chest,skin,0,.92,0,.105,.132,.15);
   if(don){
     // Pale shirt opening, separate lapels, knot and tapered tie read clearly at gameplay distance.
     const shirt=block(chest,white,0,.72,.231,.27,.24,.05);shirt.rotation.x=-.09;
+    // Shirt collar rises over the base of the shortened neck rather than leaving
+    // an exposed cylindrical neck all the way down to the lapels.
+    taper(chest,white,0,.875,.015,.121,.151,.095);
     for(const side of [-1,1]){const lapel=block(chest,cloth,side*.17,.62,.252,.14,.34,.06);lapel.rotation.z=side*.36;}
     const knot=block(chest,tie,0,.73,.282,.10,.10,.055);knot.rotation.z=Math.PI/4;
     const blade=taper(chest,tie,0,.48,.266,.043,.068,.39);blade.scale.z=.29;
   }
-  const head=group(chest,0,1.23,0);sculptHead(head,skin,don);
+  const head=group(chest,0,1.10,0);head.scale.set(.60,.58,.60);
+  sculptHead(head,skin,don);
   for(const side of [-1,1]){ell(head,skin,side*.266,-.004,-.015,.064,.093,.046);ell(head,skinShadow,side*.281,-.004,.015,.026,.052,.018);}
   // Sculpted nose bridge, tip and nasolabial marks with individual facial transform controls.
   const bridge=ell(head,skin,0,.047,.239,.055,.112,.057);bridge.rotation.x=-.15;
@@ -171,3 +178,4 @@ export function rigSnapshot(root){
   const u=root.userData;
   return {don:u.don,pace:+u.pace.toFixed(3),heading:+root.rotation.y.toFixed(3),hips:u.legs.map(l=>+l.hip.rotation.x.toFixed(3)),knees:u.legs.map(l=>+l.knee.rotation.x.toFixed(3)),elbows:u.arms.map(a=>+a.elbow.rotation.x.toFixed(3)),blink:+u.eyes[0].opening.scale.y.toFixed(3),hurt:+u.hurt.toFixed(3),checkIn:!!u.checkIn,mood:u.mood,expression:{browY:+u.brows[0].position.y.toFixed(4),browTilt:+u.brows[0].rotation.z.toFixed(4),mouthWidth:+u.upperLip.scale.x.toFixed(4),cornerY:+u.corners[0].position.y.toFixed(4)},headPitch:+u.head.rotation.x.toFixed(3)};
 }
+

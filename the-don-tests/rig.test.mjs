@@ -94,3 +94,28 @@ test('both role rigs blend actual facial transforms, injury overrides warmth, an
   assert.deepEqual(actor,{...p,heading:0});
  }
 });
+
+
+test('anatomical silhouette preserves standing scale, grounded feet and neck attachment',async()=>{
+ const T=await import(existsSync(new URL('../public/casino-floor/three.module.js',import.meta.url))
+  ? '../public/casino-floor/three.module.js' : 'three');
+ for(const [don,civilian] of [[true,false],[false,false],[false,true]]){
+  const rig=buildCharacterRig(don,civilian),{head,chest}=rig.userData;
+  const overall=new T.Box3().setFromObject(rig,true),face=new T.Box3().setFromObject(head,true);
+  const height=overall.max.y-overall.min.y,headHeight=face.max.y-face.min.y;
+  // Baseline measured 2.615 arena units tall; the head consumed 26.6% of that height.
+  assert.ok(height>2.58&&height<2.65);
+  assert.ok(headHeight/height>.15&&headHeight/height<.19);
+  assert.ok(overall.min.y>=0&&overall.min.y<.025);
+  const neck=chest.children.find(o=>o.isMesh&&o.geometry.type==='CylinderGeometry'&&Math.abs(o.position.y-.92)<.001);
+  assert.ok(neck,'neck mesh is required');
+  const neckBounds=new T.Box3().setFromObject(neck,true);
+  assert.ok(neckBounds.max.y-neckBounds.min.y<headHeight*.45,'short neck silhouette');
+  assert.ok(neckBounds.max.y>face.min.y&&neckBounds.min.y<face.min.y,'head overlaps neck');
+  // Moving and speech poses retain the same transform hierarchy and world-space root.
+  updateCharacterRig(rig,{x:7,z:-4,heading:2,hp:100},.02,true,null,'humor');
+  assert.deepEqual(rig.position.toArray(),[7,0,-4]);
+  assert.equal(rigSnapshot(rig).mood,'warm');
+  assert.ok(Math.abs(head.scale.y-.58)<1e-6);
+ }
+});
