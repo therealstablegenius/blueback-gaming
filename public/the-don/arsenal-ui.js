@@ -38,7 +38,11 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
     const label=item.name+' · '+u.charges+'/'+item.charges+(cool?' · '+cool+'s':'');
     if(status.textContent!==label)status.textContent=label;
     const text=utilityGuide(s);if(guide.textContent!==text)guide.textContent=text;
-    action.setAttribute('aria-disabled',String(!u.charges||cool>0));
+    const matching=!!u.glyph;
+    const actionLabel=matching?'Match glyph · V':'Utility · V';
+    if(action.textContent!==actionLabel)action.textContent=actionLabel;
+    action.setAttribute('aria-label',matching?'Match the displayed symbol when it equals the target':'Activate selected utility');
+    action.setAttribute('aria-disabled',String(!matching&&(!u.charges||cool>0)));
   }
   function activate(s){
     const result=useUtility(s);onMessage(result.reason);update(s);return result;

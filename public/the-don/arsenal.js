@@ -16,7 +16,7 @@ export const ARSENAL = Object.freeze([
   active('harbor','Harbor Lens','Protection','Momentary fictional protective field; does not stack with Aegis.','teal hexagonal lens',2,24,'barrier'),
   active('glimpse','Glimpse Tile','Espionage','A remote game-camera card reports the remaining objective types and count. No real camera access.','amber optical tile',3,12,'survey'),
   active('lifeline','Lifeline Beacon','Rescue','A short rescue marker that guides players toward the evacuation zone.','green beacon',3,10,'guide'),
-  make('glyph','Glyph Key','Espionage','Future symbol-matching puzzle accessor for fictional doors.','rotating ceramic cipher'),
+  active('glyph','Glyph Key','Espionage','Recover a fictional archive pattern. Match three rotating symbols for an optional 100-point bonus; never unlocks real devices or skips objectives.','ivory ceramic dial with three glyphs',2,24,'glyph'),
   make('veil-vest','Veil Vest','Protection','Civilian-rescue armor class with game-balanced protection.','layered slate vest'),
   make('dune-mask','Dune Mask','Protection','Environmental face protection class.','sand-colored visor'),
   make('trace-gloves','Trace Gloves','Protection','Engineer grip and inspection class.','graphite gloves'),
@@ -67,9 +67,17 @@ export function createInventory(mode,id) {
   const item=itemFor(validUtility(id)?id:defaultUtility(mode));
   return {id:item.id,charges:item.charges,nextAt:0,effect:null,activatedAt:null};
 }
+const GLYPHS=Object.freeze(['Sun','Wave','Leaf']);
+const GLYPH_INTERVAL=1.5, GLYPH_WINDOW=21;
+function glyphState(s) {
+  const e=s.inventory?.effect;
+  if(e?.kind!=='glyph'||e.until<=s.time)return null;
+  const dial=GLYPHS[(e.offset+Math.floor(Math.max(0,s.time-e.started)/GLYPH_INTERVAL))%GLYPHS.length];
+  return {dial,target:GLYPHS[(e.offset+e.matched+1)%GLYPHS.length],matched:e.matched,remaining:Math.ceil(e.until-s.time)};
+}
 export function utilityStatus(s) {
   const inv=s.inventory;if(!inv)return null;
-  return {id:inv.id,charges:inv.charges,cooldown:Math.max(0,inv.nextAt-s.time),effect:inv.effect?.until>s.time?inv.effect.kind:null};
+  return {id:inv.id,charges:inv.charges,cooldown:Math.max(0,inv.nextAt-s.time),effect:inv.effect?.until>s.time?inv.effect.kind:null,glyph:glyphState(s)};
 }
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
 function objectivePoint(s) {
@@ -87,6 +95,19 @@ function boundedDirection(from,to){
 export function useUtility(s) {
   const inv=s.inventory,item=itemFor(inv?.id);
   if(s.status!=='playing'||!item||item.ready!=='utility')return {ok:false,reason:'Utility unavailable.'};
+  // A live puzzle continues even when its last starting charge was spent.
+  // The remaining cooldown blocks a new puzzle, not matching symbols in this one.
+  const glyph=item.effect==='glyph'?glyphState(s):null;
+  if(glyph){
+    if(glyph.dial!==glyph.target)return {ok:false,reason:'Glyph Key: wait for '+glyph.target+' on the dial.'};
+    inv.effect.matched++;
+    inv.activatedAt=s.time;
+    if(inv.effect.matched===GLYPHS.length){
+      inv.effect=null;s.score+=100;
+      return {ok:true,reason:'Glyph Key: archive pattern recovered · +100 points.'};
+    }
+    return {ok:true,reason:'Glyph Key: '+inv.effect.matched+'/3 symbols matched.'};
+  }
   if(inv.charges<=0)return {ok:false,reason:'No charges remaining.'};
   if(s.time<inv.nextAt)return {ok:false,reason:'Utility recharging.'};
   let message='',effect=null;
@@ -105,6 +126,11 @@ export function useUtility(s) {
     effect={kind:'scan',until:s.time+6};message='Iris Compass: objective guide active.';
   }else if(item.effect==='survey'){
     effect={kind:'survey',until:s.time+8};message='Glimpse Tile: fictional camera summary active.';
+  }else if(item.effect==='glyph'){
+    // An invented 3-symbol matching game; not a simulation of security/access systems.
+    const offset=(s.episode.id+inv.charges)%GLYPHS.length;
+    effect={kind:'glyph',started:s.time,until:s.time+GLYPH_WINDOW,offset,matched:0};
+    message='Glyph Key: match the target when it appears on the dial.';
   }else if(item.effect==='guide'){
     effect={kind:'guide',until:s.time+8};message='Lifeline Beacon: evacuation guide active.';
   }else return {ok:false,reason:'Utility not implemented.'};
@@ -113,7 +139,12 @@ export function useUtility(s) {
 }
 export function utilityGuide(s) {
   const effect=s.inventory?.effect;
-  if(!effect||effect.until<=s.time)return '';
+  if(!effect)return '';
+  if(effect.kind==='glyph'){
+    const g=glyphState(s);
+    return g?'Glyph '+(g.matched+1)+'/3 · Target: '+g.target+' · Dial: '+g.dial+' · '+g.remaining+'s'+(g.dial===g.target?' · MATCH NOW':''):(s.time<s.inventory.nextAt?'Glyph sequence expired.':'');
+  }
+  if(effect.until<=s.time)return '';
   if(effect.kind==='survey'){
     const waiting=s.objects.filter(o=>o.state==='waiting').length,following=s.objects.filter(o=>o.state==='following').length;
     if(s.episode.mode==='defend')return 'Beacon integrity: '+Math.round(s.beacon.hp)+'%';

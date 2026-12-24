@@ -4,7 +4,7 @@ import * as T from '../casino-floor/three.module.js';
 const palettes={
  iris:[0x3c5960,0x81e8ed],echo:[0x352b52,0xb58af2],whisper:[0x7d6b42,0xf2c46f],
  mender:[0xbfcfd0,0x78d3ad],harbor:[0x28575d,0x71e9e5],glimpse:[0x534840,0xffc974],
- lifeline:[0x3c5f4b,0x9be6aa],cairn:[0x5a665b,0xe1bc72],wren:[0x63766c,0x80e0c0],
+ glyph:[0xd5cbb2,0xffae69],lifeline:[0x3c5f4b,0x9be6aa],cairn:[0x5a665b,0xe1bc72],wren:[0x63766c,0x80e0c0],
  zephyr:[0x64737c,0x8dd9f1],silt:[0x536f72,0xffbd71],mosaic:[0x57605c,0x9be4ab]
 };
 export const MODEL_IDS=Object.freeze(Object.keys(palettes));
@@ -45,6 +45,21 @@ function utility(id,high,m){
    b(g,shell,.92,.23,.64,0,.23);b(g,dark,.79,.06,.52,0,.38);c(g,edge,.22,.22,.14,n,.13,.44);
    c(g,light,.15,.15,.025,n,.13,.53);
    if(high){ring(g,edge,.22,.035,n,.13,.52);b(g,light,.18,.025,.09,-.26,.42,.14);b(g,edge,.1,.05,.36,-.38,.25)}
+ }else if(id==='glyph'){
+   // Original ceramic archive medallion: stepped hex shell, rotating emblem disc.
+   c(g,dark,.47,.55,.16,6,0,.13);c(g,shell,.51,.51,.2,6,0,.29);
+   c(g,edge,.425,.425,.045,n,0,.415);
+   const dial=new T.Group();dial.position.y=.47;g.add(dial);g.userData.glyphDial=dial;
+   c(dial,dark,.36,.36,.06,n);
+   c(dial,light,.062,.062,.045,high?12:6,0,.05,.22);
+   b(dial,light,.15,.045,.04,-.19,.05,-.10,0,.32);
+   b(dial,light,.15,.045,.04,-.19,.05,-.145,0,-.32);
+   mesh(dial,new T.OctahedronGeometry(.095,0),light,.19,.05,-.13,0,0,.65);
+   b(g,light,.06,.065,.14,0,.49,.46);
+   if(high){
+     ring(g,edge,.43,.025,n,0,.45);
+     for(let i=0;i<6;i++)b(g,dark,.045,.045,.075,Math.sin(i*Math.PI/3)*.46,.377,Math.cos(i*Math.PI/3)*.46,0,i*Math.PI/3);
+   }
  }else if(id==='lifeline'){
    c(g,dark,.28,.43,.2,6,0,.13);c(g,shell,.22,.27,.54,n,0,.5);c(g,light,.26,.26,.28,n,0,.88);
    c(g,edge,.15,.29,.11,n,0,1.075);
@@ -90,6 +105,7 @@ export function animateAsset(model,time){
  if(!model)return;
  for(const level of [model.userData.near,model.userData.far]){
    if(level.userData.rotor)level.userData.rotor.rotation.y=time*7;
+   if(level.userData.glyphDial)level.userData.glyphDial.rotation.y=time*1.8;
  }
 }
 export function disposeAsset(model){

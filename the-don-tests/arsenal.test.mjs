@@ -7,7 +7,7 @@ test('catalog covers all twelve domains; identities unique, playable utilities h
   assert.equal(ARSENAL.length,42);
   assert.equal(new Set(ARSENAL.map(a=>a.id)).size,ARSENAL.length);
   for(const domain of ['Infantry','Protection','Reconnaissance','Espionage','Communications','Medical','Rescue','Land','Air','Sea','Engineering','Logistics'])assert.ok(ARSENAL.some(a=>a.domain===domain),domain);
-  assert.equal(UTILITY.length,7);
+  assert.equal(UTILITY.length,8);
   for(const a of UTILITY){assert.ok(a.charges>0&&a.charges<=3);assert.ok(a.cooldown>=8&&a.cooldown<=24);assert.equal(itemFor(a.id),a)}
   assert.equal(ARSENAL.filter(a=>a.ready==='baseline').length,2);
 });
@@ -23,7 +23,7 @@ test('each chapter and both roles accept every playable utility and preserve bas
     const s=createRun(e,role,'runner',a.id);assert.equal(s.inventory.id,a.id);assert.equal(s.inventory.charges,a.charges);
     assert.equal(s.progress,0);assert.equal(s.shield,100);assert.equal(s.mode,role);
   }
-  assert.equal(createRun(EPISODES[0],'don','runner','glyph').inventory.id,'harbor');
+  assert.equal(createRun(EPISODES[0],'don','runner','not-in-catalog').inventory.id,'harbor');
 });
 test('mender affects nearest injured eligible player or ally only and retry never spends or resurrects',()=>{
  const s=createRun(EPISODES[0],'ally','runner','mender');
@@ -45,4 +45,39 @@ test('guides are fictional, expire in simulation time, consume finite charges, a
   s.time=100;assert.ok(useUtility(s).ok);s.time=200;assert.ok(useUtility(s).ok);
   s.time=300;assert.equal(useUtility(s).ok,false);s.status='complete';assert.equal(useUtility(s).ok,false);
  }
+});
+test('Glyph Key matches three fictional symbols across all episodes and both roles without advancing objectives',()=>{
+ for(const e of EPISODES)for(const role of ['don','ally']){
+  const s=createRun(e,role,'runner','glyph'),initial=s.progress;
+  assert.ok(useUtility(s).ok);assert.equal(s.inventory.charges,1);
+  assert.equal(utilityStatus(s).glyph.matched,0);
+  assert.equal(useUtility(s).ok,false);assert.equal(s.inventory.charges,1);
+  for(let round=0;round<3;round++){
+   // Dial advances only on simulation time. Each successive target is distinct.
+   for(let i=0;i<12;i++){
+    const g=utilityStatus(s).glyph;
+    if(g.dial===g.target)break;
+    s.time+=.5;
+   }
+   assert.equal(utilityStatus(s).glyph.dial,utilityStatus(s).glyph.target);
+   assert.match(utilityGuide(s),/MATCH NOW/);assert.ok(useUtility(s).ok);
+   assert.equal(s.inventory.charges,1);
+  }
+  assert.equal(s.score,100);assert.equal(s.progress,initial);assert.equal(s.extraction,false);
+  assert.equal(utilityStatus(s).glyph,null);assert.equal(useUtility(s).ok,false);assert.equal(s.score,100);
+  s.time=24;assert.ok(useUtility(s).ok);assert.equal(s.inventory.charges,0);
+  for(let round=0;round<3;round++){
+   while(utilityStatus(s).glyph.dial!==utilityStatus(s).glyph.target)s.time+=.5;
+   assert.ok(useUtility(s).ok);
+  }
+  assert.equal(s.score,200);assert.equal(s.inventory.charges,0);assert.equal(useUtility(s).ok,false);
+ }
+});
+test('Glyph Key rejects expiration and inactive mission and only spends a starting charge',()=>{
+ const s=createRun(EPISODES[8],'ally','runner','glyph');
+ assert.ok(useUtility(s).ok);s.time=1.5;assert.ok(useUtility(s).ok);
+ s.time=21;assert.equal(utilityStatus(s).glyph,null);assert.match(utilityGuide(s),/expired/);
+ assert.equal(useUtility(s).ok,false);assert.equal(s.score,0);assert.equal(s.inventory.charges,1);
+ s.time=24;assert.ok(useUtility(s).ok);assert.equal(s.inventory.charges,0);
+ s.status='complete';s.time=25.5;assert.equal(useUtility(s).ok,false);assert.equal(s.score,0);
 });
