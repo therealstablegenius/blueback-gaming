@@ -11,6 +11,7 @@ export async function plan() {
   out.heavell = await (await import('./heavell/load.mjs')).lines();
   out['badly-broken'] = await (await import('./badly-broken/load.mjs')).lines();
   out['ales-circle'] = await (await import('./ales-circle/load.mjs')).lines();
+  out['in-the-margin'] = await (await import('./in-the-margin/load.mjs')).lines();
   return out;
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) writeFileSync(1, JSON.stringify(await plan(), null, 1));

@@ -18,7 +18,7 @@ His choices (2026-12-23):
 
 | # | Game | Live folder and format | Reserve folder | Target | Built | Released |
 |---|---|---|---|---|---|---|
-| 1 | Truth Ave (Kansas City) | `truth-ave-episodes/episode-NNN-*.js`, wired in `axiom0-casino/floor/prospect-core.js` | `reserve/truth-ave/` | 112 | 1 | 0 |
+| 1 | Truth Ave (Kansas City) | `truth-ave-episodes/episode-NNN-*.js`, wired in `axiom0-casino/floor/prospect-core.js` | `reserve/truth-ave/` | 112 | 2 | 0 |
 | 2 | Show Me the Dark (St. Louis) | `NIGHTS` in `axiom0-casino/floor/stl-nights.js` (one `Night` entry each) | `reserve/show-me-the-dark/` | 111 | 1 | 0 |
 | 3 | Kansas City Werewolf (London, Dubai, Cape Town, Tokyo, Anchorage) | A new night for one city: nine stages and nine nightmares in the shape of a city in `werewolf-tour.js`. Rotate the five cities evenly. | `reserve/werewolf/` | 111 | 1 | 0 |
 | 4 | Infinite Queen Trilogy | `LEVELS` in `axiom0-casino/floor/queen-core.js` | `reserve/infinite-queen/` | 111 | 1 | 0 |
@@ -26,8 +26,8 @@ His choices (2026-12-23):
 | 6 | Black Salt | New nights of the drive, in the shape of `salt-core.js` | `reserve/black-salt/` | 111 | 1 | 0 |
 | 7 | Badly Broken | New chapters in the shape of `CHAPTERS` in `badly-core.js` | `reserve/badly-broken/` | 111 | 1 | 0 |
 | 8 | Ales Circle | New chapters in the shape of `CHAPTERS` in `ales-core.js` | `reserve/ales-circle/` | 111 | 1 | 0 |
-| 9 | In the Margin | New expeditions in the shape of `in-the-margin/game/js/` | `reserve/in-the-margin/` | 111 | 0 | 0 |
-| | **Total** | | | **1,000** | **8** | **0** |
+| 9 | In the Margin | New expeditions in the shape of `in-the-margin/game/js/` | `reserve/in-the-margin/` | 111 | 1 | 0 |
+| | **Total** | | | **1,000** | **10** | **0** |
 
 Build evenly: always build next for the game with the lowest Built count (ties go to the lower row number). Update this table in the same commit as each episode.
 
@@ -42,6 +42,7 @@ Build evenly: always build next for the game with the lowest Built count (ties g
 - Black Salt nights are `salt-night-NN.js` (rules and words) and `salt-scene-NN.js` (the scenes), numbered from 1. Release one: `node reserve/black-salt/wire.mjs 1 --write`. The first release adds `salt-nights.js` and teaches the page `?night=1`. Each night has its own save and never writes the trilogy's. Release in order.
 - Badly Broken side jobs are `badly-job-NN.js` (rules and words) and `badly-scene-NN.js` (the scenes), numbered from 1. They are the jobs from before chapter one, "the time before that": the RV always survives, and Ray always says one more. Release one: `node reserve/badly-broken/wire.mjs 1 --write`. The first release adds `badly-jobs.js` and `badly-job-scenes.js` and teaches the page `?job=1`. Each job has its own save. Release in order.
 - Ales Circle tapes are `ales-tape-NN.js` and `ales-tape-scene-NN.js`, numbered from 1. They are the tapes Marcus mailed before the voice memo: one real city and one vehicle each, with one rule ordinary vehicles don't have, and Marcus is still missing at the end. Release one: `node reserve/ales-circle/wire.mjs 1 --write`. The first release adds `ales-tapes.js` and teaches the page `?tape=1`. Each tape has its own save. Elena's lines are recorded as SIMONE. Release in order.
+- In the Margin side expeditions are `margin-exp-NN.js` (rules and words) and `margin-exp-scene-NN.js` (the scenes), numbered from 1, with `margin-side.js` (voice, choices, ending, save, Library cards) shared by all of them. They are pages from the back of the Ledger: a real street laid over one of the three open mountains at its real block lengths. They stamp no mountain and never open the ninth. Play one in a throwaway copy: `node reserve/in-the-margin/play.mjs 1`. Release one: `node reserve/in-the-margin/wire.mjs 1 --write`. The first release adds `expeditions.js` and a shelf under the mission board. The push then plays and deploys In the Margin through its own worker, not the casino build. Release in order.
 - Each `wire.mjs` edits the live files, copies the episode and its recordings into place, and stops with a message if the live file has changed shape. Run the build and every test afterwards.
 - Voices: `node reserve/lines.mjs > plan.json && python3 reserve/voice.py plan.json <Kokoro models>` records new lines into `reserve/<game>/voice/`, about 1 MB a night.
 
