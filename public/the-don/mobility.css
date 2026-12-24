@@ -5,3 +5,5 @@
 @media(max-height:500px) and (orientation:landscape){.console{width:58%;align-self:center}.touch-controls{position:absolute;bottom:8px;left:8px;right:8px}.commands{width:58%;align-self:center}.fleet{max-height:26vh}}
 
 .commands{flex-wrap:wrap}
+
+.quality-label{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:10px;margin-top:9px;color:#c6d3cf;font-size:.8rem}.quality-label select{width:100%;font-size:.85rem}
