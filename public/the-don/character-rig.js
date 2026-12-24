@@ -102,6 +102,62 @@ function weightedGarment(parent,upper,lower,rings,joint,blend,base,lowerColor,na
   garment.frustumCulled=false;parent.add(garment);
   return {garment,bones:[upper,lower]};
 }
+// Original 5-digit hand: one weighted PBR mesh per hero wrist, with softly
+// transitioning knuckles. Palm and digit shells overlap at their roots; this
+// is procedural geometry, not a scanned or anatomically validated hand.
+function buildHand(wrist,skin,side){
+  const palm=pivot(wrist,0,0,0,true),bones=[palm],digits=[];
+  const positions=[],indices=[],skinIndices=[],skinWeights=[],N=10;
+  function shell(rings,origin,angle,weights){
+    const base=positions.length/3,c=Math.cos(angle),s=Math.sin(angle);
+    for(const [distance,rx,rz] of rings){
+      const [a,b,t]=weights(distance);
+      for(let i=0;i<N;i++){
+        const theta=2*Math.PI*i/N,x=rx*Math.cos(theta),y=-distance;
+        positions.push(origin[0]+c*x-s*y,origin[1]+s*x+c*y,origin[2]+rz*Math.sin(theta));
+        skinIndices.push(a,b,0,0);skinWeights.push(1-t,t,0,0);
+      }
+    }
+    for(let row=0;row<rings.length-1;row++)for(let i=0;i<N;i++){
+      const a=base+row*N+i,b=base+row*N+(i+1)%N,c=a+N,d=b+N;
+      indices.push(a,b,c,b,d,c);
+    }
+    const end=base+(rings.length-1)*N;
+    for(let i=1;i<N-1;i++)indices.push(base,base+i+1,base+i,end,end+i,end+i+1);
+  }
+  shell([[0,.057,.051],[.031,.077,.061],[.073,.082,.057],[.110,.075,.046],[.137,.063,.031],[.145,.025,.017]],[0,0,.009],0,()=>[0,0,0]);
+  const digitSpecs=[
+    // From inner index finger across the palm to the little finger.
+    [-.054,-.122,.008,.110,.020,-.085],
+    [-.017,-.130,.010,.122,.020,-.023],
+    [.021,-.129,.008,.113,.019,.030],
+    [.056,-.119,.003,.090,.017,.115],
+    [-.064,-.042,.028,.090,.024,-.69]
+  ];
+  for(const [x,y,z,length,r,spread] of digitSpecs){
+    const origin=[side*x,y,z],angle=side*spread,joint=length*.54;
+    const baseBone=pivot(palm,...origin,true);baseBone.rotation.z=angle;
+    const middle=pivot(baseBone,0,-joint,0,true),a=bones.length,b=a+1;
+    bones.push(baseBone,middle);digits.push({base:baseBone,middle,spread:angle});
+    const blend=length*.18;
+    shell([[-.016,r*.74,r*.72],[0,r,r*.91],[joint-blend,r*.94,r*.85],[joint,r*.90,r*.82],[joint+blend,r*.82,r*.75],[length*.91,r*.69,r*.69],[length,r*.23,r*.23]],origin,angle,d=>{
+      // A small overlap in the palm is attached to the palm bone. Each
+      // flexion joint then blends smoothly into the next phalanx.
+      if(d<0)return [0,a,.35];
+      const t=Math.max(0,Math.min(1,(d-joint+blend)/(2*blend)));
+      return [a,b,t*t*(3-2*t)];
+    });
+  }
+  const geo=new T.BufferGeometry();
+  geo.setAttribute('position',new T.Float32BufferAttribute(positions,3));
+  geo.setAttribute('skinIndex',new T.Uint16BufferAttribute(skinIndices,4));
+  geo.setAttribute('skinWeight',new T.Float32BufferAttribute(skinWeights,4));
+  geo.setIndex(indices);geo.computeVertexNormals();
+  const hand=new T.SkinnedMesh(geo,skin);
+  hand.name='articulated-hand';hand.castShadow=hand.receiveShadow=true;hand.frustumCulled=false;
+  wrist.add(hand);
+  return {hand,bones,digits,curl:0,gesture:0};
+}
 export function buildCharacterRig(don=false,civilian=false){
   const root=new T.Group(),body=group(root),chest=group(body,0,1.0,0);
   // Normalize the visual silhouette to the prior standing height while reducing
@@ -159,7 +215,7 @@ export function buildCharacterRig(don=false,civilian=false){
     }
   }else if(!civilian){ell(head,armor,0,.225,-.04,.295,.17,.253);ell(head,armor,0,.175,.127,.28,.042,.18)}
   else ell(head,hair,0,.239,-.052,.281,.15,.23);
-  const legs=[],arms=[],garments=[];
+  const legs=[],arms=[],garments=[],hands=[];
   for(const side of [-1,1]){
     const hip=pivot(body,side*.205,1,0,!civilian);
     const knee=pivot(hip,0,-.46,0,!civilian);
@@ -180,8 +236,10 @@ export function buildCharacterRig(don=false,civilian=false){
       taper(elbow,armor,0,-.165,0,.092,.087,.33);
     }else garments.push(weightedGarment(chest,shoulder,elbow,SLEEVE_RINGS,.36,.11,cloth,armor.color,'sleeve'));
     const wrist=group(elbow,0,-.33,0);
-    ell(wrist,skin,0,-.073,.009,.095,.136,.075);
-    ell(wrist,skin,side*-.065,-.047,.047,.038,.072,.041);
+    if(civilian){
+      ell(wrist,skin,0,-.073,.009,.095,.136,.075);
+      ell(wrist,skin,side*-.065,-.047,.047,.038,.072,.041);
+    }else hands.push(buildHand(wrist,skin,side));
     arms.push({shoulder,elbow,wrist});
   }
   if(!civilian){
@@ -193,7 +251,8 @@ export function buildCharacterRig(don=false,civilian=false){
   // Bind after the full, scaled hierarchy is placed in its rest pose.
   root.updateMatrixWorld(true);
   for(const {garment,bones} of garments)garment.bind(new T.Skeleton(bones));
-  root.userData={don,civilian,body,chest,head,headSkin,garments:garments.map(g=>g.garment),eyes,brows,jaw,mouth,upperLip,lowerLip,corners,expression:{...MOODS.neutral},mood:'neutral',legs,arms,phase:0,clock:0,pace:0,hurt:0,placed:false,lastX:0,lastZ:0};
+  for(const {hand,bones} of hands)hand.bind(new T.Skeleton(bones));
+  root.userData={don,civilian,hands,body,chest,head,headSkin,garments:garments.map(g=>g.garment),eyes,brows,jaw,mouth,upperLip,lowerLip,corners,expression:{...MOODS.neutral},mood:'neutral',legs,arms,phase:0,clock:0,pace:0,hurt:0,placed:false,lastX:0,lastZ:0};
   return root;
 }
 // Authored silent expressions for fictional dialogue, not voice imitation or measured lip-sync.
@@ -255,6 +314,29 @@ export function updateCharacterRig(root,p,dt,instant=false,checkIn=null,dialogue
     arm.shoulder.rotation.z=(i?1:-1)*(.09+.04*step);
     arm.elbow.rotation.x=-.16-Math.max(0,wave)*.37*step;
     arm.wrist.rotation.x=.07*Math.sin(u.phase+i*Math.PI)*step;
+    const hand=u.hands[i];
+    if(hand){
+      // The unoccupied hand makes a short, open acknowledgement during a
+      // stationary check-in. Keep the existing prop-side wrist and all input
+      // unchanged; injury and locomotion take precedence over acknowledgement.
+      const elapsed=checkIn?.elapsed??0;
+      const envelope=Math.sin(Math.PI*Math.max(0,Math.min(1,elapsed/1.55)));
+      const gesture=i===0&&checkIn&&p.hp>=35?envelope*(1-step):0;
+      hand.gesture=instant?0:smooth(hand.gesture,gesture,dt,12);
+      const curl=i===1?.72:.21+.27*step+.26*u.hurt-.17*hand.gesture;
+      hand.curl=instant?curl:smooth(hand.curl,curl,dt,13);
+      if(i===0){
+        arm.elbow.rotation.x-=.60*hand.gesture;
+        arm.shoulder.rotation.x-=.19*hand.gesture;
+        arm.wrist.rotation.x+=.15*hand.gesture;
+      }
+      for(const [j,digit] of hand.digits.entries()){
+        const thumb=j===4,variation=1+j*.065;
+        digit.base.rotation.x=-hand.curl*variation*(thumb?.56:1);
+        digit.middle.rotation.x=-hand.curl*variation*(thumb?.50:.78);
+        digit.base.rotation.z=digit.spread*(1+.25*hand.gesture);
+      }
+    }
     u.eyes[i].opening.scale.y=Math.max(.045,(1+face.eye-u.hurt*.22)*(1-blink*.96));
     u.eyes[i].lid.position.y=.023-blink*.017;
     u.brows[i].position.y=.16+face.brow;
@@ -270,6 +352,6 @@ export function updateCharacterRig(root,p,dt,instant=false,checkIn=null,dialogue
 }
 export function rigSnapshot(root){
   const u=root.userData;
-  return {don:u.don,garmentMeshes:u.garments.length,garmentVertices:u.garments.reduce((sum,g)=>sum+g.geometry.attributes.position.count,0),pace:+u.pace.toFixed(3),heading:+root.rotation.y.toFixed(3),hips:u.legs.map(l=>+l.hip.rotation.x.toFixed(3)),knees:u.legs.map(l=>+l.knee.rotation.x.toFixed(3)),elbows:u.arms.map(a=>+a.elbow.rotation.x.toFixed(3)),blink:+u.eyes[0].opening.scale.y.toFixed(3),hurt:+u.hurt.toFixed(3),checkIn:!!u.checkIn,mood:u.mood,skinPose:u.headSkin.morphTargetInfluences?Object.fromEntries(SKIN_POSES.map((name,i)=>[name,+u.headSkin.morphTargetInfluences[i].toFixed(4)])):null,expression:{browY:+u.brows[0].position.y.toFixed(4),browTilt:+u.brows[0].rotation.z.toFixed(4),mouthWidth:+u.upperLip.scale.x.toFixed(4),cornerY:+u.corners[0].position.y.toFixed(4)},headPitch:+u.head.rotation.x.toFixed(3)};
+  return {don:u.don,hands:u.hands.map(h=>({digits:h.digits.length,vertices:h.hand.geometry.attributes.position.count,curl:+h.curl.toFixed(4),gesture:+h.gesture.toFixed(4),tipFlex:h.digits.map(d=>+d.middle.rotation.x.toFixed(4))})),garmentMeshes:u.garments.length,garmentVertices:u.garments.reduce((sum,g)=>sum+g.geometry.attributes.position.count,0),pace:+u.pace.toFixed(3),heading:+root.rotation.y.toFixed(3),hips:u.legs.map(l=>+l.hip.rotation.x.toFixed(3)),knees:u.legs.map(l=>+l.knee.rotation.x.toFixed(3)),elbows:u.arms.map(a=>+a.elbow.rotation.x.toFixed(3)),blink:+u.eyes[0].opening.scale.y.toFixed(3),hurt:+u.hurt.toFixed(3),checkIn:!!u.checkIn,mood:u.mood,skinPose:u.headSkin.morphTargetInfluences?Object.fromEntries(SKIN_POSES.map((name,i)=>[name,+u.headSkin.morphTargetInfluences[i].toFixed(4)])):null,expression:{browY:+u.brows[0].position.y.toFixed(4),browTilt:+u.brows[0].rotation.z.toFixed(4),mouthWidth:+u.upperLip.scale.x.toFixed(4),cornerY:+u.corners[0].position.y.toFixed(4)},headPitch:+u.head.rotation.x.toFixed(3)};
 }
 
