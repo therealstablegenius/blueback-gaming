@@ -743,7 +743,9 @@ if (touch.active) {
     }
   }, { passive: true });
   renderer.domElement.addEventListener('touchstart', (e) => { const t = e.changedTouches[0]; if (t.clientX > innerWidth * 0.4) { touch.lookId = t.identifier; touch.lx = t.clientX; touch.ly = t.clientY; } }, { passive: true });
-  window.addEventListener('touchend', (e) => { for (const t of e.changedTouches) { if (t.identifier === touch.stickId) { touch.stickId = null; touch.fx = touch.fz = 0; knob.style.transform = ''; } if (t.identifier === touch.lookId) touch.lookId = null; } });
+  const releaseMotionTouch = (e) => { for (const t of e.changedTouches) { if (t.identifier === touch.stickId) { touch.stickId = null; touch.fx = touch.fz = 0; knob.style.transform = ''; } if (t.identifier === touch.lookId) touch.lookId = null; } };
+  window.addEventListener('touchend', releaseMotionTouch);
+  window.addEventListener('touchcancel', releaseMotionTouch);
   document.querySelectorAll('#touch [data-t]').forEach((b) => {
     const t = b.dataset.t;
     b.addEventListener('touchstart', (e) => {
