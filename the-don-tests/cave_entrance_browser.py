@@ -1,6 +1,6 @@
 """Browser regression: enter the in-world cave, use the embedded mode, return to the same surface run."""
 import os,json
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 URL=os.getenv('THE_DON_BASE_URL','http://127.0.0.1:8784/the-don/index.html')
 with sync_playwright() as p:
     browser=p.chromium.launch(**({'executable_path':os.environ['CHROMIUM_EXECUTABLE']} if 'CHROMIUM_EXECUTABLE' in os.environ else {}),headless=True,args=['--no-sandbox','--disable-dev-shm-usage','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
@@ -21,7 +21,7 @@ with sync_playwright() as p:
       before=page.evaluate("TheDon.snapshot()")
       frame=page.frame_locator('#cave-frame')
       frame.locator('#start').wait_for()
-      assert frame.locator('#fleet button').count()==2
+      expect(frame.locator('#fleet button')).to_have_count(2,timeout=20000)
       assert frame.locator('#role').input_value()==role and frame.locator('#episode').input_value()==str(ep)
       assert frame.locator('#role').is_disabled() and frame.locator('#episode').is_disabled()
       frame.locator('#start').click();frame.locator('#scene canvas').wait_for();frame.locator('#camera').click()
