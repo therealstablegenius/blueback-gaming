@@ -1,9 +1,9 @@
 name: THE DON release gate
 on:
   push:
-    branches: [the-don-release]
+    branches: [the-don-release, the-don-audio-v1]
 concurrency:
-  group: the-don-release-validation
+  group: the-don-release-validation-${{ github.ref }}
   cancel-in-progress: true
 permissions:
   contents: read
@@ -28,7 +28,7 @@ jobs:
       matrix:
         include:
           - suite: campaign
-            browser_tests: release_routes_browser browser_smoke cave_entrance_browser
+            browser_tests: release_routes_browser browser_smoke cave_entrance_browser audio_browser
           - suite: equipment
             browser_tests: arsenal_browser arsenal_model_browser mobility_links_browser
           - suite: vehicles

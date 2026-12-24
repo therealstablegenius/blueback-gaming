@@ -61,3 +61,11 @@ All eight measured character bounds fit the viewport in both views. This measure
  
 ## Credits and boundaries
 Original Howard Rice Media / Blueback Gaming story and implementation. See campaign.js for factual biographical source links and separately labeled fictional dialogue. The titular public figure is not represented as actually having served in this fictional conflict. Enemies are machines in imaginary arenas. Existing games, backend and payment systems remain untouched.
+
+## Recorded campaign narration and original score — December 23, 2026
+
+The narration manifest previously contained no audio. This checkpoint installs 30 locally served MP3 assets: the cinematic opening, nine complete story/mission briefings, nine success debriefs, a failure debrief, seven mission-event cues, two fictional Don check-in lines, and one original 42-second instrumental underscore. The new audio director uses prerecorded clips only, exact caption-to-clip mapping, independent music/narration preferences, score ducking, interruption on screen changes, repeat cooldown, pause/visibility cleanup and explicit replay controls. Captions and an opening transcript remain available without audio. No real-person vocal imitation, simulation changes, externally hosted audio or reused music.
+
+Local verification: 30/30 MP3 decode checks; 28/28 selected Node regression groups (including seven narration tests); desktop 1366×768 and touch-emulated 390×844 Chromium 158.0.8127.0 software-WebGL browser audio tests passed real media playback, score ducking, transition interruption, manual replay, mute, mission launch and pause. The browser test verifies playback and control state but does not establish acoustic quality. Amplitude/silence checks were performed on the successful source cuts; human listening and word-by-word verification remain outstanding.
+
+Incomplete: most companion and humor dialogue, side-operations and Garden conversations, dedicated effects and lip-sync remain captions-only or silent. Several recorded source transfers failed because the workspace storage filled; do not list uninstalled assets in the manifest. Use independent short prerecorded cues and exact transcript matching for the remaining lines, and verified separate game effects. Keep the full release gate and production smoke checks ahead of promotion. No other game is changed.
