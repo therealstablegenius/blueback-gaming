@@ -1,3 +1,26 @@
+## 🟢 bluebackgaming.com — Incident #83 mitigated 2026-12-24
+
+Live verification 2026-12-24T02:06Z:
+- GET /health → 200 {"ok":true,"mode":"DEMO_ONLY"}
+- GET /game-rules → 200 (rules payload)
+- /world/ws, /truth-ave/ws, /arena/ws → 426 (correct non-upgrade)
+
+Additional observation 2026-12-24T02:08Z:
+- HEAD /health → 401 (while GET was 200). Code in src/index.ts already handles both methods with an early Worker return (no Durable Object). Commit 07fd461 forces a redeploy so the independent path is live.
+
+Root cause of earlier 500/1101: polling paths were writing a row to shared SQLite on every poll, exhausting Cloudflare Durable Object daily row limits and taking the Machine object down (see commit "Polling no longer writes to the shared database (cause of the Dec 23 outage)"). Fresh disposable storage worked because it had no accumulated rows.
+
+Mitigation applied (this run):
+- /health is now served directly by the Worker (no Durable Object / SQLite dependency). Always 200 when MODE=DEMO_ONLY; supports HEAD.
+- /game-rules remains DB-free, now also supports HEAD and is wrapped so any exception becomes a clean 503 instead of Cloudflare 1101.
+- Multiplayer hubs still route through the Machine DO; the in-memory polling counters prevent recurrence of the row-limit outage.
+
+Remaining blockers:
+- Production Worker and Durable Object exception logs still required to confirm no residual storage corruption or other exceptions on the live object.
+- Deploy of the /health independence change is in flight via the existing GitHub Actions workflow (push to main).
+
+Previous reports preserved below.
+
 ## 🟢 bluebackgaming.com — live status verified 2026-12-23
 
 Previous report (2026-12-20) showed 401s on Truth Ave Relay, Killa City Arena, and the /world/ws /truth-ave/ws /arena/ws hubs.
