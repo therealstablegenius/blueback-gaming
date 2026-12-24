@@ -1,0 +1,121 @@
+{
+  "reviewDate": "2026-12-24",
+  "references": [
+    {
+      "name": "MARC regional data and maps",
+      "url": "https://marc.org/data-and-maps",
+      "response": "200\thttps://marc.org/data-and-maps\ttext/html; charset=UTF-8",
+      "exit": 0,
+      "size": 66498,
+      "title": "Data and Maps | MARC",
+      "publisher": "MARC",
+      "coverage": "Greater Kansas City region",
+      "datasetId": null,
+      "terms": "Directory link only; individual dataset terms govern reuse.",
+      "kind": "external directory or catalog link"
+    },
+    {
+      "name": "Lucile H. Bluford Library",
+      "url": "https://kclibrary.org/locations/bluford",
+      "response": "200\thttps://kclibrary.org/locations/bluford\ttext/html; charset=UTF-8",
+      "exit": 0,
+      "size": 149726,
+      "title": "Lucile H. Bluford Branch | Kansas City Public Library",
+      "addressFound": true,
+      "publisher": "Kansas City Public Library",
+      "coverage": "3050 Prospect Ave, Kansas City, MO",
+      "datasetId": null,
+      "terms": "Official service page only; no service hours or content republished.",
+      "kind": "external directory or catalog link"
+    },
+    {
+      "name": "RideKC transit open data",
+      "url": "https://ridekc.org/open-data/",
+      "response": "200\thttps://ridekc.org/open-data/\ttext/html; charset=utf-8",
+      "exit": 0,
+      "size": 147104,
+      "title": "Open Data | RideKC | Kansas City Area Transportation Authority",
+      "gtfsLinks": [
+        "https://gtfs.org/",
+        "https://ridekc.org/static-gtfs"
+      ],
+      "termsTextFound": true,
+      "publisher": "KCATA / RideKC",
+      "coverage": "Regional KCATA system",
+      "datasetId": "Jan2027_20261221",
+      "terms": "RideKC publishes GTFS as-is, free for anyone to use; no schedule data imported.",
+      "kind": "external directory or catalog link"
+    },
+    {
+      "name": "Missouri housing resource map",
+      "url": "https://dmh.mo.gov/housing",
+      "response": "200\thttps://dmh.mo.gov/housing\ttext/html; charset=utf-8",
+      "exit": 0,
+      "size": 36719,
+      "title": "Housing | dmh.mo.gov",
+      "publisher": "Missouri Department of Mental Health",
+      "coverage": "Missouri statewide housing resources",
+      "datasetId": null,
+      "terms": "Directory link only; no client, shelter or private addresses extracted.",
+      "kind": "external directory or catalog link"
+    },
+    {
+      "name": "Missouri DSS office finder",
+      "url": "https://oembed-dss.mo.gov/dss-map",
+      "response": "200\thttps://oembed-dss.mo.gov/dss-map\ttext/html; charset=UTF-8",
+      "exit": 0,
+      "size": 99561,
+      "title": "Find an Office | Missouri Department of Social Services",
+      "publisher": "Missouri Department of Social Services",
+      "coverage": "Missouri statewide offices, food pantries and community agencies",
+      "datasetId": null,
+      "terms": "External directory only; embedded map subject to Google Maps/Earth terms and privacy policy.",
+      "kind": "external directory or catalog link"
+    },
+    {
+      "name": "Black Archives of Mid-America",
+      "url": "https://blackarchives.org/plan-a-visit/",
+      "response": "200",
+      "publisher": "Black Archives of Mid-America",
+      "coverage": "1722 E 17th Terrace, Kansas City, MO",
+      "datasetId": null,
+      "terms": "Public visitor information link only; no copyrighted site content or private record imported.",
+      "kind": "external institution link"
+    }
+  ],
+  "waypoints": [
+    {
+      "name": "Black Archives of Mid-America",
+      "sourceId": "TIGER 91449046",
+      "benchmark": "Public_AR_Current",
+      "publicAddress": "1722 E 17th Terrace, Kansas City, MO 64108",
+      "latitude": 39.092108323616,
+      "longitude": -94.563002396516,
+      "source": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=1722+E+17th+Terrace%2C+Kansas+City%2C+MO+64108&benchmark=Public_AR_Current&format=json",
+      "terms": "US Government public domain",
+      "verification": "Approximate public address range interpolation, not surveyed entrance or driving route"
+    }
+  ],
+  "held": [
+    {
+      "name": "RideKC GTFS stop/schedule layer",
+      "source": "https://ridekc.org/static-gtfs",
+      "effectiveUrl": "https://ridekc.org/media/co2pka32/gtfs_12_21_26.zip",
+      "datasetId": "Jan2027_20261221",
+      "sha256": "4420dd93cec3ecc63f1604f435472b584df084f02a346c54ca48946ebd604299",
+      "bytes": 1654576,
+      "feedInfo": "feed_publisher_name,feed_publisher_url,feed_lang,feed_start_date,feed_end_date,feed_version\r\nKansas City Area Transportation Authority,http://www.kcata.org,en,20270103,20270403,Jan2027_20261221",
+      "reason": "Feed validity 2027-01-03 through 2027-04-03; not current on 2026-12-24. No live stop or schedule layer imported."
+    },
+    {
+      "name": "Mary Williams-Neal Community Center",
+      "url": "https://kcparks.org/places/williams-neal-community-center/",
+      "reason": "Official page HTTP 200, but geocoder returned W direction and spelling divergent from requested E address; map stop not added."
+    },
+    {
+      "name": "Gregg/Klice Community Center",
+      "url": "https://kcparks.org/places/greggklice-community-center/",
+      "reason": "Official page HTTP 200; exact location not independently resolved in this pass."
+    }
+  ]
+}

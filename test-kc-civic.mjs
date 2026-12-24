@@ -25,13 +25,20 @@ test('NOAA radar uses only the fixed public bounding box and an exact KC-only CS
  assert.equal(url.searchParams.get('size'),'256,256');assert.ok(sitePagePolicy('/casino-floor/kc-3d.html').includes('https://mapservices.weather.noaa.gov'));assert.ok(!sitePagePolicy('/casino-floor/truth-ave.html').includes('https://mapservices.weather.noaa.gov'));
 });
 test('public service catalog includes city, state and federal sources with unique static HTTPS URLs',()=>{
- assert.equal(RESOURCES.length,39);assert.equal(new Set(RESOURCES.map(r=>r.url)).size,RESOURCES.length);
+ assert.equal(RESOURCES.length,45);assert.equal(new Set(RESOURCES.map(r=>r.url)).size,RESOURCES.length);
  assert.deepEqual([...new Set(RESOURCES.map(r=>r.group))],['City / regional','Missouri','Federal']);
- for(const href of ['https://clerk.kcmo.gov/Calendar.aspx','https://www.kcmo.gov/city-hall/housing','https://www.kcmo.gov/city-hall/departments/clinical-services'])assert.ok(RESOURCES.some(r=>r.url===href));
+ for(const href of ['https://clerk.kcmo.gov/Calendar.aspx','https://www.kcmo.gov/city-hall/housing','https://www.kcmo.gov/city-hall/departments/clinical-services','https://marc.org/data-and-maps','https://kclibrary.org/locations/bluford','https://ridekc.org/open-data/','https://dmh.mo.gov/housing','https://oembed-dss.mo.gov/dss-map','https://blackarchives.org/plan-a-visit/'])assert.ok(RESOURCES.some(r=>r.url===href));
  for(const r of RESOURCES){assert.equal(new URL(r.url).protocol,'https:');assert.ok(r.description&&r.name);}
 });
-test('district tour contains twelve distinct map waypoints inside playable grid and district',()=>{
- assert.equal(THIRD_TOUR.length,12);assert.equal(new Set(THIRD_TOUR.map(s=>s.id)).size,12);
- for(const id of ['parade-park','blue-valley-park']){const s=THIRD_TOUR.find(q=>q.id===id);assert.ok(s.tigerLineId&&s.benchmark==='Public_AR_Current'&&s.source);}
+test('district tour contains fourteen distinct map waypoints inside playable grid and district',()=>{
+ assert.equal(THIRD_TOUR.length,14);assert.equal(new Set(THIRD_TOUR.map(s=>s.id)).size,14);
+ for(const id of ['parade-park','blue-valley-park','bluford-library','black-archives']){const s=THIRD_TOUR.find(q=>q.id===id);assert.ok(s.tigerLineId&&s.benchmark==='Public_AR_Current'&&s.source);}
  for(const s of THIRD_TOUR){assert.ok(inThird(s.lat,s.lon),s.name);const {c,r}=tileAt(s.lat,s.lon);assert.ok(onGrid(c,r),s.name);}
+});
+
+test('new public facility map stops match retained Census reference IDs and coordinates',()=>{
+ for(const [id,file] of [['bluford-library','bluford-library-census-2026-12-23.json'],['black-archives','black-archives-census-2026-12-24.json']]){
+  const s=THIRD_TOUR.find(q=>q.id===id),d=JSON.parse(readFileSync('docs/civic-map/sources/'+file)),m=d.result.addressMatches;
+  assert.equal(m.length,1);assert.equal(s.tigerLineId,m[0].tigerLine.tigerLineId);assert.equal(s.lat,m[0].coordinates.y);assert.equal(s.lon,m[0].coordinates.x);assert.match(s.name,/approximate map stop/);
+ }
 });

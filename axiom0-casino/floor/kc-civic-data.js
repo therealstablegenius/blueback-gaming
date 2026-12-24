@@ -1,5 +1,5 @@
-// Public agency directories, not account integrations. Checked against official publisher pages 2026-12-23.
-export const CHECKED = '2026-12-23';
+// Public agency directories, not account integrations. Checked against official publisher pages 2026-12-24.
+export const CHECKED = '2026-12-24';
 export const RESOURCES = Object.freeze([
   ['City / regional','Open Data KC','Public maps and downloadable datasets','https://data.kcmo.org/'],
   ['City / regional','Parcel Viewer','Addresses, parcels, street intersections and map layers','https://maps.kcmo.org/apps/parcelviewer/'],
@@ -21,10 +21,16 @@ export const RESOURCES = Object.freeze([
   ['City / regional', 'KCMO Parks and Boulevards Map', 'Official public map catalog (h5fe-gwsc)', 'https://data.kcmo.org/d/h5fe-gwsc'],
   ['City / regional', 'RideKC regional connections', 'Regional streetcar and transit connections', 'https://ridekc.org/getting-around/services/streetcar-regional-connections/'],
   ['City / regional', 'United Way 211', 'Regional community-resource referrals', 'https://unitedwaygkc.org/211-2/'],
+  ['City / regional', 'MARC regional data and maps', 'Regional public GIS catalog, community profiles and downloadable datasets', 'https://marc.org/data-and-maps'],
+  ['City / regional', 'Lucile H. Bluford Library', 'East-side public library, technology and community resources; check current hours', 'https://kclibrary.org/locations/bluford'],
+  ['City / regional','RideKC transit open data','Public routes, stops and scheduled service data (GTFS); not live tracking','https://ridekc.org/open-data/'],
+  ['City / regional','Black Archives of Mid-America','Public cultural history, exhibitions and research information','https://blackarchives.org/plan-a-visit/'],
   ['Missouri','MoDOT traveler map','Road conditions, closures, traffic and work zones','https://traveler.modot.org/mapv3/'],
   ['Missouri','State highway maps','Official state and regional transportation maps','https://www.modot.org/maps'],
   ['Missouri','State parks','Find Missouri parks and historic sites','https://mostateparks.com/page/find-your-park'],
   ['Missouri','Social Services','Food, cash, utility, child and health assistance','https://dss.mo.gov/'],
+  ['Missouri','DSS office finder','Official directory of family support offices, food pantries and community agencies','https://oembed-dss.mo.gov/dss-map'],
+  ['Missouri','Housing resource map','State directory of housing and shelter resources; confirm eligibility and availability','https://dmh.mo.gov/housing'],
   ['Missouri','Job centers','Employment and training services','https://jobs.mo.gov/'],
   ['Missouri','Health and Senior Services','Health and older adult programs','https://health.mo.gov/'],
   ['Missouri','Emergency management','Preparedness and recovery information','https://sema.dps.mo.gov/'],
