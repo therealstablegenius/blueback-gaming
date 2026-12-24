@@ -1,1 +1,7 @@
-{"files":[],"status":"Narration transcripts available; recorded chapter audio not yet installed."}
+{
+  "version": 2,
+  "files": [],
+  "clips": {},
+  "catalog": "scripts.json",
+  "status": "Recording scripts prepared for full campaign narration; no verified recordings installed yet."
+}

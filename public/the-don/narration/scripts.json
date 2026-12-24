@@ -1,0 +1,1386 @@
+{
+  "version": 1,
+  "status": "Recording script only. Every file must be recorded and checked before it is listed as installed in manifest.json. All fictional character dialogue is performed by original actor voices, not a claimed recording or imitation of the real public figure. Historical archive quotations are excluded.",
+  "clips": [
+    {
+      "key": "opening",
+      "file": "opening.mp3",
+      "voice": "narrator",
+      "text": "He built towers that touched the sky. He entered boardrooms, television studios, and the White House. In an alternate history, a peace mission brings him across the world. An aircraft comes down. A rescue begins. When the last survivor is safe, the president can return home. But he chooses to stay. Not for conquest. For the people who cannot leave. The Don. Warrior in the Garden."
+    },
+    {
+      "key": "episode-1",
+      "file": "episode-1.mp3",
+      "voice": "narrator",
+      "text": "Episode 1. THE FALLEN EAGLE. A president crosses the Mediterranean to sign a peace accord. His aircraft comes down in a fictional coastal valley. The survivors are scattered, and a silent fleet of machines closes in. Donald Trump was born in Queens, New York, in 1946. This is an invented chapter in his life. Tonight, the mission is to bring everyone home. Mission objective: Find three stranded survivors, shield them from rogue machines, and lead them to the evacuation zone."
+    },
+    {
+      "key": "ending-1",
+      "file": "ending-1.mp3",
+      "voice": "narrator",
+      "text": "All survivors aboard. An evacuation seat is waiting for the president. He looks back at the people who cannot leave."
+    },
+    {
+      "key": "episode-2",
+      "file": "episode-2.mp3",
+      "voice": "narrator",
+      "text": "Episode 2. THE MAN WHO STAYED. The rescue is complete. His transport is ready. But a local engineer reveals that the Dominion, a rogue private network, will keep the region in darkness. Trump stays with the rescue team. Years ago, he graduated from the University of Pennsylvania. Now, in this fictional world, his next lesson is learned beside the people who stayed. Mission objective: Keep the relief beacon operational for 35 seconds while allied workers establish an emergency corridor."
+    },
+    {
+      "key": "ending-2",
+      "file": "ending-2.mp3",
+      "voice": "narrator",
+      "text": "The beacon reaches the coalition. A mysterious encrypted message names the Dominion."
+    },
+    {
+      "key": "episode-3",
+      "file": "episode-3.mp3",
+      "voice": "narrator",
+      "text": "Episode 3. KINGDOM OF SAND. A sea of sand stretches across the horizon. Hidden among the dunes are fragments of the evidence everyone has been looking for. In 1971, Trump took charge of his family’s real-estate company. In this fictional campaign, the challenge is not building a tower. It is building trust. Mission objective: Recover four encrypted evidence modules and get them to the coalition extraction zone."
+    },
+    {
+      "key": "ending-3",
+      "file": "ending-3.mp3",
+      "voice": "narrator",
+      "text": "The data reveals that the Dominion is turning autonomous relief technology into an instrument of coercion."
+    },
+    {
+      "key": "episode-4",
+      "file": "episode-4.mp3",
+      "voice": "narrator",
+      "text": "Episode 4. THE PRICE OF PEACE. Across a harbor of steel and concrete, a coalition engineer has proof that somebody sold the Dominion its technology. The president who published The Art of the Deal in 1987 faces an entirely different bargain in this story. There can be no negotiations with a system that treats civilians as expendable. Mission objective: Escort the whistleblower across a fictional harbor district to the protected transport. Keep the witness safe."
+    },
+    {
+      "key": "ending-4",
+      "file": "ending-4.mp3",
+      "voice": "narrator",
+      "text": "The witness names an internal betrayal. The commander of the Dominion is preparing to vanish."
+    },
+    {
+      "key": "episode-5",
+      "file": "episode-5.mp3",
+      "voice": "narrator",
+      "text": "Episode 5. GHOSTS OF BABYLON. The river remembers civilizations that rose and fell long before the modern world. Somewhere in a fictional riverside archive, the Dominion’s hidden records remain. Trump became a television personality through The Apprentice in 2004. Here, the cameras are gone. The only audience is the people whose future depends on the truth. Mission objective: Retrieve five archival data cores from a fictional river district and return them to the coalition."
+    },
+    {
+      "key": "ending-5",
+      "file": "ending-5.mp3",
+      "voice": "narrator",
+      "text": "The records expose the Dominion’s worldwide financial machinery. The coalition can now see its real objective."
+    },
+    {
+      "key": "episode-6",
+      "file": "episode-6.mp3",
+      "voice": "narrator",
+      "text": "Episode 6. THE GOLDEN LEGION. A relief camp becomes the meeting point for volunteers from across the region. Doctors, engineers, pilots, and rescuers bring their knowledge together. Trump won the 2016 election and entered office in 2017. In this imagined campaign, rank alone is not enough. The alliance has to earn the right to stand together. Mission objective: Protect the assembly point for 45 seconds while the Golden Legion’s volunteers complete evacuation preparations."
+    },
+    {
+      "key": "ending-6",
+      "file": "ending-6.mp3",
+      "voice": "narrator",
+      "text": "The newly united coalition broadcasts its evidence. The Dominion responds by isolating its remaining strongholds."
+    },
+    {
+      "key": "episode-7",
+      "file": "episode-7.mp3",
+      "voice": "narrator",
+      "text": "Episode 7. THE LAST OASIS. A modern skyline becomes a place of blackouts and empty streets. The coalition finds families who have chosen to shelter in one surviving community. Trump left office in January 2021 after losing the 2020 election. Here, another setback tests his fictional resolve. A setback is not the end of the journey. Mission objective: Bring four civilians safely to the lit refuge before rogue machines overwhelm the district."
+    },
+    {
+      "key": "ending-7",
+      "file": "ending-7.mp3",
+      "voice": "narrator",
+      "text": "A young engineer identifies a nonlethal way to break the Dominion’s control network."
+    },
+    {
+      "key": "episode-8",
+      "file": "episode-8.mp3",
+      "voice": "narrator",
+      "text": "Episode 8. THE GARDEN OF WARRIORS. In the mountains, an abandoned garden still grows beside a silent village. The team discovers a way to restore control to local systems without sacrificing the people they were built to serve. Trump returned to the presidency in 2025. In this invented story, the real victory is not another title. It is a place where people can live again. Mission objective: Recover six restoration modules and return them to the garden’s coalition station."
+    },
+    {
+      "key": "ending-8",
+      "file": "ending-8.mp3",
+      "voice": "narrator",
+      "text": "The recovered modules give the coalition a chance to shut down the Dominion’s central intelligence."
+    },
+    {
+      "key": "episode-9",
+      "file": "episode-9.mp3",
+      "voice": "narrator",
+      "text": "Episode 9. THE SUPREME LEADER. At the edge of a fictional mountain fortress, the Dominion reveals its supreme commander: an autonomous machine designed to rule through fear. Donald Trump, the forty-fifth and forty-seventh president, stands with his imagined coalition. For nine episodes they have fought to protect the living. Now they must decide what victory means. Mission objective: Disable the fictional Dominion command automaton and reach the coalition exit. Leave the region’s people in control of their future."
+    },
+    {
+      "key": "ending-9",
+      "file": "ending-9.mp3",
+      "voice": "narrator",
+      "text": "The machines fall silent. The allies rebuild the garden. The warrior finally earns the right to go home."
+    },
+    {
+      "key": "failure",
+      "file": "failure.mp3",
+      "voice": "narrator",
+      "text": "Your coalition can still regroup. Replay the episode and stay near your companion."
+    },
+    {
+      "key": "caption:THE DON: No one gets left behind. Not on my watch. [fictional dialogue]",
+      "file": "line-0001.mp3",
+      "voice": "fictional-don",
+      "text": "No one gets left behind. Not on my watch."
+    },
+    {
+      "key": "caption:THE DON: The transport can wait. First, we get everyone back. [fictional dialogue]",
+      "file": "line-0002.mp3",
+      "voice": "fictional-don",
+      "text": "The transport can wait. First, we get everyone back."
+    },
+    {
+      "key": "caption:THE DON: We are here for the people who need a way home. [fictional dialogue]",
+      "file": "line-0003.mp3",
+      "voice": "fictional-don",
+      "text": "We are here for the people who need a way home."
+    },
+    {
+      "key": "caption:THE DON: You look hurt. We can regroup. [fictional dialogue]",
+      "file": "line-0004.mp3",
+      "voice": "fictional-don",
+      "text": "You look hurt. We can regroup."
+    },
+    {
+      "key": "caption:THE DON: Take a breath. We are going to stay together. [fictional dialogue]",
+      "file": "line-0005.mp3",
+      "voice": "fictional-don",
+      "text": "Take a breath. We are going to stay together."
+    },
+    {
+      "key": "caption:THE DON: I am shaken, but I am still here. [fictional dialogue]",
+      "file": "line-0006.mp3",
+      "voice": "fictional-don",
+      "text": "I am shaken, but I am still here."
+    },
+    {
+      "key": "caption:THE DON: Give me a moment. I can keep moving. [fictional dialogue]",
+      "file": "line-0007.mp3",
+      "voice": "fictional-don",
+      "text": "Give me a moment. I can keep moving."
+    },
+    {
+      "key": "caption:THE DON: I lost sight of you. Let us regroup. [fictional dialogue]",
+      "file": "line-0008.mp3",
+      "voice": "fictional-don",
+      "text": "I lost sight of you. Let us regroup."
+    },
+    {
+      "key": "caption:THE DON: I am still with you. Do not forget your partner. [fictional dialogue]",
+      "file": "line-0009.mp3",
+      "voice": "fictional-don",
+      "text": "I am still with you. Do not forget your partner."
+    },
+    {
+      "key": "caption:THE DON: Good. We are getting somewhere. [fictional dialogue]",
+      "file": "line-0010.mp3",
+      "voice": "fictional-don",
+      "text": "Good. We are getting somewhere."
+    },
+    {
+      "key": "caption:THE DON: That made a difference. Let us finish the job. [fictional dialogue]",
+      "file": "line-0011.mp3",
+      "voice": "fictional-don",
+      "text": "That made a difference. Let us finish the job."
+    },
+    {
+      "key": "caption:THE DON: The coalition is waiting. We can return now. [fictional dialogue]",
+      "file": "line-0012.mp3",
+      "voice": "fictional-don",
+      "text": "The coalition is waiting. We can return now."
+    },
+    {
+      "key": "caption:THE DON: We have what we came for. Time to head back. [fictional dialogue]",
+      "file": "line-0013.mp3",
+      "voice": "fictional-don",
+      "text": "We have what we came for. Time to head back."
+    },
+    {
+      "key": "caption:THE DON: We have worked well together. I know I can count on you. [fictional dialogue]",
+      "file": "line-0014.mp3",
+      "voice": "fictional-don",
+      "text": "We have worked well together. I know I can count on you."
+    },
+    {
+      "key": "caption:THE DON: We made a good team. Let us keep it that way. [fictional dialogue]",
+      "file": "line-0015.mp3",
+      "voice": "fictional-don",
+      "text": "We made a good team. Let us keep it that way."
+    },
+    {
+      "key": "caption:THE DON: This has been hard on both of us. One step at a time. [fictional dialogue]",
+      "file": "line-0016.mp3",
+      "voice": "fictional-don",
+      "text": "This has been hard on both of us. One step at a time."
+    },
+    {
+      "key": "caption:THE DON: We have a job to finish. Let us look out for each other. [fictional dialogue]",
+      "file": "line-0017.mp3",
+      "voice": "fictional-don",
+      "text": "We have a job to finish. Let us look out for each other."
+    },
+    {
+      "key": "caption:THE DON: We have come a long way since our last assignment. [fictional dialogue]",
+      "file": "line-0018.mp3",
+      "voice": "fictional-don",
+      "text": "We have come a long way since our last assignment."
+    },
+    {
+      "key": "caption:THE DON: I remember what the coalition accomplished before this. [fictional dialogue]",
+      "file": "line-0019.mp3",
+      "voice": "fictional-don",
+      "text": "I remember what the coalition accomplished before this."
+    },
+    {
+      "key": "caption:THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]",
+      "file": "line-0020.mp3",
+      "voice": "fictional-don",
+      "text": "I am listening. What matters now is getting everyone home."
+    },
+    {
+      "key": "caption:THE DON: We are still here. Let us keep checking in. [fictional dialogue]",
+      "file": "line-0021.mp3",
+      "voice": "fictional-don",
+      "text": "We are still here. Let us keep checking in."
+    },
+    {
+      "key": "caption:THE DON: Those tremendous tomatoes are still on the agenda. No pressure on the gardener. [fictional dialogue]",
+      "file": "line-0022.mp3",
+      "voice": "fictional-don",
+      "text": "Those tremendous tomatoes are still on the agenda. No pressure on the gardener."
+    },
+    {
+      "key": "caption:THE DON: Our paperwork exemption is still pending. Naturally, there was paperwork. [fictional dialogue]",
+      "file": "line-0023.mp3",
+      "voice": "fictional-don",
+      "text": "Our paperwork exemption is still pending. Naturally, there was paperwork."
+    },
+    {
+      "key": "caption:THE DON: Remember the map button? Congratulations, we are still not lost. Probably. [fictional dialogue]",
+      "file": "line-0024.mp3",
+      "voice": "fictional-don",
+      "text": "Remember the map button? Congratulations, we are still not lost. Probably."
+    },
+    {
+      "key": "caption:THE DON: That beautiful roof we discussed? I am still accepting design proposals. [fictional dialogue]",
+      "file": "line-0025.mp3",
+      "voice": "fictional-don",
+      "text": "That beautiful roof we discussed? I am still accepting design proposals."
+    },
+    {
+      "key": "caption:THE DON: Remember the coffee proposal? Still on the agenda. We are very persistent people. [fictional dialogue]",
+      "file": "line-0026.mp3",
+      "voice": "fictional-don",
+      "text": "Remember the coffee proposal? Still on the agenda. We are very persistent people."
+    },
+    {
+      "key": "caption:THE DON: My next meeting is going to involve a chair and some coffee. Very ambitious. [fictional dialogue]",
+      "file": "line-0027.mp3",
+      "voice": "fictional-don",
+      "text": "My next meeting is going to involve a chair and some coffee. Very ambitious."
+    },
+    {
+      "key": "caption:THE DON: I asked for a quiet afternoon. Apparently the itinerary had other ideas. [fictional dialogue]",
+      "file": "line-0028.mp3",
+      "voice": "fictional-don",
+      "text": "I asked for a quiet afternoon. Apparently the itinerary had other ideas."
+    },
+    {
+      "key": "caption:THE DON: We make a pretty good team. Not that I had any doubts. [fictional dialogue]",
+      "file": "line-0029.mp3",
+      "voice": "fictional-don",
+      "text": "We make a pretty good team. Not that I had any doubts."
+    },
+    {
+      "key": "caption:THE DON: You and I should have a meeting about how few meetings we should have. [fictional dialogue]",
+      "file": "line-0030.mp3",
+      "voice": "fictional-don",
+      "text": "You and I should have a meeting about how few meetings we should have."
+    },
+    {
+      "key": "caption:THE DON: I have a tremendous talent for finding the most complicated way to take a walk. [fictional dialogue]",
+      "file": "line-0031.mp3",
+      "voice": "fictional-don",
+      "text": "I have a tremendous talent for finding the most complicated way to take a walk."
+    },
+    {
+      "key": "caption:THE DON: We are making excellent time. My shoes have filed a formal complaint. [fictional dialogue]",
+      "file": "line-0032.mp3",
+      "voice": "fictional-don",
+      "text": "We are making excellent time. My shoes have filed a formal complaint."
+    },
+    {
+      "key": "caption:THE DON: I have had better days. I still believe we can get through this together. [fictional dialogue]",
+      "file": "line-0033.mp3",
+      "voice": "fictional-don",
+      "text": "I have had better days. I still believe we can get through this together."
+    },
+    {
+      "key": "caption:THE DON: Take a moment. Our purpose will still be here when we catch our breath. [fictional dialogue]",
+      "file": "line-0034.mp3",
+      "voice": "fictional-don",
+      "text": "Take a moment. Our purpose will still be here when we catch our breath."
+    },
+    {
+      "key": "caption:THE DON: Those survivors have names and families. That is our reason for being here. [fictional dialogue]",
+      "file": "line-0035.mp3",
+      "voice": "fictional-don",
+      "text": "Those survivors have names and families. That is our reason for being here."
+    },
+    {
+      "key": "caption:THE DON: I believe in the promise we made. Every person we help gives it meaning. [fictional dialogue]",
+      "file": "line-0037.mp3",
+      "voice": "fictional-don",
+      "text": "I believe in the promise we made. Every person we help gives it meaning."
+    },
+    {
+      "key": "caption:THE DON: Faith and patience get tested out here. Let us keep doing our part. [fictional dialogue]",
+      "file": "line-0038.mp3",
+      "voice": "fictional-don",
+      "text": "Faith and patience get tested out here. Let us keep doing our part."
+    },
+    {
+      "key": "caption:THE DON: We have seen what people can do when they look out for each other. I will remember that. [fictional dialogue]",
+      "file": "line-0040.mp3",
+      "voice": "fictional-don",
+      "text": "We have seen what people can do when they look out for each other. I will remember that."
+    },
+    {
+      "key": "caption:THE DON: We made a commitment, and we have earned a little more hope along the way. [fictional dialogue]",
+      "file": "line-0041.mp3",
+      "voice": "fictional-don",
+      "text": "We made a commitment, and we have earned a little more hope along the way."
+    },
+    {
+      "key": "caption:THE DON: Fantastic work. Our next assignment should be finding two very comfortable chairs. [fictional dialogue]",
+      "file": "line-0042.mp3",
+      "voice": "fictional-don",
+      "text": "Fantastic work. Our next assignment should be finding two very comfortable chairs."
+    },
+    {
+      "key": "caption:THE DON: I still think about the survivors we brought home. That is why we are here. [fictional dialogue]",
+      "file": "line-0043.mp3",
+      "voice": "fictional-don",
+      "text": "I still think about the survivors we brought home. That is why we are here."
+    },
+    {
+      "key": "caption:COALITION PARTNER: The transport can wait. First, we get everyone back. [fictional dialogue]",
+      "file": "line-0044.mp3",
+      "voice": "coalition-partner",
+      "text": "The transport can wait. First, we get everyone back."
+    },
+    {
+      "key": "caption:COALITION PARTNER: We are here for the people who need a way home. [fictional dialogue]",
+      "file": "line-0045.mp3",
+      "voice": "coalition-partner",
+      "text": "We are here for the people who need a way home."
+    },
+    {
+      "key": "caption:COALITION PARTNER: You look hurt. We can regroup. [fictional dialogue]",
+      "file": "line-0046.mp3",
+      "voice": "coalition-partner",
+      "text": "You look hurt. We can regroup."
+    },
+    {
+      "key": "caption:COALITION PARTNER: Take a breath. We are going to stay together. [fictional dialogue]",
+      "file": "line-0047.mp3",
+      "voice": "coalition-partner",
+      "text": "Take a breath. We are going to stay together."
+    },
+    {
+      "key": "caption:COALITION PARTNER: I am shaken, but I am still here. [fictional dialogue]",
+      "file": "line-0048.mp3",
+      "voice": "coalition-partner",
+      "text": "I am shaken, but I am still here."
+    },
+    {
+      "key": "caption:COALITION PARTNER: Give me a moment. I can keep moving. [fictional dialogue]",
+      "file": "line-0049.mp3",
+      "voice": "coalition-partner",
+      "text": "Give me a moment. I can keep moving."
+    },
+    {
+      "key": "caption:COALITION PARTNER: I lost sight of you. Let us regroup. [fictional dialogue]",
+      "file": "line-0050.mp3",
+      "voice": "coalition-partner",
+      "text": "I lost sight of you. Let us regroup."
+    },
+    {
+      "key": "caption:COALITION PARTNER: I am still with you. Do not forget your partner. [fictional dialogue]",
+      "file": "line-0051.mp3",
+      "voice": "coalition-partner",
+      "text": "I am still with you. Do not forget your partner."
+    },
+    {
+      "key": "caption:COALITION PARTNER: Good. We are getting somewhere. [fictional dialogue]",
+      "file": "line-0052.mp3",
+      "voice": "coalition-partner",
+      "text": "Good. We are getting somewhere."
+    },
+    {
+      "key": "caption:COALITION PARTNER: That made a difference. Let us finish the job. [fictional dialogue]",
+      "file": "line-0053.mp3",
+      "voice": "coalition-partner",
+      "text": "That made a difference. Let us finish the job."
+    },
+    {
+      "key": "caption:COALITION PARTNER: The coalition is waiting. We can return now. [fictional dialogue]",
+      "file": "line-0054.mp3",
+      "voice": "coalition-partner",
+      "text": "The coalition is waiting. We can return now."
+    },
+    {
+      "key": "caption:COALITION PARTNER: We have what we came for. Time to head back. [fictional dialogue]",
+      "file": "line-0055.mp3",
+      "voice": "coalition-partner",
+      "text": "We have what we came for. Time to head back."
+    },
+    {
+      "key": "caption:COALITION PARTNER: We have worked well together. I know I can count on you. [fictional dialogue]",
+      "file": "line-0056.mp3",
+      "voice": "coalition-partner",
+      "text": "We have worked well together. I know I can count on you."
+    },
+    {
+      "key": "caption:COALITION PARTNER: We made a good team. Let us keep it that way. [fictional dialogue]",
+      "file": "line-0057.mp3",
+      "voice": "coalition-partner",
+      "text": "We made a good team. Let us keep it that way."
+    },
+    {
+      "key": "caption:COALITION PARTNER: This has been hard on both of us. One step at a time. [fictional dialogue]",
+      "file": "line-0058.mp3",
+      "voice": "coalition-partner",
+      "text": "This has been hard on both of us. One step at a time."
+    },
+    {
+      "key": "caption:COALITION PARTNER: We have a job to finish. Let us look out for each other. [fictional dialogue]",
+      "file": "line-0059.mp3",
+      "voice": "coalition-partner",
+      "text": "We have a job to finish. Let us look out for each other."
+    },
+    {
+      "key": "caption:COALITION PARTNER: We have come a long way since our last assignment. [fictional dialogue]",
+      "file": "line-0060.mp3",
+      "voice": "coalition-partner",
+      "text": "We have come a long way since our last assignment."
+    },
+    {
+      "key": "caption:COALITION PARTNER: I remember what the coalition accomplished before this. [fictional dialogue]",
+      "file": "line-0061.mp3",
+      "voice": "coalition-partner",
+      "text": "I remember what the coalition accomplished before this."
+    },
+    {
+      "key": "caption:COALITION PARTNER: I am listening. What matters now is getting everyone home. [fictional dialogue]",
+      "file": "line-0062.mp3",
+      "voice": "coalition-partner",
+      "text": "I am listening. What matters now is getting everyone home."
+    },
+    {
+      "key": "caption:COALITION PARTNER: We are still here. Let us keep checking in. [fictional dialogue]",
+      "file": "line-0063.mp3",
+      "voice": "coalition-partner",
+      "text": "We are still here. Let us keep checking in."
+    },
+    {
+      "key": "caption:COALITION PARTNER: I am still willing to taste-test the tomatoes when we get that garden. [fictional dialogue]",
+      "file": "line-0064.mp3",
+      "voice": "coalition-partner",
+      "text": "I am still willing to taste-test the tomatoes when we get that garden."
+    },
+    {
+      "key": "caption:COALITION PARTNER: The paperwork exemption request seems to have generated more paperwork. [fictional dialogue]",
+      "file": "line-0065.mp3",
+      "voice": "coalition-partner",
+      "text": "The paperwork exemption request seems to have generated more paperwork."
+    },
+    {
+      "key": "caption:COALITION PARTNER: The map is showing exceptional confidence again. Just like last time. [fictional dialogue]",
+      "file": "line-0066.mp3",
+      "voice": "coalition-partner",
+      "text": "The map is showing exceptional confidence again. Just like last time."
+    },
+    {
+      "key": "caption:COALITION PARTNER: I have not forgotten the roof proposal. We should get an estimate. [fictional dialogue]",
+      "file": "line-0067.mp3",
+      "voice": "coalition-partner",
+      "text": "I have not forgotten the roof proposal. We should get an estimate."
+    },
+    {
+      "key": "caption:COALITION PARTNER: The coffee proposal survives another assignment. I salute its endurance. [fictional dialogue]",
+      "file": "line-0068.mp3",
+      "voice": "coalition-partner",
+      "text": "The coffee proposal survives another assignment. I salute its endurance."
+    },
+    {
+      "key": "caption:COALITION PARTNER: Permission to put coffee on the official supply request? [fictional dialogue]",
+      "file": "line-0069.mp3",
+      "voice": "coalition-partner",
+      "text": "Permission to put coffee on the official supply request?"
+    },
+    {
+      "key": "caption:COALITION PARTNER: Sir, next time I am reading the entire itinerary. [fictional dialogue]",
+      "file": "line-0070.mp3",
+      "voice": "coalition-partner",
+      "text": "Sir, next time I am reading the entire itinerary."
+    },
+    {
+      "key": "caption:COALITION PARTNER: I think we have earned the right to sit down for at least five minutes. [fictional dialogue]",
+      "file": "line-0071.mp3",
+      "voice": "coalition-partner",
+      "text": "I think we have earned the right to sit down for at least five minutes."
+    },
+    {
+      "key": "caption:COALITION PARTNER: Whoever planned this route owes us a comfortable chair. [fictional dialogue]",
+      "file": "line-0072.mp3",
+      "voice": "coalition-partner",
+      "text": "Whoever planned this route owes us a comfortable chair."
+    },
+    {
+      "key": "caption:COALITION PARTNER: I am keeping a list of places we should visit when nothing exciting is happening. [fictional dialogue]",
+      "file": "line-0073.mp3",
+      "voice": "coalition-partner",
+      "text": "I am keeping a list of places we should visit when nothing exciting is happening."
+    },
+    {
+      "key": "caption:COALITION PARTNER: I am tired too, sir. We can take a breath and keep faith with the people waiting for us. [fictional dialogue]",
+      "file": "line-0074.mp3",
+      "voice": "coalition-partner",
+      "text": "I am tired too, sir. We can take a breath and keep faith with the people waiting for us."
+    },
+    {
+      "key": "caption:COALITION PARTNER: The work has been hard. I am glad we have one another. [fictional dialogue]",
+      "file": "line-0075.mp3",
+      "voice": "coalition-partner",
+      "text": "The work has been hard. I am glad we have one another."
+    },
+    {
+      "key": "caption:COALITION PARTNER: Every survivor is somebody's family. We have a purpose here. [fictional dialogue]",
+      "file": "line-0076.mp3",
+      "voice": "coalition-partner",
+      "text": "Every survivor is somebody's family. We have a purpose here."
+    },
+    {
+      "key": "caption:COALITION PARTNER: I still believe in our purpose. The next person we help is worth the effort. [fictional dialogue]",
+      "file": "line-0078.mp3",
+      "voice": "coalition-partner",
+      "text": "I still believe in our purpose. The next person we help is worth the effort."
+    },
+    {
+      "key": "caption:COALITION PARTNER: Courage comes a little easier when the team stays together. [fictional dialogue]",
+      "file": "line-0079.mp3",
+      "voice": "coalition-partner",
+      "text": "Courage comes a little easier when the team stays together."
+    },
+    {
+      "key": "caption:COALITION PARTNER: We have kept the promise through every difficult moment. That is something to carry forward. [fictional dialogue]",
+      "file": "line-0081.mp3",
+      "voice": "coalition-partner",
+      "text": "We have kept the promise through every difficult moment. That is something to carry forward."
+    },
+    {
+      "key": "caption:COALITION PARTNER: I have more hope now because of what the coalition accomplished together. [fictional dialogue]",
+      "file": "line-0082.mp3",
+      "voice": "coalition-partner",
+      "text": "I have more hope now because of what the coalition accomplished together."
+    },
+    {
+      "key": "caption:COALITION PARTNER: Mission accomplished. I am filing a request for two chairs and a very boring afternoon. [fictional dialogue]",
+      "file": "line-0083.mp3",
+      "voice": "coalition-partner",
+      "text": "Mission accomplished. I am filing a request for two chairs and a very boring afternoon."
+    },
+    {
+      "key": "caption:COALITION PARTNER: We brought those stranded survivors to safety. Let us keep that promise. [fictional dialogue]",
+      "file": "line-0084.mp3",
+      "voice": "coalition-partner",
+      "text": "We brought those stranded survivors to safety. Let us keep that promise."
+    },
+    {
+      "key": "caption:THE DON: A warrior belongs in a garden, not a gardener in a war. Let’s make it a garden again. [fictional dialogue]",
+      "file": "line-0085.mp3",
+      "voice": "fictional-don",
+      "text": "A warrior belongs in a garden, not a gardener in a war. Let’s make it a garden again."
+    },
+    {
+      "key": "caption:THE DON: The relief crew is counting on us. Keep the lights on. [fictional dialogue]",
+      "file": "line-0086.mp3",
+      "voice": "fictional-don",
+      "text": "The relief crew is counting on us. Keep the lights on."
+    },
+    {
+      "key": "caption:THE DON: The evacuation corridor has to stay open. [fictional dialogue]",
+      "file": "line-0087.mp3",
+      "voice": "fictional-don",
+      "text": "The evacuation corridor has to stay open."
+    },
+    {
+      "key": "caption:THE DON: The shade here is in very high demand. I understand why. [fictional dialogue]",
+      "file": "line-0111.mp3",
+      "voice": "fictional-don",
+      "text": "The shade here is in very high demand. I understand why."
+    },
+    {
+      "key": "caption:THE DON: I would put a roof over this entire place. A beautiful roof. Might take a while. [fictional dialogue]",
+      "file": "line-0112.mp3",
+      "voice": "fictional-don",
+      "text": "I would put a roof over this entire place. A beautiful roof. Might take a while."
+    },
+    {
+      "key": "caption:THE DON: A little downtime. Finally, something that arrived ahead of schedule. [fictional dialogue]",
+      "file": "line-0113.mp3",
+      "voice": "fictional-don",
+      "text": "A little downtime. Finally, something that arrived ahead of schedule."
+    },
+    {
+      "key": "caption:THE DON: I could leave this valley. I made a promise to the people who cannot leave yet. [fictional dialogue]",
+      "file": "line-0119.mp3",
+      "voice": "fictional-don",
+      "text": "I could leave this valley. I made a promise to the people who cannot leave yet."
+    },
+    {
+      "key": "caption:THE DON: That went well. I am declaring the next five minutes a tremendous vacation. [fictional dialogue]",
+      "file": "line-0126.mp3",
+      "voice": "fictional-don",
+      "text": "That went well. I am declaring the next five minutes a tremendous vacation."
+    },
+    {
+      "key": "caption:THE DON: The relief beacon stayed lit. I remember the volunteers who made that possible. [fictional dialogue]",
+      "file": "line-0127.mp3",
+      "voice": "fictional-don",
+      "text": "The relief beacon stayed lit. I remember the volunteers who made that possible."
+    },
+    {
+      "key": "caption:COALITION PARTNER: The relief crew is counting on us. Keep the lights on. [fictional dialogue]",
+      "file": "line-0128.mp3",
+      "voice": "coalition-partner",
+      "text": "The relief crew is counting on us. Keep the lights on."
+    },
+    {
+      "key": "caption:COALITION PARTNER: The evacuation corridor has to stay open. [fictional dialogue]",
+      "file": "line-0129.mp3",
+      "voice": "coalition-partner",
+      "text": "The evacuation corridor has to stay open."
+    },
+    {
+      "key": "caption:COALITION PARTNER: If we find shade, I propose we declare it headquarters. [fictional dialogue]",
+      "file": "line-0153.mp3",
+      "voice": "coalition-partner",
+      "text": "If we find shade, I propose we declare it headquarters."
+    },
+    {
+      "key": "caption:COALITION PARTNER: We can submit a request for a roof. A very large request. [fictional dialogue]",
+      "file": "line-0154.mp3",
+      "voice": "coalition-partner",
+      "text": "We can submit a request for a roof. A very large request."
+    },
+    {
+      "key": "caption:COALITION PARTNER: We chose to stay, sir. We owe it to the relief workers to finish this. [fictional dialogue]",
+      "file": "line-0160.mp3",
+      "voice": "coalition-partner",
+      "text": "We chose to stay, sir. We owe it to the relief workers to finish this."
+    },
+    {
+      "key": "caption:COALITION PARTNER: We did it, sir. This may be our first appointment that ends ahead of schedule. [fictional dialogue]",
+      "file": "line-0167.mp3",
+      "voice": "coalition-partner",
+      "text": "We did it, sir. This may be our first appointment that ends ahead of schedule."
+    },
+    {
+      "key": "caption:COALITION PARTNER: The relief beacon got its message through. The volunteers are counting on us again. [fictional dialogue]",
+      "file": "line-0168.mp3",
+      "voice": "coalition-partner",
+      "text": "The relief beacon got its message through. The volunteers are counting on us again."
+    },
+    {
+      "key": "caption:THE DON: A foundation is only as strong as the people who stand on it. [fictional dialogue]",
+      "file": "line-0169.mp3",
+      "voice": "fictional-don",
+      "text": "A foundation is only as strong as the people who stand on it."
+    },
+    {
+      "key": "caption:THE DON: We need the evidence, not another promise. [fictional dialogue]",
+      "file": "line-0170.mp3",
+      "voice": "fictional-don",
+      "text": "We need the evidence, not another promise."
+    },
+    {
+      "key": "caption:THE DON: Every recovered record brings us closer to the truth. [fictional dialogue]",
+      "file": "line-0171.mp3",
+      "voice": "fictional-don",
+      "text": "Every recovered record brings us closer to the truth."
+    },
+    {
+      "key": "caption:THE DON: This map needs a button that says, congratulations, you are not lost. [fictional dialogue]",
+      "file": "line-0195.mp3",
+      "voice": "fictional-don",
+      "text": "This map needs a button that says, congratulations, you are not lost."
+    },
+    {
+      "key": "caption:THE DON: Sand everywhere. Even the sand has sand. [fictional dialogue]",
+      "file": "line-0196.mp3",
+      "voice": "fictional-don",
+      "text": "Sand everywhere. Even the sand has sand."
+    },
+    {
+      "key": "caption:THE DON: I have seen some very big folders. This one has an entire desert attached to it. [fictional dialogue]",
+      "file": "line-0197.mp3",
+      "voice": "fictional-don",
+      "text": "I have seen some very big folders. This one has an entire desert attached to it."
+    },
+    {
+      "key": "caption:THE DON: The truth is worth the walk. Once the records are safe, people can decide for themselves. [fictional dialogue]",
+      "file": "line-0203.mp3",
+      "voice": "fictional-don",
+      "text": "The truth is worth the walk. Once the records are safe, people can decide for themselves."
+    },
+    {
+      "key": "caption:THE DON: We handled that beautifully. Now I want a meeting about absolutely nothing. [fictional dialogue]",
+      "file": "line-0210.mp3",
+      "voice": "fictional-don",
+      "text": "We handled that beautifully. Now I want a meeting about absolutely nothing."
+    },
+    {
+      "key": "caption:THE DON: We brought the evidence out of the dunes. Now we owe those records our attention. [fictional dialogue]",
+      "file": "line-0211.mp3",
+      "voice": "fictional-don",
+      "text": "We brought the evidence out of the dunes. Now we owe those records our attention."
+    },
+    {
+      "key": "caption:COALITION PARTNER: We need the evidence, not another promise. [fictional dialogue]",
+      "file": "line-0212.mp3",
+      "voice": "coalition-partner",
+      "text": "We need the evidence, not another promise."
+    },
+    {
+      "key": "caption:COALITION PARTNER: Every recovered record brings us closer to the truth. [fictional dialogue]",
+      "file": "line-0213.mp3",
+      "voice": "coalition-partner",
+      "text": "Every recovered record brings us closer to the truth."
+    },
+    {
+      "key": "caption:COALITION PARTNER: The map says we are here. I am delighted the map has that much confidence. [fictional dialogue]",
+      "file": "line-0237.mp3",
+      "voice": "coalition-partner",
+      "text": "The map says we are here. I am delighted the map has that much confidence."
+    },
+    {
+      "key": "caption:COALITION PARTNER: I believe my boots are now legally part of the desert. [fictional dialogue]",
+      "file": "line-0238.mp3",
+      "voice": "coalition-partner",
+      "text": "I believe my boots are now legally part of the desert."
+    },
+    {
+      "key": "caption:COALITION PARTNER: Each record we recover gives the people another chance to know the truth. [fictional dialogue]",
+      "file": "line-0244.mp3",
+      "voice": "coalition-partner",
+      "text": "Each record we recover gives the people another chance to know the truth."
+    },
+    {
+      "key": "caption:COALITION PARTNER: I think we deserve an award for teamwork. I would also accept lunch. [fictional dialogue]",
+      "file": "line-0251.mp3",
+      "voice": "coalition-partner",
+      "text": "I think we deserve an award for teamwork. I would also accept lunch."
+    },
+    {
+      "key": "caption:COALITION PARTNER: The evidence modules are with the coalition. I have not forgotten what they mean. [fictional dialogue]",
+      "file": "line-0252.mp3",
+      "voice": "coalition-partner",
+      "text": "The evidence modules are with the coalition. I have not forgotten what they mean."
+    },
+    {
+      "key": "caption:THE DON: Some deals aren’t worth making. Get our witness out. [fictional dialogue]",
+      "file": "line-0253.mp3",
+      "voice": "fictional-don",
+      "text": "Some deals aren’t worth making. Get our witness out."
+    },
+    {
+      "key": "caption:THE DON: Our witness needs a safe way out. [fictional dialogue]",
+      "file": "line-0254.mp3",
+      "voice": "fictional-don",
+      "text": "Our witness needs a safe way out."
+    },
+    {
+      "key": "caption:THE DON: The engineer has a story the coalition needs to hear. [fictional dialogue]",
+      "file": "line-0255.mp3",
+      "voice": "fictional-don",
+      "text": "The engineer has a story the coalition needs to hear."
+    },
+    {
+      "key": "caption:THE DON: The meeting invitation said waterfront. They left out a few details. [fictional dialogue]",
+      "file": "line-0279.mp3",
+      "voice": "fictional-don",
+      "text": "The meeting invitation said waterfront. They left out a few details."
+    },
+    {
+      "key": "caption:THE DON: A spectacular view. An absolutely terrible place to wear dress shoes. [fictional dialogue]",
+      "file": "line-0280.mp3",
+      "voice": "fictional-don",
+      "text": "A spectacular view. An absolutely terrible place to wear dress shoes."
+    },
+    {
+      "key": "caption:THE DON: I prefer negotiations where the chairs stay in the room. [fictional dialogue]",
+      "file": "line-0281.mp3",
+      "voice": "fictional-don",
+      "text": "I prefer negotiations where the chairs stay in the room."
+    },
+    {
+      "key": "caption:THE DON: Our witness is taking a remarkable risk. We have a responsibility to bring them home. [fictional dialogue]",
+      "file": "line-0287.mp3",
+      "voice": "fictional-don",
+      "text": "Our witness is taking a remarkable risk. We have a responsibility to bring them home."
+    },
+    {
+      "key": "caption:THE DON: Our witness made it out safely. That kind of trust matters to me. [fictional dialogue]",
+      "file": "line-0295.mp3",
+      "voice": "fictional-don",
+      "text": "Our witness made it out safely. That kind of trust matters to me."
+    },
+    {
+      "key": "caption:COALITION PARTNER: Our witness needs a safe way out. [fictional dialogue]",
+      "file": "line-0296.mp3",
+      "voice": "coalition-partner",
+      "text": "Our witness needs a safe way out."
+    },
+    {
+      "key": "caption:COALITION PARTNER: The engineer has a story the coalition needs to hear. [fictional dialogue]",
+      "file": "line-0297.mp3",
+      "voice": "coalition-partner",
+      "text": "The engineer has a story the coalition needs to hear."
+    },
+    {
+      "key": "caption:COALITION PARTNER: Great waterfront view, sir. I may leave a very unusual travel review. [fictional dialogue]",
+      "file": "line-0321.mp3",
+      "voice": "coalition-partner",
+      "text": "Great waterfront view, sir. I may leave a very unusual travel review."
+    },
+    {
+      "key": "caption:COALITION PARTNER: I have started to appreciate meetings that come with chairs. [fictional dialogue]",
+      "file": "line-0322.mp3",
+      "voice": "coalition-partner",
+      "text": "I have started to appreciate meetings that come with chairs."
+    },
+    {
+      "key": "caption:COALITION PARTNER: The witness put their trust in us. I intend to honor it. [fictional dialogue]",
+      "file": "line-0328.mp3",
+      "voice": "coalition-partner",
+      "text": "The witness put their trust in us. I intend to honor it."
+    },
+    {
+      "key": "caption:COALITION PARTNER: The witness reached the protected transport. We earned a little more trust that day. [fictional dialogue]",
+      "file": "line-0336.mp3",
+      "voice": "coalition-partner",
+      "text": "The witness reached the protected transport. We earned a little more trust that day."
+    },
+    {
+      "key": "caption:THE DON: Forget the cameras. This is about the people. [fictional dialogue]",
+      "file": "line-0337.mp3",
+      "voice": "fictional-don",
+      "text": "Forget the cameras. This is about the people."
+    },
+    {
+      "key": "caption:THE DON: The archive matters. People deserve to know what happened. [fictional dialogue]",
+      "file": "line-0338.mp3",
+      "voice": "fictional-don",
+      "text": "The archive matters. People deserve to know what happened."
+    },
+    {
+      "key": "caption:THE DON: We came for the records; bring them back intact. [fictional dialogue]",
+      "file": "line-0339.mp3",
+      "voice": "fictional-don",
+      "text": "We came for the records; bring them back intact."
+    },
+    {
+      "key": "caption:THE DON: We recover any more paperwork and I am requesting a paperwork exemption. [fictional dialogue]",
+      "file": "line-0363.mp3",
+      "voice": "fictional-don",
+      "text": "We recover any more paperwork and I am requesting a paperwork exemption."
+    },
+    {
+      "key": "caption:THE DON: Imagine the filing cabinet. Enormous. Probably needs its own zip code. [fictional dialogue]",
+      "file": "line-0364.mp3",
+      "voice": "fictional-don",
+      "text": "Imagine the filing cabinet. Enormous. Probably needs its own zip code."
+    },
+    {
+      "key": "caption:THE DON: This archive is a lot more organized than my glove compartment. [fictional dialogue]",
+      "file": "line-0365.mp3",
+      "voice": "fictional-don",
+      "text": "This archive is a lot more organized than my glove compartment."
+    },
+    {
+      "key": "caption:THE DON: Let us protect the record. People will need it when they start rebuilding. [fictional dialogue]",
+      "file": "line-0371.mp3",
+      "voice": "fictional-don",
+      "text": "Let us protect the record. People will need it when they start rebuilding."
+    },
+    {
+      "key": "caption:THE DON: We recovered the archive. The people deserve the truth those records hold. [fictional dialogue]",
+      "file": "line-0379.mp3",
+      "voice": "fictional-don",
+      "text": "We recovered the archive. The people deserve the truth those records hold."
+    },
+    {
+      "key": "caption:COALITION PARTNER: The archive matters. People deserve to know what happened. [fictional dialogue]",
+      "file": "line-0380.mp3",
+      "voice": "coalition-partner",
+      "text": "The archive matters. People deserve to know what happened."
+    },
+    {
+      "key": "caption:COALITION PARTNER: We came for the records; bring them back intact. [fictional dialogue]",
+      "file": "line-0381.mp3",
+      "voice": "coalition-partner",
+      "text": "We came for the records; bring them back intact."
+    },
+    {
+      "key": "caption:COALITION PARTNER: I can confirm the archive did not come with a filing assistant. [fictional dialogue]",
+      "file": "line-0405.mp3",
+      "voice": "coalition-partner",
+      "text": "I can confirm the archive did not come with a filing assistant."
+    },
+    {
+      "key": "caption:COALITION PARTNER: At this rate, our next mission will be finding a bigger filing cabinet. [fictional dialogue]",
+      "file": "line-0406.mp3",
+      "voice": "coalition-partner",
+      "text": "At this rate, our next mission will be finding a bigger filing cabinet."
+    },
+    {
+      "key": "caption:COALITION PARTNER: One day someone will read this archive and understand what the people endured. [fictional dialogue]",
+      "file": "line-0412.mp3",
+      "voice": "coalition-partner",
+      "text": "One day someone will read this archive and understand what the people endured."
+    },
+    {
+      "key": "caption:COALITION PARTNER: The archival records are safe with the coalition. That work was worth doing. [fictional dialogue]",
+      "file": "line-0420.mp3",
+      "voice": "coalition-partner",
+      "text": "The archival records are safe with the coalition. That work was worth doing."
+    },
+    {
+      "key": "caption:THE DON: Look around. This is what an alliance looks like. [fictional dialogue]",
+      "file": "line-0421.mp3",
+      "voice": "fictional-don",
+      "text": "Look around. This is what an alliance looks like."
+    },
+    {
+      "key": "caption:THE DON: The volunteers are doing their part. We do ours. [fictional dialogue]",
+      "file": "line-0422.mp3",
+      "voice": "fictional-don",
+      "text": "The volunteers are doing their part. We do ours."
+    },
+    {
+      "key": "caption:THE DON: We cannot let the assembly point go dark. [fictional dialogue]",
+      "file": "line-0423.mp3",
+      "voice": "fictional-don",
+      "text": "We cannot let the assembly point go dark."
+    },
+    {
+      "key": "caption:THE DON: I was promised an island. Very nice island. Surprisingly few deck chairs. [fictional dialogue]",
+      "file": "line-0447.mp3",
+      "voice": "fictional-don",
+      "text": "I was promised an island. Very nice island. Surprisingly few deck chairs."
+    },
+    {
+      "key": "caption:THE DON: Our coalition has excellent teamwork. Even the schedule is starting to cooperate. [fictional dialogue]",
+      "file": "line-0448.mp3",
+      "voice": "fictional-don",
+      "text": "Our coalition has excellent teamwork. Even the schedule is starting to cooperate."
+    },
+    {
+      "key": "caption:THE DON: Next time we have a meeting here, somebody should bring a folding chair. [fictional dialogue]",
+      "file": "line-0449.mp3",
+      "voice": "fictional-don",
+      "text": "Next time we have a meeting here, somebody should bring a folding chair."
+    },
+    {
+      "key": "caption:THE DON: The volunteers keep showing up. I have tremendous respect for that kind of courage. [fictional dialogue]",
+      "file": "line-0455.mp3",
+      "voice": "fictional-don",
+      "text": "The volunteers keep showing up. I have tremendous respect for that kind of courage."
+    },
+    {
+      "key": "caption:THE DON: I remember those relief volunteers working together. Quite a team. [fictional dialogue]",
+      "file": "line-0463.mp3",
+      "voice": "fictional-don",
+      "text": "I remember those relief volunteers working together. Quite a team."
+    },
+    {
+      "key": "caption:COALITION PARTNER: The volunteers are doing their part. We do ours. [fictional dialogue]",
+      "file": "line-0464.mp3",
+      "voice": "coalition-partner",
+      "text": "The volunteers are doing their part. We do ours."
+    },
+    {
+      "key": "caption:COALITION PARTNER: We cannot let the assembly point go dark. [fictional dialogue]",
+      "file": "line-0465.mp3",
+      "voice": "coalition-partner",
+      "text": "We cannot let the assembly point go dark."
+    },
+    {
+      "key": "caption:COALITION PARTNER: An island assignment. I somehow forgot to pack the deck chair. [fictional dialogue]",
+      "file": "line-0489.mp3",
+      "voice": "coalition-partner",
+      "text": "An island assignment. I somehow forgot to pack the deck chair."
+    },
+    {
+      "key": "caption:COALITION PARTNER: Remind me to put a beach holiday on the calendar after this. [fictional dialogue]",
+      "file": "line-0490.mp3",
+      "voice": "coalition-partner",
+      "text": "Remind me to put a beach holiday on the calendar after this."
+    },
+    {
+      "key": "caption:COALITION PARTNER: The volunteers are still here. Their example gives me courage. [fictional dialogue]",
+      "file": "line-0496.mp3",
+      "voice": "coalition-partner",
+      "text": "The volunteers are still here. Their example gives me courage."
+    },
+    {
+      "key": "caption:COALITION PARTNER: The assembly point held, and the volunteers finished their preparations. We can build on that. [fictional dialogue]",
+      "file": "line-0504.mp3",
+      "voice": "coalition-partner",
+      "text": "The assembly point held, and the volunteers finished their preparations. We can build on that."
+    },
+    {
+      "key": "caption:THE DON: Everyone gets a second chance. Let’s give these people theirs. [fictional dialogue]",
+      "file": "line-0505.mp3",
+      "voice": "fictional-don",
+      "text": "Everyone gets a second chance. Let’s give these people theirs."
+    },
+    {
+      "key": "caption:THE DON: Families are waiting for us. Let us get them to the refuge. [fictional dialogue]",
+      "file": "line-0506.mp3",
+      "voice": "fictional-don",
+      "text": "Families are waiting for us. Let us get them to the refuge."
+    },
+    {
+      "key": "caption:THE DON: The refuge is ready. There are still people outside. [fictional dialogue]",
+      "file": "line-0507.mp3",
+      "voice": "fictional-don",
+      "text": "The refuge is ready. There are still people outside."
+    },
+    {
+      "key": "caption:THE DON: I found the shade. An incredible achievement. I intend to take full credit for the shade. [fictional dialogue]",
+      "file": "line-0531.mp3",
+      "voice": "fictional-don",
+      "text": "I found the shade. An incredible achievement. I intend to take full credit for the shade."
+    },
+    {
+      "key": "caption:THE DON: It is a wonderful skyline. The walking tour is a little excessive. [fictional dialogue]",
+      "file": "line-0532.mp3",
+      "voice": "fictional-don",
+      "text": "It is a wonderful skyline. The walking tour is a little excessive."
+    },
+    {
+      "key": "caption:THE DON: A water bottle may be the best luxury item in the world today. [fictional dialogue]",
+      "file": "line-0533.mp3",
+      "voice": "fictional-don",
+      "text": "A water bottle may be the best luxury item in the world today."
+    },
+    {
+      "key": "caption:THE DON: Picture the families together again. That is what I am keeping in mind. [fictional dialogue]",
+      "file": "line-0539.mp3",
+      "voice": "fictional-don",
+      "text": "Picture the families together again. That is what I am keeping in mind."
+    },
+    {
+      "key": "caption:THE DON: Seeing those families reach the refuge is something I will carry with me. [fictional dialogue]",
+      "file": "line-0547.mp3",
+      "voice": "fictional-don",
+      "text": "Seeing those families reach the refuge is something I will carry with me."
+    },
+    {
+      "key": "caption:COALITION PARTNER: Families are waiting for us. Let us get them to the refuge. [fictional dialogue]",
+      "file": "line-0548.mp3",
+      "voice": "coalition-partner",
+      "text": "Families are waiting for us. Let us get them to the refuge."
+    },
+    {
+      "key": "caption:COALITION PARTNER: The refuge is ready. There are still people outside. [fictional dialogue]",
+      "file": "line-0549.mp3",
+      "voice": "coalition-partner",
+      "text": "The refuge is ready. There are still people outside."
+    },
+    {
+      "key": "caption:COALITION PARTNER: The water bottle is now my most treasured possession. [fictional dialogue]",
+      "file": "line-0573.mp3",
+      "voice": "coalition-partner",
+      "text": "The water bottle is now my most treasured possession."
+    },
+    {
+      "key": "caption:COALITION PARTNER: I nominate that patch of shade for a service award. [fictional dialogue]",
+      "file": "line-0574.mp3",
+      "voice": "coalition-partner",
+      "text": "I nominate that patch of shade for a service award."
+    },
+    {
+      "key": "caption:COALITION PARTNER: The thought of families reuniting keeps me going. [fictional dialogue]",
+      "file": "line-0580.mp3",
+      "voice": "coalition-partner",
+      "text": "The thought of families reuniting keeps me going."
+    },
+    {
+      "key": "caption:COALITION PARTNER: Four civilians reached the refuge. I remember the relief on that assignment. [fictional dialogue]",
+      "file": "line-0588.mp3",
+      "voice": "coalition-partner",
+      "text": "Four civilians reached the refuge. I remember the relief on that assignment."
+    },
+    {
+      "key": "caption:THE DON: It’s easy to tear something down. The hard part is making it live again. [fictional dialogue]",
+      "file": "line-0589.mp3",
+      "voice": "fictional-don",
+      "text": "It’s easy to tear something down. The hard part is making it live again."
+    },
+    {
+      "key": "caption:THE DON: These restoration modules are a chance to start over. [fictional dialogue]",
+      "file": "line-0590.mp3",
+      "voice": "fictional-don",
+      "text": "These restoration modules are a chance to start over."
+    },
+    {
+      "key": "caption:THE DON: This garden deserves to be more than a memory. [fictional dialogue]",
+      "file": "line-0591.mp3",
+      "voice": "fictional-don",
+      "text": "This garden deserves to be more than a memory."
+    },
+    {
+      "key": "caption:THE DON: A garden with a mountain view. Finally, someone understood the assignment. [fictional dialogue]",
+      "file": "line-0615.mp3",
+      "voice": "fictional-don",
+      "text": "A garden with a mountain view. Finally, someone understood the assignment."
+    },
+    {
+      "key": "caption:THE DON: I would plant tomatoes here. The greatest tomatoes. We might need a gardener. [fictional dialogue]",
+      "file": "line-0616.mp3",
+      "voice": "fictional-don",
+      "text": "I would plant tomatoes here. The greatest tomatoes. We might need a gardener."
+    },
+    {
+      "key": "caption:THE DON: The scenery gets five stars. The walk up here gets considerably fewer. [fictional dialogue]",
+      "file": "line-0617.mp3",
+      "voice": "fictional-don",
+      "text": "The scenery gets five stars. The walk up here gets considerably fewer."
+    },
+    {
+      "key": "caption:THE DON: I have faith that this place can grow again. Let us give the gardeners their chance. [fictional dialogue]",
+      "file": "line-0623.mp3",
+      "voice": "fictional-don",
+      "text": "I have faith that this place can grow again. Let us give the gardeners their chance."
+    },
+    {
+      "key": "caption:THE DON: We brought the restoration modules back to the garden. Let us finish what we started. [fictional dialogue]",
+      "file": "line-0631.mp3",
+      "voice": "fictional-don",
+      "text": "We brought the restoration modules back to the garden. Let us finish what we started."
+    },
+    {
+      "key": "caption:COALITION PARTNER: These restoration modules are a chance to start over. [fictional dialogue]",
+      "file": "line-0632.mp3",
+      "voice": "coalition-partner",
+      "text": "These restoration modules are a chance to start over."
+    },
+    {
+      "key": "caption:COALITION PARTNER: This garden deserves to be more than a memory. [fictional dialogue]",
+      "file": "line-0633.mp3",
+      "voice": "coalition-partner",
+      "text": "This garden deserves to be more than a memory."
+    },
+    {
+      "key": "caption:COALITION PARTNER: I think the mountain is charging us for every step. [fictional dialogue]",
+      "file": "line-0657.mp3",
+      "voice": "coalition-partner",
+      "text": "I think the mountain is charging us for every step."
+    },
+    {
+      "key": "caption:COALITION PARTNER: If we start a tomato garden, I volunteer to taste-test. [fictional dialogue]",
+      "file": "line-0658.mp3",
+      "voice": "coalition-partner",
+      "text": "If we start a tomato garden, I volunteer to taste-test."
+    },
+    {
+      "key": "caption:COALITION PARTNER: I have faith that the garden can take root again. We can help make room for that future. [fictional dialogue]",
+      "file": "line-0664.mp3",
+      "voice": "coalition-partner",
+      "text": "I have faith that the garden can take root again. We can help make room for that future."
+    },
+    {
+      "key": "caption:COALITION PARTNER: The restoration modules are with the garden team. Our work there still matters. [fictional dialogue]",
+      "file": "line-0672.mp3",
+      "voice": "coalition-partner",
+      "text": "The restoration modules are with the garden team. Our work there still matters."
+    },
+    {
+      "key": "caption:THE DON: We didn’t come here to own this place. We came here so nobody else could. [fictional dialogue]",
+      "file": "line-0673.mp3",
+      "voice": "fictional-don",
+      "text": "We didn’t come here to own this place. We came here so nobody else could."
+    },
+    {
+      "key": "caption:THE DON: The coalition came to restore control, not seize it. [fictional dialogue]",
+      "file": "line-0674.mp3",
+      "voice": "fictional-don",
+      "text": "The coalition came to restore control, not seize it."
+    },
+    {
+      "key": "caption:THE DON: When the machine stops, the people take it from there. [fictional dialogue]",
+      "file": "line-0675.mp3",
+      "voice": "fictional-don",
+      "text": "When the machine stops, the people take it from there."
+    },
+    {
+      "key": "caption:THE DON: When this is over, I am putting “quiet afternoon” back on the calendar. [fictional dialogue]",
+      "file": "line-0699.mp3",
+      "voice": "fictional-don",
+      "text": "When this is over, I am putting “quiet afternoon” back on the calendar."
+    },
+    {
+      "key": "caption:THE DON: A very dramatic building. I would have gone with a little more natural light. [fictional dialogue]",
+      "file": "line-0700.mp3",
+      "voice": "fictional-don",
+      "text": "A very dramatic building. I would have gone with a little more natural light."
+    },
+    {
+      "key": "caption:THE DON: Our next meeting should be about absolutely nothing. What a concept. [fictional dialogue]",
+      "file": "line-0701.mp3",
+      "voice": "fictional-don",
+      "text": "Our next meeting should be about absolutely nothing. What a concept."
+    },
+    {
+      "key": "caption:THE DON: When the machines fall silent, the people get to write the next chapter. That is the promise. [fictional dialogue]",
+      "file": "line-0707.mp3",
+      "voice": "fictional-don",
+      "text": "When the machines fall silent, the people get to write the next chapter. That is the promise."
+    },
+    {
+      "key": "caption:COALITION PARTNER: The coalition came to restore control, not seize it. [fictional dialogue]",
+      "file": "line-0715.mp3",
+      "voice": "coalition-partner",
+      "text": "The coalition came to restore control, not seize it."
+    },
+    {
+      "key": "caption:COALITION PARTNER: When the machine stops, the people take it from there. [fictional dialogue]",
+      "file": "line-0716.mp3",
+      "voice": "coalition-partner",
+      "text": "When the machine stops, the people take it from there."
+    },
+    {
+      "key": "caption:COALITION PARTNER: Once this is done, I vote for the least dramatic meeting in history. [fictional dialogue]",
+      "file": "line-0740.mp3",
+      "voice": "coalition-partner",
+      "text": "Once this is done, I vote for the least dramatic meeting in history."
+    },
+    {
+      "key": "caption:COALITION PARTNER: A quiet afternoon sounds like a very good strategic objective. [fictional dialogue]",
+      "file": "line-0741.mp3",
+      "voice": "coalition-partner",
+      "text": "A quiet afternoon sounds like a very good strategic objective."
+    },
+    {
+      "key": "caption:COALITION PARTNER: The coalition came to give the people their future back. We can keep that promise. [fictional dialogue]",
+      "file": "line-0747.mp3",
+      "voice": "coalition-partner",
+      "text": "The coalition came to give the people their future back. We can keep that promise."
+    },
+    {
+      "key": "caption:Data module secured.",
+      "file": "cue-0214.mp3",
+      "voice": "narrator",
+      "text": "Data module secured."
+    },
+    {
+      "key": "caption:Survivor located. Lead them to the blue evacuation zone.",
+      "file": "cue-0215.mp3",
+      "voice": "narrator",
+      "text": "Survivor located. Lead them to the blue evacuation zone."
+    },
+    {
+      "key": "caption:Protective field active.",
+      "file": "cue-0216.mp3",
+      "voice": "narrator",
+      "text": "Protective field active."
+    },
+    {
+      "key": "caption:Mission complete.",
+      "file": "cue-0217.mp3",
+      "voice": "narrator",
+      "text": "Mission complete."
+    },
+    {
+      "key": "caption:Companion recovered.",
+      "file": "cue-0218.mp3",
+      "voice": "narrator",
+      "text": "Companion recovered."
+    },
+    {
+      "key": "caption:Survivor safe.",
+      "file": "cue-0219.mp3",
+      "voice": "narrator",
+      "text": "Survivor safe."
+    },
+    {
+      "key": "caption:The Dominion automaton is disabled. Reach extraction.",
+      "file": "cue-0220.mp3",
+      "voice": "narrator",
+      "text": "The Dominion automaton is disabled. Reach extraction."
+    },
+    {
+      "key": "caption:Stay near your partner. Use your protective field.",
+      "file": "cue-0221.mp3",
+      "voice": "narrator",
+      "text": "Stay near your partner. Use your protective field."
+    },
+    {
+      "key": "caption:The beacon has failed. Try again.",
+      "file": "cue-0222.mp3",
+      "voice": "narrator",
+      "text": "The beacon has failed. Try again."
+    },
+    {
+      "key": "caption:You are down. Replay this episode.",
+      "file": "cue-0223.mp3",
+      "voice": "narrator",
+      "text": "You are down. Replay this episode."
+    },
+    {
+      "key": "caption:Move near a gold objective or your companion.",
+      "file": "cue-0224.mp3",
+      "voice": "narrator",
+      "text": "Move near a gold objective or your companion."
+    },
+    {
+      "key": "caption:Protective field is recharging.",
+      "file": "cue-0225.mp3",
+      "voice": "narrator",
+      "text": "Protective field is recharging."
+    },
+    {
+      "key": "caption:Stay close to your companion until recovery completes.",
+      "file": "cue-0226.mp3",
+      "voice": "narrator",
+      "text": "Stay close to your companion until recovery completes."
+    },
+    {
+      "key": "caption:Move closer to the hollow companion marker to resume recovery.",
+      "file": "cue-0227.mp3",
+      "voice": "narrator",
+      "text": "Move closer to the hollow companion marker to resume recovery."
+    },
+    {
+      "key": "caption:3D context lost. Reload this page to recover.",
+      "file": "cue-0228.mp3",
+      "voice": "narrator",
+      "text": "3D context lost. Reload this page to recover."
+    },
+    {
+      "key": "caption:Resumed.",
+      "file": "cue-0229.mp3",
+      "voice": "narrator",
+      "text": "Resumed."
+    }
+  ]
+}
