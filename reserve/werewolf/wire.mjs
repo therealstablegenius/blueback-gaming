@@ -13,7 +13,7 @@ const swap = (src, from, to, what) => { const n = src.split(from).length - 1; if
 /** What the engine needs once, for any number of nights. */
 function engine(o) {
   if (o.city.includes('export const NIGHT_FILES')) return o; o = {...o};
-  o.tour = o.tour.trimEnd() + `\n\n/** One more night in a city that already has one (werewolf-<city>-night-NN.js): the same shape, its own streets, and its own rule. */\nexport function nightCity(makeCity, overseasLinks, m) {\n  const c = m.NIGHT, made = city(makeCity, overseasLinks, c);\n  if (made.leftHand) { const [a, b] = made.transit; [a.lane, b.lane] = [b.lane, a.lane]; for (const t of made.transit.slice(2)) t.lane -= 8; }\n  return { ...made, base: c.base, night: c.night, ways: c.ways, credit: c.credit, Toll: m.Toll || null, TOLL: m.TOLL || null, SAY: m.SAY || null };\n}\n`;
+  o.tour = o.tour.trimEnd() + `\n\n/** One more night in a city that already has one (werewolf-<city>-night-NN.js): the same shape, its own streets, and its own rule. */\nexport function nightCity(makeCity, overseasLinks, m) {\n  const c = m.NIGHT, made = city(makeCity, overseasLinks, c);\n  if (made.leftHand) { const [a, b] = made.transit; [a.lane, b.lane] = [b.lane, a.lane]; for (const t of made.transit.slice(2)) t.lane -= 8; }\n  return { ...made, base: c.base, night: c.night, ways: c.ways, credit: c.credit, Toll: m.Toll || null, TOLL: m.TOLL || null, Rule: m.Rule || null, SAY: m.SAY || null };\n}\n`;
   o.city = swap(o.city, "import { tourCities } from './werewolf-tour.js';", "import { tourCities, nightCity } from './werewolf-tour.js';", 'city import');
   o.city = swap(o.city, 'export const CITY = pick();', `/** Released nights beyond the first: ?city=ldn&night=2. Only somebody who asks for one downloads it; anything else is night 1. */\nexport const NIGHT_FILES = Object.freeze({});\nasync function nightOf(c) {\n  try { const n = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('night') : null, f = n && NIGHT_FILES[c.id + '-' + n]; return f ? nightCity(makeCity, overseasLinks, await import(f)) : c; }\n  catch (err) { console.warn('[night] ', err.message); return c; }\n}\nexport const CITY = await nightOf(pick());`, 'pick');
   o.atlas = swap(o.atlas, 'else if (localCityWays[CITY.id]) this._buildLocalSurfaceStreets(localCityWays[CITY.id]);', 'else if (CITY.ways || localCityWays[CITY.id]) this._buildLocalSurfaceStreets(CITY.ways || localCityWays[CITY.id]);', 'streets');
@@ -31,9 +31,18 @@ function tollBell(dt, driving) {
   if (what === 'spared') { L.gain(CITY.TOLL.feed); toast('THE BELL PASSED OVER YOU · +' + CITY.TOLL.feed + '% LUNAR RAGE'); if (howard.active) howard.stun = Math.max(howard.stun, 3); return; }
   L.on = false; L.rage = Math.max(0, L.rage - CITY.TOLL.rage); wolfShape(false); flash(0.6); hurt(CITY.TOLL.hurt, null); toast('THE BELL HEARD THE WOLF'); if (howard.active && state.phase === 'running') { placeHowardAt(CITY.TOLL.near); howard.stun = Math.max(howard.stun, 1.5); }
 }
+/** Any other rule a night brings (its own Rule class). It says what happened; this does it: words, sounds, health, rage, and where Howard is. */
+let ruleAt = null;
+function nightRule(dt) {
+  const R = nightmare.rule, L = nightmare.lycan, was = ruleAt; if (!R || state.mode === 'howard') return; ruleAt = { x: core.x, z: core.z };
+  const e = R.update(dt, { stage: state.taskIndex, wolf: L.on, quiet: !!nightmare.run.active || state.inTruth, speed: was ? Math.hypot(core.x - was.x, core.z - was.z) / Math.max(dt, 0.001) : 0 }); if (!e) return;
+  audio.speak(CITY.SAY[e.say]); logEvent('RULE', { what: e.name }); toast(e.toast); for (const t of e.tones || []) audio.playTone(...t);
+  if (e.gain) L.gain(e.gain); if (e.rage) L.rage = Math.max(0, L.rage - e.rage); if (e.flash) flash(e.flash);
+  if (howard.active && state.phase === 'running') { if (e.near) placeHowardAt(e.near); if (e.stun) howard.stun = Math.max(howard.stun, e.stun); } if (e.hurt) hurt(e.hurt, null);
+}
 /** One frame of the nightmares. Howard, the police and the crews wait outside while one is open. */`, 'toll');
-  g = swap(g, 'nightmare.tickMoon(dt, state.taskIndex, state.progress); nightmare.tickFx(dt);', 'nightmare.tickMoon(dt, state.taskIndex, state.progress); nightmare.tickFx(dt); if (nightmare.toll) { tollBell(dt, driving); if (state.phase !== \'running\') return; }', 'toll tick'); o.game = g;
-  let w = swap(o.world, 'this.lycan = new LycanForm();', 'this.lycan = new LycanForm(); this.toll = CITY.Toll ? new CITY.Toll() : null;', 'world'); w = swap(w, 'reset() { this.run.reset(); this.lycan.reset();', 'reset() { this.run.reset(); this.lycan.reset(); this.toll?.reset();', 'reset'); o.world = swap(w, 'labelSprite(SIGN[s.kind],', 'labelSprite(s.sign || SIGN[s.kind],', 'signs');
+  g = swap(g, 'nightmare.tickMoon(dt, state.taskIndex, state.progress); nightmare.tickFx(dt);', 'nightmare.tickMoon(dt, state.taskIndex, state.progress); nightmare.tickFx(dt); if (nightmare.toll) { tollBell(dt, driving); if (state.phase !== \'running\') return; } if (nightmare.rule) { nightRule(dt); if (state.phase !== \'running\') return; }', 'toll tick'); o.game = g;
+  let w = swap(o.world, 'this.lycan = new LycanForm();', 'this.lycan = new LycanForm(); this.toll = CITY.Toll ? new CITY.Toll() : null; this.rule = CITY.Rule ? new CITY.Rule() : null;', 'world'); w = swap(w, 'reset() { this.run.reset(); this.lycan.reset();', 'reset() { this.run.reset(); this.lycan.reset(); this.toll?.reset(); this.rule?.reset();', 'reset'); o.world = swap(w, 'labelSprite(SIGN[s.kind],', 'labelSprite(s.sign || SIGN[s.kind],', 'signs');
   let v = swap(o.voices, '/** Everything the narrator can say: name', `/** Werewolf nights released from the reserve: every line each one says. */
 const wolf = async (f) => { const load = (x) => import('data:text/javascript;base64,' + Buffer.from(read(x)).toString('base64')), m = await load(f), t = await load('werewolf-tour.js'); return m.lines(t.nightCity((d) => ({...d, transit: [{lane: 0}, {lane: 0}]}), () => null, m).story.scripts).map((text) => [text, f]); };
 const WOLF_NIGHTS = [];
@@ -48,6 +57,7 @@ export function wire(src, city, n) {
   o.voices = o.voices.replace(/const WOLF_NIGHTS = \[(.*)\];/, (_, a) => `const WOLF_NIGHTS = [${a ? a + ', ' : ''}await wolf('${f}')];`);
   o.build = swap(o.build, "'werewolf-tour.js',", `'werewolf-tour.js','${f}',`, 'build list');
   if (city === 'ldn') o.hub = swap(o.hub, '      <a class="ww-cta" href="/london">PLAY LONDON</a>', `      <a class="ww-cta" href="/london">PLAY LONDON</a>\n      <a class="ww-ghost" href="/casino-floor/truth-ave.html?city=ldn&amp;night=${n}">NIGHT ${n}</a>`, 'hub link');
+  if (city === 'dxb') o.hub = swap(o.hub, '      <a class="ww-cta" href="/dubai">PLAY DUBAI</a>', `      <a class="ww-cta" href="/dubai">PLAY DUBAI</a>\n      <a class="ww-ghost" href="/casino-floor/truth-ave.html?city=dxb&amp;night=${n}">NIGHT ${n}</a>`, 'hub link');
   return o;
 }
 export const read = (root) => Object.fromEntries(Object.entries(FILES).map(([k, f]) => [k, readFileSync(new URL(f, root), 'utf8')]));

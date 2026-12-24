@@ -2,7 +2,7 @@
 import test from 'node:test'; import assert from 'node:assert/strict'; import {existsSync, readFileSync, statSync} from 'node:fs';
 import {wire} from '../show-me-the-dark/wire.mjs'; import {ROOT, text, floor, live, after, C, N, MODS as mods, BUILT, lines} from '../show-me-the-dark/load.mjs';
 const dt = 1 / 60, still = {f: 0, s: 0, yaw: 0};
-const N8 = N.NIGHTS[7], saga = (stage = 0, ledger) => { const g = new C.Saga(N8, () => {}, ledger); for (let i = 0; i < stage; i++) g.next(); return g; };
+const N8 = N.NIGHTS[7], N9 = N.NIGHTS[8], saga = (stage = 0, ledger) => { const g = new C.Saga(N8, () => {}, ledger); for (let i = 0; i < stage; i++) g.next(); return g; };
 
 /** The next step of a way round things, on a 0.6 m grid. The same idea as the live game's own test. */
 function way(w, p, t) {
@@ -29,10 +29,10 @@ function play({pick = 0, ledger, limit = 420} = {}) {
 }
 
 test('every reserve night goes into the live files, in order, with the live shape', () => {
-  assert.deepEqual(wire(after, 8), after, 'wiring twice changes nothing');
+  for (const n of BUILT) assert.deepEqual(wire(after, n), after, 'wiring twice changes nothing'); assert.equal(N.NAMES.length, N.NIGHTS.length); assert.equal(N.title(N9), 'Season 2, night one. Come Up Slow.');
   N.NIGHTS.forEach((c, i) => { assert.equal(c.id, i + 1); if (i < N.NAMES.length) assert.equal(c.name, N.NAMES[i]); }); assert.equal(N.label(8), 'night 8'); assert.equal(N.title(N8), 'Night Eight. Paid in Full.');
-  const keys = Object.keys(N.NIGHTS[6]); for (const k of keys) assert.ok(k in N8, k); for (const s of N8.stages) for (const k of ['mode', 'set', 'start', 'floor', 'solids', 'intro', 'goalText', 'notes', 'spots', 'path', 'foes']) assert.ok(k in s, k);
-  assert.ok(N8.stages.flatMap((s) => s.spots).filter((q) => q.ask).length >= 2, 'two choices'); for (const q of N8.stages.flatMap((s) => s.spots).filter((q) => q.ask)) for (const o of q.ask.options) assert.match(o.ledger[0], /^(mercy|debt|seen)$/);
+  const keys = Object.keys(N.NIGHTS[6]); for (const M of N.NIGHTS.slice(7)) { for (const k of keys) assert.ok(k in M, k); assert.equal(M.darkness, M.id); for (const s of M.stages) for (const k of ['mode', 'set', 'start', 'floor', 'solids', 'intro', 'goalText', 'notes', 'spots', 'path', 'foes']) assert.ok(k in s, k);
+  assert.ok(M.stages.flatMap((s) => s.spots).filter((q) => q.ask).length >= 2, 'two choices'); for (const q of M.stages.flatMap((s) => s.spots).filter((q) => q.ask)) for (const o of q.ask.options) assert.match(o.ledger[0], /^(mercy|debt|seen)$/); }
 });
 test('nothing here is on the site: the build does not read reserve/', () => { const b = text('deploy/build-casino.mjs'); assert.doesNotMatch(b, /['"`\/]reserve['"`\/]/); for (const n of BUILT) if (!live.nights.includes(`stl-night-${String(n).padStart(2, '0')}`)) assert.ok(!existsSync(new URL(`axiom0-casino/floor/stl-night-${String(n).padStart(2, '0')}.js`, ROOT))); });
 test('night 8: Park Avenue\u2019s corners are where the map says, and no earlier night used it', () => {
@@ -58,3 +58,38 @@ test('every line has a voice, and a recording kept with it', async () => {
   const kept = JSON.parse(text('reserve/show-me-the-dark/voice/lines.json')), want = await lines(); for (const n of BUILT) { const mine = want[n] ? Object.keys(want[n]).sort() : kept[n]; assert.ok(mine.length > 45, `${n}: ${mine.length}`); assert.deepEqual(kept[n], mine); for (const f of mine) assert.ok(statSync(new URL(`reserve/show-me-the-dark/voice/${f}.mp3`, ROOT)).size > 3000, f); }
 });
 test('the look has a scene for both stages, and the page is told about every event', () => { const look = text('reserve/show-me-the-dark/stl-look-08.js'); for (const s of N8.stages) assert.match(look, new RegExp(`\\b${s.set}\\b`)); for (const n of ['gust', 'lee', 'carried', 'drift']) assert.ok(N.EVENTS[n], n); assert.match(after.page, /STL\?\.EVENTS/); assert.match(after.kit, /look08\(StlZone/); });
+
+/* ---------------------------------------------- night 9 ---------------------------------------------- */
+const nine = (stage = 0, ledger) => { const g = new C.Saga(N9, () => {}, ledger); for (let i = 0; i < stage; i++) g.next(); return g; };
+/** Plays night 9 by itself. It climbs until its ears hurt, then stands still, and it stops at the lamps. */
+function climb({pick = 0, ledger, limit = 600} = {}) {
+  const g = new C.Saga(N9, () => {}, ledger || new C.Ledger()); let path = 0, stage = 0, falls = 0, hop = null, rest = false;
+  for (let n = 0; n < limit / dt && !g.done; n++) {
+    if (g.asking) { g.answer(pick); continue; } const w = g.play, p = w.p, i = {f: 0, s: 0, yaw: p.yaw || 0, pitch: 0}, P = w.stage.path; if (g.stage !== stage || g.falls !== falls) { stage = g.stage; falls = g.falls; path = 0; rest = false; }
+    const face = (x, z) => { i.yaw = Math.atan2(-(x - p.x), -(z - p.z)); }, dist = (o) => Math.hypot(o.x - p.x, o.z - p.z), near = (l) => l.filter((o) => Math.abs(o.y - p.y) < 1.5).sort((a, b) => dist(a) - dist(b))[0], go = (x, z) => { if (n % 12 === 0) hop = stage === 0 && p.ground ? way(w, p, [x, z]) : null; face(...(hop || [x, z])); i.f = 1; };
+    const wd = near(w.wardens.filter((q) => q.awake && q.state !== 'DEAD')), foe = near(w.foes.filter((f) => f.hp > 0 && f.awake)), dd = wd ? dist(wd) : 99, fd = foe ? dist(foe) : 99; if (w.shots.some((q) => dist(q) < 2.6)) i.guard = true;
+    const k = w.over9 / w.air; if (k > 0.72) rest = true; if (k < 0.25) rest = false;
+    if (dd < 5) { if (dd > 2.6 && wd.state === 'STALK' && !rest) { face(wd.x, wd.z); if (stage === 0) i.f = 1; } else face(wd.x, wd.z); if (wd.state === 'TELL' && wd.t > 0.38) i.guard = true; else if (wd.state === 'STAGGERED' || (dd < 2.4 && wd.state === 'REST')) i.fire = p.guard <= 0; if (stage === 1 && dd > 2.6 && !rest && n % 900 > 300) go(P[path][0], P[path][2]); }
+    else if (fd < 5) { face(foe.x, foe.z); i.f = fd > 1.9 && !rest ? 1 : 0; i.fire = fd < 2.8 && n % 3 === 0; }
+    else { const t = P[path], d = Math.hypot(t[0] - p.x, t[2] - p.z), flat = Math.abs(t[1] - p.y) < 0.5, use = t[3] === 'use', lamp = t[3] === 'lamp'; if (d < (use ? 1.4 : 0.5) && flat && (!lamp || k < 0.1) && (!use || !w.spots.some((s) => !s.done && !s.auto && w.open(s) && Math.hypot(s.x - t[0], s.z - t[2]) < 3.4 && Math.abs(s.y - t[1]) < 3))) path = Math.min(path + 1, P.length - 1); else if (!rest && !((lamp || use) && d < 0.4)) go(t[0], t[2]); }
+    if (w.near() && n % 30 === 0) i.use = true; g.step(dt, i);
+  } return {g, at: `${g.stage}:${path} ${['x', 'y', 'z'].map((k) => g.play?.p[k].toFixed(1))} over ${g.play?.over9?.toFixed(0)} river ${g.play?.river?.toFixed(1)} ${g.play?.goal?.()?.text}`};
+}
+test('night 9: Second Street is the Census line, at its own length, with the crossings the file has', () => {
+  const S = mods[9].SECOND, all = text('axiom0-casino/floor/local-city-streets.js'), row = (id) => JSON.parse('[' + all.match(new RegExp(`\\["${id}".*?\\]\\]\\]`))[0].slice(1, -1) + ']'), [, name, line] = row(S.source), ix = (p) => line.findIndex((q) => q[0] === p[0] && q[1] === p[1]), a = ix(S.to), b = ix(S.from), m = (p, q) => Math.hypot((q[0] - p[0]) * 111320 * Math.cos(38.6305 * Math.PI / 180), (q[1] - p[1]) * 110990);
+  assert.equal(name, S.way); assert.ok(a >= 0 && b > a); const back = line.slice(a, b + 1).reverse(); let s = 0; const at = back.map((p, i) => (s += i ? m(back[i - 1], p) : 0)); for (const [n, v] of Object.entries(S.marks)) { const k = at.findIndex((q) => Math.abs(q - v) < 0.6); assert.ok(k >= 0, `${n}: ${at.map((q) => q.toFixed(1))}`); const p = back[k]; assert.ok(all.includes(`"${n}"`) && all.split('\n').some((r) => r.includes(`"${n}"`) && r.includes(`[${p[0]},${p[1]}]`)), n); }
+  assert.ok(-N9.stages[0].exit[2] < S.marks['EADS BRG']); for (const c of N.NIGHTS.slice(0, 8)) assert.ok(!/2ND ST|Second Street/.test((c.stages[0].streetReference?.way || '') + c.place), c.name);
+});
+test('the bends: down is free, up too fast hurts, walking up does not, and a lamp lets it out faster', () => {
+  const at = (from, to, i, secs) => { const g = nine(), w = g.play; w.foes = []; w.wardens = []; w.spots = []; w.solids = w.solids.filter((b) => !b.dray && !b.crates); Object.assign(w.p, {x: 0, y: 0, z: from}); w.blood9 = w.feet(); let low = 100; for (let k = 0; k < secs / dt && (to - w.p.z) * Math.sign(to - from) > 0; k++) { g.step(dt, i); low = Math.min(low, g.hp); } return {low, z: w.p.z}; }, down = {f: 1, s: 0, yaw: 0}, up = {f: 1, s: 0, yaw: Math.PI};
+  assert.equal(at(0, -200, down, 40).low, 100, 'running down'); assert.ok(at(-200, -90, up, 30).low < 80, 'running up'); assert.equal(at(-200, -90, {...up, walk: true}, 80).low, 100, 'walking up');
+  const out = (x, z) => { const g = nine(), w = g.play; w.foes = []; w.wardens = []; w.spots = []; Object.assign(w.p, {x, y: 0, z}); w.blood9 = w.feet() + 20; for (let k = 0; k < 2 / dt; k++) g.step(dt, still); return w.over9; }; assert.ok(out(-6.1, -140) < 1 && out(0, -140) > 14);
+  const air = (kind) => { const l = new C.Ledger(); for (let i = 0; i < 3; i++) l.add(kind, 'x', 1); return nine(1, l).play.air; }; assert.ok(air('mercy') > 30 && air('debt') < 30);
+});
+test('the river: it waits for the choice, it climbs slower than a careful man, and it only hurts what it reaches', () => {
+  const g = nine(1), w = g.play, r = w.stage.river; w.foes = []; w.wardens = []; for (let k = 0; k < 600; k++) g.step(dt, still); assert.equal(w.river, -1.2); assert.ok(r.rise * 3.28 < 2.5 * 0.6, 'even with no lamps there is time to spare'); w.spots[0].done = true; const hp = () => g.hp; for (let k = 0; k < (r.wait + 6) / dt; k++) g.step(dt, still); assert.ok(w.river > 0.8 && hp() === 100); for (let k = 0; k < 4 / dt; k++) g.step(dt, still); assert.ok(hp() < 100 || g.falls);
+});
+test('night 9 can be played to morning, whatever he chooses and whatever he owes', () => {
+  for (const pick of [0, 1, 2]) for (const kind of ['', 'debt', 'mercy']) { const ledger = new C.Ledger(); if (kind) for (let i = 0; i < 6; i++) ledger.add(kind, 'before', 1); const {g, at} = climb({pick, ledger}); assert.ok(g.done, `answer ${pick} ${kind}: stuck at ${at} after ${g.falls} tries`); assert.ok(g.falls <= 6, `${g.falls} tries`); assert.equal(g.ledger.lines.filter((l) => l.ch === 9 && l.text !== 'Fed the sword his own blood.').length, 3); console.log(`# night 9, answer ${pick} ${kind || 'even'}: ${g.t.toFixed(0)} s, ${g.falls} falls`); }
+});
+test('the look of night 9 has both scenes, and the page is told about every event', () => { const look = text('reserve/show-me-the-dark/stl-look-09.js'); for (const s of N9.stages) assert.match(look, new RegExp(`prototype\\.${s.set} = `)); for (const n of ['ears', 'bends', 'lamp', 'river', 'under']) assert.ok(N.EVENTS[n], n); for (const e of Object.values(N.EVENTS)) if (e.cue) assert.ok(N.SHOUTS.some((o) => o.replace(/!/g, '.').replace(/\.$/, '') === e.cue), e.cue); assert.match(after.kit, /look09\(StlZone/); assert.match(after.build, /'stl-night-09\.js','stl-look-09\.js'/); });
