@@ -1,12 +1,13 @@
 // Body motion for the rigged humans (kc3d/human-motion.js). Runs on the built files: node deploy/build-casino.mjs first.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import * as THREE from './dist-casino/casino-floor/three.module.js';
 import { createMotion, readMotion, footAt, pace } from './dist-casino/casino-floor/kc3d/human-motion.js';
-import { createFighter, punch } from './dist-casino/casino-floor/she-devil-men.js';
+import { createFighter, createRider, punch } from './dist-casino/casino-floor/she-devil-men.js';
 import { buildRunner } from './dist-casino/casino-floor/truth-ave-humans.js';
 import { MOVES, HOWARD_MOVES } from './dist-casino/casino-floor/paseo-core.js';
+import { makeVehicle } from './dist-casino/casino-floor/kc-vehicles.js';
 
 const file = () => JSON.parse(readFileSync('dist-casino/casino-floor/kc3d/human_motion.json', 'utf8')), motion = readMotion(file());
 
@@ -130,4 +131,29 @@ test('feet hold the ground between steps', () => {
 test('a knocked-out man ends flat on the ground whichever way the street runs', () => {
   for (const yaw of [0, 1, 2.5, -1.9]) for (const down of [1, -1]) { const { mesh, look } = boxer(); for (let i = 0; i < 90; i++) { mesh.position.set(0, 0, 0); mesh.rotation.y = yaw; look.update(1 / 60, { ...still, hp: 0, down }); }
     const { head, hips } = mesh.userData.rig, h = world(head), b = world(hips); assert.ok(h.y < .4 && b.y < .4, `head ${h.y.toFixed(2)}, hips ${b.y.toFixed(2)}`); assert.ok((h.x * Math.sin(yaw) + h.z * Math.cos(yaw)) * down > 1.2, 'falls along the way he faces'); }
+});
+
+/* She Devil's rider and driver (createRider): he sits on every vehicle from the first frame. */
+const KINDS = { car: 'fastback', bike: 'interceptor', truck: 'crewcab', boat: 'boat', plane: 'plane' };
+const paper = () => new Proxy(function () {}, { get: (t, k) => (k === Symbol.toPrimitive ? () => 0 : k === 'length' ? 0 : paper()), set: () => true, apply: () => paper() }); // a canvas that accepts any drawing
+function seatedOn(mode) {
+  globalThis.document = { createElement: () => ({ getContext: () => paper(), style: {} }) };
+  const mesh = buildRunner('marcus'), car = makeVehicle(KINDS[mode], 0x1e3a8a, undefined, { open: true }); mesh.scale.setScalar(.92); const look = createRider(mesh, car, mode), rig = mesh.userData.rig, body = (mode === 'bike' && car.userData.body) || car;
+  const inCar = (o, x = 0, y = 0, z = 0) => { car.updateMatrixWorld(true); return body.worldToLocal(o.localToWorld(new THREE.Vector3(x, y, z))); };
+  return { mesh, car, look, rig, body, inCar, joints: () => [rig.hips, rig.head, ...rig.legs.map((l) => l.ankle), ...rig.arms.map((a) => a.elbow)].map((o) => inCar(o)) };
+}
+test('he is seated from the first frame and stays on the seat', () => {
+  for (const mode of Object.keys(KINDS)) { const s = seatedOn(mode), first = s.joints(), knee = 2 * Math.acos(Math.abs(s.rig.legs[0].knee.quaternion.w)); assert.ok(knee > .7, `${mode}: knees bent ${knee.toFixed(2)}`);
+    for (let i = 0; i < 180; i++) { s.look.update(1 / 60, Object.freeze({ duck: false, turn: 0 })); s.joints().forEach((p, k) => assert.ok(p.distanceTo(first[k]) < .03, `${mode}: joint ${k} moved ${p.distanceTo(first[k]).toFixed(3)} at ${i}`)); } }
+});
+test('on the motorcycle his hips stay on the saddle, feet on the pegs and hands on the bars through a turn', () => {
+  const s = seatedOn('bike'), fork = s.body.children.find((o) => o.isGroup && Math.abs(o.position.z - .5) < 1e-6); assert.ok(fork, 'the bars'); assert.equal(s.mesh.parent, s.car.userData.body, 'he leans with the machine');
+  for (const turn of [0, .6, -.6]) { fork.rotation.y = turn * .4; s.car.userData.body.rotation.z = turn * .5; for (let i = 0; i < 60; i++) s.look.update(1 / 60, { turn });
+    const hips = s.inCar(s.rig.hips); assert.ok(Math.abs(hips.x) < .05 && Math.abs(hips.y - .985) < .03 && Math.abs(hips.z + .3) < .05, `hips ${hips.toArray()}`);
+    for (const [i, side] of [[0, -1], [1, 1]]) { const foot = s.inCar(s.rig.legs[i].ankle); assert.ok(Math.abs(foot.x - side * .2) < .03 && foot.y > .4 && foot.y < .62 && Math.abs(foot.z + .27) < .05, `foot ${foot.toArray()}`);
+      const wrist = s.inCar(s.rig.arms[i].elbow, 0, -(Math.abs(s.rig.hands?.[0]?.position.y || .27 * s.rig.s)), 0), grip = new THREE.Vector3(side * .285, .1, -.03).applyMatrix4((fork.updateMatrix(), fork.matrix)); assert.ok(wrist.distanceTo(grip) < .1, `wrist ${wrist.distanceTo(grip).toFixed(3)} m from the grip, turn ${turn}`); } }
+});
+test('the shared seat pose is not part of this: only She Devil and Paseo use it, and both keep it as it was', () => {
+  const men = readFileSync('axiom0-casino/floor/she-devil-men.js', 'utf8'); assert.doesNotMatch(men, /kc-vehicles/); assert.doesNotMatch(men, /Math\.random\(/);
+  const users = readdirSync('axiom0-casino/floor').filter((f) => f.endsWith('.js') && /import \{[^}]*\bseated\b[^}]*\} from '\.\/kc-vehicles\.js'/.test(readFileSync('axiom0-casino/floor/' + f, 'utf8'))).sort(); assert.deepEqual(users, ['paseo.js', 'she-devil.js']);
 });
