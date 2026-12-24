@@ -1,0 +1,12 @@
+{
+  "tiers": ["low", "medium", "high"],
+  "assets": [
+    {"id": "i70-road", "src": "assets/photoreal/models/i70-road-segment-40ft/i70-road-segment-40ft.glb", "simplify": false},
+    {"id": "i70-guardrail", "src": "assets/photoreal/models/i70-guardrail-mgs/i70-guardrail-mgs_lod0.glb"},
+    {"id": "i70-sign", "src": "assets/photoreal/models/i70-guide-sign-kansas-city/i70-guide-sign-kansas-city_lod0.glb", "simplify": false},
+    {"id": "midwest-grass", "material": "assets/photoreal/materials/midwest-roadside-grass", "maxSize": 1024},
+    {"id": "gem-theatre", "src": "axiom0-casino/floor/kc3d/gem_theatre.glb"},
+    {"id": "arthur-bryants", "src": "axiom0-casino/floor/kc3d/arthur_bryants.glb"},
+    {"id": "calibration-human", "src": "engine/axiom/source/calibration-human.glb", "simplifyError": 0.002}
+  ]
+}

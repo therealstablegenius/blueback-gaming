@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:,">
+<title>AXIOM Pipeline Lab</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Overpass:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#f3f1ea;--dim:#c2c4bd;--sign:#0b5a3c;--panel:rgb(14 20 19 / .88)}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#aebbc4;color:var(--ink);font:500 14px/1.35 Overpass,system-ui,sans-serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+.ui{position:fixed;background:var(--panel);border-radius:10px}
+#info{left:max(16px,env(safe-area-inset-left));top:16px;padding:13px 16px;width:246px}
+h1{margin:0 0 9px;font-size:17px;line-height:1.2;font-weight:700}
+dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 14px}dt{color:var(--dim)}dd{margin:0;text-align:right;font-variant-numeric:tabular-nums}
+#bar{left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:6px;padding:6px;max-width:calc(100vw - 16px)}
+button,select{min-height:44px;border:0;border-radius:6px;padding:0 15px;background:transparent;color:var(--ink);font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
+button:hover,select:hover{background:rgb(255 255 255 / .1)}button[aria-pressed=true]{background:var(--sign)}
+option{color:#111}:focus-visible{outline:2px solid #fff;outline-offset:1px}
+#load{position:fixed;inset:0;display:grid;place-content:center;text-align:center;background:#1b2523;font-size:17px;padding:24px}
+#load[hidden],.shot .ui{display:none!important}
+@media(max-width:620px){#info{top:8px;left:8px;padding:9px 12px;width:206px;font-size:13px}h1{font-size:15px;margin-bottom:5px}dl{gap:2px 10px}.wide{display:none}#bar{gap:2px;padding:4px;bottom:max(8px,env(safe-area-inset-bottom))}button,select{padding:0 9px}}
+</style></head><body>
+<canvas id="view" aria-label="3D test strip: a walking figure beside a stretch of Interstate 70"></canvas>
+<section class="ui" id="info"><h1>AXIOM Pipeline Lab</h1><dl>
+<dt>Renderer</dt><dd id="s-backend"></dd><dt>Quality</dt><dd id="s-tier"></dd><dt>Frame rate</dt><dd id="s-fps"></dd><dt class="wide">Resolution</dt><dd class="wide" id="s-res"></dd>
+<dt>Areas loaded</dt><dd id="s-cells"></dd><dt>Texture memory</dt><dd id="s-tex"></dd><dt class="wide">Triangles</dt><dd class="wide" id="s-tri"></dd></dl></section>
+<nav class="ui" id="bar" aria-label="Lab controls">
+<select id="tier" aria-label="Quality"><option value="auto">Auto</option><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option><option value="ultra">Ultra</option></select>
+<button id="drive" aria-pressed="false">Drive</button><button id="ik" aria-pressed="true">Foot IK</button><button id="sound" aria-pressed="false">Sound</button><button id="pause" aria-pressed="false">Pause</button></nav>
+<div id="load" role="status">Loading the test strip</div>
+<script type="module" src="./lab.js"></script></body></html>
