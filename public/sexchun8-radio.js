@@ -62,6 +62,7 @@ let slot=null,scheduledName='Schedule unavailable';
 function tick(){
   const d=new Date(displayTime()*1000);
   $('kc-clock').textContent=d.toLocaleTimeString('en-US',{timeZone:'America/Chicago',hour:'numeric',minute:'2-digit'});
+  $('local-clock').textContent=d.toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'});
   if(schedule){
     const n=Math.floor(d.getTime()/240000);
     if(n!==slot){slot=n;scheduledName=schedule(d.getTime()).name;}
@@ -140,6 +141,23 @@ async function review(id,action){
   finally{state.reviewing=false;$('dj-rows').querySelectorAll('button').forEach(b=>b.disabled=false);}
 }
 $('dj-form').addEventListener('submit',e=>{e.preventDefault();state.adminKey=$('dj-key').value;$('dj-key').value='';loadDJ();});
+const shareAddress=$('station-address');
+$('share-station').addEventListener('click',async()=>{
+  const url=shareAddress.value;
+  try{
+    if(typeof navigator.share==='function'){await navigator.share({title:'Mandingo Wave Radio',text:'DJ SEXCHUN8 · Every world. One frequency.',url});$('share-status').textContent='Station shared.';return;}
+    if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(url);$('share-status').textContent='Station link copied.';return;}
+  }catch(e){if(e?.name==='AbortError')return;}
+  shareAddress.focus();shareAddress.select();$('share-status').textContent='Copy the selected station address.';
+});
+let installPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('install-station').hidden=false;});
+$('install-station').addEventListener('click',async()=>{
+  if(!installPrompt)return;const prompt=installPrompt;installPrompt=null;$('install-station').hidden=true;
+  try{await prompt.prompt();}catch{$('share-status').textContent='Use your browser menu to add the radio to your Home Screen.';}
+});
+window.addEventListener('appinstalled',()=>{$('install-station').hidden=true;});
+window.addEventListener('online',refresh);
 refresh();tick();setInterval(tick,1000);
 setInterval(()=>{if(!document.hidden&&state.monitor)refresh();},5000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&state.monitor)refresh();});

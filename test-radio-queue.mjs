@@ -93,3 +93,8 @@ test('real MachineCore routes enforce admin access, same origin, safe request li
  assert.equal(store.exec('SELECT COUNT(*) AS n FROM ledger')[0].n,first);
  db.close();
 });
+
+ test('worldwide radio can be opened directly and shared with an independent app identity',()=>{
+ const page=readFileSync('public/sexchun8-radio.html','utf8'), script=readFileSync('public/sexchun8-radio.js','utf8'),manifest=JSON.parse(readFileSync('public/mandingo-wave-radio.webmanifest','utf8'));
+ assert.equal(manifest.name,'Mandingo Wave Radio');assert.equal(manifest.start_url,'/mandingo-wave-radio');assert.equal(manifest.display,'standalone');assert.match(page,/rel="manifest" href="\/mandingo-wave-radio.webmanifest"/);assert.match(page,/id="local-clock"/);assert.match(page,/id="share-station"/);assert.match(page,/no game account required/i);assert.match(script,/navigator\.share/);assert.match(script,/beforeinstallprompt/);
+ });
