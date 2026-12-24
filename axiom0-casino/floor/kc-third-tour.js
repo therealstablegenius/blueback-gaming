@@ -17,5 +17,7 @@ const candidates = [
   byId('27th-prospect'),
   {id:'bluford-library',name:'Lucile H. Bluford Library · approximate map stop',lat:39.070750626888,lon:-94.552872644295,source:'https://kclibrary.org/locations/bluford',tigerLineId:'91450174',benchmark:'Public_AR_Current'},
   byId('ivanhoe'),byId('35th-prospect'),byId('oak-park'),
+  {"id": "lykins-square", "name": "Lykins Square · approximate map stop", "lat": 39.103860143981, "lon": -94.53395957949, "source": "https://kcparks.org/places/lykins-dr-johnstone-square/", "tigerLineId": "91450573", "benchmark": "Public_AR_Current"},
+  {"id": "spring-valley-park", "name": "Spring Valley Park · approximate map stop", "lat": 39.073696579751, "lon": -94.557849946879, "source": "https://kcparks.org/places/spring-valley-park/", "tigerLineId": "91528302", "benchmark": "Public_AR_Current"},
 ].filter(Boolean);
 export const THIRD_TOUR=Object.freeze(candidates.filter(d=>{const t=tileAt(d.lat,d.lon);return inThird(d.lat,d.lon)&&onGrid(t.c,t.r);}).map(d=>Object.freeze({...d})));
