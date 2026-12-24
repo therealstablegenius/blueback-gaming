@@ -101,3 +101,58 @@ test('scene changes and repeated pauses suppress obsolete media resolutions and 
   second.attempts[0].resolve();await flush();assert.equal(p.status().playing,true);
  }
 });
+
+test('a pending manifest retains opening and chapter narration for all nine briefings',()=>{
+ for(const episode of EPISODES){
+  const {p,created,statuses}=fixture();
+  p.beginLoad();assert.equal(p.status().loading,true);
+  assert.equal(p.sequence(['opening','episode-'+episode.id]),true);
+  assert.equal(created.length,0);assert.equal(p.status().problem,'');
+  p.install({files:['opening.mp3','episode-'+episode.id+'.mp3']});
+  assert.equal(p.status().loading,false);assert.equal(created[0].file,'opening.mp3');
+  created[0].onended();assert.equal(created[1].file,'episode-'+episode.id+'.mp3');
+  assert.equal(statuses.at(-1).playing,true);
+ }
+});
+test('scene transitions discard stale briefings, retain the current role and respect pause while loading',()=>{
+ for(const role of ['ally','don']){
+  const voice=role==='ally'?'fictional-don':'coalition-partner';
+  const cues=catalog.clips.filter(c=>c.voice===voice).slice(0,2);
+  for(const episode of EPISODES){
+   const {p,created}=fixture();p.beginLoad();p.sequence(['opening','episode-'+episode.id]);
+   // Launching a chapter stops the old scene and queues the playable role's line.
+   p.stop();assert.equal(p.enqueueCaption(cues[0].key.slice(8)),true);
+   p.pause();assert.equal(p.enqueueCaption(cues[1].key.slice(8)),true);
+   p.install({files:['opening.mp3','episode-'+episode.id+'.mp3',...cues.map(c=>c.file)],clips:Object.fromEntries(cues.map(c=>[c.key,c.file]))});
+   assert.equal(created.length,0);assert.equal(p.status().playing,false);
+   p.resume();assert.equal(created[0].file,cues[0].file);
+   created[0].onended();assert.equal(created[1].file,cues[1].file);
+   assert.equal(created.length,2);
+  }
+ }
+});
+test('mute and explicit replay are respected before the manifest resolves',()=>{
+ const {p,created}=fixture();p.beginLoad();p.sequence('opening');p.setEnabled(false);
+ assert.equal(p.sequence('opening'),false);
+ p.install({files:['opening.mp3']});assert.equal(created.length,0);
+ assert.equal(p.status().enabled,false);
+ const other=fixture();other.p.setEnabled(false);other.p.beginLoad();
+ assert.equal(other.p.sequence('opening',{force:true}),true);
+ other.p.install({files:['opening.mp3']});assert.equal(other.created[0].file,'opening.mp3');
+ assert.equal(other.p.status().enabled,false);
+ const cancelled=fixture();cancelled.p.beginLoad();cancelled.p.sequence('opening',{force:true});
+ cancelled.p.stop();cancelled.p.install({files:['opening.mp3']});assert.equal(cancelled.created.length,0);
+});
+test('manifest failure is truthful and deferred requests cannot grow without bound',()=>{
+ const {p,created}=fixture();p.beginLoad();
+ assert.equal(p.enqueue(Array(20).fill('opening')),true);
+ assert.equal(p.enqueue('opening'),false);
+ assert.equal(p.waiting.length,16);
+ p.install({files:['opening.mp3']});
+ for(let i=0;i<16;i++)created[i].onended();
+ assert.equal(created.length,16);assert.equal(p.status().playing,false);
+ p.beginLoad();p.sequence('opening');p.install(null);
+ assert.equal(p.status().loading,false);assert.equal(p.status().available,0);
+ assert.equal(p.status().playing,false);assert.equal(p.status().problem,'Recording unavailable');
+ assert.equal(created.length,16);
+});

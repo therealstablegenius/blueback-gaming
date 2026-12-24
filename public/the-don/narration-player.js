@@ -16,14 +16,29 @@ export function parseNarrationManifest(value){
 export class NarrationPlayer{
  constructor({makeAudio,onStatus=()=>{},enabled=true}){
   this.makeAudio=makeAudio;this.onStatus=onStatus;this.enabled=enabled;this.clips=new Map();
-  this.pending=[];this.active=null;this.generation=0;this.playAttempt=0;this.started=false;this.problem='';this.paused=false;
+  this.pending=[];this.waiting=[];this.loading=false;this.active=null;this.generation=0;this.playAttempt=0;this.started=false;this.problem='';this.paused=false;
  }
- status(){return {available:this.clips.size,enabled:this.enabled,playing:!!this.active&&this.started&&!this.paused,problem:this.problem};}
+ status(){return {available:this.clips.size,loading:this.loading,enabled:this.enabled,playing:!!this.active&&this.started&&!this.paused,problem:this.problem};}
  notify(){this.onStatus(this.status());}
- install(manifest){this.stop();this.clips=parseNarrationManifest(manifest);this.problem='';this.notify();}
+ beginLoad(){
+  if(this.loading)return;
+  this.stop();this.loading=true;this.notify();
+ }
+ install(manifest){
+  // A slow manifest must not discard a narration request made before it arrived.
+  // Scene transitions and mute still call stop(), which cancels deferred keys.
+  if(!this.loading)this.stop();
+  const requested=this.waiting;this.waiting=[];this.loading=false;
+  this.clips=parseNarrationManifest(manifest);this.problem='';
+  if(requested.length){
+   this.pending=requested.map(key=>this.clips.get(key)).filter(Boolean);
+   if(!this.pending.length)this.problem='Recording unavailable';
+  }
+  if(!this.active&&!this.paused&&this.pending.length)this.next();else this.notify();
+ }
  setEnabled(value){this.enabled=!!value;if(!this.enabled)this.stop();this.notify();}
  stop(){
-  this.generation++;this.playAttempt++;this.started=false;this.pending=[];this.paused=false;
+  this.generation++;this.playAttempt++;this.started=false;this.pending=[];this.waiting=[];this.paused=false;
   const active=this.active;this.active=null;
   if(active){active.onended=null;active.onerror=null;try{active.pause();active.currentTime=0;}catch{}}
   this.problem='';this.notify();
@@ -33,7 +48,11 @@ export class NarrationPlayer{
  }
  enqueue(keys,{force=false}={}){
   if(!this.enabled&&!force)return false;
-  const requested=Array.isArray(keys)?keys:[keys];
+  const requested=(Array.isArray(keys)?keys:[keys]).filter(key=>typeof key==='string'&&key.length>0);
+  if(this.loading){
+   const accepted=requested.slice(0,Math.max(0,16-this.waiting.length));
+   this.waiting.push(...accepted);this.notify();return accepted.length>0;
+  }
   const installed=requested.map(k=>this.clips.get(k)).filter(Boolean);
   if(!installed.length){this.problem='Recording unavailable';this.notify();return false;}
   // A bounded queue avoids uncontrolled backlog in a fast-changing arena.

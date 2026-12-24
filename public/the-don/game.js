@@ -13,9 +13,10 @@ const panels=['home','briefing','catalog','result'], hud=$('hud'),touch=$('touch
 const stage=$('stage'), radar=$('radar'), rc=radar.getContext('2d');
 const narration=new NarrationPlayer({enabled:narrationEnabled,makeAudio:file=>new Audio(new URL('./narration/'+file,import.meta.url)),onStatus:soundLabel});
 function soundLabel(status=narration.status()){
- const b=$('sound');b.textContent=!status.available?'Narration unavailable':status.enabled?(status.problem?'Narration needs attention':'Narration on'):'Narration off';
- b.title=status.problem||(!status.available?'Recorded audio has not been installed. Written dialogue is still available.':status.enabled?'Disable narration':'Enable narration');
- b.setAttribute('aria-pressed',String(status.enabled&&status.available>0));
+ const b=$('sound');b.textContent=status.loading?'Loading narration…':!status.available?'Narration unavailable':status.enabled?(status.problem?'Narration needs attention':'Narration on'):'Narration off';
+ b.title=status.loading?'Checking for installed recordings. Written dialogue remains available.':status.problem||(!status.available?'Recorded audio has not been installed. Written dialogue is still available.':status.enabled?'Disable narration':'Enable narration');
+ b.setAttribute('aria-busy',String(status.loading));
+ b.setAttribute('aria-pressed',String(status.enabled&&!status.loading&&status.available>0));
 }
 function stopAudio(){narration.stop()}
 function narrate(id,force=false,includeOpening=false){
@@ -24,6 +25,7 @@ function narrate(id,force=false,includeOpening=false){
  return queued;
 }
 async function loadNarration(){
+ narration.beginLoad();
  try{const r=await fetch(new URL('./narration/manifest.json',import.meta.url));if(r.ok){narration.install(await r.json());return}}catch{}
  narration.install(null);
 }
