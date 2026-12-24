@@ -144,3 +144,16 @@ test('Compton and Carter street markers match connected OSM source stations', ()
   assert.ok(newRows.every((r) => /,Identified only,/.test(r)));
   assert.doesNotMatch(inventory, /^stl-(obear_ave|i_64),/m);
 });
+
+test('Nights 4 and 5 use shared source corner nodes and distinguish closed background streets', () => {
+ const source = JSON.parse(readFileSync('docs/street-atlas/sources/stl-night45-osm-2026-12-23.json', 'utf8'));
+ const rows = readFileSync('docs/street-atlas/v25-stl-nights.csv', 'utf8').trim().split('\n').slice(1).map(line => line.split(','));
+ assert.equal(rows.length, 7);
+ for (const [space, , , cross, key, station, lat, lon, node, main, side] of rows) {
+   const route = source.routes.find(route => route.gameSpace === space);
+   const reference = N.NIGHTS.find(night => space.endsWith(String(night.id))).stages[0].streetReference;
+   assert.ok(Object.values(reference.marks).includes(+station), cross);
+   for (const way of [+main, +side]) assert.ok(route.osmWays.find(row => row.id === way).nodes.some(([id, x, y]) => id === +node && x === +lon && y === +lat), cross);
+   assert.equal(Boolean(key), cross !== 'North 7th Street' && cross !== 'Howard Street');
+ }
+});

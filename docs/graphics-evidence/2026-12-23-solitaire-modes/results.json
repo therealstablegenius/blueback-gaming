@@ -1,0 +1,149 @@
+[
+  {
+    "name": "desktop",
+    "viewport": {
+      "width": 1280,
+      "height": 720
+    },
+    "mobile": false,
+    "layout": {
+      "width": 1280,
+      "screen": 1280,
+      "board": 646,
+      "cards": 52,
+      "buttons": [
+        [
+          "New",
+          55.265625,
+          34
+        ],
+        [
+          "Undo",
+          61.96875,
+          34
+        ],
+        [
+          "Hint",
+          53.703125,
+          34
+        ],
+        [
+          "Draw 3",
+          72.234375,
+          34
+        ],
+        [
+          "Sound",
+          68.078125,
+          34
+        ]
+      ],
+      "reduced": true
+    },
+    "soloMoves": 1,
+    "soloStock": 21,
+    "soloWaste": 3,
+    "systemStockBefore": "Stock 24",
+    "systemActionSent": true,
+    "otherGameUnaffected": true,
+    "errors": []
+  },
+  {
+    "name": "mobile",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "mobile": true,
+    "layout": {
+      "width": 390,
+      "screen": 390,
+      "board": 734,
+      "cards": 52,
+      "buttons": [
+        [
+          "New",
+          45.171875,
+          34
+        ],
+        [
+          "Undo",
+          51.40625,
+          34
+        ],
+        [
+          "Hint",
+          43.71875,
+          34
+        ],
+        [
+          "Draw 3",
+          60.9375,
+          34
+        ],
+        [
+          "Sound",
+          57.078125,
+          34
+        ]
+      ],
+      "reduced": true
+    },
+    "soloMoves": 1,
+    "soloStock": 21,
+    "soloWaste": 3,
+    "systemStockBefore": "Stock 24",
+    "systemActionSent": true,
+    "otherGameUnaffected": true,
+    "errors": []
+  },
+  {
+    "name": "compact",
+    "viewport": {
+      "width": 320,
+      "height": 568
+    },
+    "mobile": true,
+    "layout": {
+      "width": 320,
+      "screen": 320,
+      "board": 441,
+      "cards": 52,
+      "buttons": [
+        [
+          "New",
+          45.171875,
+          34
+        ],
+        [
+          "Undo",
+          51.40625,
+          34
+        ],
+        [
+          "Hint",
+          43.71875,
+          34
+        ],
+        [
+          "Draw 3",
+          60.9375,
+          34
+        ],
+        [
+          "Sound",
+          57.078125,
+          34
+        ]
+      ],
+      "reduced": true
+    },
+    "soloMoves": 1,
+    "soloStock": 21,
+    "soloWaste": 3,
+    "systemStockBefore": "Stock 24",
+    "systemActionSent": true,
+    "otherGameUnaffected": true,
+    "errors": []
+  }
+]

@@ -53,9 +53,9 @@ export const EPISODE = Object.freeze({
 // in prospect-core.js (vine, indep); new points follow the same pattern.
 const P = {
   vine:       { lat: 39.091232, lon: -94.563359, label: '18th & Vine' },
-  prospect31: { lat: 39.072470, lon: -94.551600, label: 'Prospect Ave & E 31st St' },
-  virginia:   { lat: 39.106200, lon: -94.565800, label: 'Independence Ave & Virginia Ave' },
-  meyer:      { lat: 39.016900, lon: -94.551600, label: 'Prospect Ave & E Meyer Blvd' },
+  prospect31: { lat: 39.069866, lon: -94.552845, label: 'Prospect Ave & E 31st St' },
+  virginia:   { lat: 39.106867, lon: -94.565878, label: 'Independence Ave & Virginia Ave' },
+  meyer:      { lat: 39.007413, lon: -94.556416, label: 'Prospect Ave & E Meyer Blvd' },
   indep:      { lat: 39.106769, lon: -94.563426, label: 'Independence Ave & The Paseo' },
 };
 

@@ -1,0 +1,741 @@
+{
+ "off": {
+  "low": {
+   "same": true,
+   "before": {
+    "h": 3425161331,
+    "sum": 682488030,
+    "look": false
+   },
+   "after": {
+    "h": 3425161331,
+    "sum": 682488030,
+    "look": false
+   }
+  },
+  "kit off": {
+   "same": true,
+   "before": {
+    "h": 3358322245,
+    "sum": 608100312,
+    "look": false
+   },
+   "after": {
+    "h": 3358322245,
+    "sum": 608100312,
+    "look": false
+   }
+  },
+  "build fails": {
+   "same": true,
+   "before": {
+    "h": 3425161331,
+    "sum": 682488030,
+    "look": false
+   },
+   "after": {
+    "h": 3425161331,
+    "sum": 682488030,
+    "look": false
+   }
+  },
+  "fails at the end": {
+   "same": true,
+   "before": {
+    "h": 3425161331,
+    "sum": 682488030,
+    "look": false
+   },
+   "after": {
+    "h": 3425161331,
+    "sum": 682488030,
+    "look": false
+   }
+  },
+  "no Howard": {
+   "look": true,
+   "howard": false,
+   "captain": true,
+   "warnings": [
+    "after  Howard stays off his boat: test"
+   ]
+  }
+ },
+ "input": {
+  "keyboard": {
+   "metres": 20.1,
+   "turned": 0.275,
+   "steering": {
+    "wheel": -0.5179808032948886,
+    "rudder": 0.7799175776416994,
+    "push": 0.9713565698294264,
+    "hands": 1.2064148346750116e-8
+   },
+   "released": {
+    "wheel": -0.09622897593079666,
+    "rudder": 0.0715361159769991,
+    "push": -0.3095654878383045,
+    "hands": 5.409674985430826e-8
+   }
+  },
+  "touch": {
+   "metres": 22.3,
+   "turned": 0.32,
+   "steering": {
+    "wheel": -0.5180154175686102,
+    "rudder": 0.7799175776417007,
+    "push": 0.9570937030162642,
+    "hands": 3.161570316205307e-8
+   },
+   "released": {
+    "wheel": -0.09527122654176762,
+    "rudder": 0.07066966995541062,
+    "push": -0.39280182665183355,
+    "hands": 4.7800849824234063e-8
+   }
+  }
+ },
+ "play": {
+  "frames": 4500,
+  "samples": 450,
+  "firstDifference": -1,
+  "metres": 4299,
+  "costs": [
+   "Hit a wing dike — new props and a lower unit: −$3,800",
+   "Ran up on a sandbar — towed off: −$950",
+   "Hit a drift log — bent prop: −$1,900",
+   "Collided with a barge tow — hull repair: −$7,500",
+   "Water Patrol: wake in the Lexington no-wake zone: −$500"
+  ],
+  "howardFrames": 1500,
+  "sameRandomAfter": true
+ },
+ "people": {
+  "normal": {
+   "captain": {
+    "hands": 0.046,
+    "feet": 0,
+    "wheel": [
+     -0.8,
+     0.8
+    ],
+    "console": 0.037,
+    "seat": 0.566,
+    "floor": 0,
+    "head": [
+     -1.125,
+     1.09
+    ],
+    "hips": [
+     -0.059,
+     0.047
+    ],
+    "reach": 0,
+    "jump": 0.078
+   },
+   "howard": {
+    "hands": 0.058,
+    "feet": 0,
+    "wheel": [
+     -0.8,
+     0.8
+    ],
+    "console": 0.044,
+    "seat": 0.653,
+    "floor": 0,
+    "head": [
+     -1.27,
+     1.147
+    ],
+    "hips": [
+     -0.063,
+     0.064
+    ],
+    "reach": 0,
+    "jump": 0.09
+   }
+  },
+  "reduced motion": {
+   "captain": {
+    "hands": 0.046,
+    "feet": 0,
+    "wheel": [
+     -0.8,
+     0.8
+    ],
+    "console": 0.037,
+    "seat": 0.574,
+    "floor": 0,
+    "head": [
+     -1.075,
+     1.067
+    ],
+    "hips": [
+     -0.02,
+     0.02
+    ],
+    "reach": 0,
+    "jump": 0.029
+   },
+   "howard": {
+    "hands": 0.058,
+    "feet": 0,
+    "wheel": [
+     -0.8,
+     0.8
+    ],
+    "console": 0.044,
+    "seat": 0.653,
+    "floor": 0,
+    "head": [
+     -1.244,
+     1.141
+    ],
+    "hips": [
+     -0.02,
+     0.02
+    ],
+    "reach": 0,
+    "jump": 0.087
+   }
+  }
+ },
+ "problems": [],
+ "cost": {
+  "desktop": {
+   "before": {
+    "poses": {
+     "start": [
+      34,
+      58614
+     ],
+     "cruise": [
+      41,
+      87194
+     ],
+     "fast": [
+      38,
+      71976
+     ],
+     "turn": [
+      26,
+      75854
+     ],
+     "bank": [
+      42,
+      123284
+     ],
+     "helmbank": [
+      40,
+      113304
+     ],
+     "marina": [
+      41,
+      86770
+     ],
+     "bend": [
+      36,
+      95476
+     ],
+     "high": [
+      41,
+      87194
+     ],
+     "side": [
+      40,
+      76874
+     ],
+     "arch": [
+      35,
+      77482
+     ]
+    },
+    "mean": [
+     38,
+     86729
+    ],
+    "withHoward": [
+     51,
+     90564
+    ],
+    "kit": {
+     "buildMs": 709,
+     "triangles": {
+      "boat": 7849,
+      "captain": 2449,
+      "tow": 10320,
+      "towFar": 1140,
+      "log": 886,
+      "town": 5120
+     },
+     "season": "winter"
+    }
+   },
+   "after": {
+    "poses": {
+     "start": [
+      36,
+      64922
+     ],
+     "cruise": [
+      43,
+      93502
+     ],
+     "fast": [
+      39,
+      72464
+     ],
+     "turn": [
+      28,
+      82162
+     ],
+     "bank": [
+      44,
+      129592
+     ],
+     "helmbank": [
+      41,
+      113792
+     ],
+     "marina": [
+      43,
+      93078
+     ],
+     "bend": [
+      38,
+      101784
+     ],
+     "high": [
+      43,
+      93502
+     ],
+     "side": [
+      42,
+      83182
+     ],
+     "arch": [
+      37,
+      83790
+     ]
+    },
+    "mean": [
+     39,
+     91979
+    ],
+    "withHoward": [
+     58,
+     107096
+    ],
+    "kit": {
+     "buildMs": 641,
+     "triangles": {
+      "boat": 8521,
+      "captain": 4931,
+      "tow": 10320,
+      "towFar": 1140,
+      "log": 886,
+      "town": 5120,
+      "howard": 5136
+     },
+     "season": "winter"
+    }
+   }
+  },
+  "phone": {
+   "before": {
+    "poses": {
+     "start": [
+      31,
+      41281
+     ],
+     "cruise": [
+      40,
+      62071
+     ],
+     "fast": [
+      37,
+      46853
+     ],
+     "turn": [
+      25,
+      49312
+     ],
+     "bank": [
+      21,
+      47487
+     ],
+     "helmbank": [
+      22,
+      45070
+     ],
+     "marina": [
+      37,
+      52397
+     ],
+     "bend": [
+      28,
+      53562
+     ],
+     "high": [
+      39,
+      51751
+     ],
+     "side": [
+      21,
+      46532
+     ],
+     "arch": [
+      34,
+      51995
+     ]
+    },
+    "mean": [
+     30,
+     49846
+    ],
+    "withHoward": [
+     50,
+     65441
+    ],
+    "kit": {
+     "buildMs": 451,
+     "triangles": {
+      "boat": 7005,
+      "captain": 2449,
+      "tow": 10320,
+      "towFar": 1140,
+      "log": 231,
+      "town": 3458
+     },
+     "season": "winter"
+    }
+   },
+   "after": {
+    "poses": {
+     "start": [
+      33,
+      47037
+     ],
+     "cruise": [
+      42,
+      67827
+     ],
+     "fast": [
+      38,
+      47125
+     ],
+     "turn": [
+      27,
+      55068
+     ],
+     "bank": [
+      22,
+      50241
+     ],
+     "helmbank": [
+      23,
+      45342
+     ],
+     "marina": [
+      39,
+      58153
+     ],
+     "bend": [
+      30,
+      59318
+     ],
+     "high": [
+      41,
+      57507
+     ],
+     "side": [
+      22,
+      49286
+     ],
+     "arch": [
+      36,
+      57751
+     ]
+    },
+    "mean": [
+     32,
+     54060
+    ],
+    "withHoward": [
+     57,
+     81421
+    ],
+    "kit": {
+     "buildMs": 442,
+     "triangles": {
+      "boat": 7401,
+      "captain": 4931,
+      "tow": 10320,
+      "towFar": 1140,
+      "log": 231,
+      "town": 3458,
+      "howard": 5136
+     },
+     "season": "winter"
+    }
+   }
+  },
+  "low": {
+   "before": {
+    "poses": {
+     "start": [
+      104,
+      944828
+     ],
+     "cruise": [
+      119,
+      944972
+     ],
+     "fast": [
+      109,
+      943648
+     ],
+     "turn": [
+      41,
+      946314
+     ],
+     "bank": [
+      124,
+      945112
+     ],
+     "helmbank": [
+      114,
+      946476
+     ],
+     "marina": [
+      106,
+      947490
+     ],
+     "bend": [
+      115,
+      948482
+     ],
+     "high": [
+      123,
+      945084
+     ],
+     "side": [
+      127,
+      947888
+     ],
+     "arch": [
+      85,
+      948406
+     ]
+    },
+    "mean": [
+     106,
+     946245
+    ],
+    "withHoward": [
+     124,
+     945086
+    ],
+    "kit": null
+   },
+   "after": {
+    "poses": {
+     "start": [
+      104,
+      944828
+     ],
+     "cruise": [
+      119,
+      944972
+     ],
+     "fast": [
+      109,
+      943648
+     ],
+     "turn": [
+      41,
+      946314
+     ],
+     "bank": [
+      124,
+      945112
+     ],
+     "helmbank": [
+      114,
+      946476
+     ],
+     "marina": [
+      106,
+      947490
+     ],
+     "bend": [
+      115,
+      948482
+     ],
+     "high": [
+      123,
+      945084
+     ],
+     "side": [
+      127,
+      947888
+     ],
+     "arch": [
+      85,
+      948406
+     ]
+    },
+    "mean": [
+     106,
+     946245
+    ],
+    "withHoward": [
+     124,
+     945086
+    ],
+    "kit": null
+   }
+  }
+ },
+ "faces": {
+  "1280x720": {
+   "your captain, chase": {
+    "largest": {
+     "px": 8.1,
+     "metres": 24.4,
+     "turned": 0.85,
+     "look": 1.92,
+     "speed": 0
+    },
+    "ofLooksRound": "6/108"
+   },
+   "your captain, high": {
+    "largest": null,
+    "ofLooksRound": "0/108"
+   },
+   "your captain, helm": {
+    "largest": null,
+    "ofLooksRound": "0/108"
+   },
+   "Howard, chase, you at 0 m/s": {
+    "largest": {
+     "px": 1.2,
+     "metres": 164.1,
+     "turned": 0.96,
+     "gap": 134.2
+    },
+    "middle": 0.9,
+    "secondsFaceShows": 0.7,
+    "secondsOver20px": 0,
+    "secondsHeIsThere": 7.1
+   },
+   "Howard, chase, you at 20 m/s": {
+    "largest": null,
+    "middle": null,
+    "secondsFaceShows": 0,
+    "secondsOver20px": 0,
+    "secondsHeIsThere": 9.2
+   },
+   "Howard, high, you at 0 m/s": {
+    "largest": {
+     "px": 1.3,
+     "metres": 128.3,
+     "turned": 0.75,
+     "gap": 46.1
+    },
+    "middle": 1.2,
+    "secondsFaceShows": 3.8,
+    "secondsOver20px": 0,
+    "secondsHeIsThere": 7.1
+   },
+   "Howard, helm, you at 0 m/s": {
+    "largest": {
+     "px": 112.7,
+     "metres": 1.2,
+     "turned": 0.86,
+     "gap": 1.9
+    },
+    "middle": 1.9,
+    "secondsFaceShows": 6.4,
+    "secondsOver20px": 0.3,
+    "secondsHeIsThere": 7.1
+   },
+   "Howard, helm, you at 20 m/s": {
+    "largest": {
+     "px": 6.9,
+     "metres": 21.6,
+     "turned": 0.87,
+     "gap": 22.3
+    },
+    "middle": 3.2,
+    "secondsFaceShows": 9.2,
+    "secondsOver20px": 0,
+    "secondsHeIsThere": 9.2
+   }
+  },
+  "390x844": {
+   "your captain, chase": {
+    "largest": null,
+    "ofLooksRound": "0/108"
+   },
+   "your captain, high": {
+    "largest": null,
+    "ofLooksRound": "0/108"
+   },
+   "your captain, helm": {
+    "largest": null,
+    "ofLooksRound": "0/108"
+   },
+   "Howard, chase, you at 0 m/s": {
+    "largest": null,
+    "middle": null,
+    "secondsFaceShows": 0,
+    "secondsOver20px": 0,
+    "secondsHeIsThere": 7.1
+   },
+   "Howard, chase, you at 20 m/s": {
+    "largest": null,
+    "middle": null,
+    "secondsFaceShows": 0,
+    "secondsOver20px": 0,
+    "secondsHeIsThere": 9.2
+   },
+   "Howard, high, you at 0 m/s": {
+    "largest": {
+     "px": 1.6,
+     "metres": 115.5,
+     "turned": 0.84,
+     "gap": 31.6
+    },
+    "middle": 1.4,
+    "secondsFaceShows": 2.6,
+    "secondsOver20px": 0,
+    "secondsHeIsThere": 7.1
+   },
+   "Howard, helm, you at 0 m/s": {
+    "largest": {
+     "px": 132.1,
+     "metres": 1.2,
+     "turned": 0.86,
+     "gap": 1.9
+    },
+    "middle": 2.2,
+    "secondsFaceShows": 6.4,
+    "secondsOver20px": 0.3,
+    "secondsHeIsThere": 7.1
+   },
+   "Howard, helm, you at 20 m/s": {
+    "largest": {
+     "px": 8.1,
+     "metres": 21.6,
+     "turned": 0.87,
+     "gap": 22.3
+    },
+    "middle": 3.7,
+    "secondsFaceShows": 9.2,
+    "secondsOver20px": 0,
+    "secondsHeIsThere": 9.2
+   }
+  }
+ }
+}

@@ -3,6 +3,7 @@
  * Forward is +z. The hull is drawn to float where riverboat.js puts it: y = 0 here is 0.15 m above the river at rest, 0.55 m on plane.
  * Looks only: the game steers and collides with a point, not with this shape.
  */
+import { WHEEL } from './river-helmsman.js';
 const mix = (a, b, t) => a + (b - a) * t, clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
 export const HULL = Object.freeze({ aft: -6.2, bow: 6.95, sole: 0.55, keel: -0.62 });
 /** The hull's shape at z: half-widths and heights of the top edge, the chine (the hard corner near the waterline) and the keel. */
@@ -60,9 +61,9 @@ function outboard(S, C, x) {
   matte.pad(0.2, 0.2, 0.84, x, -0.66, z - 0.1, C.leg, 1, 8); matte.box(0.05, 0.3, 0.3, x, -1.0, z - 0.1, C.leg); for (let k = 0; k < 3; k++) { const a = k / 3 * Math.PI * 2, e = [x + Math.cos(a) * 0.2, -0.66 + Math.sin(a) * 0.2, z - 0.56]; metal.tri([x, -0.66, z - 0.52], [e[0] - Math.sin(a) * 0.1, e[1] + Math.cos(a) * 0.1, e[2] + 0.05], [e[0] + Math.sin(a) * 0.1, e[1] - Math.cos(a) * 0.1, e[2] - 0.05], C.steel); }
 }
 
-/** small: fewer triangles for phones. Returns a group of at most five meshes. */
+/** small: fewer triangles for phones. Returns a group of at most five meshes and the wheel (userData.wheel; turn it about z). */
 export function buildRiverBoat({ THREE, small = false, howard = false }) {
-  const S = { gloss: new Shape(), matte: new Shape(), metal: new Shape(), glass: new Shape(), lamp: new Shape() }, w = lin(0xf1f1ec);
+  const S = { gloss: new Shape(), matte: new Shape(), metal: new Shape(), glass: new Shape(), lamp: new Shape() }, helm = new Shape(), w = lin(0xf1f1ec);
   const C = howard ? { side: lin(0x08080a), stripe: lin(0x5a0b0b), trim: lin(0x17171a), bottom: lin(0x050506), deck: lin(0x121214), liner: lin(0x0b0b0d), sole: lin(0x19191c), cowl: lin(0x0a0a0c), accent: lin(0x7a1010), leg: lin(0x0a0a0b), steel: lin(0x55555a), seat: lin(0x3a0a0c), dark: lin(0x060607), roof: lin(0x0c0c0e) }
     : { side: lin(0x12305c), stripe: w, trim: lin(0xc9a04e), bottom: lin(0x2c3036), deck: w, liner: lin(0xdfe0dc), sole: lin(0xb9b6ac), cowl: lin(0xe9eaea), accent: lin(0x12305c), leg: lin(0xb9bdc2), steel: lin(0xd2d6da), seat: lin(0x9a6a43), dark: lin(0x14171c), roof: w };
   hull(S, C, small ? 16 : 30); for (const x of [-0.46, 0.46]) outboard(S, C, x);
@@ -70,7 +71,8 @@ export function buildRiverBoat({ THREE, small = false, howard = false }) {
   // the helm: console, dash with two screens, wheel, throttles, windshield
   gloss.box(1.3, 1.22, 1.25, 0, D, 1.5, C.deck, { topW: 0.92, topD: 0.8, tilt: 0.08 }); gloss.pad(1.24, 0.22, 0.75, 0, D + 1.24, 1.52, C.dark, 0.4, 8); matte.box(1.12, 0.44, 0.05, 0, D + 0.98, 1.0, C.dark, { tilt: 0.16 });
   for (const x of [-0.24, 0.24]) lamp.quad([x + 0.2, D + 1.05, 0.985], [x - 0.2, D + 1.05, 0.985], [x - 0.2, D + 1.35, 1.095], [x + 0.2, D + 1.35, 1.095], howard ? lin(0x4a0808) : lin(0x174f63));
-  { const c = [0, D + 0.98, 0.84], R = 0.2, n = small ? 10 : 16, q = (i) => { const a = i / n * Math.PI * 2; return [c[0] + Math.cos(a) * R, c[1] + Math.sin(a) * R * 0.86, c[2] + Math.sin(a) * R * 0.5]; }; for (let i = 0; i < n; i++) metal.pipe(q(i), q(i + 1), 0.014, C.steel, 5); for (const i of [0, n / 3 | 0, 2 * n / 3 | 0]) metal.pipe(c, q(i), 0.011, C.steel, 4); metal.pipe(c, [0, D + 0.98, 1.05], 0.03, C.steel, 6); }
+  { const R = 0.2, n = small ? 20 : 32, m = small ? 6 : 9, q = (i, r = R) => { const a = i / n * Math.PI * 2; return [Math.cos(a) * r, Math.sin(a) * r, 0]; }; helm.sheet(Array.from({ length: n + 1 }, (_, i) => Array.from({ length: m + 1 }, (_, j) => { const b = j / m * Math.PI * 2, p = q(i, R + Math.cos(b) * 0.014); p[2] = Math.sin(b) * 0.014; return p; })), C.steel); helm.pad(0.075, 0.075, 0.03, 0, 0, 0, C.dark, 1, 8); for (const a of [90, 210, 330]) helm.pipe([0, 0, 0], q(a / 360 * n), 0.011, C.steel, 4); metal.pipe([0, D + 0.98, 0.84], [0, D + 0.98, 1.05], 0.03, C.steel, 6); } // the wheel is its own part, round its own hub, so that it can turn
+  if (howard) matte.box(0.78, 0.1, 0.62, 0, D, 0.47, C.trim, { topW: 0.97, topD: 0.96 }); // a step at the wheel
   for (const x of [0.42, 0.5]) metal.pipe([x, D + 1.0, 0.98], [x, D + 1.2, 0.88], 0.016, C.steel, 5);
   { const P = [], n = 8; for (let i = 0; i <= n; i++) { const a = (i / n - 0.5) * 2, x = a * 0.6, z = 2.02 - a * a * 0.34; P.push([[x, D + 1.28, z], [x * 0.96, D + 1.86, z - 0.24]]); } glass.sheet(P, lin(0x9fb6c0)); for (let i = 0; i < n; i++) metal.pipe(P[i][1], P[i + 1][1], 0.012, C.steel, 4); }
   // leaning post, bow lounge, stern seat, hatches, cleats, bow rail
@@ -87,6 +89,8 @@ export function buildRiverBoat({ THREE, small = false, howard = false }) {
   { const s = station(6.0); lamp.pad(0.07, 0.07, 0.12, s.sheerW - 0.02, s.sheerY + 0.1, 6.0, howard ? [1.6, 0.05, 0.03] : [1.6, 0.05, 0.03], 1, 6); lamp.pad(0.07, 0.07, 0.12, -s.sheerW + 0.02, s.sheerY + 0.1, 6.0, howard ? [1.6, 0.05, 0.03] : [0.03, 1.3, 0.2], 1, 6); lamp.pad(0.08, 0.1, 0.08, 0, T + 0.46, 0.7, howard ? [1.8, 0.06, 0.03] : [1.5, 1.45, 1.3], 1, 6); }
   const g = new THREE.Group(), mats = { gloss: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.2, metalness: 0 }), matte: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.75 }), metal: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.22, metalness: 0.9 }), glass: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.05, transparent: true, opacity: 0.22, depthWrite: false, side: THREE.DoubleSide }), lamp: new THREE.MeshBasicMaterial({ vertexColors: true }) };
   let triangles = 0; for (const [k, s] of Object.entries(S)) { const geo = new THREE.BufferGeometry(); for (const [n, a] of [['position', s.p], ['normal', s.n], ['color', s.c]]) geo.setAttribute(n, new THREE.Float32BufferAttribute(a, 3)); const m = new THREE.Mesh(geo, mats[k]); m.name = `river-boat-${k}`; m.castShadow = k !== 'glass' && k !== 'lamp'; m.receiveShadow = k !== 'lamp'; g.add(m); triangles += s.p.length / 9; }
+  const wheel = new THREE.Mesh(new THREE.BufferGeometry(), mats.metal); for (const [n, a] of [['position', helm.p], ['normal', helm.n], ['color', helm.c]]) wheel.geometry.setAttribute(n, new THREE.Float32BufferAttribute(a, 3)); triangles += helm.p.length / 9; wheel.name = 'river-boat-wheel'; wheel.castShadow = wheel.receiveShadow = true;
+  const slant = new THREE.Group(); slant.position.set(0, D + WHEEL.y, WHEEL.z); slant.rotation.x = Math.atan2(WHEEL.up[2], WHEEL.up[1]); slant.add(wheel); g.add(slant); g.userData.wheel = wheel;
   g.userData.triangles = triangles; return g;
 }
 

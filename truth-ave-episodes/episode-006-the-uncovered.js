@@ -57,8 +57,8 @@ export const EPISODE = Object.freeze({
 
 // Real Kansas City points (lat/lon), all new this episode — none repeat Episodes 1–5.
 const P = {
-  grand14th: { lat: 39.097500, lon: -94.581000, label: 'Grand Blvd & W 14th St' },
-  walnut13th: { lat: 39.098600, lon: -94.583200, label: 'Walnut St & W 13th St' },
+  grand14th: { lat: 39.097159, lon: -94.581041, label: 'Grand Blvd & E 14th St' },
+  walnut13th: { lat: 39.098552, lon: -94.582132, label: 'Walnut St & E 13th St' },
   grandTruman: { lat: 39.088200, lon: -94.580800, label: 'Grand Blvd & E Truman Rd' },
   highland18th: { lat: 39.089300, lon: -94.562200, label: 'E 18th St & Highland Ave' },
   vine19th: { lat: 39.087800, lon: -94.562800, label: 'E 19th St & Vine St' },
