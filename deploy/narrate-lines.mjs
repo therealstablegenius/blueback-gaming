@@ -44,7 +44,7 @@ export function said() {
   return all;
 }
 /** How it's written and how it's said. */
-export const aloud = (t) => t.replace(/^[^\w\u201c"\u2018'(]+/, '').replace(/[\u201c\u201d"]/g, '').replace(/\s*\u2014\s*/g, ', ').replace(/\bKCMO\b/g, 'K C M O').replace(/\bKCPD\b/g, 'K C P D').replace(/\bI-(\d+)\b/g, 'I $1').replace(/\bmph\b/g, 'miles an hour').replace(/\bAFK\b/g, 'A F K').replace(/([^.!?\u2026,])$/, '$1!');
+export const aloud = (t) => t.replace(/\u25c0\s*\u25b6/g, 'left and right').replace(/\u25b2/g, 'the up arrow').replace(/\u25bc/g, 'the down arrow').replace(/\u25c0/g, 'left').replace(/\u25b6/g, 'right').replace(/^[^\w\u201c"\u2018'(]+/, '').replace(/[\u201c\u201d"]/g, '').replace(/\s*\u2014\s*/g, ', ').replace(/\bKCMO\b/g, 'K C M O').replace(/\bKCPD\b/g, 'K C P D').replace(/\bI-(\d+)\b/g, 'I $1').replace(/\bmph\b/g, 'miles an hour').replace(/\bAFK\b/g, 'A F K').replace(/([^.!?\u2026,])$/, '$1!');
 export async function plan() {
   const list = []; for (const [n, l] of said()) list.push({folder: 'said-voice', name: n, text: aloud(l.text), ...castOf(l.who), kbps: 40, hz: 24000});
   for (const [folder, mod, pick] of [['stl-voice', './stl-lines.mjs', (m) => m.files], ['heavell-voice', './heavell-lines.mjs', (m) => m.files], ['badly-voice', './badly-lines.mjs', (m) => m.files], ['queen-voice', './queen-lines.mjs', (m) => Object.fromEntries(Object.entries(m.lines).map(([k, t]) => [k, {text: t, ...CAST.ARRION}]))]]) for (const [n, l] of Object.entries(pick(await import(mod)))) list.push({folder, name: n, ...l});
