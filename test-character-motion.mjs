@@ -7,6 +7,9 @@ import { createMotion, readMotion, footAt, pace } from './dist-casino/casino-flo
 import { createFighter, createRider, punch } from './dist-casino/casino-floor/she-devil-men.js';
 import { buildRunner } from './dist-casino/casino-floor/truth-ave-humans.js';
 import { MOVES, HOWARD_MOVES } from './dist-casino/casino-floor/paseo-core.js';
+import { giveHands, SHAPES } from './dist-casino/casino-floor/kc3d/human-hands.js';
+import { GLTFLoader } from './dist-casino/casino-floor/gltf.js';
+import { gunzipSync } from 'node:zlib';
 import { makeVehicle } from './dist-casino/casino-floor/kc-vehicles.js';
 
 const file = () => JSON.parse(readFileSync('dist-casino/casino-floor/kc3d/human_motion.json', 'utf8')), motion = readMotion(file());
@@ -122,6 +125,10 @@ test('the jab reaches towards the other man at the hit, and comes back if the ro
   for (let i = 0; i < 30; i++) look.update(1 / 30, still); const guard = fist(); look.update(1 / 30, Object.freeze({ ...pose, t: m.wind })); const out = fist(); assert.ok(out > guard + .25, `${guard.toFixed(2)} to ${out.toFixed(2)}`);
   for (let i = 0; i < 20; i++) look.update(1 / 30, { ...still }); assert.ok(Math.abs(fist() - guard) < .06, 'back at the guard');
 });
+test('while one hand punches the other stays in front of his chin', () => {
+  for (const [act, m, arm] of [['jab', MOVES.jab, 0], ['hook', MOVES.hook, 1]]) { const { mesh, look } = boxer(), { head, arms } = mesh.userData.rig, ahead = () => world(arms[arm].elbow, -.27).z - world(head).z; for (let i = 0; i < 30; i++) look.update(1 / 30, still); const guard = ahead();
+    look.update(1 / 30, { ...still, act, wind: m.wind, recover: m.recover, t: m.wind }); assert.ok(ahead() > guard - .05, `${act}: ${guard.toFixed(2)} to ${ahead().toFixed(2)} ahead of the head`); }
+});
 test('feet hold the ground between steps', () => {
   const { mesh, look } = boxer(); let u = 0, was = null, held = 0;
   for (let i = 0; i < 240; i++) { if (i > 60) u += 2.4 / 60 * (i < 150 ? 1 : 0); mesh.position.z = u; look.update(1 / 60, { ...still, along: u }); const now = look.feet.map((f, k) => ({ on: f.t >= 1, z: world(mesh.userData.rig.legs[k].ankle).z }));
@@ -156,4 +163,42 @@ test('on the motorcycle his hips stay on the saddle, feet on the pegs and hands 
 test('the shared seat pose is not part of this: only She Devil and Paseo use it, and both keep it as it was', () => {
   const men = readFileSync('axiom0-casino/floor/she-devil-men.js', 'utf8'); assert.doesNotMatch(men, /kc-vehicles/); assert.doesNotMatch(men, /Math\.random\(/);
   const users = readdirSync('axiom0-casino/floor').filter((f) => f.endsWith('.js') && /import \{[^}]*\bseated\b[^}]*\} from '\.\/kc-vehicles\.js'/.test(readFileSync('axiom0-casino/floor/' + f, 'utf8'))).sort(); assert.deepEqual(users, ['paseo.js', 'she-devil.js']);
+});
+
+/* Hand shapes (kc3d/human-hands.js): worked out from the body files, used only where a game asks. */
+async function handed(id, jacket = true) {
+  globalThis.self ||= globalThis; const b = gunzipSync(readFileSync(`dist-casino/casino-floor/kc3d/human_${id}.glb.gz`)), { scene } = await new GLTFLoader().parseAsync(b.buffer.slice(b.byteOffset, b.byteOffset + b.byteLength), ''); scene.updateMatrixWorld(true);
+  const human = new THREE.Group(), skins = [], shirts = []; scene.traverse((o) => { if (!o.isSkinnedMesh) return; o.name = o.name.replace('_lod', '_'); if (/_skin_/.test(o.name)) skins.push(o); else if (/_top_/.test(o.name)) shirts.push(o); else if (/_jacket_/.test(o.name) && !jacket) o.name = 'off'; }); const shirt = shirts.map((m) => m.geometry); human.add(scene); const bone = (n) => skins[0].skeleton.bones.find((x) => x.name === n), before = skins.map((m) => ({ geo: m.geometry, pos: m.geometry.attributes.position.array.slice(), index: m.geometry.index.array.slice(), shapes: m.geometry.morphAttributes.position?.length || 0 }));
+  const rig = human.userData.rig = { hands: [bone('handR'), bone('handL')], arms: [{ sh: bone('upperArmR') }, { sh: bone('upperArmL') }], face: skins[0] }; return { human, rig, skins, shirts, shirt, before, shapes: giveHands(human) };
+}
+const BODIES = ['marcus', 'strong', 'marcus_phone', 'strong_phone'];
+/** Hand points in metres from the wrist, x towards the palm, with one shape fully on. */
+function handPoints(m, s, name) {
+  const g = m.geometry, b = m.skeleton.bones.findIndex((x) => x.name === 'hand' + s), w = new THREE.Vector3().setFromMatrixPosition(m.skeleton.bones[b].matrixWorld), k = name && m.morphTargetDictionary[name + s], at = g.attributes, out = [];
+  for (let i = 0; i < at.position.count; i++) { let q = 0; for (let c = 0; c < 4; c++) if (at.skinIndex.getComponent(i, c) === b) q += at.skinWeight.getComponent(i, c); if (q <= .5) continue; const p = new THREE.Vector3().fromBufferAttribute(at.position, i), n = new THREE.Vector3().fromBufferAttribute(at.normal, i); if (name) { p.add(new THREE.Vector3().fromBufferAttribute(g.morphAttributes.position[k], i)); n.add(new THREE.Vector3().fromBufferAttribute(g.morphAttributes.normal[k], i)); } p.sub(w); if (s === 'L') { p.x *= -1; n.x *= -1; } out.push({ p, n }); }
+  return out;
+}
+test('a fist closes the fingers into the palm, a grip leaves room for a handlebar, and no shape is the plain hand', async () => {
+  for (const id of BODIES) { const { skins, shapes } = await handed(id); assert.ok(shapes, id);
+    for (const m of skins) for (const s of 'LR') { const rest = handPoints(m, s), fist = handPoints(m, s, 'fist'), grip = handPoints(m, s, 'grip'), long = (h) => -Math.min(...h.map((v) => v.p.y)), tips = rest.map((v, i) => (v.p.y < -.145 ? i : -1)).filter((i) => i >= 0), mean = (h, a) => tips.reduce((t, i) => t + h[i].p[a], 0) / tips.length;
+      assert.ok(m.morphTargetInfluences.every((v) => v === 0), 'relaxed until asked'); assert.ok(long(rest) > .16 && long(fist) < .135 && long(grip) < .15, `${m.name} ${s}: ${long(rest).toFixed(3)}, fist ${long(fist).toFixed(3)}, grip ${long(grip).toFixed(3)}`);
+      assert.ok(mean(fist, 'y') > mean(rest, 'y') + .055 && mean(grip, 'y') > mean(rest, 'y') + .035, 'finger ends come up'); assert.ok(mean(grip, 'x') > mean(fist, 'x'), 'a grip stays more open than a fist');
+      for (const h of [fist, grip]) h.forEach((v, i) => { assert.ok(Math.abs(v.n.length() - rest[i].n.length()) < .02, 'surface directions keep their length'); assert.ok(v.p.length() < .2); }); } }
+});
+test('both hands close alike', async () => {
+  for (const id of BODIES) { const { skins } = await handed(id); for (const m of skins) for (const n of ['fist', 'grip']) { const box = 'LR'.split('').map((s) => new THREE.Box3().setFromPoints(handPoints(m, s, n).map((v) => v.p))); assert.ok(box[0].min.distanceTo(box[1].min) < .004 && box[0].max.distanceTo(box[1].max) < .004, `${m.name} ${n}`); } }
+});
+test('the shared body is not touched: same vertices, blink and smile kept in place, only the skin and shirt under a jacket left out', async () => {
+  for (const id of BODIES) { const { human, rig, skins, shirts, shirt, before, shapes } = await handed(id);
+    skins.forEach((m, i) => { const b = before[i]; assert.notEqual(m.geometry, b.geo); assert.deepEqual(b.geo.attributes.position.array, b.pos); assert.deepEqual(b.geo.index.array, b.index); for (const k of Object.keys(b.geo.attributes)) assert.equal(m.geometry.attributes[k], b.geo.attributes[k], 'shared, not copied');
+      assert.equal(b.geo.morphAttributes.position?.length || 0, b.shapes); for (let k = 0; k < b.shapes; k++) assert.equal(m.geometry.morphAttributes.position[k], b.geo.morphAttributes.position[k]); assert.equal(m.morphTargetInfluences.length, b.shapes + SHAPES.length); const cut = 1 - m.geometry.index.count / b.index.length; assert.ok(cut > 0 && cut < .2, `${m.name} left out ${cut.toFixed(3)}`); });
+    if (before[0].shapes) assert.equal(skins[0].morphTargetDictionary.blink, 0); else assert.equal(rig.face, null, 'blinking must not move a hand');
+    // nothing is left out near the open collar, on the neck, the head or the hands
+    for (const m of [...skins, ...shirts]) { const p = m.geometry.attributes.position, used = new Set(m.geometry.index.array), old = new Set((before[skins.indexOf(m)]?.geo || shirt[shirts.indexOf(m)]).index.array); for (const i of old) if (!used.has(i)) assert.ok(Math.abs(p.getX(i)) > .04 && p.getY(i) > 1.1 && p.getY(i) < 1.62, `${m.name} ${p.getX(i).toFixed(3)} ${p.getY(i).toFixed(3)}`); }
+    const plain = await handed(id, false); plain.skins.forEach((m, i) => assert.equal(m.geometry.index, plain.before[i].geo.index, 'no jacket: all skin stays')); plain.shirts.forEach((m, i) => assert.equal(m.geometry, plain.shirt[i], 'no jacket: the shirt is untouched'));
+    shapes.set(1, { fist: 1 }); assert.equal(skins[0].morphTargetInfluences[skins[0].morphTargetDictionary.fistL], 1); assert.equal(skins[0].morphTargetInfluences[skins[0].morphTargetDictionary.fistR], 0); assert.equal(giveHands(human), shapes, 'asked twice, made once'); }
+});
+test('only She Devil asks for hand shapes, and a figure without them is left alone', () => {
+  const dir = 'axiom0-casino/floor/', files = readdirSync(dir, { recursive: true }).filter((f) => /\.(js|html)$/.test(f) && !/three/.test(f) && readFileSync(dir + f, 'utf8').includes('human-hands')).sort(); assert.deepEqual(files, ['she-devil-men.js']);
+  assert.equal(giveHands(buildRunner('marcus')), null); assert.equal(giveHands(new THREE.Group()), null);
 });

@@ -39,7 +39,7 @@ Draw calls and triangles are the same as main in every measured frame, except th
 ## What still looks fake
 
 - **Hands do not close.** They lie palm down on the grips, because the hands have no finger bones. Close up, the fingers are open and the wrists sit slightly behind the bar.
-- Close up, a patch of skin about the size of a coin shows through the shirt at his left shoulder when his arms reach forward. It cannot be made out from the normal camera.
+- Close up, a patch of skin about the size of a coin shows through the shirt at his left shoulder when his arms reach forward. It cannot be made out from the normal camera. (Correction, later the same day: it can, in day fights. Fixed in the [hands round](../2026-12-23-hands/README.md).)
 - At a standstill he keeps both feet on the pegs; nobody holds the motorcycle up.
 - The night outline is a small help. His trousers are still dark on a dark road, most of all on the motorcycle, away from the street lamps.
 - **The car, truck and plane look almost the same in normal play:** the camera is behind them and the windows are dark. The change there is that no legs hang out underneath.
