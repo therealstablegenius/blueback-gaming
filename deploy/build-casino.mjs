@@ -1,4 +1,5 @@
 import {stamp} from './stamp.mjs';
+import {refuseBrokenBuild} from './check-modules.mjs';
 import {writePolicies} from './policies.mjs';
 import {buildEngine} from './build-engine.mjs';
 import {writeStorePages} from './store-pages.mjs';
@@ -152,6 +153,7 @@ export function buildCasino(out=join(repo,'dist-casino')) {
   addNarrator(out); addRadio(out); // after the store editions, which carry no YouTube
   writePolicies(repo,out); // /privacy/<game>: one privacy policy per game
   stamp(repo,out);
+  refuseBrokenBuild(repo,out); // last: deletes the build and throws if any game code in it cannot load
   return {out,preservedOpening};
 }
 if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
