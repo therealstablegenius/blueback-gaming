@@ -148,5 +148,32 @@ Measured maximum local head-surface vertex displacement for The Don at full expr
 
 Run `node --test the-don-tests/*.test.mjs` and `python the-don-tests/skin-morph-browser.py` against the locally served static build using THE_DON_VIEWPORT / THE_DON_MODE per case, optionally CHROMIUM_EXECUTABLE and THE_DON_CONSTRAINED_BROWSER=1. An initial browser attempt could not connect to a server in a separate command session; all four retries succeeded with server and browser in the same session. The harness uses low-quality mode and capped scheduling on the constrained renderer; this is not a GPU/frame-rate benchmark. The four cases do not complete full chapters or test physical devices/controllers. No recorded speech/lip-sync, real-device profiling, production build or deployment was performed. Next priority: cohesive skin/feature transitions and clothed deformation with an approved higher-detail original reference workflow; verify hand and cloth motion and physical mobile performance before a release.
 
+## Continuous weighted clothing — 2026-12-24
+
+The previous hero outfits used separate taper cylinders and spherical knee/elbow joints, producing rigid, toy-like segment breaks even when the gait articulated correctly. Both The Don and the coalition partner now have four closed, original PBR garment meshes (two sleeves and two trousers) with smooth normalized two-bone weights around each joint. The existing hip, knee, shoulder and elbow pivots directly drive the garments; they do not change any animation timing, world position or movement logic. The sleeve color blends from the original cloth to the original forearm color, the ring topology includes subtle authored fold relief, and each cuff follows the same wrist or ankle. Civilian rigs keep the original lighter geometry. The renderer disposes the new skeleton GPU resources whenever it replaces a world. This is weighted limb clothing, not physical cloth simulation, cloth textures, a photoreal body scan, or a unified full-body character mesh.
+
+Measured in Three.js r170 against the actual isolated parent ab037b0b:
+
+| Geometry measure | Parent | Revised |
+|---|---:|---:|
+| Don rig mesh objects (including all equipment and face parts) | 69 | 59 |
+| Partner rig mesh objects | 54 | 44 |
+| Continuous weighted garment meshes per hero | 0 | 4 |
+| Weighted garment vertices per hero | 0 | 768 |
+| Mixed-weight fabric vertices per sleeve / trouser | 0 / 0 | 96 / 80 |
+
+The fixed flex fixture (hip .50 rad, knee .76 rad, shoulder -.31 rad, elbow -.53 rad) measured maximum displacement among mixed-weight vertices of .400 (trouser) and .183 (sleeve) local arena units in each role. The cuff center-to-joint distance stayed below 0.00001 world units before and after translation/rotation; all 48 garment rings per hero retained nonzero cross-sections, and the indexed cloth was closed. Mesh object counts are not measured frame rates or likeness scores.
+
+**Actual verification:** 35/35 Node regression groups passed (33 prior and two new garment groups, which exercise both role rigs: normalized weights, closed topology, finite normals, continuous bending under an 80-update gait, attachment to moving joints, civilian scope and unchanged simulation transforms). Both changed JavaScript files passed syntax checks, and the new Python harness compiled. Four actual local Chromium 158.0.8127.0 software-WebGL sessions passed against a static fixture with the pinned Three.js r170 and the branch-pinned shared input module. Each launched Episode 1, rendered both weighted characters, used keyboard or CDP touch movement, measured moving knee flex, paused, inspected The Don, checked that score/progress and actor coordinates were preserved, resumed and settled. No uncaught page or WebGL/shader errors were captured. Desktop-alongside and mobile-as-Don paused screenshots were visually reviewed.
+
+| Viewport / role | Player X travel | Moving knee flex | Settled pace |
+|---|---:|---:|---:|
+| 1366×768 desktop / alongside | .766 | .263 rad | .056 |
+| 1366×768 desktop / as Don | .934 | .322 rad | .059 |
+| 390×844 touch-emulated mobile / alongside | .600 | .303 rad | .055 |
+| 390×844 touch-emulated mobile / as Don | .666 | .236 rad | .057 |
+
+Reproduce using `node --test the-don-tests/*.test.mjs` and `python the-don-tests/garment-browser.py` with THE_DON_BASE_URL, THE_DON_VIEWPORT (desktop/mobile), THE_DON_MODE (ally/don), optionally CHROMIUM_EXECUTABLE, THE_DON_CONSTRAINED_BROWSER=1 and THE_DON_SCREENSHOT_DIR. The constrained fixture capped frame scheduling and used low-quality software rendering; this is not a real-device performance benchmark. Full nine-episode browser playthroughs, physical mobile/controller hardware, high-quality shadows/GPU performance, recorded speech and production build remain unverified. Next priority: cohesive original head/neck/torso transitions and hands, higher-detail approved likeness/material pipeline, followed by approved voice and actual viseme alignment when audio is available. No changes to campaign, historical/fictional dialogue, geography, other games, or deployment.
+
 ## Credits and boundaries
 Original Howard Rice Media / Blueback Gaming story and implementation. See campaign.js for factual biographical source links and separately labeled fictional dialogue. The titular public figure is not represented as actually having served in this fictional conflict. Enemies are machines in imaginary arenas. Existing games, backend and payment systems remain untouched.

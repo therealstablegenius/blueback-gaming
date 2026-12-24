@@ -1,8 +1,9 @@
 // Original stylized geometry authored for THE DON. No scan, third-party likeness or voice asset.
-// A transform hierarchy (not a skinned mesh) with physically based surface parameters.
+// Articulated transform hierarchy with original PBR materials and weighted hero garments.
 import * as T from '../casino-floor/three.module.js';
 const mat=(color,roughness=.8,metalness=0)=>new T.MeshStandardMaterial({color,roughness,metalness});
 const group=(parent,x=0,y=0,z=0)=>{const g=new T.Group();g.position.set(x,y,z);parent.add(g);return g};
+const pivot=(parent,x,y,z,weighted)=>{const g=weighted?new T.Bone():new T.Group();g.position.set(x,y,z);parent.add(g);return g};
 const mesh=(parent,geo,m,x=0,y=0,z=0)=>{const o=new T.Mesh(geo,m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o};
 const ell=(parent,m,x,y,z,a,b,c,segments=16)=>{const o=mesh(parent,new T.SphereGeometry(1,segments,12),m,x,y,z);o.scale.set(a,b,c);return o};
 const block=(parent,m,x,y,z,a,b,c)=>mesh(parent,new T.BoxGeometry(a,b,c),m,x,y,z);
@@ -55,6 +56,51 @@ function sculptHead(parent,skin,don,civilian){
     geo.computeBoundingBox();geo.computeBoundingSphere();
   }
   return mesh(parent,geo,skin,0,.02,0);
+}
+// A single indexed, weighted garment spans each joint. The existing gameplay
+// joint pivots are the bones, not a second animation system. Extra joint rings
+// distribute the bend over fabric instead of exposing a rigid ball and seam.
+// Each ring is [distance down the limb, radius X, radius Z]; the slight asymmetric
+// surface relief is authored cloth geometry, not texture sampling or cloth physics.
+const TROUSER_RINGS=Object.freeze([[0,.149,.151],[.12,.151,.149],[.28,.137,.139],[.36,.132,.135],[.405,.128,.132],[.46,.134,.14],[.515,.124,.132],[.56,.124,.125],[.68,.115,.118],[.79,.108,.11],[.85,.105,.108]]);
+const SLEEVE_RINGS=Object.freeze([[-.085,.04,.05],[-.035,.11,.117],[.03,.132,.134],[.12,.119,.121],[.25,.109,.112],[.30,.106,.109],[.33,.103,.105],[.36,.107,.109],[.39,.101,.104],[.42,.098,.100],[.52,.093,.096],[.64,.088,.090],[.69,.086,.088]]);
+function weightedGarment(parent,upper,lower,rings,joint,blend,base,lowerColor,name){
+  const count=16,positions=[],indices=[],skinIndices=[],skinWeights=[],colors=[];
+  for(const [distance,rx,rz] of rings){
+    const t=Math.max(0,Math.min(1,(distance-joint+blend)/(2*blend))),weight=t*t*(3-2*t);
+    for(let i=0;i<count;i++){
+      const a=2*Math.PI*i/count;
+      const fold=1+.024*Math.cos(3*a+distance*18)*Math.sin(Math.PI*t);
+      positions.push(rx*Math.cos(a)*fold,-distance,rz*Math.sin(a)*fold);
+      skinIndices.push(0,1,0,0);skinWeights.push(1-weight,weight,0,0);
+      if(lowerColor){
+        const color=base.color.clone().lerp(lowerColor,weight);
+        colors.push(color.r,color.g,color.b);
+      }
+    }
+  }
+  for(let row=0;row<rings.length-1;row++)for(let i=0;i<count;i++){
+    const a=row*count+i,b=row*count+(i+1)%count,c=a+count,d=b+count;
+    indices.push(a,b,c,b,d,c);
+  }
+  // Close the cuff and upper end without extra disconnected mesh parts.
+  const end=(rings.length-1)*count;
+  for(let i=1;i<count-1;i++){indices.push(0,i+1,i,end,end+i,end+i+1)}
+  const geo=new T.BufferGeometry();
+  geo.setAttribute('position',new T.Float32BufferAttribute(positions,3));
+  geo.setAttribute('skinIndex',new T.Uint16BufferAttribute(skinIndices,4));
+  geo.setAttribute('skinWeight',new T.Float32BufferAttribute(skinWeights,4));
+  geo.setIndex(indices);geo.computeVertexNormals();
+  let material=base;
+  if(lowerColor){
+    geo.setAttribute('color',new T.Float32BufferAttribute(colors,3));
+    material=base.clone();material.color.setHex(0xffffff);material.vertexColors=true;
+  }
+  const garment=new T.SkinnedMesh(geo,material);
+  garment.name=name;garment.position.copy(upper.position);garment.castShadow=garment.receiveShadow=true;
+  // Only four garment meshes per hero; do not cull from a stale rest-pose AABB.
+  garment.frustumCulled=false;parent.add(garment);
+  return {garment,bones:[upper,lower]};
 }
 export function buildCharacterRig(don=false,civilian=false){
   const root=new T.Group(),body=group(root),chest=group(body,0,1.0,0);
@@ -113,22 +159,26 @@ export function buildCharacterRig(don=false,civilian=false){
     }
   }else if(!civilian){ell(head,armor,0,.225,-.04,.295,.17,.253);ell(head,armor,0,.175,.127,.28,.042,.18)}
   else ell(head,hair,0,.239,-.052,.281,.15,.23);
-  const legs=[],arms=[];
+  const legs=[],arms=[],garments=[];
   for(const side of [-1,1]){
-    const hip=group(body,side*.205,1,0);
-    taper(hip,pants,0,-.23,0,.151,.127,.46);
-    const knee=group(hip,0,-.46,0);
-    ell(knee,pants,0,0,0,.133,.13,.138);
-    taper(knee,pants,0,-.19,0,.123,.108,.38);
+    const hip=pivot(body,side*.205,1,0,!civilian);
+    const knee=pivot(hip,0,-.46,0,!civilian);
+    if(civilian){
+      taper(hip,pants,0,-.23,0,.151,.127,.46);
+      ell(knee,pants,0,0,0,.133,.13,.138);
+      taper(knee,pants,0,-.19,0,.123,.108,.38);
+    }else garments.push(weightedGarment(body,hip,knee,TROUSER_RINGS,.46,.12,pants,null,'trouser'));
     const ankle=group(knee,0,-.39,0);
     const shoe=ell(ankle,boot,0,-.06,.063,.142,.092,.231);shoe.scale.y=.08;
     legs.push({hip,knee,ankle});
-    const shoulder=group(chest,side*.42,.72,0);
-    ell(shoulder,cloth,0,-.045,0,.132,.143,.134);
-    taper(shoulder,cloth,0,-.18,0,.118,.105,.36);
-    const elbow=group(shoulder,0,-.36,0);
-    ell(elbow,cloth,0,0,0,.104,.105,.105);
-    taper(elbow,armor,0,-.165,0,.092,.087,.33);
+    const shoulder=pivot(chest,side*.42,.72,0,!civilian);
+    const elbow=pivot(shoulder,0,-.36,0,!civilian);
+    if(civilian){
+      ell(shoulder,cloth,0,-.045,0,.132,.143,.134);
+      taper(shoulder,cloth,0,-.18,0,.118,.105,.36);
+      ell(elbow,cloth,0,0,0,.104,.105,.105);
+      taper(elbow,armor,0,-.165,0,.092,.087,.33);
+    }else garments.push(weightedGarment(chest,shoulder,elbow,SLEEVE_RINGS,.36,.11,cloth,armor.color,'sleeve'));
     const wrist=group(elbow,0,-.33,0);
     ell(wrist,skin,0,-.073,.009,.095,.136,.075);
     ell(wrist,skin,side*-.065,-.047,.047,.038,.072,.041);
@@ -140,7 +190,10 @@ export function buildCharacterRig(don=false,civilian=false){
     block(tool,mat(0x343e40,.38,.65),0,0,.12,.16,.17,.46);
     block(tool,new T.MeshStandardMaterial({color:0x6bdde6,emissive:0x3baabb,emissiveIntensity:1}),0,0,.36,.08,.08,.06);
   }
-  root.userData={don,civilian,body,chest,head,headSkin,eyes,brows,jaw,mouth,upperLip,lowerLip,corners,expression:{...MOODS.neutral},mood:'neutral',legs,arms,phase:0,clock:0,pace:0,hurt:0,placed:false,lastX:0,lastZ:0};
+  // Bind after the full, scaled hierarchy is placed in its rest pose.
+  root.updateMatrixWorld(true);
+  for(const {garment,bones} of garments)garment.bind(new T.Skeleton(bones));
+  root.userData={don,civilian,body,chest,head,headSkin,garments:garments.map(g=>g.garment),eyes,brows,jaw,mouth,upperLip,lowerLip,corners,expression:{...MOODS.neutral},mood:'neutral',legs,arms,phase:0,clock:0,pace:0,hurt:0,placed:false,lastX:0,lastZ:0};
   return root;
 }
 // Authored silent expressions for fictional dialogue, not voice imitation or measured lip-sync.
@@ -217,6 +270,6 @@ export function updateCharacterRig(root,p,dt,instant=false,checkIn=null,dialogue
 }
 export function rigSnapshot(root){
   const u=root.userData;
-  return {don:u.don,pace:+u.pace.toFixed(3),heading:+root.rotation.y.toFixed(3),hips:u.legs.map(l=>+l.hip.rotation.x.toFixed(3)),knees:u.legs.map(l=>+l.knee.rotation.x.toFixed(3)),elbows:u.arms.map(a=>+a.elbow.rotation.x.toFixed(3)),blink:+u.eyes[0].opening.scale.y.toFixed(3),hurt:+u.hurt.toFixed(3),checkIn:!!u.checkIn,mood:u.mood,skinPose:u.headSkin.morphTargetInfluences?Object.fromEntries(SKIN_POSES.map((name,i)=>[name,+u.headSkin.morphTargetInfluences[i].toFixed(4)])):null,expression:{browY:+u.brows[0].position.y.toFixed(4),browTilt:+u.brows[0].rotation.z.toFixed(4),mouthWidth:+u.upperLip.scale.x.toFixed(4),cornerY:+u.corners[0].position.y.toFixed(4)},headPitch:+u.head.rotation.x.toFixed(3)};
+  return {don:u.don,garmentMeshes:u.garments.length,garmentVertices:u.garments.reduce((sum,g)=>sum+g.geometry.attributes.position.count,0),pace:+u.pace.toFixed(3),heading:+root.rotation.y.toFixed(3),hips:u.legs.map(l=>+l.hip.rotation.x.toFixed(3)),knees:u.legs.map(l=>+l.knee.rotation.x.toFixed(3)),elbows:u.arms.map(a=>+a.elbow.rotation.x.toFixed(3)),blink:+u.eyes[0].opening.scale.y.toFixed(3),hurt:+u.hurt.toFixed(3),checkIn:!!u.checkIn,mood:u.mood,skinPose:u.headSkin.morphTargetInfluences?Object.fromEntries(SKIN_POSES.map((name,i)=>[name,+u.headSkin.morphTargetInfluences[i].toFixed(4)])):null,expression:{browY:+u.brows[0].position.y.toFixed(4),browTilt:+u.brows[0].rotation.z.toFixed(4),mouthWidth:+u.upperLip.scale.x.toFixed(4),cornerY:+u.corners[0].position.y.toFixed(4)},headPitch:+u.head.rotation.x.toFixed(3)};
 }
 
