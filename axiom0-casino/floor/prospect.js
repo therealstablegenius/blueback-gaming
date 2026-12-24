@@ -290,14 +290,22 @@ $('pr-join').addEventListener('click', () => { const c = $('pr-code').value.trim
 $('pr-say').addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.value.trim()) { send({ t: 'crew-say', text: e.target.value.trim().slice(0, 140) }); toast(`You: ${e.target.value.trim()}`, 2500); e.target.value = ''; } });
 
 /* ---------------- TVs: MF DOOM, the live picture on the screen you're looking at ---------------- */
+// The fallback title cards are static for a channel and power state. Reuse
+// their canvas pixels until the content changes instead of repainting and
+// flagging a texture upload every 80 ms. Keep the live video path independent.
+const prospectTVPaint = new WeakMap();
 function paintProspectTV(tv, on) {
-  const c = tv.canvas, x = c.getContext('2d'), w = c.width, h = c.height, v = TV_VIDEOS[tv.v % TV_VIDEOS.length], doom = v.artist === 'MF DOOM', cx = w / 2;
+  const c = tv.canvas, w = c.width, h = c.height, texture = tv.tex;
+  const previous = prospectTVPaint.get(tv);
+  if (previous?.canvas === c && previous.texture === texture && previous.w === w && previous.h === h && previous.channel === tv.v && previous.on === on) return;
+  const x = c.getContext('2d'), v = TV_VIDEOS[tv.v % TV_VIDEOS.length], doom = v.artist === 'MF DOOM', cx = w / 2;
   const gr = x.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#0b0b10'); gr.addColorStop(1, doom ? '#1b1206' : '#06121b'); x.fillStyle = gr; x.fillRect(0, 0, w, h);
   if (doom) { const cy = h * 0.38, r = h * 0.2; x.fillStyle = '#9ca3af'; x.beginPath(); x.ellipse(cx, cy, r * 0.8, r, 0, 0, Math.PI * 2); x.fill(); x.fillStyle = '#111'; x.fillRect(cx - r * 0.55, cy - r * 0.25, r * 0.42, r * 0.14); x.fillRect(cx + r * 0.13, cy - r * 0.25, r * 0.42, r * 0.14); x.fillRect(cx - r * 0.35, cy + r * 0.35, r * 0.7, r * 0.1); }
   else { const cy = h * 0.38, r = h * 0.22; x.fillStyle = '#1f2937'; x.fillRect(cx - r * 1.5, cy - r * 0.9, r * 3, r * 1.8); x.fillStyle = '#0b0b0e'; x.beginPath(); x.arc(cx - r * 0.35, cy, r * 0.72, 0, Math.PI * 2); x.fill(); x.strokeStyle = '#374151'; for (let k = 2; k < 7; k++) { x.beginPath(); x.arc(cx - r * 0.35, cy, r * 0.1 * k, 0, Math.PI * 2); x.stroke(); } x.fillStyle = '#d4a54a'; x.beginPath(); x.arc(cx - r * 0.35, cy, r * 0.18, 0, Math.PI * 2); x.fill(); x.strokeStyle = '#d1d5db'; x.lineWidth = 4; x.beginPath(); x.moveTo(cx + r * 1.15, cy - r * 0.7); x.lineTo(cx + r * 0.9, cy + r * 0.2); x.lineTo(cx + r * 0.2, cy + r * 0.3); x.stroke(); }
   x.fillStyle = '#d4a54a'; x.font = `900 ${Math.round(h * 0.11)}px Georgia`; x.textAlign = 'center'; x.fillText(v.artist, cx, h * 0.75);
   x.fillStyle = '#e5e7eb'; x.font = `700 ${Math.round(h * 0.06)}px system-ui`; x.fillText(on ? v.title : `${v.title} — E to turn it on`, cx, h * 0.86);
-  tv.tex.needsUpdate = true;
+  texture.needsUpdate = true;
+  prospectTVPaint.set(tv, { canvas: c, texture, w, h, channel: tv.v, on });
 }
 function nextVideo() {
   if (!st.tvOn) return; const tv = st.cur || TVS.find((t) => Math.hypot(t.x - me.x, t.z - me.z) < 10); if (!tv) return;
