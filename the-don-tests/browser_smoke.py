@@ -1,9 +1,16 @@
 from playwright.sync_api import sync_playwright
-import json, os
+import json, os, time
 from pathlib import Path
 url=os.getenv('THE_DON_BASE_URL','http://127.0.0.1:8784/the-don/index.html')
 executable=os.getenv('CHROMIUM_EXECUTABLE')
 screenshot_dir=os.getenv('THE_DON_SCREENSHOT_DIR')
+# Poll via CDP evaluation rather than Playwright's string-eval fallback under CSP.
+def wait(page,expr,arg=None,timeout=30000):
+ end=time.monotonic()+timeout/1000
+ while time.monotonic()<end:
+  if page.evaluate(expr,arg):return
+  page.wait_for_timeout(50)
+ raise AssertionError('Timed out: '+expr)
 with sync_playwright() as p:
     browser=p.chromium.launch(**({'executable_path':executable} if executable else {}),headless=True,args=['--no-sandbox','--disable-dev-shm-usage','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
     for label,opts in [('desktop',dict(viewport={'width':1366,'height':768})),('mobile',dict(viewport={'width':390,'height':844},device_scale_factor=2,has_touch=True,is_mobile=True))]:
@@ -13,14 +20,14 @@ with sync_playwright() as p:
         errors=[]
         pg.on('pageerror',lambda e: errors.append(str(e)))
         pg.goto(url,wait_until='domcontentloaded',timeout=30000)
-        pg.wait_for_function("()=>(document.body.dataset.ready === 'true')",timeout=45000)
-        pg.locator('summary').click()
+        wait(pg,"()=>(document.body.dataset.ready === 'true')",timeout=45000)
+        pg.locator('summary').filter(has_text='Historical and map sources').click()
         assert pg.get_by_text('Historical quotation (not gameplay):',exact=False).count()==2
-        pg.locator('summary').click()
+        pg.locator('summary').filter(has_text='Historical and map sources').click()
         pg.locator('#play-'+mode).click()
         pg.locator('#continue').click()
         pg.locator('#launch').click()
-        pg.wait_for_function("()=>(window.TheDon.snapshot().screen === 'playing')")
+        wait(pg,"()=>(window.TheDon.snapshot().screen === 'playing')")
         snap=pg.evaluate('window.TheDon.snapshot()')
         assert snap['mode']==mode and snap['episode']==1
         assert snap['rig']['player']['don']==(mode=='don') and snap['rig']['ally']['don']==(mode=='ally')
@@ -46,11 +53,11 @@ with sync_playwright() as p:
           assert pg.locator('#touch-interact').is_visible()
           pg.locator('#touch-interact').tap()
         else: pg.keyboard.press('e')
-        pg.wait_for_function("()=>(window.TheDon.snapshot().character.lastContext === 'checkin' && window.TheDon.snapshot().character.trust >= 51)",timeout=12000)
+        wait(pg,"()=>(window.TheDon.snapshot().character.lastContext === 'checkin' && window.TheDon.snapshot().character.trust >= 51)",timeout=12000)
         assert expected in pg.locator('#caption').inner_text()
         # Compare the actual projected full-body geometry against the preserved original wide camera.
         pg.locator('#pause').click()
-        pg.wait_for_function("window.TheDon.snapshot().screen === 'paused'")
+        wait(pg,"()=>(window.TheDon.snapshot().screen === 'paused')")
         close=pg.evaluate('({...window.TheDon.snapshot(),camera:window.TheDon.cameraSnapshot()})')
         assert close['camera']['view']=='close' and close['camera']['player']['onScreen'] and close['camera']['ally']['onScreen'],close
         if label=='mobile':
@@ -71,29 +78,29 @@ with sync_playwright() as p:
         if screenshot_dir:
           pg.screenshot(path=str(Path(screenshot_dir)/f'don-{label}-{mode}-close.png'),timeout=18000)
         pg.locator('#pause').click()
-        pg.wait_for_function("window.TheDon.snapshot().screen === 'playing'")
+        wait(pg,"()=>(window.TheDon.snapshot().screen === 'playing')")
         before=pg.evaluate('window.TheDon.snapshot().player.x')
         if label=='mobile':
           pos=pg.locator('[data-key=ArrowRight]').bounding_box()
           client=ctx.new_cdp_session(pg)
           client.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[{'x':pos['x']+pos['width']/2,'y':pos['y']+pos['height']/2}]})
           try:
-            pg.wait_for_function("v=>window.TheDon.snapshot().player.x > v + .05",arg=before,timeout=15000)
+            wait(pg,"v=>window.TheDon.snapshot().player.x > v + .05",arg=before,timeout=15000)
           finally:
             client.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]})
         else:
           pg.keyboard.down('d')
           try:
-            pg.wait_for_function("v=>window.TheDon.snapshot().player.x > v + .05",arg=before,timeout=15000)
+            wait(pg,"v=>window.TheDon.snapshot().player.x > v + .05",arg=before,timeout=15000)
           finally:
             pg.keyboard.up('d')
-        pg.wait_for_function("v=>window.TheDon.snapshot().player.x > v + .05",arg=before,timeout=15000)
+        wait(pg,"v=>window.TheDon.snapshot().player.x > v + .05",arg=before,timeout=15000)
         assert 'Simulated team' in pg.locator('#character-status').inner_text()
         pg.locator('#pause').click()
-        pg.wait_for_function("()=>(window.TheDon.snapshot().screen === 'paused')")
+        wait(pg,"()=>(window.TheDon.snapshot().screen === 'paused')")
         paused=pg.evaluate('window.TheDon.snapshot()')
         pg.locator('#inspect-character').click()
-        pg.wait_for_function("()=>(window.TheDon.snapshot().inspecting === true)")
+        wait(pg,"()=>(window.TheDon.snapshot().inspecting === true)")
         assert pg.locator('#inspect-character').get_attribute('aria-pressed')=='true'
         assert not pg.locator('#radar').is_visible() and not pg.locator('#touch').is_visible()
         assert pg.locator('#pause').is_visible()
@@ -107,7 +114,7 @@ with sync_playwright() as p:
         assert not pg.evaluate('window.TheDon.snapshot().inspecting')
         pg.locator('#inspect-character').click()
         pg.locator('#pause').click()
-        pg.wait_for_function("()=>(window.TheDon.snapshot().screen === 'playing')")
+        wait(pg,"()=>(window.TheDon.snapshot().screen === 'playing')")
         assert not pg.evaluate('window.TheDon.snapshot().inspecting')
         assert pg.locator('#radar').is_visible()
         assert not pg.locator('#inspect-character').is_visible()
