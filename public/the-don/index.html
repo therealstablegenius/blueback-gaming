@@ -4,7 +4,7 @@
 <title>THE DON — Warrior in the Garden | Blueback Gaming</title>
 <link rel="stylesheet" href="./the-don.css">
 </head><body>
-<header><a class="brand" href="/#universe"><b>◆</b> BLUEBACK GAMING</a><div class="header-title">THE DON</div><nav><button id="atlas">God view</button><button id="sound" aria-pressed="false">Narration off</button><button id="inspect-character" aria-pressed="false" hidden>Character view</button><button id="pause" hidden>Pause</button></nav></header>
+<header><a class="brand" href="/#universe"><b>◆</b> BLUEBACK GAMING</a><div class="header-title">THE DON</div><nav><button id="atlas">God view</button><button id="sound" aria-pressed="false">Narration off</button><button id="camera-view" aria-pressed="false" aria-label="Switch to wide view" title="Change camera (C)" hidden>View: Full body</button><button id="inspect-character" aria-pressed="false" hidden>Character view</button><button id="pause" hidden>Pause</button></nav></header>
 <main>
 <section id="stage" aria-label="3D game world"></section>
 <section id="home" class="overlay">
@@ -23,7 +23,7 @@
 <div id="caption" role="status"></div>
 <div id="cave-hud"><span id="cave-guide"></span><button id="cave-enter" hidden type="button">Enter cave · E</button></div>
 <canvas id="radar" width="128" height="128" aria-label="Fictional arena minimap"></canvas>
-<div class="control-hint">WASD / arrows move · Pointer / Space pulse · E interact / talk · Q shield · V utility (controller X / □) · Esc pause</div>
+<div class="control-hint">WASD / arrows move · Pointer / Space pulse · E interact / talk · Q shield · V utility (controller X / □) · C camera · Esc pause</div>
 </section>
 <div id="touch" hidden><div class="dpad"><button data-key="ArrowUp" aria-label="Move north">▲</button><button data-key="ArrowLeft" aria-label="Move west">◀</button><button data-key="ArrowDown" aria-label="Move south">▼</button><button data-key="ArrowRight" aria-label="Move east">▶</button></div><div class="action-pad"><button id="touch-fire">Pulse</button><button id="touch-interact">Interact / talk</button><button id="touch-shield">Shield</button></div></div>
 <section id="result" class="overlay" hidden><div class="panel"><div class="credit" id="result-tag"></div><h2 id="result-title"></h2><p id="result-story"></p><p id="result-stats"></p><div class="home-actions"><button id="next" class="primary">Continue</button><button id="retry">Replay</button><button id="return-home">Campaign</button></div></div></section>

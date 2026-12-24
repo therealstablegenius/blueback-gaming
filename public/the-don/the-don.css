@@ -44,3 +44,10 @@ body[data-inspecting] #hud .mission-hud,body[data-inspecting] #hud .health-hud,b
 @media(pointer:coarse),(max-width:700px){body[data-inspecting] #atlas,body[data-inspecting] #sound{display:none}}
 
 body[data-inspecting] #cave-hud{display:none!important}
+
+/* Full-body view stays in the same arena, with the original wide camera available for navigation. */
+body[data-inspecting] #camera-view{display:none!important}
+@media(max-width:700px) and (orientation:portrait){
+  /* Keep the radar away from the near, right-hand companion's full-body silhouette. */
+  #radar{left:7px;right:auto;bottom:140px;width:64px;height:64px}
+}
