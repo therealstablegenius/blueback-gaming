@@ -56,11 +56,11 @@ export const EPISODE = Object.freeze({
 
 // Real Kansas City points (lat/lon), all new this episode — none repeat Episodes 1–2.
 const P = {
-  plaza: { lat: 39.041900, lon: -94.585900, label: 'Main St & W 47th St · Country Club Plaza' },
-  brooksideMlk: { lat: 39.038500, lon: -94.578000, label: 'Brookside Blvd & Dr Martin Luther King Jr Blvd' },
+  plaza: { lat: 39.042101, lon: -94.586735, label: 'Main St & W 47th St · Country Club Plaza' },
+  brooksideMlk: { lat: 39.039267, lon: -94.585312, label: 'Brookside Blvd & Dr Martin Luther King Jr Blvd' },
   cleaverTroost: { lat: 39.041000, lon: -94.571300, label: 'Emanuel Cleaver II Blvd & Troost Ave' },
-  umkc: { lat: 39.033500, lon: -94.577800, label: 'Brookside Blvd & E 51st St · UMKC' },
-  troost55: { lat: 39.027000, lon: -94.571300, label: 'Troost Ave & E 55th St' },
+  umkc: { lat: 39.034794, lon: -94.584253, label: 'Brookside Blvd & E 51st St · UMKC' },
+  troost55: { lat: 39.027183, lon: -94.573794, label: 'Troost Ave & E 55th St' },
 };
 
 export const EPISODE_JOB = Object.freeze({

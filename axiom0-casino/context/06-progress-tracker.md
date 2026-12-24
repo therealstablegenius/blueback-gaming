@@ -1,5 +1,9 @@
 # 06 — Progress Tracker
 
+## 2026-12-23 — Street atlas v27
+
+- [Street atlas v27](../../docs/street-atlas/README.md): eight Prospect objective corrections in Episodes 2, 3 and 5, with dual-source geometry and unchanged 6,076 street identities. Desktop and touch regressions, London bridge replay and all sequential release gates passed. Current-main release lease and public verification required.
+
 ## 2026-12-23 — Street atlas v25
 
 - [Street atlas v25](../../docs/street-atlas/README.md) adds the four Night 4 street identities and documents Night 5 associations. Five Kansas City Prospect objective coordinates are corrected using shared TIGER/Line centerline vertices and checked against the public tile centerlines.
