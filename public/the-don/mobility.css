@@ -28,3 +28,14 @@
 #checkpoint-scope[data-aligned=true] #checkpoint-dot{background:#b1f6ce}
 #checkpoint-scope[data-aligned=true] .checkpoint-ring{border-color:#b1f6ce}
 @media(pointer:coarse),(max-width:700px){.checkpoint-guidance{gap:5px}#checkpoint-scope{width:40px}#checkpoint-dot{width:6px;height:6px}}
+
+/* Session debrief: one readable row per arcade checkpoint, no live announcements. */
+#result{place-items:start center}
+#result .result{margin:auto 0}
+#result-context,#result-best{color:#b9d3cb;font-size:.85rem;margin:.6rem 0}
+#result-score{line-height:1.45;margin:.65rem 0;font-weight:650}
+#result-checkpoints{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:4px;text-align:left}
+#result-checkpoints li{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:3px 12px;border:1px solid #456661;background:#132b2d;padding:8px 10px;border-radius:5px;font-size:.85rem;line-height:1.35}
+#result-checkpoints li .debrief-outcome{text-align:right;overflow-wrap:anywhere;color:#ffe29b;font-weight:650}
+#result-checkpoints li[data-outcome=cleared] .debrief-outcome{color:#b1f6ce}
+#result-checkpoints .debrief-support{grid-column:1/-1;text-align:right;color:#c1d4ce;font-size:.77rem}

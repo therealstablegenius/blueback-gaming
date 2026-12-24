@@ -1,4 +1,4 @@
-import {FLEET,CAVES,fleetFor,createMobility,begin,stepMobility,toggleMobilityPause,useAux,auxiliaryControl,reliefInfo,supportStatus,checkpointGuidance,partnerName,mobilitySnapshot} from './mobility-core.js';
+import {FLEET,CAVES,fleetFor,createMobility,begin,stepMobility,toggleMobilityPause,useAux,auxiliaryControl,reliefInfo,supportStatus,checkpointGuidance,mobilityDebrief,partnerName,mobilitySnapshot} from './mobility-core.js';
 import {MobilityInput,MobilityMotion} from './mobility-input.js';
 import {MobilityRenderer} from './mobility-render.js';
 import {recordMobility} from './garden-profile.js';
@@ -88,16 +88,29 @@ function pollPad(){
  else if(pad.edges.includes(0))useAux(state);
  return pad;
 }
+function showDebrief(s,record){
+ const view=mobilityDebrief(s);
+ $('result-context').textContent='Episode '+s.episode+' · '+(s.role==='don'?'Play as The Don':'Fly with The Don')+' · '+view.elapsed+' elapsed';
+ $('result-best').textContent='Local course best '+(record.courses[s.craft.id]||0)+' / '+s.gates.length;
+ const list=$('result-checkpoints');list.replaceChildren();
+ for(const row of view.rows){
+  const item=document.createElement('li'),label=document.createElement('strong'),outcome=document.createElement('span');
+  label.textContent='Ring '+row.ring;outcome.textContent=row.result;outcome.className='debrief-outcome';item.dataset.outcome=row.cleared?'cleared':'missed';
+  item.append(label,outcome);
+  if(row.support){const signal=document.createElement('span');signal.textContent=row.support;signal.className='debrief-support';item.append(signal)}
+  list.append(item);
+ }
+}
 function frame(t){
  raf=requestAnimationFrame(frame);const dt=Math.min(.06,Math.max(0,(t-last)/1000));last=t;
  if(!visible)return;
  const before=state,pad=pollPad();
  if(!state||!renderer||state!==before||state.status==='complete')return;
  stepMobility(state,dt,input(pad));renderer.render(state);hud();
- if(state.status==='complete'){const record=recordMobility(localStorage,state.craft.id,state.cleared,state.support?.completed||0);$('hud').hidden=true;$('pause').hidden=true;$('result').hidden=false;$('result-title').textContent=state.craft.name;$('result-score').textContent=state.cleared+' of '+state.gates.length+' gates cleared · '+state.auxUses+' auxiliary activations.'+(state.support?' '+supportStatus(state).label+': '+state.support.completed+'/5 · Local best '+(record.support[state.craft.id]||0)+'/5.':'');$('again').focus()}
+ if(state.status==='complete'){const record=recordMobility(localStorage,state.craft.id,state.cleared,state.support?.completed||0);$('hud').hidden=true;$('pause').hidden=true;$('result').hidden=false;$('result-title').textContent=state.craft.name;$('result-score').textContent=state.cleared+' of '+state.gates.length+' gates cleared · '+state.auxUses+' auxiliary activations.'+(state.support?' '+supportStatus(state).label+': '+state.support.completed+'/5 · Local best '+(record.support[state.craft.id]||0)+'/5.':'');showDebrief(state,record);$('again').focus()}
 }
 function start(){held.clear();padInput.reset();$('error').hidden=true;state=begin(createMobility(chosen,$('role').value,Number($('episode').value)));try{renderer ||= new MobilityRenderer($('scene'),$('quality').value);renderer.setup(state);$('hangar').hidden=true;$('result').hidden=true;$('hud').hidden=false;$('pause').hidden=false;last=performance.now();hud();document.activeElement?.blur?.()}catch(e){state=null;renderer?.close();renderer=null;$('error').hidden=false;$('error').textContent='The 3D renderer could not start on this device.';console.warn(e)}}
-function hangar(){held.clear();state=null;$('hud').hidden=true;$('result').hidden=true;$('pause').hidden=true;$('hangar').hidden=false;renderer?.close();renderer=null;const choice=$('fleet').querySelector('[aria-pressed=true]');choice?.focus()}
+function hangar(){held.clear();state=null;$('result-checkpoints').replaceChildren();$('hud').hidden=true;$('result').hidden=true;$('pause').hidden=true;$('hangar').hidden=false;renderer?.close();renderer=null;const choice=$('fleet').querySelector('[aria-pressed=true]');choice?.focus()}
 function pause(){if(state){toggleMobilityPause(state);held.clear();last=performance.now();hud()}}
 function camera(){if(state){state.view=state.view==='station'?'chase':'station';hud();renderer.render(state)}}
 $('start').onclick=start;$('reset').onclick=hangar;$('again').onclick=hangar;$('pause').onclick=pause;$('camera').onclick=camera;$('aux').onclick=()=>{if(state){useAux(state);hud()}};$('lights').onclick=()=>{if(state){state.lights=!state.lights;hud()}};$('rescue').onclick=()=>{if(state){useAux(state,'rescue');hud()}};

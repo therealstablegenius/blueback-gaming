@@ -54,7 +54,7 @@ export function createMobility(id,role='ally',episode=1){
  const y=cave?2:sub?-30:ground ? .10 : surface ? (reliefInfo(craft.id) ? .20 : 3):65;
  const caveId=clamp(Math.floor(safe(episode)||1),1,9);
  const gates=Array.from({length:5},(_,i)=>({x:[0,18,-15,12,0][i],y:y+(cave||surface||ground?0:[0,5,-5,6,0][i]),z:-(i+1)*100,r:cave||ground?15:surface?17:22}));
- return {craft,role:role==='don'?'don':'ally',episode:caveId,cave:cave?CAVES[caveId-1]:null,player:{x:0,y,z:0},wing:{x:-12,y:y+(!cave&&!sub&&!surface&&!ground?2:0),z:-25},speed:craft.speed*.75,throttle:.55,bank:0,pitch:0,time:0,status:'ready',view:'station',gates,gate:0,cleared:0,missed:0,energy:100,auxCooldown:0,auxTime:0,auxUses:0,auxMode:'primary',lights:true,support:reliefInfo(craft.id)?{marked:-1,completed:0,held:false}:null};
+ return {craft,role:role==='don'?'don':'ally',episode:caveId,cave:cave?CAVES[caveId-1]:null,player:{x:0,y,z:0},wing:{x:-12,y:y+(!cave&&!sub&&!surface&&!ground?2:0),z:-25},speed:craft.speed*.75,throttle:.55,bank:0,pitch:0,time:0,status:'ready',view:'station',gates,gate:0,cleared:0,missed:0,checkpoints:[],energy:100,auxCooldown:0,auxTime:0,auxUses:0,auxMode:'primary',lights:true,support:reliefInfo(craft.id)?{marked:-1,completed:0,held:false}:null};
 }
 export function begin(s){if(s.status==='ready')s.status='playing';return s;}
 export function toggleMobilityPause(s){if(s.status==='playing')s.status='paused';else if(s.status==='paused')s.status='playing';return s;}
@@ -130,15 +130,27 @@ export function stepMobility(s,dt,input={}){
   s.support.held=Boolean(input.aux);
  }else if(input.aux)useAux(s);
  while(s.gate<s.gates.length&&p.z<=s.gates[s.gate].z){
-  const g=s.gates[s.gate];if(oldZ>=g.z&&Math.hypot(p.x-g.x,p.y-g.y)<=g.r){
+  const g=s.gates[s.gate],crossed=oldZ>=g.z,cleared=crossed&&Math.hypot(p.x-g.x,p.y-g.y)<=g.r;
+  const marked=s.support?.marked===s.gate;
+  if(cleared){
    s.cleared++;
-   if(s.support?.marked===s.gate)s.support.completed++;
+   if(marked)s.support.completed++;
   }else s.missed++;
+  // Record the already-decided arcade outcome once, in course order. No second scoring pass.
+  s.checkpoints.push({ring:s.gate+1,outcome:cleared?'cleared':crossed?'outside-radius':'skipped',
+   support:s.support?(marked?(cleared?'completed':'signal-lost'):cleared?'no-signal':'not-completed'):null});
   s.gate++;
  }
  if(s.gate===s.gates.length){s.status='complete';}
  return s;
 }
+// Session-only debrief. Return fresh rows and readable text; never change or persist the score.
+export function mobilityDebrief(s){
+ const elapsed=Math.floor(s.time),minutes=Math.floor(elapsed/60),seconds=String(elapsed%60).padStart(2,'0');
+ const outcomes={cleared:'Cleared','outside-radius':'Missed · outside radius',skipped:'Missed · ring skipped'};
+ const support={completed:'Support credited','signal-lost':'Signal lost with missed ring','no-signal':'Support signal not marked','not-completed':'No support credit'};
+ return {elapsed:minutes+':'+seconds,rows:s.checkpoints.map(r=>({ring:r.ring,cleared:r.outcome==='cleared',result:outcomes[r.outcome],support:r.support?support[r.support]:null}))};
+}
 export const partnerName=s=>s.role==='ally'?'THE DON':'COALITION PARTNER';
-export function mobilitySnapshot(s){return {id:s.craft.id,kind:s.craft.kind,station:s.craft.station,role:s.role,partner:partnerName(s),episode:s.episode,cave:s.cave?.name??null,status:s.status,view:s.view,player:{...s.player},wing:{...s.wing},speed:s.speed,throttle:s.throttle,gate:s.gate,cleared:s.cleared,energy:s.energy,auxUses:s.auxUses,auxMode:s.auxMode,lights:s.lights,support:supportStatus(s)}}
+export function mobilitySnapshot(s){return {id:s.craft.id,kind:s.craft.kind,station:s.craft.station,role:s.role,partner:partnerName(s),episode:s.episode,cave:s.cave?.name??null,status:s.status,view:s.view,player:{...s.player},wing:{...s.wing},speed:s.speed,throttle:s.throttle,gate:s.gate,cleared:s.cleared,missed:s.missed,checkpoints:s.checkpoints.map(row=>({...row})),energy:s.energy,auxUses:s.auxUses,auxMode:s.auxMode,lights:s.lights,support:supportStatus(s)}}
 
