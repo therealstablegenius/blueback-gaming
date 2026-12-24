@@ -1,0 +1,3 @@
+street_key,street,municipality,latitude,longitude,tile_url,viewport,walk_m,drive_m,verification
+metro-2942032-ashton_cir,Ashton Cir,"Liberty, MO",39.224447,-94.436066,https://bluebackgaming.com/api/kc/tile/69/101,desktop 1100x720,1.56,1.70,Local road-only fixture HUD and WGS84 walk/drive sample passed; terrain flat fixture; not whole-street verification
+metro-2036000-seneca_ave,Seneca Ave,"Kansas City, KS",39.0490025,-94.6147405,https://bluebackgaming.com/api/kc/tile/33/57,touch-emulated 390x844,1.62,1.76,Local road-only fixture HUD and WGS84 walk/drive sample passed with keyboard movement; terrain flat fixture; not physical-device or whole-street verification

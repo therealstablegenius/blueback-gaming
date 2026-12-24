@@ -1,0 +1,625 @@
+{
+  "reviewDate": "2026-12-24",
+  "references": [
+    {
+      "group": "City / regional",
+      "name": "Gregg/Klice Community Center",
+      "url": "https://kcparks.org/places/greggklice-community-center/",
+      "publisher": "Kansas City Parks & Recreation",
+      "coverage": "1600 John Buck O'Neil Way, Kansas City, MO",
+      "description": "Public center and recreation programs; confirm hours and availability",
+      "response": "200\thttps://kcparks.org/places/greggklice-community-center/\ttext/html; charset=UTF-8",
+      "exit": 0,
+      "size": 636602,
+      "title": "Gregg/Klice Community Center - Kansas City Parks &amp; Recreation",
+      "datasetId": null,
+      "terms": "Official public link only; no downstream records or content republished; provider terms apply.",
+      "kind": "external directory or facility page"
+    },
+    {
+      "group": "City / regional",
+      "name": "Mary Williams-Neal Community Center",
+      "url": "https://kcparks.org/places/williams-neal-community-center/",
+      "publisher": "Kansas City Parks & Recreation",
+      "coverage": "3801 Emanuel Cleaver II Blvd, Kansas City, MO",
+      "description": "Public recreation and community programs; confirm hours and availability",
+      "response": "200\thttps://kcparks.org/places/williams-neal-community-center/\ttext/html; charset=UTF-8",
+      "exit": 0,
+      "size": 641064,
+      "title": "Mary Williams-Neal Community Center - Kansas City Parks &amp; Recreation",
+      "datasetId": null,
+      "terms": "Official public link only; no downstream records or content republished; provider terms apply.",
+      "kind": "external directory or facility page"
+    },
+    {
+      "group": "City / regional",
+      "name": "9th & Van Brunt Athletic Fields",
+      "url": "https://kcparks.org/places/9th-van-brunt-athletic-fields/",
+      "publisher": "Kansas City Parks & Recreation",
+      "coverage": "901 Van Brunt Blvd, Kansas City, MO",
+      "description": "Public park, athletics and recreation information",
+      "response": "200\thttps://kcparks.org/places/9th-van-brunt-athletic-fields/\ttext/html; charset=UTF-8",
+      "exit": 0,
+      "size": 636864,
+      "title": "9th &amp; Van Brunt Athletic Fields Park - Kansas City Parks &amp; Recreation",
+      "datasetId": null,
+      "terms": "Official public link only; no downstream records or content republished; provider terms apply.",
+      "kind": "external directory or facility page"
+    },
+    {
+      "group": "City / regional",
+      "name": "RideKC Freedom mobility services",
+      "url": "https://ridekc.org/getting-around/services/ridekc-freedom-paratransit/",
+      "publisher": "KCATA / RideKC",
+      "coverage": "Greater Kansas City regional service area",
+      "description": "Accessible transit, eligibility and service details",
+      "response": "200\thttps://ridekc.org/getting-around/services/ridekc-freedom-paratransit/\ttext/html; charset=utf-8",
+      "exit": 0,
+      "size": 208572,
+      "title": "RideKC Freedom (Paratransit) | RideKC | Kansas City Area Transportation Authority",
+      "datasetId": null,
+      "terms": "Official public link only; no downstream records or content republished; provider terms apply.",
+      "kind": "external directory or facility page"
+    },
+    {
+      "group": "City / regional",
+      "name": "MARC aging and adult services",
+      "url": "https://www.marc.org/aging/aging-and-adult-services",
+      "publisher": "MARC",
+      "coverage": "Cass, Clay, Jackson, Platte and Ray counties, Missouri",
+      "description": "Regional directory for older adults and caregivers",
+      "response": "200\thttps://marc.org/aging/aging-and-adult-services\ttext/html; charset=UTF-8",
+      "exit": 0,
+      "size": 81188,
+      "title": "Aging and Adult Services | MARC",
+      "datasetId": null,
+      "terms": "Official public link only; no downstream records or content republished; provider terms apply.",
+      "kind": "external directory or facility page"
+    },
+    {
+      "group": "Missouri",
+      "name": "TEL-LINK family services",
+      "url": "https://health.mo.gov/families/healthy-families/tel-link",
+      "publisher": "Missouri DHSS",
+      "coverage": "Missouri",
+      "description": "State family support and community resource referrals",
+      "response": "200\thttps://health.mo.gov/families/healthy-families/tel-link\ttext/html; charset=utf-8",
+      "exit": 0,
+      "size": 105016,
+      "title": "TEL-LINK | Missouri Department of Health and Senior Services",
+      "datasetId": null,
+      "terms": "Official public link only; no downstream records or content republished; provider terms apply.",
+      "kind": "external directory or facility page"
+    },
+    {
+      "group": "Federal",
+      "name": "HUD housing counseling",
+      "url": "https://www.hud.gov/stat/sfh/Housing-Counseling",
+      "publisher": "HUD",
+      "coverage": "United States",
+      "description": "Housing counseling information and agency search",
+      "response": "200\thttps://www.hud.gov/stat/sfh/Housing-Counseling\ttext/html; charset=utf-8",
+      "exit": 0,
+      "size": 149720,
+      "title": "Housing Counseling | HUD.gov / U.S. Department of Housing and Urban Development (HUD)",
+      "datasetId": null,
+      "terms": "Official public link only; no downstream records or content republished; provider terms apply.",
+      "kind": "external directory or facility page"
+    },
+    {
+      "group": "Federal",
+      "name": "HUD Find Shelter",
+      "url": "https://www.hud.gov/FindShelter",
+      "publisher": "HUD",
+      "coverage": "United States",
+      "description": "Directory of shelter, housing, health and clothing resources",
+      "response": "200\thttps://www.hud.gov/FindShelter\ttext/html; charset=utf-8",
+      "exit": 0,
+      "size": 608801,
+      "title": "Find Shelter | HUD.gov / U.S. Department of Housing and Urban Development (HUD)",
+      "datasetId": null,
+      "terms": "Official public link only; no downstream records or content republished; provider terms apply.",
+      "kind": "external directory or facility page"
+    },
+    {
+      "group": "Federal",
+      "name": "FEMA disaster recovery center locator",
+      "url": "https://egateway.fema.gov/ESF6/DRCLocator",
+      "publisher": "FEMA",
+      "coverage": "United States",
+      "description": "Official recovery center directory; verify current location and hours on FEMA site",
+      "response": "200\thttps://egateway.fema.gov/ESF6/DRCLocator\ttext/html; charset=utf-8",
+      "exit": 0,
+      "size": 19433,
+      "title": "DRC Locator",
+      "datasetId": null,
+      "terms": "Official public link only; no downstream records or content republished; provider terms apply.",
+      "kind": "external directory or facility page"
+    }
+  ],
+  "waypoints": [
+    {
+      "id": "gregg-klice",
+      "name": "Gregg/Klice Community Center",
+      "officialURL": "https://kcparks.org/places/greggklice-community-center/",
+      "publicAddress": "1600 John Buck O'Neil Way, Kansas City, MO",
+      "osmSourceURL": "https://api.openstreetmap.org/api/0.6/map.json?bbox=-94.5644,39.0921,-94.5626,39.0934",
+      "osmLicense": "ODbL 1.0; © OpenStreetMap contributors",
+      "osmAttributionURL": "https://www.openstreetmap.org/copyright",
+      "ways": [
+        {
+          "type": "way",
+          "id": 18522280,
+          "timestamp": "2018-11-28T22:05:18Z",
+          "version": 8,
+          "geometry": [
+            [
+              -94.5641667,
+              39.0920504
+            ],
+            [
+              -94.5640503,
+              39.0921031
+            ],
+            [
+              -94.5633008,
+              39.0920728
+            ]
+          ],
+          "name": "East 17th Terrace",
+          "sourceURL": "https://www.openstreetmap.org/way/18522280"
+        },
+        {
+          "type": "way",
+          "id": 169670923,
+          "timestamp": "2020-01-18T05:54:36Z",
+          "version": 4,
+          "geometry": [
+            [
+              -94.5638138,
+              39.0924325
+            ],
+            [
+              -94.5638621,
+              39.0926323
+            ],
+            [
+              -94.5637468,
+              39.0926469
+            ],
+            [
+              -94.5637736,
+              39.092753
+            ],
+            [
+              -94.56361,
+              39.092778
+            ],
+            [
+              -94.5636174,
+              39.0927965
+            ],
+            [
+              -94.5636234,
+              39.0928113
+            ],
+            [
+              -94.5635805,
+              39.0930986
+            ],
+            [
+              -94.5631862,
+              39.0930611
+            ],
+            [
+              -94.5631969,
+              39.09298
+            ],
+            [
+              -94.5630226,
+              39.0929591
+            ],
+            [
+              -94.5630574,
+              39.092751
+            ],
+            [
+              -94.5631111,
+              39.0927614
+            ],
+            [
+              -94.5631755,
+              39.0926781
+            ],
+            [
+              -94.563154,
+              39.0925907
+            ],
+            [
+              -94.5634866,
+              39.0925386
+            ],
+            [
+              -94.5634759,
+              39.0924762
+            ],
+            [
+              -94.5638138,
+              39.0924325
+            ]
+          ],
+          "name": "Gregg-Klice Community Center",
+          "sourceURL": "https://www.openstreetmap.org/way/169670923"
+        }
+      ],
+      "osmReference": {
+        "lat": 39.0920728,
+        "lon": -94.5633008
+      },
+      "gameReference": {
+        "lat": 39.09204920136377,
+        "lon": -94.56330040059264
+      },
+      "offsetMeters": 2.6200898363929648,
+      "gameStreet": "E 17th Ter",
+      "tileURL": "https://bluebackgaming.com/api/kc/tile/44/68",
+      "tileRoads": {
+        "v": 1,
+        "c": 44,
+        "r": 68,
+        "s": [
+          [
+            "US Hwy 40",
+            1,
+            [
+              624,
+              4000,
+              1163,
+              3990,
+              2771,
+              3941,
+              3206,
+              3928,
+              4147,
+              3900,
+              4214,
+              3898,
+              5000,
+              3877
+            ]
+          ],
+          [
+            "I-70",
+            1,
+            [
+              624,
+              4000,
+              1163,
+              3990,
+              2771,
+              3941,
+              3206,
+              3928,
+              4147,
+              3900,
+              4214,
+              3898,
+              5000,
+              3877
+            ]
+          ],
+          [
+            "Michigan Ave",
+            3,
+            [
+              4256,
+              286,
+              4216,
+              261,
+              4174,
+              184,
+              4166,
+              0
+            ]
+          ],
+          [
+            "Highland Ave",
+            3,
+            [
+              1895,
+              14,
+              1895,
+              0
+            ]
+          ],
+          [
+            "Vine St",
+            3,
+            [
+              680,
+              49,
+              678,
+              0
+            ]
+          ],
+          [
+            "Vine St",
+            3,
+            [
+              1196,
+              3474,
+              1162,
+              3173,
+              1150,
+              3060
+            ]
+          ],
+          [
+            "Michigan Ave",
+            3,
+            [
+              4350,
+              3368,
+              4328,
+              3064,
+              4319,
+              2945,
+              4301,
+              2687
+            ]
+          ],
+          [
+            "E 15 Ter",
+            3,
+            [
+              3116,
+              2104,
+              4238,
+              2075,
+              5000,
+              2055
+            ]
+          ],
+          [
+            "E 15th Ter",
+            3,
+            [
+              3116,
+              2104,
+              4238,
+              2075,
+              5000,
+              2055
+            ]
+          ],
+          [
+            "E 16 St",
+            3,
+            [
+              3067,
+              1097,
+              5000,
+              1061
+            ]
+          ],
+          [
+            "E 17th Ter",
+            3,
+            [
+              0,
+              51,
+              680,
+              49,
+              972,
+              52,
+              1895,
+              14,
+              2250,
+              0
+            ]
+          ],
+          [
+            "E 17 St",
+            3,
+            [
+              4256,
+              286,
+              4286,
+              305,
+              4373,
+              322,
+              5000,
+              310
+            ]
+          ],
+          [
+            "",
+            4,
+            [
+              0,
+              3699,
+              16,
+              3699,
+              2174,
+              3854,
+              3039,
+              3878,
+              3204,
+              3882,
+              4147,
+              3900
+            ]
+          ],
+          [
+            "",
+            4,
+            [
+              4214,
+              3898,
+              5000,
+              3803
+            ]
+          ],
+          [
+            "Paseo Blvd",
+            3,
+            [
+              30,
+              4000,
+              16,
+              3699,
+              0,
+              3343
+            ]
+          ],
+          [
+            "The Paseo",
+            3,
+            [
+              30,
+              4000,
+              16,
+              3699,
+              0,
+              3343
+            ]
+          ],
+          [
+            "Highland Ave",
+            3,
+            [
+              2253,
+              3402,
+              2211,
+              3140,
+              2195,
+              3021
+            ]
+          ],
+          [
+            "E 17 Ter",
+            3,
+            [
+              0,
+              51,
+              680,
+              49,
+              972,
+              52,
+              1895,
+              14,
+              2250,
+              0
+            ]
+          ],
+          [
+            "E 16th Ter",
+            3,
+            [
+              3067,
+              1097,
+              5000,
+              1061
+            ]
+          ],
+          [
+            "Woodland Ave",
+            3,
+            [
+              3209,
+              4000,
+              3206,
+              3928,
+              3204,
+              3882,
+              3166,
+              3110,
+              3160,
+              2985,
+              3131,
+              2399,
+              3116,
+              2104,
+              3067,
+              1097,
+              3052,
+              789,
+              3050,
+              738,
+              3013,
+              0
+            ]
+          ],
+          [
+            "E 17th St",
+            3,
+            [
+              4256,
+              286,
+              4286,
+              305,
+              4373,
+              322,
+              5000,
+              310
+            ]
+          ],
+          [
+            "E Truman Rd",
+            3,
+            [
+              0,
+              3103,
+              1150,
+              3060,
+              2195,
+              3021,
+              3160,
+              2985,
+              3536,
+              2972,
+              4319,
+              2945,
+              5000,
+              2922
+            ]
+          ],
+          [
+            "E Truman Rd",
+            3,
+            [
+              5000,
+              3038,
+              4328,
+              3064,
+              3166,
+              3110,
+              2211,
+              3140,
+              1162,
+              3173,
+              0,
+              3209
+            ]
+          ]
+        ],
+        "missing": [],
+        "b": [],
+        "a": [],
+        "n": []
+      },
+      "districtSource": "https://data.kcmo.org/d/5qar-bf4m",
+      "verification": "Nearby approximate public map stop on existing game centerline; OSM/Census offset 2.62 m; no entrance or validated route claim"
+    }
+  ],
+  "held": [
+    {
+      "name": "9th & Van Brunt Athletic Fields",
+      "reason": "Published address-area OSM road reference lies outside the existing simplified Third District boundary; Census ZIP disagrees; link only."
+    },
+    {
+      "name": "Mary Williams-Neal Community Center",
+      "reason": "Census public address range returned no match; independent facility geometry not corroborated; link only."
+    }
+  ]
+}
