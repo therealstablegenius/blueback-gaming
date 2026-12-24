@@ -17,7 +17,7 @@ function building(g,x,z,w,d,h,m,city=false){let b=box(w,h,d,m,x,h/2,z);g.add(b,b
 function rocks(g,x,z,r,h){let o=mesh(new T.DodecahedronGeometry(r,0),mat(0x8b765e),x,h*.5,z);o.scale.y=h/r;g.add(o)}
 function crate(g,x,z,m){g.add(box(1.3,1.2,1.2,m,x,.62,z),box(1.4,.12,1.3,mat(0x494a42),x,1.23,z))}
 export class WorldRenderer{
- constructor(host){this.host=host;this.scene=new T.Scene();this.camera=new T.PerspectiveCamera(48,1,.1,240);this.inspectionCamera=new T.PerspectiveCamera(38,1,.1,150);this.inspectionState=null;this.renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});this.renderer.outputColorSpace=T.SRGBColorSpace;this.renderer.toneMapping=T.ACESFilmicToneMapping;this.renderer.toneMappingExposure=1.22;this.low=matchMedia('(pointer:coarse)').matches||new URLSearchParams(location.search).get('quality')==='low';this.renderer.shadowMap.enabled=!this.low;this.renderer.shadowMap.type=T.PCFSoftShadowMap;this.host.append(this.renderer.domElement);this.renderer.domElement.setAttribute('aria-label','Fictional 3D campaign arena');this.renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();document.dispatchEvent(new Event('don-context-lost'))});this.world=new T.Group();this.scene.add(this.world);this.camTarget=new T.Vector3();this.camPosition=new T.Vector3();this.objects=new Map();this.pulseMeshes=[];this.resize=()=>{let w=Math.max(1,this.host.clientWidth),h=Math.max(1,this.host.clientHeight);this.renderer.setPixelRatio(Math.min(devicePixelRatio||1,this.low?1:1.5,Math.sqrt(1920*1080/(w*h))));this.renderer.setSize(w,h,false);this.camera.aspect=w/h;this.camera.updateProjectionMatrix();if(this.inspectionState)this.inspectDon(this.inspectionState);else if(this.player)this.renderGameplay()};this.observer=new ResizeObserver(this.resize);this.observer.observe(host);this.resize();this.ray=new T.Raycaster();this.plane=new T.Plane(new T.Vector3(0,1,0),0)}
+ constructor(host){this.host=host;this.scene=new T.Scene();this.camera=new T.PerspectiveCamera(48,1,.1,240);this.inspectionCamera=new T.PerspectiveCamera(38,1,.1,150);this.inspectionState=null;this.gameplayView='close';this.renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});this.renderer.outputColorSpace=T.SRGBColorSpace;this.renderer.toneMapping=T.ACESFilmicToneMapping;this.renderer.toneMappingExposure=1.22;this.low=matchMedia('(pointer:coarse)').matches||new URLSearchParams(location.search).get('quality')==='low';this.renderer.shadowMap.enabled=!this.low;this.renderer.shadowMap.type=T.PCFSoftShadowMap;this.host.append(this.renderer.domElement);this.renderer.domElement.setAttribute('aria-label','Fictional 3D campaign arena');this.renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();document.dispatchEvent(new Event('don-context-lost'))});this.world=new T.Group();this.scene.add(this.world);this.camTarget=new T.Vector3();this.camPosition=new T.Vector3();this.objects=new Map();this.pulseMeshes=[];this.resize=()=>{let w=Math.max(1,this.host.clientWidth),h=Math.max(1,this.host.clientHeight);this.renderer.setPixelRatio(Math.min(devicePixelRatio||1,this.low?1:1.5,Math.sqrt(1920*1080/(w*h))));this.renderer.setSize(w,h,false);this.camera.aspect=w/h;this.camera.updateProjectionMatrix();if(this.inspectionState)this.inspectDon(this.inspectionState);else if(this.player&&this.lastGameplayState){this.updateGameplayCamera(this.lastGameplayState,0,true);this.renderGameplay()}};this.observer=new ResizeObserver(this.resize);this.observer.observe(host);this.resize();this.ray=new T.Raycaster();this.plane=new T.Plane(new T.Vector3(0,1,0),0)}
  disposeGroup(g){g.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){let ms=Array.isArray(o.material)?o.material:[o.material];for(const m of ms){if(m.map)m.map.dispose();m.dispose()}}});g.clear()}
  setup(ep,s){disposeAsset(this.utilityModel);this.utilityModel=null;this.disposeGroup(this.world);this.world.clear();this.objects.clear();this.pulseMeshes=[];this.ep=ep;this.scene.background=new T.Color(ep.sky);this.scene.fog=new T.Fog(ep.sky,55,142);
  const ambient=new T.HemisphereLight(0xdce6ed,ep.ground,2.05);this.world.add(ambient);
@@ -37,11 +37,38 @@ export class WorldRenderer{
  this.player=buildCharacterRig(s.mode==='don');this.ally=buildCharacterRig(s.mode==='ally');this.world.add(this.player,this.ally);
  const beacon=new T.Group();beacon.add(cylinder(.6,1.0,.7,mat(0x455b59),0,.35,0),cylinder(.12,.16,4,mat(0x6f857d),0,2,0),sphere(.4,new T.MeshStandardMaterial({color:0x7be6ad,emissive:0x53ad84,emissiveIntensity:1.8}),0,4.1,0));beacon.position.set(0,0,4);beacon.visible=ep.mode==='defend';this.world.add(beacon);this.beacon=beacon;
  this.shieldMesh=mesh(new T.SphereGeometry(1.95,20,16),new T.MeshBasicMaterial({color:0x79d7f2,transparent:true,opacity:.2,wireframe:true,depthWrite:false}));this.shieldMesh.visible=false;this.world.add(this.shieldMesh);
- this.camera.position.set(s.player.x,38,s.player.z+26);this.camTarget.set(s.player.x,0,s.player.z-6);this.camera.lookAt(this.camTarget);this.update(s,.016,true);
+ this.update(s,.016,true);
  }
  marker(kind){const g=new T.Group();if(kind==='data'){g.add(box(.95,.65,.75,mat(0x485651),0,.39,0),box(.62,.18,.6,new T.MeshStandardMaterial({color:0xf0ce75,emissive:0xbf8c30,emissiveIntensity:1}),0,.78,0))}else g.add(buildCharacterRig(false,true));const ring=new T.Mesh(new T.RingGeometry(1.2,1.35,30),new T.MeshBasicMaterial({color:0xf4d17d,side:T.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.position.y=.03;g.add(ring);return g}
  position(o,p,dt,instant=false){updateCharacterRig(o,p,dt,instant)}
  characterSnapshot(){return {player:rigSnapshot(this.player),ally:rigSnapshot(this.ally)}}
+ // Fixed world heading preserves existing WASD/touch directions and pointer-to-ground aiming.
+ // The close framing changes only the view; arena-unit positions and character sizes are untouched.
+ updateGameplayCamera(s,dt,instant=false){
+  let x=s.player.x,z=s.player.z,targetY=0,lead=6,height=39,back=27;
+  if(this.gameplayView==='close'){
+   const distance=Math.hypot(s.ally.x-x,s.ally.z-z);
+   if(s.ally.hp>0&&distance<8){const weight=.38*Math.min(1,Math.max(0,(8-distance)/3));x+=(s.ally.x-x)*weight;z+=(s.ally.z-z)*weight}
+   // Portrait devices need more lateral room for both full-body companions.
+   const portrait=Math.max(0,Math.min(1,(1-this.camera.aspect)/.48));
+   targetY=1.1;lead=.85;height=7.7+portrait*2.2;back=8.8+portrait*2.0;
+  }
+  const target=new T.Vector3(x,targetY,z-lead),pos=new T.Vector3(x,height,z+back),blend=instant?1:1-Math.exp(-dt*5);
+  this.camTarget.lerp(target,blend);this.camera.position.lerp(pos,blend);this.camera.lookAt(this.camTarget);this.camera.updateMatrixWorld();
+ }
+ setGameplayView(view,s){
+  if(view!=='close'&&view!=='wide')return false;
+  this.gameplayView=view;this.updateGameplayCamera(s,0,true);this.renderGameplay();return true;
+ }
+ cameraSnapshot(){
+  const rect=this.renderer.domElement.getBoundingClientRect(),project=actor=>{
+   const bounds=new T.Box3().setFromObject(actor,true),points=[];
+   for(const x of [bounds.min.x,bounds.max.x])for(const y of [bounds.min.y,bounds.max.y])for(const z of [bounds.min.z,bounds.max.z])points.push(new T.Vector3(x,y,z).project(this.camera));
+   const lo=Math.min(...points.map(p=>p.y)),hi=Math.max(...points.map(p=>p.y)),left=Math.min(...points.map(p=>p.x)),right=Math.max(...points.map(p=>p.x));
+   return {height:Math.round((hi-lo)*rect.height/2),onScreen:left>=-1&&right<=1&&lo>=-1&&hi<=1};
+  };
+  return {view:this.gameplayView,player:project(this.player),ally:project(this.ally)};
+ }
  inspectDon(s){const actor=s.mode==='don'?this.player:this.ally;if(!actor.visible)return false;
   // Separate camera: inspection never changes pointer-to-ground mapping or gameplay pose.
   this.inspectionState=s;const camera=this.inspectionCamera;camera.aspect=this.camera.aspect;camera.updateProjectionMatrix();
@@ -54,14 +81,14 @@ export class WorldRenderer{
  endInspection(){this.inspectionState=null}
  renderGameplay(){this.endInspection();this.renderer.render(this.scene,this.camera)}
  entity(id,kind){let o=this.objects.get(id);if(!o){o=kind==='drone'||kind==='boss'?drone(kind==='boss'):this.marker(kind);this.objects.set(id,o);this.world.add(o)}return o}
- update(s,dt,instant=false){if(this.utilityModel){const age=s.inventory?.activatedAt==null?99:s.time-s.inventory.activatedAt;this.utilityModel.visible=age>=0&&age<1.8;if(this.utilityModel.visible){this.utilityModel.position.set(s.player.x+1.5,1.15+.18*Math.sin(age*5),s.player.z);this.utilityModel.rotation.y=age*2.4;animateAsset(this.utilityModel,age)}}
+ update(s,dt,instant=false){this.lastGameplayState=s;if(this.utilityModel){const age=s.inventory?.activatedAt==null?99:s.time-s.inventory.activatedAt;this.utilityModel.visible=age>=0&&age<1.8;if(this.utilityModel.visible){this.utilityModel.position.set(s.player.x+1.5,1.15+.18*Math.sin(age*5),s.player.z);this.utilityModel.rotation.y=age*2.4;animateAsset(this.utilityModel,age)}}
  this.position(this.player,s.player,dt,instant);this.position(this.ally,s.ally,dt,instant);this.ally.visible=s.ally.hp>0;let used=new Set();for(const d of s.drones){if(d.hp<=0)continue;const o=this.entity(d.id,'drone');o.position.set(d.x,.15*Math.sin(s.time*3+d.z),d.z);o.rotation.y=d.heading||0;used.add(d.id)}
  if(s.boss?.hp>0){const o=this.entity('boss','boss');o.position.set(s.boss.x,0,s.boss.z);o.rotation.y=Math.atan2(s.player.x-s.boss.x,s.player.z-s.boss.z);used.add('boss')}
  for(const ob of s.objects){if(ob.state==='secured')continue;const o=this.entity(ob.id,ob.kind);o.position.set(ob.x,0,ob.z);if(ob.kind==='data')o.rotation.y=s.time*.8;used.add(ob.id)}
  for(const [id,o] of this.objects)if(!used.has(id))o.visible=false;else o.visible=true;
  const all=[...s.shots.map(p=>[p,0x8feafa]),...s.enemyShots.map(p=>[p,0xff9868])];while(this.pulseMeshes.length<all.length){const o=mesh(new T.SphereGeometry(.15,6,5),new T.MeshBasicMaterial({color:0x8feafa}));o.castShadow=false;this.world.add(o);this.pulseMeshes.push(o)}this.pulseMeshes.forEach((o,i)=>{o.visible=i<all.length;if(o.visible){const [p,color]=all[i];o.position.set(p.x,.85,p.z);o.material.color.setHex(color)}});
  this.shieldMesh.visible=s.shieldActive>0;this.shieldMesh.position.set(s.player.x,1.1,s.player.z);this.exitRing.material.opacity=s.extraction?.95:.34;this.exitRing.scale.setScalar(s.extraction?1+.04*Math.sin(s.time*6):1);this.beacon.visible=s.episode.mode==='defend';
- const target=new T.Vector3(s.player.x,0,s.player.z-6),pos=new T.Vector3(s.player.x,39,s.player.z+27),blend=instant?1:1-Math.exp(-dt*5);this.camTarget.lerp(target,blend);this.camera.position.lerp(pos,blend);this.camera.lookAt(this.camTarget);
+ this.updateGameplayCamera(s,dt,instant);
  this.renderer.render(this.scene,this.camera);
  }
  groundPoint(x,y){const r=this.renderer.domElement.getBoundingClientRect(),p=new T.Vector2((x-r.left)/r.width*2-1,-(y-r.top)/r.height*2+1);this.ray.setFromCamera(p,this.camera);const v=new T.Vector3();return this.ray.ray.intersectPlane(this.plane,v)?{x:v.x,z:v.z}:null}
