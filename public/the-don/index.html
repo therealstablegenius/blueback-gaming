@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10191c"><meta name="description" content="THE DON: Warrior in the Garden. A fictional nine-episode Blueback Gaming action campaign.">
+<title>THE DON — Warrior in the Garden | Blueback Gaming</title>
+<link rel="stylesheet" href="./the-don.css">
+</head><body>
+<header><a class="brand" href="/#universe"><b>◆</b> BLUEBACK GAMING</a><div class="header-title">THE DON</div><nav><button id="atlas">God view</button><button id="sound" aria-pressed="false">Narration off</button><button id="pause" hidden>Pause</button></nav></header>
+<main>
+<section id="stage" aria-label="3D game world"></section>
+<section id="home" class="overlay">
+<div class="intro"><div class="credit">HOWARD RICE MEDIA PRESENTS</div><h1>THE <em>DON</em></h1><p class="subtitle">WARRIOR IN THE GARDEN</p><p class="premise">A peace mission. A fallen aircraft. A president who chooses to stay.</p><p class="fiction">Alternate-history fiction. Not an account of real military service or events.</p>
+<div class="mode-options" role="group" aria-label="Your character">
+<button id="play-don" aria-pressed="false"><b>Become The Don</b><span>Play as the fictional president</span></button>
+<button id="play-ally" aria-pressed="true"><b>Fight alongside him</b><span>Play as a coalition warrior</span></button>
+</div>
+<div class="home-actions"><button class="primary" id="continue">Start campaign</button><button id="choose">Choose episode</button></div><details><summary>Historical and map sources</summary><ul id="sources"></ul></details></div>
+</section>
+<section id="briefing" class="overlay" hidden><div class="panel"><span id="episode-num" class="credit"></span><h2 id="ep-title"></h2><div id="region" class="region"></div><p id="narrative"></p><div id="objective" class="objective"></div><p id="historical" class="history"></p><div class="home-actions"><button class="primary" id="launch">Deploy</button><button id="brief-back">Campaign</button><button id="brief-narrate">Narrate briefing</button></div></div></section>
+<section id="catalog" class="overlay" hidden><div class="panel wide"><h2>Nine episodes</h2><div class="episode-grid" id="episode-grid"></div><button id="catalog-back">Back</button></div></section>
+<section id="hud" hidden>
+<div class="mission-hud"><div id="mission-label"></div><b id="goal"></b><progress id="progress" max="1" value="0" aria-label="Objective progress"></progress></div>
+<div class="health-hud"><span>YOU</span><progress id="health" max="100" value="100" aria-label="Player health"></progress><span id="ally-name">THE DON</span><progress id="ally-health" max="100" value="100" aria-label="Companion health"></progress><span>SHIELD</span><progress id="shield" max="100" value="100" aria-label="Shield energy"></progress><div id="score">Score 0</div></div>
+<div id="caption" role="status"></div>
+<canvas id="radar" width="128" height="128" aria-label="Fictional arena minimap"></canvas>
+<div class="control-hint">WASD / arrows move · Pointer / Space pulse · E interact · Q shield · Esc pause</div>
+</section>
+<div id="touch" hidden><div class="dpad"><button data-key="ArrowUp" aria-label="Move north">▲</button><button data-key="ArrowLeft" aria-label="Move west">◀</button><button data-key="ArrowDown" aria-label="Move south">▼</button><button data-key="ArrowRight" aria-label="Move east">▶</button></div><div class="action-pad"><button id="touch-fire">Pulse</button><button id="touch-interact">Interact</button><button id="touch-shield">Shield</button></div></div>
+<section id="result" class="overlay" hidden><div class="panel"><div class="credit" id="result-tag"></div><h2 id="result-title"></h2><p id="result-story"></p><p id="result-stats"></p><div class="home-actions"><button id="next" class="primary">Continue</button><button id="retry">Replay</button><button id="return-home">Campaign</button></div></div></section>
+<section id="map-panel" hidden><div class="map-header"><div><div class="credit">REGIONAL REFERENCE ATLAS</div><h2>God view</h2></div><button id="map-close">Close</button></div><canvas id="map" aria-label="Natural Earth geographic region map"></canvas><div class="map-bar"><button id="map-overview">Overview</button><button id="map-zoom">Episode region</button><a href="https://worldview.earthdata.nasa.gov/" target="_blank" rel="noopener">NASA Worldview ↗</a><select id="map-select" aria-label="Region"></select></div><p class="map-credit">Natural Earth 1:50m regional cartography. Markers show broad inspiration, not objectives or tactical locations. This atlas does not represent the playable arena.</p></section>
+</main>
+<footer><span>© Howard Rice Media · Blueback Gaming</span><span>Original fictional simulation · Single player · No wagers</span></footer>
+<noscript>THE DON requires JavaScript and a 3D-capable browser.</noscript><script type="module" src="./game.js"></script>
+</body></html>
