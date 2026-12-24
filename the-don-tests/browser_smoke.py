@@ -48,6 +48,30 @@ with sync_playwright() as p:
         else: pg.keyboard.press('e')
         pg.wait_for_function("window.TheDon.snapshot().character.lastContext === 'checkin' && window.TheDon.snapshot().character.trust >= 51",timeout=12000)
         assert expected in pg.locator('#caption').inner_text()
+        # Compare the actual projected full-body geometry against the preserved original wide camera.
+        pg.locator('#pause').click()
+        pg.wait_for_function("window.TheDon.snapshot().screen === 'paused'")
+        close=pg.evaluate('window.TheDon.snapshot()')
+        assert close['camera']['view']=='close' and close['camera']['player']['onScreen'] and close['camera']['ally']['onScreen'],close
+        if label=='mobile':
+          caption_box=pg.locator('#caption').bounding_box()
+          radar_box=pg.locator('#radar').bounding_box()
+          assert caption_box['x']+caption_box['width']<radar_box['x'],(caption_box,radar_box)
+        pg.locator('#gameplay-camera').click()
+        wide=pg.evaluate('window.TheDon.snapshot()')
+        assert wide['camera']['view']=='wide' and pg.locator('#gameplay-camera').get_attribute('aria-pressed')=='true'
+        assert close['camera']['player']['height']>2*wide['camera']['player']['height'],(close,wide)
+        assert close['camera']['ally']['height']>2*wide['camera']['ally']['height'],(close,wide)
+        assert close['player']==wide['player'] and close['ally']==wide['ally'] and close['progress']==wide['progress']
+        if screenshot_dir:
+          Path(screenshot_dir).mkdir(parents=True,exist_ok=True)
+          pg.screenshot(path=str(Path(screenshot_dir)/f'don-{label}-{mode}-wide.png'),timeout=18000)
+        pg.locator('#gameplay-camera').click()
+        assert pg.evaluate('window.TheDon.snapshot().camera.view')=='close'
+        if screenshot_dir:
+          pg.screenshot(path=str(Path(screenshot_dir)/f'don-{label}-{mode}-close.png'),timeout=18000)
+        pg.locator('#pause').click()
+        pg.wait_for_function("window.TheDon.snapshot().screen === 'playing'")
         before=pg.evaluate('window.TheDon.snapshot().player.x')
         if label=='mobile':
           pos=pg.locator('[data-key=ArrowRight]').bounding_box()
@@ -85,7 +109,7 @@ with sync_playwright() as p:
         if screenshot_dir:
           Path(screenshot_dir).mkdir(parents=True,exist_ok=True)
           pg.screenshot(path=str(Path(screenshot_dir)/f'don-{label}-{mode}.png'),timeout=18000)
-        print(json.dumps({'viewport':label,'mode':mode,'speaker':expected,'move_x':pg.evaluate('window.TheDon.snapshot().player.x')-before,'page_errors':errors}),flush=True)
+        print(json.dumps({'viewport':label,'mode':mode,'speaker':expected,'move_x':pg.evaluate('window.TheDon.snapshot().player.x')-before,'close_px':close['camera'],'wide_px':wide['camera'],'page_errors':errors}),flush=True)
         ctx.close()
     browser.close()
 

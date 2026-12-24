@@ -35,5 +35,22 @@ The existing `deploy/build-casino.mjs` copies public/ and ships `/casino-floor/t
 * Completed chapters can persist one allowlisted running-joke topic in the existing version-1 local character memory. Failed runs, later episodes and replays cannot fabricate past memories; old saves remain valid. All humorous lines are fictional, never presented as real quotations or consciousness.
 * 21/21 local Node test groups passed, including six humor-specific groups for both roles and all nine chapters, cooldown and rotation, danger gate, persistence, invalid data and success-only debriefs. Isolated Chromium 158 software-WebGL browser smoke passed 4/4 on desktop (1366×768) and touch-emulated mobile (390×844), both roles. Each case loaded the actual game and verified dialogue speaker, controls, motion, pause/inspection/resume; a separate in-browser deterministic quiet-state fixture exercised a joke and success-debrief response with the correct fictional label and speaker. Zero uncaught page errors. Full live-arena joke timing and the rendered success result panel were not exercised through full mission completion; physical devices and nine-episode playthroughs remain unverified. Future vehicle, meal and leisure scene-specific comic hooks should be integrated when those scenes have a verified shared-branch runtime.
 
+## Close gameplay camera — 2026-12-23
+* The original wide arena camera rendered the human rigs as tiny markers. Gameplay now starts in a closer, fixed-heading, full-body view, with a responsive portrait adjustment and a bounded companion-aware framing offset. Select Wide view to recall the original tactical overview; select Close view to return to the larger view. The camera can be switched while playing or paused. The independent paused character inspection remains available.
+* Only the presentation changes: no character/world geometry scale, collision radius, movement speed, mission scoring, dialogue, or AI behavior changes. The original world-axis keyboard/touch mapping and gameplay-camera ground-ray mapping are retained. Switching clears stale pointer fire/aim. The portrait caption is constrained beside the minimap rather than overlapping it.
+* The isolated browser smoke harness compares the actual projected 3D rig bounds in both camera modes while paused (CSS pixel height; bounding-box projection, not a silhouette pixel count), verifies that both characters fit the viewport and both player/ally state and objective progress remain unchanged, and exercises the existing keyboard/touch, check-in, archival labels, character inspection and pause/resume flow. Measured results below.
+* **Actual evidence:** 21/21 Node regression test groups passed; both changed JavaScript files passed syntax checks; Python smoke harness compiled. Chromium 158.0.8127.0 software-WebGL isolated static game fixture (pinned Three.js r170 and branch-pinned shared input): 4/4 smoke cases passed. Desktop 1366×768 and touch-emulated mobile 390×844, both modes. Zero uncaught page errors; mobile caption/minimap spacing passed; positive X movement in all four cases. No full production build or real hardware tests.
+
+| Viewport / role | Player wide → close | Companion wide → close |
+|---|---:|---:|
+| desktop / ally | 37 → 174 px | 39 → 201 px |
+| desktop / don | 36 → 173 px | 39 → 201 px |
+| mobile / ally | 38 → 145 px | 41 → 163 px |
+| mobile / don | 38 → 144 px | 41 → 163 px |
+
+All eight measured character bounds fit the viewport in both views. This measures framing, not GPU performance or photorealism. The original gameplay input paths were retained; pointer-driven firing in both views and landscape/physical device testing were not independently exercised.
+
+* Next priority: original/approved high-resolution skinned likeness, proportions, surface textures and skin/cloth deformation; better close-range detail is now particularly important. No photorealistic or voice asset claims. All nine live browser playthroughs, physical mobile/desktop GPU performance, controller hardware and recorded voice/lip-sync are still release gates.
+
 ## Credits and boundaries
 Original Howard Rice Media / Blueback Gaming story and implementation. See campaign.js for factual biographical source links and separately labeled fictional dialogue. The titular public figure is not represented as actually having served in this fictional conflict. Enemies are machines in imaginary arenas. Existing games, backend and payment systems remain untouched.
