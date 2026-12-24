@@ -19,6 +19,41 @@ with sync_playwright() as p:
         page.locator('#equipment-toggle').click()
         model_ids=page.locator('#equipment-catalog [data-preview]').evaluate_all("(nodes)=>nodes.map(n=>n.dataset.preview)")
         assert len(model_ids)==58
+        # Switch objects without closing the turntable: one canvas/context,
+        # new identity, reset LOD, and graceful interruption/recovery.
+        preview=page.locator('#asset-preview')
+        page.locator('[data-preview=iris]').click()
+        page.wait_for_function("document.getElementById('asset-preview').dataset.modelId==='iris'")
+        page.evaluate("window.previewFixtureCanvas=document.querySelector('#preview-canvas canvas')")
+        page.locator('#preview-quality').click()
+        page.locator('[data-preview=cairn]').click()
+        page.wait_for_function("document.getElementById('asset-preview').dataset.modelId==='cairn'")
+        assert page.evaluate("window.previewFixtureCanvas===document.querySelector('#preview-canvas canvas')")
+        assert preview.get_attribute('data-lod')=='high'
+        assert preview.get_attribute('data-preview-state')=='ready'
+        # Actual extension-driven context loss, when supported by this browser.
+        has_extension=page.evaluate("""()=>{
+            const gl=window.previewFixtureCanvas.getContext('webgl2');
+            window.previewFixtureLoss=gl?.getExtension('WEBGL_lose_context');
+            if(!window.previewFixtureLoss)return false;
+            window.previewFixtureLoss.loseContext();return true;
+        }""")
+        if has_extension:
+            page.wait_for_function("document.getElementById('asset-preview').dataset.previewState==='context-lost'")
+            assert preview.get_attribute('data-triangles') is None
+            assert page.locator('#preview-turn').is_disabled() and page.locator('#preview-quality').is_disabled()
+            page.locator('[data-preview=mender]').click()
+            assert preview.get_attribute('data-preview-state')=='context-lost'
+            page.evaluate("window.previewFixtureLoss.restoreContext()")
+            page.wait_for_function("document.getElementById('asset-preview').dataset.modelId==='mender'",timeout=30000)
+            assert page.evaluate("window.previewFixtureCanvas===document.querySelector('#preview-canvas canvas')")
+            assert preview.get_attribute('data-preview-state')=='ready'
+            assert page.locator('#preview-turn').is_enabled()
+        page.locator('#preview-close').click()
+        assert page.locator('#preview-canvas canvas').count()==0
+        assert preview.get_attribute('data-preview-state') is None
+        page.evaluate("delete window.previewFixtureCanvas;delete window.previewFixtureLoss")
+        print(json.dumps({'viewport':label,'preview_canvas_reused':True,'actual_context_loss_restore':has_extension}),flush=True)
         checked=model_ids if label=='desktop' else ['lumen-pulse','aegis-field','iris','glyph','supply','cairn','wren','zephyr','silt','mosaic','deepwatch','spark','shieldkart','puffer','veil-vest','dune-mask','medsling','float','relay-tower','storybox','field-grid','shelter','lightbridge','triage','trace-gloves','sable-kit','bridge-guard','caretaker','roadrunner','tideway','breakwater','bluehaven']
         for id in checked:
             if os.getenv('THE_DON_MODEL_ID') not in (None,id):continue

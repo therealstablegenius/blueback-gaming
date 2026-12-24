@@ -1,0 +1,133 @@
+// Real Three.js model construction and disposal, fake canvas/context renderer.
+// This verifies lifecycle and UI contracts, not WebGL draw calls or GPU recovery.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {ARSENAL,itemFor} from '../public/the-don/arsenal.js';
+import {createAssetPreview} from '../public/the-don/arsenal-preview.js';
+
+class Element extends EventTarget{
+  constructor(){super();this.hidden=true;this.disabled=false;this.dataset={};this.children=[];this.attrs={};this.textContent='';}
+  setAttribute(key,value){this.attrs[key]=value}
+  append(el){this.children.push(el);el.parent=this}
+  remove(){if(this.parent){const list=this.parent.children;list.splice(list.indexOf(this),1);this.parent=null}}
+  scrollIntoView(){}
+  click(){if(!this.disabled)this.dispatchEvent(new Event('click'))}
+}
+function harness(){
+  const view=Object.fromEntries(['panel','host','title','turn','quality','stats','close'].map(k=>[k,new Element()]));
+  const renderers=[];
+  let failFactory=false;
+  const preview=createAssetPreview(view,{rendererFactory:()=>{
+    if(failFactory)throw Error('fixture initialization failure');
+    const canvas=new Element(),r={
+      domElement:canvas,draws:0,disposals:0,losses:0,lost:false,failDraw:false,scene:null,
+      info:{render:{triangles:0,calls:0}},setPixelRatio(v){this.ratio=v},setSize(w,h){this.size=[w,h]},
+      getContext(){return {isContextLost:()=>this.lost}},
+      render(scene){if(this.failDraw)throw Error('fixture draw failure');
+        this.draws++;this.scene=scene;
+        // CPU estimate from actual visible indexed/non-indexed geometry.
+        let triangles=0,calls=0;
+        scene.traverseVisible(n=>{if(!n.isMesh)return;calls++;
+          triangles+=(n.geometry.index?.count??n.geometry.attributes.position.count)/3*(n.isInstancedMesh?n.count:1);
+        });
+        this.info.render={triangles,calls};
+      },
+      dispose(){this.disposals++},
+      forceContextLoss(){this.losses++;this.lost=true;canvas.dispatchEvent(new Event('webglcontextlost',{cancelable:true}))},
+      lose(){this.lost=true;const e=new Event('webglcontextlost',{cancelable:true});canvas.dispatchEvent(e);return e.defaultPrevented},
+      restore(){this.lost=false;canvas.dispatchEvent(new Event('webglcontextrestored'))}
+    };
+    renderers.push(r);return r;
+  }});
+  return {view,preview,renderers,failFactory:()=>{failFactory=true},allowFactory:()=>{failFactory=false}};
+}
+function watchResources(root){
+  const counts=new Map();
+  root.traverse(n=>{
+    for(const asset of [n.geometry,...[].concat(n.material??[])]){
+      if(!asset||counts.has(asset))continue;
+      counts.set(asset,0);asset.addEventListener('dispose',()=>counts.set(asset,counts.get(asset)+1));
+    }
+  });
+  assert.ok(counts.size>0);
+  return ()=>assert.ok([...counts.values()].every(n=>n===1),'each geometry/material must be released exactly once');
+}
+function ready(h,id){
+  const {panel,host,title,turn,quality}=h.view;
+  assert.equal(panel.hidden,false);
+  assert.equal(panel.dataset.previewState,'ready');
+  assert.equal(panel.dataset.modelId,id);
+  assert.equal(panel.dataset.lod,'high');
+  assert.ok(Number(panel.dataset.triangles)>0);
+  assert.equal(title.textContent,itemFor(id).name);
+  assert.equal(host.children.length,1);
+  assert.equal(turn.disabled,false);
+  assert.equal(quality.disabled,false);
+}
+test('all 58 entries switch in one lazy context; outgoing actual Three resources are disposed once',()=>{
+  const h=harness();assert.equal(h.renderers.length,0);assert.ok(h.view.turn.disabled);
+  let disposed=null,previousRoot=null;
+  for(const item of ARSENAL){
+    h.preview.show(item.id);ready(h,item.id);
+    assert.equal(h.renderers.length,1);
+    const r=h.renderers[0],root=r.scene.children.at(-1);
+    assert.equal(h.view.host.children[0],r.domElement);
+    if(disposed){disposed();assert.equal(previousRoot.parent,null);}
+    previousRoot=root;disposed=watchResources(root);
+    const high=Number(h.view.panel.dataset.triangles);
+    h.view.turn.click();h.view.quality.click();
+    assert.equal(h.view.panel.dataset.lod,'low');
+    assert.ok(Number(h.view.panel.dataset.triangles)<high,item.id);
+    assert.equal(r.disposals,0);assert.equal(r.losses,0);
+  }
+  h.view.close.click();disposed();assert.equal(previousRoot.parent,null);
+  const r=h.renderers[0];assert.equal(r.disposals,1);assert.equal(r.losses,1);
+  assert.equal(h.view.host.children.length,0);assert.equal(h.view.panel.hidden,true);
+  assert.deepEqual(h.view.panel.dataset,{});assert.ok(h.view.quality.disabled);
+  h.preview.close();assert.equal(r.disposals,1);
+  h.preview.show('iris');ready(h,'iris');assert.equal(h.renderers.length,2);
+  h.preview.close();assert.equal(h.renderers[1].disposals,1);
+});
+test('context interruption removes stale metrics, blocks controls and redraws the newest selection on restore',()=>{
+  const h=harness();h.preview.show('glyph');const r=h.renderers[0];
+  h.view.quality.click();const draws=r.draws;
+  assert.equal(r.lose(),true);
+  assert.deepEqual(h.view.panel.dataset,{previewState:'context-lost'});
+  assert.ok(h.view.turn.disabled&&h.view.quality.disabled);
+  h.view.turn.click();h.view.quality.click();assert.equal(r.draws,draws);
+  r.restore();assert.equal(h.view.panel.dataset.lod,'low');assert.equal(r.draws,draws+1);
+  assert.equal(r.lose(),true);
+  const disposed=watchResources(r.scene.children.at(-1));
+  h.preview.show('cairn');disposed();
+  assert.equal(h.view.title.textContent,itemFor('cairn').name);
+  assert.deepEqual(h.view.panel.dataset,{previewState:'context-lost'});
+  assert.equal(h.renderers.length,1);
+  r.restore();ready(h,'cairn');assert.equal(h.view.host.children[0],r.domElement);
+  r.lose();h.preview.close();const before=r.draws;r.restore();
+  assert.equal(r.draws,before);assert.equal(h.view.panel.hidden,true);
+  assert.deepEqual(h.view.panel.dataset,{});
+});
+test('initialization and render failures release resources, clear stale stats, and permit a fresh inspection',()=>{
+  const h=harness();h.failFactory();h.preview.show('iris');
+  assert.deepEqual(h.view.panel.dataset,{previewState:'unavailable'});
+  assert.equal(h.view.panel.hidden,false);assert.equal(h.view.host.children.length,0);
+  assert.ok(h.view.turn.disabled&&h.view.quality.disabled);
+  h.allowFactory();h.preview.show('mender');ready(h,'mender');
+  const r=h.renderers[0],disposed=watchResources(r.scene.children.at(-1));
+  r.failDraw=true;h.view.turn.click();disposed();
+  assert.deepEqual(h.view.panel.dataset,{previewState:'unavailable'});assert.equal(h.view.host.children.length,0);
+  assert.equal(r.losses,1);assert.equal(r.disposals,1);
+  assert.match(h.view.stats.textContent,/retry/);
+  h.preview.show('harbor');ready(h,'harbor');assert.equal(h.renderers.length,2);
+  h.preview.show('invalid');assert.ok(h.view.panel.hidden);
+  assert.deepEqual(h.view.panel.dataset,{});assert.equal(h.view.host.children.length,0);
+});
+test('context loss detected during a static draw cannot publish stale ready metrics',()=>{
+  const h=harness();h.preview.show('iris');const r=h.renderers[0],render=r.render.bind(r);
+  r.render=s=>{render(s);r.lost=true};
+  h.view.quality.click();
+  assert.deepEqual(h.view.panel.dataset,{previewState:'context-lost'});
+  assert.ok(h.view.quality.disabled);
+  r.render=render;r.restore();assert.equal(h.view.panel.dataset.lod,'low');
+  assert.equal(h.view.panel.dataset.previewState,'ready');h.preview.close();
+});
