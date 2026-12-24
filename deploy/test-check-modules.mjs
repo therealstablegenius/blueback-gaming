@@ -1,10 +1,11 @@
 // The build must refuse code that cannot load, and must not complain about code that can. See check-modules.mjs.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from 'node:fs';
+import {spawnSync} from 'node:child_process';
+import {cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {dirname, join} from 'node:path';
-import {BUNDLED, checkModules, refuseBrokenBuild} from './check-modules.mjs';
+import {BUNDLED, checkModules, orDelete, refuseBrokenBuild} from './check-modules.mjs';
 
 const CORE = `export const EYE = 1.7;\nexport function rayAABB(a, b) {\n  return a < b;\n}\nexport class Core { run() { return EYE; } }\n`;
 /** Writes the files to a new folder, hands it to use(), and removes it. */
@@ -87,13 +88,28 @@ test('a long file of joined strings is still refused when it is cut off', (t) =>
 test('a script that is not a valid module cannot be imported', (t) => {
   only(faults(t, {'old.js': 'with (Math) max(1);', 'g.js': "import './old.js';"}), 'g.js', './old.js', 'not valid as a module');
 });
-test('a refused build is deleted; a good one is left alone; bundled sources count too', (t) => {
-  const good = folder(t, {'dist/a.js': 'run();', 'src/table.js': "import {x} from './engine.js'; import * as T from 'three'; T.go(x);", 'src/engine.js': 'export const x = 1;'});
-  refuseBrokenBuild(good, join(good, 'dist'), ['src']); assert.ok(existsSync(join(good, 'dist/a.js')));
-  const bad = folder(t, {'dist/a.js': 'STUB', 'dist/index.html': 'x', 'src/a.js': 'run();'});
-  assert.throws(() => refuseBrokenBuild(bad, join(bad, 'dist'), ['src']), /a\.js: no code/); assert.ok(!existsSync(join(bad, 'dist'))); assert.ok(existsSync(join(bad, 'src/a.js')));
-  writeFileSync(join(good, 'src/engine.js'), 'STUB');
-  assert.throws(() => refuseBrokenBuild(good, join(good, 'dist'), ['src']), /source src\/engine\.js: no code/); assert.ok(!existsSync(join(good, 'dist')));
+test('a build with broken code is refused, and so is one bundled from broken sources', (t) => {
+  const dir = folder(t, {'dist/a.js': 'run();', 'src/table.js': "import {x} from './engine.js'; import * as T from 'three'; T.go(x);", 'src/engine.js': 'export const x = 1;'}), check = () => refuseBrokenBuild(dir, join(dir, 'dist'), ['src']);
+  check();
+  writeFileSync(join(dir, 'src/engine.js'), 'STUB'); assert.throws(check, /source src\/engine\.js: no code/);
+  writeFileSync(join(dir, 'dist/a.js'), 'STUB'); assert.throws(check, /  a\.js: no code/);
+});
+test('a failed build is deleted and its own error comes through, even if the delete fails', (t) => {
+  const dir = folder(t, {'dist/a.js': 'run();', 'src/a.js': 'run();'}), out = join(dir, 'dist'), first = Error('first');
+  assert.equal(orDelete(out, () => 7), 7); assert.ok(existsSync(out));
+  const fail = () => { throw first; }, said = t.mock.method(console, 'error', () => {});
+  assert.throws(() => orDelete(out, fail, () => { throw Error('busy'); }), (e) => e === first); assert.match(said.mock.calls[0].arguments[0], /busy/);
+  assert.throws(() => orDelete(out, fail), (e) => e === first); assert.ok(!existsSync(out)); assert.ok(existsSync(join(dir, 'src/a.js')));
+});
+test('the real build leaves no folder when esbuild stops it early', (t) => {
+  // A copy of what the first steps read, with the stub that broke graphics/ on December 24, and an older build in place.
+  const repo = join(import.meta.dirname, '..'), dir = folder(t, {'dist-casino/index.html': 'an older build'});
+  for (const f of ['package.json', 'deploy', 'public', 'graphics', 'src']) cpSync(join(repo, f), join(dir, f), {recursive: true});
+  for (const f of ['node_modules', 'axiom0-casino']) symlinkSync(join(repo, f), join(dir, f), 'dir'); // only read
+  writeFileSync(join(dir, 'graphics/AxiomHyperEngine.js'), 'PLACEHOLDER_WILL_REPLACE');
+  const r = spawnSync(process.execPath, ['deploy/build-casino.mjs'], {cwd: dir, encoding: 'utf8', timeout: 60000});
+  assert.equal(r.status, 1, r.stderr); assert.match(r.stderr, /AxiomHyperEngine\.js" has no exports/); // esbuild's error, not a later one
+  assert.ok(!existsSync(join(dir, 'dist-casino')));
 });
 test('the build runs the check last, and the sources it bundles are all sound', () => {
   const build = readFileSync(new URL('./build-casino.mjs', import.meta.url), 'utf8');

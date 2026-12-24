@@ -130,12 +130,18 @@ export function checkModules(root, paths = ['.'], {browser = true} = {}) {
 /** Code that is bundled into the site, so a fault in it can be hidden by the bundler. */
 export const BUNDLED = ['graphics', 'engine/axiom/src', ...['postfx-src.js', 'gltf-src.js', 'i70-kit-src.js', 'chess-rules-src.js', 'prospect-core.js'].map((f) => 'axiom0-casino/floor/' + f)];
 
-/** The last step of the build. On any fault it deletes the output, so nothing can publish it, and throws. */
+/** The last step of the build: throws, listing every fault, if any game code cannot load. */
 export function refuseBrokenBuild(repo, out, bundled = BUNDLED) {
-  let faults;
-  try { faults = [...checkModules(out).faults, ...checkModules(repo, bundled, {browser: false}).faults.map((f) => 'source ' + f)]; }
-  catch (e) { rmSync(out, {recursive: true, force: true}); throw e; }
-  if (!faults.length) return;
-  rmSync(out, {recursive: true, force: true});
-  throw Error(`This build was refused and deleted, because some game code cannot load:\n  ${faults.join('\n  ')}`);
+  const faults = [...checkModules(out).faults, ...checkModules(repo, bundled, {browser: false}).faults.map((f) => 'source ' + f)];
+  if (faults.length) throw Error(`This build was refused, because some game code cannot load:\n  ${faults.join('\n  ')}`);
+}
+
+/** Runs build() and returns its result. If it throws, deletes `out`, so nothing can publish a partial site, and throws the
+ *  same error. When the delete fails too, that is only a warning: the first error is the one to fix. */
+export function orDelete(out, build, remove = rmSync) {
+  try { return build(); }
+  catch (e) {
+    try { remove(out, {recursive: true, force: true}); } catch (x) { console.error(`Could not delete the failed build in ${out}: ${x.message}. Do not publish it.`); }
+    throw e;
+  }
 }

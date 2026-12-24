@@ -1,5 +1,5 @@
 import {stamp} from './stamp.mjs';
-import {refuseBrokenBuild} from './check-modules.mjs';
+import {orDelete,refuseBrokenBuild} from './check-modules.mjs';
 import {writePolicies} from './policies.mjs';
 import {buildEngine} from './build-engine.mjs';
 import {writeStorePages} from './store-pages.mjs';
@@ -36,6 +36,9 @@ export function buildCasino(out=join(repo,'dist-casino')) {
   out=resolve(out);
   // Never erase source files or an arbitrary output directory.
   if(out!==join(repo,'dist-casino'))throw Error('Build output must be dist-casino');
+  return orDelete(out,()=>assemble(out)); // a build that fails at any step leaves nothing to publish
+}
+function assemble(out) {
   const rootPublic=join(repo,'public'),floor=join(repo,'axiom0-casino','floor');
   for(const artifact of ['media/afrotron-promo.mp4','media/afrotron-promo.webp','media/rooms.webp','media/blueback-opening.mp4','media/opening-poster.webp','index.html','room.html','room.js','club-api.js','admin.html','admin.js','sw.js']) {
     const file=join(rootPublic,artifact);
@@ -153,7 +156,7 @@ export function buildCasino(out=join(repo,'dist-casino')) {
   addNarrator(out); addRadio(out); // after the store editions, which carry no YouTube
   writePolicies(repo,out); // /privacy/<game>: one privacy policy per game
   stamp(repo,out);
-  refuseBrokenBuild(repo,out); // last: deletes the build and throws if any game code in it cannot load
+  refuseBrokenBuild(repo,out); // last: throws if any game code in it cannot load
   return {out,preservedOpening};
 }
 if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
