@@ -1,0 +1,455 @@
+{
+  "reviewDate": "2026-12-24",
+  "sourceMain": "470ff8b7dfbdf4e15aea1bd847c47920b08e618e",
+  "references": [
+    {
+      "name": "North-East Branch Library",
+      "url": "https://kclibrary.org/locations/north-east",
+      "group": "City / regional",
+      "description": "Public library, technology and community resources; confirm hours",
+      "response": "200\thttps://kclibrary.org/locations/north-east",
+      "address": "6000 Wilson Ave, Kansas City, MO 64123",
+      "geocodeURL": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=6000+Wilson+Ave%2C+Kansas+City%2C+MO+64123&benchmark=Public_AR_Current&format=json",
+      "geocodeResponse": "200\thttps://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=6000+Wilson+Ave%2C+Kansas+City%2C+MO+64123&benchmark=Public_AR_Current&format=json",
+      "publisher": "Kansas City Public Library",
+      "coverage": "Kansas City, MO; public library service area",
+      "datasetId": null,
+      "terms": "Static link only; no provider records, service status or page content republished. Provider terms govern use.",
+      "title": "North-East Branch | Kansas City Public Library"
+    },
+    {
+      "name": "Seven Oaks Park",
+      "url": "https://kcparks.org/places/seven-oaks-park/",
+      "group": "City / regional",
+      "description": "Public park and recreation information",
+      "response": "200\thttps://kcparks.org/places/seven-oaks-park/",
+      "address": "4300 E 38th St, Kansas City, MO 64128",
+      "geocodeURL": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=4300+E+38th+St%2C+Kansas+City%2C+MO+64128&benchmark=Public_AR_Current&format=json",
+      "geocodeResponse": "200\thttps://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=4300+E+38th+St%2C+Kansas+City%2C+MO+64128&benchmark=Public_AR_Current&format=json",
+      "publisher": "KC Parks & Recreation",
+      "coverage": "Third Council District, Kansas City, MO",
+      "datasetId": null,
+      "terms": "Static link only; no provider records, service status or page content republished. Provider terms govern use.",
+      "title": "Seven Oaks Park - Kansas City Parks & Recreation"
+    },
+    {
+      "name": "Prospect Plaza Park",
+      "url": "https://kcparks.org/places/prospect-plaza-park/",
+      "group": "City / regional",
+      "description": "Public park and recreation information",
+      "response": "200\thttps://kcparks.org/places/prospect-plaza-park/",
+      "address": "1100 Prospect Ave, Kansas City, MO 64127",
+      "geocodeURL": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=1100+Prospect+Ave%2C+Kansas+City%2C+MO+64127&benchmark=Public_AR_Current&format=json",
+      "geocodeResponse": "200\thttps://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=1100+Prospect+Ave%2C+Kansas+City%2C+MO+64127&benchmark=Public_AR_Current&format=json",
+      "publisher": "KC Parks & Recreation",
+      "coverage": "Third Council District, Kansas City, MO",
+      "datasetId": null,
+      "terms": "Static link only; no provider records, service status or page content republished. Provider terms govern use.",
+      "title": "Prospect Plaza Park - Kansas City Parks & Recreation"
+    },
+    {
+      "name": "Kansas City fire station map",
+      "url": "https://data.kcmo.org/d/h3f8-cpr4",
+      "group": "City / regional",
+      "description": "Official municipal fire station locations dataset (h3f8-cpr4); not a dispatch tool",
+      "response": "200\thttps://data.kcmo.org/Public-Safety/Fire-Stations/h3f8-cpr4",
+      "publisher": "Open Data KC / KCFD",
+      "coverage": "Kansas City, MO municipal fire station locations",
+      "datasetId": "h3f8-cpr4",
+      "terms": "Static link only; no provider records, service status or page content republished. Provider terms govern use.",
+      "title": "Fire Stations | Open Data KC | data.kcmo.org",
+      "sourceUpdated": "2026-11-02",
+      "termsURL": "https://data.kcmo.org/terms"
+    },
+    {
+      "name": "Missouri GeoSTRAT",
+      "url": "https://dnr.mo.gov/land-geology/maps-data-research/geosciences-technical-resource-assessment-tool-geostrat",
+      "group": "Missouri",
+      "description": "State geology and public geospatial map resources",
+      "response": "200\thttps://dnr.mo.gov/land-geology/maps-data-research/geosciences-technical-resource-assessment-tool-geostrat",
+      "publisher": "Missouri Department of Natural Resources",
+      "coverage": "Missouri statewide",
+      "datasetId": null,
+      "terms": "Static link only; no provider records, service status or page content republished. Provider terms govern use.",
+      "title": "Geosciences Technical Resource Assessment Tool (GeoSTRAT) | Missouri Department of Natural Resources"
+    },
+    {
+      "name": "Harvesters food assistance",
+      "url": "https://www.harvesters.org/get-food-assistance/food-locator",
+      "group": "City / regional",
+      "description": "Regional food assistance locator; confirm site availability with provider",
+      "response": "200\thttps://www.harvesters.org/get-food-assistance/food-locator",
+      "publisher": "Harvesters",
+      "coverage": "Greater Kansas City and Topeka food bank service region",
+      "datasetId": null,
+      "terms": "Static link only; no provider records, service status or page content republished. Provider terms govern use.",
+      "title": "Food Locator - Harvesters"
+    },
+    {
+      "name": "Missouri DNR GIS Open Data",
+      "url": "https://gis-modnr.opendata.arcgis.com/",
+      "group": "Missouri",
+      "description": "Public state environmental and natural-resource GIS catalog",
+      "response": "200\thttps://gis-modnr.opendata.arcgis.com/",
+      "publisher": "Missouri Department of Natural Resources",
+      "coverage": "Missouri statewide GIS catalog",
+      "datasetId": null,
+      "terms": "Static link only; no provider records, service status or page content republished. Provider terms govern use.",
+      "title": "Missouri Department of Natural Resources"
+    },
+    {
+      "name": "USDA food and nutrition assistance",
+      "url": "https://www.fna.usda.gov/programs",
+      "group": "Federal",
+      "description": "Federal nutrition assistance program directory",
+      "response": "200\thttps://www.fna.usda.gov/programs",
+      "publisher": "USDA Food and Nutrition Administration",
+      "coverage": "United States federal nutrition programs",
+      "datasetId": null,
+      "terms": "Static link only; no provider records, service status or page content republished. Provider terms govern use.",
+      "title": "FNA Nutrition Programs | Food and Nutrition Administration",
+      "requestedURL": "https://www.fns.usda.gov/programs"
+    }
+  ],
+  "waypoints": [
+    {
+      "id": "prospect-plaza-park",
+      "source": "https://kcparks.org/places/prospect-plaza-park/",
+      "address": "1100 Prospect Ave, Kansas City, MO 64127",
+      "gameReference": {
+        "lat": 39.100584083407,
+        "lon": -94.551399803235
+      },
+      "tigerLineId": "91449331",
+      "benchmark": "Public_AR_Current",
+      "benchmarkId": "4",
+      "sourceTerms": "U.S. Census Bureau public-domain address-range geocoding",
+      "sourceTermsURL": "https://www.census.gov/about/policies/quality/copyright.html",
+      "sourceDocumentation": "https://www.census.gov/programs-surveys/geography/technical-documentation/complete-technical-documentation/census-geocoder.html",
+      "independentCheck": {
+        "cityDatasetId": "6mtg-8522",
+        "objectId": "408",
+        "district": "3",
+        "sourceDate": "2016-05-26",
+        "sourceURL": "https://data.kcmo.org/resource/6mtg-8522.json?%24where=objectid%3D408",
+        "note": "City boundary consulted only: address-range point is about 3 m east of the park polygon at its northeast corner; no municipal geometry republished.",
+        "termsURL": "https://data.kcmo.org/terms"
+      },
+      "tileURL": "https://bluebackgaming.com/api/kc/tile/46/70",
+      "tileRoads": {
+        "v": 1,
+        "c": 46,
+        "r": 70,
+        "s": [
+          [
+            "Prospect Ave",
+            3,
+            [
+              2868,
+              4000,
+              2855,
+              3595,
+              2847,
+              3467,
+              2787,
+              2471,
+              2731,
+              1547,
+              2677,
+              639,
+              2644,
+              0
+            ]
+          ],
+          [
+            "E 10th St",
+            3,
+            [
+              422,
+              1626,
+              2731,
+              1547,
+              4886,
+              1480,
+              5000,
+              1476
+            ]
+          ],
+          [
+            "E 10th St",
+            3,
+            [
+              0,
+              1362,
+              408,
+              1354
+            ]
+          ],
+          [
+            "E 10 St",
+            3,
+            [
+              0,
+              1362,
+              408,
+              1354
+            ]
+          ],
+          [
+            "Olive St",
+            3,
+            [
+              484,
+              4000,
+              469,
+              3660,
+              413,
+              2550
+            ]
+          ],
+          [
+            "E 11 St",
+            3,
+            [
+              374,
+              720,
+              2677,
+              639,
+              4834,
+              565,
+              5000,
+              558
+            ]
+          ],
+          [
+            "E 11 St",
+            3,
+            [
+              0,
+              158,
+              345,
+              143
+            ]
+          ],
+          [
+            "E 11th St",
+            3,
+            [
+              0,
+              158,
+              345,
+              143
+            ]
+          ],
+          [
+            "E 11th St",
+            3,
+            [
+              374,
+              720,
+              2677,
+              639,
+              4834,
+              565,
+              5000,
+              558
+            ]
+          ],
+          [
+            "Wabash Ave",
+            3,
+            [
+              1603,
+              4000,
+              1588,
+              3629,
+              1524,
+              2512
+            ]
+          ],
+          [
+            "E 10 St",
+            3,
+            [
+              422,
+              1626,
+              2731,
+              1547,
+              4886,
+              1480,
+              5000,
+              1476
+            ]
+          ],
+          [
+            "E 8 St",
+            3,
+            [
+              0,
+              3675,
+              469,
+              3660,
+              1588,
+              3629,
+              2855,
+              3595
+            ]
+          ],
+          [
+            "Prospect Blvd",
+            3,
+            [
+              2868,
+              4000,
+              2855,
+              3595,
+              2847,
+              3467,
+              2787,
+              2471,
+              2731,
+              1547,
+              2677,
+              639,
+              2644,
+              0
+            ]
+          ],
+          [
+            "Olive St",
+            3,
+            [
+              472,
+              2548,
+              422,
+              1626,
+              408,
+              1354,
+              374,
+              720,
+              345,
+              143,
+              338,
+              0
+            ]
+          ],
+          [
+            "Chestnut Ave",
+            3,
+            [
+              4940,
+              2420,
+              4915,
+              1973,
+              4886,
+              1480,
+              4834,
+              565,
+              4806,
+              0
+            ]
+          ],
+          [
+            "E 8th St",
+            3,
+            [
+              0,
+              3675,
+              469,
+              3660,
+              1588,
+              3629,
+              2855,
+              3595
+            ]
+          ],
+          [
+            "E 9 St",
+            3,
+            [
+              0,
+              2563,
+              413,
+              2550,
+              472,
+              2548,
+              1524,
+              2512,
+              2787,
+              2471,
+              4940,
+              2420,
+              5000,
+              2418
+            ]
+          ],
+          [
+            "E 9th St S",
+            3,
+            [
+              0,
+              2563,
+              413,
+              2550,
+              472,
+              2548,
+              1524,
+              2512,
+              2787,
+              2471,
+              4940,
+              2420,
+              5000,
+              2418
+            ]
+          ],
+          [
+            "E 8 St",
+            3,
+            [
+              2847,
+              3467,
+              5000,
+              3417
+            ]
+          ],
+          [
+            "E 8th St",
+            3,
+            [
+              2847,
+              3467,
+              5000,
+              3417
+            ]
+          ]
+        ],
+        "missing": [],
+        "b": [],
+        "a": [],
+        "n": []
+      },
+      "nearestGameStreet": "E 11 St",
+      "offsetMeters": 6.39008632944164,
+      "verification": "Approximate map stop, not surveyed entrance or tested road route"
+    }
+  ],
+  "holds": [
+    {
+      "name": "Seven Oaks Park",
+      "reason": "Official public address has no Census match; City polygon is from 2016, not used as new stop. Link only."
+    },
+    {
+      "name": "North-East Branch Library",
+      "reason": "Census matches Wilson Rd rather than Wilson Ave, outside simplified third-district boundary. Link only."
+    },
+    {
+      "name": "National Broadband Map",
+      "reason": "Direct 403; not added"
+    },
+    {
+      "name": "Missouri 211 community resources",
+      "reason": "Overlap with existing 211 and non-statewide coverage; not added"
+    }
+  ]
+}
