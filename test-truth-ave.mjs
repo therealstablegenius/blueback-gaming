@@ -21,6 +21,17 @@ async function floor(name) {
 }
 await floor('bullet-trivia-bank.js');
 const C = await floor('truth-ave-core.js');
+test('Truth Ave shared engine exports the complete GPS and player runtime contract', () => {
+ for (const name of ['makeGeodesic', 'blackbodyRGB', 'rayAABB', 'SpatialManifoldIndex', 'AxiomHyperGeodesicCore']) {
+  assert.equal(typeof C[name], 'function', name + ' must be exported by the actual core, not a truncated stub');
+ }
+ assert.equal(typeof C.Q64?.fromFloat, 'function');
+ const geodesic = C.makeGeodesic();
+ const point = geodesic.toMeters(39.1069, -94.5557);
+ assert.ok(Number.isFinite(point.x) && Number.isFinite(point.z));
+ const back = geodesic.toLatLon(point.x, point.z);
+ assert.ok(Math.abs(back.lat - 39.1069) < 1e-9 && Math.abs(back.lon + 94.5557) < 1e-9);
+});
 await floor('gnc-apn-guidance.js'); await floor('bb-music.js'); // the city profiles import the overseas mix
 await floor('bb-store.js'); await floor('werewolf-tour.js'); const CITYMOD = await floor('truth-ave-city.js');
 const LOCAL_STREETS=await floor('local-city-streets.js'); await floor('london-crossings.js');
