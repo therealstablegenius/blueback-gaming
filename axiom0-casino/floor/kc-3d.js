@@ -29,6 +29,8 @@ import { Player } from './bb-player.js';
 import { Tour } from './kc-tour.js';
 import { HonkCorner } from './kc-honk.js';
 import { mapMaterials, mapSurfaceUV, createSurfaceLOD } from './kc-map-materials.js';
+import { mountVideoBillboard } from './bb-video-billboard.js';
+import { hallSite } from './bb-video-billboard-core.js';
 import { LiveCity, StreetFurniture, kcMaterials, DISTRICTS, findPlace, tileAt, onGrid, KC_CREDIT } from './kc-live.js';
 
 const $ = (id) => document.getElementById(id), params = new URLSearchParams(location.search);
@@ -148,6 +150,15 @@ const honk = new HonkCorner(scene, camera, { canvas: renderer.domElement, geo, n
 const third = new DistrictPanel(document.getElementById('third'), { scene, geo, ground: (x, z) => ground(x, z), go: (lat, lon, label) => {if(cam.mode==='ride'||cam.mode==='drive')setMode('orbit');return go(lat, lon, label);}, low: LOW, where: () => geo.toLatLon(cam.x, cam.z), base: () => cam.y });
 const player = new Player(document.getElementById('player'));
 const blocked = (x, z, R) => { for (const t of city.near(x, z, 30)) for (const c of t.colliders || []) { const qx = Math.max(c.minX, Math.min(x, c.maxX)), qz = Math.max(c.minZ, Math.min(z, c.maxZ)); if (Math.hypot(x - qx, z - qz) < R) return true; } return false; };
+// City Hall's existing tour landmark. Try only clear sites to the south, after terrain loads.
+const hallAnchor=geo.toMeters(39.10057,-94.578);
+void mountVideoBillboard(scene,camera,()=>hallSite(hallAnchor,(x,z)=>{
+  const tiles=city.near(x,z,45);
+  const streets=tiles.flatMap(t=>t.streets||[]);
+  if(!streets.length||blocked(x,z,6.5))return false;
+  // The entire 12 m display footprint stays clear of road centre ribbons.
+  return [-6,0,6].every(dx=>{const n=nearestOnStreets(streets,x+dx,z);return n&&n.d>(n.street.width||12)/2+2.5;});
+},ground),renderer.domElement).catch(()=>{});
 const drive = new Drive(scene, { ground: (x, z) => ground(x, z), blocked, cars: () => traffic.cars });
 const cam = { mode: 'orbit', x: 0, z: 0, y: 45, dist: 420, yaw: 0.5, pitch: 0.75, px: 0, py: 120, pz: 0, vy: 0 };
 // The Apex 300: Fly mode pilots it from behind. It lands on streets, yards and roofs, and buildings stop it.
