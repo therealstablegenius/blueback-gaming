@@ -74,9 +74,19 @@ export class Station {
         this.draw();
       });
     } else {
-      for (const k of ['pointerup', 'keyup', 'touchend']) addEventListener(k, go, { capture: true, passive: true });
+      // Sound starts inside the touch (browsers only allow it there), but the box waits for that touch's click to land, so
+      // the radio never opens over the button the player just pressed.
+      for (const k of ['pointerup', 'keyup', 'touchend']) addEventListener(k, (e) => { if (this.allowed && !this.live && e.type !== 'keyup') this.settle(); go(); }, { capture: true, passive: true });
     }
     document.addEventListener('visibilitychange', () => { if (!this.live) return; if (document.hidden) this.rest(); else { this.n = -1; this.tick(); } }); setInterval(() => this.tick(), 500); this.duck(); this.draw();
+    // Keep the box off the game's buttons (and, where it can, its read-outs and messages) as they come and go: see place().
+    let queued = 0; const soon = () => { if (!queued) queued = requestAnimationFrame(() => { queued = 0; this.place(); }); };
+    addEventListener('resize', soon); addEventListener('scroll', soon, { capture: true, passive: true }); setInterval(() => this.place(), 1500);
+  }
+  /** Hold the box's look as it is until the click from the current touch has been delivered (or 800 ms, if none comes). */
+  settle() {
+    if (this.settling) return; this.settling = true; const end = () => { if (!this.settling) return; this.settling = false; this.draw(); };
+    addEventListener('click', () => setTimeout(end, 0), { once: true }); setTimeout(end, 800);
   }
   get on() { return this.set.on; }
   get allowed() { return this.set.on && (!this.master || this.master.enabled); }
@@ -124,15 +134,41 @@ export class Station {
     if (d.event === 'onError') { if (i === 152 || i === 153) this.youtube = false; else if (this.air) this.dead.add(this.air.song.id); if (this.live && !this.gap) this.fillGap(); return; }
     if (typeof state === 'number' && state !== this.yt) { this.yt = state; if (state === 1) { this.stuck = false; if (!this.live || !this.allowed || this.held) this.cmd('pauseVideo'); else this.wave.stop(); } if (state === 0 && this.begun && !this.gap && this.live) this.fillGap(true); this.draw(); }
   }
+  /**
+   * Where the box sits. It keeps its corner (the page's, or the one the player picked with Move) and slides along that
+   * corner's edges to the nearest spot over none of the game's buttons and as little of its read-outs and messages as it
+   * can. Only the position changes: the video is never moved in the page, so a song keeps playing.
+   */
+  place() {
+    const b = this.box; if (!b || document.hidden || this.settling) return; const W = innerWidth, H = innerHeight, d = document.documentElement, scrolls = d.scrollHeight > H + 4;
+    const x0 = b.offsetLeft, y0 = b.offsetTop, w = b.offsetWidth, h = b.offsetHeight, c = CORNERS[this.corner % 5], m = 6, seen = [];
+    for (const e of document.body.getElementsByTagName('*')) {
+      if (b.contains(e) || e.contains(b) || /^(SCRIPT|STYLE|LINK|META|SOURCE|TEMPLATE|NOSCRIPT|BR)$/.test(e.tagName)) continue;
+      const q = e.getBoundingClientRect(); if (q.width < 2 || q.height < 2 || q.width * q.height > W * H * 0.3 || q.right <= 0 || q.bottom <= 0 || q.left >= W || q.top >= H) continue;
+      const t = e.tagName, k = e.disabled ? 2 : /^(BUTTON|INPUT|SELECT|TEXTAREA|A)$/.test(t) || /button|slider|switch|tab/.test(e.getAttribute('role') || '') || /(^|[\s_-])(stick|joy|joystick|dpad|pad|btn|touch-btn)([\s_-]|$)/i.test(typeof e.className === 'string' ? e.className : '') ? 1000 : scrolls ? 0 : /^(CANVAS|SVG|PROGRESS|METER|VIDEO|IFRAME)$/i.test(t) ? 4 : [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) ? 2 : 0;
+      if (!k || (e.checkVisibility && !e.checkVisibility({ opacityProperty: true, visibilityProperty: true }))) continue;
+      if (k === 1000) { const p = document.elementsFromPoint(Math.min(W - 1, Math.max(0, (q.left + q.right) / 2)), Math.min(H - 1, Math.max(0, (q.top + q.bottom) / 2))).find((n) => !b.contains(n)); if (p && !e.contains(p) && !p.contains(e)) continue; } // a button under another panel can't be pressed anyway
+      seen.push([q.left - m, q.top - m, q.right + m, q.bottom + m, k]);
+    }
+    const cost = (x, y) => { let v = 0; for (const [a, t, z, u, k] of seen) { const ix = Math.min(z, x + w) - Math.max(a, x), iy = Math.min(u, y + h) - Math.max(t, y); if (ix > 0 && iy > 0) v += ix * iy * k; } return v; };
+    const fit = (x, y) => x >= 4 && y >= 4 && x + w <= W - 4 && y + h <= H - 4, top = c === 'tl' || c === 'tr', left = c === 'tl' || c === 'bl', spots = [[x0, y0]];
+    for (let i = 8; i < Math.max(W, H); i += 8) spots.push(...(c === 'mr' ? [[x0, y0 - i], [x0, y0 + i]] : [[x0, top ? y0 + i : y0 - i], [left ? x0 + i : x0 - i, y0]])); // nearest first: along the side, then along the top or bottom
+    const hx = x0 + (this.dx || 0), hy = y0 + (this.dy || 0), here = cost(hx, hy); if (!here && fit(hx, hy)) return; // clear where it is: stay put
+    let best = null, bestV = Infinity; for (const [x, y] of spots) { if (x !== x0 || y !== y0) { if (!fit(x, y)) continue; } const v = cost(x, y); if (v < bestV) { best = [x, y]; bestV = v; if (!v) break; } }
+    if (bestV >= 1000) for (let y = 4; y + h <= H - 4; y += 8) for (let x = 4; x + w <= W - 4; x += 8) { // no edge spot clear of every button: try anywhere, nearest the corner on a tie
+      const v = cost(x, y) + Math.hypot(x - x0, y - y0) * 1e-3; if (v < bestV) { best = [x, y]; bestV = v; } }
+    if (best && bestV < here) this.shift(best[0] - x0, best[1] - y0);
+  }
+  shift(dx, dy) { if (dx === (this.dx || 0) && dy === (this.dy || 0)) return; this.dx = dx; this.dy = dy; this.box.style.transform = dx || dy ? `translate(${Math.round(dx)}px, ${Math.round(dy)}px)` : ''; }
   build() {
     const el = (t, c, x) => { const n = document.createElement(t); if (c) n.className = c; if (x) n.textContent = x; return n; }, btn = (x, l, f) => { const b = el('button', '', x); b.type = 'button'; b.setAttribute('aria-label', l); b.title = l; b.addEventListener('click', (e) => { e.stopPropagation(); f(); b.blur(); }); return b; };
     const box = this.box = el('section', 'sx8'); box.setAttribute('aria-label', 'Sexchun 8 Radio'); box.dataset.real = ''; for (const k of ['pointerdown', 'mousedown', 'touchstart']) box.addEventListener(k, (e) => e.stopPropagation());
     this.name = el('b', '', 'Sexchun 8 Radio'); this.now = el('span', 'sx8-now'); const head = el('div', 'sx8-h'), txt = el('div', 'sx8-t'); txt.append(this.name, this.now); this.sw = btn('', 'Radio', () => this.power(!this.set.on)); this.sw.className = 'sx8-sw'; this.sw.setAttribute('role', 'switch'); head.append(txt, this.sw);
     this.screen = el('div', 'sx8-v'); const row = this.row = el('div', 'sx8-c'), vol = el('input'); Object.assign(vol, { type: 'range', min: 0, max: 100, value: this.set.vol }); vol.setAttribute('aria-label', 'Radio volume'); vol.addEventListener('input', () => { this.set.vol = +vol.value; this.keep(); this.was = -1; this.level(); });
-    row.append(vol, btn('Move', 'Move the radio to another corner', () => { this.corner = this.set.corners[this.page] = (this.corner + 1) % 5; this.keep(); this.draw(); })); box.append(head, this.screen, row); document.body.append(box);
+    row.append(vol, btn('Move', 'Move the radio to another corner', () => { this.corner = this.set.corners[this.page] = (this.corner + 1) % 5; this.keep(); this.shift(0, 0); this.draw(); })); box.append(head, this.screen, row); document.body.append(box);
   }
   draw() {
-    if (!this.box) return; const on = this.set.on; this.box.className = `sx8 sx8-${CORNERS[this.corner % 5]}${on && this.live ? ' on' : ''}${this.frame && on && this.live && !this.gap ? ' tv' : ''}`; this.sw.textContent = on ? 'On' : 'Off'; this.sw.setAttribute('aria-checked', String(on));
+    if (!this.box || this.settling) return; const on = this.set.on; this.box.className = `sx8 sx8-${CORNERS[this.corner % 5]}${on && this.live ? ' on' : ''}${this.frame && on && this.live && !this.gap ? ' tv' : ''}`; this.sw.textContent = on ? 'On' : 'Off'; this.sw.setAttribute('aria-checked', String(on)); requestAnimationFrame(() => this.place());
     this.now.textContent = !on ? 'Mandingo Wave' : !this.allowed ? 'Master sound muted' : !this.live ? 'Starts when you do' : this.held ? 'Paused for the other player' : this.talking ? this.words : this.stuck ? 'Tap the player to start the music' : this.gap ? 'The wave. Next song soon.' : this.air ? this.air.name : 'Mandingo Wave';
   }
 }

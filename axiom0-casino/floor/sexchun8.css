@@ -9,3 +9,22 @@
 @media (max-width: 700px) { .sx8:not(.on) .sx8-now { display: none; } .sx8:not(.on) { width: auto; } }
 @media (pointer: coarse) { .sx8 button { min-height: 44px; } }
 .sx8 .sx8-say { width: 100%; margin-top: 7px; } .sx8 .sx8-say[aria-pressed="false"] { opacity: .75; } @media (max-width: 700px) { .sx8:not(.on) .sx8-say { font-size: 12px; } }
+/* Phones and short windows: tighter padding and one line of text, so the box has room to stay off the game's buttons. The
+   YouTube player stays 200×200 (YouTube's published minimum for an embed), so while a song plays the box is 210px wide. */
+.sx8 { transition: transform .2s ease; } @media (prefers-reduced-motion: reduce) { .sx8 { transition: none; } }
+@media (max-width: 700px), (max-height: 500px) {
+  .sx8 { width: auto; max-width: 210px; padding: 4px 4px 4px 8px; font-size: 12px; }
+  .sx8.on, .sx8.tv { width: 210px; } .sx8.tv { padding: 4px; }
+  .sx8-t b { font-size: 12px; } .sx8.on .sx8-now { white-space: nowrap; text-overflow: ellipsis; max-height: 1.4em; }
+  .sx8.tv .sx8-t { padding-left: 4px; } .sx8.tv .sx8-v { margin-top: 4px; } .sx8.on .sx8-c { margin-top: 4px; } .sx8 .sx8-say { margin-top: 4px; }
+  /* The narrator switch shares the volume row, so it doesn't add a fourth row to the box. */
+  .sx8.on { display: flex; flex-wrap: wrap; column-gap: 4px; } .sx8.on > :not(.sx8-c):not(.sx8-say) { flex: 0 0 100%; }
+  .sx8.on > .sx8-c { flex: 1 1 0; min-width: 0; } .sx8.on > .sx8-say { width: auto; flex: none; padding: 0 8px; font-size: 12px; }
+}
+/* A phone on its side: the player sits beside its controls instead of between them, so the box is half as tall. */
+@media (max-height: 500px) {
+  .sx8.tv { display: grid; grid-template-columns: 200px 112px; grid-template-rows: auto 1fr auto; column-gap: 6px; width: 326px; max-width: none; }
+  .sx8.tv .sx8-v { grid-column: 1; grid-row: 1 / 4; margin: 0; } .sx8.tv .sx8-say { grid-column: 2; grid-row: 3; } .sx8.tv .sx8-h { grid-column: 2; flex-wrap: wrap; gap: 4px; }
+  .sx8.tv .sx8-c { grid-column: 2; flex-direction: column; align-items: stretch; justify-content: flex-end; margin: 0; } .sx8.tv .sx8-c input { flex: none; width: 100%; }
+  .sx8.tv .sx8-now { white-space: normal; max-height: 4.2em; }
+}

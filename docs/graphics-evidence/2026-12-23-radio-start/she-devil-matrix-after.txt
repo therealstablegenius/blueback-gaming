@@ -1,0 +1,17 @@
+rep=1 at=5 scroll=center yt=0 {"page":"she-devil","button":"START THE NIGHT","reached":true,"stolen":false,"radioOn":true,"covered":[],"control":{"text":"←","radio":false},"ok":true}
+rep=1 at=5 scroll=center yt=1 {"page":"she-devil","button":"START THE NIGHT","reached":true,"stolen":false,"radioOn":true,"covered":[],"control":{"text":"←","radio":false},"ok":true}
+rep=1 at=5 scroll=end yt=0 {"page":"she-devil","button":"START THE NIGHT","reached":true,"stolen":false,"radioOn":true,"covered":[],"control":{"text":"←","radio":false},"ok":true}
+rep=1 at=5 scroll=end yt=1 {"page":"she-devil","button":"START THE NIGHT","reached":true,"stolen":false,"radioOn":true,"covered":[],"control":{"text":"←","radio":false},"ok":true}
+rep=1 at=30 scroll=center yt=0 {"page":"she-devil","button":"START THE NIGHT","reached":true,"stolen":false,"radioOn":true,"covered":[],"control":{"text":"←","radio":false},"ok":true}
+rep=1 at=30 scroll=center yt=1 {"page":"she-devil","button":"START THE NIGHT","reached":true,"stolen":false,"radioOn":true,"covered":[],"control":{"text":"←","radio":false},"ok":true}
+rep=1 at=30 scroll=end yt=0 {"page":"she-devil","button":"START THE NIGHT","reached":true,"stolen":false,"radioOn":true,"covered":[],"control":{"text":"←","radio":false},"ok":true}
+rep=1 at=30 scroll=end yt=1 {"page":"she-devil","button":"START THE NIGHT","reached":true,"stolen":false,"radioOn":true,"covered":[],"control":{"text":"←","radio":false},"ok":true}
+rep=2 at=5 scroll=center yt=0 {"page":"she-devil","button":"START THE NIGHT","reached":true,"stolen":false,"radioOn":true,"covered":[],"control":{"text":"←","radio":false},"ok":true}
+rep=2 at=5 scroll=center yt=1 {"page":"she-devil","button":"START THE NIGHT","reached":true,"stolen":false,"radioOn":true,"covered":[],"control":{"text":"←","radio":false},"ok":true}
+rep=2 at=5 scroll=end yt=0 {"page":"she-devil","button":"START THE NIGHT","reached":true,"stolen":false,"radioOn":true,"covered":[],"control":{"text":"←","radio":false},"ok":true}
+rep=2 at=5 scroll=end yt=1 {"page":"she-devil","button":"START THE NIGHT","reached":true,"stolen":false,"radioOn":true,"covered":[],"control":{"text":"←","radio":false},"ok":true}
+rep=2 at=30 scroll=center yt=0 {"page":"she-devil","button":"START THE NIGHT","reached":true,"stolen":false,"radioOn":true,"covered":[],"control":{"text":"←","radio":false},"ok":true}
+rep=2 at=30 scroll=center yt=1 {"page":"she-devil","button":"START THE NIGHT","reached":true,"stolen":false,"radioOn":true,"covered":[],"control":{"text":"←","radio":false},"ok":true}
+rep=2 at=30 scroll=end yt=0 {"page":"she-devil","button":"START THE NIGHT","reached":true,"stolen":false,"radioOn":true,"covered":[],"control":{"text":"←","radio":false},"ok":true}
+rep=2 at=30 scroll=end yt=1 {"page":"she-devil","button":"START THE NIGHT","reached":true,"stolen":false,"radioOn":true,"covered":[],"control":{"text":"←","radio":false},"ok":true}
+DONE
