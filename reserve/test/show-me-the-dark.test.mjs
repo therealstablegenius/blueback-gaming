@@ -1,0 +1,60 @@
+// Reserve nights for Show Me the Dark: wired into a copy of the live game in memory, checked against the map, and played to morning.
+import test from 'node:test'; import assert from 'node:assert/strict'; import {existsSync, readFileSync, statSync} from 'node:fs';
+import {wire} from '../show-me-the-dark/wire.mjs'; import {ROOT, text, floor, live, after, C, N, MODS as mods, BUILT, lines} from '../show-me-the-dark/load.mjs';
+const dt = 1 / 60, still = {f: 0, s: 0, yaw: 0};
+const N8 = N.NIGHTS[7], saga = (stage = 0, ledger) => { const g = new C.Saga(N8, () => {}, ledger); for (let i = 0; i < stage; i++) g.next(); return g; };
+
+/** The next step of a way round things, on a 0.6 m grid. The same idea as the live game's own test. */
+function way(w, p, t) {
+  const G = 0.6, y = p.y, pad = 0.5, key = (a, b) => (a + 2048) * 4096 + b + 2048, ok = new Map(), free = (a, b) => { const k = key(a, b); if (ok.has(k)) return ok.get(k); const x = a * G, z = b * G; let on = false, wall = false; for (const s of w.solids) { if (s.gone) continue; if (x > s.x0 + 0.2 && x < s.x1 - 0.2 && z > s.z0 + 0.2 && z < s.z1 - 0.2 && Math.abs(s.y1 - y) < 0.35) on = true; if (s.y1 > y + 0.4 && s.y0 < y + 1.6 && x > s.x0 - pad && x < s.x1 + pad && z > s.z0 - pad && z < s.z1 + pad) { wall = true; break; } } ok.set(k, on && !wall); return on && !wall; };
+  const s = [Math.round(p.x / G), Math.round(p.z / G)], e = [Math.round(t[0] / G), Math.round(t[1] / G)], from = new Map([[key(...s), null]]); let edge = [s], best = null, bd = 99;
+  for (let n = 0; n < 700 && edge.length && bd >= 1; n++) { const next = []; for (const c of edge) { const d = Math.hypot(c[0] - e[0], c[1] - e[1]); if (d < bd) { bd = d; best = c; } if (d < 1) break; for (const [dx, dz] of [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) { const a = c[0] + dx, b = c[1] + dz, k = key(a, b); if (from.has(k) || !free(a, b) || (dx && dz && (!free(a, c[1]) || !free(c[0], b)))) continue; from.set(k, c); next.push([a, b]); } } edge = next; }
+  if (!best || bd > 3) return null; const line = []; for (let c = best; c; c = from.get(key(...c))) line.push(c); line.reverse(); const c = line[Math.min(2, line.length - 1)]; return line.length < 3 ? null : [c[0] * G, c[1] * G];
+}
+/** Plays the night by itself: hides from the wind, keeps to the eye, fights what comes, uses what it passes. */
+function play({pick = 0, ledger, limit = 420} = {}) {
+  const g = new C.Saga(N8, () => {}, ledger || new C.Ledger()); let path = 0, stage = 0, falls = 0, hop = null;
+  for (let n = 0; n < limit / dt && !g.done; n++) {
+    if (g.asking) { g.answer(Math.min(pick, g.asking.options.length - 1)); continue; } const w = g.play, p = w.p, st = w.stage, i = {f: 0, s: 0, yaw: p.yaw || 0, pitch: 0}; if (g.stage !== stage || g.falls !== falls) { stage = g.stage; falls = g.falls; path = 0; }
+    const face = (x, z) => { i.yaw = Math.atan2(-(x - p.x), -(z - p.z)); }, dist = (o) => Math.hypot(o.x - p.x, o.z - p.z), near = (l) => l.sort((a, b) => dist(a) - dist(b))[0], go = (x, z) => { if (n % 12 === 0) hop = p.ground ? way(w, p, [x, z]) : null; const to = hop || [x, z]; face(...to); i.f = 1; };
+    const wd = near(w.wardens.filter((q) => q.awake && q.state !== 'DEAD')), foe = near(w.foes.filter((f) => f.hp > 0 && f.awake)), dd = wd ? dist(wd) : 99, fd = foe ? dist(foe) : 99, b = w.blow(), e = w.eye8, blowing = b.k > 0 || b.left < 2.4; if (w.shots.some((q) => dist(q) < 2.6)) i.guard = true;
+    if (blowing && (!w.lee || !p.ground)) { const c = near(w.solids.filter((s) => s.cover).map((s) => ({x: Math.max(s.x0 + 0.5, Math.min(s.x1 - 0.5, p.x)), z: s.z1 + 0.8}))); if (dist(c) > 0.35) go(c.x, c.z); i.walk = dist(c) < 1; }
+    else if (dd < 5) { if (dd > 2.6 && wd.state === 'STALK' && !blowing) go(wd.x, wd.z); else face(wd.x, wd.z); if (wd.state === 'TELL' && wd.t > 0.38) i.guard = true; else if (wd.state === 'STAGGERED' || (dd < 2.4 && wd.state === 'REST')) { i.f = dd > 1.8 && !blowing ? 1 : 0; i.fire = p.guard <= 0; } }
+    else if (fd < (blowing ? 2.6 : 5)) { face(foe.x, foe.z); i.f = fd > 1.9 && !blowing ? 1 : 0; i.fire = fd < 2.8 && n % 3 === 0; }
+    else if (blowing) i.walk = true;
+    else if (e && Math.hypot(e.x - p.x, e.z - p.z) > (e.still ? e.r - 1 : 2)) go(e.x, e.z);
+    else { const t = st.path[path], d = Math.hypot(t[0] - p.x, t[2] - p.z), use = t[3] === 'use'; if (d < (use ? 1.4 : 0.9) && (!use || !w.spots.some((s) => !s.done && !s.auto && w.open(s) && Math.hypot(s.x - t[0], s.z - t[2]) < 3.4))) path = Math.min(path + 1, st.path.length - 1); if (!(use && d < 0.8)) { if (t[3] === 'jump') { face(t[0], t[2]); i.f = 1; i.jump = p.ground && d < 3.4; } else go(t[0], t[2]); } }
+    if (w.near() && n % 30 === 0) i.use = true; g.step(dt, i);
+  } return {g, at: `${g.stage}:${path} ${['x', 'y', 'z'].map((k) => g.play?.p[k].toFixed(1))} ${g.play?.goal?.()?.text}`};
+}
+
+test('every reserve night goes into the live files, in order, with the live shape', () => {
+  assert.deepEqual(wire(after, 8), after, 'wiring twice changes nothing');
+  N.NIGHTS.forEach((c, i) => { assert.equal(c.id, i + 1); if (i < N.NAMES.length) assert.equal(c.name, N.NAMES[i]); }); assert.equal(N.label(8), 'night 8'); assert.equal(N.title(N8), 'Night Eight. Paid in Full.');
+  const keys = Object.keys(N.NIGHTS[6]); for (const k of keys) assert.ok(k in N8, k); for (const s of N8.stages) for (const k of ['mode', 'set', 'start', 'floor', 'solids', 'intro', 'goalText', 'notes', 'spots', 'path', 'foes']) assert.ok(k in s, k);
+  assert.ok(N8.stages.flatMap((s) => s.spots).filter((q) => q.ask).length >= 2, 'two choices'); for (const q of N8.stages.flatMap((s) => s.spots).filter((q) => q.ask)) for (const o of q.ask.options) assert.match(o.ledger[0], /^(mercy|debt|seen)$/);
+});
+test('nothing here is on the site: the build does not read reserve/', () => { const b = text('deploy/build-casino.mjs'); assert.doesNotMatch(b, /['"`\/]reserve['"`\/]/); for (const n of BUILT) if (!live.nights.includes(`stl-night-${String(n).padStart(2, '0')}`)) assert.ok(!existsSync(new URL(`axiom0-casino/floor/stl-night-${String(n).padStart(2, '0')}.js`, ROOT))); });
+test('night 8: Park Avenue\u2019s corners are where the map says, and no earlier night used it', () => {
+  const S = mods[8].PARK, map = JSON.parse(text(`maps/streets/${S.map}.json`)), line = (n) => map.ways.filter((w) => w.name === n).flatMap((w) => w.line), main = line(S.way), m = (a, b) => Math.hypot((b[0] - a[0]) * 111320 * Math.cos(38.6177 * Math.PI / 180), (b[1] - a[1]) * 110990), corner = (n) => line(n).find((p) => main.some((q) => q[0] === p[0] && q[1] === p[1]));
+  assert.match(map.credit, /OpenStreetMap/); assert.match(floor('stl-nights.html'), /OpenStreetMap contributors/); const at = ['Mississippi Avenue', 'Benton Place', 'Mackay Place'].map(corner); assert.deepEqual(at[0], S.from); let s = 0; Object.values(S.marks).forEach((v, i) => { if (i) s += m(at[i - 1], at[i]); assert.ok(Math.abs(s - v) < 0.6, `${i}: ${s}`); });
+  assert.ok(-N8.stages[0].exit[2] > S.marks['BENTON PL'] && -N8.stages[0].exit[2] < S.marks['MACKAY PL']); for (const c of N.NIGHTS.slice(0, 7)) assert.ok(!/Park Avenue/.test(c.stages[0].streetReference?.way || c.place), c.name);
+});
+test('the wind: it warns, it carries him in the open, a car stops it, and low down a small thing does', () => {
+  const at = (x, z, i = still) => { const seen = [], g = new C.Saga(N8, (n) => seen.push(n)), w = g.play; w.foes = []; w.wardens = []; w.spots = []; Object.assign(w.p, {x, y: 0, z}); while (w.blow().left > 0) g.step(dt, still); const warned = seen.includes('gust'), z0 = w.p.z; let low = 100; for (let k = 0; k < 220; k++) { g.step(dt, i); low = Math.min(low, g.hp); } return {moved: w.p.z - z0, low, warned}; };
+  const open = at(0, -20); assert.ok(open.warned && open.moved > 5 && open.low < 80, JSON.stringify(open)); const run = at(-1.5, -24, {...still, f: 1}); assert.ok(run.low < 80, 'he can\u2019t outrun it'); const lee = at(-5.4, -10.4); assert.ok(lee.low === 100 && Math.abs(lee.moved) < 0.1, JSON.stringify(lee));
+  const w = saga().play, b = {x0: -1, x1: 1, z0: -3, z1: -2, y0: 0, y1: 0.8}; w.solids = [b]; assert.ok(!w.behind({x: 0, y: 0, z: -1})); assert.ok(w.behind({x: 0, y: 0, z: -1}, true)); assert.ok(!w.behind({x: 0, y: 0, z: -4}, true), 'the wrong side of it');
+});
+test('the wind takes them too', () => { const g = saga(), w = g.play; w.wardens = []; w.foes = w.foes.slice(0, 1); w.spots = []; Object.assign(w.foes[0], {x: 0, z: -20, awake: true}); Object.assign(w.p, {x: -5.4, y: 0, z: -10.4}); for (let k = 0; k < 16 / dt; k++) { w.foes[0].x = 0; w.foes[0].z = -20; g.step(dt, still); } assert.ok(w.foes[0].hp <= 0); });
+test('the eye: it waits for what he has to see, it moves only with him, and the ledger sets how wide it is', () => {
+  const g = saga(1), w = g.play, e = w.eye8; w.wardens = []; for (let k = 0; k < 12 / dt; k++) { Object.assign(w.p, {x: e.x, z: e.z, y: 0}); g.step(dt, still); } assert.deepEqual([e.x, e.z], [-9, -16], 'waits at the piano'); assert.equal(g.hp, 100);
+  w.touch(w.spots[0]); Object.assign(w.p, {x: 20, z: 5, vx: 0, vz: 0}); const x = e.x; for (let k = 0; k < 60; k++) g.step(dt, still); assert.equal(e.x, x, 'not without him'); assert.ok(g.hp < 100, 'out in the wall');
+  const L = (kind) => { const l = new C.Ledger(); for (let i = 0; i < 3; i++) l.add(kind, 'x', 1); return saga(1, l).play.eye8.r; }; assert.ok(L('mercy') > e.r && L('debt') < e.r && L('debt') > 6);
+});
+test('it can be played to morning, whatever he chooses and whatever he owes', () => {
+  for (const pick of [0, 1, 2]) for (const kind of ['', 'debt', 'mercy']) { const ledger = new C.Ledger(); if (kind) for (let i = 0; i < 6; i++) ledger.add(kind, 'before', 1); const {g, at} = play({pick, ledger}); assert.ok(g.done, `answer ${pick} ${kind}: stuck at ${at} after ${g.falls} tries`); assert.ok(g.falls <= 8, `${g.falls} tries`); assert.equal(g.ledger.lines.filter((l) => l.ch === 8 && l.text !== 'Fed the sword his own blood.').length, 2); }
+});
+test('every line has a voice, and a recording kept with it', async () => {
+  const kept = JSON.parse(text('reserve/show-me-the-dark/voice/lines.json')), want = await lines(); for (const n of BUILT) { const mine = want[n] ? Object.keys(want[n]).sort() : kept[n]; assert.ok(mine.length > 45, `${n}: ${mine.length}`); assert.deepEqual(kept[n], mine); for (const f of mine) assert.ok(statSync(new URL(`reserve/show-me-the-dark/voice/${f}.mp3`, ROOT)).size > 3000, f); }
+});
+test('the look has a scene for both stages, and the page is told about every event', () => { const look = text('reserve/show-me-the-dark/stl-look-08.js'); for (const s of N8.stages) assert.match(look, new RegExp(`\\b${s.set}\\b`)); for (const n of ['gust', 'lee', 'carried', 'drift']) assert.ok(N.EVENTS[n], n); assert.match(after.page, /STL\?\.EVENTS/); assert.match(after.kit, /look08\(StlZone/); });
