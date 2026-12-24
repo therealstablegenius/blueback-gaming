@@ -28,6 +28,16 @@ export const FEATURED_ARTIST_LINKS = Object.freeze([
   { key: "jKwon", name: "J-Kwon", region: 'St. Louis, MO', suggestedTitles: Object.freeze(["Tipsy"]), trackStatus: 'awaiting-authorized-audio' },
   { key: "stLunatics", name: "St. Lunatics", region: 'St. Louis, MO', suggestedTitles: Object.freeze(["Free City (album)"]), trackStatus: 'awaiting-authorized-audio' },
   { key: "jibbs", name: "Jibbs", region: 'St. Louis, MO', suggestedTitles: Object.freeze(["Chain Hang Low"]), trackStatus: 'awaiting-authorized-audio' },
+  { key: "jabee", name: "Jabee", region: "Oklahoma City, OK", trackStatus: 'awaiting-authorized-audio' },
+  { key: "gang51eJune", name: "Gang51e June", region: "Tulsa, OK", trackStatus: 'awaiting-authorized-audio' },
+  { key: "pwapN7", name: "PWAP & N7", region: "Oklahoma City, OK", suggestedTitles: Object.freeze(["Spazzin","Uber","Narcos"]), trackStatus: 'awaiting-authorized-audio' },
+  { key: "joshSallee", name: "Josh Sallee", region: "Oklahoma City, OK", trackStatus: 'awaiting-authorized-audio' },
+  { key: "blakeFades", name: "Blake Fades", region: "Oklahoma City, OK", trackStatus: 'awaiting-authorized-audio' },
+  { key: "juke21k", name: "Juke 21K", region: "Oklahoma", trackStatus: 'awaiting-authorized-audio' },
+  { key: "bLou", name: "B. Lou", region: "Tulsa, OK", trackStatus: 'awaiting-authorized-audio' },
+  { key: "bashTheRappa", name: "Bash The Rappa", region: "Oklahoma", trackStatus: 'awaiting-authorized-audio' },
+  { key: "nayborhoodBarbie", name: "Nayborhood Barbie", region: "Oklahoma", trackStatus: 'awaiting-authorized-audio' },
+  { key: "originalFlow", name: "Original Flow", region: "Oklahoma City, OK", trackStatus: 'awaiting-authorized-audio' },
   { key: 'robloDastar', name: 'Roblo Dastar', url: 'https://youtu.be/MBeSTAKVa0Q', trackStatus: 'awaiting-authorized-audio' },
 ].map(Object.freeze));
 
