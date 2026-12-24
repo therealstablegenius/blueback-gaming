@@ -26,7 +26,9 @@ function catchLight(root) {
     m.onBeforeCompile = (sh, r) => { was.call(m, sh, r); sh.uniforms.uEdge = edge; sh.fragmentShader = 'uniform vec3 uEdge;\n' + sh.fragmentShader.replace('#include <opaque_fragment>', '  outgoingLight += uEdge * pow(1. - saturate(dot(normal, normalize(vViewPosition))), 2.0) * (.34 + diffuseColor.rgb * .8);\n#include <opaque_fragment>'); };
     m.customProgramCacheKey = () => key + '-edge'; });
 }
-const dress = (mesh) => { mesh.userData.humanReady?.then((ok) => { if (ok) catchLight(mesh); }); };
+let handKit = null;
+/** Night outline, and hands that can close (kc3d/human-hands.js). If that file does not load he keeps the plain hands. */
+const dress = (mesh) => { mesh.userData.humanReady?.then(async (ok) => { if (!ok) return; catchLight(mesh); (await (handKit ||= import('./kc3d/human-hands.js'))).giveHands(mesh); }).catch((e) => console.warn('Hand shapes unavailable; plain hands kept.', e?.message || e)); };
 
 /* ---------------- on foot ---------------- */
 let kit = null;
@@ -109,7 +111,8 @@ export function createFighter(mesh, { group, heavy = false }) {
       for (const [i, arm] of rig.arms.entries()) {
         const side = i ? 1 : -1, bob = 0.014 * Math.sin(now.clock * (heavy ? 3.1 : 4.6) + i * 1.9);
         from.copy(arm.sh.position).applyQuaternion(B).add(chest); const base = i ? to.set(0.1, 1.45 + bob, 0.35) : to.set(-0.09, 1.45 + bob, 0.25); // the lead hand is a little in front
-        if (heavy) base.y -= 0.03; base.lerp(_a.set(side * 0.075, 1.5, i ? 0.33 : 0.29), g); base.z += lean * 0.25; pole.set(side * mix(0.55, 0.2, g), -1, 0.05);
+        if (heavy) base.y -= 0.03; base.lerp(_a.set(side * 0.075, 1.5, i ? 0.4 : 0.38), g); base.z += lean * 0.25; if (jab && i === 0) base.z += 0.17 * out; if (big && i === 1) { base.z += 0.12 * out; base.x += 0.09 * out; } // the guarding hand goes with his head, or it would sink into his neck
+        pole.set(side * mix(0.55, 0.2, g), -1, 0.05);
         if (jab && i === 1) { base.lerp(_a.set(0.04, 1.5, 0.3), w.load * 0.6); base.lerp(_a.set(0.02, 1.53, aim / s), out); pole.x += 0.5 * out; }
         if (big && i === 0) { // out wide and back, then round in an arc
           base.lerp(_a.set(-0.42, heavy ? 1.5 : 1.34, heavy ? -0.12 : 0.1), w.load); if (out > 0) { const arc = Math.sin(Math.PI * Math.min(1, out)) * (1 - w.over); base.lerp(_a.set(0.05, 1.52, Math.min(aim, 0.9) / s), out); base.x -= 0.3 * arc; } base.x += 0.16 * w.over * out; pole.lerp(_a.set(-1, 0.1, -0.15), Math.max(w.load, out));
@@ -117,7 +120,7 @@ export function createFighter(mesh, { group, heavy = false }) {
         to.multiplyScalar(s); to.z -= hit * 0.06 * s; to.y -= hit * 0.05 * s;
         if (limp > 0) to.lerp(_a.set(side * 0.52, 1.18 + (i ? 0.25 : 0), 0.06).multiplyScalar(s), limp);
         reach(arm.sh, arm.elbow, Math.abs(arm.elbow.position.y), hand(), from, B, to, pole, -1, low);
-        const fist = rig.hands?.[i]; if (fist) { fist.scale.set(mix(1.3, 1, limp), mix(0.5, 1, limp), mix(1.25, 1, limp)); fist.rotation.x = 0; } // no finger bones yet: closed up, the hand reads as a fist
+        const fist = rig.hands?.[i]; if (fist) { fist.rotation.x = 0; if (rig.shapes) { rig.shapes.set(i, { fist: 1 - limp }); fist.scale.setScalar(1); } else fist.scale.set(mix(1.3, 1, limp), mix(0.5, 1, limp), mix(1.25, 1, limp)); } // a real fist that opens when he is knocked out; without the shapes the hand is pressed short
       }
 
       // knocked out: he goes over from the feet and settles on the ground
@@ -160,10 +163,10 @@ export function createRider(mesh, vehicle, mode) {
     if (fork) fork.updateMatrix();
     for (const [i, arm] of rig.arms.entries()) {
       const side = i ? 1 : -1; from.copy(arm.sh.position).applyQuaternion(B).add(chest);
-      if (fork) to.set(side * 0.285, 0.1, -0.03).applyMatrix4(fork.matrix).add(_a.set(0, 0.045, -0.045)); // the wrist sits just behind and above the grip
+      if (fork) to.set(side * 0.285, 0.1, -0.03).applyMatrix4(fork.matrix).add(rig.shapes ? _a.set(0, 0.06, -0.061) : _a.set(0, 0.045, -0.045)); // the wrist sits just behind and above the grip
       else { const a = tilt * 0.5; to.set(mesh.position.x + side * at.hand[0] * Math.cos(a), at.hand[1] + side * at.hand[0] * Math.sin(a), at.hand[2] - 0.07); }
       reach(arm.sh, arm.elbow, Math.abs(arm.elbow.position.y), Math.abs(rig.hands?.[0]?.position.y || 0.27 * s), from, B, local(to), pole.set(side * (at.out || 0.5), -1, -0.1), -1, low);
-      const fist = rig.hands?.[i]; if (fist) { fist.scale.set(1.2, 0.6, 1.2); if (fork) fist.quaternion.copy(_qb.copy(low).invert()).multiply(_qa.setFromEuler(e.set(-1.15, side * 0.1, 0, 'YXZ'))).multiply(_qb.setFromAxisAngle(_y.set(0, 1, 0), side * -1.35)); else fist.rotation.x = -0.5; } // palms down over the grips
+      const fist = rig.hands?.[i]; if (fist) { if (rig.shapes) { rig.shapes.set(i, { grip: 1 }); fist.scale.setScalar(1); } else fist.scale.set(1.2, 0.6, 1.2); if (fork) fist.quaternion.copy(_qb.copy(low).invert()).multiply(_qa.setFromEuler(e.set(-1.15, side * 0.1, 0, 'YXZ'))).multiply(_qb.setFromAxisAngle(_y.set(0, 1, 0), side * -1.35)); else fist.rotation.x = -0.5; } // palms down over the grips
     }
   };
   update(0); return { update, now };
