@@ -1,0 +1,721 @@
+{
+  "reviewDate": "2026-12-24",
+  "sourceMain": "5195b0642ff226d6a9419408e3af97b25ab938f0",
+  "references": [
+    {
+      "name": "Dunbar Park",
+      "group": "City / regional",
+      "publisher": "KC Parks & Recreation",
+      "description": "Public Third District park and historic site information",
+      "coverage": "Third Council District, Kansas City, MO",
+      "url": "https://kcparks.org/places/dunbar-park/",
+      "requestedURL": "https://kcparks.org/places/dunbar-park/",
+      "response": "200\thttps://kcparks.org/places/dunbar-park/",
+      "title": "Dunbar Park - Kansas City Parks & Recreation",
+      "datasetId": null,
+      "terms": "Static link only; provider terms govern further use. No dataset records, page content or service availability republished."
+    },
+    {
+      "name": "Yvonne Starks Wilson Park",
+      "group": "City / regional",
+      "publisher": "KC Parks & Recreation",
+      "description": "Public Third District park and historical information",
+      "coverage": "Third Council District, Kansas City, MO",
+      "url": "https://kcparks.org/places/starks-wilson-park/",
+      "requestedURL": "https://kcparks.org/places/starks-wilson-park/",
+      "response": "200\thttps://kcparks.org/places/starks-wilson-park/",
+      "title": "Yvonne Starks Wilson Park - Kansas City Parks & Recreation",
+      "datasetId": null,
+      "terms": "Static link only; provider terms govern further use. No dataset records, page content or service availability republished."
+    },
+    {
+      "name": "Vineyard Park",
+      "group": "City / regional",
+      "publisher": "KC Parks & Recreation",
+      "description": "Public park and recreation information",
+      "coverage": "Third Council District, Kansas City, MO",
+      "url": "https://kcparks.org/places/vineyard-park/",
+      "requestedURL": "https://kcparks.org/places/vineyard-park/",
+      "response": "200\thttps://kcparks.org/places/vineyard-park/",
+      "title": "Vineyard Park - Kansas City Parks & Recreation",
+      "datasetId": null,
+      "terms": "Static link only; provider terms govern further use. No dataset records, page content or service availability republished."
+    },
+    {
+      "name": "Garrison Community Center",
+      "group": "City / regional",
+      "publisher": "KC Parks & Recreation",
+      "description": "Historic public center and program information; confirm hours",
+      "coverage": "Kansas City, MO",
+      "url": "https://kcparks.org/places/garrison-community-center/",
+      "requestedURL": "https://kcparks.org/places/garrison-community-center/",
+      "response": "200\thttps://kcparks.org/places/garrison-community-center/",
+      "title": "Garrison Community Center - Kansas City Parks & Recreation",
+      "datasetId": null,
+      "terms": "Static link only; provider terms govern further use. No dataset records, page content or service availability republished."
+    },
+    {
+      "name": "Missouri WIC",
+      "group": "Missouri",
+      "publisher": "Missouri DHSS",
+      "description": "Public nutrition assistance and official WIC location map",
+      "coverage": "Missouri",
+      "url": "https://health.mo.gov/families/women-infants-children-wic",
+      "requestedURL": "https://health.mo.gov/families/women-infants-children-wic",
+      "response": "200\thttps://health.mo.gov/families/women-infants-children-wic",
+      "title": "Women, Infants & Children (WIC) | Missouri Department of Health and Senior Services",
+      "datasetId": null,
+      "terms": "Static link only; provider terms govern further use. No dataset records, page content or service availability republished."
+    },
+    {
+      "name": "Missouri energy assistance",
+      "group": "Missouri",
+      "publisher": "Missouri DSS",
+      "description": "Official energy assistance program information; confirm eligibility",
+      "coverage": "Missouri",
+      "url": "https://dss.mo.gov/utility-assistance",
+      "requestedURL": "https://mydss.mo.gov/utility-assistance",
+      "response": "200\thttps://dss.mo.gov/utility-assistance",
+      "title": "Utility Assistance | Missouri Department of Social Services",
+      "datasetId": null,
+      "terms": "Static link only; provider terms govern further use. No dataset records, page content or service availability republished."
+    },
+    {
+      "name": "Federal energy assistance",
+      "group": "Federal",
+      "publisher": "USA.gov",
+      "description": "Official utility bill assistance program information; confirm eligibility",
+      "coverage": "United States",
+      "url": "https://www.usa.gov/help-with-utility-bills",
+      "requestedURL": "https://www.usa.gov/help-with-utility-bills",
+      "response": "200\thttps://www.usa.gov/help-with-utility-bills",
+      "title": "Help with utility bills | USAGov",
+      "datasetId": null,
+      "terms": "Static link only; provider terms govern further use. No dataset records, page content or service availability republished."
+    },
+    {
+      "name": "FCC broadband map information",
+      "group": "Federal",
+      "publisher": "FCC",
+      "description": "Official broadband map explanation and access information; no address data imported",
+      "coverage": "United States",
+      "url": "https://help.bdc.fcc.gov/hc/en-us/articles/13532984820379-What-s-on-the-National-Broadband-Map",
+      "requestedURL": "https://help.bdc.fcc.gov/hc/en-us/articles/13532984820379-What-s-on-the-National-Broadband-Map",
+      "response": "200\thttps://help.bdc.fcc.gov/hc/en-us/articles/13532984820379-What-s-on-the-National-Broadband-Map",
+      "title": "What's on the National Broadband Map – BDC Help Center",
+      "datasetId": null,
+      "terms": "Static link only; provider terms govern further use. No dataset records, page content or service availability republished."
+    }
+  ],
+  "waypoints": [
+    {
+      "id": "dunbar-park",
+      "source": "https://kcparks.org/places/dunbar-park/",
+      "address": "5501 E 36th St, Kansas City, MO 64128",
+      "gameReference": {
+        "lat": 39.059886593632,
+        "lon": -94.51942636289
+      },
+      "tigerLineId": "91453144",
+      "benchmark": "Public_AR_Current",
+      "benchmarkId": 4,
+      "sourceTerms": "US Census Bureau public-domain address-range reference; approximate map stop, not surveyed entrance or validated road route.",
+      "sourceTermsURL": "https://www.census.gov/about/policies/quality/copyright.html",
+      "independentCheck": {
+        "cityDatasetId": "6mtg-8522",
+        "objectId": "793",
+        "parkName": "Dunbar Park",
+        "district": "3",
+        "sourceDate": "2016-05-26",
+        "sourceURL": "https://data.kcmo.org/resource/6mtg-8522.json?%24where=objectid%3D793",
+        "termsURL": "https://data.kcmo.org/terms",
+        "polygonOffsetMeters": 0.07028109883769663,
+        "note": "City geometry consulted only, not republished (EPSG:26915). Census street suffix S retained as source spelling."
+      },
+      "tileURL": "https://bluebackgaming.com/api/kc/tile/52/59",
+      "tileRoads": {
+        "v": 1,
+        "c": 52,
+        "r": 59,
+        "s": [
+          [
+            "Van Brunt Blvd",
+            3,
+            [
+              0,
+              3615,
+              233,
+              3313,
+              456,
+              3061,
+              921,
+              2610,
+              1275,
+              2247,
+              2190,
+              1308,
+              2486,
+              931,
+              2771,
+              483,
+              2893,
+              252,
+              3007,
+              0
+            ]
+          ],
+          [
+            "E 36 Ter",
+            3,
+            [
+              2937,
+              2978,
+              4072,
+              2927
+            ]
+          ],
+          [
+            "Colorado Ave",
+            3,
+            [
+              1909,
+              4000,
+              1850,
+              3214
+            ]
+          ],
+          [
+            "E 36th St S",
+            3,
+            [
+              3066,
+              4000,
+              3080,
+              3992,
+              3152,
+              3979,
+              3957,
+              3959,
+              5000,
+              3933
+            ]
+          ],
+          [
+            "Drury Ave",
+            3,
+            [
+              4072,
+              2927,
+              4014,
+              2248
+            ]
+          ],
+          [
+            "Emanuel Cleaver II Blvd S",
+            3,
+            [
+              0,
+              3380,
+              238,
+              3107,
+              298,
+              3047,
+              899,
+              2436,
+              2025,
+              1293,
+              2437,
+              777,
+              2558,
+              598,
+              2642,
+              435,
+              2856,
+              0
+            ]
+          ],
+          [
+            "Chelsea Dr",
+            3,
+            [
+              0,
+              2903,
+              85,
+              2932,
+              298,
+              3047
+            ]
+          ],
+          [
+            "Leeds Trfy",
+            3,
+            [
+              1791,
+              0,
+              1914,
+              95,
+              2222,
+              270,
+              2642,
+              435,
+              2771,
+              483,
+              3198,
+              643,
+              3367,
+              686,
+              3530,
+              727,
+              3868,
+              769,
+              4324,
+              777,
+              4685,
+              735,
+              5000,
+              678
+            ]
+          ],
+          [
+            "Chelsea Dr",
+            3,
+            [
+              0,
+              680,
+              187,
+              467,
+              337,
+              224,
+              409,
+              147,
+              543,
+              54,
+              654,
+              0
+            ]
+          ],
+          [
+            "Van Brunt Blvd",
+            3,
+            [
+              0,
+              3380,
+              238,
+              3107,
+              298,
+              3047,
+              899,
+              2436,
+              2025,
+              1293,
+              2437,
+              777,
+              2558,
+              598,
+              2642,
+              435,
+              2856,
+              0
+            ]
+          ],
+          [
+            "E 36th Ter",
+            3,
+            [
+              2937,
+              2978,
+              4072,
+              2927
+            ]
+          ],
+          [
+            "S Van Brunt Blvd",
+            3,
+            [
+              1275,
+              2247,
+              2190,
+              1308,
+              2486,
+              931,
+              2771,
+              483,
+              2893,
+              252,
+              3007,
+              0
+            ]
+          ],
+          [
+            "E 36 St",
+            3,
+            [
+              3066,
+              4000,
+              3080,
+              3992,
+              3152,
+              3979,
+              3957,
+              3959,
+              5000,
+              3933
+            ]
+          ],
+          [
+            "Drury Ave",
+            3,
+            [
+              3959,
+              4000,
+              3957,
+              3959
+            ]
+          ],
+          [
+            "Hardesty Ave",
+            3,
+            [
+              2898,
+              1958,
+              2937,
+              2978,
+              2976,
+              4000
+            ]
+          ],
+          [
+            "Leeds Rd",
+            3,
+            [
+              1791,
+              0,
+              1914,
+              95,
+              2222,
+              270,
+              2642,
+              435,
+              2771,
+              483,
+              3198,
+              643,
+              3367,
+              686,
+              3530,
+              727,
+              3868,
+              769,
+              4324,
+              777,
+              4685,
+              735,
+              5000,
+              678
+            ]
+          ]
+        ],
+        "b": [],
+        "a": [],
+        "n": [],
+        "missing": []
+      },
+      "nearestGameStreet": "E 36th St S",
+      "offsetMeters": 6.328621525713415
+    },
+    {
+      "id": "starks-wilson-park",
+      "source": "https://kcparks.org/places/starks-wilson-park/",
+      "address": "3502 Stadium Dr, Kansas City, MO 64129",
+      "gameReference": {
+        "lat": 39.062792749731,
+        "lon": -94.516546991661
+      },
+      "tigerLineId": "91453159",
+      "benchmark": "Public_AR_Current",
+      "benchmarkId": 4,
+      "sourceTerms": "US Census Bureau public-domain address-range reference; approximate map stop, not surveyed entrance or validated road route.",
+      "sourceTermsURL": "https://www.census.gov/about/policies/quality/copyright.html",
+      "independentCheck": {
+        "cityDatasetId": "6mtg-8522",
+        "objectId": "791",
+        "parkName": "Liberty Park",
+        "district": "3",
+        "sourceDate": "2016-05-26",
+        "sourceURL": "https://data.kcmo.org/resource/6mtg-8522.json?%24where=objectid%3D791",
+        "termsURL": "https://data.kcmo.org/terms",
+        "polygonOffsetMeters": 2.9298258643172024,
+        "note": "City geometry consulted only, not republished (EPSG:26915). For Starks Wilson Park the older municipal record uses Liberty Park; official KC Parks page documents the 2018 rename."
+      },
+      "tileURL": "https://bluebackgaming.com/api/kc/tile/53/60",
+      "tileRoads": {
+        "v": 1,
+        "c": 53,
+        "r": 60,
+        "s": [
+          [
+            "E 34th Ter",
+            3,
+            [
+              65,
+              2702,
+              987,
+              2700,
+              1267,
+              2698,
+              1694,
+              2740,
+              1813,
+              2763,
+              2111,
+              2822,
+              2469,
+              2929
+            ]
+          ],
+          [
+            "Oakley Ave",
+            3,
+            [
+              114,
+              4000,
+              94,
+              3628,
+              65,
+              2702,
+              3,
+              2331,
+              0,
+              2290
+            ]
+          ],
+          [
+            "Oakley Ave",
+            3,
+            [
+              0,
+              1369,
+              66,
+              1301,
+              176,
+              993,
+              265,
+              850,
+              393,
+              750,
+              508,
+              696
+            ]
+          ],
+          [
+            "Stadium Dr",
+            3,
+            [
+              1980,
+              4000,
+              2469,
+              2929,
+              2711,
+              2400,
+              2850,
+              2142,
+              3056,
+              1818,
+              3291,
+              1506,
+              3400,
+              1376,
+              4047,
+              727,
+              4783,
+              91,
+              4893,
+              0
+            ]
+          ],
+          [
+            "Lawndale Ave",
+            3,
+            [
+              991,
+              3598,
+              1049,
+              3578,
+              1060,
+              3552,
+              987,
+              2700
+            ]
+          ],
+          [
+            "E 34 Ter",
+            3,
+            [
+              65,
+              2702,
+              987,
+              2700,
+              1267,
+              2698,
+              1694,
+              2740,
+              1813,
+              2763,
+              2111,
+              2822,
+              2469,
+              2929
+            ]
+          ],
+          [
+            "Bellaire Ave",
+            3,
+            [
+              3760,
+              104,
+              3755,
+              0
+            ]
+          ],
+          [
+            "N Stadium Dr",
+            3,
+            [
+              1980,
+              4000,
+              2469,
+              2929,
+              2711,
+              2400,
+              2850,
+              2142,
+              3056,
+              1818,
+              3291,
+              1506,
+              3400,
+              1376,
+              4047,
+              727,
+              4783,
+              91,
+              4893,
+              0
+            ]
+          ],
+          [
+            "E 35th Ter",
+            3,
+            [
+              508,
+              696,
+              548,
+              678,
+              809,
+              631,
+              1368,
+              628,
+              1660,
+              585,
+              1874,
+              513,
+              2554,
+              181,
+              2730,
+              125,
+              3760,
+              104,
+              4783,
+              91
+            ]
+          ],
+          [
+            "E 34 St",
+            3,
+            [
+              0,
+              3631,
+              94,
+              3628,
+              991,
+              3598,
+              1788,
+              3534
+            ]
+          ],
+          [
+            "E 35 Ter",
+            3,
+            [
+              508,
+              696,
+              548,
+              678,
+              809,
+              631,
+              1368,
+              628,
+              1660,
+              585,
+              1874,
+              513,
+              2554,
+              181,
+              2730,
+              125,
+              3760,
+              104,
+              4783,
+              91
+            ]
+          ],
+          [
+            "E 34th St S",
+            3,
+            [
+              0,
+              3631,
+              94,
+              3628,
+              991,
+              3598,
+              1788,
+              3534
+            ]
+          ]
+        ],
+        "b": [],
+        "a": [],
+        "n": [],
+        "missing": []
+      },
+      "nearestGameStreet": "Stadium Dr",
+      "offsetMeters": 6.38129746478224
+    }
+  ],
+  "held": [
+    {
+      "name": "Neighborhood Support Services",
+      "group": "City / regional",
+      "publisher": "City of Kansas City, MO",
+      "description": "Official neighborhood support and cleanup resources",
+      "coverage": "Kansas City, MO",
+      "url": "https://www.kcmo.gov/city-hall/departments/neighborhoods-housing-services/neighborhood-support-services",
+      "requestedURL": "https://www.kcmo.gov/city-hall/departments/neighborhoods-housing-services/neighborhood-support-services",
+      "response": "403\thttps://www.kcmo.gov/city-hall/departments/neighborhoods-housing-services/neighborhood-support-services",
+      "title": "Access Denied",
+      "datasetId": null,
+      "terms": "Static link only; provider terms govern further use. No dataset records, page content or service availability republished."
+    }
+  ],
+  "heldWaypoints": [
+    {
+      "name": "Vineyard Park",
+      "reason": "Official intersection but no corroborated address-range reference in this pass; link only."
+    },
+    {
+      "name": "Garrison Community Center",
+      "reason": "Public address available, but no independently confirmed district and game reference in this pass; link only."
+    }
+  ]
+}

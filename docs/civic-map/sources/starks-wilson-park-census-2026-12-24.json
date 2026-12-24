@@ -1,0 +1,42 @@
+{
+  "result": {
+    "input": {
+      "address": {
+        "address": "3502 Stadium Dr, Kansas City, MO 64129"
+      },
+      "benchmark": {
+        "isDefault": true,
+        "benchmarkDescription": "Public Address Ranges - Current Benchmark",
+        "id": "4",
+        "benchmarkName": "Public_AR_Current"
+      }
+    },
+    "addressMatches": [
+      {
+        "tigerLine": {
+          "side": "R",
+          "tigerLineId": "91453159"
+        },
+        "coordinates": {
+          "x": -94.516546991661,
+          "y": 39.062792749731
+        },
+        "addressComponents": {
+          "zip": "64129",
+          "streetName": "STADIUM",
+          "preType": "",
+          "city": "KANSAS CITY",
+          "preDirection": "",
+          "suffixDirection": "",
+          "fromAddress": "3500",
+          "state": "MO",
+          "suffixType": "DR",
+          "toAddress": "3598",
+          "suffixQualifier": "",
+          "preQualifier": ""
+        },
+        "matchedAddress": "3502 STADIUM DR, KANSAS CITY, MO, 64129"
+      }
+    ]
+  }
+}
