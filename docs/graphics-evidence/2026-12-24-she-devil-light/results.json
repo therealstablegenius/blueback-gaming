@@ -1,0 +1,487 @@
+{
+ "note": "ms is the middle of 12 draws in a software renderer, not a real frame rate. traces: steps, hash of the game numbers, errors.",
+ "frames": {
+  "desktop-m0-night@6s": {
+   "before": {
+    "calls": 85,
+    "tri": 32198,
+    "ms": 302.1
+   },
+   "after": {
+    "calls": 86,
+    "tri": 32302,
+    "ms": 338.4
+   }
+  },
+  "desktop-m0-night@14s": {
+   "before": {
+    "calls": 71,
+    "tri": 34042,
+    "ms": 324.7
+   },
+   "after": {
+    "calls": 72,
+    "tri": 34146,
+    "ms": 337.6
+   }
+  },
+  "desktop-m1-night@8s": {
+   "before": {
+    "calls": 80,
+    "tri": 66262,
+    "ms": 330.9
+   },
+   "after": {
+    "calls": 81,
+    "tri": 66562,
+    "ms": 353.8
+   }
+  },
+  "desktop-m2-night@8s": {
+   "before": {
+    "calls": 146,
+    "tri": 115559,
+    "ms": 377.7
+   },
+   "after": {
+    "calls": 147,
+    "tri": 115855,
+    "ms": 397
+   }
+  },
+  "desktop-m3-night@8s": {
+   "before": {
+    "calls": 132,
+    "tri": 61030,
+    "ms": 343.4
+   },
+   "after": {
+    "calls": 133,
+    "tri": 61210,
+    "ms": 366.8
+   }
+  },
+  "desktop-m0-night-fight@6s": {
+   "before": {
+    "calls": 54,
+    "tri": 78845,
+    "ms": 223.3
+   },
+   "after": {
+    "calls": 55,
+    "tri": 78949,
+    "ms": 262.5
+   }
+  },
+  "desktop-m4-night@8s": {
+   "before": {
+    "calls": 70,
+    "tri": 24364,
+    "ms": 207.6
+   },
+   "after": {
+    "calls": 70,
+    "tri": 24364,
+    "ms": 205.4
+   }
+  },
+  "desktop-m5-night@12s": {
+   "before": {
+    "calls": 60,
+    "tri": 30095,
+    "ms": 240.9
+   },
+   "after": {
+    "calls": 60,
+    "tri": 30095,
+    "ms": 226.9
+   }
+  },
+  "desktop-m0-day@6s": {
+   "before": {
+    "calls": 85,
+    "tri": 32198,
+    "ms": 296.9
+   },
+   "after": {
+    "calls": 85,
+    "tri": 32198,
+    "ms": 285
+   }
+  },
+  "desktop-m1-day@8s": {
+   "before": {
+    "calls": 80,
+    "tri": 66262,
+    "ms": 333.3
+   },
+   "after": {
+    "calls": 80,
+    "tri": 66262,
+    "ms": 305
+   }
+  },
+  "desktop-m0-day-fight@6s": {
+   "before": {
+    "calls": 54,
+    "tri": 78845,
+    "ms": 230.4
+   },
+   "after": {
+    "calls": 54,
+    "tri": 78845,
+    "ms": 220.4
+   }
+  },
+  "phone-m0-night@6s": {
+   "before": {
+    "calls": 80,
+    "tri": 32556,
+    "ms": 119
+   },
+   "after": {
+    "calls": 81,
+    "tri": 32660,
+    "ms": 123.5
+   }
+  },
+  "phone-m0-night@14s": {
+   "before": {
+    "calls": 124,
+    "tri": 38970,
+    "ms": 117.6
+   },
+   "after": {
+    "calls": 125,
+    "tri": 39074,
+    "ms": 127.7
+   }
+  },
+  "phone-m1-night@8s": {
+   "before": {
+    "calls": 51,
+    "tri": 56171,
+    "ms": 129.3
+   },
+   "after": {
+    "calls": 52,
+    "tri": 56471,
+    "ms": 138.8
+   }
+  },
+  "phone-m2-night@8s": {
+   "before": {
+    "calls": 130,
+    "tri": 62971,
+    "ms": 145
+   },
+   "after": {
+    "calls": 131,
+    "tri": 63267,
+    "ms": 156
+   }
+  },
+  "phone-m0-night-fight@6s": {
+   "before": {
+    "calls": 45,
+    "tri": 44780,
+    "ms": 102.9
+   },
+   "after": {
+    "calls": 46,
+    "tri": 44884,
+    "ms": 113.4
+   }
+  },
+  "phone-m0-day@6s": {
+   "before": {
+    "calls": 80,
+    "tri": 32556,
+    "ms": 121.1
+   },
+   "after": {
+    "calls": 80,
+    "tri": 32556,
+    "ms": 110.4
+   }
+  },
+  "phone-m1-day@8s": {
+   "before": {
+    "calls": 51,
+    "tri": 56171,
+    "ms": 129.1
+   },
+   "after": {
+    "calls": 51,
+    "tri": 56171,
+    "ms": 122.7
+   }
+  },
+  "desktop-m1-night-rain@8s": {
+   "before": {
+    "calls": 81,
+    "tri": 66262,
+    "ms": 338.5
+   },
+   "after": {
+    "calls": 82,
+    "tri": 66562,
+    "ms": 353.6
+   }
+  },
+  "desktop-m1-night-snow@8s": {
+   "before": {
+    "calls": 81,
+    "tri": 66262,
+    "ms": 356
+   },
+   "after": {
+    "calls": 82,
+    "tri": 66562,
+    "ms": 368
+   }
+  },
+  "desktop-m0-night-fog@6s": {
+   "before": {
+    "calls": 85,
+    "tri": 32198,
+    "ms": 299.5
+   },
+   "after": {
+    "calls": 86,
+    "tri": 32302,
+    "ms": 332.1
+   }
+  }
+ },
+ "traces": {
+  "desktop-m0-night": {
+   "before": [
+    421,
+    -259193177,
+    "no errors"
+   ],
+   "after": [
+    421,
+    -259193177,
+    "no errors"
+   ]
+  },
+  "desktop-m1-night": {
+   "before": [
+    241,
+    -137041529,
+    "no errors"
+   ],
+   "after": [
+    241,
+    -137041529,
+    "no errors"
+   ]
+  },
+  "desktop-m2-night": {
+   "before": [
+    241,
+    -1352577365,
+    "no errors"
+   ],
+   "after": [
+    241,
+    -1352577365,
+    "no errors"
+   ]
+  },
+  "desktop-m3-night": {
+   "before": [
+    241,
+    613434333,
+    "no errors"
+   ],
+   "after": [
+    241,
+    613434333,
+    "no errors"
+   ]
+  },
+  "desktop-m0-night-fight": {
+   "before": [
+    181,
+    1184038402,
+    "no errors"
+   ],
+   "after": [
+    181,
+    1184038402,
+    "no errors"
+   ]
+  },
+  "desktop-m4-night": {
+   "before": [
+    241,
+    998039719,
+    "no errors"
+   ],
+   "after": [
+    241,
+    998039719,
+    "no errors"
+   ]
+  },
+  "desktop-m5-night": {
+   "before": [
+    361,
+    1953680365,
+    "no errors"
+   ],
+   "after": [
+    361,
+    1953680365,
+    "no errors"
+   ]
+  },
+  "desktop-m0-day": {
+   "before": [
+    181,
+    1139482743,
+    "no errors"
+   ],
+   "after": [
+    181,
+    1139482743,
+    "no errors"
+   ]
+  },
+  "desktop-m1-day": {
+   "before": [
+    241,
+    -137041529,
+    "no errors"
+   ],
+   "after": [
+    241,
+    -137041529,
+    "no errors"
+   ]
+  },
+  "desktop-m0-day-fight": {
+   "before": [
+    181,
+    1184038402,
+    "no errors"
+   ],
+   "after": [
+    181,
+    1184038402,
+    "no errors"
+   ]
+  },
+  "phone-m0-night": {
+   "before": [
+    421,
+    -259193177,
+    "no errors"
+   ],
+   "after": [
+    421,
+    -259193177,
+    "no errors"
+   ]
+  },
+  "phone-m1-night": {
+   "before": [
+    241,
+    -137041529,
+    "no errors"
+   ],
+   "after": [
+    241,
+    -137041529,
+    "no errors"
+   ]
+  },
+  "phone-m2-night": {
+   "before": [
+    241,
+    -1352577365,
+    "no errors"
+   ],
+   "after": [
+    241,
+    -1352577365,
+    "no errors"
+   ]
+  },
+  "phone-m0-night-fight": {
+   "before": [
+    181,
+    1184038402,
+    "no errors"
+   ],
+   "after": [
+    181,
+    1184038402,
+    "no errors"
+   ]
+  },
+  "phone-m0-day": {
+   "before": [
+    181,
+    1139482743,
+    "no errors"
+   ],
+   "after": [
+    181,
+    1139482743,
+    "no errors"
+   ]
+  },
+  "phone-m1-day": {
+   "before": [
+    241,
+    -137041529,
+    "no errors"
+   ],
+   "after": [
+    241,
+    -137041529,
+    "no errors"
+   ]
+  },
+  "desktop-m1-night-rain": {
+   "before": [
+    241,
+    -137041529,
+    "no errors"
+   ],
+   "after": [
+    241,
+    -137041529,
+    "no errors"
+   ]
+  },
+  "desktop-m1-night-snow": {
+   "before": [
+    241,
+    -137041529,
+    "no errors"
+   ],
+   "after": [
+    241,
+    -137041529,
+    "no errors"
+   ]
+  },
+  "desktop-m0-night-fog": {
+   "before": [
+    181,
+    1139482743,
+    "no errors"
+   ],
+   "after": [
+    181,
+    1139482743,
+    "no errors"
+   ]
+  }
+ }
+}

@@ -1528,3 +1528,26 @@ Draw calls are the same in every measured picture. Phone fight: 70,613 → 69,03
 Not tested: physical phones, real graphics cards, frame rate, rain or snow. The fallbacks were looked at on a phone-sized screen, not compared step by step.
 
 **Next target.** Something larger on screen than hands. Lighting has the lowest score.
+
+## December 24, 2026 CST — She Devil: streets lit by their own lamps at night
+
+[Matched pictures, cost and limits](graphics-evidence/2026-12-24-she-devil-light/README.md). Every street lamp glowed, but only four gave light, mostly behind the player, so the street ahead was black. Now all of them light the road, sidewalks and walls, the car, pickup and motorcycle light the road ahead, and people and vehicles throw shadows from the lamps. Clearly better from the normal camera in the four street missions, on phones and desktop, most of all when driving. Small gain in fights and between two lamps. No visible change by day. 19 scripted runs match main exactly on 4,699 steps.
+
+One more draw call and 104 to 300 more triangles at night. In a software renderer night frames took 4 to 10% longer on the phone tier and 3 to 18% longer on desktop; day frames were no slower. About 6 KB more to download, compressed. No other game uses the new file.
+
+**Scores M/G/L/A/C/I/UI/P/R (0–4/U):** 2/2/1/2/2/2/2/U/2 → 2/2/2/2/2/2/2/U/2. Lighting goes up one: the night street now has light where its lamps are. It is not a 3, because there is no shine, no light bouncing between surfaces, and day is still flat. The others are carried over, not judged again.
+
+**What still looks fake.**
+
+- Between two lamps his trousers are still dark on a dark road.
+- By day the shaded brick is nearly black against a pale, empty sky.
+- The night sky is one flat blue, and the street ends in black.
+- A wet road at night looks dry: lamps and headlights leave no reflection.
+- Shadows are soft upright shapes, not real outlines, and do not climb walls. Buildings throw none.
+- Lamp heads are plain white balls, and the posts are plain cylinders.
+- Rain and snow are square dots.
+- Other vehicles do not light the road.
+
+Not tested: physical phones, real graphics cards, frame rate, Safari or Firefox.
+
+**Next target.** She Devil by day: light in the shaded brick and a sky with some depth. After that, lamp reflections on a wet road.
