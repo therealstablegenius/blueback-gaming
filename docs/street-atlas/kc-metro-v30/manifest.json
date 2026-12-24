@@ -1,0 +1,146 @@
+{
+  "review_date": "2026-12-23",
+  "source_terms": "U.S. Government public domain",
+  "source_terms_url": "https://www.census.gov/about/policies/quality/copyright.html",
+  "sources": [
+    {
+      "id": "20091",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/ROADS/tl_2026_20091_roads.zip",
+      "date": "2026-10-14",
+      "sha256": "e70969277dc67f7a149d56593e2eec568e34f08da8acf327c3e27998de39f082",
+      "bytes": 2771941
+    },
+    {
+      "id": "20209",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/ROADS/tl_2026_20209_roads.zip",
+      "date": "2026-10-14",
+      "sha256": "5f4e81055ec10f7324279b8946ec6298987bd035e1bdf7a30c0ca41933c291e2",
+      "bytes": 998106
+    },
+    {
+      "id": "29037",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/ROADS/tl_2026_29037_roads.zip",
+      "date": "2026-10-14",
+      "sha256": "164058c28cd1b8f42d39448f872448233092da5bc582c8a712d99f18763425d0",
+      "bytes": 944796
+    },
+    {
+      "id": "29047",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/ROADS/tl_2026_29047_roads.zip",
+      "date": "2026-10-14",
+      "sha256": "7586fbbf8de2ac87367b2c350e9560b0959b1509e61be18d1852d55b68402531",
+      "bytes": 1444937
+    },
+    {
+      "id": "29095",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/ROADS/tl_2026_29095_roads.zip",
+      "date": "2026-10-14",
+      "sha256": "2d57afe1f0bd9932a86b234ac35a87449812c6dd5aaacc7b589a627fdbfa6a02",
+      "bytes": 2890221
+    },
+    {
+      "id": "29165",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/ROADS/tl_2026_29165_roads.zip",
+      "date": "2026-10-14",
+      "sha256": "bb4b980d29076915af930158462a0803ab19f639572b95dac8a55194fc0a0c78",
+      "bytes": 1023412
+    },
+    {
+      "id": "place-20",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/PLACE/tl_2026_20_place.zip",
+      "date": "2026-10-14",
+      "sha256": "e154312852b91faf8f51c886123ca3c02322a2716a07d44a09414bb757dcfd56",
+      "bytes": 1678130
+    },
+    {
+      "id": "place-29",
+      "url": "https://www2.census.gov/geo/tiger/TIGER2026/PLACE/tl_2026_29_place.zip",
+      "date": "2026-10-14",
+      "sha256": "be9b13d02046854c1e7900243191f0bc123a88a0be965c4f4b60008ad5b642e6",
+      "bytes": 3099569
+    }
+  ],
+  "grid_wgs84": [
+    -94.784,
+    38.82,
+    -94.344,
+    39.4
+  ],
+  "game_spaces": [
+    "Kansas City in 3D",
+    "Truth Ave live exterior"
+  ],
+  "version": 30,
+  "normalized_identities": 1111,
+  "baseline_identities": 8470,
+  "combined_identities": 9581,
+  "groups_reviewed": 14807,
+  "holds": {
+    "shared_named_edge": 4029,
+    "possible_connected_or_directional_alias": 2692,
+    "existing_place_name_or_direction": 3124,
+    "municipal_continuation": 341,
+    "established_source_id": 366,
+    "existing_KCMO_municipality": 3124,
+    "same_jurisdiction_direction_variant": 20
+  },
+  "separation_threshold_m": 750,
+  "tile_samples_total": 182,
+  "tile_samples_passed": 180,
+  "new_mapped": 15,
+  "prior_mapping_updates": 165,
+  "municipalities_and_unincorporated_counties": {
+    "Avondale, MO": 4,
+    "Belton, MO": 26,
+    "Birmingham, MO": 4,
+    "Claycomo, MO": 5,
+    "Fairway, KS": 5,
+    "Ferrelview, MO": 1,
+    "Gladstone, MO": 13,
+    "Glenaire, MO": 3,
+    "Grandview, MO": 40,
+    "Greenwood, MO": 20,
+    "Houston Lake, MO": 1,
+    "Independence, MO": 48,
+    "Kansas City, KS": 79,
+    "Kearney, MO": 40,
+    "Lake Quivira, KS": 3,
+    "Lake Winnebago, MO": 3,
+    "Leawood, KS": 6,
+    "Lee's Summit, MO": 68,
+    "Lenexa, KS": 27,
+    "Liberty, MO": 83,
+    "Loch Lloyd, MO": 6,
+    "Merriam, KS": 11,
+    "Mission Hills, KS": 7,
+    "Mission, KS": 2,
+    "North Kansas City, MO": 10,
+    "Oaks, MO": 5,
+    "Oakview, MO": 1,
+    "Oakwood Park, MO": 1,
+    "Olathe, KS": 27,
+    "Overland Park, KS": 25,
+    "Parkville, MO": 27,
+    "Platte City, MO": 13,
+    "Platte Woods, MO": 6,
+    "Pleasant Valley, MO": 10,
+    "Prairie Village, KS": 16,
+    "Randolph, MO": 1,
+    "Raymore, MO": 12,
+    "Raytown, MO": 15,
+    "River Bend, MO": 1,
+    "Riverside, MO": 15,
+    "Roeland Park, KS": 9,
+    "Shawnee, KS": 16,
+    "Smithville, MO": 32,
+    "Sugar Creek, MO": 5,
+    "Unincorporated Cass County, MO": 12,
+    "Unincorporated Clay County, MO": 144,
+    "Unincorporated Jackson County, MO": 30,
+    "Unincorporated Johnson County, KS": 16,
+    "Unincorporated Platte County, MO": 150,
+    "Weatherby Lake, MO": 6,
+    "Westwood Hills, KS": 1
+  },
+  "notes": "Named local S1400 lines with >=20m clipped overlap, ~5m inward buffer and 750m conservative lower bound from different same-stem raw features and retained references. Incorporated boundaries use Census place polygons; unincorporated jurisdiction uses county road source minus union of incorporated places. No street segments counted individually. No whole-street gameplay claim."
+}

@@ -30,8 +30,8 @@ try{
   await page.locator('#civic-btn').click();const dialog=page.locator('#civic-map');
   await dialog.locator('img').first().evaluate(i=>i.decode());
   assert.match(await dialog.innerText(),/Simulated map position: 39\.07700, -94\.55220/);
-  assert.equal(await dialog.locator('.civic-links li').count(),39);
-  await dialog.getByRole('searchbox').fill('animal');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('');
+  assert.equal(await dialog.locator('.civic-links li').count(),41);
+  await dialog.getByRole('searchbox').fill('Bluford');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('MARC');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('animal');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('');
   await dialog.getByRole('button',{name:'NASA night lights'}).click();await dialog.locator('img').first().evaluate(i=>i.decode());assert.match(await dialog.locator('img').first().getAttribute('src'),/night-8-60-97/);
   await dialog.getByRole('button',{name:'Weather radar overlay'}).click();await dialog.getByText(/base reflectivity retrieved/).waitFor();assert.equal(calls.length,1);assert.ok(await dialog.locator('.civic-map img').nth(1).isVisible());
   await dialog.evaluate(d=>d.scrollTop=0);
@@ -46,7 +46,7 @@ try{
   await page.locator('#paraglider-btn').click();await page.waitForFunction(()=>KC3D.cam.mode==='ride'&&KC3D.tour.mode==='glide'&&KC3D.tour.wing.visible);
   const p=await page.evaluate(()=>({...KC3D.tour.air}));await page.waitForFunction(q=>Math.hypot(KC3D.tour.air.x-q.x,KC3D.tour.air.z-q.z)>1,p,{timeout:20000});
   await page.locator('#paraglider-btn').click();await page.waitForFunction(()=>KC3D.cam.mode==='walk'&&!KC3D.tour.mode);
-  await page.locator('#third-btn').click();await page.getByRole('button',{name:'Start district tour'}).click();await page.getByText('Stop 1 of 12',{exact:false}).waitFor();assert.ok(await page.locator('#third').isVisible());
+  await page.locator('#third-btn').click();await page.getByRole('button',{name:'Start district tour'}).click();await page.getByText('Stop 1 of 13',{exact:false}).waitFor();assert.ok(await page.locator('#third').isVisible());
   assert.deepEqual(errors,[]);console.log((mobile?'Mobile':'Desktop')+' civic catalog, historical raster, radar success/error fixture, NASA ground, paraglider movement, district tour PASS');await ctx.close();
  }
 }finally{await browser.close();server.closeAllConnections?.();await new Promise(r=>server.close(r));}

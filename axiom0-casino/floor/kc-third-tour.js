@@ -10,6 +10,8 @@ const candidates = [
   {id:'nlbm',name:'Negro Leagues Baseball Museum',lat:39.0914,lon:-94.5627,source:'https://www.nlbm.com/visit/plan-your-visit/'},
   {id:'parade-park',name:'Parade Park · approximate map stop',lat:39.092107094038,lon:-94.563660490762,source:'https://kcparks.org/places/the-parade-park/',tigerLineId:'91449030',benchmark:'Public_AR_Current'},
   {id:'blue-valley-park',name:'Blue Valley Park · approximate map stop',lat:39.08305643862,lon:-94.51521707486,source:'https://kcparks.org/places/blue-valley-park/',tigerLineId:'91458968',benchmark:'Public_AR_Current'},
-  byId('27th-prospect'),byId('ivanhoe'),byId('35th-prospect'),byId('oak-park'),
+  byId('27th-prospect'),
+  {id:'bluford-library',name:'Lucile H. Bluford Library · approximate map stop',lat:39.070750626888,lon:-94.552872644295,source:'https://kclibrary.org/locations/bluford',tigerLineId:'91450174',benchmark:'Public_AR_Current'},
+  byId('ivanhoe'),byId('35th-prospect'),byId('oak-park'),
 ].filter(Boolean);
 export const THIRD_TOUR=Object.freeze(candidates.filter(d=>{const t=tileAt(d.lat,d.lon);return inThird(d.lat,d.lon)&&onGrid(t.c,t.r);}).map(d=>Object.freeze({...d})));

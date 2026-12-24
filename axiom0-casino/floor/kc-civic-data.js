@@ -21,6 +21,8 @@ export const RESOURCES = Object.freeze([
   ['City / regional', 'KCMO Parks and Boulevards Map', 'Official public map catalog (h5fe-gwsc)', 'https://data.kcmo.org/d/h5fe-gwsc'],
   ['City / regional', 'RideKC regional connections', 'Regional streetcar and transit connections', 'https://ridekc.org/getting-around/services/streetcar-regional-connections/'],
   ['City / regional', 'United Way 211', 'Regional community-resource referrals', 'https://unitedwaygkc.org/211-2/'],
+  ['City / regional', 'MARC regional data and maps', 'Regional public GIS catalog, community profiles and downloadable datasets', 'https://marc.org/data-and-maps'],
+  ['City / regional', 'Lucile H. Bluford Library', 'East-side public library, technology and community resources; check current hours', 'https://kclibrary.org/locations/bluford'],
   ['Missouri','MoDOT traveler map','Road conditions, closures, traffic and work zones','https://traveler.modot.org/mapv3/'],
   ['Missouri','State highway maps','Official state and regional transportation maps','https://www.modot.org/maps'],
   ['Missouri','State parks','Find Missouri parks and historic sites','https://mostateparks.com/page/find-your-park'],
