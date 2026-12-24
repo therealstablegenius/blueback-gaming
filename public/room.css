@@ -144,3 +144,14 @@ body.room-page.focused[data-game="dominoes"] #game-controls button {min-height:4
  .room-page[data-game="solitaire"] .sol-empty{height:48px}
  .room-page[data-game="solitaire"] .tableau .playing-card .card-index{left:3px;top:3px;font-size:11px}
 }
+
+/* The shared radio is a floating overlay in 3D worlds, but table pages
+   scroll and use the bottom edge for their action bar. Dock it in the
+   document instead so its player cannot intercept any card or action. */
+.room-page > .sx8 {
+  position: static;
+  width: min(218px, calc(100% - 24px));
+  margin: 12px auto;
+}
+.room-page > .sx8 .sx8-v iframe { max-width: 100%; }
+.room-page > .sx8 .sx8-c button { display: none; } /* corner move is not applicable to a dock */

@@ -226,8 +226,59 @@ def check_radio_master(browser, origin):
     print("Studio radio · first tap respects saved mute; restore, re-mute and reload passed")
 
 
+def check_table_radio_layout(browser, origin):
+    # A station video opens after the first gesture. Block the third-party stream
+    # but retain its real iframe and hit-testing, with the clock inside a song slot.
+    if not origin.startswith("http://127.0.0.1:"):
+        raise RuntimeError("Local preview required")
+    for w, h, mobile in [(320, 640, True), (390, 844, True),
+                         (568, 320, True), (1280, 800, False)]:
+        page = browser.new_page(viewport={"width": w, "height": h}, has_touch=mobile,
+                                is_mobile=mobile, service_workers="block",
+                                reduced_motion="reduce")
+        page.route("**/*", lambda r: r.continue_() if r.request.url.startswith(origin + "/") else r.abort())
+        page.add_init_script("""const realNow = Date.now.bind(Date), started = realNow();
+            const song = Math.floor(started / 240000) * 240000 + 60000;
+            Date.now = () => song + realNow() - started;""")
+        page.set_default_timeout(10000)
+
+        def activate(control, trial=False):
+            if mobile:
+                control.tap(trial=trial)
+            else:
+                control.click(trial=trial)
+
+        try:
+            page.goto(origin + "/room?game=poker", wait_until="domcontentloaded")
+            activate(page.locator("#solo-table"))
+            expect(page.locator("#room-play")).to_be_visible()
+            expect(page.locator(".sx8.tv iframe")).to_be_visible()
+            action = page.locator("#game-controls").get_by_role("button", name="Stand pat")
+            expect(action).to_be_enabled()
+            # Focus is automatic for an active table. Both layouts must be usable.
+            activate(action, trial=True)
+            activate(page.locator("#focus"))
+            activate(action, trial=True)
+            assert page.evaluate("document.documentElement.scrollWidth === innerWidth")
+            # Confirm the actual action enters the normal disposable game pipeline.
+            with page.expect_response(lambda r: "/action" in r.url and r.request.method == "POST") as response:
+                activate(action)
+            assert response.value.ok
+            # Preserve the radio's power and volume controls in the dock.
+            switch = page.get_by_role("switch", name="Radio", exact=True)
+            activate(switch)
+            expect(switch).to_have_attribute("aria-checked", "false")
+            activate(switch)
+            expect(switch).to_have_attribute("aria-checked", "true")
+            expect(page.get_by_role("slider", name="Radio volume")).to_be_enabled()
+        finally:
+            page.close()
+        print(f"{w}x{h} · radio on, table action reachable in focus and restore")
+
+
 def check(browser, origin):
     check_radio_master(browser, origin)
+    check_table_radio_layout(browser, origin)
     check_welcome_signal(browser, origin)
     check_machine_switch(browser, origin)
     check_result_replay(browser, origin)
