@@ -148,3 +148,30 @@ Original indexed soybean leaflet/stem geometry, one unchanged instance batch wit
 ## December 22, 2026 CST — Estates equine surface and joint skin
 - Presentation only: original continuous weighted leg skin (seven breeds, both existing LODs), differentiated roughness for coat, mane, eye, muzzle and hoof; same bone targets, existing seated rider/stirrups/tack, movement, missions, controls, ownership, audio, wallet, RNG and backend. No external assets or new costs. Main I-70 bike/traffic update retained.
 - Evidence and reproduction: [Estates equine surface audit](../docs/graphics-evidence/2026-12-22-estates-surface/README.md). Local build + 401 Node tests, 22 mock-only Peer Pay adapter checks, 14 breed/tier geometry checks passed on current parent. Require current-main lease, complete paired browser and performance gate, live build/runtime fingerprints and route smoke before declaring release. Actual-device GPU, physical phone, real terrain and stable 60 FPS are not established; all whole-scene scores remain unchanged.
+
+## December 23, 2026 — table radio player intercepted game controls
+
+On the public build `2796e573930e`, all 93 manifest hashes matched, the 18
+table page routes returned HTML successfully, and the served room.css and
+sexchun8.css matched the local build byte for byte. The public read-only
+casino lobby count endpoint responded successfully. In an isolated local replay at 390 × 844, the
+station expanded after the first tap and covered the Blackjack Stand and
+Poker Stand pat buttons. Playwright reported the radio iframe intercepting
+the taps; the same obstruction reproduced with a blocked third-party
+stream in a deterministic 320 × 640 browser fixture.
+
+The shared station is now docked in normal document flow on table pages
+only. Its power, volume, video and saved preferences are retained; the
+corner-move button is hidden on the dock because it is no longer floating.
+The radio's placement in other game spaces and all rules, controls, odds,
+receipts, account data and audio behavior are unchanged.
+
+After building, `python deploy/check-audio.py` includes a local demo poker
+regression with the station on and its player present, both focused and
+restored, at 320 × 640, 390 × 844, 568 × 320 and 1280 × 800. It checks
+an accepted action and the radio controls without connecting to the
+third-party media service. The separate `python deploy/check-solitaire.py`
+fixture from the held Solitaire follow-up verifies the prior legal direct
+destination-card tap repair (5♥ to 6♠) and reconnect, with a deterministic
+disposable deck at three sizes. No live games are played. Actual device
+playback and external stream availability remain separate checks.
