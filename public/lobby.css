@@ -45,3 +45,12 @@
 .room-the-don .don-experiences{margin-top:12px}
 .room-the-don .don-experiences a{border-color:#dfb87470;background:#10191ce0}
 @media(max-width:420px){.room-the-don .don-experiences{grid-template-columns:1fr}}
+
+/* Featured worlds on the opening menu: keep the two choices adjacent even on mobile. */
+.featured-series{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:520px;margin:0 0 14px}
+.featured-series a{display:flex;align-items:flex-start;flex-direction:column;justify-content:center;min-width:0;padding:12px 14px;border-color:#dfb87480;background:#10191ce8;white-space:normal;text-align:left}
+.featured-series a strong{font-size:clamp(1rem,3.3vw,1.3rem);line-height:1.15;color:#fff8e9}
+.featured-series a span{font-size:.78rem;font-weight:500;color:#e2c48b;line-height:1.25}
+.featured-series a:hover,.featured-series a:focus-visible{border-color:var(--gold2);background:#1d302e}
+.featured-series a:focus-visible{outline:2px solid #fff8e9;outline-offset:3px}
+@media(max-width:360px){.featured-series a{padding:9px 10px}}
