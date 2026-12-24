@@ -105,15 +105,39 @@ function render(x){const {s,p,area,ctrl,add,el,group,cards,card,score,button,sen
   else{const canDeal=(x.inputReady??active)&&legal.some(a=>a.type==='deal')&&m.played<s.rounds;
    area.append(group(m.last?'Last hand · '+m.last.name+(m.last.win?' · won '+m.last.win:''):(canDeal?'Press deal':'Waiting for the next hand'),[cards(m.last?m.last.hand:[null,null,null,null,null])]));add('Deal · 5 credits',{type:'deal'},!canDeal,'gold-button')}
   return}
- if(g==='three-card'){area.append(score([['Your chips',s.chips[p]],[OPP(),s.chips[1-p]],['Hand',s.round+' of '+s.rounds]]));
-  area.append(group('Howard, your dealer',[cards([null,null,null])]),group('Your hand',[cards(s.hand||[])]));
-  add('Play · 10',{type:'play'},!my,'gold-button');add('Fold',{type:'fold'},!my);if(!my&&!s.finished)x.message('Locked in. Waiting for the other seat.');
-  const l=s.last;if(l){const r=l.results[p];area.append(el('p','Hand '+l.round+': dealer '+l.dealer.map(cardName).join(' ')+' ('+l.dealerName+(l.qualifies?'':', doesn’t qualify')+') · you '+(r.decision==='fold'?'folded':r.name)+' · '+(r.net>=0?'+':'')+r.net,'small-info'))}
+ if(g==='three-card'){
+  const canChoose=(x.inputReady??active)&&my,l=s.last;
+  area.append(score([['Your chips',s.chips[p]],[OPP(),s.chips[1-p]],['Hand',s.round+' of '+s.rounds]]));
+  area.append(group(s.finished&&l?'Dealer · completed hand':'Howard · dealer',[cards(s.finished&&l?l.dealer:[null,null,null])]),group(s.finished&&l?'Your completed hand':'Your hand',[cards(s.finished&&l?l.results[p].hand:(s.hand||[]))]));
+  // The legal list is a recommendation for this game, not a list of all valid decisions.
+  add('Play · 10 practice chips',{type:'play'},!canChoose,'gold-button');add('Fold',{type:'fold'},!canChoose);
+  if(!my&&!s.finished)x.message('Locked in. Waiting for the other seat.');
+  if(l){const r=l.results[p],receipt=el('section','','parlor-receipt');receipt.setAttribute('aria-label','Last completed hand');
+   receipt.append(el('h3','Hand '+l.round+' · completed'),el('p','Dealer: '+l.dealer.map(cardName).join(' · ')+' — '+l.dealerName+' · '+(l.qualifies?'qualifies':'does not qualify')),
+    el('p','You: '+r.hand.map(cardName).join(' · ')+' — '+r.name+' · '+(r.decision==='fold'?'Folded':'Played')),
+    el('p','Net practice chips: '+(r.net>0?'+':'')+r.net,'parlor-net'));
+   area.append(receipt)}
   return}
- if(g==='pai-gow'){area.append(score([['Your chips',s.chips[p]],[OPP(),s.chips[1-p]],['Hand',s.round+' of '+s.rounds]]));
-  area.append(group('Your seven cards · choose two for the low hand',[cards(s.hand||[],my?i=>{if(selection.includes(i))toggle(i,true);else if(selection.length<2)toggle(i,true)}:null)]));
-  ctrl.append(button('Set hands',()=>send({type:'set',low:selection}),!active||!my||selection.length!==2,'gold-button'),button('Set it the house way',()=>send(legal[0]),!active||!my));
-  const l=s.last;if(l){const r=l.results[p];area.append(el('p','Hand '+l.round+': dealer '+l.dealerName+' high, '+l.dealerLow.map(cardName).join(' ')+' low · your '+r.highName+' / '+r.low.map(cardName).join(' ')+' · '+(r.net>0?'win +'+r.net:r.net<0?'loss '+r.net:'push'),'small-info'))}
+ if(g==='pai-gow'){
+  area.append(score([['Your chips',s.chips[p]],[OPP(),s.chips[1-p]],['Hand',s.round+' of '+s.rounds]]));
+  const locked=Array.isArray(s.sets?.[p]),submitting=x.pendingAction?.type==='set';
+  const suggestion=legal.find(a=>a.type==='set'),canPick=(x.inputReady??active)&&Boolean(suggestion)&&!locked&&!submitting;
+  const low=locked?s.sets[p]:submitting?x.pendingAction.low:selection,chosen=low.length;
+  const title=locked?'Your hands · split locked':submitting?'Your hands · submitting split':'Choose two low cards · '+chosen+' of 2';
+  const panel=group(title,[cards(s.hand||[],canPick?i=>{if(selection.includes(i)||selection.length<2)toggle(i,true)}:null)]);
+  panel.classList.add('pg-split-panel');area.append(panel);
+  panel.querySelectorAll('.playing-card').forEach((b,i)=>{
+   const picked=low.includes(i);
+   b.dataset.pgCard=[room.id,room.seat,s.round,i,s.hand[i]].join(':');
+   b.setAttribute('aria-pressed',String(picked));b.classList.toggle('selected',picked);
+   b.disabled=!canPick||(!picked&&chosen>=2);
+   if(picked||chosen===2){const tag=el('span',picked?'LOW':'HIGH',picked?'pg-low-tag':'pg-high-tag');tag.setAttribute('aria-hidden','true');b.append(tag)}
+  });
+  const help=el('p',locked?'Two low and five high cards are set.':submitting?'Keep this split until the table responds.':chosen===2?'Five remaining cards form your high hand. Deselect a low card to change the split.':'Select two cards for low; the remaining five form high.','pg-split-help');
+  help.id='pg-split-help';panel.append(help);
+  panel.querySelectorAll('.playing-card').forEach(b=>b.setAttribute('aria-describedby',help.id));
+  ctrl.append(button('Set hands',()=>send({type:'set',low:selection}),!canPick||selection.length!==2,'gold-button'),button('Set it the house way',()=>send(suggestion),!canPick));
+  const l=s.last;if(l){const r=l.results[p];area.append(el('p','Last completed hand '+l.round+': dealer '+l.dealerName+' high, '+l.dealerLow.map(cardName).join(' ')+' low · your '+r.highName+' / '+r.low.map(cardName).join(' ')+' · '+(r.net>0?'win +'+r.net:r.net<0?'loss '+r.net:'push'),'small-info'))}
   return}
  if(g==='bingo'||g==='trucker-bingo'){const trucker=g==='trucker-bingo',last=s.called.at(-1);
   if(trucker){const links=document.createElement('p');links.className='small-info';links.append('From ');const a=document.createElement('a');a.href='https://truckitup.io/';a.textContent='Truck It Up';a.target='_blank';a.rel='noopener';const b=document.createElement('a');b.href='/start-yo-diesel';b.textContent='Start Yo Diesel';links.append(a,' · drive it in 3D: ',b);area.append(links)}

@@ -1,0 +1,23 @@
+/ 0 200 text/html
+/health 0 200 application/json; charset=utf-8
+b'{"ok":true,"mode":"DEMO_ONLY","ts":1798091286194}'
+/room?game=pai-gow 0 200 text/html
+/room?game=three-card 0 200 text/html
+/room?game=bingo 0 200 text/html
+/room?game=trucker-bingo 0 200 text/html
+/room.js 0 200 text/javascript
+match False match after 1-line stamp True 7b1f6dd6acabe7299932d495aa029611c341f5949ac4dfae6e07db0a053bdb6c
+/parlor-room.js 0 200 text/javascript
+match True match after 1-line stamp False a5044aa423b7ea5774066b49113b955f026bd42d25da2975ce2abc16408fa828
+/room.css 0 200 text/css
+match True match after 1-line stamp False 65746c8646b1123f7a0d78821e49c08fbb2fa3d1e4ae4d3ff1fec4b457a3f11f
+/casino-floor/ 0 200 text/html
+/truth-ave 0 200 text/html
+/i-70 0 200 text/html
+/killa-city 0 200 text/html
+/the-don/ 0 200 text/html
+/kc-3d 0 200 text/html
+/slaughterhouse9/ 0 200 text/html
+/river-run 0 200 text/html
+/estates 0 200 text/html
+/london 0 200 text/html

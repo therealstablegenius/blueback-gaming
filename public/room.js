@@ -66,12 +66,12 @@ function showRules(box=$('rules-content')){box.replaceChildren();const texts={
 }
 function render(){if(!room)return;title(room.game);window.stageFrame?.({game,room,selection});$('room-setup').hidden=true;$('room-play').hidden=false;$('table-name').textContent=BB.names[room.game]+' · Table '+room.id.slice(0,8);$('table-status').textContent=room.status==='waiting'?'WAITING FOR SECOND PLAYER':room.status==='active'?(room.solo?'YOU VS THE SYSTEM':'TWO PLAYERS CONNECTED'):room.status.toUpperCase();$('invite').hidden=!!room.solo;flowState();
  const seats=$('seats');seats.replaceChildren();for(let i=0;i<2;i++){const e=document.createElement('div');e.className='seat'+(room.state?.turn===i||i===room.seat?' active':'');const av=BB.text('span',room.players[i]?.slice(0,1).toUpperCase()||'–','avatar'),txt=document.createElement('div');txt.append(BB.text('b',room.players[i]||'Open seat'),BB.text('small',i===room.seat?'You':room.solo?'AI dealer · same rules, own cards only':room.players[i]?(OPP()+''):'Share invite'));e.append(av,txt);seats.append(e)}
- const area=$('game-area'),ctrl=$('game-controls');const holdFocus=game==='video-poker'&&area.contains(document.activeElement)?document.activeElement.dataset.vpCard:null;area.replaceChildren();ctrl.replaceChildren();showRules();const s=room.state,p=room.seat;
+ const area=$('game-area'),ctrl=$('game-controls');const holdFocus=game==='video-poker'&&area.contains(document.activeElement)?document.activeElement.dataset.vpCard:null;const splitFocus=game==='pai-gow'&&area.contains(document.activeElement)?document.activeElement.dataset.pgCard:null;area.replaceChildren();ctrl.replaceChildren();showRules();const s=room.state,p=room.seat;
  if(!s){area.append(BB.text('div','Waiting for your second player…','waiting'));message('Share the invite link or ask another logged-in player to join this table.');return}
  const turn=s.turn===undefined||s.turn===p,active=room.status==='active'&&!s.finished,play=(a)=>send(a),add=(label,a,disabled=false,cls)=>ctrl.append(button(label,()=>play(a),!active||disabled,cls));
  message(s.finished?(s.winner===null?'Draw.':s.winner===p?'You won this practice table.':(OPP()+' won.'))+' '+(s.message||''):s.message||'');if(s.finished)$('table-status').textContent='SESSION COMPLETE';
  if(window.ParlorRoom?.games.includes(game)){
-  ParlorRoom.render({s,p,area,ctrl,add,room,active,inputReady:active&&!paused&&!sending&&!pending,selection,OPP,group,cards,card,score,button,send,message,el:(t,x,c)=>BB.text(t,x,c),toggle:(i,multi)=>toggle(i,multi),select:list=>{selection=[...list];render()}});
+  ParlorRoom.render({s,p,area,ctrl,add,room,active,inputReady:active&&!paused&&!sending&&!pending,pendingAction:pending?.action,selection,OPP,group,cards,card,score,button,send,message,el:(t,x,c)=>BB.text(t,x,c),toggle:(i,multi)=>toggle(i,multi),select:list=>{selection=[...list];render()}});
  }
  else if(s.picks){
    const locked=s.locked[p];
@@ -153,6 +153,7 @@ function render(){if(!room)return;title(room.game);window.stageFrame?.({game,roo
  if(sending)$('game-controls').querySelectorAll('button').forEach(b=>b.disabled=true);
  cheer(s,p);veil();
  if(holdFocus)Array.from(area.querySelectorAll('[data-vp-card]:not(:disabled)')).find(b=>b.dataset.vpCard===holdFocus)?.focus({preventScroll:true});
+ if(splitFocus)Array.from(area.querySelectorAll('[data-pg-card]:not(:disabled)')).find(b=>b.dataset.pgCard===splitFocus)?.focus({preventScroll:true});
 }
 // Pause / Restart / Stop for every table game. Slots duel does not need them.
 function flowOn(){return !!room&&room.game!=='slots'}
@@ -177,7 +178,12 @@ function keepVideoPokerHold(old,next){
  const a=old?.state?.machine,b=next?.state?.machine;
  return old?.game==='video-poker'&&next.game==='video-poker'&&old.id===next.id&&old.seat===next.seat&&old.status==='active'&&next.status==='active'&&!old.state?.finished&&!next.state?.finished&&a?.phase==='draw'&&b?.phase==='draw'&&a.played===b.played&&a.hand?.length===5&&b.hand?.length===5&&a.hand.every((c,i)=>c===b.hand[i]);
 }
-async function pollRoom(){if(!user||!roomId||refreshing||sending||pending)return;refreshing=true;try{const r=await BB.api('/rooms/'+roomId);if(user&&!sending&&!pending&&(!room||room.version<r.version)){const keepSource=game==='solitaire'&&room?.id===r.id&&r.status==='active'&&JSON.stringify(room?.state?.board)===JSON.stringify(r.state?.board);const keepHold=keepVideoPokerHold(room,r);room=r;if(!keepHold)selection=[];if(!keepSource)source=null;if(game==='craps'||r.game==='craps'){if(!crapsRules.length)crapsRules=(await BB.api('/craps-rules')).bets}render()}}catch(e){if(!room&&e.status===403){$('room-play').hidden=true;$('room-setup').hidden=false;$('join-table').hidden=false;$('setup-message').textContent='Join the second seat at this table.'}else if(e.status!==401){$('setup-message').textContent=e.message}}finally{refreshing=false}}
+// Preserve only a still-editable split for the same seat, round and exact card order.
+function keepPaiGowSplit(old,next){
+ const a=old?.state,b=next?.state;
+ return old?.game==='pai-gow'&&next.game==='pai-gow'&&old.id===next.id&&old.seat===next.seat&&old.status==='active'&&next.status==='active'&&!a?.finished&&!b?.finished&&a?.round===b?.round&&a?.legal?.some(v=>v.type==='set')&&b?.legal?.some(v=>v.type==='set')&&a.hand?.length===7&&b.hand?.length===7&&a.hand.every((c,i)=>c===b.hand[i]);
+}
+async function pollRoom(){if(!user||!roomId||refreshing||sending||pending)return;refreshing=true;try{const r=await BB.api('/rooms/'+roomId);if(user&&!sending&&!pending&&(!room||room.version<r.version)){const keepSource=game==='solitaire'&&room?.id===r.id&&r.status==='active'&&JSON.stringify(room?.state?.board)===JSON.stringify(r.state?.board);const keepHold=keepVideoPokerHold(room,r)||keepPaiGowSplit(room,r);room=r;if(!keepHold)selection=[];if(!keepSource)source=null;if(game==='craps'||r.game==='craps'){if(!crapsRules.length)crapsRules=(await BB.api('/craps-rules')).bets}render()}}catch(e){if(!room&&e.status===403){$('room-play').hidden=true;$('room-setup').hidden=false;$('join-table').hidden=false;$('setup-message').textContent='Join the second seat at this table.'}else if(e.status!==401){$('setup-message').textContent=e.message}}finally{refreshing=false}}
 async function loadTables(){if(!user||roomId)return;const box=$('available-tables');try{const d=await BB.api('/rooms');box.replaceChildren();for(const r of d.rooms.filter(r=>!game||r.game===game)){const card=document.createElement('div');card.className='open-table';const left=document.createElement('div');left.append(BB.text('b',BB.names[r.game]),BB.text('small',r.players.filter(Boolean).join(' · ')+' · '+r.status));const a=BB.text('a',r.mine?'Open →':'Join →','room-button');a.href='/room?id='+r.id;card.append(left,a);box.append(card)}if(!box.children.length)box.append(BB.text('p','No tables yet. Create one and invite another player.','muted'))}catch(e){box.replaceChildren(BB.text('p',e.message,'error'))}}
 let autoSolo=query.get('play')==='solo'&&!!game&&!roomId,booted=false;
 const auth=BB.auth(async u=>{user=u;if(game&&descriptions[game])showRules($('setup-rules-content'));$('setup-rules').hidden=!game||!!roomId;
