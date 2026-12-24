@@ -67,6 +67,7 @@
   #d3 button:focus-visible{outline:3px solid #fff;outline-offset:2px}
   body.d3-active{overflow:hidden}
   body.d3-active #run-record{z-index:61!important}
+  body.d3-active .sx8{z-index:61} /* the radio stays above the dive so its playing video is never hidden; it places itself clear of the dive's controls */
   @media(max-width:530px){
     #d3hud{grid-template-columns:minmax(0,1fr) auto;left:8px;right:8px;gap:5px}
     #d3gauges{grid-template-columns:repeat(2,minmax(0,1fr));padding:5px 8px}

@@ -30,7 +30,7 @@
   .sx8.tv .sx8-now { white-space: normal; max-height: 4.2em; }
 }
 /* A phone held upright, docked as a band (see place() in sexchun8.js): the 200×200 player on the left, controls beside it. */
-.sx8.band { transform: none !important; left: 0; right: 0; width: auto; max-width: none; border-radius: 0; border-width: 0 0 1px; padding: 4px; display: grid; grid-template-columns: 200px minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; column-gap: 8px; align-content: start; }
+.sx8.band { transform: none !important; transition: none; left: 0; right: 0; width: auto; max-width: none; border-radius: 0; border-width: 0 0 1px; padding: 4px; display: grid; grid-template-columns: 200px minmax(0, 1fr); grid-template-rows: auto auto auto 1fr; column-gap: 8px; align-content: start; }
 .sx8.band:not(.tv) { grid-template-columns: 0 minmax(0, 1fr); column-gap: 0; padding-left: 8px; }
 .sx8.band-t { top: 0; bottom: auto; } .sx8.band-b { top: auto; bottom: 0; border-width: 1px 0 0; }
 .sx8.band .sx8-v { grid-column: 1; grid-row: 1 / 5; margin: 0; } .sx8.band > :not(.sx8-v) { grid-column: 2; min-width: 0; }

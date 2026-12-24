@@ -50,7 +50,10 @@ function measure(state) {
     if (r.right <= b.left || r.left >= b.right || r.bottom <= b.top || r.top >= b.bottom) continue;
     if (r.right <= 0 || r.bottom <= 0 || r.left >= W || r.top >= H) continue;
     const k = kind(e); if (!k || !seen(e)) continue;
-    const ix = Math.min(r.right, b.right) - Math.max(r.left, b.left), iy = Math.min(r.bottom, b.bottom) - Math.max(r.top, b.top);
+    // Only the part a scrolling or clipping ancestor leaves visible counts: a control scrolled out of its panel is not under the box.
+    let L = r.left, T = r.top, Rr = r.right, B = r.bottom;
+    for (let n = e.parentElement; n && n !== document.body; n = n.parentElement) { const s = getComputedStyle(n); if (s.overflowX !== 'visible' || s.overflowY !== 'visible') { const q = n.getBoundingClientRect(); L = Math.max(L, q.left); T = Math.max(T, q.top); Rr = Math.min(Rr, q.right); B = Math.min(B, q.bottom); } if (s.position === 'fixed') break; }
+    const ix = Math.min(Rr, b.right) - Math.max(L, b.left), iy = Math.min(B, b.bottom) - Math.max(T, b.top);
     if (ix < 2 || iy < 2) continue;
     hits.push({ kind: k, el: e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (typeof e.className === 'string' && e.className.trim() ? '.' + e.className.trim().split(/\s+/).slice(0, 2).join('.') : ''), text: (e.innerText || e.getAttribute('aria-label') || '').trim().replace(/\s+/g, ' ').slice(0, 40), rect: R(r), covered: Math.round(ix * iy) });
   }
