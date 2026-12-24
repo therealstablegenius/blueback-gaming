@@ -29,13 +29,31 @@ const toast = (msg, ms = 3800) => { const el = $('rr-toast'); el.textContent = m
 
 /* ---------------- renderer ---------------- */
 const renderer = new THREE.WebGLRenderer({ antialias: true, logarithmicDepthBuffer: true, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75)); renderer.shadowMap.enabled = true; renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.shadowMap.enabled = true; renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping;
 $('stage').append(renderer.domElement);
 const scene = new THREE.Scene(), SKY = new THREE.Color(0xa8c6e2); scene.background = SKY; scene.fog = new THREE.Fog(SKY, 800, 9000);
 const camera = new THREE.PerspectiveCamera(62, innerWidth / innerHeight, 0.2, 60000);
 const hemi = new THREE.HemisphereLight(0xe0eeff, 0x4a5a3a, 1.05); scene.add(hemi);
 const sun = new THREE.DirectionalLight(0xfff0d6, 2.5); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -60, right: 60, top: 60, bottom: -60, near: 1, far: 700 }); scene.add(sun, sun.target);
-const resize = () => { renderer.setSize(innerWidth, innerHeight); camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); };
+// A DPR cap alone still permits an 8.3 MP buffer on a 4K display.
+// Budget only the main drawing buffer; keep the DOM HUD at native CSS resolution.
+// Explicit ?quality=high retains the previous DPR ceiling.
+function riverPixelRatio(width, height, dpr, quality, coarse) {
+  const nativeRatio = Math.min(Number.isFinite(dpr) && dpr > 0 ? dpr : 1, 1.75);
+  if (quality === 'high') return nativeRatio;
+  const low = quality === 'low' || coarse;
+  const pixels = low ? 921600 : 2073600;
+  const ratio = Math.sqrt(pixels / (Math.max(1, width) * Math.max(1, height)));
+  return Math.min(nativeRatio, low ? 1 : 1.75, ratio);
+}
+const resize = () => {
+  const width = Math.max(1, innerWidth), height = Math.max(1, innerHeight);
+  const ratio = riverPixelRatio(width, height, devicePixelRatio, params.get('quality'), matchMedia('(pointer: coarse)').matches);
+  if (renderer.getPixelRatio() !== ratio) renderer.setPixelRatio(ratio);
+  renderer.setSize(width, height);
+  camera.aspect = width / height;
+  camera.updateProjectionMatrix();
+};
 addEventListener('resize', resize); resize();
 function canvasTex(w, h, draw, rep = [1, 1]) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rep[0], rep[1]); t.anisotropy = 8; return t; }
 const M = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.7, ...o });
