@@ -41,9 +41,9 @@
   "idle": {
    "box": [
     168,
-    268,
+    260,
     378,
-    574
+    566
    ],
    "cls": "sx8 sx8-tr on tv",
    "off": false,
@@ -56,9 +56,9 @@
   "tv": {
    "box": [
     168,
-    268,
+    260,
     378,
-    574
+    566
    ],
    "cls": "sx8 sx8-tr on tv",
    "off": false,
@@ -76,9 +76,9 @@
   "idle": {
    "box": [
     420,
-    156,
+    140,
     746,
-    366
+    350
    ],
    "cls": "sx8 sx8-tr on tv",
    "off": false,
@@ -86,14 +86,27 @@
    "area": 68460,
    "share": 0.208,
    "widthShare": 0.39,
-   "hits": []
+   "hits": [
+    {
+     "kind": "text",
+     "el": "p#say",
+     "text": "Hold ▲ to drive. ◀ ▶ to steer.",
+     "rect": [
+      287,
+      101,
+      557,
+      143
+     ],
+     "covered": 415
+    }
+   ]
   },
   "tv": {
    "box": [
     420,
-    156,
+    140,
     746,
-    366
+    350
    ],
    "cls": "sx8 sx8-tr on tv",
    "off": false,
@@ -101,7 +114,20 @@
    "area": 68460,
    "share": 0.208,
    "widthShare": 0.39,
-   "hits": []
+   "hits": [
+    {
+     "kind": "text",
+     "el": "p#say",
+     "text": "Hold ▲ to drive. ◀ ▶ to steer.",
+     "rect": [
+      287,
+      101,
+      557,
+      143
+     ],
+     "covered": 415
+    }
+   ]
   }
  },
  {
@@ -392,10 +418,10 @@
   "view": "phone",
   "idle": {
    "box": [
-    220,
-    4,
-    383,
-    106
+    212,
+    532,
+    375,
+    634
    ],
    "cls": "sx8 sx8-bl",
    "off": false,
@@ -406,141 +432,32 @@
    "hits": [
     {
      "kind": "text",
-     "el": "div.bt-kicker",
-     "text": "BLUEBACK · 3D RAIL · I-70 · MULTIPLAYER ",
+     "el": "div.bt-riders-box",
+     "text": "Riders on this device (take turns answer",
      "rect": [
       23,
-      24,
+      482,
       367,
-      50
+      631
      ],
-     "covered": 3822
-    },
-    {
-     "kind": "text",
-     "el": "h1",
-     "text": "SHOW-ME BULLET",
-     "rect": [
-      23,
-      54,
-      367,
-      81
-     ],
-     "covered": 4013
-    },
-    {
-     "kind": "text",
-     "el": "p",
-     "text": "A 600 mph train on its own line right be",
-     "rect": [
-      23,
-      95,
-      367,
-      217
-     ],
-     "covered": 1573
-    },
-    {
-     "kind": "text",
-     "el": "b",
-     "text": "I-70",
-     "rect": [
-      314,
-      95,
-      340,
-      114
-     ],
-     "covered": 278
+     "covered": 15289
     }
    ]
   },
   "tv": {
    "box": [
-    172,
-    4,
-    382,
-    310
+    0,
+    635,
+    390,
+    844
    ],
-   "cls": "sx8 sx8-bl on tv",
+   "cls": "sx8 sx8-bl on tv band band-b",
    "off": false,
    "switchOff": false,
-   "area": 64260,
-   "share": 0.195,
-   "widthShare": 0.54,
-   "hits": [
-    {
-     "kind": "text",
-     "el": "div.bt-kicker",
-     "text": "BLUEBACK · 3D RAIL · I-70 · MULTIPLAYER ",
-     "rect": [
-      23,
-      24,
-      367,
-      50
-     ],
-     "covered": 5070
-    },
-    {
-     "kind": "text",
-     "el": "h1",
-     "text": "SHOW-ME BULLET",
-     "rect": [
-      23,
-      54,
-      367,
-      81
-     ],
-     "covered": 5323
-    },
-    {
-     "kind": "text",
-     "el": "p",
-     "text": "A 600 mph train on its own line right be",
-     "rect": [
-      23,
-      95,
-      367,
-      217
-     ],
-     "covered": 23747
-    },
-    {
-     "kind": "text",
-     "el": "b",
-     "text": "I-70",
-     "rect": [
-      314,
-      95,
-      340,
-      114
-     ],
-     "covered": 494
-    },
-    {
-     "kind": "text",
-     "el": "p",
-     "text": "Everybody dies if: you go over 600 mph f",
-     "rect": [
-      23,
-      231,
-      367,
-      333
-     ],
-     "covered": 15390
-    },
-    {
-     "kind": "text",
-     "el": "b",
-     "text": "100% heat",
-     "rect": [
-      23,
-      251,
-      339,
-      291
-     ],
-     "covered": 6574
-    }
-   ]
+   "area": 81510,
+   "share": 0.248,
+   "widthShare": 1,
+   "hits": []
   }
  },
  {
@@ -548,10 +465,10 @@
   "view": "phone-land",
   "idle": {
    "box": [
-    660,
-    284,
-    835,
-    386
+    428,
+    276,
+    603,
+    378
    ],
    "cls": "sx8 sx8-bl",
    "off": false,
@@ -570,7 +487,7 @@
       797,
       287
      ],
-     "covered": 462
+     "covered": 1985
     }
    ]
   },
@@ -725,10 +642,10 @@
   "view": "phone-land",
   "idle": {
    "box": [
-    9,
-    12,
-    184,
-    114
+    657,
+    180,
+    832,
+    282
    ],
    "cls": "sx8 sx8-tr",
    "off": false,
@@ -739,15 +656,27 @@
    "hits": [
     {
      "kind": "text",
-     "el": "h1",
-     "text": "The Chroma Toxic Causeway",
+     "el": "p",
+     "text": "Every world he made hangs off this bridg",
      "rect": [
       165,
-      101,
+      149,
       679,
-      137
+      197
      ],
-     "covered": 251
+     "covered": 375
+    },
+    {
+     "kind": "text",
+     "el": "p.keys",
+     "text": "WASD to walk, mouse to look, Shift to ru",
+     "rect": [
+      165,
+      268,
+      679,
+      289
+     ],
+     "covered": 297
     }
    ]
   },
@@ -810,9 +739,9 @@
   "idle": {
    "box": [
     1050,
-    60,
+    44,
     1268,
-    152
+    136
    ],
    "cls": "sx8 sx8-tr",
    "off": false,
@@ -823,32 +752,16 @@
    "hits": [
     {
      "kind": "text",
-     "el": "div#controls-list",
-     "text": "",
+     "el": "summary",
+     "text": "Controls",
      "rect": [
-      932,
-      49,
-      1262,
-      179
+      1182,
+      5,
+      1270,
+      49
      ],
-     "covered": 19524
-    }
-   ]
-  },
-  "tv": {
-   "box": [
-    1050,
-    60,
-    1268,
-    400
-   ],
-   "cls": "sx8 sx8-tr on tv",
-   "off": false,
-   "switchOff": false,
-   "area": 74140,
-   "share": 0.08,
-   "widthShare": 0.17,
-   "hits": [
+     "covered": 431
+    },
     {
      "kind": "text",
      "el": "div#controls-list",
@@ -859,7 +772,47 @@
       1262,
       179
      ],
-     "covered": 25225
+     "covered": 18464
+    }
+   ]
+  },
+  "tv": {
+   "box": [
+    1050,
+    44,
+    1268,
+    384
+   ],
+   "cls": "sx8 sx8-tr on tv",
+   "off": false,
+   "switchOff": false,
+   "area": 74140,
+   "share": 0.08,
+   "widthShare": 0.17,
+   "hits": [
+    {
+     "kind": "text",
+     "el": "summary",
+     "text": "Controls",
+     "rect": [
+      1182,
+      5,
+      1270,
+      49
+     ],
+     "covered": 431
+    },
+    {
+     "kind": "text",
+     "el": "div#controls-list",
+     "text": "",
+     "rect": [
+      932,
+      49,
+      1262,
+      179
+     ],
+     "covered": 27557
     }
    ]
   }
@@ -871,17 +824,41 @@
   "idle": {
    "box": [
     168,
-    92,
+    44,
     378,
-    398
+    146
    ],
-   "cls": "sx8 sx8-tr on tv",
+   "cls": "sx8 sx8-tr on",
    "off": false,
    "switchOff": false,
-   "area": 64260,
-   "share": 0.195,
+   "area": 21420,
+   "share": 0.065,
    "widthShare": 0.54,
    "hits": [
+    {
+     "kind": "text",
+     "el": "div#mode-badge",
+     "text": "MODE: ON FOOT",
+     "rect": [
+      6,
+      52,
+      384,
+      79
+     ],
+     "covered": 5670
+    },
+    {
+     "kind": "text",
+     "el": "summary",
+     "text": "Controls",
+     "rect": [
+      296,
+      4,
+      384,
+      48
+     ],
+     "covered": 329
+    },
     {
      "kind": "text",
      "el": "div#controls-list",
@@ -892,16 +869,16 @@
       376,
       178
      ],
-     "covered": 17885
+     "covered": 20384
     }
    ]
   },
   "tv": {
    "box": [
     168,
-    92,
+    44,
     378,
-    398
+    350
    ],
    "cls": "sx8 sx8-tr on tv",
    "off": false,
@@ -912,6 +889,30 @@
    "hits": [
     {
      "kind": "text",
+     "el": "div#mode-badge",
+     "text": "MODE: ON FOOT",
+     "rect": [
+      6,
+      52,
+      384,
+      79
+     ],
+     "covered": 5670
+    },
+    {
+     "kind": "text",
+     "el": "summary",
+     "text": "Controls",
+     "rect": [
+      296,
+      4,
+      384,
+      48
+     ],
+     "covered": 329
+    },
+    {
+     "kind": "text",
      "el": "div#controls-list",
      "text": "",
      "rect": [
@@ -920,7 +921,7 @@
       376,
       178
      ],
-     "covered": 17885
+     "covered": 27037
     }
    ]
   }
@@ -931,18 +932,30 @@
   "started": "Dive",
   "idle": {
    "box": [
-    506,
-    60,
+    622,
+    44,
     832,
-    270
+    146
    ],
-   "cls": "sx8 sx8-tr on tv",
+   "cls": "sx8 sx8-tr on",
    "off": false,
    "switchOff": false,
-   "area": 68460,
-   "share": 0.208,
-   "widthShare": 0.39,
+   "area": 21420,
+   "share": 0.065,
+   "widthShare": 0.25,
    "hits": [
+    {
+     "kind": "text",
+     "el": "summary",
+     "text": "Controls",
+     "rect": [
+      750,
+      4,
+      838,
+      48
+     ],
+     "covered": 329
+    },
     {
      "kind": "text",
      "el": "div#controls-list",
@@ -953,76 +966,16 @@
       830,
       178
      ],
-     "covered": 38227
-    },
-    {
-     "kind": "text",
-     "el": "b",
-     "text": "",
-     "rect": [
-      513,
-      62,
-      561,
-      80
-     ],
-     "covered": 872
-    },
-    {
-     "kind": "text",
-     "el": "b",
-     "text": "",
-     "rect": [
-      513,
-      83,
-      520,
-      101
-     ],
-     "covered": 131
-    },
-    {
-     "kind": "text",
-     "el": "b",
-     "text": "",
-     "rect": [
-      513,
-      104,
-      551,
-      122
-     ],
-     "covered": 677
-    },
-    {
-     "kind": "text",
-     "el": "b",
-     "text": "",
-     "rect": [
-      513,
-      124,
-      543,
-      142
-     ],
-     "covered": 546
-    },
-    {
-     "kind": "text",
-     "el": "b",
-     "text": "",
-     "rect": [
-      513,
-      145,
-      520,
-      163
-     ],
-     "covered": 129
+     "covered": 20384
     }
    ]
   },
   "tv": {
    "box": [
     506,
-    60,
+    44,
     832,
-    270
+    254
    ],
    "cls": "sx8 sx8-tr on tv",
    "off": false,
@@ -1033,6 +986,18 @@
    "hits": [
     {
      "kind": "text",
+     "el": "summary",
+     "text": "Controls",
+     "rect": [
+      750,
+      4,
+      838,
+      48
+     ],
+     "covered": 329
+    },
+    {
+     "kind": "text",
      "el": "div#controls-list",
      "text": "",
      "rect": [
@@ -1041,7 +1006,7 @@
       830,
       178
      ],
-     "covered": 38227
+     "covered": 42115
     },
     {
      "kind": "text",
@@ -1148,61 +1113,9 @@
   "idle": {
    "box": [
     168,
-    204,
+    188,
     378,
-    306
-   ],
-   "cls": "sx8 sx8-tr on",
-   "off": false,
-   "switchOff": false,
-   "area": 21420,
-   "share": 0.065,
-   "widthShare": 0.54,
-   "hits": [
-    {
-     "kind": "control",
-     "el": "button",
-     "text": "",
-     "rect": [
-      300,
-      195,
-      375,
-      239
-     ],
-     "covered": 2623
-    },
-    {
-     "kind": "control",
-     "el": "button",
-     "text": "",
-     "rect": [
-      300,
-      243,
-      375,
-      293
-     ],
-     "covered": 3747
-    },
-    {
-     "kind": "control",
-     "el": "button",
-     "text": "",
-     "rect": [
-      300,
-      297,
-      375,
-      347
-     ],
-     "covered": 674
-    }
-   ]
-  },
-  "tv": {
-   "box": [
-    168,
-    204,
-    378,
-    510
+    494
    ],
    "cls": "sx8 sx8-tr on tv",
    "off": false,
@@ -1212,6 +1125,18 @@
    "widthShare": 0.54,
    "hits": [
     {
+     "kind": "text",
+     "el": "summary",
+     "text": "Chambers",
+     "rect": [
+      300,
+      147,
+      375,
+      191
+     ],
+     "covered": 224
+    },
+    {
      "kind": "control",
      "el": "button",
      "text": "",
@@ -1221,7 +1146,35 @@
       375,
       239
      ],
-     "covered": 2623
+     "covered": 225
+    }
+   ]
+  },
+  "tv": {
+   "box": [
+    168,
+    188,
+    378,
+    494
+   ],
+   "cls": "sx8 sx8-tr on tv",
+   "off": false,
+   "switchOff": false,
+   "area": 64260,
+   "share": 0.195,
+   "widthShare": 0.54,
+   "hits": [
+    {
+     "kind": "text",
+     "el": "summary",
+     "text": "Chambers",
+     "rect": [
+      300,
+      147,
+      375,
+      191
+     ],
+     "covered": 224
     },
     {
      "kind": "control",
@@ -1229,59 +1182,11 @@
      "text": "",
      "rect": [
       300,
-      243,
+      195,
       375,
-      293
+      239
      ],
-     "covered": 3747
-    },
-    {
-     "kind": "control",
-     "el": "button",
-     "text": "",
-     "rect": [
-      300,
-      297,
-      375,
-      347
-     ],
-     "covered": 3747
-    },
-    {
-     "kind": "control",
-     "el": "button",
-     "text": "",
-     "rect": [
-      300,
-      351,
-      375,
-      418
-     ],
-     "covered": 5021
-    },
-    {
-     "kind": "control",
-     "el": "button",
-     "text": "",
-     "rect": [
-      300,
-      422,
-      375,
-      472
-     ],
-     "covered": 3747
-    },
-    {
-     "kind": "control",
-     "el": "button",
-     "text": "",
-     "rect": [
-      300,
-      476,
-      375,
-      543
-     ],
-     "covered": 2548
+     "covered": 225
     }
    ]
   }
@@ -1495,9 +1400,9 @@
   },
   "tv": {
    "box": [
-    364,
+    372,
     68,
-    690,
+    698,
     279
    ],
    "cls": "sx8 sx8-tr on tv",
@@ -1517,7 +1422,7 @@
       582,
       106
      ],
-     "covered": 7846
+     "covered": 7558
     },
     {
      "kind": "control",
@@ -1529,7 +1434,7 @@
       582,
       151
      ],
-     "covered": 8282
+     "covered": 7978
     },
     {
      "kind": "text",
@@ -1541,7 +1446,7 @@
       582,
       176
      ],
-     "covered": 3923
+     "covered": 3779
     },
     {
      "kind": "control",
@@ -1553,7 +1458,7 @@
       582,
       219
      ],
-     "covered": 7846
+     "covered": 7558
     },
     {
      "kind": "control",
@@ -1565,7 +1470,7 @@
       582,
       268
      ],
-     "covered": 9153
+     "covered": 8817
     }
    ]
   }
@@ -1579,13 +1484,13 @@
     1050,
     124,
     1268,
-    473
+    464
    ],
    "cls": "sx8 sx8-tr on tv",
    "off": false,
    "switchOff": false,
-   "area": 76082,
-   "share": 0.083,
+   "area": 74140,
+   "share": 0.08,
    "widthShare": 0.17,
    "hits": []
   },
@@ -1594,13 +1499,13 @@
     1050,
     124,
     1268,
-    473
+    464
    ],
    "cls": "sx8 sx8-tr on tv",
    "off": false,
    "switchOff": false,
-   "area": 76082,
-   "share": 0.083,
+   "area": 74140,
+   "share": 0.08,
    "widthShare": 0.17,
    "hits": []
   }
@@ -1614,13 +1519,13 @@
     168,
     156,
     378,
-    474
+    462
    ],
    "cls": "sx8 sx8-tr on tv",
    "off": false,
    "switchOff": false,
-   "area": 66780,
-   "share": 0.203,
+   "area": 64260,
+   "share": 0.195,
    "widthShare": 0.54,
    "hits": []
   },
@@ -1629,13 +1534,13 @@
     168,
     156,
     378,
-    474
+    462
    ],
    "cls": "sx8 sx8-tr on tv",
    "off": false,
    "switchOff": false,
-   "area": 66780,
-   "share": 0.203,
+   "area": 64260,
+   "share": 0.195,
    "widthShare": 0.54,
    "hits": []
   }
@@ -1716,10 +1621,10 @@
   "started": "START YO DIESEL ▸",
   "idle": {
    "box": [
-    168,
-    12,
-    378,
-    318
+    173,
+    4,
+    383,
+    310
    ],
    "cls": "sx8 sx8-tr on tv",
    "off": false,
@@ -1731,10 +1636,10 @@
   },
   "tv": {
    "box": [
-    168,
-    12,
-    378,
-    318
+    173,
+    4,
+    383,
+    310
    ],
    "cls": "sx8 sx8-tr on tv",
    "off": false,
@@ -1891,9 +1796,9 @@
   "idle": {
    "box": [
     1050,
-    60,
+    52,
     1268,
-    152
+    144
    ],
    "cls": "sx8 sx8-tr",
    "off": false,
@@ -1931,9 +1836,9 @@
   "tv": {
    "box": [
     1050,
-    60,
+    52,
     1268,
-    400
+    392
    ],
    "cls": "sx8 sx8-tr on tv",
    "off": false,
@@ -1952,7 +1857,7 @@
       1256,
       179
      ],
-     "covered": 24453
+     "covered": 26101
     },
     {
      "kind": "text",
@@ -1975,9 +1880,9 @@
   "idle": {
    "box": [
     215,
-    92,
+    84,
     378,
-    194
+    186
    ],
    "cls": "sx8 sx8-tr",
    "off": false,
@@ -1996,16 +1901,16 @@
       370,
       176
      ],
-     "covered": 12969
+     "covered": 14208
     }
    ]
   },
   "tv": {
    "box": [
     168,
-    92,
+    84,
     378,
-    398
+    390
    ],
    "cls": "sx8 sx8-tr on tv",
    "off": false,
@@ -2024,7 +1929,7 @@
       370,
       176
      ],
-     "covered": 16908
+     "covered": 18524
     }
    ]
   }
@@ -2035,9 +1940,9 @@
   "idle": {
    "box": [
     657,
-    60,
+    44,
     832,
-    162
+    146
    ],
    "cls": "sx8 sx8-tr",
    "off": false,
@@ -2048,32 +1953,16 @@
    "hits": [
     {
      "kind": "text",
-     "el": "div",
-     "text": "",
+     "el": "summary",
+     "text": "Controls",
      "rect": [
-      514,
-      49,
-      824,
-      176
+      741,
+      5,
+      836,
+      49
      ],
-     "covered": 16986
-    }
-   ]
-  },
-  "tv": {
-   "box": [
-    506,
-    60,
-    832,
-    270
-   ],
-   "cls": "sx8 sx8-tr on tv",
-   "off": false,
-   "switchOff": false,
-   "area": 68460,
-   "share": 0.208,
-   "widthShare": 0.39,
-   "hits": [
+     "covered": 456
+    },
     {
      "kind": "text",
      "el": "div",
@@ -2084,7 +1973,47 @@
       824,
       176
      ],
-     "covered": 35868
+     "covered": 16154
+    }
+   ]
+  },
+  "tv": {
+   "box": [
+    506,
+    44,
+    832,
+    254
+   ],
+   "cls": "sx8 sx8-tr on tv",
+   "off": false,
+   "switchOff": false,
+   "area": 68460,
+   "share": 0.208,
+   "widthShare": 0.39,
+   "hits": [
+    {
+     "kind": "text",
+     "el": "summary",
+     "text": "Controls",
+     "rect": [
+      741,
+      5,
+      836,
+      49
+     ],
+     "covered": 456
+    },
+    {
+     "kind": "text",
+     "el": "div",
+     "text": "",
+     "rect": [
+      514,
+      49,
+      824,
+      176
+     ],
+     "covered": 39278
     },
     {
      "kind": "text",
@@ -2169,9 +2098,9 @@
   },
   "tv": {
    "box": [
-    10,
+    1050,
     12,
-    228,
+    1268,
     352
    ],
    "cls": "sx8 sx8-tr on tv",
@@ -2180,7 +2109,32 @@
    "area": 74140,
    "share": 0.08,
    "widthShare": 0.17,
-   "hits": []
+   "hits": [
+    {
+     "kind": "text",
+     "el": "div.es-kicker",
+     "text": "BLUEBACK 3D ENGINE · TRUTH AVE UNIVERSE",
+     "rect": [
+      227,
+      313,
+      1053,
+      329
+     ],
+     "covered": 48
+    },
+    {
+     "kind": "text",
+     "el": "h1",
+     "text": "BLUEBACK ESTATES",
+     "rect": [
+      227,
+      335,
+      1053,
+      372
+     ],
+     "covered": 53
+    }
+   ]
   }
  },
  {
@@ -2237,10 +2191,10 @@
   },
   "tv": {
    "box": [
-    4,
-    4,
-    330,
-    215
+    506,
+    12,
+    832,
+    223
    ],
    "cls": "sx8 sx8-tr on tv",
    "off": false,
@@ -2259,7 +2213,7 @@
       792,
       203
      ],
-     "covered": 4426
+     "covered": 4553
     },
     {
      "kind": "text",
@@ -2271,7 +2225,7 @@
       792,
       247
      ],
-     "covered": 1612
+     "covered": 3944
     }
    ]
   }
@@ -2282,16 +2236,16 @@
   "started": "Set sail",
   "idle": {
    "box": [
-    1052,
-    4,
-    1270,
-    323
+    1050,
+    12,
+    1268,
+    123
    ],
-   "cls": "sx8 sx8-tr on tv",
+   "cls": "sx8 sx8-tr on",
    "off": false,
    "switchOff": false,
-   "area": 69464,
-   "share": 0.075,
+   "area": 24120,
+   "share": 0.026,
    "widthShare": 0.17,
    "hits": [
     {
@@ -2304,103 +2258,7 @@
       1140,
       129
      ],
-     "covered": 1970
-    },
-    {
-     "kind": "control",
-     "el": "button",
-     "text": "A9",
-     "rect": [
-      1047,
-      137,
-      1092,
-      183
-     ],
-     "covered": 1847
-    },
-    {
-     "kind": "control",
-     "el": "button",
-     "text": "A10",
-     "rect": [
-      1094,
-      137,
-      1140,
-      183
-     ],
-     "covered": 2099
-    },
-    {
-     "kind": "control",
-     "el": "button",
-     "text": "B9",
-     "rect": [
-      1047,
-      185,
-      1092,
-      230
-     ],
-     "covered": 1847
-    },
-    {
-     "kind": "control",
-     "el": "button",
-     "text": "B10",
-     "rect": [
-      1094,
-      185,
-      1140,
-      230
-     ],
-     "covered": 2099
-    },
-    {
-     "kind": "control",
-     "el": "button",
-     "text": "C9",
-     "rect": [
-      1047,
-      232,
-      1092,
-      278
-     ],
-     "covered": 1847
-    },
-    {
-     "kind": "control",
-     "el": "button",
-     "text": "C10",
-     "rect": [
-      1094,
-      232,
-      1140,
-      278
-     ],
-     "covered": 2099
-    },
-    {
-     "kind": "control",
-     "el": "button",
-     "text": "D9",
-     "rect": [
-      1047,
-      280,
-      1092,
-      326
-     ],
-     "covered": 1711
-    },
-    {
-     "kind": "control",
-     "el": "button",
-     "text": "D10",
-     "rect": [
-      1094,
-      280,
-      1140,
-      326
-     ],
-     "covered": 1944
+     "covered": 1464
     }
    ]
   },
@@ -2409,13 +2267,13 @@
     1052,
     4,
     1270,
-    323
+    305
    ],
    "cls": "sx8 sx8-tr on tv",
    "off": false,
    "switchOff": false,
-   "area": 69464,
-   "share": 0.075,
+   "area": 65638,
+   "share": 0.071,
    "widthShare": 0.17,
    "hits": [
     {
@@ -2512,7 +2370,7 @@
       1092,
       326
      ],
-     "covered": 1711
+     "covered": 1003
     },
     {
      "kind": "control",
@@ -2524,7 +2382,7 @@
       1140,
       326
      ],
-     "covered": 1944
+     "covered": 1140
     }
    ]
   }
@@ -2624,9 +2482,9 @@
   "tv": {
    "box": [
     172,
-    332,
+    532,
     382,
-    638
+    838
    ],
    "cls": "sx8 sx8-tr on tv",
    "off": false,
@@ -2635,234 +2493,6 @@
    "share": 0.195,
    "widthShare": 0.54,
    "hits": [
-    {
-     "kind": "text",
-     "el": "h2#t-me",
-     "text": "Your water",
-     "rect": [
-      30,
-      376,
-      360,
-      399
-     ],
-     "covered": 4209
-    },
-    {
-     "kind": "control",
-     "el": "button",
-     "text": "A5",
-     "rect": [
-      163,
-      407,
-      194,
-      438
-     ],
-     "covered": 687
-    },
-    {
-     "kind": "control",
-     "el": "button",
-     "text": "A6",
-     "rect": [
-      196,
-      407,
-      227,
-      438
-     ],
-     "covered": 974
-    },
-    {
-     "kind": "control",
-     "el": "button",
-     "text": "A7",
-     "rect": [
-      229,
-      407,
-      260,
-      438
-     ],
-     "covered": 974
-    },
-    {
-     "kind": "control",
-     "el": "button",
-     "text": "A8",
-     "rect": [
-      262,
-      407,
-      294,
-      438
-     ],
-     "covered": 974
-    },
-    {
-     "kind": "control",
-     "el": "button",
-     "text": "A9",
-     "rect": [
-      296,
-      407,
-      327,
-      438
-     ],
-     "covered": 974
-    },
-    {
-     "kind": "control",
-     "el": "button",
-     "text": "A10",
-     "rect": [
-      329,
-      407,
-      360,
-      438
-     ],
-     "covered": 974
-    },
-    {
-     "kind": "control",
-     "el": "button",
-     "text": "B5",
-     "rect": [
-      163,
-      440,
-      194,
-      471
-     ],
-     "covered": 687
-    },
-    {
-     "kind": "control",
-     "el": "button",
-     "text": "B6",
-     "rect": [
-      196,
-      440,
-      227,
-      471
-     ],
-     "covered": 974
-    },
-    {
-     "kind": "control",
-     "el": "button",
-     "text": "B7",
-     "rect": [
-      229,
-      440,
-      260,
-      471
-     ],
-     "covered": 974
-    },
-    {
-     "kind": "control",
-     "el": "button.ship",
-     "text": "B8, ship",
-     "rect": [
-      262,
-      440,
-      294,
-      471
-     ],
-     "covered": 974
-    },
-    {
-     "kind": "control",
-     "el": "button",
-     "text": "B9",
-     "rect": [
-      296,
-      440,
-      327,
-      471
-     ],
-     "covered": 974
-    },
-    {
-     "kind": "control",
-     "el": "button",
-     "text": "B10",
-     "rect": [
-      329,
-      440,
-      360,
-      471
-     ],
-     "covered": 974
-    },
-    {
-     "kind": "control",
-     "el": "button",
-     "text": "C5",
-     "rect": [
-      163,
-      473,
-      194,
-      504
-     ],
-     "covered": 687
-    },
-    {
-     "kind": "control",
-     "el": "button",
-     "text": "C6",
-     "rect": [
-      196,
-      473,
-      227,
-      504
-     ],
-     "covered": 974
-    },
-    {
-     "kind": "control",
-     "el": "button",
-     "text": "C7",
-     "rect": [
-      229,
-      473,
-      260,
-      504
-     ],
-     "covered": 974
-    },
-    {
-     "kind": "control",
-     "el": "button.ship",
-     "text": "C8, ship",
-     "rect": [
-      262,
-      473,
-      294,
-      504
-     ],
-     "covered": 974
-    },
-    {
-     "kind": "control",
-     "el": "button",
-     "text": "C9",
-     "rect": [
-      296,
-      473,
-      327,
-      504
-     ],
-     "covered": 974
-    },
-    {
-     "kind": "control",
-     "el": "button",
-     "text": "C10",
-     "rect": [
-      329,
-      473,
-      360,
-      504
-     ],
-     "covered": 974
-    },
     {
      "kind": "control",
      "el": "button.ship",
@@ -2873,7 +2503,7 @@
       194,
       538
      ],
-     "covered": 687
+     "covered": 125
     },
     {
      "kind": "control",
@@ -2885,7 +2515,7 @@
       227,
       538
      ],
-     "covered": 974
+     "covered": 177
     },
     {
      "kind": "control",
@@ -2897,7 +2527,7 @@
       260,
       538
      ],
-     "covered": 974
+     "covered": 177
     },
     {
      "kind": "control",
@@ -2909,7 +2539,7 @@
       294,
       538
      ],
-     "covered": 974
+     "covered": 177
     },
     {
      "kind": "control",
@@ -2921,7 +2551,7 @@
       327,
       538
      ],
-     "covered": 974
+     "covered": 177
     },
     {
      "kind": "control",
@@ -2933,7 +2563,7 @@
       360,
       538
      ],
-     "covered": 974
+     "covered": 177
     },
     {
      "kind": "control",
@@ -3150,6 +2780,222 @@
       637
      ],
      "covered": 974
+    },
+    {
+     "kind": "control",
+     "el": "button",
+     "text": "H5",
+     "rect": [
+      163,
+      639,
+      194,
+      671
+     ],
+     "covered": 687
+    },
+    {
+     "kind": "control",
+     "el": "button",
+     "text": "H6",
+     "rect": [
+      196,
+      639,
+      227,
+      671
+     ],
+     "covered": 974
+    },
+    {
+     "kind": "control",
+     "el": "button",
+     "text": "H7",
+     "rect": [
+      229,
+      639,
+      260,
+      671
+     ],
+     "covered": 974
+    },
+    {
+     "kind": "control",
+     "el": "button",
+     "text": "H8",
+     "rect": [
+      262,
+      639,
+      294,
+      671
+     ],
+     "covered": 974
+    },
+    {
+     "kind": "control",
+     "el": "button",
+     "text": "H9",
+     "rect": [
+      296,
+      639,
+      327,
+      671
+     ],
+     "covered": 974
+    },
+    {
+     "kind": "control",
+     "el": "button",
+     "text": "H10",
+     "rect": [
+      329,
+      639,
+      360,
+      671
+     ],
+     "covered": 974
+    },
+    {
+     "kind": "control",
+     "el": "button.ship",
+     "text": "I5, ship",
+     "rect": [
+      163,
+      673,
+      194,
+      704
+     ],
+     "covered": 687
+    },
+    {
+     "kind": "control",
+     "el": "button.ship",
+     "text": "I6, ship",
+     "rect": [
+      196,
+      673,
+      227,
+      704
+     ],
+     "covered": 974
+    },
+    {
+     "kind": "control",
+     "el": "button.ship",
+     "text": "I7, ship",
+     "rect": [
+      229,
+      673,
+      260,
+      704
+     ],
+     "covered": 974
+    },
+    {
+     "kind": "control",
+     "el": "button.ship",
+     "text": "I8, ship",
+     "rect": [
+      262,
+      673,
+      294,
+      704
+     ],
+     "covered": 974
+    },
+    {
+     "kind": "control",
+     "el": "button.ship",
+     "text": "I9, ship",
+     "rect": [
+      296,
+      673,
+      327,
+      704
+     ],
+     "covered": 974
+    },
+    {
+     "kind": "control",
+     "el": "button",
+     "text": "I10",
+     "rect": [
+      329,
+      673,
+      360,
+      704
+     ],
+     "covered": 974
+    },
+    {
+     "kind": "control",
+     "el": "button",
+     "text": "J5",
+     "rect": [
+      163,
+      706,
+      194,
+      737
+     ],
+     "covered": 687
+    },
+    {
+     "kind": "control",
+     "el": "button",
+     "text": "J6",
+     "rect": [
+      196,
+      706,
+      227,
+      737
+     ],
+     "covered": 974
+    },
+    {
+     "kind": "control",
+     "el": "button",
+     "text": "J7",
+     "rect": [
+      229,
+      706,
+      260,
+      737
+     ],
+     "covered": 974
+    },
+    {
+     "kind": "control",
+     "el": "button",
+     "text": "J8",
+     "rect": [
+      262,
+      706,
+      294,
+      737
+     ],
+     "covered": 974
+    },
+    {
+     "kind": "control",
+     "el": "button.ship",
+     "text": "J9, ship",
+     "rect": [
+      296,
+      706,
+      327,
+      737
+     ],
+     "covered": 974
+    },
+    {
+     "kind": "control",
+     "el": "button",
+     "text": "J10",
+     "rect": [
+      329,
+      706,
+      360,
+      737
+     ],
+     "covered": 974
     }
    ]
   }
@@ -3806,10 +3652,10 @@
   "view": "phone",
   "idle": {
    "box": [
-    4,
-    4,
-    167,
-    106
+    220,
+    68,
+    383,
+    170
    ],
    "cls": "sx8 sx8-tr",
    "off": false,
@@ -3828,7 +3674,7 @@
       351,
       93
      ],
-     "covered": 4362
+     "covered": 3250
     },
     {
      "kind": "text",
@@ -3840,20 +3686,32 @@
       351,
       154
      ],
-     "covered": 928
+     "covered": 7218
+    },
+    {
+     "kind": "text",
+     "el": "span",
+     "text": "I-70 UNDEAD",
+     "rect": [
+      39,
+      135,
+      351,
+      154
+     ],
+     "covered": 2493
     }
    ]
   },
   "tv": {
    "box": [
-    -211,
-    -8,
-    179,
-    201
+    0,
+    0,
+    390,
+    209
    ],
    "cls": "sx8 sx8-tr on tv band band-t",
-   "off": true,
-   "switchOff": true,
+   "off": false,
+   "switchOff": false,
    "area": 81510,
    "share": 0.248,
    "widthShare": 1,
@@ -3865,10 +3723,10 @@
   "view": "phone-land",
   "idle": {
    "box": [
-    4,
-    4,
-    179,
-    106
+    657,
+    12,
+    832,
+    114
    ],
    "cls": "sx8 sx8-tr",
    "off": false,
@@ -3887,7 +3745,7 @@
       792,
       58
      ],
-     "covered": 2154
+     "covered": 2282
     },
     {
      "kind": "text",
@@ -3899,15 +3757,15 @@
       792,
       153
      ],
-     "covered": 5371
+     "covered": 6764
     }
    ]
   },
   "tv": {
    "box": [
+    508,
     4,
-    4,
-    330,
+    834,
     215
    ],
    "cls": "sx8 sx8-tr on tv",
@@ -3927,7 +3785,7 @@
       792,
       58
      ],
-     "covered": 4721
+     "covered": 4823
     },
     {
      "kind": "text",
@@ -3939,7 +3797,7 @@
       792,
       153
      ],
-     "covered": 24713
+     "covered": 25247
     },
     {
      "kind": "text",
@@ -3951,7 +3809,7 @@
       792,
       153
      ],
-     "covered": 8886
+     "covered": 9078
     },
     {
      "kind": "text",
@@ -3963,7 +3821,7 @@
       792,
       268
      ],
-     "covered": 12867
+     "covered": 13145
     }
    ]
   }
@@ -4022,223 +3880,18 @@
   },
   "tv": {
    "box": [
-    172,
-    524,
-    382,
-    830
+    0,
+    0,
+    390,
+    209
    ],
-   "cls": "sx8 sx8-tr on tv",
+   "cls": "sx8 sx8-tr on tv band band-t",
    "off": false,
    "switchOff": false,
-   "area": 64260,
-   "share": 0.195,
-   "widthShare": 0.54,
-   "hits": [
-    {
-     "kind": "control",
-     "el": "button",
-     "text": "4 The Soul Ledger Awakens Not made yet",
-     "rect": [
-      20,
-      510,
-      370,
-      568
-     ],
-     "covered": 8774
-    },
-    {
-     "kind": "text",
-     "el": "span",
-     "text": "The Soul Ledger Awakens Not made yet",
-     "rect": [
-      62,
-      519,
-      253,
-      558
-     ],
-     "covered": 2773
-    },
-    {
-     "kind": "text",
-     "el": "small",
-     "text": "Not made yet",
-     "rect": [
-      62,
-      539,
-      253,
-      558
-     ],
-     "covered": 1536
-    },
-    {
-     "kind": "control",
-     "el": "button",
-     "text": "5 Footnotes in the Static Not made yet",
-     "rect": [
-      20,
-      568,
-      370,
-      626
-     ],
-     "covered": 11484
-    },
-    {
-     "kind": "text",
-     "el": "span",
-     "text": "Footnotes in the Static Not made yet",
-     "rect": [
-      62,
-      577,
-      231,
-      616
-     ],
-     "covered": 2312
-    },
-    {
-     "kind": "text",
-     "el": "small",
-     "text": "Not made yet",
-     "rect": [
-      62,
-      597,
-      231,
-      616
-     ],
-     "covered": 1126
-    },
-    {
-     "kind": "control",
-     "el": "button",
-     "text": "6 Relics of the Threshold Not made yet",
-     "rect": [
-      20,
-      626,
-      370,
-      684
-     ],
-     "covered": 11484
-    },
-    {
-     "kind": "text",
-     "el": "span",
-     "text": "Relics of the Threshold Not made yet",
-     "rect": [
-      62,
-      635,
-      232,
-      674
-     ],
-     "covered": 2328
-    },
-    {
-     "kind": "text",
-     "el": "small",
-     "text": "Not made yet",
-     "rect": [
-      62,
-      655,
-      232,
-      674
-     ],
-     "covered": 1134
-    },
-    {
-     "kind": "control",
-     "el": "button",
-     "text": "7 The Second Wish Not made yet",
-     "rect": [
-      20,
-      684,
-      370,
-      742
-     ],
-     "covered": 11484
-    },
-    {
-     "kind": "text",
-     "el": "span",
-     "text": "The Second Wish Not made yet",
-     "rect": [
-      62,
-      693,
-      187,
-      732
-     ],
-     "covered": 588
-    },
-    {
-     "kind": "text",
-     "el": "small",
-     "text": "Not made yet",
-     "rect": [
-      62,
-      713,
-      187,
-      732
-     ],
-     "covered": 286
-    },
-    {
-     "kind": "control",
-     "el": "button",
-     "text": "8 Echoes of the Five Not made yet",
-     "rect": [
-      20,
-      742,
-      370,
-      800
-     ],
-     "covered": 11484
-    },
-    {
-     "kind": "text",
-     "el": "span",
-     "text": "Echoes of the Five Not made yet",
-     "rect": [
-      62,
-      751,
-      196,
-      790
-     ],
-     "covered": 929
-    },
-    {
-     "kind": "text",
-     "el": "small",
-     "text": "Not made yet",
-     "rect": [
-      62,
-      771,
-      196,
-      790
-     ],
-     "covered": 452
-    },
-    {
-     "kind": "control",
-     "el": "button",
-     "text": "9 The Severed Horizon Not made yet",
-     "rect": [
-      20,
-      800,
-      370,
-      858
-     ],
-     "covered": 5878
-    },
-    {
-     "kind": "text",
-     "el": "span",
-     "text": "The Severed Horizon Not made yet",
-     "rect": [
-      62,
-      809,
-      215,
-      848
-     ],
-     "covered": 888
-    }
-   ]
+   "area": 81510,
+   "share": 0.248,
+   "widthShare": 1,
+   "hits": []
   }
  },
  {
@@ -4342,91 +3995,18 @@
   },
   "tv": {
    "box": [
-    4,
-    4,
-    214,
-    310
+    0,
+    0,
+    390,
+    209
    ],
-   "cls": "sx8 sx8-tr on tv",
+   "cls": "sx8 sx8-tr on tv band band-t",
    "off": false,
    "switchOff": false,
-   "area": 64260,
-   "share": 0.195,
-   "widthShare": 0.54,
-   "hits": [
-    {
-     "kind": "text",
-     "el": "div.hx-kicker",
-     "text": "BLUEBACK · THE FLAGSHIP · CO-OP 1–5",
-     "rect": [
-      23,
-      71,
-      367,
-      84
-     ],
-     "covered": 2486
-    },
-    {
-     "kind": "text",
-     "el": "h1",
-     "text": "BLUEBACK HEIST",
-     "rect": [
-      23,
-      88,
-      367,
-      115
-     ],
-     "covered": 5164
-    },
-    {
-     "kind": "text",
-     "el": "p",
-     "text": "Howard keeps his ledger vault under the ",
-     "rect": [
-      23,
-      129,
-      367,
-      251
-     ],
-     "covered": 23291
-    },
-    {
-     "kind": "text",
-     "el": "b",
-     "text": "three unlock it",
-     "rect": [
-      23,
-      230,
-      125,
-      249
-     ],
-     "covered": 1952
-    },
-    {
-     "kind": "text",
-     "el": "span#hx-name",
-     "text": "No heist planned",
-     "rect": [
-      23,
-      265,
-      152,
-      286
-     ],
-     "covered": 2710
-    },
-    {
-     "kind": "control",
-     "el": "input#hx-title",
-     "text": "Name the job",
-     "rect": [
-      23,
-      308,
-      222,
-      341
-     ],
-     "covered": 456
-    }
-   ]
+   "area": 81510,
+   "share": 0.248,
+   "widthShare": 1,
+   "hits": []
   }
  },
  {
@@ -4578,9 +4158,9 @@
   "idle": {
    "box": [
     168,
-    268,
+    260,
     378,
-    574
+    566
    ],
    "cls": "sx8 sx8-tr on tv",
    "off": false,
@@ -4593,9 +4173,9 @@
   "tv": {
    "box": [
     168,
-    268,
+    260,
     378,
-    574
+    566
    ],
    "cls": "sx8 sx8-tr on tv",
    "off": false,
@@ -4613,9 +4193,9 @@
   "idle": {
    "box": [
     420,
-    156,
+    140,
     746,
-    366
+    350
    ],
    "cls": "sx8 sx8-tr on tv",
    "off": false,
@@ -4623,14 +4203,27 @@
    "area": 68460,
    "share": 0.208,
    "widthShare": 0.39,
-   "hits": []
+   "hits": [
+    {
+     "kind": "text",
+     "el": "p#say",
+     "text": "You came in for something.",
+     "rect": [
+      298,
+      101,
+      546,
+      143
+     ],
+     "covered": 383
+    }
+   ]
   },
   "tv": {
    "box": [
     420,
-    156,
+    140,
     746,
-    366
+    350
    ],
    "cls": "sx8 sx8-tr on tv",
    "off": false,
@@ -4638,7 +4231,20 @@
    "area": 68460,
    "share": 0.208,
    "widthShare": 0.39,
-   "hits": []
+   "hits": [
+    {
+     "kind": "text",
+     "el": "p#say",
+     "text": "You came in for something.",
+     "rect": [
+      298,
+      101,
+      546,
+      143
+     ],
+     "covered": 383
+    }
+   ]
   }
  },
  {
@@ -4665,13 +4271,13 @@
     1050,
     56,
     1268,
-    414
+    396
    ],
    "cls": "sx8 sx8-tr on tv",
    "off": false,
    "switchOff": false,
-   "area": 77966,
-   "share": 0.085,
+   "area": 74140,
+   "share": 0.08,
    "widthShare": 0.17,
    "hits": []
   }
@@ -4718,9 +4324,9 @@
   "idle": {
    "box": [
     412,
-    60,
+    52,
     738,
-    270
+    262
    ],
    "cls": "sx8 sx8-tr on tv",
    "off": false,
@@ -4733,9 +4339,9 @@
   "tv": {
    "box": [
     412,
-    60,
+    52,
     738,
-    270
+    262
    ],
    "cls": "sx8 sx8-tr on tv",
    "off": false,
@@ -5331,9 +4937,9 @@
   "idle": {
    "box": [
     168,
-    140,
+    124,
     378,
-    446
+    430
    ],
    "cls": "sx8 sx8-tr on tv",
    "off": false,
@@ -5341,14 +4947,27 @@
    "area": 64260,
    "share": 0.195,
    "widthShare": 0.54,
-   "hits": []
+   "hits": [
+    {
+     "kind": "text",
+     "el": "p#say",
+     "text": "18th & Vine did not load. Check your con",
+     "rect": [
+      22,
+      96,
+      368,
+      133
+     ],
+     "covered": 1713
+    }
+   ]
   },
   "tv": {
    "box": [
     168,
-    140,
+    124,
     378,
-    446
+    430
    ],
    "cls": "sx8 sx8-tr on tv",
    "off": false,
@@ -5356,7 +4975,20 @@
    "area": 64260,
    "share": 0.195,
    "widthShare": 0.54,
-   "hits": []
+   "hits": [
+    {
+     "kind": "text",
+     "el": "p#say",
+     "text": "18th & Vine did not load. Check your con",
+     "rect": [
+      22,
+      96,
+      368,
+      133
+     ],
+     "covered": 1713
+    }
+   ]
   }
  },
  {
@@ -5380,9 +5012,9 @@
   },
   "tv": {
    "box": [
-    506,
+    378,
     12,
-    832,
+    704,
     222
    ],
    "cls": "sx8 sx8-tr on tv",
@@ -5391,32 +5023,7 @@
    "area": 68460,
    "share": 0.208,
    "widthShare": 0.39,
-   "hits": [
-    {
-     "kind": "text",
-     "el": "strong#street",
-     "text": "Off street",
-     "rect": [
-      711,
-      20,
-      820,
-      41
-     ],
-     "covered": 2289
-    },
-    {
-     "kind": "text",
-     "el": "span#gps",
-     "text": "39.09123, -94.56336 · 886 ft",
-     "rect": [
-      711,
-      47,
-      820,
-      81
-     ],
-     "covered": 3662
-    }
-   ]
+   "hits": []
   }
  },
  {
@@ -5458,10 +5065,10 @@
   "view": "phone",
   "idle": {
    "box": [
-    124,
-    196,
-    287,
-    298
+    220,
+    204,
+    383,
+    306
    ],
    "cls": "sx8 sx8-tr",
    "off": false,
@@ -5480,107 +5087,7 @@
       382,
       212
      ],
-     "covered": 2599
-    },
-    {
-     "kind": "text",
-     "el": "div.mono.fine",
-     "text": "AFROKOIN RUNNER WALLET",
-     "rect": [
-      35,
-      247,
-      194,
-      259
-     ],
-     "covered": 843
-    },
-    {
-     "kind": "text",
-     "el": "div#badge-wallet.mono.cyan",
-     "text": "0x704aa0…5c24",
-     "rect": [
-      35,
-      259,
-      194,
-      273
-     ],
-     "covered": 984
-    }
-   ]
-  },
-  "tv": {
-   "box": [
-    172,
-    4,
-    382,
-    310
-   ],
-   "cls": "sx8 sx8-tr on tv",
-   "off": false,
-   "switchOff": false,
-   "area": 64260,
-   "share": 0.195,
-   "widthShare": 0.54,
-   "hits": [
-    {
-     "kind": "text",
-     "el": "div.mono.kc-kicker",
-     "text": "BLUEBACK 3D TACTICAL ENGINE",
-     "rect": [
-      36,
-      8,
-      354,
-      23
-     ],
-     "covered": 2735
-    },
-    {
-     "kind": "text",
-     "el": "h1",
-     "text": "KILLA CITY ARENA",
-     "rect": [
-      34,
-      35,
-      356,
-      78
-     ],
-     "covered": 7893
-    },
-    {
-     "kind": "text",
-     "el": "p.kc-sub",
-     "text": "Co-op wave survival on a Kansas City cor",
-     "rect": [
-      8,
-      100,
-      382,
-      212
-     ],
-     "covered": 23510
-    },
-    {
-     "kind": "text",
-     "el": "div.mono.fine",
-     "text": "AFROKOIN RUNNER WALLET",
-     "rect": [
-      35,
-      247,
-      194,
-      259
-     ],
-     "covered": 268
-    },
-    {
-     "kind": "text",
-     "el": "div#badge-wallet.mono.cyan",
-     "text": "0x704aa0…5c24",
-     "rect": [
-      35,
-      259,
-      194,
-      273
-     ],
-     "covered": 313
+     "covered": 1288
     },
     {
      "kind": "text",
@@ -5616,9 +5123,24 @@
       355,
       314
      ],
-     "covered": 1843
+     "covered": 818
     }
    ]
+  },
+  "tv": {
+   "box": [
+    0,
+    0,
+    390,
+    209
+   ],
+   "cls": "sx8 sx8-tr on tv band band-t",
+   "off": false,
+   "switchOff": false,
+   "area": 81510,
+   "share": 0.248,
+   "widthShare": 1,
+   "hits": []
   }
  },
  {
@@ -5627,9 +5149,9 @@
   "idle": {
    "box": [
     657,
-    204,
+    180,
     832,
-    306
+    282
    ],
    "cls": "sx8 sx8-tr",
    "off": false,
@@ -5637,7 +5159,20 @@
    "area": 17802,
    "share": 0.054,
    "widthShare": 0.21,
-   "hits": []
+   "hits": [
+    {
+     "kind": "text",
+     "el": "p.kc-sub",
+     "text": "Co-op wave survival on a Kansas City cor",
+     "rect": [
+      112,
+      126,
+      732,
+      193
+     ],
+     "covered": 982
+    }
+   ]
   },
   "tv": {
    "box": [
@@ -5725,13 +5260,13 @@
     1050,
     164,
     1268,
-    522
+    504
    ],
    "cls": "sx8 sx8-tr on tv",
    "off": false,
    "switchOff": false,
-   "area": 77966,
-   "share": 0.085,
+   "area": 74140,
+   "share": 0.08,
    "widthShare": 0.17,
    "hits": []
   },
@@ -5758,9 +5293,9 @@
   "idle": {
    "box": [
     168,
-    116,
+    108,
     378,
-    422
+    414
    ],
    "cls": "sx8 sx8-tr on tv",
    "off": false,
@@ -5773,9 +5308,9 @@
   "tv": {
    "box": [
     168,
-    116,
+    108,
     378,
-    422
+    414
    ],
    "cls": "sx8 sx8-tr on tv",
    "off": false,
@@ -5793,15 +5328,15 @@
   "idle": {
    "box": [
     506,
-    60,
+    52,
     832,
-    271
+    262
    ],
    "cls": "sx8 sx8-tr on tv",
    "off": false,
    "switchOff": false,
-   "area": 68766,
-   "share": 0.209,
+   "area": 68460,
+   "share": 0.208,
    "widthShare": 0.39,
    "hits": []
   },
@@ -5810,13 +5345,13 @@
     506,
     52,
     832,
-    265
+    262
    ],
    "cls": "sx8 sx8-tr on tv",
    "off": false,
    "switchOff": false,
-   "area": 69362,
-   "share": 0.211,
+   "area": 68460,
+   "share": 0.208,
    "widthShare": 0.39,
    "hits": []
   }
@@ -5860,9 +5395,9 @@
   "view": "phone",
   "idle": {
    "box": [
+    220,
     4,
-    4,
-    167,
+    383,
     106
    ],
    "cls": "sx8 sx8-tr",
@@ -5882,7 +5417,7 @@
       361,
       85
      ],
-     "covered": 3596
+     "covered": 3672
     },
     {
      "kind": "text",
@@ -5894,7 +5429,7 @@
       361,
       128
      ],
-     "covered": 2323
+     "covered": 2372
     }
    ]
   },
@@ -5919,10 +5454,10 @@
   "view": "phone-land",
   "idle": {
    "box": [
-    4,
-    4,
-    179,
-    106
+    657,
+    12,
+    832,
+    114
    ],
    "cls": "sx8 sx8-tr",
    "off": false,
@@ -5941,7 +5476,7 @@
       785,
       50
      ],
-     "covered": 1560
+     "covered": 1658
     },
     {
      "kind": "text",
@@ -5953,15 +5488,15 @@
       785,
       104
      ],
-     "covered": 6000
+     "covered": 6377
     }
    ]
   },
   "tv": {
    "box": [
+    508,
     4,
-    4,
-    330,
+    834,
     215
    ],
    "cls": "sx8 sx8-tr on tv",
@@ -5981,7 +5516,7 @@
       785,
       50
      ],
-     "covered": 3523
+     "covered": 3601
     },
     {
      "kind": "text",
@@ -5993,7 +5528,7 @@
       785,
       104
      ],
-     "covered": 13550
+     "covered": 13850
     },
     {
      "kind": "text",
@@ -6005,19 +5540,31 @@
       785,
       199
      ],
-     "covered": 22002
+     "covered": 22489
     },
     {
      "kind": "text",
      "el": "b",
-     "text": "St. Louis → Kansas City for barbecue",
+     "text": "Kansas City → St. Louis for sliders",
      "rect": [
-      59,
-      158,
-      312,
-      177
+      495,
+      138,
+      728,
+      157
      ],
-     "covered": 4809
+     "covered": 4188
+    },
+    {
+     "kind": "text",
+     "el": "b",
+     "text": "Missouri Air Patrol",
+     "rect": [
+      412,
+      178,
+      542,
+      197
+     ],
+     "covered": 649
     },
     {
      "kind": "control",
@@ -6029,7 +5576,7 @@
       785,
       292
      ],
-     "covered": 610
+     "covered": 623
     }
    ]
   }
@@ -6040,31 +5587,31 @@
   "started": "LET'S RIDE",
   "idle": {
    "box": [
-    21,
-    350,
-    239,
+    12,
+    368,
+    230,
     708
    ],
    "cls": "sx8 sx8-bl on tv",
    "off": false,
    "switchOff": false,
-   "area": 77966,
-   "share": 0.085,
+   "area": 74140,
+   "share": 0.08,
    "widthShare": 0.17,
    "hits": []
   },
   "tv": {
    "box": [
-    28,
-    350,
-    246,
+    12,
+    368,
+    230,
     708
    ],
    "cls": "sx8 sx8-bl on tv",
    "off": false,
    "switchOff": false,
-   "area": 77966,
-   "share": 0.085,
+   "area": 74140,
+   "share": 0.08,
    "widthShare": 0.17,
    "hits": []
   }
@@ -6075,10 +5622,10 @@
   "started": "LET'S RIDE",
   "idle": {
    "box": [
-    28,
-    396,
-    238,
-    702
+    12,
+    70,
+    222,
+    376
    ],
    "cls": "sx8 sx8-bl on tv",
    "off": false,
@@ -6090,10 +5637,10 @@
   },
   "tv": {
    "box": [
-    28,
-    396,
-    238,
-    702
+    12,
+    70,
+    222,
+    376
    ],
    "cls": "sx8 sx8-bl on tv",
    "off": false,
@@ -6111,30 +5658,30 @@
   "idle": {
    "box": [
     164,
-    167,
+    168,
     490,
     378
    ],
    "cls": "sx8 sx8-bl on tv",
    "off": false,
    "switchOff": false,
-   "area": 68766,
-   "share": 0.209,
+   "area": 68460,
+   "share": 0.208,
    "widthShare": 0.39,
    "hits": []
   },
   "tv": {
    "box": [
     164,
-    167,
+    168,
     490,
     378
    ],
    "cls": "sx8 sx8-bl on tv",
    "off": false,
    "switchOff": false,
-   "area": 68766,
-   "share": 0.209,
+   "area": 68460,
+   "share": 0.208,
    "widthShare": 0.39,
    "hits": []
   }
@@ -6145,9 +5692,9 @@
   "idle": {
    "box": [
     1050,
-    60,
+    52,
     1268,
-    152
+    144
    ],
    "cls": "sx8 sx8-tr",
    "off": false,
@@ -6166,7 +5713,7 @@
       1184,
       190
      ],
-     "covered": 12372
+     "covered": 11297
     },
     {
      "kind": "text",
@@ -6202,16 +5749,16 @@
       1255,
       188
      ],
-     "covered": 2399
+     "covered": 759
     }
    ]
   },
   "tv": {
    "box": [
     1050,
-    60,
+    52,
     1268,
-    400
+    392
    ],
    "cls": "sx8 sx8-tr on tv",
    "off": false,
@@ -6301,9 +5848,9 @@
   "idle": {
    "box": [
     215,
-    60,
+    52,
     378,
-    162
+    154
    ],
    "cls": "sx8 sx8-tr",
    "off": false,
@@ -6316,9 +5863,9 @@
   "tv": {
    "box": [
     168,
-    116,
+    52,
     378,
-    422
+    358
    ],
    "cls": "sx8 sx8-tr on tv",
    "off": false,
@@ -6326,7 +5873,20 @@
    "area": 64260,
    "share": 0.195,
    "widthShare": 0.54,
-   "hits": []
+   "hits": [
+    {
+     "kind": "text",
+     "el": "summary",
+     "text": "Roster",
+     "rect": [
+      100,
+      55,
+      175,
+      103
+     ],
+     "covered": 337
+    }
+   ]
   }
  },
  {
@@ -6335,9 +5895,9 @@
   "idle": {
    "box": [
     657,
-    60,
+    12,
     832,
-    162
+    114
    ],
    "cls": "sx8 sx8-tr",
    "off": false,
@@ -6350,9 +5910,9 @@
   "tv": {
    "box": [
     506,
-    60,
+    44,
     832,
-    271
+    255
    ],
    "cls": "sx8 sx8-tr on tv",
    "off": false,
@@ -6363,6 +5923,18 @@
    "hits": [
     {
      "kind": "text",
+     "el": "summary",
+     "text": "Controls",
+     "rect": [
+      490,
+      3,
+      578,
+      47
+     ],
+     "covered": 216
+    },
+    {
+     "kind": "text",
      "el": "div#controls",
      "text": "",
      "rect": [
@@ -6371,7 +5943,19 @@
       570,
       182
      ],
-     "covered": 7788
+     "covered": 8299
+    },
+    {
+     "kind": "text",
+     "el": "summary",
+     "text": "Roster",
+     "rect": [
+      583,
+      3,
+      658,
+      47
+     ],
+     "covered": 224
     },
     {
      "kind": "text",
@@ -6419,7 +6003,7 @@
       637,
       285
      ],
-     "covered": 4353
+     "covered": 2265
     }
    ]
   }
@@ -6430,9 +6014,9 @@
   "idle": {
    "box": [
     1050,
-    60,
+    52,
     1268,
-    152
+    144
    ],
    "cls": "sx8 sx8-tr",
    "off": false,
@@ -6463,16 +6047,16 @@
       1155,
       144
      ],
-     "covered": 677
+     "covered": 666
     }
    ]
   },
   "tv": {
    "box": [
     1050,
-    60,
+    52,
     1268,
-    400
+    392
    ],
    "cls": "sx8 sx8-tr on tv",
    "off": false,
@@ -6491,7 +6075,7 @@
       1178,
       201
      ],
-     "covered": 18035
+     "covered": 19060
     },
     {
      "kind": "text",
@@ -6788,191 +6372,33 @@
   "started": "BOARD",
   "idle": {
    "box": [
-    172,
-    676,
-    382,
-    778
-   ],
-   "cls": "sx8 sx8-tr on",
-   "off": false,
-   "switchOff": false,
-   "area": 21420,
-   "share": 0.065,
-   "widthShare": 0.54,
-   "hits": [
-    {
-     "kind": "control",
-     "el": "button#pr-t-ch",
-     "text": "CH",
-     "rect": [
-      292,
-      668,
-      378,
-      722
-     ],
-     "covered": 3956
-    },
-    {
-     "kind": "control",
-     "el": "button#pr-t-board",
-     "text": "BOARD",
-     "rect": [
-      292,
-      730,
-      378,
-      784
-     ],
-     "covered": 4128
-    },
-    {
-     "kind": "text",
-     "el": "span",
-     "text": "A street race up the Prospect corridor: ",
-     "rect": [
-      40,
-      644,
-      269,
-      725
-     ],
-     "covered": 4747
-    },
-    {
-     "kind": "control",
-     "el": "button",
-     "text": "LOCKED",
-     "rect": [
-      279,
-      648,
-      350,
-      692
-     ],
-     "covered": 1105
-    },
-    {
-     "kind": "text",
-     "el": "b",
-     "text": "THE GETAWAY · +400 AFK · +160 rep · 6 mi",
-     "rect": [
-      40,
-      751,
-      269,
-      779
-     ],
-     "covered": 2601
-    }
-   ]
-  },
-  "tv": {
-   "box": [
     0,
-    635,
+    0,
     390,
-    844
+    209
    ],
-   "cls": "sx8 sx8-tr on tv band band-b",
+   "cls": "sx8 sx8-tr on tv band band-t",
    "off": false,
    "switchOff": false,
    "area": 81510,
    "share": 0.248,
    "widthShare": 1,
-   "hits": [
-    {
-     "kind": "control",
-     "el": "button#pr-t-use",
-     "text": "USE",
-     "rect": [
-      292,
-      606,
-      378,
-      660
-     ],
-     "covered": 2150
-    },
-    {
-     "kind": "control",
-     "el": "button#pr-t-ch",
-     "text": "CH",
-     "rect": [
-      292,
-      668,
-      378,
-      722
-     ],
-     "covered": 4644
-    },
-    {
-     "kind": "control",
-     "el": "button#pr-t-board",
-     "text": "BOARD",
-     "rect": [
-      292,
-      730,
-      378,
-      784
-     ],
-     "covered": 4644
-    },
-    {
-     "kind": "text",
-     "el": "span",
-     "text": "A street race up the Prospect corridor: ",
-     "rect": [
-      40,
-      615,
-      269,
-      696
-     ],
-     "covered": 13911
-    },
-    {
-     "kind": "control",
-     "el": "button",
-     "text": "LOCKED",
-     "rect": [
-      279,
-      618,
-      350,
-      662
-     ],
-     "covered": 1942
-    },
-    {
-     "kind": "text",
-     "el": "b",
-     "text": "THE GETAWAY · +400 AFK · +160 rep · 6 mi",
-     "rect": [
-      40,
-      722,
-      269,
-      750
-     ],
-     "covered": 6403
-    },
-    {
-     "kind": "text",
-     "el": "span",
-     "text": "Grab the bag at Prospect & 18th. KCPD wi",
-     "rect": [
-      40,
-      752,
-      269,
-      833
-     ],
-     "covered": 18567
-    },
-    {
-     "kind": "control",
-     "el": "button",
-     "text": "LOCKED",
-     "rect": [
-      279,
-      755,
-      350,
-      799
-     ],
-     "covered": 3138
-    }
-   ]
+   "hits": []
+  },
+  "tv": {
+   "box": [
+    0,
+    0,
+    390,
+    209
+   ],
+   "cls": "sx8 sx8-tr on tv band band-t",
+   "off": false,
+   "switchOff": false,
+   "area": 81510,
+   "share": 0.248,
+   "widthShare": 1,
+   "hits": []
   }
  },
  {
@@ -6981,16 +6407,16 @@
   "started": "BOARD",
   "idle": {
    "box": [
-    28,
+    356,
     172,
-    354,
-    382
+    682,
+    383
    ],
    "cls": "sx8 sx8-tr on tv",
    "off": false,
    "switchOff": false,
-   "area": 68460,
-   "share": 0.208,
+   "area": 68766,
+   "share": 0.209,
    "widthShare": 0.39,
    "hits": [
     {
@@ -7003,7 +6429,7 @@
       798,
       200
      ],
-     "covered": 5850
+     "covered": 6194
     },
     {
      "kind": "text",
@@ -7015,7 +6441,7 @@
       798,
       246
      ],
-     "covered": 10709
+     "covered": 11339
     },
     {
      "kind": "text",
@@ -7027,7 +6453,7 @@
       682,
       281
      ],
-     "covered": 4129
+     "covered": 4564
     },
     {
      "kind": "text",
@@ -7039,7 +6465,7 @@
       682,
       324
      ],
-     "covered": 11971
+     "covered": 13234
     },
     {
      "kind": "text",
@@ -7051,7 +6477,7 @@
       682,
       364
      ],
-     "covered": 4129
+     "covered": 4564
     },
     {
      "kind": "text",
@@ -7063,22 +6489,22 @@
       682,
       386
      ],
-     "covered": 4725
+     "covered": 2746
     }
    ]
   },
   "tv": {
    "box": [
-    28,
+    356,
     172,
-    354,
-    382
+    682,
+    383
    ],
    "cls": "sx8 sx8-tr on tv",
    "off": false,
    "switchOff": false,
-   "area": 68460,
-   "share": 0.208,
+   "area": 68766,
+   "share": 0.209,
    "widthShare": 0.39,
    "hits": [
     {
@@ -7091,7 +6517,7 @@
       798,
       200
      ],
-     "covered": 5850
+     "covered": 6194
     },
     {
      "kind": "text",
@@ -7103,7 +6529,7 @@
       798,
       246
      ],
-     "covered": 10709
+     "covered": 11339
     },
     {
      "kind": "text",
@@ -7115,7 +6541,7 @@
       682,
       281
      ],
-     "covered": 4129
+     "covered": 4564
     },
     {
      "kind": "text",
@@ -7127,7 +6553,7 @@
       682,
       324
      ],
-     "covered": 11971
+     "covered": 13234
     },
     {
      "kind": "text",
@@ -7139,7 +6565,7 @@
       682,
       364
      ],
-     "covered": 4129
+     "covered": 4564
     },
     {
      "kind": "text",
@@ -7151,7 +6577,7 @@
       682,
       386
      ],
-     "covered": 4725
+     "covered": 2746
     }
    ]
   }
@@ -7195,10 +6621,10 @@
   "view": "phone",
   "idle": {
    "box": [
+    220,
     4,
-    172,
-    167,
-    274
+    383,
+    106
    ],
    "cls": "sx8 sx8-tr",
    "off": false,
@@ -7209,297 +6635,56 @@
    "hits": [
     {
      "kind": "text",
-     "el": "p",
-     "text": "Malakor bought Kansas City one block at ",
+     "el": "p.ep",
+     "text": "Episode I",
      "rect": [
       18,
-      141,
+      22,
       372,
-      261
+      46
      ],
-     "covered": 13205
+     "covered": 3647
+    },
+    {
+     "kind": "text",
+     "el": "h1",
+     "text": "Infinite Queen",
+     "rect": [
+      18,
+      50,
+      372,
+      90
+     ],
+     "covered": 6078
+    },
+    {
+     "kind": "text",
+     "el": "h2",
+     "text": "Beneath the Limestone",
+     "rect": [
+      18,
+      98,
+      372,
+      123
+     ],
+     "covered": 1216
     }
    ]
   },
   "tv": {
    "box": [
-    4,
-    532,
-    214,
-    838
+    0,
+    0,
+    390,
+    209
    ],
-   "cls": "sx8 sx8-tr on tv",
+   "cls": "sx8 sx8-tr on tv band band-t",
    "off": false,
    "switchOff": false,
-   "area": 64260,
-   "share": 0.195,
-   "widthShare": 0.54,
-   "hits": [
-    {
-     "kind": "control",
-     "el": "button",
-     "text": "2 Vaults of 18th & Vine Locked",
-     "rect": [
-      18,
-      533,
-      372,
-      591
-     ],
-     "covered": 11368
-    },
-    {
-     "kind": "text",
-     "el": "b",
-     "text": "2",
-     "rect": [
-      22,
-      549,
-      47,
-      574
-     ],
-     "covered": 630
-    },
-    {
-     "kind": "text",
-     "el": "span",
-     "text": "Vaults of 18th & Vine Locked",
-     "rect": [
-      61,
-      542,
-      354,
-      581
-     ],
-     "covered": 5960
-    },
-    {
-     "kind": "text",
-     "el": "small",
-     "text": "Locked",
-     "rect": [
-      61,
-      562,
-      354,
-      581
-     ],
-     "covered": 2903
-    },
-    {
-     "kind": "control",
-     "el": "button",
-     "text": "3 SubTropolis Descent Locked",
-     "rect": [
-      18,
-      591,
-      372,
-      649
-     ],
-     "covered": 11368
-    },
-    {
-     "kind": "text",
-     "el": "b",
-     "text": "3",
-     "rect": [
-      22,
-      607,
-      47,
-      632
-     ],
-     "covered": 630
-    },
-    {
-     "kind": "text",
-     "el": "span",
-     "text": "SubTropolis Descent Locked",
-     "rect": [
-      61,
-      600,
-      354,
-      639
-     ],
-     "covered": 5960
-    },
-    {
-     "kind": "text",
-     "el": "small",
-     "text": "Locked",
-     "rect": [
-      61,
-      620,
-      354,
-      639
-     ],
-     "covered": 2903
-    },
-    {
-     "kind": "control",
-     "el": "button",
-     "text": "4 Riverfront Pursuit Locked",
-     "rect": [
-      18,
-      649,
-      372,
-      707
-     ],
-     "covered": 11368
-    },
-    {
-     "kind": "text",
-     "el": "b",
-     "text": "4",
-     "rect": [
-      22,
-      665,
-      47,
-      690
-     ],
-     "covered": 630
-    },
-    {
-     "kind": "text",
-     "el": "span",
-     "text": "Riverfront Pursuit Locked",
-     "rect": [
-      61,
-      658,
-      354,
-      697
-     ],
-     "covered": 5960
-    },
-    {
-     "kind": "text",
-     "el": "small",
-     "text": "Locked",
-     "rect": [
-      61,
-      678,
-      354,
-      697
-     ],
-     "covered": 2903
-    },
-    {
-     "kind": "control",
-     "el": "button",
-     "text": "5 The First Seal Locked",
-     "rect": [
-      18,
-      707,
-      372,
-      765
-     ],
-     "covered": 11368
-    },
-    {
-     "kind": "text",
-     "el": "b",
-     "text": "5",
-     "rect": [
-      22,
-      723,
-      47,
-      748
-     ],
-     "covered": 630
-    },
-    {
-     "kind": "text",
-     "el": "span",
-     "text": "The First Seal Locked",
-     "rect": [
-      61,
-      716,
-      354,
-      755
-     ],
-     "covered": 5960
-    },
-    {
-     "kind": "text",
-     "el": "small",
-     "text": "Locked",
-     "rect": [
-      61,
-      736,
-      354,
-      755
-     ],
-     "covered": 2903
-    },
-    {
-     "kind": "control",
-     "el": "button",
-     "text": "6 I-70 Blackout Locked",
-     "rect": [
-      18,
-      765,
-      372,
-      823
-     ],
-     "covered": 11368
-    },
-    {
-     "kind": "text",
-     "el": "b",
-     "text": "6",
-     "rect": [
-      22,
-      781,
-      47,
-      806
-     ],
-     "covered": 630
-    },
-    {
-     "kind": "text",
-     "el": "span",
-     "text": "I-70 Blackout Locked",
-     "rect": [
-      61,
-      774,
-      354,
-      813
-     ],
-     "covered": 5960
-    },
-    {
-     "kind": "text",
-     "el": "small",
-     "text": "Locked",
-     "rect": [
-      61,
-      794,
-      354,
-      813
-     ],
-     "covered": 2903
-    },
-    {
-     "kind": "control",
-     "el": "button",
-     "text": "7 The Homestead Sanctuary Locked",
-     "rect": [
-      18,
-      823,
-      372,
-      881
-     ],
-     "covered": 2977
-    },
-    {
-     "kind": "text",
-     "el": "span",
-     "text": "The Homestead Sanctuary Locked",
-     "rect": [
-      61,
-      832,
-      354,
-      871
-     ],
-     "covered": 946
-    }
-   ]
+   "area": 81510,
+   "share": 0.248,
+   "widthShare": 1,
+   "hits": []
   }
  },
  {
@@ -7522,10 +6707,10 @@
   },
   "tv": {
    "box": [
-    508,
-    172,
-    834,
-    383
+    506,
+    12,
+    832,
+    223
    ],
    "cls": "sx8 sx8-tr on tv",
    "off": false,
@@ -7536,6 +6721,42 @@
    "hits": [
     {
      "kind": "text",
+     "el": "p.ep",
+     "text": "Episode I",
+     "rect": [
+      34,
+      30,
+      525,
+      54
+     ],
+     "covered": 456
+    },
+    {
+     "kind": "text",
+     "el": "h1",
+     "text": "Infinite Queen",
+     "rect": [
+      34,
+      58,
+      525,
+      117
+     ],
+     "covered": 1122
+    },
+    {
+     "kind": "text",
+     "el": "h2",
+     "text": "Beneath the Limestone",
+     "rect": [
+      34,
+      125,
+      525,
+      150
+     ],
+     "covered": 468
+    },
+    {
+     "kind": "text",
      "el": "p",
      "text": "Malakor bought Kansas City one block at ",
      "rect": [
@@ -7544,7 +6765,7 @@
       525,
       264
      ],
-     "covered": 1559
+     "covered": 1049
     }
    ]
   }
@@ -7556,9 +6777,9 @@
   "idle": {
    "box": [
     1050,
-    86,
+    140,
     1268,
-    426
+    480
    ],
    "cls": "sx8 sx8-tr on tv",
    "off": false,
@@ -7566,32 +6787,7 @@
    "area": 74140,
    "share": 0.08,
    "widthShare": 0.17,
-   "hits": [
-    {
-     "kind": "gauge",
-     "el": "div#rr-fuel",
-     "text": "FUEL 300 gal · ~250 mi",
-     "rect": [
-      995,
-      87,
-      1255,
-      102
-     ],
-     "covered": 3075
-    },
-    {
-     "kind": "gauge",
-     "el": "div#rr-depth",
-     "text": "DEPTH 31 ft",
-     "rect": [
-      995,
-      102,
-      1255,
-      117
-     ],
-     "covered": 3075
-    }
-   ]
+   "hits": []
   },
   "tv": {
    "box": [
@@ -7653,13 +6849,13 @@
     140,
     60,
     466,
-    270
+    271
    ],
    "cls": "sx8 sx8-tr on tv",
    "off": false,
    "switchOff": false,
-   "area": 68460,
-   "share": 0.208,
+   "area": 68766,
+   "share": 0.209,
    "widthShare": 0.39,
    "hits": []
   },
@@ -7803,15 +6999,15 @@
   "tv": {
    "box": [
     12,
-    368,
+    350,
     230,
     708
    ],
    "cls": "sx8 sx8-bl on tv",
    "off": false,
    "switchOff": false,
-   "area": 74140,
-   "share": 0.08,
+   "area": 77966,
+   "share": 0.085,
    "widthShare": 0.17,
    "hits": []
   }
@@ -7822,95 +7018,33 @@
   "started": "START THE NIGHT",
   "idle": {
    "box": [
-    172,
-    452,
-    382,
-    758
+    0,
+    0,
+    390,
+    209
    ],
-   "cls": "sx8 sx8-bl on tv",
+   "cls": "sx8 sx8-bl on tv band band-t",
    "off": false,
    "switchOff": false,
-   "area": 64260,
-   "share": 0.195,
-   "widthShare": 0.54,
-   "hits": [
-    {
-     "kind": "text",
-     "el": "p#sd-card-story.sd-story",
-     "text": "He wakes on a bench outside the jazz mus",
-     "rect": [
-      27,
-      267,
-      363,
-      469
-     ],
-     "covered": 3295
-    },
-    {
-     "kind": "text",
-     "el": "p#sd-card-b.sd-brief",
-     "text": "You wake up on a bench at 18th & Vine. K",
-     "rect": [
-      27,
-      485,
-      363,
-      605
-     ],
-     "covered": 22920
-    }
-   ]
+   "area": 81510,
+   "share": 0.248,
+   "widthShare": 1,
+   "hits": []
   },
   "tv": {
    "box": [
-    4,
-    4,
-    214,
-    310
+    0,
+    0,
+    390,
+    209
    ],
-   "cls": "sx8 sx8-bl on tv",
+   "cls": "sx8 sx8-bl on tv band band-t",
    "off": false,
    "switchOff": false,
-   "area": 64260,
-   "share": 0.195,
-   "widthShare": 0.54,
-   "hits": [
-    {
-     "kind": "text",
-     "el": "div#sd-card-k.sd-kicker",
-     "text": "MISSION 1 OF 6 · ON FOOT",
-     "rect": [
-      27,
-      169,
-      363,
-      182
-     ],
-     "covered": 2431
-    },
-    {
-     "kind": "text",
-     "el": "h1#sd-card-t.small",
-     "text": "I. The Bench — The Shuffle",
-     "rect": [
-      27,
-      184,
-      363,
-      252
-     ],
-     "covered": 12716
-    },
-    {
-     "kind": "text",
-     "el": "p#sd-card-story.sd-story",
-     "text": "He wakes on a bench outside the jazz mus",
-     "rect": [
-      27,
-      267,
-      363,
-      469
-     ],
-     "covered": 8088
-    }
-   ]
+   "area": 81510,
+   "share": 0.248,
+   "widthShare": 1,
+   "hits": []
   }
  },
  {
@@ -7920,104 +7054,104 @@
   "idle": {
    "box": [
     508,
-    84,
+    20,
     834,
-    294
+    231
    ],
    "cls": "sx8 sx8-bl on tv",
    "off": false,
    "switchOff": false,
-   "area": 68460,
-   "share": 0.208,
+   "area": 68766,
+   "share": 0.209,
    "widthShare": 0.39,
    "hits": [
     {
      "kind": "text",
-     "el": "p",
-     "text": "Her hex climbs all night. Every thing yo",
+     "el": "div#sd-card-k.sd-kicker",
+     "text": "MISSION 1 OF 6 · ON FOOT",
      "rect": [
       129,
-      99,
+      40,
       715,
-      171
+      53
      ],
-     "covered": 14904
+     "covered": 2691
     },
     {
      "kind": "text",
-     "el": "p#sd-record.sd-fine",
-     "text": "Won: 0 · Lost the house: 0 · Gems ever f",
+     "el": "h1#sd-card-t.small",
+     "text": "I. The Bench — The Shuffle",
      "rect": [
       129,
-      187,
+      55,
       715,
-      205
+      89
      ],
-     "covered": 3726
+     "covered": 7038
     },
     {
      "kind": "text",
-     "el": "p.sd-fine",
-     "text": "Original score: 70s deep funk with Silve",
+     "el": "p#sd-card-story.sd-story",
+     "text": "He wakes on a bench outside the jazz mus",
      "rect": [
       129,
-      283,
+      104,
       715,
-      337
+      217
      ],
-     "covered": 2280
+     "covered": 23288
     }
    ]
   },
   "tv": {
    "box": [
     508,
-    84,
+    2,
     834,
-    294
+    215
    ],
    "cls": "sx8 sx8-bl on tv",
    "off": false,
    "switchOff": false,
-   "area": 68460,
-   "share": 0.208,
+   "area": 69362,
+   "share": 0.211,
    "widthShare": 0.39,
    "hits": [
     {
      "kind": "text",
-     "el": "p",
-     "text": "Her hex climbs all night. Every thing yo",
+     "el": "div#sd-card-k.sd-kicker",
+     "text": "MISSION 1 OF 6 · ON FOOT",
      "rect": [
       129,
-      99,
+      40,
       715,
-      171
+      53
      ],
-     "covered": 14904
+     "covered": 2691
     },
     {
      "kind": "text",
-     "el": "p#sd-record.sd-fine",
-     "text": "Won: 0 · Lost the house: 0 · Gems ever f",
+     "el": "h1#sd-card-t.small",
+     "text": "I. The Bench — The Shuffle",
      "rect": [
       129,
-      187,
+      55,
       715,
-      205
+      89
      ],
-     "covered": 3726
+     "covered": 7038
     },
     {
      "kind": "text",
-     "el": "p.sd-fine",
-     "text": "Original score: 70s deep funk with Silve",
+     "el": "p#sd-card-story.sd-story",
+     "text": "He wakes on a bench outside the jazz mus",
      "rect": [
       129,
-      283,
+      104,
       715,
-      337
+      217
      ],
-     "covered": 2280
+     "covered": 22893
     }
    ]
   }
@@ -8025,13 +7159,13 @@
  {
   "page": "stl-nights",
   "view": "desktop",
-  "started": "Play night 7: Nobody’s Home (click failed)",
+  "started": "Play night 7: Nobody’s Home",
   "idle": {
    "box": [
     1050,
-    12,
+    16,
     1268,
-    313
+    317
    ],
    "cls": "sx8 sx8-tr on tv",
    "off": false,
@@ -8050,7 +7184,7 @@
       1181,
       56
      ],
-     "covered": 3785
+     "covered": 3441
     },
     {
      "kind": "control",
@@ -8062,7 +7196,7 @@
       1268,
       56
      ],
-     "covered": 3461
+     "covered": 3146
     },
     {
      "kind": "text",
@@ -8080,42 +7214,18 @@
   },
   "tv": {
    "box": [
-    1043,
-    26,
-    1261,
-    344
+    1050,
+    68,
+    1268,
+    369
    ],
    "cls": "sx8 sx8-tr on tv",
    "off": false,
    "switchOff": false,
-   "area": 69464,
-   "share": 0.075,
+   "area": 65638,
+   "share": 0.071,
    "widthShare": 0.17,
    "hits": [
-    {
-     "kind": "control",
-     "el": "button#book",
-     "text": "Ledger",
-     "rect": [
-      1095,
-      12,
-      1181,
-      56
-     ],
-     "covered": 2615
-    },
-    {
-     "kind": "control",
-     "el": "button#pause",
-     "text": "Pause",
-     "rect": [
-      1189,
-      12,
-      1268,
-      56
-     ],
-     "covered": 2189
-    },
     {
      "kind": "text",
      "el": "p#cue",
@@ -8126,7 +7236,7 @@
       1264,
       192
      ],
-     "covered": 7323
+     "covered": 7189
     }
    ]
   }
@@ -8160,15 +7270,27 @@
       427
      ],
      "covered": 635
+    },
+    {
+     "kind": "text",
+     "el": "p#cap",
+     "text": "Somebody called for help from an empty h",
+     "rect": [
+      14,
+      514,
+      376,
+      594
+     ],
+     "covered": 2378
     }
    ]
   },
   "tv": {
    "box": [
-    168,
-    12,
-    378,
-    318
+    4,
+    212,
+    214,
+    518
    ],
    "cls": "sx8 sx8-tr on tv",
    "off": false,
@@ -8179,63 +7301,27 @@
    "hits": [
     {
      "kind": "text",
-     "el": "small#where",
-     "text": "Night 7. Nobody’s Home",
+     "el": "span",
+     "text": "18 m",
      "rect": [
-      20,
-      38,
-      180,
-      59
+      178,
+      408,
+      212,
+      427
      ],
-     "covered": 259
+     "covered": 635
     },
     {
      "kind": "text",
-     "el": "b#goal-t",
-     "text": "Look up",
+     "el": "p#cap",
+     "text": "Somebody called for help from an empty h",
      "rect": [
-      20,
-      59,
-      180,
-      84
+      14,
+      514,
+      376,
+      594
      ],
-     "covered": 308
-    },
-    {
-     "kind": "control",
-     "el": "button#book",
-     "text": "Ledger",
-     "rect": [
-      242,
-      12,
-      309,
-      56
-     ],
-     "covered": 2951
-    },
-    {
-     "kind": "control",
-     "el": "button#pause",
-     "text": "Pause",
-     "rect": [
-      317,
-      12,
-      378,
-      56
-     ],
-     "covered": 2671
-    },
-    {
-     "kind": "text",
-     "el": "p#cue",
-     "text": "Nobody’s Home",
-     "rect": [
-      16,
-      186,
-      374,
-      213
-     ],
-     "covered": 5684
+     "covered": 778
     }
    ]
   }
@@ -8247,9 +7333,9 @@
   "idle": {
    "box": [
     4,
-    172,
+    124,
     330,
-    382
+    334
    ],
    "cls": "sx8 sx8-tr on tv",
    "off": false,
@@ -8261,14 +7347,14 @@
     {
      "kind": "text",
      "el": "p#cap",
-     "text": "Night Seven. Nobody’s Home.",
+     "text": "Somebody called for help from an empty h",
      "rect": [
-      303,
-      175,
-      541,
+      14,
+      153,
+      830,
       212
      ],
-     "covered": 1025
+     "covered": 18516
     }
    ]
   },
@@ -8310,13 +7396,13 @@
     1050,
     92,
     1268,
-    494
+    432
    ],
    "cls": "sx8 sx8-tr on tv",
    "off": false,
    "switchOff": false,
-   "area": 87578,
-   "share": 0.095,
+   "area": 74140,
+   "share": 0.08,
    "widthShare": 0.17,
    "hits": []
   },
@@ -8325,13 +7411,13 @@
     1050,
     92,
     1268,
-    494
+    432
    ],
    "cls": "sx8 sx8-tr on tv",
    "off": false,
    "switchOff": false,
-   "area": 87578,
-   "share": 0.095,
+   "area": 74140,
+   "share": 0.08,
    "widthShare": 0.17,
    "hits": []
   }
@@ -8342,16 +7428,16 @@
   "started": "Begin the descent\nCheck gauges",
   "idle": {
    "box": [
-    4,
+    172,
     228,
-    214,
-    564
+    382,
+    534
    ],
    "cls": "sx8 sx8-tr on tv",
    "off": false,
-   "switchOff": true,
-   "area": 70508,
-   "share": 0.214,
+   "switchOff": false,
+   "area": 64260,
+   "share": 0.195,
    "widthShare": 0.54,
    "hits": [
     {
@@ -8364,7 +7450,7 @@
       355,
       482
      ],
-     "covered": 5012
+     "covered": 5124
     },
     {
      "kind": "text",
@@ -8376,22 +7462,22 @@
       355,
       604
      ],
-     "covered": 13548
+     "covered": 8407
     }
    ]
   },
   "tv": {
    "box": [
-    4,
+    172,
     228,
-    214,
-    564
+    382,
+    534
    ],
    "cls": "sx8 sx8-tr on tv",
    "off": false,
-   "switchOff": true,
-   "area": 70508,
-   "share": 0.214,
+   "switchOff": false,
+   "area": 64260,
+   "share": 0.195,
    "widthShare": 0.54,
    "hits": [
     {
@@ -8404,7 +7490,7 @@
       355,
       482
      ],
-     "covered": 5012
+     "covered": 5124
     },
     {
      "kind": "text",
@@ -8416,7 +7502,7 @@
       355,
       604
      ],
-     "covered": 13548
+     "covered": 8407
     }
    ]
   }
@@ -8428,15 +7514,15 @@
   "idle": {
    "box": [
     4,
-    4,
+    12,
     330,
-    232
+    223
    ],
    "cls": "sx8 sx8-tr on tv",
    "off": false,
    "switchOff": false,
-   "area": 74450,
-   "share": 0.226,
+   "area": 68766,
+   "share": 0.209,
    "widthShare": 0.39,
    "hits": [
     {
@@ -8449,7 +7535,7 @@
       104,
       37
      ],
-     "covered": 2500
+     "covered": 1892
     },
     {
      "kind": "gauge",
@@ -8461,7 +7547,7 @@
       93,
       20
      ],
-     "covered": 858
+     "covered": 426
     },
     {
      "kind": "gauge",
@@ -8473,7 +7559,7 @@
       188,
       37
      ],
-     "covered": 2500
+     "covered": 1892
     },
     {
      "kind": "text",
@@ -8485,7 +7571,7 @@
       177,
       20
      ],
-     "covered": 858
+     "covered": 426
     },
     {
      "kind": "gauge",
@@ -8509,7 +7595,7 @@
       272,
       37
      ],
-     "covered": 2500
+     "covered": 1892
     },
     {
      "kind": "text",
@@ -8521,7 +7607,7 @@
       261,
       20
      ],
-     "covered": 858
+     "covered": 426
     },
     {
      "kind": "control",
@@ -8557,22 +7643,22 @@
       793,
       223
      ],
-     "covered": 12939
+     "covered": 12847
     }
    ]
   },
   "tv": {
    "box": [
     4,
-    4,
+    12,
     330,
-    232
+    223
    ],
    "cls": "sx8 sx8-tr on tv",
    "off": false,
    "switchOff": false,
-   "area": 74450,
-   "share": 0.226,
+   "area": 68766,
+   "share": 0.209,
    "widthShare": 0.39,
    "hits": [
     {
@@ -8585,7 +7671,7 @@
       104,
       37
      ],
-     "covered": 2500
+     "covered": 1892
     },
     {
      "kind": "gauge",
@@ -8597,7 +7683,7 @@
       93,
       20
      ],
-     "covered": 858
+     "covered": 426
     },
     {
      "kind": "gauge",
@@ -8609,7 +7695,7 @@
       188,
       37
      ],
-     "covered": 2500
+     "covered": 1892
     },
     {
      "kind": "text",
@@ -8621,7 +7707,7 @@
       177,
       20
      ],
-     "covered": 858
+     "covered": 426
     },
     {
      "kind": "gauge",
@@ -8645,7 +7731,7 @@
       272,
       37
      ],
-     "covered": 2500
+     "covered": 1892
     },
     {
      "kind": "text",
@@ -8657,7 +7743,7 @@
       261,
       20
      ],
-     "covered": 858
+     "covered": 426
     },
     {
      "kind": "control",
@@ -8693,7 +7779,7 @@
       793,
       223
      ],
-     "covered": 12939
+     "covered": 12847
     }
    ]
   }
@@ -8701,45 +7787,21 @@
  {
   "page": "truth-ave",
   "view": "desktop",
-  "started": "ENTER KCMO GRID (AUDIO + 3D)",
+  "started": "ENTER KCMO GRID (AUDIO + 3D) (click failed)",
   "idle": {
    "box": [
-    1050,
-    184,
-    1268,
-    316
+    927,
+    228,
+    1145,
+    568
    ],
-   "cls": "sx8 sx8-mr on",
+   "cls": "sx8 sx8-mr on tv",
    "off": false,
    "switchOff": false,
-   "area": 28796,
-   "share": 0.031,
+   "area": 74140,
+   "share": 0.08,
    "widthShare": 0.17,
    "hits": [
-    {
-     "kind": "text",
-     "el": "div",
-     "text": "8. Manifest Truth Ave Gate (Exit Map) (+",
-     "rect": [
-      955,
-      182,
-      1249,
-      200
-     ],
-     "covered": 3252
-    },
-    {
-     "kind": "text",
-     "el": "div.task-soul",
-     "text": "9. CORE INVERSION: Sever Soul-Ledger (+3",
-     "rect": [
-      955,
-      204,
-      1249,
-      228
-     ],
-     "covered": 4695
-    },
     {
      "kind": "text",
      "el": "div.mono.hash-line",
@@ -8750,7 +7812,7 @@
       1249,
       253
      ],
-     "covered": 3700
+     "covered": 3527
     },
     {
      "kind": "text",
@@ -8763,23 +7825,7 @@
       250
      ],
      "covered": 333
-    }
-   ]
-  },
-  "tv": {
-   "box": [
-    1050,
-    264,
-    1268,
-    604
-   ],
-   "cls": "sx8 sx8-mr on tv",
-   "off": false,
-   "switchOff": false,
-   "area": 74140,
-   "share": 0.08,
-   "widthShare": 0.17,
-   "hits": [
+    },
     {
      "kind": "gauge",
      "el": "canvas#minimap",
@@ -8790,7 +7836,7 @@
       1264,
       704
      ],
-     "covered": 20019
+     "covered": 5161
     },
     {
      "kind": "text",
@@ -8802,7 +7848,35 @@
       1052,
       606
      ],
-     "covered": 205
+     "covered": 8284
+    }
+   ]
+  },
+  "tv": {
+   "box": [
+    836,
+    260,
+    1054,
+    618
+   ],
+   "cls": "sx8 sx8-mr on tv",
+   "off": false,
+   "switchOff": false,
+   "area": 77966,
+   "share": 0.085,
+   "widthShare": 0.17,
+   "hits": [
+    {
+     "kind": "text",
+     "el": "div#voice-caption",
+     "text": "They say Kansas City has more fountains ",
+     "rect": [
+      386,
+      502,
+      1052,
+      606
+     ],
+     "covered": 22545
     }
    ]
   }
@@ -8810,13 +7884,13 @@
  {
   "page": "truth-ave",
   "view": "phone",
-  "started": "ENTER KCMO GRID (AUDIO + 3D) (click failed)",
+  "started": "ENTER KCMO GRID (AUDIO + 3D)",
   "idle": {
    "box": [
     168,
-    152,
+    232,
     378,
-    458
+    538
    ],
    "cls": "sx8 sx8-mr on tv",
    "off": false,
@@ -8845,28 +7919,13 @@
  {
   "page": "truth-ave",
   "view": "phone-land",
-  "started": "PLAY AS HOWARD · 300 AFK · 15- (click failed)",
+  "started": "ENTER KCMO GRID (AUDIO + 3D)",
   "idle": {
    "box": [
-    657,
-    88,
-    832,
-    190
-   ],
-   "cls": "sx8 sx8-mr",
-   "off": false,
-   "switchOff": false,
-   "area": 17802,
-   "share": 0.054,
-   "widthShare": 0.21,
-   "hits": []
-  },
-  "tv": {
-   "box": [
-    4,
-    4,
-    330,
-    214
+    228,
+    172,
+    554,
+    382
    ],
    "cls": "sx8 sx8-mr on tv",
    "off": false,
@@ -8874,44 +7933,22 @@
    "area": 68460,
    "share": 0.208,
    "widthShare": 0.39,
-   "hits": [
-    {
-     "kind": "text",
-     "el": "p.mono.fine",
-     "text": "NORTHEAST / 18TH & VINE / CITY HALL · CO",
-     "rect": [
-      244,
-      142,
-      600,
-      159
-     ],
-     "covered": 1464
-    },
-    {
-     "kind": "text",
-     "el": "div.mono.gold",
-     "text": "KANSAS CITY, MISSOURI / EAST SIDE / 09 T",
-     "rect": [
-      248,
-      177,
-      596,
-      191
-     ],
-     "covered": 1152
-    },
-    {
-     "kind": "text",
-     "el": "h1",
-     "text": "KANSAS CITY: TRUTH AVE RELAY",
-     "rect": [
-      118,
-      199,
-      726,
-      245
-     ],
-     "covered": 3164
-    }
-   ]
+   "hits": []
+  },
+  "tv": {
+   "box": [
+    228,
+    172,
+    554,
+    382
+   ],
+   "cls": "sx8 sx8-mr on tv",
+   "off": false,
+   "switchOff": false,
+   "area": 68460,
+   "share": 0.208,
+   "widthShare": 0.39,
+   "hits": []
   }
  },
  {

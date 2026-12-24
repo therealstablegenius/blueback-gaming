@@ -15,6 +15,7 @@ Branch graphics/radio-box-layout-20261223, on top of main b98b554e (merged in by
   - Text is measured by its real line rectangles (Range.getClientRects), so a large story block counts and an empty container does not. Lines and boxes hidden by a scrolling or clipping ancestor are left out, so a docked panel's scrolled-away lines no longer count against the band.
   - panels() and redock() never take an element that is itself a canvas, video or iframe (or contains one). Scenes are never moved.
   - The band has no transition (`.sx8.band { transition: none }`) and the dock choice is measured with offsetLeft/offsetTop/offsetWidth/offsetHeight, which a running transform does not affect.
+  - redock() keeps the band unless it covers a control. Story text under the band no longer undocks it, and a fresh dock gets 1.5 s to settle while a card slides in. Before this, She Devil's first mission card made the box dock and undock every ~3 s, sliding over the ←/→/DUCK/GO touch pad each time (before-/after-she-devil-mission-390x844.jpg; seen in 2 of 4 survey runs before the fix, 0 after).
   - Sunken Town's 3D dive (#d3, z-index 60) covered the box (z-index 41) while the song kept playing. While the dive is open the box now sits above it (`body.d3-active .sx8 { z-index: 61 }`), and the normal placement keeps it clear of the dive's gauges and swim controls.
 
 ## Before / after (390×844 with touch, and 1280×720)
@@ -37,7 +38,8 @@ After pictures are from real starts (a blank tap at 12,40, then 7 s). Files: bef
 - deploy/survey-radio.mjs, 36 pages × 1280×720 / 390×844 / 844×390 (108 views). It now also fails a view if the box or its On switch is outside the screen.
   - main e734252 (before #93): 72 views with a gauge or control under the box. Off-screen was not checked then.
   - The survey now counts only the part of a control that a scrolling or clipping ancestor leaves visible. A control scrolled out of its own panel is not under the box. This matters for Bullet Train's phone menu: with the band docked at the bottom, the menu scrolls in the space above it. Its two route buttons and two check boxes sit further down that scroll and are reached by scrolling the menu, not hidden by the box.
-  - This branch before the review fixes: 23 of 108. Gate 70's phone band was off-screen in this run and is fixed since (rechecked: clear).
+  - This branch before the review fixes: 23 of 108.
+  - This branch now (head after the review fixes): 16 of 108, no view that was clear before is a problem now. survey-after.json.
   - Data: survey-before-e734252.json, survey-after.json.
 
 ## Remaining overlaps (this branch, survey rectangles [left, top, right, bottom])
@@ -45,13 +47,12 @@ After pictures are from real starts (a blank tap at 12,40, then 7 s). Files: bef
 - room: the box is below the viewport, at y 819–1108 on desktop and 969+ on phone. It is the same on main and comes from the room page, not this change. Not fixed here.
 - fleet: the board's grid cells (A5–A10, H1–H5) at all three sizes. The board fills most of the screen and no spot is free of cells.
 - courtroom, phone and landscape: the form fields (Defendant name, Offence, Sentence days) span the width.
-- prospect, phone: the bottom band covers the USE, CH and BOARD buttons in the forced-playing survey state. The best normal spot covered more. The touch test passes there.
-- heavell and queen, phone: level-list buttons on long scrolling lists.
 - cave-world, phone: the right-hand chamber buttons.
-- stl-nights, desktop and phone: Ledger/Pause, measured when the survey's start click had failed. Its menu state is clear.
+- stl-nights, desktop: Ledger/Pause, measured when the survey's start click had failed. Its menu state is clear.
 - sunken-town: in landscape the box covers DEPTH/AIR/LIGHTS read-outs.
 - causeway and paramotor, landscape: one button each at the edge of the box.
 - truth-ave, desktop: the map read-out.
+- bullet-train, phone: with the band docked at the bottom, the two route buttons and two check boxes are further down the menu's own scroll (after-bullet-train-menu-390x844.jpg). They are not under the box, but a player has to scroll the menu to reach them.
 - heist, phone: Name the job, in the forced-playing state.
 - causeway, phone (real start): the box covers the left part of the title "The Chroma Toxic Causeway"; the band would cover All doors/Lobby, and no other spot is free of the card and touch pad.
 - fleet, phone (real start): the box covers the label "Your water"; no control is under it.

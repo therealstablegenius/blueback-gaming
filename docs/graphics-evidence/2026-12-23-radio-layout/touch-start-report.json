@@ -101,9 +101,9 @@
   "after": {
    "box": [
     12,
-    322,
+    327,
     222,
-    424
+    429
    ],
    "cls": "sx8 sx8-bl on",
    "live": true,
@@ -490,12 +490,12 @@
   "stolen": false,
   "after": {
    "box": [
-    168,
-    12,
-    378,
-    318
+    0,
+    0,
+    390,
+    209
    ],
-   "cls": "sx8 sx8-tr on tv",
+   "cls": "sx8 sx8-tr on tv band band-t",
    "live": true,
    "hits": []
   },
@@ -1263,12 +1263,12 @@
   "stolen": false,
   "after": {
    "box": [
-    172,
-    452,
-    382,
-    758
+    0,
+    0,
+    390,
+    209
    ],
-   "cls": "sx8 sx8-bl on tv",
+   "cls": "sx8 sx8-bl on tv band band-t",
    "live": true,
    "hits": []
   },
@@ -1390,7 +1390,6 @@
    "hits": []
   },
   "radioOn": true,
-  "settledMs": 3000,
   "control": {
    "text": "E",
    "radio": false
