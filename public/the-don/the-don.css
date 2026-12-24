@@ -43,7 +43,7 @@
 /* Catalog filters sit outside the scrollbox, reserving the results viewport. */
 #equipment-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:6px 10px;align-items:center;border:1px solid #65745d;padding:10px;border-radius:4px;background:var(--panel)}
 #equipment-controls input,#equipment-controls select{min-width:0;min-height:44px;width:100%;font:inherit;color:var(--text);background:#1b292a;border:1px solid #7e826c;border-radius:4px;padding:8px}
-#equipment-controls input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#equipment-controls input:focus-visible,#equipment-controls select:focus-visible,#equipment-controls button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 #equipment-controls #equipment-clear{justify-self:start;min-height:44px;padding:8px;font-size:.8rem}
 #equipment-controls #equipment-results{font-size:.78rem;line-height:1.35}
 #equipment-controls button:disabled{opacity:.55;cursor:default}

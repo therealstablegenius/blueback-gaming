@@ -17,26 +17,40 @@ with sync_playwright() as p:
     page.locator('#episode-grid button').nth(8).click()
     toggle=page.locator('#equipment-toggle');toggle.click()
     search=page.get_by_label('Find equipment');readiness=page.get_by_label('Readiness')
-    assert search.is_visible() and readiness.is_visible()
+    domain=page.get_by_label('Domain',exact=True)
+    assert search.is_visible() and readiness.is_visible() and domain.is_visible()
     assert page.locator('#equipment-results').inner_text()=='58 of 58 equipment entries'
     # Controls have no overlap with the separately scrollable results.
     controls=page.locator('#equipment-controls').bounding_box()
     results=page.locator('#equipment-catalog').bounding_box()
     assert controls['y']+controls['height']<=results['y']
     assert page.locator('#equipment-catalog [data-asset-id]:visible').count()==58
-    search.fill('deepwatch');readiness.select_option('vehicle')
+    visible=page.locator('#equipment-catalog [data-asset-id]:visible')
+    assert domain.input_value()=='all' and page.locator('#equipment-clear').is_disabled()
+    for choice,count in [('inspectable',48),('prototype',10),('unmodeled',8)]:
+      readiness.select_option(choice)
+      assert visible.count()==count
+      if choice=='unmodeled':assert visible.locator('[data-preview], [data-equip], [data-vehicle]').count()==0
+    readiness.select_option('prototype');domain.select_option('Medical')
+    assert visible.count()==1 and visible.first.get_attribute('data-asset-id')=='triage'
+    search.fill('triage');assert visible.count()==1
+    domain.select_option('Air');assert not page.locator('#equipment-catalog').is_visible()
+    page.locator('#equipment-clear').click()
+    assert readiness.input_value()=='all' and domain.input_value()=='all' and search.input_value()==''
+    assert visible.count()==58 and page.locator('#equipment-clear').is_disabled()
+    search.fill('deepwatch');readiness.select_option('vehicle');domain.select_option('Sea')
     assert page.locator('#equipment-catalog [data-asset-id]:visible').count()==1
     assert page.locator('[data-vehicle=deepwatch]').get_attribute('href').endswith('vehicle=deepwatch&role='+role+'&episode=9')
     page.locator('[data-preview=deepwatch]').click()
     page.wait_for_function("document.querySelector('#asset-preview').dataset.modelId==='deepwatch'")
     assert int(page.locator('#asset-preview').get_attribute('data-triangles'))>0
-    # Changing readiness releases the actual WebGL preview and yields no match.
-    readiness.select_option('concept')
+    # Changing the domain releases the actual WebGL preview and yields no match.
+    domain.select_option('Air')
     assert page.locator('#equipment-results').inner_text().startswith('No equipment matches')
     assert not page.locator('#equipment-catalog').is_visible()
     assert page.locator('#preview-canvas canvas').count()==0
     page.locator('#equipment-clear').click()
-    assert search.input_value()=='' and readiness.input_value()=='all'
+    assert search.input_value()=='' and readiness.input_value()=='all' and domain.input_value()=='all'
     assert page.locator('#equipment-catalog [data-asset-id]:visible').count()==58
     readiness.select_option('utility');search.fill(query)
     assert page.locator('#equipment-results').inner_text()=='1 of 58 equipment entries'
@@ -57,7 +71,7 @@ with sync_playwright() as p:
     page.wait_for_function("document.querySelector('#asset-preview').dataset.modelId===%r" % utility)
     toggle.click()
     assert toggle.get_attribute('aria-expanded')=='false'
-    assert not search.is_visible() and page.locator('#preview-canvas canvas').count()==0
+    assert not search.is_visible() and not domain.is_visible() and page.locator('#preview-canvas canvas').count()==0
     page.locator('#launch').click()
     page.wait_for_function("TheDon.snapshot().screen==='playing'")
     assert page.evaluate("TheDon.snapshot().mode")==role and page.evaluate("TheDon.snapshot().episode")==9
@@ -70,5 +84,5 @@ with sync_playwright() as p:
     page.locator('#continue').click()
     assert page.locator('#utility-select').input_value()==utility
     assert not errors,errors
-    print(json.dumps({'viewport':label,'role':role,'episode':9,'filter_results':[58,1,0,58,1],'direct_equip':utility,'preview_released':True,'activated':True,'persisted':True,'errors':errors}),flush=True)
+    print(json.dumps({'viewport':label,'role':role,'episode':9,'model_filter_counts':[48,10,8],'domain_filter':True,'filter_results':[58,1,0,58,1],'direct_equip':utility,'preview_released':True,'activated':True,'persisted':True,'errors':errors}),flush=True)
     browser.close()

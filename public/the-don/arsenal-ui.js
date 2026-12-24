@@ -1,16 +1,16 @@
 import {MODEL_IDS} from './arsenal-models.js';
-import {ARSENAL,UTILITY,itemFor,readLoadout,writeLoadout,utilityStatus,utilityGuide,utilityAvailability,useUtility,vehicleOperationHref,catalogMatches,validUtility} from './arsenal.js';
+import {ARSENAL,UTILITY,itemFor,readLoadout,writeLoadout,utilityStatus,utilityGuide,utilityAvailability,useUtility,vehicleOperationHref,catalogMatches,catalogCanInspect,CATALOG_DOMAINS,validUtility} from './arsenal.js';
 export function createArsenalUI({select,description,catalogToggle,catalog,status,guide,action,storage,onMessage,onPreview,onClosePreview,previewButton}) {
   const loadout=readLoadout(storage);
-  let role='ally',episode=1;
+  let role='ally',episode=1,loadoutSaved=true;
   const labels={baseline:'Standard issue',utility:'Playable utility',concept:'Design concept only',vehicle:'Playable in vehicle operations'};
   for(const item of UTILITY){const option=document.createElement('option');option.value=item.id;option.textContent=item.name+' · '+item.domain;select.append(option)}
   const equipButtons=new Map();
   description.setAttribute('aria-live','polite');
   action.setAttribute('aria-describedby','utility-status utility-guide');
-  function describe(saved=true){
+  function describe(){
     const item=itemFor(select.value);
-    description.textContent=item.description+' '+item.charges+' charges · '+item.cooldown+'s recharge.'+(saved?'':' Selection is available this session; local saving is unavailable.');
+    description.textContent=item.description+' '+item.charges+' charges · '+item.cooldown+'s recharge.'+(loadoutSaved?'':' Selection is available this session; local saving is unavailable.');
     for(const [id,b] of equipButtons){
       const equipped=id===select.value;
       b.setAttribute('aria-pressed',String(equipped));
@@ -21,15 +21,20 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
   function equip(id){
     if(!validUtility(id))return;
     select.value=id;loadout[role]=id;
-    const saved=writeLoadout(storage,loadout);
-    onClosePreview();describe(saved);
+    loadoutSaved=writeLoadout(storage,loadout);
+    onClosePreview();describe();
   }
   select.addEventListener('change',()=>equip(select.value));
   const controls=document.createElement('div'),filterLabel=document.createElement('label'),filter=document.createElement('select');
   controls.className='equipment-filter';controls.id='equipment-controls';
   filter.id='equipment-filter';filterLabel.htmlFor=filter.id;filterLabel.textContent='Readiness';
-  for(const [value,label] of [['all','All'],['vehicle','Playable vehicles'],['utility','Playable utilities'],['baseline','Standard issue'],['concept','Concepts']]){
+  for(const [value,label] of [['all','All'],['vehicle','Playable vehicles'],['utility','Playable utilities'],['baseline','Standard issue'],['concept','All concepts'],['inspectable','All 3D previews'],['prototype','Prototype concepts'],['unmodeled','Concepts without models']]){
     const opt=document.createElement('option');opt.value=value;opt.textContent=label;filter.append(opt);
+  }
+  const domainLabel=document.createElement('label'),domainFilter=document.createElement('select');
+  domainFilter.id='equipment-domain';domainLabel.htmlFor=domainFilter.id;domainLabel.textContent='Domain';
+  for(const value of ['all',...CATALOG_DOMAINS]){
+    const opt=document.createElement('option');opt.value=value;opt.textContent=value==='all'?'All domains':value;domainFilter.append(opt);
   }
   const searchLabel=document.createElement('label'),search=document.createElement('input'),clear=document.createElement('button'),results=document.createElement('p');
   search.id='equipment-search';search.type='search';search.autocomplete='off';search.placeholder='Name, domain or use';
@@ -38,7 +43,7 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
   clear.id='equipment-clear';results.id='equipment-results';results.setAttribute('role','status');
   // Keep filter controls outside the results scrollbox so small screens can
   // inspect the first result without a tall sticky header obscuring it.
-  controls.append(searchLabel,search,filterLabel,filter,clear,results);catalog.before(controls);
+  controls.append(searchLabel,search,filterLabel,filter,domainLabel,domainFilter,clear,results);catalog.before(controls);
   catalogToggle.setAttribute('aria-controls','equipment-controls equipment-catalog');
   const categories=new Map();
   for(const item of ARSENAL){if(!categories.has(item.domain))categories.set(item.domain,[]);categories.get(item.domain).push(item)}
@@ -57,7 +62,7 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
         const link=document.createElement('a');link.textContent='Open vehicle operations';link.dataset.vehicle=item.id;
         link.href=vehicleOperationHref(item.id,role,episode);row.append(link);
       }
-      if(item.ready==='vehicle'||MODEL_IDS.includes(item.id)){
+      if(catalogCanInspect(item,MODEL_IDS)){
         if(item.ready==='concept')tag.textContent='3D prototype · inspection only';
         const b=document.createElement('button');b.type='button';b.textContent=item.ready==='vehicle'?'Inspect vehicle model':'Inspect 3D model';b.dataset.preview=item.id;b.addEventListener('click',()=>onPreview(item.id));row.append(b);
       }list.append(row);
@@ -69,19 +74,19 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
     for(const section of catalog.querySelectorAll('section')){
       let visible=false;
       for(const row of section.querySelectorAll('[data-asset-id]')){
-        row.hidden=!catalogMatches(itemFor(row.dataset.assetId),filter.value,search.value);
+        row.hidden=!catalogMatches(itemFor(row.dataset.assetId),filter.value,search.value,domainFilter.value,MODEL_IDS);
         if(!row.hidden){visible=true;shown++;}
       }
       section.hidden=!visible;
     }
     results.textContent=shown?shown+' of '+ARSENAL.length+' equipment entries':'No equipment matches. Clear filters or try another search.';
-    clear.disabled=filter.value==='all'&&!search.value;
+    clear.disabled=filter.value==='all'&&domainFilter.value==='all'&&!search.value;
     catalog.hidden=controls.hidden||shown===0;
     catalog.scrollTop=0;
   };
   const changed=()=>{onClosePreview();applyFilter()};
-  filter.addEventListener('change',changed);search.addEventListener('input',changed);
-  clear.addEventListener('click',()=>{filter.value='all';search.value='';changed();search.focus()});
+  filter.addEventListener('change',changed);domainFilter.addEventListener('change',changed);search.addEventListener('input',changed);
+  clear.addEventListener('click',()=>{filter.value='all';domainFilter.value='all';search.value='';changed();search.focus()});
   catalogToggle.textContent='Equipment catalog ('+ARSENAL.length+')';
   function expand(open){
     controls.hidden=!open;
@@ -91,7 +96,7 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
   }
   catalogToggle.addEventListener('click',()=>expand(controls.hidden));
   previewButton.addEventListener('click',()=>onPreview(select.value));
-  const setRole=(mode,chapter=1)=>{onClosePreview();role=mode==='don'?'don':'ally';episode=chapter;for(const link of catalog.querySelectorAll('[data-vehicle]'))link.href=vehicleOperationHref(link.dataset.vehicle,role,episode);filter.value='all';search.value='';select.value=loadout[role];describe();expand(false)};
+  const setRole=(mode,chapter=1)=>{onClosePreview();role=mode==='don'?'don':'ally';episode=chapter;for(const link of catalog.querySelectorAll('[data-vehicle]'))link.href=vehicleOperationHref(link.dataset.vehicle,role,episode);filter.value='all';domainFilter.value='all';search.value='';select.value=loadout[role];describe();expand(false)};
   function update(s){
     const u=utilityStatus(s);
     if(!u)return;

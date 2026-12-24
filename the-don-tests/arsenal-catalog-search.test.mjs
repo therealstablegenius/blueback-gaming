@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {ARSENAL,catalogMatches,itemFor} from '../public/the-don/arsenal.js';
+import {ARSENAL,catalogMatches,catalogCanInspect,CATALOG_DOMAINS,itemFor} from '../public/the-don/arsenal.js';
 test('equipment search matches case-insensitive words across name, domain and description',()=>{
  const matching=(filter,query)=>ARSENAL.filter(item=>catalogMatches(item,filter,query)).map(item=>item.id);
  assert.equal(matching('all','').length,58);
@@ -28,6 +28,7 @@ test('every equipment identity is searchable with its own readiness, and unknown
 // Minimal DOM-contract harness (not a browser or layout test). It executes
 // the actual UI event handlers without WebGL or external dependencies.
 import {createArsenalUI} from '../public/the-don/arsenal-ui.js';
+import {MODEL_IDS} from '../public/the-don/arsenal-models.js';
 class Element extends EventTarget{
  constructor(tag='div'){super();this.tagName=tag.toUpperCase();this.children=[];this.parent=null;this.dataset={};this.attrs={};this.hidden=false;this.value='';this.textContent='';this.disabled=false;}
  append(...nodes){for(const n of nodes){this.children.push(n);n.parent=this}}
@@ -135,5 +136,77 @@ test('HUD exposes contextual readiness, preserves input labels, and clears stale
    supply.player.x=30;ui.update(supply);assert.equal(action.getAttribute('aria-disabled'),'true');assert.match(guide.textContent,/Staging pad/);
    const iris=run('iris');expect(iris,false,'','');assert.equal(action.textContent,'Utility · V');
   }
+ }finally{if(previous===undefined)delete globalThis.document;else globalThis.document=previous}
+});
+
+
+test('domain and inspection filters partition the catalog without inventing playable access',()=>{
+ const domains=['Air','Communications','Engineering','Espionage','Infantry','Land','Logistics','Medical','Protection','Reconnaissance','Rescue','Sea'];
+ assert.deepEqual(CATALOG_DOMAINS,domains);
+ const modes=['all','vehicle','utility','baseline','concept','inspectable','prototype','unmodeled'];
+ const ids=(mode,domain='all',query='')=>ARSENAL.filter(item=>catalogMatches(item,mode,query,domain,MODEL_IDS)).map(item=>item.id);
+ const knownModel=item=>item.ready==='vehicle'||MODEL_IDS.includes(item.id);
+ for(const [mode,count] of [['all',58],['vehicle',29],['utility',9],['baseline',2],['concept',18],['inspectable',48],['prototype',10],['unmodeled',8]])assert.equal(ids(mode).length,count,mode);
+ for(const d of domains)for(const m of modes){
+  const expected=ARSENAL.filter(item=>item.domain===d&&(
+   m==='all'||m===item.ready||(m==='inspectable'&&knownModel(item))||
+   (m==='prototype'&&item.ready==='concept'&&knownModel(item))||
+   (m==='unmodeled'&&item.ready==='concept'&&!knownModel(item)))).map(item=>item.id);
+  assert.deepEqual(ids(m,d),expected,d+' / '+m);
+ }
+ for(const item of ARSENAL){
+  assert.equal(catalogCanInspect(item,MODEL_IDS),knownModel(item),item.id);
+  assert.ok(ids(item.ready,item.domain,item.id).includes(item.id),item.id);
+ }
+ assert.deepEqual(ids('prototype','Medical','TRIAGE'),['triage']);
+ assert.deepEqual(ids('inspectable','Logistics','field grid'),['field-grid']);
+ assert.deepEqual(ids('unmodeled','Sea','bluehaven'),['bluehaven']);
+ assert.deepEqual(ids('prototype','Air',''),[]);
+ assert.deepEqual(ids('all','not-a-domain'),[]);
+ assert.equal(catalogCanInspect(null,MODEL_IDS),false);
+ assert.equal(ids('inspectable').length,ids('vehicle').length+ids('utility').length+ids('prototype').length);
+});
+
+test('locker combines domain, preview readiness and search, resets all filters, and retains unsaved role choices',()=>{
+ const previous=globalThis.document;
+ globalThis.document={createElement:t=>new Element(t)};
+ try{
+  const wrapper=new Element(),select=new Element('select'),description=new Element(),catalogToggle=new Element('button'),catalog=new Element(),status=new Element(),guide=new Element(),action=new Element('button'),previewButton=new Element('button');
+  wrapper.append(select,description,catalogToggle,catalog,previewButton);
+  const data={};let deny=false,closes=0,opened=[];
+  const storage={getItem:k=>data[k],setItem:(k,v)=>{if(deny)throw Error('blocked');data[k]=v}};
+  const ui=createArsenalUI({select,description,catalogToggle,catalog,status,guide,action,storage,onPreview:id=>opened.push(id),onClosePreview:()=>closes++,onMessage:()=>{},previewButton});
+  const controls=wrapper.children.find(n=>n.id==='equipment-controls'),at=id=>controls.children.find(n=>n.id===id);
+  const domain=at('equipment-domain'),filter=at('equipment-filter'),search=at('equipment-search'),clear=at('equipment-clear'),results=at('equipment-results');
+  const rows=catalog.querySelectorAll('[data-asset-id]'),visible=()=>rows.filter(n=>!n.hidden).map(n=>n.dataset.assetId),row=id=>rows.find(n=>n.dataset.assetId===id);
+  const change=(el,value,type='change')=>{el.value=value;el.dispatchEvent(new Event(type))};
+  assert.deepEqual(domain.children.map(n=>n.value),['all',...CATALOG_DOMAINS]);
+  assert.equal(domain.value,'all');assert.ok(clear.disabled);
+  for(const role of ['don','ally']){
+   for(const ep of EPISODES){
+    ui.setRole(role,ep.id);catalogToggle.click();
+    assert.equal(domain.value,'all');assert.equal(filter.value,'all');assert.equal(search.value,'');
+    assert.ok(clear.disabled);assert.equal(visible().length,58);
+    change(domain,'Medical');assert.deepEqual(visible(),['mender','triage']);assert.equal(results.textContent,'2 of 58 equipment entries');
+    change(filter,'prototype');assert.deepEqual(visible(),['triage']);
+    const preview=row('triage').children.find(n=>n.dataset.preview==='triage');preview.click();assert.equal(opened.at(-1),'triage');
+    assert.equal(row('triage').children.some(n=>n.dataset.equip||n.dataset.vehicle),false);
+    const before=closes;change(search,'absent','input');assert.ok(closes>before&&catalog.hidden&&!controls.hidden);
+    assert.match(results.textContent,/No equipment matches/);assert.ok(!clear.disabled);
+    clear.click();assert.ok(search.focused&&!catalog.hidden&&clear.disabled);
+    assert.equal(domain.value,'all');assert.equal(filter.value,'all');assert.equal(search.value,'');assert.equal(visible().length,58);
+    change(filter,'unmodeled');assert.equal(visible().length,8);assert.ok(visible().every(id=>!row(id).children.some(n=>n.dataset.preview||n.dataset.equip||n.dataset.vehicle)));
+    change(filter,'inspectable');assert.equal(visible().length,48);assert.ok(visible().every(id=>row(id).children.some(n=>n.dataset.preview)));
+    change(domain,'Sea');assert.ok(visible().includes('deepwatch'));
+    assert.match(row('deepwatch').children.find(n=>n.dataset.vehicle).href,new RegExp('role='+role+'&episode='+ep.id+'$'));
+   }
+  }
+  assert.equal(ui.selection('don'),'harbor');assert.equal(ui.selection('ally'),'mender');
+  deny=true;ui.setRole('don',9);change(select,'glyph');
+  assert.match(description.textContent,/local saving is unavailable/);
+  ui.setRole('ally',4);assert.match(description.textContent,/local saving is unavailable/);
+  assert.equal(select.value,'mender');ui.setRole('don',3);assert.equal(select.value,'glyph');assert.match(description.textContent,/local saving is unavailable/);
+  deny=false;change(select,'iris');assert.ok(!description.textContent.includes('local saving is unavailable'));ui.setRole('ally',2);
+  assert.ok(!description.textContent.includes('local saving is unavailable'));assert.equal(ui.selection('don'),'iris');
  }finally{if(previous===undefined)delete globalThis.document;else globalThis.document=previous}
 });

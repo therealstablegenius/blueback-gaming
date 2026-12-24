@@ -88,9 +88,19 @@ export const ARSENAL=Object.freeze([...connected,...FLEET.filter(c=>!catalogIds.
 const byId = new Map(ARSENAL.map(item=>[item.id,item]));
 export const UTILITY = Object.freeze(ARSENAL.filter(item=>item.ready==='utility'));
 export const itemFor = id => byId.get(id);
-// The readiness filter and all case-insensitive search words must match.
-export function catalogMatches(item,readiness='all',query=''){
- if(!item||(readiness!=='all'&&readiness!==item.ready))return false;
+// Vehicles use the actual fleet mesh; utilities and other designs use the
+// existing model registry. Keep preview labels and filter results in agreement.
+export const catalogCanInspect=(item,modelIds=[])=>!!item&&(item.ready==='vehicle'||modelIds.includes(item.id));
+export const CATALOG_DOMAINS=Object.freeze([...new Set(ARSENAL.map(item=>item.domain))].sort());
+// Readiness, exact domain and all case-insensitive search terms must match.
+// Inspection categories never imply equip, operation or simulation readiness.
+export function catalogMatches(item,readiness='all',query='',domain='all',modelIds=[]){
+ if(!item||(domain!=='all'&&domain!==item.domain))return false;
+ if(readiness==='inspectable'){
+  if(!catalogCanInspect(item,modelIds))return false;
+ }else if(readiness==='prototype'||readiness==='unmodeled'){
+  if(item.ready!=='concept'||catalogCanInspect(item,modelIds)!==(readiness==='prototype'))return false;
+ }else if(readiness!=='all'&&readiness!==item.ready)return false;
  const words=String(query).trim().toLowerCase().split(/\s+/).filter(Boolean);
  const text=[item.name,item.domain,item.description,item.silhouette,item.id].join(' ').toLowerCase();
  return words.every(word=>text.includes(word));
