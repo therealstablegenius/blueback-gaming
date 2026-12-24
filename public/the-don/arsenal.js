@@ -42,7 +42,7 @@ export const ARSENAL = Object.freeze([
   make('bluehaven','Bluehaven','Sea','Offshore support vessel.','aft work deck'),
   make('relay-tower','Relay Crown','Communications','Portable fictional relief-network repeater.','folding mast'),
   make('storybox','Storybox','Communications','Evidence and story playback terminal.','padded screen case'),
-  make('supply','Supply Loom','Logistics','Modular relief-supply crates.','interlocking teal cases'),
+  active('supply','Supply Loom','Logistics','Deliver an optional relief crate at the staging pad and evacuation gate for 75 points each. Follow the HUD guide; never advances mission objectives.','interlocking teal relief cases',2,10,'supply'),
   make('field-grid','Field Grid','Logistics','Portable fictional energy storage.','stackable power cells'),
   make('shelter','Shelter Arc','Engineering','Deployable aid structure.','ribbed pavilion'),
   make('lightbridge','Lightbridge','Engineering','Temporary traversal bridge for scripted fictional stages.','folding panel span'),
@@ -65,7 +65,23 @@ export function writeLoadout(storage,loadout) {
 }
 export function createInventory(mode,id) {
   const item=itemFor(validUtility(id)?id:defaultUtility(mode));
-  return {id:item.id,charges:item.charges,nextAt:0,effect:null,activatedAt:null};
+  return {id:item.id,charges:item.charges,nextAt:0,effect:null,activatedAt:null,...(item.effect==='supply'?{deliveries:[]}: {})};
+}
+// Two existing fictional arena landmarks, never geographic coordinates.
+const SUPPLY_SITES=Object.freeze([
+  Object.freeze({id:'staging',name:'Staging pad',x:0,z:31}),
+  Object.freeze({id:'evacuation',name:'Evacuation gate',x:0,z:-34})
+]);
+const SUPPLY_RANGE=5;
+function nextSupply(s){
+  if(s.inventory?.id!=='supply')return null;
+  const deliveries=s.inventory.deliveries;
+  const pending=SUPPLY_SITES.filter(site=>!deliveries.includes(site.id));
+  const site=pending.reduce((best,p)=>!best||distance(s.player,p)<distance(s.player,best)?p:best,null);
+  if(!site)return {delivered:deliveries.length,total:SUPPLY_SITES.length,target:null,inRange:false,range:null,direction:null};
+  const range=distance(s.player,site);
+  return {delivered:deliveries.length,total:SUPPLY_SITES.length,target:site.id,name:site.name,
+    inRange:range<=SUPPLY_RANGE,range:Math.ceil(range),direction:boundedDirection(s.player,site)};
 }
 const GLYPHS=Object.freeze(['Sun','Wave','Leaf']);
 const GLYPH_INTERVAL=1.5, GLYPH_WINDOW=21;
@@ -77,7 +93,7 @@ function glyphState(s) {
 }
 export function utilityStatus(s) {
   const inv=s.inventory;if(!inv)return null;
-  return {id:inv.id,charges:inv.charges,cooldown:Math.max(0,inv.nextAt-s.time),effect:inv.effect?.until>s.time?inv.effect.kind:null,glyph:glyphState(s)};
+  return {id:inv.id,charges:inv.charges,cooldown:Math.max(0,inv.nextAt-s.time),effect:inv.effect?.until>s.time?inv.effect.kind:null,glyph:glyphState(s),supply:nextSupply(s)};
 }
 const distance=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
 function objectivePoint(s) {
@@ -131,6 +147,11 @@ export function useUtility(s) {
     const offset=(s.episode.id+inv.charges)%GLYPHS.length;
     effect={kind:'glyph',started:s.time,until:s.time+GLYPH_WINDOW,offset,matched:0};
     message='Glyph Key: match the target when it appears on the dial.';
+  }else if(item.effect==='supply'){
+    const supply=nextSupply(s);
+    if(!supply?.inRange)return {ok:false,reason:supply?.name?'Supply Loom: move to '+supply.name+'.':'Both relief deliveries complete.'};
+    inv.deliveries.push(supply.target);s.score+=75;
+    message='Supply Loom: '+supply.name+' supplied · +75 points.';
   }else if(item.effect==='guide'){
     effect={kind:'guide',until:s.time+8};message='Lifeline Beacon: evacuation guide active.';
   }else return {ok:false,reason:'Utility not implemented.'};
@@ -138,6 +159,11 @@ export function useUtility(s) {
   return {ok:true,reason:message};
 }
 export function utilityGuide(s) {
+  const supply=nextSupply(s);
+  if(supply){
+    const progress='Relief deliveries '+supply.delivered+'/'+supply.total;
+    return supply.target?progress+' · '+supply.name+' · '+(supply.inRange?'In reach':supply.direction+' · '+supply.range+' arena units'):progress+' · Complete';
+  }
   const effect=s.inventory?.effect;
   if(!effect)return '';
   if(effect.kind==='glyph'){

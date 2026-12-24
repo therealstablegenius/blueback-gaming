@@ -39,10 +39,10 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
     if(status.textContent!==label)status.textContent=label;
     const text=utilityGuide(s);if(guide.textContent!==text)guide.textContent=text;
     const matching=!!u.glyph;
-    const actionLabel=matching?'Match glyph · V':'Utility · V';
+    const actionLabel=matching?'Match glyph · V':u.supply?'Deliver supplies · V':'Utility · V';
     if(action.textContent!==actionLabel)action.textContent=actionLabel;
-    action.setAttribute('aria-label',matching?'Match the displayed symbol when it equals the target':'Activate selected utility');
-    action.setAttribute('aria-disabled',String(!matching&&(!u.charges||cool>0)));
+    action.setAttribute('aria-label',matching?'Match the displayed symbol when it equals the target':u.supply?'Deliver relief supplies at the guided arena landmark':'Activate selected utility');
+    action.setAttribute('aria-disabled',String(!matching&&(!u.charges||cool>0||(!!u.supply&&!u.supply.inRange))));
   }
   function activate(s){
     const result=useUtility(s);onMessage(result.reason);update(s);return result;

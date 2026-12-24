@@ -4,7 +4,7 @@ import * as T from '../casino-floor/three.module.js';
 const palettes={
  iris:[0x3c5960,0x81e8ed],echo:[0x352b52,0xb58af2],whisper:[0x7d6b42,0xf2c46f],
  mender:[0xbfcfd0,0x78d3ad],harbor:[0x28575d,0x71e9e5],glimpse:[0x534840,0xffc974],
- glyph:[0xd5cbb2,0xffae69],lifeline:[0x3c5f4b,0x9be6aa],cairn:[0x5a665b,0xe1bc72],wren:[0x63766c,0x80e0c0],
+ glyph:[0xd5cbb2,0xffae69],supply:[0x39796e,0xe8cf88],lifeline:[0x3c5f4b,0x9be6aa],cairn:[0x5a665b,0xe1bc72],wren:[0x63766c,0x80e0c0],
  zephyr:[0x64737c,0x8dd9f1],silt:[0x536f72,0xffbd71],mosaic:[0x57605c,0x9be4ab]
 };
 export const MODEL_IDS=Object.freeze(Object.keys(palettes));
@@ -60,6 +60,22 @@ function utility(id,high,m){
      ring(g,edge,.43,.025,n,0,.45);
      for(let i=0;i<6;i++)b(g,dark,.045,.045,.075,Math.sin(i*Math.PI/3)*.46,.377,Math.cos(i*Math.PI/3)*.46,0,i*Math.PI/3);
    }
+ }else if(id==='supply'){
+   // Original interlocking relief cases. The animated seal is a decorative game light.
+   b(g,dark,1.16,.14,.78,0,.15);
+   b(g,shell,1.05,.53,.71,0,.49);
+   b(g,edge,1.12,.09,.76,0,.79);
+   b(g,shell,.88,.26,.6,0,.97);
+   b(g,dark,.73,.05,.46,0,1.125);
+   b(g,light,.29,.11,.035,0,.56,.367);
+   const seal=new T.Group();seal.position.set(0,1.145,0);g.add(seal);g.userData.supplySeal=seal;
+   c(seal,light,.1,.15,.09,high?16:6);
+   if(high){
+     for(const x of [-.39,.39])for(const z of [-.345,.345])b(g,edge,.12,.43,.065,x,.48,z);
+     for(const x of [-.53,.53])b(g,dark,.08,.14,.36,x,.65);
+     ring(seal,edge,.2,.028,n,0,.045);
+     for(const x of [-.21,.21])b(g,light,.08,.025,.18,x,1.12);
+   }
  }else if(id==='lifeline'){
    c(g,dark,.28,.43,.2,6,0,.13);c(g,shell,.22,.27,.54,n,0,.5);c(g,light,.26,.26,.28,n,0,.88);
    c(g,edge,.15,.29,.11,n,0,1.075);
@@ -106,6 +122,7 @@ export function animateAsset(model,time){
  for(const level of [model.userData.near,model.userData.far]){
    if(level.userData.rotor)level.userData.rotor.rotation.y=time*7;
    if(level.userData.glyphDial)level.userData.glyphDial.rotation.y=time*1.8;
+   if(level.userData.supplySeal){level.userData.supplySeal.position.y=1.145+.055*Math.sin(time*5);level.userData.supplySeal.rotation.y=time*2;}
  }
 }
 export function disposeAsset(model){

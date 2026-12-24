@@ -2,12 +2,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {ARSENAL,UTILITY,itemFor,readLoadout,writeLoadout,utilityStatus,useUtility,utilityGuide} from '../public/the-don/arsenal.js';
 import {EPISODES} from '../public/the-don/campaign.js';
-import {createRun,step,triggerShield} from '../public/the-don/game-core.js';
+import {createRun,step,triggerShield,START,EXIT} from '../public/the-don/game-core.js';
 test('catalog covers all twelve domains; identities unique, playable utilities have bounded charges and cooldowns',()=>{
   assert.equal(ARSENAL.length,42);
   assert.equal(new Set(ARSENAL.map(a=>a.id)).size,ARSENAL.length);
   for(const domain of ['Infantry','Protection','Reconnaissance','Espionage','Communications','Medical','Rescue','Land','Air','Sea','Engineering','Logistics'])assert.ok(ARSENAL.some(a=>a.domain===domain),domain);
-  assert.equal(UTILITY.length,8);
+  assert.equal(UTILITY.length,9);
   for(const a of UTILITY){assert.ok(a.charges>0&&a.charges<=3);assert.ok(a.cooldown>=8&&a.cooldown<=24);assert.equal(itemFor(a.id),a)}
   assert.equal(ARSENAL.filter(a=>a.ready==='baseline').length,2);
 });
@@ -80,4 +80,30 @@ test('Glyph Key rejects expiration and inactive mission and only spends a starti
  assert.equal(useUtility(s).ok,false);assert.equal(s.score,0);assert.equal(s.inventory.charges,1);
  s.time=24;assert.ok(useUtility(s).ok);assert.equal(s.inventory.charges,0);
  s.status='complete';s.time=25.5;assert.equal(useUtility(s).ok,false);assert.equal(s.score,0);
+});
+
+test('Supply Loom delivers at each existing arena landmark once across nine episodes and both roles',()=>{
+ for(const ep of EPISODES)for(const role of ['don','ally']){
+  const s=createRun(ep,role,'runner','supply'),base={progress:s.progress,extraction:s.extraction,shield:s.shield,hp:s.player.hp,beacon:s.beacon.hp,objects:JSON.stringify(s.objects)};
+  assert.deepEqual(utilityStatus(s).supply,{delivered:0,total:2,target:'staging',name:'Staging pad',inRange:true,range:0,direction:'here'});
+  assert.match(utilityGuide(s),/0\/2.*Staging pad.*In reach/);
+  assert.ok(useUtility(s).ok);assert.equal(s.score,75);assert.equal(s.inventory.charges,1);
+  assert.equal(utilityStatus(s).supply.target,'evacuation');assert.match(utilityGuide(s),/1\/2.*Evacuation gate/);
+  Object.assign(s.player,EXIT);assert.equal(useUtility(s).ok,false); // cooldown at a different landmark
+  s.time=10;Object.assign(s.player,START);assert.equal(useUtility(s).ok,false);
+  Object.assign(s.player,{x:EXIT.x+5.01,z:EXIT.z});assert.equal(useUtility(s).ok,false);assert.equal(s.inventory.charges,1);
+  Object.assign(s.player,{x:EXIT.x+5,z:EXIT.z});assert.ok(useUtility(s).ok);
+  assert.equal(s.score,150);assert.equal(s.inventory.charges,0);assert.equal(utilityStatus(s).supply.delivered,2);
+  assert.match(utilityGuide(s),/2\/2.*Complete/);s.time=100;assert.equal(useUtility(s).ok,false);
+  assert.deepEqual({progress:s.progress,extraction:s.extraction,shield:s.shield,hp:s.player.hp,beacon:s.beacon.hp,objects:JSON.stringify(s.objects)},base);
+ }
+});
+test('Supply Loom rejects distant or non-playing deliveries, supports either order, and resets on new runs',()=>{
+ const s=createRun(EPISODES[6],'ally','runner','supply');
+ Object.assign(s.player,{x:0,z:0});assert.equal(useUtility(s).ok,false);assert.equal(s.inventory.nextAt,0);assert.equal(s.inventory.charges,2);
+ Object.assign(s.player,EXIT);s.status='failed';assert.equal(useUtility(s).ok,false);s.status='playing';
+ assert.ok(useUtility(s).ok);assert.deepEqual(s.inventory.deliveries,['evacuation']);
+ s.status='paused';const frozen=utilityStatus(s);step(s,.08);assert.deepEqual(utilityStatus(s),frozen);
+ s.status='playing';s.time=10;Object.assign(s.player,START);assert.ok(useUtility(s).ok);assert.deepEqual(s.inventory.deliveries,['evacuation','staging']);
+ assert.equal(utilityStatus(createRun(EPISODES[6],'ally','runner','supply')).supply.delivered,0);
 });
