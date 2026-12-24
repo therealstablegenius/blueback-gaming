@@ -1,5 +1,6 @@
 // Local deterministic fictional character state. Not consciousness, real biography, or an AI service.
 // Campaign outcomes are independent of the existing score/unlock save and contain no user identities.
+import {jokeCandidates,calmForHumor,validMotif,debriefJoke} from './character-humor.js';
 export const MEMORY_KEY = 'bb-the-don-character-v1';
 const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
 const number = (n, fallback, min, max) => typeof n === 'number' && Number.isFinite(n) ? clamp(n, min, max) : fallback;
@@ -11,6 +12,7 @@ export function sanitizeMemory(value) {
     const e = value.episodes[id];
     if (e?.complete !== true) continue;
     result.episodes[id] = {complete:true, morale:Math.round(number(e.morale,60,0,100)), trust:Math.round(number(e.trust,50,0,100))};
+    const motif=validMotif(e.jokeMotif);if(motif)result.episodes[id].jokeMotif=motif;
   }
   return result;
 }
@@ -58,7 +60,9 @@ export function createCharacterSession(episode, mode, memory, completed = []) {
     goal:GOALS[episode.mode]||'Support the coalition', priorEpisodes,
     morale:last?.morale??60, trust:last?.trust??50,
     healed:false, progress:0, lastProgress:0, elapsed:0, nextAuto:9, nextTalk:0, lastUpdate:0,
-    counters:{}, lastLine:'', lastContext:null
+    counters:{}, lastLine:'', lastContext:null,
+    priorJokeMotifs:priorEpisodes.map(id=>validMotif(records[id]?.jokeMotif)).filter(Boolean),
+    jokeSeen:new Set(), jokeMotif:null, nextJoke:12, jokeCount:0, lastJokeId:null
   };
 }
 const dist = (s) => Math.hypot(s.player.x-s.ally.x,s.player.z-s.ally.z);
@@ -84,6 +88,18 @@ function context(c,s,manual) {
   if(c.morale<40)return 'low';
   if(c.trust>=65)return 'trust';
   return manual?'checkin':'chapter';
+}
+function maybeJoke(c,s,key) {
+  // Critical context always wins. There is no joke while hurt, separated, or finishing a mission.
+  if(!['checkin','chapter','trust'].includes(key)||s.time<c.nextJoke||!calmForHumor(s,c))return null;
+  const joke=jokeCandidates(c.episode,c.mode,c.priorJokeMotifs).find(j=>!c.jokeSeen.has(j.id));
+  if(!joke)return null;
+  c.jokeSeen.add(joke.id);c.jokeCount++;c.lastJokeId=joke.id;
+  c.jokeMotif=c.jokeMotif||joke.motif||null;
+  c.nextJoke=s.time+26;c.lastLine=joke.text;
+  c.lastContext=joke.callback?'humor-callback':'humor';
+  c.lastProgress=c.progress;
+  return c.speaker+': '+joke.text+' [fictional dialogue]';
 }
 function issue(c,key) {
   const lines=key==='chapter'?CHAPTER[c.episode]:LINES[key];
@@ -116,7 +132,14 @@ export function nextCharacterLine(c,s,{manual=false}={}) {
     if(s.time<c.nextAuto)return null;
     c.nextAuto=s.time+12;
   }
-  return issue(c,context(c,s,manual));
+  const key=context(c,s,manual);
+  return maybeJoke(c,s,key)||issue(c,key);
+}
+// A successful debrief offers a light moment even if no calm window occurred in the arena.
+export function completionBanter(c,s) {
+  if(!c||s.status!=='complete'||s.episode.id!==c.episode||Math.min(s.player.hp,s.ally.hp)<60||c.morale<45)return null;
+  const line=debriefJoke(c.episode,c.mode);
+  return line?c.speaker+': '+line+' [fictional dialogue]':null;
 }
 export function recordCompletion(memory,c,s) {
   const next=sanitizeMemory(memory);
@@ -124,11 +147,12 @@ export function recordCompletion(memory,c,s) {
   // One finalized outcome per episode. Replaying cannot farm campaign trust or rewrite later memories.
   if(!next.episodes[c.episode]){
     next.episodes[c.episode]={complete:true,morale:Math.round(clamp(c.morale,0,100)),trust:Math.round(clamp(c.trust,0,100))};
+    const motif=validMotif(c.jokeMotif);if(motif)next.episodes[c.episode].jokeMotif=motif;
   }
   return next;
 }
 export function characterSnapshot(c) {
-  return c?{speaker:c.speaker,goal:c.goal,morale:Math.round(c.morale),trust:Math.round(c.trust),priorEpisodes:[...c.priorEpisodes],lastContext:c.lastContext}:null;
+  return c?{speaker:c.speaker,goal:c.goal,morale:Math.round(c.morale),trust:Math.round(c.trust),priorEpisodes:[...c.priorEpisodes],lastContext:c.lastContext, jokeCount:c.jokeCount,lastJokeId:c.lastJokeId}:null;
 }
 
 // Archival records are displayed separately, never used as game dialogue or lip-sync.

@@ -26,6 +26,21 @@ with sync_playwright() as p:
         assert snap['rig']['player']['don']==(mode=='don') and snap['rig']['ally']['don']==(mode=='ally')
         expected='THE DON' if mode=='ally' else 'COALITION PARTNER'
         assert snap['character']['speaker']==expected, snap
+        # Browser-module fixture exercises a deterministic quiet moment without changing the real arena.
+        humor=pg.evaluate('''async mode => {
+          const {EPISODES}=await import('/the-don/campaign.js');
+          const {createRun}=await import('/the-don/game-core.js');
+          const {createCharacterSession,openingLine,nextCharacterLine,completionBanter}=await import('/the-don/character-runtime.js');
+          const {HUMOR_LINE_COUNT}=await import('/the-don/character-humor.js');
+          const ep=EPISODES[0],state=createRun(ep,mode),c=createCharacterSession(ep,mode,{version:1,episodes:{}});
+          openingLine(c,ep);state.time=12;state.drones=[];
+          const joke=nextCharacterLine(c,state,{manual:true}),context=c.lastContext;
+          state.status='complete';return {joke,context,debrief:completionBanter(c,state),count:HUMOR_LINE_COUNT};
+        }''',mode)
+        assert humor['count']==67 and humor['context']=='humor'
+        assert humor['joke'].startswith(expected+': ') and '[fictional dialogue]' in humor['joke']
+        assert humor['debrief'].startswith(expected+': ') and '[fictional dialogue]' in humor['debrief']
+        assert not pg.locator('#result-banter').is_visible()
         assert '[fictional dialogue]' in pg.locator('#caption').inner_text()
         if label=='mobile':
           assert pg.locator('#touch-interact').is_visible()
