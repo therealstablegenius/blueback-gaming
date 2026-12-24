@@ -124,5 +124,29 @@ In an identical controlled episode-one fixture after 32 simulation steps of 20 m
 
 Reproduce with `node --test the-don-tests/*.test.mjs` and `python the-don-tests/civilian-browser.py` against a locally served static build; set THE_DON_VIEWPORT and THE_DON_MODE per case, optionally CHROMIUM_EXECUTABLE and THE_DON_CONSTRAINED_BROWSER=1. The harness caps frame scheduling on constrained software renderers; this is not a performance benchmark. Full live evacuation to the result panel, full nine-episode browser playthrough, physical devices, recorded dialogue/lip-sync and production build/deployment remain unverified. Next priority is a higher-detail original deformable Don head, skin and clothing rather than further static mesh scaling.
 
+## Continuous facial skin deformation — 2026-12-24
+
+The previous silent expression system moved isolated brows, eyelids and lips while the underlying head remained rigid. The Don and coalition partner now use an original 1,617-vertex head surface (previously 825 vertices) with four continuous position-and-normal morph targets: warmth (cheek lift), concern, resolve (brow and chin tension), and attention. Each target is blended at the existing facial-expression rate; injury retains priority, the listener stays neutral and the previous facial-feature transforms are preserved. Rear head and neck vertices are pinned. Civilians retain their original 825-vertex non-morphing head to limit render cost. No additional mesh draw calls, external likeness assets, voice audio, music, mission changes or changes to other games were introduced. This is still stylized procedural geometry, not a scan, photorealistic likeness, weighted facial skeleton or speech-driven lip sync.
+
+Measured maximum local head-surface vertex displacement for The Don at full expression weight, using the same role and fixture on parent commit 29a6c63 and this revision (feature transforms excluded):
+
+| Fictional context | Parent head surface | New head surface | Vertices moving > .005 local units |
+|---|---:|---:|---:|
+| Humor | .00000 | .02349 | 70 |
+| Wounded | .00000 | .01399 | 68 |
+| Opening | .00000 | .00994 | 35 |
+| Check-in | .00000 | .01282 | 34 |
+
+**Actual evidence:** 33/33 Node regression groups passed (31 prior + two surface-specific groups). Both hero meshes have four named position and normal targets, finite normals, unchanged rear vertices, smooth transition, injury override and return to neutral; the civilian budget and actor world coordinates remain unchanged. JavaScript syntax and the Python harness compilation passed. Four actual local Chromium 158.0.8127.0 software-WebGL browser sessions passed with pinned Three.js r170 and branch-pinned shared input at 1366×768 desktop and 390×844 touch-emulated mobile, in both roles. The opening caption transitioned into a manual keyboard E or touch check-in, paused character inspection, and return to neutral after resuming. The listener had zero surface weights; inspection preserved player/ally state, progress and score. No uncaught page or WebGL shader errors in the successful sessions.
+
+| Viewport / role | Resolve opening weight | Attention check-in weight | Attention after resume |
+|---|---:|---:|---:|
+| desktop / alongside | .7246 | .7249 | .0091 |
+| desktop / as Don | .7246 | .7405 | .0080 |
+| mobile / alongside | .8021 | .7835 | .0090 |
+| mobile / as Don | .7075 | .7410 | .0075 |
+
+Run `node --test the-don-tests/*.test.mjs` and `python the-don-tests/skin-morph-browser.py` against the locally served static build using THE_DON_VIEWPORT / THE_DON_MODE per case, optionally CHROMIUM_EXECUTABLE and THE_DON_CONSTRAINED_BROWSER=1. An initial browser attempt could not connect to a server in a separate command session; all four retries succeeded with server and browser in the same session. The harness uses low-quality mode and capped scheduling on the constrained renderer; this is not a GPU/frame-rate benchmark. The four cases do not complete full chapters or test physical devices/controllers. No recorded speech/lip-sync, real-device profiling, production build or deployment was performed. Next priority: cohesive skin/feature transitions and clothed deformation with an approved higher-detail original reference workflow; verify hand and cloth motion and physical mobile performance before a release.
+
 ## Credits and boundaries
 Original Howard Rice Media / Blueback Gaming story and implementation. See campaign.js for factual biographical source links and separately labeled fictional dialogue. The titular public figure is not represented as actually having served in this fictional conflict. Enemies are machines in imaginary arenas. Existing games, backend and payment systems remain untouched.

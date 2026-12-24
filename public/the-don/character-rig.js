@@ -8,8 +8,13 @@ const ell=(parent,m,x,y,z,a,b,c,segments=16)=>{const o=mesh(parent,new T.SphereG
 const block=(parent,m,x,y,z,a,b,c)=>mesh(parent,new T.BoxGeometry(a,b,c),m,x,y,z);
 const taper=(parent,m,x,y,z,top,bottom,h)=>mesh(parent,new T.CylinderGeometry(top,bottom,h,12),m,x,y,z);
 function curve(parent,m,points,r){return mesh(parent,new T.TubeGeometry(new T.CatmullRomCurve3(points.map(v=>new T.Vector3(...v))),12,r,6,false),m)}
-function sculptHead(parent,skin,don){
-  const geo=new T.SphereGeometry(1,32,24),p=geo.attributes.position;
+// Localized continuous surface poses complement the existing feature transforms.
+const SKIN_POSES=Object.freeze(['warm','concern','resolve','attention']);
+const bump=(x,y,cx,cy,rx,ry)=>Math.exp(-(((x-cx)/rx)**2+((y-cy)/ry)**2));
+function sculptHead(parent,skin,don,civilian){
+  // Keep the many civilians on the original mesh budget; the two hero rigs
+  // get enough topology to support continuous cheek, brow and chin deformation.
+  const geo=new T.SphereGeometry(1,civilian?32:48,civilian?24:32),p=geo.attributes.position;
   for(let i=0;i<p.count;i++){
     const x=p.getX(i),y=p.getY(i),z=p.getZ(i);
     // Fuller lower cheeks, a narrower temple, and a flattened chin; original stylized anatomy.
@@ -18,7 +23,38 @@ function sculptHead(parent,skin,don){
     const chin=Math.max(-.94,y);
     p.setXYZ(i,x*.275*cheek*jaw,chin*.34,z*.247*(1+.045*Math.max(0,-y)));
   }
-  geo.computeVertexNormals();return mesh(parent,geo,skin,0,.02,0);
+  geo.computeVertexNormals();
+  if(!civilian){
+    geo.morphAttributes.position=[];geo.morphAttributes.normal=[];
+    for(const name of SKIN_POSES){
+      // Absolute morphs keep the base surface and normals immutable. The back
+      // and neck are pinned; only the anterior face is allowed to deform.
+      const target=new T.BufferGeometry(),v=p.clone();
+      target.setIndex(geo.index);target.setAttribute('position',v);
+      for(let i=0;i<v.count;i++){
+        const x=p.getX(i),y=p.getY(i),z=p.getZ(i);
+        const front=Math.max(0,Math.min(1,(z-.075)/.115))**2;
+        const cheek=bump(Math.abs(x),y,.155,-.025,.082,.104)*front;
+        const brow=bump(Math.abs(x),y,.100,.135,.085,.063)*front;
+        const chin=bump(x,y,0,-.228,.13,.069)*front;
+        const side=Math.sign(x);
+        let dx=0,dy=0,dz=0;
+        if(name==='warm'){dx=side*.008*cheek;dy=.019*cheek+.003*brow;dz=.012*cheek;}
+        if(name==='concern'){dy=-.010*cheek+.014*brow;dz=-.007*cheek+.005*brow;}
+        if(name==='resolve'){dx=-side*.005*cheek;dy=-.010*brow+.006*chin;dz=.006*chin;}
+        if(name==='attention'){dy=.012*brow+.004*cheek;dz=.004*brow;}
+        v.setXYZ(i,x+dx,y+dy,z+dz);
+      }
+      target.computeVertexNormals();
+      v.name=name;
+      const n=target.attributes.normal;n.name=name;
+      geo.morphAttributes.position.push(v);geo.morphAttributes.normal.push(n);
+    }
+    // The deformation extents are bounded by the morph target AABB. Three
+    // includes all four absolute pose bounds in its culling volume.
+    geo.computeBoundingBox();geo.computeBoundingSphere();
+  }
+  return mesh(parent,geo,skin,0,.02,0);
 }
 export function buildCharacterRig(don=false,civilian=false){
   const root=new T.Group(),body=group(root),chest=group(body,0,1.0,0);
@@ -41,7 +77,7 @@ export function buildCharacterRig(don=false,civilian=false){
     const blade=taper(chest,tie,0,.48,.266,.043,.068,.39);blade.scale.z=.29;
   }
   const head=group(chest,0,1.10,0);head.scale.set(.60,.58,.60);
-  sculptHead(head,skin,don);
+  const headSkin=sculptHead(head,skin,don,civilian);
   for(const side of [-1,1]){ell(head,skin,side*.266,-.004,-.015,.064,.093,.046);ell(head,skinShadow,side*.281,-.004,.015,.026,.052,.018);}
   // Sculpted nose bridge, tip and nasolabial marks with individual facial transform controls.
   const bridge=ell(head,skin,0,.047,.239,.055,.112,.057);bridge.rotation.x=-.15;
@@ -104,7 +140,7 @@ export function buildCharacterRig(don=false,civilian=false){
     block(tool,mat(0x343e40,.38,.65),0,0,.12,.16,.17,.46);
     block(tool,new T.MeshStandardMaterial({color:0x6bdde6,emissive:0x3baabb,emissiveIntensity:1}),0,0,.36,.08,.08,.06);
   }
-  root.userData={don,civilian,body,chest,head,eyes,brows,jaw,mouth,upperLip,lowerLip,corners,expression:{...MOODS.neutral},mood:'neutral',legs,arms,phase:0,clock:0,pace:0,hurt:0,placed:false,lastX:0,lastZ:0};
+  root.userData={don,civilian,body,chest,head,headSkin,eyes,brows,jaw,mouth,upperLip,lowerLip,corners,expression:{...MOODS.neutral},mood:'neutral',legs,arms,phase:0,clock:0,pace:0,hurt:0,placed:false,lastX:0,lastZ:0};
   return root;
 }
 // Authored silent expressions for fictional dialogue, not voice imitation or measured lip-sync.
@@ -140,6 +176,11 @@ export function updateCharacterRig(root,p,dt,instant=false,checkIn=null,dialogue
   u.mood=p.hp<35?'concern':dialogueMood(dialogueContext);
   const faceTarget=MOODS[u.mood],face=u.expression;
   for(const k of Object.keys(face))face[k]=instant?faceTarget[k]:smooth(face[k],faceTarget[k],dt,9);
+  const skinWeights=u.headSkin.morphTargetInfluences;
+  if(skinWeights)for(let i=0;i<SKIN_POSES.length;i++){
+    const target=SKIN_POSES[i]===u.mood?1:0;
+    skinWeights[i]=instant?target:smooth(skinWeights[i],target,dt,9);
+  }
   const anticipate=checkIn?Math.max(-.52,Math.min(.52,delta))*(1-u.pace):0;
   const nodProgress=checkIn?Math.max(0,Math.min(1,(checkIn.elapsed-.25)/.65)):0;
   const nod=Math.sin(Math.PI*nodProgress)*.18*(1-u.pace);
@@ -176,6 +217,6 @@ export function updateCharacterRig(root,p,dt,instant=false,checkIn=null,dialogue
 }
 export function rigSnapshot(root){
   const u=root.userData;
-  return {don:u.don,pace:+u.pace.toFixed(3),heading:+root.rotation.y.toFixed(3),hips:u.legs.map(l=>+l.hip.rotation.x.toFixed(3)),knees:u.legs.map(l=>+l.knee.rotation.x.toFixed(3)),elbows:u.arms.map(a=>+a.elbow.rotation.x.toFixed(3)),blink:+u.eyes[0].opening.scale.y.toFixed(3),hurt:+u.hurt.toFixed(3),checkIn:!!u.checkIn,mood:u.mood,expression:{browY:+u.brows[0].position.y.toFixed(4),browTilt:+u.brows[0].rotation.z.toFixed(4),mouthWidth:+u.upperLip.scale.x.toFixed(4),cornerY:+u.corners[0].position.y.toFixed(4)},headPitch:+u.head.rotation.x.toFixed(3)};
+  return {don:u.don,pace:+u.pace.toFixed(3),heading:+root.rotation.y.toFixed(3),hips:u.legs.map(l=>+l.hip.rotation.x.toFixed(3)),knees:u.legs.map(l=>+l.knee.rotation.x.toFixed(3)),elbows:u.arms.map(a=>+a.elbow.rotation.x.toFixed(3)),blink:+u.eyes[0].opening.scale.y.toFixed(3),hurt:+u.hurt.toFixed(3),checkIn:!!u.checkIn,mood:u.mood,skinPose:u.headSkin.morphTargetInfluences?Object.fromEntries(SKIN_POSES.map((name,i)=>[name,+u.headSkin.morphTargetInfluences[i].toFixed(4)])):null,expression:{browY:+u.brows[0].position.y.toFixed(4),browTilt:+u.brows[0].rotation.z.toFixed(4),mouthWidth:+u.upperLip.scale.x.toFixed(4),cornerY:+u.corners[0].position.y.toFixed(4)},headPitch:+u.head.rotation.x.toFixed(3)};
 }
 
