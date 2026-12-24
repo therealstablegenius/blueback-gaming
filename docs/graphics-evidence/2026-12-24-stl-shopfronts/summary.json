@@ -1,0 +1,191 @@
+[
+  {
+    "profile": "desktop",
+    "pose": "near",
+    "buffer": [
+      640,
+      480
+    ],
+    "drawCalls": [
+      37,
+      32
+    ],
+    "triangles": [
+      15542,
+      15974
+    ],
+    "medianRenderReadbackMs": [
+      112.2,
+      129.4
+    ],
+    "jpegByteIdentical": false
+  },
+  {
+    "profile": "desktop",
+    "pose": "street",
+    "buffer": [
+      640,
+      480
+    ],
+    "drawCalls": [
+      149,
+      120
+    ],
+    "triangles": [
+      16376,
+      17720
+    ],
+    "medianRenderReadbackMs": [
+      151.1,
+      144.6
+    ],
+    "jpegByteIdentical": false
+  },
+  {
+    "profile": "desktop",
+    "pose": "far",
+    "buffer": [
+      640,
+      480
+    ],
+    "drawCalls": [
+      48,
+      35
+    ],
+    "triangles": [
+      15564,
+      16572
+    ],
+    "medianRenderReadbackMs": [
+      116.25,
+      104.7
+    ],
+    "jpegByteIdentical": false
+  },
+  {
+    "profile": "mobile",
+    "pose": "near",
+    "buffer": [
+      390,
+      520
+    ],
+    "drawCalls": [
+      13,
+      13
+    ],
+    "triangles": [
+      15254,
+      15254
+    ],
+    "medianRenderReadbackMs": [
+      65.15,
+      58.6
+    ],
+    "jpegByteIdentical": true
+  },
+  {
+    "profile": "mobile",
+    "pose": "street",
+    "buffer": [
+      390,
+      520
+    ],
+    "drawCalls": [
+      147,
+      147
+    ],
+    "triangles": [
+      16352,
+      16352
+    ],
+    "medianRenderReadbackMs": [
+      86.3,
+      70.75
+    ],
+    "jpegByteIdentical": true
+  },
+  {
+    "profile": "mobile",
+    "pose": "far",
+    "buffer": [
+      390,
+      520
+    ],
+    "drawCalls": [
+      47,
+      47
+    ],
+    "triangles": [
+      15552,
+      15552
+    ],
+    "medianRenderReadbackMs": [
+      42.5,
+      47.0
+    ],
+    "jpegByteIdentical": true
+  },
+  {
+    "profile": "low",
+    "pose": "near",
+    "buffer": [
+      640,
+      480
+    ],
+    "drawCalls": [
+      37,
+      37
+    ],
+    "triangles": [
+      15542,
+      15542
+    ],
+    "medianRenderReadbackMs": [
+      80.9,
+      73.2
+    ],
+    "jpegByteIdentical": true
+  },
+  {
+    "profile": "low",
+    "pose": "street",
+    "buffer": [
+      640,
+      480
+    ],
+    "drawCalls": [
+      149,
+      149
+    ],
+    "triangles": [
+      16376,
+      16376
+    ],
+    "medianRenderReadbackMs": [
+      71.05,
+      65.9
+    ],
+    "jpegByteIdentical": true
+  },
+  {
+    "profile": "low",
+    "pose": "far",
+    "buffer": [
+      640,
+      480
+    ],
+    "drawCalls": [
+      48,
+      48
+    ],
+    "triangles": [
+      15564,
+      15564
+    ],
+    "medianRenderReadbackMs": [
+      67.85,
+      67.0
+    ],
+    "jpegByteIdentical": true
+  }
+]

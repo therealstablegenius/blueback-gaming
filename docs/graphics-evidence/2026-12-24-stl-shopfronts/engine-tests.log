@@ -1,0 +1,15 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> axiom-vlt@4.0.0 test:engine
+> node --test tests/engine/*.test.mjs
+
+✔ both bundles import the shared three build and carry the same API (47.611085ms)
+✔ the KTX2 worker has no dynamic code and gets the WASM-only policy of the chess worker (0.465233ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1985.316471
