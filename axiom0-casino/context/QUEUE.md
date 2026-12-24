@@ -9,12 +9,10 @@ One at a time, top to bottom. Finish, test, push and check each one live before 
 5. DONE Dec 23: Night 5: Water Main
 5b. **Every game narrated, with feeling** (Howard, Dec 23: "all the written parts shoulld be spoken with ferver", "all games get the smae treatment every game should be narrated with feeling emotion and ferver"). Everything a player reads gets a recorded voice: story, signs, goals, choices, warnings, endings. Recorded with `fire` in `deploy/tour-voice.py` (the pitch climbs and falls further, strong words lean). The rule for anything new, too. Never his cloned voice. Order:
    - [x] Show Me the Dark, nights 1 to 5 (`stl-nights.js`, `SHOUTS`, `heavell.js`)
-   - [ ] HEAVELL, Infinite Queen, Badly Broken: have recordings; re-record with fire, add the parts still only written
-   - [ ] Black Salt 1 to 3, Ales Circle: none yet
-   - [ ] Paseo, She Devil, Prospect, The Last Exit, Killa City, Heist, I-70, Start Yo Diesel, River Run, drag racing: scripted text on cards
-   - [ ] Truth Ave (all cities), KC in 3D and its history tour, Estates, Show-Me Bullet
-   - [ ] the rest: Dungeon, caves, Ozark dive, sunken town, underground, prison, werewolf, courtroom, crossing, paramotor, mall, tables and cabinets
-6. Night 6: Condemned
+   - [x] HEAVELL, Infinite Queen, Badly Broken: recorded again with fire; HEAVELL also speaks its goals, signs, choices and ledger
+   - [x] Every other game: the narrator (`floor/narrator.js`, on every page by `addNarrator`) reads any line on the screen that has a recording, and gives the recorded voice to a game that asks the browser to talk. Lines come from the games' own source (`deploy/narrate-lines.mjs`), the **Voice worker** on GitHub records new or changed ones nightly, or push to the branch `voices` to record before going live
+   - [ ] Lines built from numbers or names as you play (Truth radio, diesel turns, patrons Underground) still use the browser's voice or stay text; the bullet train's 1,865 questions still use the browser's voice
+6. DONE Dec 23: Night 6: Condemned
 7. Night 7: Nobody's Home
 8. Night 8: Paid in Full
 9. Dec 24 to 28, overnight: Show Me the Dark, seasons 2 to 6, eight a night (`stl-nights.md`)

@@ -8,3 +8,4 @@
 #cap[data-who="Intake"] { color: #a8d4ff; } #cap[data-who="Stranger"] { color: #ffd9a8; }
 #cap[data-who="Tap"] { color: #9fe8d8; font-style: italic; }
 #cap[data-who="Wall"] { color: #f3e3c4; font-style: italic; }
+#cap[data-who="House"] { color: #ffd0a0; } #cap[data-who="Neighbor"], #cap[data-who="Foreman"] { color: #e8d8b8; }
