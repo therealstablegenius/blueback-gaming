@@ -223,6 +223,63 @@ export function createCaveScenery(color){
  return root;
 }
 
+// Open environments use the same static placements as the original route.
+// Small adjacent chunks preserve coarse frustum culling (unlike one route-wide batch).
+export function createOpenScenery(kind){
+ const root=new T.Group(),sub=kind==='sub',surf=kind==='surface',ground=kind==='ground';
+ if(kind==='land')return root;
+ const transform=new T.Object3D();
+ const batch=(name,geo,material,items)=>{
+  if(!items.length)return;
+  const mesh=new T.InstancedMesh(geo,material,items.length);mesh.name=name;
+  for(let i=0;i<items.length;i++){
+   const [x,y,z,sx,sy,sz]=items[i];
+   transform.position.set(x,y,z);transform.scale.set(sx,sy,sz);transform.updateMatrix();mesh.setMatrixAt(i,transform.matrix);
+  }
+  mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingBox();mesh.computeBoundingSphere();root.add(mesh);
+ };
+ if(sub){
+  const sphere=new T.SphereGeometry(1,12,8),reef=mat(0x557b75,.84),light=mat(0x99dcea,.6,.1,0x71b7ca);
+  for(let start=0;start<40;start+=10){
+   const rocks=[],markers=[];
+   for(let i=start;i<start+10;i++){
+    const x=((i*47)%220)-110,z=-18-i*16;
+    rocks.push([x,-59,z,5+(i%6),4+i%5,6]);
+    if(i%3===0)markers.push([x,-49-i%7,z,.5,.5,.5]);
+   }
+   batch('reef-'+start,sphere,reef,rocks);batch('reef-light-'+start,sphere,light,markers);
+  }
+ }else{
+  const cone=new T.ConeGeometry(1,1,7),terrain=mat(surf?0x7e9277:0x968b71,.95);
+  for(let start=0;start<30;start+=10){
+   const hills=[];
+   for(let i=start;i<start+10;i++){
+    const x=(i%2?1:-1)*(125+(i*37)%160),z=-i*29,h=surf?8+i%5:15+(i*13)%45,r=18+(i%6)*4;
+    hills.push([x,h*.5,z,r,h,r]);
+   }
+   batch('hills-'+start,cone,terrain,hills);
+  }
+  if(!surf&&!ground){
+   const sphere=new T.SphereGeometry(1,12,8),cloud=mat(0xe0eef0,.9);
+   for(let start=0;start<16;start+=8){
+    const clouds=[];
+    for(let i=start;i<start+8;i++)clouds.push([((i*47)%320)-160,104+((i*17)%35),-i*39-35,14+(i%4)*6,4,8]);
+    batch('clouds-'+start,sphere,cloud,clouds);
+   }
+  }
+  if(surf){
+   const cube=new T.BoxGeometry(1,1,1),wake=mat(0x8abbbd,.55);
+   for(let start=0;start<26;start+=9){
+    const ripples=[];
+    for(let i=start;i<Math.min(start+9,26);i++)ripples.push([(i*23)%140-70,.01,-i*25,12,.04,.2]);
+    batch('ripples-'+start,cube,wake,ripples);
+   }
+  }
+ }
+ root.userData.stats={instances:root.children.reduce((sum,m)=>sum+m.count,0),batches:root.children.length};
+ return root;
+}
+
 function dispose(root){const gs=new Set(),ms=new Set();root.traverse(o=>{if(o.isInstancedMesh)o.dispose();if(o.geometry)gs.add(o.geometry);if(o.material)for(const m of (Array.isArray(o.material)?o.material:[o.material]))ms.add(m)});gs.forEach(g=>g.dispose());ms.forEach(m=>m.dispose());root.clear()}
 export class MobilityRenderer{
  constructor(host,quality='auto'){
@@ -246,16 +303,11 @@ export class MobilityRenderer{
    const ring=loop(this.root,s.support?gateMat.clone():gateMat,g.x,g.y,g.z,g.r,cave?.7:.52);this.gateMeshes.push(ring)
   }
   if(s.support)gateMat.dispose();
-  this.caveScenery=null;
+  this.caveScenery=null;this.openScenery=null;
   if(cave){
     this.caveScenery=createCaveScenery(s.cave.color);this.root.add(this.caveScenery);
-  }else if(sub){
-    const reef=mat(0x557b75,.84),light=mat(0x99dcea,.6,.1,0x71b7ca);
-    for(let i=0;i<40;i++){const x=((i*47)%220)-110,z=-18-i*16;oval(this.root,reef,x,-59,z,5+(i%6),4+i%5,6);if(i%3===0)oval(this.root,light,x,-49-i%7,z,0.5,0.5,0.5)}
   }else{
-    const terrain=mat(surf?0x7e9277:0x968b71,.95),cloud=mat(0xe0eef0,.9);
-    for(let i=0;i<30;i++){const x=(i%2?1:-1)*(125+(i*37)%160),z=-i*29;const h=surf?8+i%5:15+(i*13)%45;part(this.root,new T.ConeGeometry(18+(i%6)*4,h,7),terrain,x,h*.5,z);}
-    if(!surf&&!groundRoute)for(let i=0;i<16;i++){const x=((i*47)%320)-160;oval(this.root,cloud,x,104+((i*17)%35),-i*39-35,14+(i%4)*6,4,8)}
+    this.openScenery=createOpenScenery(s.craft.kind);this.root.add(this.openScenery);
     if(groundRoute){
      // Generic relief corridor. No actual map or facility geometry; no traffic obstacles.
      const lane=mat(0x625d50,.94,.02),edge=mat(0xd6c58c,.8,.03);
@@ -264,7 +316,6 @@ export class MobilityRenderer{
      for(let i=0;i<24;i++)for(const j of [0,1]){m.makeTranslation(j?77:-77,-.18,-i*25);placements.setMatrixAt(i*2+j,m)}
      placements.instanceMatrix.needsUpdate=true;placements.computeBoundingSphere();this.root.add(placements);
     }
-    if(surf){const wake=mat(0x8abbbd,.55);for(let i=0;i<26;i++)box(this.root,wake,(i*23)%140-70,.01,-i*25,12,.04,.2)}
   }
   this.player=createVehicleLOD(s.craft);this.wing=createVehicleLOD(s.craft);this.root.add(this.player,this.wing);
   const frame=mat(0x222e33,.55,.3),trim=mat(s.craft.paint,.55,.38),screen=mat(0x65bdb2,.45,.15,0x25967c);
@@ -298,7 +349,7 @@ export class MobilityRenderer{
  }
  telemetry(){
   const describe=o=>({level:o.userData.level,visible:o.visible,...o.userData.budgets[o.userData.level]});
-  return {quality:this.quality.preference,tier:this.quality.tier,pixelRatio:this.renderer.getPixelRatio(),player:describe(this.player),partner:describe(this.wing),sceneTriangles:this.renderer.info.render.triangles,drawCalls:this.renderer.info.render.calls,caveScenery:this.caveScenery?{...this.caveScenery.userData.stats}:null};
+  return {quality:this.quality.preference,tier:this.quality.tier,pixelRatio:this.renderer.getPixelRatio(),player:describe(this.player),partner:describe(this.wing),sceneTriangles:this.renderer.info.render.triangles,drawCalls:this.renderer.info.render.calls,caveScenery:this.caveScenery?{...this.caveScenery.userData.stats}:null,openScenery:this.openScenery?{...this.openScenery.userData.stats}:null};
  }
  close(){this.observer.disconnect();dispose(this.root);dispose(this.station);this.renderer.dispose();this.renderer.forceContextLoss();this.renderer.domElement.remove()}
 }
