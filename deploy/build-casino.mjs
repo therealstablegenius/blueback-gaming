@@ -1,6 +1,7 @@
 import {stamp} from './stamp.mjs';
 import {writePolicies} from './policies.mjs';
 import {buildEngine} from './build-engine.mjs';
+import {buildDonAssets} from './build-don-assets.mjs';
 import {writeStorePages} from './store-pages.mjs';
 import {buildSync} from 'esbuild';
 import {readdirSync,cpSync,existsSync,mkdirSync,readFileSync,rmSync,statSync,writeFileSync} from 'node:fs';
@@ -100,6 +101,7 @@ export function buildCasino(out=join(repo,'dist-casino')) {
   const postfx=join(target,'postfx.js'),fx=readFileSync(postfx,'utf8').replace(/from\s*"three"/g,'from"./three.module.js"');
   if(/from\s*"three"/.test(fx)||!fx.includes('./three.module.js'))throw Error('postfx.js must import the shared three.module.js');
   writeFileSync(postfx,fx);
+  buildDonAssets(repo,out); // THE DON's optional local Draco/KTX2 pipeline
   buildEngine(repo,target); // AXIOM pipeline modules from engine/axiom (opt-in)
   // The Pinnacle Game: chess.js rules, Stockfish 19 (GPL-3.0) and the Sovereign core.
   buildSync({entryPoints:[join(floor,'chess-rules-src.js')],bundle:true,minify:true,format:'esm',target:'es2020',outfile:join(target,'chess-rules.js'),logLevel:'error'});
