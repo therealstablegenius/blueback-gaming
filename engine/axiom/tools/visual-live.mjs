@@ -10,6 +10,7 @@ import assert from 'node:assert/strict';
 import { chromium } from 'playwright';
 import pixelmatch from 'pixelmatch';
 import { PNG } from 'pngjs';
+import { runProspectPaintProbe } from './prospect-paint-probe.mjs';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { localServer, openStore } from '../../../local.mjs';
@@ -153,6 +154,10 @@ try {
     } catch (error) {
       failed++; console.error('FAIL', id, error.message);
     }
+  }
+  if (!only || 'prospect'.startsWith(only)) {
+    try { await runProspectPaintProbe({ browser, origin, determinism, results, repo, until }); }
+    catch (error) { failed++; console.error('FAIL prospect', error.stack || error.message); }
   }
 } finally { await browser.close(); server.closeAllConnections?.(); server.close(); }
 process.exit(failed ? 1 : 0);
