@@ -1,6 +1,6 @@
 const $=id=>document.getElementById(id);
 const el=(tag,text)=>{const node=document.createElement(tag);if(text!==undefined)node.textContent=text;return node;};
-const state={queue:null,offset:0,monitor:true,kind:'request',loading:false,reviewing:false,adminKey:'',previewUrl:null};
+const state={queue:null,offset:0,monitor:true,kind:'request',loading:false,reviewing:false,adminKey:''};
 const displayTime=()=>Math.floor(Date.now()/1000)+state.offset;
 async function api(path,options={}){
   const res=await fetch(path,{...options,cache:'no-store',credentials:'same-origin'});
@@ -55,7 +55,32 @@ try{
     if(!groups.has(group))groups.set(group,[]);
     groups.get(group).push(entry.name);
   }
-  for(const [name,names] of groups){const section=el('section'),ul=el('ul');ul.className='artists';section.append(el('h3',name),ul);for(const a of names)ul.append(el('li',a));root.append(section);}
+  let favorites=new Set(),favoritesOnly=false;
+  try{const saved=JSON.parse(localStorage.getItem('mandingo-wave-favorites')||'[]');if(Array.isArray(saved))favorites=new Set(saved.filter(x=>typeof x==='string').slice(0,1000));}catch{}
+  const results=[];
+  for(const [name,names] of groups){
+    const section=el('section'),ul=el('ul');ul.className='artists';section.append(el('h3',name),ul);
+    for(const artist of names){
+      const li=el('li'),button=el('button',favorites.has(artist)?'★':'☆');button.type='button';button.className='favorite-star';button.setAttribute('aria-label','Favorite '+artist);button.setAttribute('aria-pressed',String(favorites.has(artist)));
+      button.addEventListener('click',()=>{
+        if(favorites.has(artist))favorites.delete(artist);else favorites.add(artist);
+        button.textContent=favorites.has(artist)?'★':'☆';button.setAttribute('aria-pressed',String(favorites.has(artist)));
+        try{localStorage.setItem('mandingo-wave-favorites',JSON.stringify([...favorites]));}catch{}
+        filterArtists();
+      });
+      li.append(el('span',artist),button);ul.append(li);results.push({li,artist,group:name,section});
+    }
+    root.append(section);
+  }
+  function filterArtists(){
+    const query=$('artist-search').value.trim().toLowerCase();let count=0;
+    for(const item of results){const show=(!favoritesOnly||favorites.has(item.artist))&&(!query||(item.artist+' '+item.group).toLowerCase().includes(query));item.li.hidden=!show;if(show)count++;}
+    for(const section of root.children)section.hidden=!Array.from(section.querySelectorAll('li')).some(li=>!li.hidden);
+    $('artist-match-count').textContent=count+' artist entries shown';
+  }
+  $('artist-search').addEventListener('input',filterArtists);
+  $('favorites-only').addEventListener('click',()=>{favoritesOnly=!favoritesOnly;$('favorites-only').setAttribute('aria-pressed',String(favoritesOnly));$('favorites-only').textContent=favoritesOnly?'Show all artists':'Show favorites';filterArtists();});
+  filterArtists();
   $('lineup-count').textContent=(STATION_ARTIST_NAMES.length+FEATURED_ARTIST_LINKS.length)+' ENTRIES';
 }catch{$('scheduled-artist').textContent='Schedule unavailable';$('lineup-content').textContent='Lineup is temporarily unavailable.';}
 let slot=null,scheduledName='Schedule unavailable';
@@ -97,17 +122,6 @@ $('submit-form').addEventListener('submit',async e=>{
     await refresh();
   }catch(e){$('submit-status').textContent=e.message;}finally{$('send').disabled=false;}
 });
-function clearPreview(){
-  $('preview').pause();$('preview').removeAttribute('src');$('preview').load();$('preview').hidden=true;
-  if(state.previewUrl)URL.revokeObjectURL(state.previewUrl);state.previewUrl=null;$('local-audio').value='';$('clear-preview').hidden=true;
-}
-$('local-audio').addEventListener('change',()=>{
-  const file=$('local-audio').files[0];if(!file)return;
-  if(state.previewUrl){$('preview').pause();URL.revokeObjectURL(state.previewUrl);}
-  state.previewUrl=URL.createObjectURL(file);$('preview').src=state.previewUrl;$('preview').hidden=false;$('clear-preview').hidden=false;
-});
-$('clear-preview').addEventListener('click',clearPreview);
-window.addEventListener('pagehide',()=>{if(state.previewUrl){URL.revokeObjectURL(state.previewUrl);state.previewUrl=null;}});
 function lock(){state.adminKey='';$('dj-key').value='';$('dj-rows').replaceChildren();$('dj-close').hidden=true;$('dj-refresh').hidden=true;}
 $('dj-close').addEventListener('click',()=>{lock();$('dj-status').textContent='DJ inbox locked.';});
 $('dj-refresh').addEventListener('click',()=>{if(!state.reviewing)loadDJ();});

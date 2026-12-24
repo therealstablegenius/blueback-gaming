@@ -3,7 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#131119"><meta name="description" content="Mandingo Wave Radio with DJ SEXCHUN8. Worldwide station schedule, artist lineup, requests and shout-outs. No game account required."><meta name="apple-mobile-web-app-capable" content="yes"><link rel="manifest" href="/mandingo-wave-radio.webmanifest"><link rel="apple-touch-icon" href="/icon-192.png"><link rel="canonical" href="https://bluebackgaming.com/mandingo-wave-radio"><meta name="sx8-directory-only" content="true">
 <title>Mandingo Wave Radio · Blueback Gaming</title><link rel="icon" href="/icon-192.png"><link rel="stylesheet" href="/sexchun8-radio.css">
-<script type="module" src="/sexchun8-radio.js"></script></head><body>
+<script type="module" src="/sexchun8-radio.js"></script><script type="module" src="/radio-mixer.js"></script></head><body>
 <header><a class="brand" href="/">BLUEBACK <span>GAMING</span></a><nav aria-label="Radio navigation"><a href="/">Games</a><a class="selected" href="/mandingo-wave-radio" aria-current="page">Radio</a><a href="#lineup">Lineup</a></nav></header>
 <main>
 <div class="intro"><div><p class="eyebrow">WITH DJ SEXCHUN8</p><h1>MANDINGO WAVE RADIO</h1><p>Every world. One frequency. Worldwide access — no game account required.</p></div><div class="smalltag" id="connection" role="status">Connecting to station queue…</div></div>
@@ -25,15 +25,29 @@
 </div>
 <div class="speaker right" aria-hidden="true"><div class="speaker-rim"><div class="speaker-inner"><span></span></div></div><div class="tweeter"></div></div>
 </div>
-<p class="sound-note">Worldwide station schedule and live approved announcements. Music streaming awaits an authorized audio source; play your own authorized file below.</p>
-<div class="local-preview"><label for="local-audio">Preview your authorized audio file (only on this device)</label><input id="local-audio" type="file" accept="audio/*"><audio id="preview" controls hidden preload="none"></audio><button id="clear-preview" type="button" hidden>Clear preview</button></div>
+<p class="sound-note">Worldwide station schedule and live approved announcements. Music streaming awaits an authorized audio source; use the local DJ console with authorized files.</p>
+<div class="local-preview"><a href="#mixer">Open the DJ mixing console</a><label for="skin-select">Boombox finish</label><select id="skin-select"><option value="original">Studio graphite</option><option value="gold">Mandingo gold</option><option value="midnight">Midnight blue</option></select></div>
 </section>
+<section class="panel mixer" id="mixer" aria-labelledby="mixer-title">
+<div class="panel-title"><h2 id="mixer-title">DJ mixing console</h2><button id="enable-mixer" type="button">Enable audio engine</button></div>
+<p>Load recordings you are authorized to use. Files stay on this device. Playback starts only when you use a deck’s play control. Cue selects a deck on the main output, not a separate headphone device.</p>
+<p id="mixer-status" role="status">Native deck playback available. Enable the audio engine for EQ and live meters.</p>
+<div class="deck-grid">
+<article class="deck"><h3>Deck A</h3><label for="deck-a-file">Choose audio file</label><input id="deck-a-file" type="file" accept="audio/*"><p id="deck-a-name">No audio loaded</p><audio id="deck-a-audio" controls hidden preload="none"></audio><button id="deck-a-clear" type="button" disabled>Unload A</button></article>
+<article class="deck"><h3>Deck B</h3><label for="deck-b-file">Choose audio file</label><input id="deck-b-file" type="file" accept="audio/*"><p id="deck-b-name">No audio loaded</p><audio id="deck-b-audio" controls hidden preload="none"></audio><button id="deck-b-clear" type="button" disabled>Unload B</button></article>
+</div><div class="mix-controls">
+<div><label for="crossfader">Crossfader · A ↔ B</label><input id="crossfader" type="range" min="0" max="100" value="50"><output id="crossfader-value" for="crossfader">50%</output></div>
+<div><label for="master-volume">Master volume</label><input id="master-volume" type="range" min="0" max="100" value="70"><output id="volume-value" for="master-volume">70%</output></div>
+<div><label for="stereo-balance">Stereo balance</label><input id="stereo-balance" type="range" min="-100" max="100" value="0" disabled><output id="balance-value" for="stereo-balance">0</output></div>
+<div><label for="cue-select">Cue / main output</label><select id="cue-select"><option value="mix">Crossfader mix</option><option value="a">Solo deck A</option><option value="b">Solo deck B</option></select></div></div>
+<div class="panel-title eq-title"><h3>Ten-band equalizer</h3><button id="eq-reset" type="button" disabled>Flat EQ</button></div><div id="eq-bands" class="eq-bands"></div>
+<div class="meter-panel"><h3>Output signal</h3><div class="signal-row"><label for="peak-meter">Peak</label><meter id="peak-meter" min="0" max="1" high=".9" value="0"></meter></div><div class="signal-row"><label for="rms-meter">RMS</label><meter id="rms-meter" min="0" max="1" high=".9" value="0"></meter></div><div id="real-spectrum" class="real-spectrum" aria-hidden="true"></div><p id="meter-label">Signal: silent</p></div></section>
 <div class="action-strip"><button class="primary" id="request-open" type="button">Request a song <span aria-hidden="true">＋</span></button><button class="primary secondary" id="shout-open" type="button">Send a shout-out <span aria-hidden="true">＋</span></button></div>
 <section class="queues" aria-label="Station queues">
 <article class="panel shout-panel"><div class="panel-title"><h2>On-air shout-outs</h2><span class="tag">APPROVED ONLY</span></div><div class="onair" id="onair" aria-live="polite">No approved shout-out on air.</div><h3>Up next</h3><ol id="shout-list" class="queue-list"><li>Loading queue…</li></ol></article>
 <article class="panel"><div class="panel-title"><h2>Request queue</h2><span class="tag">DJ REVIEW</span></div><p>Approved listener requests. Links stay in the DJ inbox until reviewed; approvals do not enable airplay.</p><ol id="request-list" class="queue-list"><li>Loading queue…</li></ol></article>
 </section>
-<section id="lineup" class="panel lineup"><div class="panel-title"><h2>Artist lineup</h2><span class="tag" id="lineup-count">—</span></div><div id="lineup-content"></div></section>
+<section id="lineup" class="panel lineup"><div class="panel-title"><h2>Artist lineup</h2><span class="tag" id="lineup-count">—</span></div><div class="artist-tools"><div><label for="artist-search">Find an artist</label><input id="artist-search" type="search" placeholder="Search artist or region"></div><button id="favorites-only" type="button" aria-pressed="false">Show favorites</button></div><p id="artist-match-count" role="status"></p><div id="lineup-content"></div></section>
 <section class="panel dj"><h2>DJ booth</h2><p>Station operators can review submissions with their existing Blueback admin key. Keys are not saved in this page.</p>
 <form id="dj-form"><label for="dj-key">Admin key</label><div class="dj-login"><input type="password" id="dj-key" autocomplete="off" required maxlength="512"><button type="submit">Open inbox</button><button type="button" id="dj-refresh" hidden>Refresh inbox</button><button type="button" id="dj-close" hidden>Lock inbox</button></div></form><p id="dj-status" role="status"></p><div id="dj-rows"></div></section>
 </main><footer><span>HOWARD RICE MEDIA</span><a href="/">Return to Blueback Gaming</a></footer>
