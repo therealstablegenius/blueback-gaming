@@ -1,0 +1,731 @@
+alias_key,canonical_key,municipality,alias_name,canonical_name,alias_latitude,alias_longitude,canonical_latitude,canonical_longitude,reference_offset_m,reference_status
+kc-e_100th_st,kc-e_100_st,Kansas City,E 100th St,E 100 St,38.946094,-94.571927,38.946094,-94.571927,0.00,same six-decimal reference
+kc-e_100th_ter,kc-e_100_ter,Kansas City,E 100th Ter,E 100 Ter,38.945737,-94.590769,38.945351,-94.582296,734.01,same normalized name; continuity unverified
+kc-e_101st_st,kc-e_101_st,Kansas City,E 101st St,E 101 St,38.944367,-94.576606,38.944367,-94.576606,0.00,same six-decimal reference
+kc-e_101st_ter,kc-e_101_ter,Kansas City,E 101st Ter,E 101 Ter,38.943315,-94.574360,38.943340,-94.583941,828.61,same normalized name; continuity unverified
+kc-e_102nd_st,kc-e_102_st,Kansas City,E 102nd St,E 102 St,38.942485,-94.575499,38.942485,-94.575499,0.00,same six-decimal reference
+kc-e_102nd_ter,kc-e_102_ter,Kansas City,E 102nd Ter,E 102 Ter,38.941524,-94.574394,38.941524,-94.574394,0.00,same six-decimal reference
+kc-e_103rd_st,kc-e_103_st,Kansas City,E 103rd St,E 103 St,38.941383,-94.591567,38.940993,-94.578249,1152.64,same normalized name; continuity unverified
+kc-e_103rd_ter,kc-e_103_ter,Kansas City,E 103rd Ter,E 103 Ter,38.940366,-94.589755,38.940366,-94.589755,0.00,same six-decimal reference
+kc-e_104th_st,kc-e_104_st,Kansas City,E 104th St,E 104 St,38.939173,-94.582509,38.939053,-94.591494,777.22,same normalized name; continuity unverified
+kc-e_104th_ter,kc-e_104_ter,Kansas City,E 104th Ter,E 104 Ter,38.938105,-94.592051,38.938105,-94.592051,0.00,same six-decimal reference
+kc-e_105th_st,kc-e_105_st,Kansas City,E 105th St,E 105 St,38.938498,-94.587284,38.940234,-94.587965,201.82,same normalized name; continuity unverified
+kc-e_105th_ter,kc-e_105_ter,Kansas City,E 105th Ter,E 105 Ter,38.934669,-94.552310,38.934669,-94.552310,0.00,same six-decimal reference
+kc-e_106th_ct,kc-e_106_ct,Kansas City,E 106th Ct,E 106 Ct,38.932237,-94.492944,38.932237,-94.492944,0.00,same six-decimal reference
+kc-e_106th_st,kc-e_106_st,Kansas City,E 106th St,E 106 St,38.935511,-94.583206,38.935646,-94.586854,315.88,same normalized name; continuity unverified
+kc-e_106th_ter,kc-e_106_ter,Kansas City,E 106th Ter,E 106 Ter,38.933585,-94.551889,38.934591,-94.585980,2950.83,same normalized name; continuity unverified
+kc-e_107th_pl,kc-e_107_pl,Kansas City,E 107th Pl,E 107 Pl,38.930607,-94.522675,38.928558,-94.507652,1319.32,same normalized name; continuity unverified
+kc-e_107th_st,kc-e_107_st,Kansas City,E 107th St,E 107 St,38.934003,-94.591669,38.934003,-94.591669,0.00,same six-decimal reference
+kc-e_107th_ter,kc-e_107_ter,Kansas City,E 107th Ter,E 107 Ter,38.933319,-94.587313,38.933301,-94.591639,374.19,same normalized name; continuity unverified
+kc-e_108th_cir,kc-e_108_cir,Kansas City,E 108th Cir,E 108 Cir,38.928883,-94.497974,38.928883,-94.497974,0.00,same six-decimal reference
+kc-e_108th_dr,kc-e_108_dr,Kansas City,E 108th Dr,E 108 Dr,38.925863,-94.506310,38.925863,-94.506310,0.00,same six-decimal reference
+kc-e_108th_st,kc-e_108_st,Kansas City,E 108th St,E 108 St,38.932072,-94.582613,38.931814,-94.583735,101.20,same normalized name; continuity unverified
+kc-e_108th_ter,kc-e_108_ter,Kansas City,E 108th Ter,E 108 Ter,38.931928,-94.579427,38.931809,-94.594525,1306.01,same normalized name; continuity unverified
+kc-e_109th_st,kc-e_109_st,Kansas City,E 109th St,E 109 St,38.928931,-94.576155,38.929524,-94.578299,196.83,same normalized name; continuity unverified
+kc-e_109th_ter,kc-e_109_ter,Kansas City,E 109th Ter,E 109 Ter,38.928477,-94.592510,38.927480,-94.562903,2563.48,same normalized name; continuity unverified
+kc-e_10th_ter,kc-e_10_ter,Kansas City,E 10th Ter,E 10 Ter,39.100741,-94.532112,39.100230,-94.537323,453.24,same normalized name; continuity unverified
+kc-e_110th_st,kc-e_110_st,Kansas City,E 110th St,E 110 St,38.926429,-94.564359,38.927599,-94.592948,2476.48,same normalized name; continuity unverified
+kc-e_110th_ter,kc-e_110_ter,Kansas City,E 110th Ter,E 110 Ter,38.928380,-94.586923,38.928380,-94.586923,0.00,same six-decimal reference
+kc-e_111th_st,kc-e_111_st,Kansas City,E 111th St,E 111 St,38.922449,-94.495921,38.922449,-94.495921,0.00,same six-decimal reference
+kc-e_111th_ter,kc-e_111_ter,Kansas City,E 111th Ter,E 111 Ter,38.921112,-94.508324,38.921481,-94.495941,1072.05,same normalized name; continuity unverified
+kc-e_112th_st,kc-e_112_st,Kansas City,E 112th St,E 112 St,38.923213,-94.548427,38.923885,-94.589693,3570.62,same normalized name; continuity unverified
+kc-e_112th_ter,kc-e_112_ter,Kansas City,E 112th Ter,E 112 Ter,38.921599,-94.553537,38.921599,-94.553537,0.00,same six-decimal reference
+kc-e_113th_st,kc-e_113_st,Kansas City,E 113th St,E 113 St,38.922036,-94.592636,38.922036,-94.592636,0.00,same six-decimal reference
+kc-e_113th_ter,kc-e_113_ter,Kansas City,E 113th Ter,E 113 Ter,38.920403,-94.553354,38.921163,-94.591369,3289.82,same normalized name; continuity unverified
+kc-e_114th_st,kc-e_114_st,Kansas City,E 114th St,E 114 St,38.918381,-94.547611,38.919711,-94.553762,552.31,same normalized name; continuity unverified
+kc-e_114th_ter,kc-e_114_ter,Kansas City,E 114th Ter,E 114 Ter,38.917778,-94.551175,38.917778,-94.551175,0.00,same six-decimal reference
+kc-e_115th_pl,kc-e_115_pl,Kansas City,E 115th Pl,E 115 Pl,38.917891,-94.543549,38.917891,-94.543549,0.00,same six-decimal reference
+kc-e_115th_ter,kc-e_115_ter,Kansas City,E 115th Ter,E 115 Ter,38.917746,-94.588828,38.917884,-94.588754,16.63,same normalized name; continuity unverified
+kc-e_116th_st,kc-e_116_st,Kansas City,E 116th St,E 116 St,38.916558,-94.584710,38.916558,-94.584710,0.00,same six-decimal reference
+kc-e_116th_ter,kc-e_116_ter,Kansas City,E 116th Ter,E 116 Ter,38.915648,-94.579281,38.915648,-94.579281,0.00,same six-decimal reference
+kc-e_117th_pl,kc-e_117_pl,Kansas City,E 117th Pl,E 117 Pl,38.912077,-94.505338,38.912077,-94.505338,0.00,same six-decimal reference
+kc-e_117th_st,kc-e_117_st,Kansas City,E 117th St,E 117 St,38.914877,-94.583923,38.914877,-94.583923,0.00,same six-decimal reference
+kc-e_117th_ter,kc-e_117_ter,Kansas City,E 117th Ter,E 117 Ter,38.915150,-94.591702,38.914135,-94.585676,533.44,same normalized name; continuity unverified
+kc-e_118th_pl,kc-e_118_pl,Kansas City,E 118th Pl,E 118 Pl,38.909643,-94.507166,38.909669,-94.508368,104.04,same normalized name; continuity unverified
+kc-e_118th_st,kc-e_118_st,Kansas City,E 118th St,E 118 St,38.912954,-94.579632,38.914724,-94.591079,1009.76,same normalized name; continuity unverified
+kc-e_118th_ter,kc-e_118_ter,Kansas City,E 118th Ter,E 118 Ter,38.912774,-94.584109,38.911745,-94.577987,541.90,same normalized name; continuity unverified
+kc-e_119th_ter,kc-e_119_ter,Kansas City,E 119th Ter,E 119 Ter,38.910053,-94.575164,38.910053,-94.575164,0.00,same six-decimal reference
+kc-e_120th_st,kc-e_120_st,Kansas City,E 120th St,E 120 St,38.910161,-94.589100,38.910161,-94.589100,0.00,same six-decimal reference
+kc-e_121st_st,kc-e_121_st,Kansas City,E 121st St,E 121 St,38.906663,-94.584122,38.906663,-94.584122,0.00,same six-decimal reference
+kc-e_121st_ter,kc-e_121_ter,Kansas City,E 121st Ter,E 121 Ter,38.906616,-94.584118,38.906616,-94.584118,0.00,same six-decimal reference
+kc-e_122nd_pl,kc-e_122_pl,Kansas City,E 122nd Pl,E 122 Pl,38.904215,-94.583489,38.905422,-94.582619,153.88,same normalized name; continuity unverified
+kc-e_122nd_st,kc-e_122_st,Kansas City,E 122nd St,E 122 St,38.905495,-94.583715,38.905634,-94.585085,119.55,same normalized name; continuity unverified
+kc-e_122nd_ter,kc-e_122_ter,Kansas City,E 122nd Ter,E 122 Ter,38.904615,-94.584053,38.904774,-94.584693,58.13,same normalized name; continuity unverified
+kc-e_123rd_ter,kc-e_123_ter,Kansas City,E 123rd Ter,E 123 Ter,38.903458,-94.585200,38.903458,-94.585200,0.00,same six-decimal reference
+kc-e_124th_st,kc-e_124_st,Kansas City,E 124th St,E 124 St,38.901189,-94.584928,38.901189,-94.584928,0.00,same six-decimal reference
+kc-e_125th_st,kc-e_125_st,Kansas City,E 125th St,E 125 St,38.899933,-94.571064,38.899933,-94.571064,0.00,same six-decimal reference
+kc-e_126th_st,kc-e_126_st,Kansas City,E 126th St,E 126 St,38.898233,-94.571165,38.898620,-94.588915,1536.66,same normalized name; continuity unverified
+kc-e_127th_st,kc-e_127_st,Kansas City,E 127th St,E 127 St,38.897461,-94.594463,38.897461,-94.594463,0.00,same six-decimal reference
+kc-e_127th_ter,kc-e_127_ter,Kansas City,E 127th Ter,E 127 Ter,38.896253,-94.594580,38.896253,-94.594580,0.00,same six-decimal reference
+kc-e_129th_st,kc-e_129_st,Kansas City,E 129th St,E 129 St,38.892882,-94.576192,38.892882,-94.576192,0.00,same six-decimal reference
+kc-e_129th_ter,kc-e_129_ter,Kansas City,E 129th Ter,E 129 Ter,38.892615,-94.591551,38.892615,-94.591551,0.00,same six-decimal reference
+kc-e_12_ter,kc-e_12th_ter,Kansas City,E 12 Ter,E 12th Ter,39.098351,-94.562970,39.0983894,-94.5623783,51.24,same normalized name; continuity unverified
+kc-e_130th_ct,kc-e_130_ct,Kansas City,E 130th Ct,E 130 Ct,38.891411,-94.591145,38.891411,-94.591145,0.00,same six-decimal reference
+kc-e_131st_ct,kc-e_131_ct,Kansas City,E 131st Ct,E 131 Ct,38.889367,-94.589289,38.889367,-94.589289,0.00,same six-decimal reference
+kc-e_131st_st,kc-e_131_st,Kansas City,E 131st St,E 131 St,38.889309,-94.578161,38.889309,-94.578161,0.00,same six-decimal reference
+kc-e_132nd_st,kc-e_132_st,Kansas City,E 132nd St,E 132 St,38.888223,-94.593049,38.888223,-94.593049,0.00,same six-decimal reference
+kc-e_132nd_ter,kc-e_132_ter,Kansas City,E 132nd Ter,E 132 Ter,38.887240,-94.589469,38.887240,-94.589469,0.00,same six-decimal reference
+kc-e_133rd_st,kc-e_133_st,Kansas City,E 133rd St,E 133 St,38.886589,-94.595322,38.886589,-94.595322,0.00,same six-decimal reference
+kc-e_134th_st,kc-e_134_st,Kansas City,E 134th St,E 134 St,38.884264,-94.586166,38.884510,-94.595524,810.45,same normalized name; continuity unverified
+kc-e_135th_st,kc-e_135_st,Kansas City,E 135th St,E 135 St,38.882916,-94.595554,38.882390,-94.586319,801.50,same normalized name; continuity unverified
+kc-e_137th_st,kc-e_137_st,Kansas City,E 137th St,E 137 St,38.879092,-94.591090,38.879092,-94.591090,0.00,same six-decimal reference
+kc-e_139th_st,kc-e_139_st,Kansas City,E 139th St,E 139 St,38.875200,-94.586713,38.875808,-94.596331,835.34,same normalized name; continuity unverified
+kc-e_13th_ter,kc-e_13_ter,Kansas City,E 13th Ter,E 13 Ter,39.097513,-94.578463,39.097513,-94.578463,0.00,same six-decimal reference
+kc-e_147th_st,kc-e_147_st,Kansas City,E 147th St,E 147 St,38.855341,-94.463386,38.861256,-94.597328,11616.34,same normalized name; continuity unverified
+kc-e_149th_ter,kc-e_149_ter,Kansas City,E 149th Ter,E 149 Ter,38.853577,-94.530591,38.853577,-94.530591,0.00,same six-decimal reference
+kc-e_14th_ter,kc-e_14_ter,Kansas City,E 14th Ter,E 14 Ter,39.096687,-94.578508,39.096687,-94.578508,0.00,same six-decimal reference
+kc-e_155th_st,kc-e_155_st,Kansas City,E 155th St,E 155 St,38.846196,-94.585445,38.845138,-94.555925,2559.22,same normalized name; continuity unverified
+kc-e_15_ter,kc-e_15th_ter,Kansas City,E 15 Ter,E 15th Ter,39.094099,-94.560697,39.0940739,-94.5597127,84.99,same normalized name; continuity unverified
+kc-e_16_ter,kc-e_16th_ter,Kansas City,E 16 Ter,E 16th Ter,39.091658,-94.518156,39.0930748,-94.5597564,3593.65,same normalized name; continuity unverified
+kc-e_16th_ct,kc-e_16_ct,Kansas City,E 16th Ct,E 16 Ct,39.091492,-94.535516,39.091531,-94.533958,134.53,same normalized name; continuity unverified
+kc-e_18th_ct,kc-e_18_ct,Kansas City,E 18th Ct,E 18 Ct,39.089552,-94.537245,39.089552,-94.537245,0.00,same six-decimal reference
+kc-e_18th_ter,kc-e_18_ter,Kansas City,E 18th Ter,E 18 Ter,39.089541,-94.536818,39.088240,-94.508667,2433.91,same normalized name; continuity unverified
+kc-e_1_st,kc-e_1st_st,Kansas City,E 1 St,E 1st St,39.111666,-94.580865,39.115511,-94.5625355,1638.17,same normalized name; continuity unverified
+kc-e_20th_ter,kc-e_20_ter,Kansas City,E 20th Ter,E 20 Ter,39.087295,-94.547114,39.087295,-94.547114,0.00,same six-decimal reference
+kc-e_21st_st,kc-e_21_st,Kansas City,E 21st St,E 21 St,39.087347,-94.569720,39.087347,-94.569720,0.00,same six-decimal reference
+kc-e_22_st,kc-e_22nd_st,Kansas City,E 22 St,E 22nd St,39.085524,-94.533491,39.0860042,-94.56604825,2810.52,same normalized name; continuity unverified
+kc-e_22nd_ter,kc-e_22_ter,Kansas City,E 22nd Ter,E 22 Ter,39.085225,-94.564606,39.085225,-94.564606,0.00,same six-decimal reference
+kc-e_23rd_st,kc-e_23_st,Kansas City,E 23rd St,E 23 St,39.084877,-94.568431,39.084531,-94.549582,1627.33,same normalized name; continuity unverified
+kc-e_23rd_ter,kc-e_23_ter,Kansas City,E 23rd Ter,E 23 Ter,39.083032,-94.537203,39.083032,-94.537203,0.00,same six-decimal reference
+kc-e_24_ter,kc-e_24th_ter,Kansas City,E 24 Ter,E 24th Ter,39.082667,-94.574548,39.08230562,-94.56589532,747.93,same normalized name; continuity unverified
+kc-e_24th_st,kc-e_24_st,Kansas City,E 24th St,E 24 St,39.084053,-94.578280,39.083488,-94.565112,1138.30,same normalized name; continuity unverified
+kc-e_25_st,kc-e_25th_st,Kansas City,E 25 St,E 25th St,39.079687,-94.519885,39.08116202,-94.56575299,3962.56,same normalized name; continuity unverified
+kc-e_26th_st,kc-e_26_st,Kansas City,E 26th St,E 26 St,39.079386,-94.562478,39.079577,-94.574725,1057.34,same normalized name; continuity unverified
+kc-e_26th_ter,kc-e_26_ter,Kansas City,E 26th Ter,E 26 Ter,39.076716,-94.515394,39.077919,-94.545675,2617.28,same normalized name; continuity unverified
+kc-e_27th_st,kc-e_27_st,Kansas City,E 27th St,E 27 St,39.078160,-94.584585,39.074216,-94.470974,9816.89,same normalized name; continuity unverified
+kc-e_28th_ter,kc-e_28_ter,Kansas City,E 28th Ter,E 28 Ter,39.074722,-94.568279,39.075151,-94.582977,1269.67,same normalized name; continuity unverified
+kc-e_29th_st,kc-e_29_st,Kansas City,E 29th St,E 29 St,39.074596,-94.583863,39.074596,-94.583863,0.00,same six-decimal reference
+kc-e_29th_ter,kc-e_29_ter,Kansas City,E 29th Ter,E 29 Ter,39.071733,-94.535301,39.071741,-94.534138,100.40,same normalized name; continuity unverified
+kc-e_2nd_st,kc-e_2_st,Kansas City,E 2nd St,E 2 St,39.113703,-94.565885,39.113703,-94.565885,0.00,same six-decimal reference
+kc-e_30th_st,kc-e_30_st,Kansas City,E 30th St,E 30 St,39.071902,-94.559481,39.071902,-94.559481,0.00,same six-decimal reference
+kc-e_30th_ter,kc-e_30_ter,Kansas City,E 30th Ter,E 30 Ter,39.070276,-94.545791,39.070276,-94.545791,0.00,same six-decimal reference
+kc-e_31st_ter,kc-e_31_ter,Kansas City,E 31st Ter,E 31 Ter,39.070044,-94.585119,39.070044,-94.585119,0.00,same six-decimal reference
+kc-e_32nd_st,kc-e_32_st,Kansas City,E 32nd St,E 32 St,39.069201,-94.585175,39.069201,-94.585175,0.00,same six-decimal reference
+kc-e_32nd_ter,kc-e_32_ter,Kansas City,E 32nd Ter,E 32 Ter,39.067652,-94.569025,39.067835,-94.572332,286.22,same normalized name; continuity unverified
+kc-e_33rd_ter,kc-e_33_ter,Kansas City,E 33rd Ter,E 33 Ter,39.064371,-94.519545,39.064371,-94.519545,0.00,same six-decimal reference
+kc-e_34th_st,kc-e_34_st,Kansas City,E 34th St,E 34 St,39.064013,-94.493856,39.065693,-94.576074,7100.79,same normalized name; continuity unverified
+kc-e_34th_ter,kc-e_34_ter,Kansas City,E 34th Ter,E 34 Ter,39.064795,-94.585440,39.064795,-94.585440,0.00,same six-decimal reference
+kc-e_35th_ter,kc-e_35_ter,Kansas City,E 35th Ter,E 35 Ter,39.061078,-94.551973,39.061078,-94.551973,0.00,same six-decimal reference
+kc-e_36th_st,kc-e_36_st,Kansas City,E 36th St,E 36 St,39.061438,-94.572804,39.061034,-94.560043,1102.70,same normalized name; continuity unverified
+kc-e_36th_ter,kc-e_36_ter,Kansas City,E 36th Ter,E 36 Ter,39.058970,-94.520874,39.058970,-94.520874,0.00,same six-decimal reference
+kc-e_37th_ter,kc-e_37_ter,Kansas City,E 37th Ter,E 37 Ter,39.058954,-94.572935,39.059085,-94.573294,34.25,same normalized name; continuity unverified
+kc-e_38th_ter,kc-e_38_ter,Kansas City,E 38th Ter,E 38 Ter,39.056601,-94.559412,39.056601,-94.559412,0.00,same six-decimal reference
+kc-e_39th_pl,kc-e_39_pl,Kansas City,E 39th Pl,E 39 Pl,39.054233,-94.526895,39.054233,-94.526895,0.00,same six-decimal reference
+kc-e_39th_st,kc-e_39_st,Kansas City,E 39th St,E 39 St,39.056570,-94.585928,39.056570,-94.585928,0.00,same six-decimal reference
+kc-e_39th_ter,kc-e_39_ter,Kansas City,E 39th Ter,E 39 Ter,39.052386,-94.519580,39.052883,-94.518476,110.19,same normalized name; continuity unverified
+kc-e_3rd_st,kc-e_3_st,Kansas City,E 3rd St,E 3 St,39.109906,-94.583168,39.109906,-94.583168,0.00,same six-decimal reference
+kc-e_40th_pl,kc-e_40_pl,Kansas City,E 40th Pl,E 40 Pl,39.050183,-94.529834,39.050183,-94.529834,0.00,same six-decimal reference
+kc-e_40th_ter,kc-e_40_ter,Kansas City,E 40th Ter,E 40 Ter,39.050917,-94.518314,39.049505,-94.475349,3713.49,same normalized name; continuity unverified
+kc-e_41st_st,kc-e_41_st,Kansas City,E 41st St,E 41 St,39.051762,-94.586213,39.052760,-94.579169,618.30,same normalized name; continuity unverified
+kc-e_41st_ter,kc-e_41_ter,Kansas City,E 41st Ter,E 41 Ter,39.049079,-94.527079,39.049079,-94.527079,0.00,same six-decimal reference
+kc-e_43rd_st,kc-e_43_st,Kansas City,E 43rd St,E 43 St,39.049327,-94.586394,39.049234,-94.582055,374.83,same normalized name; continuity unverified
+kc-e_43rd_ter,kc-e_43_ter,Kansas City,E 43rd Ter,E 43 Ter,39.046606,-94.530745,39.044146,-94.475629,4767.63,same normalized name; continuity unverified
+kc-e_44th_ter,kc-e_44_ter,Kansas City,E 44th Ter,E 44 Ter,39.044698,-94.529782,39.044698,-94.529782,0.00,same six-decimal reference
+kc-e_45th_ter,kc-e_45_ter,Kansas City,E 45th Ter,E 45 Ter,39.039545,-94.462804,39.043292,-94.544758,7090.14,same normalized name; continuity unverified
+kc-e_46th_st,kc-e_46_st,Kansas City,E 46th St,E 46 St,39.043371,-94.568038,39.044545,-94.557670,904.86,same normalized name; continuity unverified
+kc-e_46th_ter,kc-e_46_ter,Kansas City,E 46th Ter,E 46 Ter,39.041327,-94.539475,39.041327,-94.539475,0.00,same six-decimal reference
+kc-e_47th_st,kc-e_47_st,Kansas City,E 47th St,E 47 St,39.042093,-94.579892,39.041927,-94.578623,111.14,same normalized name; continuity unverified
+kc-e_47th_ter,kc-e_47_ter,Kansas City,E 47th Ter,E 47 Ter,39.041159,-94.579803,39.041159,-94.579803,0.00,same six-decimal reference
+kc-e_47th_ter_s,kc-e_47_ter_s,Kansas City,E 47th Ter S,E 47 Ter S,39.035722,-94.440806,39.035722,-94.440806,0.00,same six-decimal reference
+kc-e_48th_st,kc-e_48_st,Kansas City,E 48th St,E 48 St,39.040265,-94.584718,39.039337,-94.563553,1830.85,same normalized name; continuity unverified
+kc-e_48th_ter,kc-e_48_ter,Kansas City,E 48th Ter,E 48 Ter,39.038547,-94.563592,39.038547,-94.563592,0.00,same six-decimal reference
+kc-e_48th_ter_s,kc-e_48_ter_s,Kansas City,E 48th Ter S,E 48 Ter S,39.033847,-94.450025,39.033654,-94.437359,1094.22,same normalized name; continuity unverified
+kc-e_49_st,kc-e_49th_st,Kansas City,E 49 St,E 49th St,39.038517,-94.586934,39.03793951,-94.57163231,1323.14,same normalized name; continuity unverified
+kc-e_4th_st,kc-e_4_st,Kansas City,E 4th St,E 4 St,39.109752,-94.580613,39.109752,-94.580613,0.00,same six-decimal reference
+kc-e_51st_ter,kc-e_51_ter,Kansas City,E 51st Ter,E 51 Ter,39.033525,-94.587195,39.033525,-94.587195,0.00,same six-decimal reference
+kc-e_52nd_st_s,kc-e_52_st_s,Kansas City,E 52nd St S,E 52 St S,39.027293,-94.425160,39.026356,-94.387695,3237.98,same normalized name; continuity unverified
+kc-e_52nd_ter,kc-e_52_ter,Kansas City,E 52nd Ter,E 52 Ter,39.028647,-94.481031,39.028647,-94.481031,0.00,same six-decimal reference
+kc-e_53rd_ter,kc-e_53_ter,Kansas City,E 53rd Ter,E 53 Ter,39.030073,-94.587356,39.030073,-94.587356,0.00,same six-decimal reference
+kc-e_54th_ter,kc-e_54_ter,Kansas City,E 54th Ter,E 54 Ter,39.028484,-94.587505,39.028484,-94.587505,0.00,same six-decimal reference
+kc-e_55th_ter,kc-e_55_ter,Kansas City,E 55th Ter,E 55 Ter,39.026759,-94.587557,39.026759,-94.587557,0.00,same six-decimal reference
+kc-e_56th_ter,kc-e_56_ter,Kansas City,E 56th Ter,E 56 Ter,39.024948,-94.587638,39.024948,-94.587638,0.00,same six-decimal reference
+kc-e_57th_ter,kc-e_57_ter,Kansas City,E 57th Ter,E 57 Ter,39.023211,-94.587777,39.023211,-94.587777,0.00,same six-decimal reference
+kc-e_58th_pl,kc-e_58_pl,Kansas City,E 58th Pl,E 58 Pl,39.016375,-94.438542,39.016375,-94.438542,0.00,same six-decimal reference
+kc-e_58th_ter,kc-e_58_ter,Kansas City,E 58th Ter,E 58 Ter,39.020494,-94.549667,39.020494,-94.549667,0.00,same six-decimal reference
+kc-e_5th_st,kc-e_5_st,Kansas City,E 5th St,E 5 St,39.108350,-94.582667,39.108350,-94.582667,0.00,same six-decimal reference
+kc-e_60th_ct,kc-e_60_ct,Kansas City,E 60th Ct,E 60 Ct,39.012892,-94.437208,39.012892,-94.437208,0.00,same six-decimal reference
+kc-e_63rd_ter,kc-e_63_ter,Kansas City,E 63rd Ter,E 63 Ter,39.012648,-94.578993,39.012819,-94.583631,401.17,same normalized name; continuity unverified
+kc-e_63rd_trfy,kc-e_63_trfy,Kansas City,E 63rd Trfy,E 63 Trfy,39.010002,-94.491066,39.009875,-94.491287,23.75,same normalized name; continuity unverified
+kc-e_64th_ct,kc-e_64_ct,Kansas City,E 64th Ct,E 64 Ct,39.010782,-94.502049,39.008831,-94.504115,280.94,same normalized name; continuity unverified
+kc-e_64th_st,kc-e_64_st,Kansas City,E 64th St,E 64 St,39.010610,-94.554070,39.010610,-94.554070,0.00,same six-decimal reference
+kc-e_64th_ter,kc-e_64_ter,Kansas City,E 64th Ter,E 64 Ter,39.010994,-94.583810,39.010994,-94.583810,0.00,same six-decimal reference
+kc-e_65th_ct,kc-e_65_ct,Kansas City,E 65th Ct,E 65 Ct,39.004335,-94.435012,39.004700,-94.439570,395.94,same normalized name; continuity unverified
+kc-e_65th_st,kc-e_65_st,Kansas City,E 65th St,E 65 St,39.010254,-94.588384,39.010254,-94.588384,0.00,same six-decimal reference
+kc-e_65th_ter,kc-e_65_ter,Kansas City,E 65th Ter,E 65 Ter,39.009246,-94.583813,39.009464,-94.588328,390.86,same normalized name; continuity unverified
+kc-e_66th_st,kc-e_66_st,Kansas City,E 66th St,E 66 St,39.008708,-94.588422,39.008167,-94.567487,1809.88,same normalized name; continuity unverified
+kc-e_66th_ter,kc-e_66_ter,Kansas City,E 66th Ter,E 66 Ter,39.007929,-94.588399,39.007929,-94.588399,0.00,same six-decimal reference
+kc-e_67th_st,kc-e_67_st,Kansas City,E 67th St,E 67 St,39.005792,-94.579318,39.005992,-94.574729,397.15,same normalized name; continuity unverified
+kc-e_67th_ter,kc-e_67_ter,Kansas City,E 67th Ter,E 67 Ter,39.004752,-94.565366,39.004597,-94.561962,294.64,same normalized name; continuity unverified
+kc-e_68th_st,kc-e_68_st,Kansas City,E 68th St,E 68 St,39.005826,-94.588864,39.005826,-94.588864,0.00,same six-decimal reference
+kc-e_68th_ter,kc-e_68_ter,Kansas City,E 68th Ter,E 68 Ter,39.002884,-94.564490,39.004774,-94.588988,2127.28,same normalized name; continuity unverified
+kc-e_69th_st,kc-e_69_st,Kansas City,E 69th St,E 69 St,39.001570,-94.554544,39.001570,-94.554544,0.00,same six-decimal reference
+kc-e_69th_ter,kc-e_69_ter,Kansas City,E 69th Ter,E 69 Ter,39.001073,-94.564519,39.001915,-94.584260,1708.44,same normalized name; continuity unverified
+kc-e_70th_st,kc-e_70_st,Kansas City,E 70th St,E 70 St,39.001708,-94.589067,39.001708,-94.589067,0.00,same six-decimal reference
+kc-e_70th_ter,kc-e_70_ter,Kansas City,E 70th Ter,E 70 Ter,39.000148,-94.588924,38.999272,-94.564789,2087.90,same normalized name; continuity unverified
+kc-e_71st_ct,kc-e_71_ct,Kansas City,E 71st Ct,E 71 Ct,38.993293,-94.444676,38.993573,-94.444061,61.60,same normalized name; continuity unverified
+kc-e_71st_st,kc-e_71_st,Kansas City,E 71st St,E 71 St,38.997396,-94.542699,38.995655,-94.496331,4011.75,same normalized name; continuity unverified
+kc-e_71st_ter,kc-e_71_ter,Kansas City,E 71st Ter,E 71 Ter,38.998279,-94.584397,38.998279,-94.584397,0.00,same six-decimal reference
+kc-e_72nd_st,kc-e_72_st,Kansas City,E 72nd St,E 72 St,38.996124,-94.554478,38.996124,-94.554478,0.00,same six-decimal reference
+kc-e_72nd_ter,kc-e_72_ter,Kansas City,E 72nd Ter,E 72 Ter,38.995466,-94.578433,38.996539,-94.586787,731.74,same normalized name; continuity unverified
+kc-e_73rd_st,kc-e_73_st,Kansas City,E 73rd St,E 73 St,38.994280,-94.554224,38.995766,-94.589155,3023.28,same normalized name; continuity unverified
+kc-e_73rd_ter,kc-e_73_ter,Kansas City,E 73rd Ter,E 73 Ter,38.994779,-94.586877,38.994779,-94.586877,0.00,same six-decimal reference
+kc-e_74th_st,kc-e_74_st,Kansas City,E 74th St,E 74 St,38.992410,-94.552623,38.992410,-94.552623,0.00,same six-decimal reference
+kc-e_74th_ter,kc-e_74_ter,Kansas City,E 74th Ter,E 74 Ter,38.992991,-94.586959,38.992991,-94.586959,0.00,same six-decimal reference
+kc-e_75th_st,kc-e_75_st,Kansas City,E 75th St,E 75 St,38.990532,-94.551230,38.990824,-94.557972,583.59,same normalized name; continuity unverified
+kc-e_75th_ter,kc-e_75_ter,Kansas City,E 75th Ter,E 75 Ter,38.990784,-94.579043,38.990784,-94.579043,0.00,same six-decimal reference
+kc-e_76th_st,kc-e_76_st,Kansas City,E 76th St,E 76 St,38.988275,-94.550976,38.990066,-94.583286,2799.58,same normalized name; continuity unverified
+kc-e_76th_ter,kc-e_76_ter,Kansas City,E 76th Ter,E 76 Ter,38.988958,-94.577883,38.988958,-94.577883,0.00,same six-decimal reference
+kc-e_77th_pl,kc-e_77_pl,Kansas City,E 77th Pl,E 77 Pl,38.977994,-94.395150,38.978129,-94.395306,20.18,same normalized name; continuity unverified
+kc-e_77th_st,kc-e_77_st,Kansas City,E 77th St,E 77 St,38.987354,-94.575653,38.988531,-94.589566,1209.59,same normalized name; continuity unverified
+kc-e_77th_ter,kc-e_77_ter,Kansas City,E 77th Ter,E 77 Ter,38.986225,-94.556320,38.985960,-94.550991,461.54,same normalized name; continuity unverified
+kc-e_78th_st,kc-e_78_st,Kansas City,E 78th St,E 78 St,38.986667,-94.589638,38.986213,-94.578129,996.02,same normalized name; continuity unverified
+kc-e_78th_ter,kc-e_78_ter,Kansas City,E 78th Ter,E 78 Ter,38.984355,-94.557452,38.985496,-94.577575,1743.92,same normalized name; continuity unverified
+kc-e_79th_st,kc-e_79_st,Kansas City,E 79th St,E 79 St,38.983660,-94.560804,38.984328,-94.575865,1303.90,same normalized name; continuity unverified
+kc-e_79th_ter,kc-e_79_ter,Kansas City,E 79th Ter,E 79 Ter,38.983989,-94.589734,38.983989,-94.589734,0.00,same six-decimal reference
+kc-e_7th_ter,kc-e_7_ter,Kansas City,E 7th Ter,E 7 Ter,39.101674,-94.478504,39.101674,-94.478504,0.00,same six-decimal reference
+kc-e_80th_st,kc-e_80_st,Kansas City,E 80th St,E 80 St,38.983101,-94.575935,38.983072,-94.589776,1196.36,same normalized name; continuity unverified
+kc-e_80th_ter,kc-e_80_ter,Kansas City,E 80th Ter,E 80 Ter,38.982178,-94.589819,38.982178,-94.589819,0.00,same six-decimal reference
+kc-e_81st_st,kc-e_81_st,Kansas City,E 81st St,E 81 St,38.980946,-94.581833,38.981525,-94.576014,507.08,same normalized name; continuity unverified
+kc-e_81st_ter,kc-e_81_ter,Kansas City,E 81st Ter,E 81 Ter,38.979228,-94.566856,38.979228,-94.566856,0.00,same six-decimal reference
+kc-e_82nd_st,kc-e_82_st,Kansas City,E 82nd St,E 82 St,38.978010,-94.560153,38.978013,-94.556949,276.96,same normalized name; continuity unverified
+kc-e_82nd_ter,kc-e_82_ter,Kansas City,E 82nd Ter,E 82 Ter,38.978398,-94.574644,38.978676,-94.574320,41.71,same normalized name; continuity unverified
+kc-e_83rd_st,kc-e_83_st,Kansas City,E 83rd St,E 83 St,38.977695,-94.590196,38.977695,-94.590196,0.00,same six-decimal reference
+kc-e_83rd_ter,kc-e_83_ter,Kansas City,E 83rd Ter,E 83 Ter,38.975945,-94.578544,38.975820,-94.576396,186.20,same normalized name; continuity unverified
+kc-e_84th_st,kc-e_84_st,Kansas City,E 84th St,E 84 St,38.974519,-94.567071,38.974519,-94.567071,0.00,same six-decimal reference
+kc-e_84th_ter,kc-e_84_ter,Kansas City,E 84th Ter,E 84 Ter,38.974313,-94.578593,38.974229,-94.575954,228.32,same normalized name; continuity unverified
+kc-e_85th_st,kc-e_85_st,Kansas City,E 85th St,E 85 St,38.974001,-94.590193,38.974001,-94.590193,0.00,same six-decimal reference
+kc-e_85th_ter,kc-e_85_ter,Kansas City,E 85th Ter,E 85 Ter,38.972361,-94.577260,38.973978,-94.606531,2536.78,same normalized name; continuity unverified
+kc-e_86th_st,kc-e_86_st,Kansas City,E 86th St,E 86 St,38.970934,-94.571600,38.971367,-94.570305,121.87,same normalized name; continuity unverified
+kc-e_86th_ter,kc-e_86_ter,Kansas City,E 86th Ter,E 86 Ter,38.970719,-94.581139,38.970947,-94.577320,331.13,same normalized name; continuity unverified
+kc-e_87th_st,kc-e_87_st,Kansas City,E 87th St,E 87 St,38.969351,-94.565017,38.969358,-94.565457,38.05,same normalized name; continuity unverified
+kc-e_87th_ter,kc-e_87_ter,Kansas City,E 87th Ter,E 87 Ter,38.968014,-94.556261,38.968014,-94.556261,0.00,same six-decimal reference
+kc-e_88th_pl,kc-e_88_pl,Kansas City,E 88th Pl,E 88 Pl,38.963178,-94.496521,38.963178,-94.496521,0.00,same six-decimal reference
+kc-e_88th_st,kc-e_88_st,Kansas City,E 88th St,E 88 St,38.968576,-94.574938,38.967866,-94.571599,299.27,same normalized name; continuity unverified
+kc-e_88th_ter,kc-e_88_ter,Kansas City,E 88th Ter,E 88 Ter,38.966751,-94.556682,38.966751,-94.556682,0.00,same six-decimal reference
+kc-e_89th_st,kc-e_89_st,Kansas City,E 89th St,E 89 St,38.966710,-94.590615,38.966710,-94.590615,0.00,same six-decimal reference
+kc-e_89th_ter,kc-e_89_ter,Kansas City,E 89th Ter,E 89 Ter,38.964845,-94.569793,38.965519,-94.584343,1260.18,same normalized name; continuity unverified
+kc-e_8_st,kc-e_8th_st,Kansas City,E 8 St,E 8th St,39.104483,-94.582843,39.1033729,-94.5475759,3045.62,same normalized name; continuity unverified
+kc-e_90th_cir,kc-e_90_cir,Kansas City,E 90th Cir,E 90 Cir,38.959232,-94.475452,38.959232,-94.475452,0.00,same six-decimal reference
+kc-e_90th_pl,kc-e_90_pl,Kansas City,E 90th Pl,E 90 Pl,38.958767,-94.474882,38.958767,-94.474882,0.00,same six-decimal reference
+kc-e_90th_st,kc-e_90_st,Kansas City,E 90th St,E 90 St,38.964746,-94.586057,38.965203,-94.590627,398.37,same normalized name; continuity unverified
+kc-e_90th_ter,kc-e_90_ter,Kansas City,E 90th Ter,E 90 Ter,38.963853,-94.586050,38.963853,-94.586050,0.00,same six-decimal reference
+kc-e_91st_st,kc-e_91_st,Kansas City,E 91st St,E 91 St,38.962979,-94.586179,38.961777,-94.555478,2657.79,same normalized name; continuity unverified
+kc-e_91st_ter,kc-e_91_ter,Kansas City,E 91st Ter,E 91 Ter,38.962252,-94.590797,38.962252,-94.590797,0.00,same six-decimal reference
+kc-e_92nd_pl,kc-e_92_pl,Kansas City,E 92nd Pl,E 92 Pl,38.954724,-94.491607,38.954724,-94.491607,0.00,same six-decimal reference
+kc-e_92nd_st,kc-e_92_st,Kansas City,E 92nd St,E 92 St,38.959241,-94.556738,38.961418,-94.586144,2554.03,same normalized name; continuity unverified
+kc-e_92nd_ter,kc-e_92_ter,Kansas City,E 92nd Ter,E 92 Ter,38.960663,-94.589697,38.960704,-94.590299,52.25,same normalized name; continuity unverified
+kc-e_93rd_pl,kc-e_93_pl,Kansas City,E 93rd Pl,E 93 Pl,38.954461,-94.489521,38.954461,-94.489521,0.00,same six-decimal reference
+kc-e_93rd_st,kc-e_93_st,Kansas City,E 93rd St,E 93 St,38.959127,-94.587805,38.959114,-94.581626,534.27,same normalized name; continuity unverified
+kc-e_93rd_ter,kc-e_93_ter,Kansas City,E 93rd Ter,E 93 Ter,38.958125,-94.581668,38.958125,-94.581668,0.00,same six-decimal reference
+kc-e_94th_st,kc-e_94_st,Kansas City,E 94th St,E 94 St,38.956254,-94.553856,38.956254,-94.553856,0.00,same six-decimal reference
+kc-e_94th_ter,kc-e_94_ter,Kansas City,E 94th Ter,E 94 Ter,38.951696,-94.460059,38.955227,-94.542243,7117.42,same normalized name; continuity unverified
+kc-e_95th_st,kc-e_95_st,Kansas City,E 95th St,E 95 St,38.955190,-94.573581,38.955190,-94.573581,0.00,same six-decimal reference
+kc-e_95th_ter,kc-e_95_ter,Kansas City,E 95th Ter,E 95 Ter,38.953969,-94.550050,38.953997,-94.550635,50.68,same normalized name; continuity unverified
+kc-e_96th_pl,kc-e_96_pl,Kansas City,E 96th Pl,E 96 Pl,38.949952,-94.488769,38.949997,-94.526689,3279.17,same normalized name; continuity unverified
+kc-e_96th_st,kc-e_96_st,Kansas City,E 96th St,E 96 St,38.953908,-94.583741,38.953758,-94.583502,26.56,same normalized name; continuity unverified
+kc-e_96th_ter,kc-e_96_ter,Kansas City,E 96th Ter,E 96 Ter,38.953317,-94.590188,38.953317,-94.590188,0.00,same six-decimal reference
+kc-e_97th_st,kc-e_97_st,Kansas City,E 97th St,E 97 St,38.952442,-94.591279,38.952442,-94.591279,0.00,same six-decimal reference
+kc-e_97th_ter,kc-e_97_ter,Kansas City,E 97th Ter,E 97 Ter,38.950534,-94.586218,38.950426,-94.586292,13.61,same normalized name; continuity unverified
+kc-e_98th_ct,kc-e_98_ct,Kansas City,E 98th Ct,E 98 Ct,38.947049,-94.520871,38.947049,-94.520871,0.00,same six-decimal reference
+kc-e_98th_st,kc-e_98_st,Kansas City,E 98th St,E 98 St,38.950499,-94.592029,38.950361,-94.586858,447.43,same normalized name; continuity unverified
+kc-e_98th_ter,kc-e_98_ter,Kansas City,E 98th Ter,E 98 Ter,38.947728,-94.547604,38.948701,-94.575817,2442.20,same normalized name; continuity unverified
+kc-e_99th_st,kc-e_99_st,Kansas City,E 99th St,E 99 St,38.948616,-94.590941,38.948616,-94.590941,0.00,same six-decimal reference
+kc-e_99th_ter,kc-e_99_ter,Kansas City,E 99th Ter,E 99 Ter,38.947357,-94.574208,38.947357,-94.574208,0.00,same six-decimal reference
+kc-e_9th_ter,kc-e_9_ter,Kansas City,E 9th Ter,E 9 Ter,39.101592,-94.531495,39.101592,-94.531495,0.00,same six-decimal reference
+kc-ne_100th_ter,kc-ne_100_ter,Kansas City,NE 100th Ter,NE 100 Ter,39.275414,-94.556015,39.276530,-94.569626,1178.14,same normalized name; continuity unverified
+kc-ne_101st_pl,kc-ne_101_pl,Kansas City,NE 101st Pl,NE 101 Pl,39.277261,-94.575684,39.277261,-94.575684,0.00,same six-decimal reference
+kc-ne_101st_st,kc-ne_101_st,Kansas City,NE 101st St,NE 101 St,39.276413,-94.547565,39.275446,-94.577741,2599.68,same normalized name; continuity unverified
+kc-ne_101st_ter,kc-ne_101_ter,Kansas City,NE 101st Ter,NE 101 Ter,39.276619,-94.563703,39.276619,-94.563703,0.00,same six-decimal reference
+kc-ne_102nd_ct,kc-ne_102_ct,Kansas City,NE 102nd Ct,NE 102 Ct,39.278119,-94.564607,39.278119,-94.564607,0.00,same six-decimal reference
+kc-ne_102nd_pl,kc-ne_102_pl,Kansas City,NE 102nd Pl,NE 102 Pl,39.279152,-94.564615,39.279152,-94.564615,0.00,same six-decimal reference
+kc-ne_102nd_st,kc-ne_102_st,Kansas City,NE 102nd St,NE 102 St,39.278937,-94.578975,39.277372,-94.567798,977.66,same normalized name; continuity unverified
+kc-ne_102nd_ter,kc-ne_102_ter,Kansas City,NE 102nd Ter,NE 102 Ter,39.279816,-94.580455,39.278889,-94.562796,1523.45,same normalized name; continuity unverified
+kc-ne_103rd_st,kc-ne_103_st,Kansas City,NE 103rd St,NE 103 St,39.280029,-94.548368,39.280354,-94.563565,1308.53,same normalized name; continuity unverified
+kc-ne_103rd_ter,kc-ne_103_ter,Kansas City,NE 103rd Ter,NE 103 Ter,39.281661,-94.579053,39.281628,-94.579396,29.75,same normalized name; continuity unverified
+kc-ne_104th_ter,kc-ne_104_ter,Kansas City,NE 104th Ter,NE 104 Ter,39.283269,-94.567936,39.283269,-94.567936,0.00,same six-decimal reference
+kc-ne_105th_pl,kc-ne_105_pl,Kansas City,NE 105th Pl,NE 105 Pl,39.283848,-94.471085,39.283848,-94.471085,0.00,same six-decimal reference
+kc-ne_105th_st,kc-ne_105_st,Kansas City,NE 105th St,NE 105 St,39.283623,-94.580272,39.283623,-94.580272,0.00,same six-decimal reference
+kc-ne_105th_ter,kc-ne_105_ter,Kansas City,NE 105th Ter,NE 105 Ter,39.284997,-94.565251,39.284997,-94.565251,0.00,same six-decimal reference
+kc-ne_106th_ct,kc-ne_106_ct,Kansas City,NE 106th Ct,NE 106 Ct,39.286227,-94.570965,39.286210,-94.567282,316.98,same normalized name; continuity unverified
+kc-ne_106th_pl,kc-ne_106_pl,Kansas City,NE 106th Pl,NE 106 Pl,39.285300,-94.486472,39.287049,-94.563106,6598.31,same normalized name; continuity unverified
+kc-ne_106th_st,kc-ne_106_st,Kansas City,NE 106th St,NE 106 St,39.285688,-94.575250,39.284406,-94.471634,8918.91,same normalized name; continuity unverified
+kc-ne_106th_ter,kc-ne_106_ter,Kansas City,NE 106th Ter,NE 106 Ter,39.286169,-94.562841,39.286506,-94.580257,1499.36,same normalized name; continuity unverified
+kc-ne_107th_ct,kc-ne_107_ct,Kansas City,NE 107th Ct,NE 107 Ct,39.286636,-94.479271,39.286636,-94.479271,0.00,same six-decimal reference
+kc-ne_107th_pl,kc-ne_107_pl,Kansas City,NE 107th Pl,NE 107 Pl,39.286789,-94.476010,39.286789,-94.476010,0.00,same six-decimal reference
+kc-ne_107th_st,kc-ne_107_st,Kansas City,NE 107th St,NE 107 St,39.287409,-94.561268,39.287540,-94.568420,615.69,same normalized name; continuity unverified
+kc-ne_107th_ter,kc-ne_107_ter,Kansas City,NE 107th Ter,NE 107 Ter,39.288448,-94.566895,39.288448,-94.566895,0.00,same six-decimal reference
+kc-ne_107th_way,kc-ne_107_way,Kansas City,NE 107th Way,NE 107 Way,39.287165,-94.474593,39.286774,-94.475944,124.13,same normalized name; continuity unverified
+kc-ne_108th_ct,kc-ne_108_ct,Kansas City,NE 108th Ct,NE 108 Ct,39.290069,-94.571519,39.290069,-94.571519,0.00,same six-decimal reference
+kc-ne_108th_st,kc-ne_108_st,Kansas City,NE 108th St,NE 108 St,39.289907,-94.570061,39.289907,-94.570061,0.00,same six-decimal reference
+kc-ne_108th_ter,kc-ne_108_ter,Kansas City,NE 108th Ter,NE 108 Ter,39.291011,-94.571704,39.291011,-94.571704,0.00,same six-decimal reference
+kc-ne_109th_ct,kc-ne_109_ct,Kansas City,NE 109th Ct,NE 109 Ct,39.289971,-94.479095,39.290545,-94.477278,168.89,same normalized name; continuity unverified
+kc-ne_109th_pl,kc-ne_109_pl,Kansas City,NE 109th Pl,NE 109 Pl,39.292170,-94.479200,39.292170,-94.479200,0.00,same six-decimal reference
+kc-ne_109th_st,kc-ne_109_st,Kansas City,NE 109th St,NE 109 St,39.291831,-94.579260,39.291831,-94.579260,0.00,same six-decimal reference
+kc-ne_109th_ter,kc-ne_109_ter,Kansas City,NE 109th Ter,NE 109 Ter,39.292018,-94.568722,39.292232,-94.578889,875.26,same normalized name; continuity unverified
+kc-ne_110th_st,kc-ne_110_st,Kansas City,NE 110th St,NE 110 St,39.292340,-94.551005,39.293441,-94.575599,2120.00,same normalized name; continuity unverified
+kc-ne_110th_ter,kc-ne_110_ter,Kansas City,NE 110th Ter,NE 110 Ter,39.294099,-94.583455,39.294415,-94.578383,437.88,same normalized name; continuity unverified
+kc-ne_111th_st,kc-ne_111_st,Kansas City,NE 111th St,NE 111 St,39.293616,-94.576181,39.294689,-94.566543,837.93,same normalized name; continuity unverified
+kc-ne_112th_st,kc-ne_112_st,Kansas City,NE 112th St,NE 112 St,39.296808,-94.485287,39.295992,-94.480097,455.73,same normalized name; continuity unverified
+kc-ne_112th_ter,kc-ne_112_ter,Kansas City,NE 112th Ter,NE 112 Ter,39.297025,-94.575199,39.297025,-94.575199,0.00,same six-decimal reference
+kc-ne_113th_st,kc-ne_113_st,Kansas City,NE 113th St,NE 113 St,39.297912,-94.562060,39.297985,-94.575117,1123.58,same normalized name; continuity unverified
+kc-ne_113th_ter,kc-ne_113_ter,Kansas City,NE 113th Ter,NE 113 Ter,39.298885,-94.562036,39.298972,-94.575132,1126.93,same normalized name; continuity unverified
+kc-ne_114th_st,kc-ne_114_st,Kansas City,NE 114th St,NE 114 St,39.300519,-94.579732,39.299916,-94.575126,401.96,same normalized name; continuity unverified
+kc-ne_114th_ter,kc-ne_114_ter,Kansas City,NE 114th Ter,NE 114 Ter,39.300795,-94.562046,39.300795,-94.562046,0.00,same six-decimal reference
+kc-ne_115th_st,kc-ne_115_st,Kansas City,NE 115th St,NE 115 St,39.302223,-94.579729,39.301767,-94.562052,1521.86,same normalized name; continuity unverified
+kc-ne_115th_ter,kc-ne_115_ter,Kansas City,NE 115th Ter,NE 115 Ter,39.302809,-94.572891,39.302638,-94.562033,934.46,same normalized name; continuity unverified
+kc-ne_116th_st,kc-ne_116_st,Kansas City,NE 116th St,NE 116 St,39.304344,-94.569068,39.302775,-94.471953,8357.87,same normalized name; continuity unverified
+kc-ne_116th_ter,kc-ne_116_ter,Kansas City,NE 116th Ter,NE 116 Ter,39.304318,-94.492130,39.304344,-94.569068,6619.89,same normalized name; continuity unverified
+kc-ne_117th_ter,kc-ne_117_ter,Kansas City,NE 117th Ter,NE 117 Ter,39.306595,-94.567256,39.305751,-94.540482,2305.53,same normalized name; continuity unverified
+kc-ne_118th_st,kc-ne_118_st,Kansas City,NE 118th St,NE 118 St,39.307519,-94.509237,39.306595,-94.567256,4992.92,same normalized name; continuity unverified
+kc-ne_118th_ter,kc-ne_118_ter,Kansas City,NE 118th Ter,NE 118 Ter,39.308336,-94.542799,39.308336,-94.542799,0.00,same six-decimal reference
+kc-ne_119th_st,kc-ne_119_st,Kansas City,NE 119th St,NE 119 St,39.308947,-94.568979,39.307561,-94.566113,290.78,same normalized name; continuity unverified
+kc-ne_119th_ter,kc-ne_119_ter,Kansas City,NE 119th Ter,NE 119 Ter,39.309997,-94.565248,39.310178,-94.542152,1987.16,same normalized name; continuity unverified
+kc-ne_120th_st,kc-ne_120_st,Kansas City,NE 120th St,NE 120 St,39.310309,-94.502225,39.310309,-94.502225,0.00,same six-decimal reference
+kc-ne_126th_st,kc-ne_126_st,Kansas City,NE 126th St,NE 126 St,39.321818,-94.561089,39.321818,-94.561089,0.00,same six-decimal reference
+kc-ne_28th_st,kc-ne_28_st,Kansas City,NE 28th St,NE 28 St,39.142903,-94.447122,39.143967,-94.455056,694.38,same normalized name; continuity unverified
+kc-ne_32nd_ter,kc-ne_32_ter,Kansas City,NE 32nd Ter,NE 32 Ter,39.152669,-94.558247,39.152669,-94.558247,0.00,same six-decimal reference
+kc-ne_33rd_ter,kc-ne_33_ter,Kansas City,NE 33rd Ter,NE 33 Ter,39.154974,-94.556020,39.154547,-94.538118,1544.34,same normalized name; continuity unverified
+kc-ne_34th_ct,kc-ne_34_ct,Kansas City,NE 34th Ct,NE 34 Ct,39.156234,-94.551220,39.156234,-94.551220,0.00,same six-decimal reference
+kc-ne_34th_pl,kc-ne_34_pl,Kansas City,NE 34th Pl,NE 34 Pl,39.156763,-94.558409,39.156763,-94.558409,0.00,same six-decimal reference
+kc-ne_34th_st,kc-ne_34_st,Kansas City,NE 34th St,NE 34 St,39.155452,-94.530777,39.155452,-94.530777,0.00,same six-decimal reference
+kc-ne_34th_ter,kc-ne_34_ter,Kansas City,NE 34th Ter,NE 34 Ter,39.157258,-94.551233,39.156458,-94.555794,403.20,same normalized name; continuity unverified
+kc-ne_35th_ct,kc-ne_35_ct,Kansas City,NE 35th Ct,NE 35 Ct,39.158762,-94.552891,39.158762,-94.552891,0.00,same six-decimal reference
+kc-ne_35th_st,kc-ne_35_st,Kansas City,NE 35th St,NE 35 St,39.156758,-94.461572,39.157335,-94.524003,5383.35,same normalized name; continuity unverified
+kc-ne_36th_st,kc-ne_36_st,Kansas City,NE 36th St,NE 36 St,39.159878,-94.574614,39.159878,-94.574614,0.00,same six-decimal reference
+kc-ne_36th_ter,kc-ne_36_ter,Kansas City,NE 36th Ter,NE 36 Ter,39.160324,-94.556448,39.160324,-94.556448,0.00,same six-decimal reference
+kc-ne_37th_ct,kc-ne_37_ct,Kansas City,NE 37th Ct,NE 37 Ct,39.161139,-94.553598,39.161139,-94.553598,0.00,same six-decimal reference
+kc-ne_37th_st,kc-ne_37_st,Kansas City,NE 37th St,NE 37 St,39.161342,-94.554722,39.161342,-94.554722,0.00,same six-decimal reference
+kc-ne_37th_ter,kc-ne_37_ter,Kansas City,NE 37th Ter,NE 37 Ter,39.162250,-94.555204,39.162420,-94.581271,2247.48,same normalized name; continuity unverified
+kc-ne_38th_st,kc-ne_38_st,Kansas City,NE 38th St,NE 38 St,39.163320,-94.555082,39.162988,-94.558622,307.43,same normalized name; continuity unverified
+kc-ne_38th_ter,kc-ne_38_ter,Kansas City,NE 38th Ter,NE 38 Ter,39.164163,-94.565422,39.164045,-94.577215,1016.81,same normalized name; continuity unverified
+kc-ne_39th_st,kc-ne_39_st,Kansas City,NE 39th St,NE 39 St,39.164380,-94.554960,39.164380,-94.554960,0.00,same six-decimal reference
+kc-ne_39th_ter,kc-ne_39_ter,Kansas City,NE 39th Ter,NE 39 Ter,39.166277,-94.573547,39.165908,-94.553699,1711.62,same normalized name; continuity unverified
+kc-ne_40th_pl,kc-ne_40_pl,Kansas City,NE 40th Pl,NE 40 Pl,39.167941,-94.566759,39.167941,-94.566759,0.00,same six-decimal reference
+kc-ne_40th_st,kc-ne_40_st,Kansas City,NE 40th St,NE 40 St,39.166448,-94.581148,39.166448,-94.581148,0.00,same six-decimal reference
+kc-ne_40th_ter,kc-ne_40_ter,Kansas City,NE 40th Ter,NE 40 Ter,39.167712,-94.580071,39.167712,-94.580071,0.00,same six-decimal reference
+kc-ne_41st_st,kc-ne_41_st,Kansas City,NE 41st St,NE 41 St,39.168049,-94.576072,39.168049,-94.576072,0.00,same six-decimal reference
+kc-ne_41st_ter,kc-ne_41_ter,Kansas City,NE 41st Ter,NE 41 Ter,39.169076,-94.575007,39.169076,-94.575007,0.00,same six-decimal reference
+kc-ne_42nd_st,kc-ne_42_st,Kansas City,NE 42nd St,NE 42 St,39.169733,-94.548840,39.169586,-94.552284,297.35,same normalized name; continuity unverified
+kc-ne_42nd_ter,kc-ne_42_ter,Kansas City,NE 42nd Ter,NE 42 Ter,39.172013,-94.563166,39.172013,-94.563166,0.00,same six-decimal reference
+kc-ne_43rd_st,kc-ne_43_st,Kansas City,NE 43rd St,NE 43 St,39.171615,-94.554037,39.171615,-94.554037,0.00,same six-decimal reference
+kc-ne_43rd_ter,kc-ne_43_ter,Kansas City,NE 43rd Ter,NE 43 Ter,39.172752,-94.575601,39.173311,-94.568133,646.76,same normalized name; continuity unverified
+kc-ne_44th_ter,kc-ne_44_ter,Kansas City,NE 44th Ter,NE 44 Ter,39.174687,-94.552404,39.174397,-94.579459,2332.40,same normalized name; continuity unverified
+kc-ne_45th_pl,kc-ne_45_pl,Kansas City,NE 45th Pl,NE 45 Pl,39.176222,-94.565188,39.176222,-94.565188,0.00,same six-decimal reference
+kc-ne_45th_st,kc-ne_45_st,Kansas City,NE 45th St,NE 45 St,39.175762,-94.569060,39.175762,-94.569060,0.00,same six-decimal reference
+kc-ne_45th_ter,kc-ne_45_ter,Kansas City,NE 45th Ter,NE 45 Ter,39.176634,-94.573933,39.176634,-94.573933,0.00,same six-decimal reference
+kc-ne_46th_st,kc-ne_46_st,Kansas City,NE 46th St,NE 46 St,39.175316,-94.558642,39.175316,-94.558642,0.00,same six-decimal reference
+kc-ne_46th_ter,kc-ne_46_ter,Kansas City,NE 46th Ter,NE 46 Ter,39.177990,-94.571888,39.178386,-94.551051,1796.62,same normalized name; continuity unverified
+kc-ne_47th_st,kc-ne_47_st,Kansas City,NE 47th St,NE 47 St,39.178750,-94.581850,39.179389,-94.548727,2855.94,same normalized name; continuity unverified
+kc-ne_47th_ter,kc-ne_47_ter,Kansas City,NE 47th Ter,NE 47 Ter,39.179892,-94.525969,39.179908,-94.526085,10.16,same normalized name; continuity unverified
+kc-ne_48th_st,kc-ne_48_st,Kansas City,NE 48th St,NE 48 St,39.181052,-94.558106,39.181052,-94.558106,0.00,same six-decimal reference
+kc-ne_48th_ter,kc-ne_48_ter,Kansas City,NE 48th Ter,NE 48 Ter,39.182432,-94.561818,39.182432,-94.561818,0.00,same six-decimal reference
+kc-ne_49th_st,kc-ne_49_st,Kansas City,NE 49th St,NE 49 St,39.182673,-94.568731,39.182673,-94.568731,0.00,same six-decimal reference
+kc-ne_49th_ter,kc-ne_49_ter,Kansas City,NE 49th Ter,NE 49 Ter,39.183713,-94.561734,39.183713,-94.561734,0.00,same six-decimal reference
+kc-ne_50th_st,kc-ne_50_st,Kansas City,NE 50th St,NE 50 St,39.184137,-94.548702,39.184137,-94.548702,0.00,same six-decimal reference
+kc-ne_50th_ter,kc-ne_50_ter,Kansas City,NE 50th Ter,NE 50 Ter,39.185188,-94.576780,39.185429,-94.561312,1333.42,same normalized name; continuity unverified
+kc-ne_51st_st,kc-ne_51_st,Kansas City,NE 51st St,NE 51 St,39.186274,-94.561392,39.186274,-94.561392,0.00,same six-decimal reference
+kc-ne_51st_ter,kc-ne_51_ter,Kansas City,NE 51st Ter,NE 51 Ter,39.187094,-94.561379,39.186799,-94.557541,332.40,same normalized name; continuity unverified
+kc-ne_52nd_st,kc-ne_52_st,Kansas City,NE 52nd St,NE 52 St,39.188647,-94.552652,39.187947,-94.561154,736.86,same normalized name; continuity unverified
+kc-ne_52nd_ter,kc-ne_52_ter,Kansas City,NE 52nd Ter,NE 52 Ter,39.189428,-94.552569,39.189428,-94.552569,0.00,same six-decimal reference
+kc-ne_53rd_st,kc-ne_53_st,Kansas City,NE 53rd St,NE 53 St,39.191313,-94.552873,39.191313,-94.552873,0.00,same six-decimal reference
+kc-ne_53rd_ter,kc-ne_53_ter,Kansas City,NE 53rd Ter,NE 53 Ter,39.191554,-94.580728,39.191554,-94.580728,0.00,same six-decimal reference
+kc-ne_54th_st,kc-ne_54_st,Kansas City,NE 54th St,NE 54 St,39.191474,-94.555952,39.192335,-94.579466,2028.69,same normalized name; continuity unverified
+kc-ne_54th_ter,kc-ne_54_ter,Kansas City,NE 54th Ter,NE 54 Ter,39.193190,-94.578106,39.193446,-94.576298,158.39,same normalized name; continuity unverified
+kc-ne_55th_st,kc-ne_55_st,Kansas City,NE 55th St,NE 55 St,39.194299,-94.576293,39.193314,-94.560273,1384.90,same normalized name; continuity unverified
+kc-ne_55th_ter,kc-ne_55_ter,Kansas City,NE 55th Ter,NE 55 Ter,39.194663,-94.560069,39.194344,-94.557155,253.61,same normalized name; continuity unverified
+kc-ne_56th_pl,kc-ne_56_pl,Kansas City,NE 56th Pl,NE 56 Pl,39.195605,-94.520918,39.195605,-94.520918,0.00,same six-decimal reference
+kc-ne_56th_st,kc-ne_56_st,Kansas City,NE 56th St,NE 56 St,39.194766,-94.501668,39.193931,-94.482141,1685.34,same normalized name; continuity unverified
+kc-ne_56th_ter,kc-ne_56_ter,Kansas City,NE 56th Ter,NE 56 Ter,39.196504,-94.520900,39.196504,-94.520900,0.00,same six-decimal reference
+kc-ne_57th_pl,kc-ne_57_pl,Kansas City,NE 57th Pl,NE 57 Pl,39.197329,-94.530265,39.197329,-94.530265,0.00,same six-decimal reference
+kc-ne_57th_st,kc-ne_57_st,Kansas City,NE 57th St,NE 57 St,39.197317,-94.516880,39.197375,-94.520841,341.39,same normalized name; continuity unverified
+kc-ne_57th_ter,kc-ne_57_ter,Kansas City,NE 57th Ter,NE 57 Ter,39.198160,-94.520832,39.198160,-94.520832,0.00,same six-decimal reference
+kc-ne_58th_st,kc-ne_58_st,Kansas City,NE 58th St,NE 58 St,39.198948,-94.520888,39.200322,-94.514816,545.08,same normalized name; continuity unverified
+kc-ne_58th_ter,kc-ne_58_ter,Kansas City,NE 58th Ter,NE 58 Ter,39.200415,-94.528418,39.200415,-94.528418,0.00,same six-decimal reference
+kc-ne_59th_st,kc-ne_59_st,Kansas City,NE 59th St,NE 59 St,39.201197,-94.530198,39.201197,-94.530198,0.00,same six-decimal reference
+kc-ne_59th_ter,kc-ne_59_ter,Kansas City,NE 59th Ter,NE 59 Ter,39.201978,-94.530284,39.201978,-94.530284,0.00,same six-decimal reference
+kc-ne_60th_ct,kc-ne_60_ct,Kansas City,NE 60th Ct,NE 60 Ct,39.202986,-94.529643,39.202986,-94.529643,0.00,same six-decimal reference
+kc-ne_60th_st,kc-ne_60_st,Kansas City,NE 60th St,NE 60 St,39.202243,-94.513628,39.202243,-94.513628,0.00,same six-decimal reference
+kc-ne_60th_ter,kc-ne_60_ter,Kansas City,NE 60th Ter,NE 60 Ter,39.203577,-94.520806,39.203660,-94.522085,110.59,same normalized name; continuity unverified
+kc-ne_61st_ct,kc-ne_61_ct,Kansas City,NE 61st Ct,NE 61 Ct,39.203997,-94.528747,39.203997,-94.528747,0.00,same six-decimal reference
+kc-ne_61st_pl,kc-ne_61_pl,Kansas City,NE 61st Pl,NE 61 Pl,39.204210,-94.529325,39.204210,-94.529325,0.00,same six-decimal reference
+kc-ne_61st_st,kc-ne_61_st,Kansas City,NE 61st St,NE 61 St,39.204454,-94.514313,39.204454,-94.514313,0.00,same six-decimal reference
+kc-ne_62nd_ct,kc-ne_62_ct,Kansas City,NE 62nd Ct,NE 62 Ct,39.207242,-94.526096,39.207242,-94.526096,0.00,same six-decimal reference
+kc-ne_62nd_st,kc-ne_62_st,Kansas City,NE 62nd St,NE 62 St,39.206278,-94.523818,39.205989,-94.520823,260.05,same normalized name; continuity unverified
+kc-ne_62nd_ter,kc-ne_62_ter,Kansas City,NE 62nd Ter,NE 62 Ter,39.205978,-94.530056,39.205978,-94.530056,0.00,same six-decimal reference
+kc-ne_63rd_st,kc-ne_63_st,Kansas City,NE 63rd St,NE 63 St,39.206994,-94.529047,39.208207,-94.520803,723.00,same normalized name; continuity unverified
+kc-ne_63rd_ter,kc-ne_63_ter,Kansas City,NE 63rd Ter,NE 63 Ter,39.209049,-94.520037,39.209049,-94.520037,0.00,same six-decimal reference
+kc-ne_65th_ter,kc-ne_65_ter,Kansas City,NE 65th Ter,NE 65 Ter,39.211887,-94.521171,39.211883,-94.523019,159.22,same normalized name; continuity unverified
+kc-ne_67th_ct,kc-ne_67_ct,Kansas City,NE 67th Ct,NE 67 Ct,39.216025,-94.518517,39.216025,-94.518517,0.00,same six-decimal reference
+kc-ne_68th_ter,kc-ne_68_ter,Kansas City,NE 68th Ter,NE 68 Ter,39.218049,-94.518717,39.217865,-94.520746,175.99,same normalized name; continuity unverified
+kc-ne_69th_ct,kc-ne_69_ct,Kansas City,NE 69th Ct,NE 69 Ct,39.219670,-94.494424,39.219670,-94.494424,0.00,same six-decimal reference
+kc-ne_69th_st,kc-ne_69_st,Kansas City,NE 69th St,NE 69 St,39.220542,-94.495813,39.219755,-94.517910,1905.56,same normalized name; continuity unverified
+kc-ne_71st_ter,kc-ne_71_ter,Kansas City,NE 71st Ter,NE 71 Ter,39.223261,-94.528149,39.221179,-94.520646,686.54,same normalized name; continuity unverified
+kc-ne_72nd_st,kc-ne_72_st,Kansas City,NE 72nd St,NE 72 St,39.223979,-94.529747,39.223499,-94.474560,4754.15,same normalized name; continuity unverified
+kc-ne_72nd_ter,kc-ne_72_ter,Kansas City,NE 72nd Ter,NE 72 Ter,39.223991,-94.477819,39.223991,-94.477819,0.00,same six-decimal reference
+kc-ne_73rd_ct,kc-ne_73_ct,Kansas City,NE 73rd Ct,NE 73 Ct,39.224937,-94.482956,39.224707,-94.476699,539.58,same normalized name; continuity unverified
+kc-ne_73rd_st,kc-ne_73_st,Kansas City,NE 73rd St,NE 73 St,39.224937,-94.474525,39.224937,-94.474525,0.00,same six-decimal reference
+kc-ne_73rd_ter,kc-ne_73_ter,Kansas City,NE 73rd Ter,NE 73 Ter,39.225323,-94.494956,39.224967,-94.483109,1021.26,same normalized name; continuity unverified
+kc-ne_74th_ct,kc-ne_74_ct,Kansas City,NE 74th Ct,NE 74 Ct,39.226297,-94.479260,39.226297,-94.479260,0.00,same six-decimal reference
+kc-ne_74th_st,kc-ne_74_st,Kansas City,NE 74th St,NE 74 St,39.226118,-94.485701,39.225521,-94.486466,93.54,same normalized name; continuity unverified
+kc-ne_74th_ter,kc-ne_74_ter,Kansas City,NE 74th Ter,NE 74 Ter,39.227444,-94.478681,39.229222,-94.487511,785.85,same normalized name; continuity unverified
+kc-ne_75th_ct,kc-ne_75_ct,Kansas City,NE 75th Ct,NE 75 Ct,39.229574,-94.488588,39.229574,-94.488588,0.00,same six-decimal reference
+kc-ne_75th_st,kc-ne_75_st,Kansas City,NE 75th St,NE 75 St,39.228520,-94.489621,39.228923,-94.474393,1312.42,same normalized name; continuity unverified
+kc-ne_75th_ter,kc-ne_75_ter,Kansas City,NE 75th Ter,NE 75 Ter,39.230250,-94.491471,39.230297,-94.491538,7.79,same normalized name; continuity unverified
+kc-ne_76th_st,kc-ne_76_st,Kansas City,NE 76th St,NE 76 St,39.231202,-94.529769,39.231202,-94.529769,0.00,same six-decimal reference
+kc-ne_76th_ter,kc-ne_76_ter,Kansas City,NE 76th Ter,NE 76 Ter,39.231512,-94.479567,39.230283,-94.488301,764.59,same normalized name; continuity unverified
+kc-ne_77th_st,kc-ne_77_st,Kansas City,NE 77th St,NE 77 St,39.234190,-94.566156,39.234190,-94.566156,0.00,same six-decimal reference
+kc-ne_77th_ter,kc-ne_77_ter,Kansas City,NE 77th Ter,NE 77 Ter,39.235033,-94.566553,39.235033,-94.566553,0.00,same six-decimal reference
+kc-ne_78th_st,kc-ne_78_st,Kansas City,NE 78th St,NE 78 St,39.235007,-94.556450,39.235815,-94.564940,736.71,same normalized name; continuity unverified
+kc-ne_78th_ter,kc-ne_78_ter,Kansas City,NE 78th Ter,NE 78 Ter,39.236164,-94.560779,39.236164,-94.560779,0.00,same six-decimal reference
+kc-ne_79th_pl,kc-ne_79_pl,Kansas City,NE 79th Pl,NE 79 Pl,39.236685,-94.573617,39.237546,-94.551791,1882.19,same normalized name; continuity unverified
+kc-ne_79th_st,kc-ne_79_st,Kansas City,NE 79th St,NE 79 St,39.237121,-94.566522,39.237121,-94.566522,0.00,same six-decimal reference
+kc-ne_79th_ter,kc-ne_79_ter,Kansas City,NE 79th Ter,NE 79 Ter,39.238208,-94.555455,39.238231,-94.580412,2149.37,same normalized name; continuity unverified
+kc-ne_93rd_st,kc-ne_93_st,Kansas City,NE 93rd St,NE 93 St,39.262878,-94.568629,39.262309,-94.579465,935.05,same normalized name; continuity unverified
+kc-ne_98th_ter,kc-ne_98_ter,Kansas City,NE 98th Ter,NE 98 Ter,39.271712,-94.569972,39.272590,-94.570380,103.75,same normalized name; continuity unverified
+kc-nw_100th_st,kc-nw_100_st,Kansas City,NW 100th St,NW 100 St,39.276178,-94.672095,39.276178,-94.672095,0.00,same six-decimal reference
+kc-nw_100th_ter,kc-nw_100_ter,Kansas City,NW 100th Ter,NW 100 Ter,39.275273,-94.583519,39.275273,-94.583519,0.00,same six-decimal reference
+kc-nw_101st_ct,kc-nw_101_ct,Kansas City,NW 101st Ct,NW 101 Ct,39.277505,-94.650961,39.277505,-94.650961,0.00,same six-decimal reference
+kc-nw_101st_pl,kc-nw_101_pl,Kansas City,NW 101st Pl,NW 101 Pl,39.277840,-94.579967,39.277840,-94.579967,0.00,same six-decimal reference
+kc-nw_101st_st,kc-nw_101_st,Kansas City,NW 101st St,NW 101 St,39.276229,-94.653443,39.276229,-94.653443,0.00,same six-decimal reference
+kc-nw_101st_ter,kc-nw_101_ter,Kansas City,NW 101st Ter,NW 101 Ter,39.276398,-94.660570,39.277990,-94.649082,1004.55,same normalized name; continuity unverified
+kc-nw_102nd_st,kc-nw_102_st,Kansas City,NW 102nd St,NW 102 St,39.279616,-94.580673,39.279616,-94.580673,0.00,same six-decimal reference
+kc-nw_102nd_ter,kc-nw_102_ter,Kansas City,NW 102nd Ter,NW 102 Ter,39.278837,-94.654866,39.279825,-94.580828,6373.59,same normalized name; continuity unverified
+kc-nw_103rd_st,kc-nw_103_st,Kansas City,NW 103rd St,NW 103 St,39.280732,-94.650049,39.281998,-94.646816,311.85,same normalized name; continuity unverified
+kc-nw_104th_st,kc-nw_104_st,Kansas City,NW 104th St,NW 104 St,39.285447,-94.711806,39.285447,-94.711806,0.00,same six-decimal reference
+kc-nw_105th_st,kc-nw_105_st,Kansas City,NW 105th St,NW 105 St,39.284363,-94.654765,39.283590,-94.671545,1446.76,same normalized name; continuity unverified
+kc-nw_106th_st,kc-nw_106_st,Kansas City,NW 106th St,NW 106 St,39.285255,-94.675387,39.285255,-94.675387,0.00,same six-decimal reference
+kc-nw_106th_ter,kc-nw_106_ter,Kansas City,NW 106th Ter,NW 106 Ter,39.285935,-94.667615,39.286511,-94.580671,7483.03,same normalized name; continuity unverified
+kc-nw_107th_st,kc-nw_107_st,Kansas City,NW 107th St,NW 107 St,39.288607,-94.647527,39.286497,-94.651696,428.70,same normalized name; continuity unverified
+kc-nw_107th_ter,kc-nw_107_ter,Kansas City,NW 107th Ter,NW 107 Ter,39.288092,-94.668126,39.288092,-94.668126,0.00,same six-decimal reference
+kc-nw_108th_ct,kc-nw_108_ct,Kansas City,NW 108th Ct,NW 108 Ct,39.290577,-94.643679,39.290863,-94.643073,61.08,same normalized name; continuity unverified
+kc-nw_108th_ter,kc-nw_108_ter,Kansas City,NW 108th Ter,NW 108 Ter,39.289966,-94.641330,39.290092,-94.640604,64.03,same normalized name; continuity unverified
+kc-nw_109th_st,kc-nw_109_st,Kansas City,NW 109th St,NW 109 St,39.290442,-94.667674,39.290931,-94.592574,6463.23,same normalized name; continuity unverified
+kc-nw_109th_ter,kc-nw_109_ter,Kansas City,NW 109th Ter,NW 109 Ter,39.291883,-94.593782,39.291883,-94.593782,0.00,same six-decimal reference
+kc-nw_110th_ct,kc-nw_110_ct,Kansas City,NW 110th Ct,NW 110 Ct,39.293875,-94.640466,39.292672,-94.642616,228.31,same normalized name; continuity unverified
+kc-nw_110th_st,kc-nw_110_st,Kansas City,NW 110th St,NW 110 St,39.292834,-94.668116,39.292832,-94.641997,2247.70,same normalized name; continuity unverified
+kc-nw_110th_ter,kc-nw_110_ter,Kansas City,NW 110th Ter,NW 110 Ter,39.294731,-94.589047,39.294099,-94.583455,486.32,same normalized name; continuity unverified
+kc-nw_111th_st,kc-nw_111_st,Kansas City,NW 111th St,NW 111 St,39.295155,-94.580188,39.295155,-94.580188,0.00,same six-decimal reference
+kc-nw_112th_pl,kc-nw_112_pl,Kansas City,NW 112th Pl,NW 112 Pl,39.299969,-94.587216,39.299969,-94.587216,0.00,same six-decimal reference
+kc-nw_112th_st,kc-nw_112_st,Kansas City,NW 112th St,NW 112 St,39.296533,-94.668121,39.295717,-94.687983,1711.57,same normalized name; continuity unverified
+kc-nw_112th_ter,kc-nw_112_ter,Kansas City,NW 112th Ter,NW 112 Ter,39.298699,-94.587641,39.298696,-94.587241,34.42,same normalized name; continuity unverified
+kc-nw_113th_st,kc-nw_113_st,Kansas City,NW 113th St,NW 113 St,39.301035,-94.589232,39.301035,-94.589232,0.00,same six-decimal reference
+kc-nw_114th_ct,kc-nw_114_ct,Kansas City,NW 114th Ct,NW 114 Ct,39.301840,-94.580110,39.301840,-94.580110,0.00,same six-decimal reference
+kc-nw_117th_ter,kc-nw_117_ter,Kansas City,NW 117th Ter,NW 117 Ter,39.306633,-94.613822,39.306633,-94.613822,0.00,same six-decimal reference
+kc-nw_119th_ter,kc-nw_119_ter,Kansas City,NW 119th Ter,NW 119 Ter,39.310447,-94.682214,39.310447,-94.682214,0.00,same six-decimal reference
+kc-nw_120th_st,kc-nw_120_st,Kansas City,NW 120th St,NW 120 St,39.310608,-94.754613,39.310608,-94.754613,0.00,same six-decimal reference
+kc-nw_122nd_st,kc-nw_122_st,Kansas City,NW 122nd St,NW 122 St,39.314613,-94.671073,39.315203,-94.683394,1061.99,same normalized name; continuity unverified
+kc-nw_123rd_ct,kc-nw_123_ct,Kansas City,NW 123rd Ct,NW 123 Ct,39.315203,-94.683394,39.316214,-94.668336,1300.28,same normalized name; continuity unverified
+kc-nw_123rd_ter,kc-nw_123_ter,Kansas City,NW 123rd Ter,NW 123 Ter,39.317717,-94.649086,39.317717,-94.649086,0.00,same six-decimal reference
+kc-nw_124th_st,kc-nw_124_st,Kansas City,NW 124th St,NW 124 St,39.318252,-94.580264,39.317800,-94.668315,7574.75,same normalized name; continuity unverified
+kc-nw_126th_ter,kc-nw_126_ter,Kansas City,NW 126th Ter,NW 126 Ter,39.323697,-94.639595,39.323697,-94.639595,0.00,same six-decimal reference
+kc-nw_128th_st,kc-nw_128_st,Kansas City,NW 128th St,NW 128 St,39.325567,-94.649014,39.325613,-94.600686,4156.97,same normalized name; continuity unverified
+kc-nw_132nd_st,kc-nw_132_st,Kansas City,NW 132nd St,NW 132 St,39.332109,-94.579809,39.332109,-94.579809,0.00,same six-decimal reference
+kc-nw_136th_st,kc-nw_136_st,Kansas City,NW 136th St,NW 136 St,39.339143,-94.751441,39.340047,-94.667322,7234.80,same normalized name; continuity unverified
+kc-nw_144th_st,kc-nw_144_st,Kansas City,NW 144th St,NW 144 St,39.354169,-94.665579,39.354688,-94.667615,184.32,same normalized name; continuity unverified
+kc-nw_38th_st,kc-nw_38_st,Kansas City,NW 38th St,NW 38 St,39.163578,-94.581577,39.163578,-94.581577,0.00,same six-decimal reference
+kc-nw_39th_st,kc-nw_39_st,Kansas City,NW 39th St,NW 39 St,39.165232,-94.581520,39.165232,-94.581520,0.00,same six-decimal reference
+kc-nw_40th_st,kc-nw_40_st,Kansas City,NW 40th St,NW 40 St,39.166424,-94.581482,39.166424,-94.581482,0.00,same six-decimal reference
+kc-nw_40th_ter,kc-nw_40_ter,Kansas City,NW 40th Ter,NW 40 Ter,39.167362,-94.588286,39.167362,-94.588286,0.00,same six-decimal reference
+kc-nw_41st_ter,kc-nw_41_ter,Kansas City,NW 41st Ter,NW 41 Ter,39.169201,-94.581520,39.169201,-94.581520,0.00,same six-decimal reference
+kc-nw_42nd_ter,kc-nw_42_ter,Kansas City,NW 42nd Ter,NW 42 Ter,39.171460,-94.590881,39.171360,-94.591622,64.84,same normalized name; continuity unverified
+kc-nw_43rd_st,kc-nw_43_st,Kansas City,NW 43rd St,NW 43 St,39.172016,-94.589497,39.172163,-94.581560,684.40,same normalized name; continuity unverified
+kc-nw_43rd_ter,kc-nw_43_ter,Kansas City,NW 43rd Ter,NW 43 Ter,39.173446,-94.589391,39.173757,-94.581457,684.80,same normalized name; continuity unverified
+kc-nw_44th_st,kc-nw_44_st,Kansas City,NW 44th St,NW 44 St,39.174885,-94.582240,39.174511,-94.583882,147.52,same normalized name; continuity unverified
+kc-nw_47th_st,kc-nw_47_st,Kansas City,NW 47th St,NW 47 St,39.178531,-94.585770,39.179480,-94.596669,945.35,same normalized name; continuity unverified
+kc-nw_47th_ter,kc-nw_47_ter,Kansas City,NW 47th Ter,NW 47 Ter,39.179460,-94.598383,39.179384,-94.566727,2728.61,same normalized name; continuity unverified
+kc-nw_51st_st,kc-nw_51_st,Kansas City,NW 51st St,NW 51 St,39.185160,-94.588735,39.185160,-94.588735,0.00,same six-decimal reference
+kc-nw_51st_ter,kc-nw_51_ter,Kansas City,NW 51st Ter,NW 51 Ter,39.186099,-94.588406,39.186099,-94.588406,0.00,same six-decimal reference
+kc-nw_52nd_st,kc-nw_52_st,Kansas City,NW 52nd St,NW 52 St,39.188886,-94.635583,39.189118,-94.619169,1414.85,same normalized name; continuity unverified
+kc-nw_52nd_ter,kc-nw_52_ter,Kansas City,NW 52nd Ter,NW 52 Ter,39.189684,-94.650903,39.189684,-94.650903,0.00,same six-decimal reference
+kc-nw_53rd_st,kc-nw_53_st,Kansas City,NW 53rd St,NW 53 St,39.190284,-94.601314,39.190284,-94.601314,0.00,same six-decimal reference
+kc-nw_53rd_ter,kc-nw_53_ter,Kansas City,NW 53rd Ter,NW 53 Ter,39.191280,-94.648163,39.191280,-94.648163,0.00,same six-decimal reference
+kc-nw_54th_st,kc-nw_54_st,Kansas City,NW 54th St,NW 54 St,39.191777,-94.597388,39.192532,-94.605638,715.92,same normalized name; continuity unverified
+kc-nw_55th_st,kc-nw_55_st,Kansas City,NW 55th St,NW 55 St,39.194305,-94.601225,39.194199,-94.614118,1111.14,same normalized name; continuity unverified
+kc-nw_55th_ter,kc-nw_55_ter,Kansas City,NW 55th Ter,NW 55 Ter,39.195064,-94.600466,39.194456,-94.586560,1200.27,same normalized name; continuity unverified
+kc-nw_56th_st,kc-nw_56_st,Kansas City,NW 56th St,NW 56 St,39.196157,-94.653678,39.196337,-94.620705,2841.50,same normalized name; continuity unverified
+kc-nw_56th_ter,kc-nw_56_ter,Kansas City,NW 56th Ter,NW 56 Ter,39.197882,-94.606885,39.196605,-94.625696,1627.21,same normalized name; continuity unverified
+kc-nw_57th_ct,kc-nw_57_ct,Kansas City,NW 57th Ct,NW 57 Ct,39.197506,-94.636064,39.197506,-94.636064,0.00,same six-decimal reference
+kc-nw_57th_pl,kc-nw_57_pl,Kansas City,NW 57th Pl,NW 57 Pl,39.198916,-94.637546,39.198916,-94.637546,0.00,same six-decimal reference
+kc-nw_57th_st,kc-nw_57_st,Kansas City,NW 57th St,NW 57 St,39.197717,-94.633667,39.198470,-94.641175,652.38,same normalized name; continuity unverified
+kc-nw_57th_ter,kc-nw_57_ter,Kansas City,NW 57th Ter,NW 57 Ter,39.198023,-94.639269,39.198662,-94.618598,1782.68,same normalized name; continuity unverified
+kc-nw_58th_st,kc-nw_58_st,Kansas City,NW 58th St,NW 58 St,39.199768,-94.638086,39.199756,-94.637504,50.17,same normalized name; continuity unverified
+kc-nw_58th_ter,kc-nw_58_ter,Kansas City,NW 58th Ter,NW 58 Ter,39.202002,-94.652557,39.201251,-94.634574,1551.81,same normalized name; continuity unverified
+kc-nw_59th_st,kc-nw_59_st,Kansas City,NW 59th St,NW 59 St,39.201173,-94.618656,39.201158,-94.601145,1508.90,same normalized name; continuity unverified
+kc-nw_59th_ter,kc-nw_59_ter,Kansas City,NW 59th Ter,NW 59 Ter,39.204437,-94.650925,39.202856,-94.637634,1158.64,same normalized name; continuity unverified
+kc-nw_60th_ct,kc-nw_60_ct,Kansas City,NW 60th Ct,NW 60 Ct,39.204601,-94.630200,39.204601,-94.630200,0.00,same six-decimal reference
+kc-nw_60th_pl,kc-nw_60_pl,Kansas City,NW 60th Pl,NW 60 Pl,39.204534,-94.625805,39.204534,-94.625805,0.00,same six-decimal reference
+kc-nw_60th_st,kc-nw_60_st,Kansas City,NW 60th St,NW 60 St,39.203057,-94.648302,39.204063,-94.637521,935.66,same normalized name; continuity unverified
+kc-nw_60th_ter,kc-nw_60_ter,Kansas City,NW 60th Ter,NW 60 Ter,39.204189,-94.645678,39.204189,-94.645678,0.00,same six-decimal reference
+kc-nw_61st_ct,kc-nw_61_ct,Kansas City,NW 61st Ct,NW 61 Ct,39.205388,-94.593510,39.205388,-94.593510,0.00,same six-decimal reference
+kc-nw_61st_st,kc-nw_61_st,Kansas City,NW 61st St,NW 61 St,39.205523,-94.634714,39.205523,-94.634714,0.00,same six-decimal reference
+kc-nw_61st_ter,kc-nw_61_ter,Kansas City,NW 61st Ter,NW 61 Ter,39.206202,-94.637427,39.206202,-94.637427,0.00,same six-decimal reference
+kc-nw_62nd_ct,kc-nw_62_ct,Kansas City,NW 62nd Ct,NW 62 Ct,39.206225,-94.647190,39.205948,-94.646284,83.92,same normalized name; continuity unverified
+kc-nw_62nd_st,kc-nw_62_st,Kansas City,NW 62nd St,NW 62 St,39.207617,-94.636797,39.207617,-94.636797,0.00,same six-decimal reference
+kc-nw_62nd_ter,kc-nw_62_ter,Kansas City,NW 62nd Ter,NW 62 Ter,39.207760,-94.634190,39.207838,-94.634841,56.76,same normalized name; continuity unverified
+kc-nw_63rd_ct,kc-nw_63_ct,Kansas City,NW 63rd Ct,NW 63 Ct,39.208647,-94.600708,39.208647,-94.600708,0.00,same six-decimal reference
+kc-nw_63rd_pl,kc-nw_63_pl,Kansas City,NW 63rd Pl,NW 63 Pl,39.208995,-94.628783,39.208995,-94.628783,0.00,same six-decimal reference
+kc-nw_63rd_st,kc-nw_63_st,Kansas City,NW 63rd St,NW 63 St,39.207677,-94.650117,39.208760,-94.599640,4350.76,same normalized name; continuity unverified
+kc-nw_63rd_ter,kc-nw_63_ter,Kansas City,NW 63rd Ter,NW 63 Ter,39.208492,-94.648578,39.209659,-94.597845,4373.02,same normalized name; continuity unverified
+kc-nw_64th_pl,kc-nw_64_pl,Kansas City,NW 64th Pl,NW 64 Pl,39.211037,-94.629801,39.211382,-94.606791,1982.83,same normalized name; continuity unverified
+kc-nw_64th_st,kc-nw_64_st,Kansas City,NW 64th St,NW 64 St,39.210549,-94.638744,39.210458,-94.608460,2609.20,same normalized name; continuity unverified
+kc-nw_64th_ter,kc-nw_64_ter,Kansas City,NW 64th Ter,NW 64 Ter,39.211135,-94.635316,39.211667,-94.645989,921.44,same normalized name; continuity unverified
+kc-nw_65th_ct,kc-nw_65_ct,Kansas City,NW 65th Ct,NW 65 Ct,39.213483,-94.633285,39.213483,-94.633285,0.00,same six-decimal reference
+kc-nw_65th_st,kc-nw_65_st,Kansas City,NW 65th St,NW 65 St,39.212528,-94.633452,39.212170,-94.652731,1661.46,same normalized name; continuity unverified
+kc-nw_65th_ter,kc-nw_65_ter,Kansas City,NW 65th Ter,NW 65 Ter,39.213766,-94.653272,39.213766,-94.653272,0.00,same six-decimal reference
+kc-nw_66th_ct,kc-nw_66_ct,Kansas City,NW 66th Ct,NW 66 Ct,39.214468,-94.632953,39.214468,-94.632953,0.00,same six-decimal reference
+kc-nw_66th_st,kc-nw_66_st,Kansas City,NW 66th St,NW 66 St,39.213839,-94.635613,39.213588,-94.598911,3162.12,same normalized name; continuity unverified
+kc-nw_66th_ter,kc-nw_66_ter,Kansas City,NW 66th Ter,NW 66 Ter,39.216152,-94.648193,39.214888,-94.640487,678.59,same normalized name; continuity unverified
+kc-nw_67th_st,kc-nw_67_st,Kansas City,NW 67th St,NW 67 St,39.214881,-94.640187,39.215619,-94.635612,402.59,same normalized name; continuity unverified
+kc-nw_67th_ter,kc-nw_67_ter,Kansas City,NW 67th Ter,NW 67 Ter,39.216389,-94.655918,39.216389,-94.655918,0.00,same six-decimal reference
+kc-nw_68th_pl,kc-nw_68_pl,Kansas City,NW 68th Pl,NW 68 Pl,39.218048,-94.590428,39.218048,-94.590428,0.00,same six-decimal reference
+kc-nw_68th_st,kc-nw_68_st,Kansas City,NW 68th St,NW 68 St,39.217612,-94.672700,39.218382,-94.677911,457.01,same normalized name; continuity unverified
+kc-nw_68th_ter,kc-nw_68_ter,Kansas City,NW 68th Ter,NW 68 Ter,39.219000,-94.646810,39.219000,-94.646810,0.00,same six-decimal reference
+kc-nw_69th_pl,kc-nw_69_pl,Kansas City,NW 69th Pl,NW 69 Pl,39.220674,-94.590001,39.220674,-94.590001,0.00,same six-decimal reference
+kc-nw_69th_st,kc-nw_69_st,Kansas City,NW 69th St,NW 69 St,39.219615,-94.668691,39.219615,-94.668691,0.00,same six-decimal reference
+kc-nw_69th_ter,kc-nw_69_ter,Kansas City,NW 69th Ter,NW 69 Ter,39.219728,-94.671133,39.220361,-94.669483,158.61,same normalized name; continuity unverified
+kc-nw_70th_ct,kc-nw_70_ct,Kansas City,NW 70th Ct,NW 70 Ct,39.222409,-94.635877,39.221648,-94.592915,3701.84,same normalized name; continuity unverified
+kc-nw_70th_st,kc-nw_70_st,Kansas City,NW 70th St,NW 70 St,39.221400,-94.640652,39.222993,-94.673079,2798.96,same normalized name; continuity unverified
+kc-nw_70th_ter,kc-nw_70_ter,Kansas City,NW 70th Ter,NW 70 Ter,39.221998,-94.656463,39.221998,-94.656463,0.00,same six-decimal reference
+kc-nw_71st_ct,kc-nw_71_ct,Kansas City,NW 71st Ct,NW 71 Ct,39.223906,-94.593113,39.223906,-94.593113,0.00,same six-decimal reference
+kc-nw_71st_st,kc-nw_71_st,Kansas City,NW 71st St,NW 71 St,39.222467,-94.640389,39.223681,-94.640665,137.07,same normalized name; continuity unverified
+kc-nw_71st_ter,kc-nw_71_ter,Kansas City,NW 71st Ter,NW 71 Ter,39.222548,-94.619343,39.222657,-94.619536,20.57,same normalized name; continuity unverified
+kc-nw_72nd_st,kc-nw_72_st,Kansas City,NW 72nd St,NW 72 St,39.224974,-94.640502,39.225465,-94.669549,2502.68,same normalized name; continuity unverified
+kc-nw_72nd_ter,kc-nw_72_ter,Kansas City,NW 72nd Ter,NW 72 Ter,39.225663,-94.659705,39.225663,-94.659705,0.00,same six-decimal reference
+kc-nw_73rd_ct,kc-nw_73_ct,Kansas City,NW 73rd Ct,NW 73 Ct,39.227667,-94.672762,39.227280,-94.668796,344.32,same normalized name; continuity unverified
+kc-nw_73rd_pl,kc-nw_73_pl,Kansas City,NW 73rd Pl,NW 73 Pl,39.227915,-94.664847,39.227624,-94.667881,263.33,same normalized name; continuity unverified
+kc-nw_73rd_st,kc-nw_73_st,Kansas City,NW 73rd St,NW 73 St,39.227393,-94.659095,39.227393,-94.659095,0.00,same six-decimal reference
+kc-nw_73rd_ter,kc-nw_73_ter,Kansas City,NW 73rd Ter,NW 73 Ter,39.228059,-94.664192,39.228059,-94.664192,0.00,same six-decimal reference
+kc-nw_74th_ct,kc-nw_74_ct,Kansas City,NW 74th Ct,NW 74 Ct,39.229264,-94.672782,39.229264,-94.672782,0.00,same six-decimal reference
+kc-nw_74th_pl,kc-nw_74_pl,Kansas City,NW 74th Pl,NW 74 Pl,39.230507,-94.596611,39.230507,-94.596611,0.00,same six-decimal reference
+kc-nw_74th_st,kc-nw_74_st,Kansas City,NW 74th St,NW 74 St,39.229059,-94.678424,39.229528,-94.668098,890.95,same normalized name; continuity unverified
+kc-nw_74th_ter,kc-nw_74_ter,Kansas City,NW 74th Ter,NW 74 Ter,39.230135,-94.667562,39.230527,-94.669771,195.20,same normalized name; continuity unverified
+kc-nw_75th_ct,kc-nw_75_ct,Kansas City,NW 75th Ct,NW 75 Ct,39.230431,-94.622950,39.230431,-94.622950,0.00,same six-decimal reference
+kc-nw_75th_st,kc-nw_75_st,Kansas City,NW 75th St,NW 75 St,39.231100,-94.659081,39.231100,-94.659081,0.00,same six-decimal reference
+kc-nw_75th_ter,kc-nw_75_ter,Kansas City,NW 75th Ter,NW 75 Ter,39.231454,-94.663503,39.231454,-94.663503,0.00,same six-decimal reference
+kc-nw_76th_pl,kc-nw_76_pl,Kansas City,NW 76th Pl,NW 76 Pl,39.234536,-94.669416,39.233441,-94.661123,724.57,same normalized name; continuity unverified
+kc-nw_76th_st,kc-nw_76_st,Kansas City,NW 76th St,NW 76 St,39.232506,-94.628646,39.231819,-94.601227,2362.85,same normalized name; continuity unverified
+kc-nw_76th_ter,kc-nw_76_ter,Kansas City,NW 76th Ter,NW 76 Ter,39.233570,-94.661014,39.233947,-94.676388,1324.80,same normalized name; continuity unverified
+kc-nw_76th_way,kc-nw_76_way,Kansas City,NW 76th Way,NW 76 Way,39.233614,-94.668512,39.233614,-94.668512,0.00,same six-decimal reference
+kc-nw_77th_pl,kc-nw_77_pl,Kansas City,NW 77th Pl,NW 77 Pl,39.237219,-94.668581,39.237219,-94.668581,0.00,same six-decimal reference
+kc-nw_77th_st,kc-nw_77_st,Kansas City,NW 77th St,NW 77 St,39.234089,-94.659800,39.235283,-94.664897,458.63,same normalized name; continuity unverified
+kc-nw_77th_ter,kc-nw_77_ter,Kansas City,NW 77th Ter,NW 77 Ter,39.236608,-94.677165,39.236608,-94.677165,0.00,same six-decimal reference
+kc-nw_78th_ct,kc-nw_78_ct,Kansas City,NW 78th Ct,NW 78 Ct,39.234746,-94.649426,39.237118,-94.674462,2172.32,same normalized name; continuity unverified
+kc-nw_78th_pl,kc-nw_78_pl,Kansas City,NW 78th Pl,NW 78 Pl,39.236871,-94.653299,39.238943,-94.642734,938.61,same normalized name; continuity unverified
+kc-nw_78th_st,kc-nw_78_st,Kansas City,NW 78th St,NW 78 St,39.237712,-94.676402,39.237712,-94.676402,0.00,same six-decimal reference
+kc-nw_78th_ter,kc-nw_78_ter,Kansas City,NW 78th Ter,NW 78 Ter,39.238147,-94.677268,39.238147,-94.677268,0.00,same six-decimal reference
+kc-nw_79th_ct,kc-nw_79_ct,Kansas City,NW 79th Ct,NW 79 Ct,39.239081,-94.665330,39.239081,-94.665330,0.00,same six-decimal reference
+kc-nw_79th_pl,kc-nw_79_pl,Kansas City,NW 79th Pl,NW 79 Pl,39.238846,-94.668486,39.238846,-94.668486,0.00,same six-decimal reference
+kc-nw_79th_st,kc-nw_79_st,Kansas City,NW 79th St,NW 79 St,39.237991,-94.663709,39.238616,-94.651996,1011.15,same normalized name; continuity unverified
+kc-nw_79th_ter,kc-nw_79_ter,Kansas City,NW 79th Ter,NW 79 Ter,39.238689,-94.658992,39.241016,-94.632109,2329.61,same normalized name; continuity unverified
+kc-nw_80th_ct,kc-nw_80_ct,Kansas City,NW 80th Ct,NW 80 Ct,39.241729,-94.641436,39.241729,-94.641436,0.00,same six-decimal reference
+kc-nw_80th_st,kc-nw_80_st,Kansas City,NW 80th St,NW 80 St,39.239682,-94.676528,39.240205,-94.677665,113.89,same normalized name; continuity unverified
+kc-nw_80th_ter,kc-nw_80_ter,Kansas City,NW 80th Ter,NW 80 Ter,39.240960,-94.676471,39.240960,-94.676471,0.00,same six-decimal reference
+kc-nw_81st_ct,kc-nw_81_ct,Kansas City,NW 81st Ct,NW 81 Ct,39.241738,-94.676311,39.241738,-94.676311,0.00,same six-decimal reference
+kc-nw_81st_pl,kc-nw_81_pl,Kansas City,NW 81st Pl,NW 81 Pl,39.242811,-94.675300,39.242811,-94.675300,0.00,same six-decimal reference
+kc-nw_81st_st,kc-nw_81_st,Kansas City,NW 81st St,NW 81 St,39.241066,-94.658901,39.241869,-94.643043,1368.59,same normalized name; continuity unverified
+kc-nw_81st_ter,kc-nw_81_ter,Kansas City,NW 81st Ter,NW 81 Ter,39.242511,-94.682160,39.242511,-94.682160,0.00,same six-decimal reference
+kc-nw_82nd_ct,kc-nw_82_ct,Kansas City,NW 82nd Ct,NW 82 Ct,39.242871,-94.654124,39.244496,-94.675556,1854.47,same normalized name; continuity unverified
+kc-nw_82nd_st,kc-nw_82_st,Kansas City,NW 82nd St,NW 82 St,39.243941,-94.680719,39.244019,-94.676128,395.45,same normalized name; continuity unverified
+kc-nw_82nd_ter,kc-nw_82_ter,Kansas City,NW 82nd Ter,NW 82 Ter,39.244608,-94.679901,39.244608,-94.679901,0.00,same six-decimal reference
+kc-nw_83rd_pl,kc-nw_83_pl,Kansas City,NW 83rd Pl,NW 83 Pl,39.245551,-94.640891,39.245551,-94.640891,0.00,same six-decimal reference
+kc-nw_83rd_st,kc-nw_83_st,Kansas City,NW 83rd St,NW 83 St,39.245047,-94.733339,39.245047,-94.733339,0.00,same six-decimal reference
+kc-nw_83rd_ter,kc-nw_83_ter,Kansas City,NW 83rd Ter,NW 83 Ter,39.246380,-94.679300,39.246380,-94.679300,0.00,same six-decimal reference
+kc-nw_84th_pl,kc-nw_84_pl,Kansas City,NW 84th Pl,NW 84 Pl,39.248229,-94.640258,39.247534,-94.643865,320.07,same normalized name; continuity unverified
+kc-nw_84th_ter,kc-nw_84_ter,Kansas City,NW 84th Ter,NW 84 Ter,39.247636,-94.635651,39.247807,-94.667975,2783.53,same normalized name; continuity unverified
+kc-nw_85th_ct,kc-nw_85_ct,Kansas City,NW 85th Ct,NW 85 Ct,39.249583,-94.699872,39.249583,-94.699872,0.00,same six-decimal reference
+kc-nw_85th_st,kc-nw_85_st,Kansas City,NW 85th St,NW 85 St,39.248452,-94.705002,39.247628,-94.681732,2005.90,same normalized name; continuity unverified
+kc-nw_85th_ter,kc-nw_85_ter,Kansas City,NW 85th Ter,NW 85 Ter,39.249325,-94.703596,39.248261,-94.681898,1872.16,same normalized name; continuity unverified
+kc-nw_86th_ct,kc-nw_86_ct,Kansas City,NW 86th Ct,NW 86 Ct,39.249251,-94.683900,39.251077,-94.701242,1507.03,same normalized name; continuity unverified
+kc-nw_86th_st,kc-nw_86_st,Kansas City,NW 86th St,NW 86 St,39.249607,-94.689890,39.249635,-94.686981,250.51,same normalized name; continuity unverified
+kc-nw_86th_ter,kc-nw_86_ter,Kansas City,NW 86th Ter,NW 86 Ter,39.251120,-94.690607,39.250613,-94.687303,290.03,same normalized name; continuity unverified
+kc-nw_87th_ct,kc-nw_87_ct,Kansas City,NW 87th Ct,NW 87 Ct,39.253373,-94.642504,39.253373,-94.642504,0.00,same six-decimal reference
+kc-nw_87th_st,kc-nw_87_st,Kansas City,NW 87th St,NW 87 St,39.251805,-94.696105,39.252102,-94.692665,298.04,same normalized name; continuity unverified
+kc-nw_87th_ter,kc-nw_87_ter,Kansas City,NW 87th Ter,NW 87 Ter,39.251876,-94.703758,39.251969,-94.687208,1425.10,same normalized name; continuity unverified
+kc-nw_88th_ct,kc-nw_88_ct,Kansas City,NW 88th Ct,NW 88 Ct,39.257060,-94.632673,39.257060,-94.632673,0.00,same six-decimal reference
+kc-nw_88th_st,kc-nw_88_st,Kansas City,NW 88th St,NW 88 St,39.257798,-94.649214,39.255814,-94.631185,1567.90,same normalized name; continuity unverified
+kc-nw_90th_ter,kc-nw_90_ter,Kansas City,NW 90th Ter,NW 90 Ter,39.259272,-94.645186,39.257979,-94.638576,586.99,same normalized name; continuity unverified
+kc-nw_91st_st,kc-nw_91_st,Kansas City,NW 91st St,NW 91 St,39.260239,-94.643220,39.260404,-94.635587,657.43,same normalized name; continuity unverified
+kc-nw_91st_ter,kc-nw_91_ter,Kansas City,NW 91st Ter,NW 91 Ter,39.260617,-94.645411,39.261495,-94.592819,4528.96,same normalized name; continuity unverified
+kc-nw_92nd_ter,kc-nw_92_ter,Kansas City,NW 92nd Ter,NW 92 Ter,39.261652,-94.696146,39.261652,-94.696146,0.00,same six-decimal reference
+kc-nw_96th_st,kc-nw_96_st,Kansas City,NW 96th St,NW 96 St,39.267109,-94.643653,39.267709,-94.600900,3681.09,same normalized name; continuity unverified
+kc-nw_96th_ter,kc-nw_96_ter,Kansas City,NW 96th Ter,NW 96 Ter,39.268344,-94.653644,39.267726,-94.652795,100.32,same normalized name; continuity unverified
+kc-nw_97th_ter,kc-nw_97_ter,Kansas City,NW 97th Ter,NW 97 Ter,39.270800,-94.668602,39.270800,-94.668602,0.00,same six-decimal reference
+kc-w_100th_st,kc-w_100_st,Kansas City,W 100th St,W 100 St,38.948034,-94.599978,38.946919,-94.603489,327.97,same normalized name; continuity unverified
+kc-w_100th_ter,kc-w_100_ter,Kansas City,W 100th Ter,W 100 Ter,38.946189,-94.602556,38.946189,-94.602556,0.00,same six-decimal reference
+kc-w_101st_st,kc-w_101_st,Kansas City,W 101st St,W 101 St,38.945439,-94.596680,38.945439,-94.596680,0.00,same six-decimal reference
+kc-w_101st_ter,kc-w_101_ter,Kansas City,W 101st Ter,W 101 Ter,38.944193,-94.596658,38.944020,-94.596419,28.24,same normalized name; continuity unverified
+kc-w_103rd_st,kc-w_103_st,Kansas City,W 103rd St,W 103 St,38.941399,-94.592009,38.941399,-94.592009,0.00,same six-decimal reference
+kc-w_104th_st,kc-w_104_st,Kansas City,W 104th St,W 104 St,38.939071,-94.596950,38.939974,-94.605270,726.56,same normalized name; continuity unverified
+kc-w_104th_ter,kc-w_104_ter,Kansas City,W 104th Ter,W 104 Ter,38.938133,-94.592320,38.938133,-94.592320,0.00,same six-decimal reference
+kc-w_106th_st,kc-w_106_st,Kansas City,W 106th St,W 106 St,38.935560,-94.589370,38.936032,-94.594998,489.60,same normalized name; continuity unverified
+kc-w_107th_st,kc-w_107_st,Kansas City,W 107th St,W 107 St,38.934218,-94.599281,38.934476,-94.596811,215.56,same normalized name; continuity unverified
+kc-w_108th_ct,kc-w_108_ct,Kansas City,W 108th Ct,W 108 Ct,38.930632,-94.591518,38.930632,-94.591518,0.00,same six-decimal reference
+kc-w_108th_ter,kc-w_108_ter,Kansas City,W 108th Ter,W 108 Ter,38.931797,-94.594708,38.931797,-94.594708,0.00,same six-decimal reference
+kc-w_109th_st,kc-w_109_st,Kansas City,W 109th St,W 109 St,38.929374,-94.592714,38.929218,-94.594105,121.57,same normalized name; continuity unverified
+kc-w_109th_ter,kc-w_109_ter,Kansas City,W 109th Ter,W 109 Ter,38.929838,-94.599857,38.928491,-94.592907,619.56,same normalized name; continuity unverified
+kc-w_10th_st,kc-w_10_st,Kansas City,W 10th St,W 10 St,39.102263,-94.583280,39.102263,-94.583280,0.00,same six-decimal reference
+kc-w_110th_st,kc-w_110_st,Kansas City,W 110th St,W 110 St,38.927420,-94.595416,38.927420,-94.595416,0.00,same six-decimal reference
+kc-w_111th_st,kc-w_111_st,Kansas City,W 111th St,W 111 St,38.926597,-94.604121,38.926837,-94.607770,316.78,same normalized name; continuity unverified
+kc-w_111th_ter,kc-w_111_ter,Kansas City,W 111th Ter,W 111 Ter,38.925421,-94.599272,38.925421,-94.599272,0.00,same six-decimal reference
+kc-w_112th_st,kc-w_112_st,Kansas City,W 112th St,W 112 St,38.923350,-94.592970,38.923350,-94.592970,0.00,same six-decimal reference
+kc-w_112th_ter,kc-w_112_ter,Kansas City,W 112th Ter,W 112 Ter,38.925457,-94.605699,38.926517,-94.605591,118.24,same normalized name; continuity unverified
+kc-w_113th_st,kc-w_113_st,Kansas City,W 113th St,W 113 St,38.923525,-94.605071,38.922368,-94.594698,906.53,same normalized name; continuity unverified
+kc-w_113th_ter,kc-w_113_ter,Kansas City,W 113th Ter,W 113 Ter,38.922877,-94.603869,38.922877,-94.603869,0.00,same six-decimal reference
+kc-w_114th_st,kc-w_114_st,Kansas City,W 114th St,W 114 St,38.921177,-94.594761,38.921177,-94.594761,0.00,same six-decimal reference
+kc-w_114th_ter,kc-w_114_ter,Kansas City,W 114th Ter,W 114 Ter,38.919945,-94.593235,38.919945,-94.593235,0.00,same six-decimal reference
+kc-w_115th_st,kc-w_115_st,Kansas City,W 115th St,W 115 St,38.919085,-94.593209,38.919143,-94.602229,780.38,same normalized name; continuity unverified
+kc-w_115th_ter,kc-w_115_ter,Kansas City,W 115th Ter,W 115 Ter,38.917955,-94.595135,38.918073,-94.601732,570.89,same normalized name; continuity unverified
+kc-w_116th_st,kc-w_116_st,Kansas City,W 116th St,W 116 St,38.915931,-94.595149,38.917541,-94.603300,727.56,same normalized name; continuity unverified
+kc-w_119th_st,kc-w_119_st,Kansas City,W 119th St,W 119 St,38.912434,-94.593753,38.912434,-94.593753,0.00,same six-decimal reference
+kc-w_119th_ter,kc-w_119_ter,Kansas City,W 119th Ter,W 119 Ter,38.911516,-94.593767,38.910235,-94.599377,505.87,same normalized name; continuity unverified
+kc-w_11th_st,kc-w_11_st,Kansas City,W 11th St,W 11 St,39.101638,-94.598437,39.101669,-94.601584,271.58,same normalized name; continuity unverified
+kc-w_120th_st,kc-w_120_st,Kansas City,W 120th St,W 120 St,38.911621,-94.605038,38.911341,-94.606017,90.25,same normalized name; continuity unverified
+kc-w_120th_ter,kc-w_120_ter,Kansas City,W 120th Ter,W 120 Ter,38.909990,-94.607678,38.910509,-94.602403,460.05,same normalized name; continuity unverified
+kc-w_121st_st,kc-w_121_st,Kansas City,W 121st St,W 121 St,38.908168,-94.599744,38.908168,-94.599744,0.00,same six-decimal reference
+kc-w_121st_ter,kc-w_121_ter,Kansas City,W 121st Ter,W 121 Ter,38.908055,-94.604784,38.908055,-94.604784,0.00,same six-decimal reference
+kc-w_122nd_st,kc-w_122_st,Kansas City,W 122nd St,W 122 St,38.908342,-94.594041,38.908342,-94.594041,0.00,same six-decimal reference
+kc-w_122nd_ter,kc-w_122_ter,Kansas City,W 122nd Ter,W 122 Ter,38.905906,-94.602737,38.905906,-94.602737,0.00,same six-decimal reference
+kc-w_123rd_st,kc-w_123_st,Kansas City,W 123rd St,W 123 St,38.905328,-94.600750,38.905328,-94.600750,0.00,same six-decimal reference
+kc-w_123rd_ter,kc-w_123_ter,Kansas City,W 123rd Ter,W 123 Ter,38.902445,-94.596213,38.902445,-94.596213,0.00,same six-decimal reference
+kc-w_124th_st,kc-w_124_st,Kansas City,W 124th St,W 124 St,38.902751,-94.594522,38.902751,-94.594522,0.00,same six-decimal reference
+kc-w_125th_ter,kc-w_125_ter,Kansas City,W 125th Ter,W 125 Ter,38.900038,-94.607779,38.899851,-94.594701,1131.92,same normalized name; continuity unverified
+kc-w_128th_st,kc-w_128_st,Kansas City,W 128th St,W 128 St,38.895406,-94.595016,38.895406,-94.595016,0.00,same six-decimal reference
+kc-w_12th_st,kc-w_12_st,Kansas City,W 12th St,W 12 St,39.099923,-94.583382,39.099923,-94.583382,0.00,same six-decimal reference
+kc-w_130th_ter,kc-w_130_ter,Kansas City,W 130th Ter,W 130 Ter,38.892007,-94.599456,38.892007,-94.599456,0.00,same six-decimal reference
+kc-w_139th_st,kc-w_139_st,Kansas City,W 139th St,W 139 St,38.876373,-94.598833,38.875876,-94.598472,63.49,same normalized name; continuity unverified
+kc-w_13th_st,kc-w_13_st,Kansas City,W 13th St,W 13 St,39.097983,-94.593248,39.099625,-94.600104,619.16,same normalized name; continuity unverified
+kc-w_141st_ter,kc-w_141_ter,Kansas City,W 141st Ter,W 141 Ter,38.871903,-94.605115,38.871903,-94.605115,0.00,same six-decimal reference
+kc-w_19th_st,kc-w_19_st,Kansas City,W 19th St,W 19 St,39.090919,-94.584971,39.091096,-94.590117,444.55,same normalized name; continuity unverified
+kc-w_19th_ter,kc-w_19_ter,Kansas City,W 19th Ter,W 19 Ter,39.090052,-94.586296,39.090052,-94.586296,0.00,same six-decimal reference
+kc-w_20th_ter,kc-w_20_ter,Kansas City,W 20th Ter,W 20 Ter,39.088764,-94.598484,39.088764,-94.598484,0.00,same six-decimal reference
+kc-w_21st_st,kc-w_21_st,Kansas City,W 21st St,W 21 St,39.088082,-94.598459,39.087642,-94.593840,401.64,same normalized name; continuity unverified
+kc-w_23rd_st,kc-w_23_st,Kansas City,W 23rd St,W 23 St,39.085675,-94.589342,39.085833,-94.592050,234.39,same normalized name; continuity unverified
+kc-w_24th_st,kc-w_24_st,Kansas City,W 24th St,W 24 St,39.083984,-94.595371,39.084848,-94.599650,381.62,same normalized name; continuity unverified
+kc-w_27th_st,kc-w_27_st,Kansas City,W 27th St,W 27 St,39.079314,-94.602678,39.078468,-94.593150,827.80,same normalized name; continuity unverified
+kc-w_27th_ter,kc-w_27_ter,Kansas City,W 27th Ter,W 27 Ter,39.077726,-94.606765,39.077726,-94.606765,0.00,same six-decimal reference
+kc-w_28th_st,kc-w_28_st,Kansas City,W 28th St,W 28 St,39.076876,-94.606123,39.076904,-94.597337,758.42,same normalized name; continuity unverified
+kc-w_29_st,kc-w_29th_st,Kansas City,W 29 St,W 29th St,39.075362,-94.587797,39.07392515,-94.58579512,235.35,same normalized name; continuity unverified
+kc-w_30th_st,kc-w_30_st,Kansas City,W 30th St,W 30 St,39.073501,-94.602463,39.073291,-94.595961,561.77,same normalized name; continuity unverified
+kc-w_31st_st,kc-w_31_st,Kansas City,W 31st St,W 31 St,39.071040,-94.585530,39.071336,-94.593985,730.64,same normalized name; continuity unverified
+kc-w_32nd_st,kc-w_32_st,Kansas City,W 32nd St,W 32 St,39.069563,-94.594899,39.069810,-94.606845,1031.66,same normalized name; continuity unverified
+kc-w_32nd_ter,kc-w_32_ter,Kansas City,W 32nd Ter,W 32 Ter,39.068695,-94.596118,39.068695,-94.596118,0.00,same six-decimal reference
+kc-w_33rd_st,kc-w_33_st,Kansas City,W 33rd St,W 33 St,39.067556,-94.590265,39.067200,-94.606877,1434.70,same normalized name; continuity unverified
+kc-w_33rd_ter,kc-w_33_ter,Kansas City,W 33rd Ter,W 33 Ter,39.066848,-94.596263,39.066848,-94.596263,0.00,same six-decimal reference
+kc-w_35th_st,kc-w_35_st,Kansas City,W 35th St,W 35 St,39.064356,-94.603151,39.064858,-94.595145,693.45,same normalized name; continuity unverified
+kc-w_35th_ter,kc-w_35_ter,Kansas City,W 35th Ter,W 35 Ter,39.063632,-94.603078,39.063632,-94.603078,0.00,same six-decimal reference
+kc-w_3rd_st,kc-w_3_st,Kansas City,W 3rd St,W 3 St,39.109838,-94.583511,39.109838,-94.583511,0.00,same six-decimal reference
+kc-w_40th_st,kc-w_40_st,Kansas City,W 40th St,W 40 St,39.054319,-94.589813,39.054554,-94.591085,112.90,same normalized name; continuity unverified
+kc-w_40th_ter,kc-w_40_ter,Kansas City,W 40th Ter,W 40 Ter,39.054093,-94.596233,39.054057,-94.591211,433.66,same normalized name; continuity unverified
+kc-w_41st_pl,kc-w_41_pl,Kansas City,W 41st Pl,W 41 Pl,39.053256,-94.598160,39.053256,-94.598160,0.00,same six-decimal reference
+kc-w_41st_ter,kc-w_41_ter,Kansas City,W 41st Ter,W 41 Ter,39.054122,-94.598609,39.054122,-94.598609,0.00,same six-decimal reference
+kc-w_42nd_st,kc-w_42_st,Kansas City,W 42nd St,W 42 St,39.052430,-94.597745,39.052430,-94.597745,0.00,same six-decimal reference
+kc-w_42nd_ter,kc-w_42_ter,Kansas City,W 42nd Ter,W 42 Ter,39.050093,-94.590799,39.050093,-94.590799,0.00,same six-decimal reference
+kc-w_43rd_ter,kc-w_43_ter,Kansas City,W 43rd Ter,W 43 Ter,39.048657,-94.592274,39.048657,-94.592274,0.00,same six-decimal reference
+kc-w_44th_ter,kc-w_44_ter,Kansas City,W 44th Ter,W 44 Ter,39.046655,-94.594636,39.046655,-94.594636,0.00,same six-decimal reference
+kc-w_45th_st,kc-w_45_st,Kansas City,W 45th St,W 45 St,39.046011,-94.594650,39.045631,-94.590378,371.34,same normalized name; continuity unverified
+kc-w_45th_ter,kc-w_45_ter,Kansas City,W 45th Ter,W 45 Ter,39.044766,-94.590195,39.044766,-94.590195,0.00,same six-decimal reference
+kc-w_46th_st,kc-w_46_st,Kansas City,W 46th St,W 46 St,39.044044,-94.589844,39.044044,-94.589844,0.00,same six-decimal reference
+kc-w_46th_ter,kc-w_46_ter,Kansas City,W 46th Ter,W 46 Ter,39.043193,-94.588426,39.042935,-94.594860,556.39,same normalized name; continuity unverified
+kc-w_47th_st,kc-w_47_st,Kansas City,W 47th St,W 47 St,39.042509,-94.597639,39.042225,-94.587106,910.21,same normalized name; continuity unverified
+kc-w_48th_st,kc-w_48_st,Kansas City,W 48th St,W 48 St,39.039336,-94.587269,39.039336,-94.587269,0.00,same six-decimal reference
+kc-w_49th_st,kc-w_49_st,Kansas City,W 49th St,W 49 St,39.039326,-94.599687,39.039637,-94.605621,513.66,same normalized name; continuity unverified
+kc-w_49th_ter,kc-w_49_ter,Kansas City,W 49th Ter,W 49 Ter,39.037793,-94.592141,39.037793,-94.592141,0.00,same six-decimal reference
+kc-w_50th_st,kc-w_50_st,Kansas City,W 50th St,W 50 St,39.037233,-94.601811,39.037101,-94.595917,509.27,same normalized name; continuity unverified
+kc-w_50th_ter,kc-w_50_ter,Kansas City,W 50th Ter,W 50 Ter,39.036366,-94.601859,39.036366,-94.601859,0.00,same six-decimal reference
+kc-w_51st_st,kc-w_51_st,Kansas City,W 51st St,W 51 St,39.036386,-94.607341,39.035442,-94.602411,438.56,same normalized name; continuity unverified
+kc-w_51st_ter,kc-w_51_ter,Kansas City,W 51st Ter,W 51 Ter,39.034100,-94.589919,39.034100,-94.589919,0.00,same six-decimal reference
+kc-w_52nd_st,kc-w_52_st,Kansas City,W 52nd St,W 52 St,39.032683,-94.587629,39.035164,-94.594608,662.93,same normalized name; continuity unverified
+kc-w_52nd_ter,kc-w_52_ter,Kansas City,W 52nd Ter,W 52 Ter,39.032545,-94.597143,39.032545,-94.597143,0.00,same six-decimal reference
+kc-w_53rd_st,kc-w_53_st,Kansas City,W 53rd St,W 53 St,39.030951,-94.587744,39.030951,-94.587744,0.00,same six-decimal reference
+kc-w_53rd_ter,kc-w_53_ter,Kansas City,W 53rd Ter,W 53 Ter,39.030082,-94.587799,39.030082,-94.587799,0.00,same six-decimal reference
+kc-w_54th_st,kc-w_54_st,Kansas City,W 54th St,W 54 St,39.029927,-94.597214,39.029223,-94.587837,813.75,same normalized name; continuity unverified
+kc-w_54th_ter,kc-w_54_ter,Kansas City,W 54th Ter,W 54 Ter,39.028943,-94.597284,39.028943,-94.597284,0.00,same six-decimal reference
+kc-w_55th_st,kc-w_55_st,Kansas City,W 55th St,W 55 St,39.027679,-94.587917,39.027679,-94.587917,0.00,same six-decimal reference
+kc-w_56th_st,kc-w_56_st,Kansas City,W 56th St,W 56 St,39.026508,-94.592685,39.026508,-94.592685,0.00,same six-decimal reference
+kc-w_57th_st,kc-w_57_st,Kansas City,W 57th St,W 57 St,39.024071,-94.588163,39.024071,-94.588163,0.00,same six-decimal reference
+kc-w_57th_ter,kc-w_57_ter,Kansas City,W 57th Ter,W 57 Ter,39.023315,-94.592866,39.023227,-94.588213,402.07,same normalized name; continuity unverified
+kc-w_58th_st,kc-w_58_st,Kansas City,W 58th St,W 58 St,39.022397,-94.588260,39.022374,-94.601053,1105.16,same normalized name; continuity unverified
+kc-w_58th_ter,kc-w_58_ter,Kansas City,W 58th Ter,W 58 Ter,39.021507,-94.592972,39.021507,-94.592972,0.00,same six-decimal reference
+kc-w_59th_st,kc-w_59_st,Kansas City,W 59th St,W 59 St,39.020406,-94.587559,39.020880,-94.601366,1193.94,same normalized name; continuity unverified
+kc-w_59th_ter,kc-w_59_ter,Kansas City,W 59th Ter,W 59 Ter,39.019728,-94.593095,39.019728,-94.593095,0.00,same six-decimal reference
+kc-w_5th_st,kc-w_5_st,Kansas City,W 5th St,W 5 St,39.107573,-94.587157,39.107573,-94.587157,0.00,same six-decimal reference
+kc-w_60th_ter,kc-w_60_ter,Kansas City,W 60th Ter,W 60 Ter,39.018836,-94.602723,39.017992,-94.593250,823.76,same normalized name; continuity unverified
+kc-w_61st_st,kc-w_61_st,Kansas City,W 61st St,W 61 St,39.017325,-94.588356,39.017325,-94.588356,0.00,same six-decimal reference
+kc-w_61st_ter,kc-w_61_ter,Kansas City,W 61st Ter,W 61 Ter,39.016464,-94.599436,39.016389,-94.599615,17.57,same normalized name; continuity unverified
+kc-w_62nd_st,kc-w_62_st,Kansas City,W 62nd St,W 62 St,39.015659,-94.588464,39.015180,-94.607119,1612.60,same normalized name; continuity unverified
+kc-w_62nd_ter,kc-w_62_ter,Kansas City,W 62nd Ter,W 62 Ter,39.014814,-94.588533,39.014814,-94.588533,0.00,same six-decimal reference
+kc-w_63rd_st,kc-w_63_st,Kansas City,W 63rd St,W 63 St,39.013878,-94.588544,39.013878,-94.588544,0.00,same six-decimal reference
+kc-w_63rd_ter,kc-w_63_ter,Kansas City,W 63rd Ter,W 63 Ter,39.013031,-94.602836,39.013031,-94.602836,0.00,same six-decimal reference
+kc-w_64th_st,kc-w_64_st,Kansas City,W 64th St,W 64 St,39.012629,-94.602799,39.012629,-94.602799,0.00,same six-decimal reference
+kc-w_64th_ter,kc-w_64_ter,Kansas City,W 64th Ter,W 64 Ter,39.011481,-94.602818,39.011481,-94.602818,0.00,same six-decimal reference
+kc-w_65th_st,kc-w_65_st,Kansas City,W 65th St,W 65 St,39.010157,-94.592151,39.010270,-94.588757,293.52,same normalized name; continuity unverified
+kc-w_65th_ter,kc-w_65_ter,Kansas City,W 65th Ter,W 65 Ter,39.009483,-94.588798,39.009483,-94.588798,0.00,same six-decimal reference
+kc-w_66th_st,kc-w_66_st,Kansas City,W 66th St,W 66 St,39.009315,-94.599280,39.009315,-94.599280,0.00,same six-decimal reference
+kc-w_66th_ter,kc-w_66_ter,Kansas City,W 66th Ter,W 66 Ter,39.007943,-94.588854,39.007943,-94.588854,0.00,same six-decimal reference
+kc-w_67th_st,kc-w_67_st,Kansas City,W 67th St,W 67 St,39.007278,-94.593326,39.007521,-94.593318,27.03,same normalized name; continuity unverified
+kc-w_67th_ter,kc-w_67_ter,Kansas City,W 67th Ter,W 67 Ter,39.005976,-94.589097,39.006288,-94.589596,55.34,same normalized name; continuity unverified
+kc-w_68th_st,kc-w_68_st,Kansas City,W 68th St,W 68 St,39.005770,-94.593428,39.005844,-94.592636,68.93,same normalized name; continuity unverified
+kc-w_68th_ter,kc-w_68_ter,Kansas City,W 68th Ter,W 68 Ter,39.004763,-94.589444,39.004763,-94.589444,0.00,same six-decimal reference
+kc-w_69th_st,kc-w_69_st,Kansas City,W 69th St,W 69 St,39.005127,-94.601856,39.003712,-94.594709,637.30,same normalized name; continuity unverified
+kc-w_69th_ter,kc-w_69_ter,Kansas City,W 69th Ter,W 69 Ter,39.002454,-94.589473,39.002454,-94.589473,0.00,same six-decimal reference
+kc-w_6th_st,kc-w_6_st,Kansas City,W 6th St,W 6 St,39.106352,-94.582767,39.106352,-94.582767,0.00,same six-decimal reference
+kc-w_70th_st,kc-w_70_st,Kansas City,W 70th St,W 70 St,39.001702,-94.589444,39.001702,-94.589444,0.00,same six-decimal reference
+kc-w_70th_ter,kc-w_70_ter,Kansas City,W 70th Ter,W 70 Ter,39.000891,-94.603557,39.000373,-94.593925,834.33,same normalized name; continuity unverified
+kc-w_71st_ter,kc-w_71_ter,Kansas City,W 71st Ter,W 71 Ter,38.998896,-94.598681,38.998896,-94.598681,0.00,same six-decimal reference
+kc-w_72nd_st,kc-w_72_st,Kansas City,W 72nd St,W 72 St,38.997600,-94.589462,38.997600,-94.589462,0.00,same six-decimal reference
+kc-w_72nd_ter,kc-w_72_ter,Kansas City,W 72nd Ter,W 72 Ter,38.997412,-94.604926,38.997412,-94.604926,0.00,same six-decimal reference
+kc-w_73rd_st,kc-w_73_st,Kansas City,W 73rd St,W 73 St,38.995782,-94.589536,38.995782,-94.589536,0.00,same six-decimal reference
+kc-w_73rd_ter,kc-w_73_ter,Kansas City,W 73rd Ter,W 73 Ter,38.994882,-94.589623,38.994882,-94.589623,0.00,same six-decimal reference
+kc-w_74th_st,kc-w_74_st,Kansas City,W 74th St,W 74 St,38.993982,-94.589676,38.993982,-94.589676,0.00,same six-decimal reference
+kc-w_74th_ter,kc-w_74_ter,Kansas City,W 74th Ter,W 74 Ter,38.993133,-94.589726,38.993181,-94.594580,419.53,same normalized name; continuity unverified
+kc-w_75th_st,kc-w_75_st,Kansas City,W 75th St,W 75 St,38.992144,-94.589751,38.992144,-94.589751,0.00,same six-decimal reference
+kc-w_75th_ter,kc-w_75_ter,Kansas City,W 75th Ter,W 75 Ter,38.991726,-94.597556,38.991726,-94.597556,0.00,same six-decimal reference
+kc-w_76th_st,kc-w_76_st,Kansas City,W 76th St,W 76 St,38.991531,-94.603974,38.991531,-94.603974,0.00,same six-decimal reference
+kc-w_76th_ter,kc-w_76_ter,Kansas City,W 76th Ter,W 76 Ter,38.990073,-94.602398,38.989856,-94.597655,410.63,same normalized name; continuity unverified
+kc-w_77th_st,kc-w_77_st,Kansas City,W 77th St,W 77 St,38.988544,-94.589961,38.988723,-94.594539,396.17,same normalized name; continuity unverified
+kc-w_77th_ter,kc-w_77_ter,Kansas City,W 77th Ter,W 77 Ter,38.988087,-94.600396,38.988087,-94.600396,0.00,same six-decimal reference
+kc-w_78th_st,kc-w_78_st,Kansas City,W 78th St,W 78 St,38.986559,-94.600495,38.986559,-94.600495,0.00,same six-decimal reference
+kc-w_78th_ter,kc-w_78_ter,Kansas City,W 78th Ter,W 78 Ter,38.985806,-94.590099,38.985806,-94.590099,0.00,same six-decimal reference
+kc-w_79th_st,kc-w_79_st,Kansas City,W 79th St,W 79 St,38.984896,-94.590175,38.984896,-94.590175,0.00,same six-decimal reference
+kc-w_79th_ter,kc-w_79_ter,Kansas City,W 79th Ter,W 79 Ter,38.984008,-94.590185,38.984008,-94.590185,0.00,same six-decimal reference
+kc-w_7th_st,kc-w_7_st,Kansas City,W 7th St,W 7 St,39.105577,-94.588297,39.105577,-94.588297,0.00,same six-decimal reference
+kc-w_80th_st,kc-w_80_st,Kansas City,W 80th St,W 80 St,38.983092,-94.590251,38.983092,-94.590251,0.00,same six-decimal reference
+kc-w_80th_ter,kc-w_80_ter,Kansas City,W 80th Ter,W 80 Ter,38.982198,-94.590273,38.982198,-94.590273,0.00,same six-decimal reference
+kc-w_81st_st,kc-w_81_st,Kansas City,W 81st St,W 81 St,38.981365,-94.592868,38.981395,-94.594938,178.96,same normalized name; continuity unverified
+kc-w_81st_ter,kc-w_81_ter,Kansas City,W 81st Ter,W 81 Ter,38.980377,-94.590375,38.980457,-94.592748,205.31,same normalized name; continuity unverified
+kc-w_82nd_st,kc-w_82_st,Kansas City,W 82nd St,W 82 St,38.979470,-94.590404,38.979470,-94.590404,0.00,same six-decimal reference
+kc-w_82nd_ter,kc-w_82_ter,Kansas City,W 82nd Ter,W 82 Ter,38.978563,-94.590488,38.978600,-94.592007,131.37,same normalized name; continuity unverified
+kc-w_83rd_st,kc-w_83_st,Kansas City,W 83rd St,W 83 St,38.978117,-94.602065,38.977705,-94.590508,1000.06,same normalized name; continuity unverified
+kc-w_83rd_ter,kc-w_83_ter,Kansas City,W 83rd Ter,W 83 Ter,38.977255,-94.591720,38.977255,-94.591720,0.00,same six-decimal reference
+kc-w_84th_st,kc-w_84_st,Kansas City,W 84th St,W 84 St,38.976039,-94.595239,38.976039,-94.595239,0.00,same six-decimal reference
+kc-w_84th_ter,kc-w_84_ter,Kansas City,W 84th Ter,W 84 Ter,38.975256,-94.597187,38.975256,-94.597187,0.00,same six-decimal reference
+kc-w_85th_st,kc-w_85_st,Kansas City,W 85th St,W 85 St,38.974017,-94.590609,38.974017,-94.590609,0.00,same six-decimal reference
+kc-w_85th_ter,kc-w_85_ter,Kansas City,W 85th Ter,W 85 Ter,38.973941,-94.606718,38.973941,-94.606718,0.00,same six-decimal reference
+kc-w_86th_st,kc-w_86_st,Kansas City,W 86th St,W 86 St,38.972755,-94.602994,38.972646,-94.595386,657.81,same normalized name; continuity unverified
+kc-w_86th_ter,kc-w_86_ter,Kansas City,W 86th Ter,W 86 Ter,38.971736,-94.595432,38.971736,-94.595432,0.00,same six-decimal reference
+kc-w_87th_st,kc-w_87_st,Kansas City,W 87th St,W 87 St,38.971077,-94.595372,38.971063,-94.603075,665.93,same normalized name; continuity unverified
+kc-w_87th_ter,kc-w_87_ter,Kansas City,W 87th Ter,W 87 Ter,38.969582,-94.595535,38.969582,-94.595535,0.00,same six-decimal reference
+kc-w_88th_st,kc-w_88_st,Kansas City,W 88th St,W 88 St,38.968765,-94.595569,38.968911,-94.604857,803.14,same normalized name; continuity unverified
+kc-w_88th_ter,kc-w_88_ter,Kansas City,W 88th Ter,W 88 Ter,38.968023,-94.602169,38.967964,-94.595602,567.78,same normalized name; continuity unverified
+kc-w_89th_st,kc-w_89_st,Kansas City,W 89th St,W 89 St,38.966726,-94.591015,38.966726,-94.591015,0.00,same six-decimal reference
+kc-w_89th_ter,kc-w_89_ter,Kansas City,W 89th Ter,W 89 Ter,38.965840,-94.591037,38.965840,-94.591037,0.00,same six-decimal reference
+kc-w_8th_st,kc-w_8_st,Kansas City,W 8th St,W 8 St,39.105261,-94.604497,39.104801,-94.591098,1157.28,same normalized name; continuity unverified
+kc-w_90th_st,kc-w_90_st,Kansas City,W 90th St,W 90 St,38.965160,-94.590963,38.965160,-94.590963,0.00,same six-decimal reference
+kc-w_90th_ter,kc-w_90_ter,Kansas City,W 90th Ter,W 90 Ter,38.963813,-94.591002,38.963813,-94.591002,0.00,same six-decimal reference
+kc-w_91st_pl,kc-w_91_pl,Kansas City,W 91st Pl,W 91 Pl,38.964083,-94.606598,38.964083,-94.606598,0.00,same six-decimal reference
+kc-w_91st_st,kc-w_91_st,Kansas City,W 91st St,W 91 St,38.963512,-94.595711,38.962279,-94.591157,416.93,same normalized name; continuity unverified
+kc-w_91st_ter,kc-w_91_ter,Kansas City,W 91st Ter,W 91 Ter,38.961388,-94.591155,38.961388,-94.591155,0.00,same six-decimal reference
+kc-w_92nd_st,kc-w_92_st,Kansas City,W 92nd St,W 92 St,38.962798,-94.604024,38.963048,-94.603509,52.49,same normalized name; continuity unverified
+kc-w_92nd_ter,kc-w_92_ter,Kansas City,W 92nd Ter,W 92 Ter,38.959796,-94.591271,38.959796,-94.591271,0.00,same six-decimal reference
+kc-w_93rd_st,kc-w_93_st,Kansas City,W 93rd St,W 93 St,38.959595,-94.602192,38.959595,-94.602192,0.00,same six-decimal reference
+kc-w_93rd_ter,kc-w_93_ter,Kansas City,W 93rd Ter,W 93 Ter,38.958599,-94.602257,38.958599,-94.602257,0.00,same six-decimal reference
+kc-w_94th_ct,kc-w_94_ct,Kansas City,W 94th Ct,W 94 Ct,38.957149,-94.606988,38.957149,-94.606988,0.00,same six-decimal reference
+kc-w_94th_st,kc-w_94_st,Kansas City,W 94th St,W 94 St,38.957227,-94.593692,38.957227,-94.593692,0.00,same six-decimal reference
+kc-w_96th_st,kc-w_96_st,Kansas City,W 96th St,W 96 St,38.954393,-94.596087,38.953957,-94.601529,473.06,same normalized name; continuity unverified
+kc-w_96th_ter,kc-w_96_ter,Kansas City,W 96th Ter,W 96 Ter,38.953518,-94.591611,38.953418,-94.596139,391.70,same normalized name; continuity unverified
+kc-w_97th_st,kc-w_97_st,Kansas City,W 97th St,W 97 St,38.952453,-94.596171,38.952453,-94.596171,0.00,same six-decimal reference
+kc-w_97th_ter,kc-w_97_ter,Kansas City,W 97th Ter,W 97 Ter,38.951698,-94.601463,38.951416,-94.592296,793.33,same normalized name; continuity unverified
+kc-w_98th_st,kc-w_98_st,Kansas City,W 98th St,W 98 St,38.950496,-94.592302,38.950496,-94.592302,0.00,same six-decimal reference
+kc-w_98th_ter,kc-w_98_ter,Kansas City,W 98th Ter,W 98 Ter,38.949585,-94.592050,38.949585,-94.592050,0.00,same six-decimal reference
+kc-w_99th_st,kc-w_99_st,Kansas City,W 99th St,W 99 St,38.949576,-94.602941,38.948630,-94.591313,1011.04,same normalized name; continuity unverified
+kc-w_99th_ter,kc-w_99_ter,Kansas City,W 99th Ter,W 99 Ter,38.948422,-94.601096,38.947762,-94.603362,209.25,same normalized name; continuity unverified
