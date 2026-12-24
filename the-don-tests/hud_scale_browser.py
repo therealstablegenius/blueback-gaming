@@ -3,7 +3,7 @@ import os,json,struct,sys,base64,time
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 URL=os.getenv('THE_DON_BASE_URL','http://127.0.0.1:8784/the-don/index.html').rsplit('/',1)[0]+'/mobility.html'
-def metric_fixture(compressed=False):
+def metric_fixture(compressed=False, textured=False):
  # A genuine binary GLB with all geometry embedded: no data: URI or remote resources.
  binary=struct.pack('<9f',0,0,0,1,0,0,0,2,0)
  gltf={'asset':{'version':'2.0'},'scene':0,'scenes':[{'nodes':[0]}],'nodes':[{'mesh':0}],'meshes':[{'primitives':[{'attributes':{'POSITION':0}}]}],'buffers':[{'byteLength':len(binary)}],'bufferViews':[{'buffer':0,'byteLength':len(binary)}],'accessors':[{'bufferView':0,'componentType':5126,'count':3,'type':'VEC3','min':[0,0,0],'max':[1,2,0]}]}
@@ -15,10 +15,21 @@ def metric_fixture(compressed=False):
   gltf['accessors'][0].pop('bufferView')
   gltf['buffers'][0]['byteLength']=gltf['bufferViews'][0]['byteLength']=len(binary)
   binary+=b'\x00'*((-len(binary))%4)
+ if textured:
+  # Original one-pixel RGBA KTX2 written with the pinned KTX parser's writer.
+  # An embedded bufferView forces GLTFLoader -> blob URL -> KTX2Loader under CSP.
+  tex=base64.b64decode('q0tUWCAyMLsNChoKJQAAAAEAAAABAAAAAQAAAAAAAAAAAAAAAQAAAAEAAAAAAAAAaAAAAFwAAADEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADEAAAAAAAAAAQAAAAAAAAABAAAAAAAAABcAAAAAAAAAAIAWAABAQEAAAAAAAQAAAAAAAAAAAAHAAAAAAAAAAAA/wAAAAgABwEAAAAAAAAAAP8AAAAQAAcCAAAAAAAAAAD/AAAAGAAHDwAAAAAAAAAA/wAAACCg3P8=')
+  uv=struct.pack('<6f',0,0,1,0,0,1);off=len(binary);binary+=uv
+  gltf['bufferViews'].append({'buffer':0,'byteOffset':off,'byteLength':len(uv)})
+  gltf['accessors'].append({'bufferView':1,'componentType':5126,'count':3,'type':'VEC2'})
+  off=len(binary);binary+=tex;gltf['bufferViews'].append({'buffer':0,'byteOffset':off,'byteLength':len(tex)})
+  gltf['images']=[{'bufferView':2,'mimeType':'image/ktx2'}];gltf['textures']=[{'extensions':{'KHR_texture_basisu':{'source':0}}}];gltf['materials']=[{'pbrMetallicRoughness':{'baseColorTexture':{'index':0}}}]
+  gltf['extensionsUsed']=gltf['extensionsRequired']=['KHR_texture_basisu'];gltf['meshes'][0]['primitives'][0]['attributes']['TEXCOORD_0']=1;gltf['meshes'][0]['primitives'][0]['material']=0
+  gltf['buffers'][0]['byteLength']=len(binary)
  chunk=json.dumps(gltf,separators=(',',':')).encode();chunk+=b' '*((-len(chunk))%4)
  return struct.pack('<4sII',b'glTF',2,12+8+len(chunk)+8+len(binary))+struct.pack('<I4s',len(chunk),b'JSON')+chunk+struct.pack('<I4s',len(binary),b'BIN\x00')+binary
 if len(sys.argv)==3 and sys.argv[1]=='--prepare':
- dest=Path(sys.argv[2])/'the-don'/'asset-loaders'/'test-metric.glb';dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(metric_fixture());dest.with_name('test-metric-draco.glb').write_bytes(metric_fixture(True));sys.exit(0)
+ dest=Path(sys.argv[2])/'the-don'/'asset-loaders'/'test-metric.glb';dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(metric_fixture());dest.with_name('test-metric-draco.glb').write_bytes(metric_fixture(True));dest.with_name('test-metric-ktx2.glb').write_bytes(metric_fixture(textured=True));sys.exit(0)
 INIT="""window.spoken=[];window.shareUrl='';window.copied='';
 Object.defineProperty(window,'speechSynthesis',{value:{getVoices:()=>[],speak:u=>spoken.push(u.text),cancel:()=>{}}});
 window.SpeechSynthesisUtterance=class{constructor(text){this.text=text}};
@@ -39,8 +50,8 @@ with sync_playwright() as p:
  page.goto(URL+'?vehicle=solstice');wait(page,"()=>document.body.dataset.ready==='true'")
  # Exercise actual bundled GLTF parser with tiny locally served binary GLB, not an external avatar.
  result=page.evaluate("""async()=>{const T=await import('/casino-floor/three.module.js');const {createFullScaleAssetLoader}=await import('/the-don/FullScaleAssetLoader.js');const renderer=new T.WebGLRenderer();const loader=createFullScaleAssetLoader(renderer);
- const asset=await loader.loadMetricAsset('/the-don/asset-loaders/test-metric.glb');const compressed=await loader.loadMetricAsset('/the-don/asset-loaders/test-metric-draco.glb');const files=await Promise.all(['draco/draco_decoder.wasm','basis/basis_transcoder.wasm'].map(async f=>(await fetch('/the-don/asset-loaders/'+f)).ok));const x=asset.dimensions.x,y=asset.dimensions.y;loader.dispose();renderer.dispose();renderer.forceContextLoss();return {x,y,dracoHeight:compressed.dimensions.y,files};}""")
- assert abs(result['y']-1.82)<.001 and abs(result['dracoHeight']-1.82)<.001 and all(result['files']),result
+ const asset=await loader.loadMetricAsset('/the-don/asset-loaders/test-metric.glb');const compressed=await loader.loadMetricAsset('/the-don/asset-loaders/test-metric-draco.glb');const textured=await loader.loadMetricAsset('/the-don/asset-loaders/test-metric-ktx2.glb');let textureWidth=0;textured.scene.traverse(o=>{if(o.isMesh)textureWidth=o.material.map?.image?.width||0});const files=await Promise.all(['draco/draco_decoder.wasm','basis/basis_transcoder.wasm'].map(async f=>(await fetch('/the-don/asset-loaders/'+f)).ok));const x=asset.dimensions.x,y=asset.dimensions.y;loader.dispose();renderer.dispose();renderer.forceContextLoss();return {x,y,dracoHeight:compressed.dimensions.y,textureWidth,files};}""")
+ assert abs(result['y']-1.82)<.001 and abs(result['dracoHeight']-1.82)<.001 and result['textureWidth']==1 and all(result['files']),result
  print('GLTF parser and decoder resources:',result,flush=True)
  page.locator('#quality').select_option('reduced');page.locator('#role').select_option('don');page.locator('#start').click()
  wait(page,"()=>TheDonMobility.snapshot()?.status==='playing' && document.getElementById('controller-status').textContent==='Controller ready'")

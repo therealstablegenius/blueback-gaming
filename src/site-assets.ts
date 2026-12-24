@@ -53,7 +53,7 @@ export function sitePagePolicy(path: string): string | undefined {
   if(path==='/the-don/index.html')return DON.replace("frame-src 'none'","frame-src 'self'");
   // Three's local Draco/Basis loaders create blob workers and compile pinned WASM.
   // Keep network access same-origin, no unsafe-eval, no change to other games.
-  if(path==='/the-don/mobility.html')return DON.replace("script-src 'self'","script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:").replace("frame-ancestors 'none'","frame-ancestors 'self'");
+  if(path==='/the-don/mobility.html')return DON.replace("script-src 'self'","script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:").replace("connect-src 'self'","connect-src 'self' blob:").replace("frame-ancestors 'none'","frame-ancestors 'self'");
   if(path==='/the-don/garden.html')return DON.replace("frame-src 'none'","frame-src https://www.youtube-nocookie.com");
   if(path==='/the-don/skyshield.html')return DON;
   if(path==='/room.html')return ROOM;

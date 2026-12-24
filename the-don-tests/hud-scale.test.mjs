@@ -91,3 +91,11 @@ test('camera is metric, faces actual -Z, snaps on view switch and respects vehic
 test('only actual rescue beacon use counts as rescue',()=>{
  const s=begin(createMobility('deepwatch'));assert.equal(s.rescueUsed,false);useAux(s);assert.equal(s.rescueUsed,false);assert.equal(useAux(s,'rescue'),false);s.auxCooldown=0;assert.ok(useAux(s,'rescue'));assert.equal(s.rescueUsed,true);
 });
+
+test('a 100x imported craft parent cannot shrink or grow a mounted pilot',()=>{
+ const craft=new T.Group();craft.scale.setScalar(100);const anchor=new T.Group();craft.add(anchor);
+ const root=createCharacter({seated:false,detail:'reduced'}).mesh;
+ mountPlayerInCockpit(root,anchor,{pose:r=>setSeatedPose(r,true)});
+ approx(root.userData.normalizedStandingHeight,1.82);approx(root.getWorldScale(new T.Vector3()).y,root.scale.y*100);
+ setSeatedPose(root,false);approx(measureObject(root).size.y,1.82);
+});

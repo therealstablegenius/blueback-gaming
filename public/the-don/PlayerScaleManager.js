@@ -25,6 +25,9 @@ export function normalizeHumanScale(root,targetHeight=TARGET_HUMAN_HEIGHT_M){
 }
 export function mountPlayerInCockpit(root,anchor,{seatedHeightOffset=-.48,forwardOffset=.05,pose}={}){
  if(!root?.isObject3D||!anchor?.isObject3D)return root;
+ // Seat anchor may be nested inside an imported scaled craft; preserve metre offsets.
+ const anchorScale=anchor.getWorldScale(new THREE.Vector3());
+ if([anchorScale.x,anchorScale.y,anchorScale.z].some(v=>!Number.isFinite(v)||Math.abs(v)<1e-6))throw new RangeError('Cockpit anchor has invalid world scale');
  // Normalize detached, in standing pose, so a parent scale or seated bounds cannot shrink it.
  root.removeFromParent();if(root.userData.seated){for(const l of root.userData.legs||[]){l.hip.rotation.set(0,0,0);l.knee.rotation.set(0,0,0);l.ankle.rotation.set(0,0,0)}for(const a of root.userData.arms||[]){a.shoulder.rotation.set(0,0,0);a.elbow.rotation.set(0,0,0)}if(root.userData.head)root.userData.head.rotation.set(0,0,0);root.userData.seated=false}root.position.set(0,0,0);root.rotation.set(0,0,0);
  normalizeHumanScale(root);
@@ -32,7 +35,7 @@ export function mountPlayerInCockpit(root,anchor,{seatedHeightOffset=-.48,forwar
  const hip=root.userData?.legs?.[0]?.hip;
  let hipY=null;if(hip){root.updateWorldMatrix(true,true);hipY=hip.getWorldPosition(new THREE.Vector3()).y-root.position.y}
  if(typeof pose==='function')pose(root);root.userData.seated=typeof pose==='function';
- anchor.add(root);root.position.set(0,hipY===null?seatedHeightOffset:-hipY,forwardOffset);root.rotation.set(0,Math.PI,0);root.updateWorldMatrix(true,true);
+ anchor.add(root);root.scale.divide(new THREE.Vector3(Math.abs(anchorScale.x),Math.abs(anchorScale.y),Math.abs(anchorScale.z)));root.position.set(0,hipY===null?seatedHeightOffset:-hipY,forwardOffset).divide(anchorScale);root.rotation.set(0,Math.PI,0);root.updateWorldMatrix(true,true);
  root.userData.normalizedStandingHeight=measuredHeight;
  return root;
 }
