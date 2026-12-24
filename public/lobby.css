@@ -39,3 +39,22 @@
 .universe-spans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:30px 40px}
 .universe h3{margin:0 0 12px;padding-bottom:8px;border-bottom:1px solid #6d5b34;font-size:17px;color:#ffd98a}
 .universe ul{list-style:none;margin:0;padding:0}.universe li{margin:0 0 12px}.universe li a{display:inline-block;padding:2px 0;color:#fff6e2;font-weight:700;text-decoration-color:#b48c3a;text-underline-offset:4px}.universe li a:hover{color:#ffd98a}.universe li span{display:block;color:#cfc6dc;font-size:15px;line-height:1.4}
+
+/* The Don series has its own lobby tile, like the Werewolf collection. */
+.the-don-art{background-image:radial-gradient(ellipse at 74% 18%,#e7bd7159 0%,transparent 45%),linear-gradient(145deg,#35483d 0%,#182f31 48%,#10191c 100%);background-size:auto}
+.room-the-don .don-experiences{margin-top:12px}
+.room-the-don .don-experiences a{border-color:#dfb87470;background:#10191ce0}
+@media(max-width:420px){.room-the-don .don-experiences{grid-template-columns:1fr}}
+
+/* Featured worlds on the opening menu: keep the two choices adjacent even on mobile. */
+.featured-series{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:520px;margin:0 0 14px}
+.featured-series a{display:flex;align-items:flex-start;flex-direction:column;justify-content:center;min-width:0;padding:12px 14px;border-color:#dfb87480;background:#10191ce8;white-space:normal;text-align:left}
+.featured-series a strong{font-size:clamp(1rem,3.3vw,1.3rem);line-height:1.15;color:#fff8e9}
+.featured-series a span{font-size:.78rem;font-weight:500;color:#e2c48b;line-height:1.25}
+.featured-series a:hover,.featured-series a:focus-visible{border-color:var(--gold2);background:#1d302e}
+.featured-series a:focus-visible{outline:2px solid #fff8e9;outline-offset:3px}
+@media(max-width:360px){.featured-series a{padding:9px 10px}}
+
+/* The two requested series stay together; Kansas City in 3D has its own launch link. */
+.featured-series{grid-template-columns:repeat(3,minmax(0,1fr));max-width:680px}
+@media(max-width:560px){.featured-series{grid-template-columns:repeat(2,minmax(0,1fr))}.featured-series a:last-child{grid-column:1/-1}}
