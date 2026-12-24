@@ -175,3 +175,40 @@ fixture from the held Solitaire follow-up verifies the prior legal direct
 destination-card tap repair (5♥ to 6♠) and reconnect, with a deterministic
 disposable deck at three sizes. No live games are played. Actual device
 playback and external stream availability remain separate checks.
+
+
+### December 24, 2026 — stale initial session check after first-tap seating
+
+Audit baseline: main and public build `76dbfe5ba61f4c1887371bb6ffaadbf21235fad2`
+(fingerprint `9ec54c37bcc7`, all 93 served manifest hashes matched, demo mode).
+On the disposable loopback casino, delaying the initial real anonymous
+`GET /casino/me` 401 by five seconds let a single Roulette tap create a guest
+(201) and room (201), then the old 401 hid the active room and reset the sign-in
+label. Reproduced with touch at 390 px and mouse at 1100 px. This is a stale
+client response, not evidence of a production outage or physical-device defect.
+The earlier batch of eleven fresh test guests from one local IP correctly hit the
+existing ten-guest rate limit (429); testing in independent disposable stores
+preserves that limit.
+
+`public/club-api.js` now records a local session revision on each update. The
+initial session read may initialize an unchanged revision, but its stale success
+or failure cannot overwrite a newer session. No server authorization, cookies,
+guest limits, payment, odds, or existing game verification have changed.
+`test-tables.mjs` checks both stale success and failure plus uncontested session
+restoration and signed-out initialization. `deploy/check-club-auth.py` exercises
+actual local HTTP guest creation, room rendering, the delayed 401, and reload
+at both viewport sizes. It creates disposable demo data only. This does not
+prove production latency behavior, external media availability, or device audio.
+
+
+Validation at 09:42 UTC on the exact pinned baseline plus this repair: all 295
+root tests and 22 mocked Peer Pay checks, 171 release tests, five SaaS tests,
+casino build, full audio browser diagnostics (including all 16 Studio pads),
+the new desktop/mobile browser race check, 51 nested core tests, and sandbox
+demo/tamper refusal passed in order. The baseline 18 table setup/solo-render
+checks passed in both a 390 px and 1100 px viewport after splitting guest batches
+across fresh stores; representative reconnects and standalone Solitaire
+single-player/system modes also passed. The old served club module directly
+matched the baseline SHA-256 `42ed7b29d7b98a78d838de2cb5580ceafa6d7f6a49cc0d6226fb1d98eea8d172`
+separately from the 93-file manifest. Candidate club module SHA-256:
+`07634465a29997904514a9ca7051a8be0cb2d29dc019e14ac018d8c0313cc6e7`.

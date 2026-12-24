@@ -7,7 +7,7 @@ import { pathToFileURL } from 'node:url';
 import { sitePagePolicy } from './src/site-assets.ts';
 const dir=mkdtempSync(join(tmpdir(),'kc-civic-'));
 writeFileSync(join(dir,'package.json'),'{"type":"module"}');
-for(const f of ['nasa-regional','kc-grid','kc-district','kc-third-tour','kc-civic-data'])writeFileSync(join(dir,f+'.js'),readFileSync('axiom0-casino/floor/'+f+'.js'));
+for(const f of ['nasa-regional','kc-grid','kc-district','kc-third-tour','kc-civic-data','truth-ave-core'])writeFileSync(join(dir,f+'.js'),readFileSync('axiom0-casino/floor/'+f+'.js'));
 const floor=f=>import(pathToFileURL(join(dir,f+'.js')));
 const {KC_TILE,nasaPath,radarURL,markerAt,cropRect}=await floor('nasa-regional');
 const {inThird}=await floor('kc-district'),{onGrid,tileAt}=await floor('kc-grid'),{THIRD_TOUR}=await floor('kc-third-tour'),{RESOURCES}=await floor('kc-civic-data');
@@ -25,13 +25,13 @@ test('NOAA radar uses only the fixed public bounding box and an exact KC-only CS
  assert.equal(url.searchParams.get('size'),'256,256');assert.ok(sitePagePolicy('/casino-floor/kc-3d.html').includes('https://mapservices.weather.noaa.gov'));assert.ok(!sitePagePolicy('/casino-floor/truth-ave.html').includes('https://mapservices.weather.noaa.gov'));
 });
 test('public service catalog includes city, state and federal sources with unique static HTTPS URLs',()=>{
- assert.equal(RESOURCES.length,45);assert.equal(new Set(RESOURCES.map(r=>r.url)).size,RESOURCES.length);
+ assert.equal(RESOURCES.length,54);assert.equal(new Set(RESOURCES.map(r=>r.url)).size,RESOURCES.length);
  assert.deepEqual([...new Set(RESOURCES.map(r=>r.group))],['City / regional','Missouri','Federal']);
  for(const href of ['https://clerk.kcmo.gov/Calendar.aspx','https://www.kcmo.gov/city-hall/housing','https://www.kcmo.gov/city-hall/departments/clinical-services','https://marc.org/data-and-maps','https://kclibrary.org/locations/bluford','https://ridekc.org/open-data/','https://dmh.mo.gov/housing','https://oembed-dss.mo.gov/dss-map','https://blackarchives.org/plan-a-visit/'])assert.ok(RESOURCES.some(r=>r.url===href));
  for(const r of RESOURCES){assert.equal(new URL(r.url).protocol,'https:');assert.ok(r.description&&r.name);}
 });
-test('district tour contains fourteen distinct map waypoints inside playable grid and district',()=>{
- assert.equal(THIRD_TOUR.length,14);assert.equal(new Set(THIRD_TOUR.map(s=>s.id)).size,14);
+test('district tour contains fifteen distinct map waypoints inside playable grid and district',()=>{
+ assert.equal(THIRD_TOUR.length,15);assert.equal(new Set(THIRD_TOUR.map(s=>s.id)).size,15);
  for(const id of ['parade-park','blue-valley-park','bluford-library','black-archives']){const s=THIRD_TOUR.find(q=>q.id===id);assert.ok(s.tigerLineId&&s.benchmark==='Public_AR_Current'&&s.source);}
  for(const s of THIRD_TOUR){assert.ok(inThird(s.lat,s.lon),s.name);const {c,r}=tileAt(s.lat,s.lon);assert.ok(onGrid(c,r),s.name);}
 });
@@ -41,4 +41,21 @@ test('new public facility map stops match retained Census reference IDs and coor
   const s=THIRD_TOUR.find(q=>q.id===id),d=JSON.parse(readFileSync('docs/civic-map/sources/'+file)),m=d.result.addressMatches;
   assert.equal(m.length,1);assert.equal(s.tigerLineId,m[0].tigerLine.tigerLineId);assert.equal(s.lat,m[0].coordinates.y);assert.equal(s.lon,m[0].coordinates.x);assert.match(s.name,/approximate map stop/);
  }
+});
+
+test('nine public links and Gregg/Klice point match dated retained evidence without counting unlocated facilities',async()=>{
+ const d=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v6.json'));
+ assert.equal(d.references.length,9);
+ for(const r of d.references){assert.match(r.response,/^200\t/); assert.ok(RESOURCES.some(q=>q.url===r.url&&q.name===r.name));}
+ const w=d.waypoints[0],s=THIRD_TOUR.find(q=>q.id===w.id);
+ assert.equal(s.lat,w.gameReference.lat);assert.equal(s.lon,w.gameReference.lon);
+ assert.deepEqual(s.osmWayIds,w.ways.map(q=>q.id).reverse());assert.equal(s.attribution,w.osmAttributionURL);
+ assert.ok(inThird(s.lat,s.lon));assert.match(s.name,/approximate nearby map stop/);
+ const {makeGeodesic}=await floor('truth-ave-core');
+ const {decodeTile,nearestOnStreets}=await floor('kc-grid');
+ const geo=makeGeodesic(),tile=decodeTile(w.tileRoads,geo.toMeters);
+ const p=geo.toMeters(w.osmReference.lat,w.osmReference.lon),near=nearestOnStreets(tile.streets,p.x,p.z);
+ assert.equal(near.street.name,w.gameStreet);assert.ok(Math.abs(near.d-w.offsetMeters)<0.01&&near.d<3);
+ const q=geo.toLatLon(near.x,near.z);assert.ok(Math.abs(q.lat-s.lat)<1e-9&&Math.abs(q.lon-s.lon)<1e-9);
+ assert.ok(!THIRD_TOUR.some(q=>/Williams-Neal|Van Brunt/.test(q.name)));
 });

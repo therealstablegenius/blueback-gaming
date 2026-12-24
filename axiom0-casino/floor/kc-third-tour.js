@@ -1,4 +1,4 @@
-// Map stops, not a verified driving route; points are existing KC3D waypoints or history-tour positions.
+// Map stops, not a verified driving route; points are existing waypoints, history-tour positions or sourced public map references.
 import { DISTRICTS, tileAt, onGrid } from './kc-grid.js';
 import { inThird } from './kc-district.js';
 const byId = id => DISTRICTS.find(d=>d.id===id);
@@ -9,6 +9,7 @@ const candidates = [
   byId('pendleton'),byId('18th-vine'),
   {id:'nlbm',name:'Negro Leagues Baseball Museum',lat:39.0914,lon:-94.5627,source:'https://www.nlbm.com/visit/plan-your-visit/'},
   {id:'parade-park',name:'Parade Park · approximate map stop',lat:39.092107094038,lon:-94.563660490762,source:'https://kcparks.org/places/the-parade-park/',tigerLineId:'91449030',benchmark:'Public_AR_Current'},
+  {id:'gregg-klice',name:'Gregg/Klice Community Center · approximate nearby map stop',lat:39.09204920136377,lon:-94.56330040059264,source:'https://kcparks.org/places/greggklice-community-center/',osmWayIds:[169670923,18522280],attribution:'https://www.openstreetmap.org/copyright'},
   {id:'black-archives',name:'Black Archives of Mid-America · approximate map stop',lat:39.092108323616,lon:-94.563002396516,source:'https://blackarchives.org/plan-a-visit/',tigerLineId:'91449046',benchmark:'Public_AR_Current'},
   {id:'blue-valley-park',name:'Blue Valley Park · approximate map stop',lat:39.08305643862,lon:-94.51521707486,source:'https://kcparks.org/places/blue-valley-park/',tigerLineId:'91458968',benchmark:'Public_AR_Current'},
   byId('27th-prospect'),

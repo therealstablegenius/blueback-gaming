@@ -30,8 +30,8 @@ try{
   await page.locator('#civic-btn').click();const dialog=page.locator('#civic-map');
   await dialog.locator('img').first().evaluate(i=>i.decode());
   assert.match(await dialog.innerText(),/Simulated map position: 39\.07700, -94\.55220/);
-  assert.equal(await dialog.locator('.civic-links li').count(),45);
-  await dialog.getByRole('searchbox').fill('Bluford');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('MARC');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('GTFS');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('DSS office finder');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('Black Archives');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('animal');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('');
+  assert.equal(await dialog.locator('.civic-links li').count(),54);
+  await dialog.getByRole('searchbox').fill('Bluford');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('MARC');assert.equal(await dialog.locator('.civic-links li').count(),2);await dialog.getByRole('searchbox').fill('GTFS');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('DSS office finder');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('Black Archives');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('RideKC Freedom');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('Gregg/Klice');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('animal');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('');
   await dialog.getByRole('button',{name:'NASA night lights'}).click();await dialog.locator('img').first().evaluate(i=>i.decode());assert.match(await dialog.locator('img').first().getAttribute('src'),/night-8-60-97/);
   await dialog.getByRole('button',{name:'Weather radar overlay'}).click();await dialog.getByText(/base reflectivity retrieved/).waitFor();assert.equal(calls.length,1);assert.ok(await dialog.locator('.civic-map img').nth(1).isVisible());
   await dialog.evaluate(d=>d.scrollTop=0);
@@ -46,7 +46,46 @@ try{
   await page.locator('#paraglider-btn').click();await page.waitForFunction(()=>KC3D.cam.mode==='ride'&&KC3D.tour.mode==='glide'&&KC3D.tour.wing.visible);
   const p=await page.evaluate(()=>({...KC3D.tour.air}));await page.waitForFunction(q=>Math.hypot(KC3D.tour.air.x-q.x,KC3D.tour.air.z-q.z)>1,p,{timeout:20000});
   await page.locator('#paraglider-btn').click();await page.waitForFunction(()=>KC3D.cam.mode==='walk'&&!KC3D.tour.mode);
-  await page.locator('#third-btn').click();await page.getByRole('button',{name:'Start district tour'}).click();await page.getByText('Stop 1 of 14',{exact:false}).waitFor();assert.ok(await page.locator('#third').isVisible());
+  await page.locator('#third-btn').click();await page.getByRole('button',{name:'Start district tour'}).click();await page.getByText('Stop 1 of 15',{exact:false}).waitFor();assert.ok(await page.locator('#third').isVisible());
+  // Walk the real accessible tour controls. Stub only intervening travel to avoid loading seven unrelated tile rings,
+  // leaving the new public map stop on the actual disposable local go() path.
+  await page.evaluate(()=>{const p=KC3D.third,original=p.go;p.go=(lat,lon,label)=>label.startsWith('Gregg/Klice')?original(lat,lon,label):Promise.resolve();});
+  const next=page.getByRole('button',{name:'Next stop',exact:true});
+  for(let i=2;i<=8;i++){await next.click();await page.getByText('Stop '+i+' of 15',{exact:false}).waitFor();}
+  await page.getByText(/Stop 8 of 15 · Gregg\/Klice/).waitFor();
+  const osm=page.getByRole('link',{name:'© OpenStreetMap contributors'});
+  assert.equal(await osm.getAttribute('href'),'https://www.openstreetmap.org/copyright');
+  assert.equal(await page.getByRole('link',{name:'Official stop information'}).getAttribute('href'),'https://kcparks.org/places/greggklice-community-center/');
+  await page.waitForFunction(()=>{const w=KC3D.third.where();return Math.abs(w.lat-39.09204920136377)<1e-7&&Math.abs(w.lon+94.56330040059264)<1e-7&&location.search.includes('39.09205');});
+  await page.waitForFunction(()=>KC3D.ground(KC3D.cam.x,KC3D.cam.z)!==null&&!document.querySelector('#say').textContent.startsWith('Loading'),null,{timeout:40000});
+  await osm.scrollIntoViewIfNeeded();assert.ok(await osm.isVisible());
+  // Reproduce the cramped viewport case with the live radio panel occupying
+  // the same pixels as a district link. Both overlays remain mounted; the foreground
+  // district controls must receive pointer hits, not the radio underneath.
+  if(mobile){
+    const hit=await osm.evaluate(link=>{
+      const radio=document.querySelector('.sx8');if(!radio)throw Error('radio not mounted');
+      const old=radio.getAttribute('style'),q=link.getBoundingClientRect(),x=(q.left+q.right)/2,y=(q.top+q.bottom)/2;
+      try{
+        radio.style.setProperty('position','fixed','important');radio.style.setProperty('transition','none','important');radio.style.setProperty('translate','none','important');radio.style.setProperty('width','120px','important');radio.style.setProperty('height','120px','important');radio.style.setProperty('left',Math.max(0,x-30)+'px','important');
+        radio.style.setProperty('top',Math.max(0,y-30)+'px','important');
+        radio.style.setProperty('right','auto','important');radio.style.setProperty('bottom','auto','important');
+        radio.style.setProperty('transform','none','important');
+        const target=document.elementFromPoint(x,y),r=radio.getBoundingClientRect();
+        return {covered:x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom,hit:link.contains(target),target:target?.className||target?.tagName,point:[x,y],radioRect:[r.left,r.top,r.right,r.bottom]};
+      }finally{if(old===null)radio.removeAttribute('style');else radio.setAttribute('style',old);}
+    });
+    assert.ok(hit.covered,'exercise overlapping radio and district '+JSON.stringify(hit));assert.ok(hit.hit,'district link obstructed by '+hit.target);
+  }
+  // Verify actual current foreground link and navigation hit targets, without
+  // following external URLs or triggering any production action.
+  for(const control of [osm,next]){
+    await control.scrollIntoViewIfNeeded();
+    assert.ok(await control.evaluate(e=>{const r=e.getBoundingClientRect();return e.contains(document.elementFromPoint((r.left+r.right)/2,(r.top+r.bottom)/2));}),'district control obstructed');
+  }
+
+  await page.screenshot({path:out+'/'+(mobile?'mobile':'desktop')+'-gregg-klice.png'});
+  await next.click();await page.getByText('Stop 9 of 15',{exact:false}).waitFor();assert.ok(!(await osm.isVisible()));
   assert.deepEqual(errors,[]);console.log((mobile?'Mobile':'Desktop')+' civic catalog, historical raster, radar success/error fixture, NASA ground, paraglider movement, district tour PASS');await ctx.close();
  }
 }finally{await browser.close();server.closeAllConnections?.();await new Promise(r=>server.close(r));}

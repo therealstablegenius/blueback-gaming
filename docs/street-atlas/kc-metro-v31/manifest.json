@@ -1,0 +1,36 @@
+{
+  "version": 31,
+  "review_date": "2026-12-24",
+  "identity_total": 9581,
+  "new_identities": 0,
+  "baseline_version": 30,
+  "source_geometry_evidenced": 4427,
+  "identification_only": 5154,
+  "local_gameplay_sample_coverage": 736,
+  "without_local_gameplay_sample": 8845,
+  "tile_samples_passed": 155,
+  "tile_samples_attempted": 156,
+  "tile_count": 24,
+  "tile_sample_sha256": "68c900f3460a0e52497ec400e014e3a69366209622a431ef897db57f603be477",
+  "source_url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Transportation/MapServer",
+  "source_terms": "U.S. Government public domain",
+  "source_terms_url": "https://www.census.gov/about/policies/quality/copyright.html",
+  "retrieval": "Road-only extracts from existing Blueback public tile endpoint; 3 concurrent GETs; 24 tiles; no addresses, buildings or player data.",
+  "game_spaces": [
+    "Kansas City in 3D",
+    "Truth Ave live exterior"
+  ],
+  "municipalities": {
+    "Belton, MO": 25,
+    "Kearney, MO": 13,
+    "Liberty, MO": 29,
+    "Lee's Summit, MO": 62,
+    "Greenwood, MO": 12,
+    "Avondale, MO": 6,
+    "Leawood, KS": 6,
+    "Glenaire, MO": 2
+  },
+  "max_independent_offset_m": 0.038,
+  "decoder_ordinal_alias_hold": "metro-2941348-sw_9_st",
+  "new_local_gameplay_samples": 2
+}

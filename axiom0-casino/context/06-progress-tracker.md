@@ -1,5 +1,11 @@
 # 06 — Progress Tracker
 
+## 2026-12-24 — Street atlas v31 / civic district access (tested isolated candidate; production held)
+
+- [Street atlas v31](../../docs/street-atlas/README.md) preserves v30's 9,581 distinct source-backed identities, 419 short of 10,000, and confirms 155 additional source-to-live geometry samples across 24 existing KC metro tiles. London-first live/source drift checks matched; no expansion, no new identity in v31, no new runtime road geometry.
+- [Civic map](../../docs/kc-civic-map.md): 54 proposed catalog links (9 newly verified), 15 map stops (Gregg/Klice added), and an accessible foreground district panel when the floating radio overlaps. Independent source and local pointer-hit repro recorded. Desktop and touch visual checks passed. Local Bobby Avenue and Hilltop Road walk/drive samples passed; sample count rises to 736. All changes to data, UI stacking and verification only. No player data, money, road boundaries, audio logic or device location changed.
+- Root 295/295 + 22 mock checks, release 171/171 on memory-bounded retry, SaaS 5/5, full build, audio browser retry and nested 51/51 plus isolated tamper-refusal demo passed. Main advanced independently and active deployments were observed; no production promotion until exact-current-main verification and release lease are satisfied.
+
 ## 2026-12-23 — Street atlas v28
 
 - [Street atlas v28](../../docs/street-atlas/README.md): 730 Kansas City ordinal-name alias pairs reconciled conservatively; 5,346 normalized identities across all ten areas. All original evidence rows and scene associations retained. The 347 different-reference pairs require continuity review; no route geometry is changed by this count correction.

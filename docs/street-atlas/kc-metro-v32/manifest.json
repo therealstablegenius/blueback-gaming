@@ -1,0 +1,21 @@
+{
+  "version": 32,
+  "review_date": "2026-12-24",
+  "identity_total": 9581,
+  "new_identities": 0,
+  "baseline_version": 31,
+  "source_geometry_evidenced": 4563,
+  "identification_only": 5018,
+  "local_gameplay_sample_coverage": 736,
+  "without_local_gameplay_sample": 8845,
+  "tile_samples_passed": 136,
+  "tile_samples_attempted": 139,
+  "tile_count": 24,
+  "tile_sample_sha256": "81f1c7446c3ada885619a41a7c7ecff2ec930e59ee6e41eaf502d956006ac562",
+  "source_url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Transportation/MapServer",
+  "retrieval": "Bounded public road-only tile GETs; unrelated buildings and addresses discarded",
+  "projection_max_offset_m": 0.03429304549519744,
+  "new_local_gameplay_samples": 0,
+  "hold": "Three North Kansas City ordinal-spelling variants withheld: E 27th Ave, E 28th Ave, E 31st Ave; source tile spells without ordinal suffix. No additional identities.",
+  "source_license": "U.S. Census Bureau TIGER/Line and TIGERweb public-domain government data; source and attribution preserved"
+}
