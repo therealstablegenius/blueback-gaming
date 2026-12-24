@@ -1,0 +1,52 @@
+// Discardable local browser test. Terrain, radar/weather responses are fixtures, not provider observations.
+import {chromium} from 'playwright';
+import assert from 'node:assert/strict';
+import {readFileSync,mkdirSync} from 'node:fs';
+import {deflateSync,crc32} from 'node:zlib';
+import {MachineCore} from '../src/machine.ts';
+import {localServer,openStore} from '../local.mjs';
+import {fakeSources} from './kc-fixture.mjs';
+const out=process.argv[2]||'/tmp/kc-civic-shots';mkdirSync(out,{recursive:true});
+const raw=Buffer.alloc(256*769);for(let y=0;y<256;y++)for(let x=0;x<256;x++){const i=y*769+1+x*3;raw[i]=129;raw[i+1]=12;raw[i+2]=0;}
+const chunk=(t,d)=>{const b=Buffer.concat([Buffer.from(t),d]),l=Buffer.alloc(4),c=Buffer.alloc(4);l.writeUInt32BE(d.length);c.writeUInt32BE(crc32(b));return Buffer.concat([l,b,c]);};
+const hdr=Buffer.alloc(13);hdr.writeUInt32BE(256);hdr.writeUInt32BE(256,4);hdr[8]=8;hdr[9]=2;
+const dem=Buffer.concat([Buffer.from([137,80,78,71,13,10,26,10]),chunk('IHDR',hdr),chunk('IDAT',deflateSync(raw)),chunk('IEND',Buffer.alloc(0))]);
+const radar=readFileSync('public/nasa-maps/tiles/night-8-60-97.png');
+const cache=new Map(),server=localServer(new MachineCore(openStore()),{assetsDir:'dist-casino',kcFetch:fakeSources(),kcCache:{match:async k=>cache.get(k)?.clone(),put:async(k,v)=>cache.set(k,v)}});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));const origin='http://127.0.0.1:'+server.address().port;
+const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||undefined,args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--mute-audio']});
+try{
+ for(const mobile of [false,true]){
+  const ctx=await browser.newContext({viewport:mobile?{width:390,height:844}:{width:1100,height:720},hasTouch:mobile,isMobile:mobile}),page=await ctx.newPage(),errors=[],calls=[];
+  page.on('pageerror',e=>errors.push(e.message));page.on('console',m=>{if(/Content Security Policy/.test(m.text())&&m.text().includes('mapservices.weather.noaa.gov'))errors.push(m.text());});
+  let radarFails=false;
+  await page.route('**/*',r=>{const u=new URL(r.request().url());if(u.origin===origin){if(u.pathname==='/api/kc-today')return r.fulfill({status:503});return r.continue();}
+   if(u.hostname==='mapservices.weather.noaa.gov'){calls.push(u.href);return radarFails?r.abort():r.fulfill({contentType:'image/png',body:radar});}
+   if(u.pathname.includes('/terrarium/14/'))return r.fulfill({contentType:'image/png',headers:{'Access-Control-Allow-Origin':'*'},body:dem});
+   return r.abort();});
+  await page.routeWebSocket('**/*',w=>w.close());
+  await page.goto(origin+'/kc-3d?quality=low&at=39.07700,-94.55220',{waitUntil:'domcontentloaded'});
+  await page.waitForFunction(()=>window.KC3D&&[...KC3D.city.live.values()].some(e=>e.tile.ground),null,{timeout:120000});
+  await page.locator('#civic-btn').click();const dialog=page.locator('#civic-map');
+  await dialog.locator('img').first().evaluate(i=>i.decode());
+  assert.match(await dialog.innerText(),/Simulated map position: 39\.07700, -94\.55220/);
+  assert.equal(await dialog.locator('.civic-links li').count(),39);
+  await dialog.getByRole('searchbox').fill('animal');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('');
+  await dialog.getByRole('button',{name:'NASA night lights'}).click();await dialog.locator('img').first().evaluate(i=>i.decode());assert.match(await dialog.locator('img').first().getAttribute('src'),/night-8-60-97/);
+  await dialog.getByRole('button',{name:'Weather radar overlay'}).click();await dialog.getByText(/base reflectivity retrieved/).waitFor();assert.equal(calls.length,1);assert.ok(await dialog.locator('.civic-map img').nth(1).isVisible());
+  await dialog.evaluate(d=>d.scrollTop=0);
+  const closeBox=await dialog.getByRole('button',{name:'Close',exact:true}).boundingBox(),reliefBox=await dialog.getByRole('button',{name:'NASA relief',exact:true}).boundingBox();assert.ok(closeBox.y+closeBox.height<=reliefBox.y);
+  await page.screenshot({path:out+'/'+(mobile?'mobile':'desktop')+'-menu.png'});
+  await dialog.getByRole('button',{name:'Weather radar overlay'}).click();radarFails=true;
+  await dialog.getByRole('button',{name:'Weather radar overlay'}).click();await dialog.getByText(/Radar unavailable/).waitFor();assert.equal(calls.length,2);
+  const before=await page.evaluate(()=>KC3D.ground(KC3D.cam.x,KC3D.cam.z));
+  await dialog.getByRole('button',{name:'NASA texture on 3D ground'}).click();await dialog.getByRole('button',{name:'Close',exact:true}).click();
+  await page.waitForFunction(()=>[...KC3D.city.live.values()].some(e=>e.tile.ground?.userData.nasa&&e.tile.ground.material.map===e.tile.ground.userData.nasa),null,{timeout:30000});
+  assert.equal(await page.evaluate(()=>KC3D.ground(KC3D.cam.x,KC3D.cam.z)),before);
+  await page.locator('#paraglider-btn').click();await page.waitForFunction(()=>KC3D.cam.mode==='ride'&&KC3D.tour.mode==='glide'&&KC3D.tour.wing.visible);
+  const p=await page.evaluate(()=>({...KC3D.tour.air}));await page.waitForFunction(q=>Math.hypot(KC3D.tour.air.x-q.x,KC3D.tour.air.z-q.z)>1,p,{timeout:20000});
+  await page.locator('#paraglider-btn').click();await page.waitForFunction(()=>KC3D.cam.mode==='walk'&&!KC3D.tour.mode);
+  await page.locator('#third-btn').click();await page.getByRole('button',{name:'Start district tour'}).click();await page.getByText('Stop 1 of 12',{exact:false}).waitFor();assert.ok(await page.locator('#third').isVisible());
+  assert.deepEqual(errors,[]);console.log((mobile?'Mobile':'Desktop')+' civic catalog, historical raster, radar success/error fixture, NASA ground, paraglider movement, district tour PASS');await ctx.close();
+ }
+}finally{await browser.close();server.closeAllConnections?.();await new Promise(r=>server.close(r));}

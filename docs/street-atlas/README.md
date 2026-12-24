@@ -1,3 +1,34 @@
+# Blueback street inventory v29 • 2026-12-23
+
+**8,470 normalized source-backed street identities** (+3,124); both 6,000 and 8,000 milestones reached in the evidence inventory. Next milestone 10,000: **1,530** remaining. The existing ten ledgers and v28 crosswalk are unchanged. The new [metro ledger](kc-metro-v29/) covers 47 incorporated municipalities within the existing Kansas City 3D and Truth Ave live exterior tile grid, not an expanded game boundary. See the [manifest](kc-metro-v29/manifest.json) for each municipality count, eight public source archives, SHA-256 hashes and source dates. The eight identity CSVs count once even when associated with both game spaces; the alias-holds CSV and tile-samples JSON are evidence only.
+
+| Playable area | Identified | Bundled source geometry | Bundled or live geometry evidenced |
+|---|---:|---:|---:|
+| London | 976 | 307 | 307 |
+| Kansas City, MO and incorporated metro (KC3D / Truth Ave) | 6,562 | 89 | 3,449 |
+| St. Louis | 168 | 111 | 111 |
+| Columbia | 149 | 129 | 129 |
+| Jefferson City | 115 | 93 | 93 |
+| I-70 Across Missouri | 1 | 1 | 1 |
+| Anchorage | 61 | 2 | 2 |
+| Cape Town | 223 | 0 | 0 |
+| Dubai | 132 | 0 | 0 |
+| Tokyo | 83 | 0 | 0 |
+| **Total** | **8,470** | **732** | **4,092** |
+
+4,378 identities have identification evidence without individually verified source geometry in gameplay; 7,738 lack the existing bundled local gameplay sample coverage. For the new group, 11 accepted identities have a matching public source-tile centerline reference, but all 3,124 are gameplay-unverified. Eighteen road-only tile samples across the region passed exact-name matching and local game decoder/projector checks, with source-reference offsets below 0.02 m in the independent tile probe (not a survey or device GPS test). Seven samples belong to withheld alias groups and are not counted. This is not a claim of entire streets, full collision, grade, traffic direction, routing or offline coverage.
+
+## v29 evidence and reproducibility
+
+* London first: live atlas, city and crossing modules matched the inspected main snapshot. Retained desktop and touch bridge tests each passed 70 source checkpoints and four approach HUD/GPS checks. Current KC grid, district, local Missouri and I-70 map modules matched served bytes. The cached Missouri core review reproduced 556 raw source names (535 known, 21 held). The prior overseas evidence is retained. THE DON regional Natural Earth world reference is not a local street footprint. Fictional, railway, interiors and marine-only scenes remain excluded.
+* The [Census TIGER/Line 2026](https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html) county road archives (Johnson and Wyandotte KS; Cass, Clay, Jackson and Platte MO) and Kansas/Missouri incorporated-place archives were extracted locally. Sources are U.S. Government public-domain files; dates and checksums are in the manifest. The unchanged WGS84 grid is longitude -94.784 to -94.344 and latitude 38.82 to 39.4, from `kc-grid.js`. The extraction requires ordinary named S1400 road overlap of at least 20 m inside an incorporated place intersected with this grid, after a conservative small inward buffer. No source lines outside this grid count.
+* Existing Kansas City and I-70 names and direction variants are excluded. Ambiguous repeated municipality names, directional aliases, and matching/coincident source edges are held. The second deduplication pass holds 670 candidate identities where an alternate name shares a centerline or close source reference. Meaningful directional and road-type labels stay in the evidence. No individual segment or lane is counted. The original evidence and crosswalk remain unchanged.
+* Each new CSV row contains name, municipality, two associated game spaces, Census LINEARID, county source URL, source date, all matched source IDs, reference coordinate, projected game coordinate, municipality GEOID, positive line-overlap distance, polygon source URL, mapping/verification status. No individual private addresses or player positions were retained. The records provide source references, not bundled street geometry.
+* Rebuild with the eight bounded cached ZIPs named as in the manifest: `/usr/bin/python3 tools/street-atlas/extract-kc-metro-v29.py docs/street-atlas CACHE`, then `/usr/bin/python3 tools/street-atlas/dedup-kc-metro-v29.py CACHE`, then `python tools/street-atlas/build-kc-metro-v29.py CACHE docs/street-atlas` with the retained road-only sample JSON copied as `CACHE/metro-tile-samples.json`. GDAL is needed for extraction only. Offline checks: `python tools/street-atlas/check-kc-metro-v29.py` and `node tools/street-atlas/check-kc-metro-v29.mjs`.
+* Candidate sequential validation on main d17750920: 293 root tests, 170 release tests, five SaaS tests, full casino build, desktop and mobile civic smoke, local audio checks and 51 nested casino tests plus isolated settlement/tamper-refusal demo passed. Current street rendering, active providers, road geometry, gameplay and boundaries are unchanged. The separate civic menu update adds public resource links and map stops without modifying streets. Continue sampling and integrating verified geometry before elevating identification-only entries.
+
+---
+
 # Blueback street inventory v28 • 2026-12-23
 
 The ten area and route CSVs contain **6,083 evidence rows**, of which seven remain held. The [v28 Kansas City ordinal-alias crosswalk](v28-kc-ordinal-aliases.csv) conservatively groups another 730 non-held keys as spelling variants of existing keys, giving **5,346 normalized street identities** (not 6,076). The 6,000 threshold needs **654** more; the previously advertised 8,000 target needs **2,654** more. No new distinct streets are claimed. There are **732** identities with bundled source geometry and **4,081** with bundled or Kansas City live source geometry after deduplication. The remaining **1,265** have identification evidence without verified source geometry in the game. The crosswalk, overlaps and version-specific evidence tables never add to these totals. The original area CSVs remain the source-evidence ledger, retaining every former key, URL, date, coordinate, and game-space association.

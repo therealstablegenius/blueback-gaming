@@ -1,0 +1,15 @@
+// Map stops, not a verified driving route; points are existing KC3D waypoints or history-tour positions.
+import { DISTRICTS, tileAt, onGrid } from './kc-grid.js';
+import { inThird } from './kc-district.js';
+const byId = id => DISTRICTS.find(d=>d.id===id);
+const candidates = [
+  byId('northeast'),
+  {id:'cliff-drive',name:'Cliff Drive / Kessler Park',lat:39.11586,lon:-94.55235,source:'https://kcparks.org/places/cliff-drive/'},
+  {id:'kc-museum',name:'Museum of Kansas City',lat:39.1158,lon:-94.54241,source:'https://museumofkansascity.org/plan-your-visit/'},
+  byId('pendleton'),byId('18th-vine'),
+  {id:'nlbm',name:'Negro Leagues Baseball Museum',lat:39.0914,lon:-94.5627,source:'https://www.nlbm.com/visit/plan-your-visit/'},
+  {id:'parade-park',name:'Parade Park · approximate map stop',lat:39.092107094038,lon:-94.563660490762,source:'https://kcparks.org/places/the-parade-park/',tigerLineId:'91449030',benchmark:'Public_AR_Current'},
+  {id:'blue-valley-park',name:'Blue Valley Park · approximate map stop',lat:39.08305643862,lon:-94.51521707486,source:'https://kcparks.org/places/blue-valley-park/',tigerLineId:'91458968',benchmark:'Public_AR_Current'},
+  byId('27th-prospect'),byId('ivanhoe'),byId('35th-prospect'),byId('oak-park'),
+].filter(Boolean);
+export const THIRD_TOUR=Object.freeze(candidates.filter(d=>{const t=tileAt(d.lat,d.lon);return inThird(d.lat,d.lon)&&onGrid(t.c,t.r);}).map(d=>Object.freeze({...d})));
