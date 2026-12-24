@@ -13,7 +13,7 @@ const newEnd = "  texture.needsUpdate = true;\n  prospectTVPaint.set(tv, { canva
 function restoreBefore(source) {
   assert.equal(source.split(newHeader).length, 2);
   assert.equal(source.split(newEnd).length, 2);
-  const before = source.replace(newHeader, oldHeader).replace(newEnd, oldEnd);
+  const before = source.replace(newHeader, oldHeader).replace(newEnd, oldEnd).replace("x.strokeStyle = '#374151'; x.lineWidth = 4; for (let k", "x.strokeStyle = '#374151'; for (let k");
   const hash = createHash('sha1').update('blob '+Buffer.byteLength(before)+'\0').update(before).digest('hex');
   assert.equal(hash,'06b38ef34cd81e48c90e2d8c62a600f3c7d72d3a','exact baseline blob');
   return before;
@@ -36,11 +36,10 @@ async function sample(page) {
   result.images=result.pngs.map(hash);
   return result;
 }
-// The unmodified source can rasterize equivalent draws slightly differently
-// after readback. Do not treat a changed PNG hash as a known visual regression.
-// Apply the same per-pixel threshold and 1% limit as the existing visual gate,
-// record exact raw differing-pixel fractions as well, and require the cached
-// candidate to retain exact unchanged PNG bytes within one scene.
+// Compare against the established (second-and-later paint) baseline.
+// The original groove stroke inherited lineWidth=1 on a fresh canvas and 4
+// after the tonearm draw. The candidate explicitly sets 4 before the grooves.
+// Record exact raw differences and also retain the existing perceptual gate.
 async function compareCards(left,right,results,label,except=-1) {
   const marks=[];
   for(let i=0;i<left.pngs.length;i++){
@@ -96,6 +95,9 @@ async function run({browser, origin, determinism, results, until, before, candid
       window.__prospectUploads=P.TVS.map(()=>0);
       P.TVS.forEach((t,i)=>{t.tex.onUpdate=()=>window.__prospectUploads[i]++});
       window.__step(1);
+      // Capture the original established appearance after two paint passes.
+      // Do not relax the visual threshold or regenerate standard baselines.
+      P.st.paintT=0; window.__step(1);
     });
     const initial=await sample(page);
     assert.ok(initial.near.filter(Boolean).length>=6);
@@ -122,10 +124,47 @@ async function run({browser, origin, determinism, results, until, before, candid
     return {initial,steady,changed, screenshot:{sha256:hash(shot),width:image.width,height:image.height,colors}};
   } finally {await context.close()}
 }
+// Isolate the baseline defect from the full scene and prove the fix using real
+// Canvas2D pixels on both browser profiles (no media, network, or GPU timing).
+async function isolatedCanvasProbe(browser,profile,before,candidate,results){
+  const context=await browser.newContext({viewport:{width:profile.width,height:profile.height},deviceScaleFactor:profile.dpr,isMobile:profile.mobile,hasTouch:profile.mobile,reducedMotion:'reduce'});
+  try{
+    const page=await context.newPage();
+    const fn=s=>s.slice(s.indexOf('function paintProspectTV'),s.indexOf('function nextVideo()'));
+    const result=await page.evaluate(({oldFn,newFn})=>{
+      const videos=[{artist:'Other',title:'Fixture B'},{artist:'MF DOOM',title:'Fixture A'}];
+      const oldPaint=new Function('TV_VIDEOS',oldFn+'\nreturn paintProspectTV;')(videos);
+      const newPaint=new Function('TV_VIDEOS','const prospectTVPaint=new WeakMap();\n'+newFn+'\nreturn paintProspectTV;')(videos);
+      const make=()=>{const canvas=document.createElement('canvas');canvas.width=512;canvas.height=289;let count=0;return {canvas,v:0,tex:{set needsUpdate(v){if(v)count++;}},get count(){return count;}};};
+      const read=t=>t.canvas.getContext('2d').getImageData(0,0,512,289).data;
+      const diff=(a,b)=>{let pixels=0,max=0;for(let i=0;i<a.length;i+=4){let d=0;for(let c=0;c<4;c++)d=Math.max(d,Math.abs(a[i+c]-b[i+c]));pixels+=Number(d!==0);max=Math.max(max,d);}return {pixels,max};};
+      const b=make(),a=make(),initialWidth=b.canvas.getContext('2d').lineWidth;
+      oldPaint(b,false);const first=read(b),firstPNG=b.canvas.toDataURL();
+      oldPaint(b,false);const settled=read(b),settledPNG=b.canvas.toDataURL();
+      newPaint(a,false);const fixed=read(a),candidatePNG=a.canvas.toDataURL();
+      for(let i=0;i<10;i++)newPaint(a,false);
+      const repeat=read(a),counts=[b.count,a.count],transitions=[];
+      for(const [v,on] of [[1,false],[1,true],[0,true],[0,false]]){b.v=a.v=v;oldPaint(b,on);oldPaint(b,on);newPaint(a,on);transitions.push(diff(read(b),read(a)));}
+      return {initialWidth,finalWidth:b.canvas.getContext('2d').lineWidth,first:diff(first,settled),fixed:diff(settled,fixed),repeat:diff(fixed,repeat),transitions,counts,images:[firstPNG,settledPNG,candidatePNG]};
+    },{oldFn:fn(before),newFn:fn(candidate)});
+    assert.equal(result.initialWidth,1);
+    assert.equal(result.finalWidth,4);
+    assert.ok(result.first.pixels>0,'detected baseline state leak');
+    assert.equal(result.fixed.pixels,0,'corrected first draw equals established appearance');
+    assert.equal(result.repeat.pixels,0,'no subsequent raster change');
+    assert.ok(result.transitions.every(d=>d.pixels===0),'all channel/power transitions match settled output');
+    assert.deepEqual(result.counts,[2,1]);
+    for(const [i,label] of ['first','settled','candidate'].entries())await writeFile(resolve(results,'prospect-'+profile.name+'-canvas-'+label+'.png'),Buffer.from(result.images[i].split(',')[1],'base64'));
+    delete result.images;
+    console.log('pass prospect-canvas-'+profile.name,JSON.stringify(result));
+  }finally{await context.close();}
+}
+
 export async function runProspectPaintProbe({browser,origin,determinism,results,repo,until}) {
   const candidate=await readFile(resolve(repo,'axiom0-casino/floor/prospect.js'),'utf8'), before=restoreBefore(candidate);
   console.log('prospect-fixture',JSON.stringify({cpu:cpus()[0]?.model,method:'local SwiftShader, virtual frame clock, no actual FPS or input-latency measure',before:hash(before),candidate:hash(candidate)}));
   for(const profile of profiles){
+    await isolatedCanvasProbe(browser,profile,before,candidate,results);
     const b=await run({browser,origin,determinism,results,until,before,candidate,profile,version:'before'});
     const a=await run({browser,origin,determinism,results,until,before,candidate,profile,version:'candidate'});
     for(const k of ['initial','steady','changed']){
