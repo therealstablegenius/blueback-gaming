@@ -8,7 +8,8 @@
 import { createTrees } from './i70-trees.js';
 import { seasonFor } from './i70-season.js';
 import { buildRiverBoat, ledgerName, HULL } from './river-boat.js';
-import { createTraffic, createCaptain } from './river-traffic.js';
+import { createTraffic } from './river-traffic.js';
+import { createCaptain, createHoward } from './river-helmsman.js';
 import { createTowns } from './river-towns.js';
 
 const fract = (v) => v - Math.floor(v), hash = (a, b = 0) => fract(Math.sin(a * 127.1 + b * 311.7) * 43758.5453), clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), mix = (a, b, t) => a + (b - a) * t, smooth = (a, b, v) => { const t = clamp((v - a) / (b - a)); return t * t * (3 - 2 * t); };
@@ -197,7 +198,17 @@ export function createRiverLook({ THREE, scene, camera, renderer, at, LEN, HALF,
   /* ---- the boats ---- */
   const hull = buildRiverBoat({ THREE, small }), theirs = buildRiverBoat({ THREE, small: true, howard: true }), kept = boatMesh.children.slice(), keptH = howard.children.slice();
   theirs.scale.setScalar(1.25); theirs.position.y = -0.38; theirs.add(ledgerName({ THREE, small }));
-  const traffic = createTraffic({ THREE, tows, logs, small, uTile: U.uTile, uNight: U.uNight }), places = createTowns({ THREE, towns, at, LEN, HALF, small, uNight: U.uNight }), helm = createCaptain({ THREE }); helm.mesh.position.set(0, HULL.sole, 0.35); hull.add(helm.mesh);
+  const traffic = createTraffic({ THREE, tows, logs, small, uTile: U.uTile, uNight: U.uNight }), places = createTowns({ THREE, towns, at, LEN, HALF, small, uNight: U.uNight }), helm = createCaptain({ THREE, floor: HULL.sole, wheel: hull.userData.wheel }); hull.add(helm.mesh);
+  let his = null; const calm = matchMedia('(prefers-reduced-motion: reduce)'), was = { v: 0, hv: 0, hx: 0, hz: 0, hh: 0, on: false }, bear = (x, z, hdg) => { const a = Math.atan2(x, z) - hdg; return Math.atan2(Math.sin(a), Math.cos(a)); };
+  const glance = (a) => clamp(a, -1, 1) * clamp((Math.PI - Math.abs(a)) / 0.9, 0, 1); // he watches your boat; when it is right behind him he looks ahead
+  /** The people at the two wheels, from what the boats have just done. Howard's boat has no rudder, so his wheel follows how fast its heading changes (0.9 rad/s is its most). */
+  function people(dt, t, boat, s, playing, view) {
+    const e = Math.max(dt, 1e-3), sane = (v) => Math.abs(v) < 40 ? v : 0, ahead = at(clamp(s + 70 + boat.v * 5, 0, LEN - 1)); helm.mesh.visible = view !== 'helm';
+    helm.update(dt, t, { steer: boat.rudder, v: boat.v, push: sane((boat.v - was.v) / e) / 4, roll: boat.roll, pitch: boat.pitch, look: playing ? clamp(bear(ahead.x - boat.x, ahead.z - boat.z, boat.hdg) * 0.8, -0.7, 0.7) : 0, calm: calm.matches }); was.v = boat.v;
+    if (!his) return; const p = howard.position, h = howard.rotation.y, v = was.on ? Math.hypot(p.x - was.hx, p.z - was.hz) / e : 0, near = Math.hypot(p.x - camera.position.x, p.z - camera.position.z) < (small ? 160 : 260); his.mesh.visible = near;
+    if (howard.visible && near) his.update(dt, t, { steer: was.on ? clamp(bear(Math.sin(h), Math.cos(h), was.hh) / e / 0.9, -1, 1) : 0, v: Math.min(v, 40), push: was.on ? sane((v - was.hv) / e) / 4 : 0, look: glance(bear(boat.x - p.x, boat.z - p.z, h)), calm: calm.matches });
+    Object.assign(was, { on: howard.visible, hx: p.x, hz: p.z, hh: h, hv: v });
+  }
   // bow wave: a sheet of water thrown out from each side of the hull
   const sheetG = new THREE.BufferGeometry(); { const p = [], u = [], i = [], n = 18, r = 5; for (const sd of [-1, 1]) { const o = p.length / 3; for (let a = 0; a <= n; a++) for (let b = 0; b <= r; b++) { p.push(sd, a / n, b / r); u.push(a / n, b / r); if (a && b) { const k = o + a * (r + 1) + b, l = k - r - 1; i.push(l - 1, l, k, l - 1, k, k - 1); } } } sheetG.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); sheetG.setAttribute('uv', new THREE.Float32BufferAttribute(u, 2)); sheetG.setIndex(i); }
   const speed = { value: 0 }, planing = { value: 0 }, rise = { value: 0 }, sheetM = shader({ uniforms: { uSpeed: speed, uPlane: planing, uRise: rise }, transparent: true, depthWrite: false, side: THREE.DoubleSide, vertexShader: `${LOGV}\nuniform float uSpeed, uPlane, uRise; varying vec2 vUv; varying float vEyeD; void main() { vUv = uv; float a = position.y, b = position.z, k = clamp(uSpeed / 22., 0., 1.), start = mix(5.2, 2.6, uPlane), z = start - a * mix(8., 10.5, k), side = 1.62 * (1. - pow(clamp((z - 1.) / 6.2, 0., 1.), 2.)) + .02; float out_ = b * (.35 + a * 2.7) * (.35 + .9 * k), h = sin(min(b * 1.25, 1.) * 3.1416) * (.12 + .62 * k) * smoothstep(0., .22, a) * (1. - a * .55) ; vec3 p = vec3(position.x * (side + out_), uRise + .06 + h * (1. - b * .4), z - b * a * 1.6 * k); vec4 mvPosition = modelViewMatrix * vec4(p, 1.); vEyeD = -mvPosition.z; gl_Position = projectionMatrix * mvPosition;\n#include <logdepthbuf_vertex>\n }`,
@@ -225,7 +236,7 @@ export function createRiverLook({ THREE, scene, camera, renderer, at, LEN, HALF,
   }
   const sunDir = V3(0.41, 0.87, 0.27);
   const api = {
-    root, hull, season: season.name, triangles: { boat: hull.userData.triangles, captain: helm.triangles, ...traffic.triangles, town: places.triangles }, ms: 0, uniforms: U,
+    root, hull, captain: helm, get howard() { return his; }, season: season.name, triangles: { boat: hull.userData.triangles, captain: helm.triangles, ...traffic.triangles, town: places.triangles }, ms: 0, uniforms: U,
     /** How far to lower the helm camera so the eye is a standing person's height above the new deck. */
     helmDrop: 0.95,
     /** Once a frame, after the game has moved everything and placed the camera. */
@@ -233,7 +244,7 @@ export function createRiverLook({ THREE, scene, camera, renderer, at, LEN, HALF,
       sunDir.copy(sun.position).sub(sun.target.position).normalize(); lights(sky); U.uTime.value = t; U.uFog.value.set(scene.fog.near, scene.fog.far);
       const c = locate(playing ? boat.x : camera.position.x, playing ? boat.z : camera.position.z); s1 = clamp(c.s, 0, LEN - 1); if (Math.abs(s1 - center) > STEP) { center = s1; origin = build(s1); plant(s1); } else if (!small && Math.hypot(camera.position.x - planted.x, camera.position.z - planted.z) > 40) replant();
       const pick = (list, n) => list.filter((o) => Math.abs(o.s - s1 - 500) < 2600).sort((a, b) => Math.abs(a.s - s1 - 150) - Math.abs(b.s - s1 - 150)).slice(0, n); if (Math.abs((api.near ?? 1e9) - s1) > 60 || api.at !== origin) { api.near = s1; api.at = origin; const b = pick(bars, BARS), k = pick(dikes, DIKES); U.uBars.value.forEach((v, i) => b[i] ? v.set(b[i].s - origin, b[i].sd, b[i].len / 2, 1) : v.set(0, 0, 1, 0)); U.uDikes.value.forEach((v, i) => k[i] ? v.set(k[i].s - origin, k[i].sd, HALF - k[i].len, 1) : v.set(0, 0, 0, 0)); }
-      U.uBoat.value.set(boat.x - camera.position.x, 0.05 - camera.position.y, boat.z - camera.position.z); U.uHead.value.set(Math.sin(boat.hdg), Math.cos(boat.hdg)); boatMesh.visible = playing; helm.mesh.visible = view !== 'helm'; helm.update(boat.rudder, boat.v, t); traffic.update(camera); places.update(camera);
+      U.uBoat.value.set(boat.x - camera.position.x, 0.05 - camera.position.y, boat.z - camera.position.z); U.uHead.value.set(Math.sin(boat.hdg), Math.cos(boat.hdg)); boatMesh.visible = playing; people(dt, t, boat, c.s, playing, view); traffic.update(camera); places.update(camera);
       { const w = traffic.nearest; if (w) { const e = locateNear(w.s); U.uTow.value.set(w.s - origin, w.lat, w.dir, 1); U.uTowAt.value.set(e.x + e.dz * w.lat - camera.position.x, 0.05 - camera.position.y, e.z - e.dx * w.lat - camera.position.z); U.uTowHead.value.set(e.dx * w.dir, e.dz * w.dir); } else U.uTow.value.w = 0; }
       const v = Math.max(0, boat.v), sn = Math.sin(boat.hdg), cs = Math.cos(boat.hdg); speed.value = v; planing.value = boat.plane; rise.value = 0.05 - boatMesh.position.y; sheet.visible = playing && v > 2.5; renderer.getDrawingBufferSize(dsz); px.value = dsz.y / (2 * Math.tan(camera.fov * Math.PI / 360));
       // the track: a new mark every 1.5 m; a jump (a tow, a new run) starts a clean one
@@ -247,5 +258,7 @@ export function createRiverLook({ THREE, scene, camera, renderer, at, LEN, HALF,
       if (playing && v > 9) { owed += dt * (small ? 40 : 150) * clamp((v - 7) / 20); if (Math.hypot(drops.position.x - boat.x, drops.position.z - boat.z) > 500) { drops.position.set(boat.x, 0, boat.z); dv.fill(-99); } while (owed >= 1) { owed--; const i = drop++ % DROPS, r = (k) => hash(++count, k), sd = r(1) < 0.5 ? -1 : 1, prop = r(2) < 0.3, lx = prop ? sd * 0.46 + (r(3) - 0.5) * 0.5 : sd * (1.5 + r(3) * 0.5), lz = prop ? -7 : 2.2 - r(4) * 5, ox = prop ? (r(5) - 0.5) * 2 : sd * (1.5 + r(5) * 3.4), oz = v * (prop ? 0.45 : 0.72), oy = prop ? 1.6 + r(6) * 2.2 : 1.2 + r(6) * 2.1; dp.set([boat.x + cs * lx + sn * lz - drops.position.x, 0.25, boat.z - sn * lx + cs * lz - drops.position.z], i * 3); dv.set([cs * ox + sn * oz, oy, -sn * ox + cs * oz, t], i * 4); } dropG.attributes.position.needsUpdate = dropG.attributes.fly.needsUpdate = true; } drops.visible = playing && t - (dv[((drop - 1 + DROPS) % DROPS) * 4 + 3] || -99) < 1;
     },
   };
-  api.ms = Math.round(performance.now() - t0); return api;
+  api.ms = Math.round(performance.now() - t0);
+  createHoward({ THREE, floor: HULL.sole, wheel: theirs.userData.wheel, scale: theirs.scale.x }).then((h) => { theirs.add(h.mesh); his = h; api.triangles.howard = h.triangles; }).catch((e) => console.warn('Howard stays off his boat:', e?.message || e)); // after the look is up: nothing waits for it
+  return api;
 }

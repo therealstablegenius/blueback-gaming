@@ -10,7 +10,7 @@ Rubric (0–4 in each dimension): 0 = unavailable/broken, 1 = primitive prototyp
 |---|---|---|---|
 | Hallway and doors | Live high-quality art-deco photo plates and layered perspective links (not a true traversable mesh scene); navigation visible. | 2/1/2/U/2/U/2/U/U | P1 framing patch verified locally; long-term geometry, probe lighting, actual camera depth. |
 | Oracle City / Sanctum / casino hall / chess arena / amphitheater | Live rendered after initial loading; gold neon, repeated window patterns and simplified pavement/geometry. | 1/2/2/U/2/U/2/U/U | P1 physical materials, occlusion and real-scale architecture; measure cold boot. Preserve authored art direction. |
-| River Run | December 23, 2026, round 2: barge tows, logs, towns, marinas, skylines, a captain, THE LEDGER readable (see dated sections at the end). | 2/2/2/U/2/U/2/U/U | P2 rain and fog mood; water that rises and falls; lamps on the water; Howard at his own helm; hardware validation. |
+| River Run | December 23, 2026, captains: barge tows, logs, towns, marinas, skylines, jointed captain and Howard at their wheels, THE LEDGER readable (see dated sections at the end). | 2/2/2/2/2/U/2/U/U | P2 rain and fog mood; water that rises and falls; lamps on the water; hardware validation. |
 | Oracle casino hall — 4 walk-up cabinet props (not the standalone game) | Local actual 3D screenshots: placeholder blocks vs isolated instanced beveled models, unchanged 4 physical hit volumes. Keyboard and touch entry verified in fixture. | 2/2/1/U/1/2/2/U/U | Improve nearby seating, scale cues, shadow contact, higher-resolution original material details; hardware frame pacing and live smoke. |
 | Classic 777 / Royale / 3D casino floor, standalone cabinets, Orbital | Live listed; source available; visual not verified. | U/U/U/U/U/U/U/U/U | P1 inspection of original cabinets, reel faces, glass/metal, audio-preserving interaction. |
 | Blackjack, poker, baccarat, tunk, pitty-pat, solitaire, dominoes, 777 duel | Live listed; Blackjack and Dominoes have separate paired evidence below, others remain unscored in this table. | U/U/U/U/U/U/U/U/U | P1 rotate remaining table visuals, chip/card proportions, legibility; verify practice-only controls without financial changes. |
@@ -1415,3 +1415,31 @@ Not tested: real graphics cards, physical phones, frame rate, and a real live sn
 Not tested: real graphics cards, physical phones, frame rate, a real live snowfall (the weather report was replaced by a test one), and the shader wait on real drivers, which can be much longer or shorter than here.
 
 **Next target.** Spray and tracks that follow the traffic, and a real dusk.
+
+## December 23, 2026 CST — River Run captains
+
+[Matched pictures, motion, cost and limits](graphics-evidence/2026-12-23-river-run-captains/README.md). The captain who already stood on your boat is now jointed and steers with both hands. Howard, using his approved head and face, is at the helm of THE LEDGER, which was empty. A second pass matched his photo to the skin of his head, took the red off his face at night, and gave the captain clean brows and calmer eyes. Driving is unchanged: a scripted run matches main exactly.
+
+| Whole frame, main → branch | Draw calls | Triangles | Dearest position, triangles | With Howard alongside, draws / triangles |
+|---|---|---|---|---|
+| Desktop | 38 → 39 | 86,729 → 91,979 | 123,284 → 129,592 | 51 / 90,564 → 58 / 107,096 |
+| Phone | 30 → 32 | 49,846 → 54,060 | 62,071 → 67,827 | 50 / 65,441 → 57 / 81,421 |
+| `?quality=low` | 106 → 106 | 946,245 → 946,245 | same | same |
+
+Mean of eleven fixed positions. About 99 KB more to download, compressed.
+
+**Scores M/G/L/A/C/I/UI/P/R (0–4/U):** 2/2/2/2/2/U/2/U/U. A goes from U to 2, judged from frame sequences: hands, feet and steering agree, but faces and fingers are still. Nothing else earns a whole point.
+
+**What still looks fake.**
+
+- From the normal chase view the figures are small, so the change is subtle there by day and barely visible at night. It shows in closer looks. In the helm view the captain is hidden: the wheel turns, but there are no hands on it.
+- The wheel stops at about 46 degrees each way with both hands fixed on it. A real wheel goes further, hand over hand. The hands never reach for the throttle, and fingers do not move.
+- No blinking, speech or facial movement. The captain's face is plain and a little blank, and his hair is a flat cap. At night his own blue dash light turns his face and jacket slightly green up close.
+- Howard's face is a photograph on a smooth, egg-shaped head: no nose or brow stands out from the side, and the face sits low on it. The crown of his head is pinkish by day and has a red patch at night, from the lamp on his boat.
+- Clothes do not fold or flutter in the wind.
+- His boat has no rudder in the game, so his wheel follows its change of heading. His boat can still pass through yours; that is the game's rule and is unchanged.
+- Barge tows still have nobody aboard.
+
+Not tested: real graphics cards, physical phones, frame rate. Only winter was photographed. Motion was judged from rendered frames, not from live play.
+
+**Next target.** Water that rises and falls, and hands in the helm view.

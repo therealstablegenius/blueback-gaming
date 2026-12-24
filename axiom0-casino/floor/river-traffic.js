@@ -1,11 +1,10 @@
 /**
- * RIVER RUN TRAFFIC — the barge tows, the drift logs and the person at the wheel, as they look. No downloads; everything is code.
+ * RIVER RUN TRAFFIC — the barge tows and the drift logs, as they look (the people at the two wheels are in river-helmsman.js). No downloads; everything is code.
  * A tow is six standard hopper barges (175 x 26 ft, three wide and two long) pushed by a towboat. The game counts a hit within 70 m along and
  * 14 m across from the tow's middle, so the drawing is centred there and fills that box: 126.7 m long and 24.2 m wide.
  * A drift log is hit within 4.5 m of its middle, so it is 9 m long. Looks only: nothing here moves anything or draws from Math.random during play.
  */
 import { Shape, lin } from './river-boat.js';
-import { captain } from './river-captain.js';
 
 const fract = (v) => v - Math.floor(v), hash = (a, b = 0) => fract(Math.sin(a * 127.1 + b * 311.7) * 43758.5453), mix = (a, b, t) => a + (b - a) * t, dim = (c, k) => c.map((v) => v * k);
 export const TOW = Object.freeze({ long: 53.3, wide: 7.93, gap: 0.17, bow: 63.35, stern: -63.35, half: 12.1 });
@@ -120,14 +119,4 @@ export function createTraffic({ THREE, tows, logs, small, uTile, uNight }) {
     update(camera) {
       const cx = camera.position.x, cz = camera.position.z; let best = null, bd = 900 * 900; for (const { t, a, b } of sets) { const d = (t.m.position.x - cx) ** 2 + (t.m.position.z - cz) ** 2; a.visible = d < reach * reach; b.visible = !a.visible && d < 9000 * 9000; if (d < bd) { bd = d; best = t; } } this.nearest = best;
       let n = 0; for (const l of logs) { const p = l.m.position, d = (p.x - cx) ** 2 + (p.z - cz) ** 2; if (d > 1800 * 1800 || n >= most) continue; l.m.updateMatrix(); m4.copy(l.m.matrix); m4.elements[13] -= 0.13; pile.setMatrixAt(n++, m4); } pile.count = n; pile.visible = n > 0; if (n) pile.instanceMatrix.needsUpdate = true; } };
-}
-
-/** The person at the wheel. sway: how far the body leans, turn: how far the head turns; the hands stay on the wheel. */
-export function createCaptain({ THREE }) {
-  const d = captain(), g = new THREE.BufferGeometry(); for (const [k, a, n] of [['position', d.position, 3], ['normal', d.normal, 3], ['color', d.color, 3], ['lean', d.lean, 2]]) g.setAttribute(k, new THREE.BufferAttribute(a, n)); g.setIndex(new THREE.BufferAttribute(d.index, 1));
-  let hx = 0, hz = 0, n = 0; for (let i = 0; i < d.lean.length / 2; i++) if (d.lean[i * 2 + 1] > 0.9) { hx += d.position[i * 3]; hz += d.position[i * 3 + 2]; n++; } hx /= n || 1; hz /= n || 1;
-  const uPose = { value: new THREE.Vector3() }, m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.82, envMapIntensity: 0.6 });
-  m.onBeforeCompile = (o) => { o.uniforms.uPose = uPose; o.vertexShader = o.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 lean; uniform vec3 uPose;').replace('#include <begin_vertex>', `#include <begin_vertex>\n { float a = uPose.y * lean.y, c = cos(a), s = sin(a); vec2 h = vec2(${hx.toFixed(4)}, ${(hz - 0.03).toFixed(4)}), q = transformed.xz - h; transformed.xz = h + vec2(c * q.x + s * q.y, -s * q.x + c * q.y); transformed.x += uPose.x * lean.x; transformed.z += uPose.z * lean.x; }`); };
-  const mesh = new THREE.Mesh(g, m); mesh.name = 'river-captain'; mesh.castShadow = true; mesh.receiveShadow = true;
-  return { mesh, triangles: d.index.length / 3, update(rudder, v, t) { const k = Math.min(1, Math.abs(v) / 20); uPose.value.set(rudder * 0.05 * k + Math.sin(t * 0.9) * 0.006, rudder * 0.5 + Math.sin(t * 0.23) * 0.16 * Math.max(0, Math.sin(t * 0.11)), Math.sin(t * 2.1) * 0.004 * k); } };
 }
