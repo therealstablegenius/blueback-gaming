@@ -7,7 +7,7 @@ export function normalize(x,z){const d=Math.hypot(x,z);return d>1e-7?{x:x/d,z:z/
 export function createRun(ep,mode='ally',difficulty='runner'){
  const r=rng(ep.id*231+137), n=ep.mode==='rescue'||ep.mode==='collect'?ep.count:ep.mode==='escort'?1:0;
  const objectivePositions=Array.from({length:n},(_,i)=>({id:'o'+i,x:(i%2?1:-1)*(9+7*(Math.floor(i/2)%3)),z:14-i*7.4,kind:ep.mode==='collect'?'data':'civilian',state:'waiting'}));
- const state={episode:ep,mode:mode==='don'?'don':'ally',difficulty,status:'playing',time:0,score:0,kills:0,progress:0,extraction:false,shots:[],enemyShots:[],events:[],objects:objectivePositions,obstacles:[],shield:100,shieldActive:0,fireCd:0,companionCd:0,spawnCd:6,damageCd:0,lastCaption:'',player:{...START,hp:100,heading:Math.PI},ally:{x:3,z:33,hp:100,heading:Math.PI},beacon:{x:0,z:4,hp:100},drones:[],rng:r,serial:0,boss:null};
+ const state={episode:ep,mode:mode==='don'?'don':'ally',difficulty,status:'playing',time:0,score:0,kills:0,progress:0,extraction:false,shots:[],enemyShots:[],events:[],objects:objectivePositions,obstacles:[],shield:100,shieldActive:0,fireCd:0,companionCd:0,spawnCd:6,damageCd:0,lastCaption:'',player:{...START,hp:100,heading:Math.PI},ally:{x:3,z:33,hp:100,heading:Math.PI,reviveProgress:0},beacon:{x:0,z:4,hp:100},drones:[],rng:r,serial:0,boss:null};
  if(ep.mode==='boss'){state.boss={id:'boss',x:0,z:-16,hp:270,maxHp:270,cool:2,phase:1}}
  for(let i=0;i<ep.drones;i++)addDrone(state,false);
  return state;
@@ -28,8 +28,13 @@ export function step(s,dt,input={}){
  if(input.fire&&s.fireCd<=0){let target=input.aim||nearEnemy(s,s.player);if(shot(s,s.player,target))s.fireCd=.22}
  // Companion is an autonomous fictional squadmate: follows, engages machines, shields and revives.
  const allyTarget=nearEnemy(s,s.ally), toPlayer=distance(s.ally,s.player);
- if(s.ally.hp>0){if(toPlayer>3){const a=normalize(s.player.x-s.ally.x,s.player.z-s.ally.z);move(s,s.ally,a.x*8.5*dt,a.z*8.5*dt)}if(s.companionCd<=0&&allyTarget&&distance(s.ally,allyTarget)<32){shot(s,s.ally,allyTarget,'ally');s.companionCd=.65}}
- else if(distance(s.ally,s.player)<3){s.ally.hp=Math.min(40,s.ally.hp+dt*11)}
+ if(s.ally.hp>0){s.ally.reviveProgress=0;if(toPlayer>3){const a=normalize(s.player.x-s.ally.x,s.player.z-s.ally.z);move(s,s.ally,a.x*8.5*dt,a.z*8.5*dt)}if(s.companionCd<=0&&allyTarget&&distance(s.ally,allyTarget)<32){shot(s,s.ally,allyTarget,'ally');s.companionCd=.65}}
+ else if(toPlayer<3){
+  // Keep the companion incapacitated while recovery accumulates. A positive
+  // partial HP value previously re-enabled the active branch after one frame.
+  s.ally.reviveProgress=Math.min(40,(s.ally.reviveProgress??0)+dt*11);
+  if(s.ally.reviveProgress>=40){s.ally.hp=40;s.ally.reviveProgress=0;s.events.push('Companion recovered.')}
+ }
  for(const o of s.objects){if(o.state==='following'){let d=distance(o,s.player);if(d>2.1){let v=normalize(s.player.x-o.x,s.player.z-o.z);move(s,o,v.x*8*dt,v.z*8*dt,.45)}if(distance(o,EXIT)<5){o.state='secured';s.progress++;s.score+=250;s.events.push('Survivor safe.')}}}
  for(const d of s.drones){if(d.hp<=0)continue;let target=s.episode.mode==='defend'&&s.rng()<.7?s.beacon:s.ally.hp>0&&distance(d,s.ally)<distance(d,s.player)?s.ally:s.player;const v=normalize(target.x-d.x,target.z-d.z),dd=distance(d,target);if(dd>8)move(s,d,v.x*4.1*dt,v.z*4.1*dt,.5);d.heading=Math.atan2(v.x,v.z);d.cool-=dt;if(d.cool<=0&&dd<27){enemyFire(s,d,target);d.cool=2+s.rng()*1.5}}
  if(s.boss?.hp>0){const b=s.boss;b.phase=b.hp<135?2:1;b.cool-=dt;let v=normalize(s.player.x-b.x,s.player.z-b.z);if(distance(b,s.player)>12)move(s,b,v.x*2.4*dt,v.z*2.4*dt,1.7);if(b.cool<=0){enemyFire(s,b,s.player);b.cool=b.phase===2?1.25:2.15;if(b.phase===2&&s.drones.filter(x=>x.hp>0).length<5)addDrone(s,true)}}

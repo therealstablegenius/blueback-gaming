@@ -214,5 +214,27 @@ The revised speaking gaze settled within 0.000001 local units of center after cl
 
 **Not executed:** Chromium launch was attempted but failed before any page loaded because the system browser wrapper's executable was missing after an environment reconnect (exit 127). Desktop and touch-emulated mobile browser smoke, visual eye inspection, physical device/controller performance, full episodes and production release build are therefore pending. Reproduce the new Node checks with `node --test the-don-tests/*.test.mjs`; rerun the existing hand and expression browser harnesses in both roles and both viewports when Chromium is restored. This is a Node-verified development-only increment, not browser or release sign-off. No main merge or deployment. Next priority: run those browser checks and inspect the face close-up before further refinement of the original likeness and head/neck/torso transitions.
 
+## Companion recovery and relationship continuity — 2026-12-24
+
+The recovery loop previously raised an unconscious companion's HP from zero to a positive fractional value in one frame. The active companion branch then immediately took over, leaving the companion at that fractional HP instead of reaching the existing recovery target of 40. Consequently, the character runtime could miss the downed state or never award its existing recovery-driven trust and simulated-spirit changes.
+
+The revised isolated simulation maintains a separate in-run recovery accumulator. While the player remains within the original three-unit proximity threshold, recovery accumulates at the original 11 HP-equivalent units per second. The companion stays at zero HP, does not resume active movement or dialogue prematurely, and returns at 40 HP once the accumulator completes. Separation pauses progress; a later incapacitation starts fresh. A single recovery caption event is emitted. The existing relationship logic awards its existing recovery response once; no campaign save schema, mission objectives, score, enemies, dialogue bank, assets or other games have been changed. The accumulator is not saved between runs.
+
+Measured in the same deterministic episode-one fixture at 20 ms per step, with external encounters disabled:
+
+| Simulated time | Parent HP | Revised HP | Revised recovery progress |
+|---|---:|---:|---:|
+| 0.02 s | .22 | 0 | .22 |
+| 1 s | .22 | 0 | 11 |
+| 2 s | .22 | 0 | 22 |
+| 3.64 s | .22 | 40 | complete (0 reset) |
+| 5 s | .22 | 40 | 0 |
+
+At the successful transition, trust rose from 50 to 56.004 (the existing +6 recovery award plus proximity accrual), and simulated hope rose from 57.647 to 67.649. Only one recovery event was emitted over five seconds. These are deterministic fictional state variables, not real consciousness or a physical injury model.
+
+**Actual verification in this pass:** the prior production-development commit cb5d5285 reproduced the fractional-HP defect and failed both newly authored recovery regression groups. The revised source passed 24/24 pure-JavaScript test groups (22 existing core/character/humor/spirit groups plus two recovery groups). The first new group independently checks all nine episodes, both playable roles and three frame steps (54 controlled combinations); the second checks separation, repeat incapacitation, failed-run behavior and cross-role chapter memory. These tests executed in a V8 JavaScript isolate using the fetched module bodies with import/export declarations adapted and a compatible strict assertion harness, not under the Node test runner.
+
+**Not executed:** the native terminal/checkout environment was unavailable, so the complete Node/Three.js rig suite, Chromium desktop/touch-emulated mobile role checks, physical devices and visual validation of recovery were not run in this pass. Reproduce the new groups with `node --test the-don-tests/recovery.test.mjs` and the full test set with `node --test the-don-tests/*.test.mjs` once the environment is restored. Next priority: execute the pending eye-tracking and companion recovery browser checks in both roles; inspect the downed/recovery presentation and head/neck/torso transitions before further visual work. Development branch only, no main merge or deployment.
+
 ## Credits and boundaries
 Original Howard Rice Media / Blueback Gaming story and implementation. See campaign.js for factual biographical source links and separately labeled fictional dialogue. The titular public figure is not represented as actually having served in this fictional conflict. Enemies are machines in imaginary arenas. Existing games, backend and payment systems remain untouched.
