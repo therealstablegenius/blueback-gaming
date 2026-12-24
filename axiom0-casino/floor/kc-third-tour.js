@@ -21,5 +21,9 @@ const candidates = [
   {"id": "spring-valley-park", "name": "Spring Valley Park · approximate map stop", "lat": 39.073696579751, "lon": -94.557849946879, "source": "https://kcparks.org/places/spring-valley-park/", "tigerLineId": "91528302", "benchmark": "Public_AR_Current"},
   {"id": "dunbar-park", "name": "Dunbar Park · approximate map stop", "lat": 39.059886593632, "lon": -94.51942636289, "source": "https://kcparks.org/places/dunbar-park/", "tigerLineId": "91453144", "benchmark": "Public_AR_Current"},
   {"id": "starks-wilson-park", "name": "Yvonne Starks Wilson Park · approximate map stop", "lat": 39.062792749731, "lon": -94.516546991661, "source": "https://kcparks.org/places/starks-wilson-park/", "tigerLineId": "91453159", "benchmark": "Public_AR_Current"},
+  {"id": "central-park", "name": "Central Park \u00b7 approximate map stop", "lat": 39.069495600637, "lon": -94.5434740128, "source": "https://kcparks.org/places/central-park-2-2/", "tigerLineId": "91450288", "benchmark": "Public_AR_Current"},
+  {"id": "montgall-park", "name": "Montgall Park \u00b7 approximate map stop", "lat": 39.086418875474, "lon": -94.545751475438, "source": "https://kcparks.org/places/montgall-park/", "tigerLineId": "91450039", "benchmark": "Public_AR_Current"},
+  {"id": "harmony-park", "name": "Harmony Park \u00b7 approximate map stop", "lat": 39.101240481297, "lon": -94.546889640888, "source": "https://kcparks.org/places/harmony-park/", "tigerLineId": "91449431", "benchmark": "Public_AR_Current"},
+  {"id": "chelsea-park", "name": "Chelsea Park \u00b7 approximate map stop", "lat": 39.078001940618, "lon": -94.526677941267, "source": "https://kcparks.org/places/chelsea-park/", "tigerLineId": "91451503", "benchmark": "Public_AR_Current"},
 ].filter(Boolean);
 export const THIRD_TOUR=Object.freeze(candidates.filter(d=>{const t=tileAt(d.lat,d.lon);return inThird(d.lat,d.lon)&&onGrid(t.c,t.r);}).map(d=>Object.freeze({...d})));

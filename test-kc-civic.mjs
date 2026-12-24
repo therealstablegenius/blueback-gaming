@@ -25,13 +25,13 @@ test('NOAA radar uses only the fixed public bounding box and an exact KC-only CS
  assert.equal(url.searchParams.get('size'),'256,256');assert.ok(sitePagePolicy('/casino-floor/kc-3d.html').includes('https://mapservices.weather.noaa.gov'));assert.ok(!sitePagePolicy('/casino-floor/truth-ave.html').includes('https://mapservices.weather.noaa.gov'));
 });
 test('public service catalog includes city, state and federal sources with unique static HTTPS URLs',()=>{
- assert.equal(RESOURCES.length,85);assert.equal(new Set(RESOURCES.map(r=>r.url)).size,RESOURCES.length);
+ assert.equal(RESOURCES.length,97);assert.equal(new Set(RESOURCES.map(r=>r.url)).size,RESOURCES.length);
  assert.deepEqual([...new Set(RESOURCES.map(r=>r.group))],['City / regional','Missouri','Federal']);
  for(const href of ['https://clerk.kcmo.gov/Calendar.aspx','https://www.kcmo.gov/city-hall/housing','https://www.kcmo.gov/city-hall/departments/clinical-services','https://marc.org/data-and-maps','https://kclibrary.org/locations/bluford','https://ridekc.org/open-data/','https://dmh.mo.gov/housing','https://oembed-dss.mo.gov/dss-map','https://blackarchives.org/plan-a-visit/'])assert.ok(RESOURCES.some(r=>r.url===href));
  for(const r of RESOURCES){assert.equal(new URL(r.url).protocol,'https:');assert.ok(r.description&&r.name);}
 });
-test('district tour contains twenty distinct map waypoints inside playable grid and district',()=>{
- assert.equal(THIRD_TOUR.length,20);assert.equal(new Set(THIRD_TOUR.map(s=>s.id)).size,20);
+test('district tour contains twenty-four distinct map waypoints inside playable grid and district',()=>{
+ assert.equal(THIRD_TOUR.length,24);assert.equal(new Set(THIRD_TOUR.map(s=>s.id)).size,24);
  for(const id of ['parade-park','blue-valley-park','bluford-library','black-archives']){const s=THIRD_TOUR.find(q=>q.id===id);assert.ok(s.tigerLineId&&s.benchmark==='Public_AR_Current'&&s.source);}
  for(const s of THIRD_TOUR){assert.ok(inThird(s.lat,s.lon),s.name);const {c,r}=tileAt(s.lat,s.lon);assert.ok(onGrid(c,r),s.name);}
 });
@@ -119,6 +119,21 @@ test('v10 two park waypoints match public address range, district and actual gam
   const s=THIRD_TOUR.find(q=>q.id===w.id),matches=JSON.parse(readFileSync('docs/civic-map/sources/'+w.id+'-census-2026-12-24.json')).result.addressMatches;
   assert.ok(s&&matches.length===1&&matches[0].coordinates.y===s.lat&&matches[0].coordinates.x===s.lon&&matches[0].tigerLine.tigerLineId===s.tigerLineId);
   assert.ok(inThird(s.lat,s.lon)&&w.independentCheck.polygonOffsetMeters<3);assert.match(s.name,/approximate map stop/);
+  const p=geo.toMeters(s.lat,s.lon),n=nearestOnStreets(decodeTile(w.tileRoads,geo.toMeters).streets,p.x,p.z);
+  assert.equal(n.street.name,w.nearestGameStreet);assert.ok(Math.abs(n.d-w.offsetMeters)<.01&&n.d<10);
+ }
+ for(const r of d.heldWaypoints)assert.ok(!THIRD_TOUR.some(q=>q.name.startsWith(r.name)));
+});
+
+test('v11 public park and resource references match official links, Census and current road tiles',async()=>{
+ const d=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v11.json'));
+ assert.equal(d.references.length,12);assert.equal(d.waypoints.length,4);
+ for(const r of d.references){assert.match(r.response,/^200\t/);assert.ok(r.title&&r.publisher&&r.coverage&&r.terms);assert.ok(RESOURCES.some(q=>q.url===r.url&&q.name===r.name));}
+ const {makeGeodesic}=await floor('truth-ave-core'),{decodeTile,nearestOnStreets}=await floor('kc-grid'),geo=makeGeodesic();
+ for(const w of d.waypoints){
+  const s=THIRD_TOUR.find(q=>q.id===w.id),m=JSON.parse(readFileSync('docs/civic-map/sources/'+w.id+'-census-2026-12-24.json')).result.addressMatches;
+  assert.equal(m.length,1);assert.equal(s.lat,m[0].coordinates.y);assert.equal(s.lon,m[0].coordinates.x);assert.equal(s.tigerLineId,m[0].tigerLine.tigerLineId);
+  assert.ok(inThird(s.lat,s.lon)&&w.independentCheck.polygonOffsetMeters<6);assert.match(s.name,/approximate map stop/);
   const p=geo.toMeters(s.lat,s.lon),n=nearestOnStreets(decodeTile(w.tileRoads,geo.toMeters).streets,p.x,p.z);
   assert.equal(n.street.name,w.nearestGameStreet);assert.ok(Math.abs(n.d-w.offsetMeters)<.01&&n.d<10);
  }
