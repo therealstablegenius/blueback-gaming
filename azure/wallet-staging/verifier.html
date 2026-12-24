@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Blueback • Round Verification</title><link rel="stylesheet" href="./verifier.css"></head>
+<body><main><header><p>BLUEBACK GAMING · STAGING</p><h1>Provably fair round verifier</h1><p>Verify a demo round independently. No cash value. Never enter an active secret or a wallet recovery phrase.</p></header>
+<nav aria-label="Verifier sections"><button type="button" id="verifyTab" aria-controls="verifyPanel" aria-pressed="true">Verify round</button><button type="button" id="seedTab" aria-controls="seedPanel" aria-pressed="false">Seeds &amp; rotate</button></nav>
+<section id="verifyPanel"><h2>Round verification</h2><form id="verifyForm">
+<label for="seed">Retired server seed (64 hex characters)</label><input id="seed" required pattern="[a-f0-9]{64}" autocomplete="off" spellcheck="false">
+<label for="receipt">Original round receipt (JSON)</label><textarea id="receipt" rows="9" required spellcheck="false" placeholder="Paste the original round receipt from the demo service"></textarea>
+<button type="submit">Compute and verify locally</button></form><pre id="result" aria-live="polite"></pre></section>
+<section id="seedPanel" hidden><h2>Active commitment</h2><button type="button" id="refresh">Refresh seed history</button><pre id="active" aria-live="polite">Connect to the authenticated staging gateway to load a commitment.</pre>
+<form id="rotateForm"><label for="clientSeed">New client seed (optional; leave blank to keep current)</label><input id="clientSeed" autocomplete="off" pattern="[-a-zA-Z0-9_.:]{8,128}" maxlength="128"><button type="submit" id="rotate">Rotate server seed</button></form><p id="notice" role="status"></p><h2>Retired seeds</h2><ul id="history"></ul></section>
+<footer>No live deposits, prize redemptions or treasury transfers are enabled.</footer></main><script type="module" src="./verifier-ui.mjs"></script></body></html>

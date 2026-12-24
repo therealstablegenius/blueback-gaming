@@ -1,0 +1,24 @@
+✔ non-demo mode is rejected; default jurisdiction config denies (17.141187ms)
+✔ all game identifiers share a single balance; no game-specific duplications (105.241368ms)
+✔ currency buckets, idempotency payload conflict and duplicate event (3.531454ms)
+✔ fake AMOE cannot double-credit same fixture request (2.402759ms)
+✔ one-time play deduction, replay exactly once, account reconciliation (2.566115ms)
+✔ commit-before-round, reveal only after rotate, historical proof verifies (5.214565ms)
+✔ deterministic, domain-separated RNG in range (0.479935ms)
+✔ mismatch, unknown and untrusted geo fail before all mutations (8.100012ms)
+✔ redemption remains off even for verified fixture; no wallet transaction (1.872267ms)
+✔ append-only tables and rollback on failure (4.510532ms)
+✔ persistent database survives reopen (3.929444ms)
+✔ signature validation: malformed length, wrong, stale, modified body (2.162065ms)
+✔ HTTP ignores spoofed edge headers and rejects body userId, bad or missing signature, idempotency absence (28.249102ms)
+✔ treasury preview protects liabilities and never enables transfers (0.456529ms)
+✔ retired seed history includes final nonce; optional client seed and account isolation (3.769373ms)
+✔ independent Web Crypto verifier exactly matches server; tampered result and hash fail (38.080971ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 623.475253
