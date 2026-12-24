@@ -9,3 +9,7 @@
 #cap[data-who="Tap"] { color: #9fe8d8; font-style: italic; }
 #cap[data-who="Wall"] { color: #f3e3c4; font-style: italic; }
 #cap[data-who="House"] { color: #ffd0a0; } #cap[data-who="Neighbor"], #cap[data-who="Foreman"] { color: #e8d8b8; }
+#seen { position: absolute; left: 20px; bottom: calc(38px + env(safe-area-inset-bottom)); width: 200px; height: 6px; background: #000a; } #seen u { display: block; height: 100%; background: #cfdcff; transform-origin: left; } #seen.hot u { background: #ff5a44; } #hid { left: 20px; bottom: calc(50px + env(safe-area-inset-bottom)); margin: 0; font-weight: 700; font-size: 15px; color: #cfdcff; text-shadow: 0 1px 4px #000; } #ammo { left: 128px; bottom: calc(47px + env(safe-area-inset-bottom)); margin: 0; font-size: 14px; color: #e9d9c4; text-shadow: 0 1px 4px #000; } #ammo b { font: 700 20px Georgia, serif; }
+#btns .b7 { display: none; } .hide7 #btns .b7 { display: block; } .hide7 #btns .shot7 { visibility: hidden; } .gun7 #btns .shot7 { visibility: visible; } @media (pointer: coarse) { #seen { left: 18px; top: calc(38px + env(safe-area-inset-top)); bottom: auto; width: 34vw; } #hid { left: 18px; top: calc(48px + env(safe-area-inset-top)); bottom: auto; font-size: 14px; } #ammo { left: calc(34vw + 28px); top: calc(6px + env(safe-area-inset-top)); bottom: auto; } }
+#cap[data-who="Nobody"] { color: #d8dcea; font-style: italic; } #cap[data-who="Caller"] { color: #cfe4c8; }
+@media (pointer: coarse) and (orientation: portrait) { .hide7 #cap { bottom: 250px; } }

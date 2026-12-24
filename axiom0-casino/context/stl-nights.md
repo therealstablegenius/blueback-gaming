@@ -20,7 +20,7 @@ Check St. Louis news first, choose one story, a real street from `local-city-str
 | 4 Code Blue | shadow step through ice; a cold meter; orange fires warm, blue ones lie | Code Blue at Level 4 on Dec 23 2026. Cherokee St, S Jefferson to Ohio (map `stl-cherokee-street`), then a made-up beer cellar |
 | 5 Water Main | Blood-Edge for the roots; a flood on a clock, so be up on something | North Broadway from Brooklyn to Howard Street (map `stl-old-north`), then inside the main |
 | 6 Condemned | falling boards; wrecking balls to time | Virginia Ave, Haven to Loughborough, Carondelet (map `stl-carondelet`), then a made-up house |
-| 7 Nobody's Home | hiding, guns | |
+| 7 Nobody's Home | hiding (porch roofs, C beside a car, closets), a pistol that everything hears | drones that nobody launched over Osage St, Louisiana to S Compton, Dutchtown (map `stl-dutchtown`), then a made-up house and a coat with nobody in it |
 | 8 Paid in Full | all of it, and a boss | |
 
 ## Limits
@@ -38,6 +38,8 @@ Places, weather, buildings and money from the news only. Never a real victim, re
 - Night 5: St. Louis Public Radio, KSDK, June 2026: a 20-inch main about a hundred years old let go at North Broadway and Biddle, the street caved in, the hole was thirty feet deep. The second break, Howard Street's hole and the pipe are made up. Howard Street is its real name.
 
 - Night 6: First Alert 4, August 2026: the land bank used pandemic relief money to take down about 500 abandoned properties in 18 months, and it has to be spent by the end of 2026. The street, away from the tornado's path, is real; the houses, the cranes and everybody on them are made up.
+
+- Night 7: stlmag.com (Nov 23 2026), St. Louis Public Radio, November 2026: since Nov 4 police drones can go to a call ahead of an officer. The lights in the game say outright they aren't those; nobody launched them. The 911 calls, the houses and everybody on the street are made up.
 
 **Everything written is spoken, with fire** (Howard, Dec 23). `LINES` holds story, blurb, goals, notes on walls, every choice, every ledger line, morning. `SHOUTS` are the warnings; they talk over everything. Each name in `CAST` has a `fire`: 1 is plain, 1.6 is preaching.
 

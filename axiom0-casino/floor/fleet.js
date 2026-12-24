@@ -2,24 +2,32 @@
 import { THREE, has3D, LOW, STILL } from './walk-kit.js';
 import * as F from './fleet-core.js';
 import { createFleetOcean, createFleetLiners, FLEET_HORIZON, FLEET_SUN } from './fleet-ocean.js';
+import { FleetAudio } from './fleet-audio.js';
+import { narrate, soundOn, setSound } from './fleet-narration.js';
 const $ = (id) => document.getElementById(id); let splash = () => {}, two = false, boards, turn = 0, phase = 'setup', facts = 0;
 const TALK = { hit: ['That was the buffet.', 'I felt that one in the piano.', 'Lucky. Do it again.'], miss: ['Water.', 'You woke a dolphin.', 'I moved. No I didn\u2019t.'], mine: ['I hear plates.', 'That\u2019s one of yours.'], open: 'Place your ships. Tap one to turn it, or shuffle.' };
 const pick = (l) => l[Math.floor(Math.random() * l.length)], say = (t) => { $('msg').textContent = t; };
+/** Pick one of Howard's lines and speak it too: clip group + the same index. */
+const pickN = (l, group) => { const i = Math.floor(Math.random() * l.length); narrate(group + i); return l[i]; };
+const SUNK_CLIP = { 'Empress of the Vine': 'sunk-empress', 'Paseo Princess': 'sunk-paseo', 'Midnight Buffet': 'sunk-buffet', 'Second Seating': 'sunk-seating', 'Lido Deck': 'sunk-lido' };
 const cells = [$('foe'), $('me')].map((el, w) => Array.from({ length: 100 }, (_, i) => { const b = document.createElement('button'); b.addEventListener('click', () => (w ? spin(i) : shoot(i))); el.append(b); return b; }));
 function draw() {
   const mine = boards[turn], foe = boards[1 - turn]; [foe, mine].forEach((b, w) => cells[w].forEach((c, i) => { const shot = b.shots.get(i), s = b.ships.find((q) => q.cells.includes(i)), show = w === 1 && s, cls = s?.sunk ? 'sunk' : shot ? 'hit' : shot === false ? 'miss' : show ? 'ship' : ''; c.className = cls; c.textContent = s?.sunk || shot ? '✕' : shot === false ? '·' : ''; c.disabled = w ? phase !== 'setup' || !s : phase !== 'play' || b.shots.has(i); c.setAttribute('aria-label', F.label(i) + (cls ? ', ' + cls : '')); }));
   $('setup').hidden = phase !== 'setup'; $('t-foe').textContent = two ? `Player ${2 - turn}\u2019s water` : 'Howard\u2019s water'; $('t-me').textContent = two ? `Player ${turn + 1}\u2019s ships` : 'Your water';
 }
-function spin(i) { if (phase !== 'setup') return; const b = boards[turn], s = b.ships.find((q) => q.cells.includes(i)); if (!s) return; b.ships = b.ships.filter((q) => q !== s); for (let k = 0; k < s.cells.length; k++) for (const at of [s.cells[k] - k * (s.down ? 1 : 10), s.cells[0] - k * (s.down ? 1 : 10)]) if (b.put(s.k, at, !s.down)) return draw(); b.ships.push(s); say('No room to turn that one.'); }
-function fresh(t) { two = t; boards = [new F.Board().random(), new F.Board().random()]; turn = 0; phase = 'setup'; facts = 0; $('fact').textContent = ''; say((two ? 'Player 1. ' : '') + TALK.open); draw(); }
+function spin(i) { if (phase !== 'setup') return; const b = boards[turn], s = b.ships.find((q) => q.cells.includes(i)); if (!s) return; b.ships = b.ships.filter((q) => q !== s); for (let k = 0; k < s.cells.length; k++) for (const at of [s.cells[k] - k * (s.down ? 1 : 10), s.cells[0] - k * (s.down ? 1 : 10)]) if (b.put(s.k, at, !s.down)) return draw(); b.ships.push(s); say('No room to turn that one.'); narrate('noroom'); }
+function fresh(t) { two = t; boards = [new F.Board().random(), new F.Board().random()]; turn = 0; phase = 'setup'; facts = 0; $('fact').textContent = ''; say((two ? 'Player 1. ' : '') + TALK.open); narrate('intro'); draw(); }
 function pass(text, then) { $('pass-t').textContent = text; $('pass').hidden = false; $('game').inert = true; $('ready').onclick = () => { $('pass').hidden = true; $('game').inert = false; then(); }; $('ready').focus(); }
-$('sail').addEventListener('click', () => { if (two && turn === 0) return pass('Player 2, place your ships', () => { turn = 1; say('Player 2. ' + TALK.open); draw(); }); if (two) return pass('Player 1 fires first', () => { turn = 0; phase = 'play'; say('Player 1, call your shot.'); draw(); }); phase = 'play'; say('Call your shot. Howard is already writing his down.'); draw(); });
-$('shuffle').addEventListener('click', () => { boards[turn].random(); draw(); }); $('new').addEventListener('click', () => fresh(false)); $('two').addEventListener('click', () => fresh(true));
-function told(r) { if (!r.sunk) return ''; $('fact').textContent = F.FACTS[facts++ % F.FACTS.length]; return ` ${r.sunk.name} is going down. Everybody made the lifeboats.`; }
+$('sail').addEventListener('click', () => { FleetAudio.bell(); if (two && turn === 0) return pass('Player 2, place your ships', () => { turn = 1; say('Player 2. ' + TALK.open); narrate('p2setup'); draw(); }); if (two) return pass('Player 1 fires first', () => { turn = 0; phase = 'play'; say('Player 1, call your shot.'); narrate('p1fires'); draw(); }); phase = 'play'; say('Call your shot. Howard is already writing his down.'); narrate('sail'); draw(); });
+$('shuffle').addEventListener('click', () => { FleetAudio.ping(); boards[turn].random(); draw(); }); $('new').addEventListener('click', () => fresh(false)); $('two').addEventListener('click', () => fresh(true));
+const paintSound = () => { $('sound').textContent = soundOn() ? 'Sound: on' : 'Sound: off'; };
+$('sound').addEventListener('click', () => { setSound(!soundOn()); paintSound(); if (soundOn()) FleetAudio.click(); });
+paintSound();
+function told(r) { if (!r.sunk) return ''; FleetAudio.sinking(); narrate(SUNK_CLIP[r.sunk.name]); $('fact').textContent = F.FACTS[facts++ % F.FACTS.length]; return ` ${r.sunk.name} is going down. Everybody made the lifeboats.`; }
 function shoot(i) {
-  if (phase !== 'play') return; const r = boards[1 - turn].fire(i); if (!r) return; splash(r.hit); if (r.over) { phase = 'over'; draw(); return say(two ? `Player ${turn + 1} has the Gulf.` : `You have the Gulf.${told(r)} Howard is in the last lifeboat, taking tickets.`); }
+  if (phase !== 'play') return; const r = boards[1 - turn].fire(i); if (!r) return; FleetAudio.fire(); splash(r.hit); FleetAudio.impact(r.hit); if (r.over) { phase = 'over'; FleetAudio.victory(); narrate(two ? 'pwin' + (turn + 1) : 'victory', r.sunk ? 3200 : 0); draw(); return say(two ? `Player ${turn + 1} has the Gulf.` : `You have the Gulf.${told(r)} Howard is in the last lifeboat, taking tickets.`); }
   if (two) { phase = 'wait'; draw(); say((r.hit ? 'Hit.' : 'Miss.') + told(r)); return setTimeout(() => pass(`Player ${2 - turn}\u2019s turn`, () => { turn = 1 - turn; phase = 'play'; say(`Player ${turn + 1}, call your shot.`); draw(); }), 1300); }
-  phase = 'wait'; draw(); const first = r.sunk ? told(r).trim() : r.hit ? `Hit. \u201c${pick(TALK.hit)}\u201d` : `\u201c${pick(TALK.miss)}\u201d`; say(first); setTimeout(() => { if (phase !== 'wait' || two) return; const q = boards[0].fire(F.howardAims(boards[0])); splash(q.hit); phase = q.over ? 'over' : 'play'; draw(); say(q.over ? 'Howard has the Gulf. He also has the late seating.' : `Howard calls ${F.label(q.i)}: ${q.hit ? 'hit. \u201c' + pick(TALK.mine) + '\u201d' : 'miss.'}${told(q)} Your shot.`); }, STILL ? 300 : 1100);
+  phase = 'wait'; draw(); const first = r.sunk ? told(r).trim() : r.hit ? `Hit. \u201c${pickN(TALK.hit, 'hit')}\u201d` : `\u201c${pickN(TALK.miss, 'miss')}\u201d`; say(first); setTimeout(() => { if (phase !== 'wait' || two) return; FleetAudio.fire(); const q = boards[0].fire(F.howardAims(boards[0])); splash(q.hit); FleetAudio.impact(q.hit); phase = q.over ? 'over' : 'play'; if (q.over) { FleetAudio.defeat(); narrate('defeat', q.sunk ? 3200 : 0); } draw(); say(q.over ? 'Howard has the Gulf. He also has the late seating.' : `Howard calls ${F.label(q.i)}: ${q.hit ? 'hit. \u201c' + pickN(TALK.mine, 'mine') + '\u201d' : 'miss.'}${told(q)} Your shot.`); }, STILL ? 300 : 1100);
 }
 fresh(false); window.Fleet = { get boards() { return boards; }, get phase() { return phase; }, shoot, F };
 /* the sea behind the table: the game plays the same without it */
