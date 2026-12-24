@@ -3,6 +3,8 @@
  * real hills (USGS 3DEP via AWS Terrain Tiles) and USGS aerial photos on the ground. Click a building for its address.
  */
 import * as THREE from './three.module.js';
+import { CivicMap } from './kc-civic.js';
+import { cropRect, loadRelief } from './nasa-regional.js';
 import { fetchToday, todayCard } from './kc-today.js';
 import { makeGeodesic } from './truth-ave-core.js';
 import { TERRAIN_URL, decodeTerrarium } from './geo-terrain.js';
@@ -81,7 +83,7 @@ function demTile(x, y) {
   dem.set(k, p); return p;
 }
 const N = 30, UP = new Float32Array((N + 1) ** 2 * 3).map((_, i) => (i % 3 === 1 ? 1 : 0));
-let photos = true;
+let photos = true, nasaMode = false;
 async function prepare(tile) {
   const sw = tileSW(tile.c, tile.r), a = merc(sw.lat + GRID.dLat, sw.lon, Z), b = merc(sw.lat, sw.lon + GRID.dLon, Z), need = new Map();
   for (let x = Math.floor(a.x); x <= Math.floor(b.x + 0.01); x++) for (let y = Math.floor(a.y); y <= Math.floor(b.y + 0.01); y++) need.set(x + ',' + y, await demTile(x, y));
@@ -94,7 +96,8 @@ async function prepare(tile) {
   const p0 = geo.toMeters(sw.lat, sw.lon), p1 = geo.toMeters(sw.lat + GRID.dLat, sw.lon + GRID.dLon);
   tile.height = (x, z) => { const u = Math.max(0, Math.min(N - 1e-6, (x - p0.x) / (p1.x - p0.x) * N)), v = Math.max(0, Math.min(N - 1e-6, (z - p0.z) / (p1.z - p0.z) * N)), i = Math.floor(u), j = Math.floor(v), k = j * (N + 1) + i, f = u - i, g = v - j; return f + g < 1 ? H[k] + f * (H[k + 1] - H[k]) + g * (H[k + N + 1] - H[k]) : H[k + N + 2] + (1 - f) * (H[k + N + 1] - H[k + N + 2]) + (1 - g) * (H[k + 1] - H[k + N + 2]); }; // the same triangles we draw
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
-  const mat = new THREE.MeshStandardMaterial({ color: 0x5f6b4e, roughness: 1 }); tile.ground = new THREE.Mesh(g, mat); tile.ground.receiveShadow = !LOW; tile.ground.userData = { own: true, ground: true };
+  const mat = new THREE.MeshStandardMaterial({ color: 0x5f6b4e, roughness: 1 }); tile.ground = new THREE.Mesh(g, mat); tile.ground.receiveShadow = !LOW; tile.ground.userData = { own: true, ground: true, sw };
+  if(nasaMode) nasaDrape(tile.ground);
   drape(tile.ground, sw); // the photo arrives when it arrives
 }
 // The photo service has nothing past zoom 16, so every quality level asks for 16.
@@ -104,7 +107,15 @@ async function drape(ground, sw) {
   await Promise.all(jobs); if (ground.userData.disposed || any < jobs.length) return; // a photo with holes is worse than plain ground
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; ground.userData.photo = t; shade(ground);
 }
-function shade(ground) { const m = ground.material, on = photos && ground.userData.photo; m.map = on ? ground.userData.photo : null; m.color.set(on ? 0xffffff : 0x5f6b4e); m.needsUpdate = true; }
+async function nasaDrape(ground) {
+  const u=ground.userData;if(u.disposed||u.nasa||u.nasaPending)return;
+  const {lat,lon}=u.sw, rect=cropRect(lat,lon,lat+GRID.dLat,lon+GRID.dLon);if(!rect)return;
+  u.nasaPending=true;const img=await loadRelief();u.nasaPending=false;if(!img||u.disposed)return;
+  const c=document.createElement('canvas');c.width=c.height=64;c.getContext('2d').drawImage(img,...rect,0,0,64,64);
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;u.nasa=t;shade(ground);
+}
+function shade(ground) { const m=ground.material,u=ground.userData; m.map=(nasaMode&&u.nasa)||(photos&&u.photo)||null; m.color.set(m.map?0xffffff:0x5f6b4e);m.needsUpdate=true; }
+function setNasa(on) { nasaMode=on;scene.traverse(o=>{if(o.userData.ground){shade(o);if(on)nasaDrape(o);}});$('credit').textContent=KC_CREDIT+' · Hills and aerial photos: USGS.'+(on?' NASA regional historical texture: coarse reference, not street imagery.':' Roofs, porches, colors and street widths are ours.');return on; }
 
 /* ---------------- city ---------------- */
 const materials = mapMaterials(kcMaterials(night, { line: new THREE.MeshStandardMaterial({ color: 0xd9a441, roughness: 0.8 }) }), { low: LOW, anisotropy: renderer.capabilities.getMaxAnisotropy() }); for (const k of ['road', 'walk', 'line', 'white']) { materials[k].polygonOffset = true; materials[k].polygonOffsetFactor = materials[k].polygonOffsetUnits = k === 'road' ? -2 : k === 'walk' ? -1 : -4; }
@@ -134,7 +145,7 @@ const shops = new ShopsView(scene, city, { ground: (x, z) => ground(x, z) });
 const souls = new SoulsView(scene, city, { ground: (x, z) => ground(x, z), say: (t) => say(t), goTo: (lat, lon, label) => go(lat, lon, label), low: LOW, enter: (id) => enterHome(id) });
 const signs = new CitySigns(scene, city, { ground: (x, z) => ground(x, z), camera, low: LOW });
 const honk = new HonkCorner(scene, camera, { canvas: renderer.domElement, geo, near: (x, z, r) => city.near(x, z, r), ground: (x, z) => ground(x, z), signs });
-const third = new DistrictPanel(document.getElementById('third'), { scene, geo, ground: (x, z) => ground(x, z), go: (lat, lon, label) => go(lat, lon, label), low: LOW, where: () => geo.toLatLon(cam.x, cam.z), base: () => cam.y });
+const third = new DistrictPanel(document.getElementById('third'), { scene, geo, ground: (x, z) => ground(x, z), go: (lat, lon, label) => {if(cam.mode==='ride'||cam.mode==='drive')setMode('orbit');return go(lat, lon, label);}, low: LOW, where: () => geo.toLatLon(cam.x, cam.z), base: () => cam.y });
 const player = new Player(document.getElementById('player'));
 const blocked = (x, z, R) => { for (const t of city.near(x, z, 30)) for (const c of t.colliders || []) { const qx = Math.max(c.minX, Math.min(x, c.maxX)), qz = Math.max(c.minZ, Math.min(z, c.maxZ)); if (Math.hypot(x - qx, z - qz) < R) return true; } return false; };
 const drive = new Drive(scene, { ground: (x, z) => ground(x, z), blocked, cars: () => traffic.cars });
@@ -172,10 +183,10 @@ function setMode(m) {
     if (m === 'walk') { const n = nearestOnStreets(city.near(cam.px, cam.pz, 250).flatMap((t) => t.streets.filter((s) => s.cls === 3)), cam.px, cam.pz); if (n) { cam.px = n.x; cam.pz = n.z; if (from === 'orbit') cam.yaw = Math.atan2(-n.dx, -n.dz); } cam.pitch = 0; cam.vy = 0; cam.py = (ground(cam.px, cam.pz) ?? cam.y) + 1.75; }
     else if (m === 'fly') { cam.pitch = -0.3; board(cam.px, cam.pz, cam.yaw + Math.PI, from === 'walk' ? 30 : 110); }
   }
-  ship.visible = m === 'fly'; $('flight').hidden = m !== 'fly'; for (const b of document.querySelectorAll('#pad [data-for]')) b.hidden = !b.dataset.for.split(' ').includes(m);
+  $('paraglider-btn').setAttribute('aria-pressed',String(m==='ride'&&tour.mode==='glide')); ship.visible = m === 'fly'; $('flight').hidden = m !== 'fly'; for (const b of document.querySelectorAll('#pad [data-for]')) b.hidden = !b.dataset.for.split(' ').includes(m);
   const action = document.querySelector('#pad [data-k=Space]');
-  action.textContent = m === 'drive' ? 'BRAKE' : m === 'walk' ? 'JUMP' : 'UP';
-  action.setAttribute('aria-label', m === 'drive' ? 'Hand brake' : m === 'walk' ? 'Jump' : 'Up');
+  action.textContent = m === 'drive' ? 'BRAKE' : m === 'walk' ? 'JUMP' : m === 'ride' && tour.mode === 'glide' ? 'MOTOR' : 'UP';
+  action.setAttribute('aria-label', m === 'drive' ? 'Hand brake' : m === 'walk' ? 'Jump' : m === 'ride' && tour.mode === 'glide' ? 'Paraglider motor' : 'Up');
   const speed = document.querySelector('#pad [data-k=ShiftLeft]'); speed.textContent = m === 'walk' ? 'RUN' : 'JET'; speed.setAttribute('aria-label', m === 'walk' ? 'Run' : 'Jets');
   const wing = m === 'ride' && tour.mode === 'glide'; if (wing) for (const b of document.querySelectorAll('#pad [data-for]')) b.hidden = !/fly/.test(b.dataset.for) || b.dataset.k === 'ShiftLeft'; $('pad').hidden = !(LOW && m !== 'orbit' && (m !== 'ride' || wing));
   $('keys').textContent = m === 'ride' ? (tour.mode === 'glide' ? 'A/D turn · Space motor · W speed bar · C brakes · drag to look around' : 'Drag to look around · Get off whenever you like') : m === 'drive' ? 'W/S gas and brake · A/D steer · Space hand brake · tap the car name for another car' : m === 'orbit' ? 'Drag to move · scroll to zoom · right-drag to turn · click a building' : m === 'fly' ? 'W/S thrust · A/D turn · Q/E slide · Space up · C down and land · Shift jets (300 mph) · drag to look around' : 'WASD to walk · drag to look · Shift to run · Space to jump';
@@ -223,7 +234,11 @@ const vision = npcVision({ say, nearest: () => souls.near.map((e) => e.s.id), lo
 $('npcv-btn').addEventListener('click', () => { const on = vision.toggle(); $('npcv-btn').setAttribute('aria-pressed', on); if (!on) souls.gaze?.clear(); });
 $('fish-btn').addEventListener('click', () => openDock({ title: 'Kansas City', say, onExit: (s) => say(`Back from the dock. ${s.caught} caught so far, best ${s.best.toFixed(2)} kg.`) }));
 $('in-btn').addEventListener('click', () => (cam.mode === 'orbit' ? say('Walk or drive up to a building first, or tap a building and press Go inside.') : enterNear()));
-$('photo').addEventListener('click', () => { photos = !photos; $('photo').setAttribute('aria-pressed', photos); scene.traverse((o) => { if (o.userData.ground) shade(o); }); });
+$('photo').addEventListener('click', () => { if(nasaMode){setNasa(false);civic.terrain.setAttribute('aria-pressed','false');photos=true;}else photos = !photos; $('photo').setAttribute('aria-pressed', photos); scene.traverse((o) => { if (o.userData.ground) shade(o); }); });
+const civic = new CivicMap($('civic-map'), {where:()=>geo.toLatLon(cam.x,cam.z),toggleTerrain:()=>setNasa(!nasaMode)});
+$('civic-btn').addEventListener('click',()=>{clearInput();civic.show();});
+$('civic-map').addEventListener('close',()=>clearInput());
+$('paraglider-btn').addEventListener('click',()=>{ clearInput(); if(cam.mode==='ride'&&tour.mode==='glide'){tour.off();return;} tour.leave(true);tour.lift();tour.show(false);say('Paraglider · A/D turn, W speed bar, Space motor, C brakes.'); });
 $('city-news-btn').addEventListener('click', async () => {
   const dialog = $('city-news'), content = $('city-news-content');
   if (dialog.open) return;
@@ -234,7 +249,7 @@ $('city-news-btn').addEventListener('click', async () => {
 $('city-news').addEventListener('close', () => clearInput());
 $('card-x').addEventListener('click', () => { $('card').hidden = true; });
 $('credit').textContent = KC_CREDIT + ' · Hills and photos: USGS. Roofs, porches, colors and street widths are ours.';
-addEventListener('keydown', (e) => { if ($('city-news').open || Inside.active || Dock.active || /^(INPUT|TEXTAREA)$/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return; if (e.target.closest?.('.kc-actions') && /^(ArrowLeft|ArrowRight)$/.test(e.code)) return; if (e.code === 'Space' && e.target.tagName === 'BUTTON') return; if (e.code === 'KeyE' && cam.mode !== 'orbit') { enterNear(); return; } keys.add(e.code); if (e.code === 'KeyF') setMode(cam.mode === 'fly' ? 'orbit' : 'fly'); if (e.code === 'KeyT') setTime(time + 1); const n = /^Digit([1-9])$/.exec(e.code); if (n) { const d = DISTRICTS[n[1] - 1]; go(d.lat, d.lon, d.name); } if (e.code === 'Space' && e.target.tagName !== 'BUTTON') e.preventDefault(); });
+addEventListener('keydown', (e) => { if ($('city-news').open || Inside.active || $('civic-map').open || Dock.active || /^(INPUT|TEXTAREA)$/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return; if (e.target.closest?.('.kc-actions') && /^(ArrowLeft|ArrowRight)$/.test(e.code)) return; if (e.code === 'Space' && e.target.tagName === 'BUTTON') return; if (e.code === 'KeyE' && cam.mode !== 'orbit') { enterNear(); return; } keys.add(e.code); if (e.code === 'KeyF') setMode(cam.mode === 'fly' ? 'orbit' : 'fly'); if (e.code === 'KeyT') setTime(time + 1); const n = /^Digit([1-9])$/.exec(e.code); if (n) { const d = DISTRICTS[n[1] - 1]; go(d.lat, d.lon, d.name); } if (e.code === 'Space' && e.target.tagName !== 'BUTTON') e.preventDefault(); });
 addEventListener('keyup', (e) => keys.delete(e.code));
 const clearInput = () => { keys.clear(); touchKeys.clear(); };
 addEventListener('blur', clearInput); document.addEventListener('visibilitychange', () => { if (document.hidden) clearInput(); });
@@ -312,7 +327,7 @@ function drawRadar(x, z, yaw) {
 }
 let last = performance.now(), hud = 0;
 function frame(now) {
-  if ($('city-news').open || Inside.active || Dock.active) { last = now; clearInput(); requestAnimationFrame(frame); return; } // inside a building: the city waits
+  if ($('city-news').open || Inside.active || $('civic-map').open || Dock.active) { last = now; clearInput(); requestAnimationFrame(frame); return; } // inside a building: the city waits
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
   let ridden = null; const f = (pressed('KeyW') || pressed('ArrowUp') ? 1 : 0) - (pressed('KeyS') || pressed('ArrowDown') ? 1 : 0), s = (pressed('KeyD') || pressed('ArrowRight') ? 1 : 0) - (pressed('KeyA') || pressed('ArrowLeft') ? 1 : 0), fast = pressed('ShiftLeft') || pressed('ShiftRight'), sn = Math.sin(cam.yaw), cs = Math.cos(cam.yaw);
   if (cam.mode === 'orbit') {
@@ -362,5 +377,5 @@ function frame(now) {
 window.KC3D = { honk, tour, signs, third, player, vision, cam2, openDock, Dock, shops, enter, enterNear, Inside, dash, traffic, souls, drive, people, craft, ship, city, cam, camera, go, setMode, setTime, scene, renderer, ground, pick, hold: false };
 const m = /^(-?\d+\.\d+),(-?\d+\.\d+)$/.exec(params.get('at') || '');
 if (m && onGrid(tileAt(+m[1], +m[2]).c, tileAt(+m[1], +m[2]).r)) go(+m[1], +m[2], 'Your spot'); else go(DISTRICTS[0].lat, DISTRICTS[0].lon, DISTRICTS[0].name);
-if (params.get('tab') === '3rd-district') $('third-btn').click(); if (params.get('tab') === 'tour') $('tour-btn').click();
+if(params.get('tab')==='civic')$('civic-btn').click(); if (params.get('tab') === '3rd-district') $('third-btn').click(); if (params.get('tab') === 'tour') $('tour-btn').click();
 requestAnimationFrame(frame);

@@ -1,0 +1,281 @@
+{
+  "checked_date": "2026-12-23",
+  "timezone": "America/Chicago",
+  "method": "Bounded read-only GET; max 3 concurrent; max 15 seconds per request; 2.5 MB limit; no player location",
+  "limitations": "HTTP 200 indicates reachability only. 403 indicates automated environment access blocked; destination may work in a normal browser. No agency service availability or licensing/endorsement implied.",
+  "results": [
+    {
+      "group": "City / regional",
+      "name": "Open Data KC",
+      "url": "https://data.kcmo.org/",
+      "status": 200,
+      "resolved_url": "https://data.kcmo.org/"
+    },
+    {
+      "group": "City / regional",
+      "name": "Parcel Viewer",
+      "url": "https://maps.kcmo.org/apps/parcelviewer/",
+      "status": 200,
+      "resolved_url": "https://maps.kcmo.org/apps/parcelviewer/"
+    },
+    {
+      "group": "City / regional",
+      "name": "Council districts",
+      "url": "https://www.kcmo.gov/city-hall/kcmo-council-districts-map",
+      "status": 403,
+      "resolved_url": "https://www.kcmo.gov/city-hall/kcmo-council-districts-map"
+    },
+    {
+      "group": "City / regional",
+      "name": "Council district dataset",
+      "url": "https://data.kcmo.org/d/5qar-bf4m",
+      "status": 200,
+      "resolved_url": "https://data.kcmo.org/GIS/City-Council-Districts-Shapefile-Effective-2023/5qar-bf4m"
+    },
+    {
+      "group": "City / regional",
+      "name": "311 services",
+      "url": "https://www.kcmo.gov/city-hall/311",
+      "status": 403,
+      "resolved_url": "https://www.kcmo.gov/city-hall/311"
+    },
+    {
+      "group": "City / regional",
+      "name": "City departments",
+      "url": "https://www.kcmo.gov/city-hall/departments",
+      "status": 403,
+      "resolved_url": "https://www.kcmo.gov/city-hall/departments"
+    },
+    {
+      "group": "City / regional",
+      "name": "Public Works street closures",
+      "url": "https://www.kcmo.gov/city-hall/departments/public-works/permit-applications/road-closure-report",
+      "status": 403,
+      "resolved_url": "https://www.kcmo.gov/city-hall/departments/public-works/permit-applications/road-closure-report"
+    },
+    {
+      "group": "City / regional",
+      "name": "Planning and development",
+      "url": "https://www.kcmo.gov/city-hall/departments/city-planning-development",
+      "status": 403,
+      "resolved_url": "https://www.kcmo.gov/city-hall/departments/city-planning-development"
+    },
+    {
+      "group": "City / regional",
+      "name": "KC Parks",
+      "url": "https://kcparks.org/parks/",
+      "status": 200,
+      "resolved_url": "https://kcparks.org/parks/"
+    },
+    {
+      "group": "City / regional",
+      "name": "KC Water",
+      "url": "https://www.kcwater.us/",
+      "status": 200,
+      "resolved_url": "https://www.kcwater.us/"
+    },
+    {
+      "group": "City / regional",
+      "name": "Capital projects",
+      "url": "https://www.kcwater.us/projects/",
+      "status": 200,
+      "resolved_url": "https://www.kcwater.us/projects/"
+    },
+    {
+      "group": "City / regional",
+      "name": "Animal Services",
+      "url": "https://www.kcmo.gov/city-hall/departments/neighborhood-services/animal-services",
+      "status": 403,
+      "resolved_url": "https://www.kcmo.gov/city-hall/departments/neighborhood-services/animal-services"
+    },
+    {
+      "group": "City / regional",
+      "name": "RideKC",
+      "url": "https://ridekc.org/",
+      "status": 200,
+      "resolved_url": "https://ridekc.org/"
+    },
+    {
+      "group": "City / regional",
+      "name": "KC Parks community centers",
+      "url": "https://kcparks.org/community-centers/",
+      "status": 200,
+      "resolved_url": "https://kcparks.org/community-centers/"
+    },
+    {
+      "group": "City / regional",
+      "name": "KCMO Parks and Boulevards Map",
+      "url": "https://data.kcmo.org/d/h5fe-gwsc",
+      "status": 200,
+      "resolved_url": "https://data.kcmo.org/dataset/Kansas-City-Missouri-Parks-and-Boulevards-Map/h5fe-gwsc"
+    },
+    {
+      "group": "City / regional",
+      "name": "RideKC regional connections",
+      "url": "https://ridekc.org/getting-around/services/streetcar-regional-connections/",
+      "status": 200,
+      "resolved_url": "https://ridekc.org/getting-around/services/streetcar-regional-connections/"
+    },
+    {
+      "group": "City / regional",
+      "name": "United Way 211",
+      "url": "https://unitedwaygkc.org/211-2/",
+      "status": 200,
+      "resolved_url": "https://unitedwaygkc.org/211-2/"
+    },
+    {
+      "group": "Missouri",
+      "name": "MoDOT traveler map",
+      "url": "https://traveler.modot.org/mapv3/",
+      "status": 200,
+      "resolved_url": "https://traveler.modot.org/mapv3/"
+    },
+    {
+      "group": "Missouri",
+      "name": "State highway maps",
+      "url": "https://www.modot.org/maps",
+      "status": 200,
+      "resolved_url": "https://www.modot.org/maps"
+    },
+    {
+      "group": "Missouri",
+      "name": "State parks",
+      "url": "https://mostateparks.com/page/find-your-park",
+      "status": 200,
+      "resolved_url": "https://mostateparks.com/page/find-your-park"
+    },
+    {
+      "group": "Missouri",
+      "name": "Social Services",
+      "url": "https://dss.mo.gov/",
+      "status": 200,
+      "resolved_url": "https://dss.mo.gov/"
+    },
+    {
+      "group": "Missouri",
+      "name": "Job centers",
+      "url": "https://jobs.mo.gov/",
+      "status": 200,
+      "resolved_url": "https://jobs.mo.gov/"
+    },
+    {
+      "group": "Missouri",
+      "name": "Health and Senior Services",
+      "url": "https://health.mo.gov/",
+      "status": 200,
+      "resolved_url": "https://health.mo.gov/"
+    },
+    {
+      "group": "Missouri",
+      "name": "Emergency management",
+      "url": "https://sema.dps.mo.gov/",
+      "status": 200,
+      "resolved_url": "https://sema.dps.mo.gov/"
+    },
+    {
+      "group": "Federal",
+      "name": "USA.gov",
+      "url": "https://www.usa.gov/",
+      "status": 200,
+      "resolved_url": "https://www.usa.gov/"
+    },
+    {
+      "group": "Federal",
+      "name": "Benefits finder",
+      "url": "https://www.usa.gov/benefit-finder",
+      "status": 200,
+      "resolved_url": "https://www.usa.gov/benefit-finder"
+    },
+    {
+      "group": "Federal",
+      "name": "VA locations",
+      "url": "https://www.va.gov/find-locations/",
+      "status": 200,
+      "resolved_url": "https://www.va.gov/find-locations/"
+    },
+    {
+      "group": "Federal",
+      "name": "US Census data",
+      "url": "https://data.census.gov/",
+      "status": 200,
+      "resolved_url": "https://data.census.gov/"
+    },
+    {
+      "group": "Federal",
+      "name": "USGS National Map",
+      "url": "https://www.usgs.gov/tools/national-map-viewer",
+      "status": 403,
+      "resolved_url": "https://www.usgs.gov/tools/national-map-viewer"
+    },
+    {
+      "group": "Federal",
+      "name": "Flood map resources",
+      "url": "https://www.usgs.gov/faqs/where-can-i-find-flood-maps",
+      "status": 403,
+      "resolved_url": "https://www.usgs.gov/faqs/where-can-i-find-flood-maps"
+    },
+    {
+      "group": "Federal",
+      "name": "NWS radar",
+      "url": "https://radar.weather.gov/",
+      "status": 200,
+      "resolved_url": "https://radar.weather.gov/"
+    },
+    {
+      "group": "Federal",
+      "name": "NWS Kansas City forecast",
+      "url": "https://forecast.weather.gov/MapClick.php?lat=39.0997&lon=-94.5786",
+      "status": 200,
+      "resolved_url": "https://forecast.weather.gov/MapClick.php?lat=39.0997&lon=-94.5786"
+    },
+    {
+      "group": "Federal",
+      "name": "NWS geospatial services",
+      "url": "https://www.weather.gov/gis/cloudgiswebservices",
+      "status": 200,
+      "resolved_url": "https://www.weather.gov/gis/cloudgiswebservices"
+    },
+    {
+      "group": "Federal",
+      "name": "NASA Worldview",
+      "url": "https://worldview.earthdata.nasa.gov/",
+      "status": 200,
+      "resolved_url": "https://worldview.earthdata.nasa.gov/"
+    },
+    {
+      "group": "Federal",
+      "name": "FEMA Flood Map Service Center",
+      "url": "https://msc.fema.gov/portal/home",
+      "status": 200,
+      "resolved_url": "https://msc.fema.gov/portal/home"
+    },
+    {
+      "group": "Federal",
+      "name": "NASA GIBS imagery",
+      "url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/wmts.cgi?SERVICE=WMTS&REQUEST=GetCapabilities",
+      "status": 200,
+      "resolved_url": "https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/wmts.cgi?SERVICE=WMTS&REQUEST=GetCapabilities"
+    },
+    {
+      "group": "City / regional",
+      "name": "Council meeting calendar",
+      "url": "https://clerk.kcmo.gov/Calendar.aspx",
+      "status": 200,
+      "resolved_url": "https://clerk.kcmo.gov/Calendar.aspx"
+    },
+    {
+      "group": "City / regional",
+      "name": "Housing and community development",
+      "url": "https://www.kcmo.gov/city-hall/housing",
+      "status": 403,
+      "resolved_url": "https://www.kcmo.gov/city-hall/housing"
+    },
+    {
+      "group": "City / regional",
+      "name": "Health Department clinical services",
+      "url": "https://www.kcmo.gov/city-hall/departments/clinical-services",
+      "status": 403,
+      "resolved_url": "https://www.kcmo.gov/city-hall/departments/clinical-services"
+    }
+  ]
+}
