@@ -173,3 +173,53 @@ test('Nights 4 and 5 use shared source corner nodes and distinguish closed backg
    assert.equal(Boolean(key), cross !== 'North 7th Street' && cross !== 'Howard Street');
  }
 });
+
+test('Nights 6 and 7: independent source nodes, stage bounds and unique street associations', () => {
+  const read = name => readFileSync(new URL('./docs/street-atlas/' + name, import.meta.url), 'utf8');
+  const source = JSON.parse(read('sources/stl-night67-osm-2026-12-23.json'));
+  const tiger = JSON.parse(read('sources/stl-night67-tiger2026.geojson'));
+  const inventory = read('stl.csv').trim().split('\n').slice(1);
+  const rows = read('v26-stl-nights.csv').trim().split('\n').slice(1).map(line => line.split(','));
+  const metres = (a,b) => Math.hypot((a[0]-b[0])*111195*Math.cos((a[1]+b[1])*Math.PI/360),(a[1]-b[1])*111195);
+  const newKeys = inventory.filter(row => row.endsWith(',v26')).map(row => row.split(',')[0]).sort();
+  assert.deepEqual(newKeys, ['stl-haven_st','stl-krauss_st','stl-louisiana_ave','stl-osage_st','stl-virginia_ave']);
+  assert.equal(new Set(inventory.map(row => row.split(',')[0])).size, inventory.length);
+  assert.equal(rows.length, 6);
+  for (const route of source.routes) {
+    const night = N.NIGHTS.find(n => route.gameSpace.endsWith(String(n.id)));
+    const stage = night.stages[0], ref = stage.streetReference;
+    assert.ok(stage.solids.some(s => Math.abs((s.z0+s.z1)/2+route.stageEndM)<0.01 && s.x0 < -30 && s.x1 > 30 && s.y1 > 2));
+    const corners = rows.filter(row => row[0] === route.gameSpace);
+    let previous = ref.from, distance = 0;
+    for (const [, main, key, cross, crossKey, station, lat, lon, node, mainWay, sideWay, mainDate, sideDate, mainTiger, sideTiger, offset] of corners) {
+      assert.equal(main, ref.way);
+      assert.ok(Object.values(ref.marks).includes(+station), cross);
+      const p = [+lon,+lat];
+      distance += metres(previous,p); previous = p;
+      assert.ok(Math.abs(distance - +station)<0.9, cross);
+      for (const [id, name, date] of [[mainWay,main,mainDate],[sideWay,cross,sideDate]]) {
+        const w = route.osmWays.find(w => w.id === +id);
+        assert.ok(w.version > 0 && w.name === name && w.timestamp === date);
+        assert.ok(w.nodes.some(([n,x,y]) => n === +node && x === +lon && y === +lat), cross);
+      }
+      const independentOffset = Math.max(...[mainTiger,sideTiger].map(id => {
+        const f = tiger.features.find(f => f.properties.LINEARID === id);
+        assert.ok(f);
+        return Math.min(...f.geometry.coordinates.map(q => metres(q,p)));
+      }));
+      assert.ok(independentOffset < 5 && Math.abs(independentOffset - +offset) < 0.06, cross);
+      assert.equal(Boolean(crossKey), +station < route.stageEndM);
+      for (const k of [key,crossKey].filter(Boolean)) {
+        const matching = inventory.filter(r => r.startsWith(k+','));
+        assert.equal(matching.length,1,k);
+        assert.ok(matching[0].split(',')[3].includes(route.gameSpace),k);
+        assert.match(matching[0], /,Identified only,/);
+      }
+    }
+    if (night.id === 7) {
+      const [first, second] = [664120690,1040961796].map(id => route.osmWays.find(w => w.id === id));
+      assert.ok(first.nodes.some(([id]) => id === 53160853) && second.nodes.some(([id]) => id === 53160853));
+    }
+  }
+  assert.ok(!inventory.some(row => row.startsWith('stl-loughborough_ave,')));
+});
