@@ -202,3 +202,23 @@ test('only She Devil asks for hand shapes, and a figure without them is left alo
   const dir = 'axiom0-casino/floor/', files = readdirSync(dir, { recursive: true }).filter((f) => /\.(js|html)$/.test(f) && !/three/.test(f) && readFileSync(dir + f, 'utf8').includes('human-hands')).sort(); assert.deepEqual(files, ['she-devil-men.js']);
   assert.equal(giveHands(buildRunner('marcus')), null); assert.equal(giveHands(new THREE.Group()), null);
 });
+
+/* She Devil's street light at night (she-devil-light.js): looks only. */
+import { createStreetLight } from './dist-casino/casino-floor/she-devil-light.js';
+test('She Devil street light: nothing by day, the nearest lamps by night, and the game is only read', () => {
+  const src = readFileSync('axiom0-casino/floor/she-devil-light.js', 'utf8'), game = readFileSync('axiom0-casino/floor/she-devil.js', 'utf8'); assert.doesNotMatch(src, /Math\.random\(/);
+  assert.ok(src.includes('FIRST = 10, STEP = 28') && game.includes('for (let s = 10; s < W.L; s += 28)'), 'the light comes from where the lamps stand');
+  for (const low of [false, true]) {
+    const scene = new THREE.Scene(), hemi = new THREE.HemisphereLight(0xd8d0ff, 0x2a1a24, 1), street = createStreetLight({ scene, hemi, low }), look = { hemi: 0.22, fogFar: 900 }, pose = (s, d, out) => out.set(-d, 0, s);
+    assert.deepEqual(scene.children.filter((o) => o.isPointLight), street.pool, 'four real lights, first in the list'); assert.equal(street.uniforms.uBody.value.length, low ? 2 : 4);
+    const obj = new THREE.Group(), you = Object.freeze({ s: 52, d: 0, mode: 'car', obj }); obj.position.set(0, 0, 52);
+    street.street(8.2, 300, true); street.dusk(false, look); street.update(you, [], pose); assert.ok(street.pool.every((l) => l.intensity === 0)); assert.equal(street.uniforms.uLamp.value.r, 0); assert.equal(street.uniforms.uBeam.value.w, 0); assert.equal(hemi.color.getHex(), 0xd8d0ff); assert.equal(hemi.intensity, 1);
+    street.dusk(true, look); street.update(you, [], pose); assert.deepEqual(street.pool.map((l) => Math.round(l.position.z)), [38, 38, 66, 66], 'a pair behind and a pair ahead'); assert.ok(street.pool.every((l) => l.intensity > 0)); assert.ok(street.uniforms.uBeam.value.w > 0 && street.uniforms.uLamp.value.r > 0);
+    // Each pair fades out before it changes over, so nothing jumps as you pass a lamp.
+    const sum = (s) => { street.update({ ...you, s }, [], pose); const at = {}; for (const l of street.pool) if (l.intensity) at[l.position.z] = l.intensity; return at; }, a = sum(65.999), b = sum(66.001); for (const z of new Set([...Object.keys(a), ...Object.keys(b)])) assert.ok(Math.abs((a[z] || 0) - (b[z] || 0)) < 1, z);
+    street.update({ ...you, mode: 'foot' }, [], pose); assert.equal(street.uniforms.uBeam.value.w, 0, 'no headlights on foot');
+    street.street(42, 300, false); street.dusk(true, look); street.update({ ...you, mode: 'boat' }, [], pose); assert.ok(street.pool.every((l) => l.intensity === 0)); assert.equal(street.uniforms.uLamp.value.r, 0, 'no lamps on the river');
+  }
+  // The shader edit depends on three.js's own text; if that changes the street would quietly go back to plain.
+  assert.ok(THREE.ShaderChunk.lights_fragment_begin.includes('pointLight = pointLights[ i ];'));
+});
