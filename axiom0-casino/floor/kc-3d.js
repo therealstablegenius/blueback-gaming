@@ -158,7 +158,7 @@ void mountVideoBillboard(scene,camera,()=>hallSite(hallAnchor,(x,z)=>{
   if(!streets.length||blocked(x,z,6.5))return false;
   // The entire 12 m display footprint stays clear of road centre ribbons.
   return [-6,0,6].every(dx=>{const n=nearestOnStreets(streets,x+dx,z);return n&&n.d>(n.street.width||12)/2+2.5;});
-},ground),renderer.domElement).catch(()=>{});
+},ground),renderer.domElement,{active:()=>!$('city-news').open&&!Inside.active&&!$('civic-map').open&&!Dock.active}).catch(()=>{});
 const drive = new Drive(scene, { ground: (x, z) => ground(x, z), blocked, cars: () => traffic.cars });
 const cam = { mode: 'orbit', x: 0, z: 0, y: 45, dist: 420, yaw: 0.5, pitch: 0.75, px: 0, py: 120, pz: 0, vy: 0 };
 // The Apex 300: Fly mode pilots it from behind. It lands on streets, yards and roofs, and buildings stop it.

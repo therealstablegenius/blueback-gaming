@@ -20,3 +20,7 @@ export function hallSite(origin,isClear,getGround) {
 export function inRange(distance,wasNear,hidden=false) {
   return !hidden && Number.isFinite(distance) && distance<=(wasNear?200:155);
 }
+
+export function mayEnableSound({near,active,hidden,allowed,failed,reducedMotion}) {
+  return !!near&&!!active&&!hidden&&!!allowed&&!failed&&!reducedMotion;
+}

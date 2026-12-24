@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {fitVideo,truthRoof,hallSite,inRange} from './axiom0-casino/floor/bb-video-billboard-core.js';
+import {fitVideo,truthRoof,hallSite,inRange,mayEnableSound} from './axiom0-casino/floor/bb-video-billboard-core.js';
 
 test('portrait and landscape clips fit without stretching',()=>{
   assert.deepEqual(fitVideo(1080,1920),{width:3.9375,height:7});
@@ -33,4 +33,21 @@ test('feature remains separate from global rotation and limited to KC',()=>{
   assert.match(mod,/video\.playsInline=true/);
   assert.match(mod,/video\.muted=true/);
   assert.match(mod,/video\.loop=true/);
+});
+
+test('sound requires an active nearby screen and never bypasses mute, visibility or reduced motion',()=>{
+  const ok={near:true,active:true,hidden:false,allowed:true,failed:false,reducedMotion:false};
+  assert.equal(mayEnableSound(ok),true);
+  for(const delta of [{near:false},{active:false},{hidden:true},{allowed:false},{failed:true},{reducedMotion:true}])
+    assert.equal(mayEnableSound({...ok,...delta}),false);
+});
+test('unmuting is contained within the explicit billboard action; auto-start remains muted',()=>{
+  const mod=readFileSync('axiom0-casino/floor/bb-video-billboard.js','utf8');
+  assert.match(mod,/soundButton\.addEventListener\('click',onSoundClick\)/);
+  assert.match(mod,/function toggleSound\(\)/);
+  assert.equal((mod.match(/video\.muted=false/g)||[]).length,1);
+  assert.match(mod,/video\.muted=true; video\.defaultMuted=true/);
+  assert.match(mod,/if\(!near\) \{\s+muteSound\(\)/);
+  assert.match(mod,/document\.pointerLockElement!==canvas/);
+  assert.match(mod,/ray\.intersectObject\(face,false\)/);
 });

@@ -2528,7 +2528,7 @@ async function boot() {
     clear: (x, z, h) => atlas._clear(x - h, x + h, z - h, z + h) && !atlas._onRoad(x - 1, x + 1, z - 1, z + 1) && !atlas.colliders.some((c) => x + h > c.minX && x - h < c.maxX && z + h > c.minZ && z - h < c.maxZ) }));
   transit = new TransitSystem(scene, atlas.kcMap?.lanes);
   // Featured local screen: above Blueback Radio in KC's 18th & Vine entertainment district only.
-  if (CITY.id === 'kc' && atlas.burningSpear) void mountVideoBillboard(scene,camera,()=>truthRoof(atlas.burningSpear),renderer.domElement).catch(()=>{});
+  if (CITY.id === 'kc' && atlas.burningSpear) void mountVideoBillboard(scene,camera,()=>truthRoof(atlas.burningSpear),renderer.domElement,{active:running,allowed:()=>!audio.muted}).catch(()=>{});
   traffic = new CityTraffic(scene, atlas.roadSegments, { low: LOW, audio, lanes: atlas.kcMap?.lanes });
   combat = new StreetCombat(scene, { audio, low: LOW });
   tactical = new TacticalSystem(scene, { audio });
