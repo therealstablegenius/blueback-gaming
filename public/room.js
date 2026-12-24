@@ -12,7 +12,7 @@ const $=id=>document.getElementById(id),query=new URLSearchParams(location.searc
  dominoes:['COPPER DOMINO CLUB','Double-six draw dominoes. Match either open end.','domino-art'],
  ...(window.ParlorRoom?.desc||{})
 };
-let game=BB.names[query.get('game')]?query.get('game'):null,roomId=query.get('id'),room=null,user=null,pending=null,sending=false,selection=[],source=null,betKey='pass',stake=60,parent=null,crapsRules=[],refreshing=false,paused=false;const seenLive=new Set(),cheered=new Set();
+let game=BB.names[query.get('game')]?query.get('game'):null,roomId=query.get('id'),room=null,user=null,pending=null,sending=false,selection=[],source=null,betKey='pass',stake=60,parent=null,crapsRules=[],refreshing=false,paused=false,seating=false;const seenLive=new Set(),cheered=new Set();
 const OPP=()=>room&&room.solo?'Ezmerelda (AI)':'Opponent';
 function message(text,error=false){$('game-status').textContent=text;$('game-status').classList.toggle('error',error)}
 function solitaireModes(){
@@ -191,9 +191,14 @@ const auth=BB.auth(async u=>{user=u;if(game&&descriptions[game])showRules($('set
 async function loadOpen(){if(roomId)return;const box=$('available-tables');try{const d=await BB.api('/open');box.replaceChildren();const c=game&&d.counts?.games[game];if(c)box.append(BB.text('p',`${c.playing} playing ${BB.names[game]} now · ${c.waiting} waiting for a second player`,'live-line'));const list=d.tables.filter(r=>!game||r.game===game);for(const r of list){const card=document.createElement('div');card.className='open-table';const left=document.createElement('div');left.append(BB.text('b',BB.names[r.game]),BB.text('small',r.host+' is waiting for a second player'));const a=BB.text('a','Join →','room-button');a.href='/room?id='+r.id;card.append(left,a);box.append(card)}if(!list.length)box.append(BB.text('p',game==='solitaire'?'No friend matches waiting. Play alone, challenge Ezmerelda, or invite a friend.':'No one is waiting at this game right now — play Ezmerelda solo, or open a table and share the invite.','muted'))}catch(e){box.replaceChildren(BB.text('p',e.message,'error'))}}
 /** No sign-in wall: a guest seat is made on the first click that needs one. */
 async function ensureUser(){if(user)return user;$('setup-message').textContent='Seating you as a guest…';return await auth.guest()}
-async function openTable(solo){try{await ensureUser();const r=await BB.api('/rooms','POST',{game,key:BB.key(),solo});room=r;roomId=r.id;history.replaceState(null,'','/room?id='+roomId);if(game==='craps')crapsRules=(await BB.api('/craps-rules')).bets;render()}catch(e){$('setup-message').textContent=e.message}}
+// The first seating intent owns the guest and table requests until they finish.
+async function withSeat(work){if(seating)return;seating=true;const controls=['solo-table','create-table','join-table'].map($);
+ controls.forEach(b=>b.disabled=true);$('room-setup').setAttribute('aria-busy','true');
+ try{await work()}catch(e){$('setup-message').textContent=e.message}
+ finally{seating=false;controls.forEach(b=>b.disabled=false);$('room-setup').removeAttribute('aria-busy')}}
+async function openTable(solo){return withSeat(async()=>{await ensureUser();const r=await BB.api('/rooms','POST',{game,key:BB.key(),solo});room=r;roomId=r.id;history.replaceState(null,'','/room?id='+roomId);if(game==='craps')crapsRules=(await BB.api('/craps-rules')).bets;render()})}
 $('create-table').onclick=()=>openTable(false);$('solo-table').onclick=()=>openTable(true);
-$('join-table').onclick=async()=>{try{await ensureUser();const r=await BB.api('/rooms/'+roomId+'/join','POST',{});room=r;if(r.game==='craps')crapsRules=(await BB.api('/craps-rules')).bets;render()}catch(e){$('setup-message').textContent=e.message}};
+$('join-table').onclick=()=>withSeat(async()=>{await ensureUser();const r=await BB.api('/rooms/'+roomId+'/join','POST',{});room=r;if(r.game==='craps')crapsRules=(await BB.api('/craps-rules')).bets;render()});
 $('invite').onclick=async()=>{const url=location.origin+'/room?id='+room.id;try{await navigator.clipboard.writeText(url);message('Invite link copied. Share it with another Blueback player.')}catch{message('Invite: '+url)}};
 $('leave-table').onclick=async()=>{if(!confirm('Leave this table? Active games count as forfeited.'))return;try{await BB.api('/rooms/'+room.id+'/leave','POST',{});location.assign('/#tables')}catch(e){message(e.message,true)}};
 setInterval(()=>{if(user&&!document.hidden){if(roomId)pollRoom();else loadTables()}},1250);

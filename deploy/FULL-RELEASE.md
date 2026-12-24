@@ -212,3 +212,27 @@ single-player/system modes also passed. The old served club module directly
 matched the baseline SHA-256 `42ed7b29d7b98a78d838de2cb5580ceafa6d7f6a49cc0d6226fb1d98eea8d172`
 separately from the 93-file manifest. Candidate club module SHA-256:
 `07634465a29997904514a9ca7051a8be0cb2d29dc019e14ac018d8c0313cc6e7`.
+
+### December 24, 2026 — repeated first-tap table seating
+
+Baseline main/public build `1698f43db9c4d7ec902e4c1fc31ac51e9da62592`.
+Read-only production verification matched all 93 manifest assets and 27 casino
+page responses; no production accounts or table actions were exercised.
+In a disposable local store, 700-ms delays on genuine guest and room creation
+requests reproduced two guest creations and two room creations (all HTTP 201)
+from two rapid taps at 390 px and two mouse clicks at 1100 px, despite only one
+room being displayed. The client now serializes seat creation and joining
+with one in-flight guard, disabled setup buttons and an accessible busy state,
+released on completion or failure; no backend, limits, verification, odds,
+payment or financial behavior was changed. The expanded local
+`deploy/check-club-auth.py` checks repeated taps, the preexisting delayed
+anonymous probe and reload scenario, and a retry after a synthetic pre-write
+503. This is not a claim of observed production duplication or physical-device
+audio playback.
+
+Verified candidate on December 24 at 22:41 UTC: 319 root tests and 22 mocked
+Peer Pay checks; 172 release tests; five SaaS tests; casino build; browser
+audio diagnostic (including all 16 Studio pads, ten hallway doors, verified
+slot narration and refusal cases); repeated-tap and retry smoke at desktop
+and mobile sizes; Solitaire direct destination and reload at three sizes;
+51 nested tests and the tamper-refusal demo. All passed sequentially.
