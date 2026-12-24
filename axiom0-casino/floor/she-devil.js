@@ -16,6 +16,7 @@ import { MOVES, HOWARD_MOVES as BRO_MOVES, resolveHit } from './paseo-core.js';
 import { buildHuman, buildRunner, animateHuman } from './truth-ave-humans.js';
 import { createRunner, createFighter, createRider, nightEdge } from './she-devil-men.js';
 import { createStreetLight } from './she-devil-light.js';
+import { createStreetKit } from './she-devil-street-kit.js';
 import { makeVehicle, seated } from './kc-vehicles.js';
 import { createKCSky } from './kc-sky.js';
 import { createDeepFunk } from './deep-funk.js';
@@ -120,6 +121,7 @@ const brick = new THREE.MeshStandardMaterial({ map: ct(256, 256, (x, w, h) => { 
 const river = new THREE.MeshPhysicalMaterial({ color: 0x6a5838, roughness: 0.18, metalness: 0.1, clearcoat: 0.6, emissive: 0x2a2030, emissiveIntensity: 0.5 });
 const lampHeads = new THREE.MeshStandardMaterial({ color: 0x9d9a92, emissive: 0xffd4a4, emissiveIntensity: 0 });
 const street = createStreetLight({ scene, hemi, low: lowVisual }); street.wear(asphalt, 'path', { gain: 2.7 }); /* worn tarmac shines more under a lamp than its flat colour does */ street.wear(bldMat, 'wall', { gain: 0.8 });
+const kit = createStreetKit({ light: street, hemi, low: lowVisual });
 
 /* ---------------- one mission's world ---------------- */
 const W = { group: null, P: [], T: [], N: [], NS: 0, L: 0, half: 8, step: 2.5, mi: 0, notes: [], noteS: [], rings: [], anchor: null };
@@ -132,19 +134,19 @@ function ribbon(g, d0, d1, y, mat, vRep = 0.05) { const pos = [], uv = [], idx =
 // Sidewalk cross-section includes a real sloped curb filling the former
 // green gap. One mesh per side exactly as before; same movement bounds.
 function sidewalk(g, H, side, mat) {
-  const cross = side > 0 ? [[H+4,.16,.90],[H+.20,.16,1],[H,.025,.72]] : [[-H,.025,.72],[-H-.20,.16,1],[-H-4,.16,.90]];
-  const pos=[], colors=[], idx=[], at=[];
+  const cross = side > 0 ? [[H+7.6,.16,.82],[H+4,.16,.90],[H+.20,.16,1],[H,.025,.72]] : [[-H,.025,.72],[-H-.20,.16,1],[-H-4,.16,.90],[-H-7.6,.16,.82]]; // paved to the walls
+  const pos=[], colors=[], idx=[], at=[], uv=[], n=cross.length;
   for (let i=0;i<W.NS;i++) {
     for (const [d,y,tint] of cross) {
       const p=pose(i*W.step,d), variation = (Math.sin(i*2.13)*.025+.975)*tint;
-      const t=tanAt(i*W.step); pos.push(p.x,y,p.z); colors.push(variation,variation,variation); at.push(Math.min(i*W.step,W.L),d,t.x,t.z);
+      const t=tanAt(i*W.step); pos.push(p.x,y,p.z); colors.push(variation,variation,variation); at.push(Math.min(i*W.step,W.L),d,t.x,t.z); uv.push(d/3,i*W.step/3);
     }
-    if(i)for(let j=0;j<2;j++){const q=i*3+j;idx.push(q-3,q,q-2,q-2,q,q+1);}
+    if(i)for(let j=0;j<n-1;j++){const q=i*n+j;idx.push(q-n,q,q-n+1,q-n+1,q,q+1);}
   }
   const geo=new THREE.BufferGeometry();
   geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
   geo.setAttribute('color',new THREE.Float32BufferAttribute(colors,3));
-  geo.setAttribute('aPath',new THREE.Float32BufferAttribute(at,4));
+  geo.setAttribute('aPath',new THREE.Float32BufferAttribute(at,4)); geo.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
   geo.setIndex(idx);geo.computeVertexNormals();
   const o=new THREE.Mesh(geo,mat);o.receiveShadow=true;o.name=side>0?'sd-curb-right':'sd-curb-left';g.add(o);
 }
@@ -172,7 +174,7 @@ function buildMission(mi) {
     ribbon(g, 14, -14, 0.03, asphalt, 0.04); const rw = sign('DOWNTOWN AIRPORT', 20, 3, '#ffffff'); rw.rotation.x = -Math.PI / 2; rw.position.copy(pose(40, 0)); rw.position.y = 0.06; g.add(rw);
   } else { // streets: asphalt, paint, sidewalks, the block both sides
     ribbon(g, H, -H, 0.01, asphalt, 0.08).name = 'sd-asphalt'; if (m.mode !== 'foot') { const paint = street.wear(new THREE.MeshBasicMaterial({ color: 0xf2c94c, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2 }), 'path', { flat: true }); ribbon(g, 0.28, 0.12, 0.025, paint); ribbon(g, -0.12, -0.28, 0.025, paint); }
-    const walk = street.wear(M(0xa69c8e, { roughness: .9, vertexColors: true }), 'path');
+    const walk = kit.walk(street.wear(M(0xa69c8e, { roughness: .9, vertexColors: true }), 'path'));
     sidewalk(g, H, 1, walk); sidewalk(g, H, -1, walk);
     for (let s = 6; s < W.L; s += m.mode === 'foot' ? 9 : 13) for (const side of [1, -1]) blds.push({ s, side, d: H + 5 + 6, w: m.mode === 'foot' ? 8 : 10, dep: 12, h: 7 + Math.random() * (m.mode === 'foot' ? 8 : 22) });
   }
@@ -180,6 +182,7 @@ function buildMission(mi) {
   blds.forEach((b, i) => { const p = pose(b.s, b.side * b.d), t = tanAt(b.s); bAt.set([b.s, b.side * b.d, t.x, t.z], i * 4); dummy.position.set(p.x, b.h / 2, p.z); dummy.rotation.set(0, Math.atan2(t.x, t.z), 0); dummy.scale.set(b.w, b.h, b.dep); dummy.updateMatrix(); inst.setMatrixAt(i, dummy.matrix); inst.setColorAt(i, new THREE.Color().setHSL(0.045 + Math.random() * 0.1, 0.10, 0.79 + Math.random() * 0.15)); }); g.add(inst);
   if (m.mode !== 'plane' && m.mode !== 'boat') { const poles = [], pAt = []; for (let s = 10; s < W.L; s += 28) for (const side of [1, -1]) { poles.push(pose(s, side * (H + 0.8))); const t = tanAt(s); pAt.push(s, side * (H + 0.8), t.x, t.z); } const pm = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.12, 0.16, 7, 6), M(0x3a3f47), poles.length), hm = new THREE.InstancedMesh(new THREE.SphereGeometry(0.4, 8, 6), lampHeads, poles.length); poles.forEach((p, i) => { dummy.rotation.set(0, 0, 0); dummy.scale.set(1, 1, 1); dummy.position.set(p.x, 3.5, p.z); dummy.updateMatrix(); pm.setMatrixAt(i, dummy.matrix); dummy.position.y = 7.1; dummy.updateMatrix(); hm.setMatrixAt(i, dummy.matrix); }); pm.geometry.setAttribute('aPath', new THREE.InstancedBufferAttribute(new Float32Array(pAt), 4)); g.add(pm, hm); street.glow(g, poles); W.lamps = poles; } else W.lamps = [];
   street.street(H, W.L, W.lamps.length > 0);
+  if (W.lamps.length) kit.build(g, { mission: m, H, L: W.L, blds, pose, tanAt, norAt }); // shopfronts, sidewalk furniture, trees: looks only
   // landmarks
   if (m.mode !== 'plane') { campaign.camera = camera; const boat = m.mode === 'boat', w = boat ? 12 : 3.4; for (let s = 24, k = 0; s < W.L - 16; s += m.mode === 'foot' ? 55 : boat ? 260 : 130, k++) { const side = k % 2 ? 1 : -1, o = lm(g, s, side, H + (boat ? 12 : 2)), b = campaignSign({ kind: k % 4 === 1 ? 'screen' : 'board', w, up: boat ? 5 : 3.4, k, both: true }); b.rotation.y = side * -0.9; o.add(b); } } // campaign signs
   if (m.id === 'keys') { const a = lm(g, 4, -1, 15); box(a, 16, 9, 10, brick, 0, 4.5, -4); const t = sign('AMERICAN JAZZ MUSEUM', 12, 1.4, '#7dd3fc'); t.position.set(0, 7, 1.1); a.add(t); const b = lm(g, W.L * 0.2, 1, 15); box(b, 14, 10, 10, brick, 0, 5, -4); const gm = sign('GEM', 6, 2.4, '#ff5ca8'); gm.position.set(0, 8, 1.2); b.add(gm); const n = sign('18TH & VINE', 9, 1.5, '#ffd36b'); n.position.set(0, 5.2, 1.2); b.add(n); }
@@ -391,7 +394,7 @@ function loop(now) {
   // place you
   if (W.group) { placeObj(you.obj, you.s, you.d, you.rel, you.h); if (you.obj.userData.aero) you.obj.userData.aero.update(dt, { v: you.v, steer: -you.rel * 0.5, ridden: true, turn: -you.rel * 8.8 / Math.max(6, Math.abs(you.v)) }); if (you.mode === 'plane') { you.obj.rotation.z = -you.rel * 0.9; you.obj.rotation.x = 0; if (you.obj.userData.prop) you.obj.userData.prop.rotation.z += dt * (10 + you.v); } if (you.mode === 'boat') { you.obj.position.y = 0.05 + Math.sin(tt * 2) * 0.08; you.obj.rotation.z = Math.sin(tt * 1.3) * 0.04 - you.rel * 0.25; } if (you.mode === 'foot') runner.update(dt, you.v, run.hex / 100); else runner.update(dt, { duck: you.duck, turn: you.rel * 2 }); }
   // lights at night follow you
-  { const f = run.phase === 'fight'; street.update(f ? { s: you.s, obj: F.me, mode: 'fight' } : you, night && W.lamps.length ? inLamplight() : [], pose); }
+  { const f = run.phase === 'fight'; street.update(f ? { s: you.s, obj: F.me, mode: 'fight' } : you, night && W.lamps.length ? inLamplight() : [], pose); kit.update(you.s, f); }
   // the camera
   if (run.phase === 'fight') fightUpdate(dt);
   else if (run.phase === 'end') { run.endT += dt; const a = reduceMotion.matches ? 0 : run.endT * 0.25, c = run.endAt; camera.position.set(c.x + Math.sin(a) * 34, 12, c.z + 30 + Math.cos(a) * 14); camera.lookAt(c.x, 6, c.z); if (run.endDelilah) { animateHuman(run.endDelilah, dt, 0, 0); if ($('sd-end-t').textContent.startsWith('THE HEX')) { run.endDelilah.position.y += dt * 1.6; run.endDelilah.rotation.y += dt * 6; run.endDelilah.scale.multiplyScalar(1 - dt * 0.25); } } }

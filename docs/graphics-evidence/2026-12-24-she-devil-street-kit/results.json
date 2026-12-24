@@ -1,0 +1,734 @@
+{
+ "note": "SwiftShader software renderer on a shared, busy machine; not a frame rate. Before and after pages drew in turn, 12 draws each. ms: median. medianRatio: median of the 12 after/before pairs. The scripted comparison skips GL draws and checks game numbers only.",
+ "base": "37b6c86e",
+ "missions": [
+  "foot",
+  "car",
+  "motorcycle",
+  "truck"
+ ],
+ "cost": [
+  {
+   "view": "desktop/day/0",
+   "ratios": [
+    1.14,
+    1.58,
+    1.63,
+    1.92,
+    1.2,
+    1.78,
+    1.99,
+    1.78,
+    1.93,
+    1.4,
+    2.01,
+    1.21
+   ],
+   "before": {
+    "draws": 67,
+    "triangles": 68079,
+    "ms": 537,
+    "fastestMs": 446
+   },
+   "after": {
+    "draws": 95,
+    "triangles": 122479,
+    "ms": 895,
+    "fastestMs": 752
+   },
+   "medianRatio": 1.63
+  },
+  {
+   "view": "desktop/day/1",
+   "ratios": [
+    1.27,
+    1.73,
+    1.57,
+    2.14,
+    1.71,
+    1.85,
+    1.14,
+    1.37,
+    1.72,
+    1.97,
+    1.54,
+    2.74
+   ],
+   "before": {
+    "draws": 56,
+    "triangles": 57444,
+    "ms": 494,
+    "fastestMs": 392
+   },
+   "after": {
+    "draws": 85,
+    "triangles": 113504,
+    "ms": 799,
+    "fastestMs": 675
+   },
+   "medianRatio": 1.71
+  },
+  {
+   "view": "desktop/day/2",
+   "ratios": [
+    2.17,
+    1.51,
+    1.38,
+    1.7,
+    1.61,
+    2.35,
+    1.67,
+    1.38,
+    1.77,
+    1.82,
+    1.69,
+    1.89
+   ],
+   "before": {
+    "draws": 131,
+    "triangles": 67668,
+    "ms": 460,
+    "fastestMs": 371
+   },
+   "after": {
+    "draws": 158,
+    "triangles": 120772,
+    "ms": 722,
+    "fastestMs": 678
+   },
+   "medianRatio": 1.69
+  },
+  {
+   "view": "desktop/day/3",
+   "ratios": [
+    1.44,
+    1.1,
+    1.4,
+    1.43,
+    1.51,
+    1.08,
+    1.04,
+    1.65,
+    1.75,
+    1.3,
+    1.07,
+    1.76
+   ],
+   "before": {
+    "draws": 122,
+    "triangles": 59984,
+    "ms": 498,
+    "fastestMs": 424
+   },
+   "after": {
+    "draws": 147,
+    "triangles": 96972,
+    "ms": 733,
+    "fastestMs": 637
+   },
+   "medianRatio": 1.4
+  },
+  {
+   "view": "desktop/night/0",
+   "ratios": [
+    2.58,
+    0.88,
+    1.59,
+    1.3,
+    1.63,
+    1.6,
+    1.78,
+    2.08,
+    1.51,
+    1.96,
+    1.39,
+    1.76
+   ],
+   "before": {
+    "draws": 68,
+    "triangles": 68183,
+    "ms": 602,
+    "fastestMs": 522
+   },
+   "after": {
+    "draws": 96,
+    "triangles": 122583,
+    "ms": 1059,
+    "fastestMs": 892
+   },
+   "medianRatio": 1.6
+  },
+  {
+   "view": "desktop/night/1",
+   "ratios": [
+    1.11,
+    2.38,
+    1.95,
+    1.51,
+    2.32,
+    1.61,
+    1.35,
+    1.44,
+    1.19,
+    1.94,
+    1.76,
+    1.99
+   ],
+   "before": {
+    "draws": 57,
+    "triangles": 57744,
+    "ms": 531,
+    "fastestMs": 452
+   },
+   "after": {
+    "draws": 86,
+    "triangles": 113804,
+    "ms": 877,
+    "fastestMs": 726
+   },
+   "medianRatio": 1.61
+  },
+  {
+   "view": "desktop/night/2",
+   "ratios": [
+    1.03,
+    1.17,
+    1.49,
+    1.89,
+    1.66,
+    1.58,
+    1.5,
+    1.83,
+    1.95,
+    1.71,
+    1.74,
+    1.56
+   ],
+   "before": {
+    "draws": 132,
+    "triangles": 67964,
+    "ms": 541,
+    "fastestMs": 453
+   },
+   "after": {
+    "draws": 159,
+    "triangles": 121068,
+    "ms": 869,
+    "fastestMs": 739
+   },
+   "medianRatio": 1.58
+  },
+  {
+   "view": "desktop/night/3",
+   "ratios": [
+    1.6,
+    1.36,
+    1.84,
+    1.54,
+    1.16,
+    1.61,
+    1.47,
+    1.93,
+    1.59,
+    0.94,
+    1.87,
+    1.61
+   ],
+   "before": {
+    "draws": 123,
+    "triangles": 60164,
+    "ms": 520,
+    "fastestMs": 476
+   },
+   "after": {
+    "draws": 148,
+    "triangles": 97152,
+    "ms": 832,
+    "fastestMs": 717
+   },
+   "medianRatio": 1.59
+  },
+  {
+   "view": "phone/day/0",
+   "ratios": [
+    0.52,
+    1.35,
+    1.76,
+    1.25,
+    1.07,
+    1.84,
+    1.6,
+    1.35,
+    1.26,
+    0.85,
+    1.39,
+    1.36
+   ],
+   "before": {
+    "draws": 82,
+    "triangles": 36032,
+    "ms": 232,
+    "fastestMs": 141
+   },
+   "after": {
+    "draws": 105,
+    "triangles": 67056,
+    "ms": 273,
+    "fastestMs": 198
+   },
+   "medianRatio": 1.35
+  },
+  {
+   "view": "phone/day/1",
+   "ratios": [
+    1.48,
+    2.1,
+    0.9,
+    1.67,
+    1.99,
+    0.81,
+    1.32,
+    1.82,
+    1.64,
+    1.41,
+    2.44,
+    1.5
+   ],
+   "before": {
+    "draws": 27,
+    "triangles": 47353,
+    "ms": 159,
+    "fastestMs": 140
+   },
+   "after": {
+    "draws": 52,
+    "triangles": 77925,
+    "ms": 247,
+    "fastestMs": 213
+   },
+   "medianRatio": 1.5
+  },
+  {
+   "view": "phone/day/2",
+   "ratios": [
+    1.02,
+    0.96,
+    0.65,
+    1.03,
+    1.38,
+    1.18,
+    0.73,
+    1.13,
+    1.62,
+    1.24,
+    1.8,
+    1.75
+   ],
+   "before": {
+    "draws": 109,
+    "triangles": 59943,
+    "ms": 291,
+    "fastestMs": 183
+   },
+   "after": {
+    "draws": 132,
+    "triangles": 87723,
+    "ms": 321,
+    "fastestMs": 238
+   },
+   "medianRatio": 1.13
+  },
+  {
+   "view": "phone/day/3",
+   "ratios": [
+    1.16,
+    1.11,
+    0.95,
+    1.3,
+    1.04,
+    1.32,
+    1.07,
+    0.92,
+    1.12,
+    1.53,
+    1.32,
+    1.04
+   ],
+   "before": {
+    "draws": 101,
+    "triangles": 52271,
+    "ms": 239,
+    "fastestMs": 211
+   },
+   "after": {
+    "draws": 118,
+    "triangles": 69119,
+    "ms": 279,
+    "fastestMs": 236
+   },
+   "medianRatio": 1.11
+  },
+  {
+   "view": "phone/night/0",
+   "ratios": [
+    0.78,
+    1.35,
+    1.18,
+    1.51,
+    1.42,
+    1.88,
+    1.77,
+    1.51,
+    1.01,
+    2.13,
+    1.25,
+    1.3
+   ],
+   "before": {
+    "draws": 83,
+    "triangles": 36136,
+    "ms": 230,
+    "fastestMs": 184
+   },
+   "after": {
+    "draws": 106,
+    "triangles": 67160,
+    "ms": 319,
+    "fastestMs": 230
+   },
+   "medianRatio": 1.35
+  },
+  {
+   "view": "phone/night/1",
+   "ratios": [
+    1.74,
+    1.21,
+    1.47,
+    1.73,
+    2.33,
+    1.63,
+    1.42,
+    1.45,
+    2.07,
+    1.87,
+    1.34,
+    1.57
+   ],
+   "before": {
+    "draws": 28,
+    "triangles": 47653,
+    "ms": 157,
+    "fastestMs": 153
+   },
+   "after": {
+    "draws": 53,
+    "triangles": 78225,
+    "ms": 270,
+    "fastestMs": 207
+   },
+   "medianRatio": 1.57
+  },
+  {
+   "view": "phone/night/2",
+   "ratios": [
+    1.72,
+    1.48,
+    1.23,
+    1.3,
+    1.15,
+    1.48,
+    2.05,
+    0.97,
+    1.17,
+    1.26,
+    1.77,
+    0.98
+   ],
+   "before": {
+    "draws": 110,
+    "triangles": 60239,
+    "ms": 221,
+    "fastestMs": 187
+   },
+   "after": {
+    "draws": 133,
+    "triangles": 88019,
+    "ms": 297,
+    "fastestMs": 259
+   },
+   "medianRatio": 1.26
+  },
+  {
+   "view": "phone/night/3",
+   "ratios": [
+    1.33,
+    1.2,
+    1.16,
+    1.16,
+    0.78,
+    0.84,
+    1.21,
+    1.47,
+    0.81,
+    1.05,
+    1.22,
+    1.43
+   ],
+   "before": {
+    "draws": 102,
+    "triangles": 52451,
+    "ms": 339,
+    "fastestMs": 247
+   },
+   "after": {
+    "draws": 119,
+    "triangles": 69299,
+    "ms": 379,
+    "fastestMs": 302
+   },
+   "medianRatio": 1.16
+  }
+ ],
+ "scripted": [
+  {
+   "device": "desktop",
+   "sky": "day",
+   "mission": 0,
+   "steps": 260,
+   "different": 0,
+   "endAt": 66.7,
+   "phase": "play",
+   "randomNumbers": 3463
+  },
+  {
+   "device": "desktop",
+   "sky": "day",
+   "mission": 1,
+   "steps": 260,
+   "different": 0,
+   "endAt": 91.5,
+   "phase": "fight",
+   "randomNumbers": 6378
+  },
+  {
+   "device": "desktop",
+   "sky": "day",
+   "mission": 2,
+   "steps": 260,
+   "different": 0,
+   "endAt": 161,
+   "phase": "play",
+   "randomNumbers": 4837
+  },
+  {
+   "device": "desktop",
+   "sky": "day",
+   "mission": 3,
+   "steps": 260,
+   "different": 0,
+   "endAt": 103.1,
+   "phase": "play",
+   "randomNumbers": 5709
+  },
+  {
+   "device": "desktop",
+   "sky": "day",
+   "mission": 4,
+   "steps": 260,
+   "different": 0,
+   "endAt": 144,
+   "phase": "play",
+   "randomNumbers": 3158
+  },
+  {
+   "device": "desktop",
+   "sky": "day",
+   "mission": 5,
+   "steps": 260,
+   "different": 0,
+   "endAt": 210.1,
+   "phase": "play",
+   "randomNumbers": 9788
+  },
+  {
+   "device": "desktop",
+   "sky": "night",
+   "mission": 0,
+   "steps": 260,
+   "different": 0,
+   "endAt": 66.7,
+   "phase": "play",
+   "randomNumbers": 3463
+  },
+  {
+   "device": "desktop",
+   "sky": "night",
+   "mission": 1,
+   "steps": 260,
+   "different": 0,
+   "endAt": 91.5,
+   "phase": "fight",
+   "randomNumbers": 6378
+  },
+  {
+   "device": "desktop",
+   "sky": "night",
+   "mission": 2,
+   "steps": 260,
+   "different": 0,
+   "endAt": 161,
+   "phase": "play",
+   "randomNumbers": 4837
+  },
+  {
+   "device": "desktop",
+   "sky": "night",
+   "mission": 3,
+   "steps": 260,
+   "different": 0,
+   "endAt": 103.1,
+   "phase": "play",
+   "randomNumbers": 5709
+  },
+  {
+   "device": "desktop",
+   "sky": "night",
+   "mission": 4,
+   "steps": 260,
+   "different": 0,
+   "endAt": 144,
+   "phase": "play",
+   "randomNumbers": 3158
+  },
+  {
+   "device": "desktop",
+   "sky": "night",
+   "mission": 5,
+   "steps": 260,
+   "different": 0,
+   "endAt": 210.1,
+   "phase": "play",
+   "randomNumbers": 9788
+  },
+  {
+   "device": "phone",
+   "sky": "day",
+   "mission": 0,
+   "steps": 260,
+   "different": 0,
+   "endAt": 66.7,
+   "phase": "play",
+   "randomNumbers": 3463
+  },
+  {
+   "device": "phone",
+   "sky": "day",
+   "mission": 1,
+   "steps": 260,
+   "different": 0,
+   "endAt": 91.5,
+   "phase": "fight",
+   "randomNumbers": 6378
+  },
+  {
+   "device": "phone",
+   "sky": "day",
+   "mission": 2,
+   "steps": 260,
+   "different": 0,
+   "endAt": 161,
+   "phase": "play",
+   "randomNumbers": 4837
+  },
+  {
+   "device": "phone",
+   "sky": "day",
+   "mission": 3,
+   "steps": 260,
+   "different": 0,
+   "endAt": 103.1,
+   "phase": "play",
+   "randomNumbers": 5709
+  },
+  {
+   "device": "phone",
+   "sky": "day",
+   "mission": 4,
+   "steps": 260,
+   "different": 0,
+   "endAt": 144,
+   "phase": "play",
+   "randomNumbers": 3158
+  },
+  {
+   "device": "phone",
+   "sky": "day",
+   "mission": 5,
+   "steps": 260,
+   "different": 0,
+   "endAt": 210.1,
+   "phase": "play",
+   "randomNumbers": 9788
+  },
+  {
+   "device": "phone",
+   "sky": "night",
+   "mission": 0,
+   "steps": 260,
+   "different": 0,
+   "endAt": 66.7,
+   "phase": "play",
+   "randomNumbers": 3463
+  },
+  {
+   "device": "phone",
+   "sky": "night",
+   "mission": 1,
+   "steps": 260,
+   "different": 0,
+   "endAt": 91.5,
+   "phase": "fight",
+   "randomNumbers": 6378
+  },
+  {
+   "device": "phone",
+   "sky": "night",
+   "mission": 2,
+   "steps": 260,
+   "different": 0,
+   "endAt": 161,
+   "phase": "play",
+   "randomNumbers": 4837
+  },
+  {
+   "device": "phone",
+   "sky": "night",
+   "mission": 3,
+   "steps": 260,
+   "different": 0,
+   "endAt": 103.1,
+   "phase": "play",
+   "randomNumbers": 5709
+  },
+  {
+   "device": "phone",
+   "sky": "night",
+   "mission": 4,
+   "steps": 260,
+   "different": 0,
+   "endAt": 144,
+   "phase": "play",
+   "randomNumbers": 3158
+  },
+  {
+   "device": "phone",
+   "sky": "night",
+   "mission": 5,
+   "steps": 260,
+   "different": 0,
+   "endAt": 210.1,
+   "phase": "play",
+   "randomNumbers": 9788
+  }
+ ]
+}
