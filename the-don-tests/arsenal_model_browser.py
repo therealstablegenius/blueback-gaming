@@ -18,8 +18,8 @@ with sync_playwright() as p:
         page.locator('#utility-select').select_option('iris')
         page.locator('#equipment-toggle').click()
         model_ids=page.locator('#equipment-catalog [data-preview]').evaluate_all("(nodes)=>nodes.map(n=>n.dataset.preview)")
-        assert len(model_ids)==38
-        checked=model_ids if label=='desktop' else ['iris','glyph','supply','cairn','wren','zephyr','silt','mosaic','deepwatch','spark','shieldkart','puffer']
+        assert len(model_ids)==43
+        checked=model_ids if label=='desktop' else ['iris','glyph','supply','cairn','wren','zephyr','silt','mosaic','deepwatch','spark','shieldkart','puffer','veil-vest','dune-mask','medsling','float','relay-tower']
         for id in checked:
             if os.getenv('THE_DON_MODEL_ID') not in (None,id):continue
             page.locator('[data-preview='+id+']').click()
@@ -28,7 +28,7 @@ with sync_playwright() as p:
             assert page.locator('#preview-canvas canvas').count()==1
             high=int(preview.get_attribute('data-triangles'));high_draws=int(preview.get_attribute('data-draws'))
             assert high>0 and high_draws>0
-            if SCREENSHOTS and id in ['iris','glyph','supply','cairn','wren','zephyr','silt','mosaic','deepwatch','spark','shieldkart','puffer']:
+            if SCREENSHOTS and id in ['iris','glyph','supply','cairn','wren','zephyr','silt','mosaic','deepwatch','spark','shieldkart','puffer','veil-vest','dune-mask','medsling','float','relay-tower']:
                 Path(SCREENSHOTS).mkdir(parents=True,exist_ok=True)
                 page.locator('#asset-preview').screenshot(path=str(Path(SCREENSHOTS)/f'{label}-{id}.png'),timeout=30000)
             page.locator('#preview-turn').click()

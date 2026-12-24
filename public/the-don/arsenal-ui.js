@@ -57,7 +57,7 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
         link.href=vehicleOperationHref(item.id,role,episode);row.append(link);
       }
       if(item.ready==='vehicle'||MODEL_IDS.includes(item.id)){
-        if(item.ready==='concept')tag.textContent='3D prototype · not drivable';
+        if(item.ready==='concept')tag.textContent='3D prototype · inspection only';
         const b=document.createElement('button');b.type='button';b.textContent=item.ready==='vehicle'?'Inspect vehicle model':'Inspect 3D model';b.dataset.preview=item.id;b.addEventListener('click',()=>onPreview(item.id));row.append(b);
       }list.append(row);
     }

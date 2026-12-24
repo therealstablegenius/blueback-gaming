@@ -5,7 +5,9 @@ const palettes={
  iris:[0x3c5960,0x81e8ed],echo:[0x352b52,0xb58af2],whisper:[0x7d6b42,0xf2c46f],
  mender:[0xbfcfd0,0x78d3ad],harbor:[0x28575d,0x71e9e5],glimpse:[0x534840,0xffc974],
  glyph:[0xd5cbb2,0xffae69],supply:[0x39796e,0xe8cf88],lifeline:[0x3c5f4b,0x9be6aa],cairn:[0x5a665b,0xe1bc72],wren:[0x63766c,0x80e0c0],
- zephyr:[0x64737c,0x8dd9f1],silt:[0x536f72,0xffbd71],mosaic:[0x57605c,0x9be4ab]
+ zephyr:[0x64737c,0x8dd9f1],silt:[0x536f72,0xffbd71],mosaic:[0x57605c,0x9be4ab],
+ 'veil-vest':[0x34495a,0x8fd6d2],'dune-mask':[0xb59e7c,0x83dbe5],medsling:[0x2f7070,0xb7edda],
+ float:[0xf48b40,0xffe5a5],'relay-tower':[0x3a686b,0xb1e9d6]
 };
 export const MODEL_IDS=Object.freeze(Object.keys(palettes));
 const vehicleIds=new Set(['cairn','wren','zephyr','silt','mosaic']);
@@ -21,8 +23,14 @@ const shape=(g,m,points,depth,x=0,y=0,z=0)=>{
  const geo=new T.ExtrudeGeometry(s,{depth,bevelEnabled:false,steps:1});geo.rotateX(-Math.PI/2);geo.translate(0,-depth/2,0);
  return mesh(g,geo,m,x,y,z)
 };
+// Front-facing low-poly silhouette extrusion for original wearable equipment.
+function plate(g,m,points,depth,x=0,y=0,z=0){
+ const outline=new T.Shape();points.forEach(([px,py],i)=>i?outline.lineTo(px,py):outline.moveTo(px,py));outline.closePath();
+ const geo=new T.ExtrudeGeometry(outline,{depth,bevelEnabled:false,steps:1});geo.translate(0,0,-depth/2);
+ return mesh(g,geo,m,x,y,z);
+}
 function utility(id,high,m){
- const g=new T.Group(),n=high?20:8,{shell,dark,edge,light}=m;
+ const g=new T.Group(),n=high?20:8,{shell,dark,edge,light,glass}=m;
  if(id==='iris'){
    c(g,shell,.44,.6,.27,6,0,.27);c(g,edge,.34,.44,.14,6,0,.44);c(g,light,.055,.27,.29,3,0,.66);
    if(high){ring(g,dark,.41,.035,n,0,.39);for(let i=0;i<3;i++)b(g,edge,.1,.04,.21,Math.sin(i*2.094)*.41,.43,Math.cos(i*2.094)*.41,0,i*2.094)}
@@ -76,6 +84,71 @@ function utility(id,high,m){
      ring(seal,edge,.2,.028,n,0,.045);
      for(const x of [-.21,.21])b(g,light,.08,.025,.18,x,1.12);
    }
+ }else if(id==='veil-vest'){
+   // Civilian-relief vest display only: faceted slate shell, shoulder cutouts,
+   // contrasting soft panels and fictional status tabs. No armor specification.
+   const outline=[[-.46,.12],[-.54,.57],[-.38,1.08],[-.22,1.22],[-.13,.94],[.13,.94],[.22,1.22],[.38,1.08],[.54,.57],[.46,.12]];
+   plate(g,shell,outline,.13,0,0,.17);plate(g,dark,outline,.1,0,0,-.17);
+   for(const x of [-.34,.34]){
+     b(g,dark,.23,.2,.42,x,.49);b(g,shell,.15,.12,.4,x*.79,1.105,0,0,0,-x*.4);
+   }
+   plate(g,edge,[[-.35,.4],[-.43,.8],[-.22,.9],[.22,.9],[.43,.8],[.35,.4]],.045,0,0,.26);
+   plate(g,shell,[[-.30,.45],[-.36,.75],[-.18,.84],[.18,.84],[.36,.75],[.30,.45]],.055,0,0,.30);
+   b(g,light,.29,.055,.035,0,.76,.35);
+   if(high){for(const x of [-.2,.2]){b(g,dark,.32,.23,.09,x,.31,.28);b(g,edge,.28,.05,.1,x,.42,.29);b(g,shell,.11,.14,.035,x,.64,.345)}
+     for(const z of [-.23,.23])b(g,edge,.62,.035,.045,0,.17,z);}
+ }else if(id==='dune-mask'){
+   // Sand ceramic hood and uninterrupted blue optical face. It is a
+   // cosmetic environment-protection concept, not a respirator model.
+   const hood=new T.SphereGeometry(.53,high?20:10,high?12:6);
+   const body=mesh(g,hood,shell,0,.65,0);body.scale.set(.94,1.14,.88);
+   plate(g,dark,[[-.43,.79],[-.34,1.02],[.34,1.02],[.43,.79],[.34,.52],[-.34,.52]],.14,0,0,.38);
+   plate(g,glass,[[-.36,.8],[-.28,.96],[.28,.96],[.36,.8],[.27,.61],[-.27,.61]],.07,0,0,.48);
+   b(g,light,.42,.035,.04,0,.91,.53);
+   c(g,dark,.29,.21,.16,high?12:6,0,.14);
+   if(high){for(const x of [-.43,.43]){
+     c(g,edge,.11,.11,.055,12,x,.71,.02,0,0,Math.PI/2);
+     b(g,edge,.10,.14,.035,x*.78,.51,.455);
+   }b(g,shell,.56,.08,.11,0,.99,.37);}
+ }else if(id==='medsling'){
+   // Original padded rescue cradle with side grips and a luminous registration tab.
+   const deck=[[-.36,-.88],[-.43,-.6],[-.38,.82],[-.23,1.02],[.23,1.02],[.38,.82],[.43,-.6],[.36,-.88]];
+   shape(g,dark,deck,.12,0,.21);
+   shape(g,shell,[[-.28,-.73],[-.31,-.54],[-.29,.74],[-.18,.85],[.18,.85],[.29,.74],[.31,-.54],[.28,-.73]],.16,0,.34);
+   for(const x of [-.44,.44])b(g,edge,.085,.1,1.74,x,.27);
+   for(const z of [-.96,.96])b(g,edge,.5,.09,.1,0,.26,z);
+   b(g,light,.32,.025,.12,0,.435,-.52);
+   if(high){for(const x of [-.45,.45])for(const z of [-.52,.52])b(g,dark,.14,.12,.25,x,.32,z);
+     for(const z of [-.3,.08,.46])b(g,edge,.59,.035,.085,0,.435,z);}
+ }else if(id==='float'){
+   // Original orange petal flotation-game token. Its illuminated locator
+   // is decorative; it is not a physical flotation device design.
+   const center=new T.Group();g.add(center);
+   for(let i=0;i<4;i++){
+     const a=i*Math.PI/2,petal=mesh(center,new T.SphereGeometry(.33,high?14:8,high?8:4),shell,Math.cos(a)*.48,.3,Math.sin(a)*.48,0,-a);
+     petal.scale.set(1.32,.6,.9);
+     if(high)b(g,edge,.17,.035,.09,Math.cos(a)*.63,.51,Math.sin(a)*.63,0,-a);
+   }
+   ring(g,dark,.42,.085,high?16:8,0,.3);
+   c(g,edge,.14,.16,.09,high?12:6,0,.41);
+   const beacon=new T.Group();beacon.position.y=.5;g.add(beacon);g.userData.floatBeacon=beacon;
+   mesh(beacon,new T.OctahedronGeometry(.13,0),light,0,.13);
+   if(high)ring(beacon,edge,.18,.022,12,0,.02);
+ }else if(id==='relay-tower'){
+   // Fictional collapsible relief-network station. Rotating halo is visual
+   // flair, not a communications-system or signal construction diagram.
+   c(g,dark,.25,.43,.13,6,0,.1);c(g,shell,.29,.36,.29,6,0,.31);
+   for(let i=0;i<3;i++){
+     const a=i*Math.PI*2/3;
+     b(g,edge,.11,.11,.64,Math.sin(a)*.39,.14,Math.cos(a)*.39,0,a);
+   }
+   c(g,edge,.06,.11,.85,high?12:6,0,.84);
+   c(g,shell,.22,.16,.23,6,0,1.31);
+   const crown=new T.Group();crown.position.y=1.49;g.add(crown);g.userData.relayCrown=crown;
+   ring(crown,light,.27,.035,high?16:8);
+   b(crown,shell,.16,.13,.15,.2,.06,0);
+   if(high){for(let i=0;i<3;i++)b(crown,edge,.07,.065,.21,Math.sin(i*2.094)*.3,.045,Math.cos(i*2.094)*.3,0,i*2.094);
+     for(const x of [-.15,.15])b(g,light,.055,.15,.035,x,.31,.295);}
  }else if(id==='lifeline'){
    c(g,dark,.28,.43,.2,6,0,.13);c(g,shell,.22,.27,.54,n,0,.5);c(g,light,.26,.26,.28,n,0,.88);
    c(g,edge,.15,.29,.11,n,0,1.075);
@@ -112,7 +185,8 @@ function vehicle(id,high,m){
 export function createAssetModel(id){
  if(!MODEL_IDS.includes(id))return null;
  const [base,accent]=palettes[id];
- const materials={shell:std(base,.48,.46),dark:std(0x202a2d,.81,.15),edge:std(0xadb8b9,.35,.75),light:std(accent,.37,.24,{emissive:accent,emissiveIntensity:.65}),glass:std(0x426975,.18,.35)};
+ const soft=['veil-vest','medsling','float'].includes(id);
+ const materials={shell:std(base,soft?.76:.48,soft?.08:.46),dark:std(0x202a2d,.81,.15),edge:std(0xadb8b9,.35,.75),light:std(accent,.37,.24,{emissive:accent,emissiveIntensity:.65}),glass:std(0x426975,.18,.35)};
  const lod=new T.LOD(),build=high=>(vehicleIds.has(id)?vehicle:utility)(id,high,materials);
  const near=build(true),far=build(false);lod.addLevel(near,0);lod.addLevel(far,vehicleIds.has(id)?70:58,.15);
  lod.userData={id,materials,near,far};return lod;
@@ -122,6 +196,8 @@ export function animateAsset(model,time){
  for(const level of [model.userData.near,model.userData.far]){
    if(level.userData.rotor)level.userData.rotor.rotation.y=time*7;
    if(level.userData.glyphDial)level.userData.glyphDial.rotation.y=time*1.8;
+   if(level.userData.floatBeacon){level.userData.floatBeacon.position.y=.5+.035*Math.sin(time*3);level.userData.floatBeacon.rotation.y=time*1.2;}
+   if(level.userData.relayCrown)level.userData.relayCrown.rotation.y=time*1.4;
    if(level.userData.supplySeal){level.userData.supplySeal.position.y=1.145+.055*Math.sin(time*5);level.userData.supplySeal.rotation.y=time*2;}
  }
 }

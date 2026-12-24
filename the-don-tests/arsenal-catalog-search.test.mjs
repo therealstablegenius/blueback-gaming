@@ -60,6 +60,19 @@ test('catalog handlers equip, search, combine filters, release preview and prese
   assert.ok(control.hidden&&catalog.hidden);
   ui.setRole('don',9);catalogToggle.click();
   assert.equal(results.textContent,'58 of 58 equipment entries');assert.equal(visible().length,58);
+  const support=['veil-vest','dune-mask','medsling','float','relay-tower'];
+  assert.equal(rows.filter(r=>r.children.some(n=>n.dataset.preview)).length,43);
+  filter.value='concept';filter.dispatchEvent(new Event('change'));
+  for(const id of support){
+   const item=row(id);assert.ok(visible().includes(id),id);
+   assert.equal(item.dataset.readiness,'concept');
+   assert.ok(item.children.some(n=>n.textContent==='3D prototype · inspection only'),id);
+   assert.equal(equip(id),undefined,id);assert.equal(item.children.find(n=>n.dataset.vehicle),undefined,id);
+   const button=item.children.find(n=>n.dataset.preview===id);assert.ok(button,id);button.click();
+   assert.equal(opened.at(-1),id);
+  }
+  assert.equal(ui.selection('don'),'harbor');assert.equal(ui.selection('ally'),'mender');
+  opened.length=0;clear.click();
   search.value='deepwatch';search.dispatchEvent(new Event('input'));filter.value='vehicle';filter.dispatchEvent(new Event('change'));
   assert.deepEqual(visible(),['deepwatch']);
   assert.match(row('deepwatch').children.find(n=>n.dataset.vehicle).href,/role=don&episode=9$/);
