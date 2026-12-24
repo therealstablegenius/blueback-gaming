@@ -58,6 +58,7 @@ export function buildCharacterRig(don=false,civilian=false){
   const upperLip=ell(head,lip,0,-.131,.229,.073,.014,.018);
   const mouth=ell(jaw,dark,0,-.003,.021,.068,.004,.011);
   const lowerLip=ell(jaw,lip,0,-.013,.023,.073,.013,.017);
+  const corners=[-1,1].map(side=>ell(head,lip,side*.06,-.132,.225,.018,.009,.009));
   if(don){
     // Layered crown and original swept ridges, not a photographic texture.
     const crown=ell(head,hair,0,.255,-.041,.291,.14,.221,24);crown.rotation.z=-.08;
@@ -96,11 +97,26 @@ export function buildCharacterRig(don=false,civilian=false){
     block(tool,mat(0x343e40,.38,.65),0,0,.12,.16,.17,.46);
     block(tool,new T.MeshStandardMaterial({color:0x6bdde6,emissive:0x3baabb,emissiveIntensity:1}),0,0,.36,.08,.08,.06);
   }
-  root.userData={don,civilian,body,chest,head,eyes,brows,jaw,mouth,upperLip,lowerLip,legs,arms,phase:0,clock:0,pace:0,hurt:0,placed:false,lastX:0,lastZ:0};
+  root.userData={don,civilian,body,chest,head,eyes,brows,jaw,mouth,upperLip,lowerLip,corners,expression:{...MOODS.neutral},mood:'neutral',legs,arms,phase:0,clock:0,pace:0,hurt:0,placed:false,lastX:0,lastZ:0};
   return root;
 }
+// Authored silent expressions for fictional dialogue, not voice imitation or measured lip-sync.
+const MOODS=Object.freeze({
+  neutral:Object.freeze({brow:0,tilt:0,eye:0,lip:0,corner:0}),
+  warm:Object.freeze({brow:.011,tilt:-.05,eye:-.08,lip:.18,corner:.014}),
+  concern:Object.freeze({brow:.022,tilt:-.24,eye:.09,lip:-.12,corner:-.009}),
+  resolve:Object.freeze({brow:-.013,tilt:.13,eye:-.16,lip:-.08,corner:0}),
+  attention:Object.freeze({brow:.017,tilt:-.08,eye:.10,lip:0,corner:.003})
+});
+export function dialogueMood(context){
+  if(['humor','humor-callback','trust','progress','ready'].includes(context))return 'warm';
+  if(['wounded','injured','distant','low'].includes(context))return 'concern';
+  if(['spirit','chapter','opening'].includes(context))return 'resolve';
+  if(['checkin','memory'].includes(context))return 'attention';
+  return 'neutral';
+}
 const smooth=(a,b,dt,rate)=>a+(b-a)*(1-Math.exp(-Math.max(0,dt)*rate));
-export function updateCharacterRig(root,p,dt,instant=false,checkIn=null){
+export function updateCharacterRig(root,p,dt,instant=false,checkIn=null,dialogueContext=null){
   const u=root.userData;
   dt=Number.isFinite(dt)?Math.max(0,Math.min(.08,dt)):0;
   const speed=u.placed&&dt>0?Math.hypot(p.x-u.lastX,p.z-u.lastZ)/dt:0;
@@ -112,6 +128,11 @@ export function updateCharacterRig(root,p,dt,instant=false,checkIn=null){
   u.pace=instant?0:smooth(u.pace,Math.min(1,speed/7),dt,10);
   u.hurt=instant?0:smooth(u.hurt,p.hp<35?1:0,dt,7);
   u.checkIn=!!checkIn;
+  // Physical injury has priority over a conversational expression; only the speaking
+  // actor receives a dialogue context. Blend targets without touching simulation state.
+  u.mood=p.hp<35?'concern':dialogueMood(dialogueContext);
+  const faceTarget=MOODS[u.mood],face=u.expression;
+  for(const k of Object.keys(face))face[k]=instant?faceTarget[k]:smooth(face[k],faceTarget[k],dt,9);
   const anticipate=checkIn?Math.max(-.52,Math.min(.52,delta))*(1-u.pace):0;
   const nodProgress=checkIn?Math.max(0,Math.min(1,(checkIn.elapsed-.25)/.65)):0;
   const nod=Math.sin(Math.PI*nodProgress)*.18*(1-u.pace);
@@ -133,15 +154,20 @@ export function updateCharacterRig(root,p,dt,instant=false,checkIn=null){
     arm.shoulder.rotation.z=(i?1:-1)*(.09+.04*step);
     arm.elbow.rotation.x=-.16-Math.max(0,wave)*.37*step;
     arm.wrist.rotation.x=.07*Math.sin(u.phase+i*Math.PI)*step;
-    u.eyes[i].opening.scale.y=Math.max(.045,1-blink*.96-u.hurt*.22);
+    u.eyes[i].opening.scale.y=Math.max(.045,(1+face.eye-u.hurt*.22)*(1-blink*.96));
     u.eyes[i].lid.position.y=.023-blink*.017;
-    u.brows[i].rotation.z=(i?1:-1)*(.085+.18*u.hurt);
+    u.brows[i].position.y=.16+face.brow;
+    u.brows[i].rotation.z=(i?1:-1)*(.085+.18*u.hurt+face.tilt);
+    u.corners[i].position.y=-.132+face.corner;
+    u.corners[i].position.x=(i?1:-1)*.06*(1+face.lip);
   }
   // Silent facial expression only. No fabricated voice or pretend phoneme synchronization.
   u.jaw.rotation.x=.027*u.hurt;u.mouth.scale.y=.004*(1+.8*u.hurt);
+  u.upperLip.scale.x=.073*(1+face.lip);u.lowerLip.scale.x=.073*(1+face.lip);
+  u.mouth.scale.x=.068*(1+face.lip);
   return root;
 }
 export function rigSnapshot(root){
   const u=root.userData;
-  return {don:u.don,pace:+u.pace.toFixed(3),heading:+root.rotation.y.toFixed(3),hips:u.legs.map(l=>+l.hip.rotation.x.toFixed(3)),knees:u.legs.map(l=>+l.knee.rotation.x.toFixed(3)),elbows:u.arms.map(a=>+a.elbow.rotation.x.toFixed(3)),blink:+u.eyes[0].opening.scale.y.toFixed(3),hurt:+u.hurt.toFixed(3),checkIn:!!u.checkIn,headPitch:+u.head.rotation.x.toFixed(3)};
+  return {don:u.don,pace:+u.pace.toFixed(3),heading:+root.rotation.y.toFixed(3),hips:u.legs.map(l=>+l.hip.rotation.x.toFixed(3)),knees:u.legs.map(l=>+l.knee.rotation.x.toFixed(3)),elbows:u.arms.map(a=>+a.elbow.rotation.x.toFixed(3)),blink:+u.eyes[0].opening.scale.y.toFixed(3),hurt:+u.hurt.toFixed(3),checkIn:!!u.checkIn,mood:u.mood,expression:{browY:+u.brows[0].position.y.toFixed(4),browTilt:+u.brows[0].rotation.z.toFixed(4),mouthWidth:+u.upperLip.scale.x.toFixed(4),cornerY:+u.corners[0].position.y.toFixed(4)},headPitch:+u.head.rotation.x.toFixed(3)};
 }

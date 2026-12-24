@@ -7,7 +7,7 @@ if(!existsSync(new URL('../public/casino-floor/three.module.js',import.meta.url)
  const pinned=import.meta.resolve('three');
  registerHooks({resolve(specifier,context,next){if(specifier==='../casino-floor/three.module.js'&&context.parentURL?.endsWith('/the-don/character-rig.js'))return {url:pinned,shortCircuit:true};return next(specifier,context)}});
 }
-const {buildCharacterRig,updateCharacterRig,rigSnapshot}=await import('../public/the-don/character-rig.js');
+const {buildCharacterRig,updateCharacterRig,rigSnapshot,dialogueMood}=await import('../public/the-don/character-rig.js');
 const p={x:0,z:0,heading:Math.PI,hp:100};
 test('original Don and partner share independent articulated pivots and PBR surfaces',()=>{
  for(const don of [false,true]){
@@ -61,5 +61,36 @@ test('check-in blends toward the listener, nods, and returns to idle in both rol
   for(let i=0;i<30;i++)updateCharacterRig(rig,actor,.02);
   assert.equal(rigSnapshot(rig).checkIn,false);
   assert.ok(Math.abs(rig.rotation.y)<.01);
+ }
+});
+
+test('every fictional dialogue context has a defined silent facial pose',()=>{
+ const profiles={neutral:[null,'unrecognized'],warm:['humor','humor-callback','trust','progress','ready'],concern:['wounded','injured','distant','low'],resolve:['spirit','chapter','opening'],attention:['checkin','memory']};
+ for(const [mood,contexts] of Object.entries(profiles))for(const context of contexts)assert.equal(dialogueMood(context),mood);
+});
+test('both role rigs blend actual facial transforms, injury overrides warmth, and neutral returns',()=>{
+ for(const don of [false,true]){
+  const rig=buildCharacterRig(don), listener=buildCharacterRig(!don);
+  const actor=Object.freeze({...p,heading:0});
+  updateCharacterRig(rig,actor,.02,true);
+  const neutral=rigSnapshot(rig).expression;
+  updateCharacterRig(listener,actor,.02,true);
+  updateCharacterRig(rig,actor,.02,false,null,'humor');
+  const first=rigSnapshot(rig).expression;
+  assert.ok(first.mouthWidth>neutral.mouthWidth&&first.mouthWidth<.08);
+  for(let i=0;i<50;i++)updateCharacterRig(rig,actor,.02,false,null,'humor');
+  const happy=rigSnapshot(rig);
+  assert.equal(happy.mood,'warm');
+  assert.ok(happy.expression.mouthWidth>.085&&happy.expression.cornerY>-.12);
+  assert.deepEqual(rigSnapshot(listener).expression,neutral);
+  for(let i=0;i<60;i++)updateCharacterRig(rig,{...actor,hp:20},.02,false,null,'humor');
+  const injured=rigSnapshot(rig);
+  assert.equal(injured.mood,'concern');assert.ok(injured.expression.mouthWidth<.065&&injured.expression.browY>.18);
+  for(let i=0;i<60;i++)updateCharacterRig(rig,actor,.02,false,null,'spirit');
+  const resolve=rigSnapshot(rig);
+  assert.equal(resolve.mood,'resolve');assert.ok(resolve.expression.browY<.15);
+  for(let i=0;i<80;i++)updateCharacterRig(rig,actor,.02);
+  assert.equal(rigSnapshot(rig).mood,'neutral');assert.deepEqual(rigSnapshot(rig).expression,neutral);
+  assert.deepEqual(actor,{...p,heading:0});
  }
 });

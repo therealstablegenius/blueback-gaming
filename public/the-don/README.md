@@ -79,5 +79,23 @@ Thirty original lines include a purpose reflection for every chapter in each rol
 
 Verification: 26/26 Node test groups (including all nine chapter outcomes, both role voices, recovery and rotation, legacy saves and state bounds), four JavaScript syntax checks and Python smoke-harness compilation passed. All 4/4 Chromium 158 software-WebGL cases passed on desktop (1366×768) and touch-emulated mobile (390×844), with zero uncaught page errors. Each case launched episode one, exercised a reflection in an isolated browser-module fixture and then loaded episode two from a seeded local save. The actual restored HUD displayed conviction 82, courage 78, hope 83 and Resolute in every case. Existing movement, camera and gesture tests passed as well. Full live campaign completion, the rendered result panel through normal mission completion, physical hardware and audio remain to be verified.
 
+## Contextual silent facial performance — 2026-12-23
+
+The previous rig used the same brow and lip transforms for every healthy companion dialogue context. It now blends four authored conversational expressions (warmth, concern, resolve and attention) back to neutral, using eyebrow position/tilt, eye aperture, lip width and two independent lip-corner controls. The speaking companion alone receives the current fictional caption context in either role; injury takes precedence. Mission/system captions, caption expiry and panel changes clear the context. No speech, voice likeness, historical quotation playback, or lip-sync is implied. This is original procedural art on the existing rig, not a scan or a new photorealistic likeness.
+
+Measured on the previous and updated Don rig after 70 updates at 20 ms (actual geometry transforms in arena units, not facial recognition or subjective fidelity):
+
+| Caption context | Prior brow Y | New brow Y | Prior lip half-width | New lip half-width |
+|---|---:|---:|---:|---:|
+| Opening | .1600 | .1470 | .0730 | .0672 |
+| Check-in | .1600 | .1770 | .0730 | .0730 |
+| Humor | .1600 | .1710 | .0730 | .0861 |
+| Low morale | .1600 | .1820 | .0730 | .0642 |
+| Neutral | .1600 | .1600 | .0730 | .0730 |
+
+Verification: 28/28 isolated Node groups passed (26 pre-existing plus context coverage and blended geometry/injury/neutral regression), three JavaScript syntax checks and Python harness compile passed. Focused live-page Chromium 158.0.8127.0 software-WebGL assertions passed for all four desktop (1366×768) and touch-emulated portrait mobile (390×844) role combinations across attempts, with no uncaught page errors in the successful cases. Used low-quality rendering and the pinned Three.js r170/shared input fixture. Each case launched Episode 1, verified the speaker-only opening pose and neutral player, used keyboard E or the touch interaction, measured the attention pose, then paused/resumed and measured the return to neutral. In these checks the opening brow reached .1514–.1526, check-in .1682–.1689, and neutral .1607–.1609. Mobile-as-Don passed before a harness-only teardown/init-script hardening; later reruns were interrupted by browser target closures. The longer existing browser suite was attempted but did not complete because Chromium targets closed/crashed; the existing harness is unchanged. Physical GPUs, real phone/controller hardware, all nine full playthroughs and recorded speech/lip-sync remain unverified.
+
+To reproduce a focused role/viewport run against a locally served build: set THE_DON_BASE_URL, THE_DON_VIEWPORT (desktop or mobile), THE_DON_MODE (ally or don), and CHROMIUM_EXECUTABLE as needed, then run `python the-don-tests/expression_browser.py`. THE_DON_CONSTRAINED_BROWSER=1 selects optional software-renderer launch flags for constrained test hosts. No changes to scoring, mission state, controls, character memory, geographic data, other games, or deployment.
+
 ## Credits and boundaries
 Original Howard Rice Media / Blueback Gaming story and implementation. See campaign.js for factual biographical source links and separately labeled fictional dialogue. The titular public figure is not represented as actually having served in this fictional conflict. Enemies are machines in imaginary arenas. Existing games, backend and payment systems remain untouched.

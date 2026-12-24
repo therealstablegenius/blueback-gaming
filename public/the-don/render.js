@@ -32,7 +32,7 @@ export class WorldRenderer{
  for(let i=0;i<18;i++){let x=(i%2?1:-1)*(29+r()*9),z=-30+r()*60;if(ep.theme==='dunes'||ep.theme==='mountain'||ep.theme==='canyon')rocks(this.world,x,z,1.2+r()*1.6,1.6+r()*2.6);else if(i%3===0)palm(this.world,x,z,r);else crate(this.world,x,z,mat(0x776d53))}
  const ring=new T.Mesh(new T.RingGeometry(4.5,5,48),new T.MeshBasicMaterial({color:0x6ae8f4,side:T.DoubleSide,transparent:true,opacity:.9}));ring.rotation.x=-Math.PI/2;ring.position.set(EXIT.x,.08,EXIT.z);this.world.add(ring);this.exitRing=ring;
  const gate=new T.Group();gate.position.set(EXIT.x,0,EXIT.z);gate.add(box(.4,4,.4,mat(0x4c6161),-4,2,0),box(.4,4,.4,mat(0x4c6161),4,2,0),box(8.4,.35,.45,mat(0x4c6161),0,4,0),box(3.7,.23,.5,new T.MeshStandardMaterial({color:0x64daea,emissive:0x64daea,emissiveIntensity:.85}),0,3.7,0));this.world.add(gate);
- this.checkIn=null;
+ this.checkIn=null;this.dialogueContext=null;
  this.player=buildCharacterRig(s.mode==='don');this.ally=buildCharacterRig(s.mode==='ally');this.world.add(this.player,this.ally);
  const beacon=new T.Group();beacon.add(cylinder(.6,1.0,.7,mat(0x455b59),0,.35,0),cylinder(.12,.16,4,mat(0x6f857d),0,2,0),sphere(.4,new T.MeshStandardMaterial({color:0x7be6ad,emissive:0x53ad84,emissiveIntensity:1.8}),0,4.1,0));beacon.position.set(0,0,4);beacon.visible=ep.mode==='defend';this.world.add(beacon);this.beacon=beacon;
  this.shieldMesh=mesh(new T.SphereGeometry(1.95,20,16),new T.MeshBasicMaterial({color:0x79d7f2,transparent:true,opacity:.2,wireframe:true,depthWrite:false}));this.shieldMesh.visible=false;this.world.add(this.shieldMesh);
@@ -40,6 +40,7 @@ export class WorldRenderer{
  }
  marker(kind){const g=new T.Group();if(kind==='data'){g.add(box(.95,.65,.75,mat(0x485651),0,.39,0),box(.62,.18,.6,new T.MeshStandardMaterial({color:0xf0ce75,emissive:0xbf8c30,emissiveIntensity:1}),0,.78,0))}else g.add(buildCharacterRig(false,true));const ring=new T.Mesh(new T.RingGeometry(1.2,1.35,30),new T.MeshBasicMaterial({color:0xf4d17d,side:T.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.position.y=.03;g.add(ring);return g}
  position(o,p,dt,instant=false){updateCharacterRig(o,p,dt,instant)}
+ setDialogueContext(context){this.dialogueContext=context||null}
  beginCheckIn(s){
   this.checkIn={time:s.time,player:{x:s.player.x,z:s.player.z}};
  }
@@ -101,7 +102,7 @@ export class WorldRenderer{
  update(s,dt,instant=false){
  this.lastGameplayState=s;
  this.position(this.player,s.player,dt,instant);
- updateCharacterRig(this.ally,s.ally,dt,instant,this.checkInPose(s));
+ updateCharacterRig(this.ally,s.ally,dt,instant,this.checkInPose(s),this.dialogueContext);
  this.ally.visible=s.ally.hp>0;let used=new Set();for(const d of s.drones){if(d.hp<=0)continue;const o=this.entity(d.id,'drone');o.position.set(d.x,.15*Math.sin(s.time*3+d.z),d.z);o.rotation.y=d.heading||0;used.add(d.id)}
  if(s.boss?.hp>0){const o=this.entity('boss','boss');o.position.set(s.boss.x,0,s.boss.z);o.rotation.y=Math.atan2(s.player.x-s.boss.x,s.player.z-s.boss.z);used.add('boss')}
  for(const ob of s.objects){if(ob.state==='secured')continue;const o=this.entity(ob.id,ob.kind);o.position.set(ob.x,0,ob.z);if(ob.kind==='data')o.rotation.y=s.time*.8;used.add(ob.id)}
