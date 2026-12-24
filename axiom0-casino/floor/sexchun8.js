@@ -1,5 +1,5 @@
 /**
- * SEXCHUN 8 RADIO · MANDINGO WAVE — one station on every game, day and night.
+ * MANDINGO WAVE RADIO · DJ SEXCHUN8 — one station on every game, day and night.
  * There is no stream and no server: the clock is the station. Every four minutes is a slot, and the slot number decides the song, the
  * order and what Sexchun 8 says, so everybody everywhere hears the same thing at the same moment. Songs are the official uploads in
  * bb-music.js, in YouTube's own player, in view. When a song ends early or its owner won't allow it here, an original beat made in the
@@ -124,7 +124,7 @@ export class Station {
   /** The game's own recorded voices come first: turn down while one is talking. */
   duck() { const p = HTMLMediaElement.prototype, was = p.play, me = this; if (p.bbDuck) return; p.bbDuck = true; const busy = new Set(); p.play = function () { if (!this.dataset.station && !this.muted && !this.loop && /-voice\/|\/voice\//.test(this.currentSrc || this.src)) { busy.add(this); me.ducked = true; me.level(); const end = () => { busy.delete(this); if (!busy.size) { me.ducked = false; me.level(); } }; for (const k of ['ended', 'pause', 'error']) this.addEventListener(k, end, { once: true }); } return was.apply(this, arguments); }; }
   frameUp() {
-    if (this.frame) return; const f = this.frame = document.createElement('iframe'); f.title = 'YouTube player: Sexchun 8 Radio'; f.allow = 'autoplay; encrypted-media'; f.referrerPolicy = 'strict-origin-when-cross-origin'; f.width = 200; f.height = 200; this.queue = []; this.ready = false;
+    if (this.frame) return; const f = this.frame = document.createElement('iframe'); f.title = 'YouTube player: Mandingo Wave Radio'; f.allow = 'autoplay; encrypted-media'; f.referrerPolicy = 'strict-origin-when-cross-origin'; f.width = 200; f.height = 200; this.queue = []; this.ready = false;
     f.src = `${YT}/embed/${this.air.song.id}?autoplay=0&playsinline=1&enablejsapi=1&controls=1&rel=0&origin=${encodeURIComponent(location.origin)}`; const hi = () => f.contentWindow?.postMessage(JSON.stringify({ event: 'listening', id: 'sexchun8', channel: 'widget' }), YT);
     f.addEventListener('load', () => { clearInterval(this.hello); hi(); this.hello = setInterval(() => (this.ready ? clearInterval(this.hello) : hi()), 250); }); this.screen.append(f); setTimeout(() => { if (!this.ready) { this.youtube = false; if (this.live) this.fillGap(); } }, 12000);
   }
@@ -231,11 +231,11 @@ export class Station {
       const el = (tag, text) => { const n = document.createElement(tag); if (text) n.textContent = text; return n; };
       const dialog = this.artistDialog = el('dialog');
       dialog.className = 'sx8-artists-dialog';
-      dialog.setAttribute('aria-label', 'Sexchun 8 Radio artist directory');
+      dialog.setAttribute('aria-label', 'Mandingo Wave Radio artist directory');
       const close = el('button', 'Close'); close.type = 'button'; close.autofocus = true;
       close.addEventListener('click', () => dialog.close());
-      const heading = el('h2', 'SEXCHUN8 RADIO');
-      const tagline = el('p', 'The Mandingo Wave · Every world. One frequency.');
+      const heading = el('h2', 'MANDINGO WAVE RADIO');
+      const tagline = el('p', 'DJ SEXCHUN8 · Every world. One frequency.');
       const spotHeading = el('h3', 'Upcoming artist spotlights (' + FEATURED_ARTIST_LINKS.length + ')');
       const features = el('ul'); features.className = 'sx8-spotlights';
       for (const a of FEATURED_ARTIST_LINKS) {
@@ -257,7 +257,7 @@ export class Station {
       for (const name of STATION_ARTIST_NAMES) roster.append(el('li', name));
       for (const event of ['pointerdown', 'pointerup', 'mousedown', 'mouseup', 'click', 'keydown', 'keyup', 'touchstart', 'touchend']) dialog.addEventListener(event, e => e.stopPropagation());
       dialog.addEventListener('close', () => { this.name.focus(); requestAnimationFrame(() => this.place()); });
-      const booth = el('a', 'Open radio booth · requests & shout-outs'); booth.href = '/sexchun8-radio';
+      const booth = el('a', 'Open radio booth · requests & shout-outs'); booth.href = '/mandingo-wave-radio';
       dialog.append(close, heading, tagline, booth, spotHeading, features, rosterHeading, roster);
       document.body.append(dialog);
     }
@@ -265,8 +265,8 @@ export class Station {
   }
   build() {
     const el = (t, c, x) => { const n = document.createElement(t); if (c) n.className = c; if (x) n.textContent = x; return n; }, btn = (x, l, f) => { const b = el('button', '', x); b.type = 'button'; b.setAttribute('aria-label', l); b.title = l; b.addEventListener('click', (e) => { e.stopPropagation(); f(); b.blur(); }); return b; };
-    const box = this.box = el('section', 'sx8'); box.setAttribute('aria-label', 'Sexchun 8 Radio'); box.dataset.real = ''; for (const k of ['pointerdown', 'mousedown', 'touchstart']) box.addEventListener(k, (e) => e.stopPropagation());
-    this.name = el('button', 'sx8-artists-title', 'Sexchun 8 Radio'); this.name.type = 'button'; this.name.setAttribute('aria-haspopup', 'dialog'); this.name.setAttribute('aria-label', 'Sexchun 8 Radio artist directory'); this.name.title = 'Open artist directory'; this.name.addEventListener('click', e => { e.stopPropagation(); this.openArtists(); }); this.now = el('span', 'sx8-now'); const head = el('div', 'sx8-h'), txt = el('div', 'sx8-t'); txt.append(this.name, this.now); this.sw = btn('', 'Radio', () => this.power(!this.set.on)); this.sw.className = 'sx8-sw'; this.sw.setAttribute('role', 'switch'); head.append(txt, this.sw);
+    const box = this.box = el('section', 'sx8'); box.setAttribute('aria-label', 'Mandingo Wave Radio'); box.dataset.real = ''; for (const k of ['pointerdown', 'mousedown', 'touchstart']) box.addEventListener(k, (e) => e.stopPropagation());
+    this.name = el('button', 'sx8-artists-title', 'Mandingo Wave Radio'); this.name.type = 'button'; this.name.setAttribute('aria-haspopup', 'dialog'); this.name.setAttribute('aria-label', 'Mandingo Wave Radio artist directory'); this.name.title = 'Open artist directory'; this.name.addEventListener('click', e => { e.stopPropagation(); this.openArtists(); }); this.now = el('span', 'sx8-now'); const head = el('div', 'sx8-h'), txt = el('div', 'sx8-t'); txt.append(this.name, this.now); this.sw = btn('', 'Radio', () => this.power(!this.set.on)); this.sw.className = 'sx8-sw'; this.sw.setAttribute('role', 'switch'); head.append(txt, this.sw);
     this.screen = el('div', 'sx8-v'); const row = this.row = el('div', 'sx8-c'), vol = el('input'); Object.assign(vol, { type: 'range', min: 0, max: 100, value: this.set.vol }); vol.setAttribute('aria-label', 'Radio volume'); vol.addEventListener('input', () => { this.set.vol = +vol.value; this.keep(); this.was = -1; this.level(); });
     row.append(vol, btn('Move', 'Move the radio to another corner', () => { this.corner = this.set.corners[this.page] = (this.corner + 1) % 5; this.keep(); this.undock(); this.shift(0, 0); this.draw(); })); box.append(head, this.screen, row); document.body.append(box);
   }

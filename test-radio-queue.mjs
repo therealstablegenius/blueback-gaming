@@ -65,10 +65,11 @@ test('source rate limit, queue retention and hard capacity remain bounded',()=>{
  assert.equal(q.adminView(now+8*86400).rows.length,1);db.close();
 });
 test('radio page is same-origin, never embeds user links or initiates network music playback',()=>{
+ assert.equal(siteAssetPath('/mandingo-wave-radio'),'/sexchun8-radio.html');assert.equal(siteAssetPath('/mandingo-wave-radio/'),'/sexchun8-radio.html');
  assert.equal(siteAssetPath('/sexchun8-radio'),'/sexchun8-radio.html');assert.equal(siteAssetPath('/sexchun8-radio/'),'/sexchun8-radio.html');
  assert.match(sitePagePolicy('/sexchun8-radio.html'),/frame-src 'none'/);assert.match(sitePagePolicy('/sexchun8-radio.html'),/connect-src 'self'/);assert.match(sitePagePolicy('/sexchun8-radio.html'),/media-src 'self' blob:/);
  const html=readFileSync('public/sexchun8-radio.html','utf8'),js=readFileSync('public/sexchun8-radio.js','utf8'),index=readFileSync('public/index.html','utf8'),worker=readFileSync('src/index.ts','utf8');
- assert.match(html,/meta name="sx8-directory-only"/);assert.doesNotMatch(html,/<iframe|autoplay/);assert.doesNotMatch(js,/\.innerHTML\s*=|\.play\(|fetch\(row\.url/);assert.match(js,/textContent/);assert.match(index,/href="\/sexchun8-radio"/);assert.match(worker,/'\/api\/radio\/queue','\/api\/admin\/radio\/queue'/);
+ assert.match(html,/meta name="sx8-directory-only"/);assert.doesNotMatch(html,/<iframe|autoplay/);assert.doesNotMatch(js,/\.innerHTML\s*=|\.play\(|fetch\(row\.url/);assert.match(js,/textContent/);assert.match(index,/href="\/mandingo-wave-radio"/);assert.match(html,/<h1>MANDINGO WAVE RADIO<\/h1>/);assert.match(html,/WITH DJ SEXCHUN8/);assert.match(worker,/'\/api\/radio\/queue','\/api\/admin\/radio\/queue'/);
 });
 
 test('real MachineCore routes enforce admin access, same origin, safe request limits and leave ledger unchanged',async()=>{

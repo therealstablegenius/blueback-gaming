@@ -25,6 +25,7 @@ export function siteRedirect(path: string, search = ''): string | null {
 export function siteAssetPath(path: string): string {
   const pages: Record<string,string> = {
     '/':'/index.html','/cabinet':'/cabinet.html','/room':'/room.html','/rtp':'/rtp.html','/trust':'/rtp.html',
+    '/mandingo-wave-radio':'/sexchun8-radio.html','/mandingo-wave-radio/':'/sexchun8-radio.html',
     '/sexchun8-radio':'/sexchun8-radio.html','/sexchun8-radio/':'/sexchun8-radio.html',
     '/admin':'/admin.html','/display':'/display.html','/pair':'/pair.html',
     '/casino-floor/':'/casino-floor/index.html'
