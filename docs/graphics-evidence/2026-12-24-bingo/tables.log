@@ -1,0 +1,29 @@
+✔ every parlor game finishes, solo and two-player, and never shows hidden cards (235.244194ms)
+✔ spades: follow suit, spades stay closed until broken, nil and bags score (0.963275ms)
+✔ bid whist: the dealer is stuck when everyone passes, and the kitty is a book (0.355988ms)
+✔ hold’em: best five of seven, fold hands the pot over (0.336528ms)
+✔ video poker pays 9/6 Jacks or Better; low pairs pay nothing (0.617923ms)
+✔ three card poker: straight beats flush; dealer must reach queen-high (0.267524ms)
+✔ pai gow: a foul is refused; the house way keeps a valid split (39.432337ms)
+✔ bingo lines and trucker calls (0.654899ms)
+✔ Root three variants: actual receipt renderer displays honest settled values and clears old results (61.498369ms)
+✔ Blueback five themes: actual receipt renderer displays honest settled values and clears old results (7.15397ms)
+✔ Orbital Slots: actual receipt renderer displays honest settled values and clears old results (1.41025ms)
+✔ Oracle Classic: actual receipt renderer displays honest settled values and clears old results (3.003867ms)
+✔ all interfaces use actual completed settlement, not animation or gross return (5.90967ms)
+✔ poker kickers, wheel, full house and straight flush (1.488929ms)
+✔ baccarat natural and banker three vs player third card eight (0.609801ms)
+✔ Pitty Pat resolves an impossible match without recycling forever (0.926059ms)
+✔ Pitty Pat keeps a possible match in the recycle pile playable (1.846519ms)
+✔ ten two-seat rooms over HTTP with retries, private hands and reconnect (3018.09261ms)
+✔ Ezmerelda accepts only a style choice and defaults locally on model errors (7.922896ms)
+✔ solo tables: the house takes seat two in all ten games, keeps its cards private and cannot sign in (664.173857ms)
+✔ no sign-in wall: a guest seat in one call, solo vs the labeled AI house, open tables public, guest can claim a name (128.727313ms)
+ℹ tests 21
+ℹ suites 0
+ℹ pass 21
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4867.388106

@@ -14,7 +14,7 @@ const $=id=>document.getElementById(id),query=new URLSearchParams(location.searc
 };
 let game=BB.names[query.get('game')]?query.get('game'):null,roomId=query.get('id'),room=null,user=null,pending=null,sending=false,selection=[],source=null,betKey='pass',stake=60,parent=null,crapsRules=[],refreshing=false,paused=false;const seenLive=new Set(),cheered=new Set();
 const OPP=()=>room&&room.solo?'Ezmerelda (AI)':'Opponent';
-function message(text,error=false){$('game-status').textContent=text;$('game-status').classList.toggle('error',error)}
+function message(text,error=false){const status=$('game-status');if(status.textContent!==text)status.textContent=text;$('game-status').classList.toggle('error',error)}
 function solitaireModes(){
  const single=$('single-player');
  if(!single)return; // tolerate a stale cached room shell during a release
@@ -66,12 +66,16 @@ function showRules(box=$('rules-content')){box.replaceChildren();const texts={
 }
 function render(){if(!room)return;title(room.game);window.stageFrame?.({game,room,selection});$('room-setup').hidden=true;$('room-play').hidden=false;$('table-name').textContent=BB.names[room.game]+' · Table '+room.id.slice(0,8);$('table-status').textContent=room.status==='waiting'?'WAITING FOR SECOND PLAYER':room.status==='active'?(room.solo?'YOU VS THE SYSTEM':'TWO PLAYERS CONNECTED'):room.status.toUpperCase();$('invite').hidden=!!room.solo;flowState();
  const seats=$('seats');seats.replaceChildren();for(let i=0;i<2;i++){const e=document.createElement('div');e.className='seat'+(room.state?.turn===i||i===room.seat?' active':'');const av=BB.text('span',room.players[i]?.slice(0,1).toUpperCase()||'–','avatar'),txt=document.createElement('div');txt.append(BB.text('b',room.players[i]||'Open seat'),BB.text('small',i===room.seat?'You':room.solo?'AI dealer · same rules, own cards only':room.players[i]?(OPP()+''):'Share invite'));e.append(av,txt);seats.append(e)}
- const area=$('game-area'),ctrl=$('game-controls');const holdFocus=game==='video-poker'&&area.contains(document.activeElement)?document.activeElement.dataset.vpCard:null;area.replaceChildren();ctrl.replaceChildren();showRules();const s=room.state,p=room.seat;
+ const area=$('game-area'),ctrl=$('game-controls');const holdFocus=game==='video-poker'&&area.contains(document.activeElement)?document.activeElement.dataset.vpCard:null;const bingo=game==='bingo'||game==='trucker-bingo',bingoKey=bingo?[room.id,room.seat,game].join(':'):'';
+ const sameBingo=bingo&&area.dataset.bingoRoom===bingoKey,bingoFocus=sameBingo?document.activeElement?.dataset.bingoFocus:null,bingoHistoryOpen=sameBingo&&area.querySelector('.bingo-history')?.open;
+ // The bingo action lives beside the call, but shared render always starts with the original sibling layout.
+ if(area.contains(ctrl))area.after(ctrl);
+ area.dataset.bingoRoom=bingoKey;area.replaceChildren();ctrl.replaceChildren();showRules();const s=room.state,p=room.seat;
  if(!s){area.append(BB.text('div','Waiting for your second player…','waiting'));message('Share the invite link or ask another logged-in player to join this table.');return}
  const turn=s.turn===undefined||s.turn===p,active=room.status==='active'&&!s.finished,play=(a)=>send(a),add=(label,a,disabled=false,cls)=>ctrl.append(button(label,()=>play(a),!active||disabled,cls));
- message(s.finished?(s.winner===null?'Draw.':s.winner===p?'You won this practice table.':(OPP()+' won.'))+' '+(s.message||''):s.message||'');if(s.finished)$('table-status').textContent='SESSION COMPLETE';
+ message(s.finished?(s.winner===null?'Draw.':s.winner===p?'You won this practice table.':(OPP()+' won.'))+' '+(s.message||''):bingo&&window.ParlorRoom?.bingoStatus?ParlorRoom.bingoStatus(s,p):s.message||'');if(s.finished)$('table-status').textContent='SESSION COMPLETE';
  if(window.ParlorRoom?.games.includes(game)){
-  ParlorRoom.render({s,p,area,ctrl,add,room,active,inputReady:active&&!paused&&!sending&&!pending,selection,OPP,group,cards,card,score,button,send,message,el:(t,x,c)=>BB.text(t,x,c),toggle:(i,multi)=>toggle(i,multi),select:list=>{selection=[...list];render()}});
+  ParlorRoom.render({s,p,area,ctrl,add,room,active,inputReady:active&&!paused&&!sending&&!pending,bingoHistoryOpen,selection,OPP,group,cards,card,score,button,send,message,el:(t,x,c)=>BB.text(t,x,c),toggle:(i,multi)=>toggle(i,multi),select:list=>{selection=[...list];render()}});
  }
  else if(s.picks){
    const locked=s.locked[p];
@@ -152,6 +156,7 @@ function render(){if(!room)return;title(room.game);window.stageFrame?.({game,roo
  }
  if(sending)$('game-controls').querySelectorAll('button').forEach(b=>b.disabled=true);
  cheer(s,p);veil();
+ if(bingoFocus){const target=$('room-play').querySelector('[data-bingo-focus="'+bingoFocus+'"]:not(:disabled)');if(target)target.focus({preventScroll:true});else if(s.finished&&bingoFocus==='call')$('restart-game').focus({preventScroll:true})}
  if(holdFocus)Array.from(area.querySelectorAll('[data-vp-card]:not(:disabled)')).find(b=>b.dataset.vpCard===holdFocus)?.focus({preventScroll:true});
 }
 // Pause / Restart / Stop for every table game. Slots duel does not need them.
@@ -170,7 +175,7 @@ $('restart-game').onclick=async()=>{if(!room||sending||pending)return;const solo
 $('stop-game').onclick=async()=>{if(!room)return;if(room.status==='active'&&!room.state?.finished&&!confirm('Stop this game? It counts as a forfeit and you return to the table menu.'))return;
  try{await quit();location.assign('/room?game='+encodeURIComponent(room.game))}catch(e){message(e.message,true)}};
 async function send(action){if(paused||sending||!room||pending)return;pending={key:BB.key(),version:room.version,action};await retry()}
-async function retry(){if(!pending||sending)return;sending=true;$('retry-action').hidden=true;render();try{room=await BB.api('/rooms/'+room.id+'/action','POST',pending);pending=null;selection=[];source=null;render()}catch(e){if(e.status&&e.status<500&&e.status!==429){pending=null;sending=false;await pollRoom();message(e.message,true)}else{message('Connection interrupted. Retry the same action.',true);$('retry-action').hidden=false}}finally{sending=false;const m=$('game-status').textContent,err=$('game-status').classList.contains('error');render();message(m,err)}}
+async function retry(){if(!pending||sending)return;const bingoReturn=document.activeElement?.dataset.bingoFocus==='call'?[room.id,room.seat,room.game].join(':'):null;sending=true;$('retry-action').hidden=true;render();try{room=await BB.api('/rooms/'+room.id+'/action','POST',pending);pending=null;selection=[];source=null;render()}catch(e){if(e.status&&e.status<500&&e.status!==429){pending=null;sending=false;await pollRoom();message(e.message,true)}else{message('Connection interrupted. Retry the same action.',true);$('retry-action').hidden=false}}finally{sending=false;const m=$('game-status').textContent,err=$('game-status').classList.contains('error');render();message(m,err);if(bingoReturn&&bingoReturn===[room.id,room.seat,room.game].join(':')&&document.activeElement===document.body){const call=$('game-controls').querySelector('[data-bingo-focus="call"]:not(:disabled)');if(call)call.focus({preventScroll:true});else if(room.state?.finished)$('restart-game').focus({preventScroll:true});else if(!$('retry-action').hidden)$('retry-action').focus({preventScroll:true})}}}
 $('retry-action').onclick=retry;window.bluebackCabinetBusy=()=>sending||!!pending||room?.status==='active';
 // Opponent-only room updates must not silently discard an in-progress video poker hold.
 function keepVideoPokerHold(old,next){

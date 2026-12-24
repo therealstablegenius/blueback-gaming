@@ -1,0 +1,20 @@
+/build.json 200 application/json
+commit b866e017589b492255b832e56c07a08d5a479fde builtAt 2026-12-24T06:50:10.983Z
+/health 200 application/json; charset=utf-8
+{"ok":true,"mode":"DEMO_ONLY","ts":1798095114164}
+/ 200 text/html
+/room?game=bingo 200 text/html
+/room?game=trucker-bingo 200 text/html
+/room.js 200 text/javascript
+sha256 905cac425b1094932aabec6644e91e83d60ab23e0a6ef4494a79145f5de39810 source match False source match without stamp True
+/parlor-room.js 200 text/javascript
+sha256 a5044aa423b7ea5774066b49113b955f026bd42d25da2975ce2abc16408fa828 source match True source match without stamp False
+/room.css 200 text/css
+sha256 65746c8646b1123f7a0d78821e49c08fbb2fa3d1e4ae4d3ff1fec4b457a3f11f source match True source match without stamp False
+/casino-floor/ 200 text/html
+/truth-ave 200 text/html
+/i-70 200 text/html
+/killa-city 200 text/html
+/the-don/ 200 text/html
+/kc-3d 200 text/html
+/slaughterhouse9/ 200 text/html
