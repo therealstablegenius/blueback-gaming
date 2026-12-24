@@ -126,6 +126,8 @@ footer { bottom: calc(7px + var(--bottom-safe)); max-height: 31px; overflow: aut
 
 /* The 3rd District tab (kc-third.js) and the music player (bb-player.js) */
 #third, #player { position: fixed; right: 12px; top: calc(12px + env(safe-area-inset-top)); width: 340px; max-height: calc(100dvh - 190px); overflow: auto; overscroll-behavior: contain; z-index: 3; padding: 12px; background: rgba(11, 15, 24, .96); border: 1px solid #343d4d; border-radius: 12px; font-size: 13.5px; }
+/* The open district panel must stay actionable even when the floating radio has no unobstructed corner. Closing the panel restores access to underlying radio controls. */
+#third:not([hidden]) { z-index: 42; }
 #third { border-color: #ff4a55; } #third .th-h { display: flex; align-items: center; gap: 10px; margin-bottom: 9px; } #third .th-h b { font-size: 17px; } #third .th-h span { color: #ffb3b8; } #third .th-h button { margin-left: auto; min-height: 36px; padding: 2px 11px; font-size: 18px; }
 #third canvas { display: block; width: 100%; height: auto; border-radius: 8px; margin-bottom: 8px; cursor: pointer; } #third h3 { font-size: 14px; margin: 13px 0 7px; } #third .th-p { display: flex; flex-wrap: wrap; gap: 6px; } #third .th-p button, #third > button { min-height: 38px; padding: 6px 11px; }
 #third video { display: block; width: 62%; margin: 0 auto 8px; border-radius: 8px; background: #000; } #third a { color: #f5b942; } #third small { display: block; color: #b8c2d1; font-size: 12px; margin-top: 8px; }
