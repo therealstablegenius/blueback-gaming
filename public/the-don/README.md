@@ -107,5 +107,22 @@ The original procedural Don and partner measured 2.616 and 2.615 arena units tal
 Reproduce the focused check using `THE_DON_VIEWPORT`, `THE_DON_MODE`, `THE_DON_BASE_URL`, optionally `CHROMIUM_EXECUTABLE` and `THE_DON_CONSTRAINED_BROWSER=1`, then run `python the-don-tests/silhouette_browser.py`. An optional `THE_DON_SCREENSHOT_DIR` captures the paused face. The art remains a visibly stylized mesh assembly; next priority is a unified, deformable head/skin and clothing mesh with refined facial features, followed by approved voice/lip-sync assets and physical-device verification. No audio, new reference assets, other games, geographic data or production deployment changed.
 
 
+## Rescue and escort character motion — 2026-12-24
+
+Rescued civilians and the fictional witness previously translated across the arena with a static upright character mesh. They now use the same articulated, pace-blended gait and smoothed heading as The Don and the coalition partner. Idle participants breathe and blink; moving participants swing arms, flex hips and knees, and settle when they catch up. The gold interaction ring remains grounded on the world-space root. Data modules retain their original non-character spin. The simulation still owns positions, heading, mission interaction, scoring and evacuation state: no change to `game-core.js`, objectives, dialogue, geography, character memory or other games.
+
+In an identical controlled episode-one fixture after 32 simulation steps of 20 ms, the survivor travelled 5.12 arena units. The baseline mesh showed zero knee flex and retained heading 0; the revised maximum knee flex was 0.757 rad, and heading converged to 1.5704 rad against the simulation's 1.5708 rad. This is measured rig motion, not a motion-capture or photorealism claim.
+
+**Actual evidence:** 31/31 Node test groups passed, including six rescue/escort episode-role combinations (episodes 1, 4 and 7) inside the new motion regression plus non-character data marker geometry. Both changed JS files passed syntax checks and the focused Python browser harness compiled. Local pinned Three.js r170 and branch-pinned shared input, Chromium 158.0.8127.0 software-WebGL, four actual Episode 1 play sessions passed: 1366×768 desktop keyboard and 390×844 emulated mobile touch movement, both roles. Each approached and recruited a survivor, led them, measured the animated rig turning and flexing, let it settle, then paused. No uncaught page errors.
+
+| Viewport / role | Survivor Z displacement | Moving knee flex | Resting pace |
+|---|---:|---:|---:|
+| desktop / alongside | 1.817 | .291 rad | .035 |
+| desktop / as Don | 2.206 | .563 rad | .032 |
+| mobile / alongside | 1.716 | .514 rad | .022 |
+| mobile / as Don | 2.329 | .719 rad | .049 |
+
+Reproduce with `node --test the-don-tests/*.test.mjs` and `python the-don-tests/civilian-browser.py` against a locally served static build; set THE_DON_VIEWPORT and THE_DON_MODE per case, optionally CHROMIUM_EXECUTABLE and THE_DON_CONSTRAINED_BROWSER=1. The harness caps frame scheduling on constrained software renderers; this is not a performance benchmark. Full live evacuation to the result panel, full nine-episode browser playthrough, physical devices, recorded dialogue/lip-sync and production build/deployment remain unverified. Next priority is a higher-detail original deformable Don head, skin and clothing rather than further static mesh scaling.
+
 ## Credits and boundaries
 Original Howard Rice Media / Blueback Gaming story and implementation. See campaign.js for factual biographical source links and separately labeled fictional dialogue. The titular public figure is not represented as actually having served in this fictional conflict. Enemies are machines in imaginary arenas. Existing games, backend and payment systems remain untouched.

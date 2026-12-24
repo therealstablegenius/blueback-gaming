@@ -38,7 +38,28 @@ export class WorldRenderer{
  this.shieldMesh=mesh(new T.SphereGeometry(1.95,20,16),new T.MeshBasicMaterial({color:0x79d7f2,transparent:true,opacity:.2,wireframe:true,depthWrite:false}));this.shieldMesh.visible=false;this.world.add(this.shieldMesh);
  this.update(s,.016,true);
  }
- marker(kind){const g=new T.Group();if(kind==='data'){g.add(box(.95,.65,.75,mat(0x485651),0,.39,0),box(.62,.18,.6,new T.MeshStandardMaterial({color:0xf0ce75,emissive:0xbf8c30,emissiveIntensity:1}),0,.78,0))}else g.add(buildCharacterRig(false,true));const ring=new T.Mesh(new T.RingGeometry(1.2,1.35,30),new T.MeshBasicMaterial({color:0xf4d17d,side:T.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.position.y=.03;g.add(ring);return g}
+ marker(kind){
+  // A civilian's rig is its world-space root; the interaction ring shares that
+  // root, not the animated body, so it stays on the ground during the gait.
+  const g=kind==='data'?new T.Group():buildCharacterRig(false,true);
+  if(kind==='data')g.add(box(.95,.65,.75,mat(0x485651),0,.39,0),box(.62,.18,.6,new T.MeshStandardMaterial({color:0xf0ce75,emissive:0xbf8c30,emissiveIntensity:1}),0,.78,0));
+  const ring=new T.Mesh(new T.RingGeometry(1.2,1.35,30),new T.MeshBasicMaterial({color:0xf4d17d,side:T.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.position.y=.03;g.add(ring);return g;
+ }
+ positionObjective(o,ob,dt,instant=false){
+  if(ob.kind==='data'){o.position.set(ob.x,0,ob.z);return}
+  // Movement is still owned by game-core. Use its measured displacement
+  // and heading to animate rescue/escort participants, without inventing a
+  // second navigation system or changing objective positions.
+  updateCharacterRig(o,{x:ob.x,z:ob.z,heading:ob.heading??o.rotation.y,hp:100},dt,instant);
+ }
+ objectiveSnapshot(){
+  return this.lastGameplayState?.objects.map(ob=>{
+   const o=this.objects.get(ob.id);
+   const result={id:ob.id,kind:ob.kind,state:ob.state,x:ob.x,z:ob.z,heading:ob.heading??null,visible:!!o?.visible};
+   if(o?.userData.civilian)result.rig=rigSnapshot(o);
+   return result;
+  })??[];
+ }
  position(o,p,dt,instant=false){updateCharacterRig(o,p,dt,instant)}
  setDialogueContext(context){this.dialogueContext=context||null}
  beginCheckIn(s){
@@ -113,7 +134,7 @@ export class WorldRenderer{
  updateCharacterRig(this.ally,s.ally,dt,instant,this.checkInPose(s),this.dialogueContext);
  this.ally.visible=s.ally.hp>0;let used=new Set();for(const d of s.drones){if(d.hp<=0)continue;const o=this.entity(d.id,'drone');o.position.set(d.x,.15*Math.sin(s.time*3+d.z),d.z);o.rotation.y=d.heading||0;used.add(d.id)}
  if(s.boss?.hp>0){const o=this.entity('boss','boss');o.position.set(s.boss.x,0,s.boss.z);o.rotation.y=Math.atan2(s.player.x-s.boss.x,s.player.z-s.boss.z);used.add('boss')}
- for(const ob of s.objects){if(ob.state==='secured')continue;const o=this.entity(ob.id,ob.kind);o.position.set(ob.x,0,ob.z);if(ob.kind==='data')o.rotation.y=s.time*.8;used.add(ob.id)}
+ for(const ob of s.objects){if(ob.state==='secured')continue;const o=this.entity(ob.id,ob.kind);this.positionObjective(o,ob,dt,instant);if(ob.kind==='data')o.rotation.y=s.time*.8;used.add(ob.id)}
  for(const [id,o] of this.objects)if(!used.has(id))o.visible=false;else o.visible=true;
  const all=[...s.shots.map(p=>[p,0x8feafa]),...s.enemyShots.map(p=>[p,0xff9868])];while(this.pulseMeshes.length<all.length){const o=mesh(new T.SphereGeometry(.15,6,5),new T.MeshBasicMaterial({color:0x8feafa}));o.castShadow=false;this.world.add(o);this.pulseMeshes.push(o)}this.pulseMeshes.forEach((o,i)=>{o.visible=i<all.length;if(o.visible){const [p,color]=all[i];o.position.set(p.x,.85,p.z);o.material.color.setHex(color)}});
  this.shieldMesh.visible=s.shieldActive>0;this.shieldMesh.position.set(s.player.x,1.1,s.player.z);this.exitRing.material.opacity=s.extraction?.95:.34;this.exitRing.scale.setScalar(s.extraction?1+.04*Math.sin(s.time*6):1);this.beacon.visible=s.episode.mode==='defend';
