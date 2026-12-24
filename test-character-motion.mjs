@@ -268,6 +268,11 @@ test('She Devil street kit: sound shapes, a light far version, and maps that shi
   // The shader edits depend on three.js's own text.
   assert.ok(THREE.ShaderChunk.lights_fragment_begin.includes('pointLight = pointLights[ i ];') && THREE.ShaderChunk.normal_fragment_begin.includes('gl_FrontFacing ? 1.0 : - 1.0'));
 });
+test('She Devil street kit: only what the camera cannot see is left out', () => {
+  const eye = { x: 0, z: 0, fx: 0, fz: 1, t: 0.6 }; assert.ok(Kit.inView(eye, 0, 50, 1) && Kit.inView(eye, 29, 50, 1) && Kit.inView(eye, -31, 50, 1) && Kit.inView(eye, 0, 900, 1)); assert.ok(!Kit.inView(eye, 0, -30, 6) && !Kit.inView(eye, 60, 50, 6) && !Kit.inView(eye, -60, 50, 6));
+  // Whatever falls inside the picture is kept, also after the camera has moved 2 m and turned 2.8 degrees since the last look.
+  for (let i = 0; i < 4000; i++) { const h = (n) => Kit.hash(i, n), a = h(1) * 6.283, t = 0.27 + h(2) * 0.9, r = 1 + h(3) * 8, e = { x: h(4) * 80, z: h(5) * 80, fx: Math.sin(a), fz: Math.cos(a), t }, b = a + (h(6) - 0.5) * 0.097, m = h(7) * 6.283, x0 = e.x + Math.cos(m) * 1.4, z0 = e.z + Math.sin(m) * 1.4, d = h(8) * 300, c = (h(9) * 2 - 1) * t * d; const q = h(10) * 6.283, x = x0 + Math.sin(b) * d + Math.cos(b) * c + Math.cos(q) * r * 0.99, z = z0 + Math.cos(b) * d - Math.sin(b) * c + Math.sin(q) * r * 0.99; assert.ok(Kit.inView(e, x, z, r), `${i}`); }
+});
 test('She Devil street kit: building a street never uses the game\'s random numbers', () => {
   const { m, L, H, blds } = kitStreets[1], real = Math.random, doc = globalThis.document; let used = 0; Math.random = () => { used++; return 0.5; };
   globalThis.document = { createElementNS: () => ({ addEventListener() {}, removeEventListener() {} }) };
