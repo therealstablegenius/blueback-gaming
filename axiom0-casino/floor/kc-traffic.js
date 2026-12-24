@@ -43,11 +43,12 @@ export function green(corner, street, t) { const ph = ((t % CYCLE) + CYCLE) % CY
 export function signals(streets) { return streetCorners(streets).filter((c) => c.arms.some((a) => a.arterial)).map((c) => ({ x: c.x, z: c.z, names: [...new Set(c.arms.map((a) => a.name))].sort().slice(0, 2), arms: c.arms })); }
 
 /** Where the campaign banner hangs: half the vehicle's width, height, how far along, how wide. */
-const AD_AT = { bus: { half: 1.3, y: 0.86, z: 0, w: 2.9 }, boxtruck: { half: 1.25, y: 2.2, z: -1, w: 4.4 }, semishort: { half: 1.305, y: 2.7, z: -2.6, w: 9.6 } };
+export const AD_AT = { bus: { half: 1.3, y: 0.86, z: 0, w: 2.9 }, boxtruck: { half: 1.25, y: 2.2, z: -1, w: 4.4 }, semishort: { half: 1.305, y: 2.7, z: -2.6, w: 9.6 } };
 
 export class Traffic {
   /** height(x,z) → ground or null; night: { value }; fleet() → how many hired drivers are out right now. */
   constructor(scene, city, { max = 40, reach = 260, height, night, fleet = () => 0 }) {
+    this.random = Math.random; // the opt-in fixed-step mode (kc-twin.js) swaps in a seeded one
     Object.assign(this, { scene, city, max, reach, height, night, fleet }); this.cars = []; this.streets = []; this.age = 9;
     const beam = new THREE.BufferGeometry(); beam.setAttribute('position', new THREE.Float32BufferAttribute([-0.9, 0.06, 2.3, 0.9, 0.06, 2.3, 3.2, 0.06, 15, -0.9, 0.06, 2.3, 3.2, 0.06, 15, -3.2, 0.06, 15], 3));
     this.beamMat = new THREE.MeshBasicMaterial({ color: 0xffe9b8, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending });
@@ -69,17 +70,17 @@ export class Traffic {
   /** A car somewhere on a street near (x, z), facing either way, on its right-hand side. */
   spawn(x, z, far, bus = false) {
     const near = this.streets.filter((s) => !bus || s.arterial).filter((s) => s.pts.some((p) => { const d = Math.hypot(p.x - x, p.z - z); return d < this.reach && (!far || d > 60); }));
-    if (!near.length) return null; const s = near[Math.floor(Math.random() * near.length)], pts = Math.random() < 0.5 ? s.pts : [...s.pts].reverse();
-    const i = Math.floor(Math.random() * (pts.length - 1)), L = Math.hypot(pts[i + 1].x - pts[i].x, pts[i + 1].z - pts[i].z), t = Math.random() * L, px = pts[i].x + (pts[i + 1].x - pts[i].x) * t / (L || 1), pz = pts[i].z + (pts[i + 1].z - pts[i].z) * t / (L || 1);
-    if (this.cars.some((o) => Math.hypot(o.x - px, o.z - pz) < 14)) return null; return { pts, i, t, street: s, v: speedOf(s) * 0.6, x: px, z: pz, yaw: Math.atan2(pts[i + 1].x - pts[i].x, pts[i + 1].z - pts[i].z), bus, run: 0, dwell: 0, kind: bus ? 'bus' : ((k) => (k < 0.12 ? 'truck' : k < 0.3 ? 'bike' : 'car'))(Math.random()) };
+    if (!near.length) return null; const s = near[Math.floor(this.random() * near.length)], pts = this.random() < 0.5 ? s.pts : [...s.pts].reverse();
+    const i = Math.floor(this.random() * (pts.length - 1)), L = Math.hypot(pts[i + 1].x - pts[i].x, pts[i + 1].z - pts[i].z), t = this.random() * L, px = pts[i].x + (pts[i + 1].x - pts[i].x) * t / (L || 1), pz = pts[i].z + (pts[i + 1].z - pts[i].z) * t / (L || 1);
+    if (this.cars.some((o) => Math.hypot(o.x - px, o.z - pz) < 14)) return null; return { pts, i, t, street: s, v: speedOf(s) * 0.6, x: px, z: pz, yaw: Math.atan2(pts[i + 1].x - pts[i].x, pts[i + 1].z - pts[i].z), bus, run: 0, dwell: 0, kind: bus ? 'bus' : ((k) => (k < 0.12 ? 'truck' : k < 0.3 ? 'bike' : 'car'))(this.random()) };
   }
   /** At a street's end: carry on along a street that meets it, or turn around at a dead end. */
   turn(c, end) {
     const p = c.pts[c.i], clear = (o) => !this.cars.some((q) => q !== c && Math.hypot(q.x - o.pts[0].x, q.z - o.pts[0].z) < 9), all = nextStreets(this.streets, p, c.street).filter((o) => !c.bus || o.street.arterial), opts = all.filter(clear);
     if (end && all.length && !opts.length) { c.i = c.pts.length - 2; const a = c.pts[c.i], b = c.pts[c.i + 1]; c.t = Math.hypot(b.x - a.x, b.z - a.z) - 0.01; c.v = 0; return false; } // wait for the corner to clear
-    if (c.bus) { if (!opts.length) { if (!end) return false; c.pts = [...c.pts].reverse(); c.i = 0; c.t = 0; return true; } if (!end && opts.every((o) => o.street.name === c.street.name) && Math.random() > 0.2) return false; const o = opts[Math.floor(Math.random() * opts.length)]; c.pts = o.pts; c.street = o.street; c.i = 0; c.t = 0; return true; } // buses keep to the main streets
-    if (!end && (!opts.length || Math.random() > 0.35)) return false;
-    if (opts.length) { const o = opts[Math.floor(Math.random() * opts.length)]; c.pts = o.pts; c.street = o.street; } else c.pts = [...c.pts].reverse();
+    if (c.bus) { if (!opts.length) { if (!end) return false; c.pts = [...c.pts].reverse(); c.i = 0; c.t = 0; return true; } if (!end && opts.every((o) => o.street.name === c.street.name) && this.random() > 0.2) return false; const o = opts[Math.floor(this.random() * opts.length)]; c.pts = o.pts; c.street = o.street; c.i = 0; c.t = 0; return true; } // buses keep to the main streets
+    if (!end && (!opts.length || this.random() > 0.35)) return false;
+    if (opts.length) { const o = opts[Math.floor(this.random() * opts.length)]; c.pts = o.pts; c.street = o.street; } else c.pts = [...c.pts].reverse();
     c.i = 0; c.t = 0; return true;
   }
   /** me: { x, z, low } — where you are. */
@@ -91,7 +92,7 @@ export class Traffic {
     this.cars = this.cars.filter((c) => Math.hypot(c.x - me.x, c.z - me.z) < this.reach * 1.35 && this.streets.includes(c.street));
     const vans = Math.min(this.fleet(), 4, this.cars.length);
     const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), Y = new THREE.Vector3(0, 1, 0), P = new THREE.Vector3(), S = new THREE.Vector3(1, 1, 1), AD = new THREE.Vector3(), many = [0, 0]; for (const p of this.pools.values()) p.used = 0;
-    for (const c of this.cars) if (!c.look) { [c.look, c.paint] = lookOf(c.kind, c.street); c.half = sizeOf(c.look).L / 2; }
+    for (const c of this.cars) if (!c.look) { [c.look, c.paint] = lookOf(c.kind, c.street, this.random); c.half = sizeOf(c.look).L / 2; }
     let n = 0;
     for (const c of this.cars) {
       // speed: cruise, but keep a gap behind the car ahead and stop for you on the road in front
@@ -110,7 +111,7 @@ export class Traffic {
       const van = c.kind === 'car' && this.cars.filter((q) => q.kind === 'car').indexOf(c) < vans, look = van ? 'cargo' : c.look, p = this.pool(look), i = p.used++; Q.setFromAxisAngle(Y, c.yaw); M.compose(P.set(x, g, z), Q, S);
       p.put(i, M, { go: rolled, brake: c.v < was - 0.01 || c.v < 0.3 ? 1.4 : 0 }); if (p.who[i] !== c || c.van !== van) { p.paint(i, van ? VAN : c.paint); p.who[i] = c; c.van = van; }
       const front = van ? sizeOf('cargo').L / 2 : c.half; P.set(0, 0, front - 2.2).applyQuaternion(Q).add(AD.set(x, g, z)); M.compose(P, Q, AD.set(c.kind === 'bike' ? 0.3 : 1, 1, 1)); this.beams.setMatrixAt(n, M);
-      const ad = AD_AT[look]; if (ad) { const e = c.skin ??= Math.random() < 0.5 ? 0 : 1; P.set(0, ad.y, ad.z).applyQuaternion(Q).add(AD.set(x, g, z)); M.compose(P, Q, AD.set(ad.half, ad.w, ad.w)); this.ads[e].setMatrixAt(many[e]++, M); }
+      const ad = AD_AT[look]; if (ad) { const e = c.skin ??= this.random() < 0.5 ? 0 : 1; P.set(0, ad.y, ad.z).applyQuaternion(Q).add(AD.set(x, g, z)); M.compose(P, Q, AD.set(ad.half, ad.w, ad.w)); this.ads[e].setMatrixAt(many[e]++, M); }
       n++;
     }
     for (const p of this.pools.values()) p.done(p.used);

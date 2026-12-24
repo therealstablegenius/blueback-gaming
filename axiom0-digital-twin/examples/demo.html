@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Simulation kernel demo (synthetic streets)</title>
+<style>
+body{margin:0;background:#11161d;color:#e8edf2;font:15px/1.45 system-ui,sans-serif}
+main{max-width:900px;margin:auto;padding:16px}h1{font-size:20px;margin:0 0 6px}
+.note{background:#ffd24a;color:#1b1500;padding:8px 12px;border-radius:6px;font-weight:600}
+canvas{display:block;width:100%;margin:12px 0;background:#1b232d;border-radius:8px}
+label{display:block;margin:8px 0}input{width:100%}dl{display:grid;grid-template-columns:auto 1fr;gap:2px 14px;margin:8px 0}dt{color:#9fb0c0}dd{margin:0}
+small{color:#9fb0c0}
+</style>
+</head>
+<body><main>
+<h1>Simulation kernel demo</h1>
+<p class="note">Synthetic streets for diagnostics. Not real Kansas City streets and not the game map.</p>
+<canvas id="view" width="900" height="520" aria-label="Top-down view of synthetic streets with moving vehicles"></canvas>
+<label>Hour of the historical record (UTC)<input id="hour" type="range" min="0" max="23" value="18"></label>
+<dl id="data"></dl><small id="credit"></small>
+</main><script type="module" src="./demo.mjs"></script></body>
+</html>

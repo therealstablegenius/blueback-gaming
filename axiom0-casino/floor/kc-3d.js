@@ -53,9 +53,9 @@ if (!LOW) { renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.P
 const TIMES = [['Day', 0xa9c4dc, 0xffffff, 2.6, 1.5, [500, 800, 350], 0], ['Golden hour', 0xe0b48c, 0xffc98f, 2.7, 1.1, [-750, 260, 260], 0.35], ['Dusk', 0x4b4a68, 0xe08a6a, 0.9, 0.8, [-800, 120, 200], 0.9], ['Night', 0x0a1020, 0x8fa8d8, 0.4, 0.42, [-300, 700, -300], 1]];
 // Procedural horizon-to-zenith atmosphere (not a captured HDRI or GI solution).
 const zenith = [0x477bb1, 0x7589ad, 0x253654, 0x050b20], skies = [];
-function skyTexture(i, horizon) {
-  if (skies[i]) return skies[i];
-  const w = 256, h = 128, data = new Uint8Array(w*h*4), a = new THREE.Color(horizon), b = new THREE.Color(zenith[i]), c = new THREE.Color();
+const skyTexture = (i, horizon) => skies[i] ??= skyGradient(horizon, zenith[i]);
+function skyGradient(horizon, top) {
+  const w = 256, h = 128, data = new Uint8Array(w*h*4), a = new THREE.Color(horizon), b = new THREE.Color(top), c = new THREE.Color();
   for (let y = 0; y < h; y++) {
     const u = (y + 0.5) / h, v = Math.sin((u - .5) * Math.PI);
     c.copy(a).lerp(b, Math.pow(Math.max(0,v),.55));
@@ -64,10 +64,10 @@ function skyTexture(i, horizon) {
   }
   const t = new THREE.DataTexture(data,w,h); t.mapping = THREE.EquirectangularReflectionMapping;
   t.colorSpace = THREE.NoColorSpace; t.magFilter = t.minFilter = THREE.LinearFilter; t.needsUpdate = true;
-  return skies[i] = t;
+  return t;
 }
-let time = 0;
-function setTime(i) { time = i % TIMES.length; const [name, sky, light, power, fill, at, n] = TIMES[time]; $('time').textContent = name; $('time').setAttribute('aria-label', 'Time of day: ' + name + '. Change time'); if (LOW) scene.background.set(sky); else scene.background = skyTexture(time, sky); scene.fog.color.set(sky); sun.color.set(light); sun.intensity = power; hemi.color.set([0xe4efff, 0xd8dff0, 0x99adc8, 0x7e96bf][time]); hemi.intensity = fill; sun.userData.at = at; night.value = n; }
+let time = 0, twin = null; // twin: the opt-in ?twin=1 mode
+function setTime(i) { twin?.stopReplay(); time = i % TIMES.length; const [name, sky, light, power, fill, at, n] = TIMES[time]; $('time').textContent = name; $('time').setAttribute('aria-label', 'Time of day: ' + name + '. Change time'); if (LOW) scene.background.set(sky); else scene.background = skyTexture(time, sky); scene.fog.color.set(sky); sun.color.set(light); sun.intensity = power; hemi.color.set([0xe4efff, 0xd8dff0, 0x99adc8, 0x7e96bf][time]); hemi.intensity = fill; sun.userData.at = at; night.value = n; }
 setTime(0);
 $('radar').hidden = LOW;
 
@@ -313,7 +313,7 @@ function drawRadar(x, z, yaw) {
 let last = performance.now(), hud = 0;
 function frame(now) {
   if ($('city-news').open || Inside.active || Dock.active) { last = now; clearInput(); requestAnimationFrame(frame); return; } // inside a building: the city waits
-  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  const real = (now - last) / 1000, dt = Math.min(0.05, real); last = now;
   let ridden = null; const f = (pressed('KeyW') || pressed('ArrowUp') ? 1 : 0) - (pressed('KeyS') || pressed('ArrowDown') ? 1 : 0), s = (pressed('KeyD') || pressed('ArrowRight') ? 1 : 0) - (pressed('KeyA') || pressed('ArrowLeft') ? 1 : 0), fast = pressed('ShiftLeft') || pressed('ShiftRight'), sn = Math.sin(cam.yaw), cs = Math.cos(cam.yaw);
   if (cam.mode === 'orbit') {
     const v = cam.dist * dt * (fast ? 1.6 : 0.8); cam.x += (-sn * f + cs * s) * v; cam.z += (-cs * f - sn * s) * v;
@@ -347,7 +347,7 @@ function frame(now) {
   }
   const x = cam.x, z = cam.z; city.update(x, z); updateSurfaceLOD();
   const me = cam.mode === 'ride' ? { x: cam.px, z: cam.pz, low: false } : cam.mode === 'walk' || cam.mode === 'drive' ? { x: cam.px, z: cam.pz, low: true } : cam.mode === 'fly' ? { x: craft.x, z: craft.z, low: craft.y - floorY < 18 } : { x: cam.x, z: cam.z, low: false };
-  dash.update(dt, me); souls.update(dt, me); shops.update(dt, me); traffic.group.visible = cam.mode !== 'orbit' || cam.dist < 600; if (traffic.group.visible) traffic.update(dt, me);
+  dash.update(dt, me); souls.update(dt, me); shops.update(dt, me); traffic.group.visible = cam.mode !== 'orbit' || cam.dist < 600; if (twin) twin.frame(real, me, now); else if (traffic.group.visible) traffic.update(dt, me);
   people.mesh.visible = cam.mode !== 'orbit' || cam.dist < 320; if (people.mesh.visible) people.update(dt, x, z);
   tour.update(dt, { x: me.x, z: me.z, y: cam.mode === 'orbit' ? cam.y : cam.py }, ridden ? ridden.yaw : cam.yaw);   signs.group.visible = cam.mode !== 'orbit' || cam.dist < 900; if (signs.group.visible) signs.update(dt, x, z); honk.update(dt, x, z); third.update(dt);
   const reach = (city.ring + 0.5) * 435; scene.fog.near = reach * 0.62 + (cam.mode === 'orbit' ? cam.dist * 0.7 : 0); scene.fog.far = reach * 1.02 + (cam.mode === 'orbit' ? cam.dist * 0.7 : 0);
@@ -359,6 +359,8 @@ function frame(now) {
   if (!window.KC3D.hold) renderer.render(scene, camera);
   requestAnimationFrame(frame);
 }
+// Opt-in: steady traffic steps and a replay of one archived day's light. Nothing is downloaded for it without ?twin=1.
+if (params.get('twin') === '1') import('./kc-twin.js').then((m) => { twin = m.start({ traffic, scene, sun, hemi, night, times: TIMES, zenith, gradient: skyGradient, low: LOW, still }); window.KC3D.twin = twin; }).catch(() => { $('say').textContent = 'The day replay could not load. The map works as usual.'; });
 window.KC3D = { honk, tour, signs, third, player, vision, cam2, openDock, Dock, shops, enter, enterNear, Inside, dash, traffic, souls, drive, people, craft, ship, city, cam, camera, go, setMode, setTime, scene, renderer, ground, pick, hold: false };
 const m = /^(-?\d+\.\d+),(-?\d+\.\d+)$/.exec(params.get('at') || '');
 if (m && onGrid(tileAt(+m[1], +m[2]).c, tileAt(+m[1], +m[2]).r)) go(+m[1], +m[2], 'Your spot'); else go(DISTRICTS[0].lat, DISTRICTS[0].lon, DISTRICTS[0].name);

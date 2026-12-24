@@ -1,0 +1,21 @@
+{
+  "file": "nasa-power-kansas-city-20251101.json",
+  "url": "https://power.larc.nasa.gov/api/temporal/hourly/point?parameters=T2M,WS10M,WD10M,PRECTOTCORR,ALLSKY_SFC_SW_DWN,RH2M,PS&community=RE&longitude=-94.5786&latitude=39.0997&start=20251101&end=20251101&format=JSON&time-standard=UTC",
+  "retrievedAt": "2026-12-24T02:06:59Z",
+  "httpStatus": 200,
+  "sha256": "738e64d0bf0876c05e64637187881470b46644c288b40311ac70bea37fac6af2",
+  "apiVersion": "v2.10.6",
+  "timeStandard": "UTC, stamped at the start of each hour",
+  "fillValue": -999,
+  "units": {
+    "T2M": "C",
+    "WS10M": "m/s",
+    "WD10M": "Degrees",
+    "PRECTOTCORR": "mm/hour",
+    "ALLSKY_SFC_SW_DWN": "Wh/m^2",
+    "RH2M": "%",
+    "PS": "kPa"
+  },
+  "license": "CC BY 4.0",
+  "note": "Response body stored byte for byte as received. Reanalysis and satellite-derived estimates for a grid cell, not a street-level station reading."
+}
