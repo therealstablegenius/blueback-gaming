@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#08131e">
+<title>THE DON • Vehicle Operations | Blueback Gaming</title>
+<link rel="stylesheet" href="./director-cam.css">
+</head>
+<body>
+<canvas id="world" aria-label="Vehicle operations in the hangar and cave sector"></canvas>
+<a id="director-back" href="./index.html">‹ Campaign</a><div id="director-notice" role="status" hidden></div><button id="director-show" hidden>Show controls</button><div id="shade"></div><section id="director-ui" hidden aria-label="Director camera"><div><small>THE DON / DIRECTOR CAM</small><strong id="director-phase"></strong><span id="director-time"></span><p id="director-message" role="status"></p></div><div><button id="director-replay">Replay</button> <button id="director-record">Record 15s (.webm)</button> <button id="director-clean">Hide HUD (H)</button> <button id="director-exit">Exit / Esc</button></div></section>
+<main id="hud">
+<header>
+ <div class="brand"><svg viewBox="0 0 58 34" fill="currentColor" aria-hidden="true"><path d="M29 1 40 28 29 22 18 28Z M0 6h22l-2 5H6zM8 14h11l-2 5h-3zM58 6H36l2 5h14zM50 14H39l2 5h3zM29 26l5 3-5 4-5-4Z"/></svg>
+ <div><h1>THE DON</h1><small>Vehicle operations</small></div></div>
+ <dl class="stats"><div><dt>Run time</dt><dd id="timer">00:00.0</dd></div><div><dt>Gates</dt><dd id="hud-gates">0 / 8</dd><div id="progress"></div></div><div><dt>Score</dt><dd id="score">0000</dd></div></dl>
+ <div class="top-buttons">
+ <button id="btn-voice" aria-label="Voice and radio sound" title="Voice and radio sound (V)" aria-pressed="true"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M1 7h4l6-5v16l-6-5H1Z"/><path d="M13 6q4 4 0 8m3-11q6 7 0 14" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Voice on</span></button>
+ <button id="pause" aria-label="Pause" title="Pause (Esc)"><svg viewBox="0 0 20 20" fill="currentColor"><path d="M4 2h4v16H4zm8 0h4v16h-4z"/></svg><span>Pause</span></button>
+ <button id="reset" aria-label="Reset to hangar" title="Reset to hangar"><svg viewBox="0 0 20 20" stroke="currentColor" stroke-width="2" fill="none"><path d="M3 9a7 7 0 1 1 1 6M3 2v7h7"/></svg><span>Reset</span></button>
+ </div>
+</header>
+<div id="dispatch">
+ <div id="guide" hidden></div>
+ <div id="cockpit-comms" role="status" hidden><small id="comms-sender"></small><p id="comms-text"></p></div>
+</div>
+<section id="intro"><small>Blueback Gaming &nbsp; / &nbsp; Hangar 01</small><h2>Cave Sector</h2><p>Clear eight 18 m rings. Switch vehicles mid-run. Ease off above 75% power to save reserve.</p></section>
+<div id="launch-wrap"><button class="primary" id="start">Start operation <span>→</span></button> <button id="director-start">Director Cam (D) · 15s</button> <button id="record-start">Record 15s (.webm)</button></div>
+<div id="touch" hidden><div><button aria-label="Climb" data-key="ArrowUp">▲︎</button><button aria-label="Steer left" data-key="ArrowLeft">◀︎</button><button aria-label="Descend" data-key="ArrowDown">▼︎</button><button aria-label="Steer right" data-key="ArrowRight">▶︎</button></div><div><button aria-label="Increase power" data-key="Equal">+</button><button aria-label="Decrease power" data-key="Minus">−</button></div></div>
+<footer>
+<div id="instruments">
+ <dl><dt>Pace</dt><dd><b id="hud-pace">0</b><span>m/s</span></dd><dt>Elevation</dt><dd id="hud-elev">1.4 m</dd></dl>
+ <div id="deck">
+ <div class="modes" role="group" aria-label="Vehicle mode">
+ <button id="btn-mode-air" data-domain="air"><kbd>1</kbd><svg viewBox="0 0 24 24"><path d="M11 3q1-4 2 0l1 6 9 6v2l-9-3-1 5 3 2v2l-4-1-4 1v-2l3-2-1-5-9 3v-2l9-6z"/></svg>Air</button>
+ <button id="btn-mode-sub" data-domain="sub"><kbd>2</kbd><svg viewBox="0 0 24 24"><path d="M1 8l4 3h2q1-2 4-2V5h4v4q8 1 8 5t-10 4q-5 0-7-3H5l-4 3z"/></svg>Sub</button>
+ <button id="btn-mode-ground" data-domain="ground"><kbd>3</kbd><svg viewBox="0 0 24 24"><path d="M1 15V9h5l2-4h8l4 6h3v5h-3a4 4 0 0 0-8 0h-2a4 4 0 0 0-8 0z"/><circle cx="6" cy="16" r="3"/><circle cx="16" cy="16" r="3"/></svg>Ground</button>
+ </div>
+ <div class="actions"><button id="btn-view" title="Camera (C)">Chase view</button><button id="btn-lights" title="Lights (L or X)">Lights on</button><button id="btn-role" title="Role (M)">Fly with The Don</button><button id="btn-rescue" aria-label="Rescue beacon" title="Rescue beacon (R)">Rescue</button></div>
+ </div>
+ <dl><dt>Power</dt><dd id="hud-power">60%</dd><meter id="power-bar" min="0" max="100" value="60"></meter><dt>System reserve</dt><dd id="hud-reserve">100%</dd><meter id="reserve-bar" min="0" max="100" value="100"></meter></dl>
+</div>
+<div id="hint">WASD / Arrows · Steer &amp; pitch &nbsp; +/− Power &nbsp; C View &nbsp; L Lights &nbsp; M Role &nbsp; R Rescue &nbsp; V Voice &nbsp; Esc Pause</div>
+</footer>
+</main>
+<dialog id="op-overlay" aria-labelledby="rc-title">
+ <div class="rank-heading"><div><small>Blueback Gaming &nbsp; / &nbsp; After-action report</small><h2 id="rc-title">Operation complete</h2><b id="rc-pb-badge" hidden>New personal best</b></div><div id="rc-grade"></div></div>
+ <dl><div><dt>Role and vehicle</dt><dd id="rc-role"></dd></div><div><dt>Sector</dt><dd id="rc-sector"></dd></div><div><dt>Time</dt><dd id="rc-time"></dd></div><div><dt>Reserve left</dt><dd id="rc-reserve"></dd></div><div><dt>Gates</dt><dd id="rc-gates"></dd></div><div><dt>Score</dt><dd id="rc-score"></dd></div></dl>
+ <div class="rank-actions"><button id="btn-download-card">Save card PNG</button><button id="btn-copy-score">Copy score</button><button id="btn-share-x">Share on X</button><button id="btn-hangar" class="primary">Return to hangar</button></div>
+ <p id="rc-feedback" role="status"></p>
+</dialog>
+<section id="failure" role="alert" hidden></section>
+<noscript>This game needs JavaScript and WebGL 2.</noscript>
+<script src="./director-cam.js"></script>
+</body>
+</html>

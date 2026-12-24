@@ -53,7 +53,7 @@ export function sitePagePolicy(path: string): string | undefined {
   if(path==='/the-don/index.html')return DON.replace("frame-src 'none'","frame-src 'self'");
   if(path==='/the-don/mobility.html')return DON.replace("frame-ancestors 'none'","frame-ancestors 'self'");
   if(path==='/the-don/garden.html')return DON.replace("frame-src 'none'","frame-src https://www.youtube-nocookie.com");
-  if(path==='/the-don/skyshield.html')return DON;
+  if(path==='/the-don/skyshield.html'||path==='/the-don/director-cam.html')return DON;
   if(path==='/room.html')return ROOM;
   if(path==='/casino-floor/black-salt.html')return SEEN;
   if(path==='/casino-floor/bb-sight-worker.js')return SF_WORKER;
