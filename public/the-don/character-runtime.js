@@ -1,6 +1,7 @@
 // Local deterministic fictional character state. Not consciousness, real biography, or an AI service.
 // Campaign outcomes are independent of the existing score/unlock save and contain no user identities.
-import {jokeCandidates,calmForHumor,validMotif,debriefJoke} from './character-humor.js';
+import {jokeCandidates,calmForHumor,calmForReflection,validMotif,debriefJoke} from './character-humor.js';
+import {createSpirit,observeSpirit,spiritValues,spiritStance,spiritCandidates} from './character-spirit.js';
 export const MEMORY_KEY = 'bb-the-don-character-v1';
 const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
 const number = (n, fallback, min, max) => typeof n === 'number' && Number.isFinite(n) ? clamp(n, min, max) : fallback;
@@ -12,6 +13,7 @@ export function sanitizeMemory(value) {
     const e = value.episodes[id];
     if (e?.complete !== true) continue;
     result.episodes[id] = {complete:true, morale:Math.round(number(e.morale,60,0,100)), trust:Math.round(number(e.trust,50,0,100))};
+    if(e.spirit&&typeof e.spirit==='object'&&!Array.isArray(e.spirit))result.episodes[id].spirit=spiritValues(e.spirit);
     const motif=validMotif(e.jokeMotif);if(motif)result.episodes[id].jokeMotif=motif;
   }
   return result;
@@ -54,11 +56,13 @@ export function createCharacterSession(episode, mode, memory, completed = []) {
   const priorEpisodes=Array.from(new Set([...Object.keys(records).map(Number),...(Array.isArray(completed)?completed:[])]))
     .filter(id=>Number.isInteger(id)&&id>=1&&id<episode.id).sort((a,b)=>a-b);
   const last=records[priorEpisodes.at(-1)];
+  const previousSpirit=priorEpisodes.slice().reverse().map(id=>records[id]?.spirit).find(Boolean);
   return {
     episode:episode.id, mode:mode==='don'?'don':'ally',
     speaker:mode==='don'?'COALITION PARTNER':'THE DON',
     goal:GOALS[episode.mode]||'Support the coalition', priorEpisodes,
     morale:last?.morale??60, trust:last?.trust??50,
+    spirit:createSpirit(previousSpirit),reflections:new Set(),nextReflection:18,
     healed:false, progress:0, lastProgress:0, elapsed:0, nextAuto:9, nextTalk:0, lastUpdate:0,
     counters:{}, lastLine:'', lastContext:null,
     priorJokeMotifs:priorEpisodes.map(id=>validMotif(records[id]?.jokeMotif)).filter(Boolean),
@@ -72,11 +76,14 @@ export function observeCharacter(c, s) {
   c.elapsed=s.time;
   const proximity=dist(s);
   const progress=s.episode.mode==='defend'?Math.floor(s.progress/10):s.episode.mode==='boss'?Math.floor(s.progress/67.5):Math.floor(s.progress);
+  const gained=Math.max(0,progress-c.progress);
+  let recovered=false;
   if(progress>c.progress){c.morale=clamp(c.morale+Math.min(6,(progress-c.progress)*3),0,100);c.progress=progress;}
   if(s.ally.hp<=0)c.healed=true;
-  else if(c.healed && s.ally.hp>=20){c.trust=clamp(c.trust+6,0,100);c.healed=false;}
+  else if(c.healed && s.ally.hp>=20){c.trust=clamp(c.trust+6,0,100);c.healed=false;recovered=true;}
   c.trust=clamp(c.trust+dt*(proximity<5&&s.ally.hp>0?.20:proximity>12?-.09:0),0,100);
   c.morale=clamp(c.morale+dt*(Math.min(s.player.hp,s.ally.hp)<30?-.35:proximity<5?.08:0),0,100);
+  observeSpirit(c.spirit,{dt,progress:gained,proximity,strained:Math.min(s.player.hp,s.ally.hp)<35,down:s.ally.hp<=0,recovered});
 }
 function context(c,s,manual) {
   if(s.player.hp<35)return 'wounded';
@@ -100,6 +107,17 @@ function maybeJoke(c,s,key) {
   c.lastContext=joke.callback?'humor-callback':'humor';
   c.lastProgress=c.progress;
   return c.speaker+': '+joke.text+' [fictional dialogue]';
+}
+function maybeReflection(c,s,key){
+  if(!['checkin','chapter','trust','low'].includes(key)||s.time<c.nextReflection||!calmForReflection(s))return null;
+  const reflection=spiritCandidates(c.episode,c.mode,spiritStance(c.spirit)).find(line=>!c.reflections.has(line.id));
+  if(!reflection)return null;
+  c.reflections.add(reflection.id);
+  c.nextReflection=s.time+26;
+  c.lastLine=reflection.text;
+  c.lastContext='spirit';
+  c.lastProgress=c.progress;
+  return c.speaker+': '+reflection.text+' [fictional dialogue]';
 }
 function issue(c,key) {
   const lines=key==='chapter'?CHAPTER[c.episode]:LINES[key];
@@ -133,7 +151,7 @@ export function nextCharacterLine(c,s,{manual=false}={}) {
     c.nextAuto=s.time+12;
   }
   const key=context(c,s,manual);
-  return maybeJoke(c,s,key)||issue(c,key);
+  return maybeJoke(c,s,key)||maybeReflection(c,s,key)||issue(c,key);
 }
 // A successful debrief offers a light moment even if no calm window occurred in the arena.
 export function completionBanter(c,s) {
@@ -146,13 +164,14 @@ export function recordCompletion(memory,c,s) {
   if(s.status!=='complete'||s.episode.id!==c.episode||!Number.isInteger(c.episode)||c.episode<1||c.episode>9)return next;
   // One finalized outcome per episode. Replaying cannot farm campaign trust or rewrite later memories.
   if(!next.episodes[c.episode]){
-    next.episodes[c.episode]={complete:true,morale:Math.round(clamp(c.morale,0,100)),trust:Math.round(clamp(c.trust,0,100))};
+    next.episodes[c.episode]={complete:true,morale:Math.round(clamp(c.morale,0,100)),trust:Math.round(clamp(c.trust,0,100)),spirit:spiritValues(c.spirit)};
     const motif=validMotif(c.jokeMotif);if(motif)next.episodes[c.episode].jokeMotif=motif;
   }
   return next;
 }
 export function characterSnapshot(c) {
-  return c?{speaker:c.speaker,goal:c.goal,morale:Math.round(c.morale),trust:Math.round(c.trust),priorEpisodes:[...c.priorEpisodes],lastContext:c.lastContext, jokeCount:c.jokeCount,lastJokeId:c.lastJokeId}:null;
+  return c?{speaker:c.speaker,goal:c.goal,morale:Math.round(c.morale),trust:Math.round(c.trust),priorEpisodes:[...c.priorEpisodes],lastContext:c.lastContext, jokeCount:c.jokeCount,lastJokeId:c.lastJokeId,
+    spirit:{...spiritValues(c.spirit),stance:spiritStance(c.spirit)},reflectionCount:c.reflections.size}:null;
 }
 
 // Archival records are displayed separately, never used as game dialogue or lip-sync.

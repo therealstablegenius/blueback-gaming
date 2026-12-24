@@ -26,6 +26,10 @@ with sync_playwright() as p:
         assert snap['rig']['player']['don']==(mode=='don') and snap['rig']['ally']['don']==(mode=='ally')
         expected='THE DON' if mode=='ally' else 'COALITION PARTNER'
         assert snap['character']['speaker']==expected, snap
+        assert snap['character']['spirit']=={'conviction':65,'courage':60,'hope':60,'stance':'Steadfast'}
+        assert pg.locator('#spirit-status').is_visible()
+        assert 'Spirit · Steadfast' in pg.locator('#spirit-status').inner_text()
+        assert 'Conviction 65' in pg.locator('#spirit-status').inner_text()
         # Browser-module fixture exercises a deterministic quiet moment without changing the real arena.
         humor=pg.evaluate('''async mode => {
           const {EPISODES}=await import('/the-don/campaign.js');
@@ -40,6 +44,22 @@ with sync_playwright() as p:
         assert humor['count']==67 and humor['context']=='humor'
         assert humor['joke'].startswith(expected+': ') and '[fictional dialogue]' in humor['joke']
         assert humor['debrief'].startswith(expected+': ') and '[fictional dialogue]' in humor['debrief']
+        # Exercise the reflection in the browser runtime with a deterministic quiet arena.
+        reflection=pg.evaluate('''async mode => {
+          const {EPISODES}=await import('/the-don/campaign.js');
+          const {createRun}=await import('/the-don/game-core.js');
+          const {createCharacterSession,openingLine,nextCharacterLine,observeCharacter,recordCompletion,characterSnapshot}=await import('/the-don/character-runtime.js');
+          const ep=EPISODES[0],state=createRun(ep,mode),memory={version:1,episodes:{}},c=createCharacterSession(ep,mode,memory);
+          openingLine(c,ep);state.time=20;state.drones=[];c.nextJoke=40;
+          const line=nextCharacterLine(c,state,{manual:true}),context=c.lastContext;
+          state.progress=3;observeCharacter(c,state);state.status='complete';
+          const saved=recordCompletion(memory,c,state);
+          const next=createCharacterSession(EPISODES[1],mode==='ally'?'don':'ally',saved);
+          return {line,context,spirit:characterSnapshot(c).spirit,next:characterSnapshot(next).spirit};
+        }''',mode)
+        assert reflection['context']=='spirit' and reflection['line'].startswith(expected+': ')
+        assert '[fictional dialogue]' in reflection['line']
+        assert reflection['spirit']['conviction']>65 and reflection['spirit']==reflection['next']
         assert not pg.locator('#result-banter').is_visible()
         assert '[fictional dialogue]' in pg.locator('#caption').inner_text()
         pg.wait_for_function("""() => {
@@ -141,7 +161,28 @@ with sync_playwright() as p:
         if screenshot_dir:
           Path(screenshot_dir).mkdir(parents=True,exist_ok=True)
           pg.screenshot(path=str(Path(screenshot_dir)/f'don-{label}-{mode}.png'),timeout=18000)
-        print(json.dumps({'viewport':label,'mode':mode,'speaker':expected,'heading_error_before':initial_error,'check_in_pose':facing,'move_x':pg.evaluate('window.TheDon.snapshot().player.x')-before,'close_px':close['camera'],'wide_px':wide['camera'],'page_errors':errors}),flush=True)
+        move_x=pg.evaluate('window.TheDon.snapshot().player.x')-before
+        # Seed a prior completed chapter in this fresh test context and verify the actual
+        # game loads that local memory into episode two and displays it on the HUD.
+        pg.evaluate('''mode => {
+          localStorage.setItem('bb-the-don-v1',JSON.stringify({mode,completed:[1],best:{},narration:false}));
+          localStorage.setItem('bb-the-don-character-v1',JSON.stringify({version:1,episodes:{
+            1:{complete:true,morale:75,trust:70,spirit:{conviction:82,courage:78,hope:83}}
+          }}));
+        }''',mode)
+        pg.reload(wait_until='domcontentloaded',timeout=30000)
+        pg.wait_for_function("document.body.dataset.ready === 'true'",timeout=45000)
+        pg.locator('#continue').click()
+        assert 'EPISODE 2' in pg.locator('#episode-num').inner_text()
+        pg.locator('#launch').click()
+        pg.wait_for_function("window.TheDon.snapshot().screen === 'playing'")
+        restored=pg.evaluate('window.TheDon.snapshot().character.spirit')
+        assert restored=={'conviction':82,'courage':78,'hope':83,'stance':'Resolute'}
+        assert 'Spirit · Resolute' in pg.locator('#spirit-status').inner_text()
+        bounds=pg.locator('#spirit-status').bounding_box()
+        assert 0<=bounds['x'] and bounds['x']+bounds['width']<=opts['viewport']['width']
+        assert not errors,errors
+        print(json.dumps({'viewport':label,'mode':mode,'speaker':expected,'heading_error_before':initial_error,'check_in_pose':facing,'move_x':move_x,'close_px':close['camera'],'wide_px':wide['camera'],'spirit_reflection':reflection['context'],'restored_spirit':restored,'page_errors':errors}),flush=True)
         ctx.close()
     browser.close()
 

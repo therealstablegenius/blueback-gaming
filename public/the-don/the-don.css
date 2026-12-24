@@ -13,3 +13,6 @@ body[data-inspecting] #hud .mission-hud,body[data-inspecting] #hud .health-hud,b
 @media (pointer:coarse) and (orientation:portrait),(max-width:700px) and (orientation:portrait){
  body:not([data-inspecting]) #caption{left:10px;transform:none;max-width:calc(100% - 116px)}
 }
+
+#spirit-status{grid-column:1/-1;color:var(--gold);font-size:.7rem;line-height:1.25;white-space:pre-line;font-variant-numeric:tabular-nums}
+@media(pointer:coarse),(max-width:700px){#spirit-status{font-size:.6rem}}

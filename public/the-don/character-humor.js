@@ -49,10 +49,13 @@ export function jokeCandidates(episode,mode,priorMotifs=[]){
 }
 const near=(p,a,b,r)=>Math.min(Math.hypot(p.x-a.x,p.z-a.z),Math.hypot(p.x-b.x,p.z-b.z))<r;
 // Conservative presentation gate; does not alter AI, combat, score or mission simulation.
-export function calmForHumor(s,c){
-  if(s.status!=='playing'||s.extraction||s.player.hp<65||s.ally.hp<65||c.morale<45||c.trust<45||Math.hypot(s.player.x-s.ally.x,s.player.z-s.ally.z)>5)return false;
+export function calmForReflection(s){
+  if(s.status!=='playing'||s.extraction||s.player.hp<65||s.ally.hp<65||Math.hypot(s.player.x-s.ally.x,s.player.z-s.ally.z)>5)return false;
   if(s.shieldActive>0||s.damageCd>0||s.events?.length||s.episode.mode==='defend'&&s.beacon.hp<75)return false;
   if(s.drones?.some(d=>d.hp>0&&near(d,s.player,s.ally,21))||s.boss?.hp>0&&near(s.boss,s.player,s.ally,30))return false;
   if(s.enemyShots?.some(p=>near(p,s.player,s.ally,14))||s.shots?.some(p=>near(p,s.player,s.ally,10)))return false;
   return true;
+}
+export function calmForHumor(s,c){
+  return c.morale>=45&&c.trust>=45&&calmForReflection(s);
 }

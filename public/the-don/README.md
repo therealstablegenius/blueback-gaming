@@ -69,5 +69,15 @@ On the previous branch head, a browser reproduction delivered The Don's check-in
 
 Physical devices, controller hardware, full nine-episode browser playthroughs and recorded speech/lip-sync require separate verification.
 
+## Spirit and purpose — 2026-12-23
+
+The fictional coalition now carries a shared spirit across all nine episodes and either playable role. Conviction reflects following through on the mission purpose, courage reflects staying together during hardship, and hope responds to strain, separation, support, recovery and objective progress. Values are bounded from 0 to 100; they describe authored simulated character behavior and do not determine combat ability, movement, score, or mission outcomes.
+
+The HUD shows the three values and a stance (Strained, Steadfast or Resolute). The episode results show the session's spirit. Successful chapters retain their first finalized spirit outcome locally with the existing character memory. Older saves without spirit data retain compatible default values or the most recent recorded prior spirit. Failed missions and replays cannot replace a finalized memory or expose a future chapter.
+
+Thirty original lines include a purpose reflection for every chapter in each role and two distinct lines for each stance in each role. Faith and hope are expressed as fictional story dialogue. The existing joke bank and historical quotations remain separate. Reflections rotate without repeating within a session, with an 18-second initial wait, a 26-second cooldown, and the existing calm-arena gate. Immediate objectives, injury, separation and existing humor retain priority.
+
+Verification: 26/26 Node test groups (including all nine chapter outcomes, both role voices, recovery and rotation, legacy saves and state bounds), four JavaScript syntax checks and Python smoke-harness compilation passed. All 4/4 Chromium 158 software-WebGL cases passed on desktop (1366×768) and touch-emulated mobile (390×844), with zero uncaught page errors. Each case launched episode one, exercised a reflection in an isolated browser-module fixture and then loaded episode two from a seeded local save. The actual restored HUD displayed conviction 82, courage 78, hope 83 and Resolute in every case. Existing movement, camera and gesture tests passed as well. Full live campaign completion, the rendered result panel through normal mission completion, physical hardware and audio remain to be verified.
+
 ## Credits and boundaries
 Original Howard Rice Media / Blueback Gaming story and implementation. See campaign.js for factual biographical source links and separately labeled fictional dialogue. The titular public figure is not represented as actually having served in this fictional conflict. Enemies are machines in imaginary arenas. Existing games, backend and payment systems remain untouched.
