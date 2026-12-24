@@ -49,14 +49,30 @@ const LINES = {
   checkin:['I am listening. What matters now is getting everyone home.','We are still here. Let us keep checking in.']
 };
 export const FICTIONAL_LINE_COUNT = Object.values(CHAPTER).flat().length + Object.values(LINES).flat().length;
+// Recollections of completed fictional story objectives, never personal real-world experiences.
+const MEMORY_CALLBACKS = Object.freeze({
+  1:Object.freeze({ally:'I still think about the survivors we brought home. That is why we are here.',don:'We brought those stranded survivors to safety. Let us keep that promise.'}),
+  2:Object.freeze({ally:'The relief beacon stayed lit. I remember the volunteers who made that possible.',don:'The relief beacon got its message through. The volunteers are counting on us again.'}),
+  3:Object.freeze({ally:'We brought the evidence out of the dunes. Now we owe those records our attention.',don:'The evidence modules are with the coalition. I have not forgotten what they mean.'}),
+  4:Object.freeze({ally:'Our witness made it out safely. That kind of trust matters to me.',don:'The witness reached the protected transport. We earned a little more trust that day.'}),
+  5:Object.freeze({ally:'We recovered the archive. The people deserve the truth those records hold.',don:'The archival records are safe with the coalition. That work was worth doing.'}),
+  6:Object.freeze({ally:'I remember those relief volunteers working together. Quite a team.',don:'The assembly point held, and the volunteers finished their preparations. We can build on that.'}),
+  7:Object.freeze({ally:'Seeing those families reach the refuge is something I will carry with me.',don:'Four civilians reached the refuge. I remember the relief on that assignment.'}),
+  8:Object.freeze({ally:'We brought the restoration modules back to the garden. Let us finish what we started.',don:'The restoration modules are with the garden team. Our work there still matters.'})
+});
+export const MEMORY_CALLBACK_COUNT = Object.values(MEMORY_CALLBACKS).reduce((n,bank)=>n+Object.keys(bank).length,0);
 const GOALS = {rescue:'Evacuate survivors',escort:'Protect the witness',collect:'Recover the records',defend:'Support relief crew',boss:'Restore local control'};
 
 export function createCharacterSession(episode, mode, memory, completed = []) {
   const records=sanitizeMemory(memory).episodes;
   const priorEpisodes=Array.from(new Set([...Object.keys(records).map(Number),...(Array.isArray(completed)?completed:[])]))
     .filter(id=>Number.isInteger(id)&&id>=1&&id<episode.id).sort((a,b)=>a-b);
-  const last=records[priorEpisodes.at(-1)];
-  const previousSpirit=priorEpisodes.slice().reverse().map(id=>records[id]?.spirit).find(Boolean);
+  // Campaign completion may predate character memory or survive a blocked memory write.
+  // Use the latest available prior outcome, never reset a known bond merely because
+  // a newer completed episode has no corresponding relationship record.
+  const priorRecords=priorEpisodes.slice().reverse().map(id=>records[id]).filter(Boolean);
+  const last=priorRecords[0];
+  const previousSpirit=priorRecords.map(record=>record.spirit).find(Boolean);
   return {
     episode:episode.id, mode:mode==='don'?'don':'ally',
     speaker:mode==='don'?'COALITION PARTNER':'THE DON',
@@ -120,7 +136,8 @@ function maybeReflection(c,s,key){
   return c.speaker+': '+reflection.text+' [fictional dialogue]';
 }
 function issue(c,key) {
-  const lines=key==='chapter'?CHAPTER[c.episode]:LINES[key];
+  const recall=key==='memory'?MEMORY_CALLBACKS[c.priorEpisodes.at(-1)]?.[c.mode]:null;
+  const lines=recall?[recall]:key==='chapter'?CHAPTER[c.episode]:LINES[key];
   const offset=c.counters[key]||0;
   let selected=lines[offset%lines.length];
   if(selected===c.lastLine)selected=lines[(offset+1)%lines.length];

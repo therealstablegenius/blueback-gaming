@@ -277,5 +277,26 @@ The parent companion was invisible in all four fixtures; the revised companion a
 
 **Not executed:** the terminal and checkout environment failed to initialize, so the native Node test runner, actual Chromium desktop/touch-browser rendering, physical devices/controller input, GPU shaders, visual pose/occlusion review, full campaign playthrough and production build remain pending. Reproduce with `node --test the-don-tests/recovery-rig.test.mjs` and `node --test the-don-tests/*.test.mjs` when the environment recovers. Prioritize the four browser role/viewport checks (including recovery, gaze and actual 3D pose) before further character refinement. Development branch only, no main merge or deployment.
 
+## Chapter-specific recollection and sparse-save continuity — 2026-12-24
+
+Two related continuity defects remained at parent 77c1c2df: a completed chapter without a character-memory record (legacy or interrupted local writes) reset the next episode's morale and trust to 60/50 even when a valid earlier relationship outcome existed; the existing memory opening also repeated the same unspecific remark regardless of which chapter the coalition actually completed.
+
+The isolated character runtime now takes the most recent available, strictly earlier finalized relationship record. The list of completed chapters still comes from the same validated union of campaign completion and finalized memory, and spirit still uses the most recent prior record that actually has spirit values. If no relationship record is available, the original defaults remain. There is no fabricated outcome, backfill, new storage key or schema change. Replaying earlier episodes cannot import future progress or modify finalized outcomes.
+
+Sixteen original, explicitly fictional callbacks (eight preceding completed chapter objectives, each with a Don and coalition-partner variant) give the speaker a specific recollection of a prior assignment: survivors, relief beacon, evidence, witness, archive, volunteers, refuge or restoration modules. The ninth episode has no subsequent chapter to recall it from. The existing 36-line base bank, humor and spirit banks, role labels, dialogue timing, injury/urgent-context precedence and separately labeled historical quotations remain intact. Callbacks are based only on earlier recorded completion, not on the real person's biography or military experience. These are authored simulation mechanics, not actual memories or consciousness.
+
+Measured in deterministic fixtures for both playable roles:
+
+| Case | Parent | Revised |
+|---|---|---|
+| Prior recorded morale/trust 79/87, followed by a completed chapter lacking character memory | 60/50 | 79/87 |
+| Chapter 3–9 following one sparse-save gap | Default relationship despite older record | Most recent valid earlier bond |
+| Most recent completed assignment is the witness escort | Same generic memory line | Role-specific witness callback |
+| No character record, or replay with only future records | Defaults | Unchanged defaults |
+
+**Actual verification:** all three new regression groups reproduced failures against the parent; all 50 groups passed with the revised code (47 existing groups and three new groups, including 14 role/chapter gap fixtures, 16 distinct role-specific recollections and skipped/future-chapter checks). The fetched test and source module bodies executed in V8 with import/export and Node assertion/hook setup adapted, using the official MIT-licensed Three.js r170 build (blob 6bc78149; matching package.json's pinned 0.170.0) for the existing CPU-skinned geometry and camera projection tests. Existing recovery, rig, gait, gaze, gesture, HUD, dialogue and both role tests passed; this is not the native Node test runner or actual WebGL/browser verification.
+
+**Not executed:** isolated terminal/checkout initialization again failed before the environment was available. No actual Chromium desktop/mobile rendering, screenshots, hardware controller, physical device, recorded audio/lip-sync or full campaign browser playthrough was performed. Reproduce with `node --test the-don-tests/continuity-gap.test.mjs` and `node --test the-don-tests/*.test.mjs` once the executor is restored. First priority is still the four pending desktop/touch browser role checks, including the preceding recovery pose and opening-dialogue expression; then approved skinned likeness and animation refinement. Development branch only; no main merge, release gate bypass, or deployment.
+
 ## Credits and boundaries
 Original Howard Rice Media / Blueback Gaming story and implementation. See campaign.js for factual biographical source links and separately labeled fictional dialogue. The titular public figure is not represented as actually having served in this fictional conflict. Enemies are machines in imaginary arenas. Existing games, backend and payment systems remain untouched.
