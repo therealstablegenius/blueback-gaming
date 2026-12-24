@@ -60,8 +60,8 @@ test('catalog handlers equip, search, combine filters, release preview and prese
   assert.ok(control.hidden&&catalog.hidden);
   ui.setRole('don',9);catalogToggle.click();
   assert.equal(results.textContent,'58 of 58 equipment entries');assert.equal(visible().length,58);
-  const support=['veil-vest','dune-mask','medsling','float','relay-tower'];
-  assert.equal(rows.filter(r=>r.children.some(n=>n.dataset.preview)).length,43);
+  const support=['veil-vest','dune-mask','medsling','float','relay-tower','storybox','field-grid','shelter','lightbridge','triage'];
+  assert.equal(rows.filter(r=>r.children.some(n=>n.dataset.preview)).length,48);
   filter.value='concept';filter.dispatchEvent(new Event('change'));
   for(const id of support){
    const item=row(id);assert.ok(visible().includes(id),id);

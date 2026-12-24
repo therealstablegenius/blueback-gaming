@@ -33,7 +33,13 @@ with sync_playwright() as p:
    for value,count in [('utility',9),('baseline',2),('concept',18),('all',58)]:
     page.locator('#equipment-filter').select_option(value)
     assert page.locator('#equipment-catalog [data-asset-id]:visible').count()==count
-   assert page.locator('#equipment-catalog [data-preview]').count()==43
+   assert page.locator('#equipment-catalog [data-preview]').count()==48
+   for concept in ['storybox','field-grid','shelter','lightbridge','triage']:
+    row=page.locator('#equipment-catalog [data-asset-id='+concept+']')
+    assert row.get_attribute('data-readiness')=='concept'
+    assert '3D prototype · inspection only' in row.inner_text()
+    assert row.locator('[data-preview]').count()==1
+    assert row.locator('[data-equip], [data-vehicle]').count()==0
    page.locator('#brief-back').click()
    print(f'{label} chapter {ep}: links and filters verified',flush=True)
   assert not errors,errors

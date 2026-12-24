@@ -7,7 +7,9 @@ const palettes={
  glyph:[0xd5cbb2,0xffae69],supply:[0x39796e,0xe8cf88],lifeline:[0x3c5f4b,0x9be6aa],cairn:[0x5a665b,0xe1bc72],wren:[0x63766c,0x80e0c0],
  zephyr:[0x64737c,0x8dd9f1],silt:[0x536f72,0xffbd71],mosaic:[0x57605c,0x9be4ab],
  'veil-vest':[0x34495a,0x8fd6d2],'dune-mask':[0xb59e7c,0x83dbe5],medsling:[0x2f7070,0xb7edda],
- float:[0xf48b40,0xffe5a5],'relay-tower':[0x3a686b,0xb1e9d6]
+ float:[0xf48b40,0xffe5a5],'relay-tower':[0x3a686b,0xb1e9d6],storybox:[0x485879,0x9ad8fa],
+ 'field-grid':[0x566976,0xf3bf72],shelter:[0x839c92,0xe6d79b],
+ lightbridge:[0x596a74,0x8ce2ec],triage:[0xd9d9c9,0x73d4ab]
 };
 export const MODEL_IDS=Object.freeze(Object.keys(palettes));
 const vehicleIds=new Set(['cairn','wren','zephyr','silt','mosaic']);
@@ -149,6 +151,69 @@ function utility(id,high,m){
    b(crown,shell,.16,.13,.15,.2,.06,0);
    if(high){for(let i=0;i<3;i++)b(crown,edge,.07,.065,.21,Math.sin(i*2.094)*.3,.045,Math.cos(i*2.094)*.3,0,i*2.094);
      for(const x of [-.15,.15])b(g,light,.055,.15,.035,x,.31,.295);}
+ }else if(id==='storybox'){
+   // Fictional story archive console: a rounded-off silhouette, open display
+   // and a decorative circular record glyph. No real terminal electronics.
+   b(g,dark,1.18,.15,.8,0,.13);b(g,shell,1.06,.25,.72,0,.32);
+   b(g,edge,1.0,.055,.65,0,.47);
+   const screen=new T.Group();screen.position.set(0,.54,-.32);screen.rotation.x=-.14;g.add(screen);
+   plate(screen,shell,[[-.56,0],[-.56,.68],[-.46,.76],[.46,.76],[.56,.68],[.56,0]],.12);
+   b(screen,glass,.91,.56,.055,0,.41,.08);
+   const dial=new T.Group();dial.position.set(.22,.42,.13);screen.add(dial);g.userData.storyDial=dial;
+   ring(dial,light,.13,.018,high?16:8,0,0,0,0);
+   b(dial,light,.1,.035,.035,.065,0,0);
+   b(g,light,.25,.028,.1,-.28,.514,.14);
+   if(high){for(const z of [-.21,.01,.23])b(g,dark,.2,.028,.055,.29,.511,z);
+     for(const y of [.26,.39,.52])b(screen,light,.24,.027,.025,-.22,y,.12);
+     for(const x of [-.39,.39])c(g,edge,.065,.065,.21,12,x,.53,-.32,0,0,Math.PI/2);}
+ }else if(id==='field-grid'){
+   // Fictional energy tokens in a transport cradle; no battery construction.
+   b(g,dark,1.18,.15,.91,0,.14);
+   for(const x of [-.34,.34])b(g,edge,.12,.1,.75,x,.235);
+   for(const x of [-.28,.28]){
+     plate(g,shell,[[-.22,0],[-.22,.66],[-.12,.75],[.12,.75],[.22,.66],[.22,0]],.6,x,.24);
+     b(g,dark,.34,.35,.025,x,.64,.315);b(g,light,.2,.08,.04,x,.70,.337);
+     if(high){for(const z of [-.24,.24])b(g,edge,.38,.055,.07,x,.405,z);
+       b(g,edge,.2,.055,.27,x,1.01);}
+   }
+   const core=new T.Group();core.position.y=1.14;g.add(core);g.userData.fieldCore=core;
+   mesh(core,new T.OctahedronGeometry(.13,0),light);
+   if(high)ring(core,edge,.2,.023,12,0,0,0,0);
+ }else if(id==='shelter'){
+   // Open-sided stylized aid pavilion; purely environmental concept art.
+   b(g,dark,1.5,.1,1.8,0,.11);
+   for(const x of [-.66,.66])for(const z of [-.72,.72])b(g,edge,.08,.79,.08,x,.55,z);
+   for(const sign of [-1,1])b(g,shell,.79,.085,1.88,sign*.35,1.12,0,0,0,-sign*.33);
+   b(g,light,.1,.08,1.9,0,1.267);
+   b(g,shell,1.29,.48,.055,0,.53,-.77);
+   if(high){for(const z of [-.82,0,.82])for(const sign of [-1,1])b(g,edge,.79,.075,.045,sign*.35,1.19,z,0,0,-sign*.33);
+     for(const x of [-.66,.66])b(g,dark,.16,.07,1.59,x,.065);}
+ }else if(id==='lightbridge'){
+   // Futuristic illuminated traversal prop for scripted game stages only.
+   // The glowing bands and segmented silhouette are not a structural design.
+   for(const z of [-.75,0,.75]){
+     b(g,dark,.99,.14,.70,0,.15,z);
+     b(g,shell,.86,.075,.58,0,.26,z);
+     b(g,light,.07,.035,.49,0,.32,z);
+     if(high){for(const x of [-.42,.42])b(g,edge,.065,.085,.55,x,.29,z);
+       for(const x of [-.23,.23])b(g,dark,.15,.025,.07,x,.31,z);}
+   }
+   for(const z of [-1.18,1.18])b(g,edge,1.08,.095,.15,0,.18,z);
+   if(high)for(const x of [-.55,.55])b(g,light,.035,.065,1.9,x,.26);
+ }else if(id==='triage'){
+   // Compact fictional relief kiosk, not medical equipment or a clinic plan.
+   b(g,dark,1.35,.12,1.45,0,.11);
+   b(g,shell,1.21,.92,1.25,0,.64);
+   b(g,edge,1.33,.12,1.36,0,1.14);
+   b(g,dark,.69,.69,.07,0,.53,.65);
+   b(g,glass,.61,.29,.07,0,.74,.70);
+   b(g,shell,.81,.07,.43,0,1.04,.8,Math.PI*.08);
+   for(const x of [-.52,.52])b(g,light,.085,.75,.045,x,.64,.667);
+   const marker=new T.Group();marker.position.set(0,1.33,0);g.add(marker);g.userData.triageMarker=marker;
+   mesh(marker,new T.OctahedronGeometry(.17,0),light);
+   if(high){ring(marker,edge,.24,.026,16);
+     for(const x of [-.62,.62]){b(g,glass,.055,.30,.55,x,.76,-.13);b(g,edge,.052,.045,.61,x,.54,-.13);}
+     b(g,light,.38,.055,.04,0,.32,.71);b(g,edge,.59,.08,.05,0,.18,-.65);}
  }else if(id==='lifeline'){
    c(g,dark,.28,.43,.2,6,0,.13);c(g,shell,.22,.27,.54,n,0,.5);c(g,light,.26,.26,.28,n,0,.88);
    c(g,edge,.15,.29,.11,n,0,1.075);
@@ -185,7 +250,7 @@ function vehicle(id,high,m){
 export function createAssetModel(id){
  if(!MODEL_IDS.includes(id))return null;
  const [base,accent]=palettes[id];
- const soft=['veil-vest','medsling','float'].includes(id);
+ const soft=['veil-vest','medsling','float','shelter'].includes(id);
  const materials={shell:std(base,soft?.76:.48,soft?.08:.46),dark:std(0x202a2d,.81,.15),edge:std(0xadb8b9,.35,.75),light:std(accent,.37,.24,{emissive:accent,emissiveIntensity:.65}),glass:std(0x426975,.18,.35)};
  const lod=new T.LOD(),build=high=>(vehicleIds.has(id)?vehicle:utility)(id,high,materials);
  const near=build(true),far=build(false);lod.addLevel(near,0);lod.addLevel(far,vehicleIds.has(id)?70:58,.15);
@@ -198,6 +263,9 @@ export function animateAsset(model,time){
    if(level.userData.glyphDial)level.userData.glyphDial.rotation.y=time*1.8;
    if(level.userData.floatBeacon){level.userData.floatBeacon.position.y=.5+.035*Math.sin(time*3);level.userData.floatBeacon.rotation.y=time*1.2;}
    if(level.userData.relayCrown)level.userData.relayCrown.rotation.y=time*1.4;
+   if(level.userData.storyDial)level.userData.storyDial.rotation.z=time*1.35;
+   if(level.userData.fieldCore){level.userData.fieldCore.position.y=1.14+.045*Math.sin(time*3);level.userData.fieldCore.rotation.y=time*1.5;}
+   if(level.userData.triageMarker){level.userData.triageMarker.position.y=1.33+.035*Math.sin(time*2);level.userData.triageMarker.rotation.y=time*1.2;}
    if(level.userData.supplySeal){level.userData.supplySeal.position.y=1.145+.055*Math.sin(time*5);level.userData.supplySeal.rotation.y=time*2;}
  }
 }

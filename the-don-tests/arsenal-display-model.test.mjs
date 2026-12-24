@@ -39,7 +39,7 @@ test('all nine utility previews retain the prior asset model and only supported 
   preview.pose(.5,false);assert.equal(preview.root.levels[0].object.visible,true);
   preview.dispose();preview.dispose();
  }
- const support=['veil-vest','dune-mask','medsling','float','relay-tower'];
+ const support=['veil-vest','dune-mask','medsling','float','relay-tower','storybox','field-grid','shelter','lightbridge','triage'];
  for(const a of ARSENAL.filter(x=>x.ready==='concept'||x.ready==='baseline')){
   const preview=createDisplayModel(a.id);
   if(support.includes(a.id)){

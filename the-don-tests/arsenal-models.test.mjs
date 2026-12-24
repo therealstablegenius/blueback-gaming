@@ -7,11 +7,12 @@ const hook=registerHooks({resolve(specifier,context,nextResolve){
  if(specifier==='../casino-floor/three.module.js' && !existsSync(deployed))return nextResolve('three',context);
  return nextResolve(specifier,context);
 }});
-const {MODEL_IDS,createAssetModel,animateAsset,disposeAsset,modelTriangleBudget}=await import('../public/the-don/arsenal-models.js');
+const {MODEL_IDS,createAssetModel,animateAsset,disposeAsset,modelTriangleBudget,setAssetLOD}=await import('../public/the-don/arsenal-models.js');
 hook.deregister();
+const {Box3,Vector3,Sphere,PerspectiveCamera}=existsSync(deployed)?await import(deployed.href):await import('three');
 import {UTILITY} from '../public/the-don/arsenal.js';
 test('original PBR models have near/far geometry with finite vertex data and lower far-level triangle budgets',()=>{
- assert.equal(MODEL_IDS.length,19);
+ assert.equal(MODEL_IDS.length,24);
  for(const a of UTILITY)assert.ok(MODEL_IDS.includes(a.id));
  for(const id of MODEL_IDS){
    const m=createAssetModel(id),counts=modelTriangleBudget(m);
@@ -54,6 +55,71 @@ test('five support concepts use bounded detailed and reduced PBR meshes, with ma
     assert.deepEqual(a.rotation.toArray(),b.rotation.toArray(),id);
     assert.equal(a.rotation.y,angle*(id==='float'?1.2:1.4),id);
    }
+  }
+  disposeAsset(model);
+ }
+});
+
+test('story, energy, shelter, traversal and relief concepts use bounded PBR geometry and identical decorative LOD poses',()=>{
+ const expected={
+  storybox:{near:[452,16],far:[188,8],pose:['storyDial','z',1.35]},
+  'field-grid':{near:[348,17],far:[132,10],pose:['fieldCore','y',1.5]},
+  shelter:{near:[204,17],far:[108,9]},
+  lightbridge:{near:[300,25],far:[132,11]},
+  triage:{near:[368,16],far:[104,9],pose:['triageMarker','y',1.2]}
+ };
+ for(const [id,expect] of Object.entries(expected)){
+  const model=createAssetModel(id),counts=modelTriangleBudget(model);
+  for(const tier of ['near','far']){
+   assert.deepEqual([counts[tier].triangles,counts[tier].meshes],expect[tier],id+':'+tier);
+   assert.ok(counts[tier].triangles<=500&&counts[tier].meshes<=25,id);
+   const level=model.userData[tier];
+   level.traverse(o=>{
+    if(!o.isMesh)return;
+    o.geometry.computeBoundingBox();
+    assert.ok(!o.geometry.boundingBox.isEmpty(),id);
+    assert.ok(o.geometry.attributes.position.array.every(Number.isFinite),id);
+    assert.ok(o.geometry.attributes.normal.array.every(Number.isFinite),id);
+    assert.ok(o.material.isMeshStandardMaterial,id);
+    assert.ok(o.material.roughness>=0&&o.material.roughness<=1,id);
+    assert.ok(o.material.metalness>=0&&o.material.metalness<=1,id);
+   });
+  }
+  for(const time of [0,.4,1.9,3.2]){
+   animateAsset(model,time);
+   if(expect.pose){
+    const [key,axis,rate]=expect.pose,high=model.userData.near.userData[key],low=model.userData.far.userData[key];
+    assert.deepEqual(high.position.toArray(),low.position.toArray(),id);
+    assert.deepEqual(high.rotation.toArray(),low.rotation.toArray(),id);
+    assert.equal(high.rotation[axis],time*rate,id);
+   }
+  }
+  disposeAsset(model);
+ }
+});
+
+test('five concept models fit the current locker camera through all eight turns in either detail tier',()=>{
+ // CPU projection using the existing static turntable's dimensions/camera.
+ // This does not certify real WebGL rendering, shading, or responsive layout.
+ for(const id of ['storybox','field-grid','shelter','lightbridge','triage']){
+  const model=createAssetModel(id),bounds=new Box3().setFromObject(model);
+  const center=bounds.getCenter(new Vector3()),radius=Math.max(.5,bounds.getBoundingSphere(new Sphere()).radius);
+  const camera=new PerspectiveCamera(40,320/190,.01,Math.max(100,radius*20));
+  camera.position.copy(center).add(new Vector3(2.2,1.65,2.6).normalize().multiplyScalar(radius*3.5));
+  camera.lookAt(center);camera.updateMatrixWorld(true);
+  for(const low of [false,true])for(let turn=0;turn<8;turn++){
+   const angle=turn*Math.PI/4;model.rotation.y=angle;animateAsset(model,angle);setAssetLOD(model,low);model.updateMatrixWorld(true);
+   let vertices=0;
+   model.traverseVisible(o=>{
+    if(!o.isMesh)return;
+    const positions=o.geometry.attributes.position,point=new Vector3();
+    for(let i=0;i<positions.count;i++){
+     point.fromBufferAttribute(positions,i).applyMatrix4(o.matrixWorld).project(camera);vertices++;
+     assert.ok([point.x,point.y,point.z].every(Number.isFinite),id);
+     assert.ok(Math.abs(point.x)<=1&&Math.abs(point.y)<=1&&Math.abs(point.z)<=1,id+':'+turn);
+    }
+   });
+   assert.ok(vertices>0,id);
   }
   disposeAsset(model);
  }
