@@ -1,0 +1,87 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {ARSENAL,catalogMatches,itemFor} from '../public/the-don/arsenal.js';
+test('equipment search matches case-insensitive words across name, domain and description',()=>{
+ const matching=(filter,query)=>ARSENAL.filter(item=>catalogMatches(item,filter,query)).map(item=>item.id);
+ assert.equal(matching('all','').length,58);
+ assert.equal(matching('all','   ').length,58);
+ assert.deepEqual(matching('vehicle','  CAIRN   land '),['cairn']);
+ assert.deepEqual(matching('utility','GLYPH espionage'),['glyph']);
+ assert.deepEqual(matching('concept','Float rescue'),['float']);
+ assert.deepEqual(matching('all','neverexists'),[]);
+ assert.deepEqual(matching('vehicle','glyph'),[]);
+ assert.equal(matching('utility','').length,9);
+ assert.equal(matching('vehicle','').length,29);
+ assert.equal(matching('baseline','').length,2);
+ assert.equal(matching('concept','').length,18);
+});
+test('every equipment identity is searchable with its own readiness, and unknown values fail closed',()=>{
+ for(const item of ARSENAL){
+  assert.ok(catalogMatches(item,item.ready,item.id),item.id);
+  assert.ok(catalogMatches(item,'all',item.name),item.name);
+  assert.equal(catalogMatches(item,'invalid',''),false);
+ }
+ assert.equal(catalogMatches(null,'all',''),false);
+ assert.equal(catalogMatches(itemFor('iris'),'concept','iris'),false);
+});
+
+// Minimal DOM-contract harness (not a browser or layout test). It executes
+// the actual UI event handlers without WebGL or external dependencies.
+import {createArsenalUI} from '../public/the-don/arsenal-ui.js';
+class Element extends EventTarget{
+ constructor(tag='div'){super();this.tagName=tag.toUpperCase();this.children=[];this.parent=null;this.dataset={};this.attrs={};this.hidden=false;this.value='';this.textContent='';this.disabled=false;}
+ append(...nodes){for(const n of nodes){this.children.push(n);n.parent=this}}
+ before(n){const p=this.parent;if(!p)throw Error('missing parent');p.children.splice(p.children.indexOf(this),0,n);n.parent=p}
+ setAttribute(k,v){this.attrs[k]=String(v)}
+ getAttribute(k){return this.attrs[k]??null}
+ querySelectorAll(q){
+  const result=[];const matches=n=>q==='section'?n.tagName==='SECTION':q==='[data-asset-id]'?!!n.dataset.assetId:q==='[data-vehicle]'?!!n.dataset.vehicle:false;
+  const walk=n=>{for(const c of n.children){if(matches(c))result.push(c);walk(c)}};walk(this);return result
+ }
+ focus(){this.focused=true}
+ click(){if(!this.disabled)this.dispatchEvent(new Event('click'))}
+}
+test('catalog handlers equip, search, combine filters, release preview and preserve role selection',()=>{
+ const previous=globalThis.document;
+ globalThis.document={createElement:t=>new Element(t)};
+ try{
+  const wrapper=new Element(),select=new Element('select'),description=new Element(),catalogToggle=new Element('button'),catalog=new Element(),status=new Element(),guide=new Element(),action=new Element('button'),previewButton=new Element('button');
+  wrapper.append(select,description,catalogToggle,catalog,previewButton);
+  const store={};let closes=0,opened=[];
+  const storage={getItem:k=>store[k],setItem:(k,v)=>{store[k]=v}};
+  const ui=createArsenalUI({select,description,catalogToggle,catalog,status,guide,action,storage,onPreview:id=>opened.push(id),onClosePreview:()=>closes++,onMessage:()=>{},previewButton});
+  const control=wrapper.children.find(n=>n.id==='equipment-controls');
+  const byId=id=>control.children.find(n=>n.id===id);
+  const search=byId('equipment-search'),filter=byId('equipment-filter'),clear=byId('equipment-clear'),results=byId('equipment-results');
+  const rows=catalog.querySelectorAll('[data-asset-id]');
+  const row=id=>rows.find(n=>n.dataset.assetId===id);
+  const equip=id=>row(id).children.find(n=>n.dataset.equip===id);
+  const visible=()=>rows.filter(n=>!n.hidden).map(n=>n.dataset.assetId);
+  assert.ok(control.hidden&&catalog.hidden);
+  ui.setRole('don',9);catalogToggle.click();
+  assert.equal(results.textContent,'58 of 58 equipment entries');assert.equal(visible().length,58);
+  search.value='deepwatch';search.dispatchEvent(new Event('input'));filter.value='vehicle';filter.dispatchEvent(new Event('change'));
+  assert.deepEqual(visible(),['deepwatch']);
+  assert.match(row('deepwatch').children.find(n=>n.dataset.vehicle).href,/role=don&episode=9$/);
+  row('deepwatch').children.find(n=>n.dataset.preview).click();
+  assert.deepEqual(opened,['deepwatch']);const before=closes;
+  filter.value='concept';filter.dispatchEvent(new Event('change'));
+  assert.ok(closes>before);assert.ok(catalog.hidden&&!control.hidden);assert.match(results.textContent,/No equipment matches/);
+  clear.click();assert.ok(search.focused&&!catalog.hidden);assert.equal(visible().length,58);
+  filter.value='utility';filter.dispatchEvent(new Event('change'));
+  search.value='iris reconnaissance';search.dispatchEvent(new Event('input'));
+  assert.deepEqual(visible(),['iris']);
+  equip('iris').click();assert.equal(ui.selection('don'),'iris');assert.equal(ui.selection('ally'),'mender');
+  assert.equal(select.value,'iris');assert.equal(equip('iris').getAttribute('aria-pressed'),'true');
+  assert.equal(equip('harbor').getAttribute('aria-pressed'),'false');
+  select.value='glyph';select.dispatchEvent(new Event('change'));
+  assert.equal(equip('glyph').getAttribute('aria-pressed'),'true');assert.equal(equip('iris').getAttribute('aria-pressed'),'false');
+  const closeCount=closes;catalogToggle.click();assert.ok(closes>closeCount&&control.hidden&&catalog.hidden);
+  ui.setRole('ally',5);catalogToggle.click();
+  assert.equal(search.value,'');assert.equal(filter.value,'all');assert.equal(select.value,'mender');
+  assert.match(row('deepwatch').children.find(n=>n.dataset.vehicle).href,/role=ally&episode=5$/);
+  equip('glimpse').click();assert.equal(ui.selection('don'),'glyph');assert.equal(ui.selection('ally'),'glimpse');
+  storage.setItem=()=>{throw Error('storage blocked')};equip('iris').click();
+  assert.equal(ui.selection('ally'),'iris');assert.match(description.textContent,/local saving is unavailable/);
+ }finally{if(previous===undefined)delete globalThis.document;else globalThis.document=previous}
+});

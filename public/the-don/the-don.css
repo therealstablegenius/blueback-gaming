@@ -40,6 +40,12 @@
 .cave-bar button{min-height:44px;font-size:.82rem;padding:6px 10px}#cave-content{flex:1;min-height:0;display:flex}#cave-frame{border:0;width:100%;height:100%}
 @media(pointer:coarse),(max-width:700px){#cave-hud{top:105px;left:7px;font-size:.65rem;padding:5px;max-width:50%}#cave-enter{font-size:.72rem;padding:5px}}
 
-/* Keep the equipment filter accessible without enlarging the scrollable catalog. */
-#equipment-catalog .equipment-filter{grid-column:1/-1;display:flex;align-items:center;gap:8px;flex-wrap:wrap;position:sticky;top:-10px;background:var(--panel);padding:6px 0;z-index:1}
-#equipment-catalog .equipment-filter select{min-height:44px;max-width:100%;flex:1}
+/* Catalog filters sit outside the scrollbox, reserving the results viewport. */
+#equipment-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:6px 10px;align-items:center;border:1px solid #65745d;padding:10px;border-radius:4px;background:var(--panel)}
+#equipment-controls input,#equipment-controls select{min-width:0;min-height:44px;width:100%;font:inherit;color:var(--text);background:#1b292a;border:1px solid #7e826c;border-radius:4px;padding:8px}
+#equipment-controls input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#equipment-controls #equipment-clear{justify-self:start;min-height:44px;padding:8px;font-size:.8rem}
+#equipment-controls #equipment-results{font-size:.78rem;line-height:1.35}
+#equipment-controls button:disabled{opacity:.55;cursor:default}
+#equipment-catalog [data-equip][aria-pressed=true]{border-color:var(--green);color:var(--green);background:#203a3b}
+@media(max-width:360px){#equipment-controls{grid-template-columns:minmax(0,1fr)}#equipment-controls #equipment-results{min-height:1em}}

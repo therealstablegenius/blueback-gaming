@@ -88,6 +88,14 @@ export const ARSENAL=Object.freeze([...connected,...FLEET.filter(c=>!catalogIds.
 const byId = new Map(ARSENAL.map(item=>[item.id,item]));
 export const UTILITY = Object.freeze(ARSENAL.filter(item=>item.ready==='utility'));
 export const itemFor = id => byId.get(id);
+// The readiness filter and all case-insensitive search words must match.
+export function catalogMatches(item,readiness='all',query=''){
+ if(!item||(readiness!=='all'&&readiness!==item.ready))return false;
+ const words=String(query).trim().toLowerCase().split(/\s+/).filter(Boolean);
+ const text=[item.name,item.domain,item.description,item.silhouette,item.id].join(' ').toLowerCase();
+ return words.every(word=>text.includes(word));
+}
+
 export function vehicleOperationHref(id,role,episode){
  if(!fleetIds.has(id))return null;
  const chapter=Number(episode);
