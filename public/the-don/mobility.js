@@ -1,4 +1,4 @@
-import {FLEET,CAVES,fleetFor,createMobility,begin,stepMobility,toggleMobilityPause,useAux,auxiliaryControl,reliefInfo,supportStatus,partnerName,mobilitySnapshot} from './mobility-core.js';
+import {FLEET,CAVES,fleetFor,createMobility,begin,stepMobility,toggleMobilityPause,useAux,auxiliaryControl,reliefInfo,supportStatus,checkpointGuidance,partnerName,mobilitySnapshot} from './mobility-core.js';
 import {MobilityInput,MobilityMotion} from './mobility-input.js';
 import {MobilityRenderer} from './mobility-render.js';
 import {recordMobility} from './garden-profile.js';
@@ -25,11 +25,24 @@ function updateAuxButton(button,s,mode='primary'){
  if(button.disabled!==control.disabled)button.disabled=control.disabled;
  if(button.title!==control.reason)button.title=control.reason;
 }
+function updateCheckpointGuide(s){
+ const guidance=checkpointGuidance(s),scope=$('checkpoint-scope'),guide=$('guide'),alignment=$('alignment-guide'),dot=$('checkpoint-dot');
+ scope.hidden=!guidance;alignment.hidden=!guidance;
+ const range=guidance?.rangeLabel??'Course ended';
+ if(guide.textContent!==range)guide.textContent=range;
+ if(!guidance)return;
+ if(alignment.textContent!==guidance.alignmentLabel)alignment.textContent=guidance.alignmentLabel;
+ const aligned=String(guidance.aligned);
+ if(scope.dataset.aligned!==aligned)scope.dataset.aligned=aligned;
+ const x=guidance.markerX+'%',y=guidance.markerY+'%';
+ if(dot.style.left!==x)dot.style.left=x;
+ if(dot.style.top!==y)dot.style.top=y;
+}
 function hud(){
- const s=state,c=s.craft,g=s.gates[s.gate],support=supportStatus(s);
+ const s=state,c=s.craft,support=supportStatus(s);
  $('type').textContent=c.kind.toUpperCase()+' · '+c.station.toUpperCase();$('vehicle').textContent=c.name;$('partner').textContent='AI partner: '+partnerName(s);$('sector').textContent=s.cave?s.cave.name.toUpperCase():c.kind==='sub'?'UNDERWATER SURVEY':c.kind==='surface'?'COASTAL RELIEF':c.kind==='ground'?'GROUND RELIEF':'SKY FORMATION';
  $('route').textContent='Gates '+s.cleared+' / '+s.gates.length;
- $('guide').textContent=g?'Next: '+Math.max(0,Math.round(s.player.z-g.z))+' units · '+(Math.abs(g.x-s.player.x)<5?'centered':g.x>s.player.x?'right':'left'):'Course ended';
+ updateCheckpointGuide(s);
  const supportPanel=$('support-guide');supportPanel.hidden=!support;
  if(support){
   const cue={approach:'Approach next ring',align:'Align with ring',recharge:'Recharging signal',ready:'Activate auxiliary now',marked:'Signal accepted · clear ring',complete:'Course ended',paused:'Paused',inactive:'Awaiting start'}[support.phase];

@@ -85,6 +85,22 @@ export function useAux(s,mode='primary'){
  if(s.support&&supportStatus(s).phase==='ready')s.support.marked=s.gate;
  s.energy-=AUX_COST;s.auxCooldown=AUX_COOLDOWN;s.auxTime=.8;s.auxUses++;s.auxMode=s.craft.kind==='sub'&&mode==='rescue'?'rescue':'primary';return true;
 }
+// Read-only guidance for the fictional checkpoint rings. The same radial
+// tolerance is used by actual course clearance; the scope is not navigation data.
+export function checkpointGuidance(s){
+ const g=s.gates[s.gate];if(!g)return null;
+ const dx=g.x-s.player.x,dy=g.y-s.player.y;
+ const radialError=Math.hypot(dx,dy),radius=radialError/g.r,scale=radius>1.35?1.35/radius:1;
+ const vertical=s.craft.kind==='sub'||s.craft.kind==='air'||s.craft.kind==='personal';
+ const horizontalCue=Math.round(Math.abs(dx))? (dx>0?'Right ':'Left ')+Math.round(Math.abs(dx)):'';
+ const verticalCue=vertical&&Math.round(Math.abs(dy))? (dy>0?(s.craft.kind==='sub'?'Ascend ':'Climb '):(s.craft.kind==='sub'?'Dive ':'Descend '))+Math.round(Math.abs(dy)):'';
+ const aligned=radialError<=g.r,corrections=[horizontalCue,verticalCue].filter(Boolean);
+ // Fit a target 1.35 radii from center into the square without changing bearing.
+ const pct=n=>Math.round(n*10)/10;
+ return {aligned,rangeLabel:'Ring '+(s.gate+1)+' / '+s.gates.length+' · '+Math.max(0,Math.round(s.player.z-g.z))+' units',
+  alignmentLabel:(aligned?'Inside radius':'Outside radius')+(corrections.length?' · '+corrections.join(' · '):' · Centered'),
+  markerX:pct(50+dx/g.r*scale*30),markerY:pct(50-dy/g.r*scale*30)};
+}
 export const auxiliaryName=s=>reliefInfo(s.craft.id)?.[0]??(s.craft.kind==='sub'?'Survey pulse':s.craft.kind==='land'?'Fictional rapid pulse':s.craft.kind==='surface'?'Rescue beacon':'Signal beacon');
 export function auxiliaryControl(s,mode='primary'){
  const name=s.craft.kind==='sub'&&mode==='rescue'?'Rescue beacon':auxiliaryName(s);
