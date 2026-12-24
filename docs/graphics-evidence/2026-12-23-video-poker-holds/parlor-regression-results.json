@@ -1,0 +1,122 @@
+{
+  "browser": "158.0.8127.0",
+  "method": "offline fixture, real Chromium DOM, CSS, keyboard, pointer/touch; reduced motion; no GPU or network measurement",
+  "results": [
+    {
+      "game": "spades",
+      "viewport": "desktop",
+      "card_css_px": [
+        78,
+        110
+      ],
+      "checks": {
+        "expected hand size": true,
+        "exact legal enabled set": true,
+        "muted unavailable cards": true,
+        "explicit availability guidance": true,
+        "names retained": true,
+        "native accessibility disabled state": true,
+        "keyboard skips unavailable cards": true,
+        "unavailable card emits no action": true,
+        "keyboard sends exact legal card": true,
+        "pointer sends exact legal card": true,
+        "no horizontal overflow": true,
+        "all legal remains fully enabled": true,
+        "waiting hand disabled": true,
+        "bid phase hand remains disabled": true,
+        "Spades bid unaffected": true
+      },
+      "passed": 15,
+      "total": 15
+    },
+    {
+      "game": "bid-whist",
+      "viewport": "desktop",
+      "card_css_px": [
+        78,
+        110
+      ],
+      "checks": {
+        "expected hand size": true,
+        "exact legal enabled set": true,
+        "muted unavailable cards": true,
+        "explicit availability guidance": true,
+        "names retained": true,
+        "native accessibility disabled state": true,
+        "keyboard skips unavailable cards": true,
+        "unavailable card emits no action": true,
+        "keyboard sends exact legal card": true,
+        "pointer sends exact legal card": true,
+        "no horizontal overflow": true,
+        "all legal remains fully enabled": true,
+        "waiting hand disabled": true,
+        "bid phase hand remains disabled": true,
+        "Whist bid unaffected": true,
+        "kitty 18 cards enabled": true,
+        "discard disabled until six chosen": true,
+        "six selected; exact discard enabled": true,
+        "kitty action unchanged": true
+      },
+      "passed": 19,
+      "total": 19
+    },
+    {
+      "game": "spades",
+      "viewport": "phone",
+      "card_css_px": [
+        43,
+        64
+      ],
+      "checks": {
+        "expected hand size": true,
+        "exact legal enabled set": true,
+        "muted unavailable cards": true,
+        "explicit availability guidance": true,
+        "names retained": true,
+        "native accessibility disabled state": true,
+        "keyboard skips unavailable cards": true,
+        "unavailable card emits no action": true,
+        "keyboard sends exact legal card": true,
+        "pointer sends exact legal card": true,
+        "no horizontal overflow": true,
+        "all legal remains fully enabled": true,
+        "waiting hand disabled": true,
+        "bid phase hand remains disabled": true,
+        "Spades bid unaffected": true
+      },
+      "passed": 15,
+      "total": 15
+    },
+    {
+      "game": "bid-whist",
+      "viewport": "phone",
+      "card_css_px": [
+        43,
+        64
+      ],
+      "checks": {
+        "expected hand size": true,
+        "exact legal enabled set": true,
+        "muted unavailable cards": true,
+        "explicit availability guidance": true,
+        "names retained": true,
+        "native accessibility disabled state": true,
+        "keyboard skips unavailable cards": true,
+        "unavailable card emits no action": true,
+        "keyboard sends exact legal card": true,
+        "pointer sends exact legal card": true,
+        "no horizontal overflow": true,
+        "all legal remains fully enabled": true,
+        "waiting hand disabled": true,
+        "bid phase hand remains disabled": true,
+        "Whist bid unaffected": true,
+        "kitty 18 cards enabled": true,
+        "discard disabled until six chosen": true,
+        "six selected; exact discard enabled": true,
+        "kitty action unchanged": true
+      },
+      "passed": 19,
+      "total": 19
+    }
+  ]
+}

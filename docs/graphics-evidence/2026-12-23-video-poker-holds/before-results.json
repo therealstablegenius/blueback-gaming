@@ -1,0 +1,134 @@
+{
+  "browser": "158.0.8127.0",
+  "method": "offline full room DOM; mocked transport; no real accounts, play, network or GPU measurement; DPR 1; reduced motion",
+  "results": [
+    {
+      "game": "video-poker",
+      "viewport": "desktop",
+      "css_pixels": [
+        1280,
+        720
+      ],
+      "checks": {
+        "five actionable cards": true,
+        "explicit zero held and five new": false,
+        "all five unpressed": false,
+        "keyboard hold exact card": true,
+        "focus retained after rerender": false,
+        "native toggle state and unchanged name": false,
+        "AX pressed state": false,
+        "second card held with pointer/touch": true,
+        "visible two holds and three replacements": false,
+        "no viewport horizontal overflow": true,
+        "opponent update keeps same hand holds": false,
+        "focused held card survives opponent update": false,
+        "draw submits exact held indices and latest version": false,
+        "successful draw clears holds": true,
+        "all five held clearly stated": false,
+        "one replacement singular": false,
+        "Oracle choice unchanged": true,
+        "changed cards drop stale holds": true,
+        "changed hand number drops stale holds": true,
+        "phase change drops holds": true,
+        "pending action cannot change hold": false,
+        "pending hold state intact": false,
+        "pending held state remains visible": false,
+        "seat change drops stale holds": true,
+        "finished state drops stale holds": true,
+        "pause blocks card interactions": false,
+        "resume restores allowed inputs": true,
+        "interrupted send retains original hold indices": true,
+        "retry submits identical idempotent action": true,
+        "unavailable deal disabled": false,
+        "available deal enabled": true,
+        "deal action unchanged": true,
+        "unavailable draw disables card input and draw/oracle": false
+      },
+      "passed": 16,
+      "total": 33
+    },
+    {
+      "game": "holdem",
+      "viewport": "desktop",
+      "css_pixels": [
+        1280,
+        720
+      ],
+      "checks": {
+        "preflop guidance": true,
+        "exact action labels": true,
+        "opponent cards hidden": true,
+        "flop has three visible board cards": true,
+        "no overflow": true,
+        "call sends exact legal action": true,
+        "no actions when waiting": true
+      },
+      "passed": 7,
+      "total": 7
+    },
+    {
+      "game": "video-poker",
+      "viewport": "phone",
+      "css_pixels": [
+        390,
+        844
+      ],
+      "checks": {
+        "five actionable cards": true,
+        "explicit zero held and five new": false,
+        "all five unpressed": false,
+        "keyboard hold exact card": true,
+        "focus retained after rerender": false,
+        "native toggle state and unchanged name": false,
+        "AX pressed state": false,
+        "second card held with pointer/touch": true,
+        "visible two holds and three replacements": false,
+        "no viewport horizontal overflow": true,
+        "opponent update keeps same hand holds": false,
+        "focused held card survives opponent update": false,
+        "draw submits exact held indices and latest version": false,
+        "successful draw clears holds": true,
+        "all five held clearly stated": false,
+        "one replacement singular": false,
+        "Oracle choice unchanged": true,
+        "changed cards drop stale holds": true,
+        "changed hand number drops stale holds": true,
+        "phase change drops holds": true,
+        "pending action cannot change hold": false,
+        "pending hold state intact": false,
+        "pending held state remains visible": false,
+        "seat change drops stale holds": true,
+        "finished state drops stale holds": true,
+        "pause blocks card interactions": false,
+        "resume restores allowed inputs": true,
+        "interrupted send retains original hold indices": true,
+        "retry submits identical idempotent action": true,
+        "unavailable deal disabled": false,
+        "available deal enabled": true,
+        "deal action unchanged": true,
+        "unavailable draw disables card input and draw/oracle": false
+      },
+      "passed": 16,
+      "total": 33
+    },
+    {
+      "game": "holdem",
+      "viewport": "phone",
+      "css_pixels": [
+        390,
+        844
+      ],
+      "checks": {
+        "preflop guidance": true,
+        "exact action labels": true,
+        "opponent cards hidden": true,
+        "flop has three visible board cards": true,
+        "no overflow": true,
+        "call sends exact legal action": true,
+        "no actions when waiting": true
+      },
+      "passed": 7,
+      "total": 7
+    }
+  ]
+}

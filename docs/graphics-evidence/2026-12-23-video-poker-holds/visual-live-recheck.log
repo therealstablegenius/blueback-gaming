@@ -1,0 +1,16 @@
+FAIL i70-1280x720 page.goto: Page crashed
+Call log:
+[2m  - navigating to "http://127.0.0.1:46565/casino-floor/i70.html?sky=day&wx=clear", waiting until "load"[22m
+
+FAIL i70-390x844 page.goto: Page crashed
+Call log:
+[2m  - navigating to "http://127.0.0.1:46565/casino-floor/i70.html?sky=day&wx=clear", waiting until "load"[22m
+
+pass killa-city-1280x720 0.000% 18.8s
+pass killa-city-390x844 0.000% 10.1s
+pass ozark-dive-1280x720 0.000% 27.7s
+pass ozark-dive-390x844 0.000% 28.3s
+pass she-devil-1280x720 0.001% 13.7s
+pass she-devil-390x844 0.000% 8.0s
+pass engine-smoke-1280x720 0.000% 1.1s
+pass engine-smoke-390x844 0.000% 0.8s
