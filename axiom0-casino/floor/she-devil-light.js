@@ -6,7 +6,10 @@
  * People and vehicles near you block that light, so each lamp throws its own shadow of them. Your car, truck or motorcycle
  * lights the road ahead.
  *
- * Looks only: reads the game's numbers, never writes them, never calls Math.random. By day it adds nothing. */
+ * By day the walls get light from the sky above and the street below, and the glass shows some sky (she-devil-sky.js says how much).
+ * Snow on the road and sidewalks is drawn here too, because only this file knows where the wheels and feet go. kc-ground.js does the rest.
+ *
+ * Looks only: reads the game's numbers, never writes them, never calls Math.random. */
 import * as THREE from './three.module.js';
 
 const FIRST = 10, STEP = 28, HIGH = 7.1; // where buildMission() stands the lamps
@@ -22,7 +25,25 @@ const PLACE = {
   wall: ' { vec3 q = mat3(instanceMatrix) * position; vStreet = vec2(aPath.x + dot(q.xz, aPath.zw), aPath.y + dot(q.xz, vec2(-aPath.w, aPath.z))); vStreetY = q.y + instanceMatrix[3].y; vFace = vec2(normal.x * sign(aPath.y), normal.z); }',
 };
 const COMMON = 'varying vec2 vStreet; varying float vStreetY; varying vec3 vStreetW;';
-const PARS = { wall: `${COMMON} varying vec2 vFace; uniform sampler2D uWall; uniform vec3 uLamp; uniform vec2 uStreet;
+const DAY = { wall: `
+// By day. Low on a wall there is less sky and more light off the street; between two buildings there is less of both.
+if (uDay > 0.) { float open = 1. / (1. + .13 * clamp(abs(vStreet.y) - uStreet.x - ${FRONT.toFixed(1)}, 0., 7.)) * (1. - .35 * max(-vFace.x, 0.)), up = clamp(vStreetY / 14., 0., 1.); irradiance = mix(irradiance, irradiance * mix(.78, 1.12, up) * open + uBounce * open / (1. + vStreetY * .11), uDay); }`,
+  // The glass is the only blue thing painted on the sheet.
+  glass: 'if (uDay > 0.) { float glass = uDay * smoothstep(.98, .72, diffuseColor.r / max(diffuseColor.b, .001)) * max(vFace.x, abs(vFace.y)); outgoingLight = mix(outgoingLight, uSky, glass * (.1 + .5 * pow(1. - saturate(dot(normal, normalize(vViewPosition))), 3.))); }' };
+/* Snow on the road and sidewalks. The ploughs keep the lanes thin, wheels wear two tracks in each, feet wear a path down the middle of
+ * the sidewalk, and it lies deep where the plough left it, along the kerb. snowK: how white. snowWet: how wet the bare part is. */
+const SNOW = `uniform float snowCover; uniform sampler2D uGrit; float snowK = 0., snowTone = 1., snowWet = 0.;
+void streetSnow() {
+  float half_ = uStreet.x - .8, a = abs(vStreet.y); vec2 at = vStreetW.xz; vec4 big = texture2D(uGrit, at * .021), fine = texture2D(uGrit, at * .17); vec4 along = texture2D(uGrit, vec2(vStreet.x * .012, vStreet.y * .11));
+  float rag = (big.g - .5) * .5 + (along.g - .5) * .7 + (fine.b - .5) * .35;
+  if (a < half_) { // the road
+    float wide = step(7., half_), lane = wide > 0. ? (a < half_ * .5 ? a - half_ * .26 : a - half_ * .72) : a - half_ * .36, wheel = 1. - smoothstep(.24, .62, abs(abs(lane) - .78) + rag * .55), bank = smoothstep(half_ - 1.5, half_ - .5, a + rag * .9);
+    snowK = mix(mix(.8, .16, wheel) * smoothstep(.12, .5, big.r * .5 + fine.g * .5 + .12), 1., bank); snowTone = mix(mix(.62, .8, fine.g), .98, bank); snowWet = (1. - snowK) * .9;
+  } else { float walked = 1. - smoothstep(.45, 1.25, abs(a - half_ - 2.1) + rag * .9); snowK = mix(1., .3 + .55 * fine.g, walked); snowTone = mix(1., .82, walked); snowWet = (1. - snowK) * .6; }
+  snowK *= smoothstep(0., .35, snowCover - (1. - snowK) * .12) * min(1., .35 + snowCover); snowWet *= min(1., snowCover * 2.); snowTone *= .92 + .16 * fine.r;
+}
+`;
+const PARS = { wall: `${COMMON} varying vec2 vFace; uniform sampler2D uWall; uniform float uDay; uniform vec3 uLamp, uBounce, uSky; uniform vec2 uStreet;
 // Facing the street, or facing up or down it. Farther back between two buildings less light gets in.
 float streetLight() { vec3 e = texture2D(uWall, vec2((vStreet.x - ${FIRST.toFixed(1)}) / ${STEP.toFixed(1)} + .5, vStreetY / ${TALL.toFixed(1)})).rgb; return max(vFace.x, 0.) * e.r + (max(vFace.y, 0.) * e.g + max(-vFace.y, 0.) * e.b) / (1. + .15 * max(0., abs(vStreet.y) - uStreet.x - ${FRONT.toFixed(1)})); }
 ` };
@@ -63,9 +84,10 @@ function lampMaps(half) {
 /** street: { half, length } comes with each mission. low: the phone tier, which follows fewer bodies. */
 export function createStreetLight({ scene, hemi, low = false }) {
   const N = low ? 2 : 4, V4 = () => Array.from({ length: N }, () => new THREE.Vector4());
-  const u = { uLamp: { value: new THREE.Color(0) }, uStreet: { value: new THREE.Vector2(9, 0) }, uBody: { value: V4() }, uTurn: { value: V4() }, uBeam: { value: new THREE.Vector4() }, uBeamDir: { value: new THREE.Vector4(0, 1, 0, 0) }, uRoad: { value: null }, uWall: { value: null } };
+  const u = { uLamp: { value: new THREE.Color(0) }, uStreet: { value: new THREE.Vector2(9, 0) }, uBody: { value: V4() }, uTurn: { value: V4() }, uBeam: { value: new THREE.Vector4() }, uBeamDir: { value: new THREE.Vector4(0, 1, 0, 0) }, uDay: { value: 0 }, uBounce: { value: new THREE.Color(0) }, uSky: { value: new THREE.Color(0) }, snowCover: { value: 0 }, uGrit: { value: null }, uRoad: { value: null }, uWall: { value: null } };
   // First in the scene, so they are the first four in every shader's list and the street's own surfaces can leave them out.
-  const pool = Array.from({ length: 4 }, () => { const l = new THREE.PointLight(0xffc88f, 0, 40, 2); scene.add(l); return l; });
+  const WARM = 0xffc88f, PALE = new THREE.Color(1, 0.94, 0.88);
+  const pool = Array.from({ length: 4 }, () => { const l = new THREE.PointLight(WARM, 0, 40, 2); scene.add(l); return l; });
   const day = { sky: hemi.color.clone(), ground: hemi.groundColor.clone() }, chunk = THREE.ShaderChunk.lights_fragment_begin, mark = 'pointLight = pointLights[ i ];';
   let made = 0, night = false, on = false, halo = null; const seen = new THREE.Vector3();
 
@@ -75,12 +97,16 @@ export function createStreetLight({ scene, hemi, low = false }) {
     const wall = kind === 'wall', beam = wall ? '' : ' + vec3(1., .93, .8) * streetBeam()';
     m.onBeforeCompile = (s) => { Object.assign(s.uniforms, u);
       s.vertexShader = `attribute vec4 aPath; ${COMMON} varying vec2 ${wall ? 'vFace' : 'vAlong'};\n` + s.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>\n${PLACE[kind]}\n { vec4 q = vec4(transformed, 1.);\n#ifdef USE_INSTANCING\n q = instanceMatrix * q;\n#endif\n vStreetW = (modelMatrix * q).xyz; }`);
-      s.fragmentShader = (wall ? PARS.wall : PARS.path(N)) + s.fragmentShader;
+      s.fragmentShader = (wall ? PARS.wall : PARS.path(N) + SNOW) + s.fragmentShader;
+      if (!wall) s.fragmentShader = s.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>\nif (snowCover > 0.) { streetSnow(); diffuseColor.rgb = mix(diffuseColor.rgb * mix(1., .6, snowWet), vec3(.80, .83, .88) * snowTone, snowK${flat ? ' * .94' : ''}); }`);
       if (flat) { s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', 'if (uLamp.r > 0.) { vec3 e = vec3(.035, .04, .06) + uLamp * streetLight(); outgoingLight *= min(mix(e, vec3(dot(e, vec3(.4, .45, .15))), .7) * .42 * streetUnder + streetBeam() * .2, vec3(1.1)); }\n#include <opaque_fragment>'); return; }
       if (!chunk.includes(mark)) return; // a different three.js: keep the plain look
       s.fragmentShader = s.fragmentShader.replace('#include <lights_fragment_begin>', chunk.replace(mark, `#if UNROLLED_LOOP_INDEX > 3\n${mark}`).replace(/(\bRE_Direct\( directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight \);)(\s*\}\s*#pragma unroll_loop_end)/, '$1\n#endif$2')
-        + `\nif (uLamp.r > 0.) reflectedLight.directDiffuse += material.diffuseColor * (${gain > 1 ? `mix(${gain.toFixed(2)}, 1., smoothstep(.08, .4, material.diffuseColor.g))` : gain.toFixed(2)}) * (uLamp * (RECIPROCAL_PI * streetLight())${beam});`);
-      if (!wall) s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', 'outgoingLight *= streetUnder;\n#include <opaque_fragment>');
+        + `${wall ? DAY.wall : ''}\nif (uLamp.r > 0.) reflectedLight.directDiffuse += material.diffuseColor * (${gain > 1 ? `mix(${gain.toFixed(2)}, 1., smoothstep(.08, .4, material.diffuseColor.g))` : gain.toFixed(2)}) * (${wall ? 'uLamp' : 'mix(uLamp, vec3(1., .94, .86) * uLamp.r * .42, min(1., snowK + snowWet * 1.5))'} * (RECIPROCAL_PI * streetLight())${beam});`);
+      s.fragmentShader = s.fragmentShader.replace('#include <opaque_fragment>', wall ? `${DAY.glass}\n#include <opaque_fragment>` : `outgoingLight *= streetUnder;
+if (uLamp.r > 0. && snowK > 0.) { outgoingLight += snowK * vec3(.012, .017, .03) * streetUnder; float l = max(outgoingLight.r, max(outgoingLight.g, outgoingLight.b)); if (l > .2) outgoingLight *= mix(1., (.2 + .22 * (1. - exp((.2 - l) / .5))) / l, min(1., snowK + snowWet * 1.5)); } // white snow under a lamp would burn out
+#include <opaque_fragment>`);
+      if (!wall) s.fragmentShader = s.fragmentShader.replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor = mix(mix(roughnessFactor, .45, snowWet), .95, snowK);');
     };
     m.customProgramCacheKey = () => `street-${kind}-${flat ? 'flat' : gain}-${N}`; return m;
   }
@@ -108,7 +134,8 @@ export function createStreetLight({ scene, hemi, low = false }) {
     update(you, others, pose) {
       if (!night || !on || !you.obj) { for (const l of pool) l.intensity = 0; u.uBeam.value.w = 0; return; }
       const n = Math.floor((you.s - FIRST) / STEP); // the pair behind you and the pair ahead, each fading out before it changes over
-      pool.forEach((l, j) => { const k = n + (j >> 1), s = FIRST + k * STEP; if (k < 0 || s >= u.uStreet.value.y) { l.intensity = 0; return; } const w = 1 - ((s - you.s) / STEP) ** 2; pose(s, (j & 1 ? -1 : 1) * u.uStreet.value.x, l.position); l.position.y = HIGH - 0.3; l.intensity = 230 * w * w; });
+      const white = Math.min(1, u.snowCover.value * 2); // on snow the lamps' light comes back paler
+      pool.forEach((l, j) => { const k = n + (j >> 1), s = FIRST + k * STEP; if (k < 0 || s >= u.uStreet.value.y) { l.intensity = 0; return; } const w = 1 - ((s - you.s) / STEP) ** 2; pose(s, (j & 1 ? -1 : 1) * u.uStreet.value.x, l.position); l.position.y = HIGH - 0.3; l.intensity = 230 * w * w * (1 - 0.4 * white); l.color.setHex(WARM).lerp(PALE, 0.8 * white); });
       for (let i = 0; i < N; i++) { const b = u.uBody.value[i], c = u.uTurn.value[i], o = i ? others[i - 1] : [you.obj, you.mode]; if (!o || !SIZE[o[1]]) { b.w = 0; continue; }
         const [w, l, h] = SIZE[o[1]], e = o[0].matrixWorld.elements; o[0].getWorldPosition(seen); const f = Math.hypot(e[8], e[10]) || 1; b.set(seen.x, seen.z, w, l); c.set(e[8] / f, e[10] / f, seen.y + h, 0.92); }
       const B = BEAM[you.mode], c = u.uTurn.value[0]; if (B) { const p = you.obj.position; u.uBeam.value.set(p.x + c.x * B[1], p.z + c.y * B[1], B[2], 2.6); u.uBeamDir.value.set(c.x, c.y, B[0], 0); } else u.uBeam.value.w = 0;
