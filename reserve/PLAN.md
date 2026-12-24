@@ -24,10 +24,10 @@ His choices (2026-12-23):
 | 4 | Infinite Queen Trilogy | `LEVELS` in `axiom0-casino/floor/queen-core.js` | `reserve/infinite-queen/` | 111 | 1 | 0 |
 | 5 | HEAVELL | Side chapters (Soul Ledger trials) in the shape of `CHAPTERS` in `heavell-core.js`. They never change the 36-chapter canon or its four endings. | `reserve/heavell/` | 111 | 1 | 0 |
 | 6 | Black Salt | New nights of the drive, in the shape of `salt-core.js` | `reserve/black-salt/` | 111 | 1 | 0 |
-| 7 | Badly Broken | New chapters in the shape of `CHAPTERS` in `badly-core.js` | `reserve/badly-broken/` | 111 | 0 | 0 |
-| 8 | Ales Circle | New chapters in the shape of `CHAPTERS` in `ales-core.js` | `reserve/ales-circle/` | 111 | 0 | 0 |
+| 7 | Badly Broken | New chapters in the shape of `CHAPTERS` in `badly-core.js` | `reserve/badly-broken/` | 111 | 1 | 0 |
+| 8 | Ales Circle | New chapters in the shape of `CHAPTERS` in `ales-core.js` | `reserve/ales-circle/` | 111 | 1 | 0 |
 | 9 | In the Margin | New expeditions in the shape of `in-the-margin/game/js/` | `reserve/in-the-margin/` | 111 | 0 | 0 |
-| | **Total** | | | **1,000** | **6** | **0** |
+| | **Total** | | | **1,000** | **8** | **0** |
 
 Build evenly: always build next for the game with the lowest Built count (ties go to the lower row number). Update this table in the same commit as each episode.
 
@@ -40,6 +40,8 @@ Build evenly: always build next for the game with the lowest Built count (ties g
 - Infinite Queen starts at challenge 10 (live has 1 to 9). Each is a rules file and a look file. Release one: `node reserve/infinite-queen/wire.mjs 10 --write`. Release them in order.
 - HEAVELL side chapters are `heavell-side-NN.js` and `heavell-side-look-NN.js`, numbered from 1 with ids `s1`, `s2` and so on. Release one: `node reserve/heavell/wire.mjs 1 --write`. The first release adds `heavell-sides.js` and a Side chapters list on the menu, open after chapter 1. Never give a side chapter a wish. Release in order.
 - Black Salt nights are `salt-night-NN.js` (rules and words) and `salt-scene-NN.js` (the scenes), numbered from 1. Release one: `node reserve/black-salt/wire.mjs 1 --write`. The first release adds `salt-nights.js` and teaches the page `?night=1`. Each night has its own save and never writes the trilogy's. Release in order.
+- Badly Broken side jobs are `badly-job-NN.js` (rules and words) and `badly-scene-NN.js` (the scenes), numbered from 1. They are the jobs from before chapter one, "the time before that": the RV always survives, and Ray always says one more. Release one: `node reserve/badly-broken/wire.mjs 1 --write`. The first release adds `badly-jobs.js` and `badly-job-scenes.js` and teaches the page `?job=1`. Each job has its own save. Release in order.
+- Ales Circle tapes are `ales-tape-NN.js` and `ales-tape-scene-NN.js`, numbered from 1. They are the tapes Marcus mailed before the voice memo: one real city and one vehicle each, with one rule ordinary vehicles don't have, and Marcus is still missing at the end. Release one: `node reserve/ales-circle/wire.mjs 1 --write`. The first release adds `ales-tapes.js` and teaches the page `?tape=1`. Each tape has its own save. Elena's lines are recorded as SIMONE. Release in order.
 - Each `wire.mjs` edits the live files, copies the episode and its recordings into place, and stops with a message if the live file has changed shape. Run the build and every test afterwards.
 - Voices: `node reserve/lines.mjs > plan.json && python3 reserve/voice.py plan.json <Kokoro models>` records new lines into `reserve/<game>/voice/`, about 1 MB a night.
 

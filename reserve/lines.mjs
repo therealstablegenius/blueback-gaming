@@ -9,6 +9,8 @@ export async function plan() {
   out['infinite-queen'] = await (await import('./infinite-queen/load.mjs')).lines();
   out['black-salt'] = await (await import('./black-salt/load.mjs')).lines();
   out.heavell = await (await import('./heavell/load.mjs')).lines();
+  out['badly-broken'] = await (await import('./badly-broken/load.mjs')).lines();
+  out['ales-circle'] = await (await import('./ales-circle/load.mjs')).lines();
   return out;
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) writeFileSync(1, JSON.stringify(await plan(), null, 1));
