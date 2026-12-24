@@ -75,3 +75,19 @@ Verification on the exact isolated arsenal fixture:
 - Chromium 158 software WebGL: desktop Don, episode 9, Shieldrunner. Actual detailed preview 748 triangles / 17 draws; reduced 168 / 10, matching the actual chase-view operation model. Browser navigated from filtered catalog, retained craft/role/episode, rotated and switched LOD, closed the preview, launched the cave course, then disposed the scene. Zero uncaught page errors.
 - Main inspected at `0135aae999e331e64c9dda499515d82b9ccaef39` (advanced to `1ad5ebe8958a15b88f6f960598288ba3df036776`); production at `ab037b0b3c60717032019b2c5b50713a92a5dd40`; arsenal parent `99a2721ae11339c05a74b9956ee487f0239deb2c`. All 69 relevant source fixture blobs were verified against the arsenal tree, plus existing Three.js/game-input. No character/facial/dialogue files changed. Production has independent realism work; no integration attempted.
 - The expanded browser suite also exercises the remaining role/chapter filter and navigation combinations, with additional representative craft and catalog preview sweep. The initial high-quality software-WebGL all-chapter browser run was interrupted for speed, then the reduced-quality Shieldrunner case passed. Remaining browser cases, physical device FPS/controller hardware, screen-reader checks, full campaign playthrough, full repository CI and coordinated release integration are pending at this checkpoint. No main merge or deployment.
+
+### Complete fleet handoff follow-up (same runtime)
+- **522/522 rendered catalog links** checked in Chromium 158 software WebGL: 261 desktop Don and 261 touch-emulated mobile ally, all 29 fleet entries in each of nine chapter briefings. The four readiness filters showed exactly 9 utilities, 2 standard items, 18 concepts and 29 craft; all 58 returned together; 38 preview buttons were present. Role and chapter context did not leak between selections. No uncaught page errors.
+- **6/6 actual representative catalog-to-operation handoffs**, covering all six mobility categories, two roles, keyboard/mouse desktop and touch-emulated mobile. Each case rendered both preview LODs, closed and disposed the turntable, retained the exact craft, episode and role in the hangar, started its course, switched to chase view and verified the reduced preview against actual operation model geometry before disposing the scene.
+  
+  | Craft / viewport | Detailed triangles / draws | Reduced triangles / draws |
+  | --- | ---: | ---: |
+  | Shieldrunner / desktop | 748 / 17 | 168 / 10 |
+  | Deepwatch / mobile | 2,492 / 13 | 320 / 8 |
+  | Aster / desktop | 2,616 / 14 | 328 / 10 |
+  | Spark / mobile | 1,968 / 11 | 228 / 6 |
+  | Cairn / desktop | 1,176 / 30 | 240 / 14 |
+  | Tideglide / mobile | 1,744 / 11 | 272 / 7 |
+  
+  All six reduced counts exactly matched the live operation model triangles/meshes (not total scene draws). The desktop Shieldrunner screenshot was inspected; it is visibly a stylized low-poly model, not a photorealistic production asset. Zero uncaught page errors. Runtime net source growth is 5,950 bytes, plus the campaign preview now imports the existing mobility renderer module; no additional binary assets. This is coverage and fidelity-to-existing-assets work, not a measured FPS improvement.
+- Runtime commit `f3792d6aa2388836dd0363fd3a034f24a612d11e`. The full preview sweep, original loadout browser regression, physical device/controller measurements, complete mission playthrough and integrated release validation are separate checks. Add fleet_catalog_browser.py to the coordinated release gate. No main merge or deployment.
