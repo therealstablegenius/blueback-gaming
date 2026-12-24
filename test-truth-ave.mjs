@@ -2272,7 +2272,7 @@ test('River Run look: the drawn river meets the banks, trees stay off the water,
  assert.match(build, /'river-look\.js'/); assert.match(build, /'river-boat\.js'/);
  assert.ok(!/Math\.random\(/.test(src + boat), 'the look never takes a number from the game');
  assert.match(game, /params\.get\('kit'\) !== 'off' && params\.get\('quality'\) !== 'low'\) try \{ look = createRiverLook/, 'low quality keeps the plain look');
- for (const n of ["i70-season.js", "i70-trees.js", "river-boat.js", "river-captain.js", "river-traffic.js", "river-towns.js"]) { await floor(n); assert.ok(build.includes(`'${n}'`), n); assert.ok(!/Math\.random\(/.test(fs.readFileSync('axiom0-casino/floor/' + n, 'utf8')), n); }
+ for (const n of ["i70-season.js", "i70-trees.js", "river-captain.js", "river-howard.js", "river-helmsman.js", "river-boat.js", "river-traffic.js", "river-towns.js"]) { await floor(n); assert.ok(build.includes(`'${n}'`), n); assert.ok(!/Math\.random\(/.test(fs.readFileSync('axiom0-casino/floor/' + n, 'utf8')), n); }
  const L = await floor('river-look.js'), B = await import(pathToFileURL(join(dir, 'river-boat.mjs')).href), towns = [{ s: 5000, sd: 1, marina: true }];
  for (let s = 0; s < 20000; s += 7) for (const sd of [-1, 1]) { const w = L.shoreline(s, sd, towns); assert.ok(w > 155 && w < 170, 'the water reaches at least to where the game stops the boat, give or take the marina docks'); if (Math.abs(s - 5000) > 260 || sd < 0) assert.ok(w > 158); }
  for (const small of [false, true]) { const S = L.sections(100000, 490000, small); assert.ok(S.every((v, i) => !i || v > S[i - 1]), 'in order'); assert.ok(S[0] < 100000 - 8000 && S.at(-1) > 100000 + 8000 && S.length < 420, 'reaches the horizon cheaply'); assert.ok(L.sections(0, 490000, small)[0] === 0 && L.sections(489999, 490000, small).at(-1) === 489999, 'never runs past the ends');
@@ -2285,4 +2285,17 @@ test('River Run look: the drawn river meets the banks, trees stay off the water,
  assert.match(game, /< 70 && Math\.abs\([^)]*\) < 14/, 'the tow hazard is where the picture expects it');
  for (const near of [true, false]) for (const k of [0, 1, 2]) { const [x, , z] = box(T.buildTow(k, near)); assert.ok(x[0] > -14 && x[1] < 14 && z[0] > -70 && z[1] < 70, 'inside the hazard'); assert.ok(x[1] - x[0] > 23 && z[1] - z[0] > 120 && Math.abs(x[0] + x[1]) < 1.5 && Math.abs(z[0] + z[1]) < 6, 'fills it, centred ' + [x, z]); }
  for (const small of [true, false]) { const [x, , z] = box(T.buildLog(small)); assert.ok(x[0] > -5 && x[1] < 5 && x[1] - x[0] > 8.5 && Math.abs(z[0]) < 2.2 && Math.abs(z[1]) < 2.2, 'the log is its nine metres ' + [x, z]); }
+});
+
+test('River Run helmsmen: palms stay on the rim, feet stay put, the head never whips round', async () => {
+ const THREE = await import(three), at = (n) => import(pathToFileURL(join(dir, n)).href); for (const n of ['river-captain.js', 'river-howard.js', 'river-helmsman.js']) await floor(n);
+ const { createCaptain, createHelmsman, unpack } = await at('river-helmsman.mjs'), howard = (await at('river-howard.mjs')).default, wheel = new THREE.Object3D(), size = 1.9 / 1.8 / 1.25;
+ const make = [() => createCaptain({ THREE, floor: 0.55, wheel }), () => createHelmsman({ THREE, data: unpack(howard), joints: howard.joints, at: [0, 0.65, 0.47], size, floor: 0.55, wheel, name: 'h', seed: 2.3 })];
+ for (const calm of [false, true]) for (const one of make) { const m = one(); let last = null, sway = [9, -9], turned = [9, -9];
+  for (let i = 0; i < 1800; i++) { const t = i / 30, k = Math.floor(i / 90); m.update(1 / 30, t, { steer: [0, 1, -1, 0.4][k % 4], v: [0, 12, 30][k % 3], push: [1, -1, 0][k % 3], roll: Math.sin(t) * 0.2, pitch: Math.sin(t * 0.7) * 0.12, look: [1, -1, 0][Math.floor(i / 50) % 3], calm });
+   const e = m.error(), h = m.state.look; assert.ok(Math.max(...e.hands) < 1e-3, 'palms on the rim ' + e.hands); assert.ok(Math.max(...e.feet) < 1e-3, 'feet on their spots ' + e.feet); assert.ok(m.short.L < 1e-3 && m.short.R < 1e-3, 'arms reach'); assert.ok(Math.abs(wheel.rotation.z + m.state.wheel) < 1e-9, 'the wheel turns with the hands');
+   if (last !== null) assert.ok(Math.abs(h - last) <= 0.0801, 'no whip'); last = h; if (k % 4 === 0) { sway[0] = Math.min(sway[0], m.bones.hips.position.x); sway[1] = Math.max(sway[1], m.bones.hips.position.x); } turned[0] = Math.min(turned[0], wheel.rotation.z); turned[1] = Math.max(turned[1], wheel.rotation.z); }
+  assert.ok(turned[0] < -0.7 && turned[1] > 0.7, 'both ways'); assert.ok(sway[1] - sway[0] > (calm ? 0 : 0.01), 'he shifts his weight');
+  // far down the river the bones are still measured from the body, so rounding cannot open its skin
+  const far = one(), root = new THREE.Group(); root.add(far.mesh); const sk = far.mesh.skeleton; root.updateMatrixWorld(true); sk.update(); const here = sk.boneMatrices.slice(); root.position.set(431234.5, 0, -187654.25); root.updateMatrixWorld(true); sk.update(); assert.ok(sk.boneMatrices.every((v, i) => Math.abs(v - here[i]) < 1e-5), 'the same body at the far end of the river'); }
 });
