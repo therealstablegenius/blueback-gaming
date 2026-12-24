@@ -38,12 +38,20 @@ with sync_playwright() as p:
       return character.lastContext==='checkin' && rig.ally.mood==='attention' &&
        rig.ally.expression.browY>.168 && rig.player.mood==='neutral' && rig.ally.expression;
     }""").json_value()
+    spoken=page.locator('#caption').inner_text()
+    assert '[fictional dialogue]' in spoken
     page.locator('#pause').click()
+    assert 'Paused' in page.locator('#caption').inner_text()
     page.locator('#pause').click()
+    assert page.locator('#caption').inner_text()==spoken
+    resumed=page.wait_for_function("""() => {
+      const {rig}=window.TheDon.snapshot();
+      return rig.ally.mood==='attention' && rig.player.mood==='neutral' && rig.ally.expression;
+    }""").json_value()
     neutral=page.wait_for_function("""() => {
       const {rig}=window.TheDon.snapshot();
       return rig.ally.mood==='neutral' && Math.abs(rig.ally.expression.browY-.16)<.001 && rig.ally.expression;
     }""").json_value()
     assert not errors,errors
-    print(json.dumps({'viewport':viewport,'mode':mode,'opening':opening,'checkin':checkin,'neutral':neutral,'errors':errors}),flush=True)
+    print(json.dumps({'viewport':viewport,'mode':mode,'opening':opening,'checkin':checkin,'resumed':resumed,'neutral':neutral,'errors':errors}),flush=True)
     browser.close()
