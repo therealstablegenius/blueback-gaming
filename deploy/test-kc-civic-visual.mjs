@@ -30,8 +30,8 @@ try{
   await page.locator('#civic-btn').click();const dialog=page.locator('#civic-map');
   await dialog.locator('img').first().evaluate(i=>i.decode());
   assert.match(await dialog.innerText(),/Simulated map position: 39\.07700, -94\.55220/);
-  assert.equal(await dialog.locator('.civic-links li').count(),54);
-  await dialog.getByRole('searchbox').fill('Bluford');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('MARC');assert.equal(await dialog.locator('.civic-links li').count(),2);await dialog.getByRole('searchbox').fill('GTFS');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('DSS office finder');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('Black Archives');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('RideKC Freedom');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('Gregg/Klice');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('animal');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('');
+  assert.equal(await dialog.locator('.civic-links li').count(),62);
+  await dialog.getByRole('searchbox').fill('Bluford');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('MARC');assert.equal(await dialog.locator('.civic-links li').count(),2);await dialog.getByRole('searchbox').fill('GTFS');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('DSS office finder');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('Black Archives');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('RideKC Freedom');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('Gregg/Klice');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('animal');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('Harvesters');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('GeoSTRAT');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('Prospect Plaza');assert.equal(await dialog.locator('.civic-links li').count(),1);await dialog.getByRole('searchbox').fill('');
   await dialog.getByRole('button',{name:'NASA night lights'}).click();await dialog.locator('img').first().evaluate(i=>i.decode());assert.match(await dialog.locator('img').first().getAttribute('src'),/night-8-60-97/);
   await dialog.getByRole('button',{name:'Weather radar overlay'}).click();await dialog.getByText(/base reflectivity retrieved/).waitFor();assert.equal(calls.length,1);assert.ok(await dialog.locator('.civic-map img').nth(1).isVisible());
   await dialog.evaluate(d=>d.scrollTop=0);
@@ -46,13 +46,17 @@ try{
   await page.locator('#paraglider-btn').click();await page.waitForFunction(()=>KC3D.cam.mode==='ride'&&KC3D.tour.mode==='glide'&&KC3D.tour.wing.visible);
   const p=await page.evaluate(()=>({...KC3D.tour.air}));await page.waitForFunction(q=>Math.hypot(KC3D.tour.air.x-q.x,KC3D.tour.air.z-q.z)>1,p,{timeout:20000});
   await page.locator('#paraglider-btn').click();await page.waitForFunction(()=>KC3D.cam.mode==='walk'&&!KC3D.tour.mode);
-  await page.locator('#third-btn').click();await page.getByRole('button',{name:'Start district tour'}).click();await page.getByText('Stop 1 of 15',{exact:false}).waitFor();assert.ok(await page.locator('#third').isVisible());
+  await page.locator('#third-btn').click();await page.getByRole('button',{name:'Start district tour'}).click();await page.getByText('Stop 1 of 16',{exact:false}).waitFor();assert.ok(await page.locator('#third').isVisible());
   // Walk the real accessible tour controls. Stub only intervening travel to avoid loading seven unrelated tile rings,
   // leaving the new public map stop on the actual disposable local go() path.
-  await page.evaluate(()=>{const p=KC3D.third,original=p.go;p.go=(lat,lon,label)=>label.startsWith('Gregg/Klice')?original(lat,lon,label):Promise.resolve();});
+  await page.evaluate(()=>{const p=KC3D.third,original=p.go;p.go=(lat,lon,label)=>(label.startsWith('Gregg/Klice')||label.startsWith('Prospect Plaza Park'))?original(lat,lon,label):Promise.resolve();});
   const next=page.getByRole('button',{name:'Next stop',exact:true});
-  for(let i=2;i<=8;i++){await next.click();await page.getByText('Stop '+i+' of 15',{exact:false}).waitFor();}
-  await page.getByText(/Stop 8 of 15 · Gregg\/Klice/).waitFor();
+  for(let i=2;i<=5;i++){await next.click();await page.getByText('Stop '+i+' of 16',{exact:false}).waitFor();}
+  await page.getByText(/Stop 5 of 16 · Prospect Plaza Park/).waitFor();
+  assert.equal(await page.getByRole('link',{name:'Official stop information'}).getAttribute('href'),'https://kcparks.org/places/prospect-plaza-park/');
+  await page.waitForFunction(()=>{const w=KC3D.third.where();return Math.abs(w.lat-39.100584083407)<1e-7&&Math.abs(w.lon+94.551399803235)<1e-7&&location.search.includes('39.10058');});
+  for(let i=6;i<=9;i++){await next.click();await page.getByText('Stop '+i+' of 16',{exact:false}).waitFor();}
+  await page.getByText(/Stop 9 of 16 · Gregg\/Klice/).waitFor();
   const osm=page.getByRole('link',{name:'© OpenStreetMap contributors'});
   assert.equal(await osm.getAttribute('href'),'https://www.openstreetmap.org/copyright');
   assert.equal(await page.getByRole('link',{name:'Official stop information'}).getAttribute('href'),'https://kcparks.org/places/greggklice-community-center/');
@@ -85,7 +89,7 @@ try{
   }
 
   await page.screenshot({path:out+'/'+(mobile?'mobile':'desktop')+'-gregg-klice.png'});
-  await next.click();await page.getByText('Stop 9 of 15',{exact:false}).waitFor();assert.ok(!(await osm.isVisible()));
+  await next.click();await page.getByText('Stop 10 of 16',{exact:false}).waitFor();assert.ok(!(await osm.isVisible()));
   assert.deepEqual(errors,[]);console.log((mobile?'Mobile':'Desktop')+' civic catalog, historical raster, radar success/error fixture, NASA ground, paraglider movement, district tour PASS');await ctx.close();
  }
 }finally{await browser.close();server.closeAllConnections?.();await new Promise(r=>server.close(r));}
