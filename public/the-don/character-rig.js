@@ -191,12 +191,15 @@ export function buildCharacterRig(don=false,civilian=false){
     ell(eye,skinShadow,0,0,.002,.074,.035,.019);
     const opening=group(eye,0,0,.019);
     ell(opening,white,0,0,0,.059,.021,.013);
-    ell(opening,mat(don?0x64818d:0x584637,.43),0,0,.011,.018,.018,.006);
-    ell(opening,dark,0,0,.016,.009,.012,.003);
+    // Keep iris and pupil on the same gaze carrier, separate from the eyelids.
+    // At neutral the existing geometry and eye depth are unchanged.
+    const gaze=group(opening);
+    ell(gaze,mat(don?0x64818d:0x584637,.43),0,0,.011,.018,.018,.006);
+    ell(gaze,dark,0,0,.016,.009,.012,.003);
     // Lid is an independent flesh-toned cover; the eye closes by compressing its aperture.
     const lid=ell(eye,skin,0,.023,.018,.064,.012,.015);
     const brow=ell(head,don?hair:hairLight,side*.107,.16,.218,.074,.015,.022);
-    brow.rotation.z=side*.085;eyes.push({opening,lid});brows.push(brow);
+    brow.rotation.z=side*.085;eyes.push({opening,lid,gaze});brows.push(brow);
     if(don){const fold=ell(head,skinShadow,side*.129,-.088,.224,.005,.038,.006);fold.rotation.z=side*.26;}
   }
   const jaw=group(head,0,-.145,.209);
@@ -252,7 +255,7 @@ export function buildCharacterRig(don=false,civilian=false){
   root.updateMatrixWorld(true);
   for(const {garment,bones} of garments)garment.bind(new T.Skeleton(bones));
   for(const {hand,bones} of hands)hand.bind(new T.Skeleton(bones));
-  root.userData={don,civilian,hands,body,chest,head,headSkin,garments:garments.map(g=>g.garment),eyes,brows,jaw,mouth,upperLip,lowerLip,corners,expression:{...MOODS.neutral},mood:'neutral',legs,arms,phase:0,clock:0,pace:0,hurt:0,placed:false,lastX:0,lastZ:0};
+  root.userData={don,civilian,hands,body,chest,head,headSkin,garments:garments.map(g=>g.garment),eyes,brows,jaw,mouth,upperLip,lowerLip,corners,expression:{...MOODS.neutral},mood:'neutral',legs,arms,phase:0,clock:0,gazeX:0,pace:0,hurt:0,placed:false,lastX:0,lastZ:0};
   return root;
 }
 // Authored silent expressions for fictional dialogue, not voice imitation or measured lip-sync.
@@ -303,7 +306,17 @@ export function updateCharacterRig(root,p,dt,instant=false,checkIn=null,dialogue
   u.chest.rotation.z=Math.sin(u.phase)*.025*step;
   u.head.rotation.x=smooth(u.head.rotation.x,-.08*u.hurt+Math.sin(u.clock*1.25)*.019+nod,dt,16);
   u.head.rotation.y=smooth(u.head.rotation.y,Math.sin(u.clock*.84)*.065*(1-step)+anticipate,dt,16);
-  const cycle=u.clock%4.2,blink=Math.max(0,1-Math.abs(cycle-3.92)/.11);
+  // The speaking hero first tracks the listener with the eyes, then lets
+  // the existing torso and head turn close the angle. This is a presentation
+  // pose only, not an AI perception or movement change. Limit the offset so
+  // the iris stays well inside the .059-unit half-width of the sclera.
+  const gazeAngle=checkIn?Math.atan2(Math.sin(checkIn.heading-root.rotation.y-u.head.rotation.y),Math.cos(checkIn.heading-root.rotation.y-u.head.rotation.y)):0;
+  const gazeTarget=checkIn&&!u.civilian&&p.hp>=35
+    ? .022*Math.max(-1,Math.min(1,gazeAngle/.50))*(1-step):0;
+  u.gazeX=instant?0:smooth(u.gazeX,gazeTarget,dt,22);
+  // Offset the partner's blink phase so the two heroes no longer blink in
+  // lockstep. Identical inputs remain deterministic, and civilian timing is unchanged.
+  const cycle=(u.clock+(u.don||u.civilian?0:1.37))%4.2,blink=Math.max(0,1-Math.abs(cycle-3.92)/.11);
   for(let i=0;i<2;i++){
     const wave=Math.sin(u.phase+i*Math.PI),leg=u.legs[i],arm=u.arms[i];
     leg.hip.rotation.x=wave*.54*step;
@@ -337,6 +350,10 @@ export function updateCharacterRig(root,p,dt,instant=false,checkIn=null,dialogue
         digit.base.rotation.z=digit.spread*(1+.25*hand.gesture);
       }
     }
+    const gaze=u.eyes[i].gaze;
+    gaze.position.x=u.gazeX;
+    // Follow the shallow ellipsoid's surface instead of floating the iris above it.
+    gaze.position.z=.013*(Math.sqrt(1-(u.gazeX/.059)**2)-1);
     u.eyes[i].opening.scale.y=Math.max(.045,(1+face.eye-u.hurt*.22)*(1-blink*.96));
     u.eyes[i].lid.position.y=.023-blink*.017;
     u.brows[i].position.y=.16+face.brow;
@@ -352,6 +369,6 @@ export function updateCharacterRig(root,p,dt,instant=false,checkIn=null,dialogue
 }
 export function rigSnapshot(root){
   const u=root.userData;
-  return {don:u.don,hands:u.hands.map(h=>({digits:h.digits.length,vertices:h.hand.geometry.attributes.position.count,curl:+h.curl.toFixed(4),gesture:+h.gesture.toFixed(4),tipFlex:h.digits.map(d=>+d.middle.rotation.x.toFixed(4))})),garmentMeshes:u.garments.length,garmentVertices:u.garments.reduce((sum,g)=>sum+g.geometry.attributes.position.count,0),pace:+u.pace.toFixed(3),heading:+root.rotation.y.toFixed(3),hips:u.legs.map(l=>+l.hip.rotation.x.toFixed(3)),knees:u.legs.map(l=>+l.knee.rotation.x.toFixed(3)),elbows:u.arms.map(a=>+a.elbow.rotation.x.toFixed(3)),blink:+u.eyes[0].opening.scale.y.toFixed(3),hurt:+u.hurt.toFixed(3),checkIn:!!u.checkIn,mood:u.mood,skinPose:u.headSkin.morphTargetInfluences?Object.fromEntries(SKIN_POSES.map((name,i)=>[name,+u.headSkin.morphTargetInfluences[i].toFixed(4)])):null,expression:{browY:+u.brows[0].position.y.toFixed(4),browTilt:+u.brows[0].rotation.z.toFixed(4),mouthWidth:+u.upperLip.scale.x.toFixed(4),cornerY:+u.corners[0].position.y.toFixed(4)},headPitch:+u.head.rotation.x.toFixed(3)};
+  return {don:u.don,hands:u.hands.map(h=>({digits:h.digits.length,vertices:h.hand.geometry.attributes.position.count,curl:+h.curl.toFixed(4),gesture:+h.gesture.toFixed(4),tipFlex:h.digits.map(d=>+d.middle.rotation.x.toFixed(4))})),garmentMeshes:u.garments.length,garmentVertices:u.garments.reduce((sum,g)=>sum+g.geometry.attributes.position.count,0),pace:+u.pace.toFixed(3),heading:+root.rotation.y.toFixed(3),hips:u.legs.map(l=>+l.hip.rotation.x.toFixed(3)),knees:u.legs.map(l=>+l.knee.rotation.x.toFixed(3)),elbows:u.arms.map(a=>+a.elbow.rotation.x.toFixed(3)),blink:+u.eyes[0].opening.scale.y.toFixed(3),gazeX:+u.gazeX.toFixed(4),hurt:+u.hurt.toFixed(3),checkIn:!!u.checkIn,mood:u.mood,skinPose:u.headSkin.morphTargetInfluences?Object.fromEntries(SKIN_POSES.map((name,i)=>[name,+u.headSkin.morphTargetInfluences[i].toFixed(4)])):null,expression:{browY:+u.brows[0].position.y.toFixed(4),browTilt:+u.brows[0].rotation.z.toFixed(4),mouthWidth:+u.upperLip.scale.x.toFixed(4),cornerY:+u.corners[0].position.y.toFixed(4)},headPitch:+u.head.rotation.x.toFixed(3)};
 }
 

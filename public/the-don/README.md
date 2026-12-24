@@ -194,5 +194,25 @@ Measured in the pinned Three.js r170 local fixture, the former palms had zero in
 
 Reproduce using `node --test the-don-tests/*.test.mjs` and `python the-don-tests/hand-browser.py` against a local static build with THE_DON_BASE_URL, THE_DON_VIEWPORT and THE_DON_MODE, optionally CHROMIUM_EXECUTABLE and THE_DON_CONSTRAINED_BROWSER=1. The browser fixture capped frame scheduling, used low-quality software rendering and invoked visible menu/pause controls by DOM click on constrained hardware; actual keyboard/touch game inputs were exercised. This is not a frame-rate benchmark or hand-art visual QA review. Physical devices/controller, high-quality GPU rendering, full nine-episode browser playthrough, recorded speech/lip-sync, collision/IK and production build remain unverified. Next priority: cohesive head/neck/torso transitions and approved high-detail likeness/material pipeline, then voice/viseme alignment only after approved recordings exist. Development branch only; no production deployment or main merge.
 
+
+## Conversational eye tracking and independent blinking — 2026-12-24
+
+At the previous development head b40b81ec, the iris/pupil geometry remained centered at X=0 through every check-in and both hero actors shared an identical blink phase. The hero rig now has a separate gaze carrier per eye, allowing the speaking companion to track the listener horizontally during an accepted check-in as the existing head and torso turn. The iris and pupil move together, stay within the sclera, and follow its front depth. Walking and injury suppress the tracking, and the gaze smoothly returns to neutral. The listener remains neutral; civilians retain their original gaze and blink timing. The partner's blink phase is offset by 1.37 seconds from The Don's. This is bounded authored animation, not a measurement of the real person's mannerisms, procedural consciousness, lip-sync, or a new gameplay or perception system. No dialogue, memory, score, input, simulation or other game data was changed.
+
+Measured in the same Three.js r170 fixture at 20 ms per update for both hero rigs, with a 1.4-radian check-in target:
+
+| Measurement | Parent | Revised |
+|---|---:|---:|
+| Peak iris carrier X displacement | 0 | .01612 local units |
+| Neutral listener iris displacement | 0 | 0 |
+| Simultaneous eye closure samples (420 updates; both aperture scales below .20) | 2 | 0 |
+| Individual closure samples (Don / partner) | 2 / 2 | 2 / 4 |
+
+The revised speaking gaze settled within 0.000001 local units of center after clearing the check-in. These are geometry and deterministic animation measurements, not subjective likeness scores or hardware performance results.
+
+**Actual checks:** all 39 Node test groups passed (37 existing plus two gaze groups covering both rigs, left and right check-in, neutral listener, gaze bounds, depth, injury/movement suppression, civilian scope and independent blinking). Both JavaScript files passed syntax checks. The fixed branch source of Blueback shared input was retrieved (blob 4b86115c) and the local static dependency was verified as Three r170.
+
+**Not executed:** Chromium launch was attempted but failed before any page loaded because the system browser wrapper's executable was missing after an environment reconnect (exit 127). Desktop and touch-emulated mobile browser smoke, visual eye inspection, physical device/controller performance, full episodes and production release build are therefore pending. Reproduce the new Node checks with `node --test the-don-tests/*.test.mjs`; rerun the existing hand and expression browser harnesses in both roles and both viewports when Chromium is restored. This is a Node-verified development-only increment, not browser or release sign-off. No main merge or deployment. Next priority: run those browser checks and inspect the face close-up before further refinement of the original likeness and head/neck/torso transitions.
+
 ## Credits and boundaries
 Original Howard Rice Media / Blueback Gaming story and implementation. See campaign.js for factual biographical source links and separately labeled fictional dialogue. The titular public figure is not represented as actually having served in this fictional conflict. Enemies are machines in imaginary arenas. Existing games, backend and payment systems remain untouched.
