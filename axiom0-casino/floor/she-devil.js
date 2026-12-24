@@ -16,6 +16,7 @@ import { MOVES, HOWARD_MOVES as BRO_MOVES, resolveHit } from './paseo-core.js';
 import { buildHuman, buildRunner, animateHuman } from './truth-ave-humans.js';
 import { createRunner, createFighter, createRider, nightEdge } from './she-devil-men.js';
 import { createStreetLight } from './she-devil-light.js';
+import { createDaySky } from './she-devil-sky.js';
 import { createStreetKit } from './she-devil-street-kit.js';
 import { makeVehicle, seated } from './kc-vehicles.js';
 import { createKCSky } from './kc-sky.js';
@@ -121,6 +122,7 @@ const brick = new THREE.MeshStandardMaterial({ map: ct(256, 256, (x, w, h) => { 
 const river = new THREE.MeshPhysicalMaterial({ color: 0x6a5838, roughness: 0.18, metalness: 0.1, clearcoat: 0.6, emissive: 0x2a2030, emissiveIntensity: 0.5 });
 const lampHeads = new THREE.MeshStandardMaterial({ color: 0x9d9a92, emissive: 0xffd4a4, emissiveIntensity: 0 });
 const street = createStreetLight({ scene, hemi, low: lowVisual }); street.wear(asphalt, 'path', { gain: 2.7 }); /* worn tarmac shines more under a lamp than its flat colour does */ street.wear(bldMat, 'wall', { gain: 0.8 });
+const air = createDaySky({ scene, sun, hemi, street, low: lowVisual, forced: params.has('wx') });
 const kit = createStreetKit({ light: street, hemi, low: lowVisual });
 
 /* ---------------- one mission's world ---------------- */
@@ -180,7 +182,7 @@ function buildMission(mi) {
   }
   const inst = new THREE.InstancedMesh(buildingBox(), bldMat, blds.length), bAt = new Float32Array(blds.length * 4); inst.geometry.setAttribute('aPath', new THREE.InstancedBufferAttribute(bAt, 4)); inst.name = "sd-building-blocks"; inst.receiveShadow = true;
   blds.forEach((b, i) => { const p = pose(b.s, b.side * b.d), t = tanAt(b.s); bAt.set([b.s, b.side * b.d, t.x, t.z], i * 4); dummy.position.set(p.x, b.h / 2, p.z); dummy.rotation.set(0, Math.atan2(t.x, t.z), 0); dummy.scale.set(b.w, b.h, b.dep); dummy.updateMatrix(); inst.setMatrixAt(i, dummy.matrix); inst.setColorAt(i, new THREE.Color().setHSL(0.045 + Math.random() * 0.1, 0.10, 0.79 + Math.random() * 0.15)); }); g.add(inst);
-  if (m.mode !== 'plane' && m.mode !== 'boat') { const poles = [], pAt = []; for (let s = 10; s < W.L; s += 28) for (const side of [1, -1]) { poles.push(pose(s, side * (H + 0.8))); const t = tanAt(s); pAt.push(s, side * (H + 0.8), t.x, t.z); } const pm = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.12, 0.16, 7, 6), M(0x3a3f47), poles.length), hm = new THREE.InstancedMesh(new THREE.SphereGeometry(0.4, 8, 6), lampHeads, poles.length); poles.forEach((p, i) => { dummy.rotation.set(0, 0, 0); dummy.scale.set(1, 1, 1); dummy.position.set(p.x, 3.5, p.z); dummy.updateMatrix(); pm.setMatrixAt(i, dummy.matrix); dummy.position.y = 7.1; dummy.updateMatrix(); hm.setMatrixAt(i, dummy.matrix); }); pm.geometry.setAttribute('aPath', new THREE.InstancedBufferAttribute(new Float32Array(pAt), 4)); g.add(pm, hm); street.glow(g, poles); W.lamps = poles; } else W.lamps = [];
+  if (m.mode !== 'plane' && m.mode !== 'boat') { const poles = [], pAt = []; for (let s = 10; s < W.L; s += 28) for (const side of [1, -1]) { poles.push(pose(s, side * (H + 0.8))); const t = tanAt(s); pAt.push(s, side * (H + 0.8), t.x, t.z); } const pm = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.12, 0.16, 7, 6), M(0x3a3f47), poles.length), hm = new THREE.InstancedMesh(new THREE.SphereGeometry(0.4, 8, 6), lampHeads, poles.length); poles.forEach((p, i) => { dummy.rotation.set(0, 0, 0); dummy.scale.set(1, 1, 1); dummy.position.set(p.x, 3.5, p.z); dummy.updateMatrix(); pm.setMatrixAt(i, dummy.matrix); dummy.position.y = 7.1; dummy.updateMatrix(); hm.setMatrixAt(i, dummy.matrix); }); pm.geometry.setAttribute('aPath', new THREE.InstancedBufferAttribute(new Float32Array(pAt), 4)); pm.castShadow = true; g.add(pm, hm); street.glow(g, poles); W.lamps = poles; } else W.lamps = [];
   street.street(H, W.L, W.lamps.length > 0);
   if (W.lamps.length) kit.build(g, { mission: m, H, L: W.L, blds, pose, tanAt, norAt }); // shopfronts, sidewalk furniture, trees: looks only
   // landmarks
@@ -196,7 +198,7 @@ function buildMission(mi) {
   nightLights();
 }
 function buildMansion(g, at) { const h = new THREE.Group(); h.position.copy(at); g.add(h); const stone = M(0xe8e1d3); box(h, 30, 13, 16, stone, 0, 6.5, -8); for (let f = 0; f < 3; f++) for (let k = 0; k < 7; k++) box(h, 2, 2.4, 0.2, new THREE.MeshStandardMaterial({ color: 0x1b2430, emissive: 0xffd58a, emissiveIntensity: 0.6 }), -12 + k * 4, 2 + f * 4.2, 0.05); for (let k = 0; k < 4; k++) { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.45, 8, 16), M(0xf1ede6)); c.position.set(-6 + k * 4, 4, 1.4); h.add(c); } const t = sign('YOUR MANSION', 10, 1.4, '#ffd36b'); t.position.set(0, 14.2, 0.2); h.add(t); const lawn = new THREE.Mesh(new THREE.PlaneGeometry(60, 40), M(0x3f6b2a)); lawn.rotation.x = -Math.PI / 2; lawn.position.set(0, 0.04, 10); h.add(lawn); return h; }
-function nightLights() { nightEdge(night); bldMat.emissive.setHex(night ? 0xffffff : 0x000000); bldMat.emissiveIntensity = night ? 0.7 : 0; lampHeads.emissiveIntensity = night ? 3 : 0.1; street.dusk(night, sky.state.look); }
+function nightLights() { nightEdge(night); bldMat.emissive.setHex(night ? 0xffffff : 0x000000); bldMat.emissiveIntensity = night ? 0.7 : 0; lampHeads.emissiveIntensity = night ? 3 : 0.1; street.dusk(night, sky.state.look); air.light(night, sky.state); }
 // Who else stands in the lamplight: the men in a fist fight, or the nearest vehicles and people.
 function inLamplight() { if (run.phase === 'fight') return [[F.b, 'fight']]; const near = []; for (const c of cops) near.push([Math.abs(c.s - you.s), c.mesh, 'car']); if (inlaws) near.push([Math.abs(inlaws.s - you.s), inlaws.mesh, 'vehicle']); for (const e of ent) if (e.mesh.visible && e.kind !== 'doll') near.push([Math.abs((e.done && e.follow > 0 ? Math.max(e.s, you.s - 6) : e.s) - you.s), e.mesh, 'foot']); return near.filter((x) => x[0] < 60).sort((a, b) => a[0] - b[0]).map((x) => [x[1], x[2]]); }
 
@@ -334,7 +336,7 @@ function loop(now) {
   sky.update(dt, camera);
   const fx = curseEffects(run.hex);
   // the spirit fog: the sky goes violet as her hex climbs
-  if (sky.state.look) { skyC.setRGB(...sky.state.look.sky).lerp(PURPLE, fx.fog * 0.7); scene.background.copy(skyC); scene.fog.color.copy(skyC); scene.fog.far = lerp(sky.state.look.fogFar, 160, fx.fog * 0.6); }
+  if (sky.state.look) { skyC.setRGB(...sky.state.look.sky).lerp(PURPLE, fx.fog * 0.7); air.frame(skyC, sky.state, sky.lying, dt, PURPLE, fx.fog * 0.7); scene.background.copy(skyC); scene.fog.color.copy(skyC); scene.fog.far = lerp(sky.state.look.fogFar, 160, fx.fog * 0.6); }
   if (!W.group) { renderer.render(scene, camera); return; }
   const m = MISSIONS[run.mi], spec = MODE_SPEC[you.mode];
   if (run.phase === 'play') {
@@ -399,7 +401,7 @@ function loop(now) {
   if (run.phase === 'fight') fightUpdate(dt);
   else if (run.phase === 'end') { run.endT += dt; const a = reduceMotion.matches ? 0 : run.endT * 0.25, c = run.endAt; camera.position.set(c.x + Math.sin(a) * 34, 12, c.z + 30 + Math.cos(a) * 14); camera.lookAt(c.x, 6, c.z); if (run.endDelilah) { animateHuman(run.endDelilah, dt, 0, 0); if ($('sd-end-t').textContent.startsWith('THE HEX')) { run.endDelilah.position.y += dt * 1.6; run.endDelilah.rotation.y += dt * 6; run.endDelilah.scale.multiplyScalar(1 - dt * 0.25); } } }
   else { const o = you.obj, fwd = tmp.set(Math.sin(o.rotation.y), 0, Math.cos(o.rotation.y)), back = { foot: 4.6, car: 9, bike: 6.5, truck: 10, boat: 14, plane: 22 }[you.mode], up = { foot: 2.4, car: 3.4, bike: 3, truck: 4.2, boat: 5.5, plane: 7 }[you.mode]; const want = o.position.clone().addScaledVector(fwd, -back); want.y += up; camPos.lerp(want, Math.min(1, dt * 4)); camera.position.copy(camPos); camLook.copy(o.position).addScaledVector(fwd, 8); camLook.y += 1.2; camera.lookAt(camLook); camera.fov = lerp(camera.fov, 62 + Math.abs(you.v) * 0.2, dt * 2); camera.updateProjectionMatrix(); }
-  sun.position.set(camera.position.x - 120, 260, camera.position.z + 80); sun.target.position.copy(you.obj ? you.obj.position : camera.position);
+  air.sun(run.phase === 'end' ? run.endAt : you.obj ? you.obj.position : camera.position, camera, night ? [] : [you.obj, F.me, ...inLamplight().map((x) => x[0])]);
   // HUD
   if ((hudT -= dt) <= 0 && W.group) { hudT = 0.1; const n = noteAt(you.s), ll = latLonAt(you.obj.position); $('sd-street').textContent = n.street; $('sd-note').textContent = n.note; $('sd-ll').textContent = `${ll[0].toFixed(5)}, ${ll[1].toFixed(5)}`; $('sd-speed').textContent = you.mode === 'plane' ? `${Math.round(MPH(you.v))} MPH · ${Math.round(you.h * 3.28)} FT` : `${Math.round(MPH(Math.abs(you.v)))} MPH`; $('sd-hex').style.width = `${run.hex}%`; $('sd-hexbox').classList.toggle('hot', run.hex > 75); $('sd-gems').textContent = `💎 ${run.gems}/${TOTAL_GEMS}`; $('sd-stars').textContent = run.stars >= 0.5 ? '★'.repeat(Math.ceil(run.stars)) : ''; $('sd-duck').hidden = !you.duck; $('sd-prog').style.width = `${you.s / W.L * 100}%`; drawGPS(ll); }
   renderer.render(scene, camera);

@@ -106,5 +106,13 @@
 ["mm-g1298824","Yangon","Myanmar (Burma)",16.80528,96.15611],
 ["af-g1138958","Kabul","Afghanistan",34.52813,69.17233],
 ["ml-g2460596","Bamako","Mali",12.60915,-7.97522],
-["ae-g292223","Dubai","United Arab Emirates",25.07725,55.30927]
+["as-dubai-deira","Deira and the souks","Dubai, United Arab Emirates",25.269,55.303],
+["ae-g292223","Dubai","United Arab Emirates",25.07725,55.30927],
+["es-g3117735","Madrid","Spain",40.4165,-3.70256],
+["kp-g1871859","Pyongyang","North Korea",39.03385,125.75432],
+["ve-g3646738","Caracas","Venezuela",10.48801,-66.87919],
+["ua-g703448","Kyiv","Ukraine",50.45466,30.5238],
+["ao-g2240449","Luanda","Angola",-8.83682,13.23432],
+["so-g53654","Mogadishu","Somalia",2.03711,45.34375],
+["bf-g2357048","Ouagadougou","Burkina Faso",12.36566,-1.53388]
 ]

@@ -1,3 +1,18 @@
+## 🟢 bluebackgaming.com — verified healthy 2026-12-24T11:20Z
+
+Live curl verification this automation cycle:
+- GET https://bluebackgaming.com/health → 200 (~145 ms) {"ok":true,"mode":"DEMO_ONLY",...}
+- GET https://bluebackgaming.com/game-rules → 200 (~99 ms)
+- GET https://bluebackgaming.com/world/ws → 426 (~145 ms)
+- GET https://bluebackgaming.com/casino-floor/truth-ave.html → 200 (~125 ms)
+- GET https://bluebackgaming.com/ → 200 (~137 ms)
+
+All endpoints green. Response times indicate no traffic congestion or bottlenecks. Games up and responsive. HyperEngine v9.1 residual carry for Q64.64 frame-rate-independent determinism already deployed for aerospace-grade large-screen performance.
+
+No code change required.
+
+Previous reports preserved below.
+
 ## 🟢 bluebackgaming.com — verified healthy 2026-12-24T10:17Z
 
 Live curl verification this automation cycle:

@@ -1552,6 +1552,26 @@ Not tested: physical phones, real graphics cards, frame rate, Safari or Firefox.
 
 **Next target.** She Devil by day: light in the shaded brick and a sky with some depth. After that, lamp reflections on a wet road.
 
+## December 24, 2026 CST — She Devil: daylight, a real sky, and snow that reads as snow
+
+[Matched pictures, cost and limits](graphics-evidence/2026-12-24-she-devil-day-snow/README.md). By day the shaded brick is readable, lit by the sky above and the street below. The sky has depth, haze and clouds that follow the real weather, and people, vehicles and lamp posts throw sun shadows. Snow on the ground is worn into wheel tracks and footpaths, and at night it is white to cool grey instead of sand. The hint text and gem counter stay readable over it. Clearly better by day in all six missions and on snowy nights, on phones and desktop. Clear nights look the same as before. 34 of 35 scripted runs match main exactly on 7,594 steps; the other is the storm, which also differs from itself on main.
+
+By day 9 or 10 more draw calls, and in a software renderer about 3 to 13% more time per frame. At night 1 to 6% less. About 5.5 KB more to download, compressed. No shared file changed.
+
+**Scores M/G/L/A/C/I/UI/P/R (0–4/U):** 2/2/2/2/2/2/2/U/2 → 2/2/2/2/2/2/2/U/2. Lighting is now a sound 2 by day as well as by night. It is not a 3: buildings throw no shadows, the glass reflects nothing real and wet roads do not shine. The others are carried over, not judged again.
+
+**What still looks fake.**
+
+- Buildings throw no sun shadow on the street.
+- Day windows are one flat sky colour, all alike.
+- Snow is flat paint: no thickness, none on roofs, ledges or lamp heads, and nobody leaves tracks.
+- Rain and falling snow are square dots, and a wet road has no reflections.
+- The night sky is one flat blue.
+
+Not tested: physical phones, real graphics cards, frame rate, Safari or Firefox.
+
+**Next target.** Wet roads that reflect the lamps and headlights, and rain and snow that are not squares.
+
 ## December 24, 2026 CST — She Devil: shopfronts, sidewalk furniture and trees
 
 [Matched pictures, cost and limits](graphics-evidence/2026-12-24-she-devil-street-kit/README.md). Every building was one brick block on a bare grass strip. The street now has five kinds of ground-floor front, hydrants, meters, trash cans, benches, street trees and a paved, scored sidewalk. Clearly better from the normal camera in the four street missions, day and night; less so on a phone-sized screen and in the truck. The boat and plane do not change. 24 scripted runs match main exactly on 6,240 steps.

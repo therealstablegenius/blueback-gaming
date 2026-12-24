@@ -223,6 +223,19 @@ test('She Devil street light: nothing by day, the nearest lamps by night, and th
   assert.ok(THREE.ShaderChunk.lights_fragment_begin.includes('pointLight = pointLights[ i ];'));
 });
 
+/* She Devil's day sky, daylight and snow (she-devil-sky.js): looks only. */
+import { createDaySky, cloudCover } from './dist-casino/casino-floor/she-devil-sky.js';
+test('She Devil sky: clouds follow the weather, night is left alone, and the sun keeps one direction', () => {
+  const src = readFileSync('axiom0-casino/floor/she-devil-sky.js', 'utf8'), game = readFileSync('axiom0-casino/floor/she-devil.js', 'utf8'); assert.doesNotMatch(src, /Math\.random\(/); assert.ok(game.includes('air.light(night, sky.state)') && game.includes('air.frame(skyC,') && game.includes('air.sun('));
+  assert.equal(cloudCover('snow', null), 1); assert.ok(cloudCover('clear', null) < cloudCover('partly', null)); assert.ok(cloudCover('partly', { ok: true, cloud: 80 }) > cloudCover('partly', { ok: true, cloud: 20 })); assert.equal(cloudCover('partly', { ok: true, cloud: 80 }, true), cloudCover('partly', null), 'a forced sky ignores the airport');
+  const scene = new THREE.Scene(), sun = new THREE.DirectionalLight(), hemi = new THREE.HemisphereLight(0xd8d0ff, 0x2a1a24, 1), camera = new THREE.PerspectiveCamera(), street = createStreetLight({ scene, hemi, low: true }), air = createDaySky({ scene, sun, hemi, street, low: true }), purple = new THREE.Color(0x5b1a8a), fog = new THREE.Color();
+  const look = { sky: [.75, .85, .95], sun: 1, hemi: .55, fogFar: 900 }, state = Object.freeze({ kind: 'clear', daylight: 1, look, weather: { ok: true, cloud: 0, wind: 8 }, ground: { cover: 0 } }), man = new THREE.Group(), body = new THREE.Mesh(new THREE.BoxGeometry(), new THREE.MeshStandardMaterial()), shade = new THREE.Mesh(new THREE.PlaneGeometry(), new THREE.MeshBasicMaterial({ transparent: true })); man.add(body, shade);
+  street.dusk(true, look); const cold = hemi.intensity; air.light(true, state); assert.equal(hemi.intensity, cold, 'the night fill is not touched'); assert.equal(air.dome.visible, false); fog.setRGB(.1, .1, .2); const was = fog.getHex(); air.frame(fog, state, null, .1, purple, 0); assert.equal(fog.getHex(), was); assert.equal(street.uniforms.uDay.value, 0);
+  air.sun(new THREE.Vector3(), camera, []); air.sun(new THREE.Vector3(), camera, []); assert.equal(sun.shadow.autoUpdate, false, 'no shadow map drawn at night'); assert.equal(sun.position.y, 260);
+  street.dusk(false, look); air.light(false, state); assert.equal(air.dome.visible, true); assert.ok(hemi.intensity > look.hemi && street.uniforms.uDay.value === 1); air.frame(fog, state, null, .1, purple, 0); assert.deepEqual(air.uniforms.uHaze.value.toArray(), fog.toArray(), 'the sky meets the fog colour'); assert.equal(street.uniforms.snowCover.value, 0); air.frame(fog, state, { cover: { value: .75 } }, .1, purple, 0); assert.equal(street.uniforms.snowCover.value, .75);
+  const way = (x) => { air.sun(new THREE.Vector3(x, 0, x * 3), camera, [man]); return sun.position.clone().sub(sun.target.position).normalize(); }; assert.ok(way(0).distanceTo(way(731.3)) < 1e-6); assert.equal(sun.shadow.autoUpdate, true); assert.equal(body.castShadow, true); assert.equal(shade.castShadow, false, 'the soft patch under him throws nothing');
+});
+
 /* She Devil's street kit (she-devil-street-kit.js): looks only. */
 import * as Kit from './dist-casino/casino-floor/she-devil-street-kit.js';
 import { MISSIONS, MODE_SPEC } from './dist-casino/casino-floor/she-devil-core.js';
