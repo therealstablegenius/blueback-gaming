@@ -3,3 +3,8 @@
 @media(max-height:500px) and (orientation:landscape){.overlay{align-items:start;min-height:calc(100dvh - 90px)}.intro{width:100%;padding:2px}.intro h1{font-size:80px}.premise{font-size:16px}.mode-options{margin:8px 0}.mode-options button{padding:8px}.home-actions{margin:7px 0}.intro details{margin-top:4px}#radar{width:70px;height:70px;bottom:8px;right:150px}#caption{bottom:10px;max-width:50%}.panel{padding:12px}}
 
 #character-status{grid-column:1/-1;color:var(--muted);font-size:.7rem;line-height:1.25;white-space:pre-line;font-variant-numeric:tabular-nums} @media(pointer:coarse),(max-width:700px){#character-status{font-size:.6rem}}
+
+
+/* Paused character inspection hides mission overlays and input surfaces, not the resume control. */
+body[data-inspecting] #hud .mission-hud,body[data-inspecting] #hud .health-hud,body[data-inspecting] #hud .control-hint,body[data-inspecting] #radar,body[data-inspecting] #touch{display:none!important}body[data-inspecting] #caption{bottom:16px;max-width:90%}
+@media(pointer:coarse),(max-width:700px){body[data-inspecting] #atlas,body[data-inspecting] #sound{display:none}}

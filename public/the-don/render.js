@@ -1,5 +1,6 @@
 import * as T from '../casino-floor/three.module.js';
 import {SIZE,EXIT,rng} from './game-core.js';
+import {buildCharacterRig,updateCharacterRig,rigSnapshot} from './character-rig.js';
 const TAU=Math.PI*2;
 const materials={};
 const mat=(color,roughness=.8,metalness=0)=>new T.MeshStandardMaterial({color,roughness,metalness});
@@ -8,27 +9,6 @@ const box=(w,h,d,m,x=0,y=0,z=0)=>mesh(new T.BoxGeometry(w,h,d),m,x,y,z);
 const sphere=(r,m,x=0,y=0,z=0)=>mesh(new T.SphereGeometry(r,16,12),m,x,y,z);
 const cylinder=(a,b,h,m,x=0,y=0,z=0)=>mesh(new T.CylinderGeometry(a,b,h,16),m,x,y,z);
 function terrainTexture(seed,color){const r=rng(seed),c=document.createElement('canvas');c.width=c.height=256;const cx=c.getContext('2d');cx.fillStyle='#b4a48e';cx.fillRect(0,0,256,256);for(let i=0;i<9000;i++){let v=130+Math.floor(r()*75);cx.fillStyle='rgba('+v+','+(v-9)+','+(v-19)+',.35)';cx.fillRect(r()*256,r()*256,1+r()*3,1+r()*3)}const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(15,15);t.colorSpace=T.SRGBColorSpace;return t}
-function human(don=false,civilian=false){
- const g=new T.Group(),body=new T.Group();g.add(body);
- const cloth=mat(civilian?0xb08e65:don?0x28323d:0x4d5549),armor=mat(don?0x3f464b:0x41483d),pants=mat(don?0x293742:0x383c35),boot=mat(0x171d1f),skin=mat(don?0xe3ad83:0xb98b66),hair=mat(don?0xdfbd6c:0x332d27),white=mat(0xf2e7d2),dark=mat(0x252a29),tie=mat(0xa62528);
- const torso=box(.76,1.0,.42,cloth,0,1.37,0);body.add(torso,box(.64,.65,.47,armor,0,1.44,.04));
- body.add(box(.6,.17,.46,boot,0,.96,0));body.add(cylinder(.125,.14,.22,skin,0,1.96,0));
- const head=sphere(.31,skin,0,2.23,0);head.scale.set(.88,1.12,.88);body.add(head);
- body.add(sphere(.066,skin,-.278,2.22,0),sphere(.066,skin,.278,2.22,0));
- const nose=sphere(.085,skin,0,2.19,.27);nose.scale.set(.65,1.1,1.04);body.add(nose);
- for(const side of [-1,1]){let eye=sphere(.043,white,.108*side,2.28,.253);eye.scale.set(1.2,.64,.5);body.add(eye,sphere(.019,dark,.108*side,2.28,.278));let brow=box(.12,.026,.035,hair,.108*side,2.34,.251);brow.rotation.z=side*.06;body.add(brow);}
- body.add(box(.13,.026,.037,mat(0x9c5847),0,2.076,.246));
- if(don){
-  let top=sphere(.28,hair,0,2.45,-.034);top.scale.set(1.12,.47,.78);body.add(top);
-  for(let i=0;i<6;i++){let h=sphere(.1,hair,-.18+i*.067,2.47+.018*Math.sin(i),.085);h.scale.set(1.45,.45,.68);h.rotation.z=-.26;body.add(h)}
-  body.add(box(.42,.18,.06,white,0,1.76,.274));const t=box(.11,.6,.075,tie,0,1.47,.302);t.rotation.z=-.03;body.add(t);
- }else if(!civilian){body.add(sphere(.3,armor,0,2.41,0));body.add(box(.5,.13,.46,armor,0,2.35,0))}
- else{const h=sphere(.29,hair,0,2.4,-.05);h.scale.y=.7;body.add(h)}
- const legs=[],arms=[];
- for(const side of [-1,1]){let leg=new T.Group();leg.position.set(side*.21,1.0,0);leg.add(box(.29,.54,.31,pants,0,-.27,0),box(.26,.24,.35,boot,0,-.65,.035),box(.30,.13,.42,boot,0,-.83,.09));body.add(leg);legs.push(leg);let a=new T.Group();a.position.set(side*.47,1.79,.0);a.add(box(.23,.45,.25,cloth,0,-.21,0),box(.19,.38,.21,armor,0,-.60,0),sphere(.105,skin,0,-.79,0));body.add(a);arms.push(a)}
- if(!civilian){const emitter=box(.16,.18,.53,mat(0x343e40,.38,.65),.47,.95,.20);body.add(emitter,box(.08,.08,.14,new T.MeshStandardMaterial({color:0x6bdde6,emissive:0x3baabb,emissiveIntensity:1}),.47,.95,.49))}
- g.userData={body,legs,arms,phase:0,lastX:0,lastZ:0};return g;
-}
 function drone(boss=false){const g=new T.Group(),metal=mat(boss?0x414559:0x4f5860,.35,.6),glow=new T.MeshStandardMaterial({color:0xffa26c,emissive:0xf35830,emissiveIntensity:1.5});if(boss){g.add(box(2.8,2.8,1.9,metal,0,2.25,0),box(3.6,.65,2.2,metal,0,3.3,0),box(1.25,.9,1.2,metal,0,4.13,0),box(.8,.22,.08,glow,0,4.25,.64));for(let i of [-1,1]){g.add(box(.7,2.2,.8,metal,i*1.9,2.0,0),box(.8,1.6,1.1,metal,i*.85,.87,0));}g.add(box(.75,.75,.12,glow,0,2.35,1.02))}
  else{g.add(box(1.22,.48,1.06,metal,0,1.45,0),box(.68,.16,.12,glow,0,1.45,.57));for(const i of [-1,1]){g.add(box(.94,.12,.15,metal,i*.82,1.47,0),cylinder(.31,.31,.12,metal,i*1.17,1.48,0),cylinder(.24,.24,.05,glow,i*1.17,1.39,0));}}return g}
 function palm(g,x,z,r){let t=cylinder(.13,.22,4.5,mat(0x795d3b),x,2.25,z);t.rotation.z=.08;g.add(t);for(let i=0;i<7;i++){let f=mesh(new T.ConeGeometry(.57,2.7,5),mat(0x537c4e),x+Math.cos(i*TAU/7)*.8,4.6,z+Math.sin(i*TAU/7)*.8);f.rotation.z=Math.PI*.45;f.rotation.y=i*TAU/7;g.add(f)}}
@@ -36,7 +16,7 @@ function building(g,x,z,w,d,h,m,city=false){let b=box(w,h,d,m,x,h/2,z);g.add(b,b
 function rocks(g,x,z,r,h){let o=mesh(new T.DodecahedronGeometry(r,0),mat(0x8b765e),x,h*.5,z);o.scale.y=h/r;g.add(o)}
 function crate(g,x,z,m){g.add(box(1.3,1.2,1.2,m,x,.62,z),box(1.4,.12,1.3,mat(0x494a42),x,1.23,z))}
 export class WorldRenderer{
- constructor(host){this.host=host;this.scene=new T.Scene();this.camera=new T.PerspectiveCamera(48,1,.1,240);this.renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});this.renderer.outputColorSpace=T.SRGBColorSpace;this.renderer.toneMapping=T.ACESFilmicToneMapping;this.renderer.toneMappingExposure=1.22;this.low=matchMedia('(pointer:coarse)').matches||new URLSearchParams(location.search).get('quality')==='low';this.renderer.shadowMap.enabled=!this.low;this.renderer.shadowMap.type=T.PCFSoftShadowMap;this.host.append(this.renderer.domElement);this.renderer.domElement.setAttribute('aria-label','Fictional 3D campaign arena');this.renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();document.dispatchEvent(new Event('don-context-lost'))});this.world=new T.Group();this.scene.add(this.world);this.camTarget=new T.Vector3();this.camPosition=new T.Vector3();this.objects=new Map();this.pulseMeshes=[];this.resize=()=>{let w=Math.max(1,this.host.clientWidth),h=Math.max(1,this.host.clientHeight);this.renderer.setPixelRatio(Math.min(devicePixelRatio||1,this.low?1:1.5,Math.sqrt(1920*1080/(w*h))));this.renderer.setSize(w,h,false);this.camera.aspect=w/h;this.camera.updateProjectionMatrix()};this.observer=new ResizeObserver(this.resize);this.observer.observe(host);this.resize();this.ray=new T.Raycaster();this.plane=new T.Plane(new T.Vector3(0,1,0),0)}
+ constructor(host){this.host=host;this.scene=new T.Scene();this.camera=new T.PerspectiveCamera(48,1,.1,240);this.inspectionCamera=new T.PerspectiveCamera(38,1,.1,150);this.inspectionState=null;this.renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});this.renderer.outputColorSpace=T.SRGBColorSpace;this.renderer.toneMapping=T.ACESFilmicToneMapping;this.renderer.toneMappingExposure=1.22;this.low=matchMedia('(pointer:coarse)').matches||new URLSearchParams(location.search).get('quality')==='low';this.renderer.shadowMap.enabled=!this.low;this.renderer.shadowMap.type=T.PCFSoftShadowMap;this.host.append(this.renderer.domElement);this.renderer.domElement.setAttribute('aria-label','Fictional 3D campaign arena');this.renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();document.dispatchEvent(new Event('don-context-lost'))});this.world=new T.Group();this.scene.add(this.world);this.camTarget=new T.Vector3();this.camPosition=new T.Vector3();this.objects=new Map();this.pulseMeshes=[];this.resize=()=>{let w=Math.max(1,this.host.clientWidth),h=Math.max(1,this.host.clientHeight);this.renderer.setPixelRatio(Math.min(devicePixelRatio||1,this.low?1:1.5,Math.sqrt(1920*1080/(w*h))));this.renderer.setSize(w,h,false);this.camera.aspect=w/h;this.camera.updateProjectionMatrix();if(this.inspectionState)this.inspectDon(this.inspectionState);else if(this.player)this.renderGameplay()};this.observer=new ResizeObserver(this.resize);this.observer.observe(host);this.resize();this.ray=new T.Raycaster();this.plane=new T.Plane(new T.Vector3(0,1,0),0)}
  disposeGroup(g){g.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){let ms=Array.isArray(o.material)?o.material:[o.material];for(const m of ms){if(m.map)m.map.dispose();m.dispose()}}});g.clear()}
  setup(ep,s){this.disposeGroup(this.world);this.world.clear();this.objects.clear();this.pulseMeshes=[];this.ep=ep;this.scene.background=new T.Color(ep.sky);this.scene.fog=new T.Fog(ep.sky,55,142);
  const ambient=new T.HemisphereLight(0xdce6ed,ep.ground,2.05);this.world.add(ambient);
@@ -52,15 +32,27 @@ export class WorldRenderer{
  for(let i=0;i<18;i++){let x=(i%2?1:-1)*(29+r()*9),z=-30+r()*60;if(ep.theme==='dunes'||ep.theme==='mountain'||ep.theme==='canyon')rocks(this.world,x,z,1.2+r()*1.6,1.6+r()*2.6);else if(i%3===0)palm(this.world,x,z,r);else crate(this.world,x,z,mat(0x776d53))}
  const ring=new T.Mesh(new T.RingGeometry(4.5,5,48),new T.MeshBasicMaterial({color:0x6ae8f4,side:T.DoubleSide,transparent:true,opacity:.9}));ring.rotation.x=-Math.PI/2;ring.position.set(EXIT.x,.08,EXIT.z);this.world.add(ring);this.exitRing=ring;
  const gate=new T.Group();gate.position.set(EXIT.x,0,EXIT.z);gate.add(box(.4,4,.4,mat(0x4c6161),-4,2,0),box(.4,4,.4,mat(0x4c6161),4,2,0),box(8.4,.35,.45,mat(0x4c6161),0,4,0),box(3.7,.23,.5,new T.MeshStandardMaterial({color:0x64daea,emissive:0x64daea,emissiveIntensity:.85}),0,3.7,0));this.world.add(gate);
- this.player=human(s.mode==='don');this.ally=human(s.mode==='ally');this.world.add(this.player,this.ally);
+ this.player=buildCharacterRig(s.mode==='don');this.ally=buildCharacterRig(s.mode==='ally');this.world.add(this.player,this.ally);
  const beacon=new T.Group();beacon.add(cylinder(.6,1.0,.7,mat(0x455b59),0,.35,0),cylinder(.12,.16,4,mat(0x6f857d),0,2,0),sphere(.4,new T.MeshStandardMaterial({color:0x7be6ad,emissive:0x53ad84,emissiveIntensity:1.8}),0,4.1,0));beacon.position.set(0,0,4);beacon.visible=ep.mode==='defend';this.world.add(beacon);this.beacon=beacon;
  this.shieldMesh=mesh(new T.SphereGeometry(1.95,20,16),new T.MeshBasicMaterial({color:0x79d7f2,transparent:true,opacity:.2,wireframe:true,depthWrite:false}));this.shieldMesh.visible=false;this.world.add(this.shieldMesh);
  this.camera.position.set(s.player.x,38,s.player.z+26);this.camTarget.set(s.player.x,0,s.player.z-6);this.camera.lookAt(this.camTarget);this.update(s,.016,true);
  }
- marker(kind){const g=new T.Group();if(kind==='data'){g.add(box(.95,.65,.75,mat(0x485651),0,.39,0),box(.62,.18,.6,new T.MeshStandardMaterial({color:0xf0ce75,emissive:0xbf8c30,emissiveIntensity:1}),0,.78,0))}else g.add(human(false,true));const ring=new T.Mesh(new T.RingGeometry(1.2,1.35,30),new T.MeshBasicMaterial({color:0xf4d17d,side:T.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.position.y=.03;g.add(ring);return g}
- position(o,p,dt){const u=o.userData;const walking=Math.hypot(p.x-u.lastX,p.z-u.lastZ)>.009;u.lastX=p.x;u.lastZ=p.z;o.position.set(p.x,0,p.z);o.rotation.y=p.heading??0;u.phase+=(walking?dt*10:dt*3);for(let i=0;i<u.legs.length;i++){u.legs[i].rotation.x=walking?Math.sin(u.phase+i*Math.PI)*.43:0;u.arms[i].rotation.x=walking?Math.sin(u.phase+i*Math.PI+Math.PI)*.23:0}u.body.position.y=walking?.04*Math.abs(Math.sin(u.phase)):0}
+ marker(kind){const g=new T.Group();if(kind==='data'){g.add(box(.95,.65,.75,mat(0x485651),0,.39,0),box(.62,.18,.6,new T.MeshStandardMaterial({color:0xf0ce75,emissive:0xbf8c30,emissiveIntensity:1}),0,.78,0))}else g.add(buildCharacterRig(false,true));const ring=new T.Mesh(new T.RingGeometry(1.2,1.35,30),new T.MeshBasicMaterial({color:0xf4d17d,side:T.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.position.y=.03;g.add(ring);return g}
+ position(o,p,dt,instant=false){updateCharacterRig(o,p,dt,instant)}
+ characterSnapshot(){return {player:rigSnapshot(this.player),ally:rigSnapshot(this.ally)}}
+ inspectDon(s){const actor=s.mode==='don'?this.player:this.ally;if(!actor.visible)return false;
+  // Separate camera: inspection never changes pointer-to-ground mapping or gameplay pose.
+  this.inspectionState=s;const camera=this.inspectionCamera;camera.aspect=this.camera.aspect;camera.updateProjectionMatrix();
+  const front=new T.Vector3(.39,0,1).applyAxisAngle(new T.Vector3(0,1,0),actor.rotation.y).normalize();
+  camera.position.copy(actor.position).addScaledVector(front,3.35);camera.position.y=1.91;
+  camera.lookAt(actor.position.x,1.75,actor.position.z);
+  const other=actor===this.player?this.ally:this.player,wasVisible=other.visible;
+  // The close-up is a presentation-only view; avoid occlusion by the other participant.
+  other.visible=false;try{this.renderer.render(this.scene,camera)}finally{other.visible=wasVisible}return true}
+ endInspection(){this.inspectionState=null}
+ renderGameplay(){this.endInspection();this.renderer.render(this.scene,this.camera)}
  entity(id,kind){let o=this.objects.get(id);if(!o){o=kind==='drone'||kind==='boss'?drone(kind==='boss'):this.marker(kind);this.objects.set(id,o);this.world.add(o)}return o}
- update(s,dt,instant=false){this.position(this.player,s.player,dt);this.position(this.ally,s.ally,dt);this.ally.visible=s.ally.hp>0;let used=new Set();for(const d of s.drones){if(d.hp<=0)continue;const o=this.entity(d.id,'drone');o.position.set(d.x,.15*Math.sin(s.time*3+d.z),d.z);o.rotation.y=d.heading||0;used.add(d.id)}
+ update(s,dt,instant=false){this.position(this.player,s.player,dt,instant);this.position(this.ally,s.ally,dt,instant);this.ally.visible=s.ally.hp>0;let used=new Set();for(const d of s.drones){if(d.hp<=0)continue;const o=this.entity(d.id,'drone');o.position.set(d.x,.15*Math.sin(s.time*3+d.z),d.z);o.rotation.y=d.heading||0;used.add(d.id)}
  if(s.boss?.hp>0){const o=this.entity('boss','boss');o.position.set(s.boss.x,0,s.boss.z);o.rotation.y=Math.atan2(s.player.x-s.boss.x,s.player.z-s.boss.z);used.add('boss')}
  for(const ob of s.objects){if(ob.state==='secured')continue;const o=this.entity(ob.id,ob.kind);o.position.set(ob.x,0,ob.z);if(ob.kind==='data')o.rotation.y=s.time*.8;used.add(ob.id)}
  for(const [id,o] of this.objects)if(!used.has(id))o.visible=false;else o.visible=true;
@@ -71,3 +63,4 @@ export class WorldRenderer{
  }
  groundPoint(x,y){const r=this.renderer.domElement.getBoundingClientRect(),p=new T.Vector2((x-r.left)/r.width*2-1,-(y-r.top)/r.height*2+1);this.ray.setFromCamera(p,this.camera);const v=new T.Vector3();return this.ray.ray.intersectPlane(this.plane,v)?{x:v.x,z:v.z}:null}
 }
+

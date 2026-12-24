@@ -23,6 +23,7 @@ with sync_playwright() as p:
         pg.wait_for_function("window.TheDon.snapshot().screen === 'playing'")
         snap=pg.evaluate('window.TheDon.snapshot()')
         assert snap['mode']==mode and snap['episode']==1
+        assert snap['rig']['player']['don']==(mode=='don') and snap['rig']['ally']['don']==(mode=='ally')
         expected='THE DON' if mode=='ally' else 'COALITION PARTNER'
         assert snap['character']['speaker']==expected, snap
         assert '[fictional dialogue]' in pg.locator('#caption').inner_text()
@@ -45,8 +46,26 @@ with sync_playwright() as p:
         assert 'Simulated team' in pg.locator('#character-status').inner_text()
         pg.locator('#pause').click()
         pg.wait_for_function("window.TheDon.snapshot().screen === 'paused'")
+        paused=pg.evaluate('window.TheDon.snapshot()')
+        pg.locator('#inspect-character').click()
+        pg.wait_for_function("window.TheDon.snapshot().inspecting === true")
+        assert pg.locator('#inspect-character').get_attribute('aria-pressed')=='true'
+        assert not pg.locator('#radar').is_visible() and not pg.locator('#touch').is_visible()
+        assert pg.locator('#pause').is_visible()
+        assert 'Original fictional character design' in pg.locator('#caption').inner_text()
+        view=pg.evaluate('window.TheDon.snapshot()')
+        assert view['player']==paused['player'] and view['ally']==paused['ally'] and view['progress']==paused['progress']
+        if screenshot_dir:
+          Path(screenshot_dir).mkdir(parents=True,exist_ok=True)
+          pg.screenshot(path=str(Path(screenshot_dir)/f'don-{label}-{mode}-character.png'),timeout=18000)
+        pg.locator('#inspect-character').click()
+        assert not pg.evaluate('window.TheDon.snapshot().inspecting')
+        pg.locator('#inspect-character').click()
         pg.locator('#pause').click()
         pg.wait_for_function("window.TheDon.snapshot().screen === 'playing'")
+        assert not pg.evaluate('window.TheDon.snapshot().inspecting')
+        assert pg.locator('#radar').is_visible()
+        assert not pg.locator('#inspect-character').is_visible()
         assert not errors,errors
         if screenshot_dir:
           Path(screenshot_dir).mkdir(parents=True,exist_ok=True)
@@ -54,3 +73,4 @@ with sync_playwright() as p:
         print(json.dumps({'viewport':label,'mode':mode,'speaker':expected,'move_x':pg.evaluate('window.TheDon.snapshot().player.x')-before,'page_errors':errors}),flush=True)
         ctx.close()
     browser.close()
+
