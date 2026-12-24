@@ -7,6 +7,12 @@
  */
 const YT = 'https://www.youtube-nocookie.com';
 
+/** Howard's upcoming artist spotlights. These are reference links, not airplay sources. */
+export const FEATURED_ARTIST_LINKS = Object.freeze([
+  { key: 'missKush', name: 'Miss Kush', url: 'https://youtu.be/w1e8d_0iUpU', trackStatus: 'awaiting-authorized-audio' },
+  { key: 'robloDastar', name: 'Roblo Dastar', url: 'https://youtu.be/MBeSTAKVa0Q', trackStatus: 'awaiting-authorized-audio' },
+].map(Object.freeze));
+
 export const ARTISTS = Object.freeze({
   techN9ne: { name: 'Tech N9ne', ids: ['UL0kGnOzd_4', 'WAyQE1unp7E', '79Gqv7FQVaE'], list: 'PLeKoILF7azzDxEoY_P33Q9MkdFUZtq1XZ' },
   rich: { name: 'Rich The Factor', ids: ['9leLs9ZzsrA', 'xIGX62qrXFk', 'lVdqOmo5jPg'], list: 'PLuJocgg9WiJHRsqlQtB3xNmL6bc-ZopFg' },
