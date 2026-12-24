@@ -155,7 +155,7 @@ function startLiveCity() {
 }
 function buildDistrictPanel() {
   const box = $('kc-go'); box.hidden = false;
-  box.innerHTML = '<h3>Go anywhere in Kansas City</h3><form><input name="q" maxlength="100" autocomplete="off" placeholder="2701 Prospect Ave, or 39th & Main" aria-label="Address or corner"><button>Go</button></form><div class="kc-found kc-places" hidden></div><div class="kc-places kc-list"></div><p class="web-only"><a href="/kc-3d">See the whole city on the 3D map</a></p><p role="status"></p><p class="fine"></p>';
+  box.innerHTML = '<h3>Go anywhere in Kansas City</h3><form><input name="q" maxlength="100" autocomplete="off" placeholder="2701 Prospect Ave, or 39th & Main" aria-label="Address or corner"><button>Go</button></form><div class="kc-found kc-places" hidden></div><div class="kc-places kc-list"></div><p class="web-only"><a href="/kc-3d">See the whole city on the 3D map</a></p><p class="web-only"><a href="/kc-3d?tab=civic" target="_blank" rel="noopener noreferrer">Kansas City civic map and public services (new tab)</a></p><p role="status"></p><p class="fine"></p>';
   const say = (t) => { box.querySelector('[role=status]').textContent = t; }, found = box.querySelector('.kc-found');
   const button = (label, lat, lon) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; b.addEventListener('click', () => rideTo(lat, lon, label, say)); return b; };
   box.querySelector('.kc-list').append(...DISTRICTS.map((d) => button(d.name, d.lat, d.lon)));

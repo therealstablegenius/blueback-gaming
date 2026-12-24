@@ -1,0 +1,429 @@
+{
+  "reviewDate": "2026-12-24",
+  "sourceMain": "9e40656cb5a8e3e7ac60fb31b8def1e60db38117",
+  "references": [
+    {
+      "name": "Spring Valley Park",
+      "group": "City / regional",
+      "publisher": "KC Parks & Recreation",
+      "description": "Public park and recreation information",
+      "coverage": "Third Council District, Kansas City, MO",
+      "url": "https://kcparks.org/places/spring-valley-park/",
+      "requestedURL": "https://kcparks.org/places/spring-valley-park/",
+      "response": "200\thttps://kcparks.org/places/spring-valley-park/",
+      "title": "Spring Valley Park - Kansas City Parks & Recreation",
+      "datasetId": null,
+      "terms": "Static link only; provider terms govern further use. No dataset records, page content or service availability republished."
+    },
+    {
+      "name": "Troost Park",
+      "group": "City / regional",
+      "publisher": "KC Parks & Recreation",
+      "description": "Public park and recreation information",
+      "coverage": "Kansas City, MO",
+      "url": "https://kcparks.org/places/troost-park/",
+      "requestedURL": "https://kcparks.org/places/troost-park/",
+      "response": "200\thttps://kcparks.org/places/troost-park/",
+      "title": "Troost Park - Kansas City Parks & Recreation",
+      "datasetId": null,
+      "terms": "Static link only; provider terms govern further use. No dataset records, page content or service availability republished."
+    },
+    {
+      "name": "MARC parks and trails",
+      "group": "City / regional",
+      "publisher": "Mid-America Regional Council",
+      "description": "Regional trail and bikeway maps; not simulated road routes",
+      "coverage": "Greater Kansas City region, Missouri and Kansas",
+      "url": "https://marc.org/transportation/transportation-programs/parks-and-trails",
+      "requestedURL": "https://www.marc.org/transportation/transportation-programs/parks-and-trails",
+      "response": "200\thttps://marc.org/transportation/transportation-programs/parks-and-trails",
+      "title": "Parks and Trails | MARC",
+      "datasetId": null,
+      "terms": "Static link only; provider terms govern further use. No dataset records, page content or service availability republished."
+    },
+    {
+      "name": "KC Library accessibility",
+      "group": "City / regional",
+      "publisher": "Kansas City Public Library",
+      "description": "Library accessibility and assistive services; confirm availability",
+      "coverage": "Kansas City Public Library service area",
+      "url": "https://kclibrary.org/accessibility",
+      "requestedURL": "https://kclibrary.org/accessibility",
+      "response": "200\thttps://kclibrary.org/accessibility",
+      "title": "Accessibility at the Library | Kansas City Public Library",
+      "datasetId": null,
+      "terms": "Static link only; provider terms govern further use. No dataset records, page content or service availability republished."
+    },
+    {
+      "name": "American Jazz Museum",
+      "group": "City / regional",
+      "publisher": "American Jazz Museum",
+      "description": "Public cultural institution and visitor information",
+      "coverage": "Historic 18th & Vine, Kansas City, MO",
+      "url": "https://americanjazzmuseum.org/",
+      "requestedURL": "https://americanjazzmuseum.org/",
+      "response": "200\thttps://americanjazzmuseum.org/",
+      "title": "American Jazz Museum",
+      "datasetId": null,
+      "terms": "Static link only; provider terms govern further use. No dataset records, page content or service availability republished."
+    },
+    {
+      "name": "Missouri public library directory",
+      "group": "Missouri",
+      "publisher": "Missouri Secretary of State / State Library",
+      "description": "Find public library branches statewide",
+      "coverage": "Missouri",
+      "url": "https://s1.sos.mo.gov/library/LibraryDirectory/",
+      "requestedURL": "https://s1.sos.mo.gov/library/LibraryDirectory/",
+      "response": "200\thttps://s1.sos.mo.gov/library/LibraryDirectory/",
+      "title": "Search for a Public Library",
+      "datasetId": null,
+      "terms": "Static link only; provider terms govern further use. No dataset records, page content or service availability republished."
+    },
+    {
+      "name": "Missouri veterans service offices",
+      "group": "Missouri",
+      "publisher": "Missouri Veterans Commission",
+      "description": "State veterans assistance and service officer directory",
+      "coverage": "Missouri",
+      "url": "https://mvc.dps.mo.gov/service/",
+      "requestedURL": "https://mvc.dps.mo.gov/service/",
+      "response": "200\thttps://mvc.dps.mo.gov/service/",
+      "title": "Missouri Veterans Commission - Veterans Service",
+      "datasetId": null,
+      "terms": "Static link only; provider terms govern further use. No dataset records, page content or service availability republished."
+    },
+    {
+      "name": "Missouri state elections",
+      "group": "Missouri",
+      "publisher": "Missouri Secretary of State",
+      "description": "Official nonpartisan election and voting information",
+      "coverage": "Missouri",
+      "url": "https://www.sos.mo.gov/elections",
+      "requestedURL": "https://www.sos.mo.gov/elections",
+      "response": "200\thttps://www.sos.mo.gov/elections",
+      "title": "Elections & Voting Division",
+      "datasetId": null,
+      "terms": "Static link only; provider terms govern further use. No dataset records, page content or service availability republished."
+    },
+    {
+      "name": "HRSA health center finder",
+      "group": "Federal",
+      "publisher": "U.S. Health Resources and Services Administration",
+      "description": "Federally supported health center locator; check availability with provider",
+      "coverage": "United States and territories",
+      "url": "https://findahealthcenter.hrsa.gov/",
+      "requestedURL": "https://findahealthcenter.hrsa.gov/",
+      "response": "200\thttps://findahealthcenter.hrsa.gov/",
+      "title": "Find a Health Center",
+      "datasetId": null,
+      "terms": "Static link only; provider terms govern further use. No dataset records, page content or service availability republished."
+    },
+    {
+      "name": "USGS water data",
+      "group": "Federal",
+      "publisher": "U.S. Geological Survey",
+      "description": "Official water monitoring data and maps; consult station dates",
+      "coverage": "United States",
+      "url": "https://waterdata.usgs.gov/",
+      "requestedURL": "https://waterdata.usgs.gov/",
+      "response": "200\thttps://waterdata.usgs.gov/",
+      "title": "Water Data for the Nation",
+      "datasetId": null,
+      "terms": "Static link only; provider terms govern further use. No dataset records, page content or service availability republished."
+    }
+  ],
+  "waypoints": [
+    {
+      "id": "spring-valley-park",
+      "source": "https://kcparks.org/places/spring-valley-park/",
+      "address": "2116 E 29th St, Kansas City, MO 64109",
+      "gameReference": {
+        "lat": 39.073696579751,
+        "lon": -94.557849946879
+      },
+      "tigerLineId": "91528302",
+      "benchmark": "Public_AR_Current",
+      "benchmarkId": 4,
+      "sourceTerms": "US Census Bureau public-domain address-range reference; two numeric aliases have the exact same line ID and coordinate, counted as one reference",
+      "sourceTermsURL": "https://www.census.gov/about/policies/quality/copyright.html",
+      "sourceDocumentation": "https://www.census.gov/programs-surveys/geography/technical-documentation/complete-technical-documentation/census-geocoder.html",
+      "independentCheck": {
+        "cityDatasetId": "6mtg-8522",
+        "objectId": "185",
+        "district": "3",
+        "sourceDate": "2016-05-26",
+        "sourceURL": "https://data.kcmo.org/resource/6mtg-8522.json?%24where=objectid%3D185",
+        "termsURL": "https://data.kcmo.org/terms",
+        "note": "City geometry consulted only: approximate Census coordinate lies 1.21 m from the municipal park polygon (EPSG:26915); city geometry not republished."
+      },
+      "tileURL": "https://bluebackgaming.com/api/kc/tile/45/63",
+      "tileRoads": {
+        "v": 1,
+        "c": 45,
+        "r": 63,
+        "s": [
+          [
+            "Spring Valley Park Rd",
+            3,
+            [
+              727,
+              1911,
+              792,
+              1816,
+              978,
+              1643
+            ]
+          ],
+          [
+            "E 28th St",
+            3,
+            [
+              681,
+              3485,
+              1810,
+              3459,
+              2970,
+              3426,
+              4124,
+              3387,
+              5000,
+              3352
+            ]
+          ],
+          [
+            "Garfield Ave",
+            3,
+            [
+              703,
+              4000,
+              681,
+              3485
+            ]
+          ],
+          [
+            "",
+            3,
+            [
+              0,
+              3697,
+              282,
+              3433
+            ]
+          ],
+          [
+            "Olive St",
+            3,
+            [
+              4154,
+              4000,
+              4124,
+              3387,
+              4032,
+              1556,
+              3952,
+              0
+            ]
+          ],
+          [
+            "Spring Valley Park Rd",
+            3,
+            [
+              727,
+              1911,
+              601,
+              1779,
+              557,
+              1652
+            ]
+          ],
+          [
+            "S Park Ave",
+            3,
+            [
+              2997,
+              4000,
+              2970,
+              3426,
+              2896,
+              1593,
+              2807,
+              0
+            ]
+          ],
+          [
+            "Garfield Ave",
+            3,
+            [
+              557,
+              1652,
+              481,
+              0
+            ]
+          ],
+          [
+            "E 28 St",
+            3,
+            [
+              282,
+              3433,
+              395,
+              3484,
+              541,
+              3493,
+              681,
+              3485,
+              1810,
+              3459,
+              2970,
+              3426,
+              4124,
+              3387,
+              5000,
+              3352
+            ]
+          ],
+          [
+            "Spring Valley Park Rd",
+            3,
+            [
+              282,
+              3433,
+              433,
+              3189,
+              555,
+              2884,
+              595,
+              2693,
+              669,
+              2077,
+              727,
+              1911
+            ]
+          ],
+          [
+            "E 28th St S",
+            3,
+            [
+              681,
+              3485,
+              1810,
+              3459,
+              2970,
+              3426,
+              4124,
+              3387,
+              5000,
+              3352
+            ]
+          ],
+          [
+            "Brooklyn Ave",
+            3,
+            [
+              1837,
+              4000,
+              1810,
+              3459,
+              1715,
+              1627,
+              1634,
+              0
+            ]
+          ],
+          [
+            "E 29 St",
+            3,
+            [
+              0,
+              1677,
+              557,
+              1652,
+              978,
+              1643,
+              1715,
+              1627,
+              2896,
+              1593,
+              4032,
+              1556,
+              5000,
+              1531
+            ]
+          ],
+          [
+            "E 29th St",
+            3,
+            [
+              0,
+              1677,
+              557,
+              1652,
+              978,
+              1643,
+              1715,
+              1627,
+              2896,
+              1593,
+              4032,
+              1556,
+              5000,
+              1531
+            ]
+          ]
+        ],
+        "b": [],
+        "a": []
+      },
+      "nearestGameStreet": "E 29 St",
+      "offsetMeters": 6.36049612256727,
+      "verification": "Approximate map stop, not a surveyed entrance or tested road route"
+    }
+  ],
+  "reconciledHeldCandidate": "59e59389bed190f68cb04df84a660be95c81b36d",
+  "duplicateRecheckedReference": "Spring Valley Park",
+  "priorReprobe": [
+    {
+      "name": "Lykins Square",
+      "url": "https://kcparks.org/places/lykins-dr-johnstone-square/",
+      "status": 200,
+      "final": "https://kcparks.org/places/lykins-dr-johnstone-square/",
+      "title": "Lykins Square - Kansas City Parks & Recreation"
+    },
+    {
+      "name": "Spring Valley Park",
+      "url": "https://kcparks.org/places/spring-valley-park/",
+      "status": 200,
+      "final": "https://kcparks.org/places/spring-valley-park/",
+      "title": "Spring Valley Park - Kansas City Parks & Recreation"
+    },
+    {
+      "name": "RideKC service alerts",
+      "url": "https://ridekc.org/getting-around/service-alerts/",
+      "status": 200,
+      "final": "https://ridekc.org/getting-around/service-alerts/",
+      "title": "Service Alerts | RideKC | Kansas City Area Transportation Authority"
+    },
+    {
+      "name": "Missouri broadband mapping",
+      "url": "https://ded.mo.gov/office-broadband-development/mapping",
+      "status": 200,
+      "final": "https://ded.mo.gov/office-broadband-development/mapping",
+      "title": "Office of Broadband Broadband Availability Mapping | Department of Economic Development"
+    },
+    {
+      "name": "USGS National Map data download",
+      "url": "https://apps.nationalmap.gov/downloader/",
+      "status": 200,
+      "final": "https://apps.nationalmap.gov/downloader/",
+      "title": "TNM Downloader - The National Map"
+    },
+    {
+      "name": "Missouri Department of Conservation maps",
+      "url": "https://mdc.mo.gov/discover-nature/places",
+      "status": 200,
+      "final": "https://mdc.mo.gov/discover-nature/places",
+      "title": "Find Places To Go | Missouri Department of Conservation"
+    }
+  ]
+}

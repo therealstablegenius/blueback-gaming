@@ -1,5 +1,10 @@
 # 06 — Progress Tracker
 
+## 2026-12-24 — Civic map v9 (verified isolated candidate)
+
+- [Civic expansion](../../docs/kc-civic-map.md) reconciles the held v8 references, adds nine further distinct destinations and a Truth Ave Kansas City-only civic link. Compared with current main, 15 new static links (77 total) and two approximate district map stops (18 total), with both current public road-only tiles checked. No road geometry, boundary, permissions, player data, odds, or financial changes.
+- Exact candidate passed focused civic 9/9, root 314/314 plus 22 mock adapter checks, release 172/172, SaaS 5/5, casino build, full local browser audio diagnostic, desktop and touch visual smoke, nested 51/51 and sandbox tamper refusal. Release only on verified unchanged main/no competing deployment. No hardware playback or service availability is claimed.
+
 ## 2026-12-24 — Street atlas v31 / civic district access (tested isolated candidate; production held)
 
 - [Street atlas v31](../../docs/street-atlas/README.md) preserves v30's 9,581 distinct source-backed identities, 419 short of 10,000, and confirms 155 additional source-to-live geometry samples across 24 existing KC metro tiles. London-first live/source drift checks matched; no expansion, no new identity in v31, no new runtime road geometry.

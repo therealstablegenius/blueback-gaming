@@ -1,0 +1,694 @@
+{
+  "reviewDate": "2026-12-24",
+  "sourceMain": "504b5dc7ee84478f309a82f7cd29029f44cb864b",
+  "recoveryCandidate": "9e6f5e88997d17475833f8f074d131377e6ed906",
+  "references": [
+    {
+      "name": "Lykins Square",
+      "url": "https://kcparks.org/places/lykins-dr-johnstone-square/",
+      "group": "City / regional",
+      "description": "Public Third District park and recreation information",
+      "publisher": "KC Parks & Recreation",
+      "coverage": "Kansas City, MO Third Council District",
+      "datasetId": null,
+      "terms": "Static provider link only; no source records, private addresses, service status or page content republished. Provider terms govern use.",
+      "response": "200\thttps://kcparks.org/places/lykins-dr-johnstone-square/",
+      "title": "Lykins Square - Kansas City Parks &amp; Recreation",
+      "publicFacilityAddress": "4115 E 7th St, Kansas City, MO 64124",
+      "geocodeURL": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=4115+E+7th+St%2C+Kansas+City%2C+MO+64124&benchmark=Public_AR_Current&format=json",
+      "geocodeResponse": "200\thttps://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=4115+E+7th+St%2C+Kansas+City%2C+MO+64124&benchmark=Public_AR_Current&format=json"
+    },
+    {
+      "name": "Spring Valley Park",
+      "url": "https://kcparks.org/places/spring-valley-park/",
+      "group": "City / regional",
+      "description": "Public park and recreation information",
+      "publisher": "KC Parks & Recreation",
+      "coverage": "Public facility in existing simplified Third Council District polygon, Kansas City, MO",
+      "datasetId": null,
+      "terms": "Static provider link only; no source records, private addresses, service status or page content republished. Provider terms govern use.",
+      "response": "200\thttps://kcparks.org/places/spring-valley-park/",
+      "title": "Spring Valley Park - Kansas City Parks &amp; Recreation",
+      "publicFacilityAddress": "2116 E 29th St, Kansas City, MO 64109",
+      "geocodeURL": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=2116+E+29th+St%2C+Kansas+City%2C+MO+64109&benchmark=Public_AR_Current&format=json",
+      "geocodeResponse": "200\thttps://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=2116+E+29th+St%2C+Kansas+City%2C+MO+64109&benchmark=Public_AR_Current&format=json"
+    },
+    {
+      "name": "RideKC service alerts",
+      "url": "https://ridekc.org/getting-around/service-alerts/",
+      "group": "City / regional",
+      "description": "Publisher notices of reroutes, closures and service changes; check current notices",
+      "publisher": "Kansas City Area Transportation Authority",
+      "coverage": "Kansas City regional transit network",
+      "datasetId": null,
+      "terms": "Static provider link only; no source records, private addresses, service status or page content republished. Provider terms govern use.",
+      "response": "200\thttps://ridekc.org/getting-around/service-alerts/",
+      "title": "Service Alerts | RideKC | Kansas City Area Transportation Authority"
+    },
+    {
+      "name": "Missouri broadband mapping",
+      "url": "https://ded.mo.gov/office-broadband-development/mapping",
+      "group": "Missouri",
+      "description": "State broadband planning and coverage map; no individual address data imported",
+      "publisher": "Missouri Department of Economic Development",
+      "coverage": "Missouri statewide",
+      "datasetId": null,
+      "terms": "Static state directory link only. No Broadband Serviceable Location Fabric or CostQuest licensed data downloaded or redistributed.",
+      "response": "200\thttps://ded.mo.gov/office-broadband-development/mapping",
+      "title": "Office of Broadband Broadband Availability Mapping | Department of Economic Development",
+      "termsURL": "https://broadbandmap.mo.gov/progress-report"
+    },
+    {
+      "name": "USGS National Map data download",
+      "url": "https://apps.nationalmap.gov/downloader/",
+      "group": "Federal",
+      "description": "Official geospatial download portal for elevation, roads and other public map data",
+      "publisher": "U.S. Geological Survey",
+      "coverage": "United States national map coverage",
+      "datasetId": null,
+      "terms": "USGS National Map data public domain with requested USGS National Geospatial Program attribution; this entry links only and downloads no new dataset.",
+      "response": "200\thttps://apps.nationalmap.gov/downloader/",
+      "title": "TNM Downloader - The National Map",
+      "termsURL": "https://www.usgs.gov/faqs/what-are-terms-uselicensing-map-services-and-data-national-map"
+    },
+    {
+      "name": "Missouri Department of Conservation maps",
+      "url": "https://mdc.mo.gov/discover-nature/places",
+      "group": "Missouri",
+      "description": "Public conservation area map and recreation information",
+      "publisher": "Missouri Department of Conservation",
+      "coverage": "Missouri statewide",
+      "datasetId": null,
+      "terms": "Static provider link only; no source records, private addresses, service status or page content republished. Provider terms govern use.",
+      "response": "200\thttps://mdc.mo.gov/discover-nature/places",
+      "title": "Find Places To Go | Missouri Department of Conservation"
+    }
+  ],
+  "waypoints": [
+    {
+      "id": "lykins-square",
+      "gameReference": {
+        "lat": 39.103860143981,
+        "lon": -94.53395957949
+      },
+      "tigerLineId": "91450573",
+      "benchmark": "Public_AR_Current",
+      "nearestGameStreet": "E 7 St",
+      "offsetMeters": 6.352004517491518,
+      "tileURL": "https://bluebackgaming.com/api/kc/tile/50/70",
+      "tileRoads": {
+        "v": 1,
+        "c": 50,
+        "r": 70,
+        "s": [
+          [
+            "E 10th Ter",
+            3,
+            [
+              1702,
+              767,
+              2074,
+              715
+            ]
+          ],
+          [
+            "E 9 St",
+            3,
+            [
+              0,
+              1984,
+              938,
+              1955,
+              2325,
+              1897,
+              3151,
+              1869,
+              3511,
+              1858,
+              3745,
+              1851,
+              4618,
+              1824,
+              5000,
+              1811
+            ]
+          ],
+          [
+            "E 9th Ter",
+            3,
+            [
+              2290,
+              1477,
+              2721,
+              1707,
+              2779,
+              1739,
+              2938,
+              1804,
+              3151,
+              1869
+            ]
+          ],
+          [
+            "Spruce Ave",
+            3,
+            [
+              2424,
+              4000,
+              2418,
+              3832,
+              2408,
+              3036,
+              2325,
+              1897,
+              2311,
+              1616,
+              2290,
+              1477,
+              2122,
+              1373,
+              1972,
+              1198,
+              1817,
+              981,
+              1702,
+              767,
+              1643,
+              657,
+              1547,
+              339,
+              1542,
+              294,
+              1533,
+              210,
+              1523,
+              110,
+              1521,
+              0
+            ]
+          ],
+          [
+            "E 9 Ter",
+            3,
+            [
+              2290,
+              1477,
+              2721,
+              1707,
+              2779,
+              1739,
+              2938,
+              1804,
+              3151,
+              1869
+            ]
+          ],
+          [
+            "E 9th St S",
+            3,
+            [
+              0,
+              1984,
+              938,
+              1955,
+              2325,
+              1897,
+              3151,
+              1869,
+              3511,
+              1858,
+              3745,
+              1851,
+              4618,
+              1824,
+              5000,
+              1811
+            ]
+          ],
+          [
+            "E 8 St",
+            3,
+            [
+              1246,
+              3083,
+              2408,
+              3036,
+              3556,
+              2988,
+              4713,
+              2929,
+              5000,
+              2921
+            ]
+          ],
+          [
+            "E 10th St",
+            3,
+            [
+              1817,
+              981,
+              3698,
+              912,
+              5000,
+              855
+            ]
+          ],
+          [
+            "E 8 St",
+            3,
+            [
+              0,
+              2887,
+              1132,
+              2847,
+              1197,
+              2870
+            ]
+          ],
+          [
+            "E 8th St",
+            3,
+            [
+              1246,
+              3083,
+              2408,
+              3036,
+              3556,
+              2988,
+              4713,
+              2929,
+              5000,
+              2921
+            ]
+          ],
+          [
+            "Cypress Ave",
+            3,
+            [
+              4763,
+              4000,
+              4713,
+              2929,
+              4618,
+              1824
+            ]
+          ],
+          [
+            "E 7 St",
+            3,
+            [
+              0,
+              3919,
+              1314,
+              3868,
+              2418,
+              3832
+            ]
+          ],
+          [
+            "Cloon Ave",
+            3,
+            [
+              3656,
+              89,
+              5000,
+              29
+            ]
+          ],
+          [
+            "E 8th St",
+            3,
+            [
+              0,
+              2887,
+              1132,
+              2847,
+              1197,
+              2870
+            ]
+          ],
+          [
+            "Jackson Ave",
+            3,
+            [
+              1314,
+              3868,
+              1246,
+              3083,
+              1227,
+              2905,
+              1197,
+              2870
+            ]
+          ],
+          [
+            "Jackson Ave",
+            3,
+            [
+              938,
+              1955,
+              873,
+              829,
+              857,
+              552,
+              838,
+              381,
+              796,
+              0
+            ]
+          ],
+          [
+            "Kensington Ave",
+            3,
+            [
+              3604,
+              4000,
+              3556,
+              2988,
+              3511,
+              1858
+            ]
+          ],
+          [
+            "E 10 St",
+            3,
+            [
+              1817,
+              981,
+              3698,
+              912,
+              5000,
+              855
+            ]
+          ],
+          [
+            "Kensington Ave",
+            3,
+            [
+              3745,
+              1851,
+              3722,
+              1374,
+              3698,
+              912,
+              3656,
+              89
+            ]
+          ],
+          [
+            "E 7th St",
+            3,
+            [
+              0,
+              3919,
+              1314,
+              3868,
+              2418,
+              3832
+            ]
+          ]
+        ],
+        "b": [],
+        "a": [],
+        "n": [],
+        "missing": [
+          "buildings",
+          "addresses"
+        ]
+      },
+      "sourceDate": "2026-12-24",
+      "geocodeMatchedRows": 1,
+      "sourceURL": "https://kcparks.org/places/lykins-dr-johnstone-square/",
+      "geocodeURL": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=4115+E+7th+St%2C+Kansas+City%2C+MO+64124&benchmark=Public_AR_Current&format=json",
+      "sourceLicense": "Census public-domain TIGER and TIGERweb; official park information linked, not republished",
+      "status": "Source address-range and matching road reference; approximate map stop, not surveyed entrance or validated travel route"
+    },
+    {
+      "id": "spring-valley-park",
+      "gameReference": {
+        "lat": 39.073696579751,
+        "lon": -94.557849946879
+      },
+      "tigerLineId": "91528302",
+      "benchmark": "Public_AR_Current",
+      "nearestGameStreet": "E 29 St",
+      "offsetMeters": 6.36049612256727,
+      "tileURL": "https://bluebackgaming.com/api/kc/tile/45/63",
+      "tileRoads": {
+        "v": 1,
+        "c": 45,
+        "r": 63,
+        "s": [
+          [
+            "Spring Valley Park Rd",
+            3,
+            [
+              727,
+              1911,
+              792,
+              1816,
+              978,
+              1643
+            ]
+          ],
+          [
+            "E 28th St",
+            3,
+            [
+              681,
+              3485,
+              1810,
+              3459,
+              2970,
+              3426,
+              4124,
+              3387,
+              5000,
+              3352
+            ]
+          ],
+          [
+            "Garfield Ave",
+            3,
+            [
+              703,
+              4000,
+              681,
+              3485
+            ]
+          ],
+          [
+            "",
+            3,
+            [
+              0,
+              3697,
+              282,
+              3433
+            ]
+          ],
+          [
+            "Olive St",
+            3,
+            [
+              4154,
+              4000,
+              4124,
+              3387,
+              4032,
+              1556,
+              3952,
+              0
+            ]
+          ],
+          [
+            "Spring Valley Park Rd",
+            3,
+            [
+              727,
+              1911,
+              601,
+              1779,
+              557,
+              1652
+            ]
+          ],
+          [
+            "S Park Ave",
+            3,
+            [
+              2997,
+              4000,
+              2970,
+              3426,
+              2896,
+              1593,
+              2807,
+              0
+            ]
+          ],
+          [
+            "Garfield Ave",
+            3,
+            [
+              557,
+              1652,
+              481,
+              0
+            ]
+          ],
+          [
+            "E 28 St",
+            3,
+            [
+              282,
+              3433,
+              395,
+              3484,
+              541,
+              3493,
+              681,
+              3485,
+              1810,
+              3459,
+              2970,
+              3426,
+              4124,
+              3387,
+              5000,
+              3352
+            ]
+          ],
+          [
+            "Spring Valley Park Rd",
+            3,
+            [
+              282,
+              3433,
+              433,
+              3189,
+              555,
+              2884,
+              595,
+              2693,
+              669,
+              2077,
+              727,
+              1911
+            ]
+          ],
+          [
+            "E 28th St S",
+            3,
+            [
+              681,
+              3485,
+              1810,
+              3459,
+              2970,
+              3426,
+              4124,
+              3387,
+              5000,
+              3352
+            ]
+          ],
+          [
+            "Brooklyn Ave",
+            3,
+            [
+              1837,
+              4000,
+              1810,
+              3459,
+              1715,
+              1627,
+              1634,
+              0
+            ]
+          ],
+          [
+            "E 29 St",
+            3,
+            [
+              0,
+              1677,
+              557,
+              1652,
+              978,
+              1643,
+              1715,
+              1627,
+              2896,
+              1593,
+              4032,
+              1556,
+              5000,
+              1531
+            ]
+          ],
+          [
+            "E 29th St",
+            3,
+            [
+              0,
+              1677,
+              557,
+              1652,
+              978,
+              1643,
+              1715,
+              1627,
+              2896,
+              1593,
+              4032,
+              1556,
+              5000,
+              1531
+            ]
+          ]
+        ],
+        "b": [],
+        "a": [],
+        "n": [],
+        "missing": [
+          "buildings",
+          "addresses"
+        ]
+      },
+      "sourceDate": "2026-12-24",
+      "geocodeMatchedRows": 2,
+      "sourceURL": "https://kcparks.org/places/spring-valley-park/",
+      "geocodeURL": "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=2116+E+29th+St%2C+Kansas+City%2C+MO+64109&benchmark=Public_AR_Current&format=json",
+      "sourceLicense": "Census public-domain TIGER and TIGERweb; official park information linked, not republished",
+      "status": "Source address-range and matching road reference; approximate map stop, not surveyed entrance or validated travel route"
+    }
+  ],
+  "held": [
+    {
+      "name": "Winter weather preparedness",
+      "url": "https://www.ready.gov/winter-weather",
+      "group": "Federal",
+      "description": "Official preparedness guidance; not a forecast or warning service",
+      "publisher": "FEMA Ready.gov",
+      "coverage": "United States",
+      "datasetId": null,
+      "terms": "Static provider link only; no source records, private addresses, service status or page content republished. Provider terms govern use.",
+      "response": "403\thttps://www.ready.gov/winter-weather",
+      "title": "Access Denied"
+    },
+    {
+      "name": "Missouri State Library",
+      "url": "https://www.sos.mo.gov/library",
+      "group": "Missouri",
+      "description": "Public library resources and statewide services",
+      "publisher": "Missouri Secretary of State",
+      "coverage": "Missouri statewide",
+      "datasetId": null,
+      "terms": "Static provider link only; no source records, private addresses, service status or page content republished. Provider terms govern use.",
+      "response": "403\thttps://www.sos.mo.gov/library",
+      "title": "Just a moment..."
+    }
+  ],
+  "limitations": "Static links only; no new live feeds or datasets. Census geocoding is address-range approximation. Spring Valley matched two ordinal labels but identical TIGER ID and WGS84. Both points within existing district polygon and grid. No official endorsement or service availability asserted."
+}
