@@ -11,7 +11,7 @@ export function createAzureApp(options){
  const app=createAwsApp({trustAlb:true,...options,deployment:'azure-pilot'}),realtime=attachRealtime(app.server,app);
  // No street-talk model on Azure: answer as Cloudflare does without its AI
  // binding, and the games fall back to their scripted lines.
- const marketplaceGateway=createMarketplaceGateway(options?.marketplaceUrl);
+ const marketplaceGateway=createMarketplaceGateway(options?.marketplaceUrl,{enabled:options?.marketplaceLinkEnabled});
  const [serve]=app.server.listeners('request');app.server.removeListener('request',serve);
  app.server.on('request',(req,res)=>{
   if(marketplaceGateway(req,res))return;
@@ -25,7 +25,7 @@ if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.ur
  if(MODE!=='DEMO_ONLY')throw Error('Only DEMO_ONLY mode is supported');
  if(!TENANT_HOSTS||!DATA_DIR||!CASINO_ASSETS_DIR)throw Error('TENANT_HOSTS, DATA_DIR and CASINO_ASSETS_DIR are required');
  process.umask(0o077);
- const app=createAzureApp({registry:TENANT_HOSTS,secrets:TENANT_SECRETS,dataDir:DATA_DIR,assetsDir:CASINO_ASSETS_DIR,marketplaceUrl:process.env.MARKETPLACE_URL});
+ const app=createAzureApp({registry:TENANT_HOSTS,secrets:TENANT_SECRETS,dataDir:DATA_DIR,assetsDir:CASINO_ASSETS_DIR,marketplaceUrl:process.env.MARKETPLACE_URL,marketplaceLinkEnabled:process.env.MARKETPLACE_LINK_ENABLED});
  app.server.listen(Number(PORT)||3000,'0.0.0.0',()=>console.log('Blueback Gaming (Azure) ready'));
  let closing=false;
  const shutdown=async()=>{if(closing)return;closing=true;try{await app.close();process.exit(0);}catch{process.exit(1);}};

@@ -1,9 +1,9 @@
 // Navigation only. This module never reads an account, wallet, cookie or request body.
 import {casinoMarketplaceLink} from './casino-bridge.mjs';
-export function createMarketplaceGateway(raw,{casinoHost='bluebackgaming.com'}={}){
+export function createMarketplaceGateway(raw,{casinoHost='bluebackgaming.com',enabled=false}={}){
  // Missing URL leaves navigation unavailable; malformed config fails closed
  // without affecting casino startup or its existing routes.
- let config;try{config=casinoMarketplaceLink(raw);}catch{config={enabled:false,reason:'Invalid or unapproved marketplace URL',balanceSharing:false,liveTransfer:false};}
+ let config;try{config=casinoMarketplaceLink(raw,enabled);}catch{config={enabled:false,reason:'Invalid or unapproved marketplace URL',balanceSharing:false,liveTransfer:false};}
  return (req,res)=>{
   if(req.method!=='GET'||String(req.headers.host||'').toLowerCase()!==casinoHost.toLowerCase())return false;
   if(req.url!=='/api/marketplace-link'&&req.url!=='/marketplace')return false;
