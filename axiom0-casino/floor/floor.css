@@ -1313,3 +1313,21 @@ body[data-room="tv"][data-view="room"] .tv-guide {
 .dom-fdiv { flex: 0 0 2px; background: #8a7a52; }
 .dom-gridwrap { margin: 0 auto; position: relative; overflow: hidden; }
 .dom-grid { transform-origin: top left; }
+
+/* Decoded hallway image layers: fade IN above an opaque outgoing picture.
+   All overlays stay inside their own stacking context, below the live doors. */
+.hall-stage { isolation:isolate }
+.hall-stage :is(.hall-sheen,.hall-glints,.hall-floorglow,.hall-vignette) { z-index:3 }
+.hall-stage .hall-glints { position:absolute; inset:0 }
+.hall-stage .hall-scene img { display:block; width:100%; height:100%; object-fit:cover; object-position:50% 50%; pointer-events:none }
+.hall-scene.hall-reset { transition:none!important; opacity:0!important }
+/* Keep the ambience controls outside the door/camera hit surface. */
+.hallway > .hall-scene-picker { position:static; width:100%; justify-content:center; flex-wrap:wrap; gap:6px; margin:0 }
+.hallway > .hall-scene-picker :is(button,select) { min-height:44px; min-width:44px; max-width:100% }
+.hallway > .hall-scene-picker :is(button,select):focus-visible { outline:3px solid #fff1c8; outline-offset:2px }
+.hallway > .hall-scene-picker select { flex:0 1 210px }
+.hallway > .hall-scene-picker .hall-scene-caption { flex-basis:100%; text-align:center; min-width:0; color:#ffe7b8; font-size:12px }
+.hallway > .hall-scene-picker .hall-scene-name { display:inline; margin:0; padding:0; border-radius:0; background:none; font:600 14px Georgia,serif }
+.hallway > .hall-scene-picker #hallSceneStatus:not(:empty) { display:block; margin-top:3px; overflow-wrap:anywhere }
+@media (max-width:380px) { .hallway > .hall-scene-picker select { flex:1 1 125px; width:125px } .hallway > .hall-scene-picker #hallEz { flex:0 1 auto } }
+@media (prefers-reduced-motion:reduce) { .hall-stage .hall-glints i { animation:none; opacity:0 } }
