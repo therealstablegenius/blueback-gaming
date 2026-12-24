@@ -1,0 +1,46 @@
+{
+  "scope": "Exact extracted event handler in synthetic JS listener/touch/knob mock; not a real browser or game run",
+  "checks": [
+    "baseline leaves both IDs and displacement when cancelled",
+    "candidate cancel both releases motion",
+    "candidate cancel stick only keeps look",
+    "candidate cancel look only keeps stick",
+    "unrelated touch cancellation ignored",
+    "normal touchend remains identical to baseline",
+    "cancel then duplicate end is idempotent",
+    "keeps sprint toggle and stored look values",
+    "no diff outside extracted handler"
+  ],
+  "passed": 9,
+  "baseline": {
+    "touch": {
+      "stickId": 11,
+      "lookId": 22,
+      "fx": 0.75,
+      "fz": -0.4,
+      "sprint": true,
+      "lx": 100,
+      "ly": 200
+    },
+    "transform": "translate(20px, 10px)",
+    "registered": [
+      "touchend"
+    ]
+  },
+  "corrected": {
+    "touch": {
+      "stickId": null,
+      "lookId": null,
+      "fx": 0,
+      "fz": 0,
+      "sprint": true,
+      "lx": 100,
+      "ly": 200
+    },
+    "transform": "",
+    "registered": [
+      "touchend",
+      "touchcancel"
+    ]
+  }
+}
