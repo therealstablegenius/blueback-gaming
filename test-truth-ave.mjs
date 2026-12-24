@@ -1899,9 +1899,10 @@ test('street atlas inventory separates identities from source evidence and retai
  assert.equal(v15.filter(row=>row.startsWith('como-')).length,5);
  assert.equal(v15.filter(row=>row.startsWith('jc-')).length,3);
  assert.ok(v15.every(row=>row.includes('Positive-length source overlap inside unchanged playable')));
- assert.equal(counted.filter(row=>!row.endsWith(',v23')).length,5564,'retain every pre-v23 identity in the six original inventories');
+ assert.equal(counted.filter(row=>!/,v(?:23|25)$/.test(row)).length,5564,'retain every pre-v23 identity in the six original inventories');
  assert.equal(counted.filter(row=>row.endsWith(',v23')).length,4,'four new mapped-corridor references in St. Louis');
- assert.equal(counted.length,5568);
+ assert.equal(counted.filter(row=>row.endsWith(',v25')).length,4,'four new Cherokee corridor identities');
+ assert.equal(counted.length,5572);
  const v4=rows.filter(row=>row.endsWith(',v4'));
  assert.equal(v4.length,127);
  const references=new Set(readFileSync(root+'overlaps.csv','utf8').trim().split('\n').slice(1).map(row=>row.split(',')[0]));
@@ -2298,4 +2299,22 @@ test('River Run helmsmen: palms stay on the rim, feet stay put, the head never w
   assert.ok(turned[0] < -0.7 && turned[1] > 0.7, 'both ways'); assert.ok(sway[1] - sway[0] > (calm ? 0 : 0.01), 'he shifts his weight');
   // far down the river the bones are still measured from the body, so rounding cannot open its skin
   const far = one(), root = new THREE.Group(); root.add(far.mesh); const sk = far.mesh.skeleton; root.updateMatrixWorld(true); sk.update(); const here = sk.boneMatrices.slice(); root.position.set(431234.5, 0, -187654.25); root.updateMatrixWorld(true); sk.update(); assert.ok(sk.boneMatrices.every((v, i) => Math.abs(v - here[i]) < 1e-5), 'the same body at the far end of the river'); }
+});
+
+test('Prospect objectives match the reviewed Kansas City shared vertices', async () => {
+ const { STREET_JOBS } = await floor('prospect-core.js');
+ const { tileAt, onGrid, inCore } = await floor('kc-grid.js');
+ const evidence = JSON.parse(readFileSync('docs/street-atlas/sources/kc-prospect-v25-tiger2026.json', 'utf8'));
+ assert.equal(evidence.corrections.length, 5);
+ const jobs = { '001': 'ep001-last-intake', '006': 'ep006-uncovered' };
+ for (const row of evidence.corrections) {
+   const job = STREET_JOBS.find(job => job.id === jobs[row.file.slice(8, 11)]);
+   const stop = job.steps.find(step => step.label === row.correctedLabel);
+   assert.deepEqual([stop.lon, stop.lat], row.point);
+   assert.ok(row.offsetM > 22, 'old objective radius did not reach the source vertex');
+   const tile = tileAt(stop.lat, stop.lon);
+   assert.ok(onGrid(tile.c, tile.r) && !inCore(tile.c, tile.r), 'uses the streamed road source');
+   assert.equal(new Set(row.ways.map(way => way.linearId)).size, 2);
+   for (const way of row.ways) assert.ok(way.coordinates.some(([x, y]) => x === stop.lon && y === stop.lat));
+ }
 });

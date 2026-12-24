@@ -1,12 +1,12 @@
-# Blueback street inventory v24 • 2026-12-23
+# Blueback street inventory v25 • 2026-12-23
 
-The ten area and route CSVs contain **6,074 rows and 6,067 distinct identities** after seven holds. v24 carries forward every v23 identity and corrects four London junctions. The next milestone is **8,000**, with **1,933** remaining. There are **732** identities with bundled source geometry and **4,811** with bundled or Kansas City live source geometry after deduplicating the 89 names common to both. The remaining **1,256** have identification evidence without verified source geometry in the game. `overlaps.csv` and the version-specific evidence tables never add to these totals.
+The ten area and route CSVs contain **6,078 rows and 6,071 distinct identities** after seven holds. v25 carries forward v24 and adds four Night 4 identities. The next milestone is **8,000**, with **1,929** remaining. There are **732** identities with bundled source geometry and **4,811** with bundled or Kansas City live source geometry after deduplicating the 89 names common to both. The remaining **1,260** have identification evidence without verified source geometry in the game. `overlaps.csv` and the version-specific evidence tables never add to these totals.
 
 | Playable area | Identified | Bundled geometry | Live source geometry |
 |---|---:|---:|---:|
 | [London](ldn.csv) | 976 | 307 | — |
 | [Kansas City](kc.csv), including Truth Ave and Kansas City in 3D | 4,168 | 89 | 4,168 |
-| [St. Louis](stl.csv), including The River Ledger and Nights 1–3 | 159 | 111 | — |
+| [St. Louis](stl.csv), including The River Ledger and Nights 1–5 | 163 | 111 | — |
 | [Columbia](como.csv) | 149 | 129 | — |
 | [Jefferson City](jc.csv) | 115 | 93 | — |
 | [I-70 Across Missouri](i70.csv) | 1 | 1 | — |
@@ -15,7 +15,19 @@ The ten area and route CSVs contain **6,074 rows and 6,067 distinct identities**
 | [Dubai](dxb.csv) | 132 | 0 | Pending |
 | [Tokyo](tyo.csv) | 83 | 0 | Pending |
 
-The 732 bundled identities have retained local sample coverage. The 5,335 identities without equivalent local gameplay coverage consist of 4,079 Kansas City live-only identities and 1,256 identification-only identities. The retained Kansas City public spot check covered 12 live-only references. Sample coverage does not establish whole-street, grade, width, lane or field accuracy.
+The 732 bundled identities have retained local sample coverage. The 5,339 identities without equivalent local gameplay coverage consist of 4,079 Kansas City live-only identities and 1,260 identification-only identities. The retained Kansas City public spot check covered 12 live-only references. Sample coverage does not establish whole-street, grade, width, lane or field accuracy.
+
+### v25 — Kansas City Prospect checkpoints and St. Louis Nights 4–5
+
+London was checked first. The deployed atlas, profile and crossing modules matched Git bytes, and the four retained approach junctions still share the source vertices from v24. This pass reused the prior bounded London, Missouri and overseas extracts and expanded the Kansas City junction scan to the newly registered Prospect episodes.
+
+Five shipped Prospect objectives in Episodes 1 and 6 were displaced by 38.1 to 1,134.0 m from shared TIGER/Line 2026 centerline vertices. The [retained junction evidence](sources/kc-prospect-v25-tiger2026.json) includes source segment IDs, both intersecting segments and old and corrected coordinates. The published KC tile roads also intersect at all five corrected points at tile precision. The Grand and Walnut targets now correctly use **East 14th** and **East 13th**. These five objective checks cover nine previously counted streets across two existing jobs. Changes affect objective labels and coordinates only. The game still streams these five tiles. Disposable desktop and touch Chromium checks passed all five objective labels, rejected the previous simulated positions and accepted the corrected positions. Both layouts round-tripped the corrected positions through the Kansas City projection. Continuous routes, physical devices, offline road recovery and traffic rules remain unverified.
+
+The source scan also found candidate offsets elsewhere in Episodes 1–8. Core tiles need direct scene validation because Truth Ave uses its local mission geometry there. Several pairs lack an unambiguous shared vertex, and Episode 8 is unregistered in the tested release. Those points stay outside this batch.
+
+[The St. Louis evidence table](v25-stl-nights.csv) ties the new scenes to [versioned OpenStreetMap ways and shared nodes](sources/stl-night45-osm-2026-12-23.json), independently matched to current TIGER/Line centerlines within 3.3 m at seven crossing references. Night 4 adds Cherokee Street, South Jefferson Avenue, Texas Avenue and Ohio Avenue. Night 5 gains three existing associations for North Broadway, Brooklyn Street and Mound Street. North 7th Street is a background crossing without a playable opening, and Howard Street lies beyond the stage brink. The underground scenes add no streets. These are mapped-area identifications and sign associations. The stage remains stylized and does not provide verified continuous street geometry.
+
+Slaughterhouse 9 reuses the existing Independence Avenue identity, with a repeating stylized street exterior. Its geographic hub supplies map references but no additional verified playable street.
 
 ### v24 — London approach junctions and Missouri bulk rescan
 
