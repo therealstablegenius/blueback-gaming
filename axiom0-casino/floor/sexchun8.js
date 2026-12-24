@@ -153,7 +153,7 @@ export class Station {
     const cost = (x, y) => { let v = 0; for (const [a, t, z, u, k] of seen) { const ix = Math.min(z, x + w) - Math.max(a, x), iy = Math.min(u, y + h) - Math.max(t, y); if (ix > 0 && iy > 0) v += ix * iy * k; } return v; };
     const fit = (x, y) => x >= 4 && y >= 4 && x + w <= W - 4 && y + h <= H - 4, top = c === 'tl' || c === 'tr', left = c === 'tl' || c === 'bl', spots = [[x0, y0]];
     for (let i = 8; i < Math.max(W, H); i += 8) spots.push(...(c === 'mr' ? [[x0, y0 - i], [x0, y0 + i]] : [[x0, top ? y0 + i : y0 - i], [left ? x0 + i : x0 - i, y0]])); // nearest first: along the side, then along the top or bottom
-    const hx = x0 + (this.dx || 0), hy = y0 + (this.dy || 0), here = cost(hx, hy); if (!here && fit(hx, hy)) return; // clear where it is: stay put
+    const hx = x0 + (this.dx || 0), hy = y0 + (this.dy || 0), here = fit(hx, hy) ? cost(hx, hy) : Infinity; if (!here) return; // clear where it is: stay put
     let best = null, bestV = Infinity; for (const [x, y] of spots) { if (x !== x0 || y !== y0) { if (!fit(x, y)) continue; } const v = cost(x, y); if (v < bestV) { best = [x, y]; bestV = v; if (!v) break; } }
     if (bestV >= 1000) for (let y = 4; y + h <= H - 4; y += 8) for (let x = 4; x + w <= W - 4; x += 8) { // no edge spot clear of every button: try anywhere, nearest the corner on a tie
       const v = cost(x, y) + Math.hypot(x - x0, y - y0) * 1e-3; if (v < bestV) { best = [x, y]; bestV = v; } }

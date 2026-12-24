@@ -15,6 +15,7 @@
 @media (max-width: 700px), (max-height: 500px) {
   .sx8 { width: auto; max-width: 210px; padding: 4px 4px 4px 8px; font-size: 12px; }
   .sx8.on, .sx8.tv { width: 210px; } .sx8.tv { padding: 4px; }
+  .sx8-h { min-width: 0; max-width: 100%; } .sx8-t { flex: 1 1 0; min-width: 0; overflow: hidden; } .sx8-sw { flex: none; }
   .sx8-t b { font-size: 12px; } .sx8.on .sx8-now { white-space: nowrap; text-overflow: ellipsis; max-height: 1.4em; }
   .sx8.tv .sx8-t { padding-left: 4px; } .sx8.tv .sx8-v { margin-top: 4px; } .sx8.on .sx8-c { margin-top: 4px; } .sx8 .sx8-say { margin-top: 4px; }
   /* The narrator switch shares the volume row, so it doesn't add a fourth row to the box. */
