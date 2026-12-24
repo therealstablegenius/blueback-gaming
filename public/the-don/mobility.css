@@ -11,3 +11,6 @@
 .controller-guide{margin:10px 0 0;font-size:.75rem;line-height:1.4;color:#bacfc9}.pad-help{font-size:.69rem;line-height:1.3;text-align:center;background:#102229e6;color:#d5e2df;padding:4px;align-self:center;max-width:100%}
 
 .controller-connected #hangar :is(button,select):focus,.controller-connected #result button:focus{outline:3px solid var(--green);outline-offset:2px}
+
+
+#support-guide[data-phase=ready]{color:#ffe29b;font-weight:750}#support-guide[data-phase=marked]{color:#b1f6ce;font-weight:750}

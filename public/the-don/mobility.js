@@ -1,7 +1,7 @@
-import {FLEET,CAVES,fleetFor,createMobility,begin,stepMobility,toggleMobilityPause,useAux,auxiliaryName,reliefInfo,partnerName,mobilitySnapshot} from './mobility-core.js';
+import {FLEET,CAVES,fleetFor,createMobility,begin,stepMobility,toggleMobilityPause,useAux,auxiliaryName,reliefInfo,supportStatus,partnerName,mobilitySnapshot} from './mobility-core.js';
 import {MobilityInput} from './mobility-input.js';
 import {MobilityRenderer} from './mobility-render.js';
-import {recordCourse} from './garden-profile.js';
+import {recordMobility} from './garden-profile.js';
 const $=id=>document.getElementById(id),query=new URLSearchParams(location.search);
 const embedded=query.get('embedded')==='1'&&window.parent!==window;
 if(embedded){$('campaign-return').textContent='‹ Surface mission';$('campaign-return').onclick=e=>{e.preventDefault();window.parent.postMessage('the-don-return-to-mission',location.origin)}}
@@ -15,15 +15,22 @@ $('episode').value=String(Math.min(9,Math.max(1,Number(query.get('episode'))||1)
 if(FLEET.some(c=>c.id===query.get('vehicle')&&(!embedded||c.kind==='land')))chosen=query.get('vehicle');
 if(!embedded&&['ally','don'].includes(query.get('role')))$('role').value=query.get('role');
 if(embedded){$('episode').disabled=true;$('role').disabled=true}
-function select(id){chosen=id;const c=fleetFor(id);$('selected-name').textContent=c.name;$('selected-type').textContent=c.kind.toUpperCase()+' · '+c.station.toUpperCase();$('selected-info').textContent=reliefInfo(c.id)?.[1]??(c.kind==='land'?'Explore the episode cave operations center with fictional rapid pulse effects.':c.kind==='sub'?'Underwater survey, depth control, systems reserve and virtual sonar pulse.':c.kind==='surface'?'Coastal hover course and rescue beacon.':'Pilot a fictional aircraft in formation with your AI partner.');for(const b of $('fleet').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.craft===id))}
+function select(id){chosen=id;const c=fleetFor(id);$('selected-name').textContent=c.name;$('selected-type').textContent=c.kind.toUpperCase()+' · '+c.station.toUpperCase();$('selected-info').textContent=(reliefInfo(c.id)?reliefInfo(c.id)[1]+' Activate the auxiliary near a checkpoint and clear the ring to earn a support completion.':null)??(c.kind==='land'?'Explore the episode cave operations center with fictional rapid pulse effects.':c.kind==='sub'?'Underwater survey, depth control, systems reserve and virtual sonar pulse.':c.kind==='surface'?'Coastal hover course and rescue beacon.':'Pilot a fictional aircraft in formation with your AI partner.');for(const b of $('fleet').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.craft===id))}
 function list(){const host=$('fleet');host.replaceChildren();for(const c of FLEET.filter(c=>category==='all'||c.kind===category)){const b=document.createElement('button'),n=document.createElement('strong'),d=document.createElement('small');b.dataset.craft=c.id;n.textContent=c.name;d.textContent=c.station;b.append(n,d);b.onclick=()=>select(c.id);host.append(b)}if(category!=='all'&&fleetFor(chosen).kind!==category)chosen=FLEET.find(c=>c.kind===category).id;select(chosen)}
 for(const [id,label] of groups.filter(([id])=>!embedded||id==='land')){const b=document.createElement('button');b.textContent=label;b.dataset.group=id;b.setAttribute('aria-pressed',String(category===id));b.onclick=()=>{category=id;for(const a of $('categories').children)a.setAttribute('aria-pressed',String(a===b));list()};$('categories').append(b)}
 list();
 function hud(){
- const s=state,c=s.craft,g=s.gates[s.gate];
+ const s=state,c=s.craft,g=s.gates[s.gate],support=supportStatus(s);
  $('type').textContent=c.kind.toUpperCase()+' · '+c.station.toUpperCase();$('vehicle').textContent=c.name;$('partner').textContent='AI partner: '+partnerName(s);$('sector').textContent=s.cave?s.cave.name.toUpperCase():c.kind==='sub'?'UNDERWATER SURVEY':c.kind==='surface'?'COASTAL RELIEF':c.kind==='ground'?'GROUND RELIEF':'SKY FORMATION';
  $('route').textContent='Gates '+s.cleared+' / '+s.gates.length;
  $('guide').textContent=g?'Next: '+Math.max(0,Math.round(s.player.z-g.z))+' units · '+(Math.abs(g.x-s.player.x)<5?'centered':g.x>s.player.x?'right':'left'):'Course ended';
+ const supportPanel=$('support-guide');supportPanel.hidden=!support;
+ if(support){
+  const cue={approach:'Approach next ring',align:'Align with ring',recharge:'Recharging signal',ready:'Activate auxiliary now',marked:'Signal accepted · clear ring',complete:'Course ended'}[support.phase];
+  const message=support.label+' '+support.completed+'/'+support.total+' · '+cue;
+  if(supportPanel.textContent!==message)supportPanel.textContent=message;
+  if(supportPanel.dataset.phase!==support.phase)supportPanel.dataset.phase=support.phase;
+ }
  $('view-label').textContent=s.status==='paused'?'PAUSED':s.view==='station'?c.station.toUpperCase():'CHASE VIEW';
  $('speed').textContent=Math.round(s.speed);$('height-label').textContent=c.kind==='sub'?'DEPTH':['land','surface','ground'].includes(c.kind)?'ROUTE':'ELEVATION';$('height').textContent=['land','surface','ground'].includes(c.kind)?Math.round(-s.player.z):Math.round(Math.abs(s.player.y));
  $('power').textContent=Math.round(s.throttle*100)+'%';$('power-bar').value=s.throttle*100;$('reserve').textContent=Math.round(s.energy)+'%';$('reserve-bar').value=s.energy;$('aux').textContent=auxiliaryName(s)+(s.auxCooldown>0?' · '+Math.ceil(s.auxCooldown)+'s':'');$('aux').disabled=s.auxCooldown>0||s.status!=='playing';$('lights').textContent=s.lights?'Lights on':'Lights dim';$('rescue').hidden=c.kind!=='sub';$('rescue').disabled=s.auxCooldown>0||s.status!=='playing';$('camera').textContent=s.view==='station'?'Chase view':'Station view';$('pause').textContent=s.status==='paused'?'Resume':'Pause';
@@ -68,7 +75,7 @@ function frame(t){
  const before=state,pad=pollPad();
  if(!state||!renderer||state!==before||state.status==='complete')return;
  stepMobility(state,dt,input(pad));renderer.render(state);hud();
- if(state.status==='complete'){recordCourse(localStorage,state.craft.id,state.cleared);$('hud').hidden=true;$('pause').hidden=true;$('result').hidden=false;$('result-title').textContent=state.craft.name;$('result-score').textContent=state.cleared+' of '+state.gates.length+' gates cleared · '+state.auxUses+' auxiliary activations.';$('again').focus()}
+ if(state.status==='complete'){const record=recordMobility(localStorage,state.craft.id,state.cleared,state.support?.completed||0);$('hud').hidden=true;$('pause').hidden=true;$('result').hidden=false;$('result-title').textContent=state.craft.name;$('result-score').textContent=state.cleared+' of '+state.gates.length+' gates cleared · '+state.auxUses+' auxiliary activations.'+(state.support?' '+supportStatus(state).label+': '+state.support.completed+'/5 · Local best '+(record.support[state.craft.id]||0)+'/5.':'');$('again').focus()}
 }
 function start(){held.clear();padInput.reset();$('error').hidden=true;state=begin(createMobility(chosen,$('role').value,Number($('episode').value)));try{renderer ||= new MobilityRenderer($('scene'),$('quality').value);renderer.setup(state);$('hangar').hidden=true;$('result').hidden=true;$('hud').hidden=false;$('pause').hidden=false;last=performance.now();hud();document.activeElement?.blur?.()}catch(e){state=null;renderer?.close();renderer=null;$('error').hidden=false;$('error').textContent='The 3D renderer could not start on this device.';console.warn(e)}}
 function hangar(){held.clear();state=null;$('hud').hidden=true;$('result').hidden=true;$('pause').hidden=true;$('hangar').hidden=false;renderer?.close();renderer=null;const choice=$('fleet').querySelector('[aria-pressed=true]');choice?.focus()}

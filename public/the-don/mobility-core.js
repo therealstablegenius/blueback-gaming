@@ -35,16 +35,17 @@ export const FLEET=Object.freeze([
 export const CAVES=Object.freeze(Array.from({length:9},(_,i)=>Object.freeze({id:i+1,name:['Ember Vault','Cedar Hollow','Silver Atrium','Echo Nexus','Amber Grotto','Jade Hall','Meridian Cavern','Lantern Citadel','Garden Core'][i],color:[0x94694d,0x617b60,0x7a8796,0x6e7399,0xa78c58,0x537f75,0x8d7694,0x9a7458,0x61918b][i]})));
 export const fleetFor=id=>FLEET.find(v=>v.id===id)||FLEET[0];
 const relief=Object.freeze({
- cairn:['Escort signal','Protected relief transport with animated six-wheel running gear.'],
- bastion:['Supply relay','Heavy relief carrier with a modular cargo deck.'],
- apricot:['Aid beacon','Mobile clinic with a visible relief cabin.'],
- stoneback:['Work light pulse','Engineering rover with an articulated inspection boom.'],
- mosaic:['Survey signal','Remote survey crawler with an animated optical head.'],
- silt:['Rescue beacon','Open-deck rescue skiff with a visible rescue float.'],
- puffer:['Survey signal','Remote twin-hull environmental survey craft.'],
- albatross:['Supply relay','Large fictional relief ship with a medical and cargo deck.']
+ cairn:['Escort signal','Protected relief transport with animated six-wheel running gear.','Escort check-ins'],
+ bastion:['Supply relay','Heavy relief carrier with a modular cargo deck.','Supply deliveries'],
+ apricot:['Aid beacon','Mobile clinic with a visible relief cabin.','Aid rendezvous'],
+ stoneback:['Work light pulse','Engineering rover with an articulated inspection boom.','Inspection relays'],
+ mosaic:['Survey signal','Remote survey crawler with an animated optical head.','Survey reports'],
+ silt:['Rescue beacon','Open-deck rescue skiff with a visible rescue float.','Rescue check-ins'],
+ puffer:['Survey signal','Remote twin-hull environmental survey craft.','Water surveys'],
+ albatross:['Supply relay','Large fictional relief ship with a medical and cargo deck.','Supply deliveries']
 });
-export const reliefInfo=id=>relief[id]||null;
+for(const info of Object.values(relief))Object.freeze(info);
+export const reliefInfo=id=>Object.hasOwn(relief,id)?relief[id]:null;
 const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
 const safe=(n)=>Number.isFinite(n)?n:0;
 export function createMobility(id,role='ally',episode=1){
@@ -53,12 +54,25 @@ export function createMobility(id,role='ally',episode=1){
  const y=cave?2:sub?-30:ground ? .10 : surface ? (reliefInfo(craft.id) ? .20 : 3):65;
  const caveId=clamp(Math.floor(safe(episode)||1),1,9);
  const gates=Array.from({length:5},(_,i)=>({x:[0,18,-15,12,0][i],y:y+(cave||surface||ground?0:[0,5,-5,6,0][i]),z:-(i+1)*100,r:cave||ground?15:surface?17:22}));
- return {craft,role:role==='don'?'don':'ally',episode:caveId,cave:cave?CAVES[caveId-1]:null,player:{x:0,y,z:0},wing:{x:-12,y:y+(!cave&&!sub&&!surface&&!ground?2:0),z:-25},speed:craft.speed*.75,throttle:.55,bank:0,pitch:0,time:0,status:'ready',view:'station',gates,gate:0,cleared:0,missed:0,energy:100,auxCooldown:0,auxTime:0,auxUses:0,auxMode:'primary',lights:true};
+ return {craft,role:role==='don'?'don':'ally',episode:caveId,cave:cave?CAVES[caveId-1]:null,player:{x:0,y,z:0},wing:{x:-12,y:y+(!cave&&!sub&&!surface&&!ground?2:0),z:-25},speed:craft.speed*.75,throttle:.55,bank:0,pitch:0,time:0,status:'ready',view:'station',gates,gate:0,cleared:0,missed:0,energy:100,auxCooldown:0,auxTime:0,auxUses:0,auxMode:'primary',lights:true,support:reliefInfo(craft.id)?{marked:-1,completed:0,held:false}:null};
 }
 export function begin(s){if(s.status==='ready')s.status='playing';return s;}
-export function toggleMobilityPause(s){if(s.status==='playing')s.status='paused';else if(s.status==='paused')s.status='playing';return s;}
+export function toggleMobilityPause(s){if(s.status==='playing')s.status='paused';else if(s.status==='paused'){s.status='playing';if(s.support)s.support.held=false}return s;}
+// A support checkpoint is purely an abstract course-game interaction, not a rescue procedure.
+export function supportStatus(s){
+ if(!s.support)return null;
+ const g=s.gates[s.gate],base={completed:s.support.completed,total:s.gates.length,label:reliefInfo(s.craft.id)[2]};
+ if(!g)return {...base,phase:'complete'};
+ if(s.support.marked===s.gate)return {...base,phase:'marked'};
+ const distance=s.player.z-g.z;
+ if(distance<0||distance>24)return {...base,phase:'approach'};
+ if(Math.hypot(s.player.x-g.x,s.player.y-g.y)>g.r)return {...base,phase:'align'};
+ if(s.auxCooldown>0||s.energy<10)return {...base,phase:'recharge'};
+ return {...base,phase:'ready'};
+}
 export function useAux(s,mode='primary'){
  if(s.status!=='playing'||s.auxCooldown>0||s.energy<10)return false;
+ if(s.support&&supportStatus(s).phase==='ready')s.support.marked=s.gate;
  s.energy-=10;s.auxCooldown=2;s.auxTime=.8;s.auxUses++;s.auxMode=s.craft.kind==='sub'&&mode==='rescue'?'rescue':'primary';return true;
 }
 export const auxiliaryName=s=>reliefInfo(s.craft.id)?.[0]??(s.craft.kind==='sub'?'Survey pulse':s.craft.kind==='land'?'Fictional rapid pulse':s.craft.kind==='surface'?'Rescue beacon':'Signal beacon');
@@ -78,14 +92,20 @@ export function stepMobility(s,dt,input={}){
  const wanted={x:p.x-12,y:p.y+(air?2:0),z:p.z-25};
  for(const k of ['x','y','z'])s.wing[k]+=(wanted[k]-s.wing[k])*Math.min(1,3*dt);
  s.auxCooldown=Math.max(0,s.auxCooldown-dt);s.auxTime=Math.max(0,s.auxTime-dt);s.energy=Math.min(100,s.energy+dt*3);
- if(input.aux)useAux(s);
+ if(s.support){
+  if(input.aux&&!s.support.held)useAux(s);
+  s.support.held=Boolean(input.aux);
+ }else if(input.aux)useAux(s);
  while(s.gate<s.gates.length&&p.z<=s.gates[s.gate].z){
-  const g=s.gates[s.gate];if(oldZ>=g.z&&Math.hypot(p.x-g.x,p.y-g.y)<=g.r)s.cleared++;else s.missed++;
+  const g=s.gates[s.gate];if(oldZ>=g.z&&Math.hypot(p.x-g.x,p.y-g.y)<=g.r){
+   s.cleared++;
+   if(s.support?.marked===s.gate)s.support.completed++;
+  }else s.missed++;
   s.gate++;
  }
  if(s.gate===s.gates.length){s.status='complete';}
  return s;
 }
 export const partnerName=s=>s.role==='ally'?'THE DON':'COALITION PARTNER';
-export function mobilitySnapshot(s){return {id:s.craft.id,kind:s.craft.kind,station:s.craft.station,role:s.role,partner:partnerName(s),episode:s.episode,cave:s.cave?.name??null,status:s.status,view:s.view,player:{...s.player},wing:{...s.wing},speed:s.speed,throttle:s.throttle,gate:s.gate,cleared:s.cleared,energy:s.energy,auxUses:s.auxUses,auxMode:s.auxMode,lights:s.lights}}
+export function mobilitySnapshot(s){return {id:s.craft.id,kind:s.craft.kind,station:s.craft.station,role:s.role,partner:partnerName(s),episode:s.episode,cave:s.cave?.name??null,status:s.status,view:s.view,player:{...s.player},wing:{...s.wing},speed:s.speed,throttle:s.throttle,gate:s.gate,cleared:s.cleared,energy:s.energy,auxUses:s.auxUses,auxMode:s.auxMode,lights:s.lights,support:supportStatus(s)}}
 

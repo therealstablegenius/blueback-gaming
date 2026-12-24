@@ -1,5 +1,6 @@
 // Original low-poly fleet and fictional scenery; no maps or real aircraft systems.
 import * as T from '../casino-floor/three.module.js';
+import {supportStatus} from './mobility-core.js';
 const mat=(color,roughness=.7,metalness=.2,emissive=0)=>new T.MeshStandardMaterial({color,roughness,metalness,emissive,emissiveIntensity:emissive?0.7:0});
 const part=(g,geo,m,x=0,y=0,z=0,rx=0,ry=0,rz=0)=>{const a=new T.Mesh(geo,m);a.position.set(x,y,z);a.rotation.set(rx,ry,rz);g.add(a);return a};
 const box=(g,m,x,y,z,w,h,d,rx=0,ry=0,rz=0)=>part(g,new T.BoxGeometry(w,h,d),m,x,y,z,rx,ry,rz);
@@ -240,7 +241,11 @@ export class MobilityRenderer{
   const ground=mat(cave?0x504a40:sub?0x476b6b:surf?0x356d82:0x847e64,.86,.1);
   box(this.root,ground,0,sub?-67:-.8,-250,740,1,900);
   this.gateMeshes=[];const gateMat=mat(0xc3f7dc,.45,.15,0x57ad90);
-  for(const g of s.gates){const ring=loop(this.root,gateMat,g.x,g.y,g.z,g.r,cave?.7:.52);this.gateMeshes.push(ring)}
+  for(const g of s.gates){
+   // Independent ring material only for support routes; legacy routes retain their shared material.
+   const ring=loop(this.root,s.support?gateMat.clone():gateMat,g.x,g.y,g.z,g.r,cave?.7:.52);this.gateMeshes.push(ring)
+  }
+  if(s.support)gateMat.dispose();
   this.caveScenery=null;
   if(cave){
     this.caveScenery=createCaveScenery(s.cave.color);this.root.add(this.caveScenery);
@@ -278,9 +283,16 @@ export class MobilityRenderer{
   for(const [obj,p] of [[this.player,s.player],[this.wing,s.wing]]){obj.position.set(p.x,p.y,p.z);obj.rotation.set(s.pitch*.5,0,s.bank*.7);animateVehicleLOD(obj,s.time,-p.z)}
   const first=s.view==='station';this.player.visible=!first;this.station.visible=first;
   if(first){this.camera.position.set(s.player.x,s.player.y+(s.craft.kind==='ground'?1.7:['skiff','catamaran','reliefship'].includes(s.craft.style)?1.55:.45),s.player.z-.25);this.camera.rotation.set(s.pitch*.25,0,s.bank*.35)}
-  else{this.camera.position.set(s.player.x,s.player.y+7,s.player.z+17);this.camera.lookAt(s.player.x,s.player.y+1,s.player.z-15)}
+  else{const support=Boolean(s.support);
+   this.camera.position.set(s.player.x,s.player.y+(support?5.8:7),s.player.z+(support?12:17));
+   this.camera.lookAt(s.player.x,s.player.y+(support ? .5 : 1),s.player.z+(support ? .5 : -15))}
+  
   for(const obj of [this.player,this.wing])setVehicleLOD(obj,this.quality.tier,obj.position.distanceTo(this.camera.position));
-  for(let i=0;i<this.gateMeshes.length;i++)this.gateMeshes[i].visible=i>=s.gate;
+  const support=supportStatus(s);
+  for(let i=0;i<this.gateMeshes.length;i++){
+   const ring=this.gateMeshes[i];ring.visible=i>=s.gate;
+   if(support&&i===s.gate){const color=support.phase==='ready'?0xf5c873:support.phase==='marked'?0x7be5ab:0xc3f7dc;ring.material.color.setHex(color);ring.material.emissive.setHex(color)}
+  }
   this.sun.intensity=s.lights?2.3:.65;this.pulse.visible=s.auxTime>0&&s.craft.kind==='land';this.pulse.position.set(s.player.x,s.player.y+1,s.player.z-5-(.8-s.auxTime)*8);this.aux.material.color.setHex(s.auxMode==='rescue'?0xf4bc7d:0x9be9df);this.aux.visible=s.auxTime>0&&s.craft.kind!=='land';this.aux.position.set(s.player.x,s.player.y,s.player.z-8);this.aux.scale.setScalar(1+(1-s.auxTime/.8)*2);
   this.renderer.render(this.scene,this.camera);
  }
