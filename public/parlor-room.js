@@ -70,8 +70,15 @@ function render(x){const {s,p,area,ctrl,add,el,group,cards,card,score,button,sen
     ctrl.append(button('Discard six · name trump',()=>send({type:'discard',cards:selection.map(i=>s.hand[i]),trump:Number(sel.value)}),!active||selection.length!==6,'gold-button'))}
    else ctrl.append(button('Discard six',()=>send({type:'discard',cards:selection.map(i=>s.hand[i])}),!active||selection.length!==6,'gold-button'));
    ctrl.append(button('Let the Oracle choose',()=>send(legal[0]),!active));return}
-  area.append(group('Your hand',[cards(s.hand,s.phase==='play'&&my?(i,c)=>{if(playable.has(c))send({type:'play',card:c})}:null)]));
-  area.querySelectorAll('.hand-panel:last-child .playing-card').forEach((b,i)=>{if(s.phase==='play'&&my&&!playable.has(s.hand[i]))b.classList.add('muted-card')});
+  const restricted=s.phase==='play'&&my&&s.hand.some(c=>!playable.has(c));
+  const handPanel=group(restricted?'Your hand · choose an available card':'Your hand',[cards(s.hand,s.phase==='play'&&my?(i,c)=>{if(playable.has(c))send({type:'play',card:c})}:null)]);
+  area.append(handPanel);
+  handPanel.querySelectorAll('.playing-card').forEach((b,i)=>{
+   if(s.phase==='play'&&my&&!playable.has(s.hand[i])){
+    b.classList.add('muted-card');
+    b.disabled=true; // A muted, ineligible card must not be a keyboard or touch action.
+   }
+  });
   if(s.phase==='bid'&&my){
    if(g==='spades'){const sel=document.createElement('select');sel.setAttribute('aria-label','Your bid');for(let n=0;n<=13;n++)sel.add(new Option(n===0?'Nil (0)':String(n),String(n)));sel.value=String(legal[0]?.bid??3);ctrl.append(sel,button('Bid',()=>send({type:'bid',bid:Number(sel.value)}),!active,'gold-button'))}
    else{const books=document.createElement('select'),mode=document.createElement('select');books.setAttribute('aria-label','Books');mode.setAttribute('aria-label','Direction');for(let n=3;n<=7;n++)books.add(new Option(n+' books',String(n)));for(const [v,l] of [['up','Uptown'],['down','Downtown'],['none','No-trump']])mode.add(new Option(l,v));
