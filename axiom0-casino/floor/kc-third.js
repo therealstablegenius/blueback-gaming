@@ -5,6 +5,7 @@
 import * as THREE from './three.module.js';
 import { DISTRICTS } from './kc-grid.js';
 import { RING, inThird, outline, DISTRICT_SOURCE } from './kc-district.js';
+import { THIRD_TOUR } from './kc-third-tour.js';
 import { loadPack, mediaUrl } from './bb-campaign.js';
 
 const el = (t, c, x) => { const n = document.createElement(t); if (c) n.className = c; if (x !== undefined) n.textContent = x; return n; };
@@ -28,7 +29,11 @@ export class DistrictPanel {
     this.map.addEventListener('click', (e) => { const r = this.map.getBoundingClientRect(), p = this.from((e.clientX - r.left) / r.width * this.map.width, (e.clientY - r.top) / r.height * this.map.height); this.go(p.lat, p.lon, inThird(p.lat, p.lon) ? 'A spot in the 3rd District' : 'A spot just outside the 3rd District'); });
     const line = el('button', '', 'Hide the boundary line'); line.type = 'button'; line.addEventListener('click', () => { this.wall.visible = !this.wall.visible; line.textContent = this.wall.visible ? 'Hide the boundary line' : 'Show the boundary line'; }); this.lineB = line;
     const list = el('div', 'th-p'); for (const d of DISTRICTS.filter((q) => inThird(q.lat, q.lon))) { const b = el('button', '', d.name); b.type = 'button'; b.addEventListener('click', () => this.go(d.lat, d.lon, d.name)); list.append(b); }
-    this.film = el('div', 'th-f'); this.host.append(head, this.map, line, el('h3', '', 'Go to'), list, this.film, el('small', '', 'Boundary: ' + DISTRICT_SOURCE + ', simplified. For an address near the line, check with the City.')); this.draw();
+    const tour = el('div','th-tour'), status=el('p','','Explore '+THIRD_TOUR.length+' existing map stops inside the district. Stop-by-stop visits, not turn-by-turn navigation.');status.setAttribute('role','status');
+    let index=-1,busy=false;const previous=el('button','','Previous stop'),next=el('button','','Start district tour'),source=el('a');source.target='_blank';source.rel='noopener noreferrer';source.hidden=true;source.textContent='Official stop information';previous.disabled=true;
+    const visit=async i=>{if(busy||i<0||i>=THIRD_TOUR.length)return;busy=true;index=i;previous.disabled=next.disabled=true;const d=THIRD_TOUR[i];status.textContent='Stop '+(i+1)+' of '+THIRD_TOUR.length+' · '+d.name;source.hidden=!d.source;if(d.source)source.href=d.source;else source.removeAttribute('href');try{await this.go(d.lat,d.lon,d.name);}finally{busy=false;previous.disabled=i===0;next.disabled=i===THIRD_TOUR.length-1;next.textContent='Next stop';}};
+    previous.type=next.type='button';previous.addEventListener('click',()=>visit(index-1));next.addEventListener('click',()=>visit(index+1));tour.append(status,previous,next,source);
+    this.film = el('div', 'th-f'); this.host.append(head, this.map, line, el('h3', '', '3rd District tour'), tour, el('h3', '', 'Go to'), list, this.film, el('small', '', 'Boundary: ' + DISTRICT_SOURCE + ', simplified. For an address near the line, check with the City.')); this.draw();
     loadPack().then((p) => { if (!p.on || !p.film) return; const v = el('video'); v.controls = true; v.preload = 'none'; v.playsInline = true; v.src = mediaUrl(p.film.file); v.poster = mediaUrl(p.film.poster); const a = el('a', '', 'HowardRiceFor3rd.com'); a.href = p.link; a.target = '_blank'; a.rel = 'noopener'; this.film.append(el('h3', '', p.film.title), v, a, el('small', '', p.paidFor)); this.video = v; });
   }
   to(lat, lon) { const W = this.map.width - PAD * 2, H = this.map.height - PAD * 2; return [PAD + (lon - BOX.w) / (BOX.e - BOX.w) * W, PAD + (BOX.n - lat) / (BOX.n - BOX.s) * H]; }

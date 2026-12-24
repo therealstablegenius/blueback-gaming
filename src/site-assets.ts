@@ -37,7 +37,7 @@ const SF_WORKER = "default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; con
 // Blueback Estates: the floor policy plus USGS National Map aerial imagery (public domain) under the jet.
 const ESTATES = FLOOR.replace("img-src 'self' data: blob:", "img-src 'self' data: blob: https://basemap.nationalmap.gov https://s3.amazonaws.com");
 // Kansas City 3D may also talk to npc_vision.py on the player's own computer (Howard approved 2026-12-22). Nothing else.
-const KC3D = ESTATES.replace("connect-src 'self' https: blob:", "connect-src 'self' https: blob: ws://localhost:8765 ws://127.0.0.1:8765");
+const KC3D = ESTATES.replace('https://basemap.nationalmap.gov https://s3.amazonaws.com','https://basemap.nationalmap.gov https://s3.amazonaws.com https://mapservices.weather.noaa.gov').replace("connect-src 'self' https: blob:", "connect-src 'self' https: blob: ws://localhost:8765 ws://127.0.0.1:8765");
 // Black Salt can use the player's camera, so the page and its camera worker may talk to this site and nowhere else.
 const SEEN = "default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; frame-ancestors 'none'";
 // The card tables: the usual policy plus Sexchun 8 Radio (YouTube's player, his recorded voice).
