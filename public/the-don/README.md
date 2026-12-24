@@ -382,5 +382,25 @@ These counts are media-request doubles, not recorded sounds or measurements of s
 
 **Not executed:** the terminal/checkout connection remains unavailable; native Node/Three.js geometry tests, actual desktop/touch Chromium, physical devices, GPU expression and gesture rendering, complete gameplay sessions and sound/lip alignment were not run. Reproduce with `node --test the-don-tests/dialogue-priority.test.mjs` and the full existing suite when the executor returns. The manifest still contains 0 installed audio recordings for 230 script cues, so no claim of audible narration or lip sync is made. Next priority: install approved original recordings, verify both desktop/mobile roles against actual playback and facial timing, and complete the earlier recovery/character browser gates. Development branch only; no merge or deployment.
 
+## Companion travel continuity and native verification — 2026-12-24
+
+At parent 1a873729, the player travelled at 10 arena units/s while the companion followed at a fixed 8.5 units/s. Even with a clear path, six seconds of uninterrupted travel took the companion beyond the five-unit conversation radius and outside the default close camera. This was independently present in the inspected main game-core at 320e37d9; no main changes were made.
+
+The fictional companion now increases follow pace continuously with separation from its normal three-unit spacing (8.5–12 units/s), using the existing collision-aware move function and a bounded final stride. It can keep up with the player's normal pace, settle at approximately three units when the player stops, and remain visible without changing the camera or actor scale. Downed-character recovery, dialogue labels, mission objectives, combat parameters, player input and save formats are unchanged. No teleportation or obstacle-routing algorithm was added: a blocking obstacle still prevents direct movement. This deliberately changes the companion's permitted travel pace, which can influence its proximity to a player or objective in general gameplay.
+
+Measured using the actual deterministic game core, both role rigs, and actual Three.js r170 CPU scene and close-camera projection. The six-second straight travel fixture used a quiet fictional arena (no ordinary drone encounters), with the same initial positions and controls:
+
+| Observation | Parent | Revised |
+|---|---|---|
+| Peak gap at 60 Hz | 11.721 arena units | 3.904 arena units |
+| End gap at 25 Hz | 11.699 | 3.671 |
+| End gap at 12.5 Hz | 11.663 | 3.271 |
+| Full companion bounds within desktop 1366×768 or portrait 390×844 projection, both roles | 0/4 | 4/4 |
+| Existing five-unit manual talk radius at end of uninterrupted travel | Out of range | In range |
+
+**Actual verification:** native Node v24.24.0 executed 72/72 tests (69 existing, 3 new). The parent passed all 69 existing tests but failed two of the three new regression groups. The new tests check 54 episode/role/frame-step travel fixtures, manual fictional dialogue eligibility, settling without jitter, retained collision/recovery behavior, and 4 real CPU rig/camera projection fixtures including gait and correct Don/partner assignment. The complete Python browser harness directory compiled. The pinned npm Three.js 0.170.0 package was available offline; only the isolated THE DON source/test files were reconstructed from the pinned GitHub commit. CPU projections are not rendered screenshots or GPU/browser tests.
+
+**Browser attempt and outstanding gate:** the existing Playwright smoke test was attempted, but Chromium launch exited with status 127 because the installed launcher refers to a missing /usr/lib/chromium/chromium binary. The Playwright-managed browser binary is also absent. Desktop/mobile WebGL/input sessions, physical phone/controller checks, full browser campaign playthrough, GPU performance and actual recorded sound/lip alignment remain unverified. Reproduce the native tests with `node --test the-don-tests/*.test.mjs`; once the browser is restored, run `CHROMIUM_EXECUTABLE=/path/to/chromium python the-don-tests/browser_smoke.py` against the isolated static build. The narration manifest still contains zero installed recordings for 230 script cues. Next priority: approved original recording installation/verification and physical-device browser gates, followed by recording-driven facial timing. Do not merge main or deploy until the established release gate and explicit authorization.
+
 ## Credits and boundaries
 Original Howard Rice Media / Blueback Gaming story and implementation. See campaign.js for factual biographical source links and separately labeled fictional dialogue. The titular public figure is not represented as actually having served in this fictional conflict. Enemies are machines in imaginary arenas. Existing games, backend and payment systems remain untouched.

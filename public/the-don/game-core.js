@@ -29,7 +29,19 @@ export function step(s,dt,input={}){
  if(input.fire&&s.fireCd<=0){let target=input.aim||nearEnemy(s,s.player);if(shot(s,s.player,target))s.fireCd=.22}
  // Companion is an autonomous fictional squadmate: follows, engages machines, shields and revives.
  const allyTarget=nearEnemy(s,s.ally), toPlayer=distance(s.ally,s.player);
- if(s.ally.hp>0){s.ally.reviveProgress=0;if(toPlayer>3){const a=normalize(s.player.x-s.ally.x,s.player.z-s.ally.z);move(s,s.ally,a.x*8.5*dt,a.z*8.5*dt)}if(s.companionCd<=0&&allyTarget&&distance(s.ally,allyTarget)<32){shot(s,s.ally,allyTarget,'ally');s.companionCd=.65}}
+ if(s.ally.hp>0){
+  s.ally.reviveProgress=0;
+  if(toPlayer>3){
+   const a=normalize(s.player.x-s.ally.x,s.player.z-s.ally.z);
+   // Match sustained player travel without abandoning the ordinary 3-unit
+   // conversational spacing. Smoothly increase pace as separation grows;
+   // cap the actual stride so a stopped player is approached, not overshot.
+   const followSpeed=8.5+Math.min(3.5,(toPlayer-3)*1.4);
+   const stride=Math.min(followSpeed*dt,toPlayer-2.95);
+   move(s,s.ally,a.x*stride,a.z*stride);
+  }
+  if(s.companionCd<=0&&allyTarget&&distance(s.ally,allyTarget)<32){shot(s,s.ally,allyTarget,'ally');s.companionCd=.65}
+ }
  else if(toPlayer<COMPANION_RECOVERY_RANGE){
   // Keep the companion incapacitated while recovery accumulates. A positive
   // partial HP value previously re-enabled the active branch after one frame.
