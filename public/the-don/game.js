@@ -31,7 +31,15 @@ function toggleGameplayCamera(){if(!['playing','paused'].includes(screen)||inspe
  const b=$('gameplay-camera');b.textContent=view==='close'?'Wide view':'Close view';b.setAttribute('aria-pressed',String(view==='wide'));
 }
 function togglePause(){if(screen==='playing'){playingBeforePause=true;screen='paused';keys.clear();input.fire=false;$('pause').textContent='Resume';$('inspect-character').hidden=false;caption('Paused. Select Resume to continue.',120)}else if(screen==='paused'){closeInspection();$('inspect-character').hidden=true;screen='playing';$('pause').textContent='Pause';last=performance.now();caption('Resumed.',1)}}
-function doInteraction(){if(screen!=='playing'||interact(state))return;const line=nextCharacterLine(character,state,{manual:true});if(line)caption(line,5);else if(Math.hypot(state.player.x-state.ally.x,state.player.z-state.ally.z)>5)caption('Move near a gold objective or your companion.',2);else if(state.ally.hp<=0)caption('Your companion needs you nearby to recover.',2)}
+function doInteraction(){
+ if(screen!=='playing'||interact(state))return;
+ const line=nextCharacterLine(character,state,{manual:true});
+ if(line){
+  caption(line,5);
+  world.beginCheckIn(state);
+ }else if(Math.hypot(state.player.x-state.ally.x,state.player.z-state.ally.z)>5)caption('Move near a gold objective or your companion.',2);
+ else if(state.ally.hp<=0)caption('Your companion needs you nearby to recover.',2);
+}
 function doShield(){if(screen==='playing'&&!triggerShield(state))caption('Protective field is recharging.',2)}
 window.addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(e.target?.tagName||'')&&e.code!=='Escape')return;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code)&&['playing','paused'].includes(screen))e.preventDefault();if(e.code==='Escape'&&!e.repeat&&['playing','paused'].includes(screen))togglePause();if(e.code==='KeyE'&&!e.repeat)doInteraction();if(e.code==='KeyQ'&&!e.repeat)doShield();keys.add(e.code)});
 window.addEventListener('keyup',e=>keys.delete(e.code));window.addEventListener('blur',()=>{keys.clear();input.fire=false;if(screen==='playing')togglePause()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&screen==='playing')togglePause()});

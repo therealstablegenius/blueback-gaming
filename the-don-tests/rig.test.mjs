@@ -39,3 +39,27 @@ test('blink, injury expression, angle wrap and role-specific rig state remain fi
  assert.ok(rigSnapshot(rig).hurt<.01);
  assert.ok(rigSnapshot(buildCharacterRig(false)).pace===0);
 });
+
+test('check-in blends toward the listener, nods, and returns to idle in both roles',()=>{
+ for(const don of [false,true]){
+  const rig=buildCharacterRig(don);
+  const actor=Object.freeze({...p,heading:0});
+  const target=-Math.PI/2;
+  updateCharacterRig(rig,actor,.02,true);
+  updateCharacterRig(rig,actor,.02,false,{heading:target,elapsed:0});
+  assert.ok(rig.rotation.y<0&&rig.rotation.y>target);
+  let maxPitch=0;
+  for(let i=1;i<=70;i++){
+   updateCharacterRig(rig,actor,.02,false,{heading:target,elapsed:i*.02});
+   maxPitch=Math.max(maxPitch,rigSnapshot(rig).headPitch);
+  }
+  assert.ok(maxPitch>.14);
+  assert.ok(Math.abs(rig.rotation.y-target)<.01);
+  assert.ok(Math.abs(rigSnapshot(rig).headPitch)<.03);
+  assert.equal(rigSnapshot(rig).checkIn,true);
+  assert.equal(actor.heading,0);
+  for(let i=0;i<30;i++)updateCharacterRig(rig,actor,.02);
+  assert.equal(rigSnapshot(rig).checkIn,false);
+  assert.ok(Math.abs(rig.rotation.y)<.01);
+ }
+});

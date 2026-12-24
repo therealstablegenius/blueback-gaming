@@ -52,5 +52,22 @@ All eight measured character bounds fit the viewport in both views. This measure
 
 * Next priority: original/approved high-resolution skinned likeness, proportions, surface textures and skin/cloth deformation; better close-range detail is now particularly important. No photorealistic or voice asset claims. All nine live browser playthroughs, physical mobile/desktop GPU performance, controller hardware and recorded voice/lip-sync are still release gates.
 
+## Companion check-in animation — 2026-12-23
+
+Use E or the touch interaction control to talk to a nearby companion. When the companion finishes approaching, the speaking character turns toward the player and gives a short nod. The Don responds in play-alongside mode. The coalition partner responds in play-as-Don mode. The gesture blends out within two seconds of game time or when the player walks away. Mission interactions still take precedence. This uses the existing character rig and keeps actor coordinates, simulation heading, mission logic and campaign saves independent of the gesture.
+
+On the previous branch head, a browser reproduction delivered The Don's check-in caption with his body facing 1.789 radians (103°) away from the player. The updated browser regression deliberately walks past the companion before checking in, then checks the speaking rig's heading and nod. It also checks that the gesture clears after movement and exercises the existing camera and paused inspection controls.
+
+22/22 Node test groups and 4/4 Chromium 158 software-WebGL smoke cases passed, with zero uncaught page errors. The static fixture used Three.js r170 and the branch's shared input module. Desktop (1366×768) and touch-emulated mobile (390×844) both exercised episode one in both roles.
+
+| Viewport / role | Initial facing error | Facing error during the nod |
+|---|---:|---:|
+| desktop / alongside | 1.844 rad | 0.079 rad |
+| desktop / as Don | 1.854 rad | 0.070 rad |
+| mobile / alongside | 0.762 rad | 0.002 rad |
+| mobile / as Don | 0.921 rad | 0.006 rad |
+
+Physical devices, controller hardware, full nine-episode browser playthroughs and recorded speech/lip-sync require separate verification.
+
 ## Credits and boundaries
 Original Howard Rice Media / Blueback Gaming story and implementation. See campaign.js for factual biographical source links and separately labeled fictional dialogue. The titular public figure is not represented as actually having served in this fictional conflict. Enemies are machines in imaginary arenas. Existing games, backend and payment systems remain untouched.

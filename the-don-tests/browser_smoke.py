@@ -42,12 +42,43 @@ with sync_playwright() as p:
         assert humor['debrief'].startswith(expected+': ') and '[fictional dialogue]' in humor['debrief']
         assert not pg.locator('#result-banter').is_visible()
         assert '[fictional dialogue]' in pg.locator('#caption').inner_text()
+        pg.wait_for_function("""() => {
+          const {player,ally}=window.TheDon.snapshot();
+          return Math.hypot(player.x-ally.x,player.z-ally.z)<=3;
+        }""")
+        # Move past the companion within talk range so its last walk heading points away.
+        if label=='mobile':
+          pos=pg.locator('[data-key=ArrowRight]').bounding_box()
+          client=ctx.new_cdp_session(pg)
+          client.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[{'x':pos['x']+pos['width']/2,'y':pos['y']+pos['height']/2}]})
+        else:
+          pg.keyboard.down('d')
+        try:
+          pg.wait_for_function("window.TheDon.snapshot().player.x >= 3.8")
+        finally:
+          if label=='mobile':
+            client.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]})
+          else:
+            pg.keyboard.up('d')
+        initial_error=pg.evaluate("""() => {
+          const {player,ally,rig}=window.TheDon.snapshot();
+          const delta=Math.atan2(player.x-ally.x,player.z-ally.z)-rig.ally.heading;
+          return Math.abs(Math.atan2(Math.sin(delta),Math.cos(delta)));
+        }""")
+        assert initial_error>.5,initial_error
+        assert pg.evaluate("window.TheDon.snapshot().rig.ally.checkIn") is False
         if label=='mobile':
           assert pg.locator('#touch-interact').is_visible()
           pg.locator('#touch-interact').tap()
         else: pg.keyboard.press('e')
         pg.wait_for_function("window.TheDon.snapshot().character.lastContext === 'checkin' && window.TheDon.snapshot().character.trust >= 51",timeout=12000)
         assert expected in pg.locator('#caption').inner_text()
+        facing = pg.wait_for_function("""() => {
+          const {player,ally,rig}=window.TheDon.snapshot();
+          const target=Math.atan2(player.x-ally.x,player.z-ally.z);
+          const delta=target-rig.ally.heading, error=Math.abs(Math.atan2(Math.sin(delta),Math.cos(delta)));
+          return rig.ally.checkIn && !rig.player.checkIn && error<.15 && rig.ally.headPitch>.1 && {error,pitch:rig.ally.headPitch};
+        }""").json_value()
         # Compare the actual projected full-body geometry against the preserved original wide camera.
         pg.locator('#pause').click()
         pg.wait_for_function("window.TheDon.snapshot().screen === 'paused'")
@@ -82,6 +113,7 @@ with sync_playwright() as p:
         else:
           pg.keyboard.down('d'); pg.wait_for_timeout(900); pg.keyboard.up('d')
         pg.wait_for_function("v=>window.TheDon.snapshot().player.x > v + .05",arg=before,timeout=15000)
+        assert pg.evaluate("window.TheDon.snapshot().rig.ally.checkIn") is False
         assert 'Simulated team' in pg.locator('#character-status').inner_text()
         pg.locator('#pause').click()
         pg.wait_for_function("window.TheDon.snapshot().screen === 'paused'")
@@ -109,7 +141,7 @@ with sync_playwright() as p:
         if screenshot_dir:
           Path(screenshot_dir).mkdir(parents=True,exist_ok=True)
           pg.screenshot(path=str(Path(screenshot_dir)/f'don-{label}-{mode}.png'),timeout=18000)
-        print(json.dumps({'viewport':label,'mode':mode,'speaker':expected,'move_x':pg.evaluate('window.TheDon.snapshot().player.x')-before,'close_px':close['camera'],'wide_px':wide['camera'],'page_errors':errors}),flush=True)
+        print(json.dumps({'viewport':label,'mode':mode,'speaker':expected,'heading_error_before':initial_error,'check_in_pose':facing,'move_x':pg.evaluate('window.TheDon.snapshot().player.x')-before,'close_px':close['camera'],'wide_px':wide['camera'],'page_errors':errors}),flush=True)
         ctx.close()
     browser.close()
 

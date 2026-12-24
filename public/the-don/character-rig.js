@@ -100,24 +100,28 @@ export function buildCharacterRig(don=false,civilian=false){
   return root;
 }
 const smooth=(a,b,dt,rate)=>a+(b-a)*(1-Math.exp(-Math.max(0,dt)*rate));
-export function updateCharacterRig(root,p,dt,instant=false){
+export function updateCharacterRig(root,p,dt,instant=false,checkIn=null){
   const u=root.userData;
   dt=Number.isFinite(dt)?Math.max(0,Math.min(.08,dt)):0;
   const speed=u.placed&&dt>0?Math.hypot(p.x-u.lastX,p.z-u.lastZ)/dt:0;
   u.placed=true;u.lastX=p.x;u.lastZ=p.z;root.position.set(p.x,0,p.z);
   // Shortest-path heading blend avoids a 360-degree snap when crossing ±PI.
-  const heading=p.heading??root.rotation.y;
+  const heading=checkIn?.heading??p.heading??root.rotation.y;
   const delta=Math.atan2(Math.sin(heading-root.rotation.y),Math.cos(heading-root.rotation.y));
-  root.rotation.y=instant?heading:root.rotation.y+delta*(1-Math.exp(-dt*13));
+  root.rotation.y=instant?heading:smooth(root.rotation.y,root.rotation.y+delta,dt,checkIn?8:13);
   u.pace=instant?0:smooth(u.pace,Math.min(1,speed/7),dt,10);
   u.hurt=instant?0:smooth(u.hurt,p.hp<35?1:0,dt,7);
+  u.checkIn=!!checkIn;
+  const anticipate=checkIn?Math.max(-.52,Math.min(.52,delta))*(1-u.pace):0;
+  const nodProgress=checkIn?Math.max(0,Math.min(1,(checkIn.elapsed-.25)/.65)):0;
+  const nod=Math.sin(Math.PI*nodProgress)*.18*(1-u.pace);
   u.clock+=dt;u.phase+=dt*(2+8*u.pace);
   const step=u.pace,breath=Math.sin(u.clock*2.1)*.009;
   u.body.position.y=breath+Math.abs(Math.sin(u.phase))*.036*step;
   u.chest.rotation.x=.07*step+.08*u.hurt;
   u.chest.rotation.z=Math.sin(u.phase)*.025*step;
-  u.head.rotation.x=-.08*u.hurt+Math.sin(u.clock*1.25)*.019;
-  u.head.rotation.y=Math.sin(u.clock*.84)*.065*(1-step);
+  u.head.rotation.x=smooth(u.head.rotation.x,-.08*u.hurt+Math.sin(u.clock*1.25)*.019+nod,dt,16);
+  u.head.rotation.y=smooth(u.head.rotation.y,Math.sin(u.clock*.84)*.065*(1-step)+anticipate,dt,16);
   const cycle=u.clock%4.2,blink=Math.max(0,1-Math.abs(cycle-3.92)/.11);
   for(let i=0;i<2;i++){
     const wave=Math.sin(u.phase+i*Math.PI),leg=u.legs[i],arm=u.arms[i];
@@ -139,5 +143,5 @@ export function updateCharacterRig(root,p,dt,instant=false){
 }
 export function rigSnapshot(root){
   const u=root.userData;
-  return {don:u.don,pace:+u.pace.toFixed(3),heading:+root.rotation.y.toFixed(3),hips:u.legs.map(l=>+l.hip.rotation.x.toFixed(3)),knees:u.legs.map(l=>+l.knee.rotation.x.toFixed(3)),elbows:u.arms.map(a=>+a.elbow.rotation.x.toFixed(3)),blink:+u.eyes[0].opening.scale.y.toFixed(3),hurt:+u.hurt.toFixed(3)};
+  return {don:u.don,pace:+u.pace.toFixed(3),heading:+root.rotation.y.toFixed(3),hips:u.legs.map(l=>+l.hip.rotation.x.toFixed(3)),knees:u.legs.map(l=>+l.knee.rotation.x.toFixed(3)),elbows:u.arms.map(a=>+a.elbow.rotation.x.toFixed(3)),blink:+u.eyes[0].opening.scale.y.toFixed(3),hurt:+u.hurt.toFixed(3),checkIn:!!u.checkIn,headPitch:+u.head.rotation.x.toFixed(3)};
 }
