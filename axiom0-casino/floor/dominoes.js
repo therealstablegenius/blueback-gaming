@@ -68,6 +68,7 @@
     lose: 'House wins, honey. The Oracle saw it all — no hard feelings.',
     blocked: 'Blocked board. Even I cannot charm a tile into fitting.',
   };
+  const PIPS = { 0: [], 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
   function tileEl(tile, cls, onClick) {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'dom-tile ' + (cls || '');
@@ -75,8 +76,12 @@
     [tile[0], tile[1]].forEach((n, i) => {
       if (i) { const d = document.createElement('span'); d.className = 'dom-div'; b.appendChild(d); }
       const half = document.createElement('span'); half.className = 'dom-half';
-      for (let p = 0; p < n; p++) { const dot = document.createElement('span'); dot.className = 'dom-pip'; half.appendChild(dot); }
-      if (!n) half.textContent = '·';
+      half.setAttribute('aria-hidden', 'true');
+      for (const p of PIPS[n]) {
+        const dot = document.createElement('span'); dot.className = 'dom-pip';
+        dot.style.gridArea = (Math.floor(p / 3) + 1) + ' / ' + (p % 3 + 1);
+        half.appendChild(dot);
+      }
       b.appendChild(half);
     });
     if (onClick) b.addEventListener('click', onClick);
@@ -185,7 +190,6 @@
 
   // ---------- All Fives · 4-way spinner (engine: dominoes-allfives.js) ----------
   const UNIT = 26;
-  const PIPS = { 0: [], 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
   function halfEl(n) {
     const h = document.createElement('span'); h.className = 'dom-fhalf';
     for (let i = 0; i < 9; i++) { const c = document.createElement('i'); if ((PIPS[n] || []).includes(i)) c.className = 'on'; h.appendChild(c); }
