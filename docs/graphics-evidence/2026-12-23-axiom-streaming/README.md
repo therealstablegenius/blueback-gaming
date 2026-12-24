@@ -41,3 +41,6 @@ Reproduce this paired synthetic test on Node 24 with root dependencies present:
 2. She Devil: original Jazz District facades, landmark scale, physically plausible lamp distribution, snow contact, mounted player animation. Coordinate with the existing She Devil character worker to avoid redundant edits.
 3. Recheck new Truth Ave ep 9 and Show Me the Dark night 7 in disposable read-only fixtures; Slaughterhouse 9 release owner remains authoritative.
 4. Continue unscored table games and demo/receipt accessibility/keyboard coverage, then weakest 3D entries on the full matrix. Hardware-specific profiling remains the 60 FPS gate.
+
+## Branch synchronization
+After the focused test baseline, main moved to `7cb9dbb58ff35da5f5b33fddb5c0e51f8153e30c` (#93 radio touch/UI). Compared all 23 paths: no overlap with this candidate, no engine/runtime test changes. Integrated the new main on the draft branch without altering its radio controls; full integrated CI remains required. At this check, live build stamp still pointed to `8bd755c`.
