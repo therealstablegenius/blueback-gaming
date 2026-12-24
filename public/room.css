@@ -168,3 +168,33 @@ body.room-page.focused[data-game="dominoes"] #game-controls button {min-height:4
 .room-page.solitaire-choice #room-setup .section-intro :is(a,button){min-height:44px;display:grid;place-items:center;text-align:center}
 .room-page.solitaire-choice #room-setup .section-intro [hidden]{display:none!important}
 @media(max-width:640px){.room-page.solitaire-choice #room-setup .section-intro{grid-template-columns:1fr}}
+
+/* Pai Gow's ordered hand stays in place, with a label under each assigned card.
+   Reserve label room on every wrapped row; selection is readable without color. */
+.pg-split-panel .cards{padding-bottom:23px;row-gap:24px}
+.pg-split-panel .playing-card{min-width:44px}
+.pg-split-panel .playing-card.selected{transform:none;outline-offset:-3px}
+.pg-split-panel .playing-card:focus-visible{outline:2px solid #fff;outline-offset:1px}
+.pg-split-panel .playing-card.selected:focus-visible{box-shadow:inset 0 0 0 3px #318855,0 6px 14px #0006}
+.pg-split-panel .playing-card:disabled:not(.selected){opacity:1}
+.pg-split-panel .pg-low-tag,.pg-split-panel .pg-high-tag{position:absolute;left:50%;bottom:-17px;transform:translateX(-50%);font:700 10px/1 system-ui;color:#dce3e8;white-space:nowrap}
+.pg-split-panel .pg-low-tag{color:#a4ffc2}
+.pg-split-help{text-align:center;color:#e0e7ea;font-size:12px;line-height:1.45;margin:2px 0 0}
+.parlor-receipt{margin-top:8px;padding:10px 12px;border:1px solid #ffffff35;border-radius:9px;background:#101c2e}
+.parlor-receipt h3{color:var(--room-accent);font-size:13px;margin:0 0 5px}
+.parlor-receipt p{font-size:12px;line-height:1.45;color:#e0e7ea;margin:3px 0;overflow-wrap:anywhere}
+.parlor-receipt .parlor-net{font-weight:750;color:#fff;margin-top:6px}
+body.room-page[data-game="pai-gow"] #game-controls button,body.room-page[data-game="three-card"] #game-controls button{min-height:44px}
+@media(prefers-reduced-motion:reduce){.pg-split-panel .playing-card{transition:none}}
+/* Keep both three-card hands in one row when six readable cards fit. */
+@media(min-width:320px){
+ .room-page[data-game="three-card"] #game-area{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ .room-page[data-game="three-card"] #game-area > .scoreboard,.room-page[data-game="three-card"] #game-area > .parlor-receipt{grid-column:1/-1}
+ .room-page[data-game="three-card"] #game-area > .hand-panel{min-width:0;border-bottom:0;padding:4px 0}
+ .room-page[data-game="three-card"] #game-area > .hand-panel .hand-label{margin:4px 0}
+}
+@media(min-width:320px) and (max-width:369px){
+ .room-page[data-game="three-card"] #game-area{gap:4px}
+ .room-page[data-game="three-card"] #game-area .cards{gap:3px}
+ .room-page[data-game="three-card"] #game-area .playing-card{width:40px;height:60px}
+}

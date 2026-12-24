@@ -1,0 +1,126 @@
+{
+  "browser": "158.0.8127.0",
+  "method": "offline full room DOM; mocked transport; no real accounts, play, network or GPU measurement; DPR 1; reduced motion",
+  "results": [
+    {
+      "game": "pai-gow",
+      "viewport": "desktop",
+      "css_pixels": [
+        1280,
+        720
+      ],
+      "checks": {
+        "seven own cards available": true,
+        "set disabled before selecting two": true,
+        "explicit 0 of 2": false,
+        "keyboard selects exact index": true,
+        "focus remains on selected card": false,
+        "pressed and stable name": false,
+        "actual AX toggle pressed": false,
+        "clear remaining count": false,
+        "two selections exact": true,
+        "two low and five high clearly labelled": false,
+        "no silent unavailable third pick": false,
+        "no horizontal overflow": true,
+        "min touch width 44": true,
+        "opponent sets cards without losing exact split": false,
+        "focus survives opponent response": false,
+        "send exact low indices at new version": false,
+        "successful action clears selection": false,
+        "deselect permits another choice": true,
+        "changed round clears selection": true,
+        "changed hand order clears selection": true,
+        "new own committed set clears selection": true,
+        "different seat clears selection": true,
+        "different room clears selection": true,
+        "finished clears selection": true,
+        "lost action clears selection": true,
+        "pending disables all card and action input": false,
+        "pending set shows exact submitted low pair": false,
+        "locked split still labelled": false,
+        "no player can change a committed pair": true,
+        "pause guards both card and set": false,
+        "resume restores choices empty": true,
+        "house way uses exact server suggestion only": true,
+        "failed house way pending reflects submitted split": false,
+        "retry is identical and locked hand rendered": false
+      },
+      "passed": 17,
+      "total": 34,
+      "syntheticDom": {
+        "samples": [
+          1,
+          1.1,
+          0.7,
+          0.9,
+          0.8,
+          0.9,
+          1.1,
+          0.9,
+          0.8,
+          0.9,
+          1.3,
+          1.3,
+          1,
+          1.1,
+          1,
+          1.3,
+          1,
+          0.9,
+          0.7,
+          1.2
+        ],
+        "heapBytes": 4851318
+      }
+    },
+    {
+      "game": "three-card",
+      "viewport": "desktop",
+      "css_pixels": [
+        1280,
+        720
+      ],
+      "checks": {
+        "hidden current dealer hand": true,
+        "both manual decisions possible even when bot suggests fold": true,
+        "practice chip unit explicit": false,
+        "last completed hand separated": false,
+        "completed result shows exact own and dealer cards, outcome and qualifying state": false,
+        "other players cards not rendered": true,
+        "no horizontal overflow": true,
+        "exact manual play still accepted": true,
+        "waiting actions unavailable": true,
+        "manual fold not restricted by recommendation": true,
+        "completed disables all action controls": true,
+        "finished hand reveals only reconciled dealer and own cards": false
+      },
+      "passed": 8,
+      "total": 12,
+      "syntheticDom": {
+        "samples": [
+          1.1,
+          0.7,
+          1.1,
+          1,
+          1.5,
+          2.5,
+          1.3,
+          1.2,
+          1.5,
+          1.2,
+          5.2,
+          1.4,
+          1.4,
+          1,
+          2.5,
+          3.5,
+          1.4,
+          1.2,
+          2,
+          1.4
+        ],
+        "heapBytes": 4527216
+      }
+    }
+  ]
+}
