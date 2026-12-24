@@ -18,17 +18,21 @@ with sync_playwright() as p:
         page.locator('#utility-select').select_option('iris')
         page.locator('#equipment-toggle').click()
         model_ids=page.locator('#equipment-catalog [data-preview]').evaluate_all("(nodes)=>nodes.map(n=>n.dataset.preview)")
-        assert len(model_ids)==48
-        checked=model_ids if label=='desktop' else ['iris','glyph','supply','cairn','wren','zephyr','silt','mosaic','deepwatch','spark','shieldkart','puffer','veil-vest','dune-mask','medsling','float','relay-tower','storybox','field-grid','shelter','lightbridge','triage']
+        assert len(model_ids)==56
+        checked=model_ids if label=='desktop' else ['iris','glyph','supply','cairn','wren','zephyr','silt','mosaic','deepwatch','spark','shieldkart','puffer','veil-vest','dune-mask','medsling','float','relay-tower','storybox','field-grid','shelter','lightbridge','triage','trace-gloves','sable-kit','bridge-guard','caretaker','roadrunner','tideway','breakwater','bluehaven']
         for id in checked:
             if os.getenv('THE_DON_MODEL_ID') not in (None,id):continue
+            if id in ['trace-gloves','sable-kit','bridge-guard','caretaker','roadrunner','tideway','breakwater','bluehaven']:
+                row=page.locator('[data-asset-id='+id+']')
+                assert row.get_attribute('data-readiness')=='concept'
+                assert row.locator('[data-equip],[data-vehicle]').count()==0
             page.locator('[data-preview='+id+']').click()
             preview=page.locator('#asset-preview')
             page.wait_for_function("id=>document.getElementById('asset-preview').dataset.modelId===id",arg=id,timeout=30000)
             assert page.locator('#preview-canvas canvas').count()==1
             high=int(preview.get_attribute('data-triangles'));high_draws=int(preview.get_attribute('data-draws'))
             assert high>0 and high_draws>0
-            if SCREENSHOTS and id in ['iris','glyph','supply','cairn','wren','zephyr','silt','mosaic','deepwatch','spark','shieldkart','puffer','veil-vest','dune-mask','medsling','float','relay-tower','storybox','field-grid','shelter','lightbridge','triage']:
+            if SCREENSHOTS and id in ['iris','glyph','supply','cairn','wren','zephyr','silt','mosaic','deepwatch','spark','shieldkart','puffer','veil-vest','dune-mask','medsling','float','relay-tower','storybox','field-grid','shelter','lightbridge','triage','trace-gloves','sable-kit','bridge-guard','caretaker','roadrunner','tideway','breakwater','bluehaven']:
                 Path(SCREENSHOTS).mkdir(parents=True,exist_ok=True)
                 page.locator('#asset-preview').screenshot(path=str(Path(SCREENSHOTS)/f'{label}-{id}.png'),timeout=30000)
             page.locator('#preview-turn').click()

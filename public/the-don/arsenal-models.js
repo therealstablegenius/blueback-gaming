@@ -9,10 +9,14 @@ const palettes={
  'veil-vest':[0x34495a,0x8fd6d2],'dune-mask':[0xb59e7c,0x83dbe5],medsling:[0x2f7070,0xb7edda],
  float:[0xf48b40,0xffe5a5],'relay-tower':[0x3a686b,0xb1e9d6],storybox:[0x485879,0x9ad8fa],
  'field-grid':[0x566976,0xf3bf72],shelter:[0x839c92,0xe6d79b],
- lightbridge:[0x596a74,0x8ce2ec],triage:[0xd9d9c9,0x73d4ab]
+ lightbridge:[0x596a74,0x8ce2ec],triage:[0xd9d9c9,0x73d4ab],
+ 'trace-gloves':[0x384854,0x9fe9d5],'sable-kit':[0x3c5168,0x9de7ff],
+ 'bridge-guard':[0x435d68,0x82e8ed],caretaker:[0xe0ddd2,0xf2b36d],
+ roadrunner:[0x9b8061,0x94dbbe],tideway:[0x648b91,0xe4b877],
+ breakwater:[0x546b82,0xa6dddf],bluehaven:[0x527e88,0xf5c475]
 };
 export const MODEL_IDS=Object.freeze(Object.keys(palettes));
-const vehicleIds=new Set(['cairn','wren','zephyr','silt','mosaic']);
+const vehicleIds=new Set(['cairn','wren','zephyr','silt','mosaic','roadrunner','tideway','breakwater','bluehaven']);
 const std=(color,roughness,metalness,extra={})=>new T.MeshStandardMaterial({color,roughness,metalness,...extra});
 const mesh=(g,geometry,material,x=0,y=0,z=0,rx=0,ry=0,rz=0)=>{
   const m=new T.Mesh(geometry,material);m.position.set(x,y,z);m.rotation.set(rx,ry,rz);g.add(m);return m
@@ -214,6 +218,57 @@ function utility(id,high,m){
    if(high){ring(marker,edge,.24,.026,16);
      for(const x of [-.62,.62]){b(g,glass,.055,.30,.55,x,.76,-.13);b(g,edge,.052,.045,.61,x,.54,-.13);}
      b(g,light,.38,.055,.04,0,.32,.71);b(g,edge,.59,.08,.05,0,.18,-.65);}
+ }else if(id==='trace-gloves'){
+   // Pair of chunky, original inspection mitts: decorative status panels,
+   // simplified fingers and a soft-looking cuff. Not protective specifications.
+   for(const sign of [-1,1]){
+     const glove=new T.Group();glove.position.set(sign*.36,.06,0);glove.scale.x=sign;g.add(glove);
+     const silhouette=[[-.22,0],[.22,0],[.25,.38],[.32,.51],[.26,.63],[.15,.53],[.14,.88],[.06,.98],[-.07,.95],[-.22,.74],[-.26,.36]];
+     plate(glove,shell,silhouette,.25);
+     b(glove,dark,.44,.18,.31,0,.12);
+     plate(glove,edge,[[-.19,.28],[.18,.28],[.17,.54],[0,.67],[-.18,.58]],.045,0,0,.14);
+     b(glove,light,.19,.06,.04,0,.44,.17);
+     if(high){for(const x of [-.12,0,.12])b(glove,dark,.045,.12,.07,x,.76,.14);
+       b(glove,edge,.32,.035,.055,0,.17,.17);}
+   }
+ }else if(id==='sable-kit'){
+   // Abstract synthetic-machine support pack, with a large illuminated token;
+   // no real weapon geometry, internal mechanisms or performance data.
+   plate(g,shell,[[-.42,.11],[-.55,.28],[-.51,.8],[-.33,1.05],[.33,1.05],[.51,.8],[.55,.28],[.42,.11]],.5);
+   b(g,dark,.76,.1,.56,0,.16);
+   b(g,dark,.76,.12,.55,0,1.02);
+   b(g,edge,.83,.38,.08,0,.58,.28);
+   c(g,light,.155,.155,.07,high?16:8,0,.6,.34,Math.PI/2);
+   for(const x of [-.48,.48])b(g,dark,.12,.43,.37,x,.61);
+   if(high){for(const x of [-.29,.29])b(g,light,.08,.21,.045,x,.62,.33);
+     ring(g,edge,.22,.026,16,0,.6,.345,0);b(g,edge,.31,.09,.19,0,1.11);}
+ }else if(id==='bridge-guard'){
+   // Oversized escort prop with a luminous fictional field motif.
+   // Purely cosmetic shield silhouette; no ballistic or material specification.
+   const outline=[[-.52,.17],[-.67,.47],[-.61,1.23],[-.35,1.47],[.35,1.47],[.61,1.23],[.67,.47],[.52,.17],[0,.02]];
+   plate(g,dark,outline,.16);
+   plate(g,shell,outline.map(([x,y])=>[x*.9,.07+y*.91]),.18,0,0,.1);
+   plate(g,glass,[[-.4,.91],[-.27,1.26],[.27,1.26],[.4,.91],[0,.74]],.055,0,0,.23);
+   b(g,light,.07,.49,.045,0,.49,.22);
+   for(const x of [-.24,.24])b(g,edge,.1,.52,.14,x,.63,-.15,0,0,x*.4);
+   if(high){for(const x of [-.48,.48])for(const y of [.45,1.04])b(g,light,.065,.18,.04,x,y,.22);
+     b(g,edge,.38,.045,.04,0,1.33,.22);}
+ }else if(id==='caretaker'){
+   // White/orange relief pack with soft straps, pouches and an animated
+   // decorative wayfinding marker. Not medical equipment or instructions.
+   plate(g,shell,[[-.44,.13],[-.5,.38],[-.5,1.02],[-.35,1.18],[.35,1.18],[.5,1.02],[.5,.38],[.44,.13]],.58);
+   b(g,dark,.76,.12,.63,0,.19);
+   b(g,edge,.79,.42,.14,0,.55,.34);
+   b(g,light,.34,.075,.045,0,.87,.32);
+   for(const x of [-.29,.29]){
+     b(g,dark,.115,.75,.1,x,.68,-.35,0,0,-x*.3);
+     b(g,edge,.18,.32,.47,x*1.8,.44);
+   }
+   const marker=new T.Group();marker.position.set(0,1.27,0);g.add(marker);g.userData.caretakerMarker=marker;
+   mesh(marker,new T.OctahedronGeometry(.12,0),light);
+   if(high){ring(marker,edge,.19,.022,12);
+     for(const x of [-.21,.21])b(g,dark,.24,.13,.055,x,.42,.42);
+     b(g,edge,.37,.07,.2,0,1.2);}
  }else if(id==='lifeline'){
    c(g,dark,.28,.43,.2,6,0,.13);c(g,shell,.22,.27,.54,n,0,.5);c(g,light,.26,.26,.28,n,0,.88);
    c(g,edge,.15,.29,.11,n,0,1.075);
@@ -239,6 +294,62 @@ function vehicle(id,high,m){
    shape(g,edge,[[-2.3,1.4],[-.45,-1.1],[.45,-1.1],[2.3,1.4],[.45,1.0],[-.45,1.0]],.12,0,.62);
    b(g,glass,.48,.22,.82,0,.84,.6);for(const x of [-.38,.38])b(g,shell,.13,.64,.7,x,1.02,-1.2,0,0,x*.3);
    b(g,light,.45,.075,.1,0,.5,-1.95);if(high){b(g,dark,.16,.05,1.5,0,.26,.43);for(const x of [-1.5,1.5])b(g,light,.14,.06,.1,x,.71,-.65)}
+ }else if(id==='roadrunner'){
+   // Fictional open observation rover with a deliberately stylized frame.
+   b(g,dark,1.55,.25,2.5,0,.52);
+   shape(g,shell,[[-.68,-1.18],[.68,-1.18],[.58,.82],[.35,1.28],[-.35,1.28],[-.58,.82]],.36,0,.73);
+   b(g,glass,.91,.32,.1,0,1.22,.35,Math.PI*.12);
+   b(g,dark,.76,.45,.56,0,1.0,-.2);
+   for(const x of [-.62,.62])b(g,edge,.09,.78,.09,x,1.25,-.44,0,0,-x*.2);
+   b(g,edge,1.36,.09,.1,0,1.66,-.44);
+   for(const x of [-.82,.82])for(const z of [-.77,.77]){
+     c(g,dark,.39,.39,.28,n,x,.39,z,0,0,Math.PI/2);
+     if(high)c(g,edge,.19,.19,.30,n,x,.39,z,0,0,Math.PI/2);
+   }
+   b(g,light,.66,.07,.075,0,.91,1.18);
+   if(high){b(g,edge,1.12,.08,.1,0,.61,-1.27);b(g,shell,.61,.12,.44,0,1.42,-.81);}
+ }else if(id==='tideway'){
+   // Fictional amphibious transport concept, inspect-only (not a simulator).
+   shape(g,dark,[[0,-1.9],[.95,-1.48],[1.04,.9],[.68,1.72],[-.68,1.72],[-1.04,.9],[-.95,-1.48]],.5,0,.46);
+   shape(g,shell,[[0,-1.72],[.83,-1.31],[.94,.85],[.6,1.58],[-.6,1.58],[-.94,.85],[-.83,-1.31]],.47,0,.93);
+   b(g,shell,1.38,.61,1.69,0,1.48,-.15);
+   b(g,glass,1.13,.33,.075,0,1.61,.74,Math.PI*.12);
+   b(g,edge,1.48,.11,1.8,0,1.83,-.15);
+   for(const x of [-1.02,1.02]){
+     b(g,dark,.25,.38,2.34,x,.49,-.02);
+     b(g,light,.055,.11,1.08,x*1.06,1.05,-.3);
+     if(high)for(const z of [-.76,.32])b(g,edge,.15,.15,.35,x,.77,z);
+   }
+   if(high){b(g,edge,.85,.07,.48,0,1.93,-.52);b(g,light,.39,.045,.11,0,1.12,1.61);}
+ }else if(id==='breakwater'){
+   // Wide-deck fictional harbor relief ship. This silhouette is not a
+   // ship plan; lamps and shapes are original environmental game art.
+   shape(g,shell,[[0,-2.54],[1.14,-1.65],[1.22,1.75],[.84,2.18],[-.84,2.18],[-1.22,1.75],[-1.14,-1.65]],.72,0,.43);
+   b(g,edge,2.11,.13,3.72,0,.87,.03);
+   b(g,dark,1.86,.07,2.03,0,.99,-.69);
+   b(g,shell,1.64,.68,1.09,0,1.24,1.13);
+   b(g,glass,1.42,.23,.08,0,1.48,.54);
+   b(g,edge,1.78,.085,1.17,0,1.63,1.13);
+   for(const x of [-.94,.94])b(g,light,.085,.06,1.91,x,1.01,-.65);
+   for(const x of [-.5,.5])b(g,shell,.64,.36,.7,x,1.17,-.62);
+   if(high){for(const x of [-.99,.99])for(const z of [-1.39,.3,1.45])b(g,edge,.065,.27,.065,x,1.12,z);
+     b(g,dark,.23,.2,.31,0,1.8,1.12);b(g,light,.28,.06,.32,0,1.93,1.12);}
+ }else if(id==='bluehaven'){
+   // Original offshore relief vessel with open cargo deck and animated
+   // visual survey pennant. No working industrial equipment is depicted.
+   shape(g,shell,[[0,-2.29],[.91,-1.56],[1.0,1.73],[.64,2.01],[-.64,2.01],[-1,1.73],[-.91,-1.56]],.66,0,.41);
+   b(g,edge,1.72,.11,3.39,0,.8,.13);
+   b(g,dark,1.43,.075,1.81,0,.91,-.71);
+   b(g,shell,1.34,.83,1.13,0,1.29,1.05);
+   b(g,glass,1.17,.27,.08,0,1.57,.46);
+   b(g,edge,1.49,.12,1.22,0,1.75,1.05);
+   for(const x of [-.52,.52])b(g,shell,.43,.38,.82,x,1.14,-.95);
+   b(g,light,1.42,.075,.09,0,.92,-1.62);
+   c(g,edge,.045,.075,.49,high?12:6,0,2.05,1.06);
+   const flag=new T.Group();flag.position.set(0,2.32,1.06);g.add(flag);g.userData.havenFlag=flag;
+   plate(flag,light,[[0,0],[.35,.08],[0,.18]],.045);
+   if(high){for(const x of [-.81,.81])for(const z of [-1.39,-.15,1.47])b(g,edge,.065,.21,.065,x,1.02,z);
+     b(g,dark,.39,.08,.57,0,1.85,1.05);}
  }else if(id==='silt'){
    shape(g,shell,[[0,-2.1],[.92,-.83],[.94,1.7],[-.94,1.7],[-.92,-.83]],.67,0,.42);
    b(g,dark,1.30,.17,2.65,0,.79,-.05);b(g,shell,1.10,.6,.94,0,1.03,.25);b(g,glass,1.0,.32,.08,0,1.26,.76);
@@ -250,7 +361,7 @@ function vehicle(id,high,m){
 export function createAssetModel(id){
  if(!MODEL_IDS.includes(id))return null;
  const [base,accent]=palettes[id];
- const soft=['veil-vest','medsling','float','shelter'].includes(id);
+ const soft=['veil-vest','medsling','float','shelter','trace-gloves','caretaker'].includes(id);
  const materials={shell:std(base,soft?.76:.48,soft?.08:.46),dark:std(0x202a2d,.81,.15),edge:std(0xadb8b9,.35,.75),light:std(accent,.37,.24,{emissive:accent,emissiveIntensity:.65}),glass:std(0x426975,.18,.35)};
  const lod=new T.LOD(),build=high=>(vehicleIds.has(id)?vehicle:utility)(id,high,materials);
  const near=build(true),far=build(false);lod.addLevel(near,0);lod.addLevel(far,vehicleIds.has(id)?70:58,.15);
@@ -260,6 +371,8 @@ export function animateAsset(model,time){
  if(!model)return;
  for(const level of [model.userData.near,model.userData.far]){
    if(level.userData.rotor)level.userData.rotor.rotation.y=time*7;
+   if(level.userData.caretakerMarker)level.userData.caretakerMarker.rotation.y=time*1.25;
+   if(level.userData.havenFlag)level.userData.havenFlag.rotation.y=time*1.1;
    if(level.userData.glyphDial)level.userData.glyphDial.rotation.y=time*1.8;
    if(level.userData.floatBeacon){level.userData.floatBeacon.position.y=.5+.035*Math.sin(time*3);level.userData.floatBeacon.rotation.y=time*1.2;}
    if(level.userData.relayCrown)level.userData.relayCrown.rotation.y=time*1.4;

@@ -10,9 +10,9 @@ const hook=registerHooks({resolve(specifier,context,nextResolve){
 const {MODEL_IDS,createAssetModel,animateAsset,disposeAsset,modelTriangleBudget,setAssetLOD}=await import('../public/the-don/arsenal-models.js');
 hook.deregister();
 const {Box3,Vector3,Sphere,PerspectiveCamera}=existsSync(deployed)?await import(deployed.href):await import('three');
-import {UTILITY} from '../public/the-don/arsenal.js';
+import {UTILITY,ARSENAL,itemFor,catalogCanInspect} from '../public/the-don/arsenal.js';
 test('original PBR models have near/far geometry with finite vertex data and lower far-level triangle budgets',()=>{
- assert.equal(MODEL_IDS.length,24);
+ assert.equal(MODEL_IDS.length,32);
  for(const a of UTILITY)assert.ok(MODEL_IDS.includes(a.id));
  for(const id of MODEL_IDS){
    const m=createAssetModel(id),counts=modelTriangleBudget(m);
@@ -98,10 +98,10 @@ test('story, energy, shelter, traversal and relief concepts use bounded PBR geom
  }
 });
 
-test('five concept models fit the current locker camera through all eight turns in either detail tier',()=>{
+test('thirteen concept models fit the current locker camera through all eight turns in either detail tier',()=>{
  // CPU projection using the existing static turntable's dimensions/camera.
  // This does not certify real WebGL rendering, shading, or responsive layout.
- for(const id of ['storybox','field-grid','shelter','lightbridge','triage']){
+ for(const id of ['storybox','field-grid','shelter','lightbridge','triage','trace-gloves','sable-kit','bridge-guard','caretaker','roadrunner','tideway','breakwater','bluehaven']){
   const model=createAssetModel(id),bounds=new Box3().setFromObject(model);
   const center=bounds.getCenter(new Vector3()),radius=Math.max(.5,bounds.getBoundingSphere(new Sphere()).radius);
   const camera=new PerspectiveCamera(40,320/190,.01,Math.max(100,radius*20));
@@ -120,6 +120,48 @@ test('five concept models fit the current locker camera through all eight turns 
     }
    });
    assert.ok(vertices>0,id);
+  }
+  disposeAsset(model);
+ }
+});
+
+test('remaining eight equipment concepts complete the model registry without adding playable or equippable items',()=>{
+ const expected={
+  'trace-gloves':[256,16,160,8],'sable-kit':[380,11,120,7],
+  'bridge-guard':[176,11,116,6],caretaker:[300,13,120,9],
+  roadrunner:[576,18,232,12],tideway:[204,15,132,9],
+  breakwater:[228,18,132,10],bluehaven:[260,18,152,11]
+ };
+ assert.equal(ARSENAL.filter(a=>a.ready==='concept').length,18);
+ assert.equal(ARSENAL.filter(a=>a.ready==='concept'&&!catalogCanInspect(a,MODEL_IDS)).length,0);
+ assert.equal(UTILITY.length,9);
+ for(const [id,counts] of Object.entries(expected)){
+  const item=itemFor(id);
+  assert.equal(item.ready,'concept',id);
+  assert.equal(item.charges,undefined,id);
+  assert.equal(item.effect,undefined,id);
+  const model=createAssetModel(id),{near,far}=modelTriangleBudget(model);
+  assert.deepEqual([near.triangles,near.meshes,far.triangles,far.meshes],counts,id);
+  assert.ok(near.triangles<=600&&near.meshes<=18,id);
+  assert.ok(far.triangles<near.triangles&&far.meshes<near.meshes,id);
+  for(const level of [model.userData.near,model.userData.far]){
+   level.traverse(o=>{
+    if(!o.isMesh)return;
+    o.geometry.computeBoundingBox();assert.ok(!o.geometry.boundingBox.isEmpty(),id);
+    for(const attr of ['position','normal'])assert.ok(o.geometry.attributes[attr].array.every(Number.isFinite),id);
+    assert.ok(o.material.isMeshStandardMaterial,id);
+    for(const value of [o.material.roughness,o.material.metalness])assert.ok(value>=0&&value<=1,id);
+   });
+  }
+  for(const time of [0,.4,1.9,3.2]){
+   animateAsset(model,time);
+   const key=id==='caretaker'?'caretakerMarker':id==='bluehaven'?'havenFlag':null;
+   if(key){
+    const a=model.userData.near.userData[key],b=model.userData.far.userData[key];
+    assert.deepEqual(a.position.toArray(),b.position.toArray(),id);
+    assert.deepEqual(a.rotation.toArray(),b.rotation.toArray(),id);
+    assert.equal(a.rotation.y,time*(id==='caretaker'?1.25:1.1),id);
+   }
   }
   disposeAsset(model);
  }
