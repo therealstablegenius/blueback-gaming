@@ -30,3 +30,5 @@
 #preview-canvas{background:#263637;display:grid;place-items:center}
 #preview-canvas canvas{display:block;width:min(320px,100%);height:auto}
 #preview-stats{font-size:.75rem;color:var(--muted)}
+
+.mobility-link{border:1px solid #80b8ab;background:#203a3b;color:#bbf3db;padding:11px 14px;min-height:44px;border-radius:4px;text-decoration:none;font-weight:700;display:inline-flex;align-items:center}
