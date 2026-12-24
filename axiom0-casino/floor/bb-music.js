@@ -9,7 +9,7 @@ const YT = 'https://www.youtube-nocookie.com';
 
 /** Howard's upcoming artist spotlights. Names and suggested titles were supplied by Howard. References are not airplay sources. */
 export const FEATURED_ARTIST_LINKS = Object.freeze([
-    { key: "sole", name: "Solé", region: 'Kansas City, MO', suggestedTitles: Object.freeze(["4, 5, 6","Who Dat"]), trackStatus: 'awaiting-authorized-audio' },
+  { key: "sole", name: "Solé", region: 'Kansas City, MO', suggestedTitles: Object.freeze(["4, 5, 6","Who Dat"]), trackStatus: 'awaiting-authorized-audio' },
   { key: "shayLyriq", name: "Shay Lyriq", region: 'Kansas City, MO', suggestedTitles: Object.freeze(["Out South"]), trackStatus: 'awaiting-authorized-audio' },
   { key: "sleazyWorldSkyy", name: "SleazyWorld Skyy", region: 'Kansas City, MO', suggestedTitles: Object.freeze(["Switch Princess (EP)"]), trackStatus: 'awaiting-authorized-audio' },
   { key: "sundae", name: "Sundae", region: 'Kansas City, MO', trackStatus: 'awaiting-authorized-audio' },
@@ -19,6 +19,15 @@ export const FEATURED_ARTIST_LINKS = Object.freeze([
   { key: "mzCertified", name: "Mz Certified", region: 'Kansas City, MO', trackStatus: 'awaiting-authorized-audio' },
   { key: "sleazyworldStormyy", name: "Sleazyworld Stormyy", region: 'Kansas City, MO', trackStatus: 'awaiting-authorized-audio' },
   { key: "yungChawn", name: "Yung Chawn", region: 'Kansas City, MO', trackStatus: 'awaiting-authorized-audio' },
+  { key: "chingy", name: "Chingy", region: 'St. Louis, MO', suggestedTitles: Object.freeze(["Right Thurr","Holidae In","One Call Away"]), trackStatus: 'awaiting-authorized-audio' },
+  { key: "smino", name: "Smino", region: 'St. Louis, MO', suggestedTitles: Object.freeze(["blkswn (album)"]), trackStatus: 'awaiting-authorized-audio' },
+  { key: "huey", name: "Huey", region: 'St. Louis, MO', suggestedTitles: Object.freeze(["Pop, Lock & Drop It","Notebook Paper (album)"]), trackStatus: 'awaiting-authorized-audio' },
+  { key: "murphyLee", name: "Murphy Lee", region: 'St. Louis, MO', suggestedTitles: Object.freeze(["Shake Ya Tailfeather","Wat Da Hook Gon Be"]), trackStatus: 'awaiting-authorized-audio' },
+  { key: "sylkSmoov", name: "Sylk Smoov", region: 'St. Louis, MO', suggestedTitles: Object.freeze(["Trick Wit a Good Rap"]), trackStatus: 'awaiting-authorized-audio' },
+  { key: "tiffanyFoxx", name: "Tiffany Foxx", region: 'St. Louis, MO', suggestedTitles: Object.freeze(["Welcome to tha Chuuch (compilation)","King Foxx (mixtape)"]), trackStatus: 'awaiting-authorized-audio' },
+  { key: "jKwon", name: "J-Kwon", region: 'St. Louis, MO', suggestedTitles: Object.freeze(["Tipsy"]), trackStatus: 'awaiting-authorized-audio' },
+  { key: "stLunatics", name: "St. Lunatics", region: 'St. Louis, MO', suggestedTitles: Object.freeze(["Free City (album)"]), trackStatus: 'awaiting-authorized-audio' },
+  { key: "jibbs", name: "Jibbs", region: 'St. Louis, MO', suggestedTitles: Object.freeze(["Chain Hang Low"]), trackStatus: 'awaiting-authorized-audio' },
   { key: 'robloDastar', name: 'Roblo Dastar', url: 'https://youtu.be/MBeSTAKVa0Q', trackStatus: 'awaiting-authorized-audio' },
 ].map(Object.freeze));
 
