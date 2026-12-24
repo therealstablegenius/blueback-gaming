@@ -56,7 +56,7 @@ void main() {
     dome, uniforms: u,
     /** After the weather or the hour changes. */
     light(isNight, state) {
-      night = isNight; dome.visible = !night; const L = state.look, S = street.uniforms, k = u.uCover.value = cloudCover(state.kind, state.weather, forced), d = ramp(0.2, 0.75, state.daylight), snow = state.ground?.cover || 0;
+      night = isNight; dome.visible = !night; const L = state.look, S = street.uniforms, k = u.uCover.value = cloudCover(state.kind, state.weather, forced), d = ramp(0.05, 0.65, state.daylight), snow = state.ground?.cover || 0;
       // the sky's own shades, before the hour dims them
       u.uTop.value.setRGB(0.085, 0.235, 0.58).lerp(grey.setRGB(0.40, 0.45, 0.52), k * 0.9); u.uLit.value.setRGB(0.98, 0.97, 0.94).lerp(grey.setRGB(0.66, 0.70, 0.75), k); u.uDim.value.setRGB(0.56, 0.62, 0.71).lerp(grey.setRGB(0.36, 0.40, 0.46), k);
       u.uMist.value = 1 - ramp(150, 450, L.fogFar); sun.shadow.intensity = 1 - 0.6 * k; // thick air hides the clouds near the rooftops; cloud softens a shadow
