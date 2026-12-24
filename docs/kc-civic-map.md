@@ -1,6 +1,6 @@
 # Kansas City 3D civic map and travel tools
 
-Latest candidate: Dec 24, 2026 — 45 static resource destinations and 14 district map stops. See the dated latest pass below; prior counts and release notes are preserved as historical evidence.
+Latest candidate: Dec 24, 2026 — 54 static resource destinations and 15 district map stops. See the dated latest pass below; prior counts and release notes are preserved as historical evidence.
 
 This batch adds a **City services & maps** dialog in the 3D game (or `/kc-3d?tab=civic`), a twelve-stop Third District map tour, and a direct Paraglider control. It preserves the existing city grid, GPS transform, street/terrain geometry, existing history tour and travel simulation. The external agency links are a public reference directory; Blueback is not an agency portal and neither reads account data nor submits requests. Locations are simulated game coordinates, not device geolocation.
 
@@ -76,3 +76,19 @@ The exact inspected base plus civic-only patch passed the focused civic/NASA che
 The first root run had two worker failures under memory pressure; reduced test-runner concurrency via CPU affinity allowed independent and complete tests to execute. A subsequent unchanged traffic-light randomized test failed once, then passed in the full unmodified retry. The first browser audio attempt recorded zero peak at pad 6; a complete unmodified retry with four CPU cores passed all 16 pads, mute, narration, TV, three mobile door sizes, and 3D audio/promo/hallway exit checks. No test assertion, audio code, odds, settlement verification or player data changed. Browser signals do not establish physical speaker playback. All release checks were in disposable local previews; production checks were read-only.
 
 The nested casino core passed 51/51 and the isolated settlement demonstration accepted the untouched export and refused its tampered payout. No payment or settlement was sent to a real account.
+
+## Dec 24 early morning — focused civic directory and public map stop
+
+This scoped candidate uses main `16d38a85a35dce140cd49959481ebca6284c40d7`. The live KC3D catalog, tour and menu matched current source bytes; `/health` returned DEMO_ONLY and `/build.json` named that commit. Nine additional destinations (five city/regional, one Missouri, three federal) returned HTTP 200 on bounded read-only probes: Gregg/Klice, Mary Williams-Neal, 9th & Van Brunt, RideKC Freedom, MARC aging/adult services, Missouri TEL-LINK, HUD housing counseling, HUD Find Shelter, FEMA disaster recovery center locator. All are static external public pages; no case records, shelter inventory, real-time availability or participant locations imported. See [publisher/date/coverage/terms evidence](civic-map/sources/civic-reference-v6.json).
+
+Gregg/Klice Community Center's official public address matches OSM way 169670923; adjacent E 17th Terrace is OSM way 18522280. The nearby published OSM road vertex is 2.62 m from the same-named current KC3D Census centerline; the stop uses the projected existing game centerline and lies inside the mapped district boundary and current 44/68 tile. The new stop is a nearby approximate map stop, not an entrance, route or parking guarantee. ODbL source geometry and attribution are retained, with attribution visible when selecting the stop. No unrelated tile address/building data retained. The Van Brunt address-area road point is outside the existing simplified district boundary and the Census ZIP disagrees; Mary Williams-Neal lacks corroborated geometry. Both remain links only, not counted as tour stops.
+
+Candidate total: 54 directory destinations (29 city/regional, 10 Missouri, 15 federal); 15 district map stops. Game road geometry, GPS, camera and payment logic are unchanged.
+
+### Dec 24 candidate verification and release coordination
+
+The focused civic/NASA suite passed 10/10; the full root suite passed 295/295 plus 22 mock Peer Pay adapter checks, release 171/171, SaaS 5/5, full build and audio browser checks (including mute/first tap and Studio pads). A first release invocation lacked prebuilt Three.js; a fresh preliminary build followed by the full ordered gates passed. The first Node visual launch lacked local Playwright; the existing local runtime was linked for a clean retry, not added to the application. The desktop and touch layouts passed the local civic smoke, with simulated position, radar success and failure fixtures, search, paraglider and the actual new stop's local travel/attribution. No production gameplay, device playback, real weather observation or real transaction was asserted.
+
+Main advanced independently during verification to `1a47e06d282294c09cc7f69caa08b0d83888c89d` (two graphics engine commits; Cloudflare and Azure workflows active). Do not release this candidate to main until reconciled against the latest completed release and the sequential gates are repeated. No production map boundary expansion or publication of this candidate has occurred.
+
+A second desktop and mobile smoke also waited for local terrain at the actual Gregg/Klice destination and exposed the attribution link. Visual review identified a pre-existing floating radio overlay covering part of the mobile Third District panel when both are open. The route controls operated during the disposable test, but this occlusion needs a scoped mobile stacking/layout correction and fresh verification before production promotion. The local road/terrain fixtures are not a photorealistic recreation of the facility.
