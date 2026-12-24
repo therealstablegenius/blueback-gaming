@@ -1,10 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {ARSENAL,UTILITY,itemFor,readLoadout,writeLoadout,utilityStatus,useUtility,utilityGuide} from '../public/the-don/arsenal.js';
+import {ARSENAL,UTILITY,itemFor,readLoadout,writeLoadout,utilityStatus,useUtility,utilityGuide,vehicleOperationHref} from '../public/the-don/arsenal.js';
+import {FLEET} from '../public/the-don/mobility-core.js';
 import {EPISODES} from '../public/the-don/campaign.js';
 import {createRun,step,triggerShield,START,EXIT} from '../public/the-don/game-core.js';
 test('catalog covers all twelve domains; identities unique, playable utilities have bounded charges and cooldowns',()=>{
-  assert.equal(ARSENAL.length,42);
+  assert.equal(ARSENAL.length,58);
   assert.equal(new Set(ARSENAL.map(a=>a.id)).size,ARSENAL.length);
   for(const domain of ['Infantry','Protection','Reconnaissance','Espionage','Communications','Medical','Rescue','Land','Air','Sea','Engineering','Logistics'])assert.ok(ARSENAL.some(a=>a.domain===domain),domain);
   assert.equal(UTILITY.length,9);
@@ -106,4 +107,27 @@ test('Supply Loom rejects distant or non-playing deliveries, supports either ord
  s.status='paused';const frozen=utilityStatus(s);step(s,.08);assert.deepEqual(utilityStatus(s),frozen);
  s.status='playing';s.time=10;Object.assign(s.player,START);assert.ok(useUtility(s).ok);assert.deepEqual(s.inventory.deliveries,['evacuation','staging']);
  assert.equal(utilityStatus(createRun(EPISODES[6],'ally','runner','supply')).supply.delivered,0);
+});
+
+test('catalog is a one-to-one projection of all playable fleet IDs and preserves episode and role',()=>{
+ const linked=ARSENAL.filter(item=>item.ready==='vehicle');
+ assert.equal(linked.length,FLEET.length);
+ assert.deepEqual(new Set(linked.map(item=>item.id)),new Set(FLEET.map(c=>c.id)));
+ for(const craft of FLEET){
+  assert.equal(itemFor(craft.id).name,craft.name);
+  assert.ok(itemFor(craft.id).description);
+  for(const ep of EPISODES)for(const role of ['don','ally']){
+   const u=new URL(vehicleOperationHref(craft.id,role,ep.id),'https://example.invalid/the-don/index.html');
+   assert.equal(u.pathname,'/the-don/mobility.html');
+   assert.equal(u.searchParams.get('vehicle'),craft.id);
+   assert.equal(u.searchParams.get('role'),role);
+   assert.equal(u.searchParams.get('episode'),String(ep.id));
+  }
+ }
+ assert.equal(vehicleOperationHref('not-a-vehicle','don',3),null);
+ assert.equal(vehicleOperationHref('field-grid','ally',2),null);
+ for(const ep of [0,10,null,NaN,2.5,'bad']){
+  assert.equal(vehicleOperationHref('deepwatch','invalid',ep),'./mobility.html?vehicle=deepwatch&role=ally&episode=1');
+ }
+ assert.equal(ARSENAL.filter(item=>item.ready==='concept').length,18);
 });

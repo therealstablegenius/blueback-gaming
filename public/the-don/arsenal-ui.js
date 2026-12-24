@@ -1,12 +1,18 @@
 import {MODEL_IDS} from './arsenal-models.js';
-import {ARSENAL,UTILITY,itemFor,readLoadout,writeLoadout,utilityStatus,utilityGuide,useUtility} from './arsenal.js';
+import {ARSENAL,UTILITY,itemFor,readLoadout,writeLoadout,utilityStatus,utilityGuide,useUtility,vehicleOperationHref} from './arsenal.js';
 export function createArsenalUI({select,description,catalogToggle,catalog,status,guide,action,storage,onMessage,onPreview,onClosePreview,previewButton}) {
   const loadout=readLoadout(storage);
-  let role='ally';
+  let role='ally',episode=1;
   const labels={baseline:'Standard issue',utility:'Playable utility',concept:'Design concept only',vehicle:'Playable in vehicle operations'};
   for(const item of UTILITY){const option=document.createElement('option');option.value=item.id;option.textContent=item.name+' · '+item.domain;select.append(option)}
   const describe=()=>{const item=itemFor(select.value);description.textContent=item.description+' '+item.charges+' charges · '+item.cooldown+'s recharge.';};
   select.addEventListener('change',()=>{loadout[role]=select.value;writeLoadout(storage,loadout);onClosePreview();describe()});
+  const controls=document.createElement('div'),filterLabel=document.createElement('label'),filter=document.createElement('select');
+  controls.className='equipment-filter';filter.id='equipment-filter';filterLabel.htmlFor=filter.id;filterLabel.textContent='Show equipment';
+  for(const [value,label] of [['all','All'],['vehicle','Playable vehicles'],['utility','Playable utilities'],['baseline','Standard issue'],['concept','Concepts']]){
+    const opt=document.createElement('option');opt.value=value;opt.textContent=label;filter.append(opt);
+  }
+  controls.append(filterLabel,filter);catalog.append(controls);
   const categories=new Map();
   for(const item of ARSENAL){if(!categories.has(item.domain))categories.set(item.domain,[]);categories.get(item.domain).push(item)}
   for(const [domain,items] of categories){
@@ -18,19 +24,30 @@ export function createArsenalUI({select,description,catalogToggle,catalog,status
       row.append(name,tag,details);
       if(item.ready==='vehicle'){
         const link=document.createElement('a');link.textContent='Open vehicle operations';link.dataset.vehicle=item.id;
-        link.href='./mobility.html?vehicle='+encodeURIComponent(item.id)+'&role='+role;row.append(link);
+        link.href=vehicleOperationHref(item.id,role,episode);row.append(link);
       }
-      if(MODEL_IDS.includes(item.id)){
+      if(item.ready==='vehicle'||MODEL_IDS.includes(item.id)){
         if(item.ready==='concept')tag.textContent='3D prototype · not drivable';
-        const b=document.createElement('button');b.type='button';b.textContent=item.ready==='vehicle'?'Inspect design preview':'Inspect 3D model';b.dataset.preview=item.id;b.addEventListener('click',()=>onPreview(item.id));row.append(b);
+        const b=document.createElement('button');b.type='button';b.textContent=item.ready==='vehicle'?'Inspect vehicle model':'Inspect 3D model';b.dataset.preview=item.id;b.addEventListener('click',()=>onPreview(item.id));row.append(b);
       }list.append(row);
     }
     section.append(title,list);catalog.append(section);
   }
+  const applyFilter=()=>{
+    for(const section of catalog.querySelectorAll('section')){
+      let visible=false;
+      for(const row of section.querySelectorAll('[data-asset-id]')){
+        row.hidden=filter.value!=='all'&&row.dataset.readiness!==filter.value;
+        visible ||= !row.hidden;
+      }
+      section.hidden=!visible;
+    }
+  };
+  filter.addEventListener('change',()=>{onClosePreview();applyFilter();});
   catalogToggle.textContent='Equipment catalog ('+ARSENAL.length+')';
   catalogToggle.addEventListener('click',()=>{catalog.hidden=!catalog.hidden;catalogToggle.setAttribute('aria-expanded',String(!catalog.hidden))});
   previewButton.addEventListener('click',()=>onPreview(select.value));
-  const setRole=mode=>{onClosePreview();role=mode==='don'?'don':'ally';for(const link of catalog.querySelectorAll('[data-vehicle]'))link.href='./mobility.html?vehicle='+encodeURIComponent(link.dataset.vehicle)+'&role='+role;select.value=loadout[role];describe();catalog.hidden=true;catalogToggle.setAttribute('aria-expanded','false')};
+  const setRole=(mode,chapter=1)=>{onClosePreview();role=mode==='don'?'don':'ally';episode=chapter;for(const link of catalog.querySelectorAll('[data-vehicle]'))link.href=vehicleOperationHref(link.dataset.vehicle,role,episode);filter.value='all';applyFilter();select.value=loadout[role];describe();catalog.hidden=true;catalogToggle.setAttribute('aria-expanded','false')};
   function update(s){
     const u=utilityStatus(s);
     if(!u)return;

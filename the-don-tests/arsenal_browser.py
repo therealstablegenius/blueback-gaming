@@ -15,11 +15,11 @@ with sync_playwright() as p:
         assert page.locator('#episode-grid button').count()==9
         page.locator('#episode-grid button').first.click()
         page.locator('#equipment-toggle').click()
-        assert page.locator('#equipment-catalog [data-asset-id]').count()==42
+        assert page.locator('#equipment-catalog [data-asset-id]').count()==58
         assert page.locator('#equipment-catalog [data-readiness=utility]').count()==9
         assert page.locator('#equipment-catalog [data-readiness=concept]').count()==18
-        assert page.locator('#equipment-catalog [data-readiness=vehicle]').count()==13
-        assert page.locator('[data-vehicle=cairn]').get_attribute('href').endswith('vehicle=cairn&role='+role)
+        assert page.locator('#equipment-catalog [data-readiness=vehicle]').count()==29
+        assert page.locator('[data-vehicle=cairn]').get_attribute('href').endswith('vehicle=cairn&role='+role+'&episode=1')
         page.locator('#equipment-toggle').click()
         page.locator('#utility-select').select_option(utility)
         assert 'charges' in page.locator('#utility-description').inner_text()
@@ -47,7 +47,7 @@ with sync_playwright() as p:
         page.wait_for_function("document.body.dataset.ready==='true'",timeout=45000)
         page.locator('#continue').click()
         assert page.locator('#utility-select').input_value()==utility
-        print(json.dumps({'viewport':label,'role':role,'catalog':42,'utility':utility,'remaining_after_use':2,'pause_frozen':True,'persisted':True,'errors':errors}),flush=True)
+        print(json.dumps({'viewport':label,'role':role,'catalog':58,'utility':utility,'remaining_after_use':2,'pause_frozen':True,'persisted':True,'errors':errors}),flush=True)
         context.close()
     browser.close()
 

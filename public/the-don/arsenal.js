@@ -1,12 +1,13 @@
 // Blueback original fictional catalog. Quantities are game units, not field specifications.
 // Planned entries are explicitly non-playable; no models or operational data are downloaded.
-import {FLEET} from './mobility-core.js';
-const fleetIds=new Set(FLEET.map(c=>c.id));
+import {FLEET,reliefInfo} from './mobility-core.js';
+const fleetById=new Map(FLEET.map(c=>[c.id,c]));
+const fleetIds=new Set(fleetById.keys());
 const make = (id,name,domain,description,silhouette,ready='concept',extra={}) =>
   Object.freeze({id,name,domain,description,silhouette,ready:ready==='concept'&&fleetIds.has(id)?'vehicle':ready,origin:'Blueback original concept',...extra});
 const active=(id,name,domain,description,silhouette,charges,cooldown,effect)=>
   make(id,name,domain,description,silhouette,'utility',{charges,cooldown,effect});
-export const ARSENAL = Object.freeze([
+const baseCatalog = [
   make('lumen-pulse','Lumen Pulse','Infantry','Baseline fictional machine-disabling emitter.','cyan emitter','baseline'),
   make('aegis-field','Aegis Field','Protection','Baseline rechargeable personal field.','blue sphere','baseline'),
   active('iris','Iris Compass','Reconnaissance','Displays direction and distance to the nearest unresolved arena objective.','prismatic scanner',3,8,'scan'),
@@ -49,10 +50,50 @@ export const ARSENAL = Object.freeze([
   make('triage','Triage Arc','Medical','Mobile field aid station.','folding clinic shelter'),
   make('medsling','MedSling','Rescue','Recovery and evacuation stretcher.','soft cradle frame'),
   make('float','Float Petal','Rescue','Fictional water rescue float.','orange petal-shaped buoy')
-]);
+];
+// The hangar is the source of truth for craft identity. Catalog-only concepts
+// stay explicitly marked; previously unlisted playable craft are discovered
+// from the same fleet, rather than copying meshes or creating a second fleet.
+const craftDomain=Object.freeze({air:'Air',personal:'Air',surface:'Sea',ground:'Land',land:'Land',sub:'Sea'});
+const craftNotes=Object.freeze({
+ aster:['Fictional escort jet with a broad airframe for arcade formation courses.','broad swept-wing airframe'],
+ solstice:['Compact fictional delta jet for arcade formation courses.','compact delta-wing airframe'],
+ petal:['Personal open-deck wing flyer for sky checkpoint courses.','open wing frame'],
+ spark:['Personal flight bike for sky checkpoint courses.','compact bike frame'],
+ veil:['Personal glider for sky checkpoint courses.','wide glider wing'],
+ humming:['Personal fan board for sky checkpoint courses.','compact fan board'],
+ arc:['Enclosed personal flight pod for sky checkpoint courses.','halo pod'],
+ mistral:['Twin-lift personal flyer for sky checkpoint courses.','paired lift housings'],
+ lark:['Open-deck sky trike for sky checkpoint courses.','three-point frame'],
+ comet:['Personal jet sled for sky checkpoint courses.','low flight sled'],
+ lumen:['Personal ring flyer for sky checkpoint courses.','ring flight frame'],
+ drift:['Canopy flyer for sky checkpoint courses.','canopy frame'],
+ tideglide:['Fictional coastal hover course craft.','broad hover hull'],
+ dustkart:['Compact driver-station kart for the nine fictional cave sectors.','open cave kart'],
+ shieldkart:['Protected driver-station kart for the nine fictional cave sectors.','covered cave kart'],
+ deepwatch:['Fictional underwater survey craft with a separate rescue beacon action.','rounded survey submersible']
+});
+const catalogIds=new Set(baseCatalog.map(item=>item.id));
+const connected=baseCatalog.map(item=>{
+ const craft=fleetById.get(item.id);
+ if(!craft||item.ready!=='vehicle')return item;
+ // Retain theme/category but show the actual hangar name and available action.
+ return Object.freeze({...item,name:craft.name,
+  description:reliefInfo(craft.id)?.[1]??(craft.id==='cloudline'?'Fictional coalition cargo aircraft for arcade formation courses.':item.description)});
+});
+export const ARSENAL=Object.freeze([...connected,...FLEET.filter(c=>!catalogIds.has(c.id)).map(c=>{
+ const [description,silhouette]=craftNotes[c.id]??['Fictional playable vehicle for original checkpoint courses.',c.style];
+ return make(c.id,c.name,craftDomain[c.kind]??'Land',description,silhouette,'vehicle');
+})]);
 const byId = new Map(ARSENAL.map(item=>[item.id,item]));
 export const UTILITY = Object.freeze(ARSENAL.filter(item=>item.ready==='utility'));
 export const itemFor = id => byId.get(id);
+export function vehicleOperationHref(id,role,episode){
+ if(!fleetIds.has(id))return null;
+ const chapter=Number(episode);
+ const context=Number.isInteger(chapter)&&chapter>=1&&chapter<=9?chapter:1;
+ return './mobility.html?'+new URLSearchParams({vehicle:id,role:role==='don'?'don':'ally',episode:String(context)});
+}
 export const STORE_KEY = 'bb-the-don-loadout-v1';
 export const defaultUtility = mode => mode==='don'?'harbor':'mender';
 export function validUtility(id) { return byId.get(id)?.ready==='utility'; }

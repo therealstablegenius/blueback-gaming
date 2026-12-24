@@ -1,29 +1,28 @@
 // Lazy, static asset turntable. It does not start another animation loop.
 import * as T from '../casino-floor/three.module.js';
 import {itemFor} from './arsenal.js';
-import {createAssetModel,disposeAsset,animateAsset,setAssetLOD,modelTriangleBudget} from './arsenal-models.js';
+import {createDisplayModel} from './arsenal-display-model.js';
 export function createAssetPreview({panel,host,title,turn,quality,stats,close}){
   let renderer=null,scene=null,camera=null,model=null,angle=0,low=false;
   function render(){
     if(!model||!renderer)return;
-    model.rotation.y=angle;animateAsset(model,angle);
-    setAssetLOD(model,low);
+    model.pose(angle,low);
     renderer.render(scene,camera);
-    const b=modelTriangleBudget(model)[low?'far':'near'];
+    const b=model.budget(low);
     stats.textContent=(low?'Reduced':'Detailed')+' · '+b.triangles+' model triangles · '+renderer.info.render.calls+' rendered draws';
-    panel.dataset.modelId=model.userData.id;panel.dataset.triangles=String(renderer.info.render.triangles);
+    panel.dataset.modelId=model.id;panel.dataset.triangles=String(renderer.info.render.triangles);
     panel.dataset.draws=String(renderer.info.render.calls);panel.dataset.lod=low?'low':'high';
     quality.textContent=low?'Detailed model':'Reduced model';
   }
   function release(){
-    disposeAsset(model);model=null;
+    model?.dispose();model=null;
     if(renderer){renderer.dispose();renderer.forceContextLoss();renderer.domElement.remove();renderer=null;}
-    scene=null;camera=null;panel.hidden=true;delete panel.dataset.modelId;
+    scene=null;camera=null;panel.hidden=true;for(const key of ['modelId','triangles','draws','lod'])delete panel.dataset[key];
   }
   function show(id){
     release();
     try{
-      model=createAssetModel(id);if(!model)return;
+      model=createDisplayModel(id);if(!model)return;
       renderer=new T.WebGLRenderer({antialias:true,alpha:false,powerPreference:'low-power'});
       renderer.setPixelRatio(1);renderer.setSize(320,190,false);renderer.outputColorSpace=T.SRGBColorSpace;
       renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.4;
@@ -32,8 +31,8 @@ export function createAssetPreview({panel,host,title,turn,quality,stats,close}){
       const hemi=new T.HemisphereLight(0xdce8e8,0x7d7157,2.8);
       const sun=new T.DirectionalLight(0xffefd6,3.9);sun.position.set(6,9,7);
       const rim=new T.DirectionalLight(0x79d3ec,2.5);rim.position.set(-4,2,-5);
-      scene.add(hemi,sun,rim,model);
-      const bounds=new T.Box3().setFromObject(model),center=bounds.getCenter(new T.Vector3()),radius=Math.max(.5,bounds.getBoundingSphere(new T.Sphere()).radius);
+      scene.add(hemi,sun,rim,model.root);
+      const bounds=new T.Box3().setFromObject(model.root),center=bounds.getCenter(new T.Vector3()),radius=Math.max(.5,bounds.getBoundingSphere(new T.Sphere()).radius);
       camera=new T.PerspectiveCamera(40,320/190,.01,Math.max(100,radius*20));
       camera.position.copy(center).add(new T.Vector3(2.2,1.65,2.6).normalize().multiplyScalar(radius*3.5));camera.lookAt(center);
       angle=0;low=false;title.textContent=itemFor(id).name;host.append(renderer.domElement);panel.hidden=false;render();

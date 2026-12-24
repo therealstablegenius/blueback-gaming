@@ -5,7 +5,7 @@ import {ARSENAL,UTILITY} from '../public/the-don/arsenal.js';
 import {createVehicleLOD,animateVehicleLOD,setVehicleLOD} from '../public/the-don/mobility-render.js';
 const ids=['cairn','bastion','apricot','stoneback','mosaic','silt','puffer','albatross'];
 test('relief fleet work roles and catalog readiness agree; all 9 campaign cave sectors remain unchanged',()=>{
- assert.equal(ARSENAL.filter(a=>a.ready==='vehicle').length,13);
+ assert.equal(ARSENAL.filter(a=>a.ready==='vehicle').length,FLEET.length);
  assert.equal(UTILITY.length,9);
  const selectable=new Set(FLEET.map(c=>c.id));
  for(const a of ARSENAL.filter(a=>a.ready==='vehicle'))assert.ok(selectable.has(a.id),a.id);
