@@ -1,0 +1,257 @@
+[
+ {
+  "page": "causeway",
+  "steps": [],
+  "live": true,
+  "cls": "sx8 sx8-tr on tv",
+  "docked": false,
+  "box": [
+   4,
+   4,
+   214,
+   310
+  ],
+  "inView": true,
+  "switchInView": true,
+  "seen": true,
+  "flush": true,
+  "scenesChanged": [],
+  "hits": [],
+  "text": [
+   {
+    "text": "The Chroma Toxic Causeway",
+    "rect": [
+     37,
+     272,
+     292,
+     308
+    ]
+   }
+  ],
+  "ok": true
+ },
+ {
+  "page": "fleet",
+  "steps": [],
+  "live": true,
+  "cls": "sx8 sx8-tr on tv",
+  "docked": false,
+  "box": [
+   4,
+   444,
+   214,
+   750
+  ],
+  "inView": true,
+  "switchInView": true,
+  "seen": true,
+  "flush": true,
+  "scenesChanged": [],
+  "hits": [],
+  "text": [
+   {
+    "text": "Your water",
+    "rect": [
+     30,
+     691,
+     126,
+     713
+    ]
+   }
+  ],
+  "ok": true
+ },
+ {
+  "page": "gate70",
+  "steps": [],
+  "live": true,
+  "cls": "sx8 sx8-tr on tv band band-t",
+  "docked": true,
+  "box": [
+   0,
+   0,
+   390,
+   209
+  ],
+  "inView": true,
+  "switchInView": true,
+  "seen": true,
+  "flush": true,
+  "scenesChanged": [],
+  "hits": [],
+  "text": [],
+  "ok": true
+ },
+ {
+  "page": "heist",
+  "steps": [],
+  "live": true,
+  "cls": "sx8 sx8-tr on tv band band-t",
+  "docked": true,
+  "box": [
+   0,
+   0,
+   390,
+   209
+  ],
+  "inView": true,
+  "switchInView": true,
+  "seen": true,
+  "flush": true,
+  "scenesChanged": [],
+  "hits": [],
+  "text": [],
+  "ok": true
+ },
+ {
+  "page": "i70",
+  "steps": [],
+  "live": true,
+  "cls": "sx8 sx8-tr on tv band band-t",
+  "docked": true,
+  "box": [
+   0,
+   0,
+   390,
+   209
+  ],
+  "inView": true,
+  "switchInView": true,
+  "seen": true,
+  "flush": true,
+  "scenesChanged": [],
+  "hits": [],
+  "text": [],
+  "ok": true
+ },
+ {
+  "page": "killa-city",
+  "steps": [
+   "/^\\s*settings/i"
+  ],
+  "live": true,
+  "cls": "sx8 sx8-tr on tv band band-t",
+  "docked": true,
+  "box": [
+   0,
+   0,
+   390,
+   209
+  ],
+  "inView": true,
+  "switchInView": true,
+  "seen": true,
+  "flush": true,
+  "scenesChanged": [],
+  "hits": [],
+  "text": [],
+  "ok": true
+ },
+ {
+  "page": "paseo",
+  "steps": [],
+  "live": true,
+  "cls": "sx8 sx8-bl on tv band band-t",
+  "docked": true,
+  "box": [
+   0,
+   0,
+   390,
+   209
+  ],
+  "inView": true,
+  "switchInView": true,
+  "seen": true,
+  "flush": true,
+  "scenesChanged": [],
+  "hits": [],
+  "text": [],
+  "ok": true
+ },
+ {
+  "page": "prospect",
+  "steps": [],
+  "live": true,
+  "cls": "sx8 sx8-tr on tv",
+  "docked": false,
+  "box": [
+   168,
+   60,
+   378,
+   366
+  ],
+  "inView": true,
+  "switchInView": true,
+  "seen": true,
+  "flush": true,
+  "scenesChanged": [],
+  "hits": [],
+  "text": [],
+  "ok": true
+ },
+ {
+  "page": "she-devil",
+  "steps": [],
+  "live": true,
+  "cls": "sx8 sx8-bl on tv band band-t",
+  "docked": true,
+  "box": [
+   0,
+   0,
+   390,
+   209
+  ],
+  "inView": true,
+  "switchInView": true,
+  "seen": true,
+  "flush": true,
+  "scenesChanged": [],
+  "hits": [],
+  "text": [],
+  "ok": true
+ },
+ {
+  "page": "sunken-town",
+  "steps": [
+   "/3D|dive/i"
+  ],
+  "live": true,
+  "cls": "sx8 sx8-tr on tv",
+  "docked": false,
+  "box": [
+   172,
+   148,
+   382,
+   454
+  ],
+  "inView": true,
+  "switchInView": true,
+  "seen": true,
+  "flush": true,
+  "scenesChanged": [],
+  "hits": [],
+  "text": [],
+  "ok": true
+ },
+ {
+  "page": "truth-ave",
+  "steps": [],
+  "live": true,
+  "cls": "sx8 sx8-mr on tv band band-t",
+  "docked": true,
+  "box": [
+   0,
+   0,
+   390,
+   209
+  ],
+  "inView": true,
+  "switchInView": true,
+  "seen": true,
+  "flush": true,
+  "scenesChanged": [],
+  "hits": [],
+  "text": [],
+  "ok": true
+ }
+]
