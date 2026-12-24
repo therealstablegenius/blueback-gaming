@@ -21,6 +21,7 @@
     "video-02.mp4",
     "fix-it-01.mp4"
   ],
+  "billboard": "fix-it-01.mp4",
   "film": {
     "title": "The Man Who Knows How To Fix It",
     "file": "fix-it-full.mp4",
