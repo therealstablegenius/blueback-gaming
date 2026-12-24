@@ -1,0 +1,9 @@
+{
+  "reviewDate": "2026-12-23",
+  "references": [
+    {"name":"MARC regional data and maps","url":"https://marc.org/data-and-maps","httpStatus":200,"publisher":"Mid-America Regional Council","coverage":"Greater Kansas City region","datasetId":null,"kind":"external public catalog link only","terms":"Provider's terms govern downstream dataset reuse; no dataset or site content imported."},
+    {"name":"Lucile H. Bluford Library","url":"https://kclibrary.org/locations/bluford","httpStatus":200,"publisher":"Kansas City Public Library","coverage":"3050 Prospect Avenue, Kansas City, Missouri","datasetId":null,"kind":"external public branch information link","terms":"No library content, photos, personal records or availability data imported."},
+    {"name":"Bluford Library map stop","provider":"U.S. Census Bureau","url":"https://geocoding.geo.census.gov/geocoder/locations/onelineaddress?address=3050%20Prospect%20Avenue%2C%20Kansas%20City%2C%20MO%2064128&benchmark=Public_AR_Current&format=json","sourceId":"TIGER 91450174","benchmark":"Public_AR_Current","latitude":39.070750626888,"longitude":-94.552872644295,"coverage":"Existing KC3D grid and simplified 3rd District","terms":"U.S. government public domain","verification":"Official public-facility address; approximate Census range interpolation, not a verified entrance or route."}
+  ],
+  "held": [{"url":"https://www.kcmo.gov/city-hall/ada","reason":"Official indexed page; direct request returned HTTP 403; no independent direct availability confirmation in this pass."}]
+}
