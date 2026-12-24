@@ -1,0 +1,38 @@
+import {ARSENAL,UTILITY,itemFor,readLoadout,writeLoadout,utilityStatus,utilityGuide,useUtility} from './arsenal.js';
+export function createArsenalUI({select,description,catalogToggle,catalog,status,guide,action,storage,onMessage}) {
+  const loadout=readLoadout(storage);
+  let role='ally';
+  const labels={baseline:'Standard issue',utility:'Playable utility',concept:'Design concept only'};
+  for(const item of UTILITY){const option=document.createElement('option');option.value=item.id;option.textContent=item.name+' · '+item.domain;select.append(option)}
+  const describe=()=>{const item=itemFor(select.value);description.textContent=item.description+' '+item.charges+' charges · '+item.cooldown+'s recharge.';};
+  select.addEventListener('change',()=>{loadout[role]=select.value;writeLoadout(storage,loadout);describe()});
+  const categories=new Map();
+  for(const item of ARSENAL){if(!categories.has(item.domain))categories.set(item.domain,[]);categories.get(item.domain).push(item)}
+  for(const [domain,items] of categories){
+    const section=document.createElement('section'),title=document.createElement('h4'),list=document.createElement('ul');title.textContent=domain;
+    for(const item of items){
+      const row=document.createElement('li'),name=document.createElement('b'),tag=document.createElement('span'),details=document.createElement('small');
+      row.dataset.assetId=item.id;row.dataset.readiness=item.ready;
+      name.textContent=item.name;tag.textContent=labels[item.ready];details.textContent=item.description;
+      row.append(name,tag,details);list.append(row);
+    }
+    section.append(title,list);catalog.append(section);
+  }
+  catalogToggle.textContent='Equipment catalog ('+ARSENAL.length+')';
+  catalogToggle.addEventListener('click',()=>{catalog.hidden=!catalog.hidden;catalogToggle.setAttribute('aria-expanded',String(!catalog.hidden))});
+  const setRole=mode=>{role=mode==='don'?'don':'ally';select.value=loadout[role];describe();catalog.hidden=true;catalogToggle.setAttribute('aria-expanded','false')};
+  function update(s){
+    const u=utilityStatus(s);
+    if(!u)return;
+    const item=itemFor(u.id),cool=Math.ceil(u.cooldown);
+    const label=item.name+' · '+u.charges+'/'+item.charges+(cool?' · '+cool+'s':'');
+    if(status.textContent!==label)status.textContent=label;
+    const text=utilityGuide(s);if(guide.textContent!==text)guide.textContent=text;
+    action.setAttribute('aria-disabled',String(!u.charges||cool>0));
+  }
+  function activate(s){
+    const result=useUtility(s);onMessage(result.reason);update(s);return result;
+  }
+  setRole(role);
+  return {setRole,selection:mode=>loadout[mode==='don'?'don':'ally'],update,activate};
+}

@@ -15,14 +15,14 @@
 </div>
 <div class="home-actions"><button class="primary" id="continue">Start campaign</button><button id="choose">Choose episode</button></div><details><summary>Historical and map sources</summary><ul id="sources"></ul></details></div>
 </section>
-<section id="briefing" class="overlay" hidden><div class="panel"><span id="episode-num" class="credit"></span><h2 id="ep-title"></h2><div id="region" class="region"></div><p id="narrative"></p><div id="objective" class="objective"></div><p id="historical" class="history"></p><div class="home-actions"><button class="primary" id="launch">Deploy</button><button id="brief-back">Campaign</button><button id="brief-narrate">Narrate briefing</button></div></div></section>
+<section id="briefing" class="overlay" hidden><div class="panel"><span id="episode-num" class="credit"></span><h2 id="ep-title"></h2><div id="region" class="region"></div><p id="narrative"></p><div id="objective" class="objective"></div><p id="historical" class="history"></p><section class="loadout"><label for="utility-select">Mission loadout · utility slot</label><select id="utility-select"></select><p id="utility-description"></p><button type="button" id="equipment-toggle" aria-expanded="false" aria-controls="equipment-catalog"></button><div id="equipment-catalog" hidden></div></section><div class="home-actions"><button class="primary" id="launch">Deploy</button><button id="brief-back">Campaign</button><button id="brief-narrate">Narrate briefing</button></div></div></section>
 <section id="catalog" class="overlay" hidden><div class="panel wide"><h2>Nine episodes</h2><div class="episode-grid" id="episode-grid"></div><button id="catalog-back">Back</button></div></section>
 <section id="hud" hidden>
 <div class="mission-hud"><div id="mission-label"></div><b id="goal"></b><progress id="progress" max="1" value="0" aria-label="Objective progress"></progress></div>
-<div class="health-hud"><span>YOU</span><progress id="health" max="100" value="100" aria-label="Player health"></progress><span id="ally-name">THE DON</span><progress id="ally-health" max="100" value="100" aria-label="Companion health"></progress><span>SHIELD</span><progress id="shield" max="100" value="100" aria-label="Shield energy"></progress><div id="score">Score 0</div><div id="character-status" aria-label="Simulated companion morale and relationship"></div></div>
+<div class="health-hud"><span>YOU</span><progress id="health" max="100" value="100" aria-label="Player health"></progress><span id="ally-name">THE DON</span><progress id="ally-health" max="100" value="100" aria-label="Companion health"></progress><span>SHIELD</span><progress id="shield" max="100" value="100" aria-label="Shield energy"></progress><div id="score">Score 0</div><div id="character-status" aria-label="Simulated companion morale and relationship"></div><div class="utility-hud"><button id="utility-action" type="button" aria-label="Activate selected utility">Utility · V</button><div id="utility-status"></div><div id="utility-guide"></div></div></div>
 <div id="caption" role="status"></div>
 <canvas id="radar" width="128" height="128" aria-label="Fictional arena minimap"></canvas>
-<div class="control-hint">WASD / arrows move · Pointer / Space pulse · E interact / talk · Q shield · Esc pause</div>
+<div class="control-hint">WASD / arrows move · Pointer / Space pulse · E interact / talk · Q shield · V utility (controller X / □) · Esc pause</div>
 </section>
 <div id="touch" hidden><div class="dpad"><button data-key="ArrowUp" aria-label="Move north">▲</button><button data-key="ArrowLeft" aria-label="Move west">◀</button><button data-key="ArrowDown" aria-label="Move south">▼</button><button data-key="ArrowRight" aria-label="Move east">▶</button></div><div class="action-pad"><button id="touch-fire">Pulse</button><button id="touch-interact">Interact / talk</button><button id="touch-shield">Shield</button></div></div>
 <section id="result" class="overlay" hidden><div class="panel"><div class="credit" id="result-tag"></div><h2 id="result-title"></h2><p id="result-story"></p><p id="result-stats"></p><div class="home-actions"><button id="next" class="primary">Continue</button><button id="retry">Replay</button><button id="return-home">Campaign</button></div></div></section>
@@ -31,3 +31,4 @@
 <footer><span>© Howard Rice Media · Blueback Gaming</span><span>Original fictional simulation · Single player · No wagers</span></footer>
 <noscript>THE DON requires JavaScript and a 3D-capable browser.</noscript><script type="module" src="./game.js"></script>
 </body></html>
+
