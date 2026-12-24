@@ -2,6 +2,9 @@ name: THE DON release gate
 on:
   push:
     branches: [the-don-release]
+concurrency:
+  group: the-don-release-validation
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:

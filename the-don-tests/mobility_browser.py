@@ -24,11 +24,18 @@ with sync_playwright() as p:
       page.locator('#camera').click();assert page.evaluate("TheDonMobility.snapshot().view")=='station'
       if SHOTS and id in ['zephyr','spark','tideglide','dustkart','deepwatch']:page.screenshot(path=str(Path(SHOTS)/f'{label}-{id}-station.png'),timeout=30000)
       before=page.evaluate("TheDonMobility.snapshot().player.x")
-      if label=='desktop':page.keyboard.down('ArrowRight');page.wait_for_timeout(350);page.keyboard.up('ArrowRight')
+      # Hold input until an actual simulation frame consumes it; a short fixed
+      # tap can be swallowed by the first software-WebGL shader compilation.
+      if label=='desktop':
+        page.keyboard.down('ArrowRight')
+        try: page.wait_for_function("v=>TheDonMobility.snapshot().player.x>v+.01",arg=before,timeout=30000)
+        finally: page.keyboard.up('ArrowRight')
       else:
         pos=page.locator('[data-motion=right]').bounding_box();cdp=ctx.new_cdp_session(page)
-        cdp.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[{'x':pos['x']+pos['width']/2,'y':pos['y']+pos['height']/2}]});page.wait_for_timeout(350);cdp.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]});cdp.detach()
-      page.wait_for_function("v=>TheDonMobility.snapshot().player.x>v+.01",arg=before,timeout=15000)
+        cdp.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[{'x':pos['x']+pos['width']/2,'y':pos['y']+pos['height']/2}]})
+        try: page.wait_for_function("v=>TheDonMobility.snapshot().player.x>v+.01",arg=before,timeout=30000)
+        finally:
+          cdp.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]});cdp.detach()
       page.locator('#aux').click();assert page.evaluate("TheDonMobility.snapshot().auxUses")>=1
       if id=='deepwatch':assert page.locator('#rescue').is_visible();assert page.locator('#height-label').inner_text()=='DEPTH'
       if id in ['dustkart','shieldkart']:assert page.evaluate("TheDonMobility.snapshot().cave")=='Garden Core'
