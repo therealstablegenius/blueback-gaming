@@ -1,3 +1,13 @@
+# Blueback street inventory v34 • 2026-12-24
+
+**9,581 distinct source-backed normalized identities** (zero added); **419 remain** to 10,000. This evidence supplement builds on the held v33 candidate and adds 119 prior identities with independently compared source geometry (24 previously unsampled KC metro tiles, 120 attempted). **4,802** have bundled or live source geometry evidence, including 4,159 of 7,673 KC metro identities; 4,779 are identification-only. 732 bundled and 738 retained local gameplay sample identities are unchanged (8,843 lack equivalent samples). All previous evidence is preserved. One exact-name mismatch, SW 11th Cir versus SW 11 Cir, was held despite zero reference offset. No count padded.
+
+The [v34 source crosswalk, manifest and road-only fixtures](kc-metro-v34/) retain source IDs, names, retrieval dates, associations and WGS84 references. Each accepted checkpoint passed both independent nearest-name matching and the intact game's road decoder, mesh builder and projector, max reference offset 0.0340 m. This is not field-survey, elevation, lane, full-route or gameplay verification. No actual player locations or private address/building data collected. Reproduce with `python tools/street-atlas/check-kc-metro-v34.py` and `node tools/street-atlas/check-kc-metro-v34.mjs`.
+
+Release blocker: main `c2110e9` replaced the entire shared GPS/player core with a placeholder and `504b5dc` restored only 32 lines (missing makeGeodesic, KCMO_GEODESIC_ANCHOR and AxiomHyperGeodesicCore). The public core matched the truncated main. The decoder checks use exact previously intact parent `d7487e0`, SHA256 007e0597125c391422cb5a3d02b55d4154c48f069bcc4335e246d9a0789b256e. No new gameplay coverage or release claimed while the runtime recovery is separately gated. No boundaries changed.
+
+---
+
 # Blueback street inventory v33 • 2026-12-24
 
 **9,581 distinct source-backed normalized identities** (zero new identities versus v32). Next 10,000 milestone: **419 remaining**. This pass adds 120 source-to-live-geometry checkpoints across 24 previously unsampled Kansas City metro tiles; **4,683** identities have bundled or sampled live geometry evidence, including 4,040 of 7,673 KC metro identities. 4,898 remain identification-only. Bundled geometry stays at 732. Two additional isolated local movement samples bring gameplay sample coverage to 738 identities; 8,843 lack equivalent coverage. All prior city counts and evidence are retained.
