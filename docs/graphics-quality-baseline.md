@@ -1418,15 +1418,15 @@ Not tested: real graphics cards, physical phones, frame rate, a real live snowfa
 
 ## December 23, 2026 CST — River Run captains
 
-[Matched pictures, motion, cost and limits](graphics-evidence/2026-12-23-river-run-captains/README.md). The captain who already stood on your boat is now jointed and steers with both hands. Howard, using his approved head and face, is at the helm of THE LEDGER, which was empty. Driving is unchanged: a scripted run matches main exactly.
+[Matched pictures, motion, cost and limits](graphics-evidence/2026-12-23-river-run-captains/README.md). The captain who already stood on your boat is now jointed and steers with both hands. Howard, using his approved head and face, is at the helm of THE LEDGER, which was empty. A second pass matched his photo to the skin of his head, took the red off his face at night, and gave the captain clean brows and calmer eyes. Driving is unchanged: a scripted run matches main exactly.
 
 | Whole frame, main → branch | Draw calls | Triangles | Dearest position, triangles | With Howard alongside, draws / triangles |
 |---|---|---|---|---|
-| Desktop | 38 → 39 | 86,715 → 91,927 | 123,284 → 129,528 | 51 / 90,564 → 58 / 107,032 |
-| Phone | 30 → 32 | 49,842 → 54,009 | 62,071 → 67,763 | 50 / 65,441 → 57 / 81,357 |
+| Desktop | 38 → 39 | 86,729 → 91,979 | 123,284 → 129,592 | 51 / 90,564 → 58 / 107,096 |
+| Phone | 30 → 32 | 49,846 → 54,060 | 62,071 → 67,827 | 50 / 65,441 → 57 / 81,421 |
 | `?quality=low` | 106 → 106 | 946,245 → 946,245 | same | same |
 
-Mean of eleven fixed positions. About 98 KB more to download, compressed.
+Mean of eleven fixed positions. About 99 KB more to download, compressed.
 
 **Scores M/G/L/A/C/I/UI/P/R (0–4/U):** 2/2/2/2/2/U/2/U/U. A goes from U to 2, judged from frame sequences: hands, feet and steering agree, but faces and fingers are still. Nothing else earns a whole point.
 
@@ -1434,8 +1434,8 @@ Mean of eleven fixed positions. About 98 KB more to download, compressed.
 
 - From the normal chase view the figures are small, so the change is subtle there by day and barely visible at night. It shows in closer looks. In the helm view the captain is hidden: the wheel turns, but there are no hands on it.
 - The wheel stops at about 46 degrees each way with both hands fixed on it. A real wheel goes further, hand over hand. The hands never reach for the throttle, and fingers do not move.
-- No blinking, speech or facial movement. The captain's eyebrows are softer than before but still patchy, and his hair is a flat cap.
-- Howard's face is a photograph on a smooth head and looks flat from the side. At night the dash screens turn his head strongly red.
+- No blinking, speech or facial movement. The captain's face is plain and a little blank, and his hair is a flat cap. At night his own blue dash light turns his face and jacket slightly green up close.
+- Howard's face is a photograph on a smooth, egg-shaped head: no nose or brow stands out from the side, and the face sits low on it. The crown of his head is pinkish by day and has a red patch at night, from the lamp on his boat.
 - Clothes do not fold or flutter in the wind.
 - His boat has no rudder in the game, so his wheel follows its change of heading. His boat can still pass through yours; that is the game's rule and is unchanged.
 - Barge tows still have nobody aboard.

@@ -10,6 +10,7 @@ import captainData from './river-captain.js';
 export const WHEEL = Object.freeze({ y: 0.98, z: 0.84, r: 0.2, up: Object.freeze([0, 0.864, 0.503]), lock: 0.8 });
 const GRIP = Object.freeze({ x: 0.036, y: -0.107, slope: -0.25 }); // where the rim runs through a closed hand, from the wrist: baked into the hands
 const GLOW = 0.11; // how much light the dash gives
+const SKY = 0.24; // how much moonlit sky falls on Howard's skin
 const NAMES = ['hips', 'spine', 'chest', 'neck', 'head', 'upperArmL', 'foreArmL', 'handL', 'upperArmR', 'foreArmR', 'handR', 'upperLegL', 'lowerLegL', 'footL', 'upperLegR', 'lowerLegR', 'footR'];
 const PARENT = { spine: 'hips', chest: 'spine', neck: 'chest', head: 'neck', upperArmL: 'chest', foreArmL: 'upperArmL', handL: 'foreArmL', upperArmR: 'chest', foreArmR: 'upperArmR', handR: 'foreArmR', upperLegL: 'hips', lowerLegL: 'upperLegL', footL: 'lowerLegL', upperLegR: 'hips', lowerLegR: 'upperLegR', footR: 'lowerLegR' };
 const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), hash = (n) => { const s = Math.sin(n * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); };
@@ -21,13 +22,29 @@ export function unpack(d) {
   return out;
 }
 
-/** The dash screens light whoever stands behind them: one soft light worked out per vertex, no lamp added to the scene. By day it is lost in the sun. at: the screens, in the body's metres. */
-function dashLit(m, at, tint) {
+/**
+ * The dash screens light whoever stands behind them: one soft light worked out per vertex, no lamp added to the scene. By day it is lost in the sun. at: the screens, in the body's metres.
+ * sky: for a coloured screen that would paint a whole face. Skin (whatever is not suit) then keeps only a thin edge of it, and a faint neutral light from above and ahead, as from a moonlit sky, shows the face.
+ */
+function dashLit(m, at, tint, sky = 0) {
   m.onBeforeCompile = (o) => {
-    Object.assign(o.uniforms, { uDash: { value: at }, uTint: { value: tint } });
-    o.vertexShader = o.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 surf; varying vec2 vSurf; varying float vDash; uniform vec3 uDash;').replace('#include <project_vertex>', '#include <project_vertex>\n vSurf = surf; { vec3 q = uDash - transformed; float d = length(q); vDash = max(0.0, dot(normalize(objectNormal), q / d) * .8 + .2) / (.25 + d * d); }');
-    o.fragmentShader = o.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vSurf; varying float vDash; uniform vec3 uTint;').replace('#include <roughnessmap_fragment>', 'float roughnessFactor = vSurf.x;').replace('#include <metalnessmap_fragment>', 'float metalnessFactor = vSurf.y * .55;').replace('#include <emissivemap_fragment>', 'totalEmissiveRadiance += vSurf.y * vec3(.0045, .0008, .0105) + vDash * uTint * (diffuseColor.rgb + .03);');
+    Object.assign(o.uniforms, { uDash: { value: at }, uTint: { value: tint }, uSky: { value: sky } });
+    o.vertexShader = o.vertexShader.replace('#include <common>', '#include <common>\nattribute vec2 surf; varying vec2 vSurf; varying float vDash; varying float vSky; uniform vec3 uDash;').replace('#include <project_vertex>', '#include <project_vertex>\n vSurf = surf; { vec3 q = uDash - transformed; float d = length(q); vec3 n = normalize(objectNormal); vDash = max(0.0, dot(n, q / d) * .8 + .2) / (.25 + d * d); vSky = .42 + .58 * max(0.0, dot(n, vec3(.38, .55, .74))); }');
+    o.fragmentShader = o.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vSurf; varying float vDash; varying float vSky; uniform vec3 uTint; uniform float uSky;').replace('#include <roughnessmap_fragment>', 'float roughnessFactor = vSurf.x;').replace('#include <metalnessmap_fragment>', 'float metalnessFactor = vSurf.y * .55;').replace('#include <emissivemap_fragment>', `float bare = uSky > 0. ? 1. - vSurf.y : 0., edge = 1. - abs(dot(normal, normalize(vViewPosition)));
+ totalEmissiveRadiance += vSurf.y * vec3(.0045, .0008, .0105) + vDash * uTint * (diffuseColor.rgb + .03) * mix(1., .02 + .3 * edge * edge * edge, bare) + bare * uSky * vSky * vec3(.62, .9, 1.2) * (diffuseColor.rgb + .012);`);
   }; m.customProgramCacheKey = () => 'river-helmsman'; return m;
+}
+
+/**
+ * Howard's photo was lit by a warm lamp from one side; his head is lit by the river's sky. This takes the photo's own broad light and cast out and puts his skin's colour in, so that face and head are one skin.
+ * Everything finer (eyes, glasses, brows, beard, mouth, creases) is his photo, untouched in shape. px: RGBA, changed in place; its alpha fades out inside the hairline, temples and jaw.
+ */
+export function evenFace(px, w, h, skin) {
+  const lin = (v) => (v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4, srgb = (v) => 255 * (v <= 0.0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - 0.055), n = w * h, wide = 17;
+  const inside = (x, y) => { const v = (y - h * 0.5) / (h * 0.475), u = (x - w * 0.465) / (w * (v > 0 ? 0.375 - 0.055 * v * v : 0.375)); return Math.hypot(u, v); }, C = [0, 1, 2].map((k) => Float32Array.from({ length: n }, (_, i) => lin(px[i * 4 + k]))), W = Float32Array.from({ length: n }, (_, i) => { const l = C[0][i]; return inside(i % w, i / w | 0) < 1 ? clamp((l - 0.06) / 0.1, 0.02, 1) : 0; }); // the light is read from skin, hardly at all from brows, eyes and frames
+  const blur = (a) => { for (let pass = 0; pass < 3; pass++) for (const [len, lines, step, jump] of [[w, h, 1, w], [h, w, w, 1]]) { const row = new Float32Array(len); for (let l = 0; l < lines; l++) { let sum = 0; const o = l * jump; for (let i = 0; i < len; i++) row[i] = a[o + i * step]; for (let i = -wide; i < len; i++) { if (i + wide < len) sum += row[i + wide]; if (i - wide - 1 >= 0) sum -= row[i - wide - 1]; if (i >= 0) a[o + i * step] = sum; } } for (let i = 0; i < n; i++) a[i] /= 2 * wide + 1; } return a; };
+  const weight = blur(W.slice()), light = C.map((c) => blur(c.map((v, i) => v * W[i])));
+  for (let i = 0; i < n; i++) { const r = inside(i % w, i / w | 0), e = clamp((1 - r) / 0.45), a = e * e * (3 - 2 * e); const q = C.map((c, k) => c[i] / Math.max(1e-4, light[k][i] / Math.max(1e-5, weight[i]))), l = q[0] * 0.4 + q[1] * 0.45 + q[2] * 0.15, soft = l < 1 ? l ** (0.62 + 0.38 * clamp((0.75 - r) / 0.3)) * 1.04 : l; /* shade counts for less towards the edge */ for (let k = 0; k < 3; k++) px[i * 4 + k] = srgb(clamp(skin[k] * soft * (0.7 + 0.3 * q[k] / Math.max(l, 1e-3)))); px[i * 4 + 3] = 255 * a; }
 }
 
 /** Adds plain geometry, each part to one bone; suit: with the cloth's glow. */
@@ -41,11 +58,11 @@ function join(d, parts) {
  * data: baked body (unpacked). at: where the feet stand in the boat [x, y, z]. size: scale. floor: the sole's height, the wheel's heights are measured from it.
  * Returns { mesh, triangles, pose(), update(dt, t, state), reach() }.
  */
-export function createHelmsman({ THREE, data, joints, at, size = 1, floor, name, seed = 1, stance = [0.15, -0.17], wheel = null, tint = 0x3fb4d8 }) {
+export function createHelmsman({ THREE, data, joints, at, size = 1, floor, name, seed = 1, stance = [0.15, -0.17], wheel = null, tint = 0x3fb4d8, sky = 0 }) {
   const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), Q = () => new THREE.Quaternion(), J = Object.fromEntries(NAMES.map((n) => [n, V(...joints[n])]));
   const g = new THREE.BufferGeometry(); for (const [k, n] of [['position', 3], ['normal', 3], ['color', 3], ['skinWeight', 4], ['surf', 2]]) g.setAttribute(k, new THREE.BufferAttribute(data[k], n)); g.setAttribute('skinIndex', new THREE.Uint8BufferAttribute(data.skinIndex, 4)); g.setIndex(new THREE.BufferAttribute(data.index, 1));
   const glow = { at: new THREE.Vector3(0, floor + 1.2 - at[1], 1.03 - at[2]).divideScalar(size), tint: new THREE.Color(tint).multiplyScalar(GLOW) }, m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 1, metalness: 0, envMapIntensity: 0.7, side: THREE.DoubleSide /* folds at the elbows and the inside of the collar */ });
-  dashLit(m, glow.at, glow.tint);
+  dashLit(m, glow.at, glow.tint, sky);
   const bones = NAMES.map((n) => { const b = new THREE.Bone(); b.name = n; return b; }), B = Object.fromEntries(bones.map((b) => [b.name, b])), rel = {};
   for (const n of NAMES) { const p = PARENT[n]; rel[n] = J[n].clone(); if (p) { rel[n].sub(J[p]); B[p].add(B[n]); } B[n].position.copy(rel[n]); }
   const mesh = new THREE.SkinnedMesh(g, m); mesh.name = name; mesh.add(B.hips); mesh.castShadow = mesh.receiveShadow = true; mesh.position.set(...at); mesh.scale.setScalar(size);
@@ -111,11 +128,11 @@ export async function createHoward({ THREE, floor, wheel, scale }) {
   { const o = rig.neck.children.find((c) => c.isMesh), g = o.geometry.clone(); g.computeBoundingBox(); const b = g.boundingBox, tall = b.max.y - b.min.y; g.translate(0, -b.min.y, 0).scale(0.063 / b.max.x, 0.2 / tall, 0.063 / b.max.x).rotateX(0.16).translate(0, J.neck[1] - 0.12, J.head[2] - 0.038); parts.push({ geometry: g, color: o.material.color, rough: 0.5 }); } // his own neck, fitted between the collar and the chin
   { const g = new THREE.LatheGeometry([[0.112, -0.05], [0.108, 0.0], [0.098, 0.05], [0.0865, 0.095], [0.081, 0.13], [0.0795, 0.158], [0.075, 0.164], [0.06, 0.156]].map((q) => new THREE.Vector2(...q)), 26); g.scale(1, 1, 1.04).rotateX(0.16).translate(0, J.neck[1] - 0.12, J.head[2] - 0.037); parts.push({ geometry: g, color: new THREE.Color(0x0b0b10), rough: 0.6, bone: 3 }); } // a plain dark roll-neck, round that neck, closes the collar of his jacket
   if (!face || !parts.length) throw Error('no Howard');
-  // the same crop as his own model, with a softer, tighter edge
-  const c = document.createElement('canvas'); c.width = 256; c.height = 320; const x = c.getContext('2d'); x.drawImage(photo, 78, 40, 164, 210, 0, 0, 256, 320); x.globalCompositeOperation = 'destination-in'; x.translate(116, 160); x.scale(0.74, 1); const fade = x.createRadialGradient(0, 0, 100, 0, 0, 142); fade.addColorStop(0, '#000'); fade.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = fade; x.fillRect(-400, -200, 800, 400);
-  const map = new THREE.CanvasTexture(c); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 4; face.material = new THREE.MeshStandardMaterial({ map, transparent: true, roughness: 0.55, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+  // the same crop as his own model, evened to the colour of his own head
+  const c = document.createElement('canvas'); c.width = 256; c.height = 320; const x = c.getContext('2d', { willReadFrequently: true }), skin = parts[0].color; x.drawImage(photo, 78, 40, 164, 210, 0, 0, 256, 320); const pic = x.getImageData(0, 0, 256, 320); evenFace(pic.data, 256, 320, [skin.r, skin.g, skin.b]); x.putImageData(pic, 0, 0);
+  const map = new THREE.CanvasTexture(c); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 4; face.material = new THREE.MeshStandardMaterial({ map, transparent: true, roughness: 0.5, envMapIntensity: 0.7, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
   const size = 1.9 / 1.8 / scale, step = 0.1; // his own height, though his boat is drawn 1.25 times life size: he stands on a step
-  const man = createHelmsman({ THREE, data: join(unpack(body), parts), joints: J, at: [0, floor + step, 0.47], size, floor, wheel, name: 'river-howard', seed: 2.3, tint: 0xff5a48 });
-  dashLit(face.material, new THREE.Vector3(0, WHEEL.y + 0.22 - step, 0.56).divideScalar(size).sub(new THREE.Vector3(...J.head)), man.tint); face.geometry.setAttribute('surf', new THREE.BufferAttribute(Float32Array.from({ length: face.geometry.attributes.position.count * 2 }, (_, i) => i % 2 ? 0 : 0.55), 2)); face.material.customProgramCacheKey = () => 'river-howard-face';
+  const man = createHelmsman({ THREE, data: join(unpack(body), parts), joints: J, at: [0, floor + step, 0.47], size, floor, wheel, name: 'river-howard', seed: 2.3, tint: 0xff5a48, sky: SKY });
+  dashLit(face.material, new THREE.Vector3(0, WHEEL.y + 0.22 - step, 0.56).divideScalar(size).sub(new THREE.Vector3(...J.head)), man.tint, SKY); face.geometry.setAttribute('surf', new THREE.BufferAttribute(Float32Array.from({ length: face.geometry.attributes.position.count * 2 }, (_, i) => i % 2 ? 0 : 0.5), 2)); face.material.customProgramCacheKey = () => 'river-howard-face';
   face.name = 'river-howard-face'; face.geometry.translate(-J.head[0], -J.head[1], -J.head[2]); man.bones.head.add(face); man.triangles += face.geometry.index.count / 3; return man;
 }

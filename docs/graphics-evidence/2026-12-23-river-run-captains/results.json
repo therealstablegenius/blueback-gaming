@@ -63,35 +63,35 @@
  },
  "input": {
   "keyboard": {
-   "metres": 20.2,
-   "turned": 0.284,
+   "metres": 20.1,
+   "turned": 0.275,
    "steering": {
-    "wheel": -0.5048569587215435,
-    "rudder": 0.768383053716797,
-    "push": 0.9809674965627333,
-    "hands": 4.773936303795504e-8
+    "wheel": -0.5179808032948886,
+    "rudder": 0.7799175776416994,
+    "push": 0.9713565698294264,
+    "hands": 1.2064148346750116e-8
    },
    "released": {
-    "wheel": -0.09189179982999857,
-    "rudder": 0.06821377422411541,
-    "push": -0.3263897867835548,
-    "hands": 5.3480293333583e-8
+    "wheel": -0.09622897593079666,
+    "rudder": 0.0715361159769991,
+    "push": -0.3095654878383045,
+    "hands": 5.409674985430826e-8
    }
   },
   "touch": {
-   "metres": 22.4,
-   "turned": 0.345,
+   "metres": 22.3,
+   "turned": 0.32,
    "steering": {
-    "wheel": -0.5180749662542049,
-    "rudder": 0.7799870627255859,
-    "push": 0.9687483112099713,
-    "hands": 4.726682462449944e-8
+    "wheel": -0.5180154175686102,
+    "rudder": 0.7799175776417007,
+    "push": 0.9570937030162642,
+    "hands": 3.161570316205307e-8
    },
    "released": {
-    "wheel": -0.0978751497808575,
-    "rudder": 0.07252426845693394,
-    "push": -0.3976996695914917,
-    "hands": 4.4899810156654605e-8
+    "wheel": -0.09527122654176762,
+    "rudder": 0.07066966995541062,
+    "push": -0.39280182665183355,
+    "hands": 4.7800849824234063e-8
    }
   }
  },
@@ -207,7 +207,7 @@
     "poses": {
      "start": [
       34,
-      58454
+      58614
      ],
      "cruise": [
       41,
@@ -252,14 +252,14 @@
     },
     "mean": [
      38,
-     86715
+     86729
     ],
     "withHoward": [
      51,
      90564
     ],
     "kit": {
-     "buildMs": 677,
+     "buildMs": 709,
      "triangles": {
       "boat": 7849,
       "captain": 2449,
@@ -275,11 +275,11 @@
     "poses": {
      "start": [
       36,
-      64858
+      64922
      ],
      "cruise": [
       43,
-      93438
+      93502
      ],
      "fast": [
       39,
@@ -287,11 +287,11 @@
      ],
      "turn": [
       28,
-      82098
+      82162
      ],
      "bank": [
       44,
-      129528
+      129592
      ],
      "helmbank": [
       41,
@@ -299,38 +299,38 @@
      ],
      "marina": [
       43,
-      93014
+      93078
      ],
      "bend": [
       38,
-      101720
+      101784
      ],
      "high": [
       43,
-      93438
+      93502
      ],
      "side": [
       42,
-      83118
+      83182
      ],
      "arch": [
       37,
-      83726
+      83790
      ]
     },
     "mean": [
      39,
-     91927
+     91979
     ],
     "withHoward": [
      58,
-     107032
+     107096
     ],
     "kit": {
-     "buildMs": 645,
+     "buildMs": 641,
      "triangles": {
       "boat": 8521,
-      "captain": 4899,
+      "captain": 4931,
       "tow": 10320,
       "towFar": 1140,
       "log": 886,
@@ -346,7 +346,7 @@
     "poses": {
      "start": [
       31,
-      41237
+      41281
      ],
      "cruise": [
       40,
@@ -391,14 +391,14 @@
     },
     "mean": [
      30,
-     49842
+     49846
     ],
     "withHoward": [
      50,
      65441
     ],
     "kit": {
-     "buildMs": 445,
+     "buildMs": 451,
      "triangles": {
       "boat": 7005,
       "captain": 2449,
@@ -414,11 +414,11 @@
     "poses": {
      "start": [
       33,
-      46929
+      47037
      ],
      "cruise": [
       42,
-      67763
+      67827
      ],
      "fast": [
       38,
@@ -426,11 +426,11 @@
      ],
      "turn": [
       27,
-      55004
+      55068
      ],
      "bank": [
       22,
-      50209
+      50241
      ],
      "helmbank": [
       23,
@@ -438,38 +438,38 @@
      ],
      "marina": [
       39,
-      58089
+      58153
      ],
      "bend": [
       30,
-      59254
+      59318
      ],
      "high": [
       41,
-      57443
+      57507
      ],
      "side": [
       22,
-      49254
+      49286
      ],
      "arch": [
       36,
-      57687
+      57751
      ]
     },
     "mean": [
      32,
-     54009
+     54060
     ],
     "withHoward": [
      57,
-     81357
+     81421
     ],
     "kit": {
-     "buildMs": 438,
+     "buildMs": 442,
      "triangles": {
       "boat": 7401,
-      "captain": 4899,
+      "captain": 4931,
       "tow": 10320,
       "towFar": 1140,
       "log": 231,
@@ -594,6 +594,147 @@
      945086
     ],
     "kit": null
+   }
+  }
+ },
+ "faces": {
+  "1280x720": {
+   "your captain, chase": {
+    "largest": {
+     "px": 8.1,
+     "metres": 24.4,
+     "turned": 0.85,
+     "look": 1.92,
+     "speed": 0
+    },
+    "ofLooksRound": "6/108"
+   },
+   "your captain, high": {
+    "largest": null,
+    "ofLooksRound": "0/108"
+   },
+   "your captain, helm": {
+    "largest": null,
+    "ofLooksRound": "0/108"
+   },
+   "Howard, chase, you at 0 m/s": {
+    "largest": {
+     "px": 1.2,
+     "metres": 164.1,
+     "turned": 0.96,
+     "gap": 134.2
+    },
+    "middle": 0.9,
+    "secondsFaceShows": 0.7,
+    "secondsOver20px": 0,
+    "secondsHeIsThere": 7.1
+   },
+   "Howard, chase, you at 20 m/s": {
+    "largest": null,
+    "middle": null,
+    "secondsFaceShows": 0,
+    "secondsOver20px": 0,
+    "secondsHeIsThere": 9.2
+   },
+   "Howard, high, you at 0 m/s": {
+    "largest": {
+     "px": 1.3,
+     "metres": 128.3,
+     "turned": 0.75,
+     "gap": 46.1
+    },
+    "middle": 1.2,
+    "secondsFaceShows": 3.8,
+    "secondsOver20px": 0,
+    "secondsHeIsThere": 7.1
+   },
+   "Howard, helm, you at 0 m/s": {
+    "largest": {
+     "px": 112.7,
+     "metres": 1.2,
+     "turned": 0.86,
+     "gap": 1.9
+    },
+    "middle": 1.9,
+    "secondsFaceShows": 6.4,
+    "secondsOver20px": 0.3,
+    "secondsHeIsThere": 7.1
+   },
+   "Howard, helm, you at 20 m/s": {
+    "largest": {
+     "px": 6.9,
+     "metres": 21.6,
+     "turned": 0.87,
+     "gap": 22.3
+    },
+    "middle": 3.2,
+    "secondsFaceShows": 9.2,
+    "secondsOver20px": 0,
+    "secondsHeIsThere": 9.2
+   }
+  },
+  "390x844": {
+   "your captain, chase": {
+    "largest": null,
+    "ofLooksRound": "0/108"
+   },
+   "your captain, high": {
+    "largest": null,
+    "ofLooksRound": "0/108"
+   },
+   "your captain, helm": {
+    "largest": null,
+    "ofLooksRound": "0/108"
+   },
+   "Howard, chase, you at 0 m/s": {
+    "largest": null,
+    "middle": null,
+    "secondsFaceShows": 0,
+    "secondsOver20px": 0,
+    "secondsHeIsThere": 7.1
+   },
+   "Howard, chase, you at 20 m/s": {
+    "largest": null,
+    "middle": null,
+    "secondsFaceShows": 0,
+    "secondsOver20px": 0,
+    "secondsHeIsThere": 9.2
+   },
+   "Howard, high, you at 0 m/s": {
+    "largest": {
+     "px": 1.6,
+     "metres": 115.5,
+     "turned": 0.84,
+     "gap": 31.6
+    },
+    "middle": 1.4,
+    "secondsFaceShows": 2.6,
+    "secondsOver20px": 0,
+    "secondsHeIsThere": 7.1
+   },
+   "Howard, helm, you at 0 m/s": {
+    "largest": {
+     "px": 132.1,
+     "metres": 1.2,
+     "turned": 0.86,
+     "gap": 1.9
+    },
+    "middle": 2.2,
+    "secondsFaceShows": 6.4,
+    "secondsOver20px": 0.3,
+    "secondsHeIsThere": 7.1
+   },
+   "Howard, helm, you at 20 m/s": {
+    "largest": {
+     "px": 8.1,
+     "metres": 21.6,
+     "turned": 0.87,
+     "gap": 22.3
+    },
+    "middle": 3.7,
+    "secondsFaceShows": 9.2,
+    "secondsOver20px": 0,
+    "secondsHeIsThere": 9.2
    }
   }
  }
