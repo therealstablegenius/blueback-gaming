@@ -37,3 +37,67 @@ test('recording catalog has unique exact keys, all nine chapter briefings/ending
  for(const c of catalog.clips){assert.ok(c.text.trim());assert.ok(c.file.endsWith('.mp3'));if(c.voice!=='narrator')assert.ok(c.key.endsWith('[fictional dialogue]'));}
  assert.ok(catalog.clips.some(c=>c.voice==='fictional-don'));assert.ok(catalog.clips.some(c=>c.voice==='coalition-partner'));
 });
+
+const deferredFixture=role=>{
+ const created=[],statuses=[];
+ const voice=role==='ally'?'fictional-don':'coalition-partner';
+ const cues=catalog.clips.filter(c=>c.voice===voice).slice(0,2);
+ const p=new NarrationPlayer({makeAudio:file=>{
+  const a={file,attempts:[],pauses:0,currentTime:0,
+   play(){let resolve,reject;const promise=new Promise((yes,no)=>{resolve=yes;reject=no});this.attempts.push({resolve,reject});return promise;},
+   pause(){this.pauses++}
+  };created.push(a);return a;
+ },onStatus:s=>statuses.push(s)});
+ p.install({files:cues.map(c=>c.file),clips:Object.fromEntries(cues.map(c=>[c.key,c.file]))});
+ const begin=()=>p.sequence(cues.map(c=>c.key));
+ return {p,created,statuses,cues,begin};
+};
+const flush=async()=>{await Promise.resolve();await Promise.resolve();};
+test('pause invalidates an interrupted media play promise without discarding either role’s queued dialogue',async()=>{
+ for(const role of ['ally','don']){
+  const {p,created,cues,begin}=deferredFixture(role);
+  begin();const first=created[0];p.pause();first.attempts[0].reject(new Error('AbortError'));await flush();
+  assert.equal(p.status().problem,'','pause-induced rejection must be ignored: '+role);
+  assert.equal(p.active,first);assert.equal(p.pending.length,1);assert.equal(p.status().playing,false);
+  p.resume();assert.equal(first.attempts.length,2);
+  first.attempts[1].resolve();await flush();assert.equal(p.status().playing,true);
+  first.onended();assert.equal(created[1].file,cues[1].file);
+  created[1].attempts[0].resolve();await flush();assert.equal(p.status().playing,true);
+ }
+});
+test('late rejection from an older attempt cannot interrupt a successful resume in either role',async()=>{
+ for(const role of ['ally','don']){
+  const {p,created,cues,begin}=deferredFixture(role);
+  begin();const first=created[0];p.pause();p.resume();first.attempts[1].resolve();await flush();
+  first.attempts[0].reject(new Error('AbortError'));await flush();
+  assert.equal(p.status().playing,true,'resumed clip remains active: '+role);
+  assert.equal(p.status().problem,'');assert.equal(p.pending.length,1);
+  first.onended();assert.equal(created[1].file,cues[1].file);
+  created[1].attempts[0].resolve();await flush();
+ }
+});
+test('play status waits for media confirmation and a genuine current resume failure still surfaces',async()=>{
+ for(const role of ['ally','don']){
+  const {p,created,statuses,begin}=deferredFixture(role);
+  begin();const first=created[0];
+  assert.equal(p.status().playing,false,'unresolved play promise is not playback: '+role);
+  first.attempts[0].resolve();await flush();assert.equal(p.status().playing,true);
+  p.pause();p.resume();assert.equal(p.status().playing,false);
+  first.attempts[1].reject(new Error('NotAllowedError'));await flush();
+  assert.equal(p.status().playing,false);assert.ok(p.status().problem.includes('blocked'));
+  assert.equal(p.pending.length,0);assert.equal(created.length,1);assert.ok(first.pauses>=2);
+  assert.equal(statuses.at(-1).playing,false);
+ }
+});
+test('scene changes and repeated pauses suppress obsolete media resolutions and rejections',async()=>{
+ for(const role of ['ally','don']){
+  const {p,created,cues,begin}=deferredFixture(role);
+  begin();const first=created[0];p.pause();p.resume();p.pause();
+  first.attempts[1].resolve();await flush();assert.equal(p.status().playing,false);
+  p.sequence(cues[1].key);const second=created[1];
+  first.attempts[0].reject(new Error('AbortError'));await flush();
+  assert.equal(p.active,second);assert.equal(p.status().problem,'');
+  assert.equal(p.status().playing,false);
+  second.attempts[0].resolve();await flush();assert.equal(p.status().playing,true);
+ }
+});

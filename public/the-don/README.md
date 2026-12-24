@@ -308,5 +308,22 @@ To install recordings: record each catalog entry using original or approved narr
 
 Verification: 9/9 adapted V8 test groups passed (five narration-specific and four existing mission-core groups), using simulated Audio objects for queue, pause, resume, blocked playback, missing recordings, file validation, catalog coverage and preferences. The changed game module body parsed with module imports and browser-only import.meta URL adapted. The native Node runner, actual audio files, physical playback, iOS/Android/desktop browser tests, production build and deployment are not verified. Run `node --test the-don-tests/narration.test.mjs` once the native environment is available. Do not represent this as fully narrated until the recordings are installed and heard on the release candidate.
 
+## Narration interruption and confirmation — 2026-12-24
+
+At parent 7e08ee38, pausing an outstanding media `play()` request could subsequently reject that promise and discard the active recording and queued dialogue. A late rejection could even silence a successful newer resume on the same Audio object. The player also reported `playing:true` before an asynchronous play request had resolved.
+
+The isolated recording player now tracks each play attempt independently from the scene generation. Pause, stop, scene replacement and media completion invalidate old attempts. A successful resume retains the selected recording and queued cues; only the current, unpaused attempt can report successful playback or clear the queue for a real failure. The playing status waits for the media promise to resolve. Historical quotations, fictional role scripts, save preference, queue size, gameplay and rigs are unchanged. This is a media lifecycle correction and prerequisite for eventual audio-driven facial timing, not a lip-sync implementation or actual audio recording.
+
+| Controlled test case | Parent | Revised |
+|---|---|---|
+| Pause interrupts pending media promise | Reports blockage; clears active clip and queued dialogue | Retains clip and queue for resume |
+| Old rejection arrives after successful resume | Clears resumed clip | Continues current attempt |
+| New play promise is pending | Reports playing | Reports not playing until confirmed |
+| Current resume genuinely fails | Reports failure | Reports failure; stops and clears pending clips |
+
+**Actual verification:** all 13 adapted V8 test groups passed (nine previously existing narration/core groups and four new async interruption groups, each using exact recording catalog cues for both playable roles). The parent passed 9/13, failing all four new groups. Tests used deferred Promise-based media doubles and a strict assertion harness with module imports/exports and native Node test registration adapted. The tests do not play audio.
+
+**Not executed:** the isolated terminal/checkout environment failed to initialize. Native Node test runner, Chromium desktop and touch/mobile, physical audio interruption behavior, GPU character checks, voice quality, full playthrough and lip-sync remain unverified. The manifest still contains zero installed recordings out of 230 script cues. Reproduce with `node --test the-don-tests/narration.test.mjs the-don-tests/core.test.mjs` when native execution is restored. Before release, install and validate approved recordings, run all prior desktop/mobile and both-role gate checks, then validate caption/voice/viseme alignment with the actual media. Development branch only; no main merge or deployment.
+
 ## Credits and boundaries
 Original Howard Rice Media / Blueback Gaming story and implementation. See campaign.js for factual biographical source links and separately labeled fictional dialogue. The titular public figure is not represented as actually having served in this fictional conflict. Enemies are machines in imaginary arenas. Existing games, backend and payment systems remain untouched.

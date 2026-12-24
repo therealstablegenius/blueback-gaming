@@ -16,14 +16,14 @@ export function parseNarrationManifest(value){
 export class NarrationPlayer{
  constructor({makeAudio,onStatus=()=>{},enabled=true}){
   this.makeAudio=makeAudio;this.onStatus=onStatus;this.enabled=enabled;this.clips=new Map();
-  this.pending=[];this.active=null;this.generation=0;this.problem='';this.paused=false;
+  this.pending=[];this.active=null;this.generation=0;this.playAttempt=0;this.started=false;this.problem='';this.paused=false;
  }
- status(){return {available:this.clips.size,enabled:this.enabled,playing:!!this.active&&!this.paused,problem:this.problem};}
+ status(){return {available:this.clips.size,enabled:this.enabled,playing:!!this.active&&this.started&&!this.paused,problem:this.problem};}
  notify(){this.onStatus(this.status());}
  install(manifest){this.stop();this.clips=parseNarrationManifest(manifest);this.problem='';this.notify();}
  setEnabled(value){this.enabled=!!value;if(!this.enabled)this.stop();this.notify();}
  stop(){
-  this.generation++;this.pending=[];this.paused=false;
+  this.generation++;this.playAttempt++;this.started=false;this.pending=[];this.paused=false;
   const active=this.active;this.active=null;
   if(active){active.onended=null;active.onerror=null;try{active.pause();active.currentTime=0;}catch{}}
   this.problem='';this.notify();
@@ -49,19 +49,43 @@ export class NarrationPlayer{
   try{audio=this.makeAudio(file);}catch{this.problem='Audio unavailable';this.pending=[];this.notify();return;}
   this.active=audio;this.problem='';
   const current=()=>this.generation===generation&&this.active===audio;
-  audio.onended=()=>{if(!current())return;this.active=null;this.next();};
-  const error=()=>{if(!current())return;this.active=null;this.pending=[];this.problem='Playback blocked or recording unavailable';this.notify();};
-  audio.onerror=error;
-  try{const play=audio.play();if(play?.catch)play.catch(error);}catch{error();}
-  this.notify();
+  audio.onended=()=>{if(!current())return;this.playAttempt++;this.started=false;this.active=null;this.next();};
+  audio.onerror=()=>this.failPlayback(audio,generation);
+  this.startPlayback(audio,generation);
  }
- pause(){this.paused=true;try{this.active?.pause();}catch{}this.notify();}
+ failPlayback(audio,generation){
+  if(this.generation!==generation||this.active!==audio)return;
+  this.playAttempt++;this.started=false;this.active=null;this.pending=[];
+  audio.onended=null;audio.onerror=null;
+  try{audio.pause();}catch{}
+  this.problem='Playback blocked or recording unavailable';this.notify();
+ }
+ startPlayback(audio,generation){
+  // HTMLMediaElement.play() resolves asynchronously. Pausing can reject an
+  // outstanding attempt even after a new play() has been requested on resume.
+  // Only the current, unpaused attempt may change playback state or the queue.
+  const attempt=++this.playAttempt;
+  const current=()=>this.generation===generation&&this.active===audio
+    &&attempt===this.playAttempt&&!this.paused;
+  this.started=false;
+  const started=()=>{if(current()){this.started=true;this.notify();}};
+  const failed=()=>{if(current())this.failPlayback(audio,generation);};
+  try{
+   const play=audio.play();
+   if(play&&typeof play.then==='function'){
+    this.notify();
+    Promise.resolve(play).then(started,failed);
+   }else started();
+  }catch{failed();}
+ }
+ pause(){
+  this.paused=true;this.playAttempt++;this.started=false;
+  try{this.active?.pause();}catch{}this.notify();
+ }
  resume(){
+  if(!this.paused)return;
   this.paused=false;
   if(!this.active){this.next();return;}
-  const audio=this.active,generation=this.generation;
-  const error=()=>{if(this.active!==audio||this.generation!==generation)return;this.stop();this.problem='Playback blocked or recording unavailable';this.notify();};
-  try{const play=audio.play();if(play?.catch)play.catch(error);}catch{error();}
-  this.notify();
+  this.startPlayback(this.active,this.generation);
  }
 }
