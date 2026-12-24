@@ -20,14 +20,14 @@ His choices (2026-12-23):
 |---|---|---|---|---|---|---|
 | 1 | Truth Ave (Kansas City) | `truth-ave-episodes/episode-NNN-*.js`, wired in `axiom0-casino/floor/prospect-core.js` | `reserve/truth-ave/` | 112 | 1 | 0 |
 | 2 | Show Me the Dark (St. Louis) | `NIGHTS` in `axiom0-casino/floor/stl-nights.js` (one `Night` entry each) | `reserve/show-me-the-dark/` | 111 | 1 | 0 |
-| 3 | Kansas City Werewolf (London, Dubai, Cape Town, Tokyo, Anchorage) | A new night for one city: nine stages and nine nightmares in the shape of a city in `werewolf-tour.js`. Rotate the five cities evenly. | `reserve/werewolf/` | 111 | 0 | 0 |
-| 4 | Infinite Queen Trilogy | `LEVELS` in `axiom0-casino/floor/queen-core.js` | `reserve/infinite-queen/` | 111 | 0 | 0 |
+| 3 | Kansas City Werewolf (London, Dubai, Cape Town, Tokyo, Anchorage) | A new night for one city: nine stages and nine nightmares in the shape of a city in `werewolf-tour.js`. Rotate the five cities evenly. | `reserve/werewolf/` | 111 | 1 | 0 |
+| 4 | Infinite Queen Trilogy | `LEVELS` in `axiom0-casino/floor/queen-core.js` | `reserve/infinite-queen/` | 111 | 1 | 0 |
 | 5 | HEAVELL | Side chapters (Soul Ledger trials) in the shape of `CHAPTERS` in `heavell-core.js`. They never change the 36-chapter canon or its four endings. | `reserve/heavell/` | 111 | 0 | 0 |
 | 6 | Black Salt | New nights of the drive, in the shape of `salt-core.js` | `reserve/black-salt/` | 111 | 0 | 0 |
 | 7 | Badly Broken | New chapters in the shape of `CHAPTERS` in `badly-core.js` | `reserve/badly-broken/` | 111 | 0 | 0 |
 | 8 | Ales Circle | New chapters in the shape of `CHAPTERS` in `ales-core.js` | `reserve/ales-circle/` | 111 | 0 | 0 |
 | 9 | In the Margin | New expeditions in the shape of `in-the-margin/game/js/` | `reserve/in-the-margin/` | 111 | 0 | 0 |
-| | **Total** | | | **1,000** | **2** | **0** |
+| | **Total** | | | **1,000** | **4** | **0** |
 
 Build evenly: always build next for the game with the lowest Built count (ties go to the lower row number). Update this table in the same commit as each episode.
 
@@ -36,6 +36,8 @@ Build evenly: always build next for the game with the lowest Built count (ties g
 - `node --test reserve/test/` checks every reserve episode (one test file per game).
 - Truth Ave starts at episode 11 (live has 1 to 10). Release one: `node reserve/truth-ave/wire.mjs 11 --write`.
 - Show Me the Dark starts at night 8, the last of season one (live has 1 to 7). Each night is a rules file and a look file. Release one: `node reserve/show-me-the-dark/wire.mjs 8 --write`. Release nights in order.
+- Werewolf nights are `werewolf-<city>-night-NN.js`, built in the order London, Dubai, Cape Town, Tokyo, Anchorage, then round again. Built so far: London night 2. Next: Dubai night 2. After writing one, run `node reserve/werewolf/ways.mjs <file>` to cut its streets from the map. Release one: `node reserve/werewolf/wire.mjs ldn 2 --write`. The first release teaches the engine `?city=ldn&night=2`; night 1 of every city stays as it is. A night can bring its own rule (London 2 has the Toll).
+- Infinite Queen starts at challenge 10 (live has 1 to 9). Each is a rules file and a look file. Release one: `node reserve/infinite-queen/wire.mjs 10 --write`. Release them in order.
 - Each `wire.mjs` edits the live files, copies the episode and its recordings into place, and stops with a message if the live file has changed shape. Run the build and every test afterwards.
 - Voices: `node reserve/lines.mjs > plan.json && python3 reserve/voice.py plan.json <Kokoro models>` records new lines into `reserve/<game>/voice/`, about 1 MB a night.
 
