@@ -83,6 +83,7 @@ export default {
   if(env.SAAS_REQUIRED==='true'&&!env.TENANT_HOSTS)return new Response('Tenant configuration unavailable',{status:503,headers:{'Cache-Control':'no-store'}});
   const url=new URL(request.url),path=url.pathname;
   // Health is intentionally independent of Durable Object / SQLite so it remains 200 even when production storage is full, reset, or throwing (Incident #83, Dec 23).
+  // HEAD must also return 200 with no body so monitors and load-balancers that probe with HEAD succeed.
   if(path==='/health'&&(request.method==='GET'||request.method==='HEAD')){
     const body=request.method==='HEAD'?null:JSON.stringify({ok:true,mode:env.MODE,ts:Date.now()});
     return new Response(body,{status:200,headers:{...SECURITY,'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'}});
