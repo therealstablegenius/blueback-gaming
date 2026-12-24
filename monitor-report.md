@@ -1,3 +1,18 @@
+## 🟢 bluebackgaming.com — verified healthy 2026-12-24T08:26Z
+
+Live curl verification this automation cycle:
+- GET https://bluebackgaming.com/health → 200 (~75 ms) {"ok":true,"mode":"DEMO_ONLY",...}
+- GET https://bluebackgaming.com/ → 200 (~161 ms)
+- GET https://bluebackgaming.com/casino-floor/truth-ave.html → 200 (~132 ms)
+- GET https://bluebackgaming.com/truth-ave → 308 (redirect)
+- GET https://bluebackgaming.com/world/ws → 426
+
+All endpoints green. Response times indicate no traffic congestion or bottlenecks. Games up and responsive. HyperEngine v2.4 (Halton + energy wrap) already deployed for large-screen determinism.
+
+No code change required.
+
+Previous reports preserved below.
+
 ## 🟢 bluebackgaming.com — verified healthy 2026-12-24T08:10Z
 
 Live curl verification this automation cycle:
