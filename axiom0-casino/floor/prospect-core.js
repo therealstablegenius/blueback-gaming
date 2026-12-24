@@ -8,6 +8,13 @@
  *  AFK are Blueback test tokens: no real money.
  */
 import { AERO } from './aero-models.js';
+import { EPISODE_JOB as episode1 } from '../../truth-ave-episodes/episode-001-the-last-intake.js';
+import { EPISODE_JOB as episode2 } from '../../truth-ave-episodes/episode-002-the-closed-loop.js';
+import { EPISODE_JOB as episode3 } from '../../truth-ave-episodes/episode-003-the-dead-wire.js';
+import { EPISODE_JOB as episode4 } from '../../truth-ave-episodes/episode-004-the-unlit-mile.js';
+import { EPISODE_JOB as episode5 } from '../../truth-ave-episodes/episode-005-the-uncollected.js';
+import { EPISODE_JOB as episode6 } from '../../truth-ave-episodes/episode-006-the-uncovered.js';
+import { EPISODE_JOB as episode7 } from '../../truth-ave-episodes/episode-007-the-undelivered.js';
 export const SAVE_KEY = 'bb-truth-ave-v1';
 /** The garage. Howard's own cars, then the crew vans. */
 export const CARS = Object.freeze([
@@ -44,6 +51,9 @@ export const STREET_JOBS = Object.freeze([
     steps: [{ type: 'heat', stars: 2 }, { type: 'reach', ...P.paseo12 }, { type: 'reach', ...P.ne }, { type: 'reach', ...P.cliff }] },
   { id: 'kingpin', name: 'THE KINGPIN RUN', rank: 3, time: 420, pay: 900, rep: 400, brief: 'The whole corridor in one night: every stop on Prospect, the fountain, the overlook, with four stars on you, then lose them.',
     steps: [{ type: 'heat', stars: 4 }, { type: 'reach', ...P.prospect18 }, { type: 'reach', ...P.truman }, { type: 'reach', ...P.paseo12 }, { type: 'reach', ...P.cliff }, { type: 'lose' }, { type: 'reach', ...P.ne }] },
+  // Crew messages take short alphanumeric codes. Keep the full IDs for saved jobs.
+  ...[episode1, episode2, episode3, episode4, episode5, episode6, episode7]
+    .map(job => Object.freeze({...job, crewCode:job.id.slice(0,5)})),
 ]);
 /** Jobs that run through the other Blueback games (each game reports back when you finish). */
 export const WORLD_JOBS = Object.freeze([

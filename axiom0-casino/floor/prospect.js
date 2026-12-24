@@ -249,7 +249,7 @@ function openPanel(carId) {
   for (const j of STREET_JOBS) { const li = document.createElement('li'), ok = unlocked(j, p.rep); li.className = ok ? '' : 'locked';
     const h = document.createElement('b'); h.textContent = `${j.name} · +${j.pay} AFK · +${j.rep} rep · ${Math.round(j.time / 60)} min${ok ? '' : ` · ${RANKS[j.rank].name}+`}`; const t = document.createElement('span'); t.textContent = j.brief; li.append(h, t);
     const b = document.createElement('button'); b.type = 'button'; b.textContent = ok ? 'ROLL OUT ▸' : 'LOCKED'; b.disabled = !ok; b.addEventListener('click', () => rollOut(j.id)); li.append(b);
-    if (ok && crew.code) { const c = document.createElement('button'); c.type = 'button'; c.textContent = 'CALL THE CREW'; c.className = 'ghost'; c.addEventListener('click', () => { send({ t: 'crew-mission', job: j.id }); toast('The crew got the call.'); }); li.append(c); }
+    if (ok && crew.code) { const c = document.createElement('button'); c.type = 'button'; c.textContent = 'CALL THE CREW'; c.className = 'ghost'; c.addEventListener('click', () => { send({ t: 'crew-mission', job: j.crewCode || j.id }); toast('The crew got the call.'); }); li.append(c); }
     list.append(li); }
   const wl = $('pr-world'); wl.textContent = '';
   for (const j of WORLD_JOBS) { const li = document.createElement('li'), ok = unlocked(j, p.rep); li.className = ok ? '' : 'locked'; const h = document.createElement('b'); h.textContent = `${j.name} · ${j.game} · +${j.rep} rep${ok ? '' : ` · ${RANKS[j.rank].name}+`}${p.done[j.id] ? ` · done ×${p.done[j.id]}` : ''}`; const t = document.createElement('span'); t.textContent = j.brief; li.append(h, t); const a = document.createElement('a'); a.href = ok ? j.href : '#'; a.textContent = ok ? 'GO ▸' : 'LOCKED'; if (!ok) a.addEventListener('click', (e) => e.preventDefault()); li.append(a); wl.append(li); }
@@ -277,7 +277,7 @@ function joinCrew(code) {
     if (m.t === 'crew-roster') for (const x of m.members) crew.members.set(x.id, x.name);
     if (m.t === 'crew-hi') { crew.members.set(m.id, m.name); toast(`${m.name} walked into the warehouse.`); }
     if (m.t === 'leave') { crew.members.delete(m.id); const r = crew.remotes.get(m.id); if (r) { scene.remove(r.mesh); crew.remotes.delete(m.id); } }
-    if (m.t === 'crew-mission') { const j = STREET_JOBS.find((x) => x.id === m.job); if (j) { toast(`${m.name} is calling the crew: ${j.name}. Open the board (M) and roll out.`, 7000); say(`${m.name} needs the crew. ${j.name}.`); } }
+    if (m.t === 'crew-mission') { const j = STREET_JOBS.find((x) => (x.crewCode || x.id) === m.job); if (j) { toast(`${m.name} is calling the crew: ${j.name}. Open the board (M) and roll out.`, 7000); say(`${m.name} needs the crew. ${j.name}.`); } }
     if (m.t === 'crew-say') toast(`${m.name}: ${m.text}`, 5000);
     if (m.t === 'pos' && crew.members.has(m.id)) { let r = crew.remotes.get(m.id); if (!r) { r = { mesh: buildRunner('marcus') }; scene.add(r.mesh); crew.remotes.set(m.id, r); } Object.assign(r, { tx: m.x, tz: m.z, tyaw: m.yaw, s: m.s }); }
     crewUI(); };
