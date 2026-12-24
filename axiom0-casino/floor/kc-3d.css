@@ -162,3 +162,12 @@ footer { bottom: calc(7px + var(--bottom-safe)); max-height: 31px; overflow: aut
 #city-news li + li { margin-top: 8px; }
 #city-news a { color: #9fd0ff; overflow-wrap: anywhere; }
 #city-news .warn { color: #ffd28a; font-weight: 700; }
+/* live camera screen at 18th & Vine (kc-street-cam.js) */
+#live-tv { position: fixed; left: 0; top: 0; width: 960px; height: 540px; transform-origin: 0 0; pointer-events: none; background: #000; }
+#live-tv img { width: 100%; height: 100%; display: block; }
+#live-bar { position: fixed; right: 12px; top: calc(326px + env(safe-area-inset-top)); width: 184px; display: grid; gap: 6px; z-index: 2; }
+#live-tv[hidden], #live-bar[hidden] { display: none; }
+#live-bar p { margin: 0; padding: 8px 11px; background: rgba(11, 15, 24, .93); color: #fff; border-radius: 9px; font-size: 13px; line-height: 1.35; }
+#live-bar button { font: inherit; font-size: 14px; min-height: 44px; color: #fff; background: #1f4f8f; border: 1px solid #fff5; border-radius: 9px; cursor: pointer; }
+@media (max-width: 720px) { #live-bar { top: auto; bottom: calc(var(--hud-base) + 134px); width: min(140px, 43vw); } #live-bar:not(.off) p { display: none; } }
+@media (max-height: 480px) and (min-width: 480px) { #live-bar { top: calc(168px + env(safe-area-inset-top)); bottom: auto; width: 133px; } #live-bar:not(.off) p { display: none; } }

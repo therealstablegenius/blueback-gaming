@@ -56,3 +56,11 @@ test('Troy: 35th until four, 51st until midnight, then home, and his billboard n
   const src = readFileSync('axiom0-casino/floor/kc-honk.js', 'utf8').replace(/^import .*$/gm, ''), H = await import('data:text/javascript;base64,' + Buffer.from(src).toString('base64')), at = (h) => Date.UTC(2026, 11, 22, h + 6), m = (lat, lon) => ({x: (lon + 94.55) * 86000, z: -(lat - 39.05) * 111000}), p = m(39.062572, -94.55328), q = m(39.033704, -94.554811);
   assert.equal(H.onCorner(at(9)).name, '35th & Prospect'); assert.equal(H.onCorner(at(17)).name, '51st & Prospect'); assert.equal(H.onCorner(at(26)), null); assert.deepEqual([9, 17, 26].map((h) => H.cornerNear(m, p.x, p.z, at(h)).staffed), [true, false, false]); assert.equal(H.cornerNear(m, q.x, q.z, at(17)).staffed, true); assert.equal(H.cornerNear(m, q.x, q.z, at(9)), null); assert.match(H.whereIsHe(at(26)), /8 AM/); assert.match(H.whereIsHe(at(17)), /51st/);
 });
+test('18th & Vine screen: public KC Scout cameras, asked for once a minute, hidden behind buildings', async () => {
+  const src = readFileSync('axiom0-casino/floor/kc-street-cam.js', 'utf8').replace(/^import .*$/gm, ''), L = await import('data:text/javascript;base64,' + Buffer.from(src).toString('base64'));
+  for (let i = 0; i < L.CAMERAS.length; i++) assert.match(L.pictureURL(i, 0), /^https:\/\/www\.kcscout\.net\/TransSuite\.VCS\.CameraSnapshots\/M07\w+-\d+\.jpg\?t=0$/);
+  assert.equal(L.pictureURL(0, 1000), L.pictureURL(0, 59_000)); assert.notEqual(L.pictureURL(0, 1000), L.pictureURL(0, 61_000));
+  const wall = [{x: 4, z: -5}, {x: 6, z: -5}, {x: 6, z: 5}, {x: 4, z: 5}]; assert.ok(L.crosses({x: 0, z: 0}, {x: 10, z: 0}, wall)); assert.ok(!L.crosses({x: 0, z: 9}, {x: 10, z: 9}, wall));
+  const free = L.lotOpen({x: 100, z: 50}); assert.equal(free(92, 60), false); for (const [x, z] of [[108, 60], [92, 40], [70, 60], [92, 80]]) assert.equal(free(x, z), true);
+  assert.match(readFileSync('src/site-assets.ts', 'utf8'), /const KC3D = .*kcscout\.net/);
+});
