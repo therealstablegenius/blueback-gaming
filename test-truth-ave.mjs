@@ -1899,10 +1899,11 @@ test('street atlas inventory separates identities from source evidence and retai
  assert.equal(v15.filter(row=>row.startsWith('como-')).length,5);
  assert.equal(v15.filter(row=>row.startsWith('jc-')).length,3);
  assert.ok(v15.every(row=>row.includes('Positive-length source overlap inside unchanged playable')));
- assert.equal(counted.filter(row=>!/,v(?:23|25)$/.test(row)).length,5564,'retain every pre-v23 identity in the six original inventories');
+ assert.equal(counted.filter(row=>!/,v(?:23|25|26)$/.test(row)).length,5564,'retain every pre-v23 identity in the six original inventories');
  assert.equal(counted.filter(row=>row.endsWith(',v23')).length,4,'four new mapped-corridor references in St. Louis');
  assert.equal(counted.filter(row=>row.endsWith(',v25')).length,4,'four new Cherokee corridor identities');
- assert.equal(counted.length,5572);
+ assert.equal(counted.filter(row=>row.endsWith(',v26')).length,5,'five new mapped-corridor references in Nights 6–7');
+ assert.equal(counted.length,5577);
  const v4=rows.filter(row=>row.endsWith(',v4'));
  assert.equal(v4.length,127);
  const references=new Set(readFileSync(root+'overlaps.csv','utf8').trim().split('\n').slice(1).map(row=>row.split(',')[0]));
@@ -2317,4 +2318,41 @@ test('Prospect objectives match the reviewed Kansas City shared vertices', async
    assert.equal(new Set(row.ways.map(way => way.linearId)).size, 2);
    for (const way of row.ways) assert.ok(way.coordinates.some(([x, y]) => x === stop.lon && y === stop.lat));
  }
+});
+
+test('Prospect v27 objective markers use shared source vertices and preserve identified street keys', async () => {
+ const { STREET_JOBS } = await floor('prospect-core.js');
+ const { tileAt, onGrid, inCore, decodeTile } = await floor('kc-grid.js');
+ const { makeGeodesic } = await floor('truth-ave-core.js');
+ const geo=makeGeodesic(), project=(lat,lon)=>geo.toMeters(lat,lon);
+ const evidence=JSON.parse(readFileSync('docs/street-atlas/sources/kc-prospect-v27-tiger2026-osm.json','utf8'));
+ const known=new Set(readFileSync('docs/street-atlas/kc.csv','utf8').trim().split('\n').slice(1).map(r=>r.split(',')[0]));
+ const jobs={'002':'ep002-closed-loop','003':'ep003-dead-wire','005':'ep005-uncollected'};
+ const normal=n=>n.toLowerCase().replace(/(\d+)(st|nd|rd|th)\b/g,'$1').replace(/\b(east|west|north|south|avenue|street|boulevard|road)\b/g,w=>({east:'e',west:'w',north:'n',south:'s',avenue:'ave',street:'st',boulevard:'blvd',road:'rd'})[w]);
+ const distance=(line,x,z)=>Math.min(...line.slice(1).map((q,i)=>{const p=line[i],dx=q.x-p.x,dz=q.z-p.z,t=Math.max(0,Math.min(1,((x-p.x)*dx+(z-p.z)*dz)/(dx*dx+dz*dz||1)));return Math.hypot(x-p.x-t*dx,z-p.z-t*dz)}));
+ assert.equal(evidence.corrections.length,8);
+ assert.equal(new Set(evidence.corrections.flatMap(r=>r.streetKeys)).size,13);
+ for(const r of evidence.corrections){
+  const job=STREET_JOBS.find(j=>j.id===jobs[r.file.slice(8,11)]), stop=job.steps.find(s=>s.label===r.correctedLabel);
+  assert.deepEqual([stop.lon,stop.lat],r.point,r.key);
+  assert.ok(r.offsetM>22 && r.streetKeys.every(k=>known.has(k)),r.key);
+  const t=tileAt(stop.lat,stop.lon);assert.deepEqual([t.c,t.r],r.tile);assert.ok(onGrid(t.c,t.r)&&!inCore(t.c,t.r));
+  assert.equal(new Set(r.ways.map(w=>w.linearId)).size,2);
+  const point=project(stop.lat,stop.lon),round=geo.toLatLon(point.x,point.z);
+  assert.ok(Math.hypot(round.lat-stop.lat,round.lon-stop.lon)<1e-9);
+  const tile=decodeTile({c:t.c,r:t.r,s:r.tileRoads,b:[],a:[],n:[],missing:[]},project);
+  for(const way of r.ways){
+   assert.ok(way.coordinates.some(([x,y])=>x===stop.lon&&y===stop.lat));
+   assert.ok(tile.streets.some(w=>normal(w.name)===normal(way.name)&&distance(w.pts,point.x,point.z)<.2),way.name);
+  }
+  const [ox,oy]=r.osm.coordinate;
+  const offset=Math.hypot((ox-stop.lon)*111195*Math.cos((oy+stop.lat)*Math.PI/360),(oy-stop.lat)*111195);
+  assert.ok(offset<10&&Math.abs(offset-r.osm.offsetM)<.02);
+  assert.equal(new Set(r.osm.ways.map(w=>w.id)).size,2);
+  for(const way of r.osm.ways)assert.ok(way.version&&way.date&&way.nodes.some(([id,x,y])=>id===r.osm.node&&x===ox&&y===oy));
+ }
+ assert.match(evidence.corrections.find(r=>r.key==='riverMarket').correctedLabel,/E 5th St/);
+ const rename=evidence.corrections.find(r=>r.key==='brooksideMlk');
+ assert.ok(rename.nameNote.officialUrl.includes('kcparks.org')&&rename.ways.some(w=>w.name==='Volker Blvd'));
+ assert.equal(evidence.corrections.find(r=>r.key==='gregoryRaytown').municipalityEvidence.GEOID,'2960788');
 });

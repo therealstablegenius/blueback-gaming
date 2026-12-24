@@ -33,7 +33,11 @@ python3 tools/characters/retarget_motion.py --fetch --bvh /tmp/cmu --body axiom0
 
 `she-devil-men.js` uses that player for She Devil's man on foot, on desktop and phone, and adds `createFighter(mesh, { group })` for the fist fight: stance, stepping feet, guard, punches, hit reactions and knockouts, posed from the fight's own timers. It never writes to the fight.
 
-Rig (AXIOM bone names): `hips spine chest neck head jaw eyeL eyeR` and `upperArm foreArm hand upperLeg lowerLeg foot` + `L`/`R`. Metres, Y up, facing +Z, soles on y = 0. Rest pose: standing, arms hanging. Fingers are posed but not boned yet.
+The same file's `createRider(mesh, vehicle, mode)` seats him on She Devil's car, motorcycle, truck, boat and plane. Its `SIT` table gives the place of the hips, feet and hands on each vehicle, in metres; the joints are solved from those every frame, so any body size fits. On the motorcycle he is attached to the part that leans, and his hands follow the turning bars. The shared `seated()` in `kc-vehicles.js` is unchanged; Paseo still uses it, and so do the two brothers in their pickup.
+
+Rig (AXIOM bone names): `hips spine chest neck head jaw eyeL eyeR` and `upperArm foreArm hand upperLeg lowerLeg foot` + `L`/`R`. Metres, Y up, facing +Z, soles on y = 0. Rest pose: standing, arms hanging. The files have no finger bones.
+
+**Hand shapes.** `kc3d/human-hands.js` works out a fist and a grip from the fingers already in the mesh, in the player's browser. A game that wants them calls `giveHands(human)` once `human.userData.humanReady` has given true, then `hands.set(i, { fist, grip })` with 0 for the right hand, 1 for the left, and values from 0 to 1. No value is the relaxed hand. Under a jacket it also leaves out the covered skin and shirt at the shoulders, which used to break through when an arm came up. It works on a copy that shares the vertex data, so the body files and every game that does not ask stay as they were. Only She Devil asks today. It needs a hand built like these (`marcus` and `strong` are tested); on any other figure it returns null and changes nothing.
 
 | Tier | What a player gets |
 |---|---|
@@ -47,7 +51,7 @@ Bodies: `marcus`, `devon`, `elena`, `tasha` (the runners), `strong` (officers, c
 
 | Area | Status | Next step |
 |---|---|---|
-| Base humans | **Live 2026-12-21**: six bodies in every game that uses `buildHuman` | Howard on this rig, keeping his exact face, mole and suit; then Ezmerelda; finger bones; long hair |
+| Base humans | **Live 2026-12-21**: six bodies in every game that uses `buildHuman` | Howard on this rig, keeping his exact face, mole and suit; then Ezmerelda; separate finger bones (today: a fist and a grip shape, She Devil only); long hair |
 | Animation | **Estates player on foot (desktop), 2026-12-22**: captured CMU walk, run and idle with planted feet and leg IK. Every other figure and game keeps the procedural gait | Truth Ave's player and nearby walkers on the same player, then a toe joint, captured turns and stops, and hands |
 | Faces | Blinks, small eye movements, slight smile on the closest detail level | Jaw + viseme shapes, offline lip sync from the existing voice files |
 | Animals | Estate horse work is on `graphics/estates-mounted-rig-20261221` and `graphics/estate-horse-gait-20261221` (issue #25) | Review and land one of the two; seat a skinned rider with rein and stirrup IK |

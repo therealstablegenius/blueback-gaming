@@ -21,13 +21,13 @@ export function walker(canvas, { fov = 68, far = 260, onUse = () => {}, onTap = 
   canvas.addEventListener('pointermove', (e) => { if (document.pointerLockElement === canvas) return look(e.movementX, e.movementY, 0.0022); if (!drag || drag.id !== e.pointerId) return; const dx = e.clientX - drag.x, dy = e.clientY - drag.y; drag.far += Math.abs(dx) + Math.abs(dy); drag.x = e.clientX; drag.y = e.clientY; look(-dx, -dy, -0.004); });
   canvas.addEventListener('pointerup', (e) => { const tap = drag && drag.far < 7; drag = null; if (tap) onTap(new THREE.Vector2(document.pointerLockElement === canvas ? 0 : e.clientX / innerWidth * 2 - 1, document.pointerLockElement === canvas ? 0 : 1 - e.clientY / innerHeight * 2)); });
   W.lock = () => { if (!LOW) canvas.requestPointerLock?.()?.catch?.(() => {}); };
-  W.run = (frame) => { let last = performance.now(); const tick = (now) => {
+  W.run = (frame) => { let last = performance.now(); const tick = (now) => { requestAnimationFrame(tick); try {
     const dt = Math.min(0.05, (now - last) / 1000); last = now; const f = (keys.has('KeyW') || keys.has('ArrowUp') ? 1 : 0) - (keys.has('KeyS') || keys.has('ArrowDown') ? 1 : 0), s = (keys.has('KeyD') ? 1 : 0) - (keys.has('KeyA') ? 1 : 0); eye.yaw += ((keys.has('ArrowLeft') ? 1 : 0) - (keys.has('ArrowRight') ? 1 : 0)) * dt * 1.9;
     eye.dx = -Math.sin(eye.yaw); eye.dz = -Math.cos(eye.yaw); const L = Math.hypot(f, s) || 1, v = W.held ? 0 : (keys.has('ShiftLeft') || keys.has('ShiftRight') ? 8.4 : 4.2) / L, mx = (eye.dx * f - eye.dz * s) * v * dt, mz = (eye.dz * f + eye.dx * s) * v * dt;
     frame(dt, now / 1000, mx, mz); if (!STILL && (mx || mz)) eye.bob += Math.hypot(mx, mz) * 2.1;
     camera.position.set(eye.x, eye.y + (STILL ? 0 : Math.sin(eye.bob * 2) * 0.018), eye.z); camera.rotation.set(eye.pitch, eye.yaw, 0);
     const pr = renderer.getPixelRatio(); if (camera.aspect !== innerWidth / innerHeight || renderer.domElement.width !== Math.floor(innerWidth * pr)) { camera.aspect = innerWidth / innerHeight; camera.fov = innerWidth < innerHeight ? fov + 12 : fov; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight, false); }
-    if (!W.hold) renderer.render(scene, camera); requestAnimationFrame(tick); }; requestAnimationFrame(tick); };
+    if (!W.hold) renderer.render(scene, camera); } catch (e) { console.error('frame failed, loop kept alive:', e); } }; requestAnimationFrame(tick); };
   return W;
 }
 export function board(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return { c, g: c.getContext('2d'), t }; }

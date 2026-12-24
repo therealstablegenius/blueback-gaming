@@ -54,11 +54,11 @@ export const EPISODE = Object.freeze({
 
 // Real Kansas City points (lat/lon), all new this episode — none repeat Episode 1.
 const P = {
-  riverMarket: { lat: 39.108600, lon: -94.582800, label: 'River Market · 5th St & Walnut St' },
+  riverMarket: { lat: 39.108543, lon: -94.581668, label: 'River Market · E 5th St & Walnut St' },
   trumanBroadway: { lat: 39.096000, lon: -94.587500, label: 'Truman Rd & Broadway Blvd' },
-  unionStation: { lat: 39.084600, lon: -94.585900, label: 'Main St & Pershing Rd · Union Station' },
+  unionStation: { lat: 39.084027, lon: -94.584110, label: 'Main St & Pershing Rd · Union Station' },
   westport: { lat: 39.052600, lon: -94.590800, label: 'Westport Rd & Broadway Blvd' },
-  troostLinwood: { lat: 39.066400, lon: -94.571300, label: 'Troost Ave & E Linwood Blvd' },
+  troostLinwood: { lat: 39.068670, lon: -94.571420, label: 'Troost Ave & E Linwood Blvd' },
 };
 
 export const EPISODE_JOB = Object.freeze({

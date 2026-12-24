@@ -1,4 +1,4 @@
-/* SHE DEVIL — how the man you play and the two brothers look while they run, stand and fight.
+/* SHE DEVIL — how the man you play and the two brothers look while they run, ride, stand and fight.
  *
  * Looks only. Everything here reads the game's own numbers (place, speed, move timers, health) and poses joints. It never
  * writes them back, never calls Math.random, and every part falls back to the original motion if a file does not load. */
@@ -23,10 +23,12 @@ export function nightEdge(night) { edge.value.setHex(night ? 0x8d8797 : 0).multi
 function catchLight(root) {
   const seen = new Set();
   root.traverse((o) => { if (!o.isSkinnedMesh || seen.has(o.material)) return; const m = o.material, was = m.onBeforeCompile, key = m.customProgramCacheKey?.() || ''; seen.add(m);
-    m.onBeforeCompile = (sh, r) => { was.call(m, sh, r); sh.uniforms.uEdge = edge; sh.fragmentShader = 'uniform vec3 uEdge;\n' + sh.fragmentShader.replace('#include <opaque_fragment>', '  outgoingLight += uEdge * pow(1. - saturate(dot(normal, normalize(vViewPosition))), 2.6) * (.12 + diffuseColor.rgb);\n#include <opaque_fragment>'); };
+    m.onBeforeCompile = (sh, r) => { was.call(m, sh, r); sh.uniforms.uEdge = edge; sh.fragmentShader = 'uniform vec3 uEdge;\n' + sh.fragmentShader.replace('#include <opaque_fragment>', '  outgoingLight += uEdge * pow(1. - saturate(dot(normal, normalize(vViewPosition))), 2.0) * (.34 + diffuseColor.rgb * .8);\n#include <opaque_fragment>'); };
     m.customProgramCacheKey = () => key + '-edge'; });
 }
-const dress = (mesh) => { mesh.userData.humanReady?.then((ok) => { if (ok) catchLight(mesh); }); };
+let handKit = null;
+/** Night outline, and hands that can close (kc3d/human-hands.js). If that file does not load he keeps the plain hands. */
+const dress = (mesh) => { mesh.userData.humanReady?.then(async (ok) => { if (!ok) return; catchLight(mesh); (await (handKit ||= import('./kc3d/human-hands.js'))).giveHands(mesh); }).catch((e) => console.warn('Hand shapes unavailable; plain hands kept.', e?.message || e)); };
 
 /* ---------------- on foot ---------------- */
 let kit = null;
@@ -109,7 +111,8 @@ export function createFighter(mesh, { group, heavy = false }) {
       for (const [i, arm] of rig.arms.entries()) {
         const side = i ? 1 : -1, bob = 0.014 * Math.sin(now.clock * (heavy ? 3.1 : 4.6) + i * 1.9);
         from.copy(arm.sh.position).applyQuaternion(B).add(chest); const base = i ? to.set(0.1, 1.45 + bob, 0.35) : to.set(-0.09, 1.45 + bob, 0.25); // the lead hand is a little in front
-        if (heavy) base.y -= 0.03; base.lerp(_a.set(side * 0.075, 1.5, i ? 0.33 : 0.29), g); base.z += lean * 0.25; pole.set(side * mix(0.55, 0.2, g), -1, 0.05);
+        if (heavy) base.y -= 0.03; base.lerp(_a.set(side * 0.075, 1.5, i ? 0.4 : 0.38), g); base.z += lean * 0.25; if (jab && i === 0) base.z += 0.17 * out; if (big && i === 1) { base.z += 0.12 * out; base.x += 0.09 * out; } // the guarding hand goes with his head, or it would sink into his neck
+        pole.set(side * mix(0.55, 0.2, g), -1, 0.05);
         if (jab && i === 1) { base.lerp(_a.set(0.04, 1.5, 0.3), w.load * 0.6); base.lerp(_a.set(0.02, 1.53, aim / s), out); pole.x += 0.5 * out; }
         if (big && i === 0) { // out wide and back, then round in an arc
           base.lerp(_a.set(-0.42, heavy ? 1.5 : 1.34, heavy ? -0.12 : 0.1), w.load); if (out > 0) { const arc = Math.sin(Math.PI * Math.min(1, out)) * (1 - w.over); base.lerp(_a.set(0.05, 1.52, Math.min(aim, 0.9) / s), out); base.x -= 0.3 * arc; } base.x += 0.16 * w.over * out; pole.lerp(_a.set(-1, 0.1, -0.15), Math.max(w.load, out));
@@ -117,7 +120,7 @@ export function createFighter(mesh, { group, heavy = false }) {
         to.multiplyScalar(s); to.z -= hit * 0.06 * s; to.y -= hit * 0.05 * s;
         if (limp > 0) to.lerp(_a.set(side * 0.52, 1.18 + (i ? 0.25 : 0), 0.06).multiplyScalar(s), limp);
         reach(arm.sh, arm.elbow, Math.abs(arm.elbow.position.y), hand(), from, B, to, pole, -1, low);
-        const fist = rig.hands?.[i]; if (fist) { fist.scale.set(mix(1.3, 1, limp), mix(0.5, 1, limp), mix(1.25, 1, limp)); fist.rotation.x = 0; } // no finger bones yet: closed up, the hand reads as a fist
+        const fist = rig.hands?.[i]; if (fist) { fist.rotation.x = 0; if (rig.shapes) { rig.shapes.set(i, { fist: 1 - limp }); fist.scale.setScalar(1); } else fist.scale.set(mix(1.3, 1, limp), mix(0.5, 1, limp), mix(1.25, 1, limp)); } // a real fist that opens when he is knocked out; without the shapes the hand is pressed short
       }
 
       // knocked out: he goes over from the feet and settles on the ground
@@ -125,4 +128,46 @@ export function createFighter(mesh, { group, heavy = false }) {
       const body = 0.92 * s * drop * (p.down || 0), yaw = mesh.rotation.y; shade.position.set(mesh.position.x + Math.sin(yaw) * body, group.userData.floor + 0.015, mesh.position.z + Math.cos(yaw) * body); shade.rotation.z = yaw; shade.scale.set(1, 1 + 0.75 * drop, 1);
     },
     remove() { shade.removeFromParent(); shade.geometry.dispose(); shade.material.dispose(); } };
+}
+
+/* ---------------- riding and driving ---------------- */
+/** Where he sits and what he holds, in metres on the vehicle: hips, feet (ankle side, sole height, forward), hands (side, height, forward), lean of the trunk. */
+const SIT = {
+  bike: { hip: [0, 0.985, -0.3], lean: 0.5, foot: [0.2, 0.432, -0.27], toe: 0.12, out: 0.42, knee: 0.35, duck: 0.42 }, // hands come from the bars themselves
+  car: { hip: [0.36, 0.44, -0.12], lean: -0.14, foot: [0.13, 0.27, 0.62], toe: -0.5, hand: [0.16, 0.84, 0.36], knee: 0.12, duck: 0.45, light: 0.11 }, // the light figure sits taller: this much lower keeps his hair under the roof
+  truck: { hip: [0.42, 1.05, 0.05], lean: -0.06, foot: [0.14, 0.74, 0.66], toe: -0.35, hand: [0.17, 1.42, 0.5], knee: 0.14, duck: 0.45 },
+  boat: { hip: [0, 1.06, -0.72], lean: 0.14, foot: [0.16, 0.64, -0.32], toe: 0, hand: [0.17, 1.25, -0.17], knee: 0.3, duck: 0.35 },
+  plane: { hip: [0.22, 1.28, 0.62], lean: -0.04, foot: [0.09, 1.0, 1.2], toe: -0.4, hand: [0.13, 1.5, 1.1], knee: 0.12, duck: 0.3 },
+};
+/** Seats him on a vehicle and keeps him there: hips on the seat, feet and hands on their places, whatever body has loaded. The game's own numbers are only read. */
+export function createRider(mesh, vehicle, mode) {
+  const rig = mesh.userData.rig, at = SIT[mode], bike = mode === 'bike', frame = (bike && vehicle.userData.body) || vehicle, size = mesh.scale.x; dress(mesh); frame.add(mesh); mesh.rotation.set(0, 0, 0); // on a motorcycle he belongs to the part that leans
+  const fork = bike ? frame.children.find((o) => o.isGroup && Math.abs(o.position.z - 0.5) < 1e-6 && Math.abs(o.position.y - 0.95) < 1e-6) : null;
+  const P = new V(), H = new Q(), S = new Q(), C = new Q(), B = new Q(), low = new Q(), from = new V(), to = new V(), pole = new V(), chest = new V(), e = new E(), now = { duck: 0, tilt: 0, t: 0 };
+  let strap = null; mesh.userData.humanReady?.then((ok) => { const o = ok && mesh.getObjectByName('bag-strap'); if (o) strap = { o, at: o.position.clone(), q: o.quaternion.clone() }; });
+  const local = (v) => v.sub(mesh.position).divideScalar(size);
+  const update = (dt, { duck = false, turn = 0 } = {}) => {
+    const s = rig.s, hipY = rig.hipY ?? 0.98 * s; animateHuman(mesh, dt, 0, 0); // breathing, blinking and eyes; the rest is set below
+    now.t += dt; now.duck = mix(now.duck, duck ? 1 : 0, near(9, dt)); now.tilt = mix(now.tilt, clamp(turn, -1, 1), near(6, dt)); const d = now.duck, tilt = now.tilt, lean = at.lean + d * at.duck + (bike && !rig.hands ? 0.3 : 0); // the light figure has shorter arms: he bends further to reach the bars
+    mesh.position.set(at.hip[0], at.hip[1] - hipY * size - (bike ? 0 : d * 0.16) - (rig.hands ? 0 : at.light || 0), at.hip[2]); rig.hips.position.copy(P.set(bike ? tilt * -0.03 : 0, hipY, 0));
+    rig.hips.quaternion.copy(H.setFromEuler(e.set(lean * 0.45, 0, 0, 'YXZ'))); rig.spine.quaternion.copy(S.setFromEuler(e.set(lean * 0.35, 0, tilt * 0.06, 'YXZ'))); rig.chestJ.quaternion.copy(C.setFromEuler(e.set(lean * 0.2 + 0.01 * Math.sin(now.t * 1.7), -tilt * 0.05, tilt * 0.06, 'YXZ')));
+    rig.neck.quaternion.setFromEuler(e.set(-lean * 0.45, -tilt * 0.12, -tilt * 0.1, 'YXZ')); rig.head.quaternion.setFromEuler(e.set(-lean * 0.4 + (bike ? 0.05 : 0.02) + d * 0.1, -tilt * 0.14, -tilt * 0.12, 'YXZ')); // eyes stay on the road, head nearer level than the machine
+    for (const [i, leg] of rig.legs.entries()) {
+      const side = i ? 1 : -1, sole = hipY + leg.hip.position.y + leg.knee.position.y + leg.ankle.position.y;
+      from.copy(leg.hip.position).applyQuaternion(H).add(P); local(to.set(mesh.position.x + side * at.foot[0], at.foot[1] + sole * size, at.foot[2]));
+      reach(leg.hip, leg.knee, Math.abs(leg.knee.position.y), Math.abs(leg.ankle.position.y), from, H, to, pole.set(side * at.knee, bike ? 0.55 : 1, 1), 1, low);
+      leg.ankle.quaternion.copy(_qb.copy(low).invert()).multiply(_qa.setFromEuler(e.set(at.toe, side * 0.12, 0, 'YXZ')));
+    }
+    B.copy(H).multiply(S).multiply(C); chest.copy(rig.chestJ.position).applyQuaternion(_qa.copy(H).multiply(S)).add(_x.copy(rig.spine.position).applyQuaternion(H)).add(P);
+    if (strap) { _qa.setFromEuler(e.set(-lean * 0.2, 0, 0, 'YXZ')); strap.o.quaternion.copy(_qa).multiply(strap.q); strap.o.position.copy(strap.at).applyQuaternion(_qa); strap.o.position.z += lean * 0.07; } // the bag strap follows the bend of his back
+    if (fork) fork.updateMatrix();
+    for (const [i, arm] of rig.arms.entries()) {
+      const side = i ? 1 : -1; from.copy(arm.sh.position).applyQuaternion(B).add(chest);
+      if (fork) to.set(side * 0.285, 0.1, -0.03).applyMatrix4(fork.matrix).add(rig.shapes ? _a.set(0, 0.06, -0.061) : _a.set(0, 0.045, -0.045)); // the wrist sits just behind and above the grip
+      else { const a = tilt * 0.5; to.set(mesh.position.x + side * at.hand[0] * Math.cos(a), at.hand[1] + side * at.hand[0] * Math.sin(a), at.hand[2] - 0.07); }
+      reach(arm.sh, arm.elbow, Math.abs(arm.elbow.position.y), Math.abs(rig.hands?.[0]?.position.y || 0.27 * s), from, B, local(to), pole.set(side * (at.out || 0.5), -1, -0.1), -1, low);
+      const fist = rig.hands?.[i]; if (fist) { if (rig.shapes) { rig.shapes.set(i, { grip: 1 }); fist.scale.setScalar(1); } else fist.scale.set(1.2, 0.6, 1.2); if (fork) fist.quaternion.copy(_qb.copy(low).invert()).multiply(_qa.setFromEuler(e.set(-1.15, side * 0.1, 0, 'YXZ'))).multiply(_qb.setFromAxisAngle(_y.set(0, 1, 0), side * -1.35)); else fist.rotation.x = -0.5; } // palms down over the grips
+    }
+  };
+  update(0); return { update, now };
 }

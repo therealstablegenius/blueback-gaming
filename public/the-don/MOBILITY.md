@@ -1,0 +1,59 @@
+# Vehicle operations — original arcade expansion
+
+This isolated feature adds a selectable 21-vehicle fleet, original procedural geometry, an AI companion craft, cockpit/station and chase cameras, a five-gate course, and nine fictional underground operations-center sectors. Campaign completion, inventory and character/dialogue files remain unchanged. No imported military model pack, real-world facility layout, external audio, or operational training mechanics are included.
+
+## Fleet
+
+| Class | Original vehicles | Playable functions |
+| --- | --- | --- |
+| Fighter jets | Zephyr Escort, Aster Vanguard, Solstice Dart | Cockpit, chase, elevation, steering, power, signal beacon |
+| Helicopters | Wren Lift, Orchid Lift | Cockpit, chase, animated rotors, elevation |
+| Airlift and unmanned | Cloudline Airlift, Kite Surveyor | Cockpit or remote station, formation course |
+| Personal aerial craft (10) | Petal Wing, Spark Flight Bike, Veil Cloud Glider, Humming Fan Board, Arc Halo Pod, Mistral Twin Lift, Lark Sky Trike, Comet Jet Sled, Lumen Ring Flyer, Drift Canopy Flyer | Open flight deck or cockpit, chase, distinct handling and silhouettes |
+| Hovercraft | Tideglide | Bridge, chase, coastal route, rescue beacon |
+| Tactical karts | Dustline, Shieldrunner | Driver station, chase, cave exploration and abstract rapid-pulse visual effects |
+| Submarine | Deepwatch Explorer | Control room, underwater course, depth, survey pulse, rescue beacon, lights, power and system reserve |
+
+Both protagonist and companion roles are selectable. In companion mode the fictional Don accompanies the player in a second vehicle; in protagonist mode a fictional coalition partner accompanies the player. No physical cockpit character model or new spoken dialogue is included. Steering, forward pace, elevation/depth and checkpoint scoring are game abstractions, not physical aircraft or submarine systems. Auxiliary effects consume reserve and have a cooldown.
+
+## Underground centers
+
+From the campaign home choose Vehicle operations, or use **Cave operations center** in the briefing for any episode. The episode number and kart selection are carried into the hangar. Each center features illuminated elevated decks, banks of fictional consoles, broad cavern areas, rock arches and pillars, and shared driving-route geometry with sector-specific identity and colors.
+
+1. Ember Vault
+2. Cedar Hollow
+3. Silver Atrium
+4. Echo Nexus
+5. Amber Grotto
+6. Jade Hall
+7. Meridian Cavern
+8. Lantern Citadel
+9. Garden Core
+
+All nine ground arenas now have a visible original rock arch and a green minimap marker near the starting area. Approach the cave indicated by the HUD, then press E, use the touch Interact button, select Enter cave, or use the existing controller interaction mapping. The surface simulation pauses in place while an embedded cave kart operation opens with the current episode and role. Return to the surface mission using the top bar or the embedded return link; the original ground run resumes. The centers currently share modular architecture, not seamless underground terrain meshes. Interior pedestrian interaction, individual narrative objectives, and persistent cave inventory are future integration work.
+
+## Controls and performance
+
+WASD or arrow keys steer and change elevation/depth; +/− changes power; C switches cameras; Space triggers the primary auxiliary; Escape pauses. Touch controls provide the same basic motions and visible command buttons. A standard gamepad's left stick, bumpers and primary button are integrated for steering, power and auxiliary. Position and movement pause when the game is paused or loses focus.
+
+Geometry is procedurally constructed using the existing Blueback Three.js module and physically based standard materials, low-segment primitives, locally generated terrain and shared scene resources. There are no downloaded textures or new binary assets. The renderer caps device pixel ratio, disposes geometry/materials on exit and releases its WebGL context. Explicit vehicle LOD variants, performance profiling on target mobile hardware, and full controller-menu navigation are not yet included.
+
+## Verification
+
+- `node --test the-don-tests/*.test.mjs`: 23 passing test groups, including 42 vehicle/role runs, all nine cave sectors, pause, bounded simulation state and auxiliary cooldown/reserve.
+- `the-don-tests/mobility_browser.py`: Chromium software WebGL, all 21 desktop selections and five touch-emulated mobile selections successfully exercised station and chase views, movement, auxiliary, pause and resource release with no page errors.
+- `the-don-tests/mobility_links_browser.py`: checks every briefing link and opens episode 9 with the chosen campaign role and kart.
+- `the-don-tests/cave_entrance_browser.py`: browser regression for entering an actual arena portal, kart gameplay, frozen ground state and returning to the same surface run in both roles.
+- Physical devices, physical gamepads, production deployment and high-fidelity FPS benchmarking were not tested.
+
+## Fleet geometry and quality checkpoint — December 23, 2026 (Kansas City)
+
+All 21 playable vehicles now have two explicit operation-only mesh tiers; the original standard display mesh remains the default for headquarters callers. Detailed mode smooths curved PBR shells, adds fictional canopy/instrument surfaces, hull trim, running lights, rotorcraft panels, kart hubs, and individual silhouettes for the Aster and Kite. Reduced mode keeps the recognizable body and animated rotor silhouette with fewer segments and ornaments. These are original stylized visual assets, not accurate replicas or detailed real-world systems.
+
+- Hangar **Render detail**: Auto uses a reduced tier and pixel-ratio cap of 1 on narrow/touch devices; desktop Auto switches vehicle detail with a 36/44 game-unit distance hysteresis. Detailed and Reduced explicitly override distance. Both player and partner use the same rules; their rotors use the same simulation clock on both tiers. Existing movement, camera, controls, nine cave sectors, and course completion are unchanged.
+- `TheDonMobility.graphics()` returns actual latest renderer triangle/draw-call counts, pixel ratio, active vehicle LODs and visible flags during a run, and null after returning to the hangar. This is renderer-counter instrumentation, not an FPS or physical-device benchmark.
+- Geometry check: 21/21 models, detailed 696–2,616 triangles / 7–17 meshes; reduced 100–336 triangles / 4–10 meshes. Both tiers have finite geometry and PBR standard materials. No imported model or texture downloads. Both tiers are disposed with the vehicle scene; only one tier is visible per vehicle.
+- Isolated Node 24: **33/33** groups passed, including the original 30 groups and new all-fleet geometry, LOD hysteresis, and graphics-quality checks. Chromium 158 software WebGL: **24/24** detail-mode trials (six desktop craft and two touch-emulated mobile craft, three quality modes each; both roles). Render counters, model reductions, manual override, auto resolution, camera, pause and resource release passed with zero uncaught page errors.
+- Example actual chase-view scene counters, detailed → reduced: desktop Zephyr 9,386 → 4,978 triangles; desktop Wren 7,106 → 4,722; mobile Deepwatch 13,660 → 9,316 with pixel ratio 1.4 → 1. Cave kart scene remains draw-call heavy (268 → 254 draws); static scenery batching is the next optimization candidate. Scene counts vary with camera/frustum. No physical-device FPS claim.
+- Reuse review: main's existing `aero-vehicles.js` groups same-material parts and animates vehicle assemblies; the existing `boat-core.js` and `truth-ave-carphysics.js` are real-route/road-specific and intentionally not imported. The existing Axiom Hyper Engine has adaptive quality concepts; the new setting applies lightweight device/camera-based quality using the shipped Three.js runtime without importing another renderer or modifying unrelated games.
+- Branch integration: tested against arsenal head `edda55ea067297c9597bfa10a3ff0f0b55603cb1`. The production branch advanced independently to `0f307cbb89c2c7426d94e946802a2f3e2a2d0482` with a character rig. This milestone changes only mobility assets/UI/tests and does not overwrite or merge that rig. A coordinated integration test against both workers' revisions remains a release-gate requirement.

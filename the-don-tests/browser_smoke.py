@@ -1,0 +1,76 @@
+from playwright.sync_api import sync_playwright
+import json, os
+from pathlib import Path
+url=os.getenv('THE_DON_BASE_URL','http://127.0.0.1:8784/the-don/index.html')
+executable=os.getenv('CHROMIUM_EXECUTABLE')
+screenshot_dir=os.getenv('THE_DON_SCREENSHOT_DIR')
+with sync_playwright() as p:
+    browser=p.chromium.launch(**({'executable_path':executable} if executable else {}),headless=True,args=['--no-sandbox','--disable-dev-shm-usage','--use-angle=swiftshader','--enable-unsafe-swiftshader'])
+    for label,opts in [('desktop',dict(viewport={'width':1366,'height':768})),('mobile',dict(viewport={'width':390,'height':844},device_scale_factor=2,has_touch=True,is_mobile=True))]:
+      for mode in ['ally','don']:
+        ctx=browser.new_context(**opts)
+        pg=ctx.new_page()
+        errors=[]
+        pg.on('pageerror',lambda e: errors.append(str(e)))
+        pg.goto(url,wait_until='domcontentloaded',timeout=30000)
+        pg.wait_for_function("()=>(document.body.dataset.ready === 'true')",timeout=45000)
+        pg.locator('summary').click()
+        assert pg.get_by_text('Historical quotation (not gameplay):',exact=False).count()==2
+        pg.locator('summary').click()
+        pg.locator('#play-'+mode).click()
+        pg.locator('#continue').click()
+        pg.locator('#launch').click()
+        pg.wait_for_function("()=>(window.TheDon.snapshot().screen === 'playing')")
+        snap=pg.evaluate('window.TheDon.snapshot()')
+        assert snap['mode']==mode and snap['episode']==1
+        assert snap['rig']['player']['don']==(mode=='don') and snap['rig']['ally']['don']==(mode=='ally')
+        expected='THE DON' if mode=='ally' else 'COALITION PARTNER'
+        assert snap['character']['speaker']==expected, snap
+        assert '[fictional dialogue]' in pg.locator('#caption').inner_text()
+        if label=='mobile':
+          assert pg.locator('#touch-interact').is_visible()
+          pg.locator('#touch-interact').tap()
+        else: pg.keyboard.press('e')
+        pg.wait_for_function("()=>(window.TheDon.snapshot().character.lastContext === 'checkin' && window.TheDon.snapshot().character.trust >= 51)",timeout=12000)
+        assert expected in pg.locator('#caption').inner_text()
+        before=pg.evaluate('window.TheDon.snapshot().player.x')
+        if label=='mobile':
+          pos=pg.locator('[data-key=ArrowRight]').bounding_box()
+          client=ctx.new_cdp_session(pg)
+          client.send('Input.dispatchTouchEvent',{'type':'touchStart','touchPoints':[{'x':pos['x']+pos['width']/2,'y':pos['y']+pos['height']/2}]})
+          pg.wait_for_timeout(900)
+          client.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]})
+        else:
+          pg.keyboard.down('d'); pg.wait_for_timeout(900); pg.keyboard.up('d')
+        pg.wait_for_function("v=>window.TheDon.snapshot().player.x > v + .05",arg=before,timeout=15000)
+        assert 'Simulated team' in pg.locator('#character-status').inner_text()
+        pg.locator('#pause').click()
+        pg.wait_for_function("()=>(window.TheDon.snapshot().screen === 'paused')")
+        paused=pg.evaluate('window.TheDon.snapshot()')
+        pg.locator('#inspect-character').click()
+        pg.wait_for_function("()=>(window.TheDon.snapshot().inspecting === true)")
+        assert pg.locator('#inspect-character').get_attribute('aria-pressed')=='true'
+        assert not pg.locator('#radar').is_visible() and not pg.locator('#touch').is_visible()
+        assert pg.locator('#pause').is_visible()
+        assert 'Original fictional character design' in pg.locator('#caption').inner_text()
+        view=pg.evaluate('window.TheDon.snapshot()')
+        assert view['player']==paused['player'] and view['ally']==paused['ally'] and view['progress']==paused['progress']
+        if screenshot_dir:
+          Path(screenshot_dir).mkdir(parents=True,exist_ok=True)
+          pg.screenshot(path=str(Path(screenshot_dir)/f'don-{label}-{mode}-character.png'),timeout=18000)
+        pg.locator('#inspect-character').click()
+        assert not pg.evaluate('window.TheDon.snapshot().inspecting')
+        pg.locator('#inspect-character').click()
+        pg.locator('#pause').click()
+        pg.wait_for_function("()=>(window.TheDon.snapshot().screen === 'playing')")
+        assert not pg.evaluate('window.TheDon.snapshot().inspecting')
+        assert pg.locator('#radar').is_visible()
+        assert not pg.locator('#inspect-character').is_visible()
+        assert not errors,errors
+        if screenshot_dir:
+          Path(screenshot_dir).mkdir(parents=True,exist_ok=True)
+          pg.screenshot(path=str(Path(screenshot_dir)/f'don-{label}-{mode}.png'),timeout=18000)
+        print(json.dumps({'viewport':label,'mode':mode,'speaker':expected,'move_x':pg.evaluate('window.TheDon.snapshot().player.x')-before,'page_errors':errors}),flush=True)
+        ctx.close()
+    browser.close()
+

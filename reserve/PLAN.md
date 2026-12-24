@@ -1,0 +1,54 @@
+# The Reserve: 1,000 episodes held for special releases
+
+Howard's direction, 2026-12-23: "Have the new games in reserve and ready so let's have 1000 episodes in equal measure spread across all games evenly and we will release them as special releases."
+
+His choices (2026-12-23):
+- **Games:** the nine story and mission games below, evenly.
+- **Stories:** evergreen. Each episode is built on each city's real history, legends, landmarks and streets, so it stays good whenever it is released. No news hooks in reserve episodes.
+- **Release:** a weekly drop.
+- **Quality:** the same bar as the live episodes today: real map-checked streets, a full story, every line voiced, tests.
+
+## How the reserve works
+
+1. **Building** (nightly worker): each episode is written in its game's own format but saved under `reserve/<game>/`, never in the live game folders. `deploy/build-casino.mjs` does not copy `reserve/`, so nothing here reaches the site or a player's browser until it is released.
+2. **Releasing** (weekly worker): every Friday evening the release worker takes the next episodes in the queue (2 or 3 per game, about 20 a week), moves them into the live game, wires them in, runs every test and pushes to main, which deploys. It records the drop in `reserve/RELEASES.md`.
+3. **Order:** within a game, episodes release in the number order they were built. Each game's episodes get darker as the numbers go up, as the live series do.
+
+## The nine games and their share
+
+| # | Game | Live folder and format | Reserve folder | Target | Built | Released |
+|---|---|---|---|---|---|---|
+| 1 | Truth Ave (Kansas City) | `truth-ave-episodes/episode-NNN-*.js`, wired in `axiom0-casino/floor/prospect-core.js` | `reserve/truth-ave/` | 112 | 0 | 0 |
+| 2 | Show Me the Dark (St. Louis) | `NIGHTS` in `axiom0-casino/floor/stl-nights.js` (one `Night` entry each) | `reserve/show-me-the-dark/` | 111 | 0 | 0 |
+| 3 | Kansas City Werewolf (London, Dubai, Cape Town, Tokyo, Anchorage) | A new night for one city: nine stages and nine nightmares in the shape of a city in `werewolf-tour.js`. Rotate the five cities evenly. | `reserve/werewolf/` | 111 | 0 | 0 |
+| 4 | Infinite Queen Trilogy | `LEVELS` in `axiom0-casino/floor/queen-core.js` | `reserve/infinite-queen/` | 111 | 0 | 0 |
+| 5 | HEAVELL | Side chapters (Soul Ledger trials) in the shape of `CHAPTERS` in `heavell-core.js`. They never change the 36-chapter canon or its four endings. | `reserve/heavell/` | 111 | 0 | 0 |
+| 6 | Black Salt | New nights of the drive, in the shape of `salt-core.js` | `reserve/black-salt/` | 111 | 0 | 0 |
+| 7 | Badly Broken | New chapters in the shape of `CHAPTERS` in `badly-core.js` | `reserve/badly-broken/` | 111 | 0 | 0 |
+| 8 | Ales Circle | New chapters in the shape of `CHAPTERS` in `ales-core.js` | `reserve/ales-circle/` | 111 | 0 | 0 |
+| 9 | In the Margin | New expeditions in the shape of `in-the-margin/game/js/` | `reserve/in-the-margin/` | 111 | 0 | 0 |
+| | **Total** | | | **1,000** | **0** | **0** |
+
+Build evenly: always build next for the game with the lowest Built count (ties go to the lower row number). Update this table in the same commit as each episode.
+
+## What counts as one episode
+
+One playable unit in that game's own sense: a Truth Ave job, a St. Louis night, a werewolf night, a Queen level, a HEAVELL side chapter, a Black Salt night, a Badly Broken or Ales Circle chapter, an In the Margin expedition. Each one has:
+
+- a title and number, and a darkness level that rises within the game
+- a new real place or street for that city, not used by an earlier episode of the same game, checked against `axiom0-casino/floor/local-city-streets.js` or `maps/streets/` (real block lengths and cross streets; show the OpenStreetMap credit when `maps/streets/` is used)
+- one new rule, threat or skill use, so it plays differently from the last
+- every line written to be voiced, and at least two Soul Ledger or story choices where the game has them
+- a true, sourced history or landmark fact where the game shows facts, with the source in the file header
+- a test in that game's test file proving it loads, starts and can be finished
+
+Werewolf nights need the engine to choose a night per city (for example `?night=2`). The first reserve werewolf episode adds that, behind a test, without changing night 1 of any city.
+
+## Rules for every reserve episode
+
+- Evergreen only: real history, landmarks, legends and streets. No current news.
+- Never a real victim, resident or private person. Accuse no real official or company. Never state an invented fact as history.
+- No names or passages from published books, films or songs.
+- Play credits only: no real money, crypto payment or extraction mechanics (no engineered near-misses, no loss-disguised-as-win celebration, no chase prompts).
+- Howard's mole on the right side of his face stays in any picture of him.
+- Keep each game's established story, rules and canon.

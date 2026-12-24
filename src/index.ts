@@ -1,7 +1,7 @@
 import {sh9Release} from './sh9-release.ts';
 import {DurableObject} from 'cloudflare:workers';
 import {MachineCore,SECURITY,OPERATIONAL_RATES} from './machine.ts';
-import {siteAssetPath,sitePagePolicy,assetType,assetCacheControl,siteRedirect} from './site-assets.ts';
+import {siteAssetPath,sitePagePolicy,assetType,assetCacheControl,siteRedirect,siteFrameOptions} from './site-assets.ts';
 import {readTenants,readTenantSecrets,tenantForHost,tenantObjectName,tenantOracleAccount} from './tenancy.ts';
 import {hostSelector,openingSelector} from './ezmerelda.ts';
 import {WorldHub} from './world.ts';
@@ -17,7 +17,7 @@ import {DragHub} from './drag-hub.ts';
 import {TourHub} from './tour-hub.ts';
 import {ChessHall} from './chess.ts';
 type Env={AI?:{run:(m:string,o:any)=>Promise<any>},OLLAMA?:Fetcher,OLLAMA_MODEL?:string,ASSETS:Fetcher,MACHINE:DurableObjectNamespace<Machine>,MODE:string,SAAS_REQUIRED?:string,TENANT_HOSTS?:string,TENANT_SECRETS?:string,ADMIN_API_KEY?:string,ORACLE_READ_KEY?:string,ORACLE_SIGNING_KEY?:string,ORACLE_PEER_WALLET_ADDRESS?:string};
-const ROUTES=new Set(['/slaughterhouse9/ws','/drag/ws','/tour/ws','/health','/cabinet-settings','/progressive-display','/demo/session','/balance','/game-rules','/machine-math','/activity','/payouts','/fairness/commitment','/spin','/demo/deposit','/request-payout','/create-checkout-session','/webhook','/deposit','/live/payout','/api/oracle/events','/api/oracle/heartbeat','/api/admin/audit','/api/admin/sweep-rake','/api/admin/settings','/api/admin/status','/api/admin/fleet','/api/admin/fleet/enroll','/api/admin/fleet/command','/api/admin/fleet/report','/fleet/pair','/fleet/heartbeat','/api/stage/queue','/api/admin/stage/queue','/world/ws','/truth-ave/ws','/arena/ws','/truth-ave/opening','/limits','/reality-check']);
+const ROUTES=new Set(['/slaughterhouse9/ws','/drag/ws','/tour/ws','/cabinet-settings','/progressive-display','/demo/session','/balance','/game-rules','/machine-math','/activity','/payouts','/fairness/commitment','/spin','/demo/deposit','/request-payout','/create-checkout-session','/webhook','/deposit','/live/payout','/api/oracle/events','/api/oracle/heartbeat','/api/admin/audit','/api/admin/sweep-rake','/api/admin/settings','/api/admin/status','/api/admin/fleet','/api/admin/fleet/enroll','/api/admin/fleet/command','/api/admin/fleet/report','/fleet/pair','/fleet/heartbeat','/api/stage/queue','/api/admin/stage/queue','/world/ws','/truth-ave/ws','/arena/ws','/truth-ave/opening','/limits','/reality-check']);
 export class Machine extends DurableObject<Env>{
  core:MachineCore;
  store:{exec:(sql:string,...a:any[])=>any[],tx:<T>(fn:()=>T)=>T};
@@ -82,6 +82,12 @@ export default {
   if(env.MODE!=='DEMO_ONLY')return new Response('Live mode is disabled',{status:503});
   if(env.SAAS_REQUIRED==='true'&&!env.TENANT_HOSTS)return new Response('Tenant configuration unavailable',{status:503,headers:{'Cache-Control':'no-store'}});
   const url=new URL(request.url),path=url.pathname;
+  // Health is intentionally independent of Durable Object / SQLite so it remains 200 even when production storage is full, reset, or throwing (Incident #83, Dec 23).
+  // HEAD must also return 200 with no body so monitors and load-balancers that probe with HEAD succeed.
+  if(path==='/health'&&(request.method==='GET'||request.method==='HEAD')){
+    const body=request.method==='HEAD'?null:JSON.stringify({ok:true,mode:env.MODE,ts:Date.now()});
+    return new Response(body,{status:200,headers:{...SECURITY,'Content-Type':'application/json; charset=utf-8','Cache-Control':'no-store'}});
+  }
   let objectName='axiom-demo-v2';
   if(env.TENANT_HOSTS){
     let tenants;
@@ -92,7 +98,13 @@ export default {
   }
   if(path==='/api/street-talk')return streetTalk(request,env);
   // Published rules and odds need no database, so they stay readable even when the game server is down.
-  if(path==='/game-rules'&&request.method==='GET')return new Response(JSON.stringify({mode:env.MODE,rules:RULES,math:MATH,operationalRates:OPERATIONAL_RATES,progressiveRate:PROGRESSIVE_POLICY.ratePercent,rulesHashes:{classic:await rulesHash('classic'),single:await rulesHash('single'),five:await rulesHash('five'),royale:await rulesHash('royale')}}),{headers:{...SECURITY,'Content-Type':'application/json; charset=utf-8'}});
+  if(path==='/game-rules'&&(request.method==='GET'||request.method==='HEAD')){
+    try{
+      const hashes={classic:await rulesHash('classic'),single:await rulesHash('single'),five:await rulesHash('five'),royale:await rulesHash('royale')};
+      const body=request.method==='HEAD'?null:JSON.stringify({mode:env.MODE,rules:RULES,math:MATH,operationalRates:OPERATIONAL_RATES,progressiveRate:PROGRESSIVE_POLICY.ratePercent,rulesHashes:hashes});
+      return new Response(body,{headers:{...SECURITY,'Content-Type':'application/json; charset=utf-8'}});
+    }catch(e){return outage(e);}
+  }
   if(path==='/api/kc-today')return kcToday(request,{cache:(caches as any).default,waitUntil:ctx&&((p)=>ctx.waitUntil(p))});
   if(path.startsWith('/api/kc/'))return (await kcMap(request,{cache:(caches as any).default,waitUntil:ctx&&((p)=>ctx.waitUntil(p))}))!;
   if(ROUTES.has(path)||path.startsWith('/casino/')){try{return await env.MACHINE.get(env.MACHINE.idFromName(objectName)).fetch(request);}catch(e){return outage(e);}}
@@ -109,6 +121,7 @@ export default {
   const type=assetType(assetPath,headers.get('Content-Type'));if(type&&response.ok)headers.set('Content-Type',type);
   const policy=sitePagePolicy(assetPath);
   if(policy)headers.set('Content-Security-Policy',policy);
+   const frameOptions=siteFrameOptions(assetPath);if(frameOptions)headers.set('X-Frame-Options',frameOptions);
   if(policy&&policy.includes('youtube-nocookie'))headers.set('Referrer-Policy','strict-origin-when-cross-origin'); // embedded players need the origin (YouTube error 153)
   headers.set('Cache-Control',assetCacheControl(assetPath,response.status));
   return new Response(response.body,{status:response.status,statusText:response.statusText,headers});

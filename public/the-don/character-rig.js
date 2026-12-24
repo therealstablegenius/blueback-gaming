@@ -1,0 +1,143 @@
+// Original stylized geometry authored for THE DON. No scan, third-party likeness or voice asset.
+// A transform hierarchy (not a skinned mesh) with physically based surface parameters.
+import * as T from '../casino-floor/three.module.js';
+const mat=(color,roughness=.8,metalness=0)=>new T.MeshStandardMaterial({color,roughness,metalness});
+const group=(parent,x=0,y=0,z=0)=>{const g=new T.Group();g.position.set(x,y,z);parent.add(g);return g};
+const mesh=(parent,geo,m,x=0,y=0,z=0)=>{const o=new T.Mesh(geo,m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o};
+const ell=(parent,m,x,y,z,a,b,c,segments=16)=>{const o=mesh(parent,new T.SphereGeometry(1,segments,12),m,x,y,z);o.scale.set(a,b,c);return o};
+const block=(parent,m,x,y,z,a,b,c)=>mesh(parent,new T.BoxGeometry(a,b,c),m,x,y,z);
+const taper=(parent,m,x,y,z,top,bottom,h)=>mesh(parent,new T.CylinderGeometry(top,bottom,h,12),m,x,y,z);
+function curve(parent,m,points,r){return mesh(parent,new T.TubeGeometry(new T.CatmullRomCurve3(points.map(v=>new T.Vector3(...v))),12,r,6,false),m)}
+function sculptHead(parent,skin,don){
+  const geo=new T.SphereGeometry(1,32,24),p=geo.attributes.position;
+  for(let i=0;i<p.count;i++){
+    const x=p.getX(i),y=p.getY(i),z=p.getZ(i);
+    // Fuller lower cheeks, a narrower temple, and a flattened chin; original stylized anatomy.
+    const cheek=don?1+.095*Math.exp(-((y+.28)**2)/.15):1;
+    const jaw=1-.13*Math.max(0,-y-.25);
+    const chin=Math.max(-.94,y);
+    p.setXYZ(i,x*.275*cheek*jaw,chin*.34,z*.247*(1+.045*Math.max(0,-y)));
+  }
+  geo.computeVertexNormals();return mesh(parent,geo,skin,0,.02,0);
+}
+export function buildCharacterRig(don=false,civilian=false){
+  const root=new T.Group(),body=group(root),chest=group(body,0,1.0,0);
+  const cloth=mat(civilian?0xb08e65:don?0x273343:0x4d5549,.88),armor=mat(don?0x354552:0x41483d,.73),pants=mat(don?0x253442:0x383c35,.88),boot=mat(0x1b2226,.62),skin=mat(don?0xe1b18d:0xb98b70,.73),skinShadow=mat(don?0xd19c80:0xaa8068,.82),hair=mat(don?0xc7a16b:0x332d27,.68),hairLight=mat(don?0xe4c58b:0x4a3e35,.72),white=mat(0xe8e7dd,.64),dark=mat(0x212b2d,.44),tie=mat(0x9d2933,.76),lip=mat(don?0xb97668:0x935d54,.72);
+  const torso=ell(chest,cloth,0,.39,0,.39,.51,.224,20);torso.scale.z=.245;
+  ell(chest,armor,0,.39,.075,.338,.35,.19);
+  block(chest,boot,0,.0,.01,.61,.15,.43);
+  taper(chest,skin,0,.94,0,.123,.142,.22);
+  if(don){
+    // Pale shirt opening, separate lapels, knot and tapered tie read clearly at gameplay distance.
+    const shirt=block(chest,white,0,.72,.231,.27,.24,.05);shirt.rotation.x=-.09;
+    for(const side of [-1,1]){const lapel=block(chest,cloth,side*.17,.62,.252,.14,.34,.06);lapel.rotation.z=side*.36;}
+    const knot=block(chest,tie,0,.73,.282,.10,.10,.055);knot.rotation.z=Math.PI/4;
+    const blade=taper(chest,tie,0,.48,.266,.043,.068,.39);blade.scale.z=.29;
+  }
+  const head=group(chest,0,1.23,0);sculptHead(head,skin,don);
+  for(const side of [-1,1]){ell(head,skin,side*.266,-.004,-.015,.064,.093,.046);ell(head,skinShadow,side*.281,-.004,.015,.026,.052,.018);}
+  // Sculpted nose bridge, tip and nasolabial marks with individual facial transform controls.
+  const bridge=ell(head,skin,0,.047,.239,.055,.112,.057);bridge.rotation.x=-.15;
+  ell(head,skin,0,-.028,.267,.058,.042,.058);
+  for(const side of [-1,1])ell(head,skinShadow,side*.036,-.056,.273,.018,.009,.012);
+  const eyes=[],brows=[];
+  for(const side of [-1,1]){
+    const eye=group(head,side*.107,.104,.213);
+    ell(eye,skinShadow,0,0,.002,.074,.035,.019);
+    const opening=group(eye,0,0,.019);
+    ell(opening,white,0,0,0,.059,.021,.013);
+    ell(opening,mat(don?0x64818d:0x584637,.43),0,0,.011,.018,.018,.006);
+    ell(opening,dark,0,0,.016,.009,.012,.003);
+    // Lid is an independent flesh-toned cover; the eye closes by compressing its aperture.
+    const lid=ell(eye,skin,0,.023,.018,.064,.012,.015);
+    const brow=ell(head,don?hair:hairLight,side*.107,.16,.218,.074,.015,.022);
+    brow.rotation.z=side*.085;eyes.push({opening,lid});brows.push(brow);
+    if(don){const fold=ell(head,skinShadow,side*.129,-.088,.224,.005,.038,.006);fold.rotation.z=side*.26;}
+  }
+  const jaw=group(head,0,-.145,.209);
+  const upperLip=ell(head,lip,0,-.131,.229,.073,.014,.018);
+  const mouth=ell(jaw,dark,0,-.003,.021,.068,.004,.011);
+  const lowerLip=ell(jaw,lip,0,-.013,.023,.073,.013,.017);
+  if(don){
+    // Layered crown and original swept ridges, not a photographic texture.
+    const crown=ell(head,hair,0,.255,-.041,.291,.14,.221,24);crown.rotation.z=-.08;
+    ell(head,hair,-.24,.127,-.041,.055,.136,.143);
+    ell(head,hair,.24,.127,-.055,.053,.132,.139);
+    for(let i=0;i<6;i++){
+      const offset=i*.034;
+      curve(head,i%2?hairLight:hair,[[-.254,.248+i*.012,.095],[-.13,.305+i*.009,.162], [.045+offset,.32-i*.003,.161-i*.013],[.205+.008*i,.256-i*.008,.08-i*.009]],.019);
+    }
+  }else if(!civilian){ell(head,armor,0,.225,-.04,.295,.17,.253);ell(head,armor,0,.175,.127,.28,.042,.18)}
+  else ell(head,hair,0,.239,-.052,.281,.15,.23);
+  const legs=[],arms=[];
+  for(const side of [-1,1]){
+    const hip=group(body,side*.205,1,0);
+    taper(hip,pants,0,-.23,0,.151,.127,.46);
+    const knee=group(hip,0,-.46,0);
+    ell(knee,pants,0,0,0,.133,.13,.138);
+    taper(knee,pants,0,-.19,0,.123,.108,.38);
+    const ankle=group(knee,0,-.39,0);
+    const shoe=ell(ankle,boot,0,-.06,.063,.142,.092,.231);shoe.scale.y=.08;
+    legs.push({hip,knee,ankle});
+    const shoulder=group(chest,side*.42,.72,0);
+    ell(shoulder,cloth,0,-.045,0,.132,.143,.134);
+    taper(shoulder,cloth,0,-.18,0,.118,.105,.36);
+    const elbow=group(shoulder,0,-.36,0);
+    ell(elbow,cloth,0,0,0,.104,.105,.105);
+    taper(elbow,armor,0,-.165,0,.092,.087,.33);
+    const wrist=group(elbow,0,-.33,0);
+    ell(wrist,skin,0,-.073,.009,.095,.136,.075);
+    ell(wrist,skin,side*-.065,-.047,.047,.038,.072,.041);
+    arms.push({shoulder,elbow,wrist});
+  }
+  if(!civilian){
+    // Existing fictional pulse-emitter silhouette, attached to the hand rather than floating at the waist.
+    const tool=group(arms[1].wrist,0,-.07,.095);
+    block(tool,mat(0x343e40,.38,.65),0,0,.12,.16,.17,.46);
+    block(tool,new T.MeshStandardMaterial({color:0x6bdde6,emissive:0x3baabb,emissiveIntensity:1}),0,0,.36,.08,.08,.06);
+  }
+  root.userData={don,civilian,body,chest,head,eyes,brows,jaw,mouth,upperLip,lowerLip,legs,arms,phase:0,clock:0,pace:0,hurt:0,placed:false,lastX:0,lastZ:0};
+  return root;
+}
+const smooth=(a,b,dt,rate)=>a+(b-a)*(1-Math.exp(-Math.max(0,dt)*rate));
+export function updateCharacterRig(root,p,dt,instant=false){
+  const u=root.userData;
+  dt=Number.isFinite(dt)?Math.max(0,Math.min(.08,dt)):0;
+  const speed=u.placed&&dt>0?Math.hypot(p.x-u.lastX,p.z-u.lastZ)/dt:0;
+  u.placed=true;u.lastX=p.x;u.lastZ=p.z;root.position.set(p.x,0,p.z);
+  // Shortest-path heading blend avoids a 360-degree snap when crossing ±PI.
+  const heading=p.heading??root.rotation.y;
+  const delta=Math.atan2(Math.sin(heading-root.rotation.y),Math.cos(heading-root.rotation.y));
+  root.rotation.y=instant?heading:root.rotation.y+delta*(1-Math.exp(-dt*13));
+  u.pace=instant?0:smooth(u.pace,Math.min(1,speed/7),dt,10);
+  u.hurt=instant?0:smooth(u.hurt,p.hp<35?1:0,dt,7);
+  u.clock+=dt;u.phase+=dt*(2+8*u.pace);
+  const step=u.pace,breath=Math.sin(u.clock*2.1)*.009;
+  u.body.position.y=breath+Math.abs(Math.sin(u.phase))*.036*step;
+  u.chest.rotation.x=.07*step+.08*u.hurt;
+  u.chest.rotation.z=Math.sin(u.phase)*.025*step;
+  u.head.rotation.x=-.08*u.hurt+Math.sin(u.clock*1.25)*.019;
+  u.head.rotation.y=Math.sin(u.clock*.84)*.065*(1-step);
+  const cycle=u.clock%4.2,blink=Math.max(0,1-Math.abs(cycle-3.92)/.11);
+  for(let i=0;i<2;i++){
+    const wave=Math.sin(u.phase+i*Math.PI),leg=u.legs[i],arm=u.arms[i];
+    leg.hip.rotation.x=wave*.54*step;
+    // Segment pivots produce an actual bent knee, counterbalanced by ankle flexion.
+    leg.knee.rotation.x=Math.max(0,-wave)*.76*step;
+    leg.ankle.rotation.x=-leg.hip.rotation.x*.35-leg.knee.rotation.x*.35;
+    arm.shoulder.rotation.x=-wave*.31*step-.1-u.hurt*.07;
+    arm.shoulder.rotation.z=(i?1:-1)*(.09+.04*step);
+    arm.elbow.rotation.x=-.16-Math.max(0,wave)*.37*step;
+    arm.wrist.rotation.x=.07*Math.sin(u.phase+i*Math.PI)*step;
+    u.eyes[i].opening.scale.y=Math.max(.045,1-blink*.96-u.hurt*.22);
+    u.eyes[i].lid.position.y=.023-blink*.017;
+    u.brows[i].rotation.z=(i?1:-1)*(.085+.18*u.hurt);
+  }
+  // Silent facial expression only. No fabricated voice or pretend phoneme synchronization.
+  u.jaw.rotation.x=.027*u.hurt;u.mouth.scale.y=.004*(1+.8*u.hurt);
+  return root;
+}
+export function rigSnapshot(root){
+  const u=root.userData;
+  return {don:u.don,pace:+u.pace.toFixed(3),heading:+root.rotation.y.toFixed(3),hips:u.legs.map(l=>+l.hip.rotation.x.toFixed(3)),knees:u.legs.map(l=>+l.knee.rotation.x.toFixed(3)),elbows:u.arms.map(a=>+a.elbow.rotation.x.toFixed(3)),blink:+u.eyes[0].opening.scale.y.toFixed(3),hurt:+u.hurt.toFixed(3)};
+}
