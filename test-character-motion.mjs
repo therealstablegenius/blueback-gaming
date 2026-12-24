@@ -4,6 +4,9 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import * as THREE from './dist-casino/casino-floor/three.module.js';
 import { createMotion, readMotion, footAt, pace } from './dist-casino/casino-floor/kc3d/human-motion.js';
+import { createFighter, punch } from './dist-casino/casino-floor/she-devil-men.js';
+import { buildRunner } from './dist-casino/casino-floor/truth-ave-humans.js';
+import { MOVES, HOWARD_MOVES } from './dist-casino/casino-floor/paseo-core.js';
 
 const file = () => JSON.parse(readFileSync('dist-casino/casino-floor/kc3d/human_motion.json', 'utf8')), motion = readMotion(file());
 
@@ -99,4 +102,32 @@ test('a damaged file or the wrong figure is refused', () => {
 test('Estates asks for the motion only on capable desktops and credits its source', () => {
   const js = readFileSync('dist-casino/casino-floor/estates.js', 'utf8'), load = js.slice(js.indexOf('async function loadBodyMotion'), js.indexOf('function walk(dt)')); assert.match(load, /if \(coarse \|\| params\.get\('quality'\) === 'low'\) return;/); assert.ok(load.indexOf('pickTier(') < load.indexOf("import('./kc3d/human-motion.js')"));
   assert.doesNotMatch(js, /^import .*human-motion/m); assert.match(file().about, /mocap\.cs\.cmu\.edu/); assert.match(readFileSync('docs/graphics-asset-licenses.md', 'utf8'), /human_motion\.json.*mocap\.cs\.cmu\.edu/);
+});
+
+/* She Devil's fist fight (she-devil-men.js): looks only, driven by the fight's own timers. */
+function boxer() {
+  globalThis.document ||= { createElement: () => ({ getContext: () => ({ createRadialGradient: () => ({ addColorStop() {} }), fillRect() {} }) }) };
+  const mesh = buildRunner('marcus'), group = new THREE.Group(); group.add(mesh); group.userData.floor = 0; return { mesh, look: createFighter(mesh, { group }) };
+}
+const still = { along: 0, foe: 1.2, act: null, t: 0, block: false, hp: 100, down: 0 }, world = (o, y = 0) => { o.updateWorldMatrix(true, false); return o.localToWorld(new THREE.Vector3(0, y, 0)); };
+test('a punch is fully out exactly when the game lands it, and home when the game ends it', () => {
+  for (const m of [MOVES.jab, MOVES.hook, HOWARD_MOVES.jab, HOWARD_MOVES.haymaker]) for (const begin of [.05, .42, .72]) {
+    const at = (t) => punch(t, m.wind, m.recover, begin).out; assert.equal(at(m.wind), 1); assert.equal(at(0), 0); assert.ok(at(m.wind + m.recover) < 1e-9);
+    for (let i = 1; i <= 50; i++) assert.ok(at(m.wind * i / 50) >= at(m.wind * (i - 1) / 50), 'goes out without a stutter');
+  }
+});
+test('the jab reaches towards the other man at the hit, and comes back if the round ends mid-punch', () => {
+  const { mesh, look } = boxer(), fist = () => world(mesh.userData.rig.arms[1].elbow, -.27).z, m = MOVES.jab, pose = Object.freeze({ ...still, act: 'jab', wind: m.wind, recover: m.recover });
+  for (let i = 0; i < 30; i++) look.update(1 / 30, still); const guard = fist(); look.update(1 / 30, Object.freeze({ ...pose, t: m.wind })); const out = fist(); assert.ok(out > guard + .25, `${guard.toFixed(2)} to ${out.toFixed(2)}`);
+  for (let i = 0; i < 20; i++) look.update(1 / 30, { ...still }); assert.ok(Math.abs(fist() - guard) < .06, 'back at the guard');
+});
+test('feet hold the ground between steps', () => {
+  const { mesh, look } = boxer(); let u = 0, was = null, held = 0;
+  for (let i = 0; i < 240; i++) { if (i > 60) u += 2.4 / 60 * (i < 150 ? 1 : 0); mesh.position.z = u; look.update(1 / 60, { ...still, along: u }); const now = look.feet.map((f, k) => ({ on: f.t >= 1, z: world(mesh.userData.rig.legs[k].ankle).z }));
+    if (was) now.forEach((n, k) => { if (n.on && was[k].on) { held++; assert.ok(Math.abs(n.z - was[k].z) < .012, `foot ${k} slid ${(n.z - was[k].z).toFixed(3)} at ${i}`); } }); was = now; }
+  assert.ok(held > 200);
+});
+test('a knocked-out man ends flat on the ground whichever way the street runs', () => {
+  for (const yaw of [0, 1, 2.5, -1.9]) for (const down of [1, -1]) { const { mesh, look } = boxer(); for (let i = 0; i < 90; i++) { mesh.position.set(0, 0, 0); mesh.rotation.y = yaw; look.update(1 / 60, { ...still, hp: 0, down }); }
+    const { head, hips } = mesh.userData.rig, h = world(head), b = world(hips); assert.ok(h.y < .4 && b.y < .4, `head ${h.y.toFixed(2)}, hips ${b.y.toFixed(2)}`); assert.ok((h.x * Math.sin(yaw) + h.z * Math.cos(yaw)) * down > 1.2, 'falls along the way he faces'); }
 });

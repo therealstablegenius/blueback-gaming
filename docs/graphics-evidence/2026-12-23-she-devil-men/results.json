@@ -1,0 +1,1144 @@
+{
+ "desktop-foot-night-before": {
+  "steps": 780,
+  "cost": [
+   [
+    "idle",
+    81,
+    66029
+   ],
+   [
+    "run",
+    79,
+    32224
+   ],
+   [
+    "turn",
+    29,
+    62113
+   ],
+   [
+    "sprint",
+    66,
+    31740
+   ]
+  ],
+  "slide": {
+   "down": 0,
+   "moved": 0,
+   "went": 0
+  },
+  "box": -18,
+  "fightsWon": 0,
+  "end": 0,
+  "bro": 0,
+  "errors": [],
+  "bytes": 4244744,
+  "requests": 48,
+  "human": {
+   "/casino-floor/truth-ave-humans.js": 20366,
+   "/casino-floor/kc3d/humans.js": 12668,
+   "/casino-floor/kc3d/human_marcus.glb.gz": 836064,
+   "/casino-floor/kc3d/human_simone.glb.gz": 781684,
+   "/casino-floor/kc3d/human_skin_male.webp": 63436,
+   "/casino-floor/kc3d/human_skin_normal.webp": 258692,
+   "/casino-floor/kc3d/human_eye.webp": 3466,
+   "/casino-floor/kc3d/human_weave.webp": 16740,
+   "/casino-floor/kc3d/human_skin_female.webp": 31198
+  }
+ },
+ "desktop-foot-night-after": {
+  "steps": 780,
+  "cost": [
+   [
+    "idle",
+    82,
+    66031
+   ],
+   [
+    "run",
+    80,
+    32226
+   ],
+   [
+    "turn",
+    30,
+    62115
+   ],
+   [
+    "sprint",
+    67,
+    31742
+   ]
+  ],
+  "slide": {
+   "down": 241,
+   "moved": 0.0878679707087324,
+   "went": 152.41155917851356
+  },
+  "box": 252,
+  "fightsWon": 0,
+  "end": 0,
+  "bro": 0,
+  "errors": [],
+  "bytes": 4326308,
+  "requests": 51,
+  "human": {
+   "/casino-floor/truth-ave-humans.js": 20822,
+   "/casino-floor/she-devil-men.js": 13875,
+   "/casino-floor/kc3d/humans.js": 12867,
+   "/casino-floor/kc3d/human_simone.glb.gz": 781684,
+   "/casino-floor/kc3d/human_marcus.glb.gz": 836064,
+   "/casino-floor/kc3d/human_skin_female.webp": 31198,
+   "/casino-floor/kc3d/human_eye.webp": 3466,
+   "/casino-floor/kc3d/human_weave.webp": 16740,
+   "/casino-floor/kc3d/human_skin_normal.webp": 258692,
+   "/casino-floor/kc3d/human_skin_male.webp": 63436,
+   "/casino-floor/kc3d/human-motion.js": 16367,
+   "/casino-floor/kc3d/human_motion.json": 50019
+  },
+  "same": true
+ },
+ "desktop-foot-day-before": {
+  "steps": 780,
+  "cost": [
+   [
+    "idle",
+    81,
+    66029
+   ],
+   [
+    "run",
+    79,
+    32224
+   ],
+   [
+    "turn",
+    29,
+    62113
+   ],
+   [
+    "sprint",
+    66,
+    31740
+   ]
+  ],
+  "slide": {
+   "down": 0,
+   "moved": 0,
+   "went": 0
+  },
+  "box": -18,
+  "fightsWon": 0,
+  "end": 0,
+  "bro": 0,
+  "errors": [],
+  "bytes": 4244744,
+  "requests": 48,
+  "human": {
+   "/casino-floor/truth-ave-humans.js": 20366,
+   "/casino-floor/kc3d/humans.js": 12668,
+   "/casino-floor/kc3d/human_simone.glb.gz": 781684,
+   "/casino-floor/kc3d/human_marcus.glb.gz": 836064,
+   "/casino-floor/kc3d/human_skin_female.webp": 31198,
+   "/casino-floor/kc3d/human_skin_normal.webp": 258692,
+   "/casino-floor/kc3d/human_eye.webp": 3466,
+   "/casino-floor/kc3d/human_weave.webp": 16740,
+   "/casino-floor/kc3d/human_skin_male.webp": 63436
+  }
+ },
+ "desktop-foot-day-after": {
+  "steps": 780,
+  "cost": [
+   [
+    "idle",
+    82,
+    66031
+   ],
+   [
+    "run",
+    80,
+    32226
+   ],
+   [
+    "turn",
+    30,
+    62115
+   ],
+   [
+    "sprint",
+    67,
+    31742
+   ]
+  ],
+  "slide": {
+   "down": 241,
+   "moved": 0.08786767443117197,
+   "went": 152.41155917851356
+  },
+  "box": 252,
+  "fightsWon": 0,
+  "end": 0,
+  "bro": 0,
+  "errors": [],
+  "bytes": 4326308,
+  "requests": 51,
+  "human": {
+   "/casino-floor/truth-ave-humans.js": 20822,
+   "/casino-floor/she-devil-men.js": 13875,
+   "/casino-floor/kc3d/humans.js": 12867,
+   "/casino-floor/kc3d/human_marcus.glb.gz": 836064,
+   "/casino-floor/kc3d/human_simone.glb.gz": 781684,
+   "/casino-floor/kc3d/human_skin_male.webp": 63436,
+   "/casino-floor/kc3d/human_skin_normal.webp": 258692,
+   "/casino-floor/kc3d/human_eye.webp": 3466,
+   "/casino-floor/kc3d/human_weave.webp": 16740,
+   "/casino-floor/kc3d/human-motion.js": 16367,
+   "/casino-floor/kc3d/human_skin_female.webp": 31198,
+   "/casino-floor/kc3d/human_motion.json": 50019
+  },
+  "same": true
+ },
+ "desktop-fight-night-before": {
+  "steps": 900,
+  "cost": [
+   [
+    "guard",
+    39,
+    105358
+   ],
+   [
+    "haymaker-load",
+    39,
+    105358
+   ],
+   [
+    "haymaker",
+    39,
+    105358
+   ],
+   [
+    "jab",
+    39,
+    105358
+   ],
+   [
+    "hook-load",
+    39,
+    105358
+   ],
+   [
+    "hook",
+    39,
+    105358
+   ],
+   [
+    "block",
+    39,
+    105358
+   ],
+   [
+    "second",
+    39,
+    105358
+   ],
+   [
+    "down",
+    30,
+    56263
+   ]
+  ],
+  "slide": {
+   "down": 0,
+   "moved": 0,
+   "went": 0
+  },
+  "box": null,
+  "fightsWon": 1,
+  "end": 1,
+  "bro": 1,
+  "errors": [],
+  "bytes": 5130496,
+  "requests": 51,
+  "human": {
+   "/casino-floor/truth-ave-humans.js": 20366,
+   "/casino-floor/kc3d/humans.js": 12668,
+   "/casino-floor/kc3d/human_marcus.glb.gz": 836064,
+   "/casino-floor/kc3d/human_simone.glb.gz": 781684,
+   "/casino-floor/kc3d/human_strong.glb.gz": 832382,
+   "/casino-floor/kc3d/human_skin_male.webp": 63436,
+   "/casino-floor/kc3d/human_skin_normal.webp": 258692,
+   "/casino-floor/kc3d/human_eye.webp": 3466,
+   "/casino-floor/kc3d/human_weave.webp": 16740,
+   "/casino-floor/kc3d/human_skin_female.webp": 31198
+  }
+ },
+ "desktop-fight-night-after": {
+  "steps": 900,
+  "cost": [
+   [
+    "guard",
+    41,
+    105362
+   ],
+   [
+    "haymaker-load",
+    41,
+    105362
+   ],
+   [
+    "haymaker",
+    41,
+    105362
+   ],
+   [
+    "jab",
+    41,
+    105362
+   ],
+   [
+    "hook-load",
+    41,
+    105362
+   ],
+   [
+    "hook",
+    41,
+    105362
+   ],
+   [
+    "block",
+    41,
+    105362
+   ],
+   [
+    "second",
+    50,
+    115795
+   ],
+   [
+    "down",
+    41,
+    66700
+   ]
+  ],
+  "slide": {
+   "down": 0,
+   "moved": 0,
+   "went": 0
+  },
+  "box": null,
+  "fightsWon": 1,
+  "end": 1,
+  "bro": 1,
+  "errors": [],
+  "bytes": 5092304,
+  "requests": 50,
+  "human": {
+   "/casino-floor/truth-ave-humans.js": 20822,
+   "/casino-floor/she-devil-men.js": 13875,
+   "/casino-floor/kc3d/humans.js": 12867,
+   "/casino-floor/kc3d/human_simone.glb.gz": 781684,
+   "/casino-floor/kc3d/human_strong.glb.gz": 832382,
+   "/casino-floor/kc3d/human_marcus.glb.gz": 836064,
+   "/casino-floor/kc3d/human_skin_female.webp": 31198,
+   "/casino-floor/kc3d/human_skin_normal.webp": 258692,
+   "/casino-floor/kc3d/human_eye.webp": 3466,
+   "/casino-floor/kc3d/human_weave.webp": 16740,
+   "/casino-floor/kc3d/human_skin_male.webp": 63436
+  },
+  "same": true
+ },
+ "desktop-fight-day-before": {
+  "steps": 900,
+  "cost": [
+   [
+    "guard",
+    39,
+    105358
+   ],
+   [
+    "haymaker-load",
+    39,
+    105358
+   ],
+   [
+    "haymaker",
+    39,
+    105358
+   ],
+   [
+    "jab",
+    39,
+    105358
+   ],
+   [
+    "hook-load",
+    39,
+    105358
+   ],
+   [
+    "hook",
+    39,
+    105358
+   ],
+   [
+    "block",
+    39,
+    105358
+   ],
+   [
+    "second",
+    39,
+    105358
+   ],
+   [
+    "down",
+    30,
+    56263
+   ]
+  ],
+  "slide": {
+   "down": 0,
+   "moved": 0,
+   "went": 0
+  },
+  "box": null,
+  "fightsWon": 1,
+  "end": 1,
+  "bro": 1,
+  "errors": [],
+  "bytes": 5077126,
+  "requests": 49,
+  "human": {
+   "/casino-floor/truth-ave-humans.js": 20366,
+   "/casino-floor/kc3d/humans.js": 12668,
+   "/casino-floor/kc3d/human_marcus.glb.gz": 836064,
+   "/casino-floor/kc3d/human_simone.glb.gz": 781684,
+   "/casino-floor/kc3d/human_strong.glb.gz": 832382,
+   "/casino-floor/kc3d/human_skin_male.webp": 63436,
+   "/casino-floor/kc3d/human_skin_normal.webp": 258692,
+   "/casino-floor/kc3d/human_eye.webp": 3466,
+   "/casino-floor/kc3d/human_weave.webp": 16740,
+   "/casino-floor/kc3d/human_skin_female.webp": 31198
+  }
+ },
+ "desktop-fight-day-after": {
+  "steps": 900,
+  "cost": [
+   [
+    "guard",
+    41,
+    105362
+   ],
+   [
+    "haymaker-load",
+    41,
+    105362
+   ],
+   [
+    "haymaker",
+    41,
+    105362
+   ],
+   [
+    "jab",
+    41,
+    105362
+   ],
+   [
+    "hook-load",
+    41,
+    105362
+   ],
+   [
+    "hook",
+    41,
+    105362
+   ],
+   [
+    "block",
+    41,
+    105362
+   ],
+   [
+    "second",
+    50,
+    115795
+   ],
+   [
+    "down",
+    41,
+    66700
+   ]
+  ],
+  "slide": {
+   "down": 0,
+   "moved": 0,
+   "went": 0
+  },
+  "box": null,
+  "fightsWon": 1,
+  "end": 1,
+  "bro": 1,
+  "errors": [],
+  "bytes": 5092304,
+  "requests": 50,
+  "human": {
+   "/casino-floor/truth-ave-humans.js": 20822,
+   "/casino-floor/she-devil-men.js": 13875,
+   "/casino-floor/kc3d/humans.js": 12867,
+   "/casino-floor/kc3d/human_marcus.glb.gz": 836064,
+   "/casino-floor/kc3d/human_simone.glb.gz": 781684,
+   "/casino-floor/kc3d/human_strong.glb.gz": 832382,
+   "/casino-floor/kc3d/human_skin_male.webp": 63436,
+   "/casino-floor/kc3d/human_skin_normal.webp": 258692,
+   "/casino-floor/kc3d/human_eye.webp": 3466,
+   "/casino-floor/kc3d/human_weave.webp": 16740,
+   "/casino-floor/kc3d/human_skin_female.webp": 31198
+  },
+  "same": true
+ },
+ "desktop-lose-night-before": {
+  "steps": 720,
+  "cost": [
+   [
+    "guard",
+    39,
+    105358
+   ],
+   [
+    "haymaker-load",
+    39,
+    105358
+   ],
+   [
+    "haymaker",
+    39,
+    105358
+   ],
+   [
+    "down",
+    39,
+    105358
+   ]
+  ],
+  "slide": {
+   "down": 0,
+   "moved": 0,
+   "went": 0
+  },
+  "box": null,
+  "fightsWon": 0,
+  "end": 2,
+  "bro": 0,
+  "errors": [],
+  "bytes": 5077126,
+  "requests": 49,
+  "human": {
+   "/casino-floor/truth-ave-humans.js": 20366,
+   "/casino-floor/kc3d/humans.js": 12668,
+   "/casino-floor/kc3d/human_simone.glb.gz": 781684,
+   "/casino-floor/kc3d/human_strong.glb.gz": 832382,
+   "/casino-floor/kc3d/human_marcus.glb.gz": 836064,
+   "/casino-floor/kc3d/human_skin_female.webp": 31198,
+   "/casino-floor/kc3d/human_skin_normal.webp": 258692,
+   "/casino-floor/kc3d/human_eye.webp": 3466,
+   "/casino-floor/kc3d/human_weave.webp": 16740,
+   "/casino-floor/kc3d/human_skin_male.webp": 63436
+  }
+ },
+ "desktop-lose-night-after": {
+  "steps": 720,
+  "cost": [
+   [
+    "guard",
+    41,
+    105362
+   ],
+   [
+    "haymaker-load",
+    41,
+    105362
+   ],
+   [
+    "haymaker",
+    41,
+    105362
+   ],
+   [
+    "down",
+    41,
+    140111
+   ]
+  ],
+  "slide": {
+   "down": 0,
+   "moved": 0,
+   "went": 0
+  },
+  "box": null,
+  "fightsWon": 0,
+  "end": 2,
+  "bro": 0,
+  "errors": [],
+  "bytes": 5092304,
+  "requests": 50,
+  "human": {
+   "/casino-floor/truth-ave-humans.js": 20822,
+   "/casino-floor/she-devil-men.js": 13875,
+   "/casino-floor/kc3d/humans.js": 12867,
+   "/casino-floor/kc3d/human_simone.glb.gz": 781684,
+   "/casino-floor/kc3d/human_strong.glb.gz": 832382,
+   "/casino-floor/kc3d/human_marcus.glb.gz": 836064,
+   "/casino-floor/kc3d/human_skin_female.webp": 31198,
+   "/casino-floor/kc3d/human_skin_normal.webp": 258692,
+   "/casino-floor/kc3d/human_eye.webp": 3466,
+   "/casino-floor/kc3d/human_weave.webp": 16740,
+   "/casino-floor/kc3d/human_skin_male.webp": 63436
+  },
+  "same": true
+ },
+ "phone-foot-night-before": {
+  "steps": 780,
+  "cost": [
+   [
+    "idle",
+    125,
+    25708
+   ],
+   [
+    "run",
+    122,
+    26640
+   ],
+   [
+    "turn",
+    54,
+    22122
+   ],
+   [
+    "sprint",
+    115,
+    28516
+   ]
+  ],
+  "slide": {
+   "down": 0,
+   "moved": 0,
+   "went": 0
+  },
+  "box": -21,
+  "fightsWon": 0,
+  "end": 0,
+  "bro": 0,
+  "errors": [],
+  "bytes": 2193353,
+  "requests": 39,
+  "human": {
+   "/casino-floor/truth-ave-humans.js": 20366
+  }
+ },
+ "phone-foot-night-after": {
+  "steps": 780,
+  "cost": [
+   [
+    "idle",
+    92,
+    30888
+   ],
+   [
+    "run",
+    89,
+    31820
+   ],
+   [
+    "turn",
+    21,
+    27302
+   ],
+   [
+    "sprint",
+    82,
+    33696
+   ]
+  ],
+  "slide": {
+   "down": 241,
+   "moved": 0.08786455899758198,
+   "went": 152.41155917851356
+  },
+  "box": 296,
+  "fightsWon": 0,
+  "end": 0,
+  "bro": 0,
+  "errors": [],
+  "bytes": 2630774,
+  "requests": 48,
+  "human": {
+   "/casino-floor/truth-ave-humans.js": 20822,
+   "/casino-floor/she-devil-men.js": 13875,
+   "/casino-floor/kc3d/humans.js": 12867,
+   "/casino-floor/kc3d/human_marcus_phone.glb.gz": 212104,
+   "/casino-floor/kc3d/human_skin_male.webp": 63436,
+   "/casino-floor/kc3d/human_eye.webp": 3466,
+   "/casino-floor/kc3d/human_weave.webp": 16740,
+   "/casino-floor/kc3d/human-motion.js": 16367,
+   "/casino-floor/kc3d/human_motion.json": 50019
+  },
+  "same": true
+ },
+ "phone-foot-day-before": {
+  "steps": 780,
+  "cost": [
+   [
+    "idle",
+    125,
+    25708
+   ],
+   [
+    "run",
+    122,
+    26640
+   ],
+   [
+    "turn",
+    54,
+    22122
+   ],
+   [
+    "sprint",
+    115,
+    28516
+   ]
+  ],
+  "slide": {
+   "down": 0,
+   "moved": 0,
+   "went": 0
+  },
+  "box": -21,
+  "fightsWon": 0,
+  "end": 0,
+  "bro": 0,
+  "errors": [],
+  "bytes": 2193353,
+  "requests": 39,
+  "human": {
+   "/casino-floor/truth-ave-humans.js": 20366
+  }
+ },
+ "phone-foot-day-after": {
+  "steps": 780,
+  "cost": [
+   [
+    "idle",
+    92,
+    30888
+   ],
+   [
+    "run",
+    89,
+    31820
+   ],
+   [
+    "turn",
+    21,
+    27302
+   ],
+   [
+    "sprint",
+    82,
+    33696
+   ]
+  ],
+  "slide": {
+   "down": 241,
+   "moved": 0.08786864023865838,
+   "went": 152.41155917851356
+  },
+  "box": 296,
+  "fightsWon": 0,
+  "end": 0,
+  "bro": 0,
+  "errors": [],
+  "bytes": 2630774,
+  "requests": 48,
+  "human": {
+   "/casino-floor/truth-ave-humans.js": 20822,
+   "/casino-floor/she-devil-men.js": 13875,
+   "/casino-floor/kc3d/humans.js": 12867,
+   "/casino-floor/kc3d/human_marcus_phone.glb.gz": 212104,
+   "/casino-floor/kc3d/human_skin_male.webp": 63436,
+   "/casino-floor/kc3d/human_eye.webp": 3466,
+   "/casino-floor/kc3d/human_weave.webp": 16740,
+   "/casino-floor/kc3d/human-motion.js": 16367,
+   "/casino-floor/kc3d/human_motion.json": 50019
+  },
+  "same": true
+ },
+ "phone-fight-night-before": {
+  "steps": 900,
+  "cost": [
+   [
+    "guard",
+    99,
+    49822
+   ],
+   [
+    "haymaker-load",
+    99,
+    49822
+   ],
+   [
+    "haymaker",
+    99,
+    49822
+   ],
+   [
+    "jab",
+    99,
+    49822
+   ],
+   [
+    "hook-load",
+    99,
+    49822
+   ],
+   [
+    "hook",
+    99,
+    49822
+   ],
+   [
+    "block",
+    99,
+    49822
+   ],
+   [
+    "second",
+    101,
+    50254
+   ],
+   [
+    "down",
+    99,
+    46394
+   ]
+  ],
+  "slide": {
+   "down": 0,
+   "moved": 0,
+   "went": 0
+  },
+  "box": null,
+  "fightsWon": 1,
+  "end": 1,
+  "bro": 1,
+  "errors": [],
+  "bytes": 2193353,
+  "requests": 39,
+  "human": {
+   "/casino-floor/truth-ave-humans.js": 20366
+  }
+ },
+ "phone-fight-night-after": {
+  "steps": 900,
+  "cost": [
+   [
+    "guard",
+    41,
+    70613
+   ],
+   [
+    "haymaker-load",
+    41,
+    70613
+   ],
+   [
+    "haymaker",
+    41,
+    70613
+   ],
+   [
+    "jab",
+    41,
+    70613
+   ],
+   [
+    "hook-load",
+    41,
+    70613
+   ],
+   [
+    "hook",
+    41,
+    70613
+   ],
+   [
+    "block",
+    41,
+    70613
+   ],
+   [
+    "second",
+    50,
+    81046
+   ],
+   [
+    "down",
+    38,
+    58704
+   ]
+  ],
+  "slide": {
+   "down": 0,
+   "moved": 0,
+   "went": 0
+  },
+  "box": null,
+  "fightsWon": 1,
+  "end": 1,
+  "bro": 1,
+  "errors": [],
+  "bytes": 2775460,
+  "requests": 47,
+  "human": {
+   "/casino-floor/truth-ave-humans.js": 20822,
+   "/casino-floor/she-devil-men.js": 13875,
+   "/casino-floor/kc3d/humans.js": 12867,
+   "/casino-floor/kc3d/human_marcus_phone.glb.gz": 212104,
+   "/casino-floor/kc3d/human_strong_phone.glb.gz": 211072,
+   "/casino-floor/kc3d/human_skin_male.webp": 63436,
+   "/casino-floor/kc3d/human_eye.webp": 3466,
+   "/casino-floor/kc3d/human_weave.webp": 16740
+  },
+  "same": true
+ },
+ "phone-fight-day-before": {
+  "steps": 900,
+  "cost": [
+   [
+    "guard",
+    99,
+    49822
+   ],
+   [
+    "haymaker-load",
+    99,
+    49822
+   ],
+   [
+    "haymaker",
+    99,
+    49822
+   ],
+   [
+    "jab",
+    99,
+    49822
+   ],
+   [
+    "hook-load",
+    99,
+    49822
+   ],
+   [
+    "hook",
+    99,
+    49822
+   ],
+   [
+    "block",
+    99,
+    49822
+   ],
+   [
+    "second",
+    101,
+    50254
+   ],
+   [
+    "down",
+    99,
+    46394
+   ]
+  ],
+  "slide": {
+   "down": 0,
+   "moved": 0,
+   "went": 0
+  },
+  "box": null,
+  "fightsWon": 1,
+  "end": 1,
+  "bro": 1,
+  "errors": [],
+  "bytes": 2193353,
+  "requests": 39,
+  "human": {
+   "/casino-floor/truth-ave-humans.js": 20366
+  }
+ },
+ "phone-fight-day-after": {
+  "steps": 900,
+  "cost": [
+   [
+    "guard",
+    41,
+    70613
+   ],
+   [
+    "haymaker-load",
+    41,
+    70613
+   ],
+   [
+    "haymaker",
+    41,
+    70613
+   ],
+   [
+    "jab",
+    41,
+    70613
+   ],
+   [
+    "hook-load",
+    41,
+    70613
+   ],
+   [
+    "hook",
+    41,
+    70613
+   ],
+   [
+    "block",
+    41,
+    70613
+   ],
+   [
+    "second",
+    50,
+    81046
+   ],
+   [
+    "down",
+    38,
+    58704
+   ]
+  ],
+  "slide": {
+   "down": 0,
+   "moved": 0,
+   "went": 0
+  },
+  "box": null,
+  "fightsWon": 1,
+  "end": 1,
+  "bro": 1,
+  "errors": [],
+  "bytes": 2775460,
+  "requests": 47,
+  "human": {
+   "/casino-floor/truth-ave-humans.js": 20822,
+   "/casino-floor/she-devil-men.js": 13875,
+   "/casino-floor/kc3d/humans.js": 12867,
+   "/casino-floor/kc3d/human_marcus_phone.glb.gz": 212104,
+   "/casino-floor/kc3d/human_strong_phone.glb.gz": 211072,
+   "/casino-floor/kc3d/human_skin_male.webp": 63436,
+   "/casino-floor/kc3d/human_eye.webp": 3466,
+   "/casino-floor/kc3d/human_weave.webp": 16740
+  },
+  "same": true
+ },
+ "phone-lose-night-before": {
+  "steps": 720,
+  "cost": [
+   [
+    "guard",
+    99,
+    49822
+   ],
+   [
+    "haymaker-load",
+    99,
+    49822
+   ],
+   [
+    "haymaker",
+    99,
+    49822
+   ],
+   [
+    "down",
+    99,
+    49822
+   ]
+  ],
+  "slide": {
+   "down": 0,
+   "moved": 0,
+   "went": 0
+  },
+  "box": null,
+  "fightsWon": 0,
+  "end": 2,
+  "bro": 0,
+  "errors": [],
+  "bytes": 2193353,
+  "requests": 39,
+  "human": {
+   "/casino-floor/truth-ave-humans.js": 20366
+  }
+ },
+ "phone-lose-night-after": {
+  "steps": 720,
+  "cost": [
+   [
+    "guard",
+    41,
+    70613
+   ],
+   [
+    "haymaker-load",
+    41,
+    70613
+   ],
+   [
+    "haymaker",
+    41,
+    70613
+   ],
+   [
+    "down",
+    41,
+    70613
+   ]
+  ],
+  "slide": {
+   "down": 0,
+   "moved": 0,
+   "went": 0
+  },
+  "box": null,
+  "fightsWon": 0,
+  "end": 2,
+  "bro": 0,
+  "errors": [],
+  "bytes": 2775460,
+  "requests": 47,
+  "human": {
+   "/casino-floor/truth-ave-humans.js": 20822,
+   "/casino-floor/she-devil-men.js": 13875,
+   "/casino-floor/kc3d/humans.js": 12867,
+   "/casino-floor/kc3d/human_marcus_phone.glb.gz": 212104,
+   "/casino-floor/kc3d/human_strong_phone.glb.gz": 211072,
+   "/casino-floor/kc3d/human_skin_male.webp": 63436,
+   "/casino-floor/kc3d/human_eye.webp": 3466,
+   "/casino-floor/kc3d/human_weave.webp": 16740
+  },
+  "same": true
+ }
+}

@@ -1443,3 +1443,40 @@ Mean of eleven fixed positions. About 99 KB more to download, compressed.
 Not tested: real graphics cards, physical phones, frame rate. Only winter was photographed. Motion was judged from rendered frames, not from live play.
 
 **Next target.** Water that rises and falls, and hands in the helm view.
+
+## December 23, 2026 CST — She Devil: the player's man and the two brothers
+
+[Matched pictures, motion, cost and limits](graphics-evidence/2026-12-23-she-devil-men/README.md). Chosen by measuring what fills the screen in normal play: these men, not Delilah. On phones they go from separate blocks to joined, clothed bodies. On both, the run has planted feet and the fist fight has real stances, punches and knockouts. Ten scripted runs match main exactly.
+
+| Whole frame, main → branch | Draw calls | Triangles |
+|---|---|---|
+| Phone, running | 122 → 89 | 26,640 → 31,820 |
+| Phone, fight | 99 → 41 | 49,822 → 70,613 |
+| Phone, second brother arrives | 101 → 50 | 50,254 → 81,046 |
+| Phone, he is knocked out | 99 → 41 | 49,822 → 70,613 |
+| Desktop, running | 79 → 80 | 32,224 → 32,226 |
+| Desktop, fight | 39 → 41 | 105,358 → 105,362 |
+| Desktop, second brother arrives | 39 → 50 | 105,358 → 115,795 |
+| Desktop, he is knocked out | 39 → 41 | 105,358 → 140,111 |
+
+About 0.6 MB more to download on a phone, once the brothers appear.
+
+**Scores M/G/L/A/C/I/UI/P/R (0–4/U):** 2/2/1/1/1/2/2/U/2 → 2/2/1/2/2/2/2/U/2 on phones: C for the joined bodies, A for the run and the fight. On desktop only A rises, and mostly for the fight. The others are carried over, not judged again.
+
+**What still looks fake.**
+
+- On desktop, his run from the normal camera is only slightly better. That body was already there. The new parts are planted feet, a calmer arm swing and a soft shadow. At night his trousers are still almost as dark as the road, and the outline light is hard to see.
+- On the motorcycle he stands up through the seat with his arms hanging instead of sitting. Main does the same; this branch does not fix it.
+- The fists are open hands squashed shut, because the hands have no finger bones. Up close they look like mittens.
+- The bag is a plain box, and its strap stands off his back from the side.
+- In a clinch, arms and fists pass through each other. A punch goes to where the head is, not to the surface of the face.
+- Knockouts are one stiff fall each way, like a plank. A man lying down does not bend over the kerb, and on a phone he can lie partly out of the picture.
+- The first brother is still falling when the second appears, so three bodies overlap for a moment.
+- Shadows are soft round patches, not real shadows, and do not follow the street lights.
+- Faces do not react beyond a jaw movement. Clothes do not fold or swing.
+- Stepping backwards uses the old motion, so feet can slide there. The slide figure does not cover it.
+- Delilah is unchanged.
+
+Not tested: physical phones, real graphics cards, frame rate, rain or snow.
+
+**Next target.** Sit him on the motorcycle, then finger bones for real fists.

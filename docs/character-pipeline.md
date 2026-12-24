@@ -17,6 +17,12 @@ blender -b --factory-startup --python-exit-code 1 --python tools/characters/buil
 python3 tools/characters/paint_humans.py --mh $D --out $F
 ```
 
+The phone files are repacked from the finished ones (needs only Python), so run this after any body change:
+
+```
+python3 tools/characters/phone_bodies.py $F marcus strong
+```
+
 Body motion (needs only Python, numpy and scipy):
 
 ```
@@ -25,12 +31,15 @@ python3 tools/characters/retarget_motion.py --fetch --bvh /tmp/cmu --body axiom0
 
 `kc3d/human-motion.js` plays that file: `createMotion({ mesh, motion, ground })`, then `update(dt)` after the game has placed the body, and `rest()` before any other pose. It poses joints and never moves the body. The clips are motion capture; starts, stops, turns, foot planting and leaning are computed.
 
+`she-devil-men.js` uses that player for She Devil's man on foot, on desktop and phone, and adds `createFighter(mesh, { group })` for the fist fight: stance, stepping feet, guard, punches, hit reactions and knockouts, posed from the fight's own timers. It never writes to the fight.
+
 Rig (AXIOM bone names): `hips spine chest neck head jaw eyeL eyeR` and `upperArm foreArm hand upperLeg lowerLeg foot` + `L`/`R`. Metres, Y up, facing +Z, soles on y = 0. Rest pose: standing, arms hanging. Fingers are posed but not boned yet.
 
 | Tier | What a player gets |
 |---|---|
 | Desktop, or `?quality=high` / `ultra` | Skinned bodies. Detail levels switch at 6.5 m and 20 m |
-| Phone, `?quality=low`, `?kit-off=humans`, or any load failure | The original light figures, unchanged |
+| Phone, in a game that asks with `phoneBody: true` (only She Devil: the player and the two brothers) | Small skinned bodies: the middle and far detail levels, switching at 9 m, without the pore texture. Not with data saver on |
+| Any other phone figure, `?quality=low`, `?kit-off=humans`, or any load failure | The original light figures, unchanged |
 
 Bodies: `marcus`, `devon`, `elena`, `tasha` (the runners), `strong` (officers, crew, pilots, riders), `simone` (Simone, and She Devil's lead). Street crowds draw from these with their own colours.
 

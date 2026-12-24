@@ -17,6 +17,9 @@ const Q = new URLSearchParams(typeof location === 'undefined' ? '' : location.se
 const KIT = Q.get('kit') !== 'off' && !(Q.get('kit-off') || '').toLowerCase().split(',').some((x) => x.trim() === 'humans');
 const SKINNED = typeof document !== 'undefined' && KIT && TIER !== 'low'
   && (TIER === 'high' || TIER === 'ultra' || !matchMedia('(pointer: coarse)').matches);
+/** A game may ask for a small skinned body on phones for the few people its player looks at most: buildHuman({ ..., phoneBody: true }).
+ *  Not with ?quality=low, and not when the phone asks to save data. */
+const PHONE_BODY = typeof document !== 'undefined' && KIT && !SKINNED && TIER !== 'low' && !navigator.connection?.saveData;
 let humansKit = null, humansWarned = false;
 function upgrade(root, opts, primitives) {
   humansKit = humansKit || import('./kc3d/humans.js');
@@ -147,6 +150,7 @@ export function buildHuman(opts) {
 
   root.userData.rig = { hips, spine, chestJ, neck, head, arms, legs, s, bulk, phase: Math.random() * 6, breath: 0, glance: 0 };
   if (SKINNED && !opts.face) upgrade(root, opts, primitives); // Howard keeps his own model and face
+  else if (PHONE_BODY && opts.phoneBody) upgrade(root, { ...opts, light: true }, primitives);
   return root;
 }
 
@@ -290,4 +294,4 @@ export function buildSentinel(base = RUNNERS.marcus) {
   return root;
 }
 
-export function buildRunner(id) { return buildHuman(RUNNERS[id]); }
+export function buildRunner(id, extra = {}) { return buildHuman({ ...RUNNERS[id], ...extra }); }

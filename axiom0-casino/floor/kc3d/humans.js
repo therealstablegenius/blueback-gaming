@@ -8,7 +8,7 @@
 import * as THREE from '../three.module.js';
 import { GLTFLoader } from '../gltf.js';
 
-const HERE = new URL('./', import.meta.url), LOD_AT = [0, 6.5, 20];
+const HERE = new URL('./', import.meta.url), LOD_AT = [0, 6.5, 20], LOD_PHONE = [0, 9]; // _phone files: the same bodies without their closest detail level (tools/characters/phone_bodies.py)
 const bodies = new Map(), textures = new Map();
 let ready = 0;
 
@@ -78,7 +78,7 @@ const SKIN = /* glsl */`
 
 async function materials(opts, meta) {
   if (opts.suit) { const m = opts.suit; return { skin: m, eyes: m, top: m, jacket: m, pants: m, hair: null, shoes: std({ color: opts.shoes || 0x777777, roughness: 0.6 }), sole: std({ color: 0x33312e, roughness: 0.8 }) }; }
-  const [skin, pores, eye, weave] = await Promise.all([texture('skin_' + meta.sex, true), texture('skin_normal', false), texture('eye', true), texture('weave', false, 46)]);
+  const [skin, pores, eye, weave] = await Promise.all([texture('skin_' + meta.sex, true), opts.light ? null : texture('skin_normal', false), texture('eye', true), texture('weave', false, 46)]);
   const c = (x) => new THREE.Color(x), tone = c(opts.skin || 0x6b4430).multiplyScalar(1.65), fine = (n) => new THREE.Vector2(n, n);
   const wear = (color, rough, kind, code, n) => surface(std({ color: c(color), roughness: rough, normalMap: weave, normalScale: fine(n) }), kind, code);
   const shoe = c(opts.shoes || 0x777777);
@@ -112,7 +112,7 @@ const FIT = {
 };
 
 export async function upgradeHuman(root, opts, primitives) {
-  const id = pickBody(opts), male = MEN.includes(id), rig = root.userData.rig, data = await body(id);
+  const id = pickBody(opts), male = MEN.includes(id), rig = root.userData.rig, data = await body(opts.light ? id + '_phone' : id);
   const mats = await materials(opts, { sex: male ? 'male' : 'female', dress: id === 'simone' });
   const H = opts.height || 1.78, k = H / { marcus: 1.8, devon: 1.88, strong: 1.8, elena: 1.68, tasha: 1.74, simone: 1.68 }[id], at = (n) => data.rest[n].clone().multiplyScalar(k);
   const group = (parent, name, from) => { const g = new THREE.Group(); g.name = name; g.position.copy(at(name).sub(at(from))); parent.add(g); return g; };
@@ -137,7 +137,7 @@ export async function upgradeHuman(root, opts, primitives) {
   for (const [n, p] of [['jaw', 'head'], ['eyeL', 'head'], ['eyeR', 'head'], ['handL', 'foreArmL'], ['handR', 'foreArmR']]) J[n] = group(J[p], n, p);
   const inverse = data.names.map((n) => new THREE.Matrix4().makeScale(k, k, k).setPosition(at(n).negate()));
   const skeleton = new THREE.Skeleton(data.names.map((n) => J[n]), inverse), identity = new THREE.Matrix4();
-  const lod = new THREE.LOD(); lod.name = 'CHR_' + id; const levels = LOD_AT.map((d) => { const g = new THREE.Group(); lod.addLevel(g, d, 0.08); return g; }); let face = null;
+  const lod = new THREE.LOD(); lod.name = 'CHR_' + id; const levels = (opts.light ? LOD_PHONE : LOD_AT).map((d) => { const g = new THREE.Group(); lod.addLevel(g, d, 0.08); return g; }); let face = null;
   for (const { part, lod: n, geo } of data.parts) {
     const mat = part === 'bun' ? mats.hair : part === 'hair' && knit ? knit : mats[part]; if (!mat) continue;
     const m = new THREE.SkinnedMesh(geo, mat); m.name = `${id}_${part}_${n}`; m.bind(skeleton, identity); m.castShadow = shadow && part !== 'eyes'; m.receiveShadow = shadow && !opts.suit;
