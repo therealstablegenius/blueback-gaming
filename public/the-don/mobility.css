@@ -39,3 +39,11 @@
 #result-checkpoints li .debrief-outcome{text-align:right;overflow-wrap:anywhere;color:#ffe29b;font-weight:650}
 #result-checkpoints li[data-outcome=cleared] .debrief-outcome{color:#b1f6ce}
 #result-checkpoints .debrief-support{grid-column:1/-1;text-align:right;color:#c1d4ce;font-size:.77rem}
+
+/* Hangar-only arcade comparison. No per-frame work. */
+.fleet-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0 0 8px;color:#c6d3cf;font-size:.8rem;flex-wrap:wrap}
+.fleet-toolbar label{display:flex;align-items:center;gap:8px;min-width:0}
+.fleet-toolbar select{font-size:.85rem;max-width:100%;min-width:0}
+.fleet button .fleet-stats{color:#b0e7d6;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+#selected-stats,#selected-record{margin-top:5px;font-size:.75rem;line-height:1.35;color:#b0e7d6;font-variant-numeric:tabular-nums}
+#selected-record{color:#c6d3cf}

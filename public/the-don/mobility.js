@@ -1,7 +1,8 @@
 import {FLEET,CAVES,fleetFor,createMobility,begin,stepMobility,toggleMobilityPause,useAux,auxiliaryControl,reliefInfo,supportStatus,checkpointGuidance,mobilityDebrief,partnerName,mobilitySnapshot} from './mobility-core.js';
 import {MobilityInput,MobilityMotion} from './mobility-input.js';
 import {MobilityRenderer} from './mobility-render.js';
-import {recordMobility} from './garden-profile.js';
+import {readGarden,recordMobility} from './garden-profile.js';
+import {orderedFleet,fleetSelection,renderFleetList} from './mobility-hangar.js';
 const $=id=>document.getElementById(id),query=new URLSearchParams(location.search);
 const embedded=query.get('embedded')==='1'&&window.parent!==window;
 if(embedded){$('campaign-return').textContent='‹ Surface mission';$('campaign-return').onclick=e=>{e.preventDefault();window.parent.postMessage('the-don-return-to-mission',location.origin)}}
@@ -15,9 +16,17 @@ $('episode').value=String(Math.min(9,Math.max(1,Number(query.get('episode'))||1)
 if(FLEET.some(c=>c.id===query.get('vehicle')&&(!embedded||c.kind==='land')))chosen=query.get('vehicle');
 if(!embedded&&['ally','don'].includes(query.get('role')))$('role').value=query.get('role');
 if(embedded){$('episode').disabled=true;$('role').disabled=true}
-function select(id){chosen=id;const c=fleetFor(id);$('selected-name').textContent=c.name;$('selected-type').textContent=c.kind.toUpperCase()+' · '+c.station.toUpperCase();$('selected-info').textContent=(reliefInfo(c.id)?reliefInfo(c.id)[1]+' Activate the auxiliary near a checkpoint and clear the ring to earn a support completion.':null)??(c.kind==='land'?'Explore the episode cave operations center with fictional rapid pulse effects.':c.kind==='sub'?'Underwater survey, depth control, systems reserve and virtual sonar pulse.':c.kind==='surface'?'Coastal hover course and rescue beacon.':'Pilot a fictional aircraft in formation with your AI partner.');for(const b of $('fleet').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.craft===id))}
-function list(){const host=$('fleet');host.replaceChildren();for(const c of FLEET.filter(c=>category==='all'||c.kind===category)){const b=document.createElement('button'),n=document.createElement('strong'),d=document.createElement('small');b.dataset.craft=c.id;n.textContent=c.name;d.textContent=c.station;b.append(n,d);b.onclick=()=>select(c.id);host.append(b)}if(category!=='all'&&fleetFor(chosen).kind!==category)chosen=FLEET.find(c=>c.kind===category).id;select(chosen)}
+function hangarProfile(){try{return readGarden(localStorage)}catch{return readGarden(null)}}
+function select(id,profile=hangarProfile()){chosen=id;const c=fleetFor(id);$('selected-name').textContent=c.name;$('selected-type').textContent=c.kind.toUpperCase()+' · '+c.station.toUpperCase();$('selected-info').textContent=(reliefInfo(c.id)?reliefInfo(c.id)[1]+' Activate the auxiliary near a checkpoint and clear the ring to earn a support completion.':null)??(c.kind==='land'?'Explore the episode cave operations center with fictional rapid pulse effects.':c.kind==='sub'?'Underwater survey, depth control, systems reserve and virtual sonar pulse.':c.kind==='surface'?'Coastal hover course and rescue beacon.':'Pilot a fictional aircraft in formation with your AI partner.');const details=fleetSelection(c,profile);$('selected-stats').textContent=details.stats;$('selected-record').textContent=details.record;for(const b of $('fleet').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.craft===id))}
+function list(){
+ const profile=hangarProfile(),crafts=orderedFleet({kind:category,order:$('fleet-order').value,embedded,profile});
+ if(!crafts.some(c=>c.id===chosen))chosen=crafts[0].id;
+ renderFleetList($('fleet'),crafts,chosen,id=>select(id));
+ $('fleet-count').textContent=crafts.length+' craft';
+ select(chosen,profile);
+}
 for(const [id,label] of groups.filter(([id])=>!embedded||id==='land')){const b=document.createElement('button');b.textContent=label;b.dataset.group=id;b.setAttribute('aria-pressed',String(category===id));b.onclick=()=>{category=id;for(const a of $('categories').children)a.setAttribute('aria-pressed',String(a===b));list()};$('categories').append(b)}
+$('fleet-order').addEventListener('change',list);
 list();
 function updateAuxButton(button,s,mode='primary'){
  const control=auxiliaryControl(s,mode);
@@ -110,7 +119,7 @@ function frame(t){
  if(state.status==='complete'){const record=recordMobility(localStorage,state.craft.id,state.cleared,state.support?.completed||0);$('hud').hidden=true;$('pause').hidden=true;$('result').hidden=false;$('result-title').textContent=state.craft.name;$('result-score').textContent=state.cleared+' of '+state.gates.length+' gates cleared · '+state.auxUses+' auxiliary activations.'+(state.support?' '+supportStatus(state).label+': '+state.support.completed+'/5 · Local best '+(record.support[state.craft.id]||0)+'/5.':'');showDebrief(state,record);$('again').focus()}
 }
 function start(){held.clear();padInput.reset();$('error').hidden=true;state=begin(createMobility(chosen,$('role').value,Number($('episode').value)));try{renderer ||= new MobilityRenderer($('scene'),$('quality').value);renderer.setup(state);$('hangar').hidden=true;$('result').hidden=true;$('hud').hidden=false;$('pause').hidden=false;last=performance.now();hud();document.activeElement?.blur?.()}catch(e){state=null;renderer?.close();renderer=null;$('error').hidden=false;$('error').textContent='The 3D renderer could not start on this device.';console.warn(e)}}
-function hangar(){held.clear();state=null;$('result-checkpoints').replaceChildren();$('hud').hidden=true;$('result').hidden=true;$('pause').hidden=true;$('hangar').hidden=false;renderer?.close();renderer=null;const choice=$('fleet').querySelector('[aria-pressed=true]');choice?.focus()}
+function hangar(){held.clear();state=null;$('result-checkpoints').replaceChildren();$('hud').hidden=true;$('result').hidden=true;$('pause').hidden=true;$('hangar').hidden=false;renderer?.close();renderer=null;list();const choice=$('fleet').querySelector('[aria-pressed=true]');choice?.focus()}
 function pause(){if(state){toggleMobilityPause(state);held.clear();last=performance.now();hud()}}
 function camera(){if(state){state.view=state.view==='station'?'chase':'station';hud();renderer.render(state)}}
 $('start').onclick=start;$('reset').onclick=hangar;$('again').onclick=hangar;$('pause').onclick=pause;$('camera').onclick=camera;$('aux').onclick=()=>{if(state){useAux(state);hud()}};$('lights').onclick=()=>{if(state){state.lights=!state.lights;hud()}};$('rescue').onclick=()=>{if(state){useAux(state,'rescue');hud()}};
