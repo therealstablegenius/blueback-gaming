@@ -1,0 +1,946 @@
+{
+  "reviewDate": "2026-12-24",
+  "sourceMain": "acf1e20604c90f3aae5a8593ca5135cf415c45a7",
+  "references": [
+    {
+      "name": "Cliff Drive",
+      "group": "City / regional",
+      "publisher": "KC Parks & Recreation",
+      "description": "Public scenic byway and park information; not a validated driving route",
+      "coverage": "Kansas City, MO",
+      "url": "https://kcparks.org/places/cliff-drive/",
+      "requestedURL": "https://kcparks.org/places/cliff-drive/",
+      "response": "200\thttps://kcparks.org/places/cliff-drive/",
+      "title": "Cliff Drive - Kansas City Parks & Recreation",
+      "datasetId": null,
+      "terms": "Static link only; provider terms govern further use. No dataset records, page content or service availability republished.",
+      "reviewDate": "2026-12-24"
+    },
+    {
+      "name": "Kessler Park",
+      "group": "City / regional",
+      "publisher": "KC Parks & Recreation",
+      "description": "Public park and recreation information",
+      "coverage": "Kansas City, MO",
+      "url": "https://kcparks.org/places/kessler-park/",
+      "requestedURL": "https://kcparks.org/places/kessler-park/",
+      "response": "200\thttps://kcparks.org/places/kessler-park/",
+      "title": "Kessler Park - Kansas City Parks & Recreation",
+      "datasetId": null,
+      "terms": "Static link only; provider terms govern further use. No dataset records, page content or service availability republished.",
+      "reviewDate": "2026-12-24"
+    },
+    {
+      "name": "Museum of Kansas City",
+      "group": "City / regional",
+      "publisher": "Museum of Kansas City",
+      "description": "Public museum visitor information; confirm hours",
+      "coverage": "Kansas City, MO",
+      "url": "https://museumofkansascity.org/plan-your-visit/",
+      "requestedURL": "https://museumofkansascity.org/plan-your-visit/",
+      "response": "200\thttps://museumofkansascity.org/plan-your-visit/",
+      "title": "Hours & Location \u2013 The Museum of Kansas City",
+      "datasetId": null,
+      "terms": "Static link only; provider terms govern further use. No dataset records, page content or service availability republished.",
+      "reviewDate": "2026-12-24"
+    },
+    {
+      "name": "Negro Leagues Baseball Museum",
+      "group": "City / regional",
+      "publisher": "Negro Leagues Baseball Museum",
+      "description": "Visitor information for the historic 18th and Vine district",
+      "coverage": "Kansas City, MO",
+      "url": "https://www.nlbm.com/visit/plan-your-visit/",
+      "requestedURL": "https://www.nlbm.com/visit/plan-your-visit/",
+      "response": "200\thttps://www.nlbm.com/visit/plan-your-visit/",
+      "title": "Plan Your Visit - Negro Leagues Baseball Museum",
+      "datasetId": null,
+      "terms": "Static link only; provider terms govern further use. No dataset records, page content or service availability republished.",
+      "reviewDate": "2026-12-24"
+    },
+    {
+      "name": "MARC air quality",
+      "group": "City / regional",
+      "publisher": "Mid-America Regional Council",
+      "description": "Regional air quality information",
+      "coverage": "Kansas City metro",
+      "url": "https://marc.org/environment/air-quality",
+      "requestedURL": "https://www.marc.org/environment/air-quality",
+      "response": "200\thttps://marc.org/environment/air-quality",
+      "title": "Air Quality | MARC",
+      "datasetId": null,
+      "terms": "Static link only; provider terms govern further use. No dataset records, page content or service availability republished.",
+      "reviewDate": "2026-12-24"
+    },
+    {
+      "name": "Missouri adult education",
+      "group": "Missouri",
+      "publisher": "Missouri DESE",
+      "description": "Adult education and literacy program information",
+      "coverage": "Missouri",
+      "url": "https://dese.mo.gov/college-career-readiness/adult-education-literacy",
+      "requestedURL": "https://dese.mo.gov/adult-learning-rehabilitation-services/adult-education-literacy",
+      "response": "200\thttps://dese.mo.gov/college-career-readiness/adult-education-literacy",
+      "title": "Adult Education & Literacy | Missouri Department of Elementary and Secondary Education",
+      "datasetId": null,
+      "terms": "Static link only; provider terms govern further use. No dataset records, page content or service availability republished.",
+      "reviewDate": "2026-12-24"
+    },
+    {
+      "name": "Missouri drought information",
+      "group": "Federal",
+      "publisher": "NOAA/NIDIS",
+      "description": "Public drought maps and indicators for Missouri",
+      "coverage": "Missouri",
+      "url": "https://www.drought.gov/states/missouri",
+      "requestedURL": "https://www.drought.gov/states/missouri",
+      "response": "200\thttps://www.drought.gov/states/missouri",
+      "title": "Missouri | Drought.gov",
+      "datasetId": null,
+      "terms": "Static link only; provider terms govern further use. No dataset records, page content or service availability republished.",
+      "reviewDate": "2026-12-24"
+    },
+    {
+      "name": "EPA EnviroAtlas",
+      "group": "Federal",
+      "publisher": "US Environmental Protection Agency",
+      "description": "Public environmental data and mapping portal",
+      "coverage": "United States",
+      "url": "https://www.epa.gov/enviroatlas",
+      "requestedURL": "https://www.epa.gov/enviroatlas",
+      "response": "200\thttps://www.epa.gov/enviroatlas",
+      "title": "EnviroAtlas | US EPA",
+      "datasetId": null,
+      "terms": "Static link only; provider terms govern further use. No dataset records, page content or service availability republished.",
+      "reviewDate": "2026-12-24"
+    },
+    {
+      "name": "USA.gov housing help",
+      "group": "Federal",
+      "publisher": "USA.gov",
+      "description": "Public housing program information; confirm eligibility",
+      "coverage": "United States",
+      "url": "https://www.usa.gov/housing-help",
+      "requestedURL": "https://www.usa.gov/housing-help",
+      "response": "200\thttps://www.usa.gov/housing-help",
+      "title": "Housing help | USAGov",
+      "datasetId": null,
+      "terms": "Static link only; provider terms govern further use. No dataset records, page content or service availability republished.",
+      "reviewDate": "2026-12-24"
+    },
+    {
+      "name": "USA.gov food help",
+      "group": "Federal",
+      "publisher": "USA.gov",
+      "description": "Public nutrition assistance information; confirm eligibility",
+      "coverage": "United States",
+      "url": "https://www.usa.gov/food-help",
+      "requestedURL": "https://www.usa.gov/food-help",
+      "response": "200\thttps://www.usa.gov/food-help",
+      "title": "Food assistance | USAGov",
+      "datasetId": null,
+      "terms": "Static link only; provider terms govern further use. No dataset records, page content or service availability republished.",
+      "reviewDate": "2026-12-24"
+    },
+    {
+      "name": "NWS Kansas City regional office",
+      "group": "Federal",
+      "publisher": "NOAA/NWS",
+      "description": "Regional weather forecasts and information",
+      "coverage": "Kansas City region",
+      "url": "https://www.weather.gov/eax/",
+      "requestedURL": "https://www.weather.gov/eax/",
+      "response": "200\thttps://www.weather.gov/eax/",
+      "title": "Kansas City/Pleasant Hill, MO",
+      "datasetId": null,
+      "terms": "Static link only; provider terms govern further use. No dataset records, page content or service availability republished.",
+      "reviewDate": "2026-12-24"
+    },
+    {
+      "name": "Social Security office locator",
+      "group": "Federal",
+      "publisher": "Social Security Administration",
+      "description": "Official office location directory",
+      "coverage": "United States",
+      "url": "https://www.ssa.gov/locator",
+      "requestedURL": "https://www.ssa.gov/locator/",
+      "response": "200\thttps://www.ssa.gov/locator",
+      "title": "Field Office Locator | SSA",
+      "datasetId": null,
+      "terms": "Static link only; provider terms govern further use. No dataset records, page content or service availability republished.",
+      "reviewDate": "2026-12-24"
+    },
+    {
+      "name": "Corrington Park",
+      "slug": "corrington-park",
+      "objectid": 386,
+      "url": "https://kcparks.org/places/corrington-park/",
+      "requestedURL": "https://kcparks.org/places/corrington-park/",
+      "response": "200\thttps://kcparks.org/places/corrington-park/",
+      "title": "Corrington Park - Kansas City Parks & Recreation",
+      "addresses": [
+        "YouTube video player",
+        "7101 E 18th St. 64126"
+      ],
+      "group": "City / regional",
+      "publisher": "KC Parks & Recreation",
+      "description": "Public park and recreation information; confirm current access",
+      "coverage": "Kansas City, MO",
+      "datasetId": null,
+      "terms": "Static link only; provider terms govern further use. No dataset records, page content or service availability republished.",
+      "reviewDate": "2026-12-24"
+    },
+    {
+      "name": "Cypress Park",
+      "slug": "cypress-park",
+      "objectid": 481,
+      "url": "https://kcparks.org/places/cypress-park/",
+      "requestedURL": "https://kcparks.org/places/cypress-park/",
+      "response": "200\thttps://kcparks.org/places/cypress-park/",
+      "title": "Cypress Park - Kansas City Parks & Recreation",
+      "addresses": [
+        "YouTube video player",
+        "2943 Elmwood Ave. 64128"
+      ],
+      "group": "City / regional",
+      "publisher": "KC Parks & Recreation",
+      "description": "Public park and recreation information; confirm current access",
+      "coverage": "Kansas City, MO",
+      "datasetId": null,
+      "terms": "Static link only; provider terms govern further use. No dataset records, page content or service availability republished.",
+      "reviewDate": "2026-12-24"
+    },
+    {
+      "name": "Indiana Park",
+      "slug": "indiana-park",
+      "objectid": 550,
+      "url": "https://kcparks.org/places/indiana-park/",
+      "requestedURL": "https://kcparks.org/places/indiana-park/",
+      "response": "200\thttps://kcparks.org/places/indiana-park/",
+      "title": "Indiana Park - Kansas City Parks & Recreation",
+      "addresses": [
+        "3400 E 25th St. 64127"
+      ],
+      "group": "City / regional",
+      "publisher": "KC Parks & Recreation",
+      "description": "Public park and recreation information; confirm current access",
+      "coverage": "Kansas City, MO",
+      "datasetId": null,
+      "terms": "Static link only; provider terms govern further use. No dataset records, page content or service availability republished.",
+      "reviewDate": "2026-12-24"
+    },
+    {
+      "name": "West Rock Creek Park",
+      "slug": "west-rock-creek-park",
+      "objectid": 272,
+      "url": "https://kcparks.org/places/west-rock-creek-park/",
+      "requestedURL": "https://kcparks.org/places/west-rock-creek-park/",
+      "response": "200\thttps://kcparks.org/places/west-rock-creek-park/",
+      "title": "West Rock Creek Park - Kansas City Parks & Recreation",
+      "addresses": [
+        "E. 27th St. &amp; Hunter Ave"
+      ],
+      "group": "City / regional",
+      "publisher": "KC Parks & Recreation",
+      "description": "Public park and recreation information; confirm current access",
+      "coverage": "Kansas City, MO",
+      "datasetId": null,
+      "terms": "Static link only; provider terms govern further use. No dataset records, page content or service availability republished.",
+      "reviewDate": "2026-12-24"
+    },
+    {
+      "name": "Freeway Park",
+      "slug": "freeway-park",
+      "objectid": 551,
+      "url": "https://kcparks.org/places/freeway-park/",
+      "requestedURL": "https://kcparks.org/places/freeway-park/",
+      "response": "200\thttps://kcparks.org/places/freeway-park/",
+      "title": "Freeway Park - Kansas City Parks & Recreation",
+      "addresses": [
+        "YouTube video player",
+        "E 14th St. &amp; Indiana Ave. 64127"
+      ],
+      "group": "City / regional",
+      "publisher": "KC Parks & Recreation",
+      "description": "Public park and recreation information; confirm current access",
+      "coverage": "Kansas City, MO",
+      "datasetId": null,
+      "terms": "Static link only; provider terms govern further use. No dataset records, page content or service availability republished.",
+      "reviewDate": "2026-12-24"
+    }
+  ],
+  "waypoints": [
+    {
+      "id": "indiana-park",
+      "source": "https://kcparks.org/places/indiana-park/",
+      "address": "3400 E 25th St, Kansas City, MO 64127",
+      "gameReference": {
+        "lat": 39.080460486927,
+        "lon": -94.543005680652
+      },
+      "tigerLineId": "91450137",
+      "benchmark": "Public_AR_Current",
+      "benchmarkId": "4",
+      "sourceTerms": "US Census Bureau public address-range reference; approximate map stop, not surveyed entrance or validated road route.",
+      "sourceTermsURL": "https://www.census.gov/data/developers/about/terms-of-service.html",
+      "independentCheck": {
+        "cityDatasetId": "6mtg-8522",
+        "objectId": "550",
+        "parkName": "Indiana Park",
+        "district": "3",
+        "sourceDate": "2016-05-26",
+        "sourceURL": "https://data.kcmo.org/resource/6mtg-8522.json?%24where=objectid%3D550",
+        "termsURL": "https://data.kcmo.org/terms",
+        "polygonOffsetMeters": 3.141769,
+        "note": "Historical city geometry consulted only; local tangent-plane edge distance, not field survey. Current district independently checked."
+      },
+      "tileURL": "https://bluebackgaming.com/api/kc/tile/48/65",
+      "tileRoads": {
+        "v": 1,
+        "c": 48,
+        "r": 65,
+        "s": [
+          [
+            "US Hwy 40",
+            1,
+            [
+              4805,
+              0,
+              4483,
+              453,
+              4374,
+              605,
+              3512,
+              1817,
+              3231,
+              2213,
+              3181,
+              2305,
+              3160,
+              2350,
+              3050,
+              2588,
+              2969,
+              2820,
+              2909,
+              3056,
+              2864,
+              3354,
+              2870,
+              3959,
+              2871,
+              4000
+            ]
+          ],
+          [
+            "US Hwy 40",
+            1,
+            [
+              2688,
+              4000,
+              2687,
+              3967,
+              2687,
+              3725,
+              2680,
+              3488,
+              2687,
+              3330,
+              2701,
+              3249,
+              2727,
+              3105,
+              2745,
+              3003,
+              2789,
+              2850,
+              2796,
+              2819,
+              2817,
+              2724,
+              2844,
+              2646,
+              2890,
+              2514,
+              3043,
+              2180,
+              3164,
+              1974,
+              3565,
+              1413,
+              4304,
+              381,
+              4339,
+              331,
+              4572,
+              5,
+              4576,
+              0
+            ]
+          ],
+          [
+            "I-70",
+            1,
+            [
+              2688,
+              4000,
+              2687,
+              3967,
+              2687,
+              3725,
+              2680,
+              3488,
+              2687,
+              3330,
+              2701,
+              3249,
+              2727,
+              3105,
+              2745,
+              3003,
+              2789,
+              2850,
+              2796,
+              2819,
+              2817,
+              2724,
+              2844,
+              2646,
+              2890,
+              2514,
+              3043,
+              2180,
+              3164,
+              1974,
+              3565,
+              1413,
+              4304,
+              381,
+              4339,
+              331,
+              4572,
+              5,
+              4576,
+              0
+            ]
+          ],
+          [
+            "I-70",
+            1,
+            [
+              2871,
+              4000,
+              2870,
+              3959,
+              2864,
+              3354,
+              2909,
+              3056,
+              2969,
+              2820,
+              3050,
+              2588,
+              3160,
+              2350,
+              3181,
+              2305,
+              3231,
+              2213,
+              3512,
+              1817,
+              4374,
+              605,
+              4483,
+              453,
+              4805,
+              0
+            ]
+          ],
+          [
+            "E 25th St",
+            3,
+            [
+              0,
+              437,
+              917,
+              406,
+              2039,
+              364,
+              3152,
+              323,
+              3716,
+              302
+            ]
+          ],
+          [
+            "E 24 St",
+            3,
+            [
+              0,
+              2850,
+              318,
+              2841,
+              1020,
+              2821
+            ]
+          ],
+          [
+            "E 23 St",
+            3,
+            [
+              2195,
+              4000,
+              2225,
+              3994,
+              2237,
+              4000
+            ]
+          ],
+          [
+            "E 24th St",
+            3,
+            [
+              0,
+              2850,
+              318,
+              2841,
+              1020,
+              2821
+            ]
+          ],
+          [
+            "Bales Ave",
+            3,
+            [
+              2429,
+              3150,
+              2393,
+              2827,
+              2342,
+              1650
+            ]
+          ],
+          [
+            "E 24th Ter",
+            3,
+            [
+              4517,
+              1586,
+              4560,
+              1565,
+              5000,
+              1554
+            ]
+          ],
+          [
+            "Monroe Ave",
+            3,
+            [
+              4508,
+              4000,
+              4501,
+              3892
+            ]
+          ],
+          [
+            "E 24 Ter",
+            3,
+            [
+              4517,
+              1586,
+              4560,
+              1565,
+              5000,
+              1554
+            ]
+          ],
+          [
+            "E 24 Ter",
+            3,
+            [
+              0,
+              1727,
+              272,
+              1721,
+              974,
+              1699,
+              2130,
+              1657,
+              2342,
+              1650,
+              2940,
+              1628
+            ]
+          ],
+          [
+            "Indiana Ave",
+            3,
+            [
+              1068,
+              4000,
+              1022,
+              2886,
+              1020,
+              2821,
+              974,
+              1699,
+              946,
+              1033,
+              917,
+              406,
+              898,
+              0
+            ]
+          ],
+          [
+            "",
+            3,
+            [
+              272,
+              1721,
+              318,
+              2841
+            ]
+          ],
+          [
+            "E 24th St",
+            3,
+            [
+              1022,
+              2886,
+              2393,
+              2827
+            ]
+          ],
+          [
+            "E 23rd St",
+            3,
+            [
+              2258,
+              4000,
+              2312,
+              3984,
+              2687,
+              3967,
+              2870,
+              3959,
+              3348,
+              3940,
+              3490,
+              3934,
+              4501,
+              3892,
+              4555,
+              3890,
+              5000,
+              3872
+            ]
+          ],
+          [
+            "E 24th St",
+            3,
+            [
+              3504,
+              2818,
+              3546,
+              2791,
+              4521,
+              2757,
+              5000,
+              2740
+            ]
+          ],
+          [
+            "E 24 St",
+            3,
+            [
+              3504,
+              2818,
+              3546,
+              2791,
+              4521,
+              2757,
+              5000,
+              2740
+            ]
+          ],
+          [
+            "E 23 St",
+            3,
+            [
+              4501,
+              3892,
+              4555,
+              3890,
+              5000,
+              3872
+            ]
+          ],
+          [
+            "",
+            4,
+            [
+              2246,
+              4000,
+              2278,
+              3818,
+              2549,
+              3195,
+              2592,
+              3095,
+              2703,
+              2814,
+              2726,
+              2756,
+              2803,
+              2562,
+              2930,
+              2341,
+              3043,
+              2180
+            ]
+          ],
+          [
+            "Bales Ave",
+            3,
+            [
+              2130,
+              1657,
+              2039,
+              364,
+              2025,
+              0
+            ]
+          ],
+          [
+            "",
+            4,
+            [
+              3351,
+              4000,
+              3348,
+              3940,
+              3197,
+              3335,
+              3174,
+              3073,
+              3180,
+              2810,
+              3212,
+              2567,
+              3265,
+              2390,
+              3353,
+              2159,
+              3512,
+              1817
+            ]
+          ],
+          [
+            "E 24 St",
+            3,
+            [
+              1022,
+              2886,
+              2393,
+              2827
+            ]
+          ],
+          [
+            "Askew Ave",
+            3,
+            [
+              3213,
+              1265,
+              3152,
+              323,
+              3137,
+              0
+            ]
+          ],
+          [
+            "Askew Ave",
+            3,
+            [
+              3490,
+              3934,
+              3442,
+              2883,
+              3469,
+              2841,
+              3504,
+              2818
+            ]
+          ],
+          [
+            "Moulton Ave",
+            3,
+            [
+              0,
+              1067,
+              946,
+              1033
+            ]
+          ],
+          [
+            "E 24th Ter",
+            3,
+            [
+              0,
+              1727,
+              272,
+              1721,
+              974,
+              1699,
+              2130,
+              1657,
+              2342,
+              1650,
+              2940,
+              1628
+            ]
+          ],
+          [
+            "Monroe Ave",
+            3,
+            [
+              4555,
+              3890,
+              4521,
+              2757,
+              4487,
+              1637,
+              4498,
+              1597,
+              4517,
+              1586
+            ]
+          ]
+        ],
+        "missing": [],
+        "b": [],
+        "a": [],
+        "n": []
+      },
+      "nearestGameStreet": "E 25th St",
+      "offsetMeters": 6.362982507131496
+    }
+  ],
+  "heldWaypoints": [
+    {
+      "name": "Corrington Park",
+      "reason": "Census reference 6.44 m from historical municipal park geometry, outside prior 6 m corroboration threshold; link only."
+    },
+    {
+      "name": "Seven Oaks Park",
+      "reason": "Census address produced no match."
+    },
+    {
+      "name": "Cypress Park",
+      "reason": "Census address produced no match."
+    },
+    {
+      "name": "Vineyard Park",
+      "reason": "Publisher gives intersection rather than address-range reference."
+    },
+    {
+      "name": "Troost Park",
+      "reason": "Publisher gives intersection rather than address-range reference."
+    },
+    {
+      "name": "West Rock Creek Park",
+      "reason": "Publisher gives intersection rather than address-range reference."
+    },
+    {
+      "name": "Freeway Park",
+      "reason": "Publisher gives intersection rather than address-range reference."
+    }
+  ],
+  "heldLinks": [
+    {
+      "name": "FCC Lifeline",
+      "group": "Federal",
+      "publisher": "Federal Communications Commission",
+      "description": "Public telecommunications assistance guidance; confirm eligibility",
+      "coverage": "United States",
+      "url": "https://www.fcc.gov/lifeline-consumers",
+      "requestedURL": "https://www.fcc.gov/lifeline-consumers",
+      "response": "403\thttps://www.fcc.gov/lifeline-consumers",
+      "title": "Access Denied",
+      "datasetId": null,
+      "terms": "Static link only; provider terms govern further use. No dataset records, page content or service availability republished."
+    },
+    {
+      "name": "Ready.gov",
+      "group": "Federal",
+      "publisher": "Federal Emergency Management Agency",
+      "description": "Public emergency preparedness guidance",
+      "coverage": "United States",
+      "url": "https://www.ready.gov/",
+      "requestedURL": "https://www.ready.gov/",
+      "response": "403\thttps://www.ready.gov/",
+      "title": "Access Denied",
+      "datasetId": null,
+      "terms": "Static link only; provider terms govern further use. No dataset records, page content or service availability republished."
+    }
+  ],
+  "duplicateExcluded": [
+    {
+      "name": "KC Library locations",
+      "url": "https://kclibrary.org/locations",
+      "response": "200\thttps://kclibrary.org/locations"
+    },
+    {
+      "name": "RideKC getting around",
+      "url": "https://ridekc.org/getting-around/",
+      "response": "200\thttps://ridekc.org/getting-around/"
+    },
+    {
+      "name": "Seven Oaks Park",
+      "url": "https://kcparks.org/places/seven-oaks-park/",
+      "response": "200\thttps://kcparks.org/places/seven-oaks-park/"
+    },
+    {
+      "name": "Vineyard Park",
+      "url": "https://kcparks.org/places/vineyard-park/",
+      "response": "200\thttps://kcparks.org/places/vineyard-park/"
+    },
+    {
+      "name": "Troost Park",
+      "url": "https://kcparks.org/places/troost-park/",
+      "response": "200\thttps://kcparks.org/places/troost-park/"
+    }
+  ],
+  "municipalSurvey": {
+    "datasetId": "6mtg-8522",
+    "publisher": "City of Kansas City, MO",
+    "sourceDate": "2016-05-26",
+    "metadataURL": "https://data.kcmo.org/api/views/6mtg-8522.json",
+    "termsURL": "https://data.kcmo.org/terms",
+    "coverage": "Eight named parks from historical district 3 layer checked; current game district independently tested. One corroborated public address-range reference bundled.",
+    "rowsUpdatedAt": "2016-05-26T20:17:58Z",
+    "viewLastModified": "2024-04-10T19:08:53Z"
+  },
+  "sourceChecks": [
+    {
+      "url": "https://data.kcmo.org/api/views/6mtg-8522.json",
+      "status": 200,
+      "reviewDate": "2026-12-24"
+    },
+    {
+      "url": "https://data.kcmo.org/terms",
+      "status": 200,
+      "reviewDate": "2026-12-24"
+    },
+    {
+      "url": "https://www.census.gov/data/developers/about/terms-of-service.html",
+      "status": 200,
+      "reviewDate": "2026-12-24"
+    },
+    {
+      "url": "https://www.census.gov/programs-surveys/geography/technical-documentation/complete-technical-documentation/census-geocoder.html",
+      "status": 200,
+      "reviewDate": "2026-12-24"
+    }
+  ]
+}

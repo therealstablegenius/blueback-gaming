@@ -25,5 +25,6 @@ const candidates = [
   {"id": "montgall-park", "name": "Montgall Park \u00b7 approximate map stop", "lat": 39.086418875474, "lon": -94.545751475438, "source": "https://kcparks.org/places/montgall-park/", "tigerLineId": "91450039", "benchmark": "Public_AR_Current"},
   {"id": "harmony-park", "name": "Harmony Park \u00b7 approximate map stop", "lat": 39.101240481297, "lon": -94.546889640888, "source": "https://kcparks.org/places/harmony-park/", "tigerLineId": "91449431", "benchmark": "Public_AR_Current"},
   {"id": "chelsea-park", "name": "Chelsea Park \u00b7 approximate map stop", "lat": 39.078001940618, "lon": -94.526677941267, "source": "https://kcparks.org/places/chelsea-park/", "tigerLineId": "91451503", "benchmark": "Public_AR_Current"},
+  {"id": "indiana-park", "name": "Indiana Park \u00b7 approximate map stop", "lat": 39.080460486927, "lon": -94.543005680652, "source": "https://kcparks.org/places/indiana-park/", "tigerLineId": "91450137", "benchmark": "Public_AR_Current"},
 ].filter(Boolean);
 export const THIRD_TOUR=Object.freeze(candidates.filter(d=>{const t=tileAt(d.lat,d.lon);return inThird(d.lat,d.lon)&&onGrid(t.c,t.r);}).map(d=>Object.freeze({...d})));
