@@ -22,8 +22,10 @@ function engine(o) {
   o.lines = swap(o.lines, "Q = await load('queen-core.js');", "Q = await load('queen-core.js'); /* released from the reserve */ for (const n of []) Q.addLevel(await load(`queen-level-${n}.js`));", 'queen lines');
   let v = swap(o.voices, "const skip = f === 'queen-core.js' ?", "const skip = /^queen-(core|level-\\d+)\\.js$/.test(f) ?", 'narrator skip'); o.voices = swap(v, "'queen-core.js': 'ARRION',", "'queen-core.js': 'ARRION', /* later challenges */", 'narrator voice'); return o;
 }
+/** Words and sounds the page needs for one challenge's own rule. */
+const MORE = {11: (o) => { o.page = swap(o.page, "wave: ({ n }) => cue(`Wave ${n}`)", "dark: () => { cue('Get in the light', 1.6); snd.tone?.(58, 1.4, 0.4, 'sawtooth', 34); }, lampout: () => snd.hiss?.(0.25, 0.16, 2400), snuff: () => snd.tone?.(420, 0.5, 0.14, 'triangle', 90), blackout: () => { cam.rumble(0.25); snd.hiss?.(1.1, 0.5, 700); }, wave: ({ n }) => cue(`Wave ${n}`)", 'events 11'); }};
 export function wire(src, n) {
-  if (src.page.includes(`queen-level-${n}.js`)) return {...src}; const o = engine(src);
+  if (src.page.includes(`queen-level-${n}.js`)) return {...src}; const o = {...engine(src)}; MORE[n]?.(o);
   o.page = o.page.replace(/\n\/\* challenges after the ninth \*\/(.*)\n/, (_, a) => `\nimport * as level${n} from './queen-level-${n}.js';\nimport { look as look${n} } from './queen-look-${n}.js';\n/* challenges after the ninth */${a} addLevel(level${n}); look${n}(Zone, SETS, { THREE, torch, ...level${n} });\n`);
   o.build = swap(o.build, "'queen-core.js',", `'queen-core.js','queen-level-${n}.js','queen-look-${n}.js',`, 'build list');
   o.lines = o.lines.replace(/for \(const n of \[(.*?)\]\)/, (_, a) => `for (const n of [${a ? a + ', ' : ''}${n}])`);
