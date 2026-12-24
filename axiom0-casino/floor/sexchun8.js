@@ -242,6 +242,7 @@ export class Station {
         const item = el('li');
         item.append(el('strong', a.name), el('small', 'Airplay pending authorized audio.'));
         if (a.region) item.append(el('small', a.region));
+        if (a.feature) item.append(el('small', a.feature));
         if (a.suggestedTitles?.length) item.append(el('small', 'Suggested titles (not on air): ' + a.suggestedTitles.join(' · ')));
         if (this.allowArtistLinks && a.url) {
           const link = el('a', 'View supplied artist video');

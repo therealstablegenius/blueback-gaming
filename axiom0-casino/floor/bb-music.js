@@ -38,6 +38,8 @@ export const FEATURED_ARTIST_LINKS = Object.freeze([
   { key: "bashTheRappa", name: "Bash The Rappa", region: "Oklahoma", trackStatus: 'awaiting-authorized-audio' },
   { key: "nayborhoodBarbie", name: "Nayborhood Barbie", region: "Oklahoma", trackStatus: 'awaiting-authorized-audio' },
   { key: "originalFlow", name: "Original Flow", region: "Oklahoma City, OK", trackStatus: 'awaiting-authorized-audio' },
+  { key: "missyElliott", name: "Missy Elliott", feature: 'Swing Mob & Timbaland era', suggestedTitles: Object.freeze(["Take Away (feat. Ginuwine)","Work It","Get Ur Freak On","Lose Control (feat. Ciara & Fatman Scoop)","Hot Boyz"]), trackStatus: 'awaiting-authorized-audio' },
+  { key: "ginuwine", name: "Ginuwine", feature: 'Swing Mob & Timbaland era', suggestedTitles: Object.freeze(["Get Involved (feat. Timbaland & Missy Elliott)","I'll Do Anything / I'm Sorry","Pony","When Doves Cry","Differences"]), trackStatus: 'awaiting-authorized-audio' },
   { key: 'robloDastar', name: 'Roblo Dastar', url: 'https://youtu.be/MBeSTAKVa0Q', trackStatus: 'awaiting-authorized-audio' },
 ].map(Object.freeze));
 
