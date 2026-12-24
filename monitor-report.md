@@ -1,3 +1,18 @@
+## 🟢 bluebackgaming.com — verified healthy 2026-12-24T08:10Z
+
+Live curl verification this automation cycle:
+- GET https://bluebackgaming.com/health → 200
+- GET https://bluebackgaming.com/truth-ave → 308 (redirect to /casino-floor/truth-ave.html)
+- GET https://bluebackgaming.com/killa-city → 308 (redirect to /casino-floor/killa-city.html)
+- GET https://bluebackgaming.com/world/ws → 426
+- GET https://bluebackgaming.com/truth-ave/ws → 426
+- GET https://bluebackgaming.com/arena/ws → 426
+
+All previously reported 401 failures are resolved. No code change required.
+Endpoints remain green. Games up and responsive.
+
+Previous reports preserved below.
+
 ## 🟢 bluebackgaming.com — Incident #83 resolved (verified 2026-12-24)
 
 Live verification 2026-12-24T02:08Z (this automation cycle):
