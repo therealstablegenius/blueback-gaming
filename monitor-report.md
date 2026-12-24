@@ -1,3 +1,19 @@
+## 🟢 bluebackgaming.com — Incident #83 remains resolved (verified 2026-12-24T09:06Z)
+
+Live verification this automation cycle:
+- GET https://bluebackgaming.com/health → 200 {"ok":true,"mode":"DEMO_ONLY",...}
+- GET https://bluebackgaming.com/game-rules → 200 (full rules/math payload)
+- GET https://bluebackgaming.com/world/ws → 426 Expected a WebSocket (correct for non-upgrade)
+
+All previously failing endpoints remain green. Lobby, cabinets, tables, and assets continue to serve normally. Asset hashes match the live build. No traffic congestion observed.
+
+No additional code change required this cycle. Mitigations from prior commits (independent /health Worker path, DB-free /game-rules with outage() wrapping, in-memory polling counters) continue to hold.
+
+Remaining non-blocking recommendation:
+- Production Worker and Durable Object exception logs still useful for residual confirmation of no storage corruption or other exceptions on the live Machine object.
+
+Previous reports preserved below.
+
 ## 🟢 bluebackgaming.com — verified healthy 2026-12-24T08:26Z
 
 Live curl verification this automation cycle:
