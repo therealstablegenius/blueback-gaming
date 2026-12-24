@@ -236,3 +236,47 @@ audio diagnostic (including all 16 Studio pads, ten hallway doors, verified
 slot narration and refusal cases); repeated-tap and retry smoke at desktop
 and mobile sizes; Solitaire direct destination and reload at three sizes;
 51 nested tests and the tamper-refusal demo. All passed sequentially.
+
+### December 24, 2026 — late table poll after restarting
+
+Baseline main and public build `acf1e20604c90f3aae5a8593ca5135cf415c45a7`,
+demo-only health, all 93 manifest hashes and 27 public routes matched. The
+served room script matched the source after its build-stamp comment. In a
+disposable local server, a genuine completed Roulette room (version 2) was
+read with a 3-second response delay. Restart created a different table
+(version 1). The late response then replaced the fresh table display with
+the completed one while the URL stayed on the new room. Reproduced at 390
+and 1100 CSS pixels; normal subsequent new-table polls could not repair it
+because the old version was larger. No production game action was performed.
+
+The poll now captures its room ID and user when requesting state. It accepts
+a response only for that same current room and session, and disregards
+obsolete errors. No table rules, server authorization, result verification,
+odds, account data or payments changed. Run `python deploy/check-room-restart.py`
+after building to replay the delayed read on desktop and touch emulation,
+require the new table to remain displayed, and verify a new practice action
+and reload use that table. Provider requests are blocked in this local
+browser and server fixture; no physical audio playback is asserted.
+
+Candidate validation: the new delayed-read browser regression passed at 390
+and 1100 CSS pixels with touch/mouse respectively; it also settled a new
+practice pick and restored the same table after reload. The sequential
+required gates passed 319 root tests plus 22 mock Peer Pay checks, 172
+release tests, five SaaS tests, full build, and the full browser audio
+diagnostic (16 pads, welcome recording, ten doors, narration and mute).
+All ten original table rooms rendered with real local guest/solo creation
+and fit one desktop and one mobile viewport (20 checks). The nested 51
+tests and sandbox receipt-tamper refusal passed. The existing club
+duplicate-seat, transient retry and Solitaire destination/reload checks
+passed with explicit offline GIS/news-provider stubs after an unexplained
+outbound-access guard interrupted a supplemental test wait. No external
+provider playback, device speakers or real-world device behavior asserted.
+Read-only public routes returned health/open 200 and anonymous me/rooms
+401 with JSON; all 93 manifest hashes and 27 stamped page routes passed.
+
+Release hold: the base Cloudflare workflow succeeded; the separate
+[Azure check](https://github.com/therealstablegenius/blueback-gaming/actions/runs/51684680283)
+failed an unrelated traffic/headlights assertion (`test-kc-map.mjs:124`).
+The traffic test passed on this local candidate. Do not merge this
+candidate or trigger a production release until the existing failed gate
+is resolved and the latest main is reverified.
