@@ -401,6 +401,16 @@ export function updateCharacterRig(root,p,dt,instant=false,checkIn=null,dialogue
   u.jaw.rotation.x=.027*u.hurt;u.mouth.scale.y=.004*(1+.8*u.hurt);
   u.upperLip.scale.x=.073*(1+face.lip);u.lowerLip.scale.x=.073*(1+face.lip);
   u.mouth.scale.x=.068*(1+face.lip);
+  // The leg swing previously lifted both boot soles while the body bobbed
+  // upward, producing a floating stride. Reuse the existing analytical boot
+  // projection to keep the lower boot near the flat floor while moving.
+  // Blend out with locomotion so idle breathing/standing scale is preserved.
+  // Recovery already has its own support projection for its blended pose.
+  if(u.recoveryBlend===0){
+    const support=.008-u.body.scale.y*Math.min(...u.legs.map(footBottom));
+    const grounding=Math.min(1,u.pace/.18);
+    u.body.position.y=Math.max(support,lerp(u.body.position.y,support,grounding));
+  }
   blendRecovery(u,u.recoveryBlend);
   return root;
 }

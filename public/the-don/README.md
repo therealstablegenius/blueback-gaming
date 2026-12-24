@@ -402,5 +402,25 @@ Measured using the actual deterministic game core, both role rigs, and actual Th
 
 **Browser attempt and outstanding gate:** the existing Playwright smoke test was attempted, but Chromium launch exited with status 127 because the installed launcher refers to a missing /usr/lib/chromium/chromium binary. The Playwright-managed browser binary is also absent. Desktop/mobile WebGL/input sessions, physical phone/controller checks, full browser campaign playthrough, GPU performance and actual recorded sound/lip alignment remain unverified. Reproduce the native tests with `node --test the-don-tests/*.test.mjs`; once the browser is restored, run `CHROMIUM_EXECUTABLE=/path/to/chromium python the-don-tests/browser_smoke.py` against the isolated static build. The narration manifest still contains zero installed recordings for 230 script cues. Next priority: approved original recording installation/verification and physical-device browser gates, followed by recording-driven facial timing. Do not merge main or deploy until the established release gate and explicit authorization.
 
+
+## Ground-contact gait correction — 2026-12-24
+
+At parent cc7da6ef, both original character models and rescue participants lifted **both** visible boots during the ordinary walking animation, creating an unsupported stride in the procedural geometry despite the established standing proportions. This is independent of the previous companion-follow distance fix. The current isolated rig already had an analytical boot-ellipsoid support calculation for the recovery pose; normal locomotion did not use it.
+
+The isolated rig now applies that existing analytical calculation to ordinary gait, lowering only the animated body hierarchy until the lowest boot is close to the flat arena support plane. The correction blends out as pace settles so the established idle/breathing pose, scale, face, arm gestures, and recovery support remain intact. No model asset or real-person movement reference was imported. Simulation coordinates, mission mechanics, dialogue, chase behavior, camera settings and player input are untouched. This is an original procedural presentation correction, not a full inverse-kinematics/foot-lock system: horizontal sliding, terrain slopes, actual contact dynamics and real-person mannerisms are not solved.
+
+Measured in nine actual Three.js r170 CPU geometry fixtures (Don, coalition partner and civilian; 60 Hz, 25 Hz and 12.5 Hz; five seconds per fixture, first 0.5 seconds excluded). The lower boot's world-space Y is measured from transformed mesh vertices, relative to arena Y=0:
+
+| Observation | Parent | Revised |
+|---|---:|---:|
+| Maximum lower-boot elevation | 0.125352 arena units | 0.008824 arena units |
+| Sampled frames with both boots above 0.025 arena units | 1,071 / 1,314 | 0 / 1,314 |
+| Frames with a boot below arena Y=0 | 0 | 0 |
+| Maximum boot-to-boot elevation difference | 0.013735 | 0.013735 |
+
+**Actual verification:** native Node v24.24.0: 74/74 regression tests passed (72 prior, two new). The first new group reproduced the unsupported-stride defect on the parent; the second passed before and after, confirming bounded starts/turns/stops, existing grounded recovery and unchanged root transforms. The full native suite also reran the existing both-role desktop 1366×768 and portrait 390×844 CPU camera/recovery projection checks. JavaScript syntax check and all Python browser harness compilation passed. Only isolated THE DON source and tests were reconstructed at the branch's pinned commit, with the repository's pinned Three.js 0.170.0 package from the local npm cache.
+
+**Outstanding release gate:** attempted the existing Playwright browser smoke test, but the Chromium launcher again exited 127 because /usr/lib/chromium/chromium is absent. No rendered screenshots, browser input sessions, physical phone/controller tests or GPU performance results were obtained on this pass, and the four role/viewport CPU projections do not substitute for them. The manifest still lists zero installed recordings for the 230 prepared cues; actual voice playback and lip synchronization remain unverified. Reproduce with `node --test the-don-tests/*.test.mjs`; then run `CHROMIUM_EXECUTABLE=/path/to/chromium python the-don-tests/browser_smoke.py` on an isolated static build when Chromium is restored. Next priority: actual browser review of grounded locomotion and approved original narration recordings, then recording-driven facial timing. Development branch only; no deployment or main merge.
+
 ## Credits and boundaries
 Original Howard Rice Media / Blueback Gaming story and implementation. See campaign.js for factual biographical source links and separately labeled fictional dialogue. The titular public figure is not represented as actually having served in this fictional conflict. Enemies are machines in imaginary arenas. Existing games, backend and payment systems remain untouched.
