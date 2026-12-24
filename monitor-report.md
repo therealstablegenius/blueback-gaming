@@ -5,6 +5,9 @@ Live verification 2026-12-24T02:06Z:
 - GET /game-rules → 200 (rules payload)
 - /world/ws, /truth-ave/ws, /arena/ws → 426 (correct non-upgrade)
 
+Additional observation 2026-12-24T02:08Z:
+- HEAD /health → 401 (while GET was 200). Code in src/index.ts already handles both methods with an early Worker return (no Durable Object). Commit 07fd461 forces a redeploy so the independent path is live.
+
 Root cause of earlier 500/1101: polling paths were writing a row to shared SQLite on every poll, exhausting Cloudflare Durable Object daily row limits and taking the Machine object down (see commit "Polling no longer writes to the shared database (cause of the Dec 23 outage)"). Fresh disposable storage worked because it had no accumulated rows.
 
 Mitigation applied (this run):
