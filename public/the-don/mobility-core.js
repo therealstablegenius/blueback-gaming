@@ -151,6 +151,17 @@ export function mobilityDebrief(s){
  const support={completed:'Support credited','signal-lost':'Signal lost with missed ring','no-signal':'Support signal not marked','not-completed':'No support credit'};
  return {elapsed:minutes+':'+seconds,rows:s.checkpoints.map(r=>({ring:r.ring,cleared:r.outcome==='cleared',result:outcomes[r.outcome],support:r.support?support[r.support]:null}))};
 }
+// Replay only a completed arcade course. Rebuild the complete simulation state;
+// retain just one previous attempt's summary, with no new persistent history.
+export function replayMobility(s){
+ if(s?.status!=='complete')return null;
+ const previous={cleared:s.cleared,total:s.gates.length,supported:s.support?.completed??null};
+ return {state:createMobility(s.craft.id,s.role,s.episode),previous};
+}
+export function previousAttemptLabel(previous){
+ if(!previous)return '';
+ return 'Previous attempt: '+previous.cleared+'/'+previous.total+' rings'+(previous.supported===null?'':' · '+previous.supported+'/'+previous.total+' support');
+}
 export const partnerName=s=>s.role==='ally'?'THE DON':'COALITION PARTNER';
 export function mobilitySnapshot(s){return {id:s.craft.id,kind:s.craft.kind,station:s.craft.station,role:s.role,partner:partnerName(s),episode:s.episode,cave:s.cave?.name??null,status:s.status,view:s.view,player:{...s.player},wing:{...s.wing},speed:s.speed,throttle:s.throttle,gate:s.gate,cleared:s.cleared,missed:s.missed,checkpoints:s.checkpoints.map(row=>({...row})),energy:s.energy,auxUses:s.auxUses,auxMode:s.auxMode,lights:s.lights,support:supportStatus(s)}}
 

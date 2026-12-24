@@ -32,7 +32,8 @@
 /* Session debrief: one readable row per arcade checkpoint, no live announcements. */
 #result{place-items:start center}
 #result .result{margin:auto 0}
-#result-context,#result-best{color:#b9d3cb;font-size:.85rem;margin:.6rem 0}
+#result-context,#result-best,#result-previous{color:#b9d3cb;font-size:.85rem;margin:.6rem 0}
+.result-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
 #result-score{line-height:1.45;margin:.65rem 0;font-weight:650}
 #result-checkpoints{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:4px;text-align:left}
 #result-checkpoints li{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:3px 12px;border:1px solid #456661;background:#132b2d;padding:8px 10px;border-radius:5px;font-size:.85rem;line-height:1.35}
