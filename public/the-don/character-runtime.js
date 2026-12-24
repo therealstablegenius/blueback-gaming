@@ -1,0 +1,138 @@
+// Local deterministic fictional character state. Not consciousness, real biography, or an AI service.
+// Campaign outcomes are independent of the existing score/unlock save and contain no user identities.
+export const MEMORY_KEY = 'bb-the-don-character-v1';
+const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
+const number = (n, fallback, min, max) => typeof n === 'number' && Number.isFinite(n) ? clamp(n, min, max) : fallback;
+const empty = () => ({version:1, episodes:{}});
+export function sanitizeMemory(value) {
+  const result = empty();
+  if (value?.version !== 1 || !value.episodes || typeof value.episodes !== 'object') return result;
+  for (let id=1; id<=9; id++) {
+    const e = value.episodes[id];
+    if (e?.complete !== true) continue;
+    result.episodes[id] = {complete:true, morale:Math.round(number(e.morale,60,0,100)), trust:Math.round(number(e.trust,50,0,100))};
+  }
+  return result;
+}
+export function readMemory(storage) {
+  try { return sanitizeMemory(JSON.parse(storage.getItem(MEMORY_KEY) || 'null')); } catch { return empty(); }
+}
+export function writeMemory(storage, memory) {
+  try { storage.setItem(MEMORY_KEY, JSON.stringify(sanitizeMemory(memory))); return true; } catch { return false; }
+}
+
+// These are game-authored lines, never actual statements by Donald Trump.
+const CHAPTER = {
+  1:['The transport can wait. First, we get everyone back.','We are here for the people who need a way home.'],
+  2:['The relief crew is counting on us. Keep the lights on.','The evacuation corridor has to stay open.'],
+  3:['We need the evidence, not another promise.','Every recovered record brings us closer to the truth.'],
+  4:['Our witness needs a safe way out.','The engineer has a story the coalition needs to hear.'],
+  5:['The archive matters. People deserve to know what happened.','We came for the records; bring them back intact.'],
+  6:['The volunteers are doing their part. We do ours.','We cannot let the assembly point go dark.'],
+  7:['Families are waiting for us. Let us get them to the refuge.','The refuge is ready. There are still people outside.'],
+  8:['These restoration modules are a chance to start over.','This garden deserves to be more than a memory.'],
+  9:['The coalition came to restore control, not seize it.','When the machine stops, the people take it from there.']
+};
+const LINES = {
+  wounded:['You look hurt. We can regroup.','Take a breath. We are going to stay together.'],
+  injured:['I am shaken, but I am still here.','Give me a moment. I can keep moving.'],
+  distant:['I lost sight of you. Let us regroup.','I am still with you. Do not forget your partner.'],
+  progress:['Good. We are getting somewhere.','That made a difference. Let us finish the job.'],
+  ready:['The coalition is waiting. We can return now.','We have what we came for. Time to head back.'],
+  trust:['We have worked well together. I know I can count on you.','We made a good team. Let us keep it that way.'],
+  low:['This has been hard on both of us. One step at a time.','We have a job to finish. Let us look out for each other.'],
+  memory:['We have come a long way since our last assignment.','I remember what the coalition accomplished before this.'],
+  checkin:['I am listening. What matters now is getting everyone home.','We are still here. Let us keep checking in.']
+};
+export const FICTIONAL_LINE_COUNT = Object.values(CHAPTER).flat().length + Object.values(LINES).flat().length;
+const GOALS = {rescue:'Evacuate survivors',escort:'Protect the witness',collect:'Recover the records',defend:'Support relief crew',boss:'Restore local control'};
+
+export function createCharacterSession(episode, mode, memory, completed = []) {
+  const records=sanitizeMemory(memory).episodes;
+  const priorEpisodes=Array.from(new Set([...Object.keys(records).map(Number),...(Array.isArray(completed)?completed:[])]))
+    .filter(id=>Number.isInteger(id)&&id>=1&&id<episode.id).sort((a,b)=>a-b);
+  const last=records[priorEpisodes.at(-1)];
+  return {
+    episode:episode.id, mode:mode==='don'?'don':'ally',
+    speaker:mode==='don'?'COALITION PARTNER':'THE DON',
+    goal:GOALS[episode.mode]||'Support the coalition', priorEpisodes,
+    morale:last?.morale??60, trust:last?.trust??50,
+    healed:false, progress:0, lastProgress:0, elapsed:0, nextAuto:9, nextTalk:0, lastUpdate:0,
+    counters:{}, lastLine:'', lastContext:null
+  };
+}
+const dist = (s) => Math.hypot(s.player.x-s.ally.x,s.player.z-s.ally.z);
+export function observeCharacter(c, s) {
+  const dt=clamp(s.time-c.lastUpdate,0,.1);
+  c.lastUpdate=s.time;
+  c.elapsed=s.time;
+  const proximity=dist(s);
+  const progress=s.episode.mode==='defend'?Math.floor(s.progress/10):s.episode.mode==='boss'?Math.floor(s.progress/67.5):Math.floor(s.progress);
+  if(progress>c.progress){c.morale=clamp(c.morale+Math.min(6,(progress-c.progress)*3),0,100);c.progress=progress;}
+  if(s.ally.hp<=0)c.healed=true;
+  else if(c.healed && s.ally.hp>=20){c.trust=clamp(c.trust+6,0,100);c.healed=false;}
+  c.trust=clamp(c.trust+dt*(proximity<5&&s.ally.hp>0?.20:proximity>12?-.09:0),0,100);
+  c.morale=clamp(c.morale+dt*(Math.min(s.player.hp,s.ally.hp)<30?-.35:proximity<5?.08:0),0,100);
+}
+function context(c,s,manual) {
+  if(s.player.hp<35)return 'wounded';
+  if(s.ally.hp<35)return 'injured';
+  if(dist(s)>10)return 'distant';
+  if(s.extraction)return 'ready';
+  if(c.progress>c.lastProgress)return 'progress';
+  if(c.priorEpisodes.length && !c.counters.memory)return 'memory';
+  if(c.morale<40)return 'low';
+  if(c.trust>=65)return 'trust';
+  return manual?'checkin':'chapter';
+}
+function issue(c,key) {
+  const lines=key==='chapter'?CHAPTER[c.episode]:LINES[key];
+  const offset=c.counters[key]||0;
+  let selected=lines[offset%lines.length];
+  if(selected===c.lastLine)selected=lines[(offset+1)%lines.length];
+  c.counters[key]=offset+1;
+  c.lastLine=selected;
+  c.lastContext=key;
+  c.lastProgress=c.progress;
+  return c.speaker+': '+selected+' [fictional dialogue]';
+}
+export function openingLine(c, episode) {
+  // The player-as-Don hears the coalition partner; the Don's authored chapter line remains present in ally mode.
+  if(c.mode==='ally' && !c.priorEpisodes.length) {
+    c.lastLine=episode.dialogue.replace(/^THE DON:\s*/,'');
+    c.lastContext='opening';
+    return episode.dialogue+' [fictional dialogue]';
+  }
+  return issue(c,c.priorEpisodes.length?'memory':'chapter');
+}
+export function nextCharacterLine(c,s,{manual=false}={}) {
+  if(s.status!=='playing'||s.ally.hp<=0)return null;
+  if(manual) {
+    if(dist(s)>5||s.time<c.nextTalk)return null;
+    c.nextTalk=s.time+4;
+    c.nextAuto=Math.max(c.nextAuto,s.time+8);
+    c.trust=clamp(c.trust+1,0,100);
+  } else {
+    if(s.time<c.nextAuto)return null;
+    c.nextAuto=s.time+12;
+  }
+  return issue(c,context(c,s,manual));
+}
+export function recordCompletion(memory,c,s) {
+  const next=sanitizeMemory(memory);
+  if(s.status!=='complete'||s.episode.id!==c.episode||!Number.isInteger(c.episode)||c.episode<1||c.episode>9)return next;
+  // One finalized outcome per episode. Replaying cannot farm campaign trust or rewrite later memories.
+  if(!next.episodes[c.episode]){
+    next.episodes[c.episode]={complete:true,morale:Math.round(clamp(c.morale,0,100)),trust:Math.round(clamp(c.trust,0,100))};
+  }
+  return next;
+}
+export function characterSnapshot(c) {
+  return c?{speaker:c.speaker,goal:c.goal,morale:Math.round(c.morale),trust:Math.round(c.trust),priorEpisodes:[...c.priorEpisodes],lastContext:c.lastContext}:null;
+}
+
+// Archival records are displayed separately, never used as game dialogue or lip-sync.
+export const HISTORICAL_QUOTES = Object.freeze([
+  Object.freeze({text:'We also welcome astronauts Christina Koch and Peggy Whitson.',date:'December 11, 2017',context:'Signing ceremony for Space Policy Directive – 1',href:'https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-vice-president-pence-signing-ceremony-space-policy-directive-1/'}),
+  Object.freeze({text:'And Michael Collins, you all know flew Apollo 11 overhead.',date:'July 19, 2019',context:'Remarks commemorating the 50th anniversary of the Apollo 11 Moon landing',href:'https://trumpwhitehouse.archives.gov/briefings-statements/remarks-president-trump-commemorating-50th-anniversary-apollo-11-moon-landing/'})
+]);
