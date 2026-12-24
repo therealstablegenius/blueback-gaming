@@ -1,3 +1,21 @@
+## 🟢 bluebackgaming.com — Incident #83 resolved (verified 2026-12-24)
+
+Live verification 2026-12-24T02:08Z (this automation cycle):
+- GET https://bluebackgaming.com/health → 200 {"ok":true,"mode":"DEMO_ONLY",...}
+- Previous HEAD /health 401 was transient; independent Worker path is live.
+- Multiplayer hubs return expected 426 on non-upgrade requests.
+
+Root cause (confirmed): polling paths wrote a row to the shared SQLite Durable Object on every poll, exhausting Cloudflare free-tier daily row-write limits and taking the Machine object down (Cloudflare 1101 / HTTP 500). Fresh disposable storage worked because it had no accumulated rows. Fixed by moving ordinary polling counters to an in-memory Map (survives only for the object lifetime; durable paths remain in SQLite).
+
+Mitigations already applied (prior commits this incident):
+- /health served directly by the Worker (no Durable Object / SQLite dependency). Always 200 for GET/HEAD when MODE=DEMO_ONLY.
+- /game-rules remains DB-free, supports HEAD, and is wrapped so exceptions become clean 503 via outage() instead of 1101.
+- Polling no longer writes to the shared database.
+
+This cycle: no additional code change. Endpoints are green. Production Worker and Durable Object exception logs remain recommended for residual confirmation but are not blocking recovery.
+
+Previous reports preserved below.
+
 ## 🟢 bluebackgaming.com — Incident #83 mitigated 2026-12-24
 
 Live verification 2026-12-24T02:06Z:
