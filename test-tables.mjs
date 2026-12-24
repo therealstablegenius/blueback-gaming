@@ -188,3 +188,37 @@ test('no sign-in wall: a guest seat in one call, solo vs the labeled AI house, o
   assert.equal((await call('login',{username:'qriket_runner',password:'long-demo-passphrase-9'})).http,200);
  }finally{server.close()}
 });
+
+// The initial session probe may complete after a first-tap guest has already
+// been seated. An older response must not revert the new session or room.
+test('late initial session success or failure cannot undo a first-tap guest',async()=>{
+ const {runInNewContext}=await import('node:vm'),{readFileSync}=await import('node:fs');
+ const code=readFileSync(new URL('./public/club-api.js',import.meta.url),'utf8');
+ for(const failed of [false,true]){
+  let resolveMe,rejectMe;const me=new Promise((resolve,reject)=>{resolveMe=resolve;rejectMe=reject});
+  const nodes=new Map(),document={getElementById(id){if(!nodes.has(id))nodes.set(id,{textContent:'',addEventListener(){}});return nodes.get(id)}};
+  const window={document};window.window=window;runInNewContext(code,window);
+  const BB=window.BB,guest={username:'guest-test',guest:true},updates=[];
+  BB.api=(path,method)=>path==='/me'?me:Promise.resolve({user:guest});
+  const auth=BB.auth(u=>updates.push(u));
+  assert.equal(await auth.guest(),guest);
+  if(failed)rejectMe(Object.assign(new Error('Unauthorized'),{status:401}));
+  else resolveMe({user:{username:'older-session'}});
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(auth.user,guest);
+  assert.deepEqual(updates,[guest]);
+  assert.equal(nodes.get('signin').textContent,'Guest · Save progress');
+  // An ordinary uncontested probe still restores an existing session.
+  BB.api=()=>Promise.resolve({user:guest});
+  const restored=BB.auth(()=>{});
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(restored.user,guest);
+  // An ordinary anonymous response still initializes the signed-out UI.
+  BB.api=()=>Promise.reject(Object.assign(new Error('Unauthorized'),{status:401}));
+  const anonymousUpdates=[],anonymous=BB.auth(u=>anonymousUpdates.push(u));
+  await new Promise(resolve=>setImmediate(resolve));
+  assert.equal(anonymous.user,null);
+  assert.deepEqual(anonymousUpdates,[null]);
+  assert.equal(nodes.get('signin').textContent,'Sign in');
+ }
+});
