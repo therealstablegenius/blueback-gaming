@@ -1,0 +1,126 @@
+// Blueback original fictional catalog. Quantities are game units, not field specifications.
+// Planned entries are explicitly non-playable; no models or operational data are downloaded.
+const make = (id,name,domain,description,silhouette,ready='concept',extra={}) =>
+  Object.freeze({id,name,domain,description,silhouette,ready,origin:'Blueback original concept',...extra});
+const active=(id,name,domain,description,silhouette,charges,cooldown,effect)=>
+  make(id,name,domain,description,silhouette,'utility',{charges,cooldown,effect});
+export const ARSENAL = Object.freeze([
+  make('lumen-pulse','Lumen Pulse','Infantry','Baseline fictional machine-disabling emitter.','cyan emitter','baseline'),
+  make('aegis-field','Aegis Field','Protection','Baseline rechargeable personal field.','blue sphere','baseline'),
+  active('iris','Iris Compass','Reconnaissance','Displays direction and distance to the nearest unresolved arena objective.','prismatic scanner',3,8,'scan'),
+  active('echo','Echo Veil','Espionage','A brief phase shimmer that dissipates incoming synthetic pulses.','violet decoy prism',2,18,'decoy'),
+  active('whisper','Whisper Bead','Communications','Recharge a portion of the fictional shield energy via a team relay.','gold compact communicator',3,16,'relay'),
+  active('mender','Mender Pod','Medical','Restore up to 25 simulated health to the more injured living teammate in reach.','white relief capsule',3,20,'heal'),
+  active('harbor','Harbor Lens','Protection','Momentary fictional protective field; does not stack with Aegis.','teal hexagonal lens',2,24,'barrier'),
+  active('glimpse','Glimpse Tile','Espionage','A remote game-camera card reports the remaining objective types and count. No real camera access.','amber optical tile',3,12,'survey'),
+  active('lifeline','Lifeline Beacon','Rescue','A short rescue marker that guides players toward the evacuation zone.','green beacon',3,10,'guide'),
+  make('glyph','Glyph Key','Espionage','Future symbol-matching puzzle accessor for fictional doors.','rotating ceramic cipher'),
+  make('veil-vest','Veil Vest','Protection','Civilian-rescue armor class with game-balanced protection.','layered slate vest'),
+  make('dune-mask','Dune Mask','Protection','Environmental face protection class.','sand-colored visor'),
+  make('trace-gloves','Trace Gloves','Protection','Engineer grip and inspection class.','graphite gloves'),
+  make('sable-kit','Sable Kit','Infantry','Compact support load for machine-only encounters.','short pulse pack'),
+  make('bridge-guard','Bridge Guard','Infantry','Heavy escort support class.','large protective panel'),
+  make('caretaker','Caretaker','Infantry','Rescue-oriented utility class.','white utility pack'),
+  make('cairn','Cairn 6','Land','Armored transport for coalition evacuation.','six-wheel angular hull'),
+  make('bastion','Bastion Carrier','Land','Heavy protected relief carrier.','tracked rectangular hull'),
+  make('roadrunner','Roadrunner','Land','Light reconnaissance transport.','open-wheel rover'),
+  make('stoneback','Stoneback','Engineering','Tracked debris-clearance and recovery vehicle.','wide blade and lift arm'),
+  make('tideway','Tideway','Land','Amphibious transport concept.','sealed rounded hull'),
+  make('apricot','Apricot','Land','Mobile field-clinic vehicle.','high white cabin'),
+  make('wren','Wren Lift','Air','Rotary-wing rescue aircraft.','twin-fin utility rotorcraft'),
+  make('orchid','Orchid','Air','Heavy humanitarian lift rotorcraft.','tandem rotor silhouette'),
+  make('zephyr','Zephyr','Air','Fictional swift jet for escorted travel sequences.','swept-wing jet'),
+  make('cloudline','Cloudline','Air','Long-range coalition cargo aircraft concept.','high wing transporter'),
+  make('kite','Kite Surveyor','Reconnaissance','Unmanned fictional aerial environment scanner.','small rounded delta'),
+  make('mosaic','Mosaic Crawler','Reconnaissance','Unmanned survey ground rover.','six small wheels'),
+  make('puffer','Puffer','Sea','Unmanned surface environmental survey craft.','compact catamaran'),
+  make('breakwater','Breakwater','Sea','Protected harbor relief ship.','broad low deck'),
+  make('albatross','Albatross','Sea','Coalition hospital and logistics ship.','tall white superstructure'),
+  make('silt','Silt Skiff','Sea','Shallow-water rescue boat.','short open hull'),
+  make('bluehaven','Bluehaven','Sea','Offshore support vessel.','aft work deck'),
+  make('relay-tower','Relay Crown','Communications','Portable fictional relief-network repeater.','folding mast'),
+  make('storybox','Storybox','Communications','Evidence and story playback terminal.','padded screen case'),
+  make('supply','Supply Loom','Logistics','Modular relief-supply crates.','interlocking teal cases'),
+  make('field-grid','Field Grid','Logistics','Portable fictional energy storage.','stackable power cells'),
+  make('shelter','Shelter Arc','Engineering','Deployable aid structure.','ribbed pavilion'),
+  make('lightbridge','Lightbridge','Engineering','Temporary traversal bridge for scripted fictional stages.','folding panel span'),
+  make('triage','Triage Arc','Medical','Mobile field aid station.','folding clinic shelter'),
+  make('medsling','MedSling','Rescue','Recovery and evacuation stretcher.','soft cradle frame'),
+  make('float','Float Petal','Rescue','Fictional water rescue float.','orange petal-shaped buoy')
+]);
+const byId = new Map(ARSENAL.map(item=>[item.id,item]));
+export const UTILITY = Object.freeze(ARSENAL.filter(item=>item.ready==='utility'));
+export const itemFor = id => byId.get(id);
+export const STORE_KEY = 'bb-the-don-loadout-v1';
+export const defaultUtility = mode => mode==='don'?'harbor':'mender';
+export function validUtility(id) { return byId.get(id)?.ready==='utility'; }
+export function readLoadout(storage) {
+  let saved;try{saved=JSON.parse(storage?.getItem(STORE_KEY)||'{}')}catch{}
+  return Object.fromEntries(['don','ally'].map(role=>[role,validUtility(saved?.[role])?saved[role]:defaultUtility(role)]));
+}
+export function writeLoadout(storage,loadout) {
+  try{storage.setItem(STORE_KEY,JSON.stringify(Object.fromEntries(['don','ally'].map(role=>[role,validUtility(loadout?.[role])?loadout[role]:defaultUtility(role)]))));return true}catch{return false}
+}
+export function createInventory(mode,id) {
+  const item=itemFor(validUtility(id)?id:defaultUtility(mode));
+  return {id:item.id,charges:item.charges,nextAt:0,effect:null,activatedAt:null};
+}
+export function utilityStatus(s) {
+  const inv=s.inventory;if(!inv)return null;
+  return {id:inv.id,charges:inv.charges,cooldown:Math.max(0,inv.nextAt-s.time),effect:inv.effect?.until>s.time?inv.effect.kind:null};
+}
+const distance=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
+function objectivePoint(s) {
+  const list=s.objects.filter(o=>o.state==='waiting');
+  if(list.length)return list.reduce((a,b)=>distance(s.player,a)<distance(s.player,b)?a:b);
+  if(s.episode.mode==='defend')return s.beacon;
+  if(s.episode.mode==='boss'&&s.boss?.hp>0)return s.boss;
+  return {x:0,z:-34};
+}
+function boundedDirection(from,to){
+  const dx=to.x-from.x,dz=to.z-from.z;
+  if(Math.hypot(dx,dz)<1)return 'here';
+  return ['N','NE','E','SE','S','SW','W','NW'][((Math.round(Math.atan2(dx,-dz)/(Math.PI/4))%8)+8)%8];
+}
+export function useUtility(s) {
+  const inv=s.inventory,item=itemFor(inv?.id);
+  if(s.status!=='playing'||!item||item.ready!=='utility')return {ok:false,reason:'Utility unavailable.'};
+  if(inv.charges<=0)return {ok:false,reason:'No charges remaining.'};
+  if(s.time<inv.nextAt)return {ok:false,reason:'Utility recharging.'};
+  let message='',effect=null;
+  if(item.effect==='heal'){
+    const candidates=[s.player,...(distance(s.player,s.ally)<=5?[s.ally]:[])].filter(p=>p.hp>0&&p.hp<100).sort((a,b)=>a.hp-b.hp);
+    if(!candidates.length)return {ok:false,reason:'No injured teammate in reach.'};
+    candidates[0].hp=Math.min(100,candidates[0].hp+25);message='Mender Pod: teammate restored.';
+  }else if(item.effect==='relay'){
+    if(s.shield>=100)return {ok:false,reason:'Shield energy is already full.'};
+    s.shield=Math.min(100,s.shield+30);message='Whisper Bead: shield reserve restored.';
+  }else if(item.effect==='barrier'||item.effect==='decoy'){
+    if(s.shieldActive>0)return {ok:false,reason:'Protective field already active.'};
+    s.shieldActive=item.effect==='barrier'?3:1.5;message=item.name+': protective shimmer active.';
+    effect={kind:item.effect,until:s.time+s.shieldActive};
+  }else if(item.effect==='scan'){
+    effect={kind:'scan',until:s.time+6};message='Iris Compass: objective guide active.';
+  }else if(item.effect==='survey'){
+    effect={kind:'survey',until:s.time+8};message='Glimpse Tile: fictional camera summary active.';
+  }else if(item.effect==='guide'){
+    effect={kind:'guide',until:s.time+8};message='Lifeline Beacon: evacuation guide active.';
+  }else return {ok:false,reason:'Utility not implemented.'};
+  inv.charges--;inv.nextAt=s.time+item.cooldown;inv.activatedAt=s.time;inv.effect=effect;
+  return {ok:true,reason:message};
+}
+export function utilityGuide(s) {
+  const effect=s.inventory?.effect;
+  if(!effect||effect.until<=s.time)return '';
+  if(effect.kind==='survey'){
+    const waiting=s.objects.filter(o=>o.state==='waiting').length,following=s.objects.filter(o=>o.state==='following').length;
+    if(s.episode.mode==='defend')return 'Beacon integrity: '+Math.round(s.beacon.hp)+'%';
+    if(s.episode.mode==='boss')return s.boss?.hp>0?'Automaton active':'Automaton disabled';
+    return 'Waiting: '+waiting+' · Following: '+following;
+  }
+  if(effect.kind==='scan'||effect.kind==='guide'){
+    const target=effect.kind==='guide'?{x:0,z:-34}:objectivePoint(s);
+    return (effect.kind==='guide'?'Evacuation':'Objective')+': '+boundedDirection(s.player,target)+' · '+Math.round(distance(s.player,target))+' arena units';
+  }
+  return '';
+}

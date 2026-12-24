@@ -1,13 +1,15 @@
 // Deterministic, fictional sandbox simulation. Coordinates are arena units, not coordinates on Earth.
+import {createInventory} from "./arsenal.js";
 export const SIZE=42, EXIT={x:0,z:-34}, START={x:0,z:31};
 export const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 export const distance=(a,b)=>Math.hypot(a.x-b.x,a.z-b.z);
 export function rng(seed){let s=seed>>>0;return ()=>{s=(Math.imul(s,1664525)+1013904223)>>>0;return s/4294967296}}
 export function normalize(x,z){const d=Math.hypot(x,z);return d>1e-7?{x:x/d,z:z/d}:{x:0,z:0}}
-export function createRun(ep,mode='ally',difficulty='runner'){
+export function createRun(ep,mode='ally',difficulty='runner',utility){
  const r=rng(ep.id*231+137), n=ep.mode==='rescue'||ep.mode==='collect'?ep.count:ep.mode==='escort'?1:0;
  const objectivePositions=Array.from({length:n},(_,i)=>({id:'o'+i,x:(i%2?1:-1)*(9+7*(Math.floor(i/2)%3)),z:14-i*7.4,kind:ep.mode==='collect'?'data':'civilian',state:'waiting'}));
  const state={episode:ep,mode:mode==='don'?'don':'ally',difficulty,status:'playing',time:0,score:0,kills:0,progress:0,extraction:false,shots:[],enemyShots:[],events:[],objects:objectivePositions,obstacles:[],shield:100,shieldActive:0,fireCd:0,companionCd:0,spawnCd:6,damageCd:0,lastCaption:'',player:{...START,hp:100,heading:Math.PI},ally:{x:3,z:33,hp:100,heading:Math.PI},beacon:{x:0,z:4,hp:100},drones:[],rng:r,serial:0,boss:null};
+ state.inventory=createInventory(state.mode,utility);
  if(ep.mode==='boss'){state.boss={id:'boss',x:0,z:-16,hp:270,maxHp:270,cool:2,phase:1}}
  for(let i=0;i<ep.drones;i++)addDrone(state,false);
  return state;
@@ -46,3 +48,4 @@ export function progressOf(s){return s.episode.mode==='boss'?s.progress/s.boss.m
 export function goalOf(s){if(s.extraction)return 'Reach the blue evacuation zone';if(s.episode.mode==='defend')return 'Protect beacon · '+Math.floor(s.progress)+' / '+s.episode.count+' s';if(s.episode.mode==='boss')return 'Disable the Dominion automaton';if(s.episode.mode==='collect')return 'Recover data modules · '+s.progress+'/'+s.episode.count;return 'Evacuate survivors · '+s.progress+'/'+s.episode.count}
 export function getSave(storage){try{const s=JSON.parse(storage.getItem('bb-the-don-v1')||'{}');return{mode:s.mode==='don'?'don':'ally',completed:Array.isArray(s.completed)?s.completed.filter(x=>Number.isInteger(x)&&x>=1&&x<=9):[],best:s.best&&typeof s.best==='object'?s.best:{},narration:!!s.narration}}catch{return {mode:'ally',completed:[],best:{},narration:false}}}
 export function putSave(storage,s){try{storage.setItem('bb-the-don-v1',JSON.stringify(s));return true}catch{return false}}
+
