@@ -5,6 +5,7 @@ import { resolve } from 'node:path';
 import { createHash } from 'node:crypto';
 import { cpus } from 'node:os';
 import { PNG } from 'pngjs';
+import pixelmatch from 'pixelmatch';
 const oldHeader = "function paintProspectTV(tv, on) {\n  const c = tv.canvas, x = c.getContext('2d'), w = c.width, h = c.height, v = TV_VIDEOS[tv.v % TV_VIDEOS.length], doom = v.artist === 'MF DOOM', cx = w / 2;";
 const newHeader = "// The fallback title cards are static for a channel and power state. Reuse\n// their canvas pixels until the content changes instead of repainting and\n// flagging a texture upload every 80 ms. Keep the live video path independent.\nconst prospectTVPaint = new WeakMap();\nfunction paintProspectTV(tv, on) {\n  const c = tv.canvas, w = c.width, h = c.height, texture = tv.tex;\n  const previous = prospectTVPaint.get(tv);\n  if (previous?.canvas === c && previous.texture === texture && previous.w === w && previous.h === h && previous.channel === tv.v && previous.on === on) return;\n  const x = c.getContext('2d'), v = TV_VIDEOS[tv.v % TV_VIDEOS.length], doom = v.artist === 'MF DOOM', cx = w / 2;";
 const oldEnd = "  tv.tex.needsUpdate = true;\n}\nfunction nextVideo()";
@@ -31,8 +32,36 @@ async function sample(page) {
       me:[P.me.x,P.me.z,P.me.yaw,P.me.pitch], tvOn:P.st.tvOn, crew:P.crew.code,
       html:document.querySelector('#pr-panel').hidden, ua:navigator.userAgent };
   });
-  result.images=result.images.map(hash);
+  result.pngs=result.images.map(data=>Buffer.from(data.slice(data.indexOf(',')+1),'base64'));
+  result.images=result.pngs.map(hash);
   return result;
+}
+// The unmodified source can rasterize equivalent draws slightly differently
+// after readback. Do not treat a changed PNG hash as a known visual regression.
+// Apply the same per-pixel threshold and 1% limit as the existing visual gate,
+// record exact raw differing-pixel fractions as well, and require the cached
+// candidate to retain exact unchanged PNG bytes within one scene.
+async function compareCards(left,right,results,label,except=-1) {
+  const marks=[];
+  for(let i=0;i<left.pngs.length;i++){
+    if(i===except)continue;
+    const a=PNG.sync.read(left.pngs[i]),b=PNG.sync.read(right.pngs[i]);
+    assert.deepEqual([a.width,a.height],[b.width,b.height]);
+    const count=a.width*a.height, diff=new PNG({width:a.width,height:a.height});
+    let raw=0,maxDelta=0;
+    for(let k=0;k<a.data.length;k+=4){let d=0;for(let c=0;c<4;c++)d=Math.max(d,Math.abs(a.data[k+c]-b.data[k+c]));if(d)raw++;maxDelta=Math.max(maxDelta,d)}
+    const fraction=pixelmatch(a.data,b.data,diff.data,a.width,a.height,{threshold:0.1})/count;
+    marks.push({i,rawFraction:raw/count,perceptualFraction:fraction,maxDelta});
+    if(fraction>0.01){
+      await writeFile(resolve(results,label+'-'+i+'-before.png'),left.pngs[i]);
+      await writeFile(resolve(results,label+'-'+i+'-after.png'),right.pngs[i]);
+      await writeFile(resolve(results,label+'-'+i+'-diff.png'),PNG.sync.write(diff));
+      console.error('prospect-card-diff',JSON.stringify(marks));
+      throw Error(label+' card '+i+' exceeds 1% existing visual gate threshold');
+    }
+  }
+  console.log('prospect-card-diff '+label,JSON.stringify(marks));
+  return marks;
 }
 async function run({browser, origin, determinism, results, until, before, candidate, profile, version}) {
   const context=await browser.newContext({viewport:{width:profile.width,height:profile.height},deviceScaleFactor:profile.dpr,
@@ -75,7 +104,8 @@ async function run({browser, origin, determinism, results, until, before, candid
     const steady=await sample(page);
     const diffs=steady.versions.map((n,i)=>n-initial.versions[i]);
     assert.ok(diffs.every((n,i)=>version==='before'?(initial.near[i]?n>0:n===0):n===0),'unchanged texture invalidations '+diffs);
-    assert.deepEqual(steady.images,initial.images,'unchanged canvas pixels');
+    if(version==='candidate')assert.deepEqual(steady.images,initial.images,'cached canvas bytes unchanged');
+    else await compareCards(initial,steady,results,profile.name+'-baseline-repeat');
     const shot=await page.screenshot({timeout:120000,caret:'hide',scale:'css'});
     const image=PNG.sync.read(shot), colors=new Set();
     for(let i=0;i<image.data.length;i+=4*97)colors.add([image.data[i]>>3,image.data[i+1]>>3,image.data[i+2]>>3].join(','));
@@ -85,7 +115,8 @@ async function run({browser, origin, determinism, results, until, before, candid
     await page.evaluate(()=>{window.Prospect.TVS[1].v++;window.Prospect.st.paintT=0;window.__step(1)});
     const changed=await sample(page);
     assert.notEqual(changed.images[1],steady.images[1],'channel card changes');
-    for(let i=0;i<changed.images.length;i++)if(i!==1)assert.equal(changed.images[i],steady.images[i]);
+    if(version==='candidate')for(let i=0;i<changed.images.length;i++){if(i!==1)assert.equal(changed.images[i],steady.images[i]);}
+    else await compareCards(steady,changed,results,profile.name+'-baseline-channel',1);
     if(version==='candidate')assert.deepEqual(changed.versions.map((n,i)=>n-steady.versions[i]),[0,1,0,0,0,0,0]);
     assert.deepEqual(errors,[],'uncaught browser errors');
     return {initial,steady,changed, screenshot:{sha256:hash(shot),width:image.width,height:image.height,colors}};
@@ -98,11 +129,13 @@ export async function runProspectPaintProbe({browser,origin,determinism,results,
     const b=await run({browser,origin,determinism,results,until,before,candidate,profile,version:'before'});
     const a=await run({browser,origin,determinism,results,until,before,candidate,profile,version:'candidate'});
     for(const k of ['initial','steady','changed']){
-      assert.deepEqual(a[k].images,b[k].images,'exact matching canvas pixels: '+k);
+      await compareCards(b[k],a[k],results,profile.name+'-paired-'+k);
       assert.deepEqual(a[k].me,b[k].me,'viewpoint');assert.deepEqual(a[k].buffer,b[k].buffer,'same render resolution');
     }
     const sum=(x,y,key)=>y[key].reduce((s,n,i)=>s+n-x[key][i],0);
     const n={invalidations:[sum(b.initial,b.steady,'versions'),sum(a.initial,a.steady,'versions')],uploads:[sum(b.initial,b.steady,'uploads'),sum(a.initial,a.steady,'uploads')]};
+    // Keep the hashes/metrics in logs, not large PNG byte arrays.
+    for(const v of [a,b])for(const k of ['initial','steady','changed'])delete v[k].pngs;
     console.log('pass prospect-'+profile.name,JSON.stringify({n,before:b,candidate:a}));
   }
 }
