@@ -86,17 +86,56 @@ function utility(id,high,m){
      ring(g,edge,.36,.021,12,0,.34);
    }
  }else if(id==='echo'){
-   mesh(g,new T.OctahedronGeometry(.56,0),shell,0,.59,0,0,.2);
-   mesh(g,new T.OctahedronGeometry(.19,0),light,0,1.12,0,0,.2);ring(g,edge,.35,.04,n,0,.11);
-   if(high){ring(g,light,.53,.03,n,0,.59,0,.7);ring(g,edge,.53,.025,n,0,.59,0,2.1)}
+   // Original violet phase-sculpture: a split crystal on a faceted plinth,
+   // with an ornamental orbit describing an imaginary protective effect.
+   c(g,dark,.46,.53,.14,6,0,.10).name='echo-plinth';
+   c(g,shell,.40,.46,.17,6,0,.255);
+   c(g,edge,.32,.35,.055,6,0,.365);
+   const orbit=new T.Group();orbit.position.y=.86;g.add(orbit);g.userData.echoOrbit=orbit;
+   const shard=mesh(orbit,new T.OctahedronGeometry(.37,0),shell,-.09,0,0,0,0,-.32);
+   shard.scale.set(.65,1.16,.72);shard.name='echo-shard';
+   const reflection=mesh(orbit,new T.OctahedronGeometry(.25,0),light,.17,.22,.015,0,0,.40);
+   reflection.scale.set(.56,1.10,.68);
+   ring(orbit,edge,.48,.023,high?24:8,0,0,0,0).name='echo-orbit';
+   if(high){
+     ring(orbit,light,.46,.018,16,0,0,0,Math.PI/3);
+     for(const sign of [-1,1])b(g,light,.13,.035,.038,sign*.22,.27,.355);
+     for(let i=0;i<3;i++)mesh(orbit,new T.OctahedronGeometry(.052,0),light,Math.cos(i*2.094)*.48,Math.sin(i*2.094)*.48,0);
+   }
  }else if(id==='whisper'){
-   c(g,shell,.3,.3,.65,n,0,.45,0,0,0,Math.PI/2);c(g,dark,.26,.26,.15,n,.37,.45,0,0,0,Math.PI/2);
-   c(g,light,.14,.14,.03,n,.46,.45,0,0,0,Math.PI/2);b(g,edge,.23,.08,.36,-.2,.74);
-   if(high){for(const x of [-.23,.08])c(g,edge,.307,.307,.035,n,x,.45,0,0,0,Math.PI/2)}
+   // Gold pebble-shaped fictional team-relay token, with a smooth-looking
+   // faceted inlay and rotating emblem. No real communication components.
+   const outline=[[-.60,.22],[-.73,.35],[-.73,.57],[-.60,.70],[.60,.70],[.73,.57],[.73,.35],[.60,.22]];
+   plate(g,shell,outline,.39).name='whisper-bead';
+   plate(g,dark,outline.map(([x,y])=>[x*.89,.46+(y-.46)*.81]),.065,0,0,.21);
+   plate(g,edge,[[-.47,.34],[-.54,.46],[-.47,.58],[-.10,.58],[-.03,.46],[-.10,.34]],.06,0,0,.25).name='whisper-inlay';
+   const token=new T.Group();token.position.set(.31,.46,.27);g.add(token);g.userData.whisperToken=token;
+   const emblem=mesh(token,new T.OctahedronGeometry(.15,0),light);emblem.scale.set(1,1,.42);emblem.name='whisper-token';
+   for(const x of [-.60,.60])b(g,edge,.065,.14,.33,x,.46);
+   if(high){
+     ring(token,edge,.185,.017,16,0,0,0,0);
+     for(const x of [-.36,-.22])b(g,light,.07,.04,.025,x,.46,.287);
+     for(const x of [-.54,.54])b(g,dark,.095,.025,.25,x,.72);
+   }
  }else if(id==='mender'){
-   c(g,shell,.33,.33,.62,n,0,.46);c(g,edge,.22,.33,.16,n,0,.85);c(g,dark,.35,.35,.14,n,0,.13);
-   b(g,light,.1,.32,.04,0,.48,.335);b(g,light,.26,.1,.04,0,.48,.335);
-   if(high){ring(g,light,.34,.025,n,0,.69);ring(g,edge,.34,.03,n,0,.26)}
+   // Ivory relief capsule with an inset green leaf seal and paired side
+   // grips. This is an imaginary restoration icon, not medical hardware.
+   const outline=[[-.41,.13],[-.48,.30],[-.48,.85],[-.32,1.08],[.32,1.08],[.48,.85],[.48,.30],[.41,.13]];
+   plate(g,shell,outline,.46).name='mender-shell';
+   plate(g,dark,[[-.31,.39],[-.36,.48],[-.36,.78],[-.25,.92],[.25,.92],[.36,.78],[.36,.48],[.31,.39]],.055,0,0,.246);
+   plate(g,edge,[[-.34,.13],[-.42,.28],[.42,.28],[.34,.13]],.47).name='mender-lid';
+   const leaf=new T.Group();leaf.position.set(0,.64,.287);g.add(leaf);g.userData.menderLeaf=leaf;
+   const emblem=mesh(leaf,new T.OctahedronGeometry(.16,0),light,-.075,.06,0,0,0,.48);
+   emblem.scale.set(.56,1.24,.38);emblem.name='mender-leaf';
+   const small=mesh(leaf,new T.OctahedronGeometry(.12,0),light,.11,-.045,0,0,0,-.52);
+   small.scale.set(.58,1.14,.38);
+   for(const x of [-.49,.49])b(g,edge,.11,.31,.33,x,.51);
+   if(high){
+     ring(leaf,edge,.24,.022,18,0,0,0,0);
+     for(const x of [-.24,.24])b(g,light,.11,.035,.035,x,.95,.25);
+     for(const x of [-.25,.25])b(g,dark,.12,.10,.035,x,.36,.25);
+     for(const x of [-.24,.24])b(g,edge,.12,.055,.22,x,1.11);
+   }
  }else if(id==='harbor'){
    // Upright hexagonal field lens with layered teal glass and a projected
    // protective symbol. This is decorative fantasy art, not device hardware.
@@ -340,9 +379,31 @@ function utility(id,high,m){
      for(const x of [-.21,.21])b(g,dark,.24,.13,.055,x,.42,.42);
      b(g,edge,.37,.07,.2,0,1.2);}
  }else if(id==='lifeline'){
-   c(g,dark,.28,.43,.2,6,0,.13);c(g,shell,.22,.27,.54,n,0,.5);c(g,light,.26,.26,.28,n,0,.88);
-   c(g,edge,.15,.29,.11,n,0,1.075);
-   if(high){for(let i=0;i<3;i++)b(g,edge,.045,.37,.04,Math.sin(i*2.094)*.285,.91,Math.cos(i*2.094)*.285)}
+   // Forest-green rescue wayfinding lantern. The arrow and glow are purely
+   // fictional arena symbols, not a real locator or navigation device.
+   c(g,dark,.27,.40,.14,6,0,.10);
+   for(let i=0;i<3;i++){
+     const a=i*Math.PI*2/3;
+     const foot=b(g,shell,.14,.12,.37,Math.sin(a)*.31,.12,Math.cos(a)*.31,0,a);
+     if(i===0)foot.name='lifeline-foot';
+   }
+   c(g,shell,.19,.25,.45,6,0,.40);
+   c(g,edge,.29,.20,.09,6,0,.675);
+   const lamp=mesh(g,new T.OctahedronGeometry(.34,0),light,0,1.00);
+   lamp.scale.set(.77,1.05,.77);lamp.name='lifeline-lamp';
+   const pointer=new T.Group();pointer.position.y=1.39;g.add(pointer);g.userData.lifelineArrow=pointer;
+   plate(pointer,light,[[-.24,-.055],[.055,-.055],[.055,-.14],[.27,0],[.055,.14],[.055,.055],[-.24,.055]],.07).name='lifeline-arrow';
+   if(high){
+     ring(g,edge,.31,.026,18,0,.89);
+     for(let i=0;i<3;i++){
+       const a=i*Math.PI*2/3;
+       b(g,edge,.05,.32,.05,Math.sin(a)*.28,.91,Math.cos(a)*.28,0,a);
+     }
+     for(let i=0;i<3;i++){
+       const a=i*Math.PI*2/3;
+       b(g,light,.08,.028,.055,Math.sin(a)*.35,.19,Math.cos(a)*.35,0,a);
+     }
+   }
  }
  return g;
 }
@@ -446,6 +507,10 @@ export function animateAsset(model,time){
    if(level.userData.caretakerMarker)level.userData.caretakerMarker.rotation.y=time*1.25;
    if(level.userData.havenFlag)level.userData.havenFlag.rotation.y=time*1.1;
    if(level.userData.glyphDial)level.userData.glyphDial.rotation.y=time*1.8;
+   if(level.userData.echoOrbit)level.userData.echoOrbit.rotation.y=time*1.25;
+   if(level.userData.whisperToken)level.userData.whisperToken.rotation.z=time*.9;
+   if(level.userData.menderLeaf)level.userData.menderLeaf.rotation.z=time;
+   if(level.userData.lifelineArrow)level.userData.lifelineArrow.rotation.y=time*1.15;
    if(level.userData.irisPointer)level.userData.irisPointer.rotation.y=time*1.35;
    if(level.userData.harborEmblem)level.userData.harborEmblem.rotation.z=time*.8;
    if(level.userData.glimpseGlyph)level.userData.glimpseGlyph.rotation.z=time*1.1;
