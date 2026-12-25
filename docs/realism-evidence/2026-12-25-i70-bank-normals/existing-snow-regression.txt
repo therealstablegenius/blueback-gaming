@@ -1,0 +1,11 @@
+✔ I-70 season: the Kansas City date decides, cedars stay green, summer is the old look, looks only (140.687537ms)
+✔ I-70 snow lies only while it is snowing, changes slowly, and never reaches the drive (16.946373ms)
+✔ I-70 first snow compiles off to the side before anything changes, and flakes and banks stay out of clear weather and off bridges (123.939274ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4634.881764

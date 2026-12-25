@@ -52,32 +52,68 @@ export const BANK = Object.freeze({ step: 4, behind: 10, ahead: 110, outer: [[17
 /** Height of the bank in metres at row k: lumpy, 0.2 to 0.5, nothing on a bridge. bare(s) = no bank here. */
 export const bankHeight = (k, side, bare = () => false) => bare(k * BANK.step) ? 0 : 0.2 + 0.16 * wave(k / 5.3, side * 71 + 9) + 0.14 * wave(k / 1.3, side * 37 + 4);
 export function createBanks({ THREE, scene, pos, bare }) {
-  const LINES = [[1, BANK.outer], [-1, BANK.outer], [1, BANK.inner], [-1, BANK.inner]], ROWS = BANK.behind + BANK.ahead + 1, per = LINES.length * 5, count = ROWS * per, idx = [];
-  for (let r = 0; r + 1 < ROWS; r++) for (let l = 0; l < LINES.length; l++) for (let j = 0; j < 4; j++) { const a = r * per + l * 5 + j, b = a + 1, c = a + per, d = c + 1; (l === 0 || l === 3) ? idx.push(a, b, c, b, d, c) : idx.push(a, c, b, b, c, d); }
+  const LINES = [[1, BANK.outer], [-1, BANK.outer], [1, BANK.inner], [-1, BANK.inner]], ROWS = BANK.behind + BANK.ahead + 1, per = LINES.length * 5, count = ROWS * per, idx = [], strip = [];
+  for (let l = 0; l < LINES.length; l++) for (let j = 0; j < 4; j++) { const a = l * 5 + j, b = a + 1, c = a + per, d = c + 1; (l === 0 || l === 3) ? strip.push(a, b, c, b, d, c) : strip.push(a, c, b, b, c, d); }
+  for (let r = 0; r + 1 < ROWS; r++) for (const i of strip) idx.push(r * per + i);
   const g = new THREE.BufferGeometry(), P = new Float32Array(count * 3), N = new Float32Array(count * 3), C = new Float32Array(count * 3), set = { position: P, normal: N, color: C };
   for (const [k, a] of Object.entries(set)) g.setAttribute(k, new THREE.BufferAttribute(a, 3).setUsage(THREE.DynamicDrawUsage)); g.setIndex(idx);
   const material = new THREE.MeshLambertMaterial({ vertexColors: true }), mesh = new THREE.Mesh(g, material); mesh.name = 'i70-banks'; mesh.frustumCulled = false; mesh.receiveShadow = true; mesh.visible = false; mesh.position.y = -0.03; scene.add(mesh);
-  const rows = new Map(), v = new THREE.Vector3(), o = new THREE.Vector3(); let at = null;
+  const rows = new Map(), v = new THREE.Vector3(); let at = null;
   /** One row across. Everything about it follows from k, so a row looks the same whenever you pass it. */
   function row(k) {
-    const p = new Float32Array(per * 3), n = new Float32Array(per * 3), c = new Float32Array(per * 3), s = k * BANK.step; pos(s, 0, 0, o); pos(s, 1, 0, v); const ax = v.x - o.x, az = v.z - o.z;
+    const p = new Float32Array(per * 3), c = new Float32Array(per * 3), s = k * BANK.step;
     LINES.forEach(([side, shape], l) => {
       const h = bankHeight(k, side + l * 3, bare), shift = (wave(k / 2.9, side * 13 + l * 5) - 0.5) * 0.5 + (hash(k * 3.7 + l) - 0.5) * 0.24;
       shape.forEach(([d, y, clean], j) => {
-        const q = (l * 5 + j) * 3, lump = j && j < 4 ? 0.82 + 0.36 * hash(k * 11.3 + l * 5 + j) : 1, off = side * (d + (j ? shift * (shape === BANK.inner ? -1 : 1) : 0)), a = shape[Math.max(0, j - 1)], b = shape[Math.min(4, j + 1)], slope = (b[1] - a[1]) * h / (b[0] - a[0]) * side, m = Math.hypot(slope, 1);
-        pos(s, off, 0, v); p.set([v.x, y * h * lump, v.z], q); n.set([-slope * ax / m, 1 / m, -slope * az / m], q); c.fill(clean * (0.88 + 0.12 * hash(k * 5 + q)), q, q + 3);
+        const q = (l * 5 + j) * 3, lump = j && j < 4 ? 0.82 + 0.36 * hash(k * 11.3 + l * 5 + j) : 1, off = side * (d + (j ? shift * (shape === BANK.inner ? -1 : 1) : 0));
+        pos(s, off, 0, v); p.set([v.x, y * h * lump, v.z], q); c.fill(clean * (0.88 + 0.12 * hash(k * 5 + q)), q, q + 3);
       });
     });
-    return [p, n, c];
+    return { p, c, n: null };
+  }
+  // Area-weighted vertex normals from the actual indexed triangles, not the
+  // ideal profile slope. Curves, lateral jitter, lumps and bridge taper all
+  // contribute to the light. The two non-rendered neighbour rows make normals
+  // independent of the moving window's edges, so the same row never relights.
+  function normalRow(k) {
+    const current=rows.get(k);
+    if(current.n)return current.n;
+    const n=new Float32Array(per*3);
+    function sum(a,b,upper) {
+      for(let i=0;i<strip.length;i+=3){
+        const ia=strip[i],ib=strip[i+1],ic=strip[i+2],a0=ia<per?a:b,b0=ib<per?a:b,c0=ic<per?a:b;
+        const ai=(ia%per)*3,bi=(ib%per)*3,ci=(ic%per)*3;
+        const ux=c0[ci]-b0[bi],uy=c0[ci+1]-b0[bi+1],uz=c0[ci+2]-b0[bi+2];
+        const vx=a0[ai]-b0[bi],vy=a0[ai+1]-b0[bi+1],vz=a0[ai+2]-b0[bi+2];
+        const nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx;
+        for(let j=0;j<3;j++){
+          const id=strip[i+j];
+          if((id>=per)!==upper)continue;
+          const at=(id%per)*3;n[at]+=nx;n[at+1]+=ny;n[at+2]+=nz;
+        }
+      }
+    }
+    sum(rows.get(k-1).p,current.p,true);
+    sum(current.p,rows.get(k+1).p,false);
+    for(let i=0;i<n.length;i+=3){
+      const len=Math.hypot(n[i],n[i+1],n[i+2]);
+      if(len>0){n[i]/=len;n[i+1]/=len;n[i+2]/=len;}else n[i+1]=1;
+    }
+    return current.n=n;
   }
   return {
-    mesh, material, info: () => ({ rows: rows.size, triangles: idx.length / 3 }),
+    mesh, material, info: () => ({ rows: Math.max(0, rows.size - 2), cachedRows: rows.size, triangles: idx.length / 3 }),
     /** s along the road, dir the way you face, cover how deep the snow lies (0 to 1). */
     update(s, dir, cover) {
       if (!(mesh.visible = cover > 0.2)) return; mesh.scale.y = Math.min(1, (cover - 0.2) / 0.8);
       const near = Math.round(s / BANK.step / 6) * 6, key = near * 2 + (dir > 0 ? 1 : 0); if (key === at) return; at = key;
-      const lo = near - (dir > 0 ? BANK.behind : BANK.ahead), parts = [P, N, C]; for (const k of rows.keys()) if (k < lo || k >= lo + ROWS) rows.delete(k);
-      for (let r = 0; r < ROWS; r++) { const k = lo + r; if (!rows.has(k)) rows.set(k, row(k)); rows.get(k).forEach((a, i) => parts[i].set(a, r * per * 3)); }
+      const lo = near - (dir > 0 ? BANK.behind : BANK.ahead);
+      for (const k of rows.keys()) if (k < lo-1 || k > lo+ROWS) rows.delete(k);
+      for(let k=lo-1;k<=lo+ROWS;k++)if(!rows.has(k))rows.set(k,row(k));
+      for(let r=0;r<ROWS;r++){
+        const k=lo+r,entry=rows.get(k),at=r*per*3;
+        P.set(entry.p,at);C.set(entry.c,at);N.set(normalRow(k),at);
+      }
       for (const k of Object.keys(set)) g.attributes[k].needsUpdate = true;
     },
   };

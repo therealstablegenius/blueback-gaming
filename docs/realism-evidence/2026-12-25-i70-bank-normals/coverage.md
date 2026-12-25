@@ -1,0 +1,127 @@
+# Blueback Gaming realism coverage ledger — 2026-12-25 CST, I-70 winter environment rotation
+
+Previous ledger: [GENINE road/ORM pass](https://github.com/therealstablegenius/blueback-gaming/tree/realism/genine-road-orm-20261225-0847/docs/realism-evidence/2026-12-25-genine) at `7a4c58658e52fc6a7a9520a05928898fd0f4e403`. Audited main `23c2c7c97bc15721feed5a3284ba8c89a336fb1c`, 50 actual door records, gallery/router/build source, AXIOM Three r170, shared asset manifest and Blueback3D resources. Main advanced one unrelated radio-only commit to `1e0631fc7f2777e739a72eeb82a6e369435ac2c9` during testing; isolated baseline retained. Reviewed 252 branch records and open PRs; I-70 #96 governor, #125 radar, #177 tabletop, street/reference and prior snow graphics work not changed. Dedicated THE DON head reverified `3c733e5f91278e55f8f64594b7575380b902d237` (29/230 original recordings, 201 outstanding), no competing edit. Source inventory is not proof of live playability.
+
+## Coverage rotation
+
+Status: **Q** = source/gateway confirmed, realism baseline and local play check queued, not modified by this pass. **C** = verified isolated candidate on the indicated branch, release not approved. **I** = index/component; test independently if interactive, not a separate title. Prior workers' draft candidates are context, not our verification or releases.
+
+| Door ID | Title | Source route | This pass / next check |
+|---|---|---|---|
+| truth-ave | TRUTH AVE | `/casino-floor/truthave.html` | **C (prior pass)** — `realism/truth-family-gait-20261225-0547`: 1,440/1,440 whole-body floating samples → 0/1,440 unsupported gait poses; 11-bone procedural family rigs; 2,880 actual deformed sole samples, max support drift 0.763 mm at tested 120 Hz; corrected reverse-facing group direction. 9/9 CityLife tests; nested 51/51; desktop/touch fixture passed. Full city/every alias, dense crowd and hardware still HOLD. [Evidence](https://github.com/therealstablegenius/blueback-gaming/tree/realism/truth-family-gait-20261225-0547/docs/realism-evidence/2026-12-25-truth-family-gait). |
+| kc-3d | KANSAS CITY IN 3D | `/kc-3d` | **C (prior pass)** — `realism/kc3d-apex-ducts-20261225-0647`: original opt-in four closed shrouds, 256 → 0 welded boundary edges; same rotor and envelope; high 11,488 → 14,816 visible triangles, mobile 11,488 → 9,824, same 27 visible aircraft meshes. Six paired geometry/pose regressions, parent and candidate six existing aero groups each; four local software-WebGL keyboard/touch flight fixtures. Full city/device/CI gates held. |
+| mall | THE HOWARD MALL | `/mall` | Q — Inspect human interaction and shopper gait. |
+| queen | INFINITE QUEEN | `/infinite-queen` | Q — Inspect character equipment fit and locomotion. |
+| prospect | PROSPECT | `/prospect` | Q — Inspect crew/vehicle scale and contact. |
+| paseo | PASEO | `/paseo` | Q — Inspect date NPC face/gesture. |
+| keeper | KEEPER OF THE RAGE | `/keeper-of-the-rage` | **C (prior pass)** — `realism/keeper-flight-20261225-0447`: 3D airborne gait cycle stops; velocity-driven tuck/landing poses; drawn fallback articulated knees and zero airborne walk; 5 focused test groups, 8 existing regression groups (81 winning runs plus narration/routing checks). See [prior evidence](https://github.com/therealstablegenius/blueback-gaming/tree/realism/keeper-flight-20261225-0447/docs/realism-evidence/2026-12-25-keeper-air-pose). Release hold. |
+| she-devil | SHE DEVIL | `/she-devil` | Q — Graphics PR #162 lighting/weather merged in main `3689671`; avoid duplicating. |
+| heist | BLUEBACK HEIST | `/heist` | Q — Inspect environment material/contact, not mission changes. |
+| arena | KILLA CITY ARENA | `/killa-city` | **C (prior pass)** — `realism/arena-post-top-20261225-0747`: 8 original closed metal heads/16 downward panes; 16→3 mesh batches; high 352→2016 triangles, low 352→1312; 6/6 paired CPU groups, existing 2/2 parent and candidate, 4/4 actual local solo desktop/touch WebGL sessions. Same lamp light values, collision, state, audio and input; [evidence](https://github.com/therealstablegenius/blueback-gaming/tree/realism/arena-post-top-20261225-0747/docs/realism-evidence/2026-12-25-arena-post-top). Hardware/full release HOLD. Rig/contact still queued; #127/#137 untouched. |
+| ales | ALES CIRCLE | `/ales-circle` | Q — Measure title-specific realism before scoped improvement. |
+| badly | BADLY BROKEN | `/badly-broken` | Q — Measure title-specific realism before scoped improvement. |
+| heavell | HEAVELL: THE VEIL | `/heavell` | Q — Only The Veil verified; check creature anatomy and scale. |
+| stlnights | SHOW ME THE DARK | `/stl-nights` | Q — Graphics #114 held; new reserve episodes through 11 on current main; inspect story-specific character motion. |
+| wicked | WICKED CRICKET | `/wicked-cricket` | Q — Measure title-specific realism before scoped improvement. |
+| salt1 | BLACK SALT | `/black-salt` | Q — Measure title-specific realism before scoped improvement. |
+| salt2 | BLACK SALT: THE DARKER CUT | `/black-salt-2` | Q — Measure title-specific realism before scoped improvement. |
+| salt3 | BLACK SALT: NO NAME LEFT | `/black-salt-3` | Q — Measure title-specific realism before scoped improvement. |
+| underground | THE UNDERGROUND | `/underground` | Q — Measure title-specific realism before scoped improvement. |
+| courtroom | COURTROOM | `/courtroom` | Q — Measure title-specific realism before scoped improvement. |
+| dungeon | DUNGEON CHAMBER | `/dungeon` | Q — Measure title-specific realism before scoped improvement. |
+| prison-sim | PRISON BLOCK | `/prison-sim` | Q — Measure title-specific realism before scoped improvement. |
+| prison-werewolf | PRISON BREAKOUT | `/prison-werewolf` | Q — Measure title-specific realism before scoped improvement. |
+| last-exit | THE LAST EXIT | `/last-exit` | Q — Measure title-specific realism before scoped improvement. |
+| cave-world | THE CATHEDRALS | `/cave-world` | Q — Measure title-specific realism before scoped improvement. |
+| cave-kit | CAVE EXPEDITION | `/cave-kit` | Q — Measure title-specific realism before scoped improvement. |
+| i70 | I-70 ACROSS MISSOURI | `/i70` | **C (current pass)** — `realism/i70-snowbank-normals-20261225-0947`: 42,840 normal probes, mean angular error 1.447° → 0°, maximum 23.323° → 0° versus actual indexed triangles; identical position/color/index SHA-256, 2,420 vertices / 3,840 triangles / one bank mesh, 121 visible rows + two non-rendered neighbor rows. Scoped normals, edge persistence, snow/bridge/thaw regressions and paired software-WebGL camera captures. [Evidence](README.md). Full release/hardware HOLD. #96/#125/#177 and civic route worker untouched. |
+| drag | DRAG HOWARD AGAINST THE WORLD | `/drag` | Q — Measure title-specific realism before scoped improvement. |
+| train | SHOW-ME BULLET | `/train` | Q — Graphics #151 held; avoid headlight work. |
+| diesel | START YO DIESEL | `/start-yo-diesel` | Q — Measure title-specific realism before scoped improvement. |
+| sky-run | SKY RUN | `/sky-run` | Q — Measure title-specific realism before scoped improvement. |
+| estates | BLUEBACK ESTATES | `/estates` | Q — Graphics #149 night lighting held; inspect horse/rider only with branch coordination. |
+| fleet | GULF FLEET | `/fleet` | Q — draft #163 owns chart/hull silhouettes; avoid duplication. |
+| river-run | RIVER RUN | `/river-run` | Q — Measure title-specific realism before scoped improvement. |
+| dive | OZARK DEEP | `/dive` | Q — Graphics #147 particle candidate held; inspect animal motion separately. |
+| sunken-town | THE SUNKEN TOWN | `/casino-floor/sunken-town.html` | Q — Measure title-specific realism before scoped improvement. |
+| crossing | THE LONG SWIM | `/crossing` | Q — #164 alternating swimmer stroke / reduced motion; avoid overlap. |
+| stl | THE RIVER LEDGER | `/st-louis` | Q — Measure title-specific realism before scoped improvement. |
+| como | THE ASH LEDGER | `/columbia` | Q — Measure title-specific realism before scoped improvement. |
+| jc | THE WALLS LEDGER | `/jefferson-city` | Q — Measure title-specific realism before scoped improvement. |
+| london | WEREWOLF IN LONDON | `/london` | Q — Nine Nightmares source modules verified; keep London-specific look. |
+| dubai | WEREWOLF IN DUBAI | `/dubai` | Q — Measure title-specific realism before scoped improvement. |
+| cape-town | WEREWOLF IN CAPE TOWN | `/cape-town` | Q — Measure title-specific realism before scoped improvement. |
+| tokyo | WEREWOLF IN TOKYO | `/tokyo` | Q — Measure title-specific realism before scoped improvement. |
+| anchorage | WEREWOLF IN ANCHORAGE | `/anchorage` | Q — Measure title-specific realism before scoped improvement. |
+| werewolf | EVERY WEREWOLF | `/werewolf` | I — Measure title-specific realism before scoped improvement. |
+| oracle-city | THE ORACLE CITY | `/casino-floor/#/walk` | Q — Graphics #113, #145 held; do not overlap skyline/Sanctum. |
+| chess | PINNACLE CHESS | `/casino-floor/#/chess` | Q — Measure title-specific realism before scoped improvement. |
+| tables | EVERY TABLE | `/#rooms` | I — Index; individual table rows below. |
+| slots | THE SLOTS | `/slots.html` | Q — Five standalone cabinets; presentation-only, no payouts. |
+
+## Main gallery additions, isolated development and supporting modes
+| Title or component | Source route / source path | Status |
+|---|---|---|
+| THE DON: Warrior in the Garden, 9 chapters, two roles | `/the-don`, isolated `the-don-production` | **C (previous pass)** — `the-don-production` @ `3c733e5f...`: 0 → 29 original recordings (29/230 cues); 2 energy-linked check-ins; 93 → 96 scoped Node checks. See isolated README for prior browser/waveform evidence. 201 cues remain; isolated head unchanged on this pass. |
+| THE DON vehicle operations | `/the-don/mobility.html` | I/Q — main/arsenal and PR #108, don't compete |
+| THE DON Director Cam | `/the-don/director-cam.html` | I/Q — separate main component |
+| THE DON Skyshield | `/the-don/skyshield.html` | I/Q — separate main component |
+| THE DON Living Garden | `/the-don/garden.html` | I/Q — separate main component |
+| GENINE | `/genine`, `public/genine/index.html` | **C (prior character + prior environment)** — `realism/genine-half-kneel-20261225-0247` @ `2b595940b6bb0d55801200997c434d7e972cff99`: 1,177/1,212 → 0/1,212 floor-contact failures (>5 mm penetration or hover); all 14 authored kneeling cues at two camera aspects 28 failures → 0; 23/23 Genine Node groups. Browser/CI/release on HOLD. Existing warning, routes, story/dialogue, vehicles, audio intact. Evidence: [prior branch](https://github.com/therealstablegenius/blueback-gaming/tree/realism/genine-half-kneel-20261225-0247/docs/realism-evidence/2026-12-25-genine-half-kneel).  Prior independent branch `realism/genine-road-orm-20261225-0847`: 0→3 complete packed ORM-source material sets (asphalt/brick/sidewalk; full desktop, roughness-only coarse-pointer tier), 20→24 scoped Node groups, same exact paired street mesh/camera, 632→632 desktop and 580→580 touch draws, desktop/touch game smoke plus missing-ORM and canvas fallback. See [evidence](https://github.com/therealstablegenius/blueback-gaming/tree/realism/genine-road-orm-20261225-0847/docs/realism-evidence/2026-12-25-genine); full release HOLD. Prior cast candidate neither overwritten nor merged. |
+| Slaughterhouse 9 | `/slaughterhouse9`, `public/slaughterhouse9/index.html` | **C (prior pass), Act II Ram Gate** — `realism/sh9-ram-gait-20261225-0347`: 598 → 0 / 1,210 supporting poses below floor by more than 15 mm; 2,460 continuous planted intervals max drift 1.78e-15 m (CPU mesh/IK coordinates); 12 scoped tests passed. Act I and hub regressions passed; III–IX scheduled, tiger legacy preserved; browser/mobile + CI hold. Evidence: [prior branch](https://github.com/therealstablegenius/blueback-gaming/tree/realism/sh9-ram-gait-20261225-0347/docs/realism-evidence/2026-12-25-sh9-ram-gait). |
+| The Things We Keep | `/the-things-we-keep` | Q — once active staged gamification revamp settles; actual title registered in router/build/gallery, not in door export. Avoid conflicting engine and Tale 1 scene edits. |
+| In the Margin | root `in-the-margin/`; lobby external link | Q — source and new reserve expeditions confirmed; separate routing/release still not verified |
+| Chroma Toxic Causeway | `/causeway` | I/Q — #157 candidate metric deck; do not overlap |
+| Oracle Hallway / Sanctum / Casino Hall / Amphitheater | `/casino-floor/#/hallway`, `#/walk`, floor scene modules | I/Q — existing #120/#145 and related graphics branches; no duplicated work |
+| Truth Ave playable canonical 3D | `/truth-ave`, `/casino-floor/truth-ave.html`; gallery `truthave.html` | Q — separate entry aliases, not another game |
+| Werewolf London Nine Nightmares | `london-nightmare.js`, `london-nightmare-core.js` | I/Q — nine optional nightmare scenes within London title; inspect all distinct scenes |
+| Mandingo Wave Radio | `/mandingo-wave-radio` | I — standalone audio player, not game; excluded from edits |
+| NPC reactions / flight / tour / map | KC 3D tabs and supporting routes | I/Q — coordinate civic-map and graphics, no duplicative changes |
+| Reserve episodes | `reserve/show-me-the-dark/`, `reserve/truth-ave/` | Q — current reserve PLAN reports 30/1000 built and 0 released, Night 11 Olive Street, Tokyo night 2 (Shinjuku), Truth reserve through 14 (live-side files through 017 previously observed), Infinite Queen challenge 12, In the Margin expedition 3; not assumed live or released |
+| Stratusphere / Mandingo Stratusphere | name searched against inspected gallery/router/build and current relevant branches | Not confirmed — no separate route/source evidence in inspected inventory; do not assume |
+| Other Heavell series titles (Hellaven etc.) | The Veil confirmed in `heavell-core.js`; others not confirmed | Not confirmed — do not create replacement |
+
+## Individual casino titles/modes (presentation only; no transaction, RNG, payout, peer-pay, wallet, ledger or account edits)
+| Game | Source mode/route | Status |
+|---|---|---|
+| Classic 777 | `/cabinet?mode=classic` | Q — #144 cabinet controls draft; avoid duplicate |
+| Five Reels single line | `/cabinet?mode=single` | Q |
+| Five Reels five lines | `/cabinet?mode=five` | Q |
+| Blueback Royale | `/cabinet?mode=royale` | Q |
+| Standalone five cabinets | `/slots.html` | Q — separate runtime |
+| Orbital Slots | `/orbital.html` | Q |
+| Oracle Classic floor | `/casino-floor/#/floor` | Q |
+| Silver Solitaire | `portal/solitaire/index.html` | Q — #131 gesture hold, single-player/system/friend mode recheck |
+| Solitaire | `/room?game=solitaire` | Q — separate room rules and practice |
+| Blackjack | `/room?game=blackjack` | Q |
+| Five-card draw Poker | `/room?game=poker` | Q |
+| Baccarat | `/room?game=baccarat` | Q |
+| Dominoes | `/room?game=dominoes` | Q |
+| Dominoes Classic / All Fives floor | `/casino-floor/#/dominoes` | Q — #146 pips hold |
+| Roulette | `/room?game=roulette` | Q |
+| Tunk | `/room?game=tunk` | Q — #116 held |
+| Pitty Pat | `/room?game=pitty-pat` | Q — #116 held |
+| 777 Duel | `/room?game=slots` | Q |
+| Craps | `/room?game=craps` | Q |
+| Spades | `/room?game=spades` | Q |
+| Bid Whist | `/room?game=bid-whist` | Q |
+| Texas Hold'em | `/room?game=holdem` | Q |
+| Three Card Poker | `/room?game=three-card` | Q — #110 held |
+| Pai Gow Poker | `/room?game=pai-gow` | Q — #110 held |
+| Video Poker | `/room?game=video-poker` | Q |
+| Bingo | `/room?game=bingo` | Q — #111 held |
+| Trucker Bingo | `/room?game=trucker-bingo` | Q — #111 held |
+
+## Rotation decisions and handoff
+
+- THE DON (isolated unchanged): 29 recordings from approved original audio candidate; 201 remaining cues and additional speech/geometry work. Preserve `the-don-production` without competing code.
+- GENINE: half-kneel contact candidate @ `2b595940b6bb0d55801200997c434d7e972cff99` (browser/CI hold from that pass). Slaughterhouse 9: Act II Ram Gate hooves candidate @ `89714d79e2527995f92eeb547753bf6596f894ab` (browser/CI hold from that pass). No prior branch changed.
+- Previous Keeper airborne character silhouette candidate at `a45fa6403bcc2f5269c4f04e32de787f78a66f75`. Prior milestone: Truth Ave family pedestrian contact, scale, articulation and facing in `city-life.js`; no GIS, path coordinates, shared crowd/runner rig, missions, dialogue, payment or audio changes. Paired CPU/WebGL evidence in README. Shared entry aliases (London and other relay cities) require their full game gate.
+- Prior planned rotation: I-70, London, Estates, Heavell (coordinate GIS/graphics). Recheck The Things We Keep staged changes and Arena rig/contact independently. Aerospace: satellite.js 7.2.0 pinned source-only transforms passed four numerical groups and strict-CSP smoke; package tarball, full SGP4/WASM and dependency/security review remain pending before import. Main new fixed-point module FAIL 3/4 sign combinations; coordinate engine owner and hold aerospace integration until signed arithmetic is repaired/tested. Keep THE DON dedicated narration separate.
+- Coordinate held #167 Cathedral Cave minerals, #165 Sky Run work lamp, #164 Long Swim, #163 Gulf Fleet, #161 WebGPU, #157 Causeway, #151 train, #149 Estates, #147 Ozark, #146 dominoes, #145 Oracle, #144 cabinet, #138 London facade, #137 Arena HUD, #108 DON vehicles, #107 DON characters, #105 DON original audio. Radio outside scope. No merge or deploy. Read newest `realism/*` evidence ledger and dedicated DON ledger next pass.
+
+- Previous pass: Arena original metal housing and seated optical panes only. Paired game screenshots, recorded source checks, existing regressions, provenance and numerical aerospace review in README. No GIS, account or shared engine changes; no third-party code/assets ingested into gameplay. No main merge/deploy.
+
+- Previous pass: GENINE environment revisit addresses an independent verified missing material channel defect, without competing with earlier character work. Next **I-70** (oldest planned target), then London, Estates, Heavell, other queued games; give unvisited titles priority. Use separate branch and preserve all existing held candidates. NASA catalog [GMAT R2026](https://software.nasa.gov/software/GSC-19640-1) reviewed as an open-source mission analysis candidate, exact distribution license/dependencies unresolved. Prior satellite.js review is not duplicated; no code imported and no asset redistribution in this pass. Prior Q32.32 signed arithmetic defect remains integration blocker. Schedule isolated civilian SDK evaluation after engine coordination. Keep dedicated DON audio and character work separate.
+
+- **Current pass: I-70** — original geometry and Lambert snow shader retained; local road scenery light now follows true snowbank triangles and does not change at streaming boundaries. Next **London**, then Estates, Heavell, other queued games. Coordinate London facade #138 and current GIS/crossing work; favor independent verified defect. Recheck actual new titles and prior isolated candidates each pass. Aerospace source review: NASA-AMMOS 3DTilesRendererJS v0.5.5 pinned `11d084ce0038a0a79fc86db747dd36e4086ed5ae`, Apache-2.0; Three peer range includes r170, actual runtime compatibility/dependency licenses and security not verified, no import, assets or provider access. No changes to THE DON, main, production, payments or unrelated resources. Continue authorized original narration reconciliation on the isolated DON branch separately.

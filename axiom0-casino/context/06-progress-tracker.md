@@ -1,5 +1,9 @@
 # 06 — Progress Tracker
 
+## 2026-12-25 — I-70 streamed snowbank normals (isolated tested candidate)
+
+- On `realism/i70-snowbank-normals-20261225-0947`, the actual indexed snowbank surface now controls area-weighted lighting normals; 42,840 paired probes, maximum mismatch 23.323° → 0°, identical position/color/index hash. Same 2,420 vertices, 3,840 triangles, one bank draw, two non-rendered cache rows for stable edges. Three existing snow groups passed on both parent and candidate; candidate 3/3 focused groups, parent two intentional failures. Four local forced-snow Open Road keyboard/touch sessions passed after serving exact baseline dependencies; neither a fresh build nor whole release gate/hardware test was run. [Evidence and rotating ledger](../../docs/realism-evidence/2026-12-25-i70-bank-normals/README.md). No main merge or deploy; THE DON and other isolated workers preserved.
+
 ## 2026-12-25 — Keeper Crossroads street-name transition (tested candidate)
 
 - The original HUD retained W 19th St past Main Street. The shared 3D orientation and simulated GPS now trace the first East 19th leg, with the HUD changing names at the published TIGER/Line junction. At the sampled checkpoints, the maximum distance to the indicated centerline fell from 88.23 m to 0.80 m. OpenStreetMap independently corroborates the junction within 2.01 m. Desktop and touch inputs crossed and returned.

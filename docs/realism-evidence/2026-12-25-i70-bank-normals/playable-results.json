@@ -1,0 +1,118 @@
+{
+  "before": {
+    "desktop": {
+      "diagnostic": {
+        "revision": "170",
+        "calls": 3,
+        "triangles": 3844,
+        "bank": {
+          "rows": 121,
+          "triangles": 3840
+        },
+        "vertices": 2420
+      },
+      "playable": {
+        "phase": "drive",
+        "s": 112.09254840771875,
+        "speed": 5.883272009973908,
+        "cover": 1,
+        "visible": true,
+        "info": {
+          "rows": 121,
+          "triangles": 3840
+        },
+        "tier": "low"
+      },
+      "pageErrors": [],
+      "shaderErrors": [],
+      "missingAssets": []
+    },
+    "touch": {
+      "diagnostic": {
+        "revision": "170",
+        "calls": 3,
+        "triangles": 3844,
+        "bank": {
+          "rows": 121,
+          "triangles": 3840
+        },
+        "vertices": 2420
+      },
+      "playable": {
+        "phase": "drive",
+        "s": 112.61546636456323,
+        "speed": 6.592697706446221,
+        "cover": 1,
+        "visible": true,
+        "info": {
+          "rows": 121,
+          "triangles": 3840
+        },
+        "tier": "low"
+      },
+      "pageErrors": [],
+      "shaderErrors": [],
+      "missingAssets": []
+    }
+  },
+  "after": {
+    "desktop": {
+      "diagnostic": {
+        "revision": "170",
+        "calls": 3,
+        "triangles": 3844,
+        "bank": {
+          "rows": 121,
+          "cachedRows": 123,
+          "triangles": 3840
+        },
+        "vertices": 2420
+      },
+      "playable": {
+        "phase": "drive",
+        "s": 112.09254840771875,
+        "speed": 5.883272009973908,
+        "cover": 1,
+        "visible": true,
+        "info": {
+          "rows": 121,
+          "cachedRows": 123,
+          "triangles": 3840
+        },
+        "tier": "low"
+      },
+      "pageErrors": [],
+      "shaderErrors": [],
+      "missingAssets": []
+    },
+    "touch": {
+      "diagnostic": {
+        "revision": "170",
+        "calls": 3,
+        "triangles": 3844,
+        "bank": {
+          "rows": 121,
+          "cachedRows": 123,
+          "triangles": 3840
+        },
+        "vertices": 2420
+      },
+      "playable": {
+        "phase": "drive",
+        "s": 112.73614107093447,
+        "speed": 6.732916298163347,
+        "cover": 1,
+        "visible": true,
+        "info": {
+          "rows": 121,
+          "cachedRows": 123,
+          "triangles": 3840
+        },
+        "tier": "low"
+      },
+      "pageErrors": [],
+      "shaderErrors": [],
+      "missingAssets": []
+    }
+  }
+}

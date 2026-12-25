@@ -1,0 +1,68 @@
+{
+  "before": {
+    "desktop": {
+      "diagnostic": {
+        "revision": "170",
+        "calls": 3,
+        "triangles": 3844,
+        "bank": {
+          "rows": 121,
+          "triangles": 3840
+        },
+        "vertices": 2420
+      },
+      "pageErrors": [],
+      "shaderErrors": [],
+      "missingAssets": []
+    },
+    "touch": {
+      "diagnostic": {
+        "revision": "170",
+        "calls": 3,
+        "triangles": 3844,
+        "bank": {
+          "rows": 121,
+          "triangles": 3840
+        },
+        "vertices": 2420
+      },
+      "pageErrors": [],
+      "shaderErrors": [],
+      "missingAssets": []
+    }
+  },
+  "after": {
+    "desktop": {
+      "diagnostic": {
+        "revision": "170",
+        "calls": 3,
+        "triangles": 3844,
+        "bank": {
+          "rows": 121,
+          "cachedRows": 123,
+          "triangles": 3840
+        },
+        "vertices": 2420
+      },
+      "pageErrors": [],
+      "shaderErrors": [],
+      "missingAssets": []
+    },
+    "touch": {
+      "diagnostic": {
+        "revision": "170",
+        "calls": 3,
+        "triangles": 3844,
+        "bank": {
+          "rows": 121,
+          "cachedRows": 123,
+          "triangles": 3840
+        },
+        "vertices": 2420
+      },
+      "pageErrors": [],
+      "shaderErrors": [],
+      "missingAssets": []
+    }
+  }
+}

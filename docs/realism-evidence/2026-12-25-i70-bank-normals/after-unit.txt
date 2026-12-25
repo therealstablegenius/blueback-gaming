@@ -1,0 +1,12 @@
+{"samples":42840,"maxAngleDegrees":0,"meanAngleDegrees":0,"overPoint03Degrees":0,"geometryColorIndexSHA256":"4a30c2ee01ee8be4db3e0ae992ba1dbb97b9d45927ba59bb6fb96fadfe6321eb"}
+✔ I-70 bank normals match the actual indexed mesh, not the idealized profile (110.854998ms)
+✔ streaming edge normals are identical when a row becomes interior, when reversing and after eviction (26.560194ms)
+✔ one mesh, same geometry/material budget and bridge/thaw behavior (4.447407ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 619.563747
