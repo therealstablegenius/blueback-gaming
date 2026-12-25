@@ -1,0 +1,462 @@
+{
+  "source": "https://citymaps.capetown.gov.za/agsext/rest/services/Theme_Based/ODP_SPLIT_6/FeatureServer/8",
+  "datasetId": "571ad60d80f64c1cb7e0fa58db562094",
+  "layerId": 8,
+  "retrieved": "2026-12-25",
+  "attribution": "City of Cape Town's Transport and Development Authority (TDA). Transport Management Centre, Goodwood.",
+  "sourceGeometryUse": "Comparison only. Municipal linework is not bundled or redistributed. Road names lack suffixes in the municipal layer; matching uses the exact street stem.",
+  "boundsWgs84": [
+    18.409,
+    -33.93,
+    18.431,
+    -33.905
+  ],
+  "featuresRetrieved": 141,
+  "counts": {
+    "ALFRED STREET": {
+      "checkpoints": 12,
+      "sameNameWithin12M": 12,
+      "medianM": 0.365,
+      "maxM": 0.511,
+      "matchedOsmWayCounts": {
+        "5170969": 12
+      },
+      "municipalFeatures": [
+        {
+          "objectId": 36273,
+          "centrelineKey": "RCL03847400"
+        },
+        {
+          "objectId": 36277,
+          "centrelineKey": "RCL03848000"
+        }
+      ]
+    },
+    "BURG STREET": {
+      "checkpoints": 15,
+      "sameNameWithin12M": 15,
+      "medianM": 0.572,
+      "maxM": 1.926,
+      "matchedOsmWayCounts": {
+        "5368281": 15
+      },
+      "municipalFeatures": [
+        {
+          "objectId": 10296,
+          "centrelineKey": "RCL01094800"
+        },
+        {
+          "objectId": 10298,
+          "centrelineKey": "RCL01095000"
+        },
+        {
+          "objectId": 10306,
+          "centrelineKey": "RCL01095800"
+        }
+      ]
+    },
+    "CARL STREET": {
+      "checkpoints": 3,
+      "sameNameWithin12M": 3,
+      "medianM": 0.469,
+      "maxM": 0.842,
+      "matchedOsmWayCounts": {
+        "24522711": 3
+      },
+      "municipalFeatures": [
+        {
+          "objectId": 9336,
+          "centrelineKey": "RCL00987800"
+        }
+      ]
+    },
+    "CHIAPPINI STREET": {
+      "checkpoints": 12,
+      "sameNameWithin12M": 12,
+      "medianM": 0.644,
+      "maxM": 1.35,
+      "matchedOsmWayCounts": {
+        "701918794": 12
+      },
+      "municipalFeatures": [
+        {
+          "objectId": 10452,
+          "centrelineKey": "RCL01112700"
+        },
+        {
+          "objectId": 10459,
+          "centrelineKey": "RCL01113900"
+        }
+      ]
+    },
+    "CHURCH STREET": {
+      "checkpoints": 12,
+      "sameNameWithin12M": 12,
+      "medianM": 1.492,
+      "maxM": 2.211,
+      "matchedOsmWayCounts": {
+        "8056678": 12
+      },
+      "municipalFeatures": [
+        {
+          "objectId": 9392,
+          "centrelineKey": "RCL00994200"
+        },
+        {
+          "objectId": 9399,
+          "centrelineKey": "RCL00994900"
+        }
+      ]
+    },
+    "DIXON STREET": {
+      "checkpoints": 3,
+      "sameNameWithin12M": 3,
+      "medianM": 0.056,
+      "maxM": 0.083,
+      "matchedOsmWayCounts": {
+        "604991876": 3
+      },
+      "municipalFeatures": [
+        {
+          "objectId": 10456,
+          "centrelineKey": "RCL01113100"
+        }
+      ]
+    },
+    "FREDERICK STREET": {
+      "checkpoints": 3,
+      "sameNameWithin12M": 3,
+      "medianM": 0.596,
+      "maxM": 0.798,
+      "matchedOsmWayCounts": {
+        "24522713": 3
+      },
+      "municipalFeatures": [
+        {
+          "objectId": 9339,
+          "centrelineKey": "RCL00988100"
+        }
+      ]
+    },
+    "HELLIGER LANE": {
+      "checkpoints": 9,
+      "sameNameWithin12M": 9,
+      "medianM": 0.255,
+      "maxM": 1.51,
+      "matchedOsmWayCounts": {
+        "740833673": 9
+      },
+      "municipalFeatures": [
+        {
+          "objectId": 9414,
+          "centrelineKey": "RCL00996400"
+        },
+        {
+          "objectId": 9432,
+          "centrelineKey": "RCL00998400"
+        }
+      ]
+    },
+    "HOUT STREET": {
+      "checkpoints": 3,
+      "sameNameWithin12M": 3,
+      "medianM": 1.089,
+      "maxM": 1.118,
+      "matchedOsmWayCounts": {
+        "678031328": 3
+      },
+      "municipalFeatures": [
+        {
+          "objectId": 10403,
+          "centrelineKey": "RCL01107800"
+        }
+      ]
+    },
+    "HUDSON STREET": {
+      "checkpoints": 12,
+      "sameNameWithin12M": 12,
+      "medianM": 0.115,
+      "maxM": 0.256,
+      "matchedOsmWayCounts": {
+        "5173173": 12
+      },
+      "municipalFeatures": [
+        {
+          "objectId": 10455,
+          "centrelineKey": "RCL01113000"
+        },
+        {
+          "objectId": 96520,
+          "centrelineKey": "RCL01113700"
+        }
+      ]
+    },
+    "KEEROM STREET": {
+      "checkpoints": 18,
+      "sameNameWithin12M": 18,
+      "medianM": 0.86,
+      "maxM": 1.677,
+      "matchedOsmWayCounts": {
+        "5170262": 18
+      },
+      "municipalFeatures": [
+        {
+          "objectId": 9536,
+          "centrelineKey": "RCL01011000"
+        },
+        {
+          "objectId": 9557,
+          "centrelineKey": "RCL01013400"
+        },
+        {
+          "objectId": 9559,
+          "centrelineKey": "RCL01013600"
+        },
+        {
+          "objectId": 10289,
+          "centrelineKey": "RCL01094100"
+        },
+        {
+          "objectId": 10290,
+          "centrelineKey": "RCL01094200"
+        }
+      ]
+    },
+    "LOADER STREET": {
+      "checkpoints": 24,
+      "sameNameWithin12M": 24,
+      "medianM": 0.428,
+      "maxM": 3.658,
+      "matchedOsmWayCounts": {
+        "693635993": 24
+      },
+      "municipalFeatures": [
+        {
+          "objectId": 9345,
+          "centrelineKey": "RCL00989000"
+        },
+        {
+          "objectId": 9349,
+          "centrelineKey": "RCL00989400"
+        },
+        {
+          "objectId": 9350,
+          "centrelineKey": "RCL00989500"
+        }
+      ]
+    },
+    "MECHAU STREET": {
+      "checkpoints": 12,
+      "sameNameWithin12M": 12,
+      "medianM": 1.837,
+      "maxM": 2.491,
+      "matchedOsmWayCounts": {
+        "6086936": 12
+      },
+      "municipalFeatures": [
+        {
+          "objectId": 10467,
+          "centrelineKey": "RCL01114700"
+        }
+      ]
+    },
+    "MORRIS STREET": {
+      "checkpoints": 6,
+      "sameNameWithin12M": 6,
+      "medianM": 0.261,
+      "maxM": 0.502,
+      "matchedOsmWayCounts": {
+        "8056666": 6
+      },
+      "municipalFeatures": [
+        {
+          "objectId": 9368,
+          "centrelineKey": "RCL00991800"
+        },
+        {
+          "objectId": 9370,
+          "centrelineKey": "RCL00992000"
+        }
+      ]
+    },
+    "NAPIER STREET": {
+      "checkpoints": 3,
+      "sameNameWithin12M": 3,
+      "medianM": 0.374,
+      "maxM": 0.444,
+      "matchedOsmWayCounts": {
+        "693635996": 3
+      },
+      "municipalFeatures": [
+        {
+          "objectId": 36279,
+          "centrelineKey": "RCL03848400"
+        }
+      ]
+    },
+    "PRESTWICH STREET": {
+      "checkpoints": 3,
+      "sameNameWithin12M": 3,
+      "medianM": 0.414,
+      "maxM": 0.728,
+      "matchedOsmWayCounts": {
+        "678030956": 3
+      },
+      "municipalFeatures": [
+        {
+          "objectId": 10495,
+          "centrelineKey": "RCL01117500"
+        }
+      ]
+    },
+    "ROSE STREET": {
+      "checkpoints": 9,
+      "sameNameWithin12M": 9,
+      "medianM": 0.27,
+      "maxM": 0.481,
+      "matchedOsmWayCounts": {
+        "150945569": 9
+      },
+      "municipalFeatures": [
+        {
+          "objectId": 10437,
+          "centrelineKey": "RCL01111200"
+        },
+        {
+          "objectId": 10442,
+          "centrelineKey": "RCL01111700"
+        },
+        {
+          "objectId": 10444,
+          "centrelineKey": "RCL01111900"
+        }
+      ]
+    },
+    "SHORTMARKET STREET": {
+      "checkpoints": 15,
+      "sameNameWithin12M": 15,
+      "medianM": 1.289,
+      "maxM": 2.073,
+      "matchedOsmWayCounts": {
+        "636072968": 15
+      },
+      "municipalFeatures": [
+        {
+          "objectId": 9385,
+          "centrelineKey": "RCL00993500"
+        },
+        {
+          "objectId": 10399,
+          "centrelineKey": "RCL01107400"
+        }
+      ]
+    },
+    "SIGNAL STREET": {
+      "checkpoints": 3,
+      "sameNameWithin12M": 3,
+      "medianM": 0.855,
+      "maxM": 1.19,
+      "matchedOsmWayCounts": {
+        "8056667": 3
+      },
+      "municipalFeatures": [
+        {
+          "objectId": 9367,
+          "centrelineKey": "RCL00991700"
+        }
+      ]
+    },
+    "STADZICHT STREET": {
+      "checkpoints": 3,
+      "sameNameWithin12M": 3,
+      "medianM": 0.483,
+      "maxM": 0.878,
+      "matchedOsmWayCounts": {
+        "24522715": 3
+      },
+      "municipalFeatures": [
+        {
+          "objectId": 9365,
+          "centrelineKey": "RCL00991100"
+        }
+      ]
+    },
+    "VOS STREET": {
+      "checkpoints": 18,
+      "sameNameWithin12M": 8,
+      "medianM": 14.722,
+      "maxM": 41.673,
+      "matchedOsmWayCounts": {
+        "24523960": 8
+      },
+      "municipalFeatures": [
+        {
+          "objectId": 98217,
+          "centrelineKey": "RCL00989500"
+        }
+      ],
+      "disposition": "Held"
+    },
+    "WATERKANT STREET": {
+      "checkpoints": 27,
+      "sameNameWithin12M": 27,
+      "medianM": 0.831,
+      "maxM": 3.141,
+      "matchedOsmWayCounts": {
+        "6013129": 27
+      },
+      "municipalFeatures": [
+        {
+          "objectId": 9348,
+          "centrelineKey": "RCL00989300"
+        },
+        {
+          "objectId": 10450,
+          "centrelineKey": "RCL01112500"
+        },
+        {
+          "objectId": 10453,
+          "centrelineKey": "RCL01112800"
+        },
+        {
+          "objectId": 10454,
+          "centrelineKey": "RCL01112900"
+        }
+      ]
+    },
+    "YUSUF DRIVE": {
+      "checkpoints": 135,
+      "sameNameWithin12M": 135,
+      "medianM": 0.345,
+      "maxM": 1.572,
+      "matchedOsmWayCounts": {
+        "4882675": 135
+      },
+      "municipalFeatures": [
+        {
+          "objectId": 9329,
+          "centrelineKey": "RCL00987100"
+        },
+        {
+          "objectId": 9435,
+          "centrelineKey": "RCL00998700"
+        },
+        {
+          "objectId": 9440,
+          "centrelineKey": "RCL00999200"
+        }
+      ]
+    }
+  },
+  "held": {
+    "VOS STREET": {
+      "osmWayId": 24523960,
+      "municipalObjectId": 98217,
+      "municipalCentrelineKey": "RCL00989500",
+      "review": "Only the short municipal Vos segment agrees. Municipal Strand and Loader records are nearby. Keep the full OSM way held until the endpoint and naming can be reconciled."
+    }
+  },
+  "method": "Sample the quarter, midpoint and three-quarter positions of each OSM leg. Compare in local metres against the nearest municipal segment with the same exact street stem. Keep source attribution and feature IDs. No municipal geometry is redistributed.",
+  "publisherTerms": "https://www.capetown.gov.za/general/city-of-cape-town-open-data-terms-of-use/",
+  "sourceRevision": "The layer metadata supplied no editing date. Retrieval date and named feature IDs are retained."
+}

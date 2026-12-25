@@ -235,7 +235,7 @@ function createBoaRoom() {
       if (action === 'ask-night') {
         if (!S.truths.lastMinutes) { S.truths.lastMinutes = true; ev.push('replay-start'); S.replaySeen = true;
           return out('Big Mama (the room, remembering)',
-            'The room shows it instead of saying it — the heat lamp flares, and she is standing again, thinner than the chair remembers, a rat thawed on a saucer like an offering plate. “One more time, then,” she says to the closet. Her heart was already failing on the stairs; the medicine made her hands shake. She fed by hand because tongs felt like distance. The boa struck for the rat and took her wrist in the same motion — not malice, arithmetic: warm, moving, near the food. It held on the way it holds everything. By the time it understood, the chair was where she landed, and the arithmetic was done. TRUTH EARNED: how she died — by inches, by kindness, by a hunger she taught.', ev); }
+            'The room shows it instead of saying it — the heat lamp flares, and she is standing again, thinner than the chair remembers, a rat thawed on a saucer like an offering plate. “One more time, then,” she says to the closet. The boa struck for the rat and took her wrist in the same motion — and Ernestine did not go gentle. She tore free half a step, saucer smashing, and went for the door the way she had gone at every hard thing in her life: headfirst. She got the broom. She got the chair between them. She got her back to the door and her hand on the knob — and the animal she had raised for nineteen years, the mind she had talked to every night of them, moved — not fast, never fast — to the one place it had learned she would have to pass. It did not chase her. It understood doors. It understood her. That is the part the room makes you watch twice: she fought like a woman trying to live, and it let her spend everything she had against its patience, and when her failing heart cashed the last of it she sat down in her own chair to catch her breath — and the arithmetic was done. TRUTH EARNED: how she died — fighting, by inches, against a hunger that knew her by name.', ev); }
         return out('Big Mama (the room, remembering)', '“Don\'t make me do that night again, baby. Once was the whole supply.” The heat lamp dims, merciful. “Just know I wasn\'t afraid at the end. I was annoyed. Nineteen years and I get sloppy once.”', ev); }
       if (action === 'ask-ledger') return out('Big Mama (the room, remembering)',
         S.truths.ledger
@@ -328,6 +328,191 @@ function createBoaRoom() {
 if (typeof window !== 'undefined') window.BOA_ROOM = { createBoaRoom, BOA_TARGETS, DAMAGE_MODEL, BOA_ROOM_STATE, ESCALATION_LAW };
 if (typeof module !== 'undefined') module.exports = { createBoaRoom, BOA_TARGETS, DAMAGE_MODEL, BOA_ROOM_STATE, ESCALATION_LAW };
 ;
+/* GAME LOOP INLINE PACK — game-loop.js inlined into this file because the live fold pipeline only carries filenames it already serves; the standalone game-loop.js remains in the repo as the source of record. */
+'use strict';
+/* THE THINGS WE KEEP — the GAME LOOP (gamification revamp, Howard 2026-12-25:
+   "doesn't play as a game, needs to be revamped for gamification").
+   The rooms/scenes are the content; THIS is the game: objectives, hands-on
+   cleaning work, Nerve (the fail state), the thing's Attention (the antagonist
+   system), battery pressure, pay/grades, and the between-house shop. Pure logic
+   (no DOM) so the harness can play a house as a game start-to-finish.
+   Money here is IN-GAME ONLY — cleanup fees in fictional dollars. No real
+   money, no gambling, anywhere in this game. */
+
+/* Cleaning tasks per converted house. work = scrub actions (taps / hold-ticks)
+   to finish the task. zone: 'danger' tasks happen inside the thing's reach —
+   they feed its Attention unless Chestnut wears heavy gloves. nerve: one-time
+   Nerve hit the first time the task is started (seeing the worst, up close). */
+const HOUSE_TASKS = {
+  1: { fee: 150, name: "Big Mama's Boa", tasks: [
+    { id: 'pool', label: 'Scrub the blood pool under her chair', work: 10, zone: 'danger', nerve: 6 },
+    { id: 'chair', label: 'Clean her chair — under the coil', work: 6, zone: 'danger', nerve: 8 },
+    { id: 'walls', label: 'Wipe the spatter off the back wall', work: 8, zone: 'room', nerve: 3 },
+    { id: 'floor', label: 'Mop the tracked floor, bucket by bucket', work: 6, zone: 'room', nerve: 0 },
+    { id: 'remains', label: 'Bag what the boa left of the rats — respectfully', work: 5, zone: 'room', nerve: 5 }
+  ] }
+};
+
+/* The shop / loadout. In-game money only. unlock = houses completed before the
+   item appears (progression across the 13 houses). Tools are permanent;
+   consumables stack in the campaign save and are used inside a house. */
+const SHOP = [
+  { id: 'battery', label: 'Battery Pack', price: 15, kind: 'consumable', unlock: 0, blurb: '+40 light battery, used in the house. Work in the dark is slow work, and the dark is hungry.' },
+  { id: 'coffee', label: 'Thermos of Coffee', price: 10, kind: 'consumable', unlock: 0, blurb: '+25 Nerve, used in the house. A working man\'s armor, still warm.' },
+  { id: 'gloves', label: 'Heavy Gloves', price: 40, kind: 'tool', unlock: 1, blurb: 'PERMANENT. Working in the thing\'s reach raises its Attention half as fast — steady, protected hands.' },
+  { id: 'sedative', label: 'Vet Sedative', price: 35, kind: 'consumable', unlock: 2, blurb: 'Used in the house: the thing\'s Attention drops 30. Borrowed calm, vet-grade.' },
+  { id: 'blacklight', label: 'Blacklight', price: 60, kind: 'tool', unlock: 3, blurb: 'PERMANENT. Hidden traces show: +$25 evidence bonus every house, and the worst sights cost half the Nerve — you see them coming.' }
+];
+
+function createHouseGame(taleN, opts) {
+  opts = opts || {};
+  const cfg = HOUSE_TASKS[taleN];
+  if (!cfg) return null;
+  const tools = opts.tools || {};
+  const S = {
+    tale: taleN, fee: cfg.fee,
+    tasks: cfg.tasks.map(t => ({ ...t, done: 0, started: false })),
+    nerve: 100, attention: Math.min(60, (opts.baselineAttention || 0)), battery: 100,
+    truths: 0, actions: 0, attentionPeak: 0, lastAct: null,
+    struck: 0, over: null, results: null
+  };
+  const totalWork = () => S.tasks.reduce((a, t) => a + t.work, 0);
+  const doneWork = () => S.tasks.reduce((a, t) => a + t.done, 0);
+  const cleanPct = () => Math.round(100 * doneWork() / totalWork());
+  function nerveHit(n, why) {
+    if (tools.blacklight && (why === 'task' )) n = Math.ceil(n / 2);
+    S.nerve = Math.max(0, S.nerve - n);
+    if (S.nerve <= 0 && !S.over) endHouse('fled');
+  }
+  function attention(n) {
+    S.attention = Math.max(0, Math.min(100, S.attention + n));
+    S.attentionPeak = Math.max(S.attentionPeak, S.attention);
+  }
+  /* One scrub action on a task. Returns events for the page/3D/audio layers. */
+  function work(taskId) {
+    if (S.over) return out([]);
+    const t = S.tasks.find(x => x.id === taskId); if (!t || t.done >= t.work) return out([]);
+    const ev = ['work'];
+    S.actions++; S.lastAct = 'work';
+    if (!t.started) { t.started = true; if (t.nerve) { nerveHit(t.nerve, 'task'); ev.push('nerve-hit'); } }
+    const dark = S.battery <= 0;
+    t.done = Math.min(t.work, t.done + (dark ? 0.5 : 1));
+    if (dark) ev.push('dark-work');
+    if (t.zone === 'danger') attention(tools.gloves ? 1 : 2);
+    else attention(-0.4);
+    drainBattery(1);
+    if (t.done >= t.work) { ev.push('task-done'); S.nerve = Math.min(100, S.nerve + 4); }
+    antagonist(ev);
+    return out(ev);
+  }
+  /* The thing acts on its thresholds after player actions and room events. */
+  function antagonist(ev) {
+    if (S.over) return;
+    if (S.attention >= 100) {
+      S.struck++;
+      if (S.lastAct === 'hold-steady') { ev.push('strike-dodged'); attention(-60); nerveHit(4, 'strike'); }
+      else { ev.push('strike'); attention(-45); nerveHit(18, 'strike'); }
+      S.lastAct = null;
+    } else if (S.attention >= 75) ev.push('thing-advances');
+    else if (S.attention >= 50) ev.push('thing-watches');
+  }
+  function drainBattery(n) { S.battery = Math.max(0, S.battery - n); }
+  /* Room/scene events feed the loop (the scene stays the content; this is the game reading it). */
+  function onRoomEvent(kind) {
+    if (S.over) return out([]);
+    const ev = [];
+    if (kind === 'face-reveal') { nerveHit(10, 'sight'); ev.push('nerve-hit'); }
+    if (kind === 'replay-strike') { nerveHit(12, 'sight'); ev.push('nerve-hit'); }
+    if (kind === 'flinch') { attention(15); S.lastAct = 'flinch'; }
+    if (kind === 'hold-steady') { S.lastAct = 'hold-steady';
+      if (S.attention >= 90) { S.struck++; ev.push('strike-dodged'); S.attention = 40; S.attentionPeak = Math.max(S.attentionPeak, 100); nerveHit(4, 'strike'); }
+      else attention(-10); }
+    if (kind === 'truth') { S.truths = Math.min(3, S.truths + 1); S.nerve = Math.min(100, S.nerve + 3); }
+    if (kind === 'touch-kill') attention(8);
+    antagonist(ev);
+    return out(ev);
+  }
+  /* Step to the doorway: breathe. Nerve back, Attention down, battery/time spent. */
+  function doorway() {
+    if (S.over) return out([]);
+    S.actions++; S.lastAct = 'doorway';
+    S.nerve = Math.min(100, S.nerve + 6); attention(-6); drainBattery(2);
+    return out(['doorway']);
+  }
+  function useItem(id, stock) {
+    if (S.over || !stock || !stock[id]) return out([]);
+    const ev = ['used-' + id];
+    if (id === 'battery') S.battery = Math.min(100, S.battery + 40);
+    if (id === 'coffee') S.nerve = Math.min(100, S.nerve + 25);
+    if (id === 'sedative') attention(-30);
+    S.actions++;
+    return out(ev);
+  }
+  function objectives() {
+    return [
+      { id: 'secure', label: 'Secure the room — earn the boa\'s truth (deal with the thing)', done: S.truths >= 3 ? true : secured() },
+      { id: 'document', label: 'Document what happened — find the 3 truths', done: S.truths >= 3, note: S.truths + ' of 3' },
+      { id: 'clean', label: 'CLEAN the room to 100% — that\'s the job', done: cleanPct() >= 100, note: cleanPct() + '%' },
+      { id: 'decide', label: 'Decide the thing\'s fate — KEEP / LEAVE / DESTROY', done: !!S.over && S.over !== 'fled' && S.over !== 'left' }
+    ];
+  }
+  function secured() { return S.truths >= 1 && S.attention < 70; }
+  function climaxReady() { return !S.over && S.truths >= 3 && cleanPct() >= 100; }
+  function grade() {
+    if (S.over === 'fled') return 'Fled';
+    const c = cleanPct();
+    if (c >= 100 && S.truths >= 3 && S.nerve >= 50) return 'S';
+    if (c >= 90 && S.truths >= 3) return 'A';
+    if (c >= 70) return 'B';
+    if (c >= 50) return 'C';
+    if (c > 0) return 'D';
+    return 'D';
+  }
+  function endHouse(how) {
+    if (S.over) return S.results;
+    S.over = how; // 'decided' | 'left' | 'fled'
+    let pay = 0;
+    if (how === 'decided') {
+      pay = Math.round(S.fee * cleanPct() / 100) + S.truths * 25
+        + (S.attentionPeak >= 75 ? 40 : S.attentionPeak >= 50 ? 20 : 0)
+        + (tools.blacklight ? 25 : 0);
+    } else if (how === 'left') {
+      pay = Math.round(S.fee * cleanPct() / 100 * 0.5);
+    }
+    const score = how === 'fled' ? 0 : cleanPct() * 2 + S.truths * 50 + Math.round(S.nerve / 2) + (how === 'decided' ? 100 : 0);
+    S.results = { how, clean: cleanPct(), truths: S.truths, nerve: Math.round(S.nerve), attentionPeak: Math.round(S.attentionPeak),
+      actions: S.actions, pay, score, grade: grade(), struck: S.struck };
+    return S.results;
+  }
+  function decide() { return endHouse('decided'); }
+  function leaveEarly() { return endHouse('left'); }
+  function flee() { return endHouse('fled'); }
+  function out(events) {
+    return { events, clean: cleanPct(), nerve: Math.round(S.nerve), attention: Math.round(S.attention), battery: Math.round(S.battery),
+      truths: S.truths, objectives: objectives(), climax: climaxReady(), over: S.over,
+      tasks: S.tasks.map(t => ({ id: t.id, label: t.label, done: Math.floor(t.done), work: t.work, complete: t.done >= t.work, zone: t.zone })) };
+  }
+  function snapshot() { return JSON.parse(JSON.stringify({ ...S, tasks: S.tasks.map(t => ({ ...t })) })); }
+  return { work, onRoomEvent, doorway, useItem, objectives, climaxReady, decide, leaveEarly, flee, snapshot,
+    get state() { return out([]); } };
+}
+
+/* Endings, re-keyed (Howard revamp): score + kept + fled, not kept alone.
+   Called without campaign data, the original kept-count behavior is preserved
+   (the anthology harness plays it that way). */
+function endingForRevamp(kept, camp) {
+  const fled = (camp && camp.fled) || 0, score = camp && typeof camp.score === 'number' ? camp.score : null;
+  if (kept >= 8) return 'the-house-keeps-you';
+  if (kept >= 4 && fled >= 2) return 'the-house-keeps-you'; // what he ran from followed him home
+  if (kept >= 4 && score !== null && score < 900) return 'the-house-keeps-you'; // a sloppy, haunted man is easy to keep
+  if (kept >= 4) return 'the-shelf';
+  if (fled >= 2) return 'the-shelf'; // he kept his fear instead — it sits on the shelf like family
+  return 'clean-hands';
+}
+
+if (typeof window !== 'undefined') window.TWK_GAME = { createHouseGame, HOUSE_TASKS, SHOP, endingForRevamp };
+if (typeof module !== 'undefined') module.exports = { createHouseGame, HOUSE_TASKS, SHOP, endingForRevamp };
+
 /* THE THINGS WE KEEP — a story-anthology game in the Black Salt story-kit pattern:
    scene -> talk/choose -> consequence -> save, told in Chestnut Morris's voice.
    Locations grounded in our own maps: Kansas City in 3D city-data.js (districts,
@@ -453,23 +638,82 @@ const FINALE = { n:13, title:"Chestnuts Roasting", city:"Kansas City, MO", place
    truthfully as scripted, state-driven behavior — the software is not sentient. */
 const SENTIENCE = (typeof DAMAGE_MODEL !== 'undefined') ? DAMAGE_MODEL.map(d => ({ tale: d.tale, wants: d.sentience.wants, weight: d.severity })) : [];
 function keptWeight(keptCount) { return SENTIENCE.slice(0, keptCount).reduce((a, s) => a + s.weight, 0); }
-function endingFor(kept, choice){
-  if(kept>=8) return { id:'the-house-keeps-you', title:'ENDING — THE HOUSE KEEPS YOU',
-    body:"You brought home eight, nine, ten, eleven pieces of other people's endings, and a house is just a bag with rooms. In the kitchen, everything you kept has arranged itself — skin over the door, dish on the stove, collar by the water bowl you don't remember filling, a fifth plate set beside yours. The roasting smell is the smell of a chestnut over a fire: a hard shell, splitting, giving up what's inside. Chestnut sits down at his own table, in his own twelfth room, and eats, because everybody eats. The cleanup, when the next man comes, will take a while. You left a lot behind. You always did reveal who you were." };
-  if(kept>=4) return { id:'the-shelf', title:'ENDING — THE SHELF',
-    body:"You kept some. Not everything — you're not a fool — but some, and some is a shelf, and a shelf is a promise. On Christmas week the kept things behave: the dish stays empty, the sac stays still, the tooth dries, almost, by the fire. Chestnut roasts chestnuts in a pan on his own stove like his grandmother taught him, and eats them hot, and tells the shelf — out loud, the way you talk to family — 'That's all. That's the whole collection.' From the hallway, politely, something accepts the terms. For this year. A shelf can hold. A man just has to know what a shelf is for: keeping, yes — and keeping count." };
-  return { id:'clean-hands', title:'ENDING — CLEAN HANDS',
-    body:"You came home nearly empty, and empty, it turns out, is a kind of armor. The roasting smell fades by midnight into what it always should have been: chestnuts in a pan, a working man's Christmas, a house with nothing in it that belongs to anybody else's ending. Chestnut washes his hands at his own sink — the last step of every job, the first step of being home — and the water runs clear, and stays clear, and the drains of Kansas City say nothing at all. What people leave behind reveals who they were. What a man refuses to carry reveals who he is. He sleeps. The city, for one night, cleans up after itself." };
+function endingFor(kept, choice, camp){
+  const TEXTS = {
+   'the-house-keeps-you': { id:'the-house-keeps-you', title:'ENDING — THE HOUSE KEEPS YOU',
+    body:"You brought home eight, nine, ten, eleven pieces of other people's endings, and a house is just a bag with rooms. In the kitchen, everything you kept has arranged itself — skin over the door, dish on the stove, collar by the water bowl you don't remember filling, a fifth plate set beside yours. The roasting smell is the smell of a chestnut over a fire: a hard shell, splitting, giving up what's inside. Chestnut sits down at his own table, in his own twelfth room, and eats, because everybody eats. The cleanup, when the next man comes, will take a while. You left a lot behind. You always did reveal who you were." },
+   'the-shelf': { id:'the-shelf', title:'ENDING — THE SHELF',
+    body:"You kept some. Not everything — you're not a fool — but some, and some is a shelf, and a shelf is a promise. On Christmas week the kept things behave: the dish stays empty, the sac stays still, the tooth dries, almost, by the fire. Chestnut roasts chestnuts in a pan on his own stove like his grandmother taught him, and eats them hot, and tells the shelf — out loud, the way you talk to family — 'That's all. That's the whole collection.' From the hallway, politely, something accepts the terms. For this year. A shelf can hold. A man just has to know what a shelf is for: keeping, yes — and keeping count." },
+   'clean-hands': { id:'clean-hands', title:'ENDING — CLEAN HANDS',
+    body:"You came home nearly empty, and empty, it turns out, is a kind of armor. The roasting smell fades by midnight into what it always should have been: chestnuts in a pan, a working man's Christmas, a house with nothing in it that belongs to anybody else's ending. Chestnut washes his hands at his own sink — the last step of every job, the first step of being home — and the water runs clear, and stays clear, and the drains of Kansas City say nothing at all. What people leave behind reveals who they were. What a man refuses to carry reveals who he is. He sleeps. The city, for one night, cleans up after itself." } };
+  let id;
+  if (camp && typeof endingForRevamp !== 'undefined') id = endingForRevamp(kept, camp);
+  else id = kept >= 8 ? 'the-house-keeps-you' : kept >= 4 ? 'the-shelf' : 'clean-hands';
+  return TEXTS[id];
 }
 /* ---------- browser engine (story-kit pattern: scene, choice, consequence, save) ---------- */
 if (typeof document !== 'undefined') {
   const $ = id => document.getElementById(id);
-  let S = { idx:0, kept:[], haunt:0, done:false };
-  try { const s = localStorage.getItem('twk-save'); if (s) { S = JSON.parse(s); $('btn-resume').hidden = false; $('btn-reset').hidden = false; } } catch(e){}
+  let S = { idx:0, kept:[], haunt:0, done:false, money:50, score:0, fled:0, tools:{}, stock:{ battery:0, coffee:0, sedative:0 } };
+  try { const s = localStorage.getItem('twk-save'); if (s) { const old = JSON.parse(s); S = { ...S, ...old, tools: old.tools || {}, stock: { battery:0, coffee:0, sedative:0, ...(old.stock || {}) } }; $('btn-resume').hidden = false; $('btn-reset').hidden = false; } } catch(e){}
   const save = () => { try { localStorage.setItem('twk-save', JSON.stringify(S)); } catch(e){} };
-  const show = id => { for (const s of ['screen-intro','screen-tale','screen-outcome','screen-end','screen-scene']) $(s).hidden = s !== id; window.scrollTo(0,0); };
+  const show = id => { for (const s of ['screen-intro','screen-tale','screen-outcome','screen-end','screen-scene','screen-results','screen-shop']) $(s).hidden = s !== id; window.scrollTo(0,0); };
   /* ---------- Stage 1: Tale 1 plays as the Boa Room (boa-room.js + boa-3d.js + boa-audio.js) ---------- */
   let room = null, roomTarget = null, sceneFinishText = '';
+  /* ---------- GAMIFICATION (revamp): the loop that makes the room a game ---------- */
+  let game = null, lastTruths = 0, sawFace = false;
+  function renderGame() { if (!game) return; const st = game.state;
+    $('game-objectives').innerHTML = st.objectives.map(o => '<li class="' + (o.done ? 'done' : '') + '">' + (o.done ? '☑' : '☐') + ' ' + o.label + (o.note ? ' — ' + o.note : '') + '</li>').join('');
+    $('meter-clean').style.width = st.clean + '%'; $('meter-nerve').style.width = st.nerve + '%';
+    $('meter-attention').style.width = st.attention + '%'; $('meter-battery').style.width = st.battery + '%';
+    $('meter-labels').textContent = 'Clean ' + st.clean + '% · Nerve ' + st.nerve + ' · Boa Attention ' + st.attention + ' · Light ' + st.battery + '%';
+    const tb = $('game-tasks'); tb.innerHTML = '';
+    for (const t of st.tasks) { const b = document.createElement('button'); b.className = 'task' + (t.complete ? ' done' : ''); b.dataset.task = t.id;
+      b.innerHTML = '<strong>' + (t.complete ? '✓ ' : '') + t.label + '</strong><span>' + t.done + ' / ' + t.work + (t.zone === 'danger' ? ' · IN ITS REACH — its Attention rises' : '') + ' · tap or hold to work</span>';
+      b.disabled = t.complete || !!st.over;
+      let iv = null; const step = () => doWork(t.id);
+      b.onclick = step;
+      b.onpointerdown = () => { if (iv) return; iv = setInterval(step, 240); };
+      b.onpointerup = b.onpointerleave = () => { clearInterval(iv); iv = null; };
+      tb.appendChild(b); }
+    const ub = $('game-items'); ub.innerHTML = '';
+    for (const id of ['battery','coffee','sedative']) { const n = S.stock[id] || 0; if (!n) continue;
+      const b = document.createElement('button'); b.className = 'gitem'; b.textContent = 'Use ' + id + ' (' + n + ')'; b.onclick = () => useItem(id); ub.appendChild(b); }
+    if (window.TWK_BOA3D) window.TWK_BOA3D.apply({ state: { boaAdvance: st.attention >= 75 ? 2 : st.attention >= 50 ? 1 : 0 } });
+  }
+  function afterGame(events) { renderGame(); if (!game) return;
+    if (events.includes('strike')) { sceneSay('The Boa — IT STRIKES', 'Too loud, too fast, too close — the great head comes off the coil like a dropped piano and your nerve pays for the lesson before your body can. HOLD STEADY when it is watching hardest. That is the dodge. That is the whole dodge.'); if (window.TWK_AUDIO) window.TWK_AUDIO.crunch(1); }
+    if (events.includes('strike-dodged')) { sceneSay('Chestnut (inward)', 'It came — and you were stone. The strike spends itself on the chair leg and the room recalibrates around a man who did not run. Your nerve is singed. Your nerve is intact.'); }
+    if (game.state.over === 'fled') endHouseEarly('fled');
+    else if (room && room.climaxReady() && game.climaxReady()) $('scene-climax').hidden = false;
+  }
+  function doWork(id) { if (!game || game.state.over) return; const r = game.work(id); afterGame(r.events); }
+  function useItem(id) { if (!game) return; const r = game.useItem(id, S.stock); if (r.events.includes('used-' + id)) { S.stock[id]--; save(); } afterGame(r.events); }
+  function endHouseEarly(how) { if (!game) return; const r = how === 'fled' ? (game.snapshot().results || game.flee()) : game.leaveEarly();
+    if (how === 'fled') S.fled++;
+    S.money += r.pay; S.score += r.score; S.idx++; save();
+    if (window.TWK_BOA3D) window.TWK_BOA3D.stop(); if (window.TWK_AUDIO) window.TWK_AUDIO.toneStop();
+    showResults(r, how === 'fled' ? 'He breaks. The bucket drops, the door takes him, and the house keeps everything it was keeping — including, this time, the fee.' : 'He banks what the room will give up and leaves the rest to its owner. Partial clean. Partial pay. A working man knows when a house is done being worth it.');
+  }
+  function showResults(r, note) { S.phase = 'results'; hud();
+    $('results-title').textContent = 'Tale 1 — ' + (r.how === 'fled' ? 'HOUSE FAILED: HE FLED' : r.how === 'left' ? 'LEFT EARLY' : 'HOUSE COMPLETE');
+    $('results-grade').textContent = r.grade;
+    $('results-body').innerHTML = (note ? '<p>' + note + '</p>' : '') + (sceneFinishText ? '<p>' + sceneFinishText + '</p>' : '')
+      + '<p>Clean: <strong>' + r.clean + '%</strong> · Truths: <strong>' + r.truths + ' of 3</strong> · Nerve left: <strong>' + r.nerve + '</strong> · Times struck: <strong>' + r.struck + '</strong> · Actions: <strong>' + r.actions + '</strong></p>'
+      + '<p>Cleanup fee paid: <strong>$' + r.pay + '</strong> (in-game only) · Score banked: <strong>' + r.score + '</strong> · Campaign score: <strong>' + S.score + '</strong> · Fees banked: <strong>$' + S.money + '</strong></p>';
+    sceneFinishText = ''; show('screen-results'); }
+  function renderShop() { const done = S.idx; const tb = $('shop-items'); tb.innerHTML = '';
+    $('shop-money').textContent = 'Fees banked: $' + S.money + ' (in-game money — it buys gear, never anything real)';
+    for (const it of window.TWK_GAME.SHOP) { const row = document.createElement('div'); row.className = 'shop-row';
+      const owned = it.kind === 'tool' && S.tools[it.id]; const locked = it.unlock > done; const count = it.kind === 'consumable' ? (S.stock[it.id] || 0) : 0;
+      row.innerHTML = '<div><strong>' + it.label + ' — $' + it.price + '</strong><p class="fine">' + it.blurb + '</p></div>';
+      const b = document.createElement('button'); b.className = 'gitem';
+      b.textContent = owned ? 'OWNED' : locked ? 'Unlocks after Tale ' + it.unlock : 'Buy' + (count ? ' (' + count + ' carried)' : '');
+      b.disabled = owned || locked || S.money < it.price;
+      b.onclick = () => { if (S.money < it.price) return; S.money -= it.price; if (it.kind === 'tool') S.tools[it.id] = true; else S.stock[it.id] = (S.stock[it.id] || 0) + 1; save(); hud(); renderShop(); };
+      row.appendChild(b); tb.appendChild(row); }
+    $('shop-loadout').textContent = 'Loadout — tools: ' + (Object.keys(S.tools).filter(k => S.tools[k]).join(', ') || 'bare hands') + ' · carried: battery ×' + (S.stock.battery || 0) + ', coffee ×' + (S.stock.coffee || 0) + ', sedative ×' + (S.stock.sedative || 0);
+    show('screen-shop'); }
   function sceneSay(who, text) { $('scene-who').textContent = who; $('scene-text').textContent = text; }
   function renderTargets() { const box = $('scene-targets'); box.innerHTML = '';
     for (const t of window.BOA_ROOM.BOA_TARGETS) { const b = document.createElement('button'); b.className = 'target' + (roomTarget === t.id ? ' sel' : '');
@@ -482,13 +726,23 @@ if (typeof document !== 'undefined') {
     if (window.TWK_AUDIO) window.TWK_AUDIO.rustle(); }
   function doAction(target, action) { const res = room.act(target, action);
     sceneSay(res.who, res.text);
+    if (game && !game.state.over) { const ev = [];
+      if (target === 'bigmama' && action === 'examine' && !sawFace) { sawFace = true; ev.push(...game.onRoomEvent('face-reveal').events); }
+      if (target === 'lamp' && action === 'skin') ev.push(...game.onRoomEvent('touch-kill').events);
+      if (target === 'boa' && action === 'flinch') ev.push(...game.onRoomEvent('flinch').events);
+      if (target === 'boa' && action === 'hold-steady') ev.push(...game.onRoomEvent('hold-steady').events);
+      if (res.events.includes('replay-start')) setTimeout(() => { if (game && !game.state.over) afterGame(game.onRoomEvent('replay-strike').events); }, 3800);
+      if (res.truths > lastTruths) { for (let i = lastTruths; i < res.truths; i++) ev.push(...game.onRoomEvent('truth').events); lastTruths = res.truths; }
+      afterGame(ev); }
     if (window.TWK_AUDIO) { if (res.events.includes('sound-crunch-soft')) { window.TWK_AUDIO.crunch(0.5); window.TWK_AUDIO.spurt(); }
       if (res.cerebral >= 2) window.TWK_AUDIO.heartbeat(0.3); if (res.events.includes('boa-advance')) window.TWK_AUDIO.rustle(); }
     if (window.TWK_BOA3D) window.TWK_BOA3D.apply({ events: res.events, state: res.state, walkTo: target });
-    $('scene-truths').textContent = 'Truths earned: ' + res.truths + ' of 3' + (res.climax ? ' — the room is done with you. Decide below.' : ' — work the room. The choice comes when the room is done with you.');
-    if (res.climax) $('scene-climax').hidden = false;
+    $('scene-truths').textContent = 'Truths earned: ' + res.truths + ' of 3 · Clean: ' + (game ? game.state.clean : 0) + '%' + ((res.climax && game && game.climaxReady()) ? ' — documented AND cleaned. The room is done with you. Decide below.' : ' — the choice comes when the room is documented AND cleaned to 100%.');
+    if (res.climax && game && game.climaxReady()) $('scene-climax').hidden = false;
     renderActions(); }
   function startScene() { S.phase = 'tale'; hud(); room = window.BOA_ROOM.createBoaRoom(); roomTarget = null; sceneFinishText = '';
+    game = window.TWK_GAME ? window.TWK_GAME.createHouseGame(1, { tools: S.tools, baselineAttention: Math.min(40, keptWeight(S.kept.length)) }) : null;
+    lastTruths = 0; sawFace = false; renderGame();
     $('scene-climax').hidden = true; $('scene-truths').textContent = 'Truths earned: 0 of 3 — work the room. The choice comes when the room is done with you.';
     sceneSay('The Room — Prospect Ave & 31st St', 'The flashlight finds her face first. Half of it. Then the coil in her chair, then the animal wearing it, then the rest of the room she fed a block from. Animal control has not come yet. Nobody is coming but you. Work the room, Chestnut. Everyone in it is waiting on something specific.');
     renderTargets(); renderActions(); show('screen-scene');
@@ -502,11 +756,23 @@ if (typeof document !== 'undefined') {
     const fin = room.finish(b.dataset.schoice); sceneFinishText = fin.text;
     if (window.TWK_AUDIO) window.TWK_AUDIO.crunch(0.35);
     if (window.TWK_BOA3D) window.TWK_BOA3D.stop(); if (window.TWK_AUDIO) window.TWK_AUDIO.toneStop();
+    if (game && !game.state.over) { const c = b.dataset.schoice; const e = EPISODES[0];
+      if (c === 'keep') { S.kept.push(e.item); S.haunt = Math.min(100, S.haunt + 8); }
+      if (c === 'destroy') S.haunt = Math.min(100, S.haunt + 2);
+      sceneFinishText = fin.text + ' ' + e[c];
+      const r = game.decide(); S.money += r.pay; S.score += r.score; S.idx++; save(); showResults(r, null); return; }
     choose(b.dataset.schoice); });
+  $('btn-doorway').onclick = () => { if (game && !game.state.over) { const r = game.doorway(); sceneSay('The Doorway', 'He steps to the door and breathes like a man, not a worker. Behind him the room settles its coil. Nerve back. Attention down. The job is still there when he turns around — that is the cruelty and the mercy of doorways.'); afterGame(r.events); } };
+  $('btn-leave').onclick = () => { if (game && !game.state.over) endHouseEarly('left'); };
+  $('btn-flee').onclick = () => { if (game && !game.state.over) { game.flee(); endHouseEarly('fled'); } };
+  $('btn-results-shop').onclick = () => renderShop();
+  $('btn-results-next').onclick = () => { if (S.idx >= EPISODES.length) finale(); else tale(S.idx); };
+  $('btn-shop-next').onclick = () => { if (S.idx >= EPISODES.length) finale(); else tale(S.idx); };
   /* ---------- warning gate: the first thing seen, an informed tap ---------- */
   $('btn-warning').onclick = () => { $('screen-warning').hidden = true; $('app').hidden = false;
     if (window.TWK_AUDIO) window.TWK_AUDIO.unlock(); window.scrollTo(0,0); };
   function hud(){ $('progress').textContent = 'Tale ' + Math.min(S.idx + (S.phase==='tale'?1:0), 13) + ' of 13'; $('haunt-label').textContent = 'Haunting: ' + S.haunt + '%';
+    const ml = $('money-label'); if (ml) ml.textContent = 'Fees banked: $' + S.money + ' · Score: ' + S.score;
     $('haunt-fill').style.width = S.haunt + '%';
     $('bag-items').innerHTML = S.kept.length ? S.kept.map(k => '<span>' + k + '</span>').join('') : '<em>Empty. For now.</em>'; }
   function tale(i){ if (i === 0 && window.BOA_ROOM) { startScene(); return; } const e = EPISODES[i]; S.phase = 'tale'; hud();
@@ -520,7 +786,7 @@ if (typeof document !== 'undefined') {
     $('tale-body').innerHTML = '<p>' + FINALE.body + '</p><p>In your bag, brought home across two cities: <strong>' + names + '</strong>. Haunting: ' + S.haunt + '%.</p>';
     $('thing-text').textContent = 'Your own house. Your own table. Everything you kept, waiting in the warm.';
     $('chestnut-line').textContent = "Chestnut: “A man is the sum of what he couldn't leave behind.”"; show('screen-tale'); }
-  function choose(c){ if (S.phase === 'finale') { const e = endingFor(S.kept.length, c); S.done = true; save();
+  function choose(c){ if (S.phase === 'finale') { const e = endingFor(S.kept.length, c, { fled: S.fled, score: S.score }); S.done = true; save();
       $('end-title').textContent = e.title; $('end-body').innerHTML = '<p>' + e.body + '</p>';
       $('end-stats').textContent = 'Kept: ' + S.kept.length + ' of 12 · Haunting: ' + S.haunt + '% · Ending: ' + e.id; show('screen-end'); return; }
     const e = EPISODES[S.idx];
@@ -532,12 +798,12 @@ if (typeof document !== 'undefined') {
     S.idx++; save(); hud(); show('screen-outcome'); }
   document.querySelectorAll('#choices button').forEach(b => b.onclick = () => choose(b.dataset.choice));
   $('btn-next').onclick = () => { if (S.idx >= EPISODES.length) finale(); else tale(S.idx); };
-  $('btn-start').onclick = () => { S = { idx:0, kept:[], haunt:0, done:false }; save(); tale(0); };
+  $('btn-start').onclick = () => { S = { idx:0, kept:[], haunt:0, done:false, money:50, score:0, fled:0, tools:{}, stock:{ battery:0, coffee:0, sedative:0 } }; save(); tale(0); };
   $('btn-resume').onclick = () => { if (S.done) { $('btn-again').click(); } else if (S.idx >= EPISODES.length) finale(); else tale(S.idx || 0); };
   $('btn-reset').onclick = () => { S = { idx:0, kept:[], haunt:0, done:false }; save(); tale(0); };
-  $('btn-again').onclick = () => { try { localStorage.removeItem('twk-save'); } catch(e){} S = { idx:0, kept:[], haunt:0, done:false }; tale(0); };
+  $('btn-again').onclick = () => { try { localStorage.removeItem('twk-save'); } catch(e){} S = { idx:0, kept:[], haunt:0, done:false, money:50, score:0, fled:0, tools:{}, stock:{ battery:0, coffee:0, sedative:0 } }; tale(0); };
   hud();
-  /* ---------- headless autotest hook (?autotest=1 full play / ?autotest=scene stops in the room) ---------- */
+  /* ---------- headless autotest hook (?autotest=1 plays Tale 1 AS A GAME to results+shop; ?autotest=flee breaks and runs) ---------- */
   if (new URLSearchParams(location.search).has('autotest')) {
     const mode = new URLSearchParams(location.search).get('autotest');
     const log = document.createElement('div'); log.id = 'autotest-log'; document.body.appendChild(log);
@@ -545,15 +811,25 @@ if (typeof document !== 'undefined') {
     step('warning', () => { if ($('screen-warning').hidden) throw Error('warning not first'); $('btn-warning').click(); if ($('screen-intro').hidden) throw Error('intro not shown'); }, 300);
     step('start', () => $('btn-start').click(), 700);
     step('scene', () => { if ($('screen-scene').hidden) throw Error('scene not shown'); if (!document.querySelectorAll('#scene-targets button').length) throw Error('no targets'); }, 1100);
-    if (mode !== 'scene') {
+    if (mode === 'flee') {
+      step('game-hud', () => { if ($('game-panel').hidden) throw Error('no game panel'); if (!document.querySelectorAll('#game-objectives li').length) throw Error('no objectives'); if (!document.querySelectorAll('#game-tasks button').length) throw Error('no tasks'); }, 1400);
+      step('work', () => { const b = document.querySelector('[data-task="pool"]'); b.click(); b.click(); if ($('meter-clean').style.width === '0%') throw Error('clean meter did not move'); }, 1800);
+      step('nerve-hit', () => doAction('bigmama', 'examine'), 2200);
+      step('flee', () => $('btn-flee').click(), 2600);
+      step('results', () => { if ($('screen-results').hidden) throw Error('no results'); if ($('results-grade').textContent !== 'Fled') throw Error('grade not Fled: ' + $('results-grade').textContent); log.textContent += '|AUTOTEST-DONE'; document.title = 'AUTOTEST-DONE'; }, 3100);
+    } else if (mode !== 'scene') {
       step('ledger', () => doAction('ledger', 'read-last'), 1500);
       step('night', () => doAction('bigmama', 'ask-night'), 1900);
       step('steady', () => doAction('boa', 'hold-steady'), 2300);
-      step('climax-ready', () => { if ($('scene-climax').hidden) throw Error('climax locked'); }, 2700);
-      step('keep', () => document.querySelector('#scene-climax button[data-schoice="keep"]').click(), 3100);
-      step('outcome', () => { if ($('screen-outcome').hidden) throw Error('no outcome'); if (!/Shed Skin/.test($('bag-items').textContent)) throw Error('bag missing skin'); }, 3500);
-      step('next', () => $('btn-next').click(), 3900);
-      step('tale2', () => { if ($('screen-tale').hidden || !/Eight Legs/.test($('tale-title').textContent)) throw Error('tale 2 not reached intact'); log.textContent += '|AUTOTEST-DONE'; document.title = 'AUTOTEST-DONE'; }, 4300);
+      step('game-hud', () => { if (!document.querySelectorAll('#game-objectives li').length) throw Error('no objectives'); if (!document.querySelectorAll('#game-tasks button').length) throw Error('no tasks'); }, 2600);
+      step('clean', () => { for (const id of ['pool','chair','walls','floor','remains']) { const b = document.querySelector('[data-task="' + id + '"]'); let g = 0; while (!b.classList.contains('done') && g++ < 30) b.click(); } if ($('meter-clean').style.width !== '100%') throw Error('clean not 100%: ' + $('meter-clean').style.width); }, 3000);
+      step('climax-ready', () => { if ($('scene-climax').hidden) throw Error('climax locked'); }, 3400);
+      step('keep', () => document.querySelector('#scene-climax button[data-schoice="keep"]').click(), 3800);
+      step('results', () => { if ($('screen-results').hidden) throw Error('no results'); const g = $('results-grade').textContent; if (!/^[SABCD]$/.test(g)) throw Error('no grade: ' + g); if (!/Shed Skin/.test($('bag-items').textContent)) throw Error('bag missing skin'); if (!/fee paid: \$/.test($('results-body').textContent)) throw Error('no pay line'); }, 4300);
+      step('shop', () => { $('btn-results-shop').click(); if ($('screen-shop').hidden) throw Error('no shop'); if (!document.querySelectorAll('.shop-row').length) throw Error('no shop rows'); }, 4800);
+      step('buy', () => { const rows = [...document.querySelectorAll('.shop-row')]; const r = rows.find(x => /Battery Pack/.test(x.textContent)); const b = r.querySelector('button'); if (!b.disabled) b.click(); }, 5300);
+      step('next', () => $('btn-shop-next').click(), 5800);
+      step('tale2', () => { if ($('screen-tale').hidden || !/Eight Legs/.test($('tale-title').textContent)) throw Error('tale 2 not reached intact'); log.textContent += '|AUTOTEST-DONE'; document.title = 'AUTOTEST-DONE'; }, 6300);
     } else { step('scene-shot', () => { log.textContent += '|AUTOTEST-SCENE'; document.title = 'AUTOTEST-SCENE'; }, 3200); }
   }
 }

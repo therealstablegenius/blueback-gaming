@@ -1,0 +1,72 @@
+{
+  "version": 47,
+  "baselineCommit": "0396f01937de7296e8692d35bdbef64f9ccfb0ba",
+  "city": "cpt",
+  "identified": 224,
+  "newIdentities": 0,
+  "newlyMapped": 22,
+  "additionalGeometryNames": 22,
+  "sourceWays": 22,
+  "heldWays": {
+    "8056626": "restricted user access or direction",
+    "24523960": "Municipal Vos segment ends near the Strand Street junction; the remainder of the OSM way lacks a matching municipal Vos centerline"
+  },
+  "playableBboxWgs84": [
+    18.409,
+    -33.93,
+    18.431,
+    -33.905
+  ],
+  "cityProfile": "axiom0-casino/floor/werewolf-tour.js",
+  "cityProfileSha256": "b731771523f410a067d4bdebc2598c8b7c62d82395c3011904bc579272e88720",
+  "centerlinePackSha256": "a78307a2626356517bc765a31d22795167f216af513dff00cd72ec482115d73f",
+  "baselineCheckpoints": {
+    "total": 570,
+    "exact": 0,
+    "blocked": 104,
+    "roundtripFailures": 0
+  },
+  "layouts": {
+    "desktop": {
+      "sourceCheckpoints": {
+        "total": 570,
+        "exact": 570,
+        "blocked": 0,
+        "roundtripFailures": 0
+      },
+      "nearestCrossStreetLabels": [
+        "CHIAPPINI STREET",
+        "WATERKANT STREET"
+      ],
+      "movement": {
+        "name": "LOADER STREET",
+        "walked": 15.226024331670724,
+        "walkStreet": "LOADER STREET",
+        "driven": 6.803384222072262,
+        "driveStreet": "LOADER STREET"
+      },
+      "isolatedContinuationFilterPassed": true
+    },
+    "touch": {
+      "sourceCheckpoints": {
+        "total": 570,
+        "exact": 570,
+        "blocked": 0,
+        "roundtripFailures": 0
+      },
+      "nearestCrossStreetLabels": [
+        "CHIAPPINI STREET",
+        "WATERKANT STREET"
+      ],
+      "movement": {
+        "name": "LOADER STREET",
+        "walked": 15.226024331670724,
+        "walkStreet": "LOADER STREET",
+        "driven": 6.803384222072262,
+        "driveStreet": "LOADER STREET"
+      },
+      "isolatedContinuationFilterPassed": true
+    }
+  },
+  "scope": "Offline source and HUD checkpoints, forward walking and driving, and nearest intersection labels. Full route continuity, grade, lane placement and modeled widths beyond the checked source legs remain unverified."
+}

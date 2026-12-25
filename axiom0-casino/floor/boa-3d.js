@@ -215,7 +215,14 @@ function build(canvas, onTap) {
     /* cerebral: her last minutes, replayed in real time in his head */
     if (S.replay > 0) { S.replay = Math.max(0, S.replay - dt); const k = 1 - S.replay / 9; // 9-second replay
       S.ghost.visible = true; S.ghostM.opacity = Math.sin(Math.min(1, k) * Math.PI) * 0.55;
-      S.ghost.position.z = -2.2 + Math.sin(Math.min(1, k * 1.15) * Math.PI) * 0.55;
+      /* she does not go gentle: closet -> backs away -> fights for the door -> the strike -> the chair.
+         Waypoints of a woman trying to live; the boa's patience is the wall she runs out of road against. */
+      { const gp = [[1.7,-2.2],[1.15,-1.85],[0.1,-1.35],[-0.85,-0.85],[-0.95,-0.8],[0.2,-1.0],[1.05,-1.2]];
+        const seg = Math.min(gp.length - 2, Math.floor(k * (gp.length - 1))), fr = k * (gp.length - 1) - seg;
+        S.ghost.position.x = gp[seg][0] + (gp[seg+1][0] - gp[seg][0]) * fr;
+        S.ghost.position.z = gp[seg][1] + (gp[seg+1][1] - gp[seg][1]) * fr;
+        S.ghost.rotation.y = 2.6 - k * 1.5;
+        const fall = Math.max(0, (k - 0.55) / 0.45); S.ghost.position.y = -fall * 0.34; S.ghost.rotation.x = fall * 0.55; }
       if (k > 0.42 && k < 0.5 && !S.struck) { S.struck = true; S.spurt = 1; if (window.TWK_AUDIO) { window.TWK_AUDIO.crunch(1); window.TWK_AUDIO.spurt(); } }
       if (k >= 0.5 && S.struck && !S.crunched2) { S.crunched2 = true; if (window.TWK_AUDIO) window.TWK_AUDIO.crunch(0.8); }
       if (S.replay === 0) { S.ghost.visible = false; S.struck = false; S.crunched2 = false; }

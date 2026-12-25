@@ -1,0 +1,245 @@
+{
+  "source": "https://gis-tfl.opendata.arcgis.com/datasets/TfL::transport-for-london-road-network-tlrn-1/explore",
+  "layer": "https://services1.arcgis.com/YswvgzOodUvqkoCN/arcgis/rest/services/Transport_for_London_Road_Network__TLRN_/FeatureServer/19",
+  "datasetId": "6a758705f48c4b6c95af28c5a828109e",
+  "license": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+  "attribution": "Transport for London",
+  "layerLastEdit": "2026-12-23T17:11:17.667000+00:00",
+  "retrieved": "2026-12-25",
+  "boundsWgs84": [
+    -0.1295,
+    51.499,
+    -0.073,
+    51.514
+  ],
+  "featuresRetrieved": 845,
+  "method": "At each quarter, midpoint and three-quarter point on each retained OSM leg, measure horizontal distance to the nearest TfL segment with the same name. A 12 m comparison radius allows ordinary carriageway and generalization differences. The red-route dataset has partial coverage. Bridge decks, lanes, access and alignment outside the sampled surface legs remain outside this comparison.",
+  "counts": {
+    "BYWARD STREET": {
+      "checkpoints": 15,
+      "sameNameWithin12M": 15,
+      "medianM": 0.892,
+      "maxM": 2.529,
+      "matchedOsmWayCounts": {
+        "1594929595": 15
+      },
+      "tflFeatures": [
+        {
+          "objectId": 3246071,
+          "toid": "5000005308743198"
+        },
+        {
+          "objectId": 3257563,
+          "toid": "5000005308735201"
+        },
+        {
+          "objectId": 3262857,
+          "toid": "5000005308748976"
+        }
+      ]
+    },
+    "DUKE STREET HILL": {
+      "checkpoints": 12,
+      "sameNameWithin12M": 12,
+      "medianM": 1.485,
+      "maxM": 1.606,
+      "matchedOsmWayCounts": {
+        "902848238": 6,
+        "902848239": 6
+      },
+      "tflFeatures": [
+        {
+          "objectId": 3256373,
+          "toid": "4000000030147439"
+        },
+        {
+          "objectId": 3259774,
+          "toid": "5000005308824655"
+        }
+      ]
+    },
+    "GREAT DOVER STREET": {
+      "checkpoints": 24,
+      "sameNameWithin12M": 24,
+      "medianM": 1.831,
+      "maxM": 2.659,
+      "matchedOsmWayCounts": {
+        "539534590": 24
+      },
+      "tflFeatures": [
+        {
+          "objectId": 3246098,
+          "toid": "5000005309351633"
+        },
+        {
+          "objectId": 3248051,
+          "toid": "4000000030418484"
+        },
+        {
+          "objectId": 3250245,
+          "toid": "5000005309346784"
+        },
+        {
+          "objectId": 3251102,
+          "toid": "5000005130869451"
+        },
+        {
+          "objectId": 3251796,
+          "toid": "4000000031199609"
+        },
+        {
+          "objectId": 3254995,
+          "toid": "4000000030475299"
+        }
+      ]
+    },
+    "LAMBETH PALACE ROAD": {
+      "checkpoints": 21,
+      "sameNameWithin12M": 21,
+      "medianM": 1.739,
+      "maxM": 3.99,
+      "matchedOsmWayCounts": {
+        "507998511": 9,
+        "557185007": 3,
+        "632679935": 3,
+        "632679945": 6
+      },
+      "tflFeatures": [
+        {
+          "objectId": 3243744,
+          "toid": "5000005261651671"
+        },
+        {
+          "objectId": 3246097,
+          "toid": "5000005309351631"
+        },
+        {
+          "objectId": 3246489,
+          "toid": "5000005309363922"
+        },
+        {
+          "objectId": 3247564,
+          "toid": "4000000030343031"
+        },
+        {
+          "objectId": 3250173,
+          "toid": "5000005309419308"
+        },
+        {
+          "objectId": 3253474,
+          "toid": "5000005240446995"
+        },
+        {
+          "objectId": 3256776,
+          "toid": "5000005240447044"
+        }
+      ]
+    },
+    "MARSHALSEA ROAD": {
+      "checkpoints": 27,
+      "sameNameWithin12M": 0,
+      "medianM": 251.324,
+      "maxM": 268.417,
+      "matchedOsmWayCounts": {},
+      "tflFeatures": []
+    },
+    "STAMFORD STREET": {
+      "checkpoints": 93,
+      "sameNameWithin12M": 93,
+      "medianM": 0.433,
+      "maxM": 1.477,
+      "matchedOsmWayCounts": {
+        "196980268": 6,
+        "407604645": 30,
+        "1015370840": 12,
+        "1068268844": 6,
+        "1068268845": 3,
+        "1563554387": 9,
+        "1563554391": 12,
+        "1563554392": 15
+      },
+      "tflFeatures": [
+        {
+          "objectId": 3243509,
+          "toid": "5000005152045928"
+        },
+        {
+          "objectId": 3246166,
+          "toid": "5000005308744902"
+        },
+        {
+          "objectId": 3247861,
+          "toid": "5000005152045907"
+        },
+        {
+          "objectId": 3250319,
+          "toid": "4000000030344382"
+        },
+        {
+          "objectId": 3250944,
+          "toid": "5000005308738744"
+        },
+        {
+          "objectId": 3252046,
+          "toid": "4000000030344380"
+        },
+        {
+          "objectId": 3252303,
+          "toid": "4000000030238319"
+        },
+        {
+          "objectId": 3252309,
+          "toid": "4000000030239260"
+        },
+        {
+          "objectId": 3256420,
+          "toid": "5000005308826470"
+        },
+        {
+          "objectId": 3257346,
+          "toid": "4000000030239262"
+        },
+        {
+          "objectId": 3258994,
+          "toid": "4000000030344385"
+        },
+        {
+          "objectId": 3260831,
+          "toid": "5000005308764108"
+        },
+        {
+          "objectId": 3261132,
+          "toid": "5000005168314997"
+        }
+      ]
+    },
+    "YORK ROAD": {
+      "checkpoints": 27,
+      "sameNameWithin12M": 27,
+      "medianM": 1.522,
+      "maxM": 5.495,
+      "matchedOsmWayCounts": {
+        "507934071": 3,
+        "507934075": 9,
+        "776641654": 3,
+        "1068268850": 3,
+        "1068268851": 3,
+        "1242702162": 6
+      },
+      "tflFeatures": [
+        {
+          "objectId": 3248048,
+          "toid": "4000000030418364"
+        },
+        {
+          "objectId": 3256369,
+          "toid": "4000000030147142"
+        },
+        {
+          "objectId": 3256719,
+          "toid": "5000005309371008"
+        }
+      ]
+    }
+  }
+}

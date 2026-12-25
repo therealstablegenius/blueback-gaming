@@ -1,7 +1,14 @@
 // Public agency directories, not account integrations. Checked against official publisher pages 2026-12-24.
 export const CHECKED = '2026-12-24';
 export const RESOURCES = Object.freeze([
+  ["City / regional", "Seven Oaks Park tennis courts", "Public recreation facility information and published Jackson Avenue address; confirm access", "https://kcparks.org/places/seven-oaks-park-tennis-courts/"],
+  ["City / regional", "MARC interactive data tools", "Regional maps and aggregate community, housing and transportation information", "https://marc.org/data-maps/data-tools-and-interactive-maps"],
+  ["City / regional", "MARC Population Explorer", "Regional demographic, household, economic and health aggregate maps; consult data vintage", "https://data.marc.org/populationexplorer/"],
+  ["City / regional", "RecycleSpot · MARC", "Regional recycling, reuse and disposal directory", "https://recyclespot.org/"],
+  ["City / regional", "MARC household hazardous waste", "Regional hazardous-waste collection information and participating communities", "https://marc.org/environment/recycling-and-solid-waste/household-hazardous-waste"],
   ["City / regional", "KC Water quality reports", "Annual drinking-water reports and monitoring summaries", "https://www.kcwater.us/about-us/reports/"],
+  ["City / regional", "KC Water wastewater", "Public overview of sewer collection and treatment services", "https://www.kcwater.us/about-us/wastewater/"],
+  ["City / regional", "KC Water stormwater", "City stormwater management, drainage and floodplain resources", "https://www.kcwater.us/about-us/stormwater/"],
   ["City / regional", "MARC Emergency Preparedness", "Regional household preparedness resources and emergency planning information", "https://marc.org/safety-security/emergency-services-and-homeland-security/emergency-preparedness"],
   ["City / regional", "MARC Regional Hazard Mitigation Plan", "Regional hazard planning for five Missouri counties; use current alerts for emergencies", "https://marc.org/safety-security/emergency-services-plans/hazard-mitigation-plan"],
   ["City / regional", "MARC 2026 Regional Trails and Bikeways Map", "Greater Kansas City trail and bikeway map and publisher download options", "https://marc.org/regional-trails-bikeways-map"],

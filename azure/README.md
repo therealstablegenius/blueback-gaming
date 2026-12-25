@@ -80,3 +80,22 @@ music, it streams silence.** Upload only recordings you have the rights to strea
 `npm install && npm run test:azure` (Node 24) covers every game file and short
 link, two-player sessions in Truth Ave, the Oracle world and the arena, refused
 cross-site sockets, and records surviving a restart.
+
+## Voice storage only (no server)
+
+The reserve's voice recordings can live in Azure without anything above. In
+[Azure Cloud Shell](https://portal.azure.com/?feature.azureconsole.shell=bash#cloudshell), signed in to the account you want billed, paste:
+
+```bash
+git clone --depth 1 --filter=blob:none --sparse https://github.com/therealstablegenius/blueback-gaming blueback-voices
+git -C blueback-voices sparse-checkout set azure
+bash blueback-voices/azure/voices.sh
+```
+
+It asks you to type `yes`, then creates one storage account in the `blueback-voices` resource group, sets $10 budget alerts and connects
+GitHub. **Alerts don't stop charges.** Delete that resource group to stop them; that also deletes the recordings in it.
+
+- `reserve` (private): every reserve recording. `.github/workflows/reserve-voices.yml` fills it on each push that changes `reserve/`, and
+  records any line that has no recording yet.
+- `voices` (each file readable by its address): for released episodes. Nothing uses it yet.
+- Its settings are called `VOICE_...`, not `AZURE_...`, so this never starts the server deploy.

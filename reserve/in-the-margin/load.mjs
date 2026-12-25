@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs';
 import {BUILT, read, wire} from './wire.mjs';
 export {BUILT};
 /** Voices that belong to one page of the Ledger: never anybody real. */
-const CAST = {LAMPLIGHTER: {voice: 'am_puck', speed: 0.9, fire: 1.2}, COLLECTOR: {voice: 'bm_fable', speed: 0.86, fire: 1.3}};
+const CAST = {LAMPLIGHTER: {voice: 'am_puck', speed: 0.9, fire: 1.2}, COLLECTOR: {voice: 'bm_fable', speed: 0.86, fire: 1.3}, SURVEYOR: {voice: 'bm_daniel', speed: 0.92, fire: 1.2}, CHAINMAN: {voice: 'am_echo', speed: 0.84, fire: 1.15}};
 export const ROOT = new URL('../../', import.meta.url), text = (f) => readFileSync(new URL(f, ROOT), 'utf8'), two = (n) => String(n).padStart(2, '0'), live = read(ROOT), after = BUILT.reduce(wire, live);
 export const MODS = Object.fromEntries(await Promise.all(BUILT.map(async (n) => [n, await import(new URL(`./margin-exp-${two(n)}.js`, import.meta.url))])));
 /** { expedition: { file name: { text, voice, speed, fire } } }, named the way margin-side.js looks them up. */

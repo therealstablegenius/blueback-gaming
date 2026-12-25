@@ -1,0 +1,79 @@
+{
+  "version": 48,
+  "baselineCommit": "5824dcdb0f557903da522ba77ea01505d98b5a2c",
+  "city": "ldn",
+  "identified": 976,
+  "newIdentities": 0,
+  "newlyMapped": 0,
+  "additionalGeometryNames": 9,
+  "sourceWays": 38,
+  "heldWays": {
+    "1065083433": "restricted user access or direction",
+    "539534606": "manual source review",
+    "1065083434": "restricted user access or direction",
+    "1065083435": "restricted user access or direction",
+    "1065083436": "restricted user access or direction",
+    "1554689569": "restricted user access or direction",
+    "539536396": "manual source review",
+    "539536397": "manual source review",
+    "1164020778": "manual source review"
+  },
+  "playableBboxWgs84": [
+    -0.1295,
+    51.499,
+    -0.073,
+    51.514
+  ],
+  "cityProfile": "axiom0-casino/floor/truth-ave-city.js",
+  "cityProfileSha256": "dc620dcddd812649e3b809a2dd1a2b8165c7005e6c003ea6a1fa0ad223053fa6",
+  "centerlinePackSha256": "b0943a97617a1c13804c7c6e28ec3e548503a044e9950c84bf1103f31572acbd",
+  "baselineCheckpoints": {
+    "total": 425,
+    "exact": 133,
+    "blocked": 36,
+    "roundtripFailures": 0
+  },
+  "layouts": {
+    "desktop": {
+      "sourceCheckpoints": {
+        "total": 425,
+        "exact": 425,
+        "blocked": 0,
+        "roundtripFailures": 0
+      },
+      "nearestCrossStreetLabels": [
+        "OLD PALACE YARD",
+        "ST. MARGARET STREET"
+      ],
+      "movement": {
+        "name": "LEADENHALL STREET",
+        "walked": 15.226024331647864,
+        "walkStreet": "LEADENHALL STREET",
+        "driven": 6.793232044260332,
+        "driveStreet": "LEADENHALL STREET"
+      },
+      "isolatedContinuationFilterPassed": true
+    },
+    "touch": {
+      "sourceCheckpoints": {
+        "total": 425,
+        "exact": 425,
+        "blocked": 0,
+        "roundtripFailures": 0
+      },
+      "nearestCrossStreetLabels": [
+        "OLD PALACE YARD",
+        "ST. MARGARET STREET"
+      ],
+      "movement": {
+        "name": "LEADENHALL STREET",
+        "walked": 15.226024331647864,
+        "walkStreet": "LEADENHALL STREET",
+        "driven": 6.793232044260332,
+        "driveStreet": "LEADENHALL STREET"
+      },
+      "isolatedContinuationFilterPassed": true
+    }
+  },
+  "scope": "Offline source and HUD checkpoints, forward walking and driving, and nearest intersection labels. Full route continuity, grade, lane placement and modeled widths beyond the checked source legs remain unverified."
+}

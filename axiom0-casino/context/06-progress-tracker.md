@@ -788,3 +788,23 @@ Passed 59 root tests, 22 mock adapter checks, 51 nested tests, 106 release tests
 - KC captures 48 more exact source-to-decoder matches and two local movement checks. The reconciled count is 9,581 with 419 to reach 10,000. Existing playable bounds remain in use.
 - KC Civic adds one KC Water publisher link and the Concourse Park approximate District 3 map stop. Current totals are 138 links and 34 stops. The 2016 park layer is used only as a geometry cross-check.
 - Sequential gates passed 371 repository tests, 22 mock-only Peer Pay checks, 206 release tests, five SaaS tests, the casino build and the browser audio gate. Nested core passed 51 tests and the sandbox demo rejected the altered result. Civic desktop and touch previews passed. Audio evidence is a browser signal check.
+
+## 2026-12-25 — street atlas v47
+- Extend surface coverage by Waterloo and the Thames in London. Add source-backed Cape Town centerlines in the existing offline area. Keep the grade-separated Blackfriars underpass and restricted ways held.
+- Sample 48 more KC metro road references. Preserve the published identity count and earlier source evidence. See docs/street-atlas for playable bounds and checkpoints.
+- Civic v22 adds the official MARC household hazardous waste reference and a Vineyard Park map stop at the verified public intersection. The catalog totals 139 links and 35 District 3 stops.
+- Local sequential gates passed 372 repository tests plus 22 mocked Peer Pay checks, 207 release tests, five SaaS tests, a full build, and browser audio. Nested core passed 51 tests and the demo rejected the altered result.
+
+## 2026-12-25 — street atlas v48 (verified London candidate)
+- Add source-backed offline London legs to nine existing street identities and retain conditional access, clearance and grade holds.
+- Add the U.S. coverage ledger and a reproducible road reference pack clipped to part of Lawrence, Kansas. The candidate adds no playable boundaries or identities.
+- Both local layouts matched all 425 retained source checkpoints and WGS84 round trips with zero blocked probes. Old Palace Yard and St. Margaret Street resolved each other as nearest cross streets. Both layouts walked 15.23 m and drove 6.79 m on Leadenhall Street.
+- Sequential gates passed 372 npm tests, 22 mocked Peer Pay checks, 207 release tests, five SaaS tests, the casino build and the browser audio gate. Nested core passed 51 tests, and the sandbox demo refused the tampered result.
+
+## 2026-12-25 — civic map v23 (verified release candidate)
+- Stage one regional publisher link and a Troost Park map stop. Keep the verified existing district and road geometry.
+- Local desktop and touch menus passed, including RecycleSpot search and the Troost Park map stop. Gates passed 373 repository tests, 22 mocked Peer Pay checks, 207 release tests, five SaaS tests, the full build, browser audio and 51 nested tests. The standalone casino recheck matched 93 public hashes and 27 read-only routes; all ten disposable room layouts and the restart recovery passed.
+
+## 2026-12-25 — civic map v25 (verified isolated candidate; production held)
+- Three verified static municipal/regional resource links and one approximate Jackson Avenue public facility address-reference stop. 145 destinations and 37 stops in the candidate. No changes to roads, boundaries, physics, player data or casino systems. See the civic map provenance and release gates.
+- Gates: focused 31/31, root 375/375 + 22 mock adapter, release 207/207, SaaS 5/5, full build, browser audio, nested 51/51 and isolated tamper refusal. Desktop and full touch tests passed on separate runs; transient Chromium target crashes were retried. Main advanced and an Azure workflow was active, so no overlapping civic deployment. Physical device playback and verified road routes are not claimed.

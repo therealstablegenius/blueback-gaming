@@ -1,6 +1,8 @@
 # Kansas City 3D civic map and travel tools
 
-The Dec 25, 2026 v21 includes 138 static resource destinations and 34 district map stops.
+The Dec 25, 2026 v25 includes 145 static resource destinations and 37 district map stops. See the following v25 notes; v24 remains retained below.
+
+The Dec 25, 2026 v24 included 142 static resource destinations and 36 district map stops. It adds dedicated KC Water wastewater and stormwater service pages. Both publisher pages and the linked terms returned HTTP 200 on Dec 25. Blueback links to the pages and imports zero provider records. The publisher assigns no dataset ID or edition to these service pages. Offline menus retain the label and description. [Source review](civic-map/sources/civic-reference-v24.json)
 
 This batch adds a **City services & maps** dialog in the 3D game (or `/kc-3d?tab=civic`), a twelve-stop Third District map tour, and a direct Paraglider control. It preserves the existing city grid, GPS transform, street/terrain geometry, existing history tour and travel simulation. The external agency links are a public reference directory; Blueback is not an agency portal and neither reads account data nor submits requests. Locations are simulated game coordinates, not device geolocation.
 
@@ -254,3 +256,28 @@ All 22 civic unit tests passed. Desktop and 390 × 844 touch Chromium opened the
 KC Water’s public reports page adds one destination to the local directory. Checked the page and terms by bounded GET. The directory links to the agency’s annual water-quality reports. Reports and live data remain on the publisher’s site. [KC Water reports](https://www.kcwater.us/about-us/reports/) · [Publisher terms](https://www.kcwater.us/terms-and-conditions/)
 
 Concourse Park is the 34th District 3 map stop. KC Parks lists 200 Benton Boulevard in Council District 3. The Census address-range match returns a different ZIP. Its coordinate is in the current in-game Council District 3 polygon and 6.38 m from the decoded Benton Boulevard centerline. The historical municipal parks layer puts the coordinate 6.31 m from the park edge and carries a different district code. The point uses the corroborated vicinity and the current Council boundary. Entrance placement, accessibility and road traversal remain unverified. [KC Parks](https://kcparks.org/places/the-concourse/) · [Source IDs, dates, terms and placement](civic-map/sources/civic-reference-v21.json)
+
+## Civic v22 • Dec 25, 2026 CST
+
+The directory adds the official MARC household hazardous waste page for Cass, Clay, Jackson, Platte and Ray counties in Missouri. The catalog stores a link. Participating communities, collection locations and dates remain on the publisher’s site. [MARC resource](https://marc.org/environment/recycling-and-solid-waste/household-hazardous-waste) · [Publisher terms](https://marc.org/privacy-policy-and-terms-use)
+
+Vineyard Park becomes the 35th District 3 map stop. The KC Parks page identifies E. 40th Terrace at Vineyard Drive. Both lines share the same vertex in the existing Kansas City 3D road tile. The point falls inside the current in-game district and about 8.52 m from the historic park footprint. This resolves the earlier Census-address hold with a public intersection. Entrance placement and road traversal remain unverified. [KC Parks](https://kcparks.org/places/vineyard-park/) · [Provenance, district and tile evidence](civic-map/sources/civic-reference-v22.json)
+
+## Dec 25 civic map v23
+
+Add the official regional RecycleSpot directory as one static destination. The publisher lists five Missouri counties and four Kansas counties. A bounded GET returned HTTP 200. The menu downloads no provider records and the publisher retains its own service and reuse terms.
+
+Add an approximate Troost Park map stop at the City Parks page’s published intersection of The Paseo and East 31st Street. The two road centerlines share a vertex in the existing Kansas City 3D tile. The simulated stop falls inside the current game’s District 3 polygon and 15.75 m from the historical City park footprint. The road-only fixture contains public linework. The map stop is a location reference without a surveyed entrance or validated road route. Seven Oaks Park continues to have a public link and no tour stop because its published address did not return a Census range match. [Publisher, terms and location evidence](civic-map/sources/civic-reference-v23.json)
+
+## Dec 25 civic map v25
+
+Three distinct static publisher links were verified with bounded GETs (HTTP 200): Seven Oaks Park tennis courts, MARC interactive data tools and MARC Population Explorer. Publisher terms were checked (HTTP 200). These are linked references, not imported GIS layers, live datasets or service availability guarantees. No public or private provider records are imported.
+
+The new **Seven Oaks tennis courts · approximate Jackson Avenue map stop** is a nearby address-range reference, not a court location. The tennis court page publishes 3747 Jackson Ave, matched once by Census Public_AR_Current (TIGER line 91452904). The point is within the current simplified District 3 polygon and KC3D tile 49/59, 6.39 m from the existing Jackson Avenue game centerline. The 2026 Census Jackson County All Roads archive confirms the same road 6.39 m away (LINEARID 110381512410); source CRS NAD83, comparison in UTM zone 15N. The parent park page publishes a different address, 4300 E 38th St, with no returned Census address-range match. The historical City park footprint (object 352) is 105.42 m from the new point. Thus the generic Seven Oaks Park stop remains held, and no court footprint, entrance, driving route or accessibility claim is made. Only public road linework and the public facility address-range response are stored.
+
+[Source review, coordinates, limitations and checksums](civic-map/sources/civic-reference-v25.json). The nationwide shared [region ledger](street-atlas/us-regions/coverage-v2.json) remains unchanged; this civic batch adds no state road or terrain coverage and does not activate any new game area. The three destinations are accessible in the bundled local directory; the publisher sites require connectivity.
+
+### v25 validation and release hold
+The isolated candidate on `74e4858a22fc4f252660e34ca0bd88d994a559bf` passed focused civic/NASA tests 31/31, root 375/375 plus 22 mock-only Peer Pay tests, release 207/207, SaaS 5/5, full casino build, browser audio diagnostic, nested core 51/51, and sandbox tamper refusal. The full desktop civic smoke passed. Initial extended touch attempts intermittently crashed Chromium at existing stops; a fresh focused touch test passed all three new link searches, all 37 tour labels and the new stop's real disposable local navigation/ground fixture. A separate full touch replay then completed all assertions unchanged. No device audio or real road-route traversal is claimed. Neither the game geometry nor production player data was modified.
+
+Main advanced to `2b95e74e9af675778e5048282b41f88cb57d2337` with independent reserve game content. The Cloudflare release completed and its build was publicly observed, while Azure deployment 51796442753 was still in progress at the release check. Hold the civic candidate on its isolated branch, with no main push or civic activation. Reconcile and repeat the applicable release gates against the latest main only when competing releases are clear.

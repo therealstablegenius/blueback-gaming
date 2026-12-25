@@ -1,0 +1,80 @@
+{
+  "date": "2026-12-25",
+  "status": "reference-only; grades and spawn suitability unverified",
+  "moDOTSourceURL": "https://mapping.modot.org/arcgis/rest/services/BaseMap/RoadsDynamic/MapServer/1",
+  "moDOTSourceSHA256": "1ac1b067ba173f5bc2f4a6e7c9fa5bf304b1b3a326dc7bf0cb6f431dbfaa888e",
+  "method": "Current game normalized marker by full length per direction. Nearest named Census mainline is not a direction or grade match.",
+  "checkpoints": [
+    {
+      "gameMile": 238.25,
+      "modotDistanceBetweenTravelwaySamplesM": 48.95,
+      "directions": {
+        "W": {
+          "censusNearestEitherI70LineOffsetM": 0.93,
+          "linearId": "1105072881516"
+        },
+        "E": {
+          "censusNearestEitherI70LineOffsetM": 2.21,
+          "linearId": "1105072881513"
+        }
+      }
+    },
+    {
+      "gameMile": 238.5,
+      "modotDistanceBetweenTravelwaySamplesM": 76.05,
+      "directions": {
+        "W": {
+          "censusNearestEitherI70LineOffsetM": 1.52,
+          "linearId": "1105072881516"
+        },
+        "E": {
+          "censusNearestEitherI70LineOffsetM": 0.16,
+          "linearId": "1105072881513"
+        }
+      }
+    },
+    {
+      "gameMile": 238.75,
+      "modotDistanceBetweenTravelwaySamplesM": 153.13,
+      "directions": {
+        "W": {
+          "censusNearestEitherI70LineOffsetM": 0.19,
+          "linearId": "1105072881516"
+        },
+        "E": {
+          "censusNearestEitherI70LineOffsetM": 1.42,
+          "linearId": "1105072881513"
+        }
+      }
+    },
+    {
+      "gameMile": 239.0,
+      "modotDistanceBetweenTravelwaySamplesM": 93.81,
+      "directions": {
+        "W": {
+          "censusNearestEitherI70LineOffsetM": 4.47,
+          "linearId": "1105072881516"
+        },
+        "E": {
+          "censusNearestEitherI70LineOffsetM": 2.77,
+          "linearId": "1105072881513"
+        }
+      }
+    },
+    {
+      "gameMile": 239.25,
+      "modotDistanceBetweenTravelwaySamplesM": 82.14,
+      "directions": {
+        "W": {
+          "censusNearestEitherI70LineOffsetM": 2.66,
+          "linearId": "1105072881516"
+        },
+        "E": {
+          "censusNearestEitherI70LineOffsetM": 5.75,
+          "linearId": "1105072881513"
+        }
+      }
+    }
+  ],
+  "interpretation": "Distances are between independently length-normalized samples. They are not a measurement of perpendicular carriageway spacing. Bare-earth terrain gives no bridge-deck or lane elevation."
+}

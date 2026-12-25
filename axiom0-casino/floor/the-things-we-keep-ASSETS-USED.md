@@ -1,5 +1,8 @@
 # ASSETS USED — The Things We Keep
 
+## Gamification revamp (2026-12-25)
+No new assets. The game loop (`game-loop.js`) runs entirely on the existing room, engine, 3D pool, and synthesized-audio layer already inventoried below; the only media change is code-side (the replay ghost's path in `boa-3d.js` now walks Big Mama's avoidance — closet, broom, door, chair — per Howard's avoidance rule, recorded in DESIGN.md).
+
 ## Stage 1 additions (Tale 1 as a 3D room scene, 2026-12-25)
 - **Repo 3D pool, now in scope by Howard's direction** ("Use all repo assets";
   "Explicit deep character play and sick cerebral imaging in 3d simulation"):
