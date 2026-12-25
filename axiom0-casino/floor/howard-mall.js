@@ -81,7 +81,15 @@ for (let i = 0; i < M.PER_SIDE; i++) for (const s of [-1, 1]) {
   // Recessed lamp housings overhead, with the existing story-driven luminaire color.
   fixture.push([s*11,3.73,z,.66,.10,3.6]);
   if(i%2===0 && s===1) fixture.push([0,8.96,z,5.8,.13,.62],[0,9.06,z-8,16.9,.22,.22]);
-  G.push([x, 6.1, z, 0.3, 3.4, 8], [x - s * 1.1, 4.25, z, 2.4, 0.3, 8]); if (i % 2 === 0) { B.push([s * 5.8, 4.98, z, 0.05, 0.05, 16]); for (let q = -3; q < 4; q++) B.push([s * 5.8, 4.7, z + q * 2, 0.04, 0.6, 0.04]); L.push([0, 8.9, z, 5.5, 0.06, 0.4]); }
+  G.push([x, 6.1, z, 0.3, 3.4, 8], [x - s * 1.1, 4.25, z, 2.4, 0.3, 8]);
+  // Original opaque stone balustrade on the existing mezzanine slab.
+  // Its inner edge is x=+/-5.85 m and walking surface is y=4.40 m.
+  // One panel and brass cap per 8 m bay, contiguous from z=0 to -LENGTH.
+  // Solid infill avoids glass sorting and subpixel balusters on both tiers.
+  const guardX = s * 5.92;
+  G.push([guardX, 4.915, z, 0.14, 1.03, M.PITCH]);
+  B.push([guardX, 5.465, z, 0.18, 0.07, M.PITCH]);
+  if (i % 2 === 0) L.push([0, 8.9, z, 5.5, 0.06, 0.4]);
 }
 // Partition static instances by longitudinal cells. Original instance order is retained
 // in the stock index, so all 400 store palettes and elevator transitions are unchanged.

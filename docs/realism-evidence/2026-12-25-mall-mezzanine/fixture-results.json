@@ -1,0 +1,82 @@
+[
+  {
+    "revision": "parent",
+    "profile": "desktop",
+    "calls": 9,
+    "triangles": 1288,
+    "camera": {
+      "position": [
+        0,
+        1.7,
+        -8
+      ],
+      "rotation": [
+        0.3,
+        -0.48,
+        0,
+        "YXZ"
+      ],
+      "fov": 68
+    }
+  },
+  {
+    "revision": "parent",
+    "profile": "touch",
+    "calls": 9,
+    "triangles": 1072,
+    "camera": {
+      "position": [
+        0,
+        1.7,
+        -8
+      ],
+      "rotation": [
+        0.3,
+        -0.48,
+        0,
+        "YXZ"
+      ],
+      "fov": 80
+    }
+  },
+  {
+    "revision": "candidate",
+    "profile": "desktop",
+    "calls": 9,
+    "triangles": 1096,
+    "camera": {
+      "position": [
+        0,
+        1.7,
+        -8
+      ],
+      "rotation": [
+        0.3,
+        -0.48,
+        0,
+        "YXZ"
+      ],
+      "fov": 68
+    }
+  },
+  {
+    "revision": "candidate",
+    "profile": "touch",
+    "calls": 9,
+    "triangles": 880,
+    "camera": {
+      "position": [
+        0,
+        1.7,
+        -8
+      ],
+      "rotation": [
+        0.3,
+        -0.48,
+        0,
+        "YXZ"
+      ],
+      "fov": 80
+    }
+  }
+]

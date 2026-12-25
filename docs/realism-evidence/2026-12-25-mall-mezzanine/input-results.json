@@ -1,0 +1,66 @@
+[
+  {
+    "revision": "parent",
+    "profile": "desktop",
+    "movement": [
+      2.5,
+      1.2400000000000002
+    ],
+    "level": 1,
+    "receiptPanel": "0 of 9",
+    "render": {
+      "renderHeld": true,
+      "frameClock": 0.35
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "revision": "parent",
+    "profile": "touch",
+    "movement": [
+      2.5,
+      1.2400000000000002
+    ],
+    "level": 1,
+    "receiptPanel": "0 of 9",
+    "render": {
+      "renderHeld": true,
+      "frameClock": 0.35
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "revision": "candidate",
+    "profile": "desktop",
+    "movement": [
+      2.5,
+      1.2400000000000002
+    ],
+    "level": 1,
+    "receiptPanel": "0 of 9",
+    "render": {
+      "renderHeld": true,
+      "frameClock": 0.35
+    },
+    "errors": [],
+    "failed": []
+  },
+  {
+    "revision": "candidate",
+    "profile": "touch",
+    "movement": [
+      2.5,
+      1.2400000000000002
+    ],
+    "level": 1,
+    "receiptPanel": "0 of 9",
+    "render": {
+      "renderHeld": true,
+      "frameClock": 0.35
+    },
+    "errors": [],
+    "failed": []
+  }
+]
