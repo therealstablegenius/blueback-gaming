@@ -54,6 +54,14 @@ export function decodeTile(t, toMeters) {
     const street = streets[i], verified = explicit.get(key(name, cls, street.width, a));
     if (verified) { street.sourceName = name; street.name = verified; }
   });
+  // TIGER misspells two adjoining clips of Olathe's South Carriage Road.
+  // OSM 36806866 / 237542795 corroborate the name on both sides of the tile seam.
+  if (t.c === 7 && (t.r === 23 || t.r === 24)) for (const street of streets) {
+    if (street.cls === 3 && street.name === 'S Carraige Rd') {
+      street.sourceName = street.name;
+      street.name = 'S Carriage Rd';
+    }
+  }
   return { c: t.c, r: t.r, missing: t.missing || [], origin: at(GRID.dLon * 5e5, GRID.dLat * 5e5), streets,
     buildings: t.b.map(([h, kind, a]) => ({ h: h / 10, kind, pts: line(a) })),
     addresses: t.a.map(([num, s, x, y, zip]) => ({ num: String(num), street: t.n[s], zip, ...at(x, y) })) };

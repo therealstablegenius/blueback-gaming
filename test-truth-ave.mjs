@@ -2507,3 +2507,39 @@ test('London v44 keeps partial centerline identities tied to reviewed OSM ways',
   if(!w.hold)assert.match(catalog,new RegExp('^'+w.street_key+',.*Bundled OSM public surface centerline','m'));
  }
 });
+
+test('London v45 keeps partial centerline identities tied to reviewed OSM ways',()=>{
+ const review=JSON.parse(readFileSync('docs/street-atlas/sources/london-v45-road-review-2026-12-25.json','utf8'));
+ const integrated=JSON.parse(readFileSync('docs/street-atlas/london-v45-integrated.json','utf8'));
+ const code=readFileSync('axiom0-casino/floor/truth-ave-atlas.js','utf8');
+ const ways=code.split('const londonV45Ways = [\n')[1].split('\n];')[0].trim().split('\n').map(line=>JSON.parse(line.trim().replace(/,$/,'')));
+ const expected=review.ways.filter(w=>!w.hold);
+ assert.equal(review.ways.length,36);
+ assert.equal(expected.length,34);
+ assert.equal(new Set(expected.map(w=>w.street_key)).size,16);
+ assert.deepEqual(ways,integrated.ways);
+ assert.deepEqual(ways,expected.map(w=>[w.source_id,w.street.toUpperCase(),w.geometry,w.width]));
+ assert.match(code,/this\._buildLocalSurfaceStreets\(\[[^\n]+londonV45Ways/);
+ assert.match(code,/const londonWayIds = new Set\([^\n]+londonV45Ways/);
+ assert.match(code,/const londonPartialStreetKeys = new Set\([^\n]+londonV45Ways/);
+ const catalog=readFileSync('docs/street-atlas/ldn.csv','utf8');
+ for(const w of review.ways){
+  assert.equal(ways.filter(r=>r[0]===w.source_id).length,w.hold?0:1);
+  if(!w.hold)assert.match(catalog,new RegExp('^'+w.street_key+',.*Bundled OSM public surface centerline','m'));
+ }
+});
+
+test('Cape Town keeps the source names on both sides of the Sachs and Upper Bloem junction',()=>{
+ const pack=JSON.parse(readFileSync('docs/street-atlas/cpt-v45-integrated.json','utf8'));
+ const osm=JSON.parse(readFileSync('docs/street-atlas/sources/cpt-v22.json','utf8'));
+ const code=readFileSync('axiom0-casino/floor/local-city-streets.js','utf8');
+ const ways=code.split('const capeTownWays = [\n')[1].split('\n];')[0].trim().split('\n').map(line=>JSON.parse(line.trim().replace(/,$/,'')));
+ assert.deepEqual(ways,pack.ways);
+ assert.deepEqual(ways.map(w=>w[1]),['SACHS STREET','UPPER BLOEM STREET']);
+ for(const [id,name,points] of ways){
+  const source=osm.ways.find(w=>Number(w.id)===id);
+  assert.equal(name,source.name.toUpperCase());
+  assert.deepEqual(points,source.parts[0]);
+ }
+ assert.deepEqual(ways[0][2].at(-1),ways[1][2][0]);
+});

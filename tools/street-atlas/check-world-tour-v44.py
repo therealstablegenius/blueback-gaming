@@ -49,7 +49,7 @@ for city, offline in OFFLINE.items():
         bloem = ways['8056633']
         assert sachs['name'] == 'Sachs Street' and bloem['name'] == 'Upper Bloem Street'
         assert sachs['parts'][0][-1] == bloem['parts'][0][0], 'missing named handoff'
-        assert ledger['cpt-sachs_st']['mapping'] == 'Identified only'
+        assert ledger['cpt-sachs_st']['mapping'].startswith(('Identified only', 'Bundled OSM public surface centerline'))
         assert ledger['cpt-lower_st']['mapping'] == 'Identity hold'
         witness = json.loads((ATLAS / 'sources/cpt-v44-street-names-2026-12-25.json').read_text())
         assert witness['offlineBboxWgs84'] == list(offline)

@@ -1,6 +1,7 @@
 // Public agency directories, not account integrations. Checked against official publisher pages 2026-12-24.
 export const CHECKED = '2026-12-24';
 export const RESOURCES = Object.freeze([
+  ["City / regional", "MARC Emergency Preparedness", "Regional household preparedness resources and emergency planning information", "https://marc.org/safety-security/emergency-services-and-homeland-security/emergency-preparedness"],
   ["City / regional", "MARC Regional Hazard Mitigation Plan", "Regional hazard planning for five Missouri counties; use current alerts for emergencies", "https://marc.org/safety-security/emergency-services-plans/hazard-mitigation-plan"],
   ["City / regional", "MARC 2026 Regional Trails and Bikeways Map", "Greater Kansas City trail and bikeway map and publisher download options", "https://marc.org/regional-trails-bikeways-map"],
   ["City / regional", "MARC Smart Moves KC transit planning", "Regional transit planning maps for 2024, 2034 and 2044; use RideKC for current service", "https://marc.org/transportation/transportation-plans-and-studies/smart-moves"],

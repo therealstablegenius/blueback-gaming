@@ -2538,15 +2538,18 @@ async function boot() {
   $('radio-links').value = (save.radioLinks || []).join('\n');
   if (live) atlas.loadBusinesses(LOW ? 90 : 240).then((n) => { if (n) { $('osm-credit').hidden = false; toast(`${n} real Kansas City businesses on the map (OpenStreetMap).`); } }).catch(() => {});
   state.phase = 'intro';
-  if (atlas.osmStatus === 'live' || atlas.londonStreetCount) $('osm-credit').hidden = false;
-  if (atlas.localStreetCount && CITY.id !== 'ldn') {
+  const capeTownLocal = CITY.id === 'cpt' && atlas.localStreetCount;
+  if (atlas.osmStatus === 'live' || atlas.londonStreetCount || capeTownLocal) $('osm-credit').hidden = false;
+  if (capeTownLocal) {
+    $('kc-credit').textContent = 'Local streets · © OpenStreetMap contributors. Simplified arterials remain approximate. Weather · Open-Meteo.';
+  } else if (atlas.localStreetCount && CITY.id !== 'ldn') {
     const year = CITY.id === 'anc' ? 2026 : 2025;
     const osm = CITY.id === 'stl' || CITY.id === 'jc' ? ' and © OpenStreetMap contributors' : '';
     $('kc-credit').textContent = 'Local streets · US Census TIGER/Line ' + year + osm + '. Simplified arterials remain approximate. Live buildings and businesses · © OpenStreetMap contributors. Weather · Open-Meteo.';
   }
   const src = atlas.kcMap
     ? 'US Census TIGER/Line 2025 · ' + atlas.kcMap.count + ' streets · ' + (atlas.osmStatus === 'houses' ? 'FEMA/ORNL houses at DOT addresses' : atlas.osmStatus === 'live' ? 'OpenStreetMap buildings' : atlas.osmStatus === 'federal' ? 'FEMA/ORNL buildings' : 'simulated buildings')
-    : atlas.localStreetCount ? (CITY.id === 'ldn' ? 'locally bundled OpenStreetMap streets' : CITY.id === 'stl' ? 'local TIGER/Line and OpenStreetMap streets' : 'local US Census TIGER/Line streets') + ' · approximate arterials · ' + (atlas.osmStatus === 'houses' ? 'FEMA/ORNL houses at DOT addresses' : atlas.osmStatus === 'live' ? 'OpenStreetMap buildings' : 'simulated buildings')
+    : atlas.localStreetCount ? ((CITY.id === 'ldn' || capeTownLocal) ? 'locally bundled OpenStreetMap streets' : CITY.id === 'stl' ? 'local TIGER/Line and OpenStreetMap streets' : 'local US Census TIGER/Line streets') + ' · approximate arterials · ' + (atlas.osmStatus === 'houses' ? 'FEMA/ORNL houses at DOT addresses' : atlas.osmStatus === 'live' ? 'OpenStreetMap buildings' : 'simulated buildings')
     : atlas.osmStatus === 'live' ? `live OpenStreetMap (${atlas.osmCount} buildings)` : 'offline KC block grid (OpenStreetMap unreachable)';
   const sunNote = { day: 'daylight', golden: 'golden hour', night: 'night' }[state.lightPhase] || '';
   const lying = CITY.id === 'kc' && kcSky.state.weather?.ok && kcSky.state.ground.kind;

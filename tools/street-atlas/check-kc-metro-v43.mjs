@@ -3,7 +3,7 @@ import fs from 'node:fs';
 const load=async name=>import('data:text/javascript;base64,'+fs.readFileSync(new URL('../../axiom0-casino/floor/'+name+'.js',import.meta.url)).toString('base64'));
 const {makeGeodesic}=await load('truth-ave-core');
 const {decodeTile,nearestOnStreets,onGrid,tileAt,buildGeometry}=await load('kc-grid');
-const batch=process.argv.includes('--v44')?'v44':'v43';
+const batch=process.argv.includes('--v45')?'v45':process.argv.includes('--v44')?'v44':'v43';
 const base=new URL(`../../docs/street-atlas/kc-metro-${batch}/`,import.meta.url);
 const m=JSON.parse(fs.readFileSync(new URL('manifest.json',base)));
 const tiles=JSON.parse(fs.readFileSync(new URL('tile-samples.json',base)));

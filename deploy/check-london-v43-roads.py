@@ -4,7 +4,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 SERVER=runpy.run_path(str(ROOT/'deploy/check-audio.py'))['SERVER']
-batch='v44' if '--v44' in sys.argv else 'v43'
+batch='v45' if '--v45' in sys.argv else ('v44' if '--v44' in sys.argv else 'v43')
 source=json.loads((ROOT/f'docs/street-atlas/sources/london-{batch}-road-review-2026-12-25.json').read_text())
 baseline='--baseline' in sys.argv
 probe='--probe' in sys.argv

@@ -1,6 +1,6 @@
 # Kansas City 3D civic map and travel tools
 
-The Dec 25, 2026 v19 candidate includes 136 static resource destinations and 32 district map stops.
+The Dec 25, 2026 v20 includes 137 static resource destinations and 33 district map stops.
 
 This batch adds a **City services & maps** dialog in the 3D game (or `/kc-3d?tab=civic`), a twelve-stop Third District map tour, and a direct Paraglider control. It preserves the existing city grid, GPS transform, street/terrain geometry, existing history tour and travel simulation. The external agency links are a public reference directory; Blueback is not an agency portal and neither reads account data nor submits requests. Locations are simulated game coordinates, not device geolocation.
 
@@ -240,3 +240,11 @@ Two verified MARC destinations were added to the offline catalog: the [2025 regi
 The 32nd District 3 stop is the [Blue Valley Recreation Center Park Football Field](https://kcparks.org/places/blue-valley-recreation-center-park-football-field/), distinct from the existing Blue Valley Park stop. The parks publisher lists 1801 White Avenue, and the city parks master plan confirms Council District 3. The Census public-address range returned TIGER line 91458948; its interpolated coordinate falls within the current district and tile polygons and 6.38 m from White Avenue's decoded road line. It is labeled an approximate map stop. Entrance placement, accessibility, hours and routing remain unverified. [Dates, URLs, terms and retained sources](civic-map/sources/civic-reference-v19.json)
 
 All 21 civic unit tests passed. Local desktop and 390 × 844 touch Chromium exercised the civic search, both official link targets, all tour labels, the new stop’s simulated coordinates, and radar success/failure fixtures. The first smoke intentionally bypassed travel for unchanged stops and had omitted the new stop from the real-travel list. The corrected fixture called the game’s actual map-stop travel on both layouts.
+
+## Civic v20 • Dec 25, 2026 CST
+
+Added [MARC Emergency Preparedness](https://marc.org/safety-security/emergency-services-and-homeland-security/emergency-preparedness) to the bundled directory after verifying the publisher page and terms. It is a static reference for Greater Kansas City. The City's snow plow map stays held after its bounded direct check returned 403.
+
+[Maple Park](https://kcparks.org/places/maple-park/) is now the 33rd District 3 stop. The official Parks listing and master plan place it in District 3. The Census address-range match has a different ZIP from the official Parks listing, so the stop uses the corroborated vicinity. The point falls within the existing playable grid and district polygon, 6.38 m from decoded East Missouri Avenue and about 10.2 m from the mapped park edge. It is labeled an approximate nearby map stop. Entrance, accessibility, hours and drivable route remain unverified. [Sources, dates and terms](civic-map/sources/civic-reference-v20.json)
+
+All 22 civic unit tests passed. Desktop and 390 × 844 touch Chromium opened the bundled civic menu, found the new publisher link, traversed all 33 tour labels and exercised the game’s own map-stop travel and simulated GPS for Maple Park. The browser checks used local radar fixtures.
