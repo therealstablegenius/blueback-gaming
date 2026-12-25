@@ -794,3 +794,9 @@ Passed 59 root tests, 22 mock adapter checks, 51 nested tests, 106 release tests
 - Sample 48 more KC metro road references. Preserve the published identity count and earlier source evidence. See docs/street-atlas for playable bounds and checkpoints.
 - Civic v22 adds the official MARC household hazardous waste reference and a Vineyard Park map stop at the verified public intersection. The catalog totals 139 links and 35 District 3 stops.
 - Local sequential gates passed 372 repository tests plus 22 mocked Peer Pay checks, 207 release tests, five SaaS tests, a full build, and browser audio. Nested core passed 51 tests and the demo rejected the altered result.
+
+## 2026-12-25 — street atlas v48 (verified London candidate)
+- Add source-backed offline London legs to nine existing street identities and retain conditional access, clearance and grade holds.
+- Add the U.S. coverage ledger and a reproducible road reference pack clipped to part of Lawrence, Kansas. The candidate adds no playable boundaries or identities.
+- Both local layouts matched all 425 retained source checkpoints and WGS84 round trips with zero blocked probes. Old Palace Yard and St. Margaret Street resolved each other as nearest cross streets. Both layouts walked 15.23 m and drove 6.79 m on Leadenhall Street.
+- Sequential gates passed 372 npm tests, 22 mocked Peer Pay checks, 207 release tests, five SaaS tests, the casino build and the browser audio gate. Nested core passed 51 tests, and the sandbox demo refused the tampered result.

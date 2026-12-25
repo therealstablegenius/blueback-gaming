@@ -1,3 +1,31 @@
+# Blueback street inventory v48 • 2026-12-25 CST
+
+**9,581 distinct source-backed playable street identities, 419 short of 10,000.** This pass extends offline London centerlines on nine previously mapped identities and introduces the U.S. region ledger and the first county road pilot. Net new playable identities: zero.
+
+| Playable area | Identified | Bundled source geometry | Bundled or sampled live geometry | Local gameplay samples |
+|---|---:|---:|---:|---:|
+| London | 976 | 503 | 503 | 503 |
+| Kansas City metro (KC3D / Truth Ave exterior) | 7,672 | 89 | 5,501 | 115 |
+| St. Louis | 168 | 111 | 111 | 111 |
+| Columbia | 149 | 129 | 129 | 129 |
+| Jefferson City | 115 | 93 | 93 | 93 |
+| I-70 Across Missouri | 1 | 1 | 1 | 1 |
+| Anchorage | 61 | 2 | 2 | 2 |
+| Cape Town | 224 | 45 | 45 | 45 |
+| Dubai | 132 | 0 | 0 | 0 |
+| Tokyo | 83 | 0 | 0 | 0 |
+| **Total** | **9,581** | **973** | **6,385** | **999** |
+
+**London.** The dated Greater London bulk extract and current OSM metadata back 38 surface ways, including Lambeth Palace Road on the Westminster Bridge side of the Thames, Old Palace Yard, Ludgate Hill and St Paul's Churchyard. The previous offline build matched 133 of 425 expected labels and blocked 36 probes. The candidate matches 425 of 425 with no blocked probes on desktop and touch. Both layouts resolve the Old Palace Yard and St. Margaret Street cross-street labels and walk 15.23 m and drive 6.79 m on Leadenhall Street. All 45 independent samples on Lambeth Palace Road and Great Dover Street fall within 2.86 m of a same-name TfL red-route line. The other names lack same-name coverage in that TfL layer. Five conditional Gracechurch Street ways and four Long Lane ways needing manual clearance review stay held. The existing grade hold at Blackfriars remains in force. Source ways are ODbL. Widths remain modeled where absent in OSM. [Source review](sources/london-v48-road-review-2026-12-25.json) · [Retained centerlines](london-v48-integrated.json) · [Offline gate](london-v48-gate.json) · [TfL comparison](sources/london-v48-tfl-comparison-2026-12-25.json) · [OSM terms](https://www.openstreetmap.org/copyright)
+
+**United States.** The new ledger indexes 50 states and Washington, DC. A reproducible, WGS84 road-only pilot clips 94 named source features in Lawrence, Kansas. The reference stays outside the playable atlas pending runtime geometry, terrain and movement checks. [National ledger and pilot](us-regions/)
+
+**Other playable areas.** The public read-only pass matched all 12 checked map modules to main. The latest *The Things We Keep* rooms use KC and St. Louis street names as story settings. The current room renderer has no georeferenced traversable street surface, so no new identity or gameplay sample is recorded. The established KC, Missouri and other international source evidence carries forward. [Scene location references](../../axiom0-casino/floor/the-things-we-keep-LOCATIONS.md)
+
+The atlas retains 3,196 identified streets without bundled or sampled geometry and 8,582 without comparable local gameplay samples. The existing playable limits and distinct-count rules apply. The new centerlines have been checked along sampled legs. Full routing, turns, grade and lane placement still require validation.
+
+---
+
 # Blueback street inventory v47 • 2026-12-25 CST
 
 **9,581 distinct source-backed street identities, 419 short of 10,000.** This pass extends 18 existing London streets, adds offline centerlines for 22 already identified Cape Town streets, and records 48 additional Kansas City metro road-tile matches. Net new identities: zero.
