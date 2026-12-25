@@ -749,3 +749,5 @@ Passed 59 root tests, 22 mock adapter checks, 51 nested tests, 106 release tests
 - Take Me to Hell: nine circles with his `hell-sim.js`, `satan-ledger.js`, `blueback-sigils.js` and `validate-hell-pack.js`. The Sovereign is a fictional boss with written lines, not a live model. Pack 1.1.0's circles, beat lock, contradiction lines and scars were written here to meet his validator.
 - Theme: SoundCloud's own player, loaded only when the player presses it. Campaign signs are left out of this game. The blood moon swells and never flashes.
 - Not tested: real phones, frame rate on real graphics cards, SoundCloud playback, how the voices sound to a listener.
+- Same night: his merged `hell-sim.js` (ARC_LOCK, two beating oscillators) and `blueback-capstone.js`, which runs the Sovereign's panel and draws the verdict picture. Putting out an Usher shatters a rift.
+- He asked for it to be highly disturbing and to carry a warning: `#warn` stands in front of the page each visit, each episode says what its series contains, and `wicked-dread.js` puts company behind the player. No flashing, no jump-outs, no gore added.

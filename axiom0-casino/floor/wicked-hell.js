@@ -9,7 +9,7 @@ import { HellDCSimulation } from './hell-sim.js';
 const S = PACK.entities.satan_sovereign;
 /** What each kind of answer does to the grid. Mercy is defiance down here. */
 export const DEED = Object.freeze({ mercy: 'defy', debt: 'bargain', seen: 'purge' });
-export const newSim = (saved) => new HellDCSimulation(PACK, { saved });
+export const newSim = (saved, ledger) => new HellDCSimulation(PACK, { saved, ledger });
 /** Name, the shape of it, what he says going in, who's there, what they ask, then: ascend, corrupt. */
 export const CIRCLES = Object.freeze([
   ['The Waiting Room', 'D', "C:First circle. It's not fire. It's a waiting room, and they've turned the numbers off.", 'V', "I was good my whole life so that somebody would notice. Did anybody notice?", ['I did', "C:I did, I said. Just now. She put down her ticket.", 'Noticed somebody in the first circle.'], ['Keep waiting', "C:I told her, keep waiting. She thanked me. That's what makes it hell.", 'Told her to keep waiting.']],
@@ -30,5 +30,5 @@ export function descent({ say, curl, WHO, Play }) {
   const stages = CIRCLES.map(([name, form, line, who, text, up, down], i) => { const t = build(9, i + 1, form, 'hell')[0], q = who && t.slots.length ? t.slots[form === 'W' ? 2 : t.slots.length - 1] : null; return Object.freeze({ ...t, seed: 90 + i, circle: i + 1, circleName: name, intro: [say(line)], goalText: form === 'K' ? 'Put out the Ushers' : t.goalText, spots: q ? [{ id: 'judge', label: 'Give a verdict', must: 'Give a verdict', lines: [], ask: ask(who, text, up, down), x: q[0], y: q[1] + 0.9, z: q[2], r: 2.3 }] : [], sovereign: form === 'K', might: form === 'K' ? 980 : undefined, words: form === 'K' ? { come: [], half: [], last: [], fall: FALL.map(say) } : undefined, deal: form === 'K' ? deal : undefined }); });
   return Object.freeze({ id: 82, series: 10, ep: 1, hell: true, look: 'hell', name: 'Take Me to Hell', place: 'Under the third pew', blurb: curl("Nine circles. In every one, somebody asks him something. He can lift them, or he can sink with them."), foe: 'The Sovereign', blade: true, Play, outro: [say("C:I came up in the third pew with ash in my hat. It was morning. Somebody had left the porch light on.")], stages, scene: { at: [0, 2.4, 3], to: [0, 3.2, -30] } });
 }
-export const SOVEREIGN_LINES = [...Object.values(S.states).flatMap((q) => q.lines), ...S.contradictionLines];
+export const SOVEREIGN_LINES = [...Object.values(S.states).flatMap((q) => q.lines), ...S.contradictionLines, S.arcLockLine];
 export { PACK };

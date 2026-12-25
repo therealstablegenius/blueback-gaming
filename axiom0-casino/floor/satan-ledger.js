@@ -4,8 +4,9 @@
  */
 const blank = () => ({ ngPlusDepth: 0, scars: [], stanceHistory: [], contradictions: 0, debtBalance: 0 });
 export class SatanLedger {
-  constructor(storageKey = "blueback_wc_satan_ledger_v1") {
+  constructor(storageKey = "blueback_wc_satan_ledger_v1", memoryFallback = null) {
     this.storageKey = storageKey;
+    this._mem = memoryFallback;
     this.state = this._load();
   }
 
@@ -14,11 +15,11 @@ export class SatanLedger {
       const raw = JSON.parse(localStorage.getItem(this.storageKey) || "null");
       if (raw && Array.isArray(raw.scars) && Array.isArray(raw.stanceHistory)) return { ...blank(), ...raw };
     } catch { /* private window, or not ours */ }
-    return blank();
+    return this._mem ? { ...blank(), ...structuredClone(this._mem) } : blank();
   }
 
   save() {
-    try { localStorage.setItem(this.storageKey, JSON.stringify(this.state)); } catch { /* not saved */ }
+    try { localStorage.setItem(this.storageKey, JSON.stringify(this.state)); } catch { if (this._mem) Object.assign(this._mem, structuredClone(this.state)); }
   }
 
   record({ episodeId = "HELL", action, sag = 0 }) {
