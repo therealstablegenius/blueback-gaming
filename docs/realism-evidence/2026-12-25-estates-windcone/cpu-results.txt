@@ -1,0 +1,50 @@
+baseline cone { throatRadius: 0, tailRadius: 0.550000011920929, triangles: 10 }
+mobile {
+  throat: 0.9000000129522249,
+  tail: 0.2599999983934966,
+  length: 3.7500002086162567,
+  vertices: 60,
+  boundaryEdges: 20,
+  clothTriangles: 100,
+  totalTriangles: 252,
+  draws: 3
+}
+medium {
+  throat: 0.8999999984851302,
+  tail: 0.2600000008798425,
+  length: 3.7500002086162567,
+  vertices: 98,
+  boundaryEdges: 28,
+  clothTriangles: 168,
+  totalTriangles: 368,
+  draws: 3
+}
+high {
+  throat: 0.9000000129522251,
+  tail: 0.2599999983934965,
+  length: 3.7500002086162567,
+  vertices: 180,
+  boundaryEdges: 40,
+  clothTriangles: 320,
+  totalTriangles: 592,
+  draws: 3
+}
+wind kt 0 tail y -2.2493687527520314 length 3.74999996281758
+wind kt 3 tail y -1.9134232912744793 length 3.7500000241584623
+wind kt 8 tail y -1.1983013238225664 length 3.7499999861173023
+wind kt 12 tail y -0.5289798762117113 length 3.750000024937928
+wind kt 15 tail y 0 length 3.7500002086162567
+wind kt 30 tail y 0 length 3.7500002086162567
+wind kt 75 tail y 0 length 3.7500002086162567
+✔ baseline reversed cone: collapsed tip is on mast side, full width at distal side (2.58874ms)
+✔ all tiers open at both ends, full extension and FAA referenced 0.90 m throat (19.612795ms)
+✔ downwind for all four headings, monotone droop, segment lengths fixed and throat anchored (3.813439ms)
+✔ swivel metal attachment, conservative bound, normals finite, reduced-motion update is skipped (22.355218ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 462.669932

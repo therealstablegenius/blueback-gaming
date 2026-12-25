@@ -1,0 +1,4 @@
+desktop before triangles 10 draws 7 scene tri 1564 frame [2.3999999910593033, 3, 6.100000008940697, 3.5] errors []
+desktop after triangles 368 draws 9 scene tri 1922 frame [2.7999999970197678, 1.7999999970197678, 1.5999999940395355, 1.9000000059604645] errors []
+touch before triangles 10 draws 7 scene tri 1564 frame [1.3999999910593033, 1.5, 0.9000000059604645, 0.7999999970197678] errors []
+touch after triangles 252 draws 9 scene tri 1806 frame [3.2000000029802322, 6, 12.299999997019768, 13.400000005960464] errors []

@@ -282,6 +282,66 @@ function buildGarage(e, stoneM, trimM, slots) {
   return g;
 }
 
+// Original civilian airfield wind indicator; metric reference: FAA AC 150/5345-27F,
+// §3.2.2 size 2 (metric values), not a certified instrument or surveyed facility.
+// One open cloth mesh, one swivel ring and one metal stay; original pole retained.
+export function buildEstateWindCone({ low = false, high = false } = {}) {
+  const sides = low ? 10 : high ? 20 : 14, spans = low ? 5 : high ? 8 : 6;
+  const sock = new THREE.Group(); sock.name = 'estate-wind-cone';
+  const geometry = new THREE.BufferGeometry(), pos = new THREE.Float32BufferAttribute(new Float32Array((spans + 1) * sides * 3), 3);
+  pos.setUsage(THREE.DynamicDrawUsage); geometry.setAttribute('position', pos);
+  const idx = [];
+  for (let i = 0; i < spans; i++) for (let j = 0; j < sides; j++) {
+    const a = i * sides + j, b = i * sides + (j + 1) % sides;
+    idx.push(a, b, a + sides, b, b + sides, a + sides);
+  }
+  geometry.setIndex(idx);
+  // Conservative bound contains every curved pose, including calm droop.
+  geometry.boundingSphere = new THREE.Sphere(new THREE.Vector3(.28, 0, 0), 4.3);
+  const fabric = new THREE.Mesh(geometry, M(0xff6a00, { metalness: 0, roughness: .86, side: THREE.DoubleSide }));
+  fabric.name = 'wind-cone-fabric'; sock.add(fabric);
+  const steel = M(0xb9c1c8, { metalness: .72, roughness: .43 });
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(.45, .018, 6, sides), steel);
+  ring.name = 'wind-cone-throat-ring'; ring.rotation.y = Math.PI / 2; ring.position.x = .28; sock.add(ring);
+  // Stay connects the lower edge of the swivel hoop to the existing mast;
+  // it leaves the throat itself unobstructed.
+  const stay = new THREE.Mesh(new THREE.CylinderGeometry(.026, .026, .28, 8), steel);
+  stay.name = 'wind-cone-stay'; stay.rotation.z = Math.PI / 2; stay.position.set(.14, -.45, 0); sock.add(stay);
+  sock.userData.windCone = { sides, spans, fabric, previous: null };
+  poseEstateWindCone(sock, null, 0, true);
+  return sock;
+}
+
+// JetCore.wind is FROM true north clockwise in radians (knots).
+// When walking/no flight is active, use the simulator's standard illustrative
+// westerly breeze, not a live observation or a navigational weather report.
+export function poseEstateWindCone(sock, wind, t, quiet = false) {
+  const u = sock.userData.windCone;
+  const dir = Number.isFinite(wind?.dir) ? wind.dir : 1.5 * Math.PI;
+  const kt = Number.isFinite(wind?.kt) ? THREE.MathUtils.clamp(wind.kt, 0, 75) : 8;
+  sock.rotation.y = -dir - Math.PI / 2; // +X local runs downwind
+  const extension = Math.min(1, kt / 15), wave = quiet || kt === 0 ? 0 : Math.sin((Number.isFinite(t) ? t : 0) * 2.2) * .065 * (1 - extension * .65);
+  // Geometry update is skipped for unchanged/reduced-motion poses.
+  if (u.previous && u.previous[0] === extension && u.previous[1] === wave) return;
+  u.previous = [extension, wave];
+  const { sides, spans, fabric } = u, g = fabric.geometry, p = g.attributes.position;
+  let x = .28, y = 0;
+  for (let i = 0; i <= spans; i++) {
+    const f = i / spans, slope = (1 - extension) * 1.42 * f + wave * f * f;
+    if (i) {
+      const mid = (i - .5) / spans, a = (1 - extension) * 1.42 * mid + wave * mid * mid;
+      x += (3.75 / spans) * Math.cos(a); y -= (3.75 / spans) * Math.sin(a);
+    }
+    const r = .45 + (.13 - .45) * f;
+    for (let j = 0; j < sides; j++) {
+      const a = j * 2 * Math.PI / sides;
+      p.setXYZ(i * sides + j, x + Math.sin(slope) * r * Math.cos(a),
+        y + Math.cos(slope) * r * Math.cos(a), r * Math.sin(a));
+    }
+  }
+  p.needsUpdate = true; g.computeVertexNormals();
+}
+
 export function buildEstate(e, opts = {}) {
   const root = new THREE.Group(); root.name = 'estate-' + e.id;
   root.position.set(e.x, 0, e.z);
@@ -409,7 +469,11 @@ export function buildEstate(e, opts = {}) {
   hangar.add(beacon); local.add(hangar);
   // windsock
   const pole = cyl(0.1, 0.12, 7, M(0xdddddd), 60, 3.5, rz + 36, 6); local.add(pole);
-  const sock = new THREE.Mesh(new THREE.ConeGeometry(0.55, 3.4, 10, 1, true), new THREE.MeshStandardMaterial({ color: 0xff6a00, side: THREE.DoubleSide })); sock.rotation.z = Math.PI / 2; sock.position.set(61.8, 6.6, rz + 36); local.add(sock);
+  const quietWind = typeof matchMedia === 'function' ? matchMedia('(prefers-reduced-motion: reduce)') : null;
+  const mobileWind = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
+  const quality = new URLSearchParams(typeof location !== 'undefined' ? location.search : '').get('quality');
+  const sock = buildEstateWindCone({ low: mobileWind || quality === 'low', high: quality === 'high' || quality === 'ultra' });
+  sock.position.set(60, 6.55, rz + 36); local.add(sock);
   // the jet parks on the apron, nose to the taxiway
   // the fleet: every aircraft in the hangar parked on the apron, nose to the taxiway
   const FLEET = ['sj50', 'skylark', 'mule', 'redtail', 'longbow'], fleet = [];
@@ -427,9 +491,9 @@ export function buildEstate(e, opts = {}) {
   return {
     horses, fleet, blocks, fountR, root, e, animals, interact, runway: rw, parking, beacon, sock, fountainJet: jet,
     spawn: { x: e.x, z: e.z + 75, yaw: Math.PI },
-    tick(dt, t) {
+    tick(dt, t, wind) {
       for (const a of animals) animateAnimal(a.mesh, dt, t, a.bounds);
-      beacon.rotation.y = t * 2.4; sock.rotation.x = Math.sin(t * 1.7) * 0.08; jet.scale.y = 1 + Math.sin(t * 6) * 0.06;
+      beacon.rotation.y = t * 2.4; poseEstateWindCone(sock, wind, t, !!quietWind?.matches); jet.scale.y = 1 + Math.sin(t * 6) * 0.06;
     },
   };
 }

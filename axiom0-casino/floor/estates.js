@@ -1080,7 +1080,7 @@ function loop(now) {
   else if (st.mode === 'flight' && jet && !st.paused) flyFrame(dt);
   else if (st.mode === 'menu') { const e = ESTATE[deeds().owned[0] || 'kc'], a = st.t * 0.05; const py = estates[e.id].pad.h ?? 0; camera.position.set(e.x + Math.sin(a) * 260, py + 90, e.z + Math.cos(a) * 260); camera.lookAt(e.x, py + 10, e.z - 60); }
   // estates near the camera animate and draw
-  for (const b of Object.values(estates)) { const d = Math.hypot(camera.position.x - b.e.x, camera.position.z - b.e.z); b.root.visible = d < 12000; b.root.position.y = b.pad.h ?? 0; if (d < 1500) b.tick(dt, st.t); }
+  for (const b of Object.values(estates)) { const d = Math.hypot(camera.position.x - b.e.x, camera.position.z - b.e.z); b.root.visible = d < 12000; b.root.position.y = b.pad.h ?? 0; if (d < 1500) b.tick(dt, st.t, jet?.wind); }
   const agl = Math.max(1, camera.position.y - ground(camera.position.x, camera.position.z));
   st.terrT = (st.terrT || 0) + dt; if (st.terrT > 1) { st.terrT = 0; terrain.around(camera.position.x, camera.position.z, agl > 3000 ? 2 : 1); if (terrainDirty) { terrainDirty = false; missouri.reground(terrain); } }
   imagery.update(dt, camera.position.x, camera.position.z, agl);

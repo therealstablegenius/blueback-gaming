@@ -1,5 +1,11 @@
 # 06 — Progress Tracker
 
+## 2026-12-25 — Estates civilian wind cone (In Progress → verified scoped candidate, HOLD)
+
+- Spec 10 visual follow-on: reversed pointed throat to a properly open original size-2 reference cone (0.90 m throat, 0.26 m tail, 3.75 m length), metal swivel stay/hoop, three mesh tiers, reduced motion and JetCore visual-only wind orientation. Keep existing mast, collisions, runway, city map, horse rig, saves, controls, audio, credits and financial systems unchanged. No change to #149 courtyard branch.
+- Gate: 4/4 scoped Node, four actual buildEstate scene fixtures (medium desktop and emulated mobile low, baseline/candidate), six scoped aero, older checkout nested 51/51 and local tamper-refusal demo. Full baseline page crashed both on startup and during movement after photoless entry; candidate full-game play, exact latest build/CI/phone/audio/dense frame pacing not verified. Fixture mobile direct render time increased in short noisy samples; release held. Original asset, FAA scale facts only, no imported copyrighted asset. See `docs/realism-evidence/2026-12-25-estates-windcone/README.md` and rotating coverage.
+- JSBSim 1.3.3 source license/compatibility candidate reviewed; no import (LGPL per-file audit and binary/browser validation held). THE DON dedicated branch unchanged. Next HEAVELL: THE VEIL; no main merge/deployment.
+
 ## 2026-12-25 — Keeper Crossroads street-name transition (tested candidate)
 
 - The original HUD retained W 19th St past Main Street. The shared 3D orientation and simulated GPS now trace the first East 19th leg, with the HUD changing names at the published TIGER/Line junction. At the sampled checkpoints, the maximum distance to the indicated centerline fell from 88.23 m to 0.80 m. OpenStreetMap independently corroborates the junction within 2.01 m. Desktop and touch inputs crossed and returned.
