@@ -1,13 +1,14 @@
 /** Quality tiers and the frame-time governor. No Three.js import, so this runs in tests and workers.
  *  Optimized for large-screen density (tablet/PC primary, phone fallback): higher anisotropy and
  *  shadow resolution on high/ultra, with adaptive minScale favoring visual quality when frame time allows.
+ *  Pairs with fixedpoint.js for deterministic zero-GC physics ticks that keep large-format rendering stable.
  */
 
 export const TIERS = {
   low:    { pixelRatio: 1,    minScale: 0.6,  shadows: 0,    anisotropy: 1,  streamRadius: 60,  ik: false, hrtf: false, assetTier: 'low',    assets: { colorSize: 512,  dataSize: 256,  colorCodec: 'etc1s', meshRatio: 0.35 } },
   medium: { pixelRatio: 1.5,  minScale: 0.65, shadows: 1024, anisotropy: 4,  streamRadius: 100, ik: true,  hrtf: true,  assetTier: 'medium', assets: { colorSize: 1024, dataSize: 512,  colorCodec: 'etc1s', meshRatio: 0.65 } },
   high:   { pixelRatio: 2,    minScale: 0.7,  shadows: 2048, anisotropy: 12, streamRadius: 180, ik: true,  hrtf: true,  assetTier: 'high',   assets: { colorSize: 2048, dataSize: 2048, colorCodec: 'uastc', meshRatio: 1 } },
-  ultra:  { pixelRatio: 2,    minScale: 0.8,  shadows: 4096, anisotropy: 16, streamRadius: 260, ik: true,  hrtf: true,  assetTier: 'high',   assets: { colorSize: 4096, dataSize: 4096, colorCodec: 'uastc', meshRatio: 1 } },
+  ultra:  { pixelRatio: 2,    minScale: 0.82, shadows: 4096, anisotropy: 16, streamRadius: 260, ik: true,  hrtf: true,  assetTier: 'high',   assets: { colorSize: 4096, dataSize: 4096, colorCodec: 'uastc', meshRatio: 1 } },
 };
 export const TIER_ORDER = ['low', 'medium', 'high', 'ultra'];
 
@@ -56,6 +57,7 @@ export function readDevice(renderer, nav = globalThis.navigator || {}) {
  * Lowers resolution first, then asks for a lower tier. Raises again only after a long calm period,
  * and waits longer after each failed raise so the picture does not pulse.
  * Prefers visual density on large formats: slower aggressive downscale, higher recovery.
+ * On ultra, recovery is slightly more aggressive to maintain large-screen density.
  */
 export class QualityGovernor {
   constructor({ targetFps = 60, tier = 'medium', onScale = () => {}, onTier = () => {} } = {}) {
@@ -82,5 +84,11 @@ export class QualityGovernor {
     const i = TIER_ORDER.indexOf(this.tier);
     if (i > 0) { this.setTier(TIER_ORDER[i - 1]); this.onTier(this.tier); }
   }
-  raise() { this.calm = 0; this.hold = 400; this.ema = null; this.lastRaise = this.clock; this.scale = Math.min(1, this.scale / 0.9); this.onScale(this.scale); }
+  raise() {
+    this.calm = 0; this.hold = 400; this.ema = null; this.lastRaise = this.clock;
+    // Slightly more aggressive recovery on ultra for large-screen density
+    const factor = this.tier === 'ultra' ? 0.85 : 0.9;
+    this.scale = Math.min(1, this.scale / factor);
+    this.onScale(this.scale);
+  }
 }
