@@ -1273,6 +1273,8 @@ body[data-room="tv"][data-view="room"] .tv-guide {
 .wc-shedevil small { color: #f9a8d4; } .wc-shedevil strong { color: #ff5ca8; letter-spacing: .16em; }
 .wc-paseo { border-color: rgba(192,132,252,.9); background: radial-gradient(120% 120% at 0% 0%, rgba(88,28,135,.6), #0a0710 60%); box-shadow: 0 0 28px rgba(192,132,252,.35); }
 .wc-paseo small { color: #f0abfc; } .wc-paseo strong { color: #ffd36b; letter-spacing: .14em; }
+.wc-keeper { border-color: rgba(232,120,40,.85); background: radial-gradient(120% 120% at 0% 100%, rgba(120,28,20,.6), #0b0809 62%); box-shadow: 0 0 22px rgba(232,120,40,.3); }
+.wc-keeper small { color: #ffab66; } .wc-keeper strong { color: #f0e6d2; letter-spacing: .08em; }
 .wc-prospect { border-color: rgba(255,92,168,.85); background: radial-gradient(120% 120% at 100% 0%, rgba(120,30,60,.55), #0b0809 62%); box-shadow: 0 0 22px rgba(255,92,168,.3); }
 .wc-prospect small { color: #ff8cc6; } .wc-prospect strong { color: #ffe29a; letter-spacing: .08em; }
 .wc-heist small { color: #ffc94a; } .wc-heist strong { color: #ffe29a; }
