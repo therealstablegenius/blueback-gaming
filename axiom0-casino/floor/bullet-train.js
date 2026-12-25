@@ -10,7 +10,7 @@
 import { campaign, dress, sign } from './bb-campaign.js';
 import * as THREE from './three.module.js';
 import { Train, MPH, FT, V_DESIGN, OVERSPEED_S, QUESTIONS, QUIZ_MS, ANSWER_S, curveLimit, curveFatal, cowOutcome, quizSlot, nextRideQuestion, shuffled, HORN_RANGE, brakingDistance } from './bullet-train-core.js';
-import { TrainCab } from './bullet-cab.js';
+import { TrainCab, TrainHeadlight } from './bullet-cab.js';
 import { geo, toLonLat, fmtGPS, CITIES } from './estates-data.js';
 import { I70_GPS, EXITS, STOPS, RIVERS, BILLBOARDS } from './i70-exits.js';
 import { ImageryGround, IMAGERY_CREDIT } from './geo-tiles.js';
@@ -211,7 +211,8 @@ function streamTraffic(dt, rs) {
 }
 
 /* ---------------- the train ---------------- */
-const CARS=8,CAR_L=25.5,train=new THREE.Group(),cars=[];
+const CARS=8,CAR_L=25.5,cars=[];
+const headlight = new TrainHeadlight(scene);
 {
   const paint=M(0xe8ebec,{metalness:detail?.52:.12,roughness:.32}),navy=M(0x17344a,{metalness:detail?.38:.08,roughness:.32}),gold=M(0xc5a15a,{metalness:detail?.72:.15,roughness:.32}),glass=M(0x203d4d,{metalness:detail?.45:.08,roughness:.16}),rubber=M(0x252a30,{roughness:.85}),steel=M(0x8d969b,{metalness:detail?.76:.18,roughness:.43}),white=new THREE.MeshBasicMaterial({color:0xffefce}),red=new THREE.MeshBasicMaterial({color:0xb92e34});
   const bodyProfile=[[-12.65,2.85,2.32,4.65,.25],[-12.25,3.23,2.19,5.03,.42],[-11.45,3.28,2.16,5.13,.43],[10.9,3.28,2.16,5.13,.43],[11.8,3.23,2.19,5.03,.40],[12.65,2.85,2.32,4.65,.25]];
@@ -257,7 +258,6 @@ const CARS=8,CAR_L=25.5,train=new THREE.Group(),cars=[];
     if(c===1){const tag=new THREE.Mesh(new THREE.PlaneGeometry(12,.65),new THREE.MeshBasicMaterial({map:signTex(['SHOW-ME BULLET · BLUEBACK'],'#0b1a2e'),transparent:true}));for(const sd of [-1,1]){const t=tag.clone();t.position.set(sd*1.66,2.92,0);t.rotation.y=sd*Math.PI/2;g.add(t);}}
     g.userData.axles=axles;scene.add(g);cars.push(g);
   }
-  const head=new THREE.PointLight(0xfff0c0,0,300);scene.add(head);train.userData.head=head;
 }
 function placeTrain(s,dir,t=0){
   for(let c=0;c<CARS;c++){const cs=s-dir*c*(CAR_L+.8),p=trackAt(cs),car=cars[c];if(st.derail)continue;
@@ -525,6 +525,7 @@ function loop(now) {
   imagery.update(dt, camera.position.x, camera.position.z, Math.max(30, camera.position.y));
   cab.group.visible = st.view === 'cab' && !st.derail && st.phase !== 'menu';
   cars[0].visible = !cab.group.visible;
+  headlight.update(lead, kcSky.state.daylight, st.phase === 'run' && !st.derail);
   if (cab.group.visible) { const ii = idxAt(st.s); cab.update(dt, { mph: tr.mph, limitMph: Math.min(600, postedAt(st.s, st.dir) * MPH), notch: st.notch / 10, brake: keys.has('KeyX') || touch.emerg ? 1 : keys.has('Space') || touch.brake ? 0.7 : 0, tilt: tr.tilt, accelG: tr.accelG, pipe: tr.pipe, amps: tr.amps, slip: tr.slip, cabPa: tr.cabPa, heat: tr.heat, odo: tr.odo, signal: st.signal || { text: 'CLEAR 600', color: '#00ff9d' }, brakeNow: st.brakeNow }); void ii; }
   audioFrame(); renderer.render(scene, camera);
 }
