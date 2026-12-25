@@ -1,6 +1,6 @@
 # United States 3D GIS coverage ledger
 
-The [current coverage ledger](coverage-v2.json), building on [v1](coverage-v1.json), indexes all 50 states and Washington, DC using the Census Bureau's 2026 TIGER/Line state file. It links existing atlas regions in Alaska, Kansas and Missouri. Coverage for those states is limited to the listed local regions. The Kansas City metro spans two states, so use the parent atlas for its deduplicated counts.
+The [current coverage ledger](coverage-v3.json), building on [v2](coverage-v2.json) and [v1](coverage-v1.json), indexes all 50 states and Washington, DC using the Census Bureau's 2026 TIGER/Line state file. It links existing atlas regions in Alaska, Kansas and Missouri. Coverage for those states is limited to the listed local regions. The Kansas City metro spans two states, so use the parent atlas for its deduplicated counts.
 
 The [Lawrence pilot](ks-lawrence-road-pilot-v1.geojson) contains 94 named TIGER/Line road features clipped to a 0.021° × 0.022° rectangle in Douglas County, Kansas. Its source is EPSG:4269 and the output is WGS84 in GeoJSON longitude/latitude order. The pilot keeps original Census feature IDs, classes and names so later verification can group or disambiguate them without losing source evidence. It is a reference pack with zero runtime-mapped or gameplay-verified features. It contributes zero identities to the playable atlas.
 
@@ -37,3 +37,25 @@ Processed from Census TIGER/Line data. Archive URLs, release date, license, SHA-
 diff -rq docs/street-atlas/us-regions/mo-i70-corridor-v1 /tmp/mo-i70-corridor-v1-replay
 python tools/street-atlas/check-i70-corridor-pack.py
 ```
+
+## Missouri I-70 bare-earth terrain reference
+
+The [v1 terrain gate](mo-i70-terrain-v1/gate.json) indexes 19 independent gzip chunks along existing game miles 0–250.06. The 40 m NAD83 / UTM zone 15N grid contains 503,898 valid cell centers in the 1 km-per-side buffer, with elevations from 72.1 m to 323.4 m. Outside-mask cells use a no-data sentinel. The independently compressed grids total 706,628 bytes. The compiler stores signed, little-endian 16-bit decimetres, in north-to-south rows with west-to-east columns. Quantization contributes at most 0.05 m relative to the downloaded raster sample. The 40 m grid spacing and encoding precision are separate from the source's vertical accuracy.
+
+The U.S. Geological Survey's [3DEP Bare Earth DEM Dynamic service](https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer?f=pjson) reported publication through Dec. 21, 2026. Blueback fetched 19 bounded Float32 exports on Dec. 25, limiting the downloader to two concurrent requests and at most 2.5 MB per tile. Each export has a source URL and SHA-256. The reprojected exports specify the horizontal CRS. Their vertical datum remains unestablished. The published assets sample bare earth. A source-specific vertical datum and verified road-deck elevations are required before setting bridge heights, vehicle contact surfaces or Genine spawn poses. [USGS terms and attribution guidance](https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits)
+
+The offline validator regenerates the corridor mask and checks each payload, grid origin and source URL. It confirms a valid terrain cell at all 1,002 existing game-spine checkpoints. For a byte-for-byte replay use the cached exports and service metadata identified in the manifest. Re-downloading later can return newer inputs from this dynamic service. GDAL 3.10.3 and the same gzip implementation reproduce the current pack.
+
+```sh
+/usr/bin/python3 tools/street-atlas/build-i70-terrain-pack.py /path/to/pinned-cache axiom0-casino/floor/i70-route.js /tmp/i70-terrain-replay --retrieved 2026-12-25
+diff -rq docs/street-atlas/us-regions/mo-i70-terrain-v1 /tmp/i70-terrain-replay
+/usr/bin/python3 tools/street-atlas/check-i70-terrain-pack.py
+```
+
+### Direction and grade follow-up
+
+At game mile 238.75, separately length-normalized MoDOT eastbound and westbound checkpoints were 153.13 m apart. Their nearest like-named Census I-70 centerlines were 1.42 m and 0.19 m away, respectively. The existing averaged game marker measured 69.03 m from the nearest eligible line. The separate checkpoints corroborate direction-specific source geometry in this area. Their spacing reflects independent distance normalization and can include along-road displacement. The interchange remains held for a direction-aware route, grade, lane and collision check. [Five-checkpoint evidence](mo-i70-i170-direction-check-2026-12-25.json)
+
+### National source acquisition
+
+The cached 2026 Census Primary Roads archive contains 17,678 source features, including 5,645 interstate-coded features. The ledger records its extent, source URL, release, bytes and hash. These are source feature counts. The archive remains source-cached pending regional clipping, topology and runtime verification. [2026 TIGER/Line source release](https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html)

@@ -1,3 +1,13 @@
+# Blueback street inventory v50 • 2026-12-25 CST
+
+**9,581 distinct playable street identities, 419 short of 10,000.** The v48 per-space totals still apply. The inventory retains 973 bundled identities, 6,385 bundled or sampled live, and 999 with comparable local gameplay samples. This pass adds 19 USGS bare-earth reference chunks across the existing Kansas City–St. Louis I-70 corridor. All 1,002 existing route checkpoints land in the 503,898-cell reference. The 40 m horizontal grid is documented separately from source vertical accuracy. The terrain pack adds zero runtime-mapped or gameplay-verified geometry and no new playable identities. The [v3 regional ledger](us-regions/coverage-v3.json) records the terrain and a cached national Census Primary Roads source.
+
+At the I-170 interchange, distinct MoDOT direction checkpoints align closely to like-named Census lines while the current averaged I-70 marker is 69.03 m from the nearest eligible line at game mile 238.75. That interchange remains held for direction-specific geometry, grade, lane and collision validation. [Terrain assets and directional evidence](us-regions/README.md#missouri-i-70-bare-earth-terrain-reference)
+
+**Kansas City reserve scenes.** Reviewed the new *Infinite Queen* challenge 13 Highland Avenue block and *HEAVELL* side chapter 4 Vine Street block. Both names already exist under Kansas City in the atlas. The Dec. 23 OSM-derived source measures 270.99 m on Highland from E 18th Street to the southern end, with E 19th Street at 152.95 m. The scene uses 270.60 m and 152.70 m. The northbound Vine reference from E 21st Street measures 121.96 m against the scene's 121.70 m. These comparisons sum source vertices on a spherical Earth; they verify approximate block scale. Both scenes are reserve content with stylized block geometry, and need live coordinate, turn and collision checks before a playable association can be verified. Keep the invented alleys and interiors outside the street ledger. [Source geometry and ODbL attribution](../../maps/streets/kc-18th-and-vine.json) · [Highland scene](../../reserve/infinite-queen/queen-level-13.js) · [Vine scene](../../reserve/heavell/heavell-side-04.js)
+
+---
+
 # Blueback street inventory v49 • 2026-12-25 CST
 
 **9,581 distinct playable street identities, 419 short of 10,000.** This pass acquired a separate Missouri I-70 road reference for the existing 250.06-mile route. The [corridor pack and gate](us-regions/README.md#missouri-i-70-corridor-reference-pack) retain 11,272 clipped Census road parts across 12 county-equivalent areas, including 782 ramps and 59 highway service drives. The [national ledger v2](us-regions/coverage-v2.json) records this reference coverage separately.

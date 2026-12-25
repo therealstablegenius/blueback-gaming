@@ -1,0 +1,536 @@
+{
+  "chunks": [
+    {
+      "bounds": [
+        360000,
+        4320000,
+        384000,
+        4344000
+      ],
+      "bytes": 50187,
+      "corridorCells": 34089,
+      "file": "utm15-15-180.i16.gz",
+      "geoTransform": [
+        360000,
+        40,
+        0,
+        4344000,
+        0,
+        -40
+      ],
+      "maxDecimetres": 3234,
+      "minDecimetres": 2201,
+      "sha256": "6490e55a1a5c2ad9774fc66acd6fce9ee961e48cf9d3c5c9dd1b714f6db210a3",
+      "sourceBytes": 1639759,
+      "sourceSHA256": "41b5705a2bc9b9900e4a1c173d8f8f606e46c4d2f8aca6d96cc54ce02c861697",
+      "sourceURL": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage?bbox=360000%2C4320000%2C384000%2C4344000&bboxSR=26915&imageSR=26915&size=600%2C600&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&f=image",
+      "validCells": 34089
+    },
+    {
+      "bounds": [
+        384000,
+        4296000,
+        408000,
+        4320000
+      ],
+      "bytes": 22817,
+      "corridorCells": 15472,
+      "file": "utm15-16-179.i16.gz",
+      "geoTransform": [
+        384000,
+        40,
+        0,
+        4320000,
+        0,
+        -40
+      ],
+      "maxDecimetres": 2908,
+      "minDecimetres": 2284,
+      "sha256": "5d001e38941bd4aebbebe1f3a4317565e74a05a5a3faf38c0d3638ce21c3c639",
+      "sourceBytes": 1639759,
+      "sourceSHA256": "663ead197cb4aa7d230b91466e298ad8d4d22d539205c00d68a50741ef4cfa73",
+      "sourceURL": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage?bbox=384000%2C4296000%2C408000%2C4320000&bboxSR=26915&imageSR=26915&size=600%2C600&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&f=image",
+      "validCells": 15472
+    },
+    {
+      "bounds": [
+        384000,
+        4320000,
+        408000,
+        4344000
+      ],
+      "bytes": 22887,
+      "corridorCells": 14891,
+      "file": "utm15-16-180.i16.gz",
+      "geoTransform": [
+        384000,
+        40,
+        0,
+        4344000,
+        0,
+        -40
+      ],
+      "maxDecimetres": 3019,
+      "minDecimetres": 2277,
+      "sha256": "406ba7025d244b31c82dcd376326285605923c22c0fff96853c76b28b5cecd10",
+      "sourceBytes": 1639759,
+      "sourceSHA256": "5ac19d83ae09721bd2f8b485693ef93249ec6de59e01742dafdc5679264c95bd",
+      "sourceURL": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage?bbox=384000%2C4320000%2C408000%2C4344000&bboxSR=26915&imageSR=26915&size=600%2C600&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&f=image",
+      "validCells": 14891
+    },
+    {
+      "bounds": [
+        408000,
+        4296000,
+        432000,
+        4320000
+      ],
+      "bytes": 41636,
+      "corridorCells": 30045,
+      "file": "utm15-17-179.i16.gz",
+      "geoTransform": [
+        408000,
+        40,
+        0,
+        4320000,
+        0,
+        -40
+      ],
+      "maxDecimetres": 3139,
+      "minDecimetres": 2229,
+      "sha256": "99c88b8778f32ff7035c3949f5d4c7d7ec64723539b02f64232bf0209820e3cf",
+      "sourceBytes": 1639759,
+      "sourceSHA256": "9add7ff9faabfc0008fb57d0410d53fa4e49caf6d57401ffa90139863d92acd7",
+      "sourceURL": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage?bbox=408000%2C4296000%2C432000%2C4320000&bboxSR=26915&imageSR=26915&size=600%2C600&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&f=image",
+      "validCells": 30045
+    },
+    {
+      "bounds": [
+        432000,
+        4296000,
+        456000,
+        4320000
+      ],
+      "bytes": 41400,
+      "corridorCells": 30390,
+      "file": "utm15-18-179.i16.gz",
+      "geoTransform": [
+        432000,
+        40,
+        0,
+        4320000,
+        0,
+        -40
+      ],
+      "maxDecimetres": 2635,
+      "minDecimetres": 2073,
+      "sha256": "aab42c3b283b1bf2d93d1f10e4e96c447b6c3188b52b8b697d09f8cbd1adb8ac",
+      "sourceBytes": 1639759,
+      "sourceSHA256": "8f3e19c803ec2aaa296e2fd3bbca9935655671ee64dff61ba244aa7e153c2b1d",
+      "sourceURL": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage?bbox=432000%2C4296000%2C456000%2C4320000&bboxSR=26915&imageSR=26915&size=600%2C600&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&f=image",
+      "validCells": 30390
+    },
+    {
+      "bounds": [
+        456000,
+        4296000,
+        480000,
+        4320000
+      ],
+      "bytes": 39472,
+      "corridorCells": 30198,
+      "file": "utm15-19-179.i16.gz",
+      "geoTransform": [
+        456000,
+        40,
+        0,
+        4320000,
+        0,
+        -40
+      ],
+      "maxDecimetres": 2342,
+      "minDecimetres": 1899,
+      "sha256": "e1673946353f9d5de859aa5c9b8d56d8a9f11e5acb874e8dd9ab1d9b3ced70e8",
+      "sourceBytes": 1639759,
+      "sourceSHA256": "fea1f6a7b1db99c103cc6d8108bbb2a941699f0a0b985ad6cbeb86ca4e653517",
+      "sourceURL": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage?bbox=456000%2C4296000%2C480000%2C4320000&bboxSR=26915&imageSR=26915&size=600%2C600&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&f=image",
+      "validCells": 30198
+    },
+    {
+      "bounds": [
+        480000,
+        4296000,
+        504000,
+        4320000
+      ],
+      "bytes": 44585,
+      "corridorCells": 30938,
+      "file": "utm15-20-179.i16.gz",
+      "geoTransform": [
+        480000,
+        40,
+        0,
+        4320000,
+        0,
+        -40
+      ],
+      "maxDecimetres": 2541,
+      "minDecimetres": 1791,
+      "sha256": "d2475852173edb79a10f09c8bfa81c9eb24305b246a1ebb4bb8653495bbe66df",
+      "sourceBytes": 1639759,
+      "sourceSHA256": "0698a85149be6e4177c4e4bd8bc16de8a6237924794d5a116e6fffe240ec8c17",
+      "sourceURL": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage?bbox=480000%2C4296000%2C504000%2C4320000&bboxSR=26915&imageSR=26915&size=600%2C600&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&f=image",
+      "validCells": 30938
+    },
+    {
+      "bounds": [
+        504000,
+        4296000,
+        528000,
+        4320000
+      ],
+      "bytes": 41413,
+      "corridorCells": 30011,
+      "file": "utm15-21-179.i16.gz",
+      "geoTransform": [
+        504000,
+        40,
+        0,
+        4320000,
+        0,
+        -40
+      ],
+      "maxDecimetres": 2429,
+      "minDecimetres": 1788,
+      "sha256": "15efd01d262d054b0bf1a27f1e323fd7b15e73dd32d21397817fe784b75f6ccc",
+      "sourceBytes": 1639759,
+      "sourceSHA256": "9cf8dcca01d6be786945d6271f4ee7f897c92bb461103b50c30135e9ec939757",
+      "sourceURL": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage?bbox=504000%2C4296000%2C528000%2C4320000&bboxSR=26915&imageSR=26915&size=600%2C600&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&f=image",
+      "validCells": 30011
+    },
+    {
+      "bounds": [
+        528000,
+        4296000,
+        552000,
+        4320000
+      ],
+      "bytes": 44973,
+      "corridorCells": 31587,
+      "file": "utm15-22-179.i16.gz",
+      "geoTransform": [
+        528000,
+        40,
+        0,
+        4320000,
+        0,
+        -40
+      ],
+      "maxDecimetres": 2486,
+      "minDecimetres": 1734,
+      "sha256": "f7430cce4839fe6cf8d092441442851159e83b8403270b571f278a3c4ce57754",
+      "sourceBytes": 1639759,
+      "sourceSHA256": "ea675f34fb0489c1f3464f104dfb2cb3962cfe6f9630041bed7a7dd25e1efd6f",
+      "sourceURL": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage?bbox=528000%2C4296000%2C552000%2C4320000&bboxSR=26915&imageSR=26915&size=600%2C600&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&f=image",
+      "validCells": 31587
+    },
+    {
+      "bounds": [
+        552000,
+        4296000,
+        576000,
+        4320000
+      ],
+      "bytes": 43489,
+      "corridorCells": 30505,
+      "file": "utm15-23-179.i16.gz",
+      "geoTransform": [
+        552000,
+        40,
+        0,
+        4320000,
+        0,
+        -40
+      ],
+      "maxDecimetres": 2768,
+      "minDecimetres": 1786,
+      "sha256": "9079f4eec8af9fe529eec4c27cc189f1e8466563b814d58c24c4520dee58f36b",
+      "sourceBytes": 1639759,
+      "sourceSHA256": "32bf7261e775889de379e03d2dfbb1a5a0ae71be09c0d01e1f191c5f137be5b0",
+      "sourceURL": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage?bbox=552000%2C4296000%2C576000%2C4320000&bboxSR=26915&imageSR=26915&size=600%2C600&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&f=image",
+      "validCells": 30505
+    },
+    {
+      "bounds": [
+        576000,
+        4296000,
+        600000,
+        4320000
+      ],
+      "bytes": 38663,
+      "corridorCells": 30374,
+      "file": "utm15-24-179.i16.gz",
+      "geoTransform": [
+        576000,
+        40,
+        0,
+        4320000,
+        0,
+        -40
+      ],
+      "maxDecimetres": 2807,
+      "minDecimetres": 1965,
+      "sha256": "b2212eee0d6c4bb4a6f4d59f67754e9c4b303dd08447560fc1467a11f2d2bb9a",
+      "sourceBytes": 1639759,
+      "sourceSHA256": "b2052ff8bb244e9400a251c2f6b434030f703fffd6ca8c6d43bb2b53a4b38303",
+      "sourceURL": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage?bbox=576000%2C4296000%2C600000%2C4320000&bboxSR=26915&imageSR=26915&size=600%2C600&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&f=image",
+      "validCells": 30374
+    },
+    {
+      "bounds": [
+        600000,
+        4296000,
+        624000,
+        4320000
+      ],
+      "bytes": 43735,
+      "corridorCells": 31333,
+      "file": "utm15-25-179.i16.gz",
+      "geoTransform": [
+        600000,
+        40,
+        0,
+        4320000,
+        0,
+        -40
+      ],
+      "maxDecimetres": 2614,
+      "minDecimetres": 1673,
+      "sha256": "c55a3a93e4136a33dfe32f98f7d7cdd69a586f0fc63279864b952fb2cb0cbd9e",
+      "sourceBytes": 1639759,
+      "sourceSHA256": "bdbed60121b5adbe7e3bd2a9e2d0bcb9aba404fb2a2839b461f240d24668dc3e",
+      "sourceURL": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage?bbox=600000%2C4296000%2C624000%2C4320000&bboxSR=26915&imageSR=26915&size=600%2C600&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&f=image",
+      "validCells": 31333
+    },
+    {
+      "bounds": [
+        624000,
+        4296000,
+        648000,
+        4320000
+      ],
+      "bytes": 42557,
+      "corridorCells": 31446,
+      "file": "utm15-26-179.i16.gz",
+      "geoTransform": [
+        624000,
+        40,
+        0,
+        4320000,
+        0,
+        -40
+      ],
+      "maxDecimetres": 2780,
+      "minDecimetres": 1840,
+      "sha256": "cc844c443c2f6c1860af43d62716f72ba78b3fc682ed593c011676f93b23cbf7",
+      "sourceBytes": 1639759,
+      "sourceSHA256": "b925aa5fa8c97e1fae054dee5cd94816ce6651eb739c0f6976f811d9231d1c93",
+      "sourceURL": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage?bbox=624000%2C4296000%2C648000%2C4320000&bboxSR=26915&imageSR=26915&size=600%2C600&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&f=image",
+      "validCells": 31446
+    },
+    {
+      "bounds": [
+        648000,
+        4296000,
+        672000,
+        4320000
+      ],
+      "bytes": 44667,
+      "corridorCells": 31570,
+      "file": "utm15-27-179.i16.gz",
+      "geoTransform": [
+        648000,
+        40,
+        0,
+        4320000,
+        0,
+        -40
+      ],
+      "maxDecimetres": 2890,
+      "minDecimetres": 1888,
+      "sha256": "4b63974353a110714cab07b6a449b4a7ef08f7850b608ed119b6110a4c3c6aa8",
+      "sourceBytes": 1639759,
+      "sourceSHA256": "ea55fe6f34a06a67f4451d041ebbe441b7901dd0677fe730d8104c05ff8d94d6",
+      "sourceURL": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage?bbox=648000%2C4296000%2C672000%2C4320000&bboxSR=26915&imageSR=26915&size=600%2C600&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&f=image",
+      "validCells": 31570
+    },
+    {
+      "bounds": [
+        672000,
+        4296000,
+        696000,
+        4320000
+      ],
+      "bytes": 42427,
+      "corridorCells": 30810,
+      "file": "utm15-28-179.i16.gz",
+      "geoTransform": [
+        672000,
+        40,
+        0,
+        4320000,
+        0,
+        -40
+      ],
+      "maxDecimetres": 2252,
+      "minDecimetres": 1307,
+      "sha256": "5130cf0f3492adcc0f899a7e4822596ac5a0b53a2d35d65423ef0340cd63d546",
+      "sourceBytes": 1639759,
+      "sourceSHA256": "791bc78f512031d3894c2bda95ae537ee86301f2e13fd4d67fcbd73bce499925",
+      "sourceURL": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage?bbox=672000%2C4296000%2C696000%2C4320000&bboxSR=26915&imageSR=26915&size=600%2C600&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&f=image",
+      "validCells": 30810
+    },
+    {
+      "bounds": [
+        696000,
+        4272000,
+        720000,
+        4296000
+      ],
+      "bytes": 13646,
+      "corridorCells": 8637,
+      "file": "utm15-29-178.i16.gz",
+      "geoTransform": [
+        696000,
+        40,
+        0,
+        4296000,
+        0,
+        -40
+      ],
+      "maxDecimetres": 1951,
+      "minDecimetres": 1298,
+      "sha256": "0d1c03bfff2b62a391b716d306b0ecba67b224dc8baec308c78cac28a865518c",
+      "sourceBytes": 1639759,
+      "sourceSHA256": "bcbaa76bd1d3747aa9cad7aeb5a80d849efabd0095bcfd5693660e17a38edc43",
+      "sourceURL": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage?bbox=696000%2C4272000%2C720000%2C4296000&bboxSR=26915&imageSR=26915&size=600%2C600&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&f=image",
+      "validCells": 8637
+    },
+    {
+      "bounds": [
+        696000,
+        4296000,
+        720000,
+        4320000
+      ],
+      "bytes": 31201,
+      "corridorCells": 22527,
+      "file": "utm15-29-179.i16.gz",
+      "geoTransform": [
+        696000,
+        40,
+        0,
+        4320000,
+        0,
+        -40
+      ],
+      "maxDecimetres": 1952,
+      "minDecimetres": 1276,
+      "sha256": "f8b6de0d3effbe9796969d7655aedd46b1fc6870e3adf78cc276f9377ca0f6ed",
+      "sourceBytes": 1639759,
+      "sourceSHA256": "2bcaecf94286551dbd82ebc6c77bd7cfb6e69cfeb8a674b95bf36b339ccfcd98",
+      "sourceURL": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage?bbox=696000%2C4296000%2C720000%2C4320000&bboxSR=26915&imageSR=26915&size=600%2C600&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&f=image",
+      "validCells": 22527
+    },
+    {
+      "bounds": [
+        720000,
+        4272000,
+        744000,
+        4296000
+      ],
+      "bytes": 50364,
+      "corridorCells": 34899,
+      "file": "utm15-30-178.i16.gz",
+      "geoTransform": [
+        720000,
+        40,
+        0,
+        4296000,
+        0,
+        -40
+      ],
+      "maxDecimetres": 2022,
+      "minDecimetres": 721,
+      "sha256": "4b0731f10624e9936c0ba4e5a55ba6a91942f5b62b7353c3f72695e89345dc73",
+      "sourceBytes": 1639759,
+      "sourceSHA256": "45ad579b079a9179e63c62694eb27bff10e0a0e2c21776ac5b31e768af800d40",
+      "sourceURL": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage?bbox=720000%2C4272000%2C744000%2C4296000&bboxSR=26915&imageSR=26915&size=600%2C600&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&f=image",
+      "validCells": 34899
+    },
+    {
+      "bounds": [
+        744000,
+        4272000,
+        768000,
+        4296000
+      ],
+      "bytes": 6509,
+      "corridorCells": 4176,
+      "file": "utm15-31-178.i16.gz",
+      "geoTransform": [
+        744000,
+        40,
+        0,
+        4296000,
+        0,
+        -40
+      ],
+      "maxDecimetres": 1497,
+      "minDecimetres": 1178,
+      "sha256": "59846ed6df343be13a5ab20db7cb7b21f4f5d67ab9057e41230f631202ae54aa",
+      "sourceBytes": 1639759,
+      "sourceSHA256": "34bb42698b455006a9a0503aa23bbeea53aa3d087d6d8255bf9e91ab05bde177",
+      "sourceURL": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer/exportImage?bbox=744000%2C4272000%2C768000%2C4296000&bboxSR=26915&imageSR=26915&size=600%2C600&format=tiff&pixelType=F32&interpolation=RSP_BilinearInterpolation&renderingRule=%7B%22rasterFunction%22%3A%22None%22%7D&f=image",
+      "validCells": 4176
+    }
+  ],
+  "corridorMetresEachSide": 1000,
+  "counts": {
+    "chunks": 19,
+    "corridorCells": 503898,
+    "gameplayVerified": 0,
+    "playableIdentitiesAdded": 0,
+    "runtimeMapped": 0,
+    "validCells": 503898
+  },
+  "format": {
+    "cellMetres": 40,
+    "cellSelection": "cell center within metric route buffer",
+    "elevationUnits": "decimetres; rounded from source metres",
+    "height": 600,
+    "horizontalCRS": "EPSG:26915",
+    "noData": -32768,
+    "storage": "gzip; row-major north-to-south, west-to-east, signed little-endian int16",
+    "width": 600
+  },
+  "gameMileRange": [
+    0.0,
+    250.06
+  ],
+  "region": "Missouri I-70 Kansas City–St. Louis",
+  "routeSourceSHA256": "59459a78252e1785382626a96b4c1b83850efb7f930218b75d81aa7c888775e3",
+  "source": {
+    "attribution": "USGS National Map 3D Elevation Program (3DEP). December 22, 2026.",
+    "id": "3DEPElevation/ImageServer",
+    "provider": "U.S. Geological Survey",
+    "retrieved": "2026-12-25",
+    "serviceDataPublishedThrough": "December 21, 2026",
+    "serviceMetadataSHA256": "db2c6e4ecd56760d099c3fea162c5c7c4d5f79395f194fea17eb2eb8f7a58024",
+    "termsURL": "https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits",
+    "url": "https://elevation.nationalmap.gov/arcgis/rest/services/3DEPElevation/ImageServer",
+    "verticalDatum": "unspecified by these reprojected exports"
+  },
+  "status": "geometry-ready-bare-earth-reference",
+  "version": 1
+}
