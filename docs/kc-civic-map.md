@@ -1,6 +1,6 @@
 # Kansas City 3D civic map and travel tools
 
-The Dec 25, 2026 v23 includes 140 static resource destinations and 36 district map stops.
+The Dec 25, 2026 v24 includes 142 static resource destinations and 36 district map stops. It adds dedicated KC Water wastewater and stormwater service pages. Both publisher pages and the linked terms returned HTTP 200 on Dec 25. Blueback links to the pages and imports zero provider records. The publisher assigns no dataset ID or edition to these service pages. Offline menus retain the label and description. [Source review](civic-map/sources/civic-reference-v24.json)
 
 This batch adds a **City services & maps** dialog in the 3D game (or `/kc-3d?tab=civic`), a twelve-stop Third District map tour, and a direct Paraglider control. It preserves the existing city grid, GPS transform, street/terrain geometry, existing history tour and travel simulation. The external agency links are a public reference directory; Blueback is not an agency portal and neither reads account data nor submits requests. Locations are simulated game coordinates, not device geolocation.
 
