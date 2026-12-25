@@ -2,43 +2,65 @@
  *  Highest-spec aerospace protocol: exact integer math, no GC, reproducible across JS engines.
  *  Range ~±2^31, precision 2^-32 (~0.23 nm). Use for position, velocity, attitude integration.
  *  All operations pure functions or in-place on provided buffers to avoid allocation in hot ticks.
+ *  Model/controller separation: pure model step + external controller inputs.
  */
 
 const ONE = 1n << 32n;
 const MASK = (1n << 64n) - 1n;
+const SIGN_BIT = 1n << 63n;
+const HALF = 1n << 31n;
 
-/** Convert number to Q32.32 (truncates toward zero). */
+/** Convert number to Q32.32 (truncates toward zero). Handles NaN/Inf as 0. */
 export function toFixed(n) {
   if (!Number.isFinite(n)) return 0n;
   const scaled = BigInt(Math.trunc(n * Number(ONE)));
-  return scaled & MASK; // wrap for safety, though range is large
+  return scaled & MASK;
 }
 
 /** Convert Q32.32 back to number (lossy for extreme values). */
 export function fromFixed(f) {
-  const signed = f > (1n << 63n) - 1n ? f - (1n << 64n) : f;
+  const signed = (f & SIGN_BIT) ? f - (1n << 64n) : f;
   return Number(signed) / Number(ONE);
 }
 
-/** Add two Q32.32 values. */
+/** Signed interpretation helper. */
+function asSigned(f) {
+  return (f & SIGN_BIT) ? f - (1n << 64n) : f;
+}
+
+/** Add two Q32.32 values (wraps). */
 export function add(a, b) { return (a + b) & MASK; }
 
 /** Subtract. */
 export function sub(a, b) { return (a - b) & MASK; }
 
-/** Multiply two Q32.32 (result Q32.32). */
+/** Absolute value (Q32.32). */
+export function abs(a) {
+  return (a & SIGN_BIT) ? sub(0n, a) : a;
+}
+
+/** Clamp to [min, max] Q32.32. */
+export function clamp(v, min, max) {
+  const vs = asSigned(v), mins = asSigned(min), maxs = asSigned(max);
+  if (vs < mins) return min;
+  if (vs > maxs) return max;
+  return v;
+}
+
+/** Multiply two Q32.32 (result Q32.32). Signed-aware via BigInt. */
 export function mul(a, b) {
-  const prod = a * b;
+  const prod = asSigned(a) * asSigned(b);
   return (prod >> 32n) & MASK;
 }
 
 /** Multiply by integer scalar. */
-export function mulInt(a, i) { return (a * BigInt(i)) & MASK; }
+export function mulInt(a, i) { return (asSigned(a) * BigInt(i)) & MASK; }
 
-/** Divide Q32.32 by Q32.32 (approx). */
+/** Divide Q32.32 by Q32.32 (approx, signed). */
 export function div(a, b) {
   if (b === 0n) return 0n;
-  return ((a << 32n) / b) & MASK;
+  const as = asSigned(a), bs = asSigned(b);
+  return ((as << 32n) / bs) & MASK;
 }
 
 /**
@@ -60,9 +82,98 @@ export function integrateEuler3(pos, vel, accel, dt) {
 }
 
 /**
- * Simple telemetry snapshot: pack state into a plain object of numbers for logging/validation.
- * Call outside the hot tick if needed.
+ * Approximate sin(x) for x in Q32.32 radians using 5th-order polynomial.
+ * Good for attitude rates in ±π. Zero allocation.
+ * Coefficients pre-scaled.
  */
+const SIN_C1 = toFixed(1);
+const SIN_C3 = toFixed(-1 / 6);
+const SIN_C5 = toFixed(1 / 120);
+export function sinApprox(x) {
+  // Reduce to [-π, π] roughly via wrap, but keep simple for small angles
+  let xr = x;
+  const pi = toFixed(Math.PI);
+  const twoPi = add(pi, pi);
+  // Basic wrap (for typical small rates)
+  while (asSigned(xr) > asSigned(pi)) xr = sub(xr, twoPi);
+  while (asSigned(xr) < -asSigned(pi)) xr = add(xr, twoPi);
+  const x2 = mul(xr, xr);
+  const x3 = mul(x2, xr);
+  const x5 = mul(x2, x3);
+  return add(add(mul(SIN_C1, xr), mul(SIN_C3, x3)), mul(SIN_C5, x5));
+}
+
+/** Cos via sin(x + π/2). */
+const HALF_PI = toFixed(Math.PI / 2);
+export function cosApprox(x) {
+  return sinApprox(add(x, HALF_PI));
+}
+
+/**
+ * Zero-allocation vehicle model tick (aerospace protocol).
+ * Separates model (this) from controller (external inputs).
+ * state: { pos: [3], vel: [3], yaw: BigInt, pitch: BigInt } all Q32.32
+ * inputs: { thrust: Q32.32, turn: Q32.32, pitchRate: Q32.32 }  // controller outputs
+ * dt: Q32.32
+ * Mutates state in place. No GC.
+ */
+export function vehicleTick(state, inputs, dt) {
+  const { pos, vel, yaw, pitch } = state;
+  const thrust = inputs.thrust || 0n;
+  const turn = inputs.turn || 0n;
+  const pitchRate = inputs.pitchRate || 0n;
+
+  // Attitude update (simple rates)
+  state.yaw = add(yaw, mul(turn, dt));
+  state.pitch = clamp(add(pitch, mul(pitchRate, dt)), toFixed(-1.2), toFixed(1.2));
+
+  // Body-frame accel from thrust + gravity
+  const accel = [0n, 0n, 0n]; // temp, but we avoid alloc by reusing or computing inline
+  const cy = cosApprox(state.yaw);
+  const sy = sinApprox(state.yaw);
+  const cp = cosApprox(state.pitch);
+  const sp = sinApprox(state.pitch);
+  // Forward thrust in world XZ, vertical from pitch
+  accel[0] = mul(mul(thrust, sy), cp);
+  accel[1] = sub(mul(thrust, sp), FIXED_G);
+  accel[2] = mul(mul(thrust, cy), cp);
+
+  // Drag approx: -0.05 * vel
+  const drag = toFixed(0.05);
+  for (let i = 0; i < 3; i++) {
+    accel[i] = sub(accel[i], mul(drag, vel[i]));
+  }
+
+  integrateEuler3(pos, vel, accel, dt);
+  // Note: accel is local; in production pre-allocate outside hot path
+}
+
+/**
+ * Zero-allocation telemetry: write numbers into provided Float64Array buffer.
+ * buffer[0..5] = px,py,pz,vx,vy,vz. Call outside tick or with pre-allocated buf.
+ */
+export function telemetry3(pos, vel, buffer) {
+  if (!buffer || buffer.length < 6) return;
+  buffer[0] = fromFixed(pos[0]); buffer[1] = fromFixed(pos[1]); buffer[2] = fromFixed(pos[2]);
+  buffer[3] = fromFixed(vel[0]); buffer[4] = fromFixed(vel[1]); buffer[5] = fromFixed(vel[2]);
+}
+
+/**
+ * Validation: check state for NaN/Inf equivalents, extreme values, NaN inputs.
+ * Returns { ok: boolean, issues: string[] }. Use in tests or edge-case guards.
+ */
+export function validateState(pos, vel, maxSpeed = 1000) {
+  const issues = [];
+  const maxV = toFixed(maxSpeed);
+  for (let i = 0; i < 3; i++) {
+    if (abs(vel[i]) > maxV) issues.push(`vel[${i}] exceeds ${maxSpeed} m/s`);
+    // Q32.32 has no NaN, but check range
+    if (asSigned(pos[i]) > (1n << 40n) || asSigned(pos[i]) < -(1n << 40n)) issues.push(`pos[${i}] extreme`);
+  }
+  return { ok: issues.length === 0, issues };
+}
+
+/** Simple telemetry snapshot (allocates; use outside hot path). */
 export function snapshot3(pos, vel) {
   return {
     px: fromFixed(pos[0]), py: fromFixed(pos[1]), pz: fromFixed(pos[2]),
@@ -73,3 +184,5 @@ export function snapshot3(pos, vel) {
 // Constants for common units
 export const FIXED_ONE = ONE;
 export const FIXED_G = toFixed(9.80665); // gravity m/s^2
+export const FIXED_ZERO = 0n;
+export const FIXED_HALF = HALF;

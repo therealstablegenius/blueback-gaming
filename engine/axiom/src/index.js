@@ -5,3 +5,4 @@ export * from './ik.js';
 export * from './audio.js';
 export { AssetLibrary, instance, disposeTree } from './assets.js';
 export { createRenderer, applyResolution } from './renderer.js';
+export * from './fixedpoint.js';

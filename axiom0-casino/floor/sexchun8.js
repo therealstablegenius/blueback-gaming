@@ -83,6 +83,12 @@ export class Station {
     document.addEventListener('visibilitychange', () => { if (!this.live) return; if (document.hidden) this.rest(); else { this.n = -1; this.tick(); } }); setInterval(() => this.tick(), 500); this.duck(); this.draw();
     // Keep the box off the game's buttons (and, where it can, its read-outs and messages) as they come and go: see place().
     let queued = 0; const soon = () => { if (!queued) queued = requestAnimationFrame(() => { queued = 0; this.place(); }); };
+    // Explicit game dialogs can open/close without resizing or scrolling the document.
+    const priorityDialogs = document.querySelectorAll('[data-radio-priority]');
+    if (priorityDialogs.length && typeof MutationObserver === 'function') {
+      const observer = new MutationObserver(soon);
+      for (const dialog of priorityDialogs) observer.observe(dialog, { attributes: true, attributeFilter: ['class', 'hidden'] });
+    }
     addEventListener('resize', soon); addEventListener('scroll', soon, { capture: true, passive: true }); setInterval(() => this.place(), 1500); if (typeof ResizeObserver === 'function' && this.box) new ResizeObserver(soon).observe(this.box); // it grew (the player arrived, a longer song title): find room straight away
   }
   /** Hold the box's look as it is until the click from the current touch has been delivered (or 800 ms, if none comes). */
@@ -142,7 +148,11 @@ export class Station {
    * can. Only the position changes: the video is never moved in the page, so a song keeps playing.
    */
   place() {
-    const b = this.box; if (!b || document.hidden || this.settling || this.artistDialog?.open) return; const W = innerWidth, H = innerHeight, d = document.documentElement, scrolls = d.scrollHeight > H + 4;
+    const b = this.box; if (!b || document.hidden) return;
+    // An opt-in game dialog owns its layout; release any radio-imposed inline styles.
+    // This only changes placement, never station power, volume, media or the audio clock.
+    if (document.querySelector('[data-radio-priority]:not(.hidden):not([hidden])')) { this.undock(); return; }
+    if (this.settling || this.artistDialog?.open) return; const W = innerWidth, H = innerHeight, d = document.documentElement, scrolls = d.scrollHeight > H + 4;
     this.nodock ??= new WeakMap(); if (this.docked && this.redock(W, H, scrolls)) return;
     const x0 = b.offsetLeft, y0 = b.offsetTop, w = b.offsetWidth, h = b.offsetHeight, c = CORNERS[this.corner % 5], seen = this.scan(W, H, scrolls);
     const cost = (x, y) => this.cost(seen, x, y, w, h);
