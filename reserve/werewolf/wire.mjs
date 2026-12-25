@@ -59,6 +59,7 @@ export function wire(src, city, n) {
   if (city === 'ldn') o.hub = swap(o.hub, '      <a class="ww-cta" href="/london">PLAY LONDON</a>', `      <a class="ww-cta" href="/london">PLAY LONDON</a>\n      <a class="ww-ghost" href="/casino-floor/truth-ave.html?city=ldn&amp;night=${n}">NIGHT ${n}</a>`, 'hub link');
   if (city === 'dxb') o.hub = swap(o.hub, '      <a class="ww-cta" href="/dubai">PLAY DUBAI</a>', `      <a class="ww-cta" href="/dubai">PLAY DUBAI</a>\n      <a class="ww-ghost" href="/casino-floor/truth-ave.html?city=dxb&amp;night=${n}">NIGHT ${n}</a>`, 'hub link');
   if (city === 'cpt') o.hub = swap(o.hub, '<a class="ww-cta" href="/cape-town">AFRICA · CAPE TOWN</a>', `<a class="ww-cta" href="/cape-town">AFRICA · CAPE TOWN</a><a class="ww-ghost" href="/casino-floor/truth-ave.html?city=cpt&amp;night=${n}">CAPE TOWN NIGHT ${n}</a>`, 'hub link');
+  if (city === 'tyo') o.hub = swap(o.hub, '<a class="ww-cta" href="/tokyo">JAPAN · TOKYO</a>', `<a class="ww-cta" href="/tokyo">JAPAN · TOKYO</a><a class="ww-ghost" href="/casino-floor/truth-ave.html?city=tyo&amp;night=${n}">TOKYO NIGHT ${n}</a>`, 'hub link');
   return o;
 }
 export const read = (root) => Object.fromEntries(Object.entries(FILES).map(([k, f]) => [k, readFileSync(new URL(f, root), 'utf8')]));
