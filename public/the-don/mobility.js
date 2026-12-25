@@ -4,6 +4,7 @@ import {MobilityRenderer} from './mobility-render.js';
 import {suspendMobilityForGraphics} from './mobility-graphics.js';
 import {createMobilityRecords} from './mobility-records.js';
 import {orderedFleet,fleetSelection,renderFleetList} from './mobility-hangar.js';
+import {createAssetPreview} from './arsenal-preview.js';
 const $=id=>document.getElementById(id),query=new URLSearchParams(location.search);
 const embedded=query.get('embedded')==='1'&&window.parent!==window;
 if(embedded){$('campaign-return').textContent='‹ Surface mission';$('campaign-return').onclick=e=>{e.preventDefault();window.parent.postMessage('the-don-return-to-mission',location.origin)}}
@@ -11,6 +12,12 @@ const groups=[['all','All '+FLEET.length],['air','Aircraft'],['personal','Person
 let chosen=embedded?'dustkart':'zephyr',category=embedded?'land':'all',state=null,renderer=null,last=performance.now(),raf=0;
 const held=new MobilityMotion(), padInput=new MobilityInput();
 const records=createMobilityRecords(()=>window.localStorage);
+// The same PBR/LOD turntable used by the equipment catalog. A separate
+// graphics context is created only on explicit inspection, and is disposed
+// before acquiring the live operation renderer.
+const inspection=createAssetPreview({panel:$('vehicle-inspection'),host:$('vehicle-preview-canvas'),title:$('vehicle-preview-title'),turn:$('vehicle-preview-turn'),quality:$('vehicle-preview-quality'),stats:$('vehicle-preview-stats'),close:$('vehicle-preview-close')});
+$('inspect-vehicle').onclick=()=>inspection.show(chosen,$('inspect-vehicle'));
+
 let padStatus='',visible=!document.hidden,previousAttempt=null;
 try{$('role').value=JSON.parse(localStorage.getItem('bb-the-don-v1')||'{}').mode==='don'?'don':'ally'}catch{}
 for(const c of CAVES){const opt=document.createElement('option');opt.value=c.id;opt.textContent='Episode '+c.id+' · '+c.name;$('episode').append(opt)}
@@ -19,10 +26,10 @@ if(FLEET.some(c=>c.id===query.get('vehicle')&&(!embedded||c.kind==='land')))chos
 if(!embedded&&['ally','don'].includes(query.get('role')))$('role').value=query.get('role');
 if(embedded){$('episode').disabled=true;$('role').disabled=true}
 function hangarProfile(){return records.read()}
-function select(id,record=hangarProfile()){chosen=id;const c=fleetFor(id);$('selected-name').textContent=c.name;$('selected-type').textContent=c.kind.toUpperCase()+' · '+c.station.toUpperCase();$('selected-info').textContent=(reliefInfo(c.id)?reliefInfo(c.id)[1]+' Activate the auxiliary near a checkpoint and clear the ring to earn a support completion.':null)??(c.kind==='land'?'Explore the episode cave operations center with fictional rapid pulse effects.':c.kind==='sub'?'Underwater survey, depth control, systems reserve and virtual sonar pulse.':c.kind==='surface'?'Coastal hover course and rescue beacon.':'Pilot a fictional aircraft in formation with your AI partner.');const details=fleetSelection(c,record.profile,record.persistent);$('selected-stats').textContent=details.stats;$('selected-record').textContent=details.record;for(const b of $('fleet').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.craft===id))}
+function select(id,record=hangarProfile()){if(chosen!==id)inspection.close();chosen=id;const c=fleetFor(id);$('selected-name').textContent=c.name;$('selected-type').textContent=c.kind.toUpperCase()+' · '+c.station.toUpperCase();$('selected-info').textContent=(reliefInfo(c.id)?reliefInfo(c.id)[1]+' Activate the auxiliary near a checkpoint and clear the ring to earn a support completion.':null)??(c.kind==='land'?'Explore the episode cave operations center with fictional rapid pulse effects.':c.kind==='sub'?'Underwater survey, depth control, systems reserve and virtual sonar pulse.':c.kind==='surface'?'Coastal hover course and rescue beacon.':'Pilot a fictional aircraft in formation with your AI partner.');const details=fleetSelection(c,record.profile,record.persistent);$('selected-stats').textContent=details.stats;$('selected-record').textContent=details.record;for(const b of $('fleet').querySelectorAll('button'))b.setAttribute('aria-pressed',String(b.dataset.craft===id))}
 function list(){
  const record=hangarProfile(),crafts=orderedFleet({kind:category,order:$('fleet-order').value,embedded,profile:record.profile});
- if(!crafts.some(c=>c.id===chosen))chosen=crafts[0].id;
+ if(!crafts.some(c=>c.id===chosen)){inspection.close();chosen=crafts[0].id;}
  renderFleetList($('fleet'),crafts,chosen,id=>select(id));
  $('fleet-count').textContent=crafts.length+' craft';
  select(chosen,record);
@@ -87,6 +94,12 @@ function input(pad){
 function menuControls(){return [...(state?.status==='complete'?$('result'):$('hangar')).querySelectorAll('button,select')].filter(e=>!e.disabled&&!e.hidden&&e.getClientRects().length)}
 function menuPad(edges){
  const controls=menuControls();if(!controls.length)return;
+ // B / circle dismisses only the nonmodal inspection, with focus return.
+ if(!state&&!$('vehicle-inspection').hidden){
+  if(edges.includes(1)){$('vehicle-preview-close').click();return}
+  if(document.activeElement===$('vehicle-preview-title')){$('vehicle-preview-close').focus();return}
+ }
+
  let index=controls.indexOf(document.activeElement);
  if(index<0){controls[0].focus();index=0}
  const target=controls[index],back=edges.includes(12)||edges.includes(14),forward=edges.includes(13)||edges.includes(15);
@@ -143,6 +156,7 @@ function clearDebrief(){
  $('result-checkpoints').replaceChildren();$('result-previous').textContent='';$('result-previous').hidden=true;
 }
 function launch(next,previous=null){
+ inspection.close();
  held.clear();padInput.reset();clearGraphicsNotice();$('error').hidden=true;
  state=begin(next);previousAttempt=previous;
  try{
@@ -159,6 +173,7 @@ function launch(next,previous=null){
 function start(){launch(createMobility(chosen,$('role').value,Number($('episode').value)))}
 function retry(){if(!renderer?.canRender())return;const replay=replayMobility(state);if(replay)launch(replay.state,replay.previous)}
 function hangar(){
+ inspection.close();
  held.clear();state=null;previousAttempt=null;clearDebrief();clearGraphicsNotice();
  $('hud').hidden=true;$('result').hidden=true;$('pause').hidden=true;$('hangar').hidden=false;
  const old=renderer;renderer=null;
@@ -186,7 +201,7 @@ function suspendInput(){held.clear();padInput.reset();if(state?.status==='playin
 window.addEventListener('blur',()=>{visible=false;suspendInput()});
 window.addEventListener('focus',()=>{visible=!document.hidden;last=performance.now()});
 document.addEventListener('visibilitychange',()=>{visible=!document.hidden;last=performance.now();if(!visible)suspendInput()});
-window.addEventListener('pagehide',()=>{cancelAnimationFrame(raf);raf=0;suspendInput();if(state)hangar()});
+window.addEventListener('pagehide',()=>{inspection.close();cancelAnimationFrame(raf);raf=0;suspendInput();if(state)hangar()});
 window.addEventListener('pageshow',()=>{visible=!document.hidden;last=performance.now();if(!raf)raf=requestAnimationFrame(frame)});
 raf=requestAnimationFrame(frame);
 window.TheDonMobility={snapshot:()=>state?mobilitySnapshot(state):null,graphics:()=>state&&renderer?renderer.telemetry():null};document.body.dataset.ready='true';

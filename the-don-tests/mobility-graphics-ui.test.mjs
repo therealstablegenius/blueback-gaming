@@ -5,19 +5,24 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {registerHooks} from 'node:module';
 import {watchMobilityGraphics} from '../public/the-don/mobility-graphics.js';
+import {createAssetPreview} from '../public/the-don/arsenal-preview.js';
 
-test('vehicle screen freezes blind input, preserves course, restores only on command and permits hangar exit',async()=>{
+test('hangar preview uses the actual PBR adapter and releases it before live graphics; course loss stays recoverable',async()=>{
  class Element extends EventTarget{
   constructor(tag='div',id=''){super();this.tagName=tag.toUpperCase();this.id=id;this.dataset={};this.style={};this.children=[];this.attrs={};this.textContent='';this.hidden=false;this.disabled=false;this.value='';this.ownerDocument=doc}
-  append(...nodes){this.children.push(...nodes)}
+  append(...nodes){for(const node of nodes){node.parent=this;this.children.push(node)}}
+  get isConnected(){return Boolean(this.ownerDocument)}
+  closest(q){assert.equal(q,'[hidden]');for(let el=this;el;el=el.parent)if(el.hidden)return el;return null}
+  scrollIntoView(){}
+  remove(){if(this.parent){this.parent.children=this.parent.children.filter(e=>e!==this);this.parent=null}}
   replaceChildren(...nodes){this.children=nodes}
   setAttribute(k,v){this.attrs[k]=String(v)}
   getAttribute(k){return this.attrs[k]??null}
   getClientRects(){return this.hidden?[]:[{}]}
   focus(){doc.activeElement=this}
   blur(){doc.activeElement=null}
-  click(){if(!this.disabled)this.onclick?.()}
-  querySelectorAll(q){return q==='button'?this.children.filter(e=>e.tagName==='BUTTON'):[]}
+  click(){if(!this.disabled){this.onclick?.();this.dispatchEvent(new Event('click'))}}
+  querySelectorAll(q){return q==='button'||q==='button,select'?this.children.filter(e=>e.tagName==='BUTTON'||q==='button,select'&&e.tagName==='SELECT'):[]}
   querySelector(q){return q==='[aria-pressed=true]'?this.children.find(e=>e.attrs['aria-pressed']==='true'):null}
  }
  const ids=new Map(),doc=new EventTarget(),win=new EventTarget();
@@ -31,6 +36,8 @@ test('vehicle screen freezes blind input, preserves course, restores only on com
  doc.querySelectorAll=()=>[];
  const $=doc.getElementById;
  $('quality').value='auto';$('fleet-order').value='catalog';
+ $('hangar').append($('inspect-vehicle'),$('start'),$('vehicle-inspection'));
+ $('vehicle-inspection').append(...['vehicle-preview-title','vehicle-preview-canvas','vehicle-preview-close','vehicle-preview-turn','vehicle-preview-quality','vehicle-preview-stats'].map($));
  const saved=new Map();let writes=0;
  const storage={getItem:key=>saved.get(key)??null,setItem:(key,value)=>{writes++;saved.set(key,value)}};
  let buttons=[],axes=[0,0];
@@ -42,9 +49,21 @@ test('vehicle screen freezes blind input, preserves course, restores only on com
  });
  win.parent=win;win.localStorage=storage;
  Object.defineProperty(navigator,'getGamepads',{value:()=>[{index:0,id:'mock',connected:true,mapping:'standard',axes,buttons:Array.from({length:16},(_,i)=>({pressed:buttons.includes(i),value:+buttons.includes(i)}))}],configurable:true});
- const renders=[];
+ const renders=[],inspections=[];
+ globalThis.__donPreviewFactory=view=>createAssetPreview(view,{rendererFactory:()=>{
+  const r={domElement:new Element('canvas'),info:{render:{calls:0,triangles:0}},draws:0,closed:false,lost:false,
+   getContext(){return {isContextLost:()=>this.lost}},setPixelRatio(){},setSize(){},
+   render(scene,camera){this.draws++;this.camera=camera;this.root=scene.children.at(-1);
+    let calls=0,triangles=0;scene.traverseVisible(o=>{if(o.isMesh){calls++;triangles+=(o.geometry.index?.count??o.geometry.attributes.position.count)/3}});
+    this.info.render={calls,triangles};
+   },dispose(){this.closed=true},forceContextLoss(){this.lost=true}
+  };inspections.push(r);return r
+ }});
+ const watch=asset=>{let n=0;asset.addEventListener('dispose',()=>n++);return ()=>assert.equal(n,1)};
+
  class Renderer {
   constructor(host,quality,onChange){
+   assert.ok(inspections.every(r=>r.closed),'preview context must close before live graphics allocation');
    this.canvas=new EventTarget();this.host=host;this.lost=false;this.frames=0;
    this.gate=watchMobilityGraphics(this.canvas,()=>({isContextLost:()=>this.lost}),onChange);
    host.append(this.canvas);renders.push(this);
@@ -59,6 +78,8 @@ test('vehicle screen freezes blind input, preserves course, restores only on com
  }
  globalThis.__donGraphicsTestRenderer=Renderer;
  const hook=registerHooks({resolve(specifier,context,next){
+  if(specifier==='./arsenal-preview.js'&&context.parentURL?.endsWith('/mobility.js'))
+   return {url:'data:text/javascript,export const createAssetPreview=globalThis.__donPreviewFactory',shortCircuit:true};
   if(specifier==='./mobility-render.js'&&context.parentURL?.endsWith('/mobility.js'))
    return {url:'data:text/javascript,export const MobilityRenderer=globalThis.__donGraphicsTestRenderer',shortCircuit:true};
   return next(specifier,context);
@@ -67,7 +88,25 @@ test('vehicle screen freezes blind input, preserves course, restores only on com
   await import('../public/the-don/mobility.js');
   const tick=(n=1)=>{for(let i=0;i<n;i++){assert.ok(callback);clock+=16;callback(clock)}};
   const snap=()=>win.TheDonMobility.snapshot();
-  $('start').click();tick(3);assert.equal(snap().status,'playing');assert.equal(snap().id,'deepwatch');assert.equal(snap().role,'don');assert.equal(snap().episode,9);
+  const panel=$('vehicle-inspection'),trigger=$('inspect-vehicle'),canvas=$('vehicle-preview-canvas');
+  assert.equal(inspections.length,0);assert.ok(panel.hidden);assert.equal(writes,0);
+  trigger.click();assert.equal(inspections.length,1);assert.equal(panel.dataset.modelId,'deepwatch');assert.equal(snap(),null);
+  const preview=inspections[0],watches=new Set();preview.root.traverse(o=>{if(o.isMesh){watches.add(o.geometry);watches.add(o.material)}});
+  const released=[...watches].map(watch);
+  const high=Number(panel.dataset.triangles);$('vehicle-preview-quality').click();assert.ok(Number(panel.dataset.triangles)<high);
+  $('vehicle-preview-turn').click();assert.ok(preview.draws===3);tick(4);assert.equal(preview.draws,3,'no continuous hangar preview draws');assert.equal(writes,0);
+  // Sorting the same selection retains the context; selecting another closes it.
+  $('fleet-order').value='pace';$('fleet-order').dispatchEvent(new Event('change'));assert.equal(inspections.length,1);assert.equal(panel.dataset.modelId,'deepwatch');
+  $('fleet').children.find(e=>e.dataset.craft==='cairn').click();assert.ok(panel.hidden&&preview.closed&&preview.lost);assert.equal(canvas.children.length,0);released.forEach(check=>check());
+  trigger.click();assert.equal(panel.dataset.modelId,'cairn');
+  // Virtual standard gamepad B closes the nonmodal inspector and returns focus.
+  buttons=[1];tick();assert.ok(panel.hidden);assert.equal(doc.activeElement,trigger);buttons=[];tick();
+  $('fleet').children.find(e=>e.dataset.craft==='deepwatch').click();trigger.click();assert.equal(panel.dataset.modelId,'deepwatch');
+  // Pagehide releases the preview even without a live course.
+  win.dispatchEvent(new Event('pagehide'));assert.ok(panel.hidden);assert.equal(canvas.children.length,0);win.dispatchEvent(new Event('pageshow'));
+  trigger.click();assert.equal(panel.dataset.modelId,'deepwatch');
+  assert.equal(writes,0);assert.equal(renders.length,0);
+  $('start').click();assert.ok(panel.hidden);assert.equal(canvas.children.length,0);tick(3);assert.equal(snap().status,'playing');assert.equal(snap().id,'deepwatch');assert.equal(snap().role,'don');assert.equal(snap().episode,9);
   const renderer=renders[0];assert.equal(renders.length,1);
   buttons=[0];axes=[1,-1];tick();const before=snap();
   const beforeFrames=renderer.frames;
@@ -103,5 +142,5 @@ test('vehicle screen freezes blind input, preserves course, restores only on com
   assert.deepEqual(snap(),result);assert.equal(writes,afterWrites);
   renders[1].restore();tick();assert.equal($('retry').disabled,false);assert.deepEqual(snap(),result);
   $('retry').click();assert.equal(snap().status,'playing');assert.equal(renders.length,2);assert.equal(writes,afterWrites);
- }finally{hook.deregister();delete globalThis.__donGraphicsTestRenderer}
+ }finally{hook.deregister();delete globalThis.__donGraphicsTestRenderer;delete globalThis.__donPreviewFactory}
 });
