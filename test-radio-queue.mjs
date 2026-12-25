@@ -98,3 +98,97 @@ test('real MachineCore routes enforce admin access, same origin, safe request li
  const page=readFileSync('public/sexchun8-radio.html','utf8'), script=readFileSync('public/sexchun8-radio.js','utf8'),manifest=JSON.parse(readFileSync('public/mandingo-wave-radio.webmanifest','utf8'));
  assert.equal(manifest.name,'Mandingo Wave Radio');assert.equal(manifest.start_url,'/mandingo-wave-radio');assert.equal(manifest.display,'standalone');assert.match(page,/rel="manifest" href="\/mandingo-wave-radio.webmanifest"/);assert.match(page,/id="local-clock"/);assert.match(page,/id="share-station"/);assert.match(page,/no game account required/i);assert.match(script,/navigator\.share/);assert.match(script,/beforeinstallprompt/);
  });
+
+test('public queue validates bounded shapes and projects only public display fields',async()=>{
+ const {validatePublicQueue}=await import('./public/radio-queue-client.js');
+ const active={id:'a',name:'Listener',message:'Hello',starts_at:now,ends_at:now+20,url:'https://youtu.be/reference',source_hash:'private'};
+ const valid={serverTime:now,active,upcoming:[],requests:[{id:'b',message:'Track',created:now,url:'private',name:'private'}]};
+ const clean=validatePublicQueue(valid);
+ assert.deepEqual(clean.active,{id:'a',name:'Listener',message:'Hello',starts_at:now,ends_at:now+20});
+ assert.deepEqual(clean.requests,[{id:'b',message:'Track',created:now}]);
+ for(const malformed of [null,{}, {...valid,serverTime:'abc'}, {...valid,active:{...active,ends_at:now}}, {...valid,upcoming:null}, {...valid,requests:[{id:'b',message:'x'.repeat(161),created:now}]}, {...valid,upcoming:Array(31).fill(active)}]){
+  assert.throws(()=>validatePublicQueue(malformed),/invalid queue/);
+ }
+});
+
+test('radio network boundary times out stalled headers and bodies without retrying writes',async()=>{
+ const {radioApi}=await import('./public/radio-queue-client.js');
+ let count=0;
+ const wait=signal=>new Promise((_,reject)=>signal.addEventListener('abort',()=>reject(new DOMException('Aborted','AbortError')),{once:true}));
+ const stalled=(_path,{signal})=>{count++;return wait(signal);};
+ await assert.rejects(radioApi('/api/radio/queue',{}, {fetchImpl:stalled,timeoutMs:15}),/connection interrupted/i);
+ assert.equal(count,1);
+ await assert.rejects(radioApi('/api/radio/queue',{method:'POST'}, {fetchImpl:stalled,timeoutMs:15}),/may have been received/);
+ assert.equal(count,2);
+ const stalledBody=async(_path,{signal})=>({ok:true,json:()=>wait(signal)});
+ await assert.rejects(radioApi('/api/admin/radio/queue',{}, {fetchImpl:stalledBody,timeoutMs:15}),/connection interrupted/i);
+ assert.equal(await radioApi('/api/radio/queue',{}, {fetchImpl:async(path,options)=>{
+  assert.equal(path,'/api/radio/queue');assert.equal(options.cache,'no-store');assert.equal(options.credentials,'same-origin');
+  return {ok:true,json:async()=>123};
+ }}),123);
+ await assert.rejects(radioApi('https://example.invalid/music',{}, {fetchImpl:()=>{throw Error('must not fetch')}}),/Invalid station endpoint/);
+});
+
+test('paused or offline standalone queue clears stale moderated content and discards late polls',async()=>{
+ // Minimal DOM fixture, not a browser accessibility or layout test.
+ class Element {
+  constructor(){this.children=[];this.events={};this.value='';this.textContent='';}
+  addEventListener(name,fn){this.events[name]=fn;}
+  setAttribute(){}
+  replaceChildren(...children){this.children=children;this.textContent='';}
+ }
+ const elements=new Map(),get=id=>{if(!elements.has(id))elements.set(id,new Element());return elements.get(id);};
+ const previous={document:globalThis.document,window:globalThis.window,fetch:globalThis.fetch,setInterval:globalThis.setInterval};
+ const pending=[];
+ try{
+  globalThis.document={getElementById:get,createElement:()=>new Element(),addEventListener(){},hidden:false};
+  globalThis.window={addEventListener(){}};
+  globalThis.setInterval=()=>0;
+  globalThis.fetch=(_path,_options)=>new Promise(resolve=>pending.push(resolve));
+  await import('./public/sexchun8-radio.js');
+  const flush=()=>new Promise(resolve=>setImmediate(resolve));
+  assert.equal(pending.length,1);
+  const present={serverTime:now,active:{id:'a',name:'DJ',message:'Approved',starts_at:now,ends_at:now+20},upcoming:[],requests:[]};
+  const reply=(i,data)=>pending[i]({ok:true,json:async()=>data});
+  reply(0,present);await flush();
+  assert.equal(get('onair').children[1].textContent,'Approved');
+  get('refresh').events.click();assert.equal(pending.length,2);
+  get('monitor').events.click();assert.equal(get('connection').textContent,'QUEUE PAUSED');
+  assert.equal(get('onair').textContent,'Queue paused.');
+  get('monitor').events.click();assert.equal(pending.length,3);
+  reply(1,present);await flush();assert.equal(get('onair').textContent,'Queue paused.');
+  reply(2,{serverTime:now,active:null,upcoming:[],requests:[]});await flush();
+  assert.equal(get('onair').children[0].textContent,'No approved shout-out on air.');
+  get('refresh').events.click();reply(3,present);await flush();
+  assert.equal(get('onair').children[1].textContent,'Approved');
+  get('refresh').events.click();reply(4,{});await flush();
+  assert.match(get('onair').textContent,/unavailable/);assert.equal(get('connection').textContent,'QUEUE OFFLINE · RETRYING');
+  get('refresh').events.click();reply(5,{serverTime:now,active:null,upcoming:[],requests:[]});await flush();
+  assert.equal(get('connection').textContent,'QUEUE CONNECTED');assert.equal(get('onair').children[0].textContent,'No approved shout-out on air.');
+ }finally{
+  Object.assign(globalThis,previous);
+ }
+});
+
+test('queue client module is available on both local and production asset routes',async()=>{
+ const {localServer,openStore}=await import('./local.mjs');
+ const {MachineCore}=await import('./src/machine.ts');
+ const store=openStore();
+ const core=new MachineCore(store,'radio-test-only-admin-key-'.repeat(2));
+ const server=localServer(core);
+ await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(0,'127.0.0.1',resolve);});
+ try{
+  const origin='http://127.0.0.1:'+server.address().port;
+  const response=await fetch(origin+'/radio-queue-client.js');
+  assert.equal(response.status,200);assert.match(response.headers.get('content-type'),/javascript/);
+  assert.match(await response.text(),/export async function radioApi/);
+  assert.equal(siteAssetPath('/radio-queue-client.js'),'/radio-queue-client.js');
+  for(const path of ['/mandingo-wave-radio','/sexchun8-radio']){
+   const page=await fetch(origin+path);assert.equal(page.status,200);
+   assert.match(page.headers.get('content-security-policy'),/frame-src 'none'/);
+   assert.match(await page.text(),/MANDINGO WAVE RADIO/);
+  }
+ }finally{
+  await new Promise(resolve=>server.close(resolve));store.db.close();
+ }
+});
