@@ -1,3 +1,32 @@
+# Blueback street inventory v43 • 2026-12-25 CST
+
+**9,581 distinct source-backed identities** remain in the playable inventory, **419 below 10,000**. This batch bundles source geometry for **50 existing London streets** and confirms source-to-live tile agreement for **54 existing Kansas City metro streets**. No new identity qualifies for the count this pass.
+
+| Playable area | Identified | Bundled source geometry | Bundled or sampled live geometry | Local gameplay samples |
+|---|---:|---:|---:|---:|
+| London |976|453|453|453|
+| Kansas City metro (KC3D / Truth Ave exterior) |7,673|89|5,316|107|
+| St. Louis |168|111|111|111|
+| Columbia |149|129|129|129|
+| Jefferson City |115|93|93|93|
+| I-70 Across Missouri |1|1|1|1|
+| Anchorage |61|2|2|2|
+| Cape Town |223|0|0|0|
+| Dubai |132|0|0|0|
+| Tokyo |83|0|0|0|
+| **Total** |**9,581**|**878**|**6,105**|**896**|
+
+The [London source review](sources/london-v43-road-review-2026-12-25.json) compared the dated Greater London Geofabrik extract against existing runtime ways and local inventory rows. It checked 66 selected way IDs and their current versions and tags using three bounded OSM requests. Four ways remain held for source review. The [geometry catalog](london-v43-integrated.json) and [validation gate](london-v43-gate.json) cover 62 newly bundled public surface ways, including portions of Shad Thames, Upper Ground, Queen Victoria Street and Park Street. Desktop and touch each matched 1,135 sampled source labels and WGS84 round trips with zero blocked probes. The previous offline runtime missed all 1,135 labels and blocked 204 probes. The Ufford Street smoke moved 15.23 m walking and 6.80 m driving on both layouts with the expected street label. The existing playable box is unchanged. Widths remain modeled where absent from the source. These checks cover sampled centerlines, clearance and map projection, with whole-street navigation, surveyed widths and independent lane geometry still open. © OpenStreetMap contributors, [ODbL](https://www.openstreetmap.org/copyright).
+
+The [Kansas City tile evidence](kc-metro-v43/) contains 54 matches across six municipal or county areas. The read-only check requested 24 tiles and reused one road-only tile. Five requests remained unavailable after a retry, covering 14 unchecked references. The game decoder agreed with 54 of the 60 available source references. Six spelling or canonical-name differences remain held. The largest accepted decoder offset was 0.0462 m from the retained source sample. The public tile geometry remains provider-dependent. A desktop fixture walked 1.50 m and drove 1.80 m on NW Highcliffe Court. A touch fixture walked 1.56 m and drove 1.81 m on Prairie Creek Drive. Both kept the expected HUD street and updated simulated WGS84 coordinates. The remaining 52 new matches lack comparable gameplay samples. Across the full inventory 3,476 lack bundled or sampled live geometry, and 8,685 lack local gameplay samples. [Census TIGERweb source](https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Transportation/MapServer)
+
+The existing search reviewed 64 London uncounted name groups for existing-boundary overlap, aliases and access status. The Camden Flitcroft Street source geometry clips to a fragment outside the offline playable box. The City of London Panyer Alley source fragment is also beyond that offline edge. The Southwark street list records Horsemongers Mews as private. These examples stay out of the playable total. The two Wicked Cricket preview candidates remain held while production opens Series 1 and their corridors stay gated. Non-georeferenced interiors and fictional roads remain outside the inventory. [Camden traffic schedule](https://www.camden.gov.uk/documents/d/guest/moving-traffic-map-based-consolidation-notice-of-proposal-dated-14-may-2026) · [City of London Panyer Alley record](https://democracy.cityoflondon.gov.uk/documents/s131107/19-00939-FULL%20Committee%20Report.pdf) · [Southwark street list](https://services.southwark.gov.uk/assets/attach/8432/Street-list-June-2020.pdf)
+
+
+Read-only public checks on `6280074` and `a74d887` each matched 12 served map modules and all 18 map routes. Genine and Wicked Cricket both returned their published entry pages on `a74d887`. The six-city browser sweep passed all 23,288 existing source-label samples with zero blocked probes across desktop and touch. The rebased build passed the prior 915-point London replay and the Golden Jubilee and Millennium bridge regression, with 70 bridge checkpoints and four approach HUD/GPS samples on each layout. I-70 passed ten MoDOT checkpoints and local driving on each layout.
+
+---
+
 # Blueback street inventory v42 • 2026-12-24 CST
 
 The inventory remains at **9,581 distinct source-backed identities**, with **419 to reach 10,000**. This candidate bundles 56 surface ways for **33 existing London identities**. The earlier bridge and approach records remain in the atlas.

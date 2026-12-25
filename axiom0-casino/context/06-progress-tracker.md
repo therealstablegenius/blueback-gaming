@@ -1,5 +1,11 @@
 # 06 — Progress Tracker
 
+## 2026-12-25 — London v43, Kansas City tile evidence and civic v18 (tested candidate)
+
+- Bundled 62 source-reviewed London ways covering 50 existing identities. Both layouts passed 1,135 label and coordinate probes. Kansas City confirmed 54 exact source-to-tile matches and two local gameplay samples. Civic v18 adds MoDOT Improve I-70 Kansas City and the Mary Williams-Neal Community Center map stop.
+- Candidate on `a74d887` passed 359 root checks plus 22 mock adapter checks, 197 release tests, five SaaS tests, the full casino build, 20 Genine tests, 51 nested casino tests and both civic layouts. The complete browser audio suite passed in isolation after one zero-peak result on Studio pad 7 during concurrent browser checks. Physical speaker playback remains unverified.
+- Read-only casino checks on `a74d887` matched 93 asset hashes and 27 published routes. All ten room types rendered at desktop and touch widths in the disposable demo. The demo accepted five local settlements, refused the altered export, and recovered from both the failed restart and delayed restart fixtures. No reproducible casino defect required a code change.
+
 ## 2026-12-24 — London v42, civic v17 and Genine route coordinates (tested candidate)
 
 - Bundled 56 reviewed London ways for 33 existing streets. Both layouts passed 915 centerline checkpoints and the same-name filter fixture. Existing bridge, approach, six-city and I-70 regressions passed on the earlier unchanged map build.
