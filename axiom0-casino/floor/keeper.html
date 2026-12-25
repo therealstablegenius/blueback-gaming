@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Keeper of the Rage | Blueback Gaming</title>
+<meta name="description" content="He got up off the floor. Now he walks nine real Kansas City corridors to take back his name. 81 episodes on real blocks, from I-70 to City Hall.">
+<meta name="theme-color" content="#090a0d">
+<link rel="canonical" href="https://bluebackgaming.com/keeper-of-the-rage">
+<meta property="og:title" content="Keeper of the Rage">
+<meta property="og:description" content="Nine real Kansas City corridors. 81 episodes. One name to take back.">
+<meta property="og:image" content="https://bluebackgaming.com/casino-floor/keeper-share.jpg">
+<link rel="stylesheet" href="keeper.css">
+</head>
+<body>
+<main id="game">
+  <div id="stage"><canvas id="view" aria-label="The Keeper, walking a Kansas City street"></canvas><div id="burn"></div></div>
+  <div id="hud" hidden>
+    <div id="meters" data-noread>
+      <div class="meter rage"><b>RAGE</b><i><u id="m-rage"></u></i><span id="n-rage"></span></div>
+      <div class="meter composure"><b>COMPOSURE</b><i><u id="m-composure"></u></i><span id="n-composure"></span></div>
+      <div class="meter heat"><b>HEAT</b><i><u id="m-heat"></u></i><span id="n-heat"></span></div>
+      <div class="meter breath"><b>BREATH</b><i><u id="m-breath"></u></i><span></span></div>
+    </div>
+    <div id="gps" data-noread><strong id="g-street"></strong><span id="g-fix"></span></div>
+    <div id="count" data-noread></div>
+    <button type="button" id="pause" aria-label="Pause">II</button>
+  </div>
+  <p id="line" aria-live="polite"></p>
+  <div id="pad" hidden data-noread>
+    <div><button type="button" data-k="l" aria-label="Walk left">&#9664;</button><button type="button" data-k="r" aria-label="Walk right">&#9654;</button></div>
+    <div><button type="button" data-k="h">HOLD</button><button type="button" data-k="f">FILE</button><button type="button" data-k="m" class="red">MARK</button><button type="button" data-k="j" class="big">JUMP</button></div>
+  </div>
+  <p id="load" hidden data-noread>Putting the block together</p>
+
+  <section id="home" class="page">
+    <header><h1>Keeper of the Rage</h1><p id="tag">He got up off the floor. Now he walks nine real Kansas City corridors to take back his name.</p></header>
+    <div class="cols">
+      <div class="mapbox"><canvas id="city" role="img" aria-label="A map of Kansas City with the nine corridors marked"></canvas><p id="where" aria-live="polite"></p><div class="row"><button type="button" id="near">How far am I?</button><a id="walk" class="btn" href="/kc-3d">Walk this block in 3D</a></div><p class="fine">Your location stays on this device. It is only used to measure the distance.</p></div>
+      <div class="side">
+        <h2 id="s-name"></h2><p id="s-mod" class="mod"></p><p id="s-rule"></p>
+        <div id="series" class="nine" role="group" aria-label="Series" data-noread></div><div id="stages" class="nine" role="group" aria-label="Episode" data-noread></div>
+        <h3 id="e-name"></h3><p id="e-beat"></p>
+        <button type="button" id="go" class="btn main">Walk it</button>
+        <p id="score" data-noread></p>
+        <details><summary>Ledger log</summary><ol id="log" data-noread></ol><div class="row"><button type="button" id="export">Export Run JSON</button><button type="button" id="reset">Reset</button></div></details>
+        <details><summary>Sound, picture and controls</summary><div class="row"><button type="button" id="mute">Sound: on</button><button type="button" id="flat">Picture: 3D</button><button type="button" id="again">Watch the opening</button></div><p class="fine" data-noread>Arrows or A and D walk. Space or W jumps. Shift or H holds your breath and your ground. F files. E stamps a black mark. P pauses.</p></details>
+        <p class="fine"><a href="/casino-floor/">All games</a> <a href="/privacy/keeper-of-the-rage">Privacy</a></p>
+      </div>
+    </div>
+    <p class="fine credit">Streets: U.S. Census Bureau TIGER. Buildings: FEMA / ORNL USA Structures (CC BY 4.0). Addresses: U.S. DOT National Address Database. The streets and buildings are real. The stores, the rooms and the people are invented.</p>
+  </section>
+
+  <section id="film" class="page mid" hidden>
+    <div id="warn"><h2>Before it starts</h2><p>The opening is real footage of a man lying on a floor while somebody stands over him. It runs fifteen seconds. You can skip it.</p><div class="row"><button type="button" id="watch" class="btn main">Watch it</button><button type="button" id="skip" class="btn">Skip it</button></div></div>
+    <div id="reel" hidden><video id="floor" playsinline preload="none" poster="keeper-floor.jpg"><source src="keeper-floor.mp4" type="video/mp4"></video><button type="button" id="cut" class="btn">Skip</button></div>
+  </section>
+
+  <section id="card" class="page mid" hidden><div><p id="c-top" class="mod"></p><h2 id="c-head"></h2><p id="c-beat"></p><p id="c-line" class="say"></p><p id="c-hint"></p><div id="c-row" class="row"></div></div></section>
+</main>
+<script type="module" src="keeper.js"></script>
+</body>
+</html>
