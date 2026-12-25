@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 // The floor package is CommonJS in Node, but browsers load this standalone file as an ES module.
 const source = await readFile(new URL('../axiom0-casino/floor/live-feeds.js', import.meta.url));
-const {anchorageLevel, tideText, kingstonStage, stageText, renderLive, regionForMile, LIVE} = await import('data:text/javascript;base64,'+source.toString('base64'));
+const {stlStage, stlStageText, anchorageLevel, tideText, kingstonStage, stageText, renderLive, regionForMile, LIVE} = await import('data:text/javascript;base64,'+source.toString('base64'));
 const measure = 'http://environment.data.gov.uk/flood-monitoring/id/measures/3400TH-level-stage-i-15_min-mASD';
 const row = {measure,dateTime:'2026-12-25T17:45:00Z',value:4.552};
 const t = Date.parse(row.dateTime);
@@ -63,4 +63,24 @@ test('variable decimal precision and newest eligible reading in unordered hour',
   const data = [next,null,tide,{...tide,t:'2026-12-25 19:00',f:'1,0,0,0'}];
   assert.equal(anchorageLevel({metadata:{id:'9455920'},data},obs+720000).metres,7.93);
   for (const v of ['0','1.2','-1.23']) assert.equal(level({...tide,v}).metres,Number(v));
+});
+
+const stlProps={monitoring_location_id:'USGS-07010000',parameter_code:'00065',statistic_id:'00011',unit_of_measure:'ft',time:'2026-12-25T19:30:00+00:00',value:'2.37',approval_status:'Provisional',qualifier:null};
+const stlNow=Date.parse(stlProps.time);
+const stlFeature=properties=>({type:'Feature',properties});
+const stlCollection=(...properties)=>({type:'FeatureCollection',features:properties.map(stlFeature)});
+test('St Louis accepts only timestamped fixed-station gage height in feet',()=>{
+ const parse=(changes={},now=stlNow)=>stlStage(stlCollection({...stlProps,...changes}),now);
+ const sample=parse(); assert.deepEqual(sample,{station:'USGS-07010000',at:stlNow,feet:2.37,quality:'Provisional'});
+ assert.match(stlStageText(sample,stlNow,false),/^Observed 2026-12-25 19:30 UTC · 2\.37 ft .*provisional/);
+ assert.match(stlStageText(sample,stlNow+3600000,true),/^Cached · Delayed observation/);
+ assert.match(stlStageText(sample,stlNow+21600000,true),/unavailable/);
+ assert.equal(parse({},stlNow-1),null);assert.equal(parse({},stlNow+21600000),null);
+ for(const changes of [{monitoring_location_id:'USGS-07010001'},{parameter_code:'00060'},{statistic_id:'00003'},{unit_of_measure:'m'},{qualifier:'estimated'},{approval_status:'Unknown'},{time:'2026-02-31T19:30:00+00:00'},{time:'2026-12-25T19:30:00-06:00'},{value:'NaN'},{value:''},{value:2.37},{value:'-99'},{value:'2e2'}])
+   assert.equal(parse(changes,stlNow),null);
+ assert.equal(parse({value:'-1.2',approval_status:'Approved'}).feet,-1.2);
+ assert.equal(stlStage({predictions:[stlProps]},stlNow),null);
+ const earlier={...stlProps,time:'2026-12-25T19:15:00Z',value:'2.3'};
+ assert.equal(stlStage(stlCollection(earlier,stlProps),stlNow).feet,2.37);
+ assert.equal(stlStage(stlCollection(earlier,stlProps,earlier),stlNow),null);
 });

@@ -1,5 +1,5 @@
 /**
- * Fixed regional public feeds. Missouri uses link-outs. London and Anchorage offer station observations on request.
+ * Fixed regional public feeds. Missouri uses link-outs; St. Louis, London and Anchorage offer station observations on request.
  * Scanner audio stays on Broadcastify / LiveATC / PulsePoint: their terms don't allow re-streaming it inside
  * another app, so the games link to them instead of playing them. Traffic cameras: MoDOT's Traveler
  * Information Map (statewide), KC Scout (Kansas City), Gateway Guide (St. Louis).
@@ -95,17 +95,52 @@ export function tideText(sample, now, cached) {
     sample.metres.toFixed(3) + ' m relative to mean lower low water (preliminary).';
 }
 
-function gaugePanel(el, alaska) {
+// Fixed Mississippi River at St. Louis (not water depth or a navigation advisory).
+const stlURL = 'https://api.waterdata.usgs.gov/ogcapi/v1/collections/latest-continuous/items?monitoring_location_id=USGS-07010000&parameter_code=00065&limit=2&f=json';
+function usableSTL(sample, now) {
+  return sample?.station === 'USGS-07010000' && ['Provisional','Approved'].includes(sample.quality) &&
+    Number.isFinite(sample.at) && sample.at <= now && now-sample.at < expiry &&
+    Number.isFinite(sample.feet) && sample.feet >= -50 && sample.feet <= 100;
+}
+export function stlStage(data,now) {
+  if(data?.type !== 'FeatureCollection' || !Array.isArray(data.features) || data.features.length > 2) return null;
+  let newest = null;
+  for(const feature of data.features){
+    const p=feature?.properties;
+    if(feature?.type !== 'Feature' || p?.monitoring_location_id !== 'USGS-07010000' ||
+       p.parameter_code !== '00065' || p.statistic_id !== '00011' || p.unit_of_measure !== 'ft' ||
+       p.qualifier !== null || typeof p.value !== 'string' || !/^-?\d{1,3}(?:\.\d{1,3})?$/.test(p.value) ||
+       typeof p.time !== 'string' || !/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:Z|\+00:00)$/.test(p.time)) continue;
+    const iso=p.time.replace(/Z$|\+00:00$/,'.000Z');
+    const sample={station:p.monitoring_location_id,quality:p.approval_status,at:Date.parse(p.time),feet:Number(p.value)};
+    if(usableSTL(sample,now) && new Date(sample.at).toISOString()===iso &&
+       (!newest || sample.at>newest.at)) newest=sample;
+  }
+  return newest;
+}
+export function stlStageText(sample,now,cached){
+  if(!usableSTL(sample,now))return 'Reading unavailable. You can still resume your run.';
+  const time=new Date(sample.at).toISOString().slice(0,16).replace('T',' ');
+  return (cached?'Cached · ':'')+(now-sample.at>=delayed?'Delayed observation':'Observed')+' '+time+' UTC · '+
+    sample.feet.toFixed(2)+' ft relative to local gauge datum ('+sample.quality.toLowerCase()+').';
+}
+
+const gaugeMemory = new Map(), gaugeCleanup = new WeakMap();
+function gaugePanel(el, region) {
+  const alaska=region==='anc', stl=region==='stl';
   const button = document.createElement('button');
   button.type = 'button';
   button.className = 'live-link';
-  button.textContent = alaska ? 'Check Anchorage water level · NOAA' : 'Check Thames level at Kingston · Environment Agency';
+  button.textContent = stl ? 'Check Mississippi River level · USGS' : alaska ? 'Check Anchorage water level · NOAA' : 'Check Thames level at Kingston · Environment Agency';
   const status = document.createElement('p');
   status.className = 'mono';
   status.setAttribute('role', 'status');
   const info = document.createElement('p');
   info.className = 'live-fine';
-  if (alaska) {
+  if (stl) {
+    info.textContent = 'USGS · Mississippi River at St. Louis · Station 07010000. Local gauge stage only; not water depth or navigation guidance. ';
+    const source=document.createElement('a');source.className='live-link';source.href='https://waterdata.usgs.gov/monitoring-location/USGS-07010000/';source.textContent='USGS station (new tab)';source.target='_blank';source.rel='noopener noreferrer';info.append(source);
+  } else if (alaska) {
     info.textContent = 'NOAA CO-OPS · Anchorage, Alaska · Station 9455920. Local water level only. Do not use for navigation.';
   } else {
     info.textContent = 'Upstream of central London. For game context only. This uses Environment Agency flood and river level data from the real-time data API (Beta). ';
@@ -117,32 +152,35 @@ function gaugePanel(el, alaska) {
     licence.rel = 'noopener noreferrer';
     info.append(licence);
   }
-  const key = alaska ? 'bb-anchorage-9455920-MLLW-v1' : cacheKey;
-  const valid = alaska ? usableTide : usable;
-  const describe = alaska ? tideText : stageText;
-  const parse = alaska ? anchorageLevel : kingstonStage;
+  const key = stl ? 'bb-stl-07010000-stage-ft-v1' : alaska ? 'bb-anchorage-9455920-MLLW-v1' : cacheKey;
+  const valid = stl ? usableSTL : alaska ? usableTide : usable;
+  const describe = stl ? stlStageText : alaska ? tideText : stageText;
+  const parse = stl ? stlStage : alaska ? anchorageLevel : kingstonStage;
   const delayAt = alaska ? tideDelay : delayed, expireAt = alaska ? tideExpiry : expiry;
   el.append(button, status, info);
 
-  let attempted = -Infinity, sample = null, cached = true, pending = false, timer;
+  let attempted = -Infinity, sample = null, cached = true, pending = false, timer, controller, disposed=false;
+  let saved=gaugeMemory.get(key);
+  try { const stored=JSON.parse(sessionStorage.getItem(key)); if(stored && (!saved || stored.attempted>saved.attempted))saved=stored; } catch { /* memory fallback */ }
   try {
-    const saved = JSON.parse(sessionStorage.getItem(key));
     if (Number.isFinite(saved?.attempted) && saved.attempted <= Date.now()) {
       attempted = saved.attempted;
       if (valid(saved.sample, Date.now())) sample = saved.sample;
     }
   } catch { /* Session storage is optional. */ }
   function save() {
+    gaugeMemory.set(key,{attempted,sample});
     try { sessionStorage.setItem(key, JSON.stringify({ attempted, sample })); } catch { /* memory only */ }
   }
   function draw() {
     clearTimeout(timer);
+    if(disposed)return;
     const now = Date.now();
     const wait = attempted <= now ? attempted + cooldown - now : 0;
     button.setAttribute('aria-disabled', String(pending || wait > 0));
     const hint = wait > 0 ? ' Next check from ' + new Date(attempted + cooldown).toISOString().slice(11, 19) + ' UTC.' : '';
-    const text = pending ? (alaska ? 'Checking Anchorage station…' : 'Checking Kingston gauge…') : attempted === -Infinity
-      ? (alaska ? 'Select to request a preliminary observation from NOAA.' : 'Select to request a reading from the Environment Agency.')
+    const text = pending ? (stl ? 'Checking St. Louis gauge…' : alaska ? 'Checking Anchorage station…' : 'Checking Kingston gauge…') : attempted === -Infinity
+      ? (stl ? 'Select to request a USGS observation.' : alaska ? 'Select to request a preliminary observation from NOAA.' : 'Select to request a reading from the Environment Agency.')
       : describe(sample, now, cached) + hint;
     if (status.textContent !== text) status.textContent = text;
     if (pending || !el.isConnected) return;
@@ -152,37 +190,39 @@ function gaugePanel(el, alaska) {
   }
   button.addEventListener('click', async () => {
     const now = Date.now();
-    if (pending || document.hidden || el.closest('.hidden, [hidden]') ||
+    if (disposed || pending || document.hidden || el.closest('.hidden, [hidden]') ||
         (attempted <= now && now - attempted < cooldown)) return;
     attempted = now;
     pending = true;
     cached = true;
     save();
     draw();
-    const controller = new AbortController();
+    controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 8000);
     try {
-      const response = await fetch(alaska ? anchorageURL : endpoint, { signal: controller.signal, credentials: 'omit',
+      const response = await fetch(stl ? stlURL : alaska ? anchorageURL : endpoint, { signal: controller.signal, credentials: 'omit',
         referrerPolicy: 'no-referrer', redirect: 'error' });
       if (!response.ok) return;
       const next = parse(await response.json(), Date.now());
-      if (next && (!valid(sample, Date.now()) || next.at >= sample.at)) {
+      if (!disposed && next && (!valid(sample, Date.now()) || next.at >= sample.at)) {
         sample = next;
         cached = false;
       }
     } catch { /* Keep a usable prior reading if offline. */ }
-    finally { clearTimeout(timeout); pending = false; save(); draw(); }
+    finally { clearTimeout(timeout); pending = false; if(!disposed){save();draw();} }
   });
   window.addEventListener('pageshow', draw);
   document.addEventListener('visibilitychange', draw);
+  gaugeCleanup.set(el,()=>{disposed=true;clearTimeout(timer);controller?.abort();window.removeEventListener('pageshow',draw);document.removeEventListener('visibilitychange',draw);});
   draw();
 }
 
 /** Fills a container with link buttons for a region. */
 export function renderLive(el, region, note = '') {
   if (!el) return;
+  gaugeCleanup.get(el)?.();gaugeCleanup.delete(el);
   el.textContent = '';
-  if (region === 'ldn' || region === 'anc') return gaugePanel(el, region === 'anc');
+  if (region === 'ldn' || region === 'anc') return gaugePanel(el, region);
   // Never substitute Missouri links in unsupported worlds.
   if (!Object.hasOwn(LIVE, region)) return;
   const h = document.createElement('div'); h.className = 'live-head'; h.textContent = 'LIVE NEAR YOU' + (note ? ' · ' + note : ''); el.append(h);
@@ -190,5 +230,6 @@ export function renderLive(el, region, note = '') {
     const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.className = 'live-link'; a.textContent = label; el.append(a);
   }
   const f = document.createElement('p'); f.className = 'live-fine'; f.textContent = 'Opens the official page in a new tab. Scanner audio is public-safety radio — listen, don\'t interfere.'; el.append(f);
+  if (region === 'stl') gaugePanel(el, region);
 }
 export const regionForMile = (m) => (m < 35 ? 'kc' : m > 205 ? 'stl' : 'mid');

@@ -1,4 +1,4 @@
-name: London and Anchorage water levels
+name: Regional public water levels
 on:
   pull_request:
     paths:
@@ -6,6 +6,7 @@ on:
       - 'deploy/test-london-gauge.mjs'
       - 'deploy/check-london-gauge.mjs'
       - 'deploy/check-anchorage-gauge.mjs'
+      - 'deploy/check-stl-gauge.mjs'
       - '.github/workflows/london-gauge.yml'
 permissions:
   contents: read
@@ -15,7 +16,7 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -28,6 +29,13 @@ jobs:
       - run: npm run build:casino && npm run test:release && npm run test:saas
       - run: node deploy/check-london-gauge.mjs
       - run: node deploy/check-anchorage-gauge.mjs
+      - run: node deploy/check-stl-gauge.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: stl-gauge-panel
+          path: engine/axiom/visual-output/stl-gauge-panel
+          if-no-files-found: ignore
       - uses: actions/upload-artifact@v4
         if: always()
         with:
