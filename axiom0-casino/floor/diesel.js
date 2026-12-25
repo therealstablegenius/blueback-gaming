@@ -53,7 +53,9 @@ const land = new THREE.Mesh(new THREE.PlaneGeometry(12000, 12000), groundM); lan
 for (let i = 0; i < 90; i++) { const f = new THREE.Mesh(new THREE.PlaneGeometry(rnd(200, 500), rnd(200, 500)), M([0x8a7a3a, 0x6f8f3a, 0x9a8a5a, 0x4e6b2a][i % 4], { roughness: 1 })); f.rotation.x = -Math.PI / 2; const a = rnd(0, 6.28), r = rnd(2300, 5000); f.position.set(Math.cos(a) * r, 0.12, Math.sin(a) * r); f.rotation.z = rnd(0, 1); f.receiveShadow = true; scene.add(f); }
 // the board itself lies in the middle of the loop, big enough to read from the sky
 const boardTex = new THREE.TextureLoader().load('truck-it-up-board.webp'); boardTex.colorSpace = THREE.SRGBColorSpace; boardTex.anisotropy = 8;
-const boardDecal = new THREE.Mesh(new THREE.PlaneGeometry(2700, 2700), new THREE.MeshStandardMaterial({ map: boardTex, roughness: 0.9 })); boardDecal.rotation.x = -Math.PI / 2; boardDecal.position.y = 0.6; boardDecal.receiveShadow = true; scene.add(boardDecal);
+const boardDecal = new THREE.Mesh(new THREE.PlaneGeometry(2700, 2700), new THREE.MeshStandardMaterial({ map: boardTex, roughness: 0.9 })); boardDecal.rotation.x = -Math.PI / 2; boardDecal.position.y = 0.6; boardDecal.receiveShadow = true;
+// The printed game board is a navigation aid, not terrain; keep its labels readable in snow.
+boardDecal.userData.snow = false; scene.add(boardDecal);
 
 // the loop: 24 stops, 600 m apart, clockwise from Kansas City GO in the north-west corner
 const S = 600, H = 1800;
