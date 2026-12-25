@@ -1,6 +1,7 @@
 // Original low-poly fleet and fictional scenery; no maps or real aircraft systems.
 import * as T from '../casino-floor/three.module.js';
 import {supportStatus} from './mobility-core.js';
+import {watchMobilityGraphics} from './mobility-graphics.js';
 const mat=(color,roughness=.7,metalness=.2,emissive=0)=>new T.MeshStandardMaterial({color,roughness,metalness,emissive,emissiveIntensity:emissive?0.7:0});
 const part=(g,geo,m,x=0,y=0,z=0,rx=0,ry=0,rz=0)=>{const a=new T.Mesh(geo,m);a.position.set(x,y,z);a.rotation.set(rx,ry,rz);g.add(a);return a};
 const box=(g,m,x,y,z,w,h,d,rx=0,ry=0,rz=0)=>part(g,new T.BoxGeometry(w,h,d),m,x,y,z,rx,ry,rz);
@@ -282,10 +283,12 @@ export function createOpenScenery(kind){
 
 function dispose(root){const gs=new Set(),ms=new Set();root.traverse(o=>{if(o.isInstancedMesh)o.dispose();if(o.geometry)gs.add(o.geometry);if(o.material)for(const m of (Array.isArray(o.material)?o.material:[o.material]))ms.add(m)});gs.forEach(g=>g.dispose());ms.forEach(m=>m.dispose());root.clear()}
 export class MobilityRenderer{
- constructor(host,quality='auto'){
+ constructor(host,quality='auto',onGraphicsChange){
   this.quality=mobilityQuality(quality,matchMedia('(pointer:coarse)').matches||matchMedia('(max-width:700px)').matches,devicePixelRatio);this.host=host;this.renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'});this.renderer.setPixelRatio(this.quality.pixelRatio);this.renderer.outputColorSpace=T.SRGBColorSpace;this.renderer.toneMapping=T.ACESFilmicToneMapping;this.renderer.toneMappingExposure=1.15;host.append(this.renderer.domElement);
   this.renderer.domElement.setAttribute('aria-label','3D fictional mobility simulation');this.scene=new T.Scene();this.camera=new T.PerspectiveCamera(66,1,.1,1100);this.scene.add(this.camera);this.root=new T.Group();this.scene.add(this.root);this.station=new T.Group();this.camera.add(this.station);
   this.observer=new ResizeObserver(()=>this.resize());this.observer.observe(host);this.resize();
+  // Three.js installs its restoration handlers first. Observe only after it.
+  this.graphics=watchMobilityGraphics(this.renderer.domElement,()=>this.renderer.getContext(),onGraphicsChange);
  }
  resize(){const w=Math.max(this.host.clientWidth,1),h=Math.max(this.host.clientHeight,1);this.renderer.setSize(w,h,false);this.camera.aspect=w/h;this.camera.updateProjectionMatrix()}
  setup(s){
@@ -330,7 +333,9 @@ export class MobilityRenderer{
   this.pulse=new T.Group();const pulseMat=mat(0x86d4dd,.4,.15,0x62d4df);for(let i=0;i<3;i++)oval(this.pulse,pulseMat,0,0,-i*1.4,.09,.09,.45);this.root.add(this.pulse);this.pulse.visible=false;
   this.render(s);
  }
+ canRender(){return this.graphics.ready()}
  render(s){
+  if(!this.canRender())return false;
   for(const [obj,p] of [[this.player,s.player],[this.wing,s.wing]]){obj.position.set(p.x,p.y,p.z);obj.rotation.set(s.pitch*.5,0,s.bank*.7);animateVehicleLOD(obj,s.time,-p.z)}
   const first=s.view==='station';this.player.visible=!first;this.station.visible=first;
   if(first){this.camera.position.set(s.player.x,s.player.y+(s.craft.kind==='ground'?1.7:['skiff','catamaran','reliefship'].includes(s.craft.style)?1.55:.45),s.player.z-.25);this.camera.rotation.set(s.pitch*.25,0,s.bank*.35)}
@@ -346,11 +351,13 @@ export class MobilityRenderer{
   }
   this.sun.intensity=s.lights?2.3:.65;this.pulse.visible=s.auxTime>0&&s.craft.kind==='land';this.pulse.position.set(s.player.x,s.player.y+1,s.player.z-5-(.8-s.auxTime)*8);this.aux.material.color.setHex(s.auxMode==='rescue'?0xf4bc7d:0x9be9df);this.aux.visible=s.auxTime>0&&s.craft.kind!=='land';this.aux.position.set(s.player.x,s.player.y,s.player.z-8);this.aux.scale.setScalar(1+(1-s.auxTime/.8)*2);
   this.renderer.render(this.scene,this.camera);
+  return this.canRender();
  }
  telemetry(){
+  if(!this.canRender())return null;
   const describe=o=>({level:o.userData.level,visible:o.visible,...o.userData.budgets[o.userData.level]});
   return {quality:this.quality.preference,tier:this.quality.tier,pixelRatio:this.renderer.getPixelRatio(),player:describe(this.player),partner:describe(this.wing),sceneTriangles:this.renderer.info.render.triangles,drawCalls:this.renderer.info.render.calls,caveScenery:this.caveScenery?{...this.caveScenery.userData.stats}:null,openScenery:this.openScenery?{...this.openScenery.userData.stats}:null};
  }
- close(){this.observer.disconnect();dispose(this.root);dispose(this.station);this.renderer.dispose();this.renderer.forceContextLoss();this.renderer.domElement.remove()}
+ close(){this.graphics.close();this.observer.disconnect();dispose(this.root);dispose(this.station);this.renderer.dispose();this.renderer.forceContextLoss();this.renderer.domElement.remove()}
 }
 

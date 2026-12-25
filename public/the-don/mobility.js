@@ -1,6 +1,7 @@
 import {FLEET,CAVES,fleetFor,createMobility,begin,stepMobility,toggleMobilityPause,useAux,auxiliaryControl,reliefInfo,supportStatus,checkpointGuidance,mobilityDebrief,replayMobility,previousAttemptLabel,partnerName,mobilitySnapshot} from './mobility-core.js';
 import {MobilityInput,MobilityMotion} from './mobility-input.js';
 import {MobilityRenderer} from './mobility-render.js';
+import {suspendMobilityForGraphics} from './mobility-graphics.js';
 import {createMobilityRecords} from './mobility-records.js';
 import {orderedFleet,fleetSelection,renderFleetList} from './mobility-hangar.js';
 const $=id=>document.getElementById(id),query=new URLSearchParams(location.search);
@@ -29,6 +30,22 @@ function list(){
 for(const [id,label] of groups.filter(([id])=>!embedded||id==='land')){const b=document.createElement('button');b.textContent=label;b.dataset.group=id;b.setAttribute('aria-pressed',String(category===id));b.onclick=()=>{category=id;for(const a of $('categories').children)a.setAttribute('aria-pressed',String(a===b));list()};$('categories').append(b)}
 $('fleet-order').addEventListener('change',list);
 list();
+function clearGraphicsNotice(){
+ const notice=$('graphics-status');notice.hidden=true;notice.textContent='';delete notice.dataset.phase;
+ for(const id of ['pause','camera','lights','retry'])$(id).disabled=false;
+}
+function graphicsChanged(phase){
+ if(!state)return;
+ const graphicsLost=phase==='lost';
+ suspendMobilityForGraphics(state,held,padInput);
+ last=performance.now();
+ const notice=$('graphics-status');
+ notice.dataset.phase=phase;
+ notice.textContent=graphicsLost?'Graphics interrupted. Course progress is safe. Wait for recovery or return to the hangar.':state.status==='complete'?'Graphics restored. Replay or return to the hangar.':'Graphics restored. Resume when ready.';
+ notice.hidden=false;
+ for(const id of ['pause','camera','lights','retry'])$(id).disabled=graphicsLost;
+ if(state.status!=='complete')hud();
+}
 function updateAuxButton(button,s,mode='primary'){
  const control=auxiliaryControl(s,mode);
  if(button.textContent!==control.label)button.textContent=control.label;
@@ -115,8 +132,10 @@ function showDebrief(s,record){
 function frame(t){
  raf=requestAnimationFrame(frame);const dt=Math.min(.06,Math.max(0,(t-last)/1000));last=t;
  if(!visible)return;
+ // Check the actual GL flag before polling commands or advancing the clock.
+ renderer?.canRender();
  const before=state,pad=pollPad();
- if(!state||!renderer||state!==before||state.status==='complete')return;
+ if(!state||!renderer||state!==before||state.status==='complete'||!renderer.canRender())return;
  stepMobility(state,dt,input(pad));renderer.render(state);hud();
  if(state.status==='complete'){const record=records.complete(state.craft.id,state.cleared,state.support?.completed||0);$('hud').hidden=true;$('pause').hidden=true;$('result').hidden=false;$('result-title').textContent=state.craft.name;$('result-score').textContent=state.cleared+' of '+state.gates.length+' gates cleared · '+state.auxUses+' auxiliary activations.'+(state.support?' '+supportStatus(state).label+': '+state.support.completed+'/5'+(record.persistent?' · Local best ':' · Available best ')+(record.profile.support[state.craft.id]||0)+'/5.':'');showDebrief(state,record);$('again').focus()}
 }
@@ -124,10 +143,10 @@ function clearDebrief(){
  $('result-checkpoints').replaceChildren();$('result-previous').textContent='';$('result-previous').hidden=true;
 }
 function launch(next,previous=null){
- held.clear();padInput.reset();$('error').hidden=true;
+ held.clear();padInput.reset();clearGraphicsNotice();$('error').hidden=true;
  state=begin(next);previousAttempt=previous;
  try{
-  renderer ||= new MobilityRenderer($('scene'),$('quality').value);
+  renderer ||= new MobilityRenderer($('scene'),$('quality').value,graphicsChanged);
   renderer.setup(state);
   clearDebrief();$('hangar').hidden=true;$('result').hidden=true;$('hud').hidden=false;$('pause').hidden=false;
   last=performance.now();hud();document.activeElement?.blur?.();
@@ -138,20 +157,20 @@ function launch(next,previous=null){
  }
 }
 function start(){launch(createMobility(chosen,$('role').value,Number($('episode').value)))}
-function retry(){const replay=replayMobility(state);if(replay)launch(replay.state,replay.previous)}
+function retry(){if(!renderer?.canRender())return;const replay=replayMobility(state);if(replay)launch(replay.state,replay.previous)}
 function hangar(){
- held.clear();state=null;previousAttempt=null;clearDebrief();
+ held.clear();state=null;previousAttempt=null;clearDebrief();clearGraphicsNotice();
  $('hud').hidden=true;$('result').hidden=true;$('pause').hidden=true;$('hangar').hidden=false;
  const old=renderer;renderer=null;
  try{old?.close()}catch(e){console.warn('Vehicle renderer close failed',e)}
  $('scene').replaceChildren();
  list();const choice=$('fleet').querySelector('[aria-pressed=true]');choice?.focus();
 }
-function pause(){if(state){toggleMobilityPause(state);held.clear();last=performance.now();hud()}}
-function camera(){if(state){state.view=state.view==='station'?'chase':'station';hud();renderer.render(state)}}
-$('start').onclick=start;$('reset').onclick=hangar;$('again').onclick=hangar;$('retry').onclick=retry;$('pause').onclick=pause;$('camera').onclick=camera;$('aux').onclick=()=>{if(state){useAux(state);hud()}};$('lights').onclick=()=>{if(state){state.lights=!state.lights;hud()}};$('rescue').onclick=()=>{if(state){useAux(state,'rescue');hud()}};
+function pause(){if(state){if(state.status==='paused'&&!renderer?.canRender())return;toggleMobilityPause(state);held.clear();last=performance.now();if(state.status==='playing')clearGraphicsNotice();hud()}}
+function camera(){if(state&&renderer?.canRender()){state.view=state.view==='station'?'chase':'station';hud();renderer.render(state)}}
+$('start').onclick=start;$('reset').onclick=hangar;$('again').onclick=hangar;$('retry').onclick=retry;$('pause').onclick=pause;$('camera').onclick=camera;$('aux').onclick=()=>{if(state&&renderer?.canRender()){useAux(state);hud()}};$('lights').onclick=()=>{if(state&&renderer?.canRender()){state.lights=!state.lights;hud()}};$('rescue').onclick=()=>{if(state&&renderer?.canRender()){useAux(state,'rescue');hud()}};
 window.addEventListener('keydown',e=>{
- if(!state||$('hud').hidden||/INPUT|SELECT|TEXTAREA/.test(e.target?.tagName||''))return;
+ if(!state||$('hud').hidden||!renderer?.canRender()||/INPUT|SELECT|TEXTAREA/.test(e.target?.tagName||''))return;
  // A focused button retains its native Space/Enter activation.
  if(e.code==='Space'&&e.target?.tagName==='BUTTON')return;
  if(held.keydown(e.code,e.repeat,state.status==='playing'))e.preventDefault();
@@ -160,7 +179,7 @@ window.addEventListener('keydown',e=>{
 });
 window.addEventListener('keyup',e=>held.keyup(e.code));
 for(const b of document.querySelectorAll('[data-motion]')){
- b.addEventListener('pointerdown',e=>{e.preventDefault();held.pointerdown(e.pointerId,b.dataset.motion,state?.status==='playing');b.setPointerCapture?.(e.pointerId)});
+ b.addEventListener('pointerdown',e=>{e.preventDefault();held.pointerdown(e.pointerId,b.dataset.motion,state?.status==='playing'&&renderer?.canRender());b.setPointerCapture?.(e.pointerId)});
  for(const event of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(event,e=>held.pointerup(e.pointerId));
 }
 function suspendInput(){held.clear();padInput.reset();if(state?.status==='playing')pause()}
