@@ -33,6 +33,7 @@
     <div class="hud-row">
       <span id="progress">Tale 0 of 13</span>
       <span id="haunt-label">Haunting: 0%</span>
+      <span id="money-label">Fees banked: $50 · Score: 0</span>
     </div>
     <div id="haunt-bar"><i id="haunt-fill"></i></div>
     <div id="bag" aria-label="Chestnut's bag — what you brought home">
@@ -46,7 +47,7 @@
     <p>East Side, Kansas City. When the fire is out, when the family is gone, when the landlord gives up — they call <strong>Chestnut Morris</strong>. Janitor. Disaster-cleanup specialist. Working-class philosopher.</p>
     <p>Chestnut believes what people leave behind reveals who they really were. Every home he cleans tells a story — exotic animals, secret obsessions, family dysfunction, human cruelty.</p>
     <p><strong>How to play:</strong> Clean 13 houses. In each one, uncover its story, find <em>the thing</em> at its heart, and decide: <strong>KEEP IT</strong>, <strong>LEAVE IT</strong>, or <strong>DESTROY IT</strong>. What you keep goes home with you. It fills your bag. It raises your Haunting. And in Tale 13 — <em>Chestnuts Roasting</em> — everything you brought home comes due.</p>
-    <p class="fine">A story game. No money, no gambling. Tale 1 now plays as a 3D room; the other tales still read as stories while their rooms are built in order. Progress saves on this device.</p>
+    <p class="fine">A game. No real money, no gambling — cleanup fees are in-game only. Tale 1 plays as a full game level: clean the room by hand, mind your Nerve, watch the boa's Attention, earn the truths, then decide. The other tales still read as stories while their rooms are built in order. Progress saves on this device.</p>
     <button id="btn-start" class="go">Start Tale 1 — Big Mama's Boa</button>
     <button id="btn-resume" class="alt" hidden>Resume</button>
     <button id="btn-reset" class="alt" hidden>Start over</button>
@@ -89,6 +90,25 @@
     <p id="scene-truths" class="voice">Truths earned: 0 of 3 — work the room. The choice comes when the room is done with you.</p>
     <div id="scene-targets" class="targets" aria-label="Everyone and everything in the room"></div>
     <div id="scene-actions" class="actions" aria-label="What you can do"></div>
+    <div id="game-panel" aria-label="The job — objectives, meters, cleaning work">
+      <div class="game-head">THE JOB — WORK THE ROOM</div>
+      <ul id="game-objectives" class="objectives"></ul>
+      <div class="meters">
+        <div class="meter"><span>Clean</span><div class="bar"><i id="meter-clean"></i></div></div>
+        <div class="meter"><span>Nerve</span><div class="bar nerve"><i id="meter-nerve"></i></div></div>
+        <div class="meter"><span>Boa Attention</span><div class="bar attention"><i id="meter-attention"></i></div></div>
+        <div class="meter"><span>Light Battery</span><div class="bar battery"><i id="meter-battery"></i></div></div>
+      </div>
+      <p id="meter-labels" class="fine"></p>
+      <div class="game-sub">CLEAN IT — tap or hold a job. Work in its reach and its Attention climbs. Hold STEADY when it watches hardest — that is the dodge.</div>
+      <div id="game-tasks" class="tasks"></div>
+      <div id="game-items" class="items"></div>
+      <div class="game-row">
+        <button id="btn-doorway" class="gitem">Step to the doorway — breathe (+Nerve, −Attention)</button>
+        <button id="btn-leave" class="gitem">Leave early — bank partial pay</button>
+        <button id="btn-flee" class="gitem danger">FLEE — no pay, house failed</button>
+      </div>
+    </div>
     <div id="scene-climax" hidden>
       <p class="voice">The room is done with you. The shed skin, and the ledger under it. Decide.</p>
       <div class="choices">
@@ -97,6 +117,24 @@
         <button data-schoice="destroy" class="choice destroy">DESTROY IT — end it here</button>
       </div>
     </div>
+  </section>
+
+  <section id="screen-results" class="card" hidden>
+    <p class="kicker">HOUSE RESULTS</p>
+    <div id="results-grade" aria-label="Grade"></div>
+    <h2 id="results-title"></h2>
+    <div id="results-body"></div>
+    <button id="btn-results-shop" class="go">Supply shop — spend fees on gear →</button>
+    <button id="btn-results-next" class="alt">Skip the shop — next house →</button>
+  </section>
+
+  <section id="screen-shop" class="card" hidden>
+    <p class="kicker">BETWEEN HOUSES</p>
+    <h2>The Supply Run</h2>
+    <p id="shop-money" class="voice"></p>
+    <div id="shop-items"></div>
+    <p id="shop-loadout" class="voice"></p>
+    <button id="btn-shop-next" class="go">Next house →</button>
   </section>
 
   <section id="screen-outcome" class="card" hidden>
@@ -337,7 +375,14 @@ function build(canvas, onTap) {
     /* cerebral: her last minutes, replayed in real time in his head */
     if (S.replay > 0) { S.replay = Math.max(0, S.replay - dt); const k = 1 - S.replay / 9; // 9-second replay
       S.ghost.visible = true; S.ghostM.opacity = Math.sin(Math.min(1, k) * Math.PI) * 0.55;
-      S.ghost.position.z = -2.2 + Math.sin(Math.min(1, k * 1.15) * Math.PI) * 0.55;
+      /* she does not go gentle: closet -> backs away -> fights for the door -> the strike -> the chair.
+         Waypoints of a woman trying to live; the boa's patience is the wall she runs out of road against. */
+      { const gp = [[1.7,-2.2],[1.15,-1.85],[0.1,-1.35],[-0.85,-0.85],[-0.95,-0.8],[0.2,-1.0],[1.05,-1.2]];
+        const seg = Math.min(gp.length - 2, Math.floor(k * (gp.length - 1))), fr = k * (gp.length - 1) - seg;
+        S.ghost.position.x = gp[seg][0] + (gp[seg+1][0] - gp[seg][0]) * fr;
+        S.ghost.position.z = gp[seg][1] + (gp[seg+1][1] - gp[seg][1]) * fr;
+        S.ghost.rotation.y = 2.6 - k * 1.5;
+        const fall = Math.max(0, (k - 0.55) / 0.45); S.ghost.position.y = -fall * 0.34; S.ghost.rotation.x = fall * 0.55; }
       if (k > 0.42 && k < 0.5 && !S.struck) { S.struck = true; S.spurt = 1; if (window.TWK_AUDIO) { window.TWK_AUDIO.crunch(1); window.TWK_AUDIO.spurt(); } }
       if (k >= 0.5 && S.struck && !S.crunched2) { S.crunched2 = true; if (window.TWK_AUDIO) window.TWK_AUDIO.crunch(0.8); }
       if (S.replay === 0) { S.ghost.visible = false; S.struck = false; S.crunched2 = false; }
