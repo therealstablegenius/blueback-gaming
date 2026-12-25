@@ -54,7 +54,10 @@ for(const [width,height] of [[1280,900],[390,844],[568,320]]){
    await page.waitForFunction(()=>document.body.dataset.view==='hallway');
    const doors=page.locator('#hallway a[href="#/floor"]');assert.ok(await doors.count()>0);await act(doors.first());
    await page.waitForFunction(()=>document.body.dataset.view==='room'&&document.body.dataset.room==='floor');
-   await act(page.locator('a.room-tab[data-room="dominoes"]'));
+   // The dedicated cabinet view hides the room-tabs. Browser history restores the visited room.
+   await page.goBack({waitUntil:'domcontentloaded'});
+   await page.waitForFunction(()=>document.body.dataset.view==='hallway');
+   await page.goBack({waitUntil:'domcontentloaded'});
    await page.waitForFunction(()=>document.body.dataset.room==='dominoes'&&document.body.dataset.view==='room');
    assert.ok(await table.isVisible());
    assert.deepEqual(errors,[]);
