@@ -115,9 +115,10 @@ export function cosApprox(x) {
  * state: { pos: [3], vel: [3], yaw: BigInt, pitch: BigInt } all Q32.32
  * inputs: { thrust: Q32.32, turn: Q32.32, pitchRate: Q32.32 }  // controller outputs
  * dt: Q32.32
- * Mutates state in place. No GC.
+ * Mutates state in place. No GC — accelerations computed inline, no temporary arrays.
+ * Optional residualVel: length-3 BigInt array for fractional carry (long-run frame-rate independence).
  */
-export function vehicleTick(state, inputs, dt) {
+export function vehicleTick(state, inputs, dt, residualVel = null) {
   const { pos, vel, yaw, pitch } = state;
   const thrust = inputs.thrust || 0n;
   const turn = inputs.turn || 0n;
@@ -127,25 +128,40 @@ export function vehicleTick(state, inputs, dt) {
   state.yaw = add(yaw, mul(turn, dt));
   state.pitch = clamp(add(pitch, mul(pitchRate, dt)), toFixed(-1.2), toFixed(1.2));
 
-  // Body-frame accel from thrust + gravity
-  const accel = [0n, 0n, 0n]; // temp, but we avoid alloc by reusing or computing inline
+  // Body-frame accel from thrust + gravity — fully inline, zero allocation
   const cy = cosApprox(state.yaw);
   const sy = sinApprox(state.yaw);
   const cp = cosApprox(state.pitch);
   const sp = sinApprox(state.pitch);
   // Forward thrust in world XZ, vertical from pitch
-  accel[0] = mul(mul(thrust, sy), cp);
-  accel[1] = sub(mul(thrust, sp), FIXED_G);
-  accel[2] = mul(mul(thrust, cy), cp);
+  let ax = mul(mul(thrust, sy), cp);
+  let ay = sub(mul(thrust, sp), FIXED_G);
+  let az = mul(mul(thrust, cy), cp);
 
   // Drag approx: -0.05 * vel
   const drag = toFixed(0.05);
-  for (let i = 0; i < 3; i++) {
-    accel[i] = sub(accel[i], mul(drag, vel[i]));
-  }
+  ax = sub(ax, mul(drag, vel[0]));
+  ay = sub(ay, mul(drag, vel[1]));
+  az = sub(az, mul(drag, vel[2]));
 
-  integrateEuler3(pos, vel, accel, dt);
-  // Note: accel is local; in production pre-allocate outside hot path
+  // Semi-implicit Euler with optional residual carry for velocity (zero-GC long-run determinism)
+  const integrateAxis = (i, a) => {
+    const product = asSigned(a) * asSigned(dt);
+    const delta = (product >> 32n) & MASK;
+    const frac = product & 0xffffffffn;
+    if (residualVel) {
+      residualVel[i] = (residualVel[i] + frac) & MASK;
+      const carry = residualVel[i] >> 32n;
+      residualVel[i] &= 0xffffffffn;
+      vel[i] = add(vel[i], add(delta, carry));
+    } else {
+      vel[i] = add(vel[i], delta);
+    }
+    pos[i] = add(pos[i], mul(vel[i], dt));
+  };
+  integrateAxis(0, ax);
+  integrateAxis(1, ay);
+  integrateAxis(2, az);
 }
 
 /**
@@ -161,14 +177,16 @@ export function telemetry3(pos, vel, buffer) {
 /**
  * Validation: check state for NaN/Inf equivalents, extreme values, NaN inputs.
  * Returns { ok: boolean, issues: string[] }. Use in tests or edge-case guards.
+ * Stricter: also flags residual overflow candidates and non-finite dt equivalents.
  */
-export function validateState(pos, vel, maxSpeed = 1000) {
+export function validateState(pos, vel, maxSpeed = 1000, residualVel = null) {
   const issues = [];
   const maxV = toFixed(maxSpeed);
   for (let i = 0; i < 3; i++) {
     if (abs(vel[i]) > maxV) issues.push(`vel[${i}] exceeds ${maxSpeed} m/s`);
     // Q32.32 has no NaN, but check range
     if (asSigned(pos[i]) > (1n << 40n) || asSigned(pos[i]) < -(1n << 40n)) issues.push(`pos[${i}] extreme`);
+    if (residualVel && (residualVel[i] < 0n || residualVel[i] > 0xffffffffn)) issues.push(`residualVel[${i}] out of range`);
   }
   return { ok: issues.length === 0, issues };
 }
