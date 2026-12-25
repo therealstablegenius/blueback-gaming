@@ -1,0 +1,1130 @@
+[
+  {
+    "profile": "desktop",
+    "version": "before",
+    "width": 960,
+    "height": 640,
+    "readyMs": 3917.931797,
+    "metrics": {
+      "first": {
+        "version": 0,
+        "opacity": 0.048,
+        "visible": true,
+        "text": "",
+        "scale": 1.09
+      },
+      "full": {
+        "updates": 156
+      },
+      "replacement": {
+        "updates": 0,
+        "text": ""
+      },
+      "hidden": {
+        "updates": 16,
+        "visible": false
+      },
+      "record": {
+        "drops": 1,
+        "spinning": true,
+        "angleDelta": 7.661258431896353
+      },
+      "buffer": [
+        960,
+        640
+      ],
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    "snapshot": {
+      "renderSubmitAndFinishMs": 1401.300000000745,
+      "uploads": 1,
+      "visible": true,
+      "camera": [
+        0,
+        5.8,
+        19
+      ]
+    },
+    "changed": {
+      "first": 1,
+      "after": 81,
+      "opacity": 0.9999999996016586,
+      "scale": 1.09
+    },
+    "portals": [
+      [
+        "SAPPHIRE SLOTS",
+        "/cabinet?mode=classic",
+        -12,
+        2.2,
+        5.66,
+        true
+      ],
+      [
+        "BLACKJACK",
+        "/room?game=blackjack",
+        -4,
+        2.2,
+        5.66,
+        true
+      ],
+      [
+        "RUBY CRAPS",
+        "/room?game=craps",
+        4,
+        2.2,
+        5.66,
+        true
+      ],
+      [
+        "COPPER DOMINOES",
+        "/room?game=dominoes",
+        12,
+        2.2,
+        5.66,
+        true
+      ],
+      [
+        "ORACLE CLASSIC",
+        "/cabinet?mode=classic",
+        -9.4,
+        1.3,
+        -8.5,
+        true
+      ],
+      [
+        "ORACLE CLASSIC",
+        "/cabinet?mode=classic",
+        -7.2,
+        1.3,
+        -8.5,
+        true
+      ],
+      [
+        "ORACLE CLASSIC",
+        "/cabinet?mode=classic",
+        7.2,
+        1.3,
+        -8.5,
+        true
+      ],
+      [
+        "ORACLE CLASSIC",
+        "/cabinet?mode=classic",
+        9.4,
+        1.3,
+        -8.5,
+        true
+      ],
+      [
+        "HOWARD’S TABLE",
+        "/room?game=blackjack",
+        0,
+        0.5,
+        -3.6,
+        true
+      ],
+      [
+        "BLACKJACK",
+        "/room?game=blackjack",
+        -14,
+        1,
+        -20,
+        true
+      ],
+      [
+        "FIVE-CARD DRAW",
+        "/room?game=poker",
+        -14,
+        1,
+        -31,
+        true
+      ],
+      [
+        "RUBY CRAPS",
+        "/room?game=craps",
+        0,
+        1,
+        -22,
+        true
+      ],
+      [
+        "GOLD ROULETTE",
+        "/room?game=roulette",
+        14,
+        1,
+        -20,
+        true
+      ],
+      [
+        "ROUGE BACCARAT",
+        "/room?game=baccarat",
+        14,
+        1,
+        -31,
+        true
+      ],
+      [
+        "COPPER DOMINOES",
+        "/room?game=dominoes",
+        0,
+        1,
+        -31,
+        true
+      ],
+      [
+        "THE BLUEBACK BAR",
+        "drink",
+        0,
+        0.58,
+        -41.2,
+        true
+      ]
+    ],
+    "mute": "true",
+    "movement": 11.771500051560615,
+    "readingVisible": true,
+    "errors": [],
+    "shaders": []
+  },
+  {
+    "profile": "desktop",
+    "version": "after",
+    "width": 960,
+    "height": 640,
+    "readyMs": 934.5560979999991,
+    "metrics": {
+      "first": {
+        "version": 1,
+        "opacity": 0.048,
+        "visible": true,
+        "text": "AUDIT READING",
+        "scale": 1.09
+      },
+      "full": {
+        "updates": 157
+      },
+      "replacement": {
+        "updates": 1,
+        "text": "NEXT READING"
+      },
+      "hidden": {
+        "updates": 0,
+        "visible": false
+      },
+      "record": {
+        "drops": 1,
+        "spinning": true,
+        "angleDelta": 7.661258431896353
+      },
+      "buffer": [
+        960,
+        640
+      ],
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    "snapshot": {
+      "renderSubmitAndFinishMs": 2094.599999997765,
+      "uploads": 1,
+      "visible": true,
+      "camera": [
+        0,
+        5.8,
+        19
+      ]
+    },
+    "changed": {
+      "first": 1,
+      "after": 1,
+      "opacity": 1,
+      "scale": 1
+    },
+    "portals": [
+      [
+        "SAPPHIRE SLOTS",
+        "/cabinet?mode=classic",
+        -12,
+        2.2,
+        5.66,
+        true
+      ],
+      [
+        "BLACKJACK",
+        "/room?game=blackjack",
+        -4,
+        2.2,
+        5.66,
+        true
+      ],
+      [
+        "RUBY CRAPS",
+        "/room?game=craps",
+        4,
+        2.2,
+        5.66,
+        true
+      ],
+      [
+        "COPPER DOMINOES",
+        "/room?game=dominoes",
+        12,
+        2.2,
+        5.66,
+        true
+      ],
+      [
+        "ORACLE CLASSIC",
+        "/cabinet?mode=classic",
+        -9.4,
+        1.3,
+        -8.5,
+        true
+      ],
+      [
+        "ORACLE CLASSIC",
+        "/cabinet?mode=classic",
+        -7.2,
+        1.3,
+        -8.5,
+        true
+      ],
+      [
+        "ORACLE CLASSIC",
+        "/cabinet?mode=classic",
+        7.2,
+        1.3,
+        -8.5,
+        true
+      ],
+      [
+        "ORACLE CLASSIC",
+        "/cabinet?mode=classic",
+        9.4,
+        1.3,
+        -8.5,
+        true
+      ],
+      [
+        "HOWARD’S TABLE",
+        "/room?game=blackjack",
+        0,
+        0.5,
+        -3.6,
+        true
+      ],
+      [
+        "BLACKJACK",
+        "/room?game=blackjack",
+        -14,
+        1,
+        -20,
+        true
+      ],
+      [
+        "FIVE-CARD DRAW",
+        "/room?game=poker",
+        -14,
+        1,
+        -31,
+        true
+      ],
+      [
+        "RUBY CRAPS",
+        "/room?game=craps",
+        0,
+        1,
+        -22,
+        true
+      ],
+      [
+        "GOLD ROULETTE",
+        "/room?game=roulette",
+        14,
+        1,
+        -20,
+        true
+      ],
+      [
+        "ROUGE BACCARAT",
+        "/room?game=baccarat",
+        14,
+        1,
+        -31,
+        true
+      ],
+      [
+        "COPPER DOMINOES",
+        "/room?game=dominoes",
+        0,
+        1,
+        -31,
+        true
+      ],
+      [
+        "THE BLUEBACK BAR",
+        "drink",
+        0,
+        0.58,
+        -41.2,
+        true
+      ]
+    ],
+    "mute": "true",
+    "movement": 11.771500051560615,
+    "readingVisible": true,
+    "errors": [],
+    "shaders": []
+  },
+  {
+    "profile": "mobile",
+    "version": "before",
+    "width": 390,
+    "height": 844,
+    "readyMs": 2548.7423099999996,
+    "metrics": {
+      "first": {
+        "version": 0,
+        "opacity": 0.048,
+        "visible": true,
+        "text": "",
+        "scale": 1.09
+      },
+      "full": {
+        "updates": 156
+      },
+      "replacement": {
+        "updates": 0,
+        "text": ""
+      },
+      "hidden": {
+        "updates": 16,
+        "visible": false
+      },
+      "record": {
+        "drops": 1,
+        "spinning": true,
+        "angleDelta": 7.661258431896353
+      },
+      "buffer": [
+        390,
+        844
+      ],
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    "snapshot": {
+      "renderSubmitAndFinishMs": 1419.800000000745,
+      "uploads": 1,
+      "visible": true,
+      "camera": [
+        0,
+        5.8,
+        19
+      ]
+    },
+    "changed": {
+      "first": 1,
+      "after": 81,
+      "opacity": 0.9999999996016586,
+      "scale": 1.09
+    },
+    "portals": [
+      [
+        "SAPPHIRE SLOTS",
+        "/cabinet?mode=classic",
+        -12,
+        2.2,
+        5.66,
+        true
+      ],
+      [
+        "BLACKJACK",
+        "/room?game=blackjack",
+        -4,
+        2.2,
+        5.66,
+        true
+      ],
+      [
+        "RUBY CRAPS",
+        "/room?game=craps",
+        4,
+        2.2,
+        5.66,
+        true
+      ],
+      [
+        "COPPER DOMINOES",
+        "/room?game=dominoes",
+        12,
+        2.2,
+        5.66,
+        true
+      ],
+      [
+        "ORACLE CLASSIC",
+        "/cabinet?mode=classic",
+        -9.4,
+        1.3,
+        -8.5,
+        true
+      ],
+      [
+        "ORACLE CLASSIC",
+        "/cabinet?mode=classic",
+        -7.2,
+        1.3,
+        -8.5,
+        true
+      ],
+      [
+        "ORACLE CLASSIC",
+        "/cabinet?mode=classic",
+        7.2,
+        1.3,
+        -8.5,
+        true
+      ],
+      [
+        "ORACLE CLASSIC",
+        "/cabinet?mode=classic",
+        9.4,
+        1.3,
+        -8.5,
+        true
+      ],
+      [
+        "HOWARD’S TABLE",
+        "/room?game=blackjack",
+        0,
+        0.5,
+        -3.6,
+        true
+      ],
+      [
+        "BLACKJACK",
+        "/room?game=blackjack",
+        -14,
+        1,
+        -20,
+        true
+      ],
+      [
+        "FIVE-CARD DRAW",
+        "/room?game=poker",
+        -14,
+        1,
+        -31,
+        true
+      ],
+      [
+        "RUBY CRAPS",
+        "/room?game=craps",
+        0,
+        1,
+        -22,
+        true
+      ],
+      [
+        "GOLD ROULETTE",
+        "/room?game=roulette",
+        14,
+        1,
+        -20,
+        true
+      ],
+      [
+        "ROUGE BACCARAT",
+        "/room?game=baccarat",
+        14,
+        1,
+        -31,
+        true
+      ],
+      [
+        "COPPER DOMINOES",
+        "/room?game=dominoes",
+        0,
+        1,
+        -31,
+        true
+      ],
+      [
+        "THE BLUEBACK BAR",
+        "drink",
+        0,
+        0.58,
+        -41.2,
+        true
+      ]
+    ],
+    "mute": "true",
+    "movement": 11.771500051560615,
+    "readingVisible": true,
+    "errors": [],
+    "shaders": []
+  },
+  {
+    "profile": "mobile",
+    "version": "after",
+    "width": 390,
+    "height": 844,
+    "readyMs": 1015.7127929999988,
+    "metrics": {
+      "first": {
+        "version": 1,
+        "opacity": 1,
+        "visible": true,
+        "text": "AUDIT READING The city is a record we write together. Listen carefully and let each voice be heard. Follow the light, take a breath, and enjoy the world at your own pace.",
+        "scale": 1
+      },
+      "full": {
+        "updates": 1
+      },
+      "replacement": {
+        "updates": 1,
+        "text": "NEXT READING Fresh text only."
+      },
+      "hidden": {
+        "updates": 0,
+        "visible": false
+      },
+      "record": {
+        "drops": 1,
+        "spinning": true,
+        "angleDelta": 0
+      },
+      "buffer": [
+        390,
+        844
+      ],
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    "snapshot": {
+      "renderSubmitAndFinishMs": 1137.6000000014901,
+      "uploads": 1,
+      "visible": true,
+      "camera": [
+        0,
+        5.8,
+        19
+      ]
+    },
+    "changed": {
+      "first": 1,
+      "after": 1,
+      "opacity": 1,
+      "scale": 1
+    },
+    "portals": [
+      [
+        "SAPPHIRE SLOTS",
+        "/cabinet?mode=classic",
+        -12,
+        2.2,
+        5.66,
+        true
+      ],
+      [
+        "BLACKJACK",
+        "/room?game=blackjack",
+        -4,
+        2.2,
+        5.66,
+        true
+      ],
+      [
+        "RUBY CRAPS",
+        "/room?game=craps",
+        4,
+        2.2,
+        5.66,
+        true
+      ],
+      [
+        "COPPER DOMINOES",
+        "/room?game=dominoes",
+        12,
+        2.2,
+        5.66,
+        true
+      ],
+      [
+        "ORACLE CLASSIC",
+        "/cabinet?mode=classic",
+        -9.4,
+        1.3,
+        -8.5,
+        true
+      ],
+      [
+        "ORACLE CLASSIC",
+        "/cabinet?mode=classic",
+        -7.2,
+        1.3,
+        -8.5,
+        true
+      ],
+      [
+        "ORACLE CLASSIC",
+        "/cabinet?mode=classic",
+        7.2,
+        1.3,
+        -8.5,
+        true
+      ],
+      [
+        "ORACLE CLASSIC",
+        "/cabinet?mode=classic",
+        9.4,
+        1.3,
+        -8.5,
+        true
+      ],
+      [
+        "HOWARD’S TABLE",
+        "/room?game=blackjack",
+        0,
+        0.5,
+        -3.6,
+        true
+      ],
+      [
+        "BLACKJACK",
+        "/room?game=blackjack",
+        -14,
+        1,
+        -20,
+        true
+      ],
+      [
+        "FIVE-CARD DRAW",
+        "/room?game=poker",
+        -14,
+        1,
+        -31,
+        true
+      ],
+      [
+        "RUBY CRAPS",
+        "/room?game=craps",
+        0,
+        1,
+        -22,
+        true
+      ],
+      [
+        "GOLD ROULETTE",
+        "/room?game=roulette",
+        14,
+        1,
+        -20,
+        true
+      ],
+      [
+        "ROUGE BACCARAT",
+        "/room?game=baccarat",
+        14,
+        1,
+        -31,
+        true
+      ],
+      [
+        "COPPER DOMINOES",
+        "/room?game=dominoes",
+        0,
+        1,
+        -31,
+        true
+      ],
+      [
+        "THE BLUEBACK BAR",
+        "drink",
+        0,
+        0.58,
+        -41.2,
+        true
+      ]
+    ],
+    "mute": "true",
+    "movement": 11.771500051560615,
+    "readingVisible": true,
+    "errors": [],
+    "shaders": []
+  },
+  {
+    "profile": "low",
+    "version": "before",
+    "width": 568,
+    "height": 320,
+    "readyMs": 2395.779778,
+    "metrics": {
+      "first": {
+        "version": 0,
+        "opacity": 0.048,
+        "visible": true,
+        "text": "",
+        "scale": 1.09
+      },
+      "full": {
+        "updates": 156
+      },
+      "replacement": {
+        "updates": 0,
+        "text": ""
+      },
+      "hidden": {
+        "updates": 16,
+        "visible": false
+      },
+      "record": {
+        "drops": 1,
+        "spinning": true,
+        "angleDelta": 7.661258431896353
+      },
+      "buffer": [
+        568,
+        320
+      ],
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    "snapshot": {
+      "renderSubmitAndFinishMs": 1354,
+      "uploads": 1,
+      "visible": true,
+      "camera": [
+        0,
+        5.8,
+        19
+      ]
+    },
+    "changed": {
+      "first": 1,
+      "after": 81,
+      "opacity": 0.9999999996016586,
+      "scale": 1.09
+    },
+    "portals": [
+      [
+        "SAPPHIRE SLOTS",
+        "/cabinet?mode=classic",
+        -12,
+        2.2,
+        5.66,
+        true
+      ],
+      [
+        "BLACKJACK",
+        "/room?game=blackjack",
+        -4,
+        2.2,
+        5.66,
+        true
+      ],
+      [
+        "RUBY CRAPS",
+        "/room?game=craps",
+        4,
+        2.2,
+        5.66,
+        true
+      ],
+      [
+        "COPPER DOMINOES",
+        "/room?game=dominoes",
+        12,
+        2.2,
+        5.66,
+        true
+      ],
+      [
+        "ORACLE CLASSIC",
+        "/cabinet?mode=classic",
+        -9.4,
+        1.3,
+        -8.5,
+        true
+      ],
+      [
+        "ORACLE CLASSIC",
+        "/cabinet?mode=classic",
+        -7.2,
+        1.3,
+        -8.5,
+        true
+      ],
+      [
+        "ORACLE CLASSIC",
+        "/cabinet?mode=classic",
+        7.2,
+        1.3,
+        -8.5,
+        true
+      ],
+      [
+        "ORACLE CLASSIC",
+        "/cabinet?mode=classic",
+        9.4,
+        1.3,
+        -8.5,
+        true
+      ],
+      [
+        "HOWARD’S TABLE",
+        "/room?game=blackjack",
+        0,
+        0.5,
+        -3.6,
+        true
+      ],
+      [
+        "BLACKJACK",
+        "/room?game=blackjack",
+        -14,
+        1,
+        -20,
+        true
+      ],
+      [
+        "FIVE-CARD DRAW",
+        "/room?game=poker",
+        -14,
+        1,
+        -31,
+        true
+      ],
+      [
+        "RUBY CRAPS",
+        "/room?game=craps",
+        0,
+        1,
+        -22,
+        true
+      ],
+      [
+        "GOLD ROULETTE",
+        "/room?game=roulette",
+        14,
+        1,
+        -20,
+        true
+      ],
+      [
+        "ROUGE BACCARAT",
+        "/room?game=baccarat",
+        14,
+        1,
+        -31,
+        true
+      ],
+      [
+        "COPPER DOMINOES",
+        "/room?game=dominoes",
+        0,
+        1,
+        -31,
+        true
+      ],
+      [
+        "THE BLUEBACK BAR",
+        "drink",
+        0,
+        0.58,
+        -41.2,
+        true
+      ]
+    ],
+    "mute": "true",
+    "movement": 11.771500051560615,
+    "readingVisible": true,
+    "errors": [],
+    "shaders": []
+  },
+  {
+    "profile": "low",
+    "version": "after",
+    "width": 568,
+    "height": 320,
+    "readyMs": 2797.766453999997,
+    "metrics": {
+      "first": {
+        "version": 1,
+        "opacity": 1,
+        "visible": true,
+        "text": "AUDIT READING The city is a record we write together. Listen carefully and let each voice be heard. Follow the light, take a breath, and enjoy the world at your own pace.",
+        "scale": 1
+      },
+      "full": {
+        "updates": 1
+      },
+      "replacement": {
+        "updates": 1,
+        "text": "NEXT READING Fresh text only."
+      },
+      "hidden": {
+        "updates": 0,
+        "visible": false
+      },
+      "record": {
+        "drops": 1,
+        "spinning": true,
+        "angleDelta": 0
+      },
+      "buffer": [
+        568,
+        320
+      ],
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    "snapshot": {
+      "renderSubmitAndFinishMs": 1627.1000000014901,
+      "uploads": 1,
+      "visible": true,
+      "camera": [
+        0,
+        5.8,
+        19
+      ]
+    },
+    "changed": {
+      "first": 1,
+      "after": 1,
+      "opacity": 1,
+      "scale": 1
+    },
+    "portals": [
+      [
+        "SAPPHIRE SLOTS",
+        "/cabinet?mode=classic",
+        -12,
+        2.2,
+        5.66,
+        true
+      ],
+      [
+        "BLACKJACK",
+        "/room?game=blackjack",
+        -4,
+        2.2,
+        5.66,
+        true
+      ],
+      [
+        "RUBY CRAPS",
+        "/room?game=craps",
+        4,
+        2.2,
+        5.66,
+        true
+      ],
+      [
+        "COPPER DOMINOES",
+        "/room?game=dominoes",
+        12,
+        2.2,
+        5.66,
+        true
+      ],
+      [
+        "ORACLE CLASSIC",
+        "/cabinet?mode=classic",
+        -9.4,
+        1.3,
+        -8.5,
+        true
+      ],
+      [
+        "ORACLE CLASSIC",
+        "/cabinet?mode=classic",
+        -7.2,
+        1.3,
+        -8.5,
+        true
+      ],
+      [
+        "ORACLE CLASSIC",
+        "/cabinet?mode=classic",
+        7.2,
+        1.3,
+        -8.5,
+        true
+      ],
+      [
+        "ORACLE CLASSIC",
+        "/cabinet?mode=classic",
+        9.4,
+        1.3,
+        -8.5,
+        true
+      ],
+      [
+        "HOWARD’S TABLE",
+        "/room?game=blackjack",
+        0,
+        0.5,
+        -3.6,
+        true
+      ],
+      [
+        "BLACKJACK",
+        "/room?game=blackjack",
+        -14,
+        1,
+        -20,
+        true
+      ],
+      [
+        "FIVE-CARD DRAW",
+        "/room?game=poker",
+        -14,
+        1,
+        -31,
+        true
+      ],
+      [
+        "RUBY CRAPS",
+        "/room?game=craps",
+        0,
+        1,
+        -22,
+        true
+      ],
+      [
+        "GOLD ROULETTE",
+        "/room?game=roulette",
+        14,
+        1,
+        -20,
+        true
+      ],
+      [
+        "ROUGE BACCARAT",
+        "/room?game=baccarat",
+        14,
+        1,
+        -31,
+        true
+      ],
+      [
+        "COPPER DOMINOES",
+        "/room?game=dominoes",
+        0,
+        1,
+        -31,
+        true
+      ],
+      [
+        "THE BLUEBACK BAR",
+        "drink",
+        0,
+        0.58,
+        -41.2,
+        true
+      ]
+    ],
+    "mute": "true",
+    "movement": 11.771500051560615,
+    "readingVisible": true,
+    "errors": [],
+    "shaders": []
+  }
+]
