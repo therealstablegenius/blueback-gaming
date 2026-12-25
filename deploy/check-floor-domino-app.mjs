@@ -14,7 +14,7 @@ for(const [width,height] of [[1280,900],[390,844],[568,320]]){
  for(const version of ['before','after']){
  const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:1,isMobile:touch,hasTouch:touch,reducedMotion:touch?'reduce':'no-preference',serviceWorkers:'block'});
  page.setDefaultTimeout(30000);
- const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('dialog',d=>d.dismiss());
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));page.on('dialog',d=>d.type()==='confirm'&&d.message().startsWith('Switch game?')?d.accept():d.dismiss());
  await page.routeWebSocket(/.*/,ws=>ws.close());
  await page.route('**/*',async route=>{
    const req=route.request(),url=new URL(req.url());
