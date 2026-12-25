@@ -70,6 +70,8 @@ export const RESOURCES = Object.freeze([
   ["City / regional", "Kansas City Housing Authority", "Public housing information and application guidance; confirm availability and eligibility", "https://www.hakc.org/portfolio/how-to-apply-for-public-housing/"],
   ["City / regional", "Montgall Avenue green space", "Public Third District green space information", "https://kcparks.org/places/montgall-avenue/"],
   ["City / regional", "KC Water financial assistance", "Public utility assistance information; confirm eligibility", "https://www.kcwater.us/customer-support/financial-assistance-resources/"],
+  ["City / regional", "Kansas City legislation search", "Public ordinance and resolution search; no submissions or case data imported", "https://clerk.kcmo.gov/Legislation.aspx"],
+  ["City / regional", "Jackson County assessment mapping", "County assessment map information; not legal property boundaries; no parcel data imported", "https://www.jacksongov.org/Government/Departments/Assessment/Assessment-Mapping"],
   ['Missouri','MoDOT traveler map','Road conditions, closures, traffic and work zones','https://traveler.modot.org/mapv3/'],
   ['Missouri','State highway maps','Official state and regional transportation maps','https://www.modot.org/maps'],
   ['Missouri','State parks','Find Missouri parks and historic sites','https://mostateparks.com/page/find-your-park'],
@@ -128,4 +130,5 @@ export const RESOURCES = Object.freeze([
   ["Federal", "USGS EarthExplorer", "Public geospatial imagery catalog; imagery terms vary by dataset", "https://earthexplorer.usgs.gov/"],
   ["Federal", "EPA environmental maps and visualizations", "Public environmental mapping tool directory", "https://www.epa.gov/enviro/maps-visualizations"],
   ["Federal", "NASA Earthdata Search", "Earth observation data discovery; dataset terms vary", "https://search.earthdata.nasa.gov/search"],
+  ["Federal", "Census Kansas City QuickFacts", "City-level aggregate statistics on housing, economy and population; consult source dates", "https://www.census.gov/quickfacts/kansascitycitymissouri"],
 ].map(([group,name,description,url]) => Object.freeze({ group,name,description,url })));
