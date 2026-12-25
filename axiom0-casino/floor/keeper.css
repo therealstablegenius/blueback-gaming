@@ -43,5 +43,18 @@ details{border-top:1px solid #262a33;padding:10px 0}summary{cursor:pointer;min-h
 #pad>div{display:flex;gap:8px;align-items:flex-end}#pad button{pointer-events:auto;min-width:58px;height:62px;padding:0 6px;background:rgba(27,30,37,.82);touch-action:none;-webkit-touch-callout:none;font-size:14px}#pad button.on{background:var(--bone);color:#111}#pad .red{background:rgba(140,20,26,.9)}#pad .big{height:78px;min-width:74px}
 @media (pointer:coarse){#pad{display:flex}#line{bottom:112px}}
 @media (max-width:760px){.cols{grid-template-columns:minmax(0,1fr);gap:18px}.side{order:-1}#c-row.pick{grid-template-columns:1fr}.meter{grid-template-columns:78px 1fr 24px;font-size:11px}}
-@media (orientation:portrait) and (max-width:900px){#stage{bottom:190px}#line{bottom:206px;font-size:17px}#pad{height:190px;align-items:center;background:var(--asphalt);display:flex}#pad>div:last-child{display:grid;grid-template-columns:1fr 1fr;gap:8px}#pad button,#pad .big{height:72px;min-width:76px}#gps{top:auto;bottom:240px}#count{right:14px;top:66px}#pause{right:auto;left:14px;top:112px}#card{padding-bottom:100px}}
-@media (max-height:480px){#gps{top:auto;bottom:88px}#pad button{height:54px}#pad .big{height:62px}.meter{line-height:1.35}#line{bottom:76px;font-size:16px}#card{overflow:auto}}
+/* A phone held upright: the street on top, a line saying where he is, then the buttons. */
+@media (orientation:portrait) and (max-width:900px){
+#stage{bottom:216px}#line{bottom:224px;font-size:16px;line-height:1.35}#hud{bottom:190px}
+#pad{height:190px;align-items:center;background:var(--asphalt);display:flex}#pad>div:last-child{display:grid;grid-template-columns:1fr 1fr;gap:8px}#pad button,#pad .big{height:72px;min-width:76px}
+#gps{top:auto;bottom:0;left:0;right:0;height:26px;box-sizing:border-box;padding:3px 14px;background:var(--asphalt);display:flex;justify-content:space-between;gap:10px;white-space:nowrap;overflow:hidden}#gps strong{font-size:13px;line-height:20px}#gps span{line-height:20px}
+#meters{width:min(230px,50vw)}#count{right:68px;font-size:13px;line-height:44px;padding:0 7px}#pause{right:14px}}
+/* A phone on its side. */
+@media (max-height:500px){#gps{top:104px;padding:3px 10px}#gps strong{font-size:12px}#gps span{font-size:11px}#pad button{height:54px}#pad .big{height:62px}.meter{line-height:1.35}#line{bottom:14px;left:140px;right:300px;font-size:15px;line-height:1.3;padding:0 6px}#card{overflow:auto}#meters{width:184px}.meter{grid-template-columns:76px 1fr 22px;gap:6px;font-size:11px}#count{right:70px;font-size:13px;line-height:44px;padding:0 7px}#pause{right:14px}}
+/* While a song plays the station needs its whole 200 by 200 player on screen, so on a phone it gets a place of its own and nothing covers the street. */
+@media (orientation:portrait) and (max-width:700px){
+body:has(.sx8.tv) :is(#stage,#hud,.page){top:209px}body:has(.sx8.tv) #reel video{max-height:calc(100dvh - 330px)}
+body .sx8.tv{transform:none!important;transition:none;left:0;right:0;top:0;bottom:auto;width:auto;max-width:none;height:209px;box-sizing:border-box;border-radius:0;border-width:0 0 1px;padding:4px;display:grid;grid-template-columns:200px minmax(0,1fr);grid-template-rows:auto auto auto 1fr;column-gap:8px;align-content:start}
+body .sx8.tv .sx8-v{grid-column:1;grid-row:1/5;margin:0}body .sx8.tv>:not(.sx8-v){grid-column:2;min-width:0}body .sx8.tv .sx8-say{width:100%;margin-top:4px;padding:0 8px}body .sx8.tv .sx8-now{white-space:normal;max-height:4.2em}}
+@media (orientation:landscape) and (max-height:500px){
+body:has(.sx8.tv) :is(#stage,#hud,#line,.page){right:334px}body:has(.sx8.tv) #hud{padding:8px}body:has(.sx8.tv) #count{top:8px;right:60px}body:has(.sx8.tv) #pause{top:8px;right:8px}body .sx8.tv{transform:none!important;transition:none;left:auto;right:4px;top:4px;bottom:auto}}

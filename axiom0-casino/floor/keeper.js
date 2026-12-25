@@ -19,7 +19,7 @@ async function picture() {
   if (!view) { const old = $('view'), c = old.cloneNode(false); old.replaceWith(c); const { Art } = await import('./keeper-art.js'); view = new Art(c, { calm }); } $('flat').textContent = view.solid ? 'Picture: 3D' : 'Picture: drawn'; return view;
 }
 async function swap(drawn) { flat = drawn; pref('flat', drawn ? '1' : '0'); const old = $('view'), c = old.cloneNode(false); view?.R?.dispose(); view = null; old.replaceWith(c); await picture(); }
-addEventListener('resize', () => { view?.fit(); if (!$('home').hidden) city(); });
+addEventListener('resize', () => { view?.fit(); if (!$('home').hidden) city(); }); if (globalThis.ResizeObserver) { const o = new ResizeObserver(() => { view?.fit(); if (!$('home').hidden) city(); }); o.observe($('stage')); o.observe($('home')); }
 
 /* ---- the map on the front ---- */
 let roads = null, me = null; const pins = [];
