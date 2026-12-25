@@ -1,3 +1,11 @@
+# Blueback street inventory v49 • 2026-12-25 CST
+
+**9,581 distinct playable street identities, 419 short of 10,000.** This pass acquired a separate Missouri I-70 road reference for the existing 250.06-mile route. The [corridor pack and gate](us-regions/README.md#missouri-i-70-corridor-reference-pack) retain 11,272 clipped Census road parts across 12 county-equivalent areas, including 782 ramps and 59 highway service drives. The [national ledger v2](us-regions/coverage-v2.json) records this reference coverage separately.
+
+The comparison places the largest source discrepancy near the I-170 interchange. No lane, bridge deck or Genine spawn was assigned. The v48 area counts and source evidence below carry forward.
+
+---
+
 # Blueback street inventory v48 • 2026-12-25 CST
 
 **9,581 distinct source-backed playable street identities, 419 short of 10,000.** This pass extends offline London centerlines on nine previously mapped identities and introduces the U.S. region ledger and the first county road pilot. Net new playable identities: zero.
