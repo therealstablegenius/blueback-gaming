@@ -64,14 +64,20 @@ function sculptHead(parent,skin,don,civilian){
 // surface relief is authored cloth geometry, not texture sampling or cloth physics.
 const TROUSER_RINGS=Object.freeze([[0,.149,.151],[.12,.151,.149],[.28,.137,.139],[.36,.132,.135],[.405,.128,.132],[.46,.134,.14],[.515,.124,.132],[.56,.124,.125],[.68,.115,.118],[.79,.108,.11],[.85,.105,.108]]);
 const SLEEVE_RINGS=Object.freeze([[-.085,.04,.05],[-.035,.11,.117],[.03,.132,.134],[.12,.119,.121],[.25,.109,.112],[.30,.106,.109],[.33,.103,.105],[.36,.107,.109],[.39,.101,.104],[.42,.098,.100],[.52,.093,.096],[.64,.088,.090],[.69,.086,.088]]);
-function weightedGarment(parent,upper,lower,rings,joint,blend,base,lowerColor,name){
+const DON_SHOULDER_INSET=Object.freeze({[-.085]:.24,[-.035]:.135,[.03]:.035});
+function weightedGarment(parent,upper,lower,rings,joint,blend,base,lowerColor,name,tailoredSide=0){
   const count=16,positions=[],indices=[],skinIndices=[],skinWeights=[],colors=[];
   for(const [distance,rx,rz] of rings){
+    // On the Don's suit, the upper sleeve extends inward beneath the chest,
+    // instead of ending in an exposed cap outside the torso. Its three
+    // proximal rings roll from the padded shoulder into the existing sleeve.
+    // Still bound to the shoulder bone: no independent floating shoulder pad.
+    const inset=tailoredSide*(DON_SHOULDER_INSET[distance]||0);
     const t=Math.max(0,Math.min(1,(distance-joint+blend)/(2*blend))),weight=t*t*(3-2*t);
     for(let i=0;i<count;i++){
       const a=2*Math.PI*i/count;
       const fold=1+.024*Math.cos(3*a+distance*18)*Math.sin(Math.PI*t);
-      positions.push(rx*Math.cos(a)*fold,-distance,rz*Math.sin(a)*fold);
+      positions.push(rx*Math.cos(a)*fold-inset,-distance,rz*Math.sin(a)*fold);
       skinIndices.push(0,1,0,0);skinWeights.push(1-weight,weight,0,0);
       if(lowerColor){
         const color=base.color.clone().lerp(lowerColor,weight);
@@ -298,7 +304,7 @@ export function buildCharacterRig(don=false,civilian=false){
       taper(shoulder,cloth,0,-.18,0,.118,.105,.36);
       ell(elbow,cloth,0,0,0,.104,.105,.105);
       taper(elbow,armor,0,-.165,0,.092,.087,.33);
-    }else garments.push(weightedGarment(chest,shoulder,elbow,SLEEVE_RINGS,.36,.11,cloth,armor.color,'sleeve'));
+    }else garments.push(weightedGarment(chest,shoulder,elbow,SLEEVE_RINGS,.36,.11,cloth,armor.color,'sleeve',don?side:0));
     const wrist=group(elbow,0,-.33,0);
     if(civilian){
       ell(wrist,skin,0,-.073,.009,.095,.136,.075);

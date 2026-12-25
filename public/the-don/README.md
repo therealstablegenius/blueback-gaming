@@ -489,5 +489,34 @@ All four actual sessions loaded the campaign, exercised manual dialogue/nod, mov
 
 Reproduction: `node --test the-don-tests/*.test.mjs`; serve the isolated built public folder over loopback with the existing Three.js r170 and shared game-input resources; run `CHROMIUM_EXECUTABLE=/path/to/working/chromium THE_DON_BASE_URL=http://127.0.0.1:8784/the-don/index.html THE_DON_SCREENSHOT_DIR=/tmp/don-smoke python the-don-tests/browser_smoke.py`. This run used a temporary offline browser package outside the checkout rather than the broken system launcher. Physical iPhone/Android and controller testing, hardware GPU performance, focused expression-only browser matrix and complete nine-episode playthrough remain unexecuted. The narration manifest still has **0 installed recordings for 230 prepared cues**; real playback, voice-timed expression and lip synchronization remain blocked pending approved original recordings. Next priority: close-up face and shoulder continuity, and approved narration installation followed by playback and actual lip-sync verification. Development branch only; no merge or deployment.
 
+## Connected tailored shoulder silhouette — 2026-12-24
+
+At pinned development parent `6d5f503c72eda49854ad1dd3b1bde2aec88d32d0`, fresh desktop and touch-viewport character-inspection renders showed two exposed, raised sleeve crowns with a pronounced notch at each jacket shoulder. The top two rings of the original two-bone sleeves were entirely outside the main chest ellipsoid throughout the measured motion fixtures. This is a verified visual geometry defect, not merely a style proposal.
+
+The Don's two original PBR sleeves now taper inward through the proximal three rings, burying each cap within the existing jacket volume and rolling the partially exposed next ring into the original upper arm. This produces a continuous overlapping shoulder silhouette in character inspection without adding meshes, vertices, transforms, weights, materials or independent shoulder pads. All four weighted garments, 768 garment vertices per hero, elbow and cuff geometry, hand rigs, body scaling, simulation transforms, input, companion behavior, dialogue and save data remain unchanged. The coalition partner and civilians retain their original geometry. The sleeve and torso are still overlapping closed surfaces, not a sewn watertight cloth mesh, scan, collision simulation or a biomechanically validated likeness.
+
+Measured with the actual Three.js r170 CPU-skinned mesh and the unchanged convex jacket ellipsoid, across both roles at 60, 25 and 12.5 Hz. Each role uses its real idle, gait, settling, check-in/injury and recovery transitions (full supported recovery only for the companion). The normalized ellipsoid surface value is 1; values below 1 are inside the jacket. The cap's indexed triangles lie inside the convex analytical surface when all its vertices do.
+
+| Objective seam evidence | Pinned parent | Revised |
+|---|---:|---:|
+| Sampled frames across six fixtures | 1,566 | 1,566 |
+| Exposed proximal cap vertices | 50,112 / 50,112 | 0 / 50,112 |
+| Maximum normalized jacket ellipsoid value at caps | 2.016842 | 0.903462 |
+| Next-ring vertices inside jacket (of 16 per sleeve, per sampled frame) | 0 | 5–7 |
+| Added meshes or garment vertices | 0 | 0 |
+
+Native Node v24.24.0: **82/82** regression tests passed (80 parent groups plus 2 new shoulder groups). The new seam group failed on the pinned parent exactly as measured above; the topology/transform preservation group passed on both. All THE DON JavaScript syntax checks and Python browser harness compilation passed. The isolated checkout's 46 existing THE DON files/tests were blob-SHA verified against the pinned parent before editing. The shared game-input build source was likewise SHA-verified, and the local Three.js bundle matched the pinned r170 package.
+
+Actual Chromium 158.0.8127.0 / Playwright software-WebGL sessions ran the full existing browser smoke harness on both the parent and the candidate, using desktop keyboard and emulated mobile touch input. All four candidate sessions passed with zero page errors, including opening/briefing, character inspection, check-in dialogue/nod, movement, pause/resume, wide view, humor/reflection, and chapter-two memory recovery from seeded local storage. The existing all-chapter CPU tests passed; this is not a complete human playthrough of all nine chapters.
+
+| Viewport | Role | Manual check-in heading error (rad) | Close/wide actor heights (px, player; companion) | Page errors |
+|---|---|---:|---|---:|
+| 1366×768 | alongside | 0.01419 | 190;214 / 42;44 | 0 |
+| 1366×768 | Don | 0.01957 | 190;216 / 42;44 | 0 |
+| 390×844 touch | alongside | 0.00191 | 159;176 / 43;46 | 0 |
+| 390×844 touch | Don | 0.00438 | 159;177 / 43;46 | 0 |
+
+Fresh before/after character-inspection screenshots were visually reviewed at desktop and touch sizes: the detached-looking high shoulder crowns now read as a joined jacket shoulder with a lower, sloping silhouette. Angular cloth joins remain and the face is still stylized. Reproduce with `node --test the-don-tests/*.test.mjs` and the documented loopback-only `browser_smoke.py` gate. Physical iPhone/Android, controller, GPU performance and full campaign playthrough are unexecuted. The narration manifest still contains zero installed recordings for 230 authored cues; audible narration and recording-driven lip-sync remain unverified. Next priority: facial surface/eyelid and brow continuity in close-up, plus approved original narration installation and playback testing. The arsenal worker's separate branch and all production systems are untouched; no merge or deployment.
+
 ## Credits and boundaries
 Original Howard Rice Media / Blueback Gaming story and implementation. See campaign.js for factual biographical source links and separately labeled fictional dialogue. The titular public figure is not represented as actually having served in this fictional conflict. Enemies are machines in imaginary arenas. Existing games, backend and payment systems remain untouched.
