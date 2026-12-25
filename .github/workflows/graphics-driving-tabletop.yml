@@ -1,0 +1,53 @@
+name: Driving and tabletop paired evidence
+# Isolated tests only: no deploy, credentials, real wager, or production writes.
+on:
+  pull_request:
+    paths:
+      - 'axiom0-casino/floor/diesel.*'
+      - 'public/room.js'
+      - 'public/room.css'
+      - 'deploy/driving-tabletop-pair.mjs'
+      - 'deploy/test-driving-tabletop.mjs'
+      - '.github/workflows/graphics-driving-tabletop.yml'
+permissions:
+  contents: read
+concurrency:
+  group: driving-tabletop-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  paired:
+    if: github.head_ref == 'graphics/driving-tabletop-20261225'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+      - run: npm ci
+        working-directory: engine/axiom
+      - run: npx playwright install --with-deps chromium
+        working-directory: engine/axiom
+      - name: Pin audited baseline
+        run: |
+          git fetch --no-tags --depth=1 origin d216816be27de9febd5c0ffba3dbd7d90f5c0709
+          mkdir -p /tmp/blueback-before/{axiom0-casino/floor,public}
+          for f in axiom0-casino/floor/diesel.{js,html,css} public/room.{js,css}; do
+            git show d216816be27de9febd5c0ffba3dbd7d90f5c0709:"$f" > "/tmp/blueback-before/$f"
+          done
+          test "$(git hash-object /tmp/blueback-before/axiom0-casino/floor/diesel.js)" = c7f1a2247f1a647aaf55e7b446acbb6a58b5989f
+          test "$(git hash-object /tmp/blueback-before/public/room.js)" = cadcca079c3513ece9cb3ce3647122e7dc790c48
+          echo "EXCEED_BASE=/tmp/blueback-before" >> "$GITHUB_ENV"
+          lscpu
+      - run: node --test deploy/test-driving-tabletop.mjs
+      - run: npm run build:casino
+      - run: npm run test:release
+      - run: npm run test:saas
+      - run: node deploy/driving-tabletop-pair.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: driving-tabletop-paired
+          path: engine/axiom/visual-output/driving-tabletop
+          if-no-files-found: ignore
