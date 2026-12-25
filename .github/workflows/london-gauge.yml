@@ -1,0 +1,34 @@
+name: London transport panel
+on:
+  pull_request:
+    paths:
+      - 'axiom0-casino/floor/live-feeds.js'
+      - 'deploy/test-london-gauge.mjs'
+      - 'deploy/check-london-gauge.mjs'
+      - '.github/workflows/london-gauge.yml'
+permissions:
+  contents: read
+concurrency:
+  group: london-gauge-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node --test deploy/test-london-gauge.mjs
+      - run: npm install --no-audit --no-fund
+      - run: npm ci && npx playwright install --with-deps chromium
+        working-directory: engine/axiom
+      - run: npm run build:casino && npm run test:release && npm run test:saas
+      - run: node deploy/check-london-gauge.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: london-panel
+          path: engine/axiom/visual-output/london-panel
+          if-no-files-found: ignore
