@@ -1,0 +1,23 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body{margin:0;background:#14171b;overflow:hidden}canvas{display:block;width:100vw;height:100vh}</style>
+<canvas id="view"></canvas>
+<script type="module">
+import * as T from './axiom0-casino/floor/three.module.js';
+import {QueenRig} from './axiom0-casino/floor/queen-rig.js';
+let x=1;Math.random=()=>((x=Math.imul(x,1664525)+1013904223|0)>>>0)/4294967296;
+const low=matchMedia('(pointer:coarse)').matches,rig=new QueenRig({low});
+const renderer=new T.WebGLRenderer({canvas:document.querySelector('canvas'),antialias:!low,preserveDrawingBuffer:true});
+renderer.setPixelRatio(1);renderer.setSize(innerWidth,innerHeight);renderer.toneMapping=T.ACESFilmicToneMapping;
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=T.PCFSoftShadowMap;renderer.toneMappingExposure=1.15;
+const scene=new T.Scene();scene.background=new T.Color(0x29303a);scene.add(rig.root);
+const floor=new T.Mesh(new T.PlaneGeometry(20,20),new T.MeshStandardMaterial({color:0x6d6559,roughness:.85}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;scene.add(floor);
+const grid=new T.GridHelper(10,40,0x473f38,0x514a44);grid.position.y=.001;scene.add(grid);
+scene.add(new T.HemisphereLight(0xd6e3ff,0x3a2b27,2));
+const light=new T.DirectionalLight(0xffdec3,2.8);light.position.set(2,5,3);light.castShadow=true;light.shadow.camera.left=-2;light.shadow.camera.right=2;light.shadow.camera.top=2;light.shadow.camera.bottom=-2;light.shadow.mapSize.set(512,512);scene.add(light);
+const cam=new T.PerspectiveCamera(36,innerWidth/innerHeight,.05,30);cam.position.set(low?3.15:2.14,low?.68:.52,low?2.43:1.65);cam.lookAt(0,low?.75:.60,0);
+for(let i=0;i<218;i++)rig.update(1/120,{speed:6.6,state:'run',groundContact:true,aim:false});
+rig.root.updateMatrixWorld(true);let gap=Infinity;const v=new T.Vector3();
+for(const an of [rig.anL,rig.anR]){const sole=an.children.find(o=>o.material===rig.m.sole),p=sole.geometry.attributes.position;for(let i=0;i<p.count;i++)gap=Math.min(gap,v.fromBufferAttribute(p,i).applyMatrix4(sole.matrixWorld).y);}
+renderer.render(scene,cam);
+window.result={gap,low,draws:renderer.info.render.calls,triangles:renderer.info.render.triangles,frames:218,webgl:renderer.getContext().getParameter(renderer.getContext().VERSION)};
+</script>

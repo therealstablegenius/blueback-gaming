@@ -1,0 +1,70 @@
+[
+  {
+    "revision": "parent",
+    "profile": "desktop",
+    "menu": true,
+    "entered": true,
+    "firstRender": 251,
+    "movement": [
+      4,
+      1.1522267698245343
+    ],
+    "grounded": true,
+    "supportGap": 0.05721046621077378,
+    "secondRender": 251,
+    "pauseResume": true,
+    "pageErrors": [],
+    "passed": true
+  },
+  {
+    "revision": "parent",
+    "profile": "touch",
+    "menu": true,
+    "entered": true,
+    "firstRender": 244,
+    "movement": [
+      4,
+      1.626855641520445
+    ],
+    "grounded": true,
+    "supportGap": 0.07986735690370134,
+    "secondRender": 245,
+    "pauseResume": true,
+    "pageErrors": [],
+    "passed": true
+  },
+  {
+    "revision": "candidate",
+    "profile": "desktop",
+    "menu": true,
+    "entered": true,
+    "firstRender": 251,
+    "movement": [
+      4,
+      1.1522267698245343
+    ],
+    "grounded": true,
+    "supportGap": 8.326672684688674e-17,
+    "secondRender": 251,
+    "pauseResume": true,
+    "pageErrors": [],
+    "passed": true
+  },
+  {
+    "revision": "candidate",
+    "profile": "touch",
+    "menu": true,
+    "entered": true,
+    "firstRender": 244,
+    "movement": [
+      4,
+      1.626855641520445
+    ],
+    "grounded": true,
+    "supportGap": -1.1102230246251565e-16,
+    "secondRender": 245,
+    "pauseResume": true,
+    "pageErrors": [],
+    "passed": true
+  }
+]

@@ -1,0 +1,46 @@
+[
+  {
+    "revision": "parent",
+    "profile": "desktop",
+    "gap": 0.08331244290997082,
+    "low": false,
+    "draws": 59,
+    "triangles": 62144,
+    "frames": 218,
+    "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "errors": []
+  },
+  {
+    "revision": "parent",
+    "profile": "touch",
+    "gap": 0.08331244290997082,
+    "low": true,
+    "draws": 76,
+    "triangles": 34698,
+    "frames": 218,
+    "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "errors": []
+  },
+  {
+    "revision": "candidate",
+    "profile": "desktop",
+    "gap": 6.245004513516506e-17,
+    "low": false,
+    "draws": 63,
+    "triangles": 65684,
+    "frames": 218,
+    "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "errors": []
+  },
+  {
+    "revision": "candidate",
+    "profile": "touch",
+    "gap": 6.245004513516506e-17,
+    "low": true,
+    "draws": 76,
+    "triangles": 34698,
+    "frames": 218,
+    "webgl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "errors": []
+  }
+]

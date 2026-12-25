@@ -7,7 +7,7 @@ import * as THREE from './three.module.js';
 const V = (x, y, z) => new THREE.Vector3(x, y, z), lerp = (a, b, k) => a + (b - a) * k;
 export class QueenRig {
   constructor({ low = false, skin = 0x7a4a30, sweat = 0.25 } = {}) {
-    this.low = low; this.root = new THREE.Group(); this.root.name = 'QUEEN_ARRION'; this.sockets = {}; this.sweat = sweat; this.phase = 0; this.t = 0; this.pose = {}; this._materials(skin); this._body(); this._hair(); this._gear();
+    this.low = low; this.root = new THREE.Group(); this.root.name = 'QUEEN_ARRION'; this.sockets = {}; this.sweat = sweat; this.phase = 0; this.t = 0; this.pose = {}; this.gaitHeight = 0.93; this.soleTransform = new THREE.Matrix4(); this._materials(skin); this._body(); this._hair(); this._gear();
     this.root.traverse((o) => { if (o.isMesh) { o.castShadow = true; } });
   }
   _materials(skin) {
@@ -28,8 +28,8 @@ export class QueenRig {
     this._mesh(this.head, new THREE.SphereGeometry(0.0165, 12, 10), m.skin, 0, 0.066, 0.112).scale.set(1.15, 0.85, 0.9); this._mesh(this.head, new THREE.CylinderGeometry(0.008, 0.013, 0.05, 8), m.skin, 0, 0.092, 0.107).rotation.x = -0.2;
     for (const e of [-1, 1]) { this._mesh(this.head, new THREE.SphereGeometry(0.0155, 14, 10), m.white, e * 0.034, 0.1, 0.092).scale.set(1.25, 0.72, 0.6); this._mesh(this.head, new THREE.SphereGeometry(0.0085, 12, 8), m.eye, e * 0.034, 0.1, 0.1005).scale.z = 0.5; const brow = this._mesh(this.head, new THREE.CapsuleGeometry(0.0042, 0.03, 4, 8), m.hair, e * 0.035, 0.124, 0.1); brow.rotation.set(0, 0, Math.PI / 2 + e * 0.16); this._mesh(this.head, new THREE.SphereGeometry(0.016, 10, 8), m.skin, e * 0.092, 0.085, 0.0).scale.set(0.45, 1.2, 0.8); const hoop = this._mesh(this.head, new THREE.TorusGeometry(0.03, 0.0036, 8, 24), m.gold, e * 0.1, 0.035, 0.004); hoop.rotation.y = Math.PI / 2; }
     this._mesh(this.head, new THREE.CapsuleGeometry(0.0072, 0.026, 6, 10), m.lip, 0, 0.034, 0.099).rotation.z = Math.PI / 2; this._mesh(this.head, new THREE.CapsuleGeometry(0.0088, 0.02, 6, 10), m.lip, 0, 0.0235, 0.098).rotation.z = Math.PI / 2;
-    const arm = (e) => { const sh = this._limb(this.chest, e * 0.185, 0.12, 0.062, 0.05, 0.25, m.jacket), el = this._limb(sh, 0, -0.26, 0.05, 0.042, 0.2, m.jacket); this._mesh(el, new THREE.TorusGeometry(0.04, 0.012, 8, 16), m.lining, 0, -0.2).rotation.x = Math.PI / 2; this._mesh(el, new THREE.CylinderGeometry(0.026, 0.024, 0.06, 10), m.skin, 0, -0.23); this._mesh(el, new THREE.BoxGeometry(0.062, 0.085, 0.034), m.skin, 0, -0.285); return [sh, el]; }, leg = (e) => { const hip = this._limb(this.hips, e * 0.085, -0.03, 0.088, 0.064, 0.41, m.pants), kn = this._limb(hip, 0, -0.42, 0.064, 0.05, 0.36, m.pants), an = this._joint(kn, 0, -0.4); this._mesh(an, new THREE.CylinderGeometry(0.052, 0.056, 0.1, 12), m.shoe, 0, 0.02); this._mesh(an, new THREE.BoxGeometry(0.095, 0.07, 0.25), m.shoe, 0, -0.03, 0.05); this._mesh(an, new THREE.BoxGeometry(0.102, 0.028, 0.262), m.sole, 0, -0.066, 0.05); return [hip, kn, an]; };
-    [this.shL, this.elL] = arm(1); [this.shR, this.elR] = arm(-1); [this.hipL, this.knL, this.anL] = leg(1); [this.hipR, this.knR, this.anR] = leg(-1);
+    const arm = (e) => { const sh = this._limb(this.chest, e * 0.185, 0.12, 0.062, 0.05, 0.25, m.jacket), el = this._limb(sh, 0, -0.26, 0.05, 0.042, 0.2, m.jacket); this._mesh(el, new THREE.TorusGeometry(0.04, 0.012, 8, 16), m.lining, 0, -0.2).rotation.x = Math.PI / 2; this._mesh(el, new THREE.CylinderGeometry(0.026, 0.024, 0.06, 10), m.skin, 0, -0.23); this._mesh(el, new THREE.BoxGeometry(0.062, 0.085, 0.034), m.skin, 0, -0.285); return [sh, el]; }, leg = (e) => { const hip = this._limb(this.hips, e * 0.085, -0.03, 0.088, 0.064, 0.41, m.pants), kn = this._limb(hip, 0, -0.42, 0.064, 0.05, 0.36, m.pants), an = this._joint(kn, 0, -0.4); this._mesh(an, new THREE.CylinderGeometry(0.052, 0.056, 0.1, 12), m.shoe, 0, 0.02); this._mesh(an, new THREE.BoxGeometry(0.095, 0.07, 0.25), m.shoe, 0, -0.03, 0.05); const sole = this._mesh(an, new THREE.BoxGeometry(0.102, 0.028, 0.262), m.sole, 0, -0.066, 0.05); sole.geometry.computeBoundingBox(); return [hip, kn, an, sole]; };
+    [this.shL, this.elL] = arm(1); [this.shR, this.elR] = arm(-1); [this.hipL, this.knL, this.anL, this.soleL] = leg(1); [this.hipR, this.knR, this.anR, this.soleR] = leg(-1); this.soleChains = [[this.hipL, this.knL, this.anL, this.soleL], [this.hipR, this.knR, this.anR, this.soleR]];
     for (const [k, el] of [['leftHand', this.elL], ['rightHand', this.elR]]) { const s = new THREE.Object3D(); s.position.set(0, -0.3, 0.02); el.add(s); this.sockets[k] = s; } const back = new THREE.Object3D(); back.position.set(0, 0.08, -0.17); this.chest.add(back); this.sockets.backPack = back;
   }
   /** Big curls: many small coils on a crown, each hanging from its own pivot so the wind can move it. */
@@ -47,7 +47,27 @@ export class QueenRig {
     const roll = this._mesh(this.sockets.backPack, new THREE.CapsuleGeometry(0.075, 0.2, 6, 14), m.leather, 0, 0, 0.01); roll.rotation.z = Math.PI / 2; for (const e of [-1, 1]) this._mesh(this.sockets.backPack, new THREE.TorusGeometry(0.078, 0.008, 6, 18), m.gold, e * 0.08, 0, 0.01).rotation.y = Math.PI / 2;
   }
   setSweat(k) { this.sweat = Math.max(0, Math.min(1, k)); if (this.m.skin.clearcoat !== undefined) { this.m.skin.roughness = 0.48 - this.sweat * 0.2; this.m.skin.clearcoat = this.sweat * 0.6; } }
-  /** s: { speed, state: 'run' | 'air' | 'glide' | 'climb' | 'hook' | 'roll' | 'ride' | 'fall', aim: bool, pitch, k }. k: how far through a climb or roll, 0..1. */
+  /**
+   * Keep the lowest visible shoe sole on the root's support plane for ordinary
+   * grounded locomotion. Use the rendered sole box (not ankle centres), in
+   * root-local metres, without moving the gameplay root or altering a joint's
+   * angle. The bounded correction avoids extreme offsets on state transitions.
+   * This is vertical support, not world-space foot locking or running flight IK.
+   */
+  _seatSoles() {
+    this.hips.updateMatrix();
+    let lowest = Infinity;
+    for (const chain of this.soleChains) {
+      const m = this.soleTransform.copy(this.hips.matrix);
+      for (const node of chain) { node.updateMatrix(); m.multiply(node.matrix); }
+      const e = m.elements, { min, max } = chain[3].geometry.boundingBox;
+      // Minimum of an affine function on a box occurs at a corner.
+      const y = e[13] + e[1] * (e[1] < 0 ? max.x : min.x) + e[5] * (e[5] < 0 ? max.y : min.y) + e[9] * (e[9] < 0 ? max.z : min.z);
+      lowest = Math.min(lowest, y);
+    }
+    this.hips.position.y -= THREE.MathUtils.clamp(lowest, -0.12, 0.12);
+  }
+  /** s: { speed, state: 'run' | 'air' | 'glide' | 'climb' | 'hook' | 'roll' | 'ride' | 'fall', aim: bool, pitch, k, groundContact }. k: how far through a climb or roll, 0..1. */
   update(dt, s) {
     this.t += dt; const run = Math.min(1, s.speed / 6.6), idle = s.speed < 0.3; if (!idle) this.phase += dt * (3.2 + s.speed * 1.55); const p = this.phase, w = Math.sin(p), c = Math.cos(p), T = {}, set = (n, x = 0, y = 0, z = 0) => { T[n] = [x, y, z]; }, br = Math.sin(this.t * 2.1);
     const A = 0.35 + run * 0.62; set('hips'); set('spine', run * 0.16); set('chest', 0, idle ? 0 : w * 0.16); set('head', -run * 0.12); set('hipL', -w * A); set('hipR', w * A); set('knL', idle ? 0.05 : Math.max(0, c) * (0.5 + run * 1.05) + 0.12); set('knR', idle ? 0.05 : Math.max(0, -c) * (0.5 + run * 1.05) + 0.12); set('shL', w * A * 0.85, 0, 0.14); set('shR', -w * A * 0.85, 0, -0.14); set('elL', -0.3 - run * 0.95); set('elR', -0.3 - run * 0.95); let lift = idle ? br * 0.004 : Math.abs(c) * 0.045 * run - run * 0.03;
@@ -57,7 +77,8 @@ export class QueenRig {
     if (s.state === 'climb') { const k = s.k || 0; set('shL', -2.9 + k * 2, 0, 0.1); set('shR', -2.9 + k * 2, 0, -0.1); set('elL', -0.25 - k); set('elR', -0.25 - k); set('hipL', -1.5 * k); set('hipR', -0.3); set('knL', 1.8 * k); set('knR', 0.6); set('spine', 0.35 * k); } if (s.state === 'ride') { set('hipL', -0.85, 0, 0.85); set('hipR', -0.85, 0, -0.85); set('knL', 1.05, 0, -0.75); set('knR', 1.05, 0, 0.75); set('shL', -0.85, 0, 0.1); set('shR', -0.85, 0, -0.1); set('elL', -0.6); set('elR', -0.6); lift = Math.abs(Math.sin(this.t * 7)) * 0.05 * run; }
     if (s.state === 'vault') { const q = Math.sin((s.k || 0) * Math.PI); set('hipL', -1.1 * q - 0.3); set('hipR', -0.85 * q - 0.2); set('knL', 1.5 * q); set('knR', 1.2 * q); set('shL', -1.1, 0, 0.35); set('elL', -0.15); set('shR', 0.5, 0, -0.5); set('spine', 0.35 * q); } if (s.state === 'slide') { set('hips', -0.5); set('hipL', -0.95); set('hipR', -0.35); set('knL', 0.25); set('knR', 1.5); set('spine', 0.2); set('head', 0.3); set('shL', 0.75, 0, 0.5); set('elL', -0.2); set('shR', -0.5, 0, -0.3); lift = -0.52; }
     if (s.state === 'roll') { set('hipL', -2); set('hipR', -2); set('knL', 2.2); set('knR', 2.2); set('spine', 0.8); set('chest', 0.5); set('shL', -1.4); set('shR', -1.4); set('elL', -1.7); set('elR', -1.7); lift = -0.42; } if (s.aim && !['climb', 'roll', 'hook', 'glide', 'vault', 'slide'].includes(s.state)) { const q = -Math.PI / 2 - (s.pitch || 0); set('shL', q, 0.16); set('shR', q, -0.16); set('elL', -0.06); set('elR', -0.06); set('chest', 0, 0); if (s.bow) { set('shL', q, 0.1, 0.12); set('shR', q, -0.5 - (s.draw || 0) * 0.35, -0.2); set('elR', -0.5 - (s.draw || 0) * 1.35); set('chest', 0, -0.35 * (s.draw || 0)); } }
-    const k = Math.min(1, dt * (s.state === 'roll' || s.aim ? 22 : 13)); for (const [n, r] of Object.entries(T)) { const j = this[n].rotation; j.x += (r[0] - j.x) * k; j.y += (r[1] - j.y) * k; j.z += (r[2] - j.z) * k; } this.hips.position.y += (0.93 + lift - this.hips.position.y) * k; this.chest.scale.setScalar(1 + br * 0.006); this.root.children[0].rotation.x = s.state === 'roll' ? (s.k || 0) * Math.PI * 2 : this.hips.rotation.x;
+    const k = Math.min(1, dt * (s.state === 'roll' || s.aim ? 22 : 13)); for (const [n, r] of Object.entries(T)) { const j = this[n].rotation; j.x += (r[0] - j.x) * k; j.y += (r[1] - j.y) * k; j.z += (r[2] - j.z) * k; } this.gaitHeight += (0.93 + lift - this.gaitHeight) * k; this.hips.position.y = this.gaitHeight; this.chest.scale.setScalar(1 + br * 0.006); this.root.children[0].rotation.x = s.state === 'roll' ? (s.k || 0) * Math.PI * 2 : this.hips.rotation.x;
+    if (s.groundContact === true && s.state === 'run') this._seatSoles();
     if (!this.low || (this.tick = !this.tick)) this._curl(s.state === 'glide' || s.state === 'fall' ? 5 : s.speed, s.wind || 0.4);
   }
 }

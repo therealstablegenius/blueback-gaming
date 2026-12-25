@@ -1,0 +1,33 @@
+# 1 The Power & Light Drop: finished in 18 s, 0 retries 
+# 2 Vaults of 18th & Vine: finished in 47 s, 0 retries 
+# 3 SubTropolis Descent: finished in 15 s, 0 retries 
+# 4 Riverfront Pursuit: finished in 75 s, 0 retries 
+# 5 The First Seal: finished in 27 s, 0 retries 
+# 6 I-70 Blackout: finished in 48 s, 0 retries 
+# 7 The Homestead Sanctuary: finished in 37 s, 0 retries 
+# 8 Brush Creek Catacombs: finished in 22 s, 0 retries 
+# 9 The Herald of Ash: finished in 57 s, 0 retries 
+# hard 1: finished in 18 s, 0 retries
+# hard 2: finished in 49 s, 0 retries
+# hard 3: finished in 16 s, 0 retries
+# hard 4: finished in 75 s, 0 retries
+# hard 5: finished in 35 s, 0 retries
+# hard 6: finished in 47 s, 0 retries
+# hard 7: finished in 39 s, 0 retries
+# hard 8: finished in 22 s, 0 retries
+# hard 9: finished in 100 s, 1 retries
+✔ episode one: nine challenges, each can be finished, and none is a chore (983.561897ms)
+✔ Queen's Way: every challenge can still be won, and it really is harder (1275.534683ms)
+✔ the tomb rules: ledges, the wing, the hook, wrong notes, spooked horses and crumbling floors (43.628076ms)
+✔ the bow: a full draw drops a gunman in one, a tap does nothing, and it swaps back (6.458485ms)
+✔ wall running: along a tall wall she keeps her height, once per jump, and can kick off it (4.511073ms)
+✔ vault, slide and guards: over a table in one move, under a blade, and a patrol that has to notice her first (5.740885ms)
+✔ every line she speaks has its recording (117.950799ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2577.507925

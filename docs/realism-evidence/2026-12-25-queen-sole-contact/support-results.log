@@ -1,0 +1,15 @@
+{"low":false,"stats":{"parent":{"n":4200,"fail":3960,"maxAbs":0.10948172124964062,"min":-0.025756367761656573,"max":0.10948172124964062},"candidate":{"n":4200,"fail":0,"maxAbs":8.881784197001252e-16,"min":-8.881784197001252e-16,"max":8.881784197001252e-16}},"worst":{"abs":0.08331244290997075,"gap":0.08331244290997075,"frames":218,"speed":6.6,"dt":0.008333333333333333}}
+{"low":true,"stats":{"parent":{"n":4200,"fail":3960,"maxAbs":0.10948172124964062,"min":-0.025756367761656573,"max":0.10948172124964062},"candidate":{"n":4200,"fail":0,"maxAbs":8.881784197001252e-16,"min":-8.881784197001252e-16,"max":8.881784197001252e-16}},"worst":{"abs":0.08331244290997075,"gap":0.08331244290997075,"frames":218,"speed":6.6,"dt":0.008333333333333333}}
+✔ support contacts on default tier (1200.115069ms)
+✔ support contacts on low tier (489.183794ms)
+✔ non-ground poses preserve original transform and geometry (default) (295.582409ms)
+✔ non-ground poses preserve original transform and geometry (low) (82.48303ms)
+✔ caller scope: exact two grounded call-site changes, no rules or gear change (0.570249ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2353.315229
