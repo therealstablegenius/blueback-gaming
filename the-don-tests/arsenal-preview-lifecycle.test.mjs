@@ -23,7 +23,7 @@ function harness(){
       domElement:canvas,draws:0,disposals:0,losses:0,lost:false,failDraw:false,scene:null,
       info:{render:{triangles:0,calls:0}},setPixelRatio(v){this.ratio=v},setSize(w,h){this.size=[w,h]},
       getContext(){return {isContextLost:()=>this.lost}},
-      render(scene){if(this.failDraw)throw Error('fixture draw failure');
+      render(scene,camera){this.camera=camera;if(this.failDraw)throw Error('fixture draw failure');
         this.draws++;this.scene=scene;
         // CPU estimate from actual visible indexed/non-indexed geometry.
         let triangles=0,calls=0;
@@ -124,10 +124,21 @@ test('initialization and render failures release resources, clear stale stats, a
 });
 test('context loss detected during a static draw cannot publish stale ready metrics',()=>{
   const h=harness();h.preview.show('iris');const r=h.renderers[0],render=r.render.bind(r);
-  r.render=s=>{render(s);r.lost=true};
+  r.render=(s,c)=>{render(s,c);r.lost=true};
   h.view.quality.click();
   assert.deepEqual(h.view.panel.dataset,{previewState:'context-lost'});
   assert.ok(h.view.quality.disabled);
   r.render=render;r.restore();assert.equal(h.view.panel.dataset.lod,'low');
   assert.equal(h.view.panel.dataset.previewState,'ready');h.preview.close();
+});
+
+test('quality toggles reuse exact camera framing; turns and asset selections refit it',()=>{
+  const h=harness();h.preview.show('cloudline');const r=h.renderers[0],first=r.camera;
+  const matrix=first.matrixWorld.toArray();h.view.quality.click();
+  assert.equal(r.camera,first);assert.deepEqual(r.camera.matrixWorld.toArray(),matrix);
+  h.view.turn.click();const rotated=r.camera;assert.notEqual(rotated,first);
+  h.view.quality.click();assert.equal(r.camera,rotated);
+  r.lose();r.restore();assert.equal(r.camera,rotated);
+  h.preview.show('float');assert.notEqual(r.camera,rotated);
+  assert.equal(h.renderers.length,1);h.preview.close();
 });

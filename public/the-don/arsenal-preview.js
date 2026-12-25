@@ -3,16 +3,17 @@
 import * as T from '../casino-floor/three.module.js';
 import {itemFor} from './arsenal.js';
 import {createDisplayModel} from './arsenal-display-model.js';
+import {frameDisplayModel} from './arsenal-preview-frame.js';
 
 const defaultRenderer=()=>new T.WebGLRenderer({antialias:true,alpha:false,powerPreference:'low-power'});
 export function createAssetPreview({panel,host,title,turn,quality,stats,close},{rendererFactory=defaultRenderer}={}){
-  let renderer=null,scene=null,camera=null,model=null,angle=0,low=false,lost=false;
+  let renderer=null,scene=null,camera=null,model=null,angle=0,low=false,lost=false,framedAngle=null;
   const controls=enabled=>{turn.disabled=!enabled;quality.disabled=!enabled};
   const clearMetrics=()=>{for(const key of ['modelId','triangles','draws','lod','previewState'])delete panel.dataset[key]};
   stats.setAttribute('aria-live','polite');
   controls(false);
   function releaseModel(){
-    model?.dispose();model=null;scene=null;camera=null;
+    model?.dispose();model=null;scene=null;camera=null;framedAngle=null;
   }
   function release(){
     releaseModel();
@@ -45,6 +46,7 @@ export function createAssetPreview({panel,host,title,turn,quality,stats,close},{
     if(!model||!renderer||lost)return;
     try{
       if(renderer.getContext().isContextLost()){contextLost();return;}
+      if(framedAngle!==angle||!camera){camera=frameDisplayModel(model,angle);framedAngle=angle;}
       model.pose(angle,low);
       renderer.render(scene,camera);
       if(renderer.getContext().isContextLost()){contextLost();return;}
@@ -78,9 +80,6 @@ export function createAssetPreview({panel,host,title,turn,quality,stats,close},{
       const sun=new T.DirectionalLight(0xffefd6,3.9);sun.position.set(6,9,7);
       const rim=new T.DirectionalLight(0x79d3ec,2.5);rim.position.set(-4,2,-5);
       scene.add(hemi,sun,rim,model.root);
-      const bounds=new T.Box3().setFromObject(model.root),center=bounds.getCenter(new T.Vector3()),radius=Math.max(.5,bounds.getBoundingSphere(new T.Sphere()).radius);
-      camera=new T.PerspectiveCamera(40,320/190,.01,Math.max(100,radius*20));
-      camera.position.copy(center).add(new T.Vector3(2.2,1.65,2.6).normalize().multiplyScalar(radius*3.5));camera.lookAt(center);
       angle=0;low=false;quality.textContent='Reduced model';title.textContent=itemFor(id).name;panel.hidden=false;
       if(lost)contextLost();else render();
       panel.scrollIntoView({block:'nearest'});
