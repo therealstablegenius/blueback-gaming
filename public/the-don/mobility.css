@@ -56,6 +56,12 @@
 
 /* Explicit hangar inspection: reuse the original PBR locker turntable.
    No second running scene, continuous animation or network assets. */
+/* The horizontally scrollable category strip must not set the width of the
+   overlay's implicit grid column on narrow screens. Keep scrolling local. */
+#hangar{grid-template-columns:minmax(0,1fr)}
+#hangar .hangar-panel{min-width:0;max-width:100%}
+#hangar .configure{grid-template-columns:repeat(2,minmax(0,1fr))}
+#hangar .configure label,#hangar select{min-width:0}
 .selected-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;flex-shrink:0;max-width:48%}
 #vehicle-inspection{margin-top:12px;padding:12px;border:1px solid #608781;border-radius:8px;background:#142b2f}
 .vehicle-preview-header{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
