@@ -51,3 +51,11 @@
 .sx8-artists-dialog button {float:right;min-width:48px;min-height:44px;padding:8px 12px;color:#1a1206;background:#ffb042;border:0;border-radius:8px;font:700 15px system-ui,sans-serif;cursor:pointer;}
 .sx8-artists-dialog a:focus-visible,.sx8-artists-dialog button:focus-visible {outline:2px solid white;outline-offset:3px;}
 @media (max-width:350px) {.sx8-artists-dialog {padding:12px;} .sx8-artists-dialog .sx8-roster {grid-template-columns:1fr;} .sx8-artists-dialog h2 {font-size:19px;}}
+/* A phone on its side has no room to spare: until a song plays, the box is one short row (name, switch, narrator) so it sits in a corner without covering the game's controls. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .sx8:not(.on):not(.band) { display: flex; align-items: center; gap: 4px; width: auto; max-width: 260px; padding: 2px 3px 2px 7px; }
+  .sx8:not(.on):not(.band) .sx8-h { flex: 1 1 auto; gap: 4px; } .sx8:not(.on):not(.band) .sx8-now { display: none; }
+  .sx8:not(.on):not(.band) .sx8-t b, .sx8:not(.on):not(.band) .sx8-artists-title { font-size: 11px; white-space: nowrap; }
+  .sx8:not(.on):not(.band) .sx8-sw { min-height: 28px; min-width: 34px; padding: 0 6px; font-size: 11px; }
+  .sx8:not(.on):not(.band) .sx8-say { width: auto; flex: none; margin: 0; min-height: 28px; padding: 0 6px; font-size: 11px; }
+}
