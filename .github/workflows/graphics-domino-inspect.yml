@@ -43,6 +43,9 @@ jobs:
       - run: npm run test:release
       - run: npm run test:saas
       - run: node deploy/domino-inspect-pair.mjs
+      # Match the existing live-games gate because public/room.* is outside its path filter.
+      - run: npm run test:engine
+      - run: npm run test:visual
       - uses: actions/upload-artifact@v4
         if: always()
         with:
