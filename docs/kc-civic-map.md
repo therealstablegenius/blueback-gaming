@@ -1,6 +1,8 @@
 # Kansas City 3D civic map and travel tools
 
-The Dec 25, 2026 v25 includes 145 static resource destinations and 37 district map stops. See the following v25 notes; v24 remains retained below.
+The Dec 25, 2026 v26 includes 148 static resource destinations and 38 district map stops.
+
+The Dec 25, 2026 v25 included 145 static resource destinations and 37 district map stops. See the following v25 notes; v24 remains retained below.
 
 The Dec 25, 2026 v24 included 142 static resource destinations and 36 district map stops. It adds dedicated KC Water wastewater and stormwater service pages. Both publisher pages and the linked terms returned HTTP 200 on Dec 25. Blueback links to the pages and imports zero provider records. The publisher assigns no dataset ID or edition to these service pages. Offline menus retain the label and description. [Source review](civic-map/sources/civic-reference-v24.json)
 
@@ -281,3 +283,13 @@ The new **Seven Oaks tennis courts · approximate Jackson Avenue map stop** is a
 The isolated candidate on `74e4858a22fc4f252660e34ca0bd88d994a559bf` passed focused civic/NASA tests 31/31, root 375/375 plus 22 mock-only Peer Pay tests, release 207/207, SaaS 5/5, full casino build, browser audio diagnostic, nested core 51/51, and sandbox tamper refusal. The full desktop civic smoke passed. Initial extended touch attempts intermittently crashed Chromium at existing stops; a fresh focused touch test passed all three new link searches, all 37 tour labels and the new stop's real disposable local navigation/ground fixture. A separate full touch replay then completed all assertions unchanged. No device audio or real road-route traversal is claimed. Neither the game geometry nor production player data was modified.
 
 Main advanced to `2b95e74e9af675778e5048282b41f88cb57d2337` with independent reserve game content. The Cloudflare release completed and its build was publicly observed, while Azure deployment 51796442753 was still in progress at the release check. Hold the civic candidate on its isolated branch, with no main push or civic activation. Reconcile and repeat the applicable release gates against the latest main only when competing releases are clear.
+
+## Dec 25 civic map v26
+
+Three distinct publisher links were checked with bounded GETs (HTTP 200): Blues Park, Blues Park playground and MARC regional housing partnership. Publisher terms were checked (HTTP 200). These are static links, not imported datasets, eligibility statements or availability guarantees.
+
+One **Blues Park · approximate E 20th Street map stop** uses the shared published public address, 2400 E 20th St. Census Public_AR_Current returned one match (TIGER line 91449686). The point is inside existing District 3 and tile 45/67 and 6.38 m from the existing game E 20th St road. The 2026 Census Jackson County road archive independently places the road 6.36 m away (LINEARID 1106087323980; same-name ordinal alias 110381488559). No current park footprint, playground location, entrance, accessibility, road route or availability is established. Both facility pages share a single stop; no private or player records are retained.
+
+[Source review, coordinates, source checksums and limitations](civic-map/sources/civic-reference-v26.json). The shared [national region ledger](street-atlas/us-regions/coverage-v3.json) is unchanged; no national geometry or new runtime maps were added. The directory and map reference are local; publisher websites require connectivity.
+
+Local release verification on Dec 25: `npm test` (376 tests plus 22 mock Peer Pay checks), `npm run test:release` (207), `npm run test:saas` (5), `npm run build:casino`, and `python deploy/check-audio.py` passed in that order. Separate desktop and 390×844 touch-context focused civic smoke checks passed all three new searches, all 38 tour labels, the final actual simulated map jump and fixture terrain readiness; earlier target jumps were stubbed in the focused test. External providers and WebSocket connections were blocked apart from local fixtures. The terrain and road imagery in those browser smoke screenshots is simulated fixture data, not evidence of the actual park's appearance. The source-coordinate comparison uses the separately retained public game road extract and Census road archive. No physical-device audio or on-road route is certified.

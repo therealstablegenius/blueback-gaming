@@ -1,6 +1,9 @@
 // Public agency directories, not account integrations. Checked against official publisher pages 2026-12-24.
 export const CHECKED = '2026-12-24';
 export const RESOURCES = Object.freeze([
+  ["City / regional", "Blues Park", "Public park information and published E 20th Street address; confirm access with publisher", "https://kcparks.org/places/blues-park/"],
+  ["City / regional", "Blues Park playground", "Public playground information at the same published park address; confirm access", "https://kcparks.org/places/blues-park-playground/"],
+  ["City / regional", "MARC regional housing partnership", "Regional housing policy, planning and partnership information; not an availability directory", "https://marc.org/economy-housing/housing"],
   ["City / regional", "Seven Oaks Park tennis courts", "Public recreation facility information and published Jackson Avenue address; confirm access", "https://kcparks.org/places/seven-oaks-park-tennis-courts/"],
   ["City / regional", "MARC interactive data tools", "Regional maps and aggregate community, housing and transportation information", "https://marc.org/data-maps/data-tools-and-interactive-maps"],
   ["City / regional", "MARC Population Explorer", "Regional demographic, household, economic and health aggregate maps; consult data vintage", "https://data.marc.org/populationexplorer/"],
