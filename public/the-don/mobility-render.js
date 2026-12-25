@@ -23,7 +23,7 @@ export function aircraft(c,detail='standard'){
  const spinner=(x,y,z,r)=>{const q=new T.Group();q.position.set(x,y,z);g.add(q);box(q,dark,0,0,0,r*2,.07,.14);box(q,light,0,0,0,.12,.07,r*2);g.userData.spin.push(q);return q};
  // Fictional decorative rotary inserts in a vertical ring; the horizontal
  // lift spinners keep their existing Y axis. Both LODs share the pivot.
- const ringSpinner=(x,y,z,r)=>{const q=new T.Group();q.position.set(x,y,z);q.userData.spinAxis='z';g.add(q);box(q,light,0,0,0,.13,r*2,.10);box(q,dark,0,0,0,r*2,.13,.10);g.userData.spin.push(q)};
+ const ringSpinner=(x,y,z,r)=>{const q=new T.Group();q.position.set(x,y,z);q.userData.spinAxis='z';g.add(q);box(q,light,0,0,0,.13,r*2,.10);box(q,dark,0,0,0,r*2,.13,.10);g.userData.spin.push(q);return q};
  const wings=(w,d,y=0)=>{wing(g,shell,0,y,.4,w,d,1);wing(g,shell,0,y,.4,w,d,-1)};
  switch(c.style){
  case 'jet':case 'delta':case 'cargo':
@@ -156,6 +156,47 @@ export function aircraft(c,detail='standard'){
   if(detailed){for(const x of [-.7,.7]){box(g,light,x,.15,-.22,.12,.06,.62);box(g,shell,x,.08,-.65,.40,.12,.29)}box(g,glass,0,.39,-.38,.38,.15,.29)}
   break;
  case 'pod':case 'ring':case 'twin':
+  // Original halo silhouettes use the existing PBR palette and arcade
+  // animation clock. These ornamental shapes are not functional designs.
+  // Garden callers continue to receive the standard display below.
+  if(variant){
+   const named=(name,node)=>{node.name=name;return node};
+   if(c.style==='pod'){
+    named('arc-capsule',ellipsoid(g,shell,0,-.08,-.20,.64,.52,1.36));
+    named('arc-canopy',ellipsoid(g,glass,0,.38,-.61,.49,.34,.64));
+    named('arc-halo',duct(g,shell,0,.47,1.04,.91,.15));
+    named('arc-halo-insert',ringSpinner(0,.47,1.07,.66));
+    for(const [side,sign] of [['left',-1],['right',1]]){
+     named('arc-'+side+'-brace',box(g,dark,sign*.61,.09,.67,.16,.26,.72,0,sign*.25,-sign*.25));
+     if(detailed)box(g,light,sign*.54,.39,-.20,.09,.08,.52);
+    }
+    box(g,light,0,-.23,-1.47,.30,.09,.09);
+    if(detailed)box(g,dark,0,-.47,.10,.53,.14,.86);
+   }else if(c.style==='twin'){
+    named('mistral-deck',ellipsoid(g,shell,0,-.02,0,.54,.23,1.29));
+    named('mistral-seat',box(g,dark,0,.27,.24,.55,.36,.64));
+    box(g,glass,0,.34,-.64,.46,.19,.18,-.22);
+    for(const [side,sign] of [['left',-1],['right',1]]){
+     const x=sign*1.53;
+     named('mistral-'+side+'-bridge',box(g,shell,sign*.86,.05,.11,1.2,.15,.43,0,sign*.15));
+     named('mistral-'+side+'-ring',duct(g,shell,x,.04,.07,.70,.13,Math.PI/2));
+     named('mistral-'+side+'-insert',spinner(x,.08,.07,.53));
+     if(detailed){box(g,light,x,.21,-.50,.22,.08,.14);box(g,dark,x,.21,.60,.35,.07,.14);}
+    }
+   }else{
+    named('lumen-ring',duct(g,shell,0,-.16,0,1.42,.18,Math.PI/2));
+    named('lumen-keel',box(g,dark,0,-.10,0,.39,.18,2.60));
+    named('lumen-seat',ellipsoid(g,glass,0,.21,-.65,.32,.24,.43));
+    named('lumen-lantern',box(g,light,0,.05,-1.27,.55,.13,.20));
+    named('lumen-insert',spinner(0,-.06,.40,.55));
+    for(const sign of [-1,1]){
+     box(g,shell,sign*.69,-.10,-.64,1.08,.13,.19);
+     if(detailed)box(g,light,sign*1.28,.035,.32,.12,.07,.34);
+    }
+    if(detailed)box(g,dark,0,.43,-.45,.37,.09,.12);
+   }
+   break;
+  }
   ellipsoid(g,shell,0,0,0,.8,.55,1.15);ellipsoid(g,glass,0,.42,-.25,.56,.36,.65);
   if(c.style==='ring'){duct(g,dark,0,0,0,1.55,.23,Math.PI/2);spinner(0,.12,0,1.3)}
   else for(const x of [-1.2,1.2]){duct(g,shell,x,.1,0,.65,.17,Math.PI/2);spinner(x,.12,0,.55)}
