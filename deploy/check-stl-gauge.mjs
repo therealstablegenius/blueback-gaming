@@ -38,6 +38,12 @@ try {
     });
     try {
       const activate = async locator => touch ? locator.tap() : locator.click();
+      const openHighwayLive=async()=>{
+        if(await page.locator('body').evaluate(el=>el.classList.contains('ph-on'))){
+          await activate(page.locator('#ph-menu'));
+          await activate(page.locator('#ph-tabs').getByRole('button',{name:'LIVE',exact:true}));
+        } else await activate(page.locator('#i70-live-btn'));
+      };
       const truth=world==='truth', list=truth?'#live-feeds':'#i70-live-list', panel=truth?'#pause-modal':'#i70-live', resume=truth?'#btn-resume':'#i70-live-close';
       if(truth){
         await page.goto('https://blueback.test/casino-floor/truth-ave.html?city=stl&quality=low',{waitUntil:'domcontentloaded'});
@@ -47,7 +53,7 @@ try {
         await page.goto('https://blueback.test/casino-floor/i70.html?quality=low',{waitUntil:'domcontentloaded'});
         await page.waitForFunction(()=>window.I70?.start);
         await activate(page.locator('[data-mode="gates"]'));await activate(page.locator('#i70-go'));
-        await page.waitForFunction(()=>I70.st.phase==='drive');await activate(page.locator('#i70-live-btn'));
+        await page.waitForFunction(()=>I70.st.phase==='drive');await openHighwayLive();
       }
       await page.locator(panel).waitFor({state:'visible'});
       const button=page.locator(list+' button'), status=page.locator(list+' [role=status]');
@@ -65,7 +71,7 @@ try {
       else{
         assert.equal(await page.evaluate(()=>I70.st.phase),'drive');
         // I-70 rebuilds the panel on re-open. Blocked storage must not defeat cooldown.
-        await activate(page.locator('#i70-live-btn'));
+        await openHighwayLive();
         await page.locator(panel).waitFor({state:'visible'});
         await button.dispatchEvent('click');assert.equal(calls,1);
         assert.match(await status.innerText(),width===844?/unavailable/:/Cached · Delayed observation/);
