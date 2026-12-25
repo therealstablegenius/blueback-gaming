@@ -1,6 +1,12 @@
 // Public agency directories, not account integrations. Checked against official publisher pages 2026-12-24.
 export const CHECKED = '2026-12-25';
 export const RESOURCES = Object.freeze([
+  ["City / regional", "Eastwood Park", "Official park address and site information; verify access with publisher", "https://kcparks.org/places/eastwood-park/"],
+  ["City / regional", "Concourse Park", "Official park and fountain information; confirm access with publisher", "https://kcparks.org/places/the-concourse/"],
+  ["City / regional", "Santa Fe Trail Park", "Official park information and published E 27th Street and Topping Avenue intersection; not a route", "https://kcparks.org/places/santa-fe-trail-park/"],
+  ["City / regional", "MARC Open Data Portal", "Official regional GIS and dataset discovery hub; source-specific terms apply", "https://opendata-marc-gis.hub.arcgis.com/"],
+  ["City / regional", "MARC regional forecasts", "Regional population, household, employment and transportation planning forecasts; not live observations", "https://www.marc.org/data-maps/forecasts"],
+  ["City / regional", "MARC community profiles", "Regional city and county aggregate community profiles", "https://marc.org/data-maps/community-profiles"],
   ["City / regional", "KC Parks boundary geometry", "Official historical parks and boulevards polygons (6mtg-8522, 2016 data); not current district assignments", "https://data.kcmo.org/d/6mtg-8522"],
   ["City / regional", "About Open Data KC", "City data guide, usage and public data policy", "https://data.kcmo.org/stories/s/r6fc-iv6d"],
   ["City / regional", "GO KC capital projects archive", "Official capital projects catalog (5kdn-nmb7); archived 2022 data, not current closures or project status", "https://data.kcmo.org/d/5kdn-nmb7"],
@@ -123,6 +129,10 @@ export const RESOURCES = Object.freeze([
   ["Missouri", "Missouri SNAP", "Official food assistance program information; confirm eligibility", "https://dss.mo.gov/food-assistance/apply-for-snap"],
   ["Missouri", "Missouri child care assistance", "Public child care assistance information; confirm eligibility", "https://dese.mo.gov/childhood/child-care-subsidy"],
   ["Missouri", "Missouri housing resources", "Public housing assistance directory; confirm program eligibility", "https://dmh.mo.gov/housing/unit/housing-resources"],
+  ["Federal", "USA.gov state governments", "Official state government directory including Washington, DC", "https://www.usa.gov/state-governments/"],
+  ["Federal", "USA.gov local governments", "Official local government directory organized by state", "https://www.usa.gov/local-governments"],
+  ["Federal", "USA.gov state attorneys general", "Official state attorney general directory; not legal advice", "https://www.usa.gov/state-attorney-general"],
+  ["Federal", "USA.gov state and local tax resources", "Official guidance and state/local tax agency links; not individualized tax advice", "https://www.usa.gov/state-taxes"],
   ["Federal", "USA.gov state emergency management agencies", "State and territorial emergency management agency directory; not current emergency alerts", "https://www.usa.gov/state-emergency-management"],
   ["Federal", "USA.gov state health departments", "State and territorial public health department directory; confirm services with agency", "https://www.usa.gov/state-health/"],
   ["Federal", "USA.gov state social service agencies", "State and territorial social services directory; confirm eligibility with agency", "https://www.usa.gov/state-social-services"],

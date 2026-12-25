@@ -1,5 +1,7 @@
 # Kansas City 3D civic map and travel tools
 
+The Dec 25, 2026 v29 candidate includes 174 static destinations and 43 district map stops. Ten verified official links include the actual MARC Open Data Portal, regional forecasts and community profiles, three KC Parks locations, three cross-state government directories and one national tax guidance page. The state government and attorney general directories list all 50 states and DC; the local government selector lacks New Mexico in the reviewed page. No agency records imported. The new Santa Fe Trail Park map stop uses the source-backed E 27th Street / Topping Avenue common vertex, within the current District 3 polygon and 10.68 m from the archived official park boundary. The live game tile and cached 2026 Census road archive agree at that coordinate. This is a nearby map stop, not an entrance or certified road route. [v29 evidence](civic-map/sources/civic-reference-v29.json).
+
 The Dec 25, 2026 v28 candidate includes 164 static resource destinations and 42 district map stops.
 
 The Dec 25, 2026 v27 includes 155 static resource destinations and 41 district map stops.
