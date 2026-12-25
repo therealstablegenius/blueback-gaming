@@ -1,0 +1,1277 @@
+{
+  "before": [
+    {
+      "viewport": "desktop",
+      "mediaElements": 0,
+      "dialog": "The recording has not been installed. The story is still available as text.",
+      "screen": "playing",
+      "pageErrors": []
+    },
+    {
+      "viewport": "mobile",
+      "mediaElements": 0,
+      "dialog": "The recording has not been installed. The story is still available as text.",
+      "screen": "playing",
+      "pageErrors": []
+    }
+  ],
+  "candidateActualPlayback": [
+    {
+      "profile": "desktop",
+      "opening": {
+        "file": "opening.mp3",
+        "t": 1.034667,
+        "paused": false,
+        "ended": false,
+        "duration": 38,
+        "rms": 0.029510308727433026,
+        "volume": 0.75,
+        "ctx": "running",
+        "error": null,
+        "aperture": 0.004,
+        "caption": ""
+      },
+      "briefing": {
+        "file": "episode-1.mp3",
+        "t": 1.216,
+        "paused": false,
+        "ended": false,
+        "duration": 38,
+        "rms": 0.25277204340085024,
+        "volume": 0.75,
+        "ctx": "running",
+        "error": null,
+        "aperture": 0.004,
+        "caption": ""
+      },
+      "speechSamples": 39,
+      "speechMaxRms": 0.2741303028038964,
+      "speechApertureMin": 0.004,
+      "speechApertureMax": 0.014,
+      "pauseMediaTime": 3.701333,
+      "resumeMediaTime": 3.76,
+      "pageErrors": [],
+      "samples": [
+        {
+          "file": "line-0020.mp3",
+          "t": 0.483198,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.2373151669151985,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.014,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 0.567078,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.22868397348049407,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.014,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 0.634667,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.19271554163039134,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.014,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 0.712892,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.17202009096556994,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.013,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 0.781094,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.17147315569445007,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.013,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 0.842667,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.2741303028038964,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.013,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 0.901333,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.07192354323953767,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.013,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 0.977573,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.05884217000969233,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.0057,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 1.094094,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.10260448582707149,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.0057,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 1.238914,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.012762127227604503,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.0057,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 1.300539,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.0055939984499465065,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.0057,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 1.36,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.0032690359169936303,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.0057,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 1.445333,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.0025406870342494178,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.0057,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 1.51103,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.0026292075761659896,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.0057,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 1.579063,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.003056937061709397,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.0057,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 1.63914,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.002833941947776147,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.0057,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 1.69999,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.0019967064697836738,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.0057,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 1.768308,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.0025022456543957634,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.0057,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 1.834667,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.002337913852300662,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.0057,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 1.901575,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.0028839151657342613,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.0057,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 1.962141,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.0026755422722743913,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.0057,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 2.03781,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.002566124655850236,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.0057,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 2.101333,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.002238730752499152,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.0057,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 2.166306,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.00212607766943812,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.0057,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 2.224,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.0022878176537172645,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.004,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 2.289758,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.0021499103922857973,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.004,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 2.361903,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.002404901022578924,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.004,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 2.430932,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.0019811757820138716,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.004,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 2.501333,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.002090887051192381,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.004,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 2.56612,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.00183892183928252,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.004,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 2.634667,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.0012746533275388259,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.004,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 2.709947,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.0018188903231762918,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.004,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 2.784,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.0017818130095543163,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.004,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 2.851485,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.0021731238378806424,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.004,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 2.921974,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.002047872670763105,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.004,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 2.981333,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.0022328426082227405,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.004,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 3.057804,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.002486914999831511,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.004,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 3.118887,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.0025365340951313143,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.004,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 3.210667,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.002407201129286435,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.004,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        }
+      ]
+    },
+    {
+      "profile": "mobile",
+      "opening": {
+        "file": "opening.mp3",
+        "t": 0.976,
+        "paused": false,
+        "ended": false,
+        "duration": 38,
+        "rms": 0.003288253674269942,
+        "volume": 0.75,
+        "ctx": "running",
+        "error": null,
+        "aperture": 0.004,
+        "caption": ""
+      },
+      "briefing": {
+        "file": "episode-1.mp3",
+        "t": 1.297589,
+        "paused": false,
+        "ended": false,
+        "duration": 38,
+        "rms": 0.1248536867793972,
+        "volume": 0.75,
+        "ctx": "running",
+        "error": null,
+        "aperture": 0.004,
+        "caption": ""
+      },
+      "speechSamples": 39,
+      "speechMaxRms": 0.2204918734513608,
+      "speechApertureMin": 0.004,
+      "speechApertureMax": 0.014,
+      "pauseMediaTime": 3.375233,
+      "resumeMediaTime": 3.397092,
+      "pageErrors": [],
+      "samples": [
+        {
+          "file": "line-0020.mp3",
+          "t": 0.451314,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.17639498269730025,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.0115,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 0.602667,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.2204918734513608,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.0124,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 0.669053,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.13304005321999499,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.0124,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 0.741826,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.18954660943113696,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.013,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 0.80195,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.19930258483440022,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.014,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 0.862079,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.21153770462695856,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.014,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 0.929412,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.06352909257128952,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.0059,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 1.004584,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.04247466372838901,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.0059,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 1.059842,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.09752043641827605,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.0059,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 1.136,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.06087165130533483,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.0059,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 1.194667,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.03406788596490817,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.0059,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 1.26312,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.008930389800930338,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.0059,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 1.340691,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.0036219733484678645,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.0059,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 1.403101,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.0036961681142206847,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.0059,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 1.473452,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.002835231252486907,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.0059,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 1.536,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.0031006394792614956,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.004,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 1.602295,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.0029408827227887695,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.004,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 1.664,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.0032087972694179166,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.004,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 1.722667,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.0027171174760107514,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.004,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 1.797333,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.002624830751445517,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.004,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 1.861353,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.0017795030884499828,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.004,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 1.924952,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.0020916920900094934,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.004,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 1.994667,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.0024079989762047544,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.004,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 2.064,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.00237540894035638,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.004,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 2.128,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.0021812099415774652,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.004,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 2.197333,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.002422983255330658,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.004,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 2.265533,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.0020966889602078913,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.004,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 2.325333,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.0019846592685844365,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.004,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 2.411199,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.002211556243075933,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.004,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 2.482194,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.002105188199172788,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.004,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 2.544,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.0020139992168344122,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.004,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 2.611441,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.0014762963158129329,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.004,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 2.7593,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.0019209055692221437,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.004,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 2.885333,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.00250364510309249,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.004,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 2.950108,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.0022654476794705925,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.004,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 3.010612,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.0022958460828009356,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.004,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 3.077333,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.002361318573648005,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.004,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 3.144815,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.0023691302498174437,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.004,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        },
+        {
+          "file": "line-0020.mp3",
+          "t": 3.214709,
+          "paused": false,
+          "ended": false,
+          "duration": 6.68,
+          "rms": 0.002383030540059523,
+          "volume": 0.75,
+          "ctx": "running",
+          "error": null,
+          "aperture": 0.004,
+          "caption": "THE DON: I am listening. What matters now is getting everyone home. [fictional dialogue]"
+        }
+      ]
+    }
+  ],
+  "candidatePlayableRegression": [
+    {
+      "viewport": "desktop",
+      "mode": "ally",
+      "speaker": "THE DON",
+      "heading_error_before": 0.46705096700147,
+      "check_in_pose": {
+        "error": 0.02005096700146991,
+        "pitch": 0.107
+      },
+      "move_x": 5.433000000000027,
+      "close_px": {
+        "view": "close",
+        "player": {
+          "height": 190,
+          "onScreen": true
+        },
+        "ally": {
+          "height": 214,
+          "onScreen": true
+        }
+      },
+      "wide_px": {
+        "view": "wide",
+        "player": {
+          "height": 42,
+          "onScreen": true
+        },
+        "ally": {
+          "height": 43,
+          "onScreen": true
+        }
+      },
+      "spirit_reflection": "spirit",
+      "restored_spirit": {
+        "conviction": 82,
+        "courage": 78,
+        "hope": 83,
+        "stance": "Resolute"
+      },
+      "page_errors": []
+    },
+    {
+      "viewport": "desktop",
+      "mode": "don",
+      "speaker": "COALITION PARTNER",
+      "heading_error_before": 0.46105096700147014,
+      "check_in_pose": {
+        "error": 0.013050967001470237,
+        "pitch": 0.139
+      },
+      "move_x": 5.599999999999995,
+      "close_px": {
+        "view": "close",
+        "player": {
+          "height": 190,
+          "onScreen": true
+        },
+        "ally": {
+          "height": 215,
+          "onScreen": true
+        }
+      },
+      "wide_px": {
+        "view": "wide",
+        "player": {
+          "height": 42,
+          "onScreen": true
+        },
+        "ally": {
+          "height": 44,
+          "onScreen": true
+        }
+      },
+      "spirit_reflection": "spirit",
+      "restored_spirit": {
+        "conviction": 82,
+        "courage": 78,
+        "hope": 83,
+        "stance": "Resolute"
+      },
+      "page_errors": []
+    },
+    {
+      "viewport": "mobile",
+      "mode": "ally",
+      "speaker": "THE DON",
+      "heading_error_before": 0.26404378378499294,
+      "check_in_pose": {
+        "error": 0.0020437837849929252,
+        "pitch": 0.123
+      },
+      "move_x": 8.433000000000009,
+      "close_px": {
+        "view": "close",
+        "player": {
+          "height": 159,
+          "onScreen": true
+        },
+        "ally": {
+          "height": 176,
+          "onScreen": true
+        }
+      },
+      "wide_px": {
+        "view": "wide",
+        "player": {
+          "height": 43,
+          "onScreen": true
+        },
+        "ally": {
+          "height": 46,
+          "onScreen": true
+        }
+      },
+      "spirit_reflection": "spirit",
+      "restored_spirit": {
+        "conviction": 82,
+        "courage": 78,
+        "hope": 83,
+        "stance": "Resolute"
+      },
+      "page_errors": []
+    },
+    {
+      "viewport": "mobile",
+      "mode": "don",
+      "speaker": "COALITION PARTNER",
+      "heading_error_before": 0.2507809473394449,
+      "check_in_pose": {
+        "error": 0.0007809473394448929,
+        "pitch": 0.119
+      },
+      "move_x": 8.833000000000009,
+      "close_px": {
+        "view": "close",
+        "player": {
+          "height": 159,
+          "onScreen": true
+        },
+        "ally": {
+          "height": 177,
+          "onScreen": true
+        }
+      },
+      "wide_px": {
+        "view": "wide",
+        "player": {
+          "height": 43,
+          "onScreen": true
+        },
+        "ally": {
+          "height": 46,
+          "onScreen": true
+        }
+      },
+      "spirit_reflection": "spirit",
+      "restored_spirit": {
+        "conviction": 82,
+        "courage": 78,
+        "hope": 83,
+        "stance": "Resolute"
+      },
+      "page_errors": []
+    }
+  ],
+  "scope": "Pinned isolated local static fixture using Three r170, exact shared input blob and Chromium software WebGL. No hardware or full deployment claims."
+}

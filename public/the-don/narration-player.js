@@ -1,4 +1,5 @@
 // Recorded narration only. No voice synthesis, external services, or generated audio fallback.
+import {speechEnvelope,speechDuration} from './speech-envelope.js';
 const safeFile=file=>typeof file==='string'&&/^[a-z0-9][a-z0-9-]*\.mp3$/.test(file);
 export function parseNarrationManifest(value){
  const files=new Set((Array.isArray(value?.files)?value.files:[]).filter(safeFile));
@@ -16,7 +17,7 @@ export function parseNarrationManifest(value){
 export class NarrationPlayer{
  constructor({makeAudio,onStatus=()=>{},enabled=true}){
   this.makeAudio=makeAudio;this.onStatus=onStatus;this.enabled=enabled;this.clips=new Map();
-  this.pending=[];this.waiting=[];this.loading=false;this.active=null;this.generation=0;this.playAttempt=0;this.started=false;this.problem='';this.paused=false;
+  this.pending=[];this.waiting=[];this.loading=false;this.active=null;this.activeFile=null;this.generation=0;this.playAttempt=0;this.started=false;this.problem='';this.paused=false;
  }
  status(){return {available:this.clips.size,loading:this.loading,enabled:this.enabled,playing:!!this.active&&this.started&&!this.paused,problem:this.problem};}
  notify(){this.onStatus(this.status());}
@@ -39,7 +40,7 @@ export class NarrationPlayer{
  setEnabled(value){this.enabled=!!value;if(!this.enabled)this.stop();this.notify();}
  stop(){
   this.generation++;this.playAttempt++;this.started=false;this.pending=[];this.waiting=[];this.paused=false;
-  const active=this.active;this.active=null;
+  const active=this.active;this.active=null;this.activeFile=null;
   if(active){active.onended=null;active.onerror=null;try{active.pause();active.currentTime=0;}catch{}}
   this.problem='';this.notify();
  }
@@ -61,20 +62,36 @@ export class NarrationPlayer{
   return true;
  }
  enqueueCaption(message){return this.enqueue(String(message).split(' · ').map(text=>'caption:'+text));}
+ // Only the exact currently displayed fictional Don caption may move his lips.
+ // Narrator clips, stale captions, paused/buffering/ended audio, and unmatched
+ // roles must never drive the companion's face.
+ captionSpeechDuration(message){
+  return speechDuration(this.clips.get('caption:'+message));
+ }
+ isSpeakingCaption(message){
+  const a=this.active,file=this.clips.get('caption:'+message);
+  return !!(file&&file===this.activeFile&&speechDuration(file)>0&&a&&this.started&&!this.paused
+    &&a.paused!==true&&a.ended!==true&&!a.seeking
+    &&(typeof a.readyState!=='number'||a.readyState>=2));
+ }
+ speechLevel(message){
+  return this.isSpeakingCaption(message)?speechEnvelope(this.activeFile,this.active.currentTime):0;
+ }
+
  next(){
   if(this.active||this.paused||!this.pending.length){this.notify();return;}
   const file=this.pending.shift(),generation=this.generation;
   let audio;
   try{audio=this.makeAudio(file);}catch{this.problem='Audio unavailable';this.pending=[];this.notify();return;}
-  this.active=audio;this.problem='';
+  this.active=audio;this.activeFile=file;this.problem='';
   const current=()=>this.generation===generation&&this.active===audio;
-  audio.onended=()=>{if(!current())return;this.playAttempt++;this.started=false;this.active=null;this.next();};
+  audio.onended=()=>{if(!current())return;this.playAttempt++;this.started=false;this.active=null;this.activeFile=null;this.next();};
   audio.onerror=()=>this.failPlayback(audio,generation);
   this.startPlayback(audio,generation);
  }
  failPlayback(audio,generation){
   if(this.generation!==generation||this.active!==audio)return;
-  this.playAttempt++;this.started=false;this.active=null;this.pending=[];
+  this.playAttempt++;this.started=false;this.active=null;this.activeFile=null;this.pending=[];
   audio.onended=null;audio.onerror=null;
   try{audio.pause();}catch{}
   this.problem='Playback blocked or recording unavailable';this.notify();

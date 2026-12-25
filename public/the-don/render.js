@@ -139,10 +139,10 @@ export class WorldRenderer{
  endInspection(){this.inspectionState=null}
  renderGameplay(){this.endInspection();this.renderer.render(this.scene,this.camera)}
  entity(id,kind){let o=this.objects.get(id);if(!o){o=kind==='drone'||kind==='boss'?drone(kind==='boss'):this.marker(kind);this.objects.set(id,o);this.world.add(o)}return o}
- update(s,dt,instant=false){
+ update(s,dt,instant=false,speechLevel=0){
  this.lastGameplayState=s;
  this.position(this.player,s.player,dt,instant);
- updateCharacterRig(this.ally,s.ally,dt,instant,this.checkInPose(s),this.dialogueContext,true,this.speechHeading(s));
+ updateCharacterRig(this.ally,s.ally,dt,instant,this.checkInPose(s),this.dialogueContext,true,this.speechHeading(s),speechLevel);
  // Downed companions remain visible at their actual game-core position;
  // the recovery ring disappears only when they return to positive HP.
  this.ally.visible=true;

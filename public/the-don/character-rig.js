@@ -612,7 +612,7 @@ function blendRecovery(u,w){
   const support=.008-u.body.scale.y*Math.min(...u.legs.map(footBottom));
   u.body.position.y=Math.max(support,lerp(u.body.position.y,support,w));
 }
-export function updateCharacterRig(root,p,dt,instant=false,checkIn=null,dialogueContext=null,companion=false,speechHeading=null){
+export function updateCharacterRig(root,p,dt,instant=false,checkIn=null,dialogueContext=null,companion=false,speechHeading=null,speechLevel=0){
   const u=root.userData;
   dt=Number.isFinite(dt)?Math.max(0,Math.min(.08,dt)):0;
   const speed=u.placed&&dt>0?Math.hypot(p.x-u.lastX,p.z-u.lastZ)/dt:0;
@@ -718,8 +718,11 @@ export function updateCharacterRig(root,p,dt,instant=false,checkIn=null,dialogue
     u.corners[i].position.y=-.132+face.corner;
     u.corners[i].position.x=(i?1:-1)*.06*(1+face.lip);
   }
-  // Silent facial expression only. No fabricated voice or pretend phoneme synchronization.
-  u.jaw.rotation.x=.027*u.hurt;u.mouth.scale.y=.004*(1+.8*u.hurt);
+  // Measured energy from the current local recording opens the existing lip
+  // seam only for the healthy fictional Don companion. No invented phonemes.
+  const articulation=!instant&&companion&&u.don&&!u.civilian&&p.hp>=35&&Number.isFinite(speechLevel)
+    ?Math.max(0,Math.min(1,speechLevel)):0;
+  u.jaw.rotation.x=.027*u.hurt;u.mouth.scale.y=.004*(1+.8*u.hurt)+.010*articulation;
   u.upperLip.scale.x=.073*(1+face.lip);u.lowerLip.scale.x=.073*(1+face.lip);
   u.mouth.scale.x=.068*(1+face.lip);
   if(u.donMouth)updateDonMouth(u.donMouth,u.headSkin);
@@ -738,6 +741,6 @@ export function updateCharacterRig(root,p,dt,instant=false,checkIn=null,dialogue
 }
 export function rigSnapshot(root){
   const u=root.userData;
-  return {don:u.don,hands:u.hands.map(h=>({digits:h.digits.length,vertices:h.hand.geometry.attributes.position.count,curl:+h.curl.toFixed(4),gesture:+h.gesture.toFixed(4),tipFlex:h.digits.map(d=>+d.middle.rotation.x.toFixed(4))})),garmentMeshes:u.garments.length,garmentVertices:u.garments.reduce((sum,g)=>sum+g.geometry.attributes.position.count,0),pace:+u.pace.toFixed(3),heading:+root.rotation.y.toFixed(3),hips:u.legs.map(l=>+l.hip.rotation.x.toFixed(3)),knees:u.legs.map(l=>+l.knee.rotation.x.toFixed(3)),elbows:u.arms.map(a=>+a.elbow.rotation.x.toFixed(3)),blink:+u.eyes[0].opening.scale.y.toFixed(3),gazeX:+u.gazeX.toFixed(4),hurt:+u.hurt.toFixed(3),recoveryBlend:+u.recoveryBlend.toFixed(4),bodyY:+u.body.position.y.toFixed(4),checkIn:!!u.checkIn,mood:u.mood,skinPose:u.headSkin.morphTargetInfluences?Object.fromEntries(SKIN_POSES.map((name,i)=>[name,+u.headSkin.morphTargetInfluences[i].toFixed(4)])):null,expression:{browY:+u.brows[0].position.y.toFixed(4),browTilt:+u.brows[0].rotation.z.toFixed(4),mouthWidth:+u.upperLip.scale.x.toFixed(4),cornerY:+u.corners[0].position.y.toFixed(4)},headPitch:+u.head.rotation.x.toFixed(3)};
+  return {don:u.don,hands:u.hands.map(h=>({digits:h.digits.length,vertices:h.hand.geometry.attributes.position.count,curl:+h.curl.toFixed(4),gesture:+h.gesture.toFixed(4),tipFlex:h.digits.map(d=>+d.middle.rotation.x.toFixed(4))})),garmentMeshes:u.garments.length,garmentVertices:u.garments.reduce((sum,g)=>sum+g.geometry.attributes.position.count,0),pace:+u.pace.toFixed(3),heading:+root.rotation.y.toFixed(3),hips:u.legs.map(l=>+l.hip.rotation.x.toFixed(3)),knees:u.legs.map(l=>+l.knee.rotation.x.toFixed(3)),elbows:u.arms.map(a=>+a.elbow.rotation.x.toFixed(3)),blink:+u.eyes[0].opening.scale.y.toFixed(3),gazeX:+u.gazeX.toFixed(4),hurt:+u.hurt.toFixed(3),recoveryBlend:+u.recoveryBlend.toFixed(4),bodyY:+u.body.position.y.toFixed(4),checkIn:!!u.checkIn,mood:u.mood,skinPose:u.headSkin.morphTargetInfluences?Object.fromEntries(SKIN_POSES.map((name,i)=>[name,+u.headSkin.morphTargetInfluences[i].toFixed(4)])):null,expression:{browY:+u.brows[0].position.y.toFixed(4),browTilt:+u.brows[0].rotation.z.toFixed(4),mouthWidth:+u.upperLip.scale.x.toFixed(4),mouthAperture:+u.mouth.scale.y.toFixed(4),cornerY:+u.corners[0].position.y.toFixed(4)},headPitch:+u.head.rotation.x.toFixed(3)};
 }
 

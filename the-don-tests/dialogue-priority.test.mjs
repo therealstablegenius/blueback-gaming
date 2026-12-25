@@ -16,11 +16,11 @@ function fixture(ep,role){
  const schedulerStart=game.includes('function updateGameplayCaption')?'function updateGameplayCaption':'let hudTime=0;';
  const handlers=section('function paintCaption','function launch')+section(schedulerStart,'try{world=new WorldRenderer');
  return new Function('CaptionTimeline','createRun','createCharacterSession','openingLine','nextCharacterLine','observeCharacter','episode','role',`
-  let now=1000,last=1000,raf=0,pad=null,screen='playing',nextEvents=[];
+  let narrationEnabled=true,now=1000,last=1000,raf=0,pad=null,screen='playing',nextEvents=[];
   const state=createRun(episode,role),character=createCharacterSession(episode,role,{version:1,episodes:{}});
   const captions=new CaptionTimeline(),media=[],element={textContent:''},$=()=>element,performance={now:()=>now};
   let context=null;
-  const narration={enqueueCaption:text=>media.push(text)};
+  const narration={captionSpeechDuration:()=>0,isSpeakingCaption:()=>false,speechLevel:()=>0,enqueueCaption:text=>media.push(text)};
   const world={setDialogueContext:value=>{context=value},update(){}};
   const requestAnimationFrame=()=>1,keyInput=()=>({}),refreshHUD=()=>{},end=()=>{};
   const step=()=>{state.time=(now-1000)/1000;state.events.push(...nextEvents);nextEvents=[]};

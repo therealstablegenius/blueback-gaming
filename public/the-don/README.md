@@ -5,7 +5,7 @@ An original fictional nine-episode Blueback Gaming action campaign. All military
 * Nine scenarios with rescue, escort, timed defense, evidence collection and final machine boss mechanics. Both play-as-Don and play-alongside-Don modes, a persistent local campaign save, protective field, companion support, map and fictional dialogue.
 * An original stylized procedural character and environment rendering using Blueback's locally bundled Three.js r170 and shared optional game-input settings/controller module. Character geometry is an early art prototype, not photorealistic and not a scan.
 * Actual Natural Earth 1:50m cartography cropped to the wide regional extent: 39 country polygons, 31 river features, 15 lake features. Source: https://github.com/nvkelso/natural-earth-vector (public-domain terms https://www.naturalearthdata.com/about/terms-of-use/). Boundaries are generalized and do not constitute political claims. NASA Worldview is linked for regional satellite reference, not packaged high-resolution imagery.
-* Nine original chapter narration scripts and historical notes; recorded audio is not included in this checkpoint. Narration manifest is an explicit install list. No synthesized replacement or background music was added.
+* Nine original chapter narration scripts and historical notes. As of the December 25 narration reconciliation, 29 original recorded cues are locally installed (all nine briefings and success endings, opening, failure, seven mission cues and two fictional check-ins). The manifest is explicit; 201 authored cues remain unrecorded. No synthesized replacement or background music was added.
 
 ## Run inside Blueback
 The existing `deploy/build-casino.mjs` copies public/ and ships `/casino-floor/three.module.js` and `game-input.js`. After an authorized full build, visit `/the-don/index.html`. This branch has not been merged to main or deployed. Do not add a lobby door until the browser regression gate passes.
@@ -688,6 +688,37 @@ Actual Chromium 158.0.8127.0 / Playwright software-WebGL isolated browser smoke:
 The parent desktop alongside capture and all four candidate inspection captures were reviewed: the scar-like separate marks are replaced by subtle lighting across the cheek surface. The character still looks stylized, especially hair, eyes, neck and clothing. Reproduce with `node --test the-don-tests/*.test.mjs` and the documented loopback-only `browser_smoke.py` gate. Actual phone/controller hardware, GPU frame time, full human nine-episode playthrough and production release remain unexecuted.
 
 The isolated narration manifest still has **0 installed recordings for 230 prepared cues**, directly verified. Audio PR #105 remains open at `b29972b48883e69d31aa88e2a543b91ae6cc2338` on a separate branch targeting main, not imported or playback-verified; reconcile approved, original recordings with this branch's different clip catalog before actual speech-to-face timing. No new quotation, biography, external reference asset, other-game change, merge or deployment. Next priority is audible narration reconciliation and measured speech timing, followed by character hair/neck/eye detail.
+
+
+## Recorded narration reconciliation and media-clock facial articulation — 2026-12-25
+
+Pinned isolated parent `7fa9f2823b4060781bcf83b61462aefda91db517` had 0 installed recordings/230 prepared cues. The prior original audio candidate PR #105, commit `b29972b48883e69d31aa88e2a543b91ae6cc2338`, was inspected directly. Its campaign.js blob (`b1d38e5d38679508a349b490212c0e98b0d7f39b`) exactly matches the isolated branch, including the opening and nine briefing scripts; 19 additional assets map by exact authored caption/debrief text. The new manifest references the isolated catalog's own filenames and exact keys. All 29 source audio blobs were fetched, SHA/size verified and copied unchanged (nine briefings, nine endings, opening, failure, seven mission cue recordings, two fictional Don check-ins). The source score was deliberately excluded, and no other source/music/quotes, gameplay or account changes were imported. **Source-script agreement and actual decode/playback were checked; the recordings' word-by-word transcript and acoustic quality still need human listening review.** Audio provenance and waveform evidence are in narration/reconciliation.json.
+
+| Objective evidence | Pinned parent | Candidate |
+|---|---:|---:|
+| Installed catalog recordings | 0 / 230 | 29 / 230 (12.6%) |
+| Campaign opening/briefing/debrief/failure audio entries | 0 / 20 | 20 / 20 |
+| Fictional check-ins with measured mouth articulation | 0 | 2 |
+| Total unchanged original voice bytes | 0 | 2,932,060 |
+| Total decoded voice seconds | 0 | 485.88 |
+| Don lip seam scale, silence to peak | .004 fixed (healthy) | .004–.014 |
+
+All 29 MP3s were independently decoded as 16kHz mono float PCM using FFmpeg; all contain measurable nonzero signal. RMS range -20.63 to -16.64 dBFS, maximum float-decoded peak +1.44 dBFS (MP3 overshoot is possible); the game applies HTMLMediaElement volume .75 where supported (not a hardware limiter or guarantee for iOS). Two fictional check-ins are 6.68s and 6.66s, with first/last active energy windows .36–6.04s and .32–6.08s respectively. A small 40ms RMS-envelope module uses actual media currentTime, not a wall-clock oscillator; normalized energy only opens the existing surface-conforming lip seam for the healthy, fictional Don companion when the exact current caption matches the active audio source. No phoneme/viseme alignment, real-person voice imitation, or conscious behavior is claimed. Media pause/stop/mute, buffering checks, wrong role, narrator, stale caption and injury keep the articulation inactive. Existing caption duration for those two clips is extended to at least measured duration plus .15s; important mission/recovery events can still preempt. Partner/civilian geometry, mission state, local saves, input, controls, camera, simulated continuity and external games are unchanged. The 180 face-surface ray/vertex checks with measured amplitude yielded attached lip relief from -.001800009 to .007400007 head-local units.
+
+Actual regression: 93/93 prior isolated Native Node v24.24.0 groups passed on the parent; candidate **96/96** passed (including exact recording hash/key and speech/role/geometry tests). JavaScript syntax checked. FFmpeg waveform checks with independently recomputed envelope levels: **29/29**. All 53 isolated pre-edit files checked against pinned Git blob SHAs, shared game-input independently matched, Three.js pinned 0.170.0. No full Blueback build/CI executed.
+
+Actual Chromium 158.0.8127.0 / Playwright software WebGL local browser (no autoplay-policy override): parent desktop and emulated touch-mobile booted but showed narration unavailable; explicit opening request displayed the missing-recording dialog and created zero media elements. Candidate each profile used the real buttons to play the opening, first briefing and first recorded manual check-in, with actual media currentTime progression and measured Web Audio analyzer signal; pause froze media time, resume continued, mute stopped it. Media analysis was diagnostic-only, no microphone or speaker-loopback monitoring.
+
+| Actual playable check-in sample | Desktop 1366×768 | Touch-mobile 390×844 |
+|---|---:|---:|
+| Speech samples with matching caption | 39 | 39 |
+| Peak sampled analyzer RMS | .27413 | .22049 |
+| Lip seam scale | .004–.014 | .004–.014 |
+| Paused audio time | 3.701s | 3.375s |
+| Resumed audio time | 3.760s | 3.397s |
+| Uncaught page errors | 0 | 0 |
+
+Existing isolated browser smoke also passed **4/4** independent desktop/mobile × both roles (Episode 1 start, actual keyboard/emulated touch movement, manual dialogue/nod, close/wide camera, pause/inspection/resume, humor/reflection, chapter-two seeded memory). All four sessions had zero uncaught page errors; desktop inspection captured original stylized rig, still far from photorealistic, particularly hair and collar detail. This is not actual speaker listening, hardware validation, phoneme lip sync, FPS evidence, all-nine full playthrough, or a production release. The second voiced check-in was verified at decode/clock/rig-test level, not via the actual UI. 201/230 prepared cues remain missing; no coalition-partner voice, humor/side-operation speech, or score was installed in this milestone. User-selected voice/rights and real listening/word-level/physical devices remain release gates. Reproduce with `node --test the-don-tests/*.test.mjs`, `python the-don-tests/verify_reconciled_audio.py`, and loopback-only `reconciled_audio_browser.py` plus existing `browser_smoke.py`; see docs/realism-evidence/2026-12-25-don-narration/browser-results.json. Rotation ledger: docs/realism-coverage.md. Next candidate GENINE on its own isolated branch; retain THE DON dedicated work thereafter. No merge or deployment.
 
 ## Credits and boundaries
 Original Howard Rice Media / Blueback Gaming story and implementation. See campaign.js for factual biographical source links and separately labeled fictional dialogue. The titular public figure is not represented as actually having served in this fictional conflict. Enemies are machines in imaginary arenas. Existing games, backend and payment systems remain untouched.

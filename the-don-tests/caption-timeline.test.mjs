@@ -13,10 +13,10 @@ function fixture(){
  const captionStart=game.includes('function paintCaption')?'function paintCaption':'function caption';
  const handlers=section(captionStart,'function launch')+section('function togglePause','function doInteraction')+section('function openPanel','function setMode');
  return new Function('CaptionTimeline',`
-  let now=1000,screen='playing',playingBeforePause=false,last=0,captionUntil=0,context=null;
+  let narrationEnabled=true,now=1000,screen='playing',playingBeforePause=false,last=0,captionUntil=0,context=null;
   const captions=new CaptionTimeline(),media=[],elements=new Map(),performance={now:()=>now},keys=new Set(),input={fire:false};
   const $=id=>{if(!elements.has(id))elements.set(id,{textContent:'',hidden:false});return elements.get(id)};
-  const narration={enqueueCaption:text=>media.push(text),pause:()=>media.push('pause'),resume:()=>media.push('resume'),stop:()=>media.push('stop')};
+  const narration={captionSpeechDuration:()=>0,enqueueCaption:text=>media.push(text),pause:()=>media.push('pause'),resume:()=>media.push('resume'),stop:()=>media.push('stop')};
   const world={setDialogueContext:value=>{context=value}};
   const closeInspection=()=>{},stopAudio=()=>narration.stop(),panels=[],hud=$('hud'),touch=$('touch'),document={body:{toggleAttribute(){}}};
   ${handlers}

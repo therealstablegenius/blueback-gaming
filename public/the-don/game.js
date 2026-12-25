@@ -13,7 +13,7 @@ let memory=readMemory(localStorage),character=null,inspecting=false;
 let narrationEnabled=save.narration,input={x:0,z:0,fire:false,aim:null},keys=new Set(),pad=null,difficulty='runner';
 const panels=['home','briefing','catalog','result'], hud=$('hud'),touch=$('touch');
 const stage=$('stage'), radar=$('radar'), rc=radar.getContext('2d');
-const narration=new NarrationPlayer({enabled:narrationEnabled,makeAudio:file=>new Audio(new URL('./narration/'+file,import.meta.url)),onStatus:soundLabel});
+const narration=new NarrationPlayer({enabled:narrationEnabled,makeAudio:file=>{const a=new Audio(new URL('./narration/'+file,import.meta.url));a.volume=.75;return a},onStatus:soundLabel});
 function soundLabel(status=narration.status()){
  const b=$('sound');b.textContent=status.loading?'Loading narration…':!status.available?'Narration unavailable':status.enabled?(status.problem?'Narration needs attention':'Narration on'):'Narration off';
  b.title=status.loading?'Checking for installed recordings. Written dialogue remains available.':status.problem||(!status.available?'Recorded audio has not been installed. Written dialogue is still available.':status.enabled?'Disable narration':'Enable narration');
@@ -38,7 +38,13 @@ function showHome(){stopAudio();character=null;openPanel('home');updateContinue(
 function showBrief(i,includeOpening=false){character=null;current=i;const ep=EPISODES[i];$('episode-num').textContent='EPISODE '+ep.id+' / 9';$('ep-title').textContent=ep.name;$('region').textContent=ep.region;$('narrative').textContent=ep.narrative;$('objective').textContent=ep.brief;$('historical').textContent='Historical record: '+ep.history+' All gameplay and dialogue are fictional.';openPanel('briefing');if(world){state=createRun(ep,save.mode,difficulty);world.setup(ep,state)}narrate(ep.id,false,includeOpening)}
 function menu(){openPanel('catalog');$('episode-grid').replaceChildren();for(const [i,ep] of EPISODES.entries()){const b=document.createElement('button'),s=document.createElement('span'),n=document.createElement('b'),d=document.createElement('small');s.textContent='EPISODE '+ep.id+(save.completed.includes(ep.id)?' · COMPLETED':'');n.textContent=ep.name;d.textContent=ep.region;b.append(s,n,d);b.addEventListener('click',()=>showBrief(i));$('episode-grid').append(b)}}
 function paintCaption(active){$('caption').textContent=active?.text||'';world?.setDialogueContext(active?.context??null)}
-function caption(msg,dur=4,context=null){paintCaption(captions.show(msg,dur,context,performance.now()));if(screen==='playing')narration.enqueueCaption(msg)}
+function caption(msg,dur=4,context=null){
+ // Keep a verified spoken check-in visible for its measured recording length.
+ // Mission/recovery events can still replace it immediately under the existing priority.
+ const voiced=screen==='playing'&&narrationEnabled?narration.captionSpeechDuration(msg):0;
+ paintCaption(captions.show(msg,Math.max(dur,voiced?voiced+.15:0),context,performance.now()));
+ if(screen==='playing')narration.enqueueCaption(msg)
+}
 function restorePlayingCaption(){
  const now=performance.now(),restored=captions.restore(now);
  // Resume the media independently; never queue the same fictional line twice.
@@ -80,6 +86,7 @@ for(const q of HISTORICAL_QUOTES){const li=document.createElement('li'),a=docume
 for(const [i,ep] of EPISODES.entries()){const o=document.createElement('option');o.value=i;o.textContent=ep.id+' · '+ep.region;$('map-select').append(o)}
 $('atlas').onclick=async()=>{if(screen==='playing'){togglePause();pausedByMap=true}else pausedByMap=false;$('map-panel').hidden=false;$('map-select').value=current;if(!atlas)atlas=await createAtlas($('map'),EPISODES);atlas.select(current);atlas.zoom(false)};
 $('map-close').onclick=()=>{$('map-panel').hidden=true;if(pausedByMap&&screen==='paused')togglePause();pausedByMap=false};$('map-overview').onclick=()=>atlas?.zoom(false);$('map-zoom').onclick=()=>atlas?.zoom(true);$('map-select').onchange=e=>atlas?.select(Number(e.target.value));window.addEventListener('resize',()=>{if(!$('map-panel').hidden)atlas?.draw();if(screen==='paused')requestAnimationFrame(()=>{if(screen==='paused'&&world&&state){if(inspecting)world.inspectDon(state);else world.renderGameplay()}})});
+window.addEventListener('pagehide',stopAudio);
 window.addEventListener('don-context-lost',()=>{if(screen==='playing')togglePause();caption('3D context lost. Reload this page to recover.',120)});
 async function adaptBlueback(){try{const m=await import('../casino-floor/game-input.js');const settings=m.loadSettings();difficulty=settings.difficulty; m.installRemap([{id:'fire',label:'Pulse',code:'Space'},{id:'interact',label:'Interact',code:'KeyE'},{id:'reload',label:'Shield',code:'KeyQ'}],()=>settings); // Reuse Blueback controls where available.
  if(m.GamepadInput){pad=new m.GamepadInput({move(x,y){input.x=x;input.z=-y},look(){},fire(v){input.fire=v;input.aim=null},aim(){},press(code,down){if(!down)return;if(code==='KeyE')doInteraction();if(code==='KeyQ')doShield();if(code==='Escape')togglePause()},active:()=>screen==='playing'}, {0:'KeyE',1:'KeyQ',7:'fire',9:'Escape'},()=>settings)}}catch{/* standalone fallback: keyboard and touch remain functional */}}
@@ -91,14 +98,14 @@ function updateGameplayCaption(t){
  const advisory='Stay near your partner. Use your protective field.';
  const events=state.events.splice(0),important=events.filter(message=>message!==advisory);
  if(important.length){caption(important.join(' · '));return}
- if(!captions.expired(t))return;
+ if(!captions.expired(t)||narration.isSpeakingCaption(captions.active?.text))return;
  const line=nextCharacterLine(character,state);
  if(line){caption(line,5,character.lastContext);return}
  if(events.includes(advisory)){caption(advisory);return}
  if(captions.active){captions.clear();paintCaption(null)}
 }
 let hudTime=0;
-function tick(t){raf=requestAnimationFrame(tick);const dt=Math.min(.06,(t-last)/1000||.016);last=t;if(pad?.poll)try{pad.poll(dt)}catch{pad=null}if(screen==='playing'&&state){step(state,dt,keyInput());observeCharacter(character,state);updateGameplayCaption(t);hudTime+=dt;if(hudTime>.08){refreshHUD();hudTime=0}if(state.status!=='playing'){refreshHUD();end()}}if(world&&state&&screen!=='paused'){world.update(state,dt)}}
+function tick(t){raf=requestAnimationFrame(tick);const dt=Math.min(.06,(t-last)/1000||.016);last=t;if(pad?.poll)try{pad.poll(dt)}catch{pad=null}if(screen==='playing'&&state){step(state,dt,keyInput());observeCharacter(character,state);updateGameplayCaption(t);hudTime+=dt;if(hudTime>.08){refreshHUD();hudTime=0}if(state.status!=='playing'){refreshHUD();end()}}if(world&&state&&screen!=='paused'){world.update(state,dt,false,screen==='playing'?narration.speechLevel(captions.active?.text):0)}}
 try{world=new WorldRenderer(stage);state=createRun(EPISODES[0],save.mode,difficulty);world.setup(EPISODES[0],state);soundLabel();showHome();loadNarration();adaptBlueback();raf=requestAnimationFrame(tick);document.body.dataset.ready='true'}catch(e){document.body.dataset.ready='error';$('continue').disabled=true;$('choose').disabled=true;const p=document.createElement('p');p.className='fiction';p.textContent='3D rendering is unavailable on this device. Try a modern WebGL-capable browser.';$('home').querySelector('.intro').append(p);console.warn('THE DON setup:',e.message)}
 // Local regression harness can inspect non-sensitive simulation state. No server, location or account data.
 window.TheDon={snapshot:()=>state?{screen,episode:current+1,mode:state.mode,player:{...state.player},ally:{...state.ally},status:state.status,progress:state.progress,score:state.score,drones:state.drones.length,character:characterSnapshot(character),rig:world?.characterSnapshot(),objectives:world?.objectiveSnapshot(),camera:world?.cameraSnapshot(),inspecting,ready:document.body.dataset.ready}:null};
