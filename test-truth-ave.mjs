@@ -2543,3 +2543,29 @@ test('Cape Town keeps the source names on both sides of the Sachs and Upper Bloe
  }
  assert.deepEqual(ways[0][2].at(-1),ways[1][2][0]);
 });
+
+test('London and Cape Town v46 surface packs preserve reviewed source coordinates and holds',()=>{
+ const read=path=>JSON.parse(readFileSync('docs/street-atlas/'+path,'utf8'));
+ for(const [slug,variable,module] of [
+  ['london','londonV46Ways','truth-ave-atlas'],
+  ['cpt','capeTownV46Ways','local-city-streets']
+ ]){
+  const source=read(`sources/${slug}-v46-road-review-2026-12-25.json`);
+  const pack=read(`${slug}-v46-integrated.json`);
+  const code=readFileSync(`axiom0-casino/floor/${module}.js`,'utf8');
+  const lines=code.split(`const ${variable} = [\n`)[1].split('\n];')[0].trim().split('\n');
+  const ways=lines.map(line=>JSON.parse(line.trim().replace(/,$/,'')));
+  const retained=source.ways.filter(way=>!way.hold);
+  assert.deepEqual(ways,pack.ways);
+  assert.ok(retained.every(way=>!Object.keys(way.tags).some(key=>/^(access|oneway|vehicle|motorcar|motor_vehicle)(:[^:]+)*:conditional$/.test(key))));
+  assert.deepEqual(ways,retained.map(way=>[way.source_id,way.street.toUpperCase(),way.geometry,way.width]));
+  const [west,south,east,north]=source.play_box;
+  for(const [id,,points] of ways){
+   assert.equal(code.split('['+id+',').length-1,1,'source ID repeated in runtime');
+   assert.ok(points.length>1&&points.every(([lon,lat])=>lon>west&&lon<east&&lat>south&&lat<north));
+  }
+  for(const way of source.ways.filter(way=>way.hold)){
+   assert.ok(!ways.some(([id])=>id===way.source_id));
+  }
+ }
+});
