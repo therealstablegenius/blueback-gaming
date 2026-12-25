@@ -163,3 +163,7 @@ On public build `6e25fc990fe2`, the served radio module matched main. Its separa
 On pages with the casino mixer, the station now respects the saved master state before starting. Master mute immediately silences its local fallback, stops recorded station voice, and sends mute and pause to the embedded player. It clears queued playback commands if that player has not yet initialized. When Master Sound is restored, the current gesture can resume the station if the separate radio preference is on. Pages without the casino mixer keep their existing radio controls.
 
 The local browser regression in `deploy/check-audio.py` exercises a first pad tap under saved mute, explicit restore, re-mute and a reload with the radio preference still on. The separate pad test turns the station off so background music cannot pass a silent-pad check. This uses browser signals and blocks external media requests. Live YouTube behavior and physical-device playback remain separate checks.
+
+### Dec 24 browser probe maintenance
+
+The Studio continued exposing the Radio switch after the region name changed to Mandingo Wave Radio. The old region name in the test caused an element lookup failure before any assertion about audio. A local replay with the current name passed first-tap, mute, restore and reload. The full browser diagnostic covers the corrected selector and the widened lobby navigation checks. Physical device playback remains a separate check.

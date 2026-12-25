@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Things We Keep | Blueback Gaming</title>
+<meta name="description" content="The Things We Keep — 13 Tales of Disaster, Death, and Unnatural Appetites. An urban horror anthology on the East Side of Kansas City. Some things should never have been brought home.">
+<link rel="stylesheet" href="./the-things-we-keep.css">
+</head>
+<body>
+<main id="app">
+  <header id="topbar">
+    <div class="brand">BLUEBACK GAMING</div>
+    <div class="game-title">THE THINGS WE KEEP</div>
+    <div class="tagline">13 Tales of Disaster, Death, and Unnatural Appetites</div>
+  </header>
+
+  <section id="hud" aria-label="Status">
+    <div class="hud-row">
+      <span id="progress">Tale 0 of 13</span>
+      <span id="haunt-label">Haunting: 0%</span>
+    </div>
+    <div id="haunt-bar"><i id="haunt-fill"></i></div>
+    <div id="bag" aria-label="Chestnut's bag — what you brought home">
+      <div class="bag-title">🧹 Chestnut's Bag — what came home with you</div>
+      <div id="bag-items"><em>Empty. For now.</em></div>
+    </div>
+  </section>
+
+  <section id="screen-intro" class="card">
+    <h1>Some things should never have been brought home.</h1>
+    <p>East Side, Kansas City. When the fire is out, when the family is gone, when the landlord gives up — they call <strong>Chestnut Morris</strong>. Janitor. Disaster-cleanup specialist. Working-class philosopher.</p>
+    <p>Chestnut believes what people leave behind reveals who they really were. Every home he cleans tells a story — exotic animals, secret obsessions, family dysfunction, human cruelty.</p>
+    <p><strong>How to play:</strong> Clean 13 houses. In each one, uncover its story, find <em>the thing</em> at its heart, and decide: <strong>KEEP IT</strong>, <strong>LEAVE IT</strong>, or <strong>DESTROY IT</strong>. What you keep goes home with you. It fills your bag. It raises your Haunting. And in Tale 13 — <em>Chestnuts Roasting</em> — everything you brought home comes due.</p>
+    <p class="fine">A story game. No money, no gambling, no jump scares — just choices that follow you home. Progress saves on this device.</p>
+    <button id="btn-start" class="go">Start Tale 1 — Big Mama's Boa</button>
+    <button id="btn-resume" class="alt" hidden>Resume</button>
+    <button id="btn-reset" class="alt" hidden>Start over</button>
+  </section>
+
+  <section id="screen-tale" class="card" hidden>
+    <p id="tale-kicker"></p>
+    <h2 id="tale-title"></h2>
+    <p id="tale-street" class="street"></p>
+    <div id="tale-body"></div>
+    <div id="thing-box">
+      <div class="thing-label">THE THING IN THIS HOUSE</div>
+      <p id="thing-text"></p>
+    </div>
+    <p id="chestnut-line" class="voice"></p>
+    <div id="choices" class="choices">
+      <button data-choice="keep" class="choice keep">KEEP IT — take it home</button>
+      <button data-choice="leave" class="choice leave">LEAVE IT — walk away clean</button>
+      <button data-choice="destroy" class="choice destroy">DESTROY IT — end it here</button>
+    </div>
+  </section>
+
+  <section id="screen-outcome" class="card" hidden>
+    <h2 id="outcome-title"></h2>
+    <div id="outcome-body"></div>
+    <p id="outcome-haunt" class="voice"></p>
+    <button id="btn-next" class="go">Next house →</button>
+  </section>
+
+  <section id="screen-end" class="card" hidden>
+    <p class="kicker">TALE 13 — COMPLETE</p>
+    <h2 id="end-title"></h2>
+    <div id="end-body"></div>
+    <p id="end-stats" class="voice"></p>
+    <button id="btn-again" class="go">Play again — a different Chestnut</button>
+    <a class="alt linkbtn" href="/">← Blueback Gaming lobby</a>
+  </section>
+
+  <footer><p>Story by Howard Rice · Blueback Gaming · The houses are invented. The streets are real. The appetite is the point.</p></footer>
+</main>
+<script src="./the-things-we-keep.js"></script>
+</body>
+</html>
