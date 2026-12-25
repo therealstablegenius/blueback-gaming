@@ -91,14 +91,14 @@ void main() {
   sun.shadow.mapSize.set(MAP, MAP); Object.assign(sun.shadow.camera, { left: -REACH, right: REACH, top: REACH, bottom: -REACH, near: 20, far: 420 }); sun.shadow.normalBias = 0.05; sun.shadow.camera.updateProjectionMatrix();
   const basis = new THREE.Matrix4().lookAt(TOWARDS_SUN, new THREE.Vector3(), new THREE.Vector3(0, 1, 0)), right = new THREE.Vector3().setFromMatrixColumn(basis, 0), above = new THREE.Vector3().setFromMatrixColumn(basis, 1), spot = new THREE.Vector3(), ahead = new THREE.Vector3(), grey = new THREE.Color(), step = 2 * REACH / MAP;
   const casts = new WeakSet(), cast = (o) => { if (!o || casts.has(o)) return; casts.add(o); o.traverse((x) => { if (x.isMesh && x.name !== 'contact-shadow' && !x.material.transparent) x.castShadow = true; }); };
-  const theirs = scene.children.filter((o) => o.isPoints), fall = createFall({ scene, street, low }), sunHue = sun.color.clone(), nightHue = new THREE.Color(); let night = 1, dark = true, parked = false, warm = 0, step_ = 0, wind = 6;
+  const theirs = scene.children.filter((o) => o.isPoints), sunHue = sun.color.clone(), nightHue = new THREE.Color(); let falling = null, night = 1, dark = true, parked = false, warm = 0, step_ = 0, wind = 6;
 
   return {
-    dome, uniforms: u, fall,
+    dome, uniforms: u, get fall() { return falling; },
     /** After the weather or the hour changes. */
     light(level, state) {
       night = +level; dark = !(state.daylight > 0); dome.visible = !dark; for (const o of theirs) o.visible = false; // kc-sky.js draws square dots for every game; the ones here are ours
-      fall.light(state, night); wind = state.weather?.wind || 6; const L = state.look, S = street.uniforms, k = u.uCover.value = cloudCover(state.kind, state.weather, forced), d = ramp(0.05, 0.65, state.daylight), snow = state.ground?.cover || 0, dim = ramp(0, 0.2, state.daylight);
+      if (state.look.rain || state.look.snow) falling ||= createFall({ scene, street, low }); /* made the first time it rains or snows */ falling?.light(state, night); wind = state.weather?.wind || 6; const L = state.look, S = street.uniforms, k = u.uCover.value = cloudCover(state.kind, state.weather, forced), d = ramp(0.05, 0.65, state.daylight), snow = state.ground?.cover || 0, dim = ramp(0, 0.2, state.daylight);
       warm = ramp(0, 0.22, state.daylight) * (1 - ramp(0.48, 0.85, state.daylight)) * (1 - 0.85 * k); u.uWarmth.value = warm; u.uSide.value.set(state.hours < 12 ? 0.92 : -0.92, 0.39); // Kansas City's winter sun comes up and goes down south of east and west
       u.uWarm.value.setRGB(1, 0.40, 0.15).multiplyScalar(0.25 + 1.1 * state.daylight); sun.color.copy(sunHue).lerp(grey.setRGB(1, 0.56, 0.28), warm * 0.8); street.uniforms.uWet.value = snow ? 0 : state.ground?.wet || 0; street.uniforms.uPaint.value = 0.2 + 0.8 * d;
       // the sky's own shades, before the hour dims them
@@ -124,7 +124,7 @@ void main() {
     },
     /** The sun and its shadow, a little ahead of you. who: the people and vehicles near enough to need one. */
     sun(at, camera, who) {
-      fall.move(camera, step_, wind);
+      falling?.move(camera, step_, wind);
       if (dark) { // the light as it always was, with nothing in its shadow map and no cost to draw it
         const y = parked ? 0 : -3000; sun.position.set(camera.position.x - 120, 260 + y, camera.position.z + 80); sun.target.position.copy(at).y += y;
         sun.shadow.autoUpdate = false; if (!parked) sun.shadow.needsUpdate = parked = true; return;

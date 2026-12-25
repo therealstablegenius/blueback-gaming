@@ -62,6 +62,7 @@ Download: about 3.5 KB more, compressed. No pictures or models.
 - No page or shader errors.
 - Real keyboard and touch in night rain: drives, steers, steps in and lands punches.
 - Looked at dusk from 4:40 to 5:40 PM and dawn from 7:20 to 7:45 AM in steps: no jump. A new test in `test-character-motion.mjs` checks that no light value jumps across dusk or dawn in seven kinds of weather.
+- The rain and snow are now made the first time they are needed, not at startup. Made at startup they shifted the random numbers that pick building heights, which failed the live picture check. After that change, six more pairs match main exactly, and the pictures are the same apart from where single drops fall.
 - The rain pictures and rain timings were taken again after the last changes to the wet road (a straight line showed across puddles where the road switched lamps, and phone rain cost too much). The other pictures and timings are from just before it; that code runs only on a wet road.
 
 ## Limits

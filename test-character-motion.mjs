@@ -293,7 +293,7 @@ test('She Devil dusk and dawn: lamps fade with the light, nothing jumps, and the
       const S = street.uniforms, A = air.uniforms, dome = air.dome.visible ? 1 : 0; // the dome may only come or go while it is the plain sky's own colour
       return [S.uLamp.value.r / 230, S.uNight.value, S.uDay.value, S.uPaint.value, ...S.uBounce.value.toArray(), ...hemi.color.toArray(), ...hemi.groundColor.toArray(), hemi.intensity / 2.5, sun.intensity / 2.3 * sun.shadow.intensity, ...sun.color.toArray(), ...fog.toArray(), ...(dome ? [...A.uTop.value.toArray(), ...A.uHaze.value.toArray(), ...A.uDim.value.toArray()] : [...look.sky, ...look.sky, ...look.sky]), dome * A.uWarmth.value, ...air.fall.uniforms.uTint.value.toArray()]; };
     for (const [from, to] of [[6.4, 8.4], [16.1, 18.1]]) { let was = see(from); for (let h = from; h < to; h += 20 / 3600) { const now = see(h); now.forEach((v, i) => assert.ok(Number.isFinite(v) && Math.abs(v - was[i]) < .03, `${kind} ${h.toFixed(3)} value ${i}: ${was[i]} to ${v}`)); was = now; } } // kc-sky.js looks at the clock every 20 seconds
-    assert.equal(theirs.visible, false); assert.equal(air.fall.mesh.visible, kind === 'rain' || kind === 'storm' || kind === 'snow'); assert.equal(street.uniforms.uWet.value, kind === 'rain' ? 1 : 0);
+    assert.equal(theirs.visible, false); assert.equal(!!air.fall?.mesh.visible, kind === 'rain' || kind === 'storm' || kind === 'snow'); assert.equal(street.uniforms.uWet.value, kind === 'rain' ? 1 : 0);
   }
   assert.match(readFileSync('axiom0-casino/floor/she-devil-sky.js', 'utf8'), /mix\(\.0045, \.011, uSnow\)/, 'a flake is at most about 8 px across on a 720-line screen');
 });
