@@ -1,6 +1,7 @@
 // Public agency directories, not account integrations. Checked against official publisher pages 2026-12-24.
 export const CHECKED = '2026-12-24';
 export const RESOURCES = Object.freeze([
+  ["City / regional", "RecycleSpot · MARC", "Regional recycling, reuse and disposal directory", "https://recyclespot.org/"],
   ["City / regional", "MARC household hazardous waste", "Regional hazardous-waste collection information and participating communities", "https://marc.org/environment/recycling-and-solid-waste/household-hazardous-waste"],
   ["City / regional", "KC Water quality reports", "Annual drinking-water reports and monitoring summaries", "https://www.kcwater.us/about-us/reports/"],
   ["City / regional", "MARC Emergency Preparedness", "Regional household preparedness resources and emergency planning information", "https://marc.org/safety-security/emergency-services-and-homeland-security/emergency-preparedness"],

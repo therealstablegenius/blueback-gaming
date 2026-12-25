@@ -1,0 +1,90 @@
+{
+  "source": "https://gis-tfl.opendata.arcgis.com/datasets/TfL::transport-for-london-road-network-tlrn-1/explore",
+  "layer": "https://services1.arcgis.com/YswvgzOodUvqkoCN/arcgis/rest/services/Transport_for_London_Road_Network__TLRN_/FeatureServer/19",
+  "datasetId": "6a758705f48c4b6c95af28c5a828109e",
+  "license": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+  "attribution": "Transport for London",
+  "layerLastEdit": "2026-12-23T17:11:17.667000+00:00",
+  "retrieved": "2026-12-25",
+  "boundsWgs84": [
+    -0.1295,
+    51.499,
+    -0.073,
+    51.514
+  ],
+  "featuresRetrieved": 845,
+  "method": "At each quarter, midpoint and three-quarter point on each retained OSM leg, measure horizontal distance to the nearest TfL segment with the same name. A 12 m comparison radius allows ordinary carriageway and generalization differences. The red-route dataset has partial coverage. Bridge decks, lanes, access and alignment outside the sampled surface legs remain outside this comparison.",
+  "counts": {
+    "GREAT DOVER STREET": {
+      "checkpoints": 12,
+      "sameNameWithin12M": 12,
+      "medianM": 2.147,
+      "maxM": 2.507,
+      "matchedOsmWayCounts": {
+        "1067864780": 3,
+        "1134995870": 3,
+        "1335086285": 6
+      },
+      "tflFeatures": [
+        {
+          "objectId": 3244305,
+          "toid": "4000000030418487"
+        },
+        {
+          "objectId": 3245011,
+          "toid": "4000000031199627"
+        },
+        {
+          "objectId": 3251796,
+          "toid": "4000000031199609"
+        },
+        {
+          "objectId": 3258422,
+          "toid": "4000000030418497"
+        }
+      ]
+    },
+    "LAMBETH PALACE ROAD": {
+      "checkpoints": 33,
+      "sameNameWithin12M": 33,
+      "medianM": 1.675,
+      "maxM": 2.851,
+      "matchedOsmWayCounts": {
+        "679930512": 3,
+        "1064731938": 6,
+        "1064731939": 3,
+        "1064731941": 3,
+        "1064733218": 6,
+        "1064745299": 3,
+        "1064747183": 6,
+        "1233592483": 3
+      },
+      "tflFeatures": [
+        {
+          "objectId": 3243744,
+          "toid": "5000005261651671"
+        },
+        {
+          "objectId": 3246097,
+          "toid": "5000005309351631"
+        },
+        {
+          "objectId": 3247564,
+          "toid": "4000000030343031"
+        },
+        {
+          "objectId": 3250173,
+          "toid": "5000005309419308"
+        },
+        {
+          "objectId": 3253024,
+          "toid": "5000005309419303"
+        },
+        {
+          "objectId": 3256776,
+          "toid": "5000005240447044"
+        }
+      ]
+    }
+  }
+}
