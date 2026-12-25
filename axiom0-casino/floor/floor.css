@@ -673,7 +673,8 @@ body[data-room="floor"]:not(.show-details) .floor { padding-top: 10px; }
 }
 .dom-half {
   width: 34px; min-height: 44px; display: grid;
-  grid-template-columns: 1fr 1fr; place-items: center; color: #8a7a52;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(3, minmax(0, 1fr)); place-items: center; color: #8a7a52;
 }
 .dom-pip { width: 9px; height: 9px; border-radius: 50%; background: #191c28; }
 .dom-div { width: 2px; background: #8a7a52; margin: 2px 3px; }
