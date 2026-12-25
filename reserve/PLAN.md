@@ -18,8 +18,8 @@ His choices (2026-12-23):
 
 | # | Game | Live folder and format | Reserve folder | Target | Built | Released |
 |---|---|---|---|---|---|---|
-| 1 | Truth Ave (Kansas City) | `truth-ave-episodes/episode-NNN-*.js`, wired in `axiom0-casino/floor/prospect-core.js` | `reserve/truth-ave/` | 112 | 2 | 0 |
-| 2 | Show Me the Dark (St. Louis) | `NIGHTS` in `axiom0-casino/floor/stl-nights.js` (one `Night` entry each) | `reserve/show-me-the-dark/` | 111 | 2 | 0 |
+| 1 | Truth Ave (Kansas City) | `truth-ave-episodes/episode-NNN-*.js`, wired in `axiom0-casino/floor/prospect-core.js` | `reserve/truth-ave/` | 112 | 3 | 0 |
+| 2 | Show Me the Dark (St. Louis) | `NIGHTS` in `axiom0-casino/floor/stl-nights.js` (one `Night` entry each) | `reserve/show-me-the-dark/` | 111 | 3 | 0 |
 | 3 | Kansas City Werewolf (London, Dubai, Cape Town, Tokyo, Anchorage) | A new night for one city: nine stages and nine nightmares in the shape of a city in `werewolf-tour.js`. Rotate the five cities evenly. | `reserve/werewolf/` | 111 | 2 | 0 |
 | 4 | Infinite Queen Trilogy | `LEVELS` in `axiom0-casino/floor/queen-core.js` | `reserve/infinite-queen/` | 111 | 2 | 0 |
 | 5 | HEAVELL | Side chapters (Soul Ledger trials) in the shape of `CHAPTERS` in `heavell-core.js`. They never change the 36-chapter canon or its four endings. | `reserve/heavell/` | 111 | 2 | 0 |
@@ -27,15 +27,15 @@ His choices (2026-12-23):
 | 7 | Badly Broken | New chapters in the shape of `CHAPTERS` in `badly-core.js` | `reserve/badly-broken/` | 111 | 2 | 0 |
 | 8 | Ales Circle | New chapters in the shape of `CHAPTERS` in `ales-core.js` | `reserve/ales-circle/` | 111 | 2 | 0 |
 | 9 | In the Margin | New expeditions in the shape of `in-the-margin/game/js/` | `reserve/in-the-margin/` | 111 | 2 | 0 |
-| | **Total** | | | **1,000** | **18** | **0** |
+| | **Total** | | | **1,000** | **20** | **0** |
 
 Build evenly: always build next for the game with the lowest Built count (ties go to the lower row number). Update this table in the same commit as each episode.
 
 ## Tools for builders and the release worker
 
 - `node --test reserve/test/` checks every reserve episode (one test file per game).
-- Truth Ave starts at episode 11 (live has 1 to 10). Since December 24 there are also live-side files numbered 11 to 16 in `truth-ave-episodes/`, with different stories and ids. They aren't on the mission board yet. The files don't collide, but two different jobs would carry the same number: Howard decides which keep it before reserve 11 is released. Release one: `node reserve/truth-ave/wire.mjs 11 --write`.
-- Show Me the Dark starts at night 8, the last of season one (live has 1 to 7). Each night is a rules file and a look file. Release one: `node reserve/show-me-the-dark/wire.mjs 8 --write`. Release nights in order. Night 9 begins season two (the page counts seasons by itself, and `wire.mjs` adds each new name to the menu from 9 on). Built so far: 8 Park Avenue, 9 North Second Street to the Eads Bridge.
+- Truth Ave starts at episode 11 (live has 1 to 10). Since December 24 there are also live-side files numbered 11 to 16 in `truth-ave-episodes/`, with different stories and ids. They aren't on the mission board yet. The files don't collide, but two different jobs would carry the same number: Howard decides which keep it before reserve 11 is released. Release one: `node reserve/truth-ave/wire.mjs 11 --write`. Built so far: 11 the West Bottoms (rule: it turns on you in the middle), 12 Westport (rule: run hot), 13 Film Row in the Crossroads (rule: they come twice).
+- Show Me the Dark starts at night 8, the last of season one (live has 1 to 7). Each night is a rules file and a look file. Release one: `node reserve/show-me-the-dark/wire.mjs 8 --write`. Release nights in order. Night 9 begins season two (the page counts seasons by itself, and `wire.mjs` adds each new name to the menu from 9 on). Built so far: 8 Park Avenue, 9 North Second Street to the Eads Bridge (rule: the Bends), 10 Macklind Avenue on the Hill (rule: Soft Ground, he can't stand still).
 - Werewolf nights are `werewolf-<city>-night-NN.js`, built in the order London, Dubai, Cape Town, Tokyo, Anchorage, then round again. Built so far: London night 2, Dubai night 2 (Deira). Next: Cape Town night 2. After writing one, run `node reserve/werewolf/ways.mjs <file>` to cut its streets from the map. Release one: `node reserve/werewolf/wire.mjs ldn 2 --write`. The first release teaches the engine `?city=ldn&night=2`; night 1 of every city stays as it is. A night can bring its own rule. London 2 has the Toll. Any other rule is a class exported as `Rule` whose `update(dt, {stage, wolf, quiet, speed})` returns one of its `EVENTS`, and the engine does what the event says (Dubai 2 has the Rope). Street names use the map's English name where it has one. If a city's map is too thin, add a line to `maps/places.json` and run the map worker for that id, as Deira was.
 - Infinite Queen starts at challenge 10 (live has 1 to 9). Each is a rules file and a look file. Release one: `node reserve/infinite-queen/wire.mjs 10 --write`. Release them in order. Words and sounds that only one challenge needs go in `MORE` in `wire.mjs`. Built so far: 10 Genessee Street, 11 The Paseo from 12th to 14th (rule: the Dark).
 - HEAVELL side chapters are `heavell-side-NN.js` and `heavell-side-look-NN.js`, numbered from 1 with ids `s1`, `s2` and so on. Release one: `node reserve/heavell/wire.mjs 1 --write`. The first release adds `heavell-sides.js` and a Side chapters list on the menu, open after chapter 1. Never give a side chapter a wish. Release in order. Event names must be new: check `heavell.js` and the earlier side chapters. Built so far: 1 the Eighth Street tunnel (rule: the Line), 2 Gillham Road and Union Cemetery (rule: the Unmarked).
