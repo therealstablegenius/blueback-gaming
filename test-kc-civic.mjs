@@ -37,7 +37,7 @@ test('NOAA radar uses only the fixed public bounding box and an exact KC-only CS
  assert.equal(url.searchParams.get('size'),'256,256');assert.ok(sitePagePolicy('/casino-floor/kc-3d.html').includes('https://mapservices.weather.noaa.gov'));assert.ok(!sitePagePolicy('/casino-floor/truth-ave.html').includes('https://mapservices.weather.noaa.gov'));
 });
 test('public service catalog includes city, state and federal sources with unique static HTTPS URLs',()=>{
- assert.equal(RESOURCES.length,127);assert.equal(new Set(RESOURCES.map(r=>r.url)).size,RESOURCES.length);
+ assert.equal(RESOURCES.length,130);assert.equal(new Set(RESOURCES.map(r=>r.url)).size,RESOURCES.length);
  assert.deepEqual([...new Set(RESOURCES.map(r=>r.group))],['City / regional','Missouri','Federal']);
  for(const href of ['https://clerk.kcmo.gov/Calendar.aspx','https://www.kcmo.gov/city-hall/housing','https://www.kcmo.gov/city-hall/departments/clinical-services','https://marc.org/data-and-maps','https://kclibrary.org/locations/bluford','https://ridekc.org/open-data/','https://dmh.mo.gov/housing','https://oembed-dss.mo.gov/dss-map','https://blackarchives.org/plan-a-visit/'])assert.ok(RESOURCES.some(r=>r.url===href));
  for(const r of RESOURCES){assert.equal(new URL(r.url).protocol,'https:');assert.ok(r.description&&r.name);}
@@ -211,4 +211,16 @@ test('Grove Park nearby map stop lies on current Truman Road source geometry nea
  assert.ok(Math.abs(edge-w.polygonOffsetMeters)<.01&&edge<6);
  const {makeGeodesic}=await floor('truth-ave-core'),{decodeTile,nearestOnStreets}=await floor('kc-grid'),geo=makeGeodesic(),p=geo.toMeters(s.lat,s.lon),n=nearestOnStreets(decodeTile(w.tileRoads,geo.toMeters).streets,p.x,p.z);
  assert.equal(n.street.name,w.nearestGameStreet);assert.ok(n.d<.1);
+});
+
+test('v15 three publisher-rendered public references are unique, static and retained with coverage and terms',()=>{
+ const d=JSON.parse(readFileSync('docs/civic-map/sources/civic-reference-v15.json'));
+ assert.equal(d.references.length,3);assert.equal(d.waypoints.length,0);
+ for(const r of d.references){
+  assert.equal(RESOURCES.filter(q=>q.url===r.url).length,1);
+  const q=RESOURCES.find(q=>q.url===r.url);
+  assert.equal(q.name,r.name);assert.equal(q.group,r.group);assert.equal(q.description,r.description);
+  assert.ok(r.coverage&&r.terms&&r.observation);assert.equal(r.datasetId,null);
+ }
+ for(const r of d.held)assert.ok(!RESOURCES.some(q=>q.url===r.url));
 });
