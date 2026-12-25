@@ -459,5 +459,35 @@ Native Node v24.24.0: 78/78 tests passed (76 existing and two new). The parent p
 
 Browser smoke was attempted again with Playwright and /usr/bin/chromium; the launcher exited 127 because /usr/lib/chromium/chromium is missing. No desktop/mobile browser rendering, real input, visual pose review, GPU performance, physical device/controller or full playthrough was executed. CPU camera projections are not a substitute. The manifest still contains zero installed recordings for 230 prepared cues, so actual audible narration, viseme timing and voice-driven facial motion remain unverified. Next: restore isolated browser execution and validate stationary turns and both roles on actual desktop and mobile; install approved original recordings before actual playback and lip-sync verification. Development branch only; no main merge or deployment.
 
+## Tailored chest surfaces and restored desktop/mobile browser gate — 2026-12-24
+
+At pinned development parent `eea24e98e48b795cd4271a97a30bdb186d99e9cd`, actual character-inspection screenshots revealed the original box shirt, protruding slab lapels, diamond-box knot and cylindrical tie reading as disconnected costume pieces. The previous browser blocker was bypassed for this isolated session using the locally cached `@sparticuz/chromium@158.0.1` executable (Chromium 158.0.8127.0), pinned Three.js r170 and the branch's existing shared input module served from a loopback-only static build. No repository dependency, workflow, production service or other game was changed.
+
+The fictional Don's original suit now uses an indexed curved shirt V, two tapered folded lapels, open-throat collar band and two collar points, a shaped knot and pointed tie blade. The front chest uses one consistent jacket material, with separately shaded PBR lapels. Subdivided fabric panels follow the existing chest geometry in both axes, and the collar band clears the tapered neck. The eight named dress components contain 792 vertices in total. The two additional mesh objects are confined to the Don; the partner remains at 42 meshes, while the Don rises from 57 to 59. All four existing weighted limb garments, both hand rigs, movement, expressions, simulation positions, character state, dialogue and narration APIs are unchanged. This is original stylized tailored geometry, not a scan or cloth physics.
+
+Measured against the analytical front surfaces of the actual unchanged chest volumes, using Three.js mesh vertices transformed to chest-local space (arena units before body scale):
+
+| Geometric evidence | Parent | Revised |
+|---|---:|---:|
+| Maximum shirt/lapel/tie front standoff | 0.190656 | 0.035000 |
+| Minimum shirt/lapel/tie front standoff | -0.017111 | 0.007000 |
+| Minimum sampled revised triangle clearance | not measured | 0.004283 |
+| Minimum revised collar-band radial clearance over skin neck | not measured | 0.007000 |
+
+The maximum sampled vertex standoff fell approximately 81.6%; negative parent values denote embedded vertices. The new regression samples triangle interiors at fifth-step barycentric coordinates, not merely vertices, and checks collar opening, taper, material, finite normals and attachment through moving/injured chest poses in both roles. Both new tests fail on the pinned parent and pass on the candidate. Native Node v24.24.0: **80/80** test groups passed (78 existing plus 2 new, with the explicit Don-only mesh-count expectation updated); all JavaScript syntax checks and Python browser harness compilation passed.
+
+Actual Chromium/Playwright software-WebGL smoke and visual inspection of the final candidate passed **all four** viewport/role combinations, using desktop keyboard input and emulated mobile touch input, with zero page errors. The same parent smoke passed before the artwork change; this is a preserved behavior baseline, not an assertion that the parent was unplayable.
+
+| Viewport | Role | Manual check-in heading error (rad) | Close/wide actor heights (px, player; companion) | Page errors |
+|---|---|---:|---|---:|
+| 1366×768 | alongside | 0.01754 | 190;215 / 42;44 | 0 |
+| 1366×768 | Don | 0.01881 | 190;214 / 42;43 | 0 |
+| 390×844 touch | alongside | 0.00204 | 159;177 / 43;46 | 0 |
+| 390×844 touch | Don | 0.00188 | 159;177 / 43;46 | 0 |
+
+All four actual sessions loaded the campaign, exercised manual dialogue/nod, movement, pause/resume, wide and character inspection cameras, fictional humor/reflection, and chapter-two memory restored from seeded local storage. Both actors remained in frame in both gameplay camera views. Before/after character-inspection captures on desktop and mobile were visually reviewed: the oversized block shirt and slab tie were replaced by a close-fitting V opening and shaped tie. The underlying face, hair, collar detailing and shoulder silhouette remain stylized; this is not an AAA likeness or a measured FPS improvement.
+
+Reproduction: `node --test the-don-tests/*.test.mjs`; serve the isolated built public folder over loopback with the existing Three.js r170 and shared game-input resources; run `CHROMIUM_EXECUTABLE=/path/to/working/chromium THE_DON_BASE_URL=http://127.0.0.1:8784/the-don/index.html THE_DON_SCREENSHOT_DIR=/tmp/don-smoke python the-don-tests/browser_smoke.py`. This run used a temporary offline browser package outside the checkout rather than the broken system launcher. Physical iPhone/Android and controller testing, hardware GPU performance, focused expression-only browser matrix and complete nine-episode playthrough remain unexecuted. The narration manifest still has **0 installed recordings for 230 prepared cues**; real playback, voice-timed expression and lip synchronization remain blocked pending approved original recordings. Next priority: close-up face and shoulder continuity, and approved narration installation followed by playback and actual lip-sync verification. Development branch only; no merge or deployment.
+
 ## Credits and boundaries
 Original Howard Rice Media / Blueback Gaming story and implementation. See campaign.js for factual biographical source links and separately labeled fictional dialogue. The titular public figure is not represented as actually having served in this fictional conflict. Enemies are machines in imaginary arenas. Existing games, backend and payment systems remain untouched.

@@ -158,6 +158,76 @@ function buildHand(wrist,skin,side){
   wrist.add(hand);
   return {hand,bones,digits,curl:0,gesture:0};
 }
+// Local chest-space front of the jacket, including its existing chest volume.
+// All dress panels follow this surface rather than placing boxes on the torso.
+function jacketFront(x,y){
+  const surface=(rx,ry,rz,cy,cz)=>{
+    const cross=1-(x/rx)**2-((y-cy)/ry)**2;
+    return cross>=0?cz+rz*Math.sqrt(cross):0;
+  };
+  return Math.max(surface(.39,.51,.245,.39,0),surface(.338,.35,.19,.39,.075));
+}
+// Indexed, tessellated fabric strips: rows [y,left,right,lift]. Intermediate
+// samples follow the curved chest so the collar, lapels and tie do not float.
+// The variable lift represents a small authored fold, not cloth physics.
+function suitPanel(parent,material,name,rows,depth=jacketFront){
+  const columns=8,positions=[],indices=[];
+  // Sample between authored rows too: the chest is curved in both axes.
+  const samples=rows.flatMap((row,i)=>i===rows.length-1?[row]:[row,row.map((v,j)=>(v+rows[i+1][j])*.5)]);
+  for(const [y,left,right,lift] of samples){
+    for(let i=0;i<=columns;i++){
+      const u=i/columns,x=left+(right-left)*u;
+      positions.push(x,y,depth(x,y)+lift+.002*Math.sin(Math.PI*u));
+    }
+  }
+  const stride=columns+1;
+  for(let row=0;row<samples.length-1;row++)for(let i=0;i<columns;i++){
+    const a=row*stride+i,b=a+1,c=a+stride,d=c+1;
+    indices.push(a,c,b,b,c,d);
+  }
+  const g=new T.BufferGeometry();
+  g.setAttribute('position',new T.Float32BufferAttribute(positions,3));
+  g.setIndex(indices);g.computeVertexNormals();
+  const panel=mesh(parent,g,material);panel.name=name;return panel;
+}
+function buildSuitFront(chest,cloth,white,tie){
+  // Narrow white shirt V under a gently rolled, single-breasted jacket.
+  suitPanel(chest,white,'suit-shirt',[
+    [.852,-.104,.104,.007],[.81,-.151,.151,.007],[.74,-.133,.133,.007],
+    [.66,-.099,.099,.007],[.57,-.067,.067,.007],[.48,-.032,.032,.007],[.39,-.012,.012,.007]
+  ]);
+  // Open the collar band at the throat: the folded points cover the ends.
+  // The former solid white cylinder read as an oversized separate neck ring.
+  const band=mesh(chest,new T.CylinderGeometry(.125,.139,.078,32,2,true,.62,Math.PI*2-1.24),white,0,.884,0);
+  band.name='suit-collar-band';
+  const lapel=cloth.clone();lapel.color.multiplyScalar(1.23);lapel.roughness=.81;
+  const mirrored=(r,side)=>r.map(([y,lo,hi,lift])=>[y,side===1?lo:-hi,side===1?hi:-lo,lift]);
+  const collarFront=(x,y)=>{
+    const r=.132-.027*Math.max(0,Math.min(1,(y-.845)/.15));
+    const neckline=Math.sqrt(Math.max(0,r*r-x*x))*Math.max(0,Math.min(1,(y-.75)/.095));
+    return Math.max(jacketFront(x,y),neckline);
+  };
+  for(const side of [-1,1]){
+    suitPanel(chest,lapel,'suit-lapel-'+side,mirrored([
+      [.842,.101,.151,.013],[.79,.13,.24,.017],[.735,.105,.245,.023],
+      [.68,.085,.194,.019],[.60,.062,.146,.017],[.51,.035,.096,.013],[.43,.020,.025,.008]
+    ],side));
+    suitPanel(chest,white,'suit-collar-point-'+side,mirrored([
+      [.906,.035,.107,.014],[.865,.037,.131,.017],[.814,.048,.146,.022],
+      [.767,.072,.126,.021],[.725,.094,.100,.013]
+    ],side),collarFront);
+  }
+  // Layer the tapered four-in-hand knot and pointed blade on the chest; no
+  // diamond-shaped box or straight cylinder projecting off the shirt front.
+  suitPanel(chest,tie,'suit-tie-blade',[
+    [.748,-.022,.022,.021],[.68,-.025,.025,.018],[.60,-.033,.033,.018],
+    [.52,-.041,.041,.018],[.45,-.045,.045,.018],[.398,-.026,.026,.017],[.372,-.002,.002,.015]
+  ]);
+  const knot=tie.clone();knot.color.multiplyScalar(.86);
+  suitPanel(chest,knot,'suit-tie-knot',[
+    [.799,-.029,.029,.025],[.782,-.041,.041,.029],[.75,-.031,.031,.033],[.724,-.019,.019,.028]
+  ]);
+}
 export function buildCharacterRig(don=false,civilian=false){
   const root=new T.Group(),body=group(root),chest=group(body,0,1.0,0);
   // Normalize the visual silhouette to the prior standing height while reducing
@@ -165,19 +235,10 @@ export function buildCharacterRig(don=false,civilian=false){
   body.scale.setScalar(1.125);
   const cloth=mat(civilian?0xb08e65:don?0x273343:0x4d5549,.88),armor=mat(don?0x354552:0x41483d,.73),pants=mat(don?0x253442:0x383c35,.88),boot=mat(0x1b2226,.62),skin=mat(don?0xe1b18d:0xb98b70,.73),skinShadow=mat(don?0xd19c80:0xaa8068,.82),hair=mat(don?0xc7a16b:0x332d27,.68),hairLight=mat(don?0xe4c58b:0x4a3e35,.72),white=mat(0xe8e7dd,.64),dark=mat(0x212b2d,.44),tie=mat(0x9d2933,.76),lip=mat(don?0xb97668:0x935d54,.72);
   const torso=ell(chest,cloth,0,.39,0,.39,.51,.224,20);torso.scale.z=.245;
-  ell(chest,armor,0,.39,.075,.338,.35,.19);
+  ell(chest,don?cloth:armor,0,.39,.075,.338,.35,.19);
   block(chest,boot,0,.0,.01,.61,.15,.43);
   taper(chest,skin,0,.92,0,.105,.132,.15);
-  if(don){
-    // Pale shirt opening, separate lapels, knot and tapered tie read clearly at gameplay distance.
-    const shirt=block(chest,white,0,.72,.231,.27,.24,.05);shirt.rotation.x=-.09;
-    // Shirt collar rises over the base of the shortened neck rather than leaving
-    // an exposed cylindrical neck all the way down to the lapels.
-    taper(chest,white,0,.875,.015,.121,.151,.095);
-    for(const side of [-1,1]){const lapel=block(chest,cloth,side*.17,.62,.252,.14,.34,.06);lapel.rotation.z=side*.36;}
-    const knot=block(chest,tie,0,.73,.282,.10,.10,.055);knot.rotation.z=Math.PI/4;
-    const blade=taper(chest,tie,0,.48,.266,.043,.068,.39);blade.scale.z=.29;
-  }
+  if(don)buildSuitFront(chest,cloth,white,tie);
   const head=group(chest,0,1.10,0);head.scale.set(.60,.58,.60);
   const headSkin=sculptHead(head,skin,don,civilian);
   for(const side of [-1,1]){ell(head,skin,side*.266,-.004,-.015,.064,.093,.046);ell(head,skinShadow,side*.281,-.004,.015,.026,.052,.018);}
