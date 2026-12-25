@@ -43,7 +43,7 @@ test('closing a renderer detaches both graphics handlers before forceContextLoss
  assert.deepEqual(g.changes,['lost']);assert.equal(g.gate.ready(),false);
 });
 
-test('all 522 role/episode/craft courses retain complete state across repeated loss and explicit recovery',()=>{
+test('all 540 role/episode/craft courses retain complete state across repeated loss and explicit recovery',()=>{
  let checked=0;
  for(const craft of FLEET)for(const role of ['ally','don'])for(let episode=1;episode<=9;episode++){
   const state=begin(createMobility(craft.id,role,episode));
@@ -71,7 +71,7 @@ test('all 522 role/episode/craft courses retain complete state across repeated l
   assert.equal(state.auxUses,before.auxUses);assert.equal(state.gate,before.gate);
   f.gate.close();checked++;
  }
- assert.equal(checked,522);
+ assert.equal(checked,540);
 });
 
 test('graphics recovery preserves a manual pause, completed debrief, and absence of a course',()=>{

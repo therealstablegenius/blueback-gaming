@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {FLEET,begin,createMobility,auxiliaryAvailability,auxiliaryControl,useAux,stepMobility,supportStatus,toggleMobilityPause} from '../public/the-don/mobility-core.js';
 import {MobilityMotion} from '../public/the-don/mobility-input.js';
 
-test('vehicle auxiliary controls and the common activation guard agree across all 522 craft/role/episode combinations',()=>{
+test('vehicle auxiliary controls and the common activation guard agree across all 540 craft/role/episode combinations',()=>{
  for(const craft of FLEET)for(const role of ['don','ally'])for(let ep=1;ep<=9;ep++){
   const s=createMobility(craft.id,role,ep),mode=craft.kind==='sub'?'rescue':'primary';
   const controls=()=>[auxiliaryControl(s),...(craft.kind==='sub'?[auxiliaryControl(s,'rescue')]:[])];

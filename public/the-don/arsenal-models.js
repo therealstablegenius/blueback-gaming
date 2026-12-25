@@ -466,21 +466,36 @@ function vehicle(id,high,m){
    if(high){for(const x of [-.99,.99])for(const z of [-1.39,.3,1.45])b(g,edge,.065,.27,.065,x,1.12,z);
      b(g,dark,.23,.2,.31,0,1.8,1.12);b(g,light,.28,.06,.32,0,1.93,1.12);}
  }else if(id==='bluehaven'){
-   // Original offshore relief vessel with open cargo deck and animated
-   // visual survey pennant. No working industrial equipment is depicted.
-   shape(g,shell,[[0,-2.29],[.91,-1.56],[1.0,1.73],[.64,2.01],[-.64,2.01],[-1,1.73],[-.91,-1.56]],.66,0,.41);
-   b(g,edge,1.72,.11,3.39,0,.8,.13);
-   b(g,dark,1.43,.075,1.81,0,.91,-.71);
-   b(g,shell,1.34,.83,1.13,0,1.29,1.05);
-   b(g,glass,1.17,.27,.08,0,1.57,.46);
-   b(g,edge,1.49,.12,1.22,0,1.75,1.05);
-   for(const x of [-.52,.52])b(g,shell,.43,.38,.82,x,1.14,-.95);
-   b(g,light,1.42,.075,.09,0,.92,-1.62);
-   c(g,edge,.045,.075,.49,high?12:6,0,2.05,1.06);
-   const flag=new T.Group();flag.position.set(0,2.32,1.06);g.add(flag);g.userData.havenFlag=flag;
+   // Promote the existing prototype to one canonical operation/locker
+   // silhouette. Preserve its teal hull, deck cases and amber survey flag.
+   // All shapes are cosmetic fictional game art, not vessel plans.
+   shape(g,shell,[[0,-2.29],[.91,-1.56],[1.0,1.73],[.64,2.01],[-.64,2.01],[-1,1.73],[-.91,-1.56]],.66,0,.41).name='bluehaven-hull';
+   b(g,edge,1.72,.11,3.39,0,.8,.13).name='bluehaven-deck';
+   b(g,dark,1.43,.075,1.81,0,.91,-.71).name='bluehaven-work-deck';
+   b(g,shell,1.34,.83,1.13,0,1.29,1.05).name='bluehaven-bridge';
+   // Front-facing window corrected for the game's -Z forward convention.
+   b(g,glass,1.17,.27,.08,0,1.57,1.64).name='bluehaven-forward-glass';
+   b(g,edge,1.49,.12,1.22,0,1.75,1.05).name='bluehaven-roof';
+   if(high){
+     for(const x of [-.52,.52]){
+       b(g,shell,.43,.38,.82,x,1.14,-.95).name='bluehaven-relief-case';
+       b(g,light,.31,.05,.10,x,1.36,-.95);
+       b(g,glass,.055,.24,.69,Math.sign(x)*.69,1.57,1.05).name='bluehaven-side-glass';
+       b(g,edge,.055,.09,1.8,Math.sign(x)*.81,1.13,-.71).name='bluehaven-deck-rail';
+       for(const z of [-1.39,-.15,1.47])b(g,edge,.065,.21,.065,Math.sign(x)*.81,1.02,z);
+       c(g,edge,.105,.105,.045,16,Math.sign(x)*.68,1.19,1.34,0,0,Math.PI/2).name='bluehaven-decorative-port';
+     }
+     b(g,light,1.42,.075,.09,0,.92,-1.62);
+     c(g,edge,.045,.075,.49,12,0,2.05,1.06);
+   }else{
+     b(g,shell,1.42,.30,.82,0,1.10,-.95).name='bluehaven-relief-case';
+     b(g,edge,.09,.49,.09,0,2.05,1.06);
+   }
+   const flag=new T.Group();flag.name='bluehaven-survey-pennant';flag.position.set(0,2.32,1.06);g.add(flag);g.userData.havenFlag=flag;
    plate(flag,light,[[0,0],[.35,.08],[0,.18]],.045);
-   if(high){for(const x of [-.81,.81])for(const z of [-1.39,-.15,1.47])b(g,edge,.065,.21,.065,x,1.02,z);
-     b(g,dark,.39,.08,.57,0,1.85,1.05);}
+   // Original prototype pointed +Z; rotate the entire art and seat it at the
+   // existing surface-course waterline. The two details share this transform.
+   g.rotation.y=Math.PI;g.scale.setScalar(1.45);g.position.y=-.65;
  }else if(id==='silt'){
    shape(g,shell,[[0,-2.1],[.92,-.83],[.94,1.7],[-.94,1.7],[-.92,-.83]],.67,0,.42);
    b(g,dark,1.30,.17,2.65,0,.79,-.05);b(g,shell,1.10,.6,.94,0,1.03,.25);b(g,glass,1.0,.32,.08,0,1.26,.76);
@@ -489,11 +504,21 @@ function vehicle(id,high,m){
  }
  return g;
 }
-export function createAssetModel(id){
- if(!MODEL_IDS.includes(id))return null;
+function assetMaterials(id){
  const [base,accent]=palettes[id];
  const soft=['veil-vest','medsling','float','shelter','trace-gloves','caretaker'].includes(id);
- const materials={shell:std(base,soft?.76:.48,soft?.08:.46),dark:std(0x202a2d,.81,.15),edge:std(0xadb8b9,.35,.75),light:std(accent,.37,.24,{emissive:accent,emissiveIntensity:.65}),glass:std(0x426975,.18,.35)};
+ return {shell:std(base,soft?.76:.48,soft?.08:.46),dark:std(0x202a2d,.81,.15),edge:std(0xadb8b9,.35,.75),light:std(accent,.37,.24,{emissive:accent,emissiveIntensity:.65}),glass:std(0x426975,.18,.35)};
+}
+// Build one actual tier; the mobility renderer owns its resources and clock.
+// No duplicate geometry registry or extra LOD/context is allocated.
+export function createBluehavenTier(detail){
+ const g=vehicle('bluehaven',detail!=='reduced',assetMaterials('bluehaven'));
+ g.userData.spin=[];g.userData.wheels=[];g.userData.survey=[g.userData.havenFlag];
+ return g;
+}
+export function createAssetModel(id){
+ if(!MODEL_IDS.includes(id))return null;
+ const materials=assetMaterials(id);
  const lod=new T.LOD(),build=high=>(vehicleIds.has(id)?vehicle:utility)(id,high,materials);
  const near=build(true),far=build(false);lod.addLevel(near,0);lod.addLevel(far,vehicleIds.has(id)?70:58,.15);
  lod.userData={id,materials,near,far};return lod;

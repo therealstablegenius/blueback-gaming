@@ -59,7 +59,7 @@ test('fleet buttons use actual labels and route selection callbacks after changi
  for(const order of ['catalog','pace','steering','untried']){
   const crafts=orderedFleet({order});
   renderFleetList(host,crafts,'deepwatch',id=>{selected=id});
-  assert.equal(host.children.length,29);
+  assert.equal(host.children.length,30);
   assert.equal(host.children.filter(b=>b.attributes['aria-pressed']==='true').length,1);
   assert.deepEqual(host.children.map(b=>b.dataset.craft),crafts.map(c=>c.id));
   const active=host.children.find(b=>b.attributes['aria-pressed']==='true');
@@ -70,9 +70,9 @@ test('fleet buttons use actual labels and route selection callbacks after changi
 });
 
 
-test('relief category selects exactly the eight existing support-course craft across domains',()=>{
+test('relief category selects exactly the nine support-course craft across domains',()=>{
  const expected=FLEET.filter(c=>reliefInfo(c.id));
- assert.equal(expected.length,8);
+ assert.equal(expected.length,9);
  assert.deepEqual([...new Set(expected.map(c=>c.kind))].sort(),['ground','surface']);
  for(const order of ['catalog','pace','steering','untried']){
   const rows=orderedFleet({kind:'relief',order});
@@ -82,7 +82,7 @@ test('relief category selects exactly the eight existing support-course craft ac
  const doc={createElement:tag=>({tag,dataset:{},attributes:{},children:[],setAttribute(k,v){this.attributes[k]=v},append(...nodes){this.children.push(...nodes)}})};
  const host={ownerDocument:doc,children:[],replaceChildren(){this.children=[]},append(...nodes){this.children.push(...nodes)}};
  renderFleetList(host,FLEET,'cairn',()=>{});
- assert.equal(host.children.length,29);
+ assert.equal(host.children.length,30);
  for(const button of host.children){
   const info=reliefInfo(button.dataset.craft),label=button.children.find(c=>c.className==='fleet-support');
   if(info)assert.equal(label.textContent,info[2]);else assert.equal(label,undefined);

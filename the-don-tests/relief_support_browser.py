@@ -9,7 +9,9 @@ with sync_playwright() as p:
  for mode,role,id,opts in [
    ('keyboard','don','cairn',dict(viewport={'width':1100,'height':730})),
    ('touch','ally','silt',dict(viewport={'width':390,'height':844},has_touch=True,is_mobile=True,device_scale_factor=2)),
-   ('controller','don','mosaic',dict(viewport={'width':1000,'height':650}))]:
+   ('controller','don','mosaic',dict(viewport={'width':1000,'height':650})),
+   ('touch','ally','bluehaven',dict(viewport={'width':390,'height':844},has_touch=True,is_mobile=True,device_scale_factor=2)),
+   ('controller','don','bluehaven',dict(viewport={'width':1000,'height':650}))]:
   ctx=browser.new_context(**opts);page=ctx.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
   if mode=='controller':page.add_init_script(PAD)
   page.goto(URL+'?vehicle='+id+'&role='+role+'&episode=9')

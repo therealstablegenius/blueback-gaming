@@ -1,7 +1,7 @@
 import test from 'node:test';import assert from 'node:assert/strict';
 import {FLEET,CAVES,createMobility,begin,stepMobility,toggleMobilityPause,useAux,partnerName,mobilitySnapshot} from '../public/the-don/mobility-core.js';
-test('29 original selectable vehicles, ten personal machines, three jets and nine cave regions',()=>{
- assert.equal(FLEET.length,29);assert.equal(new Set(FLEET.map(v=>v.id)).size,29);
+test('30 original selectable vehicles, ten personal machines, three jets and nine cave regions',()=>{
+ assert.equal(FLEET.length,30);assert.equal(new Set(FLEET.map(v=>v.id)).size,30);
  assert.equal(FLEET.filter(v=>v.kind==='personal').length,10);assert.equal(FLEET.filter(v=>v.name.includes('Jet')||v.name.includes('Fighter')).filter(v=>v.kind==='air').length,3);
  assert.equal(CAVES.length,9);
 });
