@@ -656,5 +656,38 @@ The actual parent desktop character capture and all four candidate inspection ca
 
 The isolated narration manifest still has **0 installed recordings for 230 prepared cues**. Audio PR #105 remains open at `b29972b48883e69d31aa88e2a543b91ae6cc2338` targeting main, and reports 30 recorded audio assets. It was inspected at the metadata level, not merged or playback-tested. The priority remains reconciliation of approved original recordings with this branch's catalog and audible playback/actual speech-to-face timing verification. The face is still stylized, with visible cheek-fold and hair geometry that need subsequent passes; none of these expression states represents consciousness or a verified real-person likeness. No merge, deployment, or other-game changes.
 
+## Continuous expression-aware cheek relief — 2026-12-25
+
+Pinned isolated parent `3a8fdefde7bd9308e387db68d5dbbcfeb8ffcf86`; main separately inspected at `dab425b578b705f498b7ca9258644a03fe6e27ce` (its direct raised cheek primitives remain). The parent inspection capture showed two thin scar-like marks on either cheek, caused by separate tinted ellipsoid meshes. Frontal ray measurements established that these meshes were raised above the actual deformable head rather than part of the skin.
+
+Replace the two Don-only cheek capsules with continuous original nasolabial relief on the existing indexed PBR skin: a smoothly tapered shallow depression and small adjacent cheek volume. The warm and concern position/normal morphs carry additional bounded crease depth; no extra runtime mesh or animation path is introduced. The partner/civilian rigs, all gameplay, nine-episode continuity, cameras, input, geography, fictional dialogue and save behavior are unchanged. This is authored stylization, not a measured likeness, scan, texture or simulation of consciousness.
+
+| Neutral frontal ray evidence (0.005 head-local unit grid, 775 samples per side) | Parent | Candidate |
+|---|---:|---:|
+| First hits on separate cheek capsules | 46 / 1,550 | 0 / 1,550 |
+| Maximum capsule lift above skin | .028769351 | 0 |
+| Largest adjacent visible depth step | .031397366 | .006331367 |
+| Skin/profile misses | 0 | 0 |
+| Lowest local depth relative to smooth analytical envelope | -.000626657 | -.006917660 |
+| Highest outer-cheek depth relative to smooth envelope | -.000027569 | .004197085 |
+| Don total mesh objects | 53 | 51 |
+| Don base vertices | 11,053 | 10,611 |
+| Don indexed triangles | 18,756 | 18,052 |
+
+Largest adjacent depth step reduced about 79.8%. Across both roles, 52 sampled neutral/warm/concern/resolve/attention and blended injury/recovery states yielded 7,800 ray checks without holes and a maximum adjacent cheek depth step of .004388942. Ten selected skin vertices show additional actual warm and concerned morph relief of up to -.003938987 and -.001969491 respectively beyond the original broad expression, instead of effectively zero. All three new tests fail on the pinned parent and pass on the revised rig. Native Node v24.24.0: **93/93** test groups passed, including existing nine-episode, both-mode, companion, recovery, expression, gait, garment, narration and dialogue regressions. All scoped JavaScript syntax checks and Python harness compilation passed. All 53 scoped source/test/shared/manifest files were verified against the pinned commit's Git blob SHAs before edits; local Three.js came from the pinned 0.170.0 package. Reduced mesh count is not evidence of hardware frame-rate improvement.
+
+Actual Chromium 158.0.8127.0 / Playwright software-WebGL isolated browser smoke: **4/4** candidate sessions passed, with zero page errors. Desktop keyboard and emulated mobile touch exercised both playable roles, Episode 1 opening/briefing, manual dialogue and nod, movement, wide/close camera, pause/inspection/resume, fictional humor/reflection and chapter-two simulated memory restored from seeded local storage.
+
+| Viewport | Role | Manual check-in heading error (rad) | Close/wide player; companion height (px) | Page errors |
+|---|---|---:|---|---:|
+| 1366×768 desktop | alongside | .01915 | 190;212 / 42;43 | 0 |
+| 1366×768 desktop | Don | .01115 | 190;214 / 42;43 | 0 |
+| 390×844 touch | alongside | .00095 | 159;176 / 43;46 | 0 |
+| 390×844 touch | Don | .00195 | 159;176 / 43;46 | 0 |
+
+The parent desktop alongside capture and all four candidate inspection captures were reviewed: the scar-like separate marks are replaced by subtle lighting across the cheek surface. The character still looks stylized, especially hair, eyes, neck and clothing. Reproduce with `node --test the-don-tests/*.test.mjs` and the documented loopback-only `browser_smoke.py` gate. Actual phone/controller hardware, GPU frame time, full human nine-episode playthrough and production release remain unexecuted.
+
+The isolated narration manifest still has **0 installed recordings for 230 prepared cues**, directly verified. Audio PR #105 remains open at `b29972b48883e69d31aa88e2a543b91ae6cc2338` on a separate branch targeting main, not imported or playback-verified; reconcile approved, original recordings with this branch's different clip catalog before actual speech-to-face timing. No new quotation, biography, external reference asset, other-game change, merge or deployment. Next priority is audible narration reconciliation and measured speech timing, followed by character hair/neck/eye detail.
+
 ## Credits and boundaries
 Original Howard Rice Media / Blueback Gaming story and implementation. See campaign.js for factual biographical source links and separately labeled fictional dialogue. The titular public figure is not represented as actually having served in this fictional conflict. Enemies are machines in imaginary arenas. Existing games, backend and payment systems remain untouched.

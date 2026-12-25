@@ -26,6 +26,16 @@ function nasalRelief(x,y){
     +.029*bump(Math.abs(x),y,.043,-.050,.023,.025)
     -.016*bump(Math.abs(x),y,.034,-.073,.015,.011);
 }
+// Subtle nasolabial relief, following the cheek from the outer nose toward
+// the mouth corner. The trough and adjacent cheek volume are sculpted into
+// the same indexed skin, not drawn as a raised dark capsule.
+function cheekRelief(x,y,depth=.009){
+  const t=(y+.153)/.116;
+  if(t<=0||t>=1)return 0;
+  const arc=Math.sin(Math.PI*t)**2,center=.124-.052*t;
+  const dx=Math.abs(x)-center;
+  return arc*(.005*Math.exp(-(((dx-.030)/.031)**2))-depth*Math.exp(-((dx/.019)**2)));
+}
 function sculptHead(parent,skin,don,civilian){
   // Keep the partner and all civilian heads on their existing mesh budget.
   const width=don?64:civilian?32:48,height=don?44:civilian?24:32;
@@ -42,7 +52,7 @@ function sculptHead(parent,skin,don,civilian){
     const jaw=1-.13*Math.max(0,-y-.25);
     const chin=Math.max(-.94,y);
     const sx=x*.275*cheek*jaw,sy=chin*.34,sz=z*.247*(1+.045*Math.max(0,-y));
-    const relief=don&&z>0?nasalRelief(sx,sy+.02)*Math.min(1,z/.6)**2:0;
+    const relief=don&&z>0?(nasalRelief(sx,sy+.02)+cheekRelief(sx,sy+.02))*Math.min(1,z/.6)**2:0;
     p.setXYZ(i,sx,sy,sz+relief);
   }
   geo.computeVertexNormals();
@@ -65,6 +75,12 @@ function sculptHead(parent,skin,don,civilian){
         if(name==='concern'){dy=-.010*cheek+.014*brow;dz=-.007*cheek+.005*brow;}
         if(name==='resolve'){dx=-side*.005*cheek;dy=-.010*brow+.006*chin;dz=.006*chin;}
         if(name==='attention'){dy=.012*brow+.004*cheek;dz=.004*brow;}
+        // A modest additional crease at a warm or concerned expression is
+        // carried by the existing position/normal morph, with no extra draw.
+        if(don&&(name==='warm'||name==='concern')){
+          const depth=name==='warm'?.013:.011;
+          dz+=(cheekRelief(x,y+.02,depth)-cheekRelief(x,y+.02))*front;
+        }
         v.setXYZ(i,x+dx,y+dy,z+dz);
       }
       target.computeVertexNormals();
@@ -489,7 +505,6 @@ export function buildCharacterRig(don=false,civilian=false){
     const lid=lids?null:ell(eye,skin,0,.023,.018,.064,.012,.015);
     const brow=don?buildDonBrow(head,headSkin,hair,side):ell(head,hairLight,side*.107,.16,.218,.074,.015,.022);
     brow.rotation.z=side*.085;eyes.push({opening,lid,lids,gaze});brows.push(brow);
-    if(don){const fold=ell(head,skinShadow,side*.129,-.088,.224,.005,.038,.006);fold.rotation.z=side*.26;}
   }
   const jaw=group(head,0,-.145,.209);
   const donMouth=don?buildDonMouth(head,headSkin,lip,dark):null;
