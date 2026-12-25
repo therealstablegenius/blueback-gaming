@@ -8,8 +8,8 @@
 import { B, seeded } from './queen-core.js';
 import { STREETS } from './wicked-streets.js';
 /** What the plain blocks of each world are made of (LOOKS in queen-kit.js). */
-const SKIN = { church: ['floor', 'brick', 'deco'], street: ['nave', 'brick', 'vent'], ward: ['deco', 'roof', 'vent'], graves: ['ruin', 'ruin', 'ruin'], spire: ['roof', 'brick', 'deco'], bank: ['temple', 'temple', 'gate'], carnival: ['stone', 'barn', 'bar'], tunnel: ['rock', 'rock', 'rock'], end: ['stone', 'temple', 'temple'] };
-const FOES = { church: ['knife', 'gun'], street: ['gun', 'knife', 'hound'], ward: ['knife', 'gun'], graves: ['hound', 'knife'], spire: ['gun', 'hound'], bank: ['gun', 'gun', 'knife'], carnival: ['knife', 'knife', 'hound'], tunnel: ['hound', 'hound', 'knife'], end: ['gun', 'hound', 'knife'] };
+const SKIN = { church: ['floor', 'brick', 'deco'], street: ['nave', 'brick', 'vent'], ward: ['deco', 'roof', 'vent'], graves: ['ruin', 'ruin', 'ruin'], spire: ['roof', 'brick', 'deco'], bank: ['temple', 'temple', 'gate'], carnival: ['stone', 'barn', 'bar'], tunnel: ['rock', 'rock', 'rock'], end: ['stone', 'temple', 'temple'], hell: ['stone', 'temple', 'gate'] };
+const FOES = { church: ['knife', 'gun'], street: ['gun', 'knife', 'hound'], ward: ['knife', 'gun'], graves: ['hound', 'knife'], spire: ['gun', 'hound'], bank: ['gun', 'gun', 'knife'], carnival: ['knife', 'knife', 'hound'], tunnel: ['hound', 'hound', 'knife'], end: ['gun', 'hound', 'knife'], hell: ['hound', 'knife', 'gun'] };
 const prop = (kind, x, y, z, w, h, d, more = {}) => B(x, y, z, w, h, d, 'nave', { car: true, kind, ...more }), pick = (r, a) => a[Math.floor(r() * a.length)];
 /** A long room or a lane: floor, sides, ends. */
 const room = (c, w, z1, z0, h, { walls = true, y = 0, look } = {}) => { const [f, W] = c.skin, m = (z1 + z0) / 2, L = z1 - z0, s = [B(0, y - 1, m, w, 1, L, look || f, { ground: true })]; if (walls) s.push(B(-w / 2 - 0.5, y, m, 1, h, L + 2, W, { slick: true, side: true }), B(w / 2 + 0.5, y, m, 1, h, L + 2, W, { slick: true, side: true }), B(0, y, z1 + 0.5, w, h, 1, W, { slick: true, side: true }), B(0, y, z0 - 0.5, w, h, 1, W, { slick: true, side: true })); return s; };

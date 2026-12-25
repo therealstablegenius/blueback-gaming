@@ -35,6 +35,7 @@ export const GAMES=[
  g('drag-howard','Drag Howard Against the World','/drag','link','duel'),
  g('ales-circle','Ales Circle','/ales-circle','saves'),
  g('heavell','HEAVELL','/heavell','saves'),
+ g('wicked-cricket','Wicked Cricket: The Twisted One','/wicked-cricket','saves soundcloud'),
  g('stl-nights','Show Me the Dark','/stl-nights','saves'),
  g('infinite-queen','Infinite Queen','/infinite-queen','saves'),
  g('badly-broken','Badly Broken','/badly-broken','saves'),
@@ -85,6 +86,7 @@ RECEIVES.duel='<strong>Live races:</strong> the name you type, your car and the 
 RECEIVES.link='<strong>Race links:</strong> a link you choose to share holds only the car, your reaction time and your run time.';
 const COMPANIES={
  youtube:'<strong>YouTube (Google)</strong> plays music or video in the game, using its privacy-enhanced player. YouTube may collect information about what you play.',
+ soundcloud:'<strong>SoundCloud</strong> plays the theme song in its own player, and only after you press the theme button. SoundCloud may collect information about what you play.',
  voice:"<strong>Google</strong> connection servers help players' devices find each other when voice chat is on.",
  weather:'<strong>Open-Meteo</strong> supplies local weather for the place the game is set, not for where you are.',
  osm:"<strong>OpenStreetMap's Overpass services</strong> supply map data for the game's streets.",

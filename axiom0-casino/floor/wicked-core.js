@@ -5,6 +5,8 @@
  */
 import { Night } from './stl-core.js';
 import { Saga } from './heavell-core.js';
+import { DEED, newSim } from './wicked-hell.js';
+import { SatanLedger, computeBrownoutProfile } from './satan-ledger.js';
 const far = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
 export const SWARM = Object.freeze({ cost: 40, reach: 11 });
 export const KNITS = ['Mother Odessa', 'They sew themselves back up, baby. Turn his hand first, then cut. Or light the blade.'], LITS = ['Shadow', 'That\u2019s your blood on the blade. That goes in the book.'], AGAIN = 'Not yet. Get up.';
@@ -22,18 +24,26 @@ export class Rite extends Night {
     for (const e of this.eyes) if (by(e, 16)) { e.mad = 0; e.look = { x: -Math.sign(p.x || 1) * 8, z: e.home.z - 9, t: 4 }; } if (this.eyes.length) this.seen = 0; const k = this.king; if (k?.hp > 0 && k.state !== 'FALLEN' && far(k, p) < 16) { k.hp -= 20; this.topple(2); this.law(); } this.shots = this.shots.filter((q) => !by(q)); g.emit('swarm', { x: p.x, y: p.y, z: p.z });
   }
   wound(w, n, sever) { const said = this.game.knit; this.game.knit = true; super.wound(w, n, sever); if (!said) { if (w.state === 'KNIT') this.game.emit('lines', { lines: [KNITS] }); else this.game.knit = false; } }
-  step(dt, i) { const was = this.game.play; super.step(dt, { ...i, gun: false }); if (this.over || this.game.asking || this.stop > 0 || this.game.play !== was) return; this.sang -= dt; if (i.gun) this.swarm(); this.chirp(dt); const p = this.p; if (this.stage.drop && p.y < this.safe.y - this.stage.drop) this.fall(); }
+  step(dt, i) { const was = this.game.play, g0 = this.p.guard; super.step(dt, { ...i, gun: false }); /* down there the grid sags, and the time you get to turn a blow sags with it */ if (this.stage.circle && this.p.guard > g0 + 0.2) this.p.guard = computeBrownoutProfile(this.game.sim.world.gridVoltageSag).inputWindowMs / 1000 + 0.06; if (this.over || this.game.asking || this.stop > 0 || this.game.play !== was) return; this.sang -= dt; if (i.gun) this.swarm(); this.chirp(dt); const p = this.p; if (this.stage.drop && p.y < this.safe.y - this.stage.drop) this.fall(); }
   /** The one at the end of a series. When he's finished, so is the room. */
-  throne(dt) { const k = this.king; if (k && k.hp <= 0) { k.t += dt; k.y += (0 - k.y) * Math.min(1, dt * 5); if (k.t > 3.4 && !this.over) { this.over = true; this.game.next(); } return; } super.throne(dt); if (!k && this.king) { this.king.hp = this.king.max = this.stage.might || 700; } }
+  throne(dt) { const k = this.king; if (k && k.hp <= 0) { k.t += dt; k.y += (0 - k.y) * Math.min(1, dt * 5); if (k.t > 3.4 && !this.over) { this.over = true; this.game.next(); } return; } super.throne(dt); if (!k && this.king) { this.king.hp = this.king.max = (this.stage.might || 700) * (1 + (this.game.loop || 0) * 0.2); if (this.stage.sovereign) this.speak(); } if (this.stage.sovereign && this.king?.hp > 0 && (this.quiet7 = (this.quiet7 ?? 17) - dt) <= 0) { this.game.sim._evaluateSatanState(); this.speak(); } }
+  /** The Sovereign says whatever his state says. */
+  speak() { this.game.emit('lines', { lines: [['Sovereign', this.game.sim.satan.lastLine]] }); this.quiet7 = 19; }
   law() {
     const k = this.king, g = this.game, W = this.stage.words; if (k.hp <= 0) { k.hp = 0; k.t = 0; this.shots = []; for (const w of this.wardens) if (w.state !== 'DEAD') { w.state = 'DEAD'; w.dead = 0; g.emit('down', w); } g.emit('throne', k); g.emit('lines', { lines: W.fall }); return; }
-    if (k.phase === 1 && k.hp < k.max * 0.66) { k.phase = 2; this.rise(1); g.emit('lines', { lines: W.half }); } else if (k.phase === 2 && k.hp < k.max * 0.33) { k.phase = 3; this.rise(1, true); g.emit('lines', { lines: W.last }); }
+    if (k.phase === 1 && k.hp < k.max * 0.66) { k.phase = 2; this.rise(1); if (this.stage.sovereign) g.ask(this.stage.deal, (o) => { g.ledger.add(o.ledger[0], o.ledger[1], g.level.id); if (o.owe) { g.hp = 100; g.blood = 100; g.owed++; } g.emit('lines', { lines: o.lines }); this.speak(); }); else g.emit('lines', { lines: W.half }); } else if (k.phase === 2 && k.hp < k.max * 0.33) { k.phase = 3; this.rise(1 + Math.min(2, g.owed || 0), true); if (this.stage.sovereign) { g.sim.recordPlayerAction('defy'); this.speak(); } else g.emit('lines', { lines: W.last }); }
   }
   /** Even at the end, a cold blade still goes in. */
   smite(n, lit) { super.smite(this.king.phase === 3 && !lit ? n * 2 : n, lit); }
 }
 /** One episode. The same book as HEAVELL's, kept by his shadow. */
 export class Sermon extends Saga {
+  /** Every time round, there's more of them and they hit harder. */
+  get hard() { return this.loop > 0; } get loop() { return this.level?.loop || 0; }
+  get grudge() { return (this.book7 ||= new SatanLedger()); }
+  get sim() { return (this.grid ||= newSim()); }
+  /** Howard's wiring: every sermon he picks goes to the grid. */
+  answer(k) { const o = this.asking?.options[k], d = o?.ledger && DEED[o.ledger[0]]; if (d) { const R = this.grudge.record({ episodeId: this.level.hell ? `C${this.play.stage.circle}` : String(this.level.id), action: d, sag: this.sim.world.gridVoltageSag }); this.caught = R.isContradiction; if (R.isContradiction) { this.sim.satan.rage = Math.min(1, this.sim.satan.rage + 0.15); if (this.level.hell) this.emit('lines', { lines: [['Sovereign', this.sim.contradiction(R.contradictions)]] }); } if (this.play.stage.circle) this.grudge.sealScar(this.play.stage.circle, d === 'defy' ? 'ASCEND' : 'CORRUPT'); this.sim.recordPlayerAction(d); this.emit('deed', { kind: o.ledger[0], sim: this.sim }); } super.answer(k); }
   ignite() { if (!this.blade) return; if (this.lit || this.blood < 25) { super.ignite(); return; } this.lit = true; const line = 'Lit the blade with his own blood.'; if (!this.ledger.lines.some((l) => l.ch === this.level.id && l.text === line)) { this.ledger.add('seen', line, this.level.id); if (!this.told) this.emit('lines', { lines: [LITS] }); this.told = true; } this.emit('ignite', {}); }
   hurt(n, why) { this.hp -= n; this.quiet = 0; this.emit('hurt', { n, why }); if (this.hp <= 0) this.retry(AGAIN); }
 }

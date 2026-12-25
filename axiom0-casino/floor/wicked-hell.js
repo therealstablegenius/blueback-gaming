@@ -1,0 +1,34 @@
+/**
+ * Take Me to Hell: what's under the ninth series. Nine circles, a verdict in each one (ascend, or corrupt), and the Sovereign at the bottom,
+ * who runs on Howard's pack (wicked-pack.js): five states, always in the order the pack allows, and a memory of what you chose.
+ * A character in a horror story. Beat him and it starts again, harder.
+ */
+import { PACK } from './wicked-pack.js';
+import { build } from './wicked-levels.js';
+import { HellDCSimulation } from './hell-sim.js';
+const S = PACK.entities.satan_sovereign;
+/** What each kind of answer does to the grid. Mercy is defiance down here. */
+export const DEED = Object.freeze({ mercy: 'defy', debt: 'bargain', seen: 'purge' });
+export const newSim = (saved) => new HellDCSimulation(PACK, { saved });
+/** Name, the shape of it, what he says going in, who's there, what they ask, then: ascend, corrupt. */
+export const CIRCLES = Object.freeze([
+  ['The Waiting Room', 'D', "C:First circle. It's not fire. It's a waiting room, and they've turned the numbers off.", 'V', "I was good my whole life so that somebody would notice. Did anybody notice?", ['I did', "C:I did, I said. Just now. She put down her ticket.", 'Noticed somebody in the first circle.'], ['Keep waiting', "C:I told her, keep waiting. She thanked me. That's what makes it hell.", 'Told her to keep waiting.']],
+  ['The Wind', 'X', "C:Second circle. Everybody who ever called it love. The wind doesn't stop, and neither do they.", 'N', "She said no. I heard her say it. I've been telling it different for thirty years. Do I have to say it right?", ['Say it right', "C:He said it right. It took the wind out of the whole room.", 'Made a man tell it right.'], ['Let the wind have him', "C:I opened my hand. You can still hear him up there, telling it.", 'Gave a man to the wind.']],
+  ['The Table', 'W', "C:Third circle. I've been to this potluck. They ate the chairs.", 'N', "There's one plate left, and there's two of us. You look hungry, Preacher. Aren't you hungry?", ['Break it in half', "C:I broke it in half. There was more in each half than there was in the whole. I don't know. I'm only telling you what I saw.", 'Broke the last plate in half.'], ['Eat it in front of him', "C:I ate it in front of him. Slow. It didn't taste like anything. It never does, down here.", 'Ate the last plate alone.']],
+  ['The Counting House', 'F', "C:Fourth circle. It comes in gold and it goes out red. Get up on something.", 'N', "I've almost got it all. I just need the one more. You wouldn't have one more, would you?", ['Give him the pocket lint', "C:I gave him a button. He held it up to the light. He said, it's beautiful, and he stopped counting.", 'Gave a miser a button.'], ['Tell him the total', "C:I told him the real total. He's screaming yet.", 'Told a miser the real total.']],
+  ['The Long Fight', 'W', "C:Fifth circle. I know this one. I grew up here.", 'V', "I can't remember what it was about. I've just been swinging. Do you know what it was about?", ['It was about your brother', "C:It was about your brother, I said. He's right there. He's the one you've been swinging at. And they both got so tired, all at once.", 'Stopped two brothers.'], ['Does it matter?', "C:Does it matter? I said. And she laughed, and she handed me a bat.", 'Picked up a bat in the fifth circle.']],
+  ['The Lit Graves', 'G', "C:Sixth circle. Every one's got a pilot light. These are the ones who were certain.", 'B', "I had it right, didn't I, boy? Every word? I had the only right one?", ['You had some of it', "C:You had some of it, I said. So did the fellow next door. He'd never thought to knock.", 'Told a certain man he had some of it.'], ['You had it all wrong', "C:All wrong, I said. I enjoyed that. I looked down, and my own shoes were smoking.", 'Enjoyed telling him he was wrong.']],
+  ['The Red River', 'C', "C:Seventh circle. That sound behind you is everybody who ever got what was coming. Run.", null],
+  ['The Mirror Business', 'P', "C:Eighth circle. Everything here looks like something. Mostly it looks like me.", 'S', "They're selling you down here. T-shirts and all. There's a fellow doing the voice. Do we shut it down, or take a cut?", ['Shut it down', "C:We shut it down. He cried. He'd had my name so long that he didn't know what else to put on the forms.", 'Closed the store with his name on it.'], ['Take a cut', "C:We took a cut. It spends just fine. That's how I know where it's from.", 'Took a cut of himself.']],
+  ['The Ice, and Him', 'K', "C:Ninth circle. It's cold. Nobody tells you that. It's so quiet I can hear the breaker box.", null],
+]);
+const FALL = ["Z:" + S.states.DORMANT_ECHO.lines[0], "C:I'm not here to take your chair. I'm here to turn the lights on."];
+export const DEAL = ['Z', S.states.BARGAINING.lines[1], ['Keep your receipt', "C:Keep your receipt, I said. I've been paid for.", 'Refused the Sovereign.'], ['Take ten more minutes', "C:I took his ten minutes. My hands quit hurting. Something else started.", 'Took ten more minutes from the Sovereign.']];
+/** As one long episode. say and row come from wicked.js, so everything's worded and voiced the same way. */
+export function descent({ say, curl, WHO, Play }) {
+  const ask = (who, text, up, down) => ({ who: WHO[who], text: curl(text), options: [[up, 'mercy', 'Ascend. '], [down, 'debt', 'Corrupt. ']].map(([[label, line, book], kind, mark]) => ({ label: curl(mark + label), lines: [say(line)], ledger: [kind, curl(book)], owe: kind === 'debt' })) }), deal = ask(...DEAL);
+  const stages = CIRCLES.map(([name, form, line, who, text, up, down], i) => { const t = build(9, i + 1, form, 'hell')[0], q = who && t.slots.length ? t.slots[form === 'W' ? 2 : t.slots.length - 1] : null; return Object.freeze({ ...t, seed: 90 + i, circle: i + 1, circleName: name, intro: [say(line)], goalText: form === 'K' ? 'Put out the Ushers' : t.goalText, spots: q ? [{ id: 'judge', label: 'Give a verdict', must: 'Give a verdict', lines: [], ask: ask(who, text, up, down), x: q[0], y: q[1] + 0.9, z: q[2], r: 2.3 }] : [], sovereign: form === 'K', might: form === 'K' ? 980 : undefined, words: form === 'K' ? { come: [], half: [], last: [], fall: FALL.map(say) } : undefined, deal: form === 'K' ? deal : undefined }); });
+  return Object.freeze({ id: 82, series: 10, ep: 1, hell: true, look: 'hell', name: 'Take Me to Hell', place: 'Under the third pew', blurb: curl("Nine circles. In every one, somebody asks him something. He can lift them, or he can sink with them."), foe: 'The Sovereign', blade: true, Play, outro: [say("C:I came up in the third pew with ash in my hat. It was morning. Somebody had left the porch light on.")], stages, scene: { at: [0, 2.4, 3], to: [0, 3.2, -30] } });
+}
+export const SOVEREIGN_LINES = [...Object.values(S.states).flatMap((q) => q.lines), ...S.contradictionLines];
+export { PACK };

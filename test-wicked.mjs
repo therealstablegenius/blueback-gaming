@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {existsSync, readFileSync, readdirSync} from 'node:fs';
-const {N, W, C, files} = await import('./deploy/wicked-lines.mjs'), dt = 1 / 60;
+const {N, W, C, H, G, P, V, files} = await import('./deploy/wicked-lines.mjs'), dt = 1 / 60;
 const over = (b, x, z, m = 0) => !b.gone && x > b.x0 - m && x < b.x1 + m && z > b.z0 - m && z < b.z1 + m;
 /** The next step of a way there on this floor, on a 0.6 m grid. */
 function way(w, p, t) {
@@ -11,7 +11,7 @@ function way(w, p, t) {
   if (!best || bd > 3) return null; const line = []; for (let c = best; c; c = from.get(key(...c))) line.push(c); line.reverse(); return line.length < 3 ? null : [line[2][0] * G, y, line[2][1] * G];
 }
 export function bot(id, {pick = 0, ledger = new C.Ledger(), limit = 500} = {}) {
-  const heard = new Set(), g = new W.Sermon(N.NIGHTS[id - 1], (n, d) => { heard.add(n); }, ledger); let path = 0, key = '', hop = null, from = null, air = 0, why = '', since = 0, last = 0; const took = [];
+  const heard = new Set(), g = new W.Sermon(typeof id === 'object' ? id : N.NIGHTS[id - 1], (n, d) => { heard.add(n); }, ledger); let path = 0, key = '', hop = null, from = null, air = 0, why = '', since = 0, last = 0; const took = [];
   for (let n = 0; n < limit / dt && !g.done; n++) {
     if (g.asking) { g.answer(Math.min(pick, g.asking.options.length - 1)); continue; } const w = g.play, p = w.p, st = w.stage, i = {f: 0, s: 0, yaw: p.yaw || 0, pitch: 0, half: 0.92}; if (key !== g.stage + ':' + g.falls) { if (key && !key.startsWith(g.stage + ':')) took.push(g.t - since), since = g.t; key = g.stage + ':' + g.falls; path = 0; hop = null; }
     const face = (x, z) => { i.yaw = Math.atan2(-(x - p.x), -(z - p.z)); }, dist = (o) => Math.hypot(o.x - p.x, o.z - p.z), near = (l) => l.sort((a, b) => dist(a) - dist(b))[0], floorAt = (x, z) => w.solids.some((b) => over(b, x, z) && Math.abs(b.y1 - p.y) < 0.5);
@@ -45,4 +45,24 @@ const clearTo = (w, p, f) => !w.solids.some((b) => { if (b.gone || b.y1 < p.y + 
 const ONLY = process.env.EP?.split(',').map(Number);
 test('nine series of nine, and every one can be finished', () => {
   assert.equal(N.NIGHTS.length, 81); assert.equal(new Set(N.NAMES).size, 81); const ledger = new C.Ledger(), bad = [], secs = []; for (const c of N.NIGHTS) { if (ONLY && !ONLY.includes(c.id)) continue; const r = bot(c.id, {pick: c.id % 3, ledger: new C.Ledger()}); secs.push(r.t); if (!r.done) bad.push(`${c.series}-${c.ep} ${c.forms} ${r.why}`); if (!r.done || r.tries > 4 || process.env.ALL) console.log(`# ${c.series}-${c.ep} ${c.forms.padEnd(3)} ${r.done ? 'ok' : 'STUCK'} ${r.took.map((x) => x.toFixed(0)).join('+')} s, ${r.tries} falls ${r.done ? '' : r.why}`); } void ledger; console.log('# straight through:', (secs.reduce((a, b) => a + b, 0) / 60).toFixed(0), 'minutes'); assert.deepEqual(bad, []);
+});
+
+test('Take Me to Hell: nine circles down, the Sovereign beaten, and it opens again harder', () => {
+  assert.equal(N.HELL.stages.length, 9); const run = (loop) => { const c = {...N.HELL, loop}, i = N.NIGHTS.length; return bot2(c); }, bot2 = (c) => bot(c, {pick: 0, limit: 900}); const a = run(0); console.log('# hell:', a.done ? 'out' : 'STUCK ' + a.why, a.took.map((x) => x.toFixed(0)).join('+'), 's,', a.tries, 'falls'); assert.ok(a.done); assert.ok(a.g.sim.satan.memory.length <= 12); const b = run(2); console.log('# hell, third time round:', b.done ? 'out' : 'STUCK ' + b.why, b.tries, 'falls'); assert.ok(b.done && b.g.hard);
+});
+test('the pack is sound, and his mind never gets stuck: a thousand runs reach every state', () => {
+  const seen = new Set(), check = V.validateHellPack(P.PACK); assert.deepEqual(check.errors, []); let dead = 0, open = 0; for (let r = 0; r < 1000; r++) { let s = r * 7919 + 1; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647, bias = (r % 10) / 10, sim = H.newSim(), log = []; for (let k = 0; k < 40; k++) { const was = sim.satan.state, q = rnd(); sim.recordPlayerAction(q < bias ? 'defy' : q < bias + (1 - bias) * (r % 3 ? 0.7 : 0.2) ? 'bargain' : 'purge'); sim.step(1); seen.add(was); seen.add(sim.satan.state); log.push(sim.satan.state); assert.ok(P.PACK.entities.satan_sovereign.states[was].next.includes(sim.satan.state)); for (const [n, m] of Object.entries(P.PACK.simulation.worldMetrics)) assert.ok(sim.world[n] >= m.min && sim.world[n] <= m.max, n); } if (new Set(log.slice(-12)).size === 1) dead++; if (sim.descent) open++; } console.log('# 1000 runs: states', [...seen].sort().join(' '), '| stuck', dead, '| gate opened', open); assert.equal(seen.size, 5); assert.equal(dead, 0); assert.ok(open > 100);
+  const a = H.newSim(), b = H.newSim(); for (const d of ['defy', 'bargain', 'purge', 'defy']) { a.recordPlayerAction(d); b.recordPlayerAction(d); } assert.deepEqual(a.getSnapshot(), b.getSnapshot()); const c = H.newSim(JSON.parse(JSON.stringify(a.pack4save()))); assert.equal(c.satan.state, a.satan.state); assert.deepEqual(H.newSim({world: {gridVoltageSag: 1e9}, satan: {state: 'x', memory: 'no'}}).world.gridVoltageSag, 100);
+});
+test('he catches you out, a finished series buys something, and the grid takes your time away', () => {
+  const L = new G.SatanLedger(); L.record({action: 'defy'}); assert.ok(L.record({action: 'bargain'}).isContradiction); assert.ok(L.record({action: 'purge'}).isContradiction); assert.equal(L.state.debtBalance, 30); assert.ok(L.bridge(1)); assert.ok(!L.bridge(1)); assert.equal(L.state.debtBalance, 10); L.sealScar(9, 'ASCEND'); L.sealScar(9, 'ASCEND'); assert.equal(L.state.ngPlusDepth, 1); for (let i = 0; i < 60; i++) L.record({action: 'purge'}); assert.equal(L.state.stanceHistory.length, 24); assert.deepEqual([0, 100].map((s) => G.computeBrownoutProfile(s).inputWindowMs), [260, 150]);
+});
+test('the swarm: costs blood, turns the Ushers, puts the lights off you, and won\u2019t come for nothing', () => {
+  const g = new W.Sermon(N.NIGHTS[4 * 9 - 1 + 1], () => {}), w = g.play, idle = {f: 0, s: 0, yaw: 0}; w.foes = []; w.spawn('knife', w.p.x, w.p.y, w.p.z - 4, {awake: true}); w.wardens = [{warden: true, x: w.p.x + 3, y: w.p.y, z: w.p.z, state: 'STALK', t: 0, hp: 90, awake: true}]; g.blood = 60; g.step(dt, {...idle, gun: true}); assert.equal(Math.round(g.blood), 20); assert.equal(w.wardens[0].state, 'STAGGERED'); assert.ok(w.foes[0].hp < 30); w.sang = 0; const hp = w.foes[0].hp; g.step(dt, {...idle, gun: true}); assert.equal(w.foes[0].hp, hp);
+});
+test('real blocks: every corner is where the map says, and the level stands on it', () => {
+  const cities = {}; for (const [k, s] of Object.entries(N.STREETS)) { cities[s.city] = (cities[s.city] || 0) + 1; assert.ok(s.bend < 6 && s.marks.length && s.near.length > 4, k); const [a, b] = k.split('-').map(Number), c = N.NIGHTS[(a - 1) * 9 + b - 1], st = c.stages.find((q) => q.route === k); assert.ok(st, k); assert.ok(c.place.startsWith(s.street) && c.place.endsWith(s.city)); if (st.form !== 'L') for (const [n, z] of s.marks) assert.ok(st.marks.some(([m, q]) => m === n && q === -z)); } console.log('# streets:', JSON.stringify(cities)); assert.ok(cities['Kansas City'] >= 10 && cities['St. Louis'] >= 6);
+});
+test('only the open series can be played, every word is there, and every open episode has its recordings', () => {
+  assert.ok(N.OPEN >= 1 && N.OPEN <= 9); const all = Object.values(files).map((f) => f.text); assert.ok(all.length > 1200); for (const t of all) assert.ok(t.length < 420 && !/["`]|\u2014{2}/.test(t), t); assert.equal(new Set(N.NIGHTS.map((c) => c.blurb)).size, 81); if (process.env.RECORDING) return; const have = new Set(readdirSync('axiom0-casino/floor/wicked-voice').map((f) => f.slice(0, -4))), clipOf = new Map(Object.entries(files).map(([k, f]) => [f.text, k])), need = N.NIGHTS.slice(0, N.OPEN * 9).flatMap((c) => [c.blurb, ...c.outro.map((l) => l[1]), ...c.stages.flatMap((s) => [...s.intro.map((l) => l[1]), ...s.spots.flatMap((q) => [...q.lines.map((l) => l[1]), ...(q.ask ? [q.ask.text, ...q.ask.options.flatMap((o) => o.lines.map((l) => l[1]))] : [])])])]), missing = need.filter((t) => !have.has(clipOf.get(t))); assert.deepEqual(missing, []);
 });
