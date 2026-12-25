@@ -139,10 +139,10 @@ test('paused or offline standalone queue clears stale moderated content and disc
  }
  const elements=new Map(),get=id=>{if(!elements.has(id))elements.set(id,new Element());return elements.get(id);};
  const previous={document:globalThis.document,window:globalThis.window,fetch:globalThis.fetch,setInterval:globalThis.setInterval};
- const pending=[];
+ const pending=[],windowEvents={},documentEvents={};
  try{
-  globalThis.document={getElementById:get,createElement:()=>new Element(),addEventListener(){},hidden:false};
-  globalThis.window={addEventListener(){}};
+  globalThis.document={getElementById:get,createElement:()=>new Element(),addEventListener(name,fn){documentEvents[name]=fn;},hidden:false};
+  globalThis.window={addEventListener(name,fn){windowEvents[name]=fn;}};
   globalThis.setInterval=()=>0;
   globalThis.fetch=(_path,_options)=>new Promise(resolve=>pending.push(resolve));
   await import('./public/sexchun8-radio.js');
@@ -165,6 +165,40 @@ test('paused or offline standalone queue clears stale moderated content and disc
   assert.match(get('onair').textContent,/unavailable/);assert.equal(get('connection').textContent,'QUEUE OFFLINE · RETRYING');
   get('refresh').events.click();reply(5,{serverTime:now,active:null,upcoming:[],requests:[]});await flush();
   assert.equal(get('connection').textContent,'QUEUE CONNECTED');assert.equal(get('onair').children[0].textContent,'No approved shout-out on air.');
+
+  // A hidden tab, browser offline transition or cached page must not display
+  // approved text from a previous session until it receives a fresh response.
+  get('refresh').events.click();reply(6,present);await flush();
+  get('refresh').events.click();assert.equal(pending.length,8);
+  globalThis.document.hidden=true;documentEvents.visibilitychange();
+  assert.match(get('onair').textContent,/hidden/i);
+  assert.equal(get('source-label').textContent,'STATION SCHEDULE');
+  reply(7,present);await flush();assert.match(get('onair').textContent,/hidden/i);
+  get('refresh').events.click();assert.equal(pending.length,8);
+  globalThis.document.hidden=false;documentEvents.visibilitychange();
+  assert.equal(pending.length,9);
+  reply(8,present);await flush();assert.equal(get('onair').children[1].textContent,'Approved');
+
+  get('refresh').events.click();assert.equal(pending.length,10);
+  windowEvents.offline();
+  assert.match(get('onair').textContent,/offline/i);
+  reply(9,present);await flush();assert.match(get('onair').textContent,/offline/i);
+  get('refresh').events.click();assert.equal(pending.length,10);
+  windowEvents.online();assert.equal(pending.length,11);
+  reply(10,present);await flush();assert.equal(get('onair').children[1].textContent,'Approved');
+
+  get('refresh').events.click();assert.equal(pending.length,12);
+  windowEvents.pagehide({persisted:true});
+  assert.match(get('onair').textContent,/hidden/i);
+  reply(11,present);await flush();assert.match(get('onair').textContent,/hidden/i);
+  windowEvents.pageshow({persisted:true});assert.equal(pending.length,13);
+  reply(12,{serverTime:now,active:null,upcoming:[],requests:[]});await flush();
+  assert.equal(get('connection').textContent,'QUEUE CONNECTED');
+  assert.equal(get('onair').children[0].textContent,'No approved shout-out on air.');
+
+  // Intentional pause takes precedence over lifecycle events.
+  get('monitor').events.click();windowEvents.offline();windowEvents.online();
+  assert.equal(get('onair').textContent,'Queue paused.');assert.equal(pending.length,13);
  }finally{
   Object.assign(globalThis,previous);
  }

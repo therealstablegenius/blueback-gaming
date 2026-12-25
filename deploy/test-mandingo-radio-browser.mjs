@@ -47,8 +47,24 @@ try{
       if(Original)window.AudioContext=class extends Original{constructor(...args){super(...args);window.stationTestContext=this;}};
     });
     const page=await context.newPage();page.on('pageerror',e=>errors.push(e.message));
-    const at=performance.now(),response=await page.goto(origin+route);
+    // Hold a schedule module response on desktop. The public queue and
+    // request form must initialize without waiting for directory metadata.
+    let releaseSchedule;
+    if(name==='desktop'){
+      const gate=new Promise(resolve=>{releaseSchedule=resolve;});
+      await page.route('**/casino-floor/sexchun8.js',async route=>{await gate;await route.continue();});
+    }
+    const at=performance.now(),response=await page.goto(origin+route,{waitUntil:'domcontentloaded'});
     assert.equal(response.status(),200);
+    if(releaseSchedule){
+      try{
+        await page.waitForFunction(()=>document.getElementById('connection').textContent==='QUEUE CONNECTED',{},{timeout:5000});
+        assert.equal(await page.locator('#lineup-count').textContent(),'—');
+        await page.locator('#shout-open').click();
+        assert.equal(await page.getByRole('dialog',{name:'Send a shout-out'}).isVisible(),true);
+        await page.locator('#form-close').click();
+      }finally{releaseSchedule();}
+    }
     await page.waitForFunction(()=>document.getElementById('connection').textContent==='QUEUE CONNECTED'&&document.getElementById('lineup-count').textContent==='50 ENTRIES');
     const ready=Math.round(performance.now()-at);
     assert.equal(await page.locator('h1').textContent(),'MANDINGO WAVE RADIO');
@@ -104,6 +120,21 @@ try{
     assert.equal(await page.locator('#onair').textContent(),'Queue paused.');
     await page.locator('#monitor').click();
     await page.waitForFunction(()=>document.getElementById('connection').textContent==='QUEUE CONNECTED');
+
+    // Chromium's genuine offline/online transition and simulated bfcache
+    // lifecycle events must clear the old content before another poll.
+    await context.setOffline(true);
+    await page.waitForFunction(()=>document.getElementById('connection').textContent==='QUEUE OFFLINE');
+    assert.doesNotMatch(await page.locator('#request-list').textContent(),/Reference only/);
+    await context.setOffline(false);
+    await page.waitForFunction(()=>document.getElementById('connection').textContent==='QUEUE CONNECTED');
+    assert.match(await page.locator('#request-list').textContent(),/Reference only/);
+    await page.evaluate(()=>window.dispatchEvent(new PageTransitionEvent('pagehide',{persisted:true})));
+    assert.equal(await page.locator('#connection').textContent(),'QUEUE HIDDEN');
+    assert.doesNotMatch(await page.locator('#request-list').textContent(),/Reference only/);
+    await page.evaluate(()=>window.dispatchEvent(new PageTransitionEvent('pageshow',{persisted:true})));
+    await page.waitForFunction(()=>document.getElementById('connection').textContent==='QUEUE CONNECTED');
+    assert.match(await page.locator('#request-list').textContent(),/Reference only/);
 
     // No real audio is loaded or played. Real WebAudio initializes and
     // resumes a silent graph; unsupported media is rejected by the file input.

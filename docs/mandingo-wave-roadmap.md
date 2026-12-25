@@ -74,3 +74,40 @@ measurement. All work stays isolated from game, wallet and payment functionality
   `df0bbc6` and either the approved player head `14fa6d8` or its queue draft
   parent `c7d9f27`. This does not authorize a merge or guarantee that current
   GitHub branch protection and the complete integrated release gates will pass.
+
+## December 24, 2026 — queue lifecycle and independent startup
+- Queue displays now clear immediately on browser offline, hidden-page and
+  pagehide events. In-flight reads are invalidated by epoch; late responses
+  cannot republish withdrawn or cached moderated text. A fresh successful
+  poll is required after online/visible/bfcache restoration. A user's explicit
+  pause is retained across these transitions. Schedule clocks and local
+  authorized-file mixing are independent; no automatic media playback.
+- The optional directory imports load independently of request, shout-out and
+  operator controls. A slow metadata response no longer prevents the queue
+  from initializing or a listener from opening a submission form.
+- Regression proof: the expanded Node lifecycle test fails on the prior
+  implementation when a tab becomes hidden. The new Chromium startup test
+  deliberately holds the schedule module; on the prior implementation queue
+  initialization exceeds its five-second test timeout. Both regressions pass
+  on this patch. Chromium also tests actual offline/online emulation and
+  simulated pagehide/pageshow events (not a physical back-forward-cache test).
+- Executed against a pinned, local-only integration of main `1900e92` with
+  draft `168b82f` (73 verified source/icon files, no music/media): 19 queue/mixer,
+  22 practice game/table/receipt, 9 selected backend/accounting/checkout/fleet
+  tests and 7 selected legacy station tests passed, along with all four
+  Chromium profiles. Local queue+directory readiness: 429 ms desktop (with
+  deliberately held directory + dialog interaction), 136 ms mobile, 173 ms
+  compact and 176 ms landscape. These are one local run, not production SLAs.
+  No external requests or media playback occurred. Two additionally attempted
+  legacy/full-lobby cases stopped at omitted build tooling and video fixture;
+  full release/build/SaaS, actual audio, WCAG conformance and physical devices
+  remain unverified. Main `e5a13c0` subsequently adds only a conversion module;
+  its read-only integration has the same selected source files and no merge
+  conflicts. No conversion or payment code changed in this radio patch.
+- The approved #140 head remains unchanged, both production radio aliases
+  still returned 404 while lobby, health, cabinet, room, Truth Ave, KC 3D and
+  The Don returned 200. Existing graphics checks on #140 and the prior #143
+  head succeeded, but are not complete release gates. Do not merge or deploy
+  until the updated integration is reviewed, full gates are verified and
+  owner approval applies to the exact candidate. No rights/source configuration
+  has been supplied for worldwide audio; keep global broadcast disabled.

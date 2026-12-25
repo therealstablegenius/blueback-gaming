@@ -8,7 +8,7 @@ function list(target,rows,format,empty){
   target.replaceChildren(...(nodes.length?nodes:[el('li',empty)]));
 }
 let airId=undefined, activeAnnouncement=null;
-let slot=null,scheduledName='Schedule unavailable';
+let slot=null,scheduledName='Loading lineup…';
 function clearAnnouncementScreen(){
   $('source-label').textContent='STATION SCHEDULE';
   $('scheduled-artist').textContent=scheduledName;
@@ -27,26 +27,42 @@ function renderQueue(){
 }
 // Never continue displaying cached moderated content after a failed poll or
 // intentional pause. Schedule metadata and local DJ decks remain independent.
-let queueEpoch=0;
+let queueEpoch=0,pageHidden=false,networkOffline=globalThis.navigator?.onLine===false;
+const queueAvailable=()=>state.monitor&&!pageHidden&&!document.hidden&&!networkOffline;
 function clearQueue(message){
   state.queue=null;airId=undefined;activeAnnouncement=null;
   $('onair').textContent=message;
   $('shout-list').replaceChildren(el('li',message));
   $('request-list').replaceChildren(el('li',message));
 }
+// Invalidate in-flight reads before clearing the screen. Lifecycle events
+// are independent of the user's queue pause and must never resume the mixer.
+function suspendQueue(message,connection){
+  ++queueEpoch;state.loading=false;
+  clearQueue(message);
+  $('connection').textContent=connection;
+  clearAnnouncementScreen();
+}
+function syncQueueLifecycle(){
+  if(!state.monitor){suspendQueue('Queue paused.','QUEUE PAUSED');return;}
+  if(pageHidden||document.hidden){suspendQueue('Queue hidden. Reconnecting when visible.','QUEUE HIDDEN');return;}
+  if(networkOffline){suspendQueue('Queue offline. Waiting for a connection.','QUEUE OFFLINE');return;}
+  if(!state.queue)$('connection').textContent='CONNECTING TO QUEUE';
+  void refresh();
+}
 async function refresh(){
-  if(state.loading||!state.monitor)return;
+  if(state.loading||!queueAvailable())return;
   const epoch=++queueEpoch;
   state.loading=true;
   try{
     const next=validatePublicQueue(await api('/api/radio/queue'));
-    if(epoch!==queueEpoch||!state.monitor)return;
+    if(epoch!==queueEpoch||!queueAvailable())return;
     state.queue=next;
     state.offset=state.queue.serverTime-Math.floor(Date.now()/1000);
     $('connection').textContent='QUEUE CONNECTED';
     renderQueue();
   }catch(e){
-    if(epoch!==queueEpoch||!state.monitor)return;
+    if(epoch!==queueEpoch||!queueAvailable())return;
     clearQueue('Queue unavailable. Waiting for a fresh connection.');
     $('connection').textContent='QUEUE OFFLINE · RETRYING';
     // Clear the schedule screen promptly; don't leave a withdrawn shout-out visible.
@@ -58,18 +74,13 @@ $('monitor').addEventListener('click',()=>{
   $('monitor').textContent=state.monitor?'Pause queue':'Resume queue';
   $('monitor').setAttribute('aria-pressed',String(state.monitor));
   $('refresh').disabled=!state.monitor;
-  if(state.monitor){
-    $('connection').textContent='CONNECTING TO QUEUE';
-    refresh();
-  }else{
-    ++queueEpoch;state.loading=false;
-    clearQueue('Queue paused.');
-    $('connection').textContent='QUEUE PAUSED';
-    clearAnnouncementScreen();
-  }
+  syncQueueLifecycle();
 });
 $('refresh').addEventListener('click',refresh);
 let schedule=null;
+// Directory metadata may be slow or unavailable. Never block queue controls,
+// moderation, or local DJ mixing on the optional schedule import.
+async function loadLineup(){
 try{
   // These modules provide schedule metadata only. The HTML opt-out prevents
   // the game's existing radio from constructing its media player on this page.
@@ -108,7 +119,8 @@ try{
   $('favorites-only').addEventListener('click',()=>{favoritesOnly=!favoritesOnly;$('favorites-only').setAttribute('aria-pressed',String(favoritesOnly));$('favorites-only').textContent=favoritesOnly?'Show all artists':'Show favorites';filterArtists();});
   filterArtists();
   $('lineup-count').textContent=(STATION_ARTIST_NAMES.length+FEATURED_ARTIST_LINKS.length)+' ENTRIES';
-}catch{$('scheduled-artist').textContent='Schedule unavailable';$('lineup-content').textContent='Lineup is temporarily unavailable.';}
+}catch{scheduledName='Schedule unavailable';$('lineup-content').textContent='Lineup is temporarily unavailable.';}
+}
 function tick(){
   const d=new Date(displayTime()*1000);
   $('kc-clock').textContent=d.toLocaleTimeString('en-US',{timeZone:'America/Chicago',hour:'numeric',minute:'2-digit'});
@@ -158,7 +170,7 @@ function lock(){
   $('dj-close').hidden=true;$('dj-refresh').hidden=true;$('dj-refresh').disabled=true;
 }
 $('dj-close').addEventListener('click',()=>{lock();$('dj-status').textContent='DJ inbox locked.';});
-window.addEventListener('pagehide',()=>{lock();$('dj-status').textContent='DJ inbox locked.';});
+window.addEventListener('pagehide',()=>{pageHidden=true;syncQueueLifecycle();lock();$('dj-status').textContent='DJ inbox locked.';});
 $('dj-refresh').addEventListener('click',()=>{if(!state.reviewing)loadDJ(inboxEpoch);});
 async function loadDJ(epoch){
   if(!currentInbox(epoch)||inboxLoading)return;
@@ -228,7 +240,11 @@ $('install-station').addEventListener('click',async()=>{
   try{await prompt.prompt();}catch{$('share-status').textContent='Use your browser menu to add the radio to your Home Screen.';}
 });
 window.addEventListener('appinstalled',()=>{$('install-station').hidden=true;});
-window.addEventListener('online',refresh);
-refresh();tick();setInterval(tick,1000);
-setInterval(()=>{if(!document.hidden&&state.monitor)refresh();},5000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&state.monitor)refresh();});
+window.addEventListener('offline',()=>{networkOffline=true;syncQueueLifecycle();});
+window.addEventListener('online',()=>{networkOffline=false;syncQueueLifecycle();});
+window.addEventListener('pageshow',event=>{
+  if(event.persisted){pageHidden=false;networkOffline=globalThis.navigator?.onLine===false;syncQueueLifecycle();}
+});
+document.addEventListener('visibilitychange',syncQueueLifecycle);
+syncQueueLifecycle();tick();void loadLineup();setInterval(tick,1000);
+setInterval(refresh,5000);
