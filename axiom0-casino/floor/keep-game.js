@@ -64,8 +64,10 @@ function pause() { if (mode !== 'run') return; mode = 'paused'; sound.quiet(); c
 $('pause').addEventListener('click', pause); document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
 const counts = {};
 function heard(name, data) {
-  view?.event(name, run); sound.play({ struck: 'hit', swarm: 'hit', drop: 'hit', fell: 'fell', dodged: 'block', truth: 'receipt', scrubbed: 'bench', tell: 'tell', stalk: 'patrol', thing: 'slam', jump: 'jump', land: 'land', crack: 'crack', sight: 'seen' }[name] || name);
+  view?.event(name, run); sound.play({ struck: 'hit', swarm: 'hit', drop: 'hit', fell: 'fell', dodged: 'block', truth: 'receipt', scrubbed: 'bench', tell: 'tell', stalk: 'patrol', thing: 'slam', jump: 'jump', land: 'land', crack: 'crack', sight: 'seen', stir: 'patrol', chill: 'seen', flicker: 'crack', room: 'land' }[name] || name);
   if (name === 'beat') { V.tell(data); say(data, 9); return; }
+  if (name === 'room') { const c = $('roomcard'); c.textContent = data; c.classList.remove('on'); void c.offsetWidth; c.classList.add('on'); return; }
+  if (name === 'stir' || name === 'chill' || name === 'flicker') return; // the house answers the sentence; the picture and sound say it
   if (name === 'truth') { say('Truth documented: ' + data, 5); V.call('Truth. ' + data); return; }
   if (name === 'sight') { say(data, 5); V.call(data, true); return; }
   if (name === 'scrub') { say(data, 3); return; }
@@ -76,7 +78,10 @@ function over() {
   const res = r.results(); S.best[r.n] = S.best[r.n] && 'SABCD'.indexOf(S.best[r.n]) <= 'SABCD'.indexOf(res.grade) ? S.best[r.n] : res.grade;
   if (res.how !== 'decided') { if (res.how === 'fled') S.fled++; S.money += res.pay; S.score += res.score; if (r.n === 13) return finale(res); S.idx++; save(); setTimeout(() => results(res, res.how === 'fled' ? V.FLED : V.LEFT), calm ? 0 : 900); return; }
   if (r.n === 13) { S.money += res.pay; S.score += res.score; return finale(res); }
-  const t = taleOf(r.n); V.speak([t.thing, t.item, t.line, V.CHOICE[0]]);
+  const t = taleOf(r.n); V.speak([t.thing, t.item, t.line, V.CHOICE[0]]); $('game').classList.add('climax'); say(t.item, 9);
+  setTimeout(() => { $('game').classList.remove('climax'); choiceCard(r, res, t); }, calm ? 0 : 2600);
+}
+function choiceCard(r, res, t) {
   card({ solid: true, top: `Tale ${r.n} \u00b7 ${t.title}`, head: t.item, body: [t.thing], line: t.line, hint: V.CHOICE[0], row: [[V.CHOICE[1], () => decide(r, res, 'keep'), 'main'], [V.CHOICE[2], () => decide(r, res, 'leave')], [V.CHOICE[3], () => decide(r, res, 'destroy')]] });
 }
 function decide(r, res, c) {
@@ -108,6 +113,7 @@ function hud(r) {
   $('count').textContent = `${r.got}/${r.L.need} truths \u00b7 ${r.clean}% clean`; const n = r.near(); $('act').textContent = !n ? '' : n.kind === 'stain' ? 'Hold WORK: ' + n.o.label : n.kind === 'truth' ? 'Hold WORK: document it' : n.kind === 'thing' ? 'Hold WORK: take the thing' : n.kind === 'door' ? 'Hold WORK: leave early' : 'Not yet';
   $('act').style.setProperty('--p', n && n.time && n.time < 9 ? Math.min(1, r.p.act / n.time) : n?.kind === 'stain' ? n.o.done / n.o.work : 0);
   $('room').textContent = (r.L.rooms.find((q) => r.p.x < q.x1) || r.L.rooms.at(-1)).name;
+  $('game').classList.toggle('face', !!view?.close);
   $('game').classList.toggle('danger', r.thing && ['TELL', 'LUNGE'].includes(r.thing.state));
 }
 function frame(now) {

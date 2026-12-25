@@ -237,6 +237,9 @@ export class View {
     else if (name === 'truth') this.burst(M(p.x), 1.3, 0xffe6a8, 16);
     else if (name === 'scrubbed') this.burst(M(p.x), 0.4, 0x9ad8ff, 14);
     else if (name === 'tell') this.dreadT = 1;
+    else if (name === 'stir') { this.dreadT = 0.9; this.shake = 0.12; }
+    else if (name === 'chill') { this.flash = 0.35; this.shake = 0.15; }
+    else if (name === 'thing') { this.flash = 0.6; this.shake = 0.3; }
   }
   draw(r, dt) {
     if (this.run !== r) this.open(r); this.time += dt; const t = this.time, p = r.p, L = r.L, px = M(p.x), py = M(p.y);
@@ -248,7 +251,8 @@ export class View {
     // the light: the battery runs it down, the dark is hungry
     const bat = r.battery / 100, flick = r.dark ? 0 : bat < 0.15 ? (Math.sin(t * 37) > 0.2 ? 1 : 0.25) : 1;
     this.torch.position.set(px + 0.2 * p.face, py + 1.45, 0.6); this.torchAim.position.set(px + 4 * p.face, py + 0.7, -0.6); this.torch.intensity = (10 + 38 * bat) * flick; this.halo.position.set(px, py + 1.6, 1.2); this.halo.intensity = r.dark ? 0.6 : 2.2;
-    this.hemi.intensity = 0.12 + 0.18 * bat; for (const q of this.lamps) q.l.intensity = q.base * (0.35 + 0.65 * bat) * (0.85 + 0.15 * Math.sin(t * 3 + q.ph) * (hash(Math.floor(t * 8) + q.ph) > 0.92 ? 4 : 1));
+    const fl = r.flick > 0 ? (hash(Math.floor(t * 18)) > 0.45 ? 0.08 : 0.7) : 1; this.torch.intensity *= fl > 0.5 ? 1 : 0.2;
+    this.hemi.intensity = (0.12 + 0.18 * bat) * fl; for (const q of this.lamps) q.l.intensity = q.base * (0.35 + 0.65 * bat) * (0.85 + 0.15 * Math.sin(t * 3 + q.ph) * (hash(Math.floor(t * 8) + q.ph) > 0.92 ? 4 : 1)) * fl;
     // jobs
     r.stains.forEach((s, i) => { const v = this.stains[i], left = 1 - s.done / s.work; v.m.material.opacity = 0.92 * left; v.sp.material.opacity = 0.8 * left; const here = Math.abs(s.x - p.x) < 40 && left > 0; v.ring.material.opacity = here ? 0.35 + 0.2 * Math.sin(t * 6) : 0; });
     r.truths.forEach((q, i) => { const g = this.truths[i]; g.visible = !q.got; g.children[0].material.opacity = 0.35 + 0.25 * Math.sin(t * 3 + i); g.rotation.y = 0.3 * Math.sin(t + i); });
@@ -259,19 +263,21 @@ export class View {
     this.heat.forEach((m) => { m.material.opacity = 0.12 + 0.08 * Math.sin(t * 5); });
     if (this.water) { const pos = this.water.geometry.attributes.position, wl = M(Math.max(-30, r.water)); for (let i = 0; i < pos.count; i++) pos.setY(i, 0.04 * Math.sin(pos.getX(i) * 1.7 + t * 2)); pos.needsUpdate = true; this.water.position.y = wl; this.water.visible = r.water > -20; }
     // the people of the tale
-    for (const q of this.people) this.walk(q, r, dt, t);
+    // each room's people begin their scene when Chestnut walks in, not before
+    for (const q of this.people) { const room = L.rooms.findIndex((R) => q.x0 >= R.x0 - 1 && q.x0 < R.x1), t0 = r.entered[room]; this.walk(q, r, dt, t0 === undefined ? 0 : r.t - t0); }
     // the thing
     this.beastDraw(r, dt, t);
     // set pieces
     for (const fn of this.anim) fn(t);
     this.parts = this.parts.filter((q) => { q.t += dt; q.vy -= 6 * dt; q.s.position.x += q.vx * dt; q.s.position.y += q.vy * dt; q.s.material.opacity = Math.max(0, 0.9 - q.t * 1.2); if (q.t > 0.8) { q.s.removeFromParent(); return false; } return true; });
     // dread: the red light breathes with its attention
-    this.dreadT = Math.max(0, (this.dreadT || 0) - dt); this.dread.position.set(M(r.thing.x), 1.4, 0.4); this.dread.intensity = (r.attention / 100) * 3 + this.dreadT * 8;
+    this.dreadT = Math.max(0, (this.dreadT || 0) - dt); this.dread.position.set(M(r.thing.x), 1.4, 0.4); this.dread.intensity = (r.attention / 100) * 3 + this.dreadT * 8 + (r.woke || 0) * 1.6;
     this.flash = Math.max(0, this.flash - dt * 2); this.R.toneMappingExposure = 1.15 + this.flash * 0.8;
     // camera: a little ahead of him, shaking when the house hits back
     this.shake = Math.max(0, this.shake - dt); const sh = this.calm ? 0 : this.shake * 0.25;
-    this.cx += (px + 1.4 * p.face - this.cx) * Math.min(1, dt * 2.5);
-    this.cam.position.set(this.cx + sh * Math.sin(t * 71), 2.1 + py * 0.5 + sh * Math.cos(t * 53), this.dist); this.look.set(this.cx, 1.25 + py * 0.5, -0.4); this.cam.lookAt(this.look);
+    const close = r.ready && px > M(L.climax) - 6 ? 1 : 0; this.zoom = (this.zoom || 0) + (close - (this.zoom || 0)) * Math.min(1, dt * 1.6); this.close = close;
+    this.cx += (px + 1.4 * p.face * (1 - this.zoom) + 0.8 * this.zoom - this.cx) * Math.min(1, dt * 2.5);
+    this.cam.position.set(this.cx + sh * Math.sin(t * 71), 2.1 - 0.5 * this.zoom + py * 0.5 + sh * Math.cos(t * 53), this.dist * (1 - 0.38 * this.zoom)); this.look.set(this.cx, 1.25 + py * 0.5, -0.4); this.cam.lookAt(this.look);
     this.R.render(this.S, this.cam);
   }
   /** Each person moves the way the tale has them move. */
@@ -292,7 +298,7 @@ export class View {
     const b = r.thing, P = this.beast, g = P.g, x = M(b.x), st = b.state, kind = P.kind, face = b.dir;
     const rear = st === 'TELL' ? Math.min(1, b.t / 0.7) : 0, lunge = st === 'LUNGE';
     g.position.set(x, 0, -0.5); g.rotation.y = face > 0 ? 0 : Math.PI;
-    const watch = st !== 'WAIT', eyeOn = watch || r.attention > 40; for (const e of P.eyes) e.visible = eyeOn;
+    const watch = st !== 'WAIT', eyeOn = watch || r.attention > 40 || r.woke > 0; for (const e of P.eyes) e.visible = eyeOn;
     if (kind === 'serpent') P.seg.forEach((m, i) => { const lift = (rear * 1.4 + (lunge ? 0.6 : 0)) * Math.max(0, 1 - i / 6); m.position.set(-i * 0.2, 0.2 + lift + 0.04 * Math.sin(t * 3 - i * 0.5), 0.25 * Math.sin(t * (st === 'STALK' ? 5 : 1.5) - i * 0.45)); });
     else if (kind === 'spider' || kind === 'beetle') { P.seg.forEach((l, i) => { l.rotation.y = (st === 'STALK' || lunge ? 0.5 : 0.08) * Math.sin(t * (lunge ? 30 : 12) + i * 1.3); }); g.position.y = rear * 0.4; g.rotation.z = rear * 0.4; }
     else if (kind === 'gator') { if (P.jaw) P.jaw.rotation.z = (rear + (lunge ? 1 : 0)) * 0.5; P.seg.forEach((m, i) => { m.position.z = 0.2 * Math.sin(t * (st === 'STALK' ? 6 : 1.5) - i * 0.6); }); g.position.y = st === 'WAIT' ? -0.35 : 0; }

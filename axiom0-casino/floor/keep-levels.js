@@ -7,7 +7,22 @@
 import { TALES, FINALE } from './keep-book.js';
 
 /** His sentences, in order, for the narrator to read as Chestnut walks the house. */
-export const sentences = (n) => (n === 13 ? [FINALE.body] : TALES[n - 1].body).join(' ').match(/[^.!?]+[.!?]+['"’”]?\s*/g).map((s) => s.trim()).filter(Boolean);
+export const sentences = (n) => {
+  const text = (n === 13 ? [FINALE.body] : TALES[n - 1].body).join(' '), out = [];
+  // a full stop after "St.", an initial ("C."), or inside "a.m." is not the end of his sentence
+  for (const m of text.matchAll(/[^.!?]+[.!?]+['"’”]?/g)) {
+    const prev = out[out.length - 1], piece = m[0].trim(); if (!piece) continue;
+    if (prev && (/(?:^|\s)(?:St|Mr|Mrs|Dr|[A-Za-z])\.$/.test(prev.text) || /^[a-z]/.test(piece))) { prev.text = text.slice(prev.at, m.index + m[0].length).trim(); } else out.push({ at: m.index, text: piece });
+  }
+  return out.map((o) => o.text);
+};
+/** Where each of his sentences happens: the room it describes, and what the house does when it's read.
+ *  s = the thing stirs (it hears you; Attention jumps), c = a chill (what he sees costs Nerve), f = the lights fail a moment. */
+export const STORY = {
+  1: '0 0 1 2s 2c 2s 3', 2: '0 1 2c 3s 3 3s', 3: '0 0 1 2s 3 3c 3s', 4: '0 1 1f 1s 2 2 2c 3s 3c', 5: '0 1 2 2c 2 2 3s',
+  6: '0 0 1 2f 2 2c 2 3 3s 3c', 7: '0 0 1 1c 2 2s 2 3f 3c', 8: '0 1 1 2 2 2 2c 2 3 3c 3 3s', 9: '0 1 1s 2c 2 2c 3 3 3s',
+  10: '0 1 1 2s 2 2 3 3c 3', 11: '0 0 1 1 1 2s 2 2c 3 3s', 12: '0 1 1 1 1c 2 2 3 3c 3s', 13: '0 0f 1 1 1 2 2s 3c',
+};
 
 /* A room: name, width, wall and floor looks, and what is in it.
    stains: [label, seconds of work, in the thing's reach?, nerve it costs to start]. truth: what he documents here.
@@ -124,7 +139,12 @@ export function level(n, { kept = 0 } = {}) {
   const T = H.thing, r0 = L.rooms[T.rooms[0]], r1 = L.rooms[Math.min(T.rooms[1], L.rooms.length - 1)];
   L.thing = { kind: T.kind, home: Math.round((r0.x0 + r1.x1) / 2), den: [r0.x0 + 30, r1.x1 - 150], v: T.v, dash: T.dash, bite: T.bite + (n === 13 ? Math.min(6, Math.round(kept / 2)) : 0), sense: T.sense, reach: 46 };
   // the tale, sentence by sentence, as he walks
-  const lines = sentences(n), span = L.climax - 260; lines.forEach((line, i) => L.beats.push({ x: Math.round(40 + (span * i) / Math.max(1, lines.length)), line }));
+  const lines = sentences(n), plan = (STORY[n] || '').split(' ').filter(Boolean), stop = L.climax - 70;
+  if (plan.length === lines.length) {
+    const by = new Map(); plan.forEach((c, i) => { const room = +c[0]; if (!by.has(room)) by.set(room, []); by.get(room).push(i); });
+    for (const [room, ids] of by) { const R = L.rooms[Math.min(room, L.rooms.length - 1)], a = R.x0 + 30, z = Math.min(R.x1 - 30, stop); ids.forEach((i, k) => L.beats.push({ x: Math.round(a + ((z - a) * k) / Math.max(1, ids.length)), line: lines[i], room, cue: plan[i].slice(1) })); }
+    L.beats.sort((u, v) => u.x - v.x);
+  } else { const span = L.climax - 260; lines.forEach((line, i) => L.beats.push({ x: Math.round(40 + (span * i) / Math.max(1, lines.length)), line, cue: '' })); }
   return L;
 }
 export const HOUSE_COUNT = 13;

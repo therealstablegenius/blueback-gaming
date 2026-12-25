@@ -24,7 +24,7 @@ export class Run {
     this.sights = L.sights.map((s) => ({ ...s, seen: false }));
     this.foes = L.foes.map((f) => ({ ...f, x: f.x0 + (f.x1 - f.x0) * (f.ph || 0), dir: 1 }));
     this.drops = L.drops.map((d) => ({ ...d, y: 330, t: -1 }));
-    this.beats = L.beats.map((b) => ({ ...b, said: false }));
+    this.beats = L.beats.map((b) => ({ ...b, said: false })); this.entered = [];
     this.thing = L.thing ? { ...L.thing, x: L.thing.home, state: 'WAIT', t: 0, dir: -1 } : null;
   }
   say(name, data) { this.ev.push([name, data]); }
@@ -83,7 +83,10 @@ export class Run {
     if (drown) this.nerveHit(7 * dt);
     for (const h of L.hot) if (p.x > h.x0 && p.x < h.x1 && p.y < 5) this.nerveHit(h.rate * dt);
     for (const s of this.sights) if (!s.seen && Math.abs(s.x - p.x) < 150) { s.seen = true; this.nerveHit(p.still ? s.nerve / 2 : s.nerve, 'sight'); this.heat(4); this.say('sight', s.label); }
-    for (const b of this.beats) if (!b.said && p.x >= b.x) { b.said = true; this.say('beat', b.line); }
+    // his story, in order: a sentence is read when he reaches the room it happens in, and the house does what the sentence says
+    const nb = this.beats.find((b) => !b.said); if (nb && p.x >= nb.x) { nb.said = true; this.say('beat', nb.line); if (nb.cue === 's') { if (this.attention < 60) this.heat(Math.min(4, 60 - this.attention)); this.woke = 2.5; this.say('stir'); } else if (nb.cue === 'c') { this.nerveHit(p.still ? 1 : 3, 'sight'); this.say('chill'); } else if (nb.cue === 'f') { this.flick = 1.4; this.say('flicker'); } }
+    this.flick = Math.max(0, (this.flick || 0) - dt); this.woke = Math.max(0, (this.woke || 0) - dt);
+    L.rooms.forEach((R, i) => { if (this.entered[i] === undefined && p.x >= R.x0) { this.entered[i] = this.t; if (i) this.say('room', R.name); } });
     for (const f of this.foes) { f.x += f.dir * f.v * dt; if (f.x > f.x1) { f.x = f.x1; f.dir = -1; } if (f.x < f.x0) { f.x = f.x0; f.dir = 1; } if (Math.abs(f.x - p.x) < f.w + W && p.y < (f.h || 16) && p.hurt <= 0) this.hit(f.nerve, 6, Math.sign(p.x - f.x), 'swarm'); }
     for (const d of this.drops) { if (d.t < 0) { if (Math.abs(d.x - p.x) < 95) { d.t = 0; this.say('crack'); } continue; } d.t += dt; if (d.t > 0.55 && d.y > -40) { d.y -= (d.t - 0.55) * 1100 * dt; if (Math.abs(d.x - p.x) < 24 && d.y < p.y + TALL && d.y > p.y && p.hurt <= 0) { this.hit(10, 8, 0, 'drop'); d.y = -50; } } }
     // attention: noise and speed raise it; stillness and steady hands lower it

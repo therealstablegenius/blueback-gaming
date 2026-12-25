@@ -19,6 +19,7 @@ export const LINES = {
   stalk: ['It\u2019s coming out.', 'It knows where you are.'],
   dark: ['The light\u2019s gone. Dark work is slow work.'],
   notyet: ['Not yet. Three truths and a clean house first.'],
+  room: [], stir: [], chill: [], flicker: [],
   fled: ['He breaks.'], left: ['He banks what the room will give up.'],
   swarm: ['Get off me.'], drop: ['Look out above.'], fell: ['The floor gave.'],
 };
