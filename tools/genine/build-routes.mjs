@@ -1,5 +1,4 @@
-import {lines} from '../../axiom0-casino/floor/kc-centerlines.js';
-import {localCityWays} from '../../axiom0-casino/floor/local-city-streets.js';
+import { lines, localCityWays } from "./map-sources.mjs";
 import {writeFileSync} from 'node:fs';
 const kc=Object.entries(lines).flatMap(([name,segs])=>segs.map(([id,...v])=>[id,name,Array.from({length:v.length/2},(_,i)=>[-94.564+v[i*2]/1e6,39.088+v[i*2+1]/1e6])]));
 // Keep the original 30 roads, then add the longest remaining named road in each city.

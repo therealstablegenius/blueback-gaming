@@ -3,8 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { siteRedirect, sitePagePolicy } from '../../src/site-assets.ts';
 import { SOURCE_ROADS } from '../../public/genine/routes-data.js';
-import { lines } from '../../axiom0-casino/floor/kc-centerlines.js';
-import { localCityWays } from '../../axiom0-casino/floor/local-city-streets.js';
+import { lines, localCityWays } from "../../tools/genine/map-sources.mjs";
 test('all selected centerlines are exact subsets of existing Blueback map files',()=>{
  for(const [id,name,coords] of SOURCE_ROADS.kc){
   assert.ok(lines[name].some(([sourceId,...v])=>sourceId===id&&JSON.stringify(Array.from({length:v.length/2},(_,i)=>[-94.564+v[i*2]/1e6,39.088+v[i*2+1]/1e6]))===JSON.stringify(coords)));
